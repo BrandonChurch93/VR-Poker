@@ -140,7 +140,7 @@ December read by the mean stays UNKNOWN: their corners were not kept.
 - The rim by the new zero on H3 and H4: I said under 0.005; it moves up to 0.012 (H3 fourth, H4 second). On H5 right 0.023.
 - Control (A) by the tool as it stands: I said under 0.010 on most and a step of 0.04 to 0.09 on 0 to 3. It read 0.013 to 0.021 on five
   cuffs and 0.010 or less on six: no whole grid step, but a part of one, since the columns' lay before the zero moves too.
-- Control (B): my band reached within 3 px (said above); by the tool as it stands 7 of 11 move over 3.5 levels where I said 0 to 4
+- Control (B): my band reached within 3 px (said above); by the tool as it stands 8 of 11 move over 3.5 levels where I said 0 to 4
   step; by the zero between the lines H5 right moves 0.243 where I said under 0.025 on all.
 - Held: the control to the digit; the new zero within 0.25 px of the grid's (0.022 to 0.193); the last 3 px by the new zero within
   0.045 of the tool's (0.004 to 0.028; 7 of 11 between 0.010 and 0.030); control (A) by the zero between the lines under 0.015 on all
