@@ -31,3 +31,10 @@ STATED by me, from those numbers (my reading, not a ruling)
 
 UNKNOWN: why the lip's skin and the x 905 column are dark as lit; what the 7 would read without my paints; which rule is right for the
  light, the dark and the corner; reader ka7's rule.
+
+PUT RIGHT, 5:29:43 AM MT Dec 11 (clock read). MY SLIP: S2's misses and S5's Lums above are by the readers' Lum weights; the test and c102's
+ print use the page's weights (mouthpage line 453). Run again with that one line changed (b6172/c102shares2.py, c102ladder2.py, their
+ words pushed before the run; outs beside them). MEASURED: the split at each of the 33 px is the same in both runs (0 of 33 differ), so
+ S3 and S4 stand. S2 by the page's weights: the fit stands within 0.5 of 255 at all 33 px. S5 by the page's weights: the outline
+ picture passes Lum 127 at 3 of 16 samples of tooth (128.5, not 129.5); half a px reads 194.3 (not 195.8); a whole px 223.4 (not 225.1).
+ The forecast of c102shares2.words.txt held in each of its parts.

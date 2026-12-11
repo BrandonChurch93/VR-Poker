@@ -1,0 +1,41 @@
+CHECK, seen first: flat white through the grade prints 238.9 219.2 219.2; the page printed 239 219 219 at 23 px.
+CHECK HOLDS (each channel within 1).
+flat black through the grade: 0.0 0.0 0.0; the tooth, flat white in the outline picture, Lum 223.4; the tooth in the parts picture (1 1 0): 242.4 219.3 102.0; the hollow (0 0 1): 0.0 0.0 220.4
+x,y where | tooth skin hollow in sixteenths, the nearest fit and its greatest miss in a channel (of 255) | the next nearest and its miss | Lum lit, Lum paint alone
+774,541 inside     |  6  0 10  miss  0.3 |  6  1  9  miss  9.4 |  63 109
+774,542 inside     |  6  0 10  miss  0.3 |  6  1  9  miss  9.4 |  64 112
+774,543 inside     |  6  0 10  miss  0.3 |  6  1  9  miss  9.4 |  66 115
+774,544 inside     |  5  0 11  miss  0.3 |  5  1 10  miss 12.1 |  62 108
+774,545 inside     |  3  0 13  miss  0.5 |  3  1 12  miss 20.1 |  49  83
+776,532 above      |  0 16  0  miss  0.2 |  0 15  1  miss  2.2 |  67 153
+776,533 above      |  0 16  0  miss  0.2 |  0 15  1  miss  2.2 |  59 150
+776,534 next above |  0 16  0  miss  0.2 |  0 15  1  miss  2.2 |  50 145
+777,532 above      |  0 16  0  miss  0.2 |  0 15  1  miss  2.2 |  67 153
+777,533 above      |  0 16  0  miss  0.2 |  0 15  1  miss  2.2 |  59 150
+777,534 next above |  0 16  0  miss  0.2 |  0 15  1  miss  2.2 |  50 146
+778,532 above      |  0 16  0  miss  0.2 |  0 15  1  miss  2.2 |  66 153
+778,533 above      |  0 16  0  miss  0.2 |  0 15  1  miss  2.2 |  60 151
+778,534 next above |  0 16  0  miss  0.2 |  0 15  1  miss  2.2 |  50 146
+779,532 above      |  0 16  0  miss  0.2 |  0 15  1  miss  2.2 |  70 153
+779,533 above      |  0 16  0  miss  0.2 |  0 15  1  miss  2.2 |  60 151
+779,534 next above |  0 16  0  miss  0.2 |  0 15  1  miss  2.2 |  51 147
+780,533 above      |  0 16  0  miss  0.2 |  0 15  1  miss  2.2 |  62 151
+780,534 next above |  0 16  0  miss  0.2 |  0 15  1  miss  2.2 |  51 147
+781,533 above      |  0 16  0  miss  0.2 |  0 15  1  miss  2.2 |  66 152
+781,534 next above |  0 16  0  miss  0.2 |  0 15  1  miss  2.2 |  53 147
+782,534 next above |  0 16  0  miss  0.2 |  0 15  1  miss  2.2 |  54 147
+783,534 next above |  0 16  0  miss  0.2 |  0 15  1  miss  2.2 |  57 148
+784,534 next above |  0 16  0  miss  0.2 |  0 15  1  miss  2.2 |  59 150
+898,533 next above |  1 15  0  miss  0.4 |  1 14  1  miss  2.2 |  66 156
+899,533 next above |  2 14  0  miss  0.4 |  2 13  1  miss  2.2 |  54 152
+900,532 above      |  0 16  0  miss  0.2 |  0 15  1  miss  2.2 |  63 159
+900,533 next above |  2 14  0  miss  0.4 |  2 13  1  miss  2.2 |  47 151
+902,531 above      |  0 16  0  miss  0.2 |  0 15  1  miss  2.2 |  62 160
+902,532 above      |  0 16  0  miss  0.2 |  0 15  1  miss  2.2 |  44 154
+902,533 next above |  0 16  0  miss  0.2 |  0 15  1  miss  2.2 |  40 153
+905,548 inside     | 12  0  4  miss  0.3 | 12  1  3  miss  3.6 |  56 155
+905,549 inside     | 10  0  6  miss  0.5 | 10  1  5  miss  4.7 |  30 143
+inside (7 px): tooth 3 to 12 sixteenths; skin 0 to 0; hollow 4 to 13; the fit's miss 0.3 to 0.5; fits within 4: 7 of 7
+next above (13 px): tooth 0 to 2 sixteenths; skin 14 to 16; hollow 0 to 0; the fit's miss 0.2 to 0.4; fits within 4: 13 of 13
+above (13 px): tooth 0 to 0 sixteenths; skin 16 to 16; hollow 0 to 0; the fit's miss 0.2 to 0.2; fits within 4: 13 of 13
+all 33: fits within 4 at 33; skin 16 of 16 at 23; tooth 0 at 23
