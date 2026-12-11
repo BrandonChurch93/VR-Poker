@@ -1,0 +1,12 @@
+starts with the cloth inside glass.You: 41 ; held 37 ; never held 4
+starts without: 9 {('bottle_rocket', 'never held', 'glass.You moved on tick 22', 'nothing'): 1, ('darts', 'never held', 'glass.You moved on tick 22', 'nothing'): 1, ('quarters', 'held', 'glass.You moved on tick 17', 'nothing'): 1, ('quarters', 'held', 'glass.You moved on tick 19', 'nothing'): 1, ('quarters', 'held', 'glass.You moved on tick 21', 'nothing'): 1, ('quarters', 'held', 'glass.You moved on tick 22', 'nothing'): 1, ('flare', 'held', 'glass.You moved on tick 16', 'nothing'): 1, ('flare', 'held', 'glass.You moved on tick 19', 'nothing'): 1, ('flare', 'held', 'glass.You moved on tick 21', 'nothing'): 1}
+unbroken (ticks = last - first + 1) in 41 of 41
+ALL 41: the first tick inside 16 to 29; the tick of the deepest 23 to 37
+HELD 37: the hold on tick 29 to 48; the first tick inside is 12 to 23 ticks BEFORE the hold; the deepest is 6 to 15 ticks before the hold (before it in 37 of 37); the last tick inside is 120 to 120 ticks after the hold
+NEVER HELD 4: inside on ticks 21 to 22 to 270 to 270 (249 to 250 ticks)
+  bottle_rocket: held 7, never held 2; first inside 17 to 23; hold 29 to 44; deepest tick 23 to 32; last less hold 120 to 120
+  dice: held 10, never held 0; first inside 19 to 29; hold 32 to 48; deepest tick 25 to 37; last less hold 120 to 120
+  darts: held 9, never held 0; first inside 16 to 23; hold 29 to 44; deepest tick 23 to 33; last less hold 120 to 120
+  quarters: held 6, never held 0; first inside 17 to 24; hold 31 to 47; deepest tick 25 to 32; last less hold 120 to 120
+  flare: held 5, never held 2; first inside 17 to 23; hold 29 to 45; deepest tick 23 to 31; last less hold 120 to 120
+GLASS.YOU MOVED in 9 starts, on tick 16 to 22; held in 7 of them, the move 19 to 22 ticks before the hold; by order: {'bottle_rocket': 1, 'darts': 1, 'quarters': 4, 'flare': 3}
