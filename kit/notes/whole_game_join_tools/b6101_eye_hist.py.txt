@@ -1,0 +1,77 @@
+# B6101 (2): the eyeballs of sal-head.rough.glb, read on the file's blob at each commit of the file's own history
+# on the tip. By git and this reader alone: no checkout, no draw, no test run. One blob on disk at a time.
+# The measure is that of /tmp/eye_read.py (kept as b6098_eye_read.py.txt): a triangle "faces out" when its face
+# normal (by its winding) points away from the middle of the ball's own box.
+import json,struct,sys,subprocess,os,shutil
+TREE='/home/user/workspace/VR-Poker'; TIP='0743e0b4e5e8990add0835022de9bcdd1b7c9ec5'
+F='public/assets/men/sal-head.rough.glb'; TMP='/tmp/eye_hist/blob.glb'; FLOOR=1100
+def git(*a): return subprocess.run(('git','-C',TREE)+a,capture_output=True,check=True,env=dict(os.environ,GIT_NO_LAZY_FETCH='1',TZ='America/Boise')).stdout
+def free(): return shutil.disk_usage('/').free//(1024*1024)
+SZ={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4}
+def read(path):
+    b=open(path,'rb').read()
+    assert struct.unpack_from('<I',b,0)[0]==0x46546c67
+    at=12;js=None;bn=None
+    while at<len(b):
+        ln,kind=struct.unpack_from('<II',b,at); body=b[at+8:at+8+ln]
+        if kind==0x4e4f534a: js=json.loads(body)
+        elif kind==0x004e4942: bn=body
+        at+=8+ln
+    def acc(i):
+        a=js['accessors'][i]; bv=js['bufferViews'][a['bufferView']]; per=SZ[a['type']]; t=a['componentType']
+        w=4 if t in(5126,5125) else 2 if t in(5123,5122) else 1
+        fmt={5126:'f',5125:'I',5123:'H',5122:'h',5121:'B',5120:'b'}[t]
+        stride=bv.get('byteStride',w*per); st=bv.get('byteOffset',0)+a.get('byteOffset',0)
+        return [struct.unpack_from('<'+fmt,bn,st+i*stride+k*w)[0] for i in range(a['count']) for k in range(per)]
+    out=[]
+    for m in js['meshes']:
+        nm=str(m.get('name',''))
+        if 'eyeball' not in nm.lower(): continue
+        prims=[(acc(pr['attributes']['POSITION']),acc(pr['indices'])) for pr in m['primitives']]
+        allP=[x for P,T in prims for x in P]
+        mid=[(min(allP[k::3])+max(allP[k::3]))/2 for k in range(3)]
+        n=0;good=0;bad=[]
+        for pi,(P,T) in enumerate(prims):
+            for t in range(len(T)//3):
+                a,bb,c=T[3*t:3*t+3]
+                A=P[3*a:3*a+3];B=P[3*bb:3*bb+3];C=P[3*c:3*c+3]
+                u=[B[k]-A[k] for k in range(3)]; v=[C[k]-A[k] for k in range(3)]
+                nx=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]]
+                cen=[(A[k]+B[k]+C[k])/3-mid[k] for k in range(3)]
+                n+=1
+                if sum(nx[k]*cen[k] for k in range(3))>0: good+=1
+                else: bad.append(t if len(prims)==1 else (pi,t))
+        out.append((nm,len(m['primitives']),good,n,bad))
+    return len(b),sorted(out)
+rows=[l.split() for l in git('log','--parents','--format=%H %P',TIP,'--',F).decode().split('\n') if l.strip()]
+order=[r[0] for r in rows]; par={r[0]:r[1:] for r in rows}
+only=sys.argv[1:]  # full hashes to read; none = all
+res={}
+print('free before',free(),'MB; commits of the file on the tip:',len(order),flush=True)
+low=free()
+for i,c in enumerate(order):
+    if only and c not in only: continue
+    f=free(); low=min(low,f)
+    if f<FLOOR: print('STOP: free',f,'MB under',FLOOR); break
+    blob=git('rev-parse',c+':'+F).decode().strip()
+    with open(TMP,'wb') as fh: fh.write(git('cat-file','blob',blob))
+    low=min(low,free())
+    try: size,balls=read(TMP); err=None
+    except Exception as e: size=os.path.getsize(TMP); balls=[]; err=repr(e)[:120]
+    os.remove(TMP)
+    meta=git('log','-1','--date=format-local:%b %-d %-I:%M %p','--format=%ad | %s',c).decode().strip()[:110]
+    res[c]=(blob,size,balls,err)
+    s=' ; '.join('%s %d of %d%s'%(nm,g,n,(' not out: %s'%bad[:8]+(' ...' if len(bad)>8 else '')) if bad else '') for nm,np,g,n,bad in balls) if balls else ('NO EYEBALL MESH' if not err else 'READ FAILED '+err)
+    print('%2d %s blob %s %d B | %s | %s'%(i,c,blob[:12],size,s,meta),flush=True)
+print('free after',free(),'MB; lowest seen',low,'MB; blob file left on disk:',os.path.exists(TMP))
+if not only:
+    def ok(c):
+        b=res[c][2]; return bool(b) and all(g==n for nm,np,g,n,bad in b)
+    print('\nSUM: commits read',len(res),'| every ball whole (all triangles facing out):',sum(ok(c) for c in res),'| not whole or no ball:',sum(not ok(c) for c in res))
+    print('COMMITS WHOSE BLOB IS NOT WHOLE WHILE EVERY PARENT OF IT IN THE FILE\'S HISTORY IS WHOLE (or it has none):')
+    for c in order:
+        if not ok(c) and all(ok(p) for p in par[c]): print('  ',c,'parents in the file\'s history:',par[c] or 'none')
+    print('COMMITS WHOSE BLOB IS WHOLE WHILE A PARENT OF IT IS NOT:')
+    for c in order:
+        if ok(c) and any(not ok(p) for p in par[c]): print('  ',c,'parents:',[(p,'whole' if ok(p) else 'not whole') for p in par[c]])
+    json.dump({c:{'blob':res[c][0],'bytes':res[c][1],'balls':[[nm,np,g,n,bad] for nm,np,g,n,bad in res[c][2]],'parents':par[c]} for c in order},open('/tmp/eye_hist/eye_hist.json','w'))
