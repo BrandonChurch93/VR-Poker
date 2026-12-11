@@ -236,6 +236,28 @@ points to a block at its foot. Nothing is built.
     of the lips' box over 10 degrees off at F1.33's peak (715 as
     the file stands); the blink's pair alone 0 of 1,408.
 
+51. Added 3:51 PM MT, by file and by sum, no make: once any shape of the
+    head carries a NORMAL the page's texture of the head's shapes
+    doubles, 13,398,928 B to 26,797,856 B on the fitted film
+    2da45963 (three 0.185.0, WebGLMorphtargets.js). Not read against
+    his records: none of his names the page's memory (sought by rg).
+52. Added 3:51 PM MT, by sum (reader 8d66f630b), film ecafd11e NOT FITTED,
+    F1.33's peak: the seven band points at the +x end shade 30 to 48
+    degrees off as the file stands, 4 to 19 with rows in the laugh's
+    14. Z10 held, Z11 missed. Not in his records (the points are of
+    Dec 11).
+53. Added 3:51 PM MT, a limit, STATED from my z2 record: the sums of 50 to
+    52 are of heads before the join's fit; the fit took out 241 and
+    249 of the smile's pair's raw points with a row and its own 768
+    points carry none but the loop's copies.
+54. Added 3:51 PM MT, No. 17 (the chin line), his record opened by key and
+    checked against the file at 2c1ff4ebe: both forecasts fell. The
+    red is on both tiers (rough 4,090 px, film 3,935); the widest
+    speech carries 4,009 and 3,845 of them, the laugh's peak 81 and
+    90; the look that holds the head level still counts 800 and 789.
+    In B6487_2's paper.
+55. Added 3:51 PM MT: forecasts in all 88 cells, 33 not held, 2 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

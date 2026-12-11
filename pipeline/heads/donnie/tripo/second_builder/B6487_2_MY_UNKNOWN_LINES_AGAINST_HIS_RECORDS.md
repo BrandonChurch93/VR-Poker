@@ -218,3 +218,26 @@ STATED, from no read:
 - F17b: the red cells lie at the pitches that tip the head down,
   on both faces alike; so the pitch, not the face (the jaw's
   drop), parts red from not red.
+
+## No. 17: his record opened by key (3:51 PM MT): both forecasts fell
+
+By file, no run, no draw. chin_before_the_body_on_the_page.json,
+first committed e8318b8d2 (Dec 7, his); 9 commits touch it, 7 his
+and 2 mine (efe9e79b6, 378bdef0b: the film read again). Checked
+by tool against the file as it stood at 2c1ff4ebe: the rough
+cells are his, unchanged (head 0ede6f9a); the film counts are the
+same as his on c79d6710, the head's name is of my re-read on
+ecafd11e. TIER both, NOT FITTED heads on the page's tree.
+- F17a FELL in half: 16 cells a tier (four looks by two faces by
+  two angles): held. Red on rough alone: fell. Rough 4,090
+  counted px, 14 of 16 cells not 0; film 3,935, 12 of 16 not 0.
+- F17b FELL: the face parts it, not the pitch. Widest speech:
+  rough 4,009 of 4,090, film 3,845 of 3,935. The laugh's peak:
+  81 and 90. At 26.3 degrees by look (as the take, cards, you,
+  down): rough speech 821, 806, 800, 1,177; film 771, 757, 789,
+  1,139. The look "you" holds the head 0.78 degrees above level
+  and still counts 800 and 789; "down" (30.0 below) counts most.
+So No. 17's cell is fuller, as read: by his record the jaw's drop
+at the widest speech carries 98 in 100 of the count on both
+tiers; the pitch adds at "down"; the jacket's place is not parted
+there (UNKNOWN still). Nothing mended, nothing moved.

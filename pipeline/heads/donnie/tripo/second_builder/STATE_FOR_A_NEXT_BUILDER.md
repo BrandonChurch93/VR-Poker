@@ -1912,3 +1912,15 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   ecafd11e (715 today), 237 of 444 on rough 0ede6f9a (404
   today); at the ends 115 of 182 and 116 of 165. Forecasts 84
   cells, 30 not held. Not yet mailed (next mail about 4:04 PM).
+- 3:51 PM MT Dec 11: set right: the line above's "next mail about 4:04
+  PM" is wrong, the mail is due 3:58 PM. Since 3:45 PM, words and
+  sums only: the page's shapes' texture doubles (13,398,928 to
+  26,797,856 B on fitted 2da45963) once a shape carries a NORMAL;
+  the seven band points 30 to 48 degrees off, 4 to 19 with rows;
+  a limit: all those sums are of heads NOT FITTED (z2: the fit
+  takes out 241 and 249 of the smile's pair's rows' points).
+  No. 17 read by key in his record: both forecasts fell, the
+  widest speech carries 4,009 of 4,090 rough px and 3,845 of
+  3,935 film px; red on both tiers. Forecasts 88 cells, 33 not
+  held. NOT_MET.md points at the B6551 papers. Nothing built,
+  named, offered or laid; the normals road stays closed.
