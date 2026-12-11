@@ -351,6 +351,21 @@ Prints: kit/notes/sal2/prints/b6058/rows.join.scene.sal.ended-pace.txt, rows.joi
 - No row was written: all three stood already. No row for the take's written length through the puppet exists in these files; the
   one I would write on scratch (a pull and a take asked on one step, the take's length read) I have not written, since B6058 (4)
   takes the mends to their owner and (6) asked the three.
+### 13.1 ADDED 11:33 PM MT: the row not yet written, "the take plays its written length", on scratch. MEASURED
+Words and forecast first: 95fe3ef7, kit/notes/sal2/WORDS.b6058-6-writtenlength.md. The row: kit/notes/sal2/scratch/
+zz.b6058.writtenlength.test.ts; in no test list of the repo; no source changed. On the join in the working tree alone, rough, built
+man seated, one process, one night a run: `WL_SEED=N npx vitest run tests/zz.b6058.writtenlength.test.ts --project unit`.
+Disk 1,637 MB before, 1,637 after (1,636 while it ran); ended 11:33:02 PM. Prints: kit/notes/sal2/prints/b6058/writtenlength.join.seedN.txt.
+| night | exit | colour | the take after keys_lost | ticks, of 72 written | grab, release (ages) | his action before it | forecast |
+|---|---|---|---|---|---|---|---|
+| 3 | 0 | green, 1 of 1 | 4 to 76 | 72 | 29, 58 | idle | held |
+| 7 | 0 | green, 1 of 1 | 2 to 74 | 72 | 29, 58 | idle | held |
+| 11 | 1 | RED, 0 of 1: "(2) the world names the action for its written length: expected 28 to be 72" | 44 to 72 | 28 | 11, 22 | pull in the pot, 4 to 44 | held |
+| 12 | 0 | green, 1 of 1 | 3 to 75 | 72 | 29, 58 | idle | held |
+- The written length is read from the puppet's own list (actionOf("take the keys").seconds([]) x tickHz = 72); the row holds no
+  number of mine. It stops at its first red, so on night 11 its third point (the marks) is not reached; the print carries them.
+- Section 14.4's marks on night 11 (ages 11 and 22) are MEASURED by this print, no longer reckoned.
+- The row is seen red where the short action is. It is on scratch and stays there: B5464, no test line added before the lead's word.
 
 ## 14. ADDED 11:27 PM MT (B6068 (3), (4)): BOTH MARKS, every reader, and one table of the ways. BY FILES and RECKONED; no build
 ### 14.1 What sets the two marks (6a6963ec)

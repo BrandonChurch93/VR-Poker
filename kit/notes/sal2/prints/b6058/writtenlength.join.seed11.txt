@@ -1,0 +1,6 @@
+WL seed 11 keys_lost at 39780; written 72 ticks; the take 44 to 72 after it: 28 ticks; grab at age 11, release at age 22; written marks at ages 29 and 58; his action before it: pull in the pot 4 to 44
+   × the take plays its written length, seed 11 10082ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL   unit  tests/zz.b6058.writtenlength.test.ts > the take plays its written length, seed 11
+AssertionError: (2) the world names the action for its written length: expected 28 to be 72 // Object.is equality
+      Tests  1 failed (1)
