@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """pic_edges.py (B6198): A DIAGRAM AT REST BY SUM of the rows and edges of the test's zone on Sal's film head (blob b0697561), read from the file.
-10 px a mm, drawn at size, no filter. Left: from above (x across, z forward at the bottom). Right: from the side (z forward to the right, y up).
+10 px a mm, drawn at size, no filter. Left: from above (x across, z forward at the TOP; the first run's label said the bottom, which the sum does not bear out). Right: from the side (z forward to the right, y up).
 Nothing posed, nothing of the room drawn; not how anything reads from the seat."""
 import json, struct, hashlib, numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -15,11 +15,11 @@ im = Image.new("RGB", (W, H), (255, 255, 255)); d = ImageDraw.Draw(im)
 try: f = ImageFont.load_default(size=13); fbig = ImageFont.load_default(size=15)
 except TypeError: f = fbig = ImageFont.load_default()
 COL = {0: (150, 150, 150), 2: (205, 190, 120), 3: (225, 140, 170), 4: (230, 120, 20), 5: (120, 20, 30)}; OVER = [(25687, 25694), (25699, 25706)]
-A = lambda q: (8 + (q[0] + 37) * S, TOP + (z1 - q[2]) * S)          # from above: x across, forward at the bottom
+A = lambda q: (8 + (q[0] + 37) * S, TOP + (z1 - q[2]) * S)          # from above: x across, forward at the top
 B = lambda q: (8 + AW + GAP + (q[2] - z0) * S, TOP + (-80.5 - q[1]) * S)  # from the side: forward to the right, up
 d.text((8, 4), "DIAGRAM AT REST BY SUM, read from the file: Sal's film head (blob b0697561), the rows and edges of the test's zone. 10 px a mm, drawn at size, no filter.", fill=(0, 0, 0), font=fbig)
 d.text((8, 24), "Nothing is posed; not a draw of the room; not how anything reads from the seat.", fill=(0, 0, 0), font=fbig)
-d.text((8, 46), "from above: x across, the face's front at the bottom", fill=(0, 0, 0), font=f); d.text((8 + AW + GAP, 46), "from the side: front to the right, up", fill=(0, 0, 0), font=f)
+d.text((8, 46), "from above: x across, the face's front at the top", fill=(0, 0, 0), font=f); d.text((8 + AW + GAP, 46), "from the side: front to the right, up", fill=(0, 0, 0), font=f)
 for V, x0, w, h in ((A, 8, AW, AH), (B, 8 + AW + GAP, BW, BH)):
     d.rectangle((x0, TOP, x0 + w, TOP + h), outline=(190, 190, 190))
     for a, c in E:
@@ -27,7 +27,7 @@ for V, x0, w, h in ((A, 8, AW, AH), (B, 8 + AW + GAP, BW, BH)):
     for r in np.where(zone)[0]:
         x, y = V(P[r]); k = 3 if part[r] == 4 else 1; d.ellipse((x - k, y - k, x + k, y + k), fill=COL.get(int(part[r]), (0, 0, 0)))
     for a, c in OVER: d.line(V(P[a]) + V(P[c]), fill=(220, 0, 0), width=3)
-for (a, c), (dx, dy) in zip(OVER, ((-150, 14), (14, 14))):
+for (a, c), (dx, dy) in zip(OVER, ((-150, 30), (22, 30))):
     x, y = A((P[a] + P[c]) / 2); d.text((x + dx, y + dy), f"{a} to {c}", fill=(220, 0, 0), font=f)
 d.line((8 + 6, TOP + AH - 10, 8 + 6 + 10 * S, TOP + AH - 10), fill=(0, 0, 0), width=2); d.text((8 + 6 + 10 * S + 6, TOP + AH - 18), "10 mm", fill=(0, 0, 0), font=f)
 y = TOP + max(AH, BH) + 10; x = 8
