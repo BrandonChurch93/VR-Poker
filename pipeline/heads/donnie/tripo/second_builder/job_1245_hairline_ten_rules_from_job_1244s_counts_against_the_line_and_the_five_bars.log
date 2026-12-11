@@ -1,0 +1,12 @@
+start 5:54:44 AM free 2712 MB rough 0ede6f9a his 0e612e02 record 6c061e9f
+exit 0 6:02:41 AM free 2712 MB
+SUMMARY x7_four_at_0_the_rest_0p5 [10736, 26286, 10113, 25476] over standing at ['13.3 MIRRORED'] ; bars red [] ; bar 1 {'over3mm': 0, 'over2mm': 751, 'greatestMm': 2.81}
+SUMMARY x1_four_at_0_three_at_0p25_4247_at_0p5 [10679, 26044, 10056, 25277] over standing at [] ; bars red [] ; bar 1 {'over3mm': 0, 'over2mm': 765, 'greatestMm': 2.99}
+SUMMARY x2_as_x1_4247_at_1 [10678, 26032, 10053, 25249] over standing at [] ; bars red [] ; bar 1 {'over3mm': 0, 'over2mm': 742, 'greatestMm': 2.99}
+SUMMARY x3_as_x1_4247_at_0p75 [10681, 26046, 10057, 25261] over standing at [] ; bars red [] ; bar 1 {'over3mm': 0, 'over2mm': 754, 'greatestMm': 2.99}
+SUMMARY x4_as_x1_4222_at_0p125 [10665, 25996, 10043, 25243] over standing at [] ; bars red [1, 5] ; bar 1 {'over3mm': 1, 'over2mm': 768, 'greatestMm': 3.0}
+SUMMARY x5_as_x2_4179_at_0p3 [10686, 26056, 10055, 25260] over standing at [] ; bars red [] ; bar 1 {'over3mm': 0, 'over2mm': 742, 'greatestMm': 2.95}
+SUMMARY x6_four_at_0_4179_0p375_4222_0p125_2550_0p125_4247_1 [10673, 26013, 10054, 25263] over standing at [] ; bars red [] ; bar 1 {'over3mm': 0, 'over2mm': 747, 'greatestMm': 2.99}
+SUMMARY x8_four_at_0_three_at_0p375_4247_at_1 [10710, 26145, 10075, 25327] over standing at ['13.3 MIRRORED'] ; bars red [] ; bar 1 {'over3mm': 0, 'over2mm': 737, 'greatestMm': 2.87}
+SUMMARY x9_all_0p5_but_4247_at_1 [10755, 26402, 10161, 25667] over standing at ['13.3', '13.3 MIRRORED'] ; bars red [] ; bar 1 {'over3mm': 0, 'over2mm': 714, 'greatestMm': 2.81}
+SUMMARY x10_as_x1_4222_at_0 [10645, 25948, 10030, 25206] over standing at [] ; bars red [1, 5] ; bar 1 {'over3mm': 1, 'over2mm': 769, 'greatestMm': 3.01}

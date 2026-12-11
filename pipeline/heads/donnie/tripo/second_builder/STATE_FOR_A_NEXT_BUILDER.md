@@ -1187,3 +1187,29 @@ State at 12:29 PM MT, Dec 9:
   tool (3d59ebb5b) is the one for any next sheet; no sheet without the lead's word.
 - (8) Order: this page, then (7), then (5). Report with MISSES FIRST.
 - My misses he named: I forecast 0 without reading b4's line; one reader was handed the moved rows 2 times.
+
+## 6:03 AM MT, Dec 11: B6186 (the lead, 5:37 AM MT): QH6 CLOSED NOT MET; what was counted after; the three lines for his pick
+- B6176 (7) DONE: sheets/donnie_head_second tip de8ca29448ef2cc395b5d335aa6149b0f8f45ccb (the 8 older pngs out; nothing forced).
+- Rough hairline: THE LINE (2e3f31b59): seat px over 1 mm either way in the hairline box, each of four reads, not more than
+  standing 10,917; 26,305; 10,197; 25,302. The ONE build was spent on QH6 (scratch rough cc88b043, in no commit, laid
+  nowhere): five bars MET on the file, the line MISSED at 13.3 by 109 and mirrored by 393. B6186 (2): by the line the QH6
+  trial is CLOSED NOT MET; the hairline stays NOT MET by name. No job reads that file again: not the fit, not the rows.
+- Step 4 on that file (job 1243) was the one job B6186 (4) allows. Two lines of my forecast missed: the counts I wrote as
+  the file's were the head draw's (file: 13,951 triangles, 7,765 points, 4 draws); values of the parts lids and ears differ
+  in brandons_file_against_a_head_by_part.py though rows moved in the hairline box alone: WHY is UNKNOWN (my guess, not
+  counted: the reader's 6 nearest ROWS tie where rows stand twice at one place). Until it is counted, a difference of a
+  few points between two heads in that reader, in a part where no row moved, is not to be read as the file's.
+- B6186 (5), in memory alone (jobs 1244, 1245; ROUGH_HAIRLINE_ONE_BUILD_WORDS_BARS_FORECAST.md, last three sections): 24
+  rules on the 8 places, a factor for each place. By count five meet the line on all four reads and the five bars; the one
+  with most room on bar 1 is x5 (2509, 3909, 4124, 4134 times 0; 4179 times 0.3; 4222, 2550 times 0.25; 4247 times 1):
+  the line 10,686; 26,056; 10,055; 25,260; bar 1: 0; 742; 2.95 mm; one cell of bar 5 AT its bar. Fitted to its own line;
+  small room. A count, not a file. NO build without the lead's word.
+- B6186 (6): the three NOT MET lines with the most seat px over 3 mm at 26.3 on standing (each by its own reader and box,
+  so not one measure), each with its cheapest next step:
+  1. rough hairline (ours nearer 554, his nearer 1,187 px): the lead's word on x5; then one job (as job 1242, 155 s): the
+     scratch write, the five bars and the line on the file.
+  2. rough brows (his nearer 986 and 603 px; CLOSED NOT MET on paper, its ONE scratch build unspent): the same count as
+     jobs 1244 and 1245 for the brows, a factor for each carrying place against its bars and its line over 1 mm: a copy
+     of the tool for the brows' box and one or two jobs in memory; no build.
+  3. film brows (his nearer 322 and 187 px; no build, B6176 (4)): the 0.24 mm of row 6804 counted by a tool in place of by
+     hand (B6176 (3)): one job in memory; no film byte.

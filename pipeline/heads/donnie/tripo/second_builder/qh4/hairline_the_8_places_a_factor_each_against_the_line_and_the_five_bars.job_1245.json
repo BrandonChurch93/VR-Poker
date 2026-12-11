@@ -1,0 +1,705 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/hairline_a_records_places_with_a_factor_for_each_named_place_against_the_line_and_the_five_bars.py",
+ "says": "B6186 (5): rules on the 8 carrying places of QH4, a factor for each place; counts in memory; no file, no build",
+ "checkout": {
+  "commit": "42e81d4de54beac1601072f53be16d747d46c269",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f"
+ },
+ "in": {
+  "path": "/dev/shm/t/w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+ },
+ "places": {
+  "file": "hairline_qh4_float32.json",
+  "sha256": "6c061e9f2cf23b313dc1bf6f9a7e890746369c84d793061318d6ef41339f1e02"
+ },
+ "records": [
+  {
+   "file": "o2S.film.open.png.record.json",
+   "sha256": "8fe76d817f2966b94319b68d8bb3eca1039ee25570b50dd6913466f3db48a5b1"
+  },
+  {
+   "file": "o2S.film.open.13.png.record.json",
+   "sha256": "3b1c4b59d4efd404ae5773d4de6b0c652557137b112bad08e4777b4064f07d5c"
+  }
+ ],
+ "hisSeenPointsStanding": {
+  "hisSeenPoints": 92432,
+  "medianMm": 0.5,
+  "p95Mm": 1.45,
+  "greatestMm": 3.44,
+  "over1mm": 15223,
+  "over2mm": 1231,
+  "over3mm": 29
+ },
+ "standingLine": {
+  "26.3": 10917,
+  "13.3": 26305,
+  "26.3 MIRRORED": 10197,
+  "13.3 MIRRORED": 25302
+ },
+ "theRecordWhole": {
+  "theLine": {
+   "26.3": {
+    "now": 10932,
+    "standing": 10917,
+    "overStanding": true
+   },
+   "13.3": {
+    "now": 27125,
+    "standing": 26305,
+    "overStanding": true
+   },
+   "26.3 MIRRORED": {
+    "now": 10320,
+    "standing": 10197,
+    "overStanding": true
+   },
+   "13.3 MIRRORED": {
+    "now": 26333,
+    "standing": 25302,
+    "overStanding": true
+   }
+  },
+  "barsRedByTheCounts": []
+ },
+ "rules": [
+  {
+   "rule": "x7_four_at_0_the_rest_0p5",
+   "factorOfEachNamedPlace": {
+    "2509": 0.0,
+    "3909": 0.0,
+    "4124": 0.0,
+    "4134": 0.0,
+    "4179": 0.5,
+    "4222": 0.5,
+    "2550": 0.5,
+    "4247": 0.5
+   },
+   "pointsMoved": 32,
+   "theLineSeatPxOver1mmEitherWay": {
+    "26.3": {
+     "now": 10736,
+     "standing": 10917,
+     "overStanding": false
+    },
+    "13.3": {
+     "now": 26286,
+     "standing": 26305,
+     "overStanding": false
+    },
+    "26.3 MIRRORED": {
+     "now": 10113,
+     "standing": 10197,
+     "overStanding": false
+    },
+    "13.3 MIRRORED": {
+     "now": 25476,
+     "standing": 25302,
+     "overStanding": true
+    }
+   },
+   "theLineReadsOverStanding": [
+    "13.3 MIRRORED"
+   ],
+   "barsRedByTheCounts": [],
+   "bar1": {
+    "over3mm": 0,
+    "over2mm": 751,
+    "greatestMm": 2.81
+   },
+   "greatestMoveMm": 1.419,
+   "cellsOver3mm": {
+    "26.3": [
+     540,
+     1092
+    ],
+    "13.3": [
+     2145,
+     3187
+    ],
+    "26.3 MIRRORED": [
+     481,
+     1212
+    ],
+    "13.3 MIRRORED": [
+     1901,
+     3342
+    ]
+   }
+  },
+  {
+   "rule": "x1_four_at_0_three_at_0p25_4247_at_0p5",
+   "factorOfEachNamedPlace": {
+    "2509": 0.0,
+    "3909": 0.0,
+    "4124": 0.0,
+    "4134": 0.0,
+    "4179": 0.25,
+    "4222": 0.25,
+    "2550": 0.25,
+    "4247": 0.5
+   },
+   "pointsMoved": 32,
+   "theLineSeatPxOver1mmEitherWay": {
+    "26.3": {
+     "now": 10679,
+     "standing": 10917,
+     "overStanding": false
+    },
+    "13.3": {
+     "now": 26044,
+     "standing": 26305,
+     "overStanding": false
+    },
+    "26.3 MIRRORED": {
+     "now": 10056,
+     "standing": 10197,
+     "overStanding": false
+    },
+    "13.3 MIRRORED": {
+     "now": 25277,
+     "standing": 25302,
+     "overStanding": false
+    }
+   },
+   "theLineReadsOverStanding": [],
+   "barsRedByTheCounts": [],
+   "bar1": {
+    "over3mm": 0,
+    "over2mm": 765,
+    "greatestMm": 2.99
+   },
+   "greatestMoveMm": 1.419,
+   "cellsOver3mm": {
+    "26.3": [
+     545,
+     1092
+    ],
+    "13.3": [
+     2163,
+     3186
+    ],
+    "26.3 MIRRORED": [
+     482,
+     1205
+    ],
+    "13.3 MIRRORED": [
+     1910,
+     3314
+    ]
+   }
+  },
+  {
+   "rule": "x2_as_x1_4247_at_1",
+   "factorOfEachNamedPlace": {
+    "2509": 0.0,
+    "3909": 0.0,
+    "4124": 0.0,
+    "4134": 0.0,
+    "4179": 0.25,
+    "4222": 0.25,
+    "2550": 0.25,
+    "4247": 1.0
+   },
+   "pointsMoved": 32,
+   "theLineSeatPxOver1mmEitherWay": {
+    "26.3": {
+     "now": 10678,
+     "standing": 10917,
+     "overStanding": false
+    },
+    "13.3": {
+     "now": 26032,
+     "standing": 26305,
+     "overStanding": false
+    },
+    "26.3 MIRRORED": {
+     "now": 10053,
+     "standing": 10197,
+     "overStanding": false
+    },
+    "13.3 MIRRORED": {
+     "now": 25249,
+     "standing": 25302,
+     "overStanding": false
+    }
+   },
+   "theLineReadsOverStanding": [],
+   "barsRedByTheCounts": [],
+   "bar1": {
+    "over3mm": 0,
+    "over2mm": 742,
+    "greatestMm": 2.99
+   },
+   "greatestMoveMm": 1.419,
+   "cellsOver3mm": {
+    "26.3": [
+     545,
+     1089
+    ],
+    "13.3": [
+     2163,
+     3166
+    ],
+    "26.3 MIRRORED": [
+     482,
+     1195
+    ],
+    "13.3 MIRRORED": [
+     1910,
+     3278
+    ]
+   }
+  },
+  {
+   "rule": "x3_as_x1_4247_at_0p75",
+   "factorOfEachNamedPlace": {
+    "2509": 0.0,
+    "3909": 0.0,
+    "4124": 0.0,
+    "4134": 0.0,
+    "4179": 0.25,
+    "4222": 0.25,
+    "2550": 0.25,
+    "4247": 0.75
+   },
+   "pointsMoved": 32,
+   "theLineSeatPxOver1mmEitherWay": {
+    "26.3": {
+     "now": 10681,
+     "standing": 10917,
+     "overStanding": false
+    },
+    "13.3": {
+     "now": 26046,
+     "standing": 26305,
+     "overStanding": false
+    },
+    "26.3 MIRRORED": {
+     "now": 10057,
+     "standing": 10197,
+     "overStanding": false
+    },
+    "13.3 MIRRORED": {
+     "now": 25261,
+     "standing": 25302,
+     "overStanding": false
+    }
+   },
+   "theLineReadsOverStanding": [],
+   "barsRedByTheCounts": [],
+   "bar1": {
+    "over3mm": 0,
+    "over2mm": 754,
+    "greatestMm": 2.99
+   },
+   "greatestMoveMm": 1.419,
+   "cellsOver3mm": {
+    "26.3": [
+     545,
+     1090
+    ],
+    "13.3": [
+     2163,
+     3175
+    ],
+    "26.3 MIRRORED": [
+     482,
+     1201
+    ],
+    "13.3 MIRRORED": [
+     1910,
+     3294
+    ]
+   }
+  },
+  {
+   "rule": "x4_as_x1_4222_at_0p125",
+   "factorOfEachNamedPlace": {
+    "2509": 0.0,
+    "3909": 0.0,
+    "4124": 0.0,
+    "4134": 0.0,
+    "4179": 0.25,
+    "4222": 0.125,
+    "2550": 0.25,
+    "4247": 0.5
+   },
+   "pointsMoved": 32,
+   "theLineSeatPxOver1mmEitherWay": {
+    "26.3": {
+     "now": 10665,
+     "standing": 10917,
+     "overStanding": false
+    },
+    "13.3": {
+     "now": 25996,
+     "standing": 26305,
+     "overStanding": false
+    },
+    "26.3 MIRRORED": {
+     "now": 10043,
+     "standing": 10197,
+     "overStanding": false
+    },
+    "13.3 MIRRORED": {
+     "now": 25243,
+     "standing": 25302,
+     "overStanding": false
+    }
+   },
+   "theLineReadsOverStanding": [],
+   "barsRedByTheCounts": [
+    1,
+    5
+   ],
+   "bar1": {
+    "over3mm": 1,
+    "over2mm": 768,
+    "greatestMm": 3.0
+   },
+   "greatestMoveMm": 1.419,
+   "cellsOver3mm": {
+    "26.3": [
+     545,
+     1092
+    ],
+    "13.3": [
+     2164,
+     3186
+    ],
+    "26.3 MIRRORED": [
+     483,
+     1205
+    ],
+    "13.3 MIRRORED": [
+     1912,
+     3313
+    ]
+   }
+  },
+  {
+   "rule": "x5_as_x2_4179_at_0p3",
+   "factorOfEachNamedPlace": {
+    "2509": 0.0,
+    "3909": 0.0,
+    "4124": 0.0,
+    "4134": 0.0,
+    "4179": 0.3,
+    "4222": 0.25,
+    "2550": 0.25,
+    "4247": 1.0
+   },
+   "pointsMoved": 32,
+   "theLineSeatPxOver1mmEitherWay": {
+    "26.3": {
+     "now": 10686,
+     "standing": 10917,
+     "overStanding": false
+    },
+    "13.3": {
+     "now": 26056,
+     "standing": 26305,
+     "overStanding": false
+    },
+    "26.3 MIRRORED": {
+     "now": 10055,
+     "standing": 10197,
+     "overStanding": false
+    },
+    "13.3 MIRRORED": {
+     "now": 25260,
+     "standing": 25302,
+     "overStanding": false
+    }
+   },
+   "theLineReadsOverStanding": [],
+   "barsRedByTheCounts": [],
+   "bar1": {
+    "over3mm": 0,
+    "over2mm": 742,
+    "greatestMm": 2.95
+   },
+   "greatestMoveMm": 1.419,
+   "cellsOver3mm": {
+    "26.3": [
+     545,
+     1089
+    ],
+    "13.3": [
+     2162,
+     3166
+    ],
+    "26.3 MIRRORED": [
+     482,
+     1195
+    ],
+    "13.3 MIRRORED": [
+     1909,
+     3283
+    ]
+   }
+  },
+  {
+   "rule": "x6_four_at_0_4179_0p375_4222_0p125_2550_0p125_4247_1",
+   "factorOfEachNamedPlace": {
+    "2509": 0.0,
+    "3909": 0.0,
+    "4124": 0.0,
+    "4134": 0.0,
+    "4179": 0.375,
+    "4222": 0.125,
+    "2550": 0.125,
+    "4247": 1.0
+   },
+   "pointsMoved": 32,
+   "theLineSeatPxOver1mmEitherWay": {
+    "26.3": {
+     "now": 10673,
+     "standing": 10917,
+     "overStanding": false
+    },
+    "13.3": {
+     "now": 26013,
+     "standing": 26305,
+     "overStanding": false
+    },
+    "26.3 MIRRORED": {
+     "now": 10054,
+     "standing": 10197,
+     "overStanding": false
+    },
+    "13.3 MIRRORED": {
+     "now": 25263,
+     "standing": 25302,
+     "overStanding": false
+    }
+   },
+   "theLineReadsOverStanding": [],
+   "barsRedByTheCounts": [],
+   "bar1": {
+    "over3mm": 0,
+    "over2mm": 747,
+    "greatestMm": 2.99
+   },
+   "greatestMoveMm": 1.419,
+   "cellsOver3mm": {
+    "26.3": [
+     544,
+     1089
+    ],
+    "13.3": [
+     2163,
+     3166
+    ],
+    "26.3 MIRRORED": [
+     482,
+     1198
+    ],
+    "13.3 MIRRORED": [
+     1910,
+     3290
+    ]
+   }
+  },
+  {
+   "rule": "x8_four_at_0_three_at_0p375_4247_at_1",
+   "factorOfEachNamedPlace": {
+    "2509": 0.0,
+    "3909": 0.0,
+    "4124": 0.0,
+    "4134": 0.0,
+    "4179": 0.375,
+    "4222": 0.375,
+    "2550": 0.375,
+    "4247": 1.0
+   },
+   "pointsMoved": 32,
+   "theLineSeatPxOver1mmEitherWay": {
+    "26.3": {
+     "now": 10710,
+     "standing": 10917,
+     "overStanding": false
+    },
+    "13.3": {
+     "now": 26145,
+     "standing": 26305,
+     "overStanding": false
+    },
+    "26.3 MIRRORED": {
+     "now": 10075,
+     "standing": 10197,
+     "overStanding": false
+    },
+    "13.3 MIRRORED": {
+     "now": 25327,
+     "standing": 25302,
+     "overStanding": true
+    }
+   },
+   "theLineReadsOverStanding": [
+    "13.3 MIRRORED"
+   ],
+   "barsRedByTheCounts": [],
+   "bar1": {
+    "over3mm": 0,
+    "over2mm": 737,
+    "greatestMm": 2.87
+   },
+   "greatestMoveMm": 1.419,
+   "cellsOver3mm": {
+    "26.3": [
+     542,
+     1089
+    ],
+    "13.3": [
+     2158,
+     3166
+    ],
+    "26.3 MIRRORED": [
+     481,
+     1198
+    ],
+    "13.3 MIRRORED": [
+     1905,
+     3290
+    ]
+   }
+  },
+  {
+   "rule": "x9_all_0p5_but_4247_at_1",
+   "factorOfEachNamedPlace": {
+    "2509": 0.5,
+    "3909": 0.5,
+    "4124": 0.5,
+    "4134": 0.5,
+    "4179": 0.5,
+    "4222": 0.5,
+    "2550": 0.5,
+    "4247": 1.0
+   },
+   "pointsMoved": 36,
+   "theLineSeatPxOver1mmEitherWay": {
+    "26.3": {
+     "now": 10755,
+     "standing": 10917,
+     "overStanding": false
+    },
+    "13.3": {
+     "now": 26402,
+     "standing": 26305,
+     "overStanding": true
+    },
+    "26.3 MIRRORED": {
+     "now": 10161,
+     "standing": 10197,
+     "overStanding": false
+    },
+    "13.3 MIRRORED": {
+     "now": 25667,
+     "standing": 25302,
+     "overStanding": true
+    }
+   },
+   "theLineReadsOverStanding": [
+    "13.3",
+    "13.3 MIRRORED"
+   ],
+   "barsRedByTheCounts": [],
+   "bar1": {
+    "over3mm": 0,
+    "over2mm": 714,
+    "greatestMm": 2.81
+   },
+   "greatestMoveMm": 1.419,
+   "cellsOver3mm": {
+    "26.3": [
+     538,
+     1094
+    ],
+    "13.3": [
+     2147,
+     3180
+    ],
+    "26.3 MIRRORED": [
+     482,
+     1200
+    ],
+    "13.3 MIRRORED": [
+     1903,
+     3301
+    ]
+   }
+  },
+  {
+   "rule": "x10_as_x1_4222_at_0",
+   "factorOfEachNamedPlace": {
+    "2509": 0.0,
+    "3909": 0.0,
+    "4124": 0.0,
+    "4134": 0.0,
+    "4179": 0.25,
+    "4222": 0.0,
+    "2550": 0.25,
+    "4247": 0.5
+   },
+   "pointsMoved": 31,
+   "theLineSeatPxOver1mmEitherWay": {
+    "26.3": {
+     "now": 10645,
+     "standing": 10917,
+     "overStanding": false
+    },
+    "13.3": {
+     "now": 25948,
+     "standing": 26305,
+     "overStanding": false
+    },
+    "26.3 MIRRORED": {
+     "now": 10030,
+     "standing": 10197,
+     "overStanding": false
+    },
+    "13.3 MIRRORED": {
+     "now": 25206,
+     "standing": 25302,
+     "overStanding": false
+    }
+   },
+   "theLineReadsOverStanding": [],
+   "barsRedByTheCounts": [
+    1,
+    5
+   ],
+   "bar1": {
+    "over3mm": 1,
+    "over2mm": 769,
+    "greatestMm": 3.01
+   },
+   "greatestMoveMm": 1.419,
+   "cellsOver3mm": {
+    "26.3": [
+     545,
+     1092
+    ],
+    "13.3": [
+     2166,
+     3186
+    ],
+    "26.3 MIRRORED": [
+     483,
+     1204
+    ],
+    "13.3 MIRRORED": [
+     1918,
+     3312
+    ]
+   }
+  }
+ ]
+}

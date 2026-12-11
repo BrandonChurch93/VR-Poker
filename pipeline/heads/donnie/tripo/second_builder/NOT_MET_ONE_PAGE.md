@@ -274,3 +274,12 @@ read on the built file (NOT_MET.md, 3:14 AM, Dec 10) held the same 7,117 from 7,
 (1b4c5dd88). MEASURED on the two files (job 1239, f1f90a51b): one point's seen differs between the standing film and the
 scratch b4, row 6804. Nothing built; the film's brows stay NOT MET by name. Every red and whose word it waits on:
 WHERE_EACH_RED_STANDS_AND_WHOSE_WORD_IT_WAITS_ON.md.
+
+## 6:03 AM MT, Dec 11: item 4, the rough hairline, after B6176 and B6186 (numbers copied from ROUGH_HAIRLINE_ONE_BUILD_WORDS_BARS_FORECAST.md)
+THE LINE stands (B6186 (2)): seat px over 1 mm either way in the hairline box, each of four reads, not more than standing
+(10,917; 26,305; 10,197; 25,302). The ONE build was spent on QH6: five bars MET on the file; the line MISSED at 13.3 by
+109 and mirrored by 393: CLOSED NOT MET; the file (cc88b043) on scratch, in no commit, laid nowhere. Counted after, in
+memory alone (jobs 1244, 1245): of 24 rules with a factor for each of the 8 places, five meet the line and the five bars
+by count; the one with most room on bar 1 (x5) reads 10,686; 26,056; 10,055; 25,260; bar 1: 0; 742; 2.95 mm; one cell of
+bar 5 at its bar. It is fitted to its own line and its room is small. Not built; no build without the lead's word. The
+hairline stays NOT MET by name.

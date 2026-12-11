@@ -505,3 +505,46 @@ Forecast (by my sums of the table above; the places are not far apart, so a sum 
 - x9: 13.3 mirrored under QH6's 25,695.
 - x10: red on bar 5.
 - of the ten, at least one meets the line on all four reads with no bar red. If none does, I say so in one line.
+
+## 6:03 AM MT, Dec 11: B6186 (5), the second count is read: BY COUNT FIVE RULES MEET THE LINE AND THE FIVE BARS (job 1245, 477 s, disk low 2,712 MB free)
+MEASURED as counts in memory from commit 42e81d4de with 0 files differing (report
+qh4/hairline_the_8_places_a_factor_each_against_the_line_and_the_five_bars.job_1245.json; the log beside the job file). The
+record whole (QH4) read no bar red, as its own.
+REDS I DID NOT FORETELL, FIRST: x4 reads red on bars 1 and 5 (1 of his points over 3 mm, 3.00 mm; the mirrored 26.3 cell 483
+against 482); I made no forecast for x4. x10 reads red on bar 1 as well as on bar 5 (3.01 mm; 483); I foretold bar 5 alone.
+Standing line: 10,917; 26,305; 10,197; 25,302.
+
+| rule | the line | over standing at | bars red | bar 1: over 3 mm; over 2 mm; greatest |
+|---|---|---|---|---|
+| x7 | 10,736; 26,286; 10,113; 25,476 | 13.3 mirrored | none | 0; 751; 2.81 mm |
+| x1 | 10,679; 26,044; 10,056; 25,277 | none | none | 0; 765; 2.99 mm |
+| x2 | 10,678; 26,032; 10,053; 25,249 | none | none | 0; 742; 2.99 mm |
+| x3 | 10,681; 26,046; 10,057; 25,261 | none | none | 0; 754; 2.99 mm |
+| x4 | 10,665; 25,996; 10,043; 25,243 | none | 1, 5 | 1; 768; 3.00 mm |
+| x5 | 10,686; 26,056; 10,055; 25,260 | none | none | 0; 742; 2.95 mm |
+| x6 | 10,673; 26,013; 10,054; 25,263 | none | none | 0; 747; 2.99 mm |
+| x8 | 10,710; 26,145; 10,075; 25,327 | 13.3 mirrored | none | 0; 737; 2.87 mm |
+| x9 | 10,755; 26,402; 10,161; 25,667 | 13.3; 13.3 mirrored | none | 0; 714; 2.81 mm |
+| x10 | 10,645; 25,948; 10,030; 25,206 | none | 1, 5 | 1; 769; 3.01 mm |
+
+My forecast, line by line: x7 no bar red, over at 13.3 mirrored near 25,476, met at 13.3 near 26,286: HELD (25,476 and
+26,286). x1: 13.3 met; 13.3 mirrored within 40 px of standing; bar 1's greatest 2.99 mm or over: HELD (25,277, under by
+25, my subtraction; 2.99 mm). x9 under QH6 at 13.3 mirrored: HELD (25,667). x10 red on bar 5: HELD, and red on bar 1 too,
+NOT foretold. At least one of the ten meets the line on all four with no bar red: HELD: x1, x2, x3, x5, x6.
+
+THE ANSWER TO B6186 (5): by count, YES. Not by side: the places part by which bar their taking out turns red, not by the
+side of the middle line they stand on. The rule with the most room on bar 1, WORDED (x5): QH4; then of its 8 carrying
+places, 2509, 3909, 4124 and 4134 keep the standing place (times 0); 4179 times 0.3; 4222 and 2550 times 0.25; 4247 keeps
+QH4's move (times 1). MEASURED as a count in memory, held as float32: 32 points moved at 29 places; greatest move 1.419 mm,
+none over 1.5 mm, none outside the box; 142 triangles with a moved corner, 13 states read: turned over 0, newly against
+their points' normals 0, of area 0: 0, places split 0.
+- THE LINE: 10,686; 26,056; 10,055; 25,260 against 10,917; 26,305; 10,197; 25,302: under by 231; 249; 142; 42 (my
+  subtraction).
+- Bar 1: over 3 mm 0; over 2 mm 742 (standing 1,231); greatest 2.95 mm against 3.00.
+- Bar 4: 545; 1,089; 2,162; 3,166 against 554; 1,187; 2,209; 3,366. Bar 5: 482; 1,195; 1,909; 3,283 against 482; 1,281;
+  1,921; 3,488: the mirrored 26.3 cell of ours nearer stands AT its bar (room 0), as in QH6.
+WHAT IT RISKS, said plainly: the factors were CHOSEN FROM COUNTS ON THE SAME FOUR READS the line is read on, so the rule is
+fitted to its own line; its room is small (42 px of 25,302 at 13.3 mirrored; 0.05 mm on bar 1; 0 px on one cell of bar 5);
+the neighbours x4 and x10, one factor apart, read red on bars 1 and 5. For QH6 the count and the written file did not
+part; whether they part here is UNKNOWN. What a reader sees at 1x is UNKNOWN. It is a count, not a file. The ONE build is
+spent; NO build comes of this without the lead's word. Nothing is named, offered or placed.
