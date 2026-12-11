@@ -17,3 +17,17 @@ Not a forecast, because I hold the numbers already from section 7's print: Y(fir
 What it cannot tell: the row's read place is the top of red less blue in the picture, the row's place by sum is v 0.1708 between
 two rings; a shift between the two that is the same on all stretches goes into Y - X whole. So (Z1) carries that shift; (Z2) does not.
 It is a sum on a print and on corners: BY SUM, not MEASURED, and it calls no bar.
+
+## Added 04:14 MT, before the second sum (zero_stretch_b.py) is run
+
+The first sum is in (t_zero_stretch.txt); its reading is written in the paper's section 8, misses by name. It showed one thing I must
+test before I write more: sections 2 and 6 took the median over the ring's CORNERS in each stretch, and the corners bunch where the
+cuff turns from the eye (12 in one stretch, 6 in the next), while the tool weighs each 1 px COLUMN alike. By columns the standing
+tree's first row lies, from the foot's ring, first against the middle +0.0163 W rough right and +0.0176 W film right, last against
+the middle +0.0102 W rough left and +0.0102 W film left (seen already; no forecast).
+
+The second sum: the same by columns on the seam build be0330db, its corners placed by arithmetic as way_seen_e.py places them
+(the standing seen place moved by the corner's move on the page through the cloth's local map). Forecast for the build's four pairs:
+- (Z4) each lies between -0.008 and +0.004 W;
+- (Z5) each lies below the standing tree's number above by 0.006 W or more.
+The build's read was -0.002, -0.003, -0.003, -0.004 W by the old tool. BY SUM, not MEASURED; it calls no bar.

@@ -1,0 +1,16 @@
+rough right first : X 24.0 px (tops read: 24.0, 40.5); Y 24.2 px; the foot's ring lies +0.2 px to the sleeve's side of this stretch's own zero
+rough right middle: X 19.0 px (tops read: 19.0, 22.0, 34.5, 39.0); Y 20.5 px; the foot's ring lies +1.5 px to the sleeve's side of this stretch's own zero
+rough right last  : X 28.5 px (tops read: 28.5, 34.5); Y 21.9 px; the foot's ring lies -6.6 px to the sleeve's side of this stretch's own zero
+   spread of Y - X over the three: 8.1 px = 0.0360 W | X against the middle's: first +0.0222 W, last +0.0422 W | Y against the middle's: first +0.0163 W, last +0.0063 W
+rough left first : X 33.5 px (tops read: 33.5, 41.5); Y 20.0 px; the foot's ring lies -13.5 px to the sleeve's side of this stretch's own zero
+rough left middle: X 20.5 px (tops read: 20.5, 25.5, 36.5, 42.5); Y 22.4 px; the foot's ring lies +1.9 px to the sleeve's side of this stretch's own zero
+rough left last  : X 23.5 px (tops read: 23.5, 26.5, 36.0, 44.5); Y 24.7 px; the foot's ring lies +1.2 px to the sleeve's side of this stretch's own zero
+   spread of Y - X over the three: 15.4 px = 0.0682 W | X against the middle's: first +0.0578 W, last +0.0133 W | Y against the middle's: first -0.0105 W, last +0.0102 W
+film right first : X 23.5 px (tops read: 23.5, 39.5); Y 24.3 px; the foot's ring lies +0.8 px to the sleeve's side of this stretch's own zero
+film right middle: X 19.0 px (tops read: 19.0, 34.5, 39.0); Y 20.3 px; the foot's ring lies +1.3 px to the sleeve's side of this stretch's own zero
+film right last  : X 33.5 px (tops read: 33.5); Y 21.5 px; the foot's ring lies -12.0 px to the sleeve's side of this stretch's own zero
+   spread of Y - X over the three: 13.4 px = 0.0594 W | X against the middle's: first +0.0200 W, last +0.0644 W | Y against the middle's: first +0.0176 W, last +0.0051 W
+film left first : X 34.5 px (tops read: 34.5, 36.5, 39.5, 42.5); Y 19.6 px; the foot's ring lies -14.9 px to the sleeve's side of this stretch's own zero
+film left middle: X 24.5 px (tops read: 24.5, 36.5, 42.0); Y 22.4 px; the foot's ring lies -2.1 px to the sleeve's side of this stretch's own zero
+film left last  : X 22.5 px (tops read: 22.5, 25.5, 37.5, 42.5); Y 24.7 px; the foot's ring lies +2.2 px to the sleeve's side of this stretch's own zero
+   spread of Y - X over the three: 17.2 px = 0.0762 W | X against the middle's: first +0.0444 W, last -0.0089 W | Y against the middle's: first -0.0127 W, last +0.0102 W
