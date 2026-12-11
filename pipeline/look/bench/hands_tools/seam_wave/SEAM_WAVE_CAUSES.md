@@ -350,3 +350,43 @@ What it settles and what it does not:
 4. Not settled: the standing left cuffs (the sum misses the read by 0.006 W with the zero's shift taken off); the four pairs
    the bar does not read; a second draw of one tree.
 It calls no bar. (SW2) stays NOT MET by name.
+
+## 11. Added 04:36 MT: read (b) (B6158 (4)): the build's held still read on lines carried over, not found anew
+
+read_b.py, t_read_b.txt (rb_raw_*.txt, rb_rawg_*.txt: the tools' own prints); forecast READ_B_FORECAST.md pushed first.
+Arithmetic on held stills and placed corners; nothing drawn. Disk 5,043 MB before, at the low and after. The old tool's numbers
+are "by the old tool" and no measure of the row (B6122 (2)); the one rule is a candidate. Nothing is called by either.
+
+Against the forecast:
+- (B1) control, the standing still read here equals the held print: 24 of 24 stretch prints. As forecast.
+- (B2) forecast: carried against anew within 0.010 on 36 of 48 and within 0.030 on all. MISSED: within 0.010 on 17, within
+  0.030 on 36, the greatest 0.066 (rough right first, the rim by the one rule: 1.326 anew, 1.392 carried).
+- (B3) forecast: at least four of the six falls stay over 0.02. MISSED: one stays.
+- (B4) forecast: 4 to 8 fall and 16 to 24 rise by over 0.02. MISSED: 2 fall, 29 rise. (Found anew this script counts 6 and
+  19; section 3 said 20: one number sits at 0.020.)
+
+The six falls, standing -> build, line found anew, then line carried:
+| stretch, number, tool | found anew | carried |
+|---|---|---|
+| film left first, last 3 px, by the old tool | -0.029 | -0.026 |
+| film left first, last 3 px, by the one rule | -0.035 | -0.020 |
+| film left first, rim, by the one rule | -0.029 | -0.019 |
+| film left middle, rim, by the old tool | -0.023 | -0.015 |
+| film left middle, rim, by the one rule | -0.024 | +0.007 |
+| rough right middle, rim, by the one rule | -0.034 | +0.004 |
+One new fall over 0.02 on carried lines: rough left last, last 3 px, by the old tool, -0.022 (found anew it read +0.019).
+
+What it says:
+1. The same still, read on two lines, gives numbers up to 0.066 apart. Median size of that difference: rim 0.017 by the old
+   tool and 0.030 by the one rule; last 3 px 0.016 and 0.012. On the right cuffs the two lines lie 1.4 px apart at most (0.7 px
+   at most on 14 of 16 points) and the numbers still differ by up to 0.066. So the read by stretches hangs on where the line is
+   laid by more than the 0.02 I allowed and more than every fall read. The one rule does not mend that: it is the worse on the rim.
+2. Of the six falls, two (film left middle and rough right middle, by the one rule) turn to rises on carried lines: they were
+   the line. Film left first reads lower on both lines by both tools, all four numbers, -0.019 to -0.035: that one stretch
+   is lower by about 0.02 to 0.03 however the line is laid. Whether that is the build's light on the hem there (the normals
+   turn most on film left, section 2) or still the measure: UNKNOWN; 0.02 is inside the 0.066.
+3. So (SW6) cannot be read MET or NOT MET by this measure on a build that moves the hem: the line's part is as large as the
+   thing read. It stays NOT MET by name, as ruled. The measure's repeat on a line laid again is now a number: up to 0.066 on
+   a stretch of about 60 px. The whole line's read (rim and last 3 px on about 210 px) was not read here.
+What stays UNKNOWN: the same on the whole lines; a second draw of one tree; why 0.7 px of line moves a rim by 0.066 (the
+curve of the second order through three points, the normal's turn, or the 0.045 W window's end: not looked into).
