@@ -1,0 +1,47 @@
+6:41:41 AM before the second read (one mend: the sparse list followed): root 780 MB, /dev/shm 2614 MB, load 0.04, memory 5422 MB
+== the control: 5,378,748 B, sha256 120129b402d5b89f; json 62,788 B; the bin starts at byte 62,816 and is 5,315,932 B
+   jawOpen: mesh 3, draw 0, shape 17 of 70; accessor 54: VEC3, componentType 5126, count 26,221, sparse True, min and max written (True, True)
+   view 79: offset in the bin 3,383,204, length 52,788, 12 B a row; the accessor's own offset 0
+   row 25694: file bytes 3,493,252..3,493,263 (in the bin 3,430,436): 8d 56 2a 3a ca bb bb bc 7a da 09 bc = [0.6498, -22.9167, -8.4139] mm
+   row 25706: file bytes 3,493,396..3,493,407 (in the bin 3,430,580): f7 06 64 39 f7 04 bd bc ea 96 07 bc = [0.2175, -23.0737, -8.2757] mm
+   the sparse record: {"count": 4399, "indices": {"bufferView": 78, "componentType": 5123}, "values": {"bufferView": 79}}; the list of rows: view 78, offset in the bin 3,374,404, 2 B a row; rows 25694 and 25706 are entries 3936 and 3948 of 4399 (from 0), their row numbers at file bytes 3,445,092 and 3,445,116
+   the accessor's min [-0.006341647822409868, -0.0258844792842865, -0.01644456759095192] and max [0.007788124028593302, 0.012348771095275879, 0.0]
+== the refit: 5,378,748 B, sha256 6890be1a1ab7a009; json 62,788 B; the bin starts at byte 62,816 and is 5,315,932 B
+   jawOpen: mesh 3, draw 0, shape 17 of 70; accessor 54: VEC3, componentType 5126, count 26,221, sparse True, min and max written (True, True)
+   view 79: offset in the bin 3,383,204, length 52,788, 12 B a row; the accessor's own offset 0
+   row 25694: file bytes 3,493,252..3,493,263 (in the bin 3,430,436): 73 bf 51 3a 39 04 ba bc f6 73 0f bc = [0.8001, -22.7071, -8.7557] mm
+   row 25706: file bytes 3,493,396..3,493,407 (in the bin 3,430,580): fd 14 8e 39 6c 53 bb bc 39 fc 0d bc = [0.271, -22.8669, -8.6661] mm
+   the sparse record: {"count": 4399, "indices": {"bufferView": 78, "componentType": 5123}, "values": {"bufferView": 79}}; the list of rows: view 78, offset in the bin 3,374,404, 2 B a row; rows 25694 and 25706 are entries 3936 and 3948 of 4399 (from 0), their row numbers at file bytes 3,445,092 and 3,445,116
+   the accessor's min [-0.006341647822409868, -0.0258844792842865, -0.01644456759095192] and max [0.007788124028593302, 0.012348771095275879, 0.0]
+== the landed: 5,451,236 B, sha256 a461f884fc73ff3e; json 62,788 B; the bin starts at byte 62,816 and is 5,388,420 B
+   jawOpen: mesh 3, draw 0, shape 17 of 70; accessor 54: VEC3, componentType 5126, count 26,221, sparse True, min and max written (True, True)
+   view 79: offset in the bin 3,455,692, length 52,788, 12 B a row; the accessor's own offset 0
+   row 25694: file bytes 3,565,740..3,565,751 (in the bin 3,502,924): 8d 56 2a 3a ca bb bb bc 7a da 09 bc = [0.6498, -22.9167, -8.4139] mm
+   row 25706: file bytes 3,565,884..3,565,895 (in the bin 3,503,068): f7 06 64 39 f7 04 bd bc ea 96 07 bc = [0.2175, -23.0737, -8.2757] mm
+   the sparse record: {"count": 4399, "indices": {"bufferView": 78, "componentType": 5123}, "values": {"bufferView": 79}}; the list of rows: view 78, offset in the bin 3,446,892, 2 B a row; rows 25694 and 25706 are entries 3936 and 3948 of 4399 (from 0), their row numbers at file bytes 3,517,580 and 3,517,604
+   the accessor's min [-0.006341647822409868, -0.0258844792842865, -0.01644456759095192] and max [0.007788124028593302, 0.012348771095275879, 0.0]
+== the list of rows (which rows the sparse list holds): the refit's bytes are the control's True; the landed's are the control's True
+== the control's json and the refit's json the same bytes: True; the same length of file: True
+== bytes at which the control and the refit differ: 18
+   row 25694 x byte 0 of 4 (least first): control and refit file byte 3,493,252 (bin 3,430,436): 8d -> 73; landed file byte 3,565,740 (bin 3,502,924) holds 8d (the control`s)
+   row 25694 x byte 1 of 4 (least first): control and refit file byte 3,493,253 (bin 3,430,437): 56 -> bf; landed file byte 3,565,741 (bin 3,502,925) holds 56 (the control`s)
+   row 25694 x byte 2 of 4 (least first): control and refit file byte 3,493,254 (bin 3,430,438): 2a -> 51; landed file byte 3,565,742 (bin 3,502,926) holds 2a (the control`s)
+   row 25694 y byte 0 of 4 (least first): control and refit file byte 3,493,256 (bin 3,430,440): ca -> 39; landed file byte 3,565,744 (bin 3,502,928) holds ca (the control`s)
+   row 25694 y byte 1 of 4 (least first): control and refit file byte 3,493,257 (bin 3,430,441): bb -> 04; landed file byte 3,565,745 (bin 3,502,929) holds bb (the control`s)
+   row 25694 y byte 2 of 4 (least first): control and refit file byte 3,493,258 (bin 3,430,442): bb -> ba; landed file byte 3,565,746 (bin 3,502,930) holds bb (the control`s)
+   row 25694 z byte 0 of 4 (least first): control and refit file byte 3,493,260 (bin 3,430,444): 7a -> f6; landed file byte 3,565,748 (bin 3,502,932) holds 7a (the control`s)
+   row 25694 z byte 1 of 4 (least first): control and refit file byte 3,493,261 (bin 3,430,445): da -> 73; landed file byte 3,565,749 (bin 3,502,933) holds da (the control`s)
+   row 25694 z byte 2 of 4 (least first): control and refit file byte 3,493,262 (bin 3,430,446): 09 -> 0f; landed file byte 3,565,750 (bin 3,502,934) holds 09 (the control`s)
+   row 25706 x byte 0 of 4 (least first): control and refit file byte 3,493,396 (bin 3,430,580): f7 -> fd; landed file byte 3,565,884 (bin 3,503,068) holds f7 (the control`s)
+   row 25706 x byte 1 of 4 (least first): control and refit file byte 3,493,397 (bin 3,430,581): 06 -> 14; landed file byte 3,565,885 (bin 3,503,069) holds 06 (the control`s)
+   row 25706 x byte 2 of 4 (least first): control and refit file byte 3,493,398 (bin 3,430,582): 64 -> 8e; landed file byte 3,565,886 (bin 3,503,070) holds 64 (the control`s)
+   row 25706 y byte 0 of 4 (least first): control and refit file byte 3,493,400 (bin 3,430,584): f7 -> 6c; landed file byte 3,565,888 (bin 3,503,072) holds f7 (the control`s)
+   row 25706 y byte 1 of 4 (least first): control and refit file byte 3,493,401 (bin 3,430,585): 04 -> 53; landed file byte 3,565,889 (bin 3,503,073) holds 04 (the control`s)
+   row 25706 y byte 2 of 4 (least first): control and refit file byte 3,493,402 (bin 3,430,586): bd -> bb; landed file byte 3,565,890 (bin 3,503,074) holds bd (the control`s)
+   row 25706 z byte 0 of 4 (least first): control and refit file byte 3,493,404 (bin 3,430,588): ea -> 39; landed file byte 3,565,892 (bin 3,503,076) holds ea (the control`s)
+   row 25706 z byte 1 of 4 (least first): control and refit file byte 3,493,405 (bin 3,430,589): 96 -> fc; landed file byte 3,565,893 (bin 3,503,077) holds 96 (the control`s)
+   row 25706 z byte 2 of 4 (least first): control and refit file byte 3,493,406 (bin 3,430,590): 07 -> 0d; landed file byte 3,565,894 (bin 3,503,078) holds 07 (the control`s)
+   inside the two rows' 24 bytes: 18 of 18
+   row 25694: the landed's 12 bytes are the control's: True; the landed's offset less the control's: +72,488; the refit's 12 bytes: 73 bf 51 3a 39 04 ba bc f6 73 0f bc
+   row 25706: the landed's 12 bytes are the control's: True; the landed's offset less the control's: +72,488; the refit's 12 bytes: fd 14 8e 39 6c 53 bb bc 39 fc 0d bc
+exit 0
