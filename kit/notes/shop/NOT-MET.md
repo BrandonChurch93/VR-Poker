@@ -657,3 +657,19 @@ Nothing here is mended, named, offered or laid; no mend is opened (the lead's B6
 - STILL NOT READ: whether the source leads the hand another way past a bottle that stayed; roll.Donnie.0 at the
   asking on 1c6baf8b's 93.
 - FALLEN FORECASTS since mail 441: none (M1 to M3 met, section 134). M3 was set too low without ground.
+
+## Brought up to mail 443 (written 2:00 PM MT, Dec 11, 2026, by the clock)
+
+- THE PLACE, a measure for the lead's ruling, NOT a bar. On f0aca6de's way of the hand, over the 180 right-hand starts
+  of the quarters and the flare, the bottle set out along its own bearing from the thing asked for is out of the
+  hand's balls and the flat's reach from 137.0 to 153.0 mm on (the quarters; it stands at 111.0 mm) and from 127.2
+  to 131.2 mm on (the flare; it stands at 87.2 mm). By copies; one bearing; the hand's way as it is today.
+  Sections 135, 136.
+- DONNIE'S GLASS AND ROLL, a row, RED BY NAME on scratch only, NOT MENDED: tests/shop.donniestays.test.ts at
+  119f261c on scratch/shop_wire_builder-bottlerow, 1 failed of 1 (ten faults in three of six starts). The lead's
+  B6478 (3). Not offered, not laid. Sections 137, 138.
+- REDS BY NAME on scratch only, now five rows: the four bottle rows and the Donnie row.
+- No commit comes from the table's first builder (the lead's B6478 (4)); his trial is closed NOT MET.
+- Whose mend: the lead rules when three papers are in (my distance, the hands' smallest change to the script's
+  way, the table's list of faults; B6480 (5)). I mail neither owner. No mend is opened.
+- FALLEN FORECASTS since mail 442: the second half of N4 (section 136). Said late: N4 and N5 had no ground.
