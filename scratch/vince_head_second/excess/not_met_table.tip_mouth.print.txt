@@ -1,0 +1,258 @@
+ADDENDUM AC TO THE NOT MET FILE -- written 8:27:36 PM MT by tip_mouth_addendum.sh. The TEXT read tip_mouth, named to the lead in Report 287
+as read (i): the lines of the export's src/world/lights.ts (the tree the kept lit stills were drawn on) that use the mouth's box or the
+rest place. A read of text alone: no picture opened, no make, no draw, no build, no test. NO BAR IS MOVED AND NO ROW IS CALLED MET. No
+file of any tree is changed. The file is not mine; I mend nothing. No word is said on how a still reads to the eye. What a line DOES is MY
+READING of the text (STATED by the file); the counts and the lines are MEASURED by the run below.
+
+PART 1. THE LINES IN WORDS, each quoted text and number checked by this script to stand in the output below or in the earlier prints:
+1. M1 (written before the read): SO, by my reading. Line 1504 (the block world.lights:headSkinLight) adds to the head's indirect light a
+   fill: the head's colour x (the felt lamp x a strength) x (hfShadow x hfFelt x hfDownCap x hfPitchCap x hfMouthOut), and hfMouthOut is
+   smoothstep(0.75, 1.15, length((vHeadRestPos - centre) / radii)) with the centre and radii of skinSpec.mouthBox (line 1344), which for
+   vince is line 155: [0.0, -0.102, 0.010, 0.036, 0.012, 0.018]. So a term made from the rest place and the mouth's box multiplies that
+   fill: inside the box the fill is nothing, outside it whole. A WRITTEN STEP OF THE PAGE THAT DIMS BY REST PLACE CAN BE NAMED: line 1504's
+   hfMouthOut. How much it dims at the band's px was NOT read by this read (the words say so).
+2. Line 1491: for vince the fill's strength is mix(0.806, strength, smoothstep(-0.045, -0.005, vHeadRestPos.y)); the strength is
+   feltStrength 0.419, and feltStrengthFilm 0.533 at the film tier (lines 145, 146; line 1357 begins the choice, its end is not in the
+   print). A second term by rest place (the height alone); it is written as 0.806 low on the face, the strength higher up.
+3. Line 1494 (only where the game's own mouth is on, vinceMouthOn): the four lights x 0.11 where the part's mark vMouthInside is 0.99 or
+   more. A term by the part's mark, not by rest place.
+4. The fill's other terms in line 1504 are made from the normal or from the direct light, not from the rest place: hfFelt (floor 0.55,
+   edges -0.24 and 0.52, lines 154, 147, 148), hfDownCap = 1 - 0.42 x smoothstep(-0.10, -0.70, the normal's y) (line 151), hfPitchCap,
+   hfShadow = smoothstep(0.36, 0.02, the direct light's Lum) (lines 149, 150).
+5. (C): no line of the file holds occlusion, aoMap or vignette; 2 lines hold darken (788, 809), both in comments on Sal's head that STATE
+   it locked at 0.0 and OFF. 94 lines hold shadow: their numbers alone are in (A), as the words say.
+6. ADDED AFTER THE READ, not in the words, a joining of two reads and no proof: hfMouthOut (line 1504) is written with the same centre,
+   radii and edges as the grade's 1 - sgMouthKeep (lines 1454 and 1460; the teeth's and inside's marks aside). Addendum Z read the grade
+   whole IN THE BAND (the middle of m_g 0.998 at close rough, 0.997 at close film, with the mask's other parts M at 1.000). If the model
+   of addendum Z holds, the box's term stands at 1 on the band's px by those middles, and line 1504's hfMouthOut does not give the fall
+   of the light's share k there. Whether the box lies where the lips of the placed pair are at rest: NOT read (I hold no rest place by
+   px): UNKNOWN.
+7. WHAT k HOLDS, after this read: the lamp's own shade on the shape and the fill's terms by the normal and the direct light (word 4) are
+   NAMED by the file; which of them gives the fall toward the line is NOT split: UNKNOWN.
+
+PART 2. THE WORDS, whole: tip_mouth_words.txt (26 lines, 2933 B; one form; pushed before its tool existed):
+tip_mouth_words.txt -- THE WORDS OF THE TEXT READ tip_mouth_read.sh, WRITTEN AND PUSHED BEFORE THE TOOL EXISTS.
+By /root/vince_head_second, Dec 10, 2026; named to the lead in Report 287 as read (i). It follows addenda AA and AB: by the model px = k x unlit
+colour x lamp x grade, the light's share k of the band's px stands at 0.523 to 0.581 of their column's skin (middles), and what k holds is
+UNKNOWN. KNOWN BEFORE THESE WORDS, from the text read tip_colour: the export's src/world/lights.ts holds, in its vince block, a line 155
+"mouthBox: [0.0, -0.102, 0.010, 0.036, 0.012, 0.018]", and in its block world.lights:headSkinGrade (lines 1449 to 1465) the word sgMouthKeep,
+made from vHeadRestPos and the box, which keeps the grade OFF inside the box. NOT known before these words: any other line of that file that
+uses the box or the rest place, and whether any line dims the head's colour or light by rest place. A read of TEXT alone: no picture is opened,
+no make, no draw, no build, no test; it writes a print alone; it rules nothing, moves no bar, calls no row met; no file of any tree is changed.
+
+TAKES IN: /tmp/vh/tip/src/world/lights.ts (the export of the joiner's tip that the kept lit stills were drawn on; read, not changed).
+GIVES OUT:
+ (A) The file's lines and bytes. For each of these words, the count of lines that hold it and those lines' numbers, all of them: mouthBox,
+     MouthKeep, vinceMouthOn, vHeadRestPos, headRest, uMouth, occlusion, aoMap, shadow, darken, vignette (the last five without regard to case).
+ (B) WHOLE, with their numbers, no line cut: every line that holds mouthBox, MouthKeep, vinceMouthOn, vHeadRestPos, headRest or uMouth, each
+     with the 3 lines before it and the 3 after it (runs that touch are joined; a line is printed once).
+ (C) WHOLE, with their numbers: every line that holds occlusion, aoMap, darken or vignette (without regard to case), if they are 40 or fewer;
+     if more than 40, their numbers alone, and the print says so there. Lines that hold shadow: their count and numbers alone (said here: the
+     lines themselves are NOT printed).
+WHAT WOULD COUNT (no bar of the table, and it moves none):
+ M1: if (B) or (C) shows a line that multiplies the head's colour, or the light on it, by a term made from the rest place (vHeadRestPos) or from
+     the mouth's box, OTHER than the grade's mask (sgMask, lines 1461 to 1463): A WRITTEN STEP OF THE PAGE THAT DIMS BY REST PLACE CAN BE NAMED;
+     its lines are given by number. That such a line dims is MY READING of the text, said as such; how much it dims at the band's px is NOT
+     read: UNKNOWN.
+ M2: if no such line stands in (B) or (C): NO WRITTEN STEP OF THIS FILE that dims by rest place can be named; what k holds stays UNKNOWN (the
+     lamp's shade on the shape, or a step of another file).
+ The file is not mine; I mend nothing and name nothing to its owner. No word is said on how a still reads to the eye.
+
+PART 3. THE OUTPUT OF tip_mouth_read.sh, WHOLE (197 lines, 19621 B; one run, exit 0, stderr 0 B):
+tip_mouth_read.sh | /tmp/vh/tip/src/world/lights.ts | 1816 lines, 99584 B | blob 100e9233f64047534d45888269ca2980d3b27735
+(A) COUNTS AND LINE NUMBERS, all of them:
+    mouthBox: 5 lines: 51 139 155 168 1344 
+    MouthKeep: 5 lines: 1454 1457 1460 1463 1474 
+    vinceMouthOn: 8 lines: 1350 1355 1364 1381 1388 1436 1455 1493 
+    vHeadRestPos: 17 lines: 112 1379 1388 1400 1405 1410 1415 1420 1424 1442 1453 1469 1470 1471 1491 1498 1504 
+    headRest: 0 lines: 
+    uMouth: 0 lines: 
+    occlusion (without regard to case): 0 lines: 
+    aoMap (without regard to case): 0 lines: 
+    shadow (without regard to case): 94 lines: 2 42 43 124 134 135 149 150 163 164 177 178 179 180 197 198 199 207 208 209 217 218 219 731 781 784 785 908 909 910 911 912 913 914 915 918 919 921 923 924 934 935 936 937 938 939 940 941 942 995 998 999 1002 1003 1009 1015 1016 1018 1019 1020 1025 1026 1031 1044 1052 1053 1054 1055 1056 1057 1058 1068 1074 1136 1139 1156 1159 1216 1221 1224 1260 1264 1298 1400 1405 1410 1498 1504 1541 1584 1585 1613 1652 1683 
+    darken (without regard to case): 2 lines: 788 809 
+    vignette (without regard to case): 0 lines: 
+(B) WHOLE, with numbers: every line that holds mouthBox, MouthKeep, vinceMouthOn, vHeadRestPos, headRest or uMouth, with the 3 lines before and the 3 after (runs that touch are joined; -- parts two runs):
+48-  /** B4439 (1): Optional floor on the directional felt-facing weight (`mix(feltFloor, 1.0, hfFelt)`). */
+49-  readonly feltFloor?: number;
+50-  /** Rest-pose local-space mouth/lip exclusion ellipsoid `[cx, cy, cz, rx, ry, rz]`. */
+51:  readonly mouthBox: readonly [number, number, number, number, number, number];
+52-}
+53-
+54-/** B1576 (6) / B1615 (2) / B1801 (4): lamp-scaled warm indirect fill on Sal's brow-to-lid skin band (0.24 + 0.12 = 0.36). */
+--
+109-
+110-/**
+111- * B4326 (1) (m322 Lot A, k040_p15): forehead-gated soft highlight knee on Donnie's head.
+112: * Strictly gated by vHeadRestPos.y in [0.022, 0.038] so cheeks, mouth, jaw, and lower face stay 0-px untouched.
+113- */
+114-export const DONNIE_FOREHEAD_KNEE = {
+115-  yLo: 0.022,
+--
+136-    downCap: 0.42,
+137-    pitchFade: 0.85,
+138-    crownSoftCap: 0.28,
+139:    mouthBox: [0.0, -0.072, 0.048, 0.058, 0.032, 0.075],
+140-  },
+141-  vince: {
+142-    // B4680 (m364 Lot B): drop Vince cheek redness and match copy hue/sat/R/G/R/B on both tiers.
+--
+152-    pitchFade: 0.85,
+153-    crownSoftCap: 0,
+154-    feltFloor: 0.55,
+155:    mouthBox: [0.0, -0.102, 0.010, 0.036, 0.012, 0.018],
+156-  },
+157-  donnie: {
+158-    grade: [1.92, 2.48, 2.28],
+--
+165-    downCap: 0.55,
+166-    pitchFade: 0.85,
+167-    crownSoftCap: 0,
+168:    mouthBox: [0.0, -0.084, 0.010, 0.036, 0.012, 0.018],
+169-  },
+170-};
+171-
+--
+1341-          headFeltSeen.add(mat);
+1342-          headFeltTaggedCount++;
+1343-          const [gr, gg, gb] = skinSpec.grade;
+1344:          const [mcx, mcy, mcz, mrx, mry, mrz] = skinSpec.mouthBox;
+1345-          const salRimOn = !SAL_RIM_OFF && mat.name === "clay_head.004";
+1346-          const wrapBase = !DONNIE_WRAP_OFF && manKey === "donnie" ? (HEAD_WRAP_BY_MAT.donnie_clay_face ?? 0) : 0;
+1347-          const donnieHairMaskOn = !DONNIE_HAIR_OFF && manKey === "donnie";
+1348-          // B3284 (2): Vince's mouth-inside switch lands ON for the game's own mouth and stays OFF
+1349-          // where the mouth builder's piece carries its own shade (`userData.mouthInside`).
+1350:          const vinceMouthOn =
+1351-            manKey === "vince" &&
+1352-            !headHasOwnMouthShade(m) &&
+1353-            Boolean(m.geometry?.getAttribute("_part"));
+1354-          // B4915 (1): rough-only dark lid-crease red clamp over placed pair be506651 (0 film change, 0 rough change outside lid box).
+1355:          const vinceRoughLidCreaseOn = vinceMouthOn && frame.tier === "rough";
+1356-          const skinGradeOn = !MEN_GRADE_OFF;
+1357-          const headFeltStrength =
+1358-            frame.tier === "film" && skinSpec.feltStrengthFilm !== undefined
+--
+1361-          const prevCompile = mat.onBeforeCompile;
+1362-          const prevKey = mat.customProgramCacheKey?.bind(mat);
+1363-          mat.customProgramCacheKey = () =>
+1364:            `${prevKey ? prevKey() : ""}|headSkinV3:${manKey}:${mat.name}${skinSpec.feltStrengthFilm !== undefined ? `:${frame.tier}` : ""}${skinGradeOn ? "|sg3" : ""}${salRimOn ? "|sr2" : ""}${manKey === "sal" ? "|sb1" : ""}${manKey === "vince" ? "|vb1" : ""}${manKey === "donnie" ? "|db1|dl1|dfhk1" : ""}${wrapBase > 0 ? `|hw:${wrapBase}` : ""}${donnieHairMaskOn ? "|dh2" : ""}${vinceMouthOn ? "|vm3" : ""}${vinceRoughLidCreaseOn ? "|vlc1" : ""}`;
+1365-          mat.onBeforeCompile = (shader, renderer) => {
+1366-            prevCompile?.(shader, renderer);
+1367-            shader.uniforms.uHeadFeltLamp = uHeadFeltLamp;
+--
+1376-              "varying float vHeadFeltBackPitch;",
+1377-              "varying float vHeadFeltObjNormalY;",
+1378-              "varying float vHeadOriginWorldX;",
+1379:              "varying vec3 vHeadRestPos;",
+1380-              ...(donnieHairMaskOn ? ["varying vec3 vHeadLocalPos;"] : []),
+1381:              ...(vinceMouthOn ? ["attribute float _part;", "varying float vMouthTeeth;", "varying float vMouthInside;"] : []),
+1382-            ];
+1383-            let vs = injectDeclsOnce(shader.vertexShader, "#include <common>", headVDecls);
+1384-            vs = injectBlockOnce(
+1385-              vs,
+1386-              "#include <worldpos_vertex>",
+1387-              "world.lights:headSkinV",
+1388:              `{\n  vHeadRestPos = position;\n  vec4 hfWp = vec4(transformed, 1.0);\n  #ifdef USE_INSTANCING\n    hfWp = instanceMatrix * hfWp;\n  #endif\n  hfWp = modelMatrix * hfWp;\n  vHeadFeltWorldPos = hfWp.xyz;\n  vHeadFeltWorldNormal = normalize(mat3(modelMatrix) * objectNormal);\n  vHeadFeltObjNormalY = normalize(objectNormal).y;\n  vHeadOriginWorldX = (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).x;\n  vec3 hfHeadUp = normalize(mat3(modelMatrix) * vec3(0.0, 1.0, 0.0));\n  vec2 hfOutXZ = normalize(hfWp.xz + vec2(1e-5));\n  vHeadFeltBackPitch = smoothstep(0.04, 0.34, dot(hfHeadUp.xz, hfOutXZ));${donnieHairMaskOn ? "\n  vHeadLocalPos = transformed;" : ""}${vinceMouthOn ? "\n  vMouthTeeth = (_part > 0.5 && _part < 2.5) ? 1.0 : 0.0;\n  vMouthInside = (_part > 2.5 && _part < 5.5) ? 1.0 : 0.0;" : ""}\n}`,
+1389-            );
+1390-            shader.vertexShader = vs;
+1391-            const crownSnippet =
+--
+1397-              : "";
+1398-            const salBrowSnippet =
+1399-              manKey === "sal"
+1400:                ? `\n  {\n    float sbY = smoothstep(-0.012, -0.004, vHeadRestPos.y) * (1.0 - smoothstep(0.022, 0.032, vHeadRestPos.y));\n    float sbZ = smoothstep(0.005, 0.028, vHeadRestPos.z);\n    float sbX = 1.0 - smoothstep(0.068, 0.095, abs(vHeadRestPos.x));\n    float sbL = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));\n    float sbWarm = smoothstep(0.03, 0.09, diffuseColor.r - diffuseColor.b) * smoothstep(0.06, 0.14, sbL);\n    float sbMask = sbY * sbZ * sbX * sbWarm * hfShadow;\n    reflectedLight.indirectDiffuse += diffuseColor.rgb * (uHeadFeltLamp * uSalBrowBandStrength) * sbMask;\n  }`
+1401-                : "";
+1402-            const [vtr, vtg, vtb] = VINCE_BROW_BAND_TINT;
+1403-            const vinceBrowSnippet =
+1404-              manKey === "vince"
+1405:                ? `\n  {\n    float vbY = smoothstep(0.008, 0.018, vHeadRestPos.y) * (1.0 - smoothstep(0.036, 0.048, vHeadRestPos.y));\n    float vbZ = smoothstep(-0.005, 0.018, vHeadRestPos.z);\n    float vbX = 1.0 - smoothstep(0.070, 0.102, abs(vHeadRestPos.x));\n    float vbL = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));\n    float vbWarm = smoothstep(0.03, 0.09, diffuseColor.r - diffuseColor.b) * smoothstep(0.05, 0.13, vbL);\n    float vbMask = vbY * vbZ * vbX * vbWarm * hfShadow;\n    reflectedLight.indirectDiffuse += diffuseColor.rgb * (uHeadFeltLamp * vec3(${vtr.toFixed(3)}, ${vtg.toFixed(3)}, ${vtb.toFixed(3)}) * ${VINCE_BROW_BAND_STRENGTH.toFixed(3)}) * vbMask;\n  }`
+1406-                : "";
+1407-            const [dtr, dtg, dtb] = DONNIE_BROW_BAND_TINT;
+1408-            const donnieBrowSnippet =
+1409-              manKey === "donnie"
+1410:                ? `\n  {\n    float dbY = smoothstep(0.008, 0.018, vHeadRestPos.y) * (1.0 - smoothstep(0.036, 0.048, vHeadRestPos.y));\n    float dbZ = smoothstep(-0.005, 0.018, vHeadRestPos.z);\n    float dbX = 1.0 - smoothstep(0.070, 0.102, abs(vHeadRestPos.x));\n    float dbL = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));\n    float dbWarm = smoothstep(0.03, 0.09, diffuseColor.r - diffuseColor.b) * smoothstep(0.05, 0.13, dbL);\n    float dbCurY = dot(reflectedLight.directDiffuse + reflectedLight.indirectDiffuse, vec3(0.2126, 0.7152, 0.0722));\n    float dbShade = mix(0.45, 1.35, smoothstep(0.015, 0.14, dbCurY));\n    float dbMask = dbY * dbZ * dbX * dbWarm * hfShadow;\n    reflectedLight.indirectDiffuse += diffuseColor.rgb * (uHeadFeltLamp * vec3(${dtr.toFixed(3)}, ${dtg.toFixed(3)}, ${dtb.toFixed(3)}) * ${DONNIE_BROW_BAND_STRENGTH.toFixed(3)} * dbShade) * dbMask;\n  }`
+1411-                : "";
+1412-            const dl = DONNIE_LOWER_LID_LAUGH_SHADE;
+1413-            const donnieLowerLidSnippet =
+1414-              manKey === "donnie"
+1415:                ? `\n  if (uDonnieLowerLidGain > 0.0001) {\n    float dlX = smoothstep(${dl.xLo.toFixed(3)}, ${dl.xHi.toFixed(3)}, abs(vHeadRestPos.x)) * (1.0 - smoothstep(${dl.xOutLo.toFixed(3)}, ${dl.xOutHi.toFixed(3)}, abs(vHeadRestPos.x)));\n    float dlY = smoothstep(${dl.yLo.toFixed(3)}, ${dl.yHi.toFixed(3)}, vHeadRestPos.y) * (1.0 - smoothstep(${dl.yTopLo.toFixed(3)}, ${dl.yTopHi.toFixed(3)}, vHeadRestPos.y));\n    float dlZ = smoothstep(${dl.zLo.toFixed(3)}, ${dl.zHi.toFixed(3)}, vHeadRestPos.z);\n    float dlUp = smoothstep(${dl.upLo.toFixed(2)}, ${dl.upHi.toFixed(2)}, hfN.y);\n    float dlMask = dlX * dlY * dlZ * dlUp * uDonnieLowerLidGain;\n    float dlScale = mix(1.0, ${dl.minScale.toFixed(2)}, dlMask);\n    reflectedLight.directDiffuse *= dlScale;\n    reflectedLight.indirectDiffuse *= dlScale;\n  }`
+1416-                : "";
+1417-            const dfhk = DONNIE_FOREHEAD_KNEE;
+1418-            const donnieForeheadKneeSnippet =
+1419-              manKey === "donnie"
+1420:                ? `\n  {\n    float dfhM = smoothstep(${dfhk.yLo.toFixed(3)}, ${dfhk.yHi.toFixed(3)}, vHeadRestPos.y);\n    vec3 dfhTot = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + reflectedLight.directSpecular;\n    float dfhPeak = max(dfhTot.r, max(dfhTot.g, dfhTot.b));\n    if (dfhPeak > ${dfhk.knee.toFixed(3)} && dfhM > 0.0001) {\n      float dfhOver = dfhPeak - ${dfhk.knee.toFixed(3)};\n      float dfhNew = ${dfhk.knee.toFixed(3)} + dfhOver / (1.0 + dfhOver * ${dfhk.slope.toFixed(3)});\n      float dfhS = mix(1.0, dfhNew / dfhPeak, dfhM);\n      reflectedLight.directDiffuse *= dfhS;\n      reflectedLight.indirectDiffuse *= dfhS;\n      reflectedLight.directSpecular *= dfhS;\n    }\n  }`
+1421-                : "";
+1422-            const donnieLipKneeSnippet =
+1423-              manKey === "donnie"
+1424:                ? `\n  {\n    float dlpX = 1.0 - smoothstep(0.048, 0.064, abs(vHeadRestPos.x));\n    float dlpY = smoothstep(-0.155, -0.136, vHeadRestPos.y) * (1.0 - smoothstep(-0.074, -0.064, vHeadRestPos.y));\n    float dlpZ = smoothstep(-0.025, -0.005, vHeadRestPos.z);\n    float dlpM = dlpX * dlpY * dlpZ;\n    vec3 dlpTot = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + reflectedLight.directSpecular;\n    float dlpPeak = max(dlpTot.r, max(dlpTot.g, dlpTot.b));\n    if (dlpPeak > 0.550 && dlpM > 0.0001) {\n      float dlpOver = dlpPeak - 0.550;\n      float dlpNew = 0.550 + dlpOver / (1.0 + dlpOver * 2.200);\n      float dlpS = mix(1.0, dlpNew / dlpPeak, dlpM);\n      reflectedLight.directDiffuse *= dlpS;\n      reflectedLight.indirectDiffuse *= dlpS;\n      reflectedLight.directSpecular *= dlpS;\n    }\n  }`
+1425-                : "";
+1426-            const donnieHairSnippet = donnieHairMaskOn
+1427-              ? `\n  if (uDonnieHairGain > 0.0001) {\n    float dhL = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));\n    float dhRegion = max(smoothstep(0.050, 0.062, vHeadLocalPos.y), smoothstep(-0.035, -0.055, vHeadLocalPos.z));\n    float dhMask = dhRegion * (1.0 - smoothstep(0.08, 0.14, dhL));\n    vec3 dhScale = mix(vec3(1.0), vec3(${DONNIE_HAIR_HUE_SCALE[0].toFixed(3)}, ${DONNIE_HAIR_HUE_SCALE[1].toFixed(3)}, ${DONNIE_HAIR_HUE_SCALE[2].toFixed(3)}), uDonnieHairGain * dhMask);\n    reflectedLight.directDiffuse *= dhScale;\n    reflectedLight.indirectDiffuse *= dhScale;\n  }`
+--
+1433-              ...(manKey === "donnie" ? ["uniform float uDonnieLowerLidGain;"] : []),
+1434-              ...(wrapBase > 0 ? ["uniform float uHeadWrapScale;", `const float HEAD_WRAP_W = ${wrapBase.toFixed(4)};`] : []),
+1435-              ...(donnieHairMaskOn ? ["uniform float uDonnieHairGain;", "varying vec3 vHeadLocalPos;"] : []),
+1436:              ...(vinceMouthOn ? ["varying float vMouthTeeth;", "varying float vMouthInside;"] : []),
+1437-              "varying vec3 vHeadFeltWorldPos;",
+1438-              "varying vec3 vHeadFeltWorldNormal;",
+1439-              "varying float vHeadFeltBackPitch;",
+1440-              "varying float vHeadFeltObjNormalY;",
+1441-              "varying float vHeadOriginWorldX;",
+1442:              "varying vec3 vHeadRestPos;",
+1443-            ];
+1444-            let fs = injectDeclsOnce(shader.fragmentShader, "#include <common>", headFDecls);
+1445-            if (skinGradeOn) {
+--
+1450-                [
+1451-                  "{",
+1452-                  "  float sgL = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));",
+1453:                  `  vec3 sgMouthD = (vHeadRestPos - vec3(${mcx.toFixed(4)}, ${mcy.toFixed(4)}, ${mcz.toFixed(4)})) / vec3(${mrx.toFixed(4)}, ${mry.toFixed(4)}, ${mrz.toFixed(4)});`,
+1454:                  "  float sgMouthKeep = 1.0 - smoothstep(0.75, 1.15, length(sgMouthD));",
+1455:                  ...(vinceMouthOn
+1456-                    ? [
+1457:                        "  sgMouthKeep = max(sgMouthKeep, max(step(0.99, vMouthTeeth), step(0.99, vMouthInside)));",
+1458-                        "  float sgOrigMask = smoothstep(0.14, 0.26, sgL) * smoothstep(0.03, 0.09, diffuseColor.r - diffuseColor.b);",
+1459-                        "  float sgCreaseMask = smoothstep(0.004, 0.014, sgL) * smoothstep(0.04, 0.14, (diffuseColor.r - diffuseColor.b) / max(diffuseColor.r, 0.001));",
+1460:                        "  float sgMask = max(sgOrigMask, sgCreaseMask) * (1.0 - sgMouthKeep);",
+1461-                      ]
+1462-                    : [
+1463:                        "  float sgMask = smoothstep(0.14, 0.26, sgL) * smoothstep(0.03, 0.09, diffuseColor.r - diffuseColor.b) * (1.0 - sgMouthKeep);",
+1464-                      ]),
+1465-                  `  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(${gr.toFixed(4)}, ${gg.toFixed(4)}, ${gb.toFixed(4)}), sgMask);`,
+1466-                  ...(vinceRoughLidCreaseOn
+1467-                    ? [
+1468-                        "  {",
+1469:                        "    float lcX = smoothstep(0.008, 0.014, abs(vHeadRestPos.x)) * (1.0 - smoothstep(0.054, 0.062, abs(vHeadRestPos.x)));",
+1470:                        "    float lcY = smoothstep(-0.026, -0.018, vHeadRestPos.y) * (1.0 - smoothstep(0.026, 0.034, vHeadRestPos.y));",
+1471:                        "    float lcZ = smoothstep(0.010, 0.018, vHeadRestPos.z);",
+1472-                        "    float lcDark = 1.0 - smoothstep(0.14, 0.22, sgL);",
+1473-                        "    float lcRed = smoothstep(0.25, 0.55, (diffuseColor.r - diffuseColor.g) / max(diffuseColor.r, 0.001));",
+1474:                        "    float lcMask = lcX * lcY * lcZ * lcDark * lcRed * (1.0 - sgMouthKeep);",
+1475-                        "    diffuseColor.r = mix(diffuseColor.r, min(diffuseColor.r, diffuseColor.g * 1.05), lcMask);",
+1476-                        "  }",
+1477-                      ]
+--
+1488-            }
+1489-            const headFeltExpr =
+1490-              manKey === "vince"
+1491:                ? `mix(0.806, ${headFeltStrength.toFixed(3)}, smoothstep(-0.045, -0.005, vHeadRestPos.y))`
+1492-                : headFeltStrength.toFixed(3);
+1493:            const vinceMouthSnippet = vinceMouthOn
+1494-              ? `\n  {\n    float vmScale = mix(1.0, 0.11, step(0.99, vMouthInside));\n    reflectedLight.directDiffuse *= vmScale;\n    reflectedLight.indirectDiffuse *= vmScale;\n    reflectedLight.directSpecular *= vmScale;\n    reflectedLight.indirectSpecular *= vmScale;\n  }`
+1495-              : "";
+1496-            const salUpperLipSnippet =
+1497-              manKey === "sal"
+1498:                ? `\n  {\n    float ulAx = abs(vHeadRestPos.x);\n    float ulCorner = smoothstep(0.024, 0.038, ulAx);\n    float ulX = smoothstep(0.068, 0.042, ulAx);\n    float ulYLo = mix(-0.092, -0.105, ulCorner);\n    float ulYLoIn = mix(-0.080, -0.085, ulCorner);\n    float ulY = smoothstep(ulYLo, ulYLoIn, vHeadRestPos.y) * smoothstep(-0.060, -0.068, vHeadRestPos.y);\n    float ulZ = smoothstep(0.020, 0.048, vHeadRestPos.z);\n    float ulDown = smoothstep(-0.15, -0.58, hfN.y);\n    float ulGain = mix(0.340, 1.0, ulCorner);\n    float ulMask = ulX * ulY * ulZ * ulDown * hfShadow * ulGain;\n    reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(0.45, 0.39, 0.35) * uHeadFeltLamp * ulMask;\n  }`
+1499-                : "";
+1500-            fs = injectBlockOnce(
+1501-              fs,
+1502-              "#include <lights_fragment_end>",
+1503-              "world.lights:headSkinLight",
+1504:              `{\n  vec3 hfN = normalize(vHeadFeltWorldNormal);\n  vec3 hfToFelt = normalize(vec3(0.0, 0.72, 0.0) - vHeadFeltWorldPos);\n  float hfFelt = ${skinSpec.feltFloor && skinSpec.feltFloor > 0 ? `mix(${skinSpec.feltFloor.toFixed(3)}, 1.0, smoothstep(${skinSpec.feltLo.toFixed(3)}, ${skinSpec.feltHi.toFixed(3)}, dot(hfN, hfToFelt)))` : `smoothstep(${skinSpec.feltLo.toFixed(3)}, ${skinSpec.feltHi.toFixed(3)}, dot(hfN, hfToFelt))`};\n  float hfDownCap = 1.0 - ${skinSpec.downCap.toFixed(3)} * ${manKey === "donnie" ? "smoothstep(-0.02, -0.85, hfN.y)" : "smoothstep(-0.10, -0.70, hfN.y)"};\n  float hfPitchCap = 1.0 - ${skinSpec.pitchFade.toFixed(3)} * vHeadFeltBackPitch * smoothstep(-0.02, -0.42, vHeadFeltObjNormalY);\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(${skinSpec.shadowHi.toFixed(3)}, ${skinSpec.shadowLo.toFixed(3)}, hfDirectY);\n  vec3 hfMouthD = (vHeadRestPos - vec3(${mcx.toFixed(4)}, ${mcy.toFixed(4)}, ${mcz.toFixed(4)})) / vec3(${mrx.toFixed(4)}, ${mry.toFixed(4)}, ${mrz.toFixed(4)});\n  float hfMouthOut = smoothstep(0.75, 1.15, length(hfMouthD));\n  reflectedLight.indirectDiffuse += diffuseColor.rgb * (uHeadFeltLamp * ${headFeltExpr}) * (hfShadow * hfFelt * hfDownCap * hfPitchCap * hfMouthOut);${crownSnippet}${rimSnippet}${salBrowSnippet}${vinceBrowSnippet}${donnieBrowSnippet}${donnieLowerLidSnippet}${donnieForeheadKneeSnippet}${donnieLipKneeSnippet}${donnieHairSnippet}${vinceMouthSnippet}${salUpperLipSnippet}\n}`,
+1505-            );
+1506-            if (wrapBase > 0 && !fs.includes("/* world.lights:headSkinWrap */")) {
+1507-              fs = fs.replace(
+(C) WHOLE, with numbers: the 2 lines that hold occlusion, aoMap, darken or vignette (without regard to case):
+788:/** Sal's `_HEAD_AO` darkening exponent (B1159 (b) / B1236 (2) / B1244 (2)(b)): locked at 0.0 (no `_HEAD_AO` darkening). */
+809: * darkening switch stays OFF on that head.
+ended 8:26:11 PM
