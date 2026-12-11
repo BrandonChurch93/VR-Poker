@@ -1,0 +1,104 @@
+10:51 AM before the read (no draw): root 764 MB, shm 2487 MB
+c1_draws_close | the draws' eye, close 13.313 degrees, weight 0 | offset 0, 0 | differ 0 | pass the rule 0 (columns 0, tallest 0) | moved toward green 0 | box of those that differ None
+c1_draws_close | the draws' eye, close 13.313 degrees, weight 0 | offset -1, -1 | differ 14 | pass the rule 0 (columns 0, tallest 0) | moved toward green 14 | box of those that differ (434, 512, 624, 536)
+      offset -1, -1: (434, 512) plain (226, 125, 93) painted (203, 174, 88) least -29 | the plain px over its 8 neighbours' median luma by 0.1 | passes False
+      offset -1, -1: (491, 517) plain (226, 120, 90) painted (203, 173, 86) least -30 | the plain px over its 8 neighbours' median luma by 0.4 | passes False
+      offset -1, -1: (473, 518) plain (224, 118, 88) painted (201, 172, 84) least -29 | the plain px over its 8 neighbours' median luma by 0.1 | passes False
+      offset -1, -1: (479, 518) plain (226, 120, 90) painted (203, 173, 86) least -30 | the plain px over its 8 neighbours' median luma by 0.2 | passes False
+      offset -1, -1: (500, 518) plain (219, 110, 81) painted (197, 170, 79) least -27 | the plain px over its 8 neighbours' median luma by -0.2 | passes False
+      offset -1, -1: (504, 519) plain (220, 111, 82) painted (197, 170, 80) least -27 | the plain px over its 8 neighbours' median luma by -0.1 | passes False
+      offset -1, -1: (510, 519) plain (224, 118, 87) painted (201, 172, 84) least -29 | the plain px over its 8 neighbours' median luma by 0.0 | passes False
+      offset -1, -1: (518, 521) plain (229, 124, 93) painted (206, 174, 89) least -32 | the plain px over its 8 neighbours' median luma by -0.1 | passes False
+      offset -1, -1: (526, 522) plain (238, 139, 106) painted (217, 179, 99) least -38 | the plain px over its 8 neighbours' median luma by 0.0 | passes False
+      offset -1, -1: (534, 523) plain (237, 139, 106) painted (215, 179, 99) least -36 | the plain px over its 8 neighbours' median luma by -0.8 | passes False
+      offset -1, -1: (584, 529) plain (249, 157, 125) painted (230, 185, 115) least -45 | the plain px over its 8 neighbours' median luma by 0.0 | passes False
+      offset -1, -1: (595, 530) plain (249, 157, 124) painted (230, 185, 115) least -45 | the plain px over its 8 neighbours' median luma by 0.0 | passes False
+      offset -1, -1: (620, 536) plain (246, 154, 118) painted (226, 184, 110) least -42 | the plain px over its 8 neighbours' median luma by 0.3 | passes False
+      offset -1, -1: (624, 536) plain (246, 155, 119) painted (227, 184, 111) least -43 | the plain px over its 8 neighbours' median luma by -0.1 | passes False
+c2_draws_seat | the draws' eye, 70 degrees, weight 0 | offset 0, 0 | differ 1 | pass the rule 0 (columns 0, tallest 0) | moved toward green 1 | box of those that differ (539, 547, 539, 547)
+      offset 0, 0: (539, 547) plain (187, 123, 88) painted (156, 163, 59) least 7 | the plain px over its 8 neighbours' median luma by 30.7 | passes False
+c2_draws_seat | the draws' eye, 70 degrees, weight 0 | offset -1, -1 | differ 7 | pass the rule 0 (columns 0, tallest 0) | moved toward green 7 | box of those that differ (522, 535, 557, 547)
+      offset -1, -1: (522, 535) plain (225, 124, 92) painted (202, 174, 87) least -28 | the plain px over its 8 neighbours' median luma by 0.6 | passes False
+      offset -1, -1: (523, 535) plain (225, 122, 90) painted (202, 173, 86) least -29 | the plain px over its 8 neighbours' median luma by -1.3 | passes False
+      offset -1, -1: (529, 536) plain (225, 119, 88) painted (202, 172, 85) least -30 | the plain px over its 8 neighbours' median luma by 0.8 | passes False
+      offset -1, -1: (537, 537) plain (233, 134, 101) painted (212, 177, 95) least -35 | the plain px over its 8 neighbours' median luma by 6.0 | passes False
+      offset -1, -1: (557, 539) plain (245, 155, 119) painted (225, 185, 111) least -40 | the plain px over its 8 neighbours' median luma by -0.2 | passes False
+      offset -1, -1: (539, 545) plain (163, 75, 51) painted (149, 161, 54) least 12 | the plain px over its 8 neighbours' median luma by -3.2 | passes False
+      offset -1, -1: (539, 547) plain (187, 123, 88) painted (156, 163, 59) least 7 | the plain px over its 8 neighbours' median luma by 30.7 | passes False
+      the plain still at (539, 547): (187, 123, 88); at (539, 545): (163, 75, 51)
+c3_seat | the seat's eye (0, 1.20, 0.90), 70 degrees, weight 0 | offset 0, 0 | differ 0 | pass the rule 0 (columns 0, tallest 0) | moved toward green 0 | box of those that differ None
+c3_seat | the seat's eye (0, 1.20, 0.90), 70 degrees, weight 0 | offset -1, -1 | differ 2 | pass the rule 0 (columns 0, tallest 0) | moved toward green 2 | box of those that differ (539, 544, 539, 545)
+      offset -1, -1: (539, 544) plain (163, 75, 51) painted (148, 161, 54) least 13 | the plain px over its 8 neighbours' median luma by -3.0 | passes False
+      offset -1, -1: (539, 545) plain (167, 78, 53) painted (151, 162, 56) least 11 | the plain px over its 8 neighbours' median luma by -0.1 | passes False
+c4_seat_r20 | the seat's eye 0.20 m to the right, 70 degrees, weight 0 | offset 0, 0 | differ 0 | pass the rule 0 (columns 0, tallest 0) | moved toward green 0 | box of those that differ None
+c4_seat_r20 | the seat's eye 0.20 m to the right, 70 degrees, weight 0 | offset -1, -1 | differ 9 | pass the rule 0 (columns 0, tallest 0) | moved toward green 9 | box of those that differ (524, 535, 543, 547)
+      offset -1, -1: (524, 535) plain (226, 121, 90) painted (203, 173, 86) least -30 | the plain px over its 8 neighbours' median luma by 0.5 | passes False
+      offset -1, -1: (532, 536) plain (224, 121, 90) painted (202, 173, 86) least -29 | the plain px over its 8 neighbours' median luma by 3.7 | passes False
+      offset -1, -1: (525, 539) plain (181, 81, 57) painted (163, 163, 59) least 0 | the plain px over its 8 neighbours' median luma by -2.9 | passes False
+      offset -1, -1: (525, 543) plain (172, 80, 55) painted (156, 162, 57) least 6 | the plain px over its 8 neighbours' median luma by 0.1 | passes False
+      offset -1, -1: (537, 544) plain (163, 74, 52) painted (148, 161, 54) least 13 | the plain px over its 8 neighbours' median luma by -2.5 | passes False
+      offset -1, -1: (537, 545) plain (167, 78, 55) painted (151, 162, 57) least 11 | the plain px over its 8 neighbours' median luma by 0.8 | passes False
+      offset -1, -1: (543, 545) plain (166, 78, 53) painted (151, 162, 55) least 11 | the plain px over its 8 neighbours' median luma by -0.4 | passes False
+      offset -1, -1: (537, 546) plain (173, 83, 59) painted (156, 163, 60) least 7 | the plain px over its 8 neighbours' median luma by 1.2 | passes False
+      offset -1, -1: (537, 547) plain (181, 92, 65) painted (163, 165, 66) least 2 | the plain px over its 8 neighbours' median luma by 2.2 | passes False
+c5_seat_l20 | the seat's eye 0.20 m to the left, 70 degrees, weight 0 | offset 0, 0 | differ 1 | pass the rule 0 (columns 0, tallest 0) | moved toward green 1 | box of those that differ (542, 538, 542, 538)
+      offset 0, 0: (542, 538) plain (206, 133, 102) painted (180, 167, 71) least -13 | the plain px over its 8 neighbours' median luma by 24.6 | passes False
+c5_seat_l20 | the seat's eye 0.20 m to the left, 70 degrees, weight 0 | offset -1, -1 | differ 4 | pass the rule 0 (columns 0, tallest 0) | moved toward green 4 | box of those that differ (540, 536, 546, 542)
+      offset -1, -1: (540, 536) plain (231, 130, 98) painted (209, 176, 93) least -33 | the plain px over its 8 neighbours' median luma by 8.8 | passes False
+      offset -1, -1: (546, 537) plain (237, 138, 107) painted (216, 178, 100) least -38 | the plain px over its 8 neighbours' median luma by -9.3 | passes False
+      offset -1, -1: (542, 538) plain (206, 133, 102) painted (180, 167, 71) least -13 | the plain px over its 8 neighbours' median luma by 24.6 | passes False
+      offset -1, -1: (541, 542) plain (172, 79, 55) painted (155, 162, 57) least 7 | the plain px over its 8 neighbours' median luma by 0.0 | passes False
+c6_seat_u15 | the seat's eye 0.15 m up, 70 degrees, weight 0 | offset 0, 0 | differ 0 | pass the rule 0 (columns 0, tallest 0) | moved toward green 0 | box of those that differ None
+c6_seat_u15 | the seat's eye 0.15 m up, 70 degrees, weight 0 | offset -1, -1 | differ 6 | pass the rule 0 (columns 0, tallest 0) | moved toward green 6 | box of those that differ (531, 536, 550, 548)
+      offset -1, -1: (531, 536) plain (223, 118, 90) painted (193, 170, 80) least -23 | the plain px over its 8 neighbours' median luma by 12.2 | passes False
+      offset -1, -1: (546, 538) plain (250, 144, 114) painted (229, 180, 106) least -49 | the plain px over its 8 neighbours' median luma by -1.1 | passes False
+      offset -1, -1: (548, 539) plain (251, 156, 124) painted (232, 185, 115) least -47 | the plain px over its 8 neighbours' median luma by 0.8 | passes False
+      offset -1, -1: (550, 539) plain (250, 159, 126) painted (231, 186, 117) least -45 | the plain px over its 8 neighbours' median luma by 4.1 | passes False
+      offset -1, -1: (539, 546) plain (168, 77, 53) painted (152, 162, 55) least 10 | the plain px over its 8 neighbours' median luma by -0.1 | passes False
+      offset -1, -1: (539, 548) plain (168, 80, 55) painted (152, 162, 57) least 10 | the plain px over its 8 neighbours' median luma by 0.2 | passes False
+c7_seat_d15 | the seat's eye 0.15 m down, 70 degrees, weight 0 | offset 0, 0 | differ 0 | pass the rule 0 (columns 0, tallest 0) | moved toward green 0 | box of those that differ None
+c7_seat_d15 | the seat's eye 0.15 m down, 70 degrees, weight 0 | offset -1, -1 | differ 0 | pass the rule 0 (columns 0, tallest 0) | moved toward green 0 | box of those that differ None
+c8_draws_close_w1 | the draws' eye, close 13.313 degrees, weight 1 (the tool's control) | offset 0, 0 | differ 2601 | pass the rule 2453 (columns 224, tallest 16) | moved toward green 2601 | box of those that differ (432, 492, 657, 520)
+      offset 0, 0: (467, 492) plain (111, 79, 56) painted (14, 146, 0) least 132 | the plain px over its 8 neighbours' median luma by 74.6 | passes True
+      offset 0, 0: (465, 493) plain (159, 124, 95) painted (83, 191, 36) least 108 | the plain px over its 8 neighbours' median luma by 37.4 | passes True
+      offset 0, 0: (466, 493) plain (203, 168, 140) painted (156, 221, 86) least 65 | the plain px over its 8 neighbours' median luma by 21.8 | passes True
+      offset 0, 0: (467, 493) plain (204, 169, 140) painted (156, 221, 86) least 65 | the plain px over its 8 neighbours' median luma by 0.6 | passes True
+      offset 0, 0: (468, 493) plain (203, 169, 140) painted (156, 221, 86) least 65 | the plain px over its 8 neighbours' median luma by 9.4 | passes True
+      offset 0, 0: (469, 493) plain (185, 150, 120) painted (127, 210, 64) least 83 | the plain px over its 8 neighbours' median luma by 25.5 | passes True
+      offset 0, 0: (470, 493) plain (113, 80, 57) painted (16, 146, 0) least 130 | the plain px over its 8 neighbours' median luma by 2.8 | passes True
+      offset 0, 0: (463, 494) plain (165, 129, 100) painted (83, 191, 36) least 108 | the plain px over its 8 neighbours' median luma by 41.3 | passes True
+      offset 0, 0: (464, 494) plain (206, 172, 144) painted (156, 221, 86) least 65 | the plain px over its 8 neighbours' median luma by 22.8 | passes True
+      offset 0, 0: (465, 494) plain (203, 169, 140) painted (156, 221, 86) least 65 | the plain px over its 8 neighbours' median luma by 0.0 | passes True
+      offset 0, 0: (466, 494) plain (203, 169, 140) painted (156, 221, 86) least 65 | the plain px over its 8 neighbours' median luma by -0.1 | passes True
+      offset 0, 0: (467, 494) plain (204, 170, 141) painted (156, 221, 86) least 65 | the plain px over its 8 neighbours' median luma by 0.9 | passes True
+      offset 0, 0: (468, 494) plain (203, 169, 140) painted (156, 221, 86) least 65 | the plain px over its 8 neighbours' median luma by -0.1 | passes True
+      offset 0, 0: (469, 494) plain (203, 169, 140) painted (156, 221, 86) least 65 | the plain px over its 8 neighbours' median luma by 0.0 | passes True
+      offset 0, 0: (470, 494) plain (203, 169, 140) painted (156, 221, 86) least 65 | the plain px over its 8 neighbours' median luma by 0.1 | passes True
+      offset 0, 0: (471, 494) plain (203, 169, 140) painted (156, 221, 86) least 65 | the plain px over its 8 neighbours' median luma by 8.8 | passes True
+      offset 0, 0: (472, 494) plain (186, 152, 121) painted (127, 210, 64) least 83 | the plain px over its 8 neighbours' median luma by 26.9 | passes True
+      offset 0, 0: (473, 494) plain (113, 81, 58) painted (17, 146, 0) least 129 | the plain px over its 8 neighbours' median luma by 2.9 | passes True
+      offset 0, 0: (461, 495) plain (167, 132, 102) painted (84, 191, 36) least 107 | the plain px over its 8 neighbours' median luma by 41.3 | passes True
+      offset 0, 0: (462, 495) plain (209, 176, 148) painted (156, 221, 86) least 65 | the plain px over its 8 neighbours' median luma by 22.7 | passes True
+      offset 0, 0: (463, 495) plain (208, 174, 146) painted (156, 221, 86) least 65 | the plain px over its 8 neighbours' median luma by 2.1 | passes True
+      offset 0, 0: (464, 495) plain (205, 171, 142) painted (156, 221, 86) least 65 | the plain px over its 8 neighbours' median luma by -0.0 | passes True
+      offset 0, 0: (465, 495) plain (203, 169, 140) painted (156, 221, 86) least 65 | the plain px over its 8 neighbours' median luma by -1.0 | passes True
+      offset 0, 0: (466, 495) plain (204, 170, 141) painted (156, 221, 86) least 65 | the plain px over its 8 neighbours' median luma by 0.0 | passes True
+      offset 0, 0: (467, 495) plain (204, 170, 141) painted (156, 221, 86) least 65 | the plain px over its 8 neighbours' median luma by 0.3 | passes True
+      offset 0, 0: (468, 495) plain (204, 169, 141) painted (156, 221, 86) least 65 | the plain px over its 8 neighbours' median luma by 0.4 | passes True
+      offset 0, 0: (469, 495) plain (203, 169, 140) painted (156, 221, 86) least 65 | the plain px over its 8 neighbours' median luma by 0.0 | passes True
+      offset 0, 0: (470, 495) plain (203, 169, 140) painted (156, 221, 86) least 65 | the plain px over its 8 neighbours' median luma by 0.0 | passes True
+      offset 0, 0: (471, 495) plain (202, 169, 140) painted (156, 221, 86) least 65 | the plain px over its 8 neighbours' median luma by -0.1 | passes True
+      offset 0, 0: (472, 495) plain (202, 169, 140) painted (156, 221, 86) least 65 | the plain px over its 8 neighbours' median luma by 0.4 | passes True
+      offset 0, 0: (473, 495) plain (203, 170, 141) painted (156, 221, 86) least 65 | the plain px over its 8 neighbours' median luma by 10.5 | passes True
+      offset 0, 0: (474, 495) plain (186, 151, 121) painted (127, 210, 64) least 83 | the plain px over its 8 neighbours' median luma by -8.1 | passes True
+      offset 0, 0: (475, 495) plain (186, 152, 122) painted (127, 210, 64) least 83 | the plain px over its 8 neighbours' median luma by 35.8 | passes True
+      offset 0, 0: (476, 495) plain (113, 81, 58) painted (19, 146, 1) least 127 | the plain px over its 8 neighbours' median luma by 4.2 | passes True
+      offset 0, 0: (483, 495) plain (126, 94, 69) painted (16, 146, 0) least 130 | the plain px over its 8 neighbours' median luma by 88.6 | passes True
+      offset 0, 0: (484, 495) plain (126, 94, 69) painted (15, 146, 0) least 131 | the plain px over its 8 neighbours' median luma by 0.4 | passes True
+      offset 0, 0: (485, 495) plain (126, 93, 68) painted (14, 146, 0) least 132 | the plain px over its 8 neighbours' median luma by -0.4 | passes True
+      offset 0, 0: (486, 495) plain (126, 93, 68) painted (13, 146, 0) least 133 | the plain px over its 8 neighbours' median luma by 0.2 | passes True
+      offset 0, 0: (487, 495) plain (125, 93, 67) painted (12, 146, 0) least 134 | the plain px over its 8 neighbours' median luma by 0.1 | passes True
+      offset 0, 0: (488, 495) plain (125, 92, 67) painted (12, 146, 0) least 134 | the plain px over its 8 neighbours' median luma by -0.3 | passes True
+c8_draws_close_w1 | the draws' eye, close 13.313 degrees, weight 1 (the tool's control) | offset -1, -1 | differ 2601 | pass the rule 2453 (columns 224, tallest 16) | moved toward green 2601 | box of those that differ (432, 492, 657, 520)
+the picture: /dev/shm/mi/b6338/b6338_sheet.png, 4210 x 3044
+exit 0

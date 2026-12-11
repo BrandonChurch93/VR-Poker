@@ -1,0 +1,13 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+== rough_tip: rough, the tip's own head b59581fc; 116 s; cells 8
+  the take: {"sha256":"b312dc88e6f86cb3a32e7670fe41033b349c9210cfb8d0405aebb3dd211bdd55","ticks":1200,"loaded":{"preset":"night.first","seed":1987,"ticks":1200,"frames":601}}; frame {"index":124,"tick":248}
+  at the frame: {"infoPreset":"night.first","worldPreset":"night.first","tier":"rough","sceneTier":"rough","assets":"rough","worldTick":248,"action":"laugh","variant":2,"actionSince":204,"actionUntil":300,"lineId":"F1.03"}; at the end: {"infoPreset":"night.first","worldTick":248,"action":"laugh","actionSince":204,"lineId":"F1.03"}
+  the head and the paint: {"mesh":"head","skinned":false,"shapes":70,"points":6525,"paint":{"partsFrom":"the page's own attribute _part","pointsOfPart2":154,"trianglesOfTheHead":11709,"trianglesPainted":230,"material":"a MeshBasicMaterial of the page's own three, colour 0x00ff00, no light, not tone mapped","polygonOffset":"set at each still: 0, 0 or -1, -1","depthTest":true,"headMaterial":"MeshStandardMaterial"}}
+  the aim [0.0466,1.1657,-0.7011]; the head's scale in the room 1.55; the head's forward {"vector":[0.0002,0.0349,0.9994],"turnDegrees":0.01,"pitchDegrees":2}; the line from the mouth to the eye {"vector":[-0.0291,0.0526,0.9982],"turnDegrees":-1.67,"pitchDegrees":3.02,"metres":1.602}; the angle between 1.96; the head's turn from the line 1.68, pitch -1.02
+  checks: {"headGiven":["/assets/men/sal-head.rough.glb 200 3397200 B b59581fc"],"headIsTheNamed":true,"otherWeightsTheSameInEveryCell":true,"lowerRowReadsTheHold":true,"paintLeftTheWeights":true,"soundAsks":38,"soundWithTheTipsBytes":38}
+  the eyes: [["c1_draws_close",[0,1.25,0.898]],["c2_draws_seat",[0,1.25,0.898]],["c3_seat",[0,1.2,0.9]],["c4_seat_r20",[0.1999,1.2,0.9058]],["c5_seat_l20",[-0.1999,1.2,0.8942]],["c6_seat_u15",[0,1.35,0.9]],["c7_seat_d15",[0,1.05,0.9]],["c8_draws_close_w1",[0,1.25,0.898]]]; the seat's right [0.9996,0,0.0291]
+  sound asks not answered with the tip's bytes: []; from shared memory 8
+  the page's notes (0): []
+the print: /dev/shm/mi/b6338/draw/print.json
