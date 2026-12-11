@@ -6377,3 +6377,23 @@ Forecasts: S1 MET. S2 MET (180 of 180). **S3 FELL for the flare** (1 turn, forec
 **What this is, STATED.** Today the bottle stands 60 degrees (the quarters) and 75 degrees (the flare) off the line from the thing to the hand's rest place: on the hand's own side. On the far side of the thing a bottle at today's distance is out of the hand in every start on 7 turns for the quarters and on 1 turn for the flare; for the flare the far side wants 88.2 to 99.2 mm on turns 165 to 240 against today's 87.2 mm. On the hand's side it wants up to 487.0 mm (the quarters) and 438.2 mm (the flare). So by this read what matters is on which side of the bottle the thing is served, more than how far.
 
 **What this is not.** Not a bar; not a number for any file; not a place to serve to. The read asks nothing of what else stands on a turn (the glasses, the rolls, the stacks, the rail) or whether the felt reaches there. The hand's way is today's, with the bottle where it is; with the thing served elsewhere the hand's rest place, way and grasp may all differ. Copies of mine: the ball measure has no control of its own, and the reach copy's control was not met in 18 of 179 on this tree (section 140). To the tick before the hold tick. The right hand's quarters and flare alone; the left hand and the three other things are not read. The place is the table's; I open nothing and mail neither owner.
+
+## 143. What tips Donnie's glass and roll in the row's three faulted starts, from the prints (2:28 PM MT)
+
+Answer to the lead's B6501 (4), as mailed in Mail 445 (sent 2:25 PM MT). From my prints on 1c6baf8b alone (after93.base.txt, donnie49.base.txt, stand93.base.txt); no new run.
+
+For the three starts of Donnie's row (tests/shop.donniestays.test.ts, scratch 119f261c) that carry faults. In all three the push's mark on the whiskey bottle is new in the step the bottle first lies over 1 mm from where it stood (MEASURED, stand93's print).
+
+- Quarters, seed 6. The bottle first tipped on tick 25. roll.Donnie.0 first tipped on tick 34; the bottle's own record of a hit is first new on tick 34 and names roll.Donnie.0. glass.Donnie first tipped on tick 37; in that step or the one before the table's own row reads "hit of whiskey_bottle on glass.Donnie", the bottle's own record is new and names it, the glass's own record is not new, and the nearest thing not asleep before that step is the bottle at 100.6 mm, middle to middle, flat. The hold tick 47.
+- Flare, seed 2. The bottle first tipped on tick 24. roll.Donnie.0 first tipped on tick 33; the bottle's own record first new on tick 33, naming roll.Donnie.0. glass.Donnie not tipped, 0.0 mm from where it stood at 3 s. The hold tick 41.
+- Flare, seed 12. The bottle first tipped on tick 25. roll.Donnie.0 first tipped on tick 33; the bottle's own record first new on tick 33, naming roll.Donnie.0. glass.Donnie first tipped on tick 36; the table's row "hit of whiskey_bottle on glass.Donnie", the bottle's own record new and naming it, the glass's own not new, the nearest thing not asleep the bottle at 102.9 mm. The hold tick 44.
+
+So, as far as the prints say: the falling bottle, for the roll in three of three and for the glass in two of two.
+
+NOT READ, by name:
+- The hand's push on roll.Donnie.0 and on glass.Donnie. No print of mine reads the push's mark on either; the prints read it on the bottle alone. So "not the hand" is not shown for either thing.
+- A table's row naming the roll's hit. donnie49 read the rows for the glass alone; for the roll the line rests on the bottle's own record.
+
+A MISS found in the answering. Donnie's row prints glass.Donnie in flare seed 12 first over 1 mm on tick 37; donnie49 prints tick 36. MEASURED by file (`rg -n hypot` on the tools): the scratch tools measure in three dimensions, the row flat (x and z), as the row's words say. Neither is changed; the small differences in mm between the row and the prints have the same cause.
+
+The kit's re-read after a compaction (AGENTS.md), 2:25 to 2:28 PM MT, by `git show` on the object of main's tip 962190e2 already in the tree; main NOT fetched: kit/PROGRESS.md (4,682 lines), its first 40 lines and its last 25; kit/addenda/ listed, the newest 016, read whole; kit/shared/HOUSE-RULES.md (122 lines) read to its end, lines over 520 characters cut at 520 in the read.
