@@ -627,7 +627,10 @@ function splitForearm(rig: ClayHandRig): void {
           let z = place.getZ(i);
           if (what === "cloth") {
             const here = lip.at(place.getX(i), place.getY(i));
-            const share = Math.max(0, Math.min(1, (here - CUFF.lipSideM) / dip)) * Math.max(0, Math.min(1, 1 - (z - here) / Math.max(1e-6, CUFF.archEndM - here)));
+            const even = Math.max(0, Math.min(1, 1 - (z - here) / Math.max(1e-6, CUFF.archEndM - here)));
+            const side = Math.max(0, Math.min(1, (here - CUFF.lipSideM) / dip));
+            // a lip that dips (the left's): the arch's part falls evenly, the part past the lip's side by a step over lipFallM; no dip: as it stood
+            const share = lip.back > CUFF.lipSideM ? (side * ((lip.back - CUFF.lipSideM) * even + (CUFF.lipSideM - CUFF.lipRestM) * (1 - smoothStep((z - here) / CUFF.lipFallM)))) / fill : side * (1 - smoothStep((z - here) / CUFF.blendM));
             if (share > 0) {
               z -= share * fill;
               place.setZ(i, z);

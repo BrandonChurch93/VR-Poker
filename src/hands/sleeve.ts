@@ -90,6 +90,8 @@ export const CUFF = {
   blendM: 0.07,
   /** Where the builder's arch of the left lip is nothing, metres up the arm: the draw forward falls evenly to nothing here (trial, B6087). */
   archEndM: 0.086,
+  /** The part of the draw forward past the lip's side falls by a smooth step over this, metres (trial, B6087). */
+  lipFallM: 0.025,
   /**
    * The cuff's button on the cloth as drawn (clay-pose.ts, seatCuffButton): its underside lies this far under the
    * cloth's face, metres; the face is the cloth within buttonFaceM of its highest point under the button, read
