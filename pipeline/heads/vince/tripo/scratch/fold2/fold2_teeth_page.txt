@@ -1,0 +1,40 @@
+fold2_teeth_page.txt -- ONE PAGE on the read of fold2_teeth_words.txt (lead's B6154 (5), (6)), beside fold2_teeth_read.py and
+fold2_teeth_read.print.txt. /root/vince_head_second, clock read 4:20:30 AM MT, Dec 11, 2026. Every number is from the print (run once,
+4:18:20 to 4:19:23 AM MT) unless it says otherwise. MEASURED unless said. No word on how anything reads to the eye. The trial is closed
+NOT MET (B6154 (1)); this page mends nothing and offers nothing; line 8 stays NOT MET by name on both pairs.
+
+THE CAUSE AS READ, at the close still of tick 60 and the words' two boxes, by files (the toothpick, body, room and light not laid):
+ The 28 px whose middle shows skin behind the lips in the tip and teeth, tongue or gums in the trial are hidden in the tip by 10
+ triangles, all of them skin behind the lips (6 with their own paint, 4 with flat paint and a corner off the line). 14 of the trial's
+ 98 moved points are corners of those 10 triangles (the set S): 5883, 5884, 5887, 6010, 6011, 6454, 6468, 6469, 6487, 27815, 27826,
+ 27827, 27828, 27839, with drops at this pose of 0.156 to 0.860 mm (1 px is 0.362 mm at the lips). Other corners of the same triangles
+ are not moved by the trial (5880, 6455, 6456, 6486). S stands at 12 places; 7 more moved points share those places (5939, 5941, 5942,
+ 27904, 27906, 27907, 27908), so the ways below move the 21 points of S+ and not the 14 of S alone. THIS IS WIDER THAN THE WORDS'
+ "the points of S": it was written in the tool's header before any number, and it is said here as a widening of mine.
+
+THE THREE WAYS, in memory, no film written (teeth px = px of the box whose middle shows lower teeth; the tip has 1 and 3):
+                                   box 1 | box 2 | P1's rim row at the page's own peak | line 8's greatest (printed, unrounded)
+ the tip as placed                   1   |   3   | 27 of 134 over, highest 1.31 mm     | 66.4, 66.3806
+ (i)   the trial as made             6   |  10   |  0 of 134 over, highest 0.45 mm     | 75.0, 74.9692
+ (ii)  S+ at the tip's place         1   |   3   | 13 of 134 over, highest 1.31 mm     | 71.7, 71.6950
+ (iii) S+ at half the trial's drop   2   |   6   |  8 of 134 over, highest 0.88 mm     | 73.2, 73.2406
+ Of the 64 places a px, on lower teeth: box 1 tip 13 places in 3 px, (i) 293 in 15, (ii) 20 in 4, (iii) 120 in 11; box 2 tip 198 in
+ 14 px, (i) 660 in 27, (ii) 198 in 14, (iii) 428 in 21. In every way every y value of the two shapes lies inside the stored min and
+ max, the rows' least and greatest stay the stored ones, and 0 rows would be added.
+
+THE BARS (written in fold2_teeth_words.txt before any number):
+ T1 teeth px not over the tip's 1 and 3: (i) NOT MET (6, 10); (ii) MET (1, 3: at the tip's own numbers, no margin); (iii) NOT MET (2, 6).
+ T2 the rim row 0 of 134 over 0.5 mm:   (i) MET (0; highest 0.45, a margin of 0.05 mm); (ii) NOT MET (13; 1.31); (iii) NOT MET (8; 0.88).
+ T3 line 8's number not over 75.0:      (i) not over, by 0.0308, a margin and not room; (ii) not over, by 3.3050; (iii) not over, by
+    1.7594. The line stays NOT MET by name whatever it reads.
+ T4 inside the stored min and max, 0 bytes added: MET on paper in all three (no film was written).
+ NO WAY OF THE THREE HOLDS THE TEETH px AT THE TIP'S 1 AND 3 WITH THE RIM ROW AT 0 OF 134. The points that hid the teeth in the tip
+ are among the points whose drop takes the fold under the rim: put back, 13 points stand over the rim again with the same highest
+ 1.31 mm as the tip; at half, 8 stand over and the teeth px are over the tip's in both boxes.
+
+FORECAST AGAINST READ: S 6 to 20 points: 14 (S+ is 21, outside it). Way (ii) T1 MET: MET. Way (ii) T2 UNKNOWN: read, NOT MET. Way (iii)
+ T1 NOT MET: NOT MET. Time under 180 s: 63.0 s. Peak memory under 800 MB: 281 MB. Root's low 1,649 MB (1,647 to 1,649): 1,648 MB by
+ the tool's own two readings, 1,649 MB by the shell before and after. /dev/shm's low 3,800 MB or more: 3,809 MB.
+
+NOT READ: any draw, still or sheet; ticks 18 and 70; the seat; the rough head; the drawer's own places a px; the head's tests on any
+ way; any way other than these three (other points, other shares, a turn of the points instead of a drop).
