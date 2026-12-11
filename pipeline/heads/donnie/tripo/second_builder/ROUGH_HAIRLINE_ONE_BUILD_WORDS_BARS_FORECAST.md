@@ -933,3 +933,19 @@ about 6,800 s more; all of it about 21,600 s (6 hours). Chain 4 on the rough: I 
 Disk: 0 MB on /; about 490 MB on /dev/shm (the scratch film's set); printed before each browser run; one browser at a
 time; no run under 2,000 MB free on /.
 A read on a scratch file: it calls nothing MET and places nothing. x5 is named to no one and offered to no one.
+
+## 8:48 AM MT, Dec 11: the long rows, chain 1 READ (job 1268, 45 s; chain 37 s; disk 2,703 MB before and after): F6 MISSED on both ranges
+NECK STEP LEFT OUT in every count below (B6077 (5)); laid beside no read that ran with it. MEASURED from commit 132eb96aa
+with 0 files differing before and after; records x5/unit_by_value/ (chains.log, x5.rows.after1.vs_folder.json,
+fold.x5.made.txt). A read on a scratch file: it calls nothing MET and places nothing.
+MISSES FIRST: F6. I wrote passed 95 to 115 and unread 115 to 135 after chain 1. Read: passed 128, unread 151. Both ranges
+missed. Where forecast and read part: I took my range from the scratch FILM's copy; there the film was the file with no
+reading. Here the film is the standing film and its readings stand in the copy; the rough is the file with none.
+- The count after chain 1 (the files alone): rows 362; passed 128 (standing folder 190); red by value 83 (169); unread
+  for no reading of this file 151 (3); red now and not there 60; red there and not now 0; red BY VALUE now and not by
+  value there 0 (F6's last line held); by value there and not by value now 70 (they are among the unread).
+- The 151 unread by their names (my count by the words in each name): 143 hold "rough" and not "film"; 8 hold both; 0
+  hold "film" alone. SO the film's chains are not wanted for the count as far as this says it: the cost forecast for them
+  (about 6,800 s and the film's lids 5,977 s) falls away unless a later count names a film row unread.
+- Cost: 45 s for the job (forecast about 35 s for the chain: 37 s). /dev/shm: the copy.
+NEXT, one a queue file: chain 2 rough (job 1269), then 3 page,comp rough, 8, 4 rough, 9, 5 rough, 6, 7 lids rough.
