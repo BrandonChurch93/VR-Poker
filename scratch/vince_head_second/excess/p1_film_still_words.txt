@@ -1,0 +1,27 @@
+p1_film_still_words.txt -- words and a forecast, written 1:29:41 AM MT, Friday December 11, by /root/vince_head_second, BEFORE the tool exists.
+ROW P1 ON THE FILM, FROM THE SEAT, COUNTED IN A KEPT STILL (after next_reads_sheet_note5: such a still stands on this machine).
+By files and one kept still alone: no make, no draw, no test, no bar; no file written. P1's bar (0 points over 0.5 mm over the rim)
+is not moved and not reworded; the row stays NOT MET on both tiers whatever the count gives. No word on how the still reads.
+
+THE READ (tool p1_film_still_read.py, a film form of p1_seat_still_read.py, to be pushed before its run; under ulimit -v 3000000,
+python3 -B, one process, in the clone): the placed film (blob 4bcaaff2...); the kept still /tmp/vh/lower4/drawB/vince_film_seat_laugh.png
+(blob bf04a420...; its draw's log says head 4bcaaff2, 4:32:47 AM Dec 10) with that draw's own weights.jsonl; the pose record
+/tmp/vh/pw/laugh.film.json (of Dec 9: the tool prints whether its shapes are the still's weights line's within 0.0001 and how far
+the two poses stand apart on the fold's points); camera 0,1.25,0.898,-0.859,1.23,0,70, 1280 x 720. As on the rough: jaw050_rows_faces.py
+carried on the film with the still's weights; the fold points over 0.5 mm over the rim at the still's pose; the fold triangles that
+hold such a point; the places whose NEAREST surface is such a triangle under the px's middle and patterns A and B, AND (new) under
+the 64 middles of an 8 x 8 grid a px; the px that hold a place under A, B or the middle with the still's colour and its neighbours.
+SAID BEFORE: the film tier asks 16 places a px (the export's showcase.json; the tree that drew this still: its own number is printed
+by the tool from /tmp/vh/game/config/showcase.json, and WHICH tree and light's file drew it is not in the draw's log: UNKNOWN);
+which places the drawer's hardware takes is UNKNOWN; A and B are 4-place patterns, the 64 a grid of mine. Depth is tested among the
+head's and the two balls' triangles alone: the toothpick, the body and the room are NOT laid.
+SIZED: the rough's read took 6.0 s and 168 MB (MEASURED, p1_seat_still.print). The film holds 28,273 points against 7,439 and 50,600
+triangles against 12,646 (MEASURED tonight): RECKONED four times the rough's, some 25 to 60 s and under 700 MB; line16_seat's three
+film loads peaked at 524 MB (MEASURED). Under the cap. Root 0 MB but the print.
+
+FORECAST (written now; nothing read):
+ F1. Fold points within 36 mm of the middle with a rim edge over them: 134; over 0.5 mm over the rim: 27, the highest 1.31 mm (the
+     table's own [S] numbers), at the weights line's pose and at the pose record's pose alike.
+ F2. Places whose NEAREST surface is a fold triangle holding such a point: under A 12 to 40 places in 6 to 20 px; under B the same
+     span; under the 64, 250 to 700 places (the sum of way2_forecast.print gives 7.6 px of area = 486 of the 64ths).
+ F3. The pose record's shapes are the still's weights line's within 0.0001, and the two poses apart by under 0.01 mm.
