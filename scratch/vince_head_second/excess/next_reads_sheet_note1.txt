@@ -1,0 +1,8 @@
+next_reads_sheet_note1.txt -- a dated note beside next_reads_sheet.txt (not reworded), written 1:15:08 AM MT, Friday December 11, by
+/root/vince_head_second. Two loose words of my own in that sheet, found on reading it again after its push:
+ (a) No. 2 says "FORECAST of disk MEASURED on line 7's read: root unchanged". line7_record.print holds no line of root free that I
+     have read for this; the word MEASURED is not carried by a print there. It should read: RECKONED 0 MB on root (text to /dev/shm).
+     What IS measured: root stood at 1,671 MB at 12:39 AM and at 12:53 AM, across that read and others (my reports' own lines).
+ (b) No. 3 says "the film load within 296 MB (STATED by line9_changed.print for eight such loads)". Those eight loads were of the
+     ROUGH head. For the film what I hold MEASURED tonight is skin_rows_read.py's film run carried in skin_rows_curve.print: 1.4 s,
+     peak 246 MB. No. 3's memory should read: about 246 MB RECKONED from that; under the cap of 3,000,000 kB in either case.
