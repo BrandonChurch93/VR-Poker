@@ -41,3 +41,11 @@ the palm's middle the source reads is the model's, laid from the wrist, whatever
 - A measure by the hand's own open reach (the farthest its index end has stood since it was first tracked):
   it needs a number kept from tick to tick; the open numbers are not printed, so I cannot sum it.
 Neither is offered. (TF4) and (TF7) stay found faults by name, not mended.
+
+## SET RIGHT, 08:52 MT (my slips, found on reading the page against the files and the lines; nothing above deleted)
+- "(423)" for the closing's window is wrong: it is system.ts 422.
+- "the seven hands grown evenly" is wrong: six are sized evenly (x 0.88, the model, x 1.12, 1.17, 1.24, 1.33)
+  and the seventh has the thumb x 0.90 and the fingers x 1.10. The sums for the seven stand.
+- "passes four fists ... three of them are not taken" is wrong. Today's fixed bar passes the fist on SEVEN made
+  hands (x 1.17, 1.24, 1.33, and R3, R4, R5, R6: five index ends, 44.2, 48.7, 54.7, 41.9, 45.6). The card is
+  then taken on three of them (x 1.17, R3, R5) and not on four, whose pinch reads under 0.7.
