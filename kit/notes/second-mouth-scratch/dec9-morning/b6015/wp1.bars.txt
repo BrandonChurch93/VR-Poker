@@ -1,0 +1,34 @@
+wp1: THE ONE make of road P, by B6015 (1). Words alone, written 7:45:43 PM MT, Dec 10, before the make. No second make, whatever the bars read.
+
+THE BASE: wr2, commit b312d9757d2fc39e443bbadfc745f5fc5fae7faa on scratch, rough 89529eaa, film 1b847a62. Carried, not placed, not named.
+THE MAKE: one line of my fit and no line of my tool. pipeline/mouth/fit/donnie.json, wallsIn.rough gains
+ {rings [1], turnFrom 0.42, turnTo 0.44, mm 2.0, along [-1, 0, 0]}: point 6713 of the head's draw alone (the hollow's ring 1, turn 0.4286), 2.0 mm to his right.
+ Rough alone. Branch scratch/mouth_builder_second-trial-wp1, one commit over b312d975. Named, offered and laid to no one.
+ The tool is wr2's own (fit_mouth.py b18af77c), so no control make: a fit without the entry is wr2's fit and wrote 89529eaa.
+ If the tool's report names any point but one for the new entry, there is no make.
+
+THE BARS. None is moved after the make. wr2's (a) to (g) as pushed (b5995, wr2.bars.txt), read against wr2 as the base.
+(a) the near class, my far-dots file unchanged: 0 px at ticks 40, 71, 100 and 125. wr2: 0, 1, 0, 0.
+    Read: the [beforeskin] rough lines of the make's far log by /tmp/l10/farlog.py.
+(b) and THE LEAD'S BAR (B6015 (1)): the dots at ticks 40, 71, 100, 125 counted before and after by the same tool (farlog.py on my far-dots file's log):
+    wr2 drawn again in this run for the count before, then the make. No tick's count over wr2's 6, 1, 4, 2.
+(c) 0 open edges more and 0 holes at the corners in the shapes, by the files. Read: t2_true.py and t2_holes.py as they lie, wr2 against the make.
+(d) the film byte for byte. Read: the film built by the make's fit and tool, cmp against 1b847a62.
+(e) 0 px differ outside the mouth's box on each of the five stills against wr2's drawn in the same run (642,443 to 962,661 at 26.3; 660,341 to 980,559 at 70).
+    Beside, no bar: wr2's hold drawn twice. Read: wp1_pxdiff.py.
+(f) of my unit rows none green on wr2 turns red. Read: wp1_rows.sh, wp1_rowcmp.py (pipeline.mouth.bytes, scene.donnie.mouth-inside, scene.donnie.mouth-tone).
+    The rows that pin bytes are counted apart (B5970) and said by name; no pin is changed.
+(g) at the spoken frame, close, 0 px that differ from wr2's still are ON SKIN (b5995/t2_g.py, wr2 as the base).
+R2. As pushed (pr1.words.txt, 3dc899c8), by ps1_read.py on the hold's close still against 695d329a's kept still (bfcfbb06): px over Lum 8 outside the box no more than 30, in all no more than 60. wr2: 5 and 9.
+R3. As pushed: farther than 60 px from both corner points 0 px over Lum 8; at the picture's right corner 0 px differ.
+R9. As pushed (pr1.row9.txt, fba0158d), by pr1_row9.py against 695d329a's still: (i) 0 and (ii) 0 at each corner, ceilings 49.9 left and 46.1 right, floor Lum 25.
+Beside, no bar: the make's rough page (the pit's count; any row green on wr2's page and red on the make's is mailed at once).
+
+WHAT I EXPECT, said before the make (b6011/l4p.out, by my reckoner, which has read 1 px or more off at the pit, the class boxes and the notch):
+(a) 0, 0, 0, 0. (b) UNKNOWN: the dot of tick 71 lies by edge 6713 to 6783, which this make moves. (c) UNKNOWN. (d) met: no film entry names the knob.
+(e) px that differ in the box alone: about 1, 0, 5, 1, 0. (g) 0. R2 no more than 6 and 10. R3 0. R9 0. The pit stays at 18 px.
+(f) RED by name, as on wr2: pipeline.mouth.bytes' Donnie rough row (the pin holds 695d329a); its message's sha changes. Sal's and Vince's rows as on wr2.
+
+THE CLOSING, B6015 (2): any bar red: wp1 closes NOT MET by name, the road goes into my NOT MET file with its numbers, nothing is tried again on it without the lead's word.
+All bars met: it is still not carried and no sheet goes out (the dots' four rows stay red by name on it); the print goes to the lead and he rules.
+FLOORS: memory 1,500 MB; disk 3,000 MB, printed before each draw; the chain ends at its first stop under a floor. Draws one at a time under 1,200 s; on a stall ONE print, then stop.
