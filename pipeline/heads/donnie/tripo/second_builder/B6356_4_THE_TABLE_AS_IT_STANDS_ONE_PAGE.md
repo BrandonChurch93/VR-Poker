@@ -325,6 +325,15 @@ points to a block at its foot. Nothing is built.
     900b8e93f, 05706261d and 9e58ce90f carried no shape normal.
     Forecasts in all 114 cells, 40 not held, 2 not judged.
 
+68. Added 4:14 PM MT: my UNKNOWN line No. 13 (why no fitted point stands
+    at rough point 2867's place) answered by file, FITTED, a read
+    that calls nothing MET: the point is not left out. The fitted
+    rough 6d6ee6fb holds it under its own number and uv, 0.428 mm
+    up from its place, as its three neighbours at that place. The
+    step that moved it is STATED from the fit's file (the lips'
+    closing at rest), not measured. Forecast W1 to W5 held; in
+    all 119 cells, 40 not held, 2 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

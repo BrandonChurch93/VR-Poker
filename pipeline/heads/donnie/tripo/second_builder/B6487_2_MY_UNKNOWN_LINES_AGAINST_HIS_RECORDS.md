@@ -514,3 +514,34 @@ the points at its place by NUMBER and by uv.
 - W4: every number from 0 to 2867 holds the same uv in both.
 - W5: so of the two causes: moved, not left out. Which step of
   the fit moved it the reader does not say.
+
+## No. 13: the read (4:14 PM MT), MEASURED by file, FITTED. W1 to W5 held
+
+A READ THAT TAKES IN A FITTED FILE: it calls nothing MET.
+Reader named_points_of_a_head_file_sought_in_its_fitted_file_
+by_number_and_by_uv.py at 9f869ba9a (committed before its run).
+Rough 0ede6f9a (6,677 points, 11,891 rows) against a copy of
+the join's fitted rough 6d6ee6fb (6,785 points, 11,840 rows).
+Record: b6437/b6487_no13_point_2867_by_number_and_by_uv_rough_
+0ede6f9a_fitted_6d6ee6fb.json. Not read against his records:
+none of his seeks a point by number or uv (sought by name).
+- the four head-file points at 2867's place (555, 2779, 2863,
+  2867) are used by 4, 3, 1 and 1 rows. W1 held.
+- each has, in the fitted file, the point of its own number with
+  its own uv, mark 0 (the head's skin), used by the same 4, 3, 1
+  and 1 rows. W2 held.
+- each stands 0.428 mm from its place in the head file, the step
+  0, +0.428, 0 mm (up alone). W3 held (guess 0.1 to 3 mm).
+- of the numbers 0 to 2867, 2,868 of 2,868 hold the same uv in
+  both files. W4 held.
+- so No. 13's "which of two causes": MOVED, not left out. W5
+  held. That is why my reader by place found 0 fitted points
+  there. Which step moved them: not measured. STATED from the
+  file: the lips' closing at rest (fit_mouth.py 195 to 204, called
+  at line 453) moves each lip's skin about its edge toward the
+  other; its move is counted in the fit's own report. NOT READ:
+  that report's count for these four.
+No. 13's cell changes from "IN PART ... which of two causes
+UNKNOWN" to: answered by file, moved 0.428 mm up by number and
+uv; the step that moved it STATED from the file.
+Forecasts in all: 119 cells, 40 not held, 2 not judged.

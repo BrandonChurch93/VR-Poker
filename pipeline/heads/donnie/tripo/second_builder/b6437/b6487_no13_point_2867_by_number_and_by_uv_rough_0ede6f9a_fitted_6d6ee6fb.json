@@ -1,0 +1,146 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/named_points_of_a_head_file_sought_in_its_fitted_file_by_number_and_by_uv.py",
+ "firstLine": "A READ THAT TAKES IN A FITTED FILE: it calls nothing MET.",
+ "head": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "points": 6677,
+  "rows": 11891
+ },
+ "fitted": {
+  "file": "/dev/shm/m/join.rough.copy.glb",
+  "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+  "points": 6785,
+  "rows": 11840
+ },
+ "withinMm": 0.01,
+ "uvWithin": 1e-06,
+ "points": [
+  {
+   "named": 2867,
+   "point": 555,
+   "rowsOfTheHeadFileThatUseIt": 4,
+   "fittedPointOfTheSameNumber": {
+    "point": 555,
+    "mark": 0,
+    "sameUv": true,
+    "rowsThatUseIt": 4,
+    "mmFromTheHeadFilesPoint": 0.428,
+    "stepMmXYZ": [
+     0.0,
+     0.428,
+     0.0
+    ]
+   },
+   "fittedPointsOfTheSameUv": [
+    {
+     "point": 555,
+     "mark": 0,
+     "sameUv": true,
+     "rowsThatUseIt": 4,
+     "mmFromTheHeadFilesPoint": 0.428,
+     "stepMmXYZ": [
+      0.0,
+      0.428,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "named": 2867,
+   "point": 2779,
+   "rowsOfTheHeadFileThatUseIt": 3,
+   "fittedPointOfTheSameNumber": {
+    "point": 2779,
+    "mark": 0,
+    "sameUv": true,
+    "rowsThatUseIt": 3,
+    "mmFromTheHeadFilesPoint": 0.428,
+    "stepMmXYZ": [
+     0.0,
+     0.428,
+     0.0
+    ]
+   },
+   "fittedPointsOfTheSameUv": [
+    {
+     "point": 2779,
+     "mark": 0,
+     "sameUv": true,
+     "rowsThatUseIt": 3,
+     "mmFromTheHeadFilesPoint": 0.428,
+     "stepMmXYZ": [
+      0.0,
+      0.428,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "named": 2867,
+   "point": 2863,
+   "rowsOfTheHeadFileThatUseIt": 1,
+   "fittedPointOfTheSameNumber": {
+    "point": 2863,
+    "mark": 0,
+    "sameUv": true,
+    "rowsThatUseIt": 1,
+    "mmFromTheHeadFilesPoint": 0.428,
+    "stepMmXYZ": [
+     0.0,
+     0.428,
+     0.0
+    ]
+   },
+   "fittedPointsOfTheSameUv": [
+    {
+     "point": 2863,
+     "mark": 0,
+     "sameUv": true,
+     "rowsThatUseIt": 1,
+     "mmFromTheHeadFilesPoint": 0.428,
+     "stepMmXYZ": [
+      0.0,
+      0.428,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "named": 2867,
+   "point": 2867,
+   "rowsOfTheHeadFileThatUseIt": 1,
+   "fittedPointOfTheSameNumber": {
+    "point": 2867,
+    "mark": 0,
+    "sameUv": true,
+    "rowsThatUseIt": 1,
+    "mmFromTheHeadFilesPoint": 0.428,
+    "stepMmXYZ": [
+     0.0,
+     0.428,
+     0.0
+    ]
+   },
+   "fittedPointsOfTheSameUv": [
+    {
+     "point": 2867,
+     "mark": 0,
+     "sameUv": true,
+     "rowsThatUseIt": 1,
+     "mmFromTheHeadFilesPoint": 0.428,
+     "stepMmXYZ": [
+      0.0,
+      0.428,
+      0.0
+     ]
+    }
+   ],
+   "numbersFrom0ToTheNamedPoint": 2868,
+   "ofThemWithTheSameUvAtTheSameNumber": 2868
+  }
+ ]
+}

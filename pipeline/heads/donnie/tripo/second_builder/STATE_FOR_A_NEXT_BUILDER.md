@@ -1969,3 +1969,9 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   numbers written by a tool from the records; No. 2 read by key;
   his film never carried a shape normal at three commits.
   Forecasts 114 cells, 40 not held. Next mail about 4:29 PM.
+- 4:14 PM MT Dec 11: No. 13 answered by file (reader at 9f869ba9a,
+  record b6437/b6487_no13_...json): rough point 2867 and its three
+  neighbours are in the fitted rough 6d6ee6fb under their own
+  numbers and uv, 0.428 mm up. Moved, not left out. Forecasts
+  119 cells, 40 not held. Left of B6487 (2): No. 16 (the 3 lid
+  rows at the look up), Nos. 11, 12 the lead's or his to say.
