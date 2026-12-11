@@ -726,3 +726,18 @@ its lowest line (22 px in, 0.665) outward, stops there: lines 20, 21, 22 = 3 px.
 The first draw's margin, MEASURED: 7 cloth px against 6.0 needed, 1 px over; its thread's share 0.88 against the rule's 0.90. The
 other first rows' shares at the row's own line, fed: film right 0.84 (second draw) and 0.80 (first); rough 0.61 to 0.68.
 I call the tool neither wrong nor right.
+
+## 32. A shallower dark: the fed still mixed with the as-it-stands still. Forecast, 01:49 MT, before the read (paper from the kept stills; no draw, no build; B5780 (2))
+
+The mixed still: each px s x fed + (1 - s) x as it stands, rounded to a whole level, s = 0.1, 0.25, 0.5, 0.75, 1; read by the tool
+as it stands, the kept lay and the one rule (mix_s.py, lay_parts.py's copy of the tool's lay). It reads only how the tool's lay
+answers a shallower dark; a dark at s under 1 is not built and (RF1) at that depth is not read here.
+Forecast, taking the lay's move as even with s (that it is even: UNKNOWN):
+- film right, second draw: the standing zero lies 0.015 px from the grid's line and the whole dark moves it 0.201; it crosses from
+  s about 0.08. So every s from 0.1 reads over the bar by the tool, and the shallow ones read HIGHER than the whole dark, since
+  the slides take less back: s 0.1 at +1.9 to +2.2, s 0.5 at +1.7 to +2.0, s 1 at +1.6 (known).
+- rough left, second draw: the standing zero lies 0.176 px from its line and the whole dark moves it 0.217; it crosses near s
+  0.81. So s 0.1 to 0.75 read inside 1 by the tool (between -0.8 and +0.2, the slides alone), s 1 at +1.1 (known).
+- rough right, first draw: the zero does not cross; the slides carry it: about 1.8 x s: s 0.25 at +0.3 to +0.6, s 0.5 at +0.7
+  to +1.1, s 0.75 at +1.2 to +1.5.
+- the kept lay +0.0 at every s on all three.
