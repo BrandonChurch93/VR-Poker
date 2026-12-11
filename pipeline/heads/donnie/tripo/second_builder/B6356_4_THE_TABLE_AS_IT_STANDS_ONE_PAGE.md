@@ -57,6 +57,10 @@ points to a block at its foot. Nothing is built.
     the fitted mouth's piece 5, the head's skin 0.
 13. B6456 (2) takes "13 weights not 0" from my 12:54 PM mail. It is
     12 (item 10).
+14. Checked by tool at 1:18 PM MT: each line of the table
+    "Whose, by the rows' own notes" adds to its stated sum (2, 2,
+    6, 5, 28, 1; 16, 4, 3; 31, 3, 24, 44), 169 in all. The classes
+    stay my reading by hand.
 
 ## The 169 rows red by value on the standing folder
 
@@ -234,7 +238,7 @@ sums are mine, by hand from the notes; quoted words are STATED.
 | --- | --- | --- |
 | The faces' owner's to lay | eyes held on the player 2 | 2 |
 | The second mouth's | lower lip's left corner at the hold 2 | 2 |
-| Owner UNKNOWN (B6437 (1)): step not made, STATED by the second mouth's builder at 12:34 PM | corners at the laugh's hold 6 (the note's order, B4245: the second mouth first, then the head's lips' gap) | 6 |
+| Owner UNKNOWN (B6437 (1)): step not made, STATED by the second mouth's builder at 12:34 PM; on the lead's list under shapes.test.mjs, the second mouth's builder searches no further (B6456 (1)) | corners at the laugh's hold 6 (the note's order, B4245: the second mouth first, then the head's lips' gap) | 6 |
 | Brandon's file (B970) | mustache's ends 1, mustache's colour 4 | 5 |
 | This head file: its rows, lining, skin's back or shapes | mouth corners on the page 4, open mouth no black piece 1, laugh: none of the head file's own 2, no lit px 1, no pale px 1, skin under the lower lip 4, left mouth corner 1, upper lip in the spoken frame 2, eyes' forwards 4, mouth pocket 1, lips' skin beside the corners 5, upper lip keeps its height 2 | 28 |
 | The head's shape at the laugh, not the paint | shade under the temple end 1 | 1 |
