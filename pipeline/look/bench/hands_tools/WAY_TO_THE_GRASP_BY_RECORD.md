@@ -28,7 +28,7 @@ at place 1 (`sleeve_line/undercloth.ad2d9f1e.txt`, 50 right-hand starts), counte
 - GLASS.YOU MOVED in the other 9 starts, on tick 16 to 22 (quarters 4, flare 3, bottle_rocket 1, darts 1);
   the thing was held in 7 of them, the move 19 to 22 ticks before the hold.
 
-## Set right at 4:14 PM MT: one reading of mine struck
+## Set right at 4:13 PM MT: one reading of mine struck
 
 I wrote here, and mailed at 4:12 PM, that the cloth is "deepest on the way, not at" the grasp. THAT DOES NOT
 FOLLOW FROM THE RECORD AND IS STRUCK. The numbers above stand; the reading was mine and wrong on two counts:
