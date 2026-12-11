@@ -1,0 +1,55 @@
+light_rows_table.txt -- the rows of the light's own that a change of Vince's mouthBox or downCap would have to hold (the lead's B6024 (5)),
+written 9:36:27 PM MT by /root/vince_head_second from the export's tests (/tmp/vh/tip/tests; the joiner's tip as exported). A reading of files:
+no test was run, no draw made. What a row holds is STATED by its file (I read the lines named); "reach" is my reading of where its px lie against
+where the term acts, and is UNKNOWN wherever I say so. It rules nothing; no limit is moved; nothing of it is said to the joiner or the faces' owner.
+Where the terms act (the export's src/world/lights.ts): downCap, line 151, acts through hfDownCap = 1.0 - downCap * smoothstep(-0.10, -0.70, hfN.y)
+on the fill of Vince's head where the face's normal turns downward; mouthBox, line 155, acts inside an ellipsoid about its centre in the head's
+rest frame, on the grade (keep) and on the fill (out), lines 1453-1454 and 1504.
+Counted by grep: 44 test files import the light's file; 9 carry Vince in the name; those nine and the two general ones are below.
+
+A. ROWS THAT READ PX AT OR BESIDE VINCE'S MOUTH (the terms' own ground)
+1. world.vince.mouthbox.test.ts (250 lines; read whole). 1280 x 720, seat eye to [-0.827, 1.26, 0], 13.3 degrees, tick 1260, rest and laugh C6.21,
+   both tiers. Px of x 440..839, y 340..659 with lum under 25, outside the mouth's inside (_part 3 to 5 by a mask pass): no more than 2,411 rough,
+   2,196 film. REACH: the box, yes (my box_dark count on my rest stills: 28 and 0 as the page stands, 2,008 and 1,753 with the box moved and the
+   fill out). The cap: a higher cap darkens downward faces in the patch; by how many px under 25, UNKNOWN (at cap 0 the count stayed 28 and 0).
+2. world.vince.crease-seam.browser.test.ts (287 lines; read whole). 960 x 540, seat eye to the head's centre + 0.005 in y, 20 degrees, rest and D2.r04
+   f11, both tiers. mouthRedPx (x 420..539, y 300..379, R over 40, R/G over 2.0) no more than 20; faceRedPx (x 340..619, y 100..439, R/G over 2.2)
+   no more than 500; lipsRG no more than cheekRG + 0.15 (lips_seam: |x| under 0.042, y -0.115 to -0.075, z over 0.020, dark red paint);
+   lidMaxRG no more than 2.7. REACH: the box's keep, yes (my box_red count: 60 and 36 as the page stands, 2,364 and 3,750 with the box moved).
+   The cap: it scales the fill alike in R and G, so R/G moves only as far as the fill's colour differs from the lamps'; UNKNOWN, and at cap 0 my
+   count fell (60 to 35 rough, 36 to 20 film), so a higher cap may raise it.
+3. world.vince.left-balance.browser.test.ts (235 lines; head, boxes, the reader and limits read). 960 x 540, seat eye to the head's centre + 0.01, 19
+   degrees, rest, both tiers. Lck/FH no less than 0.60; 95th/5th of the face's lum no more than 3.2; ulip/ck no less than 0.65, where "ulip" is
+   by its own comment the box UNDER THE LOWER LIP (x 450..534, y 445..467) and only px with R over G over B and R - B no less than 12 count.
+   REACH: the cap, yes by kind (the skin under the lower lip faces downward; a higher cap lowers ulip and can widen 95th/5th); by how much,
+   UNKNOWN. The box: only if its ellipsoid reaches under the lower lip; with half y 0.012 about y -0.102 it ends near y -0.116; UNKNOWN.
+4. world.vince.mouth-inside.browser.test.ts (229 lines; head, cameras and limits read). 13.3 degrees, the laugh's peak, both tiers: the switch's
+   own shade off (hasOwnMouthShade false), inside px over 1,000, the inside's mean lum no more than 45. REACH: the fill's hfMouthOut is by the
+   box alone (no second term for the inside in line 1504), so a box moved off the inside lets the fill back onto it: the box, yes by kind, by how
+   much UNKNOWN (no laugh still). The grade's keep holds the inside by its own marks whatever the box (line 1457). The cap: UNKNOWN.
+5. world.vince.mouth-switch.test.ts (73 lines; its four rows' titles read). The switch's gating by userData; Sal and Donnie 0.0 effect. No px.
+   REACH: neither term, unless the shader's text around the switch is changed (W2 changes one line near it: to be read against this file first).
+
+B. ROWS THAT READ VINCE'S FACE ELSEWHERE
+6. world.vince.face-lift.browser.test.ts (229 lines; head, boxes, limits read). 960 x 540, 19 degrees, rest, both tiers. CK/FH no less than 0.65, MF/FH
+   no less than 0.80 (midface box x 370..594, y 270..329), FH R at 240 or more no more than 2.0 percent. REACH: the cap, where the midface and
+   cheek boxes hold downward faces (under the nose): by kind possible, by how much UNKNOWN. The box: no by its place (boxes lie over the mouth).
+7. world.vince.cheek-redness.browser.test.ts (216 lines; head, boxes, limits read). 960 x 540, 28 degrees, a 320 x 320 crop: cheeks' R/G no more than
+   1.60; cheeks, forehead and CHIN within 1.5 degrees of hue, 0.05 of saturation and 0.03 of R/G of the copy's. REACH: the cap, the chin's box by
+   kind (hue and R/G move only as far as the fill's colour differs from the lamps'); UNKNOWN. The box: no by its place, UNKNOWN for the chin's top.
+8. world.vince.eyewhite.test.ts (541 lines; its six rows' titles read). The eyes' white under uEyeLamp. REACH: neither term by place (eyes).
+9. world.vince.sockets.test.ts (44 lines; its three rows' titles read). Pins numbers of Vince's entry: brow band 0.105, feltStrength 0.419, film 0.533,
+   lid-fold floors. It names neither downCap nor mouthBox (grep: 0 lines). REACH: none, unless the entry's other numbers are touched.
+
+C. GENERAL ROWS
+10. world.skin.grade.test.ts (139 lines; lines 77 to 114 titles and 102-103 read). The three men's heads tagged alike on both tiers "with mouth exclusion":
+    the shader's text must hold the words sgMouthKeep and hfMouthOut; 12 forehead and cheek boxes within 10 of 255 of V1 at rest, both tiers.
+    REACH: W2's changed line must keep both words; the cap on the cheek boxes UNKNOWN.
+11. world.lights.test.ts (208 lines; its nine rows' titles read). The rig, the lamp, shadows, neon, the bounce. REACH: neither term by its titles.
+Sal and Donnie: their boxes and caps are their own lines (139, 136; 168, 165); a change of lines 151 or 155 does not enter their shader text. Their
+rows (world.donnie.mouthbox, scene.donnie.mouth-tone, world.donnie.neckstep and the others of the 35 files without Vince in the name) I have not
+read beyond their titles; a trial would show them untouched by B2 of the paper (0 px from asis, or the shader text byte for byte).
+
+WHAT THE TABLE ADDS TO THE WAYS: W4 (the cap upward) meets row 3 head on: that row's "ulip/ck no less than 0.65" holds the light UNDER THE LOWER
+LIP up, on downward faces, where the cap acts; its present number I do not have (no test run). W2 (the keep's strength) meets row 2 and must keep
+row 10's words. Both would need rows 1 to 4 read on their own stills before any placing.
