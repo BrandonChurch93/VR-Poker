@@ -1,0 +1,66 @@
+fold2_points_back_page.txt -- one page on the by-point read of the 21 points, ordered by the lead's B6167 (5). Written 4:45 AM MT,
+Dec 11, 2026, by /root/vince_head_second, after the print was read whole. Every number below is MEASURED by the print
+fold2_points_back_read.print.txt (47 lines, 12,758 B, blob 37b8a0a9b4c5bf31aa2c0dfa929da198dd9c1f20,
+sha256 9e3874ba367972fb36c56f08293c45f1b006f16755810f045a42b03b67df923d), unless it says FORECAST, STATED or UNKNOWN.
+Order of things: the words (commit 30cd5519) before the tool; the tool (commit f6bc8a99) before its run; the run once, 4:43:08 to
+4:44:53 AM MT, under the cap, one process, nothing beside it; 105.0 s; peak 263 MB; root 1,647 MB at the start and at the end;
+no file made but the print, in /dev/shm. On paper and in memory: no draw, no build, no film file.
+The points: the 21 of the words and no other; all 21 are among the trial's 98 moved points.
+The tool's own checks before any new number: its raster in two layers gives the earlier print's counts (trial 6 and 10 px, 293
+places in 15 px and 660 in 27; all 21 back 1 and 3 px, 20 in 4 and 198 in 14); its lay by point gives the earlier print's rim rows
+(0 of 134, highest 0.45 mm; 13 of 134, highest 1.31 mm). The rim's own line holds 0 of the 98 moved points.
+
+BARS (written first): H1 teeth px at the middle, box 1 not over 1 and box 2 not over 3. H2 the rim row 0 of 134 over 0.5 mm.
+
+1. BY POINT, each put back alone, the other 97 as the trial has them (the trial: box 1 6 px, box 2 10 px, rim row 0 of 134).
+   point | box 1 px | box 2 px | rim row over (of 134) | the point's mm over the rim | H1 | H2
+    5883 | 6 | 10 | 1 | 0.57 | NOT MET | NOT MET
+    5884 | 4 | 10 | 1 | 0.70 | NOT MET | NOT MET
+    5887 | 2 | 10 | 1 | 0.73 | NOT MET | NOT MET
+    5939 | 6 | 10 | 0 | not over | NOT MET | MET
+    5941 | 6 | 10 | 0 | not over | NOT MET | MET
+    5942 | 6 | 10 | 0 | not over | NOT MET | MET
+    6010 | 6 | 10 | 1 | 1.04 | NOT MET | NOT MET
+    6011 | 6 | 10 | 1 | 1.31 | NOT MET | NOT MET
+    6454 | 6 |  4 | 1 | 0.56 | NOT MET | NOT MET
+    6468 | 6 |  9 | 1 | 0.92 | NOT MET | NOT MET
+    6469 | 6 |  9 | 1 | 0.67 | NOT MET | NOT MET
+    6487 | 6 |  9 | 0 | not over | NOT MET | MET
+   27815 | 6 | 10 | 1 | 0.57 | NOT MET | NOT MET
+   27826 | 6 | 10 | 0 | not over | NOT MET | MET
+   27827 | 6 | 10 | 0 | not over | NOT MET | MET
+   27828 | 5 | 10 | 0 | not over | NOT MET | MET
+   27839 | 6 | 10 | 1 | 1.04 | NOT MET | NOT MET
+   27904 | 6 |  4 | 1 | 0.56 | NOT MET | NOT MET
+   27906 | 6 |  9 | 1 | 0.92 | NOT MET | NOT MET
+   27907 | 6 | 10 | 1 | 0.67 | NOT MET | NOT MET
+   27908 | 6 |  9 | 0 | not over | NOT MET | MET
+   Points that change box 1: 5884 (6 to 4), 5887 (6 to 2), 27828 (6 to 5). Points that change box 2: 6454 and 27904 (10 to 4 each),
+   6468, 6469, 6487, 27906, 27908 (10 to 9 each). The other 11 change neither count at the middle. No single point holds H1.
+   R, the points that stand over the rim when put back alone: 13: 5883, 5884, 5887, 6010, 6011, 6454, 6468, 6469, 27815, 27839,
+   27904, 27906, 27907. U, the other 8: 5939, 5941, 5942, 6487, 27826, 27827, 27828, 27908.
+
+2. THE SETS (points put back whole; no shares).
+   U whole back, R as the trial: box 1 5 px, box 2 9 px; rim row 0 of 134, highest 0.45 mm; line 8's row B 75.0 (unrounded 74.9692).
+     H1 NOT MET, H2 MET.
+   R whole back, U as the trial: box 1 2 px, box 2 3 px; rim row 13 of 134, highest 1.31 mm. (Beside the bars: box 1 is over 1.)
+   All 21 back (the earlier print's way (ii)): box 1 1 px, box 2 3 px; rim row 13 of 134.
+   Every set of U, 256 with the empty one: by (box 1, box 2): (5, 9) 96 sets; (5, 10) 32; (6, 9) 96; (6, 10) 32. Box 1 not over 1:
+     0 sets. Box 2 not over 3: 0 sets. The lowest any set of U reaches is 5 and 9, first with the two points 6487 and 27828.
+   A set with a point of R: that point stands over the rim (each of the 13 does so alone, and the rim's line holds no moved point,
+     so a point's height over the rim hangs on its own place alone): H2 NOT MET for every such set.
+   ANSWER TO B6167 (5): of the sets of the 21 points put back whole, NONE holds the teeth at 1 and 3 px with the rim row at 0 of 134.
+   Why, in the numbers: every point whose put-back takes box 1 under 5 px (5884, 5887) and every point whose put-back takes box 2
+     under 9 px (6454, 27904) is a point of R.
+
+FORECAST AGAINST READ: R 13 of 21: read 13. No single point holds both boxes: read none. Each point of R alone 1 of 134 over, each
+  other 0: read so, 21 of 21 rows. U whole: rim 0 of 134, teeth over in at least one box: read 0 of 134, 5 and 9. THE SETS: NONE
+  HOLDS: read none. 256 sets: read 256. Under 240 s: 105.0 s. Under 800 MB: 263 MB. Root's low 1,647 MB: read 1,647 MB at both ends.
+
+NOT READ: the teeth counts of sets that hold some points of R and not all (beyond the 13 single points, R whole and all 21): their
+  H2 is NOT MET by the line above, so they were not laid; shares between put back and dropped; points outside the 21; a turn of
+  points instead of a drop; the toothpick, the body, the room, the light; ticks 18 and 70; the seat; the rough head; the drawer's
+  own places a px; the head's tests. A point put back alone parts from a moved point at its own place where it has one (the 21 lie
+  at 12 places). No word here on how any of it reads to the eye.
+STANDING: the fold trial is closed NOT MET (B6154 (1), B6167 (1)). Line 8 stays NOT MET by name on both pairs. P1 stays NOT MET by
+  name on the placed pair (film 27 of 134). Nothing is made, mended, placed, named or offered by this read.
