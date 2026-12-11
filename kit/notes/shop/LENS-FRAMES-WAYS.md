@@ -4345,3 +4345,39 @@ hold is given. One line of sums for each order: never held of 180, and by hand.
 - H5. The push names the thing on the tick it first wakes in over 160 of 180 for each order.
 - H6. No start prints THE ORDER WAS NOT SERVED and none throws. If the night's money does not reach an
   order on a seed, that line says so and is counted apart, not as never held.
+
+## 81. B6132 (4) as found: the other four pinched things over my own 180 starts (2:58 AM MT)
+
+MEASURED: `npx tsx /tmp/fg/lv/cfg/starts3.mts`, exit 0, 202 seconds, 732 lines
+(/tmp/fg/lv/cfg/starts3.txt: 720 starts and 12 lines of sums), outside the tree, trial's branch at
+1c6baf8b, 60 ticks a second, run once; words and forecast in section 80, pushed at 29b45f57 before the run.
+The 180 starts are mine (90 seeds by 2 hands), not the seam row's. Every order was served on every start;
+none threw. The thing taken was bought.1 in all 720; the take was asked at tick 381 in all 720.
+
+| order | never held of 180 | right, of 90 | left, of 90 | slept at | under 0 mm to spare by my reckoning | to spare, right | to spare, left | pushWith names it on its first wake, of 180 |
+|---|---|---|---|---|---|---|---|---|
+| dice | 0 | 0 | 0 | (0.186, 0.748, 0.100) | 0 | 22.7 to 43.4 mm | 10.5 to 38.7 mm | 180 |
+| darts | **12** | **12** | 0 | (0.200, 0.746, 0.150) | 20, all right | -62.3 to 48.0 mm | 24.7 to 42.1 mm | 139 (right 49; not named 15; never woke before the hold 26) |
+| quarters | 0 | 0 | 0 | (0.250, 0.752, 0.120) | 0 | 24.6 to 54.1 mm | 17.7 to 42.4 mm | 162 (right 72; never woke before the hold 18) |
+| flare | **5** | **3** | **2** | (0.250, 0.759, 0.160) | 5 | -0.8 to 61.0 mm | -17.0 to 36.9 mm | 149 (right 59; not named 7; never woke before the hold 24) |
+| bottle rocket (section 78) | **35** | **27** | **8** | (0.180, 0.760, 0.150) | 36 | -52.0 to 33.9 mm | -13.7 to 36.0 mm | 175 |
+
+- Darts, right hand, never held, the seeds: 9 10 13 15 17 41 45 47 49 52 60 80 (49.8 to 95.0 mm off their
+  rest when the hold is first named; -62.3 to -19.2 mm to spare).
+- Flare, never held: right, seeds 1 3 70 (61.2 to 61.8 mm off; -0.8 to -0.2 mm); left, seeds 1 and 41
+  (78.0 and 61.0 mm off; -17.0 and -0.0 mm).
+- Darts, under 0 by my reckoning and yet held, 8 starts of the right hand: seeds 11 26 40 50 54 57 79 85
+  (-12.7 to -0.3 mm). The reckoning is mine (the greater of the thing's radius and half height) and for the
+  dart it parts from the hands' own test in 8 of 180; why is UNKNOWN (the dart is 140 mm long and 12 mm
+  thick). For the dice, the quarters and the flare it parts in none.
+- Off their rest when the hold is first named, the middle start: dice right 14.4 mm, left 20.4; darts right
+  4.8, left 10.2; quarters right 10.7, left 17.7; flare right 14.4, left 38.3.
+- What woke the 15 darts and 7 flares the push did not name is UNKNOWN.
+
+**The forecast of section 80 against it**, red first: H1 FELL (dice 0 and quarters 0 of 180). H2 FELL (dice
+0, darts 12; neither over 60). H3 FELL (flare 5, not 20 to 50; quarters 0, the same as the dice). H5 FELL
+for the darts (139) and the flare (149); met for the dice (180) and the quarters (162). H4 MET for the darts
+and the flare, and has nothing to say of the dice and the quarters (0 and 0). H6 MET.
+
+**So, MEASURED over these starts**: of the five pinched orders, three have starts never held at 60: the
+bottle rocket 35, the darts 12, the flare 5; 52 of 900 in all. The dice and the quarters have none.
