@@ -4026,3 +4026,43 @@ tells them apart: each changed px goes to the part whose moved point is nearest 
 `hairline_px_toward_his_or_from_it_by_the_part_of_the_rule.py`; job 1162. It is a read of what each part does by depth; it
 words no rule (a rule of one part alone cannot bring bar 1 to 0: 14 of the 29 points over 3 mm lie at the temples, 15
 elsewhere). No bar named or moved; no file written; nothing built.
+
+## 5:32 PM MT, Dec 10: job 1162 read (109 s): toward his file or from it, apart by the part of the rule: MEASURED by count
+
+Record `qh4/hairline_qh4_px_toward_his_by_part.json` (.log beside), on the standing rough 0ede6f9a, checkout 7eb88cfca, 0
+files differing. A count in memory; no head file written. Each changed px goes to the part whose moved point is nearest
+in the picture. Cells: px, toward his / from his; then the same for the px whose place of his lies in the box.
+
+| seat read | step | by the temples' 8 points | in the box | by the other 28 points | in the box |
+|---|---|---|---|---|---|
+| 26.3 | over 0.25 mm | 957: 815 / 142 | 499: 382 / 117 | 2,562: 1,228 / 1,334 | 2,455: 1,214 / 1,241 |
+| 26.3 | over 1 mm | 206: 193 / 13 | 124: 114 / 10 | 476: 173 / 303 | 476: 173 / 303 |
+| 26.3 | over 2 mm | 138: 130 / 8 | 76: 70 / 6 | 44: 35 / 9 | 44: 35 / 9 |
+| 26.3 | over 5 mm | 68: 61 / 7 | 45: 40 / 5 | 6: 6 / 0 | 6: 6 / 0 |
+| 13.3 | over 0.25 mm | 3,956: 3,403 / 553 | 2,120: 1,652 / 468 | 4,745: 1,424 / 3,321 | 4,745: 1,424 / 3,321 |
+| 13.3 | over 1 mm | 847: 799 / 48 | 512: 472 / 40 | 1,633: 638 / 995 | 1,633: 638 / 995 |
+| 13.3 | over 2 mm | 553: 519 / 34 | 306: 280 / 26 | 112: 109 / 3 | 112: 109 / 3 |
+| 13.3 | over 5 mm | 289: 260 / 29 | 192: 170 / 22 | 23: 22 / 1 | 23: 22 / 1 |
+| 26.3 mirrored | over 0.25 mm | 994: 871 / 123 | 454: 360 / 94 | 2,474: 1,169 / 1,305 | 2,450: 1,166 / 1,284 |
+| 26.3 mirrored | over 1 mm | 358: 310 / 48 | 190: 162 / 28 | 472: 187 / 285 | 458: 186 / 272 |
+| 26.3 mirrored | over 2 mm | 73: 72 / 1 | 47: 46 / 1 | 58: 32 / 26 | 49: 32 / 17 |
+| 26.3 mirrored | over 5 mm | 36: 35 / 1 | 30: 29 / 1 | 15: 2 / 13 | 12: 2 / 10 |
+| 13.3 mirrored | over 0.25 mm | 4,054: 3,544 / 510 | 1,827: 1,443 / 384 | 4,851: 1,423 / 3,428 | 4,851: 1,423 / 3,428 |
+| 13.3 mirrored | over 1 mm | 1,493: 1,279 / 214 | 800: 674 / 126 | 1,576: 599 / 977 | 1,576: 599 / 977 |
+| 13.3 mirrored | over 2 mm | 318: 312 / 6 | 210: 205 / 5 | 120: 100 / 20 | 120: 100 / 20 |
+| 13.3 mirrored | over 5 mm | 153: 148 / 5 | 133: 128 / 5 | 13: 3 / 10 | 13: 3 / 10 |
+
+Read of it, STATED:
+- THE TEMPLES' PART goes toward his file by depth from every seat read and at every step (over 0.25 mm: 815 against 142;
+  3,403 against 553; mirrored 871 against 123; 3,544 against 510).
+- THE OTHER PART (the 28 points above the brows) goes FROM his file in more px than toward at the steps over 0.25 and over
+  1 mm, from every seat read: over 0.25 mm 1,334 from against 1,228 toward (26.3); 3,321 against 1,424 (13.3); mirrored
+  1,305 against 1,169; 3,428 against 1,423. Over 1 mm: 303 against 173; 995 against 638; mirrored 285 against 187; 977
+  against 599. Only its few px over 2 mm go toward his (35 of 44; 109 of 112; mirrored 32 of 58; 100 of 120).
+- So above the brows QH4 meets bar 1 (his seen points within 3 mm of our surface, 15 of the 29 there) while, by depth from
+  the seat, most of the px it changes there come to stand farther from his file's. Bars 4 and 5 do not read this (they
+  count px over 1 and over 3 mm from his; every cell of theirs is under standing by the count). A cause, UNKNOWN, not
+  counted: the rough's few points drawn out toward his farthest places may carry the triangles between them past his.
+- This is a find about the forecast, said before any build. It names no bar and moves none; it words no rule: a rule of the
+  temples alone cannot bring bar 1 to 0.
+Nothing built; the ONE build stays unspent.

@@ -143,3 +143,11 @@ the file's sha256), and their values should then read as the standing rough's.
 places into /dev/shm/t/qh4.rough.glb and the five bars on that file by the file reader. It stops at once (exit 2) unless
 its first argument is the-lead-gave-the-word, and under the disk floor (exit 3). Run with no argument at 5:28 PM: "not run",
 exit 2; no file written. It spends the ONE build, so it is queued only on the lead's word.
+
+## Added 5:32 PM MT, Dec 10: QH4's two parts by depth from the seat (job 1162; a count in memory, no file)
+
+MEASURED by count (table in NOT_MET.md, section of 5:32 PM): the temples' 8 points take the px they change toward his file
+(over 0.25 mm: 815 toward, 142 from at 26.3; 3,403 and 553 at 13.3). The other 28 points above the brows take more px from
+his file than toward (1,228 toward, 1,334 from at 26.3; 1,424 and 3,321 at 13.3; mirrored 1,169 and 1,305; 1,423 and
+3,428), though bar 1 is met there by the count. No bar reads this; none is named or moved. It is a risk to weigh before
+the ONE build is spent on QH4.
