@@ -1,0 +1,16 @@
+standing rough right, old tool: as found +0.015; the 16 lays +0.011 to +0.015; inside the bar on 0 of 16; as the as-found on 2; off it by 0.001 on 2, by 0.002 or more on 12
+standing rough left, old tool: as found +0.002; the 16 lays +0.002 to +0.006; inside the bar on 2 of 16; as the as-found on 2; off it by 0.001 on 3, by 0.002 or more on 11
+standing rough right, one rule: as found +0.013; the 16 lays +0.012 to +0.014; inside the bar on 0 of 16; as the as-found on 7; off it by 0.001 on 9, by 0.002 or more on 0
+standing rough left, one rule: as found +0.004; the 16 lays +0.003 to +0.005; inside the bar on 0 of 16; as the as-found on 10; off it by 0.001 on 6, by 0.002 or more on 0
+standing film right, old tool: as found +0.013; the 16 lays +0.013 to +0.017; inside the bar on 0 of 16; as the as-found on 2; off it by 0.001 on 4, by 0.002 or more on 10
+standing film left, old tool: as found +0.005; the 16 lays +0.002 to +0.006; inside the bar on 3 of 16; as the as-found on 3; off it by 0.001 on 5, by 0.002 or more on 8
+standing film right, one rule: as found +0.014; the 16 lays +0.013 to +0.016; inside the bar on 0 of 16; as the as-found on 3; off it by 0.001 on 11, by 0.002 or more on 2
+standing film left, one rule: as found +0.005; the 16 lays +0.002 to +0.005; inside the bar on 1 of 16; as the as-found on 4; off it by 0.001 on 10, by 0.002 or more on 2
+build rough right, old tool: as found -0.002; the 16 lays -0.004 to -0.001; inside the bar on 7 of 16; as the as-found on 5; off it by 0.001 on 7, by 0.002 or more on 4
+build rough left, old tool: as found -0.003; the 16 lays -0.006 to -0.001; inside the bar on 5 of 16; as the as-found on 5; off it by 0.001 on 8, by 0.002 or more on 3
+build rough right, one rule: as found -0.003; the 16 lays -0.003 to -0.002; inside the bar on 9 of 16; as the as-found on 7; off it by 0.001 on 9, by 0.002 or more on 0
+build rough left, one rule: as found -0.003; the 16 lays -0.005 to -0.002; inside the bar on 1 of 16; as the as-found on 8; off it by 0.001 on 7, by 0.002 or more on 1
+build film right, old tool: as found -0.003; the 16 lays -0.004 to -0.001; inside the bar on 3 of 16; as the as-found on 7; off it by 0.001 on 8, by 0.002 or more on 1
+build film left, old tool: as found -0.004; the 16 lays -0.004 to -0.001; inside the bar on 5 of 16; as the as-found on 6; off it by 0.001 on 5, by 0.002 or more on 5
+build film right, one rule: as found -0.003; the 16 lays -0.004 to -0.002; inside the bar on 1 of 16; as the as-found on 14; off it by 0.001 on 2, by 0.002 or more on 0
+build film left, one rule: as found -0.003; the 16 lays -0.004 to -0.002; inside the bar on 5 of 16; as the as-found on 10; off it by 0.001 on 6, by 0.002 or more on 0
