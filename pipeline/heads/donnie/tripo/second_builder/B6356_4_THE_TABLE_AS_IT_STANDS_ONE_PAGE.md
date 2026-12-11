@@ -313,6 +313,18 @@ points to a block at its foot. Nothing is built.
     (the light's files) leave three's own morph-normal step in and
     read objectNormal after it; one skin table for the three men.
 
+66. Added 4:12 PM MT, WRONG WORD 45, mine: item 54 says the chin's red is
+    on both tiers. Wrong. On film the row's bar is on the body's
+    skin and reads 0 in all 16 rows; the 3,935 px are the jacket's
+    draws, printed beside, under no bar. Rough alone is red (4,090
+    px; the widest speech 4,009). My own B6503 table said so at
+    2:2x PM; I did not read it first. Not mailed wrong.
+67. Added 4:12 PM MT: No. 2 (the corner's three rows) read by key in his
+    record: rough alone, the widest speech, 416 black px in the
+    corner's box, 39 on the rows, 375 the mouth's. His film at
+    900b8e93f, 05706261d and 9e58ce90f carried no shape normal.
+    Forecasts in all 114 cells, 40 not held, 2 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

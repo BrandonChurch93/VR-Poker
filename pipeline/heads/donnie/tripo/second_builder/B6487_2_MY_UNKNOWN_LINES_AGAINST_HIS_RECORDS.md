@@ -465,3 +465,30 @@ drawn again by corner_shade.py), and is fuller: of the box's 416
 black px, 375 are the mouth's and 39 are the three rows'. On
 film and at the laugh: not in this record.
 Forecasts in all: 112 cells, 41 not held, 2 not judged.
+
+## WRONG WORD 45, mine: the chin's row is not red on film (4:12 PM MT)
+
+At 3:52 PM I wrote under No. 17: "F17a FELL in half ... Red on
+rough alone: fell ... film 3,935, 12 of 16 not 0" and, in the one
+page's item 54 and the state, "the red is on both tiers". Wrong.
+By file, his suite's own lines (shapes.test.mjs 1103 to 1140) and
+his record by key (tool):
+- on film the row's bar is on the body's SKIN (its own draw);
+  the record's countedOfTheBodysSkin is 0 in all 16 film rows.
+  The 3,935 px are the count against every draw of the body,
+  "printed beside it", under no bar. In the first row's 771 they
+  are the jacket's draws: jacket_body 400, jacket_rib 220, zipper
+  149, tee 2.
+- on rough the body is one draw and the bar is on it: 4,090 px,
+  14 of 16 rows not 0; the widest speech 4,009, the laugh's
+  peak 81.
+So F17a HELD (red on rough alone). F17b fell as written. And the
+jacket's place, which I wrote "is not parted there", is parted on
+film: there the px before the chin are the jacket's, none the
+body's skin. On rough: not parted (one draw).
+The same miss a fourth time today: my own paper of 2:2x PM
+(B6503's table, No. 17) says "film reads 0 against the body's
+skin in all 16". I did not read it before I wrote.
+Not mailed wrong: neither the 3:56 PM nor the 4:04 PM mail
+carried the line. Set right in the one page and the state.
+Forecasts in all: 114 cells, 40 not held, 2 not judged.

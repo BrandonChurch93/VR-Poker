@@ -1959,3 +1959,13 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   1,150. By file (no forecast, named so): the page's hooks leave
   three's morph-normal step in. Forecasts 109 cells, 40 not
   held. Next mail about 4:29 PM. Nothing built, offered or laid.
+- 4:12 PM MT Dec 11: WRONG WORD 45: the 3:52 PM line above ("red on both
+  tiers") is wrong. The chin's row is red on ROUGH alone; on film
+  its bar is the body's skin, 0 in all 16; the 3,935 px are the
+  jacket's, under no bar. LESSON (fourth time today): before any
+  forecast or cell, rg the subject in MY OWN papers of today too
+  (B6503's table held it). Also since 4:07: the B6551 (4) paper
+  has a new block "in one place, as it stands 4:11 PM", its
+  numbers written by a tool from the records; No. 2 read by key;
+  his film never carried a shape normal at three commits.
+  Forecasts 114 cells, 40 not held. Next mail about 4:29 PM.
