@@ -5081,3 +5081,14 @@ The four cuts (rhf6/stills/cut/, px for px, no scaling, no filter, nothing drawn
 STATED, my own look at the two 13.3 cuts and one 26.3 cut at 1x: the ear is whole in the cut; I cannot tell the two 13.3
 cuts apart by eye. That is one builder's look and no reader's: whether a reader sees a difference at 1x stays UNKNOWN.
 Nothing placed, named or offered; no sheet. The film ears stay NOT MET by name on the standing film ecafd11e.
+
+## 9:17 PM MT, Dec 10: two reads on the scratch film of the sixth rule, words before they run: the unit rows (job 1196) and the page's cards-look rows on gl (job 1197); reads alone
+
+Why: B6022 (4) asked the five bars, bar 6 and four stills; the unit rows and the page's rows on the scratch film stand
+UNKNOWN in my mail of 9:11 PM. A trial that is red on a row of its own has no road to a sheet (B5770 (4)), so they are
+read now. Job 1196: head.test.mjs and tripo/shapes.test.mjs as on my tip, in /tmp/w/j2, on the standing pair and on the
+standing rough with the scratch film; the rows whose word differs. STATED beforehand: rows that pin the film's sha256 to
+the standing's may read red with the scratch film by their own wording; each is said by name. Job 1197: the lines of job
+1130 for my page as it stands, gl, film: the lids' rows and the lamp reader with the standing film drawn again and with
+the scratch film; every cell that differs. No bar, row or test is changed; nothing is placed, named or offered; my
+branch's head files are not changed. The film on swiftshader (about 900 s) is not in these two jobs: it stays UNKNOWN.
