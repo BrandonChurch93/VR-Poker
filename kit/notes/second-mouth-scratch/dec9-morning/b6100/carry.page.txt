@@ -8,7 +8,7 @@ THE TWO SIDES
 
 A. THE FILM PAGE'S 16 ROWS (tests/world.donnie.mouthpage.test.ts; the tip does not list this file)
   On bcbbbe7c: STATED by the kept log /tmp/s95/page_read.film.log, 8 failed | 8 passed.
-  On the tip: UNKNOWN, all 16. I hold no page draw of the tip's film db9ba1f1.
+  On the tip: UNKNOWN, all 16. I hold no page draw of the tip's film db9ba1f1. PUT ON 2:13:56 AM MT Dec 11: drawn once by B6109 (4); the 16 rows stand in H below, and the word UNKNOWN in this table's right column is struck by H.
     MEASURED: grep 'donnie film db9ba1f1' over my kept logs finds 14, none of the mouth page.
     What would print it: ONE film page draw of the tip's film on bcbbbe7c's page, about 600 s. Not opened; I ask it here, I do not make it.
   row | on bcbbbe7c | on the tip
@@ -75,3 +75,30 @@ F. B6100 (5): A BARRED LINE WHOSE RULING'S GROUND I HOLD CHANGED
   TRACED, written 1:57:55 AM MT Dec 11 (prints b6100/c94.out, c97.out): with the near sides kept the rough reckoner's print is the same line for line (27 lines against 26, the new
     first line apart) and the film reckoner's differs in one count alone, the px of the draw hidden, 1844 against 1871; every step and every taking stands as printed.
     So no ruling's ground moves by the facing slip, as far as row13k.out, l7.out and l7r.out go. c92 and c92b stay void: their hollow was the far side.
+
+H. THE TIP'S FILM BY THE PAGE, put on 2:13:56 AM MT Dec 11, 2026 (clock read), by B6109 (4). MEASURED: one film page draw, 608 s, of the tip's film db9ba1f1 on bcbbbe7c's
+   page (python3 -B t16_cmp.py; print b6109/t16.cmp.out; words first b6109/t16.words.txt). It is the tip's film FILE under bcbbbe7c's page, lamps and head.ts; not the tip's tree.
+   Sums: the tip's film 11 failed | 5 passed; bcbbbe7c's film 8 failed | 8 passed. No bar is called met on either.
+  row | the tip's film db9ba1f1                              | bcbbbe7c's film 1b847a62
+   1  | RED 431 px in 118 of 132 columns, tallest 8          | RED 33 px in 15, tallest 5 (bar 0)
+   2  | green (a reading, no bar)                            | green
+   3  | RED 0.908 and 0.869                                  | green 0.827 and 0.701 (bars 0.84, 0.72)
+   4  | RED 17 px                                            | green 13 px (bar 14)
+   5  | RED 1.025 and 1.056                                  | RED 0.756 and 0.805
+   6  | RED 0.905 and 0.822                                  | green 0.736 and 0.614 (bars 0.78, 0.75)
+   7  | RED 1.074 against the copy's 0.986, off 0.088        | RED 1.058, off 0.072 (bar 0.05)
+   8  | RED 1.061 against the copy's 1.18, off 0.119         | RED 1.064, off 0.116 (bar 0.05)
+   9  | RED 0.924 and 0.97                                   | RED 0.712 and 0.805
+  10  | green 7 low points                                   | green 6
+  11  | green 0 steps, 0 low points of 4 columns or fewer    | green, the same
+  12  | RED 0.913 and 0.962, both ends                       | RED left 0.673 (right 0.668 holds, floor 0.637)
+  13  | RED 0.096 and 0.108, the row 0.795 of the mouth      | RED 0.076 and 0.096, the row 0.828 (bars 0.097 and 0.168, the copy's row 0.735, each within 0.04)
+  14  | green 0 px                                           | green 0 px
+  15  | RED hold pits 38 and 43                              | RED 38 and 27
+  16  | green                                                | green
+  WHAT THE CARRYING DOES TO THE PAGE'S ROWS, by these two draws alone: rows 3, 4 and 6 are red on the tip's film and green on bcbbbe7c's. No row is green on the
+  tip's film and red on bcbbbe7c's. Red on both and further from its bar on bcbbbe7c's: row 13 (the page's right dark 0.096 against 0.108 where the bar is 0.168;
+  the row 0.828 against 0.795 where the copy's is 0.735). Red on both and nearer its bar on bcbbbe7c's: 1, 7, 8, 15. Rows 5, 9 and 12 are red on both by different
+  numbers, and I name no nearer side without the bars beside me. E's item 5 stands as written (my page file carried brings its red rows onto the line). H adds
+  one thing to it: by the same file the tip's film reads 11 of the 16 red, so the swap of the film file itself turns no page row from green to red.
+  UNKNOWN still: the tip's rough by the page; the tip's film under the tip's own tree; a graphics card's draw of any row.
