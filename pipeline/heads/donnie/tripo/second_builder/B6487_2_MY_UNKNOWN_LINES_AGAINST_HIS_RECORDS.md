@@ -545,3 +545,23 @@ No. 13's cell changes from "IN PART ... which of two causes
 UNKNOWN" to: answered by file, moved 0.428 mm up by number and
 uv; the step that moved it STATED from the file.
 Forecasts in all: 119 cells, 40 not held, 2 not judged.
+
+## No. 13: the fit's own report, read by key (4:16 PM MT)
+
+The line "NOT READ: that report's count" above, read now. The
+join's own file pipeline/mouth/built/donnie.rough.json at the
+join's tip 0743e0b4e (last changed by 34b2992a2; not his record,
+not mine; the fit's report), its inSha256 0ede6f9a, key
+restLipsClosed, STATED from that file by key, a line of my own
+and NOT a committed reader:
+- skinPointsMoved 218; largestMoveMm 0.583; movedOverHalfA
+  Millimetre 14; mostAllowedMm 1.0; givenBackAtJawOpen 0.5;
+  jawOpenDeltaRowsTouched 218.
+The four points' 0.428 mm lies under the report's largest
+0.583 mm. The report names no point by number: whether the four
+are among its 218 is NOT READ; it fits and is not shown.
+The same file for film says inSha256 657a61c8, not e5d84f06.
+Read against the notes before I wrote a word on it: NOT_MET.md
+400 to 403 (STATED there by the second mouth's builder, Dec 9)
+says the join's fit writes db9ba1f1 from e5d84f06 "the same
+bytes as on 657a61c8". So no find; nothing new.
