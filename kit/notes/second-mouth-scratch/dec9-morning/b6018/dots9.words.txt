@@ -1,0 +1,22 @@
+Line 4, the far dots, rough, wr2 89529eaa: the software GL's own source, then one read by files. Written at 8:31:24 PM MT Dec 10, before any number of it.
+No make, no draw, no bar moved. Nothing carried, placed or named.
+STATED BY THE SOURCE (github.com/google/swiftshader, branch master, read tonight by curl of the raw files; copies in /tmp/l30/ss, in no commit):
+ src/Pipeline/Constants.hpp 26-47: four sample places .375 .125, .875 .375, .125 .625, .625 .875; SampleLocationsX, Y = the place less .5.
+ src/Pipeline/SetupRoutine.cpp 203, 204: for a sample's COVER each corner is moved by minus the sample's offset in x and in y
+   ("The subtraction here is because we're not moving the point, we're testing the edge against it"): the cover is taken at middle + offset.
+ src/Device/QuadRasterizer.cpp 137: for a sample's DEPTH, y = the px's y PLUS SampleLocationsY[q].
+ src/Pipeline/PixelRoutine.cpp 136: for a sample's DEPTH, x = the px's x MINUS SampleLocationsX[q].
+ src/Pipeline/PixelRoutine.cpp 227, 228: for a sample's shading, x and y both PLUS the offset.
+ AS I READ THOSE LINES: a sample's depth is read at its place turned over in x about the px's middle: .25 px or .75 px to the side of
+ where its cover is taken. On a plane that slopes 158 mm a px that is 40 to 118 mm.
+ UNKNOWN: which revision of that source the test's Chromium holds; whether I read the signs right (not run, not seen on a second GL).
+THE READ BY FILES (t2_dots9.py, t2_dots8.py's second run with ONE thing changed, named): the hidden triangle's plane and the skin's own
+ triangle's plane (the skin triangle that owns the sample place as the files lie) are both read at the sample's place turned over in x,
+ in place of the px's middle and the skin's depth at the sample. All else as the second run: only what the second still takes away, only
+ the page, plain skin px, the cover taken at the sample place as the files lie, both ways up, each alone. No beside print.
+THE BAR, as dots8.words.txt wrote it, not moved: on one way of the samples 10 of the 13 dots or more foretold, no more than 6 px foretold
+ where no dot was drawn, each dot foretold with the colour its needed colour points to. Else it does not hold, and I say so.
+TRUST before the run: (1) the far-dots file's clauses (b) and (c) take px where the piece shows near the lips' line: 0, 4, 1, 2 px at ticks
+ 40, 71, 100, 125 on wr2 (far log); the rough log does not name them; a px foretold there is no dot, and the bar's 6 was set before I
+ weighed that. (2) The laying is t2_dots.py's; a triangle 0.04 px high lies nearer a sample than I can show the laying to be.
+ (3) Even a met bar is a read by my files of what I read in a source: it is no draw on that GL with the line changed.
