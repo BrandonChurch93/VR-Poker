@@ -1049,3 +1049,13 @@ and x5/unit_by_value/x5_kinds_read_by_chain_4_rough.json. Cost 103 s (I named th
   red by value, 2 passed; the chin at a spoken frame (line A6.79's frame 171): 6 red by value, 2 passed; the chin at the spoken frame
   with the jaw open widest (frame 119): 2 red by value, 6 passed.
 | 1273, 9 corner,paleline (10:00 to 10:01 AM; a later line of the table CHAIN BY CHAIN) | 55 s (forecast about 49 s) | 150 | 161 | 51 | 18 by cut names (chain 8's) | NECK STEP LEFT OUT |
+
+## Chain 9 corner,paleline (job 1273) by whole names and by kind (10:02 AM MT, Dec 11); NECK STEP LEFT OUT
+
+A read on a scratch file: nothing MET, nothing placed. Records: x5/unit_by_value/x5_after9_beside_the_standing_folder_by_whole_names_and_by_kind.json
+and x5/unit_by_value/x5_kinds_read_by_chain_9.json. Cost 55 s (forecast about 49 s); every step exit 0.
+- MISSES: none of the forecast's lines. New by value: the 19 of chain 8, no other. Red there and passed now: 0.
+- By whole names, of the 169 red by value on the standing folder: 142 red by value now, 27 unread now, 0 passed now. Of the 190 passed
+  there: 150 passed now, 19 red by value now (chain 8's), 21 unread now.
+- THE 3 ROWS THIS CHAIN READ, each as on the standing folder: the left mouth corner at the widest speech shape, 26.3 from the seat
+  (B1838 (5)): 1 red by value, 1 passed; the picture-right corner at the carried hold, no thin pale line (B4516 (3), B4546): 1 red.
