@@ -1,0 +1,38 @@
+ROW 10 AT THE TWO CLOSED TRIALS OF THE PICTURE'S RIGHT END, AT REST. No draw, no trial, no src line. Nothing asked.
+Labels: MEASURED (I ran it; command given), UNKNOWN.
+I read the three lines by grep before writing this; nothing here is a forecast.
+
+THE ROW. The lower edge of his upper row has 6 to 8 low points. Green on the base at 6, the band's lowest count.
+
+MEASURED (grep -o -E '\[mouthpage\] film notches.{0,700}' on page_c112.film.log, /tmp/l89/page_w13.film.log,
+/tmp/l90/page_w11.film.log)
+- Base (c112): 6 low points: x 156 to 162, 171 to 177, 185 to 197, 202 to 212, 221 to 227, 236 to 241. Row x 132 to 263.
+- w13 (mouthSmileLeft 1.07): 6 low points: 156 to 162, 171 to 177, 185 to 197, 202 to 210, 219 to 224, 232 to 237.
+  Row x 132 to 257.
+- w11 (mouthSmileLeft 1.11): 5 low points: 156 to 162, 171 to 177, 185 to 197, 202 to 211, 234 to 238. Row x 132 to
+  259. The base's fifth low point (x 221 to 227) has no like on w11.
+
+WHAT THE PAPER SAYS
+- The first three low points are the same px on all three. The step moves the last three.
+- Row 10 turned RED on w11 because one low point of six is not counted there; on the larger step it is counted
+  again, 2 to 3 px farther in.
+- So row 10 stands at the band's lowest count on the base and falls out with one low point lost. This is the named
+  weakness of row 10 again, seen from the row's width: no step of that knob comes with a forecast for row 10.
+
+THE EDGE BY COLUMN (MEASURED: python3 c112v.py page_c112.film.log /tmp/l89/page_w13.film.log
+/tmp/l90/page_w11.film.log; tool and words pushed 429fc426 before the run; forecasts X1, X2, X3 held)
+- The recount by the test's rule gives 6, 6 and 5, as the logs print. The three edges are alike from x 132 to x 210.
+- Base: the edge runs y 112 at x 219, y 110 at x 220 (one column), then y 111 from x 221 to 227, then y 110. The run
+  at 111 has a higher neighbour on each side, so it is a low point. Its left neighbour is that one column.
+- w13: the same shape 2 px farther in: y 112 at x 217, y 110 at x 218 (one column), y 111 from x 219 to 224.
+- w11: y 112 at x 217, then y 111 from x 218 to 225 with no column at y 110 before it. Its left neighbour stands
+  lower, not higher, so the rule does not count it.
+- NEW WEAKNESS, by name: row 10 reads green on the base by one column of one px (x 220 at y 110). Without that px the
+  base counts 5 low points and row 10 is RED. Row 10 is no end MET.
+
+UNKNOWN
+- Why that one column is there on the base and on w13 and not on w11.
+- What the seat sees.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the
+box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.

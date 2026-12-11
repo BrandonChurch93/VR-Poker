@@ -1,0 +1,59 @@
+LOG page_c112.film.log: 132 columns from x 132 to 263; low points by the rule 6; the log prints 6
+  x 198 to 198 (1 columns) at y 114; the neighbours 115 and 113: not a low point
+  x 199 to 199 (1 columns) at y 113; the neighbours 114 and 114: not a low point
+  x 200 to 201 (2 columns) at y 114; the neighbours 113 and 115: not a low point
+  x 202 to 212 (11 columns) at y 115; the neighbours 114 and 114: a low point
+  x 213 to 216 (4 columns) at y 114; the neighbours 115 and 113: not a low point
+  x 217 to 218 (2 columns) at y 113; the neighbours 114 and 112: not a low point
+  x 219 to 219 (1 columns) at y 112; the neighbours 113 and 110: not a low point
+  x 220 to 220 (1 columns) at y 110; the neighbours 112 and 111: not a low point
+  x 221 to 227 (7 columns) at y 111; the neighbours 110 and 110: a low point
+  x 228 to 230 (3 columns) at y 110; the neighbours 111 and 109: not a low point
+  x 231 to 234 (4 columns) at y 109; the neighbours 110 and 110: not a low point
+  x 235 to 235 (1 columns) at y 110; the neighbours 109 and 111: not a low point
+  x 236 to 241 (6 columns) at y 111; the neighbours 110 and 110: a low point
+  x 242 to 244 (3 columns) at y 110; the neighbours 111 and 109: not a low point
+  x 245 to 249 (5 columns) at y 109; the neighbours 110 and 108: not a low point
+  x 250 to 253 (4 columns) at y 108; the neighbours 109 and 107: not a low point
+  x 254 to 257 (4 columns) at y 107; the neighbours 108 and 106: not a low point
+  x 258 to 263 (6 columns) at y 106; the neighbours 107 and None: not a low point
+LOG page_w13.film.log: 126 columns from x 132 to 257; low points by the rule 6; the log prints 6
+  the same as the first log from x 132 to x 210; first unlike column x 211
+  x 198 to 198 (1 columns) at y 114; the neighbours 115 and 113: not a low point
+  x 199 to 199 (1 columns) at y 113; the neighbours 114 and 114: not a low point
+  x 200 to 201 (2 columns) at y 114; the neighbours 113 and 115: not a low point
+  x 202 to 210 (9 columns) at y 115; the neighbours 114 and 114: a low point
+  x 211 to 214 (4 columns) at y 114; the neighbours 115 and 113: not a low point
+  x 215 to 216 (2 columns) at y 113; the neighbours 114 and 112: not a low point
+  x 217 to 217 (1 columns) at y 112; the neighbours 113 and 110: not a low point
+  x 218 to 218 (1 columns) at y 110; the neighbours 112 and 111: not a low point
+  x 219 to 224 (6 columns) at y 111; the neighbours 110 and 110: a low point
+  x 225 to 227 (3 columns) at y 110; the neighbours 111 and 109: not a low point
+  x 228 to 230 (3 columns) at y 109; the neighbours 110 and 110: not a low point
+  x 231 to 231 (1 columns) at y 110; the neighbours 109 and 111: not a low point
+  x 232 to 237 (6 columns) at y 111; the neighbours 110 and 110: a low point
+  x 238 to 239 (2 columns) at y 110; the neighbours 111 and 109: not a low point
+  x 240 to 244 (5 columns) at y 109; the neighbours 110 and 108: not a low point
+  x 245 to 248 (4 columns) at y 108; the neighbours 109 and 107: not a low point
+  x 249 to 251 (3 columns) at y 107; the neighbours 108 and 106: not a low point
+  x 252 to 257 (6 columns) at y 106; the neighbours 107 and None: not a low point
+LOG page_w11.film.log: 128 columns from x 132 to 259; low points by the rule 5; the log prints 5
+  the same as the first log from x 132 to x 211; first unlike column x 212
+  x 198 to 198 (1 columns) at y 114; the neighbours 115 and 113: not a low point
+  x 199 to 199 (1 columns) at y 113; the neighbours 114 and 114: not a low point
+  x 200 to 201 (2 columns) at y 114; the neighbours 113 and 115: not a low point
+  x 202 to 211 (10 columns) at y 115; the neighbours 114 and 114: a low point
+  x 212 to 215 (4 columns) at y 114; the neighbours 115 and 113: not a low point
+  x 216 to 216 (1 columns) at y 113; the neighbours 114 and 112: not a low point
+  x 217 to 217 (1 columns) at y 112; the neighbours 113 and 111: not a low point
+  x 218 to 225 (8 columns) at y 111; the neighbours 112 and 110: not a low point
+  x 226 to 228 (3 columns) at y 110; the neighbours 111 and 109: not a low point
+  x 229 to 231 (3 columns) at y 109; the neighbours 110 and 110: not a low point
+  x 232 to 233 (2 columns) at y 110; the neighbours 109 and 111: not a low point
+  x 234 to 238 (5 columns) at y 111; the neighbours 110 and 110: a low point
+  x 239 to 241 (3 columns) at y 110; the neighbours 111 and 109: not a low point
+  x 242 to 246 (5 columns) at y 109; the neighbours 110 and 108: not a low point
+  x 247 to 249 (3 columns) at y 108; the neighbours 109 and 107: not a low point
+  x 250 to 253 (4 columns) at y 107; the neighbours 108 and 106: not a low point
+  x 254 to 259 (6 columns) at y 106; the neighbours 107 and None: not a low point
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
