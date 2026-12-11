@@ -1,0 +1,8 @@
+507a508
+>         const darkPxScratch: string[] = []; // SCRATCH c102, one print added, no rule changed
+518a520
+>             darkPxScratch.push(`${c.x},${y}: parts ${partsPic[i]} ${partsPic[i + 1]} ${partsPic[i + 2]}; outline ${Math.round(lum(mask, c.x, y))}; lit ${Math.round(lum(lamps, c.x, y))}; paint ${Math.round(lum(paint, c.x, y))} (${paint[i]} ${paint[i + 1]} ${paint[i + 2]})`); // SCRATCH c102
+711a714
+>           darkPxScratch, // SCRATCH c102
+779a783
+>       console.log(`[mouthpage SCRATCH c102] ${tier} the dark over the tooth tops, px by px (${((r as unknown as { darkPxScratch?: string[] }).darkPxScratch ?? []).length} px; x,y: the parts' picture's three channels; the outline picture's Lum; Lum as lit; Lum with the paint alone and the paint's three channels): ${((r as unknown as { darkPxScratch?: string[] }).darkPxScratch ?? []).join(" | ")}`);

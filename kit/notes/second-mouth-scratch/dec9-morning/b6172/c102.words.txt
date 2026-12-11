@@ -1,0 +1,30 @@
+c102, WORDS AND FORECAST, written 5:11:28 AM MT Dec 11 (clock read), BEFORE the draw. Disk free 3333 MB, memory free 7154 MB (df -m, free -m).
+OPENED BY THE LEAD'S WORD, B6172 (6): "The one px-by-px film draw (620 to 630 s, 146 MB peak) is allowed once, after its words and forecast
+are pushed. One process at a time".
+WHAT IT IS: ONE film page draw of bcbbbe7c's own film 1b847a62 on bcbbbe7c, by the runner of c99 and c101 (t16_chain.sh c102
+  /tmp/s113/base.film.glb lay). The laid copy: c101's laid copy (the page's file, blob 732af8f1, with c99's four print lines) plus four more
+  print lines (c102.copy.diff; built by c102.build.py). ONE thing changed and named: that print. No rule, bar, cut or count is touched. The
+  copy parses (esbuild, read from stdin, ends 0 with no word, as c101's does). Laid in the run tree alone, taken out when the draw ends; the
+  tree put back at 4afd7ee6. The standing test is not changed. Nothing made, no knob, no lamp.
+WHAT IT PRINTS: for each of the 33 dark px over the tooth tops: x, y; the parts' picture's three channels; the outline picture's Lum; Lum as
+  lit; Lum with the paint alone and the paint's three channels.
+WHAT IT IS FOR (b6155/toprow.paper.txt, Q5): the shares px by px. Tooth from the outline picture; skin from red less tooth; hollow from blue
+  less skin. And whether the dark at each px is in the paint or only in the lit picture.
+PUT RIGHT: the toprow paper's P8 said the draw's disk peak was UNKNOWN. I held a number: c101, the same draw, fell 145 MB at its lowest
+  (3,342 to 3,197 MB; /tmp/l99/c101.lowest).
+FORECAST
+  rows: 8 failed, 8 passed, the same rows as the base's kept draw; 0 rows differ. 33 px in 15 columns.
+  Lum as lit at each of the 33 px: as c101's print, within 1.
+  the 26 px above the outline's top: the outline picture's Lum 127 or less at 26 of 26 (the rule itself); under 64 at 18 or more of the 26
+    and at 9 or more of the 13 in the row next above the outline. The parts' blue 190 or more at 8 or more of those 13. Lum with the paint
+    alone 110 to 180 at each of those 13.
+  the 7 px inside the outline's run: the outline picture's Lum 128 to 191 at 5 or more of the 7.
+  the paint's three channels: printed with no forecast; I hold no number for the skin's paint there.
+  about 605 to 635 s; disk low about 3188 MB, over the floor of 3,000 MB; the wrapper refuses to start under 3,200 MB and stops the draw
+    at once under 3,000 MB. Memory 146 MB at its peak, as before.
+WHAT EACH OUTCOME WOULD SAY (for the 13 px)
+  outline under 64, blue 190 or more, paint alone 110 or more: the lip's skin holds the px and the lit picture alone is dark: the lamps on
+    the lip's edge. No paint of mine stands there. Row 1 stays RED on any build of mine with this head and these lamps.
+  outline 64 to 127 at many: the tooth holds a quarter to a half of the px; the dark is shared, and I say the shares.
+  paint alone under 70 at any: a paint sets it there, and I say whose by its channels if they tell it.
+ONE draw. If it stalls: one print, then stop. No second draw without the lead's word. Row 1 stays RED whatever it prints.
