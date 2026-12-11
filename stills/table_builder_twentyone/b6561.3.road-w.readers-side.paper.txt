@@ -1,0 +1,52 @@
+B6561 (3), ROAD W, THE READER'S SIDE IN MY OWN FILE: ON PAPER ONLY. No run was made for it; no line is written in any
+tree. Written 4:11 PM MT Dec 11, 2026, by the table's second builder. MINE, NOT CAST by the first table.
+Read on ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1; line numbers are that tree's. Every ms is UNKNOWN. Headset: UNKNOWN.
+It is written for the case that road W is ruled. It builds nothing and offers nothing; if road F is ruled it falls.
+
+WHAT THE ROAD GIVES ME. On each man's slice, lookBefore: the nine fields of the look he had before the look he has
+now (at, point, fromPoint, fromEyes, fromShoulders, fromStand, since, until, variant), null until his second look
+(my paper b6561.3.two-roads.paper.txt; the writer is not mine).
+
+1. THE ONE PLACE THAT READS IT: holdLThen, src/scenes/table/draw.ts 1809 to 1831 ("his left hold as it was on a
+   tick gone by"). Today it sets his ACTION back by before / befores and poses him. The reader adds, after the
+   action is set back and before he is posed (in words; no line is written):
+     if the tick asked is before slice.lookSince and slice.lookBefore stands, the nine fields of his look are set
+     to lookBefore's (lookAt = at, lookPoint = point, lookFromPoint = fromPoint, lookFromEyes = fromEyes,
+     lookFromShoulders = fromShoulders, lookFromStand = fromStand, lookSince = since, lookUntil = until,
+     lookVariant = variant) and lookBefore itself to null.
+   Where lookBefore is left out (a take of the old kind) or null: as today, nothing set back.
+2. THE KEY OF WHAT IS KEPT. thenHoldCache (draw.ts 164 to 169) keeps a pose "under the whole of the question as its
+   key": today the tick, the action, its since and until, and the starts before. The look set back becomes part of
+   the question, so the key gains the look's since as it is posed (one number). Without it the same key could hold
+   a pose made with another look, and a still would hang on what was drawn before it.
+3. WHO GAINS BESIDES THE CUT'S TICK. Every call of holdLThen: a card on its way down turned as his hand stood when
+   it was laid (draw.ts, "turnedAs", laid = data.fanAt), and a card that left his fan on a path drawn from his hand
+   as it was on the tick it left. Today those are posed with the look of now when a look began since; with road W
+   they are posed with the look of then, one look back. So road W changes those cards' drawn places too, on ticks
+   that are not cuts. By how much and on how many ticks: UNKNOWN, not measured. The table's rows that read those
+   cards (loosesteps, carryfan, heldcards, fansteps) would be run and their numbers said before anything is offered.
+4. THE LIMIT, ONE LOOK BACK. A tick older than the look before is still posed with a look that is not its own.
+   holdLThen is asked for ticks up to a card's whole way back (FAN_WAY_TICKS, 12 ticks, cards.ts 881; a path's way
+   from the hand: longer, UNKNOWN in ticks here). MEASURED from the prints b6561.3.roads.seed2 and seed1987 .out.txt
+   (read by a few lines of python, no run): at the 61 cuts of the two nights on which his look begins on the cut,
+   the look before had stood 4 ticks at the least (12716 of seed 2; 70716 and 115248 of seed 1987), 8 at the next
+   (20272 of seed 2; 101568 of seed 1987). So two looks of his CAN begin inside one card's way of 12 ticks, and for
+   a tick two looks back one field is not enough. For the cut's own tick (one tick back) one look back is enough:
+   MEASURED, 0.000 mm at 103 of 103 cuts. For the older ticks of point 3 the road is no worse than today (today:
+   the look of now) and not whole; whole would want a list, as befores is to before, which is the writer's and
+   the lead's to say. Either way the picture hangs on the tick alone: what is posed is reckoned from the world of
+   the tick, so played to and drawn alone are the same (RECKONED from point 2; the control would say it).
+5. THE FORM'S OWN TEST, MENDED (the fault of my scratch found at 11080 of the night of 1987). "He starts his fan
+   down from whole" cannot be read from what he plays alone: on a cut's tick the new action's slice no longer says
+   the fan was still on its way up. The test would read as well the cards' own share, which draw.ts has in hand
+   (carryFan, "shares", by fanUpOf): every card of his fan at 1 on the cut's tick. By file that is the world's
+   word of the tick: on the tick he starts to lay it down the table's step has not yet laid it (cards.ts, the
+   words over salFanUp). MEASURED at two ticks only: at 31056 of seed 2 his five cards read "spot fan, fanUp
+   none" (print b6561.6.takes.ab14c7dc.txt); at 11080 of seed 1987 they read fanUp 8.000 of 12 (print
+   b6561.5.at11081.line.ab14c7dc.raw.txt), so the mended test does not fire there. The probe zz_roads used the same
+   reading on the tick before and found 41 and 62 cuts, none off a fourth tick.
+6. WHAT I WOULD MEASURE BEFORE ANY OFFER, in this order, each forecast first: the control tests/table.cutalone
+   (green wanted: 0.01 mm at 31056, 37280, 50964); the nights of seeds 2 and 1987 by zz_cut36t (steps over 60 mm,
+   tick by tick, against the line's 24 on 1987); the table's rows; ms of the draw with and without it.
+WHAT I DO NOT KNOW AND SAY: any ms; the places of the cards of point 3; how often a tick two looks back is asked for (point 4); whether Vince and
+Donnie, whose fans the scratch did not touch, have such cuts (their holds are src/scenes/men/holds.ts, not mine).
