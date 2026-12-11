@@ -69,8 +69,8 @@ Q19 Forecasts. a9: the moved points within 25 px of the ends, MISSED (they run i
 
 PUT RIGHT 3:12:10 AM MT Dec 11 (clock read). Q11, Q13's name "the upper lip's points" and Q17 above are WRONG and are struck by these lines. MEASURED by files
 (b6133/a11.out, a12.out, a12b.out; python3 -B a11.py; python3 -B a12.py; python3 -B a12.py spoken; words before each).
-Q20 Where I went wrong. Q8, Q9 and Q13 cut the window in two at the middle y of its skin points (y 527 or 528). The upper lip's seen edge stands at y 524 to
-   541. So the rim's own points fell in my "lower half". "A few moved points (29 and 5)" and "within 1 px in the hold" were said of the skin above the rim.
+Q20 Where I went wrong. Q8, Q9 and Q13 cut the window in two at the middle y of its skin points (y 527 or 528). On bcbbbe7c's film, by whose px the points were
+   sorted, the upper lip's seen edge stands at y 530 to 541 at the picture's right (a10.out). So the rim's own points fell in my "lower half". "A few moved points (29 and 5)" and "within 1 px in the hold" were said of the skin above the rim.
 Q21 At the upper lip's seen edge itself (skin points within 4 px of it on bcbbbe7c's film), the picture's right 40 columns, left 40, and between:
    the hold:  59 of 63, 58 of 61, 49 of 54 differ between the two films; the tip's the higher by a mean 1.61, 0.98, 2.53 px; the most 4.61 px.
    the laugh: 64 of 71, 73 of 76, 52 of 58 differ; the tip's the higher by a mean 3.23, 1.86, 6.52 px; the most 11.52 px.
