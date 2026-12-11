@@ -964,3 +964,27 @@ the record; git log --diff-filter=A and merge-base for whose):
   file" by its own sha256; no line of shapes.test.mjs holds the
   words "join's film" (rg). So no row of this file reads the
   record's join's film entry: STATED from those lines.
+
+## What the records already hold of the join's film (3:07 PM MT)
+
+Sought AFTER the reads, which was the wrong order. MEASURED by rg
+for db9ba1f1 under pipeline/heads/donnie/tripo (json, md, txt, py,
+mjs): 70 files hold it.
+- 7 outside second_builder/, all first committed before 2c1ff4ebe
+  (HIS, by git log and merge-base): upper_lip_by_parts.json,
+  upper_row_under_the_lip.json, turned_under_the_lip_by_part.json,
+  whose_teeth_px.json, mouth_inside_row_on_two_join_commits.json,
+  disc_against_his_landed_pair_and_film_db9ba1f1.json,
+  eye_disc_row_by_parts_pair_db9ba1f1_df17e536_...json. Of these
+  only upper_lip_by_parts.json is opened (above); the other six
+  are NOT READ for what they say of the join's film.
+- 63 inside second_builder/ (the second builder's): among them
+  the b5893/ folder, pictures' records of "the tip's" film at the
+  laugh, the speech and rest (B5893_THE_HEAD_FROM_THE_SEAT_AT_THE_
+  TIPS_TURN.md, its line 9), and NOT_MET.md 403 and 909, which
+  call db9ba1f1 "the older head of the line".
+So that the join's film is an older head than this folder's fit
+is in the papers since Dec 9, and its upper lip at the laugh's
+peak is in his record since before that. Nothing of it is new
+today but the like-for-like opening numbers (2 to 5 mm more open
+by the corners at 7 weights, by file) and the count of names.
