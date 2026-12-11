@@ -574,3 +574,37 @@ Which mend is opened, and in whose file, is the lead's to rule (B6311 (6)).
 - UNKNOWN TO ME FROM THE RE-READ OF kit/PROGRESS.md ON MAIN (962190e2): whether its Open items of Dec 4 that name
   the shop (the pass 33 flare pictures to be drawn again; 120 lines not voiced; the rough tier over by 2 draws)
   are closed since. None is opened without the lead's word.
+
+## Brought up to mail 437 (written 12:58 PM MT, Dec 11, 2026, by the clock)
+
+This part lists what changed on the list between mail 432 and mail 437, by name, with the sections of
+LENS-FRAMES-WAYS.md that hold the prints. The lines of the part above stand where this part does not say otherwise.
+Nothing here is mended, named, offered or laid; no mend is opened (the lead's B6403 (3), B6405 (4), B6444 (5)).
+
+- THE WHISKEY BOTTLE, more found, NOT MENDED. By bottle900 it lies tipped in 93 of 900 on 1c6baf8b, on the joiner's
+  0743e0b4, on the hands' trial 1708c54c and on aa4fa84f (each byte for byte the base); in 100 of 900 on f0aca6de;
+  in 0 of 900 on d6e4e1a5. On 1c6baf8b the 93 start from one place with the hand holding nothing; by the table's
+  own records the hand's push moves the bottle in 86 and the struck glass in 7; the bottle sent away then meets
+  roll.Donnie.0 in 88 and glass.Donnie in 4 (whether either is moved or tipped: UNKNOWN, not read).
+  Sections 120, 121, 123, 124, 125, 126.
+- THE TIPPED GLASS, more found, NOT MENDED. 58 of 900 on 1c6baf8b, 0743e0b4, 1708c54c and aa4fa84f; 0 on f0aca6de;
+  57 on d6e4e1a5. Sections 121, 124.
+- BY COUNT, OF THE FIVE MENDS ON PAPER (section 122): the tipped glass is turned by f0aca6de alone, the tipped
+  bottle by d6e4e1a5 alone; no one trial turns both. A tree that held both is on paper only, with my forecast and
+  what it leans on (section 126); nothing of it is built.
+- FOUND ON d6e4e1a5, ITS OWN FAULT IN MM, NOT MENDED: a ball of the hand is inside the standing bottle's outline in
+  93 of 93 of the base's bottle starts, on 11 to 24 ticks a start. Section 126.
+- THE AROUND: the line of the part above ("A READING IN ITS LAST STEP ... it needs a src line in the hands' file")
+  is STRUCK in its last half. By the hands' builder's paper (BY FILE, read by the API at 8ef23a1b) the system names
+  no thing for the thumb, so no line could print one. What stands is a copy's word: my copy reads the record's
+  number on 739 of 739 ticks and by it glass.You gives the most in the 42 of 42 starts that rise. Section 125.
+- A LIMIT OF MY DEPTH, said late: "how deep" in section 124 stops at the ball's own radius. Section 126.
+- FALLEN FORECASTS since mail 432, by name: C2, C3 (section 124), E5 (section 126).
+- THE Dec 4 LINES OF kit/PROGRESS.md, ruled by the lead's B6405 (3): the 120 lines not voiced stay closed (paid
+  calls, waiting on Brandon's review of the sounds); the rough tier's draws stay red by name on this list; whether
+  the redraw closed the flare pictures' line stays UNKNOWN and nothing is opened for it.
+- RED BY NAME, UNCHANGED, NOT REWORDED: the seam row at 2 of 180; the three overframe rows; flareglow (c); P15 on
+  both tiers; the rough tier's draws; on scratch only, the four bottle rows.
+- WHERE THINGS ARE, unchanged: scratch/shop_wire_builder-rocket 1c6baf8b (the trial of record, named to no one);
+  -fromover f0aca6de; -reach d82ec8e5 (holds aa4fa84f and d6e4e1a5); -pushreach e21a994c (no candidate);
+  -bottlerow 9531dee0; these notes on notes/shop_wire_builder.
