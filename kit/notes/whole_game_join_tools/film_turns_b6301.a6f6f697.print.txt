@@ -802,3 +802,23 @@ MEASURED on T2 = 6c4b78473303cad4475bb300fefeed8426a9af13 (the main worktree at 
   stands. Forecast L5 HELD for these.
   NOT READ on T2: the 4 files of the 16 that are in the browser project: tests/page.b3198-portraits.test.ts tests/page.b3635-reload.test.ts tests/ui.words.pass5.browser.test.ts tests/ui.words3d.test.ts 
   No row, bar, pin or limit changed. T2 stays scratch.
+
+==== B6445 (3): THE WHOLE GROUP ONCE ON T2, WORDS AND FORECAST BEFORE THE RUN, written 12:51:43 PM MT Dec 11 (clock in its own step; disk 1,807 MB, floor 1,500) ====
+B6445 (2), STATED by the lead: by the seat rule I am named the one builder for src/ui/roughbatch.ts and src/ui/words3d.ts on
+  scratch/whole-game-w4-rough-words-asked-early, for this trial alone. T2 is not laid and not offered before his word.
+THE UNIT FILES THAT NAME THE BATCH ON T2: read already, 12 files, 58 of 58 green (the section above, mail (1840)).
+HOW I READ "THE WHOLE GROUP": the group the third reader turns on the tip (his "group turns (B6090 (3))"): tests/engine.headset.test.ts, then
+  tests/page.b3635-reload.test.ts, each alone, in that order. I add the 3 other browser files that name the batch (tests/page.b3198-portraits,
+  tests/ui.words.pass5.browser, tests/ui.words3d), so all 16 files that name it are read on T2. If the lead meant another set, I have read less
+  than he asked and say so here before the run.
+THE RUN: T2 = 6c4b78473303cad4475bb300fefeed8426a9af13 built as the tip's dist is built (VRP_SKIP_LOBBY_STILL=1); npx vitest run --project browser
+  <one file>, five times, one process at a time, 10 s between; the tip back after. No row, bar, pin or limit changed; no time limit raised.
+WHAT "CHANGES STATE" IS SET AGAINST, row by row: the third reader's readings on the tip (STATED by him: headset 8 of 8 in 28 turns; B4478, B4561 28 of
+  28 green; rough reload 24 green, 4 red; film reload red every turn) and my own (rough reload on the tip 5.568, 6.237, 5.518 s, red three of three;
+  the same five files on T e62c5780 today for the reload file and the 3 small files). Where I hold no reading of my own on the tip: UNKNOWN there.
+FORECAST:
+  M1  engine.headset: 8 of 8 green. Rows A and B are of the class red by turns; a red there is on the list and is named.
+  M2  page.b3635-reload: B4837, B4478, B4561 green; the film reload row red, 61 to 67 s; the rough reload row 4.5 to 6.3 s, on my machine more
+      likely red than green (my four readings of it today, tip and T: all red). B4561 prints 0 programs first built after the press.
+  M3  page.b3198-portraits 3 of 3, ui.words.pass5.browser 3 of 3, ui.words3d 8 of 8 green.
+  M4  No row changes state against the readings named. A red off the list: stop and mail at once.
