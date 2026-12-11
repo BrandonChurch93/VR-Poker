@@ -1,0 +1,9 @@
+part_fall_note1.txt -- a note to part_fall_words.txt, written before any still of the draw exists. By /root/vince_head_second. No bar is reworded.
+The first call (part_fall_draw.sh asis rough, 9:05:01 PM MT) made NO still: the page's helper left in 3 s with exit 1, saying the approved pictures are
+missing in the export (its lines: 3 of the form "config: the approved picture ... is missing"). V2 after it: MET (the export's lights.ts blob
+100e9233f64047534d45888269ca2980d3b27735, the kept copy 100e9233f64047534d45888269ca2980d3b27735). I had not looked for the copies before the call; that is my slip, and it cost 3 s and no disk.
+What I do: the copies are laid as for the fifth make's draws, by "lp_draw5.sh begin" as it stands (blob 0f177eae83b766e15ec33e51f2d1b0e6bb54657c, on the branch
+agent/head-vince-line-paint-5 since that make): the copies of the pictures config/showcase.json names, under /dev/shm/vh_appr5/references/approved, read by copy
+from the game tree's checkout, and one link in the export. They lie in /dev/shm alone (B5955 (3)), are in no commit and no PNG, are handed to no tool
+of mine, and are deleted by "lp_draw5.sh end" after the eighth draw (or at once if a draw stops the trial); the count of copies left is read after
+it and said. The 8 draws then run as the words have them. The log of the first call is kept as draw.asis.rough.try1.log.
