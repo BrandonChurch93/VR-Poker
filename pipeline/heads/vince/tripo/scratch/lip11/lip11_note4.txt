@@ -1,0 +1,36 @@
+lip11_note4.txt -- dated note beside bench_narrow_words.txt (1382e11c) and lip11_skin_words.txt (728ef010), by
+/root/vince_head_second; written after the clock read 12:53:20 PM MT, Friday December 11. Each number below was read on screen or on
+the two prints lip11_skin.rough.print.txt (6a5a4fb0) and lip11_skin.film.print.txt (f4e55e85) before this note was written.
+
+PART 1, THE NARROWING of my clone's working tree (the lead's B6440 (1)), made after its paper was pushed; the command exit 0.
+ (D1) root's free after: 2,197 MB against 1,667 MB before (forecast 2,150 to 2,200): HELD.
+ (D2) git status --short: 0 lines: HELD. HEAD 85a2bb58 on agent/head-vince as before.
+ (D3) the 21 paths my 58 scripts name: 21 there, 0 absent: HELD.
+ (D4) tracked files git marks as left out: 459, none outside pipeline/look/bench; the 1,711 kept: 0 missing from disk; folders
+      on disk under it 23; the folder now holds 395 MB: HELD.
+ (D5) git status --short references/approved prints nothing; sha256sum -c: 15 lines OK: HELD.
+ The sparse list as git prints it: the three lines of the paper. The way back stays: git sparse-checkout disable.
+
+PART 2, THE READ with the skin rows at 9, 10, 11 (B6427 (2), B6440 (2)); tool 5ca4d92c pushed before its run; one run a tier
+through the guard, exit 0 and stderr 0 B both. No paint, no head file, no draw, no test; the reader's files were not written.
+These are no numbers of line 11. The lit part at the three factors is a reckoning with the light as one multiplier a px, NOT read.
+ CONTROL, both tiers: the factors THE SAME to 4 places; with the rows 14, 13, 12 the counts are lip11_next's own (film 25, 21, 14, 8
+ and 11, 11, 10, 8; rough 25, 21, 12, 6 and 11, 10, 9, 6); at f = 1 lips_rest_outline.py's own UPPER and LOWER LIP px column for
+ column and its line's row y 365.
+ THE READ, lit, rows 9, 10, 11, at f = 1 (the still as it stands) and q + 2.0, 4.0, 6.0 in that order:
+   film:  columns with no upper lip of 28: 21, 16, 6, 0 | the middle height over the 28: 0.0, 0.0, 4.0, 5.0 | of the 11 middle
+          with none: 11, 9, 6, 0 | their middle height: 0.0, 0.0, 0.0, 5.0 | the lower lip: 1.5 and 9; 1.0 and 9; 1.0 and 9; 1.5 and 9.
+   rough: columns with no upper lip of 28: 19, 17, 10, 2 | the middle height over the 28: 0.0, 0.0, 2.0, 3.0 | of the 11 middle
+          with none: 8, 8, 4, 0 | their middle height: 0.0, 0.0, 2.0, 2.0 | the lower lip: 1.0 and 10 at each.
+   beside, the same with the rows 14, 13, 12 on the still as it stands: film 25 of 28 and 11 of 11; rough 25 of 28 and 11 of 11.
+   columns of 28 whose peak's rows reach into the rows 9 to 11 over the line's row: film 2, 4, 8, 10; rough 7 at each.
+ THE FORECAST AGAINST THE READ:
+ (M1) film, the still as it stands: 21 of 28 with none, 11 of the 11 middle (forecast: 22 or more; 10 or more): FELL, by the 28.
+ (M2) film, the still as it stands, the 11 middle columns, the middle rise of peak less skin: 2.53 (forecast 2.0 to 3.7): HELD.
+      (Rough reads 2.98.)
+ (M3) film, q + 6.0: 0 of 28 and 0 of the 11 middle (forecast: no more than 4; no more than 2): HELD.
+ (M4) film, q + 4.0: 6 of 28 and 6 of the 11 middle (forecast: 8 to 16; 5 to 9): FELL, by the 28.
+ (M5) rough, q + 6.0: 2 of 28 and 0 of the 11 middle (forecast: no more than 4; no more than 2): HELD.
+ (M6) the lower lip's middle and greatest as lip11_next printed them, both tiers: HELD.
+ COST (forecast: root 0 MB, under 450 MB, under 10 s a tier): rough 2.4 s, 295 MB; film 5.0 s, 399 MB; root's free 2,196 MB at each
+ run's start and end by the tool's own lines: HELD.
