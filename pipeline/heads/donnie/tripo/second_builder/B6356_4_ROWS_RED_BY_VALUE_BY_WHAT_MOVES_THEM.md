@@ -1151,3 +1151,31 @@ stand at the lips' seam (the skin that joins the two lips, the
 mouth's builder's piece by B1646) and at the back corner of the
 skin's mouth pocket, 57 mm behind the lips." B1646 itself: not
 read by me.
+
+### The other 128 rows: what their notes say on whose (12:25 PM MT)
+
+A reading by hand of the sentences of each note that hold an
+owner's word, printed cut at 160 characters, three at most to a
+kind. NOT a reading of whole notes; two sentences were read whole
+(lines 2667 and 2702 to 2704 of shapes.test.mjs). All sums mine.
+
+| What the note says | Kinds | Rows |
+|---|---|---|
+| "its mend may not be the head's" (the fold's row "is dark as lit") | chin by reader ty8, the fold's 4 of its 8 | 4 |
+| "the dark over the tooth tops is the head's skin" (the second mouth's masks) | rough head on the join at the laugh's peak | 2 |
+| The faces' page or file lays the look or the hold the row reads; whose the mend is: not said | lower lids' edge 22, upper lip keeps its height 2, lips' skin beside the corners 5 | 29 |
+| The bar is on the body's draw; whose the mend is: not said | chin on the page 14, at frame 171 8, jaw open widest 2 | 24 |
+| Whose the BAR is, or no owner's word; whose the mend is: not said | the 25 kinds under this table and the chin's depth | 69 |
+
+The 69: upper lids at the look down 2, skin under the lower lip 4,
+fold under the lower lip 3 (its note names the tool: "Mended by
+unturn.py", the head's builder's), lids at his laugh's peak 8,
+lids from the seat at 26.3 3, lids on the page 1, left mouth
+corner at the widest speech 1, eyes' forwards 4, mouth pocket 1,
+upper lip in the spoken frame 2, moved normal 4, no skin drawn
+inside 4, eyes at the copy's size 3, each eye's dark part 2, the
+dark's share 4, eyes at the laugh 13.3 2, chin's depth 4 of ty8's
+8, upper lip's point 2, picture-right corner at the carried hold
+1, eyes' discs 2, skin beside the hair's front edge 3, round black
+middle 1, eyes at rest 4, no band 1, no dark line 2, closed smile
+1. That is 69 by this line, and 128 less 59 is 69.

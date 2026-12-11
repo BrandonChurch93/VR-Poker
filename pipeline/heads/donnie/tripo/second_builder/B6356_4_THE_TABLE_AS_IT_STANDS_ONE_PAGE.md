@@ -170,3 +170,14 @@ So 16 red rows stand under a note that cannot say whose the cause
 is (my sum): upper lip lit 6, lower lip redder 4, lower lip's top
 rim 2, pale rim by the light alone 1, the hair's front edge bar by
 bar 3. Rows whose note is silent on the owner: not yet counted.
+
+Owner beside each kind, as far as read (12:25 PM MT; all sums mine;
+the long paper's last two blocks hold the kinds): of the 169, the
+note names whose the cause or the mend is for 25 rows (the faces'
+owner 2, the second mouth 2 and 6 with step UNKNOWN, Brandon's
+file 5, this head file 9, the head's shape at the laugh 1); says
+"cannot say" for 16; says "its mend may not be the head's" for 4
+(the chin's fold) and "the head's skin" for 2 (rough on the join);
+and for 122 says whose the bar or the look is, or nothing, and not
+whose the mend is (29 the faces' look or hold, 24 the body's draw,
+69 others). The 122 were read from cut sentences, not whole notes.
