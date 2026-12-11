@@ -405,3 +405,25 @@ THE TIP BACK, 11:03:07 AM MT: head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, sta
    still (row C fell without it, on scratch); the film rows on it (my 8 on scratch: 8 green, but G and B then read a shorter stretch of the picture than on
    the tip); the pair's whole read on the new tip; and it does NOT by itself turn the film reload row: 6 of 6 red against 5 s on scratch (5.33 to 6.19 s; the
    third reader's 7.174, 6.181, 6.322 s). All of that already MEASURED on scratch is in film_rows_scratch_b6268.a6f6f697.print.txt; on the tip: nothing read.
+
+==== B6359 (2): WORDS AND FORECAST, written 11:15:10 AM MT Dec 11 (clock read in its own step), pushed BEFORE the build ====
+Disk 1,888 MB free; floor 1,500 MB for a build or a read. The tip 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 stays where it is; nothing changed for this read.
+WHAT IS READ: once, on the tip 0743e0b4 itself (the lead's word of B6359 (2) names it), rough, one plain build (npm run build, with the lobby still; the
+  tip dist that stands there now, stamp lobbyStill false, is set aside and put back after). Reader a6.mjs outside the repo = a5.mjs and three things more:
+  the programs linked again after the press by name and marks; every drawer call of 50 ms or over with the program it was asked of (name, marks, the
+  turn it was linked on); the profile from seated to the first turn after the press. 30 turns after the press. One process. No row run.
+FORECAST:
+  G1. The hold stands on the tip: one turn among the first three after the press holds the page's thread 3,000 to 7,000 ms, 90 % or more of it inside
+      getProgramParameter at the first draw of a program linked again on turn 1. Ground: my rough print on a6f6f697 and P3 on 5a50d7fc gave like turn times,
+      and those scratches change the live film road, not rough, by file (src/core/sampler.ts, src/capture/api.ts). Whether rough passes through the
+      changed lines: NOT READ, so this is a forecast and no more.
+  G2. Which turn: turn 2. Which material's program: UNKNOWN before the read; one of the 2 linked again on turn 1.
+  G3. The first turn after the press begins 6 to 8 s after the press (P3: 7.62 s; a6f6f697: 6.54 s).
+ON PAPER, BEFORE THE READ, the third reader's rough reload row (tests/page.b3635-reload.test.ts lines 340-366): it presses Sit, waits for seated(), waits
+  SEATED_FOR_MS, asks the page one line (info().renderer), THEN starts its clock, asks the reload, and stops at the new document's commit. His readings are
+  4.5 to 5.25 s. If the page answers the one line at once, his window is about 2 s to 6.5-7.3 s after the press. In P3 the first turn after the press began
+  7.62 s after it and the 5,029 ms hold lay in turn 2, after that. So, by these numbers, the row's window ends about where turn 1 begins and the turn-2
+  hold lies AFTER the row's window, in a page that is not reloaded. What the page's thread does between the press and turn 1 is what the row's window
+  lies over; that stretch is read here by the profile (and from the kept P3 profile, for 5a50d7fc). This is paper until the read; the cause of his
+  4 reds of 22 stays UNKNOWN.
+A red I did not forecast: the page erring under the hooks; the tree's status not 0 after the build; the tip dist not back as it was.
