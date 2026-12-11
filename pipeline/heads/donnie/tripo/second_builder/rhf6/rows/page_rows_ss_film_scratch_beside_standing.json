@@ -1,0 +1,28 @@
+{
+ "pagerows.ss.json": {
+  "cells": 142,
+  "cellsThatDiffer": 6,
+  "ofThemNotAFilesNameOrSha256": 0,
+  "theCells": [],
+  "theOtherCells": [
+   "/tiers/film/cards/headSha256",
+   "/tiers/film/cards/marked/sha256",
+   "/tiers/film/cards/markedCopySha256",
+   "/tiers/film/cards/named/sha256",
+   "/tiers/film/headSha256",
+   "/tiers/film/markedCopySha256"
+  ]
+ },
+ "cards.film.ss.lamp_left_out.json": {
+  "cells": 135,
+  "cellsThatDiffer": 4,
+  "ofThemNotAFilesNameOrSha256": 0,
+  "theCells": [],
+  "theOtherCells": [
+   "/headSha256",
+   "/marked/sha256",
+   "/markedCopySha256",
+   "/named/sha256"
+  ]
+ }
+}

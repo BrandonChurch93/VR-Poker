@@ -1,0 +1,8 @@
+start 9:51:17 PM free 2741 MB; drawer ss; tier film; page 3ee7ed37, 0 files differing
+scratch_film_sixth_rule: marked copy of a4ed93f6 9:51:18 PM
+scratch_film_sixth_rule: head a4ed93f6 9:51:18 PM
+scratch_film_sixth_rule/cards.film.ss exit 0 9:57:42 PM
+scratch_film_sixth_rule film: pagerows exit 0, lamp reader exit 0 9:57:51 PM
+  pagerows.ss.json cells 142 ; differ 6 ; of them not a file name or sha256 0
+  cards.film.ss.lamp_left_out.json cells 135 ; differ 4 ; of them not a file name or sha256 0
+trees: j2 0 main-tracked 0 files differing; free 2741 MB; done 9:57:51 PM

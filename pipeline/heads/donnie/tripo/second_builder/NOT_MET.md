@@ -5158,3 +5158,14 @@ So the gate does not tell the scratch film from the standing film by any row's w
 film db9ba1f1 reads (not asked; the tip's own pair was read by jobs 1166 to 1169).
 Next: jobs 1203 and 1204, the page's cards-look rows on the second drawer (swiftshader), film, the standing then the
 scratch film, on the same page, each with its own marked counting copy; then the cells side by side.
+
+## 9:58 PM MT, Dec 10: jobs 1203 (386 s) and 1204 (394 s) READ: the cards-look rows on swiftshader, film: as the standing's
+
+MEASURED (rhf6/rows/page_rows_ss_film_scratch_beside_standing.json; the two logs): on the same page (j2 at 3ee7ed37), on
+swiftshader, film, each head with its own marked counting copy, both readers exit 0 on both. The scratch film a4ed93f6
+beside the standing film ecafd11e: page rows 142 cells, 6 differ, every one a file name or sha256; lamp-left-out reader
+135 cells, 4 differ, every one a file name or sha256. The same counts as on gl (job 1199). No red to say by value: no
+cell of these readers parts the two films on either drawer. What these readers read is the eye's place at the look at
+the cards; they do not read the ear.
+Next: jobs 1205 and 1206, the held look and the blink on gl, film, the standing then the scratch film (the lines of job
+1137, the head file and its marked copy named by env); then the cells side by side.
