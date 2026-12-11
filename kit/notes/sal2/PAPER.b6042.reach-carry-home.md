@@ -4401,7 +4401,8 @@ to 1.0833 or 0.9167. What it costs: (1) the action's given ticks must reach the 
 a read of his slice by the giver (handsteps.ts lines 174, 291; call.2 uses the same fixed 52 at line 272); (2) the let go at step 24 falls
 on +22 or +26, and his drawn body does not stand at step 24 inside an action of 24 or 28 ticks (its last drawn steps are 21 at +20 and 22
 at +24): the stack would be let go 3 or 2 clip steps past where his hand is drawn, or the let go must be set to the last drawn step;
-(3) the hold's way in a tick grows by 2.36 times (24 ticks) or 2.0 times (28 ticks) over today's giver's (the mm below).
+(3) the pace grows 2.36 times (24 ticks) or 2.0 times (28 ticks) over today's giver's; the hold's fastest tick from the touch to the let go
+   grows from 52.7 mm to 83.0 or 88.2 mm (the mm below).
 THE HOLD'S MM (MEASURED, forecast 27815bbb first; scratch zz.b6568.t on today's join, rough, 5 s; bakeSalHoldTracks as the page calls it; 40
 points). The right hold's way in each clip step, steps 0>1 to 23>24: 1.2, 137.4, 81.7, 21.4, 8.5, then 0.0 seven times (5 to 12), 69.0, 53.2,
 24.3, 9.7 (12 to 16), 0.0 four times (16 to 20), 114.1, 49.5, 23.5, 9.7 (20 to 24). By the giver's own sampling (a line between baked steps):
