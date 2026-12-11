@@ -54,3 +54,56 @@ draw" (64.6 mm).
 The prints: branch stills/table_builder_twenty, commit 6cc0f7a54706991f8f96386b62f4554172757de3, folder
 stills/table_builder_twenty/b5949/: cause.3d532969.s10.log, cause2.3d532969.s10.log,
 tools/zz_cause.test.ts.
+
+## How large it is on whole nights, seeds 1 to 16 (a count by print, nothing mended)
+
+MEASURED Dec 10, 4:40 PM to 6:01 PM MT, from a clean checkout of
+d69238e83945e47caa661139e9ef726ffb51356e (its src is fef89216db664c8cb86cd2321c90ab8a8af27606's), the
+men's own givers, each night played to its end, one run at a time. Headset: UNKNOWN. The probe is
+tools/zz_look.test.ts: on each tick a man's look begins while a card of his is on its way from his
+hand, it reads the hold as it was on the card's leaving tick before and after the look began, and how
+far apart the two are; "by share" is that length times the share of the card's way still left.
+
+| seed | ticks | times | over 5 mm | over 10 mm | over 20 mm | over 30 mm | the most, mm | the most by share, mm |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 101,286 | 35 | 0 | 0 | 0 | 0 | 0.0 | 0.0 |
+| 2 | 71,492 | 30 | 0 | 0 | 0 | 0 | 4.9 | 0.0 |
+| 3 | 101,814 | 36 | 2 | 1 | 0 | 0 | 15.7 | 6.7 |
+| 4 | 133,336 | 56 | 5 | 4 | 0 | 0 | 17.1 | 14.5 |
+| 5 | 97,596 | 38 | 3 | 2 | 0 | 0 | 16.0 | 3.6 |
+| 6 | 101,464 | 38 | 2 | 0 | 0 | 0 | 8.2 | 7.4 |
+| 7 | 73,166 | 20 | 1 | 1 | 0 | 0 | 16.0 | 2.9 |
+| 8 | 109,913 | 40 | 0 | 0 | 0 | 0 | 3.8 | 2.6 |
+| 9 | 143,852 | 44 | 6 | 3 | 0 | 0 | 17.9 | 12.9 |
+| 10 | 100,208 | 36 | 4 | 4 | 1 | 1 | 32.3 | 11.7 |
+| 11 | 40,468 | 8 | 1 | 0 | 0 | 0 | 8.6 | 7.1 |
+| 12 | 65,579 | 30 | 1 | 0 | 0 | 0 | 9.6 | 8.6 |
+| 13 | 53,788 | 22 | 0 | 0 | 0 | 0 | 0.1 | 0.0 |
+| 14 | 30,116 | 6 | 0 | 0 | 0 | 0 | 0.0 | 0.0 |
+| 15 | 117,186 | 31 | 3 | 2 | 0 | 0 | 16.8 | 9.1 |
+| 16 | 134,459 | 49 | 3 | 2 | 0 | 0 | 16.8 | 15.1 |
+| all | | 519 | 31 | 19 | 1 | 1 | 32.3 | 15.1 |
+
+- The most: 32.3 mm, seed 10, tick 76,492, Sal, card.31 left his hand on tick 76,484; his "sip" was cut
+  to "idle" on 76,492 and his look began the same tick.
+- The most by share: 15.1 mm, seed 16, tick 61,960, card.35, Sal "dealer draws", the hold moved 16.8 mm,
+  share of the way left 0.899.
+- The most of each seed, on the 14 seeds where it is over 0.0 mm, is Sal's: in "dealer draws" on 8
+  seeds, "show his cards" on 4, "sip" on 1 (seed 2) and "idle" on 1 (seed 10). Whose the other times
+  are is not printed by the probe: UNKNOWN.
+- No step of a card went over 60 mm by it on these 16 nights: the 15 steps over 60 mm the probe's night
+  prints are the 15 of Donnie's "pull in the pot" on seeds 4, 6, 10 and 16 (2, 3, 3, 7), the same as the
+  whole nights read on fef89216 before.
+
+Second roads (MEASURED): (a) seed 10, tick 44,720: this probe 16.8 mm, the cause probe on 3d532969
+16.8 mm. (b) seed 10, tick 76,492: this probe 32.3 mm; the cause probe (tools/zz_cause.test.ts, hold
+kept on ticks 76,484 to 76,491, read back on 76,492) 32.3 mm; with the 9 fields of his look put back
+0.0 mm, with the 14 other fields put back 32.3 mm, with `lookSince` alone put back 0.0 mm. (c) the sums
+of the bottom row were added twice, by hand and by awk over the 16 logs; the hand sum of "over 5 mm" was
+28 and wrong, awk's 31 is right by a recount.
+
+Not read: seeds past 16; a browser; the headset. Nothing is mended.
+
+The prints: branch stills/table_builder_twenty, commit ebbecaa15039dbcdd2d2da7531e7f22f58e8ef77, folder
+stills/table_builder_twenty/b5949/: look.d69238e8.s1.log to look.d69238e8.s16.log,
+cause3.d69238e8.s10.log, tools/zz_look.test.ts, tools/look.sh.
