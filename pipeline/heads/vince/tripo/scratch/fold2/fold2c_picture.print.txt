@@ -1,0 +1,22 @@
+capped: root 1673 MB, /dev/shm 3712 MB, memory 6926 MB free, 9:24:28 AM
+fold2c_picture.py | root free at the start: 1672 MB (no run under 1,640 MB), /dev/shm 3711 MB | placed film blob 4bcaaff2541e780a61e9c549424e8c0e0a355568 | made film blob fb14891a608324a3f59630c3269e1ab8516600ac | base stills /dev/shm/fold2_sheet/tip | form C stills /dev/shm/fold2c/draw_laugh_formC | the cut x 588..683, y 352..405 at 4 times
+== (1) PLACES, px of the 1280 x 720 still (x, y); 1 px is 2.175 mm at the lips from the seat, 0.362 mm at the close camera: point | seat, placed | seat, made | close, placed | close, made
+    5880 | 627.57, 378.87 | 627.56, 378.48 | 506.70, 548.57 | 506.64, 546.23
+    5938 | 630.24, 378.58 | 630.24, 378.46 | 522.74, 546.82 | 522.72, 546.12
+    6009 | 625.09, 378.77 | 625.08, 378.38 | 491.76, 547.99 | 491.70, 545.64
+    6455 | 645.29, 375.79 | 645.29, 375.75 | 613.30, 529.94 | 613.29, 529.71
+    6456 | 645.56, 376.15 | 645.55, 375.95 | 614.91, 532.13 | 614.87, 530.90
+    6470 | 647.34, 374.77 | 647.33, 374.57 | 625.61, 523.82 | 625.58, 522.60
+    5982 (line 8's greatest) | 623.06, 377.39 | 623.06, 377.39 | 479.51, 539.73 | 479.51, 539.73
+   WHERE 5982 LIES at the laugh's pose, placed film, along the close still's across (to the still's right is plus) and up, mm from each of the six: 5880: across -9.69, up +3.03; 5938: across -15.37, up +2.39; 6009: across -4.39, up +2.85; 6455: across -47.27, up -3.06; 6456: across -47.84, up -2.30; 6470: across -51.64, up -5.12 | it moves between the two files by 0.0000 mm
+   the six and 5982, placed and made, all inside the cut on the seat's still: True
+== (2) PX THAT DIFFER between the base's still and form C's still (a px differs if any channel does): view, tick | px that differ | the box they lie in | greatest step of a channel (of 255) | px with a step over 8 | for the seat: px outside the forecast's box x 590..670, y 355..405
+   seat, 18 | 42 | x 608..645, y 363..373 | 40 | 8 | 0
+   seat, 60 | 50 | x 613..653, y 368..381 | 32 | 13 | 0
+   seat, 70 | 39 | x 609..645, y 368..377 | 38 | 7 | 0
+   close, 18 | 1142 | x 376..622, y 447..523 | 120 | 209 | -
+   close, 60 | 1233 | x 416..663, y 483..564 | 100 | 242 | -
+   close, 70 | 1194 | x 385..632, y 465..547 | 116 | 238 | -
+== (3) THE PNG: /dev/shm/fold2c/fold2c_laugh_seat.png | 879245 B | sha256 306082b1891e64b76fc7f66441fd69e3924a3d10e3067ff19a18d858303900fb | 2608 x 1034 px | no px of a still changed: the marks and words stand in the margins
+== root free at the end: 1672 MB | this process's peak: 247 MB | 3.5 s
+capped: exit 0
