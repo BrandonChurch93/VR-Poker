@@ -1,0 +1,14 @@
+fre() { df -m / | tail -1 | awk '{print $4}'; }
+stamp "PR133 begins: B6091 (2), the gather of the 24 unit files that hold .fails on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, no row run (a name filter that matches no row), my reporter /tmp/fails_reporter.mjs; HEAD $(git rev-parse HEAD); status lines $(git status --short | wc -l); vitest alive $(pgrep -fc 'vitest'); free $(fre) MB"
+if [ "$(fre)" -lt 1000 ]; then stamp "STOP: free $(fre) MB under 1000; the gather NOT BEGUN"; else
+( FAILS_OUT=/tmp/b6091_gather.rows.json npx vitest run --project unit --no-file-parallelism --maxWorkers=1 -t 'ZZZ_NO_ROW_OF_THE_TREE_HAS_THIS_NAME_ZZZ' --reporter=default --reporter=/tmp/fails_reporter.mjs $(cat /tmp/failsunit.txt) > /tmp/b6091_gather.log 2>&1; echo "exit $?" >> /tmp/b6091_gather.log ) &
+GPID=$!
+GLOW=$(fre)
+while kill -0 $GPID 2>/dev/null; do
+  GNOW=$(fre); if [ "$GNOW" -lt "$GLOW" ]; then GLOW=$GNOW; fi
+  if [ "$GNOW" -lt 1000 ]; then stamp "STOP: free $GNOW MB under 1000; the gather is stopped"; pkill -f "fails_reporter.mjs"; sleep 5; break; fi
+  sleep 2
+done
+stamp "the gather ended: $(tail -1 /tmp/b6091_gather.log | cut -c1-40); $(sed 's/\x1b\[[0-9;]*m//g' /tmp/b6091_gather.log | grep -E 'Test Files|^ +Tests |Duration' | sed 's/  */ /g' | tr '\n' ';' | cut -c1-300); lowest free seen $GLOW MB (read each 2 s); free now $(fre) MB; status lines $(git status --short | wc -l)"
+fi
+stamp "PR133 ends"

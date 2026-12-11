@@ -1,0 +1,22 @@
+// A reporter of the joiner's own, kept under /tmp (no file of the repo touched): at the run's end it writes every
+// row of the gathered files with whether its task carries `fails` (the mark of it.fails) and the state the run left it in.
+import { writeFileSync } from "node:fs";
+export default class FailsReporter {
+  onTestRunEnd(testModules, unhandledErrors, reason) {
+    const rows = [];
+    for (const mod of testModules) {
+      for (const t of mod.children.allTests()) {
+        let fails = null;
+        try { fails = Boolean(t.options && t.options.fails); } catch { fails = null; }
+        let taskFails = null;
+        try { taskFails = t.task ? Boolean(t.task.fails) : null; } catch { taskFails = null; }
+        let state = null;
+        try { state = t.result().state; } catch { state = null; }
+        let mode = null;
+        try { mode = t.options ? t.options.mode : null; } catch { mode = null; }
+        rows.push({ file: mod.relativeModuleId ?? mod.moduleId, fullName: t.fullName, name: t.name, fails, taskFails, state, mode, line: t.location ? t.location.line : null });
+      }
+    }
+    writeFileSync(process.env.FAILS_OUT ?? "/tmp/b6091_gather.rows.json", JSON.stringify({ reason, errors: (unhandledErrors || []).length, modules: testModules.length, rows }, null, 1));
+  }
+}
