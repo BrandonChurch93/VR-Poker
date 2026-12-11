@@ -1,0 +1,5 @@
+3897:17:40:56 PR130 begins: B5998 (2): tests/ui.placer-budget alone (nights, 1 file) on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 once, right before the move of agent/whole-game-upper; nothing of mine beside (free 1211 MB)
+3898:17:41:06 before placer: load 0.00 0.05 0.10; vitest alive 0; free 1211 MB
+3899:17:41:19 l_t94_placer_1 on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 [nights tests/ui.placer-budget] exit 0:  Test Files 1 passed (1); Tests 2 passed (2); Duration 11.49s (transform 1.95s, setup 0ms, import 2.52s, tests 8.77s, environment 0ms);
+3900:17:41:19 placer values:  worstsMs: [ 0.063, 0.109, 0.018 ],  leastWorstMs: 0.018,  seed: 2,  worstsMs: [ 1.758, 1.492, 1.59 ],  leastWorstMs: 1.492,  worstsMs: [ 0.063, 0.109, 0.018 ],  leastWorstMs: 0.018,  seed: 1987,  worstsMs: [ 1.389, 2.36, 1.333 ],  leastWorstMs: 1.333, 
+3901:17:41:19 PR130 ends

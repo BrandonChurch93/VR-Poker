@@ -6341,3 +6341,11 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - STATED by the third reader (5:29:30 PM): his first browser whole on 0743e0b4 ended 5:28:44 PM: 83 files, 347 rows, 323 passed, 9 failed = the named nine, 15 expected failures, 0 skipped. His END mail (six alone readings) STATED about 6:15 PM.
 - PR129 MEASURED, 5:31:17 to 5:32:46 PM: placer alone three times, all green: seed 2 least 0.908, 1.837, 1.072 ms; seed 1987 least 0.860, 1.411, 0.857 ms. 16 readings of mine on the hash: seed 2 red 1 of 16, seed 1987 green 16 of 16.
 - Nothing laid, no move; the lead rules the move on the mail (1782).
+
+### B5998: the joined tip moved to 0743e0b4 (clock read 5:41:48 PM MT, Dec 10)
+- B5998 (5:40 PM), the lead's word: "RULED: the joined tip agent/whole-game-upper moves from 3d532969 to 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, on the ten rests of your (1782)". Before it the placer alone once more.
+- MEASURED, PR130, 5:41:19 PM: placer alone, 1 command, 1 file, 2 rows, both passed: seed 2 least 1.492 ms, seed 1987 least 1.333 ms.
+- Checks before the move (MEASURED): 3d532969 an ancestor of 0743e0b4; 2 commits between, author and trailer once on each; 1 file +9 -2; 0 files under guarded paths; 0 commits to send.
+- THE MOVE (MEASURED): `git push origin 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5:refs/heads/agent/whole-game-upper` printed `3d532969e..0743e0b4e`, no force, no new commit, between the clock reads 5:41:36 and 5:41:48 PM MT. ls-remote after: agent/whole-game-upper = agent/whole-game-upper-unread-2 = 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; main 6af8c3221cd53939fe26f974b941093ee82580f0 (the lead's).
+- Count on the tip: 33 against 36 by value; the six red by turns beside it, none MET; they hold any lay to main and review stop 3.
+- Next (B5998 (5)): the 27 skipped rows, one line each (row, the condition that skips it, what a machine would need); the third reader's alone readings into the red rows' print at his END mail.
