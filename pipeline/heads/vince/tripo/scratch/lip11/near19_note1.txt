@@ -1,0 +1,40 @@
+near19_note1.txt -- dated note beside near19_words.txt (f1a89995), by /root/vince_head_second; written after the clock read
+3:31:54 PM MT, Friday December 11. Each number below was read on the prints near19.rough.print.txt (f22580a8) and
+near19.film.print.txt (dfe1d0be), or counted from them by grep and awk, before this note was written. Tool 40ff63f3, pushed before
+its run; one run a tier through the guard; exit 0, stderr 0 B both. Read only: no mend, no make, no file of a head changed.
+
+THE FORECAST AGAINST THE READ (the words file's S1 to S7): none fell.
+S1 the higher row stands in the list in at least 54 of 60 cases: read 59 (rough 12 of 12; film 11, 12, 12, 12). The mend as worded
+   adds under 400 B to film: read 1 entry, 14 B. The other way round under 400 B: read 0 entries added. HELD.
+S2 at least 15 of film's 19 under y -170 mm: read 18. None within 10 mm of the skin behind the lips: read 0. HELD.
+S3 at least 10 of the 19 not the two ends of a triangle side: read 14 (5 are). HELD.
+S4 none reaches 1.0 px at the seat at R, L or T: read the greatest 0.10, 0.48, 0.52 px on film and 0.08, 0.56, 0.53 on rough's 1.
+   At the close camera at least 5 of the 19 over 1.0 px at L: read 13 (the greatest 2.91 at L, 3.14 at T). HELD.
+S5 jawOpen the greatest share for at least 15 of the 19: read 19, and rough's 1. HELD.
+S6 behind none is the nearest thing a part of the mouth: read none behind in 20 of the 38 lines of L and T, skin in 18. HELD.
+S7 every skin row of the colour at row 14087's picture place: read 2,093 of 2,093 at 0.9941, 0.9941. Row 14087's stored normal
+   within 30 degrees of the facing of its own triangles: read 0.0 degrees. HELD.
+Cost: 165 MB and 434 MB held; 1.2 s and 11.0 s; root's free the same at start and end by the tool's lines. HELD.
+
+(i) THE BYTES, MEASURED: 67 of the 68 shapes carry a sparse list, none a bufferView of its own; an index is 2 B and a move three
+numbers of 4 B: one entry 14 B. Of the five pairs' 120 cases (two rows, 12 shapes) 119 stand in the list; the one that does not is
+film row 14087 in eyeSquintRight (its move there is 0). The higher row takes the lower row's move: rough 0 B; film 1 entry, 14 B
+(not counted: padding to four bytes of the two lists it lengthens, and the count in the file's words). The lower row takes the
+higher row's: rough 0 B; film 0 entries added, and 1 entry (row 684 in eyeSquintRight) would hold a move of 0.
+The film file is 9,989,532 B against 10,000,000 B, spare 10,468 B.
+
+(ii) THE NEAR PAIRS THAT SPREAD, MEASURED: rough 1, film 19, each line in the prints. Film: 18 lie at y -181.4 to -187.3 mm and
+z -25.5 to -35.7 mm, 1 at y -169.1 mm, z -46.7 mm; the nearest other part is the lining for all, 22.3 to 38.9 mm away; the skin
+behind the lips 94.3 mm or more. Along the eye's line at L and at T, for every one of the 19 and for rough's 1, skin stands in
+front of them with its front toward the eye (film 54.9 to 86.8 mm in front; rough 82.4 and 76.0 mm). R's line was not summed.
+
+(iii) ROW 14087, by file. THE COLOUR: fit_head.py lines 2632 to 2638 (in unwrap_and_draw) set skin and hair rows white and give
+"a hidden point with no place in the pictures" his skin's middle colour "over the white patch". MEASURED on film: 2,093 skin
+rows carry 157, 52, 44, all at one picture place, 0.9941, 0.9941; 1,757 of them stand no more than 45 mm from an eyeball node's
+place, 252 are skin behind the lips, 84 neither; all 8 other corners of row 14087's triangles carry the colour. On rough 598 rows,
+at 0.9922, 0.9922. THE NORMAL: fit_head.py lines 2320 to 2326 give each point the facing of its own triangles and line 2329
+gives a copied point its source's. MEASURED: each of the ten rows of the five pairs stores a normal 0.0 degrees from the summed
+facing of its own skin triangles; row 14087's eight face back (0.761, -0.513, -0.398). RECKONED from those lines and numbers:
+rows 684 and 14087 are two points of the net of their own at one place, the second a hidden point of the eye's opening, and not a
+point and its copy. Which line lays the shapes' moves on a hidden point, and whether a later step of the chain writes colours or
+normals again: NOT READ.
