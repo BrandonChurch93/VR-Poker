@@ -395,6 +395,20 @@ points to a block at its foot. Nothing is built.
     wrong count. The check cannot say a number stands by the
     right words. Forecasts 161 cells, 49 not held, 2 not judged.
 
+74. Added 4:56 PM MT, A READ THAT TAKES IN A FITTED FILE, calls nothing
+    MET; by file, no fit run, no make (reader cc841aa67): of the
+    laugh's 14's shape-normal rows by the lips' box, film
+    ecafd11e beside scratch fitted 2da45963: 2,568 of 3,143
+    stand on points the fitted file keeps, 575 do not; 971 of
+    the kept stand on a point the fit moved at rest (to 1.0 mm);
+    1,597 pass both. Rough 0ede6f9a beside a copy of the join's
+    6d6ee6fb: all 1,842 kept, 852 on a moved point (to 0.583
+    mm). The fitted film does not keep 566 of the film's skin
+    points; the fitted rough keeps all. The step is the fit's
+    step 1 by its code and report. RK1, RK2 fell. The checks of
+    the papers' numbers: no wrong count met; Q1, Q2, S1, S2 fell.
+    Forecasts 179 cells, 55 not held, 2 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

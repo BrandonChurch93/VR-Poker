@@ -2018,3 +2018,10 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   (93894815f): Q1, Q2 fell, H2 held as far as read; products
   multiplied again. No wrong count met. Forecasts 165 cells, 51
   not held, 2 not judged. Next mail 5:10 PM.
+- 4:56 PM MT Dec 11: reader cc841aa67 (rows on points the fit keeps),
+  two reads: film 2,568 of 3,143 lips' box rows on kept points,
+  971 of them on a point moved at rest; rough all 1,842 kept,
+  852 on a moved point. The fit's step 1 takes 566 film skin
+  points out (by its code and report). One page item 74.
+  Forecasts 179 cells, 55 not held, 2 not judged. Nothing
+  built. Next mail 5:10 PM; B6580 (3) is the lead's.
