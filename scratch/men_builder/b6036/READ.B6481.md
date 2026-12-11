@@ -1,6 +1,6 @@
 # READ.B6481: the reads of B6466 (2)(3) and B6481 (3), as mailed
 
-The men's builder, Dec 11, 2026, 2:31 PM MT. Every line MEASURED unless it says RECKONED, STATED or UNKNOWN. Emulator's
+The men's builder, Dec 11, 2026, 2:30 PM MT (first pushed 2:29 PM with "2:31 PM" written by guess; mended here). Every line MEASURED unless it says RECKONED, STATED or UNKNOWN. Emulator's
 unit rows in Node. Headset: UNKNOWN by name. Read only: nothing built; no row, pin, mark, bar, tick, seed, clock or
 title changed; tests/men.joinread not changed and not run with the reach (NOT READ by name); F6 stays NOT MET on
 4c45e1e9 (the row in the tree 7 failed, 1 passed of 8); nothing is called MET by any line here. Each throwaway copy
