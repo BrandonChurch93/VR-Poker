@@ -1,0 +1,36 @@
+w2_words.txt -- words and bars of the trial W2 (the lead's B6037 (4)), written 9:53:25 PM MT by /root/vince_head_second BEFORE any tool or number of it
+exists. A trial and nothing more: nothing is placed, named or laid; no line of the light's file changes on any branch; the placed pair stays
+85a2bb58; nothing of it goes to the joiner or the faces' owner. No word on how a still reads to the eye.
+
+THE ONE CHANGE, in the export /tmp/vh/tip alone (outside every branch), put back after every draw: line 1457 of src/world/lights.ts, which stands
+inside the branch built for Vince's head alone (vinceMouthOn) and reads
+    "  sgMouthKeep = max(sgMouthKeep, max(step(0.99, vMouthTeeth), step(0.99, vMouthInside)));",
+gets, inside the same string, one more statement after it:
+    sgMouthKeep = max(sgMouthKeep, S * (1.0 - smoothstep(0.75, 1.15, length((vHeadRestPos - vec3(0.0, -0.1020, 0.0590)) / vec3(0.0360, 0.0120, 0.0180)))));
+S = 0.0500, 0.1000, 0.2000 (rungs s05, s10, s20); rung s00 changes no line. The box is the one the trial part_fall drew at (centre 0, -0.102,
+0.059; halves 0.036, 0.012, 0.018): it holds the lips at rest. It is the GRADE's keep alone: the fill's line (1504), the mouth's box (line 155)
+and downCap (line 151) stay as they are; the words sgMouthKeep and hfMouthOut stay in the text. Sal's and Donnie's text is not built from line 1457.
+
+THE DRAWS, one at a time, nothing beside any: per rung and tier (a) ONE draw of the two rest stills (close, seat; 1280 x 720) by the drawer and
+cameras of part_fall, the placed pair's head of the tier given; (b) ONE run of b4816_still.mjs: the page at 960 x 540 as the light's row B4816
+opens it, the placed pair's head given, the row's OWN measuring code taken from tests/world.vince.crease-seam.browser.test.ts at run time (only its
+type marks stripped, and each still it reads kept), at rest and at D2.r04 f11. Stills go to /dev/shm/vh_w2 (not root). No draw with root under
+1,640 MB. Copies of approved pictures laid before the first draw and deleted after the last (count read 0).
+
+BARS (each MET or NOT MET; none is reworded after its number):
+ A  CONTROL: rung s00's two stills are 0 px from the kept asis stills of part_fall (close and seat), both tiers.
+ B  THE FILE: at each rung's draw exactly the line 1457 of the export's lights.ts differs from the kept copy (s00: no line); after each draw
+    the file's blob reads 100e9233f64047534d45888269ca2980d3b27735; the clone's status is 0 lines.
+ C  NOTHING ELSE MOVES: on each rung's seat still, 0 px differ from asis outside the box x 600..690, y 340..395 (box_red's seat box about
+    Vince's mouth).
+ D  THE LINES' KIND, by the tools of record on the rung's seat stills, their own bars unchanged, both tiers: line 12 (lips_line_rest.py: R1,
+    R2) and line 11 (upper_lip_red_row.py: U1, U2, U3, U4). The kind HOLDS on a rung only if every one of the six is MET on both tiers; each
+    is printed by itself.
+ E  THE LIGHT'S KIND, row B4816 by its own code, camera, size and limits, at rest and at f11, both tiers: mouthRedPx no more than 20;
+    faceRedPx no more than 500; lipsRG no more than cheekRG + 0.15; lidMaxRG no more than 2.7. The kind HOLDS only if all four are MET at
+    both poses on both tiers.
+ F  B4816's numbers as the page stands (s00) are read FIRST. If one of them is NOT MET there, with the placed pair, I mail it at once; the
+    rungs are read against the same limits all the same.
+A RUNG COUNTS only if B, C, D and E all hold on it (B6037 (4)). If none counts, that is the answer and it is mailed as such.
+BESIDE, WITH NO BAR: box_dark and box_red on each rung's close stills (copies of the two readers with the ways' names replaced), and the px that
+differ from asis on every still.
