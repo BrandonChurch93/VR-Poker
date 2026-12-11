@@ -1,0 +1,8 @@
+available 7159 MB (available column), disk 10748 MB, 4:43:18 PM
+tree: scratch/w-lookbefore-b6589, ab14c7dc + the trial's three files + tests/table.cutalone.test.ts (not yet committed)
+$ npm run typecheck
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+EXIT 0, wall 28.997 s (Headset: UNKNOWN)

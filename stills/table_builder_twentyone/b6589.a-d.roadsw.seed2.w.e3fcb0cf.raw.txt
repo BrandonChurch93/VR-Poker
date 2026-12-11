@@ -1,0 +1,71 @@
+HEAD e3fcb0cf1f671ac58f877b76461af215d4df9ac7 changes 0 (the probe tests/zz_roadsw.test.ts untracked beside)
+PROBE /home/user/probes/zz_roadsw.test.ts sha256 53f47b4674aeeb603d54e64443d6e61ade72e0d51b2487cceaf39d5f173263c0
+COMMAND ZZ_SEED=2 ZZ_OUT=/home/user/prints/b6589.a-d.roadsw.seed2.w.e3fcb0cf.out.txt NO_COLOR=1 npx vitest run --project unit tests/zz_roadsw.test.ts   (by /tmp/probe.sh zz_roadsw /home/user/prints/b6589.a-d.roadsw.seed2.w.e3fcb0cf.raw.txt ZZ_SEED=2 ZZ_OUT=/home/user/prints/b6589.a-d.roadsw.seed2.w.e3fcb0cf.out.txt)
+START 4:48:11 PM available 7178 MB (the available column), disk 10739 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_roadsw.test.ts > zz roads w > the written look before, at the cuts and on every way
+ZZW LINES TIMED: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/zz_roadsw.test.ts > zz roads w > the written look before, at the cuts and on every way
+ZZW CUT 4888 "sip".2: look since 4824; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; no look begins on the cut
+ZZW CUT 5964 "deal the draw".0: look begins on the cut; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; the nine written are the nine of T - 1
+ZZW CUT 6208 "deal the draw".0: look since 6068; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; no look begins on the cut
+ZZW CUT 6460 "deal the draw".0: look begins on the cut; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; the nine written are the nine of T - 1
+ZZW CUT 6596 "dealer draws".0: look since 6540; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; no look begins on the cut
+ZZW CUT 11980 "sip".0: look begins on the cut; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; the nine written are the nine of T - 1
+ZZW CUT 12140 "deal the draw".0: look begins on the cut; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; the nine written are the nine of T - 1
+ZZW CUT 12560 "deal the draw".0: look begins on the cut; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; the nine written are the nine of T - 1
+ZZW CUT 12716 "deal the draw".0: look begins on the cut; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; the nine written are the nine of T - 1
+ZZW CUT 12860 "dealer draws".0: look begins on the cut; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; the nine written are the nine of T - 1
+ZZW CUT 18716 "deal the draw".0: look begins on the cut; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; the nine written are the nine of T - 1
+ZZW CUT 20272 "deal the draw".0: look begins on the cut; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; the nine written are the nine of T - 1
+ZZW CUT 20460 "dealer draws".0: look begins on the cut; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; the nine written are the nine of T - 1
+ZZW CUT 26332 "deal the draw".0: look since 26196; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; no look begins on the cut
+ZZW CUT 26500 "deal the draw".0: look since 26436; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; no look begins on the cut
+ZZW CUT 27888 "sip".2: look since 27764; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; no look begins on the cut
+ZZW CUT 31056 "deal the draw".0: look begins on the cut; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; the nine written are the nine of T - 1
+ZZW CUT 31336 "deal the draw".0: look begins on the cut; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; the nine written are the nine of T - 1
+ZZW CUT 31596 "dealer draws".0: look since 31540; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; no look begins on the cut
+ZZW CUT 37280 "deal the draw".0: look begins on the cut; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; the nine written are the nine of T - 1
+ZZW CUT 37420 "deal the draw".0: look begins on the cut; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; the nine written are the nine of T - 1
+ZZW CUT 37620 "dealer draws".0: look since 37500; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; no look begins on the cut
+ZZW CUT 42092 "deal the draw".0: look since 42016; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; no look begins on the cut
+ZZW CUT 46120 "deal the draw".0: look begins on the cut; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; the nine written are the nine of T - 1
+ZZW CUT 46452 "deal the draw".0: look begins on the cut; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; the nine written are the nine of T - 1
+ZZW CUT 46640 "dealer draws".0: look since 46604; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; no look begins on the cut
+ZZW CUT 47056 "sip".0: look since 46996; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; no look begins on the cut
+ZZW CUT 50964 "deal the draw".0: look begins on the cut; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; the nine written are the nine of T - 1
+ZZW CUT 51124 "deal the draw".0: look begins on the cut; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; the nine written are the nine of T - 1
+ZZW CUT 51304 "dealer draws".0: look since 51204; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; no look begins on the cut
+ZZW CUT 51872 "fold".1: look begins on the cut; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; the nine written are the nine of T - 1
+ZZW CUT 53836 "sip".1: look since 53776; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; no look begins on the cut
+ZZW CUT 55152 "deal the draw".0: look begins on the cut; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; the nine written are the nine of T - 1
+ZZW CUT 55504 "deal the draw".0: look since 55256; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; no look begins on the cut
+ZZW CUT 55656 "dealer draws".0: look begins on the cut; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; the nine written are the nine of T - 1
+ZZW CUT 57080 "sip".2: look since 56908; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; no look begins on the cut
+ZZW CUT 60244 "fold".2: look begins on the cut; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; the nine written are the nine of T - 1
+ZZW CUT 65476 "sip".2: look since 64568; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; no look begins on the cut
+ZZW CUT 66664 "deal the draw".0: look since 66600; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; no look begins on the cut
+ZZW CUT 67040 "deal the draw".0: look begins on the cut; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; the nine written are the nine of T - 1
+ZZW CUT 67220 "deal the draw".0: look begins on the cut; from the drawn hold of T - 1: the reader on the WRITTEN field 0.000 mm, on the nine of the copy of T - 1 0.000 mm; the nine written are the nine of T - 1
+ZZW ALL (a) seed 2, 71492 ticks, 41 cuts (his look begins on the cut at 24): the reader on the WRITTEN field: farthest 0.000 mm, 0 cuts over 0.01 mm; on the nine of the copy of T - 1: farthest 0.000 mm, 0 cuts over 0.01 mm; the nine written are the nine of T - 1 at 24 of 24, differ at 0, no lookBefore at 0
+ZZW WAYS (d) seed 2 Sal: 824 looks begun in the night; holds of a tick gone by asked: 55 (card ways 275; on a path 16, going down 49; not measured 55); longest 17 ticks; with 0 looks begun inside: 40 holds (200 card ways), posed from drawn farthest 0.000 mm, over 0.01 mm 0; with 1: 15 holds (75 card ways), farthest while 0 inside 0.000 mm, while 1 inside 0.000 mm, over 0.01 mm while 1 inside 0; with 2 or more: 0 holds (0 card ways), farthest while 0 inside 0.000 mm, while 1 inside 0.000 mm, while 2 or more inside 0.000 mm, over 0.01 mm while 2 or more inside 0
+ZZW WAYS (d) seed 2 Vince: 640 looks begun in the night; holds of a tick gone by asked: 19 (card ways 95; on a path 13, going down 13; not measured 19); longest 18 ticks; with 0 looks begun inside: 10 holds (50 card ways), posed from drawn farthest 0.000 mm, over 0.01 mm 0; with 1: 9 holds (45 card ways), farthest while 0 inside 0.000 mm, while 1 inside 0.000 mm, over 0.01 mm while 1 inside 0; with 2 or more: 0 holds (0 card ways), farthest while 0 inside 0.000 mm, while 1 inside 0.000 mm, while 2 or more inside 0.000 mm, over 0.01 mm while 2 or more inside 0
+ZZW WAYS (d) seed 2 Donnie: 722 looks begun in the night; holds of a tick gone by asked: 24 (card ways 120; on a path 15, going down 21; not measured 24); longest 18 ticks; with 0 looks begun inside: 18 holds (90 card ways), posed from drawn farthest 0.000 mm, over 0.01 mm 0; with 1: 6 holds (30 card ways), farthest while 0 inside 0.000 mm, while 1 inside 0.000 mm, over 0.01 mm while 1 inside 0; with 2 or more: 0 holds (0 card ways), farthest while 0 inside 0.000 mm, while 1 inside 0.000 mm, while 2 or more inside 0.000 mm, over 0.01 mm while 2 or more inside 0
+ZZW POSES: 0 holds posed by the probe for (d); stack ways: none is asked by the drawer (holdLThen's two callers are cards)
+
+ ✓ |unit| tests/zz_roadsw.test.ts (1 test) 60640ms
+     ✓ the written look before, at the cuts and on every way  60639ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  23:48:13
+   Duration  64.20s (transform 2.68s, setup 0ms, import 3.34s, tests 60.64s, environment 0ms)
+
+EXIT 0
+END 4:49:17 PM
+Headset: UNKNOWN
+after: changes 0, zz 0
+PROBE DONE
