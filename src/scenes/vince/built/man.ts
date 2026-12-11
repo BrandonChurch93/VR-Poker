@@ -311,13 +311,17 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         return { ...f, head: { ...f.head, yaw: kept.head }, shoulders: { yaw: kept.shoulders } };
       };
       // `was`, `step`: the paced turn of the step before and what the band widens on this step (a trial, B6106 (4): `lookPaced`).
-      type Pace = { before: number; band: number; sip: boolean; was?: number; step?: number };
+      type Pace = { before: number; band: number; sip: boolean; was?: number; was1?: number; step?: number };
       // The paced turn the last paced read laid, before a sip's taking-off (a trial, B6106 (4)): what the walk (`pacedTo`) hands on.
+      // A drawing reads the look twice (first from where his eyes stand unturned, then from where the first reading's
+      // turn leaves them: the one summed); each reading is paced from its own paced turn of the step before (`was1`, `was`).
       let pacedTurn = 0;
-      const eased = (f: Face, offNow: number | LookOff, pace: Pace | null): Face => {
+      let pacedTurn1 = 0;
+      const eased = (f: Face, offNow: number | LookOff, pace: Pace | null, second = false): Face => {
         if (!pace) return lookEased(f, offNow);
-        const paced = lookPaced(pace.sip ? f : lookEased(f, offNow), pace.before, pace.band, pace.was, pace.step);
+        const paced = lookPaced(pace.sip ? f : lookEased(f, offNow), pace.before, pace.band, second ? pace.was : pace.was1, pace.step);
         pacedTurn = paced.shoulders.yaw;
+        if (!second) pacedTurn1 = pacedTurn;
         return pace.sip ? lookEased(paced, offNow) : paced;
       };
       // THE READS OF ONE DRAWING SETTLE ONCE (the lead's B2995 (1), the ms a second start; Dec 7, 2026). The pace of a
@@ -400,7 +404,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
           body.head.quaternion.copy(_keepHead);
           chest.quaternion.copy(_keepChest);
           settle();
-          face = eased(keptIn(read(), held), offNow, pace);
+          face = eased(keptIn(read(), held), offNow, pace, true);
         }
         return face;
       };
@@ -586,6 +590,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         const first = entered.step > 0 && upTo > entered.step ? entered.step + 1 : 1;
         const befores = new Map<string, number>();
         let was: number | undefined;
+        let was1: number | undefined;
         for (let m = first; ; m++) {
           const end = m >= upTo;
           const t = st.actionSince + (m - 1) * k;
@@ -605,7 +610,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
               befores.set(key, before);
             }
             const band = shouldersBandAt(n);
-            p = was !== undefined && n > 1 && band < SHOULDERS_BAND_MOST_RAD ? { before, band, sip, was, step: band - shouldersBandAt(n - 1) } : { before, band, sip };
+            p = was !== undefined && was1 !== undefined && n > 1 && band < SHOULDERS_BAND_MOST_RAD ? { before, band, sip, was, was1, step: band - shouldersBandAt(n - 1) } : { before, band, sip };
           }
           if (end) {
             backToDrawn();
@@ -613,12 +618,14 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
           }
           if (!p) {
             was = undefined;
+            was1 = undefined;
             continue;
           }
           poseDrawn(man.reach ? man.reach.drawnOf(world, st, d, (of) => enteredOf(of ?? st, k, names)) : d);
           settle();
           faceOf(t, lookOffsAt(sips, d, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince), held, p);
           was = pacedTurn;
+          was1 = pacedTurn1;
         }
       }
       let pace: Pace | null = null;
