@@ -3829,3 +3829,138 @@ src/hands/system.ts before the run; nothing of it is measured):
   and 71 mm is UNKNOWN before the run.
 
 If the print parts from a line of this forecast, that line is said first in the mail.
+
+## 76. The print of B6107 (2) as found, and the lines by file (2:09 AM MT)
+
+MEASURED: `npx tsx /tmp/fg/lv/cfg/night3.mts` on the trial's branch at 1c6baf8b, exit 0, 367 lines
+(/tmp/fg/lv/cfg/night3.txt; outside the tree, no file of the tree changed, `git status --short` empty before
+and after). Its words and forecast are section 75, pushed at 7de286cd before this first run. The print was
+run once.
+
+**At all three clocks**: the rocket bought.1 sleeps at (0.1800, 0.7600, 0.1500) on the table; radiusOf 0.0200,
+halfOf 0.0200; the left hand holds the lighter; the push's reach for it is 0.0650 m (HAND.pushRadiusM 0.045
+and its radius); T.grabReachM is 0.042. No row of world.things.happened names the rocket on any printed tick
+(0 of 36 lines at 60, 0 of 19 at 30, 0 of 300 at 120). No other free thing within 0.20 m of it is awake on
+any printed tick (nearest at rest: dice.1 at 49 mm, dice.0 at 92 mm, middle to middle).
+
+**60 ticks a second** (the take asked at tick 531; ticks 532 to 548 the rocket sleeps unmoved):
+
+| tick | the script names | the hand holds | the rocket's place | its speed, m/s | sleeps | off its rest, mm | grip point's step along the felt, mm | grip point over the rocket's middle, mm | pushWith on the rocket as it lay | the hands' measure, mm |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 549 | nothing | nothing | (0.1800, 0.7600, 0.1500) | 0.000 | yes | 0.0 | 26.2 | 70.3 | no | 59.6 |
+| 550 | nothing | nothing | (0.1800, 0.7600, 0.1500) | 0.000 | yes | 0.0 | 22.3 | 54.2 | no | 32.0 |
+| 551 | nothing | nothing | (0.1819, 0.7600, 0.1462) | 0.231 | no | 4.2 | 17.5 | 40.4 | pushed, 0.313 m/s | 13.0 |
+| 552 | nothing | nothing | (0.1870, 0.7600, 0.1363) | 0.652 | no | 15.4 | 12.2 | 30.5 | pushed, 0.734 m/s | 7.5 |
+| 553 | nothing | nothing | (0.1914, 0.7600, 0.1275) | 0.570 | no | 25.2 | 7.2 | 24.6 | pushed, 0.652 m/s | 8.9 |
+| 554 | nothing | nothing | (0.1953, 0.7600, 0.1199) | 0.488 | no | 33.7 | 3.0 | 22.1 | pushed, 0.570 m/s | 14.2 |
+| 555 | nothing | nothing | (0.1985, 0.7600, 0.1136) | 0.407 | no | 40.8 | 0.5 | 21.8 | pushed, 0.488 m/s | 20.8 |
+| 556 | nothing | nothing | (0.2011, 0.7600, 0.1085) | 0.325 | no | 46.6 | 0.0 | 21.8 | no | 26.6 |
+| 557 | nothing | nothing | (0.2031, 0.7600, 0.1045) | 0.243 | no | 51.0 | 0.0 | 21.8 | no | 31.0 |
+| 558 | nothing | nothing | (0.2045, 0.7600, 0.1018) | 0.161 | no | 54.0 | 0.0 | 21.8 | no | 34.0 |
+| 559 | nothing | nothing | (0.2052, 0.7600, 0.1004) | 0.080 | no | 55.7 | 0.0 | 21.8 | no | 35.7 |
+| 560 | nothing | nothing | (0.2054, 0.7600, 0.1001) | 0.000 | no | 56.0 | 0.0 | 21.8 | no | 36.0 |
+| 561 | nothing | nothing | (0.2054, 0.7600, 0.1001) | 0.000 | no | 56.0 | 0.0 | 21.8 | no | 36.0 |
+| 562 | nothing | nothing | (0.2054, 0.7600, 0.1001) | 0.000 | no | 56.0 | 0.0 | 21.8 | no | 36.0 |
+| 563 | nothing | nothing | (0.2054, 0.7600, 0.1001) | 0.000 | no | 56.0 | 0.0 | 21.8 | no | 36.0 |
+| 564 | nothing | nothing | (0.2054, 0.7600, 0.1001) | 0.000 | no | 56.0 | 0.0 | 21.8 | no | 36.0 |
+| 565 | bought.1 | bought.1 | (0.2048, 0.7600, 0.1012) | 0.000 | no | 54.7 | 0.0 | 21.8 | not asked | 34.7 |
+| 566 | bought.1 | bought.1 | (0.2017, 0.7600, 0.1073) | 0.000 | no | 47.9 | 0.0 | 21.8 | not asked | 27.9 |
+| 567 | bought.1 | bought.1 | (0.1960, 0.7600, 0.1184) | 0.000 | no | 35.4 | 0.0 | 21.8 | not asked | 15.4 |
+
+**30 ticks a second** (the take asked at tick 266; ticks 267 to 273 the rocket sleeps unmoved):
+
+| tick | the script names | the hand holds | the rocket's place | its speed, m/s | sleeps | off its rest, mm | grip point's step along the felt, mm | grip point over the rocket's middle, mm | pushWith on the rocket as it lay | the hands' measure, mm |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 274 | nothing | nothing | (0.1800, 0.7600, 0.1500) | 0.000 | yes | 0.0 | 60.3 | 99.1 | no | 121.5 |
+| 275 | nothing | nothing | (0.1800, 0.7600, 0.1500) | 0.000 | yes | 0.0 | 55.0 | 70.3 | no | 59.6 |
+| 276 | nothing | nothing | (0.1805, 0.7600, 0.1489) | 0.000 | no | 1.2 | 39.7 | 40.4 | pushed, 0.156 m/s | 10.6 |
+| 277 | nothing | nothing | (0.1805, 0.7600, 0.1489) | 0.000 | no | 1.2 | 19.4 | 24.6 | no | -14.5 |
+| 278 | nothing | nothing | (0.1805, 0.7600, 0.1489) | 0.000 | no | 1.2 | 3.4 | 21.8 | no | -18.8 |
+| 279 | nothing | nothing | (0.1805, 0.7600, 0.1489) | 0.000 | no | 1.2 | 0.0 | 21.8 | no | -18.8 |
+| 280 | nothing | nothing | (0.1805, 0.7600, 0.1489) | 0.000 | no | 1.2 | 0.0 | 21.8 | no | -18.8 |
+| 281 | nothing | nothing | (0.1805, 0.7600, 0.1489) | 0.000 | yes | 1.2 | 0.0 | 21.8 | no | -18.8 |
+| 282 | nothing | nothing | (0.1805, 0.7600, 0.1489) | 0.000 | yes | 1.2 | 0.0 | 21.8 | no | -18.8 |
+| 283 | bought.1 | bought.1 | (0.1805, 0.7630, 0.1490) | 0.000 | no | 1.1 | 0.0 | 21.8 | not asked | -18.9 |
+| 284 | bought.1 | bought.1 | (0.1803, 0.7652, 0.1494) | 0.000 | no | 0.6 | 0.0 | 21.8 | not asked | -19.4 |
+| 285 | bought.1 | bought.1 | (0.1801, 0.7656, 0.1499) | 0.000 | no | 0.1 | 0.0 | 21.8 | not asked | -19.9 |
+
+"The hands' measure" is my own reckoning of the filter of src/hands/system.ts that ends
+`return reach <= T.grabReachM` (line 465), from the wrist and the rocket as they stand after the step: the
+distance from the pinch point to the rocket's middle, less 0.020. In reach at 42.0 mm or less.
+
+**The sums the print gives**
+
+| the clock | first wakes | pushWith names it | first speed given | greatest speed | lies off its rest | the script names the hold | the measure then | held |
+|---|---|---|---|---|---|---|---|---|
+| 30 | tick 276 | 1 tick (276) | 0.156 m/s | 0.000 m/s at a tick's end | 1.2 mm, asleep at 281 | tick 283 | -18.8 mm the tick before | tick 283 |
+| 60 | tick 551 | 5 ticks (551 to 555) | 0.313 m/s | 0.652 m/s | 56.0 mm from tick 560, not yet asleep | tick 565 | 36.0 mm the tick before | tick 565 |
+| 120 | tick 1099 | 9 ticks (1099 to 1107) | 0.626 m/s | 0.772 m/s | 70.6 mm, asleep at 1124 | ticks 1125 to 1358 (234 ticks) | 50.1 to 53.0 mm | never |
+
+**The forecast against the print**
+
+- F1 MET as printed: at 60 the rocket wakes on tick 551, the first tick on which pushWith names it; no row
+  of `happened` names it and nothing near it is awake.
+- F2 MET as printed: the first speed given is 0.313 m/s (under 1); it lies 56.0 mm off from tick 560.
+- F3 MET as printed: at 30 pushWith names it on 1 tick with 0.156 m/s; 1.2 mm.
+- F4 MET as printed: the hold comes on the first tick the script names it at 30 and 60, the measure the
+  tick before within 42 mm; at 120 the measure is 50.1 to 53.0 mm on all 234 ticks the script names it.
+- F5 MET in part: the first speed given is 0.156, 0.313 and 0.626 m/s for the same hand at the same place
+  (the grip point (0.1994, 0.8004, 0.1775) at all three), which is (0.0650 - 0.0337) x tickHz / 6: the 6 is
+  HAND.easeTicks, counted in ticks. NOT forecast, and the larger part at 60 and 120: on the ticks after the
+  first the rocket is "a thing the hand was at a tick ago" and is given the hand's whole speed along the
+  felt (0.734 m/s on tick 552 for a step of 12.2 mm), for as long as it lies in front of the hand's way; at
+  30 the hand's next step has the rocket no longer in front of its way and nothing more is given.
+
+**What happens at 60, today's clock, in words** (STATED from the table above): the scripted right hand comes
+to the rocket in one reach that still moves along the felt as it comes down. On tick 551 its grip point is
+40.4 mm over the rocket's middle and steps 17.5 mm along the felt; the rocket's top (0.780) is within
+HAND.palmBelowM (0.025) of that point's height and its middle 33.7 mm from it along the felt, inside the
+push's reach of 65 mm, and in front of the hand's way. The table pushes it. It is pushed on five ticks,
+slides on, and stops 56.0 mm from where it slept, 0.15 s after it woke. It lies there five ticks; the hand
+stands still; on tick 565 the script names the hold and the hands give it with the measure at 36.0 mm of 42,
+so with 6.0 mm to spare. After the hold the rocket comes back toward the hand (54.7, 47.9, 35.4 mm off on
+ticks 565 to 567). Whether that is seen from the seat, and how it reads, is UNKNOWN: no still was made.
+
+**By file: the lines that wake or move a sleeping thing as a hand comes near** (read on the trial's branch at
+1c6baf8b; none of them is the shop's; I changed none)
+
+1. src/scenes/table/queries.ts, `pushWith`, line 829 to its end: "The flat of an empty hand moving low over
+   the table pushes what is in front of it." Line 836 the palm's height; 837 the hand's speed along the
+   felt; 844 the height band (HAND.palmBelowM, line 31); 849 the reach (HAND.pushRadiusM, line 30) and "in
+   front of its way"; 854 whether the hand was at it a tick ago; 855 the speed given, with
+   `((reach - far) * tickHz) / HAND.easeTicks` (HAND.easeTicks: 6 at line 45, HAND.easeMostSpeed: 1 at
+   line 46); 858 the thing's speed written; 859 `wake(t)`. THIS is the one the print names for the rocket.
+2. src/scenes/table/index.ts line 402: the table's step calls pushWith for each hand that held nothing
+   before and holds nothing now (lines 396 to 403).
+3. src/scenes/table/queries.ts, `knockAt`, line 737: a knock of an empty hand on the felt wakes the light
+   things that are not flat within KNOCK.hopRadiusM and gives them a hop (lines 747 and 748). Called from
+   index.ts line 401. Not seen in the print: no "knock" row.
+4. src/scenes/table/queries.ts, `hold`, line 209 (its `wake(t)` at line 238), called from index.ts line 390
+   on the tick world.hands says the hand holds the thing: the take itself.
+5. src/hands/system.ts lines 421 to 501: what the hand is given. Line 465 the reach of a closing hand
+   (`T.grabReachM`, src/hands/tuning.ts line 13, 0.042); line 490 `port.slideBack`, the table's slide of
+   a far thing of the player's own back under the grip; line 496 the stroke in reverse; line 501
+   `st.holds = hit.id`.
+6. src/scenes/table/things.ts, `pushApart`, line 2402 (wakes at 2446 and 2447): a thing awake that
+   overlaps a sleeper wakes it and both are moved apart. Not a hand, but what a pushed thing does to its
+   neighbours. Not seen in the print: nothing near the rocket woke.
+7. src/scenes/table/things.ts, `stepFreeThings`, line 2605: lines 2683 and 2691 wake a sleeper whose
+   support changed; line 2649 lays a slow thing to sleep.
+8. Why the hand comes that way: src/hands/sources/scripted.ts. Lines 306 to 320 are the hands' own note of
+   the same fault for things the whole hand takes (the lead's B2816, 1: "a bought lighter was held but
+   pushed 65 mm first ... the open hand's solid swept into the thing"), mended there by coming "from
+   straight over it ... then straight down". Lines 322 and 323, `fromOver`, give that way only to a thing
+   whose grip is "fist"; line 338 gives every other thing one reach. MEASURED
+   (`npx tsx /tmp/fg/lv/cfg/grip.mts`): the hands' gripFor of a bottle rocket is "pinch" (the table's word
+   for it at src/scenes/table/kinds.ts line 91 is "pinch"); of a lighter and of a glass it is "fist". So the
+   rocket is come to by the one reach, not from over it.
+
+**Whose it is** (STATED): the push is the table's (src/scenes/table/queries.ts and index.ts); the way the
+scripted hand comes is the hands' (src/hands/sources/scripted.ts). Neither is the shop's, and I mend
+neither. The shop's part is where the rocket is served to and that it sleeps there, which reads the same
+at the three clocks.
+
+**Still UNKNOWN**: which other bought things are pinched and so come to by the one reach; whether a
+tracked hand in the headset does the like (no headset number from this machine); whether the 6.0 mm to
+spare at 60 holds for another seed, another place of the rocket or the left hand; what the seam's row
+(2 of 180) has to do with it, if anything.
