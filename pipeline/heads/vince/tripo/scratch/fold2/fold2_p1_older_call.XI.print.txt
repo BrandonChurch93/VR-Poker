@@ -1,0 +1,21 @@
+fold2_p1_older_call.XI.print.txt -- the one call of words XI (779381b1), lead's B6282 (3). 8:40:20 AM MT, Dec 11, 2026. Read by grep, sed and diff alone.
+the file: pipeline/heads/vince/tripo/fit_head.py at c7d70eb7c8caf8ab77b09b14b37d658d0eb733b2: call exit 0, 50489 B, 774 lines, blob e9cbb8243d354f385a51d9dc438304de8aca2928
+today's: 247707 B, 2913 lines, blob 56454bad52ae034e6d0000cc706fb44a1c83ef1c
+grep -n in c7d70eb7's file:
+  392:    def carried(res, got):
+  395:        d, nb = cKDTree(P[src]).query(P[rest], k=K["carriedByNearest"])
+  397:        res = res.copy(); res[rest] = (res[src][nb] * wt[:, :, None]).sum(1) * np.exp(-d[:, :1] / K["carriedFadeM"])
+  439:    # the mouth's parts and the skin behind the lips stay under his surface
+  442:    need = np.where(st[inn] == 4, K["mouthUnderM"], K["lipBackUnderM"])
+diff of its lines 392-397 against today's 822-827: exit 0 (0: letter for letter the same)
+diff of its lines 439-444 against today's 1008-1013: exit 0 (0: letter for letter the same)
+where carried() is called in c7d70eb7's file:
+  392:    def carried(res, got):
+  413:    res = carried(Z - X, got)
+  419:        res = carried(Z - X, got | g2)
+where it is called in today's:
+  822:    def carried(res, got):
+  844:        res = carried(Z - X, got)
+  851:            res = carried(Z - X, got)
+NOT READ: tripo.json at c7d70eb7 (the numbers carriedByNearest, carriedFadeM, mouthUnderM, lipBackUnderM as they stood then): UNKNOWN.
+the copy removed: 0 left; root 1674M, /dev/shm 3802M
