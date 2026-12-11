@@ -1,0 +1,75 @@
+b6534 paper, the second mouth's builder. Written at 3:06:07 PM MT Dec 11 (clock read). By file from the kept logs; no draw. The body is Mail 489's, before its header is filled.
+Mail 489, the second mouth's builder to the lead, on B6534. By file from the kept logs. No draw, make or trial.
+
+RED AND MISSES FIRST
+No red row that is on none of my lists. No row was run.
+M1. H2 MISSED. The lay names row 1's 33 px as skin 23, hollow 8, upper teeth 2. The page's count is skin 28, lower teeth 5.
+M2. H3 MISSED. Against c112's own print the lay names the same least point on 23 of 26 px (I forecast 9 in 10). The 3: box x 140, 141, 142 at y 534. The page's ray says skin, point 2921. The lay says hollow at the px's middle.
+M3. I wrote before the run: if H1, H2 or H3 misses I lean on no line of (b). So (b) below is the tool's print only. It rules on nothing.
+M4. H5 MISSED: the turn is 43.3 degrees in the mean (forecast 10 to 40). H7 MISSED: by sum the turn is worth 42.4 Lum a px (forecast under 30).
+M5. H8 MISSED in part: 3 columns, as forecast. Two of them stand at no end. 3 px hold under a quarter of cover.
+M6. My thought of Mail 488 (cover at steep edges) does not carry (c): 9 of the 13 px hold under half cover by the lay and still stand in the outline. Cause UNKNOWN.
+M7. The tool's first run had three flaws: it took the last cut's counts for cut 127 (31 px for 33); its own normals missed by 28.6 degrees; it had no sum without a made normal. Mended, pushed, rerun (commit c37be496). First out kept as c123.v1.out. After the mend its own miss is still 10.2 degrees.
+M8. Mail 486 called __WORLD_ROOT and __THREE_REF the page's hooks. They are not. My own test adds them (see d).
+M9. One empty inline python line ran in my shell by a slip. It read and wrote nothing.
+
+MEASURED, command: python3 c123.py /tmp/s113/base.film.glb page_c120.film.log page_c115.film.log page_c114.film.log page_c112.film.log 40
+(a) THE PX
+H1 HELD at the rerun: 33 dark px in 15 columns, row 1's own 15.
+By the page's own ray (c112's print): 26 of the 33 are head skin, front. 19 stand at box x 134 to 142, 7 at box x 256 to 260.
+Their least points: 2920, 2724, 2921 at the low end; 3208, 3305, 3306, 3059 at the high end.
+The points of the 23 px the lay also names skin, 16 in all: 2724 2854 2920 2921 3059 3060 3069 3070 3208 3209 3305 3306 3377 3383 3466 3467.
+The other 7 px stand inside the outline's run: box x 132 at y 541 to 545, box x 263 at y 548 and 549. No kept log holds the page's ray there. Which are the page's 2 skin and 5 lower teeth: UNKNOWN.
+His +x corner lays at page px 923.3, 533.3, box x 281.3. His -x corner at 758.0, 536.5, box x 116.0. (His two places are STATED by him; the lay is mine.)
+So his +x is my high end (box x 256 to 263). His -x is my low end (box x 132 to 142).
+The corners stand 18.3 px and 16.0 px outside the outline's ends. His "about 10 mm" at his 1.70 px a mm is 17 px.
+
+(b) THE NORMALS AND THE SUM (print only, see M3)
+Film 1b847a62: head 12,499 points, 67 shapes, shapes that carry a NORMAL: 0. His count stands on my film by my read.
+23 skin px. Rest normal against the moved normal: mean 43.3 degrees, least 23.6, most 66.5. Low end 49.6, high end 29.6.
+Rest normal against straight up: 142.7 degrees. Moved: 108.5. The moved flat face: 93.7 by my lay, 93.7 by c112's own print.
+With the rest normal only three lamps reach these px by sum: L9 lamp-bounce 0.1043, L8 fill 0.0195, L5 man-fill-donnie 0.0161.
+Sum, all lamps: rest normal 0.1399, moved normal 0.4958. The moved normal takes more light on 20 of 23 px.
+By a 2.2 curve: Lum as lit 57.2 would stand at 99.6 in the mean (+42.4; least -32.1, most +103.0). Paint alone is 150.8.
+The two sky lamps alone: 0.1238 against 0.4036; 20 of 23; +41.5 Lum.
+The flat face's own normal, no made normal in it: 1.3258 against 0.1399; more on 22 of 23.
+By end (awk over c123.out's px line): low end, his -x, 16 of 16 px take more; 58.8 would stand at 115.8; 16 of 16 at 70 or over.
+High end, his +x, 4 of 7 take more; 53.7 would stand at 62.9; 2 of 7 at 70 or over.
+The sign fits dark on 20 of 23 px. It fits all of his -x end. It does not fit his +x end as a whole.
+The size: by sum about 42 of the 94 Lum between as lit and paint. Whether the page does so: UNKNOWN, no draw.
+Limits: the sum is mine, not the page's shader; no shadow, no lip knee of lights.ts, no grade in it. The moved normal is made by me. The lay names the part wrong on 3 of 26 px at the least.
+
+(c) THE THREE COLUMNS: box x 132, 154, 179 (page x 774, 796, 821). H8: 3 columns HELD.
+132, the outline's low end: outline y 535 to 545; the lay's lowest px of upper teeth y 537 (-8). The 8 px between hold 8, 8, 8, 5, 4, 4, 4, 3 of 16 parts of upper teeth; hollow in front at the middle; Lum as lit 49 to 74.
+154: outline to y 553; lay y 551 (-2). 7 and 2 of 16. Lum 84, 58.
+179: outline to y 555; lay y 552 (-3). 8, 5, 2 of 16. Lum 133, 112, 68.
+At all 13 px the lay puts the hollow in front at the px's middle. Why the outline holds them: UNKNOWN.
+
+(d) ONE PRINT OF THE PAGE'S OWN CAMERA, by file, not built
+MEASURED: bash c122.sh bcbbbe7c '^src/.*\.ts$' '<the names>' 400 400: 0 of 340 files under src name __WORLD_ROOT or __THREE_REF.
+MEASURED by c118 on my test at bcbbbe7c, lines 330 to 338: my test serves src/world/lights.ts to the page with one line added. That line sets both names. No file changes on disk.
+MEASURED by c121.sh: the camera is made in src/capture/gamescene.ts line 57 and placed in src/capture/api.ts lines 439 to 450 (setCamera, line 811). Both files are the capture owner's, not mine.
+Three ways on paper:
+W1. If the camera stands under the root: 2 lines in the scratch probe, no other line. Whether it stands there: UNKNOWN (7 of gamescene.ts's 23 camera lines were not printed).
+W2. One more served line, the same kind as my test's lines 330 to 338, on gamescene.ts line 57: about 7 lines in the scratch lay and 2 in the probe. No file of his changes on disk, but the page runs his file with a line added. Needs your word.
+W3. One line in the owner's own file that names the camera on the api: 1 line his, 2 lines the probe's.
+Each way needs one film draw to print. None asked.
+
+UNKNOWN
+The page's ray on the 7 px inside the outline. The cause of the three columns. Whether the page's light turns as my sum does. Whether the camera stands under the root.
+
+NOT MET, worst first, none taken off
+The 15 lines of t79.table.txt by name; lines 16, 17, 18.
+Film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED. Rows 7 and 8 stay red by name.
+Rows 2, 3, 4, 6, 14, 16 green on the base, no end MET. Row 12 right green on the base, RED at the turn of c115.
+Rows 10 and 11 under the named weakness; row 10 green by one px.
+The road by the turn, closed NOT MET. Trials w13, w11, wl14, wr07 closed NOT MET. F2, F3, nk1, trial (a), the knobs on paper.
+My two bands, marked as not holding. The lamps' and the grade's side of rows 7 and 8. bcbbbe7c not placeable. Neither end MET.
+The lay's eye side, not read off the page's camera. The lay's naming of the part at the lip's edge (3 of 26 px wrong).
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+
+Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No value named. No mail to either owner.
+Paper: b6534/b6534.paper.txt at the tip above, with c123.out, c123.v1.out, c122a.out, c122b.out.
+
+NEXT: at rest on the mouth. No draw, make or trial without your word. Next mail within 30 minutes or on your ruling.

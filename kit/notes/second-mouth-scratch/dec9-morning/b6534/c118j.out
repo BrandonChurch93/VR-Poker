@@ -1,0 +1,21 @@
+bcbbbe7c:tests/world.donnie.mouthpage.test.ts: 1128 lines; 1110 match the regex; 19 lines to print; limit 20
+* 320:   const srv = spawn("npx", ["vite", "--port", String(port), "--strictPort", "--bypass-lock"], { cwd: ROOT, stdio: "ignore", detached: true });
+* 321:   const stopSrv = () => { try { if (srv.pid) process.kill(-srv.pid); } catch { /* gone */ } };
+* 322:   const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
+* 323:   try {
+* 324:     for (let i = 0; i < 60; i++) {
+* 325:       try { await fetch(`http://127.0.0.1:${port}/`); break; } catch { await new Promise((r) => setTimeout(r, 300)); }
+* 326:     }
+* 327:     const ctx = await browser.newContext({ viewport: { width: W, height: H } });
+* 328:     const page = await ctx.newPage();
+* 329:     try {
+* 330:       // the page's own src/world/lights.ts is served with one line added that names the scene's root on window
+* 331:       await page.route("**/src/world/lights.ts*", async (route: { fetch: () => Promise<{ text: () => Promise<string> }>; fulfill: (opts: unknown) => Promise<void> }) => {
+* 332:         const resp = await route.fetch();
+* 333:         const body = (await resp.text()).replaceAll(
+* 334:           "while (rootObj.parent) rootObj = rootObj.parent;",
+* 335:           "while (rootObj.parent) rootObj = rootObj.parent; window.__WORLD_ROOT = rootObj; window.__THREE_REF = THREE;",
+* 336:         );
+* 337:         return route.fulfill({ response: resp, body });
+* 338:       });
+lines left out: 0

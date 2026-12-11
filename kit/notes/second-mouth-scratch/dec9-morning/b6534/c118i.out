@@ -1,0 +1,17 @@
+bcbbbe7c:tests/world.donnie.mouthpage.test.ts: 1128 lines; 10 match the regex; 10 lines to print; limit 24
+* 151: import { describe, expect, it } from "vitest";
+* 152: import { spawn } from "node:child_process";
+* 153: import { createRequire } from "node:module";
+* 154: import fs from "node:fs";
+* 155: import path from "node:path";
+   ..
+* 157: import { freePort } from "../tools/lib/page.mjs";
+   ..
+* 335:           "while (rootObj.parent) rootObj = rootObj.parent; window.__WORLD_ROOT = rootObj; window.__THREE_REF = THREE;",
+   ..
+* 359:         const T = win.__THREE_REF, root = win.__WORLD_ROOT;
+   ..
+* 958:           "while (rootObj.parent) rootObj = rootObj.parent; window.__WORLD_ROOT = rootObj; window.__THREE_REF = THREE;",
+   ..
+* 981:         const T = win.__THREE_REF, root = win.__WORLD_ROOT;
+lines left out: 0

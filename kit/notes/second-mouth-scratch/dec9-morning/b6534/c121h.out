@@ -1,0 +1,31 @@
+src/capture/api.ts at bcbbbe7c: 997 lines, 53606 bytes; 29 match; limit 30
+39:const cameraSeatView = (camera: THREE.PerspectiveCamera): SeatView => {
+40:  camera.updateMatrixWorld(true);
+41:  const q = camera.quaternion;
+42:  const fovYDegrees = camera.fov;
+43:  const fovXDegrees = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(fovYDegrees) / 2) * camera.aspect));
+45:    eye: [camera.position.x, camera.position.y, camera.position.z],
+183:  // live flat-screen play, and both headset cameras (all share this one renderer).
+253:    // The mouse hands see the picture the eyes' camera draws: the same angle, the same shape of frame.
+332:        await sampler.compileAsync(g.scene, g.camera, tier === "rough" ? config.tiers.rough.samples : 0);
+360:    // B2099 (2): When drawing from a camera other than the player's eyes, place captions against the drawn camera
+364:        ? { ...world, ui: { ...world.ui, captions: captionsForView(world, cameraSeatView(g.camera), config) } }
+378:      camera: g.camera,
+395:    plateBoxesDrawn = plateBoxesIn(g.scene, g.camera, width, height);
+402:   * Draws one frame of a headset session: straight to the headset's two cameras (the renderer swaps them in
+403:   * for the game's camera and sets them from the headset's pose in room space). One sample, no lens and no
+414:    renderer.render(g.scene, g.camera);
+439:    const camera = s.camera;
+442:      camera.fov = free.fieldOfView;
+443:      camera.up.set(0, 1, 0);
+444:      camera.position.set(...free.place);
+445:      camera.lookAt(...free.aim);
+447:      camera.fov = eyesFovDegrees(config, camera.aspect);
+448:      camera.up.copy(v.up ?? new THREE.Vector3(0, 1, 0));
+449:      camera.position.copy(v.from);
+450:      camera.lookAt(v.to);
+460:      camera,
+579:                sampler.compileRest(gameScene.scene, gameScene.camera, tier === "rough" ? config.tiers.rough.samples : 0);
+810:    /** The free camera of capture. With no place, the camera goes back to the player's eyes. */
+811:    setCamera: (place?: Vec3 | null, aim?: Vec3, fieldOfView?: number) => {
+lines left out: 0

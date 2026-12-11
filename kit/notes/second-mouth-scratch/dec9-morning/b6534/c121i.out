@@ -1,0 +1,18 @@
+src/capture/gamescene.ts at bcbbbe7c: 186 lines, 9660 bytes; 23 match; limit 16
+3:// sample (draw). The engine owns the scene, the camera, the renderer and the grade; the folders own
+16:  readonly camera: THREE.PerspectiveCamera;
+22:  /** Points the camera: a named view, a free camera, or (null) the player's head of that world. */
+36: * the camera's view is not.
+47:/** The camera's own near and far planes, metres: nearer than a hand held to the face, farther than the room. A view may name its own near. */
+57:  const camera = new THREE.PerspectiveCamera(eyesFovDegrees(ctx.config, 1), 1, NEAR, FAR);
+58:  const stage: Stage = { root, scene, camera, tier, standIn: (partId, object) => markStandIn(partId, object) };
+77:    camera,
+84:      camera.aspect = aspect;
+86:        camera.fov = view.fovDegrees;
+87:        camera.near = view.near ?? NEAR;
+88:        camera.up.set(view.up[0], view.up[1], view.up[2]);
+89:        camera.position.set(view.from[0], view.from[1], view.from[2]);
+90:        camera.lookAt(view.aim[0], view.aim[1], view.aim[2]);
+95:        camera.fov = eyesFovDegrees(ctx.config, aspect);
+96:        camera.near = NEAR;
+lines left out: 7

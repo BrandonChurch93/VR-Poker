@@ -1,0 +1,17 @@
+paths at bcbbbe7c that match: 18; read: the first 14 at most
+src/capture/api.ts: 997 lines, 1 match
+   811:    setCamera: (place?: Vec3 | null, aim?: Vec3, fieldOfView?: number) => {
+src/capture/emulated.ts: 132 lines, 0 match
+src/capture/fencegate.ts: 54 lines, 0 match
+src/capture/focus.ts: 264 lines, 0 match
+src/capture/gamescene.ts: 186 lines, 0 match
+src/capture/headset.ts: 90 lines, 0 match
+src/capture/meninfo.ts: 74 lines, 0 match
+src/capture/mouths.ts: 44 lines, 0 match
+src/capture/pagewords.ts: 50 lines, 0 match
+src/capture/plates.ts: 119 lines, 0 match
+src/capture/presets.ts: 138 lines, 0 match
+src/capture/reviewhand.ts: 123 lines, 0 match
+src/capture/take.ts: 82 lines, 0 match
+src/capture/tierscenes.ts: 48 lines, 0 match
+lines left out: 0 of 15; paths not read: 4
