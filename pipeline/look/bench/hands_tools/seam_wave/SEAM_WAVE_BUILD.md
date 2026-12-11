@@ -86,3 +86,16 @@ On a red row of the hands' own that I did not forecast: I stop and mail.
    it stands and by the one rule.
 
 Named with the rest, before it is made: the two dumps (rough, film) after the 88 files and before the two stills.
+
+## The 88 files on ad2d9f1e, read 02:41 MT, before any model is built (MEASURED; tests_all.sh, rows.py, rows_base.txt)
+
+88 files, each alone, 02:15 to 02:41 MT, the tree at ad2d9f1e with 0 changed before and after each: 538 rows, 531 passed, 7
+failed, in 3 files. Each is a row already red by name on my NOT MET list:
+- tests/hands.camera-tips.test.ts, 4 of 9: (C18) holds no tip's middle inside the camera; (C19) lays each tip that holds on the
+  camera: its middle 9.5 to 15.6 mm from the outer skin; (C20) sinks no last joint's drawn skin more than 2.8 mm into the
+  camera, on either tier; (C21) holds no tip's middle before the lens barrel's rim or the flash window.
+- tests/hands.normal-sign.test.ts (the project `browser`), 2 of 5: "left, film: the groove under the hem is a hollow in the
+  cloth's normal picture that stands" and the same for the right: 134 against 136 or more (the groove, row 831).
+- tests/hands.sleeve-folds.test.ts, 1 of 1: the fold row.
+(SW3)'s forecast, said by name now: on the build these 7 rows fail as they stand and the other 531 pass. The two groove rows
+read the cloth's normal picture, which this build does not make anew: 134 and 134.
