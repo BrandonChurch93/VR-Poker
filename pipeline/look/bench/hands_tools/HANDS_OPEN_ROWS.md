@@ -297,7 +297,7 @@ measured again for this page.
 ## Added 17:35 MT (no row above is taken away)
 
 - The thread's colour on the left cuff at frames 833 and 1500 (THREAD_FRAMES_READ.md, its added section): not
-  readable by the bars' measure (the cuff is seen 17 to 20 px long at the reach, the rows 1 px wide); UNKNOWN.
+  readable by the bars' measure (the cuff is seen a median of 16 and 19 px long at the reach, the rows about 1 px wide); UNKNOWN.
 - T1 moves by 0.06 to 0.10 with where on the cuff the box is laid, on one still: on the left cuff at frame 400 the
   band at the right box's distance from the hem reads 1.367 on rough (under 1.37 by 0.003) and 1.457 on film, where
   this noon's box read 1.427 and 1.554. The bar names no place for the box. Red by name; no bar is moved.

@@ -74,7 +74,8 @@ The five stills drawn a second time by st3f.sh (each exit 0, tree 0 changed; t_s
 
 Red first:
 1. MEASURED: the left cuff at frames 833 and 1500 is not readable by the bars' measure. The hand is at its reach
-   there; the cuff is seen about 17 to 20 px long above the hem against the 38 px the box takes at frame 400, and the
+   there; the cuff is seen a median of 16 and 19 px long above the hem by column (counted upward from the pinned line to the
+   first 3 px with red over blue by more than 10) against the 38 px the box takes at frame 400, and the
    twin rows are about 1 px wide. A band scaled by the cuff's pinned W (111 and 125 against 225) takes in skin and the
    paper on the felt, seen on the picture of what was taken; its numbers are not of the thread and are not given.
    The thread's colour on the left cuff at frames 833 and 1500 stays UNKNOWN.
