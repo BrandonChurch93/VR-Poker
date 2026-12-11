@@ -7100,3 +7100,28 @@ What it says, MEASURED, of the 46 places read, a set thing and 10 seeds:
 LIMITS. A set thing is a stand-in for the serve: the game fills place n only when the places before it are not clear, and here nothing stands on them. 10 seeds: a 0 of 10 is not a 0 of 90. To 3 s. The 20 places counted out are not read at all. No cloth read; nothing here says how a thing looks. No bar. The cells are the print's; I name no place for the game.
 
 No mend; nothing named, offered or laid.
+
+## 161. Why 20 places are counted out, and the game's own firstClear on the 71: words and forecasts before the run (4:03 PM MT)
+
+A default of mine, named to the lead in Mail 458 ("say no and I stop"), on my own word by his B6562 (2): it closes the NOT READ of section 160, why every start is counted out at 20 of the 66 places.
+
+My notes and prints searched first: place66's print gives the reason by name alone, not how far or which way; no print of mine asks the game's firstClear of a place.
+
+THE TOOL: /tmp/fg/lv/cfg/why20.mts (scratch, not in the tree, 99 lines, sha256 5ab440aca58dd69a6c224e6a1653ecf073c09af0407afba6428c83c47349c76a), parsed (esbuild, exit 0) and NOT RUN before this push. `npx tsx /tmp/fg/lv/cfg/why20.mts` on 1c6baf8b checked out detached, once, read only. No take is asked anywhere.
+
+WORDS.
+- The starts as place66.mts: night.later, seeds 1987 and 1 to 9, the order bought half a second in, stepped until its things lie asleep.
+- PART A, the game's own word: on the world as it then lies, the order's own things left out of the list, the game's firstClear (landing.ts) asked of each place of the order's list alone, as bought.ts's orderChoice asks it (orderKind, serveStart, serveSide): clear or not, and the thing the game names nearest. And firstClear asked of the whole list: which place it takes. 71 places.
+- THE CONTROL: place 1 is clear by firstClear and is the place it takes of the whole list, 10 of 10 for each of the five things.
+- PART B, the set: each place 2 to the last, set by the same lines as place66.mts, then the 2 s to the asking stepped tick by tick. For the order's things: how far at the asking from where set, flat and in height; the most on any tick; asleep, where, tipped. At the set: the other thing on the table whose middle lies nearest the order's first thing. At the asking: the other things over 1 mm from where they lie in the same seed's start as bought.
+
+LIMITS, said before the run. Part A reads the world when the order lies asleep, not on the tick the serve began to slide; the game goes on between the two. "Nearest by its middle" is middles, not outlines. Part B says how far and which way, not what pushed.
+
+FORECASTS, each with its ground.
+- V0. The control met, 50 of 50. Ground: the game laid each order at place 1 (0.0 mm in 100 of 100, section 160). Weak in this: the world a moment later.
+- V1. firstClear says not clear, in 10 of 10 seeds, at 15 or more of the 20 places counted out; and clear in 10 of 10 at 40 or more of the 46 read. Ground: a set thing that lies over 1 mm off with no hand asked reads as put off by something that stands there; the lists are made for a felt "with nothing loose on it". Weak in this: the cause may be the height (the top not at one height there) or my set, and then V1 falls. Low to medium trust.
+- V2. Part B counts the same 20 places over 1 mm in 10 of 10 and the other 46 in 0 of 10. Ground: place66's print, the same lines and starts. High trust; if it falls a tool of mine is wrong.
+- V3. In the 20 the way is flat (over 1 mm flat) at 15 or more, and in height under 1 mm there. Ground: V1's reading. Low trust.
+- V4. Under 5 minutes. Ground: place66's read took 314 s with more starts and a take in each.
+
+A forecast that falls is said as fallen, first in the mail. No mend; no place named; neither owner mailed.
