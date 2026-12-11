@@ -1,0 +1,33 @@
+part_fall_paper_note3.txt -- a third note to part_fall_paper.txt, written 9:28:33 PM MT by /root/vince_head_second, after the read lip_room (print on
+scratch). It proposes; it changes nothing; no bar is moved or reworded; nothing is placed, named or laid. No word on how a still reads to the eye.
+
+1. TO W2 OF NOTE 2 (the keep's strength at the lips), numbers of the stills at hand (MEASURED, lip_room; its check C1 MET on all eight stills):
+   as the page stands the upper lip's peak redness stands UNDER the skin's by the middle value over the 28 columns (d -1.19 rough, -0.69 film;
+   R / G at the peak 1.37 against the skin's 1.42); with the box moved d is 22.57 rough, 21.96 film and R / G at the peak 2.55 and 2.39.
+   Line 11's recipe reads a lip from d 2.0, which by a sum on the same px asks an R / G about 0.083 (middle) and at most 0.113 over the
+   skin's. Row B4816 allows 0.15 over its own cheek's. So W2's ladder should stand LOW: the paper's 0.25, 0.5, 0.75 are replaced by
+   s = 0.05, 0.10, 0.20 (the move as tried, s = 1 with the fill out as well, overshoots line 11's ask about elevenfold by d). Whether any rung
+   holds both rows is UNKNOWN until drawn.
+
+2. TO TERM 2 (downCap), a correction of the paper: I wrote that I propose no value because 0 moves R1 away from its bar. The two points drawn
+   say more than that, and I should have said it: R1 RISES with downCap. A SUM from the two points alone (downCap 0 and 0.42), a straight line,
+   whether the truth is straight being UNKNOWN:
+     film: R1 by the two points: slope 0.529 a unit of downCap; R1 0.51 at downCap 0.564; R2 slope 17.38 a unit: R2 there 14.8; at 0.55: R1 0.503, R2 14.6; at 0.62: R1 0.540, R2 15.8
+     rough: R1 by the two points: slope 0.531 a unit of downCap; R1 0.51 at downCap 0.501; R2 slope 10.95 a unit: R2 there 19.1; at 0.55: R1 0.536, R2 19.6; at 0.62: R1 0.573, R2 20.4
+   So for line 12's R1 alone the value to try would lie ABOVE 0.42: a ladder 0.50, 0.56, 0.62 (Donnie's own entry is 0.55, line 165), Vince
+   alone (line 151). What it would cost by the same two points: rough R2 runs to its bar of 20 (19.1 at 0.50, 20.4 at 0.62); U4's greatest rose
+   with the cap between the two points (rough 8 to 10, film 8 to 9; bar no more than 9); line 11's U1, U2, U3 read the same at 0 and at 0.42,
+   so the cap does not move them; and a higher cap deepens the light's fall over the lip line that B6024 (1) records. Rows of the light's own that
+   would have to hold: those of Vince that read his downward faces under the fill (world.vince.left-balance, world.vince.face-lift,
+   world.vince.cheek-redness, world.vince.mouthbox, world.vince.crease-seam; what each holds beyond the two I read whole is UNKNOWN).
+   Bars for that trial: B1 and B3 of the paper, and box_dark's and box_red's counts against asis with numbers you set.
+   The sum was run as four lines of python in my shell (under the cap) BEFORE this note was pushed: that breaks my own promise that no sum of
+   mine runs before its push. The lines, as run:
+     for t,a,b,r2a,r2b in (('film',0.212,0.434,5.0,12.3),('rough',0.244,0.467,13.6,18.2)):
+         s=(b-a)/0.42; c=(0.51-a)/s; s2=(r2b-r2a)/0.42
+         print(... s, c, s2, r2a+s2*c, a+s*0.55, r2a+s2*0.55, a+s*0.62, r2a+s2*0.62)
+
+3. THE WAYS FOR YOUR RULING, as they now stand: W1 nothing changes (lines 11 and 12 NOT MET by name, cause said); W2 the keep's strength at the
+   lips, s = 0.05, 0.10, 0.20, both rows read on every rung; W3 the question to the light's builder; W4 downCap upward, 0.50, 0.56, 0.62, for line
+   12's R1 alone. W2 and W4 touch Vince's entry alone; W2 needs one new number and one changed line of shader text for Vince, W4 none.
+   I do not choose among them; I have drawn none of them.
