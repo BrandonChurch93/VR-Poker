@@ -38,7 +38,7 @@ import { marksOf } from "../sal/puppet/api";
 import { startPath } from "./cards";
 import { hyp2 } from "./hyp";
 import { qLying, yawOf } from "./kinds";
-import { REST_CLEAR_M, SEATS, placeOf } from "./layout";
+import { PLACES, REST_CLEAR_M, SEATS, placeOf } from "./layout";
 import { freePotPlace, potOf } from "./money";
 import { freePlaceNear } from "./queries";
 
@@ -92,7 +92,10 @@ export const keysLost = (things: ThingsSlice, dealer: ManName): void => {
   const t = keysIn(things);
   if (!t || !liesAsStaked(t)) return;
   // Found while they are nobody's: the search reads a lying thing against every man's piles but its owner's.
-  const to = freePlaceNear(things, t.id, placeOf(`money.${dealer}`).at, REST_CLEAR_M);
+  // SCRATCH (the lead's B5876 (3), Dec 10, 2026; Sal's scene's second builder, on a branch of his own; no landing before the table's
+  // builder's word): a seat with a place named `keys.<seat>` in the layout has the search asked for that place; a seat with none, or a
+  // search with no answer for it, takes the call that stood: the free place at his money.
+  const to = freePlaceNear(things, t.id, (PLACES.find((p) => p.id === `keys.${dealer}`) ?? placeOf(`money.${dealer}`)).at, REST_CLEAR_M) ?? freePlaceNear(things, t.id, placeOf(`money.${dealer}`).at, REST_CLEAR_M);
   if (!to) return;
   t.data.takeX = to[0];
   t.data.takeZ = to[1];
