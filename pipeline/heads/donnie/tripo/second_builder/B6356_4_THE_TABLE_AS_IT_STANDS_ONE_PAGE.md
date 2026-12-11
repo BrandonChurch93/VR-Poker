@@ -190,3 +190,11 @@ turns". So the note names a cause on the ball and says no owner of
 a mend. The standing rule "no eyeball point moved" lies across it.
 B1961 and B1971 themselves: not read by me. The rows stay on their
 own line (B6402 (1)); nothing is built on them.
+
+Set right 12:28 PM MT (the long paper's last block): with more notes
+read whole, the note names whose for 36 rows (the 25, and 11 more
+that name the head file: skin under the lower lip 4, left mouth
+corner 1, upper lip in the spoken frame 2, eyes' forwards 4); 16
+cannot say; 4 "may not be the head's"; 2 "the head's skin"; 111
+say no owner of a mend, 64 of them from whole notes and 47 from
+cut reads or none (all sums mine). The 122 above is now 111.

@@ -1202,3 +1202,26 @@ whole notes read hold 60 rows (22 + 14 + 8 + 4 + 8 + 4, my sum)
 and 62 rows' notes are read from cut sentences. The commit
 3a26865ef's message carries the wrong 64 and 58 and is not
 rewritten (B6164 (4)).
+
+Whole notes read, a second lot (12:28 PM MT; all sums mine). Four
+kinds' notes name the head file where the cut reading said
+"not said", 11 rows:
+
+| The note's words (STATED, the first builder's) | Kind | Rows |
+|---|---|---|
+| "a triangle of the head's own skin stands in front, seen from its back" | skin under the lower lip does not turn over | 4 |
+| "slivers at rest that the head's corner tool painted the inside's colour and laid on their partners" | left mouth corner at the widest speech | 1 |
+| "The lip's line in the spoken frame is the head file's shapes." | upper lip in the spoken frame | 2 |
+| "The lead: ... if not it is the file's." | eyes' forwards, on the file | 4 |
+
+So, as far as read: the note names whose for 36 rows (25 + 11),
+"cannot say" 16, "may not be the head's" 4, "the head's skin" 2,
+and 111 say no owner of a mend (122 less 11). Sum 169.
+Read whole and naming no owner: lids from the seat at 26.3 3,
+lids on the page 1 (with the 60 rows before: 64 of the 111).
+THE READER'S LIMIT, found here: for two kinds (upper lids at the
+look down 2, mouth pocket does not come out 1) the reader took
+code above the describe for the note (no comment mark within 60
+lines), so "SILENT" there is the reader's and not the note's.
+Their notes: not yet read. 47 rows of the 111 stand on cut reads
+or none (111 less 64).
