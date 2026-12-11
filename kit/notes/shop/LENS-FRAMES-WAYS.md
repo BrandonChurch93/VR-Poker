@@ -4685,3 +4685,66 @@ written under each frame, the tree at the left of each row. Each row's take is m
 tree by a tool outside the tree (the world written as makeWorldTake writes it) and drawn by the page of
 1c6baf8b through window.vrPoker.loadTake and still. It goes to the lead alone, attached, as he asked by
 name. I say nothing of how it looks.
+
+## 87. As found: print P, read H (a found fault by name), read D, the strip; then the count B6204 (2) in words, forecast first (6:06 AM MT)
+
+No bar, no build, no row, no mend. Tools outside the tree. The trial aa4fa84f is called "a trial, not offered"
+from the lead's B6200 (1) on. Outputs in /tmp/fg/lv.
+
+**Print P as found** (MEASURED, `npx tsx /tmp/fg/lv/cfg/lines3.mts` on 1c6baf8b and on the trial; six starts;
+a whole hand of cards and the next hand's antes are played in each, 21 to 33 steps of the game, 3 to 5 moves
+of the made-up player's hands). The game's rows (steps, his plans, the talk's lines) are the same in kind and
+order in 6 of 6 and the same byte for byte in 5 of 6 (seeds 1, 2, 13 right, 66 left, 1987 right): 0 ticks of
+wait there. Seed 9 right: 36 game rows are 1 tick later on the trial, from step 6 (the shuffle after his
+ante, 1340 against 1341) to the end; cause UNKNOWN BY NAME (the lead's B6204 (5): no read ordered); ruled
+out: a wait on the take (take, put and rest are over by tick 562 on the trial; his ante comes up at 921, his
+hand sets out at 1147 and its lines stand on the same ticks on both trees). The hands' own next lines (put,
+rest) are 51 ticks later on the trial in the 5 starts where the second way begins; seed 66 left: hold 437
+against 472, let go 481 against 532. The limit: in all six the take was asked while his hands were idle and
+was over 359 ticks or more before his first move; a take asked while the game waits on his hand is not in it.
+On 1c6baf8b in the four right starts the hold is never given and the put line runs 45 to 49 ticks with
+nothing held. P1, P2 met; P3 met in number (0 or 1 tick), the 1 tick not explained beforehand.
+
+**FOUND FAULT BY NAME: on 1c6baf8b the scripted right hand's take tips the player's own glass in 4 of 4
+starts** (the lead's B6204 (2); MEASURED, `npx tsx /tmp/fg/lv/cfg/glass2.mts`; rocket seed 58, darts seed 40,
+quarters seed 13, flare seed 4). glass.You stands asleep and upright at (0.238, 0.328); the right wrist rests
+at (0.140, 0.520); the glass is 76.8, 66.0, 43.6 and 37.6 mm from the straight line on the felt between the
+wrist's rest and the bought thing. 19 to 20 ticks after the take is asked, the take line in play, the hand
+holding nothing, the wrist 98 to 107 mm from the glass on the felt and 74 to 77 mm over its middle: the
+table's pushWith, asked on a copy of the glass, names it in 4 of 4; the glass leaves at 1.30 to 1.58 m/s;
+world.things.happened carries "tipped" and "spill" for it on that tick, then "hit" on whiskey_bottle (and on
+the bought thing in two starts). At each start's end it lies on the table (up 0.000, fill 0), 642.2, 636.6,
+115.3 and 149.9 mm from its place. By file (STATED): the glass's place is the table's (layout.ts line 197);
+the bought thing's place is the table's list (serve-places.json, read by bought.ts), not a file of mine; the
+hand's way is the hands' (scripted.ts, the reach lifted by overWhatStands, which asks solidClear); the push
+is the table's (queries.ts pushWith: 45 mm about the hand plus the thing's radius, 25 mm under the palm).
+Not mended, not mine to mend (B6204 (3)). H1, H2 met; H3 fell (tipped in all four); H4 fell (the place is
+not mine). It bears on the scripted hand (takes, the film), not on a tracked hand (STATED).
+
+**Read D as found** (MEASURED, `npx tsx /tmp/fg/lv/cfg/dart8.mts`): in 8 of 8 the reach as system.ts line 464
+reckons it is over 42 mm on the tick the hold is first named (42.3 to 54.7) and at or under 42 on the tick
+it is given, 1 to 3 ticks later (36.8 to 41.5); the wrist moves 2.88 to 14.35 mm between, the dart 0.00 mm.
+The found fault "8 dart starts held under 0 by my reckoning" is the print's reading, not the hold's
+(B6204 (4)). UNKNOWN BY NAME: the dart's asleep flag printed false at the asking in all 8.
+
+**The strip as made** (B6191 (6)): seed 1 right, the rocket; 1c6baf8b above (never held), the trial below
+(held at tick 470, headed A TRIAL, NOT OFFERED); 8 whole frames each, 960 x 540, view "eyes", rough tier;
+takes by `npx tsx /tmp/fg/lv/cfg/take.mts` on each tree, drawn by `node /tmp/fg/lv/cfg/strip.mjs` on the page
+of 1c6baf8b. Two changes from section 86: a take's frame is every 2 ticks, so the frames stand at ticks 382,
+400, 410, 420, 436, 450, 466, 480; each block is 4 frames wide and 2 high. Frames 382, 400, 410 are the same
+file in both blocks; the other five differ. Sent to the lead alone, in no branch. Nothing said of its look.
+
+**Two prints for the page of B6200 (6)** (MEASURED, on 1c6baf8b). `npx tsx /tmp/fg/lv/cfg/ways.mts`: on the
+four nights (hand.whole, seeds 1987, 2, 5, 9; 9,300 ticks) the 39 holds begun are all of flat things by the
+one reach (stack, fan, card): 7, 9, 14, 9; none of a thing not flat. `npx tsx /tmp/fg/lv/cfg/close.mts`: in
+the 52 starts never held, as the close begins the thing lies 49.8 to 114.8 mm from where it slept and 42.0
+to 107.7 mm from the pinch point less its size; it is under 0.01 m/s in 39 of 52 and goes on by itself
+42 mm or less in the close's 6 ticks in 51 of 52.
+
+**The count B6204 (2), in words, before its run** (`npx tsx /tmp/fg/lv/cfg/tipped.mts` on 1c6baf8b, once):
+my 900 starts (bottle rocket, dice, darts, quarters, flare; seeds 1987 and 1 to 89; both hands; night.later;
+bought half a second in; the take asked 2 seconds after the thing lies asleep; then 270 ticks). For each
+start: whether world.things.happened carries "tipped" or "spill" for glass.You on any tick from the night's
+start to the end, and whether it already did before the take was asked. Forecast (STATED): T1, either word
+in 60 to 70 of 900 (the glass moved over 1 mm before the hold in 70). T2, 0 with the left hand and 0 with
+the dice. T3, "spill" in every start that has "tipped". T4, 0 before the take is asked.
