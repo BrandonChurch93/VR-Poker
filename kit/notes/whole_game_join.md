@@ -6609,3 +6609,7 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 
 ### Holding (clock read 4:35:58 AM MT, Dec 11; disk 1,165 MB free)
 - The tip reads 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 by ls-remote at 4:35:53 AM (MEASURED). Nothing laid, nothing fetched, no run. No mail since the third reader's line of 4:07 AM; no new red.
+
+### Third reader's second red off the list (clock read 4:48:40 AM MT, Dec 11; disk 1,164 MB free)
+- STATED by him (4:47 AM): tests/pipeline.mouth.bytes reading 1: donnie rough FAILED "not in this clone" (off the list), sal's two SKIPPED; three of four blob demands of his blobless clone failed in the row, why UNKNOWN. Reading 2 alone: donnie 2 passed, sal 2 failed on value.
+- MEASURED by me, file read: donnie rough is not on the named list and passed on my whole clone; sal's two are rows 10 and 11, landed values equal to my tree's files to the last letter. Mailed to the lead as (1806) by B4978 (2). Tip held at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; nothing laid.
