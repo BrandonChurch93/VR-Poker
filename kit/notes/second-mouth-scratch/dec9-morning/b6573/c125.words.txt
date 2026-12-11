@@ -1,0 +1,11 @@
+c125 words and forecast, written before the run. B6573 (3): by file and by sum, no draw, no make.
+WHAT IT DOES. It makes the probe's three normals anew from the film file by the probe's own rule, and checks them against the probe's own print. It then sums the lamps of c112's line at row 1's skin px with the stored normal and with each arm's normal, and scores the sum's way (lighter or darker) against the page's own blocks of c124. It prints the high end's 7 skin px light by light. It reads the new dark columns of turned by the test's rule from the blocks, and names by the lay what stands there.
+THE SUM'S LIMITS, said before: lamps alone, plain diffuse light; no shadow, no shine, no grade. By file (c118 on src/world/lights.ts at bcbbbe7c, lines 1380 to 1470) the head skin's shader is patched with terms that read the normal; 46 lines there match "normal". My sum holds none of them. I read those lines and touch none.
+FORECAST
+G1. The tool's check holds: places 10,671, faces 22,333, the three mean angles within 0.02 degrees of the probe's print, points turned over 1 degree within 12. If it misses I lean on no sum.
+G2. Row 1's skin px by the page's own ray: 26, low end 19, high end 7.
+G3. The sum's way against the page on turned: low end the same way on 15 or more px; high end the same way on 4 or 5 of 7.
+G4. Row 1 by the rule: first 33 px in 15 columns, turned 18 in 10; dark on turned alone box x 146, 164, 165, 255; 9 columns leave the dark (134 to 142).
+G5. Where the sum says darker at the high end, the sky lamp L9 lamp-bounce carries the larger part of the loss, and the turned normal stands farther from straight up than the stored one.
+G6. In 3 or more of the 4 new columns: the new dark px is one px right over the tooth's top, the first px at Lum 90 or over does not move, the px stood at Lum 70 to 85 on the first still, and the lay names it head skin.
+G7. The px right over the tooth tops by band: no forecast.

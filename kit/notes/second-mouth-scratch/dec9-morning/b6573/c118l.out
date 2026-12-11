@@ -1,0 +1,42 @@
+bcbbbe7c:src/world/lights.ts: 1817 lines; 46 match the regex; 91 lines to print; limit 40
+ 1380:               ...(donnieHairMaskOn ? ["varying vec3 vHeadLocalPos;"] : []),
+ 1381:               ...(vinceMouthOn ? ["attribute float _part;", "varying float vMouthTeeth;", "varying float vMouthInside;"] : []),
+ 1382:             ];
+ 1383:             let vs = injectDeclsOnce(shader.vertexShader, "#include <common>", headVDecls);
+ 1384:             vs = injectBlockOnce(
+ 1385:               vs,
+ 1386:               "#include <worldpos_vertex>",
+ 1387:               "world.lights:headSkinV",
+*1388:               `{\n  vHeadRestPos = position;\n  vec4 hfWp = vec4(transformed, 1.0);\n  #ifdef USE_INSTANCING\n    hfWp = instanceMatrix * hfWp;\n  #endif\n  hfWp = modelMatrix * hfWp;\n  vHeadFeltWorldPos = hfWp.xyz;\n  vHeadFeltW
+ 1389:             );
+ 1390:             shader.vertexShader = vs;
+ 1391:             const crownSnippet =
+ 1392:               skinGradeOn && skinSpec.crownSoftCap > 0
+ 1393:                 ? `\n  {\n    float crUp = smoothstep(-0.08, 0.24, hfN.y);\n    vec3 crTot = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;\n    float crY = dot(crTot, vec3(0.2126, 0.7152, 0.0722));\n    if (crUp >
+ 1394:                 : "";
+ 1395:             const rimSnippet = salRimOn
+*1396:               ? `\n  {\n    float srDir = smoothstep(0.42, 0.85, dot(hfN, normalize(vec3(0.95, 0.04, 0.22))));\n    float srFres = pow(1.0 - clamp(abs(normal.z), 0.0, 1.0), 3.5);\n    float srUp = smoothstep(-0.45, 0.10, hfN.y);\n
+ 1397:               : "";
+ 1398:             const salBrowSnippet =
+ 1399:               manKey === "sal"
+ 1400:                 ? `\n  {\n    float sbY = smoothstep(-0.012, -0.004, vHeadRestPos.y) * (1.0 - smoothstep(0.022, 0.032, vHeadRestPos.y));\n    float sbZ = smoothstep(0.005, 0.028, vHeadRestPos.z);\n    float sbX = 1.0 - smoothstep(
+ 1401:                 : "";
+ 1402:             const [vtr, vtg, vtb] = VINCE_BROW_BAND_TINT;
+ 1403:             const vinceBrowSnippet =
+ 1404:               manKey === "vince"
+ 1405:                 ? `\n  {\n    float vbY = smoothstep(0.008, 0.018, vHeadRestPos.y) * (1.0 - smoothstep(0.036, 0.048, vHeadRestPos.y));\n    float vbZ = smoothstep(-0.005, 0.018, vHeadRestPos.z);\n    float vbX = 1.0 - smoothstep(0
+ 1406:                 : "";
+ 1407:             const [dtr, dtg, dtb] = DONNIE_BROW_BAND_TINT;
+ 1408:             const donnieBrowSnippet =
+ 1409:               manKey === "donnie"
+ 1410:                 ? `\n  {\n    float dbY = smoothstep(0.008, 0.018, vHeadRestPos.y) * (1.0 - smoothstep(0.036, 0.048, vHeadRestPos.y));\n    float dbZ = smoothstep(-0.005, 0.018, vHeadRestPos.z);\n    float dbX = 1.0 - smoothstep(0
+ 1411:                 : "";
+ 1412:             const dl = DONNIE_LOWER_LID_LAUGH_SHADE;
+ 1413:             const donnieLowerLidSnippet =
+ 1414:               manKey === "donnie"
+ 1415:                 ? `\n  if (uDonnieLowerLidGain > 0.0001) {\n    float dlX = smoothstep(${dl.xLo.toFixed(3)}, ${dl.xHi.toFixed(3)}, abs(vHeadRestPos.x)) * (1.0 - smoothstep(${dl.xOutLo.toFixed(3)}, ${dl.xOutHi.toFixed(3)}, abs(vHea
+ 1416:                 : "";
+ 1417:             const dfhk = DONNIE_FOREHEAD_KNEE;
+ 1418:             const donnieForeheadKneeSnippet =
+ 1419:               manKey === "donnie"
+lines left out: 51
