@@ -4618,3 +4618,32 @@ each record says 0 files differing from commit 6f69f411c). Seat reads: 26.3; 13.
 Read of it: all five bars met by count, with room 1 at the mirrored 26.3 cell; px from his stand over QH5's in every
 read (in the box at 13.3 3,215 against 3,030; mirrored 3,227 against 3,039) and over 1 mm above the brows they stand
 far over (611 against 29 at 13.3). No file written; nothing built; no bar moved.
+
+## 7:30 PM MT, Dec 10: job 1180 read (384 s): QH4 with the 8 carrying places times 0.25; the three factors beside QH5
+
+MEASURED by the tools' prints (counts in memory on the standing rough 0ede6f9a with the record bab237ba; not a file;
+each record says 0 files differing from commit 2ece34b5d). Seat reads: 26.3; 13.3; 26.3 mirrored; 13.3 mirrored.
+
+- Bars red by the counts: none. Bar 1: over 3 mm 0; over 2 mm 779; greatest 2.99 mm (the bar: 3.00). Bars 2 and 3:
+  turned over 0, newly against normals 0, area 0: 0, places split 0, outside the box 0, greatest move 1.419 mm.
+  Bar 4: 544; 1,099; 2,164; 3,195. Bar 5: 482; 1,208; 1,911; 3,321 (the mirrored 26.3 cell AT its bar, room 0).
+- Px above the brows over 0.25 mm, toward / from his: 1,212 / 838; 1,382 / 1,353; 1,113 / 757; 1,310 / 1,409.
+  Over 1 mm: 62 / 50; 112 / 21; 58 / 46; 65 / 20. Temples over 0.25 mm: 809 / 88; 3,390 / 344; 850 / 97; 3,476 / 426.
+- In the box over 0.25 mm (the two parts' numbers summed by me): 1,574 / 808; 3,021 / 1,612; 1,449 / 804; 2,685 / 1,709.
+- By the carrying corner: px that change 2,947; 6,469; 2,817; 6,621; places with more px from his than toward in all
+  four reads: 4: 2509, 2550, 4179, 4222.
+
+The three factors beside QH5 (all counts in memory; none red on a bar):
+
+| | over 2 mm; greatest | cells | mirrored | in the box toward / from his |
+|---|---|---|---|---|
+| QH5 | 714; 2.81 | 538; 1,092; 2,149; 3,179 | 482; 1,197; 1,905; 3,287 | 1,625 / 1,167; 3,217 / 3,030; 1,527 / 1,194; 2,925 / 3,039 |
+| the 8 times 0.75 | 712; 2.81 | 531; 1,094; 2,141; 3,192 | 481; 1,213; 1,895; 3,345 | 1,592 / 1,211; 3,074 / 3,215; 1,502 / 1,230; 2,817 / 3,227 |
+| the 8 times 0.5 | 737; 2.81 | 538; 1,097; 2,147; 3,200 | 482; 1,210; 1,903; 3,337 | 1,593 / 1,050; 3,115 / 2,589; 1,488 / 1,070; 2,821 / 2,625 |
+| the 8 times 0.25 | 779; 2.99 | 544; 1,099; 2,164; 3,195 | 482; 1,208; 1,911; 3,321 | 1,574 / 808; 3,021 / 1,612; 1,449 / 804; 2,685 / 1,709 |
+
+Read of it: as the factor falls the px from his fall (at 13.3: 3,215; 2,589; 1,612) and the px toward his fall less
+(3,074; 3,115; 3,021), while bar 1 loses room (over 2 mm 712; 737; 779; greatest 2.81; 2.81; 2.99 against 3.00) and
+the cells of ours nearer rise toward their bars (26.3: 531; 538; 544 against 554). At times 0.25 two bars stand with
+room 0.01 mm and 0 px. What a reader sees at 1x: UNKNOWN. No file written; nothing built; the ONE build unspent; no bar
+moved.
