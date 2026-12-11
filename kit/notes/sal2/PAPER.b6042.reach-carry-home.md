@@ -3071,6 +3071,154 @@ Forecast fell: "none on ages 15 to 40" (age 15 has 5, age 40 has 1), and nothing
 (c) The lift spread over the ages before the edge, since row (h) rises where the lift comes in one step at age 12.
 No line of serve.ts is needed for this form; none is named.
 
+## 46. B6352: TRIAL 3e8aa419 CLOSED NOT MET; THE TURNS READ (MORE TURNS DO NOT BRING THE HOLD BACK: NO SECOND FORM BUILT); ROW (c) ON SEED 3; THE TOUCH FROM THE ACTION'S OWN MARKS, ON PAPER (written Dec 11, 2026)
+
+Scratch. Nothing here is named, offered or laid; no bar is moved or reworded; no row is skipped or pinned; no form is built.
+
+### 46.1 The lead's ruling on section 45 (STATED, B6352 (1))
+
+Trial 3e8aa419 is RED by the lead's bar and is CLOSED NOT MET, scratch only. In the record: my five fallen forecasts of section 45, the correction
+(677 mm) and the line I had left out; and what the trial did take away: the skin on ages 12 to 15 and 44 to 47, and row (i)'s red on three nights.
+Skin under the felt's top on ages 48 to 63 on every night is today's figure there too: today's fault, found, not mended.
+
+### 46.2 The turns read (B6352 (3)). Words and forecast first: 87f5e222, kit/notes/sal2/WORDS.b6352-3-turns-read.md, stamped 11:07 AM MT
+
+On 6a6963ec with keysend.ts of 7ed25e2f and one variant of keys.ts laid in the working tree alone; the scratch sums alone; rough; nights 21 and 13.
+MEASURED, 11:07 to 11:09 AM MT, six runs of 17 to 22 s, disk 1,582 MB before, low 1,568, 1,582 after:
+
+| night | form | hold from today's: largest, mm (age) | at age 24 | at age 28 (the touch) | at age 44 | ages over 0.5 mm | wrist from today's: largest (age) | joint's lowest inside the edge, mm over the felt (age) |
+|---|---|---|---|---|---|---|---|---|
+| 21 | floor, 3 turns (trial 3e8aa419) | 16.6 (24) | 16.6 | 14.9 | 10.1 | 12, 24, 28, 32, 36, 40, 44 | 32.8 (24) | 59.4 (40) |
+| 21 | floor, 6 turns | 16.5 (24) | 16.5 | 14.8 | 10.0 | 24, 28, 32, 36, 40, 44 | 32.4 (24) | 59.4 (40) |
+| 21 | floor, 12 turns | 16.5 (24) | 16.5 | 14.8 | 10.0 | 24, 28, 32, 36, 40, 44 | 32.4 (24) | 59.4 (40) |
+| 21 | today's keys.ts, 12 turns of the arm alone | 0.2 (12) | 0.0 | 0.0 | 0.1 | none | 0.2 (12) | -42.6 (24) |
+| 13 | floor, 3 turns (trial 3e8aa419) | 8.4 (44) | 0.8 | 0.0 | 8.4 | 24, 32, 36, 44 | 17.8 (44) | 55.1 (20) |
+| 13 | floor, 6 turns | 8.3 (44) | 0.8 | 0.0 | 8.3 | 24, 32, 36, 44 | 17.6 (44) | 55.1 (20) |
+| 13 | floor, 12 turns | 8.3 (44) | 0.8 | 0.0 | 8.3 | 24, 32, 36, 44 | 17.6 (44) | 55.1 (20) |
+| 13 | today's keys.ts, 12 turns of the arm alone | 0.1 (4) | 0.0 | 0.0 | 0.1 | none | 0.0 (4) | 52.3 (36) |
+
+- FELL, forecast 1 (6 turns: night 21 the largest 1.5 to 7 mm; night 13 0.8 to 4 mm): 16.5 and 8.3 mm.
+- FELL, forecast 2 (12 turns: within 0.5 mm on both nights): 16.5 and 8.3 mm. Nine more turns take off 0.1 mm.
+- HELD, forecast 3: today's own keys.ts with 12 turns where it has 2 stands within 0.2 mm (night 21) and 0.1 mm (night 13) of today's on every
+  fourth age. So today's place stands still, and "within 0.5 mm of today's" is a bar a form can be held to.
+- HELD, forecast 4: the joint's lowest inside the edge on the floor's variants 59.4 and 55.1 mm over the felt.
+- Forecast 5: runs 17 to 22 s against 20 to 90 forecast (two under by 2 and 3 s); disk low 1,568 (1,555 or more forecast); tree at rest after.
+
+By the lead's rule (B6352 (3)) I stop: the hold does not come within 0.5 mm at 12 turns on either night, and NO SECOND FORM IS BUILT.
+
+### 46.3 What else may move it: the direction, MEASURED; the cause, a candidate by files
+
+| night | age | hold on the floor less today: x, y (up), z mm | hand lowest over felt: today -> floor 12 | wrist flex: today -> floor | wrist dev: today -> floor | hold over the keys (y): today -> floor |
+|---|---|---|---|---|---|---|
+| 21 | 12 | -0.0, +0.2, +0.1 | 94.7 -> 75.6 | 45.0 -> 37.5 | 10.8 -> -15.0 | 120.0 -> 120.2 |
+| 21 | 20 | -0.0, +0.0, +0.0 | 19.0 -> 11.1 | 34.3 -> 23.3 | -15.0 -> -15.0 | 55.6 -> 55.6 |
+| 21 | 24 | +2.1, +15.0, +6.5 | 6.8 -> 11.0 | 31.3 -> 15.3 | -7.6 -> -15.0 | 35.8 -> 50.8 |
+| 21 | 28 | +1.6, +13.6, +5.6 | 8.6 -> 12.6 | 25.8 -> 11.2 | -7.9 -> -15.0 | 34.7 -> 48.4 |
+| 21 | 32 | +1.9, +13.8, +5.8 | 7.9 -> 11.9 | 26.7 -> 12.6 | -11.2 -> -15.0 | 35.1 -> 48.9 |
+| 21 | 36 | +2.0, +10.7, +4.7 | 7.2 -> 10.0 | 27.7 -> 15.9 | -15.0 -> -15.0 | 38.7 -> 49.3 |
+| 21 | 40 | +0.5, +2.1, +0.9 | 7.2 -> 7.8 | 21.9 -> 18.3 | -15.0 -> -15.0 | 45.1 -> 47.2 |
+| 21 | 44 | +2.3, +9.0, +3.6 | 6.2 -> 8.6 | 30.9 -> 19.7 | -15.0 -> -15.0 | 41.5 -> 50.5 |
+| 13 | 12 | +0.0, +0.0, +0.0 | 68.1 -> 60.7 | 42.5 -> 33.3 | 12.0 -> -15.0 | 101.0 -> 101.0 |
+| 13 | 20 | +0.0, +0.0, +0.0 | 11.6 -> 11.4 | 19.0 -> 18.8 | -15.0 -> -15.0 | 49.4 -> 49.4 |
+| 13 | 24 | +0.1, +0.7, +0.2 | 7.6 -> 7.8 | 9.9 -> 9.3 | -15.0 -> -15.0 | 38.0 -> 38.7 |
+| 13 | 28 | +0.0, -0.0, -0.0 | 8.7 -> 8.7 | 5.0 -> 5.0 | -14.3 -> -14.7 | 36.2 -> 36.2 |
+| 13 | 32 | +0.1, +0.9, +0.3 | 8.2 -> 8.5 | 8.1 -> 7.3 | -15.0 -> -15.0 | 37.0 -> 37.9 |
+| 13 | 36 | +0.2, +1.1, +0.4 | 7.5 -> 7.8 | 13.5 -> 12.2 | -15.0 -> -15.0 | 40.3 -> 41.4 |
+| 13 | 40 | +0.0, +0.0, +0.0 | 6.9 -> 6.9 | 16.5 -> 16.4 | -15.0 -> -15.0 | 43.9 -> 43.9 |
+| 13 | 44 | +2.0, +7.6, +2.8 | 5.7 -> 7.7 | 27.8 -> 18.5 | -15.0 -> -15.0 | 39.8 -> 47.4 |
+
+- MEASURED: on the floor the hold stands HIGHER, not aside: night 21 +15.0 mm up at age 24 (+6.5 in z, +2.1 in x), +13.6 up at the touch; night 13
+  +7.6 up at age 44. The hand's lowest point stands 7.7 to 12.6 mm over the felt on the ages that moved (today 5.7 to 8.6). The wrist's side bend
+  stands at -15.0 deg, the guard's stop, on every age that moved (today -7.6 to -11.2 on night 21, ages 24 to 32).
+- So (RECKONED from the two tables): the turns inside keysHandOver do bring the hold onto the plan's place, with 3 turns as with 12; what moves it
+  comes after keysHandOver.
+- BY FILES, a candidate, not measured: `liftBlendClearance(servePlan.side)`, src/scenes/sal/built/man.ts line 2387 (body 570 to 634; section 21
+  of this paper), runs after keysHandOver because the keys' plan has carrying: false. It turns the whole arm about the shoulder, up to 5 rounds,
+  until every probe (the hold, the hand's and fingers' bones) and every finger's tip stands 2 mm over the felt. With the elbow lifted and the wrist
+  at its stop the fingers tip down; the lift answers and the hold rises with the arm. Which line lifts is UNKNOWN: a print of the hold at
+  keysHandOver's end beside the hold as drawn would say; that read is not run (my default, said to the lead at 11:11 AM).
+- The same candidate stands behind today's hold over the keys: 34.7 to 40.3 mm over them at ages 24 to 36 on nights 21 and 13 where keys.ts asks
+  8 mm (KEYS_HOLD_OVER_M, not changed), with the hand's lowest point 6.8 to 8.7 mm over the felt. (My mail of 11:11 AM wrote "34.7 to 38.7" there: the range is 34.7 to 40.3, the top on night 13 at age 36.) Section 5 and section 21 of this paper said so
+  for nights 3, 7, 11, 12.
+- On paper only, not built: (i) the floor's swivel made smaller on the ages where the wrist stands at its stop, so the fingers do not tip;
+  (ii) after the floor the hand levelled by its fingers' tips, not its knuckles. What either does to rows (h), (j) and the hold: UNKNOWN.
+  The floor carried out to about 780 mm stays on paper (STATED, B6352 (2)).
+
+### 46.4 B6352 (5), first: my own row (c) on seed 3. Words and forecast first: f6f75d7f, kit/notes/sal2/WORDS.b6352-5-row-c-seed3.md, stamped 11:11 AM MT
+
+The keys' part is on no branch of record of mine (ff16c96a has no keys.ts and no tests/scene.sal.keys-part.test.ts). "My own tree" for the part is
+the scratch tip 6a6963ec. MEASURED, 11:11 to 11:12 AM MT, 31 s, disk low 1,568 MB, on 6a6963ec as it stands, nothing laid:
+`npx vitest run --project unit --project nights tests/scene.sal.keys-part.test.ts -t "rough: night.first, seed 3: no tick shows the keys moving with no hand at them"`
+(runner b6352.f.sh): 1 failed, 27 skipped by the name. RED at (c).
+
+| | the lay 65ae1d7d (STATED, the first table's builder, 15c24d78) | 6a6963ec as it stands (MEASURED) | today's join, 6a6963ec + keysend.ts of 7ed25e2f (MEASURED, 9:28 AM file) |
+|---|---|---|---|
+| the row's test, rough, seed 3 | red at (c) | red at (c) | red, first stop (c) |
+| ticks the drawn keys moved | 29 | 7 | 7 |
+| of them with his hold over 30 mm from them | 10 | 3 | 3 |
+| the furthest | 41.8 mm, tick 101,194 | 37.8 mm, tick 101,220 | 38.8 mm, tick 101,220 |
+| at the touch, hold from where the keys lie | 42.7 mm (37.2 over them) | 42.7 mm (37.2 over them) | 42.7 mm |
+| the giver's touch, let go | 101,193, 101,222 | 101,192, 101,220 | 101,192, 101,220 |
+
+- HELD, forecast 1: red at (c), 42.7 mm at the touch. FELL, forecast 2 (8 to 12 ticks over 30 mm, the furthest 40 to 44 mm): 3 ticks, 37.8 mm.
+  The lay has the part before the whole-step build (touch 29, let go 58); 6a6963ec has it on whole steps (28, 56; B6013 (3)), which is why the
+  counts differ (RECKONED from the two files' heads). Forecast 3 held (31 s; low 1,568).
+- So row (c) is RED on my own tree on seed 3, as on the lay. It is not a red of the join's. It rests NOT MET by name, with the reach: the hold
+  stands 37.2 mm over the keys at the touch where keys.ts asks 8 mm, by the candidate of 46.3.
+- In the words pushed at f6f75d7f I wrote "10:4x AM" for the time of my own earlier measure; that is no time. The file's own stamp is 9:28 AM MT.
+
+### 46.5 B6352 (5), second: the touch and the let go from the action's own marks: is it keys.ts alone? BY FILES (read-only), with a forecast; NOT BUILT
+
+MEASURED today's join, rough (the rows' own print, b6290 files of 9:28 AM):
+
+| night | "take the keys" | grab mark | release mark | the move's first tick | the giver's touch | let go |
+|---|---|---|---|---|---|---|
+| 3 | 101,164 to 101,236 (72) | 101,193 (29 in) | 101,222 (58 in) | 101,191 (27 in) | 101,192 (28 in) | 101,220 (56 in) |
+| 11 | 39,824 to 39,852 (28) | 39,835 (11 in) | 39,846 (22 in) | 39,833 (9 in) | 39,852 (28 in) | 39,880 (56 in) |
+| 14 | 29,472 to 29,500 (28) | 29,483 | 29,494 | 29,481 | 29,500 | 29,528 |
+| 16 | 133,896 to 133,924 (28) | 133,907 | 133,918 | 133,905 | 133,924 | 133,952 |
+| 27 | 29,700 to 29,728 (28) | 29,711 | 29,722 | 29,709 | 29,728 | 29,756 |
+
+On the four short nights the touch is 17 ticks after the grab mark and the let go 34 after the release mark; the action is over on the tick the
+part's touch falls. On each of them the drawn keys move 16 ticks, all 16 with his hold over 30 mm from them, the furthest 292.6 to 293.0 mm
+(MEASURED, the same files). (The first table's builder names seeds 11, 14, 16; night 27 is the same form on my files.)
+
+Where the ticks are named, BY FILES on 6a6963ec:
+- src/scenes/sal/built/keys.ts line 28: `KEYS_TICKS = { touch: 28, letGo: 56, end: 72, rest: 84 }`, fixed, counted from the action's first tick;
+  read by keysHoldAt (65 to 72), keysMoveOf (87, 100), keysPlanAt (109, 116).
+- src/scenes/sal/built/handsteps.ts lines 191, 192 and 194 (Sal's own giver; one of the eight files of my lay, 8 lines): the touch is
+  `max(move.first, move.actionSince + KEYS_TICKS.touch)`, the let go `max(touch, move.actionSince + KEYS_TICKS.letGo)`, the hold by keysHoldAt.
+  The giver is handed the move alone (the table's `HandMove`: first, action, variant, actionSince, cut): no length of the action and no mark.
+- src/scenes/sal/built/man.ts 1990 to 1994 (the drawer): `keysMoveOf(worldThings, s, keysTick)` then `keysPlanAt`. `s` carries actionUntil
+  (man.ts 2055 reads it), and the stamp on the keys carries `mvFirst` and `mvSince` (the table's handsteps.ts 338, 351, 437: read, not changed).
+
+So, RECKONED by files: NOT keys.ts alone. It is keys.ts and three lines of src/scenes/sal/built/handsteps.ts (191, 192, 194), both among my eight
+files. No line of man.ts, of any table file or of the puppet is needed: the marks can be had in keys.ts from what it is already handed. Two ways:
+(1) from the move itself: on all five nights above the move's first tick is the grab mark less 2 (the table's `LEAVES_AFTER_TICKS`, keysend.ts
+52, not exported: the 2 would be copied, which ties the part to a number of the table's); the release mark is twice as far in as the grab
+(0.8 against 0.4; 22 and 58 on the nights above); (2) before the stamp, from `s.actionSince`, `s.actionUntil` and the shares 0.4 and 0.8 (the
+puppet's `marksOf`, api.ts 137 to 143, read by import as keysend.ts and my test do already). After the action is over only the stamp is left,
+so way (1) is needed in any form.
+
+The whole-step rule (B6013 (3), B2864) stands: the touch on the first whole step not before the move's first tick, the let go on the whole step
+next under the release mark. On a 72-tick action that gives 28 and 56, today's ticks; on a 28-tick action 12 and 20.
+
+FORECAST if built so (nothing run; every line RECKONED):
+1. The eight nights with a 72-tick action (3, 7, 12, 13, 21, 26, 28, 29): no number of any row changes.
+2. Nights 11, 14, 16, 27: row (a) green (touch 1 tick after the grab mark, let go 2 before the release mark) where it is the first stop today;
+   the keys stand 3 ticks after their way begins and then ride; ticks they go alone 0 (16 today on my files; 15 or 16 STATED by the first table's builder).
+3. The row's test stays RED on those four nights, first stop (c): the hold is 48.0 to 50.2 mm from the keys at the touch today (MEASURED) and
+   the change does not lower it.
+4. The cost: the hold goes from rest to the keys in 3 whole steps where it has 7, and carries in 2 where it has 7. The hold's largest step on
+   those nights: 150 to 260 mm in a tick (the way's middle share, 0.48 of some 450 mm). Rows (d) and (h) are not forecast green; (h) is red
+   there today (466.1, 410.4, 375.9, 410.1 mm).
+5. The hold's step of 385.1 mm on the tick the action begins (STATED) stays: the part's weight is 0 on that tick, so the step is not the part's
+   (RECKONED); its cause is UNKNOWN.
+6. UNKNOWN: the way home when the next action begins on the action's 28th tick (the part goes home to 12 ticks after the action's end today;
+   on these nights that is over another action's first ticks); film; the browser files.
+
+Built: nothing (B6352 (5): nothing on this until the second form is read; and there is no second form).
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -3209,3 +3357,12 @@ NIGHT 13, today's join: at ages 12 to 15, where row (i) is green only by the edg
 edge (lowest 31.7 mm under) and 5 in the rail's band under the rail's top; the rail taken as the plain ring of layout.ts, its drawn mesh UNKNOWN.
 On paper only: the floor carried out to about 780 mm, more turns for the hold, the lift spread before the edge. UNKNOWN: film on the trial; the
 browser files and tests/scene.sal.* / world.sal.* on it; seeds after 30; why the hold moves.
+
+ADDED Dec 11 (section 46, B6352): TRIAL 3e8aa419 IS CLOSED NOT MET (the lead's ruling). THE TURNS READ, rough, nights 21 and 13: MORE TURNS OF
+THE ARM AFTER THE FLOOR DO NOT BRING THE HOLD BACK (16.6, 16.5, 16.5 mm from today's on night 21 and 8.4, 8.3, 8.3 mm on night 13 after 3, 6, 12
+turns; two forecasts fell), so by the lead's rule NO SECOND FORM IS BUILT. Today's own keys.ts with 12 turns stands within 0.2 mm of today's.
+The hold on the floor stands HIGHER (up to +15.0 mm up on night 21) with the wrist's side bend at the guard's stop; the candidate BY FILES is the
+lift after keysHandOver (liftBlendClearance, man.ts 2387), not measured, man.ts not touched. B6352 (5): ROW (c) IS RED ON MY OWN TREE ON SEED 3
+(6a6963ec as it stands, rough: 3 ticks over 30 mm, the furthest 37.8 mm, 42.7 mm at the touch); TAKING THE TOUCH AND THE LET GO FROM THE ACTION'S
+OWN MARKS IS NOT keys.ts ALONE: keys.ts and lines 191, 192, 194 of src/scenes/sal/built/handsteps.ts; on paper, forecast written, not built.
+Row (i) is green on nights 3 and 7 alone on the branch of record. UNKNOWN: which line lifts the hold; film; seeds after 30.
