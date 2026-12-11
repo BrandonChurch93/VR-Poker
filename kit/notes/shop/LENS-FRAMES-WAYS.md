@@ -4488,3 +4488,89 @@ lines 25 and 26 have them. If the hands' builder named others, the print is run 
   every line after it is later by 51 ticks, and I say which take.
 - L2. Both roads: the wrists' sum is the same as on 1c6baf8b, the hands being scripted; the lines' ticks the
   same. What the table does with the things may differ and is not in this print.
+
+## 84. As found: the two roads, the glass, the lines' ticks, the hands' group; two table rows red on the trial's tree; and the next print in words (4:58 AM MT)
+
+Every count below is of my own 180 starts (90 seeds, 1987 and 1 to 89, by 2 hands, 60 ticks a second,
+night.later), not the seam row's. Nothing here is named, offered or laid; the lead rules.
+
+**The roads** (scratch/shop_wire_builder-reach, cut from the trial of record 1c6baf8b). MEASURED
+(`npx tsx /tmp/fg/lv/cfg/starts.mts`, `starts3.mts`, `night3.mts`; the shop's units; the seam row's file):
+
+| tree | rocket never held | darts | flare | dice | quarters | the seam row's own start | units |
+|---|---|---|---|---|---|---|---|
+| 1c6baf8b | 35 (right 27, left 8) | 12 (right) | 5 (right 3, left 2) | 0 | 0 | held at tick 565 | 75 passed, 3 expected fail of 78 |
+| road (a), aa4fa84f | 0 (least to spare 0.7 mm) | 0 | 0 | 0 | 0 | held at tick 565 | the same |
+| road (b), d6e4e1a5 | 4 (right, seeds 9, 14, 46, 54) | 17 (right) | 0 | 0 | 0 | held at tick 565 | the same |
+| both, d82ec8e5 | 0 (least to spare right 20.1 mm, left 62.0 mm) | 0 | 0 | 0 | 0 | held at tick 565 | the same |
+
+- Road (a) is one file, src/hands/sources/scripted.ts (45 lines in, 4 out). By parts/PARTS.json it is the
+  hands' (row hands.scripted-hands, unit "hands"). On it the hand came again in 36 rocket starts, 12 darts
+  starts and 5 flare starts; each such take ends later (the three added moves are 51 ticks).
+- Road (b) is two files, src/scenes/table/queries.ts (pushWith) and src/scenes/table/index.ts, the table's
+  (8 lines in, 2 out). Alone it does not meet bar B1 and the darts read worse (17 against 12).
+- My first try of road (a), 873f57c9, was wrong: its aim was the port's own live place and moved with the
+  thing. aa4fa84f copies the place. Both commits stand on the branch; none is rewritten.
+- A second cause, found on road (b): in rocket seeds 9, 14, 46 and 54, right hand, the reaching hand shoves
+  the player's own glass (glass.You) and the glass wakes the rocket (a "hit" of glass.You on bought.1 at 0.76
+  to 0.87 m/s in world.things.happened). It has no row; the lead's B6147 (2) asks a print first (below).
+- The seam row is red by name on every tree with the same words ("2 of the flight's 180 ticks"); 1 failed,
+  16 passed of 17 in its file. tsc exit 0 on every tree.
+- Section 82's forecast: R2 MET (for a reason I did not give), R3 MET, R4 FELL (the darts are 0 on road
+  (a), I said they stay), R7 MET, R5's seam part MET. The darts' rise on road (b) was not forecast.
+
+**Print G, the glass** (section 83). MEASURED (`npx tsx /tmp/fg/lv/cfg/glass.mts`): starts of 90 in which
+glass.You moves more than 1 mm along the felt between the asking and the hold (to the 2.5 s end where no
+hold comes), and the most:
+
+| thing | 1c6baf8b right | 1c6baf8b left | road (a) right | road (a) left |
+|---|---|---|---|---|
+| rocket | 6, most 792.5 mm | 0 | 6, most 776.3 mm | 0 |
+| dice | 0 | 0 | 0 | 0 |
+| darts | 27, most 603.2 mm | 0 | 27, most 603.6 mm | 0 |
+| quarters | 19, most 120.0 mm | 0 | 19, most 120.0 mm | 0 |
+| flare | 18, most 149.9 mm | 0 | 18, most 149.9 mm | 0 |
+
+- 70 of 900 starts on each tree, every one the right hand. The largest numbers on 1c6baf8b are in starts
+  never held, where the window runs to the 2.5 s end; among starts held there the most is 338.2 mm (rocket,
+  seed 58) and 402.1 mm (darts, seed 40). On 1c6baf8b, of the starts where the glass moved: rocket 5 of 6
+  never held, darts 12 of 27 (all 12 of the darts' never-held), quarters 0 of 19, flare 0 of 18.
+- Forecast: G1 FELL in its count (6, I said at least 20); G2 FELL for the quarters (19, I said under 10);
+  G3 MET. Whether a person's hand does this is UNKNOWN.
+
+**Print L, the lines' ticks** (section 83). MEASURED (`npx tsx /tmp/fg/lv/cfg/lines.mts`; hand.whole, 9,300
+ticks, seeds 1987, 2, 5, 9, my default for the four seeds): the prints of 1c6baf8b, road (a), road (b) and
+both are the same byte for byte (222 lines each; sha256 begins 2e4493ffa0ca). L1 MET, L2 MET. Its limit:
+on hand.whole nothing is bought and road (a)'s second way never begins; the print does not show what a
+night's lines do when it does.
+
+**The hands' group whole.** MEASURED (`npx vitest run tests/hands.`, 78 files): on 1c6baf8b, on road (a)
+and on both roads alike 1 failed, 460 passed, 1 expected fail of 462 (510 s, 521 s, 522 s). The json
+reports compared row by row: 0 rows of 462 differ between 1c6baf8b and either tree. The one failed row is
+not the shop's and is a bar in ms (tests/hands.stroke-calls.test.ts, the hands' own step over 2.0 ms); I
+say nothing of that bar from this machine, and I do not say 0 failed of the group.
+
+**Two table rows red on the trial's tree, a find not forecast.** MEASURED (`npx vitest run tests/table.` on
+1c6baf8b, 89 files, 1,062 s): 2 failed, 1063 passed, 1 expected fail of 1066. The two, each red alone as
+well: tests/table.fansteps.test.ts, "rough, the whole night of seed 2 …" ("the table's steps over 60 mm:
+expected 2 to be less than or equal to 0"), and tests/table.loosesteps.test.ts, "rough, the whole night of
+seed 2, every thing as drawn …" ("2 card, Sal doing "deal the draw""). On the joiner's tip 0743e0b4 each is
+green alone (the first by that one row, `-t "rough, the whole night of seed 2"`). On a scratch merge of
+1c6baf8b with 0743e0b4 (no conflict, never committed, never pushed, taken back with `git merge --abort`)
+tsc exit 0 and tests/table.loosesteps.test.ts is green alone. So the cause lies in the 93 commits the
+joiner's tip holds and the trial's tree does not. STATED, not measured: it is the newest of them, the first
+table builder's b263872d ("Sal's fan's way stands on the tick he starts to lay it down",
+src/scenes/table/cards.ts). The trial of record and both roads stand 93 commits behind the joiner's tip;
+the night's numbers are comparisons between trees of one base and hold as that.
+
+**Print N, in words, before its first run** (the lead's B6161 (3); no bar; `npx tsx /tmp/fg/lv/cfg/lines2.mts`):
+night.later, a bottle rocket bought half a second in, the take asked 2 seconds after it lies asleep, then
+1,800 ticks more; six starts: right hand on seeds 1, 2, 9 and 13 (on road (a) the hand came again in each;
+on 1c6baf8b each is never held), left hand on seed 66 (held on both trees, later on road (a)), and right
+hand on seed 1987 (the hand does not come again). On 1c6baf8b and on road (a) it prints every line of the
+talk as it starts (id, speaker, start tick), the tick the hold is given, and a sum over both wrists' places.
+The two prints are compared line for line. Forecast (STATED, low trust): N1, seed 1987 right is the same
+byte for byte. N2, on the other five the wrists' sum differs and the hold's tick differs; the talk's lines
+have the same ids and the same start ticks on both trees, the talk going by the game and the shop's serve
+and not by the hands' script. N3, if a line does move, it is one that follows the hold, and it moves by
+the hold's lateness and no more.
