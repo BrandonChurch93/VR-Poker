@@ -157,3 +157,22 @@ mine, not drawn here, named only.
 
 Nothing is made, tried, offered or laid. The normals road stays
 closed until the lead's word.
+
+## Mail sent 3:33 PM MT; FORECAST for the next read (3:34 PM MT)
+
+The mail to the lead went at 3:33 PM MT (148 words, tip
+57f66173c). Next, by file only, no run of the join's fit, no make:
+whether the join's fit (pipeline/mouth/fit_mouth.py in the join's
+tree at 0743e0b4e) would carry a shape's NORMAL to the fitted
+file. His records are sought first.
+
+STATED, from no read, committed before the read:
+- Y7: fit_mouth.py reads a target's POSITION and no target's
+  NORMAL; where it writes targets anew it writes POSITION alone.
+  So a shape's NORMAL would not reach the fitted file as given.
+- Y8: his records hold no fitted file of a head whose shapes
+  carry normals: his two trials were drawn as raw heads on the
+  older page, and no record of his names the join's fit with
+  them.
+- Y9: the fitted film 2da45963 and the join's own film db9ba1f1
+  carry no NORMAL in any target of any draw (0 of all targets).
