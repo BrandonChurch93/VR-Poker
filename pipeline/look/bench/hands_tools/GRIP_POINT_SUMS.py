@@ -158,3 +158,30 @@ print('--- the three darts of the first place (0.22, 0.15), turn 0, 20 mm apart 
 for x in (0.20,0.22,0.24):
     places['d']=(x,0.15)
     print(x, 'right', lturn('right','d',0)[:3], 'left', lturn('left','d',0)[:3])
+print('--- B6316 (3): the flare at (0.240, 0.160): grip-bottle, then least two balls open / halfway / shut')
+places['f2']=(0.240,0.160); print('thing-bottle', round(float(np.hypot(B[0]-0.240,B[1]-0.160))*1000,1))
+PO=OPEN; PH=[0.265,0.385,0.5,0.5,0.5]; PS=[0.48,0.69,0.9,0.9,0.9]; FH=[0.325,0.49,0.5,0.5,0.5]; FS=[0.6,0.9,0.9,0.9,0.9]
+def gb(side,k,tl=None):
+    w,bs=balls(side,out[side][0],places[k],OPEN,tl); g=w+R3(side,places[k])@G
+    s=(0.2 if side=='right' else -0.2,0.9)
+    return round(float(np.hypot(g[0]-B[0],g[2]-B[1])*1000),1), 'arm line', round(seg(s,(w[0],w[2]),B),1)
+for side in ('right','left'):
+    print(side,'pinch',gb(side,'f2'),[lst(side,'f2',c) for c in (PO,PH,PS)])
+    fl2=np.array([out[side][0]*-0.003,-0.028-0.55*0.019,-0.068])
+    print(side,'whole',gb(side,'f2',fl2),[lst(side,'f2',c,fl2) for c in (PO,FH,FS)])
+print('control, old place (0.25,0.16):', gb('right','flare')[0], gb('left','flare')[0], lst('left','flare',OPEN)[0], lst('right','flare',OPEN)[0])
+for deg in (0,10,14,20,30):
+    places['f2']=(0.240,0.160); print('left pinch turned',deg, lturn('left','f2',deg)[:3], 'right pinch turned',-deg, lturn('right','f2',-deg)[:3])
+print('--- B6316 (3): right whole hand at the flare (240,160), turn 90: each ball against the flare own box 38 x 38 x 200 along z')
+def boxd(c,P,hx,hy,hz):
+    q=np.abs(np.array([c[0]-P[0],c[1],c[2]-P[1]]))-np.array([hx,hy,hz]); return float(np.linalg.norm(np.maximum(q,0))+min(max(q[0],q[1],q[2]),0))
+for side in ('right','left'):
+    fl2=np.array([out[side][0]*-0.003,-0.028-0.55*0.019,-0.068])
+    for nm,c in (('open',PO),('halfway',FH),('fist',FS)):
+        w,bs=balls(side,out[side][0],places['f2'],c,fl2)
+        res=sorted([(round((boxd(cc,places['f2'],0.019,0.019,0.1)-r/1000)*1000,1),n) for n,cc,r in bs])
+        print(side,nm,res[:5])
+    for nm,c in (('pinch open',PO),('pinch shut',PS)):
+        w,bs=balls(side,out[side][0],places['f2'],c)
+        res=sorted([(round((boxd(cc,places['f2'],0.019,0.019,0.1)-r/1000)*1000,1),n) for n,cc,r in bs])
+        print(side,nm,res[:4])

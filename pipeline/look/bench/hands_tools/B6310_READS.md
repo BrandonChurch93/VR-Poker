@@ -49,3 +49,28 @@ No run of the game, no build, no src line. Sums on the sheet GRIP_POINT_SUMS.py 
   differs from my mails and pages. The carries of the shop's and the table's numbers (B6298 (3) to (5),
   B6303 (3), (4), (6)) I cannot set against anything of mine, but for these, which agree: 87.2, 111.0, 84.7,
   56.9, -6.2, 0 of 180.
+
+## B6316 (3) AND (4), 09:33 MT. BY SUM ON THE SAME SHEET AND BY FILE; NO RUN, NO SRC LINE
+SET RIGHT of (5) above: "no line in src picks a hand for a bought thing" held for the scripted hands alone.
+For the mouse's hands src/hands/sources/mouse.ts picks: the hand the mouse is on (s.active: 275 starts on
+the right; 1422 the switch key; 1363, 1384 a press), and the nearer free hand only for the player's own
+things (1342-1345; playersOwn 171-172: glass.You, keys, house card, ranking card, and what playerMoney
+lists, table-port.ts 266-271). A bought thing is not named there; whether a bought roll of quarters is in
+playerMoney's list is NOT READ. So the first table's builder's reading agrees with the file.
+
+(3) The flare at (0.240, 0.160), 96.3 mm from the bottle's middle (my sum agrees with his number). The hand's
+pose reads the place, not the thing's turn (poses.ts 34), so turn 90 changes none of these.
+Controls on the old place (0.25, 0.16) met again: right grip 56.9, left grip 117.5, left least ball -6.2.
+Grip point to the bottle's middle (round 91.0) | least ball against the bottle's outline, open, halfway, shut:
+- right pinch: 65.8, INSIDE the round | -30.8, -30.8, -30.8 (the little finger's knuckle each time).
+- right whole hand: 102.6, outside | +5.9, +5.9, +5.9 (the little finger's knuckle).
+- left pinch: 126.7, outside | +3.4 (thumb's tip), +19.8 (thumb's tip), +38.6 (index knuckle).
+- left whole hand, not asked: 92.6, outside by 1.6 | -32.5, -7.8 (thumb's tip), +2.5 (index knuckle).
+The left pinch turned to the player's right: +7.9 at 10 degrees, +10.0 at 14, +13.6 at 20, +18.6 at 30.
+The right pinch turned to the player's left stays inside the round: 68.2 at 14 degrees, 73.6 at 30.
+NOT SUMMED: the way in and the way down (the grasp pose alone); the source's keep-off is 10 mm
+(scripted.ts 583), which +5.9 and +3.4 are under.
+Side read, same sheet, the hand's balls against the flare's own box (38 x 38 x 200, long side along z at
+turn 90): right whole hand, wrist's ball -17.1 and palm's -7.5 open; ring tip -20.4, middle tip -13.1 at the
+fist's curls. Limits: fixed curls, not the curls grips.ts stops on the thing; the hand reckons the flare as
+a ball of 19 mm (grips.ts 176), as it does the roll.
