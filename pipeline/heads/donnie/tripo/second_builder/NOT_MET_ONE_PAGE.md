@@ -69,6 +69,12 @@ Differences "red by" are by my own subtraction of the tools' numbers. A count is
    read the SIDEBURN'S FOOT (point 1457), 104.1 mm under QH4's lowest moved point of that side, so QH4's places lie in none
    of their boxes (arithmetic, 5:25 PM; my words of 5:05 and 5:10 PM that they read at the temples are taken back). What
    a reader sees: UNKNOWN without a file.
+   Further (5:32 to 5:45 PM, jobs 1162 to 1165; counts in memory, no file): by part, px over 0.25 mm toward his against
+   from his: the temples' 8 points 815 against 142 (26.3) and 3,403 against 553 (13.3); the other 28 points 1,228 against
+   1,334 and 1,424 against 3,321. Above the brows most px that go from his stood behind his and go farther back (854; 1,806;
+   mirrored 871; 2,012) though 179 of his 204 far points there pull out toward the seat; the cause is UNKNOWN. 7 moved
+   points take more px from his than toward in all four seat reads (2550, 2578, 3894, 3905, 4124, 4179, 4222); QH4 WITHOUT
+   those 7 is RED on bar 1 (4 over 3 mm; 3.24 mm) and bar 5 (485 against 482), so no rule is worded on it (B5863 (1)).
 5. FILM EARS. 12 and 8 of his points over 3 mm, greatest 3.41 mm. Rule R by the count: 1 turned over, 2 newly against normals,
    greatest move 1.502 against 1.00 mm, seat red at his left by 1 and 12 px (4:25 AM). A build: rule R on 24 points. Risk: film
    bytes change; a turned triangle.
