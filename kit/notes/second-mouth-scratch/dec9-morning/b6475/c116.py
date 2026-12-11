@@ -140,5 +140,9 @@ if sel.any():
     out('   dark skin points by side of the box\'s middle: picture\'s left %d, picture\'s right %d; the outline stands on box x %s to %s, y %s to %s' % (int((S[sk, 0] < half).sum()), int((S[sk, 0] >= half).sum()), cols[0], cols[-1], min(q[0] for q in colrun.values()), max(q[1] for q in colrun.values())))
     out('   the dark skin points, darkest first (point: colour, ring, box x, picture y), the first 16 of %d: %s' % (len(o), ' | '.join('%d: %.3f, %d, %.0f, %.0f' % (i, v[i], rg[i], S[i, 0], S[i, 1]) for i in o[:16])))
 else: out('   no point under 0.10 inside the box by the fit')
+sk_all = part == 0
+out('THE SKIN\'S POINT COLOURS BY RING over the whole head, no fit (ring: points, least, mean, under 0.10, under 0.50, under 0.90): %s; skin in all: least %.3f, under 0.50: %d, under 0.90: %d of %d' % (' | '.join('%d: %d, %.3f, %.3f, %d, %d, %d' % (q, int((sk_all & (rg == q)).sum()), v[sk_all & (rg == q)].min(), v[sk_all & (rg == q)].mean(), int((sk_all & (rg == q) & (v < 0.1)).sum()), int((sk_all & (rg == q) & (v < 0.5)).sum()), int((sk_all & (rg == q) & (v < 0.9)).sum())) for q in range(1, 9) if (sk_all & (rg == q)).any()), v[sk_all].min(), int((sk_all & (v < 0.5)).sum()), int((sk_all & (v < 0.9)).sum()), int(sk_all.sum())))
+npts = sorted(set(t[2] for t in in13))
+out('THE POINTS NAMED AT THE 91 OUTLINE PX ON THE HEAD\'S DRAW, by _PART (points, under 0.10): %s; the px there read a mean Lum of %.1f with the paint alone' % (', '.join('%s %d, %d' % (PN.get(q, 'part %d' % q), sum(1 for i in npts if part[i] == q), sum(1 for i in npts if part[i] == q and v[i] < 0.10)) for q in sorted(set(part[npts].tolist()))), np.mean([t[4] for t in in13])))
 out('WHAT THIS IS NOT: a count by file with a fit for the place, not a draw. The fit\'s miss is printed. Whether the page multiplies the paint by the point colour is not measured here.')
 done()
