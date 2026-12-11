@@ -147,6 +147,15 @@ async function readTier(tier: Tier): Promise<Read> {
     for (let i = 0; i < 60; i++) {
       try { await fetch(`http://127.0.0.1:${port}/`); break; } catch { await new Promise((r) => setTimeout(r, 300)); }
     }
+    // SCRATCH PRINT (B6035 (5), lead, Dec 10, 2026, 9:48 PM MT: "The print beside the dots' row that says whether the GL it ran on turns a sample's depth: yes, on
+    // scratch, a print with no bar."): before the game's page opens, on a blank page of this same browser. No bar; no row reads it.
+    {
+      const ctx0 = await browser.newContext(); const blank = await ctx0.newPage();
+      try {
+        const behind = (await blank.evaluate(`(${GL_TURN})(false)`)) as GlTurn | null; const front = (await blank.evaluate(`(${GL_TURN})(true)`)) as GlTurn | null;
+        console.log(glTurnSaid(behind, front));
+      } catch (e) { console.log(`[fardots] the GL this ran on: the print could not be made (${String(e).slice(0, 160)})`); } finally { await ctx0.close(); }
+    }
     /* eslint-disable @typescript-eslint/no-explicit-any */
     const stills = async (body: Buffer, off: boolean, pose: boolean): Promise<Still[]> => {
       const ctx = await browser.newContext({ viewport: { width: W, height: H } });
@@ -182,7 +191,8 @@ async function readTier(tier: Tier): Promise<Read> {
             const posed = (s: any, part: ArrayLike<number> | null): void => {
               const g = s.geometry; const n = g.attributes.position.count as number; const P = new Float32Array(n * 3); s.updateWorldMatrix(true, false); const v = s.position.clone();
               for (let i = 0; i < n; i++) { s.getVertexPosition(i, v); v.applyMatrix4(s.matrixWorld); P[i * 3] = v.x; P[i * 3 + 1] = v.y; P[i * 3 + 2] = v.z; }
-              meshes.push({ name: s.name as string, world: b64(P), index: b64(Uint32Array.from(g.index.array as ArrayLike<number>)), part: part ? b64(Float32Array.from(part)) : null });
+              // SCRATCH READ (B5995 (4a)): the mesh's own place in the room and the shapes' weights as the page holds them at this tick go into the record
+              meshes.push({ name: s.name as string, world: b64(P), index: b64(Uint32Array.from(g.index.array as ArrayLike<number>)), part: part ? b64(Float32Array.from(part)) : null, matrixWorld: Array.from(s.matrixWorld.elements as ArrayLike<number>), weights: Array.from((s.morphTargetInfluences ?? []) as ArrayLike<number>), names: s.morphTargetDictionary ?? null } as any);
             };
             for (const sc of (w.__seen as any[]).filter((x) => x && x.isScene)) sc.traverse((root: any) => {
               if (root.name !== "donnie.built") return;
@@ -304,6 +314,8 @@ async function readTier(tier: Tier): Promise<Read> {
           if (!a.meshes.some((m) => m.part)) throw new Error(`the page gave no head mesh with its parts at tick ${a.tick}`);
           fs.writeFileSync(poseFile, JSON.stringify({ eye: EYE, aim: a.aim, fov: FOV, W, H, px: pxs, dots: d.dots.map((p) => [p.x, p.y]), meshes: a.meshes }));
           const before = JSON.parse(execFileSync("python3", ["-B", path.join(ROOT, "pipeline/mouth/piece_before_skin.py"), poseFile], { encoding: "utf8", maxBuffer: 1 << 26 })) as Before;
+          // SCRATCH READ (B5995 (4a)): the record of this tick is kept where DONNIE_FARDOTS_KEEP names a folder; nothing else of the test is changed
+          if (process.env.DONNIE_FARDOTS_KEEP) { fs.copyFileSync(poseFile, path.join(process.env.DONNIE_FARDOTS_KEEP, `${tier}.${path.basename(poseFile)}`)); fs.writeFileSync(path.join(process.env.DONNIE_FARDOTS_KEEP, `${tier}.before.${way}.${a.tick}.json`), JSON.stringify(before)); }
           fs.rmSync(poseFile, { force: true }); d.showsAt = [];
           // B3954 (4), clause (c): a piece of the dots left whose every px holds a gap point is the lips' slit, and counts as the opening
           for (const p of d.dots) p.gap = before.slit.find((q) => q.x === p.x && q.y === p.y)?.gap ?? 0;
@@ -323,6 +335,48 @@ async function readTier(tier: Tier): Promise<Read> {
     fs.rmSync(pair.dir, { recursive: true, force: true });
   }
 }
+
+// SCRATCH PRINT (B6035 (5)), no bar. THE GL'S OWN TURN. Measured on a blank page beforehand (Dec 10): the swiftshader, with a multisample store, reads a triangle's
+// depth at a sample's place turned over in x (its PixelRoutine takes x MINUS the sample's offset); Mesa's llvmpipe does not. Drawn here into a 4-sample store 64 px
+// square: a grey sheet at depth 0; a red strip 0.4 px wide (a px's right part) wholly BEHIND the sheet, its depth plane sloped 1 a px so that it is NEARER than the
+// sheet at the place turned over in x ("turned", column 10) and, with the slope the other way, farther there ("control", column 20); and with "front" the same strip
+// wholly BEFORE the sheet ("before", column 10), which every GL must show. Counted: of 32 px of the column, how many are not the sheet's grey.
+interface GlTurn { renderer: string | null; given: number; turned: number; control: number }
+const GL_TURN = `function (front) {
+  var N = 64, c = document.createElement("canvas"); c.width = N; c.height = N; var gl = c.getContext("webgl2", { antialias: false }); if (!gl) return null;
+  var e = gl.getExtension("WEBGL_debug_renderer_info"), renderer = e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : null;
+  var sh = function (t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }, p = gl.createProgram();
+  gl.attachShader(p, sh(gl.VERTEX_SHADER, "#version 300 es\\nin vec3 a; void main(){ gl_Position = vec4(a, 1.0); }"));
+  gl.attachShader(p, sh(gl.FRAGMENT_SHADER, "#version 300 es\\nprecision highp float; uniform vec4 c; out vec4 o; void main(){ o = c; }"));
+  gl.bindAttribLocation(p, 0, "a"); gl.linkProgram(p); gl.useProgram(p);
+  var fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+  var col = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, col); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, 4, gl.RGBA8, N, N);
+  gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, col);
+  var dep = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, dep); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, 4, gl.DEPTH_COMPONENT24, N, N);
+  gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, dep);
+  var given = gl.getRenderbufferParameter(gl.RENDERBUFFER, gl.RENDERBUFFER_SAMPLES);
+  gl.viewport(0, 0, N, N); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LESS); gl.clearColor(0, 0, 1, 1); gl.clearDepth(1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+  var nd = function (v) { return 2 * v / N - 1; };
+  var quad = function (x0, y0, x1, y1, zl, zr, rgba) {
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([nd(x0), nd(y0), zl, nd(x1), nd(y0), zr, nd(x0), nd(y1), zl, nd(x0), nd(y1), zl, nd(x1), nd(y0), zr, nd(x1), nd(y1), zr]), gl.STATIC_DRAW);
+    gl.uniform4fv(gl.getUniformLocation(p, "c"), rgba); gl.drawArrays(gl.TRIANGLES, 0, 6);
+  };
+  quad(0, 0, N, N, 0, 0, [0.5, 0.5, 0.5, 1]);
+  var n_ = front ? -0.42 : 0.02, f_ = front ? -0.02 : 0.42, red = [1, 0, 0, 1];
+  quad(10.55, 8, 10.95, 40, n_, f_, red); quad(20.55, 8, 20.95, 40, f_, n_, red);
+  var out = gl.createFramebuffer(); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, out); var oc = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, oc);
+  gl.renderbufferStorage(gl.RENDERBUFFER, gl.RGBA8, N, N); gl.framebufferRenderbuffer(gl.DRAW_FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, oc);
+  gl.bindFramebuffer(gl.READ_FRAMEBUFFER, fb); gl.blitFramebuffer(0, 0, N, N, 0, 0, N, N, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+  gl.bindFramebuffer(gl.READ_FRAMEBUFFER, out); var px = new Uint8Array(N * N * 4); gl.readPixels(0, 0, N, N, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  var colN = function (x) { var n = 0; for (var y = 8; y < 40; y++) { var i = (y * N + x) * 4; if (Math.abs(px[i] - 128) > 8 || Math.abs(px[i + 1] - 128) > 8 || Math.abs(px[i + 2] - 128) > 8) n++; } return n; };
+  return { renderer: renderer, given: given, turned: colN(10), control: colN(20) };
+}`;
+const glTurnSaid = (behind: GlTurn | null, front: GlTurn | null): string => {
+  if (!behind || !front) return "[fardots] the GL this ran on: no webgl2 on the blank page; whether it turns a sample's depth over in x: not read";
+  const answer = front.turned === 0 ? "not read (the strip before the sheet does not show: the print is blind here)" : behind.control !== 0 ? "not read (the control shows)" : behind.turned > 0 ? "yes" : "no";
+  return `[fardots] the GL this ran on: ${behind.renderer ?? "not named"}; a store asked 4 samples holds ${behind.given}; a strip behind a sheet whose depth is nearer at the sample's place turned over in x shows at ${behind.turned} of 32 px, its control at ${behind.control} of 32, the same strip before the sheet at ${front.turned} of 32; THIS GL TURNS A SAMPLE'S DEPTH OVER IN X: ${answer} (a print, no bar)`;
+};
 
 const reads = new Map<Tier, Promise<Read>>();
 const of = (tier: Tier): Promise<Read> => {
