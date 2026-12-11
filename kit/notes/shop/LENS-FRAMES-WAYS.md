@@ -5394,3 +5394,33 @@ TICK 24: the least against glass.You 10.3 mm, by the wrist at (0.2272, 0.8354, 0
 **Nothing mended.**
 
 **Reds by name, unchanged:** the seam row at 2 of 180, the three overframe rows, flareglow (c), P15 on both tiers; on scratch only, the four bottle rows.
+
+## 110. As found: the hand holds nothing where the world's wrist stands high (a forecast fell). In words: the ball of the left hand's flare on f0aca6de, and the source's hand against the table's top (10:58 AM MT)
+
+**The read of section 109 on 1c6baf8b as found.** MEASURED (`npx tsx /tmp/fg/lv/cfg/asked3.mts`, on 1c6baf8b checked out with no branch, exit 0, 133 s, error file 0 bytes, 2,731 lines, the tree's status 0 after; run after section 109 was pushed, e9371955).
+
+- L1 MET, the control: the print less its MORE3 and SUM3 lines is byte for byte asked2.mts's (diff exit 0, 1,821 lines).
+- L2 FELL: in the 42 starts in which the world's wrist stands over 5 mm above the source's the hand holds nothing at the end of the tick before the phases' hold tick, in 42 of 42, and it holds no thing other than the one asked for on any tick of the read (in 900 of 900). The forecast said the glass in at least 30.
+- L3 in two parts: the glass is first tipped before the phases' hold tick in 58 of 58 (15 to 27 ticks before; bottle rocket 17 to 24, darts 15 to 25, quarters 18 to 27, flare 16 to 26): MET. Its own record says no hand holds it on that tick in 58 of 58: FELL (forecast at least 30 held).
+- So no thing in the hand holds the world's hand up. What does is UNKNOWN still.
+
+**The hands' builder's asks (the lead's B6342, 3), answered direct at 10:56 AM MT with a copy to the lead.** From what was on disk: the dart start's ball (the wrist's) and the dart's place on tick 22; the left hand's flare: all 90 seeds, the first reach's end tick (32 to 48 by seed), the way down; the prints' paths and commit. The ball of the left hand's flare was not on disk: UNKNOWN; the read below is for it.
+
+**Two reads, read-only, in words before they run, one process at a time.**
+
+(a) On f0aca6de: `npx tsx /tmp/fg/lv/cfg/flare40.mts`: the one-start read of the dart (dart46.mts) set to the flare, the left hand, seed 1987, ticks 38 to 42, against the whiskey bottle, the left hand's watch balls with the others as tests/shop.reachend.print.ts has them. Seconds; no build.
+
+- N1, THE CONTROL, good trust: on tick 40 the least is -6.2 mm against the whiskey bottle, as both prints say of this start.
+- N2, low trust: the ball is a finger's tip. (The hands' builder's sum, carried by the lead in B6311 4, is the thumb's tip; my like forecast for the dart fell.)
+
+(b) On 1c6baf8b: `npx tsx /tmp/fg/lv/cfg/asked4.mts`: asked3.mts with its lines unchanged and one line more a start (MORE4): at the end of the tick before the phases' hold tick, a hand set at the wrist the source gave, with the world's pinch and curl, and how far its lowest ball lies under the table's top (the felt, or the rail past the felt's radius), which ball; the source's wrist's height over the felt; the thing asked for's own up axis and its height from where it lay at the asking.
+
+- M1, THE CONTROL, good trust: the print less its MORE4 and SUM4 lines is byte for byte asked3.mts's (2,731 lines).
+- M2, low to medium trust: in the 42 the lowest ball of a hand set at the source's wrist lies under the table's top by the world's wrist's rise, to 2 mm, in at least 35; in the other 858 it lies no more than 2 mm under.
+- M3, low trust: in the 42 the thing asked for no longer stands as it stood at the asking (its own up axis under 0.9 of straight up) in at least 25.
+
+**Limits.** The balls are my copy (handPoints and the HAND radii, as the reach-end tool has them), not the system's own points (`handColliderOffsets` is not exported), and the system's keep-out is not called. If M2 falls the cause stays UNKNOWN and I say so.
+
+**Nothing mended.**
+
+**Reds by name, unchanged:** the seam row at 2 of 180, the three overframe rows, flareglow (c), P15 on both tiers; on scratch only, the four bottle rows.
