@@ -1,0 +1,17 @@
+line16_before_words.txt -- words and a forecast, written 1:17:54 AM MT, Friday December 11, by /root/vince_head_second, BEFORE the tool's
+second form exists. No. 1 of next_reads_sheet.txt: LINE 16 on THE FILM BEFORE (my game tree's public/assets/men/vince-head.film.glb,
+blob ce2108cb..., the film of the pair before "lower four"). By that file alone, read only ("rb"); lip_shade.py NOT run; no file made;
+no draw, no test, no bar. The game tree is not written (its status printed after).
+
+THE READ. line16_rule_read2.py = line16_rule_read.py with two changes and no other: the film's path is its one word (default the
+placed film), and colours print as plain numbers. Pushed before its run; under the cap; SIZED by the first form (0.2 s, 64 MB).
+It also prints point 5830's place and whether the points' count and the placed film's are one (so that "5830" is the same point).
+
+FORECAST (written now; nothing read):
+ X1. The film before holds 28,273 points in the head's mesh, as the placed film does.
+ X2. On the film before the rule gives the factor to point 5830 too, and 5830 holds (157, 52, 44) there too (the list named the
+     same one point, 5830, on the film before).
+ X3. Its jawOpen move in y on the film before is within 0.05 thousandths of the placed film's -3.772 ("lower four" did not move it).
+ X4. S is 423 there too, 422 of them at (13, 4, 4) or (20, 20, 20).
+ If X3 fails, "lower four" changed the move and is the step that left 5830 on the shading side; if X3 holds, the step lies before
+ the film before, beyond what I hold.
