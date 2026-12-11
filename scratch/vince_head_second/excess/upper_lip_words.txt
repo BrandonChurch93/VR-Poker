@@ -1,0 +1,37 @@
+upper_lip_words.txt -- the words of the read upper_lip, written before its tool exists and before any number of it is read.
+By /root/vince_head_second. A read by files and kept stills alone: the export's src/world/lights.ts (text; not my clone; not changed), the
+placed pair's two glb files in my clone (85a2bb58; read, not changed), and the prints of my earlier reads. No make, no draw, no build, no
+test. NO BAR; no row is judged by it; nothing is mended.
+
+WHY: addendum AF saw, in line 1498 of the export's lights.ts, a block that ADDS light by the rest place of a point: from a lower edge in y
+upward (ulYLo = mix(-0.092, -0.105, ulCorner), full at ulYLoIn = mix(-0.080, -0.085, ulCorner)), ending between y -0.068 and -0.060, in x
+by smoothstep(0.068, 0.042, |x|), in z by smoothstep(0.020, 0.048, z), with a gain mix(0.340, 1.0, ulCorner), ulCorner = smoothstep(0.024,
+0.038, |x|), times a term of the normal (ulDown) and hfShadow. Addendum AE has the lips' line at rest y -0.1054 (rough), -0.1052 (film).
+Addendum AA and AB read a fall of the light's share k/k_s in the rows just over the line (0.538 to 0.581 by the middle) against the rows
+further up. The question: does the written lower edge of this added light lie OVER the rows of the band, so that the rows just over the
+line get none of it and the rows above get it?
+
+WHAT IT TAKES IN: lines 1495 to 1499 of the export's lights.ts (printed whole, with numbers); the glb's POSITION at each sample of the
+columns' rows (the same PREP and the same joining as box_reach_read.py; close view; rough and film, one run each); the row's middles of k/k_s
+from my band_dark outputs if they hold them by row (if they do not, the tool says so and prints none).
+
+WHAT IT GIVES OUT:
+(0) lines 1495 to 1499 whole; whose block line 1498 is, by the line before it, is MY READING and said as such.
+(1) by row from 60 px over the line to 12 px under it: the middle over the columns of the rest y, and of the block's rest-place part
+    R = ulX * ulY * ulZ * ulGain (the part of ulMask written by rest place alone; ulDown and hfShadow are LEFT OUT and said: they need the
+    posed normal and the lamp's light, which I do not hold by rule on one px), and the share of the row's px with R over 0.05.
+(2) the row nearest the line (counting up from it) whose middle of R is over 0.05, and the row whose middle is over half of the greatest
+    row middle; beside them the lit stills' band over the line (8.0 px rough, 7.0 px film) as my earlier prints have it.
+(3) by column thirds (left, middle, right of the 170 columns): the same two rows, since the edge is written lower at the corners.
+
+WHAT WOULD COUNT, written before any number:
+L1: R's row middle is under 0.05 in every row from the line up to at least the band's width (8 rows rough, 7 rows film), and over 0.05 in
+    some row above within 60 px. Then BY THE FILE'S NUMBERS the added light's written edge lies over the band: the rows of the band get
+    none of its rest-place part and rows above them do. This NAMES a written step that can give a fall of light just over the line; how much
+    of k's fall it gives is NOT measured by this read (ulDown, hfShadow and uHeadFeltLamp are left out): UNKNOWN.
+L2: R's row middle is over 0.05 within the band's rows. Then the block reaches into the band and is not an edge over it; L1 is NOT so.
+L3: R's row middle is under 0.05 in every row from the line to 60 px over it. Then the block does not reach the columns' rows at all by
+    the file's numbers.
+L4: other, said in words.
+The assumption of addendum AE is carried (the page's position is the glb's POSITION; AF: P1 by the shader's text, the loader UNKNOWN).
+The file is the light's owner's; I name nothing to him; the lead rules whose it is.
