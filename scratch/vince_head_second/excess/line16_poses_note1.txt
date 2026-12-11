@@ -1,0 +1,24 @@
+line16_poses_note1.txt -- dated note, written 1:57:09 AM MT, Friday December 11, by /root/vince_head_second, after reading
+not_met_table.line16_poses.print.txt whole on screen in earlier commands (66 lines, 12,984 B). Forecast against read. It rules nothing.
+
+READ (MEASURED, from the close camera, the placed film, depth among the head and the two balls alone; stick, body, room not laid):
+ (d) the record of D2.r04 (no still, so no check of camera and pose): places whose nearest surface is a triangle of point 5830:
+     0 under the middle, A, B and the 64; share 0.0000. Covered with no depth tested by the 64: 805 places in 28 px.
+ (e) MIXED (the smile's 15 shapes of drawB's row at the head's place of the laugh's record): 0 under all four; share 0.0000.
+     Covered by the 64: 1,734 in 51 px. The row's px against my projection: 27.177 px apart (27.177 x 0.357 mm = 9.70 mm).
+ (f) MIXED (the 13 shapes of the speech C6.07 at tick 14 of drawB's row at the head's place of the kept rest record): 0 under all
+     four; share 0.0000. Covered by the 64: 522 in 23 px. The row's px against my projection: 5.194 px apart, all of it in y
+     (x differs by 0.00 at the five points) (5.194 x 0.353 mm = 1.83 mm).
+ Because both checks are over 0.5 px, (e) and (f) are NOT the poses of those two stills: they are the stills' shapes on a head
+ standing elsewhere, and no colour of either still was used. What the count says of the stills themselves: UNKNOWN.
+
+FORECAST AGAINST READ.
+ D1 (0 at (d), (e), (f), under every pattern; share 0.0000): HELD.
+ D2 (the px check over 0.5 px at both, 1 to 30 px): HELD (27.177 and 5.194).
+ D3 (covered by the 64: 300 to 4,000 at each pose): HELD (805, 1,734, 522).
+ Sizes: print under 14 kB: 12,984 B, held. Memory 500 to 600 MB: 527, held. Time 1 to 5 s: 1.5 s, held. Root 1,666 MB before
+ and after the run by the print's own lines; the two records in /dev/shm removed (the print's line 64 and its last line: 0 left).
+
+WHAT STANDS. Line 16 stays NOT MET on film by name with the lead's words of B6103 (3). Poses read for point 5830 so far, each
+0 places: from the seat the rest, the laugh, the cards; from the close camera the rest, the laugh, the cards, D2.r04 and the two
+mixed poses above. NOT READ: every other pose; the drawer's own 16 places; the rough (the point is of the film).
