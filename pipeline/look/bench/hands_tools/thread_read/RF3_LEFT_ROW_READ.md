@@ -395,3 +395,10 @@ wave, which I left out). The share of the rise, 0.017 to 0.039: held (0.024 to 0
 So one step of the page holds a part of three red lines on the LEFT cuff, all MEASURED in the mesh: (RF3)'s first row (the cloth
 1.13 times as long), the rows' place from the hem (0.012 and 0.021 W), and the hem's seen line's rise (about 5 px of 35.9). It
 holds none of the right cuff's, and on no line is it the whole of the difference from the copies.
+
+## 21. Which standing tests read the left cuff's cloth as the page seats it: forecast, 00:32 MT, before the files are read (no test run, no file edited)
+
+Forecast: 4 to 8 test files under tests/ name the draw forward or its numbers (CUFF.lipRestM, CUFF.lipSideM, CUFF.blendM, the lip
+"drawn forward", cuffLip) or read the left cuff's cloth after the page has made the hand ready. At least one holds a number on the
+lip's place over the watch. None holds the distance between the cloth's rings behind the lip, or the twins' distance in the mesh.
+tests/hands.cuff-stitch.test.ts reads the sheet alone and not the mesh.
