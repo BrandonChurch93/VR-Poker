@@ -1,0 +1,31 @@
+r36, by files alone, no draw (B6118 (3)). Read 2:27:58 AM MT Dec 11, 2026 (clock read). MEASURED: python3 -B r36.py (words first b6118/r36.words.txt 09d03e8f; the tool's own
+fault, a wrong name of glbio's reader, put right at 4ead3005 before the read ran whole).
+(a) THE FIT FILES, the tip bfa3d3fa then bcbbbe7c:
+   teethEndsShade.film.left: no such key | [[11.0, 1.0], [17.5, 0.83], [26.7, 0.53]]
+   teethEndsShade.film.right: no such key | [[11.0, 1.0], [17.7, 0.66], [26.5, 0.45]]
+   upperRow.edgeByTier.film: no such key | {"underMm": 1.6, "teeth": 6, "notchMm": 0.6, "wideMm": 0.8, "stepMm": 1.2, "flatMm": 0.0}
+   upperRowWideIn.film: {"mouthSmileLeft": 1.19, "mouthSmileRight": 1.19} | {"mouthSmileLeft": 1.19, "mouthSmileRight": 1.19}
+   upperRow.rootsByTier.film: no such key | {"fromMm": 3.0, "k": 1.4, "across": {"fromMm": 5, "toMm": 15, "upMm": 1.5}}
+   upperShiftMmByTier.film: no such key | [0, -2.25, 0]
+(b) THE PAINT THE FILES HOLD on the upper teeth's points (COLOR_0, Lum 0.2126, 0.7152, 0.0722), at rest, by the points' place across the row:
+   the tip's film db9ba1f1: 804 points, the row 66.9 mm wide on axis 0. End sixth at the low side 0.558, middle third 0.614, end sixth at the high side 0.566: 0.909 and 0.922 of the middle. Outermost 8 in 100: 0.942 and 0.949 of the middle.
+   bcbbbe7c's film 1b847a62: 804 points, the row 66.9 mm wide on axis 0. End sixth at the low side 0.381, middle third 0.614, end sixth at the high side 0.320: 0.621 and 0.521 of the middle. Outermost 8 in 100: 0.560 and 0.471 of the middle.
+   the two files point by point (the same 804 points in the same order, by count alone): moved more than 0.05 mm: 804 points, the most 3.77 mm; paint differs by more than 0.01: 555 points.
+(c) THE LOWER EDGE BY FILES, in the page's pose (c98.py's reader), the page's own rule for the level run (neighbouring columns whose last tooth px stands on one y):
+   the tip's film db9ba1f1: outline 2700 px in 132 columns (the page 2718 in 132). CHECK met. Level run 17 px from page x 823 at y 552 (the page: 17 px). The ends' height: 19.9 and 20.6 px over a middle of 19.8: 1.003 and 1.040.
+   bcbbbe7c's film 1b847a62: outline 2400 px in 132 columns (the page 2379 in 132). CHECK met. Level run 10 px from page x 786 at y 550 (the page: 13 px). The ends' height: 15.5 and 16.8 px over a middle of 20.8: 0.744 and 0.807.
+MY FORECAST against the read: (c) the check met on both: as said. The tip's level run 17 px, the page's own 17 and at the page's own place (page x 823): as said.
+  The ends' height, the tip 1.003 and 1.040, bcbbbe7c 0.744 and 0.807: as said. MISSED: bcbbbe7c's level run by files 10 px at page x 786 where the page reads 13 at
+  page x 827; I said 11 to 15. So by files I name no place of bcbbbe7c's run. MISSED: the tip's end paint 0.909 and 0.922, I said 0.93 to 1.05. MISSED: bcbbbe7c's
+  high side 0.521, I said 0.60 or more.
+WHAT IT SAYS BESIDE THE THREE ROWS, files alone, the light not read:
+  Row 3 (the end bands' light; the page: the tip's film 0.908 and 0.869, bcbbbe7c's 0.827 and 0.701; bars 0.84 and 0.72): the paint the files hold on the end sixths
+    of the upper teeth stands 0.909 and 0.922 of the middle's on the tip's film and 0.621 and 0.521 on bcbbbe7c's; the middle third's paint is 0.614 on both.
+    The key teethEndsShade.film stands in bcbbbe7c's fit and not in the tip's.
+  Row 4 (the level run; the page: 17 px against 13; bar 14): the tip's lower edge by files runs level for 17 px from page x 823, as the page reads it.
+    The key upperRow.edgeByTier.film (6 teeth, notch 0.6 mm, step 1.2 mm) stands in bcbbbe7c's fit and not in the tip's. bcbbbe7c's run by files: 10 px, my check of
+    its place missed.
+  Row 6 (the light's fall into the corners; the page: 0.905 and 0.822 against 0.736 and 0.614; bars 0.78 and 0.75): the paint on the outermost 8 in 100 of the
+    row's points stands 0.942 and 0.949 of the middle's on the tip's film and 0.560 and 0.471 on bcbbbe7c's. The same key, teethEndsShade.film.
+  Besides: every one of the 804 points stands elsewhere in the two files (the most 3.77 mm); the tip's ends are as tall as its middle and bcbbbe7c's are 0.744 and
+    0.807 of it. How much of rows 3 and 6 is the paint and how much the ends' height and place under the lamps: UNKNOWN; the light is not read by files.

@@ -101,4 +101,13 @@ H. THE TIP'S FILM BY THE PAGE, put on 2:13:56 AM MT Dec 11, 2026 (clock read), b
   the row 0.828 against 0.795 where the copy's is 0.735). Red on both and nearer its bar on bcbbbe7c's: 1, 7, 8, 15. Rows 5, 9 and 12 are red on both by different
   numbers, and I name no nearer side without the bars beside me. E's item 5 stands as written (my page file carried brings its red rows onto the line). H adds
   one thing to it: by the same file the tip's film reads 11 of the 16 red, so the swap of the film file itself turns no page row from green to red.
+  ROWS 3, 4 AND 6, BY FILES ALONE AND NO DRAW (B6118 (3); put on %s MT Dec 11; MEASURED: python3 -B r36.py; print b6118/r36.out). What in the tip's film differs
+  from bcbbbe7c's at the places those rows read:
+   3 | the paint the files hold on the end sixths of the upper teeth: the tip's film 0.909 and 0.922 of its middle's; bcbbbe7c's 0.621 and 0.521. The middle
+     | third's paint 0.614 on both. The key teethEndsShade.film is in bcbbbe7c's fit and not in the tip's.
+   4 | the tip's lower edge by files runs level for 17 px from page x 823, as the page reads it. The key upperRow.edgeByTier.film (6 teeth, notch 0.6 mm,
+     | step 1.2 mm) is in bcbbbe7c's fit and not in the tip's. bcbbbe7c's own run by files reads 10 px against the page's 13: my check of its place missed.
+   6 | the paint on the outermost 8 in 100 of the row's points: the tip's film 0.942 and 0.949 of its middle's; bcbbbe7c's 0.560 and 0.471. The same key.
+  Besides: all 804 points of the upper teeth stand elsewhere in the two files (the most 3.77 mm); the ends stand 1.003 and 1.040 of the middle's height on the
+  tip's film and 0.744 and 0.807 on bcbbbe7c's. The light is not read by files: how much of rows 3 and 6 is paint and how much shape under the lamps is UNKNOWN.
   UNKNOWN still: the tip's rough by the page; the tip's film under the tip's own tree; a graphics card's draw of any row.
