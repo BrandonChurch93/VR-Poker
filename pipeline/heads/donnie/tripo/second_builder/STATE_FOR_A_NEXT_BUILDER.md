@@ -2011,3 +2011,10 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   sums added again. Wrong word 46 (kinds counted by hand). The
   799 of B6580 (4) are points the peak MOVES; 849 rest in the
   box. Forecasts 159 cells, 49 not held, 2 not judged.
+- 4:48 PM MT Dec 11: 4:45 PM mail sent (in MAILS_SENT.md). After
+  it: the (4) paper's lines 1 to 1024 checked: 461 of 663 found
+  in b6437 (H1 held), 582 of 663 with the older records its
+  lines name; the 202 not found parted by a second tool
+  (93894815f): Q1, Q2 fell, H2 held as far as read; products
+  multiplied again. No wrong count met. Forecasts 165 cells, 51
+  not held, 2 not judged. Next mail 5:10 PM.

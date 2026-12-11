@@ -1328,3 +1328,45 @@ ones). Forecast:
   guessed end, a bar, a line of code or a constant of the
   format, or a number of a paper (NOT_MET.md) named on its line.
 H2 is judged from Q2 and from a reading of the "other" hits.
+
+## The 202 found in none: the read (4:48 PM MT). Q1 FELL, Q2 FELL; H2 held
+
+Second tool at 93894815f, committed before its run; record
+b6437/b6551_the_202_found_in_none_sought_as_sums_products_
+shares_and_in_other_records.json (1,855 other records read).
+- of the 202: a product of a number near it 31; a sum or
+  difference 40; a share 6; a leaf of a record outside b6437
+  85; none of these 40.
+- Q1 FELL by one: 40 pass none; I forecast under 40.
+- the 40 by kind (counted by tool from the record's lines): 19
+  are a forecast's guessed ends; 7 are products or a difference
+  of mine whose parts stand farther than 8 lines off; 8 are the
+  texture's sums of 3:4x PM; 2 are NOT_MET.md's (13,088 and
+  5,134, found there at lines 1079 and 1081); 2 are the 13,605
+  named there as a line of my own; 1 is an "about" (57,000); 1
+  is a blob's name. Q2 FELL as I worded it: 18 of the 40 (the 7,
+  the 8, the 2 and the 1) are sums or own lines, kinds I did not
+  list.
+- the 7 and the 8 multiplied again now by a line of my own, NOT
+  a committed reader: 1,951, 47,577, 20,504, 158,537, 165,259
+  and 84,212 rows x 14 B give 27,314; 666,078; 287,056;
+  2,219,518; 2,313,626; 1,178,968; 228,228 - 90,224 = 138,004;
+  12,499 points x 16 B x 67 shapes = 13,398,928 and twice that
+  26,797,856; 6,785 x 16 x 57 = 6,187,920 and twice that
+  12,375,840. Each agrees with what the paper writes.
+- a read with no forecast, named so: the first tool again on
+  lines 1 to 1024 with the older records the lines name beside
+  mine (his shape_normal_rows_count.json, normals_in_shapes_
+  trial_rough_sha256_9bc81f9f_not_landed.json and normal_trial_
+  eight_shapes_rough_not_landed_px_outside_the_opening.json, all
+  three his before 2c1ff4ebe and not changed since; my trial_z1_
+  and trial_z2_ records): 582 of 663 found (87.8 in 100), 81
+  not; record b6437/b6551_check_of_the_4_papers_lines_1_to_1024_
+  with_the_older_records_its_lines_name.json.
+- H2 held as far as read: no number met here is a count that a
+  record holds under another value. Limits, said plainly: an
+  "other" hit may be by chance (1,855 records) and the 85 were
+  not each read in the record their line names; line 766's
+  3,000 was not sought in its record: NOT READ. A found number
+  may still stand by the wrong words (the 799's case).
+Forecasts in all: 165 cells, 51 not held, 2 not judged.
