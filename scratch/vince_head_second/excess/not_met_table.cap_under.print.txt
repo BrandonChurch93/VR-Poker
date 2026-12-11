@@ -1,0 +1,68 @@
+cap_under.print -- the read of cap_under_words.txt by cap_under_read.py (both pushed before the run). By /root/vince_head_second. Written 9:37:38 PM MT; the clock read after the run said 9:37:25 PM. Under ulimit -v 3000000, python3 -B; exit 0; stderr 0 B; nothing ran beside it. Kept stills alone: no draw, no test. NO BAR IS OFFERED; it rules nothing. No line is cut.
+cap_under_read.py: close rest stills, columns x 488..657, the line's row taken as y 470; bands of 8 rows; 8-bit lum after the page's curve (not a light's share).
+== rough: band (rows from the line; minus is over it) | lum middle asis | lum middle cap0 | middle of the px's ratio asis / cap0 | px left out (cap0 lum under 1) | px of the band that differ
+   rows  -88 to  -81 |  106.6 |  117.1 | 1.000 | 0 | 644 of 1360
+   rows  -80 to  -73 |  122.3 |  122.8 | 1.000 | 0 | 494 of 1360
+   rows  -72 to  -65 |  129.1 |  129.2 | 1.000 | 0 | 319 of 1360
+   rows  -64 to  -57 |  130.1 |  130.1 | 1.000 | 0 | 10 of 1360
+   rows  -56 to  -49 |  131.5 |  131.5 | 1.000 | 0 | 0 of 1360
+   rows  -48 to  -41 |  134.9 |  134.9 | 1.000 | 0 | 0 of 1360
+   rows  -40 to  -33 |  139.2 |  139.2 | 1.000 | 0 | 0 of 1360
+   rows  -32 to  -25 |  146.2 |  146.2 | 1.000 | 0 | 11 of 1360
+   rows  -24 to  -17 |  136.8 |  137.0 | 1.000 | 0 | 592 of 1360
+   rows  -16 to   -9 |  103.8 |  114.1 | 0.902 | 0 | 1329 of 1360
+   rows   -8 to   -1 |   74.0 |  104.5 | 0.709 | 0 | 1360 of 1360
+   rows    0 to    7 |  152.5 |  152.7 | 1.000 | 0 | 398 of 1360
+   rows    8 to   15 |  152.1 |  152.1 | 1.000 | 0 | 7 of 1360
+   rows   16 to   23 |  115.0 |  116.8 | 0.998 | 0 | 710 of 1360
+   rows   24 to   31 |   95.6 |  114.3 | 0.889 | 0 | 1351 of 1360
+   rows   32 to   39 |   83.3 |  108.7 | 0.746 | 0 | 1360 of 1360
+   rows   40 to   47 |   86.2 |  113.1 | 0.752 | 0 | 1360 of 1360
+   rows   48 to   55 |   90.9 |  116.1 | 0.768 | 0 | 1359 of 1360
+   rows   56 to   63 |   97.1 |  117.6 | 0.820 | 0 | 1342 of 1360
+   rows   64 to   71 |  117.8 |  123.6 | 0.960 | 0 | 1140 of 1360
+   rows   72 to   79 |  134.4 |  134.5 | 1.000 | 0 | 232 of 1360
+   rows   80 to   87 |  141.5 |  141.5 | 1.000 | 0 | 0 of 1360
+   rows   88 to   95 |  153.3 |  153.3 | 1.000 | 0 | 0 of 1360
+   rows   96 to  103 |  162.1 |  162.1 | 1.000 | 0 | 0 of 1360
+   rows  104 to  111 |  165.4 |  165.4 | 1.000 | 0 | 0 of 1360
+   rows  112 to  119 |  167.1 |  167.1 | 1.000 | 0 | 0 of 1360
+   rows  120 to  127 |  160.6 |  160.6 | 1.000 | 0 | 0 of 1360
+   rows  128 to  135 |  148.6 |  148.6 | 1.000 | 0 | 0 of 1360
+   rows  136 to  143 |  144.6 |  144.6 | 1.000 | 0 | 45 of 1360
+   rows  144 to  151 |  136.9 |  139.5 | 0.992 | 0 | 1122 of 1360
+   rows  152 to  159 |  122.6 |  134.7 | 0.936 | 0 | 1360 of 1360
+== film: band (rows from the line; minus is over it) | lum middle asis | lum middle cap0 | middle of the px's ratio asis / cap0 | px left out (cap0 lum under 1) | px of the band that differ
+   rows  -88 to  -81 |  104.9 |  116.9 | 1.000 | 0 | 496 of 1360
+   rows  -80 to  -73 |  120.1 |  120.1 | 1.000 | 0 | 375 of 1360
+   rows  -72 to  -65 |  127.1 |  127.1 | 1.000 | 0 | 304 of 1360
+   rows  -64 to  -57 |  128.1 |  128.1 | 1.000 | 0 | 100 of 1360
+   rows  -56 to  -49 |  129.9 |  129.9 | 1.000 | 0 | 54 of 1360
+   rows  -48 to  -41 |  132.6 |  132.6 | 1.000 | 0 | 0 of 1360
+   rows  -40 to  -33 |  135.7 |  135.7 | 1.000 | 0 | 0 of 1360
+   rows  -32 to  -25 |  138.0 |  138.0 | 1.000 | 0 | 0 of 1360
+   rows  -24 to  -17 |  136.7 |  136.9 | 1.000 | 0 | 190 of 1360
+   rows  -16 to   -9 |  108.5 |  115.3 | 0.948 | 0 | 977 of 1360
+   rows   -8 to   -1 |   73.4 |  105.0 | 0.708 | 0 | 1360 of 1360
+   rows    0 to    7 |  133.6 |  133.8 | 1.000 | 0 | 469 of 1360
+   rows    8 to   15 |  138.3 |  138.3 | 1.000 | 0 | 64 of 1360
+   rows   16 to   23 |  108.8 |  116.2 | 0.963 | 0 | 978 of 1360
+   rows   24 to   31 |   86.7 |  113.1 | 0.780 | 0 | 1360 of 1360
+   rows   32 to   39 |   79.5 |  108.8 | 0.718 | 0 | 1360 of 1360
+   rows   40 to   47 |   84.7 |  112.6 | 0.740 | 0 | 1359 of 1360
+   rows   48 to   55 |   93.3 |  116.1 | 0.793 | 0 | 1297 of 1360
+   rows   56 to   63 |  104.5 |  116.9 | 0.877 | 0 | 1230 of 1360
+   rows   64 to   71 |  117.6 |  123.6 | 0.966 | 0 | 1143 of 1360
+   rows   72 to   79 |  131.5 |  132.3 | 1.000 | 0 | 340 of 1360
+   rows   80 to   87 |  139.5 |  139.5 | 1.000 | 0 | 0 of 1360
+   rows   88 to   95 |  147.4 |  147.4 | 1.000 | 0 | 0 of 1360
+   rows   96 to  103 |  154.4 |  154.4 | 1.000 | 0 | 0 of 1360
+   rows  104 to  111 |  158.1 |  158.1 | 1.000 | 0 | 0 of 1360
+   rows  112 to  119 |  159.1 |  159.1 | 1.000 | 0 | 0 of 1360
+   rows  120 to  127 |  153.8 |  153.8 | 1.000 | 0 | 0 of 1360
+   rows  128 to  135 |  146.9 |  146.9 | 1.000 | 0 | 0 of 1360
+   rows  136 to  143 |  143.3 |  143.5 | 1.000 | 0 | 94 of 1360
+   rows  144 to  151 |  135.9 |  138.5 | 0.988 | 0 | 1163 of 1360
+   rows  152 to  159 |  123.1 |  134.5 | 0.931 | 0 | 1360 of 1360
+ended
+READ OFF THE LINES ABOVE, no more: between the cap at 0.42 and at 0 the close stills part in three places of these columns: over the line (rows -16 to -1; lum's middle 74.0 against 104.5 rough, 73.4 against 105.0 film in rows -8 to -1), under the lower lip (rows 24 to 71; least ratio 0.746 rough, 0.718 film in rows 32 to 39) and from row 144 down. Rows 0 to 15 and 72 to 143 read the same in both (ratio 1.000). The band under the lower lip is where, by kind, the light's own row world.vince.left-balance reads its ulip; that row's own number is not read here.
