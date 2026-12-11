@@ -1,0 +1,13 @@
+diff --git a/src/scenes/sal/built/man.ts b/src/scenes/sal/built/man.ts
+index dd6ab86d41..27f3e45dfc 100644
+--- a/src/scenes/sal/built/man.ts
++++ b/src/scenes/sal/built/man.ts
+@@ -2384,7 +2384,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+       const offSide = servePlan.side === "L" ? "R" : "L";
+       liftBlendClearance(offSide);
+       if (!isTakeOffPlan && !servePlan.underTable && (!servePlan.carrying || (servePlan.grip && servePlan.grip.weight < 0.99))) {
+-        liftBlendClearance(servePlan.side);
++        (globalThis as { __b6166?: (w: string) => void }).__b6166?.("before"); liftBlendClearance(servePlan.side); (globalThis as { __b6166?: (w: string) => void }).__b6166?.("after");
+       }
+       order.push("serve");
+     }
