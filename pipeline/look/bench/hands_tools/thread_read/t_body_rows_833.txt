@@ -1,0 +1,11 @@
+frame 833: px by their nearest triangle: left body 31812, left far piece 119352, right body 98092, right far piece 0, a body's triangle seen from behind 251
+rough left: the body by the corners 31812 px (its greatest joined piece 31811); of it denim by the tool's rule 0.614, bluish at all 0.964; cut by the denim rule, the greatest piece 14952 | the axis 1238, 809 to 1102, 976 (rings v 0.196 to 0.943; 15 rings) | W 136 px; the body runs 226 px along the axis from the hem = 1.65 W
+   the far piece by the corners 119352 px; bluish 76931 (0.645); its greatest joined bluish piece 69662; its own long axis 1156, 961 to 889, 1225
+   the old outline (81672 px) holds: this body 20703 px (0.25 of the outline, 0.65 of the body), this far piece 60389 px (0.74 of the outline)
+rough right: the body by the corners 98092 px (its greatest joined piece 98092); of it denim by the tool's rule 0.989, bluish at all 0.999; cut by the denim rule, the greatest piece 97033 | the axis 1596, 1175 to 1898, 1726 (rings v 0.196 to 1.000; 17 rings) | W 211 px; the body runs 465 px along the axis from the hem = 2.21 W
+   the old outline (95003 px) holds: this body 92665 px (0.98 of the outline, 0.94 of the body), this far piece 0 px (0.00 of the outline)
+film left: the body by the corners 31812 px (its greatest joined piece 31811); of it denim by the tool's rule 0.560, bluish at all 0.987; cut by the denim rule, the greatest piece 14865 | the axis 1238, 809 to 1102, 976 (rings v 0.196 to 0.943; 15 rings) | W 136 px; the body runs 226 px along the axis from the hem = 1.65 W
+   the far piece by the corners 119352 px; bluish 72195 (0.605); its greatest joined bluish piece 71386; its own long axis 1127, 948 to 889, 1288
+   the old outline (81672 px) holds: this body 20703 px (0.25 of the outline, 0.65 of the body), this far piece 60536 px (0.74 of the outline)
+film right: the body by the corners 98092 px (its greatest joined piece 98092); of it denim by the tool's rule 0.988, bluish at all 0.998; cut by the denim rule, the greatest piece 96926 | the axis 1596, 1175 to 1898, 1726 (rings v 0.196 to 1.000; 17 rings) | W 211 px; the body runs 465 px along the axis from the hem = 2.21 W
+   the old outline (95003 px) holds: this body 92665 px (0.98 of the outline, 0.94 of the body), this far piece 0 px (0.00 of the outline)

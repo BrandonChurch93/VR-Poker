@@ -1,0 +1,8 @@
+   copy H3: the body runs 1.32 W along the axis from the hem (99 in 100 of its px within 1.31 W); 129754 px, 70773 of them read (0.15 W in from its outline)
+copy H3: W 313 px | as the bars read it: 63.8 deg, 11.2 % rms, share along 0.68, narrow 0.47 | the band along the arm alone: 1.8 % rms | with it taken off: 64.1 deg, 11.0 % rms, share along 0.68
+   copy H4: the body runs 1.43 W along the axis from the hem (99 in 100 of its px within 1.42 W); 155875 px, 86730 of them read (0.15 W in from its outline)
+copy H4: W 328 px | as the bars read it: 57.9 deg, 9.0 % rms, share along 0.63, narrow 0.48 | the band along the arm alone: 1.9 % rms | with it taken off: 58.6 deg, 8.8 % rms, share along 0.64
+   copy H5 right: the body runs 1.80 W along the axis from the hem (99 in 100 of its px within 1.75 W); 151068 px, 86083 of them read (0.15 W in from its outline)
+copy H5 right: W 292 px | as the bars read it: 51.9 deg, 12.2 % rms, share along 0.54, narrow 0.37 | the band along the arm alone: 2.2 % rms | with it taken off: 50.7 deg, 12.0 % rms, share along 0.53
+   copy H5 left (W set 280): the body runs 1.36 W along the axis from the hem (99 in 100 of its px within 1.28 W); 64402 px, 25140 of them read (0.15 W in from its outline)
+copy H5 left (W set 280): W 280 px | as the bars read it: 86.5 deg, 11.8 % rms, share along 0.77, narrow 0.39 | the band along the arm alone: 2.3 % rms | with it taken off: 83.5 deg, 11.6 % rms, share along 0.73
