@@ -83,3 +83,7 @@ if mode.startswith('sub:'):
         for c in range(a + 1, len(ks)):
             sh = set(I[ks[a]].tolist()) & set(I[ks[c]].tolist()); near = [(int(p), int(q), 1000 * np.linalg.norm(P[p] - P[q])) for p in I[ks[a]] for q in I[ks[c]] if p != q and np.linalg.norm(P[p] - P[q]) < .0005]
             if sh or near: print(f"  {ks[a]} and {ks[c]}: rows shared {sorted(sh)}; other rows within 0.5 mm of each other: " + ('; '.join(f'{p} and {q}, {d_:.4f} mm apart' for p, q, d_ in near) or 'none'))
+if mode.startswith('at:'):
+    # added before its run: the whole line through a place given in px with its tenths (x,y;x,y), to set beside a line through a triangle's exact middle.
+    for s in mode[3:].split(';'):
+        x, y = map(float, s.split(',')); print(f' through {x},{y}: {say(line(pxdir(x, y)))}')

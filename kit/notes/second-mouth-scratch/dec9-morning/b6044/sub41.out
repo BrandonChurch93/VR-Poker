@@ -1,0 +1,23 @@
+== A20, inside the px: A20.film.glb, tick 100; points moved against the base's kept pose: 4
+ px 709,365, 256 places, fronts alone: skin 10666: 93, skin 10665: 84, piece 22329: 57, piece 22328: 16, skin 10727: 6
+ px 708,366, 256 places, fronts alone: skin 10666: 102, skin 10411: 53, skin 10665: 49, piece 22329: 23, piece 22328: 19, skin 10727: 10
+ px 708,365, 256 places, fronts alone: skin 10727: 186, piece 22329: 50, piece 22328: 10, skin 10666: 10
+ px 709,366, 256 places, fronts alone: skin 10665: 245, skin 10666: 11
+ px 707,367, 256 places, fronts alone: skin 10725: 105, skin 10724: 105, skin 10411: 21, skin 10727: 15, skin 10721: 10
+ px 710,364, 256 places, fronts alone: skin 10665: 127, skin 10666: 68, piece 22329: 52, piece 22328: 6, skin 10727: 3
+  triangle 10727: rows [1978, 1977, 1834], parts [0, 0, 0], px 712.02,362.04 704.60,366.03 704.58,369.92; faces the eye: True
+  triangle 10728: rows [1978, 1834, 1900], parts [0, 0, 0], px 712.02,362.04 704.58,369.92 709.20,360.71; faces the eye: False
+  triangle 10666: rows [1755, 1809, 1899], parts [0, 0, 0], px 707.97,367.57 713.90,360.37 711.84,358.00; faces the eye: True
+  triangle 10665: rows [1755, 1732, 1809], parts [0, 0, 0], px 707.97,367.57 711.06,369.48 713.90,360.37; faces the eye: True
+  triangle 10411: rows [1833, 1755, 1899], parts [0, 0, 0], px 707.15,365.58 707.97,367.57 711.84,358.00; faces the eye: True
+  triangle 21867: rows [12224, 12225, 12272], parts [5, 5, 5], px 701.00,372.24 719.46,349.98 719.03,373.70; faces the eye: False
+  triangle 22327: rows [12459, 12458, 12224], parts [5, 5, 5], px 706.22,365.48 713.91,361.89 701.00,372.24; faces the eye: False
+  triangle 22329: rows [12457, 12456, 12224], parts [5, 5, 5], px 716.21,359.68 713.16,358.87 701.00,372.24; faces the eye: True
+  triangle 22058: rows [12320, 12273, 12321], parts [5, 5, 5], px 717.13,381.19 717.86,354.46 690.64,365.95; faces the eye: True
+  10727 and 10728: rows shared [1834, 1978]; other rows within 0.5 mm of each other: none
+  10666 and 10665: rows shared [1755, 1809]; other rows within 0.5 mm of each other: none
+  10666 and 10411: rows shared [1755, 1899]; other rows within 0.5 mm of each other: none
+  10665 and 10411: rows shared [1755]; other rows within 0.5 mm of each other: none
+  21867 and 22327: rows shared [12224]; other rows within 0.5 mm of each other: none
+  21867 and 22329: rows shared [12224]; other rows within 0.5 mm of each other: none
+  22327 and 22329: rows shared [12224]; other rows within 0.5 mm of each other: none
