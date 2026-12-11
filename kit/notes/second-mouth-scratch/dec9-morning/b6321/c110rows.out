@@ -1,0 +1,152 @@
+cuts in the log: 127, 140, 150, 160, 170, 180, 190, 194
+==== THE OUTLINE AT THE CUT OF 140 (c103rows.py; its label 194 put back to 140) ====
+THE CHECK, seen first: at the cut of 127, what this tool reckons from the columns against what the log's own rows printed
+  row 1 and the outline: reckoned (132, 774, 905, 2379, 33, 15, 5); printed (132, 774, 905, 2379, 33, 15, 5): the same
+  row 3: reckoned (148.5, 125.9, 179.5, 0.827, 0.701); printed (148.5, 125.9, 179.5, 0.827, 0.701): the same
+  row 5: reckoned (15.5, 16.5, 20.5, 0.756, 0.805); printed (15.5, 16.5, 20.5, 0.756, 0.805): the same
+  row 9: reckoned (14.6, 16.5, 0.712, 0.805); printed (14.6, 16.5, 0.712, 0.805): the same
+  row 6: reckoned (115.7, 157.1, 101.0, 164.6, 0.736, 0.614); printed (115.7, 157.1, 101.0, 164.6, 0.736, 0.614): the same
+  row 14: reckoned (0,); printed (0,): the same
+  rows 4 and 10: reckoned (13, 185, 115, 6); printed (13, 185, 115, 6): the same
+  row 11: reckoned (0, 0, 4); printed (0, 0, 4): the same
+CHECK HOLDS (0 of 8 differ)
+the outline: at 127 132 columns x 774 to 905, 2379 px; at 140 132 columns x 774 to 905, 2366 px
+row | at the cut of 127 | at the cut of 140 | passes its bar as written at 127, at 140 | keeps its colour at either cut
+ 1 | 33 px in 15 columns, tallest 5 | 32 px in 15 columns, tallest 4 | no, no | keeps
+ 3 | light 148.5, 125.9, 179.5: 0.827 and 0.701 | light 148.8, 126.4, 180.2: 0.826 and 0.701 | yes, yes | keeps
+ 4 | level run 13 px | level run 11 px | yes, yes | keeps
+ 5 | height 15.5, 16.5, 20.5 px: 0.756 and 0.805 | height 15.4, 16.5, 20.4 px: 0.755 and 0.809 | no, no | keeps
+ 6 | light 115.7 over 157.1, 101.0 over 164.6: 0.736 and 0.614 | light 116.0 over 158.1, 101.0 over 165.8: 0.734 and 0.609 | yes, yes | keeps
+ 9 | outer 14.6 and 16.5 px: 0.712 and 0.805 | outer 14.5 and 16.4 px: 0.711 and 0.804 | no, no | keeps
+10 | 6 low points | 6 low points | yes, yes | keeps
+11 | 0 steps, 0 points | 0 steps, 0 points | yes, yes | keeps
+14 | 0 px | 0 px | yes, yes | keeps
+columns at 140 whose px over the cut do not hang together in one run: 0
+columns shorter at 140 by 0, 1, 2, 3, 4 or more px: [119, 13, 0, 0, 0]; top lower in 1 columns, end higher in 12
+
+==== THE OUTLINE AT THE CUT OF 150 (c103rows.py; its label 194 put back to 150) ====
+THE CHECK, seen first: at the cut of 127, what this tool reckons from the columns against what the log's own rows printed
+  row 1 and the outline: reckoned (132, 774, 905, 2379, 33, 15, 5); printed (132, 774, 905, 2379, 33, 15, 5): the same
+  row 3: reckoned (148.5, 125.9, 179.5, 0.827, 0.701); printed (148.5, 125.9, 179.5, 0.827, 0.701): the same
+  row 5: reckoned (15.5, 16.5, 20.5, 0.756, 0.805); printed (15.5, 16.5, 20.5, 0.756, 0.805): the same
+  row 9: reckoned (14.6, 16.5, 0.712, 0.805); printed (14.6, 16.5, 0.712, 0.805): the same
+  row 6: reckoned (115.7, 157.1, 101.0, 164.6, 0.736, 0.614); printed (115.7, 157.1, 101.0, 164.6, 0.736, 0.614): the same
+  row 14: reckoned (0,); printed (0,): the same
+  rows 4 and 10: reckoned (13, 185, 115, 6); printed (13, 185, 115, 6): the same
+  row 11: reckoned (0, 0, 4); printed (0, 0, 4): the same
+CHECK HOLDS (0 of 8 differ)
+the outline: at 127 132 columns x 774 to 905, 2379 px; at 150 132 columns x 774 to 905, 2352 px
+row | at the cut of 127 | at the cut of 150 | passes its bar as written at 127, at 150 | keeps its colour at either cut
+ 1 | 33 px in 15 columns, tallest 5 | 32 px in 15 columns, tallest 4 | no, no | keeps
+ 3 | light 148.5, 125.9, 179.5: 0.827 and 0.701 | light 148.8, 126.6, 180.9: 0.823 and 0.7 | yes, yes | keeps
+ 4 | level run 13 px | level run 11 px | yes, yes | keeps
+ 5 | height 15.5, 16.5, 20.5 px: 0.756 and 0.805 | height 15.4, 16.4, 20.2 px: 0.762 and 0.812 | no, no | keeps
+ 6 | light 115.7 over 157.1, 101.0 over 164.6: 0.736 and 0.614 | light 116.0 over 159.1, 101.0 over 165.8: 0.729 and 0.609 | yes, yes | keeps
+ 9 | outer 14.6 and 16.5 px: 0.712 and 0.805 | outer 14.5 and 16.4 px: 0.718 and 0.812 | no, no | keeps
+10 | 6 low points | 6 low points | yes, yes | keeps
+11 | 0 steps, 0 points | 0 steps, 0 points | yes, yes | keeps
+14 | 0 px | 0 px | yes, yes | keeps
+columns at 150 whose px over the cut do not hang together in one run: 0
+columns shorter at 150 by 0, 1, 2, 3, 4 or more px: [106, 25, 1, 0, 0]; top lower in 10 columns, end higher in 17
+
+==== THE OUTLINE AT THE CUT OF 160 (c103rows.py; its label 194 put back to 160) ====
+THE CHECK, seen first: at the cut of 127, what this tool reckons from the columns against what the log's own rows printed
+  row 1 and the outline: reckoned (132, 774, 905, 2379, 33, 15, 5); printed (132, 774, 905, 2379, 33, 15, 5): the same
+  row 3: reckoned (148.5, 125.9, 179.5, 0.827, 0.701); printed (148.5, 125.9, 179.5, 0.827, 0.701): the same
+  row 5: reckoned (15.5, 16.5, 20.5, 0.756, 0.805); printed (15.5, 16.5, 20.5, 0.756, 0.805): the same
+  row 9: reckoned (14.6, 16.5, 0.712, 0.805); printed (14.6, 16.5, 0.712, 0.805): the same
+  row 6: reckoned (115.7, 157.1, 101.0, 164.6, 0.736, 0.614); printed (115.7, 157.1, 101.0, 164.6, 0.736, 0.614): the same
+  row 14: reckoned (0,); printed (0,): the same
+  rows 4 and 10: reckoned (13, 185, 115, 6); printed (13, 185, 115, 6): the same
+  row 11: reckoned (0, 0, 4); printed (0, 0, 4): the same
+CHECK HOLDS (0 of 8 differ)
+the outline: at 127 132 columns x 774 to 905, 2379 px; at 160 132 columns x 774 to 905, 2352 px
+row | at the cut of 127 | at the cut of 160 | passes its bar as written at 127, at 160 | keeps its colour at either cut
+ 1 | 33 px in 15 columns, tallest 5 | 32 px in 15 columns, tallest 4 | no, no | keeps
+ 3 | light 148.5, 125.9, 179.5: 0.827 and 0.701 | light 148.8, 126.6, 180.9: 0.823 and 0.7 | yes, yes | keeps
+ 4 | level run 13 px | level run 11 px | yes, yes | keeps
+ 5 | height 15.5, 16.5, 20.5 px: 0.756 and 0.805 | height 15.4, 16.4, 20.2 px: 0.762 and 0.812 | no, no | keeps
+ 6 | light 115.7 over 157.1, 101.0 over 164.6: 0.736 and 0.614 | light 116.0 over 159.1, 101.0 over 165.8: 0.729 and 0.609 | yes, yes | keeps
+ 9 | outer 14.6 and 16.5 px: 0.712 and 0.805 | outer 14.5 and 16.4 px: 0.718 and 0.812 | no, no | keeps
+10 | 6 low points | 6 low points | yes, yes | keeps
+11 | 0 steps, 0 points | 0 steps, 0 points | yes, yes | keeps
+14 | 0 px | 0 px | yes, yes | keeps
+columns at 160 whose px over the cut do not hang together in one run: 0
+columns shorter at 160 by 0, 1, 2, 3, 4 or more px: [106, 25, 1, 0, 0]; top lower in 10 columns, end higher in 17
+
+==== THE OUTLINE AT THE CUT OF 170 (c103rows.py; its label 194 put back to 170) ====
+THE CHECK, seen first: at the cut of 127, what this tool reckons from the columns against what the log's own rows printed
+  row 1 and the outline: reckoned (132, 774, 905, 2379, 33, 15, 5); printed (132, 774, 905, 2379, 33, 15, 5): the same
+  row 3: reckoned (148.5, 125.9, 179.5, 0.827, 0.701); printed (148.5, 125.9, 179.5, 0.827, 0.701): the same
+  row 5: reckoned (15.5, 16.5, 20.5, 0.756, 0.805); printed (15.5, 16.5, 20.5, 0.756, 0.805): the same
+  row 9: reckoned (14.6, 16.5, 0.712, 0.805); printed (14.6, 16.5, 0.712, 0.805): the same
+  row 6: reckoned (115.7, 157.1, 101.0, 164.6, 0.736, 0.614); printed (115.7, 157.1, 101.0, 164.6, 0.736, 0.614): the same
+  row 14: reckoned (0,); printed (0,): the same
+  rows 4 and 10: reckoned (13, 185, 115, 6); printed (13, 185, 115, 6): the same
+  row 11: reckoned (0, 0, 4); printed (0, 0, 4): the same
+CHECK HOLDS (0 of 8 differ)
+the outline: at 127 132 columns x 774 to 905, 2379 px; at 170 132 columns x 774 to 905, 2339 px
+row | at the cut of 127 | at the cut of 170 | passes its bar as written at 127, at 170 | keeps its colour at either cut
+ 1 | 33 px in 15 columns, tallest 5 | 31 px in 15 columns, tallest 3 | no, no | keeps
+ 3 | light 148.5, 125.9, 179.5: 0.827 and 0.701 | light 149.4, 127.5, 181.1: 0.825 and 0.704 | yes, yes | keeps
+ 4 | level run 13 px | level run 11 px | yes, yes | keeps
+ 5 | height 15.5, 16.5, 20.5 px: 0.756 and 0.805 | height 15.3, 16.2, 20.2 px: 0.757 and 0.802 | no, no | keeps
+ 6 | light 115.7 over 157.1, 101.0 over 164.6: 0.736 and 0.614 | light 116.1 over 159.1, 101.0 over 165.8: 0.73 and 0.609 | yes, yes | keeps
+ 9 | outer 14.6 and 16.5 px: 0.712 and 0.805 | outer 14.5 and 16.2 px: 0.718 and 0.802 | no, no | keeps
+10 | 6 low points | 7 low points | yes, yes | keeps
+11 | 0 steps, 0 points | 0 steps, 4 points | yes, no | DOES NOT KEEP
+14 | 0 px | 0 px | yes, yes | keeps
+columns at 170 whose px over the cut do not hang together in one run: 0
+columns shorter at 170 by 0, 1, 2, 3, 4 or more px: [95, 34, 3, 0, 0]; top lower in 14 columns, end higher in 25
+
+==== THE OUTLINE AT THE CUT OF 180 (c103rows.py; its label 194 put back to 180) ====
+THE CHECK, seen first: at the cut of 127, what this tool reckons from the columns against what the log's own rows printed
+  row 1 and the outline: reckoned (132, 774, 905, 2379, 33, 15, 5); printed (132, 774, 905, 2379, 33, 15, 5): the same
+  row 3: reckoned (148.5, 125.9, 179.5, 0.827, 0.701); printed (148.5, 125.9, 179.5, 0.827, 0.701): the same
+  row 5: reckoned (15.5, 16.5, 20.5, 0.756, 0.805); printed (15.5, 16.5, 20.5, 0.756, 0.805): the same
+  row 9: reckoned (14.6, 16.5, 0.712, 0.805); printed (14.6, 16.5, 0.712, 0.805): the same
+  row 6: reckoned (115.7, 157.1, 101.0, 164.6, 0.736, 0.614); printed (115.7, 157.1, 101.0, 164.6, 0.736, 0.614): the same
+  row 14: reckoned (0,); printed (0,): the same
+  rows 4 and 10: reckoned (13, 185, 115, 6); printed (13, 185, 115, 6): the same
+  row 11: reckoned (0, 0, 4); printed (0, 0, 4): the same
+CHECK HOLDS (0 of 8 differ)
+the outline: at 127 132 columns x 774 to 905, 2379 px; at 180 132 columns x 774 to 905, 2317 px
+row | at the cut of 127 | at the cut of 180 | passes its bar as written at 127, at 180 | keeps its colour at either cut
+ 1 | 33 px in 15 columns, tallest 5 | 28 px in 14 columns, tallest 3 | no, no | keeps
+ 3 | light 148.5, 125.9, 179.5: 0.827 and 0.701 | light 150.1, 128.0, 181.7: 0.826 and 0.704 | yes, yes | keeps
+ 4 | level run 13 px | level run 10 px | yes, yes | keeps
+ 5 | height 15.5, 16.5, 20.5 px: 0.756 and 0.805 | height 15.2, 16.1, 19.9 px: 0.764 and 0.809 | no, no | keeps
+ 6 | light 115.7 over 157.1, 101.0 over 164.6: 0.736 and 0.614 | light 116.4 over 159.1, 101.0 over 165.8: 0.732 and 0.609 | yes, yes | keeps
+ 9 | outer 14.6 and 16.5 px: 0.712 and 0.805 | outer 14.2 and 16.2 px: 0.714 and 0.814 | no, no | keeps
+10 | 6 low points | 6 low points | yes, yes | keeps
+11 | 0 steps, 0 points | 0 steps, 3 points | yes, no | DOES NOT KEEP
+14 | 0 px | 0 px | yes, yes | keeps
+columns at 180 whose px over the cut do not hang together in one run: 0
+columns shorter at 180 by 0, 1, 2, 3, 4 or more px: [77, 51, 3, 0, 1]; top lower in 15 columns, end higher in 43
+
+==== THE OUTLINE AT THE CUT OF 190 (c103rows.py; its label 194 put back to 190) ====
+THE CHECK, seen first: at the cut of 127, what this tool reckons from the columns against what the log's own rows printed
+  row 1 and the outline: reckoned (132, 774, 905, 2379, 33, 15, 5); printed (132, 774, 905, 2379, 33, 15, 5): the same
+  row 3: reckoned (148.5, 125.9, 179.5, 0.827, 0.701); printed (148.5, 125.9, 179.5, 0.827, 0.701): the same
+  row 5: reckoned (15.5, 16.5, 20.5, 0.756, 0.805); printed (15.5, 16.5, 20.5, 0.756, 0.805): the same
+  row 9: reckoned (14.6, 16.5, 0.712, 0.805); printed (14.6, 16.5, 0.712, 0.805): the same
+  row 6: reckoned (115.7, 157.1, 101.0, 164.6, 0.736, 0.614); printed (115.7, 157.1, 101.0, 164.6, 0.736, 0.614): the same
+  row 14: reckoned (0,); printed (0,): the same
+  rows 4 and 10: reckoned (13, 185, 115, 6); printed (13, 185, 115, 6): the same
+  row 11: reckoned (0, 0, 4); printed (0, 0, 4): the same
+CHECK HOLDS (0 of 8 differ)
+the outline: at 127 132 columns x 774 to 905, 2379 px; at 190 132 columns x 774 to 905, 2301 px
+row | at the cut of 127 | at the cut of 190 | passes its bar as written at 127, at 190 | keeps its colour at either cut
+ 1 | 33 px in 15 columns, tallest 5 | 28 px in 14 columns, tallest 3 | no, no | keeps
+ 3 | light 148.5, 125.9, 179.5: 0.827 and 0.701 | light 150.3, 128.8, 182.5: 0.824 and 0.706 | yes, yes | keeps
+ 4 | level run 13 px | level run 11 px | yes, yes | keeps
+ 5 | height 15.5, 16.5, 20.5 px: 0.756 and 0.805 | height 15.1, 16.0, 19.7 px: 0.766 and 0.812 | no, no | keeps
+ 6 | light 115.7 over 157.1, 101.0 over 164.6: 0.736 and 0.614 | light 116.4 over 159.1, 101.0 over 165.8: 0.732 and 0.609 | yes, yes | keeps
+ 9 | outer 14.6 and 16.5 px: 0.712 and 0.805 | outer 14.2 and 16.0 px: 0.721 and 0.812 | no, no | keeps
+10 | 6 low points | 5 low points | yes, no | DOES NOT KEEP
+11 | 0 steps, 0 points | 0 steps, 3 points | yes, no | DOES NOT KEEP
+14 | 0 px | 0 px | yes, yes | keeps
+columns at 190 whose px over the cut do not hang together in one run: 0
+columns shorter at 190 by 0, 1, 2, 3, 4 or more px: [65, 59, 7, 0, 1]; top lower in 18 columns, end higher in 55
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.

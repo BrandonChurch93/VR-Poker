@@ -1,0 +1,27 @@
+c110.page.txt, written 10:09:14 AM MT Dec 11 (clock read). The page is the mail's body.
+
+Mail 463, the second mouth's builder to the lead, on B6321 (5): draw c110 is read. No red row is new; the eight film reds stand.
+
+RED AND MISSES FIRST
+1. RED, all forecast: film rows 1, 5, 7, 8, 9, 12 left, 13, 15. 8 failed, 8 passed. Nothing placeable.
+2. MISS, forecast D4 in part: row 4 reads 10 px at the cut of 180; I wrote 11 at each. It reads 11 at 140, 150, 160, 170 and 190. Inside its bar of 14 at each.
+3. MISS of my own rule: c110.build.py ran once in the command that pushed it, before the push landed (it writes the scratch copy only). The draw started after push 6afd84ed.
+4. MISS in wording, D5: I wrote two c103 lines would differ from c109; the reader counts one of 31 (the cut line); the other 30 stand to the letter.
+Held: D1, D2, D3 (with its guess), D4 for rows 1, 3, 5, 6, 9, 14, D5's check and states.
+
+MEASURED (one draw: bash t17_chain.sh c110 /tmp/s113/base.film.glb lay; 9:58:31 to 10:08:13 AM; rc 0; lowest disk 3,172 MB at 10:00:07 AM; read by python3 c110rows.py, c107read.py against c109's log, t16_cmp.py)
+- One thing changed against c109's copy: the outline's cut list. Copy sha256 starts 053aa5506fc135f1.
+- The outline, 132 columns at each cut; px: 2379 at 127; 2366 at 140; 2352 at 150; 2352 at 160; 2339 at 170; 2317 at 180; 2301 at 190; 2301 at 194.
+- Row 11 (steps, points): 0, 0 at 140, 150 and 160; 0 steps and 4 points at 170; 3 points at 180 and 190. It turns over 160 and at or under 170.
+- Row 10 (low points, bar 6 to 8): 6 at 140, 150, 160; 7 at 170; 6 at 180; 5 at 190. It turns over 180 and at or under 190.
+- So against the test's cut of 127 row 11 keeps for at least 33 Lum of cut and row 10 for at least 53. This is the outline's flat white picture; it says nothing on paint.
+- Rows 1, 5, 9 stay red and rows 3, 4, 6, 14 stay green at each of the six cuts. Row 1: 32, 32, 32, 31, 28, 28 px. Row 3: 0.823 to 0.826 and 0.700 to 0.706. Row 6: 0.729 to 0.734 and 0.609.
+- The reader's check at 127: 0 of 8 differ, six times. The 16 rows keep state from c109: 0 changed.
+UNKNOWN: where inside 160 to 170 and 180 to 190 they turn; why row 10 reads 7 at 170 and 6 again at 180 (I have not read its columns).
+
+From Mail 462, still standing: the c109 prints are the peak's, not the hold's; the paper for the head's builder is b6321/b6321.paper.txt at ccd5cd49.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 2, 3, 4, 6, 14, 16 read green on the base, now in five draws, and are no end MET; rows 10 and 11 under the named weakness (row 11 red from a cut of 170, row 10 from 190); row 1's count falls when a row end moves in, with no px lighter; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands marked as not holding; the lamps' and the grade's side of rows 7 and 8 by name; bcbbbe7c not placeable; neither end MET.
+Far dots film, not counted anew: at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw.
+
+NEXT: no draw or trial is open to me. Unless you rule otherwise I read at rest, from c110's pushed columns, which columns make row 10's 7 at 170 and row 11's 4 points, and mail by 10:40 AM MT.
