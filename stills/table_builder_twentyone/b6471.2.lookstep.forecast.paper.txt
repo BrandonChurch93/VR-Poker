@@ -1,0 +1,45 @@
+B6471 (2), FORECAST, pushed BEFORE the probe is run. One probe, once on each of the two codes, seed 2, one process.
+Written 1:50:14 PM MT, Dec 11 2026, by the table's second builder (/root/table_builder_twentyone). Headset: UNKNOWN.
+
+MISS FIRST: my heartbeat was late. The one before this turn was 38d8a959 at 1:16:01 PM; the next, 8f8e2af7, was made at
+1:47:54 PM, 31 minutes 53 seconds after it, against the rule of 20 minutes. I had ended my turn with nothing open and
+made none while I waited for the lead's word.
+
+THE READ
+ Probe: /home/user/probes/zz_lookstep.test.ts, sha256 659cfd7d42483b907e80261e94caf008777b520742961dcd72b405c8f5fd8f73
+ (its text is beside this paper as b6471.2.zz_lookstep.test.ts.txt). Untracked in tests/, taken out after, never
+ committed; no source file changed. night.first, seed 2, the world stepped to the cut; the three built men of the rough
+ tier drawn (the men alone) from 13 ticks before it. It prints, for the cut's tick and the 8 before it, each man's
+ action, variant, since, until, his look (at, variant, since, until), his line, and his left hold's step as drawn;
+ then Sal's left hold's step on the cut posed four ways at the cut's tick:
+   A as it is;  B his look kept (every key of his slice beginning with "look" as on the tick before), his action new;
+   C his action kept (his slice of the tick before) with the "look" keys of the cut;  D the slice of the tick before.
+ Commands, whole, one after the other:
+   git checkout -q --detach ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1
+   /tmp/probe.sh zz_lookstep /home/user/prints/b6471.2.lookstep.joined.ab14c7dc.raw.txt ZZ_CUT=31056
+   git checkout -q --detach a97378a6d2ebc40be872409cee0ad7c0faea5ad4
+   /tmp/probe.sh zz_lookstep /home/user/prints/b6471.2.lookstep.parent.a97378a6.raw.txt ZZ_CUT=30968
+   git checkout -q twentyone/local-fan-fourth
+ Gates before each: free memory 1,500 MB or more, disk 2,000 MB or more, nothing else running.
+
+FORECAST
+ a. Each run: EXIT 0, 1 passed of 1, 15 to 90 s. Drawn as he is again after the four, the hold is back where A had it.
+ b. A, as it is: 26.53 mm on ab14c7dc at 31056 (26.4 to 26.7); 12.12 mm on a97378a6 at 30968 (12.0 to 12.3). The
+    parent is forecast the same as my print of 34cd2458 because their happenings are the same up to tick 57391.
+ c. Sal before the cut, as my cut36 prints had it: ab14c7dc idle since 30708, his look to Donnie variant 2 with since
+    31056; a97378a6 "puff his cigar" variant 2 since 30908, look to Donnie variant 1 since 30852 (no look key changes
+    on the cut there, so B = A and C = D on the parent).
+ d. THE FOUR WAYS on ab14c7dc. I forecast AGAINST the reading that the look's start makes the 26.53 mm:
+      D both kept: 8 to 16 mm (the hand going on as on the step before, 13.26 mm);
+      B look kept, action new: 20 mm or more;
+      C action kept, look new: 8 to 18 mm;
+      the look's part with the new action (A from B): under 8 mm.
+    So: most of the 26.53 mm is the hand's going from before the cut and the deal's own first step laid together,
+    not the look. My ground: on tick 5964 of the same night a look to Donnie starts on a deal's cut and the hold
+    steps 11.59 mm. LOW CONFIDENCE; the lead's B6471 (1) reads it the other way from my listing.
+    On a97378a6: D under 2 mm; A = B = 12.12 mm.
+ e. Vince and Donnie on those ticks: NOT FORECAST beyond this: Donnie starts an action of the game on the cut's own
+    step or the step before (he has just taken three cards); the same actions on both codes, 88 ticks apart.
+ OUTSIDE THE FORECAST (mailed at once): the probe does not run; A is not 26.53 / 12.12 as in b; the hold is not back
+ after the four (then the four ways are not to be trusted and I say so).
+ A miss of d or e is a miss of my forecast, said first in the mail, not a red.

@@ -1,0 +1,140 @@
+// zz_lookstep (the lead's B6471 (2)): a probe, untracked, never committed, taken out again. No source file changed.
+// night.first, seed 2, the sound's list read first, the world stepped to the tick ZZ_CUT (Sal's "deal the draw" cut);
+// the three built men of the rough tier are drawn (the men alone, not the table) on every tick from ZZ_CUT - 13 on.
+// It prints (1) for the ticks ZZ_CUT - 8 to ZZ_CUT each man's action, variant, since, until and look (at, variant,
+// since, until), his line, and the step of his left hold as drawn; (2) Sal's left hold's step on the cut, from where
+// it was drawn on the tick before, with his slice posed four ways at the tick of the cut:
+//   A as it is; B his look kept (every key of his slice that begins with "look" as it was on the tick before);
+//   C his action kept (his slice of the tick before, with the "look" keys of the cut); D both kept (his slice of the
+//   tick before, whole). After the four he is drawn as he is again and the hold is checked to be back where A had it.
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { clockNumbers, config } from "../src/core/config";
+import { markStandIn } from "../src/core/parts";
+import { createRandom } from "../src/core/random";
+import type { Ctx, FrameInfo, Stage, World } from "../src/core/world";
+import { builtDonnie, builtDonnieState } from "../src/scenes/donnie/built";
+import { joinDonnie } from "../src/scenes/donnie/built/man";
+import { DONNIE } from "../src/scenes/donnie/character";
+import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
+import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
+import { SAL } from "../src/scenes/sal/character";
+import { readTheList } from "../src/sound/testing/listread";
+import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
+import { joinVince } from "../src/scenes/vince/built/man";
+import { VINCE } from "../src/scenes/vince/character";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+const bodyFile = (man: string): string => join(repo, "public", "assets", "men", `${man}-body.rough.glb`);
+const MEN = ["Sal", "Vince", "Donnie"] as const;
+type Man = (typeof MEN)[number];
+const SEED = Number(process.env.ZZ_SEED ?? "2");
+const CUT = Number(process.env.ZZ_CUT ?? "31056");
+
+const sceneOf = async () => {
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+  const root = new THREE.Group();
+  const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "rough", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+  stage.scene.add(root);
+  const noStandIn = (): never => {
+    throw new Error("a stand-in was asked for: the built files did not load");
+  };
+  const sal = await builtSal({ standIn: noStandIn, load: () => joinSalFromDisk("rough") })(SAL, stage, ctx);
+  const vince = await builtVince({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("vince"));
+      return joinVince({ config, body: body.scene, animations: body.animations, tier: "rough" });
+    },
+  })(VINCE, stage, ctx);
+  const donnie = await builtDonnie({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("donnie"));
+      return joinDonnie({ config, body: body.scene, animations: body.animations });
+    },
+  })(DONNIE, stage, ctx);
+  expect([builtSalState().drawn, builtVinceState().drawn, builtDonnieState().drawn], "the three men are built").toEqual(["built", "built", "built"]);
+  const frame = (world: World): FrameInfo => ({ tick: world.tick, shutter: 0, next: null, frame: 0, seed: SEED, tier: "rough", diagnostic: "none", captions: false });
+  return {
+    draw(world: World) {
+      const f = frame(world);
+      sal.draw(world, f);
+      vince.draw(world, f);
+      donnie.draw(world, f);
+    },
+    drawSal(world: World) {
+      sal.draw(world, frame(world));
+    },
+  };
+};
+
+describe("zz_lookstep", () => {
+  it(`seed ${SEED}, the cut at tick ${CUT}: the men for 8 ticks before it, and Sal's left hold's step on it posed four ways`, async () => {
+    await readTheList();
+    const scene = await sceneOf();
+    const n = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+    const world: World = n.engine.world;
+    const bodies: Record<Man, { holds: { L: unknown; R: unknown } }> = { Sal: builtSalState().man!.body, Vince: builtVinceState().man!.body, Donnie: builtDonnieState().man!.body };
+    const holdL = (man: Man): THREE.Vector3 => (bodies[man].holds.L as THREE.Object3D).getWorldPosition(new THREE.Vector3());
+    const mm = (x: number): string => (x * 1000).toFixed(2);
+    const vec = (a: THREE.Vector3, b: THREE.Vector3): string => `${mm(a.distanceTo(b))} mm (x ${mm(a.x - b.x)}, y ${mm(a.y - b.y)}, z ${mm(a.z - b.z)})`;
+    const lines: string[] = [];
+    let was: Record<Man, THREE.Vector3> | null = null;
+    let salBefore: Record<string, unknown> | null = null;
+    for (let i = 0; i < 400000 && world.tick < CUT && !world.game.over; i++) {
+      if (world.tick === CUT - 1) salBefore = structuredClone(world.men.Sal) as unknown as Record<string, unknown>;
+      n.engine.step(1);
+      if (world.tick < CUT - 13) continue;
+      scene.draw(world);
+      const now = { Sal: holdL("Sal"), Vince: holdL("Vince"), Donnie: holdL("Donnie") };
+      if (world.tick >= CUT - 8) {
+        for (const man of MEN) {
+          const s = world.men[man] as unknown as Record<string, unknown>;
+          lines.push(`LOOKSTEP tick ${world.tick} (cut${world.tick === CUT ? "" : ` - ${CUT - world.tick}`}) ${man}: action "${String(s.action)}" variant ${String(s.variant)} since ${String(s.actionSince)} until ${String(s.actionUntil)}; look ${String(s.lookAt)} variant ${String(s.lookVariant)} since ${String(s.lookSince)} until ${String(s.lookUntil)}; line ${String(s.lineId)} since ${String(s.lineSince)}; his left hold's step as drawn ${was ? mm(now[man].distanceTo(was[man])) : "?"} mm`);
+        }
+      }
+      if (world.tick < CUT) was = now;
+    }
+    expect(world.tick, "the world is at the cut").toBe(CUT);
+    expect(salBefore, "his slice of the tick before the cut").not.toBeNull();
+    const P0 = was!.Sal;
+    const salNow = world.men.Sal as unknown as Record<string, unknown>;
+    const A = holdL("Sal");
+    const keys = [...new Set([...Object.keys(salNow), ...Object.keys(salBefore!)])].sort();
+    const differ = keys.filter((k) => JSON.stringify(salNow[k]) !== JSON.stringify(salBefore![k]));
+    const lookKeys = keys.filter((k) => k.startsWith("look"));
+    const pick = (base: Record<string, unknown>, looks: Record<string, unknown>): Record<string, unknown> => {
+      const out: Record<string, unknown> = { ...structuredClone(base) };
+      for (const k of lookKeys) {
+        if (k in looks) out[k] = structuredClone(looks[k]);
+        else delete out[k];
+      }
+      return out;
+    };
+    const posed = (slice: Record<string, unknown>): THREE.Vector3 => {
+      scene.drawSal({ ...world, men: { ...world.men, Sal: slice } } as unknown as World);
+      return holdL("Sal");
+    };
+    const B = posed(pick(salNow, salBefore!));
+    const C = posed(pick(salBefore!, salNow));
+    const D = posed(structuredClone(salBefore!));
+    scene.drawSal(world);
+    const back = holdL("Sal");
+    console.info(`LOOKSTEP seed ${SEED}, the cut at tick ${CUT}: Sal's action "${String(salNow.action)}" variant ${String(salNow.variant)} since ${String(salNow.actionSince)}; on the tick before: "${String(salBefore!.action)}" variant ${String(salBefore!.variant)} since ${String(salBefore!.actionSince)}`);
+    for (const l of lines) console.info(l);
+    console.info(`LOOKSTEP keys of Sal's slice that differ between the tick before and the cut: look keys [${differ.filter((k) => k.startsWith("look")).join(", ")}]; other keys [${differ.filter((k) => !k.startsWith("look")).join(", ")}]`);
+    console.info(`LOOKSTEP look before: at ${String(salBefore!.lookAt)} variant ${String(salBefore!.lookVariant)} since ${String(salBefore!.lookSince)} until ${String(salBefore!.lookUntil)}; look on the cut: at ${String(salNow.lookAt)} variant ${String(salNow.lookVariant)} since ${String(salNow.lookSince)} until ${String(salNow.lookUntil)}`);
+    console.info(`LOOKSTEP Sal's left hold's step on the cut, from where it was drawn on tick ${CUT - 1}:`);
+    console.info(`LOOKSTEP   A as it is:                         ${vec(A, P0)}`);
+    console.info(`LOOKSTEP   B his look kept, his action new:    ${vec(B, P0)}`);
+    console.info(`LOOKSTEP   C his action kept, his look new:    ${vec(C, P0)}`);
+    console.info(`LOOKSTEP   D both kept (the slice before):     ${vec(D, P0)}`);
+    console.info(`LOOKSTEP   between the four: A from B (the look's part with the new action) ${vec(A, B)}; A from C (the action's part with the new look) ${vec(A, C)}; C from D (the look's part with the old action) ${vec(C, D)}; B from D (the action's part with the old look) ${vec(B, D)}`);
+    console.info(`LOOKSTEP   drawn as he is again after the four: ${mm(back.distanceTo(A))} mm from A`);
+    expect(back.distanceTo(A)).toBeLessThan(1e-6);
+  }, 600000);
+});
