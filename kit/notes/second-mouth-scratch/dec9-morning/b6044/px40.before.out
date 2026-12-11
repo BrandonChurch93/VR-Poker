@@ -1,0 +1,28 @@
+== tick 71, the kept record and still of B6044 (4) (the turned copy drawn)
+window 71 x 71 px from 415,332. (E) skin either way round: piece 444, teeth 42, skin front 4194, skin back 361, mixed 0, nothing 0. (F) fronts alone: piece 452, teeth 42, skin front 4547, skin back 0, mixed 0, nothing 0.
+DECIDING px (the two rules part): 361; by what (F) says is there: piece 8, teeth 0, skin front 353, mixed 0, nothing 0
+  deciding px where (F) says the piece: 445,360 446,360 445,361 446,361 444,362 445,362 444,363 444,364
+THE STILL with the piece, samples off, at the deciding px, by (F)'s class:
+  piece: 162,220,219 at 8 px
+  skin front: 162,220,219 at 351 px; 208,191,191 at 2 px
+THE STILL at every px of the window, by (F)'s class:
+  piece: 255,39,221 at 444 px; 162,220,219 at 8 px (2 colours)
+  teeth: 255,15,19 at 42 px (1 colours)
+  skin front: 208,191,191 at 4196 px; 162,220,219 at 351 px (2 colours)
+px 445,362: (E) skin back (triangle 1091); (F) piece (triangle 11811); the still shows 162,220,219
+px 454,372: (E) skin back (triangle 3772); (F) skin front (triangle 3882); the still shows 162,220,219
+px 455,365: (E) piece (triangle 11761); (F) piece (triangle 11761); the still shows 255,39,221
+== tick 100, the kept record and still of B6044 (4) (the turned copy drawn)
+window 71 x 71 px from 415,332. (E) skin either way round: piece 570, teeth 62, skin front 3965, skin back 444, mixed 0, nothing 0. (F) fronts alone: piece 583, teeth 62, skin front 4396, skin back 0, mixed 0, nothing 0.
+DECIDING px (the two rules part): 444; by what (F) says is there: piece 13, teeth 0, skin front 431, mixed 0, nothing 0
+  deciding px where (F) says the piece: 442,355 443,355 442,356 443,356 444,356 442,357 443,357 444,357 442,358 443,358 442,359 443,359 442,360
+THE STILL with the piece, samples off, at the deciding px, by (F)'s class:
+  piece: 162,220,219 at 13 px
+  skin front: 162,220,219 at 431 px
+THE STILL at every px of the window, by (F)'s class:
+  piece: 255,39,221 at 568 px; 162,220,219 at 13 px; 208,191,191 at 2 px (3 colours)
+  teeth: 255,15,19 at 62 px (1 colours)
+  skin front: 208,191,191 at 3965 px; 162,220,219 at 431 px (2 colours)
+px 445,362: (E) skin back (triangle 6363); (F) skin front (triangle 6380); the still shows 162,220,219
+px 454,372: (E) skin front (triangle 3800); (F) skin front (triangle 3800); the still shows 208,191,191
+px 455,365: (E) piece (triangle 11761); (F) piece (triangle 11761); the still shows 255,39,221

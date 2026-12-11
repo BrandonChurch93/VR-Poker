@@ -1,0 +1,22 @@
+settle40, words and forecast before the draw. The second mouth's builder. Clock read 11:20:46 PM MT Dec 10, 2026. Disk 3450 MB. B6059 (4): the settling draw. No bar. No row. Nothing placed.
+THE QUESTION: does the page, through the game's own loader, draw a skin triangle that has its back to the seat, when the head's material says doubleSided false?
+THE DRAW, one, rough, the software GL, wr2's rough 89529eaa, the same scratch commit beb0e4ab and the same wrapper and knobs as the still of B6044 (4), with ONE thing changed, named:
+ the tool handed to DONNIE_FARDOTS_ONEFLAT is noturn.py in place of oneflat.py. noturn.py is oneflat.py (the piece ONE flat colour, 255,0,255) and empties the turned copy of the skin
+ that maskhead.py lays: its index is set to 0, so it draws nothing. The head's first draw keeps its points, index, winding and material (mask_head_front, doubleSided false).
+ MEASURED on a pair made by hand from wr2's rough: the file's JSON equals oneflat's; 50,706 of 3,650,304 bytes differ; the first draw's index is equal; the second's is all 0.
+ bash /tmp/l34/draw4.sh settle beb0e4ab rough s /tmp/l18/wr2.rough.glb "DONNIE_FARDOTS_ONEFLAT=/tmp/l40/noturn.py DONNIE_FARDOTS_PX=445,362;454,372;455,365"
+WHAT THIS FILE IS AND IS NOT: it is the row's flat file of his head, not his own lit file. "The piece one colour" cannot be had in his own file without changing its paint or its
+ draws. What the two share: the same points, index and winding, one material that says doubleSided false, the same loader and page. What stays UNKNOWN by name after this draw:
+ anything his own lit material would do otherwise. By files nothing does: no line of src sets a side for a head.
+ The dots' counts and the rows of this draw are NOT the rows': the still without the piece keeps its turned copy, so the two stills part wherever a back shows. They are not mailed as rows.
+FORECAST BY FILES (python3 -B px40.py on the kept pose and window of B6044 (4); px40.before.out), the still WITH the piece, samples OFF, the window 71 x 71 px from 415,332:
+ tick 71: 361 deciding px. If FRONTS ALONE: 8 of them show the piece's colour 255,39,221 (445,360 446,360 445,361 446,361 444,362 445,362 444,363 444,364: the 8 px of box38 on wr2)
+   and 353 show the skin's 208,191,191. If the page draws BACKS: all 361 show the skin's 208,191,191 and none the piece's.
+ tick 100: 444 deciding px. If FRONTS ALONE: 13 show 255,39,221 (442,355 443,355 442,356 443,356 444,356 442,357 443,357 444,357 442,358 443,358 442,359 443,359 442,360)
+   and 431 show 208,191,191. If BACKS: all 444 show 208,191,191.
+ Named px, tick 71: 445,362 the piece's 11811 if fronts alone (255,39,221), the skin's grey if backs. 454,372 the skin's front 3882 either way (208,191,191), a control.
+   455,365 the piece's 11761 either way (255,39,221), a control. No px should show 162,220,219 in the still with the piece: the turned copy draws nothing.
+ If the 8 and 13 px show the piece's colour, the files' word stands: fronts alone, and the old rule with the box says what the seat is shown. If they show grey, Mail 384 was wrong
+ and I say so at once. Any third colour: said as read, and not settled.
+TIME: the still of B6044 (4) took 235 s; forecast 200 to 280 s, under the 1,200 s cap. On a stall: one print, then stop.
+DISK: now 3450 MB; checkout about 140 MB, kept record about 23 MB: lowest about 3285 MB, over the floor of 3,000 MB. One process at a time; nothing else runs.
