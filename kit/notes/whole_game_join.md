@@ -6738,3 +6738,9 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - My misses: K2, K1's words, K3 not read; "film first caption not readable" (wrong); L4; the order of B6449 (headset file ran ahead of the 4, the run begun before his mail reached me); M4 against my own readings.
 - Third reader, STATED by him: turns 19 to 24 on the tip: headset 8 of 8 each; B4478, B4561 green; film reload red by name every turn; rough reload green but turn 24 red 5.377 s. Rough reload 30 readings = 25 green, 5 red. No red off the list.
 - The tip back 1:10:04 PM MT: head 0743e0b4, status 0, lobbyStill false. I hold the tip and lay nothing.
+
+### 1:25:10 PM MT Dec 11: waiting on the lead's word after mail (1841); third reader's turn 25
+- Clock read in its own step. Disk 1,799 MB, floor 1,500, MEASURED. The tip 0743e0b4 by ls-remote of agent/whole-game-upper, MEASURED; main worktree on it, status 0; 0 vitest.
+- Mail (1841) sent after my clock read of 1:10:49 PM: B6445 (3) and B6449 answered; commit 09a7b87e.
+- Third reader, STATED by him (1:16:49 PM): turn 25 on the tip: headset 8 of 8; B4478, B4561 green; rough reload RED 5.085 s, the second red in turns running after turn 24's 5.377 s; film reload red by name 63.947 s. Rough reload 31 readings = 25 green, 6 red (turns 1, 6, 9, 10, 24, 25). Answered: on the list, class red by turns, cause UNKNOWN, not called MET. No red off the list.
+- T2 6c4b7847 stays scratch: not named, not offered, not laid. I hold the tip and lay nothing.
