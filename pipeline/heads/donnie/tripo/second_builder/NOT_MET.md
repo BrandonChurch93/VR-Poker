@@ -4755,3 +4755,41 @@ STATED beforehand: whether RHF5 meets all five is UNKNOWN before the count. The 
 against 276; 430 against 429 before the first pass; passes 1 to 9 as job 1182's).
 Tool: `ear_held_move_held_from_the_seats_a_place_shortened_under_a_tenth_left_out.py` (RHF4's tool, copied, the one change;
 it also writes each moved place's move by RHF and after the passes).
+
+## 8:04 PM MT, Dec 10: job 1183 READ (538 s): the film ears: rule RHF5 reads MET on all five bars BY COUNT; NO build, no film byte changed
+
+Report: second_builder/rhf5/ear_rhf5.json and .log (tool at eb225f97a, 0 tracked files differing; film ecafd11e read, not
+written; his file 0e612e02, not in git). Counts in memory in float64, not a measurement of a head file. A slip said: the
+record's "says" line names RHF4 (my job file kept that word); the tool named in the record and its code are RHF5's.
+The tool's check on itself: standing and before the first pass as jobs 1140, 1152, 1182 (283 against 276; 430 against 429);
+passes 1 to 7 read as job 1182's.
+
+THE PASSES, MEASURED: 10 run. Place 12669 was left out in pass 8 and place 782 in pass 10 (each stood under a tenth of
+the move RHF gave it); after pass 10 no cell stands over standing. It answers the UNKNOWN of 7:53 PM: with place 782 not
+moved the 1 px at his right ear is in its cell as at standing (429 against 429).
+
+| bar | the forecast RHF5 (his left, his right) | reads |
+|---|---|---|
+| 1 his seen points over 3 mm | 0, 0 (standing 12, 8) | met |
+| 1 over 2 mm; greatest | 37, 9 (standing 120, 66); 2.41, 2.32 mm (standing 3.41, 3.32) | met |
+| 2 turned over; newly against normals; of area 0; places split | 0; 0; 0; 0 (83 triangles, 32 states read) | met |
+| 3 points moved outside the boxes; greatest move | 0 (15 and 7 points moved); 1.0 mm, moves over the cap 0 | met |
+| 4 seat 26.3: ours nearer; his nearer over 3 mm | 102, 0 (standing 110, 0); 68, 2 (standing 68, 2) | met |
+| 4 seat 13.3: ours nearer; his nearer over 3 mm | 427, 2 (standing 461, 2); 276, 12 (standing 276, 12) | met, AT its bar |
+| 5 seat mirrored 26.3: ours nearer; his nearer over 3 mm | 1, 80 (standing 1, 80); 1, 104 (standing 1, 104) | met |
+| 5 seat mirrored 13.3: ours nearer; his nearer over 3 mm | 4, 320 (standing 4, 320); 10, 429 (standing 10, 429) | met, AT its bar |
+
+22 points moved at 22 places (RHF: 24); mean move 0.757 mm (RHF's 0.844 mm). Each place's move by RHF and after the
+passes is in the record (shortened: 12527 0.1 to 0.075; 12654 0.1 to 0.024; 12663 0.75 to 0.422; 12703 1.0 to 0.1; 1071
+0.562 to 0.056; left out: 12669, 782; the other 17 as RHF gave them).
+
+What this is and is not: a FORECAST by counts in float64 on the standing film ecafd11e; no file is written and no row is
+read. Every cell of bars 4 and 5 stands as or under standing with room 0 in 13 of the 16 by my count of the table (only
+the three "ours nearer" cells at his left on the seat's side fall: 110 to 102; 461 to 427, and none rises). UNKNOWN: whether
+a file written in float32 reads the same on the two cells that were red; what a reader sees at 1x; the film's bars on
+points, bytes and draws (the count moves places alone, so by its words no count of points or draws changes: STATED).
+By the words pushed before the count: every bar reads met, so I mail the count. Nothing is built without the lead's word:
+the ONE build as it stands may change no film byte (B5784), so a build of RHF5 would need a new word. The film ears stay
+NOT MET by name on ecafd11e, not mended. No bar is moved; no film byte changed.
+Next (a count, no build): RHF5's places rounded as a glb holds them (float32, less the node's translation) and the five
+bars counted again from those places, as was done for the hairline at 3:29 PM.
