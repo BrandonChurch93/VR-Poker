@@ -204,8 +204,12 @@ describe("the way home of a cut sip and the share taken off (src/scenes/men/sip.
       expect(step).toBeGreaterThanOrEqual(0);
       most = Math.max(most, step);
     }
-    expect(most).toBeLessThanOrEqual(0.15);
-    expect(most * 20).toBeLessThanOrEqual(3.0);
+    // The bar stays 0.15 of the share and 3.0 degrees (B2120 (3)). The two lines read it with a room of 1e-9 in the
+    // bar's own unit (the lead's B6029 (4), Dec 10, 2026, scratch): a step is the difference of two running sums of
+    // the share, and a list entry of 0.15 exactly reads 0.15000000000000002 so, times 20 3.0000000000000004 (MEASURED
+    // 8:33 PM MT on f4ddf42f). The line on the shoulders' drawn steps below keeps its 3.0 with no room.
+    expect(most, "the largest step of the share on the minus side: the bar is 0.15, read with a room of 1e-9 of the share (B6029 (4))").toBeLessThanOrEqual(0.15 + 1e-9);
+    expect(most * 20, "the largest step of the share on the minus side times 20, in degrees: the bar is 3.0, read with a room of 1e-9 degrees (B6029 (4))").toBeLessThanOrEqual(3.0 + 1e-9);
     // The common share's largest step, for the record: 0.241 (3.0 degrees at 12.4 degrees of the shoulders and no more).
     let common = 0;
     for (let s = 1; s <= vince.grab; s++) common = Math.max(common, sipShareAt(vince, s) - sipShareAt(vince, s - 1));

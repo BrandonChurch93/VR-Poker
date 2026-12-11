@@ -249,6 +249,9 @@ describe("each man's own ease on the plus side, pinned (the lead's B1786 (2))", 
     // The share's largest step on that side: 0.89 / 6 (0.1483), so that 20 degrees of the shoulders come off at under 3 a step.
     const steps = Array.from({ length: 13 }, (_, x) => sipSharePlusAt(row, x, SIP_EASE_MINUS.Vince) - (x === 0 ? 0 : sipSharePlusAt(row, x - 1, SIP_EASE_MINUS.Vince)));
     expect(Math.max(...steps)).toBeCloseTo(0.89 / 6, 12);
-    expect(Math.max(...steps) * 20).toBeLessThanOrEqual(3.0);
+    // The bar stays 3.0 degrees (B2120 (3)). The line reads it with a room of 1e-9 degrees (the lead's B6029 (4), Dec 10,
+    // 2026, scratch): a step is the difference of two running sums of the share, and a list entry of 0.15 exactly
+    // reads 0.15000000000000002 so, times 20 3.0000000000000004 (MEASURED 8:33 PM MT on f4ddf42f).
+    expect(Math.max(...steps) * 20, "the share's largest step on the minus side times 20, in degrees: the bar is 3.0, read with a room of 1e-9 degrees (B6029 (4))").toBeLessThanOrEqual(3.0 + 1e-9);
   });
 });
