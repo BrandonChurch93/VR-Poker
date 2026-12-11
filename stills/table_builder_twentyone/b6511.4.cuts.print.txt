@@ -1,0 +1,136 @@
+B6511 (4), THE READ, RUN ONCE ON ab14c7dc: ONE WHOLE NIGHT OF SEED 2 (THE NIGHT BOTH RED ROWS READ), EVERY CUT ON
+WHICH SAL'S FAN STARTS DOWN FROM HIS HOLD: THE HOLD'S STEP, THE CARD'S STEP BY THE LINE AS MEASURED, AND C'S TWO
+STEPS RECKONED. OVER 60 MM: BY THE LINE 2 CARD STEPS OF 1 CUT, THE GREATEST 60.52 MM; BY C NONE, THE GREATEST 41.84 MM.
+Written 2:40:42 PM MT, Dec 11 2026, by the table's second builder (/root/table_builder_twentyone). Headset: UNKNOWN.
+Everything is MINE and NOT CAST by the first table. LINE = MEASURED by the run below. C = RECKONED by the reader
+from the run's lengths; C has never been built, posed or drawn. No src line changed; nothing built or laid.
+Forecast and tool pushed BEFORE the run: a5eed238 (b6511.4.cuts.forecast.paper.txt, the probe and the reader).
+
+MISSES FIRST
+ 1. Against the forecast: none. a. held (199.63 s; EXIT 1 on the forecast line alone, see below). b. held to the
+    digit: the reader's print on today's run is the forecast's, every line after its first (diff gave nothing),
+    and the probe's own print of ticks is byte for byte my Dec 9 print of 81b224a5 (cmp gave nothing). c. held.
+ 2. How I read the lead's words (said in the forecast, said again): ONE night, since both red rows read the same
+    one (night.first, seed 2, rough: tests/table.loosesteps.test.ts:46, 120; tests/table.fansteps.test.ts:106,
+    191 on ab14c7dc); "a cut of a deal from his hold" taken as every cut on which his standing fan starts down
+    from his left hold, with the deals ("deal the draw", "dealer draws") counted alone beside all of them; "one
+    process" as one vitest process, then a python reader of its print.
+ 3. THE PROBE ENDS RED, EXIT 1, AS FORECAST, on one line: "the table's steps over 60 mm: 2 card, Sal doing "deal
+    the draw": expected 2 to be less than or equal to 0". It is the probe's copy of the row tests/table.loosesteps
+    reading what that row reads red by name on ab14c7dc. Not a new red; no other line failed; the night was played
+    to its end and the print written.
+ 4. Since the run repeats Dec 9 to the byte, it adds no new MEASURED number to what my Dec 9 print held. What is
+    new is the sum for C over all the cuts.
+ 5. The cosines on the cuts where his hold steps under 2 mm (the seven sips but 53836) are of lengths rounded
+    to 0.01 mm against a step of 0.11 to 1.60 mm: not to be leaned on. C's lengths there are good to 0.01 mm.
+
+THE RUN (whole commands)
+ git checkout -q --detach ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1
+ /tmp/probe.sh zz_cut36 /home/user/prints/b6511.4.cut36.joined.ab14c7dc.raw.txt ZZ_OUT=/home/user/prints/b6511.4.cut36.joined.ab14c7dc.ticks.txt PROBE_OUT=/home/user/prints/b6511.4.cut36.joined.ab14c7dc.mencuts.txt
+   (it runs ZZ_OUT=... PROBE_OUT=... NO_COLOR=1 npx vitest run --project unit tests/zz_cut36.test.ts)
+ git checkout -q twentyone/local-fan-fourth
+ python3 /home/user/tools/cuts_c_sum.py /home/user/prints/b6511.4.cut36.joined.ab14c7dc.ticks.txt
+ START 2:36:17 PM (free 4306 MB; before it free 4313 MB, disk 10,873 MB), END 2:39:38 PM, Duration 199.63 s,
+ EXIT 1, 1 failed of 1 (miss 3). Probe sha256 33490844d8014035ab0247ed472d1fb9e2019cbb4f34f48d4d08bed8c5d3d5d6,
+ taken out after (changes 0, zz 0). Reader sha256 7a2e30924b09f510c1ef465845638507793fd9b39e00413508d0fa6cd5759663.
+
+1. THE COUNTS (a card step = one card on one tick; 34 cuts summed, 164 cards; 2 cuts "show his cards" left out:
+   no card takes a step of the way on them, C and the line are the same there)
+                                       over 60 mm            over 50 mm            the greatest
+   ALL 34 CUTS
+   the line, the cut (+0)    MEASURED  2 steps of 1 cut      9 steps of 4 cuts     60.52 mm (cut 31056, card.39)
+   the line, tick after (+1) MEASURED  0                     0                     13.79 mm (cut 57080, card.8)
+   C, the cut (+0)           RECKONED  0                     0                     41.84 mm (cut 55152, card.8)
+   C, tick after (+1)        RECKONED  0                     0                     35.16 mm (cut 31056, card.39)
+   THE 27 DEALS ALONE (24 "deal the draw", 3 "dealer draws"; 129 cards)
+   the line, the cut (+0)    MEASURED  2 steps of 1 cut      9 steps of 4 cuts     60.52 mm (cut 31056, card.39)
+   the line, tick after (+1) MEASURED  0                     0                     13.70 mm (cut 55152, card.8)
+   C, the cut (+0)           RECKONED  0                     0                     41.84 mm (cut 55152, card.8)
+   C, tick after (+1)        RECKONED  0                     0                     35.16 mm (cut 31056, card.39)
+   The two steps over 60 mm by the line are card.39 (60.52) and card.10 (60.14) at tick 31056.
+   His left hold's step on the cut: 0.11 to 26.53 mm on the 34; 5.07 to 26.53 on the deals; on the tick after 0.00
+   on every one. By cut, the greatest card of each: the line 24.97 to 60.52 (+0) and 10.22 to 13.79 (+1); C 31.25
+   to 41.84 (+0) and 4.78 to 35.16 (+1).
+
+2. WHAT ELSE THE SUM SHOWS
+ a. C's first step is a twelfth of the way to the hand of the tick before: 31.25 to 41.84 mm, whatever the hold's
+    step. The four cuts the line has over 50 mm (26332, 31056, 42092, 55152) are 41.75, 38.40, 41.80, 41.84 by C.
+ b. C's card off its place in his hand on the cut: 20.61 to 50.97 mm (the line's 29.55 to 41.36). It is MORE than
+    the line's on 2 of the 34 cuts, where his hand goes away from the row: cut 31596 "dealer draws" 46.56 against
+    35.88 (cosine 0.917, hold 12.44 mm), cut 53836 "sip" 50.97 against 40.34 (cosine 0.916, hold 12.42 mm). On
+    the other 26 deals his hand goes toward the row (cosine -0.295 to -0.838, by the card of the greatest step)
+    and C's card stands nearer his hand than the line's.
+ c. From +2 on C and the line are the same by file, so the line's steps on the later ticks of a way stand under
+    C as they stand now (MEASURED DEC 9, print b5434.2.fanrise3.line.81b224a5.raw.txt, every tick from a cut to
+    the fan's rest: over 50 mm on 195 steps of 9 of 36 cuts, the cut's own tick among them). The bar here is 60
+    mm; by that read the one tick over it is the cut 31056.
+
+3. HOW C DIFFERS FROM THE THIRD FORM CLOSED UNDER MY RECORD OF B5261 (1), IN TWO LINES
+ The third form held the WAY still on the cut, so the way's first step fell whole on the tick after: the far step
+ was moved one tick on (40.89 to 55.15 mm there, MEASURED DEC 9), which is what both readers of sheet m449 measured.
+ C holds the HAND'S step out of the cut and leaves the way's count as it is: the one step is split in two, the
+ way's twelfth on the cut and the hand's step with a 36th of the way on the tick after (RECKONED: 41.84 and 35.16
+ mm at the most), and no step of a later tick is made longer by it.
+
+4. WHAT THIS READ DOES NOT SAY
+ C drawn, posed or built; the card's turn; Vince's or Donnie's cards; any seed but 2; any tier but rough; how
+ either reads to an eye; the time C would take; that the bar, either code or a ruling is wrong.
+ MY DEFAULT UNTIL THE LEAD'S WORD: nothing built, no row touched, the two rows red by name on ab14c7dc.
+
+THE READER'S PRINT, whole (b6511.4.cuts.sum.txt beside this; the probe's raw print and its ticks beside it too)
+READ b6511.4.cut36.joined.ab14c7dc.ticks.txt: 36 cuts in the print; 34 summed; 2 left out
+  left out: cut 8308 show his cards: no card took a step of the way on the cut
+  left out: cut 69448 show his cards: no card took a step of the way on the cut
+cut tick | action | hold's step +0 | cards | LINE card's step +0 (greatest, card) | LINE +1 (greatest) | C +0 (greatest) | C +1 (greatest) | C off his hand +0 (greatest; the line's) | cosine of the hand's step to the way | hold's step +1 | check +1
+4888 | sip | 0.11 | 5 | 36.28 (card.21) | 12.11 | 36.32 | 12.07 | 36.36; 36.32 | 0.403 | 0.00 | 0.00
+5964 | deal the draw | 11.59 | 5 | 46.58 (card.21) | 12.40 | 37.95 | 21.58 | 30.02; 37.21 | -0.754 | 0.00 | 0.00
+6208 | deal the draw | 11.53 | 5 | 44.71 (card.21) | 11.89 | 36.38 | 20.84 | 29.00; 35.68 | -0.721 | 0.00 | 0.00
+6460 | deal the draw | 11.69 | 5 | 44.56 (card.21) | 11.88 | 36.32 | 20.81 | 29.22; 35.64 | -0.695 | 0.00 | 0.00
+11980 | sip | 0.20 | 5 | 36.83 (card.43) | 12.25 | 36.75 | 12.33 | 36.67; 36.75 | -0.414 | 0.00 | 0.00
+12140 | deal the draw | 11.95 | 5 | 44.54 (card.43) | 11.96 | 36.53 | 20.79 | 29.99; 35.88 | -0.646 | 0.00 | 0.00
+12560 | deal the draw | 11.89 | 5 | 44.46 (card.43) | 11.90 | 36.37 | 20.78 | 29.67; 35.71 | -0.660 | 0.00 | 0.00
+12716 | deal the draw | 9.16 | 5 | 38.05 (card.43) | 10.22 | 31.25 | 17.45 | 24.96; 30.67 | -0.754 | 0.00 | 0.00
+18716 | deal the draw | 11.71 | 5 | 44.82 (card.50) | 12.03 | 36.76 | 20.83 | 29.93; 36.09 | -0.673 | 0.00 | 0.00
+20272 | deal the draw | 11.84 | 5 | 44.70 (card.50) | 12.02 | 36.70 | 20.80 | 30.09; 36.05 | -0.654 | 0.00 | 0.00
+26332 | deal the draw | 11.92 | 5 | 50.28 (card.17) | 13.68 | 41.75 | 22.83 | 34.06; 41.04 | -0.718 | 0.00 | 0.00
+26500 | deal the draw | 11.80 | 5 | 44.51 (card.17) | 11.89 | 36.34 | 20.80 | 29.44; 35.67 | -0.677 | 0.00 | 0.00
+27888 | sip | 0.78 | 5 | 36.25 (card.48) | 12.18 | 36.51 | 11.93 | 36.82; 36.54 | 0.380 | 0.00 | 0.00
+31056 | deal the draw | 26.53 | 5 | 60.52 (card.39) | 12.18 | 38.40 | 35.16 | 21.06; 36.01 | -0.838 | 0.00 | 0.00
+31336 | deal the draw | 9.88 | 5 | 38.35 (card.39) | 10.34 | 31.58 | 17.73 | 25.83; 31.02 | -0.671 | 0.00 | 0.00
+31596 | dealer draws | 12.44 | 2 | 24.97 (card.39) | 11.96 | 34.93 | 4.78 | 46.56; 35.88 | 0.917 | 0.00 | 0.00
+37280 | deal the draw | 14.29 | 5 | 49.08 (card.27) | 12.36 | 38.03 | 24.04 | 28.07; 37.09 | -0.782 | 0.00 | 0.00
+37420 | deal the draw | 11.70 | 5 | 44.96 (card.27) | 12.01 | 36.71 | 20.94 | 29.59; 36.03 | -0.695 | 0.00 | 0.00
+42092 | deal the draw | 11.87 | 5 | 50.34 (card.5) | 13.69 | 41.80 | 22.84 | 34.05; 41.08 | -0.724 | 0.00 | 0.00
+46120 | deal the draw | 9.56 | 5 | 37.82 (card.49) | 10.28 | 31.37 | 17.35 | 25.93; 30.84 | -0.658 | 0.00 | 0.00
+46452 | deal the draw | 10.49 | 5 | 39.22 (card.49) | 10.49 | 32.04 | 18.34 | 26.07; 31.46 | -0.665 | 0.00 | 0.00
+47056 | sip | 0.31 | 5 | 36.63 (card.49) | 12.25 | 36.73 | 12.15 | 36.85; 36.74 | 0.372 | 0.00 | 0.00
+50964 | deal the draw | 5.07 | 5 | 33.73 (card.34) | 10.50 | 31.66 | 12.98 | 30.06; 31.50 | -0.376 | 0.00 | 0.00
+51124 | deal the draw | 11.66 | 5 | 44.86 (card.34) | 12.03 | 36.76 | 20.84 | 29.84; 36.09 | -0.682 | 0.00 | 0.00
+51304 | dealer draws | 11.93 | 2 | 44.22 (card.36) | 11.90 | 36.35 | 20.63 | 30.03; 35.71 | -0.631 | 0.00 | 0.00
+53836 | sip | 12.42 | 5 | 29.39 (card.8) | 13.45 | 39.39 | 5.52 | 50.97; 40.34 | 0.916 | 0.00 | 0.00
+55152 | deal the draw | 11.81 | 5 | 50.39 (card.8) | 13.70 | 41.84 | 22.84 | 34.02; 41.11 | -0.731 | 0.00 | 0.00
+55504 | deal the draw | 11.65 | 5 | 44.59 (card.8) | 11.88 | 36.32 | 20.81 | 29.15; 35.64 | -0.702 | 0.00 | 0.00
+55656 | dealer draws | 9.18 | 5 | 38.35 (card.8) | 10.31 | 31.50 | 17.57 | 25.14; 30.92 | -0.759 | 0.00 | 0.00
+57080 | sip | 1.60 | 5 | 42.87 (card.8) | 13.79 | 41.49 | 15.18 | 39.98; 41.36 | -0.941 | 0.00 | 0.00
+65476 | sip | 0.74 | 5 | 36.34 (card.31) | 12.21 | 36.59 | 11.96 | 36.88; 36.62 | 0.384 | 0.00 | 0.00
+66664 | deal the draw | 6.10 | 5 | 43.04 (card.31) | 13.62 | 41.00 | 16.17 | 39.56; 40.85 | -0.295 | 0.00 | 0.00
+67040 | deal the draw | 11.95 | 5 | 46.18 (card.31) | 12.44 | 37.99 | 21.38 | 31.06; 37.32 | -0.670 | 0.00 | 0.00
+67220 | deal the draw | 6.06 | 5 | 34.19 (card.31) | 10.39 | 31.38 | 13.71 | 29.23; 31.16 | -0.426 | 0.00 | 0.00
+ALL CUTS SUMMED: 34 cuts, 164 cards; hold's step on the cut 0.11 to 26.53 mm; hold's step on +1 at most 0.00 mm; check of +1 at most 0.00 mm
+  LINE, the cut (+0), MEASURED: over 60 mm on 2 card steps of 1 cuts; over 50 mm on 9 of 4 cuts; the greatest 60.52 mm (cut 31056, card.39, hold's step 26.53)
+  LINE, the tick after (+1), MEASURED: over 60 mm on 0 card steps of 0 cuts; over 50 mm on 0 of 0 cuts; the greatest 13.79 mm (cut 57080, card.8, hold's step 1.60)
+  C, the cut (+0), RECKONED: over 60 mm on 0 card steps of 0 cuts; over 50 mm on 0 of 0 cuts; the greatest 41.84 mm (cut 55152, card.8, hold's step 11.81)
+  C, the tick after (+1), RECKONED: over 60 mm on 0 card steps of 0 cuts; over 50 mm on 0 of 0 cuts; the greatest 35.16 mm (cut 31056, card.39, hold's step 26.53)
+  C off his hand on the cut, RECKONED: 20.61 to 50.97 mm (the line's: 29.55 to 41.36); the cosine of the hand's step to the way -0.952 to 0.925
+THE DEALS ALONE (deal the draw, dealer draws): 27 cuts, 129 cards; hold's step on the cut 5.07 to 26.53 mm; hold's step on +1 at most 0.00 mm; check of +1 at most 0.00 mm
+  LINE, the cut (+0), MEASURED: over 60 mm on 2 card steps of 1 cuts; over 50 mm on 9 of 4 cuts; the greatest 60.52 mm (cut 31056, card.39, hold's step 26.53)
+  LINE, the tick after (+1), MEASURED: over 60 mm on 0 card steps of 0 cuts; over 50 mm on 0 of 0 cuts; the greatest 13.70 mm (cut 55152, card.8, hold's step 11.81)
+  C, the cut (+0), RECKONED: over 60 mm on 0 card steps of 0 cuts; over 50 mm on 0 of 0 cuts; the greatest 41.84 mm (cut 55152, card.8, hold's step 11.81)
+  C, the tick after (+1), RECKONED: over 60 mm on 0 card steps of 0 cuts; over 50 mm on 0 of 0 cuts; the greatest 35.16 mm (cut 31056, card.39, hold's step 26.53)
+  C off his hand on the cut, RECKONED: 20.61 to 46.56 mm (the line's: 29.55 to 41.11); the cosine of the hand's step to the way -0.838 to 0.925
+THE OTHERS: 7 cuts, 35 cards; hold's step on the cut 0.11 to 12.42 mm; hold's step on +1 at most 0.00 mm; check of +1 at most 0.00 mm
+  LINE, the cut (+0), MEASURED: over 60 mm on 0 card steps of 0 cuts; over 50 mm on 0 of 0 cuts; the greatest 42.87 mm (cut 57080, card.8, hold's step 1.60)
+  LINE, the tick after (+1), MEASURED: over 60 mm on 0 card steps of 0 cuts; over 50 mm on 0 of 0 cuts; the greatest 13.79 mm (cut 57080, card.8, hold's step 1.60)
+  C, the cut (+0), RECKONED: over 60 mm on 0 card steps of 0 cuts; over 50 mm on 0 of 0 cuts; the greatest 41.49 mm (cut 57080, card.8, hold's step 1.60)
+  C, the tick after (+1), RECKONED: over 60 mm on 0 card steps of 0 cuts; over 50 mm on 0 of 0 cuts; the greatest 15.18 mm (cut 57080, card.8, hold's step 1.60)
+  C off his hand on the cut, RECKONED: 35.07 to 50.97 mm (the line's: 35.03 to 41.36); the cosine of the hand's step to the way -0.952 to 0.919
