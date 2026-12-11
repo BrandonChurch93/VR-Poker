@@ -1,0 +1,22 @@
+c112r: words and forecast, written before the run. A read at rest for B6362 (5), no draw, no trial, no src line.
+Row 15 (the hold: no px under Lum 40 of the mouth's piece in the 10 x 6 px box at either corner; bar 0) is RED at 65
+px, all the hollow's (right 38, left 27). The two keys of my own file: hollowFloor.film (0.062, 0.018, 0.025) and
+hollowGain (0.3). The read says where the 65 px' least points stand against the floor in the built file, and by a
+plain sRGB curve (an estimate; the game's tone grade is not read) what factor each px would take to reach Lum 40 and
+what that factor would do to the peak's inside against the test's dark cut of 70.
+A miss before this run: one more inline python line ran unpushed (the report's texel and colourGain). This tool
+prints both again.
+FORECAST
+R1. All six least points of the dark px are the hollow's (part 5).
+R2. At least 5 of the 6 stand at the floor on all three channels.
+R3. Hollow points at the floor on all three channels: 200 to 260 (the report says 241 raised on any channel).
+R4. The floor as drawn before any light reads Lum 40 to 50, over row 15's cut, so the dark px are dark by the light
+    on them and not by the paint alone.
+R5. The box's least px (Lum 7.5) takes a factor over 8 to reach 40; the far wall's least (20.3) a factor of 2.5 to 3.5.
+R6. The peak's median stays under the cut of 70 only up to a factor of 4 to 7, less than R5's first: so by the
+    estimate no value of hollowFloor.film takes all 65 px to Lum 40 and leaves the peak's inside under the dark cut.
+R7. hollowGain alone moves none of the six points (they stand at the floor).
+What the read cannot say: the lit Lum under any new value (no draw); the own colours under the floor (not in the
+built file); what the seat sees.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the
+box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
