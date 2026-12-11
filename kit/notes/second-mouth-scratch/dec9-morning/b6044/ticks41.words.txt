@@ -1,0 +1,5 @@
+ticks41, words before the run. The second mouth's builder, Dec 10, 2026. By files, no draw, no make, no bar. Mail 389's NEXT.
+pose41.py = pose37.py with ticks 40 and 125 added (the weights of the head's shapes from the base film's kept pose by least squares, and what is left over), out w4.json.
+line41.py = line39.py reading w4.json and running ticks 40, 71, 100, 125. CONTROL: on the base it must give the old rule on the list 0, 71, 78, 0 and with the box 0, 78, 93, 0, as mailed.
+THEN on the head's trial as fitted in /tmp (eff5cb15): A READ OF A TRIAL ON WHICH NOTHING IS BUILT. The three counts at the four ticks, each px by its middle (so UNDER a draw's, Mail 389).
+FORECAST: I do not know the trial's ticks 40 and 125.
