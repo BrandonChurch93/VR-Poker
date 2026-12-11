@@ -1,0 +1,40 @@
+B6398 (4), THE FIFTH READ: THE POT TRIAL'S OWN TEST, UNCHANGED, AGAINST THE JOINED LINE'S CODE. FORECAST, PUSHED BEFORE THE RUN.
+Written 12:48:45 PM MT, Dec 11 2026, by the table's second builder (/root/table_builder_twentyone). Read-only: one process,
+nothing built, laid, named, offered, placed or reverted; the trial's mend is NOT put on the joined code. Headset: UNKNOWN.
+
+1. WHAT IS HELD (MEASURED by git today; NOT CAST by the first table)
+   The pot trial is two commits on the table's own line: aef3b018, TEST, tests/table.potapart.test.ts alone (its own
+   subject: "red on this tree: 2 failed of 2" -- STATED by the subject, not run by me today), and 34cd2458, MEND,
+   src/scenes/table/handsteps.ts (16 lines) and money.ts (4 lines). On 34cd2458 the test is green, 2 of 2, 32.19 s (my
+   run of 4:50:31 PM Dec 9).
+   On the joined code the trial is NOT READ (B6398). What the test reads there:
+     src/scenes/table/handsteps.ts: blob 11d39dd0c32d on aef3b018 AND on ab14c7dc (the mend's is ee91e87f7a99);
+     src/scenes/table/money.ts: blob 199d4873bbb6 on aef3b018 AND on ab14c7dc (the mend's is 41df0c38ca6d);
+     of the other files the test brings in, differing between aef3b018 and ab14c7dc: src/scenes/table/onmove.ts (10
+     lines), src/capture/worldtake.ts (4 lines); src/core and src/game otherwise: sampler.ts, required-keys.json.
+   The test builds no man (a giver with no steps at the three seats), draws nothing and reads no sound's list.
+
+2. THE READ
+   The trial's test file as it is at aef3b018 (git blob 506808c5a717; the same file on 34cd2458), copied UNCHANGED to an
+   untracked probe tests/zz_potapart.test.ts (sha256 27c7083c58b5216a0180a64c6055c2d7f5e623ac6d5a211ed24fc617e33594f1), on
+   ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 detached, 0 changes; taken out again. No bar of it is moved; it is not added to
+   any branch.
+   Command, whole: /tmp/probe.sh zz_potapart /home/user/prints/b6398.4e.potapart.joined.ab14c7dc.raw.txt
+   which runs: NO_COLOR=1 npx vitest run --project unit tests/zz_potapart.test.ts
+   Once. Free memory read first (not under 1,500 MB); disk not under 2,000 MB free.
+
+3. THE FORECAST (mine, STATED, written before the run)
+   a. RED: 2 failed of 2 (seeds 2 and 1987), EXIT 1, as the TEST commit says of its own tree: the two files the mend
+      changes are the same blobs here. 25 to 50 s.
+   b. The most pieces drawn off their place on one tick: 34 on seed 2 and 36 on seed 1987 (the test's own header: 34 of 34
+      and 36 of 36 on the line), against the bar of 2.
+   c. Bars (1), (3), (4), (5) of the test: NOT FORECAST; I hold no print of the red on aef3b018 to forecast them from.
+   RED NOT FORECAST (here a GREEN would be the surprise), mailed at once: the test green on a seed; the probe not running
+   (an import missing on the joined code); the most on one tick other than 34 or 36.
+
+4. WHAT IT WOULD AND WOULD NOT SAY
+   WOULD, if a and b hold: the fault the trial mends (a pot going by no hand drawn leaving on one tick) is on the joined
+   line's code as on the table's own line, and the trial's test reads it there unchanged.
+   WOULD NOT: say the MEND is green on the joined code. That needs the mend's two files put there, which is laying, and
+   is not mine on this word. By git alone: the mend changes two files whose blobs are the same on both lines, so its
+   patch meets the same text there; whether the test is then green there is UNKNOWN until someone lays and runs it.
