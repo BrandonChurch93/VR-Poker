@@ -420,3 +420,10 @@ measured again for this page.
   0.65 to 1.00 reads pale and the gaps 1.03 to 1.30. The 19:23 section's word "pale top" is that, not the thread.
 - By file: tests/hands.cuff-stitch.test.ts holds the rows' places, width, repeat and the thread's colour on the
   sheet; it holds no luma, no trough and no share of a stitch that is thread. No build.
+
+## Added 19:32 MT (no row above is taken away)
+
+- The row's gaps, on the sheets themselves (THREAD_OWN_LINE_READ.md): a stitch with its gap is 13.11 texels on film
+  (the gap 2.6) and 6.58 on rough (the gap 1.32); the gaps hold the cloth's luma (0.92 to 1.07), nothing dark. In
+  the stills they read 1.03 to 1.30 of the cuff; the copies' 0.72 to 0.89. Red by name under "the row as the median
+  along a stretch"; no bar; no build.

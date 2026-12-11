@@ -183,3 +183,29 @@ script's 9.0). So, STATED from the file and not run:
   has 0.0040 of room below (0.0230 against 0.019). How much a given shade takes: UNKNOWN until read on a sheet.
 
 No trial is offered here. The hem's rulings stand before it.
+
+## The gaps on the sheets themselves, added 19:32 MT (sheet_row.py; the colour sheets alone, no draw, no still)
+
+The two tiers' colour sheets as made in /tmp from the standing script (0 texels of 983,040 differ from the standing
+sheet, recorded at 6:33 PM), read along each twin row's middle line and the line to each side of it, as the test
+lays the cuff's band. Print: `t_sheet_row.txt`.
+
+| | a stitch with its gap | the thread | the gap | luma on the thread over the cloth's | luma in the gaps |
+|---|---|---|---|---|---|
+| film (1,024 texels; one is 0.0053 of the cuff's length) | 13.11 texels | 10.5 | 2.6 | 1.49 to 1.57 | 0.92 to 0.96 |
+| rough (512 texels; one is 0.0106) | 6.58 texels | 5.25 | 1.32 | 1.39 to 1.42 | 0.98 to 1.07 |
+
+- The thread is 0.80 of each stitch on both sheets, as the script has it.
+- On the sheets the gaps hold the cloth's own luma (0.92 to 1.07 of it): the script paints nothing dark between
+  the stitches. By file the trough is multiplied by 1 less the row's band, so along the row's own line it is nil in
+  the gaps as on the thread.
+- In the stills ours' gaps read 1.03 to 1.30 of the cuff (film 1.03 to 1.22, rough 1.17 to 1.30): paler than on the
+  sheets. A gap is 2.6 texels on film and 1.3 on rough, and near 2 px of the still (a stitch with its gap reads 8 to
+  9 px): the draw mixes the thread into it. So the pale gaps are part sheet (no dark there) and part draw (too short
+  to be seen apart), and on rough the gap is hardly on the sheet at all.
+- The copies' gaps read 0.72 to 0.89 of the cuff and take 0.31 to 0.53 of the row's length (the thread 0.47 to
+  0.69); ours' thread reads 0.59 to 0.77 of the length in the stills and 0.80 on the sheets.
+
+UNKNOWN: whether the copies' dark between stitches is the needle's hole in shade or paint; what a longer gap or a
+dark one does to the test's first row (three rows, 12 over the cloth's with the gaps in) and to the row's width:
+not run, no sheet made for it.
