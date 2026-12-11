@@ -1,0 +1,80 @@
+25881: step   NaN; drawn none; R not drawn, L not drawn | Sal "sip" since 25880; where man, spot pile; giver none; onmove stands way -; steps null; stamp "undefined" written undefined cut undefined
+25882: step   NaN; drawn none; R not drawn, L not drawn
+25883: step   NaN; drawn none; R not drawn, L not drawn
+25884: step   NaN; drawn none; R not drawn, L not drawn | Sal "top up" since 25884; where man, spot pile; giver none; onmove stands way -; steps null; stamp "undefined" written undefined cut undefined
+25885: step   NaN; drawn none; R not drawn, L not drawn | Sal "top up" since 25884; where man, spot pile; giver {"touch":25918,"letGo":25936}; onmove stands way -; steps touch 25918 letGo 25936 alone false cutAt null; stamp "top up" written 25884 cut null
+25886: step   NaN; drawn none; R not drawn, L not drawn
+25887: step   NaN; drawn none; R not drawn, L not drawn
+25888: step   NaN; drawn none; R not drawn, L not drawn | Sal "top up" since 25884; where air, spot pile; giver {"touch":25918,"letGo":25936}; onmove stands way -; steps touch 25918 letGo 25936 alone false cutAt null; stamp "top up" written 25884 cut null
+25889: step   NaN; drawn none; R not drawn, L not drawn
+25890: step   NaN; drawn none; R not drawn, L not drawn
+25891: step   NaN; drawn none; R not drawn, L not drawn
+25892: step   NaN; drawn none; R not drawn, L not drawn
+25893: step   NaN; drawn none; R not drawn, L not drawn
+25894: step   NaN; drawn none; R not drawn, L not drawn
+25895: step   NaN; drawn none; R not drawn, L not drawn
+25896: step   NaN; drawn none; R not drawn, L not drawn
+25897: step   NaN; drawn none; R not drawn, L not drawn
+25898: step   NaN; drawn none; R not drawn, L not drawn
+25899: step   NaN; drawn none; R not drawn, L not drawn
+25900: step   NaN; drawn none; R not drawn, L not drawn
+25901: step   NaN; drawn none; R not drawn, L not drawn
+25902: step   NaN; drawn none; R not drawn, L not drawn
+25903: step   NaN; drawn none; R not drawn, L not drawn
+25904: step   NaN; drawn none; R not drawn, L not drawn
+25905: step   NaN; drawn none; R not drawn, L not drawn
+25906: step   NaN; drawn none; R not drawn, L not drawn
+25907: step   NaN; drawn none; R not drawn, L not drawn
+25908: step   NaN; drawn none; R not drawn, L not drawn | Sal "ante" since 25908; where air, spot pile; giver {"touch":25918,"letGo":25936}; onmove stands way -; steps touch 25918 letGo 25936 alone false cutAt null; stamp "top up" written 25884 cut null
+25909: step   NaN; drawn (-28.3, 916.1, -469.9); R 197.0, L 214.7 | Sal "ante" since 25908; where air, spot pile; giver {"touch":25918,"letGo":25936}; onmove goes way -; steps touch 25918 letGo 25936 alone false cutAt 25908; stamp "top up" written 25884 cut 25908
+25910: step  44.1; drawn (-54.7, 893.8, -442.6); R 161.6, L 238.9
+25911: step  41.0; drawn (-79.3, 873.1, -417.2); R 133.7, L 266.1
+25912: step  38.0; drawn (-102.1, 853.8, -393.7); R 119.7, L 296.7
+25913: step  34.9; drawn (-123.1, 836.1, -372.1); R 112.4, L 324.1
+25914: step  31.9; drawn (-142.3, 820.0, -352.3); R 115.1, L 350.3
+25915: step  28.9; drawn (-159.6, 805.3, -334.5); R 125.0, L 374.7
+25916: step  25.8; drawn (-175.1, 792.2, -318.5); R 135.6, L 399.7
+25917: step  22.8; drawn (-188.8, 780.7, -304.4); R 148.6, L 419.6 | Sal "ante" since 25908; where table, spot pile; giver {"touch":25918,"letGo":25936}; onmove goes way -; steps touch 25918 letGo 25936 alone false cutAt 25908; stamp "top up" written 25884 cut 25908
+25918: step  19.7; drawn (-200.7, 770.7, -292.2); R 161.6, L 437.1
+25919: step  16.7; drawn (-210.7, 762.2, -281.8); R 173.6, L 452.0
+25920: step  13.7; drawn (-218.9, 755.3, -273.4); R 175.0, L 467.0
+25921: step  10.6; drawn (-225.3, 749.9, -266.8); R 183.4, L 476.6
+25922: step   7.6; drawn (-229.8, 746.1, -262.1); R 189.8, L 483.5
+25923: step   4.6; drawn (-232.6, 743.8, -259.3); R 193.9, L 487.6
+25924: step   1.5; drawn (-233.5, 743.0, -258.3); R 184.7, L 492.5 | Sal "ante" since 25908; where table, spot pile; giver {"touch":25918,"letGo":25936}; onmove null; steps touch 25918 letGo 25936 alone false cutAt 25908; stamp "top up" written 25884 cut 25908
+25925: step   0.0; drawn (-233.5, 743.0, -258.3); R 184.7, L 492.5
+25926: step   0.0; drawn (-233.5, 743.0, -258.3); R 184.7, L 492.5
+25927: step   0.0; drawn (-233.5, 743.0, -258.3); R 184.7, L 492.5
+25928: step   0.0; drawn (-233.5, 743.0, -258.3); R 180.1, L 498.4
+25929: step   0.0; drawn (-233.5, 743.0, -258.3); R 180.9, L 498.4
+25930: step   0.0; drawn (-233.5, 743.0, -258.3); R 181.8, L 498.4
+25931: step   0.0; drawn (-233.5, 743.0, -258.3); R 182.8, L 498.4
+25932: step   0.0; drawn (-233.5, 743.0, -258.3); R 187.3, L 502.6 | Sal "idle" since 25932; where table, spot pile; giver {"touch":25918,"letGo":25936}; onmove null; steps touch 25918 letGo 25936 alone false cutAt 25908; stamp "top up" written 25884 cut 25908
+25933: step   0.0; drawn (-233.5, 743.0, -258.3); R 187.3, L 502.6
+25934: step   0.0; drawn (-233.5, 743.0, -258.3); R 187.3, L 502.6
+25935: step   0.0; drawn (-233.5, 743.0, -258.3); R 187.3, L 502.6
+25936: step   0.0; drawn (-233.5, 743.0, -258.3); R 189.1, L 503.0
+25937: step   0.0; drawn (-233.5, 743.0, -258.3); R 189.6, L 503.0
+25938: step   0.0; drawn (-233.5, 743.0, -258.3); R 190.7, L 503.0
+25939: step   0.0; drawn (-233.5, 743.0, -258.3); R 191.8, L 503.0
+25940: step   0.0; drawn (-233.5, 743.0, -258.3); R 196.8, L 504.3
+25941: step   0.0; drawn (-233.5, 743.0, -258.3); R 196.8, L 504.3
+25942: step   0.0; drawn (-233.5, 743.0, -258.3); R 196.8, L 504.3
+25943: step   0.0; drawn (-233.5, 743.0, -258.3); R 196.8, L 504.3
+25944: step   0.0; drawn (-233.5, 743.0, -258.3); R 205.8, L 506.1
+25945: step   0.0; drawn (-233.5, 743.0, -258.3); R 205.8, L 506.1
+25946: step   0.0; drawn (-233.5, 743.0, -258.3); R 206.6, L 506.1
+25947: step   0.0; drawn (-233.5, 743.0, -258.3); R 207.4, L 506.1
+25948: step   0.0; drawn (-233.5, 743.0, -258.3); R 228.6, L 508.4
+25949: step   0.0; drawn (-233.5, 743.0, -258.3); R 228.6, L 508.4
+25950: step   0.0; drawn (-233.5, 743.0, -258.3); R 228.6, L 508.4
+25951: step   0.0; drawn (-233.5, 743.0, -258.3); R 228.6, L 508.4
+25952: step   0.0; drawn (-233.5, 743.0, -258.3); R 242.6, L 515.1
+25953: step   0.0; drawn (-233.5, 743.0, -258.3); R 242.6, L 515.1
+25954: step   0.0; drawn (-233.5, 743.0, -258.3); R 243.1, L 515.1
+25955: step   0.0; drawn (-233.5, 743.0, -258.3); R 243.9, L 515.1
+25956: step   0.0; drawn (-233.5, 743.0, -258.3); R 252.3, L 527.8
+25957: step   0.0; drawn (-233.5, 743.0, -258.3); R 252.3, L 527.8
+25958: step   0.0; drawn (-233.5, 743.0, -258.3); R 252.3, L 527.8
+25959: step   0.0; drawn (-233.5, 743.0, -258.3); R 252.3, L 527.8
+25960: step   0.0; drawn (-233.5, 743.0, -258.3); R 257.8, L 544.2
