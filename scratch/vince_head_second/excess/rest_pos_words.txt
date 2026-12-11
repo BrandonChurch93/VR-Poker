@@ -1,0 +1,25 @@
+rest_pos_words.txt -- the words of the text read rest_pos, written before its tool exists and before any line of it is read.
+By /root/vince_head_second. A read of text alone on the export of the joiner's tip at /tmp/vh/tip (not my clone; no file changed; no
+picture opened; no make, draw, build or test). NO BAR; no row is judged by it.
+
+WHY: addendum AE (box_reach) rests on one assumption it could not test: that the page's rest place of a point (vHeadRestPos in the
+export's src/world/lights.ts) is the glb's POSITION, number for number. This read looks for the lines that write it.
+
+WHAT IT TAKES IN: the text of the files under /tmp/vh/tip/src (names ending .ts, .tsx, .js, .glsl) and nothing else.
+
+WHAT IT GIVES OUT, every line whole with its file and number, none cut:
+(1) every line of src/world/lights.ts that holds vHeadRestPos (addendum AC counted 17);
+(2) every line under src that holds headRestPos or HeadRestPos in any other file, and the count by file;
+(3) every line of src/world/lights.ts that holds "attribute" or "setAttribute" or "getAttribute", and the count;
+(4) the count by file, under src, of lines that hold one of: applyMatrix4, .translate(, .center(, .scale.set, .scale.setScalar, and with it
+    the word head or Head on the same line; and those lines whole.
+
+WHAT WOULD COUNT, written before the read; I say which by my own reading of the printed lines, and say that it is my reading:
+P1: a line assigns vHeadRestPos from the vertex's own position (the word position, or transformed, alone or in a vec3 of it) with no other
+    term, and it is written before any change of that value in the same block. Then, as far as the shader's text goes, the rest place is
+    the geometry's own number. Whether the loader changes the geometry's numbers before the page draws is settled only if (4) prints 0
+    lines; if (4) prints lines I print them and leave it UNKNOWN unless a line plainly moves or scales vince's head geometry.
+P2: a line assigns it from something else (an attribute of another name, a product with a matrix, a sum with a shift). Then I name it, and
+    addendum AE's assumption does not hold as written; what AE's numbers are then worth: UNKNOWN.
+P3: other, said in words.
+Nothing is mended; the file is the light's owner's; I name nothing to him.
