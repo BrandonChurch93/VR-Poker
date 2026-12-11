@@ -6702,3 +6702,7 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Third reader, STATED by him (turns 9 and 10 on the tip 0743e0b4): rough reload row red 5.073 s and 5.022 s (third and fourth time; class red by turns, B6252 (2));
   film reload row red by name 65.02 s and 63.73 s (on the list); headset 8/8 each; B4478 and B4561 green. His count on the rough reload row: 16 readings, 12 green, 4 red.
   None off the list. B6317 (3) read on the scratch: see kit/notes/whole_game_join_tools/film_turns_b6301.a6f6f697.print.txt. The tip is held; nothing laid.
+
+- Third reader, STATED by him (turns 11 and 12 on the tip 0743e0b4): headset 8/8 each; B4478 and B4561 green; rough reload green 4.55 s and 4.90 s; film reload red by name
+  63.71 s and 63.41 s (on the list). His count on the rough reload row: 18 readings, 14 green, 4 red. None off the list.
+  B6322 (3) on scratch: trial 5a50d7fc372d070008a6d87dccf36ad9475f8fda read twice beside a6f6f697; see the print film_turns_b6301.a6f6f697.print.txt. The tip is held; nothing laid.

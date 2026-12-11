@@ -155,3 +155,40 @@ B6322 (3) — WORDS, PAPER AND FORECAST, written before any build or read (9:54 
      film turn sends the whole frame of 16 samples; my 5.27–7.86 s are on SCRATCH a6f6f697, where a turn sends one sample. On the same scratch his own three
      reads were 7.174, 6.181 and 6.322 s (his mail of 8:41 AM, STATED by him). On the tip the row's own name says "over 60 s in every read" on the builder's
      machine under software drawing. A tip number of my own this hour: UNKNOWN (B6280 (4)).
+
+B6322 (3) (a) RESULTS — MEASURED on my machine (4 processors, SwiftShader), each dist built plain (lobbyStill true), 4 processes one at a time, each exit 0,
+ disk 1,630 MB while a scratch dist stood (floor 1,500). By seq9.log: a6f6f697 built 9:55:17, read 9:55:27–9:57:20 and 9:57:30–9:59:18 AM MT;
+ the trial 5a50d7fc372d070008a6d87dccf36ad9475f8fda built 9:59:51, read 10:00:01–10:01:50 and 10:02:00–10:03:51 AM MT;
+ TIP BACK 10:03:52 AM MT: head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, status 0, index 2ae10cca45f9e000, lobbyStill false, 1,907 MB. No row run. No row, bar or pin changed.
+ (out_M1_a.txt, out_M1_b.txt = a6f6f697; out_M2_a.txt, out_M2_b.txt = the trial; reader a3.mjs)
+                                               a6f6f697 read 1   a6f6f697 read 2   trial read 1     trial read 2
+   programs linked before the press            90                90                98               98
+   first built after the press (60 turns)      1 (turn 48)       1 (turn 50)       0                0
+   linked again on turn 1                      12                12                12               12
+   Sit offered, s after the address            15.71             15.33             15.46            16.05
+   the plate first drawn on turn               48 (71.38 s)      50 (71.24 s)      50 (71.84 s)     48 (71.22 s)
+   with a program first built after the press  yes               yes               no               no
+   THAT TURN, page-thread ms | ms to next      83.8 | 84.6       79.1 | 79.8       103.2 | 104.7    85.6 | 86.7
+   two turns before                            12.7 | 13.6       16.0 | 16.3       14.9 | 15.3      17.4 | 17.6
+   one turn before                             0.2 | 3754.4      0.0 | 3671.7      1.1 | 3771.2     1.8 | 3675.1
+   one turn after                              0.0 | 8.9         0.1 | 8.9         0.0 | 16.7       0.0 | 10.8
+   two turns after                             0.0 | 4146.5      0.0 | 3922.5      0.7 | 4106.7     0.0 | 3950.0
+   world tick read on those five turns         4, 8, 8, 12, 12   4, 8, 8, 12, 12   4, 8, 9, 13, 13  4, 8, 9, 13, 13
+   a caption first in ui.captions on turn      47 (tick 8)       49 (tick 8)       49 (tick 8)      47 (tick 8)
+   60 turns after the press took, s            86.67             82.78             83.62            86.33
+   ("page-thread ms" = time inside the page's own requestAnimationFrame callbacks that turn; "ms to next" = to the next turn's start.)
+ FORECASTS: a6f6f697: 1 first built on turn 46–52 HELD (48, 50); the plate on the same turn HELD; over its four neighbours' mean by 50–1,500 ms HELD (80.6, 75.1 ms).
+   The trial: 0 first built HELD; 91–100 programs before the press HELD (98); linked again 12 HELD; the plate on turn 46–52 HELD; Sit within 3 s HELD.
+   MY MISS: I forecast the trial's plate turn would cost LESS thread time than a6f6f697's in the same hour. It did not: 103.2 and 85.6 ms against 83.8 and 79.1 ms.
+   Linking the program before the press took nothing readable off that turn in these four reads. What the turn's 79–103 ms is made of is NOT READ
+   (the 5,622,032 B pixel map is laid on that same turn in all four reads: MEASURED; that it is the cost is STATED).
+ WHAT ELSE THE READ SHOWS, MEASURED:
+   - The turn pattern on both commits: one turn in three draws (11–27 ms on the thread), the two after it draw nothing, and one of those two stands 3.6–4.1 s
+     to the next turn's start. Turns with over 5 ms on the thread, of the turns read (command: the ALL TURNS line of each of the 4 out files, awk on field 2 > 5):
+     22, 21, 21, 22; their mean 27.5, 27.5, 30.3, 26.2 ms; the largest is turn 1 after the press (203.8, 176.6, 214.0, 162.6 ms).
+   - The UNKNOWN of (1829) read: the world reads tick 4 through the turn before, tick 8 with the first caption on a turn that draws nothing, and the plate is
+     drawn on the next turn, the first drawing turn after the caption stands.
+   - A DIFFERENCE I DID NOT FORECAST, no red: on the plate's turn and after, the world's tick reads 9 and 13 on the trial where a6f6f697 reads 8 and 12, in both
+     reads of each. Cause UNKNOWN. Not read: whether it holds on a third read, or what it changes in the picture.
+ NOT READ: the lobby's first drawn turn's length on either commit (the linking moved there); the rough tier; any row on the trial; any film pin; the tip.
+ A SLIP OF MINE: the time "9:54 AM MT" in the heading of the words above was written before the clock was read; the clock read 9:54:40 AM MT in that same step.
