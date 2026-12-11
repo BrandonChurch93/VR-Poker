@@ -801,3 +801,25 @@ against every draw are 3,845 at the widest speech and 90 at
 the laugh, all of the jacket's draws (the body's skin 0).
 Whose that is to turn (the body is not mine) stays the lead's.
 Forecasts in all: 147 cells, 46 not held, 2 not judged.
+
+## No. 19: FORECAST before a read of Brandon's file by a count (4:34 PM MT)
+
+No. 19 is my line "whether Brandon's file holds a mouth's inside
+of its own: UNKNOWN; a reader could say, none is made". Sought
+by name first (ls | rg crossing, layers, along_z, his_file,
+his_surface, scraps), his records and mine: his_file_sheet.py,
+his_surface.py, to_his_surface.py (his); my fold records at the
+corners against his surface. None counts his surfaces behind
+the lips. A new reader, by file: Brandon's file ONLY READ (the
+copy in /tmp/tripo, never in git, not in references/approved),
+placed by his own module his_surface.py unchanged; lines along z
+through the lips' box and a box above the eyes; how many of his
+triangles each line crosses. No draw, no make, nothing in the
+mouth built. Forecast:
+- M1: in the lips' box over 80 % of the lines cross twice.
+- M2: in the lips' box under 10 % of the lines cross 4 times or
+  more.
+- M3: in the box above the eyes over 95 % cross twice.
+- M4: so, as far as a count along z can say, his file holds no
+  second pair of surfaces behind the lips: no inside of its own.
+What the count cannot say is written in the reader's header.
