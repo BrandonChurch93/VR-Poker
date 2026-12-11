@@ -18,3 +18,13 @@ the one the dot's needed colour points to (l4.out D2). Else it does not hold, an
 TRUST before the run: the laying is t2_dots.py's; the teeth as the records' file poses them; a sliver 0.04 px high lies nearer a sample than
 this laying can tell, so a dot not foretold may be the laying's miss and a px foretold may be too. A met bar leaves the guess a guess until
 the GL's own rule is read from its source or seen on a second GL.
+
+ADDED at 8:27:11 PM MT, after the first run (b6018/dots8.first.raw.out) and before the second:
+ THE FIRST RUN, RED: the bar NOT MET: dots foretold 0 of 13 (samples as written), 4 of 13 (y turned over; each with the colour pointed to);
+ foretold where no dot was drawn 146 and 150.
+ MY TOOL'S FLAW, seen in that print: it took every triangle that is no skin, so the head's parts 6 and 7 (no part of the mouth's piece; the
+ far-dots file's second still does not take them away, so they can make no dot), and it took px off the page (y under 0).
+ THE SECOND RUN, one thing put right, the bar as it was written above, not moved: only the triangles the second still takes away (a corner
+ in parts 1 to 5, and the teeth), only px on the page (1280 x 720).
+ BESIDE IT, a print with no bar: the same count where the sample place lies within 0.10 px of the triangle's edges' lines (a sliver 0.04 px
+ high lies nearer a sample than the laying tells). It opens nothing and meets nothing.
