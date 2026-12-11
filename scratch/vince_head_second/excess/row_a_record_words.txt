@@ -1,0 +1,21 @@
+row_a_record_words.txt -- words and a forecast, written 1:23:52 AM MT, Friday December 11, by /root/vince_head_second, BEFORE the read.
+No. 2 of next_reads_sheet.txt. Row (a) of pipeline/heads/vince/tripo/lid_fold_drawn.json stands under my name by the lead's B6094 (2):
+1 cell, rough, cards tick 4980, right eye, 0.811 against the bar 0.90, read on the older pair (film blob 72dc667b, rough 698bcd8c) by
+lid_fold_drawn.a078412c.rows.json; on the placed pair UNKNOWN; whether it was closed after, UNKNOWN. It leaves the list "only by a read
+on the placed pair or by a kept record of its close, not by reasoning."
+
+THE READ: whether a KEPT RECORD of a later read exists at the joined tip 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, through GitHub's
+own record of the repository, with NO fetch into any tree of mine (the joiner's tree is not fetched):
+  gh api "repos/BrandonChurch93/VR-Poker/contents/pipeline/look/bench/vince_head_tripo?ref=0743e0b4e5e8990add0835022de9bcdd1b7c9ec5"
+     --jq '.[] | select(.name | test("lid_fold_drawn")) | .name + " " + .sha + " " + (.size|tostring)'
+  and the same at my own clone's commit 85a2bb58 by git ls-tree (my own tree; nothing fetched), laid beside it.
+If the tip's list holds a lid_fold_drawn rows file that is not one of the three I have read (3cf57d29, a078412c, eeeacfdf by their
+names), its text is read by GitHub's contents record of that one file into /dev/shm, its rows printed whole, and the copy deleted.
+Also read the same way: pipeline/heads/vince/tripo/lid_fold_drawn.json at the tip, its blob beside my clone's (one line).
+No make, no draw, no test, no bar; nothing written into the clone; root 0 MB. A record FOUND would be mailed to the lead as found;
+whether it closes row (a) is the lead's to rule, not mine.
+
+FORECAST (written now; nothing read):
+ R1. The tip's folder holds the same lid_fold_drawn files as my clone's commit, by name and blob: no file more.
+ R2. lid_fold_drawn.json at the tip is the same blob as in my clone.
+ So: no kept record of a close found at the tip; row (a) stays as B6094 (2) words it.
