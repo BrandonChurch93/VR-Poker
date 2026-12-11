@@ -1,0 +1,43 @@
+skin_rows_words.txt -- words and a forecast, written 12:12:19 AM MT, Friday December 11, by /root/vince_head_second, BEFORE the tool exists and
+before any of its numbers is read. On the lead's B6074 (7). By files and the kept stills alone: no make, no picture drawn, no test, no bar.
+It rules nothing. No word on how a still reads to the eye.
+
+THE QUESTION (B6074 (7)): in the 11 middle columns x 637..647 of the seat still at rest (1280 x 720), which part of the head lies under the
+reader's skin rows (12 to 14 rows over the line: y 351..353, the line's row being 365 in all 11 columns on both tiers, MEASURED in the print
+line11_level) and under its peak rows (2 to 8 over the line: y 357..363); and whether the larger red share of the skin rows is already in the
+texels of the head's colour picture there (paint) or comes after them (light or grade).
+
+THE READ (one tool, skin_rows_read.py, one tier a run, rough first; each run one process under the cap, started above 1,640 MB):
+ 1. The head: the placed file public/assets/men/vince-head.<tier>.glb in the clone (its blob printed). The pose: the kept draw's own page read
+    /tmp/vh/joinrest/V_asis_<tier>/restb.<tier>.json. The camera: the reader's, 0,1.25,0.898,-0.859,1.23,0,70 at 1280 x 720.
+ 2. The points are posed and projected by /tmp/vh/seam/shade_sum.py's own lines (run up to its raster, as line_edge_read.py runs them); the
+    raster is shade_sum.py's recipe (8 by 8 cells a px, the nearest triangle wins, the cell's middle) laid only on triangles that touch the
+    box x 630..654, y 345..370. The stick, the body and the room are NOT drawn (the 11 columns are free of the stick at the line; whether the
+    stick covers the rows 12 to 14 over it is not read by the raster: the control of 4. says so if it does).
+ 3. For each px of the 11 columns in y 351..353 and y 357..363: the kinds its 64 cells show (shade_sum.py's names); the place of its cells in
+    the head file's own axes against the mean of the points behind the lips, in thousandths (x, y, z), and the triangle's normal there (the
+    side toward the camera); the UNLIT colour (the texel at the cell times COLOR_0, mean over the cells in linear light, written as sRGB of
+    255), its q = 100 (R - G) / (R + G + B) and its R / G; and the kept still's px, its q and R / G.
+ 4. CONTROLS, printed: (a) the still's skin q (mean of y 351..353) and peak q (greatest of y 357..363) by column must read the print
+    line11_level's rows "skin q over" and "peak q over" to 0.1 (if the reader's recipe is not this, the tool says NOT THE SAME and the rest
+    is read with that said); (b) the raster's own line: the first row from the top where half or more of a px's cells show skin behind the
+    lips, by column, beside the reader's 365; (c) the two eyeballs' places in the same axes (so "y" is seen to be up and which way "z" runs).
+ 5. Printed by column and as a middle of the 11: still's peak less skin (the reader's number); the UNLIT peak less skin taken at the same
+    rows (the unlit q at the row where the still peaks, less the unlit mean of y 351..353); and what is left (still's less unlit's).
+
+HOW EACH ANSWER IS LABELLED: where the px lie on the head (kinds, places, normals): MEASURED by the raster. The texel's share: MEASURED. "Comes
+after the texels" is what is left when the unlit number is taken from the still's: RECKONED (a difference of two reads), and WHICH of light
+or grade it is stays UNKNOWN by this read (the light's file is not run here). A name of anatomy (lip, nose) is mine by the numbers of place
+and normal, said as RECKONED, never MEASURED: the file names no such parts (its parts are skin, teeth, gums, tongue, lining, eyeballs).
+
+FORECAST (written now, before the tool):
+ F1. Peak rows (y 357..363), all 11 columns, both tiers: every cell showing skin, its own paint (kind 1); normals turned to the front more
+     than down (the up part of the normal over -0.3); 2 to 12 thousandths over the lips' mean.
+ F2. Skin rows (y 351..353), the 11 columns: kind 1 as well, but standing on faces turned DOWN (the up part of the normal under -0.3 in at
+     least 6 of the 11 columns) and nearer the camera's side of the lips by 5 thousandths or more: by place and normal the under side of the
+     nose. If the normals there read to the front like the peak rows', F2 is wrong and I say so.
+ F3. Paint: the unlit peak less skin in the 11 columns reads between -2.0 and +0.5 as a middle (the still's middle there is about -3.3 film),
+     so the texels hold under half of the still's difference and the larger part comes after them. If the unlit middle reads -2.0 or under,
+     the larger part is paint and F3 is wrong.
+ F4. The controls (a) read the same to 0.1; (b) reads 365 or 366 in every column.
+ F5. Rough reads the same kind as film in F1 to F3.
