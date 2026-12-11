@@ -1,0 +1,75 @@
+ROW 15 ON PAPER, B6362 (5). Reads at rest only (c112p, c112r, c112s); no draw, no trial, no src line.
+Labels: MEASURED (I ran it; command given), STATED (who), UNKNOWN, ESTIMATE (arithmetic on measured numbers, no draw).
+
+THE ROW. The hold: no px under Lum 40 of the mouth's piece in the 10 x 6 px box at either corner; bar 0.
+Base film: 65 dark px, RED: right 38, left 27, all the hollow's (c112's log, lines 85 and 86).
+
+THE TWO KEYS AS THEY STAND (MEASURED: python3 c112r.py base.film.glb donnie.fit.base.json base.film.json c111lum.out
+page_c112.film.log)
+- hollowFloor.film 0.062, 0.018, 0.025 (linear); hollowGain 0.3; colourGain 1.0.
+- Hollow points in the built file: 322. At the floor on all three channels 159; on one or two 82; on none 81.
+  (The report says 241 raised: 159 and 82.)
+- The floor as drawn before any light: sRGB 70, 36, 44, Lum 44.2. That is over row 15's cut of 40: the 65 px are dark
+  by the light on them, not by the paint alone.
+
+THE 65 PX (MEASURED: c111lum.out with c112r.py and python3 c112s.py base.film.glb donnie.fit.base.json base.film.json)
+- The far wall, 23 to 29 mm behind the corner point: 47 dark px (27, 8 and 12), Lum 20.3 to 26.7. Their triangles
+  hold 11 points, all at the floor on all three channels, all with a normal straight along oneLight's way (0 degrees
+  off).
+- The near wall, within 4.3 mm of the corner point: 18 dark px (4, 7 and 7), 11 of them under Lum 20; the box's
+  least px is Lum 7.5. Their
+  triangles' least points stand at the floor with a normal along oneLight's way, but 14 of their 24 points stand 31
+  to 102 degrees off it, with a colour 3.55, 2.5, 1.6 times the floor. Those are the lip loop's copies in my piece:
+  they carry the lip edge's colour (0.22, 0.045, 0.04, the tool's default; the fit names none) and the skin's own
+  normals.
+- So the near wall's darkest px are dark by the copies' normals, not by the floor and not by the gain.
+
+WHAT EACH KEY WOULD DO (ESTIMATE by a plain sRGB curve, grey for grey; the game's tone grade is not read)
+hollowFloor.film
+- Far wall: moves one for one. Times 1.97 (0.122, 0.035, 0.049) takes the px at Lum 26.7 to 40; times 2.97 (0.184,
+  0.053, 0.074) takes all 47.
+- Near wall: moves less than one for one, since the copies stand over the floor and move only when the floor passes
+  their colour (blue first, at times 1.6). For the box's least px to reach 40 by colour alone takes times 9.32.
+- The peak's inside: its median as lit is 57, 19, 17 (Lum 26.9); the readers' number on the copy's inside is 56, 18,
+  17. Times 1.97 takes it to about 80, 30, 27 (Lum 40); times 2.97 to 98, 38, 35 (Lum 50); times 5.61 to the test's
+  dark cut of 70; times 9.32 to Lum 90, over the cut.
+- So no value of the floor takes all 65 px to Lum 40 with the peak's inside under the dark cut. And every value over
+  the one that stands takes the peak's inside off the copy's 56, 18, 17 by the same factor (no bar holds that number;
+  B3304 (1)).
+hollowGain
+- It multiplies the hollow's own colours before the floor is laid, and not the copies. All six least points of the 65
+  px stand at the floor: the gain moves none of them until a point's own colour times the new gain passes the floor.
+  The own colours under the floor are not in the built file: UNKNOWN at what gain that is.
+- It does move the 82 points that stand over the floor on one or two channels.
+
+ANSWER TO "WHETHER ANY VALUE TURNS ROW 15 WITHOUT TURNING A GREEN ROW RED"
+- By the estimate: no value of hollowFloor.film alone and no value of hollowGain alone turns row 15.
+  Up to times 5.61 the px that read under Lum 12.3 now stay under 40 (the right box holds 3 px under Lum 10), and
+  past that the peak's inside leaves the dark cut, which row 13 (red now) reads by Lum under 70. Which green rows read the same
+  cut: not counted in this paper, UNKNOWN.
+- I name no number. B6306 (7)'s ask is not met by either key.
+
+BESIDE, NOT ASKED, NOT OFFERED
+- My own tool holds a third key, cornerBand (fit_mouth.py, its note cites B4443, "the hold's corner pits"): within
+  `turns` of a corner it turns the copies' normals by `normalShare` toward oneLight's way. It is absent from the fit
+  and from the built report at bcbbbe7c (MEASURED: grep -c cornerBand donnie.fit.base.json base.film.json prints 0 and
+  0). Its note reads "7 to 19 where the hollow's floor draws 24" for an older candidate: this paper finds the near
+  wall's least px at 7.5 to 15.9 and the far wall's at 20 to 27. Whether they are the same px: UNKNOWN.
+- It would touch the near wall's 18 px and not the far wall's 47. Row 15 would stay RED on the far wall's px.
+  Why it stands off in the fit, and what it did when it was tried: not in the files I read here, UNKNOWN to me.
+- To turn row 15 whole would take two changes at once (the far wall by colour, the near wall by the copies' normals).
+  B2983 holds a trial to one.
+
+UNKNOWN
+- What the seat sees.
+- The lit Lum under any new value: no draw.
+- Whether the copy shows any hollow at the hold's corners at all: not read; the approved pictures stay shut to me.
+- The top lamp's shadow and the head's normal picture on these px.
+
+MISSES OF THIS PAPER'S READS
+- R3 MISSED: I forecast 200 to 260 points at the floor on all three channels; 159.
+- S3 MISSED: I forecast 8 in 10 of the triangles' points at the floor; 16 of 35.
+- Three inline python lines ran unpushed before these tools; each number is printed again by a pushed tool.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the
+box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
