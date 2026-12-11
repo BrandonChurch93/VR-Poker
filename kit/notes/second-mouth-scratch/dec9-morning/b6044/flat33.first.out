@@ -1,0 +1,32 @@
+disk before 3502 MB 10:24:08 PM
+tools: maskhead.py dce030c0, join_variants.py 7e2685f4, of bcbbbe7cec31e2bd19432646fd0917d77837c39b
+base: head 1b847a62; mask.glb 2c079d11308b622c 8087212 bytes; nomask.glb d3f101e44c04c5cb 8087212 bytes
+wt1: head f616c3b4; mask.glb 29775bc7b3959b5b 8087212 bytes; nomask.glb 0377e654152eed4a 8087212 bytes
+the folder at its most: 79 MB; disk then 3425 MB
+mask.glb: the bytes DIFFER; by cmp33.py:
+nodes 8 and 8; meshes 6 and 6; pictures 4 and 4; materials the same: True; nodes the same: True
+mesh 0 "eyeball_L" primitive 0 (0 shapes): no attribute, triangle or shape differs
+mesh 1 "eyeball_R" primitive 0 (0 shapes): no attribute, triangle or shape differs
+mesh 2 "hair" primitive 0 (0 shapes): no attribute, triangle or shape differs
+mesh 3 "head" primitive 0 (67 shapes): no attribute, triangle or shape differs
+mesh 3 "head" primitive 1 (67 shapes): no attribute, triangle or shape differs
+mesh 4 "teeth_upper" primitive 0 (2 shapes): no attribute, triangle or shape differs
+mesh 5 "teeth_lower" primitive 0 (19 shapes): no attribute, triangle or shape differs
+picture 0 "donnie_clay_hair-colour.film": 2b3010c2 and 2b3010c2: the same bytes
+picture 1 "donnie_clay_hair-normal.film": 292d7e88 and 292d7e88: the same bytes
+picture 2 "donnie_clay_face-colour.film": b0983c35 and b0983c35: the same bytes
+picture 3 "donnie_clay_face-normal.film": 16a9c32f and 16a9c32f: the same bytes
+nomask.glb: the bytes DIFFER; by cmp33.py:
+nodes 8 and 8; meshes 6 and 6; pictures 4 and 4; materials the same: True; nodes the same: True
+mesh 0 "eyeball_L" primitive 0 (0 shapes): no attribute, triangle or shape differs
+mesh 1 "eyeball_R" primitive 0 (0 shapes): no attribute, triangle or shape differs
+mesh 2 "hair" primitive 0 (0 shapes): no attribute, triangle or shape differs
+mesh 3 "head" primitive 0 (67 shapes): no attribute, triangle or shape differs
+mesh 3 "head" primitive 1 (67 shapes): no attribute, triangle or shape differs
+mesh 4 "teeth_upper" primitive 0 (2 shapes): no attribute, triangle or shape differs
+mesh 5 "teeth_lower" primitive 0 (19 shapes): no attribute, triangle or shape differs
+picture 0 "donnie_clay_hair-colour.film": 2b3010c2 and 2b3010c2: the same bytes
+picture 1 "donnie_clay_hair-normal.film": 292d7e88 and 292d7e88: the same bytes
+picture 2 "donnie_clay_face-colour.film": b0983c35 and b0983c35: the same bytes
+picture 3 "donnie_clay_face-normal.film": 16a9c32f and 16a9c32f: the same bytes
+removed: the ten flat files and the two tools' copies; disk after 3502 MB 10:24:10 PM
