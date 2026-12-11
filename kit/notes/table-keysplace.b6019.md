@@ -68,3 +68,66 @@ built and what stands in the way is named. No bar of a row is moved; no test lin
 2. What else stands by: the pot's pieces, the ashtray, the glasses, the cards' places, clear distance each.
 3. The same for a rule that asks the search for the place nearest a point with 60 mm of room about the
    keys against money (the point named with the print), against K-A to K-F.
+
+## The reads (added after 8:36 PM MT, Dec 10; the bars above were pushed first as c7c32c8d)
+
+All MEASURED by me on the lay 65ae1d7d plus the notes commit c7c32c8d (src and tests the lay's), the world
+alone with the made-up player (night.first, as tests/table.keysend reads it), the table's own `footprintOf`
+and `gapBetween` (landing.ts) and `freePlaceNear` (queries.ts). One road, but for the landing places, which
+agree with Sal's builder's prints. Asked on the tick keys_lost is shown and "as if" every 2,000 ticks: 184
+asks on seeds 1987, 2, 3 and 7. Headset: UNKNOWN. Probes: /tmp/keys/zz_keysplace.test.ts and
+zz_keysgrid.test.ts, pushed with the prints.
+
+### (a) Where the taken keys land now, and the clear distance to the dealer's nearest piece
+
+| seed | keys_lost shown | lands at (x, z) mm | from his seat | keys' outline to the nearest piece of his | that piece | his pieces lying |
+|---|---|---|---|---|---|---|
+| 3 | 101,161 | (-153.6, -363.0) | 519.3 mm | 8.1 mm | stack.Donnie.2, owner Sal | 24 |
+| 7 | 72,515 | (-151.9, -360.5) | 521.2 mm | 8.4 mm | stack.Sal.34 | 22 |
+| 1987 | never lost | as if: 17 places, x -261.5 to -151.9, z -415.0 to -237.5 | 493.0 to 665.2 mm | least 8.0 mm | | 0 to 29 |
+| 2 | never lost | as if: 5 places, x -229.3 to -214.4, z -415.0 to -406.9 | 493.0 to 507.0 mm | least 8.1 mm | | 5 to 28 |
+
+Seeds 3 and 7 land where his prints say (second road: his prints). On seeds 1987 and 2 keys_lost is never
+shown; the numbers there are what line 95 would answer. The least clear distance to money over a night is
+8.0 or 8.1 mm on all four seeds: the search's own 3 mm of room and its ring's step, no hand counted.
+Against the bars: K-A (60 mm) NOT MET: 8.1 and 8.4 mm. K-B (60 mm) NOT MET: 53.2 and 53.9 mm at keys_lost,
+0.0 mm at the least on seeds 1987 and 3. K-C: 519.3 mm in, 521.2 mm out by 1.2 mm. K-D, K-E, K-F hold.
+
+### (d) What else stands by the place as it is now, at keys_lost (seed 3; seed 7)
+
+The pot's nearest piece 233.9; 231.1 mm. The nearest glass (Vince's) 259.2; 258.5 mm. The ashtray 428.7;
+426.2 mm. The nearest card 34.3; 31.3 mm. The felt's edge (radius 517 mm, layout.ts line 34) 77.0; 79.9 mm.
+The nearest other thing (the ranking card) 433.2; 430.4 mm.
+
+### (e) Whether the place moves through a night as his stacks grow
+
+Yes. As it is now, from its first answer of the night it moves at the most 178.9 mm (seed 1987, his pieces
+0 to 29), 17.0 mm (seed 2, 5 to 28), 177.2 mm (seed 3, 1 to 35) and 119.0 mm (seed 7, 0 to 27).
+
+### (c) Is there a place that holds K-A to K-F? A grid of 10 mm over his reach's band
+
+Of the grid's places in the band (395 to 520 mm from his seat, x at or under 0, his side of the line, K3's
+"at his money", the keys whole on the felt by 3 mm) those that hold K-A, K-B and K-E were counted on each ask.
+- A place holds the bars on every one of the 184 asks; the fewest on an ask is 2 (114 asks have 2).
+- The same two places hold on every ask of all four seeds: (-80, -460) and (-70, -460) mm. Their least
+  numbers over all asks: money 63.4 and 69.0 mm (the nearest is roll.Sal.0); the lane 108.4 and 114.0 mm;
+  cards 7.1 and 4.8 mm; pot, glass and ashtray 224.9 and 215.1 mm; the felt's edge 4.8 and 6.3 mm; from his
+  seat 406.9 and 401.2 mm.
+- A rule that takes the passing place NEAREST HIS MONEY moves through a night by up to 144.2 mm (seeds 1987
+  and 7), 67.1 mm (seed 3), 0.0 mm (seed 2); at keys_lost it gives (-110, -400) on seed 3 (money 60.3 mm,
+  lane 106.2 mm, card 5.4 mm, edge 56.6 mm) and (-120, -420) on seed 7 (money 60.9 mm, lane 106.0 mm, card
+  16.7 mm, edge 34.6 mm).
+- A FIXED place does not move. The rule on paper: the keys are sent to the free place the table's search
+  gives nearest the point 399 mm before the dealer's seat's middle and 75 mm to his right (for Sal:
+  (-75, -460) mm), with the table's 3 mm of room. That point lies between the two places that held on all
+  184 asks. It is 20 to 60 mm from where Sal's builder's older closed trial let them go ((-35.9, -465.7)).
+
+What is thin, by name: the felt's edge is 4.8 mm away and a card 4.8 mm at the least (bars 3 mm); money
+63.4 mm (bar 60). The grid is 10 mm and the asks 2,000 ticks apart, so a tick between them is not read. Only
+two lost nights are read (3 and 7); his other lost nights (11, 12, 13, 14) are NOT READ. The hand's box and
+the arm's lane are stand-ins; whether a hand at (-75, -460) clears his money is his rows' to say, not mine.
+
+### What follows
+
+The paper shows a place that meets the bars on every seed read, so the one build B6019 (3) allows is made:
+line 95's point alone, on scratch off this branch, the table's tests whole before and after, red first.
