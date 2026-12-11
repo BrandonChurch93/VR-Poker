@@ -2313,3 +2313,22 @@ Read as sections 41 to 43 were, 4:51 to 4:52 PM MT; no run.
 **The read ends here.** Sections 3 to 9 of kit/13-SHOP.md are read against the files once. What it found is in
 sections 40 to 44; what it did not read is said in each. Nothing was built, no row was written, no src changed,
 nothing named.
+
+## 45. The shop's lines and their voice files at 9a228d22, a count (5:01 PM MT)
+
+Section 44 left unread how many of the shop's lines have a voice file. Counted 5:01 PM MT from copies of four files
+of 9a228d22 in /tmp (script/shop_events.json, script/moments.json, script/lines.json,
+public/audio/manifest.json) and from `git ls-tree -r --name-only 9a228d22 public/audio`, by python; no run of
+the game, no paid call, no file of the tree read for writing. All MEASURED.
+
+- 125 events; 98 name a moment; 95 distinct moments, all 95 found in script/moments.json; their entries are 126:
+  124 lines and 2 cues; the 124 line ids are distinct and all 124 are in script/lines.json. These are the
+  numbers src/shop/AGAINST-KIT13.md's item 5 gives.
+- 124 of the 124 lines have an item of kind "line" in public/audio/manifest.json. The old file says 4 of 124.
+- The 124 files those items name are in the tree in both sets: public/audio/opus/voice/<id>.ogg 124 of 124,
+  public/audio/mp3/voice/<id>.mp3 124 of 124.
+- None of the manifest's 5 rows under `notShipped` begins with G or H.
+
+What this does not tell: whether the game plays each where the old file says the answers are captions (not read,
+no run); how any of them sounds (no word of that is mine to say); whether an answer still comes late (the old
+file's item 6, measured by a tool on an old commit, not run again).

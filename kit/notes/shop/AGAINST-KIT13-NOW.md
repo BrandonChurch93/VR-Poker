@@ -19,6 +19,7 @@ The file in src is not changed by this. Nothing here says how a thing looks or s
 | 14 (item 2) | "Almost nothing a thing does is drawn" | Drawn by the shop now: the struck flare's glare, sparks and smoke (src/shop/flare3d.ts, pieces3d.ts); the camera's paper in the slot (slotpaper3d.ts) and the picture on a kept print (printpicture3d.ts). Still with no drawer found: see the next table. |
 | 15 (item 3) | "one line outside the shop reads the shop's state for a man" | Sal's built scene reads `serve` and `takeOff` (src/scenes/sal/built/headdrawn.ts, serve.ts, takeoff.ts; src/scenes/sal/index.ts); his puppet reads `serve` and `temper`. The talk reads `salBald`. |
 | 16 (item 4), 62 | "The serve is half drawn"; "The acts: not drawn" | src/scenes/sal/built/serve.ts: Sal's arm and lean from `world.shop.serve` through its three phases (B368). |
+| 17 (item 5), 41 | "4 of the 124 have a voice file (C14.01 to C14.04), 120 have none" | MEASURED from the files of 9a228d22 (python over script/shop_events.json, script/moments.json, script/lines.json, public/audio/manifest.json and `git ls-tree -r 9a228d22 public/audio`): 125 events, 98 with a moment, 95 distinct moments, 126 entries, 124 lines and 2 cues, as the old line counts them; 124 of the 124 lines have an item in the manifest, and the 124 voice files it names are in the tree in both sets (opus 124 of 124, mp3 124 of 124). Whether the game plays them where the old line says captions: not read, no run. Nothing is said of how they sound. |
 | 48 | the card "at x 0.055, z 0.29" | src/scenes/table/layout.ts line 349: at [0.005, 0.286]. The size is as the line says (src/scenes/table/kinds.ts line 53). |
 | 51 | the grip: "Not built; the generic pinch is used" | src/hands/grips.ts line 494: the house card's own hold (B1347 (4)), inside the grip named pinch (`GripName` is "pinch" or "fist", line 11). Whether that is the core grip the card asks for is the hands'. |
 | 52 | "no other text" | The card carries OWNED and SHORT (src/shop/draw3d.ts; B980 (2a), B1820 (4b)) and the plate's ORDERED, TABLE'S FULL and BUY (tests/shop.card-layout.test.ts line 1383), by the lead's rulings. |
@@ -48,7 +49,7 @@ gates and the turn, what is not sold), 112 to 114 (coming back), and the count o
 
 ## Lines not read
 
-17 and 18 (captions; an answer that comes late), 19 to 21 and 23 (the card in the hands beyond the grip; the
+18 (an answer that comes late: its numbers come from a tool run on an old commit and were not run again), 19 to 21 and 23 (the card in the hands beyond the grip; the
 things' look; where a thing lands; the men as blocks), 71 to 80, 82 and 86 (prices; the six of Buy it again;
 darts, ball, quarters, boombox, rocket: things the table moves since B357), 98 and 101 to 106, lines 25 to 42
 ("Ruled on Dec 4, 2026, and what is settled"), and everything from the old file's line 124 on (the rulings in
