@@ -297,3 +297,47 @@ FORECAST (film, the plate's turn, 80 to 91 ms by the split read):
       a film pin moved (none is run: no row is run here).
 WHAT ELSE THE READ COULD SHIFT: nothing in the repo (no file changed, no row run). The Map and typed-array hooks sit on every
   Map.get/set and every set() of the page for the read's length, so the turn times of THIS read are not a baseline for any row.
+
+==== B6340 (3): RESULTS, film twice (P1, P2), written 11:01:40 AM MT Dec 11 (clock read in its own step); rough (P3) still running ====
+All MEASURED on my machine (4 processors, SwiftShader), scratch 5a50d7fc372d070008a6d87dccf36ad9475f8fda, dist built plain (stamp: that commit, changes "",
+lobbyStill true), reader a5.mjs outside the repo, the page's files unchanged, no row run. Outputs in full: b6301/out_P1.txt, b6301/out_P2.txt.
+The hooks and the profiler ran inside these turns: the times below are this read's, not a baseline for any row.
+                                                              P1          P2
+ the plate first drawn on turn                                50          50       (0 programs first built after the press; 98 before it; both)
+ the plate's turn, page-thread ms                             109.8       82.8     (the split read without the profiler: 91.4, 79.9)
+ (i) 2D canvas work on that turn (canvas made, getContext, fillText, strokeText, measureText, drawImage, getImageData, putImageData,
+     createImageBitmap, fillRect, fill, stroke)               0 calls     0 calls
+     a font's load open on that turn                          0           0        (document.fonts.status "loaded"; the page's 2 FontFace.load calls ended before the press)
+     2D canvas work after the press, any turn                 turn 1 only: getContext(2d) 2, fillRect 170, stroke 28, fill 40, strokeText 13, fillText 18, measureText 19 calls; 3.0 and 2.3 ms in all
+ (ii) the turn's callbacks begin -> the card is asked         12.9 ms     9.9 ms
+     the card asked -> the card set (captionCard + textureOf) 69.9 ms     48.9 ms  (key "caption|Donnie|f|100|There he is!|222"; 2327x604; a texture is kept)
+       in it: the array of 5,622,032 B made                   0.1 ms      0.1 ms
+       in it: the baked backing copied in (one set())         6.9 ms      8.3 ms   (so a baked backing of that size IS found)
+     the card set -> the callbacks' end                       27.0 ms     24.0 ms
+ (iii) by the profile, on that turn (ms sampled):
+     captionCard (src/ui/cards.ts line 118), with all it calls   62.4     44.8
+       drawRound (src/ui/lettering/lettering.ts line 362), with all it calls   45.6   29.3   (itself 38.8, 13.3; samplePicture and its inner 5.1, 7.0)
+       blend (the bundle's $u), itself                        3.1         6.4
+       drawText (the bundle's Qu), itself                     4.3         2.4
+     the garbage collector, anywhere in the turn              7.9         6.8
+     the stage's render after the branch, with all it calls   24.3        22.2     (three's renderBufferDirect 17.7, 15.6)
+       texSubImage2D (laying the map)                         3.9         3.1
+       getUniform                                             4.5         3.9      (the READER's own call in its draw hook, not the page's)
+     THE CAPTION BRANCH (the arrow given to u.captions.forEach, src/ui/words3d.ts lines 433-460; samples whose stack holds it):
+       first sample after the callbacks begin                 12.8 ms     9.8 ms
+       last sample ends                                       89.3 ms     63.4 ms
+       first to last                                          76.5 ms     53.6 ms
+       sampled inside it                                      63.8 ms     45.8 ms  (the rest of first-to-last is not on its stack: the collector is one such; the split of the rest is UNKNOWN)
+     the drawing turn before (turn 48): 24.2 and 21.5 ms, the caption arrow on no sample.
+ The bundle's names are tied to src by their text: fse = drawRound (six arguments, the same first lines), g and dse = samplePicture and its inner ch,
+ sye = captionCard (the arrow of words3d calls it with rows, face, speaker, capPx, minWidthCaps, portraitDim). STATED by reading, not by a source map (the build makes none).
+FORECASTS AGAINST THE READ:
+  F1 (no 2D canvas call, no font load on the plate's turn): HELD, both reads.
+  F2 (ask -> set 55 to 85 ms): HELD in P1 (69.9), MISSED in P2 (48.9, under my 55).
+  F3 (the backing is the largest part, 35 to 70 ms): MISSED. The baked backing is found and copied in 6.9 and 8.3 ms. The largest part is the round face,
+     drawRound: 45.6 and 29.3 ms of captionCard's 62.4 and 44.8. I had named the round face only as the other case.
+  F4 (the branch's first-to-last within 5 ms of ask -> set): MISSED in P1 (76.5 against 69.9, 6.6 apart), HELD in P2 (53.6 against 48.9, 4.7 apart).
+  F5 (the plate's turn 80 to 110 ms with the profiler on): HELD (109.8, 82.8).
+  F6 (rough): NOT YET READ.
+  No red I did not forecast: no 2D call on the turn, no font load open, no hook error printed, the plate seen on turn 50 both times at the same place.
+WHAT IS NOT READ: the tip; a6f6f697; any row; drawRound's own inner split (the loop, the per-pixel arrays it makes); why P1 and P2 differ by 16 ms in drawRound (UNKNOWN).

@@ -1,0 +1,111 @@
+dist stamp: commit 5a50d7fc372d070008a6d87dccf36ad9475f8fda, changes "", lobbyStill true
+G-PRINT film: Sit offered 15.69 s after the address; press to seated 0.01 s; 60 turns after the press took 80.45 s; drawn by: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+G-PRINT film: 98 programs linked before the press (74 turns given), 60 turns given after it when read; first built after the press (two sources no link before had): 0; linked again from sources linked before: 12
+   THE PLATE (the first draw of 6 indices with the 5,622,032 B pixel map bound; its map laid on turn 50): first drawn on turn 50, 71.79 s after the press; place [0.132,1.438,0.063] m, scale [0.484,0.126]; drawn with a program first built after the press: false
+   TURNS 48 to 52 (turn: page-thread ms in the page's own callbacks | ms to the next turn's start | world tick | captions): 48: 24.2 | 24.3 | 4 | 0; 49: 3 | 3659.4 | 8 | 1; 50: 109.8 | 110.7 | 9 | 1; 51: 0 | 2.3 | 13 | 1; 52: 0 | 4144.6 | 13 | 1
+   the world first read at tick 6 or over on turn 49 (tick 8); ui.captions first holds a caption on turn 49 (tick 8)
+   TURN 41: page-thread 13.2 ms; inside the drawer's calls, ms (name ms, name# calls): fenceSync 0.0, fenceSync# 1, flush 0.0, flush# 1; of that on the 5,622,032 B map's own texture: none
+   TURN 44: page-thread 12.7 ms; inside the drawer's calls, ms (name ms, name# calls): fenceSync 0.0, fenceSync# 1, flush 0.0, flush# 1; of that on the 5,622,032 B map's own texture: none
+   TURN 47: page-thread 19.3 ms; inside the drawer's calls, ms (name ms, name# calls): fenceSync 0.0, fenceSync# 1, flush 0.0, flush# 1; of that on the 5,622,032 B map's own texture: none
+   TURN 48: page-thread 24.2 ms; inside the drawer's calls, ms (name ms, name# calls): none; of that on the 5,622,032 B map's own texture: none
+   TURN 50 (THE PLATE'S): page-thread 109.8 ms; inside the drawer's calls, ms (name ms, name# calls): bufferSubData 0.1, bufferSubData# 1, bufferData 0.2, bufferData# 8, texSubImage2D 4.0, texSubImage2D# 5, getProgramParameter 1.9, getProgramParameter# 2, getUniformLocation 0.2, getUniformLocation# 103, texStorage2D 0.0, texStorage2D# 1, generateMipmap 0.0, generateMipmap# 1, fenceSync 0.0, fenceSync# 1, flush 0.0, flush# 1; of that on the 5,622,032 B map's own texture: texSubImage2D 3.9, texSubImage2D# 1, generateMipmap 0.0, generateMipmap# 1
+   TURN 53: page-thread 19.4 ms; inside the drawer's calls, ms (name ms, name# calls): fenceSync 0.1, fenceSync# 1, flush 0.0, flush# 1; of that on the 5,622,032 B map's own texture: none
+   ALL TURNS (turn:thread ms|ms to next|tick|captions): 1:210|211.7|0|0 2:0.1|8.5|4|0 3:0|4751.3|4|0 4:29.5|30.8|4|0 5:0|1|4|0 6:0.1|16.6|4|0 7:0|4958.6|4|0 8:27.9|28.5|4|0 9:0|12.7|4|0 10:0|3847|4|0 11:25.5|26.5|4|0 12:0|9.6|4|0 13:0|3836.7|4|0 14:19.7|20.7|4|0 15:0|9|4|0 16:0.1|3674|4|0 17:18.2|18.6|4|0 18:0|10.3|4|0 19:0.1|3665.8|4|0 20:16.7|17.2|4|0 21:0|14.1|4|0 22:0|3755|4|0 23:15.6|16.3|4|0 24:0.1|12.3|4|0 25:0|3644.1|4|0 26:13.3|13.7|4|0 27:0|8.1|4|0 28:0.1|3753.8|4|0 29:13.4|13.9|4|0 30:0|15.9|4|0 31:0|3700.9|4|0 32:13.2|15.2|4|0 33:0|3680.5|4|0 34:16.7|17.4|4|0 35:0|6|4|0 36:0.2|12.6|4|0 37:0|3788.7|4|0 38:14.3|14.6|4|0 39:0|13.2|4|0 40:0|3694.8|4|0 41:13.2|13.6|4|0 42:0|8.2|4|0 43:0|3750.1|4|0 44:12.7|13.1|4|0 45:0|3.3|4|0 46:0|3716.4|4|0 47:19.3|19.9|4|0 48:24.2|24.3|4|0 49:3|3659.4|8|1 50:109.8|110.7|9|1 51:0|2.3|13|1 52:0|4144.6|13|1 53:19.4|20.1|13|1 54:0|3|13|1 55:0|4344.5|13|1 56:0|17.5|13|1 57:39.7|43.5|13|1 58:0|18.5|13|1 59:0|8|13|1 60:0|null|13|1
+   words the page drew on canvases after the press (fillText), 18 calls; by turn: 1
+      turn 1, 9.25 s: "Buy it again" on a 1024x674 canvas
+      turn 1, 9.25 s: "Fun and games" on a 1024x674 canvas
+      turn 1, 9.25 s: "Bad ideas" on a 1024x674 canvas
+      turn 1, 9.25 s: "$10" on a 1024x674 canvas
+      turn 1, 9.25 s: "0" on a 1024x674 canvas
+      turn 1, 9.25 s: "$15" on a 1024x674 canvas
+      turn 1, 9.25 s: "$2" on a 1024x674 canvas
+      turn 1, 9.25 s: "$8" on a 1024x674 canvas
+      turn 1, 9.25 s: "$" on a 1024x674 canvas
+      turn 1, 9.25 s: "1" on a 1024x674 canvas
+   THE WORLD on turn 2: events 6; last [{"tick":0,"action":"play","id":"bed.room_tone","kind":"sound","at":null,"source":"room","gain":0.501187,"take":0,"rate":1,"loop":true,"key":"bed.room_tone","offsetTicks":0,"fadeTicks":30},{"tick":0,"action":"play","id":"bed.fan_motor","kind":"sound","at":[-0.797,1.916,-0.9],"source":"fan","gain":0.707946,"take":0,"rate":1,"loop":true,"key":"bed.fan_motor","offsetTicks":0,"fadeTicks":30},{"tick":0,"action":"play","id":"bed.neon","kind":"sound","at":[1.27,1.83,-2.7700000000000005],"source":"neon","gain":0.424768,"take":0,"rate":1,"loop":true,"key":"bed.neon","offsetTicks":0,"fadeTicks":30},{"tick":0,"action":"play","id":"bed.street","kind":"sound","at":[0,1.2,2.2],"source":"street","gain":0.7; state {"version":1,"tick":4,"seed":7,"mode":"live","preset":"night.first","game":{"started":true,"view":{"tick":0,"seed":7,"nightNumber":1,"nightOver":false,"nightEndReason":null,"handNumber":0,"phase":"early","stage":"none","round":null,"keysHand":false,"potStacks":0,"potDollars":0,"turn":null,"turnStartedTick":null,"toCallStacks":0,"toCallDollars":0,"betStacks":0,"raisesMadeThisRound":0,"raisesLeftThisRound":0,"lastBetOrRaiseBy":null,"betOnPlayerFirstTime":false,"lastMove":null,"showdown":null,"seats":{"Donnie":{"name":"Donnie","isMan":true,"dollars":200,"stacks":20,"inHand":false,"folded":false,"putInThisRoundStacks":0,"putInThisHandStacks":0,"cards":[],"handKind":null,"handName":null,"strength":null,"bluffing":false,"swapped":null,"tellsShowing":[],"plainTellHandsLeft":0,"topUpsTonight":0},"You":{"name":"You","isMan":false,"dollars":200,"stacks":20,"inHand":false,"folded":false,"putInThisR
+   THE TALK on turn 2: tick 4; captions on true; speaking [{"lineId":"E1.01","speaker":"Donnie","what":"line","startTick":0,"endTick":239,"cutTick":null,"momentId":"E1.m01"}]; captions []; refusal null
+   linked again, by turn after the press (turn:count): 1:12
+   the turns' own times, s after the press (turn 1, 6, 16, 17, 32, 48, 64, 80, 96): 9.14, 14.14, 26.91, 30.58, 49.24, 68.01, NaN, NaN, NaN
+B6340 (i) THE 2D CANVAS WORK after the press, by turn (name ms, name# calls); turns with none are left out:
+      turn 1: getContext(2d) 0.3, getContext(2d)# 2, fillRect 1.1, fillRect# 170, stroke 0.2, stroke# 28, fill 0.1, fill# 40, strokeText 0.6, strokeText# 13, fillText 0.2, fillText# 18, measureText 0.5, measureText# 19
+   2D canvas work on turn 50 (the turn the card is made on): none; fonts' status/loads open at its start: loaded/0
+   2D canvas work on turn 50 (the turn the plate is first drawn on): none; fonts' status/loads open at its start: loaded/0
+   a font's load: 2 calls in all, 0 after the press; before the press: FontFace.load("Shop Typewriter") 10656.9 ms; FontFace.load("Shop Pen") 10656.2 ms; open at the read's end: 0
+B6340 (ii) THE KEPT-CARD MAP, keys that begin "caption|": 1 asked and not held (the card is then made), 1 set; asked and held on 3 turns (first on turn 50)
+   CARD ASKED on turn 50: key "caption|Donnie|f|100|There he is!|222"; the turn's callbacks begin -> the ask 12.9 ms; the ask -> the card set (captionCard + textureOf) 69.9 ms (2327x604, texture true); the set -> the callbacks' end 27.0 ms; callbacks begin -> end 109.8 ms; page-thread ms of the turn 109.8
+      0.4 ms after the ask: new Uint8ClampedArray from a length, 5622032 B, took 0.1 ms
+      0.6 ms after the ask: set() into Uint8ClampedArray, 5622032 B, source length 5622032, took 6.9 ms
+B6340 (iii) THE PROFILE: 294629 samples, 80.4 s; clocks: the page's time origin by NavigationStart and by a bracketed performance.now() differ by 2.7 ms (NavigationStart used)
+   the caption branch's own function (the arrow given to u.captions.forEach, src/ui/words3d.ts lines 433-460): the bundle's function that starts nearest before the key's text, 187 chars before it: ...aptionsOn&&s.captions.forEach((e,t)=>{let i=p[t];if(!i||!e.place)return;let a=T....
+   TURN 50 (the turn the card is made on): callbacks begin -> end 109.8 ms; sampled inside 109.3 ms; of that (garbage collector) 7.9, (program) 0.1
+      THE CAPTION BRANCH on this turn (samples whose stack holds that arrow): first sample 12.8 ms after the callbacks begin, last ends 89.3 ms; first to last 76.5 ms; sampled inside it 63.8 ms
+      by function, time in the function itself (ms | name file:line:col | the bundle's text there):
+         38.8 | fse index-zjGjssnw.js:4218:502248 | 0),g(1),g(2),g(3)/255]},fse=(e,t,n,r,i,a)=>{let o=Math.max(0,Math.floor(t-r-1)),s=Math.min(e.width
+         7.9 | (garbage collector) (no file):-1:-1 | 
+         7.0 | TA.set (no file):100:22 | 
+         4.5 | getUniform (no file):-1:-1 | 
+         4.3 | Qu index-zjGjssnw.js:4218:499057 | th.round(e*Gu.linePitch),Qu=(e,t,n,r,i,a,o=1)=>{let s=n,c=0,l=lse(t);for(let n of t){let t=Math.fl
+         3.9 | texSubImage2D (no file):-1:-1 | 
+         3.1 | $u index-zjGjssnw.js:4218:499588 | n),16777619);return t|0},$u=(e,t,n,r)=>{if(r<=0)return;let i=e.data,a=i[t+3]/255,o=r+a*(1-r);o<=0|
+         2.6 | dse index-zjGjssnw.js:4218:501843 | 5*(P?1:a.opacity*O))}}},dse=(e,t,n)=>{let r=Math.min(e.width-1,Math.max(0,t*(e.width-1))),i=Math.m
+         2.5 | g index-zjGjssnw.js:4218:502135 | th+a)*4,h=(c*e.width+s)*4,g=e=>{let t=d[f+e]+(d[p+e]-d[f+e])*l;return t+(d[m+e]+(d[h+e]-d[m+e])*l-
+         2.4 | yfe index-zjGjssnw.js:6858:36894 | vfe={Sal:.03,Vince:.06},yfe=(e,t)=>{let{man:n,blink:r,pitchLid:i,blinkShutAt:a}=t,o=n?_fe[n]:void 
+         1.9 | sye index-zjGjssnw.js:6999:20787 | *2+Math.max(o,l))/100}},sye=(e,t)=>{let n=t??e.config??V,{capPx:r}=e,i=e.rows.slice(0,n.captions.m
+         1.6 | td index-zjGjssnw.js:4218:500020 | u+(m-f)*d+(f-p-m+h)*u*d},td=(e,t,n,r,i,a,o=1,s=[14,10,8],c=.55)=>{let l=Math.max(1,Math.round(i*.0
+         1.6 | getProgramParameter (no file):-1:-1 | 
+         1.2 | Map.get (no file):95:33 | 
+      by function, time in it and in all it calls (ms | name file:line:col | the bundle's text there):
+         101.2 | (anonymous) index-zjGjssnw.js:7217:7997 | e.lose(),i.setAnimationLoop((m,h)=>{if(Ce)return;if(we.lost()||j){we.lost()&&(c=null,l.reset(),u=n
+         101.2 | Xe index-zjGjssnw.js:4118:22070 | )})};let Ye=null;function Xe(e){Ye&&Ye(e)}function Ze(){$e.stop()}function Qe(){$e.start()}let $e=
+         101.2 | i index-zjGjssnw.js:6:50025 | =!1,n=null,r=null;function i(t,a){n(t,a),r=e.requestAnimationFrame(i)}return{start:function(){t!==
+         101.2 | (anonymous) (no file):4:46 | 
+         96.4 | ge index-zjGjssnw.js:7217:5182 | fo.programs?.length??0}},ge=(e,n,r=!0,s)=>{let f=x;if(!f)throw Error(`The game's scene is not buil
+         96.4 | ve index-zjGjssnw.js:7217:6614 | fo.programs?.length??0}},ve=(n,r,u=!0,d)=>{d===void 0&&(O=0);let p=re(n);if(p){let i=y?Math.floor(
+         76.8 | CN index-zjGjssnw.js:7002:109473 | e))await r.build?.(t,n)},CN=(e,t,n)=>{for(let r of e)r.draw?.(t,n)},wN=e=>{let t=new Set;for(let n
+         76.8 | draw index-zjGjssnw.js:7170:36558 | a,views:NO,standIns:wle,draw(t,n){CN(e,t,n)},aim(e,n,r){if(a.aspect=r,e)a.fov=e.fovDegrees,a.near=
+         64.0 | draw index-zjGjssnw.js:7005:25589 | ae=new q(0,0,1);return{draw:(a,o)=>{let s=a.ui,c=a.hands.head.p;A&&A.draw(a,o),C&&C.begin();let u=
+         64.0 | Zbe index-zjGjssnw.js:7005:556 | =n(e,t),await pz.ready},Zbe=(e,t)=>{pz&&pz.draw(e,t)},Qbe={name:`ui`,slot:`ui`,init:Jbe,step:fz,bu
+         63.8 | (anonymous) index-zjGjssnw.js:7005:26032 [THE CAPTION ARROW] | tionsOn&&s.captions.forEach((e,t)=>{let i=p[t];if(!i||!e.place)return;let a=T.get(e.speaker)??null
+         63.4 | l index-zjGjssnw.js:7005:21850 | dsUpdate=!0;let c=new Map,l=(e,t)=>{let n=c.get(e);if(!n){let r=t();if(n={texture:i?null:Lz(r),car
+         62.7 | (anonymous) index-zjGjssnw.js:7005:26304 | 0)}`,{texture:h,card:_}=l(d,()=>sye({rows:o,face:a,speaker:e.speaker,capPx:r,minWidthCaps:s,portra
+         62.4 | sye index-zjGjssnw.js:6999:20787 | *2+Math.max(o,l))/100}},sye=(e,t)=>{let n=t??e.config??V,{capPx:r}=e,i=e.rows.slice(0,n.captions.m
+         45.6 | fse index-zjGjssnw.js:4218:502248 | 0),g(1),g(2),g(3)/255]},fse=(e,t,n,r,i,a)=>{let o=Math.max(0,Math.floor(t-r-1)),s=Math.min(e.width
+         24.3 | render index-zjGjssnw.js:4161:3113 | t(a),r.toneMapping=o}}render(e){let{renderer:t}=this,{camera:n,scene:r}=e,i=Math.max(1,Math.floor(
+         18.8 | render index-zjGjssnw.js:4118:22398 | nd`,Qe),this.render=function(e,t){if(t!==void 0&&t.isCamera!==!0){Rt(`WebGLRenderer.render: camera
+         17.7 | renderBufferDirect index-zjGjssnw.js:4118:19535 | .renderBufferDirect=function(e,t,n,r,i,a){t===null&&(t=fe);let o=i.isMesh&&i.matrixWorld.determina
+   TURN 48 (the drawing turn before, for a side by side): callbacks begin -> end 24.2 ms; sampled inside 24.1 ms; of that (garbage collector) 0.5
+      THE CAPTION BRANCH on this turn (samples whose stack holds that arrow): first sample NONE, last ends ? ms; first to last ? ms; sampled inside it 0.0 ms
+      by function, time in the function itself (ms | name file:line:col | the bundle's text there):
+         2.6 | step index-zjGjssnw.js:7170:25702 | ;p4e(e.things,t.clock)},step(e,t,n,r){let i=e.things,a=r.clock,o=Number.isFinite(n)?n:0;i.happened
+         1.7 | ne index-zjGjssnw.js:6999:47433 | l(0,0,B);let ee=pk,te=mk,ne=(t,n,r,a,o)=>{let c=n*z+t,l=ee[c];if(l!==0){if((l&o)!==0)return-1;let 
+         1.2 | Rbe index-zjGjssnw.js:7002:759388 | -n*d),c+a*d+(n*u-r*l)]},Rbe=(e,t=!1)=>{let n=e.hands.head.p,r=qR([0,0,-1],e.hands.head.q),i=Math.h
+         1.1 | y4 index-zjGjssnw.js:6858:150875 | o*s,r.v[2]=a/o*s,f2(r)}},y4=(e,t,n,r=gy)=>{let i=1/(t.tickHz*t.physicsSubsteps),a=e.list;ome(a,t.t
+         0.9 | oy index-zjGjssnw.js:6858:115738 | &&-e.v[2]<=ry.stillSpeed,oy=e=>{let t=Pv(e.kind);return ny(e)?t.size[0]/2:t.size[1]/2},sy=e=>Fv(Pv
+         0.9 | step index-zjGjssnw.js:7002:46221 | ng=[],e.hands.moves=[]},step(n,r,i,a){let o=Number.isFinite(i)&&i>=0&&i<=yM?i:t;o===i&&(t=o);let s
+         0.9 | near index-zjGjssnw.js:7170:30988 | ere!==`man`?e(i):null},near:(e,t,n,r)=>a(e,r).map(e=>({s:e,d:dE(t,e.p)-e.radius})).filter(e=>e.d<=
+         0.8 | fk index-zjGjssnw.js:6999:43101 | .caption.marginDegrees)),fk=(e,t,n,r,i,a,o,s,c,l=!0,u=!0)=>{if(!QO(n,e,r)||t.speaker&&ZO(n,t.speak
+         0.7 | QR index-zjGjssnw.js:7002:764337 | tacles:s,poses:c}},ZR=.8,QR=(e,t)=>{let n=[],r=[],i=[],a=(e,t,n=.055)=>{let r=UO([0,0,-.09],t),i=[
+         0.7 | re index-zjGjssnw.js:6999:48189 | e[d+4]=u,(l&o)===0?u:-1},re=(e,t,n=3)=>{let[r,a]=I(e.y0+F,e.y1-F,i.y0,T),[o,s]=I(e.x0+P,e.x1-P,i.x
+         0.7 | Zge index-zjGjssnw.js:6858:285790 | ]*n*(t-.5),up:[0,1,0]}},Zge=e=>{for(let t of e.list){if(!v5(t)||t.where===`away`)continue;let n=Nu
+         0.6 | y index-zjGjssnw.js:7002:64448 | rd:n,right:t,up:lE(t,n)}},y=()=>{let e=v();return fE(aE(e.forward,aE(sE(e.right,_.x*c*l),sE(e.up,_
+         0.6 | (anonymous) index-zjGjssnw.js:6999:51990 | :d,x:t,y:r})})(C,w),E||re(n,(e,t,r,s,l)=>{if(E&&l>=E.cost)return;let u=ne(e,t,r,s,o?62:58);u<0||fk
+         0.5 | (garbage collector) (no file):-1:-1 | 
+      by function, time in it and in all it calls (ms | name file:line:col | the bundle's text there):
+         23.5 | follow index-zjGjssnw.js:7002:110371 | <t;e++)l();return o},follow:e=>{let t=r.owed(e);for(let e=0;e<t;e++)l();return t},build:e=>SN(a,e,
+         23.5 | (anonymous) index-zjGjssnw.js:7217:7997 | e.lose(),i.setAnimationLoop((m,h)=>{if(Ce)return;if(we.lost()||j){we.lost()&&(c=null,l.reset(),u=n
+         23.5 | Xe index-zjGjssnw.js:4118:22070 | )})};let Ye=null;function Xe(e){Ye&&Ye(e)}function Ze(){$e.stop()}function Qe(){$e.start()}let $e=
+         23.5 | i index-zjGjssnw.js:6:50025 | =!1,n=null,r=null;function i(t,a){n(t,a),r=e.requestAnimationFrame(i)}return{start:function(){t!==
+         23.5 | (anonymous) (no file):4:46 | 
+         23.3 | l index-zjGjssnw.js:7002:110094 | s=e.source??qye(t),c=null,l=()=>{let t=o.tick,n=s.at(t,o);for(let e of a)e.step(o,n,t,i);c=n,o.tic
+         7.5 | fz index-zjGjssnw.js:7004:6732 | ll),fz(_,i,e%10,t);r()}},fz=(e,t,n,r)=>{let i=r.config,a=e.ui,o=e.game.view;a.screen=e.game.starte
+         5.0 | step index-zjGjssnw.js:7170:25702 | ;p4e(e.things,t.clock)},step(e,t,n,r){let i=e.things,a=r.clock,o=Number.isFinite(n)?n:0;i.happened
+         4.8 | re index-zjGjssnw.js:6999:48189 | e[d+4]=u,(l&o)===0?u:-1},re=(e,t,n=3)=>{let[r,a]=I(e.y0+F,e.y1-F,i.y0,T),[o,s]=I(e.x0+P,e.x1-P,i.x
+         4.8 | vk index-zjGjssnw.js:6999:44360 | ));a*=i/l}return a},_k=0,vk=(e,t=V)=>{_k++;let{view:n}=e,r=tt.caption,i=XO(n),a=zO(RO(e.speaker.mi
+         4.1 | u index-zjGjssnw.js:6999:48387 | ,Math.round((C-i.x0)/T))),u=e=>{let n=n=>{let r=i.y0+n*T,a=r-w,c=a>0?a*1.4:-a;if(E&&c>=E.cost)retu
+         3.5 | n index-zjGjssnw.js:6999:48397 | d((C-i.x0)/T))),u=e=>{let n=n=>{let r=i.y0+n*T,a=r-w,c=a>0?a*1.4:-a;if(E&&c>=E.cost)return!1;let u
+         3.4 | step index-zjGjssnw.js:7002:44383 | t,e.hands.right.wrist)},step(e,t,n,i){let a=Number.isFinite(n)&&n>=0&&n<=oM?n:r;a===n&&(r=n);let o
+         3.1 | (anonymous) index-zjGjssnw.js:6999:51990 | :d,x:t,y:r})})(C,w),E||re(n,(e,t,r,s,l)=>{if(E&&l>=E.cost)return;let u=ne(e,t,r,s,o?62:58);u<0||fk
+         2.9 | s index-zjGjssnw.js:7002:33537 | oid 0&&delete t.curlFrom},s=(r,i,s,c,l)=>{let u=r.hands[i],d=zj(r)[i],f=u.tracked,p=!!s?.wrist&&lM
+         2.9 | at index-zjGjssnw.js:7002:89464 | nOf:b,active:()=>_.active,at(e,t){if(d(e)){let n=Math.floor(e);for(;_.tick<n;)_.tick++,We(t)}retur
+         2.9 | at index-zjGjssnw.js:7217:2919 | urn R&&z?z.name:`mouse`},at:(e,t)=>{let n=R&&z&&R.latest()?z.at(e,t):L?L.at(e,t):hu(e,V);return N.
+         2.9 | at index-zjGjssnw.js:7216:22742 | es}:{}),{name:`scripted`,at:(e,t)=>m.at(e,t)}):null;h&&p.setSource(h);let g=e=>{h?m=e:p.setSource(
