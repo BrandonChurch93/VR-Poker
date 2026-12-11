@@ -1,0 +1,100 @@
+PART 5, config/look.json lines 1 to 5 and 181 to 193 at bcbbbe7c:
+{
+  "note": "The one data file with the look's numbers (kit/05-ARCHITECTURE.md, The config; config/showcase.json, look). The quality team owns it from the Phase 2
+  "exposure": 1.0,
+  "toneCurve": "aces",
+  "shutterFraction": 0.5,
+  "grade": {
+    "gain": [
+      1.13,
+      0.93,
+      0.93
+    ],
+    "lift": [
+      0,
+      0,
+      0
+    ],
+    "saturation": 1
+  },
+PART 6, src/core/sampler.ts at bcbbbe7c: the lines of the grade's quad:
+14:  exposure: number;
+16:  gain: [number, number, number];
+18:  lift: [number, number, number];
+19:  saturation: number;
+20:  /** "aces" or "none" (none shows linear light, clipped: a diagnostic). */
+21:  toneCurve: string;
+70:  gl_FragColor = vec4(texture2D(tSample, vUv).rgb * weight, 1.0);
+73:// The tone curve is three.js's own ACES fit, so a frame drawn straight to a headset by the renderer's
+77:uniform float exposure;
+78:uniform vec3 gain;
+79:uniform vec3 lift;
+80:uniform float saturation;
+83:vec3 RRTAndODTFit(vec3 v) {
+88:vec3 aces(vec3 color) {
+91:  color *= exposure / 0.6;
+93:  color = RRTAndODTFit(color);
+97:vec3 toSrgb(vec3 c) {
+98:  return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), c));
+102:  c = curve == 1 ? aces(c) : clamp(c * exposure, 0.0, 1.0);
+103:  c = c * gain + lift;
+104:  float luma = dot(c, vec3(0.2126, 0.7152, 0.0722));
+105:  c = mix(vec3(luma), c, saturation);
+106:  gl_FragColor = vec4(toSrgb(clamp(c, 0.0, 1.0)), 1.0);
+142:        exposure: { value: 1 },
+143:        gain: { value: new THREE.Vector3(1, 1, 1) },
+144:        lift: { value: new THREE.Vector3(0, 0, 0) },
+145:        saturation: { value: 1 },
+193:      colorSpace: THREE.LinearSRGBColorSpace,
+232:        colorSpace: THREE.LinearSRGBColorSpace,
+251:    const keepTone = renderer.toneMapping;
+252:    renderer.toneMapping = THREE.NoToneMapping;
+264:      renderer.toneMapping = keepTone;
+279:    const keepTone = renderer.toneMapping;
+280:    renderer.toneMapping = THREE.NoToneMapping;
+286:      renderer.toneMapping = keepTone;
+299:    const keepTone = renderer.toneMapping;
+300:    renderer.toneMapping = THREE.NoToneMapping;
+377:    u.exposure.value = o.grade.exposure;
+378:    u.gain.value.set(...o.grade.gain);
+379:    u.lift.value.set(...o.grade.lift);
+380:    u.saturation.value = o.grade.saturation;
+381:    u.curve.value = o.grade.toneCurve === "none" ? 0 : 1;
+387:    renderer.toneMapping = keepTone;
+PART 7, src/core/headsetgrade.ts at bcbbbe7c, lines 1 to 86 (the same grade at the end of a material, as its own words say):
+2:// kit/REQUESTS.md, row 5: "the headset path applies the grade's gain, lift and saturation").
+4:// On the page a frame is drawn into the Sampler, which runs the tone curve and then gain, lift and
+5:// saturation over the whole picture (src/core/sampler.ts). A session draws straight to the headset's two
+7:// through three.js's own hook for a tone curve of one's own (THREE.CustomToneMapping). The order and the
+8:// numbers are the Sampler's: the curve at the exposure, times gain, plus lift, then saturation about the
+9:// same luma, then cut to 0..1. No lens and no extra samples in a headset (kit/04, section 4: "Depth of
+12:// A neutral grade (gain 1, lift 0, saturation 1) changes no pixel, so then the renderer's own curve is
+14:// Known limit: what no material draws (the cleared background, black) gets no lift in a session.
+19:  exposure: number;
+20:  /** "aces" or "none". */
+21:  toneCurve: string;
+22:  gain: [number, number, number];
+23:  lift: [number, number, number];
+24:  saturation: number;
+27:/** The line of three.js's shader text this file replaces. A three.js that words it otherwise stops the session loudly. */
+28:export const CUSTOM_TONE_LINE = "vec3 CustomToneMapping( vec3 color ) { return color; }";
+30:export const isNeutralGrade = (g: HeadsetGrade): boolean => g.gain.every((v) => v === 1) && g.lift.every((v) => v === 0) && g.saturation === 1;
+39:/** The grade as the body of three.js's CustomToneMapping, in the Sampler's order. The exposure is the renderer's toneMappingExposure. */
+42:    "vec3 CustomToneMapping( vec3 color ) {",
+43:    g.toneCurve === "none" ? "\tcolor = saturate( toneMappingExposure * color );" : "\tcolor = ACESFilmicToneMapping( color );",
+44:    `\tcolor = color * ${glslVec3(g.gain)} + ${glslVec3(g.lift)};`,
+45:    "\tfloat gradeLuma = dot( color, vec3( 0.2126, 0.7152, 0.0722 ) );",
+46:    `\tcolor = mix( vec3( gradeLuma ), color, ${glslNumber(g.saturation)} );`,
+53:  const lit = c.map((v, i) => v * g.gain[i] + g.lift[i]);
+54:  const luma = 0.2126 * lit[0] + 0.7152 * lit[1] + 0.0722 * lit[2];
+55:  return lit.map((v) => Math.min(1, Math.max(0, luma + (v - luma) * g.saturation))) as [number, number, number];
+61: * Sets the renderer up for a session's frames and says which tone mapping it now has. Sets the exposure too.
+65:export const useHeadsetGrade = (renderer: { toneMapping: THREE.ToneMapping; toneMappingExposure: number }, g: HeadsetGrade, chunks: Record<string, string> = THREE.ShaderChunk as unknown as Record<string, string>): THREE.ToneMapping => {
+66:  renderer.toneMappingExposure = g.exposure;
+68:    if (g.toneCurve === "aces") renderer.toneMapping = THREE.ACESFilmicToneMapping;
+69:    return renderer.toneMapping;
+74:    const text = chunks.tonemapping_pars_fragment;
+75:    if (typeof text !== "string" || !text.includes(CUSTOM_TONE_LINE)) throw new Error("three.js's tone mapping text has no CustomToneMapping line to replace: the headset's grade cannot be set.");
+76:    chunks.tonemapping_pars_fragment = text.replace(CUSTOM_TONE_LINE, glsl);
+79:  renderer.toneMapping = THREE.CustomToneMapping;
+80:  return renderer.toneMapping;
