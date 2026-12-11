@@ -1,0 +1,18 @@
+c112t: words and forecast, written before the run. Two reads at rest, no draw, no trial, no src line.
+(a) Where the branch's own page test (bcbbbe7c, my copy mp.base.ts) reads a dark cut, line by line, and under which
+    cut (DARK 70 at the peak, HOLD_DARK 40 at the hold): so the paper on row 15 can say which rows a lighter hollow
+    could reach.
+(b) The count left open in c112g's check line: how many of the 396 px have the file's flat normal more than 5 degrees
+    apart from the print's angle with straight up, and where. c112g.py is run again inside this tool, unchanged, to
+    take its own numbers.
+FORECAST
+T1. Under DARK 70 the peak's page reads the cut in three places only: the dark over the tooth tops (row 1), the gaps
+    at the corners (row 13) and the no-bar count of the dark inside. No other gated row reads it.
+T2. Under HOLD_DARK 40 the hold's page reads the cut in two places: the corner boxes (row 15) and the line above the
+    tooth tops (row 16).
+T3. Of the 396 px at most 12 stand over 5 degrees apart, at most 4 over 30.
+T4. Each px over 5 degrees apart had more than one candidate triangle.
+What the read cannot say: what any row would read with a lighter hollow (no draw); rows that read the row "as lit"
+by another number are not counted here.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the
+box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
