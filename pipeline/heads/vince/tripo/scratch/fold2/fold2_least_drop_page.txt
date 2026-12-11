@@ -1,0 +1,36 @@
+fold2_least_drop_page.txt -- one page on the read N1 "the least drop", run once on the lead's B6185 (1). Written 5:44 AM MT, Dec 11,
+2026, by /root/vince_head_second, after the print was read whole. Every number is MEASURED by fold2_least_drop_read.print.txt
+(56 lines, 9,059 B, blob b73abf9517f074d3f03888c4d94541605ca4667f,
+sha256 5a7b40a9d746daca48a95ca793a924b8bf09ae38f7b0de3471c41e6bf1e31d68) unless it says FORECAST or STATED.
+Order of things: words (0bf90376) before the tool; the tool (346d356f) pushed and not run; the lead's word B6185 at 5:37 AM MT; the
+run once, 5:40:43 to 5:41:42 AM MT, under the cap, one process; 58.9 s; peak 281 MB; root 1,683 MB at start and end; no file made
+but the print, in /dev/shm. No make, no draw, no film file. The 21 points of the words and no other.
+
+BARS (written first): H1 teeth px at the middle, box 1 not over 1 and box 2 not over 3. H2 the rim row 0 of 134 over 0.5 mm.
+H3 no teeth count falls from a ladder's step to the next deeper step.
+
+(1) Least drop by point, mm (FORECAST | read | share of the trial's drop), each to stand 0.48 mm over the rim (0.02 mm under the bar):
+    5883, 27815: 0.09 | 0.0925 | 0.161      5884: 0.22 | 0.2195 | 0.382      5887: 0.25 | 0.2473 | 0.892
+    6010, 27839: 0.56 | 0.5598 | 0.949      6011: 0.83 | 0.8311 | 0.965      6454, 27904: 0.08 | 0.0821 | 0.264
+    6468, 27906: 0.44 | 0.4372 | 0.936      6469, 27907: 0.19 | 0.1927 | 0.619
+    None is more than the trial's drop. The 8 others at the tip's place: -0.8003, -0.6223, -0.3287 and 0.1529 mm against the rim.
+(2) The least-drop form: rim row 0 of 134 over, highest 0.48 mm: H2 MET, by a margin of 0.02 mm and not room.
+    Teeth px at the middle: box 1 4 (bar 1), box 2 5 (bar 3): H1 NOT MET. (FORECAST: 3 to 5 and 3 to 6.)
+    Line 8's row B 74.8, unrounded 74.7842, under 75.0 by 0.2158, a margin; the line NOT MET by name. (FORECAST: 73.0 to 75.0.)
+    Stored min and max: every one of the 98 rows of both shapes inside; 0 rows added.
+(3) The ladders, one place alone at 0, 1/4, 1/2, 3/4, 1 of its drop, the rest as the trial (box 1, box 2):
+    5884: 4,10; 6,10; 6,10; 6,10; 6,10          5887: 2,10; 2,10; 2,10; 4,10; 6,10          5942 with 27828: 5,10; 5,10; 5,10; 5,10; 6,10
+    6454 with 27904: 6,4; 6,6; 6,6; 6,9; 6,10   6468 with 27906: 6,9; 6,9; 6,9; 6,10; 6,10   6469 with 27907: 6,9; 6,10; 6,10; 6,10; 6,10
+    6487 with 27908: 6,9; 6,9; 6,9; 6,9; 6,10
+    35 reads, 0 falls: H3 MET. (FORECAST: 0 falls.)
+
+THE CLOSING, in the words pushed first: H2 MET and H1 NOT MET at the least drop, H3 MET: NO DROP of these 21 points, whole or in
+shares, holds both bars. It rests on this and no wider: less drop than the least at any of the 13 breaks H2 (within the margin of
+0.02 mm); more drop uncovered no fewer teeth px in the ladders read, which are one place alone with every other place as the trial.
+By the lead's B6185 (2) the fold line on these points is closed and nothing further follows on them from this builder.
+
+NOT READ: two places' ladders together; shares other than the least drop and the five steps; points outside the 21; a turn or a
+move forward in place of a drop; the toothpick, the body, the room, the light; ticks 18 and 70; the seat; the rough head; the
+drawer's own places a px; the head's tests. No word here on how any of it reads to the eye.
+STANDING: the fold trial closed NOT MET. Line 8 NOT MET by name on both pairs. P1 NOT MET by name on the placed pair (film 27 of
+134). The placed pair at 85a2bb58 untouched. Nothing is made, mended, placed, named or offered by this read.
