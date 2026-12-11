@@ -1,0 +1,33 @@
+c104, WHAT THE ONE DRAW PRINTED, written 6:52:27 AM MT Dec 11 (clock read). Words and forecast were pushed first (0f66fb4c, 6:40:23 AM).
+MEASURED by: bash /tmp/l99/t17_chain.sh c104 /tmp/s113/base.film.glb lay (once, one process, started 6:40:30 AM, ended 6:51:13 AM);
+then python3 /tmp/l99/c104read.py /tmp/l99/page_c104.film.log /tmp/l99/page_c103.film.log (c104read.out).
+MISSES FIRST
+ 1. F4 missed in part. I wrote the paint alone would fall from the band to the rows over the crease by less than half the lit fall.
+    It does not fall: it rises, 148.8 to 160.5 (up 11.7). As lit (readers' weights) the same rows fall 160.7 to 133.4 (down 27.3).
+ 2. My check F2 is weaker than I wrote. "Laid" counts a px that lies on any skin triangle. At y 155 and 156 of the box (over the
+    lip's top; outside F1's rows) the px were laid on skin far behind: mean rest z -165.8 and -79.3 mm against 33 mm on the lip. So
+    35 of 35 laid does not show the triangle is the one drawn. At y 157 the mean rest z of 26.3 mm fits one far px of 35 (reckoned,
+    not printed px by px). The "open" of rows 155 to 157 is not leaned on. What is drawn at those px is UNKNOWN: the parts' picture
+    calls them skin, as lit they stand at Lum 194 and 180, with the paint alone at 217 and 189.
+ 3. All eight film rows stay RED on bcbbbe7c. This draw changes no row, bar, cut or colour.
+THE CHECKS
+ C1 HOLDS: 16 rows, 8 failed and 8 passed, 0 differ from c103.
+ C2 HOLDS: the band's 8 rows give 160.72 (the log's row: 160.7); the lip's box rows give 151.01 (the log: 151).
+THE FORECAST
+ F1 HELD: rows y 158 to 185 of the box, every skin px whole open: open 1.000, least 1.000, shut 0, part open 0, on each row.
+    The band (y 160 to 167): 280 skin px of 280, shut 0, part open 0, whole open 280. The lip from its top to the crease (y 158 to
+    181): 840 of 840 whole open.
+ F2 by number 35 of 35 on each row; see miss 2.
+ F3 HELD: the band's rest place y -92.1 to -96.2 mm, z 33.4 to 34.4 mm; gradeopen.out: -91.9 to -96.3 and 33.4 to 34.5.
+ F4 the lit fall of 27.3 Lum is inside 15 to 40; the paint's part missed, see miss 1.
+ F5 HELD: 642 s (vitest's own 603.93 s); lowest free disk 3,185 MB at 6:42:33 AM; 3,331 MB before and after. Memory free 7,147 MB.
+THE LIP, ROW BY ROW (the page's weights, as lit beside the paint alone; all 35 columns skin):
+  the lip's top y 158: lit 158.5, paint 140.5.   band y 160: 156.3, 143.5.   y 164: 152.5, 150.3.   y 167: 150.2, 152.8.
+  y 170: 146.8, 155.0.   y 174: 136.8, 156.7.   y 178: 120.2, 162.7.   y 180: 111.7, 166.5 (the least as lit).
+  the crease y 181: 114.4, 168.4.   y 185: 130.1, 170.6.   y 187: 149.2, 172.0.
+  So as lit the lip is at its most at its top and falls to the crease; the paint alone is at its least at the lip's top and rises all
+  the way down. The band's mean: as lit 153.1 by the page's weights (160.7 by the readers'), the paint alone 148.8.
+WHAT IS NOT SHOWN: "open" is the box's share of the light's mask alone; the two shares that read the px's own colour are not in this
+  print (gradeopen.out reckons them at 0.977 to 1.000 from the paint). The rest place is by my laying, checked only by F3.
+AFTER: /tmp/lay taken out; the run tree at 4afd7ee6, 0 stray; no process of mine open. Nothing made, placed, named or offered; no
+  test, bar, cut or line of the light's file changed. I pass nothing to the head's builder or to the light's owner.

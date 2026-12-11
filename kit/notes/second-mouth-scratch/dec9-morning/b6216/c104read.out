@@ -1,0 +1,43 @@
+CHECK 1, seen first: c104 prints 16 rows, 8 failed and 8 passed; c103 printed 16; rows whose mark differs from c103: 0. CHECK HOLDS.
+lines of c104 in the log: 1 (the first is read)
+head line: points 12499, shapes 67, skin triangles over the rows 101, rows y 598 to 630 of the picture, columns x 823 to 857, the lip's top y 601, the crease y 624
+CHECK 2, seen first: the band's 8 rows (y 160 to 167 of the box) give by the readers' weights 160.72, the log's own row says 160.7; the lip's box rows y 161 to 178 give 151.01, the log says 151 (it prints no decimal; c103 kept 151.0). CHECK HOLDS.
+the lip's top y 158, the crease y 181, the columns x 181 to 215 of the box
+ROWS (y of the box; mean Lum as lit by the page's weights, by the readers' weights, the paint alone; skin px of the 35; laid on a
+skin triangle; open mean, least; shut, part, whole; rest y mm, rest z mm):
+  y 155:  194.4  196.4  217.0  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -131.5 z -165.8  
+  y 156:  180.5  184.9  189.4  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -113.6 z -79.3  
+  y 157:  162.4  169.7  151.8  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -91.4 z 26.3  
+  y 158:  158.5  166.4  140.5  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -90.7 z 32.9  the lip's top
+  y 159:  157.6  165.4  142.0  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -91.4 z 33.2  
+  y 160:  156.3  164.2  143.5  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -92.1 z 33.4  band
+  y 161:  155.1  162.9  145.1  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -92.8 z 33.7  band
+  y 162:  154.0  161.8  146.9  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -93.4 z 33.9  band
+  y 163:  153.2  160.8  148.7  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -94.1 z 34.1  band
+  y 164:  152.5  160.1  150.3  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -94.6 z 34.2  band
+  y 165:  152.0  159.5  151.3  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -95.2 z 34.3  band
+  y 166:  151.4  158.8  152.1  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -95.7 z 34.4  band
+  y 167:  150.2  157.7  152.8  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -96.2 z 34.4  band
+  y 168:  148.8  156.3  153.2  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -96.8 z 34.5  
+  y 169:  147.7  155.1  154.1  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -97.3 z 34.5  
+  y 170:  146.8  154.1  155.0  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -97.9 z 34.5  
+  y 171:  144.8  152.2  155.7  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -98.4 z 34.3  
+  y 172:  142.0  149.3  155.9  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -99.0 z 34.2  
+  y 173:  139.1  146.4  156.0  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -99.6 z 34.0  
+  y 174:  136.8  144.0  156.7  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -100.1 z 33.9  
+  y 175:  134.3  141.4  157.8  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -100.7 z 33.6  
+  y 176:  131.0  138.0  159.0  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -101.3 z 33.4  
+  y 177:  126.4  133.1  160.6  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -101.9 z 32.9  
+  y 178:  120.2  126.6  162.7  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -102.6 z 32.4  
+  y 179:  114.1  120.3  164.5  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -103.3 z 31.8  
+  y 180:  111.7  117.5  166.5  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -104.1 z 31.1  
+  y 181:  114.4  119.9  168.4  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -105.1 z 30.0  the crease
+  y 182:  119.6  124.9  169.4  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -106.2 z 28.9  
+  y 183:  122.9  128.1  169.6  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -106.9 z 28.2  
+  y 184:  126.0  131.2  170.0  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -107.7 z 27.5  
+  y 185:  130.1  135.3  170.6  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -108.6 z 26.7  
+  y 186:  140.3  145.4  171.3  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -110.1 z 25.6  
+  y 187:  149.2  154.2  172.0  skin 35  laid 35  open 1.000 least 1.000  0/0/35  y -111.3 z 25.1  
+the band: skin px 280, laid 280; shut 0, part open 0, whole open 280; mean open 1.000; least 1.000
+the lip from its top to the crease: skin px 840, laid 840; shut 0, part open 0, whole open 840; mean open 1.000; least 1.000
+the fall from the band's 8 rows to the 8 rows over the crease: as lit (readers) 160.7 to 133.4; the paint alone 148.8 to 160.5
