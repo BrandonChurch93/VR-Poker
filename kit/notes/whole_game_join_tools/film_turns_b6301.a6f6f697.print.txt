@@ -1045,3 +1045,16 @@ FORECAST:
   Q4  The sound: whether a context exists by turn 2 is UNKNOWN before the read (the press here is a script's click). If one runs, its clock MOVES during the
       tip's held turn 2 by about the turn's length, since the sound's thread is not the page's: trust 6 in 10.
   Q5  No hook error, no program first built after the press, status 0 at each press. Anything else: stop and mail.
+
+---- B6519 (3): STOPPED BY MY OWN WORDS AFTER PRESS 1 A SIDE, AND BEGUN AGAIN. Written 2:48:34 PM MT Dec 11 (clock read in its own step) ----
+MISS 1 (mine): the committed set lacked p6.mjs, a print file a9.mjs (as a8.mjs) asks for at its end. The three presses made wrote their readings whole and
+  ended exit 0, but each printed "B6340 PRINT ERROR ... Cannot find module p6.mjs" for one print the lead did not ask. p6.mjs is in the set from this
+  commit on; a9.mjs's bytes are not changed (sha256 a62c09187c7ffa46...). So presses TIP 1, T2 1, TIP 2 ran from 63cfc1a7 and the rest run from this commit.
+MISS 2 (mine, forecast Q1): TIP press 1 read turn 2 at 15.0 ms on the page's thread, not 4,300 to 5,600. In it turn 2 sent NO draw call (turn 1 sent 80),
+  and 5,106.1 ms passed from turn 2's start to turn 3's start; the one call of 50 ms or over after the press was getProgramParameter 67.4 ms on turn 3.
+  TIP press 2 (it had begun before my stop took): turn 2 5,694.3 ms on the page's thread, 81 draw calls, getProgramParameter 5,572.5 ms on turn 2: the
+  shape of the reads of 12:26 PM. T2 press 1: turn 2 100.0 ms, 81 draw calls, 5,516.1 ms from turn 2's start to turn 3's start.
+  Why TIP press 1 drew nothing on turn 2: UNKNOWN. The stop is by my forecast's own last line. Root 1,799 MB at the stop; the tip back 2:48:12 PM, status 0.
+BEGUN AGAIN with the same reader: T2 press 2, then the tip and T2 by turns, presses 3 to 6 (script seq19b.sh.txt). Forecast as written, with this added:
+  Q1b  On the tip a press reads turn 2 either as 4,300 to 5,800 ms on the page's thread, or as under 200 ms with no draw call on turn 2 and the 5 s
+       standing between turn 2 and turn 3. On T2 turn 2 under 200 ms, with 4.5 to 5.8 s from turn 2's start to turn 3's start on BOTH sides.
