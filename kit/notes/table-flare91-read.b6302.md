@@ -51,3 +51,20 @@ tests/table.hyp holds them to it. It is the trial's own line and no row of the l
 number to the last bit (tests/table.hyp's own row, 3,088,723 numbers, 0 differ), so the list so made would be
 the same. I did not run tests/table.hyp among my eight files; it is not a file that reads the list.
 Not mended: the set-right is one word in that line and one import, and waits on the lead's word.
+
+## The set-right (B6318 (2)), ab9cb03c0c20c3168b1ea6a71c05bee74d8299c0
+
+hyp2 for Math.hypot in the flare's ask in serve-list.ts, and its one import (2 lines in, 1 out). MEASURED on that
+commit, clean, one process at a time, 9:48:00 to 9:48:26 AM MT, each beside its forecast written in the commit's words:
+
+- the list remade: 6,164 bytes, the same as 30f88308's list byte for byte (forecast: 0 bytes differ);
+- tsc: 0 lines (forecast 0);
+- tests/table.hyp: 3 of 3 green (forecast 3 of 3);
+- the maker's --check: "the same", exit 0 (forecast the same).
+
+Headset: UNKNOWN. Log: stills/table_builder_twenty/b6318/strip.facts/setright.onab9cb03c.log.txt.
+
+## FORECAST for the table's whole group on this tip (B6318 (2)), written before the run
+
+88 files, 1,061 rows: 1 red by name (tests/table.keysend, WON seed 5 K2, the lay's own), 1 expected fail, 1,059 pass.
+The file lines against the group of e6404835: 0 of 88 differ in pass or fail. About 12 min 30 s. Headset: UNKNOWN.
