@@ -1,0 +1,8 @@
+rows: wr2 15, wp1 15; names in the same order: True
+wr2 red [1, 2, 4, 5, 7, 8, 9, 10, 11, 14] green [3, 6, 12, 13, 15]
+wp1 red [1, 2, 4, 5, 7, 8, 9, 10, 11, 14] green [3, 6, 12, 13, 15]
+PG: green on wr2 and red on wp1: []
+wr2: the corner at the picture's right: loop point 2850 at px 909.9, 531.1, box x 904 to 913, y 530 to 535; px by the parts' picture: skin 60; under Lum 40: skin 8; dark px of the mouth's piece 0 (mean Lum 0); the box's least Lum 1.1
+wr2: the corner at the picture's left: loop point 2808 at px 759, 547, box x 756 to 765, y 546 to 551; px by the parts' picture: hollow 18, skin 42; under Lum 40: hollow 18; dark px of the mouth's piece 18 (mean Lum 31.7); the box's least Lum 31.5
+wp1: the corner at the picture's right: loop point 2850 at px 909.9, 531.1, box x 904 to 913, y 530 to 535; px by the parts' picture: skin 60; under Lum 40: skin 8; dark px of the mouth's piece 0 (mean Lum 0); the box's least Lum 1.1
+wp1: the corner at the picture's left: loop point 2808 at px 759, 547, box x 756 to 765, y 546 to 551; px by the parts' picture: hollow 18, skin 42; under Lum 40: hollow 18; dark px of the mouth's piece 18 (mean Lum 31.7); the box's least Lum 31.5

@@ -1,0 +1,17 @@
+(1) draw head: COLOR_0 0 rows; NORMAL 0 rows; POSITION 1 rows [6713]; TEXCOORD_0 0 rows; _FLOW 0 rows; _FLOWG 0 rows; _PART 0 rows; index the same; shapes: 0 of 57 differ
+(1) draw teeth_upper: COLOR_0 0 rows; NORMAL 0 rows; POSITION 0 rows; TEXCOORD_0 0 rows; _FLOW 0 rows; _FLOWG 0 rows; index the same; shapes: 0 of 2 differ
+(1) draw teeth_lower: COLOR_0 0 rows; NORMAL 0 rows; POSITION 0 rows; TEXCOORD_0 0 rows; _FLOW 0 rows; _FLOWG 0 rows; index the same; shapes: 0 of 16 differ
+(1) moved rows: [6713]; from [[-36.36, -76.76, 1.78]] to [[-38.36, -76.76, 1.78]] mm, [2.0] mm
+(3) mouthRollUpper: triangles on the moved row that face the far eye in the base and not in the trial: [11811]; in the trial and not in the base: []
+(2) mouthShrugUpper: edges one triangle alone holds, in all | within 15 mm of the moved row | edges over two triangles hold: base (283, 2, 307), trial (283, 0, 307)
+(2) viseme_FF: edges one triangle alone holds, in all | within 15 mm of the moved row | edges over two triangles hold: base (283, 2, 313), trial (283, 0, 313)
+(3) viseme_FF: triangles on the moved row that face the far eye in the base and not in the trial: [11811]; in the trial and not in the base: []
+(2) viseme_CH: edges one triangle alone holds, in all | within 15 mm of the moved row | edges over two triangles hold: base (283, 2, 307), trial (283, 0, 307)
+(3) viseme_I: triangles on the moved row that face the far eye in the base and not in the trial: [11811]; in the trial and not in the base: []
+(4) viseme_I: base near 3 px (outside the skin 3); trial near 1 px (outside 1); triangles base {"11811": 1, "11812": 2}; trial {"11812": 1}
+(3) tick 71's pose: triangles on the moved row that face the far eye in the base and not in the trial: [11810]; in the trial and not in the base: []
+(4) tick 71's pose: base near 7 px (outside the skin 7); trial near 5 px (outside 5); triangles base {"11811": 7}; trial {"11811": 5}
+(4) tick 100's pose: base near 13 px (outside the skin 13); trial near 11 px (outside 11); triangles base {"11811": 12, "11812": 1}; trial {"11811": 10, "11812": 1}
+(2) in all 60 poses: poses where the open edges differ between the files: 3; sum of edges one triangle alone holds base 16980, trial 16980; of them within 15 mm of the moved row base 19, trial 13; the loop's 35 copies off their skin points at most 0.0000 mm base, 0.0000 mm trial
+(3) in all 60 poses: poses where a triangle on the moved row ([11731, 11733, 11734, 11808, 11809, 11810, 11811, 11812, 11813]) turns to or from the far eye: 4
+(4) in all 60 poses: the same in 57; more px in the trial in 0; sums near 70 (outside 69) base, 64 (outside 63) trial

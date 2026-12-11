@@ -1,0 +1,33 @@
+wp1, THE ONE make of road P (B6015 (1)). Print written 7:58:45 PM MT, Dec 10. Disk 3200 MB, memory 7146 MB. Bars' words b6015/wp1.bars.txt at 5ff6932c, pushed 7:45:48 PM before the make.
+RED FIRST
+THE LEAD'S BAR, RED: dots at ticks 40, 71, 100, 125: wr2 drawn again in this run 6, 1, 4, 2; wp1 6, 1, 5, 2. Tick 100 reads 5 over wr2's 4.
+   MEASURED: python3 -B /tmp/l10/farlog.py far_wr2b.rough.log and far_wp1.rough.log (prints far.wr2b.out, far.wp1.out), my far-dots file as it lies.
+   Tick 100's new dot: 451,341 (the other four as on wr2: 618,424 502,454 511,455 520,456). Tick 71's one dot moved from 448,358 to 448,356. Ticks 40 and 125 the same px as wr2.
+   With the samples off the file reads 0 dots at ticks 71 and 100 on wp1 (its lines beside, no bar).
+CLOSING by B6015 (2): one bar red. wp1 CLOSES NOT MET BY NAME. Not carried, no sheet, nothing tried again on road P without the lead's word. wr2 stays the rough base as it was.
+THE DOTS' FOUR ROWS stay red by name on wp1 (ticks 40, 71, 100, 125), as on wr2.
+PIN ROW RED BY NAME, on wr2 and on wp1 alike, none changed: pipeline.mouth.bytes, Donnie rough (the pin holds 695d329a; the tool writes 833bd07e on wp1, 89529eaa on wr2). Sal's two rows of that file red on both, not mine.
+scene.donnie.mouth-inside: 1 red on both (row A, line 6, not opened).
+
+THE MAKE: fit alone (pipeline/mouth/fit/donnie.json, one entry in wallsIn.rough), tool fit_mouth.py b18af77c = wr2's own. Rough 833bd07e, made 7:46:09 PM. Commit 8f8bf685 on scratch/mouth_builder_second-trial-wp1, one over b312d975.
+   By files: one point of the head's draw differs at rest, 6713, by -2.00, 0.00, 0.00 mm. Triangles' lists and shapes' steps the same.
+
+THE OTHER BARS, each MEASURED by the tool its bar names
+(a) near class at ticks 40, 71, 100, 125: 0, 0, 0, 0 px (wr2 in this run 0, 1, 0, 0). MET. The far file's rows: wp1 4 failed | 4 passed | 12 skipped; wr2 5 failed | 3 passed | 12 skipped; the row that turned is the near class at tick 71.
+(b) the dots: the lead's bar above, RED.
+(c) open edges 16,980 on both; holes 0 in 60 poses by 55 eyes (t2_true.py, t2_holes.py; true.out, holes.out). MET.
+(d) film by the make's fit: 1b847a62 byte for byte (cmp). MET.
+(e) px that differ outside the mouth's box on the five stills against wr2's of the same run: 0, 0, 0, 0, 0. MET. In the box: hold 26.3 4 px, hold 70 1, laugh 26.3 10, laugh 70 2, spoken 26.3 0. wr2's hold drawn twice: 0 px. (wp1_pxdiff.py; e.out)
+(f) my unit rows green on wr2 and red on wp1: 0. MET. (wp1_rows.sh, wp1_rowcmp.py; f.out) pipeline.mouth.bytes 1 passed 3 failed on both; mouth-inside 15 | 1 on both; mouth-tone 4 | 0 on both.
+(g) spoken frame, close: 0 px differ from wr2's still, 0 ON SKIN (t2_g.py; g.out). MET.
+R2 against 695d329a's kept still bfcfbb06: 8 px over Lum 8 outside the box against 30; 12 in all against 60 (wr2 5 and 9). MET. (ps1_read.py; r23.out)
+R3: farther than 60 px from both corner points 0 px; at the picture's right corner 0 px differ. MET.
+R9: (i) 0 and (ii) 0 at each corner; ceilings 49.9 left, 46.1 right. GREEN. (pr1_row9.py; r9.out)
+Beside, no bar: the rough page, wp1 against wr2: red 1, 2, 4, 5, 7, 8, 9, 10, 11, 14 on both; green on wr2 and red on wp1: none. The pit 18 px on both. (wp1_page.py; page.out)
+
+WHAT I SAID BEFORE THE MAKE AGAINST WHAT IT READ
+(a) said 0, 0, 0, 0: read so. (b) said UNKNOWN: read RED. (e) said about 1, 0, 5, 1, 0 px in the box: read 4, 1, 10, 2, 0. R2 said no more than 6 and 10: read 8 and 12, over my saying, under the bar.
+My reckoner was off on (e) and R2 again; it did not foresee the new dot.
+
+STILLS: 11 drawn at the close views (hold, laugh, spoken at 26.3 and 70, wr2 and wp1). No far view at tick 71 was drawn: my far-dots file keeps no picture and my still tool draws a named face, not a tick. So nothing is attached.
+RUN: chain 7:47:37 PM to 7:57:27 PM, 0 stops; disk 3,220 MB before it, 3,201 MB before the page, floor 3,000 MB kept. Run tree back at 4afd7ee6e, stray 0.

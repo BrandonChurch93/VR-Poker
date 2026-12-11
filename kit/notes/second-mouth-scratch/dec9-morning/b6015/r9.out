@@ -1,0 +1,9 @@
+== R9 as worded: wp1's hold still against 695d329a's kept still
+pictureRight: corner point px 909.9,531.1; box x 904 to 913, y 530 to 535
+   (i) px outside the box newly under Lum 25: 0  GREEN
+   (ii) the wall on the base: 1007 px, Lum least 19.5, median 27.0, most 38.6; level 27.0, margin 19.1, ceiling 46.1; wall px over the ceiling on this still: 0  GREEN
+pictureLeft: corner point px 759.0,547.0; box x 756 to 765, y 546 to 551
+   (i) px outside the box newly under Lum 25: 0  GREEN
+   (ii) the wall on the base: 1199 px, Lum least 18.3, median 28.2, most 39.9; level 28.2, margin 21.6, ceiling 49.9; wall px over the ceiling on this still: 0  GREEN
+R9: GREEN
+exit 0
