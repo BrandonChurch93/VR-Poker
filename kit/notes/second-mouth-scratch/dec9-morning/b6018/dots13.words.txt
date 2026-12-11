@@ -1,0 +1,21 @@
+Line 4, the far dots, rough, wr2 89529eaa: one more read by files, the source's own grid. Written at 8:40:36 PM MT Dec 10, before any number of it.
+No make, no draw, no bar moved. Nothing carried, placed or named. No road is named.
+WHY: dots9's read missed its bar by 1 dot and 5 px. It laid the corners as my files lie, to no grid. The source lays them on one.
+STATED BY THE SOURCE (google/swiftshader at cddb5c91, the revision Chromium 159.0.8154.6's DEPS names; copies in /tmp/l30/ss/at, in no commit):
+ BUILD.gn 62: Chromium's build sets SWIFTSHADER_LEGACY_PRECISION=true. src/Vulkan/VkConfig.hpp 101: the corner's grid is then 4 bits, 1/16 px.
+ src/Device/Renderer.cpp 315, 316 and src/Pipeline/VertexRoutine.cpp 608, 609: a corner = the nearest whole number to 16 times its place less 8
+   (a px's middle stands on a whole px).
+ src/Pipeline/SetupRoutine.cpp 550 to 620 (edge): on each row an edge's x is taken up to the next whole number, the rows of an edge run from
+   its upper end taken up to its lower end taken up: a sample on a left or an upper edge is covered, on a right or a lower edge it is not.
+ SetupRoutine.cpp 323 to 400: the depth's plane is laid on the rounded corners.
+THE READ (t2_dots13.py = t2_dots9.py with ONE thing changed, named): every corner on the page, of the hidden triangle and of the skin
+ triangle that owns the sample, is rounded to the source's 1/16 px grid; the cover is taken by the source's rule in whole numbers on the
+ rounded corners; a triangle faces the eye or not by its rounded corners (none of area 0 is drawn); both planes are laid on the rounded
+ corners. All else as dots9: the depth read at the sample's place turned over in x; only plain skin px; both ways up, each alone; the way
+ 'y turned over' is laid in the source's own y (the still's y turned over), so its rule of the upper edge is the still's lower edge.
+ Which skin triangle owns a sample, and which px are plain skin, stay as t2_dots.py's laying has them, to no grid.
+THE BAR, dots8's and dots9's, not moved: on one way of the samples 10 of the 13 dots or more foretold, no more than 6 px foretold where no
+ dot was drawn, each dot foretold with the colour its needed colour points to. Else it does not hold, and I say so.
+ This is the second read against that bar. If it is met I say that it was met on a second try, and by how much.
+TRUST before the run: dots9's three lines stand. (4) The source rounds in 32-bit numbers; I round in 64-bit: a corner that lies within
+ 0.002 of a half step may round the other way. (5) No road is called met on its number alone near a bar's edge (B6015 (5)).
