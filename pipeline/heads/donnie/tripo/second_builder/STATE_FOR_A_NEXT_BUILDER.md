@@ -1449,3 +1449,21 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   with bar L6 (no set of points that share a place carried apart).
 - READ FIRST before naming any trial: rg the kind's B number over
   pipeline/heads/donnie/tripo/*.py and shapes.test.mjs.
+
+## 11:47 AM MT, Dec 11: the older trials read; the turned rows by part
+
+- b6356/kinds_and_the_files_that_name_their_rulings.json: for each
+  of the table's 50 kinds, the .py and the trial or not_landed
+  files that name its ruling. READ THEM before naming a trial.
+- Two older trials of the balls read 19 of 20 and 18 of 20 lower-lid
+  places failing at their own five looks (c94edd850, 5cddc1739);
+  not like for like with the standing 22 of 24.
+- The standing pair's turned triangles by part (first builder's
+  reader, unchanged): film 646 = 458 lining, 87 fold, 101 rest;
+  rough 146 = 27, 4, 115. The 4 rows of the skin under the lip
+  cannot read 0 while the lining is counted; nothing is built in
+  the mouth. The fold's own trial (unturn.py, film 657a61c8, Dec 7)
+  read 0 and 0 and was not landed; why is UNKNOWN to me.
+- The trial at the lower lids is NOT BUILT; forecast 11 of 22, the
+  less sure by these files; the lead's word first. Queue empty;
+  next free job number 1288.
