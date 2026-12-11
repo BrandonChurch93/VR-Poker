@@ -1,0 +1,15 @@
+head attributes: COLOR_0, NORMAL, POSITION, TEXCOORD_0, _PART ; material donnie_clay_face ; normal texture yes
+lip line 80 skin points; corners: point 1705 at x -35.4 mm (left), point 2342 at x 37.4 mm (right); rest width 72.8 mm
+row 13's page: mouth 157 px at the peak; by the rest width 1 px is 0.46 mm (an estimate: the peak's width in mm is not read here)
+point 1702: part 0; rest place -32.1, -91.7, 20.8 mm; on the lip line no; from the left corner 4.6 mm, from the right corner 69.6 mm
+point 1979: part 0; rest place 34.5, -92.3, 18.2 mm; on the lip line no; from the left corner 69.9 mm, from the right corner 3.5 mm
+point 1980: part 0; rest place 33.3, -92.2, 19.8 mm; on the lip line no; from the left corner 68.8 mm, from the right corner 5.3 mm
+a step of 0.71 mm is 1.5 px of that page by the same estimate
+a step of 0.12 mm is 0.3 px of that page by the same estimate
+a step of 0.00 mm is 0.0 px of that page by the same estimate
+report hollowGain: 0.3
+report hollowFloor: {"linear": [0.062, 0.018, 0.025], "pointsRaised": 241}
+report oneLight: {"toward": [0.0, 0.447, 0.894], "parts": {"5": 1.0, "4": 0.5}, "pointsTurned": 565}
+report ledgeShade: absent
+report hollowTint: absent
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
