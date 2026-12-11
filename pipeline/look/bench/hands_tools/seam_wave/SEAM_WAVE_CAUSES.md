@@ -183,8 +183,9 @@ line 9 paper ROWS_PLACE_BY_SUM.md on the words' scratch).
 ## 7. Added 04:07 MT: where the tool sets its zero, by file, and where its kept zero lies on the cloth, by sum
 
 No still was read: the lay is a held file (hem_rows_f.py's kept lay of the standing hem at rest, frame 400, on lines400.txt's
-whole lines, saved 23:11 MT Dec 10; that it is the standing hem's lay is STATED by my own notes of that hour, and I did not
-check it against a still again).
+whole lines, saved 23:11 MT Dec 10; that it is the standing hem's lay is STATED by the print made with it, t_frw6_frozen_rows.txt,
+whose lines "as_it_stands_saved" read the last 3 px 0.709, 0.707, 0.757 and 0.777 by the old tool, inside the standing 0.707 to
+0.784; I did not check it against a still again). No forecast was pushed before this sum: that is my own rule broken, and I say so.
 
 BY FILE (hem_rows.py, the tool as it stands, on the words' scratch):
 - line 35: in each 1 px column along the hand's line, the steepest fall of light across, searched 16 px each way, 2 px blur;
@@ -212,18 +213,20 @@ What it says:
 1. The kept zero lies on the face of the hem's step, between the lip's ring and the foot's ring: 0.9 to 4.1 px past the lip,
    0.4 px past the foot to 3.4 px short of it. It is on neither ring. Sections 2 and 6 took a ring each; both were wrong grounds.
 2. Its place between lip and foot is not the same in the three stretches: against the foot it differs between stretches by
-   1.1 to 3.4 px on a cuff, 0.005 to 0.015 W. The bar of (SW2) is 0.002 W, 0.45 px. So on the whole line's lay the zero itself
-   wanders against the cloth by 2 to 7 times the bar. Whether that is the light on the step's face or the one stiff curve
+   1.5 to 3.4 px on a cuff, 0.007 to 0.015 W. The bar of (SW2) is 0.002 W, 0.45 px. So on the whole line's lay the zero itself
+   wanders against the cloth by 3 to 8 times the bar. Whether that is the light on the step's face or the one stiff curve
    laid over a hem that waves by up to 1.5 mm: UNKNOWN from this file; and the lays of the single stretches, which (SW2)
    read, were not kept, so where THEIR zeros lie is UNKNOWN.
 3. From this zero the first row's seen way gives, first against the middle and last against the middle: rough right +0.009,
    +0.001 W; film right +0.011, -0.004; rough left -0.013, +0.004; film left -0.023, -0.001. On the bar's four pairs:
    +0.009, +0.011, +0.004, -0.001 against the standing read's +0.015/+0.013, +0.013/+0.014, +0.002/+0.004, +0.005/+0.005:
-   within 0.006 W on all four, the sign right on three. Nearer than either ring; still not a fit, and it is the whole line's
-   lay set against reads made stretch by stretch.
+   within 0.006 W on all four, the sign right on three. On the other four pairs it misses: rough left first -0.013 against
+   +0.005, film left first -0.023 against +0.011, rough right last +0.001 against -0.007 (likeness 0.35), film right last
+   -0.004 against +0.056 (likeness 0.62): off by 0.008 to 0.060 W, the sign wrong on all four. So four of eight, and those the
+   four the bar reads: not a fit, and it is the whole line's lay set against reads made stretch by stretch.
 4. For the hem's last 3 px, a fact by sum that the record held in words only: the 3 px in from this zero lie past the hem's
    widest ring on every stretch (that ring is 5.7 to 10.1 px in), on the step's face and the last of the lip. The step's face
-   (v 0.1920 to 0.1960: 0.7 mm along the arm and 1.6 mm down, build_hands.py lines 1987 to 1989) is seen 3.5 to 4.1 px wide
+   (v 0.1920 to 0.1960: 0.7 mm along the arm and 1.6 mm down, build_hands.py lines 1987 to 1989) is seen 3.6 to 4.3 px wide
    from the seat. It names no road: the one-lip form is closed (B5943) and no other form of the hem's normals is opened.
 
 So for (SW2) the cause stays UNKNOWN, and one thing is now known by file that was not said before: the bar reads a slide
