@@ -1539,3 +1539,28 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
 - Wrong words fourteen to sixteen are in the long paper's foot.
 - A fetch of scratch/mouth_builder_second-tools cost 15 MB of disk
   (2,679 to 2,664 MB). No git gc.
+
+## 12:26 PM MT, Dec 11: B6402 and B6411 on paper; nothing built
+
+- Rulings held: B6402 (12:12 PM) and B6411 (12:16 PM). Build
+  nothing on the head; turn nothing in the lining; change no
+  paint; try nothing on the lips' gap; no second lid trial.
+- The one page (B6356_4_THE_TABLE_AS_IT_STANDS_ONE_PAGE.md) is the
+  table the lead holds to. The lower lids' 22 stand on their own
+  line with both sums.
+- Wrong words 14 to 17 are on the long paper's foot and the one
+  page, each set right there.
+- Five read-only reads stand pushed with their forecasts at
+  e3266dd65 and are NOT RUN; run none without the lead's word.
+- Whose, beside each kind: of 169 red rows the note names whose
+  for 25, cannot say for 16, "may not be the head's" 4, "the
+  head's skin" 2; 122 say no owner of a mend (read from cut
+  sentences; whole notes not yet read for most).
+- New reader: kinds_and_the_words_of_their_notes_on_whose.py
+  (84b244dae) and its record in b6356/. Its words are wide; its
+  sentence counts are no count of owners.
+- Owed by the lead: whose the lining is to turn; whether the eye
+  rows take in the 22; the second mouth's answer on the 6 rows at
+  the laugh's hold.
+- Next on paper: whole notes read for the 122, largest kinds
+  first (chin on the page 14, lids at the laugh's peak 8 read).
