@@ -1,0 +1,194 @@
+{
+ "what": "B6519 (3): one reading of record, read only, of the turn after the press on rough; six presses a side, the tip and T2 by turns",
+ "day": "Dec 11, America/Boise",
+ "reader": "kit/notes/whole_game_join_tools/b6301/a9.mjs",
+ "reader_sha256": "a62c09187c7ffa465bd73890528996c7d6428c0727a6f5ff75b327cadfb00b5b",
+ "reader_as_it_ran_before": "kit/notes/whole_game_join_tools/b6301/a8.mjs",
+ "reader_as_it_ran_before_sha256": "9444d04a4bec3d606ab90e3da02ecd5d08a5c9beb4492f17c872555539fab94b",
+ "reader_commits": {
+  "presses_TIP_1_T2_1_TIP_2": "63cfc1a7cb0fab8ecfb7e6fd6e861a1e63f42383",
+  "the_other_nine": "4c4d402ee9c26877fdb180b9a6b546dd7563ac1a",
+  "changes": "",
+  "difference": "p6.mjs (a print file) and words added; a9.mjs the same bytes"
+ },
+ "trees": {
+  "TIP": {
+   "commit": "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5",
+   "changes": "",
+   "build": "npm run build",
+   "index": "2ae10cca45f9e0000f42ebfe971408ee10b2b335e0716df0fd54cfdaf2df612a"
+  },
+  "T2": {
+   "commit": "6c4b78473303cad4475bb300fefeed8426a9af13",
+   "changes": "",
+   "build": "npm run build",
+   "index": "284d17919a9e7a0bb1f8190a6a2e95a64e094cd4c0afbf0b24aeda0bc5c0d88e"
+  }
+ },
+ "command": "node kit/notes/whole_game_join_tools/b6301/a9.mjs rough 12 <side>_<n> plain",
+ "machine": "4 cores, software drawing (SwiftShader)",
+ "root_free_mb_before_first_press": 1794,
+ "presses": [
+  {
+   "press": 1,
+   "side": "TIP",
+   "exit": 0,
+   "begun": "2:45:28 PM MT",
+   "ended": "2:46:13 PM MT",
+   "tree_head": "0743e0b4",
+   "tree_status_lines": 0,
+   "root_free_mb_at_start": 1800,
+   "reader_commit": "63cfc1a7cb0fab8ecfb7e6fd6e861a1e63f42383",
+   "reader_changes": "",
+   "reading": "q19/a9_TIP_1.got.json"
+  },
+  {
+   "press": 1,
+   "side": "T2",
+   "exit": 0,
+   "begun": "2:46:25 PM MT",
+   "ended": "2:47:10 PM MT",
+   "tree_head": "6c4b7847",
+   "tree_status_lines": 0,
+   "root_free_mb_at_start": 1799,
+   "reader_commit": "63cfc1a7cb0fab8ecfb7e6fd6e861a1e63f42383",
+   "reader_changes": "",
+   "reading": "q19/a9_T2_1.got.json"
+  },
+  {
+   "press": 2,
+   "side": "TIP",
+   "exit": 0,
+   "begun": "2:47:22 PM MT",
+   "ended": "2:48:07 PM MT",
+   "tree_head": "0743e0b4",
+   "tree_status_lines": 0,
+   "root_free_mb_at_start": 1798,
+   "reader_commit": "63cfc1a7cb0fab8ecfb7e6fd6e861a1e63f42383",
+   "reader_changes": "",
+   "reading": "q19/a9_TIP_2.got.json"
+  },
+  {
+   "press": 2,
+   "side": "T2",
+   "exit": 0,
+   "begun": "2:50:35 PM MT",
+   "ended": "2:51:17 PM MT",
+   "tree_head": "6c4b7847",
+   "tree_status_lines": 0,
+   "root_free_mb_at_start": 1797,
+   "reader_commit": "4c4d402ee9c26877fdb180b9a6b546dd7563ac1a",
+   "reader_changes": "",
+   "reading": "q19/a9_T2_2.got.json"
+  },
+  {
+   "press": 3,
+   "side": "TIP",
+   "exit": 0,
+   "begun": "2:51:30 PM MT",
+   "ended": "2:52:10 PM MT",
+   "tree_head": "0743e0b4",
+   "tree_status_lines": 0,
+   "root_free_mb_at_start": 1796,
+   "reader_commit": "4c4d402ee9c26877fdb180b9a6b546dd7563ac1a",
+   "reader_changes": "",
+   "reading": "q19/a9_TIP_3.got.json"
+  },
+  {
+   "press": 3,
+   "side": "T2",
+   "exit": 0,
+   "begun": "2:52:22 PM MT",
+   "ended": "2:53:07 PM MT",
+   "tree_head": "6c4b7847",
+   "tree_status_lines": 0,
+   "root_free_mb_at_start": 1795,
+   "reader_commit": "4c4d402ee9c26877fdb180b9a6b546dd7563ac1a",
+   "reader_changes": "",
+   "reading": "q19/a9_T2_3.got.json"
+  },
+  {
+   "press": 4,
+   "side": "TIP",
+   "exit": 0,
+   "begun": "2:53:19 PM MT",
+   "ended": "2:53:59 PM MT",
+   "tree_head": "0743e0b4",
+   "tree_status_lines": 0,
+   "root_free_mb_at_start": 1795,
+   "reader_commit": "4c4d402ee9c26877fdb180b9a6b546dd7563ac1a",
+   "reader_changes": "",
+   "reading": "q19/a9_TIP_4.got.json"
+  },
+  {
+   "press": 4,
+   "side": "T2",
+   "exit": 0,
+   "begun": "2:54:12 PM MT",
+   "ended": "2:54:58 PM MT",
+   "tree_head": "6c4b7847",
+   "tree_status_lines": 0,
+   "root_free_mb_at_start": 1794,
+   "reader_commit": "4c4d402ee9c26877fdb180b9a6b546dd7563ac1a",
+   "reader_changes": "",
+   "reading": "q19/a9_T2_4.got.json"
+  },
+  {
+   "press": 5,
+   "side": "TIP",
+   "exit": 0,
+   "begun": "2:55:11 PM MT",
+   "ended": "2:55:53 PM MT",
+   "tree_head": "0743e0b4",
+   "tree_status_lines": 0,
+   "root_free_mb_at_start": 1793,
+   "reader_commit": "4c4d402ee9c26877fdb180b9a6b546dd7563ac1a",
+   "reader_changes": "",
+   "reading": "q19/a9_TIP_5.got.json"
+  },
+  {
+   "press": 5,
+   "side": "T2",
+   "exit": 0,
+   "begun": "2:56:06 PM MT",
+   "ended": "2:56:50 PM MT",
+   "tree_head": "6c4b7847",
+   "tree_status_lines": 0,
+   "root_free_mb_at_start": 1792,
+   "reader_commit": "4c4d402ee9c26877fdb180b9a6b546dd7563ac1a",
+   "reader_changes": "",
+   "reading": "q19/a9_T2_5.got.json"
+  },
+  {
+   "press": 6,
+   "side": "TIP",
+   "exit": 0,
+   "begun": "2:57:02 PM MT",
+   "ended": "2:57:47 PM MT",
+   "tree_head": "0743e0b4",
+   "tree_status_lines": 0,
+   "root_free_mb_at_start": 1791,
+   "reader_commit": "4c4d402ee9c26877fdb180b9a6b546dd7563ac1a",
+   "reader_changes": "",
+   "reading": "q19/a9_TIP_6.got.json"
+  },
+  {
+   "press": 6,
+   "side": "T2",
+   "exit": 0,
+   "begun": "2:57:59 PM MT",
+   "ended": "2:58:44 PM MT",
+   "tree_head": "6c4b7847",
+   "tree_status_lines": 0,
+   "root_free_mb_at_start": 1790,
+   "reader_commit": "4c4d402ee9c26877fdb180b9a6b546dd7563ac1a",
+   "reader_changes": "",
+   "reading": "q19/a9_T2_6.got.json"
+  }
+ ],
+ "stop": "stopped after TIP 1, T2 1, TIP 2 by the forecast's own line; begun again 2:49:06 PM MT",
+ "tip_back": [
+  "TIP BACK 2:48:12 PM MT head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 status 0 index 2ae10cca45f9e000 files 3913 of 3913 root 1799 MB",
+  "TIP BACK 2:58:47 PM MT head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 status 0 index 2ae10cca45f9e000 files 3913 of 3913 root 1791 MB"
+ ]
+}

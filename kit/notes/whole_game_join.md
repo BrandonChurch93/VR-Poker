@@ -6765,3 +6765,16 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - The dist not in turn lay in /dev/shm so root held one dist at a time; the tip's dist came back whole (3,913 files, index 2ae10cca45f9e000).
 - My misses: "the file alone" read as the row alone; the /dev/shm way not asked; things beside the run (polls, three greps, one push); no whole-file reading of the tip on my machine to set beside T2's two.
 - The tip back 2:27:32 PM MT: head 0743e0b4, status 0, lobbyStill false. T2 6c4b7847 stays scratch. I hold the tip and lay nothing.
+
+### 3:00:33 PM MT Dec 11 (clock read in its own step): B6505, B6519, mails (1844), (1845)
+- B6505 (2:32 PM): no more readings of the reload row for T2; three rows opened by file, T2 in three lines. Answered (1844) 2:34:09 PM, commit ce6b27a4.
+- Third reader, turns 29 and 30 (2:31:48 PM): rough reload whole file 36 readings = 30 green, 6 red; no red off the list.
+- B6519 (2:40 PM): (1) none of the three rows reads the gap between turns, taken. (2) A reader outside the repo is not a reading of record; my four
+  numbers stand as found, not mended. (3) YES to one reading of record, read only: six presses a side. (4) By file, the words of a row and a bar. (5) T2
+  stays scratch; the tip held.
+- Done: reader committed (a8.mjs as it ran, a9.mjs = a8 + 15 added lines) with words and forecast, 63cfc1a7 2:44:10 PM. Stopped after TIP 1, T2 1, TIP 2
+  (forecast Q1 missed; p6.mjs missing from the set); begun again 2:49:06 PM from 4c4d402e; short mail (1845) 2:49 PM. Presses ended 2:58:44 PM; the tip
+  back 2:58:47 PM, status 0, 3,913 files. Root 1,790 to 1,800 MB at each start.
+- MEASURED: the tip holds the page's thread about 5 s in turn 2 in 3 of 6 presses; T2 in none; a stand of 4.66 to 5.70 s between turns in all 12; the
+  sound's clock moved in it. Print: kit/notes/whole_game_join_tools/film_turns_b6301.a6f6f697.print.txt, sections B6519 (3) and (4).
+- T2 6c4b7847 stays scratch, offered and laid to no one. The tip 0743e0b4 held; nothing laid. Count 33 against 36 unchanged.

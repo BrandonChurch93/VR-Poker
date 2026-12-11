@@ -1,0 +1,23 @@
+START 2:44:08 PM MT root 1794 MB reader a62c09187c7ffa46 notes head 63cfc1a7cb0fab8ecfb7e6fd6e861a1e63f42383 notes status 0
+build TIP plain exit 0 2:44:42 PM MT head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 status 0 stamp {  "commit": "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5",  "changes": "",  "index": "2ae10cca45f9e0000f42ebfe971408ee10b2b335e0716df0fd54cfdaf2df612a",  "lobbyStill": true,  "made": "Dec 11, 
+build T2 plain exit 0 2:45:16 PM MT head 6c4b78473303cad4475bb300fefeed8426a9af13 status 0 stamp {  "commit": "6c4b78473303cad4475bb300fefeed8426a9af13",  "changes": "",  "index": "284d17919a9e7a0bb1f8190a6a2e95a64e094cd4c0afbf0b24aeda0bc5c0d88e",  "lobbyStill": true,  "made": "Dec 11, 
+PRESS 1 TIP exit 0 begun 2:45:28 PM MT ended 2:46:13 PM MT head 0743e0b4 status 0 root at start 1800 MB
+PRESS 1 T2 exit 0 begun 2:46:25 PM MT ended 2:47:10 PM MT head 6c4b7847 status 0 root at start 1799 MB
+PRESS 2 TIP exit 0 begun 2:47:22 PM MT ended 2:48:07 PM MT head 0743e0b4 status 0 root at start 1798 MB
+NOT BEGUN press 2 T2 (stopped)
+PRESSES DONE 2:48:09 PM MT
+TIP BACK 2:48:12 PM MT head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 status 0 index 2ae10cca45f9e000 files 3913 of 3913 root 1799 MB
+START AGAIN (presses 2 to 6) 2:49:06 PM MT root 1798 MB reader a62c09187c7ffa46 notes head 4c4d402ee9c26877fdb180b9a6b546dd7563ac1a notes status 0
+build TIP plain exit 0 2:49:44 PM MT head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 status 0 stamp {  "commit": "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5",  "changes": "",  "index": "2ae10cca45f9e0000f42ebfe971408ee10b2b335e0716df0fd54cfdaf2df612a",  "lobbyStill": true,  "made": "Dec 11, 
+build T2 plain exit 0 2:50:25 PM MT head 6c4b78473303cad4475bb300fefeed8426a9af13 status 0 stamp {  "commit": "6c4b78473303cad4475bb300fefeed8426a9af13",  "changes": "",  "index": "284d17919a9e7a0bb1f8190a6a2e95a64e094cd4c0afbf0b24aeda0bc5c0d88e",  "lobbyStill": true,  "made": "Dec 11, 
+PRESS 2 T2 exit 0 begun 2:50:35 PM MT ended 2:51:17 PM MT head 6c4b7847 status 0 root at start 1797 MB
+PRESS 3 TIP exit 0 begun 2:51:30 PM MT ended 2:52:10 PM MT head 0743e0b4 status 0 root at start 1796 MB
+PRESS 3 T2 exit 0 begun 2:52:22 PM MT ended 2:53:07 PM MT head 6c4b7847 status 0 root at start 1795 MB
+PRESS 4 TIP exit 0 begun 2:53:19 PM MT ended 2:53:59 PM MT head 0743e0b4 status 0 root at start 1795 MB
+PRESS 4 T2 exit 0 begun 2:54:12 PM MT ended 2:54:58 PM MT head 6c4b7847 status 0 root at start 1794 MB
+PRESS 5 TIP exit 0 begun 2:55:11 PM MT ended 2:55:53 PM MT head 0743e0b4 status 0 root at start 1793 MB
+PRESS 5 T2 exit 0 begun 2:56:06 PM MT ended 2:56:50 PM MT head 6c4b7847 status 0 root at start 1792 MB
+PRESS 6 TIP exit 0 begun 2:57:02 PM MT ended 2:57:47 PM MT head 0743e0b4 status 0 root at start 1791 MB
+PRESS 6 T2 exit 0 begun 2:57:59 PM MT ended 2:58:44 PM MT head 6c4b7847 status 0 root at start 1790 MB
+PRESSES DONE 2:58:44 PM MT
+TIP BACK 2:58:47 PM MT head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 status 0 index 2ae10cca45f9e000 files 3913 of 3913 root 1791 MB

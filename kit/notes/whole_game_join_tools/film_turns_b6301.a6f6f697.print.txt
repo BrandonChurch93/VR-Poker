@@ -1058,3 +1058,59 @@ MISS 2 (mine, forecast Q1): TIP press 1 read turn 2 at 15.0 ms on the page's thr
 BEGUN AGAIN with the same reader: T2 press 2, then the tip and T2 by turns, presses 3 to 6 (script seq19b.sh.txt). Forecast as written, with this added:
   Q1b  On the tip a press reads turn 2 either as 4,300 to 5,800 ms on the page's thread, or as under 200 ms with no draw call on turn 2 and the 5 s
        standing between turn 2 and turn 3. On T2 turn 2 under 200 ms, with 4.5 to 5.8 s from turn 2's start to turn 3's start on BOTH sides.
+
+==== B6519 (3): THE READING. Six presses a side, 2:45:28 to 2:58:44 PM MT Dec 11; the tip back 2:58:47 PM (head 0743e0b4, status 0, 3,913 files, index 2ae10cca45f9e000) ====
+(clock read 2:59:58 PM MT in its own step; root 1,794 MB before the first press, 1,790 to 1,800 MB at each press's start, 1,791 MB after. MEASURED on my
+ machine, software drawing. Record: b6301/q19/q19.record.json; the twelve readings b6301/q19/a9_<side>_<n>.got.json; prints p9b.py, p9c.py.)
+ONE LINE A PRESS (turn: ms on the page's thread | ms to the next turn's start | draw calls sent):
+TIP_1: 1:144|153|80 2:15|5106|0 3:156|156|81 4:3|4|0 5:1|3828|0 6:16|16|81; longest on the thread: turn 3 155.5 ms; longest start to start: turn 2 5106.1 ms; calls of 50 ms or over [('getProgramParameter', 67, 3)]
+TIP_2: 1:168|170|80 2:5694|5700|81 3:13|14|0 4:0|3829|0 5:20|22|81 6:1|5|0; longest on the thread: turn 2 5694.3 ms; longest start to start: turn 2 5700.3 ms; calls of 50 ms or over [('getProgramParameter', 5572, 2)]
+TIP_3: 1:117|118|80 2:5121|5129|81 3:6|33|0 4:0|0|0 5:3|3926|0 6:20|21|81; longest on the thread: turn 2 5121.4 ms; longest start to start: turn 2 5129.2 ms; calls of 50 ms or over [('getProgramParameter', 5013, 2)]
+TIP_4: 1:194|197|80 2:17|19|0 3:2|5365|0 4:155|156|81 5:4|13|0 6:1|3886|0; longest on the thread: turn 1 194.3 ms; longest start to start: turn 3 5365.1 ms; calls of 50 ms or over [('getProgramParameter', 67, 4)]
+TIP_5: 1:182|189|80 2:20|22|0 3:0|5679|0 4:157|158|81 5:4|16|0 6:1|3946|0; longest on the thread: turn 1 182.4 ms; longest start to start: turn 3 5679.0 ms; calls of 50 ms or over [('getProgramParameter', 68, 4)]
+TIP_6: 1:122|126|80 2:5006|5008|81 3:15|16|0 4:0|4159|0 5:21|22|81 6:1|13|0; longest on the thread: turn 2 5005.7 ms; longest start to start: turn 2 5008.3 ms; calls of 50 ms or over [('getProgramParameter', 4873, 2)]
+T2_1: 1:128|130|80 2:100|5516|81 3:12|14|0 4:1|3989|0 5:25|25|81 6:1|8|0; longest on the thread: turn 1 128.5 ms; longest start to start: turn 2 5516.1 ms; calls of 50 ms or over []
+T2_2: 1:167|178|80 2:26|5146|0 3:98|100|81 4:4|4|0 5:2|12|0 6:0|3868|0; longest on the thread: turn 1 167.1 ms; longest start to start: turn 2 5145.6 ms; calls of 50 ms or over []
+T2_3: 1:137|142|80 2:83|4656|81 3:6|7|0 4:0|4192|0 5:17|18|81 6:1|6|0; longest on the thread: turn 1 137.0 ms; longest start to start: turn 2 4656.4 ms; calls of 50 ms or over []
+T2_4: 1:136|139|80 2:98|5136|81 3:13|14|0 4:2|4246|0 5:28|29|81 6:1|2|0; longest on the thread: turn 1 136.4 ms; longest start to start: turn 2 5135.5 ms; calls of 50 ms or over []
+T2_5: 1:204|207|80 2:111|5185|81 3:5|6|0 4:0|4203|0 5:14|15|81 6:1|15|0; longest on the thread: turn 1 203.7 ms; longest start to start: turn 2 5185.3 ms; calls of 50 ms or over []
+T2_6: 1:133|138|80 2:141|5360|81 3:9|9|0 4:0|3990|0 5:17|18|81 6:1|4|0; longest on the thread: turn 2 141.0 ms; longest start to start: turn 2 5360.1 ms; calls of 50 ms or over []
+TURN 2 ON THE PAGE'S THREAD, ms: the tip 15.0, 5,694.3, 5,121.4, 16.9, 20.1, 5,005.7; T2 100.0, 25.8, 83.1, 98.4, 111.4, 141.0.
+  The tip holds the thread about 5 s in turn 2 in 3 of 6 presses (each inside one getProgramParameter call: 5,572.5, 5,013, 4,873 ms). In the other 3 turn
+  2 sent no draw call and took 15 to 20 ms. T2: no turn of the first six held the thread over 204 ms in any press.
+THE STAND BETWEEN TURNS: in ALL 12 presses 4.66 to 5.70 s pass from one turn's start to the next within the first three turns (the tip 5,106.1, 5,700.3,
+  5,129.2, 5,365.1, 5,679.0, 5,008.3 ms; T2 5,516.1, 5,145.6, 4,656.4, 5,135.5, 5,185.3, 5,360.1 ms), and a second stand of 3.83 to 4.25 s falls by turn 6.
+  So T2 takes the 5 s off the page's thread; it does not bring the next turn sooner.
+FRAMES DRAWN FROM THE PRESS TO TURN 2'S END: no callback is given for 7.24 to 9.36 s after the press (both trees); then turns 1 and 2. Turn 1 sent 80 draw
+  calls in 12 of 12. Turn 2 sent 81 in 8 of 12 and none in 4 of 12 (TIP 1, 4, 5; T2 2). How many pictures reached the screen: NOT READ.
+WHAT THE PAGE SHOWED: at every callback from turn 1 on the page's marks were data-page=seated, data-picture=game (12 of 12). By file (index.html line 27)
+  the still is not shown on a seated page and the canvas is. What stood on the canvas in the stand: NOT READ.
+THE SOUND'S CLOCK: one context in every press, state running, made at the press (its clock read within 0.16 s of the time since the press at turn 1).
+  It MOVED in the hold: in the tip's three held turns 5,642.7 ms in 5,694.2, 5,090.7 in 5,121, 5,010.7 in 5,006 (ms of sound clock in ms of turn 2); from
+  turn 2's start to turn 3's start it ran at 0.99 to 1.00 of real time wherever that span was over 4 s (10 presses). Whether a sound sounded: NOT READ.
+AGAINST THE FORECAST: Q1 missed in 3 of 6 (TIP 1, 4, 5). Q1b (written after press 1) missed for TIP 4 and 5: their 5 s stood between turn 3 and turn 4,
+  not 2 and 3. Q2 held, 6 of 6. Q3 missed in 4 of 12. Q4 held. Q5 held: hook error none, first built after the press 0, status 0, in 12 of 12.
+UNKNOWN: why turn 2 sends no draw call in 4 of 12; whether a9's added lines change how often (a8: the hold in turn 2 in 2 of 2 on the tip at 12:26 PM;
+  a9: 3 of 6); a card; a headset. One print the lead did not ask failed in the first three presses (the missing p6.mjs); their readings are whole.
+
+==== B6519 (4): BY FILE, NO RUN. THE WORDS OF A ROW THAT WOULD READ THE GAP AFTER THE PRESS UNDER REAL TIME. Not written as a test; nothing of record touched ====
+WHERE IT WOULD SIT (by file, the tip 0743e0b4): tests/page.b3635-reload.test.ts, beside the B4561 row (line 613). That row's own loader built() (lines 485 to
+  612) already does all a reading needs under real time: it counts the page's own animation turns with its own tick (lines 558 to 562), presses #sit by a
+  script, waits for six turns after the press under the machine's clock (lines 581 to 588), and already adds up the ms each program's asks stood
+  (rec.stood, lines 548 to 555). It judges only how many programs were first built. A reading of the gap would take the time at each tick of that same
+  load; no second load of the page and no clock made by the test.
+THE WORDS: "rough: in the first six turns given after the press of Sit, under real time, no turn's start comes later than <bar> ms after the turn
+  before it began (the turn after the press, B6519; read from the page's own animation turns, no clock made by the test; software drawing on the builder's
+  machine, a card UNKNOWN)". Beside it the row would print, not judge: the ms each of the six turns held the page's thread, and the ms from the press to turn 1.
+WHY START TO START AND NOT THE THREAD'S HOLD ALONE (MEASURED above): the thread's hold in turn 2 is 5 s on the tip only when turn 2 draws (3 of 6
+  presses; 15 to 20 ms in the other 3), 26 to 141 ms on T2; but a stand of 4.66 to 5.70 s from one turn's start to the next falls within the first three turns on BOTH trees in all 12 presses. A row on the thread's hold
+  alone would part the trees and would not read what stands on the screen; a row on start to start reads the stand and, by these readings, would be red
+  on the tip AND on T2 on my software drawer.
+THE BAR I WOULD NAME, AND WHERE THE NUMBER COMES FROM: 1,000 ms. It is not my number: it is the bar the lead set in B2881 (2) for the longest stand
+  of the loading label under real time (tests/page.b2821.test.ts line 362), the one bar in the repo already set for a stand a player sees while the
+  page works. Other numbers already in the same file, named and not chosen: LEAVE_BAR_S 0.25 s (line 400, B4478, a hold of the page's thread at the
+  leave) and BAR_S 5 s (line 280, the reload's commit). I choose no value; the bar is the lead's to set.
+WHAT IS UNKNOWN: a card (the T4 reads of the reload row are STATED in that file's head, not mine; no card read of the turn after the press exists); a
+  headset; what a player sees or hears in the stand (the reader cannot see the screen's own pictures).
+ALSO SEEN, NOT ASKED: from the press to turn 1's start no callback is given for 7.24 to 9.36 s on both trees, and a second stand of 3.83 to 4.25 s falls by turn 6 in all 12 presses; the six-turn row would not
+  read the first span unless its words name it.

@@ -1,0 +1,33 @@
+dist stamp: commit 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, changes "", lobbyStill true
+G-PRINT rough: Sit offered 9.62 s after the address; press to seated 0.09 s; 12 turns after the press took 25.81 s; drawn by: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+G-PRINT rough: 67 programs linked before the press (59 turns given), 14 turns given after it when read; first built after the press (two sources no link before had): 0; linked again from sources linked before: 2
+   THE PLATE (the first draw of 6 indices with the 5,622,032 B pixel map bound; its map laid on turn none): NOT SEEN
+   TURNS 46 to 50 (turn: page-thread ms in the page's own callbacks | ms to the next turn's start | world tick | captions): 
+   the world first read at tick 6 or over on turn 3 (tick 8); ui.captions first holds a caption on turn 3 (tick 8)
+   ALL TURNS (turn:thread ms|ms to next|tick|captions): 1:144.1|153.3|0|0 2:15|5106.1|4|0 3:155.5|156.5|8|1 4:3.3|4.2|12|1 5:0.9|3828.2|16|1 6:15.6|15.9|17|1 7:1|5.8|21|1 8:0.1|3732.3|22|1 9:27.1|30.2|22|1 10:5.6|5.8|26|1 11:1.1|3809.3|27|1 12:24.9|25.8|28|1 13:1.5|12.9|32|1 14:1|null|33|1
+   words the page drew on canvases after the press (fillText), 18 calls; by turn: 1
+      turn 1, 8.89 s: "Buy it again" on a 512x337 canvas
+      turn 1, 8.89 s: "Fun and games" on a 512x337 canvas
+      turn 1, 8.89 s: "Bad ideas" on a 512x337 canvas
+      turn 1, 8.89 s: "$10" on a 512x337 canvas
+      turn 1, 8.89 s: "0" on a 512x337 canvas
+      turn 1, 8.90 s: "$15" on a 512x337 canvas
+      turn 1, 8.90 s: "$2" on a 512x337 canvas
+      turn 1, 8.90 s: "$8" on a 512x337 canvas
+      turn 1, 8.90 s: "$" on a 512x337 canvas
+      turn 1, 8.90 s: "1" on a 512x337 canvas
+   THE WORLD on turn 2: events 6; last [{"tick":0,"action":"play","id":"bed.room_tone","kind":"sound","at":null,"source":"room","gain":0.501187,"take":0,"rate":1,"loop":true,"key":"bed.room_tone","offsetTicks":0,"fadeTicks":30},{"tick":0,"action":"play","id":"bed.fan_motor","kind":"sound","at":[-0.797,1.916,-0.9],"source":"fan","gain":0.707946,"take":0,"rate":1,"loop":true,"key":"bed.fan_motor","offsetTicks":0,"fadeTicks":30},{"tick":0,"action":"play","id":"bed.neon","kind":"sound","at":[1.27,1.83,-2.7700000000000005],"source":"neon","gain":0.424768,"take":0,"rate":1,"loop":true,"key":"bed.neo
+   THE TALK on turn 2: tick 4; captions on true; speaking [{"lineId":"E1.01","speaker":"Donnie","what":"line","startTick":0,"endTick":239,"cutTick":null,"momentId":"E1.m01"}]; captions []; refusal null
+B6381 (4) THE WAITS (mode plain): 0 points; finish + getError, then the page's own call where there is one
+   linked again, by turn after the press (turn:count): 1:2
+   the turns' own times, s after the press (turn 1, 6, 16, 17, 32, 48, 64, 80, 96): 8.79, 18.04, NaN, NaN, NaN, NaN, NaN, NaN, NaN
+B6340 PRINT ERROR: Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/user/workspace/VR-Poker-hb/kit/notes/whole_game_join_tools/b6301/p6.mjs' imported from /home/user/workspace/VR-Poker-hb/kit/notes/whole_game_join_tools/b6301/a9.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleLoader.import (node:internal/modules/esm/loader:605:34)
+    at de

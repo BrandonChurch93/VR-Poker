@@ -1,0 +1,187 @@
+dist stamp: commit 6c4b78473303cad4475bb300fefeed8426a9af13, changes "", lobbyStill true
+G-PRINT rough: Sit offered 10.00 s after the address; press to seated 0.03 s; 12 turns after the press took 25.11 s; drawn by: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+G-PRINT rough: 67 programs linked before the press (56 turns given), 14 turns given after it when read; first built after the press (two sources no link before had): 0; linked again from sources linked before: 2
+   THE PLATE (the first draw of 6 indices with the 5,622,032 B pixel map bound; its map laid on turn none): NOT SEEN
+   TURNS 46 to 50 (turn: page-thread ms in the page's own callbacks | ms to the next turn's start | world tick | captions): 
+   the world first read at tick 6 or over on turn 3 (tick 8); ui.captions first holds a caption on turn 3 (tick 8)
+   ALL TURNS (turn:thread ms|ms to next|tick|captions): 1:132.9|138.2|0|0 2:141|5360.1|4|0 3:8.7|9.4|8|1 4:0.1|3989.6|12|1 5:17.4|18|12|1 6:0.9|3.7|16|1 7:0.9|3870.9|17|1 8:26.9|27.6|18|1 9:0|3.5|22|1 10:3.1|14.8|22|1 11:2|3703.9|23|1 12:17.8|18.3|24|1 13:4.4|10.8|28|1 14:1.1|null|29|1
+   words the page drew on canvases after the press (fillText), 18 calls; by turn: 1
+      turn 1, 7.89 s: "Buy it again" on a 512x337 canvas
+      turn 1, 7.89 s: "Fun and games" on a 512x337 canvas
+      turn 1, 7.89 s: "Bad ideas" on a 512x337 canvas
+      turn 1, 7.90 s: "$10" on a 512x337 canvas
+      turn 1, 7.90 s: "0" on a 512x337 canvas
+      turn 1, 7.90 s: "$15" on a 512x337 canvas
+      turn 1, 7.90 s: "$2" on a 512x337 canvas
+      turn 1, 7.90 s: "$8" on a 512x337 canvas
+      turn 1, 7.90 s: "$" on a 512x337 canvas
+      turn 1, 7.90 s: "1" on a 512x337 canvas
+   THE WORLD on turn 2: events 6; last [{"tick":0,"action":"play","id":"bed.room_tone","kind":"sound","at":null,"source":"room","gain":0.501187,"take":0,"rate":1,"loop":true,"key":"bed.room_tone","offsetTicks":0,"fadeTicks":30},{"tick":0,"action":"play","id":"bed.fan_motor","kind":"sound","at":[-0.797,1.916,-0.9],"source":"fan","gain":0.707946,"take":0,"rate":1,"loop":true,"key":"bed.fan_motor","offsetTicks":0,"fadeTicks":30},{"tick":0,"action":"play","id":"bed.neon","kind":"sound","at":[1.27,1.83,-2.7700000000000005],"source":"neon","gain":0.424768,"take":0,"rate":1,"loop":true,"key":"bed.neo
+   THE TALK on turn 2: tick 4; captions on true; speaking [{"lineId":"E1.01","speaker":"Donnie","what":"line","startTick":0,"endTick":239,"cutTick":null,"momentId":"E1.m01"}]; captions []; refusal null
+B6381 (4) THE WAITS (mode plain): 0 points; finish + getError, then the page's own call where there is one
+   linked again, by turn after the press (turn:count): 1:2
+   the turns' own times, s after the press (turn 1, 6, 16, 17, 32, 48, 64, 80, 96): 7.79, 17.31, NaN, NaN, NaN, NaN, NaN, NaN, NaN
+B6340 (i) THE 2D CANVAS WORK after the press, by turn (name ms, name# calls); turns with none are left out:
+      turn 1: getContext(2d) 0.4, getContext(2d)# 2, fillRect 1.4, fillRect# 170, stroke 0.0, stroke# 28, fill 0.0, fill# 40, strokeText 1.0, strokeText# 13, fillText 0.3, fillText# 18, measureText 0.8, measureText# 19
+   2D canvas work on turn 2 (the turn the card is made on): none; fonts' status/loads open at its start: loaded/0
+   a font's load: 2 calls in all, 0 after the press; before the press: FontFace.load("Shop Typewriter") 6705.8 ms; FontFace.load("Shop Pen") 6704.8 ms; open at the read's end: 0
+B6340 (ii) THE KEPT-CARD MAP, keys that begin "caption|": 1 asked and not held (the card is then made), 1 set; asked and held on 3 turns (first on turn 5)
+   CARD ASKED on turn 2: key "caption|Donnie|f|100|There he is!|222"; the turn's callbacks begin -> the ask 26.7 ms; the ask -> the card set (captionCard + textureOf) 47.2 ms (1551x401, texture false); the set -> the callbacks' end 67.1 ms; callbacks begin -> end 141.0 ms; page-thread ms of the turn 141.0
+      0.3 ms after the ask: new Uint8ClampedArray from a length, 2487804 B, took 0.3 ms
+      0.7 ms after the ask: set() into Uint8ClampedArray, 2487804 B, source length 2487804, took 2.6 ms
+      48.3 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      48.3 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.1 ms
+      48.4 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      48.4 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      48.4 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      48.4 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.1 ms
+      48.5 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      48.5 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      48.5 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      48.5 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      48.5 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      48.5 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+B6340 (iii) THE PROFILE: 88654 samples, 25.1 s; clocks: the page's time origin by NavigationStart and by a bracketed performance.now() differ by 0.3 ms (NavigationStart used)
+   the caption branch's own function (the arrow given to u.captions.forEach, src/ui/words3d.ts lines 433-460): the bundle's function that starts nearest before the key's text, 187 chars before it: ...aptionsOn&&s.captions.forEach((e,t)=>{let i=p[t];if(!i||!e.place)return;let a=E....
+   TURN 2 (the turn the card is made on): callbacks begin -> end 141.0 ms; sampled inside 139.2 ms; of that (garbage collector) 2.1
+      THE CAPTION BRANCH on this turn (samples whose stack holds that arrow): first sample 26.6 ms after the callbacks begin, last ends 128.2 ms; first to last 101.7 ms; sampled inside it 99.6 ms
+      by function, time in the function itself (ms | name file:line:col | the bundle's text there):
+         31.0 | blit index-BJhE1JSm.js:7005:4368 | y=!0,this.uvOf(e,t,n,r)}blit(e,t,n,r,i){for(let e=0;e<i;e++){let i=((this.height-1-(n+e))*this.wid
+         18.9 | addQuad index-BJhE1JSm.js:7005:7646 | ){this.activeQuads=0}addQuad(e,t,n,r,i=[1,1,1]){if(this.slotKeys[e]!==t){let r=_z[e];this.slotUvs[
+         14.2 | fse index-BJhE1JSm.js:4218:502248 | 0),g(1),g(2),g(3)/255]},fse=(e,t,n,r,i,a)=>{let o=Math.max(0,Math.floor(t-r-1)),s=Math.min(e.width
+         7.3 | dse index-BJhE1JSm.js:4218:501843 | 5*(P?1:a.opacity*O))}}},dse=(e,t,n)=>{let r=Math.min(e.width-1,Math.max(0,t*(e.width-1))),i=Math.m
+         6.0 | $k index-BJhE1JSm.js:6999:63460 | e[1]+t[1]*n,e[2]+t[2]*n],$k=(e,t,n=V)=>!t.p.every(Number.isFinite)||!t.q.every(Number.isFinite)?Jk
+         5.9 | g index-BJhE1JSm.js:4218:502135 | th+a)*4,h=(c*e.width+s)*4,g=e=>{let t=d[f+e]+(d[p+e]-d[f+e])*l;return t+(d[m+e]+(d[h+e]-d[m+e])*l-
+         5.9 | $u index-BJhE1JSm.js:4218:499588 | n),16777619);return t|0},$u=(e,t,n,r)=>{if(r<=0)return;let i=e.data,a=i[t+3]/255,o=r+a*(1-r);o<=0|
+         3.2 | TA.<computed> (no file):101:89 | 
+         3.2 | sye index-BJhE1JSm.js:6999:20787 | *2+Math.max(o,l))/100}},sye=(e,t)=>{let n=t??e.config??V,{capPx:r}=e,i=e.rows.slice(0,n.captions.m
+         3.1 | zbe index-BJhE1JSm.js:7002:761756 | gaged:g,maxInvDelta:f}},zbe=(e,t,n,r=!1,i=0)=>{let a=1/Math.max(1,Math.round(.2*n));e.heldEngaged=
+         2.9 | TA.set (no file):100:22 | 
+         2.4 | step index-BJhE1JSm.js:7170:25702 | ;p4e(e.things,t.clock)},step(e,t,n,r){let i=e.things,a=r.clock,o=Number.isFinite(n)?n:0;i.happened
+         2.2 | nd index-BJhE1JSm.js:4218:500141 | ,c*o),Qu(e,t,n,r,i,a,o)},nd=e=>{let t=Math.round(e);return t<1?1:t>254?254:t},use=(e,t,n,r=!1,i)=>
+         2.1 | (garbage collector) (no file):-1:-1 | 
+      by function, time in it and in all it calls (ms | name file:line:col | the bundle's text there):
+         137.1 | (anonymous) index-BJhE1JSm.js:7217:7952 | e.lose(),i.setAnimationLoop((m,h)=>{if(Se)return;if(Ce.lost()||A){Ce.lost()&&(c=null,l.reset(),u=n
+         137.1 | Xe index-BJhE1JSm.js:4118:22070 | )})};let Ye=null;function Xe(e){Ye&&Ye(e)}function Ze(){$e.stop()}function Qe(){$e.start()}let $e=
+         137.1 | i index-BJhE1JSm.js:6:50025 | =!1,n=null,r=null;function i(t,a){n(t,a),r=e.requestAnimationFrame(i)}return{start:function(){t!==
+         137.1 | (anonymous) (no file):7:46 | 
+         137.1 | (anonymous) (no file):4:46 | 
+         120.5 | he index-BJhE1JSm.js:7217:5174 | fo.programs?.length??0}},he=(e,n,r=!0)=>{let s=x;if(!s)throw Error(`The game's scene is not built 
+         120.5 | _e index-BJhE1JSm.js:7217:6598 | fo.programs?.length??0}},_e=(n,r,u=!0)=>{let d=ne(n);if(d){let i=y?Math.floor(n/vt(t)):e.mode===`c
+         108.9 | CN index-BJhE1JSm.js:7002:109473 | e))await r.build?.(t,n)},CN=(e,t,n)=>{for(let r of e)r.draw?.(t,n)},wN=e=>{let t=new Set;for(let n
+         108.9 | draw index-BJhE1JSm.js:7170:36558 | a,views:NO,standIns:wle,draw(t,n){CN(e,t,n)},aim(e,n,r){if(a.aspect=r,e)a.fov=e.fovDegrees,a.near=
+         100.6 | draw index-BJhE1JSm.js:7005:25848 | ,V=new q(0,0,1);return{draw:(a,o)=>{let s=a.ui,c=a.hands.head.p;j&&j.draw(a,o),C&&C.begin();let u=
+         100.6 | Zbe index-BJhE1JSm.js:7005:556 | =n(e,t),await pz.ready},Zbe=(e,t)=>{pz&&pz.draw(e,t)},Qbe={name:`ui`,slot:`ui`,init:Jbe,step:fz,bu
+         99.6 | (anonymous) index-BJhE1JSm.js:7005:26291 [THE CAPTION ARROW] | tionsOn&&s.captions.forEach((e,t)=>{let i=p[t];if(!i||!e.place)return;let a=E.get(e.speaker)??null
+         53.2 | addQuad index-BJhE1JSm.js:7005:7646 | ){this.activeQuads=0}addQuad(e,t,n,r,i=[1,1,1]){if(this.slotKeys[e]!==t){let r=_z[e];this.slotUvs[
+         45.2 | l index-BJhE1JSm.js:7005:22007 | dsUpdate=!0;let c=new Map,l=(e,t)=>{let n=c.get(e);if(!n){let r=t();if(n={texture:i?null:Lz(r),car
+         45.0 | (anonymous) index-BJhE1JSm.js:7005:26563 | 0)}`,{texture:h,card:_}=l(d,()=>sye({rows:o,face:a,speaker:e.speaker,capPx:r,minWidthCaps:s,portra
+         44.7 | sye index-BJhE1JSm.js:6999:20787 | *2+Math.max(o,l))/100}},sye=(e,t)=>{let n=t??e.config??V,{capPx:r}=e,i=e.rows.slice(0,n.captions.m
+         35.1 | fse index-BJhE1JSm.js:4218:502248 | 0),g(1),g(2),g(3)/255]},fse=(e,t,n,r,i,a)=>{let o=Math.max(0,Math.floor(t-r-1)),s=Math.min(e.width
+         34.3 | blit index-BJhE1JSm.js:7005:4368 | y=!0,this.uvOf(e,t,n,r)}blit(e,t,n,r,i){for(let e=0;e<i;e++){let i=((this.height-1-(n+e))*this.wid
+   TURN 1 (the drawing turn before, for a side by side): callbacks begin -> end 132.9 ms; sampled inside 132.8 ms; of that (garbage collector) 5.4
+      THE CAPTION BRANCH on this turn (samples whose stack holds that arrow): first sample NONE, last ends ? ms; first to last ? ms; sampled inside it 0.0 ms
+      by function, time in the function itself (ms | name file:line:col | the bundle's text there):
+         14.7 | FD index-BJhE1JSm.js:6999:4658 | ckleRadius+.002,Xve=.015,FD=(e,t,n)=>{let r=Math.hypot(e[0],e[2])-t,i=Math.abs(e[1])-n;return Math
+         11.0 | CE index-BJhE1JSm.js:6998:53503 | ]=l,n[3]=u,n):[s,c,l,u]},CE=(e,t,n)=>{let r=e[0],i=e[1],a=e[2],o=t[0],s=t[1],c=t[2],l=(i*c-a*s)*2,
+         9.0 | Qve index-BJhE1JSm.js:6999:4804 | h.max(r,i),0)},Zve=.013,Qve=(e,t,n,r)=>{let i=t===0?QE(e,n,r):XE(e,t,n),a=[];for(let e=t===0?r>0?0
+         5.4 | (garbage collector) (no file):-1:-1 | 
+         4.4 | SE index-BJhE1JSm.js:6998:53286 | [-e[0],-e[1],-e[2],e[3]],SE=(e,t,n)=>{let r=Math.hypot(e[0],e[1],e[2]),i=Number.isFinite(r)&&r>1e-
+         4.0 | texSubImage2D (no file):-1:-1 | 
+         3.7 | step index-BJhE1JSm.js:7170:25702 | ;p4e(e.things,t.clock)},step(e,t,n,r){let i=e.things,a=r.clock,o=Number.isFinite(n)?n:0;i.happened
+         3.4 | oE index-BJhE1JSm.js:6998:52215 | [0],e[1]+t[1],e[2]+t[2]],oE=(e,t)=>[e[0]-t[0],e[1]-t[1],e[2]-t[2]],sE=(e,t)=>[e[0]*t,e[1]*t,e[2]*t
+         2.9 | renderBufferDirect index-BJhE1JSm.js:4118:19535 | .renderBufferDirect=function(e,t,n,r,i,a){t===null&&(t=fe);let o=i.isMesh&&i.matrixWorld.determina
+         2.6 | getProgramParameter (no file):-1:-1 | 
+         2.1 | ID index-BJhE1JSm.js:6999:5141 | kin:s,tip:i})}}return a},ID=(e,t,n,r,i,a,o=1)=>{let s=xE(r.q),c=-1/0;for(let l of Qve(e,t,n,o))c=M
+         1.9 | l index-BJhE1JSm.js:7002:110094 | s=e.source??qye(t),c=null,l=()=>{let t=o.tick,n=s.at(t,o);for(let e of a)e.step(o,n,t,i);c=n,o.tic
+         1.6 | XE index-BJhE1JSm.js:6998:57313 | E=qE(),bve=qE(),xve=qE(),XE=(e,t,n,r)=>{let i=jE(e),a=t-1,o=ME.bones[a],s=r??qE();SE(RE[e],PE(t,n)
+         1.6 | step index-BJhE1JSm.js:7002:44383 | t,e.hands.right.wrist)},step(e,t,n,i){let a=Number.isFinite(n)&&n>=0&&n<=oM?n:r;a===n&&(r=n);let o
+      by function, time in it and in all it calls (ms | name file:line:col | the bundle's text there):
+         127.5 | (anonymous) (no file):7:46 | 
+         127.5 | (anonymous) (no file):4:46 | 
+         126.9 | (anonymous) index-BJhE1JSm.js:7217:7952 | e.lose(),i.setAnimationLoop((m,h)=>{if(Se)return;if(Ce.lost()||A){Ce.lost()&&(c=null,l.reset(),u=n
+         126.9 | Xe index-BJhE1JSm.js:4118:22070 | )})};let Ye=null;function Xe(e){Ye&&Ye(e)}function Ze(){$e.stop()}function Qe(){$e.start()}let $e=
+         126.9 | i index-BJhE1JSm.js:6:50025 | =!1,n=null,r=null;function i(t,a){n(t,a),r=e.requestAnimationFrame(i)}return{start:function(){t!==
+         82.9 | l index-BJhE1JSm.js:7002:110094 | s=e.source??qye(t),c=null,l=()=>{let t=o.tick,n=s.at(t,o);for(let e of a)e.step(o,n,t,i);c=n,o.tic
+         82.9 | follow index-BJhE1JSm.js:7002:110371 | <t;e++)l();return o},follow:e=>{let t=r.owed(e);for(let e=0;e<t;e++)l();return t},build:e=>SN(a,e,
+         55.9 | step index-BJhE1JSm.js:7002:44383 | t,e.hands.right.wrist)},step(e,t,n,i){let a=Number.isFinite(n)&&n>=0&&n<=oM?n:r;a===n&&(r=n);let o
+         54.3 | s index-BJhE1JSm.js:7002:33537 | oid 0&&delete t.curlFrom},s=(r,i,s,c,l)=>{let u=r.hands[i],d=zj(r)[i],f=u.tracked,p=!!s?.wrist&&lM
+         49.5 | eye index-BJhE1JSm.js:6999:5538 | 1)}return o},RD=new Map,eye=(e,t)=>{let n=`${e}|${t.kind}|${t.radius}|${t.halfHeight}`,r=RD.get(n)
+         49.5 | UD index-BJhE1JSm.js:6999:7016 | 63,.124,.112,.125,.187]},UD=(e,t)=>MD(t)?eye(e,t):GD(e,t),WD=new Map,GD=(e,t)=>{let n=qve(t);Xm(n=
+         49.5 | a index-BJhE1JSm.js:7002:33126 | pStill!==!1,r=0,i=new Map,a=(e,t,n=!0)=>{let r=`${e}|${t.kind}|${t.radius}|${t.halfHeight}|${t.fla
+         47.4 | ID index-BJhE1JSm.js:6999:5141 | kin:s,tip:i})}}return a},ID=(e,t,n,r,i,a,o=1)=>{let s=xE(r.q),c=-1/0;for(let l of Qve(e,t,n,o))c=M
+         47.3 | LD index-BJhE1JSm.js:6999:5357 | n.p)),r,i)-ME.tipRadius},LD=(e,t,n,r,i=1,a=1)=>{let o=[];for(let s=0;s<=4;s++){let c=0,l=!1;for(le
+         43.7 | he index-BJhE1JSm.js:7217:5174 | fo.programs?.length??0}},he=(e,n,r=!0)=>{let s=x;if(!s)throw Error(`The game's scene is not built 
+         43.7 | _e index-BJhE1JSm.js:7217:6598 | fo.programs?.length??0}},_e=(n,r,u=!0)=>{let d=ne(n);if(d){let i=y?Math.floor(n/vt(t)):e.mode===`c
+         22.5 | render index-BJhE1JSm.js:4161:3113 | t(a),r.toneMapping=o}}render(e){let{renderer:t}=this,{camera:n,scene:r}=e,i=Math.max(1,Math.floor(
+         22.2 | render index-BJhE1JSm.js:4118:22398 | nd`,Qe),this.render=function(e,t){if(t!==void 0&&t.isCamera!==!0){Rt(`WebGLRenderer.render: camera
+B6359 (2) PROGRAMS LINKED AFTER THE PRESS, each (turn | s after the press | name kind [marks] | links of the same two sources in all): 1 | 7.91 | (none) MeshDepthMaterial [USE_SHADOWMAP OPAQUE DOUBLE_SIDED] | 2; 1 | 7.91 | (none) MeshDepthMaterial [USE_SKINNING USE_SHADOWMAP OPAQUE FLIP_SIDED] | 2
+B6359 (2) DRAWER CALLS OF 50 ms OR OVER: 44
+   before the press (turn 25 of the page): readPixels(0x0) 73.9 ms; its program: none known
+   before the press (turn 25 of the page): readPixels(0x0) 52.4 ms; its program: none known
+   before the press (turn 54 of the page): getProgramParameter(0x8b86) 69.1 ms; its program: (none) MeshStandardMaterial [USE_MAP USE_COLOR USE_SHADOWMAP OPAQUE], linked on the page's turn 54, before the press, links of the same two sources in all 1; its marks in full: varying gl_FragColor gl_FragDepthEXT texture2D textureCube texture2DProj texture2DLodEXT texture2DProjLodEXT textureCubeLodEXT texture2DGradEXT texture2DProjGradEXT textureCubeGradEXT HIGH_PRECISION SHADER_TYPE SHADER_NAME STANDARD USE_MAP USE_EMISSIVEMAP USE_COLOR USE_SHADOWMAP SHADOWMAP_TYPE_PCF OPAQUE IOR USE_SPECULAR PI PI2 
+   before the press (turn 54 of the page): getProgramParameter(0x8b86) 118.6 ms; its program: (none) MeshStandardMaterial [USE_MAP USE_SHADOWMAP OPAQUE], linked on the page's turn 54, before the press, links of the same two sources in all 1; its marks in full: varying gl_FragColor gl_FragDepthEXT texture2D textureCube texture2DProj texture2DLodEXT texture2DProjLodEXT textureCubeLodEXT texture2DGradEXT texture2DProjGradEXT textureCubeGradEXT HIGH_PRECISION SHADER_TYPE SHADER_NAME STANDARD USE_MAP USE_EMISSIVEMAP USE_SHADOWMAP SHADOWMAP_TYPE_PCF OPAQUE IOR USE_SPECULAR PI PI2 PI_HALF RECIPROCAL_
+   before the press (turn 54 of the page): getProgramParameter(0x8b86) 65.4 ms; its program: (none) MeshBasicMaterial [USE_SHADOWMAP OPAQUE], linked on the page's turn 54, before the press, links of the same two sources in all 1; its marks in full: varying gl_FragColor gl_FragDepthEXT texture2D textureCube texture2DProj texture2DLodEXT texture2DProjLodEXT textureCubeLodEXT texture2DGradEXT texture2DProjGradEXT textureCubeGradEXT HIGH_PRECISION SHADER_TYPE SHADER_NAME USE_SHADOWMAP SHADOWMAP_TYPE_PCF OPAQUE PI PI2 PI_HALF RECIPROCAL_PI RECIPROCAL_PI2 EPSILON saturate whiteComplement inverseTran
+   before the press (turn 54 of the page): getProgramParameter(0x8b86) 67.9 ms; its program: clay_ember MeshStandardMaterial [USE_MAP USE_COLOR USE_SHADOWMAP OPAQUE], linked on the page's turn 54, before the press, links of the same two sources in all 1; its marks in full: varying gl_FragColor gl_FragDepthEXT texture2D textureCube texture2DProj texture2DLodEXT texture2DProjLodEXT textureCubeLodEXT texture2DGradEXT texture2DProjGradEXT textureCubeGradEXT HIGH_PRECISION SHADER_TYPE SHADER_NAME STANDARD USE_MAP USE_EMISSIVEMAP USE_COLOR USE_SHADOWMAP SHADOWMAP_TYPE_PCF OPAQUE IOR USE_SPECULAR PI 
+   before the press (turn 54 of the page): getProgramParameter(0x8b86) 69.3 ms; its program: clay_eye MeshPhysicalMaterial [USE_MAP USE_SHADOWMAP OPAQUE], linked on the page's turn 54, before the press, links of the same two sources in all 1; its marks in full: varying gl_FragColor gl_FragDepthEXT texture2D textureCube texture2DProj texture2DLodEXT texture2DProjLodEXT textureCubeLodEXT texture2DGradEXT texture2DProjGradEXT textureCubeGradEXT HIGH_PRECISION SHADER_TYPE SHADER_NAME STANDARD PHYSICAL USE_MAP USE_CLEARCOAT USE_SHADOWMAP SHADOWMAP_TYPE_PCF OPAQUE IOR USE_SPECULAR PI PI2 PI_HALF REC
+   before the press (turn 54 of the page): getProgramParameter(0x8b86) 94.9 ms; its program: clay_eye MeshPhysicalMaterial [USE_MAP USE_SHADOWMAP OPAQUE], linked on the page's turn 54, before the press, links of the same two sources in all 1; its marks in full: varying gl_FragColor gl_FragDepthEXT texture2D textureCube texture2DProj texture2DLodEXT texture2DProjLodEXT textureCubeLodEXT texture2DGradEXT texture2DProjGradEXT textureCubeGradEXT HIGH_PRECISION SHADER_TYPE SHADER_NAME STANDARD PHYSICAL USE_MAP USE_CLEARCOAT USE_SHADOWMAP SHADOWMAP_TYPE_PCF OPAQUE IOR USE_SPECULAR PI PI2 PI_HALF REC
+   before the press (turn 54 of the page): getProgramParameter(0x8b86) 95.9 ms; its program: clay_eye_atlas MeshStandardMaterial [USE_MAP USE_COLOR USE_SHADOWMAP OPAQUE], linked on the page's turn 54, before the press, links of the same two sources in all 1; its marks in full: varying gl_FragColor gl_FragDepthEXT texture2D textureCube texture2DProj texture2DLodEXT texture2DProjLodEXT textureCubeLodEXT texture2DGradEXT texture2DProjGradEXT textureCubeGradEXT HIGH_PRECISION SHADER_TYPE SHADER_NAME STANDARD USE_MAP USE_COLOR USE_SHADOWMAP SHADOWMAP_TYPE_PCF OPAQUE IOR USE_SPECULAR PI PI2 PI_HALF 
+   before the press (turn 54 of the page): getProgramParameter(0x8b86) 83.1 ms; its program: clay_head MeshStandardMaterial [USE_MAP USE_COLOR USE_COLOR_ALPHA USE_SHADOWMAP OPAQUE], linked on the page's turn 54, before the press, links of the same two sources in all 1; its marks in full: varying gl_FragColor gl_FragDepthEXT texture2D textureCube texture2DProj texture2DLodEXT texture2DProjLodEXT textureCubeLodEXT texture2DGradEXT texture2DProjGradEXT textureCubeGradEXT HIGH_PRECISION SHADER_TYPE SHADER_NAME STANDARD USE_MAP USE_NORMALMAP USE_NORMALMAP_TANGENTSPACE USE_ROUGHNESSMAP USE_METALNESS
+   before the press (turn 54 of the page): getProgramParameter(0x8b86) 76.4 ms; its program: clay_toothpick MeshStandardMaterial [USE_SHADOWMAP OPAQUE], linked on the page's turn 54, before the press, links of the same two sources in all 1; its marks in full: varying gl_FragColor gl_FragDepthEXT texture2D textureCube texture2DProj texture2DLodEXT texture2DProjLodEXT textureCubeLodEXT texture2DGradEXT texture2DProjGradEXT textureCubeGradEXT HIGH_PRECISION SHADER_TYPE SHADER_NAME STANDARD USE_SHADOWMAP SHADOWMAP_TYPE_PCF OPAQUE IOR USE_SPECULAR PI PI2 PI_HALF RECIPROCAL_PI RECIPROCAL_PI2 EPSILON
+   before the press (turn 54 of the page): getProgramParameter(0x8b86) 72.9 ms; its program: donnie.built.satin MeshPhysicalMaterial [USE_SKINNING USE_SHADOWMAP OPAQUE], linked on the page's turn 54, before the press, links of the same two sources in all 1; its marks in full: varying gl_FragColor gl_FragDepthEXT texture2D textureCube texture2DProj texture2DLodEXT texture2DProjLodEXT textureCubeLodEXT texture2DGradEXT texture2DProjGradEXT textureCubeGradEXT HIGH_PRECISION SHADER_TYPE SHADER_NAME STANDARD PHYSICAL USE_SHEEN USE_SHADOWMAP SHADOWMAP_TYPE_PCF OPAQUE IOR USE_SPECULAR PI PI2 PI_HALF 
+   before the press (turn 54 of the page): getProgramParameter(0x8b86) 119.4 ms; its program: donnie_clay_eye MeshPhysicalMaterial [USE_COLOR USE_COLOR_ALPHA USE_SHADOWMAP OPAQUE DOUBLE_SIDED], linked on the page's turn 54, before the press, links of the same two sources in all 1; its marks in full: varying gl_FragColor gl_FragDepthEXT texture2D textureCube texture2DProj texture2DLodEXT texture2DProjLodEXT textureCubeLodEXT texture2DGradEXT texture2DProjGradEXT textureCubeGradEXT HIGH_PRECISION SHADER_TYPE SHADER_NAME STANDARD PHYSICAL USE_COLOR USE_COLOR_ALPHA DOUBLE_SIDED USE_SHADOWMAP SHADO
+   before the press (turn 54 of the page): getProgramParameter(0x8b86) 90.8 ms; its program: donnie_clay_face MeshStandardMaterial [USE_MAP USE_COLOR USE_COLOR_ALPHA USE_SHADOWMAP OPAQUE], linked on the page's turn 54, before the press, links of the same two sources in all 1; its marks in full: varying gl_FragColor gl_FragDepthEXT texture2D textureCube texture2DProj texture2DLodEXT texture2DProjLodEXT textureCubeLodEXT texture2DGradEXT texture2DProjGradEXT textureCubeGradEXT HIGH_PRECISION SHADER_TYPE SHADER_NAME STANDARD USE_MAP USE_NORMALMAP USE_NORMALMAP_TANGENTSPACE USE_ROUGHNESSMAP USE_ME
+   before the press (turn 54 of the page): getProgramParameter(0x8b86) 88.5 ms; its program: donnie_clay_teeth MeshStandardMaterial [USE_MAP USE_COLOR USE_COLOR_ALPHA USE_SHADOWMAP OPAQUE], linked on the page's turn 54, before the press, links of the same two sources in all 1; its marks in full: varying gl_FragColor gl_FragDepthEXT texture2D textureCube texture2DProj texture2DLodEXT texture2DProjLodEXT textureCubeLodEXT texture2DGradEXT texture2DProjGradEXT textureCubeGradEXT HIGH_PRECISION SHADER_TYPE SHADER_NAME STANDARD USE_MAP USE_NORMALMAP USE_NORMALMAP_TANGENTSPACE USE_ROUGHNESSMAP USE_M
+   before the press (turn 54 of the page): getProgramParameter(0x8b86) 94.2 ms; its program: donnie_painted MeshPhysicalMaterial [USE_COLOR USE_SKINNING USE_SHADOWMAP OPAQUE DOUBLE_SIDED], linked on the page's turn 54, before the press, links of the same two sources in all 1; its marks in full: varying gl_FragColor gl_FragDepthEXT texture2D textureCube texture2DProj texture2DLodEXT texture2DProjLodEXT textureCubeLodEXT texture2DGradEXT texture2DProjGradEXT textureCubeGradEXT HIGH_PRECISION SHADER_TYPE SHADER_NAME STANDARD PHYSICAL USE_SHEEN USE_COLOR DOUBLE_SIDED USE_SHADOWMAP SHADOWMAP_TYPE_P
+   before the press (turn 54 of the page): getProgramParameter(0x8b86) 122.7 ms; its program: hand_rough MeshPhysicalMaterial [USE_MAP USE_SKINNING USE_SHADOWMAP OPAQUE DOUBLE_SIDED], linked on the page's turn 54, before the press, links of the same two sources in all 1; its marks in full: varying gl_FragColor gl_FragDepthEXT texture2D textureCube texture2DProj texture2DLodEXT texture2DProjLodEXT textureCubeLodEXT texture2DGradEXT texture2DProjGradEXT textureCubeGradEXT HIGH_PRECISION SHADER_TYPE SHADER_NAME STANDARD PHYSICAL USE_MAP USE_NORMALMAP USE_NORMALMAP_TANGENTSPACE USE_SPECULAR_COLORM
+   before the press (turn 54 of the page): getProgramParameter(0x8b86) 102.0 ms; its program: prop.ashtray.ash.mat MeshPhysicalMaterial [USE_MAP USE_SHADOWMAP OPAQUE], linked on the page's turn 54, before the press, links of the same two sources in all 1; its marks in full: varying gl_FragColor gl_FragDepthEXT texture2D textureCube texture2DProj texture2DLodEXT texture2DProjLodEXT textureCubeLodEXT texture2DGradEXT texture2DProjGradEXT textureCubeGradEXT HIGH_PRECISION SHADER_TYPE SHADER_NAME STANDARD PHYSICAL USE_MAP USE_NORMALMAP USE_NORMALMAP_TANGENTSPACE USE_ROUGHNESSMAP USE_METALNESSMAP U
+   before the press (turn 54 of the page): getProgramParameter(0x8b86) 80.6 ms; its program: prop.caps.mat MeshPhysicalMaterial [USE_MAP USE_INSTANCING USE_SHADOWMAP OPAQUE], linked on the page's turn 54, before the press, links of the same two sources in all 1; its marks in full: varying gl_FragColor gl_FragDepthEXT texture2D textureCube texture2DProj texture2DLodEXT texture2DProjLodEXT textureCubeLodEXT texture2DGradEXT texture2DProjGradEXT textureCubeGradEXT HIGH_PRECISION SHADER_TYPE SHADER_NAME STANDARD PHYSICAL USE_MAP USE_NORMALMAP USE_NORMALMAP_TANGENTSPACE USE_CLEARCOAT USE_ROUGHNESSM
+   before the press (turn 54 of the page): getProgramParameter(0x8b86) 101.9 ms; its program: prop.cards.mat MeshPhysicalMaterial [USE_MAP USE_INSTANCING USE_SHADOWMAP OPAQUE], linked on the page's turn 54, before the press, links of the same two sources in all 1; its marks in full: varying gl_FragColor gl_FragDepthEXT texture2D textureCube texture2DProj texture2DLodEXT texture2DProjLodEXT textureCubeLodEXT texture2DGradEXT texture2DProjGradEXT textureCubeGradEXT HIGH_PRECISION SHADER_TYPE SHADER_NAME STANDARD PHYSICAL USE_MAP USE_NORMALMAP USE_NORMALMAP_TANGENTSPACE USE_ROUGHNESSMAP USE_METAL
+   before the press (turn 54 of the page): getProgramParameter(0x8b86) 123.3 ms; its program: prop.cbox.mat MeshPhysicalMaterial [USE_MAP USE_INSTANCING USE_SHADOWMAP OPAQUE], linked on the page's turn 54, before the press, links of the same two sources in all 1; its marks in full: varying gl_FragColor gl_FragDepthEXT texture2D textureCube texture2DProj texture2DLodEXT texture2DProjLodEXT textureCubeLodEXT texture2DGradEXT texture2DProjGradEXT textureCubeGradEXT HIGH_PRECISION SHADER_TYPE SHADER_NAME STANDARD PHYSICAL USE_MAP USE_NORMALMAP USE_NORMALMAP_TANGENTSPACE USE_ROUGHNESSMAP USE_METALN
+   before the press (turn 54 of the page): getProgramParameter(0x8b86) 69.6 ms; its program: room.lamp.inside MeshBasicMaterial [USE_SHADOWMAP OPAQUE], linked on the page's turn 54, before the press, links of the same two sources in all 1; its marks in full: varying gl_FragColor gl_FragDepthEXT texture2D textureCube texture2DProj texture2DLodEXT texture2DProjLodEXT textureCubeLodEXT texture2DGradEXT texture2DProjGradEXT textureCubeGradEXT HIGH_PRECISION SHADER_TYPE SHADER_NAME USE_SHADOWMAP SHADOWMAP_TYPE_PCF OPAQUE PI PI2 PI_HALF RECIPROCAL_PI RECIPROCAL_PI2 EPSILON saturate whiteComplement i
+   before the press (turn 54 of the page): getProgramParameter(0x8b86) 1357.4 ms; its program: room.stand-in.baked MeshPhysicalMaterial [USE_SHADOWMAP OPAQUE DOUBLE_SIDED], linked on the page's turn 54, before the press, links of the same two sources in all 1; its marks in full: varying gl_FragColor gl_FragDepthEXT texture2D textureCube texture2DProj texture2DLodEXT texture2DProjLodEXT textureCubeLodEXT texture2DGradEXT texture2DProjGradEXT textureCubeGradEXT HIGH_PRECISION SHADER_TYPE SHADER_NAME STANDARD PHYSICAL W_ROOM W_BAKED DOUBLE_SIDED USE_SHADOWMAP SHADOWMAP_TYPE_PCF OPAQUE IOR USE_SPE
+   before the press (turn 54 of the page): getProgramParameter(0x8b86) 186.0 ms; its program: room.stand-in.baked MeshPhysicalMaterial [USE_SHADOWMAP OPAQUE DOUBLE_SIDED], linked on the page's turn 54, before the press, links of the same two sources in all 1; its marks in full: varying gl_FragColor gl_FragDepthEXT texture2D textureCube texture2DProj texture2DLodEXT texture2DProjLodEXT textureCubeLodEXT texture2DGradEXT texture2DProjGradEXT textureCubeGradEXT HIGH_PRECISION SHADER_TYPE SHADER_NAME STANDARD PHYSICAL W_ROOM W_BAKED DOUBLE_SIDED USE_SHADOWMAP SHADOWMAP_TYPE_PCF OPAQUE IOR USE_SPEC
+   before the press (turn 54 of the page): getProgramParameter(0x8b86) 73.8 ms; its program: room.stand-in.baked MeshPhysicalMaterial [USE_SHADOWMAP OPAQUE DOUBLE_SIDED], linked on the page's turn 54, before the press, links of the same two sources in all 1; its marks in full: varying gl_FragColor gl_FragDepthEXT texture2D textureCube texture2DProj texture2DLodEXT texture2DProjLodEXT textureCubeLodEXT texture2DGradEXT texture2DProjGradEXT textureCubeGradEXT HIGH_PRECISION SHADER_TYPE SHADER_NAME STANDARD PHYSICAL W_ROOM W_BAKED DOUBLE_SIDED USE_SHADOWMAP SHADOWMAP_TYPE_PCF OPAQUE IOR USE_SPECU
+   before the press (turn 54 of the page): getProgramParameter(0x8b86) 63.5 ms; its program: room.stand-in.baked MeshPhysicalMaterial [USE_SHADOWMAP OPAQUE DOUBLE_SIDED], linked on the page's turn 54, before the press, links of the same two sources in all 1; its marks in full: varying gl_FragColor gl_FragDepthEXT texture2D textureCube texture2DProj texture2DLodEXT texture2DProjLodEXT textureCubeLodEXT texture2DGradEXT texture2DProjGradEXT textureCubeGradEXT HIGH_PRECISION SHADER_TYPE SHADER_NAME STANDARD PHYSICAL W_ROOM W_BAKED DOUBLE_SIDED USE_SHADOWMAP SHADOWMAP_TYPE_PCF OPAQUE IOR USE_SPECU
+   before the press (turn 54 of the page): getProgramParameter(0x8b86) 63.5 ms; its program: room.stand-in.baked MeshPhysicalMaterial [USE_SHADOWMAP OPAQUE DOUBLE_SIDED], linked on the page's turn 54, before the press, links of the same two sources in all 1; its marks in full: varying gl_FragColor gl_FragDepthEXT texture2D textureCube texture2DProj texture2DLodEXT texture2DProjLodEXT textureCubeLodEXT texture2DGradEXT texture2DProjGradEXT textureCubeGradEXT HIGH_PRECISION SHADER_TYPE SHADER_NAME STANDARD PHYSICAL W_ROOM W_BAKED DOUBLE_SIDED USE_SHADOWMAP SHADOWMAP_TYPE_PCF OPAQUE IOR USE_SPECU
+   before the press (turn 54 of the page): getProgramParameter(0x8b86) 51.4 ms; its program: room.stand-in.baked MeshPhysicalMaterial [USE_SHADOWMAP OPAQUE DOUBLE_SIDED], linked on the page's turn 54, before the press, links of the same two sources in all 1; its marks in full: varying gl_FragColor gl_FragDepthEXT texture2D textureCube texture2DProj texture2DLodEXT texture2DProjLodEXT textureCubeLodEXT texture2DGradEXT texture2DProjGradEXT textureCubeGradEXT HIGH_PRECISION SHADER_TYPE SHADER_NAME STANDARD PHYSICAL W_ROOM W_BAKED DOUBLE_SIDED USE_SHADOWMAP SHADOWMAP_TYPE_PCF OPAQUE IOR USE_SPECU
+   before the press (turn 54 of the page): getProgramParameter(0x8b86) 55.2 ms; its program: room.stand-in.plain MeshPhysicalMaterial [USE_SHADOWMAP OPAQUE DOUBLE_SIDED], linked on the page's turn 54, before the press, links of the same two sources in all 1; its marks in full: varying gl_FragColor gl_FragDepthEXT texture2D textureCube texture2DProj texture2DLodEXT texture2DProjLodEXT textureCubeLodEXT texture2DGradEXT texture2DProjGradEXT textureCubeGradEXT HIGH_PRECISION SHADER_TYPE SHADER_NAME STANDARD PHYSICAL DOUBLE_SIDED USE_SHADOWMAP SHADOWMAP_TYPE_PCF OPAQUE IOR USE_SPECULAR PI PI2 PI_H
+   before the press (turn 54 of the page): getProgramParameter(0x8b86) 103.4 ms; its program: room.stand-in.plain MeshPhysicalMaterial [USE_SHADOWMAP OPAQUE DOUBLE_SIDED], linked on the page's turn 54, before the press, links of the same two sources in all 1; its marks in full: varying gl_FragColor gl_FragDepthEXT texture2D textureCube texture2DProj texture2DLodEXT texture2DProjLodEXT textureCubeLodEXT texture2DGradEXT texture2DProjGradEXT textureCubeGradEXT HIGH_PRECISION SHADER_TYPE SHADER_NAME STANDARD PHYSICAL DOUBLE_SIDED USE_SHADOWMAP SHADOWMAP_TYPE_PCF OPAQUE IOR USE_SPECULAR PI PI2 PI_
+B6359 (2) FROM SEATED TO THE FIRST TURN: the press at 10010.7 ms of the page's clock; the profile begins 0.02 s after the press; turn 1's callbacks begin 7.79 s after the press
+   THE STRETCH from the profile's start to turn 1's callbacks: 7768.0 ms; sampled inside 7479.1 ms; of that (program) 160.3, (idle) 7246.5
+      THE CAPTION BRANCH on this turn (samples whose stack holds that arrow): first sample NONE, last ends ? ms; first to last ? ms; sampled inside it 0.0 ms
+      by function, time in the function itself (ms | name file:line:col | the bundle's text there):
+         7246.5 | (idle) (no file):-1:-1 | 
+         160.3 | (program) (no file):-1:-1 | 
+         24.7 | decodeAudioData (no file):-1:-1 | 
+         22.1 | Qe index-BJhE1JSm.js:0:51075 | rn n>=0?t.slice(n):null},Qe=async e=>{let t=Ze(e);if(!t)return null;let n=Be(e),r=await Ye(n);if(!
+         11.2 | jf index-BJhE1JSm.js:4218:670244 | /+|\/+$/g,``)).join(`/`),jf=(e,t)=>{let n=t.includes(`/`)?t.slice(0,t.lastIndexOf(`/`)):``,r=e.dir
+         5.0 | (anonymous) index-BJhE1JSm.js:6998:46049 | Bytes??eE,decode:e.decode??(e=>l.decodeAudioData(e)),log:e.log},{manifestUrl:t.manifestUrl,decoded
+         3.1 | (anonymous) index-BJhE1JSm.js:4218:673906 | rn Promise.resolve();let c=(async()=>{try{let n=await e.decode(s.slice(0));if(!(n.length>0))throw 
+         1.2 | Map.get (no file):95:33 | 
+         1.0 | eE index-BJhE1JSm.js:6998:48718 | :a,loader:o,player:s})}},eE=async e=>{let t=await Qe(e);if(t)return t;let n=await fetch(e);return!
+         1.0 | re index-BJhE1JSm.js:4218:676723 | )});return k.set(n,i),i},re=async(i,a)=>{let c=zf(i.id,i.piece),l=Mf(s,a,i.file,r),p=null;try{p=aw
+         0.7 | Map.set (no file):96:33 | 
+         0.5 | te index-BJhE1JSm.js:4218:676369 | utton`&&(v--,v<=0&&b())},te=()=>{if(!l||l.state!==`ready`||!l.set)return;let e=l.set;for(;m<If.loa
+         0.5 | ne index-BJhE1JSm.js:4218:676602 | ()=>{m--,te(),B()})}B()},ne=(e,t)=>{let n=zf(e.id,e.piece),r=k.get(n);if(r)return r;let i=re(e,t).
+         0.5 | Mf index-BJhE1JSm.js:4218:670520 | r)||r}return Af(n,r)||r},Mf=(e,t,n,r)=>{let i=e.sets[t];return i?Af(jf(i,r),Tce(n,i.ext)):null},Ec
+      by function, time in it and in all it calls (ms | name file:line:col | the bundle's text there):
+         7246.5 | (idle) (no file):-1:-1 | 
+         160.3 | (program) (no file):-1:-1 | 
+         47.5 | re index-BJhE1JSm.js:4218:676723 | )});return k.set(n,i),i},re=async(i,a)=>{let c=zf(i.id,i.piece),l=Mf(s,a,i.file,r),p=null;try{p=aw
+         29.7 | (anonymous) index-BJhE1JSm.js:6998:46049 | Bytes??eE,decode:e.decode??(e=>l.decodeAudioData(e)),log:e.log},{manifestUrl:t.manifestUrl,decoded
+         24.7 | decodeAudioData (no file):-1:-1 | 
+         24.6 | (anonymous) index-BJhE1JSm.js:4218:673906 | rn Promise.resolve();let c=(async()=>{try{let n=await e.decode(s.slice(0));if(!(n.length>0))throw 
+         24.5 | I index-BJhE1JSm.js:4218:673791 | te(e),n=!0);n&&D>j&&P(e)},I=(t,n,r,i)=>{let a=O.get(t);if(a)return a;let s=C.get(t);if(!s||u.get(t
+         22.6 | Qe index-BJhE1JSm.js:0:51075 | rn n>=0?t.slice(n):null},Qe=async e=>{let t=Ze(e);if(!t)return null;let n=Be(e),r=await Ye(n);if(!
+         15.9 | (anonymous) index-BJhE1JSm.js:4218:676574 | ce(t,1)[0];m++,ne(n,e).then(()=>{m--,te(),B()})}B()},ne=(e,t)=>{let n=zf(e.id,e.piece),r=k.get(n);
+         15.7 | te index-BJhE1JSm.js:4218:676369 | utton`&&(v--,v<=0&&b())},te=()=>{if(!l||l.state!==`ready`||!l.set)return;let e=l.set;for(;m<If.loa
+         15.0 | ne index-BJhE1JSm.js:4218:676602 | ()=>{m--,te(),B()})}B()},ne=(e,t)=>{let n=zf(e.id,e.piece),r=k.get(n);if(r)return r;let i=re(e,t).
+         11.7 | Mf index-BJhE1JSm.js:4218:670520 | r)||r}return Af(n,r)||r},Mf=(e,t,n,r)=>{let i=e.sets[t];return i?Af(jf(i,r),Tce(n,i.ext)):null},Ec
+         11.2 | jf index-BJhE1JSm.js:4218:670244 | /+|\/+$/g,``)).join(`/`),jf=(e,t)=>{let n=t.includes(`/`)?t.slice(0,t.lastIndexOf(`/`)):``,r=e.dir
+         1.3 | eE index-BJhE1JSm.js:6998:48718 | :a,loader:o,player:s})}},eE=async e=>{let t=await Qe(e);if(t)return t;let n=await fetch(e);return!
+         1.2 | Map.get (no file):95:33 | 
+         0.7 | Map.set (no file):96:33 | 
+         0.5 | Xe index-BJhE1JSm.js:0:50650 | });return Se.set(t,r),r},Xe=e=>{let t=Ce.get(e);if(t)return t;let n=fetch(e).then(async e=>{if(!e.
+         0.3 | next (no file):24:25 | 
+   turns of over 1,000 ms on the page's thread: none; the turns' callbacks begin, s after the press (1 to 6): 7.79, 7.93, 13.29, 13.30, 17.29, 17.31
