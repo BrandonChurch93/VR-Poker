@@ -680,7 +680,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           engine.handOnMan(act);
         }
         // What the hand that holds a thing did with it: the index finger closed on it anew, or it came to a man.
-        for (const heard of worksHeard(world, inputs, workMemory)) {
+        for (const heard of worksHeard(world, inputs, workMemory, engine.config)) {
           // The launch's name of the thing held to the flame goes beside the use, not in it (B6023 (3)).
           const named = heard.item === "bottle_rocket" && heard.kind === "launch" && typeof heard.thing === "string" ? heard.thing : null;
           const use: ItemUseAction = named === null ? heard : { item: "bottle_rocket", kind: "launch" };
