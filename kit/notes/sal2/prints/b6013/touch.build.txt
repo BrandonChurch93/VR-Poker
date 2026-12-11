@@ -1,0 +1,15 @@
+TP seed 3: keys_lost 101161, "take the keys" since 101164, the touch's tick 101192 (age 28); the plan read at tick 101192, arm's weight 1.000, lean 25.00 deg
+TP  1 the plan's place (0.0, 752.0, -70.0); as handed to keysHandOver (0.0, 752.0, -70.0)
+TP  2 the hold as the rig leaves it (-16.5, 752.5, -121.3); as keysHandOver leaves it (-16.1, 760.5, -92.0)
+TP  3 the hold as drawn (-13.0, 781.2, -86.3)
+TP  4 the keys: where they lay (0.0, 744.0, -70.0); the world's (0.0, 744.0, -70.0); as the table draws them (0.0, 744.0, -70.0) (rides)
+TP  ways: plan to handed d (0.0, 0.0, 0.0) 0.0 mm; handed to the rig's d (-16.5, 0.5, -51.3) 53.8 mm; the rig's to keysHandOver's d (0.3, 8.0, 29.3) 30.3 mm; handed to keysHandOver's d (-16.1, 8.5, -22.0) 28.6 mm; keysHandOver's to drawn d (3.1, 20.7, 5.7) 21.7 mm; plan to drawn d (-13.0, 29.2, -16.3) 35.9 mm
+TP  from where the keys lay: the plan d (0.0, 8.0, 0.0) 8.0 mm; the rig's d (-16.5, 8.5, -51.3) 54.5 mm; keysHandOver's d (-16.1, 16.5, -22.0) 31.9 mm; drawn d (-13.0, 37.2, -16.3) 42.7 mm
+TP seed 7: keys_lost 72515, "take the keys" since 72516, the touch's tick 72544 (age 28); the plan read at tick 72544, arm's weight 1.000, lean 25.00 deg
+TP  1 the plan's place (0.0, 752.0, -70.0); as handed to keysHandOver (0.0, 752.0, -70.0)
+TP  2 the hold as the rig leaves it (13.8, 759.3, -121.5); as keysHandOver leaves it (-0.0, 752.0, -70.0)
+TP  3 the hold as drawn (5.0, 781.3, -61.2)
+TP  4 the keys: where they lay (0.0, 744.0, -70.0); the world's (0.0, 744.0, -70.0); as the table draws them (0.0, 744.0, -70.0) (rides)
+TP  ways: plan to handed d (0.0, 0.0, 0.0) 0.0 mm; handed to the rig's d (13.8, 7.3, -51.5) 53.8 mm; the rig's to keysHandOver's d (-13.9, -7.3, 51.5) 53.8 mm; handed to keysHandOver's d (-0.0, 0.0, 0.0) 0.0 mm; keysHandOver's to drawn d (5.0, 29.3, 8.8) 30.9 mm; plan to drawn d (5.0, 29.3, 8.8) 30.9 mm
+TP  from where the keys lay: the plan d (0.0, 8.0, 0.0) 8.0 mm; the rig's d (13.8, 15.3, -51.5) 55.5 mm; keysHandOver's d (-0.0, 8.0, 0.0) 8.0 mm; drawn d (5.0, 37.3, 8.8) 38.6 mm
+      Tests  2 passed (2)

@@ -11,3 +11,6 @@ b1 scene.sal.body-wholestep EXIT 1 disk before 1666 |  Tests 2 failed | 25 passe
 b1 scene.sal.keys-part EXIT 1 disk before 1666 |  Tests 14 failed | 2 passed (16) | status 0 disk 1666 8:03:13 PM
 b1 table.keysend EXIT 1 disk before 1666 |  Tests 1 failed | 2 passed (3) | status 0 disk 1666 8:04:12 PM
 RUNS b1 DONE | status 0 disk 1666 8:04:12 PM
+touch: on a484f8f5 | status 0 disk 1665 8:15:56 PM
+touch probe EXIT 0 disk before 1665 | status 0 disk 1665 8:16:40 PM
+TOUCH DONE tree ff16c96a | status 0 disk 1666 8:16:41 PM
