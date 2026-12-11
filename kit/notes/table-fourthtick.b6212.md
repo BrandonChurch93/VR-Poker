@@ -154,3 +154,32 @@ ticks on 5 seeds (6: 85,744; 16: 59,440; 18: 24,076; 19: 61,976; 24: 111,568 and
 second road (the nine nights read 0 on 2a58bbd1) stands for all 35. No bar is called MET.
 Log: branch stills/table_builder_twenty, stills/table_builder_twenty/b6247/s17lay.on94f55891.log, with the
 probe zz_s17lay.test.ts and run17.sh.
+
+## B6254 (4): the laying tick on the 6 ticks not read, 5 nights. Words and forecast, pushed before the runs
+
+A slip of mine, set right first: in the two lists above and in my mails of 7:35 and 7:37 AM the tick not read
+on seed 19 is named 61,976. That tick WAS read by a narrow print (the table's row says so). The tick of seed
+19 that no narrow print holds is 18,896 (card.1, card.32, card.33; the log of Dec 10). The count stands: 6
+ticks on 5 seeds, 16 cards. The 6 are: seed 6: 85,744; seed 16: 59,440; seed 18: 24,076; seed 19: 18,896;
+seed 24: 111,568 and 114,108.
+
+The read: on 94f55891, detached, 0 changes, ONE process at a time, nothing beside, the tree's status read
+after each night; the same probe as for seed 17 (zz_s17lay.test.ts, no line of it changed), its prints in a
+window of 27 ticks before to 5 after each tick, its stop line 6 ticks after the night's last tick. Order:
+seeds 19, 18, 16, 6, 24. No src line is touched.
+
+FORECAST
+- The 16 steps print again as on the logs of Dec 10: seed 19 tick 18,896 card.1 60.1, card.32 60.9, card.33
+  60.5 mm; seed 18 tick 24,076 card.3 60.7, card.17 61.2, card.24 60.3, card.32 60.1 mm; seed 16 tick 59,440
+  card.30 60.8, card.31 60.3 mm; seed 6 tick 85,744 card.0 61.0, card.20 60.6, card.32 60.2 mm; seed 24
+  tick 111,568 card.5 60.7, card.13 60.3 mm and tick 114,108 card.40 60.8, card.42 60.3 mm; each "Donnie
+  doing pull in the pot".
+- Donnie's "pull in the pot" began 20 ticks before each: 18,876; 24,056; 59,420; 85,724; 111,548; 114,088.
+- On each tick the world's own step of each stepping card is 0.0 mm; on the tick before its drawn step is
+  0.0 mm and it reads where man, spot fan, seat Donnie.
+- Each night's own row red by my stop line: a print, no bar. Exit 1 each, status 0 after each.
+- Time, by the seed 17 run's 3.04 ms a tick: about 1.0, 1.2, 3.0, 4.4 and 5.8 minutes, about 15.5 minutes
+  in all (12 to 20). Read with nothing beside. Headset: UNKNOWN.
+- What these runs cannot show: a pile at the keys' kept place. Each night is stopped at its tick, long
+  before its end, and the probe has no line on the keys. That stays UNKNOWN by name.
+- A miss on any of these is said first, with numbers. No bar is called MET by this read.
