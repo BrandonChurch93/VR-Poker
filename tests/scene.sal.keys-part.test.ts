@@ -104,6 +104,7 @@ import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
 import { seatSal } from "../src/scenes/sal/built/man";
 import { WRIST_LIMITS } from "../src/scenes/sal/built/wrist";
 import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
+import { actionOf } from "../src/scenes/sal/puppet/actions";
 import { marksOf } from "../src/scenes/sal/puppet/api";
 import { STEPS, forgetNoSteps } from "../src/scenes/table/handsteps";
 import { kindOf } from "../src/scenes/table/kinds";
@@ -114,6 +115,10 @@ import { readTheList } from "../src/sound/testing/listread";
 const ACTION = "take the keys";
 /** The nights read (night.first by seed): 3, the first table's own; 7, the second by B5544 (2): the lowest seed other than 3 that shows keys_lost (seeds 1 to 12 read by the happenings alone; 11 and 12 show it too), named to the lead at 6:29 PM MT before any read of this row on it. */
 const NIGHTS: readonly number[] = [3, 7];
+/** B6042 (6): the nights the money rows (f), (g) and (j) read: every seed of 1 to 12 that shows keys_lost. */
+const MONEY_NIGHTS: readonly number[] = [3, 7, 11, 12];
+/** B6042 (6): the action's own written length in ticks (the puppet's list), whatever the world names as its last tick on a night. */
+const partTicks = (): number => Math.round(actionOf(ACTION).seconds([]) * clockNumbers(config).tickHz);
 const WRIST_ROOM_DEG = 0.01;
 const EPS_M = 0.000001;
 /** (g): how far inside all six faces of a piece a drawn point must stand to be counted inside it (room for the sum). */
@@ -282,7 +287,7 @@ describe("B5479 (5), B5500 (2): the keys' part, the dealer's right hand at the k
 });
 
 describe("B5664 (1): the keys' part, the dealer's right hand against his money", () => {
-  for (const seed of NIGHTS) for (const tier of ["film", "rough"] as const) {
+  for (const seed of MONEY_NIGHTS) for (const tier of ["film", "rough"] as const) {
     it.skipIf(!builtOnDisk(tier))(`${tier}: night.first, seed ${seed}: (f) no bone of his right hand under the top of his money, (g) no point of the drawn hand inside a piece of it`, async () => {
       await readTheList();
       const man = await joinFromDisk(tier);
@@ -316,6 +321,7 @@ describe("B5664 (1): the keys' part, the dealer's right hand against his money",
       const pointsAll = skins.reduce((n, s) => n + s.points.length, 0);
       expect(pointsAll, "the hand has drawn points").toBeGreaterThan(100);
       const v = new THREE.Vector3(), loc = new THREE.Vector3();
+      const part = partTicks();
       let since = -1, until = -1, ticks = 0, pieces = 0;
       let boneUnder = 0, boneLeast = Infinity, boneLeastAt = "", skinIn = 0, skinDeep = 0, skinDeepAt = "";
       const boneAges: number[] = [], skinAges: number[] = [];
@@ -324,7 +330,7 @@ describe("B5664 (1): the keys' part, the dealer's right hand against his money",
         if (since < 0 && sal.action === ACTION) { since = sal.actionSince; until = sal.actionUntil; }
         man.drawAt(world, world.tick);
         man.root.updateMatrixWorld(true);
-        if (since >= 0 && world.tick <= until + 12) {
+        if (since >= 0 && world.tick <= since + part + 12) {
           const age = world.tick - since;
           ticks++;
           const boxes = (world.things.list as Thing[]).filter((t) => t && (t.kind === "stack" || t.kind === "roll") && t.owner === "Sal" && t.where === "table").map((t) => ({ id: t.id, size: kindOf(t.kind).size, p: new THREE.Vector3(t.p[0], t.p[1], t.p[2]), qi: new THREE.Quaternion(t.q[0], t.q[1], t.q[2], t.q[3]).invert() }));
@@ -351,20 +357,106 @@ describe("B5664 (1): the keys' part, the dealer's right hand against his money",
           }
           if (inside) { skinIn += inside; skinAges.push(age); }
         }
-        if (since >= 0 && world.tick >= until + 12) break;
+        if (since >= 0 && world.tick >= since + part + 12) break;
         night.engine.step(1);
       }
       const span = (a: number[]) => (a.length ? `ages ${a[0]} to ${a[a.length - 1]} (${a.length} ticks)` : "no age");
       console.log(
-        `KEYS' PART AGAINST HIS MONEY ${tier}, seed ${seed}: keys_lost ${lost}, "take the keys" ${since} to ${until}, ${ticks} ticks read; his money on the table at the most ${pieces} pieces; ` +
+        `KEYS' PART AGAINST HIS MONEY ${tier}, seed ${seed}: keys_lost ${lost}, "take the keys" ${since} to ${until} as the world names it, its written length ${part} ticks, ${ticks} ticks read (ages 0 to ${part + 12}); his money on the table at the most ${pieces} pieces; ` +
           `(f) bone-ticks under the top of his money ${boneUnder}, ${span(boneAges)}; the least height of a bone over the top of the money at its place ${boneLeast === Infinity ? "none over his money" : `${(boneLeast * 1000).toFixed(1)} mm (${boneLeastAt})`}; ` +
           `(g) the hand's drawn points ${pointsAll} (${skins.map((s) => `${s.mesh.name} ${s.points.length}`).join(", ")}); point-ticks inside a piece ${skinIn}, ${span(skinAges)}, the deepest ${(skinDeep * 1000).toFixed(1)} mm (${skinDeepAt || "none"})`,
       );
       expect(since, 'the dealer did "take the keys"').toBeGreaterThan(0);
-      expect(ticks, "every tick of the part was read").toBe(until + 12 - since + 1);
+      expect(ticks, "every tick of the part was read, to 12 ticks after the action's written end").toBe(part + 12 + 1);
       expect(pieces, "his money is on the table").toBeGreaterThan(0);
       expect(boneUnder, "(f) no bone of his right hand under the top of his money").toBe(0);
       expect(skinIn, "(g) no point of the drawn hand inside a piece of his money").toBe(0);
+    }, 300_000);
+  }
+});
+
+describe("B6042 (6): the keys' part, the dealer's right hand against every pile on the table", () => {
+  for (const seed of MONEY_NIGHTS) for (const tier of ["film", "rough"] as const) {
+    it.skipIf(!builtOnDisk(tier))(`${tier}: night.first, seed ${seed}: (j) no point of the drawn hand inside a piece of any pile on the table, whoever's`, async () => {
+      await readTheList();
+      const man = await joinFromDisk(tier);
+      seatSal(man, config);
+      takeAway.push(registerSalHandSteps(man, config));
+      const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+      const world = night.engine.world as World;
+      let lost = -1;
+      for (let i = 0; i < 400_000 && !world.game.over; i++) {
+        night.engine.step(1);
+        if (shown(world, "keys_lost")) { lost = world.tick; break; }
+      }
+      expect(lost, "keys_lost was shown").toBeGreaterThan(0);
+      const bones = man.bones.filter((o) => /_R$/.test(o.name) && /hand|thumb|index|middle|ring|little/.test(o.name));
+      expect(bones.length, "the 16 bones of his right hand").toBe(16);
+      const names = new Set(bones.map((b) => b.name));
+      const skins: { mesh: THREE.SkinnedMesh; points: number[] }[] = [];
+      man.root.traverse((o) => {
+        const m = o as THREE.SkinnedMesh;
+        if (!m.isSkinnedMesh) return;
+        const si = m.geometry.getAttribute("skinIndex"), sw = m.geometry.getAttribute("skinWeight");
+        if (!si || !sw) return;
+        const points: number[] = [];
+        for (let i = 0; i < si.count; i++) {
+          let w = 0;
+          for (let k = 0; k < 4; k++) { const b = m.skeleton.bones[si.getComponent(i, k)]; if (b && names.has(b.name)) w += sw.getComponent(i, k); }
+          if (w > 0.5) points.push(i);
+        }
+        if (points.length) skins.push({ mesh: m, points });
+      });
+      const pointsAll = skins.reduce((n, s) => n + s.points.length, 0);
+      expect(pointsAll, "the hand has drawn points").toBeGreaterThan(100);
+      const part = partTicks();
+      const v = new THREE.Vector3(), loc = new THREE.Vector3();
+      let since = -1, until = -1, ticks = 0, pieces = 0, skinIn = 0, skinDeep = 0, skinDeepAt = "";
+      const skinAges: number[] = [];
+      const byPiece = new Map<string, { owner: string; n: number; first: number; last: number }>();
+      const byOwner = new Map<string, number>();
+      for (let i = 0; i < 2000 && !world.game.over; i++) {
+        const sal = world.men.Sal!;
+        if (since < 0 && sal.action === ACTION) { since = sal.actionSince; until = sal.actionUntil; }
+        man.drawAt(world, world.tick);
+        man.root.updateMatrixWorld(true);
+        if (since >= 0 && world.tick <= since + part + 12) {
+          const age = world.tick - since;
+          ticks++;
+          const boxes = (world.things.list as Thing[]).filter((t) => t && (t.kind === "stack" || t.kind === "roll") && t.where === "table").map((t) => ({ id: t.id, owner: String(t.owner), size: kindOf(t.kind).size, p: new THREE.Vector3(t.p[0], t.p[1], t.p[2]), qi: new THREE.Quaternion(t.q[0], t.q[1], t.q[2], t.q[3]).invert() }));
+          pieces = Math.max(pieces, boxes.length);
+          let inside = 0;
+          for (const s of skins) for (const ix of s.points) {
+            s.mesh.getVertexPosition(ix, v).applyMatrix4(s.mesh.matrixWorld);
+            for (const box of boxes) {
+              loc.copy(v).sub(box.p).applyQuaternion(box.qi);
+              const d = Math.min(box.size[0] / 2 - Math.abs(loc.x), box.size[1] / 2 - Math.abs(loc.y), box.size[2] / 2 - Math.abs(loc.z));
+              if (d > SKIN_ROOM_M) {
+                inside++;
+                if (d > skinDeep) { skinDeep = d; skinDeepAt = `${box.id} at age ${age}`; }
+                const got = byPiece.get(box.id) ?? { owner: box.owner, n: 0, first: age, last: age };
+                got.n++; got.last = age;
+                byPiece.set(box.id, got);
+                byOwner.set(box.owner, (byOwner.get(box.owner) ?? 0) + 1);
+                break;
+              }
+            }
+          }
+          if (inside) { skinIn += inside; skinAges.push(age); }
+        }
+        if (since >= 0 && world.tick >= since + part + 12) break;
+        night.engine.step(1);
+      }
+      const span = (a: number[]) => (a.length ? `ages ${a[0]} to ${a[a.length - 1]} (${a.length} ticks)` : "no age");
+      console.log(
+        `KEYS' PART AGAINST EVERY PILE ${tier}, seed ${seed}: keys_lost ${lost}, "take the keys" ${since} to ${until} as the world names it, its written length ${part} ticks, ${ticks} ticks read (ages 0 to ${part + 12}); piles' pieces on the table at the most ${pieces}; ` +
+          `(j) the hand's drawn points ${pointsAll}; point-ticks inside a piece ${skinIn}, ${span(skinAges)}, the deepest ${(skinDeep * 1000).toFixed(1)} mm (${skinDeepAt || "none"}); ` +
+          `PRINTED, no bar: by owner ${[...byOwner].map(([o, n]) => `${o} ${n}`).join(", ") || "none"}; by piece ${[...byPiece].map(([id, g]) => `${id} (${g.owner}) ${g.n}, ages ${g.first} to ${g.last}`).join(" | ") || "none"}`,
+      );
+      expect(since, 'the dealer did "take the keys"').toBeGreaterThan(0);
+      expect(ticks, "every tick of the part was read, to 12 ticks after the action's written end").toBe(part + 12 + 1);
+      expect(pieces, "there is money on the table").toBeGreaterThan(0);
+      expect(skinIn, "(j) no point of the drawn hand inside a piece of any pile on the table").toBe(0);
     }, 300_000);
   }
 });
