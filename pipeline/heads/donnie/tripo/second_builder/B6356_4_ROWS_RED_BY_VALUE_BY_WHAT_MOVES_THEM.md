@@ -2326,3 +2326,15 @@ or vertexColors. GLTFLoader.js lines 3445 and 3504, wear.ts lines
 tree; three is 0.185.0 in both; no line under src sets vertexColors
 to false. So the path holds on both trees; the line numbers in
 head.ts differ (102 at 3ee7ed375, 190 at 0743e0b4e).
+
+One limit of that read (1:51 PM MT), by file, not mine to mend: the
+light's file src/world/lights.ts (the light's builder's) adds
+blocks to the head's shader right AFTER `#include <color_fragment>`
+(injectBlockOnce, line 356 to 360 at 0743e0b4e: the anchor is
+kept and the block is written after it; anchors at lines 1448 and
+1662 there, 1057 and 1183 at 3ee7ed375). So with the light on, the
+points' colour is still multiplied in, and the light's blocks act
+on the product. What those blocks do to a near-black product I did
+not read: UNKNOWN by me. I looked for a record of his on it and
+found none by name; the near-black px stay the light's found thing
+(B6299 (2)).
