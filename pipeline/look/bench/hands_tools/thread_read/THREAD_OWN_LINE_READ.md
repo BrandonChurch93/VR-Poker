@@ -221,8 +221,9 @@ Prints: `t_row_own_first.txt`, `t_row_own_last.txt`, `t_row_ends.txt`.
 Ours' cuffs turn from the eye at their OUTER ends: the left cuff's first third and the right cuff's last third hold
 0 or 1 ring points that face the eye by 0.60 or more on rough (film: 12 and 17 px of the hem-side row, the far row
 not read). What the hem's walk records as rows there (red less blue +70 to +74 on the upper quartile) is not thread
-on the own line; those two thirds hold no row read. The inner ends (left last, right first) are read: 5 own lines on
-each side of the middle, 18 of ours in all with the middles' 8, against the copies' 24 (8 cuffs' thirds, two rows each).
+on the own line; on rough those two thirds hold no row read, on film one short one each (12 and 17 px). The inner
+ends (left last, right first) are read on both tiers: 8 own lines, and with film's two short ones and the middles' 8
+that is 18 of ours in all, against the copies' 24 (4 cuffs, three thirds, two rows each).
 
 Each number is over the CLOTH BESIDE THE ROW ITSELF (the across profile's median 0.030 to 0.050 W off the top, both
 sides), since the recorded cuff luma of an end third is taken partly in shade (the cloth beside the row is 0.91 to
