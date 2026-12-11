@@ -1,0 +1,98 @@
+the copies, H3
+   H3 third cuff (cards), middle      middle  81 px, 3 columns | A 1.16 | B 1.27 | C 0.90 | A over B 0.91
+   H3 third cuff (cards), middle      middle  81 px, 3 columns | A 1.06 | B 1.00 | C 1.01 | A over B 1.06
+   H3 second cuff (ring), middle      middle  81 px, 3 columns | A 1.41 | B 1.35 | C 0.94 | A over B 1.04
+   H3 second cuff (ring), middle      middle  81 px, 3 columns | A 1.14 | B 0.99 | C 0.90 | A over B 1.15
+   H3 third cuff (cards), first       first   81 px, 3 columns | A 1.69 | B 1.38 | C 1.19 | A over B 1.22
+   H3 third cuff (cards), first       first   81 px, 3 columns | A 1.50 | B 1.05 | C 1.28 | A over B 1.42
+   H3 second cuff (ring), first       first   81 px, 3 columns | A 1.60 | B 1.52 | C 1.07 | A over B 1.05
+   H3 second cuff (ring), first       first   81 px, 3 columns | A 1.53 | B 1.33 | C 1.26 | A over B 1.16
+   H3 third cuff (cards), last        last    81 px, 3 columns | A 1.35 | B 1.25 | C 1.19 | A over B 1.07
+   H3 third cuff (cards), last        last    81 px, 3 columns | A 1.33 | B 1.68 | C 0.81 | A over B 0.79
+   H3 second cuff (ring), last        last    81 px, 3 columns | A 1.17 | B 0.83 | C 1.40 | A over B 1.40
+   H3 second cuff (ring), last        last    81 px, 3 columns | A 1.35 | B 5.33 | C 0.26 | A over B 0.25
+   in all (12): A 1.06 to 1.69 (median 1.35) | B 0.83 to 5.33 (median 1.30) | C 0.26 to 1.40 (median 1.04) | A over B 0.25 to 1.42 (median 1.07); rows with A over B at 1.10 or more: 5
+the copies, H4
+   H4 third cuff (lighter), middle    middle  98 px, 3 columns | A 1.30 | B 1.21 | C 1.07 | A over B 1.07
+   H4 third cuff (lighter), middle    middle  98 px, 3 columns | A 1.33 | B 1.42 | C 1.02 | A over B 0.93
+   H4 third cuff (lighter), first     first  101 px, 3 columns | A 1.41 | B 1.28 | C 1.10 | A over B 1.10
+   H4 third cuff (lighter), first     first  101 px, 3 columns | A 1.46 | B 1.48 | C 1.16 | A over B 0.99
+   H4 third cuff (lighter), last      last    98 px, 3 columns | A 1.35 | B 0.92 | C 1.62 | A over B 1.46
+   H4 third cuff (lighter), last      last    98 px, 3 columns | A 1.33 | B 1.38 | C 0.95 | A over B 0.96
+   in all (6): A 1.30 to 1.46 (median 1.34) | B 0.92 to 1.48 (median 1.33) | C 0.95 to 1.62 (median 1.09) | A over B 0.93 to 1.46 (median 1.03); rows with A over B at 1.10 or more: 2
+the copies, H5
+   H5 right cuff, middle              middle 101 px, 3 columns | A 1.91 | B 1.56 | C 1.35 | A over B 1.22
+   H5 right cuff, middle              middle 101 px, 3 columns | A 1.63 | B 1.02 | C 1.61 | A over B 1.61
+   H5 right cuff, first               first  101 px, 3 columns | A 1.33 | B 1.08 | C 1.21 | A over B 1.24
+   H5 right cuff, first               first  101 px, 3 columns | A 1.60 | B 1.58 | C 1.03 | A over B 1.01
+   H5 right cuff, last                last   109 px, 3 columns | A 1.54 | B 1.35 | C 1.14 | A over B 1.14
+   H5 right cuff, last                last   109 px, 3 columns | A 1.40 | B 1.49 | C 0.87 | A over B 0.94
+   in all (6): A 1.33 to 1.91 (median 1.57) | B 1.02 to 1.58 (median 1.42) | C 0.87 to 1.61 (median 1.18) | A over B 0.94 to 1.61 (median 1.18); rows with A over B at 1.10 or more: 4
+the copies in all
+   H3 third cuff (cards), middle      middle  81 px, 3 columns | A 1.16 | B 1.27 | C 0.90 | A over B 0.91
+   H3 third cuff (cards), middle      middle  81 px, 3 columns | A 1.06 | B 1.00 | C 1.01 | A over B 1.06
+   H3 second cuff (ring), middle      middle  81 px, 3 columns | A 1.41 | B 1.35 | C 0.94 | A over B 1.04
+   H3 second cuff (ring), middle      middle  81 px, 3 columns | A 1.14 | B 0.99 | C 0.90 | A over B 1.15
+   H4 third cuff (lighter), middle    middle  98 px, 3 columns | A 1.30 | B 1.21 | C 1.07 | A over B 1.07
+   H4 third cuff (lighter), middle    middle  98 px, 3 columns | A 1.33 | B 1.42 | C 1.02 | A over B 0.93
+   H5 right cuff, middle              middle 101 px, 3 columns | A 1.91 | B 1.56 | C 1.35 | A over B 1.22
+   H5 right cuff, middle              middle 101 px, 3 columns | A 1.63 | B 1.02 | C 1.61 | A over B 1.61
+   H3 third cuff (cards), first       first   81 px, 3 columns | A 1.69 | B 1.38 | C 1.19 | A over B 1.22
+   H3 third cuff (cards), first       first   81 px, 3 columns | A 1.50 | B 1.05 | C 1.28 | A over B 1.42
+   H3 second cuff (ring), first       first   81 px, 3 columns | A 1.60 | B 1.52 | C 1.07 | A over B 1.05
+   H3 second cuff (ring), first       first   81 px, 3 columns | A 1.53 | B 1.33 | C 1.26 | A over B 1.16
+   H4 third cuff (lighter), first     first  101 px, 3 columns | A 1.41 | B 1.28 | C 1.10 | A over B 1.10
+   H4 third cuff (lighter), first     first  101 px, 3 columns | A 1.46 | B 1.48 | C 1.16 | A over B 0.99
+   H5 right cuff, first               first  101 px, 3 columns | A 1.33 | B 1.08 | C 1.21 | A over B 1.24
+   H5 right cuff, first               first  101 px, 3 columns | A 1.60 | B 1.58 | C 1.03 | A over B 1.01
+   H3 third cuff (cards), last        last    81 px, 3 columns | A 1.35 | B 1.25 | C 1.19 | A over B 1.07
+   H3 third cuff (cards), last        last    81 px, 3 columns | A 1.33 | B 1.68 | C 0.81 | A over B 0.79
+   H3 second cuff (ring), last        last    81 px, 3 columns | A 1.17 | B 0.83 | C 1.40 | A over B 1.40
+   H3 second cuff (ring), last        last    81 px, 3 columns | A 1.35 | B 5.33 | C 0.26 | A over B 0.25
+   H4 third cuff (lighter), last      last    98 px, 3 columns | A 1.35 | B 0.92 | C 1.62 | A over B 1.46
+   H4 third cuff (lighter), last      last    98 px, 3 columns | A 1.33 | B 1.38 | C 0.95 | A over B 0.96
+   H5 right cuff, last                last   109 px, 3 columns | A 1.54 | B 1.35 | C 1.14 | A over B 1.14
+   H5 right cuff, last                last   109 px, 3 columns | A 1.40 | B 1.49 | C 0.87 | A over B 0.94
+   in all (24): A 1.06 to 1.91 (median 1.38) | B 0.83 to 5.33 (median 1.34) | C 0.26 to 1.62 (median 1.09) | A over B 0.25 to 1.61 (median 1.07); rows with A over B at 1.10 or more: 11
+ours, rough
+   ours rough 400 left, middle        middle  16 px, 3 columns | A 1.24 | B 1.30 | C 0.99 | A over B 0.96
+   ours rough 400 left, middle        middle  43 px, 3 columns | A 1.35 | B 1.74 | C 0.77 | A over B 0.77
+   ours rough 400 right, middle       middle  57 px, 3 columns | A 1.34 | B 1.33 | C 0.98 | A over B 1.01
+   ours rough 400 right, middle       middle  56 px, 3 columns | A 1.38 | B 1.22 | C 1.12 | A over B 1.13
+   ours rough 400 right, first        first   42 px, 3 columns | A 1.40 | B 1.49 | C 0.98 | A over B 0.94
+   ours rough 400 right, first        first   61 px, 3 columns | A 1.36 | B 1.09 | C 1.26 | A over B 1.25
+   ours rough 400 left, last          last    44 px, 3 columns | A 1.44 | B 1.62 | C 0.89 | A over B 0.89
+   ours rough 400 left, last          last    58 px, 3 columns | A 1.49 | B 1.33 | C 1.12 | A over B 1.12
+   in all (8): A 1.24 to 1.49 (median 1.37) | B 1.09 to 1.74 (median 1.33) | C 0.77 to 1.26 (median 0.98) | A over B 0.77 to 1.25 (median 0.99); rows with A over B at 1.10 or more: 3
+ours, film
+   ours film 400 left, middle         middle  56 px, 3 columns | A 1.46 | B 1.46 | C 1.00 | A over B 1.00
+   ours film 400 left, middle         middle  55 px, 3 columns | A 1.49 | B 1.67 | C 0.91 | A over B 0.89
+   ours film 400 right, middle        middle  57 px, 3 columns | A 1.48 | B 1.21 | C 1.22 | A over B 1.22
+   ours film 400 right, middle        middle  56 px, 3 columns | A 1.55 | B 1.71 | C 0.89 | A over B 0.91
+   ours film 400 left, first          first   12 px, 3 columns | A 1.49 | B 1.39 | C 1.07 | A over B 1.07
+   ours film 400 right, first         first   61 px, 3 columns | A 1.52 | B 1.54 | C 1.01 | A over B 0.98
+   ours film 400 right, first         first   59 px, 3 columns | A 1.50 | B 1.39 | C 1.06 | A over B 1.08
+   ours film 400 left, last           last    59 px, 3 columns | A 1.61 | B 1.37 | C 1.21 | A over B 1.18
+   ours film 400 left, last           last    65 px, 3 columns | A 1.59 | B 1.46 | C 1.09 | A over B 1.09
+   ours film 400 right, last          last    17 px, 3 columns | A 1.46 | B 1.89 | C 0.77 | A over B 0.77
+   in all (10): A 1.46 to 1.61 (median 1.49) | B 1.21 to 1.89 (median 1.46) | C 0.77 to 1.22 (median 1.03) | A over B 0.77 to 1.22 (median 1.03); rows with A over B at 1.10 or more: 2
+ours in all
+   ours rough 400 left, middle        middle  16 px, 3 columns | A 1.24 | B 1.30 | C 0.99 | A over B 0.96
+   ours rough 400 left, middle        middle  43 px, 3 columns | A 1.35 | B 1.74 | C 0.77 | A over B 0.77
+   ours rough 400 right, middle       middle  57 px, 3 columns | A 1.34 | B 1.33 | C 0.98 | A over B 1.01
+   ours rough 400 right, middle       middle  56 px, 3 columns | A 1.38 | B 1.22 | C 1.12 | A over B 1.13
+   ours film 400 left, middle         middle  56 px, 3 columns | A 1.46 | B 1.46 | C 1.00 | A over B 1.00
+   ours film 400 left, middle         middle  55 px, 3 columns | A 1.49 | B 1.67 | C 0.91 | A over B 0.89
+   ours film 400 right, middle        middle  57 px, 3 columns | A 1.48 | B 1.21 | C 1.22 | A over B 1.22
+   ours film 400 right, middle        middle  56 px, 3 columns | A 1.55 | B 1.71 | C 0.89 | A over B 0.91
+   ours rough 400 right, first        first   42 px, 3 columns | A 1.40 | B 1.49 | C 0.98 | A over B 0.94
+   ours rough 400 right, first        first   61 px, 3 columns | A 1.36 | B 1.09 | C 1.26 | A over B 1.25
+   ours film 400 left, first          first   12 px, 3 columns | A 1.49 | B 1.39 | C 1.07 | A over B 1.07
+   ours film 400 right, first         first   61 px, 3 columns | A 1.52 | B 1.54 | C 1.01 | A over B 0.98
+   ours film 400 right, first         first   59 px, 3 columns | A 1.50 | B 1.39 | C 1.06 | A over B 1.08
+   ours rough 400 left, last          last    44 px, 3 columns | A 1.44 | B 1.62 | C 0.89 | A over B 0.89
+   ours rough 400 left, last          last    58 px, 3 columns | A 1.49 | B 1.33 | C 1.12 | A over B 1.12
+   ours film 400 left, last           last    59 px, 3 columns | A 1.61 | B 1.37 | C 1.21 | A over B 1.18
+   ours film 400 left, last           last    65 px, 3 columns | A 1.59 | B 1.46 | C 1.09 | A over B 1.09
+   ours film 400 right, last          last    17 px, 3 columns | A 1.46 | B 1.89 | C 0.77 | A over B 0.77
+   in all (18): A 1.24 to 1.61 (median 1.47) | B 1.09 to 1.89 (median 1.43) | C 0.77 to 1.26 (median 1.01) | A over B 0.77 to 1.25 (median 1.00); rows with A over B at 1.10 or more: 5

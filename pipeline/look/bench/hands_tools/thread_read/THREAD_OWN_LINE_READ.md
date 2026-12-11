@@ -325,3 +325,25 @@ the dump was widened. Print: `t_row_across.txt`.
 
 UNKNOWN: whether the cloth beside ours' rows is too dark or the rows too pale: the measure is a ratio and does not
 say which; the cuff's own luma against the sleeve's is another row's read.
+
+## Which of the cuff's reads sort or split by a difference, and can the light move them: a list, added 19:46 MT
+
+By file read of my words and tools (ROWS_SKEW_READ, THREAD_READ, THREAD_BAND_READ, THREAD_FRAMES_READ,
+THREAD_TROUGH_PAGE_READ, HEM_TIERS_GAP_READ, this file) and one print from the dumps (`row_t1like.py`,
+`t_row_t1like.txt`). No recorded number is measured again; no bar is touched.
+
+| the read | how it sorts | can the light along the cuff move it |
+|---|---|---|
+| the split of a row ALONG its line into thread and gap (7:31 PM, 7:37 PM, row_runs.py) | red less blue over the middle of the row's own 10th and 90th | yes: withdrawn for the copies and mended at 7:42 PM |
+| bar (T1), the thread's luma over its cloth's, and its bands at other frames (thread_colour_bars.py, thread_band.py, thread_colour_line.py) | the thread is the 3 in 100 px with the highest red less blue; the cloth is the median of all the px taken | yes, by its form: the px picked lie where the light is most. On the rows' dumps a number read that way is 1.07 times the same columns' own (median; H3 1.07, H4 1.03, H5 1.18) on the copies and 1.00 on ours (rough 0.99, film 1.03). With 3 columns to a row it scatters wide (0.25 to 1.61 and 0.77 to 1.25). The bar itself is not read again |
+| bar (T2), hue, saturation, red over green, green over blue | ratios inside the px picked | not by the light's level; by a light of another colour UNKNOWN |
+| where the rows lie from the hem's edge, and their slide against it (hem_rows.py, thr_place.py, skew_lag.py) | the place of a peak of red less blue across the cuff | the peak's height, not its place: stands |
+| the thread's width across and the dark beside a row (7:25 PM, 7:28 PM, HEM_TIERS_GAP_READ) | medians along a stretch, over the stretch's cuff luma | little: read by column at 7:45 PM, the flank moves -0.13 to +0.14 row by row and the spans hardly |
+| the row's red at its top (7:25 PM) | red less blue less the cloth's, over the cuff's luma | already set over luma then (0.76 to 0.93 against 0.78 to 0.94, inside); by column its 90th is 0.946 to 1.258 against the copies' 0.829 to 1.727, inside |
+| the hem's own bars, (H1n) to (H5n), and their recorded numbers | luma over the stretch's cuff luma, medians along after the slide to the edge | UNKNOWN: of the same form as the line above the last; listed, not read again (B5791 (5)) |
+
+What the (T1) line means, as far as read: read (T1)'s way on the rows' own lines, the copies give 1.06 to 1.91
+(median 1.38) and ours 1.24 to 1.61 (median 1.47); with the light out, 0.83 to 5.33 (median 1.34; the 5.33 is one
+row whose own cloth is covered) and 1.09 to 1.89 (median 1.43). The best-lit thread of ours and of the copies stands
+alike over its cloth, as (T1) found; it is the row's usual column that differs (the median along, 1.22 to 1.47
+against 0.91 to 1.29), since the copies' rows hold dark columns and ours' hardly do.

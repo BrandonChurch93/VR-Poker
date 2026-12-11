@@ -451,3 +451,10 @@ measured again for this page.
   against the copies' 0.91 to 1.29; darker flank 0.78 to 1.01 against 0.55 to 0.93, lying 0.011 to 0.031 W off the
   top against 0.005 to 0.014 W; the flank over the top 0.60 to 0.74, inside the copies' 0.48 to 0.90. Red by name
   under "the trough" and "the row as the median along a stretch"; no bar; no build.
+
+## Added 19:46 MT (no row above is taken away)
+
+- A list of the cuff's reads that sort by a difference (THREAD_OWN_LINE_READ.md): the split along a row (mended
+  7:42 PM); bar (T1)'s way of reading, which by form picks the px in most light (on the rows' dumps 1.07 times the
+  same columns' own on the copies, H5 1.18; 1.00 on ours); the places and the numbers across a row stand; the hem's
+  bars' own numbers UNKNOWN, not read again. No bar moved; nothing measured again.
