@@ -1,0 +1,24 @@
+line16_rule_words.txt -- words and a forecast, written 1:11:33 AM MT, Friday December 11, by /root/vince_head_second, BEFORE any tool of it
+exists. LINE 16 again: line16_point_note1 left open "why the tree's lip_shade.py shades 5830 and the placed film does not". This reads
+the first half of it: WHAT THE TOOL'S RULE SAYS OF POINT 5830 ON THE PLACED FILM. By the placed film alone, read only, and by the text
+of pipeline/heads/vince/tripo/lip_shade.py (blob printed) and tripo.json's fit.lipShade. NO make: lip_shade.py is not run and its
+writing lines are not carried; no file is made anywhere; no draw, no test; no bar made, moved or reworded; line 16 stays as it reads.
+
+THE READ (a tool written after this push, pushed before its run; under the cap; SIZED: the file once, as line16_point_read.py: 0.1 s,
+46 MB). It carries, by text, the lines of lip_shade.py's function one() from "raw = bytearray(" to the line that begins
+"    f = np.ones(n)" (the rule: sb, kept, line, f), and NOT the lines after it (the colour's change and open(dst, "wb")); it asserts
+that the carried text holds no "open(dst" and no ".write(". Then, on the placed film:
+ (1) for point 5830 and for each of the 6 other points of its triangles: in the skin behind the lips (sb)? its _PART; its jawOpen move
+     in y (thousandths) against goesWithTheJawUnderM; its |x| against keepLowerMiddleWithinM; kept? the line's own point? what the rule
+     gives it (the factor or 1); its colour in the placed film.
+ (2) over the mesh: how many points the rule gives the factor (S); their colours by count; how many of S hold a colour that is not
+     a shaded one, i.e. whose colour the tool WOULD change again or for the first time, said by colour.
+ The second half (which commit's tool or numbers made the placed film's colours, and whether 5830 was a kept or a line point then) is
+ NOT read here: my history is shallow.
+
+FORECAST (written now; nothing read):
+ W1. 5830 is in sb, _PART 0, and the rule gives it the factor (it is in S): the tool as it stands would shade it (partD).
+ W2. 5830 is not kept because its jawOpen move in y is not under goesWithTheJawUnderM (-0.004): its |x| (5.57 thousandths) is within
+     keepLowerMiddleWithinM (0.026). Its move in y lies between -4.0 and -2.0 thousandths: near the limit.
+ W3. 5830 is not a line's own point by the rule; its neighbour 27805 (157, 52, 44) is kept or a line's own point.
+ W4. S holds 423 points or more; 422 of them hold (13, 4, 4) or (20, 20, 20) in the placed film.
