@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# c126.build.py <print limit>  -- B6585 (1): one film draw with ONE trace still more, in a scratch copy of my page test alone.
+# c126.build.py <print limit> [<lamp name>]  -- B6585 (1): one film draw with ONE trace still more, in a scratch copy of my page test alone.
 # It makes /tmp/l99/c126lay/mp.ts from /tmp/l99/mp.base.ts (the page test of bcbbbe7c, to the letter) with one probe added, named:
 # PROBE THREE. A trace, no trial. After the first still (as lit, the laugh's peak, the test's own take, tick and eye) the probe
 #   finds the lights under the page's root, takes the ONE named "man-fill-donnie" (L5), keeps its strength, sets it to 0 on the
@@ -11,7 +11,7 @@
 # Writes /tmp/l99/c126lay/mp.ts only. No src file, no head file, no test of the branch, no fit key, no paint.
 # The print limit caps the probe's lines; the count left out is printed in the page's log.
 import os, sys
-lim = int(sys.argv[1])
+lim = int(sys.argv[1]); LAMP = sys.argv[2] if len(sys.argv) > 2 else "man-fill-donnie"  # the name is an argument since the draw c126: the page names the lamp world.light.man-fill-donnie
 src = open('/tmp/l99/mp.base.ts').read()
 def swap(s, x, y):
     assert s.count(x) == 1, (s.count(x), x[:60])
@@ -23,7 +23,7 @@ n1 = r'''          try { // SCRATCH c126, probe three: a trace, read by no row; 
             const blk = (px: Uint8ClampedArray): string => { const s: string[] = []; for (let y = 518; y <= 558; y++) for (let x = 774; x <= 905; x++) { const o = 4 * (y * 1600 + x); s.push(hx(px[o]) + hx(px[o + 1]) + hx(px[o + 2])); } return s.join(""); };
             const dif = (p: Uint8ClampedArray, q: Uint8ClampedArray): string => { let c = 0, m = 0; for (let o = 0; o < p.length; o += 4) { const e = Math.abs(p[o] - q[o]) + Math.abs(p[o + 1] - q[o + 1]) + Math.abs(p[o + 2] - q[o + 2]); if (e) { c++; if (e > m) m = e; } } return `${c} px of the whole still differ from the first (the largest sum of the three colours' steps ${m})`; };
             const lights126: any[] = []; root.traverse((o: any) => { if (o.isLight) lights126.push(o); });
-            const l5 = lights126.filter((o) => o.name === "man-fill-donnie");
+            const l5 = lights126.filter((o) => o.name === "@LAMP@");
             all126.push(`p3 lamps: lights under the root ${lights126.length}; named man-fill-donnie ${l5.length}; names and strengths: ${lights126.map((o) => `${o.name || "(no name)"}=${Number(o.intensity).toPrecision(6)}`).join(", ")}`);
             all126.push(`p3 block first: ${blk(lamps)}`);
             if (l5.length === 1) {
@@ -41,7 +41,7 @@ a2 = 'columns: cols.length, first, last, outlinePx,'
 n2 = 'probe120, /* SCRATCH c126 */ '
 a3 = "      console.log(`Donnie ${tier}, the page's still (${head}), laugh's peak, close: upper row ${r.columns} columns"
 n3 = "      for (const s120 of ((r as unknown as { probe120?: string[] }).probe120 ?? [])) console.log(`[mouthpage SCRATCH c120] ${tier} probe ${s120}`); // SCRATCH c126 (the tag stays c120's)\n"
-n1 = n1.replace('@LIM@', str(lim))
+n1 = n1.replace('@LIM@', str(lim)).replace('@LAMP@', LAMP)
 out = swap(src, a0, a0 + n0); out = swap(out, a1, a1 + n1); out = swap(out, a2, n2 + a2); out = swap(out, a3, n3 + a3)
 os.makedirs('/tmp/l99/c126lay', exist_ok=True)
 open('/tmp/l99/c126lay/mp.ts', 'w').write(out)

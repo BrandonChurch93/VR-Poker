@@ -1,0 +1,6 @@
+c126 words 2, the second mouth's builder, B6585 (1). Written at 4:52:11 PM MT Dec 11 (clock read). Pushed before the second draw.
+MISS OF MINE: the draw c126 (4:41:26 to 4:51:23 PM, 597 s) took NO trace still. My probe asked for a light named man-fill-donnie; the page names it world.light.man-fill-donnie. I took the short name from my own c112 line and did not read the page's name first.
+The lamp was not set. The first block is c124's to the px (0 of 5,412 differ). Rows 8 failed, 8 passed, red by place 1, 5, 7, 8, 9, 12, 13, 15; no time-out.
+The one still of B6585 (1) is not yet taken. I draw once more with the name as an argument of the build (world.light.man-fill-donnie), nothing else changed. One still, no more.
+The forecast stands as in c126.words.txt, K1 to K7, both ways as worded. K7 anew: this draw takes 640 to 700 s (597 s without a still, about 61 s a still).
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
