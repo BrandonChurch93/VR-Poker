@@ -6424,3 +6424,7 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 ### Heartbeat: the unit whole of B6001 (3)(b) runs (clock read 9:15:37 PM MT, Dec 10; disk 1171 MB free)
 - MEASURED: 105 files, 12037 s summed, of 728, printed at this clock (begun 5:53:28 PM); files with failed rows 9, failed rows 25 (command: grep on /tmp/b6001_unit.log, 1 file). Last three printed: ✓ unit tests/table.homeglass.test.ts (3 tests) 27152ms; ✓ unit tests/scene.sal.cigar-drawn.test.ts (7 tests) 27225ms; ✓ unit tests/ui.captions.b1755.test.ts (2 tests) 23371ms
 - STATED by the third reader (9:06:23 PM): second browser whole on 0743e0b4: 60 of 83 files ended (53 passed whole, 7 with failed rows), rows 250, failed 9 = the named nine, values unchanged, none off the list; reload rows B4478, B4561, rough green in this whole (6:23 PM); headset rows A and B green in this whole (7:11, 7:13 PM); its end expected about 9:17 PM.
+
+### The third reader's second-whole END written into the red rows' print (clock read 9:20:14 PM MT, Dec 10)
+- STATED by the third reader (END 9:19:10 PM): second browser whole on 0743e0b4: 83 files, 347 rows, 323 passed, 9 failed = the named nine, 15 expected failures, 0 skipped; 0 rows changed against both first wholes; headset rows A and B and reload rows B4478, B4561, rough green in it. Written into kit/notes/whole_game_join_tools/red_rows.0743e0b4.print.txt. No count changed, no row called MET.
+- MEASURED by me at 9:20 PM: my unit whole at 116 of 728 files printed, files with failed rows 9, none new; disk 1,170 MB.
