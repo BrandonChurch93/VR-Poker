@@ -1,0 +1,36 @@
+two PAGE, written 4:57:09 AM MT Dec 11 (clock read). The two readers' answers on m525 side by side (the recipe of B6168 (5): the approved picture's
+box, three measuring questions). x1 came 4:53 AM MT (15,384 bytes, sha256 begins 62127169), w2 4:56 AM MT (21,638 bytes, begins 32ef38d8),
+both by the clerk. Neither file is pushed. Ratios, px counts and places only. Nothing made, no test changed. Nothing lands before the lead's word.
+
+RED FIRST
+ W1 No band, bar or row is changed or called MET by this page. Film rows 1, 12 left and 13 stay RED on bcbbbe7c. Neither end is MET.
+ W2 My left band's floor of 0.910 does not hold: w2's own first rule reads the left end at 0.908, and one more of his three and two of x1's
+    nine read under it (0.892 to 0.903). My right ceiling of 0.750 does not hold three of x1's nine (0.759 to 0.768). My four-rule right band
+    (0.691 to 0.712) holds all three of w2's and not x1's first (0.719).
+ W3 On the dark between the row's ends and the corners the two readers part and each says so: no one number.
+
+SIDE BY SIDE (STATED by each reader unless marked; "mine" is MEASURED by python3 on their numbers)
+ W4 The row. x1: x 96 to 213, 118 columns (tooth: Lum at or over 100, green at or over 0.70 of red). w2: x 96 to 214, 119 columns (Lum at or
+    over 66, green at or over 0.69 of red; limits drawn from the box's own px). The test's words: 96 to 213, 118.
+ W5 Heights at a tenth in, the middle, a tenth in: x1 14, 17 (16 at the next column), 17 px. w2 14, 17, 17 px.
+    Edges, upper and lower y: x1 59 and 72; 60 and 76; 57 and 73. w2 59 and 72; 60 and 76; 57 and 73. The same to the px.
+    Both: the lower edge is a step and does not move with the rule; the upper edge is a slope and moves 1 to 3 px.
+ W6 Mine, from x1's column counts by the test's tenths: 7.67, 16.75, 12.33 px: 0.458 and 0.736 (the test's words 0.443 and 0.697). The left
+    end's upper edge 1.5 px under the middle's, lower edge 7.6 px over it. w2 gives no column list; no such sum from him.
+ W7 The light, end sixth over middle third. x1's first rule 0.922 and 0.719; over his nine rules 0.892 to 0.949 and 0.704 to 0.768.
+    w2's first rule 0.908 and 0.698; over his three (mine: 0.896, 0.932; 0.696, 0.708) 0.896 to 0.932 and 0.696 to 0.708.
+    First rules together: left 0.908 to 0.922, right 0.698 to 0.719. All twelve: left 0.892 to 0.949, right 0.696 to 0.768.
+    Beside them, my own five rules on my copy: left 0.912 to 0.978, right 0.693 to 0.747. The test's old 0.84 and 0.72 stay as written.
+ W8 The dark. x1, one line (y 61), dark under 50: 13 and 14 px dark; end to corner 18 and 26 px; corners x 78 and 239.
+    w2, dark under 66, first reading (the dark piece's outermost px): 23 and 22 px dark; end to corner 24 and 28; corners x 72 and 242.
+    w2, second reading (the line of the row's ends, y 66): 14 px dark at the left; 5 px neither and 20 dark at the right; dark ends x 82, 239.
+    Mine, as shares of corner to corner: x1 0.111 and 0.160, the row 0.728; w2 first 0.140 and 0.164, the row 0.696; w2 second 0.089 and
+    0.158, the row 0.753. The test's words: 0.097 and 0.168, the row 0.735, each within 0.04.
+ W9 Both name px by the right end that are neither tooth nor dark: x1 9 px on one line (x 214 to 222); w2 44 px (x 214 to 220, y 59 to 66),
+    failing by green over red alone; w2 names 79 such px by the left end too.
+WHAT I TAKE FROM IT, STATED by me, laid on no row
+ W10 The copy's row, its three heights and its edges at the three places are the same for two readers and for the test's words. The left end
+    is short from below on the copy by both.
+ W11 The ends' light hangs on the rule by about 0.06 at each end. A band for it cannot be narrower than that from these two answers.
+ W12 The corners' dark hangs on what is taken for the corner and for dark: left 0.089 to 0.140, right 0.158 to 0.164, the row 0.696 to 0.753.
+UNKNOWN: which rule is the right one for light, for dark, for the corner. That is not mine to set.
