@@ -1,0 +1,44 @@
+c102 PAGE, written 5:24:17 AM MT Dec 11 (clock read). The one px-by-px film draw granted by B6172 (6). Drawn ONCE on bcbbbe7c, film 1b847a62, with
+four print lines laid in the run tree alone (b6172/c102.copy.diff); words and forecast pushed first (3a903687), the print's reader pushed
+before its run (ba30ccf9). MEASURED: bash /tmp/l99/t16_chain.sh c102 /tmp/s113/base.film.glb lay; python3 /tmp/l99/c102read.py (c102.out).
+Nothing made, no knob, no lamp, no test changed. The laid copy is taken out (/tmp/lay gone); the run tree stands at 4afd7ee6, 0 stray.
+
+RED FIRST
+ D1 Film row 1 stays RED, 33 px against 0. The draw's rows: 8 failed, 8 passed, the same sixteen as the base's kept draw; 0 rows differ.
+ D2 MY SHARE RULE DOES NOT HOLD, my miss. I wrote: tooth from the outline picture over 255, skin from red less tooth, hollow from blue less
+    skin. What is left over should be 0; it prints -0.51 to 0.14. The page's flat pictures do not come out at 255: the skin reads 239, 219,
+    219 at 24 px alike, and the values are not quarter steps. Why: UNKNOWN (how the page's still is drawn is not mine). I give NO share as a
+    number. The reader's four share columns are not to be leaned on. What stands below needs no such rule.
+ D3 Forecast MISSED: the time. 659 s; I said 605 to 635.
+ D4 a14's "13 are the tooth's own top row by files" does not hold on the page at 10 of those 13: the page draws no tooth there (D5). My
+    reader stands 1 px higher than the page at the picture's left: its room, said before, now counted.
+
+WHAT THE PRINT SAYS, MEASURED
+ D5 The 26 px above the outline's top (13 in the row next above, 13 further above). At 23 of the 26 the outline picture reads 0: no tooth
+    is drawn on them at all. At those 23 the parts' picture reads one value, 239, 219, 219: one part alone, the one the test names skin.
+    With the paint alone they read Lum 145 to 160, red led (green 0.54 to 0.60 of red). As lit they read 40 to 70.
+ D6 The other 3 of the 26, at the picture's right (x 898, 899, 900, y 533): the outline picture reads 59, 100, 100, so some tooth stands in
+    the px; the parts' blue falls from 219 to 215 or 217. Paint alone 151 to 156; as lit 47 to 66.
+ D7 The 7 px inside the outline's run. x 774, y 541 to 545: outline 129 to 177; parts' blue 200 to 212; paint alone 83 to 115 (green 0.73
+    to 0.83 of red); as lit 49 to 66. x 905, y 548, 549: outline 213 and 206; paint alone 155 and 143 (green 0.90, 0.89 of red); as lit
+    56 and 30.
+ D8 At none of the 33 px does the paint alone read under 70 (least 83). Every one of the 33 is under 70 as lit.
+
+WHAT I TAKE FROM IT, STATED by me
+ D9 The question of B6168 (6), the lip's edge or the lamps: at 23 of the 26 px above the tooth, BOTH. The px is the lip's skin alone, and
+    its paint is light; it is dark only as lit. That is the lamps' shade on the lip's lower edge. No tooth is drawn there, so no paint of
+    my fit stands on those 23 px. The lip is the head's (B5684); the lamps are not mine (B5287). I mend nothing of either.
+ D10 So of row 1's 33 px, 23 cannot be met by any paint or shape of mine with this head and these lamps. 3 hold some tooth. 7 are the
+    rim's px at the two end columns, where my ends paint and my top paint stand on the tooth's part; whether those 7 would read 70 or more
+    without my paints: UNKNOWN. I reckon no Lum from a paint and step no knob.
+ D11 The row's own rule counts a px "under Lum 70 right above the first lit px of the tooth". It counts the lip's shaded edge with it. The
+    rule is the test's; I change no test and offer no change. STATED by readers x1 and w2 (their column prints at the three places): on the
+    copy the px right above the row's upper edge are not under 70.
+
+FORECASTS (b6172/c102.words.txt) against the print
+ rows the same, 0 differ: held. 33 px in 15 columns: held. Lum as lit within 1 of c101 at each: held, 33 of 33.
+ outline 127 or less at 26 of 26: held. Under 64 at 18 or more of 26: held, 24. At 9 or more of the 13 next above: held, 11.
+ parts' blue 190 or more at 8 or more of the 13: held, 13. Paint alone 110 to 180 at each of the 13: held, 145 to 156.
+ inside, outline 128 to 191 at 5 or more of 7: held at its edge, 5.
+ time 605 to 635 s: MISSED, 659 s. Disk low about 3,188 MB: held, 3,187 MB at 5:13:25 AM. No stall, no floor.
+UNKNOWN: why the flat pictures are not at 255; the shares at the 3 and the 7 px; what the 7 would read without my paints.
