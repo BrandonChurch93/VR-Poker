@@ -64,3 +64,13 @@ The forecast below was written after the file read and before any build; there i
   radius is drawn from the kind's size. That the quarters and the flare are pinched is the shop's word (the
   comment of his stand-in f0aca6de), STATED, not read by me.
 - The turns of (FS2) are sums on a 43 mm that is itself within 20 mm: read them as rough.
+
+## TWO READS MORE, BY FILE, 08:34 MT
+- The radius a grip is chosen by: table-port.ts 183 takes radiusOf, things.ts 159, which is kinds.ts 111: half
+  the lesser of the kind's sizes along x and z. Quarters (0.07, 0.0243, 0.0243): 12.15 mm. Flare (0.2, 0.038,
+  0.038): 19.0 mm. Neither is over 24 mm nor in FIST_KINDS (grips.ts 163-164): both are PINCHED. This is now my
+  own read by file, and it agrees with the shop's word.
+- When the made-up player takes his roll: player-script.ts 88-106. A bet's picks are his money not past the
+  line, biggest first, each taken only if it is worth no more than what is still owed; if the small money does
+  not make the count, the smallest thing that covers the rest. So the roll is taken only for a bet as big as
+  the roll's worth, or as that cover. Line 144: the keys only on stake_keys. Which seeds reach either: UNKNOWN.
