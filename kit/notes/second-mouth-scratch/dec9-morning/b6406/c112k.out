@@ -1,0 +1,36 @@
+kept logs of the film page under /tmp (two levels): 32
+g1/page_merge.film.log: head not named, unread; row 7 reads 0.952
+g1/page_line.film.log: head /tmp/pit/line.film.glb, sha db9ba1f1, the turn 40.0 degrees (axis' ear-to-ear part 1.00, 1452 triangles); row 7 reads 0.99
+g1/page_fs1e.film.log: head /tmp/pit/fs1e.film.glb, sha 1b847a62, the turn 40.0 degrees (axis' ear-to-ear part 1.00, 1452 triangles); row 7 reads 0.969
+g1/page_jx.film.log: head /tmp/pit/jx.film.glb, no longer kept; row 7 reads 1.031
+g1/page_fs1et.film.log: head /tmp/pit/fs1et.film.glb, sha 1b847a62, the turn 40.0 degrees (axis' ear-to-ear part 1.00, 1452 triangles); row 7 reads 1.058
+g1/page_fs1.film.log: head /tmp/pit/fs1.film.glb, sha c2ba657f, the turn 40.0 degrees (axis' ear-to-ear part 1.00, 1452 triangles); row 7 reads 1.039
+g1/page_fs1.nobones.film.log: head /tmp/pit/fs1.film.glb, sha c2ba657f, the turn 40.0 degrees (axis' ear-to-ear part 1.00, 1452 triangles); row 7 reads 1.039
+g1/page_fs1.notrial.film.log: head /tmp/pit/fs1.film.glb, sha c2ba657f, the turn 40.0 degrees (axis' ear-to-ear part 1.00, 1452 triangles); row 7 reads 1.039
+g1/page_fs1.oldtip.film.log: head /tmp/pit/fs1.film.glb, sha c2ba657f, the turn 40.0 degrees (axis' ear-to-ear part 1.00, 1452 triangles); row 7 reads 1.039
+g1/page_fs1.noknee.film.log: head /tmp/pit/fs1.film.glb, sha c2ba657f, the turn 40.0 degrees (axis' ear-to-ear part 1.00, 1452 triangles); row 7 reads 0.952
+s93/page_fitfiles.film.log: head not named, unread; row 7 reads 1.003
+s95/page_read.film.log: head not named, unread; row 7 reads 1.058
+s113/page_ps1.film.log: head /tmp/s113/ps1.film.glb, sha 73a473d8, the turn 40.0 degrees (axis' ear-to-ear part 1.00, 1452 triangles); row 7 reads 1.056
+l9/page_d.film.log: head not named, unread; row 7 reads 1.003
+l16/page_wt1.film.log: head /tmp/l11/wt1.film.glb, sha f616c3b4, the turn 40.0 degrees (axis' ear-to-ear part 1.00, 1452 triangles); row 7 reads 1.033
+l89/page_w13.film.log: head /tmp/l11/w13.film.glb, sha 7a0e61ff, the turn 40.0 degrees (axis' ear-to-ear part 1.00, 1452 triangles); row 7 reads 1.056
+l90/page_w11.film.log: head /tmp/l11/w11.film.glb, sha 4fcccdfe, the turn 40.0 degrees (axis' ear-to-ear part 1.00, 1452 triangles); row 7 reads 1.057
+l99/page_t16.film.log: head /tmp/s113/tip/donnie-head.film.glb, sha db9ba1f1, the turn 40.0 degrees (axis' ear-to-ear part 1.00, 1452 triangles); row 7 reads 1.074
+l99/page_c99.film.log: head /tmp/l11/w13.film.glb, sha 7a0e61ff, the turn 40.0 degrees (axis' ear-to-ear part 1.00, 1452 triangles); row 7 reads 1.056
+l99/page_c101.film.log: head /tmp/s113/base.film.glb, sha 1b847a62, the turn 40.0 degrees (axis' ear-to-ear part 1.00, 1452 triangles); row 7 reads 1.058
+l99/page_c102.film.log: head /tmp/s113/base.film.glb, sha 1b847a62, the turn 40.0 degrees (axis' ear-to-ear part 1.00, 1452 triangles); row 7 reads 1.058
+l99/page_c103.film.log: head /tmp/s113/base.film.glb, sha 1b847a62, the turn 40.0 degrees (axis' ear-to-ear part 1.00, 1452 triangles); row 7 reads 1.058
+l99/page_c104.film.log: head /tmp/s113/base.film.glb, sha 1b847a62, the turn 40.0 degrees (axis' ear-to-ear part 1.00, 1452 triangles); row 7 reads 1.058
+l99/page_c105.film.log: head /tmp/s113/base.film.glb, sha 1b847a62, the turn 40.0 degrees (axis' ear-to-ear part 1.00, 1452 triangles); row 7 reads 1.058
+l99/page_c106.film.log: head /tmp/s113/base.film.glb, sha 1b847a62, the turn 40.0 degrees (axis' ear-to-ear part 1.00, 1452 triangles); row 7 reads 1.058
+l99/page_c107.film.log: head /tmp/s113/base.film.glb, sha 1b847a62, the turn 40.0 degrees (axis' ear-to-ear part 1.00, 1452 triangles); row 7 reads 1.058
+l99/page_c108.film.log: head /tmp/s113/base.film.glb, sha 1b847a62, the turn 40.0 degrees (axis' ear-to-ear part 1.00, 1452 triangles); row 7 reads 1.058
+l99/page_wr07.film.log: head /tmp/l11/wr07.film.glb, sha 6447e705, the turn 40.0 degrees (axis' ear-to-ear part 1.00, 1452 triangles); row 7 reads 1.055
+l99/page_c109.film.log: head /tmp/s113/base.film.glb, sha 1b847a62, the turn 40.0 degrees (axis' ear-to-ear part 1.00, 1452 triangles); row 7 reads 1.058
+l99/page_c110.film.log: head /tmp/s113/base.film.glb, sha 1b847a62, the turn 40.0 degrees (axis' ear-to-ear part 1.00, 1452 triangles); row 7 reads 1.058
+l99/page_c111.film.log: head /tmp/s113/base.film.glb, sha 1b847a62, the turn 40.0 degrees (axis' ear-to-ear part 1.00, 1452 triangles); row 7 reads 1.058
+l99/page_c112.film.log: head /tmp/s113/base.film.glb, sha 1b847a62, the turn 40.0 degrees (axis' ear-to-ear part 1.00, 1452 triangles); row 7 reads 1.058
+by the turn, logs whose head is still kept: 40.0 degrees: 27 logs
+logs whose head is no longer kept or not named: 5 of 32
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.

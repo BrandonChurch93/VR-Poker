@@ -1,0 +1,53 @@
+== (1) test files of bcbbbe7c naming the laugh's hold (file: lines)
+tests/faces.config-shape-names-complete.test.ts:1
+tests/world.donnie.laugh-lip-r255.browser.test.ts:1
+tests/world.donnie.mouthpage.test.ts:1
+rc 0
+== (2) the rows that name a hold (file:line: the line)
+tests/audiochecks.test.ts:197:  it("passes a file that holds what its source holds", () => {
+tests/blender.sal.test.ts:277:describe("Sal's laugh: the action holds the posture, the shoulders' beat is ONE number of body.json for the scene", () => {
+tests/blender.sal.test.ts:314:  it("every laughing row holds one shrug through all its laugh poses: no shoulder pulse of its own (the slap's lift is the arm's)", () => {
+tests/blender.sal.test.ts:433:describe("the record is the same from the same source: it holds no time of the build", () => {
+tests/capture.focus.test.ts:75:  it("moves focus to a player-held card within 15 deg facing eye, holds to 20 deg, and returns past 20 deg", () => {
+tests/capture.mouths.test.ts:26:describe("mouthsIn: each seen head's jaw, as the drawn mesh holds it", () => {
+tests/copy.note.test.ts:11:  it("holds no sentence about a stand-in when the scene's own list of stand-ins is empty", () => {
+tests/core.contexthold.test.ts:21:describe("the hold on a lost WebGL context (M45)", () => {
+tests/engine.headset.test.ts:369:  it("M45 in the emulator: a lost context in a session holds the night; after the restore the session's frames and the night go on, and the page's frame writes no fault on the lost context", async 
+tests/engine.reviewhand.test.ts:30:  it("the hand: every man's move is his own by his rules, the log holds the 23 rows in order and no other voice row, and the departures are four", () => {
+tests/engine.reviewhand.test.ts:105:  it("the take is the same bytes twice, holds the 23 rows and no other voice row, and carries its record", () => {
+tests/engine.test.ts:140:  it("the preset hand.whole holds one whole hand, played by the real hands, and its end", () => {
+tests/engine.views.test.ts:48:  it("room.v1 holds the three men's heads in their thirds: Vince left, Sal middle, Donnie right", () => {
+tests/engine.wordtimes.test.ts:16:  it("asked of the sound line by line, they are the ones the list itself holds", () => {
+tests/faces.body.test.ts:106:  it("finds neck, head, the mount and the two holds by name", () => {
+tests/faces.body.test.ts:230:  it("into the right hand: nothing jumps, it hangs from sal_hold_R, it follows the hand and no longer the lip", () => {
+tests/faces.body.test.ts:265:  it("with atTheHold it sits at the hold node's own place and turn; the left hand works the same", () => {
+tests/faces.config.test.ts:158:  it("the config of today holds every one of the 37 names", () => {
+tests/faces.eased-step.test.ts:18:  it("mouth moves smoothly inside a 4-tick (67 ms) step instead of holding flat", () => {
+tests/faces.eased-step.test.ts:43:  it("lids move smoothly across ticks inside a blink instead of holding for 67 ms", () => {
+tests/faces.first-tick-jaw.test.ts:76:  it("at all four start phases (lineSince % 4 = 0, 1, 2, 3), face.line is playing on tick === lineSince and holds 4 ticks", () => {
+tests/faces.head-share-you.test.ts:14:  it("holds Donnie per-man share 0.80 / 10 deg while config default stays 0.60 / 22 deg for Sal and Vince", () => {
+tests/faces.headcast.test.ts:25:  it("the names: the head and the eyeballs, and nothing a mouth holds", () => {
+tests/faces.hold-eye-aim.test.ts:32:describe("B2125 (3) / B2093 (4): eye aim counts with the applied yaw of head and shoulders during a hold", () => {
+tests/faces.hold-eye-aim.test.ts:36:  it("Vince with glass up (full hold & half hold) looking at Sal: drawn shoulders + head + eyes point within 2.0 deg of Sal, or eye is at clamp", () => {
+tests/faces.hold-eye-aim.test.ts:102:  it("Donnie with glass up (full hold & half hold) looking at Sal and Vince: drawn shoulders + head + eyes point within 2.0 deg, or eye is at clamp", () => {
+tests/faces.laugh-bursts.test.ts:142:  it("opens mouth within 0.1 s of burst start, holds eyes/cheeks through silences < 0.5 s, eases in silences >= 0.5 s, shakes only in bursts, and eases to rest in 0.4–0.8 s after last sound",
+tests/faces.laugh-floor.test.ts:17:  it("B1580 (3): D2.10 floor holds between beats (tick 84), jaw shuts within 12 ticks after last beat (tick 124 <= 0.05) with closed-lip smile, and mouth is word's own from tick 140 (jaw <= 0.22)
+tests/faces.laugh-floor.test.ts:61:  it("B3234 (1) / B3670 (2): Vince laugh mix holds V1 peak (jawOpen 0.36, mouthLowerDown 0.20, mouthUpperUp 0.14, mouthStretch 0.45) and eyeSquint sum 0.57", () => {
+tests/faces.laugh-floor.test.ts:76:  it("B3163 (3) / B3829 (2) / B4048 / B4661 (1) / B4689 (2): Sal laugh mix holds A1 peak (jawOpen 0.22, mouthLowerDown 0.22/0.25, sal_laughUpperLip sum 1.0)", () => {
+tests/faces.live.test.ts:53:  it("stepped, a face holds for its whole step", () => {
+tests/faces.live.test.ts:140:  it("every blink shuts the lids fully for a whole step, and goes through a line that holds the eyes wide", () => {
+tests/faces.narrow-vowel-glide-lips-gap.test.ts:44:  it("all six narrow-vowel rows improve above their pre-mend corrSpoken and reach >= 0.30 where holdable", async () => {
+tests/faces.own-line-look.test.ts:21:describe("B1580 (5): own-line look holds listener from 10 ticks before first letter to last letter", () => {
+tests/game.night.test.ts:167:  it("once the deal is done, one line for the reader holds all four hands in seat order, the player's included, each with its name", () => {
+tests/game.night.test.ts:188:  it("once the draw is over, one line for the reader holds what each seat still in holds now, and it is what is shown at the showdown", () => {
+tests/game.night.test.ts:220:  it("every move and every swap of the made-up player carries a reason for the reader: what he holds, and the rule or the chance of madeUpPlayer that decided it", () => {
+tests/game.night.test.ts:346:  it("rule: if he keeps the keys for game.keysHoldSeconds the night is over", () => {
+tests/game.rules.test.ts:759:  it("rule: he may keep the keys in his pocket for the config's hold; then Sal says good night and the night ends", () => {
+tests/game.rules.test.ts:1355:  it("rule: cards can be shown only while he holds them", () => {
+tests/hands.audio-and-haptics.test.ts:345:describe("Pass 19: 1,000-tick wrist-watch debounce & leave-hold timer audit (WebXR trackedHand & desktop mouseHands)", () => {
+tests/hands.audio-and-haptics.test.ts:346:  it("WebXR trackedHand: debounces 500 ticks of watch-button tremble and keeps leave-hold progress strictly in [0, 1] across 500 ticks of oscillation/cancel", () => {
+tests/hands.audio-and-haptics.test.ts:431:  it("desktop mouseHands: 1,000 ticks of rapid KeyW/KeyH/KeyL/KeyR oscillations keep hold progress in [0, 1], avoid floods, and settle cleanly", () => {
+tests/hands.bet.test.ts:234:  it("the ante from each of his three money places: the thing rests past the line; no other thing moves over 5 mm but the stack the game's own play pays; the holding wrist's step stays inside the reach'
+== (3) my sent mails and reports naming a hold with 'against 0' or 'open mouth' (names, newest last)
+report85.txt report108.txt report109.txt report115.txt report116.txt part176e.txt mail255.txt mail329.txt mail436.body.txt mail436.txt mail445.body.txt mail445.txt 
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.

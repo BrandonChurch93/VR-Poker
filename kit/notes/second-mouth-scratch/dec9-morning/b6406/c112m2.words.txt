@@ -1,0 +1,5 @@
+c112m2.words.txt -- words and forecast before the run of c112m2.sh. Written 12:18:58 PM MT Dec 11 (clock read). For B6406 (3). At rest, by git at bcbbbe7c; no fetch, no test run, no line changed.
+WHAT I HAD READ BEFORE THESE WORDS: c112k.out (K1 and K2 held: 32 kept logs, 27 with their head kept, all 27 at a turn of 40.0 degrees) and c112m.out. c112m.out shows three test files that name the laugh's hold by those words (the faces' shape-names test, the light's r255 test, my page test); its part (2) took every row with the word "holds" and stopped at 44 lines before my own files: a miss of the tool's pattern and limit, the third of this kind today. Its part (3) names no mail of mine about 6 rows at 34 and 21 px against 0 (M2 held; M1 not shown).
+FORECAST:
+M3. Among the rows of my own scene tests (mouth-inside, mouth-tone) there are rows at the laugh's hold; a set of 4 film and 2 rough rows with a bar of 0 px is not among the rows of my clone at bcbbbe7c.
+IF M3 holds, my line on (3) is that I cannot name those 6 rows from what I hold, and I say which step of mine on the hold IS made and where.
