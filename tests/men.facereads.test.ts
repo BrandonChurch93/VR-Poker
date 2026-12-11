@@ -187,9 +187,18 @@ const readOf = (who: Man, sip: string): Promise<Reads> => {
   return p;
 };
 // The counts as read on the line (agent/men-roadb-line, Dec 8, 2026): calls of faceAt a drawing, with the pace against with none.
+//
+// VINCE'S TWO PINS WRITTEN ANEW (the lead's B6082 (6), 12:36 AM MT Dec 11, 2026; scratch). The old pins: 7.53 (sip.1) and
+// 7.67 (sip.2) against 2.00, as read on the line and on d132284d020313b930c70cdd0f9efb8139ae8d09. The new number: 7.80
+// against 2.00 for both, as the rows print since bb21df51fe929fbb3d2b2cec6c9cbeced4791297 (MEASURED there, 44,768 calls
+// in 5,736 drawings, and in the whole read of 10:06 PM MT Dec 10 to 12:08 AM MT Dec 11, 2026).
+// The cause: no caller of faceAt calls more; his sips are shorter on the 18-step way home, the read has 717 second
+// starts where it had 884, and the drawings left are in larger part the ones that ask most.
+// THE BAR IS NOT TOUCHED: 2.00, a drawing with the pace reads the whole face no more often than with no pace laid. It
+// stands NOT MET; the two rows that hold it keep their expected-fail mark.
 const NOT_MET: Record<string, string> = {
-  "Vince sip.1": "7.53 against 2.00",
-  "Vince sip.2": "7.67 against 2.00",
+  "Vince sip.1": "7.80 against 2.00",
+  "Vince sip.2": "7.80 against 2.00",
   "Donnie sip.1": "16.24 against 4.00",
   "Donnie sip.2": "16.54 against 4.00",
   "Donnie sip.3": "16.14 against 4.00",
