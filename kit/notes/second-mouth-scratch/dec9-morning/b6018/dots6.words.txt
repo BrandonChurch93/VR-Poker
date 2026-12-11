@@ -1,0 +1,13 @@
+B6018 (4), the dots against the sample count: words before any draw, written at 8:19:16 PM MT Dec 10.
+(2) did not hold (b6018/dots5.out). So, counts alone, no bar: wr2's rough 89529eaa drawn by my far-dots file at ticks 40, 71, 100, 125,
+with the page's multisample stores given 2 samples, then 8, in place of the 4 the page asks.
+THE KNOB: a scratch copy of tests/world.donnie.fardots.test.ts as it lies at bcbbbe7c with three lines changed (b6018/fardots.samples.knob.ts):
+ the file's own "samples off" pass gives DONNIE_FARDOTS_GIVE samples in place of 0. The samples-as-shipped pass is not changed.
+ After each store the page makes, the copy also notes 10000 + 100 x the GL's most samples (MAX_SAMPLES) + the samples the store holds
+ (RENDERBUFFER_SAMPLES): 10402 = the GL's most is 4 and the store holds 2. It prints in the log's "asks" list.
+ The copy is laid into the run tree for the draw alone and taken out after; it is in no branch of the build; the file itself is not changed.
+WHAT IS READ: the dots per tick with 4 (the row's own pass, drawn again in the same run) and with the samples given; the store's own number.
+ If the store holds another number than the one given, the software GL did not give it, and that draw says nothing of that number.
+ If the first draw prints the GL's most as under 8, the draw with 8 is not made, and that is said.
+WHAT IT WOULD SAY: dots that rise and fall with the samples follow the sample count; the same dots at 2, 4, 8 do not. 0 samples gave 0 dots.
+One draw at a time, under the 1,200 s cap; disk printed before each; floor 3,000 MB. Nothing made, carried, placed or named.
