@@ -23,3 +23,8 @@ chain 2f exit 0 1180 s 9:18:55 AM
 rows 2f exit 0 9:19:01 AM
   NECK STEP LEFT OUT: rows 362 ; passed 134 (standing folder 190 ); not passed by value 97 ( 169 ); for no reading of this file 131 ( 3 ); red now, not there 54 ; red there, not now 0 ; by value now, not by value there 0 ; by value there, not by value now 57
 after: main 0 files differing; free 2702 MB; done 9:19:01 AM
+chain 3f start (trial_chain_3_the_mouth_on_the_page.sh page,comp film), free 2701 MB; main bdfc05940 9:19:58 AM
+chain 3f exit 0 481 s 9:28:00 AM
+rows 3f exit 0 9:28:06 AM
+  NECK STEP LEFT OUT: rows 362 ; passed 145 (standing folder 190 ); not passed by value 109 ( 169 ); for no reading of this file 108 ( 3 ); red now, not there 43 ; red there, not now 0 ; by value now, not by value there 0 ; by value there, not by value now 45
+after: main 0 files differing; free 2701 MB; done 9:28:07 AM

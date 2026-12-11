@@ -985,3 +985,4 @@ After chains 1, 2 rough, 3 rough (the compose steps not yet) and 2 film, of 362 
   before the ear (wedge and dash) 3; twelve kinds with 2 each; eleven kinds with 1 each (the record names each).
 - The 97 red on both (35 kinds): the film's 66 read the standing film's own records in the copy; the rough's 31 are read
   on x5. Whether a VALUE of those 31 differs from the standing rough's: not yet laid side by side; UNKNOWN till then.
+| 1280, 3 page,comp film | 481 s (about 480 s by the film's page step; no forecast written) | 145 | 109 | 108 | 0 | page compose and composites each said exit 0 now (both tiers' stills stand in the copy's scratch); no miss |
