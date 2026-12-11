@@ -158,7 +158,7 @@ points to a block at its foot. Nothing is built.
     forecast was not in it; set right in a96fa5f76 before any run.
     Of that reader's 4 forecast cells 3 did not hold. The corner
     my opening sums measure from is not the ring's farthest point
-    at the laugh: "about 10 mm outside the row's ends" is 11.1 and
+    at the laugh: "about 10 mm outside the row's ends" is 11.0 and
     10.2 mm on film from the farthest point. A line on the rough's
     two corners' heights said nothing of the two ends; set right.
 

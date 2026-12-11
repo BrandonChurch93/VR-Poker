@@ -266,6 +266,31 @@ What the points say, no more:
 - SET RIGHT, numbers of the B6492 paper and of my 2:22 PM mail: the
   corner "about 10 mm outside the row's ends" was measured from the
   carried rest corner. From the ring's farthest point (my sums by
-  python3): film 11.1 and 10.2 mm (was 10.1 and 9.9); rough 13.6
+  python3): film 11.0 and 10.2 mm (was 10.1 and 9.9); rough 13.6
   and 10.3 mm (was 11.6 and 10.3). The px-a-mm is not read again.
 - Whether a seat sees that end as tall: NOT READ; it takes a draw.
+
+SET RIGHT 2:39 PM MT: I first wrote film "11.1" above where the tool
+printed 11.0 (50.65 less 39.6, cells rounded to 0.1); pushed so in
+544986c2a, set right here before any mail carried it.
+
+Forecast cells of this paper in all, by python3: A 4, B 7, R 4 =
+15; not held: B6 (-x), R1 (+x), R2, R3 = 4.
+
+## Miss 4 read: the opening on the PLACED film db9ba1f1, by file
+
+FORECAST (STATED, from no run, 2:40 PM MT), written and committed before
+the three readers (opening, sums, ring; all unchanged) are run on
+the join's own film db9ba1f1. What is known before: by the read
+with no forecast its rest is 2da45963's and four shapes part, two
+of them in the laugh (jawOpen, the mouthLowerDown pair).
+- P1. One simple ring of 81 points; rest corners points 2342 and
+  2111 at the same rest places as on 2da45963.
+- P2. At the test's laugh each carried corner's x stands within 1
+  mm of 2da45963's (49.7 and -49.9).
+- P3. Each carried corner stands 9 to 11 mm outside the row's end.
+- P4. No step reads under 0 at either face.
+- P5. At 8 mm inward the opening parts from 2da45963's (11.86 and
+  7.49) by 1 mm or more on at least one side.
+- P6. The ring's farthest point at the test's laugh is not the
+  rest corner on either side, and under 1.5 mm farther out.
