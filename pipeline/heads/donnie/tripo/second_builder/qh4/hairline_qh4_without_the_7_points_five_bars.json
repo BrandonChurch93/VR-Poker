@@ -1,0 +1,441 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/hairline_a_records_places_without_some_points_against_the_five_bars.py",
+ "says": "the rough hairline: QH4's moved places without the 7 points of job 1163's list, counted against the five bars; a count in memory, no head file written",
+ "checkout": {
+  "commit": "53de7e6cab5dd357241693c89c39f46cd476259b",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f"
+ },
+ "in": {
+  "path": "/dev/shm/t/w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+ },
+ "places": {
+  "file": "hairline_qh4_float32.json",
+  "sha256": "6c061e9f2cf23b313dc1bf6f9a7e890746369c84d793061318d6ef41339f1e02"
+ },
+ "records": [
+  {
+   "file": "o2S.film.open.png.record.json",
+   "sha256": "8fe76d817f2966b94319b68d8bb3eca1039ee25570b50dd6913466f3db48a5b1"
+  },
+  {
+   "file": "o2S.film.open.13.png.record.json",
+   "sha256": "3b1c4b59d4efd404ae5773d4de6b0c652557137b112bad08e4777b4064f07d5c"
+  }
+ ],
+ "pointsNamed": [
+  2550,
+  2578,
+  3894,
+  3905,
+  4124,
+  4179,
+  4222
+ ],
+ "pointsWhoseMoveIsSetTo0": [
+  2550,
+  2578,
+  3894,
+  3905,
+  4124,
+  4179,
+  4222
+ ],
+ "hisSeenPointsStanding": {
+  "hisSeenPoints": 92432,
+  "medianMm": 0.5,
+  "p95Mm": 1.45,
+  "greatestMm": 3.44,
+  "over1mm": 15223,
+  "over2mm": 1231,
+  "over3mm": 29
+ },
+ "theRecordWhole": {
+  "hisSeenPointsToOurTriangles": {
+   "hisSeenPoints": 92432,
+   "medianMm": 0.5,
+   "p95Mm": 1.44,
+   "greatestMm": 2.81,
+   "over1mm": 15275,
+   "over2mm": 817,
+   "over3mm": 0
+  },
+  "movesAndTriangles": {
+   "pointsMoved": 36,
+   "placesMoved": 33,
+   "outsideTheBox": 0,
+   "greatestMoveMm": 1.489,
+   "movesOver1p5Mm": 0,
+   "trianglesWithAMovedCorner": 154,
+   "statesRead": 13,
+   "placesSplit": 0,
+   "turnedOver": 0,
+   "newlyAgainstTheirPointsNormals": 0,
+   "ofArea0": 0,
+   "ofArea0Standing": 0
+  },
+  "fromTheSeatPxInTheHairlineBox": {
+   "o2S.film.open.png.record.json at 26.3": {
+    "oursNearerOver3mm": {
+     "standing": 554,
+     "now": 529,
+     "overStanding": false
+    },
+    "hisNearerOver3mm": {
+     "standing": 1187,
+     "now": 1095,
+     "overStanding": false
+    }
+   },
+   "o2S.film.open.13.png.record.json at 13.3": {
+    "oursNearerOver3mm": {
+     "standing": 2209,
+     "now": 2132,
+     "overStanding": false
+    },
+    "hisNearerOver3mm": {
+     "standing": 3366,
+     "now": 3187,
+     "overStanding": false
+    }
+   },
+   "o2S.film.open.png.record.json at 26.3 MIRRORED": {
+    "oursNearerOver3mm": {
+     "standing": 482,
+     "now": 477,
+     "overStanding": false
+    },
+    "hisNearerOver3mm": {
+     "standing": 1281,
+     "now": 1214,
+     "overStanding": false
+    }
+   },
+   "o2S.film.open.13.png.record.json at 13.3 MIRRORED": {
+    "oursNearerOver3mm": {
+     "standing": 1921,
+     "now": 1886,
+     "overStanding": false
+    },
+    "hisNearerOver3mm": {
+     "standing": 3488,
+     "now": 3362,
+     "overStanding": false
+    }
+   }
+  }
+ },
+ "theRecordWithoutThePoints": {
+  "hisSeenPointsToOurTriangles": {
+   "hisSeenPoints": 92432,
+   "medianMm": 0.49,
+   "p95Mm": 1.41,
+   "greatestMm": 3.24,
+   "over1mm": 14678,
+   "over2mm": 751,
+   "over3mm": 4
+  },
+  "movesAndTriangles": {
+   "pointsMoved": 29,
+   "placesMoved": 26,
+   "outsideTheBox": 0,
+   "greatestMoveMm": 1.419,
+   "movesOver1p5Mm": 0,
+   "trianglesWithAMovedCorner": 135,
+   "statesRead": 13,
+   "placesSplit": 0,
+   "turnedOver": 0,
+   "newlyAgainstTheirPointsNormals": 0,
+   "ofArea0": 0,
+   "ofArea0Standing": 0
+  },
+  "fromTheSeatPxInTheHairlineBox": {
+   "o2S.film.open.png.record.json at 26.3": {
+    "oursNearerOver3mm": {
+     "standing": 554,
+     "now": 547,
+     "overStanding": false
+    },
+    "hisNearerOver3mm": {
+     "standing": 1187,
+     "now": 1091,
+     "overStanding": false
+    }
+   },
+   "o2S.film.open.13.png.record.json at 13.3": {
+    "oursNearerOver3mm": {
+     "standing": 2209,
+     "now": 2176,
+     "overStanding": false
+    },
+    "hisNearerOver3mm": {
+     "standing": 3366,
+     "now": 3170,
+     "overStanding": false
+    }
+   },
+   "o2S.film.open.png.record.json at 26.3 MIRRORED": {
+    "oursNearerOver3mm": {
+     "standing": 482,
+     "now": 485,
+     "overStanding": true
+    },
+    "hisNearerOver3mm": {
+     "standing": 1281,
+     "now": 1186,
+     "overStanding": false
+    }
+   },
+   "o2S.film.open.13.png.record.json at 13.3 MIRRORED": {
+    "oursNearerOver3mm": {
+     "standing": 1921,
+     "now": 1921,
+     "overStanding": false
+    },
+    "hisNearerOver3mm": {
+     "standing": 3488,
+     "now": 3231,
+     "overStanding": false
+    }
+   }
+  }
+ },
+ "theMovedPointsOfTheHeadDraw": [
+  {
+   "point": 2125,
+   "moveMm": [
+    -1.227953,
+    0.35236,
+    0.617933
+   ]
+  },
+  {
+   "point": 2195,
+   "moveMm": [
+    0.661746,
+    0.261255,
+    0.453603
+   ]
+  },
+  {
+   "point": 2509,
+   "moveMm": [
+    -0.294389,
+    0.55442,
+    1.251376
+   ]
+  },
+  {
+   "point": 2579,
+   "moveMm": [
+    -0.254773,
+    0.547677,
+    1.253566
+   ]
+  },
+  {
+   "point": 2606,
+   "moveMm": [
+    0.056973,
+    0.455014,
+    1.242197
+   ]
+  },
+  {
+   "point": 3909,
+   "moveMm": [
+    -0.119381,
+    -0.506841,
+    -0.587659
+   ]
+  },
+  {
+   "point": 4134,
+   "moveMm": [
+    0.364631,
+    1.040317,
+    -0.797963
+   ]
+  },
+  {
+   "point": 4140,
+   "moveMm": [
+    -0.096668,
+    0.265047,
+    0.094041
+   ]
+  },
+  {
+   "point": 4154,
+   "moveMm": [
+    0.057612,
+    -0.055864,
+    -0.030231
+   ]
+  },
+  {
+   "point": 4203,
+   "moveMm": [
+    -0.110524,
+    -0.176348,
+    -0.564108
+   ]
+  },
+  {
+   "point": 4215,
+   "moveMm": [
+    0.023446,
+    0.003129,
+    0.005077
+   ]
+  },
+  {
+   "point": 4223,
+   "moveMm": [
+    0.051914,
+    -0.097103,
+    -0.152523
+   ]
+  },
+  {
+   "point": 4227,
+   "moveMm": [
+    0.415632,
+    0.026822,
+    0.064164
+   ]
+  },
+  {
+   "point": 4233,
+   "moveMm": [
+    0.055572,
+    0.00675,
+    0.011337
+   ]
+  },
+  {
+   "point": 4238,
+   "moveMm": [
+    -0.25052,
+    -0.08405,
+    0.99684
+   ]
+  },
+  {
+   "point": 4247,
+   "moveMm": [
+    0.901789,
+    -0.38369,
+    -0.000124
+   ]
+  },
+  {
+   "point": 4262,
+   "moveMm": [
+    0.898664,
+    -0.307396,
+    -0.026456
+   ]
+  },
+  {
+   "point": 4270,
+   "moveMm": [
+    -0.056738,
+    0.037722,
+    -0.035598
+   ]
+  },
+  {
+   "point": 4287,
+   "moveMm": [
+    0.012613,
+    0.043973,
+    0.064756
+   ]
+  },
+  {
+   "point": 4391,
+   "moveMm": [
+    0.045922,
+    -0.022337,
+    0.122546
+   ]
+  },
+  {
+   "point": 4410,
+   "moveMm": [
+    0.003174,
+    -0.002243,
+    0.02335
+   ]
+  },
+  {
+   "point": 4427,
+   "moveMm": [
+    -0.023786,
+    -0.451237,
+    0.144248
+   ]
+  },
+  {
+   "point": 4438,
+   "moveMm": [
+    -0.33373,
+    -0.636019,
+    -1.023267
+   ]
+  },
+  {
+   "point": 4447,
+   "moveMm": [
+    0.00561,
+    -0.010349,
+    0.177715
+   ]
+  },
+  {
+   "point": 4548,
+   "moveMm": [
+    0.027917,
+    -0.033319,
+    -0.014268
+   ]
+  },
+  {
+   "point": 4568,
+   "moveMm": [
+    0.817806,
+    -1.03958,
+    -0.351105
+   ]
+  },
+  {
+   "point": 6360,
+   "moveMm": [
+    0.051914,
+    -0.097103,
+    -0.152523
+   ]
+  },
+  {
+   "point": 6361,
+   "moveMm": [
+    0.012613,
+    0.043973,
+    0.064756
+   ]
+  },
+  {
+   "point": 6391,
+   "moveMm": [
+    0.817806,
+    -1.03958,
+    -0.351105
+   ]
+  }
+ ]
+}

@@ -4179,3 +4179,30 @@ By B5863 (1) a further rule is worded only if its forecast by counts meets all f
 that and word nothing. If all five are met, the px toward his and from his are counted on the left moves next, before any
 word of a rule. Tool `hairline_a_records_places_without_some_points_against_the_five_bars.py`; job 1165.
 No file written; nothing built; the ONE build unspent; no bar moved.
+
+## 5:45 PM MT, Dec 10: job 1165 read (162 s): QH4 without the 7 points is RED on bars 1 and 5; no rule is worded
+
+MEASURED by count in memory on the standing rough 0ede6f9a against his file 0e612e02 (record
+`qh4/hairline_qh4_without_the_7_points_five_bars.json`, from commit 53de7e6ca, 0 files differing). The check on the tool:
+the record WHOLE gives QH4's own numbers, each one (0; 817; 2.81 mm; 1.489 mm; 529; 1,095; 2,132; 3,187; mirrored 477;
+1,214; 1,886; 3,362). 7 points named, 7 moves set to 0 (none shares a place with another moved point); 29 points at 26
+places left.
+
+| bar | the bar | standing | QH4 whole | QH4 without the 7 | |
+|---|---|---|---|---|---|
+| 1 his seen points over 3 mm | 0 | 29 | 0 | 4 | RED |
+| 1 over 2 mm | at most 1,231 | 1,231 | 817 | 751 | met |
+| 1 greatest | at most 3.00 mm | 3.44 | 2.81 | 3.24 | RED |
+| 2 turned over; newly against normals; area 0; places split | 0; 0; 0; 0 | | 0; 0; 0; 0 | 0; 0; 0; 0 | met |
+| 3 outside the box; greatest move | 0; at most 1.50 mm | | 0; 1.489 | 0; 1.419 | met |
+| 4 seat 26.3: ours nearer; his nearer over 3 mm | 554; 1,187 | 554; 1,187 | 529; 1,095 | 547; 1,091 | met |
+| 4 seat 13.3 | 2,209; 3,366 | 2,209; 3,366 | 2,132; 3,187 | 2,176; 3,170 | met |
+| 5 mirrored 26.3 | 482; 1,281 | 482; 1,281 | 477; 1,214 | 485; 1,186 | RED (485 over 482) |
+| 5 mirrored 13.3 | 1,921; 3,488 | 1,921; 3,488 | 1,886; 3,362 | 1,921; 3,231 | met (1,921 at the bar) |
+
+- Without the 7 points bar 1 is red (4 of his seen points over 3 mm, greatest 3.24 mm) and bar 5 is red (485 px against
+  482). By B5863 (1) no rule is worded on this count; nothing is built; no bar is moved.
+- So the 7 points that take more px from his than toward are among the moves that bring bar 1 to 0 and hold the mirrored
+  seat's cell under its standing count. QH4 stands as it was offered, with the risk written at 5:20 and 5:36 PM.
+- UNKNOWN: whether a part of the 7 (fewer points, or shorter moves) meets all five bars. Not counted here.
+A count, not a measurement of a file. No file written; the ONE build unspent.

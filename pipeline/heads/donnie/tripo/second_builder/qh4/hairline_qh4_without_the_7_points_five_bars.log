@@ -1,0 +1,17 @@
+start 5:41:54 PM rough 0ede6f9a his 0e612e02
+points moved 36 ; greatest move mm 1.489 ; mean 0.732
+points named 7 ; points whose move is set to 0 (with those that share a place) 7 [2550, 2578, 3894, 3905, 4124, 4179, 4222]
+standing bar 1 {'hisSeenPoints': 92432, 'medianMm': 0.5, 'p95Mm': 1.45, 'greatestMm': 3.44, 'over1mm': 15223, 'over2mm': 1231, 'over3mm': 29}
+the record WHOLE bar 1 {'hisSeenPoints': 92432, 'medianMm': 0.5, 'p95Mm': 1.44, 'greatestMm': 2.81, 'over1mm': 15275, 'over2mm': 817, 'over3mm': 0}
+the record WHOLE bars 2 and 3 {'pointsMoved': 36, 'placesMoved': 33, 'outsideTheBox': 0, 'greatestMoveMm': 1.489, 'movesOver1p5Mm': 0, 'trianglesWithAMovedCorner': 154, 'statesRead': 13, 'placesSplit': 0, 'turnedOver': 0, 'newlyAgainstTheirPointsNormals': 0, 'ofArea0': 0, 'ofArea0Standing': 0}
+the record WHOLE seat 26.3 [('ours', 529, 'standing', 554), ('hisN', 1095, 'standing', 1187)]
+the record WHOLE seat 13.3 [('ours', 2132, 'standing', 2209), ('hisN', 3187, 'standing', 3366)]
+the record WHOLE seat 26.3 MIRRORED [('ours', 477, 'standing', 482), ('hisN', 1214, 'standing', 1281)]
+the record WHOLE seat 13.3 MIRRORED [('ours', 1886, 'standing', 1921), ('hisN', 3362, 'standing', 3488)]
+the record WITHOUT the points bar 1 {'hisSeenPoints': 92432, 'medianMm': 0.49, 'p95Mm': 1.41, 'greatestMm': 3.24, 'over1mm': 14678, 'over2mm': 751, 'over3mm': 4}
+the record WITHOUT the points bars 2 and 3 {'pointsMoved': 29, 'placesMoved': 26, 'outsideTheBox': 0, 'greatestMoveMm': 1.419, 'movesOver1p5Mm': 0, 'trianglesWithAMovedCorner': 135, 'statesRead': 13, 'placesSplit': 0, 'turnedOver': 0, 'newlyAgainstTheirPointsNormals': 0, 'ofArea0': 0, 'ofArea0Standing': 0}
+the record WITHOUT the points seat 26.3 [('ours', 547, 'standing', 554), ('hisN', 1091, 'standing', 1187)]
+the record WITHOUT the points seat 13.3 [('ours', 2176, 'standing', 2209), ('hisN', 3170, 'standing', 3366)]
+the record WITHOUT the points seat 26.3 MIRRORED [('ours', 485, 'standing', 482), ('hisN', 1186, 'standing', 1281)]
+the record WITHOUT the points seat 13.3 MIRRORED [('ours', 1921, 'standing', 1921), ('hisN', 3231, 'standing', 3488)]
+exit 0 5:44:36 PM
