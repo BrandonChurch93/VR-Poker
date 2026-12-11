@@ -257,3 +257,16 @@ THIRD READER'S LAST THREE NAMED UNIT REDS (STATED by him, low mails, his clock r
  RULED BY THE LEAD, B6178 (2), 5:19 AM MT: his 2 rows that fell only on his clone and read green on a second reading (the forehead row; donnie rough of tests/pipeline.mouth.bytes) are setup, counted apart; they do not change the count. B6178 (4): the lead asks for the question on Donnie's rough again in one short mail; until his word, nothing of Donnie's rough is laid.
  OWNER COLUMN, ROW 1 (STATED by Sal's head at 5:10 AM, passed on by the lead in B6178 (3), no more than that): on this hash the lip-rim row's two edges over 3.0 mm (3.195 and 3.178 mm) both lie in the mouth inside's part; the lower lip's own skin reads 2.762 mm at most with 0 edges over; he makes no patch on the film head for it. The row stays red by name.
  Count unchanged: 33 against 36.
+
+SETUP FAULTS OF A READ, WRITTEN APART BY NAME, NOT IN THE COUNT (ruled by the lead; written after my clock read of 5:28:15 AM MT Dec 11). Hash read: 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5.
+ S1. tests/head.sal-b3004-forehead-unchanged, its row reading git show 73f2fef20. Ruled setup by B6141 (1).
+     reading 1, third reader, shallow clone (STATED by him): FAILED, "invalid object name '73f2fef20'".
+     reading 2, third reader, after git fetch --unshallow --filter=blob:none (STATED by him): PASSED.
+     mine, whole clone, in my unit whole (MEASURED): PASSED.
+ S2. tests/pipeline.mouth.bytes, the row "donnie rough: built again from the head pair of 9deed3b5, the sha256 is the record's and the landed file's". Ruled setup by its name by B6182 (1), 5:26 AM MT: counted apart, does not count against the tip.
+     reading 1, third reader, 4:43 AM, with the file's other rows (STATED by him): FAILED after 1.9 s, "donnie's head pair before the mouth is read at 9deed3b5ff9b4e0439e72243670eefe3c22e4953, which is not in this clone". No bytes compared. His clone held the commit but not its old files (blobs on demand).
+     reading 2, third reader, the file alone, 4:44 to 4:47 AM, the old files then in his clone (STATED by him): PASSED, 6.2 s.
+     mine, whole clone, in my unit whole (MEASURED): PASSED.
+     WHY THE CLONE'S DEMAND FAILED: UNKNOWN. STATED by the third reader at 5:27 AM (his answer to the lead's B6183 (3), a copy to me), from his kept file times and no new run: no pack was written into his clone during reading 1 (4:43:23 to 4:44:23 AM), so none of the row's three demands brought a file; three packs (2,975,241; 2,839,880; 4,813,016 bytes) were written at 4:44:40 to 4:44:42 AM by his own git cat-file -e from the shell, the runner stopped; a demand from inside a row did work on that clone at 2:54 AM (the forehead row's second reading). The row's call takes git's words into pipes and drops them, so git's own words were not kept. Which of the way of calling, the network at that minute, or something else made the difference: UNKNOWN, by him and by me. I ran nothing for it.
+ The lead's rule beside both (STATED, B6182 and the reader's 5:27 AM mail): a row that falls twice is a red.
+ Count unchanged: 33 against 36. Nothing of Donnie's is laid.

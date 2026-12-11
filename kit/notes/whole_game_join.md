@@ -6623,3 +6623,7 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 ### B6178 taken; the last three named unit reds (clock read 5:21:05 AM MT, Dec 11; disk 1,162 MB free)
 - STATED by the third reader (5:17, 5:18 AM): lip-rim 1 row and rough-lid-dots-and-crease 2 rows red on value. MEASURED by me, file read: rows 1, 2, 3 of the named list, same numbers. All 24 named unit rows have now fallen in his read; a unit red from here on is off the list.
 - B6178: (2) his 2 setup rows are counted apart; (3) Sal's head's word on the lip-rim row written in the owner column as STATED; (4) the question on Donnie's rough is named again in one short mail; (5) hold, lay nothing, mend nothing.
+
+### B6182 taken: Donnie's rough row is setup, apart, by name (clock read 5:28:15 AM MT, Dec 11; disk 1,162 MB free)
+- Ruled by the lead: the donnie rough row of tests/pipeline.mouth.bytes does not count against the tip. Written apart with its three readings (two STATED by the third reader, one MEASURED by me) beside the forehead row, in red_rows.0743e0b4.print.txt. Why his clone's demand failed: UNKNOWN.
+- Count 33 against 36. Tip held, nothing laid, nothing of Donnie's laid.
