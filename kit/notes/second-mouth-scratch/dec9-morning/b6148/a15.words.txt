@@ -17,3 +17,11 @@ FORECAST.
 - Left end column x 774: 0.53 to 0.56. Right end column x 905: 0.45 to 0.48.
 - No px of the 20 with a gain of 0.90 or more.
 - If any of the 20 reads 0.90 or more, the key is not what stands over it and I say so.
+
+a15b WORDS BEFORE THE READ, put on 3:49:00 AM MT Dec 11 (clock read), after a15's print. Files alone, the same eye, film and key.
+WHAT. c101.out says the row's two end columns (page x 774, the run y 535 to 545; page x 905, the run y 534 to 549) hold no lit px (Lum 90 or more) in
+the outline's run. Why is UNKNOWN on my lists. This reads down each of the two runs: how many of a px's four places hold upper teeth, and the key's gain.
+It cannot say why a px is not lit; it says what stands there and how much paint the key takes off.
+FORECAST.
+- Page x 774: upper teeth at 2 of 4 places or fewer at every px of the run; gain 0.53 to 0.54 where any is read.
+- Page x 905: upper teeth at 4 of 4 places at 13 px or more of the run's 16; gain 0.45 to 0.46 at every px read.
