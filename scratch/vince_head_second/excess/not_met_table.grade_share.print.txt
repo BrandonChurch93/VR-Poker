@@ -1,0 +1,793 @@
+ADDENDUM Z TO THE NOT MET FILE -- written 8:13:45 PM MT by grade_share_addendum.sh. Two reads named to the lead in Report 285 and in
+the at-once mail of 8:09 PM MT (Report 286): the TEXT read tip_colour (the tree the kept lit stills were drawn on, against my clone) and
+the read grade_share (how much of that tree's skin grade each px of the kept lit stills shows, by row from the lips' line, and in the red
+band's own px). The stills: the placed pair (85a2bb58) at the join's C rest, close view and seat view, rough and film. Reads by files and
+kept stills alone: no make, no draw, no build, no test. NO BAR IS MOVED AND NO ROW IS CALLED MET; nothing here judges a row. No file of any
+tree is changed. No word is said on how a still reads to the eye. All MEASURED by the runs below unless marked.
+
+PART 1. THE LINES IN WORDS, each number checked by this script to stand in the outputs below, or taken from them by grep or awk:
+1. THE TWO TREES: the kept lit stills were drawn on the export of the joiner's tip (/tmp/vh/tip). Of the 9 files compared with my clone,
+   8 DIFFER and 1 is one and the same (the (A) lines below). T1 (written before the read): NOT so: (B) shows no differing
+   line of the grade's numbers or the curve's; the taking back of addenda X and Y used the numbers the stills' tree writes.
+2. THE SKIN GRADE: the export's src/world/lights.ts holds a table MEN_SKIN_GRADE whose line 143, under vince, is grade: [0.38, 0.84, 1.11],
+   and a block world.lights:headSkinGrade that writes the head's own colour as mix(colour, colour x that triple, sgMask) before the page's
+   light (the (E) lines below, whole). My clone's src/world/lights.ts holds neither word (0 lines).
+3. THE SUM (F): that grade times the lamp's colour made linear has G/R 1.749, B/R 1.576; addendum Y's 12 set lines stand at G/R from 1.743
+   to 1.757, B/R from 1.546 to 1.577; the product inside both: YES, YES. This sum was made by hand before its words (the words' second form
+   says so): no test written before its number. So addendum Y's word 6 and addendum X's word 2 (UNKNOWN what stands between a px taken back
+   and its own unlit colour) now read: it can be written as that grade times the lamp's colour.
+4. THE GRADE'S SHARE m BY ROW (the model of the words: 1 is the whole grade, 0 none), the least and greatest of the rows' middles, by awk:
+      gsr_close_rough: 163 rows; m_g from 0.996 to 1.017; m_b from 0.996 to 1.010
+      gsr_close_film: 163 rows; m_g from 0.995 to 1.009; m_b from 0.996 to 1.005
+      gsr_seat_rough: 28 rows; m_g from 0.987 to 1.006; m_b from 0.985 to 1.001
+      gsr_seat_film: 28 rows; m_g from 0.995 to 1.004; m_b from 0.990 to 1.002
+   Px with m_g under 0.90, under 0.50, over 1.10: 2, 0, 1 of 27710 (close rough); 0, 0, 17 of 27710 (close film); 0, 0, 0 of 784 (seat
+   rough); 0, 0, 0 of 784 (seat film). So in every row read, from the skin over the line through the line to the skin under it, the px
+   show the whole grade by this model.
+5. H1 (written before any number: do the red band's px show less of the grade than the skin over them): NOT so, both tiers at the close
+   view. Close rough: the band's height by column, middle 8.0 px; the middle of m_g IN THE BAND 0.998, OVER THE BAND 0.999. Close film: 7.0
+   px; 0.997 and 0.999. By the words: the band does not stand where the grade falls, by this read. H2: not read (H1 is not so). At the seat
+   view H1 is not read, as the words say: UNKNOWN there (the band's middle is 0.0 px, both tiers).
+6. WHAT THIS LEAVES: addendum X's word 3 (by E2 the red band at the close view comes with the page's tone curve) is not gainsaid by this
+   read: before the curve each px read stands at its own unlit colour times one triple, in the band as over it. What in the curve gives the
+   band is not read here. The grade's file is the light's owner's and the tree is the joiner's tip; I mend nothing; whose it is the lead rules.
+7. NOT READ, UNKNOWN: which rows of the NOT MET file set a lit still against the unlit drawn colour as if the page lit that colour as drawn
+   (it lights it times 0.38, 0.84, 1.11 on these px); the mouth ellipsoid's reach; px outside the columns' rows.
+A model that fits is no proof of what the page does on each sample. NOT UNDONE, as addendum X says: the 8-bit rounding; the cuts to 0..1;
+the mean of the tier's samples and the lens's blur.
+
+PART 2. THE WORDS, whole: grade_share_words.txt (34 lines, 4142 B; pushed before its tool existed), then tip_colour_words.txt
+(50 lines, 5577 B; two forms, the second added after the first run was read and says so):
+grade_share_words.txt -- THE WORDS OF THE READ grade_share_read.py, WRITTEN AND PUSHED BEFORE THE TOOL EXISTS AND BEFORE ANY NUMBER OF IT IS READ.
+By /root/vince_head_second, named to the lead in the at-once mail of 8:09 PM MT (Report 286). It follows the text read tip_colour (scratch
+excess/tip_colour.print.txt): the tree the kept lit stills were drawn on writes, in its src/world/lights.ts, the head's own colour as
+mix(colour, colour x (0.38, 0.84, 1.11), sgMask) before the page's light. Known before these words: addendum Y's set lines (the ratio X / a's
+G/R 1.743 to 1.757 over all px of each set, beside 1.749 for the whole grade under the lamp's colour and 0.791 for none). No number BY ROW and no
+number of the band's own px was read before these words. A read by files and kept stills alone: no make, no draw, no build, no test; it writes
+prints alone; it rules nothing, moves no bar, calls no row met; no file of any tree is changed.
+
+TAKES IN: what page_steps_read.py takes in and makes (its own lines, from its imports to the line before its part (b)): the kept lit still of
+  the placed pair at the join's C rest (close or seat, rough or film), each px of the columns' rows taken back to linear X; the unlit drawn
+  colour of the same px made linear, a; each column's own line px; and the rule of that tool's part (b) for the red band over the line on the
+  lit still (a px counts while its q is at or over the column's skin q plus 2.0, upward from the line).
+THE MODEL, said as a model: a px is k x a x lamp x (1 + m (grade - 1)), channel by channel, with the lamp's colour made linear (G/R 0.7913,
+  B/R 0.5395) and grade (0.38, 0.84, 1.11). Then, with r the G/R of X / a: m_g = (r - 0.7913) / (0.62 r - 0.16 x 0.7913); and with s the B/R of
+  X / a: m_b = (s - 0.5395) / (0.62 s + 0.11 x 0.5395). m is not cut to 0..1. The other lights, any shine, the mean of the tier's samples and
+  the lens's blur are NOT in the model; where m_g and m_b part, the model does not hold for that px.
+GIVES OUT, no line cut:
+ (1) BY ROW from each column's own line px (close: -84 to 78; seat: -14 to 13), over the columns: px read, the middle of m_g and of m_b, the
+     count of columns with m_g under 0.5, the middle of the lit still's q, the middle of a's Lum (linear).
+ (2) THE MASK'S FIRST PARTS AS THE EXPORT'S LINES 1458 TO 1460 WRITE THEM, run on a (the px's mean; the page runs them on each sample): with
+     Y = a's Lum, O = smoothstep(0.14, 0.26, Y) x smoothstep(0.03, 0.09, aR - aB); C = smoothstep(0.004, 0.014, Y) x smoothstep(0.04, 0.14,
+     (aR - aB) / max(aR, 0.001)); M = max(O, C). By row: the middle of O and of M. The mouth ellipsoid and the teeth's and inside's marks are
+     NOT in it (I hold no rest place by px); which of the two branches the page takes for Vince is NOT read.
+ (3) THE BAND: by column the band's height h on the lit still by the rule above; its middle, least, greatest. Then two groups of px in set
+     OVER's rows (above the line): IN THE BAND (the h px next over the line) and OVER THE BAND (the rest): px read, the middle of m_g, of m_b,
+     of O, of M, and the share of px with m_g under 0.90.
+WHAT WOULD COUNT (written before any number; no bar of the table, and it moves none), close view, each tier:
+ H1: if the middle of m_g IN THE BAND is under 0.90 and the middle of m_g OVER THE BAND is 0.95 or more: THE BAND'S PX SHOW LESS OF THE PAGE'S
+     SKIN GRADE THAN THE SKIN OVER THEM. If the middle IN THE BAND is 0.95 or more: the band does NOT stand where the grade falls, by this read.
+     Between: said as between; UNKNOWN.
+ H2, only if H1 is so: if the middle of M IN THE BAND stands within 0.10 of the middle of m_g IN THE BAND: the mask's Lum and redness parts,
+     run on my unlit colour, CAN BE WRITTEN as giving that fall; else what gives it (the ellipsoid, the samples' mean, or other): UNKNOWN.
+ At the seat view the rule reads a band of 0.0 px on the lit still (addendum X), so (3) holds no px there and H1 is not read: UNKNOWN.
+ A model that fits is no proof of what the page does. No word is said on how a still reads to the eye. The files are not mine; I mend nothing.
+
+tip_colour_words.txt -- THE WORDS OF THE TEXT READ tip_colour_read.sh, WRITTEN AND PUSHED BEFORE THE TOOL EXISTS AND BEFORE ANY LINE OF IT IS READ.
+By /root/vince_head_second, named to the lead in Report 285 as the read done while waiting on nothing. It follows addendum Y, whose word 6 left
+UNKNOWN what gives the triple (G/R 1.743 to 1.757, B/R 1.546 to 1.577) at which a px taken back stands against its own unlit colour. A read of
+TEXT alone: no still is opened, no make, no draw, no build, no test; no file of any tree is changed; it writes one print outside the trees. It
+rules nothing, moves no bar, calls no row met. Read before these words, by rg and sed on my clone: src/world/lights.ts, config/look.json,
+src/core/sampler.ts, src/faces/head.ts, src/scenes/vince/built/wear.ts, and the export's pipeline/mouth/proofb29f.mjs (Report 285 names them).
+
+WHY: the kept lit stills were drawn on the export of the joiner's tip (/tmp/vh/tip), and the sums of addenda X and Y took the page's numbers
+(config/look.json, src/core/sampler.ts) from my clone at 85a2bb58. Whether the two trees write the same numbers was not read.
+
+TAKES IN: text files of the export (/tmp/vh/tip) and of my clone (/home/user/workspace/VR-Poker at its HEAD). Nothing else.
+GIVES OUT, every matched line whole, with its file and line number (no line is cut):
+ (A) for each of these files, in the export and in the clone: bytes and blob (git hash-object --no-filters), and ONE AND THE SAME or DIFFER:
+     config/look.json, src/core/sampler.ts, src/core/headsetgrade.ts, src/world/lights.ts, src/world/materials.ts, src/faces/head.ts,
+     src/scenes/vince/built/wear.ts, src/scenes/vince/built/load.ts, src/scenes/vince/built/man.ts.
+ (B) for each of those that DIFFER: the lines of diff (clone against export) that hold one of the words exposure, toneCurve, gain, lift,
+     saturation, colour, sky, ground, or a colour written #rrggbb; and the count of all differing lines.
+ (C) in the export's src (.ts, tests left out): every line that holds toneMapping, outputColorSpace, ColorManagement, toneMapped,
+     overrideMaterial, scene.environment, LightProbe, AmbientLight, or that makes a light (SpotLight(, PointLight(, HemisphereLight(,
+     DirectionalLight(, RectAreaLight( ).
+ (D) in the export's src/faces, src/scenes/vince, src/core and src/world/lights.ts (.ts, tests left out): every line that holds .color,
+     vertexColors, colorSpace or onBeforeCompile.
+WHAT WOULD COUNT (written before any line is read; no bar of the table, and it moves none):
+ T1: if (A) says config/look.json or src/core/sampler.ts DIFFER and (B) shows a differing line with exposure, toneCurve, gain, lift or
+     saturation, or a differing line of the curve's own numbers: THE SUMS OF ADDENDA X AND Y TOOK BACK WITH NUMBERS THE STILLS' TREE DOES NOT
+     WRITE; said at once to the lead, and their px taken back do not stand until run again with the export's numbers.
+ T2: if not T1, and (B) shows a differing colour of a light, or (C) or (D) shows a light, a surrounding light or a colour laid on the head
+     that config/look.json's lightGroups do not write: named by file and line as a thing that could give the triple; whether it does is not
+     read by this: UNKNOWN.
+ Neither: said so; what gives the triple stays UNKNOWN.
+ No word is said on how a still reads to the eye. The files are not mine; I mend nothing.
+
+SECOND FORM OF THESE WORDS, ADDED AFTER THE FIRST RUN WAS READ (8:07 PM MT), and said so: nothing above is changed. The first run's (A) says all
+ the files but src/core/headsetgrade.ts DIFFER; its (B) shows no differing line of the grade's numbers or the curve's (T1: NOT so, by the first
+ form's own lines). Then, by grep and sed on the export's src/world/lights.ts (text, outside the tool, and said here), I read a table
+ MEN_SKIN_GRADE with a line `grade: [0.38, 0.84, 1.11]` under `vince`, and a block named world.lights:headSkinGrade that multiplies the head's
+ own colour by that triple under a mask. By hand, BEFORE these words: 0.84 x 0.7913 / 0.38 = 1.749 and 1.11 x 0.5395 / 0.38 = 1.576 (the lamp's
+ colour made linear), beside addendum Y's 1.743 to 1.757 and 1.546 to 1.577. So what follows is no test written before its number; it puts the
+ lines and the sum into a print by a pushed tool:
+ (E) the export's src/world/lights.ts, whole lines with their numbers: the comment over the interface MenSkinGradeSpec; the block `vince: {` of
+     MEN_SKIN_GRADE to its closing line; the lines that take grade and mouthBox from the table; the block world.lights:headSkinGrade from its
+     name to the line that writes diffuseColor.rgb = mix(. And whether my clone's src/world/lights.ts holds the words MEN_SKIN_GRADE or
+     headSkinGrade (a count of lines).
+ (F) the sum, by awk: the lamp's colour (the first "colour" of the export's config/look.json lines 7 to 10) made linear; Vince's grade triple
+     as (E) prints it; the product's G/R and B/R; and beside them the least and greatest of the 12 set lines of addendum Y's four outputs
+     (their ratio X / a's G/R and B/R, taken by the same grep as addendum Y's writer). YES or NO: the product's G/R inside that least-to-greatest,
+     and its B/R likewise.
+ WHAT IT SAYS AND DOES NOT: a YES says the triple of addendum Y's word 3 can be written as that grade times the lamp's colour. It does not say
+ which px the mask lets the grade reach, nor that the red band over the lips' line comes of the mask: NOT READ, UNKNOWN. The file is the
+ light's owner's and the tree is the joiner's tip; I mend nothing and name nothing to them.
+
+PART 3. THE LINES THAT SETTLE, by grep: the text read's (A) and (F) lines, then each grade_share run's head, count, band and H lines:
+   config/look.json: export 27770 B, blob 15a5ac9440b2c54cb020ee9eef2e06e6a6486257 | clone 26121 B, blob 529b9e848f6f6b52fa51a917d2aa854e7c46bddc | DIFFER
+   src/core/sampler.ts: export 15159 B, blob d5263df23a06e852c914c9fdb119c8d5cd609475 | clone 9134 B, blob 3d3a1f120414060a20a04531470953a7dae7ef8f | DIFFER
+   src/core/headsetgrade.ts: export 4796 B, blob 739e1da81dbfad9c31d54428f3523841eca0f5cb | clone 4796 B, blob 739e1da81dbfad9c31d54428f3523841eca0f5cb | ONE AND THE SAME
+   src/world/lights.ts: export 99584 B, blob 100e9233f64047534d45888269ca2980d3b27735 | clone 6647 B, blob 09827754e3098b3b1c5404e111325d9dfd1ce8d5 | DIFFER
+   src/world/materials.ts: export 17469 B, blob 2f0ed31153a0504d179dc6b5417fff82b0df0925 | clone 16482 B, blob a342681091055ee14c927b2bf9866481eb31650c | DIFFER
+   src/faces/head.ts: export 11907 B, blob 9988414b864f376d78dd75d822e1be9451526186 | clone 5999 B, blob 26961d8d84608dfd218d83e25dfc7ee4232673c9 | DIFFER
+   src/scenes/vince/built/wear.ts: export 4025 B, blob 25fa80c45e4ee7c63efedf92e45eff3da87cf631 | clone 3608 B, blob eaeb62bb84ce6d780299a2dd69644d0111b8ea03 | DIFFER
+   src/scenes/vince/built/load.ts: export 3898 B, blob 56376181be22fe57082702017a6e5f357bc3834a | clone 1557 B, blob 81155836a52e9e1ea8291e74353752a9d9723af2 | DIFFER
+   src/scenes/vince/built/man.ts: export 48009 B, blob 8e1f0f5dd60ff52bf976448e018bb18df0d31f04 | clone 8422 B, blob a000d1d0521cdb136bd61594bd30f32117155d30 | DIFFER
+(F) THE SUM:
+   the lamp's colour in the export's config/look.json: #ffe6c2, made linear R 1.0000, G 0.7913, B 0.5395 | Vince's grade as (E) prints it: 0.38, 0.84, 1.11 | the product: R 0.3800, G 0.6647, B 0.5988; its G/R 1.749, B/R 1.576
+   addendum Y's 12 set lines: the ratio X / a's G/R from 1.743 to 1.757, B/R from 1.546 to 1.577 | the product's G/R inside that: YES | its B/R inside that: YES
+grade_share_read.py close rough | the lamp's G/R 0.7913, B/R 0.5395 | grade [0.38, 0.84, 1.11] | whole grade under the lamp: G/R 1.749, B/R 1.576 | none: G/R 0.791, B/R 0.539
+px of the columns' rows: 27710 | read (taken back whole, no channel of a or of X at nothing): 27710 | over all read px: the middle of m_g 0.999, of m_b 0.998, of O 1.000, of M 1.000 | px with m_g under 0.90: 2; under 0.50: 0; over 1.10: 1
+(3) THE BAND over the line on the lit still, close rough, by part (b)'s rule: its height by column: middle 8.0 px, least 0, greatest 20, columns with 0: 37 of 170
+   IN THE BAND: px read 1342 | the middle of m_g 0.998, of m_b 0.998, of O 1.000, of M 1.000 | px with m_g under 0.90: 0 of 1342 (share 0.000) | the middle of the lit q 16.1, of a's Lum 0.3070
+      of them wholly showing skin of its own paint: 769 | the middle of m_g over those 0.998; px of those with m_g under 0.90: 0
+   OVER THE BAND: px read 12938 | the middle of m_g 0.999, of m_b 0.998, of O 1.000, of M 1.000 | px with m_g under 0.90: 0 of 12938 (share 0.000) | the middle of the lit q 10.6, of a's Lum 0.3784
+      of them wholly showing skin of its own paint: 12730 | the middle of m_g over those 0.999; px of those with m_g under 0.90: 0
+H1 close rough: the middle of m_g IN THE BAND 0.998 (asked under 0.90), OVER THE BAND 0.999 (asked 0.95 or more): NOT so: the band does not stand where the grade falls, by this read
+H2 close rough: not read (H1 is not so)
+grade_share_read.py close film | the lamp's G/R 0.7913, B/R 0.5395 | grade [0.38, 0.84, 1.11] | whole grade under the lamp: G/R 1.749, B/R 1.576 | none: G/R 0.791, B/R 0.539
+px of the columns' rows: 27710 | read (taken back whole, no channel of a or of X at nothing): 27710 | over all read px: the middle of m_g 0.999, of m_b 0.998, of O 1.000, of M 1.000 | px with m_g under 0.90: 0; under 0.50: 0; over 1.10: 17
+(3) THE BAND over the line on the lit still, close film, by part (b)'s rule: its height by column: middle 7.0 px, least 0, greatest 18, columns with 0: 43 of 170
+   IN THE BAND: px read 1184 | the middle of m_g 0.997, of m_b 0.998, of O 1.000, of M 1.000 | px with m_g under 0.90: 0 of 1184 (share 0.000) | the middle of the lit q 16.0, of a's Lum 0.3108
+      of them wholly showing skin of its own paint: 1061 | the middle of m_g over those 0.998; px of those with m_g under 0.90: 0
+   OVER THE BAND: px read 13096 | the middle of m_g 0.999, of m_b 0.998, of O 1.000, of M 1.000 | px with m_g under 0.90: 0 of 13096 (share 0.000) | the middle of the lit q 10.7, of a's Lum 0.3793
+      of them wholly showing skin of its own paint: 13073 | the middle of m_g over those 0.999; px of those with m_g under 0.90: 0
+H1 close film: the middle of m_g IN THE BAND 0.997 (asked under 0.90), OVER THE BAND 0.999 (asked 0.95 or more): NOT so: the band does not stand where the grade falls, by this read
+H2 close film: not read (H1 is not so)
+grade_share_read.py seat rough | the lamp's G/R 0.7913, B/R 0.5395 | grade [0.38, 0.84, 1.11] | whole grade under the lamp: G/R 1.749, B/R 1.576 | none: G/R 0.791, B/R 0.539
+px of the columns' rows: 784 | read (taken back whole, no channel of a or of X at nothing): 784 | over all read px: the middle of m_g 0.999, of m_b 0.998, of O 1.000, of M 1.000 | px with m_g under 0.90: 0; under 0.50: 0; over 1.10: 0
+(3) THE BAND over the line on the lit still, seat rough, by part (b)'s rule: its height by column: middle 0.0 px, least 0, greatest 2, columns with 0: 18 of 28
+   IN THE BAND: px read 13 | the middle of m_g 0.998, of m_b 1.000, of O 1.000, of M 1.000 | px with m_g under 0.90: 0 of 13 (share 0.000) | the middle of the lit q 14.9, of a's Lum 0.3154
+      of them wholly showing skin of its own paint: 8 | the middle of m_g over those 1.005; px of those with m_g under 0.90: 0
+   OVER THE BAND: px read 379 | the middle of m_g 0.999, of m_b 0.999, of O 1.000, of M 1.000 | px with m_g under 0.90: 0 of 379 (share 0.000) | the middle of the lit q 10.9, of a's Lum 0.3769
+      of them wholly showing skin of its own paint: 377 | the middle of m_g over those 0.999; px of those with m_g under 0.90: 0
+H1 seat rough: not read (the seat view, or a group without px): UNKNOWN
+grade_share_read.py seat film | the lamp's G/R 0.7913, B/R 0.5395 | grade [0.38, 0.84, 1.11] | whole grade under the lamp: G/R 1.749, B/R 1.576 | none: G/R 0.791, B/R 0.539
+px of the columns' rows: 784 | read (taken back whole, no channel of a or of X at nothing): 784 | over all read px: the middle of m_g 0.999, of m_b 0.998, of O 1.000, of M 1.000 | px with m_g under 0.90: 0; under 0.50: 0; over 1.10: 0
+(3) THE BAND over the line on the lit still, seat film, by part (b)'s rule: its height by column: middle 0.0 px, least 0, greatest 2, columns with 0: 16 of 28
+   IN THE BAND: px read 15 | the middle of m_g 1.003, of m_b 1.002, of O 1.000, of M 1.000 | px with m_g under 0.90: 0 of 15 (share 0.000) | the middle of the lit q 15.0, of a's Lum 0.3229
+      of them wholly showing skin of its own paint: 15 | the middle of m_g over those 1.003; px of those with m_g under 0.90: 0
+   OVER THE BAND: px read 377 | the middle of m_g 1.000, of m_b 0.999, of O 1.000, of M 1.000 | px with m_g under 0.90: 0 of 377 (share 0.000) | the middle of the lit q 10.8, of a's Lum 0.3768
+      of them wholly showing skin of its own paint: 377 | the middle of m_g over those 1.000; px of those with m_g under 0.90: 0
+H1 seat film: not read (the seat view, or a group without px): UNKNOWN
+
+PART 4. THE TEXT READ'S PRINT, WHOLE (tip_colour.print.txt, 174 lines, 16915 B; its second form's run; the first form's output is kept,
+121 lines, and its (A) to (D) lines differ from the second form's in 0 lines):
+tip_colour_read.sh, run 8:09:23 PM MT | the clone's HEAD 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7 | root 1704 MB free
+(A) THE FILES, export against clone:
+   config/look.json: export 27770 B, blob 15a5ac9440b2c54cb020ee9eef2e06e6a6486257 | clone 26121 B, blob 529b9e848f6f6b52fa51a917d2aa854e7c46bddc | DIFFER
+   src/core/sampler.ts: export 15159 B, blob d5263df23a06e852c914c9fdb119c8d5cd609475 | clone 9134 B, blob 3d3a1f120414060a20a04531470953a7dae7ef8f | DIFFER
+   src/core/headsetgrade.ts: export 4796 B, blob 739e1da81dbfad9c31d54428f3523841eca0f5cb | clone 4796 B, blob 739e1da81dbfad9c31d54428f3523841eca0f5cb | ONE AND THE SAME
+   src/world/lights.ts: export 99584 B, blob 100e9233f64047534d45888269ca2980d3b27735 | clone 6647 B, blob 09827754e3098b3b1c5404e111325d9dfd1ce8d5 | DIFFER
+   src/world/materials.ts: export 17469 B, blob 2f0ed31153a0504d179dc6b5417fff82b0df0925 | clone 16482 B, blob a342681091055ee14c927b2bf9866481eb31650c | DIFFER
+   src/faces/head.ts: export 11907 B, blob 9988414b864f376d78dd75d822e1be9451526186 | clone 5999 B, blob 26961d8d84608dfd218d83e25dfc7ee4232673c9 | DIFFER
+   src/scenes/vince/built/wear.ts: export 4025 B, blob 25fa80c45e4ee7c63efedf92e45eff3da87cf631 | clone 3608 B, blob eaeb62bb84ce6d780299a2dd69644d0111b8ea03 | DIFFER
+   src/scenes/vince/built/load.ts: export 3898 B, blob 56376181be22fe57082702017a6e5f357bc3834a | clone 1557 B, blob 81155836a52e9e1ea8291e74353752a9d9723af2 | DIFFER
+   src/scenes/vince/built/man.ts: export 48009 B, blob 8e1f0f5dd60ff52bf976448e018bb18df0d31f04 | clone 8422 B, blob a000d1d0521cdb136bd61594bd30f32117155d30 | DIFFER
+(B) THE DIFFERING FILES' LINES (clone against export; < is the clone, > the export):
+   config/look.json: differing lines in all: 66
+      >         "note": "Catchlight mirror term on built eyeballs (`eyeball_L`, `eyeball_R`; B532/B539, per-man bias B1644, tight-spark B2737 g62 4/4 & g63 12/12). Runs only on built eyeball materials via `onBeforeCompile` in `src/world/lights.ts`, driven by the real bulb position (`uEyeBulbPos`) and lamp-scaled bulb colour (`uEyeBulbColor`, zero when lamp is off). Zero extra lights, zero extra draws."
+   src/core/sampler.ts: differing lines in all: 246
+   src/world/lights.ts: differing lines in all: 1671
+      > /** Player-hand mesh names that receive the warm lamp-linked fill (and `_part`-gated cuff lift on `rough`). */
+      > /** Player-hand skin mesh names (clay skin on `film`, or `_part === 0` on `rough`) that receive the B1332 (2) skin lift. */
+      > /** Player-hand denim cuff mesh names without `_part` (`film` tier) that receive the cuff lift directly. */
+      > /** Hand GLB meshes intentionally outside fill/lift (identical watch dial on both tiers; rough shadow-only proxies). */
+      >   const lampColour = new THREE.Color(g.lamp.colour);
+   src/world/materials.ts: differing lines in all: 32
+   src/faces/head.ts: differing lines in all: 155
+      >     /** Unlifted hand-carry rest place and turn when OWN_POSE carries `mouthHoldOnly: true` (B5520 (2)). */
+      >     /** B5539 (4): extra mouth-hold Z lift around `pivotLocalM` eased by laugh weight and clip hand-take ramp. */
+   src/scenes/vince/built/wear.ts: differing lines in all: 15
+      >   // buttons and shoes as one draw, each part's colour painted on its corners (COLOR_0). Kept as the file has it.
+   src/scenes/vince/built/load.ts: differing lines in all: 48
+   src/scenes/vince/built/man.ts: differing lines in all: 566
+      >   // How the bone `head` stands in the man's own axes at rest: the reader is told his head's turn against it.
+      >       // then put the step being drawn back and wrote every bone again. Every one of these reads takes the eyes' and
+      >         // step first reads it; his body's `s` keeps the puppet step, and so does the breath, which lifts his chest.
+      >       // The look is still read on each step's pose; the clip's step is written again before anything is read.
+      >       // rough: 1.843 degrees on the cut's tick against 1.065 the most on the sip's way up, and the turn went
+      >         // over 60 mm, the longest 88.8 mm, against 26 and 75.8 mm without this mend.
+      >           // for the tick before it with a turn that tick never had. The step being drawn is written again after.
+      >           // of the turn again on the first step after the walk (tests/men.sipcuthome, the last row: his wrists
+      >     // The breath's rise lifts the arms and the head alike; through a sip it is eased off with the look's turn, so
+      <     // 3. Seat-side table props (card fan in left hand, whiskey glass on felt / lifted during sip).
+      >     // 4. Seat-side table props (card fan in left hand, whiskey glass on felt / lifted during sip).
+(C) THE EXPORT'S src: lines that set how colour is written out or that make a light:
+   src/scenes/phase0/scene.ts:354:  const lamp = new THREE.SpotLight(new THREE.Color(L.lamp.colour), L.lamp.strength, 7, THREE.MathUtils.degToRad(L.lamp.angleDegrees), L.lamp.softness, 1.6);
+   src/scenes/phase0/scene.ts:368:  scene.add(new THREE.HemisphereLight(new THREE.Color(L.fill.sky), new THREE.Color(L.fill.ground), L.fill.strength));
+   src/scenes/phase0/scene.ts:369:  const neon = new THREE.PointLight(new THREE.Color(L.neon.colour), L.neon.strength, 5, 2);
+   src/scenes/phase0/scene.ts:485:      scene.overrideMaterial = name === "standins" ? standInColour : name === "normals" ? normalMaterial : null;
+   src/scenes/donnie/built/bench.page.ts:21:renderer.outputColorSpace = THREE.SRGBColorSpace;
+   src/scenes/donnie/built/bench.page.ts:22:renderer.toneMapping = THREE.ACESFilmicToneMapping;
+   src/scenes/donnie/built/bench.page.ts:23:renderer.toneMappingExposure = gradeNumbers().exposure;
+   src/scenes/sal/built/bench.page.ts:28:renderer.outputColorSpace = THREE.SRGBColorSpace;
+   src/scenes/sal/built/bench.page.ts:34:  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+   src/scenes/sal/built/bench.page.ts:35:  renderer.toneMappingExposure = gradeNumbers().exposure;
+   src/faces/viewer.ts:83:  scene.add(new THREE.HemisphereLight(0xffffff, 0x404040, 1.6));
+   src/faces/viewer.ts:84:  const key = new THREE.DirectionalLight(0xffffff, 2.2);
+   src/faces/viewer.page.ts:70:      m = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false, side: THREE.DoubleSide });
+   src/faces/viewer.page.ts:74:      m = new THREE.MeshBasicMaterial({ color: own ? 0xffffff : 0x000000, toneMapped: false, side: THREE.DoubleSide });
+   src/ui/roughbatch.ts:265:      toneMapped: false,
+   src/ui/words3d.ts:185:      : new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, depthTest: !overAll, toneMapped: false, side: THREE.FrontSide });
+   src/ui/words3d.harness.ts:52:  scene.add(new THREE.AmbientLight(0xfff1dc, 0.7));
+   src/ui/words3d.harness.ts:53:  const key = new THREE.DirectionalLight(0xffe8c8, 1.4);
+   src/ui/words3d.harness.ts:67:  const boxMesh = (colour: number) => new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: colour, toneMapped: false }));
+   src/ui/words3d.harness.ts:80:  const rankingMesh = new THREE.Mesh(new THREE.PlaneGeometry(worn.widthM, worn.heightM), new THREE.MeshBasicMaterial({ map: worn.texture, transparent: true, toneMapped: false }));
+   src/core/sampler.ts:251:    const keepTone = renderer.toneMapping;
+   src/core/sampler.ts:252:    renderer.toneMapping = THREE.NoToneMapping;
+   src/core/sampler.ts:264:      renderer.toneMapping = keepTone;
+   src/core/sampler.ts:279:    const keepTone = renderer.toneMapping;
+   src/core/sampler.ts:280:    renderer.toneMapping = THREE.NoToneMapping;
+   src/core/sampler.ts:286:      renderer.toneMapping = keepTone;
+   src/core/sampler.ts:299:    const keepTone = renderer.toneMapping;
+   src/core/sampler.ts:300:    renderer.toneMapping = THREE.NoToneMapping;
+   src/core/sampler.ts:387:    renderer.toneMapping = keepTone;
+   src/core/headsetgrade.ts:39:/** The grade as the body of three.js's CustomToneMapping, in the Sampler's order. The exposure is the renderer's toneMappingExposure. */
+   src/core/headsetgrade.ts:43:    g.toneCurve === "none" ? "\tcolor = saturate( toneMappingExposure * color );" : "\tcolor = ACESFilmicToneMapping( color );",
+   src/core/headsetgrade.ts:65:export const useHeadsetGrade = (renderer: { toneMapping: THREE.ToneMapping; toneMappingExposure: number }, g: HeadsetGrade, chunks: Record<string, string> = THREE.ShaderChunk as unknown as Record<string, string>): THREE.ToneMapping => {
+   src/core/headsetgrade.ts:66:  renderer.toneMappingExposure = g.exposure;
+   src/core/headsetgrade.ts:68:    if (g.toneCurve === "aces") renderer.toneMapping = THREE.ACESFilmicToneMapping;
+   src/core/headsetgrade.ts:69:    return renderer.toneMapping;
+   src/core/headsetgrade.ts:79:  renderer.toneMapping = THREE.CustomToneMapping;
+   src/core/headsetgrade.ts:80:  return renderer.toneMapping;
+   src/world/lights.ts:906:  const lamp = new THREE.SpotLight(new THREE.Color(g.lamp.colour), 0, g.lamp.reachM, THREE.MathUtils.degToRad(cone.angleDegrees), cone.softness, 2);
+   src/world/lights.ts:916:  const wide = new THREE.SpotLight(new THREE.Color(g.lamp.colour), 0, 0, THREE.MathUtils.degToRad(g.lamp.wide.angleDegrees), g.lamp.wide.softness, g.lamp.wide.decay);
+   src/world/lights.ts:925:    const s = new THREE.SpotLight(
+   src/world/lights.ts:962:  const neon = new THREE.PointLight(new THREE.Color(g.neon.colour), 0, g.neon.reachM, 2);
+   src/world/lights.ts:965:  const flare = new THREE.PointLight(0xff3418, 0, 6, 2);
+   src/world/lights.ts:967:  const fill = new THREE.HemisphereLight(new THREE.Color(g.fill.sky), new THREE.Color(g.fill.ground), 0);
+   src/world/lights.ts:969:  const bounce = new THREE.HemisphereLight(new THREE.Color(g.lamp.bounce.sky), new THREE.Color(g.lamp.bounce.ground), 0);
+   src/capture/api.ts:178:  renderer.outputColorSpace = THREE.SRGBColorSpace;
+   src/capture/api.ts:882:        const tone = { mapping: renderer.toneMapping, exposure: renderer.toneMappingExposure };
+   src/capture/api.ts:890:            renderer.toneMapping = tone.mapping;
+   src/capture/api.ts:891:            renderer.toneMappingExposure = tone.exposure;
+   src/capture/gamescene.ts:118:        scene.overrideMaterial = normals;
+   src/capture/gamescene.ts:120:          scene.overrideMaterial = null;
+(D) THE EXPORT'S src/faces, src/scenes/vince, src/core, src/world/lights.ts: lines with .color, vertexColors, colorSpace, onBeforeCompile:
+   src/faces/strand-tile.ts:47:  tex.colorSpace = THREE.NoColorSpace;
+   src/faces/strand-tile.ts:60:  const prevCompile = mat.onBeforeCompile;
+   src/faces/strand-tile.ts:63:  mat.onBeforeCompile = (shader, renderer) => {
+   src/faces/viewer.ts:336:        if (s.name.style.color !== color) s.name.style.color = color;
+   src/faces/viewer.page.ts:70:      m = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false, side: THREE.DoubleSide });
+   src/scenes/vince/puppet/props.ts:108:  t.colorSpace = colour ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+   src/scenes/vince/puppet/props.ts:212:    vertexColors: true,
+   src/core/instances.ts:49:  copy.onBeforeCompile = (shader) => {
+   src/core/sampler.ts:193:      colorSpace: THREE.LinearSRGBColorSpace,
+   src/core/sampler.ts:232:        colorSpace: THREE.LinearSRGBColorSpace,
+   src/world/lights.ts:523:    "      wEyeLight.color = uEyeBulbColor;",
+   src/world/lights.ts:632:    const prevCompile = mat.onBeforeCompile;
+   src/world/lights.ts:646:    mat.onBeforeCompile = (shader, renderer) => {
+   src/world/lights.ts:1170:          const prevCompile = mat.onBeforeCompile;
+   src/world/lights.ts:1174:          mat.onBeforeCompile = (shader, renderer) => {
+   src/world/lights.ts:1361:          const prevCompile = mat.onBeforeCompile;
+   src/world/lights.ts:1365:          mat.onBeforeCompile = (shader, renderer) => {
+   src/world/lights.ts:1511:                  "/* world.lights:headSkinWrap */\n\tfloat hw = HEAD_WRAP_W * uHeadWrapScale;\n\tfloat dotNLWrap = clamp( ( dot( geometryNormal, directLight.direction ) + hw ) / ( ( 1.0 + hw ) * ( 1.0 + hw ) ), 0.0, 1.0 );\n\treflectedLight.directDiffuse += ( hw > 0.0 ? ( dotNLWrap * directLight.color ) : irradiance ) * BRDF_Lambert( material.diffuseContribution );",
+   src/world/lights.ts:1553:          const prevC = mat.onBeforeCompile;
+   src/world/lights.ts:1556:          mat.onBeforeCompile = (shader, renderer) => {
+   src/world/lights.ts:1614:          const prevCompile = mat.onBeforeCompile;
+   src/world/lights.ts:1618:          mat.onBeforeCompile = (shader, renderer) => {
+   src/world/lights.ts:1704:          const prevCompile = mat.onBeforeCompile;
+   src/world/lights.ts:1707:          mat.onBeforeCompile = (shader, renderer) => {
+   src/world/lights.ts:1744:          const prevCompile = mat.onBeforeCompile;
+   src/world/lights.ts:1747:          mat.onBeforeCompile = (shader, renderer) => {
+   src/world/lights.ts:1777:          const prevCompile = mat.onBeforeCompile;
+   src/world/lights.ts:1780:          mat.onBeforeCompile = (shader, renderer) => {
+(E) THE EXPORT'S src/world/lights.ts, whole lines (SECOND FORM; the words' second form says why and when):
+   the comment over the interface, lines 28 to 34:
+      28: /**
+      29:  * Unified per-man skin grade and felt-bounce table (B1269 (2)/(3), B1281 (2), B1292 (1)/(2)).
+      30:  * Applied identically on both `rough` and `film` tiers so the two tiers match within a few counts;
+      31:  * dark brows/hair (low albedo luminance) and lips/mouth interior (rest-pose local mouth ellipsoid)
+      32:  * are masked out so they remain at their ungraded base.
+      33:  */
+      34: export interface MenSkinGradeSpec {
+   the table's line 127 and its block vince, lines 141 to 156:
+      127: export const MEN_SKIN_GRADE: Readonly<Record<"sal" | "vince" | "donnie", MenSkinGradeSpec>> = {
+      141:   vince: {
+      142:     // B4680 (m364 Lot B): drop Vince cheek redness and match copy hue/sat/R/G/R/B on both tiers.
+      143:     grade: [0.38, 0.84, 1.11],
+      144:     roughMin: 0.95,
+      145:     feltStrength: 0.419,
+      146:     feltStrengthFilm: 0.533,
+      147:     feltLo: -0.24,
+      148:     feltHi: 0.52,
+      149:     shadowHi: 0.36,
+      150:     shadowLo: 0.02,
+      151:     downCap: 0.42,
+      152:     pitchFade: 0.85,
+      153:     crownSoftCap: 0,
+      154:     feltFloor: 0.55,
+      155:     mouthBox: [0.0, -0.102, 0.010, 0.036, 0.012, 0.018],
+      156:   },
+   the lines that take grade and mouthBox from the table:
+      1337:        const skinSpec = manKey ? MEN_SKIN_GRADE[manKey] : undefined;
+      1343:          const [gr, gg, gb] = skinSpec.grade;
+      1344:          const [mcx, mcy, mcz, mrx, mry, mrz] = skinSpec.mouthBox;
+   the block world.lights:headSkinGrade, lines 1449 to 1465:
+      1449:                 "world.lights:headSkinGrade",
+      1450:                 [
+      1451:                   "{",
+      1452:                   "  float sgL = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));",
+      1453:                   `  vec3 sgMouthD = (vHeadRestPos - vec3(${mcx.toFixed(4)}, ${mcy.toFixed(4)}, ${mcz.toFixed(4)})) / vec3(${mrx.toFixed(4)}, ${mry.toFixed(4)}, ${mrz.toFixed(4)});`,
+      1454:                   "  float sgMouthKeep = 1.0 - smoothstep(0.75, 1.15, length(sgMouthD));",
+      1455:                   ...(vinceMouthOn
+      1456:                     ? [
+      1457:                         "  sgMouthKeep = max(sgMouthKeep, max(step(0.99, vMouthTeeth), step(0.99, vMouthInside)));",
+      1458:                         "  float sgOrigMask = smoothstep(0.14, 0.26, sgL) * smoothstep(0.03, 0.09, diffuseColor.r - diffuseColor.b);",
+      1459:                         "  float sgCreaseMask = smoothstep(0.004, 0.014, sgL) * smoothstep(0.04, 0.14, (diffuseColor.r - diffuseColor.b) / max(diffuseColor.r, 0.001));",
+      1460:                         "  float sgMask = max(sgOrigMask, sgCreaseMask) * (1.0 - sgMouthKeep);",
+      1461:                       ]
+      1462:                     : [
+      1463:                         "  float sgMask = smoothstep(0.14, 0.26, sgL) * smoothstep(0.03, 0.09, diffuseColor.r - diffuseColor.b) * (1.0 - sgMouthKeep);",
+      1464:                       ]),
+      1465:                   `  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(${gr.toFixed(4)}, ${gg.toFixed(4)}, ${gb.toFixed(4)}), sgMask);`,
+   my clone's src/world/lights.ts: lines that hold MEN_SKIN_GRADE or headSkinGrade: 0
+(F) THE SUM:
+   the lamp's colour in the export's config/look.json: #ffe6c2, made linear R 1.0000, G 0.7913, B 0.5395 | Vince's grade as (E) prints it: 0.38, 0.84, 1.11 | the product: R 0.3800, G 0.6647, B 0.5988; its G/R 1.749, B/R 1.576
+   addendum Y's 12 set lines: the ratio X / a's G/R from 1.743 to 1.757, B/R from 1.546 to 1.577 | the product's G/R inside that: YES | its B/R inside that: YES
+ended 8:09:24 PM MT
+
+PART 5. THE FOUR OUTPUTS OF grade_share_read.py, WHOLE, each with what its run wrote of disk, memory, exit and times (one run at a time,
+nothing beside it):
+##### gsr_close_rough.out: 176 lines, 15304 B | before the run: root 1704 MB free;memory available 7089 MB; | exit 0 started 8:12:01 PM ended 8:12:11 PM; stderr 0 B
+page_steps_read.py close rough: the still /tmp/vh/joinrest/L_C_rough/vince_rough_close_rest.png | 170 columns x 488..657 | the line's px y1: least 467, middle 470, greatest 474 | 1 px is 0.349 thousandths at the lips | look.json: exposure 1.0, toneCurve aces, gain [1.13, 0.93, 0.93], lift [0, 0, 0], saturation 1 | sampler.ts: 9134 bytes, the 15 lines of its last pass each found once; the words bloom and glow in it: 0 | the earlier tool's lines from /tmp/vh/u1/lit_shift_close.py | raster and pictures 9.7 s
+(a) THE PX TAKEN BACK, close rough: px of the columns' rows 27710 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 27710 | of the whole px, linear numbers after both steps (x 255): Lum least 10.8, middle 44.2, greatest 101.0; the lit still's Lum there: least 41.2, middle 122.0, greatest 179.8
+grade_share_read.py close rough | the lamp's G/R 0.7913, B/R 0.5395 | grade [0.38, 0.84, 1.11] | whole grade under the lamp: G/R 1.749, B/R 1.576 | none: G/R 0.791, B/R 0.539
+px of the columns' rows: 27710 | read (taken back whole, no channel of a or of X at nothing): 27710 | over all read px: the middle of m_g 0.999, of m_b 0.998, of O 1.000, of M 1.000 | px with m_g under 0.90: 2; under 0.50: 0; over 1.10: 1
+(1) and (2) BY ROW from each column's own line px, close rough (170 columns): row | px read | m_g middle | m_b middle | columns with m_g under 0.5 | lit q middle | a's Lum middle | O middle | M middle
+   row  -84 |  170 |  0.999 |  0.998 |    0 |   13.9 | 0.3492 | 1.000 | 1.000
+   row  -83 |  170 |  1.000 |  0.999 |    0 |   13.8 | 0.3468 | 1.000 | 1.000
+   row  -82 |  170 |  0.999 |  0.998 |    0 |   13.7 | 0.3452 | 1.000 | 1.000
+   row  -81 |  170 |  0.999 |  0.999 |    0 |   13.4 | 0.3475 | 1.000 | 1.000
+   row  -80 |  170 |  1.000 |  0.999 |    0 |   13.1 | 0.3457 | 1.000 | 1.000
+   row  -79 |  170 |  1.000 |  0.998 |    0 |   12.7 | 0.3439 | 1.000 | 1.000
+   row  -78 |  170 |  1.000 |  0.998 |    0 |   12.4 | 0.3435 | 1.000 | 1.000
+   row  -77 |  170 |  1.000 |  0.999 |    0 |   12.2 | 0.3426 | 1.000 | 1.000
+   row  -76 |  170 |  1.000 |  0.998 |    0 |   12.0 | 0.3454 | 1.000 | 1.000
+   row  -75 |  170 |  1.000 |  0.999 |    0 |   11.8 | 0.3490 | 1.000 | 1.000
+   row  -74 |  170 |  0.999 |  0.999 |    0 |   11.9 | 0.3490 | 1.000 | 1.000
+   row  -73 |  170 |  1.001 |  1.000 |    0 |   11.7 | 0.3490 | 1.000 | 1.000
+   row  -72 |  170 |  1.000 |  0.999 |    0 |   11.6 | 0.3490 | 1.000 | 1.000
+   row  -71 |  170 |  1.001 |  0.999 |    0 |   11.6 | 0.3516 | 1.000 | 1.000
+   row  -70 |  170 |  1.000 |  0.999 |    0 |   11.6 | 0.3537 | 1.000 | 1.000
+   row  -69 |  170 |  0.999 |  0.999 |    0 |   11.5 | 0.3537 | 1.000 | 1.000
+   row  -68 |  170 |  1.000 |  0.999 |    0 |   11.4 | 0.3540 | 1.000 | 1.000
+   row  -67 |  170 |  1.000 |  0.999 |    0 |   11.4 | 0.3570 | 1.000 | 1.000
+   row  -66 |  170 |  1.000 |  0.998 |    0 |   11.4 | 0.3617 | 1.000 | 1.000
+   row  -65 |  170 |  1.000 |  0.998 |    0 |   11.3 | 0.3611 | 1.000 | 1.000
+   row  -64 |  170 |  1.000 |  0.998 |    0 |   11.3 | 0.3618 | 1.000 | 1.000
+   row  -63 |  170 |  1.000 |  0.999 |    0 |   11.3 | 0.3629 | 1.000 | 1.000
+   row  -62 |  170 |  0.999 |  0.998 |    0 |   11.3 | 0.3632 | 1.000 | 1.000
+   row  -61 |  170 |  0.999 |  0.998 |    0 |   11.3 | 0.3643 | 1.000 | 1.000
+   row  -60 |  170 |  1.000 |  0.998 |    0 |   11.2 | 0.3679 | 1.000 | 1.000
+   row  -59 |  170 |  1.000 |  0.999 |    0 |   11.2 | 0.3681 | 1.000 | 1.000
+   row  -58 |  170 |  1.000 |  0.999 |    0 |   11.2 | 0.3685 | 1.000 | 1.000
+   row  -57 |  170 |  0.999 |  0.999 |    0 |   11.1 | 0.3721 | 1.000 | 1.000
+   row  -56 |  170 |  0.998 |  0.998 |    0 |   11.1 | 0.3729 | 1.000 | 1.000
+   row  -55 |  170 |  0.999 |  0.998 |    0 |   11.1 | 0.3729 | 1.000 | 1.000
+   row  -54 |  170 |  0.998 |  0.998 |    0 |   11.0 | 0.3732 | 1.000 | 1.000
+   row  -53 |  170 |  0.999 |  0.998 |    0 |   11.0 | 0.3743 | 1.000 | 1.000
+   row  -52 |  170 |  0.999 |  0.998 |    0 |   10.9 | 0.3749 | 1.000 | 1.000
+   row  -51 |  170 |  0.999 |  0.998 |    0 |   10.8 | 0.3749 | 1.000 | 1.000
+   row  -50 |  170 |  1.000 |  0.998 |    0 |   10.8 | 0.3766 | 1.000 | 1.000
+   row  -49 |  170 |  0.999 |  0.998 |    0 |   10.7 | 0.3780 | 1.000 | 1.000
+   row  -48 |  170 |  0.999 |  0.997 |    0 |   10.6 | 0.3798 | 1.000 | 1.000
+   row  -47 |  170 |  1.000 |  0.997 |    0 |   10.5 | 0.3798 | 1.000 | 1.000
+   row  -46 |  170 |  1.000 |  0.997 |    0 |   10.4 | 0.3798 | 1.000 | 1.000
+   row  -45 |  170 |  0.999 |  0.998 |    0 |   10.3 | 0.3813 | 1.000 | 1.000
+   row  -44 |  170 |  0.999 |  0.998 |    0 |   10.3 | 0.3841 | 1.000 | 1.000
+   row  -43 |  170 |  0.998 |  0.997 |    0 |   10.2 | 0.3848 | 1.000 | 1.000
+   row  -42 |  170 |  0.998 |  0.998 |    0 |   10.1 | 0.3848 | 1.000 | 1.000
+   row  -41 |  170 |  0.998 |  0.997 |    0 |   10.0 | 0.3848 | 1.000 | 1.000
+   row  -40 |  170 |  0.998 |  0.998 |    0 |   10.0 | 0.3849 | 1.000 | 1.000
+   row  -39 |  170 |  0.999 |  0.998 |    0 |    9.9 | 0.3860 | 1.000 | 1.000
+   row  -38 |  170 |  0.999 |  0.998 |    0 |    9.7 | 0.3862 | 1.000 | 1.000
+   row  -37 |  170 |  1.000 |  0.998 |    0 |    9.8 | 0.3879 | 1.000 | 1.000
+   row  -36 |  170 |  0.999 |  0.998 |    0 |    9.7 | 0.3898 | 1.000 | 1.000
+   row  -35 |  170 |  0.999 |  0.997 |    0 |    9.6 | 0.3898 | 1.000 | 1.000
+   row  -34 |  170 |  0.999 |  0.998 |    0 |    9.6 | 0.3898 | 1.000 | 1.000
+   row  -33 |  170 |  1.001 |  0.997 |    0 |    9.5 | 0.3902 | 1.000 | 1.000
+   row  -32 |  170 |  1.000 |  0.998 |    0 |    9.4 | 0.3909 | 1.000 | 1.000
+   row  -31 |  170 |  0.999 |  0.998 |    0 |    9.3 | 0.3913 | 1.000 | 1.000
+   row  -30 |  170 |  0.999 |  0.999 |    0 |    9.2 | 0.3914 | 1.000 | 1.000
+   row  -29 |  170 |  0.998 |  0.998 |    0 |    9.1 | 0.3947 | 1.000 | 1.000
+   row  -28 |  170 |  0.999 |  0.998 |    0 |    9.0 | 0.3950 | 1.000 | 1.000
+   row  -27 |  170 |  0.999 |  0.997 |    0 |    8.9 | 0.3963 | 1.000 | 1.000
+   row  -26 |  170 |  0.999 |  0.998 |    0 |    8.7 | 0.3963 | 1.000 | 1.000
+   row  -25 |  170 |  0.998 |  0.998 |    0 |    8.7 | 0.3979 | 1.000 | 1.000
+   row  -24 |  170 |  0.998 |  0.998 |    0 |    9.0 | 0.3996 | 1.000 | 1.000
+   row  -23 |  170 |  0.998 |  0.997 |    0 |    9.2 | 0.3999 | 1.000 | 1.000
+   row  -22 |  170 |  0.997 |  0.997 |    0 |    9.2 | 0.3999 | 1.000 | 1.000
+   row  -21 |  170 |  0.999 |  0.998 |    0 |    9.3 | 0.4004 | 1.000 | 1.000
+   row  -20 |  170 |  0.999 |  0.997 |    0 |    9.5 | 0.4004 | 1.000 | 1.000
+   row  -19 |  170 |  0.998 |  0.997 |    0 |   10.1 | 0.4004 | 1.000 | 1.000
+   row  -18 |  170 |  0.999 |  0.998 |    0 |   10.4 | 0.3990 | 1.000 | 1.000
+   row  -17 |  170 |  0.999 |  0.998 |    0 |   10.5 | 0.3911 | 1.000 | 1.000
+   row  -16 |  170 |  0.997 |  0.998 |    0 |   10.7 | 0.3823 | 1.000 | 1.000
+   row  -15 |  170 |  0.999 |  0.997 |    0 |   11.4 | 0.3749 | 1.000 | 1.000
+   row  -14 |  170 |  0.998 |  0.998 |    0 |   12.4 | 0.3561 | 1.000 | 1.000
+   row  -13 |  170 |  0.997 |  0.998 |    0 |   13.2 | 0.3371 | 1.000 | 1.000
+   row  -12 |  170 |  0.998 |  0.999 |    0 |   13.9 | 0.3323 | 1.000 | 1.000
+   row  -11 |  170 |  0.998 |  0.998 |    0 |   14.5 | 0.3247 | 1.000 | 1.000
+   row  -10 |  170 |  0.997 |  0.998 |    0 |   14.9 | 0.3191 | 1.000 | 1.000
+   row   -9 |  170 |  0.998 |  0.999 |    0 |   15.4 | 0.3123 | 1.000 | 1.000
+   row   -8 |  170 |  0.999 |  0.998 |    0 |   15.7 | 0.3096 | 1.000 | 1.000
+   row   -7 |  170 |  0.998 |  0.998 |    0 |   15.9 | 0.3084 | 1.000 | 1.000
+   row   -6 |  170 |  0.999 |  0.999 |    0 |   16.0 | 0.3061 | 1.000 | 1.000
+   row   -5 |  170 |  0.998 |  0.997 |    0 |   16.1 | 0.3043 | 1.000 | 1.000
+   row   -4 |  170 |  0.998 |  0.997 |    0 |   16.3 | 0.3020 | 1.000 | 1.000
+   row   -3 |  170 |  0.997 |  0.997 |    0 |   16.7 | 0.2966 | 1.000 | 1.000
+   row   -2 |  170 |  0.996 |  0.996 |    0 |   17.5 | 0.2900 | 1.000 | 1.000
+   row   -1 |  170 |  0.999 |  0.999 |    0 |   18.5 | 0.2706 | 1.000 | 1.000
+   row    0 |  170 |  0.997 |  0.997 |    0 |   19.5 | 0.2567 | 0.998 | 1.000
+   row    1 |  170 |  1.008 |  1.000 |    0 |   16.1 | 0.2281 | 0.825 | 1.000
+   row    2 |  170 |  1.017 |  1.010 |    0 |   13.1 | 0.2465 | 0.965 | 1.000
+   row    3 |  170 |  1.012 |  1.007 |    0 |   12.3 | 0.2792 | 1.000 | 1.000
+   row    4 |  170 |  1.012 |  1.005 |    0 |   11.2 | 0.3019 | 1.000 | 1.000
+   row    5 |  170 |  1.010 |  1.004 |    0 |   10.7 | 0.3122 | 1.000 | 1.000
+   row    6 |  170 |  1.010 |  1.004 |    0 |   10.5 | 0.3180 | 1.000 | 1.000
+   row    7 |  170 |  1.009 |  1.003 |    0 |   10.2 | 0.3281 | 1.000 | 1.000
+   row    8 |  170 |  1.005 |  1.002 |    0 |   10.1 | 0.3335 | 1.000 | 1.000
+   row    9 |  170 |  1.005 |  1.002 |    0 |   10.3 | 0.3345 | 1.000 | 1.000
+   row   10 |  170 |  1.006 |  1.002 |    0 |   10.5 | 0.3345 | 1.000 | 1.000
+   row   11 |  170 |  1.005 |  1.001 |    0 |   10.8 | 0.3370 | 1.000 | 1.000
+   row   12 |  170 |  1.003 |  1.000 |    0 |   11.3 | 0.3383 | 1.000 | 1.000
+   row   13 |  170 |  1.000 |  0.998 |    0 |   12.0 | 0.3375 | 1.000 | 1.000
+   row   14 |  170 |  0.997 |  0.997 |    0 |   12.9 | 0.3355 | 1.000 | 1.000
+   row   15 |  170 |  0.998 |  0.997 |    0 |   13.2 | 0.3347 | 1.000 | 1.000
+   row   16 |  170 |  0.998 |  0.997 |    0 |   13.2 | 0.3341 | 1.000 | 1.000
+   row   17 |  170 |  0.997 |  0.997 |    0 |   13.3 | 0.3339 | 1.000 | 1.000
+   row   18 |  170 |  0.997 |  0.998 |    0 |   13.5 | 0.3320 | 1.000 | 1.000
+   row   19 |  170 |  0.996 |  0.998 |    0 |   13.6 | 0.3301 | 1.000 | 1.000
+   row   20 |  170 |  0.997 |  0.998 |    0 |   13.6 | 0.3295 | 1.000 | 1.000
+   row   21 |  170 |  0.997 |  0.999 |    0 |   13.6 | 0.3293 | 1.000 | 1.000
+   row   22 |  170 |  0.998 |  0.997 |    0 |   13.7 | 0.3280 | 1.000 | 1.000
+   row   23 |  170 |  0.998 |  0.999 |    0 |   13.6 | 0.3278 | 1.000 | 1.000
+   row   24 |  170 |  0.998 |  0.999 |    0 |   13.6 | 0.3271 | 1.000 | 1.000
+   row   25 |  170 |  1.000 |  0.999 |    0 |   13.7 | 0.3263 | 1.000 | 1.000
+   row   26 |  170 |  0.998 |  0.998 |    0 |   13.8 | 0.3254 | 1.000 | 1.000
+   row   27 |  170 |  0.997 |  0.998 |    0 |   13.9 | 0.3246 | 1.000 | 1.000
+   row   28 |  170 |  0.997 |  0.998 |    0 |   13.9 | 0.3237 | 1.000 | 1.000
+   row   29 |  170 |  0.999 |  0.998 |    0 |   14.0 | 0.3222 | 1.000 | 1.000
+   row   30 |  170 |  0.998 |  0.998 |    0 |   14.3 | 0.3190 | 1.000 | 1.000
+   row   31 |  170 |  0.998 |  0.997 |    0 |   14.3 | 0.3158 | 1.000 | 1.000
+   row   32 |  170 |  0.997 |  0.997 |    0 |   14.2 | 0.3122 | 1.000 | 1.000
+   row   33 |  170 |  0.997 |  0.998 |    0 |   14.1 | 0.3124 | 1.000 | 1.000
+   row   34 |  170 |  0.997 |  0.998 |    0 |   14.0 | 0.3121 | 1.000 | 1.000
+   row   35 |  170 |  0.997 |  0.998 |    0 |   13.8 | 0.3138 | 1.000 | 1.000
+   row   36 |  170 |  0.997 |  0.998 |    0 |   13.8 | 0.3164 | 1.000 | 1.000
+   row   37 |  170 |  0.998 |  0.999 |    0 |   13.6 | 0.3169 | 1.000 | 1.000
+   row   38 |  170 |  0.999 |  0.998 |    0 |   13.6 | 0.3169 | 1.000 | 1.000
+   row   39 |  170 |  0.998 |  0.997 |    0 |   13.5 | 0.3189 | 1.000 | 1.000
+   row   40 |  170 |  0.999 |  0.997 |    0 |   13.5 | 0.3190 | 1.000 | 1.000
+   row   41 |  170 |  0.999 |  0.998 |    0 |   13.3 | 0.3213 | 1.000 | 1.000
+   row   42 |  170 |  0.996 |  0.997 |    0 |   13.2 | 0.3235 | 1.000 | 1.000
+   row   43 |  170 |  0.997 |  0.997 |    0 |   13.0 | 0.3247 | 1.000 | 1.000
+   row   44 |  170 |  0.998 |  0.998 |    0 |   12.9 | 0.3261 | 1.000 | 1.000
+   row   45 |  170 |  0.997 |  0.999 |    0 |   12.9 | 0.3280 | 1.000 | 1.000
+   row   46 |  170 |  0.996 |  0.999 |    0 |   12.7 | 0.3281 | 1.000 | 1.000
+   row   47 |  170 |  0.997 |  0.999 |    0 |   12.7 | 0.3295 | 1.000 | 1.000
+   row   48 |  170 |  0.998 |  0.997 |    0 |   12.6 | 0.3323 | 1.000 | 1.000
+   row   49 |  170 |  0.997 |  0.997 |    0 |   12.5 | 0.3329 | 1.000 | 1.000
+   row   50 |  170 |  0.997 |  0.997 |    0 |   12.5 | 0.3336 | 1.000 | 1.000
+   row   51 |  170 |  0.998 |  0.998 |    0 |   12.3 | 0.3338 | 1.000 | 1.000
+   row   52 |  170 |  0.998 |  0.997 |    0 |   12.2 | 0.3348 | 1.000 | 1.000
+   row   53 |  170 |  0.997 |  0.997 |    0 |   12.1 | 0.3349 | 1.000 | 1.000
+   row   54 |  170 |  0.996 |  0.997 |    0 |   12.0 | 0.3354 | 1.000 | 1.000
+   row   55 |  170 |  0.997 |  0.998 |    0 |   12.0 | 0.3365 | 1.000 | 1.000
+   row   56 |  170 |  0.997 |  0.998 |    0 |   12.0 | 0.3363 | 1.000 | 1.000
+   row   57 |  170 |  0.997 |  0.997 |    0 |   11.9 | 0.3365 | 1.000 | 1.000
+   row   58 |  170 |  0.998 |  0.997 |    0 |   11.8 | 0.3358 | 1.000 | 1.000
+   row   59 |  170 |  0.998 |  0.998 |    0 |   11.7 | 0.3338 | 1.000 | 1.000
+   row   60 |  170 |  0.998 |  0.998 |    0 |   11.5 | 0.3339 | 1.000 | 1.000
+   row   61 |  170 |  0.998 |  0.998 |    0 |   11.3 | 0.3373 | 1.000 | 1.000
+   row   62 |  170 |  0.998 |  0.998 |    0 |   11.1 | 0.3388 | 1.000 | 1.000
+   row   63 |  170 |  0.997 |  0.997 |    0 |   10.9 | 0.3431 | 1.000 | 1.000
+   row   64 |  170 |  0.998 |  0.997 |    0 |   10.7 | 0.3476 | 1.000 | 1.000
+   row   65 |  170 |  0.999 |  0.998 |    0 |   10.7 | 0.3506 | 1.000 | 1.000
+   row   66 |  170 |  0.997 |  0.998 |    0 |   10.6 | 0.3526 | 1.000 | 1.000
+   row   67 |  170 |  0.998 |  0.998 |    0 |   10.3 | 0.3565 | 1.000 | 1.000
+   row   68 |  170 |  0.998 |  0.999 |    0 |   10.3 | 0.3601 | 1.000 | 1.000
+   row   69 |  170 |  0.998 |  0.998 |    0 |   10.1 | 0.3633 | 1.000 | 1.000
+   row   70 |  170 |  0.996 |  0.997 |    0 |    9.9 | 0.3665 | 1.000 | 1.000
+   row   71 |  170 |  0.997 |  0.997 |    0 |    9.7 | 0.3698 | 1.000 | 1.000
+   row   72 |  170 |  0.997 |  0.998 |    0 |    9.5 | 0.3729 | 1.000 | 1.000
+   row   73 |  170 |  0.997 |  0.998 |    0 |    9.3 | 0.3752 | 1.000 | 1.000
+   row   74 |  170 |  0.997 |  0.997 |    0 |    9.2 | 0.3779 | 1.000 | 1.000
+   row   75 |  170 |  0.997 |  0.997 |    0 |    9.1 | 0.3796 | 1.000 | 1.000
+   row   76 |  170 |  0.998 |  0.998 |    0 |    9.1 | 0.3829 | 1.000 | 1.000
+   row   77 |  170 |  0.998 |  0.998 |    0 |    8.9 | 0.3849 | 1.000 | 1.000
+   row   78 |  170 |  0.997 |  0.997 |    0 |    8.9 | 0.3878 | 1.000 | 1.000
+(3) THE BAND over the line on the lit still, close rough, by part (b)'s rule: its height by column: middle 8.0 px, least 0, greatest 20, columns with 0: 37 of 170
+   IN THE BAND: px read 1342 | the middle of m_g 0.998, of m_b 0.998, of O 1.000, of M 1.000 | px with m_g under 0.90: 0 of 1342 (share 0.000) | the middle of the lit q 16.1, of a's Lum 0.3070
+      of them wholly showing skin of its own paint: 769 | the middle of m_g over those 0.998; px of those with m_g under 0.90: 0
+   OVER THE BAND: px read 12938 | the middle of m_g 0.999, of m_b 0.998, of O 1.000, of M 1.000 | px with m_g under 0.90: 0 of 12938 (share 0.000) | the middle of the lit q 10.6, of a's Lum 0.3784
+      of them wholly showing skin of its own paint: 12730 | the middle of m_g over those 0.999; px of those with m_g under 0.90: 0
+H1 close rough: the middle of m_g IN THE BAND 0.998 (asked under 0.90), OVER THE BAND 0.999 (asked 0.95 or more): NOT so: the band does not stand where the grade falls, by this read
+H2 close rough: not read (H1 is not so)
+ended; 9.8 s; peak memory 1232 MB
+
+##### gsr_close_film.out: 176 lines, 15297 B | before the run: root 1704 MB free;memory available 7083 MB; | exit 0 started 8:12:29 PM ended 8:12:39 PM; stderr 0 B
+page_steps_read.py close film: the still /tmp/vh/joinrest/L_C_film/vince_film_close_rest.png | 170 columns x 488..657 | the line's px y1: least 462, middle 470, greatest 472 | 1 px is 0.351 thousandths at the lips | look.json: exposure 1.0, toneCurve aces, gain [1.13, 0.93, 0.93], lift [0, 0, 0], saturation 1 | sampler.ts: 9134 bytes, the 15 lines of its last pass each found once; the words bloom and glow in it: 0 | the earlier tool's lines from /tmp/vh/u1/lit_shift_close.py | raster and pictures 9.8 s
+(a) THE PX TAKEN BACK, close film: px of the columns' rows 27710 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 27710 | of the whole px, linear numbers after both steps (x 255): Lum least 15.2, middle 42.9, greatest 86.5; the lit still's Lum there: least 56.0, middle 119.9, greatest 170.2
+grade_share_read.py close film | the lamp's G/R 0.7913, B/R 0.5395 | grade [0.38, 0.84, 1.11] | whole grade under the lamp: G/R 1.749, B/R 1.576 | none: G/R 0.791, B/R 0.539
+px of the columns' rows: 27710 | read (taken back whole, no channel of a or of X at nothing): 27710 | over all read px: the middle of m_g 0.999, of m_b 0.998, of O 1.000, of M 1.000 | px with m_g under 0.90: 0; under 0.50: 0; over 1.10: 17
+(1) and (2) BY ROW from each column's own line px, close film (170 columns): row | px read | m_g middle | m_b middle | columns with m_g under 0.5 | lit q middle | a's Lum middle | O middle | M middle
+   row  -84 |  170 |  0.999 |  0.999 |    0 |   13.7 | 0.3544 | 1.000 | 1.000
+   row  -83 |  170 |  0.999 |  0.999 |    0 |   13.6 | 0.3542 | 1.000 | 1.000
+   row  -82 |  170 |  0.999 |  0.998 |    0 |   13.6 | 0.3537 | 1.000 | 1.000
+   row  -81 |  170 |  1.000 |  0.999 |    0 |   13.3 | 0.3513 | 1.000 | 1.000
+   row  -80 |  170 |  1.001 |  1.000 |    0 |   13.2 | 0.3473 | 1.000 | 1.000
+   row  -79 |  170 |  1.000 |  0.999 |    0 |   13.0 | 0.3440 | 1.000 | 1.000
+   row  -78 |  170 |  1.001 |  0.999 |    0 |   12.7 | 0.3423 | 1.000 | 1.000
+   row  -77 |  170 |  1.000 |  0.999 |    0 |   12.5 | 0.3438 | 1.000 | 1.000
+   row  -76 |  170 |  1.000 |  0.999 |    0 |   12.3 | 0.3443 | 1.000 | 1.000
+   row  -75 |  170 |  1.000 |  0.998 |    0 |   12.2 | 0.3443 | 1.000 | 1.000
+   row  -74 |  170 |  0.999 |  0.998 |    0 |   12.0 | 0.3460 | 1.000 | 1.000
+   row  -73 |  170 |  1.000 |  0.999 |    0 |   12.0 | 0.3490 | 1.000 | 1.000
+   row  -72 |  170 |  1.000 |  0.999 |    0 |   11.8 | 0.3490 | 1.000 | 1.000
+   row  -71 |  170 |  1.000 |  0.999 |    0 |   11.8 | 0.3513 | 1.000 | 1.000
+   row  -70 |  170 |  1.001 |  1.000 |    0 |   11.7 | 0.3535 | 1.000 | 1.000
+   row  -69 |  170 |  1.000 |  1.000 |    0 |   11.7 | 0.3537 | 1.000 | 1.000
+   row  -68 |  170 |  0.999 |  0.999 |    0 |   11.6 | 0.3556 | 1.000 | 1.000
+   row  -67 |  170 |  1.000 |  0.999 |    0 |   11.6 | 0.3579 | 1.000 | 1.000
+   row  -66 |  170 |  1.001 |  0.999 |    0 |   11.5 | 0.3583 | 1.000 | 1.000
+   row  -65 |  170 |  1.000 |  0.999 |    0 |   11.5 | 0.3587 | 1.000 | 1.000
+   row  -64 |  170 |  1.000 |  0.999 |    0 |   11.4 | 0.3601 | 1.000 | 1.000
+   row  -63 |  170 |  0.999 |  0.998 |    0 |   11.4 | 0.3628 | 1.000 | 1.000
+   row  -62 |  170 |  1.000 |  0.999 |    0 |   11.3 | 0.3635 | 1.000 | 1.000
+   row  -61 |  170 |  1.000 |  0.998 |    0 |   11.4 | 0.3665 | 1.000 | 1.000
+   row  -60 |  170 |  1.000 |  0.999 |    0 |   11.4 | 0.3681 | 1.000 | 1.000
+   row  -59 |  170 |  0.999 |  0.999 |    0 |   11.4 | 0.3681 | 1.000 | 1.000
+   row  -58 |  170 |  0.998 |  0.998 |    0 |   11.3 | 0.3681 | 1.000 | 1.000
+   row  -57 |  170 |  0.999 |  0.999 |    0 |   11.2 | 0.3710 | 1.000 | 1.000
+   row  -56 |  170 |  1.000 |  0.998 |    0 |   11.2 | 0.3727 | 1.000 | 1.000
+   row  -55 |  170 |  0.999 |  0.999 |    0 |   11.1 | 0.3727 | 1.000 | 1.000
+   row  -54 |  170 |  0.999 |  0.998 |    0 |   11.1 | 0.3727 | 1.000 | 1.000
+   row  -53 |  170 |  1.000 |  0.998 |    0 |   11.0 | 0.3760 | 1.000 | 1.000
+   row  -52 |  170 |  0.999 |  0.998 |    0 |   10.8 | 0.3776 | 1.000 | 1.000
+   row  -51 |  170 |  0.999 |  0.998 |    0 |   10.8 | 0.3777 | 1.000 | 1.000
+   row  -50 |  170 |  0.999 |  0.998 |    0 |   10.8 | 0.3778 | 1.000 | 1.000
+   row  -49 |  170 |  1.000 |  0.999 |    0 |   10.7 | 0.3779 | 1.000 | 1.000
+   row  -48 |  170 |  0.999 |  0.998 |    0 |   10.7 | 0.3798 | 1.000 | 1.000
+   row  -47 |  170 |  0.999 |  0.999 |    0 |   10.7 | 0.3798 | 1.000 | 1.000
+   row  -46 |  170 |  1.000 |  0.999 |    0 |   10.6 | 0.3808 | 1.000 | 1.000
+   row  -45 |  170 |  0.999 |  0.998 |    0 |   10.6 | 0.3819 | 1.000 | 1.000
+   row  -44 |  170 |  1.000 |  0.999 |    0 |   10.5 | 0.3831 | 1.000 | 1.000
+   row  -43 |  170 |  1.000 |  0.998 |    0 |   10.4 | 0.3848 | 1.000 | 1.000
+   row  -42 |  170 |  1.000 |  0.998 |    0 |   10.4 | 0.3848 | 1.000 | 1.000
+   row  -41 |  170 |  1.000 |  0.999 |    0 |   10.3 | 0.3848 | 1.000 | 1.000
+   row  -40 |  170 |  1.000 |  0.998 |    0 |   10.3 | 0.3848 | 1.000 | 1.000
+   row  -39 |  170 |  1.000 |  0.998 |    0 |   10.3 | 0.3859 | 1.000 | 1.000
+   row  -38 |  170 |  1.001 |  1.000 |    0 |   10.1 | 0.3862 | 1.000 | 1.000
+   row  -37 |  170 |  1.001 |  0.998 |    0 |   10.1 | 0.3862 | 1.000 | 1.000
+   row  -36 |  170 |  1.001 |  0.998 |    0 |   10.0 | 0.3863 | 1.000 | 1.000
+   row  -35 |  170 |  0.999 |  0.998 |    0 |    9.9 | 0.3878 | 1.000 | 1.000
+   row  -34 |  170 |  0.999 |  0.998 |    0 |    9.9 | 0.3898 | 1.000 | 1.000
+   row  -33 |  170 |  0.999 |  0.998 |    0 |    9.8 | 0.3904 | 1.000 | 1.000
+   row  -32 |  170 |  0.999 |  0.997 |    0 |    9.8 | 0.3913 | 1.000 | 1.000
+   row  -31 |  170 |  0.999 |  0.998 |    0 |    9.7 | 0.3913 | 1.000 | 1.000
+   row  -30 |  170 |  0.999 |  0.998 |    0 |    9.6 | 0.3913 | 1.000 | 1.000
+   row  -29 |  170 |  0.999 |  0.998 |    0 |    9.6 | 0.3929 | 1.000 | 1.000
+   row  -28 |  170 |  1.000 |  0.998 |    0 |    9.5 | 0.3944 | 1.000 | 1.000
+   row  -27 |  170 |  0.998 |  0.997 |    0 |    9.5 | 0.3962 | 1.000 | 1.000
+   row  -26 |  170 |  0.999 |  0.997 |    0 |    9.4 | 0.3963 | 1.000 | 1.000
+   row  -25 |  170 |  0.998 |  0.998 |    0 |    9.4 | 0.3963 | 1.000 | 1.000
+   row  -24 |  170 |  0.997 |  0.997 |    0 |    9.4 | 0.3978 | 1.000 | 1.000
+   row  -23 |  170 |  0.998 |  0.998 |    0 |    9.3 | 0.3994 | 1.000 | 1.000
+   row  -22 |  170 |  0.998 |  0.997 |    0 |    9.4 | 0.4012 | 1.000 | 1.000
+   row  -21 |  170 |  0.998 |  0.996 |    0 |    9.4 | 0.4014 | 1.000 | 1.000
+   row  -20 |  170 |  0.998 |  0.998 |    0 |    9.5 | 0.4014 | 1.000 | 1.000
+   row  -19 |  170 |  0.996 |  0.998 |    0 |    9.7 | 0.4014 | 1.000 | 1.000
+   row  -18 |  170 |  0.998 |  0.997 |    0 |    9.7 | 0.4001 | 1.000 | 1.000
+   row  -17 |  170 |  0.997 |  0.998 |    0 |   10.0 | 0.3981 | 1.000 | 1.000
+   row  -16 |  170 |  0.997 |  0.997 |    0 |   10.2 | 0.3956 | 1.000 | 1.000
+   row  -15 |  170 |  0.998 |  0.997 |    0 |   10.4 | 0.3899 | 1.000 | 1.000
+   row  -14 |  170 |  0.998 |  0.997 |    0 |   10.8 | 0.3816 | 1.000 | 1.000
+   row  -13 |  170 |  0.999 |  0.999 |    0 |   11.4 | 0.3719 | 1.000 | 1.000
+   row  -12 |  170 |  0.998 |  0.999 |    0 |   12.0 | 0.3620 | 1.000 | 1.000
+   row  -11 |  170 |  0.998 |  0.998 |    0 |   12.6 | 0.3517 | 1.000 | 1.000
+   row  -10 |  170 |  0.998 |  0.998 |    0 |   13.3 | 0.3401 | 1.000 | 1.000
+   row   -9 |  170 |  0.999 |  0.998 |    0 |   14.0 | 0.3301 | 1.000 | 1.000
+   row   -8 |  170 |  0.997 |  0.999 |    0 |   14.8 | 0.3221 | 1.000 | 1.000
+   row   -7 |  170 |  0.998 |  1.000 |    0 |   15.4 | 0.3161 | 1.000 | 1.000
+   row   -6 |  170 |  0.997 |  0.997 |    0 |   15.8 | 0.3106 | 1.000 | 1.000
+   row   -5 |  170 |  0.998 |  1.000 |    0 |   16.0 | 0.3088 | 1.000 | 1.000
+   row   -4 |  170 |  0.999 |  0.999 |    0 |   16.1 | 0.3064 | 1.000 | 1.000
+   row   -3 |  170 |  0.999 |  0.998 |    0 |   16.3 | 0.3032 | 1.000 | 1.000
+   row   -2 |  170 |  0.995 |  0.996 |    0 |   16.4 | 0.2986 | 1.000 | 1.000
+   row   -1 |  170 |  0.995 |  0.996 |    0 |   16.8 | 0.2940 | 1.000 | 1.000
+   row    0 |  170 |  0.997 |  0.998 |    0 |   17.5 | 0.2831 | 1.000 | 1.000
+   row    1 |  170 |  1.002 |  0.998 |    0 |   18.0 | 0.2673 | 1.000 | 1.000
+   row    2 |  170 |  1.009 |  1.005 |    0 |   15.7 | 0.2562 | 0.997 | 1.000
+   row    3 |  170 |  1.008 |  1.003 |    0 |   13.8 | 0.2767 | 1.000 | 1.000
+   row    4 |  170 |  1.006 |  1.001 |    0 |   13.1 | 0.2945 | 1.000 | 1.000
+   row    5 |  170 |  1.005 |  1.002 |    0 |   12.6 | 0.3091 | 1.000 | 1.000
+   row    6 |  170 |  1.006 |  1.002 |    0 |   12.0 | 0.3178 | 1.000 | 1.000
+   row    7 |  170 |  1.006 |  1.001 |    0 |   11.8 | 0.3267 | 1.000 | 1.000
+   row    8 |  170 |  1.005 |  1.001 |    0 |   11.7 | 0.3321 | 1.000 | 1.000
+   row    9 |  170 |  1.004 |  1.000 |    0 |   11.6 | 0.3358 | 1.000 | 1.000
+   row   10 |  170 |  1.003 |  1.000 |    0 |   11.7 | 0.3380 | 1.000 | 1.000
+   row   11 |  170 |  1.001 |  0.999 |    0 |   11.7 | 0.3388 | 1.000 | 1.000
+   row   12 |  170 |  1.001 |  1.000 |    0 |   12.1 | 0.3386 | 1.000 | 1.000
+   row   13 |  170 |  1.000 |  0.999 |    0 |   12.5 | 0.3384 | 1.000 | 1.000
+   row   14 |  170 |  0.999 |  0.998 |    0 |   12.7 | 0.3382 | 1.000 | 1.000
+   row   15 |  170 |  0.998 |  0.999 |    0 |   13.0 | 0.3384 | 1.000 | 1.000
+   row   16 |  170 |  0.998 |  0.998 |    0 |   13.2 | 0.3376 | 1.000 | 1.000
+   row   17 |  170 |  0.998 |  0.998 |    0 |   13.4 | 0.3351 | 1.000 | 1.000
+   row   18 |  170 |  0.997 |  0.998 |    0 |   13.6 | 0.3336 | 1.000 | 1.000
+   row   19 |  170 |  0.998 |  0.997 |    0 |   13.7 | 0.3304 | 1.000 | 1.000
+   row   20 |  170 |  0.997 |  0.998 |    0 |   13.8 | 0.3292 | 1.000 | 1.000
+   row   21 |  170 |  0.999 |  0.998 |    0 |   13.9 | 0.3280 | 1.000 | 1.000
+   row   22 |  170 |  0.998 |  0.998 |    0 |   14.2 | 0.3279 | 1.000 | 1.000
+   row   23 |  170 |  0.998 |  0.998 |    0 |   14.3 | 0.3275 | 1.000 | 1.000
+   row   24 |  170 |  0.998 |  0.998 |    0 |   14.4 | 0.3264 | 1.000 | 1.000
+   row   25 |  170 |  0.998 |  0.998 |    0 |   14.4 | 0.3252 | 1.000 | 1.000
+   row   26 |  170 |  0.998 |  0.998 |    0 |   14.5 | 0.3236 | 1.000 | 1.000
+   row   27 |  170 |  0.998 |  0.998 |    0 |   14.4 | 0.3277 | 1.000 | 1.000
+   row   28 |  170 |  0.997 |  0.998 |    0 |   14.4 | 0.3280 | 1.000 | 1.000
+   row   29 |  170 |  0.998 |  0.999 |    0 |   14.4 | 0.3256 | 1.000 | 1.000
+   row   30 |  170 |  0.998 |  0.999 |    0 |   14.4 | 0.3225 | 1.000 | 1.000
+   row   31 |  170 |  0.998 |  0.998 |    0 |   14.5 | 0.3182 | 1.000 | 1.000
+   row   32 |  170 |  0.999 |  0.999 |    0 |   14.6 | 0.3150 | 1.000 | 1.000
+   row   33 |  170 |  0.998 |  0.999 |    0 |   14.7 | 0.3127 | 1.000 | 1.000
+   row   34 |  170 |  0.997 |  0.999 |    0 |   14.5 | 0.3122 | 1.000 | 1.000
+   row   35 |  170 |  0.997 |  0.998 |    0 |   14.3 | 0.3141 | 1.000 | 1.000
+   row   36 |  170 |  0.997 |  0.998 |    0 |   14.2 | 0.3146 | 1.000 | 1.000
+   row   37 |  170 |  0.997 |  0.998 |    0 |   14.0 | 0.3146 | 1.000 | 1.000
+   row   38 |  170 |  0.998 |  0.998 |    0 |   13.6 | 0.3153 | 1.000 | 1.000
+   row   39 |  170 |  0.998 |  0.998 |    0 |   13.5 | 0.3183 | 1.000 | 1.000
+   row   40 |  170 |  0.998 |  0.998 |    0 |   13.3 | 0.3191 | 1.000 | 1.000
+   row   41 |  170 |  0.996 |  0.998 |    0 |   13.3 | 0.3202 | 1.000 | 1.000
+   row   42 |  170 |  0.997 |  0.998 |    0 |   13.1 | 0.3234 | 1.000 | 1.000
+   row   43 |  170 |  0.997 |  0.997 |    0 |   13.0 | 0.3247 | 1.000 | 1.000
+   row   44 |  170 |  0.998 |  0.997 |    0 |   12.9 | 0.3265 | 1.000 | 1.000
+   row   45 |  170 |  0.998 |  0.998 |    0 |   12.7 | 0.3282 | 1.000 | 1.000
+   row   46 |  170 |  0.999 |  0.998 |    0 |   12.5 | 0.3293 | 1.000 | 1.000
+   row   47 |  170 |  0.997 |  0.998 |    0 |   12.4 | 0.3302 | 1.000 | 1.000
+   row   48 |  170 |  0.997 |  0.999 |    0 |   12.4 | 0.3321 | 1.000 | 1.000
+   row   49 |  170 |  0.997 |  0.998 |    0 |   12.2 | 0.3325 | 1.000 | 1.000
+   row   50 |  170 |  0.999 |  0.999 |    0 |   12.1 | 0.3326 | 1.000 | 1.000
+   row   51 |  170 |  0.997 |  0.997 |    0 |   12.1 | 0.3329 | 1.000 | 1.000
+   row   52 |  170 |  0.997 |  0.997 |    0 |   12.1 | 0.3340 | 1.000 | 1.000
+   row   53 |  170 |  0.997 |  0.998 |    0 |   12.0 | 0.3356 | 1.000 | 1.000
+   row   54 |  170 |  0.999 |  0.998 |    0 |   11.9 | 0.3371 | 1.000 | 1.000
+   row   55 |  170 |  0.997 |  0.997 |    0 |   11.9 | 0.3371 | 1.000 | 1.000
+   row   56 |  170 |  0.998 |  0.998 |    0 |   11.7 | 0.3371 | 1.000 | 1.000
+   row   57 |  170 |  0.997 |  0.997 |    0 |   11.7 | 0.3358 | 1.000 | 1.000
+   row   58 |  170 |  0.998 |  0.999 |    0 |   11.6 | 0.3338 | 1.000 | 1.000
+   row   59 |  170 |  0.998 |  0.998 |    0 |   11.5 | 0.3338 | 1.000 | 1.000
+   row   60 |  170 |  0.998 |  0.998 |    0 |   11.3 | 0.3353 | 1.000 | 1.000
+   row   61 |  170 |  0.997 |  0.999 |    0 |   11.2 | 0.3367 | 1.000 | 1.000
+   row   62 |  170 |  0.997 |  0.997 |    0 |   11.1 | 0.3367 | 1.000 | 1.000
+   row   63 |  170 |  0.999 |  0.997 |    0 |   10.9 | 0.3384 | 1.000 | 1.000
+   row   64 |  170 |  0.999 |  0.998 |    0 |   10.8 | 0.3401 | 1.000 | 1.000
+   row   65 |  170 |  0.997 |  0.998 |    0 |   10.6 | 0.3458 | 1.000 | 1.000
+   row   66 |  170 |  0.997 |  0.998 |    0 |   10.5 | 0.3503 | 1.000 | 1.000
+   row   67 |  170 |  0.998 |  0.998 |    0 |   10.3 | 0.3539 | 1.000 | 1.000
+   row   68 |  170 |  0.998 |  0.998 |    0 |   10.2 | 0.3575 | 1.000 | 1.000
+   row   69 |  170 |  0.997 |  0.997 |    0 |   10.1 | 0.3620 | 1.000 | 1.000
+   row   70 |  170 |  0.997 |  0.997 |    0 |    9.9 | 0.3658 | 1.000 | 1.000
+   row   71 |  170 |  0.997 |  0.997 |    0 |    9.8 | 0.3696 | 1.000 | 1.000
+   row   72 |  170 |  0.998 |  0.999 |    0 |    9.6 | 0.3715 | 1.000 | 1.000
+   row   73 |  170 |  0.998 |  0.999 |    0 |    9.5 | 0.3745 | 1.000 | 1.000
+   row   74 |  170 |  0.998 |  0.998 |    0 |    9.5 | 0.3776 | 1.000 | 1.000
+   row   75 |  170 |  0.998 |  0.997 |    0 |    9.3 | 0.3796 | 1.000 | 1.000
+   row   76 |  170 |  0.998 |  0.997 |    0 |    9.2 | 0.3826 | 1.000 | 1.000
+   row   77 |  170 |  0.998 |  0.998 |    0 |    9.2 | 0.3845 | 1.000 | 1.000
+   row   78 |  170 |  0.997 |  0.997 |    0 |    9.1 | 0.3862 | 1.000 | 1.000
+(3) THE BAND over the line on the lit still, close film, by part (b)'s rule: its height by column: middle 7.0 px, least 0, greatest 18, columns with 0: 43 of 170
+   IN THE BAND: px read 1184 | the middle of m_g 0.997, of m_b 0.998, of O 1.000, of M 1.000 | px with m_g under 0.90: 0 of 1184 (share 0.000) | the middle of the lit q 16.0, of a's Lum 0.3108
+      of them wholly showing skin of its own paint: 1061 | the middle of m_g over those 0.998; px of those with m_g under 0.90: 0
+   OVER THE BAND: px read 13096 | the middle of m_g 0.999, of m_b 0.998, of O 1.000, of M 1.000 | px with m_g under 0.90: 0 of 13096 (share 0.000) | the middle of the lit q 10.7, of a's Lum 0.3793
+      of them wholly showing skin of its own paint: 13073 | the middle of m_g over those 0.999; px of those with m_g under 0.90: 0
+H1 close film: the middle of m_g IN THE BAND 0.997 (asked under 0.90), OVER THE BAND 0.999 (asked 0.95 or more): NOT so: the band does not stand where the grade falls, by this read
+H2 close film: not read (H1 is not so)
+ended; 10.0 s; peak memory 1336 MB
+
+##### gsr_seat_rough.out: 40 lines, 4592 B | before the run: root 1704 MB free;memory available 7094 MB; | exit 0 started 8:11:50 PM ended 8:11:52 PM; stderr 0 B
+page_steps_read.py seat rough: the still /tmp/vh/joinrest/L_C_rough/vince_rough_seat_rest.png | 28 columns x 624..651 | the line's px y1: least 364, middle 365, greatest 365 | 1 px is 2.100 thousandths at the lips | look.json: exposure 1.0, toneCurve aces, gain [1.13, 0.93, 0.93], lift [0, 0, 0], saturation 1 | sampler.ts: 9134 bytes, the 15 lines of its last pass each found once; the words bloom and glow in it: 0 | the earlier tool's lines from /tmp/vh/u1/seat_kinds_read.py | raster and pictures 1.5 s
+(a) THE PX TAKEN BACK, seat rough: px of the columns' rows 784 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 784 | of the whole px, linear numbers after both steps (x 255): Lum least 16.6, middle 44.2, greatest 91.2; the lit still's Lum there: least 60.6, middle 121.9, greatest 172.8
+grade_share_read.py seat rough | the lamp's G/R 0.7913, B/R 0.5395 | grade [0.38, 0.84, 1.11] | whole grade under the lamp: G/R 1.749, B/R 1.576 | none: G/R 0.791, B/R 0.539
+px of the columns' rows: 784 | read (taken back whole, no channel of a or of X at nothing): 784 | over all read px: the middle of m_g 0.999, of m_b 0.998, of O 1.000, of M 1.000 | px with m_g under 0.90: 0; under 0.50: 0; over 1.10: 0
+(1) and (2) BY ROW from each column's own line px, seat rough (28 columns): row | px read | m_g middle | m_b middle | columns with m_g under 0.5 | lit q middle | a's Lum middle | O middle | M middle
+   row  -14 |   28 |  1.000 |  0.999 |    0 |   14.0 | 0.3572 | 1.000 | 1.000
+   row  -13 |   28 |  1.000 |  0.999 |    0 |   13.2 | 0.3417 | 1.000 | 1.000
+   row  -12 |   28 |  1.001 |  1.000 |    0 |   12.2 | 0.3408 | 1.000 | 1.000
+   row  -11 |   28 |  1.002 |  1.001 |    0 |   11.4 | 0.3524 | 1.000 | 1.000
+   row  -10 |   28 |  1.001 |  1.001 |    0 |   11.3 | 0.3600 | 1.000 | 1.000
+   row   -9 |   28 |  1.002 |  1.001 |    0 |   11.2 | 0.3685 | 1.000 | 1.000
+   row   -8 |   28 |  1.001 |  0.998 |    0 |   10.9 | 0.3739 | 1.000 | 1.000
+   row   -7 |   28 |  0.996 |  0.997 |    0 |   10.5 | 0.3789 | 1.000 | 1.000
+   row   -6 |   28 |  0.998 |  0.998 |    0 |    9.9 | 0.3839 | 1.000 | 1.000
+   row   -5 |   28 |  1.000 |  1.000 |    0 |    9.5 | 0.3891 | 1.000 | 1.000
+   row   -4 |   28 |  1.000 |  0.998 |    0 |    9.1 | 0.3928 | 1.000 | 1.000
+   row   -3 |   28 |  0.995 |  0.993 |    0 |    9.6 | 0.3989 | 1.000 | 1.000
+   row   -2 |   28 |  0.992 |  0.993 |    0 |   11.0 | 0.3918 | 1.000 | 1.000
+   row   -1 |   28 |  1.001 |  1.000 |    0 |   14.1 | 0.3369 | 1.000 | 1.000
+   row    0 |   28 |  0.987 |  0.985 |    0 |   16.9 | 0.2991 | 1.000 | 1.000
+   row    1 |   28 |  1.006 |  0.992 |    0 |   14.0 | 0.2575 | 0.999 | 1.000
+   row    2 |   28 |  1.006 |  0.997 |    0 |   12.0 | 0.3200 | 1.000 | 1.000
+   row    3 |   28 |  0.998 |  0.997 |    0 |   12.6 | 0.3341 | 1.000 | 1.000
+   row    4 |   28 |  0.997 |  0.998 |    0 |   13.5 | 0.3299 | 1.000 | 1.000
+   row    5 |   28 |  0.997 |  0.999 |    0 |   13.6 | 0.3268 | 1.000 | 1.000
+   row    6 |   28 |  0.998 |  0.998 |    0 |   14.3 | 0.3154 | 1.000 | 1.000
+   row    7 |   28 |  1.000 |  0.999 |    0 |   13.5 | 0.3172 | 1.000 | 1.000
+   row    8 |   28 |  0.999 |  0.999 |    0 |   13.0 | 0.3252 | 1.000 | 1.000
+   row    9 |   28 |  0.998 |  0.997 |    0 |   12.4 | 0.3329 | 1.000 | 1.000
+   row   10 |   28 |  0.998 |  0.996 |    0 |   11.9 | 0.3360 | 1.000 | 1.000
+   row   11 |   28 |  1.001 |  1.000 |    0 |   11.1 | 0.3408 | 1.000 | 1.000
+   row   12 |   28 |  0.999 |  0.997 |    0 |   10.0 | 0.3597 | 1.000 | 1.000
+   row   13 |   28 |  1.000 |  1.000 |    0 |    9.1 | 0.3793 | 1.000 | 1.000
+(3) THE BAND over the line on the lit still, seat rough, by part (b)'s rule: its height by column: middle 0.0 px, least 0, greatest 2, columns with 0: 18 of 28
+   IN THE BAND: px read 13 | the middle of m_g 0.998, of m_b 1.000, of O 1.000, of M 1.000 | px with m_g under 0.90: 0 of 13 (share 0.000) | the middle of the lit q 14.9, of a's Lum 0.3154
+      of them wholly showing skin of its own paint: 8 | the middle of m_g over those 1.005; px of those with m_g under 0.90: 0
+   OVER THE BAND: px read 379 | the middle of m_g 0.999, of m_b 0.999, of O 1.000, of M 1.000 | px with m_g under 0.90: 0 of 379 (share 0.000) | the middle of the lit q 10.9, of a's Lum 0.3769
+      of them wholly showing skin of its own paint: 377 | the middle of m_g over those 0.999; px of those with m_g under 0.90: 0
+H1 seat rough: not read (the seat view, or a group without px): UNKNOWN
+ended; 1.6 s; peak memory 301 MB
+
+##### gsr_seat_film.out: 40 lines, 4585 B | before the run: root 1704 MB free;memory available 7087 MB; | exit 0 started 8:12:48 PM ended 8:12:52 PM; stderr 0 B
+page_steps_read.py seat film: the still /tmp/vh/joinrest/L_C_film/vince_film_seat_rest.png | 28 columns x 624..651 | the line's px y1: least 364, middle 365, greatest 369 | 1 px is 2.108 thousandths at the lips | look.json: exposure 1.0, toneCurve aces, gain [1.13, 0.93, 0.93], lift [0, 0, 0], saturation 1 | sampler.ts: 9134 bytes, the 15 lines of its last pass each found once; the words bloom and glow in it: 0 | the earlier tool's lines from /tmp/vh/u1/seat_kinds_read.py | raster and pictures 3.9 s
+(a) THE PX TAKEN BACK, seat film: px of the columns' rows 784 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 784 | of the whole px, linear numbers after both steps (x 255): Lum least 18.9, middle 41.9, greatest 86.1; the lit still's Lum there: least 67.4, middle 118.2, greatest 170.0
+grade_share_read.py seat film | the lamp's G/R 0.7913, B/R 0.5395 | grade [0.38, 0.84, 1.11] | whole grade under the lamp: G/R 1.749, B/R 1.576 | none: G/R 0.791, B/R 0.539
+px of the columns' rows: 784 | read (taken back whole, no channel of a or of X at nothing): 784 | over all read px: the middle of m_g 0.999, of m_b 0.998, of O 1.000, of M 1.000 | px with m_g under 0.90: 0; under 0.50: 0; over 1.10: 0
+(1) and (2) BY ROW from each column's own line px, seat film (28 columns): row | px read | m_g middle | m_b middle | columns with m_g under 0.5 | lit q middle | a's Lum middle | O middle | M middle
+   row  -14 |   28 |  1.000 |  1.001 |    0 |   13.6 | 0.3590 | 1.000 | 1.000
+   row  -13 |   28 |  1.001 |  1.000 |    0 |   13.2 | 0.3508 | 1.000 | 1.000
+   row  -12 |   28 |  0.999 |  0.998 |    0 |   12.3 | 0.3451 | 1.000 | 1.000
+   row  -11 |   28 |  1.000 |  0.998 |    0 |   11.7 | 0.3558 | 1.000 | 1.000
+   row  -10 |   28 |  1.002 |  1.001 |    0 |   11.4 | 0.3641 | 1.000 | 1.000
+   row   -9 |   28 |  0.999 |  0.998 |    0 |   11.1 | 0.3718 | 1.000 | 1.000
+   row   -8 |   28 |  1.002 |  1.002 |    0 |   10.8 | 0.3789 | 1.000 | 1.000
+   row   -7 |   28 |  1.000 |  0.999 |    0 |   10.5 | 0.3840 | 1.000 | 1.000
+   row   -6 |   28 |  1.001 |  1.000 |    0 |   10.1 | 0.3858 | 1.000 | 1.000
+   row   -5 |   28 |  1.001 |  0.998 |    0 |    9.8 | 0.3898 | 1.000 | 1.000
+   row   -4 |   28 |  0.997 |  0.996 |    0 |    9.5 | 0.3943 | 1.000 | 1.000
+   row   -3 |   28 |  0.997 |  0.996 |    0 |    9.5 | 0.3979 | 1.000 | 1.000
+   row   -2 |   28 |  0.998 |  0.998 |    0 |   11.3 | 0.3729 | 1.000 | 1.000
+   row   -1 |   28 |  1.004 |  1.001 |    0 |   14.3 | 0.3242 | 1.000 | 1.000
+   row    0 |   28 |  0.999 |  0.996 |    0 |   16.5 | 0.3022 | 1.000 | 1.000
+   row    1 |   28 |  1.000 |  0.995 |    0 |   14.6 | 0.2815 | 1.000 | 1.000
+   row    2 |   28 |  0.997 |  0.990 |    0 |   12.5 | 0.3286 | 1.000 | 1.000
+   row    3 |   28 |  0.995 |  0.996 |    0 |   13.2 | 0.3361 | 1.000 | 1.000
+   row    4 |   28 |  0.995 |  1.001 |    0 |   13.9 | 0.3279 | 1.000 | 1.000
+   row    5 |   28 |  0.999 |  0.998 |    0 |   14.4 | 0.3255 | 1.000 | 1.000
+   row    6 |   28 |  0.999 |  1.000 |    0 |   14.4 | 0.3153 | 1.000 | 1.000
+   row    7 |   28 |  0.999 |  0.999 |    0 |   13.6 | 0.3172 | 1.000 | 1.000
+   row    8 |   28 |  1.000 |  0.998 |    0 |   12.6 | 0.3262 | 1.000 | 1.000
+   row    9 |   28 |  0.997 |  0.999 |    0 |   12.0 | 0.3344 | 1.000 | 1.000
+   row   10 |   28 |  1.000 |  1.000 |    0 |   11.6 | 0.3360 | 1.000 | 1.000
+   row   11 |   28 |  1.000 |  1.000 |    0 |   10.9 | 0.3395 | 1.000 | 1.000
+   row   12 |   28 |  0.997 |  0.996 |    0 |   10.0 | 0.3607 | 1.000 | 1.000
+   row   13 |   28 |  0.998 |  0.999 |    0 |    9.2 | 0.3786 | 1.000 | 1.000
+(3) THE BAND over the line on the lit still, seat film, by part (b)'s rule: its height by column: middle 0.0 px, least 0, greatest 2, columns with 0: 16 of 28
+   IN THE BAND: px read 15 | the middle of m_g 1.003, of m_b 1.002, of O 1.000, of M 1.000 | px with m_g under 0.90: 0 of 15 (share 0.000) | the middle of the lit q 15.0, of a's Lum 0.3229
+      of them wholly showing skin of its own paint: 15 | the middle of m_g over those 1.003; px of those with m_g under 0.90: 0
+   OVER THE BAND: px read 377 | the middle of m_g 1.000, of m_b 0.999, of O 1.000, of M 1.000 | px with m_g under 0.90: 0 of 377 (share 0.000) | the middle of the lit q 10.8, of a's Lum 0.3768
+      of them wholly showing skin of its own paint: 377 | the middle of m_g over those 1.000; px of those with m_g under 0.90: 0
+H1 seat film: not read (the seat view, or a group without px): UNKNOWN
+ended; 4.0 s; peak memory 404 MB
+
