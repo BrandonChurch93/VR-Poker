@@ -1,0 +1,42 @@
+band_dark_words.txt -- THE WORDS OF THE READ band_dark_read.py, WRITTEN AND PUSHED BEFORE THE TOOL EXISTS AND BEFORE ANY NUMBER OF IT IS READ.
+By /root/vince_head_second, Dec 10, 2026; a read on line 9's kept stills, named under B6014 (6) as the next read I can name; it follows addendum Z
+(scratch excess/not_met_table.grade_share.print.txt). Known before these words, from addenda X and Z: at the close view the red band over the
+lips' line stands at 8.0 px (rough) and 7.0 px (film) on the lit still, 1.0 px and 0.0 px once the colour step and the curve are taken back, 0.0
+px on the unlit drawn colour; each px read shows the whole skin grade (m_g middle 0.997 to 0.999 in the band and over it); the middle of a's Lum
+is 0.3070 (rough) and 0.3108 (film) IN THE BAND against 0.3784 and 0.3793 OVER THE BAND. NOT known before these words: any number of the light's
+share k below, and any band height of the three made pictures below. A read by files and kept stills alone: no make, no draw, no build, no test;
+it writes prints alone; it rules nothing, moves no bar, calls no row met; no file of any tree is changed.
+
+TAKES IN: what grade_share_read.py takes in (page_steps_read.py's own lines up to its part (b)): the kept lit still of the placed pair at the
+  join's C rest (close or seat, rough or film), each px of the columns' rows taken back to linear X; the unlit drawn colour of the same px made
+  linear, a; each column's own line px y1; that tool's rule for the band (upward from the line, a px counts while its q is at or over the
+  column's skin q plus 2.0; the skin q is the mean over the column's skin rows, 84 to 73 px over the line at the close view, 14 to 12 at the
+  seat view); and that tool's own forward lines (the curve, then the colour step, then toSrgb, as look.json and headsetgrade.ts write them).
+THE MODEL, said as a model: X = k x P, with P = a x lamp x grade channel by channel (lamp made linear from ffe6c2; grade 0.38, 0.84, 1.11), and
+  k = Lum(X) / Lum(P): THE LIGHT'S SHARE of the px, all that multiplies the paint under the model (shade, the lamp's fall, any other dimming),
+  not split further. Per column: k_s, the mean of k over the column's skin rows; a_s, the mean of a over the same rows, channel by channel.
+GIVES OUT, no line cut, for the px of each column from its skin rows down to the px next over the line:
+ (1) THREE MADE PICTURES, each run forward through the curve and the colour step (not rounded to 8 bits; said), and on each the band's height
+     by the same rule, the skin q being that picture's own over the skin rows:
+       BOTH:  forward(k x a x lamp x grade)      -- the model's px as it stands; a check beside the lit still's band.
+       PAINT: forward(k_s x a x lamp x grade)    -- the px's own paint under the column's skin light: the light held even.
+       LIGHT: forward(k x a_s x lamp x grade)    -- the column's skin paint under the px's own light: the paint held even.
+     For each: the height's middle, least, greatest over the columns, columns with 0.
+ (2) Two groups of px by the LIT still's band (IN THE BAND, OVER THE BAND, as addendum Z): px, the middle of k / k_s (the light, against the
+     column's skin) and of Lum(a x lamp x grade) / Lum(a_s x lamp x grade) (the paint, against the column's skin), and the middle of q on each
+     of the three made pictures.
+ (3) BY ROW from the line, rows -30 to -1 at the close view (all rows over the line at the seat view): the middle over the columns of k / k_s
+     and of the paint's ratio.
+WHAT WOULD COUNT (written before any number; no bar of the table, and it moves none), close view, each tier, with H the middle height of the
+band on the lit still as this tool counts it:
+ D0: if the middle height on BOTH is not within 1.0 px of H: the model does not give the band back; D1 to D4 are NOT read: UNKNOWN.
+ D1: if the middle on PAINT is 1.0 px or less and the middle on LIGHT is H / 2 or more: THE LIGHT'S FALL TOWARD THE LINE, THROUGH THE PAGE'S
+     CURVE, CAN BE WRITTEN AS GIVING THE BAND; the paint's own darkness and colour alone do not.
+ D2: if the middle on LIGHT is 1.0 px or less and the middle on PAINT is H / 2 or more: THE PAINT'S OWN DARKNESS AND COLOUR, THROUGH THE CURVE,
+     CAN BE WRITTEN AS GIVING THE BAND; the light's fall alone does not.
+ D3: if both are H / 2 or more: EITHER ALONE gives a band of half or more.  D4: if both are 1.0 px or less: ONLY THE TWO TOGETHER give it.
+ Any other pair of numbers: BETWEEN; said with both numbers; UNKNOWN.
+ At the seat view the lit band's middle is 0.0 px (addendum Z): D0 to D4 are not read there; (1) to (3) are printed.
+A model that fits is no proof of what the page does on each sample. NOT in the model: the other lights' colours, any shine, the mean of the
+tier's samples, the lens's blur, the 8-bit rounding. No word is said on how a still reads to the eye. The paint of the placed pair is the
+game's (B5779 (4)); the light is its owner's; I mend nothing and offer no bar.
