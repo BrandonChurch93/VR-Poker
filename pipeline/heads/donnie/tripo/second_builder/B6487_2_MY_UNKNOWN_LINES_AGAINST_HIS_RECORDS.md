@@ -944,3 +944,15 @@ json.
 With 129 records a number can be found by chance; this check is
 the weakest of the three.
 Forecasts in all: 161 cells, 49 not held, 2 not judged.
+
+## The same check on this paper's lines 1 to 498: FORECAST (4:50 PM MT)
+
+The two check tools unchanged (700532846, 93894815f): lines 1 to
+498 (the blocks before No. 13's) against all json records of
+b6437, then the numbers found in none parted by the second tool.
+Forecast:
+- U1: 45 to 75 in 100 of the numbers read are found in a record
+  of b6437 (these blocks lean more on his records outside it).
+- U2: the second tool classes under 40 as "none".
+- U3: no number met, read by eye, is a count that a record holds
+  under another value.
