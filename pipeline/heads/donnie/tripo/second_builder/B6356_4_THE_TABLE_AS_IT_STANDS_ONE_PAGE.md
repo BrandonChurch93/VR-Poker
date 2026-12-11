@@ -96,6 +96,9 @@ points to a block at its foot. Nothing is built.
     and the join's fit sets it off on rough (pipeline/mouth/fit/
     donnie.json, oldInsideColourOff under 0.05, named there to
     B2823 (3)). My numbers stand; the word "found" does not.
+    Added 1:47 PM MT: they have a row of their own since B1838 (5),
+    read again on this rough under B3437 (2). My count is the same
+    three rows at another pose (the laugh), no finding.
 21. Added 1:43 PM MT, a design miss: the header of
     dark_points_of_a_head_file_where_they_stand_in_its_fitted_file.py
     (45589c8fa) says it splits by lining and skin; its code does

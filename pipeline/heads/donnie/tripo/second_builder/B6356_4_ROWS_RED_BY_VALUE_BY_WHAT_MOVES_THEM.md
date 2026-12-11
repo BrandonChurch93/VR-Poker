@@ -2268,3 +2268,14 @@ points' colour of the 244 points marked 3, 4 and 5 set to green,
 in 72 of 72 columns; 1 px does not. My count by file of those
 marks' points is the same 244 (62 + 104 + 78, added by tool).
 On film and on ss: I found no such record.
+
+More on wrong word 24 (1:47 PM MT), STATED by file: rows 2918 to 2920
+have a row of their own in shapes.test.mjs since B1838 (5) ("three
+near-black skin triangles at Donnie's left mouth corner on the
+rough tier ... that the head's corner tool painted the inside's
+colour and laid on their partners"), read at the widest speech
+shape, not at the laugh. Its record corner_black_on_the_page_26_3
+.json was read again on rough 0ede6f9a under B3437 (2). So what I
+counted at the laugh (128 px of the box, 122 and 113 under Lum 40)
+is the same three rows in another pose, on a thing ruled on
+before me. It adds one pose to his record and no finding.
