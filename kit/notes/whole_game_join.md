@@ -6642,3 +6642,8 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - MEASURED by me, no fetch, no run: 2 commits ahead of the tip, 0 behind, 3 files; the two sha256 pin rows he names as left red are green on the tip now and not on the named list (B4978 (2) would stop the tip). Print: whole_game_join_tools/waiting_offer_476df052.0743e0b4.print.txt.
 - STATED by the third reader, 6:05 AM: 575 of 728 unit files ended, 24 named failed, 0 off the list.
 - Held. Count 33 against 36.
+
+### B6213 taken; my floor and what could be cleared (clock read 6:23:58 AM MT, Dec 11; disk 1,160 MB free)
+- B6213 (3): 476df052 is not laid alone, now or after the whole read; it waits on the list by name and is laid only in one step with the two pin rows' new hashes, each by its owner. The lead asks the owners when the whole read has ended.
+- B6213 (4): floor 1,000 MB (STATED). Clearable with no loss and no run, MEASURED by du: 779 MB (/tmp/wt/bis 488, 41 ssr folders 224, /tmp/tsx-2000 67). Nothing cleared. Print: whole_game_join_tools/disk_room_b6213.print.txt.
+- Held. Count 33 against 36.

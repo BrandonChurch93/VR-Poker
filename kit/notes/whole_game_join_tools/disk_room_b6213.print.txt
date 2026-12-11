@@ -1,0 +1,31 @@
+MY FLOOR AND WHAT COULD BE CLEARED WITHOUT LOSS, FOR B6213 (4) (written after my clock read of 6:23:58 AM MT, Dec 11). Nothing was cleared; this is a read with du and df only.
+
+FREE NOW (MEASURED, df -m): root disk 1,160 MB; /dev/shm 3,979 MB.
+MY FLOORS (STATED, the lead's standing rulings as I hold them): 1,000 MB free, under which I lay nothing more and say so (B5277 (5)); 1,100 MB for a still (B5848 (5)); a run that would take me under the floor is not begun (B5973 (2)). Room above the floor now: 160 MB.
+
+WHAT IS ON THE DISK (MEASURED, du -sm, each one path):
+ /home/user/workspace/VR-Poker            15,217 MB, of it .git 11,020, node_modules 358, dist 276
+ /home/user/workspace/VR-Poker-hb            348 MB (the notes worktree)
+ /tmp/wt/bis                                 488 MB (a worktree at the tip, git status 0 lines)
+ /tmp/wt/m3                                  160 MB (a worktree at the tip, branch wg-n7, git status 0 lines)
+ /tmp, 41 folders with one "ssr" folder each 224 MB (du -smc; dated Dec 7: 18, Dec 8: 12, Dec 9: 11; made by test runs; 0 open files in them, no vitest running)
+ /tmp/tsx-2000                                67 MB (the tsx runner's cache)
+ /tmp/sh                                      34 MB (my copies of old head files for earlier reads)
+ /tmp/approved                                24 MB (my copies of the approved pictures)
+ /tmp/*.json and /tmp/*.log                  139 MB (the json and logs of my reads: my records)
+ ~/.cache/ms-playwright                      419 MB (the browser the browser rows run in)
+
+COULD BE CLEARED WITH NO LOSS AND NO RUN TO MAKE IT AGAIN (my reading; each is made again by itself or holds nothing that is not in git):
+ a. /tmp/wt/bis: 488 MB. A second checkout of the tip; every file of it is in the repo's objects.
+ b. the 41 "ssr" folders: 224 MB. Left by ended test runs.
+ c. /tmp/tsx-2000: 67 MB. A cache, made again on the next call.
+ Sum a + b + c: 779 MB, which would read about 1,939 MB free.
+ d. /tmp/wt/m3: 160 MB more, but a lay is made in a worktree and this is the one I would keep for it.
+ e. /tmp/sh, 34 MB: copies of files that are in git; a small gain.
+NOT TO BE CLEARED:
+ .git (11,020 MB): no hash dies, gc is off (B3398, B1821).
+ ~/.cache/ms-playwright (419 MB): making it again is a download, which is closed to me (B6001).
+ dist (276 MB) and node_modules (358 MB): the browser rows read dist; making it again is a build run, so clearing it is a cost, not free.
+ /tmp/*.json and logs (139 MB): the records my counts stand on.
+
+WHAT A LAY OF 476df052 WOULD NEED (a forecast, not measured): the fetch is one head file of 3,397,200 B and a few small files, under 10 MB. The room goes to the reads after it, not to the lay.
