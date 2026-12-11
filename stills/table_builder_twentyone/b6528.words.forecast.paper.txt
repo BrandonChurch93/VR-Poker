@@ -1,0 +1,62 @@
+B6528 (2), (3): THE WORDS OF THE SCRATCH BUILD OF C AND THE FORECAST, PUSHED BEFORE ANY RUN ON IT.
+Written 2:59:31 PM MT, Dec 11 2026, by the table's second builder (/root/table_builder_twentyone). Headset: UNKNOWN.
+Everything is MINE and NOT CAST by the first table. Scratch alone: not offered, not named, not laid.
+
+THE WORDS
+ One file, the table's: src/scenes/table/draw.ts, 19 lines in, 3 out (git diff --stat on ab14c7dc); the whole diff is
+ beside this paper as b6528.2.scratch-c.diff.txt. No line of another builder's file. npx tsc --noEmit -p . printed
+ nothing.
+ What it does: carryFan takes one more word, firstDown, given for Sal alone: "what he plays stood whole in his hand
+ the tick before and is on its way now" (salFanUp of the tick under 1, of the tick before 1; salFanUp is read, not
+ changed). On that tick alone a card of his standing fan has its PLACE in his hand taken from his left hold as it
+ stood the tick before (holdLThen, the reader that is there since 0d44899e), so it goes its share of the way and
+ none of his hand's step of the tick. Its turn is as before. From the tick after it is drawn as the line draws it.
+ Vince and Donnie: no change (the word is not given for them). cards.ts, the world's way and every count: no change.
+ Where it stands: a local branch scratch/c-handstep-never-pushed on ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1, one
+ commit, NOT PUSHED to any branch of the game (my reading of "on scratch alone"; the diff is here in full).
+ What it costs by file: on that one tick Sal is posed twice more (holdLThen). Its time: UNKNOWN.
+
+MISSES AND DOUBTS, FIRST
+ 1. holdLThen poses him on the tick before with his slice read back but with the world of THIS tick. Whether that
+    gives his hold of the tick before exactly on a cut where his look also changes (as at 31056): NOT MEASURED.
+    If it does not, the built step will differ from the reckoned by that much. The first run says.
+ 2. The reckoned numbers are for the card's place alone and take the hold's step on the tick after as 0.00 (it
+    was, on all 34).
+ 3. Sal's scene's rows that read his cards through the table's draw (tests/scene.sal.transitions,
+    tests/scene.sal.actions-props, tests/scene.sal.smoke-track) are not the table's and are not in the order
+    given: NOT RUN by default, UNKNOWN on the scratch build. Named so that it is not lost.
+
+THE ORDER (the lead's B6528 (3)), one run at a time, free MB said before and after each
+ 1. The same probe on that night: /tmp/probe.sh zz_cut36 <raw> ZZ_OUT=<ticks> PROBE_OUT=<mencuts> on the scratch
+    commit; then python3 /home/user/tools/cuts_c_cmp.py <the line's ticks print 1d4a6980> <the scratch ticks>.
+ 2. The two red rows by name: /tmp/onetest2.sh tests/table.loosesteps.test.ts <out>; then
+    /tmp/onetest2.sh tests/table.fansteps.test.ts <out>.
+ 3. The table's other unit files that read a card's step in a man's hand: tests/table.carryfan.test.ts and
+    tests/table.heldcards.test.ts (by git grep of carryFan, fanWayPose, salFanUp, fanUpOf, FAN_WAY_TICKS in
+    tests/: these two, the two rows above, and Sal's scene's three of doubt 3).
+ 4. One more night, my choice: seed 1987 (the men's builder STATED his hold goes up to 35.16 mm on a cut there),
+    the same probe with its seed taken from ZZ_SEED and no other change, on the scratch build.
+
+FORECAST
+ 1. THE PROBE ON THE SCRATCH BUILD, seed 2: 195 to 245 s; EXIT 0, 1 passed (its copy of the row's line reads 0).
+    36 cuts at the same ticks; his hold's step on every cut as on the line (0.11 to 26.53 mm).
+    The card's step as drawn = C as reckoned (b6511.4.cuts.sum.txt, 1d4a6980), to 0.05 mm on every one of the 164
+    cards, IF doubt 1 is nothing: on the cut 31.25 to 41.84 mm by cut's greatest (41.84 at cut 55152, card.8;
+    38.40 for card.39 at 31056); on the tick after 4.78 to 35.16 mm (35.16 at 31056, card.39). Over 60 mm: 0 and
+    0. Over 50 mm: 0 and 0. Ticks +2 on: as the line, to the digit (+2 and +3 greatest 55.15 mm, cut 57080).
+    The table's steps over 60 mm in the whole night: 0. The table's largest step of the night: about 55.8 mm (a
+    way down in "sip", tick 57091), under 100.
+ 2. tests/table.loosesteps.test.ts: 1 passed of 1, 195 to 245 s. tests/table.fansteps.test.ts: 6 passed of 6, 280
+    to 340 s. My doubt: fansteps' rows at 469 and 523 draw a tick with and without the ticks before; holdLThen
+    reads the state and keeps no draw, so I forecast green, but I have not read every line of them against C.
+ 3. tests/table.carryfan.test.ts and tests/table.heldcards.test.ts: all rows pass (they read Vince and Donnie, whom
+    C does not touch). Their times: UNKNOWN to me before.
+ 4. Seed 1987 on the scratch build: there is no line's print of that night, so no reckoned number. By the sum's
+    bound alone: the cut's step a twelfth of the way, under 44 mm; the tick after at most 11/12 of the hold's
+    step and a 36th of the way, under 48 mm with a hold of 35.16; over 60 mm on the cut or the tick after: 0.
+    The probe's EXIT on that night: UNKNOWN (its copied lines, a man's glass 16 or fewer and the like, were set
+    for seed 2); what counts is its print before them. A red there on such a line is not C's; I will name the line.
+ 5. Disk floor 2,000 MB and memory 1,500 MB hold before every run.
+
+AFTER THE RUNS: the strip of B6528 (4). Its tool and its forecast go up before it is drawn, in a paper of their own.
+A RED I DID NOT FORECAST IS MAILED AT ONCE.

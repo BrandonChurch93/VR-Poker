@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+# A READER, no draw: C AS RECKONED from the line's print against C AS BUILT in a second print of the same probe.
+# Usage: cuts_c_cmp.py <ticks print of the line> <ticks print of the scratch build>
+# For every card of every cut summed by cuts_c_sum.py: the reckoned C's step on the cut (+0) and on the tick after
+# (+1) against the card's step as drawn by the scratch build on those ticks; the differences; the counts over 60
+# and over 50 mm as drawn; and every tick +0..+13 of every cut as drawn: the greatest step and the counts.
+import re, sys
+from math import sqrt
+def num(x):
+    try: return float(x)
+    except ValueError: return float('nan')
+def read(path):
+    cuts = []; cur = None
+    for line in open(path):
+        m = re.match(r"^CUT (\d+) (.*?)\.(\d+); before it", line)
+        if m: cur = {"tick": int(m.group(1)), "action": m.group(2), "t": {}}; cuts.append(cur); continue
+        m = re.match(r"^  tick (\d+) \(\+(\d+)\) body step (yes|no); hold L step ([\d.]+) mm; salFanUp ([\d.]+) \(was ([\d.]+)\); (.*)$", line)
+        if m and cur is not None and int(m.group(1)) - cur["tick"] == int(m.group(2)):
+            cards = {}
+            for part in m.group(7).split(" | "):
+                c = re.match(r"^(card\.\d+) slot \d+ (\w+)( path)? step ([\d.]+) fanUp (\S+) share ([\d.]+) way (\S+) toHand (\S+)", part.strip())
+                if c: cards[c.group(1)] = {"path": bool(c.group(3)), "step": float(c.group(4)), "share": float(c.group(6)), "way": num(c.group(7)), "d": num(c.group(8))}
+            cur["t"][int(m.group(2))] = {"hold": float(m.group(4)), "was": float(m.group(6)), "cards": cards}
+    return cuts
+snap = lambda s: round(s * 36) / 36
+line, built = read(sys.argv[1]), read(sys.argv[2])
+bt = {c["tick"]: c for c in built}
+print(f"THE LINE'S PRINT {sys.argv[1].split('/')[-1]}: {len(line)} cuts. THE SCRATCH BUILD'S PRINT {sys.argv[2].split('/')[-1]}: {len(built)} cuts; the same cut ticks: {sorted(c['tick'] for c in line) == sorted(bt)}")
+print("cut | action | hold's step +0 line; built | card of the greatest | LINE +0, +1 as drawn | C RECKONED +0, +1 | C BUILT +0, +1 as drawn | built less reckoned +0, +1 (greatest over the cut's cards)")
+n = 0; d0s = []; d1s = []; b0 = []; b1 = []
+for c in line:
+    t0, t1 = c["t"].get(0), c["t"].get(1); b = bt.get(c["tick"])
+    if not t0 or not t1 or not b or abs(t0["was"] - 1) > 1e-9: continue
+    per = []
+    for cid, a0 in t0["cards"].items():
+        a1 = t1["cards"].get(cid)
+        if a1 is None or a0["path"] or a1["path"]: continue
+        s0, s1 = snap(a0["share"]), snap(a1["share"])
+        if s0 >= 1: continue
+        w, d, st0 = a0["way"], a0["d"], a0["step"]; a = (1 - s0) * w
+        dw = (d * d + a * a - st0 * st0) / (2 * (1 - s0))
+        c0 = (1 - s0) * sqrt(max(0.0, w * w + d * d - 2 * dw)); c1 = sqrt(max(0.0, s0 * s0 * d * d + (s0 - s1) ** 2 * w * w - 2 * s0 * (s0 - s1) * dw))
+        g0 = b["t"].get(0, {}).get("cards", {}).get(cid); g1 = b["t"].get(1, {}).get("cards", {}).get(cid)
+        if g0 is None or g1 is None: print(f"  cut {c['tick']} {cid}: not in the scratch build's print on +0 or +1"); continue
+        per.append((cid, st0, a1["step"], c0, c1, g0["step"], g1["step"]))
+    if not per: continue
+    n += len(per)
+    top = max(per, key=lambda p: p[1]); e0 = max(per, key=lambda p: abs(p[5] - p[3])); e1 = max(per, key=lambda p: abs(p[6] - p[4]))
+    d0s += [p[5] - p[3] for p in per]; d1s += [p[6] - p[4] for p in per]; b0 += [(p[5], c["tick"], p[0]) for p in per]; b1 += [(p[6], c["tick"], p[0]) for p in per]
+    print(f"{c['tick']} | {c['action']} | {t0['hold']:.2f}; {b['t'][0]['hold']:.2f} | {top[0]} | {top[1]:.2f}, {top[2]:.2f} | {top[3]:.2f}, {top[4]:.2f} | {top[5]:.2f}, {top[6]:.2f} | {e0[5]-e0[3]:+.2f}, {e1[6]-e1[4]:+.2f}")
+if n:
+    print(f"ALL: {n} cards. C BUILT less C RECKONED: on the cut {min(d0s):+.2f} to {max(d0s):+.2f} mm; on the tick after {min(d1s):+.2f} to {max(d1s):+.2f} mm")
+    for name, xs in (("the cut (+0)", b0), ("the tick after (+1)", b1)):
+        g = max(xs); print(f"  C BUILT, {name}, as drawn: over 60 mm on {sum(1 for x in xs if x[0] > 60)} card steps; over 50 mm on {sum(1 for x in xs if x[0] > 50)}; the greatest {g[0]:.2f} mm (cut {g[1]}, {g[2]})")
+# every tick of every cut as drawn, both prints
+for name, cuts in (("THE LINE", line), ("THE SCRATCH BUILD", built)):
+    by = {}
+    for c in cuts:
+        for k, t in c["t"].items():
+            for cid, a in t["cards"].items(): by.setdefault(k, []).append((a["step"], c["tick"], cid))
+    print(f"{name}, every tick the probe followed, every card of Sal's it printed: " + "; ".join(f"+{k} greatest {max(v)[0]:.2f} (cut {max(v)[1]}), over 60: {sum(1 for x in v if x[0] > 60)}, over 50: {sum(1 for x in v if x[0] > 50)}" for k, v in sorted(by.items())))

@@ -1,0 +1,49 @@
+diff --git a/src/scenes/table/draw.ts b/src/scenes/table/draw.ts
+index 1ad7fbe16eb..a7ee57dcc98 100644
+--- a/src/scenes/table/draw.ts
++++ b/src/scenes/table/draw.ts
+@@ -1829,7 +1829,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
+       kept.set(key, pose);
+       return pose;
+     };
+-    const carryFan = (name: "Sal" | "Vince" | "Donnie", man: HeldBody | null, byPlay: (now: () => HeldNow) => number, fanAt: (holdL: Pose) => Pose): void => {
++    const carryFan = (name: "Sal" | "Vince" | "Donnie", man: HeldBody | null, byPlay: (now: () => HeldNow) => number, fanAt: (holdL: Pose) => Pose, firstDown?: () => boolean): void => {
+       if (!man || !world.men?.[name] || !frame || !Number.isFinite(frame.tick)) return;
+       const inFan = (t: Thing): boolean => spotOf(t) === "fan";
+       // His fan, and the cards of his row that are still on their way down from his hand.
+@@ -1866,6 +1866,15 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
+       now();
+       const holdL = readHoldLPose(man.body.holds.L as THREE.Object3D);
+       const hold = fanAt(holdL);
++      // SCRATCH, NOT OFFERED (the lead's B6528 (2), Dec 11, 2026; "way C" of the table's paper 116007a8): ON THE
++      // TICK HE STARTS TO LAY HIS FAN DOWN A CARD'S FIRST STEP IS THE WAY'S ALONE. `firstDown`: this is that tick
++      // (what he plays stood whole in his hand the tick before and is on its way now). The card's place in his
++      // hand is then taken from his left hold AS IT STOOD THE TICK BEFORE (`holdLThen`), so the card goes its
++      // share of the way and none of his hand's step of this tick; from the tick after it is drawn as before, on
++      // the line to his hand of the tick. Its turn is not changed. MEASURED before it on ab14c7dc, the night of
++      // seed 2: card.39 60.52 mm and card.10 60.14 mm at tick 31056, 11/12 of his hold's 26.53 mm with a twelfth
++      // of the way (438.37 mm) in one step.
++      const holdBefore = firstDown?.() ? fanAt(holdLThen(name, man, frame.tick - 1)) : null;
+       const seatCode = CARD_HELD_SEAT_CODE[name];
+       fan.forEach((t, i) => {
+         // The light's held-card fill (B1244, 3) is for a card that is in his hand: one on its way between his
+@@ -1882,10 +1891,17 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
+         // the five cards on their way down from it).
+         const laid = was && typeof t.data.fanAt === "number" && Number.isFinite(t.data.fanAt) && t.data.fanAt < frame.tick ? t.data.fanAt : null;
+         const turnedAs = laid === null ? inHand.q : fanCardPose(fanAt(holdLThen(name, man, laid)), Number(t.data.fanI), Number(t.data.fanN)).q;
+-        salPropPoses.set(t.id, shares[i]! >= 1 ? inHand : fanWayPose(lying(t), { p: inHand.p, q: turnedAs }, shares[i]!, holdL.p, t.data.faceUp === true));
++        const placeIn = holdBefore && !was ? fanCardPose(holdBefore, i, fan.length).p : inHand.p;
++        salPropPoses.set(t.id, shares[i]! >= 1 ? inHand : fanWayPose(lying(t), { p: placeIn, q: turnedAs }, shares[i]!, holdL.p, t.data.faceUp === true));
+       });
+     };
+-    carryFan("Sal", builtSal as HeldBody | null, () => salFanUp(world.men.Sal, frame.tick), (holdL) => salFanHoldAt(holdL.p));
++    carryFan(
++      "Sal",
++      builtSal as HeldBody | null,
++      () => salFanUp(world.men.Sal, frame.tick),
++      (holdL) => salFanHoldAt(holdL.p),
++      () => salFanUp(world.men.Sal, frame.tick) < 1 && salFanUp(world.men.Sal, frame.tick - 1) >= 1,
++    );
+     for (const name of ["Vince", "Donnie"] as const) {
+       const held = heldBy(name);
+       // `fanFlipTicks` (src/scenes/men/holds.ts) is the ticks since he last laid his fan down or took it up in what he plays.
