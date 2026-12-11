@@ -1,0 +1,14 @@
+#!/bin/bash
+# job 1245 (second builder; B6186 (5): in memory and on paper alone, words first; the second job, factors chosen from job 1244 counts): COUNTS IN MEMORY of rules on the 8 carrying places of the
+# rough hairline (QH4's float32 record, each named place's move times its own factor), each against THE LINE (seat px over 1 mm either way in
+# the hairline box, four reads, not more than standing) and the five bars, by
+# hairline_a_records_places_with_a_factor_for_each_named_place_against_the_line_and_the_five_bars.py. Words and a forecast pushed before this
+# job. On the standing rough 0ede6f9a; the closed QH6 file is NOT read; no head file written; no build; no bar moved.
+S=/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder; G=/dev/shm/g/b45; mkdir -p $G; L=$G/job_1245.log
+free=$(df -m / | awk 'NR>1{print $4}'); [ "$free" -ge 2000 ] || { echo "not run: $free MB free on /, under the floor" > $L; exit 3; }
+cd $S; P=qh4/hairline_qh4_float32.json
+R="--rule x7_four_at_0_the_rest_0p5=2509:0,3909:0,4124:0,4134:0,4179:0.5,4222:0.5,2550:0.5,4247:0.5 --rule x1_four_at_0_three_at_0p25_4247_at_0p5=2509:0,3909:0,4124:0,4134:0,4179:0.25,4222:0.25,2550:0.25,4247:0.5 --rule x2_as_x1_4247_at_1=2509:0,3909:0,4124:0,4134:0,4179:0.25,4222:0.25,2550:0.25,4247:1 --rule x3_as_x1_4247_at_0p75=2509:0,3909:0,4124:0,4134:0,4179:0.25,4222:0.25,2550:0.25,4247:0.75 --rule x4_as_x1_4222_at_0p125=2509:0,3909:0,4124:0,4134:0,4179:0.25,4222:0.125,2550:0.25,4247:0.5 --rule x5_as_x2_4179_at_0p3=2509:0,3909:0,4124:0,4134:0,4179:0.3,4222:0.25,2550:0.25,4247:1 --rule x6_four_at_0_4179_0p375_4222_0p125_2550_0p125_4247_1=2509:0,3909:0,4124:0,4134:0,4179:0.375,4222:0.125,2550:0.125,4247:1 --rule x8_four_at_0_three_at_0p375_4247_at_1=2509:0,3909:0,4124:0,4134:0,4179:0.375,4222:0.375,2550:0.375,4247:1 --rule x9_all_0p5_but_4247_at_1=2509:0.5,3909:0.5,4124:0.5,4134:0.5,4179:0.5,4222:0.5,2550:0.5,4247:1 --rule x10_as_x1_4222_at_0=2509:0,3909:0,4124:0,4134:0,4179:0.25,4222:0,2550:0.25,4247:0.5"
+echo "start $(TZ=America/Boise date '+%-I:%M:%S %p') free $free MB rough $(sha256sum /dev/shm/t/w7.rough.glb | cut -c1-8) his $(sha256sum /tmp/tripo/his.inframe.glb | cut -c1-8) record $(sha256sum $P | cut -c1-8)" > $L
+python3 -B hairline_a_records_places_with_a_factor_for_each_named_place_against_the_line_and_the_five_bars.py --his /tmp/tripo/his.inframe.glb --in /dev/shm/t/w7.rough.glb --places $P $R --record /dev/shm/rr3/st/o2S.film.open.png.record.json --record /dev/shm/rr3/st/o2S.film.open.13.png.record.json --says "B6186 (5): rules on the 8 carrying places of QH4, a factor for each place; counts in memory; no file, no build" --out $G/hairline_the_8_places_a_factor_each_against_the_line_and_the_five_bars.json > $G/count.log 2>&1
+echo "exit $? $(TZ=America/Boise date '+%-I:%M:%S %p') free $(df -m / | awk 'NR>1{print $4}') MB" >> $L; grep '^SUMMARY' $G/count.log >> $L
+find $S/.. -name __pycache__ -exec rm -rf {} + 2>/dev/null

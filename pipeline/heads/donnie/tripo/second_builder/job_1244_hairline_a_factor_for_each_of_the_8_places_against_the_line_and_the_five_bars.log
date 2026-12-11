@@ -1,0 +1,16 @@
+start 5:42:26 AM free 2712 MB rough 0ede6f9a his 0e612e02 record 6c061e9f
+exit 0 5:52:52 AM free 2712 MB
+SUMMARY all_0p5 [10756, 26414, 10164, 25695] over standing at ['13.3', '13.3 MIRRORED'] ; bars red [] ; bar 1 {'over3mm': 0, 'over2mm': 737, 'greatestMm': 2.81}
+SUMMARY all_0 [10635, 25868, 10018, 25183] over standing at [] ; bars red [1, 5] ; bar 1 {'over3mm': 4, 'over2mm': 826, 'greatestMm': 3.24}
+SUMMARY only_2509_at_0_the_rest_0p5 [10748, 26360, 10145, 25617] over standing at ['13.3', '13.3 MIRRORED'] ; bars red [] ; bar 1 {'over3mm': 0, 'over2mm': 747, 'greatestMm': 2.81}
+SUMMARY only_2550_at_0_the_rest_0p5 [10735, 26295, 10153, 25642] over standing at ['13.3 MIRRORED'] ; bars red [1] ; bar 1 {'over3mm': 2, 'over2mm': 749, 'greatestMm': 3.1}
+SUMMARY only_3909_at_0_the_rest_0p5 [10754, 26401, 10154, 25655] over standing at ['13.3', '13.3 MIRRORED'] ; bars red [] ; bar 1 {'over3mm': 0, 'over2mm': 741, 'greatestMm': 2.81}
+SUMMARY only_4124_at_0_the_rest_0p5 [10747, 26374, 10146, 25634] over standing at ['13.3', '13.3 MIRRORED'] ; bars red [] ; bar 1 {'over3mm': 0, 'over2mm': 737, 'greatestMm': 2.81}
+SUMMARY only_4134_at_0_the_rest_0p5 [10755, 26393, 10160, 25655] over standing at ['13.3', '13.3 MIRRORED'] ; bars red [] ; bar 1 {'over3mm': 0, 'over2mm': 737, 'greatestMm': 2.81}
+SUMMARY only_4179_at_0_the_rest_0p5 [10715, 26278, 10108, 25518] over standing at ['13.3 MIRRORED'] ; bars red [1, 5] ; bar 1 {'over3mm': 1, 'over2mm': 743, 'greatestMm': 3.2}
+SUMMARY only_4222_at_0_the_rest_0p5 [10718, 26282, 10127, 25597] over standing at ['13.3 MIRRORED'] ; bars red [5] ; bar 1 {'over3mm': 0, 'over2mm': 744, 'greatestMm': 2.81}
+SUMMARY only_4247_at_0_the_rest_0p5 [10760, 26411, 10170, 25729] over standing at ['13.3', '13.3 MIRRORED'] ; bars red [] ; bar 1 {'over3mm': 0, 'over2mm': 785, 'greatestMm': 2.81}
+SUMMARY right_0p25_left_0p5 [10704, 26187, 10079, 25424] over standing at ['13.3 MIRRORED'] ; bars red [] ; bar 1 {'over3mm': 0, 'over2mm': 749, 'greatestMm': 2.99}
+SUMMARY right_0p5_left_0p25 [10749, 26363, 10162, 25666] over standing at ['13.3', '13.3 MIRRORED'] ; bars red [] ; bar 1 {'over3mm': 0, 'over2mm': 767, 'greatestMm': 2.82}
+SUMMARY right_0_left_0p5 [10651, 25996, 10020, 25192] over standing at [] ; bars red [1, 5] ; bar 1 {'over3mm': 2, 'over2mm': 767, 'greatestMm': 3.24}
+SUMMARY right_0p5_left_0 [10739, 26292, 10159, 25676] over standing at ['13.3 MIRRORED'] ; bars red [1] ; bar 1 {'over3mm': 2, 'over2mm': 797, 'greatestMm': 3.1}

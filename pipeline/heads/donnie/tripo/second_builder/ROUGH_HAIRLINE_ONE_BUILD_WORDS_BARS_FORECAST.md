@@ -457,3 +457,51 @@ Forecast:
 - no ONE place at 0 meets the line on all four reads.
 - of the 14 rules none meets the line on all four reads with no bar red.
 A second job may follow with factors chosen from this one's counts, its words first.
+
+## 5:54 AM MT, Dec 11: B6186 (5), the first count is read: ONE RED I DID NOT FORECAST (job 1244, 626 s, disk low 2,712 MB free)
+MEASURED as counts in memory from commit 33b8c346c with 0 files differing (report
+qh4/hairline_the_8_places_a_factor_each_against_the_line_and_the_five_bars.job_1244.json; the log beside the job file).
+MISS FIRST: all 8 at 0 reads red on bar 5 as well as on bar 1 (the mirrored 26.3 cell of ours nearer over 3 mm, 485 against
+482); I foretold bar 1 alone. The check on itself held: all at 0.5 reads QH6's counts. Standing line: 10,917; 26,305;
+10,197; 25,302. THE LINE at 26.3; 13.3; 26.3 mirrored; 13.3 mirrored; then the reads over standing; the bars red by count;
+bar 1's greatest:
+
+| rule | the line | over standing at | bars red | bar 1 greatest |
+|---|---|---|---|---|
+| all at 0.5 (QH6) | 10,756; 26,414; 10,164; 25,695 | 13.3; 13.3 mirrored | none | 2.81 mm |
+| all at 0 | 10,635; 25,868; 10,018; 25,183 | none | 1, 5 | 3.24 mm (4 over 3 mm) |
+| 2509 at 0, the rest 0.5 | 10,748; 26,360; 10,145; 25,617 | 13.3; 13.3 mirrored | none | 2.81 mm |
+| 2550 at 0 | 10,735; 26,295; 10,153; 25,642 | 13.3 mirrored | 1 | 3.10 mm (2 over) |
+| 3909 at 0 | 10,754; 26,401; 10,154; 25,655 | 13.3; 13.3 mirrored | none | 2.81 mm |
+| 4124 at 0 | 10,747; 26,374; 10,146; 25,634 | 13.3; 13.3 mirrored | none | 2.81 mm |
+| 4134 at 0 | 10,755; 26,393; 10,160; 25,655 | 13.3; 13.3 mirrored | none | 2.81 mm |
+| 4179 at 0 | 10,715; 26,278; 10,108; 25,518 | 13.3 mirrored | 1, 5 | 3.20 mm (1 over) |
+| 4222 at 0 | 10,718; 26,282; 10,127; 25,597 | 13.3 mirrored | 5 | 2.81 mm |
+| 4247 at 0 | 10,760; 26,411; 10,170; 25,729 | 13.3; 13.3 mirrored | none | 2.81 mm |
+| right 0.25, left 0.5 | 10,704; 26,187; 10,079; 25,424 | 13.3 mirrored | none | 2.99 mm |
+| right 0.5, left 0.25 | 10,749; 26,363; 10,162; 25,666 | 13.3; 13.3 mirrored | none | 2.82 mm |
+| right 0, left 0.5 | 10,651; 25,996; 10,020; 25,192 | none | 1, 5 | 3.24 mm (2 over) |
+| right 0.5, left 0 | 10,739; 26,292; 10,159; 25,676 | 13.3 mirrored | 1 | 3.10 mm (2 over) |
+
+My forecast, line by line: all at 0.5 as QH6: HELD. All at 0: the line met on all four: HELD (10,635; 25,868; 10,018;
+25,183 against my near 10,620; 25,830; 9,990; 25,080); bar 1 red: HELD; bar 5 red: NOT FORETOLD. No ONE place at 0 meets
+the line on all four: HELD. None of the 14 meets the line on all four with no bar red: HELD (the two that meet the line,
+all at 0 and right 0 left 0.5, are red on bars 1 and 5).
+WHICH PLACE CARRIES THE 109 AND THE 393 (QH6's count less the count with that place at 0; my subtraction; at 13.3, then at
+13.3 mirrored): 2509: 54, 78. 2550: 119, 53. 3909: 13, 40. 4124: 40, 61. 4134: 21, 40. 4179: 136, 177. 4222: 132, 98.
+4247: 3, and at 13.3 mirrored the count RISES by 34 with it at 0. Summed by me: 518 and 513; all 8 at 0 takes off 546
+and 512. So the over px are carried by all of the places but 4247, most by 4179, 4222 and 2550, and those three are the
+places whose taking out turns bar 1 or bar 5 red.
+
+## 5:54 AM MT, Dec 11: B6186 (5), the second job: ten rules chosen from those counts: WORDS AND A FORECAST BEFORE THE COUNT (job 1245)
+In memory and on paper alone. "The four": 2509, 3909, 4124, 4134 (each at 0 alone turns no bar red). "The three": 4179,
+4222, 2550. The rules: x7: the four at 0, the rest at 0.5. x1: the four at 0, the three at 0.25, 4247 at 0.5. x2: as x1,
+4247 at 1. x3: as x1, 4247 at 0.75. x4: as x1, 4222 at 0.125. x5: as x2, 4179 at 0.3. x6: the four at 0, 4179 at 0.375,
+4222 and 2550 at 0.125, 4247 at 1. x8: the four at 0, the three at 0.375, 4247 at 1. x9: all at 0.5 but 4247 at 1.
+x10: as x1, 4222 at 0.
+Forecast (by my sums of the table above; the places are not far apart, so a sum can part from a count):
+- x7: no bar red; the line over at 13.3 mirrored (near 25,476) and met at 13.3 (near 26,286).
+- x1: 13.3 met; 13.3 mirrored within 40 px of standing 25,302, which side I cannot say; bar 1's greatest 2.99 mm or over.
+- x9: 13.3 mirrored under QH6's 25,695.
+- x10: red on bar 5.
+- of the ten, at least one meets the line on all four reads with no bar red. If none does, I say so in one line.
