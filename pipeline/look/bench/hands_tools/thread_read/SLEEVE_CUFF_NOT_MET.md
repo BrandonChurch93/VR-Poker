@@ -101,3 +101,21 @@ both reads together: by the tool 0.709, 0.707 film and 0.757, 0.777 rough; by th
 
 Forecast: at most 2 of the 8 hold a row that reads where the seam's rings lie along the arm (my marks: cuff-hem and cuff); the
 other 6 read other parts or the rings' places round the arm alone. UNKNOWN until read.
+
+## The rows read, 01:47 MT (STATED by the files; no test run, no file edited)
+
+Of the 8 files that read the mesh's corners, 0 hold a row that reads, strip by strip, where the seam's rings lie along the arm.
+The forecast (at most 2): HELD.
+- cuff-hem (3 rows): reads each strip's step from the hem's widest ring down to the sleeve, as distance from the arm's line
+  (bars 2.0 to 2.5 mm, the middle strip 0.8 mm or more); the hem's place along the arm is taken as a mean round the ring and
+  printed, in no bar.
+- sleeve-folds (1 row, red as it stands): takes the hem's place along the arm as a mean round the ring, as the start of its 90 mm.
+- cuff (5 rows): the lip's place round the arm within 5 mm, the watch's ride and the wrist's skin under the band; the lip, not
+  the seam.
+- cuff-button (7 rows): the button against the cuff's edge at the lip and the lip's rest.
+- sleeve-end, forearm, one-watch, upper-arm: the sleeve's far end and cap, the bones, the watch, the upper arm.
+STATED by arithmetic, not measured: the wave is sin(4 th + 1.1) and cos(7 th); over even steps of a whole turn each sums to
+nothing, so a mean round the ring does not move with it. UNKNOWN: the browser rows and the rows of the seat's pictures (they
+were not read here); what the built files read with the wave out.
+So line 10's road costs a build of the four hand files and, by the files, crosses no row of these 16; that is a forecast, and
+the build is not made without the lead's word.
