@@ -24,8 +24,9 @@ at 430d900a. One draw, one process. Nothing placed, named, carried, offered, lai
    145: Sal's laugh sets it to kJaw at least) and src/faces/live.ts (2 lines). The one test that holds
    "sal_laughLowerRow" is tests/head.sal-b4038-laugh-lower-row.test.ts. STATED by file: the page does not play that
    shape; the lay I made on its 206 rows cannot show in any still of the page as the page stands.
-8. WORDS_b6281_2.md names a print "r1_weights.out"; no file of that name was kept. The read it names was made
-   (tests/faces.sal-smile-teeth-band.test.ts lines 56 to 72) but its print was not saved. My slip.
+8. Corrected at 8:47 AM: I first wrote here that the print "r1_weights.out" named in WORDS_b6281_2.md was not
+   kept. That was wrong and written without looking: the file stands in /dev/shm/mi/b6281/ and is now beside this
+   file. My slip is the wrong line, pushed in 8d6dda7c and struck here.
 
 ## (2) The lines print: MEASURED (no draw)
 

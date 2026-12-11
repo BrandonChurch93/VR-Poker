@@ -1,0 +1,88 @@
+8:39 AM
+---band test 44-110
+          null,
+          { timeout: 90000 },
+        );
+        results[tier] = await page.evaluate(
+          async ({ seatEye, w, h, shapes }: { seatEye: [number, number, number]; w: number; h: number; shapes: Record<string, number> }) => {
+            const v = (window as unknown as { vrPoker: any }).vrPoker;
+            await v.ready;
+            v.setFormat(w, h);
+            v.setCaptions(false);
+            const tk = await v.makeTake({ preset: "night.first", seed: 1988, captions: false, line: "F1.03" });
+            await v.loadTake(tk.text);
+            await v.frame(10);
+
+            let root = (window as unknown as { vrPokerWorld?: any }).vrPokerWorld?.lights?.group;
+            while (root && root.parent) root = root.parent;
+            root.updateMatrixWorld(true);
+            const mount = root.getObjectByName("sal_head_mount");
+            let headMesh: any = null;
+            mount.traverse((o: any) => {
+              if (o.isMesh && o.morphTargetDictionary && Object.keys(o.morphTargetDictionary).length > 20) headMesh = o;
+            });
+            const dict = headMesh.morphTargetDictionary;
+            const orig = headMesh.onBeforeRender;
+            headMesh.onBeforeRender = function (...args: unknown[]) {
+              for (let i = 0; i < headMesh.morphTargetInfluences.length; i++) headMesh.morphTargetInfluences[i] = 0;
+              for (const [k, val] of Object.entries(shapes)) {
+                const idx = dict[k];
+                if (idx !== undefined) headMesh.morphTargetInfluences[idx] = val as number;
+              }
+              if (typeof orig === "function") return orig.apply(this, args);
+            };
+
+            const ballL = mount.getObjectByName("eyeball_L");
+            const ballR = mount.getObjectByName("eyeball_R");
+            const eL = ballL.matrixWorld.elements;
+            const eR = ballR.matrixWorld.elements;
+            const sMid: [number, number, number] = [
+              (eL[12] + eR[12]) * 0.5,
+              (eL[13] + eR[13]) * 0.5,
+              (eL[14] + eR[14]) * 0.5,
+            ];
+            v.setCamera(seatEye, [sMid[0], sMid[1] - 0.04, sMid[2]], 13.3);
+            await v.frame(10);
+
+            const cam = v.camera?.() ?? (window as unknown as { vrPokerWorld?: any }).vrPokerWorld?.camera;
+            let pupilDistPx = 152;
+            if (cam) {
+              cam.updateMatrixWorld(true);
+              const mvp = cam.projectionMatrix.clone().multiply(cam.matrixWorldInverse);
+              const proj = (x: number, y: number, z: number) => {
+                const p = cam.position.clone().set(x, y, z).applyMatrix4(mvp);
+                return [(p.x * 0.5 + 0.5) * w, (-p.y * 0.5 + 0.5) * h] as const;
+              };
+              const pL = proj(eL[12], eL[13], eL[14]);
+              const pR = proj(eR[12], eR[13], eR[14]);
+              pupilDistPx = Math.hypot(pL[0] - pR[0], pL[1] - pR[1]);
+            }
+
+            const dataUrl: string = v.png();
+            const img = await new Promise<HTMLImageElement>((res, rej) => {
+              const el = new Image();
+              el.onload = () => res(el);
+              el.onerror = rej;
+              el.src = dataUrl;
+            });
+            const c = document.createElement("canvas");
+            c.width = w;
+            c.height = h;
+            const ctx = c.getContext("2d")!;
+---api morph
+6:import * as THREE from "three";
+144: * three's materialVariant, depth, mesh name, and the mesh's path of names (never a numeric id).
+255:    // holds the three men's heads as the capture's does (MEASURED Dec 2, 2026: on the line to the middle of
+256:    // the table, 30.5 degrees down, the tops of all three heads were above the picture's top edge).
+377:      scene: g.scene,
+459:      scene: s.scene,
+685:      versions: { three: THREE.REVISION, sdk: facts.sdk },
+---parts tools
+SR1.md b4038_driver.patch b4046chain.sh b4046draw.sh b4046sheet.py draw.SR1.txt fitreport.SR1.rough.json glbsame.ctl.SR1.txt glbsame.py head.sal-b4038-laugh-lower-row.test.ts laughLowerRow_fit_mouth_first.patch laugh_strip.py laughstrip.SR1.json laughstrip.stands_5ad445c5e.json laughstrip.trial.json roughrows.SR1.txt roughrows.ctl_e9947cac.txt roughrows.flap_a25104b6.txt roughrows.py rowup.py sal.SR1.json sal.laughLowerRow.json 
+/home/user/workspace/VR-Poker/pipeline/mouth/trials/b4038/rowup.py
+/home/user/workspace/VR-Poker/pipeline/mouth/trials/b4038/sal.laughLowerRow.json
+/home/user/workspace/VR-Poker/pipeline/mouth/trials/b4038/draw.SR1.txt
+/home/user/workspace/VR-Poker/pipeline/mouth/trials/b4038/SR1.md
+/home/user/workspace/VR-Poker/pipeline/mouth/trials/b4038/sal.SR1.json
+/home/user/workspace/VR-Poker/pipeline/mouth/trials/b4038/fitreport.SR1.rough.json
+README.md __pycache__ bake.py body_probe.py build.sh built bytes_record.py cell_read.py count_body.py fit fit_mouth.py fit_mouth_first.py flesh.py flip.py floor.py folds.py glbio.py green.py laugh_strip.py liprim_parts.py look.py lot_sheet.py lower_row_off.py lowstrip.py lowtops.py make_piece.py names.py neck_front.py no_piece.py paint_parts.py paint_tone.py paintpts.py proof.mjs proof_sheet.py proofb29.mjs pxang.py pxedges.py pxsamples.py pxtrace.py read_opening.py read_parts.py row_forward.py rows.py sbody.sh seat_dump.tool.ts seat_parts.tool.ts sheet_teeth.py shellcut.py slit.py sweep.py teal.py teeth_nodes.py thin.py tone.py tone_by_marks.py tone_marker.py trace.mjs tracew.mjs tracew_check.py tracew_edge.py tracew_px.py 
