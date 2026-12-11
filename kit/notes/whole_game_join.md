@@ -6627,3 +6627,8 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 ### B6182 taken: Donnie's rough row is setup, apart, by name (clock read 5:28:15 AM MT, Dec 11; disk 1,162 MB free)
 - Ruled by the lead: the donnie rough row of tests/pipeline.mouth.bytes does not count against the tip. Written apart with its three readings (two STATED by the third reader, one MEASURED by me) beside the forehead row, in red_rows.0743e0b4.print.txt. Why his clone's demand failed: UNKNOWN.
 - Count 33 against 36. Tip held, nothing laid, nothing of Donnie's laid.
+
+### Heartbeat, holding (clock read 5:43:22 AM MT, Dec 11; disk 1,161 MB free, MEASURED)
+- Tip agent/whole-game-upper reads 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 by ls-remote (MEASURED). Nothing laid, nothing mended, no run made.
+- STATED by the third reader at 5:36 AM: unit group, 423 of 728 files ended; failed rows 24 named, 0 off the list; apart, the 2 setup falls of his clone, each green on a second reading.
+- Count unchanged: 33 against 36.
