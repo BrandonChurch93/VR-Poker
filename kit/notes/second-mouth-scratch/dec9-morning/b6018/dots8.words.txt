@@ -1,0 +1,20 @@
+Line 4, the far dots, rough, wr2 89529eaa: the depth read's second part, by files alone. Written at 8:25:28 PM MT Dec 10, before any number of it.
+FIRST, RED: my guess of dots7.words.txt (corners laid on a grid of 1/16 or 1/256 px) DOES NOT HOLD: 0 of 13 dot px named on either grid, either
+way of the samples (t2_dots7.py, MEASURED). A sample inside a hidden triangle takes a depth between its corners' depths; a grid does not change that.
+WHAT (1) OF THAT READ SHOWED: at tick 40 a lower-teeth triangle 0.040 px high on the page (triangle 224, slope 158.0 mm a px, 38.6 mm behind the
+skin) covers one sample place at two of the six dots.
+THE SECOND GUESS, MINE AND UNKNOWN (the lead's guess of B6018 (2), turned from colour to depth): the GL takes which samples a triangle covers at
+the sample places, but reads the triangle's DEPTH at the px's middle. Where a hidden sliver covers a sample and the px's middle lies off the sliver,
+its plane read at the middle can stand before the skin, and that one sample shows. With the samples off the cover and the depth are both read at
+the middle, so no px is drawn so: that would fit 0 dots.
+THE READ: per tick, over the box of the page that holds every corner of the piece and the teeth (2 px wider): every px whose four sample places
+are all owned by facing skin as the files lie (plain skin px). A px is FORETOLD if at one sample place or more a facing triangle of the piece,
+of both parts or of the teeth covers that place, and its own plane read at the px's middle stands before the skin's depth at that place.
+The foretold px are set beside the dots the file drew (far.wr2.out): dots foretold, dots not foretold, px foretold where no dot was drawn.
+The samples as written and y turned over, each alone.
+THE BAR, mine, for the guess alone (it opens no road and names none): the guess holds if, on one way of the samples, 10 of the 13 dots or more
+are foretold, no more than 6 px are foretold where no dot was drawn, and at each dot foretold the triangle's colour in the flat-colour still is
+the one the dot's needed colour points to (l4.out D2). Else it does not hold, and I say so.
+TRUST before the run: the laying is t2_dots.py's; the teeth as the records' file poses them; a sliver 0.04 px high lies nearer a sample than
+this laying can tell, so a dot not foretold may be the laying's miss and a px foretold may be too. A met bar leaves the guess a guess until
+the GL's own rule is read from its source or seen on a second GL.
