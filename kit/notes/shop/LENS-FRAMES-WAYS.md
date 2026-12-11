@@ -2482,3 +2482,48 @@ found by the grep given; a thing under another spelling would be missed.
   9a228d22 and what its rows read on such a merge. The branch is another shop builder's push; I do not push to it.
 
 **Not taken.** No file changed, no row written, nothing named, no branch but my own pushed.
+
+## 49. The rocket's line laid on 9a228d22 in a trial with no commit (5:32 PM MT)
+
+A read of section 48's last UNKNOWN, 5:30 to 5:32 PM MT. Nothing committed but these notes; no push but notes;
+nothing named; agent/shop-rocket-flight not pushed to. The tree was put back with `git merge --abort` and read
+clean at 9a228d22 afterwards, src/shop/rocket.ts not in it (MEASURED).
+
+**The branch's own commits (MEASURED, one `gh api` call, its last 40 commits).** 20 commits of Dec 8, from
+8be7d4a46 "shop: the bottle rocket is drawn leaving the table, first step (B3662 (2), B3706 (3))" to 51a3cc41a
+"TEST: from the launch on, on no tick are two bottle rockets drawn (B4216 (3))". The commit under them,
+dcea18858, is an ancestor of 9a228d22 (`git merge-base 51a3cc41 9a228d22` prints dcea18858).
+
+**The merge (MEASURED).** `git merge --no-commit --no-ff 51a3cc41` on 9a228d22 detached, free disk 6,085 MB
+before. Eight files lay on with no conflict: src/shop/comeback.ts, engine.ts, items.ts, rocket.ts, system.ts,
+tests/shop.rocketflight.test.ts, tests/shop.rocketseam.test.ts, tests/shop.syncworld-alloc.test.ts. Two
+conflicts, one place each:
+- src/shop/draw3d.ts, the imports: this build's two lines (`buildPrintPictures`, `buildSlotPaper`) against the
+  rocket's one (`placeRocketInList, shopRocketOf` from "./rocket"). In the trial all three were kept.
+- src/sound/PLAYED.md, a made file of the sound's: one line number of src/shop/engine.ts (1137 against 1160).
+  In the trial it was made again by its command, `npm run sound:played` (exit 0; the line reads 1196).
+
+**What it read (MEASURED on that uncommitted tree).** `npx tsc --noEmit` exit 0. `npx vitest run --project unit
+tests/shop.rocketflight.test.ts tests/shop.rocketseam.test.ts tests/table.usedup.test.ts
+tests/shop.syncworld-alloc.test.ts`: 4 files, 33 rows, 30 passed, 3 failed, 13.59 s; the print read whole.
+- Passed among them: "the shop's words on the launch's step: on the first step the shop says the rocket,
+  world.shop.gone names its order and world.shop.usedUp names its thing; on every other step usedUp is absent";
+  the table's two rows of tests/table.usedup.test.ts; the rows of the path clear of the men's heads (least: Sal
+  326.6 mm against a bar of 150 mm) and of the room (least: the back wall 255.1 mm against 100 mm).
+- Failed 1, tests/shop.rocketseam.test.ts, "from the launch on no hand holds the rocket's thing": 2 of the
+  flight's 180 ticks against 0. It is the line Status 339 gives as NOT MET by name on the branch itself, with the
+  same number.
+- Failed 2 and 3, tests/shop.rocketflight.test.ts, the two rows of "a night that has the flare on the felt, a
+  rocket bought and served to the floor": each stops on its own first line, "this row is for a rocket that lies
+  by the floor: expected 'table' to be 'floor'". On this build that night serves the rocket to the felt, so the
+  rows' night no longer makes their case. STATED, not traced: Status 338 has the table moving the flare's and
+  the rocket's first places on Dec 8 (5d2f75be on agent/blender-table).
+
+**What it does not tell.** The shop's whole group and the three whole-night files were not run on that tree, nor
+a browser row, nor a still: nothing is said of how the flight looks, of the draws it adds to a frame, or of the
+frames bar. Why the line stopped on Dec 8 and whether it was named: UNKNOWN.
+
+**Not taken.** My default: the line is not carried onto a branch of mine until the lead says so; it would add
+src to the shop, which B5980 does not give. What it would cost, STATED: the merge commit with the two places
+above, the two floor rows given a night that still serves the rocket to the floor (a row's premise, seen
+failing first), the one NOT MET row left red by name; the shop's group once and rule 4's three files.
