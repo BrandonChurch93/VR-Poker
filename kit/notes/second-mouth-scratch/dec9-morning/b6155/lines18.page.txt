@@ -84,3 +84,6 @@ THE SUM
 PUT ON 4:24:03 AM MT Dec 11 (clock read), line B: the read by files is run (b6155/r12.page.txt, r12.out). MEASURED by my tool alone: the end tenth over
 the middle tenth is 0.739 and 0.735 in the model's piece before any fit, 0.732 and 0.734 after my fit, 0.766 and 0.812 as seen under the lip, 0.673
 and 0.668 as lit. The tall end is the model's shape; my fit moves it by 0.007. Row 12 left stays NOT MET.
+
+PUT RIGHT 4:26:27 AM MT Dec 11 (clock read), THE SUM: it called D 3a's read of the band (edgeBack.film stepped in memory) a read that no ruling bars.
+I take that back: a knob stepped is a reckoning of a trial, and B5194 shuts it. Not run; it waits on the lead's word. My fault.

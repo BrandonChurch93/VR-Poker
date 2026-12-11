@@ -1,0 +1,12 @@
+r1top WORDS, written 4:25:52 AM MT Dec 11 (clock read), BEFORE the run. A read by files at rest: no knob stepped, no make, no draw, no test changed.
+WHY: film row 1 (33 dark px, bar 0). 13 of them are the tooth's top row at the row's two ends (a14). a15 read my ENDS paint there from its stops
+(0.551 to 0.665 at the left, 0.524 to 0.476 at the right) and found the same gain on the lit px under them. "What sets the top row dark": UNKNOWN.
+My fit lays a second paint on the upper row: teethTopShade.film (from 3.93 to 6.43 mm of the piece's height, down to 0.3 at the top). a15 did not read it.
+THE TOOL: r1top.py, a15.py's own laying (the page's eye, his face's front, the laugh's peak, bcbbbe7c's film 1b847a62). For each point of the
+film's teeth_upper: the colour the file carries, the model's piece's own colour and height at the same point (piece.film.npz of bcbbbe7c), the top
+paint by fit_mouth.py's rule (line 1454), the ends paint by its stops. First A CHECK: the file's colour over the piece's colour against top times
+ends, point by point. Then at each of the 13 px and at the 1st, 2nd and 3rd px under it: the top paint, the ends paint, their product, the height.
+FORECAST, a guess: the check holds within 0.02 at 9 points of 10. The top paint stands at 0.45 to 0.75 on the 13 px and within 0.12 of that one px
+under: so it does NOT make the step between the dark top row and the lit px under it, and it DOES stand on both. With the ends paint taken off, the
+13 px would still carry the top paint alone.
+WHAT IT CANNOT SAY: a Lum. I reckon no Lum from a gain. What the lamps, the lip's edge on the px, or the page's own colour rule do: not read.
