@@ -337,3 +337,46 @@ the blobs under /dev/shm:
 - Y16: they left his rough before Dec 7 08:46 UTC (dc11fa943
   calls a rough "with a NORMAL in every shape" a trial, not
   landed), by a commit of his whose message says so.
+
+## The read (3:40 PM MT): his rough DID carry normals in its shapes
+
+A READ BY FILES of older blobs copied to /dev/shm; no make; it
+calls nothing MET. Reader af1c8c244 unchanged. This is read
+against his records: the commits and their messages are his.
+Records: b6437/b6551_targets_with_a_normal_his_rough_at_*.json
+(four).
+
+| his commit (UTC) | rough sha256, bytes | head's targets that carry a NORMAL |
+|---|---|---|
+| 900b8e93f, Dec 6 10:16 | b6b751c7, 3,405,912 | 57 of 57 |
+| 05706261d, Dec 6 17:28 | 25b800a6, 3,581,080 | 57 of 57 |
+| 9e58ce90f, Dec 6 17:36 | 4bf0c123, 3,417,624 | 0 of 57 |
+| 2c1ff4ebe, Dec 8 12:50 (the rough is 0ede6f9a already) | 0ede6f9a, 3,550,244 | 0 of 57 |
+
+STATED, his commits' own messages:
+- 20cf7f347 (Dec 6 13:17): "the shapes' normals near the lips";
+  900b8e93f: "the shapes' normals are kept to the lips' touching
+  line (3 mm whole, none beyond 8 mm)". So his LANDED rough of
+  Dec 6 carried them, near the lips alone.
+- 9e58ce90f: "Donnie's rough head: the shapes carry positions
+  alone (B1646 (2))": targets_no_normals.py on 25b800a6, "the 57
+  shapes' normal entries are dropped, nothing else differs",
+  3,581,080 B to 3,417,624 B (163,456 B less, a tool's
+  subtraction). "The film file is not touched."
+- His tool's header (targets_no_normals.py, B1605 (4)): "On the
+  page the lit side of the skin then stays as at rest while a
+  shape moves the points."
+- Why the lead ruled B1646 (2): UNKNOWN to me; no paper of his in
+  this folder says (rg "B1646": six lines, all of (5), the eyes).
+- No test row in either tree names a shape's normal (rg over
+  tests and src of this tree and the join's: none).
+
+Forecast: Y15 HELD. Y16 HELD (9e58ce90f, Dec 6 17:36 UTC, its
+message says so). Sum by a tool's adding: 74 cells, 28 not held,
+2 not judged (Y8 is now judged by Y15: his rough of 900b8e93 to
+05706261d did go through the join's fit's line, by the fit's own
+comment; no record of his in this folder names that fitted file).
+
+So the fit's lines 412 to 413 and 1387 to 1392 are what is left
+of that day: the fit still carries a shape's normal; the teeth
+step, made later, does not.
