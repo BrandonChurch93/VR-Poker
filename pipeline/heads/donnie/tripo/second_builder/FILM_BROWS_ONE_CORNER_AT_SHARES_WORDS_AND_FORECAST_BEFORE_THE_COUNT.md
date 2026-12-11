@@ -317,3 +317,31 @@ nearer over 3 mm at his left 248 and 964 for each; no triangle turned over, no p
 that clears: not forecast in a number; my guess 0.5 or under (at factor f the place stands 3.48 less 3.13 f mm behind
 his front: at 0.5, 1.9 mm).
 Cost: about 100 s (the base about 60 s, a rule about 3 s); 0 MB on /; under 2 MB on /dev/shm.
+
+## 7:47 AM MT, Dec 11: THE SECOND STEP IS READ (job 1263, 85 s; disk 2,705 MB before and after)
+MEASURED by count in memory from commit a8025c33d with 0 files differing (film_brows_place_7013_at_nine_factors.job_1263.json).
+A count is not a file: it calls nothing MET; no head file is written; no film byte changes; nothing is built or placed.
+MISSES FIRST:
+- I wrote "bar 2's cell at his left is red at 0.9". MEASURED: it is clear at 0.9 already (0, 0). So the greatest of the
+  nine factors that clears is 0.9, not my guess of 0.5 or under. Between 0.9 and 1 the count has no rule: UNKNOWN.
+HELD: each of the nine reads no bar red by the count; bar 3: 352 at his left for each of the nine, 60 at his right;
+his nearer over 3 mm from the seat 248, 120; 964, 448 for each; ours nearer 0; turned over 0 in each of seven states;
+places split 0; of area 0: 0; 150 points moved, 0 outside the boxes; greatest move 3.240000000 mm unrounded; against
+normals per state before > after 1>1, 17>17, 11>11, 5>2, 4>3, 8>5, 1>1 for each (as the base). Cost about 100 s: 85 s.
+THE RULE THAT STANDS NEAREST THE BASE: N at 0.9 held to 3.24 mm, the one place 7013 at 0.9 of its move (the place then
+moves 2.82 mm and stands 0.31 mm behind where the base sets it: my multiplications of 3.1319 mm):
+| line of b4's bars that a count reads | 7013 at 0.9 | 7013 at 0 (job 1262) | N at 0.8 (job 1236) | bar |
+|---|---|---|---|---|
+| bar 3 cells, his left, his right | 352, 60 | 353, 60 | 356, 68 | 357, 70 |
+| bar 2 cells | 0, 0 | 0, 0 | 0, 0 | 0, 0 |
+| bar 6, his nearer over 3 mm, 26.3; 13.3 | 248, 120; 964, 448 | 248, 120; 964, 448 | 252, 106; 973, 397 | fewer than 322, 187; 1,261, 718 |
+| bar 6, ours nearer over 3 mm | 0 | 0 | 0 | not more than standing (0) |
+| bar 4: greatest move; outside the boxes | 3.24 mm; 0 | 3.24 mm; 0 | 3.24 mm; 0 | 3.25 mm; 0 |
+| bar 1: turned over; of area 0; places split | 0; 0; 0 | 0; 0; 0 | 0; 0; 0 | 0; 0; 0 |
+ROOM on bar 3 (my subtractions): 5 and 10 cells at 0.9; 4 and 10 at 0; 1 and 2 for N at 0.8.
+The line's px over 1 mm either way (in no verdict), 26.3 his left, his right; 13.3: at 0.9: 780, 553; 3,090, 2,175;
+at 0.1: 766, 553; 3,033, 2,175; standing 1,066, 691; 4,170, 2,722.
+WHAT THIS IS NOT: a build. B6176 (4): "a third trial is not opened on those counts". The moves are float64; as float32
+holds them is not counted for this rule (N at 0.8 kept its cells as float32; whether this one does is UNKNOWN). Bar 5,
+bar 7 and the px over 8 are read by no count. At his right it reads 14 and 51 seat px more than N at 0.8 (my
+subtractions), under the bar. The film brows stay NOT MET by name.
