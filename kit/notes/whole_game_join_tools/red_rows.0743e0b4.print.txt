@@ -103,3 +103,25 @@ THE MOVE (B5998 (2), the lead's word, 5:40 PM MT; added after a clock read of 5:
  - That one ref and nothing else: nothing laid to main, nothing to the page, review stop 3 held, no mark added or removed.
  - Count on the tip: 33 against 36 by value (24 unit rows STATED by the back reader, 9 browser rows STATED by the third reader). Beside it, red by turns, cause UNKNOWN, none called MET: tests/engine.headset rows A and B; tests/page.b3635-reload rows B4478 (2), B4561 (2), rough reload; tests/ui.placer-budget seed 2. These six hold any lay to main and review stop 3.
  - NOT READ on the hash, by name: the 27 skipped rows (UNKNOWN by name, seven files); the tests/tools.media clip row; a second reading of either whole; the reload and headset files alone (the third reader's, running); any tests/page. file by me (no build of this hash in my tree).
+
+THE THIRD READER'S END ON 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, AND HIS ALONE READINGS OF THE TWO FILES (B5998 (5); every line here STATED by the third reader in his END of 6:15:30 PM MT, written as he states it; added by me after a clock read of 6:19:28 PM MT):
+ THE WHOLE (browser group, his first on this hash): alone on his machine, 2:26:06 to 5:28:44 PM, 10,957.08 s, one file at a time: 83 files (76 passed whole, 7 with failed rows), 347 rows, 323 passed, 9 failed, 15 expected failures, 0 skipped. No file error, no hook timed out, no browser lost. The 9 failed are the named nine, none off the list, each the same value as on 3d532969. Row by row against his first whole of 3d532969: 347 against 347, 0 rows changed state. Before it: tsc exit 0, npm run build exit 0 on this hash.
+ RED BY TURNS, cause UNKNOWN, not inside the reds by value, not with the passed rows, none called MET:
+ A. tests/engine.headset.test.ts, row A (starts a session from Sit down ...) and row B (M45 in the emulator ...), every reading:
+   - on 3d532969e4cbbdee711ac2e2ff9962a75e84be64: whole 1 green (138.3 s, 126.4 s); whole 2 RED 11:46 AM (context destroyed by a navigation; TypeError reading 'headset'); alone 1, 2, 3 green; whole 3 not reached.
+   - on 0743e0b4: whole 1 GREEN 3:23 and 3:25 PM (136.1 s, 123.6 s; file 8 of 8, 393.6 s);
+     alone 1 green, 5:54:28 to 6:01:04 PM, 8 of 8, 395.24 s (row A 136.6 s, row B 122.0 s);
+     alone 2 green, 6:01:04 to 6:07:44 PM, 8 of 8, 398.73 s (row A 136.8 s, row B 122.8 s);
+     alone 3 green, 6:07:44 to 6:14:27 PM, 8 of 8, 401.73 s (row A 137.1 s, row B 127.3 s).
+ B. tests/page.b3635-reload.test.ts, rows B4478 (2), B4561 (2) and rough reload, every reading:
+   - on 3d532969: whole 1 green; whole 2 green; whole 3 RED 2:17:40 PM (lost browser: Target crashed, then page, context or browser closed); no alone reading of his on that hash. (Mine on that hash, MEASURED, four readings: above in red_rows.3d532969.print.txt and the notes: B4478 (2) red by value 2 of 4, rough reload red 3 of 4, B4561 (2) green 4 of 4, no browser lost.)
+   - on 0743e0b4: whole 1 GREEN 2:30 to 2:34 PM (B4478 98.8 s, B4561 227.7 s, rough printed 4.74 s against 5, Sit 8.49 s);
+     alone 1, 5:29:11 to 5:37:36 PM, 503.90 s: 5 rows, 4 passed, 1 failed (film 62.09 s against 5); B4478, B4561, rough passed; rough printed 4.82 s;
+     alone 2, 5:37:36 to 5:45:58 PM, 501.10 s: 5 rows, 4 passed, 1 failed (film 62.55 s); B4478, B4561, rough passed; rough printed 4.80 s;
+     alone 3, 5:45:58 to 5:54:22 PM, 502.79 s: 5 rows, 4 passed, 1 failed (film 61.96 s); B4478, B4561, rough passed; rough printed 4.76 s.
+   No browser lost in any alone reading.
+ His sum, STATED: on 0743e0b4 neither fall came again: 4 readings of each file, whole and alone, the five rows green in all. "That is a count of readings, not a cause; the cause of both falls stays UNKNOWN." The rough reload row: 4 readings on this hash, 4.74, 4.82, 4.80, 4.76 s against 5; not called MET by him.
+ Beside each alone reading (STATED; his files reload_alone3.txt and headset_alone3.txt): Chrome processes alive 0 before each; memory available 7,174 to 7,193 MB; load (1 min) before 2.17, 2.85, 3.54 (reload) and 3.02, 3.16, 3.05 (headset), carried over from the reading before; nothing else running.
+ His second whole of the browser group on the same hash began 6:14:53 PM; STATED to end about 9:20 PM.
+ C. tests/ui.placer-budget.test.ts, seed 2 (MEASURED by me): 27 readings on this hash, red 1 (3:01:53 PM, 2.613 ms against 2.0), green 26; set out in this print above and in placer_load.0743e0b4.print.txt (sets A and B of B6001 (3)).
+ The six rows stay red by turns; none is called MET; they hold any lay to main and review stop 3 (B5973 (2), B5983 (2)).
