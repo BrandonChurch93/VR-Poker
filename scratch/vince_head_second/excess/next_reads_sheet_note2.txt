@@ -1,0 +1,6 @@
+next_reads_sheet_note2.txt -- a dated note beside next_reads_sheet_note1.txt (not reworded), written 1:15:23 AM MT, Friday December 11, by
+/root/vince_head_second. NOTE 1's point (a) IS ITSELF WRONG: I wrote it in the same command that read the print, before reading what
+the read gave. MEASURED now by grep on not_met_table.line7_record.print.txt: its line 1 says "12:40:25 AM MT | root free 1672 MB" and
+its line 90 says "root free 1672 MB | end 12:41:36 AM MT". So the sheet's own words in no. 2 ("MEASURED on line 7's read: root
+unchanged") STAND: 1,672 MB before and after. Note 1's sentence "root stood at 1,671 MB at 12:39 AM" is carried by no print I have
+read now and is withdrawn. Note 1's point (b) stands as written.
