@@ -28,3 +28,8 @@ chain 3f exit 0 481 s 9:28:00 AM
 rows 3f exit 0 9:28:06 AM
   NECK STEP LEFT OUT: rows 362 ; passed 145 (standing folder 190 ); not passed by value 109 ( 169 ); for no reading of this file 108 ( 3 ); red now, not there 43 ; red there, not now 0 ; by value now, not by value there 0 ; by value there, not by value now 45
 after: main 0 files differing; free 2701 MB; done 9:28:07 AM
+chain 3x start (trial_chain_3_the_mouth_on_the_page.sh box rough), free 2701 MB; main 727fd5e6a 9:29:13 AM
+chain 3x exit 0 400 s 9:35:53 AM
+rows 3x exit 0 9:35:59 AM
+  NECK STEP LEFT OUT: rows 362 ; passed 149 (standing folder 190 ); not passed by value 114 ( 169 ); for no reading of this file 99 ( 3 ); red now, not there 39 ; red there, not now 0 ; by value now, not by value there 0 ; by value there, not by value now 40
+after: main 0 files differing; free 2701 MB; done 9:36:00 AM

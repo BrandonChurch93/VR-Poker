@@ -1,0 +1,32 @@
+chain 3 steps page,comp tiers rough on rough a8b7eb27 film ecafd11e 15:53:16
+page rough exit 0 15:55:36
+page compose exit 1 15:55:36
+composites exit 1 15:55:40
+chain 3 done 15:55:40
+chain 3 steps pf,rows,eyes,chinband,px tiers rough on rough a8b7eb27 film ecafd11e 15:56:52
+pf rough exit 0 15:57:00
+pf compose exit 0 15:57:00
+band_over_the_tooth_tops_row rough exit 0 15:57:01
+line_above_the_tooth_tops_row rough exit 0 15:57:01
+dark_over_the_opening_row rough exit 0 15:57:02
+disc_width_over_the_opening_row rough exit 0 15:57:03
+ring_and_middle rough boxes left=1702,344,1743,368;right=1854,345,1893,366 | left=721,384,756,406;right=864,384,900,406 exit 0 15:57:05
+chin_depth_and_dark_band rough exit 0 15:57:06
+laugh px rough exit 0 15:58:57
+chain 3 done 15:58:57
+chain 3 steps page,comp tiers film on rough a8b7eb27 film ecafd11e 16:20:01
+page film exit 0 16:27:28
+page compose exit 0 16:27:28
+composites exit 0 16:28:00
+chain 3 done 16:28:00
+chain 3 steps box tiers rough on rough a8b7eb27 film ecafd11e 16:29:15
+box rough_laugh_gl takes px's trace 16:29:15
+box rough_laugh_gl box 700,515,885,615 mix laughPeak cover exit 0 what exit 0 16:29:38
+box rough_laugh_ss takes px's trace 16:29:38
+box rough_laugh_ss box 700,515,885,615 mix laughPeak cover exit 0 what exit 0 16:30:00
+box rough_widest_gl box 705,555,875,670 mix widestSpeech cover exit 0 what exit 0 16:31:15
+box rough_widest_ss box 705,555,875,670 mix widestSpeech cover exit 0 what exit 0 16:32:30
+box rough_jaw1_gl box 700,555,880,720 mix jawOpen1 cover exit 0 what exit 0 16:34:11
+box rough_jaw1_ss box 700,555,880,720 mix jawOpen1 cover exit 0 what exit 0 16:35:53
+box rows rough exit 0 16:35:53
+chain 3 done 16:35:53

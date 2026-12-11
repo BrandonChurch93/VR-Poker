@@ -10,3 +10,5 @@ chain trial_chain_2_the_mouths_stills.sh sha256 5024717d3cf3a1f7 on x5 start 8:5
 chain trial_chain_2_the_mouths_stills.sh exit 0 end 9:18:55 AM MT; clone differs 0
 chain trial_chain_3_the_mouth_on_the_page.sh sha256 6eba62c7ef8a6cd8 on x5 start 9:20:01 AM MT
 chain trial_chain_3_the_mouth_on_the_page.sh exit 0 end 9:28:00 AM MT; clone differs 0
+chain trial_chain_3_the_mouth_on_the_page.sh sha256 6eba62c7ef8a6cd8 on x5 start 9:29:15 AM MT
+chain trial_chain_3_the_mouth_on_the_page.sh exit 0 end 9:35:53 AM MT; clone differs 0

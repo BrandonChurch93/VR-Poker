@@ -1004,3 +1004,4 @@ each chain so far by this reader's print)". The reader by whole names had read t
   line of the row, "expected 27 to be +0": the reading made inside the copy's view says 27 files differ from the commit.
   That is red by the record's own words, not by a value of the head. The values of every record of the copy are laid
   beside the folder's leaf by leaf (records_of_a_copy_beside_the_folders.py) when the chains are whole.
+| 1278, 3 box rough (9:29 to 9:36 AM; after the table above, a later line of it) | 407 s (forecast about 1,217 s by the film's 3b) | 149 | 114 | 99 | 0 by cut names | NECK STEP LEFT OUT; the six box steps and box rows exit 0 |
