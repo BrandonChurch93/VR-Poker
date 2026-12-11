@@ -1,0 +1,59 @@
+UNDERCLOTH cloth read (the part cuff, the main draw, rough tier): right 927 points in 1650 faces; sampled every 4.00 mm at the most
+UNDERCLOTH bottle_rocket 1987: held on tick 34; glass.You did not move; the cloth inside: glass.You on 135 ticks (20 to 154), the most under its top 67.18 mm at tick 28, at 51.78 mm along the cloth at rest, the most samples 4335
+UNDERCLOTH bottle_rocket 1: never held; glass.You did not move; the cloth inside: glass.You on 250 ticks (21 to 270), the most under its top 68.47 mm at tick 27, at 127.23 mm along the cloth at rest, the most samples 4232
+UNDERCLOTH bottle_rocket 2: never held; glass.You did not move; the cloth inside: glass.You on 250 ticks (21 to 270), the most under its top 67.71 mm at tick 28, at 127.23 mm along the cloth at rest, the most samples 4347
+UNDERCLOTH bottle_rocket 3: held on tick 42; glass.You did not move; the cloth inside: glass.You on 140 ticks (23 to 162), the most under its top 67.46 mm at tick 30, at 51.78 mm along the cloth at rest, the most samples 4359
+UNDERCLOTH bottle_rocket 4: held on tick 39; glass.You did not move; the cloth inside: glass.You on 137 ticks (23 to 159), the most under its top 67.01 mm at tick 32, at 51.78 mm along the cloth at rest, the most samples 4229
+UNDERCLOTH bottle_rocket 5: held on tick 34; glass.You did not move; the cloth inside: glass.You on 138 ticks (17 to 154), the most under its top 68.65 mm at tick 23, at 127.23 mm along the cloth at rest, the most samples 4273
+UNDERCLOTH bottle_rocket 6: held on tick 44; glass.You did not move; the cloth inside: glass.You on 143 ticks (22 to 164), the most under its top 67.44 mm at tick 29, at 124.51 mm along the cloth at rest, the most samples 4444
+UNDERCLOTH bottle_rocket 7: held on tick 29; glass.You did not move; the cloth inside: glass.You on 133 ticks (17 to 149), the most under its top 68.82 mm at tick 23, at 127.23 mm along the cloth at rest, the most samples 4226
+UNDERCLOTH bottle_rocket 8: held on tick 39; glass.You did not move; the cloth inside: glass.You on 138 ticks (22 to 159), the most under its top 67.85 mm at tick 28, at 127.23 mm along the cloth at rest, the most samples 4359
+UNDERCLOTH bottle_rocket 9: never held; glass.You moved on tick 22; the cloth inside: nothing
+UNDERCLOTH SUM bottle_rocket right: 10 starts; the cloth inside glass.You's outline in 9; the most under its top 67.01 to 68.82 mm; on 133 to 250 ticks; glass.You moved in 1
+UNDERCLOTH dice 1987: held on tick 38; glass.You did not move; the cloth inside: glass.You on 136 ticks (23 to 158), the most under its top 78.33 mm at tick 31, at 138.11 mm along the cloth at rest, the most samples 3656
+UNDERCLOTH dice 1: held on tick 41; glass.You did not move; the cloth inside: glass.You on 139 ticks (23 to 161), the most under its top 79.94 mm at tick 29, at 154.43 mm along the cloth at rest, the most samples 3656
+UNDERCLOTH dice 2: held on tick 44; glass.You did not move; the cloth inside: glass.You on 141 ticks (24 to 164), the most under its top 79.01 mm at tick 31, at 138.11 mm along the cloth at rest, the most samples 3655
+UNDERCLOTH dice 3: held on tick 45; glass.You did not move; the cloth inside: glass.You on 142 ticks (24 to 165), the most under its top 78.48 mm at tick 32, at 138.11 mm along the cloth at rest, the most samples 3655
+UNDERCLOTH dice 4: held on tick 43; glass.You did not move; the cloth inside: glass.You on 138 ticks (26 to 163), the most under its top 77.56 mm at tick 35, at 138.11 mm along the cloth at rest, the most samples 3656
+UNDERCLOTH dice 5: held on tick 37; glass.You did not move; the cloth inside: glass.You on 139 ticks (19 to 157), the most under its top 80.90 mm at tick 25, at 154.43 mm along the cloth at rest, the most samples 3659
+UNDERCLOTH dice 6: held on tick 48; glass.You did not move; the cloth inside: glass.You on 143 ticks (26 to 168), the most under its top 79.61 mm at tick 33, at 138.11 mm along the cloth at rest, the most samples 3657
+UNDERCLOTH dice 7: held on tick 32; glass.You did not move; the cloth inside: glass.You on 134 ticks (19 to 152), the most under its top 80.39 mm at tick 25, at 154.43 mm along the cloth at rest, the most samples 3656
+UNDERCLOTH dice 8: held on tick 43; glass.You did not move; the cloth inside: glass.You on 140 ticks (24 to 163), the most under its top 78.64 mm at tick 32, at 138.11 mm along the cloth at rest, the most samples 3654
+UNDERCLOTH dice 9: held on tick 44; glass.You did not move; the cloth inside: glass.You on 136 ticks (29 to 164), the most under its top 79.02 mm at tick 37, at 138.11 mm along the cloth at rest, the most samples 3655
+UNDERCLOTH SUM dice right: 10 starts; the cloth inside glass.You's outline in 10; the most under its top 77.56 to 80.90 mm; on 134 to 143 ticks; glass.You moved in 0
+UNDERCLOTH darts 1987: held on tick 35; glass.You did not move; the cloth inside: glass.You on 136 ticks (20 to 155), the most under its top 80.84 mm at tick 29, at 49.71 mm along the cloth at rest, the most samples 5313
+UNDERCLOTH darts 1: held on tick 38; glass.You did not move; the cloth inside: glass.You on 138 ticks (21 to 158), the most under its top 81.68 mm at tick 27, at 49.71 mm along the cloth at rest, the most samples 5583
+UNDERCLOTH darts 2: held on tick 41; glass.You did not move; the cloth inside: glass.You on 141 ticks (21 to 161), the most under its top 81.26 mm at tick 29, at 49.71 mm along the cloth at rest, the most samples 5052
+UNDERCLOTH darts 3: held on tick 42; glass.You did not move; the cloth inside: glass.You on 141 ticks (22 to 162), the most under its top 81.23 mm at tick 30, at 49.71 mm along the cloth at rest, the most samples 5007
+UNDERCLOTH darts 4: held on tick 40; glass.You did not move; the cloth inside: glass.You on 138 ticks (23 to 160), the most under its top 80.69 mm at tick 33, at 49.71 mm along the cloth at rest, the most samples 5131
+UNDERCLOTH darts 5: held on tick 34; glass.You did not move; the cloth inside: glass.You on 139 ticks (16 to 154), the most under its top 81.75 mm at tick 23, at 49.71 mm along the cloth at rest, the most samples 5403
+UNDERCLOTH darts 6: held on tick 44; glass.You did not move; the cloth inside: glass.You on 143 ticks (22 to 164), the most under its top 81.29 mm at tick 30, at 49.71 mm along the cloth at rest, the most samples 5013
+UNDERCLOTH darts 7: held on tick 29; glass.You did not move; the cloth inside: glass.You on 133 ticks (17 to 149), the most under its top 81.81 mm at tick 23, at 49.71 mm along the cloth at rest, the most samples 5415
+UNDERCLOTH darts 8: held on tick 40; glass.You did not move; the cloth inside: glass.You on 139 ticks (22 to 160), the most under its top 81.26 mm at tick 30, at 49.71 mm along the cloth at rest, the most samples 4962
+UNDERCLOTH darts 9: never held; glass.You moved on tick 22; the cloth inside: nothing
+UNDERCLOTH SUM darts right: 10 starts; the cloth inside glass.You's outline in 9; the most under its top 80.69 to 81.81 mm; on 133 to 143 ticks; glass.You moved in 1
+UNDERCLOTH quarters 1987: held on tick 38; glass.You moved on tick 17; the cloth inside: nothing
+UNDERCLOTH quarters 1: held on tick 41; glass.You moved on tick 19; the cloth inside: nothing
+UNDERCLOTH quarters 2: held on tick 44; glass.You did not move; the cloth inside: glass.You on 142 ticks (23 to 164), the most under its top 73.56 mm at tick 31, at 129.95 mm along the cloth at rest, the most samples 3229
+UNDERCLOTH quarters 3: held on tick 45; glass.You did not move; the cloth inside: glass.You on 142 ticks (24 to 165), the most under its top 73.49 mm at tick 32, at 129.95 mm along the cloth at rest, the most samples 3247
+UNDERCLOTH quarters 4: held on tick 43; glass.You moved on tick 21; the cloth inside: nothing
+UNDERCLOTH quarters 5: held on tick 36; glass.You did not move; the cloth inside: glass.You on 140 ticks (17 to 156), the most under its top 75.90 mm at tick 25, at 129.95 mm along the cloth at rest, the most samples 3195
+UNDERCLOTH quarters 6: held on tick 47; glass.You did not move; the cloth inside: glass.You on 144 ticks (24 to 167), the most under its top 74.68 mm at tick 32, at 132.67 mm along the cloth at rest, the most samples 3220
+UNDERCLOTH quarters 7: held on tick 31; glass.You did not move; the cloth inside: glass.You on 134 ticks (18 to 151), the most under its top 75.88 mm at tick 25, at 129.95 mm along the cloth at rest, the most samples 3197
+UNDERCLOTH quarters 8: held on tick 43; glass.You did not move; the cloth inside: glass.You on 140 ticks (24 to 163), the most under its top 73.64 mm at tick 32, at 129.95 mm along the cloth at rest, the most samples 3185
+UNDERCLOTH quarters 9: held on tick 44; glass.You moved on tick 22; the cloth inside: nothing
+UNDERCLOTH SUM quarters right: 10 starts; the cloth inside glass.You's outline in 6; the most under its top 73.49 to 75.90 mm; on 134 to 144 ticks; glass.You moved in 4
+UNDERCLOTH flare 1987: held on tick 35; glass.You moved on tick 16; the cloth inside: nothing
+UNDERCLOTH flare 1: never held; glass.You did not move; the cloth inside: glass.You on 250 ticks (21 to 270), the most under its top 67.34 mm at tick 28, at 49.84 mm along the cloth at rest, the most samples 4120
+UNDERCLOTH flare 2: held on tick 41; glass.You did not move; the cloth inside: glass.You on 141 ticks (21 to 161), the most under its top 67.61 mm at tick 29, at 51.17 mm along the cloth at rest, the most samples 4098
+UNDERCLOTH flare 3: never held; glass.You did not move; the cloth inside: glass.You on 249 ticks (22 to 270), the most under its top 67.06 mm at tick 30, at 49.84 mm along the cloth at rest, the most samples 4229
+UNDERCLOTH flare 4: held on tick 40; glass.You moved on tick 19; the cloth inside: nothing
+UNDERCLOTH flare 5: held on tick 34; glass.You did not move; the cloth inside: glass.You on 138 ticks (17 to 154), the most under its top 68.08 mm at tick 23, at 49.84 mm along the cloth at rest, the most samples 4108
+UNDERCLOTH flare 6: held on tick 45; glass.You did not move; the cloth inside: glass.You on 143 ticks (23 to 165), the most under its top 67.47 mm at tick 31, at 50.14 mm along the cloth at rest, the most samples 4229
+UNDERCLOTH flare 7: held on tick 29; glass.You did not move; the cloth inside: glass.You on 133 ticks (17 to 149), the most under its top 67.97 mm at tick 23, at 49.84 mm along the cloth at rest, the most samples 4107
+UNDERCLOTH flare 8: held on tick 40; glass.You did not move; the cloth inside: glass.You on 139 ticks (22 to 160), the most under its top 67.22 mm at tick 30, at 51.17 mm along the cloth at rest, the most samples 4235
+UNDERCLOTH flare 9: held on tick 41; glass.You moved on tick 21; the cloth inside: nothing
+UNDERCLOTH SUM flare right: 10 starts; the cloth inside glass.You's outline in 7; the most under its top 67.06 to 68.08 mm; on 133 to 250 ticks; glass.You moved in 3
+UNDERCLOTH TOTAL right: 50 starts; the cloth inside glass.You's outline in 41; the most under its top 67.01 to 81.81 mm; over 10 mm in 41, over 30 mm in 41, over 60 mm in 41; on 133 to 250 ticks; poses 8636
+UNDERCLOTH OTHER THINGS right: none
+UNDERCLOTH CONTROL: planted on 100 ticks; found on 100; planted and not found 0
