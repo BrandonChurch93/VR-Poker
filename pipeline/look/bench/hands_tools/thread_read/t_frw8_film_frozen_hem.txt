@@ -1,0 +1,4 @@
+film as_it_stands left     cuff 49.7 | sleeve 45.3 | cuff over sleeve 1.097 | rim 1.137 = 56.5 | last 3 px 0.709 = 35.2 | least by the rows 47.7 | greatest 56.2
+film as_it_stands right    cuff 50.8 | sleeve 50.5 | cuff over sleeve 1.006 | rim 1.154 = 58.6 | last 3 px 0.707 = 35.9 | least by the rows 47.2 | greatest 58.4
+film d008 left             cuff 43.6 | sleeve 45.3 | cuff over sleeve 0.962 | rim 1.298 = 56.6 | last 3 px 0.810 = 35.3 | least by the rows 38.4 | greatest 49.7
+film d008 right            cuff 43.4 | sleeve 50.5 | cuff over sleeve 0.859 | rim 1.353 = 58.7 | last 3 px 0.829 = 36.0 | least by the rows 39.1 | greatest 47.3

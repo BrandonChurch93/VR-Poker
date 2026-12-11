@@ -1,0 +1,13 @@
+| the gap | cuff | span over box, thread left out | lowest line by the first, second row | where, px off the row | under 0.95 over, W | on the row's line | hem's side, 2 and 3 px off | far side |
+|---|---|---|---|---|---|---|---|---|
+| no dark (stands, this run) | right | 1.004 | 0.91, 0.95 | +4, -2 | 0.004, 0.000 | 1.15, 1.10 | 0.99, 0.97 | 1.01, 1.01 |
+| no dark (stands, this run) | left | 1.000 | 0.93, 0.95 | +5, +5 | 0.009, 0.000 | 1.16, 1.00 | 1.00, 0.99 | 1.02, 1.01 |
+| both darks, thread colour set | right | 0.934 | 0.72, 0.73 | +0, -1 | 0.036, 0.031 | 0.72, 0.74 | 0.82, 0.84 | 0.85, 0.86 |
+| both darks, thread colour set | left | 0.928 | 0.70, 0.73 | -2, -2 | 0.040, 0.031 | 0.74, 0.82 | 0.74, 0.78 | 0.81, 0.85 |
+
+| the gap | cuff | the tool's span over box (thread and all) | the band tool's control by the box (NOT the bar's tool) | (T1) and r/g by the bar's own tool, and what it calls outside | thread over cloth, thread left out: box, span | the cuff's median, steps of 255 | rim over the cuff = steps | last 3 px over the cuff = steps |
+|---|---|---|---|---|---|---|---|---|
+| no dark (stands, this run) | right | 1.043 | 1.442 | 1.442, 1.362, none | 1.499, 1.496 | 50.8 | 1.154 = 58.6 | 0.707 = 35.9 |
+| no dark (stands, this run) | left | 1.045 | 1.530 | 1.554, 1.373, none | 1.594, 1.596 | 49.7 | 1.137 = 56.5 | 0.709 = 35.2 |
+| both darks, thread colour set | right | 0.946 | 1.438 | 1.429, 1.372, none | 1.468, 1.588 | 43.2 | 1.364 = 58.9 | 0.870 = 37.6 |
+| both darks, thread colour set | left | 0.936 | 1.492 | 1.542, 1.390, none | 1.529, 1.751 | 43.5 | 1.297 = 56.4 | 0.822 = 35.8 |

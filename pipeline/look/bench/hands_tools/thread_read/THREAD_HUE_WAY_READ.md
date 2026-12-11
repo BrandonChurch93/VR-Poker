@@ -44,3 +44,54 @@ given by name, the same (0 texels).
 - The sheet's 12 rows on the fed pictures (t_sheet_rows_d.txt): 0 failed. Widths film 0.0250, 0.0267, 0.0271; rough 0.0244, 0.0261,
   0.0252: the sixth way's to the digit (forecast held). The thread on the sheet: film 136, 102, 93, r/g 1.33, g/b 1.10 (forecast
   held); rough 128, 98, 95, r/g 1.31, g/b 1.03 (I said 1.04: missed by 0.01). The sixth way's read 136, 99, 93 and 128, 96, 95.
+
+## Added 23:48 MT: the seventh way on the page at frame 400, rough (MEASURED; a read only; drawn after the forecast's push of 23:43 MT)
+
+Files: t_frw8_rough.txt, t_frw8_tab_rough.txt, t_frw8_t2_rough.txt, t_frw8_rough_hem.txt, t_frw8_rough_frozen_hem.txt,
+t_frw8_rough_hem_near.txt, t_strip_sides_rough8.txt, t_lay_rule_zsub_rough8.txt, t_frw8_hue_rough.txt, t_frw8_width_rough.txt.
+
+- Controls: the same draw twice 0 px; as it stands against the kept still 0 px; the seventh against as it stands 16,030 px differ, 6,010
+  by more than 8 of 255. The tree after: ad2d9f1e, 0 changed.
+- (RF5) by the bar's own tool, right then left: thread 85, 62, 59 and 81, 59, 57; r/g 1.371, 1.370 (bar 1.34 to 1.40; forecast 1.377
+  and 1.356 by the median: inside as forecast, the left 0.014 over my number). By the mean 1.378, 1.380 (forecast 1.365 to 1.385: held).
+  (T1) 1.540, 1.552 (bar 1.37 to 1.61; forecast 1.51 to 1.53 and 1.55 to 1.58: the right MISSED high by 0.010). Hue 6.9, 6.1 degrees
+  (forecast 7 to 11: MISSED low by 0.1 and 0.9). Sat 0.306, 0.301. G/b 1.051, 1.044 (forecast 1.05 to 1.09: the left MISSED low by
+  0.006). The tool calls nothing outside.
+- (RF1): 0.68, 0.67; 0.64, 0.75. (RF2): -2, 0; -1, -1 px. (RF4): 0.941; 0.937. All inside, as the sixth way's within the forecast.
+- (RF3): 0.031, 0.027; 0.040, 0.036 W: the left's first row OUTSIDE (9 px), as forecast.
+- (RF6), said twice. By the tool as it stands: last 3 px 38.2 to 38.2; 36.9 to 36.8. Rim 60.5 to 60.4; 59.1 to 58.9. By the kept lay:
+  last 3 px 38.2 to 38.2; 36.9 to 36.9. Rim 60.5 to 60.5; 59.1 to 59.1. Within 6 px of the hem's line: 0 and 0 px by the box count; 9
+  and 6 samples by the tool's strips, all on the cuff's side; inside the last 3 px as the kept lay places it 0 of 1,230 and 0 of 1,290.
+  With the zero between the grid's lines: 38.3 and 36.6 (as it stands 38.3 and 36.6).
+- The cuff's median by the hem tool (no bar): 49.1 to 42.7; 48.8 to 43.3.
+
+## Added 23:58 MT: the seventh way on the page at frame 400, film (MEASURED; a read only)
+
+Files: t_frw8_film.txt, t_frw8_tab_film.txt, t_frw8_t2_film.txt, t_frw8_film_hem.txt, t_frw8_film_frozen_hem.txt,
+t_frw8_film_hem_near.txt, t_strip_sides_film8.txt, t_lay_rule_zsub_film8.txt, t_frw8_hue_film.txt, t_frw8_width_film.txt,
+t_rg_read8_film.txt, t_rg_read8_rough.txt.
+
+- Controls: the same draw twice 0 px; as it stands against the kept still 0 px; the seventh against as it stands 17,025 px differ, 8,320
+  by more than 8 of 255. The tree after: ad2d9f1e, 0 changed.
+- (RF5) by the bar's own tool, right then left: thread 83, 60, 57 and 82, 59, 56; r/g 1.372, 1.390 (bar 1.34 to 1.40: inside, as
+  forecast by the median). By the mean of the same px 1.373, 1.375 (forecast 1.36 to 1.375: held). One level of the median's green is
+  0.024 of r/g: the left stands 0.010 under the bar's top, less than one level. (T1) 1.429, 1.542 (forecast 1.40 to 1.43 and 1.51 to
+  1.54: the left MISSED high by 0.002). Hue 8.1, 6.9 degrees (forecast 8 to 12: the left MISSED low by 1.1). Sat 0.313, 0.317. G/b
+  1.061, 1.054 (forecast held). The tool calls nothing outside.
+- (RF1): 0.72, 0.73; 0.70, 0.73. (RF2): 0, -1; -2, -2 px. (RF4): 0.934; 0.928. All inside.
+- (RF3): 0.036, 0.031; 0.040, 0.031 W: the left's first row OUTSIDE (9 px), as forecast. The twins stand 14 and 17 px apart.
+- (RF6), said twice. By the tool as it stands, on the lay it takes on each still: last 3 px 35.9 to 37.6 (+1.7 steps: OUTSIDE the
+  bar's 1 step; forecast "about +1.6"); 35.2 to 35.8 (+0.6). Rim 58.6 to 58.9; 56.5 to 56.4. By the kept lay: last 3 px 35.9 to 36.0;
+  35.2 to 35.3. Rim 58.6 to 58.7; 56.5 to 56.6. Within 6 px of the hem's line: 1 and 1 px by the box count; 20 and 26 samples by the
+  tool's strips, all on the cuff's side, the nearest 3.5 px off; inside the last 3 px as the kept lay places it 0 of 1,230 and 0 of
+  1,290. With the zero between the grid's lines: 37.3 and 35.0 (as it stands by it 37.0 and 35.4: +0.3 and -0.4).
+- The cuff's median by the hem tool (no bar): 50.8 to 43.2; 49.7 to 43.5.
+
+## What the seventh way reads to, by name (MEASURED; nothing built, named or offered; a read for the lead's ruling and no more)
+
+On both tiers and both cuffs at frame 400 the lines (RF1), (RF2), (RF4) and (RF5) read inside. Outside: (RF3)'s left first row, 0.040
+against 0.038 W, on both tiers; and (RF6) on film's right cuff by the tool as it stands, +1.7 steps against 1 (+0.1 by the kept lay).
+By B6072 (3) the bar is read by the tool as it stands: so NOT MET by name on those two lines. Frames 833 and 1500: UNKNOWN, not drawn.
+The way moves a colour an earlier ruling set (film #916a63 to #916d63, rough #836260 to #836460): no colour in the tree is changed.
+Forecasts that missed, by name: rough's (T1) right high by 0.010, rough's hue low by 0.1 and 0.9 degrees, rough's g/b left low by
+0.006, the sheet's rough g/b by 0.01, film's (T1) left high by 0.002, film's hue left low by 1.1 degrees.

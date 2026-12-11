@@ -1,0 +1,2 @@
+rough d008 left            cuff 43.3 | sleeve 47.9 | cuff over sleeve 0.904 | rim 1.360 = 58.9 | last 3 px 0.845 = 36.6 | least by the 
+rough d008 right           cuff 42.8 | sleeve 51.7 | cuff over sleeve 0.828 | rim 1.409 = 60.3 | last 3 px 0.894 = 38.3 | least by the 

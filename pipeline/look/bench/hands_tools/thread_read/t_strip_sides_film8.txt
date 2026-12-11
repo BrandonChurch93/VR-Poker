@@ -1,0 +1,2 @@
+left: samples that differ within 6 px on the cuff's side 26 (nearest 3.5 px), on the sleeve's side 0 | inside the last 3 px as the kept lay places it: 0 of 1290 samples, greatest step 0.00
+right: samples that differ within 6 px on the cuff's side 20 (nearest 3.5 px), on the sleeve's side 0 | inside the last 3 px as the kept lay places it: 0 of 1230 samples, greatest step 0.00

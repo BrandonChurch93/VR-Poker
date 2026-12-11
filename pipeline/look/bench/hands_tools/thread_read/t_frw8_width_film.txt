@@ -1,0 +1,4 @@
+film as_it_stands right: median -22.1; twins 14 px apart, cuff taken 100 px | first row: peak +34.2 over, 3.10 px wide = 0.0310 | second row: peak +29.8 over, 3.48 px wide = 0.0348
+film as_it_stands left: median -22.0; twins 17 px apart, cuff taken 121 px | first row: peak +33.9 over, 3.26 px wide = 0.0268 | second row: peak +28.0 over, 3.65 px wide = 0.0300
+film d008 right: median -22.1; twins 14 px apart, cuff taken 100 px | first row: peak +38.5 over, 3.38 px wide = 0.0338 | second row: peak +34.3 over, 3.73 px wide = 0.0373
+film d008 left: median -21.9; twins 17 px apart, cuff taken 121 px | first row: peak +38.2 over, 3.60 px wide = 0.0296 | second row: peak +31.2 over, 4.10 px wide = 0.0338

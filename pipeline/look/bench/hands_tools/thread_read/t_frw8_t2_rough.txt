@@ -1,0 +1,4 @@
+rough as_it_stands left: thread [82, 60, 58] luma 64.5 | cloth [42, 45, 57] luma 45.2 | T1 1.427 hue 5.0 sat 0.293 r/g 1.367 g/b 1.034 | outside: none
+rough as_it_stands right: thread [86, 62, 60] luma 67.0 | cloth [44, 48, 61] luma 48.1 | T1 1.392 hue 4.6 sat 0.302 r/g 1.387 g/b 1.033 | outside: none
+rough d008 left: thread [81, 59, 57] luma 64.0 | cloth [38, 41, 53] luma 41.2 | T1 1.552 hue 6.1 sat 0.301 r/g 1.370 g/b 1.044 | outside: none
+rough d008 right: thread [85, 62, 59] luma 66.7 | cloth [40, 43, 56] luma 43.3 | T1 1.540 hue 6.9 sat 0.306 r/g 1.371 g/b 1.051 | outside: none
