@@ -4822,3 +4822,31 @@ For each start, from the asking of the take, on every tick: the hands' own recko
 - S4: in how many the grip point is under the glass's top on that tick. FORECAST: 20 or fewer (the wrist stood 74 to 76 mm over the glass's middle, 32 to 33 mm over its top, in two starts of read H).
 
 LIMITS, said before the run: the reckon is a copy in a scratch file, not the hands' own call; it reads the hand the world holds, not the hand the script asks (system.ts lets the one follow the other); the glass is read at its sleeping place; whether overWhatStands raised the arc in a start is not read (the phase's lift is the script's own and is not in the world). A forecast that falls is said as fallen.
+
+## 90. As found: the read of the two solids (one forecast fell), a second found thing by name, and the next read in words, forecast first (6:29 AM MT)
+
+Section 89 went up as d0a1b460. MEASURED before its push: approved status empty, 15 OK, `npx tsc --noEmit` exit 0, units exit 0, 75 passed, 3 expected fail of 78, 182.77 s. Mailed to the lead as Mail 398 (6:27 AM MT).
+
+THE READ AS FOUND, MEASURED (`npx tsx /tmp/fg/lv/cfg/solids.mts`, exit 0, tree 1c6baf8b, the print /tmp/fg/lv/solids.txt, 58 lines of starts and one of sums). On the tick the glass first moves over 1 mm (15 to 23 ticks after the asking; the hand holds nothing in 58 of 58):
+
+- S1 MET: the hands' reckon reads 10 mm or more on that tick in 57 of 58 (9.7 to 30.4 mm). The one under: quarters seed 46, 9.7 mm (finger end 3). Nearest ball on that tick: finger end 4 in 28 starts, finger end 3 in 24, the palm in 4, knuckle 4 in 2.
+- S2 FELL: 10 mm or more on every tick before it since the asking in 37 of 58 (forecast 50 or more). In 21 the reckon comes under 10 mm before the push; the least 6.6 mm (quarters seed 46, tick 396), then 7.6, 7.7, 7.8 (quarters 58, 50, 54), 7.9 (flare 46), 8.3 (darts 14). By the printed lines to one place: darts 6, quarters 9, flare 5, rocket 0, which is 20; the tool's own count on the full number is 21 (one start prints 10.0 and is under). Under 14 mm before the push in 48 of 58. Never 0 or less.
+- S3 MET: the grip point is no more than 25 mm over the glass's top and within the push's reach flat in 58 of 58: 16.7 to 25.0 mm over the top, 50.2 to 79.0 mm from the axis (reach 84.0 mm).
+- S4 MET: the grip point under the glass's top in 0 of 58 (forecast 20 or fewer).
+
+WHAT IT SAYS, MEASURED: in 58 of 58 starts the glass is tipped while no ball of the hand touches it by the hands' own reckon (the least gap of all, 6.6 mm). The hand goes over the glass with its grip point 16.7 to 25.0 mm over the glass's top, and the table's push reaches 25 mm under the grip point. STATED: the fault lies where the two solids differ (section 89, 1 and 2), not in a hit by the hand's balls. Not mended; the two owners read it by file through the lead (B6204 (3)).
+
+A SECOND FOUND THING, by name, not mended: by a copy of the hands' reckon, the world's right hand comes under 10 mm of the player's own glass on its way to a grip in 21 of the 58 starts (least 6.6 mm). Its limits: the copy is in scratch, not the hands' own call; it reads the world's hand, which follows the asked one (the read ahead keeps 14 mm for that); whether overWhatStands raised the arc in a start is UNKNOWN.
+
+UNKNOWN by name, said in Mail 398: whether way 3 of the page of section 88 (from over) still carries the grip point within 25 mm over the glass's top on these takes. The page's forecasts counted starts never held; they did not count the glass.
+
+THE NEXT READ IN WORDS (scratch /tmp/fg/lv/cfg/nights.mts, read-only, in no branch; the tree 1c6baf8b; the four nights: hand.whole, seeds 1987, 2, 5, 9; 9,300 ticks each; both hands):
+
+On every tick, for each hand that holds nothing, and each standing thing the hands' port gives (not flat, where "table"): (a) whether the grip point the table read (world.things.handWas) stands inside the push's shape of it: within 0.045 m and the thing's radius flat, the thing's top no lower than the point less 0.025 m and its bottom no higher than the point and 0.025 m; (b) the hands' reckon, by the same copy, with the left hand's two watch balls. And every "tipped" and "spill" in the happenings.
+
+- N1: "tipped" and "spill" in the happenings of the four nights. FORECAST: 0 and 0.
+- N2: ticks an empty hand's grip point stands inside the push's shape of the player's glass or of the whiskey bottle. FORECAST: 0 for both on all four nights.
+- N3: the same for any standing thing. FORECAST: more than 0, the roll (the hands work at the piles beside it, scripted.ts line 527's comment).
+- N4: the hands' reckon, least of each night, for the player's glass and for the bottle. FORECAST: 10 mm or more for both on all four nights.
+
+LIMITS, said before the run: (a) leaves out pushWith's tests of the hand's heading, of a hand that moves, of a free thing and of a thing in its seat, so a tick counted is not a push; the reckon reads every tick of an empty hand, not only its ways to rest or to a grip, and no thing is left out as the thing reached for; these nights buy nothing, so they say nothing of a bought thing's take.
