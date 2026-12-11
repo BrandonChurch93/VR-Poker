@@ -1,0 +1,26 @@
+== 1. the rows with recipes
+test_sheet.png 833991 B 646 x 3786 px 74f10f4c9ebb rows 12 lot drawn 1 times
+exit 0
+== the recipe
+The left picture of each row is NOT in the sheet. It is named here, with its box (x0, y0, x1, y1 in the px of that picture):
+row 1: "VR Poker - R4 F3 - 2400x1792.png", box 1900, 320, 2100, 520, the cell is 200 x 200 px
+row 2: "VR Poker - R4 F3 - 2400x1792.png", box 1840, 250, 2160, 590, the cell is 320 x 340 px
+row 3: "VR Poker - R4 F3 - 2400x1792.png", box 1900, 320, 2100, 520, the cell is 200 x 200 px
+row 4: "VR Poker - R4 F3 - 2400x1792.png", box 1840, 250, 2160, 590, the cell is 320 x 340 px
+row 5: "VR Poker - R4 F3 - 2400x1792.png", box 1840, 250, 2160, 590, the cell is 320 x 340 px
+row 6: "VR Poker - R4 F3 - 2400x1792.png", box 1840, 250, 2160, 590, the cell is 320 x 340 px
+row 7: "VR Poker - R4 F3 - 2400x1792.png", box 1900, 320, 2100, 520, the cell is 200 x 200 px
+row 8: "VR Poker - R4 F3 - 2400x1792.png", box 1840, 250, 2160, 590, the cell is 320 x 340 px
+row 9: "VR Poker - R4 F3 - 2400x1792.png", box 1840, 250, 2160, 590, the cell is 320 x 340 px
+row 10: "VR Poker - R4 F3 - 2400x1792.png", box 1900, 320, 2100, 520, the cell is 200 x 200 px
+row 11: "VR Poker - R4 F3 - 2400x1792.png", box 1840, 250, 2160, 590, the cell is 320 x 340 px
+row 12: "VR Poker - R4 F3 - 2400x1792.png", box 1960, 330, 2060, 510, the cell is 300 x 540 px (the box is 100 x 180 px)
+== 2. a left that holds a file: the tool must stop
+AssertionError: a left picture comes as a recipe (picture, box, says), never as a file: film, at rest, setCamera 26.3, the camera at the seat, 1 to 1
+exit 1; sheet written: 0
+== 3. a cell that is the /tmp copy: the tool must stop
+AssertionError: a cell is a file of the approved folder or a copy of one: /tmp/ap/F3.png
+exit 1; sheet written: 0
+== 4. px of the /tmp copy of F3 in the test sheet (blocks found of blocks tried)
+scratch__ 646x3786 x1 0 of 759 | x2 0 of 244 | x3 0 of 154 | x4 0 of 86 | x7 0 of 34 test_sheet.png
+exit 0

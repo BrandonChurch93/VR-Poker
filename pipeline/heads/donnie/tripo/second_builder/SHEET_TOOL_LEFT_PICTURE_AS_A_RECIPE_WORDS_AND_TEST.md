@@ -18,3 +18,18 @@ Test (job 1240, on scratch; the test sheet, its key and its record stay on /dev/
 2. a left that holds a file: the tool stops, no sheet written;
 3. a cell that is the /tmp copy: the tool stops, no sheet written;
 4. px of the /tmp copy of F3 in the test sheet at 1 to 1: 0 blocks found.
+
+## 5:15 AM MT, Dec 11: job 1240 read (3 s; disk low 2,714 MB free)
+
+MEASURED from commit db1f7555d with 0 files differing (the log is beside this page):
+1. the rows with recipes: exit 0; a sheet of 646 x 3,786 px, 12 rows; the recipe holds 12 rows, each naming
+   "VR Poker - R4 F3 - 2400x1792.png" with its box and the cell's px size (one row: the box 100 x 180 px, the cell 300 x 540).
+2. a left that holds a file: the tool stopped (exit 1); no sheet written.
+3. a cell that is the /tmp copy: the tool stopped (exit 1) before it opened the file; no sheet written.
+4. px of the /tmp copy of F3 in the test sheet: 0 of 759 blocks at 1 to 1; 0 of 244, 154, 86 and 34 at 2, 3, 4 and 7.
+All four forecasts held. The record is valid JSON and holds each row's recipe; the key holds 12 rows.
+
+The test sheet, its key and its record were on /dev/shm alone and are removed; they went to no one. I did not look at the
+test sheet; nothing is said here of how it looks. No sheet is made for anyone; nothing is named, offered or placed.
+For a NEXT sheet: use this tool; put the recipe's text and the questions IN THE MAIL to the clerk; name the commit by its
+FULL hash; the left picture goes in no commit.
