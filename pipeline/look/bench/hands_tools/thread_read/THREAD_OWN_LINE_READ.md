@@ -186,8 +186,8 @@ No trial is offered here. The hem's rulings stand before it.
 
 ## The gaps on the sheets themselves, added 19:32 MT (sheet_row.py; the colour sheets alone, no draw, no still)
 
-The two tiers' colour sheets as made in /tmp from the standing script (0 texels of 983,040 differ from the standing
-sheet, recorded at 6:33 PM), read along each twin row's middle line and the line to each side of it, as the test
+The two tiers' colour sheets as made in /tmp from the standing script (0 texels of 1,048,576 on film and 0 of 983,040 on rough differ from
+the standing sheets, recorded at 6:33 PM), read along each twin row's middle line and the line to each side of it, as the test
 lays the cuff's band. Print: `t_sheet_row.txt`.
 
 | | a stitch with its gap | the thread | the gap | luma on the thread over the cloth's | luma in the gaps |
