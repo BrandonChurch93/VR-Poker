@@ -3753,3 +3753,30 @@ taken by the left hand and the rocket by the right with 2.5 seconds for each, th
 - Still UNKNOWN: a whole night to its end at another rate; the men, the cards and the sound at another rate.
   This print is 21 seconds of one night and asks nothing of them.
 - It is no row and no bar. It becomes a row only on the lead's word, and then it is the hands' owner's.
+
+## 74. A second print: where the rocket rests and where the right hand goes, by the clock (1:44 AM MT)
+
+Outside the tree, no row, no bar. MEASURED: `npx tsx /tmp/fg/lv/cfg/night2.mts` on the trial's branch at
+1c6baf8b, exit 0: section 73's night, with the rocket's place printed when it is asleep and the right wrist
+and the rocket printed each quarter second after the take is asked.
+
+| the clock | the rocket asleep at | the rocket half a second after the take is asked | the right hand holds it from | where it is then |
+|---|---|---|---|---|
+| 60 ticks a second | (0.180, 0.760, 0.150) | (0.205, 0.760, 0.100) | +0.75 s | (0.180, 0.772, 0.150) from +1.00 s |
+| 120 ticks a second | (0.180, 0.760, 0.150) | (0.212, 0.760, 0.087) | never in 2.5 s, nor ten seconds on | (0.212, 0.760, 0.087), unmoved |
+| 30 ticks a second | (0.180, 0.760, 0.150) | (0.181, 0.760, 0.149) | +0.75 s | (0.180, 0.772, 0.150) from +1.00 s |
+
+- The shop's part reads the same at the three clocks: the rocket is served to the same place, to the
+  millimetre printed, at about the same second (section 73).
+- The right wrist reads the same at the three clocks from +0.50 s: (0.212, 0.790, 0.239), then
+  (0.212, 0.802, 0.239).
+- What parts them: between the ask and +0.50 s the rocket is moved along the felt (its height stays 0.760)
+  while the hand comes down: 1 mm at 30 ticks a second, 56 mm at 60, 71 mm at 120. At 30 and 60 the hand
+  holds it a quarter second later; at 120 it does not, and the rocket stays where it was moved to.
+- Why it is moved, and why the take does not come at 120, is UNKNOWN. I have read no line of the hands or of
+  the table's things for it. It is not the shop's: src/shop writes nothing in world.things (world.ts says
+  so of the shop's own state), and the rocket is asleep and at one place before the hand comes.
+- STATED, for the hands' owner if the lead sends it on: at 60, today's clock, the rocket is moved 56 mm by
+  the coming hand before it is taken. That is today's caller, not only another clock's.
+- The 30-clock run ends on tick 646 here and 641 in section 73: ten quarter seconds are 8 ticks each at 30
+  (7.5 rounded), 80 ticks for 75.
