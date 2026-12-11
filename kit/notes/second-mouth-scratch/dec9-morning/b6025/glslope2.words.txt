@@ -1,0 +1,12 @@
+Line 4, the blank page's second run: is the tool blind? Written at 9:28:01 PM MT Dec 10, before any number of it.
+RED FIRST, my miss in the first words: bars (2) and (3) can be met by a tool that sees nothing. With the samples off a strip 0.15 px
+ wide never covers a px's middle, so (2)'s 0 says nothing. On Mesa's, if its samples lie elsewhere than the swiftshader's, (3)'s 0 says
+ nothing either. The first run's numbers (printed after this push) are to be weighed with that.
+THE ONE THING CHANGED: the six strips stand truly BEFORE the sheet (-0.1 at their middles; glslope.mjs <way> <samples> front). Nothing else.
+THE BAR, worded before the run:
+  (4) on Mesa's llvmpipe with 4 samples all six strips show at 28 or more of 32 px. If any shows at 0, Mesa's samples do not lie under
+      that strip and bar (3) was blind for it; I say which.
+  (5) on the swiftshader with 4 samples, if my reading is right: A, C, E and F show; B and D show at 0 px though they stand truly
+      before the sheet (the turned place is behind it). That is the other face of the same read: a px of the skin missing.
+      If B and D show, the turn is not the one I wrote.
+ Samples off is not run again: it is blind by its making, as said.

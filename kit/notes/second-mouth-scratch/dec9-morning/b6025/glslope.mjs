@@ -10,12 +10,12 @@
 //   E: covers the samples at y .875 of row 50; plane rises upward     F: the same on row 56, plane falls upward   (is y turned too?)
 import { createRequire } from "node:module";
 const require = createRequire("/tmp/wtJ/package.json"); const { chromium } = require("playwright");
-const way = process.argv[2] ?? "s"; const samples = Number(process.argv[3] ?? 4);
+const way = process.argv[2] ?? "s"; const samples = Number(process.argv[3] ?? 4); const mid = process.argv[4] === "front" ? -0.1 : 0.1;  // "front": the strips truly BEFORE the sheet, the check that the tool is not blind
 const args = (way === "g" ? ["--use-gl=angle", "--use-angle=gl"] : ["--use-gl=angle", "--use-angle=swiftshader"]).concat(["--enable-webgl", "--ignore-gpu-blocklist"]);
 const browser = await chromium.launch({ args });
 try {
   const page = await browser.newPage();
-  const r = await page.evaluate((samples) => {
+  const r = await page.evaluate(([samples, mid]) => {
     const N = 64; const c = document.createElement("canvas"); c.width = N; c.height = N; const gl = c.getContext("webgl2", { antialias: false });
     if (!gl) return { webgl2: false };
     const e = gl.getExtension("WEBGL_debug_renderer_info"); const renderer = e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : null;
@@ -39,7 +39,7 @@ try {
       gl.uniform4fv(gl.getUniformLocation(p, "c"), rgba); gl.drawArrays(gl.TRIANGLES, 0, 6);
     };
     quad(0, 0, N, N, 0, 0, 0, 0, [0.5, 0.5, 0.5, 1]);  // the sheet
-    const red = [1, 0, 0, 1]; const lo = 0.1 - 0.075, hi = 0.1 + 0.075;  // a slope of 1 a px over a strip 0.15 px wide, +0.1 at its middle
+    const red = [1, 0, 0, 1]; const lo = mid - 0.075, hi = mid + 0.075;  // a slope of 1 a px over a strip 0.15 px wide, +0.1 at its middle
     quad(10.80, 8, 10.95, 40, lo, hi, lo, hi, red);   // A
     quad(20.80, 8, 20.95, 40, hi, lo, hi, lo, red);   // B
     quad(30.05, 8, 30.20, 40, hi, lo, hi, lo, red);   // C
@@ -54,6 +54,6 @@ try {
     const colN = (x) => { let n = 0; for (let y = 8; y < 40; y++) if (off(at(x, y))) n++; return n; }; const rowN = (y) => { let n = 0; for (let x = 8; x < 40; x++) if (off(at(x, y))) n++; return n; };
     let all = 0; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (off(at(x, y))) all++;
     return { webgl2: true, renderer, asked: samples, given, complete: status, err: gl.getError(), sheet: at(4, 4), A: colN(10), B: colN(20), C: colN(30), D: colN(40), E: rowN(50), F: rowN(56), of: 32, allOff: all, sampleA: at(10, 20), sampleC: at(30, 20) };
-  }, samples);
-  console.log(`[glslope] way ${way}, samples asked ${samples}, browser ${browser.version()}: ${JSON.stringify(r)}`);
+  }, [samples, mid]);
+  console.log(`[glslope] way ${way}, samples asked ${samples}, strips at ${mid}, browser ${browser.version()}: ${JSON.stringify(r)}`);
 } finally { await browser.close(); }
