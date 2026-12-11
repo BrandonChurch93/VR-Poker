@@ -10,3 +10,4 @@ NEVER HELD 4: inside on ticks 21 to 22 to 270 to 270 (249 to 250 ticks)
   quarters: held 6, never held 0; first inside 17 to 24; hold 31 to 47; deepest tick 25 to 32; last less hold 120 to 120
   flare: held 5, never held 2; first inside 17 to 23; hold 29 to 45; deepest tick 23 to 31; last less hold 120 to 120
 GLASS.YOU MOVED in 9 starts, on tick 16 to 22; held in 7 of them, the move 19 to 22 ticks before the hold; by order: {'bottle_rocket': 1, 'darts': 1, 'quarters': 4, 'flare': 3}
+BY FILE AND RECORD, 37 held: the first tick inside is more than 18 ticks before the hold (surely on the way) in 16; 3 to 18 before (the way or the grasp pose, not told apart) in 21; the deepest tick is more than 18 before the hold in 0, 3 to 18 before in 37, under 3 in 0

@@ -24,3 +24,8 @@ for l in open('/tmp/wp/fo19/undercloth.ad2d9f1e.txt'):
     m=re.match(r"^UNDERCLOTH (\S+) (\d+): (held on tick (\d+)|never held); glass\.You moved on tick (\d+)",l)
     if m: mv.append((m[1],m[2],int(m[4]) if m[4] else None,int(m[5])))
 print('GLASS.YOU MOVED in %d starts, on tick %s; held in %d of them, the move %s ticks before the hold; by order: %s'%(len(mv),rg([r[3] for r in mv]),sum(r[2] is not None for r in mv),rg([r[2]-r[3] for r in mv if r[2] is not None]),dict(collections.Counter(r[0] for r in mv))))
+# BY FILE (src/hands/sources/scripted.ts 462 to 480, config/showcase.json): after the reach the hand waits
+# holdBeforeGrabSeconds (0.05 to 0.2 s: 3 to 12 ticks at 60) and then closes over 6 ticks, the hold asked with
+# the closing. So the reach ends 3 to 18 ticks before the hold; a tick more than 18 before the hold is on the way.
+b=[r['hold']-r['first'] for r in H]; d=[r['hold']-r['dt'] for r in H]
+print('BY FILE AND RECORD, %d held: the first tick inside is more than 18 ticks before the hold (surely on the way) in %d; 3 to 18 before (the way or the grasp pose, not told apart) in %d; the deepest tick is more than 18 before the hold in %d, 3 to 18 before in %d, under 3 in %d'%(len(H),sum(v>18 for v in b),sum(3<=v<=18 for v in b),sum(v>18 for v in d),sum(3<=v<=18 for v in d),sum(v<3 for v in d)))
