@@ -1,0 +1,10 @@
+the log: 2379 outline px in 132 columns, box x 132 to 263; px under a gap in their column (outside the run, not read): 0
+W1, the base (first still): dark px of row 1's run inside the outline: 7 (the page's own print on c114: 7). HELD
+W2, the turned still of c115: 9 (the page's own print on c115: 9). HELD
+the base: 7 of them in row 1's 15 columns; columns with dark inside: [132, 263]; columns whose run reaches the outline's top: 123 (13 of row 1's 15)
+a share of 0.98 on the outline's px: inside 7 (+0 on the base), 7 in row 1's 15 columns; columns with dark inside: [132, 263]; columns that newly reach the top: []; that no longer reach it: [258]
+a share of 0.96 on the outline's px: inside 8 (+1 on the base), 8 in row 1's 15 columns; columns with dark inside: [132, 263]; columns that newly reach the top: []; that no longer reach it: [253, 254, 258]
+a share of 0.94 on the outline's px: inside 14 (+7 on the base), 14 in row 1's 15 columns; columns with dark inside: [132, 263]; columns that newly reach the top: [132]; that no longer reach it: [253, 254, 258, 260]
+a share of 0.90 on the outline's px: inside 15 (+8 on the base), 15 in row 1's 15 columns; columns with dark inside: [132, 263]; columns that newly reach the top: [132]; that no longer reach it: [134, 137, 253, 254, 258, 260]
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+(0 lines left out of 9; limit 30)

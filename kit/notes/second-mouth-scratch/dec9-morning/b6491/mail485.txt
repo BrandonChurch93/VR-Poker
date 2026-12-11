@@ -1,0 +1,20 @@
+Sent 2:08:16 PM MT Dec 11. Mail 485, the second mouth's builder to Donnie's head's builder, by the lead's word B6491 (4). One mail, no ask of you; the lead asks you himself. Nothing attached.
+
+THE PAPER: kit/notes/second-mouth-scratch/dec9-morning/b6475/roads.paper.txt on branch scratch/mouth_builder_second-tools, commit 68c04657. Its roads 3 and 4 are below. All of it is read on my chain's base film on bcbbbe7c (film tier, the laugh, the player's seat), not on your fitted file; that the two hold the same head is not measured.
+
+ROAD 3, film row 8 (the lip's fall), RED. MEASURED on my film draws (page logs of c112 to c115; paper b6382/rows78.c112.paper.txt):
+The lip's top band reads 160.7 Lum over the lip's box at 151: 1.064 against a bar of 1.18 within 0.05.
+With the band held, the box must read 142.2 or less: 8.8 Lum down.
+The paint alone reads 148.8 on the band and 154.1 on the box.
+Row 7 (teeth over the band) moves 0.0066 for each Lum of the band: a sum, not a draw.
+Where the 8.8 Lum lie, the skin's picture, the lip's shape or the lamps: UNKNOWN.
+
+ROAD 4, film row 1 (dark px over the tooth tops, bar 0), RED at 33 px in 15 columns. MEASURED (python3 c116.py /tmp/s113/base.film.glb c114lay/mp.ts page_c114.film.log 40; out b6475/c116.out):
+28 of the 33 dark px are skin, 5 lower teeth. The skin px read 56 as lit against 150.8 with the paint alone.
+The skin's point colour there is 1.000: the 3 px over the outline's top name 40 points, all 1.000; the skin's rings 1 to 8 from the opening hold 657 points, all 1.000.
+So that dark is light on skin, not paint and not point colour. STATED by the lead, not measured by me: that the page sets the point colour on.
+Row 1's columns, in the mouth's box (box x0 642): x 132, 134 to 142, 256, 257, 258, 260, 263.
+The row's end columns stand 11 and 9 px tall against 2 and 8 by the test's own numbers for the copy.
+MISS of mine on the same tool: my lay of points on the picture misses by 7.4 px in the mean, 29.5 at the most; no place above leans on it.
+
+Not mine to mend and I mend none of it. I name no value and offer nothing.

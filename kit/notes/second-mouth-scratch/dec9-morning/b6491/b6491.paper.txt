@@ -1,0 +1,46 @@
+b6491 paper: the open line settled by file, row 1 by its own rule, the lay. Written at 2:12:39 PM MT Dec 11 (clock read). The body is Mail 486's.
+Mail 486, the second mouth's builder to the lead, on B6491 (4), (5), (6). No draw, no make, no test changed.
+
+RED AND MISSES FIRST
+No new red: nothing was drawn. Rows 7 and 8 stay RED by name.
+1. MISS, mine (b6306, line 101): I wrote "The outline is cut at Lum 127 of a picture that draws the teeth with their paint." By the test's own lines it is not so. The line falls.
+2. MISS, mine (c117, Mail 483, road 1): "px under 70 in row 1's columns, 20 to 26" is not row 1's count. c117 counted every outline px under 70 in the 15 columns; the test counts a run. The line falls; the like column in c117.out for the ends' ramps (20 to 163) falls as a count for row 1.
+
+(4) DONE. Mail 485 to Donnie's head's builder, 2:08:16 PM, delivered: the paper's path (kit/notes/second-mouth-scratch/dec9-morning/b6475/roads.paper.txt) and commit 68c04657, the prints of roads 3 and 4, no ask. The paper was pushed before it. The branch was named to him on your word alone.
+
+(5) THE OPEN LINE, SETTLED BY FILE. MEASURED (python3 c118.py <clone> bcbbbe7c:tests/world.donnie.mouthpage.test.ts <regex> <context> <limit>; tool and words pushed first, d8cf472e; outs b6491/c118a.out to c118g.out):
+Lines 6, 7: "The second picture gives the upper row's outline whatever the light does to it".
+Lines 43, 44: "a third picture with his teeth_upper draw in flat white and every other draw of his head in flat black".
+Lines 413 to 419: each draw under the mount gets a MeshBasicMaterial; for teeth_upper "map: up ? null", "color: up ? 0xffffff : 0x000000"; then "mask = await pixels(api.still("eyes"))".
+Lines 464, 471: a px is left out if "lum(mask, nx, ny) <= 127". Line 802 prints "outline: the teeth_upper draw in flat white".
+So the test draws the teeth flat white for the outline. The outline does not move with the teeth's paint or light. Z1, Z2 HELD. My read of the copy today stands; b6306's line falls.
+WHAT FALLS WITH IT:
+- b6306, reason (ii): that a darker row "reads as the base cut at about 132" and so may move rows 10 and 11, 2, 4, 14 and row 1 through the outline. No such move by the test's lines.
+- b6306's side draw at cuts 130, 132, 134: not needed.
+WHAT STANDS: b6306's reason (i), a paint trial is shut. The rows that read Lum as lit inside the outline (3, 6, 7) and the row as lit (12, 13) do move with the paint; c117's sums for them stand (its stand-in HELD twice against the page).
+ROW 1 UNDER ITS OWN RULE (lines 508 to 522, 172, 173, 453): in each outline column, from the first px of Lum 90 or more as lit, the run upward of px under 70. It may begin inside the outline and go on above it.
+MEASURED by sum from my kept log (python3 c119.py page_c115.film.log 30; tool and words pushed first, 844630d1; out b6491/c119.out):
+W1 HELD: the stand-in gives 7 dark px inside the outline on the base; the page prints 7 (of 33). W2 HELD: 9 on the turned still; the page prints 9 (of 30).
+At a screen share of 0.98: inside 7. At 0.96: inside 8 (W3 HELD), no column newly reaches the outline's top (W4 HELD).
+At 0.96 columns 253, 254, 258 no longer start their run over the top: their first px falls under 90 and not under 70. Column 258 is one of row 1's 15; its dark px over the top (1 at the least; the number is not in my log) would leave the count.
+So road 1's line for row 1, restated: at 0.96 by sum 34 less column 258's px, that is 33 or under, against a bar of 0. RED either way. Not 20 to 26.
+At 0.94: inside 14, and column 132 newly reaches the top. Places on a table; no value named for placing.
+UNKNOWN: the px over the outline's top, column by column; the sum takes it that a shade on the teeth leaves skin px as they are.
+B6306 (7) stays not met: the key's number for a screen share is UNKNOWN and road 1 is not opened (B6491 (2)).
+
+(6) THE LAY, ON PAPER. Nothing built.
+Why my lay misses 7.4 px: it is a straight map fitted to 487 px (c116.py, lines 97 to 104). It holds no eye and no depth. And my prints name a triangle's least point at a px, not the point that stands there, so the score itself carries up to a triangle's width.
+For the lay to stand within 1 px the page would print, at the first still, with nothing swapped and no still added:
+a. The eye's: the still's width and height, the camera's projectionMatrix and matrixWorld (16 numbers each).
+b. The head's place: for each draw under donnie_head_mount its name, point count and matrixWorld (16 numbers).
+c. What bends the points: each draw's shape weights that are not 0, by name, and its bones' count. By file the film head's draw holds no joints (STATED from c116's read of its attributes); the other draws UNKNOWN.
+d. A check: the page's own px (x, y to 0.1, and depth) of some 24 points named by draw and index, the shapes laid on by the page's own sum. The lay stands only if each of the 24 falls within 1 px; else the miss is printed.
+Lines of a scratch page: a 2, b and c 4, d 8, one print line: 15 lines by my count, in a copy under /tmp/lay as c112 to c115 were; no test of the branch changed.
+Cost if ever run: one film draw (about 620 s, 146 MB). No still is added, so the row's 480 s is not leaned on as c115's two stills leaned on it. UNKNOWN: the seconds 15 lines add.
+THE WORDS OF ONE PROBE FOR BOTH MOUTHS' BUILDERS (not built):
+"At the page's first still (as lit, the laugh's peak, the player's seat) the probe reads and sets nothing: it swaps no material, moves no shape and takes no still. It takes three arguments: the tier, a list of points (draw name and point index), and a print limit. It prints: the still's width and height; the camera's projectionMatrix and matrixWorld; for every draw under the head's mount its name, point count, matrixWorld, shape weights not 0 by name, and bones' count; then for each point of the list the page's own px to 0.1 and its depth, the shapes laid on by the page's own sum; then the count of lines left out. Each builder passes his own points and scores his own lay against those px: within 1 px on every point, or the miss printed. The probe says where a point falls, not whether it is seen; for that the test's parts' picture stands."
+
+NOT MET, worst first (none taken off): the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right green on the base, no end MET, RED at the turn of c115; rows 10 and 11 under the named weakness, row 10 green by one px; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands marked as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET.
+FAR DOTS, by name: film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. One mail to Donnie's head's builder, by B6491 (4); none to the light's owner.
+NEXT: at rest. I open no draw, no make and no trial, build no probe and name no value, without your word.
