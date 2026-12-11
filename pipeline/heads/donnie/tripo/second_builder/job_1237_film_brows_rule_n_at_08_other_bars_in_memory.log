@@ -1,0 +1,7 @@
+STEP 1 N at 0.8 from the tool in memory, held to 3.24 mm: points moved 152 greatest 3.24 cells his before ours over 3 mm [356, 68] ; as float32 holds it [356, 68]
+STEP 2 bar 4 by sums: {"pointsWhoseZDiffersFromRest": 152, "pointsWhoseXOrYDiffer": 0, "pointsOfTheDraw": 15756, "trianglesOfTheDraw": 26531, "greatestMoveAsFloat32Mm": 3.24, "listsLeastAndGreatestNow": {"min": [-0.12671871483325958, -0.22000014781951904, -0.24552053213119507], "max": [0.12718310952186584, 0.1711212545633316, 0.05785121023654938]}, "leastOrGreatestThatWouldChange": 0, "greatestZAfterMm": 57.851, "greatestZOfTheListMm": 57.851}
+STEP 3 triangles with a corner moved by this rule 287
+STEP 3 seat o2S.film.open.png.record.json 26.3 {"pxBox": [680, 330, 925, 385], "pxWhereAMovedTriangleIsOurFrontBefore": 3963, "after": 3972, "beforeOrAfter": 3975, "insideTheBox": 3975, "outsideTheBox": 0, "thosePxOwnBox": [687, 332, 912, 364], "outsideAt": []}
+STEP 3 seat o2S.film.open.13.png.record.json 13.3 {"pxBox": [562, 210, 1046, 320], "pxWhereAMovedTriangleIsOurFrontBefore": 15567, "after": 15578, "beforeOrAfter": 15601, "insideTheBox": 15601, "outsideTheBox": 0, "thosePxOwnBox": [573, 214, 1025, 279], "outsideAt": []}
+STEP 4 bar 5 hisSeenPointsToOurTriangles : moved rows handed 1 time(s); values read 163 ; differ 12 ; by part {"brows": 12} ; outside the brows 0
+STEP 4 bar 5 ourPointsToHisNearestPoint : moved rows handed 2 time(s); values read 124 ; differ 10 ; by part {"not of a part": 1, "brows": 9} ; outside the brows 1

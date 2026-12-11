@@ -1,0 +1,357 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/rule_n_at_a_share_other_bars_in_memory.py",
+ "share": 0.8,
+ "capMm": 3.24,
+ "ruleName": "N at 0.8, as float32 holds it",
+ "says": "Dec 11: rule N at 0.8 of the gap, each move held to 3.24 mm, as float32 holds it: b4's bars 4 (last line), 5 and 6 (px where a moved triangle is drawn) counted in memory on the standing raw film ecafd11e; no head file written; no build; no film byte changes",
+ "checkout": {
+  "commit": "ae0a93ccaaf9cc6706b862e919e493f37f82dba4",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f"
+ },
+ "in": {
+  "path": "/dev/shm/t/w7.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+ },
+ "records": [
+  {
+   "file": "o2S.film.open.png.record.json",
+   "sha256": "8fe76d817f2966b94319b68d8bb3eca1039ee25570b50dd6913466f3db48a5b1",
+   "pxBox": "680,330,925,385"
+  },
+  {
+   "file": "o2S.film.open.13.png.record.json",
+   "sha256": "3b1c4b59d4efd404ae5773d4de6b0c652557137b112bad08e4777b4064f07d5c",
+   "pxBox": "562,210,1046,320"
+  }
+ ],
+ "ruleFromTheToolInMemory": {
+  "pointsMoved": 152,
+  "greatestMoveMm": 3.24,
+  "fromTheFrontCells": {
+   "browHisLeft": {
+    "hisBeforeOursOver1mm": 902,
+    "hisBeforeOursOver3mm": 356,
+    "oursBeforeHisOver1mm": 149,
+    "oursBeforeHisOver3mm": 0
+   },
+   "browHisRight": {
+    "hisBeforeOursOver1mm": 754,
+    "hisBeforeOursOver3mm": 68,
+    "oursBeforeHisOver1mm": 62,
+    "oursBeforeHisOver3mm": 0
+   }
+  },
+  "asFloat32HoldsIt": {
+   "pointsMoved": 152,
+   "pointsMovedOutsideTheBrowsBoxes": 0,
+   "greatestMoveMm": 3.24,
+   "meanMoveMm": 0.531,
+   "turnedOverInTheSevenStates": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "bar1More": {
+    "trianglesWithAMovedCorner": 287,
+    "ofAreaUnder1eMinus9Mm2AtRestBefore": 0,
+    "ofAreaUnder1eMinus9Mm2AtRestAfter": 0,
+    "placesWhosePointsTakeUnlikeMoves": 0,
+    "againstTheMeanOfTheirPointsNormalsPerState": {
+     "rest": {
+      "before": 1,
+      "after": 1
+     },
+     "browDownLeft at 1": {
+      "before": 17,
+      "after": 17
+     },
+     "browDownRight at 1": {
+      "before": 11,
+      "after": 11
+     },
+     "browInnerUp at 1": {
+      "before": 5,
+      "after": 3
+     },
+     "browOuterUpLeft at 1": {
+      "before": 4,
+      "after": 3
+     },
+     "browOuterUpRight at 1": {
+      "before": 8,
+      "after": 5
+     },
+     "the laugh's peak": {
+      "before": 1,
+      "after": 1
+     }
+    }
+   },
+   "fromTheFrontCells": {
+    "browHisLeft": {
+     "hisBeforeOursOver1mm": 902,
+     "hisBeforeOursOver3mm": 356,
+     "oursBeforeHisOver1mm": 149,
+     "oursBeforeHisOver3mm": 0
+    },
+    "browHisRight": {
+     "hisBeforeOursOver1mm": 754,
+     "hisBeforeOursOver3mm": 68,
+     "oursBeforeHisOver1mm": 62,
+     "oursBeforeHisOver3mm": 0
+    }
+   },
+   "fromTheSeatPx": {
+    "o2S.film.open.png.record.json at 26.3": {
+     "browHisLeft": {
+      "hisNearerOver1mm": 713,
+      "hisNearerOver3mm": 252,
+      "oursNearerOver1mm": 113,
+      "oursNearerOver3mm": 0
+     },
+     "browHisRight": {
+      "hisNearerOver1mm": 529,
+      "hisNearerOver3mm": 106,
+      "oursNearerOver1mm": 42,
+      "oursNearerOver3mm": 0
+     }
+    },
+    "o2S.film.open.13.png.record.json at 13.3": {
+     "browHisLeft": {
+      "hisNearerOver1mm": 2794,
+      "hisNearerOver3mm": 973,
+      "oursNearerOver1mm": 458,
+      "oursNearerOver3mm": 0
+     },
+     "browHisRight": {
+      "hisNearerOver1mm": 2054,
+      "hisNearerOver3mm": 397,
+      "oursNearerOver1mm": 160,
+      "oursNearerOver3mm": 0
+     }
+    }
+   },
+   "rounds": null,
+   "cornersStillNamedAtItsEnd": null,
+   "pointsMadeSmallerThanItsH": 78
+  }
+ },
+ "bar4BySums": {
+  "pointsWhoseZDiffersFromRest": 152,
+  "pointsWhoseXOrYDiffer": 0,
+  "pointsOfTheDraw": 15756,
+  "trianglesOfTheDraw": 26531,
+  "greatestMoveAsFloat32Mm": 3.24,
+  "listsLeastAndGreatestNow": {
+   "min": [
+    -0.12671871483325958,
+    -0.22000014781951904,
+    -0.24552053213119507
+   ],
+   "max": [
+    0.12718310952186584,
+    0.1711212545633316,
+    0.05785121023654938
+   ]
+  },
+  "leastOrGreatestThatWouldChange": 0,
+  "greatestZAfterMm": 57.851,
+  "greatestZOfTheListMm": 57.851
+ },
+ "bar6PxWhereAMovedTriangleIsDrawn": {
+  "o2S.film.open.png.record.json at 26.3": {
+   "pxBox": [
+    680,
+    330,
+    925,
+    385
+   ],
+   "pxWhereAMovedTriangleIsOurFrontBefore": 3963,
+   "after": 3972,
+   "beforeOrAfter": 3975,
+   "insideTheBox": 3975,
+   "outsideTheBox": 0,
+   "thosePxOwnBox": [
+    687,
+    332,
+    912,
+    364
+   ],
+   "outsideAt": []
+  },
+  "o2S.film.open.13.png.record.json at 13.3": {
+   "pxBox": [
+    562,
+    210,
+    1046,
+    320
+   ],
+   "pxWhereAMovedTriangleIsOurFrontBefore": 15567,
+   "after": 15578,
+   "beforeOrAfter": 15601,
+   "insideTheBox": 15601,
+   "outsideTheBox": 0,
+   "thosePxOwnBox": [
+    573,
+    214,
+    1025,
+    279
+   ],
+   "outsideAt": []
+  }
+ },
+ "bar5": {
+  "hisSeenPointsToOurTriangles": {
+   "reader": "brandons_file_against_a_head_by_part.py",
+   "readerSha256": "40516058006a5fb92f8f4cebd16261ff2d947a71da41bbe26fd997916c3464a8",
+   "timesTheMovedRowsWereHanded": 1,
+   "valuesRead": 163,
+   "valuesThatDiffer": 12,
+   "valuesThatDifferOutsideTheBrows": 0,
+   "differingByPart": {
+    "brows": 12
+   },
+   "differing": {
+    "brows": [
+     {
+      "at": "/parts/brows/greatest/mm",
+      "standing": 5.15,
+      "ruleN": 5.13
+     },
+     {
+      "at": "/parts/brows/greatest/px",
+      "standing": 8.78,
+      "ruleN": 8.76
+     },
+     {
+      "at": "/parts/brows/greatestAtMm/0",
+      "standing": 61.4,
+      "ruleN": 59.7
+     },
+     {
+      "at": "/parts/brows/greatestAtMm/1",
+      "standing": 31.6,
+      "ruleN": 33.1
+     },
+     {
+      "at": "/parts/brows/greatestAtMm/2",
+      "standing": 13.8,
+      "ruleN": 14.5
+     },
+     {
+      "at": "/parts/brows/median/mm",
+      "standing": 0.6,
+      "ruleN": 0.42
+     },
+     {
+      "at": "/parts/brows/median/px",
+      "standing": 1.02,
+      "ruleN": 0.71
+     },
+     {
+      "at": "/parts/brows/over1mm",
+      "standing": 4965,
+      "ruleN": 3425
+     },
+     {
+      "at": "/parts/brows/over1mmOnDraw/head",
+      "standing": 4965,
+      "ruleN": 3425
+     },
+     {
+      "at": "/parts/brows/over3mm",
+      "standing": 720,
+      "ruleN": 569
+     },
+     {
+      "at": "/parts/brows/p95/mm",
+      "standing": 3.11,
+      "ruleN": 2.8
+     },
+     {
+      "at": "/parts/brows/p95/px",
+      "standing": 5.3,
+      "ruleN": 4.78
+     }
+    ]
+   }
+  },
+  "ourPointsToHisNearestPoint": {
+   "reader": "head_against_brandons_file_by_part.py",
+   "readerSha256": "e805ea229c820aff4fec473bce670f7f35f5209191a4d0f2223448a12563fa7b",
+   "timesTheMovedRowsWereHanded": 2,
+   "valuesRead": 124,
+   "valuesThatDiffer": 10,
+   "valuesThatDifferOutsideTheBrows": 1,
+   "differingByPart": {
+    "not of a part": 1,
+    "brows": 9
+   },
+   "differing": {
+    "not of a part": [
+     {
+      "at": "/pointsSeenFromTheFront/head",
+      "standing": 7118,
+      "ruleN": 7117
+     }
+    ],
+    "brows": [
+     {
+      "at": "/states/rest/parts/brows/greatest/mm",
+      "standing": 0.61,
+      "ruleN": 0.79
+     },
+     {
+      "at": "/states/rest/parts/brows/greatest/px",
+      "standing": 1.04,
+      "ruleN": 1.36
+     },
+     {
+      "at": "/states/rest/parts/brows/greatestAtRestMm/0",
+      "standing": 40.1,
+      "ruleN": -60.4
+     },
+     {
+      "at": "/states/rest/parts/brows/greatestAtRestMm/1",
+      "standing": 21.8,
+      "ruleN": 26.4
+     },
+     {
+      "at": "/states/rest/parts/brows/greatestAtRestMm/2",
+      "standing": 16.6,
+      "ruleN": 12.2
+     },
+     {
+      "at": "/states/rest/parts/brows/median/mm",
+      "standing": 0.03,
+      "ruleN": 0.04
+     },
+     {
+      "at": "/states/rest/parts/brows/median/px",
+      "standing": 0.05,
+      "ruleN": 0.06
+     },
+     {
+      "at": "/states/rest/parts/brows/p95/mm",
+      "standing": 0.18,
+      "ruleN": 0.34
+     },
+     {
+      "at": "/states/rest/parts/brows/p95/px",
+      "standing": 0.3,
+      "ruleN": 0.57
+     }
+    ]
+   }
+  }
+ },
+ "bar7": "not counted: the rows read a drawing of a file in the page"
+}

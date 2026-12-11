@@ -130,3 +130,33 @@ Forecast, before the count:
 - STEP 4: values that differ outside the brows: 0 in both readers; the moved rows handed 1 time in each.
 If any of these reads otherwise I say it red first. Whatever it reads: nothing is built, no film byte changes, nothing is
 named, offered or placed.
+
+## 5:00 AM MT, Dec 11: job 1237 READ (140 s, disk low 2,715 MB). Two lines of my forecast are MISSED
+
+From ae0a93cca with 0 files differing; the standing raw film ecafd11e; rule N at 0.8, each move held to 3.24 mm, as float32
+holds it (the tool's own check against job 1236's line passed, or it would have stopped; cells 356, 68 again).
+
+Red first, what read otherwise than I forecast:
+- STEP 4, our points to his nearest point: ONE value outside the brows differs (I forecast 0). It is of no part:
+  /pointsSeenFromTheFront/head, 7,118 on the standing film and 7,117 with the moves (one point of the draw head fewer is
+  seen from the front). Which point: NOT counted. I do not rule whether it is of bar 5 as bar 5 is worded.
+- STEP 4, the same reader: the moved rows were handed 2 times (I forecast 1). STATED: job 1083 on the rough printed 2 for
+  this reader too; my forecast did not look at it. The other reader: 1 time.
+
+MEASURED (the tool's print, job_1237_...log):
+- STEP 2 (bar 4's last line by sums): 152 points' z differ from rest; 0 points' x or y differ; of the draw's 15,756 points and
+  26,531 triangles; the greatest move as float32 3.24 mm; the list's least and greatest that would change: 0 (greatest z
+  57.851 mm before and after). Forecast held.
+- STEP 3 (an UPPER count, not px over 8): 287 triangles have a corner moved by this rule. Px where such a triangle is our
+  front before or after: 3,975 at 26.3 (3,963 before, 3,972 after), all inside b4's box, 0 outside; those px' own box
+  687,332 to 912,364. At 13.3: 15,601 (15,567 before, 15,578 after), all inside, 0 outside; own box 573,214 to 1025,279.
+  Forecast held.
+- STEP 4 (bar 5), his seen points to our triangles: 163 values read, 12 differ, all the brows' own, 0 outside the brows.
+  The brows' own: over 3 mm 720 to 569; over 1 mm 4,965 to 3,425; greatest 5.15 to 5.13 mm; p95 3.11 to 2.8 mm; median 0.6
+  to 0.42 mm. (This reader's 720 is not the one page's 709: another reader's count; I do not lay them side by side.)
+- STEP 4 (bar 5), our points to his nearest point, at rest: 124 values read, 10 differ: 9 the brows' own and the 1 of no
+  part named above. The brows' own: greatest 0.61 to 0.79 mm; p95 0.18 to 0.34 mm; median 0.03 to 0.04 mm.
+
+By count, then, for rule N at 0.8 on the film: no value of ANY OTHER PART differs in either reader; one value of no part
+differs by 1 point. Still NOT read: px over 8, bar 7, the rows on both drawers, the long suite, the bytes of a file.
+Nothing is built; no film byte changes; nothing is named, offered or placed. The film's brows stay NOT MET by name.
