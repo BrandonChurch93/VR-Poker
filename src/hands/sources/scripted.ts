@@ -8,12 +8,13 @@ import type { Random, StreamState } from "../../core/random";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat, Vec3, World } from "../../core/world";
 import { bareSpotNear } from "../bare";
 import { gripFor } from "../grips";
-import { add, clamp01, cross, dist, dot, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
+import { add, clamp01, cross, dist, dot, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ, toRoom } from "../math";
 import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, pressPose, pullPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape } from "../port";
 import { BOUND, REACH, leanFor, rideShare } from "../reach";
-import { HAND, handPoints, jointsOf, qFacing } from "../skeleton";
+import { HAND, handPoints, jointsOf, pinchPointLocal, qFacing } from "../skeleton";
 import { elbowFor, shoulderOf } from "../sleeve";
+import { handsTuning } from "../tuning";
 
 /** One line of a script. Places on the table are [x, z] in room metres. */
 export type ScriptStep =
@@ -54,6 +55,13 @@ interface Phase {
   /** Set when the phase begins: the fingers the phase's way starts from (letGo: as the grip had them). */
   fingers?: { pinch: number; curl: FiveFingers };
   gaze?: Vec3;
+  /**
+   * SCRATCH TRIAL (the lead's B6132 (5), road (a)): the thing this phase is aimed at and where it lay when the phase
+   * was aimed. When the phase begins and the thing lies elsewhere, this phase and those after it go with it.
+   */
+  aims?: { thing: string; at: Vec3 };
+  /** SCRATCH TRIAL, road (a): the close of a take made by the one reach, which may come to the thing again, once. */
+  again?: boolean;
 }
 interface HandNow extends HandPose {
   holds: string | null;
@@ -337,7 +345,7 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
       eyesFirst(hand, shape.p),
       ...(over ? [reach(hand, s[hand].p, over), reach(hand, over.p, pose, { lift: 0.002, bow: [0, 0, 0] })] : [{ ...reach(hand, s[hand].p, asked), to: pose }]),
       pause(hand, stream.range(c.hands.motion.holdBeforeGrabSeconds[0], c.hands.motion.holdBeforeGrabSeconds[1])),
-      { hand, ticks: ticks(0.1), to: { ...pose, ...closed }, holds: shape.id, ease: "both" },
+      { hand, ticks: ticks(0.1), to: { ...pose, ...closed }, holds: shape.id, ease: "both", ...(over ? {} : { again: true, aims: { thing: shape.id, at: [shape.p[0], shape.p[1], shape.p[2]] as Vec3 } }) },
       pause(hand, c.hands.checks.blendInSeconds * (shape.flat ? 2 : 1)),
       // the settle: the hand gives a little under the new weight and comes back
       { hand, ticks: ticks(stream.range(0.1, 0.14)), to: { ...pose, ...closed, p: add(pose.p, scale(up, settle + 0.012)) }, ease: "both", bow: [stream.range(-0.002, 0.002), 0, stream.range(-0.002, 0.002)] },
@@ -615,9 +623,42 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
       s.phaseTick = 0;
       s.from = null;
     }
-    const ph = s.phases[0];
+    let ph = s.phases[0];
     if (ph) {
       const h = s[ph.hand];
+      // SCRATCH TRIAL (the lead's B6132 (5), road (a)). THE THING HAS MOVED PAST THE HAND'S REACH: the close of a
+      // one-reach take asks the port where the thing lies now; if the hands' own test (system.ts, grabReachM) would
+      // not give the hold from here, the hand comes to it again before it closes: straight up by the from-over
+      // height, across at that height, straight down. Once for a take. No draw from the stream.
+      if (s.phaseTick === 0 && ph.again && ph.aims && ph.to && typeof ph.holds === "string" && h.holds === null) {
+        const lies = port.shape(world, ph.holds);
+        const away = lies ? dist(toRoom({ p: h.p, q: h.q }, pinchPointLocal(ph.hand)), lies.p) - Math.max(lies.radius, lies.halfHeight) : 0;
+        if (lies && away > handsTuning.grabReachM) {
+          const step = sub(lies.p, ph.aims.at);
+          const up: Vec3 = [0, 2 * lies.halfHeight + TAKE_OVER_CLEAR_M, 0];
+          const open: HandPose = { ...ph.to, pinch: h.pinch, curl: h.curl };
+          // (its own copy of the place: the port's shape may hand the thing's own place, which moves under it)
+          const aims = { thing: ph.holds, at: [lies.p[0], lies.p[1], lies.p[2]] as Vec3 };
+          const moved = s.phases.map((later, i) => ({ ...later, ...(later.to ? { to: { ...later.to, p: add(later.to.p, step) } } : {}), ...(i === 0 ? { again: false, aims } : {}) }));
+          s.phases = [
+            { hand: ph.hand, ticks: ticks(0.28), to: { ...open, p: add(h.p, up) }, ease: "both" },
+            { hand: ph.hand, ticks: ticks(0.28), to: { ...open, p: add(add(ph.to.p, step), up) }, ease: "both", aims },
+            { hand: ph.hand, ticks: ticks(0.28), to: { ...open, p: add(ph.to.p, step) }, ease: "both", aims },
+            ...moved,
+          ];
+          ph = s.phases[0]!;
+        }
+      }
+      // SCRATCH TRIAL, road (a): a phase aimed at a thing goes with it when it begins, and so do those after it.
+      if (s.phaseTick === 0 && ph.aims && !ph.again) {
+        const lies = port.shape(world, ph.aims.thing);
+        const step = lies ? sub(lies.p, ph.aims.at) : null;
+        if (lies && step && Math.hypot(step[0], step[1], step[2]) > 1e-6) {
+          const thing = ph.aims.thing;
+          s.phases = s.phases.map((later) => ({ ...later, ...(later.to ? { to: { ...later.to, p: add(later.to.p, step) } } : {}), ...(later.aims && later.aims.thing === thing ? { aims: { thing, at: [lies.p[0], lies.p[1], lies.p[2]] as Vec3 } } : {}) }));
+          ph = s.phases[0]!;
+        }
+      }
       if (s.phaseTick === 0) {
         if (ph.fingers) {
           h.pinch = ph.fingers.pinch;
