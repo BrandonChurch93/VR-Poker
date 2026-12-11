@@ -617,3 +617,32 @@ ties though no row moves there (the weakness of B6221 (1)): no number forecast f
 WHAT IT RISKS, as said at 6:03 and 6:22 AM: the factors were chosen from counts on the line's own four reads; the check on
 two further reads tells little. What a reader sees at 1x: UNKNOWN. Cost: about 155 s (job 1242's), about 4 MB on /dev/shm,
 0 MB on /.
+
+## 7:14 AM MT, Dec 11: THE BUILD JOB BY x5 IS READ: five bars MET and the line MET on the scratch file, as the count foretold (job 1255, 156 s, disk 2,710 MB before and after)
+MEASURED from commit f986d2748 with 0 files differing (qh4/hairline_bars_on_the_written_file_x5_a8b7eb27.json,
+qh4/x5.rough.written_a8b7eb27.json, qh4/hairline_x5_float32.json and the job's log). The file: /dev/shm/t/x5.rough.glb, sha256
+a8b7eb27b0ff42ffec49d5959cb988d9a19e97e626cf486dd21918ca9e32884a, 3,550,244 B as the standing rough. It is in no commit, laid
+nowhere, named to no one but the lead, offered to no one.
+MISSES AND REDS FIRST: none on the five bars or the line. One thing I say beside the line, no part of it: at 13.3 the px
+where OURS stands nearer by over 1 mm read 6,525 against standing 6,500 (25 more, my subtraction); the sum is under.
+- The write: 36 rows named, 32 rows and 265 bytes differ (forecast: 32; not more than 384); every byte outside the head
+  draw's POSITION rows the same; the JSON part the same; the accessor's least and greatest stay. Indices, normals, shapes and
+  every other draw's places the same in both files.
+- Bar 1: his seen points over 3 mm 0; over 2 mm 742; the greatest 2.95 mm (standing 29; 1,231; 3.44 mm). MET.
+- Bars 2 and 3: 32 points at 29 places moved; outside the box 0; greatest move 1.419 mm (unrounded 1.419107 mm; bar 1.50);
+  142 triangles with a moved corner; 13 states read: places split 0, turned over 0, newly against their points' normals 0,
+  of area 0: 0. MET.
+- Bar 4: 26.3: 545; 1,089 (bar 554; 1,187). 13.3: 2,162; 3,166 (bar 2,209; 3,366). MET.
+- Bar 5: mirrored 26.3: 482; 1,195 (bar 482; 1,281): the first AT its bar, room 0. Mirrored 13.3: 1,909; 3,283 (bar
+  1,921; 3,488). MET.
+- THE LINE, over 1 mm either way (ours nearer; his nearer; the sums are mine): 26.3: 10,686 (2,055; 8,631) against 10,917;
+  13.3: 26,056 (6,525; 19,531) against 26,305; 26.3 mirrored: 10,055 (1,901; 8,154) against 10,197; 13.3 mirrored: 25,260
+  (5,836; 19,424) against 25,302. Under by 231; 249; 142; 42 (my subtraction). MET in each of the four reads.
+- His seen points over 1 mm: 14,663 (standing 15,223).
+Every number reads as the count of job 1245 foretold: count and file do not part on any bar or on the line.
+BY WHAT WAS WRITTEN BEFORE THE FILE: the five bars and the line are met ON THE SCRATCH FILE. That calls nothing MET for the
+unit and places nothing (B6096 (3)); the hairline stays NOT MET by name. The risks stand as written: the rule is fitted to
+the line's own four reads; room 0 on one cell of bar 5; 42 px on the line; what a reader sees at 1x UNKNOWN.
+NOT yet read on the file, next, one job at a time, reds by name: (a) the file's own bars and the parts by part (job 1257,
+the job file of 1243 with the names changed; forecast above); (b) the fit; (c) px over 8 on both drawers; (d) the unit rows;
+(e) the page's rows on both drawers.

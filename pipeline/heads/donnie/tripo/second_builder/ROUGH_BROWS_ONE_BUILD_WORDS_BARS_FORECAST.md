@@ -416,3 +416,25 @@ FORECAST:
 If the count meets: the rule is still fitted to its own line, three points still stand past his front (0.49, 0.98, 0.79 mm
 at s2), bar 7 and the px over 8 are unread. It is a count; NOT built; not offered; no further brow rule from me.
 Cost: about 192 s (job 1253's); 1 MB on /dev/shm; 0 MB on /.
+
+## 7:14 AM MT, Dec 11: job 1256 read (198 s; disk 2,710 MB before and after; 1 MB on /dev/shm): s2 HELD TO 2.99 MM MEETS BAR 4 BY VALUE; two px counts of my forecast missed by 1 and 2
+MEASURED as counts in memory from commit f986d2748 with 0 files differing (rough_brows_s2_held_to_2p99.job_1256.json; the log
+beside the job file). Not a file; not built; not offered.
+MISSES FIRST (both inside the room I wrote, both on HIS LEFT, where I foretold no change):
+1. The line, his left at 26.3: 1,695; I wrote "1,694 as s2 (I forecast no row of his left stands at the hold)". One px more
+   than s2; under standing's 1,750 by 55 (the tool's subtraction).
+2. Bar 3's cell, his left: 707; I wrote 705. Two more than s2; the bar is 790.
+HELD:
+1. Rows moved 34. The greatest move as float32 holds it, UNROUNDED: 2.989999950 mm; rows over 3 mm 0. BAR 4's greatest move
+   is met BY VALUE (bar: not over 3.00 mm). 0 rows whose x or y differ; 0 least or greatest of the list change.
+2. The line, his right: 1,171; 4,581 (standing 1,219; 4,771; under by 48; 190). His left at 13.3: 6,723 (standing 6,789).
+3. Bar 3's cell, his right 409 (bar 448). Bar 2: 0; 0 turned over in the seven states. Bar 6's counted line at 26.3: 525; 402.
+4. As float32 every count is the float64 count (13 of 13 lists the same). Places whose rows hold unlike z: 0.
+5. Bar 5: values that differ outside the brows: 2 and 2, each the two rank lines ("not of a part"); no value of another
+   part differs, by either reader (the reader of his points has the ties weakness; read by its rule).
+6. Px where a moved triangle is drawn outside b4's px box: 367 at 26.3; 1,462 at 13.3.
+7. Bars red by the count: none. By value, read by me from the unrounded line: none.
+WHERE s2 HELD TO 2.99 STANDS: by count it meets the line over 1 mm, bars 1, 2, 3, 6's counted lines, bar 4 by value and
+bar 5. UNREAD: bar 7 and the px over 8 (they need a still of a file). Three points stand past his front (2120, 2122, 2074
+times 2). It is fitted to its own line. It is a count. The ONE scratch build of the rough brows is unspent; no build comes
+of this without the lead's word. No further brow rule from me (B6233 (2)). The rough brows stay NOT MET by name.

@@ -1265,3 +1265,20 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
 - Line 2, rough hairline, and line 3, film brows: as in the section above; nothing changed.
 - Next from me, allowed by B6221 (1): a second reader of his points to ours that is stable under ties, a small tool, words
   and forecast pushed first, printed beside the sent reader; no bar reworded; no written count replaced.
+
+## 7:15 AM MT, Dec 11: after B6233 (6:54 AM): the x5 scratch build is read; s2 at 2.99 is counted; the second reader read the rough
+- B6233 (1), rough hairline: ONE build job by x5 is DONE (job 1255, 156 s). The scratch file /dev/shm/t/x5.rough.glb
+  (a8b7eb27, in no commit, named and offered to no one): five bars MET by value and the line over 1 mm MET in each of the
+  four reads, every number as the count of job 1245 (line under standing by 231; 249; 142; 42; one cell of bar 5 AT its bar).
+  That calls nothing MET for the unit (a scratch read). NEXT, one job at a time, reds by name: (a) the file's own bars and
+  the parts by part (job 1257, written, about 121 s); (b) the fit; (c) px over 8 on both drawers; (d) the unit rows; (e) the
+  page's rows on both drawers. The hairline stays NOT MET by name.
+- B6233 (2), rough brows: s2 held to 2.99 mm is COUNTED (job 1256, 198 s): bar 4 met by value (2.989999950 mm unrounded),
+  the line and the other counted bars met by count; his left reads 1 px and 2 cells more than s2. Not built; the ONE
+  scratch build of the brows is unspent; no further brow rule without the lead's word. NOT MET by name.
+  The tools' weakness, named: their "bars red" line reads the greatest move rounded to four places; read the unrounded line.
+- B6233 (3), the second reader (brandons_file_against_a_head_by_part_stable_under_ties.py): on the standing ROUGH its
+  forecast held (stable under a shuffle: 0 values differ; the sent rule: 18 differ; lids over 3 mm 17 ; 0, hairline 317 ;
+  141, ears 6,138 ; 5,782). COST MISSED: 663 s for the rough alone; I stopped the job in the film to keep B6233's order.
+  The FILM is not read by it and no JSON stands (printed lines alone, reader_ties/). No bar reworded; no count replaced.
+- B6233 (4): the film brows' count by place waits until (1) to (3) are mailed.

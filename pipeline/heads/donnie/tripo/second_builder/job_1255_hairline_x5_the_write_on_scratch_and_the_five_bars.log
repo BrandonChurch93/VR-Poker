@@ -1,0 +1,24 @@
+start 7:08:14 AM free 2710 MB rough 0ede6f9a his 0e612e02 QH4 places 6c061e9f
+points 36 ; named 4 ; keep their place bit for bit 32 ; move mm {'least': 0.0, 'greatest': 1.489, 'mean': 0.621} ; of like {'least': 0.024, 'greatest': 1.489, 'mean': 0.732} ; beside None
+points 36 ; named 1 ; keep their place bit for bit 35 ; move mm {'least': 0.0, 'greatest': 1.419, 'mean': 0.593} ; of like {'least': 0.0, 'greatest': 1.489, 'mean': 0.621} ; beside None
+points 36 ; named 2 ; keep their place bit for bit 34 ; move mm {'least': 0.0, 'greatest': 1.419, 'mean': 0.535} ; of like {'least': 0.0, 'greatest': 1.419, 'mean': 0.593} ; beside None
+x5 places 00a036bd
+rows named 36 ; rows whose bytes would differ 32 ; bytes that would differ 265 ; moves differ from the record by at most mm 0.0 ; move mm {'least': 0.0, 'greatest': 1.419, 'mean': 0.535} ; the accessor min and max stay
+no --out: NO file written; in 0ede6f9a
+rows named 36 ; rows whose bytes would differ 32 ; bytes that would differ 265 ; moves differ from the record by at most mm 0.0 ; move mm {'least': 0.0, 'greatest': 1.419, 'mean': 0.535} ; the accessor min and max stay
+WROTE /dev/shm/t/x5.rough.glb a8b7eb27 bytes 3550244 {'theJsonPart': True, 'everyByteOutsideTheHeadsPositionRows': True, 'bytesTheSameCount': True}
+written a8b7eb27 3550244 B; standing 3550244 B
+standing seat o2S.film.open.png.record.json at 26.3 ours nearer over 3 mm 554 ; his nearer over 3 mm 1187
+standing seat o2S.film.open.13.png.record.json at 13.3 ours nearer over 3 mm 2209 ; his nearer over 3 mm 3366
+standing seat o2S.film.open.png.record.json at 26.3 MIRRORED ours nearer over 3 mm 482 ; his nearer over 3 mm 1281
+standing seat o2S.film.open.13.png.record.json at 13.3 MIRRORED ours nearer over 3 mm 1921 ; his nearer over 3 mm 3488
+files: in 0ede6f9a trial a8b7eb27 ; points whose places differ 32 ; the same in both {'indices': True, 'normals': True, 'shapes': True, 'everyOtherDrawsPlaces': True, 'bytesTheSameCount': True, 'theJsonPart': True}
+seat o2S.film.open.png.record.json at 26.3 ours nearer over 3 mm 545 (standing 554 ); his nearer over 3 mm 1089 (standing 1187 )
+seat o2S.film.open.13.png.record.json at 13.3 ours nearer over 3 mm 2162 (standing 2209 ); his nearer over 3 mm 3166 (standing 3366 )
+seat o2S.film.open.png.record.json at 26.3 MIRRORED ours nearer over 3 mm 482 (standing 482 ); his nearer over 3 mm 1195 (standing 1281 )
+seat o2S.film.open.13.png.record.json at 13.3 MIRRORED ours nearer over 3 mm 1909 (standing 1921 ); his nearer over 3 mm 3283 (standing 3488 )
+bar 1 {'hisSeenPoints': 92432, 'medianMm': 0.49, 'p95Mm': 1.4, 'greatestMm': 2.95, 'over1mm': 14663, 'over2mm': 742, 'over3mm': 0} (standing {'hisSeenPoints': 92432, 'medianMm': 0.5, 'p95Mm': 1.45, 'greatestMm': 3.44, 'over1mm': 15223, 'over2mm': 1231, 'over3mm': 29} )
+bars 2 and 3 {'pointsMoved': 32, 'placesMoved': 29, 'outsideTheBox': 0, 'greatestMoveMm': 1.419, 'movesOver1p5Mm': 0, 'trianglesWithAMovedCorner': 142, 'statesRead': 13, 'placesSplit': 0, 'turnedOver': 0, 'newlyAgainstTheirPointsNormals': 0, 'ofArea0': 0, 'ofArea0Standing': 0}
+cells over standing []
+the five bars by value {'bar1': 'met', 'bar2': 'met', 'bar3': 'met', 'bar4': 'met', 'bar5': 'met'}
+bars exit 0 7:10:50 AM free 2710 MB

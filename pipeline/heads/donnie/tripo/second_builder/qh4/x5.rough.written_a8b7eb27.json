@@ -1,0 +1,38 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/hairline_places_of_a_record_into_a_scratch_copy_of_the_rough.py",
+ "says": "the rough hairline: rule x5's places written into a scratch copy of the standing rough; laid nowhere; named to no one",
+ "places": {
+  "file": "hairline_x5_float32.json",
+  "sha256": "00a036bd9515550f9432b7099fe91fd484943c97bb3185206b5bf2b563158c15",
+  "tool": "pipeline/heads/donnie/tripo/second_builder/hairline_a_float32_records_places_with_some_points_moves_times_a_factor.py"
+ },
+ "in": {
+  "path": "/dev/shm/t/w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "bytes": 3550244
+ },
+ "rowsNamedInTheRecord": 36,
+ "rowsWhoseBytesWouldDiffer": 32,
+ "bytesThatWouldDiffer": 265,
+ "movesDifferFromTheRecordByAtMostMm": 0.0,
+ "moveMm": {
+  "least": 0.0,
+  "greatest": 1.419,
+  "mean": 0.535
+ },
+ "accessorMinMaxSame": true,
+ "wrote": {
+  "path": "/dev/shm/t/x5.rough.glb",
+  "sha256": "a8b7eb27b0ff42ffec49d5959cb988d9a19e97e626cf486dd21918ca9e32884a",
+  "bytes": 3550244,
+  "byteSame": {
+   "theJsonPart": true,
+   "everyByteOutsideTheHeadsPositionRows": true,
+   "bytesTheSameCount": true
+  }
+ },
+ "checkout": {
+  "commit": "f986d27488aeab3025eb8142a0df0a875860783c",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
