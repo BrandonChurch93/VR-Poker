@@ -97,3 +97,20 @@ open hand's balls at the grasp's pose against the bottle's outline, as the shop'
   The way there is not summed. Whether the fist's fingers hold the roll is not summed.
 - The dart start at -0.1 mm against the glass: the sheet cannot reckon it; I hold neither that start's seed
   nor the glass's and the dart's places on it. UNKNOWN which ball.
+
+## THE LEFT HAND'S PINCH AT THE FLARE, BY TURN; AND THE THREE DARTS. BY THE SAME SHEET, 09:22 MT
+- The left hand's pinch at the flare, turned about the flare (to the player's right is +): grip point to the
+  bottle | least ball (the open thumb's tip throughout) | the line from the shoulder to the wrist to the bottle:
+  -30 deg: 112.4 | -7.1 | 120.7.   -15: 115.7 | -9.2 | 137.4.   0, today: 117.5 | -6.2 | 151.8.
+  +10: 117.9 | -1.8 | 160.0.   +20: 117.6 | +3.9 | 166.9.   +30: 116.6 | +10.5 | 172.6.
+  So a left hand turned 14 degrees or more to the player's right has every ball out of the bottle's outline
+  with the grip point still 26 mm outside the round; the source's own keep-off (10 mm, scripted.ts 583) is
+  met near 30 degrees. This is (FS2) for the left hand, a turn of the grasp the source does today for a
+  stack alone (scripted.ts 667). Not opened.
+- The three darts of one order lie 20 mm apart along the order's own x (bought.ts 51, 238-242): on the first
+  place, turn 0, at x = 0.20, 0.22, 0.24, z = 0.15. Grip point to the bottle | least ball:
+  right hand: 106.6 | +9.5.   88.3 | -8.2.   70.8 | -23.7 (the little finger's knuckle each time).
+  left hand: 167.5 | +43.7.   148.9 | +24.7.   130.7 | +6.0 (the thumb's tip).
+  So for the right hand the dart nearest the player's left is outside the round and clear; the middle one and
+  the one nearest the bottle are inside the round with a knuckle in the bottle's outline. The left hand is
+  outside and clear for all three. The shop's print takes the order's first id, which is the dart at 0.20.

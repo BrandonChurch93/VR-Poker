@@ -144,3 +144,17 @@ def depth(fn,c):
     d=fn(c)-ctr; dist=np.hypot(d[1],d[2]) if abs(d[0])<=0.035 else np.hypot(np.hypot(d[1],d[2]),abs(d[0])-0.035); return round(float(r+0.0095-dist)*1000,1)
 print('depth in the roll at the stand-in grip curls', [(n,c,depth(fn,c)) for (n,fn),c in zip(fns,(0.5,1.0,1.0,0.705,1.0))])
 print('depth at the fist curls of the closing', [(n,c,depth(fn,c)) for (n,fn),c in zip(fns,(0.6,0.9,0.9,0.9,0.9))])
+print('--- left hand pinch at the flare by turn (positive: fingers swung to the player right): grip-bottle, least ball; and the line shoulder-wrist')
+def lturn(side,k,deg):
+    global frame
+    frame=lambda s,tg: frame_turn(s,tg,math.radians(deg))
+    w,bs=balls(side,out[side][0],places[k]); R=R3(side,places[k]); g=w+R@G; frame=_frame
+    res=sorted([(float(np.hypot(c[0]-B[0],c[2]-B[1])*1000-46.0-r),n) for n,c,r in bs])
+    s=(0.2 if side=='right' else -0.2,0.9)
+    return round(float(np.hypot(g[0]-B[0],g[2]-B[1])*1000),1), round(res[0][0],1), res[0][1], round(seg(s,(w[0],w[2]),B),1)
+for deg in (-60,-45,-30,-20,-15,-10,-5,0,5,10,20,30):
+    print(deg, lturn('left','flare',deg))
+print('--- the three darts of the first place (0.22, 0.15), turn 0, 20 mm apart along x: grip-bottle, least ball')
+for x in (0.20,0.22,0.24):
+    places['d']=(x,0.15)
+    print(x, 'right', lturn('right','d',0)[:3], 'left', lturn('left','d',0)[:3])
