@@ -1,0 +1,15 @@
+c102shares, WORDS AND FORECAST, written 5:26:42 AM MT Dec 11 (clock read), before the run. A read at rest of c102's kept print (B6168 (3): makes
+nothing, draws nothing, steps no knob, changes no file). No second draw.
+WHY: c102's page D2: my share rule did not hold; the page's flat pictures do not come out at 255. MEASURED since (git cat-file of bcbbbe7c's
+  src/capture/api.ts lines 796 to 800, src/core/sampler.ts lines 83 to 106, config/look.json, config/showcase.json): every still ends in the
+  grade's quad: exposure over 0.6, the ACES fit, the gain 1.13 0.93 0.93, then sRGB; film sums 16 samples a px in linear light before it.
+  Those files are not mine; I read them and touch none.
+WHAT IT DOES: lays that grade over flat colours in python. For each of the 33 px it finds the split of 16 samples among tooth, skin and hollow
+  whose graded colour stands nearest the parts' three channels and the outline picture's Lum, and prints the nearest and the next nearest
+  with their misses.
+THE CHECK, seen first: flat white through the grade must print 239 219 219 within 1 a channel, as the page printed at 23 px. If it fails,
+  no share is printed and I say so and stop.
+FORECAST: the check holds. The 23 px with outline 0: skin 16 of 16, miss 1 or less. The 3 px at the picture's right (x 898 to 900): tooth
+  2 to 7 sixteenths, skin the rest, hollow 0 or 1. The 7 inside: tooth 7 to 15 sixteenths, hollow most of the rest, skin 0 to 2. The fit
+  within 4 of 255 at 28 or more of the 33.
+WHAT IT CANNOT SAY: why any px is dark; what a px would read without a paint. It lays nothing on any row. Row 1 stays RED.
