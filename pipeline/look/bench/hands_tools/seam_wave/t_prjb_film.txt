@@ -1,0 +1,3 @@
+posed against before: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest s
+after against before: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest s
+before against the build's held still: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest s

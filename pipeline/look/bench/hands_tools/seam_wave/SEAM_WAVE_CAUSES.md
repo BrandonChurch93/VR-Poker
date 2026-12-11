@@ -316,3 +316,37 @@ What it changes:
 3. With section 8: the build's read of -0.002 to -0.004 W is not the zero's wander (0.2 px = 0.001 W at most on its pairs). BY
    SUM it is in the corners as seen (-0.003 to -0.006 W by columns). That stays a sum until read (a) places the build's corners.
 What stays UNKNOWN: a second draw of one tree (none held); the build's rings by a still.
+
+## 10. Added 04:33 MT: read (a) (B6158 (4)): the seam build's corners placed in a still, frame 400, both tiers
+
+proj.mjs as it stands on be0330db checked out with nothing changed, one tier at a time; the tree back at ad2d9f1e, 0 changed.
+Forecast READ_A_FORECAST.md pushed first. Prints: t_prjb_rough.txt and t_prjb_film.txt (nulls), t_read_a_columns.txt
+(zero_stretch_c.py), t_read_a_zero.txt (zero_print_c.py). Disk: 5,045 MB before, 5,019 MB at the low, 5,031 MB after; then the
+read's own stills cleared (each equal to a held still at 0 px), the corners kept.
+
+| line | forecast | read | |
+|---|---|---|---|
+| (A1) nulls | 0 px | posed and after against before 0 px; before against the build's held still 0 px; both tiers | as forecast |
+| (A2) the arithmetic's placing against the still's, the hem's three rings | 0.6 px at most, median 0.2 at most | 0.04 to 0.08 px at most, median 0.01, four cuffs | as forecast |
+| (A3) the build moves those corners in the still | within 0.5 px of the arithmetic's | 3.27 px rough right, 4.92 rough left, 3.51 film right, 5.05 film left (arithmetic 3.24, 4.90, 3.52, 5.01) | as forecast |
+| (A4) the first row from the foot's ring by columns, the bar's four pairs | -0.0070 to -0.0011 W, within 0.0015 of the arithmetic's | -0.0031, -0.0025, -0.0046, -0.0055 W (arithmetic -0.0029, -0.0026, -0.0046, -0.0055) | as forecast |
+| (A5) the tool's zero by stretch against the still's rings | foot +0.5 to +2.5 px, lip -1.3 to -3.4 px, pairs within 0.5 px | foot +1.0 to +1.8, lip -1.8 to -2.9 on all 12; pairs -0.1, +0.1, -0.2, +0.1 px | as forecast |
+
+In the forecast I wrote 4.86 px for rough left's arithmetic; that was the foot's ring alone. Over the three rings it is 4.90.
+
+What it settles and what it does not:
+1. The build's change of what is seen at rest, now by corners placed in a still: the hem's rings move by up to 3.3 px (rough)
+   and 3.5 px (film) on the right cuff, 4.9 px and 5.1 px on the left, from the seat at frame 400. (My mail of 3:18 AM MT said
+   at most 3.4 px; the paper of 3:53 AM MT said 3.4 right and 5.0 left by sum.)
+2. Sections 8 and 9 stand on a still now, not on arithmetic: the build's corners give -0.0025 to -0.0055 W by columns on the
+   bar's four pairs, and the tool's zero wanders 0.1 to 0.2 px (0.001 W at most) on them. The read was -0.002 to -0.004 W.
+   With the zero's own shift taken off, the sum gives -0.0027, -0.0029, -0.0037, -0.0059 W against the read's -0.002, -0.003,
+   -0.003, -0.004 by the old tool: within 0.002 W.
+3. So the cause of the missed (SW2) forecast, as far as these reads carry: the hem is flat against the rows in the FILE along
+   the arm, but as SEEN the first row still lies 0.6 to 1.2 px nearer the foot's ring in the pair's outer stretch than in the
+   middle. On the page that is 0.27 to 0.28 mm (right) and 0.20 to 0.21 mm (left) of straight way, and on the left also the
+   view (2.48 to 2.52 px a mm in the middle against 2.43 to 2.44 at the last). I forecast 0.000 from the file's way along the
+   arm alone. Which of the page's draw and the file's form across the arm makes the 0.2 to 0.3 mm: UNKNOWN, not matched.
+4. Not settled: the standing left cuffs (the sum misses the read by 0.006 W with the zero's shift taken off); the four pairs
+   the bar does not read; a second draw of one tree.
+It calls no bar. (SW2) stays NOT MET by name.

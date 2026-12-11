@@ -1,0 +1,38 @@
+rough standing right first :  65 columns; zero -0.3 px from the found line; the lip's ring -1.9 px, the foot's ring +1.7 px from the zero | read twice: differs 0.0 px | print equals the held print: yes
+rough standing right middle:  59 columns; zero +0.1 px from the found line; the lip's ring -1.7 px, the foot's ring +1.8 px from the zero | read twice: differs 0.0 px | print equals the held print: yes
+rough standing right last  :  55 columns; zero +0.3 px from the found line; the lip's ring -2.2 px, the foot's ring +1.6 px from the zero | read twice: differs 0.0 px | print equals the held print: yes
+   rough standing right: the foot's place from the zero differs between the three stretches by 0.2 px = 0.0009 W; first less middle -0.1 px, last less middle -0.2 px
+rough standing left first :  58 columns; zero +0.3 px from the found line; the lip's ring -2.3 px, the foot's ring +2.1 px from the zero | read twice: differs 0.0 px | print equals the held print: yes
+rough standing left middle:  58 columns; zero +0.4 px from the found line; the lip's ring -2.6 px, the foot's ring +1.1 px from the zero | read twice: differs 0.0 px | print equals the held print: yes
+rough standing left last  :  65 columns; zero +3.0 px from the found line; the lip's ring -2.3 px, the foot's ring +1.6 px from the zero | read twice: differs 0.0 px | print equals the held print: yes
+   rough standing left: the foot's place from the zero differs between the three stretches by 0.9 px = 0.0042 W; first less middle +0.9 px, last less middle +0.5 px
+rough build right first :  66 columns; zero -1.0 px from the found line; the lip's ring -2.0 px, the foot's ring +1.7 px from the zero | read twice: differs 0.0 px | print equals the held print: yes
+rough build right middle:  58 columns; zero +0.2 px from the found line; the lip's ring -1.8 px, the foot's ring +1.8 px from the zero | read twice: differs 0.0 px | print equals the held print: yes
+rough build right last  :  55 columns; zero +0.4 px from the found line; the lip's ring -2.3 px, the foot's ring +1.2 px from the zero | read twice: differs 0.0 px | print equals the held print: yes
+   rough build right: the foot's place from the zero differs between the three stretches by 0.6 px = 0.0026 W; first less middle -0.1 px, last less middle -0.6 px
+rough build left first :  58 columns; zero +0.5 px from the found line; the lip's ring -2.6 px, the foot's ring +1.5 px from the zero | read twice: differs 0.0 px | print equals the held print: yes
+rough build left middle:  57 columns; zero +0.6 px from the found line; the lip's ring -2.4 px, the foot's ring +1.4 px from the zero | read twice: differs 0.0 px | print equals the held print: yes
+rough build left last  :  71 columns; zero +0.8 px from the found line; the lip's ring -2.9 px, the foot's ring +1.2 px from the zero | read twice: differs 0.0 px | print equals the held print: yes
+   rough build left: the foot's place from the zero differs between the three stretches by 0.3 px = 0.0015 W; first less middle +0.1 px, last less middle -0.2 px
+film standing right first :  61 columns; zero +0.3 px from the found line; the lip's ring -2.0 px, the foot's ring +1.6 px from the zero | read twice: differs 0.0 px | print equals the held print: yes
+film standing right middle:  60 columns; zero +1.3 px from the found line; the lip's ring -2.4 px, the foot's ring +1.1 px from the zero | read twice: differs 0.0 px | print equals the held print: yes
+film standing right last  :  55 columns; zero +0.5 px from the found line; the lip's ring -2.4 px, the foot's ring +1.3 px from the zero | read twice: differs 0.0 px | print equals the held print: yes
+   film standing right: the foot's place from the zero differs between the three stretches by 0.5 px = 0.0022 W; first less middle +0.5 px, last less middle +0.2 px
+film standing left first :  60 columns; zero +2.0 px from the found line; the lip's ring -2.0 px, the foot's ring +2.3 px from the zero | read twice: differs 0.0 px | print equals the held print: yes
+film standing left middle:  59 columns; zero -0.3 px from the found line; the lip's ring -2.5 px, the foot's ring +1.2 px from the zero | read twice: differs 0.0 px | print equals the held print: yes
+film standing left last  :  63 columns; zero +3.6 px from the found line; the lip's ring -2.8 px, the foot's ring +1.1 px from the zero | read twice: differs 0.0 px | print equals the held print: yes
+   film standing left: the foot's place from the zero differs between the three stretches by 1.2 px = 0.0052 W; first less middle +1.1 px, last less middle -0.1 px
+film build right first :  62 columns; zero +0.4 px from the found line; the lip's ring -2.5 px, the foot's ring +1.1 px from the zero | read twice: differs 0.0 px | print equals the held print: yes
+film build right middle:  58 columns; zero +1.4 px from the found line; the lip's ring -2.5 px, the foot's ring +1.1 px from the zero | read twice: differs 0.0 px | print equals the held print: yes
+film build right last  :  55 columns; zero -0.4 px from the found line; the lip's ring -2.2 px, the foot's ring +1.4 px from the zero | read twice: differs 0.0 px | print equals the held print: yes
+   film build right: the foot's place from the zero differs between the three stretches by 0.4 px = 0.0017 W; first less middle +0.1 px, last less middle +0.4 px
+film build left first :  57 columns; zero +1.7 px from the found line; the lip's ring -2.7 px, the foot's ring +1.5 px from the zero | read twice: differs 0.0 px | print equals the held print: yes
+film build left middle:  57 columns; zero -0.9 px from the found line; the lip's ring -2.9 px, the foot's ring +1.0 px from the zero | read twice: differs 0.0 px | print equals the held print: yes
+film build left last  :  68 columns; zero +2.5 px from the found line; the lip's ring -2.9 px, the foot's ring +1.1 px from the zero | read twice: differs 0.0 px | print equals the held print: yes
+   film build left: the foot's place from the zero differs between the three stretches by 0.5 px = 0.0024 W; first less middle +0.5 px, last less middle +0.1 px
+one stretch across the two stills (the build's less the standing tree's; the foot's place from the zero, px):
+   rough right: first -0.1, middle -0.0, last -0.4
+   rough left: first -0.5, middle +0.3, last -0.4
+   film right: first -0.5, middle -0.1, last +0.2
+   film left: first -0.8, middle -0.3, last -0.1
+   greatest 0.8 px, median of sizes 0.3 px
