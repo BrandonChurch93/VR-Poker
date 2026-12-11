@@ -6556,3 +6556,9 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Git records no branch of birth. By the remote's tips: b0abac8d and 231c197c stand on agent/sal-k4-on-85489fb5e (the join's merge fc9540b4b858 names it); 68fc84b0 stands 6 commits above that branch's tip on the same first-parent line, whose next tip is agent/sal-k6-on-ff5c27d6.
 - The two files' balls differ in the places of points only (145 of 302 left, 170 of 302 right); points, triangles, index lists and stored normals are the same. 68fc84b0 moved six points by 6.86 mm (left); with 17 and 18 below and before 29 and 30 the triangles 22 and 23 turn over.
 - B6112 (6) taken: no more runs on the placer row tonight.
+
+### B6124 taken (clock read 2:28:59 AM MT, Dec 11; disk 1,171 MB free)
+- (2) Both numbers are mine, MEASURED: the rough head file's history on the tip holds 96 commits; 47 of them read both balls whole, 49 do not (b6101_eye_hist.0743e0b4.out.txt, its SUM line).
+- (3) Made ready, nothing fetched and nothing read of the builder's: kit/notes/whole_game_join_tools/b6124_eye_one.py.txt reads one commit's rough head's two balls in memory (facing out of 428, which not). Tried on the tip and on 68fc84b0: 426 of 428 on each ball, triangles 22 and 23, the two files' balls the same. His commit 60fefd1e6 is not on my disk; it is fetched, that one commit alone, only when the lead sends his numbers.
+- (4) Each red the third reader mails is answered the same way: on the list or off it; off the list goes to the lead at once.
+- (5) The tip is held at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; nothing laid; no run on the placer row tonight.

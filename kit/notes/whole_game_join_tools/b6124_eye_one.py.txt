@@ -1,0 +1,27 @@
+# B6124 (3), made ready: the two balls of one commit's public/assets/men/sal-head.rough.glb, read once by my
+# reader, in memory: how many of each ball's triangles face out and which do not. By git alone: the blob is
+# written to /tmp, read, removed. No build, no draw, no checkout, no file of any tree changed.
+# usage: python3 eye_one.py <full commit> [<full commit to set beside it>]
+import sys
+src=open('/tmp/eye_hist/eye_two.py').read().split("W='b0abac8d")[0]
+exec(src)
+def facing(P,T):
+    c=mid(P); out=[]
+    for a,b,cc in T:
+        n=cross(sub(P[b],P[a]),sub(P[cc],P[a])); cen=sub([(P[a][k]+P[b][k]+P[cc][k])/3 for k in range(3)],c); out.append(dot(n,cen)>0)
+    return out
+got={}
+for c in sys.argv[1:]:
+    blob,size,b=balls(c); got[c]=b
+    print('commit %s | file blob %s, %d B | ball meshes %s'%(c,blob,size,sorted(b)))
+    for nm in sorted(b):
+        o=facing(b[nm]['P'],b[nm]['T'])
+        print('   %s: points %d, triangles %d; facing out %d of %d; not out %s'%(nm,len(b[nm]['P']),len(b[nm]['T']),sum(o),len(o),[t for t,x in enumerate(o) if not x]))
+if len(sys.argv)==3:
+    a,b=got[sys.argv[1]],got[sys.argv[2]]
+    print('the first against the second:')
+    for nm in sorted(a):
+        if nm not in b: print('   %s: not in the second'%nm); continue
+        mv=[(i,1000*math.dist(a[nm]['P'][i],b[nm]['P'][i])) for i in range(min(len(a[nm]['P']),len(b[nm]['P']))) if a[nm]['P'][i]!=b[nm]['P'][i]]
+        print('   %s: index lists equal %s; stored normals differ at %d points; points at another place %d of %d%s'%(nm,a[nm]['T']==b[nm]['T'],sum(1 for i in range(min(len(a[nm]['N']),len(b[nm]['N']))) if a[nm]['N'][i]!=b[nm]['N'][i]),len(mv),len(a[nm]['P']),(': '+', '.join('%d by %.3f mm'%(i,d) for i,d in mv[:12])+(' ...' if len(mv)>12 else '')) if mv else ''))
+print('blob left on disk:',os.path.exists(TMP))
