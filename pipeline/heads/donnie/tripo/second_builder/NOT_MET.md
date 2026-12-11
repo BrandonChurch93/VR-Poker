@@ -4284,3 +4284,38 @@ The check on the tool: the record WHOLE gives QH4's own numbers, each one. 36 po
 - No rule is worded yet. By the words of 5:55 PM (pushed 6:09 PM) the px toward his and from his are counted next on these three
   (job 1171, job 1162's tool unchanged): a factor is of use only if fewer px above the brows go from his than with QH4.
 A count, not a measurement of a file. No file written; nothing built; the ONE build unspent; no bar moved.
+
+## 6:20 PM MT, Dec 10: job 1171 read (327 s): with the 7 points' moves shortened fewer px above the brows go from his
+
+MEASURED by count in memory on the standing rough 0ede6f9a (job 1162's tool unchanged, on job 1170's three records;
+records `qh4/hairline_qh4_the_7_points_times_0p75_px_toward_his_by_part.json`, `_0p5_`, `_0p25_`, from commit 825086842,
+0 files differing). Px from the seat whose depth changes, toward his file against from it; seat reads 26.3; 13.3; 26.3
+mirrored; 13.3 mirrored.
+
+| by the other 28 points (above the brows) | QH4 | times 0.75 | times 0.5 | times 0.25 |
+|---|---|---|---|---|
+| over 0.25 mm, 26.3: toward / from | 1,228 / 1,334 | 1,245 / 1,249 | 1,258 / 1,144 | 1,245 / 969 |
+| over 0.25 mm, 13.3 | 1,424 / 3,321 | 1,492 / 2,965 | 1,564 / 2,569 | 1,494 / 1,849 |
+| over 0.25 mm, 26.3 mirrored | 1,169 / 1,305 | 1,179 / 1,230 | 1,186 / 1,135 | 1,162 / 928 |
+| over 0.25 mm, 13.3 mirrored | 1,423 / 3,428 | 1,473 / 3,101 | 1,545 / 2,700 | 1,456 / 2,024 |
+| over 1 mm, 26.3 | 173 / 303 | 121 / 217 | 84 / 57 | 82 / 55 |
+| over 1 mm, 13.3 | 638 / 995 | 411 / 610 | 171 / 29 | 162 / 21 |
+| over 1 mm, 26.3 mirrored | 187 / 285 | 155 / 192 | 89 / 53 | 88 / 50 |
+| over 1 mm, 13.3 mirrored | 599 / 977 | 462 / 586 | 154 / 46 | 148 / 38 |
+
+| by the temples' 8 points | QH4 | times 0.75 | times 0.5 | times 0.25 |
+|---|---|---|---|---|
+| over 0.25 mm, 26.3 | 815 / 142 | 814 / 142 | 814 / 141 | 814 / 138 |
+| over 0.25 mm, 13.3 | 3,403 / 553 | 3,404 / 549 | 3,404 / 546 | 3,406 / 532 |
+| over 0.25 mm, 26.3 mirrored | 871 / 123 | 858 / 113 | 855 / 109 | 851 / 108 |
+| over 0.25 mm, 13.3 mirrored | 3,544 / 510 | 3,509 / 480 | 3,481 / 465 | 3,474 / 456 |
+
+- Above the brows the px that go from his fall with each factor on all four seat reads; the px toward his stay within
+  1,162 to 1,564. At 0.5 and 0.25 more px over 1 mm go toward his than from it on all four (QH4: fewer on all four). At
+  13.3 the px over 0.25 mm still go from his more than toward at every factor (at 0.25: 1,849 against 1,494; mirrored
+  2,024 against 1,456).
+- At the temples the counts stay as QH4's within 70 px (by my subtraction on the table: greatest 3,544 to 3,474).
+- So by B5863 (1) a further rule may be WORDED: its forecast by counts meets all five bars (job 1170). It is worded as
+  QH5 in ROUGH_HAIRLINE_ONE_BUILD_WORDS_BARS_FORECAST.md. No build before a ruling.
+A count, not a measurement of a file. What a reader sees: UNKNOWN without a file. No file written; nothing built; the ONE
+build unspent; no bar moved.

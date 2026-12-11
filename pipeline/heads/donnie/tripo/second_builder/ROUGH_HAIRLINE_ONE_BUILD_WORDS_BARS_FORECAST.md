@@ -158,3 +158,43 @@ MEASURED by count (tables in NOT_MET.md, section of 5:36 PM): above the brows th
 his: our place stood behind his and goes farther back (854 px at 26.3; 1,806 at 13.3; mirrored 871; 2,012); at the temples
 the px stood behind his and come nearer. 7 moved points take more px from his than toward in all four seat reads: 2550,
 2578, 3894, 3905, 4124, 4179, 4222. A list, not a rule.
+
+## Added 6:20 PM MT, Dec 10: rule QH5 WORDED (B5863 (1): its forecast by counts meets all five bars). No build before a ruling
+
+Rule QH5 is rule QH4 as worded above, and then ONE pass more:
+- each moved point whose px from the seats (depth changed over 0.25 mm) go FROM Brandon's file more than TOWARD it in all
+  four seat reads (26.3; 13.3; each mirrored) has its move multiplied by 0.5; the places are then held as a float32 file
+  holds them. By job 1163's count on QH4 those are 7 points: 2550, 2578, 3894, 3905, 4124, 4179, 4222 (none shares a place
+  with another moved point). The list is not counted again after the pass.
+The rough alone; the same 36 points at 33 places; toward Brandon's file (B970), not toward the film (B5258). No point
+added, no triangle added; normals, UV, paint, indices and shapes byte for byte (B4600, B4605); no film byte changes.
+The five bars are those of 4:12 AM AS THEY STAND; none is moved.
+
+FORECAST by counts in memory on the standing rough 0ede6f9a (jobs 1170 and 1171; not a measurement of a file):
+
+| bar | the bar (standing) | QH4 | QH5 |
+|---|---|---|---|
+| 1 his seen points over 3 mm; over 2 mm; greatest | 0; at most 1,231; at most 3.00 mm (29; 1,231; 3.44) | 0; 817; 2.81 | 0; 714; 2.81 |
+| 2 turned over; newly against normals; area 0; places split | 0; 0; 0; 0 | 0; 0; 0; 0 | 0; 0; 0; 0 |
+| 3 outside the box; greatest move | 0; at most 1.50 mm | 0; 1.489 | 0; 1.419 |
+| 4 seat 26.3; 13.3 (ours nearer; his nearer over 3 mm) | 554; 1,187; 2,209; 3,366 | 529; 1,095; 2,132; 3,187 | 538; 1,092; 2,149; 3,179 |
+| 5 mirrored | 482; 1,281; 1,921; 3,488 | 477; 1,214; 1,886; 3,362 | 482; 1,197; 1,905; 3,287 |
+
+Above the brows (the other 28 points), px toward his against from his: over 0.25 mm QH4 1,228 / 1,334 (26.3) and
+1,424 / 3,321 (13.3); QH5 1,258 / 1,144 and 1,564 / 2,569. Over 1 mm QH4 173 / 303 and 638 / 995; QH5 84 / 57 and 171 / 29.
+Mirrored likewise (table in NOT_MET.md, section of job 1171). At the temples QH5's counts are QH4's within 70 px.
+
+The risks of QH5, by number:
+- bar 5: the mirrored 26.3 cell stands AT its bar (482 against 482; room 0; QH4 has room 5). A written file is read by
+  the file reader before anything else; if a cell reads over its bar there the build is red and stops.
+- at 13.3 the px over 0.25 mm above the brows still go from his more than toward (2,569 against 1,564; mirrored 2,700
+  against 1,545).
+- the same factor at 0.25 reads fewer still from his (1,849 at 13.3) but leaves bar 1 at 2.99 mm against 3.00; at 0.75 the
+  mirrored cell has room 1 (481) and 2,965 px go from his at 13.3. One factor is worded, 0.5; the others stand as counts.
+- the cause why those 7 points' px go from his is UNKNOWN (job 1164: his far points above the brows pull out toward the
+  seat, 179 of 204).
+- what a reader sees is UNKNOWN without a file; a difference no reader sees at 1x is not a step (B3311).
+STATED: if the ONE build is given to the hairline, QH5 is the rule I would write rather than QH4, for the counts above
+the brows; the steps are those written for QH4 (the write, the file's own five bars, the fit, the gates and rows on both
+drawers beside the standing, the stills, the sheet by lot). The ONE build stays unspent; nothing is built without the
+lead's word.

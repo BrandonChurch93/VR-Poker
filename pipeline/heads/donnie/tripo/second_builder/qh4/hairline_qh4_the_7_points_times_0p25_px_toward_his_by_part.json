@@ -1,0 +1,343 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/hairline_px_toward_his_or_from_it_by_the_part_of_the_rule.py",
+ "says": "the rough hairline: QH4 with the 7 points' moves times 0p25: changed px from the seat toward Brandon's file or from it, by part; a count in memory, no head file written",
+ "checkout": {
+  "commit": "8250868429ef9e539b2f1e6d1b64d2f1058be73f",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f"
+ },
+ "in": {
+  "path": "/dev/shm/t/w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+ },
+ "places": {
+  "file": "hairline_qh4_the_7_points_times_0p25.json",
+  "sha256": "e046d0480e12e556961ca3fc37ba2427e9a8eed527451208c3676d5a6497123f"
+ },
+ "records": [
+  {
+   "file": "o2S.film.open.png.record.json",
+   "sha256": "8fe76d817f2966b94319b68d8bb3eca1039ee25570b50dd6913466f3db48a5b1"
+  },
+  {
+   "file": "o2S.film.open.13.png.record.json",
+   "sha256": "3b1c4b59d4efd404ae5773d4de6b0c652557137b112bad08e4777b4064f07d5c"
+  }
+ ],
+ "pointsMoved": 36,
+ "temples": [
+  2125,
+  2195,
+  3894,
+  3905,
+  3909,
+  4548,
+  4568,
+  6391
+ ],
+ "picture": [
+  1600,
+  900
+ ],
+ "fromTheSeat": {
+  "o2S.film.open.png.record.json at 26.3": {
+   "over 0.25 mm": {
+    "byTheTemplesPoints": {
+     "px": 952,
+     "towardHis": 814,
+     "fromHis": 138,
+     "inTheBoxPx": 494,
+     "inTheBoxTowardHis": 381,
+     "inTheBoxFromHis": 113
+    },
+    "byTheOtherPoints": {
+     "px": 2214,
+     "towardHis": 1245,
+     "fromHis": 969,
+     "inTheBoxPx": 2107,
+     "inTheBoxTowardHis": 1231,
+     "inTheBoxFromHis": 876
+    }
+   },
+   "over 1 mm": {
+    "byTheTemplesPoints": {
+     "px": 197,
+     "towardHis": 192,
+     "fromHis": 5,
+     "inTheBoxPx": 115,
+     "inTheBoxTowardHis": 113,
+     "inTheBoxFromHis": 2
+    },
+    "byTheOtherPoints": {
+     "px": 137,
+     "towardHis": 82,
+     "fromHis": 55,
+     "inTheBoxPx": 137,
+     "inTheBoxTowardHis": 82,
+     "inTheBoxFromHis": 55
+    }
+   },
+   "over 2 mm": {
+    "byTheTemplesPoints": {
+     "px": 134,
+     "towardHis": 130,
+     "fromHis": 4,
+     "inTheBoxPx": 72,
+     "inTheBoxTowardHis": 70,
+     "inTheBoxFromHis": 2
+    },
+    "byTheOtherPoints": {
+     "px": 43,
+     "towardHis": 34,
+     "fromHis": 9,
+     "inTheBoxPx": 43,
+     "inTheBoxTowardHis": 34,
+     "inTheBoxFromHis": 9
+    }
+   },
+   "over 5 mm": {
+    "byTheTemplesPoints": {
+     "px": 64,
+     "towardHis": 61,
+     "fromHis": 3,
+     "inTheBoxPx": 41,
+     "inTheBoxTowardHis": 40,
+     "inTheBoxFromHis": 1
+    },
+    "byTheOtherPoints": {
+     "px": 5,
+     "towardHis": 5,
+     "fromHis": 0,
+     "inTheBoxPx": 5,
+     "inTheBoxTowardHis": 5,
+     "inTheBoxFromHis": 0
+    }
+   }
+  },
+  "o2S.film.open.13.png.record.json at 13.3": {
+   "over 0.25 mm": {
+    "byTheTemplesPoints": {
+     "px": 3938,
+     "towardHis": 3406,
+     "fromHis": 532,
+     "inTheBoxPx": 2102,
+     "inTheBoxTowardHis": 1655,
+     "inTheBoxFromHis": 447
+    },
+    "byTheOtherPoints": {
+     "px": 3343,
+     "towardHis": 1494,
+     "fromHis": 1849,
+     "inTheBoxPx": 3343,
+     "inTheBoxTowardHis": 1494,
+     "inTheBoxFromHis": 1849
+    }
+   },
+   "over 1 mm": {
+    "byTheTemplesPoints": {
+     "px": 817,
+     "towardHis": 792,
+     "fromHis": 25,
+     "inTheBoxPx": 482,
+     "inTheBoxTowardHis": 465,
+     "inTheBoxFromHis": 17
+    },
+    "byTheOtherPoints": {
+     "px": 183,
+     "towardHis": 162,
+     "fromHis": 21,
+     "inTheBoxPx": 183,
+     "inTheBoxTowardHis": 162,
+     "inTheBoxFromHis": 21
+    }
+   },
+   "over 2 mm": {
+    "byTheTemplesPoints": {
+     "px": 543,
+     "towardHis": 520,
+     "fromHis": 23,
+     "inTheBoxPx": 296,
+     "inTheBoxTowardHis": 281,
+     "inTheBoxFromHis": 15
+    },
+    "byTheOtherPoints": {
+     "px": 104,
+     "towardHis": 101,
+     "fromHis": 3,
+     "inTheBoxPx": 104,
+     "inTheBoxTowardHis": 101,
+     "inTheBoxFromHis": 3
+    }
+   },
+   "over 5 mm": {
+    "byTheTemplesPoints": {
+     "px": 279,
+     "towardHis": 261,
+     "fromHis": 18,
+     "inTheBoxPx": 182,
+     "inTheBoxTowardHis": 171,
+     "inTheBoxFromHis": 11
+    },
+    "byTheOtherPoints": {
+     "px": 15,
+     "towardHis": 14,
+     "fromHis": 1,
+     "inTheBoxPx": 15,
+     "inTheBoxTowardHis": 14,
+     "inTheBoxFromHis": 1
+    }
+   }
+  },
+  "o2S.film.open.png.record.json at 26.3 MIRRORED": {
+   "over 0.25 mm": {
+    "byTheTemplesPoints": {
+     "px": 959,
+     "towardHis": 851,
+     "fromHis": 108,
+     "inTheBoxPx": 419,
+     "inTheBoxTowardHis": 340,
+     "inTheBoxFromHis": 79
+    },
+    "byTheOtherPoints": {
+     "px": 2090,
+     "towardHis": 1162,
+     "fromHis": 928,
+     "inTheBoxPx": 2066,
+     "inTheBoxTowardHis": 1159,
+     "inTheBoxFromHis": 907
+    }
+   },
+   "over 1 mm": {
+    "byTheTemplesPoints": {
+     "px": 355,
+     "towardHis": 308,
+     "fromHis": 47,
+     "inTheBoxPx": 187,
+     "inTheBoxTowardHis": 160,
+     "inTheBoxFromHis": 27
+    },
+    "byTheOtherPoints": {
+     "px": 138,
+     "towardHis": 88,
+     "fromHis": 50,
+     "inTheBoxPx": 124,
+     "inTheBoxTowardHis": 87,
+     "inTheBoxFromHis": 37
+    }
+   },
+   "over 2 mm": {
+    "byTheTemplesPoints": {
+     "px": 70,
+     "towardHis": 70,
+     "fromHis": 0,
+     "inTheBoxPx": 44,
+     "inTheBoxTowardHis": 44,
+     "inTheBoxFromHis": 0
+    },
+    "byTheOtherPoints": {
+     "px": 55,
+     "towardHis": 32,
+     "fromHis": 23,
+     "inTheBoxPx": 46,
+     "inTheBoxTowardHis": 32,
+     "inTheBoxFromHis": 14
+    }
+   },
+   "over 5 mm": {
+    "byTheTemplesPoints": {
+     "px": 32,
+     "towardHis": 32,
+     "fromHis": 0,
+     "inTheBoxPx": 26,
+     "inTheBoxTowardHis": 26,
+     "inTheBoxFromHis": 0
+    },
+    "byTheOtherPoints": {
+     "px": 14,
+     "towardHis": 2,
+     "fromHis": 12,
+     "inTheBoxPx": 11,
+     "inTheBoxTowardHis": 2,
+     "inTheBoxFromHis": 9
+    }
+   }
+  },
+  "o2S.film.open.13.png.record.json at 13.3 MIRRORED": {
+   "over 0.25 mm": {
+    "byTheTemplesPoints": {
+     "px": 3930,
+     "towardHis": 3474,
+     "fromHis": 456,
+     "inTheBoxPx": 1703,
+     "inTheBoxTowardHis": 1373,
+     "inTheBoxFromHis": 330
+    },
+    "byTheOtherPoints": {
+     "px": 3480,
+     "towardHis": 1456,
+     "fromHis": 2024,
+     "inTheBoxPx": 3480,
+     "inTheBoxTowardHis": 1456,
+     "inTheBoxFromHis": 2024
+    }
+   },
+   "over 1 mm": {
+    "byTheTemplesPoints": {
+     "px": 1481,
+     "towardHis": 1271,
+     "fromHis": 210,
+     "inTheBoxPx": 788,
+     "inTheBoxTowardHis": 666,
+     "inTheBoxFromHis": 122
+    },
+    "byTheOtherPoints": {
+     "px": 186,
+     "towardHis": 148,
+     "fromHis": 38,
+     "inTheBoxPx": 186,
+     "inTheBoxTowardHis": 148,
+     "inTheBoxFromHis": 38
+    }
+   },
+   "over 2 mm": {
+    "byTheTemplesPoints": {
+     "px": 303,
+     "towardHis": 299,
+     "fromHis": 4,
+     "inTheBoxPx": 195,
+     "inTheBoxTowardHis": 192,
+     "inTheBoxFromHis": 3
+    },
+    "byTheOtherPoints": {
+     "px": 110,
+     "towardHis": 100,
+     "fromHis": 10,
+     "inTheBoxPx": 110,
+     "inTheBoxTowardHis": 100,
+     "inTheBoxFromHis": 10
+    }
+   },
+   "over 5 mm": {
+    "byTheTemplesPoints": {
+     "px": 141,
+     "towardHis": 138,
+     "fromHis": 3,
+     "inTheBoxPx": 121,
+     "inTheBoxTowardHis": 118,
+     "inTheBoxFromHis": 3
+    },
+    "byTheOtherPoints": {
+     "px": 14,
+     "towardHis": 4,
+     "fromHis": 10,
+     "inTheBoxPx": 14,
+     "inTheBoxTowardHis": 4,
+     "inTheBoxFromHis": 10
+    }
+   }
+  }
+ }
+}
