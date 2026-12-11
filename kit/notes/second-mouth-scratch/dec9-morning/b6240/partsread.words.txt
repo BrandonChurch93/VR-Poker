@@ -1,0 +1,19 @@
+Written 7:22:56 AM MT Dec 11 (clock read).
+partsread, WORDS AND FORECAST, before the read. Not opened by a ruling: it is the default I named as NEXT in Mail 449,
+taken because I do not stand (rule 7). A read at rest (B6168 (3)): it makes, draws, steps and changes nothing.
+WHAT IT IS: I read my own test's copy /tmp/l41/mouthpage.ts (bcbbbe7c) with grep and sed. No process of the game runs.
+  No test file is opened for writing (B6025, B6155). No draw (B6240 (2): no second draw without the lead's word).
+WHAT IT ASKS, from c105's print (over the lower teeth's node the parts' picture reads R 162 to 213, G 219 to 220, B 219):
+  Q1 how the parts' picture colours the two teeth nodes: which lines, which material, which colour numbers.
+  Q2 whether any line could mix another colour into a teeth px (a blend, a see-through setting, more samples than one to a px,
+     a tone step, a second pass).
+  Q3 which of the 16 rows read the parts' picture's codes, and which of them count on code 3 (cyan, the lower teeth).
+WEAKNESS, said first: a read of the lines says what the page asks the card to do, not what the card drew. It can name a
+  line that could give R 162; it cannot measure that the line does. That would take a draw, which is not opened.
+FORECAST:
+  R1 the lower teeth's node is given a flat cyan with R 0 in the test's own lines (as line 430 reads).
+  R2 more likely than not a line is found that can mix skin white into the teeth px (see-through or a mix of samples).
+     If none is found, the why stays UNKNOWN and I say so.
+  R3 at least one of the 16 rows counts on code 3; more likely than not it is none of the eight red rows.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+  0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
