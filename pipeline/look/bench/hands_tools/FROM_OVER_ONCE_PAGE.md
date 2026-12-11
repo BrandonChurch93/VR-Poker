@@ -89,3 +89,7 @@ his stand-in from over 0 and 0; least margin 1.7 mm)
 ## 5. What I need to make the bands into counts (asked of the lead)
 
 His stand-in's commit by its full name, or its lines of scripted.ts; and the prints the lead has asked of him.
+
+## SET RIGHT, 08:04 MT (the lines above stand as written)
+- scripted.ts, why not the roll and the keys: the comment's lines are 391 to 393, not 390 to 393. The other line
+  numbers of this page were read again after the push and hold.
