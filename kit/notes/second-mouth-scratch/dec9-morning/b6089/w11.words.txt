@@ -1,0 +1,29 @@
+w11, words and forecast before the make. The second mouth's builder, Dec 11, 2026. By B6089 (5): one more make on scratch, one knob, named, offered and placed to no one.
+THE ONE THING CHANGED from the base, named: pipeline/mouth/fit/donnie.json, upperRowWideIn.film.mouthSmileLeft 1.19 -> 1.11 (fit 6f35b0bf -> the hash in the chain's print).
+  The same knob as the trial w13 (1.07), at two thirds of its step. mouthSmileRight stays 1.19. The head's file is not touched.
+WHY 1.11: a straight line through the two draws (the base and w13, both MEASURED) says row 12's right end holds (floor 0.637) for his left at 1.102 or over, and row 13's
+  right dark is met (0.128) for 1.108 or under. 1.11 keeps the green reading green by the line (0.640), which B6089 (5) asks of a make after the trial.
+  1.07 to 1.10 are on paper and not made: by the line row 12's right end is red there.
+WHAT IT CAN AND CANNOT BUY: a third point on the line. No row is forecast to turn green: row 13 stays RED on its width.
+ONE MAKE, ONE DRAW, the watcher, the floors: as w13 (w11_chain.sh is w13_chain.sh with the names changed).
+DISK FORECAST: lowest at least 3,200 MB (w13's draw took 146 MB at its peak from 3,389; MEASURED by its watcher).
+FORECAST, the 16 film rows, by the line through the base and w13 (two thirds of w13's change), base -> w13 in brackets:
+  1 RED: between 33 and 41 px, the tallest run between 5 and 17 px: a guess, the line is not to be trusted on a count that grew by one tall run. [33 -> 41]
+  2 green.
+  3 green: 0.823 and 0.694 (bars 0.84 and 0.72). [0.827, 0.701 -> 0.821, 0.691]
+  4 green: level run 13.
+  5 RED at both: 0.755 and 0.788 (bars 0.61 and 0.76). [0.756, 0.805 -> 0.755, 0.779]
+  6 green: 0.736 and 0.561 (bars 0.78 and 0.75). [0.736, 0.614 -> 0.736, 0.535]
+  7 RED: 1.057 against 0.986 within 0.05. [1.058 -> 1.056]
+  8 RED: 1.064, the same.
+  9 RED at both: 0.715 and 0.775. [0.712, 0.805 -> 0.716, 0.76]
+ 10 green: 6 low points (the bar's lower edge; held at 1.07).
+ 11 green: 0 and 0.
+ 12 RED at the left (0.671); the right end 0.640 against the floor 0.637: HOLDS by 0.003, near the bar's edge. [0.673, 0.668 -> 0.67, 0.626]
+ 13 RED: the left dark 0.076 met; the right dark 20.0 px of about 157.3: 0.127 against 0.128, at the bar's edge, called neither way; the row about 125.5 px: 0.797, MISSED.
+    [0.076, 0.096, 0.828 -> 0.076, 0.143, 0.781]
+ 14 green: 0 px.
+ 15 RED: 38 and 27, the same.
+ 16 green.
+  THE SUM forecast: 8 failed | 8 passed. No green reading forecast to turn red; one stands 0.003 from its bar (row 12's right end).
+AFTER: every row beside this forecast, red first, the misses named. Nothing of it is carried, placed, named or offered.
