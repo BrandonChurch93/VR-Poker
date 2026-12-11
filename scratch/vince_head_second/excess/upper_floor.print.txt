@@ -1,0 +1,191 @@
+upper_floor.print.txt: the print of upper_floor.py, a read by files of how bright the px are that the reader of record counts as upper lip (bars U1, U2, U3; line 11 of my NOT MET table) on 21 held seat rest stills; no make, no draw, no build, nothing placed, named or laid; it rules nothing, HAS NO BAR and moves none; no row of record is reworded by it. No line of the tool's output is cut. No word is said on how a still reads to the eye.
+written 5:13:47 PM MT, Dec 10, 2026, by /root/vince_head_second; the tool (its recipe written before any brightness of these px was read) pushed to scratch before its run; run from the clone under ulimit -v 3000000: exit 0 started 5:13:10 PM ended 5:13:16 PM; stderr 0 B; lines of output 132
+IN SHORT (each MEASURED by this run, read from the lines below):
+  - this tool's heights against the reader's printed UPPER LIP px, 40 columns: EQUAL on 21 of 21 stills.
+  - the fifth make's rough, seven rests together: under the floor 218 of 219 (the px counted by test, the 28 columns free of the stick; the floor of a column: half way between L at the line's px and the mean L of its 3 skin rows over).
+  - the lines (a) of the fifth make's rough, whole (P10, P00, C, P20, B25, B00, bare in that order):
+        (a) the px counted by test, the 28 columns: 28 px, under the floor 28; L as a share of the skin's: least 0.02, middle 0.09, greatest 0.36
+        (a) the px counted by test, the 28 columns: 35 px, under the floor 35; L as a share of the skin's: least 0.02, middle 0.06, greatest 0.62
+        (a) the px counted by test, the 28 columns: 26 px, under the floor 25; L as a share of the skin's: least 0.03, middle 0.12, greatest 0.52
+        (a) the px counted by test, the 28 columns: 28 px, under the floor 28; L as a share of the skin's: least 0.03, middle 0.09, greatest 0.35
+        (a) the px counted by test, the 28 columns: 31 px, under the floor 31; L as a share of the skin's: least 0.02, middle 0.07, greatest 0.36
+        (a) the px counted by test, the 28 columns: 27 px, under the floor 27; L as a share of the skin's: least 0.03, middle 0.10, greatest 0.50
+        (a) the px counted by test, the 28 columns: 44 px, under the floor 44; L as a share of the skin's: least 0.02, middle 0.07, greatest 0.59
+  - the lines (a) of the placed pair's rough, whole (same order):
+        (a) the px counted by test, the 28 columns: 3 px, under the floor 3; L as a share of the skin's: least 0.65, middle 0.66, greatest 0.67
+        (a) the px counted by test, the 28 columns: 4 px, under the floor 4; L as a share of the skin's: least 0.62, middle 0.64, greatest 0.65
+        (a) the px counted by test, the 28 columns: 3 px, under the floor 3; L as a share of the skin's: least 0.70, middle 0.71, greatest 0.71
+        (a) the px counted by test, the 28 columns: 3 px, under the floor 3; L as a share of the skin's: least 0.67, middle 0.69, greatest 0.69
+        (a) the px counted by test, the 28 columns: 3 px, under the floor 3; L as a share of the skin's: least 0.66, middle 0.67, greatest 0.67
+        (a) the px counted by test, the 28 columns: 3 px, under the floor 3; L as a share of the skin's: least 0.64, middle 0.64, greatest 0.65
+        (a) the px counted by test, the 28 columns: 14 px, under the floor 11; L as a share of the skin's: least 0.46, middle 0.68, greatest 0.76
+  - the lines (a) of the placed pair's film, whole (same order):
+        (a) the px counted by test, the 28 columns: 4 px, under the floor 1; L as a share of the skin's: least 0.69, middle 0.72, greatest 0.80
+        (a) the px counted by test, the 28 columns: 4 px, under the floor 2; L as a share of the skin's: least 0.67, middle 0.70, greatest 0.78
+        (a) the px counted by test, the 28 columns: 3 px, under the floor 0; L as a share of the skin's: least 0.74, middle 0.76, greatest 0.77
+        (a) the px counted by test, the 28 columns: 3 px, under the floor 0; L as a share of the skin's: least 0.72, middle 0.73, greatest 0.75
+        (a) the px counted by test, the 28 columns: 3 px, under the floor 1; L as a share of the skin's: least 0.70, middle 0.72, greatest 0.74
+        (a) the px counted by test, the 28 columns: 4 px, under the floor 2; L as a share of the skin's: least 0.66, middle 0.70, greatest 0.78
+        (a) the px counted by test, the 28 columns: 19 px, under the floor 17; L as a share of the skin's: least 0.45, middle 0.66, greatest 0.71
+  - side by side (no bar), the tool's own lines whole:
+  ===== SIDE BY SIDE (no bar; the reader's own | with the floor): columns with none of the 28, the middle of the 28, none of the 11 middle; and the px counted by test that stand under the floor, of how many
+     the fifth make's rough  P10  | none  7 | 25 ; middle 2.0 | 0.0 ; middle 11 none  0 | 11 ; under the floor  28 of  28
+     the fifth make's rough  P00  | none  5 | 27 ; middle 2.0 | 0.0 ; middle 11 none  0 | 11 ; under the floor  35 of  35
+     the fifth make's rough  C    | none  7 | 25 ; middle 2.0 | 0.0 ; middle 11 none  0 | 11 ; under the floor  25 of  26
+     the fifth make's rough  P20  | none  7 | 26 ; middle 2.0 | 0.0 ; middle 11 none  0 | 11 ; under the floor  28 of  28
+     the fifth make's rough  B25  | none  7 | 25 ; middle 2.0 | 0.0 ; middle 11 none  0 | 11 ; under the floor  31 of  31
+     the fifth make's rough  B00  | none  6 | 26 ; middle 2.0 | 0.0 ; middle 11 none  0 | 11 ; under the floor  27 of  27
+     the fifth make's rough  bare | none  5 | 24 ; middle 3.0 | 0.0 ; middle 11 none  0 | 11 ; under the floor  44 of  44
+     the placed pair's rough P10  | none 25 | 28 ; middle 0.0 | 0.0 ; middle 11 none 11 | 11 ; under the floor   3 of   3
+     the placed pair's rough P00  | none 24 | 28 ; middle 0.0 | 0.0 ; middle 11 none 11 | 11 ; under the floor   4 of   4
+     the placed pair's rough C    | none 25 | 28 ; middle 0.0 | 0.0 ; middle 11 none 11 | 11 ; under the floor   3 of   3
+     the placed pair's rough P20  | none 25 | 28 ; middle 0.0 | 0.0 ; middle 11 none 11 | 11 ; under the floor   3 of   3
+     the placed pair's rough B25  | none 25 | 28 ; middle 0.0 | 0.0 ; middle 11 none 11 | 11 ; under the floor   3 of   3
+     the placed pair's rough B00  | none 25 | 28 ; middle 0.0 | 0.0 ; middle 11 none 11 | 11 ; under the floor   3 of   3
+     the placed pair's rough bare | none 18 | 23 ; middle 0.0 | 0.0 ; middle 11 none  9 | 11 ; under the floor  11 of  14
+     the placed pair's film  P10  | none 24 | 25 ; middle 0.0 | 0.0 ; middle 11 none 11 | 11 ; under the floor   1 of   4
+     the placed pair's film  P00  | none 24 | 26 ; middle 0.0 | 0.0 ; middle 11 none 11 | 11 ; under the floor   2 of   4
+     the placed pair's film  C    | none 25 | 25 ; middle 0.0 | 0.0 ; middle 11 none 11 | 11 ; under the floor   0 of   3
+     the placed pair's film  P20  | none 25 | 25 ; middle 0.0 | 0.0 ; middle 11 none 11 | 11 ; under the floor   0 of   3
+     the placed pair's film  B25  | none 25 | 26 ; middle 0.0 | 0.0 ; middle 11 none 11 | 11 ; under the floor   1 of   3
+     the placed pair's film  B00  | none 24 | 26 ; middle 0.0 | 0.0 ; middle 11 none 11 | 11 ; under the floor   2 of   4
+     the placed pair's film  bare | none 12 | 22 ; middle 2.0 | 0.0 ; middle 11 none  7 |  9 ; under the floor  17 of  19
+  - so, by the lines above and as a count that rules nothing: with the fifth make the px the reader counts as upper lip by its test stand at a middle of
+    0.07 to 0.12 of the skin's brightness (least 0.02, greatest 0.36 to 0.59 by rest), and all but one of them stand under the floor; in the placed
+    pair's stills the few px so counted stand at 0.46 to 0.80 of the skin's brightness. With the floor beside the reader's own recipe the fifth make
+    reads none in 24 to 27 of the 28 columns, a middle of 0.0, and none in 11 of the 11 middle columns at every rest.
+  - WHAT THIS DOES NOT SAY: the rows of record U1, U2, U3 stand as the reader of record printed them and as mailed (the bars' words are not touched);
+    the floor is no bar and was ruled by no one; the approved copy is not read here, so how bright the copy's upper lip px stand is UNKNOWN by this print.
+===== THE TOOL'S OUTPUT, WHOLE
+upper_floor.py: the reader /tmp/vh/ulrow/lips_rest_outline.py, sha256 b984e1432d09c6e7a507bea825230d2b9998ec18c747fc12a26f012e5470a3e0, 5312 B
+===== the fifth make's rough
+   P10  /tmp/vh/linepaint5/J_P10_rough/vince_rough_seat_rest.png | sha256 996ee8d1eb88 | the line's row y 365 | this tool's heights against the reader's printed UPPER LIP px, 40 columns: EQUAL
+        (a) the px counted by test, the 28 columns: 28 px, under the floor 28; L as a share of the skin's: least 0.02, middle 0.09, greatest 0.36
+            the 1 px beside the line, the columns with a read: 21 px, under the floor 19; L as a share of the skin's: least 0.02, middle 0.09, greatest 1.41
+        (b) the reader's own  | none of the 28:  7 | middle of the 28: 2.0 | the 11 middle: none  0, middle 2.0 | x 624..651: 0 0 0 0 0 0 2 2 2 2 2 3 2 3 3 3 2 2 2 2 2 2 3 3 0 3 2 2
+            with the floor    | none of the 28: 25 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 1
+   P00  /tmp/vh/linepaint5/J_P00_rough/vince_rough_seat_rest.png | sha256 c64ba1cf292e | the line's row y 365 | this tool's heights against the reader's printed UPPER LIP px, 40 columns: EQUAL
+        (a) the px counted by test, the 28 columns: 35 px, under the floor 35; L as a share of the skin's: least 0.02, middle 0.06, greatest 0.62
+            the 1 px beside the line, the columns with a read: 23 px, under the floor 19; L as a share of the skin's: least 0.02, middle 0.08, greatest 1.38
+        (b) the reader's own  | none of the 28:  5 | middle of the 28: 2.0 | the 11 middle: none  0, middle 2.0 | x 624..651: 2 0 0 0 0 0 2 2 2 3 3 3 2 2 2 4 2 2 2 2 2 2 2 3 3 3 4 4
+            with the floor    | none of the 28: 27 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1
+   C    /tmp/vh/linepaint5/J_C_rough/vince_rough_seat_rest.png | sha256 7fe69310f8bb | the line's row y 365 | this tool's heights against the reader's printed UPPER LIP px, 40 columns: EQUAL
+        (a) the px counted by test, the 28 columns: 26 px, under the floor 25; L as a share of the skin's: least 0.03, middle 0.12, greatest 0.52
+            the 1 px beside the line, the columns with a read: 21 px, under the floor 17; L as a share of the skin's: least 0.03, middle 0.05, greatest 0.96
+        (b) the reader's own  | none of the 28:  7 | middle of the 28: 2.0 | the 11 middle: none  0, middle 2.0 | x 624..651: 0 0 0 0 0 0 3 3 4 2 2 2 4 2 2 2 2 2 1 2 2 2 2 2 2 2 0 2
+            with the floor    | none of the 28: 25 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 1 0 1
+   P20  /tmp/vh/linepaint5/J_P20_rough/vince_rough_seat_rest.png | sha256 4a2fb0ecdc68 | the line's row y 365 | this tool's heights against the reader's printed UPPER LIP px, 40 columns: EQUAL
+        (a) the px counted by test, the 28 columns: 28 px, under the floor 28; L as a share of the skin's: least 0.03, middle 0.09, greatest 0.35
+            the 1 px beside the line, the columns with a read: 21 px, under the floor 19; L as a share of the skin's: least 0.01, middle 0.04, greatest 1.42
+        (b) the reader's own  | none of the 28:  7 | middle of the 28: 2.0 | the 11 middle: none  0, middle 2.0 | x 624..651: 0 0 0 0 0 0 3 2 2 2 2 2 3 3 2 4 2 1 2 2 2 2 3 3 0 2 2 3
+            with the floor    | none of the 28: 26 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 1
+   B25  /tmp/vh/linepaint5/J_B25_rough/vince_rough_seat_rest.png | sha256 0ce5a5cabd77 | the line's row y 365 | this tool's heights against the reader's printed UPPER LIP px, 40 columns: EQUAL
+        (a) the px counted by test, the 28 columns: 31 px, under the floor 31; L as a share of the skin's: least 0.02, middle 0.07, greatest 0.36
+            the 1 px beside the line, the columns with a read: 21 px, under the floor 18; L as a share of the skin's: least 0.02, middle 0.07, greatest 1.42
+        (b) the reader's own  | none of the 28:  7 | middle of the 28: 2.0 | the 11 middle: none  0, middle 2.0 | x 624..651: 0 0 0 0 0 0 3 3 2 2 2 2 2 3 4 2 2 2 2 2 4 2 3 3 0 3 2 2
+            with the floor    | none of the 28: 25 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 1
+   B00  /tmp/vh/linepaint5/J_B00_rough/vince_rough_seat_rest.png | sha256 b5c8ef04125e | the line's row y 365 | this tool's heights against the reader's printed UPPER LIP px, 40 columns: EQUAL
+        (a) the px counted by test, the 28 columns: 27 px, under the floor 27; L as a share of the skin's: least 0.03, middle 0.10, greatest 0.50
+            the 1 px beside the line, the columns with a read: 22 px, under the floor 20; L as a share of the skin's: least 0.02, middle 0.06, greatest 1.40
+        (b) the reader's own  | none of the 28:  6 | middle of the 28: 2.0 | the 11 middle: none  0, middle 2.0 | x 624..651: 0 0 0 0 0 0 3 2 2 2 2 2 2 2 2 2 2 2 2 2 2 3 2 4 2 2 2 3
+            with the floor    | none of the 28: 26 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1
+   bare /tmp/vh/linepaint5/B_rough/vince_rough_seat_rest.png | sha256 d5d712624ad0 | the line's row y 365 | this tool's heights against the reader's printed UPPER LIP px, 40 columns: EQUAL
+        (a) the px counted by test, the 28 columns: 44 px, under the floor 44; L as a share of the skin's: least 0.02, middle 0.07, greatest 0.59
+            the 1 px beside the line, the columns with a read: 23 px, under the floor 21; L as a share of the skin's: least 0.02, middle 0.04, greatest 1.28
+        (b) the reader's own  | none of the 28:  5 | middle of the 28: 3.0 | the 11 middle: none  0, middle 2.0 | x 624..651: 0 0 0 0 0 2 2 3 3 4 4 3 3 2 3 4 3 2 2 3 2 2 2 4 4 3 4 3
+            with the floor    | none of the 28: 24 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1
+===== the placed pair's rough
+   P10  /tmp/vh/joinrest/L_P10_rough/vince_rough_seat_rest.png | sha256 dabd05b1b4d9 | the line's row y 365 | this tool's heights against the reader's printed UPPER LIP px, 40 columns: EQUAL
+        (a) the px counted by test, the 28 columns: 3 px, under the floor 3; L as a share of the skin's: least 0.65, middle 0.66, greatest 0.67
+            the 1 px beside the line, the columns with a read: 3 px, under the floor 3; L as a share of the skin's: least 0.48, middle 0.48, greatest 0.48
+        (b) the reader's own  | none of the 28: 25 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 2 2
+            with the floor    | none of the 28: 28 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+   P00  /tmp/vh/joinrest/L_P00_rough/vince_rough_seat_rest.png | sha256 faa965261e93 | the line's row y 365 | this tool's heights against the reader's printed UPPER LIP px, 40 columns: EQUAL
+        (a) the px counted by test, the 28 columns: 4 px, under the floor 4; L as a share of the skin's: least 0.62, middle 0.64, greatest 0.65
+            the 1 px beside the line, the columns with a read: 4 px, under the floor 4; L as a share of the skin's: least 0.47, middle 0.47, greatest 0.48
+        (b) the reader's own  | none of the 28: 24 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 2 2
+            with the floor    | none of the 28: 28 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+   C    /tmp/vh/joinrest/L_C_rough/vince_rough_seat_rest.png | sha256 eccc71cf5d30 | the line's row y 365 | this tool's heights against the reader's printed UPPER LIP px, 40 columns: EQUAL
+        (a) the px counted by test, the 28 columns: 3 px, under the floor 3; L as a share of the skin's: least 0.70, middle 0.71, greatest 0.71
+            the 1 px beside the line, the columns with a read: 3 px, under the floor 3; L as a share of the skin's: least 0.50, middle 0.50, greatest 0.51
+        (b) the reader's own  | none of the 28: 25 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 2 2
+            with the floor    | none of the 28: 28 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+   P20  /tmp/vh/joinrest/L_P20_rough/vince_rough_seat_rest.png | sha256 1d139d3cc577 | the line's row y 365 | this tool's heights against the reader's printed UPPER LIP px, 40 columns: EQUAL
+        (a) the px counted by test, the 28 columns: 3 px, under the floor 3; L as a share of the skin's: least 0.67, middle 0.69, greatest 0.69
+            the 1 px beside the line, the columns with a read: 3 px, under the floor 3; L as a share of the skin's: least 0.49, middle 0.49, greatest 0.50
+        (b) the reader's own  | none of the 28: 25 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 2 2
+            with the floor    | none of the 28: 28 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+   B25  /tmp/vh/joinrest/L_B25_rough/vince_rough_seat_rest.png | sha256 1f406c2b7971 | the line's row y 365 | this tool's heights against the reader's printed UPPER LIP px, 40 columns: EQUAL
+        (a) the px counted by test, the 28 columns: 3 px, under the floor 3; L as a share of the skin's: least 0.66, middle 0.67, greatest 0.67
+            the 1 px beside the line, the columns with a read: 3 px, under the floor 3; L as a share of the skin's: least 0.48, middle 0.49, greatest 0.49
+        (b) the reader's own  | none of the 28: 25 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 2 2
+            with the floor    | none of the 28: 28 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+   B00  /tmp/vh/joinrest/L_B00_rough/vince_rough_seat_rest.png | sha256 a8aa13a88f95 | the line's row y 365 | this tool's heights against the reader's printed UPPER LIP px, 40 columns: EQUAL
+        (a) the px counted by test, the 28 columns: 3 px, under the floor 3; L as a share of the skin's: least 0.64, middle 0.64, greatest 0.65
+            the 1 px beside the line, the columns with a read: 3 px, under the floor 3; L as a share of the skin's: least 0.47, middle 0.47, greatest 0.48
+        (b) the reader's own  | none of the 28: 25 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 2 2
+            with the floor    | none of the 28: 28 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+   bare /tmp/vh/normals/draw1_rough_placed/vince_rough_seat_rest.png | sha256 a6873d5f7f2c | the line's row y 365 | this tool's heights against the reader's printed UPPER LIP px, 40 columns: EQUAL
+        (a) the px counted by test, the 28 columns: 14 px, under the floor 11; L as a share of the skin's: least 0.46, middle 0.68, greatest 0.76
+            the 1 px beside the line, the columns with a read: 10 px, under the floor 9; L as a share of the skin's: least 0.43, middle 0.53, greatest 0.83
+        (b) the reader's own  | none of the 28: 18 | middle of the 28: 0.0 | the 11 middle: none  9, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 2 2 2 2 0 0 0 0 0 0 0 0 0 0 0 2 3 3 3 3 2
+            with the floor    | none of the 28: 23 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1
+===== the placed pair's film
+   P10  /tmp/vh/joinrest/L_P10_film/vince_film_seat_rest.png | sha256 e4acc9cf85af | the line's row y 365 | this tool's heights against the reader's printed UPPER LIP px, 40 columns: EQUAL
+        (a) the px counted by test, the 28 columns: 4 px, under the floor 1; L as a share of the skin's: least 0.69, middle 0.72, greatest 0.80
+            the 1 px beside the line, the columns with a read: 4 px, under the floor 4; L as a share of the skin's: least 0.47, middle 0.50, greatest 0.58
+        (b) the reader's own  | none of the 28: 24 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 2 2 2
+            with the floor    | none of the 28: 25 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 2 2 0
+   P00  /tmp/vh/joinrest/L_P00_film/vince_film_seat_rest.png | sha256 364ed3a63037 | the line's row y 365 | this tool's heights against the reader's printed UPPER LIP px, 40 columns: EQUAL
+        (a) the px counted by test, the 28 columns: 4 px, under the floor 2; L as a share of the skin's: least 0.67, middle 0.70, greatest 0.78
+            the 1 px beside the line, the columns with a read: 4 px, under the floor 4; L as a share of the skin's: least 0.46, middle 0.49, greatest 0.56
+        (b) the reader's own  | none of the 28: 24 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 2 2 2
+            with the floor    | none of the 28: 26 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 2 0 0
+   C    /tmp/vh/joinrest/L_C_film/vince_film_seat_rest.png | sha256 ad6abb69943d | the line's row y 365 | this tool's heights against the reader's printed UPPER LIP px, 40 columns: EQUAL
+        (a) the px counted by test, the 28 columns: 3 px, under the floor 0; L as a share of the skin's: least 0.74, middle 0.76, greatest 0.77
+            the 1 px beside the line, the columns with a read: 3 px, under the floor 3; L as a share of the skin's: least 0.49, middle 0.51, greatest 0.55
+        (b) the reader's own  | none of the 28: 25 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 2 2
+            with the floor    | none of the 28: 25 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 2 2
+   P20  /tmp/vh/joinrest/L_P20_film/vince_film_seat_rest.png | sha256 c3a19208ed1c | the line's row y 365 | this tool's heights against the reader's printed UPPER LIP px, 40 columns: EQUAL
+        (a) the px counted by test, the 28 columns: 3 px, under the floor 0; L as a share of the skin's: least 0.72, middle 0.73, greatest 0.75
+            the 1 px beside the line, the columns with a read: 3 px, under the floor 3; L as a share of the skin's: least 0.48, middle 0.50, greatest 0.53
+        (b) the reader's own  | none of the 28: 25 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 2 2
+            with the floor    | none of the 28: 25 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 2 2
+   B25  /tmp/vh/joinrest/L_B25_film/vince_film_seat_rest.png | sha256 939bdfcdfec6 | the line's row y 365 | this tool's heights against the reader's printed UPPER LIP px, 40 columns: EQUAL
+        (a) the px counted by test, the 28 columns: 3 px, under the floor 1; L as a share of the skin's: least 0.70, middle 0.72, greatest 0.74
+            the 1 px beside the line, the columns with a read: 3 px, under the floor 3; L as a share of the skin's: least 0.48, middle 0.49, greatest 0.53
+        (b) the reader's own  | none of the 28: 25 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 2 2
+            with the floor    | none of the 28: 26 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 2 0
+   B00  /tmp/vh/joinrest/L_B00_film/vince_film_seat_rest.png | sha256 bd140db8a702 | the line's row y 365 | this tool's heights against the reader's printed UPPER LIP px, 40 columns: EQUAL
+        (a) the px counted by test, the 28 columns: 4 px, under the floor 2; L as a share of the skin's: least 0.66, middle 0.70, greatest 0.78
+            the 1 px beside the line, the columns with a read: 4 px, under the floor 4; L as a share of the skin's: least 0.46, middle 0.49, greatest 0.56
+        (b) the reader's own  | none of the 28: 24 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 2 2 2
+            with the floor    | none of the 28: 26 | middle of the 28: 0.0 | the 11 middle: none 11, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 2 0 0
+   bare /tmp/vh/lower4/drawB/vince_film_seat_rest.png | sha256 9a35bcdb1434 | the line's row y 366 | this tool's heights against the reader's printed UPPER LIP px, 40 columns: EQUAL
+        (a) the px counted by test, the 28 columns: 19 px, under the floor 17; L as a share of the skin's: least 0.45, middle 0.66, greatest 0.71
+            the 1 px beside the line, the columns with a read: 16 px, under the floor 16; L as a share of the skin's: least 0.39, middle 0.56, greatest 0.62
+        (b) the reader's own  | none of the 28: 12 | middle of the 28: 2.0 | the 11 middle: none  7, middle 0.0 | x 624..651: 0 0 0 0 0 2 2 2 2 2 2 2 3 2 2 0 0 0 0 0 0 0 2 3 3 2 2 2
+            with the floor    | none of the 28: 22 | middle of the 28: 0.0 | the 11 middle: none  9, middle 0.0 | x 624..651: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 1 1 1 1 1
+===== SIDE BY SIDE (no bar; the reader's own | with the floor): columns with none of the 28, the middle of the 28, none of the 11 middle; and the px counted by test that stand under the floor, of how many
+   the fifth make's rough  P10  | none  7 | 25 ; middle 2.0 | 0.0 ; middle 11 none  0 | 11 ; under the floor  28 of  28
+   the fifth make's rough  P00  | none  5 | 27 ; middle 2.0 | 0.0 ; middle 11 none  0 | 11 ; under the floor  35 of  35
+   the fifth make's rough  C    | none  7 | 25 ; middle 2.0 | 0.0 ; middle 11 none  0 | 11 ; under the floor  25 of  26
+   the fifth make's rough  P20  | none  7 | 26 ; middle 2.0 | 0.0 ; middle 11 none  0 | 11 ; under the floor  28 of  28
+   the fifth make's rough  B25  | none  7 | 25 ; middle 2.0 | 0.0 ; middle 11 none  0 | 11 ; under the floor  31 of  31
+   the fifth make's rough  B00  | none  6 | 26 ; middle 2.0 | 0.0 ; middle 11 none  0 | 11 ; under the floor  27 of  27
+   the fifth make's rough  bare | none  5 | 24 ; middle 3.0 | 0.0 ; middle 11 none  0 | 11 ; under the floor  44 of  44
+   the placed pair's rough P10  | none 25 | 28 ; middle 0.0 | 0.0 ; middle 11 none 11 | 11 ; under the floor   3 of   3
+   the placed pair's rough P00  | none 24 | 28 ; middle 0.0 | 0.0 ; middle 11 none 11 | 11 ; under the floor   4 of   4
+   the placed pair's rough C    | none 25 | 28 ; middle 0.0 | 0.0 ; middle 11 none 11 | 11 ; under the floor   3 of   3
+   the placed pair's rough P20  | none 25 | 28 ; middle 0.0 | 0.0 ; middle 11 none 11 | 11 ; under the floor   3 of   3
+   the placed pair's rough B25  | none 25 | 28 ; middle 0.0 | 0.0 ; middle 11 none 11 | 11 ; under the floor   3 of   3
+   the placed pair's rough B00  | none 25 | 28 ; middle 0.0 | 0.0 ; middle 11 none 11 | 11 ; under the floor   3 of   3
+   the placed pair's rough bare | none 18 | 23 ; middle 0.0 | 0.0 ; middle 11 none  9 | 11 ; under the floor  11 of  14
+   the placed pair's film  P10  | none 24 | 25 ; middle 0.0 | 0.0 ; middle 11 none 11 | 11 ; under the floor   1 of   4
+   the placed pair's film  P00  | none 24 | 26 ; middle 0.0 | 0.0 ; middle 11 none 11 | 11 ; under the floor   2 of   4
+   the placed pair's film  C    | none 25 | 25 ; middle 0.0 | 0.0 ; middle 11 none 11 | 11 ; under the floor   0 of   3
+   the placed pair's film  P20  | none 25 | 25 ; middle 0.0 | 0.0 ; middle 11 none 11 | 11 ; under the floor   0 of   3
+   the placed pair's film  B25  | none 25 | 26 ; middle 0.0 | 0.0 ; middle 11 none 11 | 11 ; under the floor   1 of   3
+   the placed pair's film  B00  | none 24 | 26 ; middle 0.0 | 0.0 ; middle 11 none 11 | 11 ; under the floor   2 of   4
+   the placed pair's film  bare | none 12 | 22 ; middle 2.0 | 0.0 ; middle 11 none  7 |  9 ; under the floor  17 of  19
+ended after 6 s; peak memory 97 MB (this tool's own; the reader runs as a child under the same cap)
