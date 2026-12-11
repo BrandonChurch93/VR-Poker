@@ -67,6 +67,16 @@ entered for it, so these rows are forecast unmoved on the trial. Not measured: n
   ticks. Held to the take: the hold alone. NOT held: the way in, the forearm, the sleeve's line.
 None of the three reads glass.You, the whiskey bottle or any standing thing during the take.
 
+## The one standing row that takes glass.You itself (BY FILE; added 12:24 MT; nothing run)
+tests/hands.take-standing.test.ts, one row (line 96, its own timeout of 120,000 ms in the file as it stands: not
+mine, untouched). night.later, seed 1987; a take and then a rest; 480 ticks. Six cases: glass.You with the left
+hand, glass.You with the right hand, and a bought glass, the camera, the ball and a lighter with the left.
+- Held, per case: the thing's kind; no line skipped; held 360 or more of the 480 ticks; the thing ASKED FOR moved
+  at most 1 mm from where it stood before the hand holds it.
+- NOT held: any OTHER standing thing moved by the take; the way in; the forearm; the sleeve's line.
+- So for the right hand it holds the take of glass.You itself, where the glass is the thing in the hand. It does
+  not hold what the right arm does to glass.You while it takes another thing lying beyond it at place 1.
+
 ## What stays UNKNOWN
 The wrist's path and the sleeve's middle line inside this row on either tree; the three camera files on the
 trial; a mouse's take and a tracked hand's take of any of these.
