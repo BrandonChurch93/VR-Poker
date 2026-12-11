@@ -47,3 +47,27 @@ is a cube, and its corners stand outside or inside that round is NOT READ); toda
 after it; the 10 left "dice" starts alone. One seed is one seed: the free places are of seed 1987 and seeds 1 to
 9 with nothing bought before; with an earlier order lying at place 1 the sums are UNKNOWN. Nothing is mended and
 nothing offered by this read.
+
+## The second run (the lead's B6508 (3)), written 2:35 PM MT Dec 11 before it
+
+The first run I stopped myself after 212 s with no start printed (row N9 MISSED; nothing counted from it). The
+first tool is kept as sleeve_line/clothnear.first.mts. The tool is changed, in these things alone:
+
+- the cloth's least way is reckoned against THE NEAR THINGS ALONE, dice.0 and dice.1 (the sum still against
+  every standing thing, as the control needs);
+- the way is no longer sampled every 1 mm on every face: each face is split in four again and again and dropped
+  when no point of it can be nearer than the nearest found, to faces under 0.5 mm across (the true least at most
+  0.5 mm less than printed, not 1 mm);
+- the inside of dice.0, as on record, is counted by the very lines of underclothleft.print.mts (every 4 mm).
+
+FACES BY THINGS BY TICKS, reckoned: 1,650 faces by 2 things by 1,683 ticks (the 10 starts' ticks on record,
+ARM_SUM_READ's print) = 5,553,900 faces looked at once each, and some hundreds of split faces a thing a tick
+near the nearest point; the first tool's 1,650 by 19 by 1,683 = 52,762,050 faces were each sampled at up to
+some thousands of points. The 1,683 poses: the record's left read posed 50 starts in 79 s.
+
+| row | what | forecast |
+| --- | ---- | -------- |
+| N9b | the second run's time | 15 to 60 s |
+| N8b | row N8 now reads dice.1 alone (the other things are not reckoned): the cloth under 14 mm from dice.1 and the sum CLEAR on some tick | 0 to 200 ticks, a guess |
+
+Rows N1 to N7 stand as written above.

@@ -6,8 +6,11 @@
 // the sum is that of armwide.print.ts (left ring 46.82, 49.27, 48.27, 53.33, 53.57, 53.68 mm at 40 to 240 mm on
 // the line wrist to elbowFor's elbow; "not clear": under 14 mm).
 // THE WAY: from a point of the cloth to a thing's outline (the table's port's upright round: radius, top,
-// bottom), 0 inside; the least over the cloth's faces sampled every 1 mm at the most (the true least is at most
-// 1 mm less than printed).
+// bottom), 0 inside; the least over the cloth's faces, each split in four again and again and dropped when no
+// point of it can be nearer than the nearest found, to faces under 0.5 mm across (the true least is at most
+// 0.5 mm less than printed). AGAINST THE NEAR THINGS ALONE, dice.0 and dice.1 (the lead's B6508 (3)): the first
+// tool (kept as clothnear.first.mts) sampled every face every 1 mm against every standing thing and was stopped
+// by me after 212 s with no start printed. The sum is still reckoned against every standing thing.
 // THE CONTROLS (the tool stops otherwise and prints no recorded number anew): the cloth inside dice.0, sampled
 // every 4 mm as on record, on the very ticks of underclothleft.ad2d9f1e.txt in 10 of 10 starts; and the ticks
 // the sum says "not clear" of a thing the cloth is not inside equal to the record's count for the left "dice"
@@ -38,6 +41,7 @@ const BAR_M = 0.014;
 const AT = [0.04, 0.08, 0.12, 0.16, 0.2, 0.24];
 const RING = [0.04682, 0.04927, 0.04827, 0.05333, 0.05357, 0.05368];
 const RECORD_TOO = 1206;
+const NEAR = ["dice.0", "dice.1"];
 const mm = (v: number): string => (v * 1000).toFixed(2);
 const g = globalThis as Record<string, unknown>;
 if (typeof g.self === "undefined") g.self = globalThis;
@@ -104,12 +108,16 @@ for (const line of fs.readFileSync("/tmp/wp/fo22/underclothleft.ad2d9f1e.txt", "
   if (m) WAS.set(Number(m[1]), { ticks: Number(m[2]), first: Number(m[3]), last: Number(m[4]) });
 }
 if (WAS.size !== 10) throw new Error(`the record gives ${WAS.size} runs, not 10`);
-const far = (o: Thing, x: number, y: number, z: number): number => Math.hypot(Math.max(0, Math.hypot(x - o.x, z - o.z) - o.radius), Math.max(0, y - o.top, o.bottom - y));
+const far = (o: Thing, x: number, y: number, z: number): number => {
+  const across = Math.max(0, Math.sqrt((x - o.x) ** 2 + (z - o.z) ** 2) - o.radius);
+  const up = Math.max(0, y - o.top, o.bottom - y);
+  return Math.sqrt(across * across + up * up);
+};
 type Per = { nearClear: number; farNot: number; nearNot: number; least: number };
 
 const main = async (): Promise<void> => {
   const c = await load(SIDE);
-  console.log(`CLOTHNEAR cloth read (the part cuff, the main draw, rough tier): ${SIDE} ${c.points.length} points in ${c.tris.length / 3} faces; the least way sampled every ${mm(FINE_M)} mm at the most, inside as on record every ${mm(STEP_M)} mm`);
+  console.log(`CLOTHNEAR cloth read (the part cuff, the main draw, rough tier): ${SIDE} ${c.points.length} points in ${c.tris.length / 3} faces; the least way by faces split to under ${mm(FINE_M / 2)} mm across, against ${NEAR.join(" and ")} alone; inside as on record every ${mm(STEP_M)} mm`);
   const v = new THREE.Vector3();
   const P = c.pos;
   let starts = 0; let same = 0; let ticksAll = 0; let tooAll = 0; let poses = 0;
@@ -163,43 +171,66 @@ const main = async (): Promise<void> => {
         for (const o of list) {
           let sum = Infinity;
           for (const k of balls) sum = Math.min(sum, Math.hypot(Math.max(0, Math.hypot(k.c[0] - o.x, k.c[2] - o.z) - o.radius), Math.max(0, k.c[1] - o.top)) - k.r);
+          const not = sum < BAR_M;
+          const onRecord = o.id === "dice.0" && i >= was.first && i <= was.last;
+          if (not && !onRecord) tooNow = true;
+          if (!NEAR.includes(o.id)) continue;
+          // the least way: the cloth's faces split in four again and again, a face dropped when no point of it can
+          // be nearer than the nearest point found, to faces under 0.5 mm across
           let way = Infinity; let along = NaN;
-          for (let k = 0; k < c.points.length; k++) way = Math.min(way, far(o, P[k * 3]!, P[k * 3 + 1]!, P[k * 3 + 2]!));
-          const bound = way;
-          way = Infinity;
-          let cnt = 0;
+          const stack: number[] = [];
           for (let t = 0; t < c.tris.length; t += 3) {
             const a = c.tris[t]! * 3; const bb = c.tris[t + 1]! * 3; const d = c.tris[t + 2]! * 3;
-            const cx = (P[a]! + P[bb]! + P[d]!) / 3; const cy = (P[a + 1]! + P[bb + 1]! + P[d + 1]!) / 3; const cz = (P[a + 2]! + P[bb + 2]! + P[d + 2]!) / 3;
-            let rr = 0;
-            for (const q of [a, bb, d]) rr = Math.max(rr, Math.hypot(P[q]! - cx, P[q + 1]! - cy, P[q + 2]! - cz));
-            if (far(o, cx, cy, cz) - rr > bound) continue;
-            for (const step of [FINE_M, STEP_M]) {
-              if (step === STEP_M && o.id !== "dice.0") continue;
-              const steps = Math.max(1, Math.ceil((2 * rr) / step));
+            stack.push(P[a]!, P[a + 1]!, P[a + 2]!, c.restZ[c.tris[t]!]!, P[bb]!, P[bb + 1]!, P[bb + 2]!, c.restZ[c.tris[t + 1]!]!, P[d]!, P[d + 1]!, P[d + 2]!, c.restZ[c.tris[t + 2]!]!);
+          }
+          while (stack.length) {
+            const cr = stack.pop()!; const cz = stack.pop()!; const cy = stack.pop()!; const cx = stack.pop()!;
+            const br = stack.pop()!; const bz = stack.pop()!; const by = stack.pop()!; const bx = stack.pop()!;
+            const ar = stack.pop()!; const az = stack.pop()!; const ay = stack.pop()!; const ax = stack.pop()!;
+            const mx = (ax + bx + cx) / 3; const my = (ay + by + cy) / 3; const mz = (az + bz + cz) / 3;
+            const rr = Math.sqrt(Math.max((ax - mx) ** 2 + (ay - my) ** 2 + (az - mz) ** 2, (bx - mx) ** 2 + (by - my) ** 2 + (bz - mz) ** 2, (cx - mx) ** 2 + (cy - my) ** 2 + (cz - mz) ** 2));
+            const f = far(o, mx, my, mz);
+            if (f < way) { way = f; along = (ar + br + cr) / 3; }
+            if (way === 0) break;
+            if (f - rr >= way || rr < FINE_M / 2) continue;
+            const abx = (ax + bx) / 2; const aby = (ay + by) / 2; const abz = (az + bz) / 2; const abr = (ar + br) / 2;
+            const bcx = (bx + cx) / 2; const bcy = (by + cy) / 2; const bcz = (bz + cz) / 2; const bcr = (br + cr) / 2;
+            const cax = (cx + ax) / 2; const cay = (cy + ay) / 2; const caz = (cz + az) / 2; const car = (cr + ar) / 2;
+            stack.push(ax, ay, az, ar, abx, aby, abz, abr, cax, cay, caz, car);
+            stack.push(abx, aby, abz, abr, bx, by, bz, br, bcx, bcy, bcz, bcr);
+            stack.push(cax, cay, caz, car, bcx, bcy, bcz, bcr, cx, cy, cz, cr);
+            stack.push(abx, aby, abz, abr, bcx, bcy, bcz, bcr, cax, cay, caz, car);
+          }
+          // inside, as on record: the faces sampled every 4 mm at the most (underclothleft.print.mts, its very lines)
+          let cnt = 0;
+          if (o.id === "dice.0") {
+            for (let t = 0; t < c.tris.length; t += 3) {
+              const a = c.tris[t]! * 3; const bb = c.tris[t + 1]! * 3; const d = c.tris[t + 2]! * 3;
+              const cx = (P[a]! + P[bb]! + P[d]!) / 3; const cy = (P[a + 1]! + P[bb + 1]! + P[d + 1]!) / 3; const cz = (P[a + 2]! + P[bb + 2]! + P[d + 2]!) / 3;
+              let rr = 0;
+              for (const q of [a, bb, d]) rr = Math.max(rr, Math.hypot(P[q]! - cx, P[q + 1]! - cy, P[q + 2]! - cz));
+              if (Math.hypot(cx - o.x, cz - o.z) > o.radius + rr || cy - rr > o.top || cy + rr < o.bottom) continue;
+              const steps = Math.max(1, Math.ceil((2 * rr) / STEP_M));
               for (let p = 0; p <= steps; p++) {
                 for (let q = 0; p + q <= steps; q++) {
                   const u1 = p / steps; const w2 = q / steps; const w0 = 1 - u1 - w2;
                   const x = w0 * P[a]! + u1 * P[bb]! + w2 * P[d]!;
                   const y = w0 * P[a + 1]! + u1 * P[bb + 1]! + w2 * P[d + 1]!;
                   const z = w0 * P[a + 2]! + u1 * P[bb + 2]! + w2 * P[d + 2]!;
-                  const f = far(o, x, y, z);
-                  if (step === STEP_M) { if (f === 0) cnt++; continue; }
-                  if (f < way) { way = f; along = w0 * c.restZ[c.tris[t]!]! + u1 * c.restZ[c.tris[t + 1]!]! + w2 * c.restZ[c.tris[t + 2]!]!; }
+                  const dx = x - o.x; const dz = z - o.z;
+                  if (dx * dx + dz * dz > o.radius * o.radius || y > o.top || y < o.bottom) continue;
+                  cnt++;
                 }
               }
             }
           }
           const inside = o.id === "dice.0" && cnt > 0;
-          const not = sum < BAR_M;
           let pr = per.get(o.id);
           if (!pr) { pr = { nearClear: 0, farNot: 0, nearNot: 0, least: Infinity }; per.set(o.id, pr); }
           pr.least = Math.min(pr.least, way);
           if (way < BAR_M && !not) pr.nearClear++;
           if (way >= BAR_M && not) pr.farNot++;
           if (way < BAR_M && not) pr.nearNot++;
-          const onRecord = o.id === "dice.0" && i >= was.first && i <= was.last;
-          if (not && !onRecord) tooNow = true;
           if (o.id !== "dice.0") continue;
           if (inside) { insTicks++; if (insFirst < 0) insFirst = i; insLast = i; }
           if (way === 0 && !inside) fineMore++;
