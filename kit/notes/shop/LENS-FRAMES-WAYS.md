@@ -2430,3 +2430,11 @@ no change, no row; the number of `buy.short` to read is the night apart, 0.2 s.
 **What it does not tell.** Whether `buy.short`'s answer ought to wait behind all five lines of the keys'
 exchange or only behind the offer: the talk's and the lead's; not asked as a change. I did not read B1427 itself
 in kit/PROGRESS.md; its words here are the file's citation of it.
+
+**Added after 2c52d6e3 (5:17 PM MT): B1427 read in kit/PROGRESS.md, line 2095.** The last sentence above no
+longer holds: I have read it. Its point (2) has: "Default without another word from the lead: B12.m01 belongs to
+the hand itself and goes ahead of every waiting line on a buy, cutting no line of level 1 or 2 that is being
+said. Test first: a row in which B12.05 is begun before the hold time is half gone." In the gag's night of
+`buy.short` the hold is 1,200 ticks from tick 893, half gone on tick 1493 (STATED, from holdSeconds 20 at 60 a
+second); B12.05 begins on tick 1061 at 9a228d22 and on tick 1581 at 4e648464 (MEASURED, the two prints of this
+section). So the order now is the ruling's, and the Dec 5 order is the one the ruling named a fault.
