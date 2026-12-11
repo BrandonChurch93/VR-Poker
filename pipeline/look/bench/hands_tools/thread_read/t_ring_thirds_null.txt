@@ -1,0 +1,4 @@
+film right_denim_cuff: the way hem to first row 4.02 to 4.18 mm (rings v 0.1718, 0.1577) | spread of three stretches over all halves: 0.00, 0.00, 0.16 mm (least, median, greatest) = 0.000 to 0.002 of the wide width, 0.000 to 0.002 of the narrow
+film left_denim_cuff: the way hem to first row 3.98 to 4.58 mm (rings v 0.1718, 0.1577) | spread of three stretches over all halves: 0.00, 0.44, 0.49 mm (least, median, greatest) = 0.000 to 0.005 of the wide width, 0.000 to 0.007 of the narrow
+rough right_hand: the way hem to first row 4.04 to 4.22 mm (rings v 0.1860, 0.1578) | spread of three stretches over all halves: 0.00, 0.17, 0.17 mm (least, median, greatest) = 0.000 to 0.002 of the wide width, 0.000 to 0.003 of the narrow
+rough left_hand: the way hem to first row 4.01 to 4.69 mm (rings v 0.1860, 0.1578) | spread of three stretches over all halves: 0.02, 0.50, 0.59 mm (least, median, greatest) = 0.000 to 0.007 of the wide width, 0.000 to 0.008 of the narrow

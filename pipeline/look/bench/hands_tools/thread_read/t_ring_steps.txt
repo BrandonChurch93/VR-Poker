@@ -1,0 +1,24 @@
+film right_denim_cuff (the arm runs along axis 2)
+   v 0.1920 to 0.1880: step 2.07, 2.10, 2.17 mm (least at u 0.77, greatest at u 0.54) | per 0.01 of v: 5.17 to 5.41 mm | ring at v 0.1920 runs 51.4 to 54.3 mm along the arm
+   v 0.1880 to 0.1860: step 0.55, 1.72, 3.32 mm (least at u 0.23, greatest at u 0.88) | per 0.01 of v: 2.73 to 16.60 mm | ring at v 0.1880 runs 49.4 to 52.3 mm along the arm
+   v 0.1860 to 0.1718: step 3.75, 3.75, 3.90 mm (least at u 0.02, greatest at u 0.14) | per 0.01 of v: 2.64 to 2.75 mm | ring at v 0.1860 runs 48.5 to 49.0 mm along the arm
+   v 0.1718 to 0.1577: step 3.75, 3.75, 3.91 mm (least at u 0.02, greatest at u 0.14) | per 0.01 of v: 2.66 to 2.77 mm | ring at v 0.1718 runs 44.6 to 45.2 mm along the arm
+   v 0.1577 to 0.1435: step 3.75, 3.75, 3.92 mm (least at u 0.84, greatest at u 0.36) | per 0.01 of v: 2.64 to 2.76 mm | ring at v 0.1577 runs 40.7 to 41.5 mm along the arm
+film left_denim_cuff (the arm runs along axis 2)
+   v 0.1920 to 0.1880: step 2.07, 2.10, 2.37 mm (least at u 0.14, greatest at u 0.59) | per 0.01 of v: 5.18 to 5.92 mm | ring at v 0.1920 runs 50.0 to 55.9 mm along the arm
+   v 0.1880 to 0.1860: step 0.42, 1.71, 3.47 mm (least at u 0.55, greatest at u 0.64) | per 0.01 of v: 2.08 to 17.34 mm | ring at v 0.1880 runs 47.8 to 53.8 mm along the arm
+   v 0.1860 to 0.1718: step 3.72, 3.78, 4.28 mm (least at u 0.29, greatest at u 0.57) | per 0.01 of v: 2.62 to 3.01 mm | ring at v 0.1860 runs 47.6 to 50.7 mm along the arm
+   v 0.1718 to 0.1577: step 3.71, 3.78, 4.27 mm (least at u 0.30, greatest at u 0.57) | per 0.01 of v: 2.63 to 3.03 mm | ring at v 0.1718 runs 43.3 to 47.0 mm along the arm
+   v 0.1577 to 0.1435: step 3.72, 3.79, 4.26 mm (least at u 0.29, greatest at u 0.57) | per 0.01 of v: 2.62 to 3.00 mm | ring at v 0.1577 runs 39.1 to 43.2 mm along the arm
+rough right_hand (the arm runs along axis 2)
+   v 0.1920 to 0.1880: step 2.07, 2.11, 2.17 mm (least at u 0.04, greatest at u 0.90) | per 0.01 of v: 5.18 to 5.43 mm | ring at v 0.1920 runs 51.4 to 54.1 mm along the arm
+   v 0.1880 to 0.1860: step 0.56, 1.69, 3.20 mm (least at u 0.19, greatest at u 0.08) | per 0.01 of v: 2.79 to 16.01 mm | ring at v 0.1880 runs 49.3 to 52.1 mm along the arm
+   v 0.1860 to 0.1578: step 7.50, 7.50, 7.82 mm (least at u -0.03, greatest at u 0.72) | per 0.01 of v: 2.66 to 2.77 mm | ring at v 0.1860 runs 48.5 to 49.0 mm along the arm
+   v 0.1578 to 0.1296: step 7.50, 7.50, 7.85 mm (least at u 0.62, greatest at u 0.51) | per 0.01 of v: 2.66 to 2.78 mm | ring at v 0.1578 runs 40.7 to 41.5 mm along the arm
+   v 0.1296 to 0.1014: step 7.50, 7.51, 7.85 mm (least at u 0.83, greatest at u 0.69) | per 0.01 of v: 2.66 to 2.79 mm | ring at v 0.1296 runs 32.8 to 34.0 mm along the arm
+rough left_hand (the arm runs along axis 2)
+   v 0.1920 to 0.1880: step 2.07, 2.11, 2.41 mm (least at u 0.08, greatest at u 0.54) | per 0.01 of v: 5.18 to 6.03 mm | ring at v 0.1920 runs 49.8 to 54.8 mm along the arm
+   v 0.1880 to 0.1860: step 0.42, 1.71, 3.65 mm (least at u 0.47, greatest at u 0.58) | per 0.01 of v: 2.12 to 18.24 mm | ring at v 0.1880 runs 47.5 to 52.7 mm along the arm
+   v 0.1860 to 0.1578: step 7.44, 7.59, 8.70 mm (least at u 0.22, greatest at u 0.54) | per 0.01 of v: 2.64 to 3.09 mm | ring at v 0.1860 runs 46.9 to 50.3 mm along the arm
+   v 0.1578 to 0.1296: step 7.44, 7.60, 8.64 mm (least at u 0.22, greatest at u 0.33) | per 0.01 of v: 2.64 to 3.06 mm | ring at v 0.1578 runs 38.2 to 42.6 mm along the arm
+   v 0.1296 to 0.1014: step 7.44, 7.60, 8.44 mm (least at u 0.22, greatest at u 0.33) | per 0.01 of v: 2.64 to 2.99 mm | ring at v 0.1296 runs 29.7 to 35.2 mm along the arm

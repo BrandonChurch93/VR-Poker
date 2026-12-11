@@ -1,0 +1,16 @@
+film right_denim_cuff: 12 rings between v 0.10 and 0.21; the seam ring at v 0.1920, 57 corners; rings' v from it toward the hand: 0.1920 0.1880 0.1860 0.1718 0.1577 0.1435 0.1293 0.1152 0.1010
+   the seam ring: off its own plane by 1.63 mm at the most
+   row at v 0.1708: the way from the seam ring 6.67, 7.97, 9.51 mm (least, median, greatest; 57 corners; spread 36 in 100 of the median) | its plane against the seam ring's 0.05 degrees | its run along the seam plane's normal 7.64 to 8.43 mm
+   row at v 0.1451: the way from the seam ring 13.48, 14.86, 16.62 mm (least, median, greatest; 57 corners; spread 21 in 100 of the median) | its plane against the seam ring's 0.11 degrees | its run along the seam plane's normal 14.45 to 15.53 mm
+film left_denim_cuff: 12 rings between v 0.10 and 0.21; the seam ring at v 0.1920, 57 corners; rings' v from it toward the hand: 0.1920 0.1880 0.1860 0.1718 0.1577 0.1435 0.1293 0.1152 0.1010
+   the seam ring: off its own plane by 3.36 mm at the most
+   row at v 0.1708: the way from the seam ring 6.63, 7.89, 10.05 mm (least, median, greatest; 57 corners; spread 43 in 100 of the median) | its plane against the seam ring's 0.79 degrees | its run along the seam plane's normal 6.49 to 10.33 mm
+   row at v 0.1451: the way from the seam ring 13.39, 14.98, 17.53 mm (least, median, greatest; 57 corners; spread 28 in 100 of the median) | its plane against the seam ring's 1.47 degrees | its run along the seam plane's normal 13.29 to 18.08 mm
+rough left_hand: 9 rings between v 0.10 and 0.21; the seam ring at v 0.1920, 58 corners; rings' v from it toward the hand: 0.1920 0.1880 0.1860 0.1578 0.1296 0.1014
+   the seam ring: off its own plane by 2.85 mm at the most
+   row at v 0.1708: the way from the seam ring 6.66, 7.84, 10.61 mm (least, median, greatest; 58 corners; spread 50 in 100 of the median) | its plane against the seam ring's 1.02 degrees | its run along the seam plane's normal 6.61 to 10.43 mm
+   row at v 0.1451: the way from the seam ring 13.44, 14.94, 18.36 mm (least, median, greatest; 58 corners; spread 33 in 100 of the median) | its plane against the seam ring's 1.82 degrees | its run along the seam plane's normal 13.43 to 18.27 mm
+rough right_hand: 9 rings between v 0.10 and 0.21; the seam ring at v 0.1920, 58 corners; rings' v from it toward the hand: 0.1920 0.1880 0.1860 0.1578 0.1296 0.1014
+   the seam ring: off its own plane by 1.50 mm at the most
+   row at v 0.1708: the way from the seam ring 6.71, 7.82, 9.56 mm (least, median, greatest; 58 corners; spread 36 in 100 of the median) | its plane against the seam ring's 0.08 degrees | its run along the seam plane's normal 7.59 to 8.40 mm
+   row at v 0.1451: the way from the seam ring 13.55, 14.76, 16.70 mm (least, median, greatest; 58 corners; spread 21 in 100 of the median) | its plane against the seam ring's 0.07 degrees | its run along the seam plane's normal 14.42 to 15.54 mm

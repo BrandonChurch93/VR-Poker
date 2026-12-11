@@ -1,0 +1,4 @@
+film right_denim_cuff: widths 91.2 and 66.9 mm; the ring runs 2.95 mm along the arm = 0.032 and 0.044 of them
+film left_denim_cuff: widths 91.2 and 71.5 mm; the ring runs 6.03 mm along the arm = 0.066 and 0.084 of them
+rough right_hand: widths 90.7 and 66.4 mm; the ring runs 2.73 mm along the arm = 0.030 and 0.041 of them
+rough left_hand: widths 90.7 and 71.5 mm; the ring runs 5.24 mm along the arm = 0.058 and 0.073 of them

@@ -348,3 +348,12 @@ measured again for this page.
 - The tiers' gap in the rim, by the sleeve: over the sleeve's median the two tiers' rims stand within 0.007 at
   frames 400, 833 and 1500; over the cuff's 0.065 to 0.095 apart. A restating of this afternoon's read by another
   divisor, not a new cause. The row stays red; no bar is moved.
+
+## Added 18:38 MT (no row above is taken away)
+
+- The row "ours' twin rows run askew of the hem's seen edge" stays red by name, with no bar. Its cause, by file
+  (ROWS_SKEW_READ.md in thread_read/; no draw, no build): the model's hem edge rings (script v 0.188 to 0.196) carry
+  a wave of 2.7 to 3.7 mm along the arm, written by build_hands.py lines 2082 to 2083 for the seam's rings alone; the
+  rings where the rows are painted carry none (0.5 to 1.2 mm on the right cuff). That wave alone gives a stretch to
+  stretch spread of 0.001 to 0.031 of the ring's width over all halves of the ring (the stills read 0.007 to 0.023
+  W); from a flat ring the same sum gives 0.000 to 0.008. The view's share stays UNKNOWN. No bar is moved.
