@@ -64,6 +64,12 @@ points to a block at its foot. Nothing is built.
 15. Added 1:21 PM MT: two forecast lines missed on the band's
     px by draw (rough, not fitted): the draw mouth holds 0, not
     "the rest"; the skin with texels holds 16, not under 10.
+16. Added 1:27 PM MT: the twenty-second wrong word: a pushed
+    forecast named the rough's ss still at /tmp/rr/s; it stands at
+    /dev/shm/rr3/s (b1d59627). Set right 1 minute later; the first
+    run stopped and made no number. Two more forecast lines missed
+    on the band's ss read: skin 5 (I wrote 10 to 20), draw mouth 1
+    (I wrote 0).
 
 ## The 169 rows red by value on the standing folder
 
@@ -264,6 +270,10 @@ moved (B6402 (4)); the classes above stand as they were.
   6; rough 136: lining 107, skin 19, draw mouth 10.
 - No band 1 (rough 0ede6f9a NOT FITTED, gl): 94 px in 5 columns at
   the mouth's two corners: the head's lining 78, its skin 16.
+- The same on the ss stills: film's line 30 px: gums 14, lining
+  13, skin 3; rough's line 141: lining 117, mouth 13, skin 11;
+  rough's band 74: lining 68, skin 5, mouth 1. Both drawers added:
+  the line's 341 dark px, lining 251; the band's 168, lining 146.
 - Eyes' discs' hue 2 (rough): the file before commit 08250668e
   reads 0.3 deg from F3's, the file at it 60.5 (read 2).
 

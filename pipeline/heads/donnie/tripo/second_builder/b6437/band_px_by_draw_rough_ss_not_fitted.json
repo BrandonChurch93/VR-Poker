@@ -1,0 +1,73 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/band_px_by_draw_on_a_head_not_fitted.py",
+ "firstLine": "A READ OF A HEAD FILE NOT FITTED: no step of the join's fit ran (no neck step, no mouth's piece).",
+ "still": {
+  "file": "rough.laugh.ss.png",
+  "sha256": "b1d596271b89a3b6127ef477da67669611f59287d83a2107b5040d4f8eabfcf8"
+ },
+ "head": {
+  "file": "w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "tier": "rough"
+ },
+ "trianglesThatOwnTexels": 7241,
+ "box": "700,515,885,615",
+ "columnsWithAToothsTop": 100,
+ "columnsLeftOutByHisReaderForARunOverTheReach": 14,
+ "columnsWithABand": 5,
+ "bandPxByHisReader": 74,
+ "bandPxNamedHere": 74,
+ "pxByKind": {
+  "the head's draw, a row that owns no texels (lining)": 68,
+  "the head's draw, a row that owns texels (skin)": 5,
+  "the draw mouth": 1
+ },
+ "columnsByKind": {
+  "the head's draw, a row that owns no texels (lining)": 3,
+  "the draw mouth": 1,
+  "the head's draw, a row that owns texels (skin)": 2
+ },
+ "columns": [
+  {
+   "x": 731,
+   "bandPx": 23,
+   "toothsTopY": 548,
+   "pxByKind": {
+    "the head's draw, a row that owns no texels (lining)": 23
+   }
+  },
+  {
+   "x": 732,
+   "bandPx": 24,
+   "toothsTopY": 549,
+   "pxByKind": {
+    "the head's draw, a row that owns no texels (lining)": 24
+   }
+  },
+  {
+   "x": 859,
+   "bandPx": 1,
+   "toothsTopY": 533,
+   "pxByKind": {
+    "the draw mouth": 1
+   }
+  },
+  {
+   "x": 867,
+   "bandPx": 25,
+   "toothsTopY": 553,
+   "pxByKind": {
+    "the head's draw, a row that owns texels (skin)": 4,
+    "the head's draw, a row that owns no texels (lining)": 21
+   }
+  },
+  {
+   "x": 870,
+   "bandPx": 1,
+   "toothsTopY": 550,
+   "pxByKind": {
+    "the head's draw, a row that owns texels (skin)": 1
+   }
+  }
+ ]
+}

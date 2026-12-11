@@ -1895,3 +1895,22 @@ the print came back. The still of his record (b1d59627, of head
 with its record beside it. The first run on rough stopped at once
 (exit 1, no number made). Rough's ss is read from that path, after
 film's; the forecast stands as written.
+
+RUN (1:26 PM MT). MEASURED, HEAD FILES NOT FITTED, the ss stills (the
+traces took 161 s on film and 50 s on rough; disk / 2656 MB):
+
+| Read | Columns | Dark px | Head's lining | Head's skin with texels | Head file's other draw |
+|---|---|---|---|---|---|
+| Film's line, ss | 12 | 30 | 13 | 3 | gums 14 |
+| Rough's line, ss | 48 | 141 | 117 | 11 | mouth 13 |
+| Rough's band, ss | 5 | 74 | 68 | 5 | mouth 1 |
+
+Forecast held: film's line (lining and gums 1 px apart, skin under
+10); rough's line (lining first, over 100); the band's lining over
+half. TWO LINES MISSED on the band: the skin holds 5 (I wrote 10
+to 20) and the draw mouth 1 (I wrote 0).
+Both drawers added (by tool): the line's dark px 341, the head's
+lining 251 of them; the band's 168, the lining 146.
+It judges nothing; the rows stay red and their notes name no owner.
+Records: b6437/read4.{film,rough}.ss.line_px_by_draw_not_fitted.json
+and b6437/band_px_by_draw_rough_ss_not_fitted.json.
