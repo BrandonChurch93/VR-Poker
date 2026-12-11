@@ -6010,3 +6010,24 @@ MET: G1, G2, G3, G4, H1, H2, H4, and H3 in its first half.
 - Section 125's added UNKNOWN on way 3 is closed: on f0aca6de the thumb's number rises near the bottle's move and is 0 at the hold; the hand is not up at the hold in any of the 100.
 
 **Limits.** As section 127 said, and the one above on the asking. "Tipped" is the table's mark alone. Nothing named, offered or laid. No mend is opened.
+
+## 129. In words, forecast first: what tips Donnie's glass in the starts where the bottle's own record does not first name it (1:13 PM MT)
+
+Section 128 left one UNKNOWN of mine that a read by print can settle: what tips Donnie's glass in the 45 starts where the bottle's own record of a hit does not first name it. Named to the lead in Mail 439 as a default of mine ("say no and I stop"). Read-only, no branch, 1c6baf8b checked out detached, once.
+
+The tool: `/tmp/fg/lv/cfg/donnie49.mts` (scratch, not in the tree, 99 lines, sha256 88bd39fa06b6f0361f2a257f0fac4422f6bd2fc61c935f2c8d8353d284a76cc3; parsed, not run). It reads the 93 starts from bottle900's print on 1c6baf8b, starts each as bottle900.mts does and steps to 3 s after the asking, as after93.mts. For glass.Donnie it reads: whether it carries the tipped mark at the asking (the limit section 128 named); the first tick it lies over 1 mm from where it stood; the first tick it is tipped; and, in that step or the one before: the rows of world.things.happened that name it, whether its own record of a hit is new and whom it names, which other thing's own record of a hit is new and names it, and which thing not asleep lay nearest it before that step. It also says whether the bottle's and the roll's tipped marks came before the glass's.
+
+THE CONTROL: at 3 s glass.Donnie is tipped or not, and lies as far from where it stood to 0.1 mm, as after93's print on 1c6baf8b says of that start, in each.
+
+`npx tsx /tmp/fg/lv/cfg/donnie49.mts` on 1c6baf8b.
+
+Forecasts.
+
+- K1, the control (high trust): 93 of 93.
+- K2 (medium trust): glass.Donnie carries the tipped mark at the asking in 0 of the 93.
+- K3 (high trust, by K1 and K2): it is first tipped after the asking in 49.
+- K4 (medium to high trust): the whiskey bottle is tipped before glass.Donnie in 49 of the 49.
+- K5 (low trust): in the step the glass is first tipped or the one before, a record of a hit (the glass's own or another thing's) names the whiskey bottle with the glass in at least 30 of the 49, and roll.Donnie.0 in most of the rest. Why: by the table's file a hit is written on the one of the two that comes first in the list, and after93 read only whom the bottle's record names first.
+- K6 (low trust): neither record in that step or the one before in under 10 of the 49.
+
+**Limits.** The nearest thing is read flat, middle to middle, among the things not asleep and the bottle and the roll; it is a nearness, not a touch. A record of a hit is written only over the table's own least closing speed and not again inside its cooldown for the same pair, so "no record" is not "no touch". Nothing named, offered or laid. No mend is opened.
