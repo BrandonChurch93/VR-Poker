@@ -21,6 +21,7 @@ Words and kept files alone; nothing made, nothing drawn. MEASURED and STATED nam
    Rough 9, low points: THE MODEL'S (make_piece.py), MEASURED on the model before any fit. Barred: B5640.
    Rough 10, one low point of 4 columns: UNKNOWN between my knob upperRowWideIn.rough, the model and the eye (it turns with the eye, MEASURED). No step reckons it met;
      my reckoner's check failed, so it rules nothing. No ruling bars the knob. I forecast red.
+     CLOSED ON PAPER by B6089 (2), 1:06:09 AM MT Dec 11: no make. A reckoning, not a measure: no step from 1.00 to 1.30 reckons it met; row 13 reckons red from 1.16. NOT MET by name.
    Rough 5, 8, 11: THE MODEL'S, STATED from mails 258, 259. Barred: B5640, B5393. Rough 7, the row's light: lights.ts by B5952 (2), MEASURED light by light.
    Film 1, 33 px: THE HEAD'S, STATED by the log (all skin). Film 5, 9, 12: THE MODEL'S. Barred: B5640, B5393.
    Film 7: UNKNOWN between my fit (teethLift, teethTopShade), the head's lip and lights.ts. wt1 read it met by 0.048 of 0.05; barred: "no second k is opened" (B5982).
