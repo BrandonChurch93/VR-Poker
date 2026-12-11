@@ -1,0 +1,80 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_b6016c_lookbound.test.ts > each man's own ease on the plus side, pinned (the lead's B1786 (2)) > Vince: 8 drawn steps ending 2 before the grab; Donnie: no value of his own, the common share
+B6016C lookbound: rise {"steps":9,"before":0,"rise":[0.0631,0.0638,0.0642,0.0642,0.146,0.15,0.1487,0.15,0.15]}; moving [4,5,6,7,8,9,10,11,12]; steps [0,0,0,0,0.0631,0.06380000000000001,0.06419999999999998,0.06419999999999998,0.14600000000000002,0.15000000000000002,0.14869999999999994,0.15000000000000002,0.15000000000000002]; largest 0.15000000000000002; times 20: 3.0000000000000004; Donnie undefined
+
+ ❯ |unit| tests/zz_b6016c_lookbound.test.ts (8 tests | 1 failed | 7 skipped) 15ms
+     ↓ 90 degrees round or less the point is the same; past it the point stands at 90 degrees on its side, at its distance and height
+     ↓ the side it came to: past 90 degrees the point stays on the side of the look he holds at the bound, and takes its own side after a look in front
+     ↓ the player's head carried round behind each man from his left: the look's point never stands more than 90 degrees round, and stays over his left shoulder until the head comes out in front
+     ↓ Vince rough: the yaw never crosses to the other side, and no drawn step is over 3 degrees, the sip's own taking-off of the look's turn with the others
+     ↓ Vince film: the yaw never crosses to the other side, and no drawn step is over 3 degrees, the sip's own taking-off of the look's turn with the others
+     ↓ Donnie rough: the yaw never crosses to the other side, and no drawn step is over 3 degrees, the sip's own taking-off of the look's turn with the others
+     ↓ Donnie film: the yaw never crosses to the other side, and no drawn step is over 3 degrees, the sip's own taking-off of the look's turn with the others
+     × Vince: 8 drawn steps ending 2 before the grab; Donnie: no value of his own, the common share 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/zz_b6016c_lookbound.test.ts > each man's own ease on the plus side, pinned (the lead's B1786 (2)) > Vince: 8 drawn steps ending 2 before the grab; Donnie: no value of his own, the common share
+AssertionError: expected { steps: 9, before: +0, …(1) } to deeply equal { steps: 9, before: +0, …(1) }
+
+- Expected
++ Received
+
+  {
+    "before": 0,
+    "rise": [
+-     0.03,
+-     0.04,
+-     0.04,
+-     0.14833333333333334,
+-     0.14833333333333334,
+-     0.14833333333333334,
+-     0.14833333333333334,
+-     0.14833333333333334,
+-     0.14833333333333334,
++     0.0631,
++     0.0638,
++     0.0642,
++     0.0642,
++     0.146,
++     0.15,
++     0.1487,
++     0.15,
++     0.15,
+    ],
+    "steps": 9,
+  }
+
+ ❯ tests/zz_b6016c_lookbound.test.ts:246:39
+    244|     expect(moving((x) => sipSharePlusAt(row, x, SIP_EASE_PLUS.Vince)))…
+    245|     // His own ease on the minus side (the lead's B2120 (3)): 9 drawn …
+    246|     expect.soft(SIP_EASE_MINUS.Vince).toEqual({ steps: 9, before: 0, r…
+       |                                       ^
+    247|     expect.soft(SIP_EASE_MINUS.Donnie).toBeUndefined();
+    248|     expect.soft(moving((x) => sipSharePlusAt(row, x, SIP_EASE_MINUS.Vi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |unit| tests/zz_b6016c_lookbound.test.ts > each man's own ease on the plus side, pinned (the lead's B1786 (2)) > Vince: 8 drawn steps ending 2 before the grab; Donnie: no value of his own, the common share
+AssertionError: expected 0.15000000000000002 to be close to 0.14833333333333334, received difference is 0.0016666666666666774, but expected 5e-13
+ ❯ tests/zz_b6016c_lookbound.test.ts:252:37
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |unit| tests/zz_b6016c_lookbound.test.ts > each man's own ease on the plus side, pinned (the lead's B1786 (2)) > Vince: 8 drawn steps ending 2 before the grab; Donnie: no value of his own, the common share
+AssertionError: expected 3.0000000000000004 to be less than or equal to 3
+ ❯ tests/zz_b6016c_lookbound.test.ts:253:42
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 skipped (8)
+   Start at  03:33:34
+   Duration  2.76s (transform 2.02s, setup 0ms, import 2.56s, tests 15ms, environment 0ms)
+
+EXIT 1

@@ -1,0 +1,5 @@
+DISK before the two rows, hunk out: 1835 MB 8:34:00 PM
+rows END 8:34:35 PM:  Tests 2 passed | 21 skipped (23)
+DISK before the whole file, hunk out: 1835 MB 8:34:35 PM
+whole END 8:39:38 PM:  Tests 2 failed | 21 passed (23)
+PUT BACK 8:39:38 PM: man.ts 5c64a1232efec80079c1527d0ec982f958e1353f76f6212f9fe8e401dc30e9d9 (before 5c64a1232efec80079c1527d0ec982f958e1353f76f6212f9fe8e401dc30e9d9), git status 0 lines, HEAD f4ddf42fef7b52a6c8c1ebabd187ef4a0e1f59d1, disk 1835 MB

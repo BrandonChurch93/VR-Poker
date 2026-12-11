@@ -1,0 +1,52 @@
+TREE e21adde7 with what git status shows:  men.headcost ef4ef4111143
+START 8:19:37 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.headcost.test.ts > B3525 (1), B3539 (1): what a sum of Vince's and of Donnie's drawn head asks of the face player, the game's own readers alone > night.first seed 2, 40000 ticks: the heads are read by the game itself, and no tick makes more than one sum a man
+MEASURED night.first seed 2, 40000 ticks, the game's own readers alone: Vince's head summed 1014 times (on 1014 ticks one of the two); the whole face asked 4590 times, 4.53 a sum, 10 at the most in one sum, over the bar of 0 in 1014 sums; the turn alone asked 0 times, 0.00 a sum; 324 us a sum (no bar; the counting in it)
+MEASURED night.first seed 2, 40000 ticks, the game's own readers alone: Donnie's head summed 1014 times (on 1014 ticks one of the two); the whole face asked 5884 times, 5.80 a sum, 20 at the most in one sum, over the bar of 1 in 1014 sums; the turn alone asked 0 times, 0.00 a sum; 375 us a sum (no bar; the counting in it)
+
+stdout | tests/men.headcost.test.ts > B3525 (1), B3539 (1): what a sum of Vince's and of Donnie's drawn head asks of the face player, the game's own readers alone > night.first seed 1987, 40000 ticks: the heads are read by the game itself, and no tick makes more than one sum a man
+MEASURED night.first seed 1987, 40000 ticks, the game's own readers alone: Vince's head summed 969 times (on 969 ticks one of the two); the whole face asked 4606 times, 4.75 a sum, 12 at the most in one sum, over the bar of 0 in 969 sums; the turn alone asked 0 times, 0.00 a sum; 284 us a sum (no bar; the counting in it)
+MEASURED night.first seed 1987, 40000 ticks, the game's own readers alone: Donnie's head summed 969 times (on 969 ticks one of the two); the whole face asked 5640 times, 5.82 a sum, 20 at the most in one sum, over the bar of 1 in 969 sums; the turn alone asked 0 times, 0.00 a sum; 312 us a sum (no bar; the counting in it)
+
+ ❯ |unit| tests/men.headcost.test.ts (6 tests | 2 failed) 17313ms
+     ✓ night.first seed 2, 40000 ticks: the heads are read by the game itself, and no tick makes more than one sum a man  9554ms
+     × night.first seed 2, 40000 ticks: the read is made, and its counts are the ones the row below says (Vince 4.65 a sum, 10 at the most; Donnie 5.80 a sum, 20 at the most) 7ms
+     ✓ NOT MET (B3525 (1), B3539 (1)): night.first seed 2: no sum of Vince's head asks the whole face and no sum of Donnie's asks it more than once (read on the line: Vince 4.65 a sum, 10 at the most; Donnie 5.80 a sum, 20 at the most) 1ms
+     ✓ night.first seed 1987, 40000 ticks: the heads are read by the game itself, and no tick makes more than one sum a man  7747ms
+     × night.first seed 1987, 40000 ticks: the read is made, and its counts are the ones the row below says (Vince 4.96 a sum, 12 at the most; Donnie 5.82 a sum, 20 at the most) 1ms
+     ✓ NOT MET (B3525 (1), B3539 (1)): night.first seed 1987: no sum of Vince's head asks the whole face and no sum of Donnie's asks it more than once (read on the line: Vince 4.96 a sum, 12 at the most; Donnie 5.82 a sum, 20 at the most) 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/men.headcost.test.ts > B3525 (1), B3539 (1): what a sum of Vince's and of Donnie's drawn head asks of the face player, the game's own readers alone > night.first seed 2, 40000 ticks: the read is made, and its counts are the ones the row below says (Vince 4.65 a sum, 10 at the most; Donnie 5.80 a sum, 20 at the most)
+AssertionError: expected 'Vince 4.53 a sum, 10 at the most; Don…' to be 'Vince 4.65 a sum, 10 at the most; Don…' // Object.is equality
+
+Expected: "Vince 4.65 a sum, 10 at the most; Donnie 5.80 a sum, 20 at the most"
+Received: "Vince 4.53 a sum, 10 at the most; Donnie 5.80 a sum, 20 at the most"
+
+ ❯ tests/men.headcost.test.ts:140:23
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/men.headcost.test.ts > B3525 (1), B3539 (1): what a sum of Vince's and of Donnie's drawn head asks of the face player, the game's own readers alone > night.first seed 1987, 40000 ticks: the read is made, and its counts are the ones the row below says (Vince 4.96 a sum, 12 at the most; Donnie 5.82 a sum, 20 at the most)
+AssertionError: expected 'Vince 4.75 a sum, 12 at the most; Don…' to be 'Vince 4.96 a sum, 12 at the most; Don…' // Object.is equality
+
+Expected: "Vince 4.96 a sum, 12 at the most; Donnie 5.82 a sum, 20 at the most"
+Received: "Vince 4.75 a sum, 12 at the most; Donnie 5.82 a sum, 20 at the most"
+
+ ❯ tests/men.headcost.test.ts:140:23
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed | 2 expected fail (6)
+   Start at  03:19:38
+   Duration  19.87s (transform 1.86s, setup 0ms, import 2.39s, tests 17.31s, environment 0ms)
+
+EXIT 1 END 8:19:58 PM

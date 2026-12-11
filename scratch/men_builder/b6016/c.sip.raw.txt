@@ -1,0 +1,206 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_b6016c_sip.test.ts
+LISTREAD THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+
+stdout | tests/zz_b6016c_sip.test.ts > the way home of a cut sip and the share taken off (src/scenes/men/sip.ts) > Vince's own ease on the minus side (B2120 (3)): 9 drawn steps ending on the grab, no step of the share over 0.15, and the face takes it only on that side
+B6016C sip: ease {"steps":9,"before":0,"rise":[0.0631,0.0638,0.0642,0.0642,0.146,0.15,0.1487,0.15,0.15]}; sum of its rise 1; most 0.15000000000000002; most times 20: 3.0000000000000004
+B6016C sip: both {"off":0,"plus":0.5,"minus":0.1911}; yawOf(-15, 6) -12.133499999999998; the largest drawn step of the shoulders from -15: 2.2500000000000018, from -20: 3
+
+ ❯ |unit| tests/zz_b6016c_sip.test.ts (5 tests | 1 failed | 4 skipped) 69ms
+     ↓ the glass goes home by the clip's own steps, one a drawn step, and the hand walks on out past the glass's place (B2623 (1))
+     × Vince's own ease on the minus side (B2120 (3)): 9 drawn steps ending on the grab, no step of the share over 0.15, and the face takes it only on that side 17ms
+     ↓ the share is nil 6 steps before the grab, whole from the grab to the step the glass is back, nil 6 steps after, and never jumps
+     ↓ a drawn step is 4 ticks
+     ↓ from the grab to the step the glass is back the head is the clip's; the hold is the clip's at every pick-up and set-down; a cut takes the glass home in the hand; the breath is eased off and comes back with no jump
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/zz_b6016c_sip.test.ts > the way home of a cut sip and the share taken off (src/scenes/men/sip.ts) > Vince's own ease on the minus side (B2120 (3)): 9 drawn steps ending on the grab, no step of the share over 0.15, and the face takes it only on that side
+AssertionError: expected { steps: 9, before: +0, …(1) } to deeply equal { steps: 9, before: +0, …(1) }
+
+- Expected
++ Received
+
+  {
+    "before": 0,
+    "rise": [
+-     0.03,
+-     0.04,
+-     0.04,
+-     0.14833333333333334,
+-     0.14833333333333334,
+-     0.14833333333333334,
+-     0.14833333333333334,
+-     0.14833333333333334,
+-     0.14833333333333334,
++     0.0631,
++     0.0638,
++     0.0642,
++     0.0642,
++     0.146,
++     0.15,
++     0.1487,
++     0.15,
++     0.15,
+    ],
+    "steps": 9,
+  }
+
+ ❯ tests/zz_b6016c_sip.test.ts:192:23
+    190|     const ease = SIP_EASE_MINUS.Vince!;
+    191|     const rise = [0.03, 0.04, 0.04, 0.89 / 6, 0.89 / 6, 0.89 / 6, 0.89…
+    192|     expect.soft(ease).toEqual({ steps: 9, before: 0, rise });
+       |                       ^
+    193|     expect.soft(rise.reduce((a, b) => a + b, 0)).toBeCloseTo(1, 12);
+    194|     expect.soft(SIP_EASE_MINUS.Donnie).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  |unit| tests/zz_b6016c_sip.test.ts > the way home of a cut sip and the share taken off (src/scenes/men/sip.ts) > Vince's own ease on the minus side (B2120 (3)): 9 drawn steps ending on the grab, no step of the share over 0.15, and the face takes it only on that side
+AssertionError: step 4: expected 0.0631 to be close to 0.03, received difference is 0.033100000000000004, but expected 5e-13
+ ❯ tests/zz_b6016c_sip.test.ts:197:137
+    195|     const vince: SipRow = { grab: 12, back: 39, steps: 51, top: 20, lo…
+    196|     for (let s = 0; s <= 3; s++) expect.soft(sipSharePlusAt(vince, s, …
+    197|     for (let s = 4; s <= vince.grab; s++) expect.soft(sipSharePlusAt(v…
+       |                                                                                                                                         ^
+    198|     // A clip whose grab comes sooner than the rise is long: the commo…
+    199|     for (let s = 0; s < 12; s++) expect.soft(sipSharePlusAt({ ...vince…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  |unit| tests/zz_b6016c_sip.test.ts > the way home of a cut sip and the share taken off (src/scenes/men/sip.ts) > Vince's own ease on the minus side (B2120 (3)): 9 drawn steps ending on the grab, no step of the share over 0.15, and the face takes it only on that side
+AssertionError: step 5: expected 0.06380000000000001 to be close to 0.04, received difference is 0.02380000000000001, but expected 5e-13
+ ❯ tests/zz_b6016c_sip.test.ts:197:137
+    195|     const vince: SipRow = { grab: 12, back: 39, steps: 51, top: 20, lo…
+    196|     for (let s = 0; s <= 3; s++) expect.soft(sipSharePlusAt(vince, s, …
+    197|     for (let s = 4; s <= vince.grab; s++) expect.soft(sipSharePlusAt(v…
+       |                                                                                                                                         ^
+    198|     // A clip whose grab comes sooner than the rise is long: the commo…
+    199|     for (let s = 0; s < 12; s++) expect.soft(sipSharePlusAt({ ...vince…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  |unit| tests/zz_b6016c_sip.test.ts > the way home of a cut sip and the share taken off (src/scenes/men/sip.ts) > Vince's own ease on the minus side (B2120 (3)): 9 drawn steps ending on the grab, no step of the share over 0.15, and the face takes it only on that side
+AssertionError: step 6: expected 0.06419999999999998 to be close to 0.04, received difference is 0.02419999999999998, but expected 5e-13
+ ❯ tests/zz_b6016c_sip.test.ts:197:137
+    195|     const vince: SipRow = { grab: 12, back: 39, steps: 51, top: 20, lo…
+    196|     for (let s = 0; s <= 3; s++) expect.soft(sipSharePlusAt(vince, s, …
+    197|     for (let s = 4; s <= vince.grab; s++) expect.soft(sipSharePlusAt(v…
+       |                                                                                                                                         ^
+    198|     // A clip whose grab comes sooner than the rise is long: the commo…
+    199|     for (let s = 0; s < 12; s++) expect.soft(sipSharePlusAt({ ...vince…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  |unit| tests/zz_b6016c_sip.test.ts > the way home of a cut sip and the share taken off (src/scenes/men/sip.ts) > Vince's own ease on the minus side (B2120 (3)): 9 drawn steps ending on the grab, no step of the share over 0.15, and the face takes it only on that side
+AssertionError: step 7: expected 0.06419999999999998 to be close to 0.14833333333333334, received difference is 0.08413333333333337, but expected 5e-13
+ ❯ tests/zz_b6016c_sip.test.ts:197:137
+    195|     const vince: SipRow = { grab: 12, back: 39, steps: 51, top: 20, lo…
+    196|     for (let s = 0; s <= 3; s++) expect.soft(sipSharePlusAt(vince, s, …
+    197|     for (let s = 4; s <= vince.grab; s++) expect.soft(sipSharePlusAt(v…
+       |                                                                                                                                         ^
+    198|     // A clip whose grab comes sooner than the rise is long: the commo…
+    199|     for (let s = 0; s < 12; s++) expect.soft(sipSharePlusAt({ ...vince…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  |unit| tests/zz_b6016c_sip.test.ts > the way home of a cut sip and the share taken off (src/scenes/men/sip.ts) > Vince's own ease on the minus side (B2120 (3)): 9 drawn steps ending on the grab, no step of the share over 0.15, and the face takes it only on that side
+AssertionError: step 8: expected 0.14600000000000002 to be close to 0.14833333333333334, received difference is 0.002333333333333326, but expected 5e-13
+ ❯ tests/zz_b6016c_sip.test.ts:197:137
+    195|     const vince: SipRow = { grab: 12, back: 39, steps: 51, top: 20, lo…
+    196|     for (let s = 0; s <= 3; s++) expect.soft(sipSharePlusAt(vince, s, …
+    197|     for (let s = 4; s <= vince.grab; s++) expect.soft(sipSharePlusAt(v…
+       |                                                                                                                                         ^
+    198|     // A clip whose grab comes sooner than the rise is long: the commo…
+    199|     for (let s = 0; s < 12; s++) expect.soft(sipSharePlusAt({ ...vince…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  |unit| tests/zz_b6016c_sip.test.ts > the way home of a cut sip and the share taken off (src/scenes/men/sip.ts) > Vince's own ease on the minus side (B2120 (3)): 9 drawn steps ending on the grab, no step of the share over 0.15, and the face takes it only on that side
+AssertionError: step 9: expected 0.15000000000000002 to be close to 0.14833333333333334, received difference is 0.0016666666666666774, but expected 5e-13
+ ❯ tests/zz_b6016c_sip.test.ts:197:137
+    195|     const vince: SipRow = { grab: 12, back: 39, steps: 51, top: 20, lo…
+    196|     for (let s = 0; s <= 3; s++) expect.soft(sipSharePlusAt(vince, s, …
+    197|     for (let s = 4; s <= vince.grab; s++) expect.soft(sipSharePlusAt(v…
+       |                                                                                                                                         ^
+    198|     // A clip whose grab comes sooner than the rise is long: the commo…
+    199|     for (let s = 0; s < 12; s++) expect.soft(sipSharePlusAt({ ...vince…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  |unit| tests/zz_b6016c_sip.test.ts > the way home of a cut sip and the share taken off (src/scenes/men/sip.ts) > Vince's own ease on the minus side (B2120 (3)): 9 drawn steps ending on the grab, no step of the share over 0.15, and the face takes it only on that side
+AssertionError: step 10: expected 0.14869999999999994 to be close to 0.14833333333333334, received difference is 0.00036666666666659853, but expected 5e-13
+ ❯ tests/zz_b6016c_sip.test.ts:197:137
+    195|     const vince: SipRow = { grab: 12, back: 39, steps: 51, top: 20, lo…
+    196|     for (let s = 0; s <= 3; s++) expect.soft(sipSharePlusAt(vince, s, …
+    197|     for (let s = 4; s <= vince.grab; s++) expect.soft(sipSharePlusAt(v…
+       |                                                                                                                                         ^
+    198|     // A clip whose grab comes sooner than the rise is long: the commo…
+    199|     for (let s = 0; s < 12; s++) expect.soft(sipSharePlusAt({ ...vince…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  |unit| tests/zz_b6016c_sip.test.ts > the way home of a cut sip and the share taken off (src/scenes/men/sip.ts) > Vince's own ease on the minus side (B2120 (3)): 9 drawn steps ending on the grab, no step of the share over 0.15, and the face takes it only on that side
+AssertionError: step 11: expected 0.15000000000000002 to be close to 0.14833333333333334, received difference is 0.0016666666666666774, but expected 5e-13
+ ❯ tests/zz_b6016c_sip.test.ts:197:137
+    195|     const vince: SipRow = { grab: 12, back: 39, steps: 51, top: 20, lo…
+    196|     for (let s = 0; s <= 3; s++) expect.soft(sipSharePlusAt(vince, s, …
+    197|     for (let s = 4; s <= vince.grab; s++) expect.soft(sipSharePlusAt(v…
+       |                                                                                                                                         ^
+    198|     // A clip whose grab comes sooner than the rise is long: the commo…
+    199|     for (let s = 0; s < 12; s++) expect.soft(sipSharePlusAt({ ...vince…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  |unit| tests/zz_b6016c_sip.test.ts > the way home of a cut sip and the share taken off (src/scenes/men/sip.ts) > Vince's own ease on the minus side (B2120 (3)): 9 drawn steps ending on the grab, no step of the share over 0.15, and the face takes it only on that side
+AssertionError: step 12: expected 0.15000000000000002 to be close to 0.14833333333333334, received difference is 0.0016666666666666774, but expected 5e-13
+ ❯ tests/zz_b6016c_sip.test.ts:197:137
+    195|     const vince: SipRow = { grab: 12, back: 39, steps: 51, top: 20, lo…
+    196|     for (let s = 0; s <= 3; s++) expect.soft(sipSharePlusAt(vince, s, …
+    197|     for (let s = 4; s <= vince.grab; s++) expect.soft(sipSharePlusAt(v…
+       |                                                                                                                                         ^
+    198|     // A clip whose grab comes sooner than the rise is long: the commo…
+    199|     for (let s = 0; s < 12; s++) expect.soft(sipSharePlusAt({ ...vince…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  |unit| tests/zz_b6016c_sip.test.ts > the way home of a cut sip and the share taken off (src/scenes/men/sip.ts) > Vince's own ease on the minus side (B2120 (3)): 9 drawn steps ending on the grab, no step of the share over 0.15, and the face takes it only on that side
+AssertionError: expected 0.15000000000000002 to be less than or equal to 0.15
+ ❯ tests/zz_b6016c_sip.test.ts:207:23
+    205|       most = Math.max(most, step);
+    206|     }
+    207|     expect.soft(most).toBeLessThanOrEqual(0.15);
+       |                       ^
+    208|     expect.soft(most * 20).toBeLessThanOrEqual(3.0);
+    209|     console.log(`B6016C sip: ease ${JSON.stringify(ease)}; sum of its …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  |unit| tests/zz_b6016c_sip.test.ts > the way home of a cut sip and the share taken off (src/scenes/men/sip.ts) > Vince's own ease on the minus side (B2120 (3)): 9 drawn steps ending on the grab, no step of the share over 0.15, and the face takes it only on that side
+AssertionError: expected 3.0000000000000004 to be less than or equal to 3
+ ❯ tests/zz_b6016c_sip.test.ts:208:28
+    206|     }
+    207|     expect.soft(most).toBeLessThanOrEqual(0.15);
+    208|     expect.soft(most * 20).toBeLessThanOrEqual(3.0);
+       |                            ^
+    209|     console.log(`B6016C sip: ease ${JSON.stringify(ease)}; sum of its …
+    210|     // The common share's largest step, for the record: 0.241 (3.0 deg…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  |unit| tests/zz_b6016c_sip.test.ts > the way home of a cut sip and the share taken off (src/scenes/men/sip.ts) > Vince's own ease on the minus side (B2120 (3)): 9 drawn steps ending on the grab, no step of the share over 0.15, and the face takes it only on that side
+AssertionError: expected 0.1911 to be close to 0.11, received difference is 0.08109999999999999, but expected 5e-13
+ ❯ tests/zz_b6016c_sip.test.ts:221:29
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 skipped (5)
+   Start at  03:33:37
+   Duration  2.98s (transform 2.16s, setup 0ms, import 2.72s, tests 69ms, environment 0ms)
+
+EXIT 1

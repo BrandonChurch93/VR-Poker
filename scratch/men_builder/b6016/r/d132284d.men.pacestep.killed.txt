@@ -1,0 +1,36 @@
+TREE d132284d with what git status shows:  men.pacestep 00590a852bcf
+START 8:14:14 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.pacestep.test.ts > the pace of the shoulders' turn, step by step (the man as the page draws him, rough; the lead's B3281 (3), B3287 (3)) > Vince, from his rest: the read is made, and its count is the one the row below says (9 of 122 drawn steps of the count)
+MEASURED Vince, from his rest: 0.9 s, 9 starts read 48 drawn steps each; (i) THE HOLD: 18 first drawings of a step with no room, the turn moved on 18, the most 0.250 degrees (raise.3 from his rest, drawn step 3 (its step 2): the turn -5.01 -> -5.26 degrees); (ii) THE TURN GOES ON: the pace alone reaches the look's own turn inside the read in 9 starts (not inside it in 0; the look's own turn stood up to 4.02 degrees from the turn before the clip), late in 0; THE BAND'S PACE: 9 of 122 drawn steps of the count move the turn more than the band widens on that step, in 5 of 9 starts, the most 0.579 degrees over (push-a-bet.3 from his rest, drawn step 8 (the clip's drawn step 8): the turn moved 0.829 degrees, the band widens 0.25 on that step); PRINTED, NO BAR: 1 of them move it more than 1.5 degrees
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Worker forks emitted error.
+ ❯ EventEmitter.onTaskError node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:3526:21
+ ❯ EventEmitter.emit node:events:524:28
+ ❯ ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:3092:22
+ ❯ ChildProcess.emit node:events:524:28
+ ❯ ChildProcess._handle.onexit node:internal/child_process:293:12
+
+Caused by: Error: Worker exited unexpectedly
+ ❯ ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:3090:33
+ ❯ ChildProcess.emit node:events:524:28
+ ❯ ChildProcess._handle.onexit node:internal/child_process:293:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files   (1)
+      Tests  1 passed (21)
+     Errors  1 error
+   Start at  03:14:14
+   Duration  3.84s (transform 1.99s, setup 0ms, import 2.53s, tests 0ms, environment 0ms)
+
+EXIT 1 END 8:14:18 PM

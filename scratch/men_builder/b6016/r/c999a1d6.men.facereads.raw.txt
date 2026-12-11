@@ -1,0 +1,33 @@
+TREE c999a1d6 with what git status shows:  men.facereads 1bbfcac5d50d
+START 8:21:23 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.facereads.test.ts > how often a second start's drawing reads the whole face (the man as the page draws him, rough; the lead's B3302, B3307 (2)) > Vince, sip.1 cut by "call" then "raise": the read is made, and its counts are the ones the row below says (7.53 against 2.00 calls of faceAt a drawing)
+MEASURED Vince, sip.1 cut by "call" then "raise": 8.7 s, 884 second starts, 7072 drawn steps each drawn with the pace and with none; calls of faceAt a drawing: 7.53 with the pace (the most 10), 2.00 with none (the most 2); more with the pace in 7072 of 7072 drawings; drawings by calls with the pace: 4: 528, 6: 792, 8: 5568, 10: 184; PRINTED, NO BAR: 0.202 ms inside faceAt a drawing with the pace of the drawing's 0.846, 0.059 of 0.306 with none; calls of applyBody a drawing 4.76 and 2.00; whole writes of his bones a drawing 5.47 and 4.47
+
+stdout | tests/men.facereads.test.ts > how often a second start's drawing reads the whole face (the man as the page draws him, rough; the lead's B3302, B3307 (2)) > Vince, sip.2 cut by "call" then "raise": the read is made, and its counts are the ones the row below says (7.67 against 2.00 calls of faceAt a drawing)
+MEASURED Vince, sip.2 cut by "call" then "raise": 8.1 s, 884 second starts, 7072 drawn steps each drawn with the pace and with none; calls of faceAt a drawing: 7.67 with the pace (the most 10), 2.00 with none (the most 2); more with the pace in 7072 of 7072 drawings; drawings by calls with the pace: 4: 528, 6: 792, 8: 5088, 10: 664; PRINTED, NO BAR: 0.199 ms inside faceAt a drawing with the pace of the drawing's 0.837, 0.056 of 0.304 with none; calls of applyBody a drawing 4.83 and 2.00; whole writes of his bones a drawing 5.47 and 4.47
+
+stdout | tests/men.facereads.test.ts > how often a second start's drawing reads the whole face (the man as the page draws him, rough; the lead's B3302, B3307 (2)) > Donnie, sip.1 cut by "call" then "raise": the read is made, and its counts are the ones the row below says (16.24 against 4.00 calls of faceAt a drawing)
+MEASURED Donnie, sip.1 cut by "call" then "raise": 6.5 s, 548 second starts, 4384 drawn steps each drawn with the pace and with none; calls of faceAt a drawing: 16.24 with the pace (the most 20), 4.00 with none (the most 4); more with the pace in 4384 of 4384 drawings; drawings by calls with the pace: 8: 180, 12: 227, 16: 3126, 20: 851; PRINTED, NO BAR: 0.405 ms inside faceAt a drawing with the pace of the drawing's 1.070, 0.107 of 0.376 with none; calls of applyBody a drawing 5.06 and 2.00; whole writes of his bones a drawing 5.00 and 4.00
+
+stdout | tests/men.facereads.test.ts > how often a second start's drawing reads the whole face (the man as the page draws him, rough; the lead's B3302, B3307 (2)) > Donnie, sip.2 cut by "call" then "raise": the read is made, and its counts are the ones the row below says (16.54 against 4.00 calls of faceAt a drawing)
+MEASURED Donnie, sip.2 cut by "call" then "raise": 5.6 s, 510 second starts, 4080 drawn steps each drawn with the pace and with none; calls of faceAt a drawing: 16.54 with the pace (the most 20), 4.00 with none (the most 4); more with the pace in 4080 of 4080 drawings; drawings by calls with the pace: 8: 140, 12: 202, 16: 2704, 20: 1034; PRINTED, NO BAR: 0.390 ms inside faceAt a drawing with the pace of the drawing's 1.013, 0.101 of 0.353 with none; calls of applyBody a drawing 5.14 and 2.00; whole writes of his bones a drawing 5.00 and 4.00
+
+stdout | tests/men.facereads.test.ts > how often a second start's drawing reads the whole face (the man as the page draws him, rough; the lead's B3302, B3307 (2)) > Donnie, sip.3 cut by "call" then "raise": the read is made, and its counts are the ones the row below says (16.14 against 4.00 calls of faceAt a drawing)
+MEASURED Donnie, sip.3 cut by "call" then "raise": 6.4 s, 586 second starts, 4688 drawn steps each drawn with the pace and with none; calls of faceAt a drawing: 16.14 with the pace (the most 20), 4.00 with none (the most 4); more with the pace in 4688 of 4688 drawings; drawings by calls with the pace: 8: 180, 12: 241, 16: 3506, 20: 761; PRINTED, NO BAR: 0.383 ms inside faceAt a drawing with the pace of the drawing's 1.004, 0.102 of 0.359 with none; calls of applyBody a drawing 5.03 and 2.00; whole writes of his bones a drawing 5.00 and 4.00
+
+ ✓ |unit| tests/men.facereads.test.ts (10 tests) 35319ms
+     ✓ Vince, sip.1 cut by "call" then "raise": the read is made, and its counts are the ones the row below says (7.53 against 2.00 calls of faceAt a drawing)  8708ms
+     ✓ Vince, sip.2 cut by "call" then "raise": the read is made, and its counts are the ones the row below says (7.67 against 2.00 calls of faceAt a drawing)  8107ms
+     ✓ Donnie, sip.1 cut by "call" then "raise": the read is made, and its counts are the ones the row below says (16.24 against 4.00 calls of faceAt a drawing)  6487ms
+     ✓ Donnie, sip.2 cut by "call" then "raise": the read is made, and its counts are the ones the row below says (16.54 against 4.00 calls of faceAt a drawing)  5586ms
+     ✓ Donnie, sip.3 cut by "call" then "raise": the read is made, and its counts are the ones the row below says (16.14 against 4.00 calls of faceAt a drawing)  6416ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed | 5 expected fail (10)
+   Start at  03:21:24
+   Duration  42.36s (transform 2.12s, setup 0ms, import 2.69s, tests 35.32s, environment 0ms)
+
+EXIT 0 END 8:22:06 PM

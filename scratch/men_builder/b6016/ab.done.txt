@@ -1,0 +1,80 @@
+BEGIN 8:12:45 PM on f4ddf42fef7b52a6c8c1ebabd187ef4a0e1f59d1, git status 0 lines
+ON 0743e0b4 = 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 8:12:51 PM, git status 0 lines
+DISK before 0743e0b4 men.pacestep: 1835 MB 8:12:51 PM
+0743e0b4 men.pacestep END 8:13:04 PM:  Tests 2 failed | 12 passed | 7 expected fail (21); EXIT 1
+DISK before 0743e0b4 men.facereads: 1835 MB 8:13:04 PM
+0743e0b4 men.facereads END 8:13:45 PM:  Tests 5 passed | 5 expected fail (10); EXIT 0
+DISK before 0743e0b4 men.headcost: 1836 MB 8:13:45 PM
+0743e0b4 men.headcost END 8:14:05 PM:  Tests 4 passed | 2 expected fail (6); EXIT 0
+DISK before 0743e0b4 men.lookbound: 1835 MB 8:14:05 PM
+0743e0b4 men.lookbound END 8:14:12 PM:  Tests 8 passed (8); EXIT 0
+AFTER 0743e0b4: git status 0 lines
+ON d132284d = d132284d020313b930c70cdd0f9efb8139ae8d09 8:14:13 PM, git status 0 lines
+DISK before d132284d men.pacestep: 1835 MB 8:14:13 PM
+d132284d men.pacestep END 8:14:18 PM:  Tests 1 passed (21); EXIT 1
+DISK before d132284d men.facereads: 1835 MB 8:14:18 PM
+d132284d men.facereads END 8:14:57 PM:  Tests 5 passed | 5 expected fail (10); EXIT 0
+DISK before d132284d men.headcost: 1835 MB 8:14:57 PM
+d132284d men.headcost END 8:15:18 PM:  Tests 4 passed | 2 expected fail (6); EXIT 0
+AFTER d132284d: git status 0 lines
+ON bb21df51 = bb21df51fe929fbb3d2b2cec6c9cbeced4791297 8:15:18 PM, git status 0 lines
+DISK before bb21df51 men.pacestep: 1835 MB 8:15:18 PM
+bb21df51 men.pacestep END 8:15:30 PM:  Tests 4 failed | 10 passed | 7 expected fail (21); EXIT 1
+DISK before bb21df51 men.facereads: 1835 MB 8:15:30 PM
+bb21df51 men.facereads END 8:16:06 PM:  Tests 2 failed | 3 passed | 5 expected fail (10); EXIT 1
+DISK before bb21df51 men.headcost: 1835 MB 8:16:06 PM
+bb21df51 men.headcost END 8:16:26 PM:  Tests 2 failed | 2 passed | 2 expected fail (6); EXIT 1
+AFTER bb21df51: git status 0 lines
+ON b6d9ada6 = b6d9ada6a0aa67ef59521af1d0bb03ed14f90256 8:16:26 PM, git status 0 lines
+DISK before b6d9ada6 men.pacestep: 1835 MB 8:16:26 PM
+b6d9ada6 men.pacestep END 8:16:39 PM:  Tests 4 failed | 10 passed | 7 expected fail (21); EXIT 1
+DISK before b6d9ada6 men.facereads: 1835 MB 8:16:39 PM
+b6d9ada6 men.facereads END 8:17:14 PM:  Tests 2 failed | 3 passed | 5 expected fail (10); EXIT 1
+DISK before b6d9ada6 men.headcost: 1835 MB 8:17:14 PM
+b6d9ada6 men.headcost END 8:17:35 PM:  Tests 2 failed | 2 passed | 2 expected fail (6); EXIT 1
+AFTER b6d9ada6: git status 0 lines
+ON f2b398c5 = f2b398c5916ff5d9764697de7266f2c4c2a666c9 8:17:35 PM, git status 0 lines
+DISK before f2b398c5 men.pacestep: 1835 MB 8:17:35 PM
+f2b398c5 men.pacestep END 8:17:48 PM:  Tests 2 failed | 12 passed | 7 expected fail (21); EXIT 1
+DISK before f2b398c5 men.facereads: 1835 MB 8:17:48 PM
+f2b398c5 men.facereads END 8:18:27 PM:  Tests 5 passed | 5 expected fail (10); EXIT 0
+DISK before f2b398c5 men.headcost: 1835 MB 8:18:27 PM
+f2b398c5 men.headcost END 8:18:48 PM:  Tests 4 passed | 2 expected fail (6); EXIT 0
+AFTER f2b398c5: git status 0 lines
+ON e21adde78 = e21adde78a1071d5d9a64900ccc7578f913a5d77 8:18:48 PM, git status 0 lines
+DISK before e21adde78 men.pacestep: 1835 MB 8:18:48 PM
+e21adde78 men.pacestep END 8:19:00 PM:  Tests 4 failed | 10 passed | 7 expected fail (21); EXIT 1
+DISK before e21adde78 men.facereads: 1835 MB 8:19:00 PM
+e21adde78 men.facereads END 8:19:37 PM:  Tests 2 failed | 3 passed | 5 expected fail (10); EXIT 1
+DISK before e21adde78 men.headcost: 1835 MB 8:19:37 PM
+e21adde78 men.headcost END 8:19:58 PM:  Tests 2 failed | 2 passed | 2 expected fail (6); EXIT 1
+AFTER e21adde78: git status 0 lines
+ON 47016648 = 47016648d340fbd4333409e8fef1294207bc02a2 8:19:58 PM, git status 0 lines
+DISK before 47016648 men.pacestep: 1835 MB 8:19:58 PM
+47016648 men.pacestep END 8:20:10 PM:  Tests 2 failed | 12 passed | 7 expected fail (21); EXIT 1
+DISK before 47016648 men.facereads: 1835 MB 8:20:10 PM
+47016648 men.facereads END 8:20:49 PM:  Tests 5 passed | 5 expected fail (10); EXIT 0
+DISK before 47016648 men.headcost: 1835 MB 8:20:49 PM
+47016648 men.headcost END 8:21:10 PM:  Tests 4 passed | 2 expected fail (6); EXIT 0
+AFTER 47016648: git status 0 lines
+ON c999a1d6 = c999a1d6401ee5ef13dd1ec9f42d5b4d0ad87b55 8:21:10 PM, git status 0 lines
+DISK before c999a1d6 men.pacestep: 1835 MB 8:21:10 PM
+c999a1d6 men.pacestep END 8:21:23 PM:  Tests 2 failed | 12 passed | 7 expected fail (21); EXIT 1
+DISK before c999a1d6 men.facereads: 1835 MB 8:21:23 PM
+c999a1d6 men.facereads END 8:22:06 PM:  Tests 5 passed | 5 expected fail (10); EXIT 0
+DISK before c999a1d6 men.headcost: 1835 MB 8:22:06 PM
+c999a1d6 men.headcost END 8:22:27 PM:  Tests 4 passed | 2 expected fail (6); EXIT 0
+AFTER c999a1d6: git status 0 lines
+ON 0743e0b4 = 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 8:22:27 PM, git status 0 lines
+DISK before 0743e0b4 men.headturn: 1835 MB 8:22:28 PM
+0743e0b4 men.headturn END 8:25:56 PM:  Tests 2 passed (2); EXIT 0
+DISK before 0743e0b4 men.siprelease: 1835 MB 8:25:56 PM
+0743e0b4 men.siprelease END 8:29:12 PM:  Tests 10 passed (10); EXIT 0
+DISK before 0743e0b4 men.sip: 1835 MB 8:29:12 PM
+0743e0b4 men.sip END 8:33:09 PM:  Tests 5 passed (5); EXIT 0
+AFTER 0743e0b4: git status 0 lines
+ON d132284d = d132284d020313b930c70cdd0f9efb8139ae8d09 8:33:09 PM, git status 0 lines
+DISK before d132284d men.pacestep: 1835 MB 8:33:10 PM
+d132284d men.pacestep END 8:33:22 PM:  Tests 2 failed | 12 passed | 7 expected fail (21); EXIT 1
+AFTER d132284d: git status 0 lines
+BACK 8:33:22 PM on f4ddf42fef7b52a6c8c1ebabd187ef4a0e1f59d1 branch scratch/men_builder-b5978-rows, git status 0 lines, disk 1835 MB

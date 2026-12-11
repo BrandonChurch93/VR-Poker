@@ -1,0 +1,12 @@
+diff --git a/src/scenes/vince/built/man.ts b/src/scenes/vince/built/man.ts
+index 8e1f0f5dd..260207604 100644
+--- a/src/scenes/vince/built/man.ts
++++ b/src/scenes/vince/built/man.ts
+@@ -501,6 +501,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
+       // the sip's own pace is not known (nothing is paced, as on the sip's step it was not). Leaves the bones on
+       // `drawn`.
+       const walkOutPaceOf = (st: Readonly<ManState>, entered: { step: number; before: Now; from: Now }, d: Readonly<Now>): Pace | null | undefined => {
++        if (st) return undefined; // B6016 (4)(d), working tree alone, never committed: the hunk out
+         const was = entered.from;
+         const row = d.as === "PLAYS" ? sips.get(d.name) : undefined;
+         if (!row || entered.step <= 0 || was.as !== "PLAYS" || was.name !== d.name || !(d.step < was.step) || !(d.step < row.grab)) return undefined;
