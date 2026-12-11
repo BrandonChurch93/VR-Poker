@@ -2614,7 +2614,7 @@ bit-exact identical poses …": 33,705 ms, under the file's `LONG = 180_000`. In
 the same two rows read 65,410 ms and 35,611 ms. Neither file is the shop's; both were last changed on Dec 6
 (`git log -1 -- <file>`, c30863e42); I changed no line of either. Rule 4 of my task names these files to be run
 whole, so I ran them. B5850 (4)'s "No row runs past 30,000 ms" I read as said of rows I write and of my search
-(STATED); if it was meant of every row I run, these two are over it and have been on every rule 4 read.
+(STATED); if it was meant of every row I run, these two are over it, here and on the afternoon's read; of rule 4 reads before today's I hold no row times.
 
 **Not run.** The shop's whole group of 89 files (3,385 s by section 33's read) and every browser row: nothing is
 being named, and the group is run whole before any naming. So the six red rows the group carried on fcab55c7 by
