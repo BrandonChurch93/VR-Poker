@@ -1,0 +1,39 @@
+toprow PAPER, written 4:41:20 AM MT Dec 11 (clock read), by B6168 (6). ON PAPER ONLY: nothing run for it but reads of kept files; nothing made,
+nothing drawn, no knob stepped, no test changed. Film row 1: the 13 px of the tooth's top row among the 33 dark px.
+
+RED FIRST
+ P1 Film row 1 stays RED, 33 px against a bar of 0, on bcbbbe7c. This paper closes nothing.
+ P2 MY MISS: a line of the page's own kept log bears on the question and none of my pages a14, a15, a16, r1top laid it beside the reads.
+    MEASURED (sed -n 22p /tmp/l99/page_c101.film.log; the file's sha256 begins cac19e27): "of the 33 px, by the parts' picture: skin 33; 7 of
+    them inside the outline's own column run; as lit and with the paint alone (mean Lum): skin 56.8 and 143.9; right above each dark run
+    stands: skin 15".
+
+WHAT THE KEPT LINE SAYS, AND WHAT IT DOES NOT
+ P3 MEASURED from the test's copy (/tmp/l41/mouthpage.ts lines 425 to 437, 516, 733): the parts' picture draws the head's skin white, the upper
+    teeth yellow, the hollow blue; a px is named skin when all three channels stand over 127. Skin and tooth part in the blue channel alone.
+    So at each of the 33 px, the 13 among them, the page's own draw holds blue over 127: by that rule the skin takes more than half the px.
+ P4 What it does not say. (a) The rule's own warning (the test's lines 137, 138): a px half tooth, half hollow also reads 128, 128, 128, so
+    "skin" can be such a px. By files the 26 px above the outline hold no hollow at 104 of 104 places (a14 A2), so I do not take the 13 for
+    that; the 7 inside the outline's run may be that (by files hollow 19, tooth 9 of 28 places; a14 A3). (b) The share is "over half", no
+    number px by px. (c) 56.8 and 143.9 are means over all 33; from a mean the 13 cannot be parted (20 px at 215 or more would leave the 13
+    anywhere down to 35).
+ P5 So, STATED by me from P2 and P3, laid on no row: at the 13 px the page drew the lip's skin over more than half of each px. That is the
+    lip's edge, the head's (B5684). Whether the dark on them is the lamps' or a paint's stays UNKNOWN px by px; over the 33 as a whole the
+    paint alone is light (143.9) and the lit picture dark (56.8), which is the lamps' step and no paint's.
+ P6 This sits with r1top T3 (neither paint of mine makes the step from the dark row to the lit one) and takes back a14's line "by files alone
+    it cannot be said whether the page drew tooth or lip": by files it cannot; by the page's own kept line it drew skin over half of each.
+
+THE ONE READ THAT WOULD SAY IT PX BY PX
+ P7 What: one print line in a SCRATCH COPY of the page's test (as the c99 and c101 prints were; the test's own file not touched), on the film
+    bcbbbe7c as it stands: for each of the 33 px, its x and y, the parts' picture's three channels, Lum as lit, Lum with the paint alone.
+    One thing changed and named: that print line. No knob, no make, no lamp, no row.
+ P8 Cost, MEASURED on the last such draws: one film page draw, 620 to 630 s, 146 MB at its peak; one process; its disk peak UNKNOWN (I hold
+    no number for it). IT DRAWS: it is not run before the lead's word.
+ P9 What cannot stand in for it: a read by files at 16 places a px costs nothing but my reader's room against the page is 1 px, the very
+    width in question, and its own check fails by 63 px of 2379. It would not rule. I do not run it as an answer.
+ P10 FORECAST, written before any such draw. At the 13 px: blue over 127 at 13 of 13 (the kept line says so already); blue 190 or more at 8
+    or more of the 13; Lum with the paint alone 110 to 180 at each; Lum as lit 40 to 66 at each (c101 has these). If so: the lip's skin
+    stands on the px and the lamps set it dark; no paint of mine does; nothing of mine would meet those 13 px, and row 1 stays RED on any
+    build of mine with this head and these lamps. If the paint alone reads under 70 at any of the 13, a paint sets it and I say whose.
+ P11 What the read would NOT say: why the copy counts 0 there; whether the row's rule should count a lip's shade as "dark over the tooth
+    tops". The rule is the test's; I change no test and offer no change.

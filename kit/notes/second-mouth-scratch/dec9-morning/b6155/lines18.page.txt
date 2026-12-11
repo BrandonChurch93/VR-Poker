@@ -95,3 +95,7 @@ and 0.24 to 0.25 (right), and 0.03 more one px under, where the page reads lit. 
 PUT ON 4:31:17 AM MT Dec 11 (clock read), line C: the read by files is run (b6155/r13out.page.txt). MEASURED by my reader: outward of each end of the
 row stands my piece's hollow alone for 8 px (left) and 10 px (right), then the head's skin, which holds most places from 13 and 15 px out. The page's
 dark (12 and 15 px) is that hollow; its outer end is the lip's corner. Row 13 stays RED.
+
+PUT ON 4:41:35 AM MT Dec 11 (clock read), by B6168. Line A (film row 1): b6155/toprow.paper.txt: a kept line of the page's log says the page drew
+skin over more than half of each of the 33 px; the read that would say it px by px draws, 620 to 630 s, and is not run before the lead's word.
+The row 12 line: b6155/cpedge.page.txt (E7) puts my tenths right; the left end stays NOT MET at 0.673. Nothing here is made or offered.
