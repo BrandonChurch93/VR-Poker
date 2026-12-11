@@ -1,0 +1,185 @@
+ADDENDUM V TO THE NOT MET FILE -- written 7:05:44 PM MT by the clock, Dec 10, 2026, by /root/vince_head_second. Beside line 11 (U1) and addenda T and U:
+what those read at the close view, read again at the SEAT view (the view that decides, B5066) over line 11's own 28 columns x 624..651, at the
+join's C rest of the placed pair. A read by files and kept stills alone (seat_kinds_read.py, pushed to scratch before its first run). It is NOT
+the reader of record of line 11 and gives no number of line 11. The rule stands whole in the tool's head; it was written before any number of
+this read and after those of addenda R to U, as its head says. The runs, by the files they wrote: rough exit 0 started 7:04:03 PM ended 7:04:05 PM MT
+(before it: / 1706 MB free;/dev/shm 3896 MB free;mem avail 7099 MB;), which was the size of film's; film exit 0 started 7:04:19 PM ended 7:04:23 PM MT (before it: / 1706 MB free;/dev/shm 3896 MB free;mem avail 7094 MB;);
+each under ulimit -v 3000000, python3 -B; stderr rough 0 B, film 0 B; nothing ran beside them. No make, no draw, no build; no approved picture
+opened; nothing placed, named or laid. NO BAR IS OFFERED and this read rules nothing. No row is reworded. No word is said on how a still reads to
+the eye. The outputs are whole, no line cut: rough 65 lines, 11281 B; film 61 lines, 10880 B.
+----- the tool's output, rough, whole -----
+seat_kinds_read.py rough: public/assets/men/vince-head.rough.glb, 3539896 bytes | the still /tmp/vh/joinrest/L_C_rough/vince_rough_seat_rest.png | the pose /tmp/vh/joinrest/L_C_rough/restb.rough.json | the head's picture 1024 x 1024 texels | 1 seat px is 2.100 thousandths at the lips | the line's px y1 over the 28 columns: least 364, middle 365, greatest 365 | raster and pictures 1.5 s
+the kinds, by shade_sum.py's own names: 0 = nothing | 1 = showing skin, its own paint | 2 = showing skin, FLAT paint | 3 = skin behind the lips, its own paint | 4 = skin behind the lips, FLAT paint, the line's own points alone | 5 = upper teeth | 6 = lower teeth | 7 = gums | 8 = tongue | 9 = lining | 10 = another part | 11 = an eyeball | 12 = skin behind the lips, FLAT paint, a corner OFF the line
+row -14: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 14.0, Lum 108.9 | the unlit drawn colour of all that shows of the head: q 17.0, Lum 156.4; the point colour there 255 255 255
+row -13: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 13.2, Lum 114.2 | the unlit drawn colour of all that shows of the head: q 17.3, Lum 152.8; the point colour there 255 255 255
+row -12: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 12.2, Lum 121.8 | the unlit drawn colour of all that shows of the head: q 17.2, Lum 152.7; the point colour there 255 255 255
+row -11: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 11.4, Lum 127.9 | the unlit drawn colour of all that shows of the head: q 16.9, Lum 155.3; the point colour there 255 255 255
+row -10: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 11.3, Lum 130.1 | the unlit drawn colour of all that shows of the head: q 16.7, Lum 156.9; the point colour there 255 255 255
+row  -9: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 11.2, Lum 129.7 | the unlit drawn colour of all that shows of the head: q 16.5, Lum 158.7; the point colour there 255 255 255
+row  -8: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 10.9, Lum 131.5 | the unlit drawn colour of all that shows of the head: q 16.3, Lum 159.8; the point colour there 255 255 255
+row  -7: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 10.5, Lum 134.8 | the unlit drawn colour of all that shows of the head: q 15.9, Lum 161.0; the point colour there 255 255 255
+row  -6: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 9.9, Lum 139.1 | the unlit drawn colour of all that shows of the head: q 15.6, Lum 162.1; the point colour there 255 255 255
+row  -5: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 9.5, Lum 145.5 | the unlit drawn colour of all that shows of the head: q 15.6, Lum 163.2; the point colour there 255 255 255
+row  -4: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 9.1, Lum 150.2 | the unlit drawn colour of all that shows of the head: q 15.4, Lum 164.1; the point colour there 255 255 255
+row  -3: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 9.6, Lum 137.8 | the unlit drawn colour of all that shows of the head: q 15.3, Lum 165.2; the point colour there 255 255 255
+row  -2: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 11.0, Lum 116.5 | the unlit drawn colour of all that shows of the head: q 15.6, Lum 163.7; the point colour there 255 255 255
+row  -1: samples of 1792 by kind: 1: 1727; 3: 65 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 14.1, Lum 91.5 | the unlit drawn colour of all that shows of the head: q 16.9, Lum 152.2; the point colour there 255 255 255
+row  +0: samples of 1792 by kind: 1: 838; 3: 954 | px of 28 whose greater part is not showing skin: 13 | the lit still: q 16.9, Lum 69.6 | the unlit drawn colour of all that shows of the head: q 17.7, Lum 143.6; the point colour there 255 255 255
+row  +1: samples of 1792 by kind: 1: 580; 3: 1189; 12: 23 | px of 28 whose greater part is not showing skin: 18 | the lit still: q 14.0, Lum 130.2 | the unlit drawn colour of all that shows of the head: q 19.7, Lum 133.2; the point colour there 255 255 255
+row  +2: samples of 1792 by kind: 1: 1712; 3: 80 | px of 28 whose greater part is not showing skin: 1 | the lit still: q 12.0, Lum 139.4 | the unlit drawn colour of all that shows of the head: q 18.6, Lum 147.8; the point colour there 255 255 255
+row  +3: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 12.6, Lum 127.2 | the unlit drawn colour of all that shows of the head: q 17.7, Lum 151.1; the point colour there 255 255 255
+row  +4: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 13.5, Lum 113.8 | the unlit drawn colour of all that shows of the head: q 17.6, Lum 150.2; the point colour there 255 255 255
+row  +5: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 13.6, Lum 100.7 | the unlit drawn colour of all that shows of the head: q 17.2, Lum 149.9; the point colour there 255 255 255
+row  +6: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 14.3, Lum 83.6 | the unlit drawn colour of all that shows of the head: q 16.7, Lum 147.8; the point colour there 255 255 255
+row  +7: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 13.5, Lum 83.9 | the unlit drawn colour of all that shows of the head: q 16.3, Lum 148.4; the point colour there 255 255 255
+row  +8: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 13.0, Lum 87.7 | the unlit drawn colour of all that shows of the head: q 15.8, Lum 150.3; the point colour there 255 255 255
+row  +9: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 12.4, Lum 90.6 | the unlit drawn colour of all that shows of the head: q 15.5, Lum 152.0; the point colour there 255 255 255
+row +10: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 11.9, Lum 92.4 | the unlit drawn colour of all that shows of the head: q 15.4, Lum 152.7; the point colour there 255 255 255
+row +11: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 11.1, Lum 104.5 | the unlit drawn colour of all that shows of the head: q 15.2, Lum 153.8; the point colour there 255 255 255
+row +12: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 10.0, Lum 124.5 | the unlit drawn colour of all that shows of the head: q 15.1, Lum 157.8; the point colour there 255 255 255
+row +13: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 9.1, Lum 136.3 | the unlit drawn colour of all that shows of the head: q 14.7, Lum 161.8; the point colour there 255 255 255
+===== rough, OVER (rows 1 to 14 px over the line, px wholly showing skin of its own paint): 385 px | the middle of: the lit q 10.9, the unlit q 16.3, the lit q less the unlit q -5.3, the lit Lum 130.3, the unlit Lum 160.2
+   lit Lum  60.. 69:     2 px | lit q 17.6 | unlit q 18.3 | lit less unlit -0.8 | unlit Lum 146.2
+   lit Lum  70.. 79:    10 px | lit q 16.3 | unlit q 17.7 | lit less unlit -1.6 | unlit Lum 150.4
+   lit Lum  80.. 89:    24 px | lit q 14.9 | unlit q 17.2 | lit less unlit -2.3 | unlit Lum 151.2
+   lit Lum  90.. 99:     7 px | lit q 13.3 | unlit q 17.2 | lit less unlit -3.3 | unlit Lum 151.4
+   lit Lum 100..109:    21 px | lit q 13.0 | unlit q 17.0 | lit less unlit -3.7 | unlit Lum 152.1
+   lit Lum 110..119:    32 px | lit q 12.6 | unlit q 17.0 | lit less unlit -4.4 | unlit Lum 154.5
+   lit Lum 120..129:    89 px | lit q 11.4 | unlit q 16.5 | lit less unlit -5.0 | unlit Lum 158.9
+   lit Lum 130..139:    97 px | lit q 10.5 | unlit q 16.0 | lit less unlit -5.5 | unlit Lum 161.5
+   lit Lum 140..149:    29 px | lit q 9.9 | unlit q 15.7 | lit less unlit -6.0 | unlit Lum 160.6
+   lit Lum 150..159:    23 px | lit q 8.8 | unlit q 15.6 | lit less unlit -6.9 | unlit Lum 161.9
+   lit Lum 160..169:    51 px | lit q 8.3 | unlit q 15.6 | lit less unlit -7.4 | unlit Lum 165.5
+===== rough, UNDER (rows 1 to 13 px under the line, px wholly showing skin of its own paint): 328 px | the middle of: the lit q 12.5, the unlit q 16.0, the lit q less the unlit q -3.8, the lit Lum 103.9, the unlit Lum 151.3
+   lit Lum  70.. 79:    18 px | lit q 14.5 | unlit q 16.6 | lit less unlit -2.1 | unlit Lum 146.6
+   lit Lum  80.. 89:    85 px | lit q 13.1 | unlit q 16.0 | lit less unlit -2.9 | unlit Lum 150.2
+   lit Lum  90.. 99:    46 px | lit q 12.6 | unlit q 15.9 | lit less unlit -3.3 | unlit Lum 152.7
+   lit Lum 100..109:    48 px | lit q 11.5 | unlit q 15.5 | lit less unlit -3.9 | unlit Lum 151.8
+   lit Lum 110..119:    36 px | lit q 11.1 | unlit q 15.3 | lit less unlit -4.3 | unlit Lum 156.2
+   lit Lum 120..129:    47 px | lit q 10.5 | unlit q 15.3 | lit less unlit -4.9 | unlit Lum 155.1
+   lit Lum 130..139:    37 px | lit q 11.2 | unlit q 17.4 | lit less unlit -5.7 | unlit Lum 153.8
+   lit Lum 140..149:     6 px | lit q 11.6 | unlit q 18.3 | lit less unlit -6.3 | unlit Lum 148.7
+   lit Lum 150..159:     5 px | lit q 11.0 | unlit q 18.3 | lit less unlit -7.4 | unlit Lum 150.0
+===== rough, BEHIND (the 28 rows, px with 33 or more samples of skin behind the lips, its own paint): 32 px | the middle of: the lit q 15.9, the unlit q 19.4, the lit q less the unlit q -2.4, the lit Lum 95.0, the unlit Lum 136.3
+   lit Lum  60.. 69:     9 px | lit q 18.2 | unlit q 17.8 | lit less unlit 0.3 | unlit Lum 142.5
+   lit Lum  70.. 79:     3 px | lit q 15.7 | unlit q 17.8 | lit less unlit -2.0 | unlit Lum 142.9
+   lit Lum  80.. 89:     2 px | lit q 16.8 | unlit q 18.8 | lit less unlit -2.0 | unlit Lum 134.5
+   lit Lum  90.. 99:     5 px | lit q 17.7 | unlit q 20.1 | lit less unlit -2.3 | unlit Lum 127.8
+   lit Lum 110..119:     1 px | lit q 14.8 | unlit q 19.5 | lit less unlit -4.7 | unlit Lum 138.5
+   lit Lum 120..129:     6 px | lit q 14.5 | unlit q 19.6 | lit less unlit -5.2 | unlit Lum 134.0
+   lit Lum 130..139:     2 px | lit q 14.0 | unlit q 19.7 | lit less unlit -5.7 | unlit Lum 132.7
+   lit Lum 140..149:     1 px | lit q 13.6 | unlit q 19.9 | lit less unlit -6.4 | unlit Lum 132.2
+   lit Lum 150..159:     1 px | lit q 12.3 | unlit q 22.5 | lit less unlit -10.1 | unlit Lum 121.2
+   lit Lum 160..169:     1 px | lit q 10.5 | unlit q 18.9 | lit less unlit -8.4 | unlit Lum 145.7
+   lit Lum 170..179:     1 px | lit q 9.9 | unlit q 21.2 | lit less unlit -11.3 | unlit Lum 128.6
+ended; 1.5 s; peak memory 206 MB
+----- the tool's output, film, whole -----
+seat_kinds_read.py film: public/assets/men/vince-head.film.glb, 9989532 bytes | the still /tmp/vh/joinrest/L_C_film/vince_film_seat_rest.png | the pose /tmp/vh/joinrest/L_C_film/restb.film.json | the head's picture 2048 x 2048 texels | 1 seat px is 2.108 thousandths at the lips | the line's px y1 over the 28 columns: least 364, middle 365, greatest 369 | raster and pictures 3.9 s
+the kinds, by shade_sum.py's own names: 0 = nothing | 1 = showing skin, its own paint | 2 = showing skin, FLAT paint | 3 = skin behind the lips, its own paint | 4 = skin behind the lips, FLAT paint, the line's own points alone | 5 = upper teeth | 6 = lower teeth | 7 = gums | 8 = tongue | 9 = lining | 10 = another part | 11 = an eyeball | 12 = skin behind the lips, FLAT paint, a corner OFF the line
+row -14: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 13.6, Lum 109.2 | the unlit drawn colour of all that shows of the head: q 17.0, Lum 156.8; the point colour there 255 255 255
+row -13: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 13.2, Lum 110.1 | the unlit drawn colour of all that shows of the head: q 17.0, Lum 154.9; the point colour there 255 255 255
+row -12: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 12.3, Lum 120.4 | the unlit drawn colour of all that shows of the head: q 17.0, Lum 153.7; the point colour there 255 255 255
+row -11: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 11.7, Lum 126.7 | the unlit drawn colour of all that shows of the head: q 16.7, Lum 156.1; the point colour there 255 255 255
+row -10: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 11.4, Lum 128.8 | the unlit drawn colour of all that shows of the head: q 16.6, Lum 157.7; the point colour there 255 255 255
+row  -9: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 11.1, Lum 129.7 | the unlit drawn colour of all that shows of the head: q 16.4, Lum 159.3; the point colour there 255 255 255
+row  -8: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 10.8, Lum 130.9 | the unlit drawn colour of all that shows of the head: q 16.0, Lum 160.9; the point colour there 255 255 255
+row  -7: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 10.5, Lum 132.5 | the unlit drawn colour of all that shows of the head: q 15.9, Lum 162.0; the point colour there 255 255 255
+row  -6: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 10.1, Lum 134.5 | the unlit drawn colour of all that shows of the head: q 15.7, Lum 162.5; the point colour there 255 255 255
+row  -5: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 9.8, Lum 137.1 | the unlit drawn colour of all that shows of the head: q 15.5, Lum 163.3; the point colour there 255 255 255
+row  -4: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 9.5, Lum 139.2 | the unlit drawn colour of all that shows of the head: q 15.3, Lum 164.3; the point colour there 255 255 255
+row  -3: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 9.5, Lum 142.8 | the unlit drawn colour of all that shows of the head: q 15.2, Lum 165.0; the point colour there 255 255 255
+row  -2: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 11.3, Lum 122.1 | the unlit drawn colour of all that shows of the head: q 15.9, Lum 159.7; the point colour there 255 255 255
+row  -1: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 14.3, Lum 92.6 | the unlit drawn colour of all that shows of the head: q 17.4, Lum 149.2; the point colour there 255 255 255
+row  +0: samples of 1792 by kind: 1: 1552; 3: 240 | px of 28 whose greater part is not showing skin: 1 | the lit still: q 16.5, Lum 72.9 | the unlit drawn colour of all that shows of the head: q 17.7, Lum 144.3; the point colour there 255 255 255
+row  +1: samples of 1792 by kind: 1: 802; 3: 898; 12: 92 | px of 28 whose greater part is not showing skin: 17 | the lit still: q 14.6, Lum 115.3 | the unlit drawn colour of all that shows of the head: q 19.0, Lum 139.2; the point colour there 255 255 255
+row  +2: samples of 1792 by kind: 1: 1735; 3: 55; 12: 2 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 12.5, Lum 135.6 | the unlit drawn colour of all that shows of the head: q 18.3, Lum 149.5; the point colour there 255 255 255
+row  +3: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 13.2, Lum 124.9 | the unlit drawn colour of all that shows of the head: q 17.7, Lum 151.5; the point colour there 255 255 255
+row  +4: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 13.9, Lum 107.8 | the unlit drawn colour of all that shows of the head: q 17.4, Lum 150.1; the point colour there 255 255 255
+row  +5: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 14.4, Lum 87.4 | the unlit drawn colour of all that shows of the head: q 17.0, Lum 149.6; the point colour there 255 255 255
+row  +6: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 14.4, Lum 79.5 | the unlit drawn colour of all that shows of the head: q 16.7, Lum 147.8; the point colour there 255 255 255
+row  +7: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 13.6, Lum 81.0 | the unlit drawn colour of all that shows of the head: q 16.0, Lum 148.3; the point colour there 255 255 255
+row  +8: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 12.6, Lum 87.4 | the unlit drawn colour of all that shows of the head: q 15.7, Lum 150.7; the point colour there 255 255 255
+row  +9: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 12.0, Lum 94.0 | the unlit drawn colour of all that shows of the head: q 15.4, Lum 152.4; the point colour there 255 255 255
+row +10: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 11.6, Lum 101.4 | the unlit drawn colour of all that shows of the head: q 15.4, Lum 152.8; the point colour there 255 255 255
+row +11: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 10.9, Lum 110.4 | the unlit drawn colour of all that shows of the head: q 15.2, Lum 153.6; the point colour there 255 255 255
+row +12: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 10.0, Lum 123.4 | the unlit drawn colour of all that shows of the head: q 14.9, Lum 158.0; the point colour there 255 255 255
+row +13: samples of 1792 by kind: 1: 1792 | px of 28 whose greater part is not showing skin: 0 | the lit still: q 9.2, Lum 134.2 | the unlit drawn colour of all that shows of the head: q 14.7, Lum 161.6; the point colour there 255 255 255
+===== film, OVER (rows 1 to 14 px over the line, px wholly showing skin of its own paint): 392 px | the middle of: the lit q 10.9, the unlit q 16.1, the lit q less the unlit q -5.2, the lit Lum 128.8, the unlit Lum 160.1
+   lit Lum  70.. 79:    14 px | lit q 16.0 | unlit q 17.6 | lit less unlit -1.6 | unlit Lum 146.3
+   lit Lum  80.. 89:    24 px | lit q 14.6 | unlit q 16.9 | lit less unlit -2.5 | unlit Lum 155.2
+   lit Lum  90.. 99:    13 px | lit q 14.3 | unlit q 17.1 | lit less unlit -3.2 | unlit Lum 152.2
+   lit Lum 100..109:    20 px | lit q 13.3 | unlit q 17.1 | lit less unlit -3.8 | unlit Lum 152.4
+   lit Lum 110..119:    39 px | lit q 12.5 | unlit q 16.9 | lit less unlit -4.4 | unlit Lum 153.1
+   lit Lum 120..129:   101 px | lit q 11.4 | unlit q 16.4 | lit less unlit -5.0 | unlit Lum 158.3
+   lit Lum 130..139:    95 px | lit q 10.4 | unlit q 15.9 | lit less unlit -5.5 | unlit Lum 161.3
+   lit Lum 140..149:    27 px | lit q 9.5 | unlit q 15.4 | lit less unlit -6.0 | unlit Lum 163.0
+   lit Lum 150..159:    23 px | lit q 8.8 | unlit q 15.2 | lit less unlit -6.6 | unlit Lum 165.2
+   lit Lum 160..169:    36 px | lit q 8.4 | unlit q 15.8 | lit less unlit -7.4 | unlit Lum 166.3
+===== film, UNDER (rows 1 to 13 px under the line, px wholly showing skin of its own paint): 334 px | the middle of: the lit q 12.3, the unlit q 15.8, the lit q less the unlit q -3.8, the lit Lum 102.4, the unlit Lum 151.7
+   lit Lum  70.. 79:    29 px | lit q 14.3 | unlit q 16.6 | lit less unlit -2.3 | unlit Lum 147.0
+   lit Lum  80.. 89:    74 px | lit q 13.4 | unlit q 16.1 | lit less unlit -2.7 | unlit Lum 150.3
+   lit Lum  90.. 99:    56 px | lit q 12.4 | unlit q 15.8 | lit less unlit -3.4 | unlit Lum 151.6
+   lit Lum 100..109:    42 px | lit q 11.2 | unlit q 15.3 | lit less unlit -4.0 | unlit Lum 153.7
+   lit Lum 110..119:    48 px | lit q 10.9 | unlit q 15.3 | lit less unlit -4.4 | unlit Lum 155.3
+   lit Lum 120..129:    40 px | lit q 10.1 | unlit q 15.0 | lit less unlit -4.9 | unlit Lum 157.3
+   lit Lum 130..139:    31 px | lit q 9.2 | unlit q 14.8 | lit less unlit -5.6 | unlit Lum 161.3
+   lit Lum 140..149:    11 px | lit q 11.8 | unlit q 18.1 | lit less unlit -6.3 | unlit Lum 150.6
+   lit Lum 150..159:     1 px | lit q 10.8 | unlit q 18.1 | lit less unlit -7.3 | unlit Lum 150.9
+   lit Lum 160..169:     2 px | lit q 10.2 | unlit q 17.6 | lit less unlit -7.5 | unlit Lum 152.4
+===== film, BEHIND (the 28 rows, px with 33 or more samples of skin behind the lips, its own paint): 17 px | the middle of: the lit q 14.7, the unlit q 19.2, the lit q less the unlit q -4.3, the lit Lum 113.7, the unlit Lum 138.3
+   lit Lum  60.. 69:     1 px | lit q 18.6 | unlit q 18.8 | lit less unlit -0.2 | unlit Lum 139.0
+   lit Lum  90.. 99:     4 px | lit q 18.4 | unlit q 20.5 | lit less unlit -2.1 | unlit Lum 128.9
+   lit Lum 100..109:     2 px | lit q 15.5 | unlit q 19.1 | lit less unlit -3.6 | unlit Lum 136.8
+   lit Lum 110..119:     5 px | lit q 14.7 | unlit q 18.9 | lit less unlit -4.3 | unlit Lum 138.3
+   lit Lum 120..129:     3 px | lit q 14.1 | unlit q 19.2 | lit less unlit -5.0 | unlit Lum 140.2
+   lit Lum 130..139:     1 px | lit q 13.4 | unlit q 19.3 | lit less unlit -5.9 | unlit Lum 141.0
+   lit Lum 140..149:     1 px | lit q 12.4 | unlit q 18.9 | lit less unlit -6.5 | unlit Lum 146.5
+ended; 4.0 s; peak memory 310 MB
+----- sums and the three sets side by side, made by awk from the lines above -----
+   rough: rows 28; the samples of the 28 rows together by kind: 1: 47865; 3: 2288; 12: 23; rows of the 28 whose point colour by the middle is 255 255 255: 28; rows over the line all of whose 1792 samples are kind 1: 13 of 14
+   rough, lit Lum  60.. 69: the lit q less the unlit q | OVER -0.8 (2 px) | UNDER none | BEHIND 0.3 (9 px) | spread of the sets with 20 px or more here: fewer than two such sets
+   rough, lit Lum  70.. 79: the lit q less the unlit q | OVER -1.6 (10 px) | UNDER -2.1 (18 px) | BEHIND -2.0 (3 px) | spread of the sets with 20 px or more here: fewer than two such sets
+   rough, lit Lum  80.. 89: the lit q less the unlit q | OVER -2.3 (24 px) | UNDER -2.9 (85 px) | BEHIND -2.0 (2 px) | spread of the sets with 20 px or more here: 0.6
+   rough, lit Lum  90.. 99: the lit q less the unlit q | OVER -3.3 (7 px) | UNDER -3.3 (46 px) | BEHIND -2.3 (5 px) | spread of the sets with 20 px or more here: fewer than two such sets
+   rough, lit Lum 100..109: the lit q less the unlit q | OVER -3.7 (21 px) | UNDER -3.9 (48 px) | BEHIND none | spread of the sets with 20 px or more here: 0.2
+   rough, lit Lum 110..119: the lit q less the unlit q | OVER -4.4 (32 px) | UNDER -4.3 (36 px) | BEHIND -4.7 (1 px) | spread of the sets with 20 px or more here: 0.1
+   rough, lit Lum 120..129: the lit q less the unlit q | OVER -5.0 (89 px) | UNDER -4.9 (47 px) | BEHIND -5.2 (6 px) | spread of the sets with 20 px or more here: 0.1
+   rough, lit Lum 130..139: the lit q less the unlit q | OVER -5.5 (97 px) | UNDER -5.7 (37 px) | BEHIND -5.7 (2 px) | spread of the sets with 20 px or more here: 0.2
+   rough, lit Lum 140..149: the lit q less the unlit q | OVER -6.0 (29 px) | UNDER -6.3 (6 px) | BEHIND -6.4 (1 px) | spread of the sets with 20 px or more here: fewer than two such sets
+   rough, lit Lum 150..159: the lit q less the unlit q | OVER -6.9 (23 px) | UNDER -7.4 (5 px) | BEHIND -10.1 (1 px) | spread of the sets with 20 px or more here: fewer than two such sets
+   rough, lit Lum 160..169: the lit q less the unlit q | OVER -7.4 (51 px) | UNDER none | BEHIND -8.4 (1 px) | spread of the sets with 20 px or more here: fewer than two such sets
+   rough, lit Lum 170..179: the lit q less the unlit q | OVER none | UNDER none | BEHIND -11.3 (1 px) | spread of the sets with 20 px or more here: fewer than two such sets
+   rough: the greatest spread of any step, counting only sets with 20 px or more in the step: 0.6, at the step from 80
+   film: rows 28; the samples of the 28 rows together by kind: 1: 48889; 3: 1193; 12: 94; rows of the 28 whose point colour by the middle is 255 255 255: 28; rows over the line all of whose 1792 samples are kind 1: 14 of 14
+   film, lit Lum  60.. 69: the lit q less the unlit q | OVER none | UNDER none | BEHIND -0.2 (1 px) | spread of the sets with 20 px or more here: fewer than two such sets
+   film, lit Lum  70.. 79: the lit q less the unlit q | OVER -1.6 (14 px) | UNDER -2.3 (29 px) | BEHIND none | spread of the sets with 20 px or more here: fewer than two such sets
+   film, lit Lum  80.. 89: the lit q less the unlit q | OVER -2.5 (24 px) | UNDER -2.7 (74 px) | BEHIND none | spread of the sets with 20 px or more here: 0.2
+   film, lit Lum  90.. 99: the lit q less the unlit q | OVER -3.2 (13 px) | UNDER -3.4 (56 px) | BEHIND -2.1 (4 px) | spread of the sets with 20 px or more here: fewer than two such sets
+   film, lit Lum 100..109: the lit q less the unlit q | OVER -3.8 (20 px) | UNDER -4.0 (42 px) | BEHIND -3.6 (2 px) | spread of the sets with 20 px or more here: 0.2
+   film, lit Lum 110..119: the lit q less the unlit q | OVER -4.4 (39 px) | UNDER -4.4 (48 px) | BEHIND -4.3 (5 px) | spread of the sets with 20 px or more here: 0.0
+   film, lit Lum 120..129: the lit q less the unlit q | OVER -5.0 (101 px) | UNDER -4.9 (40 px) | BEHIND -5.0 (3 px) | spread of the sets with 20 px or more here: 0.1
+   film, lit Lum 130..139: the lit q less the unlit q | OVER -5.5 (95 px) | UNDER -5.6 (31 px) | BEHIND -5.9 (1 px) | spread of the sets with 20 px or more here: 0.1
+   film, lit Lum 140..149: the lit q less the unlit q | OVER -6.0 (27 px) | UNDER -6.3 (11 px) | BEHIND -6.5 (1 px) | spread of the sets with 20 px or more here: fewer than two such sets
+   film, lit Lum 150..159: the lit q less the unlit q | OVER -6.6 (23 px) | UNDER -7.3 (1 px) | BEHIND none | spread of the sets with 20 px or more here: fewer than two such sets
+   film, lit Lum 160..169: the lit q less the unlit q | OVER -7.4 (36 px) | UNDER -7.5 (2 px) | BEHIND none | spread of the sets with 20 px or more here: fewer than two such sets
+   film: the greatest spread of any step, counting only sets with 20 px or more in the step: 0.2, at the step from 80
+----- in words (each number checked by this file's writer to stand in the tool's lines above, or in addendum U's print where named) -----
+1. WHAT THE 28 COLUMNS SHOW AT THE SEAT. On rough the rows from 14 px to 2 px over the line's px are showing skin of its own paint in every
+   sample; at 1 px over, 65 of 1792 samples are skin behind the lips of its own paint (kind 3) and 0 of 28 px are in their greater part not showing
+   skin; at the line's row 954 samples and 13 of 28 px; at 1 px under, 1189 samples of kind 3 and 23 of kind 12, 18 of 28 px. On film every row
+   over the line is showing skin of its own paint in every sample; at the line's row 240 samples of kind 3 and 1 of 28 px; at 1 px under, 898 of
+   kind 3 and 92 of kind 12, 17 of 28 px. The awk lines give the kinds met and the rows whose point colour is 255 255 255.
+2. THE THREE ROWS OVER THE LINE AND THE LINE'S ROW, by the middle of the 28 columns, from 3 px over to the line's row:
+   rough: the lit still's q 9.6, 11.0, 14.1, 16.9 at a Lum of 137.8, 116.5, 91.5, 69.6; the unlit colour's q 15.3, 15.6, 16.9, 17.7.
+   film:  the lit still's q 9.5, 11.3, 14.3, 16.5 at a Lum of 142.8, 122.1, 92.6, 72.9; the unlit colour's q 15.2, 15.9, 17.4, 17.7.
+3. THE LIT q LESS THE UNLIT q BY THE LIT Lum, the set OVER the line at the seat, in the steps 80..89, 120..129, 130..139, 160..169:
+   rough -2.3, -5.0, -5.5, -7.4; film -2.5, -5.0, -5.5, -7.4. Addendum U's close view in the same steps: rough -2.3, -5.0, -5.5, -7.4;
+   film -2.3, -5.0, -5.5, -7.4. Every step of the seat's three sets is printed above, and side by side in the awk table.
+4. So, by the kept stills and the head's files alone: at the seat view too the px over the line in line 11's columns are showing skin of its own
+   paint (on rough but for the 65 samples at 1 px over, word 1) with a point colour of 255 255 255 by the middle, and the lit still's q stands
+   under its own unlit q by an amount that goes with the lit still's Lum: in the steps of word 3 the seat's numbers are the close view's, or
+   0.2 from them (film, the step 80..89: -2.5 against -2.3). WHY the page's drawing does so is NOT read: UNKNOWN. That this is the cause of line
+   11's number is NOT read: that number is the reader of record's alone. Line 11 stays NOT MET by name on placed film and placed rough. What
+   follows is the lead's to rule; the ladder of the line's paint is closed (B5985 (1)).
+   (SECOND FORM of this writer: word 4 said "the same numbers" and "the head's own skin"; it now says where they differ and names the kind; done
+   before any print of it was pushed; no number changed, nothing run again.)
