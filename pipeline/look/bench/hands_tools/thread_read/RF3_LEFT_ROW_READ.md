@@ -287,3 +287,53 @@ And from the recorded lines of section 1, the run's width between the two places
 between neighbours (arithmetic on recorded numbers; in no bar): rough's left 8 + (0.95 - 0.89)/(0.97 - 0.89) + (0.95 - 0.91)/
 (1.06 - 0.91) = 9.02 px; film's left 8 + (0.95 - 0.943)/(1.10 - 0.943) + (0.95 - 0.92)/(0.99 - 0.92) = 8.47 px. A width w holds
 its whole part or one more whole lines. The right cuff, whose cloth is not stretched, reads 7 px (rough) and 8 px (film) now.
+
+## 17. The read of section 16, 00:28 MT (MEASURED: page_hem.py, t_page_hem_rough.txt, t_page_hem_film.txt; arithmetic on the files' corners, no draw)
+
+Rough's left cuff, the 9 hem corners of the seen third (u 0.295 to 0.580); + is toward the hand; px at 2.37 to the mm.
+| change | twins, mm: least to greatest, median | the hem's ring moves, mm: least to greatest, median | in px, median | hem to first row, mm | any cloth corner, greatest move | the lip's corners |
+|---|---|---|---|---|---|---|
+| the page as it stands | 7.42 to 7.90, 7.76 | 0 | 0 | 9.69 | 0 | 0 |
+| smooth step kept, blendM 0.10 | 6.69 to 7.13, 6.94 | +2.76 to +6.02, +5.46 | 13 | 8.76 | +7.19 mm at 73 mm up the arm | 0.00 |
+| smooth step kept, blendM 0.14 | 6.03 to 6.69, 6.34 | +4.62 to +9.68, +8.83 | 21 | 8.04 | +12.71 at 74 mm | 0.00 |
+| smooth step kept, blendM 0.20 | 5.61 to 6.47, 5.95 | +5.81 to +11.93, +10.92 | 26 | 7.51 | +17.00 at 89 mm | 0.00 |
+| (a) the fall even | 6.95 to 7.20, 7.09 | -0.21 to +1.41, +0.63 | 1.5 | 8.80 | +1.75 at 74 mm; -2.59 at 15 mm | 0.13 |
+| (a) with the lip to the wrist's line | 6.71 to 7.02, 6.88 | -1.42 to +0.96, -0.38 | 0.9 | 8.52 | -4.92 at 12 mm | 3.01 |
+| (a2) the arch undone evenly, the 3 mm over 25 mm | 6.71 to 7.02, 6.88 | -1.42 to +0.96, -0.38 | 0.9 | 8.52 | -4.27 at 21 mm; +1.43 at 74 mm | 0.12 |
+Film's left, the 13 hem corners the page moves most: as it stands twins 7.48 to 7.75 (median 7.62); blendM 0.10: 6.65 to 6.90, the
+hem +4.35 to +5.97 mm; 0.14: 6.00 to 6.38, the hem +7.19 to +9.61; 0.20: the hem +9.00 to +11.85; (a): 6.83 to 7.03, the hem -0.15
+to +1.50; (a2): 6.64 to 6.80, the hem -1.35 to +0.81, the lip 0.11.
+The right cuff's hem: blendM 0.10, 0.14, 0.20 move it toward the hand by up to 0.66, 1.14, 1.47 mm (rough; film 0.64, 1.11, 1.42);
+(a) by up to 0.50; (a2) as I wrote it moves the right's back by up to 0.73 mm, because the right's lip has no dip (its greatest is
+-0.86 mm) and my split is not sound there: (a2) would need the right left as it stands, said so.
+
+Against the forecast:
+- blendM 0.10, 0.14, 0.20 move the hem toward the hand by 3 to 6, 5 to 10, 6 to 12 mm: held on the greatest and the medians, the
+  least under by 0.24, 0.38 and 0.19 mm (2.76, 4.62, 5.81); 0.10's greatest over by 0.02.
+- (a): the hem under 1.8 mm either way: held (-0.21 to +1.41).
+- (a2): the twins 6.80 to 6.95: MISSED at both ends (6.71 to 7.02); the hem under 1.8 mm: held; the lip 0.13 or under: held (0.12).
+- The right's hem under 0.6 mm under every one: MISSED for blendM 0.10, 0.14, 0.20 (0.66, 1.14, 1.47) and for (a2) (0.73); held
+  for (a) alone (0.50).
+
+## 18. What section 15 said and what it must say (mended; nothing drawn, offered or built)
+
+Section 15 named CUFF.blendM 0.14 as the least change I forecast under 0.038 W. That stands as arithmetic on the run, but it is not
+a small change and I did not say so there: it draws the left's hem 4.6 to 9.7 mm toward the hand over the seen third (11 to 23 px in
+the still, median 21) and cloth beyond the hem by up to 12.7 mm, and the right's hem by up to 1.1 mm. It moves the picture's
+hem line on the left more than any way read tonight. The changes that leave the hem within 1.5 mm of where it stands are the two
+forms of (a).
+The run by the twins' share, with the width between the 0.95 crossings (section 16: rough's left 9.02 px, film's left 8.47 px; in
+no bar; a width holds its whole part or one more whole lines):
+| change | rough's left: share, width, whole lines | film's left: share, width, whole lines |
+|---|---|---|
+| (a) the fall even | 0.914, 8.24 px, 8 or 9 | 0.907, 7.68 px, 7 or 8 |
+| (a2) | 0.887, 8.00 px, 8 or 9 | 0.878, 7.44 px, 7 or 8 |
+| blendM 0.10 | 0.894, 8.07 px, 8 or 9 | 0.887, 7.51 px, 7 or 8 |
+| blendM 0.14 | 0.817, 7.37 px, 7 or 8 | 0.806, 6.83 px, 6 or 7 |
+So by arithmetic: on film every one of them is forecast at 8 px or under (0.036 W or under); on rough only blendM 0.14 is, and the
+two forms of (a) and blendM 0.10 stand at 8 or 9 and cannot be called before a draw. Beside it, in no bar: the right cuff, whose
+cloth is as (a2) would leave the left's (twins 6.84 mm), reads 7 px on rough and 8 px on film now.
+The least change, then, by name: (a2) or (a), in src/hands/clay-pose.ts line 630 (the fall of the draw forward) with no number of
+the ride touched; size: the left's cloth between 10 and 75 mm up the arm moved by at most 4.3 mm (a2) or 2.6 mm (a), the hem by
+at most 1.4 mm, the lip by 0.13 mm or under; forecast on (RF3)'s left first row: film 7 or 8 px, rough 8 or 9 px. Whether rough
+reads 8 can only be said by a draw fed from /tmp (B5780 (2): a read, no bar MET on it). No draw is made without the lead's word.
