@@ -1,0 +1,6 @@
+c103mean, WORDS AND FORECAST, written 6:01:27 AM MT Dec 11 (clock read), before the run. A read at rest of c103's kept print.
+WHAT: the mean Lum as lit over the outline's px at the cut of 127 and at 194, by the page's weights, from the column line.
+WHY: row 7's teeth are a mean over every px of the outline (line 637). How far the rim of 78 px moves such a mean.
+THE CHECK, seen first: at 127 the mean over 255 must equal the log's own "the row's light 0.66 of white" to two places.
+FORECAST: the mean at 194 stands 1.5 to 4 Lum over the mean at 127.
+WHAT IT CANNOT SAY: row 7's own number at 194; that row reads by the readers' weights, which the print does not hold. UNKNOWN stays.
