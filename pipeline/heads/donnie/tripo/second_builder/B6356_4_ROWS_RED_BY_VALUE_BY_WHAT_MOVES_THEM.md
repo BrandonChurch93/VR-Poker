@@ -2050,3 +2050,26 @@ used by lining rows only read under 0.1; of the points used by
 skin rows only, under 1 in 100 read under 0.1; the points used by
 both kinds (the rim) are split, and on rough more of them read
 under 0.1 than on film by share (rough's dark skin px above).
+
+RUN (1:34 PM MT). MEASURED by file, the standing pair, the head's draw:
+
+| | Film ecafd11e | Rough 0ede6f9a |
+|---|---|---|
+| Points in all | 15,756 | 6,677 |
+| Points under 0.1 | 2,450 | 141 |
+| ... of points used by lining rows only | 2,450 of 4,858 (50.4 in 100) | 136 of 2,331 (5.8 in 100) |
+| ... of points used by skin rows only | 0 of 10,115 | 5 of 3,761 |
+| ... of points used by both kinds | 0 of 783 | 0 of 585 |
+| Lining rows with all 3 points under 0.1 | 2,231 of 7,856 | 442 of 4,650 |
+| Skin rows (with texels) with all 3 under 0.1 | 0 of 18,675 | 3 of 7,238 |
+
+FORECAST, two lines MISSED: I wrote over nine in ten of the
+lining's own points read under 0.1; it is 50.4 in 100 on film and
+5.8 in 100 on rough. I wrote the points of both kinds are split;
+none reads under 0.1 on either tier. Held: the skin's own points
+(film 0; rough 5 of 3,761, 0.13 in 100).
+Found, not mended: rough carries 3 skin rows with texels whose
+three points read under 0.1 (5 points); film carries none. Where
+they stand: not read yet.
+It does not say what the page draws. Nothing is changed.
+Records: b6437/points_own_colour_by_row_kind.{film,rough}.json.

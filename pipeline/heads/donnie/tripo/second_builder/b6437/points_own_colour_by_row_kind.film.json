@@ -1,0 +1,51 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/points_own_colour_by_row_kind_on_a_head_file.py",
+ "head": {
+  "file": "/dev/shm/t/w7.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+ },
+ "trianglesThatOwnTexels": 18675,
+ "rowsInAll": 26531,
+ "allPoints": {
+  "points": 15756,
+  "under0p1": 2450,
+  "from0p1ToUnder0p9": 833,
+  "at0p9OrOver": 12473
+ },
+ "pointsOfSkinRowsOnly": {
+  "points": 10115,
+  "under0p1": 0,
+  "from0p1ToUnder0p9": 0,
+  "at0p9OrOver": 10115
+ },
+ "pointsOfLiningRowsOnly": {
+  "points": 4858,
+  "under0p1": 2450,
+  "from0p1ToUnder0p9": 833,
+  "at0p9OrOver": 1575
+ },
+ "pointsOfBoth": {
+  "points": 783,
+  "under0p1": 0,
+  "from0p1ToUnder0p9": 0,
+  "at0p9OrOver": 783
+ },
+ "pointsOfNoRow": {
+  "points": 0,
+  "under0p1": 0,
+  "from0p1ToUnder0p9": 0,
+  "at0p9OrOver": 0
+ },
+ "skinRowsByHowManyPointsUnder0p1": {
+  "3": 0,
+  "2": 0,
+  "1": 0,
+  "0": 18675
+ },
+ "liningRowsByHowManyPointsUnder0p1": {
+  "3": 2231,
+  "2": 1177,
+  "1": 847,
+  "0": 3601
+ }
+}
