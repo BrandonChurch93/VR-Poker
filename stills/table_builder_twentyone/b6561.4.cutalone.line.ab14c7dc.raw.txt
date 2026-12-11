@@ -1,0 +1,23 @@
+HEAD ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 changes 1 (the probe tests/table.cutalone.test.ts untracked beside)
+PROBE /home/user/probes/table.cutalone.test.ts sha256 e747bf87ddb767dac7904ebfdc0ac31be4f6183073dee3122d478f51ad001358
+COMMAND  NO_COLOR=1 npx vitest run --project unit tests/table.cutalone.test.ts   (by /tmp/probe.sh table.cutalone /home/user/prints/b6561.4.cutalone.line.ab14c7dc.raw.txt )
+START 3:55:40 PM free 4245 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/table.cutalone.test.ts > a cut's tick draws the same played to and drawn alone (B6548 3, B6556 4) > rough, the night of seed 2, cuts 31056, 37280 and 50964: every card's place drawn alone is within 0.01 mm of its place played
+MEASURED rough, seed 2, the list read: a card's place drawn alone against played to: tick 31056 (Sal begins "deal the draw.0"; his cards' largest step on it, played, 60.52 mm): 52 cards, the farthest apart 0.00 mm; tick 37280 (Sal begins "deal the draw.0"; his cards' largest step on it, played, 49.08 mm): 52 cards, the farthest apart 0.00 mm; tick 50964 (Sal begins "deal the draw.0"; his cards' largest step on it, played, 33.73 mm): 52 cards, the farthest apart 0.00 mm
+
+ ✓ |unit| tests/table.cutalone.test.ts (1 test) 22894ms
+     ✓ rough, the night of seed 2, cuts 31056, 37280 and 50964: every card's place drawn alone is within 0.01 mm of its place played  22892ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  22:55:41
+   Duration  25.55s (transform 2.05s, setup 0ms, import 2.47s, tests 22.89s, environment 0ms)
+
+EXIT 0
+END 3:56:07 PM
+Headset: UNKNOWN
+after: changes 0, zz 0
+PROBE DONE

@@ -1,0 +1,34 @@
+HEAD b504a118e23de52616256be70796bf1e2846e814 changes 1 (the probe tests/table.cutalone.test.ts untracked beside)
+PROBE /home/user/probes/table.cutalone.test.ts sha256 e747bf87ddb767dac7904ebfdc0ac31be4f6183073dee3122d478f51ad001358
+COMMAND  NO_COLOR=1 npx vitest run --project unit tests/table.cutalone.test.ts   (by /tmp/probe.sh table.cutalone /home/user/prints/b6561.4.cutalone.scratch-c2.b504a118.raw.txt )
+START 3:56:41 PM free 4244 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/table.cutalone.test.ts > a cut's tick draws the same played to and drawn alone (B6548 3, B6556 4) > rough, the night of seed 2, cuts 31056, 37280 and 50964: every card's place drawn alone is within 0.01 mm of its place played
+MEASURED rough, seed 2, the list read: a card's place drawn alone against played to: tick 31056 (Sal begins "deal the draw.0"; his cards' largest step on it, played, 38.40 mm): 52 cards, the farthest apart 14.43 mm (card.5); tick 37280 (Sal begins "deal the draw.0"; his cards' largest step on it, played, 38.03 mm): 52 cards, the farthest apart 2.71 mm (card.42); tick 50964 (Sal begins "deal the draw.0"; his cards' largest step on it, played, 31.66 mm): 52 cards, the farthest apart 5.44 mm (card.14)
+
+ ❯ |unit| tests/table.cutalone.test.ts (1 test | 1 failed) 22497ms
+     × rough, the night of seed 2, cuts 31056, 37280 and 50964: every card's place drawn alone is within 0.01 mm of its place played 22496ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/table.cutalone.test.ts > a cut's tick draws the same played to and drawn alone (B6548 3, B6556 4) > rough, the night of seed 2, cuts 31056, 37280 and 50964: every card's place drawn alone is within 0.01 mm of its place played
+AssertionError: tick 31056: a card drawn alone stands 14.43 mm from where it is drawn when the night is played to the tick: expected 14.427803584503389 to be less than or equal to 0.01
+ ❯ tests/table.cutalone.test.ts:197:181
+
+ ❯ tests/table.cutalone.test.ts:197:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  22:56:42
+   Duration  25.15s (transform 2.07s, setup 0ms, import 2.49s, tests 22.50s, environment 0ms)
+
+EXIT 1
+END 3:57:07 PM
+Headset: UNKNOWN
+after: changes 0, zz 0
+PROBE DONE

@@ -1,0 +1,157 @@
+B6561 (3): THE TWO ROADS, SIDE BY SIDE, BY FILE. No run was made for it; no line was written in a file not mine.
+Written 3:50:22 PM MT Dec 11, 2026, by the table's second builder. MINE, NOT CAST by the first table.
+Read on ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 (the joined line). Line numbers are that tree's.
+Every ms below is UNKNOWN: nothing was run for this paper. Headset: UNKNOWN.
+
+WHAT BOTH ROADS MUST GIVE. On a cut's tick T the table's drawer (src/scenes/table/draw.ts, carryFan, 1832) needs Sal's
+left hold as it was drawn on T - 1. His built body's drawer is asked for it: man.drawAt(world, tick)
+(src/scenes/sal/built/man.ts 1194). By its type it reads three things of the world (src/faces/types.ts 111 to 115,
+FaceWorld): seed, men, talk.speaking. By cast it reads more: world.things.list (man.ts 135, 1552, 1889, and 2078:
+cardOnWay, which holds his shoulders while a card of his is on its way) and world.shop (1882). draw.ts has today the world of T alone and sets his ACTION back by his
+slice's before/befores (holdLThen, draw.ts 1809 to 1831). What is not set back is all that else changed on T.
+MEASURED (prints b6528.3.cmp.bycut.txt and b6528.3.cut36.scratch-c2.b504a118.mencuts.txt, night of seed 2): his look
+begins on the cut's own tick at 20 of the 34 cuts summed; the 7 cuts on which the first scratch stood over 0.05 mm
+from the reckoned form (5964, 31056, 37280, 46120, 50964, 55656, 67220) are all among those 20; on the 14 cuts where
+his look did not begin on the cut's tick, and on 13 of the 20 where it did, the difference is 0.01 mm or under.
+That the look is the WHOLE of the difference is RECKONED from that, not measured: talk.speaking and the things of
+T - 1 are not on the world of T either.
+The men's file says the same limit of itself (src/scenes/men/lookhold.ts 20 to 24, "NOT DONE (STATED)": the slice
+says where the shoulders aimed when the look began, "written by the puppet from the look before, not held").
+
+------------------------------------------------------------------------------------------------------------------
+ROAD W: THE LOOK BEFORE KEPT IN THE WORLD, BESIDE before
+------------------------------------------------------------------------------------------------------------------
+FIELDS. src/core/world.ts, interface ManState, beside before (315) and the look's fields (367 to 397):
+    lookBefore: LookBefore | null;
+    interface LookBefore {
+      at: ManState["lookAt"];            // who or what he looked at
+      point: Vec3;                       // lookPoint
+      fromPoint: Vec3;                   // lookFromPoint (his head's)
+      fromEyes: Vec3 | null;             // lookFromEyes
+      fromShoulders: Vec3 | null;        // lookFromShoulders
+      fromStand: Vec3 | null;            // lookFromStand
+      since: number;                     // lookSince
+      until: number;                     // lookUntil
+      variant: number;                   // lookVariant
+    }
+  and its default in stillMan (world.ts 984 to 999): lookBefore: null.
+THE LINE THAT WRITES IT, AND WHOSE. src/scenes/sal/puppet/system.ts, in look(), before the first field of the new
+  look is written (before line 361, s.lookFromEyes = ...):
+    s.lookBefore = { at: s.lookAt, point: s.lookPoint, fromPoint: s.lookFromPoint, fromEyes: s.lookFromEyes,
+                     fromShoulders: s.lookFromShoulders, fromStand: s.lookFromStand, since: s.lookSince,
+                     until: s.lookUntil, variant: s.lookVariant };
+  Written when a look begins, not each tick. The same file writes before and befores (461 to 473) and is the
+  only writer of the look's from-points (src/core/CONTRACT.md 206). By the kit's list (kit/05-ARCHITECTURE.md 26
+  and 29): src/core/ is the build team's core; src/scenes/<unit>/, here sal, is that unit's builder: Sal's
+  scene's. The file serves all three men (its "me"), so Vince and Donnie get the field too.
+  The reader, mine, draw.ts holdLThen: where the tick asked is before slice.lookSince and lookBefore stands, the
+  nine fields are set back with the action.
+WHERE NO CAPTURE RUNS. The world's own step writes it, in the game as in a capture; the page needs nothing more.
+WHICH BYTES CHANGE. Every row of the men's slice in every take and every world print gains one key for each of
+  three men (JSON of nine fields, RECKONED about 250 to 300 bytes a man a row). The two takes kept in the repo
+  (pipeline/sound/scratch/look/mend/b4566/*.take.json) are of the old kind and would have no such key: the reader
+  must take "left out" as null, as lookFromEyes is read (src/faces/CONTRACT.md 53).
+  ROWS THAT READ THOSE BYTES, by grep on tests/ (rg -l): 57 files name a look's from-point; 63 name lookSince; 25
+  make or parse a take's text; tests/scene.sal.slice-keys.test.ts reads Sal's slice key for key and in order
+  (two readings of one night against each other: both would gain the key; whether its order holds with and without
+  his places written is UNKNOWN); tests/game.night.test.ts pins sha256 of the game's happenings (not of a man's
+  slice). No row found that pins the bytes of a man's slice against a number kept in a file; that none exists is
+  UNKNOWN beyond these greps. src/core/CONTRACT.md (table at 202 to 211) and src/faces/CONTRACT.md 52 to 54 name
+  the slice's look fields and would want the row.
+MS A TICK. None on a tick where no look begins; one small object where one does. UNKNOWN, not measured.
+  On a cut's tick the drawer poses him once more at T - 1 and again as he is now (as the first scratch does, and as
+  holdLThen does today for a card that left his hand): two calls of man.drawAt. UNKNOWN in ms; not measured.
+A RELOAD OR A JUMP. The same picture always: it is the world's, so a take's first tick, a preset's first tick, a
+  jump and a reload all have it.
+WHAT IT DOES NOT GIVE. Only the look is set back. talk.speaking and the things of T - 1 (a card of his on its
+  way or not: man.ts 2078), and any field of his slice that changes on T and is not in before (before keeps action, variant, since, line, lineSince), are still those of T. Whether
+  the hold then equals the drawn one within 0.01 mm at every cut: UNKNOWN. It can be measured with no line written
+  in any file: a probe that keeps the slice of T - 1 itself and sets the nine fields back.
+  One look back only: a tick older than the look before is still asked of the world of now.
+
+------------------------------------------------------------------------------------------------------------------
+ROAD F: THE WORLD OF THE TICK BEFORE HANDED IN THE FRAME
+------------------------------------------------------------------------------------------------------------------
+FIELD. src/core/world.ts, interface FrameInfo (869 to 890), beside next (875) and wristsBefore (889):
+    /** The world one tick earlier, for drawing alone; null or left out where nobody has it. No step() reads it. */
+    before?: Readonly<World> | null;
+  The men's holds themselves cannot be handed: a hold is a DRAWN number (the built body's), not the world's; the
+  capture has no body. What can be handed is the world his body is posed in. With it draw.ts asks
+  man.drawAt(frame.before, tick - 1): his whole slice, the other men's, talk.speaking and the things as they
+  stood, so nothing is reckoned back and nothing can be left out. That it then equals the drawn hold rests on
+  his body's drawer keeping nothing between two calls: MEASURED only so far as the control on c2e36d6c (0.00 mm at
+  five cuts played against alone); wider UNKNOWN.
+THE LINES THAT WRITE IT, AND WHOSE. All in src/capture/ (kit/05-ARCHITECTURE.md 36: "the frame interface, presets
+  and takes", build team) with the type in src/core/world.ts:
+  a. A take is drawn: src/capture/api.ts 424 to 426, beside next and wristsBefore:
+       const before = worldTake && Math.floor(tick) >= 1 ? worldAt(worldTake, Math.floor(tick) - 1)
+                                                         : night?.worldBefore() ?? null;
+     worldAt (src/capture/worldtake.ts 316) is ten halvings of the take's rows and copies nothing.
+  b. It is passed on where wristsBefore is: api.ts 351 (drawGame's argument), 365 to 366 and 385 (the frame's info).
+  c. A night is stepped (no take): src/capture/worldtake.ts, startNight, beside keepWrists (109 to 141): a keeper
+     noted from the engine's after hook, which stands today (src/core/engine.ts 23 to 24, "what a page keeps for
+     drawing"). The engine's world is ONE object written in place (engine.ts, createEngine: const world =
+     emptyWorld(...)), and the systems write a man's slice in place (system.ts: s.lookSince = T), so the keeper
+     must COPY each tick what the pose reads: men and talk.speaking.
+WHERE NO CAPTURE RUNS. The page's own loop draws through the same file: src/capture/api.ts 324 (compile ahead) and
+  408 (drawHeadset) hand wristsBefore: night.wristsBefore() today; the same two lines would hand
+  before: night.worldBefore(). So the road holds in the game by the keeper of (c), as the wrists do (B866 (1);
+  tests/hands.ease.test.ts holds "a still does not depend on how its tick was reached" for them).
+WHICH BYTES CHANGE. No byte of a take and no byte of a world print: nothing of it is in the world's state. A frame
+  gains one field, left out by every caller that does not know it.
+  ROWS THAT READ THOSE BYTES, by grep on tests/: 3 files read wristsBefore (hands.ease, hands.arm,
+  hands.upper-arm); none could read a field not yet there. 67 test files and 6 src files build a FrameInfo by hand
+  ("shutter: 0"); each leaves the field out and would be drawn by the drawer's form for "nobody has it". Among
+  them the table's own: tests/table.fansteps.test.ts 170, and loosesteps, carryfan, heldcards the same way. So
+  the table's rows would read the road only after their frames hand the world before: lines in the table's test
+  files, mine to write.
+MS A TICK. Capture with a take: one worldAt more a frame. A stepped night: one copy of three men's slices and the
+  spoken lines a tick, drawn or not. UNKNOWN, not measured. On a cut's tick: the same two calls of man.drawAt as
+  road W.
+A RELOAD OR A JUMP. The same picture wherever the tick before is in the take or was stepped by the night. NOT the
+  same on the FIRST tick of a take or of a preset: there is no tick before (keepWrists is made anew at the
+  preset's start, worldtake.ts 139 to 140; a take has no row before its start). A take of one tick drawn alone is
+  that case. On that tick the drawer must have a form for "nobody has it" and it is another picture, unless a take
+  is made to carry the tick before its start, which changes a take's bytes (makeWorldTake, worldtake.ts).
+  After a jump in a stepped night: the same hole for the first frame if no tick was stepped since.
+
+------------------------------------------------------------------------------------------------------------------
+SIDE BY SIDE
+------------------------------------------------------------------------------------------------------------------
+                                  ROAD W                               ROAD F
+files not mine                    src/core/world.ts,                   src/core/world.ts (type),
+                                  src/scenes/sal/puppet/system.ts      src/capture/api.ts, src/capture/worldtake.ts
+bytes of a take, a world print    change (three men, every row)        none
+equal to the drawn hold           look only; the rest UNKNOWN          whole world of T - 1: by construction
+first tick of a take or preset    the same picture                     another picture (no tick before)
+a jump, a reload                  the same picture                     the same once one tick was stepped
+in the game, no capture           the world's own step                 the page's keeper, a copy a tick
+ms                                UNKNOWN                              UNKNOWN
+
+WHICH I WOULD TAKE, AND WHY. Road W, on one condition measured first. Your condition is that a tick's picture hang
+on nothing but the tick: W puts what the picture needs in the world, where a take drawn alone, a reload and a jump
+all find it; F cannot give that on the first tick of a take, and a take of one tick is how a still is drawn alone.
+W is also the world's own way: before and befores (world.ts 307 to 329), tellUntil (world.ts 389 to 394, "a
+stateless drawer reads it") and lineAtStart are each "the one before, kept for a drawer that keeps nothing".
+THE CONDITION: that setting the look back is enough, within 0.01 mm, at every cut of the two nights. It is UNKNOWN
+today, and by file it is in doubt: his body reads the things too. One probe answers it for both roads with no line
+written in any file: at every cut, pose him at T - 1 (i) in the world of T with the nine fields set back and (ii)
+in the whole world of T - 1, and read each against his hold as it was drawn on T - 1. If (i) is not within 0.01
+mm, W grows a field for each thing found and I would take F, with a take made to carry the tick before its start.
+WHAT I DO NOT KNOW AND SAY: the cost in ms of either; whether any row pins a man's slice's bytes; what the two
+contracts' owners hold about a tenth field of the look.
+
+------------------------------------------------------------------------------------------------------------------
+A THING FOUND THAT BEARS ON BOTH ROADS (MEASURED 3:48 PM, night of seed 1987, ticks 11074 to 11084, both trees)
+------------------------------------------------------------------------------------------------------------------
+Both scratches ask "is this the tick he starts his fan down from whole" by
+  salFanUp(world.men.Sal, frame.tick) < 1 && salFanUp(world.men.Sal, frame.tick - 1) >= 1   (draw.ts, my scratch).
+At tick 11080 Sal's action changes to "dealer draws" while his fan is still on its way UP (salFanUp 0.6667 on
+11079 as that tick gave it). Asked of the slice of 11080, salFanUp for 11079 is 1.0000: the slice of the new action
+no longer keeps the start that laid the fan down (befores is ["idle.0.11036"]; on 11079 it was ["deal the
+draw.0.10956"]). So the scratch's test fired on a tick the fan was NOT whole. Drawn then: the cards stood still on
+11080 (step 0.00 mm; line 12.06 mm) and went 62.89 mm (card.17) and 61.61 mm (card.18) on 11081 (line 52.68 and
+51.55 mm). Those are the 2 steps over 60 mm the line has not.
+It is a fault of my scratch's test, not of the form as worded: the form is for a fan that stood whole. The test
+must also read the cards' own share (fanUpOf of each card of his fan, the world's, at 1), which draw.ts has in
+hand (carryFan, "shares"). In draw.ts alone. Not written: neither scratch is the form.

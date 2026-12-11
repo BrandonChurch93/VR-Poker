@@ -1,0 +1,29 @@
+steps over 60 mm by the table, night of seed 1987: line 24, scratch 16
+tick | thing | line mm | scratch mm | who, doing what
+11081 | card.17 | not over 60 | 62.89 | Sal doing "dealer draws"
+11081 | card.18 | not over 60 | 61.61 | Sal doing "dealer draws"
+32900 | card.12 | 60.04 | 60.04 | Donnie doing "pull in the pot"
+32900 | card.27 | 60.23 | 60.23 | Donnie doing "pull in the pot"
+32900 | card.33 | 60.49 | 60.49 | Donnie doing "pull in the pot"
+32900 | card.39 | 60.81 | 60.81 | Donnie doing "pull in the pot"
+44104 | card.22 | 60.61 | 60.61 | Donnie doing "pull in the pot"
+44104 | card.23 | 60.24 | 60.24 | Donnie doing "pull in the pot"
+44104 | card.4 | 61.06 | 61.06 | Sal doing "idle", sent as deal
+44205 | card.32 | 61.81 | 61.81 | Sal doing "gather the cards", sent as gather, on a path
+47268 | card.18 | 64.77 | not over 60 | Sal doing "deal the draw"
+47268 | card.2 | 65.89 | not over 60 | Sal doing "deal the draw"
+47268 | card.33 | 64.37 | not over 60 | Sal doing "deal the draw"
+47268 | card.38 | 65.13 | not over 60 | Sal doing "deal the draw"
+47268 | card.46 | 65.49 | not over 60 | Sal doing "deal the draw"
+82020 | card.13 | 61.76 | not over 60 | Sal doing "deal the draw"
+82020 | card.27 | 62.27 | not over 60 | Sal doing "deal the draw"
+82020 | card.37 | 63.60 | not over 60 | Sal doing "deal the draw"
+82020 | card.4 | 63.14 | not over 60 | Sal doing "deal the draw"
+82020 | card.5 | 62.72 | not over 60 | Sal doing "deal the draw"
+99024 | card.16 | 61.18 | 61.18 | Sal doing "idle", sent as deal
+99024 | card.23 | 60.73 | 60.73 | Sal doing "idle", sent as deal
+99024 | card.33 | 60.36 | 60.36 | Sal doing "idle", sent as deal
+99024 | card.9 | 60.07 | 60.07 | Donnie doing "pull in the pot"
+121460 | card.0 | 60.66 | 60.66 | Donnie doing "pull in the pot"
+121460 | card.1 | 60.23 | 60.23 | Donnie doing "pull in the pot"
+on both, same tick and thing: 14 (their mm apart at most 0.00); on line alone: 10; on scratch alone: 2
