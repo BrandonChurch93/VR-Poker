@@ -1,0 +1,8 @@
+B6025 (3)(a), first step: which GL the browser reports. Read at 9:01:47 PM MT Dec 10. No page of the game opened; nothing drawn of it.
+MEASURED: node glprobe.mjs s (the far-dots file's own launch):
+ browser 159.0.8154.6; renderer "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"; MAX_SAMPLES 4; SAMPLES 4.
+MEASURED: LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -n 97 node glprobe.mjs g (--use-angle=gl, headless, a display of my own):
+ browser 159.0.8154.6; renderer "ANGLE (Mesa, llvmpipe (LLVM 22.1.2 256 bits), OpenGL 4.6)"; MAX_SAMPLES 8; SAMPLES 4.
+So the browser runs on Mesa's software GL that way, and the draw (a) is opened: fardots.mesa.test.ts, ONE thing changed from
+b5995/fardots.keep.test.ts (line 145: --use-angle=gl in place of --use-angle=swiftshader), by draw.sh, which prints the probe before and
+after the draw in the same shell. Mesa's gives 8 samples where the swiftshader gives 4: B6018 (4)'s read could be drawn on it; not asked now.
