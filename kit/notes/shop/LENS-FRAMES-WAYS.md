@@ -6303,3 +6303,77 @@ Forecasts, each with its ground.
 - S5 (low trust): on the wrist's nearest step, the least clear distance is over the wrist's own flat distance from the thing at the asking in at least 150 of the 180 (or not within 600 mm). Ground: the hand starts at rest there and must cross the ground between. Against it: the kept ticks begin one tick after the asking and the wrist may rise over the bottle's top on the way; not read.
 
 **What it can and cannot say.** Copies of mine, as before; on this tree the reach copy's own control was not met in 18 of 179 (section 140). The hand's way is the one this tree leads with the bottle where it is today; with the bottle on another side the source may lead the hand another way, and the things about it (the glasses, the rolls, the rail) are not asked: a place this read calls clear may be taken or off the felt. To the tick before the hold tick. The right hand's quarters and flare alone. The bar does not move on it. Nothing named, offered or laid. No mend is opened.
+
+## 142. As found: the distance by bearing on 1c6baf8b; the bottle stands on the hand's side of the thing (2:21 PM MT)
+
+`npx tsx /tmp/fg/lv/cfg/round180.mts` on 1c6baf8b, checked out detached, once, 88 s, exit 0, nothing on the error stream, 233 lines, `git status --short` empty after it. Print: /tmp/fg/lv/round180.base.txt. Words and forecasts with their ground were pushed first (97f88b47). All counts and distances below are the script's own SUMR lines.
+
+**Misses first.**
+
+- S3 FELL for the flare. I forecast at least 6 turns of the 24, for each of the two things, on which both tests are clear from the bottle's own distance of today in every start. The quarters have 7 (turns 135 to 225). The flare has 1 (turn 195). The side I named was right for both (away from the wrist); the count for the flare was not.
+- No other forecast fell.
+
+MEASURED, the 180 right-hand starts of the quarters and the flare on 1c6baf8b:
+
+- Control (1): the quarters 111.0 mm in 90 of 90, the flare 87.2 mm in 90 of 90. Control (2), turn 0 against far180's print on this tree: asked in 180, the same in 180.
+- The wrist at the asking stands 414.8 mm flat from the quarters (90 of 90), at the step of 60 degrees from the bottle's own bearing; 376.4 mm from the flare (90 of 90), at the step of 75 degrees.
+
+The quarters (the bottle stands 111.0 mm away today, at turn 0). Both tests clear, in 90 starts:
+
+| turn | from its own distance of today, in | from farther, in | farther, mm |
+|---|---|---|---|
+| 0 (today's bearing) | 0 | 90 | 137.0 to 153.0 |
+| 15 | 0 | 90 | 160.0 to 185.0 |
+| 30 | 0 | 90 | 187.0 to 252.0 |
+| 45 | 0 | 90 | 264.0 to 375.0 |
+| 60 (the wrist's step) | 0 | 90 | 487.0 to 487.0 |
+| 75 | 0 | 90 | 413.0 to 413.0 |
+| 90 | 0 | 90 | 178.0 to 299.0 |
+| 105 | 0 | 90 | 126.0 to 196.0 |
+| 120 | 25 | 65 | 112.0 to 137.0 |
+| 135, 150, 165, 180, 195, 210, 225 | 90 each | 0 | none |
+| 240 | 0 | 90 | 112.0 to 112.0 |
+| 255 | 0 | 90 | 113.0 to 113.0 |
+| 270 | 0 | 90 | 118.0 to 118.0 |
+| 285 | 0 | 90 | 121.0 to 121.0 |
+| 300 | 0 | 90 | 127.0 to 127.0 |
+| 315 | 0 | 90 | 122.0 to 123.0 |
+| 330 | 0 | 90 | 128.0 to 128.0 |
+| 345 | 0 | 90 | 126.0 to 135.0 |
+
+The flare (the bottle stands 87.2 mm away today, at turn 0). Both tests clear, in 90 starts:
+
+| turn | from its own distance of today, in | from farther, in | farther, mm |
+|---|---|---|---|
+| 0 (today's bearing) | 0 | 90 | 127.2 to 131.2 |
+| 15 | 0 | 90 | 127.2 to 143.2 |
+| 30 | 0 | 90 | 155.2 to 166.2 |
+| 45 | 0 | 90 | 175.2 to 215.2 |
+| 60 | 0 | 90 | 223.2 to 312.2 |
+| 75 (the wrist's step) | 0 | 90 | 438.2 to 438.2 |
+| 90 | 0 | 90 | 407.2 to 407.2 |
+| 105 | 0 | 90 | 317.2 to 336.2 |
+| 120 | 0 | 90 | 142.2 to 229.2 |
+| 135 | 0 | 90 | 111.2 to 155.2 |
+| 150 | 0 | 90 | 98.2 to 116.2 |
+| 165 | 0 | 90 | 93.2 to 98.2 |
+| 180 | 80 | 10 | 88.2 to 89.2 |
+| 195 | 90 | 0 | none |
+| 210 | 0 | 90 | 88.2 to 89.2 |
+| 225 | 0 | 90 | 96.2 to 96.2 |
+| 240 | 0 | 90 | 99.2 to 99.2 |
+| 255 | 0 | 90 | 110.2 to 110.2 |
+| 270 | 0 | 90 | 113.2 to 113.2 |
+| 285 | 0 | 90 | 116.2 to 116.2 |
+| 300 | 0 | 90 | 117.2 to 117.2 |
+| 315 | 0 | 90 | 127.2 to 127.2 |
+| 330 | 0 | 90 | 125.2 to 125.2 |
+| 345 | 0 | 90 | 127.2 to 127.2 |
+
+Not within 600 mm: 0 on every turn, for both things.
+
+Forecasts: S1 MET. S2 MET (180 of 180). **S3 FELL for the flare** (1 turn, forecast at least 6); met for the quarters (7 turns, all away from the wrist's step). S4 MET (on the wrist's nearest step both are clear at the bottle's own distance of today in 0 of 180). S5 MET: on the wrist's step the least clear distance is 487.0 mm in every quarters start against the wrist's 414.8 mm, and 438.2 mm in every flare start against the wrist's 376.4 mm (180 of 180, forecast at least 150).
+
+**What this is, STATED.** Today the bottle stands 60 degrees (the quarters) and 75 degrees (the flare) off the line from the thing to the hand's rest place: on the hand's own side. On the far side of the thing a bottle at today's distance is out of the hand in every start on 7 turns for the quarters and on 1 turn for the flare; for the flare the far side wants 88.2 to 99.2 mm on turns 165 to 240 against today's 87.2 mm. On the hand's side it wants up to 487.0 mm (the quarters) and 438.2 mm (the flare). So by this read what matters is on which side of the bottle the thing is served, more than how far.
+
+**What this is not.** Not a bar; not a number for any file; not a place to serve to. The read asks nothing of what else stands on a turn (the glasses, the rolls, the stacks, the rail) or whether the felt reaches there. The hand's way is today's, with the bottle where it is; with the thing served elsewhere the hand's rest place, way and grasp may all differ. Copies of mine: the ball measure has no control of its own, and the reach copy's control was not met in 18 of 179 on this tree (section 140). To the tick before the hold tick. The right hand's quarters and flare alone; the left hand and the three other things are not read. The place is the table's; I open nothing and mail neither owner.
