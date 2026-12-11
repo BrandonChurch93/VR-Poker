@@ -1894,3 +1894,12 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   PAPER_NO_MAKE.md (his records first; reader f87897756; three
   0.185.0 takes a shape's NORMAL by file). Forecasts 64 cells, 25
   not held. Nothing built, named, offered or laid.
+- 3:39 PM MT Dec 11: mails 3:33 PM (B6551 whole) and 3:39 PM ((4) set
+  right). SEEK YOUR OWN RECORDS TOO: trials z1, z2 (Dec 8 and 9,
+  trial_z1_*, trial_z2_*) and NOT_MET.md 1069 on hold the shape
+  normals' ground. By file: the join's fit_mouth.py carries a
+  shape's NORMAL (412, 1387 to 1392); teeth_nodes.py line 40
+  stops. By the 5 degree rule on ecafd11e (reader af1c8c244): the
+  laugh's 14 228,228 B, smile's 4 90,216, blink's 2 11,942,
+  speech's 41 818,216, together 861,224 against 90,224 spare;
+  rough 357,630 B. Forecasts 72 cells, 28 not held. No make.

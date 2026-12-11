@@ -212,6 +212,17 @@ points to a block at its foot. Nothing is built.
 45. Added 3:32 PM MT: my copy of the ref agent/mouth-second-pair-fs1
     was old (c72fe573a); on the remote its tip is d7e813f84.
 
+46. Added 3:39 PM MT, a miss: for B6551 (4) I sought the first builder's
+    records and not my own. My own of Dec 8 and 9 hold the ground:
+    trials z1 and z2 (normals in the smile's pair, not landed) and
+    my sum for B5546 (1). And a forecast fell: the join's fit DOES
+    carry a shape's NORMAL; the join's teeth step stops on one
+    (teeth_nodes.py line 40). My 3:33 PM mail's line "by file the
+    page takes a shape's normal" holds for the loader and the
+    material, not for the join's build. Mailed 3:39 PM.
+47. Added 3:39 PM MT: forecasts Y7 to Y14: 8 cells, 3 not held, 1 not
+    judged. Sum now 72 cells, 28 not held, 2 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

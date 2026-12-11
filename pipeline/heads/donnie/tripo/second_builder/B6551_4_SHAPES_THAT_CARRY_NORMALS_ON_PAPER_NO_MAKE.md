@@ -315,3 +315,25 @@ not judged.
    corner's box at the hold against a bar of 0.
 
 Nothing is made, tried, offered or laid; the road stays closed.
+
+## Mail sent 3:39 PM MT; FORECAST for Y8's read (3:39 PM MT)
+
+A second mail went at 3:39 PM MT (148 words, tip 1e2626623): (4)
+set right, sooner than the 25 minutes, as a stop I did not
+forecast (the join's teeth step) under a line of my 3:33 mail.
+
+Next, by file, no make: which rough of the first builder's
+carried normals in its shapes (the fit's comment "900b8e93 on").
+Sought first: 900b8e93f is his commit of Dec 6, "heads/donnie
+rough: the shapes' normals are kept to the lips' touching line
+(3 mm whole, none beyond 8 mm)"; its rough is blob 27ee6c86 in
+both the folder and public/assets/men. At 2c1ff4ebe the rough is
+blob 33455638.
+
+STATED, from no read; reader af1c8c244 unchanged, on copies of
+the blobs under /dev/shm:
+- Y15: at 900b8e93 every target of the head's draw carries a
+  NORMAL; at 2c1ff4ebe none does.
+- Y16: they left his rough before Dec 7 08:46 UTC (dc11fa943
+  calls a rough "with a NORMAL in every shape" a trial, not
+  landed), by a commit of his whose message says so.
