@@ -1,0 +1,47 @@
+bench_narrow_words.txt -- the PAPER before a narrowing of my clone's working tree, on the lead's B6440 (1) (and B6427 (3)), by
+/root/vince_head_second; written after the clock read 12:51:48 PM MT, Friday December 11. Nothing is narrowed before this is pushed.
+
+WHAT: in my one clone (/home/user/workspace/VR-Poker, on agent/head-vince at 85a2bb58) a no-cone sparse-checkout that leaves out
+pipeline/look/bench but keeps its 23 folders whose name begins vince_head_. No file is deleted by hand; no commit is made by it;
+no branch moves; the files stay in the repository and on GitHub.
+THE SPARSE LIST, three lines:
+/*
+!/pipeline/look/bench/*
+/pipeline/look/bench/vince_head_*/
+THE COMMAND: git sparse-checkout set --no-cone '/*' '!/pipeline/look/bench/*' '/pipeline/look/bench/vince_head_*/'
+THE WAY BACK, one line: git sparse-checkout disable
+
+MEASURED BEFORE (each read before this was written): git 2.53.0; core.sparseCheckout not set; git status --short --ignored
+pipeline/look/bench prints 0 lines; the folder holds 925 MB, 2,170 tracked files (2,170 files on disk), 67 folders and 9 files
+of its own; the 23 kept folders hold 395 MB and 1,711 tracked files; root's free 1,667 MB; tree status 0 lines.
+THE PATHS MY 58 SCRIPTS NAME under it (git grep over the .sh and .py of pipeline/heads/vince): 21, each there now, each either
+the folder itself or inside a kept folder:
+  there pipeline/look/bench
+  there pipeline/look/bench/
+  there pipeline/look/bench/vince_head_blind/
+  there pipeline/look/bench/vince_head_blind/0157utc_da36d993/B.png
+  there pipeline/look/bench/vince_head_brows
+  there pipeline/look/bench/vince_head_eye
+  there pipeline/look/bench/vince_head_eye_side
+  there pipeline/look/bench/vince_head_faces
+  there pipeline/look/bench/vince_head_faces/*_
+  there pipeline/look/bench/vince_head_hairline
+  there pipeline/look/bench/vince_head_iris
+  there pipeline/look/bench/vince_head_jaw
+  there pipeline/look/bench/vince_head_lids
+  there pipeline/look/bench/vince_head_light
+  there pipeline/look/bench/vince_head_nape
+  there pipeline/look/bench/vince_head_nape/
+  there pipeline/look/bench/vince_head_nose
+  there pipeline/look/bench/vince_head_outline
+  there pipeline/look/bench/vince_head_seat/
+  there pipeline/look/bench/vince_head_tripo
+  there pipeline/look/bench/vince_head_tripo/
+
+THE FORECAST, before the narrowing:
+ (D1) root's free after: 2,150 to 2,200 MB (1,667 and the 530 MB of 925 less 395).
+ (D2) git status --short: 0 lines.
+ (D3) each of the 21 paths above is there after.
+ (D4) the files left out: 459 tracked files (2,170 less 1,711), each marked by git as left out; the 1,711 kept are on disk.
+ (D5) both checks of the approved pictures: status prints nothing; 15 lines OK.
+If any of D1 to D5 fails: the way back at once, and a mail to the lead. donnie_hair is not on disk and is left as it is.
