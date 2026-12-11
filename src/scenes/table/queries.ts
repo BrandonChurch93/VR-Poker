@@ -826,7 +826,7 @@ export const readStruck = (things: ThingsSlice, id: string, grip: Pose, tick: nu
  *     the speed that clears the overlap in HAND.easeTicks ticks, at most the hand's own speed and at most
  *     HAND.easeMostSpeed. From the next tick on, a hand still at it pushes it as above.
  */
-export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: string | null, tickHz: number): string[] => {
+export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: string | null, tickHz: number, pinch?: { at: Vec3; reachM: number }): string[] => {
   if (holds !== null) return [];
   if (!was.every(Number.isFinite) || !now.every(Number.isFinite)) return [];
   const mx = now[0] - was[0];
@@ -842,6 +842,9 @@ export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: strin
     // The bowl of peanuts in its seat takes no push (things.ts, BOWL_SEAT): a hand reaches level into it.
     if (!isFree(t) || t.where === "air" || inItsSeat(t)) continue;
     if (t.p[1] + halfOf(t) < palm || t.p[1] - halfOf(t) > now[1] + HAND.palmBelowM) continue;
+    // SCRATCH TRIAL (the lead's B6132 (5), road (b)): the flat of an open, empty hand passes by a thing that lies
+    // within the hands' own reach of that hand's pinch point (the thing the hand would be given if it closed now).
+    if (pinch && !isFlat(t) && pinch.at.every(Number.isFinite) && hyp3(t.p[0] - pinch.at[0], t.p[1] - pinch.at[1], t.p[2] - pinch.at[2]) - Math.max(radiusOf(t), halfOf(t)) <= pinch.reachM) continue;
     const dx = t.p[0] - now[0];
     const dz = t.p[2] - now[2];
     const reach = HAND.pushRadiusM + (isFlat(t) ? Math.min(kindOf(t.kind).size[0], kindOf(t.kind).size[2]) / 2 : radiusOf(t));

@@ -23,6 +23,8 @@ import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseO
 import { sendRefusedHome, stepGoWays, stepLetGoRest } from "./letgo";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
 import { handsTuning } from "../../hands/tuning";
+import { toRoom } from "../../hands/math";
+import { pinchPointLocal } from "../../hands/skeleton";
 import { setTable } from "./setup";
 import { warmFreePlace } from "./warm";
 import { stepLiquids } from "./glass";
@@ -399,7 +401,8 @@ export const system: System = {
         const told = world.hands.more?.knocks.find((k) => k.side === side);
         const free = was.knockTick === undefined || !Number.isFinite(was.knockTick) || safeTick < was.knockTick || safeTick - was.knockTick >= Math.round(handsTuning.knockAgainSeconds * clock.tickHz);
         if (free && (told ? knockAt(things, side, told.at, told.speed) : readKnock(things, side, was.p, now, null, clock.tickHz))) knockTick = safeTick;
-        pushWith(things, was.p, now, null, clock.tickHz);
+        // SCRATCH TRIAL (the lead's B6132 (5), road (b)): the hand's pinch point and the hands' own reach go with it.
+        pushWith(things, was.p, now, null, clock.tickHz, { at: toRoom(hand.wrist, pinchPointLocal(side)), reachM: handsTuning.grabReachM });
       }
       things.handWas[side] = { p: now, holds: hand.holds, ...(byGrip ? { byGrip } : {}), ...(knockTick !== undefined ? { knockTick } : {}), ...(thrown.record.length > 0 ? { moved: thrown.record } : {}) };
     }
