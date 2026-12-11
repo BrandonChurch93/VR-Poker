@@ -1,0 +1,14 @@
+HEAD ab9cb03c0c20c3168b1ea6a71c05bee74d8299c0 changes: 0
+START 9:48:00 AM
+wrote /home/user/wt/src/scenes/table/serve-places.json: lighter 19, whiskey_bottle 9, glass 15, beer 20, dice 20, peanut
+REMADE: status 0
+BYTES: the same as 30f88308's list (6164 bytes, sha256 94ba23eda1e39932 and 94ba23eda1e39932)
+TSC lines 0
+ ✓ |unit| tests/table.hyp.test.ts (3 tests) 1980ms
+     ✓ hyp2, hyp3 and hyp4 give Math.hypot's number to the last bit: every two, three and four of 17 odd numbers, and 1,000,000 drawn fours of the table's sizes and of any size  1750ms
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+the same as /home/user/wt/src/scenes/table/serve-places.json
+CHECK EXIT 0
+END 9:48:26 AM status 0 disk 2299 MB
+Headset: UNKNOWN

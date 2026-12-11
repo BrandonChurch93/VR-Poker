@@ -1,0 +1,28 @@
+HEAD 1e869541c451afcca18478b3763ef4a2e70cee47 changes: 0
+COMMAND VRPOKER_AGENT=table_builder_twenty node /tmp/probe/still-file.see.mjs --takes /home/user/see/b6318/keys.1.kept.tick29431.1e869541.take.json,/home/user/see/b6318/keys.2.begun.tick29482.1e869541.take.json,/home/user/see/b6318/keys.3.third.tick29495.1e869541.take.json,/home/user/see/b6318/keys.4.twothirds.tick29507.1e869541.take.json,/home/user/see/b6318/keys.5.rest.tick29520.1e869541.take.json --tier rough --format seatStill --outdir /home/user/see/b6318 --tag 1e869541 --again 1 --id keys
+TOOL /tmp/probe/still-file.see.mjs sha256 005d0cece7bfc214556c0b58078803848b313cf1b279384919031bfae3633f34
+START 9:54:43 AM load 2.06 1.13 1.28 2/102 11328 free 7512 MB available
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+page opened in 4.6 s, tier rough, 2720x1530, samples 4, renderer ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+SEEN keys.1.kept.tick29431.1e869541.rough.png: tick 29431: keys in the mesh "every keys", drawn at (0.0, 744.0, -70.0) mm, matrix 0.093396 0.000000 -0.995629 0.000000 0.000000 1.000000 0.000000 0.000000 0.995629 0.000000 0.093396 0.000000 0.000000 0.744000 -0.070000 1.000000
+DRAWN keys.1.kept.tick29431.1e869541.rough.png: take keys.1.kept.tick29431.1e869541.take.json (sha256 9806d60f14ff65ac, start tick 29431), 6573897 bytes, sha256 61db5c278b4c2a9d67d1c30c43d7337701e728a47e6120b2c9dd5079dcfd7c6f, drawn in 20.59 s; renders 1, rows 95; the row keys: not among the rows
+SEEN keys.2.begun.tick29482.1e869541.rough.png: tick 29482: keys in the mesh "every keys", drawn at (0.0, 744.0, -70.0) mm, matrix 0.093396 0.000000 -0.995629 0.000000 0.000000 1.000000 0.000000 0.000000 0.995629 0.000000 0.093396 0.000000 0.000000 0.744000 -0.070000 1.000000
+DRAWN keys.2.begun.tick29482.1e869541.rough.png: take keys.2.begun.tick29482.1e869541.take.json (sha256 8c19f7395f9e274f, start tick 29482), 6545782 bytes, sha256 e59a8909f3287dfe831626be064ca7e92be0f87da9e0378c246e254337e381df, drawn in 13.02 s; renders 2, rows 95; the row keys: not among the rows
+SEEN keys.3.third.tick29495.1e869541.rough.png: tick 29495: keys in the mesh "every keys", drawn at (0.0, 744.0, -70.0) mm, matrix 0.093396 0.000000 -0.995629 0.000000 0.000000 1.000000 0.000000 0.000000 0.995629 0.000000 0.093396 0.000000 0.000000 0.744000 -0.070000 1.000000
+DRAWN keys.3.third.tick29495.1e869541.rough.png: take keys.3.third.tick29495.1e869541.take.json (sha256 99491ee617f39efd, start tick 29495), 6517552 bytes, sha256 01f8f34265d77cdd4989918b1cdc9164d2f6b17edc91c374bc24c3364b5b3de8, drawn in 11.82 s; renders 3, rows 95; the row keys: not among the rows
+SEEN keys.4.twothirds.tick29507.1e869541.rough.png: tick 29507: keys in the mesh "every keys", drawn at (-56.7, 744.0, -336.3) mm, matrix 0.093396 0.000000 -0.995629 0.000000 0.000000 1.000000 0.000000 0.000000 0.995629 0.000000 0.093396 0.000000 -0.056728 0.744000 -0.336265 1.000000
+DRAWN keys.4.twothirds.tick29507.1e869541.rough.png: take keys.4.twothirds.tick29507.1e869541.take.json (sha256 9b191b76b39a7a67, start tick 29507), 6497937 bytes, sha256 fe540ada8b620fcd55da3f837b839cb484320d5793aa4396b36c38c0ccdbc658, drawn in 11.84 s; renders 4, rows 95; the row keys: not among the rows
+SEEN keys.5.rest.tick29520.1e869541.rough.png: tick 29520: keys in the mesh "every keys", drawn at (-83.0, 744.0, -459.5) mm, matrix 0.093396 0.000000 -0.995629 0.000000 0.000000 1.000000 0.000000 0.000000 0.995629 0.000000 0.093396 0.000000 -0.082985 0.744000 -0.459508 1.000000
+DRAWN keys.5.rest.tick29520.1e869541.rough.png: take keys.5.rest.tick29520.1e869541.take.json (sha256 3e2ecaedd21af410, start tick 29520), 6541233 bytes, sha256 5d0551f4f0413d253428e9cda2be77ce5c4d8d25a3e915e7f7477ffab0768962, drawn in 12.25 s; renders 5, rows 95; the row keys: not among the rows
+SEEN keys.1.kept.tick29431.1e869541.rough.again.png: tick 29431: keys in the mesh "every keys", drawn at (0.0, 744.0, -70.0) mm, matrix 0.093396 0.000000 -0.995629 0.000000 0.000000 1.000000 0.000000 0.000000 0.995629 0.000000 0.093396 0.000000 0.000000 0.744000 -0.070000 1.000000
+DRAWN keys.1.kept.tick29431.1e869541.rough.again.png: take keys.1.kept.tick29431.1e869541.take.json (sha256 9806d60f14ff65ac, start tick 29431), 6573897 bytes, sha256 61db5c278b4c2a9d67d1c30c43d7337701e728a47e6120b2c9dd5079dcfd7c6f, drawn in 11.89 s; renders 6, rows 95; the row keys: not among the rows
+
+real	1m28.428s
+user	0m5.832s
+sys	0m2.608s
+END 9:56:12 AM load 3.35 1.81 1.51 1/100 12144
+after: status 0
+Headset: UNKNOWN
+DONE

@@ -1,0 +1,133 @@
+{
+ "box": [
+  1125,
+  430,
+  1530,
+  898
+ ],
+ "gapPx": 6,
+ "rows": [],
+ "cells": [
+  {
+   "row": 0,
+   "col": 0,
+   "tree": "e6404835",
+   "tick": 29431,
+   "png": "keys.1.kept.tick29431.e6404835.rough.png",
+   "pngSha256": "61db5c278b4c2a9d67d1c30c43d7337701e728a47e6120b2c9dd5079dcfd7c6f",
+   "jpg": "keys.1.kept.tick29431.e6404835.rough.jpg",
+   "jpgBytes": 828500
+  },
+  {
+   "row": 0,
+   "col": 1,
+   "tree": "e6404835",
+   "tick": 29482,
+   "png": "keys.2.begun.tick29482.e6404835.rough.png",
+   "pngSha256": "e59a8909f3287dfe831626be064ca7e92be0f87da9e0378c246e254337e381df",
+   "jpg": "keys.2.begun.tick29482.e6404835.rough.jpg",
+   "jpgBytes": 820785
+  },
+  {
+   "row": 0,
+   "col": 2,
+   "tree": "e6404835",
+   "tick": 29495,
+   "png": "keys.3.third.tick29495.e6404835.rough.png",
+   "pngSha256": "01f8f34265d77cdd4989918b1cdc9164d2f6b17edc91c374bc24c3364b5b3de8",
+   "jpg": "keys.3.third.tick29495.e6404835.rough.jpg",
+   "jpgBytes": 816380
+  },
+  {
+   "row": 0,
+   "col": 3,
+   "tree": "e6404835",
+   "tick": 29507,
+   "png": "keys.4.twothirds.tick29507.e6404835.rough.png",
+   "pngSha256": "fe540ada8b620fcd55da3f837b839cb484320d5793aa4396b36c38c0ccdbc658",
+   "jpg": "keys.4.twothirds.tick29507.e6404835.rough.jpg",
+   "jpgBytes": 814260
+  },
+  {
+   "row": 0,
+   "col": 4,
+   "tree": "e6404835",
+   "tick": 29520,
+   "png": "keys.5.rest.tick29520.e6404835.rough.png",
+   "pngSha256": "5d0551f4f0413d253428e9cda2be77ce5c4d8d25a3e915e7f7477ffab0768962",
+   "jpg": "keys.5.rest.tick29520.e6404835.rough.jpg",
+   "jpgBytes": 818207
+  },
+  {
+   "row": 1,
+   "col": 0,
+   "tree": "1e869541",
+   "tick": 29431,
+   "png": "keys.1.kept.tick29431.1e869541.rough.png",
+   "pngSha256": "61db5c278b4c2a9d67d1c30c43d7337701e728a47e6120b2c9dd5079dcfd7c6f",
+   "jpg": "keys.1.kept.tick29431.1e869541.rough.jpg",
+   "jpgBytes": 828500
+  },
+  {
+   "row": 1,
+   "col": 1,
+   "tree": "1e869541",
+   "tick": 29482,
+   "png": "keys.2.begun.tick29482.1e869541.rough.png",
+   "pngSha256": "e59a8909f3287dfe831626be064ca7e92be0f87da9e0378c246e254337e381df",
+   "jpg": "keys.2.begun.tick29482.1e869541.rough.jpg",
+   "jpgBytes": 820785
+  },
+  {
+   "row": 1,
+   "col": 2,
+   "tree": "1e869541",
+   "tick": 29495,
+   "png": "keys.3.third.tick29495.1e869541.rough.png",
+   "pngSha256": "01f8f34265d77cdd4989918b1cdc9164d2f6b17edc91c374bc24c3364b5b3de8",
+   "jpg": "keys.3.third.tick29495.1e869541.rough.jpg",
+   "jpgBytes": 816380
+  },
+  {
+   "row": 1,
+   "col": 3,
+   "tree": "1e869541",
+   "tick": 29507,
+   "png": "keys.4.twothirds.tick29507.1e869541.rough.png",
+   "pngSha256": "fe540ada8b620fcd55da3f837b839cb484320d5793aa4396b36c38c0ccdbc658",
+   "jpg": "keys.4.twothirds.tick29507.1e869541.rough.jpg",
+   "jpgBytes": 814260
+  },
+  {
+   "row": 1,
+   "col": 4,
+   "tree": "1e869541",
+   "tick": 29520,
+   "png": "keys.5.rest.tick29520.1e869541.rough.png",
+   "pngSha256": "5d0551f4f0413d253428e9cda2be77ce5c4d8d25a3e915e7f7477ffab0768962",
+   "jpg": "keys.5.rest.tick29520.1e869541.rough.jpg",
+   "jpgBytes": 818207
+  }
+ ],
+ "what": "strip",
+ "upperRow": "e6404835724c1bbcf7d33484a4afe7405f978216",
+ "lowerRow": "1e869541c451afcca18478b3763ef4a2e70cee47",
+ "changes": 0,
+ "seed": 14,
+ "ticks": [
+  29431,
+  29482,
+  29495,
+  29507,
+  29520
+ ],
+ "tier": "rough",
+ "format": "seatStill 2720x1530",
+ "sizePx": [
+  2049,
+  942
+ ],
+ "bytes": 578252,
+ "sha256": "fe85cdcc3edc39fde09bf95d83eacecf2002b2cc7e583863385647acff36aab1",
+ "note": "cut and laid side by side from the ten stills named in cells; each still has its own .record.json; nothing drawn into the picture"
+}

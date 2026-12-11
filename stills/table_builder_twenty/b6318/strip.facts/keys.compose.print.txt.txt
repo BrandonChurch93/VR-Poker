@@ -1,0 +1,14 @@
+PIXEL start (0, -70): (1360.0, 728.8)
+PIXEL rest (-82.98, -459.51): (1296.0, 600.6)
+PIXEL world at 29,495: (1319.4, 647.5)
+PIXEL world at 29,507: (1301.8, 612.3)
+BOX x 1125 to 1530, y 430 to 898: 405 by 468 px, the same in all ten cells
+COMPARE tick 29431: bytes the same (61db5c278b4c2a9d and 61db5c278b4c2a9d), pixels that differ 0 of 4161600
+COMPARE tick 29482: bytes the same (e59a8909f3287dfe and e59a8909f3287dfe), pixels that differ 0 of 4161600
+COMPARE tick 29495: bytes the same (01f8f34265d77cdd and 01f8f34265d77cdd), pixels that differ 0 of 4161600
+COMPARE tick 29507: bytes the same (fe540ada8b620fcd and fe540ada8b620fcd), pixels that differ 0 of 4161600
+COMPARE tick 29520: bytes the same (5d0551f4f0413d25 and 5d0551f4f0413d25), pixels that differ 0 of 4161600
+AGAIN e6404835: the same bytes
+AGAIN 1e869541: the same bytes
+SUM: bytes the same on 5 of 5 ticks; 0 pixels differ on 5 of 5 ticks
+STRIP /home/user/see/b6318/out/keys.strip.seed14.e6404835-over-1e869541.rough.jpg: 2049 by 942 px, 578252 bytes

@@ -1,0 +1,81 @@
+// zz_keystake: a reading tool of table_builder_twenty's, never committed to a code branch (the lead's B6318 (4) (b)).
+// Made after zz_resttake and zz_keysline: the night night.first of ZZ_SEED (mode capture, the player played by the game,
+// the sound's list read first) is stepped as tests/table.keysask steps a night. Takes of one state are written for the
+// page to draw, the head at the seat's eye turned to the felt's middle, nothing said away:
+//   the first tick on which the keys keep a place (data.takeX, data.takeZ), the tick their way begins after it, the two
+//   ticks a third and two thirds of the way on (rounded), and the first tick after on which they are on no way (the rest).
+// Printed: at each of the five ticks the keys' row and the kept place. No src line changed.
+import { createHash } from "node:crypto";
+import { writeFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { clockNumbers } from "../src/core/config";
+import type { Thing } from "../src/core/world";
+import { TAKE_SLICES, startNight } from "../src/capture/worldtake";
+import { eyesOf as playerEyes, TABLE } from "../src/scenes/table/layout";
+import { halfOf } from "../src/scenes/table/things";
+import { readTheList } from "../src/sound/testing/listread";
+
+describe("zz keys take", () => {
+  it("writes the takes", async () => {
+    const read = await readTheList();
+    console.log(`ZZS LINES TIMED: ${read.said}`);
+    const DIR = process.env.ZZ_OUTDIR!;
+    const TAG = process.env.ZZ_TAG!;
+    const SEED = Number(process.env.ZZ_SEED ?? 14);
+    const n = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+    const w = n.engine.world as unknown as Record<string, unknown> & { things: { list: (Thing | null)[] }; ui: { captionsOn: boolean }; tick: number; game: { over: boolean } };
+    const norm = (v: number[]) => { const l = Math.sqrt(v[0]! * v[0]! + v[1]! * v[1]! + v[2]! * v[2]!); return v.map((x) => x / l); };
+    const cross = (p: number[], q: number[]) => [p[1]! * q[2]! - p[2]! * q[1]!, p[2]! * q[0]! - p[0]! * q[2]!, p[0]! * q[1]! - p[1]! * q[0]!];
+    const turned = (eye: number[], mid: number[]): number[] => {
+      const z = norm([eye[0]! - mid[0]!, eye[1]! - mid[1]!, eye[2]! - mid[2]!]);
+      const x = norm(cross([0, 1, 0], z));
+      const y = cross(z, x);
+      const m = [x[0]!, y[0]!, z[0]!, x[1]!, y[1]!, z[1]!, x[2]!, y[2]!, z[2]!];
+      const tr = m[0]! + m[4]! + m[8]!;
+      if (tr > 0) { const s = 0.5 / Math.sqrt(tr + 1); return [(m[7]! - m[5]!) * s, (m[2]! - m[6]!) * s, (m[3]! - m[1]!) * s, 0.25 / s]; }
+      if (m[0]! > m[4]! && m[0]! > m[8]!) { const s = 2 * Math.sqrt(1 + m[0]! - m[4]! - m[8]!); return [0.25 * s, (m[1]! + m[3]!) / s, (m[2]! + m[6]!) / s, (m[7]! - m[5]!) / s]; }
+      if (m[4]! > m[8]!) { const s = 2 * Math.sqrt(1 + m[4]! - m[0]! - m[8]!); return [(m[1]! + m[3]!) / s, 0.25 * s, (m[5]! + m[7]!) / s, (m[2]! - m[6]!) / s]; }
+      const s = 2 * Math.sqrt(1 + m[8]! - m[0]! - m[4]!); return [(m[2]! + m[6]!) / s, (m[5]! + m[7]!) / s, 0.25 * s, (m[3]! - m[1]!) / s];
+    };
+    const seatEye = [...playerEyes("You")] as number[];
+    const head = { p: seatEye, q: turned(seatEye, [0, TABLE.feltY, 0]) };
+    const mm = (x: number) => (x * 1000).toFixed(2);
+    const keysOf = () => w.things.list.find((t) => t && t.kind === "keys") as Thing | undefined;
+    const rowOf = (k: Thing) => `keys id ${k.id} where ${k.where} heldBy ${JSON.stringify(k.heldBy)} on a way ${String(k.data.path === true)} p (${mm(k.p[0])}, ${mm(k.p[1])}, ${mm(k.p[2])}) mm, under side ${mm(k.p[1] - halfOf(k) - TABLE.feltY)} mm over the felt, kept place ${typeof k.data.takeX === "number" ? `(${mm(k.data.takeX)}, ${mm(k.data.takeZ as number)})` : "none"}`;
+    const textNow = (): string => {
+      const slices = Object.fromEntries(TAKE_SLICES.map((s) => [s, [[0, JSON.parse(JSON.stringify(w[s]))]]])) as Record<string, [number, Record<string, unknown>][]>;
+      const hands = slices.hands![0]![1] as Record<string, unknown>;
+      slices.hands![0]![1] = { ...hands, head: { ...(hands.head as object), p: head.p, q: head.q } };
+      const take = {
+        format: "vr-poker-world-take", version: 1, preset: "night.first", seed: SEED, mode: "capture", startTick: w.tick, ticks: 0, clock: clockNumbers(), autoplay: false, cards: null, line: null,
+        captions: w.ui.captionsOn, script: [], slices,
+        sound: [], soundCount: [[0, 0]], disturbances: [], standIns: [`made by hand: night.first, seed ${SEED}, mode capture, the player played by the game, the list read, stepped to tick ${w.tick} by the probe zz_keystake; the head set at the seat's eye, turned to the felt's middle`],
+      };
+      return JSON.stringify(take) + "\n";
+    };
+    const put = (name: string, tick: number, text: string, row: string) => {
+      const out = `${DIR}/keys.${name}.tick${tick}.${TAG}.take.json`;
+      writeFileSync(out, text);
+      console.log(`ZZS TAKE ${name}: tick ${tick}, ${out}, ${text.length} bytes, sha256 ${createHash("sha256").update(text).digest("hex")}`);
+      console.log(`ZZS ROW ${name}: tick ${tick}: ${row}`);
+    };
+    let kept = -1, begun = -1, rest = -1;
+    const onWay: { tick: number; text: string; row: string }[] = [];
+    for (let i = 0; i < 400_000 && !w.game.over && rest < 0; i++) {
+      n.engine.step(1);
+      const k = keysOf();
+      if (!k) continue;
+      const has = typeof k.data.takeX === "number" && typeof k.data.takeZ === "number";
+      if (has && kept < 0) { kept = w.tick; put("1.kept", w.tick, textNow(), rowOf(k)); }
+      if (kept >= 0 && begun < 0 && k.data.path === true) begun = w.tick;
+      if (begun >= 0) { onWay.push({ tick: w.tick, text: textNow(), row: rowOf(k) }); if (k.data.path !== true) rest = w.tick; }
+    }
+    console.log(`ZZS TICKS seed ${SEED}: kept from ${kept}, the way begun on ${begun}, the rest on ${rest}, night over ${String(w.game.over)} on world tick ${w.tick}`);
+    expect(kept).toBeGreaterThan(0);
+    expect(rest).toBeGreaterThan(begun);
+    const span = rest - begun;
+    const want: [string, number][] = [["2.begun", begun], ["3.third", begun + Math.round(span / 3)], ["4.twothirds", begun + Math.round((2 * span) / 3)], ["5.rest", rest]];
+    for (const [name, tick] of want) { const r = onWay.find((x) => x.tick === tick)!; put(name, tick, r.text, r.row); }
+    console.log(`ZZS head p (${head.p.join(", ")}), q (${head.q.map((x) => x.toFixed(6)).join(", ")}). Headset: UNKNOWN.`);
+  }, 240000);
+});

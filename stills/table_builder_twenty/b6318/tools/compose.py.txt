@@ -1,0 +1,41 @@
+# compose.py: the strip of B6318 (4) (b) from the ten stills; reads only. Prints the compare between the two trees.
+import json, hashlib, sys
+from PIL import Image, ImageChops
+D='/home/user/see/b6318'; O=D+'/out'
+import os; os.makedirs(O, exist_ok=True)
+names=[('1.kept',29431),('2.begun',29482),('3.third',29495),('4.twothirds',29507),('5.rest',29520)]
+trees=['e6404835','1e869541']
+f=lambda n,t,tr: f'{D}/keys.{n}.tick{t}.{tr}.rough.png'
+sha=lambda p: hashlib.sha256(open(p,'rb').read()).hexdigest()
+W,H=2720,1530
+cam=json.load(open(f('1.kept',29431,'e6404835')+'.camera.json'))
+def mul(m,v): return [sum(m[c*4+r]*v[c] for c in range(4)) for r in range(4)]
+def px(p):
+    v=mul(cam['proj'],mul(cam['inv'],[p[0],p[1],p[2],1.0])); return ((v[0]/v[3]+1)/2*W,(1-v[1]/v[3])/2*H)
+pts=[px((0.0,0.744,-0.070)),px((-0.08298,0.744,-0.45951)),px((-0.04707,0.744,-0.29092)),px((-0.07327,0.744,-0.41392))]
+for n,p in zip(['start (0, -70)','rest (-82.98, -459.51)','world at 29,495','world at 29,507'],pts): print(f'PIXEL {n}: ({p[0]:.1f}, {p[1]:.1f})')
+M=170
+x0=int(min(p[0] for p in pts)-M); x1=int(max(p[0] for p in pts)+M); y0=int(min(p[1] for p in pts)-M); y1=int(max(p[1] for p in pts)+M)
+x0=max(0,x0); y0=max(0,y0); x1=min(W,x1); y1=min(H,y1)
+print(f'BOX x {x0} to {x1}, y {y0} to {y1}: {x1-x0} by {y1-y0} px, the same in all ten cells')
+G=6; cw,ch=x1-x0,y1-y0
+strip=Image.new('RGB',(5*cw+4*G,2*ch+G),(0,0,0))
+facts={'box':[x0,y0,x1,y1],'gapPx':G,'rows':[],'cells':[]}
+same_bytes=0; same_px=0
+for r,tr in enumerate(trees):
+    for c,(n,t) in enumerate(names):
+        im=Image.open(f(n,t,tr)).convert('RGB'); strip.paste(im.crop((x0,y0,x1,y1)),(c*(cw+G),r*(ch+G)))
+        j=f'{O}/keys.{n}.tick{t}.{tr}.rough.jpg'; im.save(j,quality=90)
+        facts['cells'].append({'row':r,'col':c,'tree':tr,'tick':t,'png':os.path.basename(f(n,t,tr)),'pngSha256':sha(f(n,t,tr)),'jpg':os.path.basename(j),'jpgBytes':os.path.getsize(j)})
+for n,t in names:
+    a,b=f(n,t,trees[0]),f(n,t,trees[1]); sb=sha(a)==sha(b)
+    d=ImageChops.difference(Image.open(a).convert('RGB'),Image.open(b).convert('RGB')); bb=d.getbbox()
+    npx=0 if bb is None else sum(1 for q in d.getdata() if q!=(0,0,0))
+    same_bytes+=sb; same_px+=(npx==0)
+    print(f'COMPARE tick {t}: bytes {"the same" if sb else "differ"} ({sha(a)[:16]} and {sha(b)[:16]}), pixels that differ {npx} of {W*H}{"" if bb is None else ", in box "+str(bb)}')
+for tr in trees:
+    a=f('1.kept',29431,tr); b=a.replace('.rough.png','.rough.again.png'); print(f'AGAIN {tr}: {"the same bytes" if sha(a)==sha(b) else "DIFFER"}')
+print(f'SUM: bytes the same on {same_bytes} of 5 ticks; 0 pixels differ on {same_px} of 5 ticks')
+out=f'{O}/keys.strip.seed14.e6404835-over-1e869541.rough.jpg'; strip.save(out,quality=90)
+facts.update({'what':'strip','upperRow':'e6404835724c1bbcf7d33484a4afe7405f978216','lowerRow':'1e869541c451afcca18478b3763ef4a2e70cee47','changes':0,'seed':14,'ticks':[t for _,t in names],'tier':'rough','format':'seatStill 2720x1530','sizePx':list(strip.size),'bytes':os.path.getsize(out),'sha256':sha(out),'note':'cut and laid side by side from the ten stills named in cells; each still has its own .record.json; nothing drawn into the picture'})
+json.dump(facts,open(out+'.record.json','w'),indent=1); print(f'STRIP {out}: {strip.size[0]} by {strip.size[1]} px, {os.path.getsize(out)} bytes')
