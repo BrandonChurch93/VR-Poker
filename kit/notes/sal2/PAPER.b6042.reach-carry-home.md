@@ -1664,6 +1664,46 @@ opened; agent/sal2-elbow-end-trial does not exist. I restate no bar of my own. O
 - The red of 31.1 is today's and is in no row. Its paper is my next piece unless the lead says otherwise: whose it is by file
   (the plan's way home over the rail, the rig, or the lean), read from kept prints first.
 
+## 32. B6211 (4): THE OTHER FORM of the end's rule, read on scratch (written 6:21 AM MT Dec 11). No trial opened; no commit of it on any branch
+
+Forecast pushed first (fbc3686a, kit/notes/sal2/WORDS.b6211-4-other-form-read.md). MEASURED by
+`PL_RULE=2 PL_SEED=<n> PL_TIER=<tier> npx vitest run tests/zz.b6194.r.test.ts --project unit`, 5 runs (rough nights 3, 7, 11, 12; film
+night 7; 6:19 to 6:20 AM), all exit 0, one process at a time; disk 1,628 MB before each, low 1,614; against the rule-off prints
+of 6:12 to 6:13 AM. The form: the same aim, laid by the test's own hook AFTER keysHandOver; the hand is set back to the turn it
+had to the room; the guard is not run again. It could be laid with no risk to the tree: keys.ts untouched, the tree at rest after.
+
+### 32.1 Forecast misses, 3
+1. The wrist over a limit: said 2 to 7 whole steps a night; read 1 on every night (age 72).
+2. The most over: said 3 to 30 deg; read 2.1, 1.9, 2.7, 5.2 (nights 3, 7, 11, 12), under 3 on three nights.
+3. E4's skin on rough: said lower than today's lowest by 1 to 6 mm; read 0.9, 0.9, 1.1, 1.0.
+Held: E1 0 over 60, largest 37.5, 37.7, 38.9, 54.9 (within 8 mm of the first form's); E2 0.00; E3 hold, wrist, shoulder 0.00 mm;
+E5 0.0 deg at every age; the elbow's joint under the felt inside 600: 0; the wrist outside the guard's limits on every night.
+
+### 32.2 The wrist's joint against the guard's limits (45 bent or stretched, 15 to the thumb, 32.5 to the little finger), ages 52 to 84
+| run | bent or stretched, ages 52 to 84 by fours | about Z (+ the little finger's side) | whole steps over by more than 0.01 deg | the most over |
+|---|---|---|---|---|
+| rough night 3 | 18.0, 16.2, 19.3, 25.5, 32.8, 35.6, 34.9, 32.9, 18.5 | -8.9, -5.8, 2.2, 14.3, 24.5, 34.6, 27.7, 13.6, 26.1 | 1 | 2.1 (little finger, age 72) |
+| rough night 7 | 20.0, 17.9, 20.7, 26.4, 33.0, 35.5, 34.4, 32.1, 18.5 | -9.5, -6.2, 2.0, 14.2, 24.5, 34.4, 28.0, 14.9, 26.1 | 1 | 1.9 (little finger, age 72) |
+| rough night 11 | 18.1, 16.3, 19.5, 25.9, 33.3, 36.2, 35.4, 33.7, 18.5 | -8.9, -5.7, 2.3, 14.4, 24.7, 35.2, 27.2, 12.3, 26.1 | 1 | 2.7 (little finger, age 72) |
+| rough night 12 | 18.2, 16.5, 20.2, 27.9, 36.9, 40.4, 38.8, 40.9, 18.5 | -9.0, -5.8, 2.5, 15.1, 26.1, 37.7, 23.3, -2.9, 26.1 | 1 | 5.2 (little finger, age 72) |
+| film night 7 | as rough night 7 | as rough night 7 | 1 | 1.9 |
+Today (rule off) about Z at ages 72, 76, 80: 28.2 to 32.5, 32.5, 32.5: the wrist stands ON the limit at ages 76 and 80 on all four
+nights (and at 72 on night 12), put there by the guard. So row (e) of tests/scene.sal.keys-part.test.ts (0.01 deg of room) would
+be red by this form on all four nights, at one whole step. The other form's forecast is no longer UNKNOWN: OUTSIDE row (e).
+
+### 32.3 The two forms beside each other (nights 3, 7, 11, 12 rough)
+| bar | first form (arm turned before keysHandOver) | other form (after it, hand held to the room) |
+|---|---|---|
+| E1 largest elbow step, ages 52 to 84 | 34.5, 34.7, 35.9, 47.4 INSIDE | 37.5, 37.7, 38.9, 54.9 INSIDE |
+| E2 | 0.00 INSIDE | 0.00 INSIDE |
+| E3 hold / wrist | 0.23 / 18.0 at the most: wrist MISSED | 0.00 / 0.00 INSIDE |
+| E4 joint / skin's lowest against today's | 0 / 2.6 to 2.8 mm lower: MISSED | 0 / 0.9 to 1.1 mm lower: MISSED |
+| E5 | 11.0 to 22.8 deg at age 80: MISSED | 0.0 INSIDE (today's dip and last step of 16.3 to 31.3 deg stay) |
+| row (e), the wrist inside the guard's limits | holds | RED: 1.9 to 5.2 deg over at age 72 |
+| the last step 80 to 84, elbow | 13.9, 12.4, 14.8, 26.6 | 21.1, 19.0, 22.7, 41.0 |
+Neither form is inside every bar. The END rests NOT MET by name on these readings. E4's skin is missed by both, by its letter,
+because both lower the elbow at ages 56 to 64 where the arm's skin already stands under the felt's top (31.1).
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
