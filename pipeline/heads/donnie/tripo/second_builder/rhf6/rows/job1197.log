@@ -1,0 +1,10 @@
+start 9:17:43 PM free 2742 MB; drawer gl; tier film; page 3ee7ed37, 0 files differing
+standing_film: head ecafd11e 9:17:43 PM
+standing_film/cards.film.gl exit 0 9:19:24 PM
+standing_film film: pagerows exit 0, lamp reader exit 0 9:19:33 PM
+scratch_film_sixth_rule: head a4ed93f6 9:19:33 PM
+scratch_film_sixth_rule/cards.film.gl exit 0 9:21:19 PM
+scratch_film_sixth_rule film: pagerows exit 1, lamp reader exit 1 9:21:20 PM
+  no report pagerows.gl.json
+  no report cards.film.gl.lamp_left_out.json
+trees: j2 0 main-tracked 0 files differing; free 2742 MB; done 9:21:21 PM

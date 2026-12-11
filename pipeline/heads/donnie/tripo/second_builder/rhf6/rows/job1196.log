@@ -1,0 +1,21 @@
+job 1196 start 9:17:39 PM free 2742 MB; main 38b25c3bb
+j2 at 3ee7ed375, 0 files differing 9:17:39 PM
+standing: laid rough 0ede6f9a film ecafd11e 9:17:39 PM
+standing: unit files exit 1 2 s 9:17:41 PM
+scratch: laid rough 0ede6f9a film a4ed93f6 9:17:41 PM
+scratch: unit files exit 1 1 s 9:17:42 PM
+j2 after: differ 0 9:17:43 PM
+  standing pair {'rows': 16, 'passed': 7, 'failed': 9, 'skipped': 0}
+  with the scratch film {'rows': 16, 'passed': 7, 'failed': 9, 'skipped': 0}
+  rows whose word differs 0
+  rows not passed with the scratch film 9
+    failed standing failed : heads/donnie/head.test.mjs :: Donnie's film head, as shipped (public/assets/men/donnie-head.film.glb) carries its own step at its root and its own numbers on the head
+    failed standing failed : heads/donnie/head.test.mjs :: Donnie's film head, as shipped (public/assets/men/donnie-head.film.glb) carries the parts the page looks for, by name
+    failed standing failed : heads/donnie/head.test.mjs :: Donnie's film head, as shipped (public/assets/men/donnie-head.film.glb) lids close fully: with both blinks at the file's shut value no point
+    failed standing failed : heads/donnie/head.test.mjs :: Donnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb) carries every shape name of the config and no other
+    failed standing failed : heads/donnie/head.test.mjs :: Donnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb) carries its own step at its root and its own numbers on the head
+    failed standing failed : heads/donnie/head.test.mjs :: Donnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb) carries the parts the page looks for, by name
+    failed standing failed : heads/donnie/head.test.mjs :: Donnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb) is no more than 4 draws and 14000 triangles, and one mesh says it 
+    failed standing failed : heads/donnie/head.test.mjs :: Donnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb) lids close fully: with both blinks at the file's shut value no poi
+    failed standing failed : heads/donnie/head.test.mjs :: Donnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb) says which mesh casts on the glTF mesh as on its node, and names n
+done 9:17:43 PM

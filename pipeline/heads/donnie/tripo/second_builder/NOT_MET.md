@@ -5092,3 +5092,19 @@ the standing's may read red with the scratch film by their own wording; each is 
 1130 for my page as it stands, gl, film: the lids' rows and the lamp reader with the standing film drawn again and with
 the scratch film; every cell that differs. No bar, row or test is changed; nothing is placed, named or offered; my
 branch's head files are not changed. The film on swiftshader (about 900 s) is not in these two jobs: it stays UNKNOWN.
+
+## 9:22 PM MT, Dec 10: jobs 1196 (4 s) and 1197 (218 s) READ: both fell short by my own set-up; said as it is; B6030 IN HAND; jobs 1198 and 1199 read them again
+
+B6030 (the lead, 9:19 PM): the strike of B6027 is withdrawn; a4ed93f6 stays on scratch, named to no one, until the lead
+rules (B5784 stands for everything named, carried or placed). Next: the gate, unit and page rows on the built file, one
+process at a time, disk first; one line on the mirrored count; mail by 9:45 PM.
+Job 1196, MEASURED by its log: head.test.mjs read 16 rows on each pair, 7 passed and 9 failed ON BOTH (the same rows, the
+same words; 0 rows whose word differs). shapes.test.mjs read 0 rows: the dir I gave it held the pair and two .json and
+not its records ("ENOENT ... old_head_moves.json"): my slip. So the unit rows of shapes.test.mjs are NOT READ by job 1196.
+The 9 rows of head.test.mjs that fail on the standing pair as on the scratch film in /tmp/w/j2 are not looked into here
+(the same 9 on both; job 1168 read 204 of 378 not passed on the joined line's tip by the same road).
+Job 1197, MEASURED by its log: the standing film drawn and read (both readers exit 0). With the scratch film the stills
+were drawn (exit 0) and both readers stopped: "the stills are not of the head file and its whole-ball marked copy" (the
+readers hold the still to the head file its marked copy was made from). So no cell of the scratch film is read by 1197.
+Job 1198: the unit rows again, the dir holding every file of the tripo dir by link. Job 1199: a marked counting copy made
+from the scratch film as the standing's was, then the same draw and readers, beside job 1197's standing report.

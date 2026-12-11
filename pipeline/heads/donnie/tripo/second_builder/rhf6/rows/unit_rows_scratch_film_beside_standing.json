@@ -1,0 +1,62 @@
+{
+ "standingPair": {
+  "rows": 16,
+  "passed": 7,
+  "failed": 9,
+  "skipped": 0
+ },
+ "standingRoughWithTheScratchFilm": {
+  "rows": 16,
+  "passed": 7,
+  "failed": 9,
+  "skipped": 0
+ },
+ "rowsWhoseWordDiffers": [],
+ "rowsNotPassedWithTheScratchFilm": [
+  {
+   "row": "heads/donnie/head.test.mjs :: Donnie's film head, as shipped (public/assets/men/donnie-head.film.glb) carries its own step at its root and its own numbers on the head",
+   "word": "failed",
+   "standing": "failed"
+  },
+  {
+   "row": "heads/donnie/head.test.mjs :: Donnie's film head, as shipped (public/assets/men/donnie-head.film.glb) carries the parts the page looks for, by name",
+   "word": "failed",
+   "standing": "failed"
+  },
+  {
+   "row": "heads/donnie/head.test.mjs :: Donnie's film head, as shipped (public/assets/men/donnie-head.film.glb) lids close fully: with both blinks at the file's shut value no point of an eyeball shows from the front",
+   "word": "failed",
+   "standing": "failed"
+  },
+  {
+   "row": "heads/donnie/head.test.mjs :: Donnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb) carries every shape name of the config and no other",
+   "word": "failed",
+   "standing": "failed"
+  },
+  {
+   "row": "heads/donnie/head.test.mjs :: Donnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb) carries its own step at its root and its own numbers on the head",
+   "word": "failed",
+   "standing": "failed"
+  },
+  {
+   "row": "heads/donnie/head.test.mjs :: Donnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb) carries the parts the page looks for, by name",
+   "word": "failed",
+   "standing": "failed"
+  },
+  {
+   "row": "heads/donnie/head.test.mjs :: Donnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb) is no more than 4 draws and 14000 triangles, and one mesh says it casts the shadow",
+   "word": "failed",
+   "standing": "failed"
+  },
+  {
+   "row": "heads/donnie/head.test.mjs :: Donnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb) lids close fully: with both blinks at the file's shut value no point of an eyeball shows from the front",
+   "word": "failed",
+   "standing": "failed"
+  },
+  {
+   "row": "heads/donnie/head.test.mjs :: Donnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb) says which mesh casts on the glTF mesh as on its node, and names no material the film file does not",
+   "word": "failed",
+   "standing": "failed"
+  }
+ ]
+}
