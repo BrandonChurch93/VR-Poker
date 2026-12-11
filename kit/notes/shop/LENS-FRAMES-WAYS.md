@@ -7343,3 +7343,23 @@ STATED, my reading: something of the coming hand, ahead of the wrist, pushes the
 LIMITS. The wrist is one point: WHAT TOUCHES THE THING (which part of the hand, the sleeve's cloth) is NOT READ. A set thing at places 2 on; 10 seeds; to 3 s; the right hand alone; two things. No bar: "about 61 mm" is the two numbers the script printed, not a line I draw.
 
 No mend; no place named; neither owner mailed.
+
+## 167. The other takes never held at the clear places: words and forecasts before the run (4:32 PM MT)
+
+A default of mine, named to the lead in Mail 461 ("say no and I stop"), on my own word by his B6562 (2): section 166 read the right hand's bottle rocket and flare alone; section 164 counts 23 takes never held at the clear places, and 7 of them are other: the left hand's flare 4 (places 3, 4, 5), the right hand's dice 1 (place 11) and darts 2 (places 2, 3). This asks whether the one found fault's name covers them or a second fault stands there.
+
+My notes searched first by word ("the left hand's flare", "dice 11", "darts 3"): section 164 gives how far the thing lay on the tick before the hold tick for those takes; nothing gives the first tick it moved, the way of the move, or the wrist.
+
+THE TOOL: /tmp/fg/lv/cfg/move167.mts (scratch, not in the tree, 104 lines, sha256 553c95c8983e2b54648186cc7395520e9466ef868ef7e782c0115ad053a6796b): move165.mts with the hand and the places changed and nothing else of its reading; parsed (esbuild, exit 0) and NOT RUN before this push. `npx tsx /tmp/fg/lv/cfg/move167.mts` on 1c6baf8b checked out detached, once, read only. Then /tmp/fg/lv/cfg/sum167.cjs (16 lines, sha256 written in the as-found section), sum165.cjs with the print's name, the hand and the things changed. No file of the hands' opened.
+
+WORDS. The left hand's flare at place 1 as bought and places 3, 4, 5 set; the right hand's dice at place 1 as bought and place 11 set; the right hand's darts at place 1 as bought and places 2, 3 set; seeds 1987 and 1 to 9: 90 starts. The thing asked for is the order's first by name, as place66.mts asks it. Per start what move165.mts prints (section 165's words). THE CONTROLS: the hold tick, the thing's distance on the tick before it and held or never held equal to place66's prints, 90 of 90.
+
+LIMITS, said before the run: as section 165's. With the dice and the darts the other things of the order are not read.
+
+FORECASTS, each with its ground.
+- P0. The controls met, 90 of 90. Ground: the same starts and lines. High.
+- P1. Every take never held here has the thing asked for first over 1 mm before the hold tick, flat (in height under 1 mm), with the hand's road. Ground: section 166 (86 of 86 so). Medium for the left hand's flare; low for the darts' 3, whose take never held has the thing only 23.9 mm off (section 164), which may be another matter.
+- P2. In height under 1 mm on the tick before the hold tick in 85 or more of the 90. Ground: section 166 (90 of 90); weaker here, a die may roll and a dart may tip.
+- P3. Under 2 minutes. Ground: move165 ran 90 starts in 29 s.
+
+A forecast that falls is said as fallen, first in the mail. If a take never held does not read as the found fault does, it is a second line on my list by name, mailed at once, not mended. No mend; no place named; neither owner mailed.
