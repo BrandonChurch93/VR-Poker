@@ -1,0 +1,15 @@
+6:41:04 AM before the read: root 780 MB, /dev/shm 2625 MB, load 0.07, memory 5454 MB
+120129b402d5b89f  /dev/shm/mi/b6203/control.film.glb
+a461f884fc73ff3e  /dev/shm/mi/b6203/landed.film.glb
+6890be1a1ab7a009  /dev/shm/mi/b6203/built.film.glb
+== the control: 5,378,748 B, sha256 120129b402d5b89f; json 62,788 B; the bin starts at byte 62,816 and is 5,315,932 B
+   jawOpen: mesh 3, draw 0, shape 17 of 70; accessor 54: VEC3, componentType 5126, count 26,221, sparse True, min and max written (True, True)
+   the sparse record: {"count": 4399, "indices": {"bufferView": 78, "componentType": 5123}, "values": {"bufferView": 79}}
+== the refit: 5,378,748 B, sha256 6890be1a1ab7a009; json 62,788 B; the bin starts at byte 62,816 and is 5,315,932 B
+   jawOpen: mesh 3, draw 0, shape 17 of 70; accessor 54: VEC3, componentType 5126, count 26,221, sparse True, min and max written (True, True)
+   the sparse record: {"count": 4399, "indices": {"bufferView": 78, "componentType": 5123}, "values": {"bufferView": 79}}
+== the landed: 5,451,236 B, sha256 a461f884fc73ff3e; json 62,788 B; the bin starts at byte 62,816 and is 5,388,420 B
+   jawOpen: mesh 3, draw 0, shape 17 of 70; accessor 54: VEC3, componentType 5126, count 26,221, sparse True, min and max written (True, True)
+   the sparse record: {"count": 4399, "indices": {"bufferView": 78, "componentType": 5123}, "values": {"bufferView": 79}}
+== the control's json and the refit's json the same bytes: True; the same length of file: True
+exit 0

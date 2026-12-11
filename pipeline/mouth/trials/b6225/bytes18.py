@@ -27,7 +27,17 @@ def where(F):
         v = J["bufferViews"][a["bufferView"]]
         out.update(view=a["bufferView"], viewOffset=v.get("byteOffset", 0), viewLength=v["byteLength"], stride=v.get("byteStride", 12))
         out["rowOffset"] = {r: F["binstart"] + out["viewOffset"] + out["accOffset"] + r * out["stride"] for r in ROWS}
-    if out["sparse"]: out["sparseRecord"] = a["sparse"]
+    if out["sparse"]:
+        # the one mend after the first run: follow the sparse list (the first run printed the record and no bytes)
+        sp = a["sparse"]; out["sparseRecord"] = sp; iv = J["bufferViews"][sp["indices"]["bufferView"]]; vv = J["bufferViews"][sp["values"]["bufferView"]]
+        fmt = {5121: "B", 5123: "H", 5125: "I"}[sp["indices"]["componentType"]]; isz = struct.calcsize(fmt)
+        io = F["binstart"] + iv.get("byteOffset", 0) + sp["indices"].get("byteOffset", 0); vo = F["binstart"] + vv.get("byteOffset", 0) + sp["values"].get("byteOffset", 0)
+        idx = list(struct.unpack_from("<%d%s" % (sp["count"], fmt), F["b"], io))
+        out.update(view=sp["values"]["bufferView"], viewOffset=vv.get("byteOffset", 0), viewLength=vv["byteLength"], stride=12, accOffset=sp["values"].get("byteOffset", 0),
+                   idxView=sp["indices"]["bufferView"], idxOffset=iv.get("byteOffset", 0), idxSize=isz, idxBytes=F["b"][io:io + isz * sp["count"]],
+                   place={r: idx.index(r) for r in ROWS}, min=a.get("min"), max=a.get("max"))
+        out["rowOffset"] = {r: vo + idx.index(r) * 12 for r in ROWS}
+        out["idxAt"] = {r: io + idx.index(r) * isz for r in ROWS}
     return out
 C, R, L = (load(p) for p in sys.argv[1:4])
 for tag, F in (("the control", C), ("the refit", R), ("the landed", L)):
@@ -40,7 +50,11 @@ for tag, F in (("the control", C), ("the refit", R), ("the landed", L)):
         for r in ROWS:
             o = w["rowOffset"][r]; raw = F["b"][o:o + 12]
             print(f"   row {r}: file bytes {o:,}..{o + 11:,} (in the bin {o - F['binstart']:,}): {raw.hex(' ')} = {[round(x * 1000, 4) for x in struct.unpack('<3f', raw)]} mm")
-    if w["sparse"]: print(f"   the sparse record: {json.dumps(w['sparseRecord'])}")
+    if w["sparse"]:
+        print(f"   the sparse record: {json.dumps(w['sparseRecord'])}; the list of rows: view {w['idxView']}, offset in the bin {w['idxOffset']:,}, {w['idxSize']} B a row; "
+              f"rows {ROWS[0]} and {ROWS[1]} are entries {w['place'][ROWS[0]]} and {w['place'][ROWS[1]]} of {w['sparseRecord']['count']} (from 0), their row numbers at file bytes {w['idxAt'][ROWS[0]]:,} and {w['idxAt'][ROWS[1]]:,}")
+        print(f"   the accessor's min {w['min']} and max {w['max']}")
+if C["w"]["sparse"]: print(f"== the list of rows (which rows the sparse list holds): the refit's bytes are the control's {R['w']['idxBytes'] == C['w']['idxBytes']}; the landed's are the control's {L['w']['idxBytes'] == C['w']['idxBytes']}")
 print(f"== the control's json and the refit's json the same bytes: {C['jbytes'] == R['jbytes']}; the same length of file: {len(C['b']) == len(R['b'])}")
 if len(C["b"]) == len(R["b"]) and "view" in C["w"] and "view" in L["w"]:
     diff = [i for i in range(len(C["b"])) if C["b"][i] != R["b"][i]]
