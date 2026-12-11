@@ -1,0 +1,200 @@
+ADDENDUM AB TO THE NOT MET FILE -- written 8:21:00 PM MT by band_rise_addendum.sh. The read band_rise on line 9's kept stills, which follows
+addendum AA: by row from the lips' line, the rise of q over the column's skin q on the kept lit still of the placed pair (85a2bb58; the
+join's C rest) and on addendum AA's three made pictures, and PAINT's share of that rise in the band's rows. Reads by files and kept stills
+alone: no make, no draw, no build, no test. NO BAR IS MOVED AND NO ROW IS CALLED MET; nothing here judges a row. No file of any tree is
+changed. No word is said on how a still reads to the eye. All MEASURED by the runs below.
+
+PART 1. THE LINES IN WORDS, each number checked by this script to stand in the outputs below:
+1. R0 NOT so, both tiers: PAINT's mean rise plus LIGHT's stands +0.01 (close rough) and -0.04 (close film) from BOTH's; the words ask no
+   further than 1.5.
+2. R2, BOTH TIERS: close rough, over the rows -8 to -1: the mean rise on the lit still 3.59, BOTH 3.43, PAINT 1.11, LIGHT 2.32; PAINT's
+   share 0.324. Close film, over the rows -7 to -1: lit still 3.17, BOTH 2.99, PAINT 0.81, LIGHT 2.14; PAINT's share 0.275. By the words:
+   THE LIGHT'S FALL IS THE LARGER PART of the rise of q in the band's rows, by this model. Said beside it: rough's 0.324 stands 0.006 under
+   the words' edge of 0.33.
+3. BY ROW: at the px next over the line the rise on PAINT is 3.4 (rough) and 1.6 (film), on LIGHT 2.3 and 2.2, on BOTH 6.3 and 4.1, on the
+   lit still 6.3 and 4.6. At the band's far row (-8 rough, -7 film) PAINT's rise is -0.0 and 0.4, LIGHT's 2.2 and 2.1. (These are middles
+   of px's differences; band_dark_rise.print.txt, below, gives differences of two middles, and its numbers differ from these for that.)
+4. THE SEAT VIEW: (2) is not read there, as the words say; rows printed whole below.
+5. WHAT IT SETTLES AND WHAT NOT: with addenda X, Z and AA: by the model X = k x a x lamp x grade and the page's curve as the files write
+   it, the rise of q in the band's rows at the close view comes for the larger part from the fall of the light's share k toward the line
+   (R2, both tiers), with the paint's own darkness and colour a part of it that grows toward the line. Addendum AA's count by the rule's
+   edge (BETWEEN at rough, D4 at film) stands as printed. What k holds (shade, the lamp's fall, a dimming map) is NOT split: UNKNOWN.
+   This read was not blind at row -1 (the words say so). The paint of the placed pair is the game's; the light and the curve are their
+   owners'; I mend nothing and offer no bar.
+A share is a number of a model's split; it is no proof of what the page does on each sample.
+
+PART 2. THE WORDS, whole: band_rise_words.txt (23 lines, 2540 B; one form; pushed before its tool existed):
+band_rise_words.txt -- THE WORDS OF THE READ band_rise_read.py, WRITTEN AND PUSHED BEFORE THE TOOL EXISTS.
+By /root/vince_head_second, Dec 10, 2026; a read on line 9's kept stills that follows addendum AA (scratch
+excess/not_met_table.band_dark.print.txt). Why: addendum AA's test counts px by the rule's edge of 2.0, and the two tiers parted on it (BETWEEN at
+rough, D4 at film) while the q of the px next over the line on the made pictures PAINT and LIGHT stands 3.1 and 2.4 (rough), 1.8 and 2.2 (film)
+over the skin q (band_dark_rise.print.txt). KNOWN BEFORE THESE WORDS, said plainly: those numbers of the row next over the line, and BOTH's 5.6
+and 3.9 there; so this read is not blind at row -1. NOT known before these words: any such number of rows -2 and further. A read by files and
+kept stills alone: no make, no draw, no build, no test; it writes prints alone; it rules nothing, moves no bar, calls no row met.
+
+TAKES IN: band_dark_read.py's own lines up to its count of the band (the lit still's q and the three made pictures BOTH, PAINT, LIGHT, as
+  band_dark_words.txt says them), one view and one tier a run.
+GIVES OUT, no line cut:
+ (1) BY ROW from the line (close: -30 to -1; seat: all rows over the line): the middle over the columns of the RISE, which is the px's q less
+     its column's skin q on the same picture: on the lit still, on BOTH, on PAINT, on LIGHT; and PAINT's rise plus LIGHT's rise beside BOTH's.
+ (2) OVER THE ROWS -H to -1, H being the middle height of the lit still's band as band_dark_read.py counts it, rounded up to a whole px (close
+     view alone): the mean of the rows' middles of the rise on BOTH, PAINT, LIGHT; and PAINT's share = PAINT / (PAINT + LIGHT).
+WHAT WOULD COUNT (no bar of the table, and it moves none), close view, each tier, on (2):
+ R0: if PAINT's mean rise plus LIGHT's stands further than 1.5 from BOTH's: the two parts do not add up to the whole under this split; the
+     share is printed and NOT read: UNKNOWN.
+ R1: PAINT's share 0.67 or more: THE PAINT'S OWN DARKNESS AND COLOUR IS THE LARGER PART of the rise of q in the band's rows, by this model.
+ R2: PAINT's share 0.33 or less: THE LIGHT'S FALL IS THE LARGER PART of it, by this model.
+ R3: between 0.33 and 0.67: BOTH ARE PARTS OF IT, neither under a third.
+ At the seat view (2) is not read. A share is a number of a model's split, through the page's curve as the files write it; it is no proof of
+ what the page does on each sample. No word is said on how a still reads to the eye. I mend nothing and offer no bar.
+
+PART 3. band_dark_rise.print.txt, whole (12 lines, 2020 B; the print of band_dark_rise.sh, a tool added after addendum AA's runs were read):
+bdr_close_rough | on BOTH | the skin q, middle 12.7 | q of the px next over the line, middle 18.3 | the second less the first 5.6 (the rule asks 2.0 or more, px by px)
+bdr_close_rough | on PAINT: | the skin q, middle 12.7 | q of the px next over the line, middle 15.8 | the second less the first 3.1 (the rule asks 2.0 or more, px by px)
+bdr_close_rough | on LIGHT: | the skin q, middle 12.7 | q of the px next over the line, middle 15.1 | the second less the first 2.4 (the rule asks 2.0 or more, px by px)
+bdr_close_film | on BOTH | the skin q, middle 12.8 | q of the px next over the line, middle 16.7 | the second less the first 3.9 (the rule asks 2.0 or more, px by px)
+bdr_close_film | on PAINT: | the skin q, middle 12.8 | q of the px next over the line, middle 14.6 | the second less the first 1.8 (the rule asks 2.0 or more, px by px)
+bdr_close_film | on LIGHT: | the skin q, middle 12.8 | q of the px next over the line, middle 15.0 | the second less the first 2.2 (the rule asks 2.0 or more, px by px)
+bdr_seat_rough | on BOTH | the skin q, middle 13.1 | q of the px next over the line, middle 13.3 | the second less the first 0.2 (the rule asks 2.0 or more, px by px)
+bdr_seat_rough | on PAINT: | the skin q, middle 13.1 | q of the px next over the line, middle 13.2 | the second less the first 0.1 (the rule asks 2.0 or more, px by px)
+bdr_seat_rough | on LIGHT: | the skin q, middle 13.1 | q of the px next over the line, middle 14.1 | the second less the first 1.0 (the rule asks 2.0 or more, px by px)
+bdr_seat_film | on BOTH | the skin q, middle 13.1 | q of the px next over the line, middle 14.6 | the second less the first 1.5 (the rule asks 2.0 or more, px by px)
+bdr_seat_film | on PAINT: | the skin q, middle 13.1 | q of the px next over the line, middle 13.1 | the second less the first 0.0 (the rule asks 2.0 or more, px by px)
+bdr_seat_film | on LIGHT: | the skin q, middle 13.1 | q of the px next over the line, middle 13.4 | the second less the first 0.3 (the rule asks 2.0 or more, px by px)
+
+PART 4. THE LINES THAT SETTLE, by grep:
+band_rise_read.py close rough | columns 170 | the lit band's middle H 8.0 px
+(2) OVER THE ROWS -8 to -1, close rough: the mean of the rows' middles of the rise: lit still 3.59 | BOTH 3.43 | PAINT 1.11 | LIGHT 2.32 | PAINT plus LIGHT 3.44 (against BOTH: +0.01) | PAINT's share 0.324 | R2: THE LIGHT'S FALL IS THE LARGER PART of it, by this model
+band_rise_read.py close film | columns 170 | the lit band's middle H 7.0 px
+(2) OVER THE ROWS -7 to -1, close film: the mean of the rows' middles of the rise: lit still 3.17 | BOTH 2.99 | PAINT 0.81 | LIGHT 2.14 | PAINT plus LIGHT 2.95 (against BOTH: -0.04) | PAINT's share 0.275 | R2: THE LIGHT'S FALL IS THE LARGER PART of it, by this model
+band_rise_read.py seat rough | columns 28 | the lit band's middle H 0.0 px
+(2) seat rough: not read at the seat view
+band_rise_read.py seat film | columns 28 | the lit band's middle H 0.0 px
+(2) seat film: not read at the seat view
+
+PART 5. THE FOUR OUTPUTS OF band_rise_read.py, WHOLE, each with what its run wrote of disk, memory, exit and times (one run at a time,
+nothing beside it):
+##### brr_close_rough.out: 37 lines, 3215 B | before the run: root 1704 MB free;memory available 7084 MB; | exit 0 started 8:20:04 PM ended 8:20:14 PM; stderr 0 B
+page_steps_read.py close rough: the still /tmp/vh/joinrest/L_C_rough/vince_rough_close_rest.png | 170 columns x 488..657 | the line's px y1: least 467, middle 470, greatest 474 | 1 px is 0.349 thousandths at the lips | look.json: exposure 1.0, toneCurve aces, gain [1.13, 0.93, 0.93], lift [0, 0, 0], saturation 1 | sampler.ts: 9134 bytes, the 15 lines of its last pass each found once; the words bloom and glow in it: 0 | the earlier tool's lines from /tmp/vh/u1/lit_shift_close.py | raster and pictures 9.5 s
+(a) THE PX TAKEN BACK, close rough: px of the columns' rows 27710 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 27710 | of the whole px, linear numbers after both steps (x 255): Lum least 10.8, middle 44.2, greatest 101.0; the lit still's Lum there: least 41.2, middle 122.0, greatest 179.8
+band_dark_read.py close rough | lamp x grade (linear): 0.3800, 0.6647, 0.5988 | columns 170 | rows over the line -84 to -1; the skin rows -84 to -73 | px 14280, read whole 14280
+band_rise_read.py close rough | columns 170 | the lit band's middle H 8.0 px
+(1) BY ROW from the line, close rough: row | the rise of q over the column's skin q, middle over the columns: lit still | BOTH | PAINT | LIGHT | PAINT plus LIGHT
+    row  -30 |  -3.1 |  -3.1 |  -2.5 |  -0.8 |  -3.3
+    row  -29 |  -3.1 |  -3.1 |  -2.5 |  -0.8 |  -3.3
+    row  -28 |  -3.1 |  -3.1 |  -2.6 |  -0.7 |  -3.3
+    row  -27 |  -3.0 |  -3.0 |  -2.6 |  -0.6 |  -3.2
+    row  -26 |  -2.9 |  -3.0 |  -2.6 |  -0.4 |  -3.1
+    row  -25 |  -2.9 |  -2.9 |  -2.6 |  -0.4 |  -3.0
+    row  -24 |  -2.8 |  -2.9 |  -2.7 |  -0.3 |  -3.0
+    row  -23 |  -2.8 |  -2.8 |  -2.7 |  -0.3 |  -2.9
+    row  -22 |  -2.7 |  -2.8 |  -2.6 |  -0.2 |  -2.8
+    row  -21 |  -2.6 |  -2.7 |  -2.6 |  -0.2 |  -2.7
+    row  -20 |  -2.4 |  -2.5 |  -2.6 |   0.0 |  -2.6
+    row  -19 |  -2.2 |  -2.2 |  -2.6 |   0.2 |  -2.3
+    row  -18 |  -2.0 |  -2.1 |  -2.5 |   0.3 |  -2.2
+    row  -17 |  -1.7 |  -1.8 |  -2.3 |   0.6 |  -1.7
+    row  -16 |  -1.1 |  -1.2 |  -2.1 |   0.7 |  -1.3
+    row  -15 |  -0.9 |  -0.9 |  -1.9 |   0.9 |  -1.0
+    row  -14 |  -0.6 |  -0.6 |  -1.7 |   1.1 |  -0.6
+    row  -13 |  -0.1 |  -0.2 |  -1.1 |   1.3 |   0.2
+    row  -12 |   0.2 |   0.2 |  -0.8 |   1.5 |   0.6
+    row  -11 |   0.9 |   0.9 |  -0.5 |   1.7 |   1.2
+    row  -10 |   1.3 |   1.2 |  -0.2 |   1.9 |   1.7
+    row   -9 |   1.6 |   1.6 |  -0.2 |   2.1 |   1.9
+    row   -8 |   2.1 |   2.0 |  -0.0 |   2.2 |   2.2
+    row   -7 |   2.5 |   2.3 |   0.1 |   2.3 |   2.5
+    row   -6 |   2.8 |   2.8 |   0.5 |   2.4 |   2.9
+    row   -5 |   3.0 |   2.9 |   0.7 |   2.4 |   3.1
+    row   -4 |   3.3 |   3.1 |   0.9 |   2.3 |   3.2
+    row   -3 |   3.9 |   3.5 |   1.2 |   2.3 |   3.5
+    row   -2 |   4.9 |   4.6 |   2.2 |   2.3 |   4.5
+    row   -1 |   6.3 |   6.3 |   3.4 |   2.3 |   5.7
+(2) OVER THE ROWS -8 to -1, close rough: the mean of the rows' middles of the rise: lit still 3.59 | BOTH 3.43 | PAINT 1.11 | LIGHT 2.32 | PAINT plus LIGHT 3.44 (against BOTH: +0.01) | PAINT's share 0.324 | R2: THE LIGHT'S FALL IS THE LARGER PART of it, by this model
+ended; 9.7 s; peak memory 1232 MB
+
+##### brr_close_film.out: 37 lines, 3208 B | before the run: root 1704 MB free;memory available 7081 MB; | exit 0 started 8:20:14 PM ended 8:20:25 PM; stderr 0 B
+page_steps_read.py close film: the still /tmp/vh/joinrest/L_C_film/vince_film_close_rest.png | 170 columns x 488..657 | the line's px y1: least 462, middle 470, greatest 472 | 1 px is 0.351 thousandths at the lips | look.json: exposure 1.0, toneCurve aces, gain [1.13, 0.93, 0.93], lift [0, 0, 0], saturation 1 | sampler.ts: 9134 bytes, the 15 lines of its last pass each found once; the words bloom and glow in it: 0 | the earlier tool's lines from /tmp/vh/u1/lit_shift_close.py | raster and pictures 10.0 s
+(a) THE PX TAKEN BACK, close film: px of the columns' rows 27710 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 27710 | of the whole px, linear numbers after both steps (x 255): Lum least 15.2, middle 42.9, greatest 86.5; the lit still's Lum there: least 56.0, middle 119.9, greatest 170.2
+band_dark_read.py close film | lamp x grade (linear): 0.3800, 0.6647, 0.5988 | columns 170 | rows over the line -84 to -1; the skin rows -84 to -73 | px 14280, read whole 14280
+band_rise_read.py close film | columns 170 | the lit band's middle H 7.0 px
+(1) BY ROW from the line, close film: row | the rise of q over the column's skin q, middle over the columns: lit still | BOTH | PAINT | LIGHT | PAINT plus LIGHT
+    row  -30 |  -2.9 |  -3.0 |  -2.3 |  -0.6 |  -2.9
+    row  -29 |  -3.0 |  -2.9 |  -2.4 |  -0.5 |  -3.0
+    row  -28 |  -3.0 |  -3.0 |  -2.5 |  -0.5 |  -3.0
+    row  -27 |  -2.9 |  -2.9 |  -2.6 |  -0.4 |  -3.0
+    row  -26 |  -2.9 |  -2.9 |  -2.7 |  -0.3 |  -3.1
+    row  -25 |  -2.8 |  -2.8 |  -2.8 |  -0.3 |  -3.1
+    row  -24 |  -2.8 |  -2.9 |  -2.8 |  -0.2 |  -3.0
+    row  -23 |  -2.7 |  -2.8 |  -2.7 |  -0.1 |  -2.8
+    row  -22 |  -2.7 |  -2.6 |  -2.6 |  -0.1 |  -2.7
+    row  -21 |  -2.5 |  -2.5 |  -2.6 |  -0.0 |  -2.6
+    row  -20 |  -2.3 |  -2.4 |  -2.5 |   0.0 |  -2.5
+    row  -19 |  -2.1 |  -2.2 |  -2.5 |   0.1 |  -2.4
+    row  -18 |  -2.0 |  -2.1 |  -2.3 |   0.2 |  -2.0
+    row  -17 |  -1.8 |  -2.0 |  -2.3 |   0.5 |  -1.9
+    row  -16 |  -1.6 |  -1.8 |  -2.4 |   0.6 |  -1.7
+    row  -15 |  -1.5 |  -1.6 |  -2.3 |   0.8 |  -1.5
+    row  -14 |  -1.1 |  -1.3 |  -2.1 |   1.0 |  -1.1
+    row  -13 |  -1.0 |  -1.1 |  -1.7 |   1.2 |  -0.5
+    row  -12 |  -0.4 |  -0.5 |  -1.2 |   1.4 |   0.3
+    row  -11 |   0.3 |   0.2 |  -0.8 |   1.6 |   0.8
+    row  -10 |   1.0 |   1.0 |  -0.5 |   1.8 |   1.3
+    row   -9 |   1.7 |   1.7 |  -0.1 |   1.9 |   1.7
+    row   -8 |   2.1 |   2.0 |   0.2 |   2.0 |   2.2
+    row   -7 |   2.3 |   2.3 |   0.4 |   2.1 |   2.5
+    row   -6 |   2.7 |   2.5 |   0.5 |   2.2 |   2.7
+    row   -5 |   2.6 |   2.5 |   0.5 |   2.2 |   2.7
+    row   -4 |   3.0 |   2.9 |   0.7 |   2.2 |   2.8
+    row   -3 |   3.3 |   3.2 |   0.9 |   2.1 |   3.0
+    row   -2 |   3.7 |   3.4 |   1.2 |   2.0 |   3.3
+    row   -1 |   4.6 |   4.1 |   1.6 |   2.2 |   3.7
+(2) OVER THE ROWS -7 to -1, close film: the mean of the rows' middles of the rise: lit still 3.17 | BOTH 2.99 | PAINT 0.81 | LIGHT 2.14 | PAINT plus LIGHT 2.95 (against BOTH: -0.04) | PAINT's share 0.275 | R2: THE LIGHT'S FALL IS THE LARGER PART of it, by this model
+ended; 10.1 s; peak memory 1336 MB
+
+##### brr_seat_rough.out: 21 lines, 2122 B | before the run: root 1703 MB free;memory available 7090 MB; | exit 0 started 8:19:55 PM ended 8:19:57 PM; stderr 0 B
+page_steps_read.py seat rough: the still /tmp/vh/joinrest/L_C_rough/vince_rough_seat_rest.png | 28 columns x 624..651 | the line's px y1: least 364, middle 365, greatest 365 | 1 px is 2.100 thousandths at the lips | look.json: exposure 1.0, toneCurve aces, gain [1.13, 0.93, 0.93], lift [0, 0, 0], saturation 1 | sampler.ts: 9134 bytes, the 15 lines of its last pass each found once; the words bloom and glow in it: 0 | the earlier tool's lines from /tmp/vh/u1/seat_kinds_read.py | raster and pictures 1.6 s
+(a) THE PX TAKEN BACK, seat rough: px of the columns' rows 784 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 784 | of the whole px, linear numbers after both steps (x 255): Lum least 16.6, middle 44.2, greatest 91.2; the lit still's Lum there: least 60.6, middle 121.9, greatest 172.8
+band_dark_read.py seat rough | lamp x grade (linear): 0.3800, 0.6647, 0.5988 | columns 28 | rows over the line -14 to -1; the skin rows -14 to -12 | px 392, read whole 392
+band_rise_read.py seat rough | columns 28 | the lit band's middle H 0.0 px
+(1) BY ROW from the line, seat rough: row | the rise of q over the column's skin q, middle over the columns: lit still | BOTH | PAINT | LIGHT | PAINT plus LIGHT
+    row  -14 |   0.2 |   0.2 |   0.2 |   0.1 |   0.3
+    row  -13 |   0.1 |   0.0 |  -0.0 |   0.1 |   0.1
+    row  -12 |  -0.7 |  -0.6 |  -0.3 |  -0.2 |  -0.5
+    row  -11 |  -1.6 |  -1.5 |  -0.5 |  -0.9 |  -1.4
+    row  -10 |  -2.3 |  -2.1 |  -0.7 |  -1.0 |  -1.7
+    row   -9 |  -2.1 |  -2.1 |  -1.1 |  -0.7 |  -1.8
+    row   -8 |  -2.8 |  -2.5 |  -1.5 |  -0.6 |  -2.0
+    row   -7 |  -3.0 |  -3.0 |  -1.8 |  -0.7 |  -2.4
+    row   -6 |  -3.3 |  -3.3 |  -2.3 |  -0.7 |  -3.1
+    row   -5 |  -3.1 |  -3.1 |  -2.7 |  -0.8 |  -3.4
+    row   -4 |  -3.4 |  -3.5 |  -2.9 |  -0.6 |  -3.5
+    row   -3 |  -3.1 |  -3.2 |  -2.9 |  -0.5 |  -3.4
+    row   -2 |  -2.2 |  -2.5 |  -2.4 |   0.4 |  -2.0
+    row   -1 |  -0.1 |  -0.1 |  -0.9 |   1.5 |   0.6
+(2) seat rough: not read at the seat view
+ended; 1.7 s; peak memory 300 MB
+
+##### brr_seat_film.out: 21 lines, 2114 B | before the run: root 1704 MB free;memory available 7076 MB; | exit 0 started 8:20:25 PM ended 8:20:29 PM; stderr 0 B
+page_steps_read.py seat film: the still /tmp/vh/joinrest/L_C_film/vince_film_seat_rest.png | 28 columns x 624..651 | the line's px y1: least 364, middle 365, greatest 369 | 1 px is 2.108 thousandths at the lips | look.json: exposure 1.0, toneCurve aces, gain [1.13, 0.93, 0.93], lift [0, 0, 0], saturation 1 | sampler.ts: 9134 bytes, the 15 lines of its last pass each found once; the words bloom and glow in it: 0 | the earlier tool's lines from /tmp/vh/u1/seat_kinds_read.py | raster and pictures 3.9 s
+(a) THE PX TAKEN BACK, seat film: px of the columns' rows 784 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 784 | of the whole px, linear numbers after both steps (x 255): Lum least 18.9, middle 41.9, greatest 86.1; the lit still's Lum there: least 67.4, middle 118.2, greatest 170.0
+band_dark_read.py seat film | lamp x grade (linear): 0.3800, 0.6647, 0.5988 | columns 28 | rows over the line -14 to -1; the skin rows -14 to -12 | px 392, read whole 392
+band_rise_read.py seat film | columns 28 | the lit band's middle H 0.0 px
+(1) BY ROW from the line, seat film: row | the rise of q over the column's skin q, middle over the columns: lit still | BOTH | PAINT | LIGHT | PAINT plus LIGHT
+    row  -14 |   0.4 |   0.4 |   0.3 |   0.1 |   0.4
+    row  -13 |   0.1 |   0.0 |  -0.1 |   0.2 |   0.1
+    row  -12 |  -0.4 |  -0.5 |  -0.2 |  -0.3 |  -0.5
+    row  -11 |  -1.5 |  -1.3 |  -0.5 |  -0.9 |  -1.3
+    row  -10 |  -1.9 |  -1.9 |  -0.8 |  -0.8 |  -1.6
+    row   -9 |  -2.0 |  -1.9 |  -1.0 |  -0.8 |  -1.8
+    row   -8 |  -2.3 |  -2.3 |  -1.3 |  -0.6 |  -1.9
+    row   -7 |  -2.6 |  -2.5 |  -1.7 |  -0.6 |  -2.3
+    row   -6 |  -2.8 |  -2.7 |  -2.0 |  -0.5 |  -2.6
+    row   -5 |  -3.1 |  -3.0 |  -2.2 |  -0.6 |  -2.8
+    row   -4 |  -2.8 |  -2.8 |  -2.6 |  -0.4 |  -3.1
+    row   -3 |  -2.5 |  -2.4 |  -2.7 |  -0.2 |  -2.9
+    row   -2 |  -0.8 |  -0.9 |  -1.7 |   0.5 |  -1.2
+    row   -1 |   1.1 |   1.5 |   0.2 |   1.7 |   1.9
+(2) seat film: not read at the seat view
+ended; 3.9 s; peak memory 404 MB
+
