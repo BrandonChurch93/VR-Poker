@@ -1,0 +1,25 @@
+a13 WORDS BEFORE THE READ. Files alone: no draw, no make, no build, no bar, no test, no paint key changed.
+
+THE SLIP THIS PUTS RIGHT, found by me at reading my own reader's source (t2_row13k.py line 28, which c98.py runs): the reader draws from HIS FACE'S FRONT,
+the page's eye. The sheets' cells, z2's px and q2ends' stills are from the SEAT'S eye. Two lines of mine laid seat px on front px:
+- q1.page.txt Q26 and Mail 416 (iii): z2's box in the seat's px against a10.out's edge columns, which are the front's.
+- q3shade.page.txt S3: "at the seat's eye" with the seat still's columns (x 770 to 900), read on the front's px, where the row stands on x 774 to 905.
+Both are struck until this read. a2 to a12's own numbers are named "page x" and are the page's eye, which is what they said; the slip is in my setting
+them beside the sheet. Q15, Q16, Q18, Q21 to Q23 stand as the page's eye's.
+
+WHAT IS READ. The same reader turned to the seat's eye, the record's own camera place, by one line changed in memory. No file changed.
+1. A check of that eye: the upper row's columns by parts beside the row rule P finds on the seat's still.
+2. z2's box, IF his px are his cell's own: page x 882 to 912, y 523 to 535 from the seat. The upper lip's seen edge by column on both films, the laugh
+   and the hold; what stands in the box.
+3. q3shade's S3 again, each eye with its own row.
+
+THE RULE BEFORE THE READ. The check holds if the row's whole-px columns by parts on bcbbbe7c's film begin and end within 3 px of rule P's row on the still.
+If it does not hold, nothing of 2 or 3 is said of the seat's eye.
+"z2's box lies where the two films' lip edge differs" is said for the laugh only if bcbbbe7c's edge stands lower than the tip's by 3 px or more on at
+least 25 of the 31 columns. Whether that is what he saw stays UNKNOWN whatever is read.
+
+FORECAST.
+- The check holds; the row by parts from the seat on about x 770 to 901.
+- The laugh: bcbbbe7c's edge lower than the tip's by 4 to 10 px on 25 columns or more. Skin's share of the box: bcbbbe7c's 0.55 to 0.90, the tip's 0.10 to 0.45.
+- The hold: lower by 1 to 4 px.
+- The gain, the front's eye with its own row: left 0.60 to 0.72, right 0.52 to 0.64. The seat's eye: within 0.05 of q3shade's 0.667 and 0.621.
