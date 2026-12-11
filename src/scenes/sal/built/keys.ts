@@ -47,6 +47,11 @@ export const KEYS_ARM_ALONE_TURNS = 2;
 export const KEYS_KNUCKLE_M = 0.055;
 /** The most he leans for it (the take-off's own most for a carry, ./takeoff.ts). */
 export const KEYS_LEAN_MOST_RAD = (25 * Math.PI) / 180;
+/**
+ * TRIAL, B6262 (3), scratch, W1-A: the share of the way home (ages over `letGo` to `rest`) the hold stands flat over the place
+ * it let go at, before its flat way to the rest begins: 8 ticks of the 28. The height by age is not changed.
+ */
+export const KEYS_HOME_STAND_SHARE = 2 / 7;
 
 /** The keys' move as the part reads it: the action's first tick, where the keys lay, and where they land (null: not known yet). */
 export interface KeysMove {
@@ -107,7 +112,12 @@ export const keysMoveOf = (things: readonly Thing[] | undefined, slice: { action
 export const keysPlanAt = (move: Readonly<KeysMove>, tick: number, restShoulder: Record<ServeSide, Vec3>, restHold: Vec3, palmReachM: number): ServePlan | null => {
   const age = tick - move.since;
   if (!(age > 0) || age >= KEYS_TICKS.rest) return null;
-  const target = keysHoldAt(move.from, move.to ?? move.from, restHold, age);
+  const to = move.to ?? move.from;
+  const hold = keysHoldAt(move.from, to, restHold, age);
+  // TRIAL, B6262 (3), scratch, W1-A: on the way home the hold's height is today's by age; its flat place stands over the let go for
+  // the first KEYS_HOME_STAND_SHARE of the way and goes to the rest over what is left (the same ease). The lean is summed below on this place.
+  const ef = smooth(((age - KEYS_TICKS.letGo) / (KEYS_TICKS.rest - KEYS_TICKS.letGo) - KEYS_HOME_STAND_SHARE) / (1 - KEYS_HOME_STAND_SHARE));
+  const target: Vec3 = age > KEYS_TICKS.letGo ? [to[0] + (restHold[0] - to[0]) * ef, hold[1], to[2] + (restHold[2] - to[2]) * ef] : hold;
   const sh = restShoulder.R;
   const d = Math.hypot(target[0] - sh[0], target[1] - sh[1], target[2] - sh[2]);
   // The take-off's own sum (./takeoff.ts, `leanForTarget`): none while the place is 140 mm inside his palm's reach, the most at the reach.
