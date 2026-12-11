@@ -1786,7 +1786,7 @@ night 7; which meshes a seated eye sees there (no picture made).
 The red is MEASURED on 4 of 4 nights and RESTS UNMENDED, named here; no row reads it; I write no row and build no mend without the
 lead's word. Nothing in serve.ts, keysend.ts or any table file is touched or proposed past these lines on paper.
 
-## 34. ROW (h), THE OTHER 33 STEPS: floors on paper, from kept prints alone (written 6:31 AM MT Dec 11). No run, nothing built
+## 34. ROW (h), THE OTHER 33 STEPS: floors on paper, from kept prints alone (written 6:30 AM MT Dec 11; the first push said 6:31, a minute ahead of the clock: my slip). No run, nothing built
 
 No run: the rule-off prints of 6:12 to 6:13 AM (rough nights 3, 7, 11, 12), by `python3 floor.py` (kit/notes/sal2/prints/b6194/s/
 floor.py, floor.md). Section 29 counted the 46 by cause; this section asks of the 33 that are not the end's what the LEAST largest
