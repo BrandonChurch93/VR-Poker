@@ -1,0 +1,89 @@
+THE CLEARING OF B6222, WHAT WENT AND THE DISK BEFORE AND AFTER (put together after my clock read of 6:40:53 AM MT, Dec 11; the times inside are the machine's own stamps, printed by the same command that did each step; the clock was read in its own step at 6:37:21 AM before the first)
+Order as ruled: (1) the cache /tmp/tsx-2000; (2) the 41 folders left by ended test runs; (3) /tmp/wt/bis by git worktree remove. Each after a print of what goes and a read that no process holds a file in it. Nothing else was cleared.
+A NOTE ON ONE NUMBER: .git read 11,020 MB before and 11,018 MB after. Nothing in .git was cleared by me by hand; git worktree remove takes the worktree's own record folder (.git/worktrees/bis, its index among it) with the checkout. No object was removed: gc is off and no prune was run.
+
+BEFORE: df -k / : 1186388 KB free = 1159 MB
+
+1. /tmp/tsx-2000 (what goes)
+ owner: user uid 2000; my uid: 2000 user
+ entries: 1863 (ls /tmp/tsx-2000 | wc -l); files: 1863 (find -type f | wc -l); size: 67856 KB (du -sk)
+ newest file: 2026-12-10 21:16 UTC; oldest: 2026-12-06 18:31 UTC
+ first names: 17965-012a61ffb15458e2892ebfcf1b8f1fef31ba6784 17965-02252f2dfe5f6e32006b3c8b55dfe10e3ae479e0 17965-028bf814e8ea0d9ab6f1b935164e02af610445f0 
+ processes with cwd or an open file in it: 0
+ processes named tsx: 0
+ CLEARED with rm -rf /tmp/tsx-2000 at 6:37:40 AM MT; exists after: no; free after: 1254240 KB = 1225 MB
+
+2. THE 41 FOLDERS LEFT BY ENDED TEST RUNS (what goes; one line each: name, files, first and last file time UTC, how many of its first 50 files hold vite's ssr text of this repo's source, how many of my own json or log files in /tmp were written from 1 min before to 60 min after, two of their names)
+-lFa5hkHo2vxg5I8CjD07 files=63 first=12-08 19:09 last=12-08 19:09 UTC viteSsr=50/50 myLogsNear=67 n20_B_l_w9_sip.json,n20_B_l_vmb_ddb0ebaa.log
+18w4Pws7hm-3RtZCYQBuV files=3 first=12-09 09:09 last=12-09 09:09 UTC viteSsr=3/3 myLogsNear=23 rows_print_A.log,n20_B_l_t25_pageb.log
+2QVmEK6xzGqDEFzP1NFt3 files=208 first=12-08 01:09 last=12-08 01:09 UTC viteSsr=50/50 myLogsNear=44 n20_B_tsc_be27df5d148db5778ba4d073dfa0f9e75f2bf5b1.log,n20_B_w_imp.log
+3KBv96gOIxy_f7MiSmqHC files=245 first=12-07 13:49 last=12-07 13:49 UTC viteSsr=50/50 myLogsNear=41 n20_B_b9_fansteps.log,b9_build.log
+4JhMe-SpSHPJKgP2WOIi1 files=234 first=12-07 22:02 last=12-07 22:02 UTC viteSsr=50/50 myLogsNear=21 bisb_hs_0a0.log,made_n22_soundgate.log
+6sH2P3EE7THRIzuFEjsCt files=260 first=12-08 17:24 last=12-08 17:26 UTC viteSsr=50/50 myLogsNear=25 n20_B_l_lr2_be5.json,n20_B_l_y_own.json
+94_-y_MIc2ERRI1-uJyd0 files=1 first=12-07 21:47 last=12-07 21:47 UTC viteSsr=1/1 myLogsNear=24 bisb_hs_0a0.log,made_n22_soundgate.log
+BVt7HB0mPHrS_B6K_lC6u files=32 first=12-07 09:54 last=12-07 09:54 UTC viteSsr=32/32 myLogsNear=56 n20_B_b3_seat.log,n21_record6.log
+Cmy5tnZZA0scuT9WjVJYN files=252 first=12-08 10:29 last=12-08 10:40 UTC viteSsr=50/50 myLogsNear=80 n20_B_top_u6.json,n20_B_b2_dmi_2.json
+DmXD0FCv8yi8CDv1eS-rH files=1 first=12-09 12:47 last=12-09 12:47 UTC viteSsr=1/1 myLogsNear=94 n20_B_l_t37_c_leveledge.json,n20_B_l_t37_m_446c.log
+E7zzPkL8Aow7WtcsB_ygL files=6 first=12-07 09:40 last=12-07 09:40 UTC viteSsr=6/6 myLogsNear=54 n20_B_b3_seat.log,n21_record6.log
+IM4yyrpt1ZtwnaXXANHkS files=1 first=12-09 12:19 last=12-09 12:19 UTC viteSsr=1/1 myLogsNear=99 n20_B_l_t37_mask.json,n20_B_l_t37_m_446b.json
+JNiEc_0eHvB1drAKtaE22 files=14 first=12-09 12:19 last=12-09 12:19 UTC viteSsr=14/14 myLogsNear=99 n20_B_l_t37_mask.json,n20_B_l_t37_m_446b.json
+KQm-igPFSFajcLyYbfQwT files=182 first=12-07 12:15 last=12-07 12:15 UTC viteSsr=50/50 myLogsNear=65 n20_B_tsc_4a8fcd259385ee97144619cc86cb78fd8fa68763.log,n20_B_b7_mentest.json
+LW4f4mB8ZFAEjNU5eWSQF files=15 first=12-07 06:14 last=12-07 06:14 UTC viteSsr=15/15 myLogsNear=50 n20_B_tsc_1975489eda2dc8787c645040fbf10d639e0d3691.log,n20_B_rv_tip.log
+M2Z2hEYx5GKcccLr-vNqf files=237 first=12-07 21:59 last=12-07 22:01 UTC viteSsr=50/50 myLogsNear=24 bisb_hs_0a0.log,made_n22_soundgate.log
+N2vrTZP5N2k7EsHSa8pe7 files=3 first=12-09 12:48 last=12-09 12:48 UTC viteSsr=3/3 myLogsNear=89 n20_B_l_t37_c_leveledge.json,n20_B_l_t37_m_446c.log
+OeFKzNMG9FsDE71k8s9Ib files=1 first=12-09 12:19 last=12-09 12:19 UTC viteSsr=1/1 myLogsNear=99 n20_B_l_t37_mask.json,n20_B_l_t37_m_446b.json
+Oj1q2crKVFWEXwqlD0ilJ files=237 first=12-07 22:43 last=12-07 22:43 UTC viteSsr=50/50 myLogsNear=30 shop_tsc.log,n20_B_w_newrows.log
+P4AXNzxZN69GH6TKGd2_0 files=80 first=12-07 09:41 last=12-07 09:41 UTC viteSsr=50/50 myLogsNear=54 n20_B_b3_seat.log,n21_record6.log
+T4H7v-ZGcb73f_HVT9VOs files=1 first=12-09 12:20 last=12-09 12:20 UTC viteSsr=1/1 myLogsNear=99 n20_B_l_t37_mask.json,n20_B_l_t37_m_446b.json
+Uacq7kQdrw203thqfPJWA files=15 first=12-07 01:43 last=12-07 01:43 UTC viteSsr=15/15 myLogsNear=12 b37_bodymask_b13717c7.log,b38_nights.json
+WZHdpu-P0RYQ2BaSVbYPS files=213 first=12-07 16:27 last=12-07 16:27 UTC viteSsr=50/50 myLogsNear=62 n20_B_u_collar.json,n20_B_u_lookstand.log
+XPE0TbwKVzq_wONJmO_B6 files=1 first=12-09 12:47 last=12-09 12:47 UTC viteSsr=1/1 myLogsNear=92 n20_B_l_t37_c_leveledge.json,n20_B_l_t37_m_446c.log
+Y1m9l9b8SutTxBeVi4Fn8 files=15 first=12-07 09:54 last=12-07 09:54 UTC viteSsr=15/15 myLogsNear=56 n20_B_b3_seat.log,n21_record6.log
+YwNvHtJpXurlgO2p56J2L files=246 first=12-08 16:58 last=12-08 16:58 UTC viteSsr=50/50 myLogsNear=38 n20_B_l_lr2_be5.json,n20_B_l_y_mask.log
+_QSctVxK6KLeGrGNNDYfl files=1 first=12-07 11:50 last=12-07 11:50 UTC viteSsr=1/1 myLogsNear=85 n20_B_b6_table.json,n20_B_b6_focus.json
+cBaPgxQ0UTd-1JUT5GpOT files=253 first=12-08 10:15 last=12-08 10:16 UTC viteSsr=50/50 myLogsNear=30 n20_B_lr_seat.log,n20_B_top_u4.log
+cPgEn03Zj9D4hnpf5T8tR files=9 first=12-07 15:01 last=12-07 15:01 UTC viteSsr=9/9 myLogsNear=49 n20_B_l2_seat.json,n20_B_l2_handsmouse.log
+eVN9PRKil9blUJZfKI1E5 files=251 first=12-08 02:07 last=12-08 02:07 UTC viteSsr=50/50 myLogsNear=34 n20_B_tsc_8c893532fb3e3eb80a70f418d38e9242d225acda.log,n20_B_k3_night.log
+g_2wZiPKyVxFb7q6G5bQ1 files=1 first=12-08 02:17 last=12-08 02:17 UTC viteSsr=1/1 myLogsNear=34 e_build.log,n20_B_tsc_8c893532fb3e3eb80a70f418d38e9242d225acda.log
+gkVSvTR0y5KCT2MXvffls files=208 first=12-08 01:24 last=12-08 01:24 UTC viteSsr=50/50 myLogsNear=50 n20_B_tsc_8c893532fb3e3eb80a70f418d38e9242d225acda.log,n20_B_wb_8c.json
+iSPgIp0RC6EHn56fngoMn files=7 first=12-09 12:19 last=12-09 12:19 UTC viteSsr=7/7 myLogsNear=99 n20_B_l_t37_mask.json,n20_B_l_t37_m_446b.json
+iioCPNE5xT6H2ZhLjSdt2 files=235 first=12-07 17:54 last=12-07 17:54 UTC viteSsr=50/50 myLogsNear=44 n20_B_v_blinkslit.log,n20_B_v_hands.json
+kC6weNyyBabpjwfWKnSGj files=246 first=12-08 18:37 last=12-08 18:37 UTC viteSsr=50/50 myLogsNear=57 n20_B_l_vmb_ddb0ebaa.log,n20_B_tsc_8a51cdfbd533c8f08666b63f6925a778ddd14f4c.log
+mes0sXS0SRT7bYZOMB2vg files=2 first=12-09 12:20 last=12-09 12:20 UTC viteSsr=2/2 myLogsNear=97 n20_B_l_t37_mask.json,n20_B_l_t37_m_446b.json
+pU6P5SSCopoTL8BMr8F4H files=208 first=12-08 01:42 last=12-08 01:42 UTC viteSsr=50/50 myLogsNear=37 n20_B_tsc_8c893532fb3e3eb80a70f418d38e9242d225acda.log,n20_B_k3_night.log
+qAPL9uZvyO3gg7AYqPRTu files=14 first=12-07 14:29 last=12-07 14:29 UTC viteSsr=14/14 myLogsNear=40 n20_B_b9_mentest.json,n20_B_b9_seat.log
+so2EpR1xH9zeNYJ0sWnYo files=2 first=12-09 12:19 last=12-09 12:19 UTC viteSsr=2/2 myLogsNear=99 n20_B_l_t37_mask.json,n20_B_l_t37_m_446b.json
+tlnJsNJOYKhHqPzzCbuEm files=18 first=12-08 00:22 last=12-08 00:22 UTC viteSsr=18/18 myLogsNear=36 n20_B_w_headset.log,n20_B_g_glint.log
+ymXtVAqJbwSyvkEpy5sjv files=233 first=12-07 20:06 last=12-07 20:06 UTC viteSsr=50/50 myLogsNear=5 n20_B_tsc_dcf8d94ac9fc087822e825e6202687df417b3f51.log,bis_70ea57cd30303ec815f3a5fd2686c20d7e567249.log
+ count: 41 folders (wc -l); owner of each:  41 user; my uid 2000 user
+ size: 229052 KB (du -skc, each name given as ./name since one name begins with a dash); files: 4254 (find -type f | wc -l)
+ HOW I TELL THEY ARE MY OWN RUNS': each is owned by my user on my own machine, each holds only an ssr folder of vite's text of this repo's source files (e.g. /src/hands/watch-seat.ts), each was written at a minute when json or logs of my own runs were written in /tmp. Folders I could not tell: 0.
+ processes with cwd or an open file in any of them: 0; vitest processes: 0
+ CLEARED 41 folders with rm -rf -- /tmp/<name>, each name from the list above, at 6:38:36 AM MT; folders of that kind left: 0; free after: 1483080 KB = 1449 MB
+
+3. /tmp/wt/bis (what goes)
+ git worktree list of my repo (4 lines):
+   /home/user/workspace/VR-Poker    0743e0b4e (detached HEAD)
+   /home/user/workspace/VR-Poker-hb 1d5992e72 [agent/whole-game]
+   /tmp/wt/bis                      0743e0b4e (detached HEAD)
+   /tmp/wt/m3                       0743e0b4e [wg-n7]
+ owner: user; made: 2026-12-07 11:47 UTC (birth), node_modules link dated 2026-12-07 11:47 UTC
+ HEAD: 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (detached: yes)
+ git status --short | wc -l: 0
+ git status --short --ignored | wc -l: 3
+   !! .tools/
+   !! node_modules
+   !! pipeline/mouth/__pycache__/
+ git stash list | wc -l (the repo's, shared): 1
+ size: 499199 KB (du -sk); files: 9775 (find -type f | wc -l)
+ processes with cwd or an open file in it: 18
+ lines naming wt/bis in the chain's files (/tmp/n27_c.sh, /tmp/n27_queue, /tmp/n27_insert, /tmp/n27_prio): 0
+ (the count of 18 above was my own shell standing in the folder; read again from /tmp:) processes with cwd or an open file in it: 0
+ the 3 ignored things that go with it: node_modules, a link to /home/user/workspace/VR-Poker/node_modules (/home/user/workspace/VR-Poker/node_modules), the link alone is taken off first and the folder it points to stays; pipeline/mouth/__pycache__ (1 files, python's own cache); .tools/faces/cmudict.dict (3618488 B, sha256 81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22; the same file stays in /home/user/workspace/VR-Poker/.tools/faces/, sha256 81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22, equal: yes)
+ whose it is: my own checkout, made by me Dec 7 for a bisect, one of the 4 worktrees of my repo. The third reader reads from his own clone on his own machine (STATED by him; his disk reads 6,942 MB free where mine read 1,159). I read nothing from it now: status 0 lines, HEAD the tip, no branch on it, the stash listed is the repo's and stays.
+ CLEARED with rm /tmp/wt/bis/node_modules (the link) and git worktree remove /tmp/wt/bis (no force), exit 0, at 6:40:46 AM MT; exists after: no; /home/user/workspace/VR-Poker/node_modules stays: 358 MB; worktrees now: 3 (git worktree list | wc -l); the tip's commit still in the repo: commit; stash list: 1
+
+AFTER: df -k / : 1984808 KB free = 1939 MB
+NOT TOUCHED (B6222 (2)): .git 11018 MB; ~/.cache/ms-playwright 419 MB; dist 276 MB; node_modules 358 MB; /tmp/wt/m3 160 MB; /tmp json and logs: 4311 files (4,311 before, read at the start).
+Folders I could not tell were my own and left: 0.
+The chain: pid 26565 alive; vitest processes: 0.

@@ -6647,3 +6647,8 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - B6213 (3): 476df052 is not laid alone, now or after the whole read; it waits on the list by name and is laid only in one step with the two pin rows' new hashes, each by its owner. The lead asks the owners when the whole read has ended.
 - B6213 (4): floor 1,000 MB (STATED). Clearable with no loss and no run, MEASURED by du: 779 MB (/tmp/wt/bis 488, 41 ssr folders 224, /tmp/tsx-2000 67). Nothing cleared. Print: whole_game_join_tools/disk_room_b6213.print.txt.
 - Held. Count 33 against 36.
+
+### B6222 done: the clearing; B6226 answered (clock read 6:40:53 AM MT, Dec 11; disk 1,939 MB free, MEASURED)
+- Cleared in the ruled order, each after a print and with 0 processes holding a file: /tmp/tsx-2000 (1,863 files, 67,856 KB); 41 folders of vite's ssr text left by my own ended test runs of Dec 7 to 9 (4,254 files, 229,052 KB); /tmp/wt/bis by git worktree remove, no force (9,775 files, 499,199 KB). Free disk 1,159 MB before, 1,939 MB after (df). Folders left because I could not tell they were mine: 0. Nothing else cleared. Print: whole_game_join_tools/disk_cleared_b6222.print.txt, beside disk_room_b6213.print.txt.
+- B6226: tests/faces.sal-smile-teeth-band.test.ts (browser list, 1 row) is NOT on the list of 33. STATED red by the first mouth's builder on the tip (0.0558 against 0.071, Sal rough). The third reader's three browser wholes of the tip each read 9 failed, the named nine (STATED), so green there three times by his count. No reading of mine on this hash yet. Why it differs: UNKNOWN. Mailed at once, (1814).
+- Held. Count 33 against 36, not changed by me: the lead rules on the new row.
