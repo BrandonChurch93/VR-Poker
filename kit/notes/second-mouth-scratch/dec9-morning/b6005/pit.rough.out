@@ -1,0 +1,80 @@
+rough. the eye: laughHold_k60 at 26.3. second file against the first: points 6785 and 6785, triangles 11840 and 11840; points that differ at rest: [6714]; the triangles' lists the same: True
+first file: the loop: 37 skin points with a copy in the piece (35 copies). the corners: the picture's right, point 2850 at px 909.9, 531.1; the picture's left, point 2808 at px 759.0, 547.0
+second file: the loop: 37 skin points with a copy in the piece (35 copies). the corners: the picture's right, point 2850 at px 909.9, 531.1; the picture's left, point 2808 at px 759.0, 547.0
+
+THE PICTURE'S RIGHT corner, rough: the box (from the first file's corner) x 904 to 913, y 530 to 535 (60 px)
+  first file: px by the head draw's nearest triangle at the px's middle: skin 60; under Lum 40: 8 px; of them on the piece: 0 (mean Lum 0.0); the box's least Lum 1.1
+     909,530 Lum 8.8: triangle 3907 (skin), 1.148 m from the eye; of 64 places: 3907: 58; 1187: 6
+     910,530 Lum 3.3: triangle 3907 (skin), 1.148 m from the eye; of 64 places: 3907: 34; 1187: 30
+     911,530 Lum 2.6: triangle 1187 (skin), 1.149 m from the eye; of 64 places: 1187: 56; 3907: 8
+     912,530 Lum 1.3: triangle 1187 (skin), 1.149 m from the eye; of 64 places: 1187: 64
+     913,530 Lum 1.1: triangle 1187 (skin), 1.149 m from the eye; of 64 places: 1187: 64
+     911,531 Lum 39.2: triangle 3907 (skin), 1.150 m from the eye; of 64 places: 3907: 42; 1186: 22
+     912,531 Lum 10.4: triangle 3907 (skin), 1.150 m from the eye; of 64 places: 3907: 35; 1187: 18; 1186: 11
+     913,531 Lum 4.0: triangle 1187 (skin), 1.150 m from the eye; of 64 places: 1187: 43; 3907: 20; 1186: 1
+     triangle 3907: 4 dark px; points [596, 691, 690], _PART [0, 0, 0], on a copy [0, 0, 0]; skin; holds a point that differs: False
+     triangle 1187: 4 dark px; points [640, 691, 596], _PART [0, 0, 0], on a copy [0, 0, 0]; skin; holds a point that differs: False
+  second file: px by the head draw's nearest triangle at the px's middle: skin 60; under Lum 40: 8 px; of them on the piece: 0 (mean Lum 0.0); the box's least Lum 1.1
+     909,530 Lum 8.8: triangle 3907 (skin), 1.148 m from the eye; of 64 places: 3907: 58; 1187: 6
+     910,530 Lum 3.3: triangle 3907 (skin), 1.148 m from the eye; of 64 places: 3907: 34; 1187: 30
+     911,530 Lum 2.6: triangle 1187 (skin), 1.149 m from the eye; of 64 places: 1187: 56; 3907: 8
+     912,530 Lum 1.3: triangle 1187 (skin), 1.149 m from the eye; of 64 places: 1187: 64
+     913,530 Lum 1.1: triangle 1187 (skin), 1.149 m from the eye; of 64 places: 1187: 64
+     911,531 Lum 39.2: triangle 3907 (skin), 1.150 m from the eye; of 64 places: 3907: 42; 1186: 22
+     912,531 Lum 10.4: triangle 3907 (skin), 1.150 m from the eye; of 64 places: 3907: 35; 1187: 18; 1186: 11
+     913,531 Lum 4.0: triangle 1187 (skin), 1.150 m from the eye; of 64 places: 1187: 43; 3907: 20; 1186: 1
+     triangle 3907: 4 dark px; points [596, 691, 690], _PART [0, 0, 0], on a copy [0, 0, 0]; skin; holds a point that differs: False
+     triangle 1187: 4 dark px; points [640, 691, 596], _PART [0, 0, 0], on a copy [0, 0, 0]; skin; holds a point that differs: False
+  the second file against the first, px by px in this box: 0 px change their triangle or their Lum
+
+THE PICTURE'S LEFT corner, rough: the box (from the first file's corner) x 756 to 765, y 546 to 551 (60 px)
+  first file: px by the head draw's nearest triangle at the px's middle: hollow 22, skin 38; under Lum 40: 19 px; of them on the piece: 19 (mean Lum 31.7); the box's least Lum 31.5
+     762,546 Lum 31.7: triangle 11761 (hollow, the piece's own), 1.179 m from the eye; of 64 places: 11761: 64
+     763,546 Lum 31.8: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     764,546 Lum 31.7: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     765,546 Lum 31.5: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     762,547 Lum 31.7: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 63; 3769: 1
+     763,547 Lum 31.8: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     764,547 Lum 31.7: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     765,547 Lum 31.5: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     763,548 Lum 31.7: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     764,548 Lum 31.7: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     765,548 Lum 31.6: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     763,549 Lum 31.7: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     764,549 Lum 31.7: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     765,549 Lum 31.6: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     763,550 Lum 31.7: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 54; 5768: 10
+     764,550 Lum 31.6: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     765,550 Lum 31.5: triangle 11761 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 11761: 64
+     764,551 Lum 31.8: triangle 11764 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 11764: 39; 11761: 24; 11817: 1
+     765,551 Lum 31.6: triangle 11761 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 11761: 48; 11764: 16
+     triangle 11761: 18 dark px; points [6727, 6728, 6742], _PART [5, 5, 5], on a copy [0, 0, 0]; hollow, the piece's own; holds a point that differs: False
+     triangle 11764: 1 dark px; points [6728, 6743, 6742], _PART [5, 5, 5], on a copy [0, 0, 0]; hollow, the piece's own; holds a point that differs: False
+  second file: px by the head draw's nearest triangle at the px's middle: hollow 20, skin 40; under Lum 40: 19 px; of them on the piece: 19 (mean Lum 31.7); the box's least Lum 31.5
+     762,546 Lum 31.7: triangle 11761 (hollow, the piece's own), 1.179 m from the eye; of 64 places: 11761: 64
+     763,546 Lum 31.8: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     764,546 Lum 31.7: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     765,546 Lum 31.5: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     762,547 Lum 31.7: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 63; 3769: 1
+     763,547 Lum 31.8: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     764,547 Lum 31.7: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     765,547 Lum 31.5: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     763,548 Lum 31.7: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     764,548 Lum 31.7: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     765,548 Lum 31.6: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     763,549 Lum 31.7: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     764,549 Lum 31.7: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     765,549 Lum 31.6: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     763,550 Lum 31.7: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 54; 5768: 10
+     764,550 Lum 31.6: triangle 11761 (hollow, the piece's own), 1.180 m from the eye; of 64 places: 11761: 64
+     765,550 Lum 31.5: triangle 11761 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 11761: 64
+     764,551 Lum 31.8: triangle 11764 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 11764: 40; 11761: 24
+     765,551 Lum 31.6: triangle 11761 (hollow, the piece's own), 1.181 m from the eye; of 64 places: 11761: 48; 11764: 16
+     triangle 11761: 18 dark px; points [6727, 6728, 6742], _PART [5, 5, 5], on a copy [0, 0, 0]; hollow, the piece's own; holds a point that differs: False
+     triangle 11764: 1 dark px; points [6728, 6743, 6742], _PART [5, 5, 5], on a copy [0, 0, 0]; hollow, the piece's own; holds a point that differs: False
+  the second file against the first, px by px in this box: 5 px change their triangle or their Lum:
+     760,549: triangle 5766 (skin) to 5766 (skin), Lum 164.1 to 171.0
+     760,550: triangle 11816 (hollow) to 3882 (skin), Lum 160.7 to 175.5
+     761,550: triangle 6394 (skin) to 6394 (skin), Lum 145.8 to 169.7
+     761,551: triangle 11816 (hollow) to 3882 (skin), Lum 140.9 to 176.2
+     762,551: triangle 6394 (skin) to 6394 (skin), Lum 147.4 to 174.6
