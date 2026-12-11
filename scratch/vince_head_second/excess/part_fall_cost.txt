@@ -1,0 +1,11 @@
+part_fall_cost.txt -- the cost of the draw part_fall, said before its first draw (the lead's B6024 (4)). By /root/vince_head_second.
+Read at 9:04:47 PM MT: root free 1702 MB (stop 1,600 MB: 102 MB over), /dev/shm free 3896 MB, memory free 7068 MB. MEASURED.
+The cost on root, an ESTIMATE from MEASURED weights: a kept folder of one draw (L_C_rough, L_C_film) weighs 3 MB and 3 MB by du; 8 draws give
+about 24 MB; the copies of the reading tools and their outputs under 5 MB; together about 29 MB, which leaves root about 1673 MB, over the stop.
+The browser's scratch lies in /dev/shm/vh_w and is emptied by the draw tool; the kept copy of the export's lights.ts in /dev/shm/vh is 99,584 B.
+V4 of the words stops any draw that would start under 1,640 MB on root.
+What of my own could go, none of it taken away by me now (MEASURED by du, MB): /tmp/vh/game 5893 (of it pipeline/look/bench 4189,
+audio 637, references 309, public 230, node_modules 350: the export's node_modules is a link to this last one, so it stays for any draw);
+the export /tmp/vh/tip 407 (the draw runs on it: it stays until the last draw and the reads of its lights.ts are done).
+No .sh, .py or .mjs of mine outside those two trees names the path /tmp/vh/game/pipeline/look (MEASURED by rg: 0 files); whether a gate run inside
+/tmp/vh/game reads its bench folder is UNKNOWN to me at this hour, so I name it and delete nothing without a ruling.
