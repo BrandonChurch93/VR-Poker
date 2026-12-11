@@ -1,0 +1,12 @@
+22:02:12 PR132 begins: tests/tools.media alone (unit, 1 file, 32 rows; the clip row in it) on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 three times (B6001 (4)), 10 s between, nothing of mine beside (free 1193 MB)
+22:02:22 before media 1: load 0.41 1.10 1.33; vitest alive 0; free 1193 MB
+22:02:40 l_t96_media_1 on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 [unit tests/tools.media] exit 1:  Test Files 1 failed (1); Tests 1 failed | 31 passed (32); Duration 16.67s (transform 264ms, setup 0ms, import 323ms, tests 16.16s, environment 0ms);
+22:02:40 media 1 lines: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ AssertionError: Clip failed: Only 1.2 GB of disk is free; work.freeDiskGb asks for 5.: expected 1 to be +0 // Object.is equality  Test Files 1 failed (1)  Tests 1 failed | 31 passed (32) 
+22:02:50 before media 2: load 0.71 1.12 1.33; vitest alive 0; free 1193 MB
+22:03:07 l_t96_media_2 on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 [unit tests/tools.media] exit 1:  Test Files 1 failed (1); Tests 1 failed | 31 passed (32); Duration 16.24s (transform 224ms, setup 0ms, import 287ms, tests 15.76s, environment 0ms);
+22:03:07 media 2 lines: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ AssertionError: Clip failed: Only 1.2 GB of disk is free; work.freeDiskGb asks for 5.: expected 1 to be +0 // Object.is equality  Test Files 1 failed (1)  Tests 1 failed | 31 passed (32) 
+22:03:17 before media 3: load 0.84 1.12 1.32; vitest alive 0; free 1193 MB
+22:03:34 l_t96_media_3 on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 [unit tests/tools.media] exit 1:  Test Files 1 failed (1); Tests 1 failed | 31 passed (32); Duration 16.26s (transform 233ms, setup 0ms, import 289ms, tests 15.76s, environment 0ms);
+22:03:34 media 3 lines: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ AssertionError: Clip failed: Only 1.2 GB of disk is free; work.freeDiskGb asks for 5.: expected 1 to be +0 // Object.is equality  Test Files 1 failed (1)  Tests 1 failed | 31 passed (32) 
+22:03:34 PR132 ends; whole tree status lines 0; free 1193 MB
+22:03:34 prio end

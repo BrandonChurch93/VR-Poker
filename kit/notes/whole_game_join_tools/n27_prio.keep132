@@ -1,0 +1,14 @@
+stamp "PR132 begins: tests/tools.media alone (unit, 1 file, 32 rows; the clip row in it) on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 three times (B6001 (4)), 10 s between, nothing of mine beside (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+sleep 10
+stamp "before media 1: load $(cut -d' ' -f1-3 /proc/loadavg); vitest alive $(pgrep -fc 'vitest'); free $(df -m / | tail -1 | awk '{print $4}') MB"
+step 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 l_t96_media_1 unit tests/tools.media
+stamp "media 1 lines: $(sed 's/\x1b\[[0-9;]*m//g' /tmp/n20_B_l_t96_media_1.log | grep -E 'Clip failed|Test Files|Tests ' | tr -s ' ' | tr '\n' ' ' | cut -c1-500)"
+sleep 10
+stamp "before media 2: load $(cut -d' ' -f1-3 /proc/loadavg); vitest alive $(pgrep -fc 'vitest'); free $(df -m / | tail -1 | awk '{print $4}') MB"
+step 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 l_t96_media_2 unit tests/tools.media
+stamp "media 2 lines: $(sed 's/\x1b\[[0-9;]*m//g' /tmp/n20_B_l_t96_media_2.log | grep -E 'Clip failed|Test Files|Tests ' | tr -s ' ' | tr '\n' ' ' | cut -c1-500)"
+sleep 10
+stamp "before media 3: load $(cut -d' ' -f1-3 /proc/loadavg); vitest alive $(pgrep -fc 'vitest'); free $(df -m / | tail -1 | awk '{print $4}') MB"
+step 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 l_t96_media_3 unit tests/tools.media
+stamp "media 3 lines: $(sed 's/\x1b\[[0-9;]*m//g' /tmp/n20_B_l_t96_media_3.log | grep -E 'Clip failed|Test Files|Tests ' | tr -s ' ' | tr '\n' ' ' | cut -c1-500)"
+stamp "PR132 ends; whole tree status lines $(cd /home/user/workspace/VR-Poker && git status --short | wc -l); free $(df -m / | tail -1 | awk '{print $4}') MB"

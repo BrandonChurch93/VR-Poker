@@ -6436,3 +6436,9 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 ### Heartbeat: the unit whole of B6001 (3)(b) runs (clock read 9:47:56 PM MT, Dec 10; disk 1154 MB free)
 - MEASURED: 286 files, 13869 s summed, of 728, printed at this clock (begun 5:53:28 PM); files with failed rows 9, failed rows 25 (command: grep on /tmp/b6001_unit.log, 1 file). Last three printed: ✓ unit tests/ui.ranking.folded.test.ts (3 tests) 3618ms; ✓ unit tests/hands.perf-and-vr.test.ts (5 tests) 3069ms; ✓ unit tests/shop.vr-and-perf.test.ts (4 tests) 3422ms
 - STATED by the third reader (9:47:39 PM): third browser whole on 0743e0b4 (begun 9:18:33 PM): 7 of 83 files ended, failed 9 = the named nine, same values as in his first two wholes, none off the list, no browser lost; reload rows B4478, B4561, rough green in it; headset file not yet reached.
+
+### B6001 (3)(b) and (4) ended: my unit whole on 0743e0b4 and the clip row alone ×3 (clock read 10:03:52 PM MT, Dec 10; disk 1,193 MB free)
+- MEASURED: the unit whole (1 command, 728 files, one file at a time, 5:53:28 to 10:01:00 PM, 14,847.55 s, exit 1): 6,329 rows, 6,221 passed, 25 failed, 56 expected failures, 27 skipped. The 25 = the 24 named unit rows (values as on the list) + tests/tools.media's clip row (disk ask). Off the list: none. Whole tree status 0 lines after.
+- STATED by the back reader on this hash: 6,216 passed, 25 failed, 56 expected failures, 32 skipped. Mine: 5 more passed, 5 fewer skipped; which five UNKNOWN to me.
+- MEASURED: tests/tools.media alone ×3 (3 commands, 1 file each): 31 of 32 each; the clip row red each time: "Only 1.2 GB of disk is free; work.freeDiskGb asks for 5." The clip itself NOT READ here.
+- No bar moved, no mark touched, no row called MET, nothing mended, nothing laid. Print: kit/notes/whole_game_join_tools/unit_whole_second.0743e0b4.print.txt.

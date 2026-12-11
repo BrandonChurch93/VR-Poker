@@ -1,0 +1,27 @@
+17:56:21 set B ended; the whole runs on alone; files printed 1; free 1206 MB
+18:06:12 the whole runs: files printed 9; free 1193 MB; load 1.05 1.08 0.80
+18:16:13 the whole runs: files printed 10; free 1193 MB; load 1.10 1.11 0.97
+18:26:13 the whole runs: files printed 11; free 1192 MB; load 1.04 1.07 1.01
+18:36:14 the whole runs: files printed 13; free 1192 MB; load 1.20 1.11 1.05
+18:46:15 the whole runs: files printed 14; free 1190 MB; load 1.01 1.06 1.03
+18:56:16 the whole runs: files printed 16; free 1190 MB; load 1.14 1.12 1.07
+19:06:16 the whole runs: files printed 18; free 1189 MB; load 1.07 1.06 1.07
+19:16:17 the whole runs: files printed 20; free 1188 MB; load 1.12 1.14 1.10
+19:26:18 the whole runs: files printed 22; free 1188 MB; load 1.05 1.05 1.07
+19:36:18 the whole runs: files printed 24; free 1187 MB; load 1.15 1.14 1.09
+19:46:19 the whole runs: files printed 27; free 1186 MB; load 1.08 1.11 1.09
+19:56:20 the whole runs: files printed 30; free 1186 MB; load 1.02 1.07 1.08
+20:06:21 the whole runs: files printed 34; free 1184 MB; load 1.11 1.07 1.08
+20:16:21 the whole runs: files printed 38; free 1184 MB; load 1.27 1.15 1.10
+20:26:22 the whole runs: files printed 44; free 1183 MB; load 1.05 1.22 1.18
+20:36:23 the whole runs: files printed 51; free 1181 MB; load 1.24 1.19 1.18
+20:46:23 the whole runs: files printed 60; free 1180 MB; load 1.19 1.21 1.18
+20:56:24 the whole runs: files printed 71; free 1177 MB; load 1.25 1.29 1.23
+21:06:25 the whole runs: files printed 86; free 1175 MB; load 1.12 1.19 1.23
+21:16:26 the whole runs: files printed 107; free 1171 MB; load 1.35 1.43 1.31
+21:26:27 the whole runs: files printed 134; free 1166 MB; load 1.17 1.31 1.31
+21:36:27 the whole runs: files printed 179; free 1162 MB; load 1.21 1.36 1.35
+21:46:28 the whole runs: files printed 265; free 1156 MB; load 1.41 1.48 1.41
+21:56:29 the whole runs: files printed 509; free 1136 MB; load 1.26 1.47 1.47
+22:01:00 the unit whole ended: exit 1;  Test Files 9 failed | 716 passed | 3 skipped (728); Tests 25 failed | 6221 passed | 56 expected fail | 27 skipped (6329); Duration 14847.55s (transform 22.29s, setup 0ms, import 513.32s, tests 14207.71s, environment 70ms);; status lines 0; free 1193 MB
+22:01:00 PR131 ends
