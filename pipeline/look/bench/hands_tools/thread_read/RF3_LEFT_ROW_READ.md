@@ -577,7 +577,7 @@ The draw beside the arithmetic (B6087 (5)), left cuff:
 | the hem's rise | 2 to 3 px less | 35.9 to 32.1 px, 3.8 less (0.164 of its length) | MISSED by 0.8 px |
 | twins | rough 6.88 mm, film 6.64 to 6.80 | rough 6.85 mm, film 6.71 | held |
 
-## 27. The paper of B6095 (2): which px each of the three reads counts, 01:31 MT (lay_parts.py, from the kept stills; no draw)
+## 27. The paper of B6095 (2): which px each of the three reads counts, 01:30 MT (lay_parts.py, from the kept stills; no draw)
 
 Print: t_lay_parts.txt. The control made first: lay_parts.py's "by the tool" against the tool's own print: fed 39.3, 37.7, 37.6,
 37.3, 38.2 against 39.3, 37.7, 37.6, 37.3, 38.2 (5 of 5 to the digit); as it stands 37.5, 36.4, 36.0, 36.2, 38.1 against 37.6,
@@ -610,7 +610,7 @@ STATED from this: in no case does a px inside the last 3 px differ between the f
 the number by the tool rises because the same px are counted 0.4 to 0.5 px farther into the cuff, where the cuff is lighter by 2.1
 to 2.6 steps for each 0.5 px. I call the tool neither wrong nor right.
 
-## 28. The cheapest next way and its forecast, 01:32 MT (before its read; no draw of the ride)
+## 28. The cheapest next way and its forecast, 01:30 MT (before its read; no draw of the ride)
 
 MEASURED ground: (RF6) film right reads +1.7 by the tool with the right cuff's mesh as it stands ((a2), and the seventh way). So no
 draw of the ride that leaves the right cuff as it stands moves it: forecast for any such draw, film right +1.7 by the tool. The
@@ -624,3 +624,32 @@ Forecast: K = 4 and 6 leave film right over the bar by the tool (+1.0 or more: o
 What it would cost if it holds: a dark that ends 10 to 14 px (0.044 to 0.062 W, 4.3 to 6.0 mm) short of the hem is a change of
 the dark's bell, which B6078 (4) (b) has not opened; the first row sits 20 to 23 px in. It is a read (B5780 (2)); no bar is called
 MET on it, no row is moved by it, and nothing of it is built without the lead's rule.
+
+## 29. Section 28's read: the forecast MISSED, 01:33 MT (mix_k.py, print t_mix_k.txt; paper, no draw; no bar called MET, no row moved)
+
+MEASURED, by the tool as it stands, fed less as it stands (the edge is the standing lay's; the px put back are the as-it-stands px
+from the edge to K px into the cuff):
+| K px | film right, (a2) | rough right, (a) | rough left, (a2) |
+|---|---|---|---|
+| 0 (the fed still) | +1.6 | +1.8 | +1.1 |
+| 4 | +1.6 | +1.8 | +1.1 |
+| 6 | +1.6 | +1.8 | +1.1 |
+| 8 | +1.6 | +1.8 | +1.1 |
+| 10 | +1.6 | +1.7 | +1.1 |
+| 14 | +1.6 | +1.5 | +0.9 |
+| 20 | +1.8 | +0.8 | +1.0 |
+The kept lay reads +0.0 at every K; the one rule against the one rule -0.1 to +0.4. The tool's zero on the grid at K = 20: film
+right -0.50 px, rough right +0.00 (slides -0.150 px), rough left -0.50.
+The forecast: K = 4 and 6 over the bar on film right: HELD. K = 14 at +0.5 or less on all three: MISSED on all three (+1.6, +1.5,
++0.9). K = 20 within 0.2: MISSED on all three (+1.8, +0.8, +1.0). My mark of 10: MISSED.
+Where the px that differ lie, from the hem's edge into the cuff (film right; rough right; rough left): 0 to 3 px: 0; 0; 0. 3 to 6
+px: 1; 0; 0. 6 to 10: 18; 9; 12. 10 to 14: 69; 62; 138. 14 to 20: 928; 893; 858. 20 to 40: 2,772; 2,660; 2,474. Beyond the edge,
+out to 40 px: 0; 0; 0.
+So the tool's lay is not moved by the few px near the hem: with every px within 20 px of the edge put back it still stands one
+grid step off on film right and rough left. The px that move it lie 20 px and more into the cuff, where the first row itself sits
+(20 to 23 px in). A dark that ends short of the hem is therefore NOT a way; section 28's way is withdrawn by its own read.
+
+The next read's forecast, before it: K = 24, 28, 32, 40 on the same three. The tool finds each column's steepest fall within 16 px
+of the recorded line under a blur of 2 px, and the line lies 2.25 to 2.75 px outside the edge; so px farther than about 22 px from
+the edge should not reach it. Forecast: K = 28, 32 and 40 read within 0.3 by the tool on all three; K = 24 UNKNOWN, my mark still
+over 1 on film right. If K = 28 does NOT read within 0.3, the cause is not in the px at all but in something I have not named.
