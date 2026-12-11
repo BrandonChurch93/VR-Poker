@@ -191,6 +191,16 @@ points to a block at its foot. Nothing is built.
     10 (B5893, lines 104 to 113) holds px by part at the laugh:
     the join's film 2,321 px of upper teeth, the standing film
     1,508 on the same turn. The cause is not parted there.
+41. Added 3:20 PM MT, wrong word 38: I wrote that the values of the
+    second mouth's laugh were his to give and that my reads ran at
+    7 weights. LAUGH_PEAK's 12 weights stand in his pushed test
+    (bcbbbe7c, line 169) and equal laughPeakA62f in the first
+    builder's record; my records hold a 9-weight face too. 6 of
+    his draw's 18 stay UNKNOWN.
+42. Added 3:20 PM MT, wrong word 39: I wrote "Brandon's brow shapes".
+    His file carries no shapes; they are the game head's, carried
+    by fit.py. And a forecast fell in all 12 cells: the three brow
+    shapes do move points in the mouth's box (up to 0.44 mm).
 
 ## The 169 rows red by value on the standing folder
 

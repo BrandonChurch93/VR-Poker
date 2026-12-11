@@ -1193,3 +1193,17 @@ A found thing, not mended and not mine to mend here: Brandon's
 brow shapes carry small moves far from the brows (down to the
 neck's rest y near -198 mm on the rough). Named to the lead
 alone; nothing is tried on it.
+
+## SET RIGHT: the brow shapes are not Brandon's (3:20 PM MT)
+
+Wrong word 39, in the block just above: "Brandon's brow shapes".
+Brandon's file carries no shapes (the one page, item 8). The
+shapes on these heads are the built game head's own, carried onto
+his surface by the first builder's fit.py (its first lines: "the
+game head's own points laid onto the surface of Brandon's file at
+rest... each double carries its shapes"). So the small far moves
+of the three brow shapes are the carried shapes' or the fit's;
+which of the two: UNKNOWN, not read. A short seek of his records
+by word (file names with brow, stray, reach; .md lines with brow
+beside far, neck, chin, mouth) finds no record of it: not found
+is not the same as not there.
