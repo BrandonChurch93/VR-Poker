@@ -1,0 +1,21 @@
+line12_fill_page_note1.txt -- a dated note beside line12_fill_page.txt (which is not reworded), written 11:51:26 PM MT, Thursday December 10, by
+/root/vince_head_second on the lead's B6069 (5)(c): WHAT K 0.25 MAKES WORSE, BY NAME. Every number MEASURED in the kept records of W5 (prints
+not_met_table.w5.print.txt, ways2 and line11_level; the json records) against the page as it stands. No draw was made for this note.
+
+WORSE AT K 0.25 (a number moved toward or past its bar), each with its margin:
+ 1. Line 12's R2 (no more than 20): film 12.3 to 14.5 (margin 7.7 to 5.5); rough 18.2 to 19.6 (margin 1.8 to 0.4). The tool of record prints
+    these as whole numbers (12, 14, 18, 20): "R2 20" in my mails and in B6069 (5)(c) is 19.6 by the record. Both MET; rough by 0.4.
+ 2. The row's faceRedPx at f11 (no more than 500): rough 107 to 110 (margin 393 to 390); film 136 to 137 (margin 364 to 363). At rest
+    unchanged (168 rough, 169 film). MET.
+ 3. The row's lipsRG (no more than cheekRG + 0.15): film at rest 1.4290 to 1.4309 (margin 0.1161 to 0.1142), at f11 1.4609 to 1.4616
+    (margin 0.0920 to 0.0913); rough at rest 1.3611 to 1.3614 (margin 0.1839 to 0.1836); rough at f11 unchanged (1.3550). MET.
+ 4. Line 11's own deciding number under its count, on film: U1 stays 25, but the reader's "peak less skin" (held against 2.0) fell in some
+    columns by as much as 1.70 (greatest rise 0.44; the middle of the 28 columns' numbers -0.69 to -1.12). On rough no column fell (0.00 to
+    +0.56). So on film K 0.25 leaves line 11 counted the same and a little farther from its bar underneath.
+ 5. The line's own px, R / G (no bar on it): the middle over the 28 columns 1.566 to 1.572 film, 1.576 to 1.612 rough: the px get darker by a
+    middle of 12.1 and 12.6 levels and a little redder by ratio. It is the same direction as 2. and 3.
+NOT WORSE, by the same records: line 12's R1 (better: 0.434 to 0.536 film, 0.467 to 0.554 rough); U1, U2, U3 counted (the same); U4 film
+ (better: middle 1.5 to 1.0, MET with the greatest at 9 against 9, margin 0); U4 rough (the same, NOT MET: greatest 10); mouthRedPx and
+ lidMaxRG (the same); box_dark 28 and 0, box_red 60 and 36 (the same; at K 0.15 box_red film read 37, one over).
+NOT READ, so UNKNOWN whether worse: everything named under 4.c and 4.d of the page (the light's six tests; the laugh and every face but
+ rest and f11; other presets, seats and cameras; the frame's time).
