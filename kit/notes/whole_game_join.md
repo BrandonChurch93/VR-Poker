@@ -6390,3 +6390,7 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - MEASURED: 15 files of 728 printed at 6:54 PM (begun 5:53:28 PM); files with failed rows 9, failed rows 25, none new since 6:01 PM. Last three printed: ✓ unit tests/men.wrists60.test.ts (6 tests) 398675ms; ✓ unit tests/talk.siren.test.ts (15 tests) 377925ms; ✓ unit tests/scene.sal.body-wholestep.test.ts (27 tests) 394375ms;
 - STATED by the third reader (6:46:49 PM): second browser whole on 0743e0b4: 8 of 83 files ended, failed 9 = the named nine, same values; none off the list; headset file not yet reached in it.
 - No word from the lead since (1787). The whole runs on; the tests/tools.media clip row alone waits behind it.
+
+### Heartbeat: the unit whole of B6001 (3)(b) runs (clock read 7:10:58 PM MT, Dec 10; disk 1,188 MB free)
+- MEASURED: 19 files of 728 printed at 7:10 PM (begun 5:53:28 PM); files with failed rows 9, failed rows 25, none new since 6:01 PM. Last four printed: ✓ unit tests/men.salglassbetween.test.ts (3 tests) 387033ms; ✓ unit tests/men.salholdstands.test.ts (3 tests) 316388ms; ✓ unit tests/men.reach.test.ts (10 tests) 322591ms; ✓ unit tests/scene.donnie.body-wholestep.test.ts (9 tests) 296866ms;
+- No word from the lead since (1787). The whole runs on; the tests/tools.media clip row alone waits behind it.
