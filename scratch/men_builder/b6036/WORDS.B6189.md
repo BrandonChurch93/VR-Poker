@@ -1,6 +1,7 @@
 # WORDS before one further commit on the second trial's branch (the lead's B6189 (2), (3))
 
-The men's builder, Dec 11, 2026, 5:48 AM MT. Paper first: pushed before the commit's code and before any run of it.
+The men's builder, Dec 11, 2026, pushed 5:46 AM MT (holds 0c92ec8f; that push's header said 5:48 AM MT, a time I
+wrote and did not take from the clock: my slip, mended in the push of 5:46 AM MT, no other word changed). Paper first: pushed before the commit's code and before any run of it.
 Scratch alone. 47016648 stays the named hash; nothing named, offered, laid, moved or sent to the joiner.
 
 ## Misses first
