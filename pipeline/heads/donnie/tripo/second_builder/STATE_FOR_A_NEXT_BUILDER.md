@@ -1346,3 +1346,16 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   (rhf6.rows.after6nj: red by value now and not there, by whole names); any other new red by value: stop and mail at once.
 - Drafted off the tree for when the chains are whole: B6299 (2), which light I hold the near-black px to be (by file and
   my arithmetic, no run): the ground side of world.light.lamp-bounce and world.light.fill where no spot reaches.
+
+## 10:20 AM MT, Dec 11: heartbeat while job 1281 runs (chain 5 film, stills; NECK STEP LEFT OUT); disk 2695 MB
+- Done since 9:51: jobs 1271 (chain 8), 1272 (4 rough), 1273 (9), 1274 (5 rough), 1275 (6 rough): 161 passed, 178 red by
+  value, 23 unread of 362; new by value, whole names: chain 8's 19, no other. Records in second_builder/x5/unit_by_value.
+- MISS mailed 10:13: forecast F1/F2 miss; no chain reads the 7 rows of the pale rim, the wedge and the dash.
+- MISS mailed 10:16, a wrong word of mine: those seven do NOT read the place x5 moves. MEASURED by arithmetic on files
+  (hairline_how_far_a_records_points_lie_from_point_1457.py, x5's places qh4/hairline_x5_float32.json): x5's lowest moved
+  point on that side lies 104.1 mm above point 1457; the rows' box reaches 22.3 mm above the foot; 0 moved points within it.
+- Drafted off the tree (/dev/shm/k), to commit between jobs, before it runs: trial_chain_10_the_pale_rim_the_wedge_and_
+  the_dash.sh (steps draws,read) and its page section (words, forecast R1 to R3, cost); wrapper /dev/shm/q/gen/1283.
+- ORDER LEFT: 1281 chain 5 film (runs; about 2,120 s) ; 1282 chain 6 nose; rec.sh and after.sh; commit; 1283 chain 10;
+  1276 chain 7 lids rough (about 100 min). Next free job number 1284.
+- UNREAD BY NAME without the lead's word: 2 neck rows and 2 dark-line rows of the join's tree.
