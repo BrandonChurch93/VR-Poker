@@ -1,0 +1,160 @@
+commit 1a91aa96c63eb245c29101c11b2388ab61195f72, a probe, preset night.first, the sound's list read; START 3:43:47 AM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, night.first > seed 1
+ZZC night.first seed 1, to tick 101286: stamps written 1701; by name (a gather, a pot) 770; at once by line 432 931 (action began on first less one 0, on first or later 931), then cut 931; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, night.first > seed 2
+ZZC night.first seed 2, to tick 71492: stamps written 1183; by name (a gather, a pot) 537; at once by line 432 646 (action began on first less one 0, on first or later 646), then cut 646; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, night.first > seed 3
+ZZC night.first seed 3, to tick 101814: stamps written 1842; by name (a gather, a pot) 842; at once by line 432 1000 (action began on first less one 0, on first or later 1000), then cut 1000; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, night.first > seed 4
+ZZC night.first seed 4, to tick 133336: stamps written 2469; by name (a gather, a pot) 1119; at once by line 432 1350 (action began on first less one 3, on first or later 1347), then cut 1350; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, night.first > seed 5
+ZZC night.first seed 5, to tick 97596: stamps written 1750; by name (a gather, a pot) 808; at once by line 432 942 (action began on first less one 0, on first or later 942), then cut 942; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, night.first > seed 6
+ZZC night.first seed 6, to tick 101464: stamps written 1865; by name (a gather, a pot) 834; at once by line 432 1031 (action began on first less one 0, on first or later 1031), then cut 1031; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, night.first > seed 7
+ZZC night.first seed 7, to tick 73166: stamps written 1259; by name (a gather, a pot) 572; at once by line 432 687 (action began on first less one 0, on first or later 687), then cut 687; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, night.first > seed 8
+ZZC night.first seed 8, to tick 109913: stamps written 1949; by name (a gather, a pot) 896; at once by line 432 1053 (action began on first less one 0, on first or later 1053), then cut 1053; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, night.first > seed 9
+ZZC night.first seed 9, to tick 143852: stamps written 2538; by name (a gather, a pot) 1164; at once by line 432 1374 (action began on first less one 0, on first or later 1374), then cut 1374; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, night.first > seed 10
+ZZC night.first seed 10, to tick 100208: stamps written 1811; by name (a gather, a pot) 812; at once by line 432 999 (action began on first less one 6, on first or later 993), then cut 999; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, night.first > seed 11
+ZZC night.first seed 11, to tick 40468: stamps written 653; by name (a gather, a pot) 293; at once by line 432 360 (action began on first less one 0, on first or later 360), then cut 360; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, night.first > seed 12
+ZZC night.first seed 12, to tick 65579: stamps written 1181; by name (a gather, a pot) 517; at once by line 432 664 (action began on first less one 0, on first or later 664), then cut 664; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, night.first > seed 13
+ZZC night.first seed 13, to tick 53788: stamps written 955; by name (a gather, a pot) 432; at once by line 432 523 (action began on first less one 0, on first or later 523), then cut 523; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, night.first > seed 14
+ZZC night.first seed 14, to tick 30116: stamps written 524; by name (a gather, a pot) 241; at once by line 432 283 (action began on first less one 0, on first or later 283), then cut 283; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, night.first > seed 15
+ZZC night.first seed 15, to tick 117186: stamps written 2017; by name (a gather, a pot) 900; at once by line 432 1117 (action began on first less one 0, on first or later 1117), then cut 1117; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, night.first > seed 16
+ZZC night.first seed 16, to tick 134459: stamps written 2533; by name (a gather, a pot) 1138; at once by line 432 1395 (action began on first less one 3, on first or later 1392), then cut 1395; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, night.first > seed 17
+ZZC night.first seed 17, to tick 138902: stamps written 2640; by name (a gather, a pot) 1177; at once by line 432 1463 (action began on first less one 0, on first or later 1463), then cut 1463; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, night.first > seed 18
+ZZC night.first seed 18, to tick 129419: stamps written 2418; by name (a gather, a pot) 1096; at once by line 432 1322 (action began on first less one 0, on first or later 1322), then cut 1322; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, night.first > seed 19
+ZZC night.first seed 19, to tick 127947: stamps written 2353; by name (a gather, a pot) 1049; at once by line 432 1304 (action began on first less one 0, on first or later 1304), then cut 1304; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, night.first > seed 20
+ZZC night.first seed 20, to tick 133345: stamps written 2414; by name (a gather, a pot) 1078; at once by line 432 1336 (action began on first less one 0, on first or later 1336), then cut 1336; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, night.first > seed 21
+ZZC night.first seed 21, to tick 41961: stamps written 634; by name (a gather, a pot) 287; at once by line 432 347 (action began on first less one 0, on first or later 347), then cut 347; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, night.first > seed 22
+ZZC night.first seed 22, to tick 91767: stamps written 1620; by name (a gather, a pot) 721; at once by line 432 899 (action began on first less one 0, on first or later 899), then cut 899; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, night.first > seed 23
+ZZC night.first seed 23, to tick 90206: stamps written 1620; by name (a gather, a pot) 724; at once by line 432 896 (action began on first less one 0, on first or later 896), then cut 896; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, night.first > seed 24
+ZZC night.first seed 24, to tick 120653: stamps written 2145; by name (a gather, a pot) 970; at once by line 432 1175 (action began on first less one 0, on first or later 1175), then cut 1175; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, night.first > the sum
+ZZS night.first | ante | Donnie | "ante" | at once, began on first or later | things 394 | moves 394 | things then cut 394 | moves then cut 394 | things cut within 8 ticks of first 0
+ZZS night.first | ante | Donnie | "top up" | at once, began on first or later | things 6 | moves 6 | things then cut 6 | moves then cut 6 | things cut within 8 ticks of first 0
+ZZS night.first | ante | Sal | "ante" | at once, began on first or later | things 395 | moves 395 | things then cut 395 | moves then cut 395 | things cut within 8 ticks of first 0
+ZZS night.first | ante | Sal | "puff his cigar" | at once, began on first less one | things 1 | moves 1 | things then cut 1 | moves then cut 1 | things cut within 8 ticks of first 1 | e.g. seed 10 stack.Sal.9 first 10745 since 10744 cut 10748
+ZZS night.first | ante | Sal | "top up" | at once, began on first or later | things 4 | moves 4 | things then cut 4 | moves then cut 4 | things cut within 8 ticks of first 0
+ZZS night.first | ante | Vince | "ante" | at once, began on first or later | things 398 | moves 398 | things then cut 398 | moves then cut 398 | things cut within 8 ticks of first 0
+ZZS night.first | ante | Vince | "top up" | at once, began on first or later | things 2 | moves 2 | things then cut 2 | moves then cut 2 | things cut within 8 ticks of first 0
+ZZS night.first | bet | Donnie | "push a bet" | at once, began on first or later | things 774 | moves 497 | things then cut 774 | moves then cut 497 | things cut within 8 ticks of first 0
+ZZS night.first | bet | Donnie | "top up" | at once, began on first or later | things 13 | moves 9 | things then cut 13 | moves then cut 9 | things cut within 8 ticks of first 0
+ZZS night.first | bet | Sal | "push a bet" | at once, began on first or later | things 84 | moves 61 | things then cut 84 | moves then cut 61 | things cut within 8 ticks of first 0
+ZZS night.first | bet | Vince | "push a bet" | at once, began on first or later | things 49 | moves 37 | things then cut 49 | moves then cut 37 | things cut within 8 ticks of first 0
+ZZS night.first | bet | Vince | "top up" | at once, began on first or later | things 4 | moves 2 | things then cut 4 | moves then cut 2 | things cut within 8 ticks of first 0
+ZZS night.first | call | Donnie | "call" | at once, began on first or later | things 513 | moves 322 | things then cut 513 | moves then cut 322 | things cut within 8 ticks of first 0
+ZZS night.first | call | Donnie | "match the keys" | at once, began on first or later | things 45 | moves 9 | things then cut 45 | moves then cut 9 | things cut within 8 ticks of first 0
+ZZS night.first | call | Donnie | "top up" | at once, began on first or later | things 25 | moves 9 | things then cut 25 | moves then cut 9 | things cut within 8 ticks of first 0
+ZZS night.first | call | Sal | "call" | at once, began on first or later | things 724 | moves 404 | things then cut 724 | moves then cut 404 | things cut within 8 ticks of first 0
+ZZS night.first | call | Sal | "match the keys" | at once, began on first or later | things 50 | moves 10 | things then cut 50 | moves then cut 10 | things cut within 8 ticks of first 0
+ZZS night.first | call | Sal | "top up" | at once, began on first or later | things 22 | moves 8 | things then cut 22 | moves then cut 8 | things cut within 8 ticks of first 0
+ZZS night.first | call | Vince | "call" | at once, began on first or later | things 667 | moves 442 | things then cut 667 | moves then cut 442 | things cut within 8 ticks of first 0
+ZZS night.first | call | Vince | "match the keys" | at once, began on first or later | things 45 | moves 9 | things then cut 45 | moves then cut 9 | things cut within 8 ticks of first 0
+ZZS night.first | call | Vince | "top up" | at once, began on first or later | things 19 | moves 8 | things then cut 19 | moves then cut 8 | things cut within 8 ticks of first 0
+ZZS night.first | deal | Sal | "deal the draw" | at once, began on first or later | things 2669 | moves 1004 | things then cut 2669 | moves then cut 1004 | things cut within 8 ticks of first 0
+ZZS night.first | deal | Sal | "deal" | at once, began on first or later | things 8200 | moves 410 | things then cut 8200 | moves then cut 410 | things cut within 8 ticks of first 0
+ZZS night.first | deal | Sal | "dealer draws" | at once, began on first or later | things 903 | moves 367 | things then cut 903 | moves then cut 367 | things cut within 8 ticks of first 0
+ZZS night.first | deal | Sal | "puff his cigar" | at once, began on first less one | things 6 | moves 2 | things then cut 6 | moves then cut 2 | things cut within 8 ticks of first 6 | e.g. seed 4 card.4 first 51641 since 51640 cut 51644
+ZZS night.first | discard | Donnie | "ask for cards" | at once, began on first or later | things 990 | moves 400 | things then cut 990 | moves then cut 400 | things cut within 8 ticks of first 0
+ZZS night.first | discard | Sal | "dealer draws" | at once, began on first or later | things 903 | moves 367 | things then cut 903 | moves then cut 367 | things cut within 8 ticks of first 0
+ZZS night.first | discard | Vince | "ask for cards" | at once, began on first or later | things 809 | moves 294 | things then cut 809 | moves then cut 294 | things cut within 8 ticks of first 0
+ZZS night.first | fold | Donnie | "fold" | at once, began on first or later | things 425 | moves 85 | things then cut 425 | moves then cut 85 | things cut within 8 ticks of first 0
+ZZS night.first | fold | Sal | "fold" | at once, began on first or later | things 675 | moves 135 | things then cut 675 | moves then cut 135 | things cut within 8 ticks of first 0
+ZZS night.first | fold | Sal | "idle" | at once, began on first less one | things 5 | moves 1 | things then cut 5 | moves then cut 1 | things cut within 8 ticks of first 5 | e.g. seed 10 card.7 first 23637 since 23636 cut 23640
+ZZS night.first | fold | Vince | "fold" | at once, began on first or later | things 910 | moves 182 | things then cut 910 | moves then cut 182 | things cut within 8 ticks of first 0
+ZZS night.first | gather | Sal | "gather the cards" | by name | things 11778 | moves 410 | things then cut 11778 | moves then cut 410 | things cut within 8 ticks of first 0
+ZZS night.first | pot | Donnie | "pull in the pot" | by name | things 1662 | moves 106 | things then cut 1662 | moves then cut 106 | things cut within 8 ticks of first 0
+ZZS night.first | pot | Sal | "pull in the pot" | by name | things 3592 | moves 202 | things then cut 1828 | moves then cut 101 | things cut within 8 ticks of first 0
+ZZS night.first | pot | Vince | "pull in the pot" | by name | things 1945 | moves 102 | things then cut 1945 | moves then cut 102 | things cut within 8 ticks of first 0
+ZZS night.first | raise | Donnie | "raise" | at once, began on first or later | things 281 | moves 85 | things then cut 281 | moves then cut 85 | things cut within 8 ticks of first 0
+ZZS night.first | raise | Donnie | "top up" | at once, began on first or later | things 24 | moves 6 | things then cut 24 | moves then cut 6 | things cut within 8 ticks of first 0
+ZZS night.first | raise | Sal | "raise" | at once, began on first or later | things 536 | moves 166 | things then cut 536 | moves then cut 166 | things cut within 8 ticks of first 0
+ZZS night.first | raise | Sal | "top up" | at once, began on first or later | things 22 | moves 7 | things then cut 22 | moves then cut 7 | things cut within 8 ticks of first 0
+ZZS night.first | raise | Vince | "raise" | at once, began on first or later | things 380 | moves 107 | things then cut 380 | moves then cut 107 | things cut within 8 ticks of first 0
+ZZS night.first | raise | Vince | "top up" | at once, began on first or later | things 6 | moves 2 | things then cut 6 | moves then cut 2 | things cut within 8 ticks of first 0
+ZZS night.first | take_back | Donnie | "take stacks back" | at once, began on first or later | things 3 | moves 3 | things then cut 3 | moves then cut 3 | things cut within 8 ticks of first 0
+ZZS night.first | take_back | Sal | "take stacks back" | at once, began on first or later | things 2 | moves 2 | things then cut 2 | moves then cut 2 | things cut within 8 ticks of first 0
+ZZS night.first | take_back | Vince | "take stacks back" | at once, began on first or later | things 1 | moves 1 | things then cut 1 | moves then cut 1 | things cut within 8 ticks of first 0
+ZZS night.first | top_up | Donnie | "top up" | at once, began on first or later | things 532 | moves 30 | things then cut 532 | moves then cut 30 | things cut within 8 ticks of first 0
+ZZS night.first | top_up | Sal | "top up" | at once, began on first or later | things 332 | moves 19 | things then cut 332 | moves then cut 19 | things cut within 8 ticks of first 0
+ZZS night.first | top_up | Vince | "top up" | at once, began on first or later | things 249 | moves 14 | things then cut 249 | moves then cut 14 | things cut within 8 ticks of first 0
+ZZS night.first ALL: seeds 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24; stamps 42074
+
+ ✓ |unit| tests/zz_s21count.test.ts (25 tests) 541506ms
+     ✓ seed 1  24086ms
+     ✓ seed 2  14454ms
+     ✓ seed 3  22435ms
+     ✓ seed 4  33098ms
+     ✓ seed 5  21038ms
+     ✓ seed 6  22293ms
+     ✓ seed 7  15686ms
+     ✓ seed 8  23647ms
+     ✓ seed 9  34353ms
+     ✓ seed 10  22790ms
+     ✓ seed 11  7787ms
+     ✓ seed 12  13803ms
+     ✓ seed 13  11128ms
+     ✓ seed 14  5549ms
+     ✓ seed 15  27377ms
+     ✓ seed 16  31945ms
+     ✓ seed 17  37631ms
+     ✓ seed 18  32000ms
+     ✓ seed 19  28217ms
+     ✓ seed 20  31849ms
+     ✓ seed 21  8714ms
+     ✓ seed 22  21331ms
+     ✓ seed 23  20725ms
+     ✓ seed 24  29392ms
+
+ Test Files  1 passed (1)
+      Tests  25 passed (25)
+   Start at  10:43:48
+   Duration  543.93s (transform 1.74s, setup 0ms, import 2.20s, tests 541.51s, environment 0ms)
+
+EXIT 0 END 3:52:52 AM
+after: status 0
