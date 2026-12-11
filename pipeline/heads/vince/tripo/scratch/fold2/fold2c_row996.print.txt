@@ -1,0 +1,33 @@
+fold2c_row996.sh | before: root 1673 MB, /dev/shm 3792 MB, memory available 6977 MB, 9:15:48 AM
+rest_teeth_sum.sh blob e40d573f9979fae92af52d3aae26a2939382a245, 70 lines; its python part lines 17 to 63 -> rt_part.py blob d0201a1f2dc716116e9900e34905b2fbca2e430e; the guarded copy 22 lines, blob 331d58cca0333d54fe3de0bd500a343d8bdd951f
+the copy against the tool, by diff (all of it):
+16,64c16
+---
+> bash /dev/shm/fold2_sheet/fold2_capped.sh /dev/shm/fold2c/rt_part.py || exit 2
+   lines of the tool not in the copy: 49 (the python part and its two fence lines: 49)
+the made file: /dev/shm/fold2c/vince-head.film.glb blob fb14891a608324a3f59630c3269e1ab8516600ac, 9989532 B
+the guarded copy's exit 0 in 6 s | its own print, whole:
+capped: root 1673 MB, /dev/shm 3792 MB, memory 6984 MB free, 9:15:49 AM
+capped: exit 0
+fb14891a608324a3f59630c3269e1ab8516600ac
+b8de1b3f95d5de4ba7b3567688b892013957f8fc
+vitest exit 0
+?? pipeline/mouth/page_weights.mjs
+?? pipeline/mouth/proofb29.mjs
+the log's RT lines, each up to its light count:
+RT film | his resting face | front | light 0
+RT film | his resting face | proofs | light 0
+RT film | no weight at all | front | light 0
+RT film | no weight at all | proofs | light 0
+RT rough | his resting face | front | light 0
+RT rough | his resting face | proofs | light 0
+RT rough | no weight at all | front | light 0
+RT rough | no weight at all | proofs | light 0
+the log's lines with Tests or Test Files or the row's name:
+stdout | tests/zz_rest_teeth_sum.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting fac
+ ✓ |unit| tests/zz_rest_teeth_sum.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting 
+stdout | tests/zz_rest_teeth_sum.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting f
+ ✓ |unit| tests/zz_rest_teeth_sum.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his restin
+ Test Files  1 passed (1)
+      Tests  2 passed | 45 skipped (47)
+after: root 1673 MB, /dev/shm 3792 MB, memory available 6982 MB, 9:15:54 AM | game tree status lines 2, its film ce2108cbbc380eef25c1ad16bf692e433231bf95 | clone status lines 0
