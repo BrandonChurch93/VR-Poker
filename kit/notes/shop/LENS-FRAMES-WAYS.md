@@ -5234,3 +5234,33 @@ TICK 24: the least against glass.You 10.3 mm, by the wrist at (0.2272, 0.8354, 0
 **Limits.** gripOf is not exported, so the grip's point is chosen by the grip's name the hand has after the hold. The system's other gates (a man's own thing, the other hand's hold, the bowl's opening, the slide) are not copied; none is asked for here as I read the file.
 
 **Nothing mended.** Whatever this names stands in the notes as found; the hands' files are not mine.
+
+## 104. As found: the late hold is the system's reach (H4 fell; the thing asked for is moved before its hold). In words, forecast first: the thing asked for over the 900 (10:09 AM MT)
+
+**The read of section 103 as found.** MEASURED (`npx tsx /tmp/fg/lv/cfg/hold9.mts` on 1c6baf8b checked out with no branch, exit 0, 29 s, error file 0 bytes, 241 lines, the tree's status 0 after; run after section 103 was pushed, ed110040). 180 starts, 160 held, 20 never held.
+
+- H1 MET, the tool's control: the copy's first tick in reach from the phases' hold tick on is the tick the world's hand holds in 160 of 160 held (151 of 151 and 9 of 9), with either read of the thing.
+- H2 MET: 9 late, 151 on the phases' tick.
+- H3 MET: in the 9, on the phases' hold tick the grip point is out of reach in 9 of 9, 42.3 to 54.7 mm against T.grabReachM 42.0 mm; in the 151 it is in reach in 151 of 151 (-6.0 to 41.4 mm). The grip is "pinch" in all 160.
+- H4 FELL, both halves: the thing asked for lies over 1 mm from where it lay at the asking on the phases' hold tick in 2 of the 9 (forecast at least 7) and in 130 of the 151 (forecast under 20).
+- The 8 darts (seeds 11, 26, 40, 50, 54, 57, 79, 85): the dart 0.0 to 0.6 mm from its place in 7, 21.3 mm in seed 57; the hold comes 1 to 3 ticks on, as the hand closes in during the script's holding phase.
+- The bottle rocket, left hand, seed 66: the rocket 62.9 mm from its place, at rest; the reach reads 42.9 to 43.2 mm on ticks 40 to 54, 42.4 on tick 55, 41.7 on tick 56, when it is held.
+- THE THING ASKED FOR before its hold, on the phases' hold tick, at rest in all 160: the bottle rocket in the left hand 26.0 to 62.9 mm from where it lay at the asking in 82 of 82 held; the dart in the right hand over 1 mm (3.4 to 21.3 mm) in 50 of 78 held.
+- This was outside the whole measure: tests/shop.takemoves.print.ts leaves the thing asked for out of its read (line 154). Found; not called a fault; no bar set on it.
+
+**So the last UNKNOWN of section 97 closes in part.** MEASURED: the world's hold is the first tick the grip point is within the system's reach, and in the 9 that is after the phases' tick. UNKNOWN still: why the grip point stands 42.3 to 54.7 mm off an unmoved dart at the reach's end in 7 starts; by what and on which tick the thing asked for is moved before its hold; how many starts of the other kinds and hands show it.
+
+**One more read, read-only, on 1c6baf8b, in words before it runs:** `npx tsx /tmp/fg/lv/cfg/asked.mts`, my 900 starts. For each: the tick the thing asked for first lies over 0.01 mm from where it lay at the asking, before its hold; whether the table's pushWith on a copy of it names it on that tick or the tick before (as bottle29.mts read the bottle); whether the game's own record of a hit is new on it on that tick; how far it lies from its place at the end of the tick before its hold, or at the read's end if never held; and on the phases' hold tick that distance again and the pinch point's place from the thing, flat and up, the pinch point set on the wrist as it stood at the end of the tick before. No src line, no row, no bar; the tree's status 0 after.
+
+**Forecast.**
+
+- A1, THE CONTROL OF THE TOOL, good trust: held 848 of 900; held later than the phases' tick in 9 (darts right 8, rocket left 1); over 1 mm on the phases' hold tick in 82 of 82 for the rocket in the left hand and 50 of 78 for the darts in the right, as hold9.mts printed. If not, the tool is in doubt; said at once.
+- A2, medium trust: in the starts in which the thing asked for moves before its hold, the table's push names it on the tick it first moves or the tick before in at least 9 of 10.
+- A3, low trust: over all kinds and hands the thing asked for lies over 1 mm from its place at the end of the tick before its hold in at least 300 of the 848 held.
+- A4, low trust: for the darts in the right hand, the pinch point at the reach's end stands higher over the dart in the 8 late starts than in the 70 others: the least "up" of the 8 is above the greatest of the 70.
+
+**Limits.** pushWith on a copy says the hand's push would name the thing alone on the table; it is the read bottle29.mts used and its control there held (151 of 151). A thing moved by the hand's push and by another thing on one tick is counted under the push.
+
+**Nothing mended.** The hands' and the table's files are not mine.
+
+**Reds by name, unchanged:** the seam row at 2 of 180, the three overframe rows, flareglow (c), P15 on both tiers; on scratch only, the four bottle rows.
