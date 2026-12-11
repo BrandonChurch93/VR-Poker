@@ -1,0 +1,80 @@
+B6393 (1): THE ONE NEXT READ THE SECOND TABLE'S BUILDER WOULD MAKE, WITH ITS FORECAST. NOT RUN.
+Written 12:01:25 PM MT, Dec 11 2026, by the second table's builder. A paper: no src line, no test, no bar is changed by
+it; nothing is named, offered, placed or laid by it. My last mail (6:25:47 PM, Dec 9) named no next read ("nothing
+drawn, nothing built; heartbeats"), so by B6393 (1) this is the read on paper, pushed without running it.
+
+1. THE READ
+   The pot's stacks at rest hidden by half or more under Sal's hand and forearm, ON SEED 1987, by the probe of my
+   print of 3:34 PM Dec 9 (B5416 (4)) UNCHANGED. It is the one measure of the two the lead weighs for a bar on the
+   pot under a hand (B5534: "which measure a bar for the pot under a hand stands on is not ruled yet") that is read
+   on ONE seed only. The other measure, the hand's outline, is read on seeds 2 and 1987 (prints e8d9dc9b, f0e56d18).
+   Tree: 81b224a50209800f7904fcb3a3b79527220c65d8 detached, 0 changes (the tree of both hand reads).
+   Probe: /home/user/probes/zz_handcover.test.ts, sha256
+   8f8793dac165b15f62803526d2dbf1eb5ac584741a515c09b2b3ddf593449745 (in this branch as zz_handcover.test.ts.txt),
+   untracked beside the tree while it runs, taken out again.
+   Command, whole: /tmp/probe.sh zz_handcover /home/user/prints/b6393.handcover.s1987.raw.txt ZZ_SEED=1987
+   which runs: ZZ_SEED=1987 NO_COLOR=1 npx vitest run --project unit tests/zz_handcover.test.ts
+   One process, nothing beside it, free memory read first (not under 1,500 MB). Rough, the three men built and
+   drawn before the table on every tick, night.first to its end by the made-up player.
+
+2. WHAT IS HELD ALREADY (MEASURED by me, NOT CAST by the first table; the commands are in the prints named)
+   Seed 2, zz_handcover, 81b224a5, 3:28:47 to 3:32:20 PM Dec 9, 212.50 s (b5416.handcover.print.txt):
+     Sal's hand over the pot's disc 1,328 ticks in 31 visits; Vince 0; Donnie 0.
+     Stacks at rest hidden by half or more of their top: from the eyes 6 at once at the most (of 34 at rest,
+     tick 15152); from above 13 at the most (of 34, tick 15148); ticks with 5 or more hidden from the eyes 4;
+     visits with 5 or more hidden on some tick 1 of 31; visits with 1 or more 3 of 31.
+     A roll standing on the felt: at the disc's middle hidden 0.109 at the most; under the hand 0.500 at the
+     most, 0.5 or more on 4 ticks in 1 of 31 visits.
+   Seed 1987, zz_handoutline (the same reading of "over the pot"), 81b224a5, 6:18:00 to 6:24:18 PM Dec 9,
+   376.59 s (b5534.print.txt): Sal's hand over the disc 2,456 ticks in 54 visits; Vince 0; Donnie 0; disc under
+   hand and forearm from above 144.1 cm2 at the most (tick 19736), from the eyes 5.6 cm2 (tick 30028).
+   Seed 1987's pots, from my read of the pot trial (b5513.2.potbars.cmp.s1987.txt): 16 pushes of a pot going
+   alone, 36 pieces in the largest (seed 2: 6 pushes, 34 in the largest).
+
+3. THE FORECAST (mine, written before the run; STATED, not measured)
+   a. Certain, because the outline probe read them with the same code on the same tree and seed: Sal only,
+      2,456 ticks in 54 visits; Vince 0, Donnie 0; the disc under hand and forearm 144.1 cm2 from above
+      (tick 19736) and 5.6 cm2 from the eyes (tick 30028). A difference in any of these is a RED NOT FORECAST.
+   b. Stacks at rest hidden by half or more FROM ABOVE, at once: 13 to 16 at the most (more of the disc is
+      under the arm than on seed 2: 144.1 against 129.3 cm2).
+   c. Stacks at rest hidden by half or more FROM THE EYES, at once: 3 to 8 at the most. Visits with 5 or more
+      hidden on some tick: 0 to 3 of 54. Ticks with 5 or more hidden: 0 to 20. Visits with 1 or more: 2 to 8.
+      Why not a narrower word: on seed 2 the whole count came from ONE visit (ticks 15148 to 15152) in which
+      the arm lay low over a heap of 34; seed 1987 has more and larger pots but the eyes' cover of the felt
+      there is smaller (5.6 against 22.8 cm2), and a stack is judged at its own height, not at the felt.
+   d. A roll standing on the felt: at the disc's middle under 0.5 on every tick; under the hand 0.4 to 0.6 at
+      the most, 0.5 or more in 0 to 3 of 54 visits.
+   e. The run: exit 0, 375 to 440 s (the outline probe took 376.59 s there; on seed 2 this probe took
+      212.50 s against the outline probe's 208.45 s). Headset: UNKNOWN.
+   OUTSIDE THE FORECAST, to be mailed at once as a red not forecast: a. broken; 9 or more hidden from the eyes
+   at once; 5 or more hidden from the eyes in 4 or more visits; the run not exit 0 or over 15 minutes.
+
+4. WHAT THE READ WOULD AND WOULD NOT SAY
+   WOULD: whether "five stacks at rest are behind the hand from the player's eyes" is as rare on a second
+   seed as on seed 2 (1 of 31 visits), so the doubt written under N3 (struck as a bar by B5513 (3)) and the
+   count N4 leans on ("five at a time") stand on two seeds and not one.
+   WOULD NOT: read the player's own hand (not in the scene); read the hand's whole outline as thrown from the
+   eyes (my grid cut it off; that needs the probe changed and is a second read, not this one); say what a
+   reader sees; build, name or place anything.
+
+5. A CORRECTION OF MY OWN WORDS, found while writing this (MEASURED, git only, no draw)
+   My mails of 6:08, 6:18, 6:24 and 6:25 PM Dec 9 said the red I hold in tests/table.loosesteps and
+   tests/table.fansteps is "on my own unnamed branch 3eaf5724, where the rows carry the fan's bars I wrote".
+   The second half of that is WRONG. Read now:
+     git diff --stat ab14c7dc 3eaf5724  ->  two files of words only (fan-fourth-form.BARS.md,
+       fan-narrow-form.BARS.md); no test and no src line.
+     git diff --quiet aef3b018 3eaf5724 -- tests/table.loosesteps.test.ts  ->  THE SAME; and the same for
+       tests/table.fansteps.test.ts.
+     git merge-base --is-ancestor ab14c7dc aef3b018  ->  NOT an ancestor (nor of b9900872, 34cd2458);
+       git rev-list --count b9900872..ab14c7dc  ->  1,563; git rev-list --count 3eaf5724..b9900872  ->  2
+       (the two turnshort commits); their common base is 26d2d379.
+   So the rows are the SAME FILES on both trees. They are red (2 steps over 60 mm against 0) on the code of
+   ab14c7dc, which is the joined line's code of Dec 9 that my fan forms stand on, and green on the pot
+   trial's line aef3b018, which is the table's own line (26d2d379 and two commits) and holds none of the
+   joined line's 1,563 commits. The joiner's mail of 11:20 AM Dec 10 says the same two rows are red on the
+   joined tip (2 against 0, MEASURED by him on bfa3d3fa, STATED to me). So "red on the line" in my mails of
+   5:38 to 5:50 PM Dec 9 was true of the joined line's code and false of the pot trial's line; and the cause
+   I gave at 6:08 PM was not read and is false.
+   WHAT FOLLOWS FOR THE POT TRIAL, by name: its bar 4's second half was read by me only on the table's own
+   line, where both rows are green (0 and 0). On the joined line's code, where the rows are red with 2, the
+   trial is NOT READ by anyone I know of: it is not laid there, and laying it is not mine to do on this word.
