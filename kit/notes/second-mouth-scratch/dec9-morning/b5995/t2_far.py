@@ -9,11 +9,15 @@ where the piece shows" (which only a draw gives): at a px's middle, of the trian
 nearer than the nearest of the teeth and than the nearest of the skin (skin points only), and that skin lies under 50 mm behind. The box: the
 row's own class px and the moved point's px, 15 px more each way (ticks 40 and 125, where the row has none: the point's px, 20 px each way).
 Check printed: how many of the row's own class px my rule finds on the base, and how many more px the box holds.
-THE NEAR EYES (as t2_sweep.py's third part): the base's four kept stills' records; px in a box of 20 px each way about the point where SKIN is the
-nearest facing triangle on the base and a triangle that holds the moved point is the nearest after the move. The teeth are not laid there.
+THE NEAR EYES: the base's four kept stills' records; a box of 20 px each way about the point, read at 16 places a px (4 x 4, each at its cell's
+middle), since the thing looked for is a thin triangle that px middles miss. A place is TAKEN when skin is the nearest triangle facing the eye on
+the base and a triangle that holds the moved point is the nearest facing the eye after the move. Printed: the px with one taken place or more
+(touched), and the taken places in sixteenths of a px. The facing is taken from the skin itself, as the row does (t2_which.py and t2_sweep.py
+had it the wrong way round: PUT_RIGHT.facing.txt). The teeth are not laid there. A check line prints the px the closed part's own move touches
+at the first near eye, to set beside the 13 px that differ in the stills.
 THE MOVES: each named point alone, laid 0.5, 1, 2, 3, 4 mm along the head's own axes (x to his left, y up, z to his front), both ways, and along
 the closed part's line (the part glb's place of 6714 less the base's). One line a move. Last: the moves that take px from the class at ticks 71 and
-100, lay no class px at ticks 40 and 125, and take no more than 1 px from the skin at each near eye."""
+100, lay no class px at ticks 40 and 125, lay no new class px in any box, and touch no more than 1 px at each near eye."""
 import json, sys, base64, numpy as np
 sys.path.insert(0, sys.argv[1]); import glbio
 g, b = glbio.load(sys.argv[2]); D = glbio.read_draw(g, b, 'head'); P0 = D['attrs']['POSITION'].astype(float); T = D['idx'].reshape(-1, 3).astype(int)
@@ -31,19 +35,22 @@ def eyeof(eye, aim, fov, W, H):
     def px(Q):
         d = Q - eye; z = d @ f; return np.c_[W / 2 + (d @ r) / z / t * (H / 2), H / 2 - (d @ u) / z / t * (H / 2), z]
     return px
-def nearest(S, I, K, box, sign):
-    """per px of the box: nearest facing triangle's depth and number for each kind in K's values; returns dict kind -> (z, tri) arrays"""
+def nearest(S, I, K, box, sign, G=1):
+    """per place of the box (G x G places a px, each at its cell's middle): the nearest triangle that faces the eye, its depth and number, for each kind in K"""
     x0, y0, x1, y1 = box; A, B, C = S[I[:, 0]], S[I[:, 1]], S[I[:, 2]]; lo = np.minimum(np.minimum(A, B), C); hi = np.maximum(np.maximum(A, B), C)
     area = (B[:, 0] - A[:, 0]) * (C[:, 1] - A[:, 1]) - (B[:, 1] - A[:, 1]) * (C[:, 0] - A[:, 0])
     ok = np.flatnonzero((area * sign > 1e-12) & (hi[:, 0] >= x0) & (lo[:, 0] <= x1 + 1) & (hi[:, 1] >= y0) & (lo[:, 1] <= y1 + 1))
-    h, w = y1 - y0 + 1, x1 - x0 + 1; out = {k: (np.full((h, w), 1e9), np.full((h, w), -1, int)) for k in set(K.tolist())}
-    X, Y = np.meshgrid(np.arange(x0, x1 + 1) + .5, np.arange(y0, y1 + 1) + .5)
+    h, w = (y1 - y0 + 1) * G, (x1 - x0 + 1) * G; out = {k: (np.full((h, w), 1e9), np.full((h, w), -1, int)) for k in set(K.tolist())}
     for k in ok:
         a, bb, c = A[k], B[k], C[k]
+        jx0 = max(int(np.floor((lo[k, 0] - x0) * G)), 0); jx1 = min(int(np.ceil((hi[k, 0] - x0) * G)), w - 1); jy0 = max(int(np.floor((lo[k, 1] - y0) * G)), 0); jy1 = min(int(np.ceil((hi[k, 1] - y0) * G)), h - 1)
+        if jx1 < jx0 or jy1 < jy0: continue
+        X, Y = np.meshgrid(x0 + (np.arange(jx0, jx1 + 1) + .5) / G, y0 + (np.arange(jy0, jy1 + 1) + .5) / G)
         w0 = ((bb[0] - X) * (c[1] - Y) - (bb[1] - Y) * (c[0] - X)) / area[k]; w1 = ((c[0] - X) * (a[1] - Y) - (c[1] - Y) * (a[0] - X)) / area[k]; w2 = 1 - w0 - w1
         ins = (w0 >= 0) & (w1 >= 0) & (w2 >= 0)
         if not ins.any(): continue
-        zz = np.where(ins, 1 / (w0 / a[2] + w1 / bb[2] + w2 / c[2]), 1e9); zb, tb = out[K[k]]; better = zz < zb; zb[better] = zz[better]; tb[better] = k
+        zz = np.where(ins, 1 / (w0 / a[2] + w1 / bb[2] + w2 / c[2]), 1e9); zb, tb = out[int(K[k])]; sl = (slice(jy0, jy1 + 1), slice(jx0, jx1 + 1)); better = zz < zb[sl]
+        zb[sl] = np.where(better, zz, zb[sl]); tb[sl] = np.where(better, k, tb[sl])
     return out
 def signof(S, mid):
     A, B, C = S[T[:, 0]], S[T[:, 1]], S[T[:, 2]]; area = (B[:, 0] - A[:, 0]) * (C[:, 1] - A[:, 1]) - (B[:, 1] - A[:, 1]) * (C[:, 0] - A[:, 0])
@@ -74,11 +81,12 @@ for rp in nears:
     px = eyeof(np.array(R['camera']['placeM'], float), np.array(R['camera']['aimM'], float), R['camera']['fovDeg'], pw, ph)
     Wd = (np.c_[shaped(R['face']['shapes']), np.ones(len(P0))] @ Wm.T)[:, :3]
     NEAR.append(dict(name='%s at %s' % (R['face'].get('name'), R['camera']['fovDeg']), px=px, W=Wd, M=Wm[:3, :3], sign=signof(px(Wd), px(Wd[6714:6715])[0, :2])))
-allk = np.zeros(len(T), int)
+allk = np.zeros(len(T), int); G = 4
 def neartaken(N, Wd, p, box, base):
-    o = nearest(N['px'](Wd), T, allk, box, N['sign'])[0][1]; own = (T == p).any(1); isown = (o >= 0) & own[np.clip(o, 0, None)]; return int((isown & base).sum())
+    o = nearest(N['px'](Wd), T, allk, box, N['sign'], G)[0][1]; own = (T == p).any(1); m = (o >= 0) & own[np.clip(o, 0, None)] & base
+    return int(m.sum()), m.reshape(m.shape[0] // G, G, m.shape[1] // G, G).any(axis=(1, 3))
 def nearbase(N, p):
-    c = N['px'](N['W'][p:p + 1])[0]; box = (int(c[0]) - 20, int(c[1]) - 20, int(c[0]) + 20, int(c[1]) + 20); o = nearest(N['px'](N['W']), T, allk, box, N['sign'])[0][1]
+    c = N['px'](N['W'][p:p + 1])[0]; box = (int(c[0]) - 20, int(c[1]) - 20, int(c[0]) + 20, int(c[1]) + 20); o = nearest(N['px'](N['W']), T, allk, box, N['sign'], G)[0][1]
     return box, (o >= 0) & (kind[np.clip(o, 0, None)] == 2)
 dirs = [('to his left', [1, 0, 0]), ('to his right', [-1, 0, 0]), ('up', [0, 1, 0]), ('down', [0, -1, 0]), ('to the front', [0, 0, 1]), ('back', [0, 0, -1]), ('the part\'s line', line)]
 stands = []
@@ -92,11 +100,12 @@ for p in points:
             fc = {}
             for t, F in FAR.items():
                 Wd = F['W'].copy(); Wd[p] += F['M'] @ (dv * mm / 1000); fc[t] = farclass(F, Wd, fb[t])
-            nt = []
+            nt = []; n16 = []
             for N, (box, base) in zip(NEAR, nb):
-                Wd = N['W'].copy(); Wd[p] += N['M'] @ (dv * mm / 1000); nt.append(neartaken(N, Wd, p, box, base))
-            ok = len(fc[71]) < len(f0[71]) and len(fc[100]) < len(f0[100]) and len(fc[40]) <= len(f0[40]) and len(fc[125]) <= len(f0[125]) and max(nt) <= 1
+                Wd = N['W'].copy(); Wd[p] += N['M'] @ (dv * mm / 1000); ns_, tm = neartaken(N, Wd, p, box, base); nt.append(int(tm.sum())); n16.append(ns_)
+                if p == 6714 and dn.startswith('the part') and mm == 4 and N is NEAR[0]: ys, xs = np.nonzero(tm); print('   CHECK, the closed part\'s own move at the first near eye: the px touched:', ' '.join('%d,%d' % (x + box[0], y + box[1]) for y, x in zip(ys, xs)))
+            ok = len(fc[71]) < len(f0[71]) and len(fc[100]) < len(f0[100]) and not any(fc[t] - f0[t] for t in FAR) and max(nt) <= 1
             if ok: stands.append((p, dn, mm, len(fc[71]), len(fc[100]), nt))
-            print('   %-16s %3.1f mm: class px at 40, 71, 100, 125: %2d %2d %2d %2d (new against the base %d %d %d %d); taken from the skin at the near eyes: %s%s' % (dn, mm, *(len(fc[t]) for t in FAR), *(len(fc[t] - f0[t]) for t in FAR), ' '.join(str(v) for v in nt), '  <- stands' if ok else ''))
+            print('   %-16s %3.1f mm: class px at 40, 71, 100, 125: %2d %2d %2d %2d (new against the base %d %d %d %d); of the row\'s own class px left at 71 and 100: %d of %d, %d of %d; near eyes, px touched (sixteenths of a px taken from the skin): %s%s' % (dn, mm, *(len(fc[t]) for t in FAR), *(len(fc[t] - f0[t]) for t in FAR), len(set(FAR[71]['rows']) & fc[71]), len(FAR[71]['rows']), len(set(FAR[100]['rows']) & fc[100]), len(FAR[100]['rows']), ' '.join('%d (%d)' % (v, q) for v, q in zip(nt, n16)), '  <- stands' if ok else ''))
 print('THE MOVES THAT STAND (%d): %s' % (len(stands), '; '.join('point %d %s %.1f mm (class %d and %d px left at ticks 71 and 100; near eyes %s)' % (p, dn, mm, a, c, ' '.join(map(str, nt))) for p, dn, mm, a, c, nt in stands) or 'none'))
 print('the near eyes, in their order:', '; '.join(N['name'] for N in NEAR))
