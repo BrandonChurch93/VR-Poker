@@ -1,0 +1,42 @@
+445,362 at tick 71: what stands at the px's middle. By files, the kept record of the page's own pose; no bar; no draw.
+Written at 9:36:38 PM MT Dec 10. Disk 3210 MB. Words and tool first: a7795dba. Nothing made, carried, placed or named. No bar moved.
+RED FIRST
+1. Line 4 stays NOT MET; wr2's near-class row at tick 71 stays red at 1 px (445,362). No bar moves, no test is changed.
+2. A THING OF MY OWN FILE, on none of my lists: pipeline/mouth/piece_before_skin.py (mine, read as it lies at bcbbbe7c) takes "the
+   nearest" from the triangles that FACE the eye only. A skin triangle with its back to the eye that lies BEFORE the piece is left
+   out, though by my reading the page draws it. At 445,362 that is what happens (below).
+3. Read on the BASE's kept record; wr2's was not kept. wr2's own log names the same px, the same triangle 11811 and the same 1.15 mm.
+4. "Drawn by the page" (an all-skin triangle either way, any other only facing) is my reading, as dots17 laid it; it gave the still's
+   list to 1 px of 15,995 and it gives the control below.
+MEASURED (python3 -B t2_mid29.py /tmp/l17/far_keep/rough.pose.on.71.json 445,362 454,372):
+ 445,362, its middle, nearest first: skin 1091 with its BACK to the eye; the piece's 11811 2.374 mm behind it; the skin's front 6379
+  3.524 mm behind it (1.150 mm behind 11811, the row's own number). The nearest the page draws there: skin 1091. (a) as worded: it holds.
+ 454,372, the control: the piece's 11817 nearest and drawn; a skin's back 3772 0.123 mm behind it. (b) as worded: it holds.
+ The lists with the samples off: 454,372 in, 445,362 not in (/tmp/l17/far_keep/rough.pose.off.71.json), as the two reads say.
+IN WORDS: at 445,362 the piece does not hold the px's middle: skin lies before it. The px is in the still's list by one sample
+ (the swiftshader's turned read; Mesa's does not draw it), and the near-class rule then reads the middle with that skin's back left out.
+ So wr2's one near-class px stands on two things, neither a shape of the piece's before the skin as a draw shows it: the software
+ GL's sampling, and my tool's rule at the middle.
+ON PAPER, words only, for the lead to rule; I change no file:
+ (v) the near-class row could take "the nearest" from what the page draws (the skin's backs with it). Then a px whose middle skin
+     holds is not counted. What it would cost: UNKNOWN until read; on the base the 14 px on 11816 and 11817 would stay (454,372 does).
+ (vi) or the row could count on the list with the samples off, which the file prints beside already: the base 13 and 7, wr2 0 and 0.
+THE PRINT
+px 445,362, its middle: 7 triangles cover it
+   head         1091  skin  parts [0, 0, 0]  its back to the eye  drawn by the page  0.000 mm behind the nearest  (least weight 0.2506)
+   head        11811  piece parts [5, 5, 5]  faces the eye  drawn by the page  2.374 mm behind the nearest  (least weight 0.0624)
+   head         6379  skin  parts [0, 0, 0]  faces the eye  drawn by the page  3.524 mm behind the nearest  (least weight 0.2786)
+   head        11733  piece parts [5, 5, 5]  its back to the eye  not drawn  8.182 mm behind the nearest  (least weight 0.0779)
+   head        11761  piece parts [5, 5, 5]  faces the eye  drawn by the page  19.430 mm behind the nearest  (least weight 0.1099)
+   head         1741  skin  parts [0, 0, 0]  its back to the eye  drawn by the page  169.383 mm behind the nearest  (least weight 0.0352)
+   head         9331  piece parts [6, 6, 6]  its back to the eye  not drawn  228.506 mm behind the nearest  (least weight 0.0090)
+   the nearest that the page draws: head 1091, skin, its back
+px 454,372, its middle: 7 triangles cover it
+   head        11817  piece parts [5, 5, 5]  faces the eye  drawn by the page  0.000 mm behind the nearest  (least weight 0.1164)
+   head         3772  skin  parts [0, 0, 0]  its back to the eye  drawn by the page  0.123 mm behind the nearest  (least weight 0.0768)
+   head        11818  piece parts [5, 5, 5]  its back to the eye  not drawn  1.455 mm behind the nearest  (least weight 0.0407)
+   head         3882  skin  parts [0, 0, 0]  faces the eye  drawn by the page  3.545 mm behind the nearest  (least weight 0.1829)
+   head        11764  piece parts [5, 5, 5]  faces the eye  drawn by the page  19.181 mm behind the nearest  (least weight 0.0830)
+   head         1741  skin  parts [0, 0, 0]  its back to the eye  drawn by the page  169.024 mm behind the nearest  (least weight 0.0332)
+   head         9405  piece parts [6, 6, 6]  its back to the eye  not drawn  239.576 mm behind the nearest  (least weight 0.0589)
+   the nearest that the page draws: head 11817, piece

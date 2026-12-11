@@ -41,3 +41,8 @@ ADDED (9:28:43 PM MT; b6025/glslope.out): the signs read in the source were run 
  Mesa's draws neither (0, 0) and is not blind (32 of 32 on strips before the sheet). So a fourth thing the test could do, words only:
  (iv) print beside line 4's row whether the GL it ran on turns a sample's depth over in x, by such a blank-page strip (yes on this
  swiftshader, no on Mesa's): a print, no bar, so a reader sees on which kind of GL the count was taken. I change no test.
+ADDED (9:36:38 PM MT; b6025/mid29.out, b6025/twin28.out): the near-class row (not line 4's dots row, the one beside it). wr2's one px,
+ 445,362 at tick 71: at its middle a skin triangle with its back to the eye lies 2.374 mm before the piece's 11811; my tool
+ piece_before_skin.py leaves backs out of "the nearest". The px is in the list by one sample on the swiftshader; Mesa's does not
+ draw it on the base. Words only: (v) "the nearest" taken from what the page draws; or (vi) the count on the samples-off list, which
+ the file prints beside already (the base 13 and 7; wr2 0 and 0). I change no file.
