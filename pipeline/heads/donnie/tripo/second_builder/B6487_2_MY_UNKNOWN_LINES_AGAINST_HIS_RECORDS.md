@@ -864,3 +864,16 @@ shape of that face is not parted). By tool the counts become:
 answered 8; in part 8; the lead's or his 3; a read not run 1
 (No. 21); no record could hold 1; in all 21.
 Forecasts in all: 155 cells, 48 not held, 2 not judged.
+
+### No. 19: whether the box lies on his lips (4:37 PM MT)
+
+By a line of my own, NOT a committed reader, so no number of
+record: his file as placed and my rough 0ede6f9a share a frame
+(both reach z 58 mm at the foremost; the rough's file is in
+metres). Down the middle of his file the foremost z by height:
+nose's tip near y -55 to -40 (57.9), 40.1 near y -85, 34.5 near
+y -115. So the lips' box (y -110 to -70) lies over his lips and
+chin's top, and the box at y 25 to 55 lies on the forehead. His
+file is wider than the head (x -263.5 to 265.8 mm): it holds
+shoulders. The reader takes the foremost as the largest z; the
+face looks to +z in both files.
