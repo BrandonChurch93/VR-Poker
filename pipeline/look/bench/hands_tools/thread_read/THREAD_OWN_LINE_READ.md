@@ -82,3 +82,35 @@ brings all eight sides to the copies' nor leaves the top where it was.
   is another measure; it is not touched or judged here.
 - Why the dark lies twice as far from the top in W on ours.
 - The stretches other than the middles; frames other than 400; a tracked hand.
+
+## The form of a row and of the dark beside it, added 19:27 MT (row_prof.py; no picture opened: from this read's profiles)
+
+Each row's profile across (0.5 px steps from its top), the copies' at their tops on the hem's walk, ours on the own
+line as laid. The thread: the width of the red less blue at half its height over the cloth's. The dark: where the
+luma is least within 0.035 W of the top on each side, and how deep. Given in px, in W and as a share of the twin
+rows' gap in the same still, which does not hang on how the cuff is seen. Print: `t_row_prof.txt`.
+
+A slip in my 7:19 PM line to the lead: it named the script's trough "0.8075 at its deepest". That sum was mended at
+6:08 PM (the trough is nil at the row's middle and greatest 0.0029 of v to its side, where the colour is multiplied
+by 0.886 in linear light). This read's own sum gives the same 0.00292 of v and 0.886.
+
+| | the twin rows' gap | the thread's width | the dark's least, from the top | how deep |
+|---|---|---|---|---|
+| the copies' eight rows | 21.8 to 22.3 px, 0.070 to 0.075 W | 4.1 to 6.7 px, 0.013 to 0.021 W, 0.18 to 0.30 of the gap | 1.5 to 3.5 px, 0.005 to 0.011 W, 0.07 to 0.16 of the gap | 0.67 to 0.90, one side 1.01 |
+| ours' eight rows, own line | 15.3 to 18.7 px, 0.068 to 0.083 W | 3.1 to 3.6 px, 0.014 to 0.016 W, 0.17 to 0.22 of the gap | 2.0 to 7.5 px, 0.009 to 0.033 W, 0.11 to 0.47 of the gap | 0.79 to 0.92 |
+| ours by file, laid by the gap | 0.02576 of v | 0.00423 of v, 0.164 of the gap, 2.5 to 3.1 px | 0.00292 of v, 0.113 of the gap, 1.7 to 2.1 px | 0.886 in linear light |
+
+- On the copies' hem sides the dark's least lies 1.5 to 2.5 px from the top, 0.07 to 0.11 of the gap, on all eight
+  rows, and the thread is 0.18 to 0.30 of the gap wide: the dark lies at or inside the half width of the red. The
+  red goes on where the luma has already fallen.
+- On ours the script lays the trough outside the thread's band (it is multiplied by 1 less the band), deepest 0.113
+  of the gap from the middle; in the still ours' first rows read it 0.13 to 0.20 of the gap off (2.5 to 3.0 px) and
+  the second rows 0.11 to 0.47 (2.0 to 7.5 px; the furthest is a wider dark, not the trough).
+- Ours' thread reads 3.1 to 3.6 px wide where the file's sum lays 2.5 to 3.1 px, and narrower than the copies' in px
+  (4.1 to 6.7) and in the gap's share on six of eight.
+- So three things differ by number in the row's form, the first two also in section "What it reads": the top is
+  paler over the cloth (1.19 to 1.33 against 1.00 to 1.11), the dark is shallower (0.79 to 0.92 against 0.67 to
+  0.90), and the dark lies outside the thread on ours where on the copies it lies at the thread's own flank.
+
+UNKNOWN: whether the copies' dark flank is the thread's own round side in shade, a cast shade or paint (no model of
+theirs); what the same read gives on the other stretches and frames; a tracked hand.

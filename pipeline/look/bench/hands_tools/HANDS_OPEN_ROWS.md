@@ -403,3 +403,11 @@ measured again for this page.
 - The dark beside the rows (red, no bar), with the smear out: ours' lesser side 0.81 to 0.92 against 0.69 to 0.79 on
   seven of the copies' eight rows. At the 6:08 PM page's depth 1.20 it reads 0.71 to 0.86 on the own line and the
   top 1.27 to 1.41. No build.
+
+## Added 19:27 MT (no row above is taken away)
+
+- The trough's sum, said again: the 17:44 section's "0.8075 at its deepest" was mended at 18:08 (0.886 in linear
+  light, the trough greatest 0.0029 of v from the row's middle); the 17:44 line stands as written and is wrong.
+- The dark beside the rows (red, no bar), its place: on the copies' eight rows the dark's least lies 0.07 to 0.16 of
+  the twin rows' gap from the top, at or inside the thread's half width (thread 0.18 to 0.30 of the gap); on ours
+  0.11 to 0.47, outside the thread (0.17 to 0.22), as the script lays it (0.113 by file). No build.

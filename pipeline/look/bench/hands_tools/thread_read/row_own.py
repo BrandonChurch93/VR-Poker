@@ -11,7 +11,9 @@ along the hem's line, of rows that do not run with it.
 For each, as hem_rows.py reads it (luma: the median along the stretch; red less blue: the upper quartile along it, 1 px blur): luma at the
 row's top over the cuff's recorded luma, red less blue at the top, the least luma within 0.020 W on each side and how
 far off, in steps of 0.005 W. And column by column, with no median along the line: the row's own red less blue (the most within 0.0075 W of
-the top) at the 10th, 50th and 90th of 100 columns, beside the cloth's (0.030 to 0.050 W off the row, both sides)."""
+the top) at the 10th, 50th and 90th of 100 columns, beside the cloth's (0.030 to 0.050 W off the row, both sides).
+With ROW_OWN_DUMP=FILE each read's profile across the row (0.5 px steps from its top, + toward the hem) is written there for row_prof.py,
+with the twin rows' gap in px (the control: the recorded places' difference; the own lines: the least way between the two lines)."""
 import json, re, sys
 import numpy as np
 from PIL import Image
@@ -47,8 +49,9 @@ def say(tag, t, SL, SR, at, W, cuff, side, fixed=False):
     near = np.abs(t - top) <= 0.0075 * W; own = SR[near].max(axis=0); off = (np.abs(t - top) >= 0.030 * W) & (np.abs(t - top) <= 0.050 * W); cl = np.median(SR[off])
     q = np.percentile(own, [10, 50, 90])
     print('  %-34s %3d px | top %.2f, red less blue %+3.0f | hem side least %.2f at %.3f W off | far side least %.2f at %.3f W off | by columns: %+3.0f, %+3.0f, %+3.0f; the cloth %+3.0f' % (tag, SL.shape[1], lu(0) / cuff, np.interp(top, t, pr), lu(side * hs) / cuff, hs * 0.005, lu(-side * fs) / cuff, fs * 0.005, q[0], q[1], q[2], cl))
+    DUMP.append(dict(tag=tag.strip(), W=W, cuff=cuff, side=side, t=[round(float(v), 2) for v in (t - top) * side], lu=[round(float(v), 4) for v in pl / cuff], rb=[round(float(v), 2) for v in pr], cloth=float(cl), px=int(SL.shape[1])))
     return top
-rec = {}; cuffs = {}; seg = open(T + '/t_thr_seg_rows.txt').read().splitlines()
+DUMP = []; rec = {}; cuffs = {}; seg = open(T + '/t_thr_seg_rows.txt').read().splitlines()
 for i, l in enumerate(seg):
     if 'px of edge' in l and ', middle' in l:
         name = l.split(':')[0]; cuffs[name] = float(re.search(r'cuff lum ([\d.]+)', l).group(1)); w = sorted(set(float(x) for x in re.findall(r'= ([\d.]+) W in', seg[i + 1]))); rb = [float(x) for x in seg[i + 2].split()[1:]]
@@ -63,11 +66,13 @@ Rr = '1603,1228.0;1630,1207.0;1657,1195.0;1684,1181.0;1712,1177.0;1739,1178.0;17
 for tier in ('rough', 'film'):
     for sd, p in (('left', Lh), ('right', Rr)): jobs.append(((sys.argv[1] % tier) if len(sys.argv) > 1 else '%s/of_%s/as_it_stands.png' % (T, tier), 'ours %s 400 %s, middle' % (tier, sd), middle(p.split(';')), 225.0, tier, sd))
 for f, name, P, W, tier, sd in jobs:
-    L, RB = load(f); cuff = cuffs[name]; print('%s (cuff luma %.1f as recorded)' % (name, cuff)); t, mk = hem_walk(L, P, W); SL, SR = mk(L), mk(RB)
+    n0 = len(DUMP); L, RB = load(f); cuff = cuffs[name]; print('%s (cuff luma %.1f as recorded)' % (name, cuff)); t, mk = hem_walk(L, P, W); SL, SR = mk(L), mk(RB)
     for r in rec[name]:
         say('control at the recorded %.3f W' % r, t, SL, SR, -r * W, W, cuff, +1, True); tp = say('the same at its top to 0.5 px', t, SL, SR, -r * W, W, cuff, +1)
         print('     the top lies %.1f px from the recorded step' % abs(tp + r * W))
+    for d in DUMP[n0:]: d['name'] = name; d['gap_px'] = abs(rec[name][1] - rec[name][0]) * W
     if tier is None: continue
+    n1 = len(DUMP); mids = []
     cuff = float(np.median(np.median(SL, axis=1)[(t <= -0.06 * W) & (t >= -0.18 * W)]))   # ours: the cuff's luma of the still read (the recorded one for the control above)
     C = json.load(open('%s/op_%s/corners.json' % (T, tier)))['meshes']; D = json.load(open('/tmp/wp/hemr/dump_%s.json' % tier)); key = [k for k in C if sd in k][0]
     R = np.array(C[key]['rows']); m = D[key]; s = np.ones(len(R), bool) if not m.get('part') else np.array(m['part']['v']).round() == 1
@@ -79,9 +84,13 @@ for f, name, P, W, tier, sd in jobs:
         va = min(x for x in vv if x >= v and x <= 0.1861); vb = max(x for x in vv if x < v); qa, qb = ring(va), ring(vb); a = (va - v) / (va - vb)
         ln = np.array([(1 - a) * xy[i] + a * xy[qb[np.argmin(np.abs(U[qb] - U[i]))]] for i in qa if fac[i] >= 0.60]); ln = ln[np.argsort(ln[:, 0])]
         ln = ln[(ln[:, 0] >= P[0, 0] - 14) & (ln[:, 0] <= P[-1, 0] + 14)]; x, y, nx, ny = path(ln); keep = (x >= P[0, 0]) & (x <= P[-1, 0]); x, y, nx, ny = x[keep], y[keep], nx[keep], ny[keep]
-        mid = len(x) // 2; h = hem[np.argmin(np.hypot(hem[:, 0] - x[mid], hem[:, 1] - y[mid]))]; side = 1 if (h[0] - x[mid]) * nx[mid] + (h[1] - y[mid]) * ny[mid] > 0 else -1
+        mid = len(x) // 2; mids.append((x[mid], y[mid], x, y)); h = hem[np.argmin(np.hypot(hem[:, 0] - x[mid], hem[:, 1] - y[mid]))]; side = 1 if (h[0] - x[mid]) * nx[mid] + (h[1] - y[mid]) * ny[mid] > 0 else -1
         t2 = np.arange(-0.08 * W, 0.08 * W + 0.25, 0.5); strip = lambda M: ndi.map_coordinates(M, [y[None, :] + t2[:, None] * ny[None, :], x[None, :] + t2[:, None] * nx[None, :]], order=1, mode='nearest')
         SL2, SR2 = strip(L), strip(RB); top = say('own line at v %.4f, as laid' % v, t2, SL2, SR2, 0.0, W, cuff, side)
         G = ndi.gaussian_filter1d(SR2, 1.0, axis=0); w = np.abs(t2 - top) <= 0.020 * W; raw = t2[np.where(w)[0][np.argmax(G[w], axis=0)]]; fit = smooth(raw)
         say('own line at v %.4f, slid' % v, t2, slid(SL2, t2, fit), slid(SR2, t2, fit), 0.0, W, cuff, side)
         print('     the still\'s top lies %+.1f px off the geometry\'s line on the median (to the hem\'s side is +); column by column it wanders %.1f px (standard) about its smoothed way, which itself runs %.1f px end to end' % (side * top, np.std(raw - fit), abs(fit[-1] - fit[0])))
+    g = float(np.hypot(mids[1][2] - mids[0][0], mids[1][3] - mids[0][1]).min())
+    for d in DUMP[n1:]: d['name'] = name; d['gap_px'] = g
+import os
+if os.environ.get('ROW_OWN_DUMP'): json.dump(DUMP, open(os.environ['ROW_OWN_DUMP'], 'w'))
