@@ -1,0 +1,862 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/kinds_and_the_words_of_their_notes_on_whose.py",
+ "kinds": [
+  {
+   "group": "the head's shape (its points at rest and the shapes' rows)",
+   "kind": "upper lids at the look down",
+   "rows": 2,
+   "film": 2,
+   "rough": 0,
+   "describeLine": 391,
+   "describesFound": 2,
+   "noteLines": [
+    331,
+    390
+   ],
+   "sentences": []
+  },
+  {
+   "group": "the head's shape (its points at rest and the shapes' rows)",
+   "kind": "skin under the lower lip does not turn over",
+   "rows": 4,
+   "film": 2,
+   "rough": 2,
+   "describeLine": 465,
+   "describesFound": 1,
+   "noteLines": [
+    427,
+    464
+   ],
+   "sentences": []
+  },
+  {
+   "group": "the head's shape (its points at rest and the shapes' rows)",
+   "kind": "fold under the lower lip does not turn over",
+   "rows": 3,
+   "film": 2,
+   "rough": 1,
+   "describeLine": 485,
+   "describesFound": 1,
+   "noteLines": [
+    477,
+    484
+   ],
+   "sentences": [
+    "The other turned triangles of the row above stand at the lips' seam (the skin that joins the two lips, the mouth's builder's piece by B1646) and at the back corner of the skin's mouth pocket, 57 mm behind the lips."
+   ]
+  },
+  {
+   "group": "the head's shape (its points at rest and the shapes' rows)",
+   "kind": "lids at his laugh's peak from the seat",
+   "rows": 8,
+   "film": 0,
+   "rough": 8,
+   "describeLine": 603,
+   "describesFound": 1,
+   "noteLines": [
+    594,
+    602
+   ],
+   "sentences": [
+    "the lead's row: on rough the lower lid covers the ball as on film at the laugh.",
+    "The bars: the lower lid's edge steps under 1.3 px in every column and 0 px cross the ball (as the rows at rest above), and each of rough's eyes shows a count of ball px within 10 in 100 of film's at the same angle (the head's builder's own bar until the lead rules another)."
+   ]
+  },
+  {
+   "group": "the head's shape (its points at rest and the shapes' rows)",
+   "kind": "lids from the seat at 26.3 degrees upright",
+   "rows": 3,
+   "film": 0,
+   "rough": 3,
+   "describeLine": 694,
+   "describesFound": 1,
+   "noteLines": [
+    676,
+    693
+   ],
+   "sentences": [
+    "B1824 (2), the lead's bars with the lens named: from the seat at 26.3 degrees upright (the number 26.3 handed to the page's camera, 3.0 times) the lower and the upper lid's edge step under 1.3 px in every column and 0 px of an edge cross the ball, on both tiers at both looks (held on the player;",
+    "second_builder/held_look_readers_side_by_side_lamp_left_out.json).",
+    "the case on the software drawer reads the json as it was, under the same bar, and its title names it red by name on software drawing with its count."
+   ]
+  },
+  {
+   "group": "the head's shape (its points at rest and the shapes' rows)",
+   "kind": "lower lids' edge on the file with each ball at the ends of the looks",
+   "rows": 22,
+   "film": 11,
+   "rough": 11,
+   "describeLine": 820,
+   "describesFound": 1,
+   "noteLines": [
+    805,
+    819
+   ],
+   "sentences": [
+    "B2189 (3), row first: the look `heldEachBallOnItsOwnLine` is the look held on the player as the faces' page 75eaf0d8 turns the balls (each along its own forward, B2174 (2));"
+   ]
+  },
+  {
+   "group": "the head's shape (its points at rest and the shapes' rows)",
+   "kind": "lids on the page: no counted px",
+   "rows": 1,
+   "film": 0,
+   "rough": 1,
+   "describeLine": 877,
+   "describesFound": 1,
+   "noteLines": [
+    862,
+    876
+   ],
+   "sentences": [
+    "B2013 (2), the page's row of B1971 (3) worded anew by the lead: counted px that touch no px whose middle lies on a ball: 0, on both tiers, at rest and at the look at his cards, in two draws of three.",
+    "lid_edge_page.py counts by the probe's own rule and says which counted px touch a px whose middle lies on a ball;",
+    "the case on the software drawer reads the json as it was, under the same bar, and its title names it red by name on software drawing with its count."
+   ]
+  },
+  {
+   "group": "the head's shape (its points at rest and the shapes' rows)",
+   "kind": "left mouth corner at the widest speech",
+   "rows": 1,
+   "film": 0,
+   "rough": 1,
+   "describeLine": 948,
+   "describesFound": 1,
+   "noteLines": [
+    940,
+    947
+   ],
+   "sentences": [
+    "The row does not say how the corner looks, and the mouth's own dark inside the box is not counted."
+   ]
+  },
+  {
+   "group": "the head's shape (its points at rest and the shapes' rows)",
+   "kind": "eyes' forwards, on the file",
+   "rows": 4,
+   "film": 2,
+   "rough": 2,
+   "describeLine": 985,
+   "describesFound": 1,
+   "noteLines": [
+    976,
+    984
+   ],
+   "sentences": [
+    "The file's bar is the lead's (1 degree).",
+    "The page's bar (1 degree) is this builder's, proposed, until the lead rules."
+   ]
+  },
+  {
+   "group": "the head's shape (its points at rest and the shapes' rows)",
+   "kind": "mouth pocket does not come out",
+   "rows": 1,
+   "film": 1,
+   "rough": 0,
+   "describeLine": 1090,
+   "describesFound": 1,
+   "noteLines": [
+    1030,
+    1089
+   ],
+   "sentences": []
+  },
+  {
+   "group": "the head's shape (its points at rest and the shapes' rows)",
+   "kind": "upper lip in the spoken frame",
+   "rows": 2,
+   "film": 1,
+   "rough": 1,
+   "describeLine": 1220,
+   "describesFound": 1,
+   "noteLines": [
+    1211,
+    1219
+   ],
+   "sentences": [
+    "THE BAR IS THE LEAD'S (B3551 (1)): 0.0 mm or more above rest.",
+    "The builder's offer of 2 mm (commit 15acddb3) was not taken: no approved picture shows a spoken frame, so nothing gives 2."
+   ]
+  },
+  {
+   "group": "the head's shape (its points at rest and the shapes' rows)",
+   "kind": "eyes: held on the player",
+   "rows": 2,
+   "film": 1,
+   "rough": 1,
+   "describeLine": 1358,
+   "describesFound": 1,
+   "noteLines": [
+    1350,
+    1357
+   ],
+   "sentences": [
+    "B1945's row, at the lead's 1 degree: with the look held on the player, each eyeball's forward against its own line to the seat, read on the page (eye_aim.py reads the ball's world turn out of the still's record and the ball's forward out of the file).",
+    "The lead's ruling: the files stay (row (a) above, with no look laid, stays at 0.5 mm) and the aim takes off each ball's own angle when a look is laid;",
+    "the patch of that is the faces' owner's to lay."
+   ]
+  },
+  {
+   "group": "the head's shape (its points at rest and the shapes' rows)",
+   "kind": "skin is shaded by the moved surface's normal",
+   "rows": 4,
+   "film": 2,
+   "rough": 2,
+   "describeLine": 1480,
+   "describesFound": 1,
+   "noteLines": [
+    1468,
+    1479
+   ],
+   "sentences": [
+    "The bars are this builder's own and the lead has not ruled on them: over the skin points the face moves, the mean angle between the shaded normal and the moved surface's is 5 degrees or less and no more than 5 in 100 of them are off by over 20 degrees;"
+   ]
+  },
+  {
+   "group": "the head's shape (its points at rest and the shapes' rows)",
+   "kind": "upper lip keeps its height",
+   "rows": 2,
+   "film": 1,
+   "rough": 1,
+   "describeLine": 1539,
+   "describesFound": 1,
+   "noteLines": [
+    1525,
+    1538
+   ],
+   "sentences": [
+    "The bar is this builder's own and the lead has not ruled on it: at the laugh's peak the band on each of those four cuts stands 0.90 of its rest height or more.",
+    "How much of the band the page lights is another row's (the light's ellipsoid over the mouth is not this builder's).",
+    "0.90 is this builder's own number (F3's least, taken as 1, less a tenth) and stays so named until the lead rules.",
+    "The peak read is now the one the faces' a62fce9cb lays (the json's mix laughJaw0.60Upper0.25): film 0.55 to 0.72 of rest, rough 0.72 to 0.75."
+   ]
+  },
+  {
+   "group": "the head's shape (its points at rest and the shapes' rows)",
+   "kind": "mouth corners on the page: no row of the head file",
+   "rows": 4,
+   "film": 2,
+   "rough": 2,
+   "describeLine": 1912,
+   "describesFound": 1,
+   "noteLines": [
+    1900,
+    1911
+   ],
+   "sentences": [
+    "The row, this builder's own bar, 0 on each drawer: px drawn by a pair's row or by a row that lies under the skin at rest anywhere in the box, and px of the head's own lining in a piece that is not the opening.",
+    "Those are rows of this head file drawn where its skin should stand;",
+    "the mouth's piece, the teeth and the body are not counted.",
+    "What the row cannot say: how the corner looks, what another camera or mix shows, and which light makes a skin px dark."
+   ]
+  },
+  {
+   "group": "the head's shape (its points at rest and the shapes' rows)",
+   "kind": "open mouth on the page: no black piece",
+   "rows": 1,
+   "film": 0,
+   "rough": 1,
+   "describeLine": 1949,
+   "describesFound": 1,
+   "noteLines": [
+    1934,
+    1948
+   ],
+   "sentences": [
+    "B2512 (3), rows first: the black slit and the skin-coloured floor of Donnie's mouth at the page's widest speech (the lead's sheet h50, row 3: 362 px under lum 30 by his count on film), read as well at jawOpen 1, on both tiers and both drawers, from the same readings as the row above (box_px_what.py;",
+    "the opening itself is the largest piece that holds the lining or another draw and is not counted, the dark of an open mouth being no fault of itself).",
+    "This builder's own bar: 0 on each drawer.",
+    "The floor: the lit px (lum 60 or more) drawn from a row of the head's draw that owns texels (so it is drawn in the skin's paint), lies 10 mm or more under the skin at rest (at the deepest of its four places), has no skin close behind it at the mix and is joined to the mouth's opening: the head file's own rows deep behind the lips, seen through the open mouth in skin colour where the mouth's inside should stand.",
+    "This builder's own bar: 0 on each drawer.",
+    "The rows that lie less than 10 mm under the skin at rest (the lips' inner faces, the corner's skin) are printed and not counted;",
+    "the skin that slides out from behind a fold elsewhere in the box (the far cheek and jaw) is not joined to the opening and not counted.",
+    "What the rows cannot say: how the mouth looks, what another camera or mix shows, or which light makes a px dark."
+   ]
+  },
+  {
+   "group": "the head's shape (its points at rest and the shapes' rows)",
+   "kind": "open mouth on the page: no skin is drawn inside",
+   "rows": 4,
+   "film": 2,
+   "rough": 2,
+   "describeLine": 1997,
+   "describesFound": 1,
+   "noteLines": [
+    1985,
+    1996
+   ],
+   "sentences": [
+    "B2878 (1), row first: the same count at his laugh's peak (box 700,515,885,615), where the lead's bar for film is 0 on both drawers too."
+   ]
+  },
+  {
+   "group": "the head's shape (its points at rest and the shapes' rows)",
+   "kind": "laugh on the page: no lit px",
+   "rows": 1,
+   "film": 0,
+   "rough": 1,
+   "describeLine": 2026,
+   "describesFound": 1,
+   "noteLines": [
+    2019,
+    2025
+   ],
+   "sentences": [
+    "By trace_box.py they are the skin row 3903 (and 3902 under it): rows of the corner's web whose points carry COLOR_0 1 between the lining and the skin rows 2918 to 2920 whose points carry COLOR_0 under 0.03 (laugh_corner_dots_rough_sha256_fa1c1f2c.json)."
+   ]
+  },
+  {
+   "group": "the head's shape (its points at rest and the shapes' rows)",
+   "kind": "laugh on the page: no pale px of the head file",
+   "rows": 1,
+   "film": 0,
+   "rough": 1,
+   "describeLine": 2104,
+   "describesFound": 1,
+   "noteLines": [
+    2096,
+    2103
+   ],
+   "sentences": [
+    "lit_px_by_owner.py says whose draw each is."
+   ]
+  },
+  {
+   "group": "the head's shape (its points at rest and the shapes' rows)",
+   "kind": "laugh on the page: none of the head file's own",
+   "rows": 2,
+   "film": 1,
+   "rough": 1,
+   "describeLine": 2352,
+   "describesFound": 1,
+   "noteLines": [
+    2344,
+    2351
+   ],
+   "sentences": [
+    "B2834 (3), B2851 (3), row first: the second mouth's sheets show a band between the upper lip and the upper teeth at the laugh (STATED by the lead: 6 px on rough and 4 on film).",
+    "The HEAD FILE'S OWN there is the head's own lining (rows of the head's draw that own no texels) and the skin's back.",
+    "The bar, written by the head's builder and not by the lead: 0 px of the head file's own, on both tiers and both drawers (B2072 (6a))."
+   ]
+  },
+  {
+   "group": "the head's shape (its points at rest and the shapes' rows)",
+   "kind": "eyes at the copy's size: the dark middle and the ring",
+   "rows": 3,
+   "film": 3,
+   "rough": 0,
+   "describeLine": 2497,
+   "describesFound": 1,
+   "noteLines": [
+    2486,
+    2496
+   ],
+   "sentences": [
+    "B3247 (3), rows first: the eyes' three bars that asked for a black disc (the pupil's luma under 0.006 on the file, the light's reader's step of 8.5 on the closeup, the ring 25 lum over the pupil at 26.3) are set on the copy of F3's own reading, by the same reader at the same crop and size.",
+    "ring_and_middle_at_the_copys_size.py runs the light's builder's read_eye_ring.py once on each eye, inside a box drawn by hand round that eye's dark disc, on the copy of F3 and on the page's still of the laugh's peak from the seat (26.3 handed to setCamera, 1600 x 900, the look held on the player;",
+    "The bands are this builder's, named to the lead: 8 Lum each way for the dark middle and for the ring over it (the two blind readers' own counts of the copy's dark middle stand 3.1 to 6.4 Lum from this reader's), and 3.5 of L each way for the step (8 Lum is about 3.5 of L at this depth)."
+   ]
+  },
+  {
+   "group": "the head's shape (its points at rest and the shapes' rows)",
+   "kind": "eyes at the copy's size: each eye's dark part",
+   "rows": 2,
+   "film": 1,
+   "rough": 1,
+   "describeLine": 2532,
+   "describesFound": 1,
+   "noteLines": [
+    2522,
+    2531
+   ],
+   "sentences": [
+    "The band is this builder's, named to the lead: one row of the copy's dark at its widest each way (32 px for the picture's left eye, 34 for the right), which is what one px more or less of a hand-drawn box's height can add or take."
+   ]
+  },
+  {
+   "group": "the head's shape (its points at rest and the shapes' rows)",
+   "kind": "eyes at the laugh: the dark's share of the opening",
+   "rows": 4,
+   "film": 2,
+   "rough": 2,
+   "describeLine": 2563,
+   "describesFound": 1,
+   "noteLines": [
+    2551,
+    2562
+   ],
+   "sentences": [
+    "The bands are this builder's, proposed to the lead and not ruled yet: for the dark over the opening 0.05 each way (the copy's two eyes stand 0.006 apart by this reader;"
+   ]
+  },
+  {
+   "group": "the head's shape (its points at rest and the shapes' rows)",
+   "kind": "eyes at the laugh, 13.3 from the seat",
+   "rows": 2,
+   "film": 1,
+   "rough": 1,
+   "describeLine": 2595,
+   "describesFound": 1,
+   "noteLines": [
+    2588,
+    2594
+   ],
+   "sentences": [
+    "The lead's bar: between 0.67 and 0.78."
+   ]
+  },
+  {
+   "group": "the head's shape (its points at rest and the shapes' rows)",
+   "kind": "chin at his laugh's peak from the seat, by reader ty8",
+   "rows": 8,
+   "film": 4,
+   "rough": 4,
+   "describeLine": 2706,
+   "describesFound": 1,
+   "noteLines": [
+    2690,
+    2705
+   ],
+   "sentences": [
+    "The lead's 6:23 AM mail of Dec 8 (reader ty8 on sheet m223): the chin's depth and the dark band on the chin's underside go on the list, each as a row red first by the reader's boxes.",
+    "THE BARS ARE THE SECOND BUILDER'S OFFER, written before any mend, for the lead to take or to set otherwise: the reader says his ratios hold to 0.02 in the close rows, and two readings stand in each comparison, so 0.04: the depth at most the copy's + 0.04, the fold at least the copy's - 0.04."
+   ]
+  },
+  {
+   "group": "the head's shape (its points at rest and the shapes' rows)",
+   "kind": "upper lip's point under the mustache",
+   "rows": 2,
+   "film": 2,
+   "rough": 0,
+   "describeLine": 2817,
+   "describesFound": 1,
+   "noteLines": [
+    2805,
+    2816
+   ],
+   "sentences": [
+    "second_builder/lip_point_off_middle.py reads it on the head as the join's fit lays the mouth's piece into it (fitted_by_the_joins_fit_film.json names the fitted file made from this folder's film head), at his laugh's peak from the seat with 26.3 handed to setCamera, in the sheet's cell 580,440 to 1020,680, and on a copy of F3 at 1580,400 to 2020,640: the point = the columns within 0.30 W of the midpoint between the opening's corners whose lip top row is the highest or one px under it;",
+    "The reader's own rule is not in hand: the rule is the second builder's on the columns of reader vq7's method (the tool's header).",
+    "THE BAR, offered by the second builder before any mend and set by the lead's B4108: 0.05 W, read as the distance from the copy's own reading by this rule (+0.012 W)."
+   ]
+  },
+  {
+   "group": "the head's shape (its points at rest and the shapes' rows)",
+   "kind": "lips' skin beside the mouth corners",
+   "rows": 5,
+   "film": 3,
+   "rough": 2,
+   "describeLine": 3132,
+   "describesFound": 1,
+   "noteLines": [
+    3112,
+    3131
+   ],
+   "sentences": [
+    "B4327 (4), row first: the corner pit at the laugh's hold (12 px of the mouth's hollow and gums beside the picture-right corner on film ecafd11e, the row above) is given to the head by both prints: the second mouth's (Report 125: his 11 px lie inside the skin's own opening, no skin of the corner covers them) and corner_slit_by_points.py's (the skin's own edge, the loop the mouth's piece hangs on, stands open 1.46, 1.51, 1.55, 1.08 mm at 0.5, 1, 1.5, 2 mm inside the picture-right corner at the hold, and 0.36, 0.47, 0.52, 0.05 at picture left, where the page shows no px of the piece;",
+    "THE BAR IS THE SECOND BUILDER'S, written before any mend, for the lead to take or to set otherwise: at the hold as the join's tip 01cede1a lays it (smile 0.75, cheekSquint 0.5, mouthLowerDown 0.4, no jaw), on the film head's fitted file, the skin's edge stands open by no more than 0.6 mm (1 px from the seat at 26.3, where 1 mm is 1.70 px;",
+    "It is a rule on points for THIS hold: if the faces' file gives the hold a jaw the corner opens by the jaw and the row is to be read on that hold anew before any mend."
+   ]
+  },
+  {
+   "group": "the head's shape (its points at rest and the shapes' rows)",
+   "kind": "picture-right mouth corner at the carried hold",
+   "rows": 1,
+   "film": 0,
+   "rough": 1,
+   "describeLine": 3238,
+   "describesFound": 1,
+   "noteLines": [
+    3195,
+    3237
+   ],
+   "sentences": [
+    "by its own numbers it is 0.70 mm: 5.55 against 4.85.)  describe(\"Donnie's mouth corners at the page's closed smile show no dark px of the mouth's piece (B4383 (1), B4220 (5)'s bar)\", () => { const file = `${DIR}/second_builder/corner_pit_at_the_pages_closed_smile_fitted_film_gl.json`;",
+    "for (const side of [\"pictureRight\", \"pictureLeft\"]) { it(`film, the page's closed smile of Donnie (mouthSmile 0.74, cheekSquint 0.48, no jaw), 26.3 handed to setCamera, drawer gl, the corner at ${side === \"pictureRight\" ? \"picture right\" : \"picture left\"}: none of the 60 px beside the corner is dark and drawn by the mouth's piece, read on this head file's fitted file`, () => { expect(doc, `no ${file}`).toBeTruthy();",
+    "By print (second_builder/thin_pale_line_px_by_part.py and line_px_points_colour_and_normal.py) the line px are the head's skin, not paler by the paint nor by COLOR_0;",
+    "This row reads thin_pale_line_px_by_part.py's print of this builder's still of the carried hold: the px of box 858,530 to 893,558 whose Lum stands 12 or more over both neighbours across, on the skin with both neighbours on the skin.",
+    "it is this builder's proposal, the lead's to set before any mend."
+   ]
+  },
+  {
+   "group": "the paint (Brandon's pictures, and the pictures at the hair's edge)",
+   "kind": "eyes' discs: F3's hue",
+   "rows": 2,
+   "film": 0,
+   "rough": 2,
+   "describeLine": 309,
+   "describesFound": 1,
+   "noteLines": [
+    249,
+    308
+   ],
+   "sentences": [
+    "THE EYES' DISCS (the lead's order B1646 (5)): the disc at F3's Lab with a pupil.",
+    "RESTATED by the lead's ruling B1748 (1): F3 is a lit picture, and under the room's light F3's L leaves the ring on the page at 6.1 (rough) and 4.4 (film) by the shared reader, under the band 14.2 to 24.7 that stands first.",
+    "RE-SET by the lead's ruling B3247 (3): the pupil's bar (luma under 0.006 on the axis) asked for a black disc that the copy of F3 does not show at the table's size."
+   ]
+  },
+  {
+   "group": "the paint (Brandon's pictures, and the pictures at the hair's edge)",
+   "kind": "lower lip is redder",
+   "rows": 4,
+   "film": 2,
+   "rough": 2,
+   "describeLine": 1705,
+   "describesFound": 1,
+   "noteLines": [
+    1692,
+    1704
+   ],
+   "sentences": [
+    "Read by lower_lip_colour.py (lower_lip_on_the_page.json) on the stills lips_on_the_page.json names (the light's trial_a 4afd7ee6, the mouth box off the lips;",
+    "the laugh's peak as the faces' a62fce9cb lays it, by hand), on three columns: the mouth's middle and 0.15 of the mustache's rest width each side.",
+    "The bar is this builder's own and the lead has not ruled on it: 0.095 or more (F3's least by this reader with a quarter's room, as B2349 (5) takes first bars).",
+    "What the row cannot say: whether the lamps, the grade or the paint should change for it."
+   ]
+  },
+  {
+   "group": "the paint (Brandon's pictures, and the pictures at the hair's edge)",
+   "kind": "lower lip's top rim",
+   "rows": 2,
+   "film": 1,
+   "rough": 1,
+   "describeLine": 1735,
+   "describesFound": 1,
+   "noteLines": [
+    1725,
+    1734
+   ],
+   "sentences": [
+    "The bars are this builder's own and the lead has not ruled on them: F3's most with a quarter's room, so at rest no more than 1.29 of the body and lum 198, in the laugh no more than 1.64 and 219.",
+    "What the row cannot say: whether his shape at rest (B970: the lip's top leans up), the lamps or the grade should change for it."
+   ]
+  },
+  {
+   "group": "the paint (Brandon's pictures, and the pictures at the hair's edge)",
+   "kind": "mustache's colour",
+   "rows": 4,
+   "film": 2,
+   "rough": 2,
+   "describeLine": 1794,
+   "describesFound": 1,
+   "noteLines": [
+    1777,
+    1793
+   ],
+   "sentences": [
+    "Read by mustache_on_the_page.py (mustache_on_the_page.json) on the stills lips_on_the_page.json names (the light's trial_a 4afd7ee6;",
+    "the laugh's peak as the faces' a62fce9cb lays it, by hand).",
+    "The lum's bar is the lead's (B2488 (4)): F3's own by this reader, 72.4 or more at rest and 62.0 in the laugh (it was this builder's own 54.3 and 46.5, F3's with a quarter's room, until that ruling).",
+    "The green over red's bar is still this builder's own and not ruled: F3's with a quarter's room, 0.524 at rest, 0.490 in the laugh.",
+    "The cells that held the head's own paint with no light against F3's lit picture are out of the row by the lead's B2512 (1) (unlit paint against a lit picture is no like measure);",
+    "the paint's numbers are still printed beside the page's, with no bar on them (Brandon's paint, B970 and B2295 (7): no repaint).",
+    "The page's cells are the light's by the same ruling: where the page reads under the paint, the page draws the paint darker and redder than it is;"
+   ]
+  },
+  {
+   "group": "the paint (Brandon's pictures, and the pictures at the hair's edge)",
+   "kind": "mustache's ends and thickness",
+   "rows": 1,
+   "film": 0,
+   "rough": 1,
+   "describeLine": 1821,
+   "describesFound": 1,
+   "noteLines": [
+    1810,
+    1820
+   ],
+   "sentences": [
+    "The bars are this builder's own and the lead has not ruled on them, F3's with a quarter's room: each end hangs no more than 0.127 at rest and 0.094 in the laugh (F3's greater);",
+    "His file rules the mustache's shape and paint at rest (B970): where a rest cell fails, the row says so and no more."
+   ]
+  },
+  {
+   "group": "the paint (Brandon's pictures, and the pictures at the hair's edge)",
+   "kind": "pale rim at the hair's front edge, bar by bar",
+   "rows": 3,
+   "film": 0,
+   "rough": 3,
+   "describeLine": 2249,
+   "describesFound": 1,
+   "noteLines": [
+    2237,
+    2248
+   ],
+   "sentences": [
+    "The bands are this builder's own proposal, for the lead to move (never down by this builder): each number within 10 in 100 of his file's on the same drawer.",
+    "(iii) the line along the edge: the lines that carry the pale line (a line whose rim less far is half his mean or more) as a share of his lines read, 0.90 or more of his own share;",
+    "What the rows cannot say: how the rim looks;"
+   ]
+  },
+  {
+   "group": "the paint (Brandon's pictures, and the pictures at the hair's edge)",
+   "kind": "skin beside the hair's front edge before the ear: the wedge and the dash",
+   "rows": 3,
+   "film": 0,
+   "rough": 3,
+   "describeLine": 2300,
+   "describesFound": 1,
+   "noteLines": [
+    2293,
+    2299
+   ],
+   "sentences": [
+    "The lead's B2711 (2): both readers named two places beside the strip at rest, the darker straight-edged wedge of skin and the flat foot with its black dash.",
+    "The bars are step bars of the builder's own, in the form the lead set for the rim (within 10 in 100 of his file's on the same drawer)."
+   ]
+  },
+  {
+   "group": "the lamps and the grade",
+   "kind": "round black middle on the page",
+   "rows": 1,
+   "film": 0,
+   "rough": 1,
+   "describeLine": 532,
+   "describesFound": 1,
+   "noteLines": [
+    521,
+    531
+   ],
+   "sentences": [
+    "The bars here are the head's builder's own until the lead rules others: on the look at the player each eye shows pupil and disc apart (the pupil no less than 0.10 and no more than 0.60 of the marked pixels), the pupil's box no further from round than 0.7 to 1.4 wide over high, and the step from the pupil to the disc around it by the light's reader no smaller than B1721's 8.5;"
+   ]
+  },
+  {
+   "group": "the lamps and the grade",
+   "kind": "eyes at rest: the dark part of each eye is one whole piece",
+   "rows": 4,
+   "film": 3,
+   "rough": 1,
+   "describeLine": 646,
+   "describesFound": 1,
+   "noteLines": [
+    638,
+    645
+   ],
+   "sentences": []
+  },
+  {
+   "group": "the lamps and the grade",
+   "kind": "upper lip is lit at the mouth's middle",
+   "rows": 3,
+   "film": 1,
+   "rough": 2,
+   "describeLine": 1569,
+   "describesFound": 1,
+   "noteLines": [
+    1554,
+    1568
+   ],
+   "sentences": [
+    "The bar is this builder's own and the lead has not ruled on it: 0.060 of the mustache's width or more is lit (0.8 of F3's).",
+    "What the row cannot say: whether the cause is his shape at rest (B970), the page's lamps or the light's grade (not this builder's to change).",
+    "Read again on the light's trial_a 4afd7ee6 (the mouth box off the lips;",
+    "the laugh's peak as the faces' a62fce9cb lays it, by hand): on film 11 lit rows of 18 at rest (0.058 of the width) and 8 of 15 at the peak (0.042);"
+   ]
+  },
+  {
+   "group": "the lamps and the grade",
+   "kind": "upper lip is lit beside the mouth's middle",
+   "rows": 3,
+   "film": 1,
+   "rough": 2,
+   "describeLine": 1598,
+   "describesFound": 1,
+   "noteLines": [
+    1585,
+    1597
+   ],
+   "sentences": [
+    "The bar is this builder's own and the lead has not ruled on it: on each side 0.043 of the mustache's rest width or more is lit (0.8 of F3's least).",
+    "What the row cannot say: whether the cause is his shape at rest (B970), the shapes of the laugh (the row of the band's height, read on the file alone, is the one above), the page's lamps or the light's grade.",
+    "Read again on the light's trial_a 4afd7ee6 (the mouth box off the lips;",
+    "the laugh's peak as the faces' a62fce9cb lays it, by hand): 7 to 8 lit rows at rest on both tiers (0.037 to 0.043 of the width), 2 to 5 at the peak (0.011 to 0.026)."
+   ]
+  },
+  {
+   "group": "the lamps and the grade",
+   "kind": "pale rim on the skin at the hair's front edge before the ear, by the light alone",
+   "rows": 1,
+   "film": 0,
+   "rough": 1,
+   "describeLine": 2212,
+   "describesFound": 1,
+   "noteLines": [
+    2198,
+    2211
+   ],
+   "sentences": [
+    "B2571 (6), row first: the pale rim on the skin at the front edge of the hair's stem before the ear (the hair's builder's Report 155: by the light alone his file's skin stands paler in the px 1 to 3 out from the hair's edge than in the px 4 to 8 out;",
+    "The row is the hair's builder's own, as it stands at his commit 757c94cdc042 (from_the_hairs_builder/stem_1x_rows.py --box 1190,730,1280,790 --near 1,3 --far 4,8 --footWithin 3), on stills of from_the_hairs_builder/game_three_views.mjs at rest with 26.3 handed to the page's camera (1920x1080, forward as the game has it), the hair's and skin's px and the edges from the still as the page lights and paints it, every lum from the still with every colour picture one mid grey;",
+    "\"His file\" is Brandon's Tripo head (B970) laid into the head's frame in /tmp by from_the_hairs_builder/his_arrays_glb.py and drawn by the page's own patched material;",
+    "This builder's own bar, for the lead to move: on each drawer the rough file's rim less skin (STF's mean) is 0.90 or more of his file's on the same drawer.",
+    "What the row cannot say: how the rim looks, what stands at the foot's lower edge (his reader finds 2 columns there on his file and none on ours), what another camera, turn or face shows, or whether the lum is the shape's or the normal picture's."
+   ]
+  },
+  {
+   "group": "the lamps and the grade",
+   "kind": "shade under the temple end",
+   "rows": 1,
+   "film": 0,
+   "rough": 1,
+   "describeLine": 2384,
+   "describesFound": 1,
+   "noteLines": [
+    2374,
+    2383
+   ],
+   "sentences": [
+    "The bar is this builder's own until the lead rules another: rough shows no more such px than film on the same view, on both drawers (B2072 (6a))."
+   ]
+  },
+  {
+   "group": "the mouth's piece (and how it sits behind the lips)",
+   "kind": "laugh on the page: no band under Lum 40",
+   "rows": 1,
+   "film": 0,
+   "rough": 1,
+   "describeLine": 2439,
+   "describesFound": 1,
+   "noteLines": [
+    2431,
+    2438
+   ],
+   "sentences": []
+  },
+  {
+   "group": "the mouth's piece (and how it sits behind the lips)",
+   "kind": "laugh on the page: no dark line under Lum 40",
+   "rows": 2,
+   "film": 1,
+   "rough": 1,
+   "describeLine": 2471,
+   "describesFound": 1,
+   "noteLines": [
+    2462,
+    2470
+   ],
+   "sentences": []
+  },
+  {
+   "group": "the mouth's piece (and how it sits behind the lips)",
+   "kind": "rough head on the join at the laugh's peak: no px of the dark line above the tooth tops",
+   "rows": 2,
+   "film": 0,
+   "rough": 2,
+   "describeLine": 2675,
+   "describesFound": 1,
+   "noteLines": [
+    2665,
+    2674
+   ],
+   "sentences": [
+    "The second mouth's masks say the dark over the tooth tops is the head's skin;",
+    "Counted here: the line's px that lie on the head's skin (the triangles of the draw head whose three vertices carry _PART 0: the head as it was handed to the fit)."
+   ]
+  },
+  {
+   "group": "the mouth's piece (and how it sits behind the lips)",
+   "kind": "lower lip's left corner at the hold",
+   "rows": 2,
+   "film": 2,
+   "rough": 0,
+   "describeLine": 2765,
+   "describesFound": 1,
+   "noteLines": [
+    2752,
+    2764
+   ],
+   "sentences": [
+    "The bars are the lead's (B3857 (1)): 0 changes and 0 such px.",
+    "The mend is the second mouth's, not the head's: no head file is changed for this row."
+   ]
+  },
+  {
+   "group": "the mouth's piece (and how it sits behind the lips)",
+   "kind": "mouth corners at the laugh's hold show no dark px of the mouth's piece",
+   "rows": 6,
+   "film": 4,
+   "rough": 2,
+   "describeLine": 2948,
+   "describesFound": 2,
+   "noteLines": [
+    2931,
+    2947
+   ],
+   "sentences": [
+    "second_builder/corner_pit.py names the 60 px beside each corner (the box goes with the corner's px, the corner as lip_edge_bow.py finds it on the fitted file) by trace_box.py's trace: on the film head ecafd11e as the join's fit lays the mouth in it, 8 of the box's px at picture right are dark (Lum under 40) and drawn by the fitted mouth's piece (6 its hollow, 2 its gums), seen where the loop in which the lips' skin ends stands open 2.5 px;",
+    "THE BAR IS THE SECOND BUILDER'S OFFER, written before any trial, for the lead to take or to set otherwise: no px of the box at either corner is both dark and drawn by the mouth's piece.",
+    "It does not say whose the mend is (the head's skin by the corner, or the join's fit that lays the loop and the piece: 66 of the film loop's 81 points are the fit's own) and not how the corner looks.",
+    "B4245, THE LEAD'S BAR, written beside it before any trial: at the picture-right corner, beyond the teeth's end, the px of the mouth's hollow or gums (_PART 5 or 4, dark or not) against 0: on film ecafd11e the box holds 12 (10 hollow, 2 gums), on rough 0ede6f9a 0.",
+    "The lead's order of mends: the second mouth draws his piece's corner back first;",
+    "if that leaves it, the gap of the head's lips is the second builder's."
+   ]
+  },
+  {
+   "group": "the mouth's piece (and how it sits behind the lips)",
+   "kind": "mouth corners at the page's closed smile show no dark px of the mouth's piece",
+   "rows": 1,
+   "film": 1,
+   "rough": 0,
+   "describeLine": 3204,
+   "describesFound": 1,
+   "noteLines": [
+    3195,
+    3203
+   ],
+   "sentences": []
+  },
+  {
+   "group": "the page (the body under the head and the head's pitch)",
+   "kind": "chin on the page: the body is drawn before no px",
+   "rows": 14,
+   "film": 0,
+   "rough": 14,
+   "describeLine": 1115,
+   "describesFound": 1,
+   "noteLines": [
+    1102,
+    1114
+   ],
+   "sentences": [
+    "B2103 (4), the lead's row: at the page's widest speech and the laugh's widest face, face-on at 26.3 and from the seat at 70 (the numbers handed to setCamera;"
+   ]
+  },
+  {
+   "group": "the page (the body under the head and the head's pitch)",
+   "kind": "chin at a spoken frame: at line A6.79's frame 171",
+   "rows": 8,
+   "film": 2,
+   "rough": 6,
+   "describeLine": 1153,
+   "describesFound": 1,
+   "noteLines": [
+    1142,
+    1152
+   ],
+   "sentences": [
+    "B3503 (2), the lead's row: at a frame the game speaks (line A6.79, frame 171 of public/faces/A6.79.json: each curve's byte at the frame over 255, which is viseme_aa 1 with no jawOpen), at the four looks of the row above (the frame's own pitch, the look at his cards, held on the player, the page's largest downward pitch), at 26.3 and 70 handed to setCamera: 0 px in the chin's box where the body is drawn before the head's skin or stands less than 2 mm behind it.",
+    "chin_px_by_part.py --line --frames lays the head file's own draw `head` at that frame through the head's frame of neck_probe.mjs's dump of the page (the look and the body as the page put them;"
+   ]
+  },
+  {
+   "group": "the page (the body under the head and the head's pitch)",
+   "kind": "chin at the spoken frame with the jaw open widest",
+   "rows": 2,
+   "film": 0,
+   "rough": 2,
+   "describeLine": 1185,
+   "describesFound": 1,
+   "noteLines": [
+    1180,
+    1184
+   ],
+   "sentences": []
+  }
+ ],
+ "kindsInAll": 50,
+ "rowsInAll": 169,
+ "silentKinds": 8,
+ "silentRows": 17
+}

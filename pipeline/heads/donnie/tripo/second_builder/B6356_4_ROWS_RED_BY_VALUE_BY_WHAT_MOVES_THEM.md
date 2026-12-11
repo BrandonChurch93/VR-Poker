@@ -1119,3 +1119,35 @@ the cause is (upper lip lit 6, lower lip redder 4, lower lip's top
 rim 2, pale rim by the light alone 1, the hair's front edge bar by
 bar 3). The silent rows are not in this count; a silent note names
 no owner either, and those are not yet counted by a tool.
+
+### An owner beside each kind: begun, not whole (12:23 PM MT)
+
+MEASURED by kinds_and_the_words_of_their_notes_on_whose.py
+(84b244dae, committed before its run; record b6356/
+kinds_and_the_words_of_their_notes_on_whose.json): 50 kinds, 169
+rows; 8 kinds (17 rows) hold none of the tool's words at all. The
+tool's words are wide ("builder" is in most notes as the owner of
+a BAR), so its count of sentences is no count of owners. Whose the
+cause or the mend is, by my reading of the sentences so far:
+
+| The note names | Kinds | Rows |
+|---|---|---|
+| The faces' owner ("the patch of that is the faces' owner's to lay") | eyes held on the player | 2 |
+| The second mouth ("the mend is the second mouth's, not the head's") | lower lip's left corner at the hold | 2 |
+| The second mouth first, by the lead's order; step UNKNOWN | corners at the laugh's hold | 6 |
+| Brandon's file ("His file rules the mustache's shape and paint at rest (B970)"; "no repaint") | mustache's ends 1, mustache's colour 4 | 5 |
+| This head file (its rows, its lining, its skin's back) | mouth corners on the page 4, open mouth no black piece 1, laugh: none of the head file's own 2, no lit px 1, no pale px of the head file 1 | 9 |
+| The head's shape at the laugh, not the paint | shade under the temple end | 1 |
+| Cannot say | the 16 rows of the block before this | 16 |
+
+41 rows of 169 so far (my sum). The other 128 are not yet read to
+this end: most of their notes say whose the BAR is and not whose
+the mend is. That table is the next step, kind by kind.
+
+For the lead's word on the lining, one sentence more, STATED in
+the note above the fold's row (shapes.test.mjs lines 478 to 483,
+the first builder's): "The other turned triangles of the row above
+stand at the lips' seam (the skin that joins the two lips, the
+mouth's builder's piece by B1646) and at the back corner of the
+skin's mouth pocket, 57 mm behind the lips." B1646 itself: not
+read by me.
