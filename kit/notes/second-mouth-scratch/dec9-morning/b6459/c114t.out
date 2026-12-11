@@ -1,0 +1,13 @@
+c114r.py run as it stands, its print kept back. The key reads 40.0 degrees. The log's taper line: a tenth 13 columns, right 13.7 px, middle 20.5 px, right over middle 0.668 (the row's own); row 12 right's line 0.637. Outline px at Lum 100 or under in the right tenth at the key's turn: 51. Checks at the key's turn: row 7 1.058, row 3 left 0.828.
+turn: row 7 by L, C, G | row 12 right by the count's stand-in by L, C, G (px more in the right tenth) | row 3 left by L, C, G | does the turn hold all three by every way
+40.0: 1.058, 1.058, 1.058 all outside | 0.668, 0.668, 0.668 (0, 0, 0) all over | 0.828, 0.828, 0.828 all at 0.84 or under | no
+38.0: 1.045, 1.051, 1.047 all outside | 0.665, 0.665, 0.665 (1, 1, 1) all over | 0.828, 0.826, 0.827 all at 0.84 or under | no
+36.0: 1.031, 1.041, 1.035 NOT by every way | 0.661, 0.650, 0.661 (2, 5, 2) all over | 0.829, 0.826, 0.825 all at 0.84 or under | no
+35.0: 1.024, 1.034, 1.029 all inside | 0.657, 0.646, 0.653 (3, 6, 4) all over | 0.829, 0.828, 0.824 all at 0.84 or under | YES
+34.0: 1.017, 1.027, 1.023 all inside | 0.657, 0.638, 0.650 (3, 8, 5) all over | 0.829, 0.829, 0.822 all at 0.84 or under | YES
+32.0: 1.003, 1.010, 1.011 all inside | 0.642, 0.623, 0.638 (7, 12, 8) NOT by every way | 0.829, 0.835, 0.820 all at 0.84 or under | no
+Turns of the table that hold row 7 inside its bar, row 12 right over 0.637 and row 3 left at 0.84 or under (the test's rule: green at or under its bar), by every way: 35, 34.
+The least edge at each such turn (row 7 under 1.036, row 12 right over 0.637, row 3 left under 0.84): 35: 0.002, 0.009, 0.011; 34: 0.009, 0.001, 0.011
+WHAT THE TABLE IS NOT: a forecast by stand-ins from one draw at one turn, not a measure. Row 12 right's stand-in counts px by Lum alone, without the green rule and the join, and holds the middle at its height. Row 3 left is by the readers' weights. Rows 1, 5, 9, 13 are not carried.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+(0 lines left out of 12; limit 30)

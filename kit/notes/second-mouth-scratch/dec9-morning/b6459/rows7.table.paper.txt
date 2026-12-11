@@ -1,0 +1,26 @@
+rows7.table.paper.txt -- written 1:06:40 PM MT Dec 11 (clock read). For B6459 (3) and (4). From the kept logs of c113 and c114 alone; no draw. It names NO value for placing.
+MEASURED (python3 c114t.py c114r.py page_c114.film.log page_c113.film.log c114.lowest c114.prog donnie.fit.base.json 40,38,36,35,34,32 30; out: c114t.out). The numbers are a FORECAST by stand-ins from one draw at one turn, not a measure.
+
+1. THE TABLE (three ways each: the line, the curve of ten lots, the line before the screen's curve)
+turn | row 7 (bar 0.936 to 1.036) | row 12 right by the count's stand-in (line 0.637; px more at Lum 100 or under in the right tenth) | row 3 left (green at 0.84 or under) | all three by every way
+40 | 1.058, 1.058, 1.058 all outside | 0.668, 0.668, 0.668 (0, 0, 0) | 0.828, 0.828, 0.828 | no
+38 | 1.045, 1.051, 1.047 all outside | 0.665, 0.665, 0.665 (1, 1, 1) | 0.828, 0.826, 0.827 | no
+36 | 1.031, 1.041, 1.035 not by every way | 0.661, 0.650, 0.661 (2, 5, 2) | 0.829, 0.826, 0.825 | no
+35 | 1.024, 1.034, 1.029 all inside | 0.657, 0.646, 0.653 (3, 6, 4) | 0.829, 0.828, 0.824 | YES
+34 | 1.017, 1.027, 1.023 all inside | 0.657, 0.638, 0.650 (3, 8, 5) | 0.829, 0.829, 0.822 | YES
+32 | 1.003, 1.010, 1.011 all inside | 0.642, 0.623, 0.638 (7, 12, 8) not by every way | 0.829, 0.835, 0.820 | no
+
+2. THE ANSWER
+By the test's own rule for row 3 (green at 0.84 or UNDER; mp.base.ts line 798), two turns of the table hold row 7 inside its bar with row 12 right over 0.637 and row 3 left inside, by every way: 35 and 34.
+The edges are thin. At 35: row 7 stands 0.002 under its bar's top by the curve; row 12 right 0.009 over its line. At 34: row 7 0.009 under; row 12 right 0.001 over its line by the curve (one px in the right tenth decides it).
+B6459 (3) is worded "row 3 left at 0.84 or over". Read to the letter, NO turn of the table holds that: row 3 left stands under 0.84 at every turn by every way (0.820 to 0.835).
+T1, T2, T3, T4 HELD.
+WHAT THE TABLE IS NOT: row 12 right's stand-in counts px by Lum alone, without the green rule and the join, and holds the middle tenth at 20.5 px. Row 3 left is by the readers' weights on the outline's columns. Rows 1, 5, 9, 13 are not carried. That a px moves along the line when its normal turns is not measured.
+I name no number. B6306 (7) is not met by a forecast this thin.
+
+3. B6459 (4): THE ONE DRAW THAT WOULD MEASURE WHAT THE FORECAST LEANS ON (named, NOT made)
+The base film (1b847a62) on bcbbbe7c with c114's lay and ONE print added, read by no row: after the peak's own stills are taken, the scratch block turns the teeth_upper draw's stored normals IN MEMORY about the across axis to a second turn (yours to say; the table's 35 serves), takes the still as lit and the still with the paint alone once more, prints each px of the row's box (R, G, B as lit and with the paint alone), puts the normals back, and takes the first still again to show it returns to the letter. No file is made, no number of my fit is moved, no src line, no test of the branch changed.
+What it gives: each px's Lum at the second turn against my three carries (the leaning measured), and rows 7, 12 right, 3, 6 and 13 read again by their own rules from the printed px, by a sum at rest.
+COST, by c113 and c114: 619 to 637 s for the draw as it stands, and three more stills; I forecast 640 to 700 s. Disk: the draw takes 146 MB while it runs (3,310 down to 3,164 MB free; floor 3,000). Memory free at the chain's reads 7,145 MB or more; during the draw it is not read. The log grows by about 1 MB.
+UNKNOWN until built: whether the scratch block can call the page's own still a second time where it stands (my copy takes the stills at lines 401 and 409); if it cannot, I mail that and make nothing.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
