@@ -1158,10 +1158,18 @@ def main():
         mid_h = Xn[pp == 5].mean(0); said = []
         for w_ in wi:
             sel = np.nonzero((pp == 5) & np.isin(ring, w_["rings"]) & (pturn >= float(w_["turnFrom"]) - 1e-6) & (pturn <= float(w_["turnTo"]) + 1e-6))[0]
+            # `along` (Dec 10, 2026, B5995 (4c); off unless the entry names it, and an entry without it is left byte for byte
+            # as it was): [x, y, z] in the head's own axes at rest (x to his left, y up, z to his front). The entry's points
+            # then move `mm` along that line, made one long, in place of toward the hollow's middle.
+            al = w_.get("along")
             for r in sel:
-                d = mid_h - Xn[r]; d /= max(np.linalg.norm(d), 1e-12)
+                if al is not None:
+                    d = np.asarray(al, float); d = d / max(np.linalg.norm(d), 1e-12)
+                else:
+                    d = mid_h - Xn[r]; d /= max(np.linalg.norm(d), 1e-12)
                 Xn[r] += d * float(w_["mm"]) * 0.001
-            said.append({"rings": list(w_["rings"]), "turnFrom": w_["turnFrom"], "turnTo": w_["turnTo"], "mm": w_["mm"], "points": [int(n_old + r) for r in sel]})
+            said.append({"rings": list(w_["rings"]), "turnFrom": w_["turnFrom"], "turnTo": w_["turnTo"], "mm": w_["mm"], "points": [int(n_old + r) for r in sel],
+                         **({"along": [float(v) for v in al]} if al is not None else {})})
         newP[n_old:n_old + n_new] = Xn.astype(newP.dtype)
         X = newP[n_old:n_old + n_new].astype(float)
         report["wallsIn"] = said
