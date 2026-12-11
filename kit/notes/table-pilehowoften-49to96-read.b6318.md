@@ -20,3 +20,5 @@ The place was kept for 27 to 30 ticks on 16 of the lost nights and for 51 and 52
 With the reads before: lost nights 6 of seeds 1 to 24, 10 of 25 to 48, 18 of 49 to 96: 34 of 96. A pile at the kept
 place while it is kept: 0 of 34. Row 8 stays NOT MET by name, 8.57 mm against 60; way C stays on paper.
 Log: stills/table_builder_twenty/b6318/keysline.on1c0f094d.log.txt.
+
+SET RIGHT (B6332 (3), 10:54 AM MT): "6 of seeds 1 to 24" above is wrong. Seeds 15 to 24 had not been read for lost nights; read now, seeds 16 and 21 are lost too. MEASURED: 8 of seeds 1 to 24, 10 of 25 to 48, 18 of 49 to 96: 36 of 96; a thing at the kept place while it is kept on 0 of 36 (kit/notes/table-keysdrawn-read.b6332.md).

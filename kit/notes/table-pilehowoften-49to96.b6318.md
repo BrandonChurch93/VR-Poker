@@ -15,3 +15,5 @@ FORECAST for seeds 49 to 96 (48 nights):
 4. As-if at the usual place on all ticks read: standing ticks on 48 of 48 nights (cards alone).
 5. Time: about 28 min 20 s, give or take 3 min (24 nights took 14 min 10 s).
 If a night shows a pile at the kept place it is said at once, by seed and tick.
+
+SET RIGHT (B6332 (3), 10:54 AM MT): "6 of seeds 1 to 24" above is wrong. Seeds 15 to 24 had not been read for lost nights; read now, seeds 16 and 21 are lost too. MEASURED: 8 of seeds 1 to 24, 10 of 25 to 48, 18 of 49 to 96: 36 of 96; a thing at the kept place while it is kept on 0 of 36 (kit/notes/table-keysdrawn-read.b6332.md).
