@@ -1,0 +1,41 @@
+# B6140 (4): Pin-Row Ownership, Remade Records, and Join Readers of `sal-head.rough.glb`
+
+Read-only audit by files alone on `0743e0b4e5e8990add0835022de9bcdd1b7c9ec5` (no build, no draw).
+
+## 1. The Two Pin Rows (sha256 of `public/assets/men/sal-head.rough.glb`)
+
+### Pin Row 1 — `tests/scene.sal.collar-cap.test.ts`
+- **Row**: `B2779 (3) & B2819 (3): the made cap of Sal's shirt's top beside the jaw` -> `rough: the cap lies at the depth made for the rough head and the rough body of the tree (rough.cap.json)`
+- **Owner**: Sal's scene / body builder (Sal's second builder — owns `src/scenes/sal/built/cap.ts`, `src/scenes/sal/built/cap.tool.ts`, `src/scenes/sal/built/rough.cap.json`, and `scripts/lower-sal-shirt-cap.mts`).
+- **Pinned artifact**: `src/scenes/sal/built/rough.cap.json` (`head.sha256` and `head.blob`, currently `b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54` / `f7e0655d1d6983b9ea745dc621edba57651bef6f`).
+- **Record remade by owner after a laying**: Run `npm run sal:cap`, which executes:
+  `tsx src/scenes/sal/built/cap.tool.ts && tsx scripts/lower-sal-shirt-cap.mts && node tools/sal_rough_cloth.mjs`
+  This regenerates `src/scenes/sal/built/rough.cap.json` (new `head.sha256` and `head.blob`), `public/assets/men/sal-body.rough.glb` (if cap depth changes), and `src/scenes/sal/built/rough.cloth.json`. (Because `60fefd1e6` moves only eyeball vertex `30` and leaves the head/jaw mesh byte-identical, the ray count and made depth are unchanged.)
+
+### Pin Row 2 — `tests/head.sal-b4038-laugh-lower-row.test.ts`
+- **Row**: `B4038: Sal's lower teeth's strip at the laugh's peak against the copy's bars (laugh_strip.py's record, no draw)` -> `rough: the record speaks of the pair that stands (sha256 of sal-head.rough.glb)`
+- **Owner**: The mouth-inside builder (`agent/mouth-inside-fit-b3852` / mouth-inside pipeline — owns `pipeline/mouth/built/sal.laughstrip.json`, `pipeline/mouth/laugh_strip.py`, and `tests/head.sal-b4038-laugh-lower-row.test.ts`).
+- **Pinned artifact**: `pipeline/mouth/built/sal.laughstrip.json` (`tiers.rough.sha256`, currently `b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54`).
+- **Record remade by owner after a laying**: Run `pipeline/mouth/laugh_strip.py` (from the mouth-inside builder's tree; the script is not tracked on `0743e0b4`) against the landed head pair to regenerate `pipeline/mouth/built/sal.laughstrip.json` with the updated `tiers.rough.sha256`. (Because `60fefd1e6` leaves the mouth/teeth/lip vertices byte-identical, the strip column measurements do not change.)
+
+## 2. What Else of the Join Reads `public/assets/men/sal-head.rough.glb`'s Bytes
+
+Search across all `tests/**/*.test.ts` and `pipeline/**/*.test.mjs` on `0743e0b4`:
+
+- **Other sha256 / byte pins of `public/assets/men/sal-head.rough.glb`**: **None.**
+  - `tests/faces.shapes-left-out.test.ts` contains a legacy `KNOWN_FAULT` prefix (`2d973be45836056c`) that already does not match `0743e0b4` (`b59581fc...`) and passes on shape names alone.
+  - `tests/pipeline.mouth.bytes.test.ts` (`pipeline/mouth/built/bytes.json`) pins historical commit `7396dda57a...`, not the landed `public/assets/men/sal-head.rough.glb`.
+  - `tests/ui.portraits.test.ts` (`public/assets/ui/portraits.json`) and `tests/world.sal.bodymask.test.ts` pin `sal-head.film.glb`, not `sal-head.rough.glb`.
+
+- **Shared helper modules that load `public/assets/men/sal-head.rough.glb` on disk**:
+  - `src/scenes/sal/built/shipped.ts` (`BUILT_FILES`), `src/scenes/sal/built/testing.ts` (`builtPaths("rough")`, `joinFromDisk("rough")`), `src/scenes/sal/built/cap.ts`, `src/scenes/sal/built/cap.tool.ts`, `src/scenes/sal/built/built.tool.ts`, `src/scenes/sal/built/headsteps.tool.ts`, `src/scenes/sal/built/places.tool.ts`, `src/scenes/sal/built/index.ts`.
+
+- **Direct file readers (`sal-head.rough.glb` named directly in `tests/`, 19 real readers excluding `tests/men.rest.test.ts` mock)**:
+  - `tests/faces.blind-sheet-tool.test.ts`, `tests/faces.shapes-left-out.test.ts`, `tests/head.sal-b2965-rough-roll-and-lid.test.ts`, `tests/head.sal-b3004-rough-undereye-crease-tone.test.ts`, `tests/head.sal-b4186-speech-corner.test.ts`, `tests/head.sal-rough-upper-lip-flap.test.ts`, `tests/look.rides.test.ts`, `tests/scene.sal.b2518-brow-fold-nostril.test.ts`, `tests/scene.sal.b2763-eyeball-radial-guard.test.ts`, `tests/scene.sal.eye-glint.browser.test.ts`, `tests/scene.sal.jaw-open-parity.test.ts`, `tests/scene.sal.k4-brow-and-skin.test.ts`, `tests/scene.sal.lid-edge-and-glint.test.ts`, `tests/scene.sal.lip-rim.test.ts`, `tests/scene.sal.lip-seam-parity.test.ts`, `tests/scene.sal.rough-albedo-card.test.ts`, `tests/scene.sal.rough-lid-dots-and-crease.test.ts`, `tests/scene.sal.rough-shape-parity.test.ts`, `tests/scene.sal.under-eye-color.browser.test.ts`. (All 19 already run before/after in Bar 5.)
+
+- **Template / `builtPaths("rough")` / helper readers of `sal-head.rough.glb` in Node**:
+  - Already run in Bar 5 (18 files): `tests/head.sal-b2611-brow-clearance.test.ts`, `tests/head.sal-b2814-l75-lid-split.test.ts`, `tests/head.sal-b2889a-laugh-upper-lip.test.ts`, `tests/head.sal-b2889b-lower-lip-step.test.ts`, `tests/head.sal-b2936-roll-and-blots.test.ts`, `tests/head.sal-b2953-scowl-upper-lid.test.ts`, `tests/head.sal-b2960-half-blink-slivers.test.ts`, `tests/head.sal-b2960c-laugh-undereye-patches.test.ts`, `tests/head.sal-b3004-forehead-unchanged.test.ts`, `tests/head.sal-b3303-lower-lip-dip.test.ts`, `tests/head.sal-b3384-undereye-ridges.test.ts`, `tests/head.sal-b4038-laugh-lower-row.test.ts`, `tests/head.sal-b4149-lower-lip-crest-fall.test.ts`, `tests/look.clay.test.ts`, `tests/look.lip.test.ts`, `tests/look.winding.test.ts`, `tests/scene.sal.collar-cap.test.ts`, `tests/world.sal.bodymask.test.ts`.
+  - Additional join/scene/faces/men Node tests reading Sal rough via `builtPaths("rough")` / `joinFromDisk("rough")` / head-form helpers (not yet run in Bar 5): `tests/faces.headcast.test.ts`, `tests/faces.laugh-floor.test.ts`, `tests/faces.look-ease-turn.test.ts`, `tests/faces.sal-card-look.test.ts`, `tests/faces.sal-laugh-iris.test.ts`, `tests/faces.sal-spoken-jaw.test.ts`, `tests/faces.sal-whole-blink.test.ts`, `tests/faces.seat-cap-step.test.ts`, `tests/faces.seat-head-turn.test.ts`, `tests/men.facereads.test.ts`, `tests/men.joinread.test.ts`, `tests/men.outsidesip.test.ts`, `tests/men.pacejoin.test.ts`, `tests/men.pacestep.test.ts`, `tests/men.reachjoins.test.ts`, `tests/men.secondturn.test.ts`, `tests/men.sipcuts.test.ts`, `tests/men.startcost.test.ts`, `tests/scene.men.heads.test.ts`, `tests/scene.sal.b707-sip-look.test.ts`, `tests/scene.sal.head-slice.test.ts`, `tests/scene.sal.joined.test.ts`, `tests/scene.sal.loading.test.ts`, `tests/scene.sal.pbr-and-budget.test.ts`, `tests/scene.sal.pitch30-clearance.test.ts`, `tests/scene.sal.played.test.ts`, `tests/scene.sal.smokecaption.test.ts`, `tests/talk.mouth-drawn.test.ts`.
+
+- **Browser / page tests serving `public/assets/men/sal-head.rough.glb` over Vite (`tier=rough`)**:
+  - Sal eye/lid/face browser tests: `tests/scene.sal.b2611-brow-holes.browser.test.ts`, `tests/scene.sal.b2617-laugh-eye-opening.browser.test.ts`, `tests/scene.sal.b2701-iris-lower-arc.browser.test.ts`, `tests/scene.sal.b2712-laugh-pupil-hidden.browser.test.ts`, `tests/scene.sal.blink-slit.browser.test.ts`, `tests/scene.sal.closed-lid-colour.browser.test.ts`, `tests/scene.sal.closed-lid-spread.browser.test.ts`, `tests/scene.sal.collar.browser.test.ts`, `tests/scene.sal.collar-fold-dark.browser.test.ts`, `tests/scene.sal.laugh-flap.browser.test.ts`, `tests/scene.sal.lid-rim.browser.test.ts`, `tests/scene.sal.lower-lip-step.browser.test.ts`, `tests/scene.sal.rough-lid-wedge-block.browser.test.ts`, `tests/scene.sal.whole-blink.browser.test.ts`, `tests/faces.eye-disc-drawn.test.ts`, `tests/faces.sal-laugh-cigar-lip-gap.browser.test.ts`, `tests/faces.sal-laugh-eye-arch.test.ts`, `tests/faces.sal-laugh-upper-lip-drawn.browser.test.ts`, `tests/faces.sal-smile-teeth-band.test.ts`, `tests/world.eye.knee.test.ts`, `tests/world.sal.eyewhite.test.ts`, `tests/world.sal.sockets.test.ts`, `tests/join.heads.test.ts`, `tests/join.drawlines.test.ts`, `tests/join.shaderconsole.test.ts`, plus the broader page/world/shop/table browser tests that load the rough room (`page.*`, `world.*`, `table.*`, `shop.*`, `ui.words*`).
