@@ -1,0 +1,3 @@
+before the film page draw, film 1b847a62 3:19:00 AM memory 7132 disk 3342
+page film: CAP ended after 630 s; wtJ 4afd7ee6e stray 0 3:29:30 AM   3:29:30 AM memory 7134 disk 3342
+the watcher: lowest free disk 3197 MB at 3:20:36 AM, 611 reads 3:29:31 AM memory 7133 disk 3342

@@ -1,0 +1,19 @@
+c101 PAGE (B6138 (3); B6127 (5)(c), whose the 7 px are). Written 3:30:20 AM MT Dec 11, 2026 (clock read).
+MEASURED: bash t16_chain.sh c101 /tmp/s113/base.film.glb lay, ONE film page draw of bcbbbe7c's own film 1b847a62 on bcbbbe7c, c99's four print lines laid in the
+run tree alone (diff byte for byte c99.copy.diff). Words and disk forecast pushed before it at 3855fd3f. Print: c101.out. Clock lines from c101.prog.
+THE RUN: began 3:19:00 AM, ended 3:29:30 AM, 630 s, rc 0. Lowest free disk 3197 MB at 3:20:36 AM (611 reads), over the floor of 3,000. Disk 3342 MB before and
+  3342 MB after. Run tree back at 4afd7ee6e, 0 stray files; the laid copy taken out. Kept: the log (48507 bytes) and this print. No still kept by me.
+ROWS: 8 failed, 8 passed, 15 skipped; the 16 rows by name and mark are the base's kept draw's (diff of the two sorted lists: 0 lines). No row read as a bar here.
+THE 33 DARK PX OVER THE TOOTH TOPS ON THE BASE, by the page's own columns (15 columns):
+  page x 774: 5 px, y 541 to 545, INSIDE the outline's run (y 535 to 545); no px of that run reaches the lit mark. Lum top down 63 64 66 62 49.
+  page x 776 to 784: 19 px (3, 3, 3, 3, 2, 2, 1, 1, 1), y 532 to 534, ABOVE the outline's run (which begins at y 535, its first lit px).
+  page x 898, 899, 900, 902: 7 px (1, 1, 2, 3), y 531 to 533, ABOVE the outline's run (which begins at y 534).
+  page x 905: 2 px, y 548 to 549, INSIDE the outline's run (y 534 to 549); no px of that run reaches the lit mark. Lum top down 56 30.
+SO, (c): the 7 px inside the outline are 5 at page x 774 and 2 at page x 905, the row's two end columns. They are px of the upper teeth's own outline,
+  the mouth's and so mine, not the head's skin. The other 26 px stand above the outline (19 at the left, 7 at the right).
+  By files (a5.page.txt B1 to B5): x 774 is tooth at 2 places of 4 and hollow at 2; x 905 is tooth at 4 of 4.
+  WHY the two end columns hold no lit px: UNKNOWN. A guess, not read: my own paint key that shades the row's ends, and the light.
+  What stands at the 26 px above the outline (lip skin, gum or hollow): not read by this print.
+FORECASTS: 8 and 8 and 0 rows differ, held. 33 px in 15 columns, held. x 774 5 px inside, y 541 to 545, held. x 776 to 784 19 px above, held.
+  9 px in 5 columns at the right, 2 inside and 7 above, held. My earlier guess for the 2 (x 905, y 533): the column held, the rows MISSED (y 548 to 549).
+  About 605 s: 630 s. Disk low about 3197 MB: 3197 MB.
