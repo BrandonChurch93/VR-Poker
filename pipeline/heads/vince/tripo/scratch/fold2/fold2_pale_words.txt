@@ -1,0 +1,26 @@
+fold2_pale_words.txt -- words for ONE read that is NOT ORDERED and NOT RUN. /root/vince_head_second, clock read 3:32:30 AM MT, Dec 11, 2026,
+written before any tool for it exists. No bar: it rules nothing. It runs only on the lead's word (offered in Report 315, 3:31:30 AM).
+WHY. Reader y2 on sheet m523 (fold2_sheet_1), row 8 (the close camera, tick 60), STATED by him: by eye, before any count, "a pale
+yellowish streak" on the lower lip's rim of his cell A at about x 315-325, y 237-238 ("B has none") and "a pale yellowish-white streak"
+at about x 415-424, y 219-226 (in B "a fainter and shorter pale pink streak"); by his rule (Lum at least 160 and tooth-coloured, G at
+least 0.81 R, within 3 px of his lower rim line, outside his stick band) A 19 px, B 1 px; in rows 1 to 7, 0 columns in both. By the key
+A of row 8 is the trial's cell. WHAT THOSE PX ARE IS UNKNOWN: teeth that stand over a rim the trial moved down, light on the rim, or
+another thing. This read is to say which, by files, and it mends nothing.
+WHAT IT WOULD READ (no draw, no build, no make; no file written but its print):
+ A. On my two stills /dev/shm/fold2_sheet/{tip,trial}/vince_film_close_laugh_t60.png (1280 x 720; the sheet's cell is the still's
+    x 192..831, y 308..707), EVERY px of two boxes, no sampling: the cell's x 310..330, y 232..242 and x 410..428, y 215..230. Printed for
+    tip and trial: the count of px with Lum at least 160 and G at least 0.81 R (y2's two colour rules; his rim line and stick band are
+    set by his hand and are not mine, so my counts need not be his 19 and 1), and each such px's place and colour. The same two boxes'
+    counts on the stills of ticks 18 and 70 are NOT comparable (the mouth lies elsewhere in the cell) and are not read.
+ B. By the two films' files and the page's record /tmp/vh/pw/laugh.film.json (the laugh's still, 60 ticks on: the shapes' weights and
+    the head's place; one mesh of 28,273 points, not skinned): every point laid by the port's own moves (line8_by_shape.py, carried),
+    set into the room by the record's matrix and into the still's px by the close camera 0,1.25,0.898,-0.827,1.26,0,13.3. For each px
+    of the two boxes of A: the triangle of the mesh that lies nearest the camera there, in the tip and in the trial, named by its three
+    points, and whether its points are skin (the port's own split: 16,050 skin points) or not skin (teeth and the mouth's inside). Printed:
+    how many px of each box show a not-skin triangle in the tip and in the trial, and for the px that change from skin to not skin, how
+    far (mm, along the still's up) the rim's nearest moved point went down in the trial.
+ C. A check of B before its numbers are used: the drawn px of the lower lip's rim in the tip's still against B's own rim in a column
+    I name in the print; if they part by more than 2 px the print says B's camera is not the page's and B's numbers are not used.
+WHAT IT IS NOT: a bar, a mend, a second make, a proposal. The record of B is of the placed film in the game tree /tmp/vh/game, drawn on
+Dec 10; the stills of A are of the export /tmp/vh/tip: two trees, said here; C is the check between them.
+SIZE, FORECAST: one process under ulimit -v 3000000; under 120 s; peak under 600 MB; root 0 MB for the run (print to /dev/shm).
