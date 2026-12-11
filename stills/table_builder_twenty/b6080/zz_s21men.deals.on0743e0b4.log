@@ -1,0 +1,86 @@
+commit 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, a probe, the sound's list not read, every deal of Sal's; START 1:42:16 AM
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/wt[39m
+
+[90mstdout[2m | tests/zz_s21men.test.ts[2m > [22m[2mno loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2)[2m > [22m[2mrough, the whole night of seed 21, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer
+[22m[39mZZD TOUCH card.0 tick 4592: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 250.4 mm, L hold 109.9 mm from the drawn card; giver touch 4592 letGo 4656
+ZZD TOUCH card.4 tick 4592: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 249.5 mm, L hold 109.1 mm from the drawn card; giver touch 4592 letGo 4640
+ZZD TOUCH card.7 tick 4592: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 248.7 mm, L hold 108.5 mm from the drawn card; giver touch 4592 letGo 4652
+ZZD TOUCH card.9 tick 4592: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 248.3 mm, L hold 108.1 mm from the drawn card; giver touch 4592 letGo 4720
+ZZD TOUCH card.10 tick 4592: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 248.0 mm, L hold 107.9 mm from the drawn card; giver touch 4592 letGo 4692
+ZZD TOUCH card.12 tick 4592: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 247.5 mm, L hold 107.5 mm from the drawn card; giver touch 4592 letGo 4644
+ZZD TOUCH card.18 tick 4592: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 246.1 mm, L hold 106.3 mm from the drawn card; giver touch 4592 letGo 4648
+ZZD TOUCH card.25 tick 4592: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 244.4 mm, L hold 104.9 mm from the drawn card; giver touch 4592 letGo 4688
+ZZD TOUCH card.26 tick 4592: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 244.2 mm, L hold 104.7 mm from the drawn card; giver touch 4592 letGo 4668
+ZZD TOUCH card.28 tick 4592: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 243.7 mm, L hold 104.4 mm from the drawn card; giver touch 4592 letGo 4664
+ZZD TOUCH card.29 tick 4592: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 243.5 mm, L hold 104.2 mm from the drawn card; giver touch 4592 letGo 4684
+ZZD TOUCH card.30 tick 4592: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 243.2 mm, L hold 104.0 mm from the drawn card; giver touch 4592 letGo 4700
+ZZD TOUCH card.31 tick 4592: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 243.0 mm, L hold 103.8 mm from the drawn card; giver touch 4592 letGo 4708
+ZZD TOUCH card.37 tick 4592: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 241.6 mm, L hold 102.7 mm from the drawn card; giver touch 4592 letGo 4680
+ZZD TOUCH card.39 tick 4592: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 241.1 mm, L hold 102.3 mm from the drawn card; giver touch 4592 letGo 4724
+ZZD TOUCH card.40 tick 4592: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 240.9 mm, L hold 102.1 mm from the drawn card; giver touch 4592 letGo 4672
+ZZD TOUCH card.44 tick 4592: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 239.9 mm, L hold 101.4 mm from the drawn card; giver touch 4592 letGo 4696
+ZZD TOUCH card.45 tick 4592: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 239.7 mm, L hold 101.2 mm from the drawn card; giver touch 4592 letGo 4712
+ZZD TOUCH card.46 tick 4592: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 239.5 mm, L hold 101.0 mm from the drawn card; giver touch 4592 letGo 4676
+ZZD TOUCH card.48 tick 4592: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 239.0 mm, L hold 100.7 mm from the drawn card; giver touch 4592 letGo 4716
+ZZD LEAVES card.0 tick 4605: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 275.8 mm, L hold 77.5 mm from the drawn card; giver touch 4592 letGo 4656
+ZZD LEAVES card.4 tick 4605: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 274.7 mm, L hold 77.0 mm from the drawn card; giver touch 4592 letGo 4640
+ZZD LEAVES card.7 tick 4605: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 273.9 mm, L hold 76.7 mm from the drawn card; giver touch 4592 letGo 4652
+ZZD LEAVES card.9 tick 4605: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 273.4 mm, L hold 76.5 mm from the drawn card; giver touch 4592 letGo 4720
+ZZD LEAVES card.10 tick 4605: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 273.2 mm, L hold 76.3 mm from the drawn card; giver touch 4592 letGo 4692
+ZZD LEAVES card.12 tick 4605: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 272.6 mm, L hold 76.1 mm from the drawn card; giver touch 4592 letGo 4644
+ZZD LEAVES card.18 tick 4605: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 271.1 mm, L hold 75.5 mm from the drawn card; giver touch 4592 letGo 4648
+ZZD LEAVES card.25 tick 4605: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 269.3 mm, L hold 74.8 mm from the drawn card; giver touch 4592 letGo 4688
+ZZD LEAVES card.26 tick 4605: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 269.0 mm, L hold 74.7 mm from the drawn card; giver touch 4592 letGo 4668
+ZZD LEAVES card.28 tick 4605: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 268.5 mm, L hold 74.5 mm from the drawn card; giver touch 4592 letGo 4664
+ZZD LEAVES card.29 tick 4605: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 268.2 mm, L hold 74.4 mm from the drawn card; giver touch 4592 letGo 4684
+ZZD LEAVES card.30 tick 4605: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 268.0 mm, L hold 74.3 mm from the drawn card; giver touch 4592 letGo 4700
+ZZD LEAVES card.31 tick 4605: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 267.7 mm, L hold 74.2 mm from the drawn card; giver touch 4592 letGo 4708
+ZZD LEAVES card.37 tick 4605: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 266.2 mm, L hold 73.7 mm from the drawn card; giver touch 4592 letGo 4680
+ZZD LEAVES card.39 tick 4605: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 265.6 mm, L hold 73.6 mm from the drawn card; giver touch 4592 letGo 4724
+ZZD LEAVES card.40 tick 4605: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 265.4 mm, L hold 73.5 mm from the drawn card; giver touch 4592 letGo 4672
+ZZD LEAVES card.44 tick 4605: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 264.4 mm, L hold 73.2 mm from the drawn card; giver touch 4592 letGo 4696
+ZZD LEAVES card.45 tick 4605: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 264.1 mm, L hold 73.1 mm from the drawn card; giver touch 4592 letGo 4712
+ZZD LEAVES card.46 tick 4605: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 263.8 mm, L hold 73.0 mm from the drawn card; giver touch 4592 letGo 4676
+ZZD LEAVES card.48 tick 4605: first 4572, stamped "deal" since 4572, cut null; Sal "deal" since 4572; R hold 263.3 mm, L hold 72.9 mm from the drawn card; giver touch 4592 letGo 4716
+ZZD TOUCH card.2 tick 7240: first 7217, stamped "deal the draw" since 7220, cut null; Sal "deal the draw" since 7220; R hold 294.3 mm, L hold 90.1 mm from the drawn card; giver touch 7240 letGo 7280
+ZZD TOUCH card.3 tick 7240: first 7217, stamped "deal the draw" since 7220, cut null; Sal "deal the draw" since 7220; R hold 294.1 mm, L hold 89.9 mm from the drawn card; giver touch 7240 letGo 7308
+ZZD TOUCH card.34 tick 7240: first 7217, stamped "deal the draw" since 7220, cut null; Sal "deal the draw" since 7220; R hold 290.4 mm, L hold 85.9 mm from the drawn card; giver touch 7240 letGo 7340
+ZZD LEAVES card.2 tick 7249: first 7217, stamped "deal the draw" since 7220, cut null; Sal "deal the draw" since 7220; R hold 294.9 mm, L hold 36.3 mm from the drawn card; giver touch 7240 letGo 7280
+ZZD LEAVES card.3 tick 7249: first 7217, stamped "deal the draw" since 7220, cut null; Sal "deal the draw" since 7220; R hold 294.7 mm, L hold 36.2 mm from the drawn card; giver touch 7240 letGo 7308
+ZZD LEAVES card.34 tick 7249: first 7217, stamped "deal the draw" since 7220, cut null; Sal "deal the draw" since 7220; R hold 290.6 mm, L hold 33.8 mm from the drawn card; giver touch 7240 letGo 7340
+ZZD LEAVES card.6 tick 7385: first 7353, stamped "puff his cigar" since 7352, cut 7356; Sal "deal the draw" since 7356; R hold 266.9 mm, L hold 71.7 mm from the drawn card; giver none
+ZZD LEAVES card.17 tick 7391: first 7353, stamped "puff his cigar" since 7352, cut 7356; Sal "deal the draw" since 7356; R hold 262.7 mm, L hold 178.8 mm from the drawn card; giver none
+ZZD LEAVES card.47 tick 7397: first 7353, stamped "puff his cigar" since 7352, cut 7356; Sal "deal the draw" since 7356; R hold 258.1 mm, L hold 242.0 mm from the drawn card; giver none
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/zz_s21men.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 19517[2mms[22m[39m
+[31m     [31m×[31m rough, the whole night of seed 21, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer[39m[33m 19516[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/zz_s21men.test.ts[2m > [22mno loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2)[2m > [22mrough, the whole night of seed 21, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer
+[31m[1mAssertionError[22m: the night was played to its end: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/zz_s21men.test.ts:[2m260:66[22m[39m
+    [90m258|[39m         holdWas [33m=[39m holdNow[33m;[39m
+    [90m259|[39m       }
+    [90m260|[39m       expect(world.game.over, "the night was played to its end").toBe(…
+    [90m   |[39m                                                                  [31m^[39m
+    [90m261|[39m       const named = [...byWhat.entries()].sort((a, b) => b[1] - a[1]).…
+    [90m262|[39m       console[33m.[39m[34mlog[39m(
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m   Start at [22m 08:42:17
+[2m   Duration [22m 22.38s[2m (transform 2.19s, setup 0ms, import 2.64s, tests 19.52s, environment 0ms)[22m
+
+EXIT 1 END 1:42:39 AM
