@@ -1,0 +1,21 @@
+fre() { df -m / | tail -1 | awk '{print $4}'; }
+runone() { # $1 name, $2 env word, $3 file
+  if [ "$(fre)" -lt 1000 ]; then stamp "STOP: free $(fre) MB under 1000; $1 NOT BEGUN"; return; fi
+  stamp "before $1: load $(cut -d' ' -f1-3 /proc/loadavg); vitest alive $(pgrep -fc 'vitest'); free $(fre) MB"
+  ( env "$2" npx vitest run --project unit --no-file-parallelism --maxWorkers=1 --reporter=default --reporter=json --outputFile=/tmp/b6091_$1.json "$3" > /tmp/b6091_$1.log 2>&1; echo "exit $?" >> /tmp/b6091_$1.log ) &
+  RPID=$!
+  RLOW=$(fre)
+  while kill -0 $RPID 2>/dev/null; do
+    RNOW=$(fre); if [ "$RNOW" -lt "$RLOW" ]; then RLOW=$RNOW; fi
+    if [ "$RNOW" -lt 1000 ]; then stamp "STOP: free $RNOW MB under 1000; $1 is stopped"; pkill -f "b6091_$1.json"; sleep 5; break; fi
+    sleep 2
+  done
+  stamp "$1 [$2 $3] ended: $(tail -1 /tmp/b6091_$1.log | cut -c1-40); $(sed 's/\x1b\[[0-9;]*m//g' /tmp/b6091_$1.log | grep -E 'Test Files|^ +Tests |Duration' | sed 's/  */ /g' | tr '\n' ';' | cut -c1-300); lowest free seen $RLOW MB; free now $(fre) MB; status lines $(git status --short | wc -l)"
+}
+stamp "PR134 begins: B6091 (3), the no-download run on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5: 10 of the 27 skipped rows read on the LANDED files of public/assets/men by an env word, three files, one process at a time; HEAD $(git rev-parse HEAD); status lines $(git status --short | wc -l); free $(fre) MB"
+runone skipA_clay LOOK_HEAD_DIR=public/assets/men tests/look.clay.test.ts
+sleep 10
+runone skipB_winding LOOK_HEAD_DIR=public/assets/men tests/look.winding.test.ts
+sleep 10
+runone skipC_blendersal SAL_BODY_DIR=public/assets/men tests/blender.sal.test.ts
+stamp "PR134 ends"
