@@ -107,3 +107,18 @@ B6317 (3) (a), ONE MORE READ, words and forecast before it (a2.mjs = a.mjs, its 
  the scratch built plain; a2.mjs film 60; the tip back. One process. No row run. Not begun under 1,500 MB.
  Forecast: first built again on turn 46–52; on the turn after it ui.captions holds 1 caption whose place is within 0.01 m of the mesh's place read from the
  drawer and whose size is within 0.01 m of 0.484 x 0.126; talk.speaking holds 1 line; refusal null. Which man: UNKNOWN (I forecast none).
+
+B6317 (3) (a), THE ONE MORE READ — MEASURED, my machine, scratch a6f6f69793876ba083fc989fb476906756a49786 built plain, 1 process 9:43:38–9:45:29 AM MT, exit 0,
+ disk 1,630 MB while it stood; TIP BACK 9:45:30 AM MT: head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, status 0, index 2ae10cca45f9e000, lobbyStill false, 1,908 MB.
+ (out_A2_film.txt)
+     Sit offered 17.28 s; 90 programs before the press; 60 turns after it took 83.95 s; 1 FIRST BUILT on turn 48, 71.79 s after the press (forecast 46–52: HELD),
+     the same marks, first drawn the same turn, 6 indices, at [0.132, 1.438, 0.063] m, scale [0.484, 0.126, 1], map 2327 x 604 from an array of 5,622,032 B.
+     THE WORLD'S OWN STATE on turn 49: tick 13; captions on; talk.speaking holds 1 line: E1.01, speaker Donnie, ticks 0–239, moment E1.m01;
+     ui.captions holds 1 caption: line E1.01, speaker Donnie, text "There he is!", from tick 6 to tick 73,
+     place p [0.132, 1.438, 0.063], width 0.485 m, height 0.126 m, since tick 6; refusal null.
+     On turn 2 (tick 4): the same line speaking, captions [] (none yet).
+     Forecast HELD: 1 caption, place equal to the mesh's to 0.001 m, size within 0.001 m, 1 line speaking, refusal null.
+     SO: the mesh that first asks for the program is Donnie's caption plate (by file `ui.caption.Donnie`, src/ui/words3d.ts line 219; the name itself is STATED,
+     the place, size and words are MEASURED), and what brings it in is the caption of the night's first spoken line, E1.01 "There he is!".
+     UNKNOWN: on which turn the world reached tick 6, and so whether the plate is first drawn on the caption's first turn or later. NOT READ.
+     NOT READ: the rough tier (its print showed 0 first built in 97 turns; by file its words are drawn by two batched meshes, words3d.ts lines 159–165).
