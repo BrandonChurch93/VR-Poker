@@ -4717,7 +4717,7 @@ So the px came because a moved triangle that stood in front went from them, not 
 
 THE PASSES of RHF4, MEASURED: 10 run. His left, seat 13.3, his nearer over 3 mm: 283; 281; 278; 277 (passes 4 to 8); 276
 against 276 from pass 9 (the places 12654, 12669, 12703 shortened). His right, mirrored 13.3: 430 against 429 in every pass,
-though the places 782 and 1071 were multiplied by 0.75 ten times.
+though place 782 was multiplied by 0.75 ten times and place 1071 eight times (set right at 7:54 PM: I had written ten of both).
 
 | bar | the forecast RHF4 (his left, his right) | reads |
 |---|---|---|
@@ -4737,3 +4737,21 @@ ecafd11e, not mended. No bar is moved; no film byte changed.
 A LIMIT of this reader, said: its px come from places laid every 0.25 mm on each triangle (0.83 px apart at 13.3 by my
 arithmetic from 3.33 px a mm), not from a drawer's fill; a px held by one such place at a triangle's edge can leave on a
 move of any size. UNKNOWN: whether the 1 px stays when place 782 is not moved at all.
+
+## 7:54 PM MT, Dec 10: the film ears: ONE more forecast by counts (rule RHF5), words pushed BEFORE the count (job 1183); NO build, no film byte changes
+
+Why: RHF4 reads red on bar 5 by 1 px though the place whose triangle stood in front of that px at standing (782) was
+multiplied by 0.75 ten times. It stood UNKNOWN whether the px stays when that place is not moved at all.
+
+THE FORECAST, rule RHF5, in words (in memory alone; the film ecafd11e alone; no head file written): rule RHF4 as worded at
+7:42 PM with ONE change in the passes: a place with a gain over 0 whose move already stands under a tenth of the move rule
+RHF gave it is LEFT OUT (its move set to 0) instead of multiplied by 0.75. At most 16 passes. Nothing else would move.
+
+THE BARS: the five of 4:20 AM for the film ears, word for word, not moved (as written at 1:22 PM above). Bar 1 is read
+again after the passes: a place left out can leave his points over 3 mm.
+If a bar reads red: I write which and by how much; nothing is built. If every bar reads met: I mail the count; nothing is
+built without the lead's word (B5784: no film byte changes by the ONE build as it stands).
+STATED beforehand: whether RHF5 meets all five is UNKNOWN before the count. The tool's check on itself as before (283
+against 276; 430 against 429 before the first pass; passes 1 to 9 as job 1182's).
+Tool: `ear_held_move_held_from_the_seats_a_place_shortened_under_a_tenth_left_out.py` (RHF4's tool, copied, the one change;
+it also writes each moved place's move by RHF and after the passes).
