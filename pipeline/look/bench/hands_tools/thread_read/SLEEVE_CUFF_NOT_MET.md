@@ -89,3 +89,15 @@ The one road of line 2, the broad colour field out, as its page read stands (no 
 So that road moves F1 toward its bar on three of the four and takes F3 from inside or near to 2.8 to 6.2 against 9.0: its forecast
 is NOT MET on F1 on all four and NOT MET on F3 on all four. F2, F4 and B1 with the field out: not in that read, UNKNOWN. Line 2
 then has no road of mine with a forecast inside, and joins lines 1, 3, 6, 7, 9, 11, 12.
+
+## The other lines set against the tables behind the digest, 01:46 MT (words; no number measured again)
+
+Lines 1, 3, 5, 6, 11 and 12 read as the records have them. One number added to line 7, MEASURED tonight on the standing tree's
+still at frame 400 (t_e8a2_film_std_hem.txt, t_e8a2_rough_std_hem.txt): the rim by the tool 1.137 and 1.154 film, 1.211 and 1.232
+rough (bar 1.279 to 1.403); by the one rule 1.141, 1.145, 1.213, 1.241 (1.256 to 1.396). Line 6's 0.707 to 0.784 at frame 400 is
+both reads together: by the tool 0.709, 0.707 film and 0.757, 0.777 rough; by the one rule 0.715, 0.722, 0.753, 0.784.
+
+## Line 10's cost: which of the 8 files that read the mesh's corners read the seam rings' place along the arm. Forecast, 01:46 MT, before the rows are read (no test run, no file edited)
+
+Forecast: at most 2 of the 8 hold a row that reads where the seam's rings lie along the arm (my marks: cuff-hem and cuff); the
+other 6 read other parts or the rings' places round the arm alone. UNKNOWN until read.
