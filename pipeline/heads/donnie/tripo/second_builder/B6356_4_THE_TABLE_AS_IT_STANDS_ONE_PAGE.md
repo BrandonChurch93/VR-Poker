@@ -79,3 +79,18 @@ is built only on the lead's word.
 Unchanged from the long paper: the rough's own json; the lower
 lids' probe count; point 1457's rows C and SP; the two fold-texel
 rows of nc1. Each has its line there saying what would read it.
+
+## Added 12:08 PM MT, Dec 11 (the long paper's foot holds each in full)
+
+- The lamps' group: of its 13 first rows no note names the lamps or
+  the grade alone (1 the shape at the laugh, 1 the shape or the
+  normal picture, 6 open, 5 silent). Sums not changed.
+- The five unread: the step nc1's first cell cannot pass on any
+  rough after fa1c1f2c (MEASURED read-only on scratch: 8 base rows
+  and 57 of 57 shapes differ from 205d9630; the bar is 2 shapes).
+  Its second cell reads 17 px on both roughs. No record in the
+  folder; nothing MET. Twelfth wrong word: my line 4 was short.
+- The lining: 244 of film's 458 turned lining triangles stand in
+  the box the join's fit is said to clear; older fitted readings
+  are in the first builder's record (646 to 248, 94 of them the
+  fit's piece). Thirteenth wrong word: I had called that UNKNOWN.

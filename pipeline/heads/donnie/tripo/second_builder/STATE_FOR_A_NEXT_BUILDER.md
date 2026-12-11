@@ -1508,3 +1508,14 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   /dev/shm for 0ede6f9a and for the x5 scratch a8b7eb27.
 - Line 5 (cell 2): 17 px of the normal picture alone on both.
 - Nothing built, no record in the folder, queue empty (next 1288).
+
+## 12:08 PM MT Dec 11: on paper since B6385, nothing built
+
+- Wrong words twelve and thirteen named to the lead (12:04, 12:06).
+- The lamps' group read note by note (long paper's foot; one page's
+  last block). Not yet mailed at this line's writing.
+- Owed by the lead: whose the lining is to turn; whether "the eye
+  rows" take in the 22 lower-lid rows; a second lid trial or none;
+  whether the step nc1's first cell is worded anew.
+- Queue empty, next job number 1288. Scratch copies of older roughs
+  in /dev/shm/o (90406a6d, 205d9630), from git history.
