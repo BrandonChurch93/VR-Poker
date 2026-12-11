@@ -1,0 +1,6 @@
+p1_film_still_note2.txt -- written after the clock read 1:32:01 AM MT, Friday December 11, by /root/vince_head_second. A WRONG WORD
+OF MINE in p1_film_still_note1.txt: it says the 28 px lines stand in the print's "lines 51 to 78". MEASURED after (grep -n): they are
+lines 53 to 80 of not_met_table.p1_film_still.print.txt; 28 lines. I had counted the line numbers in my head and not read them: a
+number written without its read, the fourth such word tonight (the other three: next_reads_sheet_note1 (a), row_a_record_note2's
+line length, and the one before B6094). Every other number of note1 was read from the print on screen. note1 is not reworded.
+From now a line number of a print goes into a note only as grep -n printed it in an earlier command.
