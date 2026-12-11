@@ -1,0 +1,5 @@
+not_met_index_note1.txt -- a dated note beside not_met_index.sh (its 30th form), written 12:30:51 AM MT, Friday December 11, by /root/vince_head_second.
+The tool's comment line 5 holds two times I typed without reading the clock: "12:29 AM" (the commit that carries it reads 12:28:58 AM by
+git's own date) and "the 29th form (run 12:15 AM Dec 11)" (that form's own first line reads 12:16:40 AM). The comment is not reworded
+(B6046 (2)); the times stand corrected here. What the comment says of the day stands: the 29th form's first line carries Dec 10 and was
+written on Dec 11; from the 30th form the day is read from the clock.
