@@ -696,3 +696,18 @@ Nothing here is mended, named, offered or laid; no mend is opened (the lead's B6
 - STILL NOT READ: the left hand; the three other things; the hand's way with the thing served elsewhere;
   roll.Donnie.0 at the asking on all of 1c6baf8b's 93.
 - FALLEN FORECASTS since mail 444: S3 for the flare (section 142).
+
+## Brought up to mail 446 (written 2:33 PM MT, Dec 11, 2026, by the clock)
+
+- DONNIE'S THINGS, what tips them (the lead's B6501 (4), B6507). By the prints, in the row's three faulted starts,
+  the falling bottle (section 143). Then read on all of 1c6baf8b's 93 (sections 144, 145): the table's row "hit of
+  whiskey_bottle on roll.Donnie.0" in 89 of 89 and "hit of whiskey_bottle on glass.Donnie" in 49 of 49; the push's
+  mark new on neither thing on any tick; the table's record of the hand no nearer than 231.5 mm (roll) and 297.7 mm
+  (glass), flat. The mark's reading on Donnie's things has no control of its own. They stay on the list under the
+  bottle's fault, not mended.
+- CLOSED: roll.Donnie.0 at the asking on 1c6baf8b's 93: not tipped in 93 of 93.
+- STILL NOT READ: the hand's balls against Donnie's two things; the left hand; the three other things; the hand's way
+  with the thing served elsewhere.
+- FALLEN FORECASTS since mail 445: none (U1 to U6 met, section 145).
+- A MISS: the row measures flat and my scratch tools in three dimensions, so one tick and some tenths of a mm differ
+  between them (section 143). Neither is changed.
