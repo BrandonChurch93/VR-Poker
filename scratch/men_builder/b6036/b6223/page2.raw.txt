@@ -1,0 +1,32 @@
+server up 0.1 s
+B6223P stage | vince.action.sip.2 | steps 43 grab 9 back 34 variant 1 | look deg 58 yaw 0.000 | T0 4000 K 4
+B6223P view | V3 (his right hand at rest from the frame's middle, in half-frames: V1: 0.80, V2: behind, V3: 0.39); fov 70 degrees; the camera 1.03 m from his right hand at rest
+B6223P table drawn from | the night's world (seed 2, night.first, its first drawn step)
+B6223P glass | taken by its points: 712 of the glasses' 2848 points within 0.11 m across the table of the one nearest his right hand at rest (0.34 m from it) | names: every glass 1.04 m
+B6223P crop | x 1554 y 402, 978 x 574 px of 2720 x 1530 | arm points 19 | sheet 9972 x 1932, 10.19 MB
+B6223P cut | sip step 39 (not kept) | vince.action.sip.2 step 39 PLAYS | R - mm | - px | at 2056.5 661.9 | ref
+B6223P cut | sip step 40, 2 before the cut | vince.action.sip.2 step 40 PLAYS | R 47.97 mm | 67.26 px | at 1991.5 679.1 | drawn
+B6223P cut | sip step 41, 1 before the cut | vince.action.sip.2 step 41 PLAYS | R 48.11 mm | 64.76 px | at 1929.1 696.4 | drawn
+B6223P cut | drawn step 1 after the cut | vince.action.sip.2 step 42 PLAYS | R 51.20 mm | 66.37 px | at 1864.9 713.2 | drawn
+B6223P cut | drawn step 2 after the cut | vince.action.call.3 step 0 PLAYS mix 0.20 | R 27.41 mm | 35.10 px | at 1898.3 724.0 | drawn
+B6223P cut | drawn step 3 after the cut | vince.action.call.3 step 1 PLAYS mix 0.40 | R 61.19 mm | 82.18 px | at 1978.0 744.1 | drawn
+B6223P cut | drawn step 4 after the cut | vince.action.call.3 step 2 PLAYS mix 0.60 | R 72.37 mm | 103.89 px | at 2078.7 769.4 | drawn
+B6223P cut | drawn step 5 after the cut | vince.action.call.3 step 3 PLAYS mix 0.80 | R 42.36 mm | 64.81 px | at 2143.4 773.6 | drawn
+B6223P cut | drawn step 6 after the cut | vince.action.call.3 step 4 PLAYS | R 10.95 mm | 14.21 px | at 2150.4 761.2 | drawn
+B6223P cut | drawn step 7 after the cut | vince.action.call.3 step 5 PLAYS | R 0.26 mm | 0.32 px | at 2150.5 760.9 | drawn
+B6223P cut | drawn step 8 after the cut | vince.action.call.3 step 6 PLAYS | R 0.29 mm | 0.35 px | at 2150.6 760.6 | drawn
+B6223P whole | sip step 39 (not kept) | vince.action.sip.2 step 39 PLAYS | R - mm | - px | at 2056.5 661.9 | ref
+B6223P whole | sip step 40, no cut | vince.action.sip.2 step 40 PLAYS | R 47.97 mm | 67.26 px | at 1991.5 679.1 | drawn
+B6223P whole | sip step 41, no cut | vince.action.sip.2 step 41 PLAYS | R 48.11 mm | 64.76 px | at 1929.1 696.4 | drawn
+B6223P whole | sip step 42, no cut | vince.action.sip.2 step 42 PLAYS | R 48.10 mm | 62.36 px | at 1869.2 713.8 | drawn
+B6223P whole | sip step 43, no cut | vince.action.idle-at-the-table.1 step 0 HOLD | R 0.11 mm | 0.12 px | at 1869.2 713.7 | drawn
+B6223P whole | sip step 44, no cut | vince.action.idle-at-the-table.1 step 0 HOLD | R 0.14 mm | 0.15 px | at 1869.2 713.5 | counted, not drawn
+B6223P whole | sip step 45, no cut | vince.action.idle-at-the-table.1 step 0 HOLD | R 0.17 mm | 0.19 px | at 1869.3 713.3 | counted, not drawn
+B6223P whole | sip step 46, no cut | vince.action.idle-at-the-table.1 step 0 HOLD | R 0.21 mm | 0.22 px | at 1869.3 713.1 | counted, not drawn
+B6223P whole | sip step 47, no cut | vince.action.idle-at-the-table.1 step 0 HOLD | R 0.24 mm | 0.26 px | at 1869.4 712.8 | counted, not drawn
+B6223P whole | sip step 48, no cut | vince.action.idle-at-the-table.1 step 0 HOLD | R 0.26 mm | 0.29 px | at 1869.4 712.6 | counted, not drawn
+B6223P whole | sip step 49, no cut | vince.action.idle-at-the-table.1 step 0 HOLD | R 0.29 mm | 0.31 px | at 1869.5 712.3 | counted, not drawn
+  page error: Failed to load resource: the server responded with a status of 404 (Not Found)
+  page warning: THREE.WebGLShadowMap: PCFSoftShadowMap has been deprecated. Using PCFShadowMap instead.
+  not found console error at http://127.0.0.1:5199/favicon.ico: Failed to load resource: the server responded with a status of 404 (Not Found)
+END 119.4 s, exit 0

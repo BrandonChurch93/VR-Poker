@@ -1,0 +1,5 @@
+BEGIN both 6:43:40 AM on f0ce806f511fefa7e2ec2528362b3e28f2c41319, branch scratch/men_builder-b5978-rows, git status 0 lines; disk 1882 MB
+copy made
+NODE END 6:43:45 AM: EXIT 0; Tests  1 passed | 33 skipped (34); 5 s; disk 1882 MB
+PAGE END 6:46:40 AM: EXIT 0; 175 s; disk 1882 MB
+END 6:46:40 AM: git status 0 lines; zz files 0; disk 1882 MB; lowest sampled 1882 MB
