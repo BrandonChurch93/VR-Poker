@@ -16,7 +16,7 @@ src/scenes/table/handsteps.ts alone (line 432 and the comment at 400). Forecast:
   for 27 ticks more than before, and stack.Sal.21 first moves 8 ticks before the touch his giver states for it.
   No row of the group reads it. I read stack.Sal.21 alone of the 19.
 - I forecast about 1,050 rows; the group is 1,047.
-- The whole read took 107 minutes; your first hour for a mail passed with two of five reads in.
+- The whole read took 107 minutes; the mail asked for by 2:25 PM carried two of the five reads.
 
 ## 1. The group, once before and once after
 
@@ -82,9 +82,9 @@ stack.Sal.20, the ante:
 | ends | on the table at the pot, (5.3, 755.0, -24.9) | the same place |
 | his nearer hold, first step | 143.1 mm | 184.3 mm |
 | his nearer hold, at the end | 470.8 mm | 468.2 mm (tick 25,904) |
-| his "ante" begins | 25,908, the stack 2.2 mm from its end | 25,908, the stack at rest 3 ticks |
+| his "ante" begins | 25,908, the stack 3.9 mm from its end | 25,908, the stack at rest since 25,906 |
 
-So on both trees his ante is in the pot, or within 2.2 mm of it, before his action "ante" begins, and no hold of
+So on both trees his ante is in the pot, or within 3.9 mm of it, before his action "ante" begins, and no hold of
 his is within 143 mm of it on its way. The change does not make that and does not turn it.
 
 stack.Sal.21, the first of the top-up's 19:
@@ -92,7 +92,7 @@ stack.Sal.21, the first of the top-up's 19:
 |---|---|---|
 | stamp carries | "sip", cut 25,884 | "top up", cut 25,908 |
 | giver's steps | none | touch 25,918, let-go 25,936 |
-| first drawn | 25,882, at (0.0, 940.0, -499.0) | 25,909, at (-28.3, 916.1, -469.9) |
+| first drawn | 25,882, at (0.0, 940.0, -499.0) | 25,909, at (-28.3, 916.1, -469.9), 47.1 mm from there |
 | moves as drawn | 25,888 to 25,917 | 25,910 to 25,924 |
 | largest step | 38.2 mm | 44.1 mm |
 | ends | on the table at his pile, (-233.5, 743.0, -258.3) | the same place |
@@ -114,7 +114,7 @@ e6404835; the browser files; a played take; seeds past 24; the headset.
 ## Times
 
 Group 687.8 and 703.1 s; seed 21 probe 24 s; hand counts 2.0 min each; night counts 8.6 to 9.1 min each; nights
-6.9, 5.0, 6.7 min before and 6.9, 5.0, 6.7 min after; the ante's probe 74 s each. Headset: UNKNOWN.
+6.9, 5.0, 6.7 min before and 6.9, 5.0, 6.7 min after; the ante's probe 75 and 74 s. Headset: UNKNOWN.
 
 ## Where the logs are
 
