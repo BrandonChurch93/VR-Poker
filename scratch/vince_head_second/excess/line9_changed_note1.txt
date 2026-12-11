@@ -1,0 +1,23 @@
+line9_changed_note1.txt -- a dated note beside line9_changed_words.txt and not_met_table.line9_changed.print.txt, written 12:26:23 AM MT, Friday
+December 11, by /root/vince_head_second. Nothing is reworded; this note stands beside. Numbers MEASURED by that print unless said.
+
+THE FORECAST AGAINST THE READ.
+ F1 (the make holds more points and triangles; changed triangles 3 to 30 in each file): WRONG. The make holds 1 point more (7,440 against
+    7,439) and the SAME count of triangles (12,646). Changed triangles: 2 in each file, at both poses: the placed file's 4022 [1689, 1776,
+    1767] and 4023 [1689, 1767, 1870]; the make's 4022 [7439, 1767, 1870] and 4023 [7439, 1870, 1689]. The four points' posed places are the
+    same in both files to 1e-6. So the make changes no triangle but the four's two.
+ F2 (every px that differs beside the four lies inside a changed triangle): WRONG on all four stills: in none 15 of 15 (close rest), 14 of
+    14 (close laugh), 4 of 4 (seat rest), 2 of 2 (seat laugh). Each lies 0.01 to 0.38 px from a side of a changed triangle.
+ F3: by its own words the UNKNOWN stands after this read.
+ CONTROLS: the px that differ and the px beside the four read addendum O's numbers on all four stills (116 and 15; 305 and 14; 6 and 4; 13
+    and 2): the same. The stills' own lines hold the pose's weights to 0.00005.
+
+A CORRECTION OF MY OWN, found by files after this read (rg in the trees, 12:24 to 12:25 AM). fold_offset_read.py's WHY (Dec 10) and
+addendum O say the rough tier draws ONE sample a px, read in config/showcase.json, tiers.rough.samples 1. That line was read in MY CLONE at
+agent/head-vince (config/showcase.json blob 5b059b5b…, "samples": 1). The stills of line 9 were drawn by the game tree a47f466e
+(/tmp/vh/game), and THERE config/showcase.json (blob 2874227e…; the export /tmp/vh/tip holds the same blob) reads tiers.rough.samples 4,
+with its own words "4x hardware MSAA (switch back: 1) in one pass"; src/capture/api.ts there gives the rough tier
+"msaaSamples = config.tiers.rough.samples" and src/core/sampler.ts makes a render target with "samples: msaa". So the drawer of those stills
+took 4 samples a px on the rough tier, and my sentence of ONE sample was read in the wrong tree. MEASURED: the two files' lines as quoted.
+RECKONED, not tested yet: a px whose middle lies up to about 0.4 px outside a triangle can hold one of its 4 sample places inside it, which
+would be the px "beside the four". The next read (line9_msaa_words.txt, pushed before its tool) tests that by the kept stills.
