@@ -623,3 +623,10 @@ Four rows carried since the morning, by file read and the records alone (nothing
   step's face away by 4.0 degrees on film and 6.3 on rough. Neither sheet holds it. Still UNKNOWN which of the
   film's own shine, the three top lights' shadows, the samples or the shadow pass's hand holds it.
 - The digest's rows "the thread close by the rows" and "the trough" carry tonight's reads (the cause cell).
+
+## Added 21:17 MT (no row above is taken away)
+
+- The thread over the cloth with the thread left out of the cloth (THREAD_BAND_READ.md, last section; not (T1)'s
+  measure, no bar set against it): by the box ours 1.476 to 1.594, the copies 1.378 to 1.562; by the span ours 1.489
+  to 1.596, the copies 1.500 to 1.785. The copies' span reads 1.09 to 1.14 of their box, ours' 1.00 to 1.02: the dark
+  run through the row's line. In steps of 255 ours' thread and cloth stand at 0.45 to 0.69 of the copies'.

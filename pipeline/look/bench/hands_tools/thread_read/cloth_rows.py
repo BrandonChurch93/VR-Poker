@@ -48,6 +48,9 @@ for a in sys.argv[2:]:
         print('%s: part %s to %s; W %.0f; edge %+d; rows %d and %d px in; box %d px' % (name, f0, f1, W, e, r1, r2, box.sum()))
         print('   control, the tool\'s own measure: the span\'s cloth over the box\'s %.3f; T1 box %.3f' % ((np.median(p[span], 0) @ L) / (cb @ L), (tb @ L) / (cb @ L)))
         print('   the thread left out: the span\'s cloth over the box\'s %.3f; the cloth clear of the rows between them %.3f; thread\'s share: box %.3f, span %.3f' % (lu[span & ~th].mean() / ref, lu[mid & ~th].mean() / ref if (mid & ~th).any() else float('nan'), th[box].mean(), th[span].mean()))
+        def t1(sel):   # the thread (median of the band's 3 in 100 px highest in red less blue) over the band's cloth with the thread left out (median colour)
+            q2 = rb[sel]; t = np.median(p[sel][q2 >= np.quantile(q2, 0.97)], 0); c = np.median(p[sel & ~th], 0); return (t @ L) / (c @ L), t @ L, c @ L
+        print('   the thread over the cloth with the thread left out of the cloth: box %.3f (thread %.1f, cloth %.1f); span %.3f (thread %.1f, cloth %.1f)' % (t1(box) + t1(span)))
         di = np.floor(d + 0.5).astype(int); row = []
         for k in range(0, int(r2 + 0.070 * W) + 1):
             m = di == k; c = m & ~th; row.append('%d %.3f %.2f%s' % (k, lu[c].mean() / ref if c.sum() >= 0.1 * m.sum() else float('nan'), th[m].mean(), ' <-row' if k in (r1, r2) else ''))

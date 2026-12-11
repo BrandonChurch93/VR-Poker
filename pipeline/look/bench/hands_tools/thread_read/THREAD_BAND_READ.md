@@ -190,3 +190,33 @@ Line by line, 1 px a line from the seen edge inward, the cloth over the box's cl
   thread's band). It adds the width and the place with the thread left out.
 
 No trial is offered. No bar is moved. (TR1) to (TR7) stay withdrawn.
+
+## The thread over the cloth with the thread left out of the cloth, added 21:17 MT (cloth_rows.py, one line more; no draw)
+
+Not (T1)'s measure and not set against (T1)'s bar: (T1) takes the cloth as the median of all the px, thread and all.
+Here the thread is as (T1) takes it (the median of the band's 3 in 100 px highest in red less blue) and the cloth is
+the median of the px that are not thread. The eight parts of `parts_taken.txt`; the controls of the section above
+came back again.
+
+| cuff | by the box | by the span | span over box | thread, cloth by the box, steps of 255 |
+|---|---|---|---|---|
+| copy H3, cards | 1.483 | 1.693 | 1.14 | 135.5, 91.4 |
+| copy H3, ring | 1.562 | 1.785 | 1.14 | 130.6, 83.6 |
+| copy H4, lighter | 1.449 | 1.574 | 1.09 | 133.3, 92.0 |
+| copy H5, right | 1.378 | 1.500 | 1.09 | 107.5, 78.0 |
+| ours rough right | 1.476 | 1.489 | 1.01 | 67.0, 45.4 |
+| ours rough left | 1.505 | 1.530 | 1.02 | 62.5, 41.5 |
+| ours film right | 1.499 | 1.496 | 1.00 | 74.2, 49.5 |
+| ours film left | 1.594 | 1.596 | 1.00 | 71.0, 44.5 |
+
+- By the box ours' four read 1.476 to 1.594 and the copies' four 1.378 to 1.562: three of ours lie inside the copies'
+  span; film's left lies 0.032 over their most.
+- By the span ours read 1.489 to 1.596 and the copies 1.500 to 1.785: ours' two right cuffs lie 0.011 and 0.004
+  under the copies' least, the two left inside.
+- The copies' span reads 1.09 to 1.14 of their box; ours' 1.00 to 1.02. That is the dark run through the row's line
+  again, and it is the whole of what parts the two here.
+- In steps of 255 ours' thread and cloth both stand at 0.45 to 0.69 of the copies' (thread 62.5 to 74.2 against 107.5
+  to 135.5; cloth 41.5 to 49.5 against 78.0 to 92.0). The light and the cloth's colour are config/look.json's, not
+  the hands' builder's ((FH7), (FH9)).
+
+No bar is written or moved by this. No trial is offered.
