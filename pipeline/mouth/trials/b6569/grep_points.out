@@ -1,0 +1,26 @@
+== src (no tests, no md) lines that write a point in shader text: transformed, gl_Position, mvPosition
+src/core/instances.ts:28:mvPosition = vec4( transformed, 1.0 )
+src/core/instances.ts:28:mvPosition = placeForEyeA * mvPosition
+src/core/instances.ts:28:gl_Position = projectionMatrix * mvPosition
+src/core/instances.ts:30:mvPosition = vec4( transformed, 1.0 )
+src/core/instances.ts:30:mvPosition = ( placeEye > 0.5 ? placeForEyeB : placeForEyeA ) * mvPosition
+src/core/instances.ts:30:gl_Position = projectionMatrix * mvPosition
+src/core/sampler.ts:62:gl_Position = vec4(position.xy, 0.0, 1.0)
+src/scenes/phase0/scene.ts:55:gl_Position = projectionMatrix * viewMatrix * w
+src/scenes/room/fan.ts:755:transformed.xz = rotXZ
+src/scenes/room/surfaces.ts:2802:transformed = startPos + span * t + vec3(transformed.x, 0.0, transformed.z)
+src/scenes/room/surfaces.ts:2805:transformed = uCordTarget + vec3(transformed.x, dy, transformed.z)
+src/scenes/table/draw.ts:813:transformed.y = wY
+src/scenes/table/draw.ts:814:transformed.xz *= wWide
+src/shop/pieces3d.ts:93:mvPosition = modelViewMatrix * vec4( middle, 1.0 )
+src/shop/pieces3d.ts:95:mvPosition.xy += corner * aSize * vec2( length( modelMatrix[ 0 ].xyz ), length( modelMatrix[ 1 ].xyz ) )
+src/shop/pieces3d.ts:101:gl_Position = projectionMatrix * mvPosition
+src/world/smoke.ts:59:gl_Position = projectionMatrix * viewMatrix * room
+src/world/smoke.ts:117:gl_Position = projectionMatrix * viewMatrix * vec4(room, 1.0)
+== who gives the head its material before lights.ts: names clay_head in src
+src/scenes/sal/built/wear.ts:30:  "clay_head",
+src/scenes/vince/built/wear.ts:35:  "clay_head",
+src/world/lights.ts:806: * B3284 (2): Agreed glTF extras field (`extras.mouthInside` -> `userData.mouthInside`)
+src/world/lights.ts:811:export const headHasOwnMouthShade = (head: THREE.Object3D): boolean =>
+src/world/lights.ts:1345:          const salRimOn = !SAL_RIM_OFF && mat.name === "clay_head.004";
+src/world/lights.ts:1349:          // where the mouth builder's piece carries its own shade (`userData.mouthInside`).
