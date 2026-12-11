@@ -55,3 +55,15 @@ else:
             ln = line(pxdir(x + .5, y + .5)); st = next((q for q in ln if q[1] == 'skin' or q[2]), None); fr = next((q for q in ln if q[2]), None)
             nm = lambda q: 'nothing' if q is None else f"{q[1]}'s {'face' if q[2] else 'back'} {q[3] if q[3] >= 0 else ''}".strip()
             if (st and st[1] == 'piece') or (fr and fr[1] == 'piece'): print(f" px {x},{y}: the stills draw {nm(st)}; fronts alone {nm(fr)}; the line: {say(ln)}")
+if mode.startswith('px:'):
+    # added 11:3x PM, before its run: a map of the same box, one letter a px, by FRONTS ALONE (P the piece's face, s a skin's face, T teeth, . nothing), and beside it by what
+    # the stills draw (b a skin's back); then the whole line at the px named in argv[5] (x,y;x,y).
+    x0, x1, y0, y1 = map(int, mode[3:].split(',')); ch = lambda q: '.' if q is None else ('P' if q[1] == 'piece' else 'T' if q[1].startswith('teeth') else ('s' if q[2] else 'b'))
+    print(f' the map, x {x0}..{x1}: fronts alone | by what the stills draw')
+    for y in range(y0, y1 + 1):
+        L = [line(pxdir(x + .5, y + .5)) for x in range(x0, x1 + 1)]
+        print(f"  y {y}: {''.join(ch(next((q for q in ln if q[2]), None)) for ln in L)} | {''.join(ch(next((q for q in ln if q[1] == 'skin' or q[2]), None)) for ln in L)}")
+    for s in (sys.argv[5].split(';') if len(sys.argv) > 5 else []):
+        x, y = map(int, s.split(',')); print(f' px {x},{y}, the whole line: {say(line(pxdir(x + .5, y + .5)))}')
+        for ox, oy in ((.02, .02), (.98, .02), (.02, .98), (.98, .98)):
+            ln = line(pxdir(x + ox, y + oy)); q = next((q for q in ln if q[2]), None); print(f"    at its corner +{ox},+{oy}: fronts alone {q[1] if q else 'nothing'} {q[3] if q else ''}")

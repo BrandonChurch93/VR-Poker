@@ -1,0 +1,43 @@
+== base, the left end: base.film.glb, tick 71; points moved against the base's kept pose: 0
+ the LEFT end by the old rule with the box: 47 px; on the list 40; by what the stills draw 30; px x 443..457, y 365..374
+ triangle 22263 (points [12418, 12498, 12200], parts [5, 5, 5]): 2 px, 1 with a skin's back before it, 1 with a back between; the skin's front 0.63 to 0.81 mm behind, triangles [9793, 9820]
+   its middle, px 452.6,366.3: skin's face 9764 +0.00 | piece's back 22259 +0.42 | skin's back 9867 +4.72 | >> piece's face 22263 +4.78 | piece's face 22268 +6.27 | piece's back 22267 +6.38 | piece's face 22270 +6.42 | piece's back 22269 +6.46 | skin's face 10160 +9.46
+   the middle is BEHIND a skin face by 4.78 mm
+ triangle 22265 (points [12497, 12201, 12200], parts [5, 5, 5]): 1 px, 1 with a skin's back before it, 0 with a back between; the skin's front 1.62 to 1.62 mm behind, triangles [10160]
+   its middle, px 459.4,366.9: >> piece's face 22265 +0.00 | piece's face 22270 +0.35 | piece's back 22269 +0.35 | piece's back 21821 +2.27 | piece's face 22010 +23.12
+   the middle is NOT behind a skin face
+ triangle 22268 (points [12495, 12494, 12201], parts [5, 5, 5]): 16 px, 7 with a skin's back before it, 0 with a back between; the skin's front 1.57 to 3.74 mm behind, triangles [10156, 10157, 10160, 10167]
+   its middle, px 450.9,367.1: skin's back 9867 +0.00 | piece's face 22271 +1.56 | >> piece's face 22268 +2.16 | piece's back 22269 +2.28 | piece's back 22266 +3.33 | piece's face 22265 +3.56 | skin's face 10167 +5.66 | piece's back 21821 +6.54 | piece's face 22013 +23.03
+   the middle is NOT behind a skin face
+ triangle 22270 (points [12493, 12202, 12201], parts [5, 5, 5]): 4 px, 3 with a skin's back before it, 1 with a back between; the skin's front 1.07 to 3.09 mm behind, triangles [10160, 10161]
+   its middle, px 457.3,367.9: >> piece's face 22270 +0.00 | piece's face 22268 +0.02 | piece's back 22269 +0.07 | piece's back 21821 +2.60 | piece's face 22013 +22.34
+   the middle is NOT behind a skin face
+ triangle 22271 (points [12493, 12492, 12202], parts [5, 5, 5]): 5 px, 4 with a skin's back before it, 1 with a back between; the skin's front 1.39 to 5.42 mm behind, triangles [10160, 10161, 10167]
+   its middle, px 451.9,367.6: skin's back 10222 +0.00 | >> piece's face 22271 +1.25 | piece's face 22268 +2.08 | piece's back 22269 +2.15 | skin's face 10167 +5.28 | piece's back 21821 +6.15 | piece's face 22013 +23.12
+   the middle is NOT behind a skin face
+ triangle 22272 (points [12492, 12491, 12202], parts [5, 5, 5]): 10 px, 1 with a skin's back before it, 9 with a back between; the skin's front 2.62 to 5.69 mm behind, triangles [10160, 10161, 10167]
+   its middle, px 454.9,370.1: >> piece's face 22272 +0.00 | skin's back 10222 +0.30 | skin's face 10160 +3.97 | piece's back 21821 +5.49 | piece's face 22013 +23.72
+   the middle is NOT behind a skin face
+ triangle 22273 (points [12491, 12490, 12202], parts [5, 5, 5]): 9 px, 0 with a skin's back before it, 9 with a back between; the skin's front 3.43 to 6.43 mm behind, triangles [10160, 10161]
+   its middle, px 457.3,372.5: >> piece's face 22273 +0.00 | skin's back 10220 +3.06 | skin's face 10160 +4.03 | piece's back 21823 +4.67 | piece's face 22013 +25.47
+   the middle is NOT behind a skin face
+== base, the left end: base.film.glb, tick 100; points moved against the base's kept pose: 0
+ the LEFT end by the old rule with the box: 46 px; on the list 33; by what the stills draw 24; px x 440..453, y 361..369
+ triangle 22265 (points [12497, 12201, 12200], parts [5, 5, 5]): 3 px, 2 with a skin's back before it, 1 with a back between; the skin's front 0.93 to 1.78 mm behind, triangles [10160]
+   its middle, px 452.6,362.1: >> piece's face 22265 +0.00 | piece's back 21818 +1.33 | piece's face 22010 +20.49
+   the middle is NOT behind a skin face
+ triangle 22266 (points [12497, 12496, 12201], parts [5, 5, 5]): 3 px, 3 with a skin's back before it, 0 with a back between; the skin's front 0.65 to 1.59 mm behind, triangles [10160, 10161]
+   its middle, px 450.9,363.7: skin's back 9867 +0.00 | >> piece's face 22266 +2.73 | skin's face 10160 +3.77 | piece's back 21821 +3.92 | piece's face 22013 +21.88
+   the middle is NOT behind a skin face
+ triangle 22268 (points [12495, 12494, 12201], parts [5, 5, 5]): 21 px, 9 with a skin's back before it, 1 with a back between; the skin's front 0.86 to 5.52 mm behind, triangles [1717, 10160, 10161, 10166, 10167]
+   its middle, px 445.5,365.9: piece's back 22271 +0.00 | >> piece's face 22268 +1.02 | piece's face 22270 +1.11 | piece's back 22269 +1.13 | skin's face 10167 +4.85 | piece's back 21821 +5.41 | piece's face 22012 +20.37
+   the middle is NOT behind a skin face
+ triangle 22270 (points [12493, 12202, 12201], parts [5, 5, 5]): 10 px, 8 with a skin's back before it, 0 with a back between; the skin's front 1.13 to 3.63 mm behind, triangles [10160, 10161, 10167]
+   its middle, px 451.4,366.2: skin's back 10222 +0.00 | >> piece's face 22270 +2.12 | skin's face 10161 +4.04 | piece's back 21820 +4.43 | piece's face 22013 +22.41
+   the middle is NOT behind a skin face
+ triangle 22272 (points [12492, 12491, 12202], parts [5, 5, 5]): 7 px, 0 with a skin's back before it, 7 with a back between; the skin's front 3.51 to 6.45 mm behind, triangles [10160, 10161, 10167]
+   its middle, px 452.3,368.0: >> piece's face 22272 +0.00 | skin's back 10220 +1.55 | piece's back 22271 +2.13 | piece's face 22270 +2.37 | skin's face 10161 +4.34 | piece's back 21820 +4.68 | piece's face 22013 +23.27
+   the middle is NOT behind a skin face
+ triangle 22273 (points [12491, 12490, 12202], parts [5, 5, 5]): 2 px, 0 with a skin's back before it, 2 with a back between; the skin's front 5.35 to 6.69 mm behind, triangles [10161]
+   its middle, px 455.0,370.0: >> piece's face 22273 +0.00 | piece's back 21820 +4.86 | piece's face 22013 +25.16
+   the middle is NOT behind a skin face
