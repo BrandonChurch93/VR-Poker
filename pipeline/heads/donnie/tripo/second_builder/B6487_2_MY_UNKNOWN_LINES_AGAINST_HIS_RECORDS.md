@@ -667,3 +667,40 @@ record's discThroughTheSkin at the file's rest beside the look.
   places under the middle.
 - D5: if D1 to D4 hold, the guess stands as a guess that fits the
   record; it is shown by no draw.
+
+## No. 16, the part left: the read by key (4:29 PM MT). D1 to D5 held
+
+MEASURED from the record alone (its cells my re-reads of Dec 8
+by his tool; film ecafd11e, rough 0ede6f9a, NOT FITTED). Reader
+disc_through_the_skin_at_one_look_beside_the_files_rest.py at
+9217e3ddb, committed before its run; record b6437/b6487_no16_
+disc_through_the_skin_at_the_look_up_beside_the_files_rest_
+standing_pair.json. Each cell: places where the disc shows
+through the skin; of them under the ball's middle; where (mm
+under the middle; a minus is above it).
+
+| tier, ball | the file's rest | up, lids at rest | up, the page's lids |
+|---|---|---|---|
+| film, eyeball_R | 32; 32; 4.9 to 5.8 | 0; 0 | 760; 0; -8.6 to -4.7 |
+| film, eyeball_L | 0; 0 | 0; 0 | 2,499; 0; -8.3 to -4.1 |
+| rough, eyeball_R | 58; 58; 6.0 to 7.3 | 8; 0; -5.3 to -5.0 | 0; 0 |
+| rough, eyeball_L | 257; 0; -4.9 to -3.1 | 289; 0; -5.0 to -3.5 | 0; 0 |
+
+D1 held (32 under the middle). D2 held (0 and 0 under). D3 held
+(58 under). D4 held (0 and 0 under; rough eyeball_L's 257 lie
+above the middle). D5: the guess fits the record.
+What the record shows: the two places red with the ball turned
+alone (eyeball_R on both tiers) are the two where, at the file's
+rest, the disc shows through the skin UNDER the ball's middle;
+on the turn up those places are gone. The two eyeball_L places
+have none under the middle at rest, and neither goes red on the
+turn alone.
+What it does NOT show: at which columns the 32 and the 58 places
+lie (the record gives their height alone), so that they are AT
++5.0 or at +10.0 and +10.5 is not shown; and no draw shows it.
+So No. 16's "what holds the 3 red": two by the ball's turn (a
+guess that fits the record: the proud disc leaves from under the
+lid's skin and the edge read steps up), one by eyeLookUpLeft.
+Whose that is to turn stays the lead's (the 22's owner is owed).
+Nothing built; no eyeball point moved.
+Forecasts in all: 142 cells, 44 not held, 2 not judged.

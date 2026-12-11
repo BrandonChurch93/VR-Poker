@@ -1,0 +1,139 @@
+{
+ "tool": "disc_through_the_skin_at_one_look_beside_the_files_rest.py",
+ "record": {
+  "file": "../lid_looks_on_the_file.json",
+  "sha256": "f09b1d21e0b1e4873e32d27c30237eacd6ea24eb4c20370e6b6a1de8cfc9ee7b"
+ },
+ "heads": {
+  "film": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+  "rough": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+ },
+ "look": "up",
+ "each": [
+  {
+   "tier": "film",
+   "ball": "eyeball_R",
+   "look": "up",
+   "theFilesRest": {
+    "places": 32,
+    "mm2": 0.32,
+    "discInFrontOfTheSkinAtMostMm": 0.81,
+    "mmUnderTheBallsMiddleFromTo": [
+     4.9,
+     5.8
+    ],
+    "underTheMiddle": 32
+   },
+   "theLookWithTheLidsAtRest": {
+    "places": 0,
+    "mm2": 0.0,
+    "discInFrontOfTheSkinAtMostMm": 0.0,
+    "mmUnderTheBallsMiddleFromTo": [],
+    "underTheMiddle": 0
+   },
+   "theLookWithThePagesLids": {
+    "places": 760,
+    "mm2": 7.6,
+    "discInFrontOfTheSkinAtMostMm": 1.07,
+    "mmUnderTheBallsMiddleFromTo": [
+     -8.6,
+     -4.7
+    ],
+    "underTheMiddle": 0
+   }
+  },
+  {
+   "tier": "film",
+   "ball": "eyeball_L",
+   "look": "up",
+   "theFilesRest": {
+    "places": 0,
+    "mm2": 0.0,
+    "discInFrontOfTheSkinAtMostMm": 0.0,
+    "mmUnderTheBallsMiddleFromTo": [],
+    "underTheMiddle": 0
+   },
+   "theLookWithTheLidsAtRest": {
+    "places": 0,
+    "mm2": 0.0,
+    "discInFrontOfTheSkinAtMostMm": 0.0,
+    "mmUnderTheBallsMiddleFromTo": [],
+    "underTheMiddle": 0
+   },
+   "theLookWithThePagesLids": {
+    "places": 2499,
+    "mm2": 24.99,
+    "discInFrontOfTheSkinAtMostMm": 1.58,
+    "mmUnderTheBallsMiddleFromTo": [
+     -8.3,
+     -4.1
+    ],
+    "underTheMiddle": 0
+   }
+  },
+  {
+   "tier": "rough",
+   "ball": "eyeball_R",
+   "look": "up",
+   "theFilesRest": {
+    "places": 58,
+    "mm2": 0.58,
+    "discInFrontOfTheSkinAtMostMm": 0.25,
+    "mmUnderTheBallsMiddleFromTo": [
+     6.0,
+     7.3
+    ],
+    "underTheMiddle": 58
+   },
+   "theLookWithTheLidsAtRest": {
+    "places": 8,
+    "mm2": 0.08,
+    "discInFrontOfTheSkinAtMostMm": 0.1,
+    "mmUnderTheBallsMiddleFromTo": [
+     -5.3,
+     -5.0
+    ],
+    "underTheMiddle": 0
+   },
+   "theLookWithThePagesLids": {
+    "places": 0,
+    "mm2": 0.0,
+    "discInFrontOfTheSkinAtMostMm": 0.0,
+    "mmUnderTheBallsMiddleFromTo": [],
+    "underTheMiddle": 0
+   }
+  },
+  {
+   "tier": "rough",
+   "ball": "eyeball_L",
+   "look": "up",
+   "theFilesRest": {
+    "places": 257,
+    "mm2": 2.57,
+    "discInFrontOfTheSkinAtMostMm": 0.56,
+    "mmUnderTheBallsMiddleFromTo": [
+     -4.9,
+     -3.1
+    ],
+    "underTheMiddle": 0
+   },
+   "theLookWithTheLidsAtRest": {
+    "places": 289,
+    "mm2": 2.89,
+    "discInFrontOfTheSkinAtMostMm": 0.54,
+    "mmUnderTheBallsMiddleFromTo": [
+     -5.0,
+     -3.5
+    ],
+    "underTheMiddle": 0
+   },
+   "theLookWithThePagesLids": {
+    "places": 0,
+    "mm2": 0.0,
+    "discInFrontOfTheSkinAtMostMm": 0.0,
+    "mmUnderTheBallsMiddleFromTo": [],
+    "underTheMiddle": 0
+   }
+  }
+ ]
+}
