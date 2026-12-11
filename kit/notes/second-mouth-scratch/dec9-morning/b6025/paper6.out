@@ -29,3 +29,6 @@ WHAT STAYS OPEN WHATEVER IS RULED: whether a headset's GL draws the dots (yours,
  wrong or not the whole of it, and the hidden triangles are the next thing to read: 2 dots and the 7 px beside on my band's four
  triangles, 11 dots on make_piece.py's shapes (b6018/dots22.out).
 WHOSE: the far-dots file is mine. I change no test; a second row lands only on your word and by the two readers (B3175).
+THE ROW BY FILES, ITS NUMBER FROM ABOVE (added 9:23:12 PM MT; b6025/dots24.out): by the first rule alone the true read gives 0, 0, 0 px off the
+ largest piece at ticks 40, 71, 100 and 1 px at tick 125 (524,376), on the old base and on wr2. The standing file's own rule takes
+ 524,376 into the opening on the still; whether the row would read 0 or 1 there is UNKNOWN until the file's rule is run on the list.
