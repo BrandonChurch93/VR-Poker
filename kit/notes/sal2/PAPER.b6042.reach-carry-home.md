@@ -2229,6 +2229,58 @@ outside it at age 72, section 32). Ages 44 to 60 unchanged (99 rough, 235 film).
 | unknown | every other action's rows | the wrist's limit |
 Neither is built. Whose the mend is, the lead rules (B6236 (3)).
 
+## 39. B6245 (2), (3), (5): TWO PLAIN FILM STILLS OF THE WAY IN, THE SLEEVE'S PIXELS THE RAIL HIDES, AND TWO FILES' OWNERS BY GIT LOG (written 7:36 AM MT Dec 11). One page, one tick, no pose changed, nothing built, nothing named
+
+Words and forecast pushed before the draw: 1b138cb4 (kit/notes/sal2/WORDS.b6245-2-plain-stills.md).
+MEASURED: `SEED=7 AGE=8 node draw2.mjs /dev/shm/b6220/p.film film` by the runner scratch/b6220/b6245.d.sh, on the join as it
+stands (6a6963ec + keysend.ts of 7ed25e2f in the working tree alone, put back); one Chromium page; exit 0; 330.6 s; disk 1,611
+MB before and after, low 1,604. Tick 72524, "take the keys" since 72516.
+THE STILLS, as the game draws, no paint (kit/notes/sal2/prints/b6245/p.film/):
+- E1.png: the seat's eye (0, 1200, 900 mm; fov 70). cut1.x2.png: 320 x 240 px at x 423, y 440, about the elbow joint's pixel
+  (583, 560), every pixel doubled. Both on one sheet: print.b6245-2.film.n7.age08.still1.png.
+- E2.png: the free camera at 0, 1350, 700 mm (200 mm toward Sal, 150 up), the same direction of look and fov. cut2.x2.png:
+  at x 416, y 543, about the elbow's pixel (576, 663). Sheet: print.b6245-2.film.n7.age08.still2.png.
+- For the count's proof, not stills: C1.png, C2.png (the sleeve painted flat over all), draw2.json, draw.log; print2.py.
+
+### 39.0 Misses first
+1. Still 2, R (the rail first on the sleeve's pixels): 0. Forecast 100 to 900. MISSED.
+2. Still 2, Ri: 0. Forecast 50 to 700, and "more than still 1" (14). MISSED twice.
+3. Hd (his own skin, sal_body, first): 3,563 and 4,183. Forecast 300 to 2,500 and 100 to 2,000. MISSED twice.
+4. MY TOOL'S MISS: the sleeve's copy laid 0.5 mm nearer the eye is first on only 338 and 577 px; the jacket's own mesh
+   (sal_jacket) is first on 3,122 and 5,100. So V (the sleeve seen) is not split from "another part of the jacket first".
+   Cause UNKNOWN (not looked for). The rail's, felt's and skin's counts are of other meshes and do not hang on it.
+5. Said before the draw as my default: age 8 (the most points of the way in), not age 56 (235, drawn at 13c62987).
+Mailed at once at 7:35 AM.
+
+### 39.1 The counts
+| what | still 1, the seat | forecast | still 2, 200 toward and 150 up | forecast |
+|---|---|---|---|---|
+| M, the sleeve's pixels painted alone over all (2,994 triangles: jacket 2,556, shirt 288, buttons 150) | 7,222 | 5,000 to 14,000 (held) | 10,120 | 6,000 to 17,000 (held) |
+| C still against the plain still, pixels changed (by the colour rule) | 7,380 (7,203) | - | 10,322 (10,113) | - |
+| R, the rail first | 0 | 0 to 400 (held) | 0 | 100 to 900 (MISSED) |
+| T, slab or felt first | 14 (felt; box x 587 to 592, y 579 to 582) | 0 to 150 (held) | 0 | 0 to 300 (held) |
+| Hd, his own skin first (sal_body); his ring beside | 3,563; ring 172 | 300 to 2,500 (MISSED) | 4,183; ring 106 | 100 to 2,000 (MISSED) |
+| sal_jacket or the sleeve's copy first (not split, 39.0 (4)) | 3,122 + 338 | - | 5,100 + 577 | - |
+| other of his (shirt, waistcoat) first | 9 + 4 | - | 88 + 66 | - |
+| the sleeve's triangles in the table's body (253 of 2,994, by the middle point): pixels | 592 | - | 1,012 | - |
+| of those: skin first / ring / sleeve's copy / felt / rail | 518 / 3 / 57 / 14 / 0 | - | 933 / 79 / 0 / 0 / 0 | - |
+| Ri, in the table's body and a table body first | 14 | 0 to 150 (held) | 0 | 50 to 700 (MISSED) |
+| points inside by the page (section 35's test) | 124, all sal_jacket | 119 to 129 (held) | the same pose | - |
+
+### 39.2 What the counts say, and what they do not
+MEASURED: in neither still is the rail the first thing on any pixel the sleeve covers. The felt is first on 14 px of the
+seat's still and on none of the other. On the pixels of the sleeve's triangles that lie in the table's body, his own right
+hand (and its ring) is first on 521 of 592 from the seat and on 1,012 of 1,012 from the eye moved 200 toward and 150 up.
+NOT SAID: how either still looks; that is the lead's (B6245 (4)).
+NOT DRAWN: any other eye (to a side, lower, or nearer than 200 mm), any other age or night, the rough tier at this age.
+UNKNOWN: an eye from which the hand does not stand before the elbow at this tick; what a headset's two eyes see.
+
+### 39.3 B6245 (5): whose two files are, by git log (MEASURED at 6a6963ec)
+| file | what git log says | what it does not say |
+|---|---|---|
+| src/scenes/sal/built/serve.ts | `git log 6a6963ec -- <file>`: 17 commits, every one authored Brandon Church (the one author of every commit by the rules); added by f53e69ba, Dec 05, "Sal: WIP serve (taking_payment, reaching_under, sliding) + 5 B368 tests"; last 2b803ae4, Dec 08, "Sal: he leans up to 27 degrees to reach the thing at a take-off's touch (B3765 (i), B3795 (1))". Subjects: "Sal" 5, "Sal's take-off" 4, "Sal's serve" 3, "sal serve" 2, "sal" 2, "sal(serve)" 1. So by subject it is Sal's scene's file, the serve's and the take-off's | which builder's hand wrote which commit: UNKNOWN from git (one author). STATED by rulings: not mine to change (B6021, B6210 (6)) |
+| src/scenes/table/draw.ts, line 1439: `kindShape = (kindName) => "every " + kindName`, "the one shape that draws every thing of a kind"; the root "the game" is named at src/capture/gamescene.ts 55 | `git grep` finds the drawn names "every stack" and "every roll" made here alone; `git log 6a6963ec -- src/scenes/table/draw.ts`: 83 commits; added by 7a928df2, Dec 02, "Table unit: money, what the hands and the game ask of the table, setting the table, the system"; subjects begin "Table" or "table" on 49 of 83. So the stacks and rolls are drawn by the table's file, under src/scenes/table/ | which builder by name: UNKNOWN from git. STATED: I touch no table file (B6013/B6017) |
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -2304,3 +2356,9 @@ joint's point); nothing in any file reads the forearm's line or the sleeve again
 A, the rig's guard made to hold (serve.ts, not mine; touches the serve, the take-off and the keys); B, a turn of the elbow in
 the keys' part (keys.ts; RECKONED 19 to 39 degrees at the fault's ticks for 60 mm; the wrist UNKNOWN). Row (h) stays NOT MET
 on the way in by either. Whose the mend is: the lead's ruling.
+
+ADDED Dec 11 (section 39): TWO PLAIN FILM STILLS OF THE WAY IN (night 7 age 8; the seat's eye, and an eye 200 mm toward Sal and
+150 up). On the sleeve's pixels the rail is first on 0 in either still; the felt on 14 px from the seat, 0 from the other; his
+own right hand stands before the elbow in both. Three forecast lines of the second still missed. BY GIT LOG: serve.ts is Sal's
+scene's (serve and take-off; the builder's hand UNKNOWN); the stacks and rolls are drawn by src/scenes/table/draw.ts (the
+table's). NOT DRAWN: any other eye, age or night.
