@@ -273,3 +273,23 @@ mine by hand. Its groups add to the one page's seven sums.
 | The page | 24 | 0 | 0 | 0 | 0 | 24 (the bar is on the body's draw) |
 | The head's skin, shape or light not told | 2 | 0 | 0 | 0 | 2 | 0 |
 | All | 169 | 44 | 16 | 4 | 3 | 102 |
+
+### For the 16 "cannot say": the read that would let the note say (12:41 PM MT)
+
+On paper. None is run, none is asked of anyone, and no row moves.
+What each note cannot say is quoted (STATED, the first builder's).
+
+| Rows | The note cannot say | A read that would tell, and what it needs |
+| --- | --- | --- |
+| Upper lip lit, middle 3 and beside 3 | "whether the cause is his shape at rest (B970), ... the page's lamps or the light's grade" | His shape's part: read 3 of the five pushed (lips_on_the_page.py on a still of Brandon's own file; two browser draws). The lamps' part: light_parts_still.mjs, each lamp taken away for one draw (a browser). The grade's part is in his record on older files only (the ellipsoid off: 2 rows to 4, 5 or 6). |
+| Lower lip redder 4 | "whether the lamps, the grade or the paint should change for it" | The second mouth's paper bears on it (by a ray the head's skin keeps the top lamp off the lower lip; B6411 (2)). light_parts_still.mjs on the standing pair would say each lamp's part at those px (a browser). |
+| Lower lip's top rim 2 | "whether his shape at rest (B970: the lip's top leans up), the lamps or the grade should change for it" | The same still of Brandon's own file as read 3, read by the rim's own reader; and light_parts_still.mjs for the lamps. |
+| Pale rim by the light alone 1 | "whether the lum is the shape's or the normal picture's" | light_parts_still.mjs --skin-parts: the skin drawn once with its normal picture taken away (a browser; a served copy, no file written). |
+| Hair's front edge, bar by bar 3 | "whether a lum is the shape's, the normal picture's, a cast shadow's or the lamp's" | The same run: --skin-parts, no_shadows and each lamp's own draw. |
+
+So two browser reads would speak to all 16 (my sum): the still of
+Brandon's own file (read 3, already pushed and NOT RUN) and one
+light_parts_still.mjs run a tier with --skin-parts. The second is
+NOT yet forecast; a forecast is written and pushed before any run,
+and neither runs without the lead's word (B6402 (6)). Each is one
+browser at a time with the disk printed first (2,660 MB now).
