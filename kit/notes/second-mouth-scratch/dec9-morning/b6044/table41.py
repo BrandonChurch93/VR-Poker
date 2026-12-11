@@ -24,6 +24,7 @@ for tick in (71, 100):
     pts += [(x + (i + .5) / 4, y + (j + .5) / 4) for y in range(y0, y1 + 1) for x in range(x0, x1 + 1) for i in range(4) for j in range(4)]; pts = np.array(pts)
     Dr = f[None] + r[None] * ((pts[:, :1] - Wd / 2) / (Ht / 2) * t) + u[None] * ((Ht / 2 - pts[:, 1:]) / (Ht / 2) * t); Dr /= np.linalg.norm(Dr, axis=1)[:, None]
     pt = part[I[sel]]; S[tick] = dict(P=P, I=I[sel], sel=sel, skin=(pt == 0).all(1), piece=(pt != 0).all(1), eye=eye, Dr=Dr, npx=npx, M=M[:3, :3])
+SKIP = set()
 def count(tick, move):
     s = S[tick]; P = s['P'].copy(); P[rows] += s['M'] @ move; A, B, C = P[s['I'][:, 0]], P[s['I'][:, 1]], P[s['I'][:, 2]]; e1, e2 = B - A, C - A; tv = s['eye'] - A; q = np.cross(tv, e1); te = (e2 * q).sum(1)
     near = np.zeros(len(s['Dr']), int)
@@ -32,12 +33,15 @@ def count(tick, move):
         uu = (p * tv[None]).sum(2) * inv; vv = (Dc @ q.T) * inv; tt = te[None] * inv; hit = ok & (uu >= -1e-7) & (vv >= -1e-7) & (uu + vv <= 1 + 1e-7) & (tt > 0)
         tf = np.where(hit, tt, np.inf); k = tf.argmin(1); tk = tf[np.arange(len(Dc)), k]; isp = s['piece'][k] & np.isfinite(tk)
         beh = (hit & s['skin'][None] & (tt > tk[:, None]) & (tt < tk[:, None] + .05)).any(1); near[a:a + 3000] = np.where(isp & beh, s['sel'][k], 0)
+    near[np.isin(near, list(SKIP))] = 0
     n = s['npx']; mid = near[:n] > 0; pl = (near[n:].reshape(n, 16) > 0).sum(1); tri = {}
     for v in np.unique(near[near > 0]): tri[int(v)] = int(((near[:n] == v) | (near[n:].reshape(n, 16) == v).any(1)).sum())
     return int(mid.sum()), int((mid | (pl >= 4)).sum()), int((mid | (pl >= 1)).sum()), tri
 xs = np.sign(P0[rows[0], 0]); DIRS = {'back': (0, 0, -1), 'inward': (-xs, 0, 0), 'outward': (xs, 0, 0), 'up': (0, 1, 0), 'down': (0, -1, 0), 'back with inward': (-xs, 0, -1), 'back with up': (0, 1, -1), 'back with down': (0, -1, -1)}
 print(f"== the {end} end, rows {rows} moved at rest in the head's frame (x {'+' if xs > 0 else '-'} is outward here); file {what.split('/')[-1]}; box x {BOX[0]}..{BOX[1]}, y {BOX[2]}..{BOX[3]}")
 c0 = {t_: count(t_, np.zeros(3)) for t_ in (71, 100)}; print(' no move, ticks 71 | 100: by middles %d | %d; at least %d | %d; at most %d | %d; by piece (px with a place or the middle near) %s | %s' % (c0[71][0], c0[100][0], c0[71][1], c0[100][1], c0[71][2], c0[100][2], c0[71][3], c0[100][3]), flush=True)
+tri_rows = {int(k): S[71]['I'][i].tolist() for i, k in enumerate(S[71]['sel'])}; SKIP |= {k for k in set(c0[71][3]) | set(c0[100][3]) if not set(tri_rows[k]) & set(rows)}
+c1 = {t_: count(t_, np.zeros(3)) for t_ in (71, 100)}; print(f" LEFT OUT of the counts below: pieces {sorted(SKIP)}, which hang on none of the moved rows; with them left out, no move: at least {c1[71][1]} | {c1[100][1]}, at most {c1[71][2]} | {c1[100][2]}", flush=True)
 print(f" triangles that hang on the rows: " + '; '.join(f"{r_}: {np.nonzero((S[71]['I'] == r_).any(1))[0].size}" for r_ in rows), flush=True)
 for nm, d in DIRS.items():
     d = np.array(d, float); d /= np.linalg.norm(d); got = {}
