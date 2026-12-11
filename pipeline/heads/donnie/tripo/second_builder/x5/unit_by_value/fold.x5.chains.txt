@@ -1,0 +1,4 @@
+chain trial_chain_1_readings_of_the_files_alone.sh sha256 7db4859d81730e35 on x5 start 8:47:23 AM MT
+chain trial_chain_1_readings_of_the_files_alone.sh exit 0 end 8:47:57 AM MT; clone differs 0
+chain trial_chain_2_the_mouths_stills.sh sha256 5024717d3cf3a1f7 on x5 start 8:48:51 AM MT
+chain trial_chain_2_the_mouths_stills.sh exit 0 end 8:52:36 AM MT; clone differs 0

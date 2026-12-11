@@ -949,3 +949,13 @@ reading. Here the film is the standing film and its readings stand in the copy; 
   (about 6,800 s and the film's lids 5,977 s) falls away unless a later count names a film row unread.
 - Cost: 45 s for the job (forecast about 35 s for the chain: 37 s). /dev/shm: the copy.
 NEXT, one a queue file: chain 2 rough (job 1269), then 3 page,comp rough, 8, 4 rough, 9, 5 rough, 6, 7 lids rough.
+
+## 8:53 AM MT, Dec 11: the long rows CHAIN BY CHAIN (a line is added after each chain; misses and reds are said in the line)
+NECK STEP LEFT OUT in every count of this table (B6077 (5)); laid beside no read that ran with it. Each line MEASURED by
+the job's own print (x5/unit_by_value/chains.log; the rows in x5.rows.afterTAG.vs_folder.json). The standing folder reads
+190 passed, 169 red by value, 3 unread. "new by value" = red by value now and not by value on the standing folder.
+A read on a scratch file: it calls nothing MET and places nothing.
+| job, chain | cost of the chain (forecast) | passed | red by value | unread | new by value | said |
+|---|---|---|---|---|---|---|
+| 1268, 1 the files alone | 37 s (35 s) | 128 | 83 | 151 | 0 | F6's two ranges MISSED (section above) |
+| 1269, 2 rough (the mouth's stills) | 227 s (223 s) | 128 | 83 | 151 | 0 | the count stands as after chain 1: this chain draws, chain 3 reads; no miss |

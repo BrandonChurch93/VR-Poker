@@ -3,3 +3,8 @@ chain 1 exit 0 37 s 8:47:57 AM
 rows 1 exit 0 8:48:04 AM
   NECK STEP LEFT OUT: rows 362 ; passed 128 (standing folder 190 ); not passed by value 83 ( 169 ); for no reading of this file 151 ( 3 ); red now, not there 60 ; red there, not now 0 ; by value now, not by value there 0 ; by value there, not by value now 70
 after: main 0 files differing; free 2703 MB; done 8:48:04 AM
+chain 2r start (trial_chain_2_the_mouths_stills.sh rough), free 2703 MB; main 0a7210ddd 8:48:49 AM
+chain 2r exit 0 227 s 8:52:36 AM
+rows 2r exit 0 8:52:44 AM
+  NECK STEP LEFT OUT: rows 362 ; passed 128 (standing folder 190 ); not passed by value 83 ( 169 ); for no reading of this file 151 ( 3 ); red now, not there 60 ; red there, not now 0 ; by value now, not by value there 0 ; by value there, not by value now 70
+after: main 0 files differing; free 2703 MB; done 8:52:44 AM
