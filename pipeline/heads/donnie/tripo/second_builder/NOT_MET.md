@@ -5125,3 +5125,20 @@ cards look drawn on gl, film; both readers exit 0. Beside job 1197's report of t
 6 differ, every one a file name or sha256; lamp-left-out reader 135 cells, 4 differ, every one a file name or sha256.
 Next: job 1200 fits the scratch film and the standing pair by the mouth of 0743e0b4; jobs 1201 and 1202 read the gate
 on 0743e0b4 with each, one process at a time, then the rows side by side.
+
+## 9:36 PM MT, Dec 10: jobs 1200 (108 s) and 1201 (444 s) READ: THE GATE ON 0743e0b4 WITH THE SCRATCH FILM; 4 rows not passed
+
+Job 1200, MEASURED (rhf6/gate/job1200.log): by the mouth of 0743e0b4 the standing film ecafd11e fits to 2da45963 and the
+scratch film a4ed93f6 to 883c6eb2, both 7,733,064 B, 160 bytes differing; the standing rough fits to 6d6ee6fb. The tip's
+own rough at public/assets/men is 6d6ee6fb; the tip's own film there is db9ba1f1, 7,731,296 B: NOT the standing film as
+this fit writes it (why: UNKNOWN to this read; not looked into).
+Job 1201, MEASURED (rhf6/gate/gates_on_trial_g6t_in_j3.log.txt), the gate unchanged, the scratch film fitted beside the
+standing rough fitted, laid in the scratch tree j3 and the tree's own put back (0 files differing after). Red first:
+- tests/scene.men.holds.test.ts: 15 rows, 14 passed, 1 not: "Donnie: lips.measured.json is what is read from his head
+  and body files now".
+- tests/pipeline.mouth.bytes.test.ts: 4 rows, 1 passed, 3 not: donnie film; sal rough; sal film ("built again from the
+  head pair of ..., the sha256 is the record's ...").
+- passed: tsc exit 0; rough_mouth_on_the_join 1 of 1; scene.donnie.mouth-neck 6 of 6; table.dealjoin 5 of 5;
+  shop.economy-stress 12 of 12; hands.playthrough 6 of 6.
+Whether these 4 rows read so with the standing pair fitted the same way is job 1202's read (running next); until it is
+read, no word here on by record or by value.

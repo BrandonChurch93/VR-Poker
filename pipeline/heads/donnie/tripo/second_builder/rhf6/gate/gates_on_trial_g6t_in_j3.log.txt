@@ -1,0 +1,17 @@
+tree /tmp/w/j3 tip 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, differ 0, skip-worktree 5604, start 9:28:37 PM MT, free 2742 MB
+fitted rough raw  fitted 6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a 3489212 B
+fitted film raw  fitted 883c6eb2e41db4666371b842630847d91a13579b84b9db112e7ead1529305532 7733064 B
+laid:  M public/assets/men/donnie-head.film.glb 
+tsc exit 0 5 s
+pipeline/heads/donnie/tripo/rough_mouth_on_the_join.test.mjs exit 0 2 s rows 1 passed 1 failed 0 skipped 0
+tests/scene.donnie.mouth-neck.test.ts exit 0 18 s rows 6 passed 6 failed 0 skipped 0
+tests/scene.men.holds.test.ts exit 1 9 s rows 15 passed 14 failed 1 skipped 0
+    FAILED: each man's glass.json and the measures stand on his body files as they are Donnie: lips.measured.json is what is read from his head and body files now
+tests/pipeline.mouth.bytes.test.ts exit 1 166 s rows 4 passed 1 failed 3 skipped 0
+    FAILED: the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it donnie film: built again from the head pair of 9deed3b5, the sha256 is the record's and the landed fil
+    FAILED: the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it sal rough: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file'
+    FAILED: the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it sal film: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file's
+tests/table.dealjoin.test.ts exit 0 80 s rows 5 passed 5 failed 0 skipped 0
+tests/shop.economy-stress.test.ts exit 0 91 s rows 12 passed 12 failed 0 skipped 0
+tests/hands.playthrough.test.ts exit 0 72 s rows 6 passed 6 failed 0 skipped 0
+gate done 9:36:01 PM MT free 2742 MB, differ after 0, skip-worktree 5604

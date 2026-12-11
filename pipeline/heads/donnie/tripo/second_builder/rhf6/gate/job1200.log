@@ -1,0 +1,11 @@
+job 1200 start 9:26:49 PM free 2742 MB; main 9fdf5b339; j3 0743e0b4e, 0 files differing
+standing: w7 film raw ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e fitted 2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de 7733064 B;w7 rough raw 0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd fitted 6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a 3489212 B;tree's pipeline/mouth before e24745497ce6 after e24745497ce6; 9:27:45 PM
+scratch: rhf6 film raw a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b7539 fitted 883c6eb2e41db4666371b842630847d91a13579b84b9db112e7ead1529305532 7733064 B;tree's pipeline/mouth before e24745497ce6 after e24745497ce6; 9:28:36 PM
+g6s rough fitted 6d6ee6fb 3489212 B 9:28:36 PM
+g6s film fitted 2da45963 7733064 B 9:28:36 PM
+g6t rough fitted 6d6ee6fb 3489212 B 9:28:36 PM
+g6t film fitted 883c6eb2 7733064 B 9:28:36 PM
+the tip's own rough at public/assets/men: 6d6ee6fb 3489212 B 9:28:36 PM
+the tip's own film at public/assets/men: db9ba1f1 7731296 B 9:28:36 PM
+  fitted standing film against fitted scratch film: bytes 7733064 7733064 ; bytes that differ 160
+j3 after: 0 files differing; free 2742 MB; done 9:28:37 PM
