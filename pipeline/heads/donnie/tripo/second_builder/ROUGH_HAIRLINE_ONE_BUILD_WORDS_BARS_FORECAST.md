@@ -825,3 +825,28 @@ A RISK NAMED, not a verdict: x5 meets its five bars and the line by count and by
 near-black px at the fringe in a drawing. Row (c) had no bar; it is read, not met. The rough hairline stays NOT MET by
 name. x5 stays on scratch, unplaced, offered to no one. Rows (d) and (e) (the folder's rows by value in a private copy,
 hours) are NOT begun: I do not spend them on x5 before the lead has this read.
+
+## 8:17 AM MT, Dec 11: WHAT x5's near-black px are, as far as the files say it: WORDS AND FORECAST before job 1267
+THIS READ RUNS WITH ITS NECK STEP AND THE JOIN'S FIT LEFT OUT (job 1261's stills are of the unfitted roughs).
+Row (c) left this UNKNOWN: "WHAT the near-black px are ... I have not read it". A new read-only tool,
+near_black_px_of_a_still_by_the_heads_triangles.py: through the middle of each px of the box a line from the still's camera
+(from the still's own record) to the nearest triangle of the head file that the page draws; then for the near-black px:
+is there a triangle of the head file at all; which draw; the PAINT at the place met (the base-colour picture's texel);
+the normal against the camera and each light's place; whether the head stands between the place and the lamp. And, for the
+pair, of the px that differ how many meet a triangle with a moved corner. It does not draw; it knows no cone, strength,
+shadow map or tone curve; the eyes' shapes of the page are left out. It judges nothing. A read on a scratch file.
+SEEN BEFORE THIS FORECAST, said plainly: I tried the tool on a window of 16 by 12 px (925,270 to 941,282; 26.3, gl):
+every near-black px there met the head draw at paint of mean Lum 40 (none near black itself); every px that differed met
+a moved triangle (163 of 163); 32 rows' places differ between the two files. The forecast is made knowing that.
+FORECAST, each of the four reads (26.3 gl, 26.3 ss, 13.3 gl, 13.3 ss):
+a. Of the near-black px of each still at least 90% meet the head draw; of those at least 95% meet paint of Lum under 64;
+   0 meet paint that is near black itself. With no triangle of the head file on the line: under 10% of them.
+b. The px that are not near black and meet the head: paint of mean Lum over 100.
+c. Of the px that differ between the two stills at least 95% meet, in one file or the other, a triangle with a moved corner.
+d. Of the px near black on x5 alone (125; 129; 209; 216) at least 80% meet, on x5, paint of Lum under 64; the same px on
+   the standing rough meet paint of a greater mean Lum.
+e. Rows whose place differs between the files: 32.
+f. Cost under 300 s; 0 MB on /; under 1 MB on /dev/shm.
+WHAT IT WOULD MEAN, said before the read: if a. to d. hold, the near-black px are the hair's dark paint drawn dark, and
+the px that x5 adds are where its moved rows carry that paint over lighter paint. That is a line of the files; whether a
+reader sees it at 1x stays UNKNOWN. The rough hairline stays NOT MET by name; x5 stays on scratch, offered to no one.

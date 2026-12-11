@@ -1,0 +1,1606 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/brandons_file_against_a_head_by_part_stable_under_ties.py",
+ "toolSha256": "568ba2c5ded1106962b48345fb5c79c19a32af2b213a80751dab73658b3bb260",
+ "theSentReader": {
+  "file": "brandons_file_against_a_head_by_part.py",
+  "sha256": "40516058006a5fb92f8f4cebd16261ff2d947a71da41bbe26fd997916c3464a8",
+  "itsLinesRun": "up to its line res = []"
+ },
+ "says": "Dec 11, job 1265: the second reader, stable under ties, beside the sent reader, on the standing rough 0ede6f9a alone; read as in the file and with rows and triangles shuffled in memory; no file written; it judges nothing",
+ "checkout": {
+  "commit": "b0d0888d4499884762c91d8ed781e76ef277f13c",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f"
+ },
+ "mmAPx": 0.5863,
+ "shuffleSeed": 1,
+ "sentReport": {
+  "file": "brandons_file_against_a_head_by_part_standing_film_and_rough.json",
+  "sha256": "ce3b21efdedf6c81ed3a29e33faf7380347105a621151343de28e5b4df9e4f2d"
+ },
+ "rules": {
+  "sixRows": "the sent reader's rule: the triangles touching the 6 nearest rows of the head file",
+  "placesWithTies": "every place not farther than the 6th nearest place (rows at one place are one place) and the triangles touching any row at those places; least distance; of draws at that one distance the first in the file's list"
+ },
+ "heads": [
+  {
+   "name": "standing_rough",
+   "file": {
+    "path": "/dev/shm/t/w7.rough.glb",
+    "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+   },
+   "draws": [
+    "eyeball_L",
+    "eyeball_R",
+    "head",
+    "mouth"
+   ],
+   "rows": 7765,
+   "places": 6654,
+   "rowsAtAPlaceHeldByAnotherRow": 1111,
+   "mostTrianglesAtARow": 58,
+   "mostTrianglesAtAPlace": 112,
+   "sixRowsAsInTheFileAgainstTheSentReport": {
+    "valuesRead": 139,
+    "valuesThatDiffer": 0,
+    "byPart": {},
+    "differing": {}
+   },
+   "sixRowsFileOrderAgainstShuffled": {
+    "valuesRead": 139,
+    "valuesThatDiffer": 18,
+    "byPart": {
+     "earHisLeft": 2,
+     "earHisRight": 3,
+     "ears": 3,
+     "hairline": 3,
+     "lids": 7
+    },
+    "differing": {
+     "earHisLeft": [
+      {
+       "at": "/earHisLeft/over1mm",
+       "a": 10539,
+       "b": 10536
+      },
+      {
+       "at": "/earHisLeft/over1mmOnDraw/head",
+       "a": 10539,
+       "b": 10536
+      }
+     ],
+     "earHisRight": [
+      {
+       "at": "/earHisRight/over1mm",
+       "a": 10525,
+       "b": 10515
+      },
+      {
+       "at": "/earHisRight/over1mmOnDraw/head",
+       "a": 10525,
+       "b": 10515
+      },
+      {
+       "at": "/earHisRight/over3mm",
+       "a": 3358,
+       "b": 3357
+      }
+     ],
+     "ears": [
+      {
+       "at": "/ears/over1mm",
+       "a": 21064,
+       "b": 21051
+      },
+      {
+       "at": "/ears/over1mmOnDraw/head",
+       "a": 21064,
+       "b": 21051
+      },
+      {
+       "at": "/ears/over3mm",
+       "a": 6138,
+       "b": 6137
+      }
+     ],
+     "hairline": [
+      {
+       "at": "/hairline/over1mm",
+       "a": 15807,
+       "b": 15799
+      },
+      {
+       "at": "/hairline/over1mmOnDraw/head",
+       "a": 15807,
+       "b": 15799
+      },
+      {
+       "at": "/hairline/over3mm",
+       "a": 317,
+       "b": 318
+      }
+     ],
+     "lids": [
+      {
+       "at": "/lids/nearestOnDraw/eyeball_L",
+       "a": 1301,
+       "b": 1299
+      },
+      {
+       "at": "/lids/nearestOnDraw/head",
+       "a": 9553,
+       "b": 9555
+      },
+      {
+       "at": "/lids/over1mm",
+       "a": 1490,
+       "b": 1492
+      },
+      {
+       "at": "/lids/over1mmOnDraw/eyeball_L",
+       "a": 149,
+       "b": 148
+      },
+      {
+       "at": "/lids/over1mmOnDraw/eyeball_R",
+       "a": 15,
+       "b": 16
+      },
+      {
+       "at": "/lids/over1mmOnDraw/head",
+       "a": 1326,
+       "b": 1328
+      },
+      {
+       "at": "/lids/over3mm",
+       "a": 17,
+       "b": 16
+      }
+     ]
+    }
+   },
+   "placesWithTiesFileOrderAgainstShuffled": {
+    "valuesRead": 139,
+    "valuesThatDiffer": 0,
+    "byPart": {},
+    "differing": {}
+   },
+   "sixRowsAgainstPlacesWithTiesAsInTheFile": {
+    "valuesRead": 139,
+    "valuesThatDiffer": 59,
+    "byPart": {
+     "brows": 2,
+     "earHisLeft": 11,
+     "earHisRight": 5,
+     "ears": 7,
+     "hairline": 10,
+     "lids": 15,
+     "lips": 9
+    },
+    "differing": {
+     "brows": [
+      {
+       "at": "/brows/over1mm",
+       "a": 9217,
+       "b": 9213
+      },
+      {
+       "at": "/brows/over1mmOnDraw/head",
+       "a": 9217,
+       "b": 9213
+      }
+     ],
+     "earHisLeft": [
+      {
+       "at": "/earHisLeft/greatest/mm",
+       "a": 6.12,
+       "b": 6.0
+      },
+      {
+       "at": "/earHisLeft/greatest/px",
+       "a": 10.43,
+       "b": 10.23
+      },
+      {
+       "at": "/earHisLeft/greatestAtMm/0",
+       "a": 117.6,
+       "b": 117.8
+      },
+      {
+       "at": "/earHisLeft/greatestAtMm/1",
+       "a": 1.2,
+       "b": 17.6
+      },
+      {
+       "at": "/earHisLeft/greatestAtMm/2",
+       "a": -171.5,
+       "b": -105.0
+      },
+      {
+       "at": "/earHisLeft/median/px",
+       "a": 0.91,
+       "b": 0.9
+      },
+      {
+       "at": "/earHisLeft/over1mm",
+       "a": 10539,
+       "b": 10374
+      },
+      {
+       "at": "/earHisLeft/over1mmOnDraw/head",
+       "a": 10539,
+       "b": 10374
+      },
+      {
+       "at": "/earHisLeft/over3mm",
+       "a": 2780,
+       "b": 2609
+      },
+      {
+       "at": "/earHisLeft/p95/mm",
+       "a": 3.74,
+       "b": 3.64
+      },
+      {
+       "at": "/earHisLeft/p95/px",
+       "a": 6.38,
+       "b": 6.22
+      }
+     ],
+     "earHisRight": [
+      {
+       "at": "/earHisRight/over1mm",
+       "a": 10525,
+       "b": 10371
+      },
+      {
+       "at": "/earHisRight/over1mmOnDraw/head",
+       "a": 10525,
+       "b": 10371
+      },
+      {
+       "at": "/earHisRight/over3mm",
+       "a": 3358,
+       "b": 3173
+      },
+      {
+       "at": "/earHisRight/p95/mm",
+       "a": 4.36,
+       "b": 4.3
+      },
+      {
+       "at": "/earHisRight/p95/px",
+       "a": 7.44,
+       "b": 7.34
+      }
+     ],
+     "ears": [
+      {
+       "at": "/ears/median/mm",
+       "a": 0.53,
+       "b": 0.52
+      },
+      {
+       "at": "/ears/median/px",
+       "a": 0.9,
+       "b": 0.89
+      },
+      {
+       "at": "/ears/over1mm",
+       "a": 21064,
+       "b": 20745
+      },
+      {
+       "at": "/ears/over1mmOnDraw/head",
+       "a": 21064,
+       "b": 20745
+      },
+      {
+       "at": "/ears/over3mm",
+       "a": 6138,
+       "b": 5782
+      },
+      {
+       "at": "/ears/p95/mm",
+       "a": 4.13,
+       "b": 4.02
+      },
+      {
+       "at": "/ears/p95/px",
+       "a": 7.04,
+       "b": 6.86
+      }
+     ],
+     "hairline": [
+      {
+       "at": "/hairline/greatest/mm",
+       "a": 7.21,
+       "b": 5.8
+      },
+      {
+       "at": "/hairline/greatest/px",
+       "a": 12.29,
+       "b": 9.9
+      },
+      {
+       "at": "/hairline/greatestAtMm/0",
+       "a": 85.6,
+       "b": 84.8
+      },
+      {
+       "at": "/hairline/greatestAtMm/1",
+       "a": 123.5,
+       "b": 123.4
+      },
+      {
+       "at": "/hairline/greatestAtMm/2",
+       "a": -43.5,
+       "b": -43.2
+      },
+      {
+       "at": "/hairline/over1mm",
+       "a": 15807,
+       "b": 15512
+      },
+      {
+       "at": "/hairline/over1mmOnDraw/head",
+       "a": 15807,
+       "b": 15512
+      },
+      {
+       "at": "/hairline/over3mm",
+       "a": 317,
+       "b": 141
+      },
+      {
+       "at": "/hairline/p95/mm",
+       "a": 1.51,
+       "b": 1.48
+      },
+      {
+       "at": "/hairline/p95/px",
+       "a": 2.58,
+       "b": 2.52
+      }
+     ],
+     "lids": [
+      {
+       "at": "/lids/greatest/mm",
+       "a": 4.01,
+       "b": 2.55
+      },
+      {
+       "at": "/lids/greatest/px",
+       "a": 6.85,
+       "b": 4.36
+      },
+      {
+       "at": "/lids/greatestAtMm/0",
+       "a": 64.4,
+       "b": 61.3
+      },
+      {
+       "at": "/lids/greatestAtMm/1",
+       "a": 1.2,
+       "b": 3.3
+      },
+      {
+       "at": "/lids/greatestAtMm/2",
+       "a": -2.9,
+       "b": 0.5
+      },
+      {
+       "at": "/lids/median/px",
+       "a": 0.47,
+       "b": 0.46
+      },
+      {
+       "at": "/lids/nearestOnDraw/eyeball_L",
+       "a": 1301,
+       "b": 1313
+      },
+      {
+       "at": "/lids/nearestOnDraw/eyeball_R",
+       "a": 1245,
+       "b": 1246
+      },
+      {
+       "at": "/lids/nearestOnDraw/head",
+       "a": 9553,
+       "b": 9540
+      },
+      {
+       "at": "/lids/over1mm",
+       "a": 1490,
+       "b": 1475
+      },
+      {
+       "at": "/lids/over1mmOnDraw/eyeball_L",
+       "a": 149,
+       "b": 148
+      },
+      {
+       "at": "/lids/over1mmOnDraw/head",
+       "a": 1326,
+       "b": 1312
+      },
+      {
+       "at": "/lids/over3mm",
+       "a": 17,
+       "b": 0
+      },
+      {
+       "at": "/lids/p95/mm",
+       "a": 1.43,
+       "b": 1.42
+      },
+      {
+       "at": "/lids/p95/px",
+       "a": 2.44,
+       "b": 2.42
+      }
+     ],
+     "lips": [
+      {
+       "at": "/lips/greatest/mm",
+       "a": 2.76,
+       "b": 2.39
+      },
+      {
+       "at": "/lips/greatest/px",
+       "a": 4.71,
+       "b": 4.08
+      },
+      {
+       "at": "/lips/greatestAtMm/0",
+       "a": 36.3,
+       "b": 27.6
+      },
+      {
+       "at": "/lips/greatestAtMm/1",
+       "a": -86.7,
+       "b": -91.5
+      },
+      {
+       "at": "/lips/greatestAtMm/2",
+       "a": 20.6,
+       "b": 25.1
+      },
+      {
+       "at": "/lips/median/mm",
+       "a": 0.39,
+       "b": 0.38
+      },
+      {
+       "at": "/lips/over1mm",
+       "a": 1481,
+       "b": 1450
+      },
+      {
+       "at": "/lips/over1mmOnDraw/head",
+       "a": 1481,
+       "b": 1450
+      },
+      {
+       "at": "/lips/p95/px",
+       "a": 2.37,
+       "b": 2.36
+      }
+     ]
+    }
+   },
+   "partsWhereACountByPlacesReadsOverTheSixRows": [],
+   "asInTheFile": {
+    "sixRows": {
+     "brows": {
+      "hisPoints": 13245,
+      "median": {
+       "mm": 1.99,
+       "px": 3.4
+      },
+      "p95": {
+       "mm": 4.92,
+       "px": 8.4
+      },
+      "greatest": {
+       "mm": 6.24,
+       "px": 10.64
+      },
+      "greatestAtMm": [
+       64.7,
+       32.0,
+       11.9
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 9217,
+      "over3mm": 3938,
+      "nearestOnDraw": {
+       "head": 13245
+      },
+      "over1mmOnDraw": {
+       "head": 9217
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "lids": {
+      "hisPoints": 12099,
+      "median": {
+       "mm": 0.27,
+       "px": 0.47
+      },
+      "p95": {
+       "mm": 1.43,
+       "px": 2.44
+      },
+      "greatest": {
+       "mm": 4.01,
+       "px": 6.85
+      },
+      "greatestAtMm": [
+       64.4,
+       1.2,
+       -2.9
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 1490,
+      "over3mm": 17,
+      "nearestOnDraw": {
+       "eyeball_L": 1301,
+       "eyeball_R": 1245,
+       "head": 9553
+      },
+      "over1mmOnDraw": {
+       "eyeball_L": 149,
+       "eyeball_R": 15,
+       "head": 1326
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "nose": {
+      "hisPoints": 9203,
+      "median": {
+       "mm": 0.18,
+       "px": 0.3
+      },
+      "p95": {
+       "mm": 0.81,
+       "px": 1.38
+      },
+      "greatest": {
+       "mm": 1.94,
+       "px": 3.3
+      },
+      "greatestAtMm": [
+       -1.9,
+       -62.0,
+       36.0
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 162,
+      "over3mm": 0,
+      "nearestOnDraw": {
+       "head": 9203
+      },
+      "over1mmOnDraw": {
+       "head": 162
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "lips": {
+      "hisPoints": 10341,
+      "median": {
+       "mm": 0.39,
+       "px": 0.66
+      },
+      "p95": {
+       "mm": 1.39,
+       "px": 2.37
+      },
+      "greatest": {
+       "mm": 2.76,
+       "px": 4.71
+      },
+      "greatestAtMm": [
+       36.3,
+       -86.7,
+       20.6
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 1481,
+      "over3mm": 0,
+      "nearestOnDraw": {
+       "head": 10341
+      },
+      "over1mmOnDraw": {
+       "head": 1481
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "chin": {
+      "hisPoints": 7235,
+      "median": {
+       "mm": 0.18,
+       "px": 0.3
+      },
+      "p95": {
+       "mm": 0.58,
+       "px": 0.99
+      },
+      "greatest": {
+       "mm": 1.33,
+       "px": 2.27
+      },
+      "greatestAtMm": [
+       -0.9,
+       -149.7,
+       20.6
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 19,
+      "over3mm": 0,
+      "nearestOnDraw": {
+       "head": 7235
+      },
+      "over1mmOnDraw": {
+       "head": 19
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "ears": {
+      "hisPoints": 71597,
+      "median": {
+       "mm": 0.53,
+       "px": 0.9
+      },
+      "p95": {
+       "mm": 4.13,
+       "px": 7.04
+      },
+      "greatest": {
+       "mm": 6.83,
+       "px": 11.65
+      },
+      "greatestAtMm": [
+       -119.7,
+       11.2,
+       -167.8
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 21064,
+      "over3mm": 6138,
+      "nearestOnDraw": {
+       "head": 71597
+      },
+      "over1mmOnDraw": {
+       "head": 21064
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "earHisLeft": {
+      "hisPoints": 35992,
+      "median": {
+       "mm": 0.53,
+       "px": 0.91
+      },
+      "p95": {
+       "mm": 3.74,
+       "px": 6.38
+      },
+      "greatest": {
+       "mm": 6.12,
+       "px": 10.43
+      },
+      "greatestAtMm": [
+       117.6,
+       1.2,
+       -171.5
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 10539,
+      "over3mm": 2780,
+      "nearestOnDraw": {
+       "head": 35992
+      },
+      "over1mmOnDraw": {
+       "head": 10539
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "earHisRight": {
+      "hisPoints": 35605,
+      "median": {
+       "mm": 0.52,
+       "px": 0.89
+      },
+      "p95": {
+       "mm": 4.36,
+       "px": 7.44
+      },
+      "greatest": {
+       "mm": 6.83,
+       "px": 11.65
+      },
+      "greatestAtMm": [
+       -119.7,
+       11.2,
+       -167.8
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 10525,
+      "over3mm": 3358,
+      "nearestOnDraw": {
+       "head": 35605
+      },
+      "over1mmOnDraw": {
+       "head": 10525
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "hairline": {
+      "hisPoints": 92324,
+      "median": {
+       "mm": 0.5,
+       "px": 0.85
+      },
+      "p95": {
+       "mm": 1.51,
+       "px": 2.58
+      },
+      "greatest": {
+       "mm": 7.21,
+       "px": 12.29
+      },
+      "greatestAtMm": [
+       85.6,
+       123.5,
+       -43.5
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 15807,
+      "over3mm": 317,
+      "nearestOnDraw": {
+       "head": 92324
+      },
+      "over1mmOnDraw": {
+       "head": 15807
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     }
+    },
+    "placesWithTies": {
+     "brows": {
+      "hisPoints": 13245,
+      "median": {
+       "mm": 1.99,
+       "px": 3.4
+      },
+      "p95": {
+       "mm": 4.92,
+       "px": 8.4
+      },
+      "greatest": {
+       "mm": 6.24,
+       "px": 10.64
+      },
+      "greatestAtMm": [
+       64.7,
+       32.0,
+       11.9
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 9213,
+      "over3mm": 3938,
+      "nearestOnDraw": {
+       "head": 13245
+      },
+      "over1mmOnDraw": {
+       "head": 9213
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "lids": {
+      "hisPoints": 12099,
+      "median": {
+       "mm": 0.27,
+       "px": 0.46
+      },
+      "p95": {
+       "mm": 1.42,
+       "px": 2.42
+      },
+      "greatest": {
+       "mm": 2.55,
+       "px": 4.36
+      },
+      "greatestAtMm": [
+       61.3,
+       3.3,
+       0.5
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 1475,
+      "over3mm": 0,
+      "nearestOnDraw": {
+       "eyeball_L": 1313,
+       "eyeball_R": 1246,
+       "head": 9540
+      },
+      "over1mmOnDraw": {
+       "eyeball_L": 148,
+       "eyeball_R": 15,
+       "head": 1312
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "nose": {
+      "hisPoints": 9203,
+      "median": {
+       "mm": 0.18,
+       "px": 0.3
+      },
+      "p95": {
+       "mm": 0.81,
+       "px": 1.38
+      },
+      "greatest": {
+       "mm": 1.94,
+       "px": 3.3
+      },
+      "greatestAtMm": [
+       -1.9,
+       -62.0,
+       36.0
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 162,
+      "over3mm": 0,
+      "nearestOnDraw": {
+       "head": 9203
+      },
+      "over1mmOnDraw": {
+       "head": 162
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "lips": {
+      "hisPoints": 10341,
+      "median": {
+       "mm": 0.38,
+       "px": 0.66
+      },
+      "p95": {
+       "mm": 1.39,
+       "px": 2.36
+      },
+      "greatest": {
+       "mm": 2.39,
+       "px": 4.08
+      },
+      "greatestAtMm": [
+       27.6,
+       -91.5,
+       25.1
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 1450,
+      "over3mm": 0,
+      "nearestOnDraw": {
+       "head": 10341
+      },
+      "over1mmOnDraw": {
+       "head": 1450
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "chin": {
+      "hisPoints": 7235,
+      "median": {
+       "mm": 0.18,
+       "px": 0.3
+      },
+      "p95": {
+       "mm": 0.58,
+       "px": 0.99
+      },
+      "greatest": {
+       "mm": 1.33,
+       "px": 2.27
+      },
+      "greatestAtMm": [
+       -0.9,
+       -149.7,
+       20.6
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 19,
+      "over3mm": 0,
+      "nearestOnDraw": {
+       "head": 7235
+      },
+      "over1mmOnDraw": {
+       "head": 19
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "ears": {
+      "hisPoints": 71597,
+      "median": {
+       "mm": 0.52,
+       "px": 0.89
+      },
+      "p95": {
+       "mm": 4.02,
+       "px": 6.86
+      },
+      "greatest": {
+       "mm": 6.83,
+       "px": 11.65
+      },
+      "greatestAtMm": [
+       -119.7,
+       11.2,
+       -167.8
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 20745,
+      "over3mm": 5782,
+      "nearestOnDraw": {
+       "head": 71597
+      },
+      "over1mmOnDraw": {
+       "head": 20745
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "earHisLeft": {
+      "hisPoints": 35992,
+      "median": {
+       "mm": 0.53,
+       "px": 0.9
+      },
+      "p95": {
+       "mm": 3.64,
+       "px": 6.22
+      },
+      "greatest": {
+       "mm": 6.0,
+       "px": 10.23
+      },
+      "greatestAtMm": [
+       117.8,
+       17.6,
+       -105.0
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 10374,
+      "over3mm": 2609,
+      "nearestOnDraw": {
+       "head": 35992
+      },
+      "over1mmOnDraw": {
+       "head": 10374
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "earHisRight": {
+      "hisPoints": 35605,
+      "median": {
+       "mm": 0.52,
+       "px": 0.89
+      },
+      "p95": {
+       "mm": 4.3,
+       "px": 7.34
+      },
+      "greatest": {
+       "mm": 6.83,
+       "px": 11.65
+      },
+      "greatestAtMm": [
+       -119.7,
+       11.2,
+       -167.8
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 10371,
+      "over3mm": 3173,
+      "nearestOnDraw": {
+       "head": 35605
+      },
+      "over1mmOnDraw": {
+       "head": 10371
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "hairline": {
+      "hisPoints": 92324,
+      "median": {
+       "mm": 0.5,
+       "px": 0.85
+      },
+      "p95": {
+       "mm": 1.48,
+       "px": 2.52
+      },
+      "greatest": {
+       "mm": 5.8,
+       "px": 9.9
+      },
+      "greatestAtMm": [
+       84.8,
+       123.4,
+       -43.2
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 15512,
+      "over3mm": 141,
+      "nearestOnDraw": {
+       "head": 92324
+      },
+      "over1mmOnDraw": {
+       "head": 15512
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     }
+    }
+   },
+   "rowsAndTrianglesShuffled": {
+    "sixRows": {
+     "brows": {
+      "hisPoints": 13245,
+      "median": {
+       "mm": 1.99,
+       "px": 3.4
+      },
+      "p95": {
+       "mm": 4.92,
+       "px": 8.4
+      },
+      "greatest": {
+       "mm": 6.24,
+       "px": 10.64
+      },
+      "greatestAtMm": [
+       64.7,
+       32.0,
+       11.9
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 9217,
+      "over3mm": 3938,
+      "nearestOnDraw": {
+       "head": 13245
+      },
+      "over1mmOnDraw": {
+       "head": 9217
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "lids": {
+      "hisPoints": 12099,
+      "median": {
+       "mm": 0.27,
+       "px": 0.47
+      },
+      "p95": {
+       "mm": 1.43,
+       "px": 2.44
+      },
+      "greatest": {
+       "mm": 4.01,
+       "px": 6.85
+      },
+      "greatestAtMm": [
+       64.4,
+       1.2,
+       -2.9
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 1492,
+      "over3mm": 16,
+      "nearestOnDraw": {
+       "eyeball_L": 1299,
+       "eyeball_R": 1245,
+       "head": 9555
+      },
+      "over1mmOnDraw": {
+       "eyeball_L": 148,
+       "eyeball_R": 16,
+       "head": 1328
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "nose": {
+      "hisPoints": 9203,
+      "median": {
+       "mm": 0.18,
+       "px": 0.3
+      },
+      "p95": {
+       "mm": 0.81,
+       "px": 1.38
+      },
+      "greatest": {
+       "mm": 1.94,
+       "px": 3.3
+      },
+      "greatestAtMm": [
+       -1.9,
+       -62.0,
+       36.0
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 162,
+      "over3mm": 0,
+      "nearestOnDraw": {
+       "head": 9203
+      },
+      "over1mmOnDraw": {
+       "head": 162
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "lips": {
+      "hisPoints": 10341,
+      "median": {
+       "mm": 0.39,
+       "px": 0.66
+      },
+      "p95": {
+       "mm": 1.39,
+       "px": 2.37
+      },
+      "greatest": {
+       "mm": 2.76,
+       "px": 4.71
+      },
+      "greatestAtMm": [
+       36.3,
+       -86.7,
+       20.6
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 1481,
+      "over3mm": 0,
+      "nearestOnDraw": {
+       "head": 10341
+      },
+      "over1mmOnDraw": {
+       "head": 1481
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "chin": {
+      "hisPoints": 7235,
+      "median": {
+       "mm": 0.18,
+       "px": 0.3
+      },
+      "p95": {
+       "mm": 0.58,
+       "px": 0.99
+      },
+      "greatest": {
+       "mm": 1.33,
+       "px": 2.27
+      },
+      "greatestAtMm": [
+       -0.9,
+       -149.7,
+       20.6
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 19,
+      "over3mm": 0,
+      "nearestOnDraw": {
+       "head": 7235
+      },
+      "over1mmOnDraw": {
+       "head": 19
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "ears": {
+      "hisPoints": 71597,
+      "median": {
+       "mm": 0.53,
+       "px": 0.9
+      },
+      "p95": {
+       "mm": 4.13,
+       "px": 7.04
+      },
+      "greatest": {
+       "mm": 6.83,
+       "px": 11.65
+      },
+      "greatestAtMm": [
+       -119.7,
+       11.2,
+       -167.8
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 21051,
+      "over3mm": 6137,
+      "nearestOnDraw": {
+       "head": 71597
+      },
+      "over1mmOnDraw": {
+       "head": 21051
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "earHisLeft": {
+      "hisPoints": 35992,
+      "median": {
+       "mm": 0.53,
+       "px": 0.91
+      },
+      "p95": {
+       "mm": 3.74,
+       "px": 6.38
+      },
+      "greatest": {
+       "mm": 6.12,
+       "px": 10.43
+      },
+      "greatestAtMm": [
+       117.6,
+       1.2,
+       -171.5
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 10536,
+      "over3mm": 2780,
+      "nearestOnDraw": {
+       "head": 35992
+      },
+      "over1mmOnDraw": {
+       "head": 10536
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "earHisRight": {
+      "hisPoints": 35605,
+      "median": {
+       "mm": 0.52,
+       "px": 0.89
+      },
+      "p95": {
+       "mm": 4.36,
+       "px": 7.44
+      },
+      "greatest": {
+       "mm": 6.83,
+       "px": 11.65
+      },
+      "greatestAtMm": [
+       -119.7,
+       11.2,
+       -167.8
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 10515,
+      "over3mm": 3357,
+      "nearestOnDraw": {
+       "head": 35605
+      },
+      "over1mmOnDraw": {
+       "head": 10515
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "hairline": {
+      "hisPoints": 92324,
+      "median": {
+       "mm": 0.5,
+       "px": 0.85
+      },
+      "p95": {
+       "mm": 1.51,
+       "px": 2.58
+      },
+      "greatest": {
+       "mm": 7.21,
+       "px": 12.29
+      },
+      "greatestAtMm": [
+       85.6,
+       123.5,
+       -43.5
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 15799,
+      "over3mm": 318,
+      "nearestOnDraw": {
+       "head": 92324
+      },
+      "over1mmOnDraw": {
+       "head": 15799
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     }
+    },
+    "placesWithTies": {
+     "brows": {
+      "hisPoints": 13245,
+      "median": {
+       "mm": 1.99,
+       "px": 3.4
+      },
+      "p95": {
+       "mm": 4.92,
+       "px": 8.4
+      },
+      "greatest": {
+       "mm": 6.24,
+       "px": 10.64
+      },
+      "greatestAtMm": [
+       64.7,
+       32.0,
+       11.9
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 9213,
+      "over3mm": 3938,
+      "nearestOnDraw": {
+       "head": 13245
+      },
+      "over1mmOnDraw": {
+       "head": 9213
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "lids": {
+      "hisPoints": 12099,
+      "median": {
+       "mm": 0.27,
+       "px": 0.46
+      },
+      "p95": {
+       "mm": 1.42,
+       "px": 2.42
+      },
+      "greatest": {
+       "mm": 2.55,
+       "px": 4.36
+      },
+      "greatestAtMm": [
+       61.3,
+       3.3,
+       0.5
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 1475,
+      "over3mm": 0,
+      "nearestOnDraw": {
+       "eyeball_L": 1313,
+       "eyeball_R": 1246,
+       "head": 9540
+      },
+      "over1mmOnDraw": {
+       "eyeball_L": 148,
+       "eyeball_R": 15,
+       "head": 1312
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "nose": {
+      "hisPoints": 9203,
+      "median": {
+       "mm": 0.18,
+       "px": 0.3
+      },
+      "p95": {
+       "mm": 0.81,
+       "px": 1.38
+      },
+      "greatest": {
+       "mm": 1.94,
+       "px": 3.3
+      },
+      "greatestAtMm": [
+       -1.9,
+       -62.0,
+       36.0
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 162,
+      "over3mm": 0,
+      "nearestOnDraw": {
+       "head": 9203
+      },
+      "over1mmOnDraw": {
+       "head": 162
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "lips": {
+      "hisPoints": 10341,
+      "median": {
+       "mm": 0.38,
+       "px": 0.66
+      },
+      "p95": {
+       "mm": 1.39,
+       "px": 2.36
+      },
+      "greatest": {
+       "mm": 2.39,
+       "px": 4.08
+      },
+      "greatestAtMm": [
+       27.6,
+       -91.5,
+       25.1
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 1450,
+      "over3mm": 0,
+      "nearestOnDraw": {
+       "head": 10341
+      },
+      "over1mmOnDraw": {
+       "head": 1450
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "chin": {
+      "hisPoints": 7235,
+      "median": {
+       "mm": 0.18,
+       "px": 0.3
+      },
+      "p95": {
+       "mm": 0.58,
+       "px": 0.99
+      },
+      "greatest": {
+       "mm": 1.33,
+       "px": 2.27
+      },
+      "greatestAtMm": [
+       -0.9,
+       -149.7,
+       20.6
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 19,
+      "over3mm": 0,
+      "nearestOnDraw": {
+       "head": 7235
+      },
+      "over1mmOnDraw": {
+       "head": 19
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "ears": {
+      "hisPoints": 71597,
+      "median": {
+       "mm": 0.52,
+       "px": 0.89
+      },
+      "p95": {
+       "mm": 4.02,
+       "px": 6.86
+      },
+      "greatest": {
+       "mm": 6.83,
+       "px": 11.65
+      },
+      "greatestAtMm": [
+       -119.7,
+       11.2,
+       -167.8
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 20745,
+      "over3mm": 5782,
+      "nearestOnDraw": {
+       "head": 71597
+      },
+      "over1mmOnDraw": {
+       "head": 20745
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "earHisLeft": {
+      "hisPoints": 35992,
+      "median": {
+       "mm": 0.53,
+       "px": 0.9
+      },
+      "p95": {
+       "mm": 3.64,
+       "px": 6.22
+      },
+      "greatest": {
+       "mm": 6.0,
+       "px": 10.23
+      },
+      "greatestAtMm": [
+       117.8,
+       17.6,
+       -105.0
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 10374,
+      "over3mm": 2609,
+      "nearestOnDraw": {
+       "head": 35992
+      },
+      "over1mmOnDraw": {
+       "head": 10374
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "earHisRight": {
+      "hisPoints": 35605,
+      "median": {
+       "mm": 0.52,
+       "px": 0.89
+      },
+      "p95": {
+       "mm": 4.3,
+       "px": 7.34
+      },
+      "greatest": {
+       "mm": 6.83,
+       "px": 11.65
+      },
+      "greatestAtMm": [
+       -119.7,
+       11.2,
+       -167.8
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 10371,
+      "over3mm": 3173,
+      "nearestOnDraw": {
+       "head": 35605
+      },
+      "over1mmOnDraw": {
+       "head": 10371
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     },
+     "hairline": {
+      "hisPoints": 92324,
+      "median": {
+       "mm": 0.5,
+       "px": 0.85
+      },
+      "p95": {
+       "mm": 1.48,
+       "px": 2.52
+      },
+      "greatest": {
+       "mm": 5.8,
+       "px": 9.9
+      },
+      "greatestAtMm": [
+       84.8,
+       123.4,
+       -43.2
+      ],
+      "greatestOnDraw": "head",
+      "over1mm": 15512,
+      "over3mm": 141,
+      "nearestOnDraw": {
+       "head": 92324
+      },
+      "over1mmOnDraw": {
+       "head": 15512
+      },
+      "hisPointsWithMoreThan6PlacesTaken": 0
+     }
+    }
+   }
+  }
+ ]
+}

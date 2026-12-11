@@ -122,3 +122,27 @@ MEASURED, the standing film, as in the file, sixRows ; placesWithTies (his seen 
 | hairline | 92,324 | 471 ; 471 | 0 ; 0 | 2.59 ; 2.59 |
 No bar is reworded by this and no count already written is replaced: every bar and page so far was read by sixRows and
 stays so. Which rule a bar is read by is the lead's. Job 1265 (the rough's whole report) runs next.
+
+## 8:17 AM MT, Dec 11: job 1265 READ: the standing rough's whole report (663 s; disk 2,704 MB before and after)
+MEASURED from commit b0d0888d4 with 0 files differing (reader_ties/second_reader_stable_under_ties_standing_rough.job_1265.json).
+MISSES: none. Every printed line is job 1254's, character for character (0 of 10 lines differ, by diff); cost 663 s
+(forecast 600 to 720 s). The rough's numbers in the section of 7:14 AM now stand in a report. B6233 (3) is read on both
+heads of the standing pair: by "places with ties" 0 values differ under one shuffle (seed 1) on each; by the sent rule
+18 differ on the rough and 9 on the film. One shuffle is one order; it is not a proof for every order.
+
+## 8:17 AM MT, Dec 11: x5 by the second reader: WORDS AND FORECAST before job 1266
+WHY: job 1257 read 20 values of the sent reader otherwise on the x5 scratch rough than on the standing rough: hairline 5,
+lids 7, ears 3, his left ear 2, his right ear 3. x5's rule moves rows of the hairline alone; that the lids' and ears' 15
+come of the sent reader's ties was STATED, not counted. Job 1266 counts it: the second reader on x5 alone (the tool not
+changed), then a new small read, second_reader_two_heads_values_that_differ_by_rule_and_part.py, that lays x5's values
+beside the standing rough's of job 1265 by rule and part. A read on a scratch file: it calls nothing MET, places nothing.
+FORECAST:
+1. On x5, sixRows as in the file against the sent reader's own x5 report (qh4/x5_brandons_file_against_a_head_by_part.json):
+   0 values differ.
+2. On x5, placesWithTies, the file's order against shuffled: 0 values differ. sixRows: at least 1.
+3. x5 beside the standing rough, by sixRows: 20 values differ, by part as job 1257 read them (hairline 5, lids 7, ears 3,
+   his left ear 2, his right ear 3).
+4. x5 beside the standing rough, by placesWithTies: lids 0, ears 0, his left ear 0, his right ear 0, brows 0, nose 0,
+   lips 0, chin 0; hairline at least 1. If a value of the lids or the ears differs by this rule, the 15 are not ties
+   alone and I say so first.
+5. Cost 660 to 700 s; 0 MB on /; under 1 MB on /dev/shm.
