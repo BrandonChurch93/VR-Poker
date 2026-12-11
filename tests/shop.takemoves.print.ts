@@ -16,7 +16,9 @@
 // THE STACKS (STACKS lines): each order and seed is first run with NO take asked, for the same ticks. A stack that
 // lies, on every tick of the read, where it lies on the same tick with no take asked is not moved by the hand. The
 // print says in how many starts every stack does so, names each that does not, and lists the kinds of the game's
-// happenings in the reads in which a stack leaves its place against those in which none does.
+// happenings in the reads in which a stack leaves its place against those in which none does. And for each stack
+// that leaves its place in a read: whether the game has said ante_paid for the stack's own seat (the second word
+// of its id) at some tick of the night before the tick it first lies over 1 mm away, and how many ticks before.
 //
 // ONE LINE FOR EACH START (START lines), the lead's B6274 (4)(b), as the shop's builder reads its words:
 // - the legs: the way out, from the asking to the tick the wrist stands highest; the way down, from the tick
@@ -76,7 +78,12 @@ interface Begun {
   hands: ReturnType<typeof scriptedHands>;
   /** The first thing of the order, by id; null where the order was not served. */
   id: string | null;
+  /** The tick of the newest ante_paid of each seat, from the night's start to the asking; the read goes on writing it. */
+  antes: Map<string, number>;
 }
+const anteSeen = (world: World, antes: Map<string, number>): void => {
+  for (const e of world.game.happenings) if (e.kind === "ante_paid") antes.set(e.seat, world.tick);
+};
 
 /** The night to the tick the take would be asked: the order bought, served, every thing of it asleep, 2 s more. */
 const begin = (order: string, count: number, seed: number): Begun => {
@@ -96,13 +103,15 @@ const begin = (order: string, count: number, seed: number): Begun => {
   } as unknown as InputSource);
   const before = new Set(world.things.list.map((t) => t.id));
   let id: string | null = null;
+  const antes = new Map<string, number>();
   for (let i = 0; i < SERVE_TICKS && id === null; i++) {
     night.engine.step(1);
+    anteSeen(world, antes);
     const got = world.things.list.filter((x) => !before.has(x.id) && x.id.startsWith("bought"));
     if (got.length >= count && got.every((x) => x.asleep)) id = got.map((x) => x.id).sort()[0]!;
   }
-  if (id !== null) for (let i = 0; i < 2 * hz; i++) night.engine.step(1);
-  return { night, world, hands, id };
+  if (id !== null) for (let i = 0; i < 2 * hz; i++) { night.engine.step(1); anteSeen(world, antes); }
+  return { night, world, hands, id, antes };
 };
 
 const stacksNow = (world: World): Map<string, [number, number]> => {
@@ -119,6 +128,9 @@ const kindsWith = new Map<string, number>();
 const kindsWithout = new Map<string, number>();
 let readsWith = 0;
 let readsWithout = 0;
+const anteGaps: number[] = [];
+let stacksLeft = 0;
+let stacksLeftNoAnte = 0;
 
 for (const [order, count] of ORDERS) {
   const lineBy: Record<HandSide, Map<string, { n: number; most: number }>> = { left: new Map(), right: new Map() };
@@ -153,10 +165,16 @@ for (const [order, count] of ORDERS) {
       for (let i = 1; i <= AFTER_TICKS && holdTick < 0; i++) {
         b.night.engine.step(1);
         for (const k of kindsNow(world)) kinds.add(k);
+        anteSeen(world, b.antes);
         for (const t of world.things.list) {
           const at = lay.get(t.id);
           if (!at) continue;
           const d = Math.hypot(t.p[0] - at[0], t.p[2] - at[1]);
+          if (t.id.startsWith("stack.") && d > MOVED_M && (far.get(t.id) ?? 0) <= MOVED_M) {
+            stacksLeft++;
+            const ante = b.antes.get(t.id.split(".")[1] ?? "");
+            if (ante === undefined) stacksLeftNoAnte++; else anteGaps.push(world.tick - ante);
+          }
           if (d > (far.get(t.id) ?? 0)) far.set(t.id, d);
         }
         const twinNow = twinStacks[i - 1] ?? new Map<string, [number, number]>();
@@ -218,3 +236,4 @@ console.log(`STACKS all: in ${whole.stacksSame} of ${whole.starts - whole.notSer
 const kindLine = (m: Map<string, number>): string => [...m].sort((x, y) => x[0].localeCompare(y[0])).map(([k, n]) => `${k} ${n}`).join(", ") || "none";
 console.log(`STACKS the game's happenings, by kind, in the ${readsWith} reads in which a stack lay over 1 mm from its place (reads that hold the kind): ${kindLine(kindsWith)}`);
 console.log(`STACKS the same in the ${readsWithout} reads in which none did: ${kindLine(kindsWithout)}`);
+console.log(`STACKS the ante: of the ${stacksLeft} stacks that leave their place in a read, ${anteGaps.length} have an ante_paid of their own seat at some tick of the night before the tick they first lie over 1 mm away${anteGaps.length ? `, ${Math.min(...anteGaps)} ticks before at the least and ${Math.max(...anteGaps)} at the most (${hz} ticks to the second)` : ""}; ${stacksLeftNoAnte} have none`);
