@@ -818,3 +818,24 @@ its own comment), not a fault found. Read against his records:
 not sought there; fitted_by_the_joins_fit_film.json (the second
 builder's) holds the fit's report, whose closing count was not
 opened.
+
+## (c) at the second mouth's draw's face: NOT READ, and why (3:03 PM MT)
+
+- MEASURED from his pushed file (branch scratch/mouth_builder_
+  second-tools at c37be4961, kit/notes/second-mouth-scratch/
+  dec9-morning/b6506/c120r.out, line 4): "head under donnie_head,
+  12499 points, bones 0, relative true, shapes 67, weights not 0:
+  18". The count is there; the 18 weights' values are not.
+- MEASURED by one listing of that tree: 5 paths hold "c120"
+  (c120.build.py, c120.prog, c120.words.txt, c120r.out, c120r.py);
+  none is page_c120.film.log. The name LAUGH_PEAK stands in no
+  .ts, .mjs or .js file of the join's tree at 0743e0b4e (rg).
+- So my opening and ring reads cannot be made at his draw's face
+  from pushed files: the 18 values are his to give. I mail him
+  nothing (B6479 (4)); this is said to the lead alone.
+- What stands meanwhile: my reads on the opening and on (c) ran
+  at 7 weights (jawOpen 0.5, the smile pair 1, the lowerDown pair
+  1, the cheekSquint pair 0.75) and, for the lip's foot reader, at
+  9 (jawOpen 0.6, the same pairs, the upperUp pair 0.25). Neither
+  is his draw's face. His head draw's 12,499 points is the count
+  my reads of the join's film and of 2da45963 printed too.

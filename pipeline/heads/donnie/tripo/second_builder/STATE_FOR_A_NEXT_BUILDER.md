@@ -1843,3 +1843,21 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
 - It calls nothing MET or red; the row did not run on that file.
   The other three lip rows (lines 2817, 2857, 2899) read stills;
   no browser draw without the lead's word.
+
+## 3:03 PM MT Dec 11: after the 2:56 PM mail; nothing built
+
+- Mail to the lead 2:56 PM MT (149 words), B6512 answered, B6535's
+  three lines folded in. The paper's later blocks hold the rest.
+- The lip's foot reader (unchanged), fitted beside fitted: the
+  join's film db9ba1f1 stands 4.79, 2.25, 1.26, 2.67, 5.27 mm
+  higher than 2da45963 at the reader's peak (face x -30 to 30);
+  2da45963 reads within 0.08 mm of raw ecafd11e. On a fitted file
+  the reader takes lip points the fit moved up to 1.000 mm at rest
+  (close_rest_lips, the join's fit_mouth.py). Nothing called MET.
+- New reader: foot_points_of_one_file_sought_by_rest_place_in_
+  another.py (7591d2578). Forecast cells of the B6512 paper: 40,
+  13 not held, 1 not judged.
+- (c) at the second mouth's draw's face (18 weights): NOT READ;
+  the values are not in his pushed tree.
+- Not mailed yet: N2, N3, Q2 missed; the 4.79 to 5.27 numbers; the
+  fit's rest-lip closing as the cause of 1.000 and 0.200.
