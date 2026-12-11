@@ -33,3 +33,18 @@ Written Dec 11, 4:46 PM MT (clock read). The print is edge.out (sha256 begins 95
 ## What it does not say
 
 Why a part behind the skin is drawn in the six cells: NOT READ. No drawn px was read by this sum.
+
+## Dated line, Dec 11, 4:47 PM MT (clock read): the second reader's print, twins.out (sha256 begins 0ed61cdc85b26af0), one run of twins_b6587.py as pushed at abcac5d71
+
+The eye is made, not read; every px number rests on it.
+
+- (w1) 2 places: **HELD**.
+- (w2) neither within 30 px of a cell: **FELL** for place 2 in c4 (26.6 px from (540, 566)); held for place 1 (94.0 to 127.2 px) and for place 2 in c2 (57.6 px) and c3 (32.4 px).
+- PLACE 1, rest (56.263, 27.108, 24.046) mm: rows 1058 and 3500, both skin. Their moves at frame 46 differ by 0.7924 mm, 0.49 to 0.51 px apart
+  in the three views. Both rows are corners of triangles 329 and 2187, so those two triangles have no width at rest and open at this instant.
+  The shapes whose own move differs between the two rows: eyeBlinkLeft, eyeLookOutLeft, eyeLookUpLeft, eyeSquintLeft, browInnerUp, cheekSquintLeft, noseSneerLeft.
+- PLACE 2, rest (-1.958, -192.641, -107.196) mm: 68 rows, 6090 to 6157, all marked skin, **on 0 triangles** (no triangle of the head names
+  any of them, so nothing is drawn from them). Their moves differ from row 6090's by up to 4.1186 mm (jawOpen, mouthSmile, mouthStretch,
+  cheekSquint, noseSneer and others).
+- Of the 18 third corners of the six front triangles' neighbours, 4 share a rest place with another row, each with moves that differ by 0.0000 mm.
+- So at this instant no pair of rows that shares a rest place and moves apart is a corner of the six front triangles or of their neighbours.
