@@ -68,3 +68,36 @@ A bar NOT MET: said at once, which and by how much; nothing further built.
   thing it is for. Then I stop and say the first asking that differs.
 - Kept walks taken up in the night with memory: more than 1,000 (UNKNOWN; a guess from 13.92 to 4.95 faces a sum).
 - Disk: lowest 1,860 MB or over. /dev/shm under 5 MB.
+
+## Added 6:13 AM MT on the lead's B6205 (3), (4), before the commit's code and before any run of it
+
+Bar 4 of WORDS.B6170.md is written NOT MET by its letter on 353e348f and MET in what is counted (B6205 (2)); the
+timed sums read 9 to 31 us higher where two reads of one tip differ by 2 to 21 us; tip or machine UNKNOWN until the
+pair below is read. That bar's words stay as they are.
+
+(e) THE ORDER (B6205 (3)): on the new tip the red copy of tests/men.walkshare.test.ts (w.copy.py, made from the file
+    as committed there; the second asking's laugh begun 8 ticks later) is read BEFORE that file's first green read
+    on that tip. Then the green read of bar (c). The same for tests/men.walkempty (bar (a)). The order of the four
+    reads: walkshare's copy, walkshare, walkempty's copy, walkempty. Each copy removed as soon as it is read.
+    Bar 6 of WORDS.B6170.md stays NOT MET by its letter on 353e348f.
+
+(f) THE CLEAN PAIR for bar 4's timed side (B6205 (4)): tests/men.headcost.test.ts (the same file on both tips) read
+    three times on e9fbd4a3 and three times on the new tip, turn about (e9fbd4a3 first), one process at a time,
+    NOTHING BESIDE THE RUN: no sampler of the disk each second in these six reads (my decision, by the letter of
+    "nothing beside the run"); the disk is printed before and after each read instead. The tree is switched between
+    reads by git checkout, clean, and ends on the new tip.
+    WHAT IS WRITTEN: of each read the four printed "us a sum" (Vince and Donnie, seed 2 and seed 1987) and one sum
+    of the read: the us a sum over all its sums (the four weighted by their counts of sums). Of each tip the mean
+    and the spread (most less least) of its three reads, for each of the five numbers.
+    RED BY NAME (the lead's words: "a mean higher by more than the spread of one tip's own three reads"): fixed
+    here before the read as the stricter of the two: any of the five means on the new tip higher than e9fbd4a3's by
+    more than the SMALLER of the two tips' own spreads. Both spreads are printed.
+    The counted side is read too: faces a sum and the most in one sum the same in all three reads of a tip, or it
+    is said.
+    FORECAST: each read 19 to 24 s; six reads and five switches inside 170 s. Counted: 4.97, 7.84, 6.28, 7.73 on
+    e9fbd4a3 and 4.95, 7.84, 6.28, 7.73 on the new tip, every read. Timed: each tip's spread 5 to 40 us a line; the
+    new tip's means within 15 us of e9fbd4a3's on every line, higher or lower; NO RED forecast. WHERE IT IS MOST
+    LIKELY WRONG: three reads are few and the spread of three can be small by luck (a spread under 5 us makes a red
+    of a difference no one could measure); the machine may drift over the three minutes. A red not forecast is
+    mailed at once.
+    Disk: the lowest printed 1,875 MB or over; floor 1,800 MB.
