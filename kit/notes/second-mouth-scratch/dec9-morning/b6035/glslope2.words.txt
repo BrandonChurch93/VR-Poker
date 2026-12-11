@@ -1,0 +1,15 @@
+B6035 (4), first part: 2 and 8 samples on Mesa's, on the blank page. Written at 9:53:32 PM MT Dec 10, before any number of it.
+No page of the game, no file of the tree. One process at a time, each under 10 s; no checkout, so no dip of the disk.
+THE TOOL: glslope2.mjs = glslope.mjs with ONE thing changed, named: the strips are 0.4 px wide (a px's right or left part), so that
+ they cover a sample at 2, 4 and 8 samples alike; the old 0.15 px strips lay under the 4-sample places only and would have been
+ blind at 2. Each strip stands truly behind the sheet at every place it covers (0.02 to 0.42); "front" puts it truly before.
+THE BARS, worded before the run:
+ (1) THE CHECK THAT THE NEW STRIPS SEE A TURN, the swiftshader with 4 samples: behind, A and C show at 28 or more of 32 px and B, D,
+     E, F at 0; front, A, C, E, F show and B, D do not. If not, the new strips do not see the turn and the lines below say nothing.
+ (2) MESA'S llvmpipe with 2, 4 and 8 samples, the store holding the number asked (printed): behind, all six strips at 0 px;
+     front, all six at 28 or more of 32 px (so a sample lies under each strip at that count: not blind).
+     If a strip behind shows at any count, Mesa's turns a depth at that count and I say which strip and count.
+     If the store holds another number than the one asked, that count is not read and I say so.
+ (3) A print, no bar: the swiftshader asked for 2: the store's own number (b6018/dots6.out found 4 on the game's page).
+WHAT IT WOULD NOT SAY: anything of the game's frame at 2 or 8 samples; that is the second part, two draws of the game's page,
+ worded apart. Nothing of a card's GL. Line 4 stays NOT MET whatever it prints. Nothing made, carried, placed or named.
