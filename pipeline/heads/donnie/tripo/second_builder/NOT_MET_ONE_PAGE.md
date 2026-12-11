@@ -82,6 +82,11 @@ Differences "red by" are by my own subtraction of the tools' numbers. A count is
    (303) and 29 (995); at 13.3 they still outnumber the px toward his (2,569 against 1,564). The writer without --out: 298
    bytes would differ. The steps' jobs for QH4 and for QH5 are written and NOT RUN. A count, not a file; what a reader
    sees: UNKNOWN. Nothing built; the ONE build unspent; no bar moved.
+   QH5 read four more ways by depth from the seat (6:40 PM, job 1173): outline px came 0, went 0; px over 5 mm 71; 298; 48;
+   158 (QH4 74; 312; 51; 166); 4 moved points still take more px from his than toward in all four reads (2550, 2578,
+   3894, 4222; QH4 7). Those 4 shortened again (6:56 PM, job 1174): times 0.25 RED on bar 5 (483 against 482); times
+   0.75 and 0.5 meet the five bars by count but take cells toward the bars (13.3 ours 2,152 and 2,157 against 2,149)
+   while px from his at 13.3 fall (2,381 and 2,132 against 2,569). No new rule worded; QH5 stands as worded.
 5. FILM EARS. 12 and 8 of his points over 3 mm, greatest 3.41 mm. Rule R by the count: 1 turned over, 2 newly against normals,
    greatest move 1.502 against 1.00 mm, seat red at his left by 1 and 12 px (4:25 AM). A build: rule R on 24 points. Risk: film
    bytes change; a turned triangle.
