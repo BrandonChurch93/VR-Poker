@@ -3780,3 +3780,52 @@ and the rocket printed each quarter second after the take is asked.
   the coming hand before it is taken. That is today's caller, not only another clock's.
 - The 30-clock run ends on tick 646 here and 641 in section 73: ten quarter seconds are 8 ticks each at 30
   (7.5 rounded), 80 ticks for 75.
+
+## 75. The print of the lead's B6107 (2), in words and with its forecast, before its first run (2:03 AM MT)
+
+The lead's B6107 (2): "a print step by step at 60, from the tick the take is asked to the tick the hand
+holds, giving on each step the rocket's place, its speed, whether it sleeps, and what touches it; the same
+at 30 beside it. Then by file, which lines wake or move a sleeping thing as a hand comes near, with file and
+line." Read-only, outside the tree; no file of the hands, the table or src/core changes; no row, no bar.
+
+**The print in words** (`npx tsx /tmp/fg/lv/cfg/night3.mts`, on the trial's branch at 1c6baf8b; section
+73's night: night.later, seed 1987, the scripted hands, the rocket bought half a second in, two seconds
+after it sleeps the lighter taken by the left hand, 2.5 seconds later the rocket asked of the right). For
+the clocks 60 and 30 (and 120 after them, in the file only), one line a tick from the tick the take is
+asked to the tick world.hands.right.holds is the rocket, or to 2.5 seconds if it never is:
+
+1. the tick; what the script's input names for the right hand's hold on that tick;
+2. the rocket's place (p), its speed (the length of v), asleep or not, where, heldBy;
+3. the right hand's grip point as the table keeps it (world.things.handWas.right.p after the step) and its
+   step along the felt on that tick;
+4. what touches it, three readings: (a) the table's own pushWith (src/scenes/table/queries.ts) asked on a
+   copy of the rocket as it lay before the step, with the hand's point before and after the step: does it
+   name the rocket, and with what speed; asked only on a tick on which the hand held nothing before and
+   after, as the table calls it; (b) the rows of world.things.happened on that tick that name the rocket,
+   as id or as `on`; (c) every other free thing whose middle lies within 0.20 m of the rocket's along the
+   felt, by name and distance;
+5. the hands' own measure for a take (src/hands/system.ts, the filter that ends `reach <= T.grabReachM`):
+   the distance from the pinch point of the wrist of that tick to the rocket's middle, less the greater of
+   the shape's radius and half height, beside T.grabReachM.
+
+Then a line of sums for each clock: the tick it first wakes, the ticks pushWith names it, the greatest
+speed, how far it lies from its rest when it sleeps again or is held, and the measure of 5 on the tick
+before the hold (or its least value if no hold comes).
+
+**Forecast** (STATED, from reading src/scenes/table/queries.ts, src/scenes/table/index.ts and
+src/hands/system.ts before the run; nothing of it is measured):
+
+- F1. At 60 the rocket wakes on a tick on which pushWith names it for the right hand: "The flat of an empty
+  hand moving low over the table pushes what is in front of it." No row of `happened` names another thing
+  hitting it, and no other free thing lies near enough to push it apart.
+- F2. At 60 the speed it is given is never over HAND.easeMostSpeed (1 m/s) on the first tick the hand is at
+  it, and it comes to lie about 56 mm from its rest (section 74's figure at half a second).
+- F3. At 30 pushWith names it on fewer ticks than at 60, or with less speed, and it lies about 1 mm off.
+- F4. The hold comes on the first tick on which the script names it and the measure of 5 is within
+  T.grabReachM (0.042 m). At 120 the measure is over it on every tick on which the script names the hold:
+  the hand closes where the rocket was, and the rocket has been pushed from there.
+- F5. What is counted in ticks and not in seconds on that way, and so parts the clocks: HAND.easeTicks (6)
+  in pushWith, "the speed that would clear the overlap in this many ticks". Whether that alone gives 1, 56
+  and 71 mm is UNKNOWN before the run.
+
+If the print parts from a line of this forecast, that line is said first in the mail.
