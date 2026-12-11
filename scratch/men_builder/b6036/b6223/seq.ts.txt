@@ -1,0 +1,17 @@
+// B6223: ONE sequence of drawings, the same text in the Node copy and on the page.
+const b6223Seq = (st: any, T0: number, K: number, sipVariant: number, steps: number, last: number, action: string, v: number, snap: (row: string, tag: string, kept: boolean) => void): void => {
+  const look = st.looks.find((l: any) => l.want === 0);
+  st.lookAt(look.deg);
+  const sip = { action: "sip", variant: sipVariant, since: T0, line: null, lineSince: 0 };
+  const whole = (): void => st.write({ action: "sip", variant: sipVariant, actionSince: T0, actionUntil: T0 + steps * K, before: st.rest, befores: [st.rest], cut: false, cutOf: null });
+  const since = T0 + (last + 1) * K;
+  whole(); st.at(T0 + (last - 2) * K); snap("cut", `sip step ${last - 2} (not kept)`, false);
+  whole(); st.at(T0 + (last - 1) * K); snap("cut", `sip step ${last - 1}, 2 before the cut`, true);
+  whole(); st.at(T0 + last * K); snap("cut", `sip step ${last}, 1 before the cut`, true);
+  for (let e = 0; e < 8; e++) {
+    st.write({ action, variant: v, actionSince: since, actionUntil: since + 60 * K, before: sip, befores: [sip, st.rest], cut: true, cutOf: sip });
+    st.at(since + e * K); snap("cut", `drawn step ${e + 1} after the cut`, true);
+  }
+  whole(); st.at(T0 + (last - 2) * K); snap("whole", `sip step ${last - 2} (not kept)`, false);
+  for (let i = 0; i < 10; i++) { whole(); st.at(T0 + (last - 1 + i) * K); snap("whole", `sip step ${last - 1 + i}, no cut`, true); }
+};

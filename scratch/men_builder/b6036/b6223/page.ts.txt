@@ -1,0 +1,210 @@
+// B6223 scratch bench of the men's builder: Vince, rough, from the seat. Removed after the read; never part of the site.
+import * as THREE from "three";
+import { clockNumbers, config } from "../../../core/config";
+import { createRandom } from "../../../core/random";
+import { emptyWorld, type Ctx, type FrameInfo, type Stage } from "../../../core/world";
+import { system as roomSystem } from "../../room";
+import { system as tableSystem } from "../../table";
+import { views } from "../../room/views";
+import { gradeNumbers } from "../../../world";
+import { startNight } from "../../../capture/worldtake";
+import { heldLookPoint } from "../../men/lookbound";
+import { ACTIONS } from "../../sal/puppet/actions";
+import { frameOf } from "../../sal/puppet/pose";
+import { seatedHead } from "../../sal/puppet/rest";
+import { shippedFiles } from "./index";
+import { loadBuiltVince } from "./load";
+import { seatVince } from "./man";
+
+/*SEQ*/
+
+const W = 2720, H = 1530, T0 = 4000, LAST = 41;
+const K = (config as any).clock.tickHz / (config as any).clock.puppetStepHz;
+const out: any = { notes: [] as string[] };
+const run = async (): Promise<void> => {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1);
+  renderer.setSize(W, H);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = gradeNumbers().exposure;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  document.getElementById("b")!.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0c0a09);
+  const camera = new THREE.PerspectiveCamera(views.V1.fovDegrees, W / H, 0.05, 40);
+  const clock = clockNumbers(config);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  const root = new THREE.Group();
+  scene.add(root);
+  const stage: Stage = { root, scene, camera, tier: "rough", standIn() {} } as unknown as Stage;
+  const frame0: FrameInfo = { tick: 0, dt: 1 / clock.tickHz, time: 0, alpha: 0 } as unknown as FrameInfo;
+
+  // the night as the row makes it (no list read on the page: said in the words)
+  const night = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true } as never);
+  (night as any).engine.step(K);
+  const world = (night as any).engine.world;
+
+  // the room and the table: from the night's world if their systems draw from it, else as Donnie's bench (an empty world)
+  const ew = emptyWorld(config, 0);
+  roomSystem.init?.(ew, ctx);
+  tableSystem.init?.(ew, ctx);
+  await roomSystem.build?.(stage, ctx);
+  await tableSystem.build?.(stage, ctx);
+  try {
+    roomSystem.draw?.(world, { ...frame0, tick: K } as FrameInfo);
+    tableSystem.draw?.(world, { ...frame0, tick: K } as FrameInfo);
+    out.tableWorld = "the night's world (seed 2, night.first, its first drawn step)";
+  } catch (e) {
+    roomSystem.draw?.(ew, frame0);
+    tableSystem.draw?.(ew, frame0);
+    out.tableWorld = `an empty world, as Donnie's bench (the night's world threw: ${String(e).slice(0, 160)})`;
+  }
+
+  const man: any = await loadBuiltVince({ files: shippedFiles("/"), tier: "rough", config } as never);
+  seatVince(man, config);
+  root.add(man.root);
+  const wr = { R: man.bones.find((o: any) => o.name === "hand_R")!, L: man.bones.find((o: any) => o.name === "hand_L")! };
+  const s = world.men.Vince;
+  let shown: any = { now: { name: "", step: 0, as: "" } };
+  const at = (tick: number): any => {
+    shown = man.drawAt(world, tick);
+    man.root.updateMatrixWorld(true);
+    return { R: wr.R.getWorldPosition(new THREE.Vector3()), L: wr.L.getWorldPosition(new THREE.Vector3()) };
+  };
+  const write = (o: object): void => { Object.assign(s, { lineId: null, lastLineId: null, lineAtStart: null, lineSinceAtStart: 0, carried: [], busyUntil: null }, o); };
+  const restAt = (tick: number): any => { write({ action: "idle", variant: 0, actionSince: T0 - 400, actionUntil: T0 - 400 + 4 * K, before: null, befores: [], cut: false, cutOf: null }); return at(tick); };
+  const yawNow = (): number => ((shown.face?.shoulders?.yaw ?? NaN) * 180) / Math.PI;
+  restAt(T0);
+  const rp = man.root.getWorldPosition(new THREE.Vector3());
+  const lookAt = (deg: number): void => {
+    const a = (deg * Math.PI) / 180;
+    const raw = [rp.x + 2 * Math.sin(a), rp.y + 1.2, rp.z + 2 * Math.cos(a)];
+    const p = heldLookPoint(raw as never, seatedHead("Vince" as never, config), frameOf("Vince" as never, config).f, null);
+    Object.assign(s, { lookPoint: p, lookFromPoint: p, lookFromEyes: null, lookFromShoulders: null, lookSince: 0 });
+  };
+  const scan: { deg: number; yaw: number }[] = [];
+  let restR: THREE.Vector3 = new THREE.Vector3();
+  for (let deg = -180; deg < 180; deg += 1) { lookAt(deg); restR = restAt(T0).R; scan.push({ deg, yaw: yawNow() }); }
+  const looks = [0, -20].map((want) => ({ want, ...scan.reduce((a, x) => (Math.abs(x.yaw - want) < Math.abs(a.yaw - want) ? x : a)) }));
+  const variantsOf = (action: string): number => (ACTIONS as any)[action]?.variants ?? 1;
+  const sipVariantOf = (name: string, inFile: number): number => {
+    const n = Number(name.split(".").pop());
+    for (let x = 0; x < Math.max(variantsOf("sip"), inFile); x++) if ((x % inFile) + 1 === n) return x;
+    throw new Error(`no variant plays ${name}`);
+  };
+  const name = [...man.sips.keys()].find((n: string) => n.endsWith("sip.2"))!;
+  const row = man.sips.get(name)!;
+  const sv = sipVariantOf(name, man.sips.size);
+  out.stage = `${name} | steps ${row.steps} grab ${row.grab} back ${row.back} variant ${sv} | look deg ${looks[0].deg} yaw ${looks[0].yaw.toFixed(3)} | T0 ${T0} K ${K}`;
+
+  // the view from the seat that holds his right hand at rest nearest the frame's middle
+  const setView = (v: any): void => { camera.fov = v.fovDegrees; camera.aspect = W / H; camera.position.set(v.from[0], v.from[1], v.from[2]); camera.lookAt(v.to[0], v.to[1], v.to[2]); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); };
+  const px = (p: THREE.Vector3): [number, number, number] => { const q = p.clone().project(camera); return [((q.x + 1) / 2) * W, ((1 - q.y) / 2) * H, q.z]; };
+  let best = "", bestD = Infinity;
+  const tried: string[] = [];
+  for (const vn of Object.keys(views)) {
+    setView((views as any)[vn]);
+    const q = restR.clone().project(camera);
+    const d = q.z > 1 || q.z < -1 ? Infinity : Math.hypot(q.x, q.y);
+    tried.push(`${vn}: ${Number.isFinite(d) ? d.toFixed(2) : "behind"}`);
+    if (d < bestD) { bestD = d; best = vn; }
+  }
+  setView((views as any)[best]);
+  out.view = `${best} (his right hand at rest from the frame's middle, in half-frames: ${tried.join(", ")}); fov ${(views as any)[best].fovDegrees} degrees; the camera ${camera.position.distanceTo(restR).toFixed(2)} m from his right hand at rest`;
+
+  // his glass: the table's, by name
+  const glasses: { name: string; o: THREE.Object3D; d: number; seen: boolean }[] = [];
+  scene.updateMatrixWorld(true);
+  scene.traverse((o) => {
+    if (!/glass/i.test(o.name)) return;
+    let seen = true;
+    for (let p: THREE.Object3D | null = o; p; p = p.parent) if (!p.visible) seen = false;
+    glasses.push({ name: o.name, o, d: o.getWorldPosition(new THREE.Vector3()).distanceTo(restR), seen });
+  });
+  const mine = glasses.filter((g) => g.seen && /vince/i.test(g.name)).sort((a, b) => a.d - b.d)[0] ?? glasses.filter((g) => g.seen && g.d < 0.7).sort((a, b) => a.d - b.d)[0] ?? null;
+  out.glass = mine ? `${mine.name}, ${mine.d.toFixed(2)} m from his right hand at rest` : "NOT FOUND by name";
+  out.glassNames = glasses.slice(0, 14).map((g) => `${g.name}${g.seen ? "" : " (not shown)"} ${g.d.toFixed(2)} m`);
+
+  const arm: THREE.Object3D[] = [];
+  for (const n of ["upper_arm_R", "forearm_R"]) { const b = man.bones.find((o: any) => o.name === n); if (b) arm.push(b); }
+  wr.R.traverse((o: THREE.Object3D) => arm.push(o));
+  out.armPoints = arm.length;
+
+  interface Kept { row: string; tag: string; now: string; mm: number | null; px: number | null; at: [number, number, number]; canvas: HTMLCanvasElement | null; kept: boolean }
+  const frames: Kept[] = [];
+  const box = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+  const grow = (p: [number, number, number]): void => { box.x0 = Math.min(box.x0, p[0]); box.y0 = Math.min(box.y0, p[1]); box.x1 = Math.max(box.x1, p[0]); box.y1 = Math.max(box.y1, p[1]); };
+  let cur: any = null;
+  const prev: Record<string, { w: THREE.Vector3; p: [number, number, number] }> = {};
+  const st = { looks, lookAt, write, rest: { action: "idle", variant: 0, since: T0 - 400, line: null, lineSince: 0 }, at: (t: number) => (cur = at(t)) };
+  b6223Seq(st, T0, K, sv, row.steps, LAST, "call", 2, (r, tag, kept) => {
+    const n = shown.now;
+    const p = px(cur.R);
+    const was = prev[r];
+    let canvas: HTMLCanvasElement | null = null;
+    if (kept) {
+      renderer.render(scene, camera);
+      canvas = document.createElement("canvas");
+      canvas.width = W; canvas.height = H;
+      canvas.getContext("2d")!.drawImage(renderer.domElement, 0, 0);
+      for (const o of arm) grow(px(o.getWorldPosition(new THREE.Vector3())));
+      if (mine) { const b3 = new THREE.Box3().setFromObject(mine.o); for (const x of [b3.min.x, b3.max.x]) for (const y of [b3.min.y, b3.max.y]) for (const z of [b3.min.z, b3.max.z]) grow(px(new THREE.Vector3(x, y, z))); }
+    }
+    frames.push({ row: r, tag, now: `${n.name} step ${n.step} ${n.as}${n.mix !== undefined && n.mix < 1 ? ` mix ${Number(n.mix).toFixed(2)}` : ""}`, mm: was ? was.w.distanceTo(cur.R) * 1000 : null, px: was ? Math.hypot(p[0] - was.p[0], p[1] - was.p[1]) : null, at: p, canvas, kept });
+    prev[r] = { w: cur.R.clone(), p };
+  });
+
+  // the sheet
+  const PADC = 50;
+  const cx0 = Math.max(0, Math.floor(box.x0 - PADC)), cy0 = Math.max(0, Math.floor(box.y0 - PADC));
+  const cw = Math.min(W, Math.ceil(box.x1 + PADC)) - cx0, ch = Math.min(H, Math.ceil(box.y1 + PADC)) - cy0;
+  out.crop = `x ${cx0} y ${cy0}, ${cw} x ${ch} px of ${W} x ${H}`;
+  const cellW = Math.max(cw, 420), GAP = 16, PAD = 24, LAB = 30, TITLE = 44;
+  const wholeH = Math.round((cellW * H) / W);
+  const cols = 10;
+  const titleLines = [
+    `Vince, rough, from the seat (view ${best}, ${W} x ${H}), tree f0ce806f: ${name.split(".").slice(-2).join(".")} cut after its step ${LAST} by call.2 (the clip call.3), the shoulders' yaw at rest 0.`,
+    `Row 1: the cut, his right arm and glass at drawn size (1 px of the frame = 1 px here). Row 2: each one's whole frame, scaled, the crop outlined. Row 3: the same sip with no cut.`,
+    `Beside each: the right wrist's move (bone hand_R) from the drawn step before, in mm and in px of the frame. A scratch bench in software: the room, the table and Vince alone.`,
+    `NOT the game's own frame (no Sal, no Donnie, no hands, no words). The emulator, NOT a headset. Nothing here says how it looks.`,
+  ];
+  const sheet = document.createElement("canvas");
+  sheet.width = PAD * 2 + cols * cellW + (cols - 1) * GAP;
+  const rowH = ch + 3 * LAB + 10;
+  sheet.height = PAD * 2 + titleLines.length * TITLE + 10 + rowH + wholeH + 20 + rowH;
+  const g = sheet.getContext("2d")!;
+  g.fillStyle = "#141110"; g.fillRect(0, 0, sheet.width, sheet.height);
+  g.textBaseline = "top";
+  g.fillStyle = "#f0e6d8"; g.font = '30px "DejaVu Sans", Arial, sans-serif';
+  titleLines.forEach((t, i) => g.fillText(t, PAD, PAD + i * TITLE));
+  const drawRow = (r: string, y: number, withWhole: boolean): void => {
+    const list = frames.filter((f) => f.row === r && f.kept);
+    list.forEach((f, i) => {
+      const x = PAD + i * (cellW + GAP);
+      g.drawImage(f.canvas!, cx0, cy0, cw, ch, x, y, cw, ch);
+      g.fillStyle = "#f0e6d8"; g.font = '22px "DejaVu Sans", Arial, sans-serif';
+      g.fillText(f.tag, x, y + ch + 6);
+      g.fillStyle = "#b8ac9c";
+      g.fillText(f.now.replace(/^vince\.action\./, ""), x, y + ch + 6 + LAB);
+      g.fillStyle = "#ffd27a"; g.font = 'bold 24px "DejaVu Sans", Arial, sans-serif';
+      g.fillText(`R wrist ${f.mm!.toFixed(1)} mm, ${f.px!.toFixed(1)} px`, x, y + ch + 6 + 2 * LAB);
+      if (withWhole) {
+        const yy = y + rowH;
+        g.drawImage(f.canvas!, 0, 0, W, H, x, yy, cellW, wholeH);
+        g.strokeStyle = "#ffd27a"; g.lineWidth = 2;
+        g.strokeRect(x + (cx0 * cellW) / W, yy + (cy0 * wholeH) / H, (cw * cellW) / W, (ch * wholeH) / H);
+      }
+    });
+  };
+  const y1 = PAD + titleLines.length * TITLE + 10;
+  drawRow("cut", y1, true);
+  drawRow("whole", y1 + rowH + wholeH + 20, false);
+  out.sheetSize = `${sheet.width} x ${sheet.height}`;
+  out.rows = frames.map((f) => ({ row: f.row, tag: f.tag, now: f.now, mm: f.mm, px: f.px, at: f.at, kept: f.kept }));
+  out.sheet = sheet.toDataURL("image/png");
+  out.done = true;
+};
+(window as any).b6223 = out;
+run().catch((e) => { out.error = String(e && (e as Error).stack ? (e as Error).stack : e); });
