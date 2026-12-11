@@ -1855,3 +1855,18 @@ Forecast: 5 columns, 94 px named. Over half are the head's own
 lining (rows with no texels), as the line's were on rough (107 of
 136). The less sure: the head file's draw mouth holds the rest;
 the skin with texels under 10 px.
+
+RUN (1:20 PM MT). MEASURED, the standing rough 0ede6f9a NOT FITTED, the
+gl still: 5 columns with a band, 94 px, all named: the head's own
+lining (rows with no texels) 78, the head's skin with texels 16,
+the head file's draw mouth 0, nothing 0.
+Forecast: "over half the lining" held (78 of 94). TWO LINES
+MISSED: I wrote the draw mouth holds the rest (it holds 0) and the
+skin under 10 px (it holds 16).
+It judges nothing; the row stays red and its note names no owner.
+Record: b6437/band_px_by_draw_rough_gl_not_fitted.json.
+Where the 5 columns stand (MEASURED): x 729, 731, 732 (picture
+left end of the mouth) and x 868, 870 (picture right end); the
+box runs x 700 to 885. So on rough the band's px are at the
+mouth's two corners, where the dark line's columns also stand
+(x 729 to 748 and 843 to 871, his record).
