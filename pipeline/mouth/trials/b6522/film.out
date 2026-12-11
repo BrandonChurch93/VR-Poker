@@ -1,0 +1,64 @@
+film_b6522.py | 1. my reader on the rough file /dev/shm/mi/b6374/draw/vince_tip.rough.glb: rows 7,439, triangles 12,646, shapes 68 with a weight 22 of the print's 22; against the lay's own: the greatest difference of a posed row 0.000000 mm; triangles the same True; parts the same True -> (f1) HELD
+2. the film file /dev/shm/mi/b6522/vince_tip.film.glb: rows 28,273, triangles 50,600, shapes 68 with a weight 22; triangles a part: skin 27395, upper teeth 2462, lower teeth 2462, tongue 333, gums 1995, lining 4016, hair 10779, brow 273, seam 885; rows a part: skin 16050, upper teeth 1263, lower teeth 1263, tongue 230, gums 1117, lining 2105, hair 6039, brow 206
+   my rule: sides of triangles with a skin triangle on them 42,999; joined by rows 39,219; held by one triangle and doubled by place 3,304; held by one triangle and by no other place (OPEN) 476; rows at one place with another (within 0.001 mm at rest): 4,409, places 25,883
+   his rules in my sum: skin triangles 27,395; distinct sides 42,999; rule A 4,073 (his 4,073); rule B 846 (his 846) -> (f2) HELD
+   my 476 among his 846: 476; his that are not mine: 370, closed by: a triangle of mixed parts: 352; a skin triangle by rows within 0.001 mm, not equal: 16; a triangle of hair: 2
+   rows no triangle holds: 76 (rows 870..18837; places at rest 2); rows at one place at rest that stand over 0.001 mm apart as posed: 100, the greatest 4.1531 mm; of them a triangle holds 24: [11, 547, 684, 872, 873, 1491, 1492, 1847, 1848, 1971, 3087, 3112], apart 2.522, 0.279, 1.744, 1.372, 1.372, 2.571, 2.571, 2.571, 2.522, 0.512, 1.285, 1.285 mm
+==== 3. the five px (px of the ROUGH tier's stills), the film file in the rough lay's place; the miss is the rough lay's, borrowed
+   c2_seat_r20 (504, 545) the stills' lining | the film lay's nearest face by its 64 cells: skin 64 | the cover 1.129 m | the film's lining lies under 56 of 64 cells, behind the nearest face by 19.16 to 57.22 mm | the miss 1.00 px
+      the nearest open edge by my rule, of any depth: 7.61 px away at (504.2, 537.9), rows 7660-26970 of skin triangle 19316 (looks away), +168.4 mm against the cover; hidden in the lay: skin lies 167.1 mm before it  -> FAR OUTSIDE THE MISS
+      the nearest open edge by my rule, within 5 mm of the cover's depth, of 8: 160.39 px away at (527.7, 386.8), rows 7094-7095 of skin triangle 18193 (faces the eye), -4.0 mm against the cover; outside the 81 px box  -> FAR OUTSIDE THE MISS
+         within 5 px: 0; within 15 px: 5; within the miss: 0; within the miss and within 5 mm of the cover's depth: 0
+      the nearest of his rule B edges, of any depth: 1.19 px away at (505.5, 544.9), rows 6650-27246 of skin triangle 17495 (looks away), -6.6 mm against the cover; nothing of the lay hides it (the lay's nearest face there: seam); closed in the file by a triangle of mixed parts  -> OUTSIDE THE MISS, NOT FAR
+      the nearest of his rule B edges, within 5 mm of the cover's depth, of 26: 4.94 px away at (503.9, 540.6), rows 6651-6654 of skin triangle 17498 (looks away), +2.5 mm against the cover; hidden in the lay: skin lies 2.7 mm before it; closed in the file by a triangle of mixed parts  -> FAR OUTSIDE THE MISS
+         within 5 px: 4; within 15 px: 20; within the miss: 0; within the miss and within 5 mm of the cover's depth: 0
+      the nearest row no triangle holds: row 18779, 57.53 px away, +122.6 mm against the cover
+      the nearest parted doubled row that a triangle holds: row 1847, 54.81 px away, +51.4 mm against the cover, apart as posed 2.571 mm
+   c3_seat_l20 (497, 527) the stills' lining | the film lay's nearest face by its 64 cells: skin 64 | the cover 1.124 m | the film's lining lies under 64 of 64 cells, behind the nearest face by 16.23 to 73.68 mm | the miss 1.21 px
+      the nearest open edge by my rule, of any depth: 12.41 px away at (494.5, 539.6), rows 7933-7941 of skin triangle 19769 (looks away), +177.0 mm against the cover; hidden in the lay: skin lies 171.6 mm before it  -> FAR OUTSIDE THE MISS
+      the nearest open edge by my rule, within 5 mm of the cover's depth, of 4: 146.01 px away at (533.9, 386.1), rows 7094-7095 of skin triangle 18193 (faces the eye), -3.1 mm against the cover; outside the 81 px box  -> FAR OUTSIDE THE MISS
+         within 5 px: 0; within 15 px: 4; within the miss: 0; within the miss and within 5 mm of the cover's depth: 0
+      the nearest of his rule B edges, of any depth: 0.35 px away at (497.8, 527.7), rows 27949-6634 of skin triangle 37841 (looks away), +6.3 mm against the cover; hidden in the lay: skin lies 6.8 mm before it; closed in the file by a triangle of mixed parts  -> INSIDE THE MISS
+      the nearest of his rule B edges, within 5 mm of the cover's depth, of 34: 0.88 px away at (498.3, 527.1), rows 6643-6636 of skin triangle 37857 (looks away), +5.0 mm against the cover; hidden in the lay: skin lies 7.4 mm before it; closed in the file by a triangle of mixed parts  -> INSIDE THE MISS
+         within 5 px: 11; within 15 px: 21; within the miss: 4; within the miss and within 5 mm of the cover's depth: 1
+      the nearest row no triangle holds: row 18811, 67.25 px away, +121.2 mm against the cover
+      the nearest parted doubled row that a triangle holds: row 3704, 70.78 px away, +73.3 mm against the cover, apart as posed 1.246 mm
+   c3_seat_l20 (502, 562) the stills' lining | the film lay's nearest face by its 64 cells: skin 64 | the cover 1.125 m | the film's lining lies under 64 of 64 cells, behind the nearest face by 71.02 to 84.96 mm | the miss 1.21 px
+      the nearest open edge by my rule, of any depth: 21.61 px away at (504.1, 540.9), rows 7932-7941 of skin triangle 19753 (looks away), +181.5 mm against the cover; hidden in the lay: skin lies 188.2 mm before it  -> FAR OUTSIDE THE MISS
+      the nearest open edge by my rule, within 5 mm of the cover's depth, of 4: 179.18 px away at (533.9, 386.1), rows 7094-7095 of skin triangle 18193 (faces the eye), -3.8 mm against the cover; outside the 81 px box  -> FAR OUTSIDE THE MISS
+         within 5 px: 0; within 15 px: 0; within the miss: 0; within the miss and within 5 mm of the cover's depth: 0
+      the nearest of his rule B edges, of any depth: 15.65 px away at (492.4, 550.5), rows 7919-7922 of skin triangle 19763 (looks away), +154.7 mm against the cover; hidden in the lay: skin lies 148.6 mm before it; closed in the file by a triangle of mixed parts  -> FAR OUTSIDE THE MISS
+      the nearest of his rule B edges, within 5 mm of the cover's depth, of 30: 25.20 px away at (505.2, 537.4), rows 27962-6660 of skin triangle 37836 (looks away), -4.1 mm against the cover; hidden in the lay: skin lies 3.2 mm before it; closed in the file by a triangle of mixed parts  -> FAR OUTSIDE THE MISS
+         within 5 px: 0; within 15 px: 0; within the miss: 0; within the miss and within 5 mm of the cover's depth: 0
+      the nearest row no triangle holds: row 18779, 32.41 px away, +119.5 mm against the cover
+      the nearest parted doubled row that a triangle holds: row 1847, 37.10 px away, +45.6 mm against the cover, apart as posed 2.571 mm
+   c3_seat_l20 (528, 556) the stills' lower teeth | the film lay's nearest face by its 64 cells: skin 64 | the cover 1.098 m | the film's lower teeth lies under 64 of 64 cells, behind the nearest face by 14.11 to 15.29 mm | the miss 1.21 px
+      the nearest open edge by my rule, of any depth: 20.57 px away at (518.4, 538.6), rows 7992-8000 of skin triangle 20052 (looks away), +218.8 mm against the cover; hidden in the lay: upper teeth lies 180.1 mm before it  -> FAR OUTSIDE THE MISS
+      the nearest open edge by my rule: none within 5 mm of the cover's depth at its nearest point to this px
+         within 5 px: 0; within 15 px: 0; within the miss: 0; within the miss and within 5 mm of the cover's depth: 0
+      the nearest of his rule B edges, of any depth: 1.87 px away at (528.1, 554.7), rows 8292-8266 of skin triangle 20341 (looks away), +200.2 mm against the cover; hidden in the lay: skin lies 201.9 mm before it; closed in the file by a triangle of mixed parts  -> OUTSIDE THE MISS, NOT FAR
+      the nearest of his rule B edges, within 5 mm of the cover's depth, of 55: 3.13 px away at (529.7, 553.6), rows 6663-27261 of skin triangle 17508 (looks away), +0.5 mm against the cover; hidden in the lay: skin lies 3.7 mm before it; closed in the file by a triangle of mixed parts  -> OUTSIDE THE MISS, NOT FAR
+         within 5 px: 5; within 15 px: 15; within the miss: 0; within the miss and within 5 mm of the cover's depth: 0
+      the nearest row no triangle holds: row 18797, 38.04 px away, +147.3 mm against the cover
+      the nearest parted doubled row that a triangle holds: row 3704, 29.54 px away, +99.0 mm against the cover, apart as posed 1.246 mm
+   c4_draws_seat (540, 566) the stills' lower teeth | the film lay's nearest face by its 64 cells: skin 64 | the cover 1.088 m | the film's lower teeth lies under 64 of 64 cells, behind the nearest face by 12.57 to 14.91 mm | the miss 1.00 px
+      the nearest open edge by my rule, of any depth: 19.62 px away at (543.6, 585.9), rows 8239-8245 of skin triangle 20272 (looks away), +209.1 mm against the cover; hidden in the lay: skin lies 206.7 mm before it  -> FAR OUTSIDE THE MISS
+      the nearest open edge by my rule, within 5 mm of the cover's depth, of 1: 183.28 px away at (533.9, 383.3), rows 7094-7095 of skin triangle 18193 (faces the eye), +4.7 mm against the cover; outside the 81 px box  -> FAR OUTSIDE THE MISS
+         within 5 px: 0; within 15 px: 0; within the miss: 0; within the miss and within 5 mm of the cover's depth: 0
+      the nearest of his rule B edges, of any depth: 10.05 px away at (537.0, 557.1), rows 27968-27952 of skin triangle 37830 (looks away), -6.8 mm against the cover; hidden in the lay: skin lies 3.4 mm before it; closed in the file by a triangle of mixed parts  -> FAR OUTSIDE THE MISS
+      the nearest of his rule B edges, within 5 mm of the cover's depth, of 39: 11.58 px away at (533.3, 557.5), rows 27972-6665 of skin triangle 37881 (looks away), -4.8 mm against the cover; hidden in the lay: skin lies 5.7 mm before it; closed in the file by a triangle of mixed parts  -> FAR OUTSIDE THE MISS
+         within 5 px: 0; within 15 px: 6; within the miss: 0; within the miss and within 5 mm of the cover's depth: 0
+      the nearest row no triangle holds: row 18797, 26.66 px away, +146.9 mm against the cover
+      the nearest parted doubled row that a triangle holds: row 3704, 17.24 px away, +91.6 mm against the cover, apart as posed 1.246 mm
+==== 4. the check of the place alone: the film lay against the ROUGH tier's paint (not a miss against a film still; none exists)
+   c2_seat_r20: upper teeth overlap 0.802 unmoved, 0.812 when moved +0.00 px right and -0.50 px down (0.50 px); px by the film lay 421, by the rough paint 455; the opening 983 px against the rough paint's 908; the rough paint's rim to the film lay's rim: the middle one 1.00 px, the 95th of 100 4.11 px, the greatest 5.00 px
+   c3_seat_l20: upper teeth overlap 0.789 unmoved, 0.797 when moved -0.25 px right and +0.00 px down (0.25 px); px by the film lay 450, by the rough paint 500; the opening 960 px against the rough paint's 880; the rough paint's rim to the film lay's rim: the middle one 1.00 px, the 95th of 100 4.06 px, the greatest 5.83 px
+   c4_draws_seat: upper teeth overlap 0.763 unmoved, 0.778 when moved +0.00 px right and -0.25 px down (0.25 px); px by the film lay 426, by the rough paint 468; the opening 961 px against the rough paint's 851; the rough paint's rim to the film lay's rim: the middle one 1.00 px, the 95th of 100 4.50 px, the greatest 6.00 px
+==== the forecast, each line as it fell
+(f1) HELD (above) | (f2) HELD: 4,073 and 846 | (f3) my rule 200 to 800, all among his, his others closed by mixed parts: 476 -> FELL
+(f4) skin in all 64 cells at 4 or more of the 5 px: at 5 -> HELD | (f5) my open edges at the cover's depth far outside the miss at all 5 -> HELD
+(f6) one of his within 3 px of c3 (497, 527) at the cover's depth: True; his inside the miss, of any depth, by px [False, True, False, False, False]; within 5 mm of the cover's depth [False, True, False, False, False] -> HELD
+(f7) rows no triangle holds exist and each over 20 px from each px -> HELD | (f8) upper teeth overlap 0.80 or more in each cell -> FELL
+(rf1) no | (rf2) an edge no triangle closes inside the miss within 5 mm of the cover's depth: no | (rf3) the film lay has the stills' part as the nearest face in a cell of one of the 5 px: no
+(f9) run time 8.9 s
+exit 0
