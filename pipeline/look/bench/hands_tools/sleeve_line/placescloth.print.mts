@@ -1,8 +1,22 @@
-// placescloth.print.mts: the hands' builder. WRITTEN AHEAD AND NOT RUN: it poses nothing until the lead's word
-// and a list of places are in (B6564 (5): the places the shop's print names, passed by the lead, for one cloth
-// read there). Read only: no src line changed, nothing drawn, no file's place moved, tree ad2d9f1e.
-// THE PLACES come from /tmp/wp/fo44/places.json: { "places": { "<order>": [list place numbers, 1 is the first] } }.
-// Without that file the tool prints one line and ends before any world is made.
+// placescloth.print.mts: the hands' builder. The cloth read at the list places the lead passed
+// (B6564 (5), B6577). Read only: no src line changed, nothing drawn, no file's place moved, tree ad2d9f1e.
+// THE PLACES come from /tmp/wp/fo44/places.json: { "read": [ ["<order>", list place number (1 is the first),
+// "both" | "left" | "right"], ... ] }, read in that order. Without that file the tool prints one line and ends
+// before any world is made.
+// A STAND-IN (B6577 (1 a)): a thing laid at place k by this tool stands in for the serve. In the game place k is
+// filled only when the places before it in the list are not clear.
+// COUNTED OUT (B6577 (1 b)): a start where the game tried any place but k (orderChoice's tried is not 1 on the
+// tick of the buy), or where the thing does not lie within 3 mm of place k's own landing (the place's middle and
+// memberStep), is named and NOT READ.
+// THE CONTROL (B6577 (2)), which runs first and alone (PLACESCLOTH_CONTROL=1): place 1 of each of the five
+// orders, each hand, the ten seeds, laid by the tool's own way; the hold's tick and the thing's landing against
+// the record (fromover.ad2d9f1e.txt, the TAKE lines of the game as served: the landing to its 1 mm; the hold's
+// tick also against undercloth and underclothleft; the right hand's landing also against across to 0.1 mm). No
+// cloth is posed in it. Met on every pair it writes /tmp/wp/fo44/control.met; without that file the read of
+// the places does not begin.
+// BATCHES (B6577 (4)): PLACESCLOTH_FROM is the first entry of the file read, PLACESCLOTH_MINUTES the batch's
+// length (12 unless given): no entry is begun that would not end inside it by the longest entry so far, nor
+// with under 700 MB free.
 // HOW A THING IS LAID AT PLACE k: the game fills the first clear place of the order's list (bought.ts,
 // orderChoice). The tool puts place k FIRST in its own copy in memory of that list (the array servePlacesOf
 // hands out), the others after it in their order, and puts the list back after the place is read. No file is
@@ -42,9 +56,17 @@ import { add, rot } from "/home/user/workspace/VR-Poker/src/hands/math";
 import { scriptedHands } from "/home/user/workspace/VR-Poker/src/hands/sources/scripted";
 import { armAimDrawn, type ArmPose } from "/home/user/workspace/VR-Poker/src/hands/sleeve";
 import { tablePort } from "/home/user/workspace/VR-Poker/src/hands/table-port";
-import { orderChoice, orderLandings, servePlacesOf } from "/home/user/workspace/VR-Poker/src/scenes/table/bought";
+import { memberStep, orderChoice, orderLandings, servePlacesOf } from "/home/user/workspace/VR-Poker/src/scenes/table/bought";
 
 const PLACES_FILE = "/tmp/wp/fo44/places.json";
+const CONTROL_MET = "/tmp/wp/fo44/control.met";
+const CONTROL = process.env.PLACESCLOTH_CONTROL === "1";
+const FROM = Math.max(0, Math.floor(Number(process.env.PLACESCLOTH_FROM ?? "0")) || 0);
+const MINUTES = Number(process.env.PLACESCLOTH_MINUTES ?? "12") || 12;
+const STOP_FREE_MB = 700;
+const T0 = Date.now();
+const freeMb = (): number => { const st = fs.statfsSync("/home/user"); return Math.floor((st.bavail * st.bsize) / 1048576); };
+const STAND_IN = "PLACESCLOTH A STAND-IN: a thing laid at place k by this tool (place k put first in the tool's own copy in memory of the list servePlacesOf hands out, put back after; no file, no src line, no place on disk changed) stands in for the serve. In the game place k is filled only when the places before it are not clear. A start where the game tried any place but k, or where the thing does not lie at place k, is COUNTED OUT by name and not read.";
 const hz = config.clock.tickHz;
 const AFTER_TICKS = Math.round(4.5 * hz);
 const SERVE_TICKS = 40 * hz;
@@ -136,13 +158,83 @@ type Row = { ticks: number; first: number; last: number; most: number; deep: num
 type Way = { least: number; tick: number; read: number; under: number; moved: number };
 type Start = { laid: boolean; off: number; held: number; rows: Map<string, Row>; ways: Map<string, Way>; movedAt: Map<string, number> };
 
+/** B6577 (2): place 1 of the five orders, each hand, ten seeds: the hold's tick and the landing against the record. No cloth posed. */
+const control = (): void => {
+  type Rec = { hold: number; at: [number, number, number] };
+  const rec = new Map<string, Rec>();
+  for (const l of fs.readFileSync("/tmp/wp/fo2/fromover.ad2d9f1e.txt", "utf8").split("\n")) {
+    const m = /^TAKE (\w+) (right|left) (\d+): \S+ kind \w+ at \((-?[\d.]+), (-?[\d.]+), (-?[\d.]+)\); way [^;]*; (?:held on tick (\d+)|never held in (\d+) ticks)/.exec(l);
+    if (m) rec.set(`${m[1]} ${m[2]} ${m[3]}`, { hold: m[7] !== undefined ? Number(m[7]) : -1, at: [Number(m[4]), Number(m[5]), Number(m[6])] });
+  }
+  const holds2 = new Map<string, number>();
+  for (const [file, word, side] of [["/tmp/wp/fo19/undercloth.ad2d9f1e.txt", "UNDERCLOTH", "right"], ["/tmp/wp/fo22/underclothleft.ad2d9f1e.txt", "UNDERLEFT", "left"]] as const) {
+    for (const l of fs.readFileSync(file, "utf8").split("\n")) {
+      const m = new RegExp(`^${word} (\\w+) (\\d+): (?:held on tick (\\d+)|never held)`).exec(l);
+      if (m) holds2.set(`${m[1]} ${side} ${m[2]}`, m[3] !== undefined ? Number(m[3]) : -1);
+    }
+  }
+  const fine = new Map<string, [number, number]>();
+  for (const l of fs.readFileSync("/tmp/wp/fo34/across.ad2d9f1e.txt", "utf8").split("\n")) {
+    const m = /^ACROSS (\w+) (\d+): .*?the thing at \[(-?[\d.]+), (-?[\d.]+)\]/.exec(l);
+    if (m) fine.set(`${m[1]} right ${m[2]}`, [Number(m[3]), Number(m[4])]);
+  }
+  console.log(`PLACESCLOTH CONTROL (B6577 (2)), first and alone: place 1 of each of the five orders, each hand, the ten seeds, laid by the tool's own way (place 1 put first in its copy of the list); no cloth posed. The record: ${rec.size} TAKE lines of fromover.ad2d9f1e.txt (landing to 1 mm, the hold's tick), ${holds2.size} hold ticks of undercloth and underclothleft, ${fine.size} landings of across (right hand, to 0.1 mm).`);
+  let pairs = 0; let met = 0; let holdMet = 0; let landMet = 0; let hold2Met = 0; let hold2Read = 0; let fineMet = 0; let fineRead = 0; let triedOne = 0;
+  for (const [order, count] of Object.entries(COUNTS)) {
+    const list = servePlacesOf(order) as unknown as Place[];
+    const orig = [...list];
+    const place = orig[0]!;
+    list.splice(0, list.length, place, ...orig.filter((_, i) => i !== 0));
+    try {
+      for (const side of SIDES) {
+        for (const seed of SEEDS) {
+          pairs++;
+          const key = `${order} ${side} ${seed}`;
+          const r = rec.get(key);
+          const b = begin(order, count, seed);
+          if (b.id === null || !r) { console.log(`PLACESCLOTH CONTROL ${key}: ${b.id === null ? "NOT SERVED" : "NO LINE ON RECORD"}: NOT MET`); continue; }
+          const id = b.id; const world = b.world;
+          const o = tablePort.all(world).find((x) => x.id === id);
+          const me: Vec3 = o ? [o.p[0], o.p[1], o.p[2]] : [NaN, NaN, NaN];
+          b.hands.add([{ do: "take", hand: side, thing: id }]);
+          let holdTick = -1;
+          for (let i = 1; i <= AFTER_TICKS && holdTick < 0; i++) {
+            b.night.engine.step(1);
+            if (world.hands[side].holds === id) holdTick = i;
+          }
+          const okHold = holdTick === r.hold;
+          const okLand = Math.abs(me[0] - r.at[0]) <= 0.00050001 && Math.abs(me[1] - r.at[1]) <= 0.00050001 && Math.abs(me[2] - r.at[2]) <= 0.00050001;
+          const h2 = holds2.get(key); const f = fine.get(key);
+          const okHold2 = h2 === undefined || h2 === holdTick;
+          const okFine = f === undefined || (Math.abs(me[0] - f[0]) <= 0.000050001 && Math.abs(me[2] - f[1]) <= 0.000050001);
+          if (h2 !== undefined) { hold2Read++; if (okHold2) hold2Met++; }
+          if (f !== undefined) { fineRead++; if (okFine) fineMet++; }
+          if (okHold) holdMet++; if (okLand) landMet++; if (b.tried() === 1) triedOne++;
+          const ok = okHold && okLand && okHold2 && okFine && b.tried() === 1;
+          if (ok) met++;
+          console.log(`PLACESCLOTH CONTROL ${key}: the tool: ${b.tried()} places tried, the thing ${id} at (${me[0].toFixed(4)}, ${me[1].toFixed(4)}, ${me[2].toFixed(4)}), ${holdTick >= 0 ? `held on tick ${holdTick}` : `never held in ${AFTER_TICKS} ticks`}; the record: at (${r.at[0].toFixed(3)}, ${r.at[1].toFixed(3)}, ${r.at[2].toFixed(3)}), ${r.hold >= 0 ? `held on tick ${r.hold}` : "never held"}${h2 !== undefined ? `; the cloth record's hold ${h2 >= 0 ? `tick ${h2}` : "never"}` : ""}${f ? `; across's landing [${f[0].toFixed(4)}, ${f[1].toFixed(4)}]` : ""}: ${ok ? "MET" : "NOT MET"}${ok ? "" : ` (the hold ${okHold && okHold2 ? "met" : "NOT"}, the landing ${okLand && okFine ? "met" : "NOT"}, the places tried ${b.tried() === 1 ? "met" : "NOT"})`}`);
+        }
+      }
+    } finally {
+      list.splice(0, list.length, ...orig);
+    }
+  }
+  const all = pairs === 100 && met === pairs;
+  console.log(`PLACESCLOTH CONTROL SUM: ${pairs} pairs; MET in ${met}; the hold's tick as on record in ${holdMet}; the landing as on record to 1 mm in ${landMet}; one place tried in ${triedOne}; the hold's tick as in the cloth records in ${hold2Met} of ${hold2Read} read; the landing as in across to 0.1 mm in ${fineMet} of ${fineRead} read; ${all ? "THE CONTROL IS MET ON EVERY PAIR" : "THE CONTROL IS NOT MET ON EVERY PAIR: the tool stops here and no place is read"}; ${Math.round((Date.now() - T0) / 1000)} s; ${freeMb()} MB free`);
+  if (all) fs.writeFileSync(CONTROL_MET, `${met} of ${pairs}\n`); else if (fs.existsSync(CONTROL_MET)) fs.rmSync(CONTROL_MET);
+};
+
 const main = async (): Promise<void> => {
+  console.log(STAND_IN);
+  if (CONTROL) { control(); return; }
+  if (!fs.existsSync(CONTROL_MET)) { console.log(`PLACESCLOTH THE CONTROL IS NOT MET (${CONTROL_MET} is not there): no place read, nothing posed`); return; }
   if (!fs.existsSync(PLACES_FILE)) { console.log(`PLACESCLOTH NO PLACES GIVEN (${PLACES_FILE} is not there): no world made, nothing posed`); return; }
-  const given = (JSON.parse(fs.readFileSync(PLACES_FILE, "utf8")) as { places: Record<string, number[]> }).places;
+  const read = (JSON.parse(fs.readFileSync(PLACES_FILE, "utf8")) as { read: [string, number, "both" | "left" | "right"][] }).read;
+  console.log(`PLACESCLOTH BATCH: ${read.length} entries in the file; this batch begins at entry ${FROM} and has ${MINUTES} minutes; ${freeMb()} MB free`);
   const cloths: Record<HandSide, Cloth> = { right: await load("right"), left: await load("left") };
   for (const s of SIDES) console.log(`PLACESCLOTH cloth read (the part cuff, the main draw, rough tier): ${s} ${cloths[s].points.length} points in ${cloths[s].tris.length / 3} faces; inside by samples every ${mm(STEP_M)} mm at the most; the least way by faces split to under ${mm(FINE_M / 2)} mm across; watched: ${WATCHED.join(", ")}`);
   const v = new THREE.Vector3();
-  let poses = 0; let planted = 0; let plantFound = 0; let part = 0; let starts = 0; let laidAll = 0;
+  let poses = 0; let planted = 0; let plantFound = 0; let part = 0; let starts = 0; let laidAll = 0; let countedOut = 0; let readN = 0; let longest = 0; let next = FROM; let why = "ALL READ";
   // the cloth's least way to a thing's outline, the cloth as it is posed
   const wayOf = (c: Cloth, o: Thing): number => {
     const P = c.pos;
@@ -196,7 +288,16 @@ const main = async (): Promise<void> => {
     return { cnt, deep, deepRest };
   };
   const rng = (xs: number[]): string => (xs.length ? `${mm(Math.min(...xs))} to ${mm(Math.max(...xs))}` : "none");
-  for (const [order, nums] of Object.entries(given)) {
+  for (let u = FROM; u < read.length; u++) {
+    next = u;
+    const elapsed = (Date.now() - T0) / 1000;
+    if (elapsed + 1.25 * longest > MINUTES * 60) { why = `the batch's ${MINUTES} minutes (${Math.round(elapsed)} s gone, the longest entry ${Math.round(longest)} s)`; break; }
+    if (freeMb() < STOP_FREE_MB) { why = `under ${STOP_FREE_MB} MB free (${freeMb()})`; break; }
+    const began = Date.now();
+    const [order, k0, which] = read[u]!;
+    const nums = [k0];
+    const sidesHere: HandSide[] = which === "both" ? SIDES : [which];
+    next = u + 1;
     const count = COUNTS[order];
     if (count === undefined) { console.log(`PLACESCLOTH ${order}: NOT AN ORDER OF THIS TOOL; not read`); continue; }
     const list = servePlacesOf(order) as unknown as Place[];
@@ -206,9 +307,9 @@ const main = async (): Promise<void> => {
       if (!place) { console.log(`PLACESCLOTH ${order} place ${k}: NOT IN THE LIST (it has ${orig.length} places); not read`); continue; }
       // the tool's own copy in memory: place k first, the others after it in their order
       list.splice(0, list.length, place, ...orig.filter((_, i) => i !== k - 1));
-      for (const side of SIDES) {
+      for (const side of sidesHere) {
         const c = cloths[side]; const P = c.pos;
-        const done: Start[] = [];
+        const done: Start[] = []; let outHere = 0;
         for (const seed of SEEDS) {
           starts++;
           const b = begin(order, count, seed);
@@ -222,6 +323,13 @@ const main = async (): Promise<void> => {
           const me = at0.get(id);
           const off = me ? Math.min(...b.want().map((w) => Math.hypot(w[0] - me[0], w[1] - me[2])), Infinity) : Infinity;
           const laid = off <= LAID_M;
+          const offK = me ? Math.min(...Array.from({ length: count }, (_, n) => { const st = memberStep(order, n, place.yaw); return Math.hypot(place.at[0] + st[0] - me[0], place.at[1] + st[1] - me[2]); })) : Infinity;
+          if (b.tried() !== 1 || !(offK <= LAID_M)) {
+            countedOut++; outHere++;
+            console.log(`PLACESCLOTH ${order} place ${k} ${side} ${seed}: COUNTED OUT AND NOT READ: ${b.tried() !== 1 ? `the game tried ${b.tried()} places on the tick of the buy, not place ${k} alone` : `the thing lies ${Number.isFinite(offK) ? mm(offK) : "?"} mm from place ${k}'s own landing`}; the thing ${id} at [${me ? `${me[0].toFixed(4)}, ${me[2].toFixed(4)}` : "?"}]`);
+            continue;
+          }
+          readN++;
           if (laid) laidAll++;
           const moved = new Map<string, number>();
           b.hands.add([{ do: "take", hand: side, thing: id }]);
@@ -300,12 +408,14 @@ const main = async (): Promise<void> => {
         for (const s of done) for (const [key, i] of s.movedAt) if (!WATCHED.includes(key)) { const v = mo.get(key) ?? [0, 0]; v[0]++; if (s.held >= 0 && i < s.held) v[1]++; mo.set(key, v); }
         const others = new Map<string, number>();
         for (const s of done) for (const key of s.rows.keys()) if (!WATCHED.includes(key)) others.set(key, (others.get(key) ?? 0) + 1);
-        console.log(`PLACESCLOTH SUM ${order} place ${k} [${place.at[0]}, ${place.at[1]}] ${side}: ${done.length} starts; laid at the place in ${done.filter((s) => s.laid).length} (off ${rng(done.map((s) => s.off).filter(Number.isFinite))} mm); held in ${done.filter((s) => s.held >= 0).length}; ${wsum}; the cloth inside other things: ${others.size ? [...others.entries()].sort().map(([key, n]) => `${key} in ${n}`).join(", ") : "none"}; other standing things that moved: ${mo.size ? [...mo.entries()].sort().map(([key, v]) => `${key} in ${v[0]} (before the hold in ${v[1]})`).join(", ") : "none"}`);
+        console.log(`PLACESCLOTH SUM ${order} place ${k} [${place.at[0]}, ${place.at[1]}] ${side}: ${done.length} starts read, ${outHere} counted out and not read; laid at the place in ${done.filter((s) => s.laid).length} (off ${rng(done.map((s) => s.off).filter(Number.isFinite))} mm); held in ${done.filter((s) => s.held >= 0).length}; ${wsum}; the cloth inside other things: ${others.size ? [...others.entries()].sort().map(([key, n]) => `${key} in ${n}`).join(", ") : "none"}; other standing things that moved: ${mo.size ? [...mo.entries()].sort().map(([key, v]) => `${key} in ${v[0]} (before the hold in ${v[1]})`).join(", ") : "none"}`);
       }
       // the list put back as it was
       list.splice(0, list.length, ...orig);
     }
+    longest = Math.max(longest, (Date.now() - began) / 1000);
   }
-  console.log(`PLACESCLOTH CONTROLS: ${starts} starts, ${poses} poses; K1 planted on ${planted} ticks, found on ${plantFound}, planted and not found ${planted - plantFound}; K2 the two methods part on ${part} thing-ticks; K3 laid at the place in ${laidAll} of ${starts}`);
+  console.log(`PLACESCLOTH BATCH ENDS: entries ${FROM} to ${next - 1} read of ${read.length}; ${next >= read.length ? "ALL READ" : `the next entry is ${next}; stopped by ${why}`}; ${Math.round((Date.now() - T0) / 1000)} s; ${freeMb()} MB free`);
+  console.log(`PLACESCLOTH CONTROLS: ${starts} starts, ${poses} poses; K1 planted on ${planted} ticks, found on ${plantFound}, planted and not found ${planted - plantFound}; K2 the two methods part on ${part} thing-ticks; K3 laid at the place in ${laidAll} of ${readN} read; counted out and not read ${countedOut}`);
 };
 void main();
