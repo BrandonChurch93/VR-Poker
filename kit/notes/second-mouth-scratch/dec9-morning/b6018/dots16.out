@@ -1,0 +1,99 @@
+Line 4, the far dots, rough, the old base's own file 695d329a: the 10 px and the 3 px, sample by sample. Written at 8:48:50 PM MT Dec 10. Disk 3234 MB.
+A print with NO bar; it moves no count of dots15. No make, no draw. Nothing carried, placed or named. No road is named.
+RED FIRST
+1. dots15's bar stays NOT MET by 3 px. This print says where its rule was short; it does not make the bar met.
+2. A slip of mine in the tool's words: clause (iii) counts samples "no all-skin triangle covers" and reads 0 everywhere, because the head's
+   far side is all-skin and lies under every sample. The count says nothing. The same holds for the print's last count ("a second skin
+   triangle ..."), 3 or 4 at every px. Read the lines "nearest truly" in their place. The first push of the tool (70a75b29) stopped on
+   KeyError tnames before any number; the second (a29022c2) ran.
+3. THE 10 PX the still shows and the rule did not foretell (MEASURED: python3 t2_dots16.py): at each, ONE sample of the four has the piece
+   nearest TRULY, with no skin's front over it on the source's grid (one all-skin triangle alone covers it, 145.2 to 215.2 mm behind the piece
+   over the ten: the head's far side); at the other three samples the skin is nearest (at 9 of the 30 a skin's back). So these 10 are the opening's own rim, seen through
+   by one sample: my files' "plain skin" was wrong there by less than the grid's step. They are no dots and nothing turned draws them.
+4. THE 3 PX the rule foretold and the still does not show (tick 100: 445,356 705,357 706,355): at every one of their 12 samples an all-skin triangle
+   is nearest, truly and by the turned read (at 11 a skin's back, at 1 a front), 0.6 to 20.7 mm before the nearest of the piece.
+   dots15's rule read the turned depth against the owning skin triangle alone; against every covering triangle the 3 are not foretold.
+5. So on these 13 px a read against every covering triangle on the grid would have 0 of the 10 and 0 of the 3 wrong. That is a print on
+   13 px chosen after their miss, NOT a read of all px: it does not say what such a read would foretell elsewhere.
+THE PRINT
+tick 40, px 459,377 (shown by the still, not foretold):
+   sample 0.375 0.875: covering 1 all-skin, 1 of the piece or teeth; nearest truly head 11761 (part 5 5 5); nearest by the turned read head 11761 (part 5 5 5); best piece head 11761 (part 5 5 5) stands 145.2 mm before the best skin by the turned read
+   sample 0.875 0.625: covering 3 all-skin, 1 of the piece or teeth; nearest truly head 3741 (part 0 0 0); nearest by the turned read head 3741 (part 0 0 0); best piece head 11761 (part 5 5 5) stands 36.9 mm behind the best skin by the turned read
+   sample 0.125 0.375: covering 3 all-skin, 1 of the piece or teeth; nearest truly head 3741 (part 0 0 0); nearest by the turned read head 3741 (part 0 0 0); best piece head 11761 (part 5 5 5) stands 37.3 mm behind the best skin by the turned read
+   sample 0.625 0.125: covering 3 all-skin, 1 of the piece or teeth; nearest truly head 3741 (part 0 0 0); nearest by the turned read head 3741 (part 0 0 0); best piece head 11761 (part 5 5 5) stands 37.1 mm behind the best skin by the turned read
+   IN ONE LINE: the piece or the teeth nearest by the turned read at 1 of 4 samples; samples no all-skin triangle covers 0; samples where a second skin triangle stands before a piece that is before another skin 3
+tick 40, px 463,377 (shown by the still, not foretold):
+   sample 0.375 0.875: covering 1 all-skin, 1 of the piece or teeth; nearest truly head 11761 (part 5 5 5); nearest by the turned read head 11761 (part 5 5 5); best piece head 11761 (part 5 5 5) stands 146.1 mm before the best skin by the turned read
+   sample 0.875 0.625: covering 3 all-skin, 1 of the piece or teeth; nearest truly head 3742 (part 0 0 0); nearest by the turned read head 3742 (part 0 0 0); best piece head 11761 (part 5 5 5) stands 38.7 mm behind the best skin by the turned read
+   sample 0.125 0.375: covering 3 all-skin, 1 of the piece or teeth; nearest truly head 3742 (part 0 0 0); nearest by the turned read head 3742 (part 0 0 0); best piece head 11761 (part 5 5 5) stands 39.1 mm behind the best skin by the turned read
+   sample 0.625 0.125: covering 3 all-skin, 1 of the piece or teeth; nearest truly head 3742 (part 0 0 0); nearest by the turned read head 3742 (part 0 0 0); best piece head 11761 (part 5 5 5) stands 39.0 mm behind the best skin by the turned read
+   IN ONE LINE: the piece or the teeth nearest by the turned read at 1 of 4 samples; samples no all-skin triangle covers 0; samples where a second skin triangle stands before a piece that is before another skin 3
+tick 40, px 643,378 (shown by the still, not foretold):
+   sample 0.375 0.875: covering 3 all-skin, 2 of the piece or teeth; nearest truly head 801 (part 0 0 0, its back); nearest by the turned read head 801 (part 0 0 0, its back); best piece teeth_upper 108 (teeth_upper) stands 17.8 mm behind the best skin by the turned read
+   sample 0.875 0.625: covering 3 all-skin, 2 of the piece or teeth; nearest truly head 801 (part 0 0 0, its back); nearest by the turned read head 3902 (part 0 0 0); best piece teeth_upper 108 (teeth_upper) stands 17.3 mm behind the best skin by the turned read
+   sample 0.125 0.375: covering 3 all-skin, 2 of the piece or teeth; nearest truly head 3902 (part 0 0 0); nearest by the turned read head 3902 (part 0 0 0); best piece teeth_upper 108 (teeth_upper) stands 16.9 mm behind the best skin by the turned read
+   sample 0.625 0.125: covering 1 all-skin, 2 of the piece or teeth; nearest truly teeth_upper 108 (teeth_upper); nearest by the turned read teeth_upper 108 (teeth_upper); best piece teeth_upper 108 (teeth_upper) stands 186.7 mm before the best skin by the turned read
+   IN ONE LINE: the piece or the teeth nearest by the turned read at 1 of 4 samples; samples no all-skin triangle covers 0; samples where a second skin triangle stands before a piece that is before another skin 3
+tick 71, px 549,403 (shown by the still, not foretold):
+   sample 0.375 0.875: covering 5 all-skin, 2 of the piece or teeth; nearest truly head 7649 (part 0 0 0); nearest by the turned read head 7649 (part 0 0 0); best piece head 11608 (part 3 3 3) stands 23.4 mm behind the best skin by the turned read
+   sample 0.875 0.625: covering 3 all-skin, 2 of the piece or teeth; nearest truly head 7645 (part 0 0 0, its back); nearest by the turned read head 7645 (part 0 0 0, its back); best piece head 11631 (part 3 3 3) stands 23.4 mm behind the best skin by the turned read
+   sample 0.125 0.375: covering 3 all-skin, 2 of the piece or teeth; nearest truly head 7645 (part 0 0 0, its back); nearest by the turned read head 7645 (part 0 0 0, its back); best piece head 11631 (part 3 3 3) stands 23.4 mm behind the best skin by the turned read
+   sample 0.625 0.125: covering 1 all-skin, 2 of the piece or teeth; nearest truly head 11631 (part 3 3 3); nearest by the turned read head 11631 (part 3 3 3); best piece head 11631 (part 3 3 3) stands 187.3 mm before the best skin by the turned read
+   IN ONE LINE: the piece or the teeth nearest by the turned read at 1 of 4 samples; samples no all-skin triangle covers 0; samples where a second skin triangle stands before a piece that is before another skin 3
+tick 71, px 588,369 (shown by the still, not foretold):
+   sample 0.375 0.875: covering 1 all-skin, 2 of the piece or teeth; nearest truly teeth_upper 3 (teeth_upper); nearest by the turned read teeth_upper 3 (teeth_upper); best piece teeth_upper 3 (teeth_upper) stands 215.2 mm before the best skin by the turned read
+   sample 0.875 0.625: covering 3 all-skin, 2 of the piece or teeth; nearest truly head 4054 (part 0 0 0); nearest by the turned read head 4054 (part 0 0 0); best piece teeth_upper 3 (teeth_upper) stands 5.5 mm behind the best skin by the turned read
+   sample 0.125 0.375: covering 3 all-skin, 2 of the piece or teeth; nearest truly head 4054 (part 0 0 0); nearest by the turned read head 4054 (part 0 0 0); best piece teeth_upper 3 (teeth_upper) stands 6.1 mm behind the best skin by the turned read
+   sample 0.625 0.125: covering 3 all-skin, 2 of the piece or teeth; nearest truly head 1207 (part 0 0 0); nearest by the turned read head 1207 (part 0 0 0); best piece teeth_upper 3 (teeth_upper) stands 7.1 mm behind the best skin by the turned read
+   IN ONE LINE: the piece or the teeth nearest by the turned read at 1 of 4 samples; samples no all-skin triangle covers 0; samples where a second skin triangle stands before a piece that is before another skin 3
+tick 71, px 680,377 (shown by the still, not foretold):
+   sample 0.375 0.875: covering 3 all-skin, 1 of the piece or teeth; nearest truly head 801 (part 0 0 0, its back); nearest by the turned read head 801 (part 0 0 0, its back); best piece head 11775 (part 5 5 5) stands 29.0 mm behind the best skin by the turned read
+   sample 0.875 0.625: covering 3 all-skin, 1 of the piece or teeth; nearest truly head 801 (part 0 0 0, its back); nearest by the turned read head 3902 (part 0 0 0); best piece head 11775 (part 5 5 5) stands 28.6 mm behind the best skin by the turned read
+   sample 0.125 0.375: covering 3 all-skin, 1 of the piece or teeth; nearest truly head 3902 (part 0 0 0); nearest by the turned read head 3902 (part 0 0 0); best piece head 11775 (part 5 5 5) stands 28.2 mm behind the best skin by the turned read
+   sample 0.625 0.125: covering 1 all-skin, 1 of the piece or teeth; nearest truly head 11775 (part 5 5 5); nearest by the turned read head 11775 (part 5 5 5); best piece head 11775 (part 5 5 5) stands 160.2 mm before the best skin by the turned read
+   IN ONE LINE: the piece or the teeth nearest by the turned read at 1 of 4 samples; samples no all-skin triangle covers 0; samples where a second skin triangle stands before a piece that is before another skin 3
+tick 100, px 684,354 (shown by the still, not foretold):
+   sample 0.375 0.875: covering 1 all-skin, 1 of the piece or teeth; nearest truly head 11750 (part 5 5 5); nearest by the turned read head 11750 (part 5 5 5); best piece head 11750 (part 5 5 5) stands 162.7 mm before the best skin by the turned read
+   sample 0.875 0.625: covering 3 all-skin, 1 of the piece or teeth; nearest truly head 6432 (part 0 0 0, its back); nearest by the turned read head 6432 (part 0 0 0, its back); best piece head 11750 (part 5 5 5) stands 31.5 mm behind the best skin by the turned read
+   sample 0.125 0.375: covering 3 all-skin, 1 of the piece or teeth; nearest truly head 3905 (part 0 0 0, its back); nearest by the turned read head 3905 (part 0 0 0, its back); best piece head 11750 (part 5 5 5) stands 31.3 mm behind the best skin by the turned read
+   sample 0.625 0.125: covering 3 all-skin, 1 of the piece or teeth; nearest truly head 3905 (part 0 0 0, its back); nearest by the turned read head 3905 (part 0 0 0, its back); best piece head 11750 (part 5 5 5) stands 31.5 mm behind the best skin by the turned read
+   IN ONE LINE: the piece or the teeth nearest by the turned read at 1 of 4 samples; samples no all-skin triangle covers 0; samples where a second skin triangle stands before a piece that is before another skin 3
+tick 100, px 445,356 (foretold, not shown by the still):
+   sample 0.375 0.875: covering 3 all-skin, 2 of the piece or teeth; nearest truly head 3841 (part 0 0 0, its back); nearest by the turned read head 3841 (part 0 0 0, its back); best piece head 11811 (part 5 5 5) stands 6.2 mm behind the best skin by the turned read
+   sample 0.875 0.625: covering 3 all-skin, 2 of the piece or teeth; nearest truly head 3841 (part 0 0 0, its back); nearest by the turned read head 3841 (part 0 0 0, its back); best piece head 11812 (part 5 5 5) stands 4.4 mm behind the best skin by the turned read
+   sample 0.125 0.375: covering 3 all-skin, 2 of the piece or teeth; nearest truly head 1091 (part 0 0 0, its back); nearest by the turned read head 1091 (part 0 0 0, its back); best piece head 11811 (part 5 5 5) stands 6.3 mm behind the best skin by the turned read
+   sample 0.625 0.125: covering 3 all-skin, 2 of the piece or teeth; nearest truly head 1091 (part 0 0 0, its back); nearest by the turned read head 1091 (part 0 0 0, its back); best piece head 11811 (part 5 5 5) stands 5.5 mm behind the best skin by the turned read
+   IN ONE LINE: the piece or the teeth nearest by the turned read at 0 of 4 samples; samples no all-skin triangle covers 0; samples where a second skin triangle stands before a piece that is before another skin 4
+tick 100, px 705,357 (foretold, not shown by the still):
+   sample 0.375 0.875: covering 6 all-skin, 2 of the piece or teeth; nearest truly head 1183 (part 0 0 0); nearest by the turned read head 3845 (part 0 0 0, its back); best piece head 11837 (part 5 5 5) stands 1.9 mm behind the best skin by the turned read
+   sample 0.875 0.625: covering 8 all-skin, 1 of the piece or teeth; nearest truly head 3845 (part 0 0 0, its back); nearest by the turned read head 3845 (part 0 0 0, its back); best piece head 11750 (part 5 5 5) stands 20.7 mm behind the best skin by the turned read
+   sample 0.125 0.375: covering 3 all-skin, 2 of the piece or teeth; nearest truly head 3845 (part 0 0 0, its back); nearest by the turned read head 3845 (part 0 0 0, its back); best piece head 11837 (part 5 5 5) stands 1.6 mm behind the best skin by the turned read
+   sample 0.625 0.125: covering 4 all-skin, 2 of the piece or teeth; nearest truly head 3906 (part 0 0 0, its back); nearest by the turned read head 3906 (part 0 0 0, its back); best piece head 11837 (part 5 5 5) stands 2.1 mm behind the best skin by the turned read
+   IN ONE LINE: the piece or the teeth nearest by the turned read at 0 of 4 samples; samples no all-skin triangle covers 0; samples where a second skin triangle stands before a piece that is before another skin 4
+tick 100, px 706,355 (foretold, not shown by the still):
+   sample 0.375 0.875: covering 3 all-skin, 2 of the piece or teeth; nearest truly head 3917 (part 0 0 0, its back); nearest by the turned read head 3917 (part 0 0 0, its back); best piece head 11836 (part 5 5 5) stands 2.1 mm behind the best skin by the turned read
+   sample 0.875 0.625: covering 4 all-skin, 1 of the piece or teeth; nearest truly head 3917 (part 0 0 0, its back); nearest by the turned read head 3917 (part 0 0 0, its back); best piece head 11750 (part 5 5 5) stands 20.1 mm behind the best skin by the turned read
+   sample 0.125 0.375: covering 3 all-skin, 2 of the piece or teeth; nearest truly head 3917 (part 0 0 0, its back); nearest by the turned read head 3917 (part 0 0 0, its back); best piece head 11837 (part 5 5 5) stands 0.6 mm behind the best skin by the turned read
+   sample 0.625 0.125: covering 4 all-skin, 1 of the piece or teeth; nearest truly head 3917 (part 0 0 0, its back); nearest by the turned read head 3917 (part 0 0 0, its back); best piece head 11750 (part 5 5 5) stands 19.8 mm behind the best skin by the turned read
+   IN ONE LINE: the piece or the teeth nearest by the turned read at 0 of 4 samples; samples no all-skin triangle covers 0; samples where a second skin triangle stands before a piece that is before another skin 4
+tick 125, px 524,376 (shown by the still, not foretold):
+   sample 0.375 0.875: covering 3 all-skin, 5 of the piece or teeth; nearest truly head 1153 (part 0 0 0); nearest by the turned read head 1153 (part 0 0 0); best piece teeth_upper 141 (teeth_upper) stands 8.1 mm behind the best skin by the turned read
+   sample 0.875 0.625: covering 1 all-skin, 5 of the piece or teeth; nearest truly teeth_upper 141 (teeth_upper); nearest by the turned read teeth_upper 141 (teeth_upper); best piece teeth_upper 141 (teeth_upper) stands 203.0 mm before the best skin by the turned read
+   sample 0.125 0.375: covering 3 all-skin, 5 of the piece or teeth; nearest truly head 1093 (part 0 0 0); nearest by the turned read head 1093 (part 0 0 0); best piece teeth_upper 141 (teeth_upper) stands 9.1 mm behind the best skin by the turned read
+   sample 0.625 0.125: covering 3 all-skin, 5 of the piece or teeth; nearest truly head 1093 (part 0 0 0); nearest by the turned read head 1093 (part 0 0 0); best piece teeth_upper 141 (teeth_upper) stands 9.2 mm behind the best skin by the turned read
+   IN ONE LINE: the piece or the teeth nearest by the turned read at 1 of 4 samples; samples no all-skin triangle covers 0; samples where a second skin triangle stands before a piece that is before another skin 3
+tick 125, px 564,380 (shown by the still, not foretold):
+   sample 0.375 0.875: covering 1 all-skin, 4 of the piece or teeth; nearest truly teeth_upper 116 (teeth_upper); nearest by the turned read teeth_upper 116 (teeth_upper); best piece teeth_upper 116 (teeth_upper) stands 213.6 mm before the best skin by the turned read
+   sample 0.875 0.625: covering 3 all-skin, 4 of the piece or teeth; nearest truly head 3876 (part 0 0 0); nearest by the turned read head 3876 (part 0 0 0); best piece teeth_upper 116 (teeth_upper) stands 5.8 mm behind the best skin by the turned read
+   sample 0.125 0.375: covering 3 all-skin, 4 of the piece or teeth; nearest truly head 6427 (part 0 0 0); nearest by the turned read head 6427 (part 0 0 0); best piece teeth_upper 116 (teeth_upper) stands 6.7 mm behind the best skin by the turned read
+   sample 0.625 0.125: covering 3 all-skin, 4 of the piece or teeth; nearest truly head 3886 (part 0 0 0); nearest by the turned read head 3886 (part 0 0 0); best piece teeth_upper 116 (teeth_upper) stands 6.9 mm behind the best skin by the turned read
+   IN ONE LINE: the piece or the teeth nearest by the turned read at 1 of 4 samples; samples no all-skin triangle covers 0; samples where a second skin triangle stands before a piece that is before another skin 3
+tick 125, px 609,376 (shown by the still, not foretold):
+   sample 0.375 0.875: covering 1 all-skin, 3 of the piece or teeth; nearest truly teeth_upper 26 (teeth_upper); nearest by the turned read teeth_upper 26 (teeth_upper); best piece teeth_upper 26 (teeth_upper) stands 211.2 mm before the best skin by the turned read
+   sample 0.875 0.625: covering 5 all-skin, 3 of the piece or teeth; nearest truly head 1261 (part 0 0 0); nearest by the turned read head 1261 (part 0 0 0); best piece teeth_upper 26 (teeth_upper) stands 8.5 mm behind the best skin by the turned read
+   sample 0.125 0.375: covering 5 all-skin, 3 of the piece or teeth; nearest truly head 4058 (part 0 0 0); nearest by the turned read head 4058 (part 0 0 0); best piece teeth_upper 26 (teeth_upper) stands 8.9 mm behind the best skin by the turned read
+   sample 0.625 0.125: covering 5 all-skin, 3 of the piece or teeth; nearest truly head 4058 (part 0 0 0); nearest by the turned read head 4058 (part 0 0 0); best piece teeth_upper 26 (teeth_upper) stands 9.2 mm behind the best skin by the turned read
+   IN ONE LINE: the piece or the teeth nearest by the turned read at 1 of 4 samples; samples no all-skin triangle covers 0; samples where a second skin triangle stands before a piece that is before another skin 3
+== IN ALL, no bar
+shown by the still, not foretold: 10 px; the piece nearest by the turned read at one sample or more at 10 px (459,377 463,377 643,378 549,403 588,369 680,377 684,354 524,376 564,380 609,376); a sample no all-skin triangle covers at 0 px
+foretold, not shown by the still: 3 px; the piece nearest by the turned read at one sample or more at 0 px (none); a sample no all-skin triangle covers at 0 px
