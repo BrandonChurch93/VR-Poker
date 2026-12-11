@@ -4784,8 +4784,9 @@ passes is in the record (shortened: 12527 0.1 to 0.075; 12654 0.1 to 0.024; 1266
 0.562 to 0.056; left out: 12669, 782; the other 17 as RHF gave them).
 
 What this is and is not: a FORECAST by counts in float64 on the standing film ecafd11e; no file is written and no row is
-read. Every cell of bars 4 and 5 stands as or under standing with room 0 in 13 of the 16 by my count of the table (only
-the three "ours nearer" cells at his left on the seat's side fall: 110 to 102; 461 to 427, and none rises). UNKNOWN: whether
+read. Every cell of bars 4 and 5 stands as or under standing, with room 0 in 14 of the 16 by my count of the table (two
+cells fall, "ours nearer" at his left: 110 to 102 and 461 to 427; none rises; set right at 8:04 PM: I had written 13 and
+three). UNKNOWN: whether
 a file written in float32 reads the same on the two cells that were red; what a reader sees at 1x; the film's bars on
 points, bytes and draws (the count moves places alone, so by its words no count of points or draws changes: STATED).
 By the words pushed before the count: every bar reads met, so I mail the count. Nothing is built without the lead's word:
@@ -4793,3 +4794,20 @@ the ONE build as it stands may change no film byte (B5784), so a build of RHF5 w
 NOT MET by name on ecafd11e, not mended. No bar is moved; no film byte changed.
 Next (a count, no build): RHF5's places rounded as a glb holds them (float32, less the node's translation) and the five
 bars counted again from those places, as was done for the hairline at 3:29 PM.
+
+## 8:06 PM MT, Dec 10: the film ears: RHF5 counted again from float32 places, words pushed BEFORE the count (job 1184); NO build, no film byte changes
+
+Why: RHF5 reads met by a count in float64 with room 0 on the two cells that were red; a glb holds float32. MEASURED from
+the film's own json: the head draw's POSITION rows are plain float32 x y z (15,756 rows), and the head node has no
+translation.
+
+THE COUNT, in words (in memory alone; the film ecafd11e alone; no head file written): rule RHF5 as worded at 7:54 PM, the
+same code down to the end of the passes. Then each moved row's move that stands over 0.9999 mm is held to 0.9999 mm (the
+cap of bar 3 is 1.00 mm and RHF holds moves AT it; rounding could carry one over); each moved row's place is rounded to
+float32 metres as the file holds it; the move is taken again from that float32 place; all five bars are read from those
+moves, the four seat reads counted again. The record holds each moved row's float32 place.
+
+THE BARS: the five of 4:20 AM for the film ears, word for word, not moved.
+If a bar reads red from the float32 places: I write which and by how much. Either way nothing is built without the lead's
+word. STATED beforehand: the outcome is UNKNOWN before the count.
+Tool: `ear_forecast_rhf5_with_places_as_a_float32_file_holds_them.py` (RHF5's tool, copied, the one step more).
