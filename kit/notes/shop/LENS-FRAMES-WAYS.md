@@ -5587,3 +5587,28 @@ Forecast, before it runs:
 If W4 falls and W5 holds, the thumb is laid back for the glass in those starts too and its tip stays over the top; the line then says by how much.
 
 Nothing named, offered or laid. The found faults stand by name, not mended.
+
+## 116. As found: the table puts the hand up in 57 of the 58 tipped-glass starts; in 15 it is down again before the hold. In words: when the rise ends, and the whiskey bottle in 5 (11:43 AM MT)
+
+**Section 115's read as found.** Run after section 115 was pushed (916f34b0; units150 exit 0, 75 passed, 3 expected fail of 78, 177.05 s), on 1c6baf8b checked out with no branch, the tree's status 0 after. Counts by a script over the print, not by eye.
+
+MEASURED (`npx tsx /tmp/fg/lv/cfg/why58.mts` on 1c6baf8b, exit 0, 11 s, error file 0 bytes, 59 lines).
+
+- W1 MET, the control: 58 starts read (bottle rocket 5, darts 24, flare 14, quarters 15, the right hand); the rise on the tick before the hold tick is asked2's number to 0.1 mm in 58 of 58.
+- W2 MET: in each of the 42 over 5 mm up on that tick the record's around is over 0 (0.996 to 1.000), the lowest ball is tip 0, the thumb's tip, 26.3 to 57.1 mm under the top, keepOut moves the wrist on 11 ticks or more, the most the world's wrist stands over the real wrist is keepOut's most to 0.1 mm, and my copy names glass.You alone. The hand holds nothing before the hold tick in 42 of 42.
+- W3 MET: my copy on the things before the step reads the record's around to 0.001 on 739 of 739 counted ticks.
+- W4 FELL: in the 16 the record's around is 0 on every tick in 1 (quarters seed 81; the glass's axis 87.0 degrees from across the palm at its nearest). In the other 15 it reads 0.994 to 1.000.
+- W5 FELL: in the 16 keepOut puts the wrist up by 5.6 to 21.0 mm on some tick in 13 (quarters seeds 1987, 4, 9, 13, 14, 40, 46, 47, 50, 54, 58, 80 and flare seed 17), by 0.7 and 1.8 mm in 2 (quarters 57, 79), by nothing in 1 (quarters 81). In the 15 the lowest ball is tip 0, 0.7 to 21.0 mm under the top; keepOut moves the wrist on 1 to 12 ticks.
+- So the 42 of sections 106 to 115 count the starts in which the rise still stands on the tick before the hold tick. The table puts the hand up on some tick of the reach in 57 of the 58 tipped-glass starts, by 5 mm or more in 55; in 15 it is down again (0.0 mm, quarters seed 13 at 1.6 mm) by the tick before the hold tick, and those 15 hold on the phases' tick by asked2 (MORE2 lines, 15 of 15 quarters and flare seed 17).
+- Found, not forecast: in 5 quarters starts (seeds 13, 40, 46, 50, 54) my copy names the whiskey bottle as well as the glass on some tick.
+
+**The words of one read more, before it runs.** `npx tsx /tmp/fg/lv/cfg/why16.mts` on 1c6baf8b (scratch, not in the tree, 129 lines, sha256 8efe1d1405a2d8298e5620a27111b3a582aaa6e8836230d501c6e54b2f787da0): why58.mts and one W16 line more per start: the first and the last tick keepOut moves the wrist; the last tick the real wrist moved; the record's around on the tick before the hold tick; how far the glass then lies flat from the real wrist; the first tick my copy gives the whiskey bottle a number over 0, with that number, how far the bottle is from its place in the grip, its axis's angle from across the palm and how upright it stands before the step (its own up axis's y: 1 standing, 0 lying), on how many ticks, and on how many the bottle's number is over the glass's. No src line, no row, no bar.
+
+Forecast, before it runs:
+- X1, the control (good trust): the W58 and SUM58 lines are byte for byte why58.mts's (59 lines).
+- X2 (good trust): in each of the 42 keepOut still moves the wrist on the tick before the hold tick.
+- X3 (medium trust): in each of the 15 of the 16 in which keepOut moves the wrist at all, the real wrist moves on a tick after keepOut's last.
+- X4 (low trust): on the tick before the hold tick the record's around is over 0 in the 42 and in quarters seed 13, and 0 in the other 15.
+- X5 (low trust): in the 5 quarters starts the whiskey bottle lies down (its own up under 0.5) before the step of the first tick my copy gives it a number; in the other 53 starts the copy gives it none.
+
+Nothing named, offered or laid. The found faults stand by name, not mended.
