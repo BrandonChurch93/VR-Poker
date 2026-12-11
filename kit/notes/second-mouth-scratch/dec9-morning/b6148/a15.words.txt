@@ -1,0 +1,19 @@
+a15 WORDS BEFORE THE READ. Files alone: no draw, no make, no build, no bar, no test, no paint key changed.
+
+WHAT. a14 found by parts that 13 of the 26 dark px above the page's outline are the tooth's own top row, and 7 more stand in the row's two end columns.
+All 20 lie in the bands where my ends paint (teethEndsShade.film, in bcbbbe7c's fit) darkens the teeth. This reads, at the page's eye, the laugh's peak,
+bcbbbe7c's film, the gain that key lays at each of those 20 px (the mean over the places that hold upper teeth), and beside it the gain over the whole
+of the column's tooth px and the gain at the row's middle.
+
+HOW. a13's own gain reckoning (the fit's stops laid along the piece's x, as a13 part 3 did, whose check against the built file held), at the front eye
+that a14 checked. One film file and one fit file read; nothing written.
+
+WHAT IT CANNOT SAY. Whether the gain is why the page reads those px dark: the page's dark rule sets a px against its own bar and the light is not read.
+It says only how much of the tooth's paint my key takes off there. The 13 skin px are not read: the key lays nothing on skin.
+
+FORECAST.
+- Left, page x 776 to 784, the tooth's top row: gain 0.53 to 0.66 at each px, rising toward the middle.
+- Right, page x 898 to 902: gain 0.45 to 0.56.
+- Left end column x 774: 0.53 to 0.56. Right end column x 905: 0.45 to 0.48.
+- No px of the 20 with a gain of 0.90 or more.
+- If any of the 20 reads 0.90 or more, the key is not what stands over it and I say so.

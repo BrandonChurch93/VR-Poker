@@ -7,7 +7,7 @@ A1 The eye. c101's columns are the page's own, from his face's front; my reader 
    the page's outline runs x 774 to 905. 1 px apart at the left, 0 at the right: the check holds by the rule written first.
 A2 The 26 px above the outline's run (page x 776 to 784 and 898 to 902), 104 places: skin 52, upper teeth 52. Hollow 0, gum 0, none 0.
    Px by px: 13 px are skin at all four places. 13 px are upper teeth at all four places, and each of these 13 is the ONE row next above the outline's run
-   in its column (y 534 at the left, y 533 at the right) with skin, or nothing named, above it.
+   in its column (y 534 at the left, y 533 at the right) with skin above it in 8 columns and the px above not read in 5 (x 782 to 784, 898, 899).
 A3 The 7 px inside the outline's run, 28 places: hollow 19, upper teeth 9. Page x 774, y 541 to 545: upper teeth 2, 2, 1, 0, 0 of 4, the rest hollow.
    Page x 905: y 548 upper teeth 4, y 549 hollow 4.
 A4 What this says. Of the 33 dark px, 13 are the lip's skin by files; the lips' shade is not mine. 13 are the tooth's own top row by files, 1 px from the lip's
