@@ -4109,7 +4109,7 @@ in at least one seat read; 7 in all four:
 | 4222 | above the brows | -7.0, 99.7, 7.6 | 1.411 | 21 / 160; 150 / 615; 25 / 189; 162 / 764 |
 
 Read of it, STATED:
-- My guess of 5:31 PM (the points drawn out past his) is NOT the larger cause. Above the brows the largest way from his is
+- My guess of 5:32 PM (the points drawn out past his) is NOT the larger cause. Above the brows the largest way from his is
   IN UNDER HIS: our place stood behind his and goes farther back (854; 1,806; mirrored 871; 2,012), against out past his
   (239; 862; 221; 767). Above the brows QH4 moves more px back than nearer from every seat read.
 - At the temples the px stood behind his and come nearer (850 of 957; 3,533 of 3,956; mirrored 924 of 994; 3,784 of 4,054).
@@ -4118,3 +4118,14 @@ Read of it, STATED:
   there. Why the moves run so (the hold from the seats, the cap, the points' own directions) is UNKNOWN, not counted.
 - The 7 points are a list, not a rule. The point with the greatest move of all (4179, 1.489 mm) is among them.
 Nothing built; no bar named or moved; the ONE build stays unspent.
+
+## 5:38 PM MT, Dec 10: words pushed BEFORE the count: which way his far points pull and QH4's points move (job 1164)
+
+Toward the cause of job 1163's find. Rule Q moves a corner by the pulls of his seen points that stand over 2.5 mm from our
+surface. If, above the brows, those points lie FARTHER from the seat than their nearest place of ours, they pull our
+surface BACK, and a rough triangle pulled back at one corner goes back over all its px, also where it stood behind his.
+The count: his seen points over 2.5 and over 3 mm at standing, by part (temples: x over 60 mm from the middle plane; above
+the brows: the rest): how many pull out toward the seat, how many back, the middle of the pull along the seat's line;
+QH4's 36 points: how many move toward the seat, how many back, by part. Tool
+`hairline_which_way_his_points_pull_and_the_points_move.py`; job 1164. The seat's line is the 26.3 seat record's. It names
+no bar and words no rule. No file written; nothing built.
