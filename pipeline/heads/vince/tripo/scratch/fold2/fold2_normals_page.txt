@@ -1,0 +1,43 @@
+fold2_normals_page.txt -- the three reads opened by the lead's B6215 (2), (3) (6:30 AM MT, Dec 11, 2026), each number against its
+forecast, misses first. Written 6:38 AM MT by /root/vince_head_second from the three prints, after each was read whole. MEASURED =
+by the print named. No word here is a look. No bar is reworded; nothing is written MET for any file. In memory alone: no file made,
+no point and no normal written to any file. The closed make "under-lip normals" stays closed.
+
+MISSES (mine):
+ 1. Read III, a number beside with no bar: the turned normal of 5982 stands 8.96 degrees from the placed tip's own laugh surface;
+    forecast 9 to 31.
+ 2. Read II's cost: 64.6 s against a forecast of 65 to 80 s.
+ 3. A weakness not put as a number in my offer: the stored normal of 5982 is 0.00 degrees from the rest's own surface as stored and
+    57.57 degrees from it when turned (forecast 40 to 65: inside). The closed make's own bar N6 for this point was no more than
+    46.6 degrees (under_lip_normals.bars.txt, lines 50 to 52); that bar is a closed make's and is not in force here.
+ 4. Point 6009 reads 20.0453 in C's form (19.3068 on the tip, a change of 0.7385); by the words pushed before III it is not one of
+    the few and was not turned. Line 8's count over 20 stays 25 on C's form (bar: none).
+ 5. My Report 326 said "this stretch's 9 commits"; the stretch held 7 commits when that mail was sent.
+
+READ I, THE BYTE READ (fold2_made_bytes_read.print.txt): the placed film 9,989,532 B, blob 4bcaaff2541e780a61e9c549424e8c0e0a355568;
+ the closed make's film 9,989,532 B, blob ea366b6611f836089c16a81f8c2015da4900c83d; bytes that differ 229, all in the first 12 bytes
+ of the NORMAL rows of the make's 25 points, 0 in other points' NORMAL rows, 0 anywhere else; the JSON part equal. Forecast: inside
+ in every number. 0.1 s, 61 MB.
+
+READ II, LINE 8's 81 POINTS (fold2_line8_points_read.II.print.txt). (points, median, over 10, over 20, greatest):
+   the placed tip (81, 16.7, 60, 25, 66.4) | the trial as made (81, 16.5, 60, 25, 75.0) | C's form (81, 16.5, 61, 26, 77.5)
+ The greatest in C's form: point 5982, 77.4665 (tip 66.3806, trial 74.9692); 3.28 mm at rest from 6009, shares a triangle with it.
+   Forecast (a): inside.
+ Points that change by over 1.0 degree, C's form against the tip: 2 of 81: 5982 +11.0858, 5875 +1.0007. Forecast (b), no more than
+   6: inside. The greatest among the other 79: 29.0411 (6440).
+ Cost 64.6 s (miss 2), 283 MB.
+
+READ III, THE FEW POINTS' NORMALS TURNED (fold2_line8_points_read.III.print.txt). The few: 5875, 5982. Turned by the closed make's
+ own rule: 5982 alone, by 57.57 degrees, from C's form's laugh surface 77.47 to 19.90. Forecast: inside.
+   line 8 on C's form: (81, 16.5, 61, 25, 29.0), greatest 29.0411 at 6440; against 75.0 -45.9589. Forecast: inside in every number.
+     The line stays NOT MET by name (25 over 20; bar none).
+   beside, no bar: on the placed tip's own laugh (81, 16.5, 59, 24, 29.0); on the trial as made (81, 16.5, 60, 24, 29.0); against
+     the rest's own surface (81, 0.0, 0, 0, 1.1) as stored and (81, 0.0, 1, 1, 57.6) turned.
+   by read C's block in the same run: the rim row 0 of 134 over, highest 0.48 mm; line 10 front 0.074 0.095 IN BAND, seat 0.114
+     0.139 AT OR UNDER; teeth px 1 and 3; stored min and max inside, 0 rows added, rises not made 0 of 6. Forecast: inside.
+   written in place: 12 bytes of one NORMAL row, +0 B. NOT WRITTEN.
+   Cost 64.8 s, 283 MB (forecast 60 to 75 s, under 450 MB: inside).
+ The form's named weaknesses: 0.02 mm at the rim (a margin, not room); margin 0 at the teeth; 0.003 at line 10's front; the normal
+ of 5982 at 57.57 degrees from the rest's own surface; the toothpick's number -2.59 mm against the tip's -2.50.
+NOT READ: what the raised rim or the turned normal do in a still, at rest or in any other face; the seat; other ticks; the rough
+ head; the head's tests; the toothpick, the body, the room, the light; how any of it reads to the eye.
