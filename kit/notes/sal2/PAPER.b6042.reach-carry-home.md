@@ -1206,43 +1206,43 @@ PL_SEED=<n> PL_TIER=<tier> npx vitest run tests/zz.b6166.g.test.ts --project uni
 12.4, any skin 12.4, as the trial's print: held. Disk 1,631 MB before each run, each run's low 1,617. mm:
 | read | tier | night | the lift's line run | the lift in height | the hold as drawn: over its aim / flat off | any skin to the mesh (bone) | fingers to the mesh | points under the felt | the lowest drawn point over the felt (bone) | points in the metal's box, the deepest |
 |---|---|---|---|---|---|---|---|---|---|---|
-| R1 pinch, carrying 1 | rough | 3 | 0 | none | 8.5 / 27.3 | 0.6 (index_3_R) | 0.6 | 149 | -49.9 (little_3_R) | 10, 3.8 |
-| R1 pinch, carrying 1 | rough | 7 | 0 | none | -0.0 / 0.0 | 0.7 (index_3_R) | 0.7 | 123 | -52.1 (middle_3_R) | 2, 3.5 |
-| R1 pinch, carrying 1 | rough | 11 | 0 | none | -0.0 / 0.0 | 5.8 (hand_R) | 9.7 | 99 | -54.7 (middle_3_R) | 1, 3.5 |
-| R1 pinch, carrying 1 | rough | 12 | 0 | none | -0.0 / 0.0 | 5.9 (hand_R) | 12.0 | 115 | -56.7 (middle_3_R) | 1, 3.5 |
-| R1 pinch, carrying 1 | film | 3 | 0 | none | 8.5 / 27.3 | 0.3 (index_3_R) | 0.3 | 386 | -56.3 (ring_3_R) | 9, 5.3 |
-| R1 pinch, carrying 1 | film | 7 | 0 | none | -0.0 / 0.0 | 0.8 (hand_R) | 16.9 | 262 | -37.4 (little_3_R) | 3, 3.5 |
-| R1 pinch, carrying 1 | film | 11 | 0 | none | -0.0 / 0.0 | 0.8 (hand_R) | 16.4 | 273 | -35.1 (middle_3_R) | 3, 3.5 |
-| R1 pinch, carrying 1 | film | 12 | 0 | none | -0.0 / 0.0 | 0.8 (hand_R) | 15.4 | 235 | -37.9 (middle_3_R) | 3, 3.5 |
-| R2 flat, carrying 1 | rough | 3 | 0 | none | 8.5 / 27.3 | 0.6 (index_3_R) | 0.6 | 149 | -49.9 (little_3_R) | 10, 3.8 |
-| R2 flat, carrying 1 | rough | 7 | 0 | none | -0.0 / 0.0 | 0.7 (index_3_R) | 0.7 | 100 | -52.1 (middle_3_R) | 2, 3.5 |
-| R2 flat, carrying 1 | rough | 11 | 0 | none | -0.0 / 0.0 | 5.8 (hand_R) | 9.7 | 64 | -54.7 (middle_3_R) | 1, 3.5 |
-| R2 flat, carrying 1 | rough | 12 | 0 | none | -0.0 / 0.0 | 5.9 (hand_R) | 16.4 | 103 | -56.7 (middle_3_R) | 1, 3.5 |
-| R2 flat, carrying 1 | film | 3 | 0 | none | 8.5 / 27.3 | 0.3 (index_3_R) | 0.3 | 386 | -56.3 (ring_3_R) | 9, 5.3 |
-| R2 flat, carrying 1 | film | 7 | 0 | none | -0.0 / 0.0 | 0.8 (hand_R) | 16.9 | 191 | -37.4 (little_3_R) | 3, 3.5 |
-| R2 flat, carrying 1 | film | 11 | 0 | none | -0.0 / 0.0 | 0.8 (hand_R) | 16.4 | 202 | -30.5 (little_3_R) | 3, 3.5 |
-| R2 flat, carrying 1 | film | 12 | 0 | none | -0.0 / 0.0 | 0.8 (hand_R) | 15.4 | 162 | -29.6 (little_3_R) | 3, 3.5 |
-| R3 pinch, carrying 0 | rough | 3 | 1 | 32.7 | 41.2 / 17.5 | 6.9 (middle_3_R) | 6.9 | 0 | 2.6 (middle_3_R) | 0, 0.0 |
-| R3 pinch, carrying 0 | rough | 7 | 1 | 41.7 | 41.7 / 13.7 | 10.6 (ring_3_R) | 10.6 | 0 | 4.6 (middle_3_R) | 0, 0.0 |
-| R3 pinch, carrying 0 | rough | 11 | 1 | 41.7 | 41.7 / 14.6 | 10.8 (ring_3_R) | 10.8 | 0 | 4.7 (middle_3_R) | 0, 0.0 |
-| R3 pinch, carrying 0 | rough | 12 | 1 | 41.8 | 41.8 / 14.9 | 10.8 (ring_3_R) | 10.8 | 0 | 4.7 (middle_3_R) | 0, 0.0 |
-| R3 pinch, carrying 0 | film | 3 | 1 | 32.7 | 41.2 / 17.5 | 6.9 (middle_3_R) | 6.9 | 0 | 2.4 (middle_3_R) | 0, 0.0 |
-| R3 pinch, carrying 0 | film | 7 | 1 | 41.7 | 41.7 / 13.7 | 10.5 (ring_3_R) | 10.5 | 0 | 4.5 (middle_3_R) | 0, 0.0 |
-| R3 pinch, carrying 0 | film | 11 | 1 | 41.7 | 41.7 / 14.6 | 10.7 (ring_3_R) | 10.7 | 0 | 4.5 (middle_3_R) | 0, 0.0 |
-| R3 pinch, carrying 0 | film | 12 | 1 | 41.8 | 41.8 / 14.9 | 10.8 (ring_3_R) | 10.8 | 0 | 4.5 (middle_3_R) | 0, 0.0 |
+| read 1 pinch, carrying 1 | rough | 3 | 0 | none | 8.5 / 27.3 | 0.6 (index_3_R) | 0.6 | 149 | -49.9 (little_3_R) | 10, 3.8 |
+| read 1 pinch, carrying 1 | rough | 7 | 0 | none | -0.0 / 0.0 | 0.7 (index_3_R) | 0.7 | 123 | -52.1 (middle_3_R) | 2, 3.5 |
+| read 1 pinch, carrying 1 | rough | 11 | 0 | none | -0.0 / 0.0 | 5.8 (hand_R) | 9.7 | 99 | -54.7 (middle_3_R) | 1, 3.5 |
+| read 1 pinch, carrying 1 | rough | 12 | 0 | none | -0.0 / 0.0 | 5.9 (hand_R) | 12.0 | 115 | -56.7 (middle_3_R) | 1, 3.5 |
+| read 1 pinch, carrying 1 | film | 3 | 0 | none | 8.5 / 27.3 | 0.3 (index_3_R) | 0.3 | 386 | -56.3 (ring_3_R) | 9, 5.3 |
+| read 1 pinch, carrying 1 | film | 7 | 0 | none | -0.0 / 0.0 | 0.8 (hand_R) | 16.9 | 262 | -37.4 (little_3_R) | 3, 3.5 |
+| read 1 pinch, carrying 1 | film | 11 | 0 | none | -0.0 / 0.0 | 0.8 (hand_R) | 16.4 | 273 | -35.1 (middle_3_R) | 3, 3.5 |
+| read 1 pinch, carrying 1 | film | 12 | 0 | none | -0.0 / 0.0 | 0.8 (hand_R) | 15.4 | 235 | -37.9 (middle_3_R) | 3, 3.5 |
+| read 2 flat, carrying 1 | rough | 3 | 0 | none | 8.5 / 27.3 | 0.6 (index_3_R) | 0.6 | 149 | -49.9 (little_3_R) | 10, 3.8 |
+| read 2 flat, carrying 1 | rough | 7 | 0 | none | -0.0 / 0.0 | 0.7 (index_3_R) | 0.7 | 100 | -52.1 (middle_3_R) | 2, 3.5 |
+| read 2 flat, carrying 1 | rough | 11 | 0 | none | -0.0 / 0.0 | 5.8 (hand_R) | 9.7 | 64 | -54.7 (middle_3_R) | 1, 3.5 |
+| read 2 flat, carrying 1 | rough | 12 | 0 | none | -0.0 / 0.0 | 5.9 (hand_R) | 16.4 | 103 | -56.7 (middle_3_R) | 1, 3.5 |
+| read 2 flat, carrying 1 | film | 3 | 0 | none | 8.5 / 27.3 | 0.3 (index_3_R) | 0.3 | 386 | -56.3 (ring_3_R) | 9, 5.3 |
+| read 2 flat, carrying 1 | film | 7 | 0 | none | -0.0 / 0.0 | 0.8 (hand_R) | 16.9 | 191 | -37.4 (little_3_R) | 3, 3.5 |
+| read 2 flat, carrying 1 | film | 11 | 0 | none | -0.0 / 0.0 | 0.8 (hand_R) | 16.4 | 202 | -30.5 (little_3_R) | 3, 3.5 |
+| read 2 flat, carrying 1 | film | 12 | 0 | none | -0.0 / 0.0 | 0.8 (hand_R) | 15.4 | 162 | -29.6 (little_3_R) | 3, 3.5 |
+| read 3 pinch, carrying 0 | rough | 3 | 1 | 32.7 | 41.2 / 17.5 | 6.9 (middle_3_R) | 6.9 | 0 | 2.6 (middle_3_R) | 0, 0.0 |
+| read 3 pinch, carrying 0 | rough | 7 | 1 | 41.7 | 41.7 / 13.7 | 10.6 (ring_3_R) | 10.6 | 0 | 4.6 (middle_3_R) | 0, 0.0 |
+| read 3 pinch, carrying 0 | rough | 11 | 1 | 41.7 | 41.7 / 14.6 | 10.8 (ring_3_R) | 10.8 | 0 | 4.7 (middle_3_R) | 0, 0.0 |
+| read 3 pinch, carrying 0 | rough | 12 | 1 | 41.8 | 41.8 / 14.9 | 10.8 (ring_3_R) | 10.8 | 0 | 4.7 (middle_3_R) | 0, 0.0 |
+| read 3 pinch, carrying 0 | film | 3 | 1 | 32.7 | 41.2 / 17.5 | 6.9 (middle_3_R) | 6.9 | 0 | 2.4 (middle_3_R) | 0, 0.0 |
+| read 3 pinch, carrying 0 | film | 7 | 1 | 41.7 | 41.7 / 13.7 | 10.5 (ring_3_R) | 10.5 | 0 | 4.5 (middle_3_R) | 0, 0.0 |
+| read 3 pinch, carrying 0 | film | 11 | 1 | 41.7 | 41.7 / 14.6 | 10.7 (ring_3_R) | 10.7 | 0 | 4.5 (middle_3_R) | 0, 0.0 |
+| read 3 pinch, carrying 0 | film | 12 | 1 | 41.8 | 41.8 / 14.9 | 10.8 (ring_3_R) | 10.8 | 0 | 4.5 (middle_3_R) | 0, 0.0 |
 
-Forecast (WORDS section 6). HELD: every cell of R1 and R2; R3's lift (32.7, 41.7, 41.7, 41.8 in 18-36 and 25-45), 0 under the felt,
-the lowest point, 0 in the box, none under 5.0. MISSED: R3's any skin "25 to 55": it reads 6.9, 10.6, 10.8, 10.8 (the curled
+Forecast (WORDS section 6). HELD: every cell of read 1 and read 2; read 3's lift (32.7, 41.7, 41.7, 41.8 in 18-36 and 25-45), 0 under the felt,
+the lowest point, 0 in the box, none under 5.0. MISSED: read 3's any skin "25 to 55": it reads 6.9, 10.6, 10.8, 10.8 (the curled
 fingers' last bones stand over the mesh; I had reckoned the palm as the nearest).
 Against what the read would have to show (WORDS section 4):
-- (w1) the lift not run and the hold on its aim on nights 7, 11, 12: SHOWN by R1 and R2 (0.0 mm).
-- (w2) no skin point under the felt: NOT SHOWN. R1 99 to 149 points rough, 235 to 386 film; R2 64 to 149 and 162 to 386; the lowest
+- (w1) the lift not run and the hold on its aim on nights 7, 11, 12: SHOWN by read 1 and read 2 (0.0 mm).
+- (w2) no skin point under the felt: NOT SHOWN. read 1 99 to 149 points rough, 235 to 386 film; read 2 64 to 149 and 162 to 386; the lowest
   29.6 to 56.7 mm under the felt. By my words pushed before: carrying true is closed ON PAPER as a road through the plan alone.
 - (w3) under 5.0 mm on rough and film on nights 7, 11, 12: film SHOWN (0.8, the palm); rough NOT SHOWN on nights 11 and 12 (5.8, 5.9,
   the palm); rough night 7 reads 0.7 by a finger that is among the points under the felt or in the box.
 - (w4) night 3 under 5.0: reads 0.6 and 0.3, by index_3_R, with 9 to 10 points inside the metal's box (the deepest 3.8 and 5.3 mm) and
   149 and 386 under the felt. Not a touch a bar would take.
-- R3 (pinch, carrying 0): none of the four; the hold ends 41.2 to 41.8 mm over its aim.
+- read 3 (pinch, carrying 0): none of the four; the hold ends 41.2 to 41.8 mm over its aim.
 No read shows all four. No bars in words for a second trial are written from these reads.
 
 ### 26.4 What stands between the hand and the lead's bars (a) and (b), each with its number. RECKONED from the MEASURED numbers; nothing built
@@ -1250,9 +1250,140 @@ No read shows all four. No bars in words for a second trial are written from the
    ends 12.4 (flat) to 41.8 (pinch) mm over its aim; with carrying true there is no lift and the solve's fingers go 29.6 to 56.7 mm under the felt.
 2. The levelled hand stands rolled: the little finger's knuckle 21.7 mm under the middle finger's (WORDS section 3). The
    lowest tip is little_3_R in every run with a lift. Why it stands so: UNKNOWN, the next read.
-3. Rough at the aim reads 5.6 to 6.9 mm (home pose's hand, 24.2) and 5.8, 5.9 (R1, R2, nights 11, 12) by the palm, film 0.8 to 1.3:
+3. Rough at the aim reads 5.6 to 6.9 mm (home pose's hand, 24.2) and 5.8, 5.9 (read 1, read 2, nights 11, 12) by the palm, film 0.8 to 1.3:
    on rough the palm's points do not come under 5.0 at the aim.
 4. Night 3: the hold stops 8.5 mm over and 27.3 mm flat short of its aim before any lift, in all five forms read. Not a grip's.
+
+## 27. ADDED Dec 11, 2026 (B6173 (6)): THE ROLL of the levelled hand at the touch. A scratch read; no pose changed, no row turned, nothing named. No trial built
+Written 5:46 AM MT. Words and forecast pushed before any run: kit/notes/sal2/WORDS.b6173-6-roll-read.md (95ed6f52; the addendum dda5bd97).
+MEASURED by `PL_SEED=<n> PL_TIER=<tier> npx vitest run tests/zz.b6173.h.test.ts --project unit` on two forms, each + keysend.ts of
+7ed25e2f + the printing line of man.ts in the working tree alone, put back: AS IT STANDS (6a6963ec) and the closed FLAT GRIP trial
+(e78d7369). Nights 3, 7, 11, 12; rough and film; 16 runs 5:35 to 5:41 AM MT, then 4 by-part runs 5:43 to 5:44 AM MT (flat, nights 3,
+7); one control before (flat, rough, night 7). All 21 exit 0, 1 of 1 each; one process at a time; disk 1,630 MB before each, every
+run's low 1,616; tree at rest ff16c96a after. THE CHECK THAT NO POSE CHANGED: (m1), (l1), (l3) read as sections 25 and 26 on all
+sixteen (the three right-hand columns of the third table); the four by-part runs read (h1) to (h6) the same as the sixteen.
+Prints: kit/notes/sal2/prints/b6173/h/. Paper turns are of points after the pose is made; no bone is turned.
+
+### 27.1 What stands rolled, and why (was UNKNOWN in 26.4)
+| form | tier | night | knuckles' line, deg | wrist-knuckle line, deg | hold off line, mm | hold from straight under, deg | hold off the palm's straight-out, deg | heights: wrist / index_1 / middle_1 / little_1 / hold |
+|---|---|---|---|---|---|---|---|---|
+| stands | rough | 3 | -19.1 | 0.0 | 31.7 | -0.0 | 19.1 | 52.3 / 63.0 / 52.3 / 30.7 / 20.5 |
+| stands | rough | 7 | -18.9 | -0.6 | 31.7 | 0.2 | 19.1 | 44.5 / 53.9 / 43.3 / 22.0 / 12.0 |
+| stands | rough | 11 | -18.9 | -0.1 | 31.7 | 0.1 | 19.1 | 43.8 / 54.4 / 43.7 / 22.3 / 12.0 |
+| stands | rough | 12 | -19.0 | -0.0 | 31.7 | 0.1 | 19.1 | 43.8 / 54.5 / 43.7 / 22.2 / 12.0 |
+| stands | film | 3 | -19.1 | 0.0 | 31.7 | -0.0 | 19.1 | 52.3 / 63.0 / 52.3 / 30.7 / 20.5 |
+| stands | film | 7 | -18.9 | -0.6 | 31.7 | 0.2 | 19.1 | 44.5 / 53.9 / 43.3 / 22.0 / 12.0 |
+| stands | film | 11 | -18.9 | -0.1 | 31.7 | 0.1 | 19.1 | 43.8 / 54.4 / 43.7 / 22.3 / 12.0 |
+| stands | film | 12 | -19.0 | -0.0 | 31.7 | 0.1 | 19.1 | 43.8 / 54.5 / 43.7 / 22.2 / 12.0 |
+| flat | rough | 3 | -19.1 | -0.0 | 31.7 | -0.0 | 19.1 | 52.3 / 63.0 / 52.3 / 30.7 / 20.5 |
+| flat | rough | 7 | -19.1 | 0.0 | 31.7 | 0.0 | 19.1 | 43.7 / 54.5 / 43.7 / 22.2 / 12.0 |
+| flat | rough | 11 | -19.1 | 0.0 | 31.7 | 0.0 | 19.1 | 43.7 / 54.5 / 43.7 / 22.2 / 12.0 |
+| flat | rough | 12 | -19.1 | 0.0 | 31.7 | 0.0 | 19.1 | 43.7 / 54.5 / 43.7 / 22.2 / 12.0 |
+| flat | film | 3 | -19.1 | -0.0 | 31.7 | -0.0 | 19.1 | 52.3 / 63.0 / 52.3 / 30.7 / 20.5 |
+| flat | film | 7 | -19.1 | 0.0 | 31.7 | 0.0 | 19.1 | 43.7 / 54.5 / 43.7 / 22.2 / 12.0 |
+| flat | film | 11 | -19.1 | 0.0 | 31.7 | 0.0 | 19.1 | 43.7 / 54.5 / 43.7 / 22.2 / 12.0 |
+| flat | film | 12 | -19.1 | 0.0 | 31.7 | 0.0 | 19.1 | 43.7 / 54.5 / 43.7 / 22.2 / 12.0 |
+
+| form | tier | night | (h3) lowest tip, roll out | was | lowest probe, roll out | was | against 2.0 mm | as drawn: knuckles / line, deg |
+|---|---|---|---|---|---|---|---|---|
+| stands | rough | 3 | -1.6 (middle_3_R) | -19.3 (little_3_R) | 20.5 (the hold) | 5.1 (little_3_R) | a dip of 3.6 mm | -19.1 / 2.0 |
+| stands | rough | 7 | -11.6 (middle_3_R) | -28.8 (little_3_R) | 12.0 (the hold) | -4.2 (little_3_R) | a dip of 13.6 mm | -18.9 / 2.7 |
+| stands | rough | 11 | -23.1 (middle_3_R) | -37.5 (little_3_R) | 5.7 (middle_3_R) | -8.5 (little_3_R) | a dip of 25.1 mm | -18.9 / 4.2 |
+| stands | rough | 12 | -10.2 (middle_3_R) | -27.8 (little_3_R) | 12.0 (the hold) | -3.4 (little_3_R) | a dip of 12.2 mm | -18.9 / 3.1 |
+| stands | film | 3 | -1.6 (middle_3_R) | -19.3 (little_3_R) | 20.5 (the hold) | 5.1 (little_3_R) | a dip of 3.6 mm | -19.1 / 2.0 |
+| stands | film | 7 | -11.6 (middle_3_R) | -28.8 (little_3_R) | 12.0 (the hold) | -4.2 (little_3_R) | a dip of 13.6 mm | -18.9 / 2.7 |
+| stands | film | 11 | -23.1 (middle_3_R) | -37.5 (little_3_R) | 5.7 (middle_3_R) | -8.5 (little_3_R) | a dip of 25.1 mm | -18.9 / 4.2 |
+| stands | film | 12 | -10.2 (middle_3_R) | -27.8 (little_3_R) | 12.0 (the hold) | -3.4 (little_3_R) | a dip of 12.2 mm | -18.9 / 3.1 |
+| flat | rough | 3 | 9.8 (thumb_3_R) | -2.9 (little_3_R) | 20.5 (the hold) | 13.4 (little_3_R) | NO LIFT ASKED | -19.1 / 0.5 |
+| flat | rough | 7 | 1.3 (thumb_3_R) | -11.4 (little_3_R) | 12.0 (the hold) | 4.9 (little_3_R) | a dip of 0.7 mm | -19.0 / 1.4 |
+| flat | rough | 11 | 1.3 (thumb_3_R) | -11.4 (little_3_R) | 12.0 (the hold) | 4.9 (little_3_R) | a dip of 0.7 mm | -19.0 / 1.4 |
+| flat | rough | 12 | 1.3 (thumb_3_R) | -11.4 (little_3_R) | 12.0 (the hold) | 4.9 (little_3_R) | a dip of 0.7 mm | -19.0 / 1.4 |
+| flat | film | 3 | 9.8 (thumb_3_R) | -2.9 (little_3_R) | 20.5 (the hold) | 13.4 (little_3_R) | NO LIFT ASKED | -19.1 / 0.5 |
+| flat | film | 7 | 1.3 (thumb_3_R) | -11.4 (little_3_R) | 12.0 (the hold) | 4.9 (little_3_R) | a dip of 0.7 mm | -19.0 / 1.4 |
+| flat | film | 11 | 1.3 (thumb_3_R) | -11.4 (little_3_R) | 12.0 (the hold) | 4.9 (little_3_R) | a dip of 0.7 mm | -19.0 / 1.4 |
+| flat | film | 12 | 1.3 (thumb_3_R) | -11.4 (little_3_R) | 12.0 (the hold) | 4.9 (little_3_R) | a dip of 0.7 mm | -19.0 / 1.4 |
+
+| form | tier | night | (h5) roll out: any skin, mm | fingers | under the felt | lowest | in the box, deepest | (h6) roll in: any skin | under the felt | lowest | in the box, deepest | (m1) as drawn any skin | (l1) hold over aim / flat / tip | (l3) lift |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| stands | rough | 3 | 7.1 (hand_R) | 30.0 (ring_1_R) | 37 of 437 | -5.6 (middle_3_R) | 0, 0.0 | 6.9 (hand_R) | 68 | -21.6 (little_3_R) | 1, 3.4 | 28.6 (hand_R) | 8.5 / 27.3 / -19.3 | 20.7 |
+| stands | rough | 7 | 8.6 (hand_R) | 30.4 (ring_1_R) | 26 of 437 | -4.5 (thumb_3_R) | 0, 0.0 | 6.3 (hand_R) | 64 | -20.2 (little_3_R) | 1, 3.2 | 28.5 (hand_R) | 0.0 / 0.0 / -28.8 | 29.3 |
+| stands | rough | 11 | 7.7 (hand_R) | 29.5 (ring_1_R) | 79 of 437 | -11.9 (middle_3_R) | 0, 0.0 | 5.6 (hand_R) | 82 | -25.0 (little_3_R) | 1, 3.1 | 37.3 (hand_R) | 0.0 / 0.0 / -37.5 | 38.0 |
+| stands | rough | 12 | 8.1 (hand_R) | 30.6 (ring_1_R) | 18 of 437 | -4.2 (thumb_3_R) | 0, 0.0 | 5.7 (hand_R) | 59 | -19.5 (little_3_R) | 1, 3.2 | 27.5 (hand_R) | 0.0 / 0.0 / -27.8 | 28.2 |
+| stands | film | 3 | 4.2 (hand_R) | 28.8 (ring_1_R) | 76 of 1088 | -6.9 (middle_3_R) | 0, 0.0 | 1.2 (hand_R) | 141 | -21.6 (little_3_R) | 3, 3.4 | 28.6 (hand_R) | 8.5 / 27.3 / -19.3 | 20.7 |
+| stands | film | 7 | 4.1 (hand_R) | 29.1 (ring_1_R) | 51 of 1088 | -5.6 (thumb_3_R) | 0, 0.0 | 1.2 (hand_R) | 133 | -20.2 (little_3_R) | 3, 3.2 | 28.1 (hand_R) | 0.0 / 0.0 / -28.8 | 29.3 |
+| stands | film | 11 | 3.9 (hand_R) | 27.9 (ring_1_R) | 156 of 1088 | -12.3 (middle_3_R) | 0, 0.0 | 1.1 (hand_R) | 174 | -24.8 (little_3_R) | 2, 3.4 | 36.3 (hand_R) | 0.0 / 0.0 / -37.5 | 38.0 |
+| stands | film | 12 | 4.0 (hand_R) | 29.3 (ring_1_R) | 38 of 1088 | -5.2 (thumb_3_R) | 0, 0.0 | 1.3 (hand_R) | 126 | -19.5 (little_3_R) | 3, 3.2 | 26.9 (hand_R) | 0.0 / 0.0 / -27.8 | 28.2 |
+| flat | rough | 3 | 8.1 (hand_R) | 32.1 (ring_1_R) | 8 of 437 | -7.8 (thumb_3_R) | 0, 0.0 | 6.7 (hand_R) | 22 | -13.7 (little_3_R) | 1, 3.4 | 15.0 (hand_R) | 8.5 / 27.3 / -2.9 | 4.7 |
+| flat | rough | 7 | 8.5 (hand_R) | 32.7 (ring_1_R) | 8 of 437 | -7.1 (thumb_3_R) | 0, 0.0 | 5.8 (hand_R) | 22 | -11.9 (little_3_R) | 1, 3.4 | 12.4 (hand_R) | -0.0 / 0.0 / -11.4 | 12.4 |
+| flat | rough | 11 | 8.5 (hand_R) | 32.7 (ring_1_R) | 8 of 437 | -7.1 (thumb_3_R) | 0, 0.0 | 5.7 (hand_R) | 22 | -11.9 (little_3_R) | 1, 3.4 | 12.3 (hand_R) | -0.0 / 0.0 / -11.4 | 12.4 |
+| flat | rough | 12 | 8.5 (hand_R) | 32.7 (ring_1_R) | 8 of 437 | -7.1 (thumb_3_R) | 0, 0.0 | 5.8 (hand_R) | 22 | -11.9 (little_3_R) | 1, 3.4 | 12.4 (hand_R) | -0.0 / 0.0 / -11.4 | 12.4 |
+| flat | film | 3 | 4.4 (hand_R) | 31.3 (ring_1_R) | 24 of 1088 | -8.9 (thumb_3_R) | 0, 0.0 | 0.8 (hand_R) | 54 | -13.7 (little_3_R) | 3, 3.4 | 14.2 (hand_R) | 8.5 / 27.3 / -2.9 | 4.7 |
+| flat | film | 7 | 4.2 (hand_R) | 31.2 (thumb_1_R) | 20 of 1088 | -8.2 (thumb_3_R) | 0, 0.0 | 1.0 (hand_R) | 42 | -12.0 (little_3_R) | 3, 3.4 | 11.4 (hand_R) | -0.0 / 0.0 / -11.4 | 12.4 |
+| flat | film | 11 | 4.2 (hand_R) | 31.1 (thumb_1_R) | 20 of 1088 | -8.2 (thumb_3_R) | 0, 0.0 | 1.0 (hand_R) | 42 | -11.9 (little_3_R) | 3, 3.4 | 11.4 (hand_R) | -0.0 / 0.0 / -11.4 | 12.4 |
+| flat | film | 12 | 4.2 (hand_R) | 31.2 (thumb_1_R) | 20 of 1088 | -8.2 (thumb_3_R) | 0, 0.0 | 1.0 (hand_R) | 42 | -12.0 (little_3_R) | 3, 3.4 | 11.4 (hand_R) | -0.0 / 0.0 / -11.4 | 12.4 |
+
+- THE KNUCKLES' LINE (index_1_R to little_1_R, 99.1 mm) stands 18.9 to 19.1 degrees from level, the little finger's side lower, in
+  all sixteen. The wrist-to-middle-knuckle line stands 0.0 to 0.6 degrees from level before the lift.
+- THE HOLD stands 31.7 mm off that line and 0.0 to 0.2 degrees from straight under it: levelHand's aim (keys.ts) is kept whole,
+  the wrist's guard takes none of it.
+- The hold stands 19.1 degrees off the palm's own straight-out by the bones (square to that line and to the knuckles' line), about
+  that line, in all sixteen. So the roll IS that angle: levelHand turns the hand until the body's hold is straight under, and the
+  body's hold is not under the middle of the palm. RECKONED from the two numbers: 31.7 mm x sin 19.1 = 10.4 mm toward the little
+  finger's side. The hold's place is the body's (man.body.holds.R), not mine and not touched (B6166 (4)).
+
+### 27.2 The roll taken out ON PAPER (the hand's points turned about a line through the hold, the hold kept)
+- Before the lift, the lift's own lowest tip (35 mm along the last bone): flat form, nights 7, 11, 12: 1.3 mm over the felt
+  (thumb_3_R) where it was -11.4 (little_3_R), a dip of 0.7 mm against its 2.0; night 3: 9.8 where it was -2.9, no lift asked. As
+  it stands (now middle_3_R, was little_3_R): night 7 -11.6 where it was -28.8; night 11 -23.1 (-37.5); night 12 -10.2 (-27.8);
+  night 3 -1.6 (-19.3).
+- The drawn hand, the roll out, the hold on its aim, the pose kept, flat form, nights 7, 11, 12: any skin to the mesh 8.5 mm rough
+  (5.8 with the roll in), 4.2 film (1.0); points under the felt 8 of 437 rough (22), 20 of 1,088 film (42), the lowest -7.1 and
+  -8.2 mm, thumb_3_R (was little_3_R, -11.9); in the metal's box 0 (1 and 3).
+- BY PART (flat, nights 3 and 7):
+- flat, rough, night 3: hand 0 of 176 under, lowest 11.3, nearest 8.1; index 0 of 38 under, lowest 14.0, nearest 67.4; little 0 of 39 under, lowest 12.9, nearest 61.0; middle 0 of 40 under, lowest 12.4, nearest 60.1; ring 0 of 101 under, lowest 11.4, nearest 32.1; thumb 8 of 43 under, lowest -7.8, nearest 39.4
+  the roll in: hand 0 of 176 under, lowest 0.9, nearest 6.7; index 0 of 38 under, lowest 24.4, nearest 69.4; little 21 of 39 under, lowest -13.7, nearest 56.6; middle 0 of 40 under, lowest 9.8, nearest 58.0; ring 1 of 101 under, lowest -3.5, nearest 28.5; thumb 0 of 43 under, lowest 25.1, nearest 47.7
+  lowered on paper by 0 mm: any skin 8.1 (hand_R), under the felt 8 (0 not the thumb's; their lowest 11.3), in the box 0; 1 mm: any skin 7.1 (hand_R), under the felt 9 (0 not the thumb's; their lowest 10.3), in the box 0; 2 mm: any skin 6.1 (hand_R), under the felt 10 (0 not the thumb's; their lowest 9.3), in the box 0; 3 mm: any skin 5.2 (hand_R), under the felt 10 (0 not the thumb's; their lowest 8.3), in the box 0; 4 mm: any skin 4.2 (hand_R), under the felt 14 (0 not the thumb's; their lowest 7.3), in the box 0; 5 mm: any skin 3.2 (hand_R), under the felt 20 (0 not the thumb's; their lowest 6.3), in the box 0; 6 mm: any skin 2.2 (hand_R), under the felt 22 (0 not the thumb's; their lowest 5.3), in the box 2
+- flat, rough, night 7: hand 0 of 176 under, lowest 11.4, nearest 8.5; index 0 of 38 under, lowest 16.2, nearest 66.7; little 0 of 39 under, lowest 14.5, nearest 61.2; middle 0 of 40 under, lowest 14.7, nearest 61.0; ring 0 of 101 under, lowest 13.4, nearest 32.7; thumb 8 of 43 under, lowest -7.1, nearest 40.1
+  the roll in: hand 0 of 176 under, lowest 1.0, nearest 5.8; index 0 of 38 under, lowest 26.6, nearest 70.4; little 21 of 39 under, lowest -11.9, nearest 56.5; middle 0 of 40 under, lowest 12.1, nearest 58.7; ring 1 of 101 under, lowest -1.4, nearest 29.1; thumb 0 of 43 under, lowest 25.8, nearest 48.2
+  lowered on paper by 0 mm: any skin 8.5 (hand_R), under the felt 8 (0 not the thumb's; their lowest 11.4), in the box 0; 1 mm: any skin 7.5 (hand_R), under the felt 9 (0 not the thumb's; their lowest 10.4), in the box 0; 2 mm: any skin 6.6 (hand_R), under the felt 10 (0 not the thumb's; their lowest 9.4), in the box 0; 3 mm: any skin 5.6 (hand_R), under the felt 10 (0 not the thumb's; their lowest 8.4), in the box 0; 4 mm: any skin 4.7 (hand_R), under the felt 10 (0 not the thumb's; their lowest 7.4), in the box 0; 5 mm: any skin 3.8 (hand_R), under the felt 14 (0 not the thumb's; their lowest 6.4), in the box 0; 6 mm: any skin 2.9 (hand_R), under the felt 20 (0 not the thumb's; their lowest 5.4), in the box 1
+- flat, film, night 3: hand 0 of 390 under, lowest 9.2, nearest 4.4; index 0 of 109 under, lowest 12.9, nearest 45.2; little 0 of 109 under, lowest 11.9, nearest 45.6; middle 0 of 109 under, lowest 11.3, nearest 35.2; ring 0 of 262 under, lowest 10.3, nearest 31.3; thumb 24 of 109 under, lowest -8.9, nearest 31.8
+  the roll in: hand 1 of 390 under, lowest -0.5, nearest 0.8; index 0 of 109 under, lowest 24.3, nearest 50.3; little 47 of 109 under, lowest -13.7, nearest 40.3; middle 0 of 109 under, lowest 9.7, nearest 34.8; ring 6 of 262 under, lowest -3.5, nearest 28.3; thumb 0 of 109 under, lowest 24.5, nearest 39.0
+  lowered on paper by 0 mm: any skin 4.4 (hand_R), under the felt 24 (0 not the thumb's; their lowest 9.2), in the box 0; 1 mm: any skin 3.4 (hand_R), under the felt 25 (0 not the thumb's; their lowest 8.2), in the box 0; 2 mm: any skin 2.4 (hand_R), under the felt 25 (0 not the thumb's; their lowest 7.2), in the box 0; 3 mm: any skin 1.4 (hand_R), under the felt 26 (0 not the thumb's; their lowest 6.2), in the box 0; 4 mm: any skin 0.4 (hand_R), under the felt 30 (0 not the thumb's; their lowest 5.2), in the box 1; 5 mm: any skin 0.5 (hand_R), under the felt 39 (0 not the thumb's; their lowest 4.2), in the box 3; 6 mm: any skin 0.0 (hand_R), under the felt 41 (0 not the thumb's; their lowest 3.2), in the box 8
+- flat, film, night 7: hand 0 of 390 under, lowest 8.8, nearest 4.2; index 0 of 109 under, lowest 15.1, nearest 45.0; little 0 of 109 under, lowest 13.6, nearest 45.7; middle 0 of 109 under, lowest 13.5, nearest 36.2; ring 0 of 262 under, lowest 12.3, nearest 31.8; thumb 20 of 109 under, lowest -8.2, nearest 31.2
+  the roll in: hand 1 of 390 under, lowest -0.4, nearest 1.0; index 0 of 109 under, lowest 26.5, nearest 50.1; little 39 of 109 under, lowest -12.0, nearest 40.2; middle 0 of 109 under, lowest 12.0, nearest 35.6; ring 2 of 262 under, lowest -1.5, nearest 28.6; thumb 0 of 109 under, lowest 25.2, nearest 38.5
+  lowered on paper by 0 mm: any skin 4.2 (hand_R), under the felt 20 (0 not the thumb's; their lowest 8.8), in the box 0; 1 mm: any skin 3.2 (hand_R), under the felt 24 (0 not the thumb's; their lowest 7.8), in the box 0; 2 mm: any skin 2.2 (hand_R), under the felt 25 (0 not the thumb's; their lowest 6.8), in the box 0; 3 mm: any skin 1.2 (hand_R), under the felt 25 (0 not the thumb's; their lowest 5.8), in the box 0; 4 mm: any skin 0.2 (hand_R), under the felt 26 (0 not the thumb's; their lowest 4.8), in the box 1; 5 mm: any skin 0.4 (hand_R), under the felt 32 (0 not the thumb's; their lowest 3.8), in the box 4; 6 mm: any skin 0.2 (hand_R), under the felt 39 (0 not the thumb's; their lowest 2.8), in the box 7
+  So with the roll out every point under the felt is the thumb's (8 of 8 rough, 20 and 24 of the film's); the four fingers stand
+  10.3 to 16.2 mm over the felt and the palm 8.8 to 11.4. With the roll in they are the little finger's (21 of 22 rough; 39 of 42
+  and 47 of 54 film), the ring's and one palm point on film; the thumb's none.
+- LOWERED ON PAPER: rough any skin goes under 5.0 mm at 4 mm (4.7 night 7, 4.2 night 3; 5.6 and 5.2 at 3 mm); film is under
+  at 0 mm. Points under the felt that are not the thumb's: 0 at every step to 6 mm. In the metal's box (a count, no bar): rough 0
+  to 5 mm; film 0 to 3 mm, 1 at 4 mm.
+
+### 27.3 Against the words pushed before the run
+- (x1) the knuckles' line 15 degrees or more on all sixteen and the hold within 3 degrees of straight under: SHOWN.
+- (x2) the roll out, the flat form's lift not asked or a dip under 3 mm on nights 7, 11, 12: SHOWN (0.7 mm).
+- (x3) flat, nights 7, 11, 12, the hold on its aim: 0 points under the felt and any skin under 5.0 mm on rough and film: NOT SHOWN.
+  8 rough and 20 film points under the felt (the thumb's); rough 8.5 mm.
+- The addendum's ask (some drop of 0 to 6 mm with any skin under 5.0 mm on both tiers, 0 points under the felt that are not the
+  thumb's, 0 in the box): NOT SHOWN at the whole-mm steps read: rough is under 5.0 first at 4 mm, and at 4 mm film has 1 point
+  in the box. Between 3 and 4 mm: UNKNOWN (not read).
+FORECAST MISSES, mine: the knuckles' line "20 to 40 degrees": it reads 18.9 to 19.1. As it stands, points under the felt at (h5),
+nights 7 and 12, "rough 30 to 90, film 70 to 190": 26 and 18 rough, 51 and 38 film. Film any skin at (h5) "0.5 to 4": 4.1 to 4.4
+in six of the eight film runs. By part: the fingers' lowest "0 to 8 mm over": 10.3 to 16.2; the palm's lowest "over 10": 8.8 and 9.2 on film;
+"in the box 0 through 6 mm": 1 at 6 mm rough, 1 at 4 mm film; (h8) "the palm's little side": 0 palm points on rough, 1 on film.
+HELD: every other line of the two forecasts.
+
+### 27.4 What this leaves, in my words (RECKONED; nothing built)
+1. Why the level hand stands rolled is no longer UNKNOWN: 19.1 degrees, levelHand's own aim at the body's hold (27.1).
+2. A hand level across the knuckles, under the flat grip, does not carry bars (a) and (b) by itself: the thumb stands 7.1 to 8.9
+   mm under the felt at the aim, and the rough palm stands 8.1 to 8.5 mm off the mesh until the hand is 4 mm lower, where the
+   thumb's points are 10 to 14 rough and 26 to 30 film. The thumb's curl under a grip with carrying false is serve.ts's
+   (GRIP_BASE_CURLS, 1117; 2449 to 2451): not mine, named here, it waits for the lead's word (B6130 (5)).
+3. NIGHT 3 stays apart: its hold stands 8.5 mm over and 27.3 mm flat off its aim in every form (the reach, not a grip's). Every
+   paper read above moves the hand to the aim; no grip in keys.ts alone does that on night 3. So under B6166 (4)'s bar (a) "on all
+   eight" I forecast a miss on night 3 for ANY second trial in keys.ts alone, and I write no bars for one.
+4. UNKNOWN: what the real solve does with a level-across aim (the arm, the wrist's guard, the lift); the points between whole-mm
+   steps; skin to the surface (points only); other nights.
 
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
@@ -1282,6 +1413,9 @@ W1 to W3, T1 to T3, S1 to S6), the lean's change, the tenth way (17.3; B6084 (3)
 (22.4; proposed, not written as a row; read as a PRINT, 23.2, B6144 (3)); Y1 and Y3 CLOSED TO ME (headdrawn.ts is not mine; B6144 (4)); Y2 written again for man.ts alone (23.3), not built. No bar moved; no row changed, reworded,
 skipped or loosened.
 THE REACH: NOT MET BY NAME on all four nights (B6139 (3)); the 8 mm bar stands as it is until the lead rules on section 22.4.
+ADDED Dec 11 (section 27, B6173 (6)): why the levelled hand stands rolled is MEASURED (19.1 degrees: levelHand's aim at the body's hold,
+27.1); the roll taken out on paper does not carry bars (a) and (b) (the thumb under the felt, 27.2). NOT BUILT: any second trial; a
+level-across aim in keys.ts; any change of the thumb's curl (serve.ts, not mine).
 UNKNOWN BY NAME, added Dec 11 (section 22): which skin of his right hand is the lowest in the trial; what of the keys' drawn shape
 the keys' place is; whom Sal looks at on night 3; whether body-wholestep's two reds of night 3 stand on the unmended join without
 the trial; what row (k) reads today; whose file built/headdrawn.ts is.
