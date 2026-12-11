@@ -25,7 +25,7 @@ five orders: the rows of the list his papers call clear in 9 of 9 draws for the 
 | dice | 20 | 1 to 13 | 1, 2, 5, 6, 9, 12, 13 | 4, 5, 10, 13 |
 | bottle rocket | 8 | 1 to 4 | none | 1, 2, 3, 4 |
 
-What the two papers do NOT hold: any call for the other 12 orders that have a list; any call for the 26 rows
+What the two papers do NOT hold: any call for the other 12 orders that have a list; any call for the 24 rows
 that were not free on his night (flare 6 to 11, quarters 9 to 12 and 14 to 16, dice 14 to 20, rocket 5 to 8);
 which thing stood in the way at a row, so they cannot tell a thing that stands from one that moves (the
 table's dice, the keys, a roll); any number in mm; any night but night.later seed 1987 with nothing bought
@@ -78,9 +78,11 @@ and does not in the trial's.
   right hand, every called row clear for the left).
 - 2 of the 43 bottle reads (darts rows 1 and 4, left hand) are called clear by the asked dart's paper.
 - Rows of mine I forecast red, on both: tests/table.serve.places "on T's table the first place is the place the
-  whole search finds" for quarters and dice (2 rows). Under E alone: the flare's row "the first place leaves
+  whole search finds" for quarters and dice (2 rows). With E under the order alone: the flare's row "the first place leaves
   each order named beside it a felt place ..." (1 row; the maker's own words say the rocket finds no felt
   place with the flare aslant at (200, 160)). In tests/table.serve.promises, table.bought.spread, table.serve.arcs,
   table.floor-places and table.rideover, which read the lists or the choice: 0 to 6 rows more, which I cannot
   name beforehand. Every other file of the group: as on e6404835.
 - Time: the group about 12.5 minutes each, read one after the other, nothing beside.
+
+Set right before the build: the rows with no call are 24 (6, 7, 7 and 4), not 26 as first written here.
