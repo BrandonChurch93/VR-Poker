@@ -1,0 +1,8 @@
+rough as_it_stands left    cuff 48.8 | sleeve 48.0 | cuff over sleeve 1.017 | rim 1.211 = 59.1 | last 3 px 0.757 = 36.9 | least by the rows 45.9 | greatest 53.7
+rough as_it_stands right   cuff 49.1 | sleeve 51.8 | cuff over sleeve 0.948 | rim 1.232 = 60.5 | last 3 px 0.777 = 38.2 | least by the rows 44.7 | greatest 53.5
+rough h232 left            cuff 43.8 | sleeve 47.9 | cuff over sleeve 0.914 | rim 1.344 = 58.9 | last 3 px 0.837 = 36.7 | least by the rows 40.3 | greatest 47.7
+rough h232 right           cuff 43.5 | sleeve 52.0 | cuff over sleeve 0.837 | rim 1.388 = 60.4 | last 3 px 0.885 = 38.5 | least by the rows 39.6 | greatest 46.1
+rough h212 left            cuff 43.6 | sleeve 48.0 | cuff over sleeve 0.908 | rim 1.350 = 58.9 | last 3 px 0.840 = 36.6 | least by the rows 38.4 | greatest 48.0
+rough h212 right           cuff 43.1 | sleeve 51.9 | cuff over sleeve 0.830 | rim 1.403 = 60.5 | last 3 px 0.890 = 38.4 | least by the rows 38.8 | greatest 46.1
+rough h202 left            cuff 43.3 | sleeve 48.0 | cuff over sleeve 0.902 | rim 1.365 = 59.1 | last 3 px 0.850 = 36.8 | least by the rows 38.1 | greatest 48.1
+rough h202 right           cuff 43.0 | sleeve 52.1 | cuff over sleeve 0.825 | rim 1.407 = 60.5 | last 3 px 0.893 = 38.4 | least by the rows 38.3 | greatest 46.0

@@ -1,0 +1,4 @@
+rough as_it_stands right: rim 1.26; row at 20 px: lowest 0.91 at +4 px; under 0.95 over 1 px (0.004 W, 0.3 mm); row at 34 px: lowest 0.91 at +1 px; under 0.95 over 2 px (0.009 W, 0.6 mm)
+rough h212 right: rim 1.37; row at 20 px: lowest 0.66 at +0 px; under 0.95 over 8 px (0.036 W, 2.5 mm); row at 34 px: lowest 0.65 at +0 px; under 0.95 over 6 px (0.027 W, 1.8 mm)
+rough as_it_stands right: row at 20 px: hem's side 0.96 (2, 3 px off), 1.05 (4, 5); far side 1.02, 0.96; on the line 1.02; row at 34 px: hem's side 0.94 (2, 3 px off), 1.02 (4, 5); far side 1.02, 0.98; on the line 0.94
+rough h212 right: row at 20 px: hem's side 0.83 (2, 3 px off), 1.07 (4, 5); far side 0.91, 1.02; on the line 0.66; row at 34 px: hem's side 0.83 (2, 3 px off), 1.05 (4, 5); far side 0.92, 1.04; on the line 0.65

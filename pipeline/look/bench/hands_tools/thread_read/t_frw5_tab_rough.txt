@@ -1,0 +1,21 @@
+| the thread | cuff | span over box, thread left out | lowest line by the first, second row | where, px off the row | under 0.95 over, W | on the row's line | hem's side, 2 and 3 px off | far side |
+|---|---|---|---|---|---|---|---|---|
+| no dark (stands, this run) | right | 0.998 | 0.90, 0.94 | +3, +1 | 0.004, 0.013 | 1.04, 0.94 | 0.94, 0.96 | 0.96, 1.06 |
+| no dark (stands, this run) | left | 0.992 | 0.90, 0.91 | +5, -1 | 0.009, 0.009 | 1.08, 0.93 | 1.00, 0.99 | 1.03, 1.02 |
+| dark, half 0.00232 | right | 0.945 | 0.71, 0.71 | -2, -1 | 0.031, 0.027 | 0.80, 0.72 | 0.78, 0.86 | 0.88, 0.96 |
+| dark, half 0.00232 | left | 0.941 | 0.68, 0.77 | -1, -1 | 0.040, 0.036 | 0.78, 0.82 | 0.85, 0.85 | 0.88, 0.94 |
+| dark, half 0.00212 | right | 0.941 | 0.70, 0.69 | -2, -1 | 0.031, 0.027 | 0.79, 0.71 | 0.77, 0.86 | 0.88, 0.95 |
+| dark, half 0.00212 | left | 0.937 | 0.67, 0.76 | -1, -1 | 0.040, 0.036 | 0.76, 0.82 | 0.84, 0.85 | 0.87, 0.92 |
+| dark, half 0.00202 | right | 0.939 | 0.69, 0.69 | -2, -1 | 0.031, 0.027 | 0.79, 0.70 | 0.76, 0.86 | 0.88, 0.94 |
+| dark, half 0.00202 | left | 0.935 | 0.66, 0.75 | -1, -1 | 0.040, 0.036 | 0.76, 0.81 | 0.84, 0.85 | 0.87, 0.92 |
+
+| the thread | cuff | the tool's span over box (thread and all) | the band tool's control by the box (NOT the bar's tool) | (T1) and r/g by the bar's own tool, and what it calls outside | thread over cloth, thread left out: box, span | the cuff's median, steps of 255 | rim over the cuff = steps | last 3 px over the cuff = steps |
+|---|---|---|---|---|---|---|---|---|
+| no dark (stands, this run) | right | 1.033 | 1.394 | 1.392, 1.387, none | 1.476, 1.489 | 49.1 | 1.232 = 60.5 | 0.777 = 38.2 |
+| no dark (stands, this run) | left | 1.025 | 1.413 | 1.427, 1.367, none | 1.505, 1.530 | 48.8 | 1.211 = 59.1 | 0.757 = 36.9 |
+| dark, half 0.00232 | right | 0.983 | 1.514 | 1.515, 1.393, none | 1.595, 1.713 | 43.5 | 1.388 = 60.4 | 0.885 = 38.5 |
+| dark, half 0.00232 | left | 0.976 | 1.558 | 1.516, 1.397, none | 1.610, 1.774 | 43.8 | 1.344 = 58.9 | 0.837 = 36.7 |
+| dark, half 0.00212 | right | 0.981 | 1.496 | 1.507, 1.397, none | 1.573, 1.704 | 43.1 | 1.403 = 60.5 | 0.890 = 38.4 |
+| dark, half 0.00212 | left | 0.974 | 1.540 | 1.517, 1.379, none | 1.592, 1.788 | 43.6 | 1.350 = 58.9 | 0.840 = 36.6 |
+| dark, half 0.00202 | right | 0.983 | 1.504 | 1.500, 1.400, none | 1.550, 1.730 | 43.0 | 1.407 = 60.5 | 0.893 = 38.4 |
+| dark, half 0.00202 | left | 0.956 | 1.540 | 1.544, 1.379, none | 1.592, 1.772 | 43.3 | 1.365 = 59.1 | 0.850 = 36.8 |

@@ -1,0 +1,5 @@
+720c720,721
+<     STITCH_HALF = 0.00232        # a row's width at half its height is 1.824 of this: 0.0042 of v, 0.023 of the cuff
+---
+>     # reads only (frw5_build.py): the row's half width from the environment. 0.00232, or nothing given, is frw3_build.py's picture, texel for texel.
+>     STITCH_HALF = float(os.environ.get("HANDS_STITCH_HALF", "0.00232"))

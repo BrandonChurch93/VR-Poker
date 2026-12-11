@@ -1,0 +1,3 @@
+the same draw twice (as it stands against after_all_back.png): 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0
+this run's as it stands against the still of prjf.sh at this frame: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0
+px changed, h212 against as it stands: 2720x1530 px: differ at all 8967; by a step over 8 of 255: 3233; their box: x 1199 to 1673, y 735 to 1178; the

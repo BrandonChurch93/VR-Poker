@@ -1,0 +1,4 @@
+right, whole|1502.5,1190.7;1527.7,1168.2;1551.7,1153.1;1576.9,1137.6;1603.1,1131.6;1628.6,1130.3;1652.5,1126.4;1678.1,1132.2
+# right: mesh right_hand, 59 corners on the hem's ring; points lie 0.3 to 8.6 px from their nearest ring corner at 400; moved by 107.2 to 127.1 px; x order kept: True
+left, whole|1188.3,777.5;1209.0,765.5;1221.1,760.9;1238.5,759.1;1255.1,765.8;1270.6,773.4;1288.0,788.8;1295.3,815.1
+# left: mesh left_hand, 58 corners on the hem's ring; points lie 2.2 to 9.6 px from their nearest ring corner at 400; moved by 451.9 to 488.8 px; x order kept: True

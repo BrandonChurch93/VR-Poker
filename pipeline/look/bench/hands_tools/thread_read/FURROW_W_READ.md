@@ -74,18 +74,232 @@ against the first run's 0 px. Changed against 0.0044: 17,813 texels (0.0040), 19
 |---|---|---|---|---|---|---|
 | bell 0.0044 (read before) | right | 0.71, 0.71 | - | 0.031, 0.027 | 0.945 | 1.515 |
 | bell 0.0044 (read before) | left | 0.68, 0.77 | - | 0.040, 0.036 | 0.941 | 1.516 |
-| bell 0.0040 | right | 0.74, 0.73 | -2, 0 | 0.031, 0.022 | 0.953 OUT | 1.500 |
-| bell 0.0040 | left | 0.72, 0.78 | -1, -1 | 0.040 OUT, 0.031 | 0.948 | 1.523 |
-| bell 0.0036 | right | 0.77, 0.75 | -2, 0 | 0.018, 0.022 | 0.960 OUT | 1.482 |
-| bell 0.0036 | left | 0.73, 0.80 | -1, -1 | 0.040 OUT, 0.027 | 0.955 OUT | 1.475 |
+| bell 0.0040 | right | 0.74, 0.73 | -2, 0 | 0.031, 0.022 | 0.953 OUT | 1.489 |
+| bell 0.0040 | left | 0.72, 0.78 | -1, -1 | 0.040 OUT, 0.031 | 0.948 | 1.488 |
+| bell 0.0036 | right | 0.77, 0.75 | -2, 0 | 0.018, 0.022 | 0.960 OUT | 1.479 |
+| bell 0.0036 | left | 0.73, 0.80 | -1, -1 | 0.040 OUT, 0.027 | 0.955 OUT | 1.506 |
 
 Against the forecast, line by line: (RF1) rose by 0.01 to 0.04 at each narrowing (forecast 0.01 to 0.03: missed on the
 left's first row, 0.68 to 0.72); all stay inside. (RF4) rose by 0.007 to 0.008 at each narrowing (forecast 0.003 to
-0.006: missed, and the right leaves the bar at 0.0040 already). (T1) fell by 0.015 and 0.018 on the right; on the left
-it rose 0.007 and then fell 0.048 (forecast a fall of 0.00 to 0.02: missed on the left); all inside. (RF2) inside.
+0.006: missed, and the right leaves the bar at 0.0040 already). (T1) by the bar's own tool fell 0.026 and then 0.010 on the right; on the left it
+fell 0.028 and then rose 0.018 (forecast a fall of 0.00 to 0.02: missed at the first narrowing on both cuffs and on the
+left at the second); all inside. [MENDED 22:32: the table's (T1) column and this line first held 1.500, 1.523, 1.482
+and 1.475, which are the band tool's control by the box, not the bar's tool; the same slip as at 9:44 PM MT. The bar's
+own numbers are in t_frw4_t2_rough.txt and stand in the table now. frw5_tab.py names the two apart from here on.] (RF2) inside.
 (RF3): the right's first row fell 3 px at 0.0036 (forecast 0 or 1 px: missed); the left's second row fell 1 px at each;
 the left's first row did NOT fall (forecast 0.036: missed). Why it did not, from the print's own lines: on the left cuff as
 it stands the cloth 4 and 5 px to the far side of the first row is already at 0.940 and 0.903 of the box's cloth; with the
 dark the run under 0.95 goes from 3 px before the row through those two lines (9 px), and the line between them reads
 0.925 (0.0040) and 0.945 (0.0036). The row's ninth pixel is the standing cloth's own dark, not the bell's width.
 Way 3 does not mend (RF3)'s row and costs (RF4): red, not offered.
+
+## The thread narrower by what the shoulders add: words and forecast, written 22:26 MT before any picture of it was made
+
+The way, on paper: the standing width row reads the thread and the dark's two shoulders as one hill. The copies' limit
+(0.019 to 0.028) is the copies' own hill. To have a dark through the row's line and stay inside it, the thread's own half
+width (STITCH_HALF, 0.00232 of v, whose hill is 1.824 of it) comes down by what the shoulders add. frw5_build.py is
+frw3_build.py with that one number read from the environment (HANDS_STITCH_HALF); frw5_build.patch is the whole change.
+It moves the thread's mask, which the other pictures of the cloth read too (the roughness and any that take the mask).
+
+Read in two parts. First on the pictures alone, no draw: every sheet row (sheet_rows_run.sh) at 0.00232 (control: the
+former picture back, 0 texels), 0.00212, 0.00202 and 0.00192, rough at depth 0.65 with no share, film at depth 0.80 with
+share 0.15, bell 0.0044. Then on the page, frame 400, both tiers, for the two widest that pass the sheet rows:
+(RF1) to (RF5) and the hem's steps, by the same tools.
+
+Forecast:
+- Sheet, near twin's width (now 0.0296 rough, 0.0300 film): the hill of the thread alone falls 0.0099 for each 0.001
+  of half width, but the shoulder grows as the thread's edge moves in under the bell, so less than that:
+  0.00212: rough 0.0278 to 0.0286, film 0.0282 to 0.0290; 0.00202: rough 0.0268 to 0.0278, film 0.0272 to 0.0282;
+  0.00192: rough 0.0258 to 0.0270, film 0.0262 to 0.0274. No row under the least limit 0.019. No other sheet line fails.
+- Page: (RF1) lowest falls by 0.00 to 0.03 (more of the dark cloth shows); (RF3) run rises by 0 or 1 px (so the rows at
+  0.036 may leave the bar at 0.040); (RF4) span falls by 0.002 to 0.008; (T1) falls by 0.00 to 0.04; (T2) unchanged
+  within 0.01 of r/g.
+
+### Read, part one: the sheet's rows on the pictures alone (22:28 MT; t_sheet_rows_h.txt)
+
+Controls: 0.00232 by name against the former picture: 0 texels of 983,040 (rough) and 0 of 1,048,576 (film).
+What the number moves beside the colour (files that differ from 0.00232's by cmp): film denim_normal.png and
+denim_rough.png; rough rough_sheet_normal.png and rough_sheet_orm.png (and the tiles they are made from).
+
+| the row's half width, with the dark (rough 0.65; film 0.80 share 0.15) | film: wrist, near, far | rough: wrist, near, far | sheet rows failed of 12 |
+|---|---|---|---|
+| 0.00232 (as before) | 0.0281 0.0300 0.0293 OVER | 0.0275 0.0296 0.0275 OVER | 4 |
+| 0.00212 | 0.0256 0.0275 0.0276 inside | 0.0251 0.0270 0.0257 inside | 0 |
+| 0.00202 | 0.0243 0.0260 0.0268 inside | 0.0240 0.0260 0.0252 inside | 0 |
+| 0.00192 | 0.0233 0.0248 0.0261 inside | 0.0230 0.0251 0.0249 inside | 0 |
+
+Against the forecast: MISSED on the near twin at every step, and to the low side (0.00212: 0.0270 rough against 0.0278
+to 0.0286 forecast, 0.0275 film against 0.0282 to 0.0290). The hill falls by more than the thread's own share: I had
+the shoulder growing as the thread narrows and it does not by this measure. "No row under 0.019" and "no other line
+fails" held. So by the sheet's rows 0.00212 is enough, with 0.0005 (film) to 0.0010 (rough) to spare under 0.028.
+
+Limit of part two, said before it is drawn: the page's feeder puts in the COLOUR picture alone. The thread's relief and
+its roughness stay at the standing width (0.00232) under a colour at 0.00212 or 0.00202. A build would move all three.
+So part two reads less than a build would, and is said so with its numbers.
+
+## Way 3 on the page, film tier (read 22:32 MT; t_frw4_film.txt, t_frw4_tab_film.txt, t_frw4_t2_film.txt, t_sheet_rows_w.txt)
+
+Controls: 0.0044 by name against the former picture 0 texels of 1,048,576; the same draw twice 0 px; this run's as it
+stands against the first run's 0 px. Changed against 0.0044: 51,932 texels (0.0040), 56,088 (0.0036).
+
+| film, depth 0.80, share 0.15 | cuff | (RF1) lowest, first and second row | (RF2) px off | (RF3) run under 0.95, W | (RF4) span over box | (T1) by the bar's own tool | sheet's width, near twin |
+|---|---|---|---|---|---|---|---|
+| bell 0.0044 (read before) | right | 0.70, 0.73 | - | 0.036, 0.031 | 0.937 | 1.399 | 0.0300 OVER |
+| bell 0.0044 (read before) | left | 0.69, 0.75 | - | 0.040 OUT, 0.031 | 0.931 | 1.508 | 0.0300 OVER |
+| bell 0.0040 | right | 0.72, 0.74 | 0, 0 | 0.036, 0.031 | 0.947 | 1.395 | 0.0296 OVER |
+| bell 0.0040 | left | 0.71, 0.79 | 0, -2 | 0.036, 0.031 | 0.941 | 1.508 | 0.0296 OVER |
+| bell 0.0036 | right | 0.76, 0.81 | 0, -1 | 0.036, 0.031 | 0.957 OUT | 1.367 OUT | 0.0291 OVER |
+| bell 0.0036 | left | 0.75, 0.81 | 0, -2 | 0.031, 0.031 | 0.950 | 1.473 | 0.0291 OVER |
+
+Against the forecast: (RF3) on the left's first row fell to 0.036 at 0.0040 (forecast 0.036: held, on film). (RF1) rose
+0.01 to 0.07 at each narrowing (forecast 0.01 to 0.03: missed on four of the eight steps, 0.04 three times and 0.07 on the
+right's second row at 0.0036, 0.74 to 0.81); all inside, two on the bar's edge at 0.81. (RF4) rose 0.010 and then 0.009 to 0.010 (forecast 0.003 to 0.006: missed), and
+the right leaves the bar at 0.0036. (T1) fell 0.004 and 0.000 at 0.0040 (held), then 0.028 and 0.035 at 0.0036 (missed),
+and the right falls under the bar there (1.367 against 1.37). The sheet's width falls 0.0004 and 0.0005 (forecast: under
+0.001, then 0.001 to 0.002: held at 0.0040, short at 0.0036) and stays over 0.028.
+
+So on film alone the bell at 0.0040 puts (RF1) to (RF4) and (T1) inside on both cuffs, on the page; the sheet's standing
+width row still fails with it, and on rough it leaves (RF3) and (RF4) outside. Way 3 by itself: red, not offered.
+
+### Read, part two on the page, rough tier (22:35 MT; t_frw5_rough.txt, t_frw5_tab_rough.txt, t_frw5_t2_rough.txt)
+
+Controls, all 0 px: the same draw twice; this run's as it stands against the first run's; this run's still of the
+0.00232 picture against the former still of the same picture. Changed against 0.00232: 7,516 px (0.00212), 8,055 (0.00202).
+Rough, depth 0.65, no share, bell 0.0044; the colour picture alone fed.
+
+| the row's half width | cuff | (RF1) lowest, first and second row | (RF2) px off | (RF3) run under 0.95, W | (RF4) span over box | (T1), r/g by the bar's own tool | rim, last 3 px in steps (stands: 60.5, 38.2 right; 59.1, 36.9 left) |
+|---|---|---|---|---|---|---|---|
+| 0.00232 | right | 0.71, 0.71 | -2, -1 | 0.031, 0.027 | 0.945 | 1.515, 1.393 | 60.4, 38.5 |
+| 0.00232 | left | 0.68, 0.77 | -1, -1 | 0.040 OUT, 0.036 | 0.941 | 1.516, 1.397 | 58.9, 36.7 |
+| 0.00212 | right | 0.70, 0.69 | -2, -1 | 0.031, 0.027 | 0.941 | 1.507, 1.397 | 60.5, 38.4 |
+| 0.00212 | left | 0.67, 0.76 | -1, -1 | 0.040 OUT, 0.036 | 0.937 | 1.517, 1.379 | 58.9, 36.6 |
+| 0.00202 | right | 0.69, 0.69 | -2, -1 | 0.031, 0.027 | 0.939 | 1.500, 1.400 | 60.5, 38.4 |
+| 0.00202 | left | 0.66, 0.75 | -1, -1 | 0.040 OUT, 0.036 | 0.935 | 1.544, 1.379 | 59.1, 36.8 |
+
+Against the forecast: (RF1) fell 0.01 to 0.02 and then 0.00 to 0.01 (forecast 0.00 to 0.03: held); (RF3) did not move
+(forecast 0 or 1 px up: held at 0); (RF4) fell 0.004 and then 0.002 (forecast 0.002 to 0.008 in all: held); (T1) fell
+0.008 and 0.007 on the right, rose 0.001 and 0.027 on the left (forecast a fall of 0.00 to 0.04: missed on the left);
+r/g moved by 0.004 to 0.018 (forecast within 0.01: missed on the left, 1.397 to 1.379); the bar's tool calls nothing
+outside. The hem's steps move by 0.0 to 0.3 of a step against as it stands ((RF6): within 1 step; no hem line is called
+MET, the rim's and the last 3 px's shares rose because the cuff's median fell).
+
+On rough, with the thread at 0.00212 under the dark at 0.65: the sheet's 12 rows pass; (RF1), (RF2), (RF4), (T1), (T2)
+inside on both cuffs; (RF3) inside on three rows and OUTSIDE on the left's first row (0.040 against 0.038, the ninth
+pixel being the standing cloth's own dark 4 and 5 px to the row's far side).
+
+## A fifth way on paper: the dark in the row's own line between two stitches, in the thread's hue (written 22:40 MT)
+
+Where it comes from, two reads and no guess of the look. (1) t_cloth_hue.txt: on the four copies' cuffs the lowest line of
+"cloth" by each twin row holds red 0.71 to 0.95, green 0.56 to 0.78, blue 0.54 to 0.76 of the box's cloth's, and its red
+less blue stands 15.5 to 41.6 steps over the box's: warmer than the cloth. (2) THREAD_OWN_LINE_READ.md (a row already red
+by name): the dark columns along a row on the copies lie at 0.59 to 0.89 of the cloth beside the row and mostly keep the
+thread's colour; ours stand at the cloth's own luma and read as cloth. Both say the copies' dark sits ON the row's line,
+where a stitch ends and the next begins, and is thread-coloured; the ways read so far put a cloth-coloured dark BESIDE it.
+
+The way: on the row's own line, in the gap between two stitches (the band where the dash is off, 0.20 of a stitch's
+length), the picture holds the thread's colour taken down to a share (HANDS_GAP_DARK of its linear colour) in place of
+the cloth. No dark in the cloth, no bell, the thread's width as it stands. frw6_build.py (frw6_build.patch against
+frw5_build.py); control: nothing given is the standing picture, 0 texels of 983,040 (MEASURED before these words).
+
+Forecast, written before any picture of it is made:
+- Sheet rows: 12 of 12 pass at shares 0.08, 0.15 and 0.25. Widths within 0.001 of as it stands (no shoulder: nothing
+  beside the thread changes). The stitch's length line (0.0753 to 0.0756 now) is the one I am least sure of: the gaps
+  turn from cloth to a dark warm colour and the row's repeat by red less blue weakens; it may fail to count.
+- Page, frame 400 (not drawn yet; said before drawing): (RF1) lowest 0.75 to 0.92, lower for a lower share; whether
+  the tool reads those px as cloth or as thread I cannot say beforehand (they are warm), so (RF1) may not move at all.
+  (RF3) under 0.027 W on every row; (RF4) within 0.01 of as it stands; (T1) and (T2) within 0.01; the hem's steps and
+  the cuff's median over the sleeve's within 0.5 of a step.
+
+### Read, part two on the page, film tier (22:49 MT; t_frw5_film.txt, t_frw5_tab_film.txt, t_frw5_t2_film.txt)
+
+Controls, all 0 px: the same draw twice; this run's as it stands against the first run's; this run's still of the
+0.00232 picture against the former still of the same picture. Film, depth 0.80, share 0.15, bell 0.0044; colour alone fed.
+
+| the row's half width | cuff | (RF1) lowest, first and second row | (RF2) px off | (RF3) run under 0.95, W | (RF4) span over box | (T1), r/g by the bar's own tool | rim, last 3 px in steps (stands: 58.6, 35.9 right; 56.5, 35.2 left) |
+|---|---|---|---|---|---|---|---|
+| 0.00232 | right | 0.70, 0.73 | 0, 0 | 0.036, 0.031 | 0.937 | 1.399, 1.383 | 58.9, 37.5 |
+| 0.00232 | left | 0.69, 0.75 | 0, -2 | 0.040 OUT, 0.031 | 0.931 | 1.508, 1.390 | 56.5, 35.8 |
+| 0.00212 | right | 0.70, 0.73 | 0, -1 | 0.036, 0.031 | 0.933 | 1.379, 1.397 | 58.9, 37.6 (+1.7: over (RF6)'s 1 step) |
+| 0.00212 | left | 0.71, 0.73 | -2, -2 | 0.040 OUT, 0.031 | 0.926 | 1.517, 1.397 | 56.4, 34.6 |
+| 0.00202 | right | 0.69, 0.71 | 0, -1 | 0.036, 0.031 | 0.930 | 1.365 OUT, 1.404 OUT | 58.8, 37.5 |
+| 0.00202 | left | 0.69, 0.72 | -2, -2 | 0.040 OUT, 0.031 | 0.924 | 1.498, 1.404 OUT | 56.4, 34.4 |
+
+Against the forecast: (RF1) moved by -0.02 to +0.02 (forecast a fall of 0.00 to 0.03: missed on the left's first row at
+0.00212, which rose 0.02); (RF3) did not move (held); (RF4) fell 0.004 to 0.005 and then 0.002 to 0.003 (held); (T1)
+fell 0.020 and 0.014 on the right, rose 0.009 and fell 0.019 on the left (forecast a fall of 0.00 to 0.04: missed on the
+left's first step); r/g rose 0.007 to 0.014 at the first step and 0.007 at the second (forecast within 0.01: missed on
+the right) and leaves the bar at 0.00202.
+
+So 0.00202 falls on film ((T1) and r/g outside). 0.00212 on film: (RF1), (RF2), (RF4), (T1), (T2) inside on both cuffs,
+(T1) on the right by 0.009 and r/g by 0.003; (RF3) outside on the left's first row alone; and (RF6) OUTSIDE on the right:
+the hem's last 3 px rise 1.7 steps of 255 (1.6 already at 0.00232), against 1 step.
+
+### Beside it, no bar behind it yet: the cuff's median over the sleeve's (hem_rows.py and trg_abs.py; words after numbers, said so)
+
+The hem tool's cuff median is taken in the band that holds the twin rows; the sleeve's beyond the hem. MEASURED:
+the four copies' cuffs 0.921, 1.016, 1.078, 1.117 (t_copies_cuff_rows.txt, read for the first time). Ours as it stands:
+rough right 0.948, left 1.017; film right 1.006, left 1.097. With the dark and the thread at 0.00212: rough right 0.830,
+left 0.908; film right 0.861, left 0.960. The cuff's median falls 5.2 to 7.4 steps of 255 and three of the four cuffs
+come under the copies' least. A dark laid as a bell in the cloth takes the whole band between and beside the rows down
+with it; the copies' cuffs are not darker than their sleeves by more than 0.079.
+
+### Frames 833 and 1500, rough tier, the thread at 0.00212 under the dark at 0.65 (22:52 MT; t_frw5_833_*, t_frw5_1500_*; lines833.txt, lines1500.txt by lines_frame.py)
+
+The hem's line at each frame: frame 400's eight points, each moved as the hem ring's nearest corner moves in the page's
+own geometry (row_own.py's way). Controls 0 px at both frames: the same draw twice; this run's as it stands against the
+still drawn before at that frame. RIGHT cuff alone: on the LEFT cuff at 833 and 1500 the tool finds no cuff on the moved
+line (it reads a "thread" of luma 146 to 149 there, t_try_833.txt and t_try_1500.txt): UNKNOWN, not read. (T1) and (T2)
+by the bar's own tool are NOT read at these frames: its two boxes are frame 400's. The band tool's control is printed
+and is not the bar.
+
+| frame | (RF1) lowest, first and second row | (RF2) px off | (RF3) run under 0.95, W | (RF4) span over box | band tool's control (not the bar) | rim, last 3 px in steps: stands, then with it | cuff over sleeve: stands, then with it |
+|---|---|---|---|---|---|---|---|
+| 833 right | 0.66, 0.65 | 0, 0 | 0.036, 0.027 | 0.925 | 1.526 | 60.8, 38.2 then 60.3, 39.3 (+1.1) | 0.915 then 0.823 |
+| 1500 right | 0.70, 0.62 | -1, 0 | 0.036, 0.031 | 0.929 | 1.523 | 60.2, 38.7 then 60.0, 38.6 | 0.950 then 0.838 |
+
+Film at 833 and 1500 is not drawn: the setting already has a line outside at frame 400 on film ((RF6), right cuff), so
+by B6047 (5) no build follows from it.
+
+## B6047 (6), first read: where the width row's limit comes from, and the same method on the copies (22:52 MT; row_width_page.py, t_row_width_page.txt)
+
+From the test's own lines (tests/hands.cuff-stitch.test.ts lines 1 to 16, and git log -L on its ROW_WIDE lines, which prints one commit here,
+ca42f6eab, the join's rebuild; whether an earlier commit first wrote the row is UNKNOWN to me): MEASURED then on
+/tmp copies of H3 and H4, "columns through seven cuffs; the rows are where red less blue stands over the cloth's", each
+row "3 to 4 px wide (0.020 to 0.027)" on cuffs 147 to 153 px long. ROW_WIDE 0.019 to 0.028 is that with 0.001 each side.
+So the limit is the copies' rows on the PAGE, by red less blue, in whole px of single columns. The tool it names
+(stitch_measure.py) is not in the tree at ad2d9f1e, so the seven cuffs and their columns are not known to me.
+
+The test's method (mean of red less blue for every 1 px line from the seen edge, peak over the median, width at half
+height) on the four copies' cuffs of this bench and on ours' page, in px, over the cuff's length (twins' distance over
+0.140) and over W:
+
+| cuff | first row px, second row px | over the cuff's length | over W |
+|---|---|---|---|
+| copy H3 third (cards), W 319 | 3.89, 3.81 | 0.0259, 0.0254 | 0.0122, 0.0119 |
+| copy H3 second (ring), W 316 | 4.18, 3.86 | 0.0279, 0.0257 | 0.0132, 0.0122 |
+| copy H4 third (lighter), W 313 | 5.30, 4.80 | 0.0353, 0.0320 | 0.0169, 0.0153 |
+| copy H5 right, W 290 | 6.17, 5.93 | 0.0392, 0.0377 | 0.0213, 0.0204 |
+| ours rough as it stands, right, left (W 225) | 3.46, 3.51; 3.95, 4.12 | 0.0346, 0.0351; 0.0307, 0.0321 | 0.0154, 0.0156; 0.0176, 0.0183 |
+| ours rough, dark 0.65 | 3.85, 3.89; 4.41, 4.68 | 0.0385, 0.0389; 0.0343, 0.0364 | 0.0171, 0.0173; 0.0196, 0.0208 |
+| ours rough, dark 0.65, thread 0.00212 | 3.75, 3.82; 4.31, 4.53 | 0.0375, 0.0382; 0.0335, 0.0352 | 0.0167, 0.0170; 0.0192, 0.0201 |
+| ours film as it stands | 3.10, 3.48; 3.26, 3.65 | 0.0310, 0.0348; 0.0268, 0.0300 | 0.0138, 0.0155; 0.0145, 0.0162 |
+| ours film, dark 0.80 share 0.15 | 3.48, 3.82; 3.76, 4.43 | 0.0348, 0.0382; 0.0309, 0.0364 | 0.0155, 0.0170; 0.0167, 0.0197 |
+
+What it says: on H3's two cuffs, seen square-on, the method gives 0.0254 to 0.0279, the test's own span. On H4's and
+H5's cuffs of this bench it gives 0.0320 to 0.0392: a line's mean along a hem that bends, or a cuff seen aslant, reads a
+wider hill, so the page's number is not the sheet's. The hill is read by red less blue, and on the copies the dark line
+is warm (red less blue 15.5 to 41.6 steps over the cloth's): so the copies' 3 to 4 px DO hold whatever of their dark
+line stands over half the hill's height. The limit holds the copies' thread and the warm part of their dark together.
+A cloth-coloured dark beside the thread is not in it; a thread-coloured dark on the row's line is.
+
+## B6047 (6), second read: what puts the standing dark 4 and 5 px to the far side of the left cuff's first row (22:52 MT; frw6a.sh, t_frw6a_rows_rough.txt)
+
+Rough, frame 400, colour picture fed; controls 0 px (the same draw twice; against the first run's as it stands).
+The cloth over the box's cloth (thread left out) on the lines 4 and 5 px to the far side of the left cuff's first row:
+as it stands 0.940, 0.903; with the needle's trough at 0: 0.960, 0.904; with the cuff's band laid in its own mean colour
+(no weave, no grain, trough 0, thread as it stands): 1.015, 1.012. On that flat picture every line from 4 px before the
+row to 8 px after it reads 0.989 to 1.039 on the left and 0.988 to 1.072 on the right.
+So it is the cloth's COLOUR picture, and in it not the trough: the cuff band's own pattern (its weave and grain lines),
+which on the page gives a dark line about every 3 px on the right cuff (0.924, 0.896, 0.904 at -2, +3, +6 px) and every
+4 to 5 px on the left (0.948, 0.903, 0.930 at -1, +5, +8). Not the relief and not the light: both stay on the flat
+picture and the dark does not.

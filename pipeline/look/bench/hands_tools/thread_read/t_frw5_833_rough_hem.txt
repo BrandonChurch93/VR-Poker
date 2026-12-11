@@ -1,0 +1,2 @@
+rough as_it_stands right   cuff 48.2 | sleeve 52.7 | cuff over sleeve 0.915 | rim 1.261 = 60.8 | last 3 px 0.793 = 38.2 | least by the rows 44.8 | greatest 53.0
+rough h212 right           cuff 43.1 | sleeve 52.4 | cuff over sleeve 0.823 | rim 1.400 = 60.3 | last 3 px 0.911 = 39.3 | least by the rows 37.5 | greatest 45.7

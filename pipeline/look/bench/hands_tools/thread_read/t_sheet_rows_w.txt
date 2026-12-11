@@ -1,0 +1,10 @@
+film_w040 rough_w040 | rows run 12, failed 4
+   left  film  widths 0.0277 0.0296 0.0289  over
+   left  rough widths 0.0271 0.0292 0.0272  over
+   right film  widths 0.0277 0.0296 0.0289  over
+   right rough widths 0.0271 0.0292 0.0272  over
+film_w036 rough_w036 | rows run 12, failed 4
+   left  film  widths 0.0271 0.0291 0.0285  over
+   left  rough widths 0.0266 0.0287 0.0267  over
+   right film  widths 0.0271 0.0291 0.0285  over
+   right rough widths 0.0266 0.0287 0.0267  over

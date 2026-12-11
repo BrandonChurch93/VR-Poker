@@ -1,0 +1,5 @@
+the same draw twice (as it stands against after_all_back.png): 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0
+this run's as it stands against the first run's: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0
+this run's h232 against the former still of the same picture: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0
+px changed, h212 against h232: 2720x1530 px: differ at all 8880; by a step over 8 of 255: 0; their box: none; the greatest step 7
+px changed, h202 against h232: 2720x1530 px: differ at all 9332; by a step over 8 of 255: 53; their box: x 975 to 1754, y 1073 to 1181; the g

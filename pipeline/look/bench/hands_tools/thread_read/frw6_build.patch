@@ -1,0 +1,21 @@
+729a730
+>     _gap = np.zeros_like(stitch_mask)
+733a735
+>         _gap = np.maximum(_gap, band * (1.0 - dash_u))   # reads only (frw6_build.py): the row's own line where no stitch lies
+743a746
+>         _gap = np.maximum(_gap, band * (1.0 - dash_v) * in_cuff_st)
+746c749,754
+<     denim_lin *= (1.0 - 0.35 * stitch_trough[..., None])
+---
+>     # reads only (frw6_build.py): HANDS_CUFF_FLAT=1 lays the cuff's band (v 0.008 to 0.192) in its own mean colour before the trough and
+>     # the thread, so the colour picture holds no weave, grain or fold there; HANDS_TROUGH is the trough's depth (0.35 as it stands).
+>     if os.environ.get("HANDS_CUFF_FLAT") == "1":
+>         _cb = (vv >= CUFF_LIP_V) & (vv <= CUFF_SEAM_V)
+>         denim_lin[_cb] = denim_lin[_cb].mean(axis=0)
+>     denim_lin *= (1.0 - float(os.environ.get("HANDS_TROUGH", "0.35")) * stitch_trough[..., None])
+756a765,769
+>     # reads only (frw6_build.py): between two stitches, on the row's own line, the thread's own colour taken down to a share
+>     # (HANDS_GAP_DARK, 0 to 1 of the thread's linear colour) in place of the cloth. Nothing given, or 0, is frw5_build.py's picture.
+>     _gd = float(os.environ.get("HANDS_GAP_DARK", "0"))
+>     if _gd > 0:
+>         denim_lin = denim_lin * (1.0 - _gap[..., None]) + stitch_col[None, None, :] * _gd * _gap[..., None]

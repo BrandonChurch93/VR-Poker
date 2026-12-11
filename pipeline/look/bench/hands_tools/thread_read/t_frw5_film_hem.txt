@@ -1,0 +1,8 @@
+film as_it_stands left     cuff 49.7 | sleeve 45.3 | cuff over sleeve 1.097 | rim 1.137 = 56.5 | last 3 px 0.709 = 35.2 | least by the rows 47.7 | greatest 56.2
+film as_it_stands right    cuff 50.8 | sleeve 50.5 | cuff over sleeve 1.006 | rim 1.154 = 58.6 | last 3 px 0.707 = 35.9 | least by the rows 47.2 | greatest 58.4
+film h232 left             cuff 44.0 | sleeve 45.2 | cuff over sleeve 0.973 | rim 1.283 = 56.5 | last 3 px 0.814 = 35.8 | least by the rows 39.2 | greatest 49.7
+film h232 right            cuff 43.7 | sleeve 50.5 | cuff over sleeve 0.865 | rim 1.348 = 58.9 | last 3 px 0.859 = 37.5 | least by the rows 39.8 | greatest 46.8
+film h212 left             cuff 43.3 | sleeve 45.1 | cuff over sleeve 0.960 | rim 1.303 = 56.4 | last 3 px 0.799 = 34.6 | least by the rows 38.1 | greatest 49.4
+film h212 right            cuff 43.4 | sleeve 50.4 | cuff over sleeve 0.861 | rim 1.357 = 58.9 | last 3 px 0.866 = 37.6 | least by the rows 38.6 | greatest 46.4
+film h202 left             cuff 43.1 | sleeve 45.3 | cuff over sleeve 0.951 | rim 1.308 = 56.4 | last 3 px 0.798 = 34.4 | least by the rows 37.9 | greatest 48.7
+film h202 right            cuff 43.2 | sleeve 50.6 | cuff over sleeve 0.854 | rim 1.362 = 58.8 | last 3 px 0.868 = 37.5 | least by the rows 37.6 | greatest 46.7
