@@ -1,0 +1,21 @@
+
+ RUN  v4.1.12 /tmp/vh/game
+
+stdout | tests/faces.laugh-squeeze.test.ts > B741 (4) / B856: laugh eye opening, brow direction, and Sal open mouth on the three clips > Vince (C6.21): peak lid opening in [0.382, 0.582], brow direction, and lower-lid/cheek lift
+MEASURED B1252 Vince (C6.21) film laugh | L: pic rat=0.444 low=0.556±0.09 up=0.000±0.09 maxH/pupil=1.17@0.24D | R: pic rat=0.370 low=0.630±0.09 up=0.000±0.09 maxH/pupil=1.20@-0.31D | oldVertex(film): L rat=0.315 low=0.674 up=0.011, R rat=0.307 low=0.680 up=0.013 | mouth: dOpen=0.2008 IOD (20.24mm) gap=0.2469 IOD (24.88mm)
+MEASURED B1252 Vince (C6.21) rough laugh | L: pic rat=0.407 low=0.593±0.09 up=0.000±0.09 maxH/pupil=1.18@0.20D | R: pic rat=0.407 low=0.593±0.09 up=0.000±0.09 maxH/pupil=1.09@-0.34D | oldVertex(film): L rat=0.315 low=0.674 up=0.011, R rat=0.307 low=0.680 up=0.013 | mouth: dOpen=0.1725 IOD (17.39mm) gap=0.2472 IOD (24.92mm)
+
+ ✓ |unit| tests/faces.laugh-squeeze.test.ts (3 tests | 2 skipped) 415ms
+     ✓ Vince (C6.21): peak lid opening in [0.382, 0.582], brow direction, and lower-lid/cheek lift  413ms
+stdout | tests/faces.laugh-shapes.test.ts > B686 (3) / B1252: per-man laugh weights against built film & rough heads (both eyes) > Vince hits B1231 (1) F2 lower-lid squeeze (ratio 0.382..0.582, lower >= 0.39, upper <= 0.20), open mouth, and neutral brows
+MEASURED B1252 Vince film laugh | L: rat=0.444 low=0.556±0.09 up=0.000±0.09 maxH/pupil=1.08@0.27D | R: rat=0.370 low=0.630±0.09 up=0.000±0.09 maxH/pupil=1.20@-0.31D | dMouthOpen=0.2008 IOD (20.24mm) mouthGap=0.2469 IOD (24.88mm)
+MEASURED B1252 Vince rough laugh | L: rat=0.407 low=0.593±0.09 up=0.000±0.09 maxH/pupil=1.18@0.19D | R: rat=0.370 low=0.593±0.09 up=0.037±0.09 maxH/pupil=1.20@-0.34D | dMouthOpen=0.1725 IOD (17.39mm) mouthGap=0.2472 IOD (24.92mm)
+
+ ✓ |unit| tests/faces.laugh-shapes.test.ts (10 tests | 6 skipped) 1245ms
+     ✓ Vince hits B1231 (1) F2 lower-lid squeeze (ratio 0.382..0.582, lower >= 0.39, upper <= 0.20), open mouth, and neutral brows  866ms
+
+ Test Files  2 passed (2)
+      Tests  5 expected fail | 8 skipped (13)
+   Start at  09:30:22
+   Duration  1.71s (transform 400ms, setup 0ms, import 568ms, tests 1.66s, environment 0ms)
+
