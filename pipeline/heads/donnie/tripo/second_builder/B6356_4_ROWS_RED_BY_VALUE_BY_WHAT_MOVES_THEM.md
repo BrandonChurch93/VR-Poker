@@ -1337,3 +1337,20 @@ moves the count by 2 to 4 rows and leaves each cell under the bar
 (6 of 149 is 0.040, my sum). What it says of the standing pair:
 UNKNOWN, not read on it. The six rows stay under "cannot say"; no
 row is moved by this.
+
+The same record, the dark rows under the lit ones (12:35 PM MT;
+STATED by the record, read by hand; older files as said above;
+"whatStandsUnderTheDarkRows": "the lower lip" in the first cell):
+
+| Cell | Dark rows, mean Lum, as it stood | Ellipsoid off |
+| --- | --- | --- |
+| rough, rest | 6 rows, 30.0 | 2 rows, 59.3 |
+| rough, laugh's peak | 6 rows, 12.8 | 3 rows, 39.0 |
+| film, rest | 6 rows, 34.7 | 2 rows, 61.8 |
+| film, laugh's peak | 5 rows, 19.9 | 3 rows, 44.5 |
+
+A row is dark there under Lum 70 (the record's column rule). It
+is one column (x 668, 5 px wide), on the light's tree b9706f05e.
+It is not the reading of the row "lower lip is redder" and moves
+no row of it; it stands here as what the record holds on the
+light's part at the mouth.
