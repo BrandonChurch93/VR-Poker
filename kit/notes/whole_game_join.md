@@ -6636,3 +6636,9 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 ### Heartbeat, holding (clock read 6:00:21 AM MT, Dec 11; disk 1,161 MB free, MEASURED)
 - Tip agent/whole-game-upper reads 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 by ls-remote (MEASURED). Nothing laid, nothing mended, no run made. No mail since the third reader's 5:36 AM line.
 - Count unchanged: 33 against 36.
+
+### A waiting offer from Sal's head, not laid (clock read 6:07:36 AM MT, Dec 11; disk 1,160 MB free)
+- STATED by Sal's head, 6:06 AM: 476df05252cbbea459818a0af1f527476928f67b on scratch/sal-rough-lid-dots-crease, the rough head's albedo only, for the two rough-lid rows.
+- MEASURED by me, no fetch, no run: 2 commits ahead of the tip, 0 behind, 3 files; the two sha256 pin rows he names as left red are green on the tip now and not on the named list (B4978 (2) would stop the tip). Print: whole_game_join_tools/waiting_offer_476df052.0743e0b4.print.txt.
+- STATED by the third reader, 6:05 AM: 575 of 728 unit files ended, 24 named failed, 0 off the list.
+- Held. Count 33 against 36.

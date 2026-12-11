@@ -1,0 +1,21 @@
+WAITING OFFER FROM SAL'S HEAD, NOT LAID (written after my clock read of 6:07:36 AM MT, Dec 11; disk 1,160 MB free, MEASURED)
+Mail: low, from /root/head_try2_depth_six, his clock 6:06 AM MT, "waiting offer per B6202 (3)-(5)... joiner lays nothing until the lead's word". B6202 itself was not mailed to me: its words are UNKNOWN to me.
+
+WHAT HE OFFERS (STATED by him): commit 476df05252cbbea459818a0af1f527476928f67b on scratch/sal-rough-lid-dots-crease, base 0743e0b4e; files public/assets/men/sal-head.rough.glb (3,397,200 B, +0 B, sha256 8567d0080170243d) and scripts/mend_sal_rough_lid_dots_crease.py. Only the rough albedo picture changed (569,893 -> 569,872 B, padded); shapes, points, normals, UVs, _PART and 52 morph targets byte-equal.
+ Rows he says turn green by his prints: tests/scene.sal.rough-lid-dots-and-crease B2474 (3)(a) (R 1 -> 0, L 5 -> 0, normP95 3.2) and (3)(b) (R p10 129.7 -> 88.5, contrast 1.1 -> 42.3). Browser 4 of 4 passed in 3 files (b2953, b2960, b3004 undereye).
+ Rows he says it leaves red: the two rough sha256 pin rows, tests/scene.sal.collar-cap "rough: the cap lies at the depth made for the rough head and the rough body of the tree (rough.cap.json)" and tests/head.sal-b4038-laugh-lower-row "rough: the record speaks of the pair that stands (sha256 of sal-head.rough.glb)"; and the lip-rim film row as before.
+ Seat px (1760x990, 6 poses, tip against 476df0525): 119, 93, 77, 108, 136, 109 px differ, all about the upper lids. Blind sheet m526: both readers wrote the cells the same at 1:1; the sheet had no cell shown twice and no pair with sides changed, so the answers carry no offer alone (B6202 (2), by his words).
+
+WHAT I READ, MEASURED, no fetch of objects, no run, nothing on my root disk (GitHub API and git ls-remote; my unit whole's json):
+ 1. The commit is there: 476df05252cbbea459818a0af1f527476928f67b; its parent is fb2e59ebe417dba9a59f9e17d841f1d61e57524c (notes, 1 file, notes/b6169_rough_lid_dots_crease_paper.md), whose parent is the tip 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5. So it is 2 commits ahead of the tip, 0 behind, 3 files in all: the paper added, the rough head changed, the script added.
+    (gh api compare 0743e0b4...476df052: ahead 2, behind 0, files 3)
+ 2. The branch scratch/sal-rough-lid-dots-crease now reads ffc50cd3619c8714519b29afeb93590a0892b990 by ls-remote, 2 commits past the offered one, both adding notes only (notes/b6181_browser_and_seat_forecast.md, notes/b6184_2row_seat_sheet_forecast.md).
+ 3. The rough head at 476df052: blob dad459be32d06acf1bd5aa0b018ddc97830e567e, 3,397,200 B. At the tip: blob f7e0655d1d6983b9ea745dc621edba57651bef6f, 3,397,200 B. Its sha256 I did not read (the blob was not taken): UNKNOWN by me, STATED by him.
+ 4. Both commits: author Brandon Church, last line the trailer.
+ 5. THE TWO PIN ROWS HE NAMES ARE GREEN ON THE TIP NOW AND ARE NOT ON THE NAMED LIST (my unit whole on 0743e0b4, file read):
+    tests/scene.sal.collar-cap.test.ts, 4 rows, 0 failed; "rough: the cap lies at the depth..." passed.
+    tests/head.sal-b4038-laugh-lower-row.test.ts, 7 rows, 2 failed (rows 4, 5 of the list: rough level, rough seat); "rough: the record speaks of the pair that stands" passed.
+    So, by his own words, laying it would turn 2 named rows green (rows 2, 3) and 2 rows red that are off the list. That falls under B4978 (2): a row turned red that is not on the list by name stops the tip. The count of reds would read 33 again, with other names. This is a forecast from his words and my file read, not a run.
+ 6. What I did not read: no row was run by me on 476df052; his green rows, browser rows, seat px and sheet are all STATED.
+
+HELD. Nothing is laid, fetched or mended. The lead rules.
