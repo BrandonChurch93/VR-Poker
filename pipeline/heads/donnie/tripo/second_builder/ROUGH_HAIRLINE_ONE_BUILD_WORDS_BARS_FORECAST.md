@@ -1097,3 +1097,73 @@ HELD: new by value: the 19 of chain 8, no other (0 now and not forecast). Red th
   (B1844 (3)) 1 passed; the lids' edge across the ball at the held look (B1787 (3) (b)) 1 passed. My sums: 17 red, 11 passed.
 | 1281, 5 film, the eyes' stills (10:13 to 10:49 AM; a later line of the table CHAIN BY CHAIN) | 2,160 s (forecast about 2,120 s) | 161 | 178 | 23 | 18 by cut names (chain 8's) | NECK STEP LEFT OUT; stills alone, 40 in e; 48 step lines exit 0, none other; the count does not move |
 | 1282, 6 nose film rough (10:49 AM; a later line of the table CHAIN BY CHAIN) | 9 s with the rows' read (the step 3 s) | 163 | 178 | 21 | 18 by cut names (chain 8's) | NECK STEP LEFT OUT; the step exit 0 |
+
+## Chains 5 film and 6 nose (jobs 1281, 1282) by whole names and by kind (10:50 AM MT, Dec 11); NECK STEP LEFT OUT
+
+MEASURED (rows_of_a_copy_beside_the_standing_folders_by_whole_names_and_by_kind.py and kinds_a_chain_read_between_two_reads_by_
+kind.py; records x5/unit_by_value/x5_after6n_beside_the_standing_folder_by_whole_names_and_by_kind.json and
+x5_kinds_read_by_chains_5_film_and_6_nose.json). A read on a scratch file: nothing MET, nothing placed.
+- Job 1281, chain 5 film: 2,160 s (forecast about 2,120 s), exit 0, 48 step lines exit 0 and none other, 40 stills; no count moves.
+- Job 1282, the step nose: 3 s, exit 0. Passed 163, red by value 178, unread 21 of 362.
+- THE 2 ROWS IT READ, each as on the standing folder: the eyes, each painted disc on his painted disc and no near-black px at the
+  nose corner with the look held on the player (B2150 (4)): 2 passed.
+- By whole names: passed there and passed now 163; passed there and red by value now 19 (chain 8's 19; 0 now and not forecast, 0
+  forecast and not now); passed there and unread now 8; red by value there and red by value now 159; red by value there and unread
+  now 10; unread there and unread now 3. Red there and passed now: 0.
+
+A SECOND WRONG WORD OF MINE in the section "Chains 5 rough and 6 rough" above, found by file at 10:47 AM: it calls the two rows of
+the dark line on the join "passed there". They are RED BY VALUE on the standing folder: "6 px of the line lie on the head's skin:
+expected 6 to be +0", on both drawers (rhf6/unit_by_value/standing_folder.rows.json; the folder's record
+line_px_on_the_join_by_part.json: gl 178 px in 72 of 167 columns, ss 179 px in 73 of 167, 6 px on the head's skin on each). The
+two neck rows are passed there, as said. The whole-names counts above were right all along (red there and unread now 10: the seven
+of the rim, the wedge and the dash; these two; one of the four forecast).
+
+## CORRECTION of the section above, and chain 10's words and forecast (10:50 AM MT, Dec 11); NECK STEP LEFT OUT
+
+A MISS of mine, a wrong word (mailed to the lead at 10:16 AM MT): the section above says the seven rows of the pale rim, the
+wedge and the dash lie "AT THE VERY PLACE x5 MOVES", and my 10:13 mail said they read "the place x5 moves". They do not. The words
+above stand as written; this section corrects them. My own section "Added 5:25 PM MT, Dec 10: CORRECTION" on this page said the
+same of QH4: the hair-edge rows read the sideburn's foot at skin point 1457, not the temples.
+
+MEASURED by arithmetic on files (hairline_how_far_a_records_points_lie_from_point_1457.py as committed, run from the clean tip
+dcb7fd45e on the standing rough 0ede6f9a, x5's record of places qh4/hairline_x5_float32.json sha256 00a036bd, the x3 still's
+record ce62a67b, the row's record pale_rim_line_by_line_26_3.json; no draw, no head file; the tool's print, written to scratch):
+- moved points on point 1457's side 17; on the other side or the middle 19;
+- the lowest moved point on that side lies 104.1 mm above point 1457 (the least distance 122.4 mm);
+- the rows' box 1190,730 to 1280,790 reaches 22.3 mm above the foot's line (y 774 on both drawers);
+- moved points within that reach 0; within that reach and 5 mm more 0.
+The tool's own words hold here too: it is arithmetic along the head file's up, as if the head stood upright in the still; it is
+no reading of a picture.
+SO: the seven are unread on x5 because their three records name the standing rough's sha256 and no chain of mine draws for
+them, not because x5 moves the px they read. F4's words "the rows I name as nearest to the moved places" were loose for these
+seven; its forecast for them (each as on the standing folder) stands and is not read yet.
+
+CHAIN 10 (trial_chain_10_the_pale_rim_the_wedge_and_the_dash.sh, a new file; steps draws,read), written before it runs:
+- WHAT IT DOES: inside the private view it draws the rough that lies in the copy (x5, a8b7eb27, THE RAW ROUGH, the join's fit
+  left out, as the folder's three records were drawn: they read no mouth) at rest, 26.3, cam x3, 1920x1080, beside Brandon's
+  file in the head's frame (/tmp/tripo/his.inframe.glb, sha256 0e612e02, never in git), on the page's tree /tmp/w/j2 at
+  3ee7ed375 (the commit the folder's three records name; 0 files differing there), by pale_rim_draws.sh's own command line:
+  lit and grey on swiftshader, lit and grey on gl, one browser at a time, the disk printed before each, none under 2,000 MB.
+  Then the folder's own three readers as they stand write the three records into the COPY.
+- ROWS IT READS: 7 (the pale rim bar by bar, B2660 (1), 3; the pale rim by the light alone, B2571 (6), 1; the wedge and the dash,
+  B2711 (2), 3). The eighth hair-edge row (point 1457, the texels' reader) is one of the 4 forecast unread and is not read by it.
+- FORECAST R1: all seven red, as on the standing folder. In the copy each of these rows first asks that the record's
+  filesThatDifferFromTheCommit is 0; inside the view the folder's files differ from the commit, so each row's first failing
+  line will be that word of the record and not a bar. The rows' reader will count them "by value". I therefore read the
+  values themselves leaf by leaf beside the folder's (records_of_a_copy_beside_the_folders.py) and say them.
+- FORECAST R2: under "drawers", every leaf of the three records reads as the folder's (236, 882 and 148 leaves), save the
+  leaves that name the head file's sha256 and the sha256 of the head's own stills (the picture holds more of the head than
+  the box, the temple's hairline too: UNKNOWN whether moved px lie in it). The stills of his file are forecast the same px:
+  their sha256 as the folder's (ss lit 755e885c); if they are not, a draw does not repeat px for px and I say so. On the folder: the rim less the skin, mean, the head 7.06 ss / 7.49 gl against his
+  24.68 / 24.22; the wedge's lum, the head over his, 0.7634 ss / 0.7637 gl (bar 0.90 to 1.10); the dash's dark px, the head
+  less his, 35 on both; the bright bar's px, the head less his, -5 on both. Why: 0 moved points within the rows' box (above).
+  What would break R2 without x5 moving a px there: the tilt the arithmetic leaves out; a draw that is not the same px for
+  px from run to run on one drawer (UNKNOWN for these four draws; not read).
+- FORECAST R3, the count after it: passed 163, red by value 185, unread 14 (my sums, after the step nose: 178 + 7; 21 - 7). New by value, by whole
+  names: the 19 of chain 8 and no other. Red there and passed now: 0.
+- COST: forecast about 240 s; held loosely: the folder's four draws took 61 s, 38 s and 32 s for the last three by their
+  log of Dec 8; the first one's time is not in that log.
+- A RED NOT FORECAST (stop and mail at once): a step that exits other than 0; a row of the seven that passes; a leaf under
+  "drawers" that differs from the folder's other than a head file's sha256 or a still's sha256; a row red by value now, by whole names, that is
+  neither red by value on the standing folder nor one of chain 8's 19.
+- It calls nothing MET and places nothing: a read on a scratch file.
