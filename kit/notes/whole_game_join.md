@@ -6432,3 +6432,7 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 ### Heartbeat: the unit whole of B6001 (3)(b) runs (clock read 9:34:04 PM MT, Dec 10; disk 1163 MB free)
 - MEASURED: 167 files, 13108 s summed, of 728, printed at this clock (begun 5:53:28 PM); files with failed rows 9, failed rows 25 (command: grep on /tmp/b6001_unit.log, 1 file). Last three printed: ✓ unit tests/scene.sal.audio-and-perf.test.ts (2 tests) 11464ms; ✓ unit tests/shop.heldback.test.ts (13 tests) 11394ms; ✓ unit tests/table.carryglass.test.ts (4 tests) 11704ms
 - STATED by the third reader (9:26:50 PM): in his third browser whole on 0743e0b4, tests/page.b3635-reload 4 of 5 (film 63.02 s red on value, named; B4478, B4561, rough green, rough 4.75 s); written into red_rows.0743e0b4.print.txt.
+
+### Heartbeat: the unit whole of B6001 (3)(b) runs (clock read 9:47:56 PM MT, Dec 10; disk 1154 MB free)
+- MEASURED: 286 files, 13869 s summed, of 728, printed at this clock (begun 5:53:28 PM); files with failed rows 9, failed rows 25 (command: grep on /tmp/b6001_unit.log, 1 file). Last three printed: ✓ unit tests/ui.ranking.folded.test.ts (3 tests) 3618ms; ✓ unit tests/hands.perf-and-vr.test.ts (5 tests) 3069ms; ✓ unit tests/shop.vr-and-perf.test.ts (4 tests) 3422ms
+- STATED by the third reader (9:47:39 PM): third browser whole on 0743e0b4 (begun 9:18:33 PM): 7 of 83 files ended, failed 9 = the named nine, same values as in his first two wholes, none off the list, no browser lost; reload rows B4478, B4561, rough green in it; headset file not yet reached.
