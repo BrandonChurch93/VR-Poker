@@ -5702,3 +5702,24 @@ check on itself: for the head's nearest skin point to the seat (5900) it reads 6
 nearer; for the moved neighbour 14711, 242 of 266; for 14752, 260 of 289 (prints of 3:52 AM, at 13.3, scratch, rest;
 not in a report). NOT COUNTED: a part of a px a drawer that smooths edges gives a triangle whose middle it misses.
 (`rhf6/stills2/point_14707_px_from_the_seat_*.json`)
+
+## Why px differ outside the rest's boxes under the face: READ by files (3:55 AM MT Dec 11; no draw)
+
+MEASURED by `px_that_differ_outside_a_box_against_the_triangles_on_moved_points.py` (committed 101b96ed8 before the
+run; places alone, the camera and the head's place from the stills' own records): 20 points differ in rest place
+between the two films; 73 triangles of the draw head hold one of them. For the px that differ outside the forecast's
+boxes, the least distance in the picture from the px middle to one of those 73 triangles with the face's shapes laid on:
+| pair | px outside | in a triangle | within 1 px | further | greatest distance px |
+|---|---|---|---|---|---|
+| 26.3 rest ss | 1 | 1 | 0 | 0 | 0.0 |
+| 26.3 widestSpeech gl | 17 | 15 | 2 | 0 | 0.29 |
+| 26.3 widestSpeech ss | 15 | 14 | 1 | 0 | 0.154 |
+| 13.3 rest ss | 0 | 0 | 0 | 0 | 0.0 |
+| 13.3 widestSpeech gl | 46 | 45 | 1 | 0 | 0.133 |
+| 13.3 widestSpeech ss | 48 | 46 | 2 | 0 | 0.133 |
+The shapes of widestSpeech carry the 20 moved points in the picture by 1.534 to 5.541 px at 26.3 and by 3.075 to
+11.103 px at 13.3 (the standing film's places). So every px that differs outside the rest's boxes lies in, or within
+0.29 px of, a triangle on a point the sixth rule moved, at the place the face carries that triangle to: the forecast
+F3 took the rest's boxes for a face that moves the ear in the picture. No px that differs lies further than 0.29 px
+from such a triangle. The tool says nothing of which triangle is in front.
+(`rhf6/stills2/px_outside_against_moved_points_*.json`)

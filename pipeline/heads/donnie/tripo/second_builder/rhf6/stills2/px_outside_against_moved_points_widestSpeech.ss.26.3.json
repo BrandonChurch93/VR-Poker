@@ -1,0 +1,68 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/px_that_differ_outside_a_box_against_the_triangles_on_moved_points.py",
+ "record": "ear.rhf6.widestSpeech.ss.26.3.png.record.json",
+ "fovDeg": 26.3,
+ "shapes": {
+  "viseme_aa": 1,
+  "jawOpen": 0.749
+ },
+ "box": [
+  1008,
+  374,
+  1042,
+  451
+ ],
+ "a": {
+  "still": "ear.standing.widestSpeech.ss.26.3.png",
+  "stillSha256": "ddb03caed0074ba8aeba09286c2fbb2209a46a857bb2d38664043e4519ab5cad",
+  "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+ },
+ "b": {
+  "still": "ear.rhf6.widestSpeech.ss.26.3.png",
+  "stillSha256": "333f4e20f202ab490eb388a40983e328f8c742d4847155f8c61e4ceb5dfb49e5",
+  "headSha256": "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b7539"
+ },
+ "movedPoints": 20,
+ "trianglesThatHoldOne": 73,
+ "pxThatDiffer": 137,
+ "ofThemOutsideTheBox": 15,
+ "outsideInATriangle": 14,
+ "outsideWithin1Px": 1,
+ "outsideWithin2Px": 0,
+ "outsideFurther": 0,
+ "greatestDistancePx": 0.154,
+ "movedPointsBoxPxWithoutTheShapesInA": [
+  702.38,
+  376.69,
+  1039.89,
+  461.06
+ ],
+ "movedPointsBoxPxWithTheShapesInA": [
+  704.48,
+  377.01,
+  1038.22,
+  465.01
+ ],
+ "theirTrianglesBoxPxWithoutTheShapesInA": [
+  697.25,
+  373.04,
+  1041.69,
+  465.01
+ ],
+ "theirTrianglesBoxPxWithTheShapesInA": [
+  699.38,
+  373.33,
+  1039.96,
+  468.43
+ ],
+ "theirTrianglesBoxPxWithTheShapesInB": [
+  699.38,
+  373.33,
+  1039.96,
+  468.43
+ ],
+ "theShapesCarryTheMovedPointsPx": [
+  1.534,
+  5.541
+ ]
+}
