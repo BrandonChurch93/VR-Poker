@@ -6349,3 +6349,9 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - THE MOVE (MEASURED): `git push origin 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5:refs/heads/agent/whole-game-upper` printed `3d532969e..0743e0b4e`, no force, no new commit, between the clock reads 5:41:36 and 5:41:48 PM MT. ls-remote after: agent/whole-game-upper = agent/whole-game-upper-unread-2 = 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; main 6af8c3221cd53939fe26f974b941093ee82580f0 (the lead's).
 - Count on the tip: 33 against 36 by value; the six red by turns beside it, none MET; they hold any lay to main and review stop 3.
 - Next (B5998 (5)): the 27 skipped rows, one line each (row, the condition that skips it, what a machine would need); the third reader's alone readings into the red rows' print at his END mail.
+
+### B5998 (5): the 27 skipped rows, one line each (clock read 5:44:17 PM MT, Dec 10)
+- Print: kit/notes/whole_game_join_tools/skipped27.rows.0743e0b4.print.txt, 27 numbered lines (`grep -c "^[0-9]*\. ROW:"`, 1 file, 27): the row, the condition in its file that skips it (file and line), what a machine would need.
+- MEASURED by reads of files alone on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; no row run for it, no row changed, nothing installed or downloaded.
+- In sum: 26 rows in 6 files want .tools/templates/ICT-FaceKit (a clone, a download) and Blender builds of Sal's head (12 rows) or of his body on that head (14 rows); 1 row in 1 file (tests/scene.vince.loading) is skipped by the tree's own flag BUILT_FILES_ON_MAIN = true on every machine.
+- Owed next: the third reader's alone readings of the reload and headset files into red_rows.0743e0b4.print.txt at his END mail (so far STATED by him, 5:37:37 PM: reload alone reading 1 of 3, 5 rows, 4 passed, 1 failed = the film row 62.09 s against 5; B4478, B4561 and rough passed, rough 4.82 s against 5).
