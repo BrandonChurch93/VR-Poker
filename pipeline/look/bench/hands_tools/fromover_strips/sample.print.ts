@@ -214,6 +214,8 @@ const place = (world: World, shape: ThingShape, hand: HandSide, x: number, z: nu
     if (least.clear >= LINE) clear++;
     if (least.clear < worst.clear) worst = least;
   }
+  return { clear, worst };
+};
 const samples = JSON.parse(readFileSync("/tmp/wp/fo3/samples.json", "utf8")) as { order: string; list: string; n: number; x: number; z: number; turn: number; hand: HandSide; call: string; draws: number; sumLeast: number; against: string; leg: string }[];
 const COUNT: Record<string, number> = { flare: 1, quarters: 1, darts: 3, dice: 2, bottle_rocket: 1 };
 for (const r of samples)
