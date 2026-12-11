@@ -1,0 +1,17 @@
+10:37 AM before the read of the specks (no draw): root 764 MB, shm 2526 MB
+rough_tip | seat (539, 545) | plain at weight 0 (163, 75, 51) luma 98.6 | the 8 neighbours' luma [101.5, 102.1, 103.1, 98.9, 99.6, 100.5, 102.5, 103.8] median 101.8 | under the median by 3.2 | at weight 0.5 (163, 75, 51) | at weight 1 (163, 75, 51) | greatest change of a channel over the weights 0
+    the close still's matching place (534, 570), 13 x 13: least luma 96.7, median 100.5, px under the median by 20 or more: 0; the middle px (166, 76, 52)
+rough_tip | seat (539, 547) | plain at weight 0 (187, 123, 88) luma 138.1 | the 8 neighbours' luma [100.5, 102.5, 103.8, 106.1, 108.8, 113.2, 114.5, 116.4] median 107.4 | under the median by -30.7 | at weight 0.5 (172, 84, 58) | at weight 1 (172, 84, 58) | greatest change of a channel over the weights 39
+    the close still's matching place (534, 582), 13 x 13: least luma 97.7, median 104.8, px under the median by 20 or more: 0; the middle px (170, 81, 56)
+rough_make | seat (539, 545) | plain at weight 0 (163, 75, 51) luma 98.6 | the 8 neighbours' luma [101.5, 102.1, 103.1, 98.9, 99.6, 100.5, 102.5, 103.8] median 101.8 | under the median by 3.2 | at weight 0.5 (163, 75, 51) | at weight 1 (163, 75, 51) | greatest change of a channel over the weights 0
+    the close still's matching place (534, 570), 13 x 13: least luma 96.7, median 100.5, px under the median by 20 or more: 0; the middle px (166, 76, 52)
+rough_make | seat (539, 547) | plain at weight 0 (187, 123, 88) luma 138.1 | the 8 neighbours' luma [100.5, 102.5, 103.8, 106.1, 108.8, 113.2, 114.5, 116.4] median 107.4 | under the median by -30.7 | at weight 0.5 (172, 84, 58) | at weight 1 (172, 84, 58) | greatest change of a channel over the weights 39
+    the close still's matching place (534, 582), 13 x 13: least luma 97.7, median 104.8, px under the median by 20 or more: 0; the middle px (170, 81, 56)
+film_tip | seat (524, 542) | plain at weight 0 (172, 80, 54) luma 104.5 | the 8 neighbours' luma [106.2, 107.7, 107.4, 104.8, 103.5, 102.8, 102.3, 100.2] median 104.2 | under the median by -0.4 | at weight 0.5 (172, 80, 54) | at weight 1 (172, 80, 54) | greatest change of a channel over the weights 0
+    the close still's matching place (444, 552), 13 x 13: least luma 101.6, median 105.8, px under the median by 20 or more: 0; the middle px (175, 82, 56)
+film_tip | seat (528, 543) | plain at weight 0 (165, 77, 52) luma 100.5 | the 8 neighbours' luma [105.8, 105.3, 105.3, 101.8, 100.0, 98.0, 94.5, 93.6] median 100.9 | under the median by 0.4 | at weight 0.5 (165, 77, 52) | at weight 1 (165, 77, 52) | greatest change of a channel over the weights 0
+    the close still's matching place (468, 558), 13 x 13: least luma 92.7, median 103.1, px under the median by 20 or more: 0; the middle px (169, 79, 54)
+film_tip | seat (552, 547) | plain at weight 0 (166, 77, 54) luma 101.0 | the 8 neighbours' luma [105.0, 104.7, 105.4, 99.0, 102.9, 92.6, 95.9, 101.0] median 101.9 | under the median by 0.9 | at weight 0.5 (166, 77, 54) | at weight 1 (166, 77, 54) | greatest change of a channel over the weights 0
+    the close still's matching place (612, 582), 13 x 13: least luma 92.0, median 103.5, px under the median by 20 or more: 0; the middle px (170, 79, 55)
+px of these plain stills that pass the green rule: 1494
+exit 0
