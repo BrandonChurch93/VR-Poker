@@ -18,6 +18,8 @@ it.skipIf(!builtOnDisk(tier))(`elbow end rule, ${tier}, seed ${seed}`, async () 
   // 52 the arm is turned about the line from shoulder to wrist so the elbow's turn is the clip's + (the rig's - the
   // clip's) x (1 - (age - 52) / 32). Env PL_SEED, PL_TIER, PL_RULE (0: hooks record alone). Printed only; no row.
   const RULE = process.env.PL_RULE === "1";
+  // PL_RULE=2 (B6211 (4)), THE OTHER FORM: the same aim, laid AFTER keysHandOver, the hand held as it stands to the room; the guard is not run again.
+  const RULE2 = process.env.PL_RULE === "2";
   await readTheList();
   const man = await joinFromDisk(tier);
   seatSal(man, config);
@@ -40,7 +42,7 @@ it.skipIf(!builtOnDisk(tier))(`elbow end rule, ${tier}, seed ${seed}`, async () 
     if (points.length) skins.push({ mesh: m, points });
   });
   type V = THREE.Vector3;
-  const T = `R ${tier} seed ${seed} rule ${RULE ? 1 : 0}`;
+  const T = `R ${tier} seed ${seed} rule ${RULE ? 1 : RULE2 ? 2 : 0}`;
   const V3 = () => new THREE.Vector3();
   const at = (o: THREE.Object3D) => o.getWorldPosition(V3());
   type St = { S: V; E: V; W: V };
@@ -54,6 +56,16 @@ it.skipIf(!builtOnDisk(tier))(`elbow end rule, ${tier}, seed ${seed}`, async () 
   (globalThis as { __b6194?: (w: string) => void }).__b6194 = (w) => {
     const x = now();
     stage[w] = turnOf(x);
+    if (w === "over" && RULE2 && stepAge > 52 && stepAge < 84 && stage["clip"] !== undefined && stage["rig"] !== undefined) {
+      const aim2 = stage["clip"]! + wrap(stage["rig"]! - stage["clip"]!) * (1 - (stepAge - 52) / 32);
+      const hW = hand.getWorldQuaternion(new THREE.Quaternion());
+      dq.setFromAxisAngle(frame(x.S, x.W).ax, (wrap(aim2 - stage["over"]!) * Math.PI) / 180);
+      upper.getWorldQuaternion(qW); qW.premultiply(dq); upper.parent!.getWorldQuaternion(qP);
+      upper.quaternion.copy(qP.invert()).multiply(qW); upper.updateMatrixWorld(true);
+      hand.parent!.getWorldQuaternion(qP); hand.quaternion.copy(qP.invert()).multiply(hW); hand.updateMatrixWorld(true);
+      stage["aim"] = aim2; stage["laid"] = turnOf(now());
+      return;
+    }
     if (w !== "rig" || !RULE || stepAge <= 52 || stepAge >= 84 || stage["clip"] === undefined) return;
     const k = 1 - (stepAge - 52) / 32;
     const aim = stage["clip"]! + wrap(stage["rig"]! - stage["clip"]!) * k;
