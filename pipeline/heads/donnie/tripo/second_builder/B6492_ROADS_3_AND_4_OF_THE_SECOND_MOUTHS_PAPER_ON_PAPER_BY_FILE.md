@@ -161,3 +161,18 @@ inward of each corner the opening stands 3 mm high or more on both
 sides (under 1 mm on either is a miss); the upper row's span
 between the edges there is 2 mm or more on both sides; the two
 sides differ by under 2 mm. It calls nothing MET.
+
+### The first reader's run (2:18 PM MT): a miss of mine, no number taken
+
+Run once at 98fdcd93f. Its rule did not part the edge: it called 87
+of the 92 edge points lower and 5 upper (jawOpen carries the upper
+lip's edge by the corners down too), and its "corner" was the point
+farthest out at the face, not the mouth's corner. Its heights read
+under 0 at places. The forecast cannot be judged on it. NO number
+of it is taken or sent; the reader is left as it was, and its print
+is kept in /dev/shm/m/open.json, not in the tree. A NEW reader is
+committed with this line, opening_as_a_loop_and_upper_row_by_the_
+corners_at_a_face_on_a_fitted_file.py: the opening's rim walked as
+a loop, parted at its two rest corners. The same forecast stands
+for it, with one more line: the loop is one simple ring (if not,
+no number of it is taken either).
