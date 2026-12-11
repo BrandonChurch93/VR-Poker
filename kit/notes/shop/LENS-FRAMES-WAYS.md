@@ -6218,3 +6218,27 @@ FORECAST: RED on scratch/shop_wire_builder-bottlerow (1c6baf8b and my tests).
 - R4 (low trust): in the other three starts (both things seed 1987; the quarters seed 2), where bottle900 reads the bottle not tipped on the tick before the hold tick, neither of Donnie's things is named. I have no read of them to 4.5 s.
 
 It is written to be seen failing. No mend follows from me: the place is the table's, the way and the grasp the hands'. Not offered, not laid, named to no one but the lead.
+
+## 138. As found: the row for Donnie's glass and roll, seen failing 1 of 1 on the bottle rows' scratch branch (1:59 PM MT)
+
+The lead's B6480 (1:52 PM MT) came after sections 135 to 137 were pushed. It says YES to the read of section 135 "forecast first with its ground said", then the row.
+
+**Misses first.**
+
+- Section 135's forecasts N4 and N5 were pushed marked low trust with no ground said. The lead's B6480 (3) asks the ground with the forecast; the read had run before his word reached me, and it is not run again. The ground I had, said late: none beyond the hand's length by eye. N4's second half fell (section 136).
+- Nothing in the row fell.
+
+**The row as found.** The words and forecast were pushed first (notes d0ca557a, section 137). The row is `tests/shop.donniestays.test.ts`, one row, a new file; commit 119f261c on scratch/shop_wire_builder-bottlerow alone (119 lines in, one file; `tests/shop.bottlestays.test.ts` not changed). Before the commit: `npx tsc --noEmit` exit 0, `git status --short references/approved` nothing, the manifest 15 OK. Before the push: units run 173, exit 0, 75 passed, 3 expected fail of 78. Then its first run:
+
+MEASURED, `npx vitest run --project unit tests/shop.donniestays.test.ts` on 119f261c, once, read to its end: exit 1, 1 failed of 1; the row ended in 3,981 ms (under the 30,000 ms every row of mine must end in; no time limit is set in it). It names ten faults in three of the six starts:
+
+- the bought quarters, seed 6: glass.Donnie tipped from tick 37 after the asking and 530.0 mm from where it lay; roll.Donnie.0 tipped from tick 34 and 55.9 mm from where it lay; the hold on tick 47.
+- the bought flare, seed 2: roll.Donnie.0 tipped from tick 33 and 646.6 mm from where it lay; the hold on tick 41. glass.Donnie is not named.
+- the bought flare, seed 12: glass.Donnie tipped from tick 36 and 579.9 mm from where it lay; roll.Donnie.0 tipped from tick 33 and 78.2 mm from where it lay; the hold on tick 44.
+- the quarters seeds 1987 and 2 and the flare seed 1987: neither of Donnie's things is named.
+
+Forecasts: R1 MET (the row fails). R2 MET (the roll named, tipped, in the flare 2, the quarters 6, the flare 12). R3 MET (the glass named, tipped, in the quarters 6 and the flare 12). R4 MET (the other three name neither). None fell.
+
+**Red by name from now, on scratch only:** the Donnie row (tests/shop.donniestays.test.ts, 1 of 1), beside the four bottle rows (tests/shop.bottlestays.test.ts, 4 of 4). Not offered, not laid, named to no one but the lead. No mend follows from me.
+
+**Limits.** Six starts, not the 180: the row cannot say how many starts carry the fault; sections 128 and 130 hold those counts (89 and 49 of the 93, at 3 s). The row reads to 4.5 s after the asking; anything later is not read. It reads the two things the lead named and no other thing of Donnie's or of any other man.
