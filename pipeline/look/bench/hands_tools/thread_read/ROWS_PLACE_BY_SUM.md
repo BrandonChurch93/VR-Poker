@@ -72,3 +72,16 @@ the first row (film). The tool reads that row 18.9 to 28.6 px in. BY FILE hem_ro
 of the median light across (its head note), so its zero lies 4 to 8 px farther toward the sleeve than lines400.txt's line: at
 about the foot of the hem's step, as line 1 of the read above says from the rows' places. Two sums agree on it; neither is a
 print of the tool's own zero, which stays UNKNOWN until printed.
+
+## Added 04:07 MT: the same from the tool's own kept zero (zero_ring.py, t_zero_ring.txt; held files, no page, no picture)
+
+The whole line's kept lay of the standing hem (hem_rows_f.py, saved 23:11 MT Dec 10; STATED to be the standing hem's) puts the
+tool's zero 5.7 to 10.1 px outside the hem's widest ring, on the face of the hem's step between the rings v 0.1920 and 0.1960,
+on neither ring. From that zero, by sum over all three stretches of each cuff (rough right, rough left, film right, film left):
+- the rows now: 0.089, 0.089, 0.091, 0.098 W in and 0.157, 0.161, 0.158, 0.164 W in (MEASURED 0.091 to 0.113 and 0.158 to 0.191);
+- seen at the copies' 0.050 to 0.069 W in: v 0.178 to 0.187, that is 0.924 to 0.971 of the cuff's length (the standing row's
+  limit for that twin is 0.915, and 0.887 for H5): over the limit on all four cuffs;
+- seen at the copies' 0.116 to 0.145 W in: v 0.149 to 0.164, 0.769 to 0.847 of the cuff's length (limit 0.77): the least end is
+  inside by 0.001 on one cuff, the rest over.
+So the read's lines 2 and 3 stand with these numbers in place of 0.926 to 0.975 and 0.778 to 0.862, and line 1 is mended: the
+zero is on the step's face, 0.4 px past the foot's ring to 3.4 px short of it, not at the foot's ring itself.
