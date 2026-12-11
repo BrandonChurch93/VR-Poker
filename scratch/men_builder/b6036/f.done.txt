@@ -1,0 +1,14 @@
+BEGIN 12:10:53 AM on e2777294623719ff7887417b3eaacf592d6e8e83, git status 0 lines
+ON d132284d 12:10:53 AM, git status 0 lines, man.ts 5c64a1232efe, test 1bbfcac5d50d
+DISK before d132284d: 1893 MB 12:10:53 AM
+copy made
+d132284d END 12:11:33 AM:  Tests 2 passed | 8 skipped (10); EXIT 0; git status 0 lines
+ON bb21df51 12:11:33 AM, git status 0 lines, man.ts 5c64a1232efe, test 1bbfcac5d50d
+DISK before bb21df51: 1893 MB 12:11:33 AM
+copy made
+bb21df51 END 12:12:07 AM:  Tests 2 failed | 8 skipped (10); EXIT 1; git status 0 lines
+ON e2777294 12:12:08 AM, git status 0 lines, man.ts 5c64a1232efe, test 1bbfcac5d50d
+DISK before e2777294: 1893 MB 12:12:08 AM
+copy made
+e2777294 END 12:12:44 AM:  Tests 2 failed | 8 skipped (10); EXIT 1; git status 0 lines
+BACK 12:12:44 AM on e2777294623719ff7887417b3eaacf592d6e8e83 branch scratch/men_builder-b5978-rows, git status 0 lines, disk 1893 MB

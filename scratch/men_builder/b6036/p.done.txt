@@ -1,0 +1,4 @@
+BEGIN 12:10:44 AM on e2777294623719ff7887417b3eaacf592d6e8e83, git status 0 lines
+DISK before: 1893 MB 12:10:45 AM
+copy made
+END 12:10:52 AM:  Tests 2 failed | 19 skipped (21); EXIT 1; git status 0 lines; disk 1893 MB
