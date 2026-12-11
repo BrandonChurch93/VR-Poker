@@ -1,0 +1,23 @@
+fold2_p1_older_walk_note1.txt -- a dated note beside fold2_p1_older_walk.IX.print.txt (e67b67e2), which is not reworded. By
+/root/vince_head_second, clock read 8:02:24 AM MT, Dec 11, 2026. Read through the API, as words VIII name it ("that commit's
+own message and the files it changed name the step"): ONE call, repos/.../commits/8d789e904f1153b9df54069fcd0aebbc030cafda,
+written under /dev/shm/fold2_older. MEASURED, as jq printed it:
+  parents: 46b65c50679779f483dcfd1224d4ff0f1932e220 | files changed: 2
+  modified public/assets/men/vince-head.film.glb, blob 9a83d8be1c68e91040161031174af03f585d65aa
+  modified public/assets/men/vince-head.rough.glb, blob 85eb304cf4094956fc4ecbe3c293242472f47724
+  its message, the first nine lines:
+    | film 9,990,576 B (pair o with the rough's tooth mend, PLACED): the pair of built/ put into public/assets/men (lead's B3995, B4013)
+    | 
+    | public/assets/men/vince-head.film.glb: 9,557,516 B before (blob 4810ec7f),
+    | 9,990,576 B after (blob 9a83d8be1c68e91040161031174af03f585d65aa).
+    | public/assets/men/vince-head.rough.glb: 2,901,760 B before (blob b0ede468),
+    | 3,540,812 B after (blob 85eb304cf4094956fc4ecbe3c293242472f47724).
+    | The same bytes as pipeline/heads/vince/tripo/built/ (film 33c425c2, rough
+    | b84f9d48). Film 28,273 points; film's spare under the 10,000,000 B bar is
+    | 9,424 B.
+WHAT IT SAYS: 8d789e90 made nothing; it laid into public/assets/men "the same bytes as pipeline/heads/vince/tripo/built/".
+The film it laid is the first of the film path's list with 28,273 points (walk IX: the film before it has 20,182). So the step
+that put the 22 points where they stand lies in the history of the SECOND path, pipeline/heads/vince/tripo/built/
+vince-head.film.glb, before 8d789e90. That path is not read: B6265 (3) orders the one film path; asked in Report 333.
+What "film 33c425c2" in the message names (a commit or the start of a hash of the file): UNKNOWN; it is not the film's git
+blob, which the same message gives as 9a83d8be.
