@@ -4017,3 +4017,12 @@ STATED, from a read of the file's text by a scratch script (/dev/shm/k/rough_row
   under it at the laugh's peak"; "the 8 points of the lower lids' rim stand where the named rough of 3a673d34 had them"
   (QH4 moves none of the lids' points: its lowest moved place stands at 72.1 mm). On a written file these are read first.
 Nothing built; no row reworded; no bar moved.
+
+## 5:29 PM MT, Dec 10: words pushed BEFORE the count: toward his file or from it, apart by the part of the rule (job 1162)
+
+Job 1161 read the changed px whole. QH4 has two parts: the temples' 8 points and the other 28 above the brows. This count
+tells them apart: each changed px goes to the part whose moved point is nearest in the picture; per part and step (over
+0.25, 1, 2, 5 mm): px, toward his, from his, and the same in the box. Tool
+`hairline_px_toward_his_or_from_it_by_the_part_of_the_rule.py`; job 1162. It is a read of what each part does by depth; it
+words no rule (a rule of one part alone cannot bring bar 1 to 0: 14 of the 29 points over 3 mm lie at the temples, 15
+elsewhere). No bar named or moved; no file written; nothing built.
