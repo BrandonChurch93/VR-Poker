@@ -1,0 +1,17 @@
+by sum: the box v 0.1285 to 0.1782 (14.5 mm wide); the tight span v 0.1403 to 0.1756 (10.3 mm); the rows 7.5 mm apart
+film: lines taken: box 50, span 36
+   the tool's own measure (median of all, thread and all): the span's over the box's 1.046   [the stills, STATED: ours 1.025 to 1.045; the copies 0.921 to 0.961]
+   the thread left out: mean 0.998, median 0.986
+   thread's share of the texels: box 0.153, span 0.212
+   the cloth between the rows alone (0.020 W clear of each row; 17 lines): the tool's measure 0.950 of the box's; the thread left out, mean 0.994
+   T1 by the tool's measure on the sheet: box 1.670, span 1.596
+   bands as the right cuff's still took them (K 1.75; box v 0.1160 to 0.1837, span v 0.1368 to 0.1791): the tool's measure 0.993; the thread left out, mean 0.989; thread's share box 0.111, span 0.178
+   bands as the left cuff's still took them (K 1.43; box v 0.1214 to 0.1813, span v 0.1383 to 0.1776): the tool's measure 1.016; the thread left out, mean 0.992; thread's share box 0.123, span 0.191
+rough: lines taken: box 25, span 18
+   the tool's own measure (median of all, thread and all): the span's over the box's 1.057   [the stills, STATED: ours 1.025 to 1.045; the copies 0.921 to 0.961]
+   the thread left out: mean 0.996, median 0.996
+   thread's share of the texels: box 0.128, span 0.178
+   the cloth between the rows alone (0.020 W clear of each row; 8 lines): the tool's measure 0.900 of the box's; the thread left out, mean 1.003
+   T1 by the tool's measure on the sheet: box 1.440, span 1.362
+   bands as the right cuff's still took them (K 1.75; box v 0.1160 to 0.1837, span v 0.1368 to 0.1791): the tool's measure 1.012; the thread left out, mean 0.990; thread's share box 0.092, span 0.146
+   bands as the left cuff's still took them (K 1.36; box v 0.1225 to 0.1808, span v 0.1386 to 0.1773): the tool's measure 1.029; the thread left out, mean 0.991; thread's share box 0.107, span 0.161

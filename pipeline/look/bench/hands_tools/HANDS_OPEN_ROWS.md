@@ -597,3 +597,12 @@ Four rows carried since the morning, by file read and the records alone (nothing
   the sheets (0.988 to 1.021), where the stills read it paler (1.025 to 1.045) and the copies' is darker (0.921 to
   0.961). The lip's wide pale band stands 2.4 to 5.6 mm past the first row; its foot at the row is met by the
   trough. What the stills hold over the sheets (0.02 to 0.06) is not on the colour sheet: UNKNOWN which part holds it.
+
+## Added 21:08 MT (no row above is taken away)
+
+- Mend of the section before this one (my slip): its last sentence does not stand. The stills' tool takes ONE span
+  across both rows and the median of all its px, thread and all. Read so on the sheets (sheet_span.py), the span
+  reads 0.993 to 1.057 of the box, and 0.989 to 0.998 with the thread left out. The stills' 1.025 to 1.045 lie
+  inside the first. So "thread close by the rows" on ours is the measure's own lift, not a part laid on the cuff;
+  the row stays red by name against the copies' 0.921 to 0.961. The parts of the hem lines taken at 17:40 were kept
+  in no file (a second slip): the nearest found gives 1.028 where 1.033 is recorded.

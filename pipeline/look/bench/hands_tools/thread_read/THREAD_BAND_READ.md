@@ -90,11 +90,50 @@ of v, 1.4 mm. Print: `t_sheet_cloth.txt`.
   side read 0.967 to 1.007 of the box's cloth (rough) and 0.966 to 0.997 (film). The pale band itself stands further out:
   1.04 to 1.19 from v 0.179 to 0.190, 2.4 to 5.6 mm past the first row.
 - The trough's own lines read 0.949 to 0.978 of the box's cloth, one to two texels each side of a row on rough.
-- So what the stills hold over the sheets (0.02 to 0.06) is not laid on the colour sheet. Set beside, not proven:
+- [MENDED 21:08 MT, see the next section: this point does not stand. The band and the measure taken here are not the
+  tool's own.] So what the stills hold over the sheets (0.02 to 0.06) is not laid on the colour sheet. Set beside, not proven:
   a px of the still spans about 1.5 texels on film and 0.8 on rough, and the thread beside it reads 1.39 to
   1.57 of the cloth on the sheets; the normal sheet tilts the thread's flanks 28 to 34 degrees each way (this
   evening's read). Which of them holds it: UNKNOWN.
 - Against the copies the difference is the other way and larger (0.92 to 0.96): their cloth by the rows is darker
   than their box's. The script lays a trough 0.6 to 1.2 mm wide each side that lowers a line by 2 to 5 in 100.
+
+No trial is offered. No bar is moved.
+
+## Mend, added 21:08 MT: the sheets read with the tool's OWN band and OWN measure (sheet_span.py; the sheets alone, no draw)
+
+Red first, my slip: the section above set two things beside the stills' 1.025 to 1.045 that are not what the stills'
+tool takes. (a) thread_band.py's "tight" is ONE span, from 0.020 W on the hem's side of the first row to 0.020 W
+past the second, with the cloth between the rows in it; the words "0.020 W either side of the two rows" above are
+loose and I read them as two narrow bands. (b) The tool's "cloth" is the median colour of ALL the px of the band,
+thread and all; I left the thread out. The numbers of the section above are right for what they name (the cloth
+alone, within 0.020 W of a row); its last two points, which set them beside the stills, do not stand. Print:
+`t_sheet_span.txt`.
+
+| the span's cloth over the box's, on the sheets | film | rough |
+|---|---|---|
+| the tool's own measure (median of all), bands laid by sum | 1.046 | 1.057 |
+| the same, bands as wide on the cloth as the stills' rows say (right, left) | 0.993, 1.016 | 1.012, 1.029 |
+| the thread left out (mean of the cloth's texels), bands laid by sum | 0.998 | 0.996 |
+| the thread left out, bands as the stills' rows say (right, left) | 0.989, 0.992 | 0.990, 0.991 |
+| thread's share of the texels, box and span, bands laid by sum | 0.153 and 0.212 | 0.128 and 0.178 |
+| in the stills, as recorded (STATED; right, left) | 1.043, 1.045 | 1.033, 1.025 |
+
+- The cloth itself is level: with the thread left out the span reads 0.989 to 0.998 of the box on every band laid.
+- The tool's measure lifts the span where the thread's share is larger: the same texels read 0.993 to 1.057 by it.
+  The stills' 1.025 to 1.045 lie inside that. So the stills' "paler cloth by the rows" is not shown to be more than
+  the measure's own lift: the median of all the px rises where more of them are thread. Set beside, not proven: how
+  wide the still's bands lie on the cloth is a sum from the rows' seen gap (0.062 W right, 0.076 to 0.080 left,
+  against 0.109 W on the sheet), and the first row's seen place (0.089 to 0.111 W in) does not fit one such scale.
+- The copies read 0.921 to 0.961 by the same measure, which lifts a span with more thread in it. If their
+  thread's share rises in the span as ours does (not read), the copies' cloth between and by the rows lies under
+  their box's by at least what is recorded. How much with the thread left out: not read (UNKNOWN).
+- The cause named UNKNOWN in the 17:40 read ("what makes ours paler by the rows") is, by the sheets, the measure and
+  not a part laid on the cuff. The row stays red by name: ours stand 0.06 to 0.12 over the copies by the tool.
+- The page read named at 9:04 PM (the normal sheet laid flat; the thread's colour laid at the cloth's) is not drawn:
+  the sheets answer it without a draw.
+- A second slip, said here: the parts of each hem's line taken at 17:40 (the tool's F0 and F1) were kept in no file.
+  On the right cuff of rough the nearest part found, 0.60 to 0.85, gives 1,820 px and 1.028 where 1,816 px and 1.033
+  are recorded. The 17:40 print therefore cannot be made again to the last px from a record.
 
 No trial is offered. No bar is moved.
