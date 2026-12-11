@@ -631,3 +631,17 @@ Nothing here is mended, named, offered or laid; no mend is opened (the lead's B6
   above (what tips the glass in the other 45) is closed: the bottle. Whether roll.Donnie.0 was tipped at the asking
   is still not read. Sections 129, 130.
 - FALLEN FORECASTS since mail 439: K6 by one, and the second half of K5 (section 130).
+
+## Brought up to mail 441 (written 1:29 PM MT, Dec 11, 2026, by the clock)
+
+- THE WHISKEY BOTTLE on f0aca6de, the hand's push, NOT MENDED. Of f0aca6de's 100 starts, on every tick to the tick
+  before the hold tick on which the hand's flat reaches the bottle taken as standing in its place (2 to 8 ticks a
+  start; my copy of the reach, its control met 100 of 100), my copy of road (b)'s one line would pass the bottle by:
+  100 of 100, a tick not passed by in 0. This is a read on one tree by two copies. It is NOT a count on a tree
+  holding both; none is made. The forecast for such a tree (glass 0, bottle 0, both 0) stays a forecast. Sections
+  131, 132.
+- Donnie's roll at the asking, the UNKNOWN of the part above: on f0aca6de's 100 it carries the tipped mark at the
+  asking in 0. On 1c6baf8b's 93 it is still not read.
+- STILL NOT READ: whether the source leads the hand another way past a bottle that stayed; whether a tree holding
+  both brings the hand through the standing bottle (forecast, at least 90 of 100).
+- FALLEN FORECASTS since mail 440: none (L1 to L4 met, section 132).
