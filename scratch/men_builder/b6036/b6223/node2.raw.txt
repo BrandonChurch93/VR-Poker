@@ -1,0 +1,22 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_b6235_n.test.ts > B6235 > B6235 step 4 against its bar
+B6235N from his rest | call.2 | the right wrist's own move into each step of the clip: , 1: 59.92, 2: 71.57, 3: 42.35, 4: 10.85, 5: 0.07, 6: 0.04, 7: 0.00, 8: 6.24, 9: 16.38, 10: 18.37, 11: 14.37
+B6235N drawn step 1 after the cut | vince.action.sip.2 step 42 PLAYS | way | R 51.20 mm | own from rest 0.00 | bar 60.00 | under by 8.80
+B6235N drawn step 2 after the cut | vince.action.call.3 step 0 PLAYS | mix | R 27.41 mm | own from rest 0.00 | bar 60.00 | under by 32.59
+B6235N drawn step 3 after the cut | vince.action.call.3 step 1 PLAYS | mix | R 61.19 mm | own from rest 59.92 | bar 60.00 | OVER by 1.19
+B6235N drawn step 4 after the cut | vince.action.call.3 step 2 PLAYS | mix | R 72.37 mm | own from rest 71.57 | bar 72.57 | under by 0.20
+B6235N drawn step 5 after the cut | vince.action.call.3 step 3 PLAYS | mix | R 42.36 mm | own from rest 42.35 | bar 60.00 | under by 17.64
+B6235N drawn step 6 after the cut | vince.action.call.3 step 4 PLAYS | clip | R 10.95 mm | own from rest 10.85 | bar 60.00 | under by 49.05
+B6235N drawn step 7 after the cut | vince.action.call.3 step 5 PLAYS | clip | R 0.26 mm | own from rest 0.07 | bar 60.00 | under by 59.74
+B6235N drawn step 8 after the cut | vince.action.call.3 step 6 PLAYS | clip | R 0.29 mm | own from rest 0.04 | bar 60.00 | under by 59.71
+
+ ✓ |unit| tests/zz_b6235_n.test.ts (34 tests | 33 skipped) 925ms
+     ✓ B6235 step 4 against its bar  923ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 33 skipped (34)
+   Start at  14:01:17
+   Duration  3.96s (transform 2.24s, setup 0ms, import 2.86s, tests 925ms, environment 0ms)
+

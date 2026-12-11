@@ -22,3 +22,22 @@ B6214 names 1.2 mm as the furthest any step is over; a step 4 further over than 
 WHERE MOST LIKELY WRONG: the reach to his stack is drawn in the cut and in the start from rest alike; if the
 own step is smaller than I think, the read of B6214 and this one cannot both hold, and I say so at once.
 Cost: 5 to 15 s, one process, 0 MB.
+
+## (2) as read (added 7:03 AM MT). MEASURED, 7:01:16 to 7:01:22 AM MT, 6 s, 1 passed, 33 skipped; disk 1,877 MB
+
+Sameness MET: drawn step 3 reads 61.19 mm against a bar of 60.00, over by 1.19.
+DRAWN STEP 4 AFTER THE CUT: 72.37 mm; its own step from his rest (call.3 step 2) 71.57 mm; its bar 72.57 mm.
+NOT OVER: under by 0.20 mm. Forecast right (own between 70.2 and 80; not over).
+Beside it: step 3's own step from his rest is 59.92 mm, 0.08 mm under 60, so its bar is the flat 60 and the cut's
+step is 1.27 mm longer than the clip's own. In this cut step 3 alone is over.
+
+## One more read by Node for the paper of (3), its words before it
+
+WHY: the paper's roads turn on WHERE the 1.27 mm comes from, and I hold no print of it. No build, no drawing.
+WHAT: the same copy with one row more (copy3.py): the right wrist's place at his rest, on the uncut sip's steps
+41, 42 and the step after, on the cut's drawn steps 1 to 4, and on the call's first four drawn steps from his
+rest, with what plays and the mix on each; the distances between them in mm.
+FORECAST: the call from his rest is itself a going-over (mix 0.20 to 0.80 on its first four drawn steps); the
+cut's drawn step 1 ends 3 to 8 mm from where the uncut sip's step 42 ends; the uncut step 42 ends within 0.5 mm
+of his rest. WHERE MOST LIKELY WRONG: the second; I only know the two steps differ by 3.1 mm in length.
+Cost 5 to 15 s, a 23 KB copy under tests/ for that long, removed; 0 MB.
