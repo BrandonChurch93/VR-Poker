@@ -99,3 +99,4 @@ BY SUM, from the rest pose (poses.ts 57-62), open hand, balls as the source's, b
   more, left pinch 57.2 or more.
 NOT SUMMED: the solid's lag behind the asked way (4 mm allowed for, scripted.ts 700); a hand that does not
 start from rest.
+- SET RIGHT of a line number above: the way kept as drawn where no lift clears is scripted.ts 720, not 721.
