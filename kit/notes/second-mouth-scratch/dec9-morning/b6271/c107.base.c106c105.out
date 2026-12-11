@@ -1,0 +1,30 @@
+CHECK 1, seen first: page_c106.film.log prints 16 rows, 8 failed and 8 passed; page_c105.film.log prints 16 rows, 8 failed. CHECK HOLDS (16 rows each).
+  row  1: RED in the new draw, RED in the old; the row's words the same
+  row  2: green in the new draw, green in the old; the row's words the same
+  row  3: green in the new draw, green in the old; the row's words the same
+  row  4: green in the new draw, green in the old; the row's words the same
+  row  5: RED in the new draw, RED in the old; the row's words the same
+  row  6: green in the new draw, green in the old; the row's words the same
+  row  7: RED in the new draw, RED in the old; the row's words the same
+  row  8: RED in the new draw, RED in the old; the row's words the same
+  row  9: RED in the new draw, RED in the old; the row's words the same
+  row 10: green in the new draw, green in the old; the row's words the same
+  row 11: green in the new draw, green in the old; the row's words the same
+  row 12: RED in the new draw, RED in the old; the row's words the same
+  row 13: RED in the new draw, RED in the old; the row's words the same
+  row 14: green in the new draw, green in the old; the row's words the same
+  row 15: RED in the new draw, RED in the old; the row's words the same
+  row 16: green in the new draw, green in the old; the row's words the same
+  rows that did not keep their state from draw to draw: 0
+PRINT LINES ([mouthpage] and [mouthhold] film lines, the side prints with them): new 28, old 26; the same to the letter 22; only in the new 6; only in the old 4
+  only in the new: [mouthpage SCRATCH c106] film px that hold two draws, no bar (a px whose colour on the parts' picture stands more than 6 from every flat colour as read back): the outline's runs: 2379 px in 132 columns; px that hold two draws 225;
+  only in the new: [mouthpage] film the dark over the tooth tops by parts, no bar (B3627 (4)): of the 33 px, by the parts' picture: lower teeth 5, skin 28; 7 of them inside the outline's own column run; as lit and with the paint alone (mean Lum): lo
+  only in the new: [mouthpage] film inside on the trial head /tmp/s113/base.film.glb, no bar (B3304 (1)): 684 px of the box stand at exactly 0, 0, 0 as lit; the same px with the paint alone are a mean 0, 0, 0 of 255, 684 of them at exactly 0, 0, 0 t
+  only in the new: [mouthhold] film, the trial head /tmp/s113/base.film.glb, the hold, the corner at the picture's right: loop point 2342 at px 912.1, 540.5, box x 906 to 915, y 540 to 545; px by the parts' picture: hollow 38, lower teeth 1, skin 21
+  only in the new: [mouthhold] film, the trial head /tmp/s113/base.film.glb, the hold, the corner at the picture's left: loop point 1705 at px 762.1, 545.9, box x 759 to 768, y 545 to 550; px by the parts' picture: hollow 27, lower teeth 4, skin 29;
+  only in the new: [mouthhold SCRATCH c106] film the hold's two corner boxes, px by px, no bar (side x,y: the parts' picture's three channels; Lum as lit and whether it stands under the row's own dark cut): R 906,540: parts 0 0 220; lit 24.3 dark | 
+  only in the old: [mouthpage] film the dark over the tooth tops by parts, no bar (B3627 (4)): of the 33 px, by the parts' picture: skin 33; 7 of them inside the outline's own column run; as lit and with the paint alone (mean Lum): skin 56.8 and 143
+  only in the old: [mouthpage] film inside on the trial head /tmp/s113/base.film.glb, no bar (B3304 (1)): 684 px of the box stand at exactly 0, 0, 0 as lit; the same px with the paint alone are a mean 0, 0, 0 of 255, 684 of them at exactly 0, 0, 0 t
+  only in the old: [mouthhold] film, the trial head /tmp/s113/base.film.glb, the hold, the corner at the picture's right: loop point 2342 at px 912.1, 540.5, box x 906 to 915, y 540 to 545; px by the parts' picture: hollow 38, skin 22; under Lum 40:
+  only in the old: [mouthhold] film, the trial head /tmp/s113/base.film.glb, the hold, the corner at the picture's left: loop point 1705 at px 762.1, 545.9, box x 759 to 768, y 545 to 550; px by the parts' picture: hollow 27, skin 33; under Lum 40: 
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.

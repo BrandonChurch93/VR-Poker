@@ -1,0 +1,36 @@
+Written 8:24:53 AM MT Dec 11 (clock read). Disk free 3329 MB, memory free 7158 MB (df -m, free -m).
+c107, WORDS AND FORECAST, pushed before the draw (B6271 (1) and (2)). The second mouth's builder.
+
+MISSES FIRST
+M1. All reds stand: film rows 1, 5, 7, 8, 9, 12 left, 13 and 15. Nothing is placeable. No row is called red or green on one
+    draw alone from here on; this draw is the second on one tree.
+M2. I read "your red row's px" as row 13's (the corners' dark share), the row my last mail left UNKNOWN px by px. If you
+    meant another row, this draw does not print it.
+
+WHAT IT IS: the second film draw on the same tree as c106: the base film /tmp/s113/base.film.glb on bcbbbe7c, the laid copy
+in /tmp/lay, one process, t17_chain.sh as pushed. NOTHING CHANGED between the two but ONE side print: row 13's dark gaps px
+by px, the count and the places. MEASURED (c107.copy.diff: 19 lines added, 1 line changed, which is the return that carries
+the print out): the print walks the picture as the row's own gapAt does, stands in a try of its own, and is read by no row.
+No mend, no make, nothing placed, named, offered; no bar moved or reworded; no row skipped or pinned. The copy is laid in
+/tmp/lay for the draw alone and taken out after, as in every draw before.
+
+GROUND, MEASURED before the draw (python3 c107read.py on kept logs; tool pushed first, push 495, 1275ac2b):
+ c104 against c103, and c105 against c104, three draws under the same rules: 0 rows changed state; every print line of the
+ older draw stands in the newer to the letter (24 of 24, 25 of 25), the px lists among them; the one line more is the print
+ that draw added. c106 against c105: 0 rows changed state; 22 lines the same; the 4 that differ are the names under the cut.
+
+FORECAST, c107 against c106
+ F1. All 16 rows keep their state: rows 1, 5, 7, 8, 9, 12, 13, 15 RED; rows 2, 3, 4, 6, 10, 11, 14, 16 green.
+ F2. Rows that do not keep their state: none.
+ F3. By how many px: 0. Each row's number the same to the last digit. All 28 print lines of c106 stand in c107 to the
+     letter, the px lists among them: row 1's 33 px, row 15's 120 px of the two boxes, row 16's 7 px.
+ F4. One line only in the new draw: the c107 print. None only in the old.
+ F5. The c107 print's middle gaps: 12 px at the picture's left and 15 px at the picture's right, as the row's own line.
+     How many rows of px each end column holds, and the places: UNKNOWN before the draw.
+A row that does not keep its state is mailed at once.
+
+WEAKNESS, said before the draw: two draws on one machine, one after the other, say nothing of another machine or another
+day; "the same to the letter" is of printed numbers, not of every px of the pictures.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.

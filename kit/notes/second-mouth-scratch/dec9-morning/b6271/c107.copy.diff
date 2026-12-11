@@ -1,0 +1,24 @@
+599c599,617
+<           return { tenth, rowFirst: rf, rowLast: rl, rowPx, leftGap: gapAt(rf, -1, a.dark), rightGap: gapAt(rl, 1, a.dark), atCuts: a.cornerCuts.map((cut: number): [number, number, number] => [cut, gapAt(rf, -1, cut), gapAt(rl, 1, cut)]) };
+---
+>           const gapPxScratch: string[] = []; // SCRATCH c107, print lines only, read by no row
+>           try {
+>             for (const [nm, xe, d] of [["the picture's left", rf, -1], ["the picture's right", rl, 1]] as [string, number, number][]) {
+>               let ya = -1, yb = -1;
+>               for (let y = y0; y < y1; y++) if (inRow[(y - y0) * bw + (xe - x0)]) { if (ya < 0) ya = y; yb = y; }
+>               let tot = 0; const rws: string[] = [], gps: number[] = [];
+>               for (let y = Math.max(y0, ya - 1); y <= Math.min(y1 - 1, yb + 1); y++) {
+>                 let x = xe + d, skip = 0;
+>                 while (x >= x0 && x < x1 && lum(lamps, x, y) >= a.dark && skip < a.cornerSkip) { x += d; skip++; }
+>                 if (x < x0 || x >= x1 || lum(lamps, x, y) >= a.dark) { gps.push(0); rws.push(`y ${y - y0}: no dark px after ${skip} lit px, gap 0`); continue; }
+>                 const from = x; while (x >= x0 && x < x1 && lum(lamps, x, y) < a.dark) x += d;
+>                 const n = Math.abs(x - from), last = x - d; tot += n; gps.push(Math.abs(x - xe) - 1);
+>                 rws.push(`y ${y - y0}: ${skip} lit px, then dark x ${Math.min(from, last) - x0} to ${Math.max(from, last) - x0} (${n} px), gap ${Math.abs(x - xe) - 1}, ended by ${x >= x0 && x < x1 ? `Lum ${lum(lamps, x, y).toFixed(1)}` : "the box's side"}`);
+>               }
+>               gps.sort((p, q) => p - q);
+>               gapPxScratch.push(`${nm}: the row's end column x ${xe - x0}, its run y ${ya - y0} to ${yb - y0}; ${tot} dark px in ${rws.length} rows of px; the middle gap ${gps.length ? (gps[(gps.length - 1) >> 1]! + gps[gps.length >> 1]!) / 2 : 0} px: ${rws.join("; ")}`);
+>             }
+>           } catch (e) { gapPxScratch.push(`the print failed: ${String(e)}`); }
+>           return { gapPxScratch, /* SCRATCH c107 */ tenth, rowFirst: rf, rowLast: rl, rowPx, leftGap: gapAt(rf, -1, a.dark), rightGap: gapAt(rl, 1, a.dark), atCuts: a.cornerCuts.map((cut: number): [number, number, number] => [cut, gapAt(rf, -1, cut), gapAt(rl, 1, cut)]) };
+1046a1065
+>       console.log(`[mouthpage SCRATCH c107] ${tier} row 13's dark gaps px by px, no bar (box x and y; the dark cut and the skip are the row's own): ${((c as unknown as { gapPxScratch?: string[] }).gapPxScratch ?? []).join(' | ')}`); // SCRATCH c107
