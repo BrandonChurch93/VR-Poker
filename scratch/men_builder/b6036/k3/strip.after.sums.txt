@@ -1,0 +1,4 @@
+63490df12beae294cb3bc0fca206ee973213a8bbeddaac2ec43634057507d312  ./donnie/built/man.js
+57fd20c88ded2d23c227cc890f0d05e9676f807a90ccf4f0409d503d376132ca  ./men/headsum.js
+8cc9dcb0c098cc13a8089aa7cf4505e46c11652e724535cff04ba90f1a872088  ./men/walkkept.js
+a4abde8450ef223bfc1ae1cc048da20eb1db939fe8ad4b47d1add8c28c9f193d  ./vince/built/man.js

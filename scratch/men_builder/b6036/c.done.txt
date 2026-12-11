@@ -1,0 +1,8 @@
+BEGIN 6:17:12 AM; disk 1882 MB; git status 0 lines
+c.1.e9fbd4a3 | on e9fbd4a38a8af479abaac539e1c9a13643cf6519 | began 6:17:12 AM | EXIT 1 | Tests  2 failed | 2 passed | 2 expected fail (6) | 24 s | disk before 1882 MB, after 1882 MB | ended 6:17:36 AM
+c.1.3912e8d9 | on 3912e8d915173b2104d76902ce3d58787c2933b1 | began 6:17:36 AM | EXIT 1 | Tests  2 failed | 2 passed | 2 expected fail (6) | 24 s | disk before 1882 MB, after 1882 MB | ended 6:18:00 AM
+c.2.e9fbd4a3 | on e9fbd4a38a8af479abaac539e1c9a13643cf6519 | began 6:18:00 AM | EXIT 1 | Tests  2 failed | 2 passed | 2 expected fail (6) | 23 s | disk before 1882 MB, after 1882 MB | ended 6:18:23 AM
+c.2.3912e8d9 | on 3912e8d915173b2104d76902ce3d58787c2933b1 | began 6:18:23 AM | EXIT 1 | Tests  2 failed | 2 passed | 2 expected fail (6) | 23 s | disk before 1882 MB, after 1882 MB | ended 6:18:46 AM
+c.3.e9fbd4a3 | on e9fbd4a38a8af479abaac539e1c9a13643cf6519 | began 6:18:46 AM | EXIT 1 | Tests  2 failed | 2 passed | 2 expected fail (6) | 23 s | disk before 1882 MB, after 1882 MB | ended 6:19:09 AM
+c.3.3912e8d9 | on 3912e8d915173b2104d76902ce3d58787c2933b1 | began 6:19:09 AM | EXIT 1 | Tests  2 failed | 2 passed | 2 expected fail (6) | 24 s | disk before 1882 MB, after 1882 MB | ended 6:19:33 AM
+END 6:19:33 AM; disk 1882 MB; on 3912e8d915173b2104d76902ce3d58787c2933b1, branch scratch/men_builder-b6170-share; git status 0 lines

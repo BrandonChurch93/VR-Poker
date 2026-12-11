@@ -1,0 +1,13 @@
+read 1 on 3912e8d9: us a sum 453, 618, 494, 505 (Vince seed 2, Donnie seed 2, Vince seed 1987, Donnie seed 1987); over all its sums 517.9; faces a sum 4.95, 7.84, 6.28, 7.73; the most 88, 132, 126, 148
+read 1 on e9fbd4a3: us a sum 515, 650, 468, 503 (Vince seed 2, Donnie seed 2, Vince seed 1987, Donnie seed 1987); over all its sums 535.1; faces a sum 4.97, 7.84, 6.28, 7.73; the most 88, 132, 126, 148
+read 2 on 3912e8d9: us a sum 464, 646, 452, 485 (Vince seed 2, Donnie seed 2, Vince seed 1987, Donnie seed 1987); over all its sums 512.7; faces a sum 4.95, 7.84, 6.28, 7.73; the most 88, 132, 126, 148
+read 2 on e9fbd4a3: us a sum 518, 684, 478, 503 (Vince seed 2, Donnie seed 2, Vince seed 1987, Donnie seed 1987); over all its sums 547.0; faces a sum 4.97, 7.84, 6.28, 7.73; the most 88, 132, 126, 148
+read 3 on 3912e8d9: us a sum 475, 636, 496, 561 (Vince seed 2, Donnie seed 2, Vince seed 1987, Donnie seed 1987); over all its sums 542.3; faces a sum 4.95, 7.84, 6.28, 7.73; the most 88, 132, 126, 148
+read 3 on e9fbd4a3: us a sum 446, 603, 479, 491 (Vince seed 2, Donnie seed 2, Vince seed 1987, Donnie seed 1987); over all its sums 505.2; faces a sum 4.97, 7.84, 6.28, 7.73; the most 88, 132, 126, 148
+3912e8d9: reads 3; means 464.0, 633.3, 480.7, 517.0, 524.3; spreads (most less least) 22.0, 28.0, 44.0, 76.0, 29.6; counted the same in every read: True
+e9fbd4a3: reads 3; means 493.0, 645.7, 475.0, 499.0, 529.1; spreads (most less least) 72.0, 81.0, 11.0, 12.0, 41.8; counted the same in every read: True
+Vince seed 2: new tip's mean less e9fbd4a3's -29.0 us; the smaller spread 22.0, the larger 72.0; not red
+Donnie seed 2: new tip's mean less e9fbd4a3's -12.3 us; the smaller spread 28.0, the larger 81.0; not red
+Vince seed 1987: new tip's mean less e9fbd4a3's +5.7 us; the smaller spread 11.0, the larger 44.0; not red
+Donnie seed 1987: new tip's mean less e9fbd4a3's +18.0 us; the smaller spread 12.0, the larger 76.0; RED BY NAME (higher by more than the smaller spread)
+over all sums: new tip's mean less e9fbd4a3's -4.8 us; the smaller spread 29.6, the larger 41.8; not red

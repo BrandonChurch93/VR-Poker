@@ -1,0 +1,8 @@
+BEGIN 6:15:01 AM on 3912e8d915173b2104d76902ce3d58787c2933b1, branch scratch/men_builder-b6170-share, git status 0 lines; disk 1882 MB
+copy made
+n.w.red | began 6:15:01 AM | EXIT 1 | Tests  1 failed | 3 passed (4) | 20 s | disk 1882 MB | ended 6:15:21 AM
+n.men.walkshare | began 6:15:21 AM | EXIT 0 | Tests  4 passed (4) | 21 s | disk 1882 MB | ended 6:15:42 AM
+copy made
+n.e.red | began 6:15:42 AM | EXIT 1 | Tests  1 failed | 1 passed (2) | 40 s | disk 1882 MB | ended 6:16:22 AM
+n.men.walkempty | began 6:16:22 AM | EXIT 0 | Tests  2 passed (2) | 40 s | disk 1882 MB | ended 6:17:02 AM
+END 6:17:02 AM; disk 1882 MB; lowest sampled 1882 MB; git status 0 lines; zz files 0
