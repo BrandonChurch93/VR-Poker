@@ -1,0 +1,117 @@
+PART 4, the test's lines round each read of a code:
+-- lines 512,522
+          for (let y = from - 1; y > 0 && lum(lamps, c.x, y) < a.dark; y--) {
+            n++;
+            // (2), no bar (B3627 (4): "cause by parts before any mend"): which draw stands at each counted px on the parts' picture, whether the px
+            // lies inside the outline's own column run, and what the px is with the paint alone
+            const i = (y * WW + c.x) * 4, q = (partsPic[i]! > 127 ? 4 : 0) + (partsPic[i + 1]! > 127 ? 2 : 0) + (partsPic[i + 2]! > 127 ? 1 : 0);
+            darkBy[q]!++; darkPaintBy[q]! += lum(paint, c.x, y); darkLitBy[q]! += lum(lamps, c.x, y); if (y >= c.top) darkInOutline++;
+          }
+          // what stands right above the dark run (the first px that is not dark), by the parts' picture
+          if (n) { const i = ((from - 1 - n) * WW + c.x) * 4; darkUnderBy[(partsPic[i]! > 127 ? 4 : 0) + (partsPic[i + 1]! > 127 ? 2 : 0) + (partsPic[i + 2]! > 127 ? 1 : 0)]!++; }
+          darkOverTops += n; if (n) darkColumns++; darkTallest = Math.max(darkTallest, n);
+          for (let y = c.top - 1; y > 0 && lum(lamps, c.x, y) < a.dark; y--) darkAboveOutline++;
+-- lines 588,596
+          // which draw stands at a px on the parts' picture: 4 for red, 2 for green, 1 for blue (0: none of his head's draws)
+          const by = new Array<number>(8).fill(0), insideBy = new Array<number>(8).fill(0);
+          const partAt = (i: number): number => (partsPic[i]! > 127 ? 4 : 0) + (partsPic[i + 1]! > 127 ? 2 : 0) + (partsPic[i + 2]! > 127 ? 1 : 0);
+          for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+            const i = (y * WW + x) * 4;
+            if (lamps[i]! || lamps[i + 1]! || lamps[i + 2]!) continue;
+            n++; sr += paint[i]!; sg += paint[i + 1]!; sb += paint[i + 2]!; by[partAt(i)]!++; bx0 = Math.min(bx0, x); bx1 = Math.max(bx1, x); by0 = Math.min(by0, y); by1 = Math.max(by1, y);
+            if (!paint[i]! && !paint[i + 1]! && !paint[i + 2]!) too++;
+          }
+-- lines 664,672
+          for (let y = top; y < Math.min(y1, top + reach); y++) { let m = 0; for (let x = mid - 3; x <= mid + 3; x++) m += lumR(lamps, x, y); if (m < least) { least = m; crease = y; } }
+          // no bar: what the parts' picture holds in the 7 columns from the lip's top down the crease's reach, by its colour code (4 red, 2 green, 1 blue) with the mean colour of each
+          const seen = new Map<number, number[]>();
+          for (let x = mid - 3; x <= mid + 3; x++) for (let y = top; y < Math.min(y1, top + reach); y++) {
+            const i = (y * WW + x) * 4, q = (partsPic[i]! > 127 ? 4 : 0) + (partsPic[i + 1]! > 127 ? 2 : 0) + (partsPic[i + 2]! > 127 ? 1 : 0);
+            const g = seen.get(q) ?? [0, 0, 0, 0]; g[0]!++; g[1]! += partsPic[i]!; g[2]! += partsPic[i + 1]!; g[3]! += partsPic[i + 2]!; seen.set(q, g);
+          }
+          const under = [...seen.entries()].sort((p, q) => p[0] - q[0]).map(([q, g]) => `code ${q}: ${g[0]} px at ${Math.round(g[1]! / g[0]!)},${Math.round(g[2]! / g[0]!)},${Math.round(g[3]! / g[0]!)}`).join("; ");
+          const h = crease - top, bx0 = Math.round(mid - wide / 10), bx1 = Math.round(mid + wide / 10), by0 = Math.round(top + 0.15 * h), by1 = Math.round(top + 0.85 * h);
+-- lines 1058,1070
+          for (const [o, mat] of swapped) o.material = mat;
+          meshes.forEach((o, i) => { o.morphTargetInfluences = real[i]; for (let k = 0; k < kept[i]!.length; k++) o.morphTargetInfluences[k] = kept[i]![k]; });
+        }
+        const lum = (x: number, y: number): number => { const i = (y * a.W + x) * 4; return 0.2126 * lit[i]! + 0.7152 * lit[i + 1]! + 0.0722 * lit[i + 2]!; };
+        const partAt = (x: number, y: number): number => { const i = (y * a.W + x) * 4; return (parts[i]! > 127 ? 4 : 0) + (parts[i + 1]! > 127 ? 2 : 0) + (parts[i + 2]! > 127 ? 1 : 0); };
+        const piece = (k: number): boolean => k === 1 || k === 2 || k === 3 || k === 4 || k === 6;
+        const pits: Pit[] = corners.map((c, n) => {
+          const cx = Math.round(c.x), cy = Math.round(c.y), x0 = cx + (n === 0 ? -6 : -3), x1 = cx + (n === 0 ? 3 : 6), y0 = cy - 1, y1 = cy + 4;
+          const by = new Array<number>(8).fill(0), darkBy = new Array<number>(8).fill(0); let least = 255, sum = 0, darkPiece = 0;
+          for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+            const k = partAt(x, y), L = lum(x, y); by[k]!++; least = Math.min(least, L);
+            if (L < a.dark) { darkBy[k]!++; if (piece(k)) { darkPiece++; sum += L; } }
+          }
+PART 5, where the test uses a code-3 count (lower teeth) by name:
+284:  darkBy: number[];
+287:  darkUnderBy: number[];
+297:  black: { lit: number; paintToo: number; paint: [number, number, number]; inside: number; insideBlack: number; by: number[]; insideBy: number[]; insideColour: [number, number, number]; at: [number, number, number, number] };
+491:        if (!cols.length) return { teethLip: { teeth: 0, lip: 0, ratio: 0, pageRatio: 0, under: "", wide: 0, first: 0, last: 0, top: 0, crease: 0, box: [0, 0, 0, 0], lowerColumns: 0, colourRatio: 0, colourTeeth: 0, colourPx: 0, band: 0, bandBox: [0, 0, 0, 
+507:        const darkBy = new Array<number>(8).fill(0), darkPaintBy = new Array<number>(8).fill(0), darkLitBy = new Array<number>(8).fill(0), darkUnderBy = new Array<number>(8).fill(0); let darkInOutline = 0;
+517:            darkBy[q]!++; darkPaintBy[q]! += lum(paint, c.x, y); darkLitBy[q]! += lum(lamps, c.x, y); if (y >= c.top) darkInOutline++;
+520:          if (n) { const i = ((from - 1 - n) * WW + c.x) * 4; darkUnderBy[(partsPic[i]! > 127 ? 4 : 0) + (partsPic[i + 1]! > 127 ? 2 : 0) + (partsPic[i + 2]! > 127 ? 1 : 0)]!++; }
+586:        const black = ((): { lit: number; paintToo: number; paint: [number, number, number]; inside: number; insideBlack: number; by: number[]; insideBy: number[]; insideColour: [number, number, number]; at: [number, number, number, number] } => {
+589:          const by = new Array<number>(8).fill(0), insideBy = new Array<number>(8).fill(0);
+606:              insideBy[partAt(i)]!++; rs.push(lamps[i]!); gs.push(lamps[i + 1]!); bs.push(lamps[i + 2]!);
+614:          return { lit: n, paintToo: too, paint: [+(sr / Math.max(1, n)).toFixed(1), +(sg / Math.max(1, n)).toFixed(1), +(sb / Math.max(1, n)).toFixed(1)], inside, insideBlack, by, insideBy, insideColour: [mid(rs), mid(gs), mid(bs)], at: n ? [bx0 - x0, by0
+709:          darkBy, darkPaintBy: darkPaintBy.map((v, k) => +(v / Math.max(1, darkBy[k]!)).toFixed(1)), darkLitBy: darkLitBy.map((v, k) => +(v / Math.max(1, darkBy[k]!)).toFixed(1)), darkUnderBy, darkInOutline,
+734:const partsSaid = (by: number[]): string => by.map((n, i) => (n ? `${PART_NAMES[i]} ${n}` : "")).filter(Boolean).join(", ") || "none";
+776:      console.log(`[mouthpage] ${tier} the dark over the tooth tops by parts, no bar (B3627 (4)): of the ${r.darkOverTops} px, by the parts' picture: ${partsSaid(r.darkBy)}; ${r.darkInOutline} of them inside the outline's own column run; as lit and with th
+804:      console.log(`[mouthpage] ${tier} inside on ${head}, no bar (B3304 (1)): ${r.black.lit} px of the box stand at exactly 0, 0, 0 as lit; the same px with the paint alone are a mean ${r.black.paint.join(", ")} of 255, ${r.black.paintToo} of them at exact
+939:interface Pit { side: string; point: number; at: [number, number]; box: [number, number, number, number]; by: number[]; darkBy: number[]; darkPiece: number; leastLum: number; lumOfDarkPiece: number }
+1066:          const by = new Array<number>(8).fill(0), darkBy = new Array<number>(8).fill(0); let least = 255, sum = 0, darkPiece = 0;
+1069:            if (L < a.dark) { darkBy[k]!++; if (piece(k)) { darkPiece++; sum += L; } }
+1071:          return { side: n === 0 ? "the picture's right" : "the picture's left", point: c.point, at: [+c.x.toFixed(1), +c.y.toFixed(1)], box: [x0, y0, x1, y1], by, darkBy, darkPiece, leastLum: +least.toFixed(1), lumOfDarkPiece: darkPiece ? +(sum / darkPie
+1114:      for (const p of h.pits) console.log(`[mouthhold] ${tier}, ${head}, the hold, the corner at ${p.side}: loop point ${p.point} at px ${p.at.join(", ")}, box x ${p.box[0]} to ${p.box[2]}, y ${p.box[1]} to ${p.box[3]}; px by the parts' picture: ${partsSa
+1117:      expect(h.pits.map((p) => p.darkPiece), `dark px of the mouth's piece in the boxes at the picture's right and left corners (${h.pits.map((p) => partsSaid(p.darkBy.map((n, k) => (PIECE_INDEX.includes(k) ? n : 0)))).join("; ")})`).toEqual([HOLD_PIT_BAR
+PART 6, the game's own lines at bcbbbe7c that could spread or shift a colour in a still (names only, not mine, not opened for writing):
+bcbbbe7c:config/look.json:108:      "reachWhenLitNote": "B574 (3): with the lamp on, V1 shows no magenta on the three men's hair or shoulders. Limiting neon reach to 1.65 m when lamp=1 keeps the doorw
+bcbbbe7c:config/showcase.json:732:        "mouthShrugLower",
+bcbbbe7c:src/faces/HANDOVER.md:79:| Where the check reads the jaw | point 966, 37.87 mm under the lower lip | point 966, 37.87 mm under; `jawOpen` moves it 57.82 mm (33.38 down); lifted most by `mouth
+bcbbbe7c:src/faces/HANDOVER.md:400:| Where the check reads the jaw | point 1733, 41.4 mm under the lower lip; `jawOpen` moves it 58.6 mm; lifted most by `mouthShrugLower`, 3.57 mm | point 964, 7.59 mm
+bcbbbe7c:src/faces/face.ts:140:          const curShrug = v.mouthShrugLower ?? 0;
+bcbbbe7c:src/faces/face.ts:141:          v.mouthShrugLower = Math.min(curShrug, 0.05 + fade * Math.max(0, curShrug - 0.05));
+bcbbbe7c:src/scenes/donnie/built/props.ts:274: * GIVEN UP on the rough tier: the whiskey's own glow (emissive 0x2e1102 at 0.35), and each part's own roughness
+bcbbbe7c:src/scenes/room/build.ts:37:  /** A shape that glows by itself (the bulb, the tube) is not lit by the stand-in light. */
+bcbbbe7c:src/scenes/room/dartboard.ts:188:        // Subtle vintage sisal bristle grain & gentle age vignette.
+bcbbbe7c:src/scenes/room/lamp.ts:1:// Procedural overhead enamel lamp shade, warm-lit reflector interior, and glowing bulb (room-001).
+bcbbbe7c:src/scenes/room/lamp.ts:288: * Warm glowing reflector interior material (MeshBasicMaterial with smooth radial HDR gradient).
+bcbbbe7c:src/scenes/room/lamp.ts:290: * so ACES outputs V1's warm luminous [255, 236, 198] glow with a warm inner lip line and soft edge.
+bcbbbe7c:src/scenes/room/lamp.ts:339:    // ACES-calibrated warm linear glow:
+bcbbbe7c:src/scenes/room/shapes.ts:201:  /** What the lamp gives above the rim's line: the glow through and off the shade. */
+bcbbbe7c:src/scenes/room/shapes.ts:384:  /** What glows by itself is no material either: a flat colour made brighter or darker by its own level. */
+bcbbbe7c:src/scenes/room/shapes.ts:385:  const glow = (colour: number) => ({ material: new THREE.MeshBasicMaterial({ color: colour }), base: new THREE.Color(colour) });
+bcbbbe7c:src/scenes/room/shapes.ts:387:  const bulbGlow = glow(new THREE.Color(look.lightGroups.lamp.bulb).getHex());
+bcbbbe7c:src/scenes/room/shapes.ts:388:  const tubeGlow = neonTubeMaterial(new THREE.Color(look.lightGroups.neon.tube).getHex());
+bcbbbe7c:src/scenes/room/shapes.ts:399:  /** A copy of one object of the file, where the file put it, in the plain material (or a glow). */
+bcbbbe7c:src/scenes/room/shapes.ts:458:  parts["room.neon-sign"].add(take("room.neon-sign.tube", tubeGlow.material));
+bcbbbe7c:src/scenes/room/shapes.ts:509:  const insideGlow = lampInsideMaterial(lampRimY);
+bcbbbe7c:src/scenes/room/shapes.ts:512:  const inside = take("room.lamp", insideGlow.material);
+bcbbbe7c:src/scenes/room/shapes.ts:515:  const bulbMesh = take("room.lamp.bulb", bulbGlow.material);
+bcbbbe7c:src/scenes/room/shapes.ts:730:    bulbGlow.material.color.copy(flagged ? flagColour : bulbGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.lamp.bulbWhenOff, BULB_HDR_GAIN, lampLev
+bcbbbe7c:src/scenes/room/shapes.ts:731:    insideGlow.uniforms.uLampLevel.value = lampLevel;
+bcbbbe7c:src/scenes/room/shapes.ts:732:    insideGlow.uniforms.flagged.value = flagged ? 1 : 0;
+bcbbbe7c:src/scenes/room/shapes.ts:733:    tubeGlow.material.color.copy(flagged ? flagColour : tubeGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.neon.tubeWhenOff, 1, neonLevel));
+bcbbbe7c:src/scenes/room/shapes.ts:734:    tubeGlow.uniforms.uNeonLevel.value = neonLevel;
+bcbbbe7c:src/scenes/room/shapes.ts:735:    tubeGlow.uniforms.uFlagged.value = flagged ? 1 : 0;
+bcbbbe7c:src/scenes/room/shapes.ts:757:      bulbGlow.material,
+bcbbbe7c:src/scenes/room/shapes.ts:758:      tubeGlow.material,
+bcbbbe7c:src/scenes/room/shapes.ts:763:      insideGlow.material,
+bcbbbe7c:src/scenes/room/surfaces.ts:2592:  const material = new THREE.MeshBasicMaterial({ color: base.clone(), name: "room.stand-in.glow" });
+bcbbbe7c:src/scenes/room/surfaces.ts:3517:        // Soft foliage vignette at very top corners
+bcbbbe7c:src/scenes/sal/REPINS.md:17:| 2 | `tests/scene.sal.pbr-and-budget.test.ts:531` | `restIntensity` `1.0` | `2.4` | Pass 19 Step 1 (`efec0f75`), Ruling B356 | Asset pin updated per B356 (base gl
+bcbbbe7c:src/scenes/sal/REPINS.md:19:| 2 | `tests/scene.sal.smoke-stress.test.ts:607` | `baseIntensity` `1` + RGB-order check | `2.4` + non-null `emissiveMap` + non-zero hex | Pass 19 Step 1 (`efec0f7
+bcbbbe7c:src/scenes/sal/built/PLAYED.md:279:| `sal.act.G4.08.1` | 27 | NEVER: no code starts it today | in his mouth | sooty: he does not move (the soot and the cigar's glow are the skin's and the roo
+bcbbbe7c:src/scenes/sal/built/man.ts:89: * Drives both `faceAt`'s `body.puff` (`puffMix`: `mouthPucker` + `cheekSquint`) and the cigar ember glow.
+bcbbbe7c:src/scenes/sal/built/man.ts:419:  // Collect the cigar's ember material(s) so puffing flares the glowing red-orange tip.
+bcbbbe7c:src/scenes/sal/built/man.ts:2153:    // Flare the cigar's glowing red ember during puff draws; restore rest glow otherwise.
+PART 7, files of src that hold the still:
+bcbbbe7c:src/capture/api.ts
+bcbbbe7c:src/capture/testing/draws.mjs
+bcbbbe7c:src/core/HANDOVER.md
+bcbbbe7c:src/world/bench/heads.mjs
+bcbbbe7c:src/world/bench/men.mjs
+bcbbbe7c:src/world/bench/still.mjs
