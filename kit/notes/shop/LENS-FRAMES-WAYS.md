@@ -2904,3 +2904,35 @@ branch scratch/shop_wire_builder-rocket, tests/shop.rockettwo.test.ts, one descr
 
 The standing ruling is "a fault becomes a row, seen failing first". The row is left red by name; no mend is made
 (B6008 (4) gave src on that branch for the one merge only). No old row, bar or limit is touched.
+
+## 58. The row seen failing, and the mend of the two rockets in words before it is made (8:56 PM MT)
+
+**The row seen failing (MEASURED).** tests/shop.rockettwo.test.ts on fa92c592 with the new file,
+`npx vitest run --project unit tests/shop.rockettwo.test.ts`, 8:51:30 to 8:51:35 PM MT, exit 1, 1 failed of 1,
+the row 2,168 ms: "expected 'bought.2' to be 'bought.1'". The shop heard use.bottle_rocket.launch; the second
+rocket lay at rest on the table at (0.180, 0.760, 0.150); the shop first says a launched rocket with the world at
+tick 1188, the thing bought.2, since 1187, from (0.180, 0.760, 0.150); on that step the right hand holds bought.1
+and the first rocket is at (0.283, 0.845, 0.201). Committed red as e1289463 on scratch/shop_wire_builder-rocket,
+tests only, and pushed (units before the push: exit 0, 75 passed, 3 expected fail of 78).
+
+**The lead's B6023 (2), (3), 8:54 PM MT.** The row stands as worded. The mend is allowed on the trial's branch, in
+the shop's own three files alone (src/shop/hears.ts, src/shop/engine.ts, src/shop/system.ts): "the hands' launch
+carries the name of the thing the hand holds to the flame and the engine launches that thing; the newest one
+bought stays the rule only where no thing is named." No file of the hands or the table is touched.
+
+**The mend, in words, before a line of it is written.**
+
+1. src/shop/hears.ts, worksHeard: the launch it hears of a bottle rocket in the flame carries the id of the thing
+   the hand holds, beside the item and the kind. Nothing else that is heard changes.
+2. src/shop/system.ts: where the hands' works are given to the engine, a launch that carries a name is given with
+   that name, and the thing held that goes with the use is the loose rocket of that name where there is one. The
+   press's path (handlePress) gives no name and is as it was, the guard of B4028 (1) with it.
+3. src/shop/engine.ts: the engine keeps the name given with a launch that was not blocked. On the step it looks
+   for the launched rocket it takes the thing of that name; with no name it takes the newest one bought tonight,
+   as now. The name is kept for that one look and dropped; a new night drops it too.
+
+**The rows that say it.** tests/shop.rockettwo.test.ts's one row, red before and to be green after. The seam's
+file tests/shop.rocketseam.test.ts is run before and after: its one red row stays red at 2 of 180 by name and its
+16 others are forecast to pass. No bar, number or limit is in the mend. The guard of B4028 (1) stays on the
+press's path alone (B6023 (4)); whether a launch by the hands' path can still start from the floor is shown after
+the mend, by a row or a scratch night.
