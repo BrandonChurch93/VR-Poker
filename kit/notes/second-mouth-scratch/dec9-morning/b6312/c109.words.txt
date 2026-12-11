@@ -1,0 +1,50 @@
+c109.words.txt, written 9:33:27 AM MT Dec 11 (clock read), before the draw.
+
+c109, WORDS AND FORECAST, pushed before the draw. The second mouth's builder. On the lead's word B6312 (2), 9:27 AM MT Dec 11.
+
+WHAT IT IS: one more film draw on the same tree: the base film /tmp/s113/base.film.glb (sha256 1b847a62, 7,732,964 B) on
+bcbbbe7c, the laid copy in /tmp/lay, one process, t17_chain.sh as pushed. Nothing made. No bar, no fit key, no paint.
+ADDED to c108's copy, prints only, read by no row (c109.build.py, pushed before its run; c109.copy.diff: 123 lines in,
+3 lines out; the copy's sha256 4374233ec62861ff):
+ (a) for film row 13, the nearest triangle AS DRAWN under a px (c105's own projection and triangle test, copied): by draw,
+     by the head's three part marks, with the triangle's least point index. Over each dark px of both gaps (totals), px by
+     px for the dark px the parts' picture names skin or lower teeth, and over the px from the right gap's dark end out
+     to 33 px from the row's end.
+ (b) for each row of px of both gaps: the last dark px and the first lit px beyond it, each by its triangle as drawn.
+ (c) the c103 print's cut list becomes 127, 130, 132, 134, 194: the flat white outline column by column at each cut,
+     read at rest for rows 2, 4, 10, 11. And, since rows 12 and 13 read the picture as lit and no outline (my MISS, Mail
+     460), the row as lit found at lit cuts of 100 (the row's own cut, a check), 102, 104 and 106.
+
+WHAT (c) CAN AND CANNOT SAY (Mail 460): the outline picture draws the teeth flat white, so the outline's cuts say nothing
+of a paint change. They say where between 127 and 194 the named weakness of rows 10 and 11 turns. The lit cuts are a rough
+stand-in for a darker row on rows 12 and 13: a cut raised by a share is not the same as teeth painted darker by it.
+
+FORECAST
+ All 16 film rows keep their state: RED 1, 5, 7, 8, 9, 12 left, 13, 15; green 2, 3, 4, 6, 10, 11, 14, 16. 8 failed, 8 passed.
+ Every print line of c108 stands to the letter but the two c103 lines, which now hold five cuts; in them the entries for
+ 127 and 194 stand to the letter.
+ (a)
+  A1. The dark px of both gaps (153 and 157): as drawn the head's draw, with a part mark other than 0 (the hollow's), in at
+      least 280 of the 310.
+  A2. The 195 px beyond the right gap: the head's draw, marks 000, front face, in at least 185. The 2 px named lower
+      teeth there: the teeth_lower draw.
+  A3. The 5 dark px named skin: the head's draw, marks 000, in at least 4. The 11 named lower teeth: the teeth_lower draw
+      in at least 9.
+ (b)
+  B1. The first lit px beyond the dark: the head's draw, marks 000, in at least 20 of the 24 rows of px, both sides.
+  B2. The last dark px: the head's draw with a mark other than 0, in at least 20 of the 24.
+  B3. So by forecast the slanting edge is the head's own skin and not my piece. Which lip it is the print does not name.
+ (c)
+  C1. The outline at 130, 132 and 134: 132 columns at each; px fewer than at 127 by 20 at the most at 134.
+  C2. Rows 10 and 11 at 130, 132 and 134 read as at 127: 6 low points; 0 and 0. Row 4: 13 px. Row 2: 12 columns. I hold
+      this one loosely: row 10 has no room and I do not know where between 127 and 194 it turns.
+  C3. The row as lit at the cut of 100: x 133 to 262, 130 px wide, gaps 12 and 15 px: the row's own numbers. If not, the
+      other three cuts are NOT TO BE LEANED ON.
+  C4. At 102, 104, 106: the row narrows by 0 to 4 px in all at 106; each gap grows by 0 to 2 px; the right gap stays under
+      its floor of 20.1 px at each cut.
+WEAKNESS: a px is named by the one triangle under its middle; a px holding two draws gets one name. Shapes are set as
+c105 sets them. The draw is one draw.
+FLOOR: I do not draw under 3,250 MB of disk or 1,500 MB of memory (the chain's own gate).
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
