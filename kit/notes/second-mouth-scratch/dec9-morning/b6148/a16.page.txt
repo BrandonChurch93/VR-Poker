@@ -12,7 +12,7 @@ C2 By groups of gain, mean r:              gain 0.45 to 0.60   0.60 to 0.70   0.
    k from the means, left:                            0.38           0.21           0.20          -0.06          (not said)
    k from the means, right:                           0.31           0.24           0.06           0.18          (not said)
 C3 So the power is not one number. Where the key is deepest (gain under 0.60) the row reads about 0.81 of the tip's; where the gain is 0.70 or more
-   the row reads 0.95 to 1.01 of the tip's, which is inside the scatter of C1. On these two cells the key shows over the scatter only where its
+   the row reads 0.94 to 1.01 of the tip's, which is inside the scatter of C1. On these two cells the key shows over the scatter only where its
    gain is under about 0.70: the outer 12 columns at the left and the outer 24 at the right.
 C4 q4stops' T2 stands by this read too: the 9 left top-row px lie at gains 0.55 to 0.67, where k reads 0.21 to 0.38; by those they would read 56 to 69
    with no key, dark still. (A sum of mine from a16's k and a15's gains.)

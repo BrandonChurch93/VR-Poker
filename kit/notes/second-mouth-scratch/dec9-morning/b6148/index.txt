@@ -1,0 +1,39 @@
+INDEX OF THIS STRETCH (after B6133, B6138, B6148). Written 3:55:54 AM MT Dec 11 (clock read). Files alone. On scratch/mouth_builder_second-tools.
+RED: film row 13 on bcbbbe7c, mine. The two end bars (0.84, 0.72) are the lead's to set; neither end is called MET. Nothing made, placed, named or offered.
+
+PAGES, each with its print beside it
+ b6133/q1.page.txt     Q0 to Q29: the readers' four things on sheet m458, by files.
+ b6138/q1bar.page.txt  where the bar's 0.72 came from; the copy's two ends by five colour rules.
+ b6138/c101.page.txt   the one granted draw: 8 failed, 8 passed, the same 16; the 33 dark px by column.
+ b6148/q2ends.page.txt each end of bcbbbe7c's film and the tip's by five rules, beside the copy, from the seat.
+ b6148/q3shade.page.txt S1 to S7: what my ends paint is in the two fits and what gain it lays.
+ b6148/a13.out          my reader turned to the seat's eye; z2's box; the gains again. (No page of its own: Q27, Q28 and S6 hold it.)
+ b6148/slip.list.txt   the eye slip, every line read again.
+ b6148/a14.page.txt    the 33 dark px by parts.
+ b6148/a15.page.txt    the key's gain at the dark tooth px and down the end columns. P1 to P8.
+ b6148/q4stops.page.txt a paper: how the stills answer the key; left stops against the copy. T1 to T8.
+ b6148/a16.page.txt    the same answer column by column. C1 to C6.
+
+STRUCK OR WEAKENED LINES OF MINE, and where each is put right
+ Q11, Q13's name, Q17 (q1.page)                    put right in Q20 to Q24; Mail 414.
+ Q26; Mail 416 (iii) "4 to 10 px on all 28 columns" Q27, Q28 (a13.out): 3 to 9 px on 31 of 31 from the seat. Mail 417.
+ q3shade S3 (0.667, 0.621; 1,771 and 909 px)        S6, S7 (a13.out): 0.712 and 0.580; 1,453 and 1,418 px. Mail 417.
+ Q1's "what that bar asks for at the right"         slip.list line 4; q2ends. Mail 418.
+ Mail 413's "few moved points"                      Mail 414.
+ Mail 416's "mail by about 4:25"                    the 30 minute rule stands; Mails 417 to 421 went at 3:43, 3:46, 3:50, 3:52, 3:55 AM.
+ a15.page P4, Mail 419 "84 to 90 with no key"       P8; q4stops T2: 57 to 70, dark at 9 of 9. Mail 420.
+ a15.page P7 "the only thing of mine"               P8.
+ q4stops T1 (one k per band), T4, T5                T8; a16 C3, C5: k is not one number; T5 reads "between 0.874 and 0.908". Mail 421.
+ a4r's prints say "the head's own film" where rough is meant; D11's rows; the half-cut lines Q7, Q8, Q9: as the earlier pages say.
+
+WHAT THE STRETCH LEAVES, by files
+ - From the seat, by five rules: bcbbbe7c's right end within 0.041 of the copy; its left 0.047 to 0.105 darker; the tip's right 0.147 to 0.190 lighter.
+ - The old left bar (0.84) asks a darker left end than the copy shows (0.912 to 0.978). Taken by the lead in B6148 (3); no bar moved.
+ - The tip's fit holds no ends key. bcbbbe7c's does, at both ends.
+ - Of the 33 dark px: 13 lip skin, 13 tooth's top row 1 px from the lip's edge, 7 in the row's two end columns. The key is not what makes the 13 dark.
+ - The end columns hold no lit px; the key's deepest stops stand on them. Whether the key alone carries it: UNKNOWN without a draw.
+ - Lighter left stops: on paper; RED under the old 0.84.
+
+UNKNOWN by name: what sets the top row dark; whether the page drew tooth or lip there; whether the key alone keeps the end columns unlit; the tip's end
+ columns; why the stills answer the key so little at gains over 0.70; ka7's boxes and rule; what the copy would read from the front; whether what z2 and
+ x2 saw is the lip-edge band or the head's film; ui.portraits and join.portraits on this pair; what a lamp or a graphics card does.
