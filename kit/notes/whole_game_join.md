@@ -6598,3 +6598,7 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 
 ### Holding (clock read 3:54:57 AM MT, Dec 11; disk 1,166 MB free)
 - The tip reads 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 by ls-remote at 3:54:51 AM (MEASURED). Nothing laid, nothing fetched, no run. No mail since the third reader's line of 3:37 AM; no new red.
+
+### Third reader's two pacestep reds (clock read 4:01:32 AM MT, Dec 11; disk 1,166 MB free)
+- STATED by him (3:58 AM): tests/men.pacestep, 2 rows red on value. MEASURED by me, file read: on the named list, rows 24 and 25, same numbers. Nothing off the list. A numbering miss of mine set right in red_rows.0743e0b4.print.txt (laugh-lower-row is rows 4 and 5 of the named list, not 11 and 12).
+- Tip held at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; nothing laid.
