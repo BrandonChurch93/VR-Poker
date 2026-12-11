@@ -1,0 +1,8 @@
+start wr2base tree bcbbbe7cec31e2bd19432646fd0917d77837c39b stray 0 memory 7161 disk 3110 5:51:01 PM
+  pipeline.mouth.bytes: passed 2, failed 2, skipped 0, of 4; file errors 0; exit 1; 162 s
+      RED the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it sal rough: built again from the head pair of 7396dda :: AssertionError: sal's landed rough file is what his fit builds: expected 'e9947cac015a56b8273123eb0056f75b7e12d…' to be 'b59581fc60e6c303bd4b9fd8b76795bac9d6b…' // Object.is equality
+      RED the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it sal film: built again from the head pair of 7396dda5 :: AssertionError: sal's landed film file is what his fit builds: expected '120129b402d5b89f1dbf34081126acfec8a47…' to be 'a461f884fc73ff3e70d25a894b15b998620e3…' // Object.is equality
+  scene.donnie.mouth-inside: passed 15, failed 1, skipped 0, of 16; file errors 0; exit 1; 6 s
+      RED what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) rough :: AssertionError: columns lit under 0.25 of the row's median: 338+3 351+3 363+4 371+4 378+2: expected 16 to be +0 // Object.is equality
+  scene.donnie.mouth-tone: passed 4, failed 0, skipped 0, of 4; file errors 0; exit 0; 4 s
+end stray 0 memory 7151 disk 3110 5:53:53 PM

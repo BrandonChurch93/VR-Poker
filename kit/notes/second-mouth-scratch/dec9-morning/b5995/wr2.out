@@ -1,0 +1,21 @@
+wr2.out, the bars' read of the ONE make (B5999). Clock 6:00:46 PM MT, Dec 10. Disk 3229 MB, memory 7160 MB.
+Trial commit b312d9757d2fc39e443bbadfc745f5fc5fae7faa over bcbbbe7c; rough 89529eaa (base 695d329a); film 1b847a62 both.
+
+RED FIRST
+1. MY MISS, the disk floor: the far draw began with 3,112 MB read before it, and the disk read 2,954 MB during it (the tree's checkout takes about 140 MB). That is under the floor of 3,000 MB. It ran to its end in 103 s, no stall. Before the next runs I cleared my own old sheet scratch (/tmp/s90, s96, s104, s107): 3,249 MB at rest, 3,110 MB with the tree laid, read at each start and end of the unit rows.
+2. MY MISS, the chain: the unit rows stopped once under the floor (2,974 MB with the tree laid), and my chain went on to the far draw all the same. I stopped the chain before the stills, then ran the rows whole and the stills after.
+3. Far rows on the trial stay red: 5 failed | 3 passed | 12 skipped (base 6 | 2 | 12). Red: the dots' rows at ticks 40, 71, 100, 125 (6, 1, 4, 2 as on the base) and the near class's row at tick 71 (1 px at 445,362, triangle 11811, the skin 1.15 mm behind). Line 4 of my NOT MET list stays NOT MET by that 1 px and by the dots.
+4. Unit rows red on both: pipeline.mouth.bytes sal rough and sal film (on my list as not mine), scene.donnie.mouth-inside rough at the laugh's peak close (row A, closed to me).
+5. The rim: 2 px differ on the spoken still, at 766,573 (step 15) and 766,574 (step 7), both on the lip's rim by my 64 places. No bar by (g); they go to the readers.
+
+THE BARS, each MEASURED
+(a) MET. python3 -B /tmp/l10/farlog.py far_wr2.rough.log: near class tick 40: 0 px; tick 71: 1 px; tick 100: 0 px; tick 125: 0 px (base 0, 15, 7, 0). Forecast was 1 and 0; the count is not over it.
+(b) MET. Same print: dots 6, 1, 4, 2 at ticks 40, 71, 100, 125; no count over 6, 1, 4, 2.
+(c) MET. python3 -B t2_true.py, t2_holes.py (true.out, holes.out): open edges 16,980 on both, 0 more in the trial; HOLES 0 in 60 poses by 55 eyes.
+(d) MET. cmp of the trial's film against the base's: the same, 1b847a62.
+(e) MET. python3 -B b/wr2_pxdiff.py str (e.out), base and trial drawn in one run: px that differ, and of them outside the mouth's box: hold 26.3: 12, 0; hold 70: 2, 0; laugh 26.3: 18, 0; laugh 70: 4, 0; spoken 26.3: 2, 0. The base drawn twice (twb): 0 px.
+(f) MET, with the pin row counted apart by B5970. python3 -B b/wr2_rowcmp.py: rows green on the base and red on the trial: 1, pipeline.mouth.bytes donnie rough (the pin holds 695d329a, the tool writes 89529eaa). scene.donnie.mouth-inside 15 | 1 on both; scene.donnie.mouth-tone 4 | 0 on both. No row red on the base turned green.
+(g) MET. python3 -B t2_g.py (g.stills.out): the stills' px that differ at the spoken frame close: 2; ON SKIN 0; on the rim 2; no skin 0; outside the box 0. By files: A 0 px, B 4 px at 766,572 766,573 766,574 765,575.
+
+UNKNOWN: how the rim's 2 px and the other stills' px read to a reader. The sheet s115 asks.
+NEXT: the sheet of B5995 (4c): rows' list pushed first, key to the lead alone, nothing named.
