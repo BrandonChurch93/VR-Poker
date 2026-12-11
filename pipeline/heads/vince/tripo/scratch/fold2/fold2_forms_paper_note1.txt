@@ -1,0 +1,9 @@
+fold2_forms_paper_note1.txt -- a dated note beside fold2_forms_paper_XII.txt (b5ebc6f1), which is not reworded. By
+/root/vince_head_second, clock read 8:46:52 AM MT, Dec 11, 2026. By file, no run.
+(1) Paper XII gives the writing of form C's film file as a FORECAST of 65 to 80 s under 500 MB. A nearer number stands in a
+    pushed print I did not set beside it: the trial's own make (fold2_make.print.txt, the same two shapes, 98 points) ended
+    with "this process's peak: 265 MB | 53.8 s" and root 1,665 MB at its start and its end (MEASURED then, 2:27 AM today).
+    Form C's make would carry the same sum and write 83 points' rows in the same two shapes. FORECAST: 50 to 70 s, under
+    400 MB, root 0 to 1 MB. Paper XII's whole (6 to 8 minutes, root 0 to 10 MB) stands.
+(2) The list of form C's points by file is pushed beside this note: fold2_formC_points_list.txt (c4c96947): 77 dropped, 21 left
+    at the tip's place, six rim points raised; 83 points move; none of the six is one of the trial's 98. No step is ordered.
