@@ -1,0 +1,54 @@
+apart_b6428.py | head /dev/shm/mi/b6374/draw/vince_tip.rough.glb sha256 cf2fda54cd2315dc, 7,439 rows, 12,646 triangles; triangles a part by the drawer's rule: skin 6795, upper teeth 818, lower teeth 818, tongue 62, gums 525, lining 804, hair 2314, brow 59, seam 451 (the drawer printed painted {'1': 818, '2': 818, '3': 62, '4': 525, '5': 804})
+==== the one number fit: the head's lean about its forward: +0.25 degrees (mean overlap of the upper teeth over c1 to c4 at 4 x 4 cells: 0.908; at 0 degrees 0.907; at the ends 0.600 and 0.636)
+==== c2_seat_r20 | eye [0.1471, 1.2, 0.7645], 70 degrees | (L2) the lay's upper teeth against the paint's: overlap 0.895 (MET against 0.80); tongue 0.222, gums 0.874, lining 0.867; px by the lay (32 cells or more) against the paint: upper teeth 407 / 455, lower teeth 0 / 0, tongue 3 / 8, gums 331 / 321, lining 155 / 153
+   px apart from the opening by the read's rule: 9
+   (504, 545) lining, plain [103, 70, 57] | nearest face by cell: skin 64 | lining's face: nearest in 0 cells; under 58 cells; hidden in 58: behind the nearest face by 23.19 mm at the least, 35.76 in the middle, 66.74 at the most; in front of it: skin 58
+   (559, 549) tongue, plain [74, 41, 25] | nearest face by cell: seam 49, tongue 14, skin 1 | tongue's face: nearest in 14 cells; under 14 cells; hidden in 0
+   (557, 550) tongue, plain [78, 21, 15] | nearest face by cell: seam 48, tongue 15, skin 1 | tongue's face: nearest in 15 cells; under 16 cells; hidden in 1: behind the nearest face by 48.63 mm at the least, 48.63 in the middle, 48.63 at the most; in front of it: skin 1
+   (550, 552) tongue, plain [107, 33, 24] | nearest face by cell: seam 54, tongue 10 | tongue's face: nearest in 10 cells; under 10 cells; hidden in 0
+   (551, 552) tongue, plain [106, 33, 24] | nearest face by cell: seam 45, tongue 13, skin 6 | tongue's face: nearest in 13 cells; under 19 cells; hidden in 6: behind the nearest face by 32.22 mm at the least, 32.69 in the middle, 33.21 at the most; in front of it: skin 6
+   (544, 553) tongue, plain [109, 34, 25] | nearest face by cell: seam 49, tongue 15 | tongue's face: nearest in 15 cells; under 15 cells; hidden in 0
+   (545, 553) tongue, plain [109, 34, 25] | nearest face by cell: seam 38, tongue 26 | tongue's face: nearest in 26 cells; under 26 cells; hidden in 0
+   (546, 553) tongue, plain [108, 34, 24] | nearest face by cell: tongue 35, seam 29 | tongue's face: nearest in 35 cells; under 35 cells; hidden in 0
+   (547, 553) tongue, plain [106, 33, 24] | nearest face by cell: tongue 42, seam 20, skin 2 | tongue's face: nearest in 42 cells; under 44 cells; hidden in 2: behind the nearest face by 30.34 mm at the least, 30.37 in the middle, 30.40 at the most; in front of it: skin 2
+   px whose painted part lies over 5 mm behind the nearest face in every cell: 1
+==== c3_seat_l20 | eye [-0.1471, 1.2, 1.0355], 70 degrees | (L2) the lay's upper teeth against the paint's: overlap 0.890 (MET against 0.80); tongue 0.556, gums 0.869, lining 0.860; px by the lay (32 cells or more) against the paint: upper teeth 445 / 500, lower teeth 0 / 1, tongue 5 / 9, gums 245 / 254, lining 174 / 159
+   px apart from the opening by the read's rule: 12
+   (497, 527) lining, plain [70, 41, 33] | nearest face by cell: skin 64 | lining's face: nearest in 0 cells; under 64 cells; hidden in 64: behind the nearest face by 18.50 mm at the least, 71.29 in the middle, 75.93 at the most; in front of it: skin 64
+   (554, 551) tongue, plain [103, 32, 23] | nearest face by cell: seam 47, tongue 17 | tongue's face: nearest in 17 cells; under 17 cells; hidden in 0
+   (552, 552) tongue, plain [106, 33, 24] | nearest face by cell: seam 52, tongue 12 | tongue's face: nearest in 12 cells; under 12 cells; hidden in 0
+   (553, 552) tongue, plain [105, 33, 24] | nearest face by cell: seam 37, tongue 27 | tongue's face: nearest in 27 cells; under 27 cells; hidden in 0
+   (554, 552) tongue, plain [103, 32, 23] | nearest face by cell: tongue 42, seam 22 | tongue's face: nearest in 42 cells; under 42 cells; hidden in 0
+   (555, 552) tongue, plain [75, 19, 13] | nearest face by cell: seam 36, tongue 28 | tongue's face: nearest in 28 cells; under 28 cells; hidden in 0
+   (552, 553) tongue, plain [145, 78, 63] | nearest face by cell: tongue 43, skin 21 | tongue's face: nearest in 43 cells; under 64 cells; hidden in 21: behind the nearest face by 33.51 mm at the least, 35.58 in the middle, 36.08 at the most; in front of it: skin 21
+   (553, 553) tongue, plain [149, 87, 71] | nearest face by cell: tongue 53, skin 11 | tongue's face: nearest in 53 cells; under 64 cells; hidden in 11: behind the nearest face by 34.40 mm at the least, 36.06 in the middle, 36.85 at the most; in front of it: skin 11
+   (554, 553) tongue, plain [93, 28, 20] | nearest face by cell: tongue 63, skin 1 | tongue's face: nearest in 63 cells; under 64 cells; hidden in 1: behind the nearest face by 36.33 mm at the least, 36.33 in the middle, 36.33 at the most; in front of it: skin 1
+   (555, 553) tongue, plain [98, 30, 21] | nearest face by cell: tongue 58, seam 6 | tongue's face: nearest in 58 cells; under 58 cells; hidden in 0
+   (528, 556) lower teeth, plain [177, 135, 104] | nearest face by cell: skin 64 | lower teeth's face: nearest in 0 cells; under 64 cells; hidden in 64: behind the nearest face by 18.64 mm at the least, 19.25 in the middle, 21.51 at the most; in front of it: skin 64
+   (502, 562) lining, plain [113, 80, 67] | nearest face by cell: skin 64 | lining's face: nearest in 0 cells; under 31 cells; hidden in 31: behind the nearest face by 46.65 mm at the least, 59.46 in the middle, 89.05 at the most; in front of it: skin 31
+   px whose painted part lies over 5 mm behind the nearest face in every cell: 3
+   RED (not forecast)
+==== c4_draws_seat | eye [0, 1.25, 0.898], 70 degrees | (L2) the lay's upper teeth against the paint's: overlap 0.891 (MET against 0.80); tongue 0.676, gums 0.840, lining 0.897; px by the lay (32 cells or more) against the paint: upper teeth 421 / 468, lower teeth 0 / 1, tongue 26 / 31, gums 247 / 248, lining 141 / 136
+   px apart from the opening by the read's rule: 3
+   (561, 551) gums, plain [98, 27, 21] | nearest face by cell: seam 60, gums 4 | gums's face: nearest in 4 cells; under 4 cells; hidden in 0
+   (562, 551) gums, plain [90, 24, 18] | nearest face by cell: seam 55, gums 9 | gums's face: nearest in 9 cells; under 9 cells; hidden in 0
+   (540, 566) lower teeth, plain [157, 119, 90] | nearest face by cell: skin 64 | lower teeth's face: nearest in 0 cells; under 64 cells; hidden in 64: behind the nearest face by 12.00 mm at the least, 12.39 in the middle, 13.47 at the most; in front of it: skin 64
+   px whose painted part lies over 5 mm behind the nearest face in every cell: 1
+(L2) in each of the three cells: MET
+==== (3) the close cell c5
+   the plain still /dev/shm/mi/b6374/draw/c5_draws_close.png: sha256 2c4f14b35ab5317c; 1080 x 1080; mean colour [67, 47, 36]; px of [0, 0, 0] 697; px under luma 12 573969; distinct colours 34390
+   part 1 (upper teeth): sha256 2c4f14b35ab5317c (the plain still byte for byte); px that differ at all 0; the greatest difference 0; px that pass the paint's rule 0 (in the plain 0)
+   part 2 (lower teeth): sha256 2c4f14b35ab5317c (the plain still byte for byte); px that differ at all 0; the greatest difference 0; px that pass the paint's rule 0 (in the plain 0)
+   part 3 (tongue): sha256 2c4f14b35ab5317c (the plain still byte for byte); px that differ at all 0; the greatest difference 0; px that pass the paint's rule 0 (in the plain 0)
+   part 4 (gums): sha256 2c4f14b35ab5317c (the plain still byte for byte); px that differ at all 0; the greatest difference 0; px that pass the paint's rule 0 (in the plain 0)
+   part 5 (lining): sha256 2c4f14b35ab5317c (the plain still byte for byte); px that differ at all 0; the greatest difference 0; px that pass the paint's rule 0 (in the plain 0)
+   by the lay, the rows of upper teeth in c5's frame of 1080 x 1080: x 313..722, y 413..567; metres along the eye's axis 1.075..1.174
+   by the lay, the rows of lower teeth in c5's frame of 1080 x 1080: x 326..693, y 603..737; metres along the eye's axis 1.089..1.182
+   by the lay, the rows of tongue in c5's frame of 1080 x 1080: x 402..675, y 593..685; metres along the eye's axis 1.096..1.161
+   by the lay, the rows of gums in c5's frame of 1080 x 1080: x 299..752, y 373..761; metres along the eye's axis 1.073..1.230
+   by the lay, the rows of lining in c5's frame of 1080 x 1080: x 279..782, y 371..740; metres along the eye's axis 1.076..1.231
+   for scale, the rows of upper teeth in c1_seat: x 502..570, y 518..543
+   for scale, the rows of upper teeth in c4_draws_seat: x 502..570, y 519..544
+   a look: /dev/shm/mi/b6428/c5_plain_half.png (c5's plain still at 0.5 times, Lanczos)
+the read's time 45 s; reds not forecast: 1
+exit 3

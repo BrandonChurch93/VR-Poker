@@ -59,3 +59,18 @@ colour; a pale stick from the lower right; the lower lip. Parts' column: yellow 
 field; one red px low left in rows 2 and 3, one green px under the lip in rows 3 and 4, on what looks like skin.
 
 ## NOT MET by name: (D6) in c2, c3, c4; (D7) in c1 to c4. Found, not mended. For any next draw: one frame timed first; a line every 25 frames.
+
+## Added 12:52 PM MT Dec 11 by B6439 (3): the read of B6428 (2) and (3) on the kept stills. No draw. No bar moved; no row reworded.
+The read's words, tool and print: pipeline/mouth/trials/b6428/ (WORDS_b6428.md, apart_b6428.py, apart.out). All rows MEASURED by the lay
+(bar4s.py's, 8 x 8 cells a px, the drawer's eyes; one number fitted, the head's lean +0.25 degrees, since the drawer did not print the head's place).
+
+| Row | Measured | Stands |
+|---|---|---|
+| (L2) the lay's upper teeth against the paint's, bar 0.80 written before | c2 0.895, c3 0.890, c4 0.891 | MET in each |
+| (D6), beside the row: a KNOWN EDGE of the count rule | of the 24 px apart from the opening (c2 9, c3 12, c4 3), 19 (tongue 17, gums 2) have their own part's face nearest the eye in 4 to 63 of the 64 cells; the other cells are "seam" triangles (451 triangles of mixed parts, painted in no still), which cut them off from the opening | the rule's words are NOT changed; (D6) stays NOT MET and red by name |
+| (D6), the other 5 px: a part behind skin by the lay | skin is the nearest face in 64 of 64 cells and the painted part lies behind it: c2 (504, 545) lining 23.2 mm (under 58 cells); c3 (497, 527) lining 18.5 mm (64); c3 (502, 562) lining 46.7 mm (31); c3 (528, 556) lower teeth 18.6 mm (64); c4 (540, 566) lower teeth 12.0 mm (64) | RED, not forecast: 3 such px in c3 (by 18.5 mm or more). How the page shows them: UNKNOWN |
+| c5, the close cell | its five painted stills are the plain still byte for byte (sha256 2c4f14b35ab5317c); the page's caption plate ("Heh.") lies over the mouth from that eye; 573,969 of 1,166,400 px under luma 12 | the cell says nothing about the mouth; the drawer's flaw (captions not turned off) |
+
+Picture: stills/mouth1/b6428_c5_plain_half.png at 5abde40e on stills/mouth1 (c5's plain still at 0.5 times, Lanczos).
+Found, not mended: the 5 px of a part behind skin by the lay; the 19 px of the rule's edge at the paint's seam; the caption over the close cell.
+Before any next draw (none is ordered): captions off or looked for; the head's place printed; one frame timed first; a line every 25 frames.
