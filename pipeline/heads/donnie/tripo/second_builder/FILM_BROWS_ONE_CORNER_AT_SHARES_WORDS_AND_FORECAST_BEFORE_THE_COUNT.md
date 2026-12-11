@@ -210,3 +210,9 @@ Where the count and the built file b4 can be laid side by side (both MEASURED; t
 | against normals after, seven states | 1, 17, 11, 3, 3, 5, 1 | 1, 17, 11, 3, 3, 5, 1 |
 On these seven lines the count read as the file read. A count is still not a file: bar 6's px over 8 (b4: 358 inside the box
 at 26.3 on gl; 0 outside with no light casting a shadow), bar 7 and the rows were read on b4's file alone.
+
+## 5:09 AM MT, Dec 11: whether b4's unseen point is row 6804 (job 1239 worded; forecast BEFORE the read)
+
+A read of two files that stand: the standing raw film and the scratch film b4 (sha256 begins d8bce9b8, as NOT_MET.md names it;
+closed red, laid nowhere). By B6096 (3) a read on a scratch film calls nothing MET and places nothing.
+Forecast: 152 rows' z differ; one point seen in the standing film alone, row 6804; 0 the other way; counts 7,118 and 7,117.
