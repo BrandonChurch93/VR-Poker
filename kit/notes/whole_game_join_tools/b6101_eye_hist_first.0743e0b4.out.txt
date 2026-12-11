@@ -1,0 +1,4 @@
+free before 1171 MB; commits of the file on the tip: 96
+ 0 a09de37706935bf84f875fe39db1acb01dfda758 blob f7e0655d1d69 3397200 B | eyeball_L.001 426 of 428 not out: [22, 23] ; eyeball_R.001 426 of 428 not out: [22, 23] | Dec 9 8:40 AM | head(sal): mend B2518 (5) rough browL dark texels (+0 B)
+ 1 5f2a92a9c62d12795f55d9f2d5600a96a05dd3ef blob c52822d0fd91 3397200 B | eyeball_L.001 426 of 428 not out: [22, 23] ; eyeball_R.001 426 of 428 not out: [22, 23] | Dec 9 6:29 AM | sal rough: upper-lip-only jawOpen/sal_laughUpperLip alignment + sal.laughstrip.json over c9b42
+free after 1171 MB; lowest seen 1168 MB; blob file left on disk: False

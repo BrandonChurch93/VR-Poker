@@ -1,0 +1,39 @@
+THE EYEBALL'S FOLD THROUGH THE FILE'S OWN COMMITS (B6101 (2)): public/assets/men/sal-head.rough.glb on the tip 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5.
+Written after a clock read of 1:37:42 AM MT, Dec 11, 2026. MEASURED by me, by git and my reader alone: no checkout, no draw, no test run, no fetch. I mend nothing in a head file. Whether it shows from the seat: UNKNOWN, no draw has read it.
+
+HOW: `python3 /tmp/eye_hist/eye_hist.py` (kept beside as b6101_eye_hist.py.txt): for each commit of `git log --parents 0743e0b4 -- public/assets/men/sal-head.rough.glb` (96 commits, 1 file, 96 blobs), `git cat-file blob` into /tmp/eye_hist/blob.glb, read, removed; one blob on disk at a time; none left. The measure is that of b6098_eye_read.py.txt: a triangle faces out when its face normal, by its winding, points away from the middle of the ball's own box. On the tip's blob it reads 426 of 428 on both balls, as the tree's own row reads the left one.
+WHEN: first the two newest, 1:36:44 AM; then all 96, done by 1:37:04 AM, exit 0.
+DISK: forecast at most 5 MB deep, lowest free over 1,165 MB. MEASURED: 1,172 MB before, lowest seen 1,166 MB, 1,174 MB after.
+WHY ALL 96 AND NOT A HALVING: the file's history on the tip is not one line (11 of the 96 have two or three parents in it), and a halving presumes one turn. There were two turns. The halving's answer is in the table.
+
+THE PARENT OF a09de37706935bf84f875fe39db1acb01dfda758 (its one parent 32f9bf546266080a10b472ff5c1f70698436c89b, whose blob c52822d0fd919f34bb0aa49eddbab602648418bf is that of 5f2a92a9c62d12795f55d9f2d5600a96a05dd3ef, the file's commit before): 426 of 428 on both balls, triangles 22 and 23. So a09de377 did not bring it.
+
+THE 96 COMMITS, newest first, by reading (left ball ; right ball):
+ rows  0 to 39, 40 commits, a09de37706935bf84f875fe39db1acb01dfda758 back to 68fc84b0af7b1a49ee55e5e7d6f9ace3fc2119c1: 426 of 428, not out 22 and 23 ; 426 of 428, not out 22 and 23.
+ rows 40 to 48,  9 commits, a8a05bd7087108f538daecb4707136a2cdf6ed96 back to 231c197cbf0e454683d67a226c237e959cc014f0: 421 of 428, not out 21, 405, 406, 407, 408, 424, 425 ; 420 of 428, not out the same seven and 25.
+ rows 49 to 69, 21 commits, b0abac8d8ed690a2286b81c4edf4a96ce28a8315 back to 360658b30bb71408067f0f3f41866f7ad11d132d: 428 of 428 ; 428 of 428.
+ rows 70 to 84, 15 commits: 460 of 460 ; 460 of 460.
+ rows 85 to 93,  9 commits: 768 of 768 ; 768 of 768.
+ rows 94 to 95,  2 commits: 936 of 936 ; 936 of 936.
+ Sum: 47 commits with both balls whole, 49 not. Commits whose blob is not whole while every parent of it in the file's history is whole: 1. Commits whose blob is whole while a parent's is not: 0.
+
+THE NEWEST COMMIT THAT READS 428 OF 428 ON BOTH BALLS: b0abac8d8ed690a2286b81c4edf4a96ce28a8315, Dec 7 4:55 AM MT ("B2407 (2): add Sal rough inner-lip seam gap row and mend rough _PART=0 inner lip-rim jawOpen").
+
+TWO COMMITS, TWO TURNS:
+ 1. 231c197cbf0e454683d67a226c237e959cc014f0, author line Brandon Church, Dec 7 5:10:31 AM MT 2026, one parent b0abac8d8ed690a2286b81c4edf4a96ce28a8315, 1 file changed (this one, 3,881,240 B before and after).
+    Subject: "B2438 (2): restore collapsed back/equator vertices of rough eyeball_L and eyeball_R to seal outer eye-corner gap". Its own message: "Expanded 145 eyeball_L verts ... and 170 eyeball_R verts ... along preserved sphere normals".
+    MEASURED: against its parent, 145 points of the left ball and 170 of the right stand at another place; the index lists are equal. The balls go from 428 of 428 to 421 and 420. THIS IS THE COMMIT AT WHICH THE BALLS STOP BEING WHOLE. Triangles 22 and 23 still face out here.
+ 2. 68fc84b0af7b1a49ee55e5e7d6f9ace3fc2119c1, author line Brandon Church, Dec 7 12:16:43 PM MT 2026, one parent 843b17189990b14791b7a0becabd8f842625ede8, 1 file changed (this one, 3,823,044 to 3,823,312 B).
+    Subject: "sal-head: restore 6 rough eyeball_L/R vertices (17,18,19,295,296,297) onto sphere from 0e7741db (B2726)".
+    MEASURED: against the file's commit before it (a8a05bd7087108f538daecb4707136a2cdf6ed96), 6 points of each ball stand at another place, 17, 18, 19, 295, 296, 297, the six its subject names; the index lists are equal. The seven (eight) triangles of turn 1 face out again; triangles 22 (points 17, 29, 30) and 23 (points 17, 30, 18) no longer do. THIS IS THE COMMIT THAT BROUGHT THE FOLD OF TRIANGLES 22 AND 23, on both balls.
+ Since 68fc84b0 the balls are unchanged: its blob against the tip's (a09de377): 302 points on each ball, 0 at another place, index lists equal; all 40 commits read the same.
+ Git names no builder: both author lines are Brandon Church. The subjects name the rulings B2438 (2) and B2726.
+
+MY FORECAST (pushed first, aafc183ff05eef75fe5462427fe6fbfbaf618aee) AGAINST WHAT CAME:
+ - "The parent of a09de377 reads 426 of 428 on both balls": HELD.
+ - "The commit that brought the fold: 68fc84b0": HELD for triangles 22 and 23.
+ - "One turn only": WRONG. The balls were already not whole from 231c197c, seven hours before, on other triangles.
+
+NOT READ: the film head's history (the film head reads 768 of 768 on the tip); the angle and the place of the turn-1 triangles (21, 25, 405 to 408, 424, 425), which no longer stand on the tip; any draw.
+
+FILES BESIDE: b6101_eye_hist.0743e0b4.out.txt (96 lines, one per commit, with blob, bytes, reading, date, subject); b6101_eye_hist.0743e0b4.json; b6101_eye_hist_first.0743e0b4.out.txt; b6101_eye_hist.py.txt.
