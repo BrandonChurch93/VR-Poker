@@ -1,0 +1,46 @@
+B6026 (3)(b): THE 8 TICKS UNDER THE FELT PARTED BY THE TRIAL'S OWN CHANGES, ONE AT A TIME. Printed 9:13 PM MT, Dec 10, 2026.
+Tree: 494f1fb52c4bd6919c4e6b9fd9740132a3b66ad4 with the working-tree edit scratch/b6026.edit.diff.txt; nothing committed; the two files restored after (status 0 on ff16c96a).
+Command, each try: FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men KEYS_TRY=<try> npx vitest run tests/scene.sal.keys-part.test.ts --project unit -t "right elbow"
+Each try: 8 rows run, 8 red (the rows (h) and (i), film and rough, seeds 3 and 7), as on the trial itself. Film and rough print the same numbers; rough is given.
+Disk: 1,663 MB before and after every run.
+
+=== try "ticks"
+KEYS' PART, HIS RIGHT ELBOW (h) rough, seed 3: the joint's largest step in a tick 89.2 mm (age 48); over 60 mm on 6 ticks (ages 20, 24, 28, 32, 36, 48)
+KEYS' PART, HIS RIGHT ELBOW (i) rough, seed 3: under the felt inside the table's edge (600 mm) on 4 ticks (ages 48, 49, 50, 51), the lowest 38.5 mm under at age 48
+KEYS' PART, HIS RIGHT ELBOW (h) rough, seed 7: the joint's largest step in a tick 93.6 mm (age 48); over 60 mm on 3 ticks (ages 12, 28, 48)
+KEYS' PART, HIS RIGHT ELBOW (i) rough, seed 7: under the felt inside the table's edge (600 mm) on 8 ticks (ages 44, 45, 46, 47, 48, 49, 50, 51), the lowest 47.9 mm under at age 48
+=== try "ease"
+KEYS' PART, HIS RIGHT ELBOW (h) rough, seed 3: the joint's largest step in a tick 129.7 mm (age 24); over 60 mm on 8 ticks (ages 12, 16, 20, 24, 40, 44, 48, 52)
+KEYS' PART, HIS RIGHT ELBOW (i) rough, seed 3: under the felt inside the table's edge (600 mm) on 4 ticks (ages 48, 49, 50, 51), the lowest 7.7 mm under at age 48
+KEYS' PART, HIS RIGHT ELBOW (h) rough, seed 7: the joint's largest step in a tick 108.3 mm (age 52); over 60 mm on 3 ticks (ages 16, 48, 52)
+KEYS' PART, HIS RIGHT ELBOW (i) rough, seed 7: under the felt inside the table's edge (600 mm) on 4 ticks (ages 48, 49, 50, 51), the lowest 13.3 mm under at age 48
+=== try "rise"
+KEYS' PART, HIS RIGHT ELBOW (h) rough, seed 3: the joint's largest step in a tick 87.9 mm (age 36); over 60 mm on 6 ticks (ages 24, 28, 32, 36, 40, 52)
+KEYS' PART, HIS RIGHT ELBOW (i) rough, seed 3: under the felt inside the table's edge (600 mm) on 8 ticks (ages 48, 49, 50, 51, 52, 53, 54, 55), the lowest 40.6 mm under at age 52
+KEYS' PART, HIS RIGHT ELBOW (h) rough, seed 7: the joint's largest step in a tick 93.2 mm (age 52); over 60 mm on 3 ticks (ages 12, 16, 52)
+KEYS' PART, HIS RIGHT ELBOW (i) rough, seed 7: under the felt inside the table's edge (600 mm) on 8 ticks (ages 48, 49, 50, 51, 52, 53, 54, 55), the lowest 47.5 mm under at age 52
+=== try "weight"
+KEYS' PART, HIS RIGHT ELBOW (h) rough, seed 3: the joint's largest step in a tick 105.6 mm (age 8); over 60 mm on 8 ticks (ages 4, 8, 16, 28, 32, 36, 40, 52)
+KEYS' PART, HIS RIGHT ELBOW (i) rough, seed 3: under the felt inside the table's edge (600 mm) on 8 ticks (ages 48, 49, 50, 51, 52, 53, 54, 55), the lowest 40.6 mm under at age 52
+KEYS' PART, HIS RIGHT ELBOW (h) rough, seed 7: the joint's largest step in a tick 205.5 mm (age 8); over 60 mm on 4 ticks (ages 4, 8, 12, 52)
+KEYS' PART, HIS RIGHT ELBOW (i) rough, seed 7: under the felt inside the table's edge (600 mm) on 8 ticks (ages 48, 49, 50, 51, 52, 53, 54, 55), the lowest 47.5 mm under at age 52
+=== try "noswivel"
+KEYS' PART, HIS RIGHT ELBOW (h) rough, seed 3: the joint's largest step in a tick 107.9 mm (age 84); over 60 mm on 9 ticks (ages 12, 16, 24, 28, 32, 36, 40, 52, 84)
+KEYS' PART, HIS RIGHT ELBOW (i) rough, seed 3: under the felt inside the table's edge (600 mm) on 8 ticks (ages 48, 49, 50, 51, 52, 53, 54, 55), the lowest 40.6 mm under at age 52
+KEYS' PART, HIS RIGHT ELBOW (h) rough, seed 7: the joint's largest step in a tick 100.8 mm (age 84); over 60 mm on 4 ticks (ages 4, 16, 52, 84)
+KEYS' PART, HIS RIGHT ELBOW (i) rough, seed 7: under the felt inside the table's edge (600 mm) on 8 ticks (ages 48, 49, 50, 51, 52, 53, 54, 55), the lowest 47.5 mm under at age 52
+=== try "place"
+KEYS' PART, HIS RIGHT ELBOW (h) rough, seed 3: the joint's largest step in a tick 124.6 mm (age 32); over 60 mm on 7 ticks (ages 20, 24, 28, 32, 36, 40, 52)
+KEYS' PART, HIS RIGHT ELBOW (i) rough, seed 3: under the felt inside the table's edge (600 mm) on 8 ticks (ages 48, 49, 50, 51, 52, 53, 54, 55), the lowest 40.6 mm under at age 52
+KEYS' PART, HIS RIGHT ELBOW (h) rough, seed 7: the joint's largest step in a tick 93.2 mm (age 52); over 60 mm on 3 ticks (ages 16, 32, 52)
+KEYS' PART, HIS RIGHT ELBOW (i) rough, seed 7: under the felt inside the table's edge (600 mm) on 28 ticks (ages 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 48, 49, 50, 51, 52, 53, 54, 55), the lowest 47.5 mm under at age 52
+
+=== state lines
+35:B6026 START on 494f1fb52c4bd6919c4e6b9fd9740132a3b66ad4 | status 2 disk 1663 9:04:37 PM
+36:b5 ticks EXIT 1 disk before 1663 | status 2 disk 1663 9:05:57 PM
+37:b5 ease EXIT 1 disk before 1663 | status 2 disk 1663 9:07:17 PM
+38:b5 rise EXIT 1 disk before 1663 | status 2 disk 1663 9:08:39 PM
+39:b5 weight EXIT 1 disk before 1663 | status 2 disk 1663 9:10:00 PM
+40:b5 noswivel EXIT 1 disk before 1663 | status 2 disk 1663 9:11:19 PM
+41:b5 place EXIT 1 disk before 1663 | status 2 disk 1663 9:12:40 PM
+42:B6026 DONE tree ff16c96a | status 0 disk 1663 9:12:40 PM
