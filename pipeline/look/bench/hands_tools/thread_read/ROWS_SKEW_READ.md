@@ -264,3 +264,32 @@ Checks (MEASURED): at frames 833 and 1500 the still with the reading on and the 
 
 UNKNOWN: frames other than 400, 833 and 1500; the film tier at 833 and 1500 (the bones and the camera are the
 same page's, so the same is STATED, not read); what a tracked hand does.
+
+## Added 20:46 MT: the hem's seen line by sums from the recorded numbers (no draw, no picture opened, nothing measured again)
+
+The row stays red by name, with no bar; nothing here moves it. From point 4 and 5 above (STATED from this page's own
+record): the eye's way meets the ring's plane at 23.9 degrees (right) and 24.2 (left) from 531 and 530 mm; a flat
+ring that deep seen at that angle rises 29.7 and 32.8 px on lines of 205 and 206 px, which is 0.145 and 0.159 of
+the length by the angle alone; the ring stands off its own plane by 1.5 to 3.4 mm at the most.
+
+By sums:
+- For the copies' rise of 0.008 to 0.034 of the length, with ours' ring as deep as it is, the eye's way would meet
+  the ring's plane at 1.3 to 5.5 degrees (right) and 1.2 to 5.0 (left), in place of 23.9 and 24.2.
+- Or, at the angle as it stands, the ring would be 3.6 to 15.3 mm deep (right) and 3.5 to 15.0 (left), in place of
+  65.0 and 70.3.
+- Where the eye stands against the arm: the foot of the eye's square line onto the arm's axis lies 215 mm (right)
+  and 217 mm (left) up the arm from the hem, 485 and 483 mm from the eye. The hem would be seen edge on if it stood
+  at that foot; for the copies' rise it would stand within 11 to 46 mm of it (right) and 10 to 42 (left).
+- The ring's own wave is not the cause: 1.5 to 3.4 mm off its plane on a ring 90 mm wide.
+- Set beside, not proven: the reach row stands at 0.663 m against 0.54, an excess of 123 mm. What part of the 215 mm
+  a met reach would take away is UNKNOWN: the reach's own line and the arm's axis are not the same line.
+
+So no form of the hem meets this row. It is the place of the eye against the arm (the camera's place is closed; the
+rest is not moved; the reach is red) or the depth of the cuff's ring.
+
+Tried and too weak to rule (`stitch_period.py`, `t_stitch_period.txt`; no picture opened): whether the copies'
+cuffs are as round as ours, by the stitches' length along a row in each third of the recorded stretch. On ours (the
+control, known round) the stitch by colour reads 8.7 to 10.1 px in the middle third and 7.4 to 8.5 px in the end
+thirds (self-likeness 0.18 to 0.64). On the copies the first peak is unsteady (2.6 to 21.2 px, self-likeness 0.10 to
+0.45): their stitches are not even enough for this measure. Whether the copies' cuffs are round and seen nearer edge
+on, or flatter, stays UNKNOWN.

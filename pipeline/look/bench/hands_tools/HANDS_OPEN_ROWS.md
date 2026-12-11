@@ -536,3 +536,11 @@ measured again for this page.
   both tiers (2.83 and 2.80 mm rms); rough's rings stand 16.3 mm apart and film's 7.6, rough's slopes along the arm
   are 0.80 of film's. The normal picture carries the weave alone (0.06 to 0.18 degrees in forms 5 mm or wider,
   against the mesh's 8.4 and 11.6). The rows stay NOT MET by name; no bar is moved.
+
+## Added 20:46 MT (no row above is taken away)
+
+- The hem's seen line (red by name, no bar), by sums from the recorded numbers (ROWS_SKEW_READ.md in thread_read/):
+  for the copies' rise of 0.008 to 0.034 the eye's way would meet the ring's plane at 1.2 to 5.5 degrees in place of
+  23.9 and 24.2, or the ring would be 3.5 to 15.3 mm deep in place of 65.0 and 70.3. The foot of the eye's square
+  line onto the arm's axis lies 215 and 217 mm up the arm from the hem. No form of the hem meets the row. Whether
+  the copies' cuffs are round or flatter stays UNKNOWN (the stitch measure was too weak on the copies).
