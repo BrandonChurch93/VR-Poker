@@ -1033,3 +1033,33 @@ stills are of the head file as it is, not fitted. So "the mouth's
 piece" in my group's name is wrong for those rows: what stands
 above the tooth tops there is the head file's own. A miss in the
 group's name, the fifteenth wrong word.
+
+### Read 5 is partly in a record already: a wrong word of mine (12:19 PM MT)
+
+MISS, the sixteenth wrong word. I wrote of the page's 10 rows at
+the spoken frames "by which draw: not in the record". I had read
+chin_px_at_line_A6.79_<tier>.json only. The first builder's
+chin_px_by_part_<tier>.json (9330363c0, Dec 8) names them for
+frame 171 at 26.3. Read after the forecast was pushed (e3266dd65);
+a record read, no run. MEASURED by his tool:
+
+| Tier, head | Look | Counted | By the body's draw |
+|---|---|---|---|
+| rough 0ede6f9a | the frame's own pitch | 6 | jacket's rib 6 (the film body's nearest draw) |
+| rough 0ede6f9a | the look at his cards | 6 | jacket's rib 6 |
+| rough 0ede6f9a | held on the player | 0 | |
+| rough 0ede6f9a | largest downward pitch | 18 | jacket's rib 18 |
+| film c79d6710 (older; the same count as ecafd11e's row) | largest downward pitch | 3 | jacket's rib 3 |
+
+So 4 of the 10 rows (film 1, rough 3) are the jacket's rib by his
+record; the body's skin 0. The forecast held for those 4. Not in
+any record I have read: the 4 rows at 70 (film 1; rough 1, 1, 3
+px) and the 2 rows at frame 119 (rough 3, 1 px). Read 5 as
+written would tell those 6; it stays NOT RUN.
+
+Also checked for reads 4 and 5 (on disk, MEASURED by ls): a still
+named rough.laugh.png stands in four scratch folders (which head
+each is of: not read); one dump.rough stands under /dev/shm/rr3.
+The row's tool says the dark line's stills are "drawn by
+ring_still.mjs with this folder's head file handed by --head": the
+head file not fitted, as the fifteenth wrong word says.

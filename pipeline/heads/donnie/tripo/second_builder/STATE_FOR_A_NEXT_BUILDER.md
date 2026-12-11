@@ -1519,3 +1519,23 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   whether the step nc1's first cell is worded anew.
 - Queue empty, next job number 1288. Scratch copies of older roughs
   in /dev/shm/o (90406a6d, 205d9630), from git history.
+
+## 12:19 PM MT Dec 11: B6402 and B6411 read; what stands
+
+- The lead holds to the one page
+  (B6356_4_THE_TABLE_AS_IT_STANDS_ONE_PAGE.md). It now shows the
+  lower lids' 22 on a line of their own, the lamps' "cannot say"
+  words, the six hold rows as the second mouth's first with step
+  UNKNOWN, and one line under paint from the second mouth's paper.
+- NO second lid trial. Nothing is built on Donnie's head until the
+  one page has no row whose owner the notes cannot say, or the
+  lead rules sooner. Turn nothing of the lining. Change no paint.
+  Try nothing on the lips' gap.
+- Mails: ONE each 25 minutes, all corrections in it; sooner only
+  on a red not forecast or a wrong number another builder leans on.
+- Five reads with forecasts are in the long paper's block "B6402
+  (6)", pushed at e3266dd65 and NOT RUN. Read 1's file is on disk
+  (/dev/shm/f/w7.j3.n.film.glb, 2da45963).
+- Wrong words fourteen to sixteen are in the long paper's foot.
+- A fetch of scratch/mouth_builder_second-tools cost 15 MB of disk
+  (2,679 to 2,664 MB). No git gc.

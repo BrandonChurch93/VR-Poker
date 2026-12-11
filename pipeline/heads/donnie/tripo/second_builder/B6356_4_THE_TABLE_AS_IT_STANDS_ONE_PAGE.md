@@ -74,8 +74,10 @@ Words beside the rows, as ruled:
   are among these 169: UNKNOWN, not checked.
 - The page's 24: 14 are rough's one-draw body (the jacket, rib,
   zipper and tee before the chin; the body's skin 0 on film at
-  every pose); 10 at the spoken frames, by which draw not in the
-  record.
+  every pose); of the 10 at the spoken frames, 4 are the jacket's
+  rib by his record (frame 171 at 26.3: film 3 px, rough 6, 6, 18)
+  and 6 are not in a record I have read (sixteenth wrong word: I
+  had written all 10 so).
 
 ## What the worst values are made of
 
