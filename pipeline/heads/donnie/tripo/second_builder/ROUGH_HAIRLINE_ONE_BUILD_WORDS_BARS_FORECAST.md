@@ -1182,3 +1182,62 @@ CHAIN 10 (trial_chain_10_the_pale_rim_the_wedge_and_the_dash.sh, a new file; ste
   checkout, tool and such): 10, 8, 2. My forecast counted 236, 882 and 148 leaves under "drawers"; the reader counts the whole
   record. No number of the three records differs from the folder's.
 - No step exit other than 0; disk 2,696 MB before each of the four draws.
+
+## Chain 10b, the texels row that chain 10 left unread: words and forecast, written before it runs (10:58 AM MT, Dec 11)
+
+NECK STEP LEFT OUT. CHAIN 10b (trial_chain_10b_the_texels_to_his_at_their_place.sh, a new file; step texels): the folder's reader
+texels_to_his_at_their_place.py as it stands, on the copy's rough (x5, a8b7eb27) against his file in the head's frame
+(/tmp/tripo/his.inframe.glb, 0e612e02), the box 95,112,-40,0,-100,-60 mm, 2.4 mm, 8 degrees, 1.0 mm. Arithmetic; no browser.
+- ROWS IT READS: 1 (the third row of the wedge and the dash, B2711 (2)).
+- FORECAST T1: RED BY VALUE as on the standing folder: 142 of 2,924 texels over 8 degrees (3,076 read; bar 0). Every leaf of the
+  record as the folder's save the head file's sha256. Stands on: the three pictures in x5 are the standing rough's byte for byte
+  (MEASURED now by sha256 of each picture's bytes in the two files: colour 383c5e5e, normal 67791270 of 899,599 B, roughness
+  2f8a0e1f); the box's top lies 31 mm above point 1457 and x5's lowest moved point on that side lies 104.1 mm above it.
+- FORECAST T2, the count after it: passed 163, red by value 185, unread 14. New by value: chain 8's 19 and no other.
+- COST: UNKNOWN (no time of this reader is written down); I forecast under 120 s and hold it loosely.
+- A RED NOT FORECAST: a step exit other than 0; the row passing; a leaf other than the head's sha256 differing from the folder's.
+- It calls nothing MET and places nothing: a read on a scratch file.
+
+## Chain 11, the four rows of the join's tree: words and forecast, written before it runs (10:58 AM MT, Dec 11)
+
+B6330 (2), the lead, 10:34 AM: "Granted: a read-only chain for the four of the join's tree (2 on the neck step, 2 on the dark line
+at the join). Forecast first, pushed before the run; no src line."
+THIS READ RUNS WITH ITS NECK STEP. It is not laid beside the counts above, which ran with the neck step left out, as one table;
+its count is said on its own line and named so.
+
+CHAIN 11 (trial_chain_11_the_four_rows_of_the_joins_tree.sh, a new file; steps neck,stills,traces,line):
+- THE TREE OF THE JOIN: /tmp/w/j3 at 0743e0b4, 0 tracked files differing. The folder's two records name the tree 01402be4, which is
+  gone from this machine; these readings name 0743e0b4 in their own records and I say so each time. No src line is changed in any
+  tree. The neck step, as the folder's tool is written, lays the fitted rough in the tree as public/assets/men/donnie-head.rough.glb
+  for the run of the tree's own test and puts the tree's file back; the chain says how many files differ there after (forecast 0).
+- neck: neck_rows_on_the_join.py --tree /tmp/w/j3 on the copy's raw rough (x5, a8b7eb27).
+- stills, traces, line: two stills of the fitted x5 rough (/dev/shm/f/x5.j3.n.rough.glb, 1a3f4fea) at the laugh's peak from the
+  seat, 26.3, 1600x900, gl and ss, on the page's tree /tmp/w/j2 (3ee7ed375), one browser at a time, the disk printed before each;
+  trace_box.py on the box 700,515,885,615; line_px_by_part_row.py --tree /tmp/w/j3. (The folder's record was drawn in the page tree
+  b08c7556; job 1260 drew the standing fitted rough in /tmp/w/j2 and its stills carry the folder's record's sha256, gl 3f468b65 and
+  ss 8c242040: the two page trees gave the same px there.)
+- ROWS IT READS: 4.
+
+FORECAST, each line by what it stands on:
+- J1, the two neck rows (B3357): PASSED, 0 px of his body inside the opening on both (his head as the frame stands it; 30 degrees
+  down), as on the standing folder. Stands on: job 1259's gate on 0743e0b4 read tests/scene.donnie.mouth-neck.test.ts with the
+  fitted x5 laid: 6 passed, as with the standing rough; x5 moves 29 places at the hairline and none outside that box.
+- J2, the neck step's own fitted file: sha256 1a3f4fea, the file the stills are drawn of. If it is another, the dark line's two rows
+  are read on a file the neck step did not make and I say so and call them unread.
+- J3, the two rows of the dark line (B3406 (2)): RED BY VALUE, as on the standing folder: 6 px of the line on the head's skin on
+  each drawer (bar 0). Forecast px by kind as the folder's: gl 178 px in 72 of 167 columns (the mouth's piece 5: 61; piece 4: 108;
+  the head's skin: 6; piece 3: 3); ss 179 px in 73 of 167 (61; 109; 6; 3). Stands on: job 1260 read line_above_the_tooth_tops.py on
+  the fitted x5 and the fitted standing rough side by side: 72 columns and 178 px on gl, 73 and 179 on ss, on both files.
+- J4, the stills' sha256: gl bc820980, ss 5dbf3051 (job 1260's stills of this file on this page tree). If they differ, a draw does
+  not repeat px for px and I say so.
+- J5, the count after it, WITH THE NECK STEP: passed 165, red by value 187, unread 10 of 362 (my sums on chain 10b's forecast 163,
+  185, 14: 2 more passed, 2 more red by value, 4 fewer unread). New by value, by whole names: chain 8's 19 and no other. Red there
+  and passed now: 0.
+- COST: UNKNOWN for the neck step (I hold no time of that test alone); two stills, about 40 s and 90 s by the stills before; the
+  traces of 18,500 px each: UNKNOWN. I forecast under 600 s for the whole and hold it loosely.
+- A RED NOT FORECAST (stop and mail at once): a step that exits other than 0; a neck row that is not passed; a tracked file of the
+  join's tree that differs after the neck step; px on the head's skin other than 6 on a drawer; a row red by value now, by whole
+  names, that is neither red by value on the standing folder nor one of chain 8's 19.
+- It calls nothing MET and places nothing: a read on a scratch file.
+- THE JOB: job_1285_x5_scratch_rough_the_chain_that_runs_the_neck_step.sh, job 1268's file with the words before its line of
+  counts changed to WITH THE NECK STEP (chain 11); nothing else of it changed.
