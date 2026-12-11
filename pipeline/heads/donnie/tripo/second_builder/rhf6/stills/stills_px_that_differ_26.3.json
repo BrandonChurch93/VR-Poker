@@ -1,0 +1,42 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/two_stills_cropped_alike_at_1x.py",
+ "says": "B6022 (4): the standing film and the built film of RHF6 from the seat at 26.3, gl: the px that differ; no cut",
+ "checkout": {
+  "commit": "7be9ea46f192bf6bd2ad3983fdf9dee3a236ec76",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "a": {
+  "file": "ear.standing.26.3.png",
+  "sha256": "09e830223abe70170fe9660ee7ea02bd90247e8f3a1b20b9a8ed3a6baf863f0f"
+ },
+ "b": {
+  "file": "ear.rhf6.26.3.png",
+  "sha256": "31b30390bc3450e54f7d31e3bb34508045a3adae23585ef1a13e89fad802cf83"
+ },
+ "px": [
+  1600,
+  900
+ ],
+ "pxThatDiffer": 137,
+ "theBoxThatHoldsThem": [
+  1010,
+  376,
+  31,
+  74
+ ],
+ "greatestDifferenceOf255": 74,
+ "pxThatDifferByOver8Of255": 19,
+ "leftOfColumn800": {
+  "pxThatDiffer": 0,
+  "box": null
+ },
+ "fromColumn800On": {
+  "pxThatDiffer": 137,
+  "box": [
+   1010,
+   376,
+   31,
+   74
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+start 9:11:22 PM free on / 2744 MB
+j2 3ee7ed375 differs 0 ; standing ecafd11e built a4ed93f6
+ear.standing.26.3 exit 0 9:11:55 PM
+ear.rhf6.26.3 exit 0 9:12:23 PM
+ear.standing.13.3 exit 0 9:12:56 PM
+ear.rhf6.13.3 exit 0 9:13:31 PM
+stills done
+j2 differs 0
+{'px': [1600, 900], 'pxThatDiffer': 137, 'theBoxThatHoldsThem': [1010, 376, 31, 74], 'greatestDifferenceOf255': 74, 'pxThatDifferByOver8Of255': 19, 'leftOfColumn800': {'pxThatDiffer': 0, 'box': None}, 'fromColumn800On': {'pxThatDiffer': 137, 'box': [1010, 376, 31, 74]}}
+{'px': [1600, 900], 'pxThatDiffer': 516, 'theBoxThatHoldsThem': [1220, 303, 64, 170], 'greatestDifferenceOf255': 98, 'pxThatDifferByOver8Of255': 79, 'leftOfColumn800': {'pxThatDiffer': 0, 'box': None}, 'fromColumn800On': {'pxThatDiffer': 516, 'box': [1220, 303, 64, 170]}}
+end 9:13:32 PM
