@@ -268,3 +268,9 @@ readers 0 values of any part other than the brows differ. One value of no part d
 front 7,118 to 7,117 (row 6804, not moved, 0.24 mm over the brows' box, in no part's box; 0.555 mm behind its cell's front
 before, 1.002 mm after). My forecast of 0 values outside the brows is MISSED by that one. Whether bar 5 takes it is the
 lead's to say. NOT read: px over 8, bar 7, the rows, the long suite, a file's bytes. The film's brows stay NOT MET by name.
+
+Added 5:13 AM MT, Dec 11 (item 2, correction to the line above "Whether bar 5 takes it is the lead's to say"): b4's own bar 5
+read on the built file (NOT_MET.md, 3:14 AM, Dec 10) held the same 7,117 from 7,118 and was read met then; my miss
+(1b4c5dd88). MEASURED on the two files (job 1239, f1f90a51b): one point's seen differs between the standing film and the
+scratch b4, row 6804. Nothing built; the film's brows stay NOT MET by name. Every red and whose word it waits on:
+WHERE_EACH_RED_STANDS_AND_WHOSE_WORD_IT_WAITS_ON.md.

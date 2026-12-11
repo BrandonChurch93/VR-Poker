@@ -1142,3 +1142,19 @@ State at 12:29 PM MT, Dec 9:
   (B5784). Do not build it, name it or offer it without that word. A tool that WRITES it does not exist and is not written.
 - The mails of 4:52, 4:55, 5:00 and 5:04 AM MT hold the numbers; the words, forecasts (held and missed) and tables are in
   FILM_BROWS_ONE_CORNER_AT_SHARES_WORDS_AND_FORECAST_BEFORE_THE_COUNT.md.
+
+## 5:13 AM MT, Dec 11: what the 5:04 section left open is closed by b4's own read; the one page; where every red waits
+
+- CORRECTION to the section above ("Whether bar 5 takes that is the lead's to say"): b4's OWN bar 5 read on the built file
+  (NOT_MET.md, 3:14 AM, Dec 10) already held 7,117 from 7,118 and was read met then. My miss: I forecast without reading
+  it (1b4c5dd88, mailed 5:05 AM MT). MEASURED on the two files (job 1239, f1f90a51b): between the standing film and the
+  scratch b4 one point's seen differs, row 6804, its z the same in both; 0.555 and 0.974 mm behind its cell's front.
+- Rule N at 0.8 stands in words beside b4's seven bars, none moved:
+  FILM_BROWS_RULE_N_AT_08_IN_WORDS_BESIDE_B4S_SEVEN_BARS_NOT_BUILT.md (909d4317d). NOT built; no writer tool exists.
+- ONE SCREEN of every red and whose word it waits on: WHERE_EACH_RED_STANDS_AND_WHOSE_WORD_IT_WAITS_ON.md (7ae02cd0e),
+  read against its proofs at 9003b5487 (every number holds as worded; two notes under it).
+- By my reading no red of mine has a paper or a count step left that is not the lead's word. Waiting on him, none asked
+  for: film brows (ONE scratch build by rule N at 0.8, or none); rough hairline (QH5, QH6 or neither); film ears (B3311
+  holds no number); the 8 older sheet pngs in the sheets branch's tip.
+- The print of px_of_a_tmp_copy_of_f3_in_pushed_pictures.py is in as text (…print_of_dec_11.txt): block counts, no px.
+- READ YOUR OWN EARLIER PAGES BEFORE A FORECAST. A count is not a file. A read on a scratch film calls nothing MET.
