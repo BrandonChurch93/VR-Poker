@@ -1,0 +1,20 @@
+pair_part_note2.txt -- dated note beside pair_part_note1.txt (7724e644) and pair_part_words2.txt (9795f175), by /root/vince_head_second;
+written after the clock read 2:42:20 PM MT, Friday December 11. Each number below was read on the prints
+pair_part_t92.rough.print.txt (27710ff7) and pair_part_t92.film.print.txt (560afcbe) before this note was written. Read only.
+
+Note 1 says "At tick 92's weights: rough STATED by his print alone, film UNKNOWN." Since then the first mouth's builder's pose file
+came (pipeline/mouth/trials/b6468/pose.json at 576e5c15e, blob 8351d0ab; that it is tick 92's is STATED by him) and the same tool,
+unchanged, was run once a tier with it. Note 1's line is of its own time and is not reworded; this note stands beside it.
+
+THE FORECAST AGAINST THE READ (words2's R1 to R5):
+R1 rough rows 1058 and 3500 at this pose 0.792 mm within 0.005: read 0.792. HELD.
+R2 rough pairs parting by over 0.05 mm, 1, worded else: read 1, else. HELD.
+R3 rough's 68 rows no triangle holds, the widest two 4.194 mm within 0.01: read 4.194. HELD.
+R4 film 4 pairs over 0.05 mm, the same four as at my pose, all else: read 4, the same four, all else. HELD.
+   The widest between 1.2 and 1.7 mm: read 1.744 (rows 684 and 14087). FELL.
+R5 no pair on either tier worded lip, corner or cheek: read 0, 0, 0 on both. HELD.
+Cost: the tool's own lines read root's free the same at start and end; 76 MB and 99 MB held; 0.3 s and 0.5 s. HELD.
+
+The same limit as note 1 names holds for these two prints: under THE TEN WIDEST only the parted pairs (rough 1, film 4) say
+anything; the other lines print 0.000 mm in the sort's own order. Film was given the same named weights as rough; whether the page
+gives film the same at that tick is UNKNOWN.
