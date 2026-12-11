@@ -1,0 +1,16 @@
+Line 4: the signs I read in the swiftshader's source, RUN on a blank page. Written at 9:26:56 PM MT Dec 10, before any number of it.
+No page of the game is opened; no file of the tree is touched; no draw of the game. Nothing made, carried, placed or named. No bar moved.
+Taken without a word, under rule 7, and I say so: it is the first of my trust lines ("I read the source's signs and did not run them").
+THE TOOL: glslope.mjs. A grey sheet at depth 0 into a store of 4 samples; then six thin red strips behind it, each +0.1 farther than
+ the sheet at the samples it covers, each covering one column or row of samples of a line of 32 px, with a depth plane of slope 1 a px.
+ A: the samples at x .875, the plane nearer to the left. B: the same samples, the plane nearer to the right (A's control).
+ C: the samples at x .125, the plane nearer to the right. D: the same, nearer to the left (C's control).
+ E, F: the samples at y .875 of a row, the plane nearer downward, and nearer upward.
+THE BAR, worded before the run. If my reading is right (a sample's depth is read at its place turned over in x within the px, and at
+ the sample itself in y):
+  (1) on the swiftshader with 4 samples A and C show, each at 28 or more of its 32 px, at a quarter's weight; B, D, E and F show at 0 px;
+  (2) on the swiftshader with the samples off, all six show at 0 px;
+  (3) on Mesa's llvmpipe with 4 samples, all six show at 0 px.
+ If A and C show at 0 on the swiftshader, my reading of the signs is wrong, and I say so plainly: the dots then have another cause.
+ If B or D show, or E or F, the read is not the one I wrote (other signs, or y too), and I say which.
+ What it would NOT say: that the game's 13 dots are this (dots17 and the three draws speak to that), nor anything of a card's GL.
