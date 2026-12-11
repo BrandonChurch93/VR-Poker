@@ -1,0 +1,44 @@
+# reckon.py (table_builder_twenty, B6421 (2)): the trial's order reckoned by a second road, from the file's lists and
+# the calls copied from the hands' builder's two papers at d9d4f206; and the count of the 43 bottle reads and the 26
+# ashtray reads (his print at 802b128c, parsed into rows.json) that leave the head of the lists.
+import json, math, sys
+places=json.load(open(sys.argv[1] if len(sys.argv)>1 else '/home/user/wt/src/scenes/table/serve-places.json'))['places']
+CALLS={ # rows of the list as the file has it (blob 6b9cbd16), 1-based; from FREE_PLACES_READ.md and ASKED_DART_READ.md
+ 'flare':        {'held':[1,2,3,4,5],                         'right':[4],                 'left':[2,3,5]},
+ 'quarters':     {'held':[1,2,3,4,5,6,7,8,13,17],             'right':[2,6,8,13],          'left':[5,8]},
+ 'darts':        {'held':list(range(1,16)),                   'right':[5,6,7,13],          'left':[1,4]},
+ 'dice':         {'held':list(range(1,14)),                   'right':[1,2,5,6,9,12,13],   'left':[4,5,10,13]},
+ 'bottle_rocket':{'held':[1,2,3,4],                           'right':[],                  'left':[1,2,3,4]},
+}
+def order(item, e_over):
+    n=len(places[item]); c=CALLS.get(item)
+    if not c: return list(range(1,n+1))
+    cls=lambda r: (r in c['right'])+(r in c['left'])
+    rows=sorted(range(1,n+1), key=lambda r:-cls(r))   # stable
+    if e_over and item in ('flare','bottle_rocket'): rows.remove(1); rows.insert(0,1)
+    return rows
+reads=[r for r in json.load(open('/tmp/b6371/rows.json')) if r['lst'] in ('game','tip') and not r['clear']]
+def head(item,row,hand,rows):
+    c=CALLS[item]
+    for r in rows:
+        if r==row: return True
+        if r in c[hand]: return False
+out={}
+for name,e_over in (('E under the order',False),('E over the order',True)):
+    print('==',name)
+    changed=0; moved=[]
+    for item in places:
+        rows=order(item,e_over); n=len(rows)
+        ch=sum(1 for i,r in enumerate(rows) if r!=i+1); changed+=ch
+        if n and rows[0]!=1:
+            a=places[item][0]; b=places[item][rows[0]-1]
+            moved.append(f"{item}: ({a[0]*1000:.0f}, {a[1]*1000:.0f}) {a[2]} -> row {rows[0]} ({b[0]*1000:.0f}, {b[1]*1000:.0f}) {b[2]}, {math.hypot(a[0]-b[0],a[1]-b[1])*1000:.1f} mm")
+        if item in CALLS: print('  ',item,rows,'rows in a new position',ch)
+    print('  rows in a new position',changed,'of',sum(len(v) for v in places.values())); print('  first places moved:',moved or 'none')
+    for thing in ('whiskey_bottle','ashtray'):
+        rs=[r for r in reads if r['thing']==thing]
+        before=[r for r in rs if head(r['kind'],r['row'],r['hand'],list(range(1,len(places[r['kind']])+1)))]
+        after=[r for r in before if head(r['kind'],r['row'],r['hand'],order(r['kind'],e_over))]
+        calledclear=[r for r in rs if r['row'] in CALLS[r['kind']][r['hand']]]
+        print(f"  {thing}: reads {len(rs)}; at the head today {len(before)}; of them still at the head {len(after)}; leave the head {len(before)-len(after)}; reads the data file itself calls clear {len(calledclear)} {[(r['kind'],r['row'],r['hand']) for r in calledclear]}")
+        print('     still at the head:',[(r['kind'],r['row'],r['hand']) for r in after])
