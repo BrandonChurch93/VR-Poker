@@ -303,3 +303,68 @@ So it is the cloth's COLOUR picture, and in it not the trough: the cuff band's o
 which on the page gives a dark line about every 3 px on the right cuff (0.924, 0.896, 0.904 at -2, +3, +6 px) and every
 4 to 5 px on the left (0.948, 0.903, 0.930 at -1, +5, +8). Not the relief and not the light: both stay on the flat
 picture and the dark does not.
+
+## Added 23:14 MT: the fifth way on the page, frame 400, both tiers (MEASURED; reads only; nothing built)
+
+Tools frw6.sh, frw6_read.sh, frw6_tab.py, rdg.sh (row_own.py and row_dips_d.py), hem_near.py, hem_rows_f.py; prints
+t_frw6_*.txt. The colour picture alone was fed. Stills are kept in /tmp alone.
+
+Controls: the same draw twice 0 px on each tier; rough's as it stands against the first run's 0 px; film's as it stands
+against the kept still of the thread's run 0 px (the first run's film still I had cleared for disk while this drew: my
+doing, so that one control was made against another kept still of the same page). The dark columns' tool on this run's as
+it stands gives the standing print's numbers back to the digit.
+
+| share in the gaps | tier | (RF1) lowest line, right; left | (RF2) px off the row | (RF3) run under 0.95, W | (RF4) span over box | (T1) | r/g |
+|---|---|---|---|---|---|---|---|
+| as it stands | rough | 0.90, 0.94; 0.90, 0.91 | +3, +1; +5, -1 | 0.004, 0.013; 0.009, 0.009 | 0.998, 0.992 | 1.392, 1.427 | 1.387, 1.367 |
+| 0.08 | rough | 0.87, 0.86; 0.85, 0.86 | 0, +1; +1, 0 | 0.013, 0.013; 0.013, 0.013 | 0.989, 0.985 | 1.400, 1.460 | 1.410 OUT, 1.375 |
+| 0.15 | rough | 0.90, 0.89; 0.86, 0.89 | -1, 0; -1, -1 | 0.013, 0.013; 0.004, 0.009 | 0.991, 0.987 | 1.400, 1.460 | 1.410 OUT, 1.375 |
+| 0.25 | rough | 0.90, 0.92; 0.89, 0.90 | +3, 0; -1, -1 | 0.004, 0.013; 0.004, 0.009 | 0.994, 0.989 | 1.400, 1.450 | 1.410 OUT, 1.367 |
+| as it stands | film | 0.91, 0.95; 0.93, 0.95 | +4, -2; +5, +5 | 0.004, 0.000; 0.009, 0.000 | 1.004, 1.000 | 1.442, 1.554 | 1.362, 1.373 |
+| 0.08 | film | 0.92, 0.95; 0.94, 0.93 | +4, -2; +5, 0 | 0.004, 0.004; 0.004, 0.009 | 0.997, 0.992 | 1.451, 1.546 | 1.382, 1.394 |
+| 0.15 | film | 0.91, 0.95; 0.94, 0.93 | +4, -2; +5, 0 | 0.004, 0.000; 0.009, 0.009 | 0.998, 0.993 | 1.451, 1.539 | 1.382, 1.394 |
+| 0.25 | film | 0.91, 0.95; 0.94, 0.96 | +4, -2; +5, +5 | 0.004, 0.000; 0.009, 0.000 | 0.999, 0.995 | 1.451, 1.539 | 1.382, 1.394 |
+
+Bars: (RF1) 0.59 to 0.81; (RF2) within 2 px; (RF3) 0.017 to 0.038; (RF4) 0.903 to 0.952; (T1) 1.37 to 1.61; r/g 1.34 to 1.40.
+
+- (RF1), (RF3) and (RF4) read OUTSIDE at every share on both tiers. On rough the lowest line comes to the row's own line
+  (0 and +1 px) at 0.85 to 0.87; on film the row's own line falls from 1.15, 1.10 and 1.16, 1.00 to 0.95, 0.98 and 0.98,
+  0.93 and is not the lowest line. r/g of the thread reads 1.410 on rough's right cuff against 1.40.
+- The row this way comes from (what the dark columns ALONG a row are; no bar behind it). Copies: thread by colour
+  0.17 to 1.00 (median 0.79), luma over the cloth beside 0.59 to 0.89 (median 0.72), under the cloth's: median 1.00 of
+  them. Ours as it stands: rough 0.45, 0.95, 0.62; film 0.44, 1.05, 0.38. Share 0.08: rough 0.81, luma 0.60 to 0.81
+  (median 0.72), 0.97; film 0.94, luma 0.79 to 0.97 (median 0.87), 0.78. Share 0.15: rough 0.86, 0.75, 0.97; film 0.92,
+  0.90, 0.78. Share 0.25: rough 0.88, 0.81, 0.97; film 0.92, 0.94, 0.69. On rough at 0.08 the three numbers lie in the
+  copies' spans; on film the luma does not come under 0.87 on the median.
+- So the gaps' dark is read by the row's own columns and NOT by (RF1): (RF1)'s tool leaves the thread's px out and takes
+  the gaps' warm px with them. On the copies both read at once.
+- The hue of the lowest line, rough at 0.08: red 0.94, 0.92, green 0.86, 0.83, blue 0.82, 0.80 of the box's cloth; red
+  less blue +9.3, +9.1 steps over the box's (copies: red 0.71 to 0.95, green 0.56 to 0.78, blue 0.54 to 0.76; +15.5 to
+  +41.6). Film's lowest line is another line and is unmoved.
+- The width by the sheet row's method on the page: rough 3.35 to 4.12 px (stands 3.46 to 4.12); film 3.08 to 3.60 px
+  (stands 3.10 to 3.65); the hill stands 2 to 4 steps higher.
+- The cuff's median by the hem tool falls 1.1 to 2.0 steps (rough 49.1 to 47.1 and 48.8 to 47.5; film 50.8 to 49.7 and
+  49.7 to 48.5 at 0.08); the cuff over the sleeve: rough 0.948 to 0.911 and 1.017 to 0.990; film 1.006 to 0.988 and
+  1.097 to 1.075. The hem tool's cuff is the median from 0.06 W to 0.18 W in from the edge (hem_rows.py), and both twin
+  rows lie in that window: this number moves with any dark on or by the rows.
+
+Forecast against the read: HELD: (RF1) on rough inside 0.75 to 0.92 (0.85 to 0.92), film unmoved; (RF4) within 0.01.
+MISSED: (T1) moved by up to +0.033 and r/g by up to +0.023 where I said within 0.01; the cuff's median fell 1.1 to 2.0
+steps where I said within 0.5; the hem's last 3 px by the tool as it stands rose 2.1 steps on film's right cuff where I
+said within 0.5 (see below: by the picture it did not).
+
+## Added 23:14 MT: (RF6), the hem's last 3 px: the PICTURE did not move, the tool's lay did (MEASURED)
+
+- hem_near.py: of the px that differ between a fed still and as it stands, none lies within 6 px of the hem's line
+  (way 5, both tiers, both cuffs: the nearest 8.8 to 9.7 px, the greatest step within 10 px: 1 of 255). The thread's
+  run on film, dark with half 0.00212: 0 px within 3 px, 1 px within 6 px.
+- Yet hem_rows.py reads the last 3 px on film's right cuff 35.9 as it stands and 38.0, 38.1 at shares 0.08, 0.15 (and
+  37.6 with the dark and half 0.00212). The tool lays each column and its zero anew on each still, by the luma within
+  14 px of the line, where px do differ.
+- hem_rows_f.py (the tool word for word, with the lay kept from this run's as it stands and laid on the other stills;
+  control: the kept lay on its own still gives hem_rows.py's numbers, 35.2, 35.9, 36.9, 38.2): every still, both tiers,
+  both cuffs, way 5 at its three shares and the thread's run at 0.00232 and 0.00212: the last 3 px move by 0.1 step at
+  most, the rim by 0.2 at most.
+- So my 10:53 PM words "(RF6) OUTSIDE on film's right cuff, +1.7 steps" under the thread's run were the tool's own lay,
+  not the picture. By the kept lay (RF6) reads inside there at frame 400. Rough at frame 833 (+1.1) is NOT read again:
+  I had cleared those stills; it is UNKNOWN until they are drawn again.

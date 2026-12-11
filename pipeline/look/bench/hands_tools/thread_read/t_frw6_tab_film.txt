@@ -1,0 +1,21 @@
+| the gap | cuff | span over box, thread left out | lowest line by the first, second row | where, px off the row | under 0.95 over, W | on the row's line | hem's side, 2 and 3 px off | far side |
+|---|---|---|---|---|---|---|---|---|
+| no dark (stands, this run) | right | 1.004 | 0.91, 0.95 | +4, -2 | 0.004, 0.000 | 1.15, 1.10 | 0.99, 0.97 | 1.01, 1.01 |
+| no dark (stands, this run) | left | 1.000 | 0.93, 0.95 | +5, +5 | 0.009, 0.000 | 1.16, 1.00 | 1.00, 0.99 | 1.02, 1.01 |
+| gap share 0.08 | right | 0.997 | 0.92, 0.95 | +4, -2 | 0.004, 0.004 | 0.95, 0.98 | 0.99, 0.97 | 1.00, 1.01 |
+| gap share 0.08 | left | 0.992 | 0.94, 0.93 | +5, +0 | 0.004, 0.009 | 0.98, 0.93 | 0.98, 0.98 | 1.01, 1.01 |
+| gap share 0.15 | right | 0.998 | 0.91, 0.95 | +4, -2 | 0.004, 0.000 | 0.99, 1.00 | 0.99, 0.97 | 1.00, 1.01 |
+| gap share 0.15 | left | 0.993 | 0.94, 0.93 | +5, +0 | 0.009, 0.009 | 0.97, 0.93 | 0.98, 0.98 | 1.01, 1.01 |
+| gap share 0.25 | right | 0.999 | 0.91, 0.95 | +4, -2 | 0.004, 0.000 | 1.00, 1.06 | 0.99, 0.97 | 1.00, 1.01 |
+| gap share 0.25 | left | 0.995 | 0.94, 0.96 | +5, +5 | 0.009, 0.000 | 0.99, 0.96 | 0.99, 0.98 | 1.02, 1.02 |
+
+| the gap | cuff | the tool's span over box (thread and all) | the band tool's control by the box (NOT the bar's tool) | (T1) and r/g by the bar's own tool, and what it calls outside | thread over cloth, thread left out: box, span | the cuff's median, steps of 255 | rim over the cuff = steps | last 3 px over the cuff = steps |
+|---|---|---|---|---|---|---|---|---|
+| no dark (stands, this run) | right | 1.043 | 1.442 | 1.442, 1.362, none | 1.499, 1.496 | 50.8 | 1.154 = 58.6 | 0.707 = 35.9 |
+| no dark (stands, this run) | left | 1.045 | 1.530 | 1.554, 1.373, none | 1.594, 1.596 | 49.7 | 1.137 = 56.5 | 0.709 = 35.2 |
+| gap share 0.08 | right | 1.021 | 1.451 | 1.451, 1.382, none | 1.488, 1.525 | 49.7 | 1.180 = 58.6 | 0.765 = 38.0 |
+| gap share 0.08 | left | 1.011 | 1.516 | 1.546, 1.394, none | 1.580, 1.638 | 48.5 | 1.162 = 56.4 | 0.722 = 35.0 |
+| gap share 0.15 | right | 1.021 | 1.451 | 1.451, 1.382, none | 1.488, 1.525 | 49.8 | 1.179 = 58.7 | 0.765 = 38.1 |
+| gap share 0.15 | left | 1.006 | 1.509 | 1.539, 1.394, none | 1.579, 1.630 | 48.8 | 1.154 = 56.3 | 0.717 = 35.0 |
+| gap share 0.25 | right | 1.018 | 1.440 | 1.451, 1.382, none | 1.488, 1.503 | 50.1 | 1.172 = 58.7 | 0.718 = 36.0 |
+| gap share 0.25 | left | 1.026 | 1.509 | 1.539, 1.394, none | 1.579, 1.630 | 49.1 | 1.149 = 56.4 | 0.713 = 35.0 |

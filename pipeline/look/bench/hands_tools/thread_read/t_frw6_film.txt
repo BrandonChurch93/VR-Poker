@@ -1,0 +1,6 @@
+the same draw twice (as it stands against after_all_back.png): 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0
+this run's as it stands against the first run's: FileNotFoundError: [Errno 2] No such file or directory: 'ofr_film/as_it_stands.png'
+px changed, g008 against as it stands: 2720x1530 px: differ at all 5516; by a step over 8 of 255: 1205; their box: x 936 to 1783, y 1067 to 1209; the
+px changed, g015 against as it stands: 2720x1530 px: differ at all 5306; by a step over 8 of 255: 1125; their box: x 936 to 1783, y 1067 to 1209; the
+px changed, g025 against as it stands: 2720x1530 px: differ at all 5102; by a step over 8 of 255: 968; their box: x 936 to 1783, y 1067 to 1209; the 
+this run's as it stands against the kept still of the thread's run (ofr5_film): 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0

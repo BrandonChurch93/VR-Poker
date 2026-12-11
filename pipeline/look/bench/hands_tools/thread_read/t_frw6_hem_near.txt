@@ -1,0 +1,14 @@
+film g008 against as it stands:
+left: px that differ within 60 px of the hem's line: 1535; the nearest lies 8.8 px from it; within 3 px: 0, 6 px: 0, 10 px: 5, 15 px: 219; the greatest step within 10 px: 1
+right: px that differ within 60 px of the hem's line: 1406; the nearest lies 8.8 px from it; within 3 px: 0, 6 px: 0, 10 px: 2, 15 px: 105; the greatest step within 10 px: 1
+film g025 against as it stands:
+left: px that differ within 60 px of the hem's line: 1437; the nearest lies 8.8 px from it; within 3 px: 0, 6 px: 0, 10 px: 4, 15 px: 205; the greatest step within 10 px: 1
+right: px that differ within 60 px of the hem's line: 1319; the nearest lies 8.8 px from it; within 3 px: 0, 6 px: 0, 10 px: 2, 15 px: 98; the greatest step within 10 px: 1
+rough g008 against as it stands:
+left: px that differ within 60 px of the hem's line: 1137; the nearest lies 9.7 px from it; within 3 px: 0, 6 px: 0, 10 px: 1, 15 px: 51; the greatest step within 10 px: 1
+right: px that differ within 60 px of the hem's line: 1072; the nearest lies 8.8 px from it; within 3 px: 0, 6 px: 0, 10 px: 2, 15 px: 69; the greatest step within 10 px: 1
+rough g025 against as it stands:
+left: px that differ within 60 px of the hem's line: 1067; the nearest lies 9.7 px from it; within 3 px: 0, 6 px: 0, 10 px: 1, 15 px: 49; the greatest step within 10 px: 1
+right: px that differ within 60 px of the hem's line: 1018; the nearest lies 8.8 px from it; within 3 px: 0, 6 px: 0, 10 px: 2, 15 px: 64; the greatest step within 10 px: 1
+left: px that differ within 60 px of the hem's line: 5524; the nearest lies 5.1 px from it; within 3 px: 0, 6 px: 1, 10 px: 158, 15 px: 984; the greatest step within 10 px: 10
+right: px that differ within 60 px of the hem's line: 5050; the nearest lies 5.9 px from it; within 3 px: 0, 6 px: 1, 10 px: 61, 15 px: 761; the greatest step within 10 px: 6
