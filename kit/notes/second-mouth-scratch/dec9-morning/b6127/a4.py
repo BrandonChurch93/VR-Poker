@@ -3,8 +3,10 @@
 (bcbbbe7c's parent, before the mouth), each posed and put to page px by the one eye c98.py's reader builds from bcbbbe7c's film. For the skin points within 40 px
 of each end of the upper row: which differ between bcbbbe7c's and the tip's, where they stand, at rest or in the shapes, and whether the head's own film holds
 them where bcbbbe7c's film does. Reads three film files; writes nothing. No light, no draw, no bar."""
-import io, contextlib, numpy as np
+import sys, io, contextlib, numpy as np
 BASE, TIP, HEAD = '/tmp/s113/base.film.glb', '/tmp/s113/tip/donnie-head.film.glb', '/tmp/l99/head708.film.glb'
+HLAB = "the head's film at 708fd2123"
+if len(sys.argv) > 2: HEAD, HLAB = sys.argv[1], sys.argv[2]   # a4b: another head's own film, named
 src = open('/tmp/l98/c98.py').read(); cut = src.index('R = [(lab, read(glb), pg, pc)')
 b = 'return dict(nU=nU, skin=skin, bx=bx, sg=sg)'; assert src.count(b) == 1
 src = src[:cut].replace(b, 'return dict(nU=nU, skin=skin, bx=bx, sg=sg, posed=posed, world=world, px=px, glbio=glbio)')
@@ -21,7 +23,7 @@ def near(P, Q):
     for i in range(0, len(P), 256): out[i:i + 256] = np.sqrt(((P[i:i + 256, None, :] - Q[None, :, :]) ** 2).sum(2)).min(1)
     return out
 A, T, H0 = head(BASE), head(TIP), head(HEAD)
-for lab, h in (("bcbbbe7c's film", A), ("the tip's film", T), ("the head's film at 708fd2123", H0)):
+for lab, h in (("bcbbbe7c's film", A), ("the tip's film", T), (HLAB, H0)):
     print('%s: %d points in the head\'s draw; _PART %s; skin and used %s; %d shapes.' % (lab, len(h['X']), 'held' if h['part'] is not None else 'NOT HELD', int(((h['part'] == 0) & h['used']).sum()) if h['part'] is not None else 'n/a', len(h['T'])))
 same = len(A['X']) == len(T['X']) and (A['part'] == T['part']).all()
 print('bcbbbe7c\'s and the tip\'s draw hold the same count and the same part at every point, in order: %s.' % ('yes' if same else 'NO'))

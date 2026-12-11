@@ -1,0 +1,11 @@
+a4b, words and forecast before the read. Written 2:56:56 AM MT Dec 11, 2026 (clock read). Files alone: python3 -B a4.py /tmp/l99/headdbb.film.glb "<its name>".
+a4.out, MEASURED: bcbbbe7c's film and the tip's hold the same skin points in order, 0 apart at rest. Posed for the laugh 174 and 147 near the ends differ, in
+  three shapes (viseme_aa, jawOpen, mouthLowerDownRight or Left). Of those, 121 and 91 stand under 0.01 mm from the head's own film at 708fd2123 as bcbbbe7c's
+  film holds them (the most 0.20 mm), and 0 as the tip's holds them (the most 4.11 mm).
+a4's forecast: held, but one: I said more of the tip's stand further from the row's middle; MISSED, 47 and 17 further against 69 and 65 nearer.
+WHAT a4 COULD NOT SAY: which head pair the tip's film stands on. MEASURED by gh api commits on the path at 0743e0b4: the film's last two commits on the joined
+  line are the mouth at 3022cca1 (Dec 7) and before it the head's two files at dbbcddf7 (Dec 7). So the tip's film stands on the head's pair of dbbcddf7.
+WHAT IS READ: a4.py with the head's own film at dbbcddf7 in the place of 708fd2123's (one file by gh api contents, raw, to /tmp; 9,884,164 bytes, sha256 657a61c8).
+  a4.py takes the file and its name as two words now; nothing else in it changed.
+FORECAST, a guess: of the points that differ, more than half stand under 0.01 mm from dbbcddf7's head film as the tip's film holds them, and fewer than 1 in 10
+  as bcbbbe7c's film holds them. If so the 3 px of mouth width between the two films is the head's pair's (its shapes for the jaw and lower lip), not my fit's.
