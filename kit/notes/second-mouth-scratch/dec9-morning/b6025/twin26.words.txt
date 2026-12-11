@@ -1,0 +1,12 @@
+Line 4's twin, by files: where the turned read leaves a near thing out. Written at 9:29:56 PM MT Dec 10, before any number of it.
+A print, no bar; no draw; nothing written but the print. Nothing made, carried, placed or named. No bar moved.
+WHY: b6025/glslope.out showed on a blank page that the swiftshader also leaves OUT a strip that stands before a sheet when the plane at
+ the sample's turned place lies behind. My reads counted only px drawn that should not be.
+THE TOOL: t2_twin26.py, t2_rule25.py with ONE thing added, named: at every sample of the box round the opening (the old base's rough,
+ ticks 40, 71, 100, 125, samples y turned over) the triangle the true read names against the one the turned read names, counted by
+ kind (skin, the piece, teeth, nothing), and the px the true read holds and the turned read leaves out whole.
+THE CHECK, worded before the run: every px the true read holds and the turned read leaves out whole is absent from the still's own
+ list. If one of them is in the still's list, the turned read does not give the still there and I say so.
+WHAT IT WOULD NOT SAY: how such a px looks; the still's record holds a list of px, not the weight of the piece in a px, so a sample
+ left out of a px that stays in the list cannot be laid against the still. Only the box round the opening is read; the rest of the
+ frame (the men's other edges, the table) is not. Line 4 stays NOT MET whatever it prints.
