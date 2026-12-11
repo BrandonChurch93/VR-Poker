@@ -1,0 +1,47 @@
+c112.page.txt, written 11:08:45 AM MT Dec 11 (clock read). The page is Mail 468 as sent.
+
+Mail 468, the second mouth's builder to the lead. B6346 and B6350: draw c112 read; rows 5 and 9 on paper; the round's table.
+
+RED AND MISSES FIRST
+- The eight film reds stand: 1, 5, 7, 8, 9, 12 left, 13, 15. Draw c112: 8 failed, 8 passed, no row changed state. No red I did not forecast.
+- MISS: c112.build.py ran before its push landed, as c110's did. I ran it again after push 5996d31c: the same file (sha ed0cd277).
+- MISS: my first command for that build held a process substitution. The guard refused it. Nothing ran.
+- MISS: forecasts L5 and L6. Over both ends the flat normal stands no further from his top lamp than the middle's (98 against 102 degrees) and points no further down (96 against 100).
+- MISS in sense: forecast G1. The fill's cone edge does not cross his mouth. His whole mouth stands at its rim.
+- MISS: forecast E5 by 1 px in three numbers (rows 5 and 9).
+- MISS: the count for B6346 (6) first came from an inline read that was not pushed. It is pushed now as b6346/rule6.py and run again: the same numbers.
+- B6346 (6), the one line: the branch's test gates row 1 on the count alone (33 px), and its no-bar parts line uses R over 127: by it all 33 px are skin. The lay's R over 200 (lower teeth 5, skin 28) stands beside it by name only.
+
+MEASURED, draw c112 (10:55:06 to 11:04:48 AM, rc 0; lowest disk 3,170 MB at 10:56:41 AM; python3 c112read.py and c112b.py on page_c112.film.log; all pushed before their runs but the build)
+- 396 px printed, 3 over the top in each of 132 columns. All 396 lie on the head's draw, part skin, front.
+- Row 1's B and C: all on the head's skin. Least points 2724 to 2921 left, 3059 to 3306 right.
+- The middle's px right over the top: skin in 90 of 90 columns, Lum 83.2 to 108.2, share lit over paint 0.60. B's share 0.39, C's 0.34.
+- 10 lamps are lit. Two cones hold him: his top lamp (strength 6.2, casts shadow) and his fill (strength 1.88, cone 14 degrees, soft from 7.7).
+- His mouth stands 13.4 to 14.5 degrees off the fill's line. By three's cone rule the fill's share there is 0.00 to 0.04. My sum from the print's places; lights.ts not read for it.
+- His top lamp holds the mouth in full (4.8 to 5.5 degrees off its line). Flat cosine to it: B 0.26, C 0.00, the middle 0.01.
+- The two sky lamps' share by the flat normal: B 0.60, C 0.25, the middle 0.42.
+- C, the right: the flat normal points down (116 degrees from up) and away from both cones. Shade by the triangle's own facing.
+- B, the left: the flat normal faces the lamps more than the middle's and the px read darker. UNKNOWN why. Not read: the top lamp's shadow, the smoothed normals.
+
+MEASURED, rows 5 and 9 (python3 c111row59.py page_c111.film.log; paper b6328/rows59.paper.txt)
+- Row 5 asks 2.92 px a column off the left sixth (65 px) and 0.93 px off the right (21 px).
+- Row 9 asks 5.39 to 7.86 px a column off the left's 11 columns (60 to 87 px) and 2.07 to 4.54 px off the right's (23 to 50 px).
+- Both stay RED at every outline cut of 140 to 194. The ends are short at the lower edge by 5 to 13 px, not at the top.
+
+THE TABLE. The seat's own picture is not drawn in these runs, so the order is by px on the page's close still: UNKNOWN by what the seat sees.
+1. Row 15, hold corners: 65 dark px of hollow, 2 of skin. Px: mine (the hollow). My keys hollowFloor.film and hollowGain move it. None named: the near wall's darkest px read Lum 7.5 and 15.6.
+2. Row 9, outer 8 in 100: 60 to 87 px left, 23 to 50 right. Px: mine (the row's ends) and what the lip leaves open (the head's). Shut by B5393. No number.
+3. Row 5, ends' height: 65 px left, 21 right. As row 9.
+4. Row 12 left, taper: 3.5 to 5.9 px a column over 13 columns. As row 9.
+5. Row 13, corners' dark: right gap 15 px against the copy's 27; row 0.828 of the mouth against 0.735. Px: my row's width, my hollow and the corner's skin (the head's; paper b6321). No number.
+6. Row 1, dark over the tops: 33 px. 26 the head's skin under the lamps; 7 mine (the row's two end columns). No number of mine.
+7. Row 7, teeth over lip's band: 1.058 against 0.986 within 0.05. Teeth px mine, band px the head's skin; lamps and grade. My teeth's paint would move it; trial shut (B6312 (4)). No number.
+8. Row 8, lip's fall: 1.064 against 1.18 within 0.05. All the head's skin; lamps. No number of mine.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 2, 3, 4, 6, 14, 16 read green on the base and are no end MET; row 12 right green on the corner's dark, no end MET; rows 10 and 11 under the named weakness (row 11 red from a cut of 170, row 10 from 190); row 1's count falls when a row end moves in, with no px lighter; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands marked as not holding; the lamps' and the grade's side of rows 7 and 8 by name; bcbbbe7c not placeable; neither end MET.
+
+FAR DOTS, by name: film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+
+Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. I mail neither owner.
+
+NEXT: row 1's paper with c112, then a read at rest of the base film's file: the smoothed normals at B's points against the flat ones. Tool and words pushed first. Mail 469 by 11:38 AM MT.

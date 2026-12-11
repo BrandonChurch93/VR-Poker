@@ -1,0 +1,8 @@
+c112g.words.txt -- words and forecast before the run of c112g.py. Written 11:11:45 AM MT Dec 11 (clock read). A read at rest by file and by sum: the base film's file, c112's log, and a copy of the light file read only (git show bcbbbe7c:src/world/lights.ts into /tmp; no line of it touched). No draw, nothing made, no bar.
+WHY: c112 left B unknown: row 1's left px face the lamps more than the middle's by the flat normal and read darker. Two things not read then. (a) The light file grades the skin's paint (grade 1.92, 2.48, 2.28 by my read of its lines) and keeps the grade off inside a box at the mouth (mouthBox, by the point's rest place); c104's print used the same sum for the lower lip. If the ends' lip px lie in that box and the middle's do not, the ends lose the grade's gain. (b) The file's smoothed normals, which the paint is lit by, against the flat ones.
+FORECAST:
+N1. The fit of the file's places at the peak onto the print's middles leaves under 1.5 mm in the mean.
+N2. The grade's share on (open) at the px's rest place: the middle's px right over the top 0.90 or more in the mean; B's and C's under 0.60 in the mean.
+N3. The file holds no normal deltas for its shapes: the lit normal at the peak is the rest one.
+N4. On B's px the smoothed normal stands 20 degrees or more from the flat one in the mean.
+If N2 misses, the grade's box does not tell B's shade and B stays UNKNOWN.
