@@ -75,6 +75,13 @@ Differences "red by" are by my own subtraction of the tools' numbers. A count is
    mirrored 871; 2,012) though 179 of his 204 far points there pull out toward the seat; the cause is UNKNOWN. 7 moved
    points take more px from his than toward in all four seat reads (2550, 2578, 3894, 3905, 4124, 4179, 4222); QH4 WITHOUT
    those 7 is RED on bar 1 (4 over 3 mm; 3.24 mm) and bar 5 (485 against 482), so no rule is worded on it (B5863 (1)).
+   Rule QH5 WORDED (6:21 PM; counted again on its own float32 record 6:29 PM, jobs 1170 to 1172): QH4, then the moves of
+   those 7 points times 0.5. By the counts all five bars are met (over 3 mm 0; over 2 mm 714; greatest 2.81 mm; move 1.419
+   mm; cells 538; 1,092; 2,149; 3,179; mirrored 482; 1,197; 1,905; 3,287); the mirrored 26.3 cell stands AT its bar (482,
+   room 0). Above the brows px from his: over 0.25 mm 1,144 (QH4 1,334) at 26.3 and 2,569 (3,321) at 13.3; over 1 mm 57
+   (303) and 29 (995); at 13.3 they still outnumber the px toward his (2,569 against 1,564). The writer without --out: 298
+   bytes would differ. The steps' jobs for QH4 and for QH5 are written and NOT RUN. A count, not a file; what a reader
+   sees: UNKNOWN. Nothing built; the ONE build unspent; no bar moved.
 5. FILM EARS. 12 and 8 of his points over 3 mm, greatest 3.41 mm. Rule R by the count: 1 turned over, 2 newly against normals,
    greatest move 1.502 against 1.00 mm, seat red at his left by 1 and 12 px (4:25 AM). A build: rule R on 24 points. Risk: film
    bytes change; a turned triangle.

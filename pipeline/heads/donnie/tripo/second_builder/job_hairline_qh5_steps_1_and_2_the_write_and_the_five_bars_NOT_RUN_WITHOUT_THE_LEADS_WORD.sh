@@ -1,5 +1,5 @@
 #!/bin/bash
-# NOT RUN. Written at 6:30 PM MT, Dec 10 (from the QH4 file of 5:28 PM, the names changed) so that no time is lost if the lead gives the word; it spends the ONE scratch build (B5770 (3), B5784),
+# NOT RUN. Written at 6:29 PM MT, Dec 10 (from the QH4 file of 5:28 PM, the names changed) so that no time is lost if the lead gives the word; it spends the ONE scratch build (B5770 (3), B5784),
 # so it stops at once unless its first argument is the-lead-gave-the-word, and it takes its queue number only then.
 # Steps 1 and 2 of ROUGH_HAIRLINE_ONE_BUILD_WORDS_BARS_FORECAST.md for rule QH5:
 #   1. THE WRITE: the 36 places of qh4/hairline_qh5_float32.json into a scratch copy of the standing rough (0ede6f9a): /dev/shm/t/qh5.rough.glb.
