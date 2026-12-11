@@ -1,0 +1,10 @@
+starts read 41; from shoulderOf 699.07 to 757.2 mm, over 560 in 41; from shoulderFor 699.07 to 757.2 mm; lifted 0.0 to 0.0
+wrist x 212.01 to 273.48, over the felt 35.58 to 56.16, z 189.93 to 251.86 mm; bend now 13.28 to 14.87 deg, sideways now 5.2 to 6.02 deg
+deepest tick before the hold in 37, at or after in 0, never held 4
+lesser sideways turn 0.25 to 26.0 deg; 5 to 30 in 28, under 5 in 13; it is out in 22, in in 19; bend after it 13.39 to 34.44 deg, 75 or less in 41; sideways after it 5.91 to 31.52 deg, over 25 in 9; point moved 1.13 to 116.5 mm
+upward turn 10.0 to 40.0 deg; 10 to 40 in 41; bend after 23.7 to 54.0 deg; sideways after 3.99 to 5.56, over 25 in 0; point moved 45.32 to 177.85 mm
+bottle_rocket: 9 read; from shoulderOf 706.72 to 706.72 mm; lesser sideways 15.75 to 15.75 deg (point moved 71.07 to 71.07 mm, sideways bend then 10.19 to 10.19); up 28.0 to 28.0 deg (point moved 125.8 to 125.8 mm)
+dice: 10 read; from shoulderOf 757.2 to 757.2 mm; lesser sideways 14.0 to 14.0 deg (point moved 63.16 to 63.16 mm, sideways bend then 8.76 to 8.76); up 19.75 to 19.75 deg (point moved 89.18 to 89.18 mm)
+darts: 9 read; from shoulderOf 711.55 to 711.55 mm; lesser sideways 26.0 to 26.0 deg (point moved 116.5 to 116.5 mm, sideways bend then 31.52 to 31.52); up 40.0 to 40.0 deg (point moved 177.85 to 177.85 mm)
+quarters: 6 read; from shoulderOf 731.4 to 736.93 mm; lesser sideways 0.25 to 1.0 deg (point moved 1.13 to 4.53 mm, sideways bend then 5.91 to 6.78); up 10.0 to 16.75 deg (point moved 45.32 to 75.74 mm)
+flare: 7 read; from shoulderOf 699.07 to 699.07 mm; lesser sideways 0.75 to 0.75 deg (point moved 3.39 to 3.39 mm, sideways bend then 6.77 to 6.77); up 23.0 to 23.0 deg (point moved 103.67 to 103.67 mm)
