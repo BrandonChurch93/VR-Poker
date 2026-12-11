@@ -1553,3 +1553,24 @@ committed reader:
   would take a reader of the fit's "removed" list, not made.
 So the line stands corrected: the step is the fit's step 1, by
 its code and its report; what the 566 are by name is not read.
+
+## What is left of the sum's gain on the points the fit keeps: FORECAST (4:57 PM MT)
+
+By sum only, no file made, no fit run. A new reader (shaded_
+normal_by_sum_with_rows_only_on_points_the_fitted_file_keeps.py:
+the sum's own lines copied, rows given only on points the
+fitted file keeps, and with --withhold moved not on points the
+fit moved at rest; counts also over the kept points alone).
+Film ecafd11e (NOT FITTED) beside scratch fitted 2da45963, at
+F1.33's peak, the lips' box. A READ THAT TAKES IN A FITTED
+FILE: it calls nothing MET. Sought by name first (kept, keeps):
+none of his, none of mine sums this. Forecast:
+- FK1: of the 799 points of the box the face moves, the fitted
+  file keeps 600 to 700.
+- FK2: with no rows, 85 to 95 in 100 of those kept stand over
+  10 degrees off.
+- FK3: with rows of all 14 on every kept point: 35 to 50 in 100.
+- FK4: with rows withheld on points moved at rest: 50 to 70 in
+  100.
+- FK5: with no rows, over all the points the face moves, the
+  reader says the record's 715 of 799.
