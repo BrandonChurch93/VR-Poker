@@ -1,0 +1,26 @@
+Line 4, the far dots, rough, the old base's own file 695d329a: every sample of the box read against every covering triangle, the read's
+whole list laid against the still's own list px for px. Written at 8:51:29 PM MT Dec 10, before any number of it.
+No make, no draw, no bar moved. Nothing carried, placed or named. No road is named. Not a blind read: I have seen dots13 to dots16.
+THE READ (t2_dots17.py, the base's file, the base's own records in /tmp/l17/far_keep):
+ The triangles the mask still draws, as maskhead.py and join_variants.py lay them: the head's triangles that face the eye; every triangle
+ of part 0 alone also from its back; the two rows of teeth where they face the eye. Every corner on the source's 1/16 px grid; a triangle of
+ no area on the grid is not drawn; the source's rule of cover. THE PIECE = the head's triangles with a corner in parts 1 to 5, and the teeth:
+ what the second still takes away (join_variants.py, nopiece).
+ At each of the four samples of each px of the box (the piece's triangles' box and 2 px round it, on the page), the triangle that takes the
+ sample is the nearest of ALL that cover it: once by the depth read at the sample's place turned over in x (THE TURNED READ, what I read in
+ the source), once by the depth truly at the sample (THE TRUE READ, beside it). A px stands in a read's list if the piece takes one
+ sample or more. Both ways up of the samples, each alone.
+ Each read's list is laid against the still's own list (the record's key px: where the two stills differ by more than 8 in a channel):
+ px in both, in the read alone, in the still alone; and how many of the 13 dots stand in the read's list, each with the part that takes it.
+THE BAR. The numbers 10 and 6 are the old bar's and are not moved. What the 6 counts is worded anew, and I say so: the earlier reads
+ counted px on what my files called plain skin; this read lays whole lists, so the 6 counts every px at which the two lists differ, on
+ either side, over the four ticks. That is the harder count (it holds the old one within it and the opening's whole rim besides).
+ The guess (the dots are drawn by the software GL's turned x) HOLDS ON THIS READ if, on one way of the samples:
+  (1) the turned read's list holds 10 or more of the 13 dots, each taken by the part its needed colour points to;
+  (2) the turned read's list and the still's list differ at 6 px or fewer in all;
+  (3) the true read's list, beside it, holds 3 or fewer of the 13 dots.
+ Else it does not hold, and I say so. Fourth read against the old numbers; not blind; near a bar's edge no number makes a road (B6015 (5)).
+TRUST before the run: (1) the source rounds and reads depth in 32-bit numbers, I in 64-bit; equal depths are not weighed. (2) Only the head
+ and the teeth are laid: a thing of the page that stands before his mouth (a hand, a cigar) is not. (3) The dots' needed colours are wr2's
+ run's on the same px. (4) A sample in four that differs by 8 or less in every channel stands in no still's list though drawn.
+ (5) I read the source's signs and did not run them.
