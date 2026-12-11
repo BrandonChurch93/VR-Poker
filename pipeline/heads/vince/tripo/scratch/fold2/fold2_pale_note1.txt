@@ -1,0 +1,29 @@
+fold2_pale_note1.txt -- a dated note beside fold2_pale_words.txt, fold2_pale_read.py and fold2_pale_read.print.txt (no file is reworded).
+/root/vince_head_second, clock read 3:45:26 AM MT, Dec 11, 2026. Every number here was read on my screen in an earlier command, in the
+print (125 lines, sha256 d6a59c7d58144c0ec6bab8bc2bc1a61f17aa7a382998a7a54e6c5a22093e1541). MEASURED unless said. NO BAR; it rules nothing.
+ORDERED by the lead's B6149 (3) of 3:38 AM MT ("Run it once, as your five lines say and no wider"). The tool was pushed at 3:44:48 AM
+(commit 5fc26fa6), before its run; run once, 3:44:57 to 3:45:01 AM.
+FORECAST AGAINST READ: under 120 s -- 3.4 s. Peak under 600 MB -- 305 MB. Root 0 MB for the run -- 1,649 MB before and after.
+C, THE CHECK (column x 280 of the cell, named in the tool before any number): the tip's drawn rim y 226, B's rim y 226: they part by 0 px,
+within the 2 px of the words. B's numbers are used. Beside, not the check, in ten other columns (x 200 to 400 by 20) the two rims part
+by 0 or 1 px in the tip, and by 0 to 2 px in the trial (2 px at x 320).
+A, by my Lum (0.299 R + 0.587 G + 0.114 B) and the two colour rules alone, every px of the two boxes:
+   box 1 (x 310..330, y 232..242): tip 0 px, trial 7 px (x 323, y 237; x 316, 317, 319, 320, 321, 322, y 238).
+   box 2 (x 410..428, y 215..230): tip 1 px (x 420, y 221), trial 12 px.   Together tip 1, trial 19. Reader y2 STATED 1 and 19 by his rule.
+B, by the two film files, the page's record of the laugh's still (shapes apart from each still's own weights line by at most 0.00005)
+and the close camera; depth among the head's file and the balls alone; the px's middle, and the 64 middles of an 8 x 8 grid a px:
+   98 points lie elsewhere in the trial at this pose, each lower along the still's up by 0.024 to 0.860 mm; 1 px is 0.362 mm at the lips.
+   px whose middle shows LOWER TEETH: box 1 tip 1, trial 6; box 2 tip 3, trial 10. Of the 64 places a px, on teeth: box 1 tip 13 places
+   in 3 px, trial 293 places in 15 px; box 2 tip 198 places in 14 px, trial 660 places in 27 px.
+   px whose middle goes from skin in the tip to not skin in the trial: box 1 12 (4 to lower teeth, 8 to tongue), box 2 16 (7 to lower
+   teeth, 4 to gums, 5 to tongue); the other way 0 and 0. In every one of the 28 the tip's kind is skin behind the lips.
+   THE 19 px THAT A COUNTS IN THE TRIAL: the kind at the middle is lower teeth in 14, tongue in 1, skin behind the lips (flat paint) in
+   2, showing skin in 2; all 19 hold at least one of the 64 places on teeth. THE 1 px THAT A COUNTS IN THE TIP: lower teeth.
+WHAT THIS SAYS, by files, at this one still and these two boxes: where the readers name pale px on the lower lip's rim of the trial's
+cell, the trial's film shows the lower teeth's triangles nearest the camera, and the tip's film shows there skin behind the lips before
+them. NOT SAID: how it reads to the eye; whether the toothpick, the body or the room stands before any of these px (not laid here); the
+light; ticks 18 and 70; the seat's stills; the drawer's own places a px (UNKNOWN). The record is of the game tree, the stills of the export.
+MY OWN ERROR, in the tool's print, line 15: its words in brackets say the make's greatest 0.86 mm is "at the two shapes' full weight".
+That is wrong. fold2_trial_words.txt (its line 11) has each shape's move take the point's drop / 0.90, so 0.86 mm is the drop at the
+laugh's own weights 0.45 and 0.45, which this still holds; the read's 0.860 mm is that number. The count of 98 and the numbers stand.
+Line 8 stays NOT MET by name on both pairs; P1 stays as it reads. Nothing is named, offered or placed; no pin; no film commit; no second make.

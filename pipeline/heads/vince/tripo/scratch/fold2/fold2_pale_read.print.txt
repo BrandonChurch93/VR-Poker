@@ -1,0 +1,125 @@
+fold2_pale_read.print.txt -- the print of fold2_pale_read.py (blob ed1ac38177c4a124f3487dc37d2a0bda95eb0ed2), run once on the lead's B6149 (3). Clock at the start: 3:44:57 AM MT, Dec 11, 2026.
+before: root 1649 MB, /dev/shm 3810 MB, memory available 7000 MB | git status of the clone: 0 lines | HEAD 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7
+fold2_pale_read.py | tip film public/assets/men/vince-head.film.glb blob 4bcaaff2541e780a61e9c549424e8c0e0a355568 | trial film /dev/shm/fold2/vince-head.film.glb blob 4aa3ba627f3681091b2132a18834e73624c521a9 | shade_sum.py blob e5be74ae838e075e1392561bb60b58b4c50c02d3 | the pose record /tmp/vh/pw/laugh.film.json blob 18b0ea1c21e54e2501fba5889d5bf20a709dd084 | camera 0,1.25,0.898,-0.827,1.26,0,13.3, 1280 x 720
+   the stills: tip /dev/shm/fold2_sheet/tip/vince_film_close_laugh_t60.png blob b0c8c93fc95ea7460b78d2e81a72c8a738306c6c | trial /dev/shm/fold2_sheet/trial/vince_film_close_laugh_t60.png blob 6bf0282da67ede67700020c8ade8da5f78256143 | the sheet's cell is the still's x 192..831, y 308..707; every x, y below is the CELL's unless it says the still's
+   the record against the tip still's own weights line (tick 1260, line C6.21 since 1200): shapes 22 and 22, apart by at most 0.00005; the record's tick 1260, seed 1987
+   the record against the trial still's own weights line (tick 1260, line C6.21 since 1200): shapes 22 and 22, apart by at most 0.00005; the record's tick 1260, seed 1987
+   the record is of the game tree /tmp/vh/game, read Dec 10; the stills are of the export /tmp/vh/tip: two trees. The head's place in the room is the record's; the stills' own is not in their weights lines.
+== A. px with Lum at least 160 and G at least 0.81 R (every px of the box, no sampling)
+   box 1 (x 310..330, y 232..242, 231 px) tip: 0 px
+   box 1 (x 310..330, y 232..242, 231 px) trial: 7 px: x 323, y 237 (216,176,139) Lum 183.7; x 316, y 238 (214,174,138) Lum 181.9; x 317, y 238 (216,176,142) Lum 184.1; x 319, y 238 (217,177,145) Lum 185.3; x 320, y 238 (221,181,152) Lum 189.7; x 321, y 238 (222,183,154) Lum 191.4; x 322, y 238 (217,176,147) Lum 185.0
+   box 2 (x 410..428, y 215..230, 304 px) tip: 1 px: x 420, y 221 (219,180,147) Lum 187.9
+   box 2 (x 410..428, y 215..230, 304 px) trial: 12 px: x 421, y 220 (213,174,136) Lum 181.3; x 422, y 220 (218,179,144) Lum 186.7; x 423, y 220 (227,190,158) Lum 197.4; x 420, y 221 (229,193,161) Lum 200.1; x 421, y 221 (228,192,160) Lum 199.1; x 419, y 222 (226,189,156) Lum 196.3; x 420, y 222 (223,184,153) Lum 192.1; x 417, y 223 (226,190,156) Lum 196.9; x 418, y 223 (233,197,168) Lum 204.5; x 416, y 224 (228,191,160) Lum 198.5; x 417, y 224 (220,179,149) Lum 187.8; x 415, y 225 (224,185,154) Lum 193.1
+== B. tip loaded: 28273 points of the head, 52072 triangles with the balls'; shade_sum.py's own line: public/assets/men/vince-head.film.glb: fill points behind the lips: the line's own 170, off the line 82; FLAT triangles behind the lips with every fill corner the line's own 18, with a fill corner off the line 160
+== B. trial loaded: 28273 points of the head, 52072 triangles with the balls'; shade_sum.py's own line: /dev/shm/fold2/vince-head.film.glb: fill points behind the lips: the line's own 170, off the line 82; FLAT triangles behind the lips with every fill corner the line's own 18, with a fill corner off the line 160
+   the two films: triangles the same True, kinds the same True | points that lie elsewhere in the trial at this pose: 98, each lower along the still's up by 0.024 to 0.860 mm (the make's words: 98 points, greatest 0.86 mm at the two shapes' full weight; here they weigh 0.45 and 0.45) | 1 px is 0.362 mm at the lips (shade_sum.py's own number)
+== C. the check, the column x 280 (the still's x 472), y 150..260, the TIP: drawn rim = the lowest px of the longest unbroken run of dark (Lum under 60) or tooth-coloured px; B's rim = the lowest px of the longest unbroken run of px whose middle shows a triangle that is not skin
+   tip: drawn rim y 226 (run of 34 px), B's rim y 226 (run of 67 px): they part by 0 px | beside, not the check, trial: drawn rim y 227, B's rim y 227
+   the column whole from y 216 to 234: y | tip's drawn colour, Lum | tip's kind at the middle | trial's drawn colour, Lum | trial's kind   (kinds: . showing skin, its own paint; : showing skin, flat paint; f skin behind the lips, its own paint; F skin behind the lips, flat paint; U upper teeth; L lower teeth; g gums; t tongue; i lining; o another part; e a ball; - nothing of the head's file)
+     216 | (61,14,9) 27.5 | t | (61,14,9) 27.5 | t
+     217 | (62,15,10) 28.5 | t | (62,15,10) 28.5 | t
+     218 | (63,15,10) 28.8 | t | (63,15,10) 28.8 | t
+     219 | (65,16,10) 30.0 | g | (65,16,10) 30.0 | g
+     220 | (67,17,11) 31.3 | g | (67,17,11) 31.3 | g
+     221 | (67,17,11) 31.3 | t | (67,17,11) 31.3 | t
+     222 | (67,17,11) 31.3 | t | (67,17,11) 31.3 | t
+     223 | (66,17,11) 31.0 | t | (66,17,11) 31.0 | t
+     224 | (66,16,11) 30.4 | t | (66,16,11) 30.4 | t
+     225 | (65,16,10) 30.0 | t | (65,16,10) 30.0 | t
+     226 | (88,34,26) 49.2 | t | (64,16,10) 29.7 | t
+     227 | (161,99,84) 115.8 | f | (75,26,19) 39.9 | t
+     228 | (173,114,98) 129.8 | . | (149,92,76) 107.2 | .
+     229 | (170,115,98) 129.5 | . | (170,115,98) 129.5 | .
+     230 | (176,122,104) 136.1 | . | (176,122,104) 136.1 | .
+     231 | (186,132,115) 146.2 | . | (186,132,115) 146.2 | .
+     232 | (192,140,122) 153.5 | . | (192,140,122) 153.5 | .
+     233 | (190,139,121) 152.2 | . | (190,139,121) 152.2 | .
+     234 | (188,137,119) 150.2 | . | (188,137,119) 150.2 | .
+   beside, NOT the check, the same two rims in other columns: x: tip drawn, tip B | trial drawn, trial B
+     x 200: 167, 167 | 167, 167
+     x 220: 187, 188 | 187, 188
+     x 240: 205, 205 | 205, 205
+     x 260: 218, 218 | 218, 218
+     x 300: 235, 235 | 236, 237
+     x 320: 236, 237 | 236, 238
+     x 340: 233, 234 | 233, 234
+     x 360: 233, 234 | 233, 234
+     x 380: 235, 236 | 235, 236
+     x 400: 232, 232 | 232, 233
+C: within 2 px in the named column. B's numbers follow.
+== B. in each px of the two boxes, the kind of the triangle nearest the camera at the px's MIDDLE (letters as above), beside the px that A counts (# = Lum at least 160 and G at least 0.81 R; , = not)
+   box 1, tip: triangles that reach the box 75
+   box 1, trial: triangles that reach the box 75
+   box 1, x 310..330 left to right: y | tip kinds | tip A | trial kinds | trial A
+     232 | ttttttttttttttttttttt | ,,,,,,,,,,,,,,,,,,,,, | ttttttttttttttttttttt | ,,,,,,,,,,,,,,,,,,,,,
+     233 | ttttttttttttttttttttt | ,,,,,,,,,,,,,,,,,,,,, | ttttttttttttttttttttt | ,,,,,,,,,,,,,,,,,,,,,
+     234 | ttttttttttttttttttttt | ,,,,,,,,,,,,,,,,,,,,, | ttttttttttttttttttttt | ,,,,,,,,,,,,,,,,,,,,,
+     235 | ttttttttttttttttttttf | ,,,,,,,,,,,,,,,,,,,,, | ttttttttttttttttttttf | ,,,,,,,,,,,,,,,,,,,,,
+     236 | tttttttttttttttttffff | ,,,,,,,,,,,,,,,,,,,,, | tttttttttttttttttffff | ,,,,,,,,,,,,,,,,,,,,,
+     237 | tttttttttttttLFFFFFFF | ,,,,,,,,,,,,,,,,,,,,, | tttttttttttttLLffffff | ,,,,,,,,,,,,,#,,,,,,,
+     238 | fffFFFFFFFFFFFFFFFFFF | ,,,,,,,,,,,,,,,,,,,,, | tttttttLLLLFFFFFFFFFF | ,,,,,,##,####,,,,,,,,
+     239 | fffffffffffffff...... | ,,,,,,,,,,,,,,,,,,,,, | FFFFFFFFFFFFFFf...... | ,,,,,,,,,,,,,,,,,,,,,
+     240 | ...ff................ | ,,,,,,,,,,,,,,,,,,,,, | ...ff................ | ,,,,,,,,,,,,,,,,,,,,,
+     241 | ..................... | ,,,,,,,,,,,,,,,,,,,,, | ..................... | ,,,,,,,,,,,,,,,,,,,,,
+     242 | ..................... | ,,,,,,,,,,,,,,,,,,,,, | ..................... | ,,,,,,,,,,,,,,,,,,,,,
+   box 1, tip: px by the kind at the middle: tongue 113, showing skin, its own paint 67, skin behind the lips, its own paint 25, skin behind the lips, FLAT paint, a corner OFF the line 25, lower teeth 1 | px whose middle is not skin: 114 | of the 64 places a px: on teeth 13 places in 3 px, on anything not skin 7196 places in 121 px
+      the 0 px that A counts in tip: kind at the middle: none | with at least one of the 64 places on teeth: 0 | with none of the 64 on anything not skin: 0
+   box 1, trial: px by the kind at the middle: tongue 120, showing skin, its own paint 67, skin behind the lips, FLAT paint, a corner OFF the line 24, skin behind the lips, its own paint 14, lower teeth 6 | px whose middle is not skin: 126 | of the 64 places a px: on teeth 293 places in 15 px, on anything not skin 7970 places in 132 px
+      the 7 px that A counts in trial: kind at the middle: lower teeth 4, tongue 1, skin behind the lips, FLAT paint, a corner OFF the line 2 | with at least one of the 64 places on teeth: 7 | with none of the 64 on anything not skin: 0
+   box 1: px whose middle goes from skin in the tip to not skin in the trial: 12 (the other way: 0). Each: x, y | tip kind -> trial kind | tip's drawn colour | trial's drawn colour | A counts it in tip, in trial | the nearest moved point (in the tip's view), its px away, its drop in mm along the still's up
+     x 324, y 237 | skin behind the lips, FLAT paint, a corner OFF the line -> lower teeth | (170,119,96) | (185,136,103) | False, False | point 5942, 6.8 px, 0.185 mm
+     x 310, y 238 | skin behind the lips, its own paint -> tongue | (172,115,98) | (101,46,36) | False, False | point 5883, 5.4 px, 0.574 mm
+     x 311, y 238 | skin behind the lips, its own paint -> tongue | (174,118,101) | (101,46,36) | False, False | point 5883, 4.4 px, 0.574 mm
+     x 312, y 238 | skin behind the lips, its own paint -> tongue | (176,119,102) | (101,46,36) | False, False | point 5883, 3.4 px, 0.574 mm
+     x 313, y 238 | skin behind the lips, FLAT paint, a corner OFF the line -> tongue | (178,122,105) | (101,46,36) | False, False | point 5883, 2.4 px, 0.574 mm
+     x 314, y 238 | skin behind the lips, FLAT paint, a corner OFF the line -> tongue | (171,115,99) | (101,46,36) | False, False | point 5883, 1.4 px, 0.574 mm
+     x 315, y 238 | skin behind the lips, FLAT paint, a corner OFF the line -> tongue | (156,100,84) | (177,128,94) | False, False | point 5883, 0.5 px, 0.574 mm
+     x 316, y 238 | skin behind the lips, FLAT paint, a corner OFF the line -> tongue | (158,102,86) | (214,174,138) | False, True | point 5884, 0.2 px, 0.574 mm
+     x 317, y 238 | skin behind the lips, FLAT paint, a corner OFF the line -> lower teeth | (158,102,86) | (216,176,142) | False, True | point 5884, 1.1 px, 0.574 mm
+     x 318, y 238 | skin behind the lips, FLAT paint, a corner OFF the line -> lower teeth | (179,125,108) | (214,173,140) | False, False | point 5884, 2.1 px, 0.574 mm
+     x 319, y 238 | skin behind the lips, FLAT paint, a corner OFF the line -> lower teeth | (178,124,107) | (217,177,145) | False, True | point 5884, 3.1 px, 0.574 mm
+     x 320, y 238 | skin behind the lips, FLAT paint, a corner OFF the line -> lower teeth | (181,128,111) | (221,181,152) | False, True | point 5884, 4.1 px, 0.574 mm
+   box 2, tip: triangles that reach the box 412
+   box 2, trial: triangles that reach the box 412
+   box 2, x 410..428 left to right: y | tip kinds | tip A | trial kinds | trial A
+     215 | tttttttgggggggggggg | ,,,,,,,,,,,,,,,,,,, | tttttttgggggggggggg | ,,,,,,,,,,,,,,,,,,,
+     216 | tttttttgggggggggggf | ,,,,,,,,,,,,,,,,,,, | tttttttgggggggggggg | ,,,,,,,,,,,,,,,,,,,
+     217 | tttttttggggggggggff | ,,,,,,,,,,,,,,,,,,, | tttttttgggggggggggg | ,,,,,,,,,,,,,,,,,,,
+     218 | tttttttgggtgggtffff | ,,,,,,,,,,,,,,,,,,, | tttttttgggtgggtggff | ,,,,,,,,,,,,,,,,,,,
+     219 | tttttttggtttggfffff | ,,,,,,,,,,,,,,,,,,, | tttttttggtttggtffff | ,,,,,,,,,,,,,,,,,,,
+     220 | tttttttgtttLffffff. | ,,,,,,,,,,,,,,,,,,, | tttttttgtttLLLffff. | ,,,,,,,,,,,###,,,,,
+     221 | ttttttttttLfffff... | ,,,,,,,,,,#,,,,,,,, | ttttttttttLLffff... | ,,,,,,,,,,##,,,,,,,
+     222 | tttttttttf..fff.... | ,,,,,,,,,,,,,,,,,,, | tttttttttL..fff.... | ,,,,,,,,,##,,,,,,,,
+     223 | tttttttLf...ff..... | ,,,,,,,,,,,,,,,,,,, | tttttttLL...ff..... | ,,,,,,,##,,,,,,,,,,
+     224 | ttttttf............ | ,,,,,,,,,,,,,,,,,,, | ttttttL............ | ,,,,,,##,,,,,,,,,,,
+     225 | tttttf............. | ,,,,,,,,,,,,,,,,,,, | tttttL............. | ,,,,,#,,,,,,,,,,,,,
+     226 | tttf............... | ,,,,,,,,,,,,,,,,,,, | tttt............... | ,,,,,,,,,,,,,,,,,,,
+     227 | tf................. | ,,,,,,,,,,,,,,,,,,, | tt................. | ,,,,,,,,,,,,,,,,,,,
+     228 | f.................. | ,,,,,,,,,,,,,,,,,,, | t.................. | ,,,,,,,,,,,,,,,,,,,
+     229 | ................... | ,,,,,,,,,,,,,,,,,,, | ................... | ,,,,,,,,,,,,,,,,,,,
+     230 | ................... | ,,,,,,,,,,,,,,,,,,, | ................... | ,,,,,,,,,,,,,,,,,,,
+   box 2, tip: px by the kind at the middle: showing skin, its own paint 131, tongue 91, gums 44, skin behind the lips, its own paint 35, lower teeth 3 | px whose middle is not skin: 138 | of the 64 places a px: on teeth 198 places in 14 px, on anything not skin 8873 places in 152 px
+      the 1 px that A counts in tip: kind at the middle: lower teeth 1 | with at least one of the 64 places on teeth: 1 | with none of the 64 on anything not skin: 0
+   box 2, trial: px by the kind at the middle: showing skin, its own paint 131, tongue 95, gums 49, skin behind the lips, its own paint 19, lower teeth 10 | px whose middle is not skin: 154 | of the 64 places a px: on teeth 660 places in 27 px, on anything not skin 9803 places in 166 px
+      the 12 px that A counts in trial: kind at the middle: showing skin, its own paint 2, lower teeth 10 | with at least one of the 64 places on teeth: 12 | with none of the 64 on anything not skin: 0
+   box 2: px whose middle goes from skin in the tip to not skin in the trial: 16 (the other way: 0). Each: x, y | tip kind -> trial kind | tip's drawn colour | trial's drawn colour | A counts it in tip, in trial | the nearest moved point (in the tip's view), its px away, its drop in mm along the still's up
+     x 428, y 216 | skin behind the lips, its own paint -> gums | (141,83,69) | (63,13,10) | False, False | point 6467, 2.5 px, 0.311 mm
+     x 427, y 217 | skin behind the lips, its own paint -> gums | (186,128,110) | (91,38,30) | False, False | point 6467, 3.9 px, 0.311 mm
+     x 428, y 217 | skin behind the lips, its own paint -> gums | (188,130,113) | (132,74,61) | False, False | point 6467, 3.0 px, 0.311 mm
+     x 425, y 218 | skin behind the lips, its own paint -> gums | (142,83,69) | (79,27,20) | False, False | point 6454, 4.6 px, 0.311 mm
+     x 426, y 218 | skin behind the lips, its own paint -> gums | (189,132,114) | (122,65,52) | False, False | point 6467, 5.2 px, 0.311 mm
+     x 424, y 219 | skin behind the lips, its own paint -> tongue | (185,128,110) | (93,39,30) | False, False | point 6454, 3.2 px, 0.311 mm
+     x 422, y 220 | skin behind the lips, its own paint -> lower teeth | (199,152,121) | (218,179,144) | False, True | point 6454, 1.0 px, 0.311 mm
+     x 423, y 220 | skin behind the lips, its own paint -> lower teeth | (188,131,113) | (227,190,158) | False, True | point 6454, 1.9 px, 0.311 mm
+     x 421, y 221 | skin behind the lips, its own paint -> lower teeth | (194,140,119) | (228,192,160) | False, True | point 6453, 0.3 px, 0.156 mm
+     x 419, y 222 | skin behind the lips, its own paint -> lower teeth | (209,165,135) | (226,189,156) | False, True | point 6453, 2.4 px, 0.156 mm
+     x 418, y 223 | skin behind the lips, its own paint -> lower teeth | (193,139,118) | (233,197,168) | False, True | point 6452, 3.7 px, 0.037 mm
+     x 416, y 224 | skin behind the lips, its own paint -> lower teeth | (208,162,134) | (228,191,160) | False, True | point 6452, 5.9 px, 0.037 mm
+     x 415, y 225 | skin behind the lips, its own paint -> lower teeth | (193,140,119) | (224,185,154) | False, True | point 6488, 6.3 px, 0.048 mm
+     x 413, y 226 | skin behind the lips, its own paint -> tongue | (176,119,101) | (124,67,54) | False, False | point 6488, 4.1 px, 0.048 mm
+     x 411, y 227 | skin behind the lips, its own paint -> tongue | (142,84,69) | (108,52,40) | False, False | point 6488, 1.9 px, 0.048 mm
+     x 410, y 228 | skin behind the lips, its own paint -> tongue | (184,128,110) | (125,68,55) | False, False | point 6488, 0.5 px, 0.048 mm
+NOT READ: the readers' own rim lines, stick bands and Lum; the drawer's own places a px; whether the toothpick, the body or the room stands before these px (not laid here); the light on any px; the stills of ticks 18 and 70; the seat's stills. No word on how a still reads to the eye. No bar; line 8 and P1 stay as they read.
+ended; 3.4 s; peak memory 305 MB
+exit 0
+after: root 1649 MB, /dev/shm 3810 MB | clock 3:45:01 AM MT
