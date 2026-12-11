@@ -828,3 +828,15 @@ Nothing here is mended, named, offered or laid; no mend is opened (the lead's B6
 - STILL NOT READ: what lies under that die; what touches the thing asked for (which part of the hand, the sleeve's
   cloth: the hands' builder's cloth read by the lead's B6578 (4), not mine); the 30 cells of section 154; why
   glass.You stands on the quarters' turn 195; what tips Donnie's things in the left hand's 8; anything after 3 s.
+
+## Brought up to mail 463 (written 4:49 PM MT, Dec 11, 2026, by the clock)
+
+- THE DIE RAISED 42.0 mm (sections 169 to 172), one start (the dice's 11, the right hand, seed 1): both dice are
+  pushed along together and go up over three to five ticks to 42.0 mm, asleep there to 3 s; no thing meets the
+  die's outline by the table's rounds; the table names the felt under it. Fallen forecasts: D1, D2, E1.
+- FOUND, NOT MENDED, by name, the second line: "a pushed die asleep 42.0 mm over the felt with nothing under it by
+  the table's rounds". It replaces "the pushed die raised 42.0 mm".
+- STILL NOT READ: what holds that die up (section 173); whether the 42.0 mm of the set things at 13 places not
+  clear (section 162) is the same cause; what touches the thing asked for (the hands' builder's cloth read, not
+  mine); the 30 cells of section 154; why glass.You stands on the quarters' turn 195; what tips Donnie's things
+  in the left hand's 8; anything after 3 s.
