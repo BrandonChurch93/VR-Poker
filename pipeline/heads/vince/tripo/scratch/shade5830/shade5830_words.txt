@@ -1,0 +1,38 @@
+shade5830_words.txt -- words and FORECAST of the scratch trial "shade 5830", before its make's tool is pushed and before anything
+of it is run. Bars: shade5830_bars.txt (pushed first, commit 3a15a4c0 on scratch/vince_head_second-shade5830). By
+/root/vince_head_second; clock read 10:57:22 AM MT, Friday December 11 (the guard's own line); root free 1,671 MB, /dev/shm
+3,779 MB (same line). Nothing here is run before the lead's word on a make (asked in the mail of this hour); the bars and these
+words are all the trial holds until then.
+
+THE STEPS, in order, each through the guard where it is python, one process, nothing beside a draw or a test:
+ 1. THE MAKE: shade5830_make.py (pushed before its run). It reads the film and the rough of the clone's HEAD by git show, finds
+    point 5830's colour in the head's COLOR_0 from the file's own JSON, stops unless the place is 1008985 (1-based) and the colour
+    (157, 52, 44) and the tree's factor makes (13, 4, 4) of it, writes /dev/shm/shade5830/pair/vince-head.film.glb with those three
+    bytes changed and the placed rough beside it, and reads Q2. No file of the tree is opened for writing. No byte is added.
+ 2. Q1: line16_point.py (as it lies at /tmp/vh/line16, pushed on scratch/vince_head_second-tools; not changed) over that folder.
+ 3. Q3: the head's test, by the script of the form C build with the made file's and the out folder's paths changed and no other
+    change (pushed before its run): the game tree /tmp/vh/game takes the files of 85a2bb58, then the made film, runs the test
+    once, and is put back. No timeout is touched.
+ 4. Q4 and Q5: two draws, one at a time, by the drawer of the form C build with the paths changed and no other change: the rest
+    and the laugh (ticks 18, 60, 70), seat and close stills; each against the placed film's stills that I hold (the rest's of
+    this morning, before 9:30 AM, under /dev/shm/fold2c/draw_rest_base; the laugh's under /dev/shm/fold2_sheet/tip), by a count of px, pushed
+    before its run. Before each draw: scratch emptied of what the draw does not need, free memory and disk written.
+ 5. Not a bar: the pose with no mouth shape (pw/restb) from the close camera, by a sum in memory (no draw), px counted.
+Nothing is committed of the film. Nothing placed, named, offered or laid; no sheet to the clerk before the lead rules on the
+mail of the bars' numbers. A bar NOT MET is mailed as numbers, with no mend and no second make.
+
+FORECAST (written before any of it exists)
+ (s1) The make does not stop: the place is 1008985, the colour (157, 52, 44), the factor's (13, 4, 4). Q2 MET: 3 bytes differ.
+ (s2) Q1 MET: film "the rule shades 423 and keeps 523 ...; the file holds shaded 423, unshaded 523, other colours 0", the three
+      counts 0; rough as before, the three counts 0.
+ (s3) Q3 MET: 14 failed | 32 passed | 5 expected fail of 51, the same 14 names as the log of form C's file.
+ (s4) Q4 MET: 0 px differ in each of the four seat stills (line16_cams.print: point 5830's triangles are the nearest surface
+      at 0 places from the seat at six records).
+ (s5) Q5 MET, and by more than the bar asks: 0 px differ in each of the four close stills (the same print reads 0 places from
+      the close camera at the rest still's record and at the laugh). If any px differs there, I mail it at once.
+ (s6) At pw/restb from the close camera: 1 to 6 px differ.
+ (s7) Cost. The make: under 5 s, under 200 MB of memory, root 0 MB, /dev/shm 14 MB (the film 10, the rough 4). Q1: 1 s, root 0.
+      The head's test: root 0 to 2 MB, about 2 minutes. Each draw: root 2 to 3 MB (as the eight draws of part_fall.print took),
+      about 2 minutes. In all root falls by no more than 8 MB, from 1,671 to no lower than 1,663; no step under 1,640.
+What the trial does NOT read: the gate; the blind sheet; the page's other poses; the faces' owner's rows; the rough (not
+touched). Whether the page lays a face with no mouth shape today stays UNKNOWN (B6120 (1)).
