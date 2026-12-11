@@ -1,0 +1,15 @@
+START ff16c96a485b0334fda4c5d30cebbd7f64983f07 disk 1676 5:55:30 PM
+on the lay anew on 0743e0b4, 9c34e8e3 | status 0 disk 1676 5:55:32 PM
+lay_film_1 disk before 1676 EXIT 0 | status 0 disk 1674 5:57:27 PM
+probe before | status 0 disk 1674 5:57:32 PM
+probe after EXIT 0 | status 0 disk 1674 6:00:11 PM
+FILM DONE | status 0 disk 1674 6:00:11 PM
+LEFT after scene.sal.b2701-iris-lower-arc.browser: 2822, killed
+LEFT after scene.sal.lid-rim.browser: 4074, killed
+LEFT after scene.sal.lower-lip-step.browser: 6358, killed
+B DONE: 10 read, 10 red files | status 0 disk 1673 6:19:59 PM
+on the lay alone on 0743e0b4, 65ae1d7d | status 0 disk 1673 6:20:00 PM
+C DONE: 2 read, 2 red files | status 0 disk 1673 6:27:13 PM
+ALL DONE tree ff16c96a | status 0 disk 1673 6:27:14 PM
+T: on the tip alone, 0743e0b4 | status 0 disk 1672 6:29:11 PM
+T DONE tree ff16c96a | status 0 disk 1672 6:36:33 PM

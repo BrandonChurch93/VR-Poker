@@ -1,0 +1,2 @@
+tests/world.sal.bodymask.test.ts exit 1 | Tests 1 failed | 3 passed (4) | disk before 1673 after 1673 6:20:30 PM
+tests/scene.sal.body-wholestep.test.ts exit 1 | Tests 8 failed | 19 passed (27) | disk before 1673 after 1673 6:27:13 PM

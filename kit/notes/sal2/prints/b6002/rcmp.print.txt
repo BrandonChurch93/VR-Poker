@@ -1,0 +1,22 @@
+scene.sal.keys-part | 8dc9c5cd: Tests 12 failed | 4 passed (16) | 9c34e8e3: Tests 12 failed | 4 passed (16) | THE SAME (52 lines read)
+scene.sal.body-wholestep | 8dc9c5cd: Tests 7 failed | 20 passed (27) | 9c34e8e3: Tests 7 failed | 20 passed (27) | THE SAME (110 lines read)
+world.sal.bodymask | 8dc9c5cd: Tests 1 failed | 3 passed (4) | 9c34e8e3: Tests 1 failed | 3 passed (4) | THE SAME (5 lines read)
+scene.sal.idle-sipcut | 8dc9c5cd: Tests 4 failed | 2 passed (6) | 9c34e8e3: Tests 4 failed | 2 passed (6) | THE SAME (28 lines read)
+scene.sal.lip-rim | 8dc9c5cd: Tests 1 failed | 5 passed (6) | 9c34e8e3: Tests 1 failed | 5 passed (6) | THE SAME (13 lines read)
+scene.sal.rough-lid-dots-and-crease | 8dc9c5cd: Tests 2 failed | 1 passed (3) | 9c34e8e3: Tests 2 failed | 1 passed (3) | THE SAME (13 lines read)
+table.keysend | 8dc9c5cd: Tests 1 failed | 2 passed (3) | 9c34e8e3: Tests 1 failed | 2 passed (3) | THE SAME (9 lines read)
+scene.sal.b2701-iris-lower-arc.browser | 8dc9c5cd: Tests 2 failed (2) | 9c34e8e3: Tests 2 failed (2) | THE SAME (19 lines read)
+scene.sal.lid-rim.browser | 8dc9c5cd: Tests 1 failed (1) | 9c34e8e3: Tests 1 failed (1) | THE SAME (11 lines read)
+scene.sal.lower-lip-step.browser | 8dc9c5cd: Tests 1 failed (1) | 9c34e8e3: Tests 1 failed (1) | THE SAME (6 lines read)
+(c) the lay alone 65ae1d7d:
+world.sal.bodymask | 65ae1d7d: Tests 1 failed | 3 passed (4) | 9c34e8e3: Tests 1 failed | 3 passed (4) | THE SAME AS ON 9c34e8e3 (5 lines read)
+   RED ON THE LAY ALONE (turned red by the keys' files) | film Lab record matches current film assets and light settings
+scene.sal.body-wholestep | 65ae1d7d: Tests 8 failed | 19 passed (27) | 9c34e8e3: Tests 7 failed | 20 passed (27) | DIFFERS FROM 9c34e8e3 (39 lines)
+   RED ON THE LAY ALONE (turned red by the keys' files) | night.first seed 3: on every off-step tick his left hold and his right hold go no further than 0.01 mm, but for the ticks told apart by measure: the money's (his right ho
+   RED ON THE LAY ALONE (turned red by the keys' files) | night.first seed 3: his right hold's move in one off-step tick that is from the money (the clear and the lift) is no larger than 5 mm (B2905 (A))
+   RED ON THE LAY ALONE (turned red by the keys' files) | night.first seed 3: on every tick drawn no point of his right forearm, cuff or hand stands deeper than 2 mm inside the box of a stack of his standing on the table (B1344 
+   RED ON THE LAY ALONE (turned red by the keys' files) | night.first seed 3: on an off-step tick that is the money's his right elbow moves over 0.01 mm only on a tick where his right hold moves, and no further than his hold on 
+   RED ON THE LAY ALONE (turned red by the keys' files) | night.first seed 3: his right elbow's move in one off-step tick that is the money's is no larger than 5 mm (the lead's B3224 (2): the hold's own bar; a trial bar)
+   RED ON THE LAY ALONE (turned red by the keys' files) | night.first seed 3: his right elbow goes no further than 0.01 mm on every off-step tick that is not the money's (B2864: his body does not move between its whole steps)
+   RED ON THE LAY ALONE (turned red by the keys' files) | night.first seed 3: his right hold's move in one off-step tick that is the money's as the table DRAWS it (a thing of his money drawn moving, by his hand's steps or where 
+   RED ON THE LAY ALONE, NOT RED ON 9c34e8e3 | night.first seed 3: on every tick drawn no point of his right forearm, cuff or hand stands deeper than 2 mm inside the box of a stack he has won (another man's id), drawn
