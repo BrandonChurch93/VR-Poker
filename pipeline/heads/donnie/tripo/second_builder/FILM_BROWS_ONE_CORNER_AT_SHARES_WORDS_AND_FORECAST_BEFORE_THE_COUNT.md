@@ -25,3 +25,55 @@ quarters; its H line must read 357, 70 and 0, 1; 5, 3 again, or the count is not
 - So: 0 of the 12 lines meet bar 2, bar 3, bar 4 and bar 6's line together; the rule closes NOT MET on paper; no build asked.
 - If a line does meet the four by count, I say so red first as a forecast missed, build nothing, and offer nothing: a count is
   not a file, bars 5 and 7 and px over 8 are not read by a count, and no film byte changes without the lead's word.
+
+## 4:51 AM MT, Dec 11: THE COUNT IS READ (job 1235, 111 s, disk low 2,716 MB). MY FORECAST IS MISSED: two lines meet the counted bars
+
+Red first: I forecast 0 of 12 lines; by the count 2 of 12 (N at 0.78 and N at 0.8) meet every line of b4's bars that a count
+reads. A count is not a file; nothing is built; no film byte changes; nothing is named, offered or placed.
+
+The tool's own check: its H at three quarters reads 357, 70 cells and seat 0, 1; 5, 3, as job 1038. So the count is laid beside it.
+
+MEASURED (the tool's print, job_1235_...log; standing film ecafd11e; each move held to 3.25 mm; turned over 0 in all seven
+states, places split 0, area 0 before and after 0, points moved outside the boxes 0, in every line):
+| line | front cells, his before ours over 3 mm (bar 3: 357, 70) | ours before his over 3 mm (bar 2: 0, 0) | seat px ours nearer over 3 mm, 26.3; 13.3 (bar 6: 0) | seat px his nearer over 3 mm, 26.3; 13.3 (standing 322, 187; 1,261, 718) | greatest move (bar 4: 3.25) |
+|---|---|---|---|---|---|
+| standing | 533, 190 | 0, 0 | 0, 0; 0, 0 | 322, 187; 1,261, 718 | 0 |
+| H (0.75, not held) | 357, 70 | 0, 0 | 0, 1; 5, 3 | 251, 110; 976, 414 | 3.241 |
+| N (0.75, not held) | 359, 70 | 0, 0 | 0, 0; 0, 0 | 251, 110; 978, 414 | 3.241 |
+| H at 0.76 | 357, 69 | 0, 0 | 0, 1; 5, 3 | 252, 108; 976, 411 | 3.25 |
+| N at 0.76 | 359, 69 | 0, 0 | 0, 0; 0, 0 | 252, 108; 978, 411 | 3.25 |
+| H at 0.78 | 355, 68 | 0, 0 | 0, 1; 5, 3 | 251, 107; 973, 402 | 3.25 |
+| N at 0.78 | 357, 68 | 0, 0 | 0, 0; 0, 0 | 251, 107; 976, 402 | 3.25 |
+| H at 0.8 | 354, 68 | 0, 0 | 0, 1; 5, 4 | 251, 106; 970, 397 | 3.25 |
+| N at 0.8 | 356, 68 | 0, 0 | 0, 0; 0, 0 | 252, 106; 973, 397 | 3.25 |
+| H at 0.85 | 351, 66 | 1, 0 | 0, 0; 5, 0 | 249, 108; 967, 401 | 3.25 |
+| N at 0.85 | 354, 66 | 1, 0 | 0, 0; 0, 0 | 250, 108; 970, 401 | 3.25 |
+| H at 0.9 | 349, 60 | 1, 0 | 0, 0; 5, 0 | 247, 120; 961, 448 | 3.25 |
+| N at 0.9 | 352, 60 | 1, 0 | 0, 0; 0, 0 | 248, 120; 964, 448 | 3.25 |
+| H at 1.0 | 357, 47 | 2, 0 | 1, 0; 7, 0 | 244, 112; 950, 431 | 3.25 |
+| N at 1.0 | 359, 47 | 2, 0 | 0, 0; 0, 0 | 246, 112; 956, 431 | 3.25 |
+
+By the count (reading the table by hand against the bars, no reader of mine):
+- N at 0.78: bar 2 met (0, 0); bar 3 met with nothing to spare at his left (357 against 357; 68 against 70); bar 4 met as
+  the tool prints it (3.25, the hold; what float32 makes of it is NOT counted here); bar 6's two counted lines met.
+- N at 0.8: bar 2 met; bar 3 met by 1 at his left (356; 68); bar 4 as above; bar 6's two counted lines met.
+- N at 0.76 and N at 1.0: bar 3 RED by 2 (359). N at 0.85, 0.9, 1.0: bar 2 RED (1, 1, 2 cells at his left).
+- Every H line: RED on bar 6's line (seat px ours nearer over 3 mm 1 to 7) or on bar 2.
+- Bar 1's further line (against the mean of their points' normals not more than before in each state): the print reads
+  1>1 17>17 11>11 5>3 4>3 8>5 1>1 for N at 0.78 and 0.8: not more in any state.
+
+What I forecast against it:
+- written before the count: N at every share 358 or more at his left: MISSED at 0.78 (357), 0.8 (356), 0.85 (354), 0.9 (352);
+  "0 of 12 lines": MISSED (2). H "357 at his left" at every share: MISSED (355, 354, 351, 349); H red on bar 6's line or
+  bar 2: held on 6 of 6.
+- mailed at 4:45 AM: "cells met": held at 0.78 and 0.8. "over 1 mm rises": MISSED; by my sums of the print (his nearer over 1
+  plus ours nearer over 1, left; right) standing 1,066; 691 at 26.3 and 4,170; 2,722 at 13.3; N at 0.78: 834; 574 and 3,284;
+  2,244; N at 0.8: 826; 571 and 3,252; 2,214. "closes on paper": MISSED; it does not close by this count.
+
+NOT read by a count: bar 5 (the other parts by part), bar 6's px over 8, bar 7, the rows, the long suite; float32.
+UNKNOWN: whether a written file holds 357 or 356 cells and a greatest move not over 3.25 mm.
+
+What I do next, without waiting: the same count again as float32 holds the moved places (the committed tool
+brow_move_arithmetic_one_corner_at_other_shares_as_float32_holds_them.py, not changed), N at 0.78, 0.79, 0.8 with each move
+held to 3.24 mm so that the rounding cannot pass 3.25. Forecast: N at 0.8 holds 356 or 357 and all counted lines; N at 0.78
+UNKNOWN (nothing to spare). No build follows it: a build of the film's brows is the lead's word alone (B5784).
