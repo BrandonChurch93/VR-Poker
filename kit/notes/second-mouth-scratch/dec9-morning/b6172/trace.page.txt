@@ -1,0 +1,47 @@
+THE TRACE, A PAGE, written 5:35:15 AM MT Dec 11 (clock read). A read at rest of the test's copy only (/tmp/l41/mouthpage.ts, blob 732af8f1, by
+grep -n and sed -n). Nothing run but those; nothing made, drawn, stepped or changed. No test changed. No row's colour changed by me.
+What is asked of each of the 16 film rows: does its bar read (a) the outline, cut at Lum 127 of the flat white picture, which by
+c102ladder2.out takes a px from 3 of 16 samples of tooth, and (b) the parts' code, which reads a px as skin when all channels pass 127.
+Colours are the base film's (c102.rows.txt): RED 1, 5, 7, 8, 9, 12, 13, 15; green 2, 3, 4, 6, 10, 11, 14, 16.
+
+WHAT I DID NOT READ, said first
+ N1 Rows 7 and 8 (lines 621 to 700) and rows 12 and 13 (lines 547 to 585): I read their comments and some lines, not every line. What
+    stands below for them is from the lines named.
+ N2 No px of the outline picture is kept beyond the 33 of c102. How many px of the 2,379 hold under 8 of 16 samples of tooth: UNKNOWN.
+ N3 The copy's side of each bar is a reader's read of a photo; it has no flat picture. Whether a reader's eye and the cut at 3 of 16
+    take the same rim: UNKNOWN.
+
+MEASURED, row by row (the lines named are the test's)
+ row  1 RED    dark over the tops: the outline's columns, top to end (481 to 489), the first px lit at 90, then lit px under 70 upward
+               (509 to 512). (a) YES: 7 of its 33 px lie in the outline's first and last columns, x 774 and 905, which hold no px lit
+               at 90 (c102's c99 line). (b) for a print only (776).
+ row  2 green  slits, no bar: the outline's columns' light. (a) YES. (b) no.
+ row  3 green  end light, the old 0.84 and 0.72: bands of the outline's columns, mean over the outline's px (526 to 531). (a) YES. (b) no.
+ row  4 green  level run: the columns' last px (537). (a) YES. (b) no.
+ row  5 RED    ends' height: px of a band over its columns (526 to 531). (a) YES. (b) no.
+ row  6 green  fall into the corners: the outermost columns' light. (a) YES. (b) no.
+ row  7 RED    teeth over the lip's top: the teeth's sum over the outline's columns (637). (a) YES for the teeth. (b) a print only (668).
+ row  8 RED    lip's fall: the lip's band and box inside the opening, which starts from the outline's px (626, 637, 679). (a) YES, for
+               the opening's start. (b) no.
+ row  9 RED    outer 8 in 100: heights of the outline's outermost columns (534). (a) YES. (b) no.
+ row 10 green  low points: the columns' last px (537). (a) YES. (b) no.
+ row 11 green  steps and points: the columns' last px (545). (a) YES. (b) no.
+ row 12 RED    taper: the row as lit (Lum over 100, green over 0.7 of red) round a px of the outline's middle column (550 to 551). (a) for that
+               px's place only. (b) no.
+ row 13 RED    corners: as row 12, and the lit dark under 60, 70, 80 outward (569 to 571). (a) for that px's place only. (b) no.
+ row 14 green  stray: the outline's px against the same picture with the teeth black. (a) YES. (b) no.
+ row 15 RED    the pits: lit Lum under 40 in a box at each corner of the lip loop, counted by the code (1062, 1068). (a) no. (b) YES.
+ row 16 green  the line: a tooth's top by 6 lit px (Lum 90, green 0.7 of red), lip over it, the 4 px above under Lum 40, counted by
+               the code (1081, 1089). (a) no. (b) YES. In doubt, Mail 439.
+ The row at line 850 (the row's own light) stands in an else branch and is not among the 16 film rows.
+
+MEASURED on the kept prints
+ The outline stands on x 774 to 905 (132 columns); the row as lit on x 775 to 904 (130). The two columns the outline has over the lit
+ row are those of row 1's 7 px inside, which hold 3 to 12 of 16 samples of tooth.
+
+STATED by me, a reckoning and no forecast of any row: a cut at half a px of tooth (Lum 194.3) would take a rim of the outline off. By
+ how much each height and light would move is UNKNOWN (N2). I move no cut and no bar.
+
+ON PAPER ONLY, what a draw would have to print to settle N2: the outline's columns, band heights and band lights at the cut of 127 and
+ at 194, side by side, no bar. My forecast before any such print: columns 132 at 127 and 130 at 194; each column 0 to 2 px shorter;
+ the ends' heights over the middle move by under 0.03; rows 5 and 9 stay RED at either cut. Not opened.
