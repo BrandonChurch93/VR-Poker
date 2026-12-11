@@ -1373,6 +1373,26 @@ def main():
                 said[nm_] = {"piecePointsWithAStep": int((far_[pc_rows] > 0).sum()), "piecePointsOverHalfTheGreatest": int((far_[pc_rows] > cut_).sum()), "greatestMm": round(float(far_.max()) * 1000, 3)}
                 new_shapes[si_][pc_rows] = 0.0
         report["lipsShapesSkinOnly"] = said
+    # gumJawEase (B6203 (2); a TRIAL; off unless a fit names it, and a fit without it is left byte for byte as it was):
+    # [{"row": r, "toward": t, "toMm": m}, ...], r and t the piece's own rows, both of the gums. jawOpen turns the lower gum, so over a
+    # long edge of its under face (front to back under the teeth's roots, 11 mm on Sal's film) the two ends' steps differ in their
+    # direction: 3.195 and 3.178 mm on two edges where tests/scene.sal.lip-rim.test.ts (a) asks 3.0 mm at most of every edge in the
+    # lower lip's box. After every other change of jawOpen's step, row r's stored step is moved along the straight line toward row
+    # t's step until the two differ by m mm. No other point, no other shape and nothing at rest is touched; no tooth moves.
+    gje = fit.get("gumJawEase")
+    if gje:
+        ja_ = names.index("jawOpen"); new_shapes[ja_] = np.array(new_shapes[ja_], dtype=float); said_ = []
+        pt_ = np.asarray(new_part).ravel().round().astype(int)
+        for e_ in gje:
+            r_ = n_old + int(e_["row"]); t_ = n_old + int(e_["toward"]); m_ = float(e_["toMm"]) * 0.001
+            if pt_[r_] != 4 or pt_[t_] != 4:
+                sys.exit(f"gumJawEase: piece rows {e_['row']} and {e_['toward']} are not both of the gums (marks {pt_[r_]}, {pt_[t_]})")
+            d_ = new_shapes[ja_][t_] - new_shapes[ja_][r_]; was_ = float(np.linalg.norm(d_)); by_ = 0.0
+            if was_ > m_:
+                by_ = was_ - m_; new_shapes[ja_][r_] = new_shapes[ja_][r_] + d_ * (by_ / was_)
+            said_.append({"row": int(e_["row"]), "toward": int(e_["toward"]), "fileRows": [int(r_), int(t_)], "wasMm": round(was_ * 1000, 4), "movedMm": round(by_ * 1000, 4),
+                          "isMm": round(float(np.linalg.norm(new_shapes[ja_][t_] - new_shapes[ja_][r_])) * 1000, 4)})
+        report["gumJawEase"] = said_
     prim["targets"] = [{"POSITION": rw.add_shape(d)} for d in new_shapes]
     if shape_normals is not None:
         zero = np.zeros((len(P), 3))
