@@ -2107,3 +2107,19 @@ right corner carry a near-black points' colour and at the laugh
 draw 128 px of the box. Film carries no such skin row (by file).
 It judges nothing; nothing is changed, built or offered.
 Record: b6437/skin_rows_with_dark_points_rough.json.
+
+### The points' own colour by the fit's mark, on the fitted files. FORECAST, before any run (1:38 PM MT)
+
+A READ OF FITTED FILES (rough 6d6ee6fb, film 2da45963, made from
+the standing pair by the join's fit at 0743e0b4e): it calls
+nothing MET and is not laid beside the reads above. By file only:
+new reader points_own_colour_by_part_on_a_fitted_file.py splits
+the head's draw's points by the fit's mark (_PART: 0 the head's
+skin as handed to the fit, 1 to 5 the fit's piece) and by their
+own colour. No still, no draw. Why: the 6 rows' 179 dark px are
+all the fit's piece 5; this says whether that piece's points
+carry a near-black colour of their own.
+Forecast, not sure: over half of mark 5's points read under 0.1 on
+both tiers. Of mark 0's points: rough 5 or fewer under 0.1, film
+0 (the head's own dark lining does not come through the fit as
+mark 0).
