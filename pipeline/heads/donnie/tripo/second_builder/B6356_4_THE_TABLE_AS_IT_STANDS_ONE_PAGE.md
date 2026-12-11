@@ -166,6 +166,10 @@ points to a block at its foot. Nothing is built.
     film db9ba1f1, which reads 2.4 to 5.2 mm more open beside the
     corners. Of 27 forecast cells of the B6512 paper 6 did not
     hold and 1 could not be judged.
+35. Added 2:52 PM MT (B6512): of 5 more forecast cells (the lip's
+    foot by points on e5d84f06, raw) 2 did not hold: L3 (0.69 mm
+    higher at x 0, not 2 to 5) and L5 (-2.73, not -6.0 to -3.5).
+    The paper's sum is 32 forecast cells, 8 not held, 1 not judged.
 
 ## The 169 rows red by value on the standing folder
 

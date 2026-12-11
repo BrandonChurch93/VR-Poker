@@ -1828,3 +1828,18 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   and not db9ba1f1: NOT READ on the join's own film.
 - Nothing built, turned, painted or run in a browser. No reader
   made for those four rows. Held to the lead's word.
+
+## 2:52 PM MT Dec 11: one read by points on e5d84f06 raw; nothing built
+
+- lip_foot_by_points.py (unchanged) on the film head file of
+  675c7a583 (sha256 e5d84f06, NOT FITTED; the join's film db9ba1f1
+  is STATED its fit): the laugh's peak foot stands 4.08, 0.90,
+  0.69, 1.43, 3.78 mm from the pin of row B4151 (2) (the row
+  allows 0.5); the hold at x 0 reads -2.73 (the row allows 0.9).
+  Record b6437/b6512_lip_foot_by_points_on_e5d84f06_raw_beside_
+  ecafd11e.json. Forecasts L1, L2, L4 held; L3, L5 missed.
+- By git log the join last changed its film Dec 7 3:43 PM MT
+  (3022cca13) and its rough Dec 8 2:13 AM MT (34b2992a2).
+- It calls nothing MET or red; the row did not run on that file.
+  The other three lip rows (lines 2817, 2857, 2899) read stills;
+  no browser draw without the lead's word.
