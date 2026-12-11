@@ -1,0 +1,37 @@
+line11_level_note1.txt -- a dated note beside line11_level_words.txt (which is not reworded), written 11:51:26 PM MT, Thursday December 10, by
+/root/vince_head_second: the reads against the page's forecast, and B6069 (5)(b). Numbers are MEASURED in the print
+not_met_table.line11_level.print.txt (121 lines, no line cut; kept stills alone, no draw) unless said RECKONED BY HAND or UNKNOWN.
+No word on how a still reads to the eye. Nothing placed, named or laid.
+
+1. THE FORECAST AGAINST THE READ (R-b: the px the fill's band reaches, 105 px film and 107 px rough of the seat still, multiplied by one factor).
+   U1, U2, U3 forecast NO MOVE: read at factor 0.85 and 0.70, both tiers: U1 25, U2 0.0, U3 11 with none, exactly as at factor 1.00. NOT MET.
+      (U1 forecast within 23 to 25: read 25.) The px' mean R, G, B went from 135, 93, 78 to 95, 65, 55 on film at factor 0.70.
+   faceRedPx forecast NO RISE: read at rest 169 film (margin 331) and 168 rough (margin 332) at every factor; at f11 film 136, 136, 135
+      (margin 364, 364, 365); rough 107, 108, 107 (margin 393, 392, 393). WRONG by 1 px: rough at f11 rose by 1 at factor 0.85 (rounding).
+   mouthRedPx forecast as it stands: read 7 and 6 film, 4 and 3 rough at every factor (margins 13, 14, 16, 17). The band holds 0 px of the
+      row's mouth box and all its px (806 to 1,093) lie in the row's face box.
+   CONTROL: at factor 1.00 the counts read the row's own numbers on all four stills (the same), and the tool of record read the page as it stands.
+   lipsRG: NOT READ (it needs the head's points under the page's camera); it stays the page's forecast (within 0.01), UNKNOWN by a read.
+2. SO, BY B6069 (5)(b): the forecast said U1 to U3 do not move with a line made darker at the ratio it has, and the read on copies says the
+   same. NO TRIAL OF THAT KIND IS MADE.
+3. WHAT THE KEPT STILLS SHOW THE U TOOLS READ (R-a; the number the reader holds against 2.0 is "peak less skin", in q):
+   as the page stands   film: middle -0.69 over the 28 columns, 3 columns at 2.0 or over | rough: middle -1.19, 3 columns.
+   W5 K 0.25 and 0.35   the line's px darker by a middle of 12.1 and 17.6 levels film (12.6 and 17.8 rough); peak less skin moved by a middle
+                        of 0.00 on both tiers; columns at 2.0 or over stay 3; U1 25. LEVEL MOVED, THE U NUMBERS DID NOT.
+   W2 S 0.20            the line's px BRIGHTER by a middle of 5.7 film, 5.5 rough; peak less skin moved by a middle of +3.64 on both;
+                        columns at 2.0 or over 14 film, 13 rough; U1 14 and 15. COLOUR MOVED, AND THE U NUMBERS WITH IT.
+   the box way          peak less skin moved by a middle of +22.29 film, +25.58 rough; 24 columns at 2.0 or over; U1 4. (The line's px
+                        there read a middle luma of 10.2 and R/G 5.70 film; 10.5 and 5.80 rough.)
+   One thing more, MEASURED on film as the page stands: in the 11 middle columns (x 637..647) the skin's q, read 12 to 14 rows over the line,
+   is 11.9 to 15.6, and the peak 2 to 8 rows over the line is 10.9 to 12.6: peak less skin -0.6 to -4.8. In the first 9 columns the skin's q
+   is 11.0 to 12.7. So in the middle the px the reader takes for skin hold MORE red share than the px over the line. Rough reads the same
+   kind (-3.1 to -4.5 in x 638..646). Which part of the head lies 12 to 14 rows over the line there is UNKNOWN (not read from the mesh), and
+   whether that red share comes from the head's paint or from the light's grade is UNKNOWN.
+4. FOR THE OPEN ITEM OF B6069 (4), RECKONED BY HAND and no more than that (B / G taken as 0.84, the band's mean): U3 asks the peak over the
+   line in the middle columns to stand at q 13.9 to 17.6, which is R / G about 1.47 to 1.61; faceRedPx counts a px only over R / G 2.2; so on
+   paper U1 to U3 do not by themselves need px over the row's count. What bounds it is lipsRG, a mean over the mouth's dark texels, at
+   cheek + 0.15 (about 1.545), with the page at 1.4290 film. W2's keep is that kind of way and S 0.20 used 0.066 of the 0.116 there was at
+   rest for 14 columns; on a straight line (UNKNOWN whether straight) the 9 middle columns would still read under 2.0 at the S where lipsRG
+   meets its limit at f11 (about S 0.28). So: by W2's form, NOT inside both. Whether a keep bounded to the px 2 to 8 rows over the line
+   (the band of W5's box, by colour and not by the fill) could carry U1 to U3 under lipsRG is UNKNOWN; nothing of it is drawn and I
+   propose no trial of it without a ruling. It would be a line of the light's file as W2 and W5 were.
