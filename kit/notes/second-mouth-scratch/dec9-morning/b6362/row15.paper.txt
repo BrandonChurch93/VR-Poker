@@ -45,8 +45,8 @@ hollowGain
 ANSWER TO "WHETHER ANY VALUE TURNS ROW 15 WITHOUT TURNING A GREEN ROW RED"
 - By the estimate: no value of hollowFloor.film alone and no value of hollowGain alone turns row 15.
   Up to times 5.61 the px that read under Lum 12.3 now stay under 40 (the right box holds 3 px under Lum 10), and
-  past that the peak's inside leaves the dark cut, which row 13 (red now) reads by Lum under 70. Which green rows read the same
-  cut: not counted in this paper, UNKNOWN.
+  past that the peak's inside leaves the dark cut, which row 13 (red now) reads by Lum under 70. Which rows read the
+  same cut: see below.
 - I name no number. B6306 (7)'s ask is not met by either key.
 
 BESIDE, NOT ASKED, NOT OFFERED
@@ -59,6 +59,17 @@ BESIDE, NOT ASKED, NOT OFFERED
   Why it stands off in the fit, and what it did when it was tried: not in the files I read here, UNKNOWN to me.
 - To turn row 15 whole would take two changes at once (the far wall by colour, the near wall by the copies' normals).
   B2983 holds a trial to one.
+
+WHICH ROWS READ A DARK CUT (MEASURED: python3 c112t.py mp.base.ts c112g.py base.film.glb page_c112.film.log
+lights.base.ts; added after Mail 470)
+- At the peak, under DARK 70: the dark over the tooth tops (row 1, lines 512 and 522), the gaps at the corners (row 13,
+  lines 563 to 583) and the no-bar count of the dark inside (lines 600 to 609). No other gated row reads it.
+- At the hold, under HOLD_DARK 40: the corner boxes (row 15, line 1069) and the line above the tooth tops (row 16,
+  line 1089).
+- So by the test's letter a lighter hollow reaches no green row through the peak's dark cut. It reaches row 13, RED
+  now with its left gap inside its band: gap px that read Lum 39.5 or more now would pass 70 at a floor of times 2.97
+  (ESTIMATE); how many such px the gaps hold is not printed by any draw, UNKNOWN.
+- The tool counts 14 lines; 2 of them are the lines that hand the cut to the page, not reads.
 
 UNKNOWN
 - What the seat sees.

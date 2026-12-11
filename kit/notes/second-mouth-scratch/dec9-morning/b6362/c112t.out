@@ -1,0 +1,23 @@
+(a) page reads opened on lines [346, 347, 969, 970]; their arguments name the cut on lines [716, 1094]: 716: DARK; 1094: HOLD_DARK
+(a) line 172: const DARK = 70
+(a) line 173: const LIT = 90
+(a) line 933: const HOLD_DARK = 40
+(a) line 512 reads the cut DARK; the comment above it: // (11) the px the outline takes that no upper tooth lights: the same colour in the outline picture and in the same pict
+(a) line 522 reads the cut DARK; the comment above it: // what stands right above the dark run (the first px that is not dark), by the parts' picture
+(a) line 563 reads the cut DARK; the comment above it: // (7) the corners, on the picture as lit: the row by Lum and green over red round a px of its middle tooth, then the da
+(a) line 569 reads the cut DARK; the comment above it: // (7) the corners, on the picture as lit: the row by Lum and green over red round a px of its middle tooth, then the da
+(a) line 570 reads the cut DARK; the comment above it: // (7) the corners, on the picture as lit: the row by Lum and green over red round a px of its middle tooth, then the da
+(a) line 571 reads the cut DARK; the comment above it: // (7) the corners, on the picture as lit: the row by Lum and green over red round a px of its middle tooth, then the da
+(a) line 583 reads the cut DARK; the comment above it: // (9) the taper: the row as lit, column by column (a column's height is its px of the row), a tenth of its columns at e
+(a) line 600 reads the cut DARK; the comment above it: // the dark inside: the px under the dark cut that hang together (by their sides) with the px straight under the row's m
+(a) line 601 reads the cut DARK; the comment above it: // the dark inside: the px under the dark cut that hang together (by their sides) with the px straight under the row's m
+(a) line 609 reads the cut DARK; the comment above it: // the dark inside: the px under the dark cut that hang together (by their sides) with the px straight under the row's m
+(a) line 716 reads the cut DARK; the comment above it: // box and stands under 0.3 of the box's height tall; its mean Lum over the same lip box.
+(a) line 1069 reads the cut HOLD_DARK; the comment above it: // the parts' picture, as (8) draws it
+(a) line 1089 reads the cut HOLD_DARK; the comment above it: // the line above the tooth tops
+(a) line 1094 reads the cut HOLD_DARK; the comment above it: // the line above the tooth tops
+(a) lines that read the cut: 14; under DARK 11, under HOLD_DARK 3
+(b) px 396; the flat normal against the print apart: mean 0.5 degrees, most 92.5; over 1 degree 1 px, over 5 degrees 1 px, over 30 degrees 1 px
+(b) a px record holds: cands, l4, lit, marks, open, paint, point, res, tri, up, x, y
+(b)   px x 143, y 534: apart 92.5 degrees; least point 2921; marks 000; left over 0.68 mm; candidates 2
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
