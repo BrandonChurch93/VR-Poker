@@ -1,0 +1,18 @@
+l3.out: NOT MET line 3, the far dots on film, read by files (B6011 (5c)). Written 7:17:39 PM MT, Dec 10. No build, no make, no draw, no trial. Words first at c1f79331.
+THE ONE LINE: no road of mine reads 3a, 3b and 3c met. Line 3 stays NOT MET by name: near class 71 and 78 px; the slit 22 px; clause (b) 9 and 2 px.
+
+(1) MEASURED on the film base wt1 (f616c3b4), its kept far log read as it lies (python3 -B /tmp/l10/farlog.py /tmp/l16/far_wt1.film.log; rows by /tmp/l16/wt1.far.out):
+ near class 0, 71, 78, 0 px at ticks 40, 71, 100, 125; every px on a triangle of the band my fit sews. Tick 71: 40 px at the picture's left, 31 at its right. Tick 100: 33 and 45.
+ Triangles 22329 and 22330 (no height at rest) hold 30 px at tick 71 and 41 at tick 100; 22268 holds 14 and 16.
+ The slit 22 px at tick 125; clause (b) 9 px at tick 40 and 2 at tick 100 (the log's line for tick 125 also prints clause (b) 31 beside the slit). Dots 0 at each tick.
+ Rows 5 failed | 6 passed | 1 expected fail | 8 skipped, the same rows as the old base 1b847a62, 17 of 17 number lines word for word.
+
+(2) THE ROADS, each number STATED from my own kept print, named beside; nothing is read again here.
+ 3a, near class:
+  K. The knob edgeBack.film (the copies drawn back off the skin's edge). Shut to trials by B5194. Not reckoned here.
+  W. wallsIn.film, ring 1 drawn in (trial wf2, b5970/wf2.out): near class 0, 55, 70, 0; holes 6 lines in 2 shapes; closed by name.
+  S. The band sewn another way at his left corner (b5976/sew.all.out, by files): shut 975 lines of holes, kept px 0, 56, 70, 0; near 14 lines, 0, 56, 72, 0; from39 14 lines, 0, 62, 72, 0. No way forecasts 0 holes and none forecasts 0 px.
+  H. The skin's own edge runs through one place more than once at each corner (b5960/three.all.out): the head's file, not mine (B5684).
+ 3b, the slit: by files the gap stands in both of the head's own film files before any fit, wider than after it (b5952/slitin4.out). The file is the head's, or UNKNOWN between the head's and my fit; no road of mine is named.
+ 3c, clause (b): the change stands in the head's own two files, jawOpen's step at his right corner; the fits add 0.000 mm on the 94 and the 18 points read (c27.out); 9 points unread. The file is the head's.
+WHAT IS LEFT THAT IS MINE: road K alone, and it waits on the lead's word.
