@@ -5795,3 +5795,41 @@ FORECAST:
 LIMITS, said before the run: the bottle is read as an upright round where it stood before the step, so a line after it is tipped means nothing and none is taken; the hand is the world's hand after the step, not the way read ahead; the table moves a thing by its own push shape and not by these balls, so "which ball touches first" is the hands' solid's answer and may come after the bottle has already been moved; the first place is the wrist's at the asking, not the place the script names.
 
 A forecast that falls is said as fallen, first. Nothing is mended, named, offered or laid.
+
+## 124. As found: the bottle tips in 93 on aa4fa84f (byte for byte) and in 0 on d6e4e1a5, where the glass tips in 57; in 86 of the 93 the little finger's side is inside the bottle before it moves (12:38 PM MT)
+
+**Section 123's three reads as found.** Run after section 123 was pushed (08d9ff2d; units158 exit 0, 75 passed, 3 expected fail of 78, 179.04 s). Each tree checked out with no branch; the tree's status 0 after each; 111 branches before and after; disk 5,782 MB before each of the three runs. Counts and ranges are printed by the tools or by a script over their prints.
+
+FELL, first: C2 and C3. MET: A1, B1, B2, B3, C1, C4, C5, C6.
+
+**(2) bottle900.mts unchanged on the two trees** (MEASURED; each error file 0 bytes):
+
+| tree | exit, time | lines | against the base (`cmp`) | glass.You tipped | whiskey bottle tipped | both |
+|---|---|---|---|---|---|---|
+| 1c6baf8b, the base | 0, 116 s | 155 | | 58 | 93 | 7 |
+| aa4fa84f, the hand that comes a second time | 0, 115 s | 155 | byte for byte | 58 | 93 | 7 |
+| d6e4e1a5, the push that leaves a thing alone | 0, 102 s | 68 | differs | 57 | 0 | 0 |
+
+- A1 MET: aa4fa84f byte for byte the base.
+- B1 MET (the control): on d6e4e1a5 at the asking 0 and 0; a whiskey bottle on the list in 900.
+- B2 MET: on d6e4e1a5 the whiskey bottle is tipped in 0 of 900, and is first tipped on no tick before the hold in any start (57 lines, each "the whiskey bottle on tick -1").
+- B3 MET: on d6e4e1a5 glass.You is tipped in 57 of 900, all the right hand: bottle rocket 5 (seeds 9, 14, 46, 54, 58), darts 24, quarters 15, flare 13. The base's 58 less one, flare seed 54; none new.
+- What this print does not say: where the bottle stands on d6e4e1a5 (the tool prints a line only where a thing is tipped). Whether the bottle is still pushed there and not tipped is UNKNOWN from it.
+
+**(3) first93.mts on 1c6baf8b** (MEASURED: `npx tsx /tmp/fg/lv/cfg/first93.mts`, exit 0, 15 s, error file 0 bytes, 97 lines: 93 FIRST, 4 SUM93).
+
+- C1 MET (the control): 93 of 93 tipped on the tick before the hold tick and first tipped on the base's tick.
+- The first place, C5 MET: one place in 93 of 93, the wrist at (0.140, 0.825, 0.520), the hand holding nothing. The bottle stands at (0.328, 0.880, 0.199), radius 46.0 mm, half height 140.0 mm, in the lines read.
+- Which ball, C4 MET: a ball is inside the bottle, as it stood before the step, in 93 of 93: the ball the tool names "tip 4" in 76 (flare 41, quarters 35) and "knuckle 3" in 17 (quarters). STATED, by the file's order (the thumb first), not read to the line: the little finger's tip and its knuckle. Never the wrist, the palm or the thumb.
+- How deep: 0.4 to 11.5 mm on the first tick a ball is inside (tip 4: 0.6 to 9.5 mm; knuckle 3: 0.4 to 11.5 mm). The ball's middle lies 143.1 to 193.1 mm under the bottle's top and 37.5 to 57.1 mm flat from its middle: the bottle's side, low.
+- At which share of the reach, C6 MET: the ball is first inside at 0.49 to 0.71 of the ticks to the hold (ticks 17 to 27); the bottle first lies over 1 mm from its place at 0.50 to 0.74 (ticks 18 to 29), in the second of the three phases before the hold in 93 of 93.
+- C3 FELL: I forecast no ball inside on the tick the bottle first moves in at least half. Found: a ball is inside 1 tick before the bottle first moves in 71 and 2 ticks before in 15, 86 of 93; on the tick it first moves the least is -11.5 to -9.5 mm in those 86.
+- In the other 7 the ball is first inside 2 or 3 ticks AFTER the bottle first moves: quarters 13, 40, 46, 50, 54; flare 54, 60. These are the 7 in which glass and bottle both lie tipped (section 119). On the tick the bottle first moves the least there is over 0.
+- C2 FELL: the bottle's own record of a hit is new on the tick it first moves in 0 of 93 (forecast 5 to 29). Why is UNKNOWN: either the 29 struck starts of section 99 hold none of the 93 but these 7 and the strike is written on the glass's record alone (section 118's seven show the glass's record naming "whiskey_bottle"), or the field I read is not where the table writes it. Not read further here.
+- The bottle is first tipped on the tick it first moves in 70, one tick after in 16, 3 or 4 ticks after in 7.
+
+**What it says, STATED.** In 86 of the 93 the right hand's little-finger side enters the bottle's side low down, a tick or two before the bottle moves, in the second phase of the reach, from the one place the hand rests; in the 7 others something else moves the bottle first (read: the struck glass). On d6e4e1a5 the bottle is not tipped at all and the glass tips as before, less one; on aa4fa84f nothing of this changes. So of the five mends, by count: the tipped glass is turned by way 3 alone (0 of 900), the tipped bottle by road (b) alone (0 of 900), and neither by way 1; way 2 and the stand-in are not counted for the bottle.
+
+**Limits.** As section 123 said: the bottle as an upright round where it stood before the step; the world's hand after the step; the table moves things by its own push shape. "Inside" is the hands' solid's answer, not the table's.
+
+Nothing named, offered or laid. No mend is opened from it.
