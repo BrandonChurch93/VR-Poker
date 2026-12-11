@@ -1,0 +1,43 @@
+part_fall_paper_note4.txt -- note 4 to part_fall_paper.txt (the lead's B6024 (5)), written 9:45:38 PM MT by /root/vince_head_second. On paper alone: no
+draw, no test, no make since Report 291; no line of the light's file changed anywhere; nothing placed, named or laid; I choose no way. Nothing of
+it goes to the joiner or the faces' owner. Numbers are MEASURED where a print is named, RECKONED BY HAND where said (not run), else UNKNOWN.
+
+1. WHAT W4 (downCap upward, line 151) COSTS, from two reads made since (prints cap_under and lip_band, pushed).
+   The cap takes light in TWO bands of the close stills' lip columns, not one: over the lips' line (rows 8 to 1 over it: middle of the px's ratio
+   asis / cap0 0.709 rough, 0.708 film) and under the lower lip (rows 32 to 39 under: 0.746 rough, 0.718 film). MEASURED on 8-bit lum after the
+   page's curve; not a light's share. A higher cap deepens both by its one number. The second band is, by kind, where the light's own row
+   world.vince.left-balance holds "ulip/ck no less than 0.65" (the copy's 0.727, STATED by that file), and where its 95th/5th row and the chin
+   box of world.vince.cheek-redness read (light_rows_table note 1). Their present numbers: UNKNOWN (no test run). So W4 buys line 12's R1 with
+   light taken from under the lower lip, against three rows of the light's own.
+2. WHERE THE TWO BANDS LIE IN THE MESH'S OWN FRAME (print lip_band, form 2; points of the placed pair at rest, the file's normal; not px):
+   film: 2 to 8 mm over the line's middle (y -105.78 to -99.78): 59 points, 50 with the normal's y under -0.40. The line's middle to 8 mm under
+   it (the lower lip's upper face): 72 points, 1 under -0.40. 8 to 22 mm under (y -115.78 to -129.78): 62 points, 55 under -0.40.
+   rough: 11 points, 10 | 17 points, 0 | 24 points, 15. The two downward bands are parted by about 8 mm of y on both tiers.
+   The mouth's box as the page stands (line 155), RECKONED BY HAND from its six numbers: at its outer edge (length 1.15) it spans y -0.1158 to
+   -0.0882, which covers the band over the line, and z up to 0.0307; the lips' skin there lies at z 0.057 to 0.066 (form 2's mean z). So the box
+   reaches the band in y and stops about 27 mm behind it in z: the same finding as the trial's (the box at z 0.059 moved R1; at 0.010 it does not).
+3. A FIFTH WAY ON PAPER, W5: the cap's own form, bounded to the band over the line. Not drawn; a proposal for your ruling, no more.
+   File and line: the export's src/world/lights.ts line 1504 (the fill's product hfShadow x hfFelt x hfDownCap x hfPitchCap x hfMouthOut), one
+   more factor for Vince alone, by a string that is empty for Sal and Donnie (as vinceMouthSnippet, line 1493, is); two new fields in Vince's
+   entry (lines 141 to 156). Value now: no such factor (1.0). Proposed:
+     hfLipCap = 1.0 - k * smoothstep(-0.10, -0.70, hfN.y) * (1.0 - smoothstep(0.75, 1.15, length((vHeadRestPos - c) / r)))
+     c = (0.0, -0.1028, 0.058), r = (0.034, 0.0062, 0.016): full from y -0.10745 to -0.09815, nothing under y -0.1099 or over y -0.0957; z full
+     0.046 to 0.070; x nothing beyond 0.0391 (RECKONED BY HAND from form 2's bands; the band under the lower lip begins at y -0.1158, outside).
+   k by a ladder 0.15, 0.25, 0.35. Why those, RECKONED BY HAND from note 3's straight line through two points (UNKNOWN beyond them): R1 reads
+   0.51 at a downCap of 0.564 film and 0.501 rough; (1 - 0.42) x (1 - k) = 1 - 0.564 gives k 0.248; with 0.501, k 0.140.
+   Vince's alone: yes (his entry, his string). Sal's and Donnie's shader text would be byte for byte as it is.
+   It leaves downCap 0.42, the box and the grade's keep as they are, so it does not enter the pull between the two rows that withdrew P1 (note 2).
+   UNKNOWN: the laugh (the mask rides the mesh's own points; the upper lip's downward faces stay capped by k at the laugh too); what it does to
+   line 11's U1 to U4; whether R2 on rough (18.2 as the page stands, bar 20) holds.
+   Rows of the light's own it would have to hold: world.vince.mouthbox (px under lum 25, rest and laugh), world.vince.crease-seam (mouthRedPx,
+   lipsRG), world.vince.left-balance (its 95th/5th: the face box holds the mouth; ulip by place untouched), world.vince.mouth-inside,
+   world.vince.mouth-switch (the key's "|vm3"), world.skin.grade (the words sgMouthKeep and hfMouthOut). Sal's and Donnie's: by text alone.
+4. BARS I WOULD WRITE FOR A TRIAL OF W5, set down here before any tool or number of it exists (yours to rule, strike or change):
+   K1 with k = 0 every still is 0 px from the kept asis stills (close and seat, both tiers).
+   K2 the shader text built for Sal and for Donnie is byte for byte as before; on the seat still 0 px differ outside Vince's head.
+   K3 on the close stills, columns x 488..657: rows 88 to 33 over the lips' line and rows 16 to 143 under it hold 0 px that differ from asis.
+   K4 line 12 by its own tool and its own bars, unchanged: R1 no less than 0.51 and R2 no more than 20, both tiers.
+   K5 line 11's U1 to U4 read by their own tool beside asis; their own bars stand; no bar of mine.
+   K6 my counts box_dark and box_red on the close stills no greater than the asis counts (28 and 0; 60 and 36).
+   K7 the six rows of 3. run on the trial tree only if you rule a test; each by its own limits and its own timeout.
+   Cost, RECKONED from the trial's MEASURED 19 MB for 8 draws: one rung is 4 draws, about 10 MB; three rungs about 29 MB; root 1,683 MB now.
