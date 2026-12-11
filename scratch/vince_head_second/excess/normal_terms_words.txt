@@ -1,0 +1,39 @@
+normal_terms_words.txt -- the words of the read normal_terms, written before its tool exists and before any number of it is read.
+By /root/vince_head_second. A read by files and kept stills alone: the placed pair's two glb files in my clone (85a2bb58; read, not
+changed), the kept pose files of the stills (/tmp/vh/joinrest/L_C_<tier>/restb.<tier>.json: the head's world matrix and shape weights, as
+my kept tools already read them), the export's src/world/lights.ts (text), and my band_dark outputs. No make, no draw, no build, no test.
+NO BAR; no row is judged by it; nothing is mended.
+
+WHY: addenda AA and AB read that the light's share k / k_s falls over the lips' line (close rough: 1.169 at row -30 to 0.570 at row -6).
+Addendum AE: the mouth's box does not give it. Addendum AG: the upper-lip block is Sal's. What is left written in the export for Vince's
+skin are terms by the NORMAL of a point: the lamps' own shade (not run here: I hold no rule on one px for it), and in line 1504 the felt
+fill's hfFelt = mix(0.55, 1.0, smoothstep(-0.24, 0.52, dot(N, toFelt))) with toFelt = normalize((0.0, 0.72, 0.0) - world place), and
+hfDownCap = 1.0 - 0.42 * smoothstep(-0.10, -0.70, N.y) (the numbers of lines 141 to 156 for vince). The question: does the head's own
+form turn downward toward the line in the rows where k falls?
+
+WHAT IT TAKES IN: the glb's NORMAL and the pose's world matrix (N = the matrix's 3 x 3 part on the glb's NORMAL, made unit length, as line
+1388 writes vHeadFeltWorldNormal from objectNormal; the shape targets' own change of the normal, if the files hold any, is LEFT OUT and the
+tool says whether the targets hold NORMAL); the posed world places my kept raster already makes; the same PREP and joining of samples to
+the columns' rows as box_reach_read.py; close view; rough and film, one run each.
+
+WHAT IT GIVES OUT:
+(0) whether the glb holds NORMAL, whether the shape targets hold NORMAL, and lines 141 to 156 of the export whole.
+(1) by row from 30 px over the line to 12 px under it, the middle over the columns of: N's y; the y of a second normal made by me from the
+    posed world triangles (a check on the first, said as mine); dot(N, toFelt); hfFelt; hfDownCap; F = hfFelt * hfDownCap; and k / k_s from
+    band_dark where it holds the row.
+(2) over rows -30 to -1: the rank correlation (Spearman, by the rows' middles) of N's y with k / k_s, and of F with k / k_s; the middle of
+    N's y over the band's rows (8 rough, 7 film, counted up from the line) and over rows -30 to -21, and their difference; F at row -6
+    against F at row -30, beside k / k_s at row -6 against row -30.
+
+WHAT WOULD COUNT, written before any number:
+N1: the rank correlation of N's y with k / k_s over rows -30 to -1 is 0.80 or more AND N's y by the middle over the band's rows is lower
+    than over rows -30 to -21 by 0.15 or more. Then BY THE FILES' NUMBERS THE HEAD'S OWN FORM TURNS DOWNWARD TOWARD THE LINE IN THE ROWS
+    WHERE k FALLS: a fall of light there goes with the form of the lip and stands without the mouth's box and before the page's colour
+    steps. Which written term gives how much of it (the lamps' own shade is not run): UNKNOWN.
+N2: the rank correlation is under 0.50 OR the difference is under 0.05. Then the normal's y does not fall with k there by the files'
+    numbers; what gives k's fall: UNKNOWN.
+N3: between the two: said with its numbers: UNKNOWN.
+F's numbers are printed without a test of their own: the fill is one part of the light and its other terms (hfShadow, hfPitchCap, the
+strength by rest y) are left out.
+The assumption of addendum AE is not needed here except for the joining of samples to triangles, which is my kept raster's.
+The files are not mine; I name nothing to their owners; the lead rules whose it is.
