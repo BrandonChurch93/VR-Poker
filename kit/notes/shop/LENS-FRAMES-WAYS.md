@@ -3164,3 +3164,83 @@ rows since they are one measure. Against it, said plainly: the player's rocket d
 would go under the top, and nothing tells him why (a sound or a word of Sal's for it would be the sound's or the
 talk's owner's, not the shop's); it adds sums on the ticks a rocket is held in the flame and not let; and it
 touches rocket.ts. If rule 2 is not wanted, rule 1 is the smaller change and leaves the second row red by name.
+
+## 65. The group on ee40bab0, the draws with a rocket in flight, and how the rows read under rule 2 (10:35 PM MT)
+
+**The draws of a frame with a rocket in flight (B6023 (6)), a print with no bar (MEASURED, one browser run on
+4b354d37's take of the launch from the hand, launch tick 778, flight's end 958).** The rough tier, the page's own
+count of single stills from the view "eyes", 960 by 540 px: before the launch (tick 776) 74 draws and 167,228
+triangles; in flight (ticks 780, 820, 880, 940) 74, 74, 72, 73 draws and 167,228, 167,228, 166,844, 167,036
+triangles; after the flight's end (tick 960) 73 draws and 167,036 triangles. These are stills of one eye's view
+on this machine's page, not the headset's two eyes. No limit is written.
+
+**The shop's whole group on ee40bab0 (MEASURED, each file alone, read whole).** 92 files; 87 exit 0, 5 exit 1.
+Rows: 1,104 passed, 9 failed, 8 expected fail, 4 skipped, of 1,125. The 9 failed, by name: the seam's "from the
+launch on no hand holds the rocket's thing"; the two rows of tests/shop.rocketlow.test.ts; overframe's three
+(101 over 100; 12 over 10; 13 over 10); flareglow (c) at 0.614; P15 on both tiers. The longest row with a time
+printed: 27,463 ms.
+
+**The lead's B6040 (2), (3), 9:51 PM MT.** The mend is rule 2 of section 64, on the trial's branch, in
+src/shop/rocket.ts (one function) and src/shop/hears.ts; nothing of the hands or the table. "Before the mend,
+words pushed first: how the two rows read under rule 2, since a launch that is not let cannot be asked to be
+heard. Each row then says both halves: at the made-up pose the rocket is not launched and not remembered as lit;
+brought where it may, it launches and no point over the felt or the rail goes under the top. Both rows seen red
+before and green after. The third measure gets a row of its own in the same file, by the same bar and no new
+number."
+
+**The night of all three rows.** As before to the place: night.later, seed 1987; the rocket bought and served;
+the lighter taken by the left hand and lit, the rocket taken by the right; both wrists led by the same move so
+that the left is at the row's place; the rocket brought toward the flame there. New: the right wrist is stopped
+on the first step the rocket is in the flame (the pose at which the launch was heard before the rule; before,
+the wrist went on to the flame and back after 90 ticks) and both hands are held so; THE STAY is the 60 steps
+(one second of the night's clock) from that first step; when the stay is over both wrists are led back by the
+same move, the opposite of the one that led them to the place, over 60 steps, the rocket still in the flame. "In the flame" is read as the shop reads it
+(src/shop/hears.ts, worksHeard): the lighter lit, each hand holding its thing, the held rocket within
+FLAME_REACH_M of the held lighter. The stay's length and the way back are the script's, not bars.
+
+**The three rows, in words.** One file, tests/shop.rocketlow.test.ts; one ask for all three; the places:
+beside the seat under the top, the left wrist led to (0.40, 0.30, 0.90); above the top behind the seat,
+(0.10, 0.95, 1.60); beside the table at the rail's height, (0.60, 0.80, 0.75), the third measure of section 63.
+
+1. "a rocket held to the flame beside the seat under the table's top is not launched there; brought back in the
+   flame it launches, and from the launch to the flight's end no point of the rocket's solid that is over the
+   felt or the rail is under that top"
+2. "a rocket held to the flame above the table's top behind the seat is not launched there; brought back in the
+   flame it launches, and from the launch to the flight's end no point of the rocket's solid that is over the
+   felt or the rail is under that top"
+3. "a rocket held to the flame beside the table at the rail's height is not launched there; brought back in the
+   flame it launches, and from the launch to the flight's end no point of the rocket's solid that is over the
+   felt or the rail is under that top"
+
+**What each asks, in this order.**
+
+- The first half. The lighter is lit; the rocket comes into the flame at the place; the stay is 60 steps; in the
+  stay no launch is heard, on no tick does the shop say a launched rocket, on every tick the right hand holds the
+  rocket, and on every tick the rocket is in the flame.
+- The second half. In the whole night one launch is heard, use.bottle_rocket.launch, and its tick is not before
+  the stay's last; the shop names the thing the hand held; the flight is read on every one of its ticks (before:
+  on more than none; this is stricter); the rocket is over the table on some tick of it (a flight that never is
+  would pass empty); and on no tick is a point of its solid that is over the felt or the rail under that top,
+  with the 1e-6 m of tests/shop.rocketflight.test.ts for the sums.
+- That the rocket launches on the way back is what shows it was not remembered as lit: the shop's memory of a
+  lit thing is not read by the row.
+
+**No bar moves and none is new.** The old words of rows 1 and 2 asked the launch at the place and no tick under.
+The new words keep "no tick under" for the launch that is let, and add the first half; nothing the old words
+asked of a flight is dropped. FLAME_REACH_M is the shop's own number, read and not set.
+
+**Red before, green after.** On the unmended tree (ee40bab0) all three are forecast to fail in their first
+half: the launch is heard on the first step the rocket is in the flame at the place. They are run there first
+and what fails is mailed before the mend. After the mend all three are forecast to pass.
+
+**Why the wrist is stopped (MEASURED by a scratch night on a copy of the tree outside it, with the two files of
+rule 2 as I mean to write them; not the tree, not a row).** Left to go on to the flame, the rocket of the third
+place rises as it nears the lighter: on its first step in the flame it is at (0.522, 0.760, 0.633), where the
+flight would have 9 ticks under, and eight steps later at (0.568, 0.772, 0.656), where its skin is at the
+rail's top and the flight would have none; it launched there, inside the stay. Stopped on the first step, all
+three places hold the start that was measured red: (0.322, 0.240, 0.783), (0.022, 0.890, 1.483) and
+(0.522, 0.760, 0.633), with 35, 23 and 9 ticks under on each step of the stay the scratch printed (its first
+four and every tenth); on the way back the launches
+came from (0.298, 0.775, 0.427), (0.070, 0.882, 1.248) and (0.446, 0.773, 0.496), none with a tick under. In
+all three the pose the guard was asked of on the launch's step was equal, number for number, to the pose in the
+shop's word. These are a scratch's numbers; the rows' own are read when the rows are run.
