@@ -4454,3 +4454,37 @@ and once on the road, the rows that turn named one by one. One process at a time
   again).
 - R6. Both together: as road (a), with road (b)'s turned rows.
 - R7. At 120 (not a player's rate) road (a) has the right hand held for seed 1987.
+
+## 83. The lead's B6147 (2) and (3): two prints in words, with their forecast, before their first run (3:38 AM MT)
+
+No row, no bar. Both outside the tree, read-only.
+
+**Print G, the player's own glass** (B6147 (2); `npx tsx /tmp/fg/lv/cfg/glass.mts`): my own 180 starts (90
+seeds by 2 hands, 60 ticks a second, night.later; not the seam row's) for each of the five pinched orders
+(bottle rocket, dice, darts, quarters, flare), on two trees: 1c6baf8b as it stands and road (a) (aa4fa84f).
+For each start: how far the thing glass.You lies, along the felt, from where it lay when the take was
+asked, at the most, on any tick from the asking to the tick the hold is given (to the end of the 2.5
+seconds where no hold is given). One line of sums for each order and tree: in how many of 180 the glass
+moves more than 1 mm, by hand, and the most in mm. A start with no glass.You is said and counted apart.
+
+**Print L, the lines' ticks** (B6147 (3); `npx tsx /tmp/fg/lv/cfg/lines.mts`): on three trees (1c6baf8b,
+road (a) at aa4fa84f, both roads at d82ec8e5), for four seeds, a whole night of the made-up player by
+scripted hands; each time the night's count of lines (world.talk.said) goes up, the tick and the ids of the
+lines being said; and one sum over both wrists' places on every tick. The three prints are compared line
+for line. **A default I take**: the lead's mail does not give the four seeds or the night; I take the
+hands' own four, 1987, 2, 5 and 9, on the preset hand.whole for 9,300 ticks, as tests/hands.keepoff.test.ts
+lines 25 and 26 have them. If the hands' builder named others, the print is run again on those.
+
+**Forecast** (STATED, low trust), red first:
+
+- G1. On 1c6baf8b the right hand moves the player's glass more than 1 mm in at least 20 of 90 rocket
+  starts; the left hand in 0 of 90. The most is over 50 mm.
+- G2. The darts and the flare read like the rocket for the right hand (they lie near it); the dice and the
+  quarters under 10 of 90.
+- G3. Road (a) prints the same counts as 1c6baf8b or more, never fewer: it does nothing before the first
+  reach, and its second way runs over the glass's top.
+- L1. Road (a): the three prints are the same line for line on all four seeds, and the wrists' sum is the
+  same: in a whole hand of the made-up player no one-reach take finds its thing out of reach. If one does,
+  every line after it is later by 51 ticks, and I say which take.
+- L2. Both roads: the wrists' sum is the same as on 1c6baf8b, the hands being scripted; the lines' ticks the
+  same. What the table does with the things may differ and is not in this print.
