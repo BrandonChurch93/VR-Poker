@@ -494,3 +494,46 @@ run). Read against his records: each of the four records was
 first committed after 2c1ff4ebe (MEASURED now, git log
 --diff-filter=A and git merge-base --is-ancestor), so all four are
 of the second builder's time and none is his.
+## When the join last took each head file (2:50 PM MT, by git log, no run)
+
+MEASURED now by git log on origin/agent/whole-game-upper (0743e0b4e)
+for the two paths under public/assets/men/, times in MT:
+
+- donnie-head.film.glb: last changed by 3022cca13, Dec 7 3:43 PM
+  ("mouth: Donnie's second mouth for the join (the files of
+  ca0c64e49 of agent/mouth-inside on b9939e9f)"); before it
+  dbbcddf7d, Dec 7 4:48 AM.
+- donnie-head.rough.glb: last changed by 34b2992a2, Dec 8 2:13 AM
+  ("rough 0ede6f9a through this line's own mouth build").
+- The three upper lip commits on this branch: 52097c355 Dec 8
+  11:16 AM, 92beef09e Dec 8 12:51 PM, 47ee8bddd Dec 8 2:51 PM. All
+  three are after the join's last change of its film. 3e1e7bad7
+  (his, Dec 7 1:50 PM) is before it by the clock, and the join's
+  film still lacks its moves (MEASURED above; NOT_MET.md 403 names
+  it THE MOVER, STATED by the second mouth's builder).
+
+So by file and by log: the join's film has not changed since Dec 7
+3:43 PM MT. Read against his records: this is the join's log, not
+a record of his; NOT_MET.md 403 (the second builder's) already
+holds that the join's film is the fit of e5d84f06.
+
+## His records on the rough's tall ends (2:50 PM MT, by rg, no run)
+
+The ask: does a record of his name the height of the rough's
+opening's ends at the laugh (this paper: about 9.5 mm)?
+Method (MEASURED, rg -i over his 695 json and py files, the list
+being files first committed before 2c1ff4ebe): 117 hold "tall" or
+"height"; 24 of those hold "opening"; lines where the two stand
+within 40 characters and "rough", "corner" or "end" is in the line:
+2, both in mouth_corners.py (a tool that reads pictures, heights as
+a share of the eye distance; no number of the rough's ends).
+Of his 35 corner-named json and py files (nose, mustache and disc
+left out), 4 hold "tall" or "height": corner_points_onto_a_line.py
+(the film's spike, "some 6 px long and 2 to 3 px tall"),
+corner_shade.py, mouth_corners.py, and one fleck record of two
+rough trials; none gives the rough's ends' height in mm.
+So: no record of his that this search reaches names it. The search
+is by words alone; a record that holds it under other words is not
+ruled out (UNKNOWN). His many rough corner trials (r1 to r14, w1 to
+w4, c1 to c7; "not landed") count px and rows at the corner, on
+older rough files; not opened one by one (NOT READ but for four).
