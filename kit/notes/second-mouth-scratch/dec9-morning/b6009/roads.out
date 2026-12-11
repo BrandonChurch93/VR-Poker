@@ -1,0 +1,136 @@
+the head draw holds: COLOR_0, NORMAL, POSITION, TEXCOORD_0, _FLOW, _FLOWG, _PART
+the piece's own part-5 points: 43; their colour in the file against the npz's, greatest difference 0.2050 (0 when the pairing holds and no step paints them after)
+the picture's left corner: point 2808 at px 759.0, 547.0; the box x 756 to 765, y 546 to 551
+
+THE MAP, x 737 to 793 (left to right), y 531 to 573 (top to bottom); the box's px stand between | and |
+  531 .........................................................
+  532 .........................................................
+  533 .........................................................
+  534 .........................................................
+  535 .........................................BBBBBBBBBBBBBBBB
+  536 ..................................AAAABBBBBBBBBBBBBBBBBBB
+  537 ...............................AAAAAAAABBBBBBBBBBBBBBBBBB
+  538 ............................AAAAAAAAAAAABBBBBBBBBBBBBBBBB
+  539 ..........................AAAAAAAAAAAAAABBBBBBBBBBBBBBBBB
+  540 .........................AAAAAAAAAAAAAAAABBBBBBBBBBBBBBBB
+  541 ........................GAAAAAAAAAAAAAAAAABBBBBBBBBBBBBBB
+  542 ........................AAAAAAAAAAAAAAAAAABBBBBBBBBBBBBBB
+  543 ........................AAAAAAAAAAAAAAAAAAABBBBBBBBBBBBBB
+  544 ........................AAAAAAAAAAAAAAAAAAAABBBBBBBBBBBBB
+  545 ........................AAAAAAAAAAAAAAAAAAAABBBBBBBBBBBBB
+  546 ...................|......AAAA|AAAAAAAAAAAAAAAABBBBBBBBBBBB
+  547 ...................|......AAAA|AAAAAAAAAAAAAAAAABBBBBBBBBBB
+  548 ...................|......AAAA|AAAAAAAAAAAAAAAAABBBBBBBBBBB
+  549 ...................|.......AAA|AAAAAAAAAAAAAAAAAABBBBBBBBBB
+  550 ...................|.......AAA|AAAAAAAAAAAAAAAAAAABBBBBBBBB
+  551 ...................|........CA|AAAAAAAAAAAAAAAAAAABBBBBBBBD
+  552 ...........................CCCCAAAAAAAAAAAAAAAAAABBBBBBBD
+  553 ............................CCCCCAAAAAAAAAAAAAAAAABBBBBBD
+  554 .............................CCCCCCCAAAAAAAAAAAAAABBBBBBD
+  555 ..............................CCCCCCCCCAAAAAAAAAAAABBBBBD
+  556 ..............................CCCCCCCCCCCAAAAAAAAAAABBBBD
+  557 ................................CCCCCCCCCCCCAAAAAAAABBBDD
+  558 .................................CCCCCCCCCCCCCCAAAAAABBDD
+  559 ..................................CCCCCCCCCCCCCCCAAAAABDD
+  560 ....................................CCCCCCCCCCCCCCCCAABDD
+  561 .....................................CCCCCCCCCCCCCCCCCCEE
+  562 .......................................CCCCCCCCCCCCCCCCEE
+  563 ........................................CCCCCCCCCCCCCCCEE
+  564 ..........................................CCCCCCCCCCCCCCE
+  565 ...........................................CCCCCCCCCCCCCE
+  566 ............................................CCCCCCCCCCCCE
+  567 ..............................................CCCCCCCCCCE
+  568 ...............................................FCCCCCCCCC
+  569 ................................................FCCCCCCCC
+  570 ..................................................FCCCCCC
+  571 ...................................................FCCCCC
+  572 ....................................................FFCCC
+  573 ......................................................FCC
+
+Lum over 10 (one sign a px, 0 to 9, + for 100 and over), the same window
+  531 ++++831111111111111110129++++9999999999999988888888888888
+  532 ++++7211111111111112228+++++99999999999998888888877777777
+  533 ++++52111111111110357+++++9999999999998888877777777776666
+  534 ++++31111111111112799+++999999999999988887777666655555666
+  535 +++931111111111116++999999999988877767+++++++++++++++++++
+  536 +++82111111111113+++999998888878742235+++++++++++++++++++
+  537 +++72111111111119+++998988777522333335+++++++++++++++++++
+  538 +++7211111111112++++999887641333333335+++++++++++++++++++
+  539 +++621111111112+++++999873133333333336+++++++++++++++++++
+  540 +++621111111112+++++998833333333333336++8++++++++++++++++
+  541 +++521111111114+++++998683333333333335++7++++++++++++++++
+  542 +++421111111117++++++99+53333333333335+++9+++++++++++++++
+  543 +++421111111129+++++++8833333333333335+++++++9+++++++++++
+  544 +++42111111111+++++++++9333333333333339++++++8+++++++++++
+  545 +++42111111112+++++++8++73333333333333322222269++++++++++
+  546 +++42111111113+++++++++86333333333333332222222222544444++
+  547 ++953111111115++++++++++93333333333333322222222222222222+
+  548 ++754111111118+++++++++++53333333333332322222222222222222
+  549 +++2631111112++++++++++++73333333333332222222222222222222
+  550 +++3421111112+++++++++++++3333333333332222222222222222222
+  551 +++6321111113++++++++++++++333333333333222222222222222222
+  552 ++++331111114+++++++++++++++33333333333222222222222222222
+  553 ++++44211112++++++++++++++++43333333332222222222222222222
+  554 ++++95311114+++++++++++++++++3333333322222222222222222222
+  555 +++++6411128++++++++++++++++++333333332222222222222222222
+  556 +++++952114++++++++++++++++++++33333332222222222222222222
+  557 ++++++73236+++++++++++++++++++++3333333222222222222222222
+  558 +++++++546++++++++++++++++++++++++33333222222222222222222
+  559 +++++++98++++++++++++++++++++++++++3333322222222222222222
+  560 ++++++++++++++++++++++++++++++++++++333333332222222222222
+  561 ++++++++++++++++++++++++++++++++++++++3333332222222222222
+  562 +++++++++++++++++++++++++++++++++++++++333332222222222222
+  563 +++++++++++++++++++++++++++++++++++++++++3333222222222222
+  564 ++++++++++++++++++++++++++++++++++++++++++333222222222222
+  565 ++++++++++++++++++++++++++++++++++++++++++++3222222222222
+  566 ++++++++++++++++++++++++++++++++++++++++++++9222222222222
+  567 ++++++++++++++++++++++++++++++++++++++++++++++22222222222
+  568 ++++++++++++++++++++++++++++++++++++++++++++++++222222222
+  569 +++++++++++++++++++++++++++++++++++++++++++++++++22222222
+  570 ++++++++++++++++++++++++++++++++++++++++++++++++++2222222
+  571 ++++++++++++++++++++++++++++++++++++++++++++++++++++22222
+  572 +++++++++++++++++++++++++++++++++++++++++++++++++++++2222
+  573 ++++++++++++++++++++++++++++++++++++++++++++++++++++++222
+
+THE PIECE'S TRIANGLES in the window, most px first
+  A triangle 11761 (hollow, the piece's own): 366 px, under Lum 40: 328, Lum 18.3 to 189.5; points 6727 (ring 2, turn 0.43, colour 0.0487 0.0083 0.0091); 6728 (ring 2, turn 0.50, colour 0.0487 0.0083 0.0091); 6742 (ring 3, turn 0.50, colour 0.0290 0.0038 0.0091)
+  B triangle 11762 (hollow, the piece's own): 269 px, under Lum 40: 88, Lum 27.0 to 221.8; points 6727 (ring 2, turn 0.43, colour 0.0487 0.0083 0.0091); 6742 (ring 3, turn 0.50, colour 0.0290 0.0038 0.0091); 6741 (ring 3, turn 0.43, colour 0.0290 0.0038 0.0091)
+  C triangle 11764 (hollow, the piece's own): 225 px, under Lum 40: 216, Lum 27.9 to 142.9; points 6728 (ring 2, turn 0.50, colour 0.0487 0.0083 0.0091); 6743 (ring 3, turn 0.57, colour 0.0290 0.0038 0.0091); 6742 (ring 3, turn 0.50, colour 0.0290 0.0038 0.0091)
+  D triangle 11783 (hollow, the piece's own): 14 px, under Lum 40: 14, Lum 27.0 to 27.9; points 6741 (ring 3, turn 0.43, colour 0.0290 0.0038 0.0091); 6742 (ring 3, turn 0.50, colour 0.0290 0.0038 0.0091); 6749 (ring 4, turn 0.00, colour 0.0290 0.0038 0.0091)
+  E triangle 11784 (hollow, the piece's own): 10 px, under Lum 40: 10, Lum 27.9 to 28.2; points 6742 (ring 3, turn 0.50, colour 0.0290 0.0038 0.0091); 6743 (ring 3, turn 0.57, colour 0.0290 0.0038 0.0091); 6749 (ring 4, turn 0.00, colour 0.0290 0.0038 0.0091)
+  F triangle 11763 (hollow, the piece's own): 7 px, under Lum 40: 3, Lum 29.4 to 143.7; points 6728 (ring 2, turn 0.50, colour 0.0487 0.0083 0.0091); 6729 (ring 2, turn 0.57, colour 0.0487 0.0083 0.0091); 6743 (ring 3, turn 0.57, colour 0.0290 0.0038 0.0091)
+  G triangle 11811 (hollow, the band (2 corners on a copy)): 1 px, under Lum 40: 0, Lum 81.8 to 81.8; points 6784 (ring none, turn none, colour 0.2322 0.0493 0.0491, a copy); 6783 (ring none, turn none, colour 0.2322 0.0493 0.0491, a copy); 6713 (ring 1, turn 0.43, colour 0.0600 0.0105 0.0106)
+
+THE PIT: 19 px of the piece under Lum 40 in the box, Lum 31.5 to 31.8; their triangles [11761, 11764]; their points [6727, 6728, 6742, 6743]
+   px 762,546: R G B (66, 23, 17), Lum 31.7, triangle 11761
+   px 763,546: R G B (66, 23, 18), Lum 31.8, triangle 11761
+   px 764,546: R G B (66, 23, 17), Lum 31.7, triangle 11761
+   px 764,551: R G B (66, 23, 18), Lum 31.8, triangle 11764
+   px 765,551: R G B (65, 23, 18), Lum 31.6, triangle 11761
+
+THE PIT'S POINTS
+  point 6727 (ring 2, turn 0.43, colour 0.0487 0.0083 0.0091): rest place -41.57 -72.13 -11.30 mm, normal 0.00 0.45 0.89, px at the hold 761.0, 515.0, 1.1724 m from the eye; in 6 triangles: 11731[6712,6713,6727] 11732[6712,6727,6726] 11734[6713,6728,6727] 11759[6726,6727,6741] 11761[6727,6728,6742] 11762[6727,6742,6741]
+  point 6728 (ring 2, turn 0.50, colour 0.0487 0.0083 0.0091): rest place -44.37 -90.30 -11.30 mm, normal 0.00 0.45 0.89, px at the hold 749.4, 545.8, 1.1784 m from the eye; in 6 triangles: 11733[6713,6714,6728] 11734[6713,6728,6727] 11736[6714,6729,6728] 11761[6727,6728,6742] 11763[6728,6729,6743] 11764[6728,6743,6742]
+  point 6742 (ring 3, turn 0.50, colour 0.0290 0.0038 0.0091): rest place -27.50 -90.30 -23.70 mm, normal 0.00 0.45 0.89, px at the hold 791.9, 561.5, 1.1848 m from the eye; in 5 triangles: 11761[6727,6728,6742] 11762[6727,6742,6741] 11764[6728,6743,6742] 11783[6741,6742,6749] 11784[6742,6743,6749]
+  point 6743 (ring 3, turn 0.57, colour 0.0290 0.0038 0.0091): rest place -25.01 -101.42 -22.78 mm, normal 0.00 0.45 0.89, px at the hold 795.4, 575.5, 1.1830 m from the eye; in 5 triangles: 11763[6728,6729,6743] 11764[6728,6743,6742] 11766[6729,6744,6743] 11784[6742,6743,6749] 11785[6743,6744,6749]
+
+THE LINE OF SIGHT at pit px' middles (first, middle and last pit px): every triangle met, nearest first
+  px 762,546 (Lum 31.7):
+     1.1794 m, triangle 11761 (hollow, the piece's own), faces the eye; points 6727 (ring 2, turn 0.43, colour 0.0487 0.0083 0.0091); 6728 (ring 2, turn 0.50, colour 0.0487 0.0083 0.0091); 6742 (ring 3, turn 0.50, colour 0.0290 0.0038 0.0091)
+     1.3301 m, triangle 4976 (skin), turned away; points 1003 (ring none, turn none, colour 1.0000 1.0000 1.0000); 1120 (ring none, turn none, colour 1.0000 1.0000 1.0000); 1121 (ring none, turn none, colour 1.0000 1.0000 1.0000)
+     1.3995 m, triangle 9405 (part 6, the piece's own), turned away; points 3947 (ring none, turn none, colour 1.0000 1.0000 1.0000); 3965 (ring none, turn none, colour 1.0000 1.0000 1.0000); 3992 (ring none, turn none, colour 1.0000 1.0000 1.0000)
+  px 764,548 (Lum 31.7):
+     1.1800 m, triangle 11761 (hollow, the piece's own), faces the eye; points 6727 (ring 2, turn 0.43, colour 0.0487 0.0083 0.0091); 6728 (ring 2, turn 0.50, colour 0.0487 0.0083 0.0091); 6742 (ring 3, turn 0.50, colour 0.0290 0.0038 0.0091)
+     1.3307 m, triangle 4976 (skin), turned away; points 1003 (ring none, turn none, colour 1.0000 1.0000 1.0000); 1120 (ring none, turn none, colour 1.0000 1.0000 1.0000); 1121 (ring none, turn none, colour 1.0000 1.0000 1.0000)
+     1.4010 m, triangle 9465 (part 6, the piece's own), turned away; points 3992 (ring none, turn none, colour 1.0000 1.0000 1.0000); 4017 (ring none, turn none, colour 1.0000 1.0000 1.0000); 3985 (ring none, turn none, colour 1.0000 1.0000 1.0000)
+  px 765,551 (Lum 31.6):
+     1.1808 m, triangle 11761 (hollow, the piece's own), faces the eye; points 6727 (ring 2, turn 0.43, colour 0.0487 0.0083 0.0091); 6728 (ring 2, turn 0.50, colour 0.0487 0.0083 0.0091); 6742 (ring 3, turn 0.50, colour 0.0290 0.0038 0.0091)
+     1.3304 m, triangle 4976 (skin), turned away; points 1003 (ring none, turn none, colour 1.0000 1.0000 1.0000); 1120 (ring none, turn none, colour 1.0000 1.0000 1.0000); 1121 (ring none, turn none, colour 1.0000 1.0000 1.0000)
+     1.4016 m, triangle 9465 (part 6, the piece's own), turned away; points 3992 (ring none, turn none, colour 1.0000 1.0000 1.0000); 4017 (ring none, turn none, colour 1.0000 1.0000 1.0000); 3985 (ring none, turn none, colour 1.0000 1.0000 1.0000)
+
+THE COLOUR ROAD WITH NO CUT, reckoned (no draw). The window's px on the piece, each at its middle: its weight on the lifted points
+  lifting all the pit's points: the pit px' weights 1.00 to 1.00; the lift that brings each to Lum 40: 8.5 Lum at a full weight; px that then rise by more than Lum 8: in all 642, in the box 20, outside 622 (R2: outside no more than 30, in all no more than 60); px over R9's ceiling 49.9: 0 (most 40.4); px on the window's edge that rise: 42
+  lifting point 6727 alone: the pit px' weights 0.00 to 0.15; the lift that brings each to Lum 40: 8219200000.0 Lum at a full weight; px that then rise by more than Lum 8: in all 635, in the box 19, outside 616 (R2: outside no more than 30, in all no more than 60); px over R9's ceiling 49.9: 416 (most 4266049868.3); px on the window's edge that rise: 16
+  lifting point 6728 alone: the pit px' weights 0.51 to 0.66; the lift that brings each to Lum 40: 16.6 Lum at a full weight; px that then rise by more than Lum 8: in all 84, in the box 20, outside 64 (R2: outside no more than 30, in all no more than 60); px over R9's ceiling 49.9: 0 (most 42.6); px on the window's edge that rise: 9
+  lifting point 6742 alone: the pit px' weights 0.28 to 0.38; the lift that brings each to Lum 40: 30.0 Lum at a full weight; px that then rise by more than Lum 8: in all 769, in the box 20, outside 749 (R2: outside no more than 30, in all no more than 60); px over R9's ceiling 49.9: 162 (most 57.5); px on the window's edge that rise: 41
+  lifting point 6743 alone: the pit px' weights 0.00 to 0.01; the lift that brings each to Lum 40: 8504000000.0 Lum at a full weight; px that then rise by more than Lum 8: in all 242, in the box 1, outside 241 (R2: outside no more than 30, in all no more than 60); px over R9's ceiling 49.9: 229 (most 7878455735.8); px on the window's edge that rise: 16
