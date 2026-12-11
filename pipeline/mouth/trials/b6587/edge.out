@@ -1,0 +1,101 @@
+edge_b6587.py | the head: 7,439 rows, 12,646 triangles, 22 shapes with a weight, the instant frame 46 tick 92 (b6374) and the weights and matrixWorld of b6537's probe
+edge_b6587.py | the whole head: 6,598 rest places for 7,439 rows; 677 places hold more than one row (1,518 rows); in 2 of those places the rows carry moves that differ at this instant by more than 0.000001 mm, the greatest 4.1186 mm
+edge_b6587.py | the whole head, places told apart only to 0.1 mm: 6,596 (the file's own numbers give 6,598)
+edge_b6587.py | CELL 1: c2_seat_r20 px (504, 545), the paint's lining. The eye [0.1471, 1.2, 0.7645] is MADE from setCamera's arguments, not read from the page; every px number below rests on it.
+edge_b6587.py |   the lay's first face over 64 x 64 lines of the px: triangle 3990 (skin) 3,721 cells, triangle 3989 (skin) 375 cells; at the px's middle: triangle 3990 (skin)
+edge_b6587.py |   the nearest skin edge of the lay: rows 1755 and 1744 of triangle 3990, 0.401 px from the px's middle; from the px's square the nearest edge of the triangles on it is 0.000 px (0 means an edge crosses the px)
+edge_b6587.py |   0.401 px is nearer an edge than the 1.21 px by which the lay misses the draw at the 95th in c3: this cell is not told apart from an edge px. (This cell's own view misses by 1.00 px at the 95th, B6510 (1): nearer than that as well.)
+edge_b6587.py |   how the nearest edge's two triangles meet: both corners shared by row
+edge_b6587.py |   the front triangle 3990 (skin), its corners:
+edge_b6587.py |     row 1755: skin, rest (-36.688, -117.169, 43.113) mm, move (-13.354, -2.084, -25.285) mm, px (506.452, 548.251) by the made eye; other rows at its rest place: none
+edge_b6587.py |     row 1744: skin, rest (-39.505, -112.044, 39.481) mm, move (-16.068, 2.349, -27.576) mm, px (502.871, 541.666) by the made eye; other rows at its rest place: none
+edge_b6587.py |     row 6795: skin, rest (-41.800, -117.330, 36.570) mm, move (-14.931, 3.609, -29.476) mm, px (502.225, 544.366) by the made eye; other rows at its rest place: row 1751 (skin), its move differs by 0.0000 mm, 0.0000 px apart
+edge_b6587.py |   edge rows 1755 and 1744 (0.401 px from the middle, 7.496 px long): both corners shared by row
+edge_b6587.py |     neighbour by row: triangle 3989 (skin), rows [1755, 1750, 1744]; its third corner: row 1750: skin, rest (-35.750, -115.801, 45.834) mm, move (-13.087, -3.388, -23.667) mm, px (507.159, 548.260) by the made eye; other rows at its rest place: none
+edge_b6587.py |   edge rows 1744 and 6795 (2.542 px from the middle, 2.776 px long): both corners shared by row
+edge_b6587.py |     neighbour by row: triangle 3988 (skin), rows [1744, 6793, 6795]; its third corner: row 6793: skin, rest (-43.350, -112.051, 33.080) mm, move (-17.186, 7.217, -31.974) mm, px (499.865, 538.318) by the made eye; other rows at its rest place: row 1773 (skin), its move differs by 0.0000 mm, 0.0000 px apart
+edge_b6587.py |   edge rows 6795 and 1755 (0.704 px from the middle, 5.741 px long): both corners shared by row
+edge_b6587.py |     neighbour by row: triangle 1554 (skin), rows [6795, 6797, 1755]; its third corner: row 6797: skin, rest (-39.095, -119.190, 39.241) mm, move (-13.789, 0.581, -27.395) mm, px (504.683, 547.738) by the made eye; other rows at its rest place: row 1758 (skin), its move differs by 0.0000 mm, 0.0000 px apart
+edge_b6587.py | CELL 2: c3_seat_l20 px (497, 527), the paint's lining. The eye [-0.1471, 1.2, 1.0355] is MADE from setCamera's arguments, not read from the page; every px number below rests on it.
+edge_b6587.py |   the lay's first face over 64 x 64 lines of the px: triangle 1535 (skin) 2,343 cells, triangle 3985 (skin) 1,676 cells, triangle 1527 (skin) 42 cells, triangle 4037 (skin) 20 cells, triangle 1537 (skin) 12 cells, triangle 1528 (skin) 2 cells, triangle 4036 (skin) 1 cells; at the px's middle: triangle 1535 (skin)
+edge_b6587.py |   the nearest skin edge of the lay: rows 68 and 1712 of triangle 1535, 0.070 px from the px's middle; from the px's square the nearest edge of the triangles on it is 0.000 px (0 means an edge crosses the px)
+edge_b6587.py |   0.070 px is nearer an edge than the 1.21 px by which the lay misses the draw at the 95th in c3: this cell is not told apart from an edge px.
+edge_b6587.py |   how the nearest edge's two triangles meet: both corners shared by row
+edge_b6587.py |   the front triangle 1535 (skin), its corners:
+edge_b6587.py |     row 1712: skin, rest (-45.391, -107.319, 31.373) mm, move (-21.236, 16.971, -33.153) mm, px (497.111, 527.981) by the made eye; other rows at its rest place: row 6862 (skin), its move differs by 0.0000 mm, 0.0000 px apart
+edge_b6587.py |     row 1716: skin, rest (-39.135, -103.319, 45.017) mm, move (-16.658, 12.692, -22.944) mm, px (509.253, 528.177) by the made eye; other rows at its rest place: none
+edge_b6587.py |     row 68: skin, rest (-48.127, -101.986, 34.001) mm, move (-17.734, 15.808, -29.395) mm, px (498.954, 525.081) by the made eye; other rows at its rest place: none
+edge_b6587.py |   edge rows 1712 and 1716 (0.487 px from the middle, 12.143 px long): both corners shared by row
+edge_b6587.py |     neighbour by row: triangle 1531 (skin), rows [1710, 1716, 1712]; its third corner: row 1710: skin, rest (-37.818, -107.790, 41.179) mm, move (-19.254, 17.677, -25.810) mm, px (506.971, 527.839) by the made eye; other rows at its rest place: row 6857 (skin), its move differs by 0.0000 mm, 0.0000 px apart; row 7333 (skin), its move differs by 0.0000 mm, 0.0000 px apart
+edge_b6587.py |   edge rows 1716 and 68 (2.823 px from the middle, 10.755 px long): both corners shared by row
+edge_b6587.py |     neighbour by row: triangle 1540 (skin), rows [67, 68, 1716]; its third corner: row 67: skin, rest (-43.842, -101.234, 39.526) mm, move (-17.282, 13.437, -25.114) mm, px (504.108, 526.189) by the made eye; other rows at its rest place: none
+edge_b6587.py |   edge rows 68 and 1712 (0.070 px from the middle, 3.436 px long): both corners shared by row
+edge_b6587.py |     neighbour by row: triangle 3985 (skin), rows [68, 6782, 1712]; its third corner: row 6782: skin, rest (-52.022, -104.544, 28.044) mm, move (-17.132, 17.248, -33.223) mm, px (494.795, 525.880) by the made eye; other rows at its rest place: row 69 (skin), its move differs by 0.0000 mm, 0.0000 px apart
+edge_b6587.py | CELL 3: c3_seat_l20 px (502, 562), the paint's lining. The eye [-0.1471, 1.2, 1.0355] is MADE from setCamera's arguments, not read from the page; every px number below rests on it.
+edge_b6587.py |   the lay's first face over 64 x 64 lines of the px: triangle 2556 (skin) 3,772 cells, triangle 2496 (skin) 324 cells; at the px's middle: triangle 2556 (skin)
+edge_b6587.py |   the nearest skin edge of the lay: rows 122 and 120 of triangle 2556, 0.426 px from the px's middle; from the px's square the nearest edge of the triangles on it is 0.000 px (0 means an edge crosses the px)
+edge_b6587.py |   0.426 px is nearer an edge than the 1.21 px by which the lay misses the draw at the 95th in c3: this cell is not told apart from an edge px.
+edge_b6587.py |   how the nearest edge's two triangles meet: both corners shared by row
+edge_b6587.py |   the front triangle 2556 (skin), its corners:
+edge_b6587.py |     row 166: skin, rest (-50.441, -140.880, 22.805) mm, move (-5.580, 0.935, -16.378) mm, px (505.330, 562.208) by the made eye; other rows at its rest place: none
+edge_b6587.py |     row 122: skin, rest (-59.127, -140.989, 9.668) mm, move (-4.143, 4.413, -13.612) mm, px (498.467, 559.656) by the made eye; other rows at its rest place: none
+edge_b6587.py |     row 120: skin, rest (-51.810, -144.412, 18.992) mm, move (-4.790, 0.768, -14.819) mm, px (504.446, 564.698) by the made eye; other rows at its rest place: none
+edge_b6587.py |   edge rows 166 and 122 (1.260 px from the middle, 7.322 px long): both corners shared by row
+edge_b6587.py |     neighbour by row: triangle 2548 (skin), rows [87, 122, 166]; its third corner: row 87: skin, rest (-54.741, -130.037, 22.063) mm, move (-6.990, 6.440, -20.764) mm, px (500.661, 550.857) by the made eye; other rows at its rest place: none
+edge_b6587.py |   edge rows 122 and 120 (0.426 px from the middle, 7.821 px long): both corners shared by row
+edge_b6587.py |     neighbour by row: triangle 2496 (skin), rows [117, 120, 122]; its third corner: row 117: skin, rest (-56.642, -149.234, 9.807) mm, move (-3.651, 1.422, -12.390) mm, px (500.594, 567.377) by the made eye; other rows at its rest place: none
+edge_b6587.py |   edge rows 120 and 166 (2.569 px from the middle, 2.642 px long): both corners shared by row
+edge_b6587.py |     neighbour by row: triangle 494 (skin), rows [166, 120, 167]; its third corner: row 167: skin, rest (-43.881, -144.793, 31.254) mm, move (-5.631, -2.845, -16.229) mm, px (511.372, 567.741) by the made eye; other rows at its rest place: none
+edge_b6587.py | CELL 4: c3_seat_l20 px (528, 556), the paint's lower teeth. The eye [-0.1471, 1.2, 1.0355] is MADE from setCamera's arguments, not read from the page; every px number below rests on it.
+edge_b6587.py |   the lay's first face over 64 x 64 lines of the px: triangle 1559 (skin) 4,096 cells; at the px's middle: triangle 1559 (skin)
+edge_b6587.py |   the nearest skin edge of the lay: rows 1784 and 1757 of triangle 1559, 0.696 px from the px's middle; from the px's square the nearest edge of the triangles on it is 0.042 px (0 means an edge crosses the px)
+edge_b6587.py |   0.696 px is nearer an edge than the 1.21 px by which the lay misses the draw at the 95th in c3: this cell is not told apart from an edge px.
+edge_b6587.py |   how the nearest edge's two triangles meet: both corners shared by row
+edge_b6587.py |   the front triangle 1559 (skin), its corners:
+edge_b6587.py |     row 1757: skin, rest (-29.542, -116.797, 52.440) mm, move (-10.354, -9.047, -19.698) mm, px (521.848, 552.976) by the made eye; other rows at its rest place: none
+edge_b6587.py |     row 1785: skin, rest (-22.612, -118.754, 56.123) mm, move (-8.322, -13.705, -18.015) mm, px (528.961, 557.736) by the made eye; other rows at its rest place: none
+edge_b6587.py |     row 1784: skin, rest (-22.177, -115.678, 58.483) mm, move (-8.333, -14.766, -17.064) mm, px (530.038, 556.387) by the made eye; other rows at its rest place: none
+edge_b6587.py |   edge rows 1757 and 1785 (0.771 px from the middle, 8.559 px long): both corners shared by row
+edge_b6587.py |     neighbour by row: triangle 4014 (skin), rows [1786, 1785, 1757]; its third corner: row 1786: skin, rest (-22.563, -122.288, 53.298) mm, move (-8.167, -12.253, -18.919) mm, px (528.206, 559.118) by the made eye; other rows at its rest place: none
+edge_b6587.py |   edge rows 1785 and 1784 (1.131 px from the middle, 1.726 px long): both corners shared by row
+edge_b6587.py |     neighbour by row: triangle 4006 (skin), rows [1784, 1785, 1792]; its third corner: row 1792: skin, rest (-14.861, -120.211, 58.113) mm, move (-5.980, -18.012, -16.806) mm, px (536.331, 561.866) by the made eye; other rows at its rest place: none
+edge_b6587.py |   edge rows 1784 and 1757 (0.696 px from the middle, 8.872 px long): both corners shared by row
+edge_b6587.py |     neighbour by row: triangle 4011 (skin), rows [1761, 1757, 1784]; its third corner: row 1761: skin, rest (-25.219, -109.752, 56.910) mm, move (-9.759, -11.117, -17.671) mm, px (526.651, 549.600) by the made eye; other rows at its rest place: none
+edge_b6587.py | CELL 5: c3_seat_l20 px (529, 526), the paint's upper teeth, outside the count rule. The eye [-0.1471, 1.2, 1.0355] is MADE from setCamera's arguments, not read from the page; every px number below rests on it.
+edge_b6587.py |   the lay's first face over 64 x 64 lines of the px: triangle 2554 (skin) 4,096 cells; at the px's middle: triangle 2554 (skin)
+edge_b6587.py |   the nearest skin edge of the lay: rows 49 and 75 of triangle 2554, 0.747 px from the px's middle; from the px's square the nearest edge of the triangles on it is 0.055 px (0 means an edge crosses the px)
+edge_b6587.py |   0.747 px is nearer an edge than the 1.21 px by which the lay misses the draw at the 95th in c3: this cell is not told apart from an edge px.
+edge_b6587.py |   how the nearest edge's two triangles meet: both corners shared by row
+edge_b6587.py |   the front triangle 2554 (skin), its corners:
+edge_b6587.py |     row 59: skin, rest (-17.046, -89.849, 63.327) mm, move (-6.259, 0.490, -8.879) mm, px (538.334, 527.491) by the made eye; other rows at its rest place: none
+edge_b6587.py |     row 49: skin, rest (-23.896, -86.214, 57.329) mm, move (-7.765, 3.939, -9.341) mm, px (531.269, 522.414) by the made eye; other rows at its rest place: none
+edge_b6587.py |     row 75: skin, rest (-28.365, -96.969, 56.894) mm, move (-10.775, 0.996, -13.809) mm, px (525.001, 532.041) by the made eye; other rows at its rest place: none
+edge_b6587.py |   edge rows 59 and 49 (4.351 px from the middle, 8.700 px long): both corners shared by row
+edge_b6587.py |     neighbour by row: triangle 755 (skin), rows [754, 49, 59]; its third corner: row 754: skin, rest (-18.875, -81.666, 59.527) mm, move (-6.004, 4.540, -6.798) mm, px (536.978, 518.806) by the made eye; other rows at its rest place: none
+edge_b6587.py |   edge rows 49 and 75 (0.747 px from the middle, 11.488 px long): both corners shared by row
+edge_b6587.py |     neighbour by row: triangle 2560 (skin), rows [50, 75, 49]; its third corner: row 50: skin, rest (-35.310, -90.344, 47.319) mm, move (-11.223, 5.300, -14.293) mm, px (517.874, 524.308) by the made eye; other rows at its rest place: none
+edge_b6587.py |   edge rows 75 and 59 (3.791 px from the middle, 14.088 px long): both corners shared by row
+edge_b6587.py |     neighbour by row: triangle 2555 (skin), rows [59, 75, 1743]; its third corner: row 1743: skin, rest (-21.878, -98.353, 61.644) mm, move (-9.047, 0.290, -11.536) mm, px (532.122, 533.596) by the made eye; other rows at its rest place: none
+edge_b6587.py | CELL 6: c4_draws_seat px (540, 566), the paint's lower teeth. The eye [0.0, 1.25, 0.898] is MADE from setCamera's arguments, not read from the page; every px number below rests on it.
+edge_b6587.py |   the lay's first face over 64 x 64 lines of the px: triangle 1566 (skin) 2,379 cells, triangle 4040 (skin) 1,356 cells, triangle 4031 (skin) 361 cells; at the px's middle: triangle 1566 (skin)
+edge_b6587.py |   the nearest skin edge of the lay: rows 1790 and 1695 of triangle 1566, 0.169 px from the px's middle; from the px's square the nearest edge of the triangles on it is 0.000 px (0 means an edge crosses the px)
+edge_b6587.py |   0.169 px is nearer an edge than the 1.21 px by which the lay misses the draw at the 95th in c3: this cell is not told apart from an edge px. (This cell's own view misses by 1.00 px at the 95th, B6510 (1): nearer than that as well.)
+edge_b6587.py |   how the nearest edge's two triangles meet: both corners shared by row
+edge_b6587.py |   the front triangle 1566 (skin), its corners:
+edge_b6587.py |     row 1695: skin, rest (-0.990, -128.611, 52.886) mm, move (-0.066, -14.704, -13.855) mm, px (544.424, 566.911) by the made eye; other rows at its rest place: none
+edge_b6587.py |     row 1769: skin, rest (-10.409, -123.536, 56.451) mm, move (-4.234, -16.852, -16.739) mm, px (535.046, 564.943) by the made eye; other rows at its rest place: none
+edge_b6587.py |     row 1790: skin, rest (-15.427, -130.644, 49.648) mm, move (-6.391, -11.651, -15.788) mm, px (529.331, 565.981) by the made eye; other rows at its rest place: none
+edge_b6587.py |   edge rows 1695 and 1769 (0.404 px from the middle, 9.582 px long): both corners shared by row
+edge_b6587.py |     neighbour by row: triangle 4031 (skin), rows [1769, 1695, 1690]; its third corner: row 1690: skin, rest (0.089, -124.431, 56.214) mm, move (0.600, -17.264, -15.683) mm, px (545.844, 565.848) by the made eye; other rows at its rest place: none
+edge_b6587.py |   edge rows 1769 and 1790 (5.672 px from the middle, 5.808 px long): both corners shared by row
+edge_b6587.py |     neighbour by row: triangle 1576 (skin), rows [1791, 1790, 1769]; its third corner: row 1791: skin, rest (-16.026, -123.478, 55.104) mm, move (-6.291, -15.264, -17.719) mm, px (529.409, 563.677) by the made eye; other rows at its rest place: none
+edge_b6587.py |   edge rows 1790 and 1695 (0.169 px from the middle, 15.122 px long): both corners shared by row
+edge_b6587.py |     neighbour by row: triangle 4040 (skin), rows [1790, 184, 1695]; its third corner: row 184: skin, rest (-2.982, -133.704, 49.802) mm, move (-1.171, -12.184, -13.118) mm, px (541.954, 568.600) by the made eye; other rows at its rest place: none
+edge_b6587.py | GROUND, c2_seat_r20 (made eye), px x 474 to 534, y 515 to 575: 2,602 px whose middle the lay gives to skin; 2,435 of them (93.6 per cent) lie nearer than 1.21 px to an edge of their own triangle; nearer than 0.5 px 66.4 per cent; the middle distance 0.316 px, the greatest 3.273 px
+edge_b6587.py | GROUND, c2_seat_r20: the 609 edges of the 336 skin triangles in front there meet: both corners shared by row: 559, by place alone: 50
+edge_b6587.py | GROUND, c3_seat_l20 (made eye), px x 467 to 559, y 496 to 592: 7,807 px whose middle the lay gives to skin; 7,092 of them (90.8 per cent) lie nearer than 1.21 px to an edge of their own triangle; nearer than 0.5 px 59.4 per cent; the middle distance 0.392 px, the greatest 3.565 px
+edge_b6587.py | GROUND, c3_seat_l20: the 1,274 edges of the 736 skin triangles in front there meet: both corners shared by row: 1,139, by place alone: 117, open: no other triangle on it: 18
+edge_b6587.py | GROUND, c4_draws_seat (made eye), px x 510 to 570, y 536 to 596: 2,775 px whose middle the lay gives to skin; 2,580 of them (93.0 per cent) lie nearer than 1.21 px to an edge of their own triangle; nearer than 0.5 px 59.1 per cent; the middle distance 0.395 px, the greatest 2.705 px
+edge_b6587.py | GROUND, c4_draws_seat: the 449 edges of the 253 skin triangles in front there meet: both corners shared by row: 406, by place alone: 43
+edge_b6587.py | THE COUNT, of six cells: nearer than 1.21 px to an edge (by the px's middle): 6; the nearest edge met by row: 6, by place alone: 0, at a corner lying on an edge: 0; cells whose front triangle has ANY edge met by place alone: 0, ANY edge at a corner lying on an edge: 0
+exit 0

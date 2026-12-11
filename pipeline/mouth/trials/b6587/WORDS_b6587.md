@@ -38,3 +38,7 @@ The reader is edge_b6587.py, pushed with these words before its run, sha256 6d4c
 
 It does not say why a part behind the skin is drawn in the six cells. It reads no drawn px. A cell within 1.21 px of an edge is not
 shown to be an edge px; it is only not told apart from one. The eye is made, not read.
+
+## Dated line, Dec 11, 4:46 PM MT (clock read)
+
+A second reader, twins_b6587.py (sha256 e4c55b44df528660d8e3dfca0814d973c7a21860dcc0ee2df59bbc175bb8dcc1), is pushed with RESULT_b6587.md before its run; its print is kept as twins.out. It lists the rest places whose rows carry moves that differ at frame 46 (edge.out counts 2). Forecast, weak: (w1) it finds 2 places; (w2) neither lies within 30 px of any of the six cells in its view (made eye).
