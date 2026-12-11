@@ -220,3 +220,20 @@ upper lids at the look down 2 and picture-right corner at the
 carried hold 1 (the reader took another text for their notes),
 eyes' discs 2 (the note is longer than the reader's 60 lines),
 upper lip keeps its height 2 (its middle was cut from my print).
+
+The 7 rows not read are read (12:31 PM MT; all sums mine; mailed at
+12:30 PM as 42, 16, 4, 2, 105 with 7 not read).
+- Upper lip keeps its height 2: "the shapes of the laugh draw the
+  band's lower edge up" (lines 1527 to 1529): names the file's
+  shapes. Named whose: 44.
+- Picture-right corner at the carried hold 1: "the line px are the
+  head's skin, not paler by the paint nor by COLOR_0; the points
+  there are lit by their normals at rest" (mine, of Dec 9): "the
+  head's skin": 3. The normals road stays closed.
+- Eyes' discs 2: "Read on the file alone: each eyeball's own
+  points and their colours"; no owner of a mend is said.
+- Upper lids at the look down 2: no note stands above the row;
+  its title: "the rough lid follows as the film lid does".
+As it stands: named 44; cannot say 16; "may not be the head's" 4;
+"the head's skin" 3; no owner of a mend 102. Sum 169. None left
+unread, but five long notes' ends (the third lot) are not read.
