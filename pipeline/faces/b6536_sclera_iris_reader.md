@@ -1,0 +1,22 @@
+# B6536 (4)(a)-(b): Second Eye-Opening Reader (White + Iris Alone) & Control One Forecast
+
+- Scope: One-page specification for the second pixel-column reader (B6536 (4)(a)) and pre-run forecast for Control One (B6536 (4)(b)) on the existing 2x Sal stills (`/dev/shm/b6523_sal_2x_draw/`, `640x480`, no new draw).
+- Standing holds: No head file, morph weight, test of record, or `src/faces/` line changed. Nothing is called MET.
+
+## 1. Reader Rule in Pixel Values (At the Pupil Column)
+
+For each eye (`R` = viewer's left, `L` = viewer's right):
+1. **Pupil column (`cx, cy`)**: Inside the eye ROI, take the darkest 50 pixels by Rec.601 luminance \(L = 0.299 R + 0.587 G + 0.114 B\); set `cx = round(median(x))`, `cy = round(median(y))`.
+2. **Local skin reference (`skin_lum`, `skin_rb`)**: Sample the unshaded lower-cheek strip `[cy+30..cy+45, cx-15..cx+15]`; compute median RGB -> `skin_lum`, `skin_rb = R - B`.
+3. **Bidirectional walk (`step = -1` up, `+1` down) from `cy` along column `x = cx`**: Classify each pixel `(R, G, B)` with `L`, `rb = R - B`, `rg = R / max(G, 1)`:
+   - **`WHITE` (sclera) or `CATCHLIGHT` (point of light)**: `rb < 0.50 * skin_rb` AND `L >= 0.42 * skin_lum`. Counted as open eye (`WHITE + IRIS`). Because a catchlight is a bright neutral specular dot (`rb` low, `L` high), it is classified as open and never splits or stops the walk.
+   - **`SKIN` (lit lid)**: `L >= 0.50 * skin_lum` AND `rb >= 0.55 * skin_rb`. Stops the walk; excluded.
+   - **`SHADE` (shaded lid rim)**: (`rb >= 0.58 * skin_rb` AND `L >= 0.22 * skin_lum`) OR (`rg >= 2.60` AND `L >= 30.0` AND `rb >= 0.42 * skin_rb`), when lit `SKIN` appears within `1..2 px` ahead in the walk direction. Stops the walk; excluded.
+   - **`LASH` / upper-lid crease valley**: After the walk has risen out of the black pupil onto the iris ring (`peak_iris_lum >= 25.0`), a local luminance valley (`L <= peak_iris_lum - 5.0`) whose next pixel (`yy + step`) is neither `WHITE` nor `SKIN` and rises (`L_next >= L + 4.0`) into lit `SKIN` within `2..3 px` (with no `WHITE` intervening). Stops the walk; the valley pixel and all shaded lid pixels beyond it are excluded.
+   - **`IRIS` / `PUPIL`**: All remaining pixels between `cy` and the stopping boundary (`L` below lit skin, low warmth or inside iris ring). Counted as open eye (`WHITE + IRIS`).
+4. **Measured opening**: `span_px = y_bot - y_top + 1` (whole pixels at image scale), normalized to `@94` by `span_px * 94.0 / (cx_L - cx_R)`.
+
+## 2. Control One Forecast (B6536 (4)(b))
+
+- **Target**: All 12 cells of `/dev/shm/b6523_sal_2x_draw/` (`film` & `rough` x `rest`, `F1.03`, `D2.10` hold x `L`, `R`), compared against exact perspective raycast of `0743e0b4` `sal-head.{film,rough}.glb` at the stills' own weights (`rest`: `eyeBlink = 0.0123`; `F1.03`: `LAUGH_MIX_BY_MAN.Sal.hold` + `jawOpen = 0.0634`, `eyeBlink = 0`; `D2.10` hold: `LAUGH_MIX_BY_MAN.Sal.hold` + `jawOpen = 0.0907`, `eyeBlink = 0`), camera `FOV = 13.3 deg`, `W = 640`, `H = 480`, **view pitch `0.00 deg` relative to head local forward** (`sal_head_mount` local `+Z`), traced at the same pupil column `cx`.
+- **Bar**: Every cell (`12/12`) within `<= 1` whole 2x pixel (`<= 0.324 px @ 94`). If any cell fails (`|diff| > 1 px`), stop and report at once.
