@@ -127,3 +127,26 @@ Forecast:
   it is not a plain bend, which would shorten the inner side as much as it lengthens the outer. I forecast a lean or shear of the
   rings (each ring's plane tilted to the arm's line) rather than a bend. If the file shows a plain bend, this line missed.
 - If instead a per-side number is found in the cuff's own code, the first two lines missed and I say so.
+
+## 9. The files, read 00:17 MT (STATED by the files; nothing edited)
+
+pipeline/blender/hands/build_hands.py, build_denim_cuff (line 1938 on), makes both tiers' cuffs: one profile of rings for both
+sides (rough 6 rings in the 45 mm of band, 7.5 mm apart along the arm; film 12), and then, in the cuff's own code, steps for the
+LEFT side alone where the cloth lies over the back of the wrist (lines 2049 to 2071): the lining opened to LEFT_LINING_CLEAR_M; the
+lip arched back up the arm by WATCH_LIP_BACK_M = 0.0215 m at the peak, fading to nothing 85 mm up the arm (line 2059); and the cloth
+lifted off the arm by 4.4 mm and 1.8 mm at the peak, for the watch. hem_flat.py changes normals alone (its own words).
+Against the forecast of section 8: the first two lines MISSED. There IS a per-side step and a per-side number in the cuff's own
+code; the two cuffs are not laid alike on one arm's line. The third line (not a plain bend) held in that no bend is written.
+But the step as I read it does not give the length the mesh has: line 2059 moves the lip up the arm by more than it moves the rings
+behind it, so by the file the left's rings over the back of the wrist should stand CLOSER along the arm (7.5 mm down to 5.6 at the
+peak, 0.25 less), not further (8.1 to 8.7 mm MEASURED, corner to corner, with no gap on the left under 7.44). So the cause is NOT
+yet said: UNKNOWN until the next read.
+
+## 10. The next read and its forecast (the same dump, no draw): the rings along the arm's own line and off it
+
+For each cuff and each u: each ring's place along the cloth's long line (the sleeve's own first line through its points) and its
+distance off that line, so that a gap corner to corner is split into its part along the arm and its part across.
+Forecast: the mesh's corner-to-corner gaps stand (they came back to the digit against an earlier print). On the left over rough's
+u 0.295 to 0.580 the part ALONG the arm reads 7.5 mm or under (the file's arch), and the greater length is travel ACROSS the arm:
+the cloth there leans out or in from ring to ring by 3 mm or more in 7.5. If instead the part along the arm itself reads 8 mm or
+more there, the page's mesh does not carry line 2059 as I read it and I say so, with nothing called a cause.
