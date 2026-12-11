@@ -611,7 +611,7 @@ export const lookAtTick = (
   const { eyes: ke, head: kh, shoulders: ks } = lookShares(since, c, headSecondsForLook(man, m.lookFromPoint ?? m.lookPoint, m.lookPoint, c));
   const shouldersOf = (yaw: number) => {
     const over = Math.abs(yaw) - L.shoulderFromDegrees * RAD;
-    return over > 0 ? Math.sign(yaw) * Math.min(L.shoulderMaxDegrees * RAD, over * L.shoulderShare) : 0;
+    return over > 0 ? Math.sign(yaw) * Math.min(L.shoulderMaxDegrees * RAD, over * L.shoulderShare * (man === "Vince" ? 0.965 : 1)) : 0;
   };
   const bodyDownPitch = Math.atan2(-seat.forward[1], Math.hypot(seat.forward[0], seat.forward[2]));
   const maxHeadDown = Math.min(L.headMaxDegrees.down * RAD, Math.max(0, MAX_DOWN_HEAD_PITCH_DEG * RAD - bodyDownPitch));
