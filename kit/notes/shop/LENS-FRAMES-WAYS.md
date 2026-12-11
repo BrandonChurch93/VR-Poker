@@ -7554,3 +7554,84 @@ FORECASTS, each with its ground.
 - F3. The whiskey bottle does not lie within 300 mm of the die on the last tick. Ground: none strong; it stood 104 mm from place 11's middle before the take by my arithmetic of the two places (STATED, not printed by a script) and was pushed 393.5 mm. Low.
 
 A forecast that falls is said as fallen, first in the mail. No mend; no place named; neither owner mailed.
+
+## 174. As found: the pushed die lies on Donnie's banded stacks by the table's own pile rule; the second line withdrawn (4:56 PM MT)
+
+AS FOUND. Words and forecasts stood pushed first (section 173, 6825a880; units run 202 exit 0 before that push). MEASURED: `npx tsx /tmp/fg/lv/cfg/die173.mts` on 1c6baf8b checked out detached, once, read only: exit 0, 2 s, error stream 0 bytes, 54 lines (print /tmp/fg/lv/die173.base.txt, sha256 d513d2a18b1938f57afa10d46fbb969adc24ed0978356a04cd5a68c6df6e5c4d); `git status --short` empty after; disk 5,734 MB before; 0 other processes.
+
+MY MISS AND WHAT FELL, first.
+- MY MISS. Section 172's second line on my list of found faults, "a pushed die asleep 42.0 mm over the felt with nothing under it by the table's rounds", is WITHDRAWN as a fault of its own (Mail 464). The die lies on Donnie's banded stacks. die171 took radiusOf for a thing's outline. For a banded stack radiusOf prints 31.5 mm; by file (kinds.ts at 1c6baf8b line 39, read by `git show`) a stack is a box 134 by 6 by 63 mm, flat, so 31.5 mm is its short half. The table's own question (footprintHolds) says seven of Donnie's stacks hold the die's middle. Sections 171 and 172 stand as written; this section corrects them.
+- F1 FELL: the die's marks data.up, upY and upFrom read undefined on all seven ticks.
+MET: F0 (the control, 7 of 7 ticks), F2 (7 flat things hold the die's middle on the last tick), F3 (the whiskey bottle 543.8 mm flat from the die on the last tick).
+
+WHAT THE PRINT SAYS, one start (the dice at place 11, the right hand, seed 1).
+- Tick 33: the die 0.0 mm up, pileAt at its place 0.0 mm, 0 flat things hold its middle.
+- Tick 34: 12.0 mm up, pileAt 36.0 mm, 4 hold it. Tick 35: 18.0 mm up, pileAt 42.0 mm, 7 hold it.
+- Ticks 36, 37, 38 and 180: 42.0 mm up, pileAt 42.0 mm, 7 hold it: stack.Donnie.0, .2, .4, .6, .8, .10, .12, the highest top 42.0 mm over the felt (stack.Donnie.12).
+- The other die on tick 180: 22.2 mm flat from it, its underside 42.0 mm over the felt.
+- The whiskey bottle: in the air and tipped on tick 33 (183.3 mm flat from the die, 68.9 mm over the felt), on the table and tipped on ticks 36 (228.3 mm) and 180 (543.8 mm, at x 0.220, z -0.468 m).
+
+STATED, my reading of the print and the file: the right hand pushes both dice sideways before its hold tick and they come to lie on top of Donnie's pile of seven banded stacks. Nothing is in the air. It is one more shape of the line "the thing asked for moved before its hold with the takes never held", not a line of its own.
+
+LIMITS. One start, one seed, a set thing, to 3 s. The die is not a flat thing by isFlat; which line of the table's step lays a die on the pile I did not trace (things.ts 1191 and 1383 add pileUnder for a thing, by file, STATED): NOT READ. The bottle's 543.8 mm here is not set beside place66's 393.5 mm by a script: NOT READ. (c) asked of the die's middle, not its whole outline.
+
+THE PRINT, whole:
+
+```
+D the start: the dice at place 11 set, the right hand, seed 1; the die asked for bought.1 at x 0.293, z 0.102 m, its middle 8.0 mm over the felt; the other die bought.1.2 24.0 mm flat from it, its middle 8.0 mm over the felt
+F tick 33: the die up 0.0 mm, its underside 0.0 mm over the felt; its marks: up undefined, upY undefined, upFrom undefined; pileAt at its place: 0.0 mm; flat things whose footprint holds the die's middle: 0
+F tick 33: things within 300 mm flat of the die: 22
+F tick 33: their kinds: die, table: 3; stack (flat), table: 14; whiskey_bottle, air: 1; lighter, table: 1; glass, table: 2; roll, table: 1
+F tick 33: near: bought.1.2 (die, table) 22.4 mm flat, radiusOf 8.0 mm, its top 16.0 mm and underside 0.0 mm over the felt
+F tick 33: near: stack.Donnie.5 (stack, flat, table) 70.7 mm flat, radiusOf 31.5 mm, its top 18.0 mm and underside 12.0 mm over the felt
+F tick 33: near: stack.Donnie.3 (stack, flat, table) 70.9 mm flat, radiusOf 31.5 mm, its top 12.0 mm and underside 6.0 mm over the felt
+F tick 33: near: stack.Donnie.0 (stack, flat, table) 72.8 mm flat, radiusOf 31.5 mm, its top 6.0 mm and underside 0.0 mm over the felt
+F tick 33: near: stack.Donnie.7 (stack, flat, table) 73.0 mm flat, radiusOf 31.5 mm, its top 24.0 mm and underside 18.0 mm over the felt
+F tick 33: near: stack.Donnie.11 (stack, flat, table) 73.1 mm flat, radiusOf 31.5 mm, its top 36.0 mm and underside 30.0 mm over the felt
+F tick 33: near: stack.Donnie.13 (stack, flat, table) 73.3 mm flat, radiusOf 31.5 mm, its top 42.0 mm and underside 36.0 mm over the felt
+F tick 33: near: stack.Donnie.10 (stack, flat, table) 73.8 mm flat, radiusOf 31.5 mm, its top 36.0 mm and underside 30.0 mm over the felt
+F tick 33: near: stack.Donnie.1 (stack, flat, table) 74.3 mm flat, radiusOf 31.5 mm, its top 6.0 mm and underside 0.0 mm over the felt
+F tick 33: near: stack.Donnie.2 (stack, flat, table) 74.6 mm flat, radiusOf 31.5 mm, its top 12.0 mm and underside 6.0 mm over the felt
+F tick 33: near: stack.Donnie.9 (stack, flat, table) 74.7 mm flat, radiusOf 31.5 mm, its top 30.0 mm and underside 24.0 mm over the felt
+F tick 33: near: stack.Donnie.6 (stack, flat, table) 75.8 mm flat, radiusOf 31.5 mm, its top 24.0 mm and underside 18.0 mm over the felt
+F tick 33: the whiskey bottle: air, tipped, its middle 183.3 mm flat from the die at x 0.481, z -0.000 m, 68.9 mm over the felt; its up line leans 90 degrees from upright, flat bearing -143 degrees; radiusOf 46.0 mm, halfOf 46.0 mm
+F tick 34: the die up 12.0 mm, its underside 12.0 mm over the felt; its marks: up undefined, upY undefined, upFrom undefined; pileAt at its place: 36.0 mm; flat things whose footprint holds the die's middle: 4: stack.Donnie.0 (stack, table, 68.2 mm flat, its top 6.0 mm over the felt); stack.Donnie.2 (stack, table, 69.9 mm flat, its top 12.0 mm over the felt); stack.Donnie.6 (stack, table, 71.2 mm flat, its top 24.0 mm over the felt); stack.Donnie.10 (stack, table, 69.2 mm flat, its top 36.0 mm over the felt)
+F tick 35: the die up 18.0 mm, its underside 18.0 mm over the felt; its marks: up undefined, upY undefined, upFrom undefined; pileAt at its place: 42.0 mm; flat things whose footprint holds the die's middle: 7: stack.Donnie.0 (stack, table, 64.6 mm flat, its top 6.0 mm over the felt); stack.Donnie.2 (stack, table, 66.2 mm flat, its top 12.0 mm over the felt); stack.Donnie.4 (stack, table, 69.8 mm flat, its top 18.0 mm over the felt); stack.Donnie.6 (stack, table, 67.5 mm flat, its top 24.0 mm over the felt); stack.Donnie.8 (stack, table, 68.5 mm flat, its top 30.0 mm over the felt); stack.Donnie.10 (stack, table, 65.6 mm flat, its top 36.0 mm over the felt); stack.Donnie.12 (stack, table, 70.0 mm flat, its top 42.0 mm over the felt)
+F tick 36: the die up 42.0 mm, its underside 42.0 mm over the felt; its marks: up undefined, upY undefined, upFrom undefined; pileAt at its place: 42.0 mm; flat things whose footprint holds the die's middle: 7: stack.Donnie.0 (stack, table, 61.9 mm flat, its top 6.0 mm over the felt); stack.Donnie.2 (stack, table, 63.3 mm flat, its top 12.0 mm over the felt); stack.Donnie.4 (stack, table, 67.0 mm flat, its top 18.0 mm over the felt); stack.Donnie.6 (stack, table, 64.7 mm flat, its top 24.0 mm over the felt); stack.Donnie.8 (stack, table, 65.7 mm flat, its top 30.0 mm over the felt); stack.Donnie.10 (stack, table, 62.8 mm flat, its top 36.0 mm over the felt); stack.Donnie.12 (stack, table, 67.3 mm flat, its top 42.0 mm over the felt)
+F tick 36: things within 300 mm flat of the die: 22
+F tick 36: their kinds: die, table: 3; stack (flat), table: 14; lighter, table: 1; glass, table: 2; whiskey_bottle, table: 1; roll, table: 1
+F tick 36: near: bought.1.2 (die, table) 22.4 mm flat, radiusOf 8.0 mm, its top 28.0 mm and underside 12.0 mm over the felt
+F tick 36: near: stack.Donnie.0 (stack, flat, table) 61.9 mm flat, radiusOf 31.5 mm, its top 6.0 mm and underside 0.0 mm over the felt
+F tick 36: near: stack.Donnie.3 (stack, flat, table) 62.1 mm flat, radiusOf 31.5 mm, its top 12.0 mm and underside 6.0 mm over the felt
+F tick 36: near: stack.Donnie.5 (stack, flat, table) 62.7 mm flat, radiusOf 31.5 mm, its top 18.0 mm and underside 12.0 mm over the felt
+F tick 36: near: stack.Donnie.10 (stack, flat, table) 62.8 mm flat, radiusOf 31.5 mm, its top 36.0 mm and underside 30.0 mm over the felt
+F tick 36: near: stack.Donnie.2 (stack, flat, table) 63.3 mm flat, radiusOf 31.5 mm, its top 12.0 mm and underside 6.0 mm over the felt
+F tick 36: near: stack.Donnie.7 (stack, flat, table) 64.6 mm flat, radiusOf 31.5 mm, its top 24.0 mm and underside 18.0 mm over the felt
+F tick 36: near: stack.Donnie.6 (stack, flat, table) 64.7 mm flat, radiusOf 31.5 mm, its top 24.0 mm and underside 18.0 mm over the felt
+F tick 36: near: stack.Donnie.11 (stack, flat, table) 65.1 mm flat, radiusOf 31.5 mm, its top 36.0 mm and underside 30.0 mm over the felt
+F tick 36: near: stack.Donnie.13 (stack, flat, table) 65.3 mm flat, radiusOf 31.5 mm, its top 42.0 mm and underside 36.0 mm over the felt
+F tick 36: near: stack.Donnie.8 (stack, flat, table) 65.7 mm flat, radiusOf 31.5 mm, its top 30.0 mm and underside 24.0 mm over the felt
+F tick 36: near: stack.Donnie.1 (stack, flat, table) 66.3 mm flat, radiusOf 31.5 mm, its top 6.0 mm and underside 0.0 mm over the felt
+F tick 36: the whiskey bottle: table, tipped, its middle 228.3 mm flat from the die at x 0.513, z -0.057 m, 46.0 mm over the felt; its up line leans 90 degrees from upright, flat bearing -143 degrees; radiusOf 46.0 mm, halfOf 46.0 mm
+F tick 37: the die up 42.0 mm, its underside 42.0 mm over the felt; its marks: up undefined, upY undefined, upFrom undefined; pileAt at its place: 42.0 mm; flat things whose footprint holds the die's middle: 7: stack.Donnie.0 (stack, table, 60.0 mm flat, its top 6.0 mm over the felt); stack.Donnie.2 (stack, table, 61.4 mm flat, its top 12.0 mm over the felt); stack.Donnie.4 (stack, table, 65.2 mm flat, its top 18.0 mm over the felt); stack.Donnie.6 (stack, table, 62.9 mm flat, its top 24.0 mm over the felt); stack.Donnie.8 (stack, table, 63.9 mm flat, its top 30.0 mm over the felt); stack.Donnie.10 (stack, table, 60.9 mm flat, its top 36.0 mm over the felt); stack.Donnie.12 (stack, table, 65.5 mm flat, its top 42.0 mm over the felt)
+F tick 38: the die up 42.0 mm, its underside 42.0 mm over the felt; its marks: up undefined, upY undefined, upFrom undefined; pileAt at its place: 42.0 mm; flat things whose footprint holds the die's middle: 7: stack.Donnie.0 (stack, table, 59.0 mm flat, its top 6.0 mm over the felt); stack.Donnie.2 (stack, table, 60.4 mm flat, its top 12.0 mm over the felt); stack.Donnie.4 (stack, table, 64.2 mm flat, its top 18.0 mm over the felt); stack.Donnie.6 (stack, table, 61.9 mm flat, its top 24.0 mm over the felt); stack.Donnie.8 (stack, table, 62.9 mm flat, its top 30.0 mm over the felt); stack.Donnie.10 (stack, table, 59.9 mm flat, its top 36.0 mm over the felt); stack.Donnie.12 (stack, table, 64.5 mm flat, its top 42.0 mm over the felt)
+F tick 180: the die up 42.0 mm, its underside 42.0 mm over the felt; its marks: up undefined, upY undefined, upFrom undefined; pileAt at its place: 42.0 mm; flat things whose footprint holds the die's middle: 7: stack.Donnie.0 (stack, table, 58.8 mm flat, its top 6.0 mm over the felt); stack.Donnie.2 (stack, table, 60.1 mm flat, its top 12.0 mm over the felt); stack.Donnie.4 (stack, table, 63.9 mm flat, its top 18.0 mm over the felt); stack.Donnie.6 (stack, table, 61.6 mm flat, its top 24.0 mm over the felt); stack.Donnie.8 (stack, table, 62.6 mm flat, its top 30.0 mm over the felt); stack.Donnie.10 (stack, table, 59.7 mm flat, its top 36.0 mm over the felt); stack.Donnie.12 (stack, table, 64.3 mm flat, its top 42.0 mm over the felt)
+F tick 180: things within 300 mm flat of the die: 20
+F tick 180: their kinds: die, table: 3; stack (flat), table: 14; lighter, table: 1; glass, table: 2
+F tick 180: near: bought.1.2 (die, table) 22.2 mm flat, radiusOf 8.0 mm, its top 58.0 mm and underside 42.0 mm over the felt
+F tick 180: near: stack.Donnie.0 (stack, flat, table) 58.8 mm flat, radiusOf 31.5 mm, its top 6.0 mm and underside 0.0 mm over the felt
+F tick 180: near: stack.Donnie.10 (stack, flat, table) 59.7 mm flat, radiusOf 31.5 mm, its top 36.0 mm and underside 30.0 mm over the felt
+F tick 180: near: stack.Donnie.3 (stack, flat, table) 60.0 mm flat, radiusOf 31.5 mm, its top 12.0 mm and underside 6.0 mm over the felt
+F tick 180: near: stack.Donnie.2 (stack, flat, table) 60.1 mm flat, radiusOf 31.5 mm, its top 12.0 mm and underside 6.0 mm over the felt
+F tick 180: near: stack.Donnie.5 (stack, flat, table) 60.9 mm flat, radiusOf 31.5 mm, its top 18.0 mm and underside 12.0 mm over the felt
+F tick 180: near: stack.Donnie.6 (stack, flat, table) 61.6 mm flat, radiusOf 31.5 mm, its top 24.0 mm and underside 18.0 mm over the felt
+F tick 180: near: stack.Donnie.7 (stack, flat, table) 62.6 mm flat, radiusOf 31.5 mm, its top 24.0 mm and underside 18.0 mm over the felt
+F tick 180: near: stack.Donnie.8 (stack, flat, table) 62.6 mm flat, radiusOf 31.5 mm, its top 30.0 mm and underside 24.0 mm over the felt
+F tick 180: near: stack.Donnie.11 (stack, flat, table) 63.2 mm flat, radiusOf 31.5 mm, its top 36.0 mm and underside 30.0 mm over the felt
+F tick 180: near: stack.Donnie.13 (stack, flat, table) 63.4 mm flat, radiusOf 31.5 mm, its top 42.0 mm and underside 36.0 mm over the felt
+F tick 180: near: stack.Donnie.4 (stack, flat, table) 63.9 mm flat, radiusOf 31.5 mm, its top 18.0 mm and underside 12.0 mm over the felt
+F tick 180: the whiskey bottle: table, tipped, its middle 543.8 mm flat from the die at x 0.220, z -0.468 m, 46.0 mm over the felt; its up line leans 90 degrees from upright, flat bearing -127 degrees; radiusOf 46.0 mm, halfOf 46.0 mm
+CTRL: THE CONTROL MET: the die's height equal to die169's print on 7 of 7 ticks
+```
+
+No mend; no place named; neither owner mailed; no file of the hands' opened.
