@@ -1,0 +1,87 @@
+profile: 23659 samples over 25871 ms; the page's clock just before the start 53.9 ms and just after 88.0 ms (bracket 34.1 ms); at the stop 25924.6 and 26010.2 ms; the page's clock ran 25837 to 25956 ms between, the profile's 25871 ms
+sample spacing: median 1062 us, least 3 us (asked 1000 us, no finer)
+a9's own numbers for this press: turn 1 began 6.79 s after the press; turns 1 to 6, ms on the page's thread | ms to the next turn's start: 1:144.5|150.0 2:5261.8|5289.1 3:14.9|17.4 4:0.1|3791.8 5:22.3|24.6 6:1.3|1.5
+   calls of 50 ms or over after the press: [('getProgramParameter', 5107.1, 2)]; first built 0; hook error None
+THE STAND FROM THE PRESS TO TURN 1 (not asked). 6792.0 ms long; samples cover 6794.2 ms of it.
+   THE PAGE'S THREAD: AT WORK 497.0 ms, IDLE 6297.1 ms
+   the ten functions with the most own time (ms, name, built file:line:column):
+         415.5  (program) (the browser itself, no file)
+          26.4  decodeAudioData (the browser itself, no file)
+          20.1  Qe index-C6eN8f4K.js:1:51076
+           8.9  (anonymous) index-C6eN8f4K.js:4219:673907
+           5.8  Map.get (the browser itself, no file)
+           3.3  click (the browser itself, no file)
+           3.2  (anonymous) index-C6eN8f4K.js:6999:46050
+           2.1  ne index-C6eN8f4K.js:4219:676603
+           1.1  Map.set (the browser itself, no file)
+           1.1  RegExp: ^\/+|\/+$ (the browser itself, no file)
+THE STAND OF TURN 2 (the first long stand): turn 2's start to turn 3's start; turn 2 itself 5261.8 ms on the page's thread. 5289.1 ms long; samples cover 5291.5 ms of it.
+   THE PAGE'S THREAD: AT WORK 5291.5 ms, IDLE 0.0 ms
+   the ten functions with the most own time (ms, name, built file:line:column):
+        5111.5  getProgramParameter (the browser itself, no file)
+          40.1  blit index-C6eN8f4K.js:7006:4369
+          22.5  fse index-C6eN8f4K.js:4219:502249
+          14.7  $u index-C6eN8f4K.js:4219:499589
+          12.7  snap (the browser itself, no file)
+           8.8  TA.set (the browser itself, no file)
+           6.4  texSubImage2D (the browser itself, no file)
+           5.5  (program) (the browser itself, no file)
+           5.5  dse index-C6eN8f4K.js:4219:501844
+           5.3  Qu index-C6eN8f4K.js:4219:499058
+   THE CHAIN INTO getProgramParameter (5107.5 ms of own time in this stand), from the call up to the root:
+      getProgramParameter (the browser itself, no file)
+      p.<computed> (the browser itself, no file)
+      p.<computed> (the browser itself, no file)
+      Yc index-C6eN8f4K.js:4068:2423
+      w index-C6eN8f4K.js:360:295
+      Aie.getUniforms index-C6eN8f4K.js:367:283
+      lt index-C6eN8f4K.js:4119:30909
+      renderBufferDirect index-C6eN8f4K.js:4119:19536
+      it index-C6eN8f4K.js:4119:27597
+      rt index-C6eN8f4K.js:4119:27365
+      tt index-C6eN8f4K.js:4119:25577
+      render index-C6eN8f4K.js:4119:22399
+      render index-C6eN8f4K.js:4162:3114
+      he index-C6eN8f4K.js:7218:5175
+      _e index-C6eN8f4K.js:7218:6599
+      (anonymous) index-C6eN8f4K.js:7218:7953
+      Xe index-C6eN8f4K.js:4119:22071
+      i index-C6eN8f4K.js:7:50026
+      (anonymous) (the browser itself, no file)
+      (anonymous) (the browser itself, no file)
+      (root) (the browser itself, no file)
+THE STAND OF TURN 4 (the second long stand): turn 4's start to turn 5's start; turn 4 itself 0.1 ms on the page's thread. 3791.8 ms long; samples cover 3792.2 ms of it.
+   THE PAGE'S THREAD: AT WORK 17.2 ms, IDLE 3775.1 ms
+   the ten functions with the most own time (ms, name, built file:line:column):
+           4.8  gE index-C6eN8f4K.js:6999:52671
+           2.8  SE index-C6eN8f4K.js:6999:53287
+           2.1  requestAnimationFrame (the browser itself, no file)
+           1.3  T7e index-C6eN8f4K.js:7186:13301
+           1.3  (garbage collector) (the browser itself, no file)
+           1.1  s index-C6eN8f4K.js:7003:33538
+           1.1  uy index-C6eN8f4K.js:6859:115934
+           1.1  l index-C6eN8f4K.js:7003:110095
+           1.1  (program) (the browser itself, no file)
+           0.6  DU index-C6eN8f4K.js:7186:738728
+THE CHAIN INTO THE getProgramParameter WITH THE MOST OWN TIME AFTER THE PRESS (5107.5 ms), from the call up to the root:
+      getProgramParameter (the browser itself, no file)
+      p.<computed> (the browser itself, no file)
+      p.<computed> (the browser itself, no file)
+      Yc index-C6eN8f4K.js:4068:2423
+      w index-C6eN8f4K.js:360:295
+      Aie.getUniforms index-C6eN8f4K.js:367:283
+      lt index-C6eN8f4K.js:4119:30909
+      renderBufferDirect index-C6eN8f4K.js:4119:19536
+      it index-C6eN8f4K.js:4119:27597
+      rt index-C6eN8f4K.js:4119:27365
+      tt index-C6eN8f4K.js:4119:25577
+      render index-C6eN8f4K.js:4119:22399
+      render index-C6eN8f4K.js:4162:3114
+      he index-C6eN8f4K.js:7218:5175
+      _e index-C6eN8f4K.js:7218:6599
+      (anonymous) index-C6eN8f4K.js:7218:7953
+      Xe index-C6eN8f4K.js:4119:22071
+      i index-C6eN8f4K.js:7:50026
+      (anonymous) (the browser itself, no file)
+      (anonymous) (the browser itself, no file)
+      (root) (the browser itself, no file)

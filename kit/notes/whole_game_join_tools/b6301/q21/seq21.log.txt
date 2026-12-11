@@ -1,0 +1,4 @@
+START 3:40:09 PM MT root 1786 MB a9 a62c09187c7ffa46 hook 4a0e6a21858f6a0e prof2 c185aa34a96c9c25 notes head 61143b14ed88eb815a9e4de5a5ef9daf7805c73c notes status 0
+build TIP plain exit 0 3:40:40 PM MT head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 status 0 stamp {  "commit": "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5",  "changes": "",  "index": "2ae10cca45f9e0000f42ebfe971408ee10b2b335e0716df0fd54cfdaf2df612a",  "lobbyStill": true,  "made": "Dec 11, 
+PRESS P2 TIP exit 0 profile exit 0 begun 3:40:50 PM MT ended 3:41:32 PM MT head 0743e0b4 status 0 root at start 1784 MB profile 747258 bytes
+TIP BACK 3:41:34 PM MT head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 status 0 index 2ae10cca45f9e000 files 3913 of 3913 root 1785 MB

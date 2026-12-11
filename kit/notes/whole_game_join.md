@@ -6801,3 +6801,18 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
   NOT READ. Mailed at once (1848) 3:30 PM, commit 82a7e414. No second press without the lead's word.
 - (4) written by file; the readings hold counts and ms of uploads (under 8 ms a press on the page's thread), not sizes.
 - The tip back 3:28:23 PM, status 0, 3,913 files, root 1,787 MB. Tip held; nothing laid.
+
+### B6560: one second press on the tip with the page's own CPU profiler (written 3:42:45 PM MT Dec 11)
+- B6560 (3:38 PM), STATED by the lead: the first press's miss taken as written; YES to one second press with Profiler.start/stop through the same port,
+  1 ms and no finer, profile to /dev/shm; no press under 1,720 MB; no third press if it does not come back; no row, no mend, T2 stays scratch, tip held.
+  (4) my list by file goes from the lead to the engine's owner; I mail him nothing. Mails sent before this: (1848) 3:30 PM, (1849) 3:32 PM.
+- Third reader (3:31 PM, low): turns 33 and 34 on the tip, rough reload green; whole-file readings 40 = 34 green, 6 red (turns 1, 6, 9, 10, 24, 25);
+  film reload red by name each turn; no red off the list. Nothing asked.
+- Lines and forecast pushed 61143b14 3:40 PM. The press 3:40:50 to 3:41:32 PM; a9 exit 0, prof2 exit 0; THE PROFILE CAME BACK WHOLE (747,258 bytes,
+  23,659 samples). Read by b6301/p11.py and p12.py; all under b6301/q21/.
+- MEASURED: stand of turn 2 (5,289.1 ms): page's thread at work 5,291.5 ms, idle 0.0; 5,111.5 ms own time in the browser's getProgramParameter; the chain
+  runs api.ts loop (491) -> draw (421) -> drawGame (354) -> sampler.ts render (291) -> three render ... setProgram (line 2546 program.getUniforms()) ->
+  onFirstUse -> WebGLUniforms line 1114. Stand of turn 4 (3,791.8 ms): at work 17.2 ms, idle 3,775.1. Press to turn 1 (6,792.0 ms): at work 497.0, idle 6,297.1.
+- Misses: forecast S2 (turn 1 at 6.79 s, under the span; second stand 8 ms under 3.8 s); 1,274 of 23,659 sample spacings under 900 us though 1,000 us
+  was asked (cause UNKNOWN); source lines STATED by reading, no source map; the profile does not name the mesh.
+- The tip back 3:41:34 PM, status 0, 3,913 files, root 1,785 MB. Tip held; nothing laid. Mail (1850) follows this commit.

@@ -1,0 +1,13 @@
+{
+ "what": "B6560 (2): one second press on the tip with the page's own CPU profiler beside it through the same port; the profile came back whole",
+ "day": "Dec 11, America/Boise", "begun": "3:40:50 PM MT", "ended": "3:41:32 PM MT",
+ "lines_commit": "61143b14ed88eb815a9e4de5a5ef9daf7805c73c", "lines_changes": "",
+ "lines": ["kit/notes/whole_game_join_tools/b6301/a9.mjs", "kit/notes/whole_game_join_tools/b6301/prof_hook.mjs", "kit/notes/whole_game_join_tools/b6301/prof2.mjs"],
+ "command": "node --import prof_hook.mjs a9.mjs rough 12 P2 plain ; beside it: node --experimental-websocket prof2.mjs /dev/shm/b6547/profile_P2.json",
+ "tree": {"commit": "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5", "changes": "", "build": "npm run build", "index": "2ae10cca45f9e0000f42ebfe971408ee10b2b335e0716df0fd54cfdaf2df612a"},
+ "exits": {"a9": 0, "prof2": 0}, "root_free_mb_at_start": 1784,
+ "reading": "q21/a9_P2.got.json", "reading_sha256": "c4578db46a026dc6bb5b080be8e5e32bceecb1d7f639122de556833f8f590ba8",
+ "profile": "q21/profile_P2.json", "profile_bytes": 747258, "profile_sha256": "1792ecc8197269b370086f20946111c178debefbf8f6c5e1c949e20d12da054b",
+ "read_by": ["b6301/p11.py -> q21/p11_P2.out.txt", "b6301/p12.py -> q21/p12_P2.out.txt"],
+ "tip_back": "3:41:34 PM MT head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 status 0 index 2ae10cca45f9e000 files 3913 of 3913 root 1785 MB"
+}

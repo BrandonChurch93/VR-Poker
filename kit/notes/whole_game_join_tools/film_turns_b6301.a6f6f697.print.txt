@@ -1268,3 +1268,79 @@ FORECAST:
   S4  THE STAND OF TURN 4 (about 4 s): the page's thread IDLE for over 3 s of it, at work under 500 ms. Trust 6 in 10.
   S5  The chain into getProgramParameter: a9's own wrapper; the drawing library's maker of a program's uniforms, called when the program is first used,
       from the library's draw of the words batch's mesh; the page's own line is the one that asks the frame drawn. Trust 7 in 10.
+
+==== B6560 (2) (3): THE SECOND PRESS, READ. Written 3:42:45 PM MT Dec 11 (clock read in its own step) ====
+Record: b6301/q21/q21.record.json. Lines' commit 61143b14ed88eb815a9e4de5a5ef9daf7805c73c, zero changes. Tree: the tip 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5,
+zero changes, plain build. The press 3:40:50 to 3:41:32 PM MT; a9 exit 0, prof2 exit 0; root 1,784 MB at the start. One browser; 4 cores; software drawing.
+THE PROFILE CAME BACK WHOLE, MEASURED: 747,258 bytes, 23,659 samples, 2,660 nodes, 25,871 ms long; sha256 1792ecc8197269b3...; kept at b6301/q21/profile_P2.json.
+MISSES FIRST:
+  M1  Forecast S2 MISSED on two numbers. Turn 1 began 6.79 s after the press: under the twelve presses' span (7.24 to 9.36 s) and under my 7.2. The second
+      stand was 3,791.8 ms: 8 ms under my 3.8 s. The first stand, 5,289.1 ms, lay inside.
+  M2  Sample spacing: asked 1,000 us and no finer. MEASURED median 1,062 us; but 1,274 of the 23,659 spacings came under 900 us (861 under 500 us), and 394
+      came over 2,000 us (longest 36.6 ms). Why the profiler laid samples closer than asked: UNKNOWN. The sums below are sums of the spacings, so they hold.
+  M3  "File and line" is the BUILT file's line and column. The source lines beside them are STATED, by reading the built text at that place (q21/p12_P2.out.txt)
+      beside the source; no source map stands in dist.
+  M4  The profile names functions, not things drawn. Which mesh the draw was for is not in it. The program asked about is named by a9's reading of this same
+      press, as before.
+THE CLOCKS SET SIDE BY SIDE, MEASURED: page's clock read just before and just after Profiler.start, 34.1 ms apart, so each edge below is good to about 17 ms.
+  Cross-check: a9's wrapper timed the one long call at 5,107.1 ms; the profile holds 5,107.5 ms of own time in that call inside the same window.
+a9's OWN READING OF THIS PRESS, MEASURED: turn 1 at 6.79 s; ms on the page's thread | ms to the next turn: 1: 144.5|150.0  2: 5,261.8|5,289.1  3: 14.9|17.4
+  4: 0.1|3,791.8  5: 22.3|24.6  6: 1.3|1.5. One call of 50 ms or over after the press: getProgramParameter(35718 ACTIVE_UNIFORMS) 5,107.1 ms on turn 2, of the
+  program MeshBasicMaterial [USE_MAP USE_COLOR USE_SHADOWMAP], key 17790.2ab11d76/13489.233d507b, linked 2 turns before the press. 0 programs first built.
+  So this press's first stand lay INSIDE turn 2, and its second lay between turn 4 and turn 5.
+
+THE STAND OF TURN 2 (turn 2's start to turn 3's start, 5,289.1 ms), MEASURED:
+   THE PAGE'S THREAD: AT WORK 5,291.5 ms, IDLE 0.0 ms.
+   Ten functions with the most own time (ms, built name, built file:line:column; source STATED):
+     5,111.5  getProgramParameter         the browser's own call, no file
+        40.1  blit                        index-C6eN8f4K.js:7006:4369     an atlas's blit of a canvas into its data
+        22.5  fse                         index-C6eN8f4K.js:4219:502249
+        14.7  $u                          index-C6eN8f4K.js:4219:499589
+        12.7  snap                        no file (a9's own sampler: a thing of the reader, not of the page)
+         8.8  TA.set                      the browser's own (typed array set)
+         6.4  texSubImage2D               the browser's own call
+         5.5  (program)                   the browser itself, outside any function
+         5.5  dse                         index-C6eN8f4K.js:4219:501844
+         5.3  Qu                          index-C6eN8f4K.js:4219:499058
+   So 5,111.5 of the 5,291.5 ms at work is own time of the one browser call; all else on the page's thread in that stand sums to 180.0 ms.
+   THE CHAIN INTO getProgramParameter, from the call up (5,107.5 ms of own time in the one node):
+     getProgramParameter              the browser's own
+     p.<computed>, p.<computed>       no file: a8's and a9's wrappers of the call (the reader's, not the page's)
+     Yc             4068:2423         three 0.185.0 WebGLUniforms, the constructor; the ask is src/renderers/webgl/WebGLUniforms.js line 1114:
+                                        const n = gl.getProgramParameter( program, gl.ACTIVE_UNIFORMS );
+     w               360:295          three WebGLProgram.js onFirstUse (line 909); it makes the uniforms at line 999: new WebGLUniforms( gl, program )
+     getUniforms     367:283          three WebGLProgram.js line 1008 (calls onFirstUse at 1013)
+     lt             4119:30909        three WebGLRenderer.js setProgram (line 2349); the ask is line 2546: const p_uniforms = program.getUniforms()
+     renderBufferDirect 4119:19536    three WebGLRenderer.js line 1188 (calls setProgram at 1194)
+     it             4119:27597        three renderObject (line 2138)
+     rt             4119:27365        three renderObjects (line 2111)
+     tt             4119:25577        three renderScene (line 1963)
+     render         4119:22399        three WebGLRenderer.render (line 1613)
+     render         4162:3114         THE PAGE: src/core/sampler.ts render, line 291 (it calls renderer.render at lines 323 and 358; which of the two: not in the profile)
+     he             7218:5175         THE PAGE: src/capture/api.ts drawGame, line 354 (calls sampler.render at 376)
+     _e             7218:6599         THE PAGE: src/capture/api.ts draw, line 421 (calls drawGame at 429)
+     (anonymous)    7218:7953         THE PAGE: src/capture/api.ts loop, line 491, the function given to renderer.setAnimationLoop (line 599)
+     Xe             4119:22071        three WebGLRenderer.js onAnimationFrame (line 1555)
+     i                 7:50026        three WebGLAnimation.js onAnimationFrame (line 8)
+     (root)
+   In plain words: the page's own line that asks is the frame's ordinary draw (api.ts loop -> draw -> drawGame -> sampler.render). Inside the library, the
+   first draw that uses the program asks for its uniforms (setProgram, line 2546), which is the first ask of that program's result; the browser's call then
+   does not come back for 5.1 s.
+
+THE STAND OF TURN 4 (turn 4's start to turn 5's start, 3,791.8 ms; turn 4 itself 0.1 ms), MEASURED:
+   THE PAGE'S THREAD: AT WORK 17.2 ms, IDLE 3,775.1 ms.
+   Ten functions with the most own time (ms): gE 4.8 (6999:52671, a clamp to 0..1); SE 2.8 (6999:53287, a turn about an axis); requestAnimationFrame 2.1
+   (the browser's own); T7e 1.3 (7186:13301); (garbage collector) 1.3; s 1.1 (7003:33538); uy 1.1 (6859:115934); l 1.1 (7003:110095); (program) 1.1;
+   DU 0.6 (7186:738728). No getProgramParameter in it.
+   THE LIMIT: this does not read the drawer's process. This stand, with the page idle, is named NOT THE PAGE'S OWN WORK, and no more.
+
+NOT ASKED, FROM THE SAME PROFILE: THE STAND FROM THE PRESS TO TURN 1 (6,792.0 ms), MEASURED:
+   THE PAGE'S THREAD: AT WORK 497.0 ms, IDLE 6,297.1 ms. Of the 497.0: (program) 415.5 (the browser itself, outside any function); decodeAudioData 26.4;
+   Qe 20.1 (index-C6eN8f4K.js:1:51076, the page's read of a sound's entry); the click itself 3.3. By the same limit: not the page's own work, and no more.
+
+FORECAST AGAINST THE READING: S1 MET. S2 MISSED (M1). S3 MET on its "inside turn 2" side (at work 5,291.5 ms, idle 0.0; 5,111.5 inside the call).
+  S4 MET (idle 3,775.1 ms, at work 17.2). S5: the chain is as named, with one link I did not name (the library's onFirstUse between getUniforms and the
+  maker of the uniforms); "the words batch's mesh" is NOT shown by the profile (M4).
+WHAT IS STILL UNKNOWN: what the drawer's process does in the 5.1 s the call waits, in the 3.8 s idle stand and in the 6.3 s idle before turn 1; whether any
+  of this holds with a card or a headset. One press: the split of at work and idle is one reading, not a span.
+The tip back 3:41:34 PM MT: head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, status 0, index 2ae10cca45f9e000, 3,913 of 3,913 files, root 1,785 MB.

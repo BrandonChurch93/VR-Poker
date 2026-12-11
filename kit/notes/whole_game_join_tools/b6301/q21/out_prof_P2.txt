@@ -1,0 +1,9 @@
+22:40:51.132 port up: Chrome/159.0.8154.6
+22:40:51.722 page found: http://127.0.0.1:45207/?tier=rough&seed=7&sw=0
+22:40:51.804 profiler started; performance.now() just before 53.9 ms and just after 88.0 ms
+22:40:51.831 turns since the press: -1
+22:41:01.892 turns since the press: 0
+22:41:13.628 turns since the press: 2
+22:41:14.632 turns since the press: 4
+22:41:17.639 turns since the press: 7
+22:41:17.734 profiler stopped; polls made 16; samples 23659; nodes 2660; written
