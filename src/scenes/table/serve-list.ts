@@ -40,6 +40,7 @@ import { orderKind, serveCarry, serveSide, serveStart } from "./bought";
 import { layFanDown } from "./cards";
 import { SEAT_NAMES } from "./layout";
 import { setPictureT } from "./setup";
+import handCalls from "./serve-handcalls.trial.json";
 
 export const LIST = {
   /** The most places of kind A and of kind C. */
@@ -139,6 +140,28 @@ const listFirst = (item: string, onT: readonly Thing[]): { at: Flat; yaw: number
   return listFirsts.get(item)!;
 };
 
+/**
+ * THE TRIAL OF THE LIST'S ORDER (the lead's B6421, 2; scratch only). For an order the data file names, the
+ * rows called clear for both hands go first, then the rows called clear for one hand, then every other row;
+ * inside each of the three, the order the list had. No row is added and none dropped. With `ruleE` "over"
+ * the first place of rule E is put first again; with "under" the order goes over it. The calls are numbers
+ * copied from the hands' builder's papers (see the data file); nothing of src/hands is opened here.
+ */
+const trialOrder = (item: string, rows: PlaceRow[], ruleE: boolean): PlaceRow[] => {
+  const calls = (handCalls.calls as Record<string, number[][]>)[item];
+  if (!calls) return rows;
+  const hands = (row: PlaceRow): number => {
+    const call = calls.find((c) => c[0] === row[0] && c[1] === row[1] && c[2] === row[2]);
+    return call ? call[3] + call[4] : 0;
+  };
+  const out = [2, 1, 0].flatMap((n) => rows.filter((row) => hands(row) === n));
+  if (ruleE && handCalls.ruleE === "over") {
+    const at = out.indexOf(rows[0]);
+    if (at > 0) out.unshift(...out.splice(at, 1));
+  }
+  return out;
+};
+
 /** The list of one order of the menu, as rows of the file. */
 export const makeServePlaces = (item: string): PlaceRow[] => {
   const kind = orderKind(item);
@@ -176,12 +199,12 @@ export const makeServePlaces = (item: string): PlaceRow[] => {
     if (!add(l)) break;
     standing.push(shapeAt(kind, l.at[0], l.at[1], l.yaw));
   }
-  return out.slice(0, config.table.serve.placesTriedMost).map((p) => {
+  return trialOrder(item, out.slice(0, config.table.serve.placesTriedMost).map((p): PlaceRow => {
     const at: Flat = [round(p.at[0], 4), round(p.at[1], 4)];
     const degrees = Math.round((p.yaw * 180) / Math.PI);
     const room = roomAt([], kind, at, (degrees * Math.PI) / 180, serveStart(kind, serveSide(at[0])));
     return [at[0], at[1], degrees, Math.floor(room * 100000) / 100];
-  });
+  }), at >= 0);
 };
 
 /** The whole file. */
