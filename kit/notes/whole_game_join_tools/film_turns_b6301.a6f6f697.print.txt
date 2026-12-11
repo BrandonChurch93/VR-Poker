@@ -458,3 +458,53 @@ ON PAPER, THE THIRD READER'S ROUGH RELOAD ROW (tests/page.b3635-reload.test.ts l
   6.72 s here), so the row may be timing that stretch and not the hold. The cause of his 4 reds of 22 stays UNKNOWN.
 THE TIP BACK, 11:18:03 AM MT: head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, status 0, dist index sha256 2ae10cca45f9e000..., stamp lobbyStill false as it
   was, 0 browser, the chain alive, disk 1,882 MB.
+
+==== B6359 (3): WAY 3, THE ROUND FACE KEPT PER SPEAKER. BARS IN WORDS AND FORECASTS, WRITTEN 11:23:28 AM MT Dec 11 BEFORE ANY BUILD ====
+(clock read in its own step; disk 1,882 MB free, floor 1,500 MB, MEASURED)
+WHOSE FILES: src/ui/cards.ts and src/ui/lettering/lettering.ts, a scratch trial in them mine by the lead's word B6359 (4). No other file of the page.
+THE FORM, for the trial alone (B6268 (3)); I choose no value and move no pin:
+  - lettering.ts: drawRound itself is left as it is. Beside it two new functions: one makes, for one disc, what drawRound would blend, pixel by pixel:
+    the colour's three bytes and the cover (the very number drawRound hands to blend, as a 64-bit float), with the disc's box; the other lays it on a
+    card by calling the same blend, pixel by pixel, in the same order. Nothing of blend, samplePicture or the rim changes.
+  - cards.ts, captionCard alone: one kept disc per speaker. It is kept under the face picture itself (the same object), the dim, the centre, the radius
+    and the disc's box clipped to the card; when any of these differs the disc is made again and the old one dropped. It is kept only when the caption
+    has a built face (args.face not null); a caption with no face goes the old way. On a kept hit the dimmed copy of the portrait is not made either
+    (it is read by nothing else). The backing, the lettering, the shadow, finish: unchanged.
+  - Trial commit T on the tip 0743e0b4, branch scratch/whole-game-w3-round-face-kept, pushed, named and offered to no one. For the plate's turn alone
+    a read branch R = git merge --no-ff of scratch 5a50d7fc and T (no cherry-pick), since on the tip the plate does not stand inside 60 film turns.
+THE BARS, in the order they are read; I stop at the first NOT MET and mail:
+  B1  tsc --noEmit exit 0 on T.
+  B2  THE BYTE TEST, a script outside the repo (kept in b6301/ as .txt), run against a tree's root with the repo's own tsx:
+      one night per tier (film, rough), startNight(night.first, the preset's seed, captions on, the made-up player), stepped tick by tick to the
+      night's end or 3,600 s of the night, whichever is first (the count of ticks is printed). On every tick, for every caption that has a place, the
+      card's arguments are computed as src/ui/words3d.ts lines 411-446 computes them (rows, minWidthCaps, capPx of the tier, the dim from the lamp with
+      0.16 film and 0.20 rough, the face from the three shipped portraits decoded by the page's own decodePngRgba); each time a key comes into view
+      that was not in view on the tick before, captionCard is called and the card's width, height and the sha256 of its bytes are written down.
+      That is at least every card the page makes (the page keeps 24 cards and makes fewer). The two lists must be equal line for line.
+      First the tip against the tip (two runs; must pass); then the tip against T.
+      What the test does NOT cover, said before: the page copies a baked backing where node draws it (the disc is blended over it by the same blend in
+      both); rough's own walk of the lamps in the scene is not walked (the dim comes from the world's lamp alone); the page's cards themselves are not
+      hashed in a browser. A film night cannot be played out in a page on my machine in the time.
+  B3  THE PLATE'S TURN on film, twice, on R built plain, reader a5.mjs film 60 as in (1833) (base: 109.8 and 82.8 ms on 5a50d7fc).
+  B4  NO ROW GREEN ON THE TIP RED ON T. The rows are named by command: rg -ln "ui/cards|lettering/lettering|ui/words3d" tests  (24 files). Each row is
+      set beside my own reading of the tip (b6091_gather.rows.0743e0b4.json). The reload rows of tests/page.b3635-reload are in the 24 and stay what
+      they are: red by turns, the film row red by name; a red there is on the list. A red off the list: stop and mail at once.
+  B5  WHAT THE KEPT FACES COST IN MEMORY, counted by the byte test: for each kept disc, box width x box height x (3 + 8) bytes, summed over speakers,
+      per tier; and its peak.
+FORECASTS, before the build:
+  H1  B1: exit 0.
+  H2  B2: the tip against the tip equal; the tip against T equal on every card, film and rough. If one card differs I stop there.
+  H3  B3, the miss I expect, said first: THIS FORM DOES NOT SHORTEN THE PLATE'S TURN. The plate's turn is the turn the first card of the first speaker is
+      made on; the kept disc does not exist yet and is made on that turn, by the same arithmetic plus the keeping. Forecast: the plate's turn 85 to
+      125 ms both reads; the round face on it 30 to 55 ms (base 45.6 and 29.3), no less than the base. A read of 75 ms or under on both would be a miss
+      of mine and not a gain I can explain.
+  H4  Where the form does gain: every later card of a speaker with the same dim and place. Forecast in node (not the page): captionCard's mean time on
+      a kept hit 25 to 45 % under the base's on the same card. On the page, rough: the cards of turns 38 and 189 (ask to set 20.2, 16.2 ms) only if
+      their speaker spoke before; on film at one sample a turn the second card of a speaker lies minutes after the press, outside the 60 turns: NOT READ.
+  H5  B4: every row as on the tip; the reload rows red or green by turns, the film reload row red.
+  H6  B5: three speakers; per disc under 1.5 MB on film and under 0.7 MB on rough; under 4.5 MB in all on a page (a page has one tier).
+ON PAPER ONLY, NOT BUILT, since it is not the form opened: the same kept disc made when the face picture is set (at the page's load, before the press)
+  would take the round face off the plate's turn (45.6 and 29.3 ms of 109.8 and 82.8). It moves no picture; it does move work to the load and needs the
+  card's place for a line not yet said (one row or two). It needs the lead's word.
+RUNS: one process at a time, 10 s before each browser read, no build and no read under 1,500 MB, the tip back after with status 0. Nothing named,
+  offered or laid; no row, bar or pin changed; no time limit raised.
