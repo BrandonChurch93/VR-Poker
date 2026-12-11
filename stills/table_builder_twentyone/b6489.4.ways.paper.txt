@@ -1,0 +1,156 @@
+B6489 (4), THE PAPER OF WAYS, BY FILE, NOT BUILT, WRITTEN FOR WHAT WAS MEASURED: A HAND ALREADY GOING WHEN THE
+DEAL CUTS IN. It takes the place of my paper b6471.4.ways.paper.txt (c4100dd8), which stays where it is.
+Nothing built, no row touched, nothing named, nothing offered. The lead rules on it.
+Written 2:15:41 PM MT, Dec 11 2026, by the table's second builder (/root/table_builder_twentyone). Headset: UNKNOWN.
+Every number is MINE and NOT CAST by the first table. Each is marked: MEASURED TODAY (print named), MEASURED DEC 9
+(my own earlier run, as my commit or bars file records it; not run again today), RECKONED (a sum of measured
+lengths, no run) or STATED. Lines are those of ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 (git show).
+
+MISSES FIRST
+ 1. THREE OF THE WAYS ARE NOT NEW. Two were built by me on Dec 9 and ruled on (A, B), one was closed unbuilt (the
+    cap of his hold, under "not the table's"). The lead's B5469 stands: no fifth form of the cards' way. This
+    paper names forms; it asks for none.
+ 2. The step with the yaw asked at the tick itself is NOT MEASURED (my print b6489.3.yawgrid.print.txt, 28f9093e,
+    miss 1): my probe did not pose it. Every line below that leans on it is marked RECKONED.
+ 3. The first and second forms of the cards' way: I do not hold their words. UNKNOWN to me.
+ 4. RECKONED sums of lengths are the most a step can be, not the step: the cut's 60.52 mm MEASURED stands against
+    60.85 by sum (36.53 + 11/12 of 26.53).
+
+0. THE TWO CASES
+ a. A HAND ALREADY GOING WHEN THE DEAL CUTS IN: MEASURED, seed 2 alone. This paper is written for it.
+ b. A LOOK'S START ON THE DEAL'S FIRST TICK: A CASE NOT MEASURED. On the one cut read on each code (31056 on
+    ab14c7dc, 30968 on a97378a6) a look does start on the cut and its part of the hold's step is 0.00 mm
+    (20867cd1). No cut where a look's start moves his hold has been found or read by me; whether there is one on
+    any seed is UNKNOWN. Nothing below is reckoned for it.
+
+1. WHAT THE STEP IS MADE OF, BY FILE
+ src/scenes/table/draw.ts:1832 carryFan. 1856-1858: the share of a card in his fan is the lesser of what he plays
+ (byPlay) and the card's own count (fanUpOf). 1866-1868: his left hold is read AS HE IS POSED ON THIS TICK.
+ 1876: the card's place in his hand is from that hold. 1885: fanWayPose(row place, hand place, share, ...).
+ src/scenes/table/cards.ts:995-1002 fanWayPose: place = row + (hand - row) x share.
+ draw.ts:1888: for Sal byPlay is salFanUp(world.men.Sal, frame.tick). cards.ts:1286-1307 salFanUp: "Each tick it
+ goes 1 / FAN_WAY_TICKS toward where salLaysCardsDown has it, THE TICK IT CHANGES INCLUDED" (its own words, 1280).
+ FAN_WAY_TICKS = 12 (cards.ts:881).
+ So on the cut's tick a card goes from the hand's place of the tick before to
+   row + (hand of this tick - row) x 11/12:   11/12 of the hand's step and 1/12 of the way, in one step.
+ The world's own way does otherwise: cards.ts:1175 stepFanWays, 1206-1213 "THE WAY TAKES NO STEP OF ITS OWN ON THE
+ TICK HIS BODY STEPS" (commit cba25d3f, Dec 5), called at src/scenes/table/index.ts:413-420. The world lays his
+ fan a tick after the cut (index.ts:244 syncSalFan, called at 350; cards.ts:1325 layFanOnItsWay), so the cut's
+ tick is drawn by salFanUp alone, and the cut is always a tick his body steps (his action starts on it).
+ MEASURED DEC 9 on 81b224a5 (the same src as ab14c7dc), print b5469.3.cut36.line.81b224a5.ticks.txt, cut 31056,
+ card.39 (way 438.37 mm), the hold's step and the card's step, mm:
+   tick      +0      +1     +2     +3     +4     +5     +6     +7     +8
+   hold      26.53   0.00   0.00   0.00   33.15  0.00   0.00   0.00   78.32
+   card.39   60.52   12.18  48.71  48.71  22.10  46.16  46.16  46.16  26.11
+   share     0.9167  0.8889 0.7778 0.6667 0.6667 0.5556 0.4444 0.3333 0.3333
+ The cut's tick is the one tick of the way where the hand's step and a step of the way are laid together. On +4
+ and +8 the hand steps 33.15 and 78.32 mm and the card takes 22.10 and 26.11 mm, because the way stands there.
+ MEASURED TODAY (print b6471.2.lookstep.print.txt, 20867cd1): with nothing new the hold would have gone 15.75 mm
+ on that tick (on a97378a6: 0.32). See 1a for what the 15.75 mm is. RECKONED: with a way of 438.37 mm the lengths' sum passes
+ 60 mm once the hold steps more than 25.6 mm on a cut ((60 - 36.53) x 12/11). The other 23 deals of the night:
+ 5.07 to 14.29 mm (MEASURED DEC 9). STATED by the men's builder, his read: up to 35.16 mm on seed 1987.
+
+1a. WHAT THE HAND'S 26.53 MM IS MADE OF (MEASURED TODAY, print b6489.3.yawgrid.print.txt, 28f9093e; seed 2)
+ Sal is idle and looks at the pot from tick 31012. On the 16 ticks to the cut his left hold steps on every fourth
+ tick alone, with the yaw the look lays on his chest: 5.94 mm (0.809 deg), 8.21 (1.122), 10.67 (1.461), 13.26
+ (1.819), and on the cut 26.53 mm (2.162 deg). On the 12 ticks between: 0.00 mm, 0.000 deg.
+ At the cut, with that yaw held at the tick before's: with nothing new the hold goes 0.70 mm; as he is, 11.92 mm.
+ So of the 15.75 mm, 15.74 is the chest's yaw; the deal's own first step without it is 11.92 mm.
+ BY FILE: the yaw is held to his body's whole step by src/scenes/sal/built/man.ts:2143-2147 (words at 2133-2142,
+ the lead's B2864); his body's steps are counted from his action's start (src/scenes/men/lookhold.ts:73-76,
+ sinceBodyStep), every k ticks (man.ts:382, tickHz / puppetStepHz; 4 by the run's grid); a new action's first
+ tick is a step. So, BY FILE AND NOT BY A RUN, on a cut the chest takes the look's whole turn since his body's
+ last step: 1 to 4 ticks of it, by where the cut falls. Here it fell 4 ticks after his last step (31052).
+ NOT MEASURED: that count on any other cut; the yaw of the ticks between.
+
+2. THE WAYS ON THE TABLE'S SIDE, IN FULL (each for a hand already going at the cut)
+ A. THE CUT'S TICK TAKES NO STEP OF THE WAY (the draw alone; the world's way untouched). The card's first step is
+    the hand's alone. THIS IS THE THIRD FORM, BUILT: eeca8fdb on twentyone/local-firsttick (it has ab14c7dc).
+    Lines: cards.ts salFanUp 1286-1307 alone (21 added, 4 out by git diff --stat ab14c7dc eeca8fdb -- src): down
+    goes as stepFanWays goes, none on a tick his body steps, 4/3 of a twelfth on the three between; up as it was.
+    Whose: the table's (salFanUp whole from 15f93118, "table: a man's card goes ... over 12 ticks", Dec 5).
+    Read by: draw.ts:1888 alone in src (git grep). Rows that read it: tests/table.loosesteps.test.ts (bar 0.06 at
+    line 48), tests/table.fansteps.test.ts (0.06 at 108, 0.08 at 117; rows at 185, 469, 523),
+    tests/scene.sal.actions-props.test.ts 504-592 and tests/scene.sal.transitions.test.ts 642 and 849 on (Sal's
+    cards through tableSystem.draw; Sal's scene's rows).
+    MEASURED DEC 9 on eeca8fdb: tests/table.loosesteps 1 passed, 201.28 s; tests/table.fansteps 6 passed,
+    289.89 s; the table's steps over 60 mm 0; the cut's tick 0.11 to 26.53 mm on 36 cuts; the tick after 40.89 to
+    55.15 mm, over 50 mm on 6 of 36, none over 60; tick 31057 48.71 mm. Sal's scene's rows on it: NOT RUN by me
+    then, UNKNOWN.
+    RULED: closed as no mend by the lead's B5261 (1) after the blind sheet m449 (both readers measured the far
+    step moved one tick on). Taken up again as "the narrower form" under B5456 (2), bars written at 3eaf5724, the
+    rows seen red, NOT BUILT again.
+ B. THE WAY A TWELFTH A TICK, NONE ON THE CUT. THIS IS THE FOURTH FORM, BUILT: 2c76e80d on
+    twentyone/local-fan-fourth. Lines: cards.ts stepFanWays (1175-1225) and salFanUp; 41 added, 13 out.
+    Whose: the table's (cba25d3f, e53c2d31, fcf486c2, 15f93118, Dec 5).
+    Rows that read it: those of A, and the readers of the world's count data.fanUp: tests/scene.sal.smoke-track
+    352-396 (Sal's scene's), tests/men.lookhold.test.ts 58 with src/scenes/men/lookhold.ts:66 (the men's
+    builder's), tests/table.tier-and-engine.test.ts 590.
+    MEASURED DEC 9 on 2c76e80d: loosesteps exit 0, largest 42.82 mm, over 50 mm on 0 of 36 cuts; fansteps 6 of 6,
+    largest 43.52 mm; the night's happenings the line's on seeds 2 and 1987. NOT MET: it turns
+    tests/scene.sal.smoke-track.test.ts line 394 red ("expected 0.7585... to be less than 0.75"); the fan's rest
+    comes at +15 against +13; the uneven step on the body's tick 133 of 2,683 against 15 of 2,490.
+    RULED: no sheet, not offered; no fifth form without the lead's word.
+ C. THE HAND'S STEP LEFT OUT OF THE CARD'S FIRST STEP (the lead's second, B6471 (4)). NEVER BUILT.
+    The one way of the five whose first step does not grow with how fast his hand is going at the cut.
+    On the cut's tick the card's place in his hand is from his left hold AS IT STOOD THE TICK BEFORE; the card
+    goes 1/12 of the way and no more. The reader is there already: draw.ts:1809-1831 holdLThen (0d44899e, Dec 5,
+    the lead's B960 (2); also used at 1884 for the turn, B1084 (1)). Lines it would touch: draw.ts 1866-1885,
+    inside carryFan (for all three men) or by a word in Sal's call at 1888 (for him alone). Whose: the table's
+    (15f93118, e53c2d31, 5998bc4d, 1cdcdf6f, 0d44899e, fcf486c2; four lines 606cb5b2 "the light's lines for
+    draw.ts", Dec 6, are the light's, STATED by that commit's title).
+    Rows that read it: tests/table.loosesteps, tests/table.fansteps (the row at 469, "the drawer keeps nothing",
+    reads that a tick is drawn the same whether the ticks before were drawn or none: holdLThen reads the state,
+    not a kept draw); tests/table.carryfan.test.ts 103-117 and tests/table.heldcards.test.ts 184-195 IF it is put
+    inside carryFan for Vince and Donnie (they hold the card to 0.01 mm of its place by the hold of the tick);
+    Sal's scene's rows of A.
+    RECKONED for cut 31056, no run: tick +0 35.28 to 36.53 mm (way / 12, five cards; the way as measured to the
+    hand of the cut's tick: to the hand of the tick before it is up to 2.2 mm a twelfth more or less); tick +1
+    at most 35.76 mm
+    (8/9 of the hold's 26.53 = 23.58, and way / 36 = 12.18, as a sum of lengths; the drawn step is that or less);
+    +2 on as the line: 48.71. With the hold at 35.16 mm (STATED, seed 1987): +1 at most about 43.4 mm.
+    What it costs, by file: Sal posed twice more on that tick (draw.ts:1825 and 1827); its time UNKNOWN. For one
+    tick the card stands off his hand by 11/12 of the hand's step (24.3 mm here) and closes it on +1, a tick his
+    hand does not move. How that reads to an eye: UNKNOWN, no picture drawn.
+    It leaves the steps of 50 to 55 mm on the ticks after as they are (not asked: the bar here is 60).
+ D. THE CARD'S WAY RECKONED FROM THE HAND'S PLACE OF THE SAME TICK (the lead's first, B6471 (4)). By file this
+    is WHAT STANDS: draw.ts:1866-1868 read the hold of this tick and 1885 lays the way from it. That is why 11/12
+    of the hand's step is in the card's step. I read two other things the words could mean:
+    D1. the way's count starts so that the first step is the hand's alone: that is A.
+    D2. the step is MEASURED from the hand (how far the card went against the hand, not against the room): that
+        is a change of what tests/table.loosesteps and tests/table.fansteps measure, not of the table. I do not
+        put it forward; it would be a bar moved, which is the lead's word alone.
+ E. A LONGER WAY: FAN_WAY_TICKS 12 to 16 (cards.ts:881). RECKONED: 15/16 of 26.53 + 438.37 / 16 = 52.27 mm on the
+    cut; past 60 again at a hold of about 34.8 mm. It changes every way of every man both ways: cards.ts 883,
+    985 (WAY_TURN_STEPS), 1276, stepFanWays; read by src/scenes/men/lookhold.ts:66 and by 6 test files that
+    import FAN_WAY_TICKS (scene.sal.actions-props, scene.sal.smoke-track, scene.sal.transitions, table.carryfan,
+    table.fansteps, table.heldcards). The weakest of the five by its own sum. Not built.
+ NOT THE TABLE'S, one line each, none of it mine:
+ - the yaw asked at the tick itself, or any change of the hold at man.ts:2143-2147: the men's side (Sal's scene's
+   file, the lead's B2864); what it would leave of the 15.75 mm is NOT MEASURED (RECKONED on a guess of an even
+   turn, which I cannot back: about 4.6 mm, 0.70 + 3.9).
+ - a cap of Sal's hold's step: summed by me Dec 9 (b5469.3.cut36.print.txt), CLOSED unbuilt by the lead's B5487.
+
+3. THE WAYS SIDE BY SIDE (cut 31056, card.39, mm; his hold going 26.53 mm on the cut)
+                         tick +0   tick +1   +2, +3    built   the two table rows        other rows
+   the line (ab14c7dc)   60.52     12.18     48.71     -       red, 2 over 60 (M today)   -
+   A third form          26.53     48.71     48.71     yes     green (M Dec 9)            Sal's: UNKNOWN
+   B fourth form         26.53     36.53*    36.53*    yes     green (M Dec 9)            smoke-track 394 red
+   C hand's step out     36.53 R   35.76 R   48.71     no      UNKNOWN                    UNKNOWN
+   E way of 16 ticks     52.27 R   UNKNOWN   36.53 R   no      UNKNOWN                    UNKNOWN
+   M = MEASURED, R = RECKONED. * RECKONED for this card (way / 12); MEASURED on the night: the tick after the cut
+   30.67 to 41.36 mm on 36 cuts.
+
+ HOW EACH STANDS AS THE HAND GOES FASTER AT THE CUT (RECKONED, sums of lengths, way 438.37 mm, no run):
+   the line: first step up to 36.53 + 11/12 of the hold's step; past 60 at a hold over 25.6 mm.
+   A, B:     first step = the hold's step; past 60 at a hold over 60 mm. Largest MEASURED DEC 9: 26.53 (seed 2).
+   C:        first step 36.53 whatever the hold; the tick after up to 8/9 of the hold's step + 12.18; past 60 at
+             a hold over 53.8 mm.
+   E:        first step up to 27.40 + 15/16 of the hold's step; past 60 at a hold over 34.8 mm.
+ The hold's step on a cut: 5.07 to 14.29 mm on the other 23 deals of the night, 26.53 on this one (MEASURED DEC
+ 9, seed 2); up to 35.16 mm on seed 1987 (STATED by the men's builder, his read, not mine).
+
+4. WHAT THIS PAPER DOES NOT SAY
+ That any way is to be built; that the bar, either code or a ruling is wrong; how any of them reads to an eye;
+ a look's start (case 0b); any seed but 2 (and 1987 where named); the time of any of them on the headset.
+ MY DEFAULT UNTIL THE LEAD'S WORD: nothing built, no row touched, the two rows red by name on ab14c7dc.
