@@ -5171,3 +5171,25 @@ TICK 24: the least against glass.You 10.3 mm, by the wrist at (0.2272, 0.8354, 0
 **UNKNOWN:** how the bottle is moved in 15 of the 29; why the world's hold comes later than the script's in 9 starts on 1c6baf8b (and so on 0743e0b4).
 
 **Reds by name, unchanged:** the seam row at 2 of 180, the three overframe rows, flareglow (c), P15 on both tiers; on scratch only, the four bottle rows.
+
+## 101. In words, forecast first: what the game itself records as striking the bottle in the 15 (read-only, 1c6baf8b) (9:52 AM MT)
+
+**Why.** Section 99 left one line of mine UNKNOWN: in 15 of the 29 right-hand starts in which the bottle moves and the hand's push on a copy does not name it, nothing stood at the bottle's outline by the port's plain radii, within 1 mm, before or after the tick. STATED from the file, 1c6baf8b: the table's step runs two substeps in a tick (config/showcase.json, clock.physicsSubsteps 2), each moving every free thing and then running pushApart (src/scenes/table/things.ts, stepFreeThings); pushApart reads a thing by radiusOf, the kind's plain radius whether it stands or lies (line 159), and writes the game's own record of a hit (sayImpact: data.lastHitTick, data.lastHitOn on the first of the pair) when the two close faster than SIM.bounceMin, 0.35 m/s. So a thing that met the bottle in the first substep and went off in the second is not at the outline after the tick, and my 1 mm was too narrow a look. That is a reading of the file, not a count.
+
+**The read, read-only, on 1c6baf8b:** `npx tsx /tmp/fg/lv/cfg/bottle15.mts` (bottle29.mts with three reads more; no src line; the tree's status 0 after). The same 180 right-hand starts of the bought quarters and flare. On the tick the bottle first moves:
+
+1. The game's own record: every thing whose data.lastHitOn is the bottle with a data.lastHitTick new on that tick, and the bottle's own lastHitOn if its lastHitTick is new on that tick.
+2. By the table's own radii (radiusOf and halfOf of things.ts): each free thing that is not flat and stands in the bottle's heights, with its gap to the bottle before the tick and its flat speed before and after; "within one tick's way" when the gap is no more than the greater speed over the tick rate.
+3. For each such thing, the angle between the way the bottle went on the tick and the line from that thing, before the tick, to the bottle.
+
+**Forecast.**
+
+- K1, THE CONTROL OF THE TOOL, good trust: the split is 29 and 151; by the port's radii the 29 are glass.You 14 and nothing 15, the 151 nothing 151, as bottle29.mts printed. If not, the tool is in doubt and the lead hears at once.
+- K2, medium trust: in the 15, the game's own record names the player's own glass against the bottle on that tick in at least 12.
+- K3, low trust: in the 14, the same in at least 10.
+- K4, medium trust: in the 151 the game's own record names nothing against the bottle on that tick in at least 145.
+- K5, low trust: by the table's own radii the player's own glass is within one tick's way of the bottle before the tick in at least 25 of the 29.
+
+**Limits.** The game's record is written only when the two close faster than 0.35 m/s and not inside its own cooldown; no record is not proof of no meeting. "Within one tick's way" says a thing could reach the bottle, not that it did. The read names what the game says struck the bottle; it changes nothing and mends nothing.
+
+**Nothing mended.** The fault stands by name as found; whose file a mend opens in is the lead's to rule (B6311, 6).
