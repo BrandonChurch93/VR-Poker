@@ -30,3 +30,18 @@ For each eye (`R` = viewer's left, `L` = viewer's right):
   - `LASH`: `L < 45.0` AND (`S >= 0.62` OR `R/G >= 2.20`)
   - `SHADE`: (`RB >= 0.27 * skin_rb` AND `L >= 35.0`) OR (`RB >= 0.32 * skin_rb`)
   - `IRIS`: otherwise
+
+## B6565 (4) Reader v2.2 Updates (warm-lamp build branch; studio copy branch unchanged)
+Each changed rule and the spent px rows that called for it (counted as spent, no proof):
+1. **Pupil-ROI lock narrowed to inner eye-socket band**: `[0.24W..0.40W]` and `[0.60W..0.76W]` x `[0.42H..0.60H]` (was `[0.20W..0.42W]` / `[0.58W..0.80W]` x `[0.38H..0.62H]`).
+   - Spent rows: `donnie_rough_rest` (`x=117 y=131..140`, `x=358 y=129..141`) and `donnie_rough_f133` (`x=105 y=133..141`, `x=371 y=135..143`), where the wider ROI locked onto dark outer brow/hair.
+2. **Bright-sclera WHITE clause + 1-px iris-to-sclera border bridge**:
+   - `is_white_px` adds `OR (L >= 150.0 and RB / max(L, 1.0) <= 0.26 and R/G <= 1.22)` so lit white sclera stays `WHITE` when the cheek patch below is in shadow.
+   - Before stopping at a `SKIN` pixel during the walk, peek 1 px ahead (`yy + step`): if `yy + step` is `WHITE`, treat `yy` as the 1-px antialiased iris-sclera border and continue into the sclera.
+   - Spent rows: `vince_film_rest` R (`x=131 y=171..174`) and L (`x=297 y=153..157`).
+3. **Shaded upper-lid lookahead extended to 3 px**:
+   - `SHADE`-to-`SKIN` lookahead checks `a in (1, 2, 3)` (was `(1, 2)`) and includes dark warm lid crease `(R/G >= 2.60 and L >= 15.0 and RB >= 0.30 * skin_rb)`.
+   - Spent rows: `vince_rough_rest` R (`x=133 y=151..154`).
+4. **Lash-valley stop restricted to upper lid (`step == -1`)**:
+   - The `in_iris` dark-valley lash stop runs only when walking upward (`step == -1`), preventing false stops on the lower iris limbus.
+   - Spent rows: `sal_film_rest` L (`x=286 y=164..165`) and `sal_rough_rest` L (`x=286 y=164`).
