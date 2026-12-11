@@ -1580,6 +1580,90 @@ rig, the body's files, the table's files, game.ts, respond.ts, the puppet's fold
 A row first, seen failing (E1 as a test of ages 52 to 84), then the mend. If any of E1 to E6 is missed the trial closes NOT MET by
 name and is not mended in place.
 
+## 31. Row (h), the END'S RULE READ ON SCRATCH (written 6:17 AM MT Dec 11). No trial opened; no commit of the rule on any branch
+
+Forecast pushed first (8962d46a, kit/notes/sal2/WORDS.b6194-4-end-rule-read.md). MEASURED by
+`PL_RULE=<0|1> PL_SEED=<n> PL_TIER=<tier> npx vitest run tests/zz.b6194.r.test.ts --project unit` on the join as it stands with the
+printing hooks of man.hooks.py in man.ts (working tree alone, put back); keys.ts not touched: the rule is laid by the test's own
+hook after the rig and before keysHandOver (turn = the clip's + (the rig's - the clip's) x (1 - (age - 52) / 32) for a whole-step
+age over 52 and under 84). A first pair (rough night 7, 6:10 AM) then 10 runs (rule 0 and rule 1; rough nights 3, 7, 11, 12, film
+night 7; 6:12 to 6:15 AM), all exit 0, one process at a time; disk 1,629 MB before each, low 1,615. Rule 0 against the kept prints
+of Dec 10: 0.05 mm at the most on any coordinate (the kept prints are to 0.1), 5 of 5. Prints and tables:
+kit/notes/sal2/prints/b6194/r/ (tabler.md). B6210 of 6:12 AM (yes to a trial, bars E1 to E7 as pushed) crossed my 6:07 AM mail
+that withdrew the trial; this read shows three of those bars missed as pushed, so no trial is built (31.4).
+
+### 31.1 A RED OF TODAY I DID NOT FORECAST (rule 0; none of it is the rule's)
+I wrote "the skin's lowest over the rail's top I say 30 mm or more". Read, TODAY: the drawn skin of his right arm (points weighted
+over half to upper_arm_R and forearm_R) stands UNDER THE FELT'S TOP INSIDE 600 mm from the table's middle at ages 44 to 60 on 4 of
+4 nights.
+| run, today | lowest over the rail's top, ages 36 to 68 by fours, mm | points under the felt's top inside 600 mm, same ages | where the lowest stands, age 44; age 56 |
+|---|---|---|---|
+| rough night 3 | -11.2, -8.1, -43.1, -47.1, -24.4, -25.4, -22.5, -2.7, 32.1 | 0, 0, 26, 53, 60, 78, 51, 0, 0 | 523.7 mm out in sal_jacket; 582.8 in sal_body |
+| rough night 7 | -5.0, -1.9, -58.2, -52.0, -26.2, -27.1, -24.0, -4.5, 29.8 | 0, 0, 23, 54, 72, 78, 53, 0, 0 | 599.8 in sal_jacket; 581.6 in sal_body |
+| rough night 11 | -4.3, -2.7, -54.9, -47.6, -23.3, -24.9, -22.4, -2.0, 33.8 | 0, 0, 12, 42, 51, 70, 51, 0, 0 | 596.6 in sal_jacket; 582.1 in sal_body |
+| rough night 12 | -10.5, -5.8, -46.9, -48.7, -24.6, -25.7, -22.0, 5.3, 49.6 | 0, 0, 26, 54, 60, 78, 50, 0, 0 | 517.3 in sal_jacket; 582.6 in sal_body |
+| film night 7 | -12.3, -8.7, -66.4, -53.2, -36.9, -30.6, -24.0, -4.6, 29.4 | 2, 0, 203, 168, 168, 181, 116, 0, 0 | 590.4 in sal_jacket; 599.1 in sal_jacket |
+The rail's top is the felt + 12.0 mm (layout.ts railRise), so the lowest is 31.1 to 46.2 mm under the felt's top on rough and 54.4 on
+film, at 517 to 600 mm out: by layout.ts's numbers (felt 517, outer edge 600; STATED by the file) that is inside the rail's ring.
+The table's drawn mesh was not read: whether the skin is inside its drawn body is UNKNOWN. No row reads it: row (i) (mine) reads
+the elbow's JOINT, which at age 44 stands 605.2 mm out (night 7), outside the edge, with its sleeve inside. Ages 44 to 52 are
+before the rule begins; the cause by file is not read yet: UNKNOWN.
+
+### 31.2 Forecast misses of this read, 7
+1. The skin over the rail, today: said 30 mm or more over; read 24.9 to 36.9 mm UNDER the rail's top in ages 52 to 84 (31.1).
+2. E3, the wrist at ages 56 to 72: said within 0.5 mm; read 2.1, 2.3, 2.9, 5.4 mm at age 72 (the wrist stands at the guard's limit
+   toward the little finger, 32.5 deg, today and with the rule).
+3. E3, the wrist at age 76: said 0.2 to 1.5 mm; read 4.8 to 9.2.
+4. E5 at age 80, night 12: said 5 to 20 deg; read 22.8 (nights 3, 7, 11: 11.9, 11.0, 12.8, inside the band).
+5. E4's skin on film night 7: said missed by its letter; read 0.0 by its letter (the lowest of ages 52 to 84 is at age 52, before
+   the rule), though lower age by age (-3.3 to -14.5 mm at six of seven ages).
+6. E1, night 12: said 54.7 to 6 mm; read 47.4.
+7. The last step's wrist: said smaller than today's on each night; read LARGER on nights 3 and 7 (13.3 against 12.6; 11.4 against 10.1).
+
+### 31.3 The bars as pushed, read with the rule on scratch (nights 3, 7, 11, 12 rough; night 7 film as rough unless said)
+| bar | read | |
+|---|---|---|
+| E1 elbow steps, ages 52 to 84 | largest 34.5, 34.7, 35.9, 47.4 (today 113.5, 104.9, 121.8, 216.4); over 60: 0 (today 3, 3, 3, 4) | INSIDE |
+| E2 ages 0 to 52 as today | 0.00 mm | INSIDE |
+| E3 the hold, ages 56 to 92 | 0.18, 0.16, 0.18, 0.23 mm at the most (age 80) | INSIDE |
+| E3 the wrist, ages 56 to 92 | 0.0 at ages 56 to 68; age 72: 2.3, 2.1, 2.9, 5.4; age 76: 5.2, 4.8, 5.6, 9.2; age 80: 11.5, 10.6, 12.1, 18.0 | MISSED |
+| E3 the shoulder | 0.00 | INSIDE |
+| E4 the elbow under the felt inside 600 mm | 0 whole steps (today 0); the joint stands 719.2 to 782.2 mm out, as low as 19.4 mm under the felt's height there (today 5.9) | INSIDE |
+| E4 the arm's skin over the rail inside 600 mm | lowest of ages 52 to 84: -28.0, -29.8, -27.7, -28.4 against today's -25.4, -27.1, -24.9, -25.7: 2.6 to 2.8 mm lower; film night 7 -36.9 both. Points under the felt inside 600 at ages 56, 60: 78 to 80 and 53 to 56 (today 70 to 78 and 50 to 53); film 191, 134 (today 181, 116) | MISSED (rough) |
+| E5 the knuckles' line, ages 56 to 84 | within 0.1 deg at ages 56 to 72; age 76: +0.2, +0.2, +0.2, +0.8; age 80: +11.9, +11.0, +12.8, +22.8 | MISSED |
+| row (e) the wrist inside the guard's limits | 0 whole steps over by more than 0.01 deg, today and with the rule; most 35.5 to 40.2, 8.9 to 9.5, 32.5 deg | holds |
+| row (h) whole, steps over 60 | 10, 7, 6, 10 = 33 (today 46) | NOT MET still, as said |
+What stands behind E5's miss, MEASURED: today the knuckles' line runs 18.9, 18.7, 9.0, 25.4 deg at ages 72, 76, 80, 84 on night 7
+(night 12: 18.9, 17.8, -7.3, 24.0): a dip at age 80 and a last step of +16.3 to +31.3 deg. With the rule: 18.8, 18.8, 20.0, 25.4
+(night 12: 18.8, 18.6, 15.5, 24.0), a last step of +5.4 to +8.5. The bar as I wrote it holds the hand to today's dip.
+The last step 80 to 84, today against the rule: elbow 113.5, 104.9, 121.8, 216.4 against 13.9, 12.4, 14.8, 26.6; wrist 12.6, 10.1,
+13.7, 24.5 against 13.3, 11.4, 13.5, 15.4; hold 2.6, 2.9, 2.6, 2.4 against 2.8, 3.0, 2.8, 2.5. The wrist's and the hold's largest
+steps of ages 52 to 84 are today's own (49.0 to 58.7 and 50.9 to 60.3, at age 68), untouched.
+The rule's aim against the drawn turn: 5.4 to 5.5 deg at the most (age 56); keysHandOver keeps the side it is given.
+
+### 31.3b Beside E5, as B6211 (3) asks: the knuckles' line at ages 56 to 72 and at ages 76 to 84 apart, and its change in one whole step (MEASURED, the same runs)
+| run | the knuckles' line from level, deg, ages 52, 56, 60, 64, 68, 72: today | with the rule | ages 76, 80, 84: today | with the rule | change in one whole step, 72 to 76, 76 to 80, 80 to 84: today | with the rule | today's largest change in one whole step, ages 52 to 72 |
+|---|---|---|---|---|---|---|---|
+| rough night 3 | 19.2, 19.2, 19.0, 18.9, 18.9, 18.9 | 19.2, 19.2, 19.0, 18.9, 18.9, 18.8 | 18.6, 7.8, 25.2 | 18.8, 19.7, 25.2 | -0.2, -10.8, +17.4 | +0.0, +0.9, +5.5 | 0.2 |
+| rough night 7 | 19.1, 19.2, 19.0, 18.9, 18.9, 18.9 | 19.1, 19.2, 19.0, 18.9, 18.9, 18.8 | 18.7, 9.0, 25.4 | 18.8, 20.0, 25.4 | -0.2, -9.7, +16.3 | +0.0, +1.2, +5.4 | 0.2 |
+| rough night 11 | 19.2, 19.2, 19.0, 18.9, 18.9, 18.9 | 19.2, 19.2, 19.0, 18.9, 18.9, 18.8 | 18.6, 6.6, 25.1 | 18.8, 19.4, 25.1 | -0.3, -11.9, +18.5 | +0.0, +0.6, +5.7 | 0.2 |
+| rough night 12 | 19.1, 19.2, 19.0, 18.9, 18.9, 18.9 | 19.1, 19.2, 19.0, 18.9, 18.9, 18.8 | 17.8, -7.3, 24.0 | 18.6, 15.5, 24.0 | -1.0, -25.1, +31.3 | -0.3, -3.0, +8.5 | 0.2 |
+| film night 7 | 19.1, 19.2, 19.0, 18.9, 18.9, 18.9 | 19.1, 19.2, 19.0, 18.9, 18.9, 18.8 | 18.7, 9.0, 25.4 | 18.8, 20.0, 25.4 | -0.2, -9.7, +16.3 | +0.0, +1.2, +5.4 | 0.2 |
+Today's largest change in one whole step at ages 76 to 84: 17.4, 16.3, 18.5, 31.3 deg (the last step); with the rule 5.5, 5.4, 5.7, 8.5.
+
+### 31.4 Where it rests
+By the bars as pushed the END rests NOT MET by name: E3's wrist, E4's skin and E5 are read missed on scratch. No trial branch is
+opened; agent/sal2-elbow-end-trial does not exist. I restate no bar of my own. ON PAPER ONLY, for the lead's word:
+- E5 and E3's wrist as I wrote them hold the hand to today's place at ages 76 and 80, where today's hand dips and snaps. A bar by
+  steps would read: the knuckles' line's change and the wrist's step in any whole step of ages 52 to 84 no larger than today's
+  largest in those ages. Read against that: knuckles +5.4 to +8.5 against today's +16.3 to +31.3; wrist as today's largest.
+- E4's skin: the rule from age 52 lowers the elbow 9 to 15 mm at ages 56 to 64, where the arm's skin is already under the felt's
+  top (31.1), and adds 2 to 5 points there on rough, 10 to 18 on film. A rule that begins at age 68 (PAPER 3 of section 30.3:
+  35.7, 35.3, 36.7, 46.1 on paper) touches no age where the skin is under; it keeps one number from age 68, which keys.ts today
+  does not. Not built, not read.
+- The red of 31.1 is today's and is in no row. Its paper is my next piece unless the lead says otherwise: whose it is by file
+  (the plan's way home over the rail, the rig, or the lean), read from kept prints first.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
