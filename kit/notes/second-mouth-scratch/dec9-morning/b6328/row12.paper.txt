@@ -1,0 +1,34 @@
+row12.paper.txt -- row 12 left (the taper) on paper (B6328 (4), the next item of my list). Written 10:50:48 AM MT Dec 11 (clock read).
+A read at rest of draw c111's log (the base film, laugh's peak). No draw, no make, no bar moved. By B6312 (6) nothing is opened on rows 5, 9 and 12 left; by B5393 no mend of the ends. A paper only.
+Command: python3 c111row12.py page_c111.film.log (tool and words pushed in 54a30a92 before the run; out: c111row12.out).
+
+MISSES FIRST
+- Forecast T2 missed on the middle: the outline's middle tenth is 20.7 px, not 16 to 17. I had read the first columns only.
+- Forecast T3 missed with it: the page's middle (20.5 px) stands 0.2 px under the outline's, not 3.5 to 4.5 px over. The row as lit in the middle is the upper teeth's own px.
+- Forecast T4 missed: the left tenth's mean Lum is 37.6 under the middle's, not more than 40 (141.6 against 179.2). The right's is 56.3 under (122.9).
+- Held: T1, T5, and T2 on the two ends (15.5 and 16.5 px).
+
+THE RULE (MEASURED: sed -n 577,583p mp.base.ts): the row as lit (Lum over 100, green over 0.7 of red), column by column; the mean height of a tenth of its columns at each end over the middle tenth. Bars: the copy's 0.443 left and 0.697 right, each within 0.06.
+
+MEASURED
+- The page: 130 columns, tenths of 13. Left 13.8 px, right 13.7 px, middle 20.5 px: 0.673 (RED) and 0.668 (inside).
+- The band at the page's middle asks a left tenth of 7.85 to 10.31 px: 3.5 to 5.9 px shorter than now. The right's band is 13.06 to 15.52 px.
+- The copy's two ends differ: 7.4 and 11.7 px over 16.8 px, end columns 2 and 8 px. Mine read alike: 13.8 and 13.7 px, end columns 11 and 9 px.
+- The outline alone (the upper teeth's draw, flat white, cut 127) on the page's columns: left 15.5 px, right 16.5 px, middle 20.7 px: 0.747 and 0.796. At the cuts of 140 to 194: 0.755 to 0.765 and 0.792 to 0.802.
+- So the row as lit is shorter than the outline by 1.7 px a column at the left end and 2.8 px at the right; in the middle by 0.2 px. Those px of the outline do not pass the row's own cut (Lum 100, green 0.7 of red).
+- The left tenth column by column: the first 10 columns are each 15 px, y 535 to 549; the next 3 are 17 px, y 535 to 551. A level top and a level bottom: no taper in the outline's first 10 columns.
+
+WHAT IT SAYS
+1. The left end of my row is blunt: 15 px tall from its second column on. The copy's left tenth is 7.4 px with an end column of 2 px.
+2. A WEAKNESS, new by name: row 12 right reads inside its band (0.668, band 0.637 to 0.757) on px the corner's dark takes out of the row. By the outline alone the right reads 0.796: outside. If the right end's teeth were lit as the middle, row 12 right would turn red with no shape moved. So the right is no end MET.
+3. The bar asks two unlike ends. My two ends read alike within 0.1 px.
+
+WHOSE
+- The ends' shape is my piece's (the upper row's ends). B5393 shuts every mend of the ends; B6312 (6) opens nothing on this row. I name no number and ask no draw.
+- The px the dark takes at the ends are the lamps' side and the corner's dark of rows 13 and 15.
+
+UNKNOWN
+- How much of the copy's left taper is the lip over the teeth and how much the teeth's own shape. I open no approved picture for it.
+- What left height a number of my file would give. No forecast, so no number.
+
+FAR DOTS, by name: film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
