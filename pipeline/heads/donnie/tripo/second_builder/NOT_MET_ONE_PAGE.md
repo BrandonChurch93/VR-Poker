@@ -252,3 +252,11 @@ I worded does not read. Nothing is named or placed; a4ed93f6 stays on scratch; t
 (rhf6/EAR_SHEET_FORECAST_BEFORE_IT_GOES.md, last section; key and record on sheets/donnie_head_second at 906212a0a).
 The sheet's left column was px of F3 from a /tmp copy, against B5986 (2): my miss; its png is out of that branch's tip
 (4507860cc), no history changed. The 8 older sheets in that tip carry F3 px too; what is done with them is the lead's.
+
+Added 4:55 AM MT, Dec 11 (item 2, the film's brows): counts in memory alone, jobs 1235 and 1236, nothing built. The one-corner
+rule N (counted before on the rough alone) at 0.78, 0.79 and 0.8 of the gap, each move held to 3.24 mm, as float32 would hold
+the places: 357, 68; 356, 68; 356, 68 cells (bar 3: 357, 70); ours before his over 3 mm 0, 0; seat px ours nearer over 3 mm 0
+at 26.3 and 13.3; turned over 0 in the seven states. So by count these lines meet what a count reads of b4's bars 1, 2, 3, 4
+and 6. My forecast (0 of 12 lines) is MISSED. NOT read: bar 5, px over 8, bar 7, the rows, the long suite. Not a file; not
+built; no film byte changes (B5784); the film's brows stay NOT MET by name (356 and 68 cells would stay against b3's 0).
+FILM_BROWS_ONE_CORNER_AT_SHARES_WORDS_AND_FORECAST_BEFORE_THE_COUNT.md.

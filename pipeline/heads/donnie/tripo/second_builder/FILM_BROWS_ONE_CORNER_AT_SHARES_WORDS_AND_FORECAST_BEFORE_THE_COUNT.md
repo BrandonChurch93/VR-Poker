@@ -77,3 +77,33 @@ What I do next, without waiting: the same count again as float32 holds the moved
 brow_move_arithmetic_one_corner_at_other_shares_as_float32_holds_them.py, not changed), N at 0.78, 0.79, 0.8 with each move
 held to 3.24 mm so that the rounding cannot pass 3.25. Forecast: N at 0.8 holds 356 or 357 and all counted lines; N at 0.78
 UNKNOWN (nothing to spare). No build follows it: a build of the film's brows is the lead's word alone (B5784).
+
+## 4:54 AM MT, Dec 11: the same count as float32 holds the moved places (job 1236, 86 s, disk low 2,715 MB)
+
+From a35784f01 with 0 files differing; the standing raw film ecafd11e; each move held to 3.24 mm. The tool's H and N at
+three quarters read as in job 1235 (357, 70; 359, 70). MEASURED (the tool's print, job_1236_...log):
+| line | front cells, his before ours over 3 mm (bar 3: 357, 70) | ours before his over 3 mm (bar 2: 0, 0) | seat px ours nearer over 3 mm, 26.3; 13.3 (bar 6: 0) | seat px his nearer over 3 mm, 26.3; 13.3 (standing 322, 187; 1,261, 718) | greatest move as printed (bar 4: 3.25) |
+|---|---|---|---|---|---|
+| N at 0.78 | 357, 68 | 0, 0 | 0, 0; 0, 0 | 251, 107; 976, 402 | 3.24 |
+| N at 0.78, as float32 holds it | 357, 68 | 0, 0 | 0, 0; 0, 0 | 251, 107; 976, 402 | 3.24 |
+| N at 0.79 | 356, 68 | 0, 0 | 0, 0; 0, 0 | 252, 107; 975, 399 | 3.24 |
+| N at 0.79, as float32 holds it | 356, 68 | 0, 0 | 0, 0; 0, 0 | 252, 107; 975, 399 | 3.24 |
+| N at 0.8 | 356, 68 | 0, 0 | 0, 0; 0, 0 | 252, 106; 973, 397 | 3.24 |
+| N at 0.8, as float32 holds it | 356, 68 | 0, 0 | 0, 0; 0, 0 | 252, 106; 973, 397 | 3.24 |
+- In all six lines: 152 points moved, 0 outside the boxes; turned over 0 in the seven states; area 0 before and after 0;
+  places split 0; against normals before>after 1>1 17>17 11>11 5>3 4>3 8>5 1>1.
+- The greatest difference between a float64 move and its float32 one: 0.00000092, 0.00000092, 0.00000089 mm (the print's
+  9.22e-07, 9.25e-07, 8.94e-07); moved points whose rounded move is not over 0: 0.
+- My forecast of this job: N at 0.8 holds 356 or 357 and the counted lines: held (356). N at 0.78 was UNKNOWN: it reads 357,
+  nothing to spare against bar 3.
+
+STATED, where this leaves the film's brows:
+- By count, as float32 would hold the places, rule N at 0.78, 0.79 and 0.8 of the gap (each move held to 3.24 mm) meets the
+  lines of b4's bars 1, 2, 3, 4 and 6 that a count reads. It is the first rule of mine on the film's brows that does.
+- It is NOT a file. Not read: bar 5 (the other parts, by part), bar 6's px over 8 at rest on gl and ss, bar 7, the rows on
+  both drawers, the long suite. b4 itself read met on bars 1 to 4 by count and red on bar 6 once built.
+- It would leave 356 and 68 cells where his surface stands before ours by over 3 mm (standing 533 and 190): the film's brows
+  would stay NOT MET by name against b3's 0 whatever it reads.
+- A build would be: rule N at 0.8 on the film's 152 brow points, z alone, on scratch. It risks: film bytes change (B5784);
+  a third brow trial after two closed red; a bar the count does not read turning red in the file (as b4's bar 6 did).
+- I build nothing and ask for nothing. No film byte changes without the lead's word. Nothing is named, offered or placed.

@@ -1117,3 +1117,15 @@ State at 12:29 PM MT, Dec 9:
 - A next sheet on what is SEEN at 1x must not ask "do A and B differ" (a count answers yes for any px). Word it with the lead.
 - The rough hairline: the count over 1 mm either way is read for QH4, QH5, QH6 (job 1234; b3116fb4f); my forecast missed
   (over standing at 13.3, seat and mirrored). No line is worded for the hairline. The choice of QH5 or QH6 stays the lead's.
+
+## 4:55 AM MT, Dec 11: the film's brows, by counts in memory: rule N at 0.78 to 0.8 meets b4's counted bars; NOT built
+
+- Jobs 1235 (shares 0.76 to 1.0, held to 3.25 mm) and 1236 (0.78, 0.79, 0.8, held to 3.24 mm, as float32 holds the places).
+  FILM_BROWS_ONE_CORNER_AT_SHARES_WORDS_AND_FORECAST_BEFORE_THE_COUNT.md holds the words, two forecasts (one mailed 4:45 AM,
+  one written before the count; the second missed) and both tables.
+- N at 0.8: 356, 68 cells; ours before his 0, 0; seat px ours nearer over 3 mm 0; turned 0. N at 0.78: 357, 68 (nothing to
+  spare). Every H line is red on bar 6's line or bar 2. N at 0.85 and over: red on bar 2.
+- NOT read by a count: bar 5, px over 8, bar 7, rows, long suite. b4 read met by count on bars 1 to 4 and RED on bar 6 once
+  built: a count is not a file.
+- Do NOT build it without the lead's word: B5784 (no film byte changes), B6164 (6) (a paper or a count in memory, nothing
+  built). Nothing is named, offered or placed.
