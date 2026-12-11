@@ -1,0 +1,34 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/page.b3635-reload.test.ts > B3635 (4): a seated page reloaded takes the new document within 5 s (no worker, Cache-Control: no-store) > film and rough: no shader program is first built in the first six frames given after the press (B4561 (2); first built: linked from two sources that no link before the press had; a program linked again from sources linked before is printed, not judged; the reads are in the head)
+B4561 (2) film: 90 programs linked before the press (72 frames given), 6 frames given after it when read; first built after the press: 0
+  linked again after the press from sources linked before it (not judged): 12
+    MeshDepthMaterial "(none)" [USE_SKINNING USE_SHADOWMAP OPAQUE DOUBLE_SIDED] after frame 1, 10.42 s after the press, the thread stood 0.003 s in its asks
+    MeshDepthMaterial "(none)" [USE_MAP USE_SHADOWMAP OPAQUE DOUBLE_SIDED] after frame 1, 10.43 s after the press, the thread stood 0.001 s in its asks
+    MeshDepthMaterial "(none)" [USE_MAP USE_INSTANCING USE_SHADOWMAP OPAQUE DOUBLE_SIDED] after frame 1, 10.43 s after the press, the thread stood 0.001 s in its asks
+    MeshDepthMaterial "(none)" [USE_SKINNING USE_SHADOWMAP OPAQUE DOUBLE_SIDED] after frame 1, 10.43 s after the press, the thread stood 0.011 s in its asks
+    MeshDepthMaterial "(none)" [USE_MAP USE_SKINNING USE_SHADOWMAP OPAQUE DOUBLE_SIDED] after frame 1, 10.44 s after the press, the thread stood 0.008 s in its asks
+    MeshDepthMaterial "(none)" [USE_SKINNING USE_SHADOWMAP OPAQUE FLIP_SIDED] after frame 1, 10.45 s after the press, the thread stood 0.008 s in its asks
+    MeshDepthMaterial "(none)" [USE_MAP USE_SHADOWMAP OPAQUE FLIP_SIDED] after frame 1, 10.46 s after the press, the thread stood 0.005 s in its asks
+    MeshDepthMaterial "(none)" [USE_SHADOWMAP OPAQUE FLIP_SIDED] after frame 1, 10.47 s after the press, the thread stood 0.006 s in its asks
+    MeshDepthMaterial "(none)" [USE_MAP USE_SHADOWMAP OPAQUE FLIP_SIDED] after frame 1, 10.47 s after the press, the thread stood 0.001 s in its asks
+    MeshDepthMaterial "(none)" [USE_SHADOWMAP OPAQUE DOUBLE_SIDED] after frame 1, 10.48 s after the press, the thread stood 0.004 s in its asks
+    MeshDepthMaterial "(none)" [USE_MAP USE_SHADOWMAP OPAQUE FLIP_SIDED] after frame 1, 10.48 s after the press, the thread stood 0.002 s in its asks
+    MeshDepthMaterial "(none)" [USE_MAP USE_SHADOWMAP OPAQUE FLIP_SIDED] after frame 1, 10.49 s after the press, the thread stood 0.006 s in its asks
+
+stdout | tests/page.b3635-reload.test.ts > B3635 (4): a seated page reloaded takes the new document within 5 s (no worker, Cache-Control: no-store) > film and rough: no shader program is first built in the first six frames given after the press (B4561 (2); first built: linked from two sources that no link before the press had; a program linked again from sources linked before is printed, not judged; the reads are in the head)
+B4561 (2) rough: 67 programs linked before the press (61 frames given), 6 frames given after it when read; first built after the press: 0
+  linked again after the press from sources linked before it (not judged): 2
+    MeshDepthMaterial "(none)" [USE_SHADOWMAP OPAQUE DOUBLE_SIDED] after frame 1, 7.36 s after the press, the thread stood 0.004 s in its asks
+    MeshDepthMaterial "(none)" [USE_SKINNING USE_SHADOWMAP OPAQUE FLIP_SIDED] after frame 1, 7.37 s after the press, the thread stood 0.002 s in its asks
+
+ ✓  browser  tests/page.b3635-reload.test.ts (5 tests | 4 skipped) 69153ms
+     ✓ film and rough: no shader program is first built in the first six frames given after the press (B4561 (2); first built: linked from two sources that no link before the press had; a program linked again from sources linked before is printed, not judged; the reads are in the head)  63582ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 4 skipped (5)
+   Start at  15:46:35
+   Duration  70.08s (transform 107ms, setup 0ms, import 695ms, tests 69.15s, environment 0ms)
+
+JSON report written to /tmp/b6261/s5_G.json

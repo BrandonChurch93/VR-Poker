@@ -1,0 +1,34 @@
+#!/bin/bash
+# usage: seq5.sh <still|nostill> <end HH:MM:SS MT> <rows...>   rows of: C DE F G
+MODE=$1; ENDT=$2; shift 2
+cd /home/user/workspace/VR-Poker
+L=/tmp/b6261/seq5.log
+git switch -q scratch/whole-game-m1-live-sample-a-turn 2>/dev/null
+cp dist.stamp.json /tmp/b6261/dist.stamp.tip.json && mv dist /tmp/b6261/dist_tip
+if [ "$MODE" = nostill ]; then VRP_SKIP_LOBBY_STILL=1 npm run build > /tmp/b6261/build5.log 2>&1; else npm run build > /tmp/b6261/build5.log 2>&1; fi
+echo "exit $?" >> /tmp/b6261/build5.log
+echo "BUILT $MODE $(TZ=America/Boise date '+%-I:%M:%S %p MT') head $(git rev-parse HEAD) status $(git status --short | wc -l) still $(ls dist/lobby-still.* 2>/dev/null | wc -l) stamp $(tr -d '\n' < dist.stamp.json | cut -c1-200)" >> $L
+run() { # name file pattern cost_s
+  now=$(date +%s); end=$(TZ=America/Boise date -d "$ENDT" +%s)
+  if [ $((now + $4)) -gt $end ]; then echo "NOT BEGUN $1 (cost $4 s would end after $ENDT) $(TZ=America/Boise date '+%-I:%M:%S %p MT')" >> $L; return; fi
+  if [ -e /tmp/b6261/STOP5 ]; then echo "NOT BEGUN $1 (stopped) $(TZ=America/Boise date '+%-I:%M:%S %p MT')" >> $L; return; fi
+  free=$(df -m / | tail -1 | awk '{print $4}')
+  if [ "$free" -lt 1500 ]; then echo "NOT BEGUN $1 (disk $free MB under 1,500) $(TZ=America/Boise date '+%-I:%M:%S %p MT')" >> $L; return; fi
+  sleep 10
+  echo "BEGIN $1 $(TZ=America/Boise date '+%-I:%M:%S %p MT') disk $free MB head $(git rev-parse HEAD) status $(git status --short | wc -l)" >> $L
+  npx vitest run --project browser "$2" -t "$3" --reporter=default --reporter=json --outputFile=/tmp/b6261/s5_$1.json >> /tmp/b6261/s5_$1.log 2>&1
+  x=$?
+  echo "END $1 exit $x $(TZ=America/Boise date '+%-I:%M:%S %p MT')" >> $L
+  if [ $x -ne 0 ] && [ "$1" != F ] && [ "$1" != G ]; then touch /tmp/b6261/STOP5; fi  # F and G are rows of the class red by turns: no stop
+}
+for r in "$@"; do case $r in
+ C) run C tests/page.b4045-reloadparts.test.ts "film, no worker" 191;;
+ DE) run DE tests/join.shaderconsole.test.ts "the plain page, film" 207;;
+ F) run F tests/page.b3635-reload.test.ts "film and rough, no ask of the drawer" 99;;
+ G) run G tests/page.b3635-reload.test.ts "film and rough: no shader program" 229;;
+ B) run B tests/page.b4797-uploads.test.ts "film: in each of three seated frames" 60;;
+ A) run A tests/page.firstframe.test.ts "live-path changes .film" 175;;
+esac; done
+git switch -q --detach 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 2>/dev/null
+rm -rf dist && mv /tmp/b6261/dist_tip dist && cp /tmp/b6261/dist.stamp.tip.json dist.stamp.json
+echo "TIP BACK $(TZ=America/Boise date '+%-I:%M:%S %p MT') head $(git rev-parse HEAD) status $(git status --short | wc -l) index $(sha256sum dist/index.html | cut -c1-16) disk $(df -m / | tail -1 | awk '{print $4}') MB" >> $L

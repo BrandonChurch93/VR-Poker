@@ -1,0 +1,20 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/join.shaderconsole.test.ts > the page's console over the seat's first frames holds no shader error (B1488 (3)) > the plain page, film: the first 3 frames from the seat of hand.ante and hand.before-draw write 0 shader faults
+MEASURED plain page, film: 6 frames drawn from the seat in 135516 ms with the page's start, 0 console lines, 0 shader faults
+
+stdout | tests/join.shaderconsole.test.ts > the whole game's page at a tick with held cards: no shader error, and the cards are drawn (B1608 (3)) > the plain page, film: at frame 1470 of hand.whole the console holds 0 shader faults and the mesh "every card" is drawn, held cards and cards on the felt
+MEASURED held cards, film: hand.whole frame 1470 (tick 5018) in 84423 ms with the page's start, 0 console lines, 0 shader faults; {"meshes":1,"tick":5018,"count":52,"inSight":true,"asked":16,"seats":{"you":5,"men":10,"none":37},"programs":[{"material":"prop.cards.mat","linked":true}],"changed":2016}
+
+ ✓  browser  tests/join.shaderconsole.test.ts (5 tests | 3 skipped) 220833ms
+     ✓ the plain page, film: the first 3 frames from the seat of hand.ante and hand.before-draw write 0 shader faults  135935ms
+     ✓ the plain page, film: at frame 1470 of hand.whole the console holds 0 shader faults and the mesh "every card" is drawn, held cards and cards on the felt  84895ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed | 3 skipped (5)
+   Start at  15:41:36
+   Duration  222.00s (transform 158ms, setup 0ms, import 932ms, tests 220.83s, environment 0ms)
+
+JSON report written to /tmp/b6261/s5_DE.json

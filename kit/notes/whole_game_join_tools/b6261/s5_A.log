@@ -1,0 +1,21 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/page.firstframe.test.ts > B2523 (2) & (3): live first-frame shader compile and 1 px read > still after Sit down is byte-for-byte equal with and without the live-path changes (film)
+B2523 still film disableTrial=false: ready=12581ms total=60982ms
+
+stdout | tests/page.firstframe.test.ts > B2523 (2) & (3): live first-frame shader compile and 1 px read > still after Sit down is byte-for-byte equal with and without the live-path changes (film)
+B2523 still film disableTrial=true: ready=14860ms total=55546ms
+
+stdout | tests/page.firstframe.test.ts > B2523 (2) & (3): live first-frame shader compile and 1 px read > still after Sit down is byte-for-byte equal with and without the live-path changes (film)
+B2523 still film MEASURED: with=e20e8018e182d9cbbb10a74385e962ba7e905784cd86602e24f2ea721c504d7d without=e20e8018e182d9cbbb10a74385e962ba7e905784cd86602e24f2ea721c504d7d bytes=50878
+
+ ✓  browser  tests/page.firstframe.test.ts (9 tests | 8 skipped) 148855ms
+     ✓ still after Sit down is byte-for-byte equal with and without the live-path changes (film)  132375ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 8 skipped (9)
+   Start at  15:48:57
+   Duration  149.92s (transform 112ms, setup 0ms, import 846ms, tests 148.85s, environment 0ms)
+
+JSON report written to /tmp/b6261/s5_A.json

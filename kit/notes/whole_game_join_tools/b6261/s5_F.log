@@ -1,0 +1,18 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/page.b3635-reload.test.ts > B3635 (4): a seated page reloaded takes the new document within 5 s (no worker, Cache-Control: no-store) > film and rough, no ask of the drawer between the press and the reload: the old page's own beforeunload and pagehide have each ended within 0.25 s of the reload being asked (B4478 (2); the commit is not judged here; the reads are in the head)
+B4478 (2) film: frames given before the press 66, between the press and the reload 0; after the reload was asked: beforeunload began 0.033 s, ended 0.033 s; pagehide began 0.055 s, ended 0.055 s (bar 0.25 s each); committed after 8.10 s (not judged here)
+
+stdout | tests/page.b3635-reload.test.ts > B3635 (4): a seated page reloaded takes the new document within 5 s (no worker, Cache-Control: no-store) > film and rough, no ask of the drawer between the press and the reload: the old page's own beforeunload and pagehide have each ended within 0.25 s of the reload being asked (B4478 (2); the commit is not judged here; the reads are in the head)
+B4478 (2) rough: frames given before the press 51, between the press and the reload 0; after the reload was asked: beforeunload began 0.013 s, ended 0.013 s; pagehide began 0.022 s, ended 0.022 s (bar 0.25 s each); committed after 4.75 s (not judged here)
+
+ ✓  browser  tests/page.b3635-reload.test.ts (5 tests | 4 skipped) 48227ms
+     ✓ film and rough, no ask of the drawer between the press and the reload: the old page's own beforeunload and pagehide have each ended within 0.25 s of the reload being asked (B4478 (2); the commit is not judged here; the reads are in the head)  44779ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 4 skipped (5)
+   Start at  15:45:30
+   Duration  49.35s (transform 115ms, setup 0ms, import 911ms, tests 48.23s, environment 0ms)
+
+JSON report written to /tmp/b6261/s5_F.json
