@@ -2332,3 +2332,47 @@ the game, no paid call, no file of the tree read for writing. All MEASURED.
 What this does not tell: whether the game plays each where the old file says the answers are captions (not read,
 no run); how any of them sounds (no word of that is mine to say); whether an answer still comes late (the old
 file's item 6, measured by a tool on an old commit, not run again).
+
+## 46. How late an answer starts, measured again with the shop's own tool on 9a228d22 (5:06 PM MT)
+
+**What this is.** src/shop/AGAINST-KIT13.md's item 6 ("An answer can come late") measured again as the tool's
+own header says to run it: `npx tsx pipeline/look/bench/shop_tools/late.ts --out /tmp/fg/lv/late1`, on 9a228d22
+checked out detached, 5:05 PM MT, exit 0 in 21 s, the free disk 6,098 MB before it. The tool plays each of the
+98 events that name a moment by its gag in a night of its own, seed 1987, opens no browser and draws nothing;
+its record says commit 9a228d22a00684fad6df31b5671efba959db3b54, 0 changed files. It wrote late.json and
+late.md outside the repo; the tree was clean after it (`git status --short` empty). All MEASURED. Its seconds
+are the game's, counted in ticks from the use to the first line of the answer; they are not this machine's time
+and no bar is drawn from them. Nothing here says how a line sounds.
+
+**Read against the tree's own older print**, pipeline/look/bench/shop_pass38/4e648464/late.json (the numbers the
+old file's item 6 gives), by python over the two json files, event by event:
+
+| | 4e648464 | 9a228d22 |
+|---|---|---|
+| events with a moment, answered | 98, 98 | 98, 98 |
+| median, longest | 2 s, 15.2 s | 2 s, 15.2 s |
+| start more than 2 s after the use | 33 | 34 |
+| more than 5 s | 6 | 7 |
+| more than 10 s | 2 | 3 |
+
+- 97 of the 98 events read the same seconds on both.
+- The one that differs is `buy.short` in its gag's night: 1.25 s then, 12.62 s now. The press is on tick 1193
+  in both. Then the floor held one line when it came (Sal's A1.10) and the answer (Sal's G1.02) started on tick
+  1268. Now the keys' exchange B12.m01 has begun before the press (Sal's B12.05 from tick 1061) and its other
+  three lines and two of level 1 are said first; G1.02 starts on tick 1950.
+- The tool's header names this very thing: `buy.short` "is also played in a night where the player is short of
+  the price and not out of money, so that its number is not the length of B12.m01 (the keys), which the gag's
+  night says because its five boomboxes leave the player with nothing for the ante". In that night apart the
+  answer starts 0.2 s after the press, on both commits, with nothing on the floor.
+- The two longest are as they were: `use.hairspray.fire.sal` and `use.hairspray.fire.vince`, 15.2 s, which the
+  tool marks late by the writing (their first line lands "long pause").
+
+**What it does not tell.** Why the keys' exchange begins before the press in the gag's night now and did not on
+4e648464: UNKNOWN, not read; the night's ticks are the game's and the talk's and have moved since Dec 5. Whether
+an answer to `buy.short` ought to go in between the lines of the keys' exchange: the talk's rule and the lead's
+(B394 (2a) has "`buy.short` goes ahead and drops nothing", written of the words on a buy; I do not read it as
+ruling on the keys' exchange, STATED).
+
+**Not taken.** No file changed, no row written, nothing named. My default: the gag's night stands as it is; the
+number of `buy.short` to read is the night apart, 0.2 s, as the tool's header says. The old file's item 6 holds
+but for that one row. The print is kept in /tmp/fg/lv/late1 and is not in the tree.
