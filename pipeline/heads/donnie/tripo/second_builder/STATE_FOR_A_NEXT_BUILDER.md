@@ -1480,3 +1480,21 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
 - READ THE ROW'S NOTE in shapes.test.mjs before grouping a row by
   its name: a row can hold a paint cell and a page cell.
 - Nothing is built. Queue empty; next free job number 1288.
+
+## 12:00 PM MT, Dec 11: B6385 read; what stands
+
+- B6385 (11:58 AM): the lead took the misses of 11:43 and 11:47;
+  whose the lining is to turn is owed by the lead, not waited on;
+  YES to reading why the fold's trial did not land (done at the
+  paper's foot, 6fec98db1: no commit says the reason outright).
+  "nothing is built, named, offered or laid until my word."
+  Next mail owed by 12:26 PM MT.
+- Asked again in the 11:59 AM mail: whether "the eye rows" take in
+  the 22 lower-lid rows; whether a second lid trial at B1971 (4)'s
+  end is wanted.
+- Tenth wrong word: the 2 rows of B3406 (2) count px on the head's
+  skin, not the mouth's piece.
+- Red rows by twin (efce35ee0): 35 rough red with film passing, 12
+  film red with rough passing, 94 red on both, 28 no twin; 20 of the
+  lower lids' 22 are red on both tiers.
+- Nothing is built. Queue empty; next free job number 1288.
