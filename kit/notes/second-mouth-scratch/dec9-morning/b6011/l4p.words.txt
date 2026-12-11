@@ -1,0 +1,10 @@
+l4p.words.txt: NOT MET line 4, road P read against the hold's bars. Words alone, written 7:29:03 PM MT, Dec 10, before the read. By files and kept stills; no build, no make, no draw, no trial.
+ROAD P (b6011/l4.out): point 6713 of wr2's rough (89529eaa) moved alone, to his right 2.0, 3.0, 4.0 mm, or up 4.0 mm (the head's own axes at rest).
+THE BARS, none new, none moved, as pushed: the pit row 0 px (wr2 18 by the page, 19 by my laying); R2 px that differ from 695d329a's hold still by more than Lum 8: outside the box no more than 30, in all no more than 60 (wr2 5 | 9);
+ R3 0; R9 ceiling 49.9 picture-left, floor Lum 25; wr2's (e) 0 px outside the mouth's box on the five stills; (g) 0 px ON SKIN at the spoken still.
+THE READ, tool t2_roadp.py pushed before its run: wr2's file laid at each of wr2's five kept stills' own eyes (t2_pit.py's laying as it lies), then again with 6713 moved. Per eye and move, at px middles in a reach of 80 px about the point:
+ A: px whose nearest facing triangle changes, by kind (skin, band, the piece's own) before and after.  B: px whose nearest facing triangle, before or after, holds 6713 (the colour's weights and the light shift there).
+ U = A or B: every px the files say a make could change. Files cannot say how a moved wall is lit; so U is a CEILING, not a count.
+ At the hold from 26.3: R2's ceiling = wr2's own count and the px of U not yet in it (outside the box | in all); the pit: the box's pit px in U and the box's other px in U; R9: the wall px in U.
+ At every eye: px of U outside the mouth's box (642,443 to 962,661 at 26.3; 660,341 to 980,559 at 70) for R3 and (e); px of U that are skin before, for (g) and for the skin's look.
+A ceiling at or under its bar reads the bar met by files. A ceiling over its bar reads UNKNOWN, not red. The far dots are not reckoned (their cause is UNKNOWN by files); the dot of tick 71 lies by edge 6713-6783, which road P moves.
