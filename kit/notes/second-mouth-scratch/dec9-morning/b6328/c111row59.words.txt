@@ -1,0 +1,8 @@
+c111row59.words.txt -- words and forecast before the run of c111row59.py. Written 10:52:07 AM MT Dec 11 (clock read). A read at rest of c111's log (its own c103 column print); no draw, nothing made, no bar.
+WHY: B6328 (4), the next item of my list: rows 5 (ends' height, bars 0.61 and 0.76 at most) and 9 (outer 8 in 100, the copy 0.39 and 0.64 within 0.06), both RED on the base: 0.756 and 0.805; 0.712 and 0.805. By B6312 (6) nothing is opened on them and by B5393 no mend of the ends: a paper only.
+FORECAST:
+E1. At cut 127 the reader's two rows read as the page's own lines to 0.005: row 5 0.756 and 0.805; row 9 0.712 and 0.805.
+E2. Both rows stay RED at every cut of 140 to 194.
+E3. Row 5 asks 2.5 to 3.5 px a column off the left sixth and 0.5 to 1.5 px off the right.
+E4. Row 9 asks 5 to 8 px a column off the left's outermost 11 columns and 2 to 5 px off the right's.
+E5. The two sixths' tops stand at y 534 to 536 and their lower edge at y 545 to 552: the ends are shorter than the middle at the lower edge, by 6 px or more, not at the top.
