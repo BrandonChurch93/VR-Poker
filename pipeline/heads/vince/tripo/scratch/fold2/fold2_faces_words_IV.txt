@@ -1,0 +1,43 @@
+fold2_faces_words_IV.txt -- words and forecast for read IV, ordered by the lead's B6227 (3) (6:42 AM MT, Dec 11, 2026). Written by
+/root/vince_head_second BEFORE its tool (fold2_faces_read.py) is pushed or run. In memory alone: no file made, no point and no normal
+written to any file, no draw. No bar is reworded; nothing is written MET for any file. One process under ulimit -v 3000000,
+python3 -B; root 1,640 MB or over before it or it is not run.
+
+THE FORM is read C's and read III's: the 21 at the tip's place, the other 77 moved points as the trial, the 6 points of
+fold2_three_reads_C_list.txt raised, and the stored normal of 5982 in four states (below).
+
+THE FACES. The pose records of the page that lie on this machine (/tmp/vh/pw/*.film.json; their shape weights read by me at
+6:46 AM): the laugh (mouthStretchLeft and Right 0.45 each), rest, restj (rest with mouthPress, mouthFrown and the toothpick's bite),
+cards and d2r04. restb holds rest's own shape weights and is not read apart. In rest, restj, cards and d2r04 the two stretch
+shapes weigh 0. Beside the records, for line 8: the test's own still (its laugh) and the rest with no shape at all, as in read III.
+
+WHAT IS READ at each face, the placed tip beside the form:
+  - the rim's row by the sum's own stands() (fold points read, over 0.5 mm, the highest), the carrier weighing what the two stretch
+    shapes weigh at that face over 0.9;
+  - line 8's port at the face's weights (points, median, over 10, over 20, greatest) and point 5982's own angle;
+  - the teeth px in H1's two boxes at the close camera at that record (middle and 64 places), the form's points being the trial
+    film's at that record with the 21 at the tip's place and the 6 raised by rise x the carrier's weight there.
+  TWO ROWS FOR 5982 ALONE (B6227 (3)), with the two ends beside them: its stored normal (a) as stored, (b) turned along the same
+  great arc only as far as 46.6 degrees from the rest's own surface, (c) turned half way of read III's turn, (d) turned whole as
+  read III (19.9 from C's form's laugh surface). For each: line 8 at the laugh (C's form and the placed tip) and at rest.
+
+FORECAST IV, written before the run:
+  - carrier weight: 1.000 at the laugh's record; 0 at rest, restj, cards, d2r04. At those four the form's points are the tip's
+    points (apart by 0), so the rim's row and the teeth px there are the tip's own, one and the same. I forecast NO number for the
+    tip's own rim count at those faces (UNKNOWN to me; stands() was made for the laugh). Teeth px at the middle on lower teeth at
+    rest: 0 and 0.
+  - at the laugh's record: the rim's row 0 over with the highest 0.48 mm for the form, 27 over and 1.31 mm for the tip; teeth px
+    1 and 3 for both.
+  - 5982's angle, degrees, at C's form's laugh | at the rest's own surface:
+      (a) as stored 77.47 | 0.00;  (b) to 46.6: 30.87 | 46.60;  (c) half way: 48.68 | 28.78;  (d) whole: 19.90 | 57.57.
+  - line 8 on C's form at the laugh, greatest (over 20): (a) 77.47 (26); (b) 30.87 at 5982 (26); (c) 48.68 at 5982 (26);
+    (d) 29.04 at 6440 (25).
+  - line 8 on the placed tip's own laugh, 5982's angle: (a) 66.38; (b) between 19.7 and 20.4 (which side of 20: less sure than
+    even); (c) between 37.4 and 38.0; (d) 8.96. Greatest: (a) 66.4, (b) 29.0, (c) 5982's own, (d) 29.0.
+  - line 8 at rest with no shape: greatest (a) 1.1 with 0 over 20; (b) 46.6, 1 over 20; (c) 28.8, 1 over 20; (d) 57.6, 1 over 20.
+  - line 8 at the records rest and cards: as at rest with no shape within 0.5 degree. At restj and d2r04, less sure: the stored
+    normals' greatest under 15; with (d) the greatest between 50 and 62 at 5982.
+  Cost forecast: 110 to 160 s, peak memory under 500 MB, root moves by no more than 2 MB, no file but the print in /dev/shm.
+
+NOT READ by IV: any face the page lays that has no record on this machine (a spoken line, a blend between two faces: the stretch
+  shapes at a weight between 0 and 0.45); the seat; the rough head; a still; the light; how any of it reads to the eye.
