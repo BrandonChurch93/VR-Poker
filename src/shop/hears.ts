@@ -454,12 +454,19 @@ const manBeforeLens = (world: Readonly<World>, camera: Readonly<Pick<Thing, "p" 
 };
 
 /**
+ * A use the hands worked. The launch of a bottle rocket says beside it WHICH thing the hand held to the flame
+ * (the lead's B6023 (3), Dec 10, 2026): with two rockets in the room the shop launched the newest one bought,
+ * lying on the felt, and the one in the hand stayed there (tests/shop.rockettwo.test.ts). No other use names a thing.
+ */
+export type WorkedUse = ItemUseAction & { readonly thing?: string };
+
+/**
  * The uses of this tick that the hands worked: one for each closing of the index finger on a held thing, and one
  * for each coming of a switched-on, lit or opened thing to a man. Reads world.hands, world.things, world.shop and
  * the tick's inputs; writes `mem` alone.
  */
-export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | undefined, mem: WorkMemory): ItemUseAction[] => {
-  const out: ItemUseAction[] = [];
+export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | undefined, mem: WorkMemory): WorkedUse[] => {
+  const out: WorkedUse[] = [];
   const placeOf = (side: HandSide, thing: Thing): Vec3 => {
     const held = world.hands?.more?.[side]?.thing?.p;
     return isPlace(held) ? held : thing.p;
@@ -540,7 +547,7 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
       case "bottle_rocket":
         if (inFlame && !mem.on.has(id)) {
           mem.on.add(id);
-          out.push({ item: "bottle_rocket", kind: "launch" });
+          out.push({ item: "bottle_rocket", kind: "launch", thing: id });
         }
         break;
       case "extinguisher":

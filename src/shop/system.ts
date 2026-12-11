@@ -197,10 +197,16 @@ const usableNow = (engine: ShopEngine, item: ShopItemId): boolean =>
   (item === "quarters" && engine.looseQuartersMade > 0) ||
   (item === "bottle_rocket" && engine.rocketLaunchedTonight);
 
-/** A use of a thing that can be used now is given to the engine, with the loose one of its kind as the thing held. */
-const giveUse = (engine: ShopEngine, action: ItemUseAction): void => {
-  const loose = engine.buying.looseItems.find((l) => l.itemId === action.item && l.confiscatedByVince !== true);
-  engine.useItem(action, loose ? { uid: loose.uid, kind: loose.itemId } : null);
+/**
+ * A use of a thing that can be used now is given to the engine, with the loose one of its kind as the thing held.
+ * `named` is the thing the hands' launch of a rocket says the hand held to the flame (src/shop/hears.ts, WorkedUse;
+ * the lead's B6023 (3)): the loose one of that name is the thing held where there is one, and the engine is told
+ * the name. A press names nothing.
+ */
+const giveUse = (engine: ShopEngine, action: ItemUseAction, named: string | null = null): void => {
+  const mine = (l: { itemId: string; confiscatedByVince?: boolean }): boolean => l.itemId === action.item && l.confiscatedByVince !== true;
+  const loose = (named !== null ? engine.buying.looseItems.find((l) => l.uid === named && mine(l)) : undefined) ?? engine.buying.looseItems.find(mine);
+  engine.useItem(action, loose ? { uid: loose.uid, kind: loose.itemId } : null, named);
 };
 
 /** The rocket a launch is said for: the newest one bought tonight (as src/shop/engine.ts says it to the world). */
@@ -674,9 +680,12 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           engine.handOnMan(act);
         }
         // What the hand that holds a thing did with it: the index finger closed on it anew, or it came to a man.
-        for (const use of worksHeard(world, inputs, workMemory)) {
+        for (const heard of worksHeard(world, inputs, workMemory)) {
+          // The launch's name of the thing held to the flame goes beside the use, not in it (B6023 (3)).
+          const named = heard.item === "bottle_rocket" && heard.kind === "launch" && typeof heard.thing === "string" ? heard.thing : null;
+          const use: ItemUseAction = named === null ? heard : { item: "bottle_rocket", kind: "launch" };
           note("work", use);
-          if (usableNow(engine, use.item)) giveUse(engine, use);
+          if (usableNow(engine, use.item)) giveUse(engine, use, named);
         }
         // A roll of quarters the hand brought down on the table's rail: the table's own row "struck" on "rail".
         // The roll that was struck is the one cracked (its order's id), where it is loose and Vince has not taken it.

@@ -234,6 +234,12 @@ export class ShopEngine {
   /** The launched rocket as the world is told of it (src/shop/rocket.ts), and the launch it was last looked for on. */
   private rocketShown: ShopRocket | null = null;
   private rocketLookedTick: number | null = null;
+  /**
+   * The thing a launch named (the hands' launch says which rocket the hand held to the flame; the lead's B6023 (3)),
+   * kept from the use to the one look for the launched rocket in `syncWorld`. Null: no thing was named (a press),
+   * and the newest rocket bought tonight is the one.
+   */
+  private rocketNamed: string | null = null;
   /** The extinguisher's blast as the world is told of it: kept past its end while its cloud clears. */
   private blastShown: ShopBlast | null = null;
   /** The play hooks of the loops stopped at a gag's end (onGagEnd), to be asked for again if the night goes on. */
@@ -600,7 +606,7 @@ export class ShopEngine {
     return { effect, resolutions };
   }
 
-  useItem(action: ItemUseAction, heldItem: HeldItemContext | null = null): ShopActionOutcome {
+  useItem(action: ItemUseAction, heldItem: HeldItemContext | null = null, namedThing: string | null = null): ShopActionOutcome {
     const tick = this.ensureValidTick();
     this.ensureValidWallet();
     if (!action || typeof action !== "object") {
@@ -626,6 +632,8 @@ export class ShopEngine {
     }
     const effect = applyItemUseAction(this.recovery, action, tick, heldItem, this.config);
     if (effect.blocked !== true) this.noteWhatTheUseMakes(action, heldItem);
+    // A launch that names its thing (the hands'; B6023 (3)) is said for that thing; one that names none, for the newest bought.
+    if (effect.blocked !== true && action.item === "bottle_rocket" && action.kind === "launch") this.rocketNamed = typeof namedThing === "string" && namedThing !== "" ? namedThing : null;
     const resolutions = this.resolveEffectEvents(effect);
     for (const s of effect.sounds) {
       this.sounds.push(s);
@@ -868,6 +876,7 @@ export class ShopEngine {
     this.flareShown = null;
     this.rocketShown = null;
     this.rocketLookedTick = null;
+    this.rocketNamed = null;
     this.blastShown = null;
   }
 
@@ -1073,8 +1082,11 @@ export class ShopEngine {
     } else if (this.rocketLookedTick !== launched) {
       this.rocketLookedTick = launched;
       this.rocketShown = null;
-      let uid: string | null = null;
-      for (const h of this.buying.purchaseHistory) if (h.itemId === "bottle_rocket") uid = h.uid;
+      // Which rocket: the one the launch named (the thing the hand held to the flame; B6023 (3)), kept for this
+      // one look; with no name, the newest one bought tonight.
+      let uid: string | null = this.rocketNamed;
+      this.rocketNamed = null;
+      if (uid === null) for (const h of this.buying.purchaseHistory) if (h.itemId === "bottle_rocket") uid = h.uid;
       const things = world.things?.list;
       if (uid !== null && Array.isArray(things)) {
         for (const t of things) {
