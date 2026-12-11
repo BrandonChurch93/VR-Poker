@@ -580,6 +580,18 @@ export const createStage = (o: StageOptions) => {
           } else {
             draw(currentTick(), view === "eyes" ? null : view, Boolean(o.syncLiveFrames), parts > 1 ? livePart : undefined);
           }
+          // SCRATCH TRIAL 2 (B6322 (3)(a)): the B4561 (2) linking of what the scene holds hidden, moved from after the
+          // lobby's last sample to after its first drawn turn (one sample on the plain film road, the whole frame
+          // elsewhere), so it is done before Sit can be pressed. The block itself is unchanged but for `frozenIdle &&`.
+          if (frozenIdle && gameScene && restLinkedFor !== gameScene && (o.compileAhead ?? o.mode === "live")) {
+            restLinkedFor = gameScene;
+            const unpaintRest = gameScene.paint(diagnostic);
+            try {
+              sampler.compileRest(gameScene.scene, gameScene.camera, tier === "rough" ? config.tiers.rough.samples : 0);
+            } finally {
+              unpaintRest();
+            }
+          }
           // SCRATCH TRIAL (B6261 (4)): the next turn sends the next sample; after each part but the last the fence is
           // set here, so one part at the most is with the drawer (the gate below reads the page's own draw times,
           // which a single sample does not reach).
@@ -596,16 +608,6 @@ export const createStage = (o: StageOptions) => {
             }
             idleDrawn = true;
             lastLiveDrawEnd = null;
-            // B4561 (2), a trial: the lobby's frame is drawn; what the scene holds hidden is linked now, once a scene.
-            if (gameScene && restLinkedFor !== gameScene && (o.compileAhead ?? o.mode === "live")) {
-              restLinkedFor = gameScene;
-              const unpaintRest = gameScene.paint(diagnostic);
-              try {
-                sampler.compileRest(gameScene.scene, gameScene.camera, tier === "rough" ? config.tiers.rough.samples : 0);
-              } finally {
-                unpaintRest();
-              }
-            }
           } else if (!o.continuousIdle && !o.syncLiveFrames) {
             const drawEnd = performance.now();
             const drawMs = drawEnd - drawStart;
