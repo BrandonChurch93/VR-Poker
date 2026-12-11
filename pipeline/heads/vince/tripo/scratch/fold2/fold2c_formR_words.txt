@@ -1,0 +1,64 @@
+fold2c_formR_words.txt -- the RULE, its stop, its bounds and the forecast, BEFORE the tool fold2c_formR.py exists on the branch or
+runs. The ONE further form of the lead's B6325 (4), reckoned by a rule as the lead's B6339 (1) allows. ON PAPER: in memory, no
+build, no draw, no head file written. By /root/vince_head_second; clock read 10:49:06 AM MT, Dec 11 (the guard's own line); root
+free 1,671 MB, /dev/shm 3,780 MB (read 10:48:57 AM). One process through the guard; no run under 1,640 MB of root.
+This rule is not changed after its first run. Its form is the one form: if it misses, the miss is mailed and no second form and
+no hand-reckoned form is built without the lead's word. No make before the paper shows the fold at 0 with line 8 at 25 points
+and 66.4 degrees or under; no draw before that. Nothing placed, named, offered or laid. No bar moved or reworded.
+
+WHAT IT STARTS FROM (MEASURED, print 6e4be61b): form C (the pushed list of six raised rim points, with the closed trial's other
+77 points dropped) reads 77.4665 degrees at 5982 (placed 66.3806) and 20.0453 at 6009 (placed 19.3068). 5982's ring: 5981,
+5951, 5950, 5983, 6010, 6009. 6009's ring: 5875, 5880, 6008, 6010, 5981, 5982. Form C moved 6009 +0.8311 mm, 5983 -0.5741 mm,
+5950 -0.2870 mm; it did not move 5981, 5951, 6010 or 5982.
+
+THE RULE
+ (1) THE POINTS IT MAY MOVE, by number, five and no other, each along the head file's own y alone, on top of form C:
+       5981, 5951, 5982 : up or down;
+       5983, 5950       : UP alone, and at most as far as form C dropped each (back toward the tip's place, never past it).
+     With each, the points that share its place by the sum's own places move with it by the same length.
+ (2) THE MOST ANY ONE POINT MAY MOVE: 0.80 mm. Closer bounds, read by the tool before it reckons and printed:
+       a point that is an end of a piece of the sum's rim row (ra, rb) is NOT MOVED;
+       a point that is one of the list's raised is NOT MOVED;
+       a point that the sum's stands() reads (a fold point) is not raised to more than 0.48 mm over the rim, by its height
+       as form C reads it (a point already at 0.48 or over is not raised at all; it may be lowered if (1) lets it).
+ (3) THE TWO ENDS: 5982 reads 66.33 degrees or under (the placed 66.3806 less a margin of 0.05; a margin, not room) and 6009
+     reads 19.90 or under (0.10 under the 20 of the count; a margin, not room), each taken as reached within 0.005, read by
+     line 8's own port (the angle between the stored normal and the sum of the triangles' cross products) at the laugh's
+     still, in memory, on form C's laugh points with the moves added along y.
+ (4) HOW IT RECKONS: from no move, by steps. At a step it reads the two readings at its state, takes the slope of each
+     reading for each point it may move from one state beside (0.01 mm off), and takes the moves of least sum of squares
+     (counted from form C, not from the last step) for which the two readings by those slopes stand AT 66.33 and AT 19.90;
+     a move that would pass its bound is set at the bound and the rest are taken again; it goes 0.8 of the way from its
+     state to those moves. It stops at the FIRST state at which both ends are reached. The moves are then rounded to
+     0.0001 mm and the two readings read once more.
+ (5) THE MOST STATES: at most 40 steps; at most 242 states in all (the first, 40 steps of one state and up to five beside
+     it, and the one after rounding). The print says the steps and the states.
+ (6) IF IT CANNOT REACH BOTH ENDS in 40 steps, or the rounded moves do not hold both: it prints where it stood, lays
+     nothing, reads no form, and ends. The one form is then spent; I mail the miss.
+ (7) If both are reached, the moves are laid on the list beside the six and the carried read C reads the form once, as it
+     read form C. If the carried read does not make one of the moves (its own line "rises that would leave a stored min or
+     max, NOT MADE"), the form read is not the rule's form and I say so; that is a miss of the rule.
+
+WHAT THE PRINT HOLDS (B6339 (2)), one under another for the placed film, form C and the rule's form: the fold, which is P1
+(count of 134 over 0.5 mm, highest); the heights of the 13; line 8's row B, its greatest and where, 5982, the 26th point
+6009, the points over 20 by number; band points that read worse than placed and worse than form C by over 0.05; the sum's
+line() whole (line 10's rows); H1's boxes; line 16's one point 5830 (its move in each form; on the rule's form there is no
+file, so the line itself is NOT READ from a file there); the states, the steps and each point's move.
+A gain on line 8 paid by a loss on another of these lines is a miss and is mailed so.
+
+FORECAST (written before the tool is pushed)
+ (g1) The rule reaches both ends, in 12 steps or fewer and 80 states or fewer.
+ (g2) Moves: 5981 DOWN between 0.05 and 0.50 mm; 5951 DOWN between 0.05 and 0.50; 5982 DOWN between 0.10 and 0.70.
+      5983 and 5950: UP if their bound lets them (by the slopes of 6e4be61b about 0.4 and 0.2 mm); whether stands() reads
+      them and holds them at no move: UNKNOWN, I forecast no better than even. If both are held, 5981 stands at or near
+      its bound of 0.80 and (g1) may fall.
+ (g3) The fold on the rule's form: 0 of 134 over, highest 0.48 mm, as form C. Risk named: none of the five is tested for
+      standing UNDER a fold point other than as an end of a rim piece.
+ (g4) Line 8's row B on the rule's form: 81 points, 25 over 20, greatest 66.3 at 5982 (unrounded between 66.30 and 66.34);
+      6009 between 19.85 and 19.91. Risk named: band points in the rings of 5981, 5951, 5983 and 5950 that I have not read;
+      I forecast that none crosses 20 and that no band point reads worse than placed by over 1.0 degree.
+ (g5) H1's boxes on the rule's form: 1 and 3, as form C (at the bar's edge; a margin of none).
+ (g6) Line 10's rows by line(): as form C's.
+ (g7) Rises not made: 0. Rows a file would have to add for the five: UNKNOWN; I forecast 0.
+ (g8) Cost: 70 to 140 s, under 400 MB of memory, root 0 to 1 MB, /dev/shm under 1 MB.
+The tool's names are not checked before the run (no pyflakes here); it compiles, and the text it adds to the carried tool compiles.
