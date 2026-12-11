@@ -1,7 +1,8 @@
 # Paper, B6273 (4): where a bought thing is laid, and the hand that comes for it
 
-By file, no build, no src line changed. Tree read: scratch 1e869541 (the files named here are the same on
-e6404835 and on the joined line's base of it; not compared against 1c6baf8b by me: NOT READ).
+By file, no build, no src line changed. Tree read: scratch 1e869541 (against e6404835, 0 lines differ in landing.ts,
+bought.ts, serve-list.ts, serve-places.json, layout.ts, kinds.ts and src/hands; not compared against 1c6baf8b
+or the joined line by me: NOT READ).
 MEASURED = reckoned by me from the files; STATED = the shop's mail as the lead carried it. Headset: UNKNOWN.
 
 ## What the files ask today
@@ -22,7 +23,7 @@ The whiskey bottle stands at (328, 199) mm (layout.ts 202), radius 46.0 mm (kind
 
 | order | first listed place, mm | its middle to the bottle's axis | outline to outline | his number |
 |---|---|---|---|---|
-| quarters (70 by 24.3 mm, turn 0) | (250, 120) | 111.0 mm MEASURED | 33.5 mm MEASURED | 111.0 mm STATED |
+| quarters (70 by 24.3 mm, turn 0) | (250, 120) | 111.0 mm MEASURED | 30.0 mm as the landing draws it, a round of 35 mm (landing.ts 632); 33.5 mm as the roll's box. MEASURED | 111.0 mm STATED |
 | flare (200 by 38 mm, turn 90) | (250, 160) | 87.2 mm MEASURED | 13.0 mm MEASURED | 87.2 mm STATED |
 
 So his two distances are the list's first places, and both places are over the 10 mm WANTED, not only over
@@ -63,8 +64,8 @@ bottle's 46.0 mm that is 91.0 mm from its axis (his number, the same by this roa
 - Mine, changed by a new ask or a remade list: tests/table.landing, tests/table.serve.places (holds the list
   to its maker), tests/table.serve.arcs, tests/table.serve.promises, tests/table.bought,
   tests/table.bought.spread, tests/table.floor-places, tests/table.rideover.
-- `serve-places.json` remade: every order's list may change, not the two alone (16 of 18 orders have a place
-  under 150 mm from the bottle's axis among their listed ones; boombox and extinguisher have no place listed).
+- `serve-places.json` remade: every order's list may change, not the two alone (17 of 18 orders have a place
+  under 150 mm from the bottle's axis among their listed ones; the boombox alone has no place listed).
 - Not mine: tests/shop.draw3d, shop.nomoney, shop.tablewait, shop.waitcomes, shop.flareglow.browser,
   tests/ui.view-edges (they read where a bought thing lies).
 
