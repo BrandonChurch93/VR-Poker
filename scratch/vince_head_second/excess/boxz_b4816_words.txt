@@ -1,0 +1,22 @@
+boxz_b4816_words.txt -- words and FORECAST of four runs (the lead's B6049 (2)), written 10:41:12 PM MT by /root/vince_head_second BEFORE their tool or any
+number of them exists. The row B4816's own code (b4816_still.mjs, as in W2: its camera, 960 x 540, its limits, the placed head of the tier given)
+on the ways boxz and both of the trial part_fall, both tiers: boxz = line 155 of the export's lights.ts, mouthBox z 0.010 to 0.059; both = that and
+line 151, downCap 0.42 to 0, exactly as part_fall_draw.sh wrote them. The light's file is put back after each run and its blob read
+(100e9233f64047534d45888269ca2980d3b27735); no run under 1,640 MB of root; one at a time. The withdrawn trial is NOT reopened by the runs; nothing
+is placed, named or laid; no line of the row and no box of it is changed. No word on how a still reads to the eye.
+The bars are the row's own and stand as the row has them: mouthRedPx no more than 20; faceRedPx no more than 500; lipsRG no more than cheekRG +
+0.15; lidMaxRG no more than 2.7; at rest and at D2.r04 f11.
+
+FORECAST, RECKONED BY HAND before any run (whether the lines are straight is UNKNOWN):
+ mouthRedPx: as the page stands (film 7 at rest and 6 at f11; rough 4 and 3), since the row's mouth box holds 0 px of the lips' box (print
+   b_box_place). Forecast MET on both ways and tiers.
+ lipsRG: W2 moved it by S x the same box: per unit of S, from s00 and s20: film +0.330 at rest, +0.325 at f11; rough +0.232, +0.205. The moved box
+   is the keep at S = 1 there. So: film 1.76 at rest, 1.79 at f11; rough 1.59 at rest, 1.56 at f11, against limits near 1.545 to 1.553; and the
+   fill's going out of the box is forecast to raise it further (at cap 0, with more fill, my close count of R/G over 2.0 fell). Forecast NOT MET
+   on both tiers and both poses; on rough by little by this reckoning (0.05 and 0.02), so rough could read either side.
+ faceRedPx: my close stills' count of R/G over 2.2 rose with the box moved by 1,870 px rough and 2,535 px film (print box_red). The close still
+   holds the lips' box 203 px wide and the row's still 102 px wide (prints w2 and b_box_place), so by area x 0.25: +470 rough, +640 film on
+   168 and 169 as the page stands: rough about 640, film about 810, against 500. Forecast NOT MET on both tiers, at both poses.
+ lidMaxRG: as the page stands (rough 2.3529, 2.1111; film 2.4286, 2.5625). Forecast MET.
+ The way both against boxz: within a few px and a few thousandths of it (the close counts read 2,315 against 2,364 and 3,714 against 3,750).
+ SO THE FORECAST IS: the row's own numbers on boxz and on both do NOT stand inside the row's bars on either tier (faceRedPx and lipsRG).
