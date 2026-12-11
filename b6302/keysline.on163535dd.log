@@ -1,0 +1,444 @@
+HEAD 163535dde1c4a2e5be8899bec960f28294138950 changes before the probe was laid: 0
+START 9:08:01 AM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_keysline.test.ts > zz keysline > seed 25: what lies at the keys' place, tick by tick
+ZZL seed 25: night over true on world tick 104384; his point (-75.00, -460.00); keys lying on 104384 ticks read; a place kept from world tick -1 on 0 ticks read, at none, changed on 0 ticks; the way begun on -1; the keys end at not seen
+ZZL seed 25: ticks with a thing under 8 mm of the keys' outline at the place: WHILE KEPT standing 0, thin 0, going 0; ALL TICKS READ (the usual place when none is kept) standing 80, thin 0, going 407
+ZZK seed 25: going card: 42 things, 1058 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 25: standing card: 42 things, 225 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZT seed 25: standing card.16 (card): 16 ticks, 13157 to 66005, least 0.00 mm, while kept 0
+ZZT seed 25: standing card.27 (card): 12 ticks, 29777 to 96353, least 0.00 mm, while kept 0
+ZZT seed 25: standing card.10 (card): 12 ticks, 43201 to 76927, least 0.00 mm, while kept 0
+ZZT seed 25: standing card.47 (card): 12 ticks, 68341 to 80857, least 0.00 mm, while kept 0
+ZZT seed 25: standing card.3 (card): 11 ticks, 58097 to 103227, least 0.00 mm, while kept 0
+ZZT seed 25: standing card.19 (card): 10 ticks, 13157 to 66005, least 0.00 mm, while kept 0
+ZZT seed 25: standing card.25 (card): 10 ticks, 23589 to 60110, least 0.00 mm, while kept 0
+ZZT seed 25: standing card.24 (card): 9 ticks, 23589 to 48881, least 0.00 mm, while kept 0
+ZZL seed 25 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysline.test.ts > zz keysline > seed 26: what lies at the keys' place, tick by tick
+ZZL seed 26: night over true on world tick 26774; his point (-75.00, -460.00); keys lying on 26105 ticks read; a place kept from world tick 26123 on 29 ticks read, at (-82.98, -459.51), changed on 0 ticks; the way begun on 26152; the keys end at (-82.98, -459.51), under side 0.00 mm over the felt
+ZZL seed 26: ticks with a thing under 8 mm of the keys' outline at the place: WHILE KEPT standing 0, thin 0, going 0; ALL TICKS READ (the usual place when none is kept) standing 19, thin 0, going 135
+ZZK seed 26: going card: 16 things, 258 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 26: going stack: 5 things, 71 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 26: going roll: 1 things, 13 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 26: standing card: 16 things, 50 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZT seed 26: standing card.11 (card): 7 ticks, 12001 to 19341, least 0.00 mm, while kept 0
+ZZT seed 26: standing card.30 (card): 6 ticks, 18109 to 21576, least 2.02 mm, while kept 0
+ZZT seed 26: standing card.28 (card): 5 ticks, 8035 to 12685, least 0.00 mm, while kept 0
+ZZT seed 26: standing card.31 (card): 4 ticks, 5625 to 8035, least 2.02 mm, while kept 0
+ZZT seed 26: standing card.38 (card): 4 ticks, 12001 to 12685, least 2.02 mm, while kept 0
+ZZT seed 26: standing card.40 (card): 4 ticks, 24305 to 25415, least 2.02 mm, while kept 0
+ZZT seed 26: standing card.22 (card): 3 ticks, 18109 to 19341, least 0.00 mm, while kept 0
+ZZT seed 26: standing card.17 (card): 3 ticks, 24305 to 24593, least 0.00 mm, while kept 0
+ZZL seed 26 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysline.test.ts > zz keysline > seed 27: what lies at the keys' place, tick by tick
+ZZL seed 27: night over true on world tick 30609; his point (-75.00, -460.00); keys lying on 29663 ticks read; a place kept from world tick 29659 on 51 ticks read, at (-82.98, -459.51), changed on 0 ticks; the way begun on 29710; the keys end at (-82.98, -459.51), under side 0.00 mm over the felt
+ZZL seed 27: ticks with a thing under 8 mm of the keys' outline at the place: WHILE KEPT standing 0, thin 0, going 0; ALL TICKS READ (the usual place when none is kept) standing 24, thin 0, going 155
+ZZK seed 27: going card: 17 things, 316 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 27: going stack: 5 things, 71 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 27: going roll: 1 things, 13 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 27: standing card: 16 things, 66 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZT seed 27: standing card.44 (card): 11 ticks, 5865 to 20430, least 0.00 mm, while kept 0
+ZZT seed 27: standing card.7 (card): 7 ticks, 11909 to 18897, least 0.00 mm, while kept 0
+ZZT seed 27: standing card.41 (card): 6 ticks, 23077 to 28473, least 0.00 mm, while kept 0
+ZZT seed 27: standing card.38 (card): 5 ticks, 11909 to 20430, least 0.00 mm, while kept 0
+ZZT seed 27: standing card.43 (card): 5 ticks, 11909 to 14024, least 0.00 mm, while kept 0
+ZZT seed 27: standing card.30 (card): 5 ticks, 23077 to 29319, least 0.00 mm, while kept 0
+ZZT seed 27: standing card.15 (card): 4 ticks, 5865 to 14024, least 0.00 mm, while kept 0
+ZZT seed 27: standing card.23 (card): 4 ticks, 17209 to 18897, least 2.02 mm, while kept 0
+ZZL seed 27 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysline.test.ts > zz keysline > seed 28: what lies at the keys' place, tick by tick
+ZZL seed 28: night over true on world tick 36294; his point (-75.00, -460.00); keys lying on 35625 ticks read; a place kept from world tick 35642 on 30 ticks read, at (-82.98, -459.51), changed on 0 ticks; the way begun on 35672; the keys end at (-82.98, -459.51), under side 0.00 mm over the felt
+ZZL seed 28: ticks with a thing under 8 mm of the keys' outline at the place: WHILE KEPT standing 0, thin 0, going 0; ALL TICKS READ (the usual place when none is kept) standing 27, thin 0, going 200
+ZZK seed 28: going card: 20 things, 362 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 28: going stack: 10 things, 139 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 28: going roll: 2 things, 34 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 28: standing card: 20 things, 76 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZT seed 28: standing card.14 (card): 8 ticks, 13233 to 18937, least 0.00 mm, while kept 0
+ZZT seed 28: standing card.31 (card): 8 ticks, 13233 to 33709, least 0.00 mm, while kept 0
+ZZT seed 28: standing card.39 (card): 5 ticks, 13233 to 15675, least 0.00 mm, while kept 0
+ZZT seed 28: standing card.22 (card): 5 ticks, 18573 to 20563, least 0.00 mm, while kept 0
+ZZT seed 28: standing card.5 (card): 5 ticks, 33349 to 34574, least 0.00 mm, while kept 0
+ZZT seed 28: standing card.21 (card): 4 ticks, 6361 to 7085, least 0.00 mm, while kept 0
+ZZT seed 28: standing card.34 (card): 4 ticks, 6361 to 7085, least 0.00 mm, while kept 0
+ZZT seed 28: standing card.40 (card): 4 ticks, 6361 to 7085, least 2.02 mm, while kept 0
+ZZL seed 28 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysline.test.ts > zz keysline > seed 29: what lies at the keys' place, tick by tick
+ZZL seed 29: night over true on world tick 46443; his point (-75.00, -460.00); keys lying on 45645 ticks read; a place kept from world tick 45663 on 29 ticks read, at (-82.98, -459.51), changed on 0 ticks; the way begun on 45692; the keys end at (-82.98, -459.51), under side 0.00 mm over the felt
+ZZL seed 29: ticks with a thing under 8 mm of the keys' outline at the place: WHILE KEPT standing 0, thin 0, going 0; ALL TICKS READ (the usual place when none is kept) standing 32, thin 0, going 324
+ZZK seed 29: going stack: 30 things, 1130 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 29: going card: 21 things, 445 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 29: going roll: 2 things, 34 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 29: standing card: 21 things, 87 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZT seed 29: standing card.3 (card): 9 ticks, 38813 to 44942, least 0.00 mm, while kept 0
+ZZT seed 29: standing card.20 (card): 8 ticks, 6285 to 28830, least 0.00 mm, while kept 0
+ZZT seed 29: standing card.10 (card): 7 ticks, 25629 to 40227, least 0.00 mm, while kept 0
+ZZT seed 29: standing card.41 (card): 5 ticks, 13901 to 35176, least 0.00 mm, while kept 0
+ZZT seed 29: standing card.38 (card): 5 ticks, 20421 to 22239, least 2.02 mm, while kept 0
+ZZT seed 29: standing card.46 (card): 5 ticks, 25629 to 28830, least 0.00 mm, while kept 0
+ZZT seed 29: standing card.48 (card): 5 ticks, 32265 to 35176, least 0.00 mm, while kept 0
+ZZT seed 29: standing card.51 (card): 5 ticks, 32265 to 35176, least 2.02 mm, while kept 0
+ZZL seed 29 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysline.test.ts > zz keysline > seed 30: what lies at the keys' place, tick by tick
+ZZL seed 30: night over true on world tick 126434; his point (-75.00, -460.00); keys lying on 126434 ticks read; a place kept from world tick -1 on 0 ticks read, at none, changed on 0 ticks; the way begun on -1; the keys end at not seen
+ZZL seed 30: ticks with a thing under 8 mm of the keys' outline at the place: WHILE KEPT standing 0, thin 0, going 0; ALL TICKS READ (the usual place when none is kept) standing 75, thin 0, going 669
+ZZK seed 30: going stack: 45 things, 2042 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 30: going card: 42 things, 1207 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 30: going roll: 1 things, 21 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 30: standing card: 37 things, 207 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZT seed 30: standing card.35 (card): 11 ticks, 5837 to 75155, least 0.00 mm, while kept 0
+ZZT seed 30: standing card.33 (card): 11 ticks, 23813 to 102452, least 0.00 mm, while kept 0
+ZZT seed 30: standing card.19 (card): 10 ticks, 23813 to 100933, least 0.00 mm, while kept 0
+ZZT seed 30: standing card.51 (card): 10 ticks, 42161 to 53364, least 0.00 mm, while kept 0
+ZZT seed 30: standing card.29 (card): 10 ticks, 62533 to 117711, least 0.00 mm, while kept 0
+ZZT seed 30: standing card.30 (card): 10 ticks, 67385 to 122205, least 0.00 mm, while kept 0
+ZZT seed 30: standing card.6 (card): 9 ticks, 23813 to 122205, least 0.00 mm, while kept 0
+ZZT seed 30: standing card.25 (card): 8 ticks, 11349 to 38557, least 0.00 mm, while kept 0
+ZZL seed 30 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysline.test.ts > zz keysline > seed 31: what lies at the keys' place, tick by tick
+ZZL seed 31: night over true on world tick 54930; his point (-75.00, -460.00); keys lying on 54261 ticks read; a place kept from world tick 54281 on 27 ticks read, at (-82.98, -459.51), changed on 0 ticks; the way begun on 54308; the keys end at (-82.98, -459.51), under side 0.00 mm over the felt
+ZZL seed 31: ticks with a thing under 8 mm of the keys' outline at the place: WHILE KEPT standing 0, thin 0, going 0; ALL TICKS READ (the usual place when none is kept) standing 44, thin 0, going 270
+ZZK seed 31: going card: 33 things, 615 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 31: going stack: 5 things, 68 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 31: going roll: 1 things, 13 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 31: standing card: 29 things, 116 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZT seed 31: standing card.51 (card): 9 ticks, 5949 to 23931, least 0.00 mm, while kept 0
+ZZT seed 31: standing card.26 (card): 8 ticks, 5949 to 30430, least 0.00 mm, while kept 0
+ZZT seed 31: standing card.1 (card): 8 ticks, 14653 to 21489, least 0.00 mm, while kept 0
+ZZT seed 31: standing card.47 (card): 7 ticks, 20905 to 23931, least 0.00 mm, while kept 0
+ZZT seed 31: standing card.49 (card): 7 ticks, 34409 to 38402, least 0.00 mm, while kept 0
+ZZT seed 31: standing card.31 (card): 5 ticks, 27385 to 30430, least 0.00 mm, while kept 0
+ZZT seed 31: standing card.6 (card): 5 ticks, 46161 to 49187, least 0.00 mm, while kept 0
+ZZT seed 31: standing card.14 (card): 5 ticks, 52101 to 53304, least 0.00 mm, while kept 0
+ZZL seed 31 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysline.test.ts > zz keysline > seed 32: what lies at the keys' place, tick by tick
+ZZL seed 32: night over true on world tick 40097; his point (-75.00, -460.00); keys lying on 40097 ticks read; a place kept from world tick -1 on 0 ticks read, at none, changed on 0 ticks; the way begun on -1; the keys end at not seen
+ZZL seed 32: ticks with a thing under 8 mm of the keys' outline at the place: WHILE KEPT standing 0, thin 0, going 0; ALL TICKS READ (the usual place when none is kept) standing 21, thin 0, going 184
+ZZK seed 32: going card: 18 things, 314 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 32: going stack: 10 things, 141 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 32: going roll: 2 things, 34 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 32: standing card: 14 things, 60 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZT seed 32: standing card.18 (card): 7 ticks, 32453 to 37657, least 2.02 mm, while kept 0
+ZZT seed 32: standing card.27 (card): 7 ticks, 32453 to 37657, least 0.00 mm, while kept 0
+ZZT seed 32: standing card.26 (card): 6 ticks, 6393 to 9752, least 0.00 mm, while kept 0
+ZZT seed 32: standing card.38 (card): 6 ticks, 6393 to 9752, least 2.02 mm, while kept 0
+ZZT seed 32: standing card.40 (card): 6 ticks, 6393 to 9752, least 0.00 mm, while kept 0
+ZZT seed 32: standing card.32 (card): 5 ticks, 28017 to 30028, least 0.00 mm, while kept 0
+ZZT seed 32: standing card.5 (card): 5 ticks, 32453 to 34697, least 0.00 mm, while kept 0
+ZZT seed 32: standing card.30 (card): 4 ticks, 17285 to 30028, least 2.02 mm, while kept 0
+ZZL seed 32 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysline.test.ts > zz keysline > seed 33: what lies at the keys' place, tick by tick
+ZZL seed 33: night over true on world tick 133648; his point (-75.00, -460.00); keys lying on 133648 ticks read; a place kept from world tick -1 on 0 ticks read, at none, changed on 0 ticks; the way begun on -1; the keys end at not seen
+ZZL seed 33: ticks with a thing under 8 mm of the keys' outline at the place: WHILE KEPT standing 0, thin 0, going 0; ALL TICKS READ (the usual place when none is kept) standing 97, thin 0, going 813
+ZZK seed 33: going stack: 50 things, 2146 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 33: going card: 50 things, 1480 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 33: going roll: 2 things, 34 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 33: standing card: 46 things, 262 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZT seed 33: standing card.27 (card): 15 ticks, 20161 to 130525, least 0.00 mm, while kept 0
+ZZT seed 33: standing card.37 (card): 13 ticks, 37581 to 106249, least 0.00 mm, while kept 0
+ZZT seed 33: standing card.49 (card): 12 ticks, 23581 to 59793, least 0.00 mm, while kept 0
+ZZT seed 33: standing card.50 (card): 11 ticks, 13869 to 91654, least 0.00 mm, while kept 0
+ZZT seed 33: standing card.24 (card): 11 ticks, 70233 to 114644, least 0.00 mm, while kept 0
+ZZT seed 33: standing card.35 (card): 10 ticks, 20469 to 132641, least 0.00 mm, while kept 0
+ZZT seed 33: standing card.4 (card): 10 ticks, 31409 to 77773, least 0.00 mm, while kept 0
+ZZT seed 33: standing card.5 (card): 10 ticks, 37581 to 77773, least 0.00 mm, while kept 0
+ZZL seed 33 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysline.test.ts > zz keysline > seed 34: what lies at the keys' place, tick by tick
+ZZL seed 34: night over true on world tick 84197; his point (-75.00, -460.00); keys lying on 83277 ticks read; a place kept from world tick 83296 on 28 ticks read, at (-82.98, -459.51), changed on 0 ticks; the way begun on 83324; the keys end at (-82.98, -459.51), under side 0.00 mm over the felt
+ZZL seed 34: ticks with a thing under 8 mm of the keys' outline at the place: WHILE KEPT standing 0, thin 0, going 0; ALL TICKS READ (the usual place when none is kept) standing 73, thin 0, going 522
+ZZK seed 34: going stack: 30 things, 1140 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 34: going card: 40 things, 946 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 34: going roll: 2 things, 34 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 34: standing card: 39 things, 200 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZT seed 34: standing card.17 (card): 15 ticks, 11041 to 67233, least 0.00 mm, while kept 0
+ZZT seed 34: standing card.0 (card): 14 ticks, 5493 to 47982, least 0.00 mm, while kept 0
+ZZT seed 34: standing card.51 (card): 13 ticks, 16149 to 83056, least 0.00 mm, while kept 0
+ZZT seed 34: standing card.45 (card): 11 ticks, 23957 to 59838, least 0.00 mm, while kept 0
+ZZT seed 34: standing card.26 (card): 9 ticks, 16149 to 68758, least 0.00 mm, while kept 0
+ZZT seed 34: standing card.48 (card): 9 ticks, 57553 to 67233, least 0.00 mm, while kept 0
+ZZT seed 34: standing card.44 (card): 9 ticks, 71849 to 79325, least 0.00 mm, while kept 0
+ZZT seed 34: standing card.3 (card): 8 ticks, 11041 to 47982, least 0.00 mm, while kept 0
+ZZL seed 34 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysline.test.ts > zz keysline > seed 35: what lies at the keys' place, tick by tick
+ZZL seed 35: night over true on world tick 27598; his point (-75.00, -460.00); keys lying on 26929 ticks read; a place kept from world tick 26946 on 30 ticks read, at (-82.98, -459.51), changed on 0 ticks; the way begun on 26976; the keys end at (-82.98, -459.51), under side 0.00 mm over the felt
+ZZL seed 35: ticks with a thing under 8 mm of the keys' outline at the place: WHILE KEPT standing 0, thin 0, going 0; ALL TICKS READ (the usual place when none is kept) standing 18, thin 0, going 167
+ZZK seed 35: going stack: 10 things, 141 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 35: going card: 18 things, 262 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 35: going roll: 2 things, 34 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 35: standing card: 16 things, 49 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZT seed 35: standing card.24 (card): 6 ticks, 6733 to 10831, least 2.02 mm, while kept 0
+ZZT seed 35: standing card.17 (card): 5 ticks, 20081 to 22702, least 0.00 mm, while kept 0
+ZZT seed 35: standing card.39 (card): 5 ticks, 24945 to 26378, least 0.00 mm, while kept 0
+ZZT seed 35: standing card.41 (card): 5 ticks, 24945 to 26378, least 2.02 mm, while kept 0
+ZZT seed 35: standing card.6 (card): 4 ticks, 6733 to 8385, least 0.00 mm, while kept 0
+ZZT seed 35: standing card.49 (card): 4 ticks, 6733 to 8385, least 0.00 mm, while kept 0
+ZZT seed 35: standing card.7 (card): 4 ticks, 22702 to 25537, least 0.00 mm, while kept 0
+ZZT seed 35: standing card.32 (card): 3 ticks, 20081 to 20581, least 0.00 mm, while kept 0
+ZZL seed 35 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysline.test.ts > zz keysline > seed 36: what lies at the keys' place, tick by tick
+ZZL seed 36: night over true on world tick 59648; his point (-75.00, -460.00); keys lying on 58967 ticks read; a place kept from world tick 58962 on 52 ticks read, at (-82.98, -459.51), changed on 0 ticks; the way begun on 59014; the keys end at (-82.98, -459.51), under side 0.00 mm over the felt
+ZZL seed 36: ticks with a thing under 8 mm of the keys' outline at the place: WHILE KEPT standing 0, thin 0, going 0; ALL TICKS READ (the usual place when none is kept) standing 48, thin 0, going 389
+ZZK seed 36: going stack: 30 things, 1113 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 36: going card: 36 things, 611 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 36: going roll: 2 things, 34 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 36: standing card: 34 things, 131 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZT seed 36: standing card.39 (card): 12 ticks, 12369 to 57761, least 0.00 mm, while kept 0
+ZZT seed 36: standing card.42 (card): 12 ticks, 39413 to 54701, least 0.00 mm, while kept 0
+ZZT seed 36: standing card.36 (card): 11 ticks, 17777 to 58662, least 0.00 mm, while kept 0
+ZZT seed 36: standing card.6 (card): 6 ticks, 45945 to 48453, least 2.02 mm, while kept 0
+ZZT seed 36: standing card.15 (card): 6 ticks, 45945 to 48453, least 0.00 mm, while kept 0
+ZZT seed 36: standing card.43 (card): 6 ticks, 57357 to 58662, least 0.00 mm, while kept 0
+ZZT seed 36: standing card.50 (card): 6 ticks, 57357 to 58662, least 2.02 mm, while kept 0
+ZZT seed 36: standing card.12 (card): 5 ticks, 12369 to 51837, least 0.00 mm, while kept 0
+ZZL seed 36 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysline.test.ts > zz keysline > seed 37: what lies at the keys' place, tick by tick
+ZZL seed 37: night over true on world tick 52423; his point (-75.00, -460.00); keys lying on 51713 ticks read; a place kept from world tick 51730 on 30 ticks read, at (-82.98, -459.51), changed on 0 ticks; the way begun on 51760; the keys end at (-82.98, -459.51), under side 0.00 mm over the felt
+ZZL seed 37: ticks with a thing under 8 mm of the keys' outline at the place: WHILE KEPT standing 0, thin 0, going 0; ALL TICKS READ (the usual place when none is kept) standing 34, thin 0, going 360
+ZZK seed 37: going stack: 30 things, 1129 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 37: going card: 33 things, 528 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 37: going roll: 2 things, 34 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 37: standing card: 24 things, 91 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZT seed 37: standing card.21 (card): 10 ticks, 45813 to 51443, least 0.00 mm, while kept 0
+ZZT seed 37: standing card.37 (card): 9 ticks, 15881 to 26773, least 0.00 mm, while kept 0
+ZZT seed 37: standing card.40 (card): 8 ticks, 15881 to 50513, least 0.00 mm, while kept 0
+ZZT seed 37: standing card.33 (card): 8 ticks, 39229 to 50513, least 0.00 mm, while kept 0
+ZZT seed 37: standing card.3 (card): 7 ticks, 11429 to 26773, least 0.00 mm, while kept 0
+ZZT seed 37: standing card.41 (card): 5 ticks, 26201 to 29231, least 2.02 mm, while kept 0
+ZZT seed 37: standing card.14 (card): 5 ticks, 34749 to 36931, least 0.00 mm, while kept 0
+ZZT seed 37: standing card.35 (card): 5 ticks, 39229 to 41693, least 0.00 mm, while kept 0
+ZZL seed 37 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysline.test.ts > zz keysline > seed 38: what lies at the keys' place, tick by tick
+ZZL seed 38: night over true on world tick 152756; his point (-75.00, -460.00); keys lying on 152756 ticks read; a place kept from world tick -1 on 0 ticks read, at none, changed on 0 ticks; the way begun on -1; the keys end at not seen
+ZZL seed 38: ticks with a thing under 8 mm of the keys' outline at the place: WHILE KEPT standing 0, thin 0, going 0; ALL TICKS READ (the usual place when none is kept) standing 112, thin 0, going 958
+ZZK seed 38: going card: 47 things, 1640 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 38: going stack: 70 things, 3097 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 38: standing card: 44 things, 304 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 38: going roll: 2 things, 34 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZT seed 38: standing card.21 (card): 25 ticks, 25185 to 151627, least 0.00 mm, while kept 0
+ZZT seed 38: standing card.36 (card): 16 ticks, 5961 to 75057, least 0.00 mm, while kept 0
+ZZT seed 38: standing card.30 (card): 16 ticks, 66693 to 151627, least 0.00 mm, while kept 0
+ZZT seed 38: standing card.25 (card): 13 ticks, 29645 to 151627, least 0.00 mm, while kept 0
+ZZT seed 38: standing card.13 (card): 13 ticks, 36025 to 86841, least 0.00 mm, while kept 0
+ZZT seed 38: standing card.4 (card): 12 ticks, 19841 to 102805, least 0.00 mm, while kept 0
+ZZT seed 38: standing card.0 (card): 12 ticks, 43805 to 70393, least 0.00 mm, while kept 0
+ZZT seed 38: standing card.8 (card): 12 ticks, 62677 to 133569, least 0.00 mm, while kept 0
+ZZL seed 38 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysline.test.ts > zz keysline > seed 39: what lies at the keys' place, tick by tick
+ZZL seed 39: night over true on world tick 102033; his point (-75.00, -460.00); keys lying on 102033 ticks read; a place kept from world tick -1 on 0 ticks read, at none, changed on 0 ticks; the way begun on -1; the keys end at not seen
+ZZL seed 39: ticks with a thing under 8 mm of the keys' outline at the place: WHILE KEPT standing 0, thin 0, going 0; ALL TICKS READ (the usual place when none is kept) standing 72, thin 0, going 576
+ZZK seed 39: going stack: 30 things, 1123 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 39: going card: 40 things, 1159 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 39: going roll: 2 things, 34 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 39: standing card: 34 things, 199 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZT seed 39: standing card.26 (card): 15 ticks, 20552 to 100923, least 0.00 mm, while kept 0
+ZZT seed 39: standing card.9 (card): 11 ticks, 23501 to 57296, least 0.00 mm, while kept 0
+ZZT seed 39: standing card.47 (card): 10 ticks, 7861 to 26108, least 0.00 mm, while kept 0
+ZZT seed 39: standing card.1 (card): 10 ticks, 29173 to 37857, least 0.00 mm, while kept 0
+ZZT seed 39: standing card.27 (card): 10 ticks, 65945 to 84051, least 0.00 mm, while kept 0
+ZZT seed 39: standing card.46 (card): 9 ticks, 7861 to 48857, least 2.02 mm, while kept 0
+ZZT seed 39: standing card.44 (card): 9 ticks, 35437 to 55537, least 0.00 mm, while kept 0
+ZZT seed 39: standing card.5 (card): 9 ticks, 51479 to 94081, least 0.00 mm, while kept 0
+ZZL seed 39 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysline.test.ts > zz keysline > seed 40: what lies at the keys' place, tick by tick
+ZZL seed 40: night over true on world tick 75759; his point (-75.00, -460.00); keys lying on 75759 ticks read; a place kept from world tick -1 on 0 ticks read, at none, changed on 0 ticks; the way begun on -1; the keys end at not seen
+ZZL seed 40: ticks with a thing under 8 mm of the keys' outline at the place: WHILE KEPT standing 0, thin 0, going 0; ALL TICKS READ (the usual place when none is kept) standing 57, thin 0, going 454
+ZZK seed 40: going stack: 30 things, 1089 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 40: going card: 37 things, 772 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 40: going roll: 2 things, 34 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 40: standing card: 34 things, 157 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZT seed 40: standing card.39 (card): 10 ticks, 21913 to 70539, least 0.00 mm, while kept 0
+ZZT seed 40: standing card.43 (card): 10 ticks, 21913 to 59429, least 0.00 mm, while kept 0
+ZZT seed 40: standing card.33 (card): 10 ticks, 28441 to 70539, least 0.00 mm, while kept 0
+ZZT seed 40: standing card.47 (card): 9 ticks, 34201 to 68873, least 2.02 mm, while kept 0
+ZZT seed 40: standing card.10 (card): 9 ticks, 39749 to 45937, least 2.02 mm, while kept 0
+ZZT seed 40: standing card.35 (card): 8 ticks, 57349 to 70539, least 0.00 mm, while kept 0
+ZZT seed 40: standing card.16 (card): 7 ticks, 6505 to 73714, least 2.02 mm, while kept 0
+ZZT seed 40: standing card.32 (card): 7 ticks, 6505 to 42004, least 0.00 mm, while kept 0
+ZZL seed 40 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysline.test.ts > zz keysline > seed 41: what lies at the keys' place, tick by tick
+ZZL seed 41: night over true on world tick 131090; his point (-75.00, -460.00); keys lying on 131090 ticks read; a place kept from world tick -1 on 0 ticks read, at none, changed on 0 ticks; the way begun on -1; the keys end at not seen
+ZZL seed 41: ticks with a thing under 8 mm of the keys' outline at the place: WHILE KEPT standing 0, thin 0, going 0; ALL TICKS READ (the usual place when none is kept) standing 71, thin 0, going 590
+ZZK seed 41: going stack: 25 things, 1082 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 41: going card: 45 things, 1220 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 41: going roll: 1 things, 21 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 41: standing card: 39 things, 191 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZT seed 41: standing card.50 (card): 11 ticks, 18445 to 128169, least 0.00 mm, while kept 0
+ZZT seed 41: standing card.34 (card): 10 ticks, 32893 to 119265, least 0.00 mm, while kept 0
+ZZT seed 41: standing card.8 (card): 10 ticks, 48297 to 96885, least 0.00 mm, while kept 0
+ZZT seed 41: standing card.12 (card): 9 ticks, 21320 to 119265, least 0.00 mm, while kept 0
+ZZT seed 41: standing card.26 (card): 9 ticks, 28199 to 105268, least 0.00 mm, while kept 0
+ZZT seed 41: standing card.31 (card): 8 ticks, 12173 to 96885, least 0.00 mm, while kept 0
+ZZT seed 41: standing card.28 (card): 8 ticks, 26081 to 88497, least 0.00 mm, while kept 0
+ZZT seed 41: standing card.0 (card): 8 ticks, 51361 to 128357, least 0.00 mm, while kept 0
+ZZL seed 41 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysline.test.ts > zz keysline > seed 42: what lies at the keys' place, tick by tick
+ZZL seed 42: night over true on world tick 139604; his point (-75.00, -460.00); keys lying on 139512 ticks read; a place kept from world tick -1 on 0 ticks read, at none, changed on 0 ticks; the way begun on -1; the keys end at not seen
+ZZL seed 42: ticks with a thing under 8 mm of the keys' outline at the place: WHILE KEPT standing 0, thin 0, going 0; ALL TICKS READ (the usual place when none is kept) standing 125, thin 0, going 815
+ZZK seed 42: going card: 48 things, 1703 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 42: going stack: 30 things, 1160 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 42: going roll: 2 things, 34 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 42: standing card: 48 things, 342 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZT seed 42: standing card.4 (card): 19 ticks, 17681 to 99933, least 0.00 mm, while kept 0
+ZZT seed 42: standing card.1 (card): 19 ticks, 23225 to 132517, least 0.00 mm, while kept 0
+ZZT seed 42: standing card.7 (card): 16 ticks, 27629 to 104745, least 0.00 mm, while kept 0
+ZZT seed 42: standing card.20 (card): 14 ticks, 24609 to 110257, least 0.00 mm, while kept 0
+ZZT seed 42: standing card.27 (card): 14 ticks, 57901 to 118719, least 0.00 mm, while kept 0
+ZZT seed 42: standing card.44 (card): 13 ticks, 7529 to 91458, least 0.00 mm, while kept 0
+ZZT seed 42: standing card.38 (card): 13 ticks, 52133 to 138596, least 0.00 mm, while kept 0
+ZZT seed 42: standing card.31 (card): 12 ticks, 7529 to 110257, least 0.00 mm, while kept 0
+ZZL seed 42 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysline.test.ts > zz keysline > seed 43: what lies at the keys' place, tick by tick
+ZZL seed 43: night over true on world tick 103188; his point (-75.00, -460.00); keys lying on 102565 ticks read; a place kept from world tick 102584 on 28 ticks read, at (-82.98, -459.51), changed on 0 ticks; the way begun on 102612; the keys end at (-82.98, -459.51), under side 0.00 mm over the felt
+ZZL seed 43: ticks with a thing under 8 mm of the keys' outline at the place: WHILE KEPT standing 0, thin 0, going 0; ALL TICKS READ (the usual place when none is kept) standing 70, thin 0, going 440
+ZZK seed 43: going card: 46 things, 1034 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 43: going stack: 5 things, 72 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 43: going roll: 1 things, 13 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 43: standing card: 40 things, 192 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZT seed 43: standing card.46 (card): 12 ticks, 16693 to 51347, least 0.00 mm, while kept 0
+ZZT seed 43: standing card.36 (card): 10 ticks, 6921 to 72272, least 0.00 mm, while kept 0
+ZZT seed 43: standing card.26 (card): 10 ticks, 12133 to 97740, least 0.00 mm, while kept 0
+ZZT seed 43: standing card.18 (card): 10 ticks, 34441 to 77992, least 0.00 mm, while kept 0
+ZZT seed 43: standing card.8 (card): 10 ticks, 44645 to 88676, least 0.00 mm, while kept 0
+ZZT seed 43: standing card.33 (card): 9 ticks, 41008 to 76153, least 0.00 mm, while kept 0
+ZZT seed 43: standing card.20 (card): 8 ticks, 14127 to 86661, least 0.00 mm, while kept 0
+ZZT seed 43: standing card.13 (card): 8 ticks, 29637 to 70869, least 0.00 mm, while kept 0
+ZZL seed 43 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysline.test.ts > zz keysline > seed 44: what lies at the keys' place, tick by tick
+ZZL seed 44: night over true on world tick 120130; his point (-75.00, -460.00); keys lying on 120130 ticks read; a place kept from world tick -1 on 0 ticks read, at none, changed on 0 ticks; the way begun on -1; the keys end at not seen
+ZZL seed 44: ticks with a thing under 8 mm of the keys' outline at the place: WHILE KEPT standing 0, thin 0, going 0; ALL TICKS READ (the usual place when none is kept) standing 87, thin 0, going 634
+ZZK seed 44: going stack: 25 things, 1082 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 44: going card: 46 things, 1404 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 44: going roll: 1 things, 21 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 44: standing card: 42 things, 237 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZT seed 44: standing card.1 (card): 13 ticks, 15264 to 102970, least 0.00 mm, while kept 0
+ZZT seed 44: standing card.44 (card): 12 ticks, 76185 to 94823, least 0.00 mm, while kept 0
+ZZT seed 44: standing card.5 (card): 10 ticks, 18681 to 94823, least 0.00 mm, while kept 0
+ZZT seed 44: standing card.27 (card): 9 ticks, 12261 to 105349, least 0.00 mm, while kept 0
+ZZT seed 44: standing card.35 (card): 9 ticks, 20143 to 101233, least 0.00 mm, while kept 0
+ZZT seed 44: standing card.40 (card): 9 ticks, 24205 to 73726, least 0.00 mm, while kept 0
+ZZT seed 44: standing card.24 (card): 9 ticks, 30273 to 116068, least 0.00 mm, while kept 0
+ZZT seed 44: standing card.19 (card): 9 ticks, 70393 to 83762, least 2.02 mm, while kept 0
+ZZL seed 44 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysline.test.ts > zz keysline > seed 45: what lies at the keys' place, tick by tick
+ZZL seed 45: night over true on world tick 23884; his point (-75.00, -460.00); keys lying on 23884 ticks read; a place kept from world tick -1 on 0 ticks read, at none, changed on 0 ticks; the way begun on -1; the keys end at not seen
+ZZL seed 45: ticks with a thing under 8 mm of the keys' outline at the place: WHILE KEPT standing 0, thin 0, going 0; ALL TICKS READ (the usual place when none is kept) standing 16, thin 0, going 139
+ZZK seed 45: going card: 13 things, 193 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 45: going stack: 10 things, 125 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 45: going roll: 2 things, 34 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 45: standing card: 13 things, 44 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZT seed 45: standing card.46 (card): 7 ticks, 6045 to 10296, least 0.00 mm, while kept 0
+ZZT seed 45: standing card.7 (card): 5 ticks, 6045 to 7873, least 2.02 mm, while kept 0
+ZZT seed 45: standing card.24 (card): 5 ticks, 6045 to 7873, least 0.00 mm, while kept 0
+ZZT seed 45: standing card.36 (card): 5 ticks, 20653 to 21965, least 0.00 mm, while kept 0
+ZZT seed 45: standing card.37 (card): 5 ticks, 20653 to 21965, least 2.02 mm, while kept 0
+ZZT seed 45: standing card.11 (card): 4 ticks, 15033 to 17819, least 0.00 mm, while kept 0
+ZZT seed 45: standing card.26 (card): 4 ticks, 15033 to 17819, least 0.00 mm, while kept 0
+ZZT seed 45: standing card.3 (card): 3 ticks, 20653 to 21065, least 0.00 mm, while kept 0
+ZZL seed 45 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysline.test.ts > zz keysline > seed 46: what lies at the keys' place, tick by tick
+ZZL seed 46: night over true on world tick 146060; his point (-75.00, -460.00); keys lying on 146060 ticks read; a place kept from world tick -1 on 0 ticks read, at none, changed on 0 ticks; the way begun on -1; the keys end at not seen
+ZZL seed 46: ticks with a thing under 8 mm of the keys' outline at the place: WHILE KEPT standing 0, thin 0, going 0; ALL TICKS READ (the usual place when none is kept) standing 111, thin 0, going 765
+ZZK seed 46: going stack: 45 things, 2065 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 46: going card: 50 things, 1446 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 46: going roll: 1 things, 21 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 46: standing card: 48 things, 305 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZT seed 46: standing card.37 (card): 15 ticks, 23049 to 140902, least 0.00 mm, while kept 0
+ZZT seed 46: standing card.8 (card): 15 ticks, 26977 to 138161, least 0.00 mm, while kept 0
+ZZT seed 46: standing card.18 (card): 14 ticks, 23049 to 140902, least 0.00 mm, while kept 0
+ZZT seed 46: standing card.24 (card): 12 ticks, 62713 to 140902, least 0.00 mm, while kept 0
+ZZT seed 46: standing card.3 (card): 12 ticks, 68161 to 96977, least 0.00 mm, while kept 0
+ZZT seed 46: standing card.42 (card): 12 ticks, 89561 to 104738, least 0.00 mm, while kept 0
+ZZT seed 46: standing card.0 (card): 11 ticks, 36585 to 113365, least 0.00 mm, while kept 0
+ZZT seed 46: standing card.50 (card): 11 ticks, 44769 to 114930, least 0.00 mm, while kept 0
+ZZL seed 46 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysline.test.ts > zz keysline > seed 47: what lies at the keys' place, tick by tick
+ZZL seed 47: night over true on world tick 138234; his point (-75.00, -460.00); keys lying on 138234 ticks read; a place kept from world tick -1 on 0 ticks read, at none, changed on 0 ticks; the way begun on -1; the keys end at not seen
+ZZL seed 47: ticks with a thing under 8 mm of the keys' outline at the place: WHILE KEPT standing 0, thin 0, going 0; ALL TICKS READ (the usual place when none is kept) standing 111, thin 0, going 729
+ZZK seed 47: going card: 47 things, 1504 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 47: going stack: 30 things, 1127 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 47: going roll: 2 things, 34 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 47: standing card: 46 things, 299 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZT seed 47: standing card.44 (card): 21 ticks, 25989 to 110698, least 0.00 mm, while kept 0
+ZZT seed 47: standing card.17 (card): 17 ticks, 18377 to 115517, least 0.00 mm, while kept 0
+ZZT seed 47: standing card.16 (card): 14 ticks, 12857 to 120205, least 0.00 mm, while kept 0
+ZZT seed 47: standing card.40 (card): 13 ticks, 64081 to 85049, least 0.00 mm, while kept 0
+ZZT seed 47: standing card.1 (card): 12 ticks, 12857 to 76277, least 0.00 mm, while kept 0
+ZZT seed 47: standing card.23 (card): 12 ticks, 46469 to 127941, least 0.00 mm, while kept 0
+ZZT seed 47: standing card.36 (card): 11 ticks, 6233 to 74697, least 0.00 mm, while kept 0
+ZZT seed 47: standing card.50 (card): 10 ticks, 52833 to 137161, least 0.00 mm, while kept 0
+ZZL seed 47 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysline.test.ts > zz keysline > seed 48: what lies at the keys' place, tick by tick
+ZZL seed 48: night over true on world tick 96719; his point (-75.00, -460.00); keys lying on 96719 ticks read; a place kept from world tick -1 on 0 ticks read, at none, changed on 0 ticks; the way begun on -1; the keys end at not seen
+ZZL seed 48: ticks with a thing under 8 mm of the keys' outline at the place: WHILE KEPT standing 0, thin 0, going 0; ALL TICKS READ (the usual place when none is kept) standing 79, thin 0, going 462
+ZZK seed 48: going card: 41 things, 1115 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 48: going stack: 5 things, 68 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 48: going roll: 1 things, 21 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 48: standing card: 39 things, 213 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZT seed 48: standing card.31 (card): 17 ticks, 6189 to 88277, least 0.00 mm, while kept 0
+ZZT seed 48: standing card.46 (card): 12 ticks, 7669 to 80436, least 0.00 mm, while kept 0
+ZZT seed 48: standing card.36 (card): 12 ticks, 28205 to 85096, least 0.00 mm, while kept 0
+ZZT seed 48: standing card.37 (card): 10 ticks, 6189 to 88277, least 2.02 mm, while kept 0
+ZZT seed 48: standing card.47 (card): 10 ticks, 32454 to 95352, least 0.00 mm, while kept 0
+ZZT seed 48: standing card.40 (card): 9 ticks, 12825 to 85096, least 0.00 mm, while kept 0
+ZZT seed 48: standing card.26 (card): 9 ticks, 13753 to 37168, least 0.00 mm, while kept 0
+ZZT seed 48: standing card.4 (card): 8 ticks, 23021 to 60471, least 0.00 mm, while kept 0
+ZZL seed 48 done. Headset: UNKNOWN.
+
+ ✓ |unit| tests/zz_keysline.test.ts (24 tests) 845786ms
+     ✓ seed 25: what lies at the keys' place, tick by tick  48386ms
+     ✓ seed 26: what lies at the keys' place, tick by tick  10104ms
+     ✓ seed 27: what lies at the keys' place, tick by tick  10878ms
+     ✓ seed 28: what lies at the keys' place, tick by tick  12778ms
+     ✓ seed 29: what lies at the keys' place, tick by tick  16980ms
+     ✓ seed 30: what lies at the keys' place, tick by tick  48246ms
+     ✓ seed 31: what lies at the keys' place, tick by tick  22674ms
+     ✓ seed 32: what lies at the keys' place, tick by tick  13839ms
+     ✓ seed 33: what lies at the keys' place, tick by tick  53593ms
+     ✓ seed 34: what lies at the keys' place, tick by tick  32318ms
+     ✓ seed 35: what lies at the keys' place, tick by tick  9120ms
+     ✓ seed 36: what lies at the keys' place, tick by tick  26704ms
+     ✓ seed 37: what lies at the keys' place, tick by tick  18379ms
+     ✓ seed 38: what lies at the keys' place, tick by tick  66157ms
+     ✓ seed 39: what lies at the keys' place, tick by tick  39554ms
+     ✓ seed 40: what lies at the keys' place, tick by tick  29403ms
+     ✓ seed 41: what lies at the keys' place, tick by tick  53617ms
+     ✓ seed 42: what lies at the keys' place, tick by tick  62194ms
+     ✓ seed 43: what lies at the keys' place, tick by tick  49492ms
+     ✓ seed 44: what lies at the keys' place, tick by tick  53520ms
+     ✓ seed 45: what lies at the keys' place, tick by tick  7966ms
+     ✓ seed 46: what lies at the keys' place, tick by tick  59454ms
+     ✓ seed 47: what lies at the keys' place, tick by tick  60081ms
+     ✓ seed 48: what lies at the keys' place, tick by tick  40342ms
+
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+   Start at  16:08:02
+   Duration  848.35s (transform 1.86s, setup 0ms, import 2.36s, tests 845.79s, environment 0ms)
+
+EXIT 0 END 9:22:11 AM disk 2305 MB
+after: status 0
