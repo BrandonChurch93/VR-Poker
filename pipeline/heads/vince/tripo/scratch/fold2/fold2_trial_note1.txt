@@ -1,0 +1,11 @@
+fold2_trial_note1.txt -- a dated note beside fold2_trial_words.txt (no word of that file is changed). 2:29:00 AM MT, Dec 11, /root/vince_head_second.
+1. MY ERROR in the words' part 4 (c): I wrote that tests/faces.eye-disc-drawn.test.ts would be read with -t Vince. That file
+   imports launch from tools/lib/browser.mjs (grep, 2:28 AM MT): it is a DRAW. No draw is ordered for this trial. It is NOT RUN
+   and stands NOT READ by name. The other two (faces.laugh-shapes, faces.laugh-squeeze, -t Vince; 0 lines of them name a
+   browser by the same grep) are read as written; the kept log's counts (10 | 9 | 8 of 27) are of the three files together, so
+   for the two I forecast no count: their rows and print lines are laid beside the kept log's, row by row.
+2. The line of bar (d): the lead's "line 1146" is the line of the tip's own test file (the expect of the shapes not named,
+   read 2:20 AM MT). In the test file of agent/head-vince-own-peak-rows, which this trial runs, the same expect stands at
+   line 1220 (grep, 2:28 AM MT). The row is the same row.
+3. MEASURED before this note (fold2_make.print.txt, pushed): the make gave its file, 9,989,532 B, +0 B; the disk after the
+   film's commit: root 1,657 MB (2:28:05 AM MT).
