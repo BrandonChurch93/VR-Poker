@@ -1,0 +1,45 @@
+COMMAND VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-strip.mjs --takes /home/user/stills/b6528strip/first.t31055.b504a118.take.json,/home/user/stills/b6528strip/first.t31056.b504a118.take.json,/home/user/stills/b6528strip/first.t31057.b504a118.take.json,/home/user/stills/b6528strip/first.t31058.b504a118.take.json,/home/user/stills/b6528strip/first.t31059.b504a118.take.json --tier rough --format seatStill --outdir /home/user/stills/b6528strip --tag c31056.b504a118
+PROBE /home/user/probes/still-strip.mjs sha256 de3a07fda06b91ece0f99cf0a012e155bc61e9077bf35abd8af7aa88fc7cd642
+START 4:08:06 PM free 4199 MB disk 10796 MB
+HEAD b504a118e23de52616256be70796bf1e2846e814 changes 0; tier rough; 2720x1530; 5 takes in this order
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+page loaded in 5.1 s
+TAKE 0 tick 31055: /home/user/stills/b6528strip/first.t31055.b504a118.take.json sha256 54a0e7ae1f64662bc97efed152a43e29eb75ea27272c2984a14fc542b8111221; renders 1; drawn in 20.22 s -> /home/user/stills/b6528strip/strip.t31055.c31056.b504a118.rough.png 6664936 bytes sha256 99aeaf1583d89f73a114391a0af025da90414fe8ea26aef3c0d2ce0bcb344066
+  CARD card.5 tick 31055 slot 0 spot fan: drawn at (322.12, 906.81, -530.12) mm; step from the take before none mm; in the picture at (1610.5, 461.6) px
+  CARD card.10 tick 31055 slot 3 spot fan: drawn at (279.15, 911.58, -520.14) mm; step from the take before none mm; in the picture at (1578.8, 459.4) px
+  CARD card.38 tick 31055 slot 2 spot fan: drawn at (293.89, 912.81, -522.59) mm; step from the take before none mm; in the picture at (1590.1, 458.0) px
+  CARD card.39 tick 31055 slot 4 spot fan: drawn at (264.78, 907.58, -518.74) mm; step from the take before none mm; in the picture at (1567.5, 462.8) px
+  CARD card.40 tick 31055 slot 1 spot fan: drawn at (308.40, 911.20, -525.96) mm; step from the take before none mm; in the picture at (1600.8, 458.8) px
+TAKE 1 tick 31056: /home/user/stills/b6528strip/first.t31056.b504a118.take.json sha256 7892ed86d3b6d21eb973d4a4e579dc9e1d52a9b564fcaab0022b20984335f487; renders 1; drawn in 12.43 s -> /home/user/stills/b6528strip/strip.t31056.c31056.b504a118.rough.png 6659353 bytes sha256 67573c4eedd252906a7fcca19198b43ada1a52af0a4267d43a16ab5c36fdaafb
+  CARD card.5 tick 31056 slot 0 spot fan: drawn at (296.44, 892.92, -507.19) mm; step from the take before 37.12 mm; in the picture at (1592.9, 476.4) px
+  CARD card.10 tick 31056 slot 3 spot fan: drawn at (251.56, 897.30, -498.04) mm; step from the take before 38.13 mm; in the picture at (1559.1, 474.5) px
+  CARD card.38 tick 31056 slot 2 spot fan: drawn at (266.90, 898.42, -500.29) mm; step from the take before 37.85 mm; in the picture at (1571.0, 473.2) px
+  CARD card.39 tick 31056 slot 4 spot fan: drawn at (236.54, 893.63, -496.77) mm; step from the take before 38.40 mm; in the picture at (1547.1, 477.7) px
+  CARD card.40 tick 31056 slot 1 spot fan: drawn at (282.03, 896.94, -503.38) mm; step from the take before 37.53 mm; in the picture at (1582.4, 473.9) px
+TAKE 2 tick 31057: /home/user/stills/b6528strip/first.t31057.b504a118.take.json sha256 50846b4d211907e3d96cfd7adcd4b618fdcd07af6ea60b1f4b37f1fa5ed7a8c0; renders 1; drawn in 11.79 s -> /home/user/stills/b6528strip/strip.t31057.c31056.b504a118.rough.png 6658287 bytes sha256 3b7a64fb888733e6ecc81299f574b0c59960aee925b5062ea4eeb2c80a5f4e00
+  CARD card.5 tick 31057 slot 0 spot row: drawn at (268.36, 892.23, -486.91) mm; step from the take before 34.65 mm; in the picture at (1573.5, 480.5) px
+  CARD card.10 tick 31057 slot 3 spot row: drawn at (222.83, 896.47, -478.04) mm; step from the take before 35.01 mm; in the picture at (1538.6, 478.7) px
+  CARD card.38 tick 31057 slot 2 spot row: drawn at (238.37, 897.55, -480.22) mm; step from the take before 34.88 mm; in the picture at (1550.9, 477.4) px
+  CARD card.39 tick 31057 slot 4 spot row: drawn at (207.61, 892.91, -476.80) mm; step from the take before 35.16 mm; in the picture at (1526.3, 481.8) px
+  CARD card.40 tick 31057 slot 1 spot row: drawn at (253.72, 896.13, -483.22) mm; step from the take before 34.77 mm; in the picture at (1562.6, 478.1) px
+TAKE 3 tick 31058: /home/user/stills/b6528strip/first.t31058.b504a118.take.json sha256 013cc766fa72cbc6957c3ea8c8beef5d74c9f37407aa228e37ed171a65720e70; renders 1; drawn in 11.79 s -> /home/user/stills/b6528strip/strip.t31058.c31056.b504a118.rough.png 6658463 bytes sha256 f39d859cd038c17c174fad48b5747d43852c1e52753ac4fc2cd59bf727dd13a1
+  CARD card.5 tick 31058 slot 0 spot row: drawn at (236.56, 873.22, -457.92) mm; step from the take before 47.04 mm; in the picture at (1550.6, 501.2) px
+  CARD card.10 tick 31058 slot 3 spot row: drawn at (188.48, 876.93, -450.16) mm; step from the take before 48.37 mm; in the picture at (1512.9, 499.7) px
+  CARD card.38 tick 31058 slot 2 spot row: drawn at (204.83, 877.88, -452.07) mm; step from the take before 48.01 mm; in the picture at (1526.0, 498.6) px
+  CARD card.39 tick 31058 slot 4 spot row: drawn at (172.41, 873.82, -449.08) mm; step from the take before 48.71 mm; in the picture at (1499.8, 502.5) px
+  CARD card.40 tick 31058 slot 1 spot row: drawn at (221.00, 876.63, -454.69) mm; step from the take before 47.58 mm; in the picture at (1538.7, 499.1) px
+TAKE 4 tick 31059: /home/user/stills/b6528strip/first.t31059.b504a118.take.json sha256 8ecae0bda3a2d3bd123003bbb422eb65282da2e4f939e2e69d8f8db197c7beb2; renders 1; drawn in 11.52 s -> /home/user/stills/b6528strip/strip.t31059.c31056.b504a118.rough.png 6661530 bytes sha256 9759e68e35605a2ae7037f11732a2e758abed467f5acc110a745a0290a893725
+  CARD card.5 tick 31059 slot 0 spot row: drawn at (204.77, 854.21, -428.94) mm; step from the take before 47.04 mm; in the picture at (1527.1, 522.4) px
+  CARD card.10 tick 31059 slot 3 spot row: drawn at (154.12, 857.39, -422.28) mm; step from the take before 48.37 mm; in the picture at (1486.5, 521.3) px
+  CARD card.38 tick 31059 slot 2 spot row: drawn at (171.28, 858.20, -423.91) mm; step from the take before 48.01 mm; in the picture at (1500.4, 520.3) px
+  CARD card.39 tick 31059 slot 4 spot row: drawn at (137.21, 854.72, -421.35) mm; step from the take before 48.71 mm; in the picture at (1472.6, 523.6) px
+  CARD card.40 tick 31059 slot 1 spot row: drawn at (188.29, 857.13, -426.17) mm; step from the take before 47.58 mm; in the picture at (1514.1, 520.7) px
+Headset: UNKNOWN
+
+real	1m13.859s
+user	0m4.778s
+sys	0m2.002s
+NODE EXIT 0
+END 4:09:20 PM free 4158 MB disk 10764 MB
