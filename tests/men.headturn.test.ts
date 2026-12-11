@@ -228,8 +228,16 @@ const PIN_WIDTH_RAD = 0.005;
 // step of that night is now 0.2331 rad at tick 49,652 (idle). SEEN RED on the scratch commit with the hunk
 // (1 failed | 1 passed (2): "seed 1987 Donnie: 0.2331 rad at tick 49652, pinned 0.2618"); the other five pins and
 // Sal's three read as before.
+//
+// VINCE'S SEED 1987 PIN RETAKEN, 0.2597 -> 0.2241 (the lead's B6036 (5), Dec 10, 2026, scratch: a row that moved inside
+// its bar, "rewritten to the read now"; "the old pin and its commit stay in the row's own words"). THE MOVER:
+// bb21df51, his sips on an 18-step way home (B5749 (2)); the pin was not what that commit was made for, and why
+// his largest step moved is NOT TRACED. The 0.2597 was the step at tick 96,348 (idle); his largest step of that
+// night is now 0.2241 rad at tick 19,984 (pull in the pot). SEEN RED from bb21df51 on (1 failed | 1 passed (2):
+// "seed 1987 Vince: 0.2241 rad at tick 19984, pinned 0.2597"). The bar 0.30 rad and the width 0.005 rad are not
+// moved; the other five pins and Sal's three read as before.
 const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
-  Vince: { 2: 0.2388, 1987: 0.2597, 3: 0.2389 },
+  Vince: { 2: 0.2388, 1987: 0.2241, 3: 0.2389 },
   Donnie: { 2: 0.2304, 1987: 0.2331, 3: 0.2377 },
 };
 
