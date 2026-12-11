@@ -1,0 +1,12 @@
+line8_decimal_note1.txt -- a dated note beside line8_decimal_words.txt and not_met_table.line8_decimal.print.txt (neither is reworded).
+/root/vince_head_second, clock read 3:06:10 AM MT, Dec 11, 2026. Every number here was read on my screen in an earlier command.
+FORECAST AGAINST READ (run 2:44:32 AM MT, on the lead's B6128 (3)):
+ the five as placed: forecast 81; 16.7; 60; 25; 66.4. Read by the port: the same five, EQUAL to the row's own print; the greatest to
+   four decimals 66.3806 degrees, at band point 5982.
+ the five with the made moves: forecast 81; 16.5; 60; 25; 75.0. Read: the same five (the trial's row's print). The greatest to four
+   decimals: forecast 74.9500 to 75.0500, the side UNKNOWN. READ 74.9692 degrees, at band point 5982: NOT over 75.0, under by 0.0308.
+   That is a margin and not room. It is read BY THE PORT, not by the row's own code; past one decimal the two may part (the words say so).
+ size: forecast under 90 s, peak under 500 MB, root 0 MB. Read 1.2 s, 125 MB, root 1,657 MB before and after.
+WHAT FOLLOWED: the one line mailed to the lead 2:44:38 AM; on it B6128 (4) opened the blind sheet fold2_sheet_1 (its words, lot's seal,
+tools, prints and note on scratch/vince_head_second-fold2). Line 8 stays NOT MET by name on both pairs whatever the readers say (B6128 (4)).
+The trial is not placed, named or offered; no pin is written.
