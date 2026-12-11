@@ -1,0 +1,14 @@
+4096 .
+12288 ..
+5224505 F1.png
+58022 F1_laugh_mouth.jpg
+106418 F1_small.jpg
+5576583 F2.png
+58664 F2_laugh_mouth.jpg
+99864 F2_small.jpg
+160 f2_boxes.npy
+bb137d2b8b30864b535bd3002abfbdac223df0c54fc13c3c3a1e4eae45038dbd  /tmp
+pipeline/mouth/trials/b5718/lsheet17.py:15:column: no copy of an approved face is used. No new draw. The scratch file VT102f is on no row (its laugh stills are VT101f's byte for byte).
+11:from PIL import Image, ImageDraw, ImageFont
+24:try: font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 20); small = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 13)
+25:except Exception: font = small = ImageFont.load_default()

@@ -1,0 +1,17 @@
+root before 766 MB (784000 KB); shm 2584 MB
+D2.r02: exit 0, 4547 B, blob 357547d8 against the tip's 357547d8: the same 
+F1.01: exit 0, 3882 B, blob a0b2f153 against the tip's a0b2f153: the same 
+F1.02: exit 0, 4200 B, blob b79333c7 against the tip's b79333c7: the same 
+F1.05: exit 0, 3972 B, blob f2196671 against the tip's f2196671: the same 
+F1.06: exit 0, 3575 B, blob e5d6ffcf against the tip's e5d6ffcf: the same 
+F1.08: exit 0, 3737 B, blob 2eaf83a7 against the tip's 2eaf83a7: the same 
+F1.16: exit 0, 3620 B, blob 28397957 against the tip's 28397957: the same 
+F1.45: exit 0, 3633 B, blob b45d3257 against the tip's b45d3257: the same 
+root after 766 MB (783908 KB); shm 2584 MB
+the clone: HEAD d3a519d4; status [?? pipeline/mouth/proofb29.mjs ]
+== the approved copy held in shared memory
+60 .
+2080 ..
+5576583 F2.png
+1:bb137d2b8b30864b535bd3002abfbdac223df0c54fc13c3c3a1e4eae45038dbd  VR Poker - R4 F1 - 2400x1792.png
+9:49 AM

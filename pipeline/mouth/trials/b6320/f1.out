@@ -1,0 +1,98 @@
+9:48 AM
+root 766 MB; shm 2593 MB
+== the make's folder
+80 .
+640 ..
+5451236 sal-head.film.glb
+3397200 sal-head.rough.glb
+== the tip's own heads by blob name
+rough held: 3397200 B, sha256 b59581fc60e6c303
+film held: 5451236 B, sha256 a461f884fc73ff3e
+the make (rough) {"mesh": "head.001", "shapes": 70, "lowerRow": true, "upperLip": true, "attributes": ["COLOR_0", "NORMAL", "POSITION", "TEXCOORD_0", "_PART"], "points": 6525, "triangles": 11709, "partCounts": {"0": 5942, "1": 154, "2": 154, "3": 62, "4": 104, "5": 109}, "part2Points": 154, "part2Triangles": 230, "part2Box": [[-0.03247, -0.102, -0.00737], [0.03454, -0.08524, 0.0367]], "part2Mid": [0.00103, -0.09362, 0.01467]}
+the tip rough {"mesh": "head.001", "shapes": 70, "lowerRow": true, "upperLip": true, "attributes": ["COLOR_0", "NORMAL", "POSITION", "TEXCOORD_0", "_PART"], "points": 6525, "triangles": 11709, "partCounts": {"0": 5942, "1": 154, "2": 154, "3": 62, "4": 104, "5": 109}, "part2Points": 154, "part2Triangles": 230, "part2Box": [[-0.03247, -0.102, -0.00737], [0.03454, -0.08524, 0.0367]], "part2Mid": [0.00103, -0.09362, 0.01467]}
+the tip film {"mesh": "head", "shapes": 70, "lowerRow": true, "upperLip": true, "attributes": ["COLOR_0", "NORMAL", "POSITION", "TEXCOORD_0", "_PART"], "points": 26221, "triangles": 49288, "partCounts": {"0": 23855, "1": 804, "2": 804, "3": 122, "4": 324, "5": 312}, "part2Points": 804, "part2Triangles": 1452, "part2Box": [[-0.03215, -0.09579, -0.0078], [0.03388, -0.0834, 0.03825]], "part2Mid": [0.00087, -0.08959, 0.01523]}
+== tools/lib/page.mjs at the tip
+// Opens the page in capture mode for a helper command: a built copy of the site, frozen for the run, on
+// a free port, and the workspace's pinned browser drawing WebGL2 in software (kit/05-ARCHITECTURE.md,
+// Stack). Nothing here waits on wall time except the build and the load.
+import { createServer as netServer } from "node:net";
+import { statfsSync, writeFileSync } from "node:fs";
+import { browserVersion } from "./browser.mjs";
+import { frozenSite, openSite } from "./frozen.mjs";
+import { root, config, commit, dirty, machine, mountainTime, agentName } from "./paths.mjs";
+import { sha256File } from "./facts.mjs";
+import { at } from "./paths.mjs";
+
+export const freePort = () =>
+  new Promise((resolve, reject) => {
+    const s = netServer();
+    s.once("error", reject);
+    s.listen(0, "127.0.0.1", () => {
+      const { port } = s.address();
+      s.close(() => resolve(port));
+    });
+  });
+
+export const args = (argv = process.argv.slice(2)) => ({
+  flag: (name, fallback) => {
+    const i = argv.indexOf(`--${name}`);
+    return i >= 0 && argv[i + 1] !== undefined && !argv[i + 1].startsWith("--") ? argv[i + 1] : fallback;
+  },
+  has: (name) => argv.includes(`--${name}`),
+});
+
+/** A size named in formats, or WIDTHxHEIGHT. */
+export const formatOf = (text, cfg = config()) => {
+  const named = cfg.formats[text];
+  if (named && named.width) return { width: named.width, height: named.height, name: text };
+  const m = /^(\d+)x(\d+)$/.exec(String(text));
+  if (!m) throw new Error(`Format ${text} is neither a name in formats nor WIDTHxHEIGHT.`);
+  return { width: Number(m[1]), height: Number(m[2]), name: text };
+};
+
+/**
+ * Opens the page in capture. The page is a built copy of the site, made once for the process when the
+ * first page is opened and served by a server that watches nothing: a file changed under src/ while a
+ * run is going neither loads the page again nor changes what the run draws (tools/lib/frozen.mjs).
+ * `from` is the tree that is built, the repo unless a test gives its own.
+ */
+export const openPage = async ({ width = 1280, height = 720, tier = "rough", seed, query = {}, timeoutMs = 600000, from = root } = {}) => {
+  const site = await frozenSite(from);
+  const opened = await openSite(site.dir, { width, height, tier, seed, query, timeoutMs, beside: [site.publicDir] });
+  return { ...opened, site };
+};
+
+export const pngOf = (dataUrl) => Buffer.from(dataUrl.split(",")[1], "base64");
+export const seconds = (since) => Number(process.hrtime.bigint() - since) / 1e9;
+export const now = () => process.hrtime.bigint();
+
+/** Free disk in GB where the repo is; every capture checks it against work.freeDiskGb. */
+export const freeDiskGb = () => {
+  const s = statfsSync(root);
+  return (s.bavail * s.bsize) / 2 ** 30;
+};
+
+/** The record every output carries: code hashes, format, tier, machine. An output is reused only while it matches. */
+export const record = (extra = {}) => ({
+  made: mountainTime(),
+  agent: agentName(),
+  commit: commit() + (dirty() ? "+changes" : ""),
+  configSha256: sha256File(at("config", "showcase.json")),
+  lookSha256: sha256File(at("config", "look.json")),
+  browser: browserVersion().version,
+  machine: machine(),
+  ...extra,
+});
+export const writeRecord = (file, extra) => writeFileSync(file + ".record.json", JSON.stringify(record(extra), null, 2) + "\n");
+== the 8 sounds
+D2.r02 357547d8 missing
+F1.01 a0b2f153 missing
+F1.02 b79333c7 missing
+F1.05 f2196671 missing
+F1.06 e5d6ffcf missing
+F1.08 2eaf83a7 missing
+F1.16 28397957 missing
+F1.45 b45d3257 missing
+0
+true
+blob:none

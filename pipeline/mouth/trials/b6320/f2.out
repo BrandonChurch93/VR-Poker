@@ -1,0 +1,43 @@
+== the made film file: a461f884fc73ff3e (the tip's film a461f884fc73ff3e)
+== the drawer's paint, lines 172 to 200
+      let root = window.vrPokerWorld?.lights?.group; if (!root) return { error: "the page holds no vrPokerWorld.lights.group" };
+      while (root.parent) root = root.parent;
+      const mount = root.getObjectByName("sal_head_mount"); if (!mount) return { error: "no sal_head_mount in the scene" };
+      let head = null; mount.traverse((o) => { if (o.isMesh && o.morphTargetDictionary && Object.keys(o.morphTargetDictionary).length > 20) head = o; });
+      if (!head) return { error: "no head mesh with shapes under sal_head_mount" };
+      const g = head.geometry, key = Object.keys(g.attributes).find((k) => /^_?part$/i.test(k)); let part, from;
+      if (key) { const a = g.attributes[key]; part = Array.from({ length: a.count }, (_, i) => Math.round(a.getX(i))); from = `the page's own attribute ${key}`; }
+      else if (partFromFile.length === g.attributes.position.count) { part = partFromFile; from = "the file's _PART by point number (the page keeps no such attribute; the points' count is the file's)"; }
+      else return { error: `the page keeps no part attribute and its points (${g.attributes.position.count}) are not the file's (${partFromFile.length})` };
+      const idx = g.index, n = idx ? idx.count : g.attributes.position.count, tri = []; let all = 0;
+      for (let t = 0; t + 2 < n; t += 3) { const a = idx ? idx.getX(t) : t, b = idx ? idx.getX(t + 1) : t + 1, c = idx ? idx.getX(t + 2) : t + 2; all += 1; if (part[a] === 2 && part[b] === 2 && part[c] === 2) tri.push(a, b, c); }
+      if (!tri.length) return { error: "no triangle of part 2 found" };
+      let Basic = null; root.traverse((o) => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; for (const m of ms) if (m && m.isMeshBasicMaterial && !Basic) Basic = m.constructor; });
+      const hm = Array.isArray(head.material) ? head.material[0] : head.material; let mat, how;
+      if (Basic) { mat = new Basic({ color: 0x00ff00 }); mat.toneMapped = false; mat.fog = false; how = "a MeshBasicMaterial of the page's own three, colour 0x00ff00, no light, not tone mapped"; }
+      else { mat = hm.clone(); if (mat.color) mat.color.setRGB(0, 0, 0); if (mat.emissive) mat.emissive.setRGB(0, 1, 0); mat.emissiveIntensity = 1; mat.map = null; mat.emissiveMap = null; mat.normalMap = null; mat.vertexColors = false; mat.needsUpdate = true;
+        how = `a copy of the head's own ${hm.type} with its colour black and its glow 0x00ff00 (the page holds no MeshBasicMaterial)`; }
+      mat.side = hm.side; mat.polygonOffset = true; mat.polygonOffsetFactor = -1; mat.polygonOffsetUnits = -1; if (depthOff) mat.depthTest = false;
+      const geo = new g.constructor(); for (const [k, a] of Object.entries(g.attributes)) geo.setAttribute(k, a);
+      geo.morphAttributes = g.morphAttributes; geo.morphTargetsRelative = g.morphTargetsRelative; geo.setIndex(tri);
+      const over = new head.constructor(geo, mat); over.name = "b6294_lower_row_flat"; over.morphTargetInfluences = head.morphTargetInfluences; over.morphTargetDictionary = head.morphTargetDictionary;
+      over.renderOrder = head.renderOrder + 1; over.frustumCulled = false; if (head.isSkinnedMesh) over.bind(head.skeleton, head.bindMatrix);
+      head.add(over);
+      return { partsFrom: from, pointsOfPart2: part.filter((p) => p === 2).length, trianglesOfTheHead: all, trianglesPainted: tri.length / 3, material: how, polygonOffset: "-1, -1 (so the flat mesh wins over the row's own equal depth)", drawnAfterTheHead: true, depthTest: mat.depthTest, headMaterial: hm.type, headSide: hm.side, headRenderOrder: head.renderOrder };
+    }, { partFromFile, depthOff: CASE === "depthoff" });
+    if (print.paint.error) { code = 5; console.log(`THE PAINT FAILED: ${print.paint.error}. No second still.`); }
+    else {
+      const url2 = await drawStill(camUsed); const png2 = pngOf(url2), file2 = `${OUT}/${name}.lowerrow_flat${CASE === "depthoff" ? "_depthoff" : ""}.png`; writeFileSync(file2, png2);
+      print.paintedStill = { file: file2, bytes: png2.length, sha256: createHash("sha256").update(png2).digest("hex"), scale: "as drawn, not scaled" };
+== how my sheets carry the approved laughing mouth
+pipeline/mouth/trials/ru2sheet.py:5:laughing mouth (/tmp/apcopy/F1.png, a copy made in /tmp, never the approved file; crop 1630,470,1900,600, the same px in every row), then the two kinds as A
+pipeline/mouth/trials/b4038/b4046sheet.py:5:laughing mouth (/tmp/apcopy/F1.png, a copy made in /tmp, never the approved file; crop 1630,470,1900,600, the same px in every row), then the two kinds as A
+pipeline/mouth/trials/b5718/wsheet19.py
+pipeline/mouth/trials/b5718/wsheet18.py
+pipeline/mouth/trials/b5718/lsheet17.py
+pipeline/mouth/trials/b5700/vsheet17.py
+pipeline/mouth/trials/b5695/vsheet16.py
+pipeline/mouth/trials/b5660/vsheet15.py
+pipeline/mouth/trials/b5547/vsheet14.py
+pipeline/mouth/trials/b5160/vsheet12.py
+apcopy b5188_print_parts_vt90Lw.png b5244_lining_counts.png b5244_vt90Rp_laugh.png b5601 b5700 b5710 b5711 b5718 b5758 b5771 b5778 b5796 b5796_reach.png b5796_tri.png b5796_triA.png b5806 b5806_d15.png b5806_lin.png b5806_seat.png b5815 b5815_t104.png b5820 b5820_both.png b5820_t105.png b5828 b5828_band.png b5836 b5836_ray.png b5852 b5852_shadow.png b5864 b5864_reach.png b5872 b5872_sal.png b5888 b5888_sal.png b5895 b5895_sal.png b5902 b5902_band.png b5902_sal.png b5911 b5911_both_B.png b5918 b5918_places_chart_by_sum.png b6198 b6198_edges_diagram_at_rest_by_sum.png b6203 b6232 b6249 b6255 b6270 b6281 b6294 b6308 b6315 b6320 bar4 bar7 carried.README.md carried.err fit92.out fit93.out flap113 fmf.py gap kept knob lit lm picRp.py probe pt rest0 roof row run100.fin run100.out sal7 seat_full.png site231 tmark_wide.png tmp v79 vh2 vt100 vt101 vt102 vt103 vt104 vt92 vt93 vt94 vt95 vt96 vt97 vt98 vt99 w_lit2x.png w_parts2x.png wall 
