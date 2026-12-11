@@ -1,0 +1,14 @@
+== rough: silhouette px before 65150, after 65101
+(E5b) px inside one silhouette and outside the other: 111 (in to out 80, out to in 31)
+    pieces 82; the largest: 8 px about x 1041 y 1064; 6 px about x 1054 y 1065; 5 px about x 1004 y 1067; 5 px about x 1016 y 1066
+    the deepest flipped px lies 1.0 px inside its own silhouette; flipped px deeper than 2 px: 0, than 4 px: 0
+(E5c) flips of (E5) inside both silhouettes: 2067; in the flipped band 108; outside both 0; all 2175
+(E8) px that differ outside both silhouettes: 236; greatest step 89; over 8: 181; over 16: 125; farthest from a silhouette 1.0 px
+    px that differ inside both silhouettes: 41757; in the flipped band: 110
+== film: silhouette px before 61745, after 61636
+(E5b) px inside one silhouette and outside the other: 149 (in to out 129, out to in 20)
+    pieces 87; the largest: 8 px about x 1002 y 1071; 6 px about x 1016 y 1068; 6 px about x 1113 y 1094; 5 px about x 1025 y 1067
+    the deepest flipped px lies 1.4 px inside its own silhouette; flipped px deeper than 2 px: 0, than 4 px: 0
+(E5c) flips of (E5) inside both silhouettes: 2068; in the flipped band 148; outside both 0; all 2216
+(E8) px that differ outside both silhouettes: 263; greatest step 117; over 8: 149; over 16: 107; farthest from a silhouette 1.4 px
+    px that differ inside both silhouettes: 39699; in the flipped band: 149

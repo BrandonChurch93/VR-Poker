@@ -533,6 +533,9 @@ the lip; the hem -1.42 to +0.96 mm; the lip 0.12 mm). The bones and the skin of 
 stands: the px of (a2)'s still that differ from the standing still lie in the left cuff's box alone (rough 42,103 px, x 877 to
 1145, y 1063 to 1314; film 40,111 px, x 883 to 1137). All MEASURED unless marked. Prints: t_e8_a2_*.txt, t_e8a2_*, t_pr9_a2_*,
 t_hem_rise_9a2.txt, t8_a2.log, lines400_9a2.txt.
+Corrected 04:44 MT (READ_E8_REST.md): the box written above is the box of the px that differ by a step over 8 of 255, which I wrote
+as the box of all the px that differ. All the px that differ lie in x 871 to 1150, y 1063 to 1315 on rough and x 872 to 1150, y
+1063 to 1303 on film. The counts stand.
 
 RED, first:
 1. (RF3) FILM LEFT, the first row's run: 3 px = 0.013 W, under the bar's bottom 0.017, by the row's tool as it stands. NOT

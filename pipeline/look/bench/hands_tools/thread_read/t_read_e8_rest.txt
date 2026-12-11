@@ -1,0 +1,22 @@
+== rough
+(E1) the standing tree, two kept draws: px that differ 0
+(E2) differ at all 42103; over 8: 26787; box x 871 to 1150, y 1063 to 1315; in 100 of the still 1.01
+(E3) greatest step 121; median step 15.0; over 16: 19538; over 32: 9995; over 64: 1692; mean light over the px that differ 52.37 to 52.46 (+0.10)
+(E4) left: corners 9636, moved at all 820 (0.085), moved and seen 450; greatest move as seen 9.48 px (of the seen 9.48); in the room 4.27 mm; median of the seen moved 0.82 px; the greatest at x 1036 y 1111; seen moved corners inside the box (4 px allowed) 450 of 450; moved but not seen 370 (turned from the eye or off the picture)
+(E4) right: corners 9429, moved at all 0 (0.000), moved and seen 0; greatest move as seen 0.00 px (of the seen 0.00); in the room 0.00 mm
+(E5) px cloth in one still and not in the other: 2175 (5.17 in 100 of the px that differ); cloth to not 1089, not to cloth 1086; outside the box 0
+(E6) cloth px in the box (either still) 49670; of them differ at all 40665 = 0.819; over 8: 0.530; px that differ and are cloth in neither: 1438
+(E7) px that differ outside the box 0; at x 1360 and over 0
+    by y | 1063 to 1112: 6370 px, mean step 22.0 | 1113 to 1163: 10137 px, mean step 23.8 | 1164 to 1213: 10143 px, mean step 15.4 | 1214 to 1264: 11358 px, mean step 26.4 | 1265 to 1315: 4095 px, mean step 9.6
+    by x | 871 to 926: 2861 px, mean step 20.0 | 927 to 982: 8957 px, mean step 17.0 | 983 to 1038: 11620 px, mean step 23.3 | 1039 to 1094: 12516 px, mean step 24.8 | 1095 to 1150: 6149 px, mean step 13.9
+== film
+(E1) the standing tree, two kept draws: px that differ 0
+(E2) differ at all 40111; over 8: 24678; box x 872 to 1150, y 1063 to 1303; in 100 of the still 0.96
+(E3) greatest step 128; median step 13.0; over 16: 17231; over 32: 8120; over 64: 1081; mean light over the px that differ 52.66 to 52.92 (+0.26)
+(E4) left: corners 3932, moved at all 917 (0.233), moved and seen 519; greatest move as seen 9.51 px (of the seen 9.51); in the room 4.28 mm; median of the seen moved 1.95 px; the greatest at x 1024 y 1110; seen moved corners inside the box (4 px allowed) 519 of 519; moved but not seen 398 (turned from the eye or off the picture)
+(E4) right: corners 3932, moved at all 0 (0.000), moved and seen 0; greatest move as seen 0.00 px (of the seen 0.00); in the room 0.00 mm
+(E5) px cloth in one still and not in the other: 2216 (5.52 in 100 of the px that differ); cloth to not 1165, not to cloth 1051; outside the box 0
+(E6) cloth px in the box (either still) 46433; of them differ at all 38616 = 0.832; over 8: 0.521; px that differ and are cloth in neither: 1495
+(E7) px that differ outside the box 0; at x 1360 and over 0
+    by y | 1063 to 1110: 5579 px, mean step 18.3 | 1111 to 1158: 9242 px, mean step 18.6 | 1159 to 1206: 9639 px, mean step 14.4 | 1207 to 1254: 10520 px, mean step 27.1 | 1255 to 1303: 5131 px, mean step 12.3
+    by x | 872 to 926: 2338 px, mean step 21.1 | 927 to 982: 8683 px, mean step 15.2 | 983 to 1038: 11271 px, mean step 22.2 | 1039 to 1094: 12157 px, mean step 22.0 | 1095 to 1150: 5662 px, mean step 10.8
