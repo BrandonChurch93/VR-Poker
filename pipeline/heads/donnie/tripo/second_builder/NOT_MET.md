@@ -4698,3 +4698,42 @@ STATED beforehand: whether RHF4 meets all five is UNKNOWN before the count. A ch
 cells and its cells before the first pass must read as jobs 1140 and 1152 (283 against 276; 430 against 429).
 Tool: `ear_held_move_held_from_the_seats_px_given_also_to_the_triangle_in_front_at_standing.py` (RHF3's tool, copied, the
 one change and the one print more).
+
+## 7:53 PM MT, Dec 10: job 1182 READ (539 s): the film ears: the px named; rule RHF4 RED on bar 5 by 1 px; NO build, no film byte changed
+
+Report: second_builder/rhf4/ear_rhf4.json and .log (tool at 747628ad6, 0 tracked files differing; film ecafd11e read, not
+written; his file 0e612e02, not in git). Counts in memory in float64, not a measurement of a head file.
+The tool's check on itself: standing and before the first pass it reads as jobs 1140 and 1152 (283 against 276; 430
+against 429).
+
+THE READ, MEASURED by the tool's print (it answers the UNKNOWN of 3:26 PM):
+- The 7 px at his left ear (seat 13.3; px 1270 to 1275 across, 303 to 306 down): at standing the head triangles 11111 and
+  11031 stood in front, with corners at the places 12654, 12669, 12703 (moved 0.1, 0.75 and 1.0 mm by RHF) and 12671 (not
+  moved). With the moves the triangles 17748 and 16004 are in front (no moved corner), and ours reads 11.2 to 14.4 mm
+  farther (by my subtraction; 1261.65 to 1275.56 mm at the first px, his 1261.89 mm).
+- The 1 px at his right ear (mirrored 13.3; px 1221, 458): at standing triangle 20886 (place 782 moved 1.0 mm; 646 and 635
+  not moved); with the moves triangle 12600 (place 1071 moved 0.562 mm), ours 1241.55 to 1254.31 mm, his 1239.59 mm.
+So the px came because a moved triangle that stood in front went from them, not by the triangle in front now.
+
+THE PASSES of RHF4, MEASURED: 10 run. His left, seat 13.3, his nearer over 3 mm: 283; 281; 278; 277 (passes 4 to 8); 276
+against 276 from pass 9 (the places 12654, 12669, 12703 shortened). His right, mirrored 13.3: 430 against 429 in every pass,
+though the places 782 and 1071 were multiplied by 0.75 ten times.
+
+| bar | the forecast RHF4 (his left, his right) | reads |
+|---|---|---|
+| 1 his seen points over 3 mm | 0, 0 (standing 12, 8) | met |
+| 1 over 2 mm; greatest | 37, 9 (standing 120, 66); 2.41, 2.32 mm | met |
+| 2 turned over; newly against normals; of area 0; places split | 0; 0; 0; 0 (87 triangles, 33 states read) | met |
+| 3 points moved outside the boxes; greatest move | 0 (16 and 8 points moved); 1.0 mm, moves over the cap 0 | met |
+| 4 seat 26.3: ours nearer; his nearer over 3 mm | 102, 0 (standing 110, 0); 68, 2 (standing 68, 2) | met |
+| 4 seat 13.3: ours nearer; his nearer over 3 mm | 424, 2 (standing 461, 2); 276, 12 (standing 276, 12) | met, his left AT its bar |
+| 5 seat mirrored 26.3: ours nearer; his nearer over 3 mm | 1, 80 (standing 1, 80); 1, 104 (standing 1, 104) | met |
+| 5 seat mirrored 13.3: ours nearer over 3 mm | 4, 320 (standing 4, 320) | met |
+| 5 seat mirrored 13.3: his nearer over 3 mm | 10, 430 (standing 10, 429) | RED at his right by 1 px |
+
+Mean move 0.698 mm (RHF's 0.844 mm); 2 points' moves stand under a tenth of RHF's.
+By the words pushed before the count: bar 5 reads red by 1 px, so nothing is built. The film ears stay NOT MET by name on
+ecafd11e, not mended. No bar is moved; no film byte changed.
+A LIMIT of this reader, said: its px come from places laid every 0.25 mm on each triangle (0.83 px apart at 13.3 by my
+arithmetic from 3.33 px a mm), not from a drawer's fill; a px held by one such place at a triangle's edge can leave on a
+move of any size. UNKNOWN: whether the 1 px stays when place 782 is not moved at all.
