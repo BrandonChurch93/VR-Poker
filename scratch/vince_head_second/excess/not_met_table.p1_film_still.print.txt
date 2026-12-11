@@ -1,0 +1,84 @@
+p1_film_still.print -- the read of p1_film_still_words.txt by p1_film_still_read.py (scratch ae458721; words, note0 and tool pushed before the run). By /root/vince_head_second. Started 1:30:46 AM MT, Dec 11 | root free 1669 MB, /dev/shm 3835 MB, memory 7024 MB | under ulimit -v 3000000, python3 -B, one process. No make, no draw, no test. No line is cut but the pose record's word 'what' (its first 200 characters).
+p1_film_still_read.py | the placed film public/assets/men/vince-head.film.glb blob 4bcaaff2541e780a61e9c549424e8c0e0a355568 | the still /tmp/vh/lower4/drawB/vince_film_seat_laugh.png blob bf04a420136d664ebe59742a5616e1659a8327db | its weights.jsonl blob e0dbde19915f3bcefc962f119bc4e2980394be3b | the pose record /tmp/vh/pw/laugh.film.json blob 18b0ea1c21e54e2501fba5889d5bf20a709dd084
+   shade_sum.py blob e5be74ae838e075e1392561bb60b58b4c50c02d3 | jaw050_rows_faces.py blob d44d227c7e4ef499c8f43b1ea33eca826015ad5d | the drawer's config /tmp/vh/game/config/showcase.json blob 2874227e87f3c4f38f30f1cf0960358db2bd0cd6
+   pattern A (x right, y down, from the px's middle): [(-0.125, -0.375), (0.375, -0.125), (-0.375, 0.125), (0.125, 0.375)] | pattern B: [(-0.125, 0.375), (0.375, 0.125), (-0.375, -0.125), (0.125, -0.375)] | which the drawer's hardware used: UNKNOWN
+   the 64: the middles of an 8 x 8 grid a px | the game tree's config/showcase.json tiers (samples a px): rough 4, preview 4, film 16 | which tree drew this still and which places its hardware took: UNKNOWN
+== the still's weights: rows of C6.21 in the weights.jsonl 2; the seat laugh's row: tick 1260 since 1200; its shapes the same as the first C6.21 row's (the one jaw050_rows_faces.py takes): True
+== jaw050_rows_faces.py carried with the still's own weights.jsonl; its own lines, whole:
+   | film (public/assets/men/vince-head.film.glb)
+   |   the page's own peak (C6.21, tick 60), every shape read back: eyeBlinkLeft 0.0572, eyeLookDownLeft 0.0958, eyeLookInLeft 0.1389, eyeSquintLeft 0.57, eyeBlinkRight 0.0572, eyeLookDownRight 0.0958, eyeLookInRight 0.0302, eyeSquintRight 0.57, jawOpen 0.36, mouthSmileLeft 1, mouthSmileRight 1, mouthStretchLeft 0.45, mouthStretchRight 0.45, mouthLowerDownLeft 0.2, mouthLowerDownRight 0.2, mouthUpperUpLeft 0.14, mouthUpperUpRight 0.14, browInnerUp 0.9, cheekSquintLeft 0.5, cheekSquintRight 0.5, noseSneerLeft 0.11, noseSneerRight 0.11
+   |   (405) THE ROW'S FACE (LAUGH_AT_JAW_050): 151 points of the lower lip's fold within 36 mm of the middle, 66 rim edges; 0 stand over 0.5 mm over the rim, the highest 0.47 mm
+   |   (585) THE ROW'S FACE (LAUGH_AT_JAW_050): the toothpick (67.00 mm long, radius 3.00 mm) stands -1.91 mm clear of the lower jaw's skin at 11.5 mm along from its inner end (the bar of the row: no more than 0.50 clear, no more than 0.30 in)
+   |   (405) THE PAGE'S OWN PEAK: 134 points of the lower lip's fold within 36 mm of the middle, 66 rim edges; 27 stand over 0.5 mm over the rim, the highest 1.31 mm
+   |   (585) THE PAGE'S OWN PEAK: the toothpick (67.00 mm long, radius 3.00 mm) stands -2.50 mm clear of the lower jaw's skin at 11.0 mm along from its inner end (the bar of the row: no more than 0.50 clear, no more than 0.30 in)
+== the two loads laid together: points 28273 and 28273, one for one the same: True | triangles 50600 and 50600, the same: True | shade_sum.py's list begins with the head's triangles: True (then 1472 of the balls)
+   the pose record: what (its first 200 characters): what the page lays on Vince's head at the laugh's still (line C6.21, 60 ticks into the laugh that starts at tick 1,200): every shape's weight that is not 0 and the head's place in the room, read from  | tier film | its shapes the same as the still's weights line within 0.0001: True | camera 0,1.25,0.898,-0.859,1.23,0,70, 1280 x 720 | 1 px is 2.175 of the world's mm at the lips by shade_sum.py's own number (0.460 px a mm)
+== Q3. fold points within 36 mm of the middle that have a rim edge over them: 134 | over 0.5 mm over the rim at the weights line's pose (4 decimals): 27, the highest 1.31 mm | at the pose record's pose: 27, the highest 1.31 mm | the same points: True | the two poses apart on the fold's points by at most 0.0000 mm
+   point 5883: 0.57 mm over the rim; in the still at px 627.78, 378.57 (x right, y down, px's corner 0,0)
+   point 5884: 0.70 mm over the rim; in the still at px 627.87, 378.50 (x right, y down, px's corner 0,0)
+   point 5886: 0.77 mm over the rim; in the still at px 627.84, 378.45 (x right, y down, px's corner 0,0)
+   point 5887: 0.73 mm over the rim; in the still at px 627.85, 378.46 (x right, y down, px's corner 0,0)
+   point 5950: 0.72 mm over the rim; in the still at px 620.79, 376.09 (x right, y down, px's corner 0,0)
+   point 5965: 0.56 mm over the rim; in the still at px 618.75, 375.38 (x right, y down, px's corner 0,0)
+   point 5983: 0.65 mm over the rim; in the still at px 622.86, 377.04 (x right, y down, px's corner 0,0)
+   point 5984: 0.65 mm over the rim; in the still at px 622.88, 377.02 (x right, y down, px's corner 0,0)
+   point 6010: 1.04 mm over the rim; in the still at px 625.35, 378.32 (x right, y down, px's corner 0,0)
+   point 6011: 1.31 mm over the rim; in the still at px 625.42, 378.18 (x right, y down, px's corner 0,0)
+   point 6012: 1.04 mm over the rim; in the still at px 625.51, 378.28 (x right, y down, px's corner 0,0)
+   point 6013: 0.77 mm over the rim; in the still at px 625.52, 378.37 (x right, y down, px's corner 0,0)
+   point 6378: 0.88 mm over the rim; in the still at px 648.76, 373.10 (x right, y down, px's corner 0,0)
+   point 6379: 0.58 mm over the rim; in the still at px 648.83, 373.21 (x right, y down, px's corner 0,0)
+   point 6454: 0.56 mm over the rim; in the still at px 645.35, 375.62 (x right, y down, px's corner 0,0)
+   point 6468: 0.92 mm over the rim; in the still at px 646.98, 374.54 (x right, y down, px's corner 0,0)
+   point 6469: 0.67 mm over the rim; in the still at px 647.05, 374.62 (x right, y down, px's corner 0,0)
+   point 6515: 0.52 mm over the rim; in the still at px 641.24, 377.99 (x right, y down, px's corner 0,0)
+   point 27815: 0.57 mm over the rim; in the still at px 627.78, 378.57 (x right, y down, px's corner 0,0)
+   point 27831: 0.72 mm over the rim; in the still at px 620.79, 376.09 (x right, y down, px's corner 0,0)
+   point 27834: 0.56 mm over the rim; in the still at px 618.75, 375.38 (x right, y down, px's corner 0,0)
+   point 27835: 0.65 mm over the rim; in the still at px 622.86, 377.04 (x right, y down, px's corner 0,0)
+   point 27839: 1.04 mm over the rim; in the still at px 625.35, 378.32 (x right, y down, px's corner 0,0)
+   point 27889: 0.58 mm over the rim; in the still at px 648.83, 373.21 (x right, y down, px's corner 0,0)
+   point 27904: 0.56 mm over the rim; in the still at px 645.35, 375.62 (x right, y down, px's corner 0,0)
+   point 27906: 0.92 mm over the rim; in the still at px 646.98, 374.54 (x right, y down, px's corner 0,0)
+   point 27907: 0.67 mm over the rim; in the still at px 647.05, 374.62 (x right, y down, px's corner 0,0)
+== fold triangles (every corner skin, a corner of the fold): 484; of them holding a point over the rim: 69: 16647 [5874, 5966, 5965], 16666 [5982, 5983, 5950], 16667 [5982, 5950, 5951], 16668 [5880, 5883, 6010], 16669 [5880, 6010, 6009], 16682 [5883, 5880, 5938], 16683 [5883, 5938, 5939], 16804 [5951, 5950, 5964], 16805 [5951, 5964, 5965], 16806 [5952, 5951, 5965], 16807 [5952, 5965, 5966], 16841 [5982, 6009, 6010], 16842 [5983, 5982, 6010], 17177 [6364, 6379, 6372], 17203 [6379, 6469, 6470], 17204 [6379, 6470, 6372], 17223 [6486, 6455, 6454], 17224 [6486, 6454, 6487], 17353 [6455, 6469, 6468], 17354 [6455, 6468, 6454], 17355 [6456, 6470, 6469], 17356 [6456, 6469, 6455], 36979 [5873, 27814, 27834], 36980 [5873, 27834, 27833], 36985 [27815, 5884, 6011], 36986 [27815, 6011, 27839], 36987 [27835, 5984, 5949], 36988 [27835, 5949, 27831], 36989 [5984, 5985, 5948], 36990 [5984, 5948, 5949], 36991 [5886, 5887, 6013], 36992 [5886, 6013, 6012], 36993 [5884, 5886, 6012], 36994 [5884, 6012, 6011], 36995 [5884, 27815, 27826], 36996 [5884, 27826, 5940], 36997 [5887, 5886, 27827], 36998 [5887, 27827, 27828], 36999 [5886, 5884, 5940], 37000 [5886, 5940, 27827], 37154 [5887, 27816, 6014], 37155 [5887, 6014, 6013], 37156 [27816, 5887, 27828], 37181 [27831, 5949, 5963], 37182 [27831, 5963, 27833], 37183 [27835, 27839, 6011], 37184 [5984, 27835, 6011], 37185 [5984, 6011, 6012], 37186 [5985, 5984, 6012], 37187 [5985, 6012, 6013], 37188 [5986, 5985, 6013], 37189 [5986, 6013, 6014], 37452 [6371, 6384, 6378], 37453 [6371, 6378, 6370], 37454 [6370, 6378, 27889], 37455 [6370, 27889, 27887], 37458 [6378, 27906, 27907], 37459 [6378, 27907, 27889], 37462 [6384, 6467, 27906], 37463 [6384, 27906, 6378], 37464 [27890, 27912, 6515], 37465 [27890, 6515, 6389], 37466 [27908, 27904, 6453], 37472 [6389, 6515, 6516], 37668 [27904, 27906, 6467], 37669 [27904, 6467, 6453], 37670 [27908, 6515, 27912], 37671 [6488, 6516, 6515], 37672 [6488, 6515, 27908]
+   their area in the still with nothing before them: 12.47 px in all (0.32, 0.28, 0.27, 0.39, 0.57, 0.37, 0.07, 0.23, 0.05, 0.54, 0.30, 0.63, 0.32, 0.35, 0.34, 0.32, 0.12, 0.08, 0.11, 0.10, 0.34, 0.48, 0.08, 0.04, 0.10, 0.17, 0.03, 0.08, 0.19, 0.23, 0.01, 0.11, 0.05, 0.11, 0.09, 0.01, 0.01, 0.21, 0.05, 0.11, 0.31, 0.14, 0.32, 0.08, 0.20, 0.21, 0.04, 0.08, 0.24, 0.12, 0.29, 0.19, 0.21, 0.22, 0.16, 0.08, 0.12, 0.15, 0.12, 0.22, 0.05, 0.04, 0.12, 0.09, 0.12, 0.09, 0.07, 0.08, 0.07)
+   the box read: x 608..659, y 363..387; triangles that reach it 9746 of 52072
+== pattern middle (1 place a px): places whose NEAREST surface is such a triangle: 12, in 12 px (12 px with 1) | places such a triangle covers with no depth tested: 12, in 12 px | covered but something nearer: 0 places: none
+== pattern A (4 places a px): places whose NEAREST surface is such a triangle: 25, in 16 px (7 px with 1, 9 px with 2) | places such a triangle covers with no depth tested: 27, in 17 px | covered but something nearer: 2 places: the lower lip's showing skin 2
+== pattern B (4 places a px): places whose NEAREST surface is such a triangle: 34, in 27 px (20 px with 1, 7 px with 2) | places such a triangle covers with no depth tested: 34, in 27 px | covered but something nearer: 0 places: none
+== pattern the 64 (64 places a px): places whose NEAREST surface is such a triangle: 527, in 41 px (7 px with 1, 5 px with 2, 1 px with 3, 2 px with 4, 3 px with 6, 2 px with 8, 3 px with 9, 1 px with 10, 2 px with 16, 2 px with 18, 1 px with 20, 1 px with 22, 2 px with 24, 2 px with 25, 1 px with 26, 1 px with 29, 1 px with 30, 1 px with 31, 1 px with 33, 1 px with 34, 1 px with 37) | places such a triangle covers with no depth tested: 539, in 42 px | covered but something nearer: 12 places: another fold triangle 9; the lower lip's showing skin 3
+== the 64 summed: places 527 = 8.23 px of area | px that hold at least one place: 41 | px with 32 places or more: 3 | px with all 64: 0 | the greatest in one px: 37 of 64
+== the px that hold at least one such place under A, B or the middle: 28. Each: x, y | places under A, under B, the middle | the still's colour there | left | right | over | under
+   px 649,372 | A 1, B 1, middle 1 | (207,156,122) | (223,177,140) | (191,136,119) | (78,19,15) | (208,160,121)
+   px 648,373 | A 2, B 1, middle 1 | (168,119,82) | (107,69,43) | (208,160,121) | (223,177,140) | (80,50,30)
+   px 616,374 | A 0, B 1, middle 0 | (173,118,103) | (167,115,100) | (132,74,61) | (70,16,12) | (169,119,103)
+   px 617,374 | A 1, B 0, middle 0 | (132,74,61) | (173,118,103) | (42,7,4) | (56,11,8) | (179,127,111)
+   px 646,374 | A 1, B 1, middle 0 | (119,64,51) | (69,15,11) | (149,99,81) | (72,34,20) | (192,138,120)
+   px 647,374 | A 1, B 1, middle 1 | (149,99,81) | (119,64,51) | (80,50,30) | (107,69,43) | (196,144,126)
+   px 618,375 | A 0, B 1, middle 1 | (147,95,81) | (179,127,111) | (116,64,53) | (42,7,4) | (170,120,104)
+   px 619,375 | A 2, B 1, middle 0 | (116,64,53) | (147,95,81) | (60,14,9) | (60,14,9) | (179,126,110)
+   px 645,375 | A 2, B 2, middle 0 | (153,98,77) | (86,31,23) | (192,138,120) | (69,15,11) | (193,140,122)
+   px 646,375 | A 2, B 2, middle 0 | (192,138,120) | (153,98,77) | (196,144,126) | (119,64,51) | (194,143,125)
+   px 619,376 | A 0, B 1, middle 0 | (179,126,110) | (170,120,104) | (183,128,111) | (116,64,53) | (162,113,97)
+   px 620,376 | A 1, B 2, middle 1 | (183,128,111) | (179,126,110) | (142,85,70) | (60,14,9) | (177,126,109)
+   px 621,376 | A 0, B 2, middle 1 | (142,85,70) | (183,128,111) | (83,30,22) | (64,16,10) | (182,129,112)
+   px 622,376 | A 0, B 1, middle 0 | (83,30,22) | (142,85,70) | (74,19,13) | (68,17,11) | (180,125,108)
+   px 643,376 | A 0, B 1, middle 0 | (120,63,50) | (78,21,14) | (177,121,104) | (73,19,13) | (191,137,119)
+   px 644,376 | A 0, B 1, middle 0 | (177,121,104) | (120,63,50) | (193,140,122) | (86,31,23) | (194,143,125)
+   px 622,377 | A 0, B 1, middle 0 | (180,125,108) | (182,129,112) | (152,94,79) | (83,30,22) | (177,126,109)
+   px 623,377 | A 0, B 2, middle 1 | (152,94,79) | (180,125,108) | (119,63,51) | (74,19,13) | (180,126,109)
+   px 624,377 | A 2, B 1, middle 0 | (119,63,51) | (152,94,79) | (75,20,13) | (76,20,14) | (177,120,103)
+   px 624,378 | A 2, B 1, middle 0 | (177,120,103) | (180,126,109) | (165,108,91) | (119,63,51) | (180,127,110)
+   px 625,378 | A 2, B 2, middle 1 | (165,108,91) | (177,120,103) | (157,100,84) | (75,20,13) | (182,127,110)
+   px 626,378 | A 2, B 2, middle 1 | (157,100,84) | (165,108,91) | (138,80,66) | (76,20,14) | (178,124,106)
+   px 627,378 | A 1, B 1, middle 1 | (138,80,66) | (157,100,84) | (147,90,75) | (76,20,14) | (176,121,104)
+   px 628,378 | A 1, B 1, middle 1 | (147,90,75) | (138,80,66) | (159,103,87) | (77,20,14) | (175,119,102)
+   px 629,378 | A 2, B 1, middle 1 | (159,103,87) | (147,90,75) | (166,109,93) | (78,21,14) | (175,118,102)
+   px 630,378 | A 0, B 1, middle 0 | (166,109,93) | (159,103,87) | (167,109,93) | (79,21,14) | (176,120,103)
+   px 639,378 | A 0, B 1, middle 0 | (168,110,93) | (182,128,105) | (182,126,108) | (80,22,15) | (189,135,118)
+   px 640,378 | A 0, B 1, middle 0 | (182,126,108) | (168,110,93) | (189,135,117) | (80,21,15) | (189,136,118)
+F2 against the forecast (A and B: 12 to 40 places in 6 to 20 px; the 64: 250 to 700 places): pattern A 16 px, 25 places | pattern B 27 px, 34 places | the 64: 527 places | beside, the sum of way2_forecast.print.txt (way2.film.out): 879 cells = 35.2 mm2 = 7.6 px by a scale of 0.465 px a mm
+NOT READ: which tree and light's file drew the kept still (its log does not say). Whether the toothpick, the body or anything of the room stands before these px in the still (they are not laid here). The drawer's own places a px. No word on how the still reads to the eye. No bar; P1 stays as it reads.
+ended; 40.3 s; peak memory 300 MB
+exit 0 | ended 1:31:27 AM MT | root free after the run 1669 MB, /dev/shm 3835 MB | clone status lines 0
