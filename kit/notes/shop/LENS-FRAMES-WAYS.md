@@ -5018,3 +5018,26 @@ All of this is on scratch and in these notes. Nothing is named, offered or laid.
 - LIMIT: the tool reads which tick and where; it does not ask pushWith on a copy, so "by the push" stays STATED until that is asked.
 
 **Reds by name, unchanged:** the seam row at 2 of 180, the three overframe rows, flareglow (c), P15 on both tiers.
+
+## 96. As found: the bottle read on both trees (T1 met, T2 fell on 1c6baf8b, T3 fell); one more read and one row in words, forecast first (8:19 AM MT)
+
+All of this is on scratch and in these notes. Nothing is named, offered or laid. Found faults stand by name, not mended.
+
+**The read of section 95 as found** (MEASURED: `npx tsx /tmp/fg/lv/cfg/bottle.mts` on 1c6baf8b and on f0aca6de, exit 0 each; run twice on each, the second with one line more (GRASP), the first print's lines byte for byte in the second). The 180 right-hand starts of the quarters and the flare:
+
+- The whiskey bottle: radius 46.0 mm, half height 140.0 mm. The quarters lie 111.0 mm flat from its middle at the asking in 90 of 90, the flare 87.2 mm in 90 of 90.
+- T1 MET: the bottle first lies over 1 mm from its place before the hold in 177 of 180 on 1c6baf8b (the other 3 are flare starts never held) and 180 of 180 on f0aca6de; 17 to 30 ticks after the asking on both; 10 to 24 ticks before the hold on 1c6baf8b, 26 to 39 on f0aca6de.
+- T2 FELL on 1c6baf8b: on that tick the grip point is within 91.0 mm flat of the bottle's middle in 151 of 180 (quarters 75, flare 76); in the other 29 it is 135 to 154 mm away. On f0aca6de 180 of 180. It is 126.8 to 223.9 mm under the bottle's top in 180 of 180 on both.
+- T3 FELL: 90 of 180. The flare lies inside 91.0 mm and its own radius (19.0 mm) of the bottle's middle; the quarters (radius 12.1 mm) do not.
+- At the hold the grip point is 84.7 mm (quarters) and 56.9 mm (flare) flat from where the bottle's middle stood: under 91.0 mm in every hold (177 of 177; 180 of 180). The same on both trees.
+- My reading, STATED: with today's grasp the grip point at the hold stands inside the push's flat reach of a bottle 280 mm high, so the way to the grasp is not where this is mended. The place is the table's (landing.ts, bought.ts), the push is the table's (queries.ts), the grasp is the hands'. None is mine.
+
+**One more read, in words, before its first run.** `npx tsx /tmp/fg/lv/cfg/push.mts` on both trees, the same 180 starts: on each tick from the asking to the hold, the table's own pushWith asked on a copy of the bottle as it lay before the tick, with the grip point before and after the tick; against the tick on which the bottle first moves at all (over 0.01 mm).
+
+- P1: pushWith names the bottle on the tick the bottle first moves, or the tick before. FORECAST: 180 of 180 on f0aca6de; at least 151 of 180 on 1c6baf8b.
+- P2: in the starts on 1c6baf8b in which the bottle moves with no pushWith naming it first, the player's own glass already lies over 1 mm from its place. FORECAST: all of them, low trust; my reading is that the tipped glass strikes the bottle there.
+- LIMIT: a copy of the bottle alone is asked, so a push that reaches the bottle through another thing is not named by it.
+
+**The second fault as a row, in words, before its first run.** A row of my own tests on a scratch branch off 1c6baf8b (scratch/shop_wire_builder-bottlerow), in no branch of record and named to no one until the lead says where it lives: `tests/shop.bottlestays.test.ts`, 4 starts (the quarters and the flare, the right hand, seeds 1987 and 2, night.later, the thing bought half a second in, the take asked 2 s after it lies asleep): from the asking to the hold, or to 4.5 s after the asking where there is no hold, the whiskey bottle lies no more than 1 mm flat from where it stood at the asking. No time limit set by me; it must end under 30,000 ms as every row of mine. FORECAST: RED, 4 of 4, on 1c6baf8b; and red 4 of 4 with the one line of f0aca6de laid over it. It is written to be seen failing; no mend follows from me, the mend's place being the table's or the hands'.
+
+**Reds by name, unchanged:** the seam row at 2 of 180, the three overframe rows, flareglow (c), P15 on both tiers.
