@@ -1416,3 +1416,16 @@ light_parts_still.mjs run a tier with --skin-parts. The second is
 NOT yet forecast; a forecast is written and pushed before any run,
 and neither runs without the lead's word (B6402 (6)). Each is one
 browser at a time with the disk printed first (2,660 MB now).
+
+The pale rim's 4 rows, their notes read whole (12:42 PM MT; STATED,
+shapes.test.mjs lines 2198 to 2211 and 2237 to 2248). "The row is
+the hair's builder's own, as it stands at his commit 757c94cdc042"
+(his reader stem_1x_rows.py, his Report 155: "by the light alone
+his file's skin stands paler in the px 1 to 3 out from the hair's
+edge than in the px 4 to 8 out; ours carries a third of it"); the
+3 rows bar by bar are that row "SPLIT" (B2660 (1)). So the READER
+of these 4 rows is the hair's builder's and what is read is the
+rough head's skin; whose the cause is the notes cannot say (the
+shape's, the normal picture's, a cast shadow's or the lamp's).
+They stay under "cannot say"; no row moves. Rough only: "Film is
+not read".
