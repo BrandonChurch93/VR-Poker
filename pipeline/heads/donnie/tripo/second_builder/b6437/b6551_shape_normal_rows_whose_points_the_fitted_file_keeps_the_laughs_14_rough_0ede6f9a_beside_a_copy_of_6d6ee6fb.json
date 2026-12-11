@@ -1,0 +1,476 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/shape_normal_rows_in_boxes_whose_points_the_fitted_file_keeps.py",
+ "firstLine": "A READ THAT TAKES IN A FITTED FILE: it calls nothing MET.",
+ "head": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "points": 6677,
+  "skinPoints": 4346
+ },
+ "fitted": {
+  "file": "/dev/shm/m/join.rough.copy.glb",
+  "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+  "points": 6785,
+  "pointsATriangleUses": 6785
+ },
+ "shapes": [
+  "jawOpen",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "cheekSquintLeft",
+  "cheekSquintRight",
+  "mouthLowerDownLeft",
+  "mouthLowerDownRight",
+  "mouthUpperUpLeft",
+  "mouthUpperUpRight",
+  "browOuterUpLeft",
+  "browOuterUpRight",
+  "browInnerUp",
+  "eyeBlinkLeft",
+  "eyeBlinkRight"
+ ],
+ "boxesMm": {
+  "the lips box": [
+   -45,
+   -110,
+   45,
+   -70
+  ],
+  "the -x end": [
+   -40,
+   -100,
+   -20,
+   -78
+  ],
+  "the +x end": [
+   20,
+   -100,
+   40,
+   -78
+  ]
+ },
+ "uvWithin": 1e-06,
+ "movedAtRestOverMm": 0.01,
+ "skinPointsByBox": {
+  "all of the skin": {
+   "skinPoints": 4346,
+   "kept": 4346,
+   "notKept": 0,
+   "keptAndMovedAtRest": 176,
+   "largestMoveAtRestMm": 0.583
+  },
+  "the lips box": {
+   "skinPoints": 468,
+   "kept": 468,
+   "notKept": 0,
+   "keptAndMovedAtRest": 176,
+   "largestMoveAtRestMm": 0.583
+  },
+  "the -x end": {
+   "skinPoints": 130,
+   "kept": 130,
+   "notKept": 0,
+   "keptAndMovedAtRest": 54,
+   "largestMoveAtRestMm": 0.536
+  },
+  "the +x end": {
+   "skinPoints": 127,
+   "kept": 127,
+   "notKept": 0,
+   "keptAndMovedAtRest": 37,
+   "largestMoveAtRestMm": 0.441
+  }
+ },
+ "rowsInAll": {
+  "all of the skin": {
+   "rows": 6611,
+   "rowsKept": 6611,
+   "rowsNotKept": 0,
+   "rowsKeptOnAPointMovedAtRest": 852
+  },
+  "the lips box": {
+   "rows": 1842,
+   "rowsKept": 1842,
+   "rowsNotKept": 0,
+   "rowsKeptOnAPointMovedAtRest": 852
+  },
+  "the -x end": {
+   "rows": 591,
+   "rowsKept": 591,
+   "rowsNotKept": 0,
+   "rowsKeptOnAPointMovedAtRest": 282
+  },
+  "the +x end": {
+   "rows": 559,
+   "rowsKept": 559,
+   "rowsNotKept": 0,
+   "rowsKeptOnAPointMovedAtRest": 194
+  }
+ },
+ "rowsByShape": {
+  "jawOpen": {
+   "all of the skin": {
+    "rows": 1382,
+    "rowsKept": 1382,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 175
+   },
+   "the lips box": {
+    "rows": 436,
+    "rowsKept": 436,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 175
+   },
+   "the -x end": {
+    "rows": 127,
+    "rowsKept": 127,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 54
+   },
+   "the +x end": {
+    "rows": 121,
+    "rowsKept": 121,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 36
+   }
+  },
+  "mouthSmileLeft": {
+   "all of the skin": {
+    "rows": 773,
+    "rowsKept": 773,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 132
+   },
+   "the lips box": {
+    "rows": 274,
+    "rowsKept": 274,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 132
+   },
+   "the -x end": {
+    "rows": 42,
+    "rowsKept": 42,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 40
+   },
+   "the +x end": {
+    "rows": 122,
+    "rowsKept": 122,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 36
+   }
+  },
+  "mouthSmileRight": {
+   "all of the skin": {
+    "rows": 847,
+    "rowsKept": 847,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 153
+   },
+   "the lips box": {
+    "rows": 298,
+    "rowsKept": 298,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 153
+   },
+   "the -x end": {
+    "rows": 125,
+    "rowsKept": 125,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 53
+   },
+   "the +x end": {
+    "rows": 50,
+    "rowsKept": 50,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 30
+   }
+  },
+  "cheekSquintLeft": {
+   "all of the skin": {
+    "rows": 563,
+    "rowsKept": 563,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 11
+   },
+   "the lips box": {
+    "rows": 56,
+    "rowsKept": 56,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 11
+   },
+   "the -x end": {
+    "rows": 0,
+    "rowsKept": 0,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 0
+   },
+   "the +x end": {
+    "rows": 46,
+    "rowsKept": 46,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 9
+   }
+  },
+  "cheekSquintRight": {
+   "all of the skin": {
+    "rows": 625,
+    "rowsKept": 625,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 20
+   },
+   "the lips box": {
+    "rows": 70,
+    "rowsKept": 70,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 20
+   },
+   "the -x end": {
+    "rows": 64,
+    "rowsKept": 64,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 18
+   },
+   "the +x end": {
+    "rows": 0,
+    "rowsKept": 0,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 0
+   }
+  },
+  "mouthLowerDownLeft": {
+   "all of the skin": {
+    "rows": 146,
+    "rowsKept": 146,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 75
+   },
+   "the lips box": {
+    "rows": 145,
+    "rowsKept": 145,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 75
+   },
+   "the -x end": {
+    "rows": 15,
+    "rowsKept": 15,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 14
+   },
+   "the +x end": {
+    "rows": 75,
+    "rowsKept": 75,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 22
+   }
+  },
+  "mouthLowerDownRight": {
+   "all of the skin": {
+    "rows": 165,
+    "rowsKept": 165,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 93
+   },
+   "the lips box": {
+    "rows": 164,
+    "rowsKept": 164,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 93
+   },
+   "the -x end": {
+    "rows": 81,
+    "rowsKept": 81,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 35
+   },
+   "the +x end": {
+    "rows": 17,
+    "rowsKept": 17,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 17
+   }
+  },
+  "mouthUpperUpLeft": {
+   "all of the skin": {
+    "rows": 543,
+    "rowsKept": 543,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 89
+   },
+   "the lips box": {
+    "rows": 197,
+    "rowsKept": 197,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 89
+   },
+   "the -x end": {
+    "rows": 18,
+    "rowsKept": 18,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 16
+   },
+   "the +x end": {
+    "rows": 110,
+    "rowsKept": 110,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 32
+   }
+  },
+  "mouthUpperUpRight": {
+   "all of the skin": {
+    "rows": 652,
+    "rowsKept": 652,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 104
+   },
+   "the lips box": {
+    "rows": 202,
+    "rowsKept": 202,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 104
+   },
+   "the -x end": {
+    "rows": 119,
+    "rowsKept": 119,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 52
+   },
+   "the +x end": {
+    "rows": 18,
+    "rowsKept": 18,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 12
+   }
+  },
+  "browOuterUpLeft": {
+   "all of the skin": {
+    "rows": 169,
+    "rowsKept": 169,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 0
+   },
+   "the lips box": {
+    "rows": 0,
+    "rowsKept": 0,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 0
+   },
+   "the -x end": {
+    "rows": 0,
+    "rowsKept": 0,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 0
+   },
+   "the +x end": {
+    "rows": 0,
+    "rowsKept": 0,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 0
+   }
+  },
+  "browOuterUpRight": {
+   "all of the skin": {
+    "rows": 182,
+    "rowsKept": 182,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 0
+   },
+   "the lips box": {
+    "rows": 0,
+    "rowsKept": 0,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 0
+   },
+   "the -x end": {
+    "rows": 0,
+    "rowsKept": 0,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 0
+   },
+   "the +x end": {
+    "rows": 0,
+    "rowsKept": 0,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 0
+   }
+  },
+  "browInnerUp": {
+   "all of the skin": {
+    "rows": 282,
+    "rowsKept": 282,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 0
+   },
+   "the lips box": {
+    "rows": 0,
+    "rowsKept": 0,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 0
+   },
+   "the -x end": {
+    "rows": 0,
+    "rowsKept": 0,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 0
+   },
+   "the +x end": {
+    "rows": 0,
+    "rowsKept": 0,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 0
+   }
+  },
+  "eyeBlinkLeft": {
+   "all of the skin": {
+    "rows": 142,
+    "rowsKept": 142,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 0
+   },
+   "the lips box": {
+    "rows": 0,
+    "rowsKept": 0,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 0
+   },
+   "the -x end": {
+    "rows": 0,
+    "rowsKept": 0,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 0
+   },
+   "the +x end": {
+    "rows": 0,
+    "rowsKept": 0,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 0
+   }
+  },
+  "eyeBlinkRight": {
+   "all of the skin": {
+    "rows": 140,
+    "rowsKept": 140,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 0
+   },
+   "the lips box": {
+    "rows": 0,
+    "rowsKept": 0,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 0
+   },
+   "the -x end": {
+    "rows": 0,
+    "rowsKept": 0,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 0
+   },
+   "the +x end": {
+    "rows": 0,
+    "rowsKept": 0,
+    "rowsNotKept": 0,
+    "rowsKeptOnAPointMovedAtRest": 0
+   }
+  }
+ }
+}

@@ -1484,3 +1484,41 @@ positions alone; this read moves nothing of that. Forecast:
 - RK4: the skin points kept and moved at rest: 150 to 218 (the
   fit's own report says 218 skin points moved, read by a line of
   my own at 4:16 PM), all of them in the lips' box.
+
+## The same read on rough: the read (4:54 PM MT). RK1, RK2 FELL; RK3, RK4 held
+
+A READ THAT TAKES IN A FITTED FILE: it calls nothing MET.
+MEASURED by file. Reader cc841aa67 unchanged; record b6437/
+b6551_shape_normal_rows_whose_points_the_fitted_file_keeps_the_
+laughs_14_rough_0ede6f9a_beside_a_copy_of_6d6ee6fb.json. Rough
+0ede6f9a (NOT FITTED) beside a copy of the join's fitted rough
+6d6ee6fb. Not read against his records: none of his counts it.
+
+| place | skin points; kept; not kept | rows; on kept points | kept rows on a point moved at rest |
+|---|---|---|---|
+| all of the skin | 4,346; 4,346; 0 | 6,611; 6,611 | 852 |
+| the lips' box | 468; 468; 0 | 1,842; 1,842 | 852 |
+| the -x end | 130; 130; 0 | 591; 591 | 282 |
+| the +x end | 127; 127; 0 | 559; 559 | 194 |
+
+- RK1 FELL and RK2 FELL: the fitted rough keeps EVERY skin point
+  of the rough (100 in 100); I forecast 70 to 90 and 85 to 95,
+  from the film. RK3 held. RK4 held: 176 skin points kept and
+  moved at rest, all in the lips' box; the largest move 0.583
+  mm, the fit's own report's number.
+- so on rough 852 of the lips' box's 1,842 rows (46.3 in 100)
+  stand on a point the fit moved at rest; 990 do not.
+- the tiers differ: the fitted film does not keep 566 of the
+  film's skin points; the fitted rough keeps all of the
+  rough's. By a line of my own, NOT a committed reader, so no
+  number of record: no fitted point stands within 0.01 mm of
+  any of the 566, and none has a uv within 0.002 of theirs, so
+  they are gone, not there under another uv; they rest at x -48
+  to 43, y -124 to -40, z -17 to 33 mm (the lips' front stands
+  near z 40): behind the face's front about the mouth. What
+  they are (the film head's own inside of the lips, or else)
+  the count cannot say; which step of the fit takes them out:
+  UNKNOWN to me, not sought in fit_mouth.py here.
+His row holds the rough's shapes to positions alone; nothing of
+that is touched. Nothing made, fitted, named, offered or laid.
+Forecasts in all: 179 cells, 55 not held, 2 not judged.
