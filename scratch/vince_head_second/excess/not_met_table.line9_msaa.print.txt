@@ -1,0 +1,39 @@
+line9_msaa.print -- the read of line9_msaa_words.txt by line9_msaa_read.py (both pushed before the run). By /root/vince_head_second. 12:27:30 AM MT | root free 1672 MB; shm free 3835 MB; mem avail 7038 MB | line9_msaa_read.py b280f7c2352e501092bf4081629941e980563a31 | line9_msaa_words.txt 20b3c63d88ace5143ac3e059156439f1e385b305 | under ulimit -v 3000000, python3 -B, one process. Files and kept stills alone: no draw, no test. No line is cut.
+line9_msaa_read.py | the placed rough public/assets/men/vince-head.rough.glb blob b8de1b3f95d5de4ba7b3567688b892013957f8fc | shade_sum.py blob e5be74ae838e075e1392561bb60b58b4c50c02d3 | the drawer's config /tmp/vh/game/config/showcase.json blob 2874227e87f3c4f38f30f1cf0960358db2bd0cd6
+   pattern A (x right, y down, from the px's middle): [(-0.125, -0.375), (0.375, -0.125), (-0.375, 0.125), (0.125, 0.375)] | pattern B: [(-0.125, 0.375), (0.375, 0.125), (-0.375, -0.125), (0.125, -0.375)] | which the drawer's hardware used: UNKNOWN, not read
+== close_rest | px that differ 116, in the four 101, beside the four 15 | CONTROL against addendum O (116 and 15): the same
+   pattern A: px with 4 places inside the four 108, 3: 7, 2: 20, 1: 13 | the middle inside 124, of them with fewer than 4 places inside 16 | RIM (middle outside, 1 or more places inside) 24: with 1 place 13, 2: 11, 3: 0, 4: 0
+      of the 15 px that differ beside the four: in RIM 14 (with 1 place 9, 2: 5, 3: 0), NOT in RIM 1 (px 598,482)
+      of RIM's 24 px: differ 14, do NOT differ 10 (with 1 place 4, 2: 6, 3: 0) | of the px with the middle inside: differ 101, do not differ 23
+      the close rest's row y 480, x 577..590, each px as (x, in RIM, differs): [(577, False, False), (578, False, False), (579, True, True), (580, True, True), (581, True, True), (582, True, True), (583, True, True), (584, True, True), (585, True, True), (586, True, True), (587, True, True), (588, True, True), (589, True, True), (590, False, False)]
+   pattern B: px with 4 places inside the four 106, 3: 12, 2: 14, 1: 18 | the middle inside 124, of them with fewer than 4 places inside 18 | RIM (middle outside, 1 or more places inside) 26: with 1 place 18, 2: 8, 3: 0, 4: 0
+      of the 15 px that differ beside the four: in RIM 15 (with 1 place 11, 2: 4, 3: 0), NOT in RIM 0
+      of RIM's 26 px: differ 15, do NOT differ 11 (with 1 place 7, 2: 4, 3: 0) | of the px with the middle inside: differ 101, do not differ 23
+      the close rest's row y 480, x 577..590, each px as (x, in RIM, differs): [(577, False, False), (578, False, False), (579, True, True), (580, True, True), (581, True, True), (582, True, True), (583, True, True), (584, True, True), (585, True, True), (586, True, True), (587, True, True), (588, True, True), (589, True, True), (590, False, False)]
+== seat_rest | px that differ 6, in the four 2, beside the four 4 | CONTROL against addendum O (6 and 4): the same
+   pattern A: px with 4 places inside the four 1, 3: 0, 2: 4, 1: 3 | the middle inside 2, of them with fewer than 4 places inside 1 | RIM (middle outside, 1 or more places inside) 6: with 1 place 3, 2: 3, 3: 0, 4: 0
+      of the 4 px that differ beside the four: in RIM 2 (with 1 place 0, 2: 2, 3: 0), NOT in RIM 2 (px 639,367; px 642,367)
+      of RIM's 6 px: differ 2, do NOT differ 4 (with 1 place 3, 2: 1, 3: 0) | of the px with the middle inside: differ 2, do not differ 0
+   pattern B: px with 4 places inside the four 1, 3: 1, 2: 1, 1: 6 | the middle inside 2, of them with fewer than 4 places inside 1 | RIM (middle outside, 1 or more places inside) 7: with 1 place 6, 2: 1, 3: 0, 4: 0
+      of the 4 px that differ beside the four: in RIM 4 (with 1 place 3, 2: 1, 3: 0), NOT in RIM 0
+      of RIM's 7 px: differ 4, do NOT differ 3 (with 1 place 3, 2: 0, 3: 0) | of the px with the middle inside: differ 2, do not differ 0
+== close_laugh | px that differ 305, in the four 291, beside the four 14 | CONTROL against addendum O (305 and 14): the same
+   pattern A: px with 4 places inside the four 361, 3: 16, 2: 29, 1: 17 | the middle inside 392, of them with fewer than 4 places inside 31 | RIM (middle outside, 1 or more places inside) 31: with 1 place 16, 2: 15, 3: 0, 4: 0
+      of the 14 px that differ beside the four: in RIM 12 (with 1 place 8, 2: 4, 3: 0), NOT in RIM 2 (px 511,547; px 539,563)
+      of RIM's 31 px: differ 12, do NOT differ 19 (with 1 place 8, 2: 11, 3: 0) | of the px with the middle inside: differ 291, do not differ 101
+   pattern B: px with 4 places inside the four 359, 3: 20, 2: 26, 1: 21 | the middle inside 392, of them with fewer than 4 places inside 33 | RIM (middle outside, 1 or more places inside) 34: with 1 place 20, 2: 14, 3: 0, 4: 0
+      of the 14 px that differ beside the four: in RIM 14 (with 1 place 9, 2: 5, 3: 0), NOT in RIM 0
+      of RIM's 34 px: differ 14, do NOT differ 20 (with 1 place 11, 2: 9, 3: 0) | of the px with the middle inside: differ 291, do not differ 101
+== seat_laugh | px that differ 13, in the four 11, beside the four 2 | CONTROL against addendum O (13 and 2): the same
+   pattern A: px with 4 places inside the four 4, 3: 6, 2: 4, 1: 1 | the middle inside 13, of them with fewer than 4 places inside 9 | RIM (middle outside, 1 or more places inside) 2: with 1 place 0, 2: 2, 3: 0, 4: 0
+      of the 2 px that differ beside the four: in RIM 2 (with 1 place 0, 2: 2, 3: 0), NOT in RIM 0
+      of RIM's 2 px: differ 2, do NOT differ 0 (with 1 place 0, 2: 0, 3: 0) | of the px with the middle inside: differ 11, do not differ 2
+   pattern B: px with 4 places inside the four 4, 3: 6, 2: 4, 1: 1 | the middle inside 13, of them with fewer than 4 places inside 9 | RIM (middle outside, 1 or more places inside) 2: with 1 place 1, 2: 1, 3: 0, 4: 0
+      of the 2 px that differ beside the four: in RIM 2 (with 1 place 1, 2: 1, 3: 0), NOT in RIM 0
+      of RIM's 2 px: differ 2, do NOT differ 0 (with 1 place 0, 2: 0, 3: 0) | of the px with the middle inside: differ 11, do not differ 2
+G1, pattern A, px that differ beside the four and are NOT in RIM, by still: close_rest 1, seat_rest 2, close_laugh 2, seat_laugh 0 | sum 5
+G1, pattern B, px that differ beside the four and are NOT in RIM, by still: close_rest 0, seat_rest 0, close_laugh 0, seat_laugh 0 | sum 0
+NOT READ: the spoken stills (no pose record with the head's place). No depth is tested. The pattern the drawer's hardware used is not read.
+ended; 3.7 s; peak memory 327 MB
+exit 0
+root free after the run 1672 MB
