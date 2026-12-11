@@ -232,3 +232,53 @@ What it says:
 So for (SW2) the cause stays UNKNOWN, and one thing is now known by file that was not said before: the bar reads a slide
 between zeros that the tool sets by light, each stretch alone. A bar of 0.45 px on that needs the zeros' own repeat known
 first. That is a word about the measure, yours to rule; no bar moves and I call nothing by it.
+
+## 8. Added 04:16 MT: two more sums on held files; a fault in the weights of sections 2 and 6
+
+Forecasts: ZERO_STRETCH_FORECAST.md, each part pushed before its sum. No still read, nothing drawn.
+
+First sum (zero_stretch.py, t_zero_stretch.txt): each stretch's OWN zero against the foot's ring, from the first row's place in
+the held print of the (SW2) read and the corners' seen places.
+- (Z1) forecast -1.5 to +5.0 px on 10 of 12 stretches: MISSED, 7 of 12. On eight stretches the foot's ring lies +0.2, +1.5,
+  +1.9, +1.2, +0.8, +1.3, +2.2 and -2.1 px to the sleeve's side of the stretch's own zero. On four (rough right last, film
+  right last, rough left first, film left first) the print holds no top within 9 px of the first row's place by sum, so the
+  sum reads another top there (-6.6 to -14.9 px): where those four zeros lie is UNKNOWN. They are the four pairs the bar does not read.
+- (Z2) forecast 1.0 to 4.5 px between the stretches of a cuff: MISSED as written (8.1 to 17.2 px with the four above in). On the
+  two stretches of each pair the bar reads: 1.3 px rough right, 0.5 film right, 0.7 rough left, 4.3 film left; the bar is 0.45 px.
+- (Z3) forecast the first row's top agrees with skew_lag.py's slide within 0.005 W on six of eight pairs: MISSED, none of eight
+  (off by 0.007 to 0.053 W). The slide is of the whole pattern from 0.040 to 0.200 W in, both rows; one row's top is not it.
+
+The fault. Sections 2 and 6 (way_seen.py, way_seen_b.py, way_seen_e.py) took the median over the ring's CORNERS in each stretch.
+The corners bunch where the cuff turns from the eye (12 or 13 in one stretch, 4 to 7 in the next). The tool weighs each 1 px
+column alike. So those medians were not the tool's. Section 6's table and its "off by 0.008 to 0.018 W on all eight" came from
+that weight, and so did section 2's fit. Both are wrong as sums of what the tool reads.
+
+Second sum (zero_stretch_b.py, t_zero_stretch_b.txt; t_zsb_e0.188.txt, t_zsb_e0.192.txt, t_zsb_row2.txt): the same way by COLUMNS,
+the standing tree and the seam build (the build's corners placed by arithmetic through the cloth's local map, as before).
+
+| cuff, pair | standing, by sum | standing, read (old tool; one rule) | build, by sum | build, read |
+|---|---|---|---|---|
+| rough right, first against the middle | +0.0163 W | +0.015; +0.013 | -0.0029 W | -0.002; -0.003 |
+| film right, first against the middle | +0.0176 | +0.013; +0.014 | -0.0026 | -0.003; -0.003 |
+| rough left, last against the middle | +0.0102 | +0.002; +0.004 | -0.0046 | -0.003; -0.003 |
+| film left, last against the middle | +0.0102 | +0.005; +0.005 | -0.0055 | -0.004; -0.003 |
+
+- (Z4) forecast the build's four between -0.008 and +0.004 W: as forecast. (Z5) forecast each below the standing tree's by
+  0.006 W or more: as forecast (0.015 to 0.020).
+- The build's four lie within 0.003 W of its read; the standing right cuffs within 0.005; the standing left cuffs miss by
+  0.005 to 0.008.
+- The free choices, checked: with the lip's ring v 0.1920 as the edge the build gives -0.0028, -0.0027, -0.0062, -0.0067; with the
+  widest ring v 0.1880: -0.0022, -0.0021, -0.0056, -0.0062. The sign holds on all; the left cuffs lie 0.002 to 0.004 from the read.
+  With the second row (v 0.1451) in the first's place: -0.0057, -0.0048, -0.0073, -0.0112: farther from the read.
+- The other four pairs do not fit: standing off by 0.013 to 0.051 W, the build by 0.002 to 0.018.
+- On the page, the first row's way from the foot's ring in mm (straight, corner to place) on the build: rough right 8.77, 9.05,
+  9.02; film right 8.74, 9.01, 8.67; rough left 10.00, 9.73, 9.52; film left 9.79, 9.65, 9.45. So between the two stretches of
+  each pair the build still differs by 0.27 to 0.28 mm right and 0.20 to 0.21 mm left; the standing tree by 1.30 to 1.45 mm right
+  and 0.83 to 0.91 mm left. On the left the px to a mm also differ between the stretches (2.48 to 2.52 against 2.43 to 2.44):
+  the view. Whether the build's 0.2 to 0.3 mm is in the file's own form (the hem's step across the arm) or the page's draw: UNKNOWN;
+  the file's corners are not numbered as the page's, and I did not match them.
+
+What this is and is not: BY SUM, on a build whose corners were never placed in a still. It says the build's slide of -0.002 to
+-0.004 W is about what the corners give when weighed as the tool weighs, so the zero's wander need not be the whole of it. It is
+four numbers again, with one ring chosen and one row; it is not a cause until read (a) places the build's corners and the
+zeros' repeat is read. Nothing is called by it.

@@ -1,0 +1,20 @@
+rough right standing: on the page, the same way in mm (the nearest corner of the ring to each column): first 16.09, middle 15.07, last 16.64; px a mm: 2.50, 2.45, 2.21
+rough right standing: the row v 0.1451 from the ring v 0.1960, by columns: first 40.17 px, middle 36.94, last 36.76 | first against the middle +0.0144 W, last against the middle -0.0008 W
+rough right build   : on the page, the same way in mm (the nearest corner of the ring to each column): first 15.52, middle 16.11, last 16.07; px a mm: 2.46, 2.45, 2.23
+rough right build   : the row v 0.1451 from the ring v 0.1960, by columns: first 38.14 px, middle 39.44, last 35.87 | first against the middle -0.0057 W, last against the middle -0.0158 W
+   the build moves these rings' corners by up to 3.24 px in the still; the build less the standing: first against the middle -0.0201 W, last against the middle -0.0151 W
+rough left standing: on the page, the same way in mm (the nearest corner of the ring to each column): first 18.78, middle 16.91, last 17.51; px a mm: 1.84, 2.33, 2.35
+rough left standing: the row v 0.1451 from the ring v 0.1960, by columns: first 34.60 px, middle 39.37, last 41.09 | first against the middle -0.0212 W, last against the middle +0.0076 W
+rough left build   : on the page, the same way in mm (the nearest corner of the ring to each column): first 17.77, middle 17.31, last 16.86; px a mm: 2.06, 2.38, 2.35
+rough left build   : the row v 0.1451 from the ring v 0.1960, by columns: first 36.62 px, middle 41.18, last 39.54 | first against the middle -0.0203 W, last against the middle -0.0073 W
+   the build moves these rings' corners by up to 4.86 px in the still; the build less the standing: first against the middle +0.0009 W, last against the middle -0.0150 W
+film right standing: on the page, the same way in mm (the nearest corner of the ring to each column): first 16.26, middle 15.00, last 15.99; px a mm: 2.46, 2.44, 2.20
+film right standing: the row v 0.1451 from the ring v 0.1960, by columns: first 40.06 px, middle 36.63, last 35.22 | first against the middle +0.0152 W, last against the middle -0.0063 W
+film right build   : on the page, the same way in mm (the nearest corner of the ring to each column): first 15.47, middle 16.04, last 15.40; px a mm: 2.45, 2.43, 2.20
+film right build   : the row v 0.1451 from the ring v 0.1960, by columns: first 37.94 px, middle 39.02, last 33.81 | first against the middle -0.0048 W, last against the middle -0.0232 W
+   the build moves these rings' corners by up to 3.52 px in the still; the build less the standing: first against the middle -0.0200 W, last against the middle -0.0169 W
+film left standing: on the page, the same way in mm (the nearest corner of the ring to each column): first 17.22, middle 16.78, last 17.50; px a mm: 1.88, 2.36, 2.32
+film left standing: the row v 0.1451 from the ring v 0.1960, by columns: first 32.31 px, middle 39.66, last 40.65 | first against the middle -0.0327 W, last against the middle +0.0044 W
+film left build   : on the page, the same way in mm (the nearest corner of the ring to each column): first 17.40, middle 17.18, last 16.78; px a mm: 1.94, 2.42, 2.32
+film left build   : the row v 0.1451 from the ring v 0.1960, by columns: first 33.82 px, middle 41.50, last 38.97 | first against the middle -0.0341 W, last against the middle -0.0112 W
+   the build moves these rings' corners by up to 5.01 px in the still; the build less the standing: first against the middle -0.0015 W, last against the middle -0.0156 W
