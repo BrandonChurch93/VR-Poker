@@ -6283,3 +6283,23 @@ Forecasts: Q1 MET. Q2 MET (met in 161 of 179; not met in 18, forecast at most 29
 **What this is, STATED.** The distance is the same on the two ways of the hand to within 1 mm in every start. So by this read it is not the way to the thing that sets it: coming from over does not bring it nearer. My reading, not shown: the hand near its grasp sets it, and the grasp is the same on both trees (section 96).
 
 **The distance paper, in one place.** The quarters lie 111.0 mm from the bottle's middle; along that bearing the bottle is out of the hand's balls and the flat's reach from 153.0 mm on in every start, on both trees. The flare lies 87.2 mm from it; from 131.2 mm on in every start, on both trees. Limits as sections 135 and 139 say: copies of mine; one bearing; the hand's way as it is with the bottle where it is; nothing of the felt's reach or of what else stands there; to the tick before the hold tick; the right hand's quarters and flare alone. Not a bar; not a number for any file.
+
+## 141. In words, forecast first with its ground: the distance read on every bearing in steps of 15 degrees, on 1c6baf8b (2:15 PM MT)
+
+The widest limit left in the distance paper (sections 136, 140) is "one bearing". This read asks every bearing in steps of 15 degrees, on 1c6baf8b, the trial of record. Named to the lead in Mail 444 as a default of mine ("say no and I stop"). Read-only, no branch, 1c6baf8b checked out detached, once. Nothing built. A measure for the lead's ruling; not a bar, not a number for any file.
+
+The tool: `/tmp/fg/lv/cfg/round180.mts` (scratch, not in the tree, 116 lines, sha256 9a63488bc36e2372027b88bd2f0dfa62c493b4684561b62f1ae2503546192d68; parsed, not run). The same 180 starts, the same kept ticks and the same two tests as far180.mts. For each turn of 0, 15, ... 345 degrees from the bottle's own flat bearing from the thing asked for (a turn in the flat, from x toward z), the bottle's round is set at the thing's place plus d along that bearing, d from the bottle's own distance of today (111.0 mm the quarters, 87.2 mm the flare) outward in steps of 1 mm to 600 mm. For each turn it prints the least d from which on both tests are clear on every tick: its own distance of today, a farther one, or not within 600 mm. It also prints where the wrist stood at the asking: how far flat from the thing and at which turn. The 15 degrees and the 600 mm are the read's, not bars.
+
+THE CONTROLS: (1) the thing asked for lies as far from the bottle's middle as section 96 read; (2) at turn 0 the two distances are, start by start, those far180.mts printed on this tree.
+
+`npx tsx /tmp/fg/lv/cfg/round180.mts` on 1c6baf8b.
+
+Forecasts, each with its ground.
+
+- S1, control (1) (high trust): the quarters 111.0 mm in 90 of 90, the flare 87.2 mm in 90 of 90. Ground: sections 96, 136, 140.
+- S2, control (2) (high trust): asked in 180, the same in 180. Ground: the same lines of the same tool on the same tree.
+- S3 (low to medium trust): for each of the two things there are at least 6 turns of the 24 on which both tests are clear from the bottle's own distance of today in every start, and they lie on the side away from the wrist (not the wrist's nearest step, nor the step either side of it). Ground: the first balls inside the bottle are the little finger's (tip 4, knuckle 3; section 124) and the deepest is the wrist's (16.3 mm; sections 126, 134), so the bottle stands on the hand's own side of the thing; past the thing only the finger ends reach. How far the finger ends reach past it I have not read, so the count of 6 is low trust.
+- S4 (medium trust): on the wrist's nearest step, both are clear at the bottle's own distance of today in 0 of 180. Ground: the hand comes to the thing from that side, wrist first in line.
+- S5 (low trust): on the wrist's nearest step, the least clear distance is over the wrist's own flat distance from the thing at the asking in at least 150 of the 180 (or not within 600 mm). Ground: the hand starts at rest there and must cross the ground between. Against it: the kept ticks begin one tick after the asking and the wrist may rise over the bottle's top on the way; not read.
+
+**What it can and cannot say.** Copies of mine, as before; on this tree the reach copy's own control was not met in 18 of 179 (section 140). The hand's way is the one this tree leads with the bottle where it is today; with the bottle on another side the source may lead the hand another way, and the things about it (the glasses, the rolls, the rail) are not asked: a place this read calls clear may be taken or off the felt. To the tick before the hold tick. The right hand's quarters and flare alone. The bar does not move on it. Nothing named, offered or laid. No mend is opened.
