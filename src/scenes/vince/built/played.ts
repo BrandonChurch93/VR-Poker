@@ -2,7 +2,7 @@
 // No three.js here so Node tools and tests can read it directly. Mirrors src/scenes/sal/built/played.ts.
 import type { ManState } from "../../../core/world";
 import { ACTIONS, LOOK_ACTIONS, LOOK_VARIANTS } from "../../sal/puppet/actions";
-import { clipStepsOf, drawnAt, drawnCutOfStartAt, enteredAt, enteredBeforeAt, lateOfStartAt, type Book, type Drawn } from "../../men/drawn";
+import { clipStepsOf, drawnAt, drawnCutOfStartAt, enteredAt, enteredBeforeAt, joinBandAt, lateOfStartAt, type Book, type Drawn } from "../../men/drawn";
 import { breathSliceOf, laughIsBreath } from "../../men/breathact";
 import { laughOnBeats } from "../../men/laughs";
 import { PUSH_STEPS } from "../../men/pushsteps";
@@ -177,6 +177,9 @@ export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, na
 
 /** How he came into the performance he is in: the pose before it and its first drawn step (src/scenes/men/drawn.ts, `enteredAt`). */
 export const enteredOf = (s: Readonly<ManState>, k: number, names: ReadonlySet<string>): { step: number; before: Drawn; from: Drawn } | null => enteredAt(BOOK, s, k, names);
+
+/** The band of the pace of his clip joined after a cut sip's steps home, on the join's drawn step `n` (src/scenes/men/drawn.ts, `joinBandAt`: on scratch alone, B6235 (4)). */
+export const joinBandOf = (s: Readonly<ManState>, k: number, names: ReadonlySet<string>, entered: Readonly<{ step: number; before: Drawn; from: Drawn }>, n: number, until?: number): number => joinBandAt(BOOK, s, k, names, entered, n, until);
 
 /** How he came into the action before the one he is doing, where that action's pace was still on at the cut (src/scenes/men/drawn.ts, `enteredBeforeAt`; the lead's B2527 (2)). */
 export const enteredBeforeOf = (s: Readonly<ManState>, k: number, names: ReadonlySet<string>): { since: number; band: number; before: Drawn; known: boolean } | null => enteredBeforeAt(BOOK, s, k, names);

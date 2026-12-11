@@ -777,6 +777,76 @@ export const enteredAt = (book: Book, s0: Readonly<ManState>, k: number, names: 
 };
 
 /**
+ * THE JOIN'S BAND GIVES WAY TO THE WRISTS (ON SCRATCH ALONE: the lead's B6235 (4), Dec 11, 2026, Road 1 of
+ * scratch/men_builder/b6036/PAGE.B6235.md; named to no one). The band of the pace of a clip joined at its own first
+ * step after a cut sip's steps home (`joinedPaceOf` in the men's man.ts and in headsum.ts; B3137 (3), B3156 (2)), on
+ * the join's drawn step `n` (1 on its first). MEASURED on f0ce806f, Vince, rough, the look at yaw 0, sip.2 cut after
+ * its step 41 by "call" (call.3): the shoulders came back from the sip's -0.872 degrees a quarter of a degree a
+ * drawn step, 1.30 mm of the right wrist each (298 mm from the upright), on top of the call's own steps, which are
+ * never held: 61.19 mm on its step 1 (the clip's own 59.92, the bar the flat 60) and 72.37 on its step 2 (own
+ * 71.57, the bar 72.57). The quarter was sized for the 2.0 mm between the lay-out's aim and the bar (above), and a
+ * step that is the clip's own has not got them. So: on a drawn step of the join's first OVER_MOST_STEPS on which
+ * either wrist goes further than WRIST_AIM_M by the arms alone (the numbers the lay-out reads, from the drawn step
+ * before), the band does not open: the shoulders stand. Nothing is given back: the band stays narrower by what was
+ * withheld (OVER_MOST_STEPS quarters at the most) until the pace ends as it did, so no step opens further than it
+ * did and tests/men.pacestep's widest step is not passed. `shouldersBandAt` is as it was, and so is the band of an
+ * action with no way, of the way's own steps, of a sip's own pace and of his rest. Nothing is walked for it (what
+ * is drawn on the join's steps is laid out again from the way's last step, as `walk` lays it; tests/men.walk).
+ * NOT READ: a start on the clock's end of a clip drawn late that is also a cut sip, and a push whose touch the
+ * reach draws later than the book has it.
+ */
+export const joinBandAt = (book: Book, s0: Readonly<ManState>, k: number, names: ReadonlySet<string>, entered: Readonly<{ step: number; before: Drawn; from: Drawn }>, n: number, until?: number): number => {
+  const band = shouldersBandAt(n);
+  const arms = book.arms;
+  if (n <= 0 || !arms || !book.armsOf || !(entered.step > 0)) return band;
+  const s = seenBy(book, s0, k);
+  if (s.action === "idle") return band;
+  const start = startOf(s);
+  const from = entered.from;
+  const row = from.as === "PLAYS" ? (book.sipOf?.(from.name) ?? null) : null;
+  const home = row ? homeOf(row, from.step, start) : null;
+  if (!home || home.length === 0 || home.length !== entered.step) return band;
+  const late = home.length * k;
+  const till = until === undefined ? undefined : until - late;
+  const way = homeward(book, from, home, (e) => plainAt(book, start, start.since + e * k - late, k, names, till));
+  const before = way.at(home.length - 1);
+  const lag = way.lag;
+  const plainOf = (c: number): Plain => plainAt(book, start, start.since + (c - lag) * k, k, names, till);
+  const first = plainOf(0);
+  const steps: string[] = [];
+  for (let c = 0; c <= OVER_MOST_STEPS + lag; c++) {
+    const p = plainOf(c);
+    steps.push(`${p.as}${p.name}:${p.step}`);
+  }
+  const key = (way.side ?? "") + lag + "|" + keyOf(before) + "|" + steps.join(",");
+  let bands = JOIN_BANDS.get(arms);
+  let withheld = bands?.get(key);
+  if (!withheld) {
+    const lay = pacedLay(book, before, first, plainOf, way.side, lag);
+    const was = armsOfDrawn(book, before);
+    let w0 = was ? wristsOf(arms, was) : null;
+    const made: number[] = [];
+    let sum = 0;
+    for (let e = 0; e < OVER_MOST_STEPS; e++) {
+      const mix = lay.mix[e]!;
+      const now = plainOf(lay.clip[e]!);
+      const d: Drawn = mix >= 1 ? now : { ...now, from: before, mix, over: { name: first.name, step: first.step, as: first.as }, ...(lay.ahead ? { ahead: lay.ahead } : {}) };
+      const turns = armsOfDrawn(book, d);
+      const w1 = turns ? wristsOf(arms, turns) : null;
+      if (w0 && w1 && Math.max(Math.hypot(w1[0]! - w0[0]!, w1[1]! - w0[1]!, w1[2]! - w0[2]!), Math.hypot(w1[3]! - w0[3]!, w1[4]! - w0[4]!, w1[5]! - w0[5]!)) > WRIST_AIM_M) sum++;
+      made.push(sum);
+      w0 = w1;
+    }
+    withheld = made;
+    if (!bands || bands.size >= LAID_MOST) JOIN_BANDS.set(arms, (bands = new Map()));
+    bands.set(key, withheld);
+  }
+  return band - withheld[Math.min(n, OVER_MOST_STEPS) - 1]! * SHOULDERS_PACE_RAD;
+};
+/** How many steps of a join's first OVER_MOST_STEPS the band stood on, up to each of them, by the arms they were read for. */
+const JOIN_BANDS = new WeakMap<object, Map<string, readonly number[]>>();
+
+/**
  * How he came into the action BEFORE the one he is doing, for the pace of the look's turn of his shoulders (the
  * lead's B2527 (2), Dec 7, 2026: "on a cut out of an action whose own pace was still on, before is read with that
  * action's pace laid on it (its own before on its own entered pose, its band at the step of the cut), one level

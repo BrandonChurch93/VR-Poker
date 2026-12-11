@@ -31,7 +31,7 @@ import type { Accent, Face, FaceWorld, HeadNumbers, Performance, Seat } from "..
 import type { Character } from "../sal/puppet/character";
 import { faceBodyOf, frameOf } from "../sal/puppet/pose";
 import { BREATH_ACT_CHEST_M, BREATH_ACT_DIP_RAD, breathActAt } from "./breathact";
-import { drawnAt, enteredAt, enteredBeforeAt, lateOfStartAt, SHOULDERS_BAND_MOST_RAD, shouldersBandAt, type Book, type Drawn } from "./drawn";
+import { drawnAt, enteredAt, enteredBeforeAt, joinBandAt, lateOfStartAt, SHOULDERS_BAND_MOST_RAD, shouldersBandAt, type Book, type Drawn } from "./drawn";
 import { faceRowWorld, withBodyBreath } from "./facerow";
 import { lateDrawn, type LateTable, type LateWorld } from "./latestep";
 import { laidOverOf, type OverBefore } from "./laughs";
@@ -487,7 +487,7 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
       const joinTick = lookTickBeforeOf({ actionSince: st.actionSince + entered.step * k, lookSince: st.lookSince });
       const heldJoinTick = stepped ? joinTick : joinTick - sinceBodyStep(joinTick, st.actionSince, k);
       const before = faceOn(laidOf(d), heldJoinTick, 0, heldWalk, walkPace).shoulders.yaw;
-      return { before, band: shouldersBandAt(steps - entered.step), sip };
+      return { before, band: joinBandAt(book, st, k, names, entered, steps - entered.step, st === s ? s.actionUntil : undefined), sip };
     };
 
     const now = drawnAt(book, s, tick, k, names);
