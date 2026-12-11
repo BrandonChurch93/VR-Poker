@@ -5320,3 +5320,30 @@ TICK 24: the least against glass.You 10.3 mm, by the wrist at (0.2272, 0.8354, 0
 **Nothing mended.**
 
 **Reds by name, unchanged:** the seam row at 2 of 180, the three overframe rows, flareglow (c), P15 on both tiers; on scratch only, the four bottle rows.
+
+## 107. As found: the world's hand stands high in the tipped-glass starts (42 of 900), and the glass's own record names the thing asked for in 19 of the 26. In words: the same tool on 0743e0b4, and the tool handed over (10:32 AM MT)
+
+**The read of section 106 on 1c6baf8b as found.** MEASURED (`npx tsx /tmp/fg/lv/cfg/asked2.mts`, on 1c6baf8b checked out with no branch, exit 0, 130 s, error file 0 bytes, 1,821 lines, the tree's status 0 after; run after section 106 was pushed, eae10d79; counts by python over the print, every MORE2 line parsed, 900 of 900).
+
+- G1 MET, the control: `diff <(rg "^(ASKED|SUM) " asked2.base.txt) asked.base.txt` exit 0, 911 lines.
+- G2 MET: for the darts in the right hand the world's wrist stands over 5 mm above the wrist the source gave, at the end of the tick before the phases' hold tick, in 24 starts (18.2 to 57.1 mm), seed for seed the 24 with a tipped glass; in the other 66 it stands 0.0 mm above. Of the 24: never held 12, held late 8, held on the phases' tick 4.
+- G3 MET: of the 26 starts in which the thing asked for first moves and the push does not name it, another thing's own record newly names it on that tick in 19, the player's own glass in all 19 (darts right 11, bottle rocket right 4, flare right 4); none in 7 (darts right seeds 45, 54, 79, 80; flare right seeds 9, 14, 80).
+
+**More from the same print, MEASURED.**
+
+- Over 5 mm above, all kinds and hands: 42 of 900, all in the right hand: bottle rocket 5 (41.9 to 43.2 mm; the 5 tipped), darts 24, flare 13 (17.8 to 44.2 mm; 13 of the 14 tipped, not seed 17), quarters 0 (most 1.6 mm). In the other 858 the most is 1.6 mm. Flat, the world's wrist is 0.0 mm from the source's in 900 of 900.
+- The player's own glass is already tipped at the end of the tick before the phases' hold tick in all 58 tipped starts and in no other.
+- All 26 lie in the 42: the glass tipped and the world's wrist over 5 mm above.
+- Where the push names the thing at its first move (805) no other thing's record newly names it (805 of 805).
+
+**What stays UNKNOWN.** What holds the world's hand up in the 42 (the read says where it stands, not which line of the system held it); what moves the thing asked for in the 7; why flare seed 17 and the 15 quarters starts have a tipped glass and a wrist where the source put it.
+
+**Ordered by the lead (B6331 4): the tool of section 105 on the joiner's tree.** `npx tsx /tmp/fg/lv/cfg/asked.mts`, the tool unchanged (sha256 c6d8a11f429ed00e852bd00baffcd31892ec15d0a6f53fbe0ac971779bb780c1, 106 lines), read-only, on 0743e0b4 checked out with no branch; the tree's status 0 after. No src line, nothing on the joiner's branch, no word to the joiner.
+
+**Forecast.** J8, good trust: the print is byte for byte that of 1c6baf8b (911 lines): held 848, never held 52; the thing asked for moved before its hold in 777 of 848 and in 52 of 52; the push names it at its first move in 805, not in 26; held late 9. STATED, why: the take moves, the reach's end and the tipped read were byte for byte on the two trees, and by `git show` the four names the tool imports stand on both.
+
+**Ordered by the lead (B6331 3): the tool handed to the hands' builder in these notes.** In words before it is done: the tool is laid as `tests/shop.asked.print.ts` on scratch/shop_wire_builder-bottlerow beside the two print tools, its imports set from this machine's path to the tree's own (`../src/...`) and nothing else changed; its control before it is handed: run on 1c6baf8b, its print byte for byte asked.base.txt. Forecast J9, good trust: byte for byte. The path, the hash and the one command line follow in the next section. I mail the hands' builder nothing; the notes carry it.
+
+**Nothing mended.**
+
+**Reds by name, unchanged:** the seam row at 2 of 180, the three overframe rows, flareglow (c), P15 on both tiers; on scratch only, the four bottle rows.
