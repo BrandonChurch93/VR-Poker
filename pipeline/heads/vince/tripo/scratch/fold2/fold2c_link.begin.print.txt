@@ -1,0 +1,3 @@
+BEGIN 9:17:39 AM: root free 1673 MB; shm free 3792 MB
+copies under /dev/shm/vh_appr5 (deleted at end): 14 files for 14 keys, 74 MB; the link /tmp/vh/tip/references/approved -> /dev/shm/vh_appr5/references/approved; copies outside the game's tree by the count: 14
+BEGIN done 9:17:39 AM: root free 1673 MB; shm free 3718 MB
