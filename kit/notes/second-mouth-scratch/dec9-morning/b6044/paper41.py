@@ -67,3 +67,19 @@ if mode.startswith('px:'):
         x, y = map(int, s.split(',')); print(f' px {x},{y}, the whole line: {say(line(pxdir(x + .5, y + .5)))}')
         for ox, oy in ((.02, .02), (.98, .02), (.02, .98), (.98, .98)):
             ln = line(pxdir(x + ox, y + oy)); q = next((q for q in ln if q[2]), None); print(f"    at its corner +{ox},+{oy}: fronts alone {q[1] if q else 'nothing'} {q[3] if q else ''}")
+if mode.startswith('sub:'):
+    # added before its run: at each px named (x,y;x,y) 16 x 16 places inside the px; at each the nearest triangle by FRONTS ALONE; the count by kind and triangle. Then the
+    # named triangles (argv[5], commas): their points' rows, parts and px, and for each pair of them whether they share an edge by ROWS or only by PLACE (the gap in mm).
+    for s in mode[4:].split(';'):
+        x, y = map(int, s.split(',')); cnt = {}
+        for i in range(16):
+            for j in range(16):
+                ln = line(pxdir(x + (i + .5) / 16, y + (j + .5) / 16)); q = next((q for q in ln if q[2]), None); k = 'nothing' if q is None else f"{q[1]} {q[3] if q[3] >= 0 else ''}".strip(); cnt[k] = cnt.get(k, 0) + 1
+        print(f' px {x},{y}, 256 places, fronts alone: ' + ', '.join(f'{k}: {v}' for k, v in sorted(cnt.items(), key=lambda kv: -kv[1])))
+    ks = [int(v) for v in sys.argv[5].split(',')] if len(sys.argv) > 5 else []
+    def px_of(p): z = (p - eye) @ f; return (Wd / 2 + ((p - eye) @ r) / z / t * (Ht / 2), Ht / 2 - ((p - eye) @ u) / z / t * (Ht / 2))
+    for k in ks: print(f"  triangle {k}: rows {I[k].tolist()}, parts {pt[k].tolist()}, px " + ' '.join('%.2f,%.2f' % px_of(P[v]) for v in I[k]) + f"; faces the eye: {bool((np.cross(B[k] - A[k], C[k] - A[k]) @ (P[I[k]].mean(0) - eye)) < 0)}")
+    for a in range(len(ks)):
+        for c in range(a + 1, len(ks)):
+            sh = set(I[ks[a]].tolist()) & set(I[ks[c]].tolist()); near = [(int(p), int(q), 1000 * np.linalg.norm(P[p] - P[q])) for p in I[ks[a]] for q in I[ks[c]] if p != q and np.linalg.norm(P[p] - P[q]) < .0005]
+            if sh or near: print(f"  {ks[a]} and {ks[c]}: rows shared {sorted(sh)}; other rows within 0.5 mm of each other: " + ('; '.join(f'{p} and {q}, {d_:.4f} mm apart' for p, q, d_ in near) or 'none'))

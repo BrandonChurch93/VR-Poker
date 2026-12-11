@@ -1,0 +1,64 @@
+== A20, the frame's right: A20.film.glb, tick 100; points moved against the base's kept pose: 4
+ the map, x 700..714: fronts alone | by what the stills draw
+  y 358: PPPPPPsssssssss | PPPPPPsssssssss
+  y 359: PPPPPPPssssssss | PPPPPPPssssssss
+  y 360: PPPPPPPPPssssss | PPPPPPPPPbbssss
+  y 361: PPPPPPPPPssssss | PPPPPPPPPbbbbbb
+  y 362: PPPPPPPPsssssss | PPPPPPPPbbbbbbb
+  y 363: PPPPPPPPsssssss | PPPPPPPPbbbbbbb
+  y 364: PPPPPPPssssssss | PPPPPPPbbbbbsss
+  y 365: PPPPPPsssssssss | PPPPPPsssssssss
+  y 366: PPPPsssssssssss | PPPPbssssssssss
+  y 367: PPPPsssssssssss | PPPPsssssssssss
+  y 368: PPPssssssssssss | PPPssssssssssss
+  y 369: PPsssssssssssss | PPsssssssssssss
+  y 370: Pssssssssssssss | Pssssssssssssss
+  y 371: sssssssssssssss | sssssssssssssss
+  y 372: sssssssssssssss | sssssssssssssss
+ px 709,365, the whole line: piece's back 21867 +0.00 | skin's face 10666 +0.64 | piece's face 22058 +17.59
+    at its corner +0.02,+0.02: fronts alone skin 10727
+    at its corner +0.98,+0.02: fronts alone skin 10666
+    at its corner +0.02,+0.98: fronts alone skin 10666
+    at its corner +0.98,+0.98: fronts alone skin 10665
+ px 708,366, the whole line: piece's back 21867 +0.00 | skin's face 10666 +0.90 | piece's face 22058 +18.30
+    at its corner +0.02,+0.02: fronts alone skin 10727
+    at its corner +0.98,+0.02: fronts alone skin 10666
+    at its corner +0.02,+0.98: fronts alone skin 10411
+    at its corner +0.98,+0.98: fronts alone skin 10665
+ px 708,365, the whole line: skin's face 10727 +0.00 | skin's back 10728 +0.13 | piece's back 22327 +3.13 | piece's back 21867 +3.29 | piece's face 22329 +3.87 | skin's face 10411 +4.05 | piece's face 22058 +21.64
+    at its corner +0.02,+0.02: fronts alone skin 10727
+    at its corner +0.98,+0.02: fronts alone skin 10727
+    at its corner +0.02,+0.98: fronts alone skin 10727
+    at its corner +0.98,+0.98: fronts alone skin 10666
+ px 709,366, the whole line: piece's back 21867 +0.00 | skin's face 10665 +0.62 | piece's face 22058 +17.55
+    at its corner +0.02,+0.02: fronts alone skin 10666
+    at its corner +0.98,+0.02: fronts alone skin 10665
+    at its corner +0.02,+0.98: fronts alone skin 10665
+    at its corner +0.98,+0.98: fronts alone skin 10665
+== base, the frame's right: base.film.glb, tick 100; points moved against the base's kept pose: 0
+ the map, x 700..714: fronts alone | by what the stills draw
+  y 358: PPPPPPsssssssss | PPPPPPsssssssss
+  y 359: PPPPPPPssssssss | PPPPPPPssssssss
+  y 360: PPPPPPPPPPPssss | PPPPPPPPPPPssss
+  y 361: PPPPPPPPPPPPPPP | PPPPPPPPPPPPPPP
+  y 362: PPPPPPPPPPPPPPP | PPPPPPPPPPPPPPP
+  y 363: PPPPPPPPPPPPPPP | PPPPPPPPPPPPPPP
+  y 364: PPPPPPPPPPPPPss | PPPPPPPbbbbbPss
+  y 365: PPPPPPsPPPPPsss | PPPPPPsPPPPPsss
+  y 366: PPPPssPPPPsssss | PPPPbsPPPPsssss
+  y 367: PPPPsPPPPssssss | PPPPsPPPPssssss
+  y 368: PPPssPPssssssss | PPPssPPssssssss
+  y 369: PPssPssssssssss | PPssPssssssssss
+  y 370: Pssssssssssssss | Pssssssssssssss
+  y 371: sssssssssssssss | sssssssssssssss
+  y 372: sssssssssssssss | sssssssssssssss
+ px 709,365, the whole line: piece's back 22327 +0.00 | piece's face 22329 +0.37 | piece's back 21867 +5.31 | skin's face 10666 +5.95 | piece's face 22058 +22.90
+    at its corner +0.02,+0.02: fronts alone piece 22329
+    at its corner +0.98,+0.02: fronts alone piece 22329
+    at its corner +0.02,+0.98: fronts alone piece 22329
+    at its corner +0.98,+0.98: fronts alone piece 22329
+ px 708,366, the whole line: piece's back 22327 +0.00 | piece's face 22329 +0.23 | piece's back 21867 +4.62 | skin's face 10666 +5.52 | piece's face 22058 +22.93
+    at its corner +0.02,+0.02: fronts alone piece 22329
+    at its corner +0.98,+0.02: fronts alone piece 22329
+    at its corner +0.02,+0.98: fronts alone piece 22329
+    at its corner +0.98,+0.98: fronts alone piece 22328
