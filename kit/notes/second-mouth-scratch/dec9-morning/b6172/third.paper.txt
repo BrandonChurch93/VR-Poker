@@ -1,0 +1,40 @@
+third PAPER, written 5:10:16 AM MT Dec 11 (clock read), by B6172 (5). ON PAPER ONLY, forecast first: what a third blind read, or a wider band,
+would have to show. No reader is asked. No band, bar, row or test changes. Nothing made, nothing drawn for it.
+
+RED FIRST
+ H1 My two bands stand on the bars paper marked as not holding. Neither end is MET. This paper sets no rule and no band.
+ H2 A thing I had not laid beside the bands before, MEASURED (sed -n 28p /tmp/l99/page_c101.film.log): the test's written 0.84 and 0.72 are
+    one reader's read of the copy (ka7, sheet m110: 133 and 114 against 158). His left, 0.84, lies under all seventeen later readings of the
+    copy's left end (my five rules 0.912 to 0.978; the two readers' twelve 0.892 to 0.949). His right, 0.72, lies inside them (0.693 to
+    0.768). ka7's rule is UNKNOWN to me. The row is one-sided ("no lighter than") and reads green on bcbbbe7c at 0.827 and 0.701. It stays
+    as written (B6148).
+
+FORECAST FIRST
+ H3 A third blind read by the same recipe, free in its rule: its first rule reads the left end 0.89 to 0.95 and the right 0.69 to 0.77, by a
+    rule that is neither x1's nor w2's; its row begins at x 96 and ends at x 213 or 214; heights 14, 17, 17 px. I hold this at 8 in 10.
+ H4 Why: the spread is the RULE's, not the reader's. x1 and w2 agree to the px on the row's edges at the three places; they part on the
+    light by 0.014 and 0.021 with Lum cuts of 100 and 66. Within one reader the light moves as his own cuts move: x1 by 0.057 and 0.064, w2 by 0.036 and 0.012 (left, right).
+
+WHAT A THIRD READ WOULD HAVE TO SHOW
+ H5 To NARROW a band it would have to show that some rule is drawn from the picture itself and that the light does not move when that rule's
+    numbers move. Both readers looked for that and said no: x1 "the picture itself fixes no one number"; w2's cut moves from 66 to 82 with
+    the box. A third free read cannot show it either way: inside the twelve it adds one point; outside them it widens the spread.
+ H6 To CHECK the two it would have to be given the rule (one of theirs). Then it is arithmetic, not a blind read of the rule: forecast, the
+    same numbers to 0.005. It says nothing of which rule is right.
+ H7 The read that could say more than a band: the SAME rule, the reader's own, laid on the copy and on a build's still side by side, the
+    difference given rule by rule. From my own five rules at the seat (q2ends.out), copy against bcbbbe7c: at the left the build reads
+    darker under all five, by 0.047 to 0.105; at the right the difference changes sign with the rule (0.017 darker to 0.041 lighter).
+    Such a read would have to show the difference keeping one sign over all the reader's rules, and greater than its own move from rule
+    to rule. It needs a sheet with a build on it: NOT asked for; the lead's word and the clerk's lot first.
+
+WHAT A WIDER BAND WOULD HAVE TO SHOW
+ H8 It would have to hold all seventeen readings of the copy: left 0.892 to 0.978, right 0.693 to 0.768. That is 0.086 and 0.075 wide.
+ H9 It would have to part a build that differs from the copy from one that does not, by more than the build's own move from rule to rule.
+    By my five rules at the seat: bcbbbe7c's left reads 0.845 to 0.873, which is 0.019 to 0.047 under such a floor, and moves 0.028 with
+    the rule: the gap at its least is smaller than the move. bcbbbe7c's right reads 0.712 to 0.748: inside under all five. The tip's
+    right reads 0.880 to 0.894: 0.112 over the ceiling; the tip's left 0.946 to 0.952: inside.
+ H10 So a wider band would say of bcbbbe7c: the right end inside; the left end under the floor by a margin thinner than the rule's own
+    move. FORECAST if such a band were ever written: left NOT inside, right inside, on bcbbbe7c; I would not call the left by 0.019.
+ H11 And it would have to be read on the build by the rule it was read by on the copy. The page reads the build by the node's outline; the
+    copy holds no node. A band from colour rules laid against an outline's reading carries that gap unmeasured: UNKNOWN how wide.
+WHAT I WOULD PUT TO THE LEAD, on paper: H7's paired read tells more than a third free read or a wider band. Not opened.
