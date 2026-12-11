@@ -786,3 +786,20 @@ Nothing here is mended, named, offered or laid; no mend is opened (the lead's B6
 - STILL NOT READ: why the 20 are counted out; the 30 cells of section 154; why glass.You stands on the quarters'
   turn 195; what tips Donnie's things in the left hand's 8; the hand's balls against Donnie's two things; anything
   after 3 s; a cloth read at any place.
+
+## Brought up to mail 459 (written 4:17 PM MT, Dec 11, 2026, by the clock)
+
+- WHY THE 20 PLACES ARE COUNTED OUT: READ (section 162). Not clear by the game's own firstClear at 20 of 20; the set
+  thing is moved up at 13, flat at 8, with no take asked.
+- THE GAME'S CLEAR PLACES ON THIS TABLE: 41 of the 71. Ten of the 46 places the takes read are not clear (dice 18,
+  20; darts 10, 15; quarters 9, 11, 12, 14, 15; flare 8); section 160's cells for them are of a thing set where the
+  game does not lay it. Mail 458's "keeps all" lists held six of those ten; taken back in Mail 459.
+- AT THE CLEAR PLACES (sections 162, 164): the dice, the darts and the quarters have places where both hands keep
+  the bottle, glass.You and the hold in 10 of 10; the bottle rocket and the flare have none. 23 takes never held
+  at the clear places; in each the thing asked for lay farther from where it lay than in every take held of that
+  thing and hand. Fallen forecasts: V1 (second half), V3, N1, N2, N3.
+- FOUND FAULT, NOT MENDED, by name: the thing asked for moved before its hold with the take never held; it stands
+  at the list's clear places too.
+- STILL NOT READ: what moves the thing asked for before the hold tick at the clear places; which hand the game
+  sends when no hand is asked; the 30 cells of section 154; why glass.You stands on the quarters' turn 195; what
+  tips Donnie's things in the left hand's 8; anything after 3 s; a cloth read at any place.
