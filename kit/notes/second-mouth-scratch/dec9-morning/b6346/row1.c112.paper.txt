@@ -1,0 +1,57 @@
+ROW 1 ON PAPER WITH DRAW c112 AND TWO READS AT REST (c112g, c112h). Read only; no src line; no draw beyond c112.
+Labels: MEASURED (I ran it; command given), STATED (who), UNKNOWN.
+
+THE ROW. Dark px over the tooth tops, bar 0. Base film: 33 dark px in 15 of 132 columns, RED. By the branch's own
+rule (R over 127) all 33 are skin; by the lay's R over 200: lower teeth 5, skin 28 (beside, by name only).
+
+WHAT c112 PRINTED (MEASURED: python3 c112read.py, c112b.py on page_c112.film.log)
+- 396 px (3 px over the outline's top in each of 132 columns): every one lies on a triangle of the head's skin, drawn
+  from its front. None lies on my piece.
+- Groups: A x 774 (5 px, the row's first column); B x 776 to 784 (19 px); C x 898 to 902 (7 px); D x 905 (2 px).
+  B and C are the 26 px of the upper lip's lowest 1 to 3 px at the two ends.
+- Lit share (Lum as lit over Lum with the paint alone): B 0.39, C 0.34, over B 0.52, over C 0.48, middle 0.60.
+- Lamps lit: 10. Only his top lamp (L4, cone 16 degrees, casts a shadow) and his fill (L5, cone 14 degrees) hold him.
+  The fill's cone share at his mouth is 0.00 to 0.04 (his mouth stands 13.4 to 14.5 degrees off its line; soft from
+  7.7 degrees). The top lamp's cosine by the flat normal: B 0.26, C 0.00, middle 0.01.
+
+WHAT THE FILE SAYS AT REST (MEASURED: python3 c112g.py base.film.glb mp.base.ts page_c112.film.log lights.base.ts;
+python3 c112h.py base.film.glb)
+- The file's places at the peak fit the print's middles: mean 0.45 mm, most 0.78 mm.
+- The skin grade for Donnie with its mouth box is whole (share 1.00) on all 396 px: the grade's box does not tell B's
+  shade (my forecast N2 MISSED).
+- The file holds smoothed normals; 0 of 67 shapes hold normal deltas: the normal lit at the peak is the rest one.
+- Smoothed against flat normal: B apart mean 66 degrees (21 to 87), C 41, middle 21.
+- By the smoothed normal: cosine to his top lamp 0.00 on every group; the sky lamps' share B 0.11, C 0.10, over B
+  0.20, over C 0.27, middle 0.29. By the flat one: 0.60, 0.25, 0.27, 0.40, 0.42.
+  The order by the smoothed normal (B and C least, middle most) is the order of the lit shares; the flat one's is not.
+- The smoothed normal's angle with straight up: B 142 degrees, C 145, middle 115: B and C point down.
+- The lip line: 80 skin points. Its file normal stands nearer the skin triangles' own mean than the mean joined with
+  my piece's triangles on 77 of 80 points (upper half 40 of 40); mean 18.2 degrees from the skin's mean (upper half
+  13.7), 88.9 from the joined. So the lip line's normals are the skin's own, not bent by my piece's join.
+  By its letter my forecast H2 ("within 5 degrees on 60 of 80") is not counted and by the means stands MISSED.
+- The upper lip line as a whole: ends point less down than the middle (angle with up: left 79, right 75, middle 102):
+  forecast H3 MISSED. But the lip line points among row 1's px' own least points point down hard: 2724 to 2921
+  (3 points) 147 degrees from up; 3059 to 3306 (5 points) 157; the skin points one ring off 103.
+
+WHAT THE PAPER SAYS
+- B and C (26 px): the head's skin, front faces. They stand in shade because the head's file gives the lip's lowest
+  points smoothed REST normals that point down (142 to 157 degrees from up), and no shape carries a normal delta, so at
+  the laugh's peak the lit normal stays the rest one; the sky lamps then give 0.10 to 0.11 of their light there
+  against 0.29 in the middle, and the fill's cone does not reach his mouth (0.00 to 0.04).
+- Whose: the head's file (its normals, its shapes without normal deltas) and the light (the fill's cone and aim).
+  Not mine. No number of my own file moves B or C.
+- A (5 px) and D (2 px): the row's first and last column; these 7 turn with where my row's ends stand, and the ends'
+  shape is shut by B5393 and B6312 (6).
+
+UNKNOWN
+- What the seat sees: this is the page's close still.
+- The top lamp's shadow on these px: the print gives no shadow term.
+- Whether the game's loader recomputes normals: not read; c112 drew through the game's own loader, and the lit shares
+  follow the file's smoothed normals in order, not in size.
+- The check line of c112g: flat normal, file against print, apart mean 0.5 degrees, most 92.5; how many px stand over
+  5 degrees is not counted.
+- Whether a normal delta on the laugh's shapes, or a wider fill cone, would bring B and C over Lum 70: no trial, no
+  draw; both lie in other builders' files (B6207 (6)).
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the
+box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.

@@ -1,0 +1,15 @@
+c112p: words and forecast, written before the run. A read at rest of the base film's file, no draw, no src line.
+For B6362 (3): where points 1702, 1979 and 1980 stand at rest, to say in one line whether row 13 could turn on them.
+For B6362 (5): the report's hollow keys as built (hollowGain, hollowFloor, oneLight), read from a pushed tool; I first
+read them inline and unpushed (a miss, said in Mail 469).
+FORECAST
+P1. All three points are skin (part 0).
+P2. Point 1702 stands on the left (x under 0) within 8 mm of the left corner 1705.
+P3. Points 1979 and 1980 stand on one side, within 8 mm of a corner; which side I do not forecast.
+P4. By the rest width 1 px of row 13's page is 0.40 to 0.50 mm, so the largest step (0.71 mm) is under 2 px,
+    against row 13's 5.1 px short at the right gap and 8.3 px over on the row.
+P5. The report reads hollowGain 0.3, hollowFloor linear 0.062, 0.018, 0.025 with 241 points raised.
+What the read cannot say: where the three points stand at the peak or at the hold; the rim is the head's builder's
+own measure and is not read here.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the
+box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
