@@ -282,3 +282,14 @@ measured again for this page.
   v 0.189 (line 676), the step's face v 0.192 to 0.196, the shade's middle 0.1968 with half width 0.0012 toward
   the face; the files' most lies on the ring v 0.188, 3.63 and 3.86 mm in from the step's foot. This is road A of
   HEM_TRIAL_BARS.md named by line; no road and no bar is added, no row moves.
+
+## Added 17:25 MT (no row above is taken away)
+
+- The thread's colour at frames 833 and 1500 on ad2d9f1e, both tiers, the right cuff (THREAD_FRAMES_READ.md in
+  thread_read/; a draw of the standing commit, the same draw twice 0 px): by the bars' own measure laid on a band
+  at the box's place from the hem's seen edge, T1 reads 1.409 and 1.429 on rough, 1.416 and 1.416 on film, inside
+  1.37 to 1.61; hue, saturation, red over green and green over blue inside too. The line above "Frames 833 and
+  1500: UNKNOWN" is read by this for the right cuff; the left cuff there stays UNKNOWN.
+- Red beside it: with the band 4 px nearer the hem's edge rough reads 1.337 at frame 400 and 1.359 at 833, under
+  1.37; the measure's own step is 0.020. The tool and the box differ by 0.026 on film at frame 400. No bar is
+  called MET by this read; the lead rules.
