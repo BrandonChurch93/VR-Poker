@@ -1,0 +1,15 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+asked: preset hand.before-draw, tier rough, seed 1987, 1080 x 1080, eye 0,1.25,0.898, aim 0,1.2,-0.859, fov 13.313 degrees; head 3397200 B sha256 11352250144f610e124edf80d7d467fa0c7c9a3961e04367e500fef89bc7a5b3
+the page: address ?mode=capture&tier=rough&w=1080&h=1080&preset=hand.before-draw&seed=1987
+the page's info(): preset hand.before-draw, seed 1987, mode capture, page game-stand-ins, tier rough, game {"startTick":4416,"tick":4476,"autoplay":false,"over":false,"standInSystems":["moves"]}, take null, format {"width":1080,"height":1080}, captions true
+the page's world: preset hand.before-draw, seed 1987, mode capture, tick 4476
+the world's game: {"started":true,"view":"{28 keys}","pending":"{2 keys}","happenings":[],"happeningsBefore":35,"waitingSince":4415,"stepNumber":10,"over":false}
+the world's room: {"lamp":"{13 keys}","fan":"{5 keys}","beads":"{4 keys}","neon":"{5 keys}","radio":"{2 keys}","radioQueue":"{5 keys}","marks":[],"handsWas":"{2 keys}","soundLastAt":"{1 keys}"}
+the men before the draw's hand: {"Donnie":{"action":"idle","lineId":null,"lookAt":"cards","actionSince":4392},"Vince":{"action":"idle","lineId":null,"lookAt":"Donnie","actionSince":4396},"Sal":{"action":"idle","lineId":null,"lookAt":"Donnie","actionSince":4408}}
+the page's own notes (warnings and errors, 0): []
+asks: the head file 1 (/assets/men/sal-head.rough.glb), voice json 38
+after the still: {"infoPreset":"hand.before-draw","worldPreset":"hand.before-draw","tick":1260,"action":"laugh","actionSince":1200,"ticksIntoTheLaugh":60,"lineId":"F1.03","format":{"width":1080,"height":1080},"tier":"rough","sceneTier":"rough","assets":"rough"}
+/dev/shm/mi/b6270/draw/sal_rough_seat6_laugh.png: 1361640 B, sha256 ddee4741992f71d0d2a7a6383a6ec5a390075ec73b8d103eedafb39af1896b8f
+the print: /dev/shm/mi/b6270/draw/sal_rough_seat6_laugh.preset.json
