@@ -1,0 +1,29 @@
+nk1 PAPER. Written 3:59:39 AM MT Dec 11 (clock read). ON PAPER ONLY: nothing made, nothing drawn, no file of the tree touched, no test changed.
+It is ready if the lead ever asks. I do not ask for it to be opened: by its own forecast it turns two green rows red (B6089 (5)).
+
+WHAT IT WOULD BE. One thing changed and named (B2983): teethEndsShade.film taken out of a COPY of bcbbbe7c's fit in /tmp. My own tool fit_mouth.py
+(the key is laid there, lines 1458 to 1475 at bcbbbe7c) run on that copy to a trial film in /tmp, about 8 MB (bcbbbe7c's film is 7,732,964 bytes).
+Then the page's film rows drawn once on it by the runner of the earlier trials. No copy is laid over a test: the page's own log lines say what is asked.
+The trial film is kept in /tmp, carried nowhere, placed nowhere, named to no one, and closed NOT MET by name whatever it reads.
+
+WHAT IT WOULD TURN FROM UNKNOWN TO MEASURED
+ 1 whether my key alone keeps the row's two end columns unlit (row 13's own line: the row as lit on 130 columns now, the outline 132).
+ 2 how bcbbbe7c's own film answers the key at each end, with no other head's film standing in (rows 3 and 6's own lines).
+ 3 what film row 1's 33 dark px read with no key (its own line).
+
+FORECAST, row by row of the 16 film rows. Base is bcbbbe7c's kept draw (8 failed, 8 passed). MEASURED numbers are b6109/t16.cmp.out's; the tip's film,
+which holds no key, stands in where I say so. I reckon no Lum from a gain.
+ row 3, the end bands against the middle (at most 0.84 and 0.72): now 0.827 and 0.701, green. Forecast RED, about the tip's 0.908 and 0.869.
+ row 6, the fall into the corners (at most 0.78 and 0.75): now 0.736 and 0.614, green. Forecast RED, toward the tip's 0.905 and 0.822.
+ row 13: the row as lit on 132 columns of 132; the dark outward 12 and 15 px as now; so 0.075 and 0.094 of a mouth of 159 px, the row 0.830. RED, a hair further.
+ row 12, the ends' height as lit: now 0.756 and 0.805 of the middle, RED. Forecast RED, nearer 1 (the tip's 1.025 and 1.056; how much is the key's: UNKNOWN).
+ row 1, the dark over the tooth tops: now 33 px, RED. Forecast RED; the count not forecast.
+ rows 4, 10, 11, 14, 16 and 2: green now; the key moves no point, so forecast green. Rows 5, 7, 8, 9, 15: RED now, forecast RED.
+ In all: 10 failed, 6 passed. Two green rows turned red: 3 and 6.
+
+DISK AND TIME FORECAST. The c101 draw ran 630 s and took the disk from 3,342 MB to a low of 3,197 MB (MEASURED, c101.page). With 8 MB more for the film:
+a low of about 3,189 MB, over the floor of 3,000; the start over the wrappers' 3,200. Memory now over 7,000 MB. The make's own time: UNKNOWN to me now;
+it is read from the earlier trial's log before any run, and a time goes into a file only from a clock read.
+
+WHAT IT COSTS. Two green readings turned red on a film that is placed nowhere. One draw's time. It closes no row. It cannot be opened without the
+lead's word, and I do not ask for that word; the end bars come first.
