@@ -1,0 +1,26 @@
+row1fall.words.txt, written 9:07:30 AM MT Dec 11 (clock read), before the run.
+SEEN BEFORE THIS FORECAST (said so that it is weighed): the first 7 px of the base's list and the first 4 of the trial's, by a grep cut short; and one line of the trial's log, 'upper row 125 columns, x 781 to 905', read to write the tool.
+
+row1fall, WORDS AND FORECAST, pushed before the run. The second mouth's builder. A read at rest (B6168 (3)): two kept logs,
+no draw, no browser process, nothing made, no test file opened.
+
+WHY: Mail 457's NEXT. My forecast for row 1 on the trial wr07 missed (I wrote 33 to 45 px; it reads 13). A miss of 20 px in
+the wrong direction is worth a read before any more is reckoned from that knob.
+
+WHAT IT READS: the px lists of row 1's dark px (the c102 print) in page_c108.film.log (the base) and page_wr07.film.log (the
+trial), with python3 row1fall.py <base log> <trial log>. No bar moves. Row 1 stays RED on both.
+
+FORECAST
+ Q1. The 20 px that left the count stand in the columns the outline gave up: page x 774 to 780 (the row's left end moved in
+     by 7 columns and row 1 counts only over columns that hold a tooth). At least 17 of the 20.
+ Q2. The 13 px of the trial are all in the base's list, at the same places.
+ Q3. No px came new: 0 only in the trial.
+ Q4. The px in both lists read the same Lum as lit within 3.
+ Q5. So the fall is the row's own columns leaving, not the lip's shade lifting: the px over the tooth tops that stay are as
+     dark as before.
+WEAKNESS: the lists hold the dark px only. Whether the px that left the count are still dark on the picture is not in them:
+if Q1 holds, they are dark px that the row no longer counts, and the reader of the picture still sees them. That is the
+weight of this read: a lower count that is no lighter picture.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
