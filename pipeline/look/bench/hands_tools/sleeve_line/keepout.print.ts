@@ -12,6 +12,8 @@
 //  (c) the hand straight over the grasp with its turn kept, the elbow solved anew: every 1 mm to 400 mm; and the
 //      sum at today's from-over height (twice the thing's half-height and 40 mm, scripted.ts line 397).
 // By start the MOST over the ticks reckoned is printed (what holds through the standing grasp).
+// A start where the hand never holds the thing is reckoned on the last 2 s of its read (set right after the
+// first run stopped itself on such a start, 4 s in, one line printed, nothing counted from it).
 // THE CONTROL (the tool stops otherwise): 41 starts with a run on record, the sum not clear of glass.You on
 // every tick reckoned in 41 of 41.
 // A SUM, NOT A READ OF CLOTH: no cloth is posed; whether the body can make the turn or the lift is NOT READ.
@@ -151,17 +153,19 @@ for (const [order, count] of ORDERS) {
         if (!o || Math.hypot(o.p[0] - p0[0], o.p[1] - p0[1], o.p[2] - p0[2]) > 0.0001) moved.add(k);
       }
       if (holdTick < 0 && world.hands.right.holds === id) holdTick = i;
-      if (holdTick >= 0) {
+      {
         const things = all.filter((o) => at0.has(o.id) && !moved.has(o.id) && !o.flat && o.where === "table" && !bought.has(o.id) && world.hands.left.holds !== o.id && world.hands.right.holds !== o.id).map((o) => ({ id: o.id, x: o.p[0], z: o.p[2], radius: o.radius, top: o.p[1] + o.halfHeight }));
         const w = world.hands.right.wrist;
         const h = all.find((o) => o.id === id);
         snaps.push({ tick: i, p: [w.p[0], w.p[1], w.p[2]], q: [w.q[0], w.q[1], w.q[2], w.q[3]], things, held: h ? [h.p[0], w.p[1], h.p[2]] : [w.p[0], w.p[1], w.p[2]] });
-        if (i >= holdTick + 2 * hz) break;
+        if (holdTick >= 0 && i >= holdTick + 2 * hz) break;
       }
     }
     if (!was) { console.log(`KEEPOUT ${order} ${seed}: no cloth run in ${GLASS} on record${moved.has(GLASS) ? ` (${GLASS} moved)` : ""}; not reckoned`); continue; }
     withRun++;
-    const use = snaps.filter((s, k) => k % 4 === 0 || k === snaps.length - 1);
+    // never held: the last 2 s of the read stand for the hold to the read's end
+    const win = snaps.filter((s) => (holdTick >= 0 ? s.tick >= holdTick : s.tick >= snaps[snaps.length - 1]!.tick - 2 * hz));
+    const use = win.filter((s, k) => k % 4 === 0 || k === win.length - 1);
     let today = Infinity; let caught = true;
     const most = <T,>(xs: (T | null)[], size: (x: T) => number): T | null => (xs.some((x) => x === null) ? null : xs.reduce((a, x) => (size(x!) > size(a!) ? x : a)));
     const got: Got = { lift: [], turn: [], over: [], liftAll: [], turnAll: [], overAll: [] };
@@ -192,7 +196,7 @@ for (const [order, count] of ORDERS) {
     const L = (x: { turn: number; rise: number } | null): string => (x ? `${deg(x.turn)} deg up, the elbow ${mm(x.rise)} mm higher` : "NONE to 90 deg");
     const T = (x: number | null): string => (x === null ? "NONE to 180 deg" : `${deg(x)} deg`);
     const O = (x: number | null): string => (x === null ? "NONE to 400 mm" : `${mm(x)} mm`);
-    console.log(`KEEPOUT ${order} ${seed}: held on tick ${holdTick}; ${use.length} ticks reckoned (${use[0]!.tick} to ${last.tick}); today the sum against ${GLASS} ${mm(today)} mm at the least; the forearm ${mm(a.long)} mm long, ${deg(Math.asin(a.dir[1]))} deg up at the last tick; to 0 mm: (a) ${L(got.lift[0]!)} [all things: ${L(got.liftAll[0]!)}]; (b) ${T(got.turn[0]!)} [all things: ${T(got.turnAll[0]!)}]; (c) ${O(got.over[0]!)} over the grasp [all things: ${O(got.overAll[0]!)}]; to ${mm(BAR_M)} mm: (a) ${L(got.lift[1]!)} [all things: ${L(got.liftAll[1]!)}]; (b) ${T(got.turn[1]!)} [all things: ${T(got.turnAll[1]!)}]; (c) ${O(got.over[1]!)} [all things: ${O(got.overAll[1]!)}]; today's from-over height for this thing ${mm(overAt)} mm, the sum there ${mm(overClear)} mm`);
+    console.log(`KEEPOUT ${order} ${seed}: ${holdTick >= 0 ? `held on tick ${holdTick}` : "NEVER HELD, the last 2 s reckoned"}; ${use.length} ticks reckoned (${use[0]!.tick} to ${last.tick}); today the sum against ${GLASS} ${mm(today)} mm at the least; the forearm ${mm(a.long)} mm long, ${deg(Math.asin(a.dir[1]))} deg up at the last tick; to 0 mm: (a) ${L(got.lift[0]!)} [all things: ${L(got.liftAll[0]!)}]; (b) ${T(got.turn[0]!)} [all things: ${T(got.turnAll[0]!)}]; (c) ${O(got.over[0]!)} over the grasp [all things: ${O(got.overAll[0]!)}]; to ${mm(BAR_M)} mm: (a) ${L(got.lift[1]!)} [all things: ${L(got.liftAll[1]!)}]; (b) ${T(got.turn[1]!)} [all things: ${T(got.turnAll[1]!)}]; (c) ${O(got.over[1]!)} [all things: ${O(got.overAll[1]!)}]; today's from-over height for this thing ${mm(overAt)} mm, the sum there ${mm(overClear)} mm`);
   }
 }
 if (starts !== 50 || withRun !== 41 || caughtAll !== 41) throw new Error(`THE CONTROL FAILED: ${starts} starts, ${withRun} with a cloth run on record, the sum not clear of ${GLASS} on every tick reckoned in ${caughtAll}`);
