@@ -1,0 +1,28 @@
+line10_more2_words.txt -- words and a forecast, written 12:34:21 AM MT, Friday December 11, by /root/vince_head_second, BEFORE the tool exists and
+before any of its numbers is read. On the lead's B6074 (9), going down the table after line 9: LINE 10 (the laugh's opening from the front
+near his left corner against F2's; NOT MET by name, B5881 (5)). A sum by files alone: no make, no draw, no test, no bar, no file of the
+tree written. It rules nothing; line 10 stays NOT MET by name whatever it reads; the form summed is not made and not offered.
+
+WHY THIS ONE. Line 10's prints name these UNKNOWNs (grep of the word in the 14 files of excess/line10* and in /tmp/vh/line10):
+ (a) line10_rim_more.print.txt, line 2: its (2) and (3) "were run with the shares BEFORE that correction; with it they are UNKNOWN" (the
+     correction is line10_rim_sum2.py's: a point whose own fall in jawOpen is under 1 mm at jawOpen 1.0 gets no lift; 16 film and 6 rough
+     points left out).
+ (b) line10_rim_sum.print.txt: not summed: the seat's row, corner_px, the toothpick's rows, any pose but the test's laugh, any look.
+ (c) line10_next.words.txt: whether laugh_corner_out's search counts (66 candidates, read on pair n) hold on the placed film.
+ (a) can be read by files alone with tools already pushed, so it is taken. (b)'s toothpick rows are parked (B5851 (3), B5916 (3)); its look
+ is no number; (c) is a search of 66 candidates whose cost I have not sized: named, not taken now.
+
+THE READ (one tool, line10_rim_more2.py, run once a tier, one process at a time, under the cap): line10_rim_more.py's (2), word for word,
+on the placed pair: the row's own picture in three faces (jawOpen alone at 1.0; C6.07 at tick 14 and the laugh's peak as the page read
+them back in the same weights.jsonl files line10_rim_more.py used), at A 0.0, 3.0 and 4.5 mm; each row printed TWICE: with the form's
+shares as line10_rim_sum.py made them (the old form) and with the corrected shares (line10_rim_sum2.py's one word).
+ CONTROL: each old-form row, as text, must stand in line10_rim_more.print.txt; the tool says found or NOT FOUND for each.
+ (3), the toothpick in the row's laugh, is NOT READ again: the toothpick's rows are parked. RECKONED without a run: the corrected form's
+ points are among the old form's, and the old print has 0 of them within twice the stick's radius; so 0 with the correction too.
+
+FORECAST (written now):
+ H1. The control finds every old-form row (9 a tier, 18).
+ H2. Of the corrected rows at A 3.0 and 4.5 (6 a tier, each with 4 shares, a least opening in mm and its place), at least 5 of 6 on each
+     tier read the same text as the old form's row; where one differs, no share differs by more than 0.005 and no least opening by more
+     than 0.2 mm. (The points left out stand within about 6 mm of a corner with shares under 0.1, by line10_rim_sum2's own list.)
+ H3. In no face and at no A does the least opening read 0.0 mm with the corrected shares (the lips do not meet or cross by this sum).
