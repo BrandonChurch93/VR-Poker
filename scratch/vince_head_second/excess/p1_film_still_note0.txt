@@ -1,0 +1,35 @@
+p1_film_still_note0.txt -- written 1:30:32 AM MT, Friday December 11, by /root/vince_head_second, BEFORE the tool's run. What p1_film_still_read.py changes against p1_seat_still_read.py (the rough's form, pushed and run at 12:52 AM): its first 9 lines of comment are 8 new ones; from 'import' on, the lines below, by diff of the two files as they stand (left: the rough's form from its line 10; right: the film's form from its line 9). Whole lines, none cut. The tool was checked by a capped ast.parse alone; it has not run.
+6,8c6,8
+< GLB = "public/assets/men/vince-head.rough.glb"; SD = "/tmp/vh/foldnormal/draw/placed_rough"; STILL = SD + "/vince_rough_seat_laugh.png"; WJ = SD + "/weights.jsonl"
+< POSE = "/tmp/vh/pw/laugh.rough.json"; CAM = "0,1.25,0.898,-0.859,1.23,0,70"; E = "/tmp/vh/excess/"; NAMES = "/tmp/vh/game/src/faces/names.ts"
+< PAT = {"A": [(-0.125, -0.375), (0.375, -0.125), (-0.375, 0.125), (0.125, 0.375)]}; PAT["B"] = [(dx, -dy) for dx, dy in PAT["A"]]; PAT["middle"] = [(0.0, 0.0)]
+---
+> GLB = "public/assets/men/vince-head.film.glb"; SD = "/tmp/vh/lower4/drawB"; STILL = SD + "/vince_film_seat_laugh.png"; WJ = SD + "/weights.jsonl"
+> POSE = "/tmp/vh/pw/laugh.film.json"; CAM = "0,1.25,0.898,-0.859,1.23,0,70"; E = "/tmp/vh/excess/"; NAMES = "/tmp/vh/game/src/faces/names.ts"
+> PAT = {"A": [(-0.125, -0.375), (0.375, -0.125), (-0.375, 0.125), (0.125, 0.375)]}; PAT["B"] = [(dx, -dy) for dx, dy in PAT["A"]]; PAT["middle"] = [(0.0, 0.0)]; PAT["the 64"] = [((i + 0.5) / 8 - 0.5, (k + 0.5) / 8 - 0.5) for k in range(8) for i in range(8)]
+14c14
+< print("p1_seat_still_read.py | the placed rough %s blob %s | the still %s blob %s | its weights.jsonl blob %s | the pose record %s blob %s" % (GLB, blob(GLB), STILL, blob(STILL), blob(WJ), POSE, blob(POSE)))
+---
+> print("p1_film_still_read.py | the placed film %s blob %s | the still %s blob %s | its weights.jsonl blob %s | the pose record %s blob %s" % (GLB, blob(GLB), STILL, blob(STILL), blob(WJ), POSE, blob(POSE)))
+16a17
+> print("   the 64: the middles of an 8 x 8 grid a px | the game tree's config/showcase.json tiers (samples a px): %s | which tree drew this still and which places its hardware took: UNKNOWN" % ", ".join("%s %s" % (k, v.get("samples")) for k, v in json.load(open("/tmp/vh/game/config/showcase.json"))["tiers"].items() if isinstance(v, dict)))
+19c20
+< A, oa = carry(E + "jaw050_rows_faces.py", ["x", "rough", E + "line10_rim_more.py", E + "line10_rim_sum.py", E + "line10_rims.py", WJ, NAMES])
+---
+> A, oa = carry(E + "jaw050_rows_faces.py", ["x", "film", E + "line10_rim_more.py", E + "line10_rim_sum.py", E + "line10_rims.py", WJ, NAMES])
+74c75
+< for pn in ("middle", "A", "B"):
+---
+> for pn in ("middle", "A", "B", "the 64"):
+80c81
+<     print("== pattern %s (%d place%s a px): places whose NEAREST surface is such a triangle: %d, in %d px (%s) | places such a triangle covers with no depth tested: %d, in %d px | covered but something nearer: %d places: %s" % (pn, n, "" if n == 1 else "s", int(near.sum()), int((near > 0).sum()), ", ".join("%d px with %d" % (int((near == k).sum()), k) for k in range(1, n + 1)), int(covn.sum()), int((covn > 0).sum()), int(covn.sum() - near.sum()), "; ".join("%s %d" % kv for kv in sorted(hid.items())) or "none"))
+---
+>     print("== pattern %s (%d place%s a px): places whose NEAREST surface is such a triangle: %d, in %d px (%s) | places such a triangle covers with no depth tested: %d, in %d px | covered but something nearer: %d places: %s" % (pn, n, "" if n == 1 else "s", int(near.sum()), int((near > 0).sum()), ", ".join("%d px with %d" % (int((near == k).sum()), k) for k in range(1, n + 1) if (near == k).any()), int(covn.sum()), int((covn > 0).sum()), int(covn.sum() - near.sum()), "; ".join("%s %d" % kv for kv in sorted(hid.items())) or "none"))
+81a83
+> c64 = CNT["the 64"]; print("== the 64 summed: places %d = %.2f px of area | px that hold at least one place: %d | px with 32 places or more: %d | px with all 64: %d | the greatest in one px: %d of 64" % (int(c64.sum()), c64.sum() / 64.0, int((c64 > 0).sum()), int((c64 >= 32).sum()), int((c64 == 64).sum()), int(c64.max())))
+87,88c89,90
+< print("Q1, Q2 against the forecast (Q1: 1 to 5 px; Q2: 3 to 9 places): pattern A %d px, %d places | pattern B %d px, %d places | beside, the sum of way2_forecast.print.txt line 61: 166 cells = 6.6 mm2 = 1.5 px by a scale of 0.470 px a mm" % (int((CNT["A"] > 0).sum()), int(CNT["A"].sum()), int((CNT["B"] > 0).sum()), int(CNT["B"].sum())))
+< print("NOT READ: the film (no kept still). Whether the toothpick, the body or anything of the room stands before these px in the still (they are not laid here). No word on how the still reads to the eye. No bar.")
+---
+> print("F2 against the forecast (A and B: 12 to 40 places in 6 to 20 px; the 64: 250 to 700 places): pattern A %d px, %d places | pattern B %d px, %d places | the 64: %d places | beside, the sum of way2_forecast.print.txt (way2.film.out): 879 cells = 35.2 mm2 = 7.6 px by a scale of 0.465 px a mm" % (int((CNT["A"] > 0).sum()), int(CNT["A"].sum()), int((CNT["B"] > 0).sum()), int(CNT["B"].sum()), int(CNT["the 64"].sum())))
+> print("NOT READ: which tree and light's file drew the kept still (its log does not say). Whether the toothpick, the body or anything of the room stands before these px in the still (they are not laid here). The drawer's own places a px. No word on how the still reads to the eye. No bar; P1 stays as it reads.")
