@@ -622,3 +622,12 @@ Nothing here is mended, named, offered or laid; no mend is opened (the lead's B6
   Section 128.
 - FALLEN FORECAST since mail 437: the low-trust half of H3 (section 128).
 - A MISS: Mail 437 asked the lead's word for two reads and held; put right in Mail 438.
+
+## Brought up to mail 440 (written 1:18 PM MT, Dec 11, 2026, by the clock)
+
+- THE WHISKEY BOTTLE, Donnie's glass settled, NOT MENDED. On 1c6baf8b glass.Donnie is tipped at the asking in 0 of
+  the 93 and first tipped after it in 49; in 49 of 49 the table's own row of that step or the one before reads
+  "hit of whiskey_bottle on glass.Donnie", and the bottle is tipped before the glass. So the UNKNOWN of the part
+  above (what tips the glass in the other 45) is closed: the bottle. Whether roll.Donnie.0 was tipped at the asking
+  is still not read. Sections 129, 130.
+- FALLEN FORECASTS since mail 439: K6 by one, and the second half of K5 (section 130).
