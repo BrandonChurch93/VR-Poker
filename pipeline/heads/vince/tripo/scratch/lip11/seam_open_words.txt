@@ -1,0 +1,35 @@
+seam_open_words.txt -- the words of a count by file and by sum, by /root/vince_head_second, written before the tool
+seam_open.py exists; the lead's B6586 (1) and (3), 4:39 PM MT, Friday December 11. No make, no mend, no head file changed.
+
+WHAT IS COUNTED, on each tier of the placed pair (rough b8de1b3f, film 4bcaaff2), through the guard, one run a tier:
+PAIRS AT ONE PLACE: two rows, not one row, whose rest places rounded to 0.000001 m are equal (fit_head.py line 831's rule).
+NEAR PAIRS: two rows under 0.05 mm apart at rest that are not a pair at one place.
+All rows of the head's mesh are paired; the counts are printed for skin with skin apart from the rest.
+For each pair: the largest distance between its two stored moves over the 67 lists (a row not in a list has the move 0),
+and how far it opens (its distance at the pose less its distance at rest) at:
+  LAUGH the laugh's peak, tripo.json fit.openingShape.poses.laugh (jawOpen 0.36);
+  T92   the first mouth's builder's pose file, blob 8351d0ab (tick 92, jawOpen 0.3554, STATED by him as the page's);
+  SMILE tripo.json fit.openingShape.poses.smile;
+  SPEECH each of the head's shapes named viseme_ alone at 1, and of those the one that opens the most pairs.
+  A LIMIT said before the count: the page's own weights for speech I did not find (a search of src/faces for viseme_ and
+  jawOpen finds one line, names.ts 23); a viseme alone at 1 is read, which a lesser weight scales down.
+OPENED: a pair that opens by more than 0.01 mm. Printed: how many, the largest, and where: BY THE LIPS (no more than 15 mm
+at rest from a row of extras.skinBehindTheLips), else BY AN EYE (no more than 45 mm from an eyeball node), else ELSEWHERE.
+WHAT EACH OPENED PAIR READS AS, by a rule of mine on the file (the file stores no source row; RECKONED, not read off a list):
+  both rows at one place bit for bit and one stored normal (to 0.000001): a COPY -- a SEAM'S copy where both stand in the
+  pictures at two picture places; a NO-ROOM copy where just one stands at the parked picture place; else OTHER COPY;
+  otherwise TWO POINTS OF THEIR OWN. Lines 2512 to 2522 give a copy its source's moves; line 2329 its source's normal.
+(3) ON PAPER: the hidden rows (skin rows at the parked picture place), their entries times one entry's bytes; the triangles
+that hold a hidden row and a row in the pictures; the hidden rows that are a corner of such a triangle and their entries.
+
+THE FORECAST, written before any count:
+G1 film, skin with skin, pairs at one place: at least 2,000. Opened at T92: at least 4 and no more than 40; the largest
+   1.744 mm (rows 684 and 14087; read before by pair_part.py at this pose).
+G2 film, skin with skin, pairs at one place opened at LAUGH, T92 or SMILE: none BY THE LIPS.
+G3 film, near pairs, skin with skin, opened at T92: at least 19 and no more than 400; the largest 2.571 mm (rows 1492 and
+   1847); BY THE LIPS no more than 20.
+G4 rough, skin with skin: pairs at one place opened at T92 at least 1 and no more than 10 (rows 1058 and 3500, 0.792 mm);
+   near pairs opened at least 1 and no more than 100.
+G5 no opened pair at one place reads as a SEAM'S copy or a NO-ROOM copy on either tier.
+G6 (3): no triangle holds a hidden row and a row in the pictures, on either tier.
+Cost forecast: under 600 MB and 60 s a tier; root's disk 0 MB (the prints go to /dev/shm).
