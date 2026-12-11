@@ -7432,3 +7432,54 @@ FORECASTS, each with its ground.
 - D4. Under a minute.
 
 A forecast that falls is said as fallen, first in the mail. No mend; no place named; neither owner mailed.
+
+## 170. As found: both dice pushed along together and up 42.0 mm over three ticks, asleep there to 3 s (4:43 PM MT)
+
+AS FOUND. Words and forecasts stood pushed first (section 169, 569a0317). MEASURED: `npx tsx /tmp/fg/lv/cfg/die169.mts` on 1c6baf8b checked out detached, once, read only: exit 0, 2 s, error stream 0 bytes, 32 lines (print /tmp/fg/lv/die169.base.txt); `git status --short` empty after; disk 5,735 MB before; 0 other processes.
+
+FELL, first.
+- D1 FELL: on the first tick the die lies up (tick 34) the nearest other middle is the order's other die (22.4 mm flat), not a thing of Donnie's stack; Donnie's stack things are the next four (67.1 to 69.2 mm flat on that tick, the print's four numbers).
+- D2 FELL: the rise does not come whole between two ticks: up 12.0 mm on tick 34, 18.0 on tick 35, 42.0 on tick 36.
+MET: D0 (the control: the hold tick 43, 63.5 mm, never held), D3 (at 3 s the die lies 42.0 mm up, asleep), D4 (2 s).
+
+THE PRINT, whole:
+
+```
+D the start: the dice at place 11 set, the right hand, seed 1; the die asked for bought.1 at x 0.293, z 0.102 m, its middle 8.0 mm over the felt; the other die bought.1.2 24.0 mm flat from it, its middle 8.0 mm over the felt
+D THE FIRST TICK THE DIE LIES OVER 1 mm UP: tick 34 (9 ticks before the hold tick): up 12.0 mm, flat 37.3 mm from where it lay
+D on the tick before, the five nearest other middles to the die: bought.1.2 22.4 mm flat, its middle 8.0 mm over the felt, table; stack.Donnie.5 70.7 mm flat, its middle 15.0 mm over the felt, table; stack.Donnie.3 70.9 mm flat, its middle 9.0 mm over the felt, table; stack.Donnie.0 72.8 mm flat, its middle 3.0 mm over the felt, table; stack.Donnie.7 73.0 mm flat, its middle 21.0 mm over the felt, table
+D on that tick, the five nearest other middles to the die: bought.1.2 22.4 mm flat, its middle 14.0 mm over the felt, table; stack.Donnie.3 67.1 mm flat, its middle 9.0 mm over the felt, table; stack.Donnie.5 67.3 mm flat, its middle 15.0 mm over the felt, table; stack.Donnie.0 68.2 mm flat, its middle 3.0 mm over the felt, table; stack.Donnie.10 69.2 mm flat, its middle 33.0 mm over the felt, table
+D tick 28: the die flat 0.0 mm, up 0.0 mm, asleep, table, no tipped mark; the other die flat 0.0 mm, up 0.0 mm from where it lay, 24.0 mm flat from the die; the wrist 126.1 mm from the die; the hand holds nothing
+D tick 29: the die flat 3.2 mm, up 0.0 mm, not asleep, table, no tipped mark; the other die flat 0.0 mm, up 0.0 mm from where it lay, 22.4 mm flat from the die; the wrist 115.6 mm from the die; the hand holds nothing
+D tick 30: the die flat 11.9 mm, up 0.0 mm, not asleep, table, no tipped mark; the other die flat 8.7 mm, up 0.0 mm from where it lay, 22.4 mm flat from the die; the wrist 113.2 mm from the die; the hand holds nothing
+D tick 31: the die flat 19.7 mm, up 0.0 mm, not asleep, table, no tipped mark; the other die flat 16.5 mm, up 0.0 mm from where it lay, 22.4 mm flat from the die; the wrist 113.9 mm from the die; the hand holds nothing
+D tick 32: the die flat 26.5 mm, up 0.0 mm, not asleep, table, no tipped mark; the other die flat 23.3 mm, up 0.0 mm from where it lay, 22.4 mm flat from the die; the wrist 116.8 mm from the die; the hand holds nothing
+D tick 33: the die flat 32.4 mm, up 0.0 mm, not asleep, table, no tipped mark; the other die flat 29.2 mm, up 0.0 mm from where it lay, 22.4 mm flat from the die; the wrist 120.7 mm from the die; the hand holds nothing
+D tick 34: the die flat 37.3 mm, up 12.0 mm, not asleep, table, no tipped mark; the other die flat 34.1 mm, up 6.0 mm from where it lay, 22.4 mm flat from the die; the wrist 122.1 mm from the die; the hand holds nothing
+D tick 35: the die flat 41.3 mm, up 18.0 mm, not asleep, table, no tipped mark; the other die flat 38.1 mm, up 6.0 mm from where it lay, 22.4 mm flat from the die; the wrist 124.4 mm from the die; the hand holds nothing
+D tick 36: the die flat 44.3 mm, up 42.0 mm, not asleep, table, no tipped mark; the other die flat 41.1 mm, up 12.0 mm from where it lay, 22.4 mm flat from the die; the wrist 126.9 mm from the die; the hand holds nothing
+D tick 37: the die flat 46.3 mm, up 42.0 mm, not asleep, table, no tipped mark; the other die flat 43.1 mm, up 36.0 mm from where it lay, 22.4 mm flat from the die; the wrist 128.5 mm from the die; the hand holds nothing
+D tick 38: the die flat 47.4 mm, up 42.0 mm, not asleep, table, no tipped mark; the other die flat 44.2 mm, up 42.0 mm from where it lay, 22.4 mm flat from the die; the wrist 129.4 mm from the die; the hand holds nothing
+D tick 39: the die flat 47.6 mm, up 42.0 mm, not asleep, table, no tipped mark; the other die flat 44.4 mm, up 42.0 mm from where it lay, 22.4 mm flat from the die; the wrist 129.6 mm from the die; the hand holds nothing
+D tick 40: the die flat 47.6 mm, up 42.0 mm, not asleep, table, no tipped mark; the other die flat 44.4 mm, up 42.0 mm from where it lay, 22.4 mm flat from the die; the wrist 129.6 mm from the die; the hand holds nothing
+D tick 41: the die flat 47.6 mm, up 42.0 mm, not asleep, table, no tipped mark; the other die flat 44.4 mm, up 42.0 mm from where it lay, 22.4 mm flat from the die; the wrist 129.6 mm from the die; the hand holds nothing
+D tick 42: the die flat 47.6 mm, up 42.0 mm, not asleep, table, no tipped mark; the other die flat 44.4 mm, up 42.0 mm from where it lay, 22.4 mm flat from the die; the wrist 129.6 mm from the die; the hand holds nothing
+D tick 43: the die flat 47.6 mm, up 42.0 mm, not asleep, table, no tipped mark; the other die flat 44.4 mm, up 42.0 mm from where it lay, 22.4 mm flat from the die; the wrist 129.6 mm from the die; the hand holds nothing
+D tick 44: the die flat 47.6 mm, up 42.0 mm, asleep, table, no tipped mark; the other die flat 44.4 mm, up 42.0 mm from where it lay, 22.4 mm flat from the die; the wrist 129.0 mm from the die; the hand holds nothing
+D tick 45: the die flat 47.6 mm, up 42.0 mm, asleep, table, no tipped mark; the other die flat 44.4 mm, up 42.0 mm from where it lay, 22.4 mm flat from the die; the wrist 129.1 mm from the die; the hand holds nothing
+D tick 46: the die flat 47.6 mm, up 42.0 mm, asleep, table, no tipped mark; the other die flat 44.4 mm, up 42.0 mm from where it lay, 22.4 mm flat from the die; the wrist 129.0 mm from the die; the hand holds nothing
+D tick 47: the die flat 47.6 mm, up 42.0 mm, asleep, table, no tipped mark; the other die flat 44.4 mm, up 42.0 mm from where it lay, 22.4 mm flat from the die; the wrist 129.0 mm from the die; the hand holds nothing
+D tick 48: the die flat 47.6 mm, up 42.0 mm, asleep, table, no tipped mark; the other die flat 44.4 mm, up 42.0 mm from where it lay, 22.4 mm flat from the die; the wrist 129.0 mm from the die; the hand holds nothing
+D tick 49: the die flat 47.6 mm, up 42.0 mm, asleep, table, no tipped mark; the other die flat 44.4 mm, up 42.0 mm from where it lay, 22.4 mm flat from the die; the wrist 129.0 mm from the die; the hand holds nothing
+D tick 50: the die flat 47.6 mm, up 42.0 mm, asleep, table, no tipped mark; the other die flat 44.4 mm, up 42.0 mm from where it lay, 22.4 mm flat from the die; the wrist 129.0 mm from the die; the hand holds nothing
+D tick 51: the die flat 47.6 mm, up 42.0 mm, asleep, table, no tipped mark; the other die flat 44.4 mm, up 42.0 mm from where it lay, 22.4 mm flat from the die; the wrist 129.0 mm from the die; the hand holds nothing
+D tick 52: the die flat 47.6 mm, up 42.0 mm, asleep, table, no tipped mark; the other die flat 44.4 mm, up 42.0 mm from where it lay, 22.4 mm flat from the die; the wrist 129.0 mm from the die; the hand holds nothing
+D tick 53: the die flat 47.6 mm, up 42.0 mm, asleep, table, no tipped mark; the other die flat 44.4 mm, up 42.0 mm from where it lay, 22.4 mm flat from the die; the wrist 129.0 mm from the die; the hand holds nothing
+D tick 180: the die flat 47.6 mm, up 42.0 mm, asleep, table, no tipped mark; the other die flat 44.4 mm, up 42.0 mm from where it lay, 22.2 mm flat from the die; the wrist 129.1 mm from the die; the hand holds nothing
+CTRL: THE CONTROL MET: the hold tick 43, the die 63.5 mm from where it lay on the tick before it, never held by 3 s; place66's line: R dice 11 right 1: the hold tick 43; the bottle PUSHED (393.5 mm), TIPPED; glass.You not tipped; the thing asked for 63.5 mm from where it lay; NEVER HELD by 3 s; the hand that went: right; the thing 
+```
+
+WHAT IT SAYS, MEASURED, this one start: from tick 29 the die asked for and the order's other die are pushed along together, 22.4 mm apart; the wrist is 113.2 to 129.6 mm from the die on those ticks and the hand holds nothing. On ticks 34 to 36 the die asked for goes up 12.0, 18.0, 42.0 mm; the other die 6.0, 6.0, 12.0, 36.0, 42.0 mm on ticks 34 to 38. Both then lie 42.0 mm up, asleep from tick 44, on the table by the world's word, to 3 s. The hand never holds either. In the same start place66's print has the whiskey bottle pushed 393.5 mm and tipped.
+STATED, my reading: both dice were pushed up onto something that stands there. WHAT THEY REST ON IS NOT READ: the print gives middles, not outlines (section 171 opens it).
+
+No mend; no place named; neither owner mailed.
