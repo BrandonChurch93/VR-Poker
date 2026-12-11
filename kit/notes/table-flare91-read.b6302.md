@@ -68,3 +68,10 @@ Headset: UNKNOWN. Log: stills/table_builder_twenty/b6318/strip.facts/setright.on
 
 88 files, 1,061 rows: 1 red by name (tests/table.keysend, WON seed 5 K2, the lay's own), 1 expected fail, 1,059 pass.
 The file lines against the group of e6404835: 0 of 88 differ in pass or fail. About 12 min 30 s. Headset: UNKNOWN.
+
+## The group on this tip, MEASURED (B6318 (2)), 3ca00f05129ef3b5e565ac1a47aad04082d4a3e1
+
+9:57:20 to 10:09:52 AM MT (12 min 32 s), clean, nothing beside: 88 files, 1,061 rows: 1 red by name
+(tests/table.keysend, WON seed 5 K2), 1 expected fail, 1,059 pass. As forecast in every number. File lines against
+the group of e6404835: 0 of 88 differ. tests/table.hyp green. Headset: UNKNOWN.
+Log: stills/table_builder_twenty/b6318/group.3ca00f05.log.txt. The trial stays scratch, offered to no one.
