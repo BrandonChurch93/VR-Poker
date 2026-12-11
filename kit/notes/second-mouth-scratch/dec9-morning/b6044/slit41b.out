@@ -1,0 +1,43 @@
+== trialR.film.glb; moves at rest in the head's frame; px read at the middle and 16 places
+the far eye, tick 71, the left box (a px there is 0.37 mm): no move at least 12, at most 18, HOLES 0
+   V3 back: at least 0, at most 1, HOLES 0; piece -> skin 18; SLIT (piece -> a piece face 1 mm or more further back) 51 px, most 27.02 mm; piece -> none 0; skin -> piece 0
+   V4 back with inward: at least 0, at most 0, HOLES 0; piece -> skin 18; SLIT (piece -> a piece face 1 mm or more further back) 22 px, most 27.20 mm; piece -> none 0; skin -> piece 0
+the far eye, tick 71, the right box (a px there is 0.37 mm): no move at least 1, at most 2, HOLES 0
+   V3 back: at least 0, at most 0, HOLES 0; piece -> skin 2; SLIT (piece -> a piece face 1 mm or more further back) 4 px, most 22.38 mm; piece -> none 0; skin -> piece 0
+   V4 back with inward: at least 0, at most 0, HOLES 0; piece -> skin 2; SLIT (piece -> a piece face 1 mm or more further back) 1 px, most 23.01 mm; piece -> none 0; skin -> piece 0
+the far eye, tick 100, the left box (a px there is 0.37 mm): no move at least 8, at most 16, HOLES 0
+   V3 back: at least 0, at most 2, HOLES 0; piece -> skin 16; SLIT (piece -> a piece face 1 mm or more further back) 43 px, most 26.42 mm; piece -> none 0; skin -> piece 0
+   V4 back with inward: at least 0, at most 0, HOLES 0; piece -> skin 16; SLIT (piece -> a piece face 1 mm or more further back) 27 px, most 26.63 mm; piece -> none 0; skin -> piece 0
+the far eye, tick 100, the right box (a px there is 0.37 mm): no move at least 0, at most 1, HOLES 0
+   V3 back: at least 0, at most 0, HOLES 0; piece -> skin 1; SLIT (piece -> a piece face 1 mm or more further back) 6 px, most 22.69 mm; piece -> none 0; skin -> piece 0
+   V4 back with inward: at least 0, at most 0, HOLES 0; piece -> skin 1; SLIT (piece -> a piece face 1 mm or more further back) 2 px, most 22.41 mm; piece -> none 0; skin -> piece 0
+from his face's front, rest, his right corner: no move at least 0, at most 0, HOLES 0
+   V3 back: at least 0, at most 0, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 0 px, most 0.00 mm; piece -> none 0; skin -> piece 0
+   V4 back with inward: at least 0, at most 0, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 0 px, most 0.00 mm; piece -> none 0; skin -> piece 0
+from his face's front, rest, his left corner: no move at least 1, at most 1, HOLES 0
+   V3 back: at least 1, at most 1, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 0 px, most 0.00 mm; piece -> none 0; skin -> piece 0
+   V4 back with inward: at least 1, at most 1, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 4 px, most 41.67 mm; piece -> none 0; skin -> piece 0
+from his face's front, the smile, his right corner: no move at least 1, at most 4, HOLES 0
+   V3 back: at least 0, at most 0, HOLES 0; piece -> skin 4; SLIT (piece -> a piece face 1 mm or more further back) 10 px, most 2.99 mm; piece -> none 0; skin -> piece 0
+   V4 back with inward: at least 0, at most 0, HOLES 0; piece -> skin 4; SLIT (piece -> a piece face 1 mm or more further back) 10 px, most 25.26 mm; piece -> none 0; skin -> piece 0
+from his face's front, the smile, his left corner: no move at least 6, at most 7, HOLES 0
+   V3 back: at least 6, at most 7, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 0 px, most 0.00 mm; piece -> none 0; skin -> piece 0
+   V4 back with inward: at least 6, at most 7, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 15 px, most 24.99 mm; piece -> none 0; skin -> piece 1
+from his face's front, the laugh's peak, his right corner: no move at least 33, at most 44, HOLES 0
+   V3 back: at least 12, at most 21, HOLES 0; piece -> skin 33; SLIT (piece -> a piece face 1 mm or more further back) 111 px, most 3.25 mm; piece -> none 0; skin -> piece 0
+   V4 back with inward: at least 4, at most 7, HOLES 0; piece -> skin 44; SLIT (piece -> a piece face 1 mm or more further back) 18 px, most 24.34 mm; piece -> none 0; skin -> piece 0
+from his face's front, the laugh's peak, his left corner: no move at least 15, at most 24, HOLES 0
+   V3 back: at least 15, at most 24, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 1 px, most 19.65 mm; piece -> none 0; skin -> piece 0
+   V4 back with inward: at least 15, at most 24, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 6 px, most 18.66 mm; piece -> none 0; skin -> piece 0
+from his face's front, the laugh's hold, his right corner: no move at least 6, at most 11, HOLES 0
+   V3 back: at least 0, at most 0, HOLES 0; piece -> skin 11; SLIT (piece -> a piece face 1 mm or more further back) 70 px, most 3.04 mm; piece -> none 0; skin -> piece 0
+   V4 back with inward: at least 0, at most 0, HOLES 0; piece -> skin 11; SLIT (piece -> a piece face 1 mm or more further back) 26 px, most 27.28 mm; piece -> none 0; skin -> piece 0
+from his face's front, the laugh's hold, his left corner: no move at least 0, at most 1, HOLES 0
+   V3 back: at least 0, at most 1, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 1 px, most 22.15 mm; piece -> none 0; skin -> piece 0
+   V4 back with inward: at least 0, at most 1, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 6 px, most 22.90 mm; piece -> none 0; skin -> piece 0
+from his face's front, the widest speech shape (viseme_aa 1.0), his right corner: no move at least 0, at most 0, HOLES 0
+   V3 back: at least 0, at most 0, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 3 px, most 3.21 mm; piece -> none 0; skin -> piece 0
+   V4 back with inward: at least 0, at most 0, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 0 px, most 0.00 mm; piece -> none 0; skin -> piece 0
+from his face's front, the widest speech shape (viseme_aa 1.0), his left corner: no move at least 1, at most 5, HOLES 0
+   V3 back: at least 1, at most 5, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 0 px, most 0.00 mm; piece -> none 0; skin -> piece 0
+   V4 back with inward: at least 3, at most 5, HOLES 0; piece -> skin 0; SLIT (piece -> a piece face 1 mm or more further back) 0 px, most 0.00 mm; piece -> none 0; skin -> piece 3

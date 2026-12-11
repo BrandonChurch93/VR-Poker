@@ -1,0 +1,51 @@
+c41.table, the second mouth's builder, Dec 11, 2026. B6071 (6)(b),(c). BY FILES on the copy in /tmp (eff5cb15, a trial on which nothing is built). No make, no draw, no bar.
+Every count is a forecast by files, said as AT LEAST (px with the middle or 4 of 16 places near) and AT MOST (the middle or 1 of 16). A bar is read by a draw alone.
+The three count names: the old rule on the list and by what the stills draw are NOT READ for any move here (they need a draw's list); the old rule with the box reads middles,
+and the AT MOST print holds every middle of the ends' boxes.
+
+(b) THE LEAST MOVE, at rest in the head's frame, mm for AT LEAST 0 | AT MOST 0 at both ticks 71 and 100 (table41.*.out). HOLES (a line that meets no face) 0 | 0 at each.
+ Fan points alone (12200, 12201, 12202, 12224) to 12 mm: do not do it.
+ Left end, rim rows 12492..12496 (pieces 22266..22272): inward 0.75 | 0.75; back with inward 0.75 | 1.25; up 1.50 | 1.75; back with up 1.75 | 2.00; back 3.00 | 3.25.
+   Outward, down, back with down: not to 12 mm, worse. With fan points 12201, 12202 moved too: the same mm in every direction.
+ Left end, rim rows 12418, 12498 (pieces 22263, 22264): inward 0.50 | 1.00; back with inward 0.75 | 1.00; back 3.00 | not to 12 mm (1 | 1 px on 22264 stay);
+   up, back with up, outward, down, back with down: not to 12 mm. With fan point 12200 moved too: back 2.25 | not to 12 mm; inward the same.
+ Right end, rows 12454, 12177 (piece 22332): inward 0.25 | 0.25; back with inward 0.25 | 0.25; up 0.25 | 0.50; back with up 0.25 | 0.50; back 0.25 | 0.75.
+   Outward, down, back with down: not to 12 mm. With fan point 12224 moved too: up 0.25 | 0.25, the rest the same.
+ All nine rim rows together at the least inward moves (V1: 0.75, 1.00, 0.25 mm), the far eye, both ends' boxes (rows41.out):
+   tick 40: 0 to 0 before and after. Tick 71: left 12 to 18, right 1 to 2 -> 0 to 0. Tick 100: left 8 to 16, right 0 to 1 -> 0 to 0. Tick 125: 0 to 0 before and after. HOLES 0.
+
+WHAT THE HOLE COUNT DID NOT SEE (weld41.out, slit41.out, slit41b.out). The piece hangs on no skin point (0 triangles hold both). Three of the nine rim rows lie ON a skin
+point of the lip's edge at 0.000 mm: 12492 on 1705, 12418 on 2343, 12454 on 2342. A move takes the rim off that edge and the line passes between the two into the bag.
+ SLIT = px with a place where the line met a piece face first and, with the moves, meets a piece face 1 mm or more further back. A new print, no bar.
+ The far eye (a px there is 0.37 mm), ticks 71 | 100, left box + right box; beside it the px the move takes off (piece -> skin):
+   V1 inward (0.75, 1.00, 0.25 mm):            SLIT 16 + 2 | 23 + 3, most 27.20 mm back; takes off 18 + 2 | 16 + 1; at least to at most 0 to 0.
+   V2 as V1, the three rows on a skin point stay: SLIT 4 + 0 | 9 + 0; NOT 0: left 5 to 8 | 3 to 7, right 1 to 2 | 0 to 1; skin -> piece 6 | 5 new.
+   V3 back (3.25, 3.00, 0.75 mm):              SLIT 51 + 4 | 43 + 6, most 27.02 mm; left at most 1 | 2 stay.
+   V4 back with inward (1.25, 1.00, 0.25 mm):  SLIT 22 + 1 | 27 + 2, most 27.20 mm; 0 to 0.
+ So by files every set of rim moves that reaches AT MOST 0 at the far eye opens more SLIT px there than the px it takes off, onto piece faces 22 to 27 mm back.
+ What a draw makes of a SLIT px is UNKNOWN by name.
+
+(c) MY ROWS, V1, by files. From his face's front on MY OWN EYE (600 mm before each corner, px of 0.25 mm; not a row's camera). His right corner; his left corner.
+ pose              | at least to at most, no move -> V1      | SLIT px V1 (most mm back) | V2      | V4
+ rest              | 0 to 0; 1 to 1 -> the same              | 0; 4 (41.71)              | 0; 0    | 0; 4
+ the smile 1.0     | 1 to 4; 6 to 7 -> 0 to 0; 7 to 7        | 10; 15 (24.99)            | 9; 12   | 10; 15
+ the laugh's peak  | 33 to 44; 15 to 24 -> 8 to 12; 15 to 24 | 16; 7 (22.45)             | 3; 0    | 18; 6
+ the laugh's hold  | 6 to 11; 0 to 1 -> 0 to 0; 0 to 1       | 23; 6 (27.28)             | 20; 0   | 26; 6
+ viseme_aa 1.0     | 0 to 0; 1 to 5 -> 0 to 0; 3 to 5        | 0; 0                      | 0; 0    | 0; 0
+ (viseme_aa is the speech shape that moves the rim rows most at weight 1, picked by the tool. V3 from the front: its SLIT counts are mostly the moved rim's own face,
+  most 2.99 to 3.25 mm; my rule does not part the two there, a fault of the rule.)
+ ROW BY ROW, forecast:
+ 1 far dots, film, ticks 71 and 100 (NOT MET 3): the ends' px fall, at least 0 by the two prints. The 18 | 26 SLIT px: if the row's clause (c), the slit, takes them, its
+   limit of 8 px a tick is passed, red; if they join the opening's largest piece no row reads them. Which: UNKNOWN. Ticks 40 and 125: the base's reds stand (clause (b) 9,
+   the slit 22); SLIT px of the moves at those two ticks NOT READ.
+ 2 hold pits, film 38 | 27 and rough 18 on wr2 (NOT MET 2 and 1): at the laugh's hold 23 + 6 SLIT px onto the bag 22 to 27 mm back. Forecast: no fall. A rise: UNKNOWN in
+   number (the page's px size and the bag's Lum there not read).
+ 3 the page's rows at rest (NOT MET 7; "the dark between each end of his upper row and his mouth", "no dark px stands between his lip..."): his right corner 0; his left
+   corner 4 SLIT px of 0.25 mm lie in what they read. Beyond that UNKNOWN.
+ 4 mouth-inside, the laugh, film 0.63 against 0.58 (NOT MET 8): at the peak his right corner falls 33 to 44 -> 8 to 12, his left stays 15 to 24; SLIT 16 + 7. What the
+   row's number does: UNKNOWN.
+ 5 mouth-tone: a move changes no colour. Its read of px at the corners: UNKNOWN.
+ 6 pipeline.mouth.bytes: any move changes the film's bytes, so the sha256 row goes red until the record is written again. That is a number of a row and needs your word.
+ 7 the smile alone: I know no row of mine that holds it alone. His left corner is worse by at least 1 (6 to 7 -> 7 to 7); SLIT 10 + 15.
+ 8 the widest speech shape: his left corner is worse by at least 2 (1 to 5 -> 3 to 5; skin -> piece 3 px); SLIT 0.
+ 9 the notch 19 against 18, the seven loop edges 6.45 mm, the holds' lips row (NOT MET 5, 9, 10): not read against the moves. UNKNOWN.
