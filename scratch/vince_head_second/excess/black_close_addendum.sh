@@ -26,6 +26,8 @@ $(tab)
 IN WORDS, by the rows above and no more: the close stills read as the seat's did (addendum M). On the placed pair's rough the line's px is
 black in few columns or none and no black stands joined over it by more than 1 close px; on the rough of makes 3, 4 and 5 the line's px is black
 in nearly every column and black stands joined over it by the middle heights the rows give, and of the px the brought recipe counts as upper lip
-nearly all are black. Whether that black stands on lip or on skin is UNKNOWN to these marks: I hold no mask of the skin. Nothing is proposed; no
+nearly all are black. On film, kept for makes 1, 2 and 3 alone, the black joined over the line's px stands lower than on the rough of the same
+make (make 3: the row FILM, MAKE 3 against the row ROUGH, MAKE 3; film's one kept still is the bare rest). Why rough carries the black higher
+than film is not read here. Whether that black stands on lip or on skin is UNKNOWN to these marks: I hold no mask of the skin. Nothing is proposed; no
 bar is offered; nothing is placed, named or laid. The fifth make stays CLOSED, NOT MET by name; rough U1 stays NOT MET by name on the placed rough.
 TXT
