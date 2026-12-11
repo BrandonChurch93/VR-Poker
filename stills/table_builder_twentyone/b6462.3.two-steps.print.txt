@@ -1,0 +1,91 @@
+B6462 (3): THE TWO STEPS OVER 60 MM, FROM PRINTS I HOLD AND BY FILE. READ ONLY; NOTHING RUN FOR IT.
+Written 1:15:28 PM MT, Dec 11 2026, by the table's second builder (/root/table_builder_twentyone).
+Every number is from a print of mine MEASURED on Dec 9 or 11 (named at each line); MINE, NOT CAST by the first table.
+Headset: UNKNOWN. Forecast pushed before the prints were opened: b6462.3.two-steps.forecast.paper.txt at d0abb287.
+Nothing changed, built, laid, named or reverted.
+
+MISSES FIRST
+ 1. I forecast "a card or cards of the deck in Sal's left hold as he deals". WRONG. The two items are two of the five
+    cards of Sal's OWN hand of cards (his fan), on the first tick of their way from his left hand DOWN to his row on
+    the felt, the tick his "deal the draw" starts.
+ 2. I forecast the file that places the card as src/scenes/table/handsteps.ts or cards.ts. The placing is in
+    src/scenes/table/draw.ts (carryFan, line 1832; the place at line 1885) with fanWayPose and salFanUp of cards.ts.
+ 3. The row prints I hold are of 81b224a5 and 3eaf5724, not of ab14c7dc itself (src the same by git diff), and the
+    other side's cut-by-cut print is of 34cd2458, not of a97378a6 (said in my mail of 1:12 PM).
+ Held: both steps at tick 31056, 60.5 and 60.1 mm; the hold's step 26.53 mm; the same deal 88 ticks earlier at 30968
+ with the hold at 12.12 mm and the item at 47.93 mm; the step is made of the hand's step and the way's first part.
+
+1. THE TWO STEPS (seed 2)
+ Both rows name the same thing and only the larger item:
+  loosesteps (b5456.a.red.loosesteps.3eaf5724.raw.txt; b5317.4.rows.loosesteps.81b224a5.raw.txt): "over 60 mm by the
+   table 2 (2 card, Sal doing "deal the draw"), its largest step 60.5 mm at tick 31056, card.39".
+  fansteps (b5456.a.red.fansteps.3eaf5724.raw.txt): "over 60 mm by the table 2 (Sal 2, Vince 0, Donnie 0), the largest
+   60.5 mm at tick 31056, card.39, Sal doing "deal the draw"; ... by action: Sal: deal the draw 2".
+ The second item is named by my cut-by-cut print (b5469.3.cut36.line.81b224a5.ticks.txt, line 250), tick 31056:
+   item      slot  step as drawn   the whole way row to hand   the hand's own step on that tick
+   card.39   4     60.52 mm        438.37 mm                   26.53 mm      <- over 60
+   card.10   3     60.14 mm        435.30 mm                   26.53 mm      <- over 60
+   card.38   2     59.80 mm        432.10 mm                   26.53 mm
+   card.40   1     59.45 mm        428.25 mm                   26.53 mm
+   card.5    0     59.06 mm        423.35 mm                   26.53 mm
+ So: step 1 = card.39, tick 31056, 60.52 mm. Step 2 = card.10, tick 31056, 60.14 mm. The other three of his five are
+ within 1 mm under the bar on the same tick. The tick after (31057) their steps are 11.76 to 12.18 mm.
+ The same five cards on the table's own line (b6398.4.cut36.table.34cd2458.ticks.txt, line 249), tick 30968:
+   card.39 47.93, card.10 47.54, card.38 47.18, card.40 46.82, card.5 46.42 mm; ways 457.29 to 472.39 mm; the hand's
+   own step 12.12 mm. None over 60; the rows are green there (0 over 60 mm on a97378a6 and on 34cd2458, my runs).
+
+2. WHAT THE MEN AND THE TABLE WERE DOING ON THAT TICK, ON BOTH CODES
+                              joined code (81b224a5 = ab14c7dc's src)      table's own line (34cd2458)
+ the game, 2 ticks / 1 before cards_swapped Donnie (3) and                  the same two happenings at 30967
+                              draw_turn_started You at 31054               (87 ticks earlier)
+ Sal's step that takes it up  tick 31056                                   tick 30968 (88 earlier)
+ Sal starts                   "deal the draw", variant 0                   "deal the draw", variant 0
+ Sal before it                idle since tick 30708 (348 ticks)            "puff his cigar", variant 2, since 30908
+ Sal's look                   to Donnie, variant 2, STARTS on 31056        to Donnie, variant 1, since 30852
+ his left hold, step on cut   26.53 mm                                     12.12 mm
+ his left hold, step before   13.26 mm                                     0.40 mm
+ his fan's way                salFanUp 1.0000 -> 0.9167 (1 of 12)          the same
+ the way's own part           36.53 mm (card.39)                           39.37 mm (card.39)
+ the card's step as drawn     60.52 mm                                     47.93 mm
+ after it                     Donnie says A5.15 "Three." at 31066          the same at 30979
+ (happenings: fanhap.line.e08ada24.s2.txt, b6398.4c.fanhap.parent.a97378a6.s2.txt; the parent's and 34cd2458's
+ happenings from tick 30470 to 31310 are the same to the byte. Sal: the two cut36 prints, .ticks and .mencuts.)
+ Of the 36 cuts of that night on the joined code 24 are "deal the draw"; on the 23 others of them the hold's step
+ is 5.07 to 14.29 mm (15 of them 11.53 to 11.95); this one alone has 26.53 (b5469.3.cut36.line.81b224a5.mencuts.txt).
+ Vince and Donnie on that tick: the prints say only the game's happenings (Vince's last is his call at 30583 on the
+ joined code, 30496 on the other; Donnie has just taken three cards). Their actions and looks: the prints CANNOT say.
+
+ THE 88th TICK (B6462 (4)) fell out of this read: the game's happening is 87 ticks later (31054 against 30967), and a
+ man's state changes only on a puppet step, every 4th tick (src/scenes/sal/puppet/system.ts:637 "if (T % k !== 0)
+ return;", k = tickHz / puppetStepHz = 60 / 15, config/showcase.json:640 and 642). 30967 is taken up at 30968; 31054
+ at 31056. So the men are 88 ticks later where the game is 87: the laugh's 87 ticks moved the game by one tick against
+ the men's grid of four.
+
+3. BY FILE, WHAT MOVES THE ITEM THERE (ab14c7dc; these table files are the table's own)
+ src/scenes/table/draw.ts:1832 carryFan, called for Sal at 1888 with salFanUp(world.men.Sal, frame.tick):
+   1885  place = shares >= 1 ? inHand : fanWayPose(lying(t), { p: inHand.p, ... }, shares[i], holdL.p, ...)
+ src/scenes/table/cards.ts:995-1002 fanWayPose: p = row + (inHand - row) * share. "inHand" is the card's place in his
+   left hold AS THE HOLD IS ON THIS TICK (draw.ts: "its place is still on the line to his hand of this tick").
+ src/scenes/table/cards.ts:1286 salFanUp, 881 FAN_WAY_TICKS = 12, 807 salLaysCardsDown: on the tick his action that
+   lays the fan down starts, the share goes from 1 to 11/12.
+ So on the cut the card goes, in ONE drawn tick: from where the hand had it a tick ago, to 11/12 of the way up from
+ the row to where the hand has it NOW. That is the hand's own step of that tick (26.53 mm; the men's pose, written by
+ the men's system on its puppet step and drawn by the man's body) and 1/12 of the way (36.53 mm) laid together:
+ 60.52 mm. With a hand's step of 12.12 mm and a way's part of 39.37 mm the same line gives 47.93 mm.
+ The way's part alone is under 40 mm on both codes. What takes it over 60 is the size of Sal's left hand's step on
+ the very puppet step his deal starts: 26.53 mm on that step against 5.07 to 14.29 mm on the 23 other deals.
+
+4. WHAT THE PRINTS CANNOT SAY
+ a. WHY his left hand steps 26.53 mm on that step. The prints show three things different from the other side: he
+    comes from idle, not from a puff; his look to Donnie (variant 2) starts on the same step; his hand was already
+    going 13.26 mm on the step before (26.53 is twice 13.26 to the print's two places: what that means, NOT READ).
+    Which of these makes the 26.53 mm: UNKNOWN.
+ b. What Vince and Donnie were doing (action, look) on tick 31056 / 30968.
+ THE ONE READ that would say both, NOT RUN, not run without the lead's word: an untracked probe on ab14c7dc, seed 2,
+ the world stepped to tick 31056 (and on a97378a6 to 30968), printing for ticks cut-8 to cut each man's action,
+ variant, since and look, and Sal's left hold's step on the cut posed four ways: as it is; with his look kept as on
+ the step before; with his action kept idle; with both kept. About 40 s a code (the body is built).
+
+WHAT THIS DOES NOT SAY: that the bar or either code is wrong; whose the mend is; anything of a seed other than 2.
+The step of a card laid down on the tick a hand steps far is in the table's draw (draw.ts:1885) on BOTH codes; the
+joined night only brings Sal's deal onto a step where his hand goes 26.53 mm.
