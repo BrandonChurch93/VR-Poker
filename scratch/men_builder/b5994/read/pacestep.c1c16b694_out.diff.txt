@@ -1,0 +1,48 @@
+diff --git a/config/showcase.json b/config/showcase.json
+index 2e2334c3e..f680c11a1 100644
+--- a/config/showcase.json
++++ b/config/showcase.json
+@@ -867,10 +867,10 @@
+       "headSeconds": 0.5,
+       "shoulderDelaySeconds": 0.25,
+       "shoulderSeconds": 0.9,
+-      "headShare": 0.6,
++      "headShare": 0.8,
+       "neckShare": 0.4,
+       "eyeComfortDegrees": {
+-        "yaw": 22,
++        "yaw": 10,
+         "up": 14,
+         "down": 18
+       },
+diff --git a/src/faces/live.ts b/src/faces/live.ts
+index 66951b306..ff0a12e7f 100644
+--- a/src/faces/live.ts
++++ b/src/faces/live.ts
+@@ -423,14 +423,6 @@ const headShareOf = (g: number, comfort: number, max: number, share: number): nu
+   return Math.sign(g) * Math.min(max, Math.max(share * mag, mag - comfort));
+ };
+ 
+-/**
+- * B3271 (2)(a): m134 (0.80 headShare, 10 deg eyeComfortDegrees.yaw) was Donnie's sheet looking at You;
+- * Sal and Vince keep config faces.live.headShare (0.60) and eyeComfortDegrees.yaw (22) for non-You looks.
+- */
+-export const HEAD_SHARE_BY_MAN: Partial<Record<ManName, { headShare: number; eyeComfortYawDeg: number }>> = {
+-  Donnie: { headShare: 0.8, eyeComfortYawDeg: 10 },
+-};
+-
+ /**
+  * B3234 (3) & B3278 (1): When a seated man holds his look directly on the player ("You"),
+  * turning the head the full remaining yaw (headShare = 1.0, eyeComfortYaw = 0 deg) eliminates
+@@ -615,9 +607,8 @@ export const lookAtTick = (
+   };
+   const bodyDownPitch = Math.atan2(-seat.forward[1], Math.hypot(seat.forward[0], seat.forward[2]));
+   const maxHeadDown = Math.min(L.headMaxDegrees.down * RAD, Math.max(0, MAX_DOWN_HEAD_PITCH_DEG * RAD - bodyDownPitch));
+-  const manShare = HEAD_SHARE_BY_MAN[man];
+-  const baseHeadShare = manShare ? manShare.headShare : L.headShare;
+-  const baseComfortYaw = (manShare ? manShare.eyeComfortYawDeg : L.eyeComfortDegrees.yaw) * RAD;
++  const baseHeadShare = L.headShare;
++  const baseComfortYaw = L.eyeComfortDegrees.yaw * RAD;
+   const headPitchShare = baseHeadShare;
+   // B3234 (3) & B3278 (1): Smooth spatial blend in [0, 1] around the player's eye point
+   // ([0, eyeHeightM, tableR + 0.30]). Continuous in BOTH directions (looking to AND away
