@@ -1,0 +1,75 @@
+HEAD e6404835724c1bbcf7d33484a4afe7405f978216 changes before the probe was laid: 0
+START 6:43:53 AM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_keysb.test.ts > ZZ way A cost > seed 3
+ZZA seed 3: a place kept first on tick 101162 (-83.0, -459.5); kept last (-83.0, -459.5), 0.0 mm from the first, changed on 0 ticks; the way seen begun on tick 101192; stepKeysTaken called 72 times, 28 with a place kept (ticks 101164 to 101191)
+ZZA seed 3: stepKeysTaken on the ticks with a place kept: count 28, sum 1.658 ms, median 0.010 ms, largest 1.114 ms
+ZZA seed 3: of those ticks, stepKeysTaken over 0.3 ms on 1 (101191); the last such tick with a place kept 101191
+ZZA seed 3: the table's step on those ticks: count 28, sum 6.905 ms, median 0.191 ms, largest 1.350 ms (tick 101191)
+ZZA seed 3: the table's step on the 60 ticks before: count 60, sum 6.066 ms, median 0.059 ms, largest 2.299 ms
+ZZA seed 3: the table's step over the whole read: count 101592, sum 11819.243 ms, median 0.057 ms, largest 13.821 ms
+ZZA seed 3: at tick 101592, 400 ticks after the way was seen begun, the keys lie at (-82.98, -459.51) mm, owner Sal, where table, path false. Headset: UNKNOWN.
+
+stdout | tests/zz_keysb.test.ts > ZZ way A cost > seed 7
+ZZA seed 7: a place kept first on tick 72516 (-83.0, -459.5); kept last (-83.0, -459.5), 0.0 mm from the first, changed on 0 ticks; the way seen begun on tick 72544; stepKeysTaken called 72 times, 28 with a place kept (ticks 72516 to 72543)
+ZZA seed 7: stepKeysTaken on the ticks with a place kept: count 28, sum 1.129 ms, median 0.004 ms, largest 1.006 ms
+ZZA seed 7: of those ticks, stepKeysTaken over 0.3 ms on 1 (72543); the last such tick with a place kept 72543
+ZZA seed 7: the table's step on those ticks: count 28, sum 5.111 ms, median 0.142 ms, largest 1.206 ms (tick 72543)
+ZZA seed 7: the table's step on the 60 ticks before: count 60, sum 5.732 ms, median 0.058 ms, largest 2.028 ms
+ZZA seed 7: the table's step over the whole read: count 72944, sum 7816.643 ms, median 0.056 ms, largest 7.206 ms
+ZZA seed 7: at tick 72944, 400 ticks after the way was seen begun, the keys lie at (-82.98, -459.51) mm, owner Sal, where table, path false. Headset: UNKNOWN.
+
+stdout | tests/zz_keysb.test.ts > ZZ way A cost > seed 11
+ZZA seed 11: a place kept first on tick 39782 (-83.0, -459.5); kept last (-83.0, -459.5), 0.0 mm from the first, changed on 0 ticks; the way seen begun on tick 39834; stepKeysTaken called 28 times, 10 with a place kept (ticks 39824 to 39833)
+ZZA seed 11: stepKeysTaken on the ticks with a place kept: count 10, sum 0.729 ms, median 0.005 ms, largest 0.673 ms
+ZZA seed 11: of those ticks, stepKeysTaken over 0.3 ms on 1 (39833); the last such tick with a place kept 39833
+ZZA seed 11: the table's step on those ticks: count 10, sum 2.421 ms, median 0.210 ms, largest 0.830 ms (tick 39833)
+ZZA seed 11: the table's step on the 60 ticks before: count 60, sum 8.179 ms, median 0.119 ms, largest 1.442 ms
+ZZA seed 11: the table's step over the whole read: count 40234, sum 3922.008 ms, median 0.053 ms, largest 9.676 ms
+ZZA seed 11: at tick 40234, 400 ticks after the way was seen begun, the keys lie at (-82.98, -459.51) mm, owner Sal, where table, path false. Headset: UNKNOWN.
+
+stdout | tests/zz_keysb.test.ts > ZZ way A cost > seed 12
+ZZA seed 12: a place kept first on tick 64887 (-83.0, -459.5); kept last (-83.0, -459.5), 0.0 mm from the first, changed on 0 ticks; the way seen begun on tick 64916; stepKeysTaken called 72 times, 28 with a place kept (ticks 64888 to 64915)
+ZZA seed 12: stepKeysTaken on the ticks with a place kept: count 28, sum 0.895 ms, median 0.004 ms, largest 0.774 ms
+ZZA seed 12: of those ticks, stepKeysTaken over 0.3 ms on 1 (64915); the last such tick with a place kept 64915
+ZZA seed 12: the table's step on those ticks: count 28, sum 5.022 ms, median 0.149 ms, largest 0.973 ms (tick 64915)
+ZZA seed 12: the table's step on the 60 ticks before: count 60, sum 5.347 ms, median 0.060 ms, largest 1.511 ms
+ZZA seed 12: the table's step over the whole read: count 65316, sum 7382.623 ms, median 0.060 ms, largest 26.826 ms
+ZZA seed 12: at tick 65316, 400 ticks after the way was seen begun, the keys lie at (-82.98, -459.51) mm, owner Sal, where table, path false. Headset: UNKNOWN.
+
+stdout | tests/zz_keysb.test.ts > ZZ way A cost > seed 13
+ZZA seed 13: a place kept first on tick 52750 (-83.0, -459.5); kept last (-83.0, -459.5), 0.0 mm from the first, changed on 0 ticks; the way seen begun on tick 52780; stepKeysTaken called 72 times, 28 with a place kept (ticks 52752 to 52779)
+ZZA seed 13: stepKeysTaken on the ticks with a place kept: count 28, sum 1.003 ms, median 0.004 ms, largest 0.882 ms
+ZZA seed 13: of those ticks, stepKeysTaken over 0.3 ms on 1 (52779); the last such tick with a place kept 52779
+ZZA seed 13: the table's step on those ticks: count 28, sum 6.101 ms, median 0.170 ms, largest 1.681 ms (tick 52779)
+ZZA seed 13: the table's step on the 60 ticks before: count 60, sum 5.485 ms, median 0.059 ms, largest 1.651 ms
+ZZA seed 13: the table's step over the whole read: count 53180, sum 5494.436 ms, median 0.054 ms, largest 4.748 ms
+ZZA seed 13: at tick 53180, 400 ticks after the way was seen begun, the keys lie at (-82.98, -459.51) mm, owner Sal, where table, path false. Headset: UNKNOWN.
+
+stdout | tests/zz_keysb.test.ts > ZZ way A cost > seed 14
+ZZA seed 14: a place kept first on tick 29431 (-83.0, -459.5); kept last (-83.0, -459.5), 0.0 mm from the first, changed on 0 ticks; the way seen begun on tick 29482; stepKeysTaken called 28 times, 10 with a place kept (ticks 29472 to 29481)
+ZZA seed 14: stepKeysTaken on the ticks with a place kept: count 10, sum 0.727 ms, median 0.005 ms, largest 0.675 ms
+ZZA seed 14: of those ticks, stepKeysTaken over 0.3 ms on 1 (29481); the last such tick with a place kept 29481
+ZZA seed 14: the table's step on those ticks: count 10, sum 2.258 ms, median 0.144 ms, largest 0.884 ms (tick 29481)
+ZZA seed 14: the table's step on the 60 ticks before: count 60, sum 7.457 ms, median 0.108 ms, largest 1.521 ms
+ZZA seed 14: the table's step over the whole read: count 29882, sum 2857.935 ms, median 0.052 ms, largest 3.730 ms
+ZZA seed 14: at tick 29882, 400 ticks after the way was seen begun, the keys lie at (-82.98, -459.51) mm, owner Sal, where table, path false. Headset: UNKNOWN.
+
+ ✓ |unit| tests/zz_keysb.test.ts (6 tests) 78038ms
+     ✓ seed 3  23789ms
+     ✓ seed 7  15683ms
+     ✓ seed 11  7956ms
+     ✓ seed 12  14173ms
+     ✓ seed 13  10681ms
+     ✓ seed 14  5754ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  13:43:54
+   Duration  80.39s (transform 1.71s, setup 0ms, import 2.17s, tests 78.04s, environment 0ms)
+
+EXIT 0 END 6:45:14 AM disk 2314 MB
+Headset: UNKNOWN
+after: status 0
