@@ -685,3 +685,14 @@ Nothing here is mended, named, offered or laid; no mend is opened (the lead's B6
   elsewhere; roll.Donnie.0 at the asking on all of 1c6baf8b's 93 (the Donnie row reads it not tipped at the asking in
   its six starts).
 - FALLEN FORECASTS since mail 443: none (Q1 to Q5 met, section 140).
+
+## Brought up to mail 445 (written 2:21 PM MT, Dec 11, 2026, by the clock)
+
+- THE PLACE, by bearing, on 1c6baf8b. The bottle stands today 60 degrees (the quarters) and 75 degrees (the flare)
+  off the line from the thing asked for to the hand's rest place, on the hand's side. Out of the hand at today's
+  distance in every start on 7 of 24 turns for the quarters (135 to 225) and on 1 for the flare (195); on the
+  wrist's own step it wants 487.0 mm and 438.2 mm. Sections 141, 142. A measure for the lead's ruling, not a bar and
+  not a place to serve to: what else stands on a turn is not asked.
+- STILL NOT READ: the left hand; the three other things; the hand's way with the thing served elsewhere;
+  roll.Donnie.0 at the asking on all of 1c6baf8b's 93.
+- FALLEN FORECASTS since mail 444: S3 for the flare (section 142).
