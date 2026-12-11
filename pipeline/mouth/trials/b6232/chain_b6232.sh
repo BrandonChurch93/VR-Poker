@@ -33,6 +33,23 @@ for f in J["testResults"]:
         for m in a.get("failureMessages") or []: print("      " + m.split("\n")[0][:300])
 PY
   grep -h "MEASURED B3212" $O/$T.log | cut -c1-400; stand;;
+built) cd $C; F=public/assets/men/sal-head.film.glb; B=/dev/shm/mi/b6203/built.film.glb; [ "$(git rev-parse HEAD)" = "$TIP" ] || { echo "STOPPED: the clone is not on the tip"; exit 2; }; [ -e $O/built/$T.json ] && { echo "STOPPED: that reading is there already; ONE"; exit 6; }
+  # B6232 (3), WORDS_b6232_3.md pushed first: the same file alone, once, with the scratch refit laid in the clone's film file, then the film file put back.
+  for f in $FILES; do [ "$(git hash-object $f)" = "$(git rev-parse $TIP:$f)" ] || { echo "STOPPED: $f is not the tip's blob"; exit 4; }; done
+  [ "$(sha $B)" = "6890be1a1ab7a009a12c2f06dfb4380b537849c9f290b550a76076806fda5223" ] || { echo "STOPPED: the scratch refit is not 6890be1a"; exit 4; }; [ -z "$(git status --short | grep -v "^?? $P\$")" ] || { echo "STOPPED: the clone is not as it stands"; exit 2; }
+  mkdir -p $O/built; cp $B $F; stand; chk "the ONE reading of $T with the scratch refit laid"; t0=$(date +%s)
+  npx vitest run tests/$T.test.ts --reporter=json --outputFile=$O/built/$T.json > $O/built/$T.log 2>&1; echo $? > $O/built/$T.exit; echo "$T (the refit laid): exit $(cat $O/built/$T.exit), $(( $(date +%s) - t0 )) s"
+  python3 -W ignore - $O/built/$T.json <<'PY'
+import sys, json, datetime
+J = json.load(open(sys.argv[1]))
+for f in J["testResults"]:
+    mt = lambda ms: (datetime.datetime.utcfromtimestamp(ms / 1000) - datetime.timedelta(hours=7)).strftime("%-I:%M:%S %p")
+    print(f"   the file ran {mt(f['startTime'])} to {mt(f['endTime'])} MT; rows {len(f['assertionResults'])}")
+    for a in f["assertionResults"]:
+        print(f"   {a['status']}: {a['fullName'][:200]}")
+        for m in a.get("failureMessages") or []: print("      " + m.split("\n")[0][:300])
+PY
+  git checkout -q -- $F; echo "the film file put back"; stand;;
 back) cd $C; for f in $FILES; do rm -f $f; done; rmdir -p public/audio/opus/voice public/audio/mp3/voice 2>/dev/null; git checkout -q --detach $BACK; stand;;
 *) echo "no such stage"; exit 1;;
 esac

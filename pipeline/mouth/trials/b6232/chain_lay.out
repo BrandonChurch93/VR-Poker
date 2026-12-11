@@ -1,0 +1,10 @@
+6:58:09 AM before the lay of the four sound files: root 779 MB, /dev/shm 2624 MB, load 0.00, memory 5419 MB
+laid: public/audio/opus/voice/F1.03.ogg, 75714 B, git blob 40f897b52afd624822108dfe01d22c38b2fa09bb (the tip's: the same), sha256 23f4120e11c71c20
+laid: public/audio/opus/voice/F1.03.json, 9388 B, git blob a57cbff96fa0b106a55bdab6a6e845b6ff68b27e (the tip's: the same), sha256 883283b6f42116b8
+laid: public/audio/mp3/voice/F1.03.mp3, 71636 B, git blob 58cfd1f0ae2cc71ae7a0da4324eae68c23dc1789 (the tip's: the same), sha256 c68a5b7a9c5a9dc0
+laid: public/audio/mp3/voice/F1.03.json, 9388 B, git blob a57cbff96fa0b106a55bdab6a6e845b6ff68b27e (the tip's: the same), sha256 883283b6f42116b8
+(W1) laid 4 files, 166126 B together; each the tip's blob: 4 of 4
+the clone: HEAD 0743e0b4; status [?? pipeline/mouth/proofb29.mjs ]
+   rough head 3397200 B, sha256 b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54; film head 5451236 B, sha256 a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351
+   files on disk under public/audio: 5, 3888332 B; the list's blob 48219cb8 (the tip's 48219cb8)
+6:58:10 AM the end of stage lay: root 779 MB, /dev/shm 2624 MB

@@ -1,0 +1,12 @@
+the clone: HEAD 0743e0b4; status [?? pipeline/mouth/proofb29.mjs ]
+   rough head 3397200 B, sha256 b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54; film head 5451236 B, sha256 a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351
+   files on disk under public/audio: 5, 3888332 B; the list's blob 48219cb8 (the tip's 48219cb8)
+6:58:18 AM before the ONE reading of faces.sal-smile-teeth-band: root 779 MB, /dev/shm 2624 MB, load 0.00, memory 5420 MB
+faces.sal-smile-teeth-band: exit 0, 109 s
+<stdin>:4: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+   the file ran 6:58:22 AM to 7:00:07 AM MT; rows 1
+   passed: B3212 (3) / m126: Sal smile Kind A upper-teeth band & opening share (640x480 @ 13.3 deg, both tiers) keeps upper-teeth band >= 0.071 of pupils' distance and >= 0.275 of mouth opening on rough and film
+the clone: HEAD 0743e0b4; status [?? pipeline/mouth/proofb29.mjs ]
+   rough head 3397200 B, sha256 b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54; film head 5451236 B, sha256 a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351
+   files on disk under public/audio: 5, 3888332 B; the list's blob 48219cb8 (the tip's 48219cb8)
+7:00:07 AM the end of stage read: root 779 MB, /dev/shm 2619 MB
