@@ -10,3 +10,6 @@ tool's own file untouched) on ONE kept still at frame 400, (A) film 400 left, re
 is made, no draw. I do NOT run it on (B): that still is frame 833, which is not opened (B6208 (3)).
 FORECAST for (A): the first step keeps 190 or more of 215 columns; the columns' spread about their curve is under
 1.5 px; after the second round 40 or fewer columns ask a lag and none stands at the 6 px bound.
+
+SECOND FORECAST, 06:15 MT, before one sum on the prints already held (no run): of the still (C)'s columns that stand at
+the 6 px bound in the second round, 25 or more lie in the last third of the columns, where the copy's lay moved +0.45 px.
