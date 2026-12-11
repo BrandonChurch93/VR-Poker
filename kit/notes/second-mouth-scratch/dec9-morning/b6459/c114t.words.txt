@@ -1,0 +1,9 @@
+c114t.words.txt -- written 1:06:03 PM MT Dec 11 (clock read), before the run of c114t.py. B6459 (3): one table on paper from the kept logs alone, at turns of 40, 38, 36, 35, 34 and 32: row 7 by my three ways, row 12 right by the count's stand-in, row 3 left by the three ways. No draw, no make, no number moved. The turns are places on a table; I name none for placing.
+ONE WORD OF THE ORDER READ AGAINST MY COPY OF THE TEST: B6459 (3) says "row 3 left at 0.84 or over". My copy of the page test (mp.base.ts line 798) reads row 3 green when left is at 0.84 or UNDER (left <= END_LIGHT_LEFT_BAR). The table judges by the test's rule and I say so in the mail.
+FORECAST, before the run (what I know: c114r.out's lines at 40, 35 and 30):
+T1. Row 7 stands inside its bar by every way at 32, 34 and 35; outside by every way at 38 and 40; at 36 not by every way.
+T2. Row 12 right's stand-in stands over 0.637 by every way at 34, 35, 36, 38 and 40; at 32 at least one way stands at or under 0.637.
+T3. Row 3 left stands at 0.84 or under by every way at all six turns.
+T4. So the turns that hold all three by every way are 34 and 35, and their least edge is under 0.01 on row 7 or on row 12 right.
+One check of letters (py_compile) is run on the tool before this push.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
