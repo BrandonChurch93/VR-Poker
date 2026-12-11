@@ -639,7 +639,9 @@ reach it. The groups are the table's first holding.
 In the head's shape 68 of the 99 are red on both tiers. The kinds
 of the shape where one tier passes: the rough's lids at the laugh's
 peak 4 (film passes), film's eyes at the copy's size 3 (rough
-passes), film's upper lids at the look down 2, and one row each of
-nine other kinds. The page's 20 are the body's one draw on rough
+passes), film's upper lids at the look down 2, the lower lids 2
+(one each way), and one row each of six other kinds (my sum: 17,
+the table's 9 and 8; "nine other kinds" stood here for one commit
+and was wrong). The page's 20 are the body's one draw on rough
 (above): the bar's reach, not the head. Of the lower lids' 22, two
 have a passing twin (one each way); 20 are red on both tiers.
