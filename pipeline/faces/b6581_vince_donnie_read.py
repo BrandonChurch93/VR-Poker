@@ -31,12 +31,12 @@ def make_vince_rest_8x_crop(f2_arr: np.ndarray, out_path: Path):
     with px row numbers (y) at the side and pupil column x tick. Goes to no reader."""
     scale = 8
     crops = [
-        ("Vince F2 rest — Viewer Left (x=515)",  515, 368, 412, 515 - 32, 515 + 33),
-        ("Vince F2 rest — Viewer Right (x=682)", 682, 366, 410, 682 - 32, 682 + 33),
+        ("Vince F2 rest - Viewer Left (x=515, 8x)",  515, 368, 412, 515 - 32, 515 + 33),
+        ("Vince F2 rest - Viewer Right (x=682, 8x)", 682, 366, 410, 682 - 32, 682 + 33),
     ]
-    pad_left = 72
+    pad_left = 104
     pad_top = 34
-    pad_bot = 20
+    pad_bot = 24
     gap = 36
     w_each = (65) * scale + pad_left + 16
     h_each = (45) * scale + pad_top + pad_bot
@@ -51,17 +51,19 @@ def make_vince_rest_8x_crop(f2_arr: np.ndarray, out_path: Path):
         )
         canvas.paste(im_big, (ox + pad_left, pad_top))
         draw.text((ox + 10, 10), title, fill=(240, 240, 240))
-        # Mark pupil column x at top and bottom (outside the eye pixels so image stays clean)
         px_col_x = ox + pad_left + (cx - x0) * scale + scale // 2
         draw.line([(px_col_x, pad_top - 8), (px_col_x, pad_top - 1)], fill=(255, 220, 80), width=2)
         draw.line([(px_col_x, pad_top + im_big.height + 1), (px_col_x, pad_top + im_big.height + 8)], fill=(255, 220, 80), width=2)
-        draw.text((px_col_x - 16, pad_top + im_big.height + 8), f"x={cx}", fill=(255, 220, 80))
-        # Number every px row y at the left side with a tick
+        draw.text((px_col_x - 16, pad_top + im_big.height + 9), f"x={cx}", fill=(255, 220, 80))
         for yi, y in enumerate(range(y0, y1 + 1)):
-            yy = pad_top + yi * scale + 1
-            col = (255, 255, 160) if (y % 5 == 0) else (195, 195, 195)
-            draw.text((ox + 8, yy - 1), f"y={y}", fill=col)
-            draw.line([(ox + pad_left - 6, yy + 3), (ox + pad_left - 1, yy + 3)], fill=col, width=1)
+            yc = pad_top + yi * scale + scale // 2
+            col = (255, 240, 120) if (y % 5 == 0) else (200, 200, 200)
+            if y % 2 == 0:
+                draw.text((ox + 52, yc - 5), f"{y}", fill=col)
+                draw.line([(ox + 76, yc), (ox + pad_left - 2, yc)], fill=col, width=1)
+            else:
+                draw.text((ox + 10, yc - 5), f"{y}", fill=col)
+                draw.line([(ox + 34, yc), (ox + pad_left - 2, yc)], fill=(120, 120, 120), width=1)
     canvas.save(out_path)
 
 def main():
