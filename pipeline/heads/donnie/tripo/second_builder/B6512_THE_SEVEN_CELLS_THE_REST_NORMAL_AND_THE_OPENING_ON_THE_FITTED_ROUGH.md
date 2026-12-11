@@ -466,3 +466,31 @@ not judged 1 (C4).
   sha256 is the join's own film's db9ba1f1 (MEASURED today in the
   join's tree at 0743e0b4e). Whether the join was meant to take
   them: not mine to say; nothing is placed or offered here.
+
+## Rows that lean on the three commits' moves (2:47 PM MT, by file, no run)
+
+MEASURED by reading shapes.test.mjs and the records it opens (rg
+for the sha256's first eight; nothing run, no row judged):
+
+- line 2817, "upper lip's point under the mustache ... (B4088)":
+  opens lip_point_off_middle_at_the_laugh_fitted_film.json and
+  fitted_by_the_joins_fit_film.json; they name ecafd11e, 2da45963.
+- line 2857, "upper lip's edge does not hang under the line
+  between the mouth's corners ... (B4096 (1))": opens
+  second_builder/lip_edge_bow_at_the_carried_hold_fitted_film.json;
+  it names ecafd11e, 2da45963.
+- line 2899, "upper lip's edge at sound F1.32 frame 23 ... (B4220
+  (2), (4))": opens lip_edge_bow_at_sound_f132_frame_23_fitted.json;
+  it names ecafd11e, 2da45963, 0ede6f9a, 6d6ee6fb.
+- line 3082, "upper lip's foot by the head's own points ... (B4151
+  (2))": opens second_builder/lip_foot_at_the_carried_hold_by_points
+  .json; it names ecafd11e, 0ede6f9a (NOT FITTED).
+
+None of the four records names db9ba1f1. So, by file: each of the
+four rows is a read of this folder's film or of its fit 2da45963;
+on the join's own film db9ba1f1 the four are NOT READ. Whether any
+would be red there is UNKNOWN (not measured; no reader made, none
+run). Read against his records: each of the four records was
+first committed after 2c1ff4ebe (MEASURED now, git log
+--diff-filter=A and git merge-base --is-ancestor), so all four are
+of the second builder's time and none is his.

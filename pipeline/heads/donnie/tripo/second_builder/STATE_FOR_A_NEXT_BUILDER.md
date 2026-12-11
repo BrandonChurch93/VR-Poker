@@ -1816,3 +1816,15 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   the mouthLowerDown pair alone. The placed film db9ba1f1 parts
   from the fit of this folder's film in exactly those four shapes:
   it holds none of those moves. Raw blobs: /dev/shm/m/raw.*.glb.
+
+## 2:47 PM MT Dec 11: B6512's paper, two blocks more; nothing built
+
+- Paper: B6512_THE_SEVEN_CELLS_THE_REST_NORMAL_AND_THE_OPENING_ON_
+  THE_FITTED_ROUGH.md. New blocks: which pair "placed" means there
+  (the join's own files); the three film commits of Dec 8 by their
+  own messages (their fits 0b429b75, 14635c81, 2da45963; none is
+  the join's film db9ba1f1); four rows of shapes.test.mjs (lines
+  2817, 2857, 2899, 3082) whose records name ecafd11e or 2da45963
+  and not db9ba1f1: NOT READ on the join's own film.
+- Nothing built, turned, painted or run in a browser. No reader
+  made for those four rows. Held to the lead's word.
