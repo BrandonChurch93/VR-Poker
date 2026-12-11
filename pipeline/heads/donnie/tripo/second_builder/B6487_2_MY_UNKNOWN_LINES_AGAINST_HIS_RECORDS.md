@@ -335,3 +335,20 @@ disc. On the standing heads ecafd11e and 0ede6f9a that parting
 is NOT READ (it takes a draw; none made). The eyes' rows are the
 lead's to rule on; no eyeball point moved, nothing mended.
 Forecasts in all: 94 cells, 36 not held, 2 not judged.
+
+## Mail sent 3:56 PM MT (148 words, tip e4d2abecf)
+
+## No. 4: FORECAST before his fitted film's records are opened (3:56 PM MT)
+
+A lesson of No. 15: my "not in his records" cells rest on a
+search by the STANDING files' sha256. A record of his on an older
+file is not found that way. Sought now by NAME (ls of the folder,
+834 names, rg of join, fitted): 40 names, among them
+dark_run_over_the_teeth_fitted_pair_film_laugh_gl.json and _ss.
+No. 4's cell says no record of his holds the dark line on a
+fitted film. Next, by file, no run: those two opened by key.
+STATED, from no read:
+- F4a: both are his alone (before 2c1ff4ebe) and name a fitted
+  film that is not 2da45963, of a raw film that is not ecafd11e.
+- F4b: each counts a dark run over the tooth tops that is not 0.
+If F4b holds, No. 4's cell is a wrong word of mine (42).
