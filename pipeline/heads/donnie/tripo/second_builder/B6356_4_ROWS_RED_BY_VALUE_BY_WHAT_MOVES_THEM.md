@@ -1914,3 +1914,16 @@ lining 251 of them; the band's 168, the lining 146.
 It judges nothing; the rows stay red and their notes name no owner.
 Records: b6437/read4.{film,rough}.ss.line_px_by_draw_not_fitted.json
 and b6437/band_px_by_draw_rough_ss_not_fitted.json.
+
+### Which side of the lining the line's and the band's px show. FORECAST, before any run (1:29 PM MT)
+
+Owed by the lead: whose the lining is to turn. A read that speaks
+to it and builds nothing: for each dark px of the line (film,
+rough) and of the band (rough), on both drawers, the traces
+already made say whether the nearest triangle drawn there shows
+its front or its back to the camera. New reader
+dark_px_side_shown_by_draw_on_a_head_not_fitted.py; no browser, no
+draw, one process. HEAD FILES NOT FITTED; it calls nothing MET.
+Forecast, not sure: of the lining's px (251 the line's, 146 the
+band's, both drawers) over half show the front on each tier; the
+skin's px all show the front; the draws gums and mouth all front.
