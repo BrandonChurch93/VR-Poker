@@ -774,3 +774,16 @@ alone; it is its owner's.
 Forecasts in all: 101 cells, 39 not held, 2 not judged.
 Records: b6437/b6551_targets_with_a_normal_a_copy_of_the_joins_
 {sal,vince}_head_{film,rough}.json.
+
+## Mail sent 4:04 PM MT (148 words, tip 4ac681fcb), sooner, for wrong word 44
+
+## FORECAST: the kind and bytes of Sal's film's shape normals (4:04 PM MT)
+
+A new reader by file, committed before it runs:
+shape_normal_accessors_of_a_file_their_kind_and_bytes.py. It
+reads the glb's JSON words alone. On the copy of the join's Sal
+film a461f884. STATED, from no read:
+- X1: all 70 are of floats (component 5126), three parts a row.
+- X2: all 70 are sparse.
+- X3: their bytes by my sum come under 1,500,000.
+- X4: the file requires no KHR_mesh_quantization.
