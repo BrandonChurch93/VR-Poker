@@ -1,0 +1,65 @@
+518c518
+<             const i = (y * WW + c.x) * 4, q = (partsPic[i]! > 127 ? 4 : 0) + (partsPic[i + 1]! > 127 ? 2 : 0) + (partsPic[i + 2]! > 127 ? 1 : 0);
+---
+>             const i = (y * WW + c.x) * 4, q = (partsPic[i]! > 200 ? 4 : 0) + (partsPic[i + 1]! > 127 ? 2 : 0) + (partsPic[i + 2]! > 127 ? 1 : 0);
+523c523
+<           if (n) { const i = ((from - 1 - n) * WW + c.x) * 4; darkUnderBy[(partsPic[i]! > 127 ? 4 : 0) + (partsPic[i + 1]! > 127 ? 2 : 0) + (partsPic[i + 2]! > 127 ? 1 : 0)]!++; }
+---
+>           if (n) { const i = ((from - 1 - n) * WW + c.x) * 4; darkUnderBy[(partsPic[i]! > 200 ? 4 : 0) + (partsPic[i + 1]! > 127 ? 2 : 0) + (partsPic[i + 2]! > 127 ? 1 : 0)]!++; }
+539a540,550
+>         const two6Scratch: string[] = []; // SCRATCH c106, print lines only, read by no row
+>         try {
+>           const FL6: number[][] = [[0, 0, 0], [0, 0, 220], [156, 221, 86], [162, 220, 219], [255, 15, 19], [255, 39, 221], [242, 219, 102], [239, 219, 219]];
+>           const two6 = (i: number): boolean => !FL6.some((f) => Math.abs(partsPic[i]! - f[0]!) <= 6 && Math.abs(partsPic[i + 1]! - f[1]!) <= 6 && Math.abs(partsPic[i + 2]! - f[2]!) <= 6);
+>           let n6 = 0, t6 = 0; const old6 = new Array<number>(8).fill(0), new6 = new Array<number>(8).fill(0), twoNew6 = new Array<number>(8).fill(0);
+>           for (const c of cols) for (let y = c.top; y <= c.end; y++) {
+>             const i = (y * WW + c.x) * 4, gb = (partsPic[i + 1]! >= 128 ? 2 : 0) + (partsPic[i + 2]! >= 128 ? 1 : 0), qo = (partsPic[i]! >= 128 ? 4 : 0) + gb, qn = (partsPic[i]! >= 201 ? 4 : 0) + gb;
+>             n6++; old6[qo]!++; new6[qn]!++; if (two6(i)) { t6++; twoNew6[qn]!++; }
+>           }
+>           two6Scratch.push(`the outline's runs: ${n6} px in ${cols.length} columns; px that hold two draws ${t6}; by code at the old cut ${old6.join(",")}; at the new cut ${new6.join(",")}; the two-draw px by code at the new cut ${twoNew6.join(",")}`);
+>         } catch (e) { two6Scratch.push(`the print failed: ${String(e)}`); }
+595c606
+<           const partAt = (i: number): number => (partsPic[i]! > 127 ? 4 : 0) + (partsPic[i + 1]! > 127 ? 2 : 0) + (partsPic[i + 2]! > 127 ? 1 : 0);
+---
+>           const partAt = (i: number): number => (partsPic[i]! > 200 ? 4 : 0) + (partsPic[i + 1]! > 127 ? 2 : 0) + (partsPic[i + 2]! > 127 ? 1 : 0);
+673c684
+<             const i = (y * WW + x) * 4, q = (partsPic[i]! > 127 ? 4 : 0) + (partsPic[i + 1]! > 127 ? 2 : 0) + (partsPic[i + 2]! > 127 ? 1 : 0);
+---
+>             const i = (y * WW + x) * 4, q = (partsPic[i]! > 200 ? 4 : 0) + (partsPic[i + 1]! > 127 ? 2 : 0) + (partsPic[i + 2]! > 127 ? 1 : 0);
+704a716,731
+>           const box6Scratch: string[] = []; // SCRATCH c106, print lines only, read by no row
+>           try {
+>             const FL6: number[][] = [[0, 0, 0], [0, 0, 220], [156, 221, 86], [162, 220, 219], [255, 15, 19], [255, 39, 221], [242, 219, 102], [239, 219, 219]];
+>             const two6 = (i: number): boolean => !FL6.some((f) => Math.abs(partsPic[i]! - f[0]!) <= 6 && Math.abs(partsPic[i + 1]! - f[1]!) <= 6 && Math.abs(partsPic[i + 2]! - f[2]!) <= 6);
+>             const rows6 = Math.max(1, Math.round(0.05 * wide)), ya6 = top + 2, yb6 = ya6 + rows6 - 1;
+>             const cnt6 = (xa: number, xb: number, ya: number, yb: number): string => {
+>               let n = 0, t = 0, s = 0, s2 = 0;
+>               for (let y = ya; y <= yb; y++) for (let x = xa; x <= xb; x++) { const i = (y * WW + x) * 4, L = lumR(lamps, x, y); n++; s += L; if (two6(i)) t++; else s2 += L; }
+>               return `x ${xa} to ${xb}, y ${ya} to ${yb}: ${n} px, two draws at ${t}; mean Lum ${(s / Math.max(1, n)).toFixed(2)}, without them ${(s2 / Math.max(1, n - t)).toFixed(2)}`;
+>             };
+>             box6Scratch.push(`the lip's top band ${cnt6(bx0, bx1, ya6, yb6)}`);
+>             box6Scratch.push(`the lip's box ${cnt6(bx0, bx1, by0, by1)}`);
+>             let tn = 0, tt = 0, ts = 0, ts2 = 0;
+>             for (const c of cols) for (let y = c.top; y <= c.end; y++) { const i = (y * WW + c.x) * 4, L = lumR(lamps, c.x, y); tn++; ts += L; if (two6(i)) tt++; else ts2 += L; }
+>             box6Scratch.push(`the upper teeth's outline: ${tn} px, two draws at ${tt}; mean Lum ${(ts / Math.max(1, tn)).toFixed(2)}, without them ${(ts2 / Math.max(1, tn - tt)).toFixed(2)}`);
+>           } catch (e) { box6Scratch.push(`the print failed: ${String(e)}`); }
+809c836
+<           return { topPxScratch, /* SCRATCH c105 */ lipRowsScratch, /* SCRATCH c104 */ teeth: +teeth.toFixed(1), lip: +lip.toFixed(1), ratio: +(teeth / Math.max(1, lip)).toFixed(3), colourRatio: +(colourTeeth / Math.max(1, lip)).toFixed(3), colourTeeth: +colourTeeth.toFixed(1), colourPx, pageRatio: +((tPage / Math.max(1, outlinePx)) / Math.max(1, lPage / Math.max(1, lPx))).toFixed(3), under, wide, first: oFirst, last: oLast, top, crease, box: [bx0, bx1, by0, by1], lowerColumns, band: +band.toFixed(1), bandBox: [bx0, bx1, ty0, ty1], bandRatio: +(teeth / Math.max(1, band)).toFixed(3), bandPageRatio: +((tPage / Math.max(1, outlinePx)) / Math.max(1, bPage / Math.max(1, bPx))).toFixed(3), lipFall: +(band / Math.max(1, lip)).toFixed(3), lipFallPage: +((bPage / Math.max(1, bPx)) / Math.max(1, lPage / Math.max(1, lPx))).toFixed(3) };
+---
+>           return { box6Scratch, /* SCRATCH c106 */ topPxScratch, /* SCRATCH c105 */ lipRowsScratch, /* SCRATCH c104 */ teeth: +teeth.toFixed(1), lip: +lip.toFixed(1), ratio: +(teeth / Math.max(1, lip)).toFixed(3), colourRatio: +(colourTeeth / Math.max(1, lip)).toFixed(3), colourTeeth: +colourTeeth.toFixed(1), colourPx, pageRatio: +((tPage / Math.max(1, outlinePx)) / Math.max(1, lPage / Math.max(1, lPx))).toFixed(3), under, wide, first: oFirst, last: oLast, top, crease, box: [bx0, bx1, by0, by1], lowerColumns, band: +band.toFixed(1), bandBox: [bx0, bx1, ty0, ty1], bandRatio: +(teeth / Math.max(1, band)).toFixed(3), bandPageRatio: +((tPage / Math.max(1, outlinePx)) / Math.max(1, bPage / Math.max(1, bPx))).toFixed(3), lipFall: +(band / Math.max(1, lip)).toFixed(3), lipFallPage: +((bPage / Math.max(1, bPx)) / Math.max(1, lPage / Math.max(1, lPx))).toFixed(3) };
+820a848
+>           two6Scratch, // SCRATCH c106
+893a922
+>       console.log(`[mouthpage SCRATCH c106] ${tier} px that hold two draws, no bar (a px whose colour on the parts' picture stands more than 6 from every flat colour as read back): ${((r as unknown as { two6Scratch?: string[] }).two6Scratch ?? []).join(' | ')} | ${((r.teethLip as unknown as { box6Scratch?: string[] }).box6Scratch ?? []).join(' | ')}`); // SCRATCH c106
+1180c1209
+<         const partAt = (x: number, y: number): number => { const i = (y * a.W + x) * 4; return (parts[i]! > 127 ? 4 : 0) + (parts[i + 1]! > 127 ? 2 : 0) + (parts[i + 2]! > 127 ? 1 : 0); };
+---
+>         const partAt = (x: number, y: number): number => { const i = (y * a.W + x) * 4; return (parts[i]! > 200 ? 4 : 0) + (parts[i + 1]! > 127 ? 2 : 0) + (parts[i + 2]! > 127 ? 1 : 0); };
+1212c1241,1243
+<         return { linePxScratch, /* SCRATCH c103 */ loopPoints, shapesSet, pits, line: { box: [bx0, by0, bx1, by1], columns, columnsWithALine: withLine, px: linePx, by: lineBy } };
+---
+>         const pitPxScratch: string[] = []; // SCRATCH c106, print lines only, read by no row
+>         try { for (const p of pits) for (let y = p.box[1]!; y <= p.box[3]!; y++) for (let x = p.box[0]!; x <= p.box[2]!; x++) { const i = (y * a.W + x) * 4; pitPxScratch.push(`${p.side === "the picture's right" ? "R" : "L"} ${x},${y}: parts ${parts[i]} ${parts[i + 1]} ${parts[i + 2]}; lit ${lum(x, y).toFixed(1)} ${lum(x, y) < a.dark ? "dark" : "light"}`); } } catch (e) { pitPxScratch.push(`the print failed: ${String(e)}`); }
+>         return { pitPxScratch, /* SCRATCH c106 */ linePxScratch, /* SCRATCH c103 */ loopPoints, shapesSet, pits, line: { box: [bx0, by0, bx1, by1], columns, columnsWithALine: withLine, px: linePx, by: lineBy } };
+1243a1275
+>       console.log(`[mouthhold SCRATCH c106] ${tier} the hold's two corner boxes, px by px, no bar (side x,y: the parts' picture's three channels; Lum as lit and whether it stands under the row's own dark cut): ${((h as unknown as { pitPxScratch?: string[] }).pitPxScratch ?? []).join(' | ')}`); // SCRATCH c106
