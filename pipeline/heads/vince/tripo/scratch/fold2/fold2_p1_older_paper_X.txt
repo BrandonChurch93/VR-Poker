@@ -1,0 +1,60 @@
+fold2_p1_older_paper_X.txt -- Vince's head, FILM: PAPER after the walk of words X (793595e1), for the lead's B6266 (3): the make's
+commit named ON PAPER ONLY. By /root/vince_head_second, clock read 8:25:28 AM MT, Dec 11, 2026. The walk's print:
+fold2_p1_older_walk.X.print.txt (726f9647). No make, no draw, no run of the row; nothing built, placed, named or laid.
+
+WHAT THE WALK READ (MEASURED, the print's lines; each film read by fold2_p1_older_read.py rows, bb19d1a6, capped)
+ The list: 38 commits touch pipeline/heads/vince/tripo/built/vince-head.film.glb from 85a2bb58 back; one page.
+ number, commit, committer's date, film blob (first 8), bytes, the head's points by the tool, of the 27 reference places (the 27
+ points' rest places in pair n's film 72111dd2) how many hold a point of this head within 0.001 mm, the farthest nearest point:
+   6  33c425c2  2026-12-08T19:50:03Z  9a83d8be  9,990,576  not brought: it is pair o's blob, read in walk IX (28,273; the 22 at 0)
+   7  235429c4  2026-12-08T15:31:10Z  c7e0adac  9,990,576  BROUGHT, NOT READ (my driver's fault, below): UNKNOWN
+  22  6b10815d  2026-12-06T19:02:38Z  30fbea6f  9,762,784  27,670 points  27 of 27  0.000 mm
+  30  d23ff6ad  2026-12-06T07:54:26Z  966de67b  9,782,420  27,670 points  27 of 27  0.000 mm
+  34  0b6be44a  2026-12-06T03:13:50Z  d4804194  9,662,288  27,718 points  27 of 27  0.000 mm
+  36  f57de3ac  2026-12-06T01:46:48Z  9dc73e01  9,947,004  27,244 points  27 of 27  0.000 mm
+  38  2fb2dc12  2026-12-05T20:31:56Z  cc2f5505  9,558,552  27,675 points  27 of 27  0.000 mm   (the OLDEST commit of the path)
+ Blobs brought 6 (the limit of the words: 9), read 5, none twice, every copy removed; root 1,674 MB before and after, /dev/shm
+ 3,802 MB before and after; the brings ran 8:22:54 to 8:24:03 AM.
+ Each of these five is ANOTHER MESH than the reference's 28,273 points, so the tool read NO row by number: it read by place alone.
+ What that is and is not: at each of the 27 places a point of the film stands; WHICH point (its number, whether it is fold skin),
+ the rim, and so the heights over the rim in those films are NOT read: UNKNOWN.
+
+THE COMMIT, NAMED ON PAPER
+ The 27 rest places (the 22 as they stand today; the five as they stood before the two placed steps raised them) hold a point in
+ the FIRST film this path ever had: commit 2fb2dc129f49b2bb7857ac2150fd0a1b261bcff5, 2026-12-05T20:31:56Z, which ADDED the
+ file (blob cc2f5505c581d5b3f04b6a2804dc21ee85328b20). Its message (STATED there): "Vince head on Brandon's file", "the fitted
+ film file 9,558,552", "Built and drawn by fit_proof.sh from c7d70eb7c8caf8ab77b09b14b37d658d0eb733b2 with 0 changes".
+ So: the make is the FIRST FIT of the head onto his file, by the tools as they stood at c7d70eb7 (STATED by 2fb2dc12's message;
+ c7d70eb7 is its one parent, MEASURED), landed in 2fb2dc12. No later step on this path moved the 22: MEASURED by place at
+ numbers 38, 36, 34, 30, 22 and by number at pair o (IX), pair n (VIII) and the placed film; NOT read at the other 30.
+ It is not the head before the fit: the film path's blob 4810ec7f (the head that lay in public/assets/men until pair o) holds
+ a point at 0 of the 27 places (MEASURED, walk IX).
+
+WHICH LINES OF THE FIT, by file reads of today's fit_head.py (blob begins 56454bad), NOT of c7d70eb7's (not in my clone):
+ lines 3 to 8: the old head's points are carried onto his surface; "the points that do not show (inside the eye openings, behind
+ the lips, under the hair) carried by the bend and their neighbours". Line 238: standing 2 is "behind the lips".
+ lines 822 to 827, carried(): a point behind the lips takes "the mean of the nearest pressed points' steps": the 6 nearest showing
+ pressed points (tripo.json line 626, carriedByNearest 6), each weighed by 1 over its distance squared, the whole times
+ exp(-d/0.05 m) of the nearest one's distance (line 627, carriedFadeM 0.05).
+ lines 1008 to 1013: then every point behind the lips that stands less than 0.3 mm under his surface (line 629, lipBackUnderM
+ 0.0003) is set 0.3 mm under it, along his surface's normal.
+ RECKONED from those lines: nothing in either step knows the lower lip's rim or how high the fold stands over it. The fold goes
+ where the showing lip points beside it go, and then under his surface. So the fold's height over the rim after the fit is what
+ the old head's fold had, carried with the lips. Whether the old head's own fold stood over its rim: UNKNOWN (another mesh; the
+ tool stops on it). Which of the two steps placed each of the 22, and whether c7d70eb7's fit_head.py read as today's: UNKNOWN.
+
+FORECAST AGAINST WHAT CAME (the forecast of words X, written before the first bring, not reworded)
+ (a) the list 20 to 90 commits: 38.
+ (b) "the 22 stand at today's rest places in EVERY film of 28,273 points ... the step is the first make of this mesh", 3 to 1:
+     the films of 28,273 points read are pair o's and the lower lip's candidate's (IX), pair n's (VIII) and the placed one: the 22
+     stand in all four. But the words were too narrow: the places are OLDER than the mesh of 28,273 points; they stand in the
+     first fit, in meshes of 27,244 to 27,718 points. The step is the first fit, not the first make of the 28,273-point mesh.
+ (c) 1 in 4, a later make raised them: not found in any film read.
+ (d) blobs 3 to 6: 6 (one of them not read). Time under 3 minutes: 1 min 9 s from the first bring to the last. Root 0 MB: 0.
+
+MISS, mine: the first driver (bring.sh, ba55dd53) ran the tool outside the head's tree; the tool did not find mouth_read and
+ the read of number 7 (blob c7e0adac) did not run. The blob was brought once and removed; by the words it is not brought again.
+ bring2.sh (0de32435) was pushed before the brings went on. Number 7 lies between pair o and number 22 and is not needed for
+ the commit named above; its rows stay UNKNOWN.
+NOT READ: the heights of the fold over the rim in any film older than pair n; the rough head; c7d70eb7's own files; any still.
+Forms A and C stay on paper with their forecasts as written (B6266 (3)).
