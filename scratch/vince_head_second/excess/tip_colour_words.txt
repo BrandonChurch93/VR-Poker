@@ -1,0 +1,31 @@
+tip_colour_words.txt -- THE WORDS OF THE TEXT READ tip_colour_read.sh, WRITTEN AND PUSHED BEFORE THE TOOL EXISTS AND BEFORE ANY LINE OF IT IS READ.
+By /root/vince_head_second, named to the lead in Report 285 as the read done while waiting on nothing. It follows addendum Y, whose word 6 left
+UNKNOWN what gives the triple (G/R 1.743 to 1.757, B/R 1.546 to 1.577) at which a px taken back stands against its own unlit colour. A read of
+TEXT alone: no still is opened, no make, no draw, no build, no test; no file of any tree is changed; it writes one print outside the trees. It
+rules nothing, moves no bar, calls no row met. Read before these words, by rg and sed on my clone: src/world/lights.ts, config/look.json,
+src/core/sampler.ts, src/faces/head.ts, src/scenes/vince/built/wear.ts, and the export's pipeline/mouth/proofb29f.mjs (Report 285 names them).
+
+WHY: the kept lit stills were drawn on the export of the joiner's tip (/tmp/vh/tip), and the sums of addenda X and Y took the page's numbers
+(config/look.json, src/core/sampler.ts) from my clone at 85a2bb58. Whether the two trees write the same numbers was not read.
+
+TAKES IN: text files of the export (/tmp/vh/tip) and of my clone (/home/user/workspace/VR-Poker at its HEAD). Nothing else.
+GIVES OUT, every matched line whole, with its file and line number (no line is cut):
+ (A) for each of these files, in the export and in the clone: bytes and blob (git hash-object --no-filters), and ONE AND THE SAME or DIFFER:
+     config/look.json, src/core/sampler.ts, src/core/headsetgrade.ts, src/world/lights.ts, src/world/materials.ts, src/faces/head.ts,
+     src/scenes/vince/built/wear.ts, src/scenes/vince/built/load.ts, src/scenes/vince/built/man.ts.
+ (B) for each of those that DIFFER: the lines of diff (clone against export) that hold one of the words exposure, toneCurve, gain, lift,
+     saturation, colour, sky, ground, or a colour written #rrggbb; and the count of all differing lines.
+ (C) in the export's src (.ts, tests left out): every line that holds toneMapping, outputColorSpace, ColorManagement, toneMapped,
+     overrideMaterial, scene.environment, LightProbe, AmbientLight, or that makes a light (SpotLight(, PointLight(, HemisphereLight(,
+     DirectionalLight(, RectAreaLight( ).
+ (D) in the export's src/faces, src/scenes/vince, src/core and src/world/lights.ts (.ts, tests left out): every line that holds .color,
+     vertexColors, colorSpace or onBeforeCompile.
+WHAT WOULD COUNT (written before any line is read; no bar of the table, and it moves none):
+ T1: if (A) says config/look.json or src/core/sampler.ts DIFFER and (B) shows a differing line with exposure, toneCurve, gain, lift or
+     saturation, or a differing line of the curve's own numbers: THE SUMS OF ADDENDA X AND Y TOOK BACK WITH NUMBERS THE STILLS' TREE DOES NOT
+     WRITE; said at once to the lead, and their px taken back do not stand until run again with the export's numbers.
+ T2: if not T1, and (B) shows a differing colour of a light, or (C) or (D) shows a light, a surrounding light or a colour laid on the head
+     that config/look.json's lightGroups do not write: named by file and line as a thing that could give the triple; whether it does is not
+     read by this: UNKNOWN.
+ Neither: said so; what gives the triple stays UNKNOWN.
+ No word is said on how a still reads to the eye. The files are not mine; I mend nothing.
