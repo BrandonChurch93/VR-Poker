@@ -403,3 +403,12 @@ BY WHAT WAS WRITTEN BEFORE THE FILE: the five bars are met; the line as I word i
 scratch; the hairline stays NOT MET by name; nothing is named, offered or placed. What the line is to the unit is the lead's.
 NOT yet read on the file: the file's own bars by the reader, the other parts by part, the fit, px over 8, the unit rows and
 the page's rows on both drawers. They are read next, one job at a time; nothing is placed by any of them.
+
+## 5:32 AM MT, Dec 11: step 4 on the scratch file: the file's own bars and the parts by part (job 1243 worded; forecast BEFORE the read)
+A read of two files that stand (the standing rough and the scratch rough cc88b043) by readers as they stand, and one new tool
+that lists the values that differ between the two heads of a by-part report (it reads reports alone). Nothing is written but
+reports; nothing named, offered or placed.
+Forecast: the file's own counts 11,891 triangles, 6,677 points, 4 draws, 3,550,244 B, as standing: met. By part: STATED on
+7:31 PM's page, 36 points move, 8 at the temples and 28 above the brows; which parts' boxes hold them I have NOT counted, so
+I forecast no part by name; I forecast that values of more than one part differ and that the mouth's, the eyes' and the
+nose's do not. If a value of those three differs the forecast is missed and is said so.
