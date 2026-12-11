@@ -293,3 +293,11 @@ measured again for this page.
 - Red beside it: with the band 4 px nearer the hem's edge rough reads 1.337 at frame 400 and 1.359 at 833, under
   1.37; the measure's own step is 0.020. The tool and the box differ by 0.026 on film at frame 400. No bar is
   called MET by this read; the lead rules.
+
+## Added 17:35 MT (no row above is taken away)
+
+- The thread's colour on the left cuff at frames 833 and 1500 (THREAD_FRAMES_READ.md, its added section): not
+  readable by the bars' measure (the cuff is seen 17 to 20 px long at the reach, the rows 1 px wide); UNKNOWN.
+- T1 moves by 0.06 to 0.10 with where on the cuff the box is laid, on one still: on the left cuff at frame 400 the
+  band at the right box's distance from the hem reads 1.367 on rough (under 1.37 by 0.003) and 1.457 on film, where
+  this noon's box read 1.427 and 1.554. The bar names no place for the box. Red by name; no bar is moved.

@@ -67,3 +67,24 @@ Controls on the measure, MEASURED at frame 400:
 - It does not say the row is MET: the bars' own tool is the box at frame 400; the band is my reading of the same
   place at other frames. The lead rules.
 - It does not read the hem's rim or the tiers' gap again.
+
+## Added 17:35 MT: the left cuff
+
+The five stills drawn a second time by st3f.sh (each exit 0, tree 0 changed; t_st3f_runs.txt, its last five lines).
+
+Red first:
+1. MEASURED: the left cuff at frames 833 and 1500 is not readable by the bars' measure. The hand is at its reach
+   there; the cuff is seen about 17 to 20 px long above the hem against the 38 px the box takes at frame 400, and the
+   twin rows are about 1 px wide. A band scaled by the cuff's pinned W (111 and 125 against 225) takes in skin and the
+   paper on the felt, seen on the picture of what was taken; its numbers are not of the thread and are not given.
+   The thread's colour on the left cuff at frames 833 and 1500 stays UNKNOWN.
+2. MEASURED at frame 400, where the left cuff is seen at full size: the band at the right box's own distance from the
+   hem (14 to 52 px over the seen edge, the box's columns 1045 to 1105) reads T1 1.367 on rough, under 1.37 by 0.003,
+   and 1.457 on film; this noon's box read 1.427 and 1.554 there. The left box lies higher on the cuff than the right
+   one (it is a rectangle over a slanted hem: 10 to 50 px over the pinned line at its left end, 48 to 88 px at its
+   right), where the cloth's median is darker (45.2 against 47.4 on rough, 46.4 against 49.2 on film). The colour's
+   four are inside by both (hue 4.8 and 5.4, saturation 0.301 and 0.304, red over green 1.383 and 1.383, green over
+   blue 1.034 and 1.039 by the band).
+3. So T1 on a cuff moves by 0.06 to 0.10 with where on the cuff the box is laid, on one still. The bar (1.37 to
+   1.61) names no place for the box. What place the copies' boxes took on 9 December is STATED in thr/BARS.md by
+   the boxes' corners alone; I have not laid them beside the hem's edge.
