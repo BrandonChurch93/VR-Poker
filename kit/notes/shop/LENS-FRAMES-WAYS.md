@@ -2438,3 +2438,47 @@ said. Test first: a row in which B12.05 is begun before the hold time is half go
 `buy.short` the hold is 1,200 ticks from tick 893, half gone on tick 1493 (STATED, from holdSeconds 20 at 60 a
 second); B12.05 begins on tick 1061 at 9a228d22 and on tick 1581 at 4e648464 (MEASURED, the two prints of this
 section). So the order now is the ruling's, and the Dec 5 order is the one the ruling named a fault.
+
+## 48. Two UNKNOWNs ended by a read, and a branch of the shop's found on the way (5:26 PM MT)
+
+Reads only, 5:20 to 5:26 PM MT. No file of src, tests or pipeline changed; no row written; nothing named. The
+table's files are read at the joiner's tip 3d532969 with `git show`; the shop's at 9a228d22. "None found" is none
+found by the grep given; a thing under another spelling would be missed.
+
+**(a) Whether a score of the shop's unit exists (section 44's UNKNOWN). None is recorded.**
+- kit/PROGRESS.md, "## Units": all seven units read `not started`, 0 rounds, no score, no commit; "## Rounds":
+  none; "## Final scores": none. The same on this branch, at 3d532969 and on main at 6af8c322 (MEASURED: main's
+  file fetched once with `gh api` at that commit, 8,950,043 bytes, its newest status 405 of Dec 10; `rg -c -F
+  "project's score"` on it prints nothing).
+- kit/07-QUALITY-BAR.md, "The number a unit carries": "A unit with a stand-in anywhere in it is recorded 4." The
+  joiner's parts/PARTS.json has 38 of 38 rows of the shop in the state "stand-in" (section 42). So by the kit's
+  rule the number the shop would carry is 4 (STATED, my reading; the record is the lead's, not mine).
+
+**(b) The five acts of kit/13-SHOP.md section 5 that section 42 did not read.**
+
+| The card's words | What the files hold (STATED from the lines named) |
+|---|---|
+| darts "stick in the dartboard, the plaster, a crate or the rail, or bounce out" | A dart is a thing of the table's (kinds.ts:64, a box 12 by 12 by 140 mm, bounce 0.05). `git grep -i -E "\bstick(s\|ing)?\b\|stuck"` over src/scenes/table, src/scenes/room, src/world and src/core/world.ts finds two lines, neither of a dart. In src, outside items.ts where they are answered, `throw_board` and `throw_wall` are named in src/shop/gags.ts alone; in play hears.ts hears a dart only when it is thrown at a man (line 45). No file found that holds a dart in the board, the plaster, a crate or the rail. src/shop/PARTS-LIST.md:69 says the same. |
+| the ball "bounces off floor, felt, wall and men" | kinds.ts:70: a disc of 60 mm, drag 0.15, bounce 0.75, "it bounces and rolls on": the bounce is the table's solver's (not run here). The shop's own sounds of a bounce (`kind: "bounce"`, items.ts:336) have no asker found in src/shop outside items.ts. |
+| "Loose quarters: flick them, drop them in glasses, throw a handful" | A cracked roll makes loose quarters as things of the table's: system.ts:673 and engine.ts:661 (`crack_roll`), told in `world.shop.made`; kinds.ts:74, a flat disc 24.3 by 1.75 mm. Whether one is heard in a glass: not read. |
+| the rocket "runs around the room knocking into things" | In play a rocket held in the lit lighter's flame is a `launch` (hears.ts:540 to 544): two sounds, the event, `betweenHandsMess.knockedOver` (items.ts:541 to 546), which is read by src/shop/comeback.ts alone. No file of src at 9a228d22 or at 3d532969 moves a rocket or names `world.shop.rocket`. |
+| firecrackers: "Cards and money near it jump" | items.ts:531 registers `action.nearbyProtectedIds` as displaced; that name is in items.ts alone, and hears.ts:537 passes none. In src, `bangTick` is named in src/core (CONTRACT.md, world.ts) and in src/shop (engine.ts and three notes) alone. No file found that moves a card or money at the bang. |
+
+**Found on the way: the rocket's flight is on a branch of the shop's that is on neither line.**
+- src/scenes/table/bought.ts at 9a228d22 and at 3d532969 reads `world.shop.usedUp` ("a launched rocket", lines
+  13 and 465 to 475 at 9a228d22), and tests/table.usedup.test.ts holds it with the shop's slice written by hand;
+  its header says "the word is on no branch of the shop's yet". `git grep -i -E "usedup|used_up|used up"` over
+  src/shop and src/core at 9a228d22 prints nothing: the table reads a word the shop does not say on this build.
+- `git ls-remote origin` has agent/shop-rocket-flight at 51a3cc41a94a6d19c98a94ec8fff98acdcbb7e4f (its commit's
+  stamp Dec 8, 5:00 PM MT; fetched at depth 1 to read, 5:25 PM MT, disk 6,099 MB before and after). It holds
+  src/shop/rocket.ts (267 lines; "The bottle rocket's flight, FIRST STEP (the lead's B3662 (2), Dec 8, 2026)"),
+  tests/shop.rocketflight.test.ts (6 lines beginning `it(`) and tests/shop.rocketseam.test.ts (11 such lines), and its
+  src/shop/engine.ts names `world.shop.rocket` or `usedUp` on 7 lines. None of the three files is in 9a228d22 or
+  in 3d532969 (MEASURED by `git ls-tree`). 8 files of src/shop at 9a228d22 are not in it: it is an older line.
+- The last word of it I find in main's kit/PROGRESS.md is Status 339 (Dec 8, 4:29 PM MT): "NOT MET by name:
+  from the launch on no hand holds the rocket's thing reads 2 ticks of 180 against 0." No status after 339 on
+  main has the word "rocket" (MEASURED with python over the statuses of that file).
+- What I do not know: why it stopped there; whether it was ever named to the joiner; whether it merges with
+  9a228d22 and what its rows read on such a merge. The branch is another shop builder's push; I do not push to it.
+
+**Not taken.** No file changed, no row written, nothing named, no branch but my own pushed.
