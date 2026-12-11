@@ -1,0 +1,25 @@
+fold2c_fan_words.txt -- words and forecast BEFORE the read of the lead's B6325 (3): the triangles at point 5982 that make line 8's
+77.5 degrees on form C, and which of them form C moved. Written by /root/vince_head_second after the clock read 10:34:09 AM MT, Dec 11;
+root free 1,671 MB, /dev/shm 3,780 MB read in the same command. On paper: in memory, no build, no draw, no head file written; one
+process through the guard; the print alone goes to /dev/shm. No step under 1,640 MB of root. Nothing placed, named, offered or laid.
+
+WHAT LINE 8'S PORT READS (its own lines 62 to 72, /tmp/vh/excess/line8_by_shape.py): at each point of its band, the angle between the
+point's STORED normal and the SUM of the cross products of ALL the triangles that hold the point's place, at the laugh's still. It is
+not an angle between two triangles. So the read prints the whole ring of triangles at 5982, and names the two that carry most.
+THE READ, form C laid in memory as read C laid it (fold2_three_reads_3.py carried whole, lines added; it stays as pushed):
+ (a) each triangle at 5982: its two other corners; each corner's move in form C at the laugh (mm along the head file's own up, y);
+     twice its area, placed and form C; the angle of its own normal to 5982's stored normal, placed and form C; how far its normal
+     turns between the two; and line 8's reading at 5982 if that ONE triangle alone took form C's shape (the others as placed).
+ (b) the ring's points: move, whether in line 8's band, whether one of the six raised or of the 77 lowered.
+ (c) the same for every band point whose side of 20 degrees differs between the placed film and form C.
+ (d) for (4)'s design, nothing moved in any file: for each ring point of those points, degrees gained or lost at each band point
+     that reads over 18 degrees on form C, per 0.1 mm that the ring point is raised from form C's state.
+ An optional second word: a file of further moves (point, mm) laid on top of form C; NOT used in this read.
+FORECAST, before the tool exists:
+ (f1) 5982 is ringed all round by 5 to 8 triangles.
+ (f2) form C moved 2 to 4 of its ring's points; 6009 is one of them, up 0.8311 mm at the laugh.
+ (f3) the triangle whose normal turns most between placed and form C holds 6009, and turns over 15 degrees.
+ (f4) the two triangles that share the edge 5982 to 6009 carry, taken together alone, at least 4 of the 11.09 degrees.
+ (f5) one band point changes its side of 20 degrees: 6009 (read IV's print, line 83: 19.3068 placed, 20.0453 form C).
+ (f6) the read's own row B for form C is (81, 16.5, 61, 26, 77.5), greatest 77.4665 at 5982, as read C.
+ Cost: 60 to 100 s, under 400 MB, root 0 to 1 MB, /dev/shm under 1 MB.
