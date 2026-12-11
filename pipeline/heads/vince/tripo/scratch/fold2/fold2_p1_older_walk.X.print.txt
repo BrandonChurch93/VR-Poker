@@ -1,0 +1,125 @@
+fold2_p1_older_walk.X.print.txt -- the walk of words X (793595e1), opened by the lead's B6266 (2). Started 8:22:20 AM MT, Dec 11, 2026.
+THE LIST (MEASURED, API, 8:21:44 AM): page 1 exit 0, 38 commits touch pipeline/heads/vince/tripo/built/vince-head.film.glb from 85a2bb58 back; page 2 exit 0, 0 commits.
+number, commit, committer's date, the subject's first 110 letters (CUT THERE by this print):
+1 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7 2026-12-10T12:58:12Z film 9,989,532 B (spare 10,468 B): Vince's film head of the form "lower four" placed with its pin record's poi
+2 0db74d3a8f0acdb749ca40aa00d8c9b7ca3aa157 2026-12-09T17:19:25Z film 9,989,532 B (spare 10,468 B): Vince's film head of the trial "rest lips close" placed with its two pin fi
+3 5c7a3ad2de018f5a61a430ba6a591a2c9ce3bf3b 2026-12-09T11:34:55Z film 9,989,532 B (spare 10,468 B): pair n PLACED in public/assets/men and in built/: the chin's trial a094f5c4
+4 be506651259350e4ca0e30e92c4a67f47a39b41a 2026-12-09T00:48:04Z film 9,990,576 B (spare 9,424 B): pair x PLACED in public/assets/men and in built/: the lower lip's candidate 
+5 a9b062098c2b91ee52e1768dc5ae78d3433a9ba8 2026-12-08T20:26:27Z film 9,990,576 B (the placed pair with the 67 mm stick, in built/ alone): the toothpick's form on the placed p
+6 33c425c2b1c950654faad5bbb5c73426e1d37e59 2026-12-08T19:50:03Z film 9,990,576 B (pair o in built/, NOT placed): the pair the lead ruled (B3995) goes into built/
+7 235429c4b17c35c2af0725f5be54b6df7774cc2f 2026-12-08T15:31:10Z vince head: the pair with the upper lip brought down over the upper teeth at the laugh, landed by the lead's B
+8 f9719b57bf777a12cdfee0a085a73a30631c94f2 2026-12-07T19:10:08Z film 9,990,032 B: the lid's trial pair is taken back out, built/ holds f1f2fde5's pair again
+9 bae146c9356c0f5ea384f06b50d754c64bb74612 2026-12-07T18:00:22Z film 9,990,128 B: a TRIAL pair, the skin over the upper lids set onto his surface (not named)
+10 f1f2fde51334e4c2e63da8f1807f502bef0e98c1 2026-12-07T15:58:12Z film 9,990,032 B: third eye TRIAL pair, the cap's floor on his surface's own distance from the ball's middle (
+11 6089d453ca5e4ca4558b493ba30325b644794e84 2026-12-07T13:36:53Z film 9,990,032 B: second eye TRIAL pair, the ball's own forward through the painted dark's middle (B2502 (2));
+12 138bdeccbadb97a7b3f13af499be8271463dd1c5 2026-12-07T12:00:19Z film 9,989,996 B: TRIAL pair, what his lid hides of the painted eye takes his own texels at the mirrored place
+13 c6730e3f90d91e9ad46af777a87c7090f3388fb2 2026-12-07T10:58:20Z film 9,986,364 B: TRIAL pair, the pictures over his groove above the upper lid (lead's B2300 (4)); rough 7,981
+14 85191cf93d310283f156554357230d20db9931a6 2026-12-07T07:00:41Z vince head: the pair with the upper lid's end kept at the nose (lead's B2172 (4), (5)) (film 9,983,084 B; roug
+15 0657378d42684f32c4828edb5393563d7b2394b1 2026-12-07T04:25:48Z vince head: no film triangle turns over at the look to the side (film 9,981,512 B; rough 7,984 points)
+16 f596b28615d78647af23b24e823647b159e65955 2026-12-07T04:25:23Z vince head: the look to the side lifts no skin outward (film 9,981,512 B; rough 7,984 points)
+17 559f87b5bb19e9beea082e1a5a58fbafa5e013e4 2026-12-07T02:12:45Z film 9,983,084 B: PAIR and PROOFS, viseme_aa's hidden folds out of the opening (lead's B1859 (2), B1938 (3), B
+18 b5323feed43102d2dff358ac8bf5ec7be34514ef 2026-12-07T00:06:51Z film 9,983,084 B: PAIR, built from 0f2ce4f1: the pair of a291090d again, byte for byte
+19 2b2d2e739e190ee54de1957d2d7be1ff27528cb3 2026-12-06T23:28:21Z film 9,983,084 B: PAIR + PROOFS, built from 265f84c1; the skin behind the lips, both pairs, at 26.3 and 13.3 d
+20 0299cc1fc3937e02ab255c53760e9f1dc59b0064 2026-12-06T22:02:51Z film 9,983,420 B: PAIR + PROOFS of d561c55a, the lower lip beside a mouth corner goes with the corner in jawOp
+21 a291090d6d1d0217106253d2d574cb394bd8d70d 2026-12-06T20:50:57Z film 9983084 B: PAIR + PROOFS of 900bb6f7 (copies of a skin point move with their point; the stick 47 mm, 4.5 
+22 6b10815d23da6450f8be179ca958d9f2f399fb79 2026-12-06T19:02:38Z film 9,762,784 B: PAIR + PROOFS of 44ac8a81, the toothpick's seat and shape (rough's F2 row NOT MET)
+23 69630091bb06e33dc0b050d79c8a116b0513a076 2026-12-06T17:56:42Z film 9,761,164 B: the pair of 47118813 (the lower lip's fold behind the rim, carried by mouthLowerDown alone) 
+24 ae39935c36e5a17bb4f5bd7aaf6667980396ca62 2026-12-06T16:27:35Z film 9,757,464 B: the pair of 151e4b6b (smileArc, blinkShutAt 1 and 1) and its laugh sheets
+25 92b619c6ba05891f79489cc23589354b1e5c7787 2026-12-06T15:43:08Z film 9,756,696 B (same count, other bytes): the pair of cbb69f1f with the lower row level, and its 6x pairs at
+26 f428227a39fb3ce88c0414b2edcc278759f78679 2026-12-06T13:10:19Z film 9,756,696 B, rough 3,523,008 B: the pair built at 50dcbc88 (the lower lid and the bag under it ride the b
+27 793a1ba62aba2e3cd382f8ed726e31f23eccbc6b 2026-12-06T11:32:01Z film 9,782,440 B, rough 3,529,588 B: Vince's pair built from a57983d3 (eyeSquint and cheekSquint alone differ 
+28 68390f45e01d04e74e7e88155ee00c996bfe0587 2026-12-06T10:22:37Z film 9,782,444 B: the pair built from 1118273e9 (upper fold lifted in the laugh's peak pose itself)
+29 e8fd48ec22f66257408dacc1c481f29c3c049ea9 2026-12-06T09:21:00Z film 9,782,472 B: the pair built at e9dce98f, the upper lip's fold lifted as the lips part
+30 d23ff6ad3af2a23c5392684c282effe0e7338539 2026-12-06T07:54:26Z 9,782,420 B film: the pair built from 11eded5d (the column's first ring over the collar's rim, B1350 (3))
+31 bbf6e32b62cfe139cbb602515cb4b4a53fd02f8b 2026-12-06T07:03:40Z 9,788,268 B film: Vince's pair with the neck's column of 375ea0c3 (B1296 (2))
+32 9262cd924ef02189e1207c3b2212a384840ac03f 2026-12-06T04:51:14Z Film 9,704,968 B: the pair built from 564010c9, the ball as a sunk dish with his own texels
+33 8e070794f1a738baf6d561213802121de3cf23ea 2026-12-06T03:47:56Z Film 9,672,524 B (327,476 under the bound): the pair built by a261fcf7 (film ears of the second cut)
+34 0b6be44abdf3b4f2d422170b883bec9ceec9ec82 2026-12-06T03:13:50Z 9,662,288 B film (337,712 under 10,000,000): the built pair of 18d4642b, his own ears in both tiers; proofs fo
+35 ab8e856e11531149473e7171bc648e15aa1995ca 2026-12-06T02:27:50Z 9,993,024 B film (6,976 under 10,000,000): the built pair of fa35bd89, lids on his painted line; proofs follow
+36 f57de3ac496a0aa48eee39b94b79e71476e43b71 2026-12-06T01:46:48Z 9,947,004 B film; rough 3,534,024 B: built pair and smile pair of 5de473cf (teeth and tongue out of the flesh)
+37 5415236af32ef588d3aa2350bb40b988ff3cd061 2026-12-06T00:46:12Z Vince's head: film 9,946,836 bytes; the two sheets at rest from 3115e1b1 and the built pair at its one path
+38 2fb2dc129f49b2bb7857ac2150fd0a1b261bcff5 2026-12-05T20:31:56Z Vince head on Brandon's file: the rest proof from c7d70eb7 (front and side beside the sheets, the seat at 3x b
+THE ORDER OF THE BRINGS, written before the first: number 6 (expected not brought: pair o's blob, read in IX), then 7, then 22, then by halves on the point count, then by halves on the 22's places.
+[number 6, commit 33c425c2b1c950654faad5bbb5c73426e1d37e59] 8:22:53 AM listing exit 0: film blob 9a83d8be1c68e91040161031174af03f585d65aa, 9990576 B | before: Avail 1674M 3802M 
+NOT BROUGHT: this blob was brought before, in this walk or in VIII or IX (no blob twice)
+[number 7, commit 235429c4b17c35c2af0725f5be54b6df7774cc2f] 8:22:54 AM listing exit 0: film blob c7e0adacaa19897cee19f453175184fe38171937, 9990576 B | before: Avail 1674M 3802M 
+bring exit 0, 1 s, 9990576 B, hash-object c7e0adacaa19897cee19f453175184fe38171937 | brought so far: 1
+Traceback (most recent call last):
+  File "/dev/shm/fold2_sheet/fold2_p1_older_read.py", line 13, in <module>
+    import numpy as np, mouth_read as mr
+ModuleNotFoundError: No module named 'mouth_read'
+read exit 1
+after, the copy gone: Avail 1674M 3802M 
+NOTE 8:23:17 AM: the read of number 7 did not run: bring.sh called the tool outside the head's tree. Blob c7e0adac was brought once and removed; it is not brought again without the lead's word. The brings go on with bring2.sh, pushed first.
+[number 22, commit 6b10815d23da6450f8be179ca958d9f2f399fb79] 8:23:31 AM listing exit 0: film blob 30fbea6f072710f8d540137e60684dd2fac0bd2f, 9762784 B | before: Avail 1674M 3802M 
+bring exit 0, 1 s, 9762784 B, hash-object 30fbea6f072710f8d540137e60684dd2fac0bd2f | brought so far: 2
+fold2_p1_older_read.py rows | root free at the start 1673 MB (no run under 1,640 MB), /dev/shm free 3792 MB
+the film /dev/shm/fold2_older/film_30fbea6f072710f8d540137e60684dd2fac0bd2f.glb: blob 30fbea6f072710f8d540137e60684dd2fac0bd2f, 9762784 B | the reference: blob 72111dd267045354bc5684d048816b2779a702a1, 28273 points
+ANOTHER MESH: the head has 27670 points, the reference 28273; no row is read by number. Beside it, by place alone: of the 27 reference places, a point of this head stands within 0.001 mm of 27, the farthest nearest point 0.000 mm
+ended: 0.1 s, memory at its peak 86 MB, root free 1673 MB, /dev/shm free 3792 MB
+read exit 0
+after, the copy gone: Avail 1674M 3802M 
+[number 30, commit d23ff6ad3af2a23c5392684c282effe0e7338539] 8:23:42 AM listing exit 0: film blob 966de67b74682c57a7c78b50807ff0835c202083, 9782420 B | before: Avail 1674M 3802M 
+bring exit 0, 1 s, 9782420 B, hash-object 966de67b74682c57a7c78b50807ff0835c202083 | brought so far: 3
+fold2_p1_older_read.py rows | root free at the start 1673 MB (no run under 1,640 MB), /dev/shm free 3791 MB
+the film /dev/shm/fold2_older/film_966de67b74682c57a7c78b50807ff0835c202083.glb: blob 966de67b74682c57a7c78b50807ff0835c202083, 9782420 B | the reference: blob 72111dd267045354bc5684d048816b2779a702a1, 28273 points
+ANOTHER MESH: the head has 27670 points, the reference 28273; no row is read by number. Beside it, by place alone: of the 27 reference places, a point of this head stands within 0.001 mm of 27, the farthest nearest point 0.000 mm
+ended: 0.0 s, memory at its peak 86 MB, root free 1673 MB, /dev/shm free 3791 MB
+read exit 0
+after, the copy gone: Avail 1674M 3802M 
+[number 34, commit 0b6be44abdf3b4f2d422170b883bec9ceec9ec82] 8:23:48 AM listing exit 0: film blob d48041942fb4c3c95b86646f9ab623ed39fceef3, 9662288 B | before: Avail 1674M 3802M 
+bring exit 0, 1 s, 9662288 B, hash-object d48041942fb4c3c95b86646f9ab623ed39fceef3 | brought so far: 4
+fold2_p1_older_read.py rows | root free at the start 1673 MB (no run under 1,640 MB), /dev/shm free 3792 MB
+the film /dev/shm/fold2_older/film_d48041942fb4c3c95b86646f9ab623ed39fceef3.glb: blob d48041942fb4c3c95b86646f9ab623ed39fceef3, 9662288 B | the reference: blob 72111dd267045354bc5684d048816b2779a702a1, 28273 points
+ANOTHER MESH: the head has 27718 points, the reference 28273; no row is read by number. Beside it, by place alone: of the 27 reference places, a point of this head stands within 0.001 mm of 27, the farthest nearest point 0.000 mm
+ended: 0.0 s, memory at its peak 86 MB, root free 1673 MB, /dev/shm free 3792 MB
+read exit 0
+after, the copy gone: Avail 1674M 3802M 
+[number 36, commit f57de3ac496a0aa48eee39b94b79e71476e43b71] 8:23:56 AM listing exit 0: film blob 9dc73e013aa02abd95d82f8eb6560606d22fb176, 9947004 B | before: Avail 1674M 3802M 
+bring exit 0, 1 s, 9947004 B, hash-object 9dc73e013aa02abd95d82f8eb6560606d22fb176 | brought so far: 5
+fold2_p1_older_read.py rows | root free at the start 1673 MB (no run under 1,640 MB), /dev/shm free 3791 MB
+the film /dev/shm/fold2_older/film_9dc73e013aa02abd95d82f8eb6560606d22fb176.glb: blob 9dc73e013aa02abd95d82f8eb6560606d22fb176, 9947004 B | the reference: blob 72111dd267045354bc5684d048816b2779a702a1, 28273 points
+ANOTHER MESH: the head has 27244 points, the reference 28273; no row is read by number. Beside it, by place alone: of the 27 reference places, a point of this head stands within 0.001 mm of 27, the farthest nearest point 0.000 mm
+ended: 0.0 s, memory at its peak 87 MB, root free 1673 MB, /dev/shm free 3791 MB
+read exit 0
+after, the copy gone: Avail 1674M 3802M 
+[number 38, commit 2fb2dc129f49b2bb7857ac2150fd0a1b261bcff5] 8:24:03 AM listing exit 0: film blob cc2f5505c581d5b3f04b6a2804dc21ee85328b20, 9558552 B | before: Avail 1674M 3802M 
+bring exit 0, 1 s, 9558552 B, hash-object cc2f5505c581d5b3f04b6a2804dc21ee85328b20 | brought so far: 6
+fold2_p1_older_read.py rows | root free at the start 1673 MB (no run under 1,640 MB), /dev/shm free 3792 MB
+the film /dev/shm/fold2_older/film_cc2f5505c581d5b3f04b6a2804dc21ee85328b20.glb: blob cc2f5505c581d5b3f04b6a2804dc21ee85328b20, 9558552 B | the reference: blob 72111dd267045354bc5684d048816b2779a702a1, 28273 points
+ANOTHER MESH: the head has 27675 points, the reference 28273; no row is read by number. Beside it, by place alone: of the 27 reference places, a point of this head stands within 0.001 mm of 27, the farthest nearest point 0.000 mm
+ended: 0.0 s, memory at its peak 87 MB, root free 1673 MB, /dev/shm free 3792 MB
+read exit 0
+after, the copy gone: Avail 1674M 3802M 
+[the oldest commit of the list, number 38, 2fb2dc129f49b2bb7857ac2150fd0a1b261bcff5] 8:24:24 AM its own record, one call, exit 0, 35682 B
+  parents: c7d70eb7c8caf8ab77b09b14b37d658d0eb733b2 | committer date 2026-12-05T20:31:56Z | files changed: 11
+  added pipeline/heads/vince/tripo/built/fit_head.json, blob 133c9879e5545330fc3f1caffa0d41af475025b7, 463 changes
+  added pipeline/heads/vince/tripo/built/vince-head.film.glb, blob cc2f5505c581d5b3f04b6a2804dc21ee85328b20, 0 changes
+  added pipeline/heads/vince/tripo/built/vince-head.rough.glb, blob 5b7d6ae5cba251f776da14896fdf309a72f60406, 0 changes
+  added pipeline/look/bench/vince_head_tripo/c7d70eb7_tripo_fit_rest_from_the_seat_x3_film_left_before_right_after.jpg, blob c2abbd6c856c6f4e9d96cfa5bbcaf05ee2b7a3fb, 0 changes
+  added pipeline/look/bench/vince_head_tripo/c7d70eb7_tripo_fit_rest_from_the_seat_x3_film_left_before_right_after.record.json, blob 14e9e37e19dc1014c0253d0ba45bb4674870cc51, 78 changes
+  added pipeline/look/bench/vince_head_tripo/c7d70eb7_tripo_fit_rest_from_the_seat_x3_rough_left_before_right_after.jpg, blob e812ef7c6d0128eb64e1cab3e84e91bae089f1ee, 0 changes
+  added pipeline/look/bench/vince_head_tripo/c7d70eb7_tripo_fit_rest_from_the_seat_x3_rough_left_before_right_after.record.json, blob 4dc5801b6f9091f7b2b8c549f233dc3016790984, 78 changes
+  added pipeline/look/bench/vince_head_tripo/c7d70eb7_tripo_fit_rest_front_proof_camera_left_film_right_F2_rest_panel.jpg, blob 67b08f4b25e026facaf50de970f77f4041a2839e, 0 changes
+  added pipeline/look/bench/vince_head_tripo/c7d70eb7_tripo_fit_rest_front_proof_camera_left_film_right_F2_rest_panel.record.json, blob 1f5c59e76dedb220ae9b911654d76b2a6a8d865f, 70 changes
+  added pipeline/look/bench/vince_head_tripo/c7d70eb7_tripo_fit_rest_side_proof_camera_left_film_right_P2_profile.jpg, blob d9d7fae1eb43b9b95ae988866444468a1624cabc, 0 changes
+  added pipeline/look/bench/vince_head_tripo/c7d70eb7_tripo_fit_rest_side_proof_camera_left_film_right_P2_profile.record.json, blob ae4e8ac5c9d800e5f503de0c5fe67eafdcd76a39, 71 changes
+  its message, whole:
+    | Vince head on Brandon's file: the rest proof from c7d70eb7 (front and side beside the sheets, the seat at 3x before and after, both tiers) and the two built files
+    | 
+    | Film bytes: the fitted film file 9,558,552 (pipeline/heads/vince/tripo/built/vince-head.film.glb, sha256 73ba2210...).
+    | The old head in public/assets/men (9,557,516) is untouched.
+    | 
+    | Built and drawn by fit_proof.sh from c7d70eb7c8caf8ab77b09b14b37d658d0eb733b2 with 0 changes; each picture has a
+    | .record.json naming it. JPEG at quality 90. Nothing is written on a picture.
+    | 
+    | MEASURED: film 28,571 points, 51,949 triangles, 8 draws, 68 shapes; rough 3,384,532 bytes, 7,986 points,
+    | 13,664 triangles, 4 draws, 68 shapes. Eyeballs of radius 28 mm, middles in mm in the head's frame:
+    | his left (47.81, -1.33, 4.27), his right (-52.84, -2.72, 1.31).
+    | 
+    | SEEN, NOT MET: a stepped dark outline and a skin-coloured wedge at the hair shell's edge on the temple and
+    | over the ear; a saw-tooth dark edge at the neck's ring and streaks down the neck; thin light scratches on the
+    | cheek from the seat; the upper lid's edge at the eye opening is broken.
+    | 
+    | Co-authored-by: Perplexity <noreply@perplexity.ai>
+THE WALK ENDED 8:24:59 AM: blobs brought 6 (bar: at most 9), of them read by rows 5, not read 1; no blob twice; copies left under /dev/shm/fold2_older: 0; root 1674M, /dev/shm 3802M.
