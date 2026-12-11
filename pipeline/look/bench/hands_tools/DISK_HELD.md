@@ -45,3 +45,16 @@ smaller); I touch none of them but for the links named above.
 
 After the links, about 302 MB more is free. The draws I named and did not make (the page read at a share, 38 to 50 MB;
 night.first's first tick, about 80 MB) would then fit over the 5,000 MB line. They stay not made: each needs the lead's word.
+
+## Done 05:28 MT, Dec 11 (MEASURED; link_dups.py go; prints t_link_done.txt, t_sha_before.txt, t_sha_after.txt)
+
+- 50 paths made links to 10 kept stills; the 10 kept stills are read-only. Free 5,038 MB before, 5,340 MB after: 302 MB.
+- Check: sha256 of each of the 109 whole frames taken by path before and after; all 109 paths read the same bytes after
+  as before; paths whose bytes differ: 0. No path is gone. The tree: 0 changed at ad2d9f1e.
+- Nothing else was removed. No still was cleared that is not held again byte for byte.
+- Found beside it, not made by this: seam/st_film and seam/st_rough as_it_stands.png were links to the kept standing stills
+  already (made Dec 11, 3:16 AM MT, with the seam build's read); they read the kept bytes. Two links in nail/
+  (after_film_400.png, after_rough_400.png, made Dec 10, 1:41 AM MT) point at rim_TIER_400.png, which is not there: those
+  two paths read nothing, and did not before this. I do not know of a number that reads them: UNKNOWN, not searched further.
+- A miss of mine: the mail that named this plan carried 5:28 AM; the clock read 05:27 when it left. One minute, by not
+  reading the clock right before the time was written.
