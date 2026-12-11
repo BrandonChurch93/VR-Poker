@@ -1,0 +1,146 @@
+// B6041 (4), scratch, removed after the run, committed to no tree: on the join (a484f8f5 with keysend.ts of 7ed25e2f), night.first by
+// SD_SEED, rough: where the money nearest the keys' kept place lies against the dealer's right hand through "take the keys".
+// Money here is every stack and roll on the table, whoever's id it stands under (the row (f)/(g) reads his own alone).
+// Printed: at keys_lost the pieces nearest the keys' kept place (centre to centre seen from above, and from the place to the box's
+// nearest side seen from above); through the part the least room between the hand's drawn points and any piece's box (and the depth if
+// a point is inside), by piece and by age; at the let go and at the tick of the least room, the nearest piece in the hand's own axes:
+// ALONG (wrist to middle knuckle, + is before the fingers), ACROSS (little knuckle to index knuckle, + is the thumb's side), UP (world).
+import * as THREE from "three";
+import { afterEach, describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { Thing, Vec3, World } from "../src/core/world";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
+import { forgetNoSteps } from "../src/scenes/table/handsteps";
+import { kindOf } from "../src/scenes/table/kinds";
+import { stepsOnMove } from "../src/scenes/table/onmove";
+import { readTheList } from "../src/sound/testing/listread";
+
+const SEED = Number(process.env.SD_SEED ?? 11);
+const ACTION = "take the keys";
+const f1 = (x: number) => (x * 1000).toFixed(1);
+const mm = (p: readonly number[]) => `(${p.map((x) => (x * 1000).toFixed(1)).join(", ")})`;
+const shown = (world: World, kind: string) => (world.game.happenings as unknown as { kind: string }[]).some((h) => h.kind === kind);
+const takeAway: (() => void)[] = [];
+afterEach(() => { while (takeAway.length) takeAway.pop()!(); forgetNoSteps(); });
+
+interface Box { id: string; owner: string; size: readonly number[]; p: THREE.Vector3; qi: THREE.Quaternion }
+const boxesOf = (world: World): Box[] =>
+  (world.things.list as Thing[]).filter((t) => t && (t.kind === "stack" || t.kind === "roll") && t.where === "table")
+    .map((t) => ({ id: t.id, owner: String(t.owner), size: kindOf(t.kind).size, p: new THREE.Vector3(t.p[0], t.p[1], t.p[2]), qi: new THREE.Quaternion(t.q[0], t.q[1], t.q[2], t.q[3]).invert() }));
+const loc = new THREE.Vector3();
+/** Room from a point to a box: over 0 outside (the distance to it), under 0 inside (the depth). */
+const room = (v: THREE.Vector3, b: Box): number => {
+  loc.copy(v).sub(b.p).applyQuaternion(b.qi);
+  const dx = Math.abs(loc.x) - b.size[0]! / 2, dy = Math.abs(loc.y) - b.size[1]! / 2, dz = Math.abs(loc.z) - b.size[2]! / 2;
+  if (dx <= 0 && dy <= 0 && dz <= 0) return Math.max(dx, dy, dz);
+  return Math.hypot(Math.max(dx, 0), Math.max(dy, 0), Math.max(dz, 0));
+};
+/** Seen from above: from a place to a box's nearest side (0 if over it). */
+const flatRoom = (x: number, z: number, b: Box): number => {
+  loc.set(x, b.p.y, z).sub(b.p).applyQuaternion(b.qi);
+  return Math.hypot(Math.max(Math.abs(loc.x) - b.size[0]! / 2, 0), Math.max(Math.abs(loc.z) - b.size[2]! / 2, 0));
+};
+
+describe("B6041 (4), scratch: the money nearest the keys' kept place against his right hand", () => {
+  it.skipIf(!builtOnDisk("rough"))(`rough: night.first, seed ${SEED}`, async () => {
+    await readTheList();
+    const man = await joinFromDisk("rough");
+    seatSal(man, config);
+    takeAway.push(registerSalHandSteps(man, config));
+    const night = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+    const world = night.engine.world as World;
+    const keysOf = (): Thing => (world.things.list as Thing[]).find((t) => t && t.kind === "keys")!;
+    let lost = -1;
+    for (let i = 0; i < 400_000 && !world.game.over; i++) { night.engine.step(1); if (shown(world, "keys_lost")) { lost = world.tick; break; } }
+    expect(lost, "keys_lost was shown").toBeGreaterThan(0);
+    const lay: Vec3 = [keysOf().p[0], keysOf().p[1], keysOf().p[2]];
+    const atLost = boxesOf(world);
+    const bones = man.bones.filter((o) => /_R$/.test(o.name) && /hand|thumb|index|middle|ring|little/.test(o.name));
+    const names = new Set(bones.map((b) => b.name));
+    const skins: { mesh: THREE.SkinnedMesh; points: number[] }[] = [];
+    man.root.traverse((o) => {
+      const m = o as THREE.SkinnedMesh;
+      if (!m.isSkinnedMesh) return;
+      const si = m.geometry.getAttribute("skinIndex"), sw = m.geometry.getAttribute("skinWeight");
+      if (!si || !sw) return;
+      const points: number[] = [];
+      for (let i = 0; i < si.count; i++) {
+        let w = 0;
+        for (let k = 0; k < 4; k++) { const b = m.skeleton.bones[si.getComponent(i, k)]; if (b && names.has(b.name)) w += sw.getComponent(i, k); }
+        if (w > 0.5) points.push(i);
+      }
+      if (points.length) skins.push({ mesh: m, points });
+    });
+    const get = (n: string) => { const o = man.root.getObjectByName(n); expect(o, `bone ${n}`).toBeTruthy(); return o!; };
+    const handR = get("hand_R"), mid = get("middle_1_R"), idx = get("index_1_R"), lit = get("little_1_R");
+    const W = new THREE.Vector3(), M = new THREE.Vector3(), I = new THREE.Vector3(), Li = new THREE.Vector3(), H = new THREE.Vector3(), v = new THREE.Vector3();
+    const along = new THREE.Vector3(), across = new THREE.Vector3(), r = new THREE.Vector3();
+    let since = -1, until = -1, touch = -1, letGo = -1, asked = false, first = -1;
+    let to: Vec3 = [NaN, NaN, NaN];
+    const byPiece = new Map<string, { least: number; age: number; inside: number; owner: string }>();
+    let least = Infinity, leastAt = "", leastAge = -1, leastId = "", insideTicks = 0, insidePointTicks = 0;
+    const insideAges: number[] = [];
+    const frames: string[] = [];
+    const frame = (label: string, age: number, boxes: Box[], ids: string[]) => {
+      handR.getWorldPosition(W); mid.getWorldPosition(M); idx.getWorldPosition(I); lit.getWorldPosition(Li); man.body.holds.R.getWorldPosition(H);
+      along.subVectors(M, W).setY(0).normalize();
+      across.subVectors(I, Li).setY(0); across.addScaledVector(along, -across.dot(along)).normalize();
+      const say = (name: string, p: THREE.Vector3) => { r.subVectors(p, M); return `${name}: along ${f1(r.dot(along))}, across ${f1(r.dot(across))}, up ${f1(r.y)} mm`; };
+      const parts = [say("the keys' kept place", new THREE.Vector3(to[0], to[1], to[2])), say("his hold", H), say("his wrist", W), say("index knuckle", I), say("little knuckle", Li)];
+      for (const id of ids) { const b = boxes.find((x) => x.id === id); if (b) parts.push(say(`${id} (${b.owner}) centre, box ${mm(b.size)}`, b.p)); }
+      frames.push(`SD seed ${SEED} ${label}, age ${age}, in the hand's axes from the middle knuckle at ${mm([M.x, M.y, M.z])} (along = wrist to middle knuckle seen from above, world ${mm([along.x, along.y, along.z].map((x) => x / 1000))}; across = little to index knuckle, + the thumb's side, world ${mm([across.x, across.y, across.z].map((x) => x / 1000))}): ${parts.join(" | ")}`);
+    };
+    let nearIds: string[] = [];
+    for (let i = 0; i < 2000 && !world.game.over; i++) {
+      const tick = world.tick;
+      const k = keysOf();
+      const sal = world.men.Sal!;
+      if (since < 0 && sal.action === ACTION) { since = sal.actionSince; until = sal.actionUntil; }
+      if (first < 0 && k.data.mvSeat === "Sal" && k.data.mvKind === "keys") first = Number(k.data.mvFirst);
+      if (first >= 0 && !asked && typeof k.data.mvSince === "number") {
+        asked = true;
+        const on = stepsOnMove(world.things.list as Thing[], k);
+        if (on) { touch = on.steps.touch; letGo = on.steps.letGo; to = on.move.to;
+          const bs = boxesOf(world);
+          nearIds = bs.map((b) => ({ id: b.id, d: flatRoom(to[0], to[2], b) })).sort((a, b) => a.d - b.d).slice(0, 3).map((x) => x.id);
+          console.log(`SD seed ${SEED} the keys' kept place ${mm(to)} (known at tick ${tick}); the pieces nearest it then, seen from above: ` + bs.map((b) => ({ b, d: flatRoom(to[0], to[2], b), c: Math.hypot(b.p.x - to[0], b.p.z - to[2]) })).sort((a, b) => a.d - b.d).slice(0, 5).map((x) => `${x.b.id} (${x.b.owner}) at ${mm([x.b.p.x, x.b.p.y, x.b.p.z])}, to its side ${f1(x.d)} mm, to its centre ${f1(x.c)} mm`).join(" | "));
+          console.log(`SD seed ${SEED} at keys_lost (tick ${lost}) the same from the kept place: ` + atLost.map((b) => ({ b, d: flatRoom(to[0], to[2], b), c: Math.hypot(b.p.x - to[0], b.p.z - to[2]) })).sort((a, b) => a.d - b.d).slice(0, 5).map((x) => `${x.b.id} (${x.b.owner}) to its side ${f1(x.d)} mm, to its centre ${f1(x.c)} mm`).join(" | ") + `; ${atLost.length} pieces on the table`);
+        }
+      }
+      man.drawAt(world, tick);
+      man.root.updateMatrixWorld(true);
+      if (since >= 0 && tick <= until + 12) {
+        const age = tick - since;
+        const boxes = boxesOf(world);
+        let inside = 0, tickLeast = Infinity, tickId = "";
+        for (const s of skins) for (const ix of s.points) {
+          s.mesh.getVertexPosition(ix, v).applyMatrix4(s.mesh.matrixWorld);
+          for (const b of boxes) {
+            const d = room(v, b);
+            const e = byPiece.get(b.id) ?? { least: Infinity, age: -1, inside: 0, owner: b.owner };
+            if (d < e.least) { e.least = d; e.age = age; }
+            if (d < -0.0001) { e.inside++; inside++; }
+            byPiece.set(b.id, e);
+            if (d < tickLeast) { tickLeast = d; tickId = b.id; }
+          }
+        }
+        if (inside) { insideTicks++; insidePointTicks += inside; insideAges.push(age); }
+        if (tickLeast < least) { least = tickLeast; leastAge = age; leastId = tickId; leastAt = `${tickId} at age ${age}`; }
+        if (age % 4 === 0 && age >= 24 && age <= 72) console.log(`SD seed ${SEED} age ${age}: the least room from the hand's drawn points to any piece ${f1(tickLeast)} mm (${tickId}); points inside a piece ${inside}`);
+        if (tick === letGo) frame("AT THE LET GO", age, boxes, nearIds);
+        if (tick === touch) frame("AT THE TOUCH", age, boxes, nearIds);
+        if (age === 44 || age === 52 || age === 60 || age === 64) frame("ON THE WAY", age, boxes, nearIds);
+      }
+      if (since >= 0 && tick >= until + 12) break;
+      night.engine.step(1);
+    }
+    for (const f of frames) console.log(f);
+    const rows = [...byPiece.entries()].sort((a, b) => a[1].least - b[1].least).slice(0, 8);
+    console.log(`SD seed ${SEED} THE WHOLE PART: keys_lost ${lost}, the keys lying at ${mm(lay)}, "take the keys" ${since} to ${until}, the touch ${touch} (age ${touch - since}), the let go ${letGo} (age ${letGo - since}), to ${mm(to)}; the hand's drawn points ${skins.reduce((n, s) => n + s.points.length, 0)}; the least room from them to any piece on the table ${f1(least)} mm (${leastAt}); ticks with a point over 0.1 mm inside a piece ${insideTicks}${insideAges.length ? ` (ages ${insideAges[0]} to ${insideAges[insideAges.length - 1]})` : ""}, point-ticks ${insidePointTicks}; by piece, the nearest eight: ` + rows.map(([id, e]) => `${id} (${e.owner}) ${f1(e.least)} mm at age ${e.age}${e.inside ? `, ${e.inside} point-ticks inside` : ""}`).join(" | "));
+    expect(since, 'the dealer did "take the keys"').toBeGreaterThan(0);
+    void leastAge; void leastId;
+  }, 300_000);
+});
