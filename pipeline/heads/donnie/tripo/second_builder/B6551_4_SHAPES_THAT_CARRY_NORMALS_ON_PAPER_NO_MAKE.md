@@ -1370,3 +1370,13 @@ shares_and_in_other_records.json (1,855 other records read).
   3,000 was not sought in its record: NOT READ. A found number
   may still stand by the wrong words (the 799's case).
 Forecasts in all: 165 cells, 51 not held, 2 not judged.
+
+## The 81 left with the older records beside: FORECAST (4:49 PM MT)
+
+The second tool (93894815f, unchanged) on the 81 that the read
+with the older records left. Forecast:
+- S1: under 45 of the 81 are classed "other" or "none".
+- S2: each of those, read by eye, is a line of code, a constant
+  of the format, a forecast's guessed end, a bar, a number of
+  NOT_MET.md, a blob's name, or one of the 18 named above; save
+  line 766's two, which are sought in their own record after.
