@@ -241,3 +241,15 @@ So No. 17's cell is fuller, as read: by his record the jaw's drop
 at the widest speech carries 98 in 100 of the count on both
 tiers; the pitch adds at "down"; the jacket's place is not parted
 there (UNKNOWN still). Nothing mended, nothing moved.
+
+## Nos. 3 and 5: FORECAST before the record is opened by key (3:52 PM MT)
+
+Next, by file, no run, no draw: line_px_on_the_join_by_part.json
+opened by key and checked against the file at 2c1ff4ebe.
+STATED, from no read:
+- F3a: it holds two rows of the line's px by part, summing to 178
+  and 179, with 6 on the head's skin in each.
+- F3b: the part with the most px in each row is a piece the fit
+  made (over 150 of the px).
+- F5a: the painted read stands in the same file and names 177 of
+  178 px changed; it names no shape and no lamp.
