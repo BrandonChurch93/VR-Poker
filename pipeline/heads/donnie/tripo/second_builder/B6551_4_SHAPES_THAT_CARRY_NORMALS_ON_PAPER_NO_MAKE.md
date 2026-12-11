@@ -578,3 +578,23 @@ of 799 (42.8 in 100).
 Forecast: Z8 MISSED (91.0 in 100 held; the mean 32.77, not 24 to
 32). Z9 MISSED (53.4 in 100 held; the mean 19.98, not 11 to 17).
 Sum by a tool's adding: 84 cells, 30 not held, 2 not judged.
+
+## What it costs the page in memory, by file and by sum (3:46 PM MT)
+
+Above I left "what the doubled stride costs" UNKNOWN. MEASURED by
+file (three 0.185.0, WebGLMorphtargets.js lines 33 to 45), nothing
+drawn; not a matter his records hold: three lays ALL of a draw's
+shapes in one float texture, whole (the file's sparse rows do not
+make it smaller): points x vertexDataCount x 4 floats x the
+shapes' count; vertexDataCount is 1 with POSITION alone and 2
+once any shape carries a NORMAL.
+
+BY SUM (a tool's product; the texture's rounding up to whole rows
+of the card's widest picture NOT summed, so these are floors):
+- fitted film 2da45963, the head's draw, 12,499 points, 67
+  shapes: 13,398,928 B as it stands; 26,797,856 B with normals.
+- the join's rough 6d6ee6fb, 6,785 points, 57 shapes: 6,187,920 B
+  as it stands; 12,375,840 B with normals.
+So a NORMAL in ONE shape doubles the head's shapes' texture on
+the card for all shapes, 13.4 MB more on the film head. UNKNOWN:
+what that does to the page's frame time; no draw was made.
