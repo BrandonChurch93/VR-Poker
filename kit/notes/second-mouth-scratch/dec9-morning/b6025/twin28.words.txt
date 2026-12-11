@@ -1,0 +1,7 @@
+Whether the base's 5 twin px lie on row 6714's triangles. Written at 9:32:43 PM MT Dec 10, before any number of it. By files; no bar; no draw.
+THE TOOL: t2_twin28.py = t2_twin26.py with ONE thing added, named: at each sample where the piece is truly nearest and the turned
+ read draws skin, the triangle each read names, its rows, and whether it holds row 6714 (the one point in which wr2 differs from
+ the old base, b6025/cmp27.out). Run on the old base's rough only.
+WHAT IT WOULD SAY: if every one of the 6 samples' true triangles holds row 6714, wr2's one moved point is where the twin went, by
+ files. If some do not, the twin's going on wr2 has another part I have not found, and I say which samples.
+Nothing made, carried, placed or named. No bar moved. Line 4 stays NOT MET whatever it prints.
