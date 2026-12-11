@@ -1,0 +1,35 @@
+p1_form_points_words.txt -- words and forecast BEFORE any tool, written 2:04:54 AM MT, Friday December 11, by /root/vince_head_second.
+p1_make_paper.txt's part D names as NOT READ: "the points the form moves were not laid under the px (the 98 against the 41 px)".
+This read is of that alone, on the placed film, in the kept seat still of the laugh (drawB). It rules nothing; it names no make;
+the form stays on paper. Dec 10's sum (way2_forecast.print, STATED by that print) read it by cells of 0.2 mm and a scale only:
+from the seat, cells of fold triangles holding a point over the rim 7.6 px; cells whose kind changes with the form 3.6 px.
+
+THE READ (by files and one kept still's rows; no make, no draw, no test, no bar; no file written; the still's colours not read).
+A new tool p1_form_points_read.py that carries two pushed tools by running their first parts, changing no line of them:
+ (1) way2_forecast.py from its first line up to its line "def wf(face):" (its line 46 by grep -n at 2:04 AM MT), with the film's
+     arguments of Dec 10 (own_peak_fold_eased.py, jaw050_rows_faces.py, line10_seat_faces.py, line10_rim_more.py,
+     line10_rim_sum.py, line10_rims.py, drawB's weights.jsonl, the game tree's names.ts): this finds the form again and gives
+     the points it moves and each one's drop. Its line "THE FORM found again" is set against Dec 10's kept line (way2.film.out).
+ (2) p1_film_stick_read.py from its first line up to the line that opens the still (as p1_film_points_read.py carried it): the
+     seat camera, the laugh's pose record, the head, the balls and the stick laid, and its own count of places.
+ Then: the box is widened to hold every triangle that holds a moved point (8 px around); by my 8 x 8 grid of 64 places a px,
+ without the stick and with it: places whose NEAREST surface is a triangle holding a moved point, in how many px, by the kind
+ of triangle; the control (the fold triangles holding a point over the rim) beside; and each of the moved points: its drop, the
+ px its place falls in, and that px's count. Depth among the head, the balls and (second count) the stick: body and room NOT laid.
+ NOT read: other poses; the close camera; the drawer's own 16 places; how the surface would stand WITH the form (the points are
+ laid as placed; nothing is moved). No word on how the still reads to the eye.
+
+FORECAST, before the tool exists.
+ F1: the form found again reads as on Dec 10: rounds 1, places 71 (not fold 0), points 98, greatest drop 0.86 mm, step 0.28 mm.
+     If not, the tool stops and I mail at once.
+ F2: all 98 are fold points; the 27 over the rim are all among the 98.
+ F3: the control without | with the stick: 527 in 41 px | 460 in 36 px (as the two prints before).
+ F4: triangles of the head holding a moved point: 150 to 300. Places nearest on one of them by the 64, without the stick:
+     600 to 1,600, in 45 to 80 px (9 to 25 px in sum); with the stick 5 to 20 % fewer.
+ F5: of those places, on triangles that are not fold triangles: 0 to 40.
+ F6: of the 98 points, 50 to 98 fall in a px that holds at least one place of the control (one of the 41 px).
+
+DISK AND SIZE, said first, sized from tonight's misses: root 1,666 MB, /dev/shm 3,835 MB (2:04:31 AM and 2:02:58 AM MT, MEASURED).
+0 MB of root but the print (forecast 8 to 16 kB) and about six pushes. Memory: forecast 350 to 900 MB (the stick tool alone
+301 MB; the form's sum on film was not measured for memory on Dec 10: UNKNOWN). Time: forecast 90 to 220 s (Dec 10: the form's
+whole sum 61 s on film; the points tool 57 s). One process; nothing beside it.
