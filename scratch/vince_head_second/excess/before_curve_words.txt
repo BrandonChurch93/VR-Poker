@@ -31,3 +31,13 @@ SECOND FORM OF THESE WORDS, ADDED AFTER THE FIRST RUN (seat, rough) WAS READ, an
      20 px or more: the least and greatest of the steps' middles of X's own G/R and B/R, and the same of a's. No bar; it rules nothing; that X's
      colour stands near or far from a light's says nothing by itself of what the page does.
  The tool's second form adds (3) and changes no other sum; the first run's output is kept (bcr_seat_rough.first.out).
+
+THIRD FORM OF THESE WORDS, ADDED AFTER ALL FOUR RUNS OF THE SECOND FORM WERE READ, and said so: nothing above is changed. In all four runs the ratio
+ X / a stood at one G/R and one B/R in every step and set, above 1, and no light written in config/look.json's lightGroups has its G byte above its R
+ byte. a is the texel times the file's COLOR_0. So one plain line is ADDED, named after those numbers were seen and therefore no test of F1 or F2:
+ (4) THE TWO PARTS OF a: for each set, all its px: the middle of P, the px's mean of COLOR_0 as the earlier tool holds it (R, G, B of 255); the
+     middle of the texel alone made linear, t = a / (P / 255); and the middle of X / t channel by channel with its G/R and B/R. One line a view
+     and tier, set OVER, steps of 20 px or more: the least and greatest of the steps' middles of the G/R and B/R of X / t, and whether both stand
+     within 0.05 of the lamp's in every step (YES or NO). No bar; it rules nothing; a YES would say only that the numbers can be written as the
+     texel alone times the lamp's colour, not what the page does. A px with a channel of P under 1 of 255 is left out and counted.
+ The tool's third form adds (4) and changes no other sum; the second form's outputs are kept (bcr_<view>_<tier>.second.out).
