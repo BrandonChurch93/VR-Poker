@@ -318,7 +318,8 @@ points to a block at its foot. Nothing is built.
     skin and reads 0 in all 16 rows; the 3,935 px are the jacket's
     draws, printed beside, under no bar. Rough alone is red (4,090
     px; the widest speech 4,009). My own B6503 table said so at
-    2:2x PM; I did not read it first. Not mailed wrong.
+    2:2x PM; I did not read it first. Whether a mail carried
+    it I cannot show (no copy kept); the next mail corrects it.
 67. Added 4:12 PM MT: No. 2 (the corner's three rows) read by key in his
     record: rough alone, the widest speech, 416 black px in the
     corner's box, 39 on the rows, 375 the mouth's. His film at

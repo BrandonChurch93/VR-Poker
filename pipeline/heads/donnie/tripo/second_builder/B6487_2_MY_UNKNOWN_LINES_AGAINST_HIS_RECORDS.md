@@ -489,8 +489,11 @@ body's skin. On rough: not parted (one draw).
 The same miss a fourth time today: my own paper of 2:2x PM
 (B6503's table, No. 17) says "film reads 0 against the body's
 skin in all 16". I did not read it before I wrote.
-Not mailed wrong: neither the 3:56 PM nor the 4:04 PM mail
-carried the line. Set right in the one page and the state.
+Set right in the one page and the state.
+SET RIGHT 4:17 PM MT: I wrote here "not mailed wrong". I cannot
+show that: I kept no copy of my mails' words on this disk. The
+next mail says the correction outright, and from here each
+mail's words are kept in MAILS_SENT.md.
 Forecasts in all: 114 cells, 40 not held, 2 not judged.
 
 ## No. 13: FORECAST before a read by file (4:14 PM MT)
