@@ -5612,3 +5612,43 @@ Forecast, before it runs:
 - X5 (low trust): in the 5 quarters starts the whiskey bottle lies down (its own up under 0.5) before the step of the first tick my copy gives it a number; in the other 53 starts the copy gives it none.
 
 Nothing named, offered or laid. The found faults stand by name, not mended.
+
+## 117. As found: what parts the 42 from the 16 is the record's around when the reach ends; the whiskey bottle lies in 7. In words: the 7 that nothing names, and the bottle in the 900 (11:50 AM MT)
+
+**Section 116's read as found.** Run after section 116 was pushed (f9354132; units151 exit 0, 75 passed, 3 expected fail of 78, 178.09 s), on 1c6baf8b checked out with no branch, the tree's status 0 after. Counts and ranges by a script over the print.
+
+MEASURED (`npx tsx /tmp/fg/lv/cfg/why16.mts` on 1c6baf8b, exit 0, 11 s, error file 0 bytes, 117 lines: 58 W58, 58 W16, 1 SUM58).
+
+- X1 MET, the control: the W58 and SUM58 lines are byte for byte why58.mts's (diff 0, 59 lines).
+- X2 MET: in 42 of 42 keepOut still moves the wrist on the tick before the hold tick.
+- X3 FELL by one: in 14 of the 15 the real wrist moves on a tick after keepOut's last. In quarters seed 13 keepOut still moves the wrist on the tick before the hold tick (1.6 mm) and the real wrist last moved four ticks before.
+- X4 FELL: on the tick before the hold tick the record's around is 0 in 7 of the 16 and over 0 in 9 (0.005 to 0.228: quarters seeds 1987, 4, 9, 13, 40, 46, 58, 80 and flare seed 17). In the 42 it reads 0.345 to 1.000.
+- X5 FELL in its second half: my copy gives the whiskey bottle a number in 7 starts, the 5 quarters (seeds 13, 40, 46, 50, 54) and 2 of the 42 (flare seeds 54 and 60); in the other 51 none. Its first half MET: in 7 of 7 the bottle's own up axis reads 0.000 of upright (by the port's shape) before the step of the first tick the copy gives it a number (ticks 23 to 28; 68.9 to 90.5 mm from its place in the grip; its axis 13.5 to 30.0 degrees from across the palm). The bottle's number is over the glass's on 1 to 5 ticks in the 5 quarters starts and on none in the 2 flare starts.
+- What parts the 42 from the 16 on the tick before the hold tick is the record's around (0.345 to 1.000 against 0.000 to 0.228). In both the real wrist has stopped by then: it last moved 3 to 11 ticks before that tick in the 42 and 4 to 11 in the 16.
+- In the 15 of the 16, keepOut moves the wrist first on ticks 23 to 30 and last on ticks 25 to 37; its last tick is 9 to 17 ticks before the tick before the hold tick in 14, and that tick itself in quarters seed 13.
+
+**A MISS of mine, corrected at once in Mail 430.** Mail 429 gave that last range as "6 to 17", a number from my head. The script prints 9 to 17. From here no range goes into a mail unless a script printed it.
+
+**NEW, found, no bar, no row: the whiskey bottle lying in 7 of the 58 tipped-glass starts** (by the port's shape, on the tick my copy first gives it a number). Whether it stands in the other 51, and in the 842 starts that are not among the 58, is UNKNOWN; the read below asks it of the 900.
+
+**A default said to the lead in Mail 429.** The line of reads of sections 106 to 116 has said what it can from outside. What is left of it is the system's own word on which thing the around is for, and that needs a src line in the hands' file. I do not open it.
+
+**The words of two reads, before they run.** Both on 1c6baf8b checked out with no branch, read-only, no src line, no row, no bar.
+
+(1) `npx tsx /tmp/fg/lv/cfg/seven.mts` (scratch, 77 lines, sha256 211d3b56cee2ce4428cab837f0e905de89595c4751e9b9c1a5e0d812c5971e91). The 7 starts of asked2 in which the thing asked for moves before its hold and neither the table's push on a copy nor any thing's own record of a hit names it (darts right seeds 45, 54, 79, 80; flare right seeds 9, 14, 80). On the tick it first moves (asked2's rule, over 0.01 mm from where it lay at the asking) and on the tick before: every thing on the list that moved, woke, slept or had a key of its data changed in that step, with how far it moved, how far its middle lay from the thing asked for's before the step, and the changed keys with their values; the table's record of the hand before and after. A SUM7 line.
+
+Forecast: 
+- Z1, the control (good trust): the tick is asked2's tick in 7 of 7.
+- Z2 (low trust): in each of the 7 glass.You moved in that tick's step.
+- Z3 (low trust): in each of the 7 glass.You's own record of a hit is new in that step and names another thing (the record holds one name).
+If Z2 and Z3 fall the print still lists what did move; I say what it lists and call it a reading.
+
+(2) `npx tsx /tmp/fg/lv/cfg/bottle900.mts` (scratch, 70 lines, sha256 c1afb3fd6136d6d5abbef66182703e7ce39e95f317d60a796a92aab510926f50). My 900 starts as asked2 lays them. Per start: whether glass.You and the whiskey bottle carry the table's tipped mark (data.tip) at the asking; the first tick each carries it; whether each carries it on the tick before the phases' hold tick; where the bottle then is and how far its middle lies from where it stood at the asking. A line per start in which either is tipped, a SUMB line per order and hand, and one for all. About two minutes by asked2's time.
+
+Forecast:
+- Y1, the control (good trust): glass.You tipped on the tick before the hold tick in 58 starts, all the right hand: bottle rocket 5, darts 24, quarters 15, flare 14, the seeds asked2 names.
+- Y2 (medium trust): neither is tipped at the asking in any of the 900.
+- Y3 (low trust): the whiskey bottle is tipped on the tick before the hold tick in 7 starts or more, all the right hand, in the quarters and the flare only.
+- Y4 (low trust): every start in which the bottle is tipped is one of the 58.
+
+Nothing named, offered or laid. The found faults stand by name, not mended.
