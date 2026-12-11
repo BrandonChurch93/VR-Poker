@@ -4488,3 +4488,18 @@ seat's line (+ toward the seat).
 
 A count of his points is not a count of px. It names no bar and words no rule; QH5 stands as worded. No file written;
 nothing built; the ONE build unspent; no bar moved.
+
+## 7:01 PM MT, Dec 10: words pushed BEFORE the count: the px by the corner that carries them (job 1176); a limit said
+
+A LIMIT of my reads of 5:36 PM, 6:40 PM and 7:00 PM, said now: in `hairline_px_from_his_by_way_and_by_point.py`
+"by point" means the moved point NEAREST THE PX IN THE PICTURE (its own words: "the px nearest it"), not the corner
+whose move changes the px. So "the 7 points" and "the 4 points" are lists by nearness in the picture. The forecasts'
+bars and px counts (QH4, QH5, the factors) do not rest on that list's meaning; the choice of which points to shorten
+did. (Also: in the 7:00 PM section "218 of 309 (by my sum)" is the tool's own 309, not my sum.)
+A read to set beside it, by a new tool (`hairline_px_from_his_by_the_corner_that_carries_them.py`; setup letter for
+letter that of the by-way tool): each changed px (over 0.25 mm, where his file has a place) goes to the corner of its
+front triangle at standing whose move, times its weight at that px, changes the depth most; for each moved point (with
+the points that share its place): its px, the four ways (stood before his / behind his; comes nearer / goes back),
+toward his, from his, and the middle of ours less his at standing; the points with more px from his than toward, in
+each seat read and in all four. On QH5's float32 record. It names no bar and words no rule. No file written; nothing
+built; the ONE build unspent; no bar moved.
