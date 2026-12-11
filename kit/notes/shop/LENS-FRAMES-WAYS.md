@@ -5696,3 +5696,19 @@ Nothing named, offered or laid. The found faults stand by name, not mended.
 (5) The re-read after the compaction (kit/addenda/016, kit/shared/HOUSE-RULES.md, kit/PROGRESS.md on main 962190e2, fetched to FETCH_HEAD only, no branch, status 0 after; a read not ordered by name, named in Mail 432). STATED: nothing in them turns a standing order of mine. FOUND LET LIE, mine: `kit/notes/shop/NOT-MET.md` was last changed Dec 10, 5:30 AM MT (MEASURED, `git log -1` on the file). It is brought up in the commit after this one.
 
 Nothing named, offered or laid. Nothing mended.
+
+## 120. In words, forecast first: the bottle in the 900 on the joiner's 0743e0b4, on f0aca6de and on the hands' trial 1708c54c (12:08 PM MT)
+
+**Why.** The found fault of the whiskey bottle carries one UNKNOWN that a read from outside settles: whether it lies tipped on the two other trees a ruling may weigh (the from-over way on scratch, the hands' trial) and on the joiner's tip. The lead sent the bottle to the hands' builder in B6384 (4). A default of mine, not ordered by name; named in the next mail at once.
+
+**The read.** `npx tsx /tmp/fg/lv/cfg/bottle900.mts`, unchanged (sha256 c1afb3fd…, the tool of section 118), read-only, on three trees checked out one after the other with no branch, the tree's status 0 after each, one process at a time, disk printed before each: (a) the joiner's 0743e0b4; (b) my scratch f0aca6de; (c) the hands' trial 1708c54c25a7176613a6c7ceb633f5e61b9fc1f5 (I ask him nothing for it; no branch of mine). No src line. The print of 1c6baf8b (section 118) is the base.
+
+**Forecast, before the first run.**
+
+- N1, THE CONTROL: on 0743e0b4 the print is byte for byte the base (as asked2's and the three prints of section 100 were).
+- F1, THE CONTROL on f0aca6de: at the asking neither tipped in 900 and a whiskey bottle on the list in 900; glass.You tipped on the tick before the hold tick in 0 of 900 (section 94's B1, by another tool).
+- F2: on f0aca6de the whiskey bottle is tipped on the tick before the hold tick in 93 of 900 or more, all in the right hand's quarters and flare. Reason: the hand's push names the bottle in 180 of 180 there against 151 on 1c6baf8b (section 97).
+- F3: on f0aca6de none tipped in the other eight pairs.
+- H1: on 1708c54c the print is byte for byte the base. Reason: his one file changes four pairs (bottle rocket left, dice right, darts left, quarters left), and the base has no line in any of them.
+
+A forecast that falls is said as fallen, first. Nothing is mended, named, offered or laid; f0aca6de stays scratch; the hands' trial is his.
