@@ -1,0 +1,60 @@
+p1_make_paper.txt -- ON PAPER, NO MAKE, NO DRAW: the lead's B6103 (4), "which of the 27 film points lie under the 41 px of your
+64-place count, and the cheapest make you would name for them, with every line of your table you forecast it turns".
+Written 1:43:39 AM MT, Friday December 11, by /root/vince_head_second. Nothing here is made, ordered or asked for; the form at the lip is not
+changed tonight (B6024 (2)(a)). Labels: MEASURED = read in a print named here; RECKONED = my own step from such numbers; FORECAST;
+UNKNOWN. No word on how anything reads to the eye.
+
+A. WHICH OF THE 27 (MEASURED, not_met_table.p1_film_points.print.txt, read 1:41 AM MT; details in p1_film_points_note1.txt).
+ All 27 lie under the 41 px. With the stick laid, 24 lie under the 36 px (not 6378, 6379, 27889). 23 have a place of the 64-place
+ count on a triangle of their own; 4 have none (6013, 27831, 27834, 27904), three of them at the place of a point that has. The 27
+ stand at 18 places. So the px name no smaller set than the 27: a make for fewer leaves points over and the row NOT MET (RECKONED).
+
+B. THE CHEAPEST MAKE I WOULD NAME. Its sums are not new: they were read on this same placed pair on Dec 10 (own_peak_fold_eased.print.txt,
+ way2_forecast.print.txt, way2_bytes.print.txt; MEASURED then as sums by files, nothing made). Two forms hold all 27:
+   "dent"  : the over points alone lowered to 0.45 mm over at the page's own peak. Film: 18 places move, no other; greatest drop
+             0.86 mm, greatest step to a neighbour 0.54 mm; the row then 0 of 134 over, the highest 0.50 mm: AT the 0.5, no margin.
+   "fold 2": each drop spread over the fold's own points within two rings (what shows of the lip and the rim stay). Film: 98 points
+             at 71 places move, none of them not a fold point; greatest drop 0.86 mm, greatest step 0.28 mm; the row then 0 of 134
+             over, the highest 0.45 mm: a margin of 0.05 mm, and a margin is not room.
+ I would name "fold 2", FILM ALONE, carried in the moves of mouthStretchLeft and mouthStretchRight (0.45 each at the page's own peak,
+ line C6.21; 0 at the row's face with jawOpen 0.50, at C6.07 and in the draw's row that has no line; by way2_forecast.print). Why this one: of the forms that hold the fold it has the
+ least greatest step (0.28 mm) and a margin; both forms cost the same in everything else I can count.
+ WHAT IT COSTS, as far as counted:
+   bytes: 0 B by sum (both shapes name all 98 points already): film 9,989,532 B, spare 10,468 B, unchanged by sum. MEASURED Dec 10.
+   pins : pipeline/heads/vince/tripo/shape_pins.json holds a 64-character word beside mouthStretchLeft twice and beside
+          mouthStretchRight twice (grep, 1:42 AM MT). What those words are taken over: NOT READ tonight. If over a shape's moves, the
+          make moves two pins on film, and B5912 (7) says no pin is moved: that alone needs a ruling. FORECAST, not read.
+   process: one make of the film; the gate (5:33:06 to 5:51:51 AM MT on Dec 10 by the words of commit 85a2bb58: 18 min 45 s RECKONED); one draw for a blind sheet
+          (eight film stills took 4 MB of root in drawB, MEASURED from its log); the two mails before a placing. Root stands at
+          1,668 MB against no run under 1,640: a gate and a draw do not fit here now (FORECAST from the gate's and draw's own sizes,
+          not sized again tonight).
+ The rough's row (3 of 27) is not in the question; the same form on rough: 21 points at 16 places, greatest step 0.66 mm, 0 B.
+
+C. EVERY LINE OF THE TABLE (not_met_table.print.txt), what I forecast "fold 2 on film alone" turns.
+ TURNS, by sum:
+   P1 film: 27 of 134 -> 0 of 134, the highest 0.45 mm against 0.5 (margin 0.05 mm). At the peak ALONE: along the laugh's rise the
+            same code reads 12 over at 0.9 of the peak (highest 0.65 mm), 28 at 0.8, 59 at 0.5 with the form (as placed 30, 38, 62).
+            The row reads the peak; the rise is no row.
+ READS WORSE, by sum:
+   line 8 film (row B; points, median, over 10, over 20, greatest): (81, 16.7, 60, 25, 66.4) -> (81, 16.5, 60, 25, 75.0). No band
+            point moves; 19 skin triangles hold a place of the band and a place that moves. It stays NOT MET by name either way.
+ DOES NOT TURN, by sum:
+   P1 rough: 3 of 27 stays (rough is not made).
+   line 10: front 0.074, 0.095 and seat 0.114, 0.139 at the page's own peak, the same with the form; at the row's face (jawOpen 0.50,
+            no mouthStretch) as placed. Stays NOT MET by name.
+   line 4 (row 585) and P2: the stick's sum reads -2.50 mm at the peak with the form as without, -1.91 mm at the row's face as
+            placed (the table's own P2 number, -2.56 mm, is the scratch row's and was not summed with the form). Parked rows.
+ UNKNOWN, read by no sum of mine with the form (way2_forecast.print's own last words): lines 1, 2, 3, 5 (rows 665, 719, 540, 596:
+            parked) and the teeth's row. Also UNKNOWN: line 9 (row A, a side of the band at the laugh), line 13 (the hold's own bar
+            at every pose), line 23 (the laugh's chin drop and teeth rows gap): each reads a face that may hold mouthStretch.
+ NO CHANGE BY WHAT THE MAKE WOULD TOUCH (RECKONED, not read): the make changes two shapes' moves and no rest byte, so a line read at
+            rest reads the same numbers: lines 6, 11, 12, 14, 16 (point 5830's colour and jawOpen move are no part of it). Lines 19 to
+            22, 24, 25 and both rows of line 17 read the eyes, brows and lids, where no fold point lies.
+ TURNS IN ITS WORDS ONLY: every film line that says "on the placed pair" or "UNKNOWN on 85a2bb58" would say it of a new blob;
+            line 7's record at 0743e0b4, which names 29570caa (STATED by the lead, B6094 (3)), would name the film before the new one; my kept stills of the placed film would be stills of the pair before.
+ Sum: of the table's lines, ONE is forecast to turn to MET (P1 film, by 0.05 mm), ONE reads worse (line 8 film's greatest), the
+ others stay as named or UNKNOWN.
+
+D. WHAT WAS NOT READ for this paper: the form's sums were not run again tonight (the placed pair is the same blobs as on Dec 10);
+ the points the form moves were not laid under the px (the 98 against the 41 px); whether the 0.05 mm holds at the drawer's own
+ float width; the pins' meaning; every line named UNKNOWN above.
