@@ -583,3 +583,28 @@ Forecasts: L1 held. L2 held. L3 MISSED (0.69 mm higher at x 0, not
 (each of the five over 0.5). L5 MISSED (-2.73, not -6.0 to -3.5).
 This is a read of points on a raw file. It calls nothing MET or
 red on the join's film; the row itself did not run on it.
+
+## His rough corner records, opened (2:53 PM MT, by file, no run)
+
+Of his 28 corner-named json records (nose, mustache, disc left
+out), 4 opened so far for what they say of themselves (STATED from
+their own "what" or "says"; no number of theirs is carried here):
+
+- corner_black_on_the_page_26_3.json (B1838 (5)): black px on the
+  three corner triangles of rough at the widest speech. Not the
+  laugh.
+- laugh_corner_dots_trials_not_landed.json (B2686 (2)): "three pale
+  dots and the dotted edge at the image-right corner of rough's
+  mouth at the laugh"; trials not landed.
+- fleck_at_the_mouths_corner_at_the_laugh_two_trials_rough_...json
+  (B2445 (3)): "rough's five doubled pairs at the mouth's corner at
+  -x at the laugh"; two trials not landed.
+- corner_trials_rough_not_landed_px_outside_the_opening.json
+  (B2529 (4)): rough's corners at the widest speech and at jawOpen
+  1; px outside the opening.
+
+So his records do name the rough's mouth corners at the laugh as a
+place of px faults (dots, a dotted edge, a fleck), on older rough
+files. None of the four gives the height of the opening's ends in
+mm. The other 24 are NOT READ. Whether those px faults stand on
+the join's rough 6d6ee6fb today: NOT READ (no draw made).
