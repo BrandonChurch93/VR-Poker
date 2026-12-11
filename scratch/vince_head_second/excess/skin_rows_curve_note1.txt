@@ -1,0 +1,31 @@
+skin_rows_curve_note1.txt -- the forecast of skin_rows_curve_words.txt against the read, written 12:57:40 AM MT, Friday December 11, by
+/root/vince_head_second. The print: not_met_table.skin_rows_curve.print.txt (72 lines; rough 1.0 s, peak 141 MB; film 1.4 s, 246 MB;
+both exit 0; root 1,671 MB before and after). Every number MEASURED by that print. By kept stills and files alone: no make, no draw, no
+test; nothing written into a tree; no bar; no line of the light's file changed. No word on how a still reads to the eye.
+
+CONTROLS. skin_rows_read.py, carried whole, prints its middles again as in skin_rows.print: rough -3.49, -0.81, left -2.85; film -3.31,
+-0.81, left -2.51. 44 px a tier, 44 taken back whole, 0 of 11 columns dropped. The page's last pass (exposure 1.0, aces, gain
+[1.13, 0.93, 0.93], lift 0, saturation 1; the 15 lines of sampler.ts) is the same in my clone, my game tree and the export, though the
+blobs of config/look.json and src/core/sampler.ts in my clone are not the drawer's (MEASURED; so page_steps_read.py and addendum Z, which
+read the clone's copies, took the drawer's numbers).
+
+FORECAST AGAINST THE READ (the middle of the 11 columns, peak less skin, in q).
+                                   rough                              film
+ the four stages:  D_unlit -0.81 | D_before the curve -1.30 |   D_unlit -0.81 | D_before -1.08 |
+                   D_after the curve -3.30 | D_still -3.49      D_after -3.08 | D_still -3.31
+ V1 (the part BEFORE the curve within 0.5 of 0):        -0.23  HELD          -0.15  HELD
+ V2 (the part IN THE CURVE the greatest, -1.5 or lower): -2.21  HELD          -2.15  HELD
+ V3 (the part IN THE COLOUR STEP within 0.7 of 0):      -0.20  HELD          -0.21  HELD
+ V4 (the level higher on the peak row in 9 or more):    9 of 11 HELD         11 of 11 HELD
+ LEFT after the texels (as before):                      -2.85                -2.51
+ The middles need not add up; the means of the three parts do: rough -0.20, -1.87, -0.18 (sum -2.25); film -0.15, -1.92, -0.18 (-2.25).
+
+WHAT IT MEASURES. On these 11 columns the level before the curve stands on the peak row at 1.82 (rough) and 1.83 (film) of the skin
+rows' (middles 0.1005 against 0.1856; 0.1003 against 0.1909). What a px has of light and grade is one colour on both sets of rows
+(G/R 1.746 and 1.751 rough, 1.754 and 1.751 film; B/R 1.573 and 1.562, 1.575 and 1.582). So of what is left after the texels, the
+greater part arises IN THE TONE CURVE, at the differing level: MEASURED here, where skin_rows_note2 (4) had it RECKONED with "how much:
+UNKNOWN". The UNKNOWN of that note is closed for these 11 columns on both tiers.
+
+WHAT IT DOES NOT SAY. Which lamp or term of the light's file gives the level (addendum AI's hfFelt x hfDownCap is on the head's normals,
+not on these px's own read); the 28 columns beyond these 11; the close view. No number of line 12's bar (R1, R2) is read here and
+nothing of it changes: line 12 stays NOT MET by name on the placed pair. Nothing of this is said to the joiner or the faces' owner.
