@@ -1,0 +1,38 @@
+five_gaps_words.txt -- words and forecast of THE READ ordered by the lead's B6529 (3), by /root/vince_head_second, written after the
+clock read 2:56:45 PM MT, Friday December 11, before any tool or number of it exists. Read only, by file and by sum, on the placed
+pair at 85a2bb58 (rough blob b8de1b3f, film blob 4bcaaff2): no mend, no mark, no head file, no paint, no test changed; no draw.
+
+THE FIVE: the doubled skin rows that a triangle holds and that part by over 0.05 mm at the first mouth's builder's pose file (blob
+8351d0ab; tick 92's by his word): rough rows 1058 and 3500; film rows 684 and 14087, 11988 and 11990, 1971 and 11568, 547 and 12070.
+The tool finds them again by pair_part.py's rule and reads whatever pairs that rule gives.
+
+WHAT IS READ, for each pair:
+(a) what the place is: the nearest row at rest of each other part of the head (teeth, tongue, gums, lining, hair, brow) and of
+    the skin behind the lips, in mm, and the distance to each eyeball node's own place.
+(b) which shape parts it: for each shape of the pose, the weight times the difference of the two rows' stored moves, in mm; and of
+    all the head's shapes at weight 1, how many part the two rows by over 0.001 mm and which parts them most. Beside, for the mend
+    on paper: each row's own picture place, normal and point colour, and how many skin triangles hold each.
+(c) px, by sum, 1280 x 720, cameras as line_edge_read.py names them: the seat 0,1.25,0.898,-0.859,1.23,0,70 and the close camera
+    0,1.25,0.898,-0.827,1.26,0,13.3 (one eye for both). The gap in px = the distance between the two rows' px. Read at: R = the
+    kept seat rest (its shapes, its world); L = the pose's shapes in the world of the page's laugh still I hold; T = the pose's
+    shapes with THE HEAD TURNED TO THE PLAYER, a world by sum: the kept rest's world turned about the room's upright through the
+    head's own place until the head's z axis lies in the upright plane through the eye. No world of tick 92 is held: UNKNOWN.
+(d) whether its faces look toward the eye: of the skin triangles that hold either row, how many have their front (the file's own
+    winding) toward the eye, at R and at T.
+(e) what lies behind: along the line from the eye through the middle of the two rows at L and at T, every triangle of the head's
+    mesh it meets (the eyeballs, the stick, the body and the room are NOT in the sum): the nearest in front of the gap by over
+    0.5 mm (its part, how far in front), and the nearest behind by over 0.5 mm (its part, how far behind, front or back toward
+    the eye).
+(f) NEAR AND NOT EQUAL, the nearness named before the count: two skin rows that a triangle holds, whose stored places at rest are
+    not equal and lie no more than 0.010 mm apart; beside, the same count at 0.001 mm and at 0.100 mm. Of those at 0.010 mm: how
+    many are the two ends of one triangle side, and how many stand at the pose over 0.05 mm further apart than at rest.
+
+THE FORECAST, written before any number of it:
+G1 the nearest other part to the place is hair for at least 4 of the 5, within 10 mm.
+G2 browInnerUp carries the greatest share of the parting for at least 3 of the 5.
+G3 each of the five gaps stands under 1.0 px at the seat at R, L and T; at the close camera none over 6.0 px and at least one over
+   1.0 px at L.
+G4 at R at least 3 of the 5 have a holding triangle whose front is toward the eye.
+G5 behind no gap, at L or T, is the nearest thing a part of the mouth (teeth, tongue, gums, lining).
+G6 near and not equal at 0.010 mm: rough no more than 20 pairs, film no more than 100; none over 0.05 mm further apart at the pose.
+Cost: root 0 MB; under 700 MB held; under 90 s a tier. One process at a time, through the guard. No run under 1,640 MB on root.
