@@ -1,0 +1,17 @@
+lip_room_words.txt -- words of the read lip_room, written before its tool exists. By /root/vince_head_second. Kept stills alone (the eight seat
+stills of part_fall): no draw, no test. NO BAR IS OFFERED; nothing is ruled, placed or named. No word on how a still reads to the eye.
+WHY: note 2 of the paper says line 11's rule and the light's row B4816's rule may leave room between them. This read puts numbers of the stills
+at hand beside that sentence; it does not show that a picture holding both exists.
+WHAT IS READ, per way and tier, on the 28 columns x 624..651 of the seat still, by lips_rest_outline.py's written recipe for the upper side
+(redness q = 100 (R - G) / (R + G + B); the line's row = the row of y 363..369 of least mean luma over x 637..647; the line's px in a column =
+the px of least luma within 2 rows of it, the upper at a tie; the skin's q = the mean q of rows -14, -13, -12 from the line's row; the peak = the
+greatest q of the px 2 to 8 rows over the line's px):
+  d = peak q less the skin's q, by column: middle, least, greatest, and the count of columns with d no less than 2.0;
+  R / G at the peak's px: middle and greatest; R / G of the skin (mean R over mean G of the same three rows): middle;
+  THE SUM, by column: the R / G of a px that has the skin's B and the skin's R + G but a q 2.0 over the skin's, less the skin's R / G: middle
+  and greatest over the columns. (It says how far R / G must stand over the skin's for line 11's recipe to read a lip at all in that column.)
+CHECK written before the number: C1: the count of columns with d no less than 2.0 equals 28 less the count "columns with none" that
+upper_lip_red_row.py printed for the same still (asis 25, cap0 25, boxz 4, both 4, each tier). If NOT MET, my copy of the recipe is not the
+tool's and the read's numbers are void.
+WHAT IT IS NOT: B4816's cheek is another region on another still; "the skin over the lip" here is not its cheek, and 0.15 over the cheek's R / G
+is not laid here as met or not met.
