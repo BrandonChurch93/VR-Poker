@@ -389,3 +389,30 @@ as float32; bar 7 and the px over 8 unread; three points past his front; fitted 
 The cheapest step that could cure bar 4 is the same rule with every move held to 2.99 mm (as jobs 1232, 1233): that is
 another rule and another count (about 270 s for the place tool and this tool; 0 MB on /). I said before job 1251 that I
 count no further rule on the rough brows; I keep to it until the lead says otherwise. The brows stay NOT MET by name.
+
+## 7:08 AM MT, Dec 11: B6233 (2): s2 held to 2.99 mm, ONE more count: WORDS AND A FORECAST before job 1256 (in memory; NO build; no bar moved)
+B6233 (2), the lead, 6:54 AM MT: "3.000000492 mm against a bar of not over 3.00 mm is red by value, as you read it. The bar
+is not reworded, and the tool's rounding is named as a found weakness of the tool. One more count is allowed, the rule held
+to 2.99 mm, forecast first. No further brow rule after it without the lead's word."
+THE TOOL'S WEAKNESS, NAMED: brows_a_rule_by_places_other_bars_in_memory.py and the place tool read bar 4 through beside(),
+which takes the greatest move ROUNDED to four places; their line "bars red" can print no red where the unrounded move is
+over the bar by less than 0.00005 mm. Neither tool is changed (numbers are sent from them). Bar 4 is read by me from the
+tool's own unrounded line (greatestMoveAsFloat32HoldsItUnroundedMm; rowsWhoseMoveAsFloat32HoldsItIsOver3mm), every time.
+
+THE RULE COUNTED (job 1256), in memory, no build: s2 of job 1251 word for word but the hold: base N at 1.0, every move held
+to 2.99 mm (was 3.0); places 2217, 2124, 2180, 1971, 2078, 2013, 2179, 2164, 2113, 2317, 2075, 2112, 2121 times 0; 2120,
+2122, 2074 times 2. By the tool of job 1253 as it stands. Only moves that stood over 2.99 mm change, by at most 0.01 mm.
+FORECAST:
+1. Rows moved 34. The greatest move as float32 holds it, unrounded: over 2.9899 and not over 2.9901 mm; rows over 3 mm 0:
+   bar 4's greatest move MET by value. 0 rows whose x or y differ; 0 least or greatest of the list change.
+2. The line, his right, 26.3; 13.3: within 3 px of 1,171 and within 12 px of 4,581, so under standing (1,219; 4,771).
+   His left: 1,694; 6,723 as s2 (I forecast no row of his left stands at the hold; if one does, within 3 and 12 px).
+3. Bar 3's cells 705; within 3 of 409 (bars 790; 448). Bar 2: 0; 0. Bar 6's counted line at 26.3: 525; within 3 of 402.
+4. As float32 every count is the float64 count. Places whose rows hold unlike z: 0.
+5. Bar 5: no value of a part other than the brows differs, by either reader; the two lines of each reader's list of parts
+   by greatest first MAY differ (the brows' rank), printed as "not of a part".
+6. Px where a moved triangle is drawn outside b4's px box: 367 at 26.3 and 1,462 at 13.3, or within 5 of each.
+7. Bars red by the count: none; by value (my reading of the unrounded line): none.
+If the count meets: the rule is still fitted to its own line, three points still stand past his front (0.49, 0.98, 0.79 mm
+at s2), bar 7 and the px over 8 are unread. It is a count; NOT built; not offered; no further brow rule from me.
+Cost: about 192 s (job 1253's); 1 MB on /dev/shm; 0 MB on /.

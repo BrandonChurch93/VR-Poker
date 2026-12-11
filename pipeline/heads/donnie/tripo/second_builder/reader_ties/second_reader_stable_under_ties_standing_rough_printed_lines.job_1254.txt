@@ -1,0 +1,10 @@
+standing_rough 0ede6f9a rows 7765 places 6654 | sixRows as in the file against the sent report: values that differ 0 | file order against shuffled, values that differ: sixRows 18 {"earHisLeft": 2, "earHisRight": 3, "ears": 3, "hairline": 3, "lids": 7} ; placesWithTies 0 | parts where a count by places reads over the six rows []
+   brows (his points 13245) sixRows ; placesWithTies: over 1 mm 9217 ; 9213 | over 3 mm 3938 ; 3938 | greatest 6.24 ; 6.24 mm | median 1.99 ; 1.99 | more than 6 places taken at 0 his points
+   lids (his points 12099) sixRows ; placesWithTies: over 1 mm 1490 ; 1475 | over 3 mm 17 ; 0 | greatest 4.01 ; 2.55 mm | median 0.27 ; 0.27 | more than 6 places taken at 0 his points
+   nose (his points 9203) sixRows ; placesWithTies: over 1 mm 162 ; 162 | over 3 mm 0 ; 0 | greatest 1.94 ; 1.94 mm | median 0.18 ; 0.18 | more than 6 places taken at 0 his points
+   lips (his points 10341) sixRows ; placesWithTies: over 1 mm 1481 ; 1450 | over 3 mm 0 ; 0 | greatest 2.76 ; 2.39 mm | median 0.39 ; 0.38 | more than 6 places taken at 0 his points
+   chin (his points 7235) sixRows ; placesWithTies: over 1 mm 19 ; 19 | over 3 mm 0 ; 0 | greatest 1.33 ; 1.33 mm | median 0.18 ; 0.18 | more than 6 places taken at 0 his points
+   ears (his points 71597) sixRows ; placesWithTies: over 1 mm 21064 ; 20745 | over 3 mm 6138 ; 5782 | greatest 6.83 ; 6.83 mm | median 0.53 ; 0.52 | more than 6 places taken at 0 his points
+   earHisLeft (his points 35992) sixRows ; placesWithTies: over 1 mm 10539 ; 10374 | over 3 mm 2780 ; 2609 | greatest 6.12 ; 6.00 mm | median 0.53 ; 0.53 | more than 6 places taken at 0 his points
+   earHisRight (his points 35605) sixRows ; placesWithTies: over 1 mm 10525 ; 10371 | over 3 mm 3358 ; 3173 | greatest 6.83 ; 6.83 mm | median 0.52 ; 0.52 | more than 6 places taken at 0 his points
+   hairline (his points 92324) sixRows ; placesWithTies: over 1 mm 15807 ; 15512 | over 3 mm 317 ; 141 | greatest 7.21 ; 5.80 mm | median 0.50 ; 0.50 | more than 6 places taken at 0 his points

@@ -573,3 +573,47 @@ STATED, not counted: the line's miss by QH6 lies at 13.3 alone of the six fovs r
 is the one read where part of the box is out of the picture (26,305 px at 13.3 is less than the square of the fovs asks beside
 10,917 at 26.3). No other seat stands in a record on this machine (o1S and o2S hold the same place and aim).
 x5 stays a count; no build without the lead's word (B6186 (5)).
+
+## 7:08 AM MT, Dec 11: B6233 (1): THE ONE BUILD JOB BY x5: WORDS, BARS AND FORECAST BEFORE THE FILE (job 1255; on scratch; named to no one)
+B6233 (1), the lead, 6:54 AM MT: "yes, one build job of the rough hairline by x5, on scratch in shared memory, words, bars and
+forecast pushed first. The file is named to no one and offered to no one; after it, your list's rows on it one at a time,
+reds by name." This section is pushed before the job. No bar is moved; the five bars are those of 4:12 AM, Dec 10; the line
+is the line of 5:27 AM as worded (B6186: it stands as worded): one px over standing in any of the four reads is a miss.
+
+THE RULE x5, WORDED (as at 6:03 AM): QH4; of its 8 carrying places 2509, 3909, 4124 and 4134 keep the standing place (times
+0); 4179 times 0.3; 4222 and 2550 times 0.25; 4247 keeps QH4's move (times 1); every other point keeps QH4's place.
+THE WRITE (job 1255): the record of x5's places is made by the record maker as it stands, in three steps from QH4's float32
+record (none of the 8 points shares its place with another row: read now on the standing rough); the writer as it stands
+puts them into a scratch copy of the standing rough, /dev/shm/t/x5.rough.glb; then the file reader of the five bars reads it.
+
+FORECAST for the written file, by the count in memory of job 1245. STATED: a count is not a file.
+| bar | the bar | forecast for the file | reads |
+|---|---|---|---|
+| 1 his seen points over 3 mm; over 2 mm; the greatest | 0; not more than 1,231; not over 3.00 mm | 0; 742; 2.95 mm | met |
+| 2 turned over; newly against normals; of area 0; places split | 0; 0; 0; 0 | 0; 0; 0; 0 | met |
+| 3 points moved outside the box; the greatest move | 0; not over 1.50 mm | 0 of 32 at 29 places; 1.419 mm | met |
+| 4 seat 26.3, then 13.3: ours nearer; his nearer over 3 mm | 554; 1,187; then 2,209; 3,366 | 545; 1,089; then 2,162; 3,166 | met |
+| 5 mirrored 26.3, then 13.3: ours nearer; his nearer over 3 mm | 482; 1,281; then 1,921; 3,488 | 482; 1,195; then 1,909; 3,283 | met; the first AT its bar, room 0 |
+| THE LINE, 26.3; 13.3; 26.3 mirrored; 13.3 mirrored | 10,917; 26,305; 10,197; 25,302 | 10,686; 26,056; 10,055; 25,260 | met; least room 42 px |
+The write: 36 rows named in the record, 32 rows whose bytes differ (four keep the standing place); bytes that differ: not
+more than 384 (my product 32 x 12), no closer forecast; the accessor's least and greatest stay; 3,550,244 B as standing;
+every byte outside the head draw's POSITION rows the same. Triangles with a moved corner 142. His seen points over 1 mm:
+under standing's 15,223; I hold no count of it for x5 and forecast no number.
+WHERE COUNT AND FILE COULD PART, said before: the count of job 1245 made its float32 places in mm by its own lines; the
+record maker makes them in metres from the float32 values. A place could differ by one step of float32 (under 0.00001 mm).
+I forecast that every number above reads the same on the file. One cell stands AT its bar with room 0: one px more there
+(483) is bar 5 red. A number that parts from the table is said first, as a miss.
+
+HOW IT CLOSES, written before the file:
+- a bar of the five red on the file, or the line over standing in one read: NOT MET; stop; the file stays on scratch; say
+  where count and file part (B6022 (6)); no second write.
+- the five bars met and the line met: the file stays on scratch, named and offered to no one; then my list's rows on it one
+  at a time, reds by name: (a) the file's own bars and the parts by part; (b) the fit; (c) px over 8 on both drawers;
+  (d) the unit rows; (e) the page's rows on both drawers. Nothing is placed by any of them. A read on a scratch file calls
+  nothing MET for the unit and places nothing.
+Forecast for (a), from what QH6 showed (job 1243): 13,951 triangles, 7,765 points, 4 draws, 3,550,244 B; values of the
+hairline differ; the nose's, lips', brows' and chin's differ in none; the lids' and the ears' MAY differ by the reader's
+ties though no row moves there (the weakness of B6221 (1)): no number forecast for them.
+WHAT IT RISKS, as said at 6:03 and 6:22 AM: the factors were chosen from counts on the line's own four reads; the check on
+two further reads tells little. What a reader sees at 1x: UNKNOWN. Cost: about 155 s (job 1242's), about 4 MB on /dev/shm,
+0 MB on /.
