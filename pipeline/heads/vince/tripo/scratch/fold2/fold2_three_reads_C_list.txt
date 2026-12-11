@@ -1,0 +1,7 @@
+# fold2_three_reads_C_list.txt -- the list of points for read C (B6190 (3), B6167 (2)): the rim's points and each one's rise in mm, taken by command from the LIST lines of fold2_three_reads_2.A.print.txt (commit 7f9a5944). 6 points. Moved in memory alone.
+5880 0.8311
+5938 0.2473
+6009 0.8311
+6455 0.0821
+6456 0.4372
+6470 0.4372
