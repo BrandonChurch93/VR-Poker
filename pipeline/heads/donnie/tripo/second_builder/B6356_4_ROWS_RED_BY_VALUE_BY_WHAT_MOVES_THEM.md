@@ -1063,3 +1063,40 @@ each is of: not read); one dump.rough stands under /dev/shm/rr3.
 The row's tool says the dark line's stills are "drawn by
 ring_still.mjs with this folder's head file handed by --head": the
 head file not fitted, as the fifteenth wrong word says.
+
+### The red rows whose note says "cannot say": 27 of 169 (12:21 PM MT)
+
+MEASURED by red_rows_whose_note_says_cannot_say.py (b3377e964,
+committed before its run; record b6356/
+red_rows_whose_note_says_cannot_say_standing_folder.json). The tool
+reads words only; what each sentence is about is my reading.
+
+| Rows | Kind | The note cannot say |
+|---|---|---|
+| 3 | Upper lip lit at the middle, B2266 (5) | shape at rest (B970), the page's lamps or the light's grade |
+| 3 | Upper lip lit beside the middle, B2312 (6) | the same, or the shapes of the laugh |
+| 2 | Lower lip's top rim | whether his shape at rest, the lamps or the grade should change |
+| 4 | Lower lip is redder, B2338 (8) | whether the lamps, the grade or the paint should change |
+| 4 | Mouth corners on the page: no row of the head file | which light makes a skin px dark |
+| 1 | Open mouth on the page: no black piece | which light makes a px dark |
+| 1 | Pale rim by the light alone, B2571 (6) | whether the lum is the shape's or the normal picture's |
+| 3 | Pale rim at the hair's front edge, bar by bar, B2660 (1) | whether a lum is the shape's, the normal picture's, a cast shadow's or the lamp's |
+| 6 | Corners at the laugh's hold, B4220 (5) | "does not say whose the mend is" (ruled since: the second mouth's first, step UNKNOWN) |
+
+27 in all (my sum, and the tool's). Without the 6 the lead has
+ruled, 21 red rows stand under a note that cannot say the cause.
+
+MISS, the seventeenth wrong word. At 11:55 AM I moved 10 rows from
+the paint to the lamps "by the rows' notes". For 6 of the 10 (the
+lower lip redder 4, its top rim 2) the note itself says it CANNOT
+SAY whether the lamps, the grade, the paint or his shape at rest
+should change. What I read was that the paint's cells pass while
+the page's cells are red; that is a reading of mine, not the
+note's word. By B6402 (4) they stay where the one page has them,
+with the words cannot say beside them. The other 4 (the mustache's
+colour) rest on the note "Brandon's paint, B970 and B2295 (7): no
+repaint".
+
+Where the 21 stand on the one page: the lamps' group 13 (6 upper
+lip, 6 lower lip, 1 pale rim by the light alone), the head's shape
+5, the paint 3 (the hair's front edge, bar by bar).

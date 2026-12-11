@@ -150,3 +150,16 @@ rows of nc1. Each has its line there saying what would read it.
   or the lead rules sooner.
 - Five reads, one a group, each with its forecast, pushed and NOT
   RUN: the long paper's block "B6402 (6)".
+
+## Rows whose note cannot say the cause (added 12:21 PM MT, Dec 11)
+
+MEASURED by a committed reader of the notes' words (b3377e964): 27
+of the 169 red rows stand under a note that says "cannot say" (21)
+or "does not say whose the mend is" (6, ruled since by B6411 (1)).
+The 21: in the lamps' group 13 (upper lip lit 6, lower lip redder
+4, lower lip's top rim 2, pale rim by the light alone 1); in the
+head's shape 5 (mouth corners on the page 4, open mouth 1: which
+light makes a px dark); in the paint 3 (the hair's front edge, bar
+by bar). Seventeenth wrong word: 6 of the 10 rows I moved to the
+lamps "by a note" carry a note that cannot say; they stay where
+they are with those words (B6402 (4)).
