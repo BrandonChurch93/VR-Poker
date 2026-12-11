@@ -1,0 +1,6 @@
+c97, words before the run. Written 1:57:33 AM MT Dec 11, 2026 (clock read). File reads only: no draw, no light, no bar, nothing made.
+WHY. b6100/carry.page.txt F left one thing UNKNOWN: whether the film reckoner's prints (b6011 row13k.out, l7.out) change with the near sides kept. c94.out answered it for rough: no line differs.
+THE ONE THING CHANGED (B2983): t2_row13k.py with the facing found from the upper teeth's own triangles nearest the eye in world metres, used for every draw.
+  Same file (the base's film 1b847a62), same record (/tmp/l16/str/base_film_laugh_seat26.3.png.record.json).
+WHAT IT PRINTS: the tool's whole print, laid beside /tmp/l26/row13k.out by diff; if row13k.out was made from other inputs, the first tool is run again on these inputs and that print is the one laid beside.
+FORECAST (a guess): no line differs but the new first line, as on rough.
