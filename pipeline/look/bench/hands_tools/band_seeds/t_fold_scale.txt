@@ -1,0 +1,17 @@
+the right body inside the outline, in the room (rings v 0.196 to 0.773, 12 rings): 168 mm along (291 mm per whole v; rings 17.8 mm apart at the most), 263 mm round (233 to 290), 29 corners a ring (9.4 mm apart)
+in the still: 885 px per whole v over 291 mm per whole v = 3.04 px per mm; the tool's W 211 px = 69 mm; its smoothings 4.2 px and 30.1 px (1.4 mm and 9.9 mm)
+the rule passes most at a wave 67 px long (0.32 W; 0.91 of its swing); half or more from 23 to 158 px (0.11 to 0.75 W, 7 to 52 mm)
+
+the mesh's folds on the body, by the builder's lines (the sleeve's size MEASURED above; sl_t runs 0 to 0.72 inside the outline):
+   gather, 5 round (by the cuff)      crests  0.0 degrees off the arm's axis on the cloth | one wave  52.6 mm =  160 px = 0.76 W across its crests | up to 2.6 mm, down to 0.04 of that by the outline's end | the rule passes 0.49 of it
+   gather, 8 round (by the cuff)      crests  0.0 degrees off the arm's axis on the cloth | one wave  32.9 mm =  100 px = 0.47 W across its crests | up to 1.5 mm, fading the same | the rule passes 0.80 of it
+   diag1: 2 round, 14 along           crests 51.5 degrees off the arm's axis on the cloth | one wave  81.9 mm =  249 px = 1.18 W across its crests | 1.6 to 3.8 mm | the rule passes 0.25 of it
+   diag2: 3 round, 19 along           crests 48.7 degrees off the arm's axis on the cloth | one wave  57.9 mm =  176 px = 0.83 W across its crests | 1.0 to 2.6 mm | the rule passes 0.43 of it
+   cross: 1.5 round, 26 along         crests 72.2 degrees off the arm's axis on the cloth | one wave  53.7 mm =  163 px = 0.77 W across its crests | 0.9 to 2.6 mm | the rule passes 0.48 of it
+
+the pictures on the body, for the same rule:
+   the colour field, 18 by 10 (0.7)   one light-and-dark wave about   72 px round by  176 px along (0.34 W by 0.83 W) | the rule passes 0.90 of a wave round, 0.43 of a wave along
+   its twin, 9 by 5 (0.3)             one light-and-dark wave about  144 px round by  352 px along (0.68 W by 1.67 W) | the rule passes 0.56 of a wave round, 0.13 of a wave along
+   8 by 20 (read at 9:32 AM)          one light-and-dark wave about  164 px round by   88 px along (0.78 W by 0.42 W) | the rule passes 0.47 of a wave round, 0.86 of a wave along
+   the twill's ribs, 134 to the picture one rib 6.6 px along | the rule passes 0.000 of it
+   the probe's creases (normal picture) creases 50 mm apart = 152 px = 0.72 W | the rule passes 0.53 (the probe of Dec 9, 61 degrees off the axis on the picture)

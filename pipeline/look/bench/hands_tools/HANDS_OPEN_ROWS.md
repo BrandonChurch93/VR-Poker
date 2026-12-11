@@ -500,3 +500,11 @@ measured again for this page.
   rough against 53.3 on film (F1). Set beside, not proven as the cause: film's left outline at 833 is UNKNOWN.
   The join where the picture begins again: the file records a step of +1.2 of 255 (rms 2.7) on rough, not measured
   again. All rows stay NOT MET by name.
+
+## Added 20:13 MT (no row above is taken away)
+
+- F1 on the right, by sums (FOLD_SCALE_READ.md in band_seeds/; no draw): the fold tool's rule keeps half or more
+  of a wave 0.11 to 0.75 W long (7 to 52 mm on our right sleeve; most at 0.32 W). The colour field's change round
+  the arm (bands along the arm) is about 0.34 W and is kept 0.90; the mesh's two folds near the bar's way (51.5 and
+  48.7 degrees on the cloth) are 0.83 and 1.18 W across and are kept 0.43 and 0.25. The row stays NOT MET by name;
+  no bar is moved.
