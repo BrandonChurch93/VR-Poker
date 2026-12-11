@@ -1,0 +1,65 @@
+B6443 (3): BY WHAT IN ab14c7dc's 26 LINES DONNIE'S LAUGH AT TICK 21485 CHANGES. BY FILE ALONE; NOTHING RUN.
+Written 12:53:40 PM MT, Dec 11 2026, by the table's second builder (/root/table_builder_twentyone).
+Line numbers MEASURED by git show / git grep on ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 (parent a97378a6); MINE, NOT CAST by
+the first table. The forecast was pushed BEFORE the diff was opened: b6443.3.laugh-line.forecast.paper.txt at 9ed53580.
+Nothing changed, built, laid, named or reverted. I do not say ab14c7dc is wrong.
+
+MISSES FIRST
+ 1. I forecast "no lot". There IS a lot: the row is drawn at src/scenes/sal/puppet/system.ts:759 from the man's OWN
+    stream, named "<his unit>.laugh" ("donnie.laugh"; src/scenes/donnie/character.ts:9), by int(choices.length)
+    (src/core/random.ts:57, Math.floor(next() * n)). It is not a stream shared with another man or with Sal:
+    git grep finds that stream's name at that one line in src. The lot is drawn over a list that ab14c7dc shortens.
+ 2. I forecast he "steps to the next row". He does not step; he draws (miss 1).
+ The rest of the forecast held: a COUNT kept per man, written in system.ts among the 26 lines; not a read of Sal's state.
+
+THE ANSWER, of the lead's three: A COUNT (a man's own memory of the laugh he said last), which narrows the list his own
+lot is drawn over. Not a shared stream of lots. Not a read of Sal's state by the talk.
+
+ THE FILE IS NOT SAL'S PUPPET ALONE. src/scenes/sal/puppet/system.ts line 1: "THE SYSTEM OF ONE STAND-IN MAN (slot "men"
+ ...)"; makeManSystem(ch) is made once for each man, and the memory (laughMem, lines 555-563) is inside that maker, so
+ Donnie's is his own. The 26 lines run in Donnie's own instance. (The commit's message says the file's owner is Sal's
+ second and that the men's builder laid it by the lead's B4842 (2): STATED by that message.)
+
+ THE WRITE (ab14c7dc's lines), src/scenes/sal/puppet/system.ts:
+  89-96   laughPoolRowOf(world, man, lineId), new: a cue of his whose sound is one of his reactive laugh rows gives
+          the pool's row of that sound (line 93-95).
+  707     const saidRow = mine && mine.momentId !== null && !lm.seenScriptedStarts.has(mine.startTick)
+                          ? laughPoolRowOf(world, me, mine.lineId) : null;
+  708-712 if (mine && saidRow) { ...; lm.laughsThisNight++; lm.lastLaughRow = saidRow;
+                                 lm.lastLaughRowAt.set(saidRow, mine.startTick); }
+  PARENT, line 685: the same block ran only where laughRowsFor(world, me).shipped.includes(mine.lineId), that is where
+          the pool held the cue's own id; line 688 lm.lastLaughRow = mine.lineId.
+  "mine" (line 623) is the line HE is saying, read from world.talk.speaking with speaker === me. No state of Sal's.
+
+ THE READ (the same lines on both codes; 751-764 on ab14c7dc, the draw at 736 on the parent):
+  751     const pool = laughRowsFor(world, me).shipped;
+  752-755 offLockout = pool rows not said within talk.betweenCausesSeconds
+  756     const choices = offLockout.length >= 2 && lm.lastLaughRow
+                          ? offLockout.filter((id) => id !== lm.lastLaughRow) : offLockout;
+  757-760 rowId = lm.laughsThisNight < 4 && !lineBusy && choices.length > 0
+                  ? choices[ctx.random.stream(`${ch.unit}.laugh`).int(choices.length)] : null;
+  761     if (rowId && sayLine(world, rowId)) { ... }      <- the men's system itself says the line into the talk
+
+ ON SEED 2 (from my happening lists of today, MEASURED then: fanhap.line.e08ada24.s2.txt and
+ b6398.4c.fanhap.parent.a97378a6.s2.txt; both give the same two rows of Donnie's before tick 21485):
+  tick 4307   Donnie says D1.r02 "(a quick giggle)", a cue, in the moment D1.m02, on both codes.
+              D1.r02 sounds the row F1.31 (STATED by ab14c7dc's own comment at lines 84-85 and by
+              kit/notes/voice-plays-by-line.json line 479, "soundsTheRow":"F1.31").
+  PARENT:     the pool does not hold the id D1.r02, so line 685 is false: lastLaughRow stays null, his count 0.
+  ab14c7dc:   line 707 gives F1.31; lines 710-712 set his count to 1 and lastLaughRow = F1.31.
+  tick 21484  his first reactive laugh. PARENT: choices = the whole pool; he says F1.32 "(a big open laugh)".
+              ab14c7dc: line 756 takes F1.31 out of choices; the same lot falls on another row; he says F1.33
+              "(laughing so hard he cannot finish the sentence)".
+  RECKONED, NOT MEASURED: if all five of F1.31-F1.35 ship on that join, the parent draws int(5) and ab14c7dc int(4);
+  one lot between 0.25 and 0.4 gives place 1 in both, F1.32 of five and F1.33 of four. Which rows ship on that join
+  and the lot's value: UNKNOWN by file alone. Both codes draw from "donnie.laugh" the same number of times up to
+  there, by the 276 happenings that are the same to the byte.
+
+WHAT IS UNKNOWN STILL
+ a. Why the night then runs 87 and 88 ticks later: NOT READ. The file's head (lines 3-4) says the game's pace goes by
+    the talk's mayMove; that a longer laugh holds the game longer is my reading, STATED, not a measure.
+ b. Whether a men's system that says a line into the talk (line 761, on the parent as on ab14c7dc) is "a piece of the
+    look that moves the night's talk": the lead's to rule. By file, the choice of the reactive laugh was made in this
+    system before ab14c7dc; ab14c7dc changes only what that choice remembers.
+ The one read that would turn the RECKONED line into a measure: an untracked probe printing pool, choices and the lot at
+ tick 21484 on both codes, seed 2, about 20 s each. NOT RUN; not run without the lead's word.
