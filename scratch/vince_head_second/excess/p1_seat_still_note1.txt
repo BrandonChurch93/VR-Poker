@@ -1,0 +1,33 @@
+p1_seat_still_note1.txt -- the forecast of p1_seat_still_words.txt against the read, written 12:53:30 AM MT, Friday December 11, by
+/root/vince_head_second. The print: not_met_table.p1_seat_still.print.txt (37 lines; run 12:52:55 to 12:53:02 AM MT, 6.0 s, peak 168 MB,
+exit 0, root 1,671 MB before and after). Every number MEASURED by that print. No make, draw or test; no file of a tree written; no bar.
+The still is of the ROUGH and the drawer's tree holds 4 samples a px: every count below is of FOUR places a px, patterns A and B both
+said; which the drawer's hardware used is UNKNOWN.
+
+CONTROLS. The two loads are one for one (7,439 points, 12,646 triangles). The pose record's shapes are the still's weights line's within
+0.0001; the two poses differ on the fold's points by 0.0000 mm.
+
+FORECAST AGAINST THE READ.
+ Q3 (at this still's pose again 3 of 27 over 0.5 mm, the highest within 0.2 mm of 1.93 mm): HELD. 3 of 27; 0.99, 1.93 and 1.93 mm
+    (points 1873, 1874, 7363; the last two at one place, px 645.60, 375.12 of the still).
+ Q1 (px that hold at least one such place of their four: 1 to 5): HELD at the top of its band. Pattern A 5 px; pattern B 5 px.
+ Q2 (such places in all: 3 to 9): HELD. Pattern A 6 places (4 px with 1, 1 px with 2); pattern B 7 places (3 px with 1, 2 px with 2).
+    As px of area: 6 / 4 = 1.50 and 7 / 4 = 1.75, beside the sum's 1.5 px by a scale (way2_forecast.print.txt line 61).
+
+WHAT ELSE THE PRINT HOLDS.
+ The 10 fold triangles that hold one of the three points have 8.33 px of area in the still with nothing before them. With no depth
+ tested they cover 22 places in 14 px (A) or 27 places in 14 px (B); of those, something of the head's file is nearer at 16 (A) or 20
+ (B): another fold triangle at 14 or 17, the lower lip's showing skin at 2 or 3. No px holds 3 or 4 such places of its four. By the px's
+ middle alone (one place a px): 1 px (642,376).
+ The px: under A 649,372; 648,373; 641,376; 642,376 (2 places); 643,376. Under B 647,373; 644,375; 645,375; 641,376 (2); 643,376 (2).
+ The still's colour at each and at the four px round it stands in the print as numbers; no word on how it reads.
+
+NOT READ, by name: the film (I hold no kept still of the film in the laugh from the seat; P1 film stays SUM alone, 7.6 px by a scale).
+Whether the toothpick, the body or the room stands before these px in the still: they are not laid in this sum. Depth is tested among
+the head's and the balls' triangles alone.
+
+A WRONG WORD OF MY OWN in the tool's head: "line9_changed_read.py's own head says 8 such loads ... in 1.6 s, peak 296 MB". It is
+line9_msaa_read.py's head that says that of line9_changed_read.py. The tool is not reworded.
+
+ROW P1 stays as it reads: NOT MET by name on the rough (3 of 27, the highest 1.93 mm; bar 0 points). What is new is the count from the
+seat on the rough; the table's row is not reworded by me.
