@@ -1,0 +1,5 @@
+KEYS' PART, HIS RIGHT ELBOW (i) rough, seed 26: keys_lost 26122, "take the keys" 26124 to 26196, 85 ticks read; under the felt inside the table's edge (600 mm) on 4 ticks (ages 12, 13, 14, 15), the lowest 12.5 mm under at age 12
+     × rough: night.first, seed 26: (i) on no tick of the part is the joint of his right elbow under the felt inside the table's edge 7107ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: (i) ticks the joint is under the felt inside the table's edge: expected 4 to be +0 // Object.is equality
+      Tests  1 failed | 119 skipped (120)

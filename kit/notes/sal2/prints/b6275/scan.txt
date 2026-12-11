@@ -1,0 +1,11 @@
+N seed 1: keys_lost -1, "take the keys" since -1, over true, tick 95916
+N seed 2: keys_lost -1, "take the keys" since -1, over true, tick 67059
+N seed 4: keys_lost -1, "take the keys" since -1, over true, tick 128838
+N seed 5: keys_lost -1, "take the keys" since -1, over true, tick 93255
+N seed 6: keys_lost -1, "take the keys" since -1, over true, tick 97211
+N seed 8: keys_lost -1, "take the keys" since -1, over true, tick 103967
+N seed 9: keys_lost -1, "take the keys" since -1, over true, tick 138154
+N seed 10: keys_lost -1, "take the keys" since -1, over true, tick 94084
+N seed 29: keys_lost 42733, "take the keys" since 42736, over false, tick 42736
+N seed 30: keys_lost -1, "take the keys" since -1, over true, tick 120329
+N FOUND 29 (keys_lost 42733, take 42736) | not: 1, 2, 4, 5, 6, 8, 9, 10, 30

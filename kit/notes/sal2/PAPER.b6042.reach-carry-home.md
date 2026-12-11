@@ -2458,6 +2458,75 @@ One process, no other run beside it. It turns no row and mends nothing.
 - UNKNOWN: any other night; seeds 14, 16, 27; the film on nights 3, 7, 13, 21, 26, 28; the browser files; every scene.sal.* and
   world.sal.* file on the trial (none was run: the trial is named to no one).
 
+## 42. B6275 (4): THE WIDTH OF ROW (i)'S FAULT ON TODAY'S JOIN, a read-only print, no mend (written Dec 11, 2026)
+
+Nothing built, named, offered or laid. Words and forecast first: baf422fd (kit/notes/sal2/WORDS.b6275-4-elbow-under-felt-width.md),
+pushed 8:29 AM MT before any run. Runner and scan: 1b81504e (scratch/b6262/b6275.i.sh, zz.b6262.n.test.ts).
+
+### 42.1 MEASURED: which of seeds 1 to 30 can be read
+Row (i) reads a night only where keys_lost is shown and he takes the keys. Scans, engine alone (`npx vitest run
+tests/zz.b6262.n.test.ts --project unit`; 8:14 to 8:19 AM seeds 13 to 28; 8:29:41 to 8:33:23 AM seeds 1, 2, 4, 5, 6, 8, 9, 10, 29,
+30, exit 0, 222 s, low 1,586): keys_lost is shown on 12 of the 30: 3, 7, 11, 12, 13, 14, 16, 21, 26, 27, 28, 29 (3, 7, 11, 12 by
+the keys-part file's own comment, MEASURED Dec 10). The other 18 end with no keys_lost and were not run through the row: 1, 2, 4,
+5, 6, 8, 9, 10, 15, 17, 18, 19, 20, 22, 23, 24, 25, 30.
+
+### 42.2 MEASURED: row (i) by its own code on the twelve, rough then film, 24 runs, 8:33:36 to 8:41:21 AM MT; disk 1,598 before, low 1,584, 1,598 after; tree status 0 after each
+`npx vitest run tests/zz.b6262.rows.test.ts --project unit -t "<tier>: night.first, seed <n>: \(i\)"` on 6a6963ec with keysend.ts
+of 7ed25e2f laid: a working-tree copy of the keys-part test with its two lists of nights set to the twelve, no other line changed.
+| night | tier | take, ticks read | ticks under the felt inside 600 mm | ages | lowest, mm under (age) | row (i) | exit | s |
+|---|---|---|---|---|---|---|---|---|
+| 3 | rough | 101164 to 101236, 85 | 0 | none | none | green | 0 | 28 |
+| 7 | rough | 72516 to 72588, 85 | 0 | none | none | green | 0 | 22 |
+| 11 | rough | 39824 to 39852, 41 | 0 | none | none | green | 0 | 15 |
+| 12 | rough | 64888 to 64960, 85 | 0 | none | none | green | 0 | 21 |
+| 13 | rough | 52752 to 52824, 85 | 0 | none | none | green | 0 | 18 |
+| 14 | rough | 29472 to 29500, 41 | 0 | none | none | green | 0 | 12 |
+| 16 | rough | 133896 to 133924, 41 | 0 | none | none | green | 0 | 38 |
+| 21 | rough | 41012 to 41084, 85 | 24 | 12 to 15, 20 to 39 | 42.6 (24) | RED | 1 | 16 |
+| 26 | rough | 26124 to 26196, 85 | 4 | 12 to 15 | 12.5 (12) | RED | 1 | 11 |
+| 27 | rough | 29700 to 29728, 41 | 0 | none | none | green | 0 | 13 |
+| 28 | rough | 35644 to 35716, 85 | 4 | 12 to 15 | 4.0 (12) | RED | 1 | 14 |
+| 29 | rough | 45664 to 45736, 85 | 0 | none | none | green | 0 | 15 |
+| 3 | film | 101164 to 101236, 85 | 0 | none | none | green | 0 | 29 |
+| 7 | film | 72516 to 72588, 85 | 0 | none | none | green | 0 | 21 |
+| 11 | film | 39824 to 39852, 41 | 0 | none | none | green | 0 | 14 |
+| 12 | film | 64888 to 64960, 85 | 0 | none | none | green | 0 | 21 |
+| 13 | film | 52752 to 52824, 85 | 0 | none | none | green | 0 | 18 |
+| 14 | film | 29472 to 29500, 41 | 0 | none | none | green | 0 | 13 |
+| 16 | film | 133896 to 133924, 41 | 0 | none | none | green | 0 | 39 |
+| 21 | film | 41012 to 41084, 85 | 24 | 12 to 15, 20 to 39 | 42.6 (24) | RED | 1 | 15 |
+| 26 | film | 26124 to 26196, 85 | 4 | 12 to 15 | 12.5 (12) | RED | 1 | 12 |
+| 27 | film | 29700 to 29728, 41 | 0 | none | none | green | 0 | 13 |
+| 28 | film | 35644 to 35716, 85 | 4 | 12 to 15 | 4.0 (12) | RED | 1 | 15 |
+| 29 | film | 45664 to 45736, 85 | 0 | none | none | green | 0 | 17 |
+
+- RED on 3 nights of 12, rough and film alike, the same ticks and the same mm: night 21 (24 ticks, ages 12 to 15 and 20 to 39,
+  42.6 mm under at age 24), night 26 (4 ticks, ages 12 to 15, 12.5 mm), night 28 (4 ticks, ages 12 to 15, 4.0 mm). Green on 9.
+- Every tick under the felt is on the reach or the carry (ages 12 to 39); none after the let go.
+- On nights 11, 14, 16 and 27 the world names the take 28 ticks long and the row reads 41 ticks (ages 0 to 40): on those four
+  nights row (i), and row (h), do not read ages 41 to 84. Their green is a green on ages 0 to 40.
+- Row (i) as it stands in the file is written on nights 3 and 7 alone, where it is green.
+- The scan's ticks (engine alone) are not the rows' ticks (the rows register his hand's steps): night 13 the scan names the take
+  at 50592, the row at 52752. Cause not read: UNKNOWN.
+
+### 42.3 Misses against the forecast of baf422fd
+1. I forecast RED on 4 nights (one of 14, 16, 27); it is 3. Nights 14, 16, 27 are green, each on 41 ticks read.
+2. My slip: the words file is stamped 8:30 AM and was pushed at 8:29 AM; I wrote the time without reading the clock.
+3. Run times: I forecast 15 to 45 s a run and 12 minutes; eight runs took 11 to 14 s, the whole 7 minutes 45 s.
+As forecast: the scan (seed 29 alone of the ten); rough nights 3, 7, 11, 12, 13, 21, 26, 28 the same numbers again; night 29
+green; film the same as rough on every night; low 1,584 against 1,580 or more.
+
+### 42.4 B6275 (4)(a) and (c), by git log
+(a) MEASURED (`git blame -s -L 1336,1339 6a6963ec -- src/scenes/sal/built/serve.ts`; `git log 6a6963ec -- <the file>`): on the reach
+and the carry the hold's place is keys.ts's (mine); where the elbow stands for that place is set by the arm's rig in
+src/scenes/sal/built/serve.ts, its pole at lines 1331 to 1339 (line 1338 last changed by 16476d16b0, Dec 5, "sal(serve): B474 #4");
+serve.ts has 17 commits, added by f53e69ba, none a sal2 commit by its subject. It is not mine (B6210 (6)); keys.ts line 178 says of
+my own turns of the arm "the elbow keeps the side the rig gave it".
+(c) MEASURED (`git show 6a6963ec:tests/scene.sal.keys-part.test.ts`, its loops): all 28 tests of my keys-part file are written on
+chosen nights alone: 12 on nights 3 and 7 (rows (a) to (e) as one test, (h), (i); two forms each), 16 on nights 3, 7, 11, 12
+((f)+(g), (j)). It is the one file of the 24 scene.sal.* files that start a night first added by a sal2 commit; my branch of
+record ff16c96a changes no test file (`git diff --name-only 47016648 ff16c96a -- tests` prints nothing).
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -2552,3 +2621,9 @@ both forms, NOT MET by name; the elbow's largest step after age 56 grows 9.1 to 
 FOUND, UNMENDED, BY NAME: row (i) RED on nights 21, 26, 28 in both forms (the elbow's joint under the felt inside the table's edge
 on the reach and the carry, up to 42.6 mm under); rows (h) and (i) read 41 ticks on night 11 and not the way home. LISTED, NOT
 MENDED: other men's money at the touch (row (j), seven nights of eight); the film's points on the carry; night 7's way in.
+
+ADDED Dec 11 (section 42): ROW (i)'S WIDTH ON TODAY'S JOIN (B6275 (4)), read-only: of seeds 1 to 30, 12 show keys_lost; row (i) is
+RED on 3 of them (21, 26, 28: 24, 4, 4 ticks, 42.6, 12.5, 4.0 mm under), rough and film alike, all on ages 12 to 39. ROW (i) IS
+GREEN ON NIGHTS 3 AND 7 ALONE AS WRITTEN; wherever row (i) is named above as green or as met, it is on nights 3 and 7 alone. FOUND,
+UNMENDED, BY NAME: the joint of his right elbow under the felt inside the table's edge on nights 21, 26, 28; rows (h) and (i)
+reading 41 ticks on nights 11, 14, 16, 27. The elbow's side on the reach is the rig's pole in serve.ts: not mine, not touched.

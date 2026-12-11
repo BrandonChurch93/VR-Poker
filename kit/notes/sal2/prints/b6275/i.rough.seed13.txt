@@ -1,0 +1,4 @@
+KEYS' PART, HIS RIGHT ELBOW (i) rough, seed 13: keys_lost 52749, "take the keys" 52752 to 52824, 85 ticks read; under the felt inside the table's edge (600 mm) on no tick
+ ✓  unit  tests/zz.b6262.rows.test.ts (120 tests | 119 skipped) 13460ms
+     ✓ rough: night.first, seed 13: (i) on no tick of the part is the joint of his right elbow under the felt inside the table's edge  13458ms
+      Tests  1 passed | 119 skipped (120)

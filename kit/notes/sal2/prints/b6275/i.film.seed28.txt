@@ -1,0 +1,5 @@
+KEYS' PART, HIS RIGHT ELBOW (i) film, seed 28: keys_lost 35641, "take the keys" 35644 to 35716, 85 ticks read; under the felt inside the table's edge (600 mm) on 4 ticks (ages 12, 13, 14, 15), the lowest 4.0 mm under at age 12
+     × film: night.first, seed 28: (i) on no tick of the part is the joint of his right elbow under the felt inside the table's edge 10184ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: (i) ticks the joint is under the felt inside the table's edge: expected 4 to be +0 // Object.is equality
+      Tests  1 failed | 119 skipped (120)

@@ -1,0 +1,4 @@
+KEYS' PART, HIS RIGHT ELBOW (i) film, seed 27: keys_lost 29658, "take the keys" 29700 to 29728, 41 ticks read; under the felt inside the table's edge (600 mm) on no tick
+ ✓  unit  tests/zz.b6262.rows.test.ts (120 tests | 119 skipped) 8567ms
+     ✓ film: night.first, seed 27: (i) on no tick of the part is the joint of his right elbow under the felt inside the table's edge  8564ms
+      Tests  1 passed | 119 skipped (120)
