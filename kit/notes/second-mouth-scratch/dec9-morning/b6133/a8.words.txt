@@ -1,0 +1,10 @@
+a8, words and forecast before the read. Written 3:05:35 AM MT Dec 11, 2026 (clock read). List line 18, Q2 and Q3, files alone: python3 -B a8.py. No draw, no make.
+WHY: q1.page.txt leaves Q2 (saw-toothed lip edges at the corners, the spoken shape) and Q3 (a lump on the upper lip's rim at the right, the laugh and the
+  hold) UNKNOWN between the head's film and shading. a7 reads that my making moves the same skin points on both films. If in a pose not one skin point
+  differs between the two films, a thing seen in bcbbbe7c's cell alone in that pose is not the skin's shape at all.
+WHAT IS READ: bcbbbe7c's film against the tip's, the head's draw, point for point, in the laugh, the spoken shape and the hold (the records of my own kept
+  stills at the page's seat; the reader is c98.py's with the record named). In the window over the mouth: the skin points that differ posed, by quarter, and
+  the shapes that weigh in the pose and differ. At rest: the skin's normals and uv, and the pictures in each file by sha256.
+WHAT IT CANNOT SAY: what a lamp does with it. No light is read.
+FORECAST, a guess: at rest the normals differ at no skin point and the uv at none; the pictures are not the same bytes (my paint differs between the fits).
+  The spoken shape: the films differ at more than 100 skin points (viseme_aa or jawOpen weighs). The hold: fewer than 20 differ, and by under 1 px.
