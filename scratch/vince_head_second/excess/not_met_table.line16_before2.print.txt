@@ -1,0 +1,25 @@
+line16_before2.print -- the read of line16_before2_words.txt by line16_rule_read2.py (scratch 041d2f19; words and tool pushed before the run). By /root/vince_head_second. Started 1:18:53 AM MT, Dec 11 | root free 1670 MB, /dev/shm 3835 MB, memory 7028 MB | under ulimit -v 3000000, python3 -B, one process. No make (lip_shade.py not run), no draw, no test. No line is cut. The tool's headings say 'the placed film': they are of the film given by path, here the film at 4a8d41e8.
+the copy: /dev/shm/vh_l16/film.4a8d41e8.glb, 9989532 B, blob 72111dd267045354bc5684d048816b2779a702a1 (the tree's own at 4a8d41e8: 72111dd267045354bc5684d048816b2779a702a1)
+line16_rule_read.py | /dev/shm/vh_l16/film.4a8d41e8.glb blob 72111dd267045354bc5684d048816b2779a702a1 | pipeline/heads/vince/tripo/lip_shade.py blob ccb707f93f48e27204a59ea3625b4999135ba2b6, its lines 24 to 44 carried (21 lines; none writes) | pipeline/heads/vince/tripo/tripo.json blob a3e89ff5259f4e2bdc44128e37c7f305d7a7885d | fit.lipShade: {"factor": 0.08, "keepLowerMiddleWithinM": 0.026, "goesWithTheJawUnderM": -0.004, "keepsWhatGoesWithTheJawUnderM": {"rough": -0.025}}
+== the rule on the placed film: points 28273 | sb 946 | kept 197 | the line's own (of sb, not kept) 327 | S (the rule gives the factor 0.08) 422
+== (1) point 5830 and the 6 other points of its triangles: index | in sb | _PART | jawOpen's move in y, thousandths (limit -4.0) | |x| thousandths (limit 26.0) | kept | the line's own | the rule gives | colour in the placed film
+   5830 | True | 0 | -4.060 | 5.57 | True | False | 1 | (157, 52, 44)
+   5529 | True | 0 | -1.309 | 1.77 | False | False | the factor | (13, 4, 4)
+   5530 | True | 0 | -0.514 | 1.79 | False | False | the factor | (13, 4, 4)
+   5801 | True | 0 | -0.506 | 8.39 | False | False | the factor | (13, 4, 4)
+   5816 | True | 0 | -1.248 | 8.50 | False | False | the factor | (13, 4, 4)
+   5831 | True | 0 | -3.446 | 5.54 | False | False | the factor | (13, 4, 4)
+   27805 | True | 0 | -3.416 | 5.61 | False | True | 1 | (157, 52, 44)
+   point 5830: place in the file axes, thousandths: -5.57, -105.75, +55.99 | points of the mesh 28273
+W1 (5830 in sb, _PART 0, in S): WRONG
+W2 (not kept because its move in y is not under the limit; |x| within; the move between -4.0 and -2.0): move -4.060, |x| 5.57, kept True: WRONG
+W3 (5830 not the line's own; 27805 kept or the line's own): 5830 line False; 27805 in sb True, kept False, line True: HELD
+== (2) colours of S's 422 points in the placed film (colour: count | what the factor would make of it):
+   (13, 4, 4): 393 | (1, 0, 0)
+   (20, 20, 20): 29 | (2, 2, 2)
+   of S at (13, 4, 4) or (20, 20, 20): 422 | points at those two colours NOT in S: 0 | points of S at another colour: 0: []
+W4 (S 423 or more; 422 of them at the two colours): S 422, 422: WRONG
+NOT READ: which commit's tool or numbers made the placed film's colours (my history is shallow); the rough. No file made. No bar. Line 16 stays as it reads.
+ended; 0.2 s; peak memory 64 MB
+exit 0
+the copy deleted: /dev/shm/vh_l16 there: no | 1:18:54 AM MT | root free 1670 MB, /dev/shm 3835 MB | clone status lines 0
