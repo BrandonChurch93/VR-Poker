@@ -77,7 +77,8 @@ const KINDS = ["game", "react", "business"] as const;
 type Kind = (typeof KINDS)[number];
 const TIERS = ["rough", "film"] as const;
 /** The looks at which the row is NOT MET today, by name (the header says the numbers). */
-const NOT_MET_VINCE: readonly number[] = [0];
+// Vince at yaw 0 was marked till B5997 (3)(b), Dec 10, 2026: the mark is struck; the two rows read green three times alone, said in the commit.
+const NOT_MET_VINCE: readonly number[] = [];
 const NOT_MET_DONNIE: readonly number[] = [];
 const MEN = [
   { who: "Vince", low: "vince", looks: [0, -20], sips: Object.keys(vince.SIPS), notMet: NOT_MET_VINCE },
