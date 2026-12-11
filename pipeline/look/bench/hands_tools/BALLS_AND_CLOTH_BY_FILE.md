@@ -12,7 +12,7 @@ my own sum tools (`sleeve_line/rings_by_file.py`, its print `sleeve_line/rings_b
    glass.You at a grasp depends on the hand's turn there and is NOT READ. Without it no guess below can be
    weighed.
 3. "Half wide" and "half deep" are half the cloth's extent in x and in y at a ring; the cloth is not centred
-   on the axis (to 6 mm), which this table does not show.
+   on the axis (by up to 4.67 mm at a ring), which this table does not show.
 4. Where the balls' six sizes came from is not on record in today's papers: UNKNOWN to me now. I do not say
    they were fitted to anything; the table shows what they are beside the cloth.
 5. The file groups 22 rings where my cloth tool groups 21 (it takes the points after the rig's rest is set;
