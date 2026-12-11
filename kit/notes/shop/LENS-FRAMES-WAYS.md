@@ -6886,3 +6886,36 @@ Which trees, MEASURED by a script over `git show`: the five lists are the same o
 THE COST, SAID AND NOT STARTED. By the script's last sum: one read of every place not read, both hands, 90 starts a place, is 132 sets of 90 (11,880 starts): 56 minutes at turn3's time, 54 at turn3L's; with 10 starts a set, 6 minutes. STATED beside it: a tool to write first, about 20 minutes with its control, words and forecasts pushed before its run. Two ways to put a thing on place n, each with its limit: (i) set it in the run's world at the list's place and turn, a stand-in for the serve, the rest of the table untouched; (ii) let the game fill it by buying the same order n times, the earlier ones then standing on the felt in the hand's way. Either way the bottle and glass.You stay where they stand.
 
 No mend, no place named. A measure for the lead's ruling.
+
+## 158. By record: what first moves the bottle in the right hand's takes, and when; the hands' paper read (3:49 PM MT)
+
+The lead's B6562 (5), 3:38 PM MT: "by record from your own sections, no run: on the right hand's takes that push the bottle, what touches it first (the hand, the sleeve's cloth, the thing carried) and how long after the take begins, or NOT READ."
+
+Nothing of the game was run. MEASURED: `node /tmp/fg/lv/cfg/first5.cjs` (scratch, not in the tree, 25 lines, sha256 4fd92f32669fa09275c92e7fe55e6df14abeab05807c0542fd84d30732f06a8d), a script over two prints on 1c6baf8b: bottle29.base.txt (sections 98 to 102) and first93.base.txt (section 124); exit 0, error stream 0 bytes. Its lines, whole:
+
+```
+FIVE the tick by file: config/showcase.json clock.tickHz 60; a tick counted from the asking of the take
+FIVE [bottle29] the table's push on a copy names the bottle, quarters, the right hand: 75 starts; the bottle first moves (over 0.01 mm) on ticks 19 to 31, 0.32 to 0.52 s after the asking; the push on a copy first names it on ticks 19 to 31 (75 starts), 0.32 to 0.52 s
+FIVE [bottle29] the table's push on a copy names the bottle, flare, the right hand: 76 starts; the bottle first moves (over 0.01 mm) on ticks 18 to 29, 0.30 to 0.48 s after the asking; the push on a copy first names it on ticks 18 to 29 (76 starts), 0.30 to 0.48 s
+FIVE [bottle29] the table's push on a copy names the bottle, both, the right hand: 151 starts; the bottle first moves (over 0.01 mm) on ticks 18 to 31, 0.30 to 0.52 s after the asking; the push on a copy first names it on ticks 18 to 31 (151 starts), 0.30 to 0.52 s
+FIVE [bottle29] the table's push does not; the struck glass.You (section 102), quarters, the right hand: 15 starts; the bottle first moves (over 0.01 mm) on ticks 20 to 26, 0.33 to 0.43 s after the asking; the push on a copy first names it on ticks none (0 starts), none
+FIVE [bottle29] the table's push does not; the struck glass.You (section 102), flare, the right hand: 14 starts; the bottle first moves (over 0.01 mm) on ticks 18 to 25, 0.30 to 0.42 s after the asking; the push on a copy first names it on ticks none (0 starts), none
+FIVE [bottle29] the table's push does not; the struck glass.You (section 102), both, the right hand: 29 starts; the bottle first moves (over 0.01 mm) on ticks 18 to 26, 0.30 to 0.43 s after the asking; the push on a copy first names it on ticks none (0 starts), none
+FIVE [first93] of the 93 tipped, a ball of the hand first inside the bottle before the tick it is first over 1 mm: 86 starts; the ball first inside on ticks 17 to 27, 0.28 to 0.45 s; the bottle first over 1 mm on ticks 18 to 29, 0.30 to 0.48 s; which ball: knuckle 3 16, tip 4 70
+FIVE [first93] of the 93 tipped, a ball of the hand first inside the bottle after the tick it is first over 1 mm: 7 starts; the ball first inside on ticks 21 to 26, 0.35 to 0.43 s; the bottle first over 1 mm on ticks 19 to 23, 0.32 to 0.38 s; which ball: knuckle 3 1, tip 4 6
+FIVE [first93] at the asking the hand holding nothing: 93 of 93
+```
+
+What it says, the right hand's quarters and flare as the game stands, 180 starts, the bottle pushed in 180:
+- What moves it first, by the table's own records, MEASURED: the hand's push in 151 (the table's pushWith on a copy names the bottle on the tick it first moves or the tick before; section 97); the struck glass.You in 29 (the game's record names glass.You against the bottle on that tick, 29 of 29; section 102).
+- How long after the asking, MEASURED: in the 151 on ticks 18 to 31 (0.30 to 0.52 s at the file's 60 ticks a second); in the 29 on ticks 18 to 26 (0.30 to 0.43 s).
+- Which part of the hand, MEASURED for the 93 tipped alone, by my copy of the hands' balls and not by the table's push shape: in 86 a ball is inside the bottle's outline before the bottle is first over 1 mm, on ticks 17 to 27: "tip 4" in 70, "knuckle 3" in 16. STATED by the file's order, the little finger's tip and its knuckle. In the other 7 the bottle moves first. For the 87 pushed and not tipped: which ball, NOT READ.
+- The thing carried: not it. MEASURED: the hand holds nothing at the asking in 93 of 93; the hold ticks are 31 to 50 (the quarters) and 29 to 47 (the flare) by turn3's print, after the bottle's first move. STATED for the other 87 by those hold ticks.
+- The sleeve's cloth: NOT READ. No cloth read of mine stands against the bottle. STATED by file: the table's push reads the hand's grip point alone (section 87), no cloth and no ball.
+- The darts' 24 and the bottle rocket's 5 (the bottle over 1 mm and not tipped, section 154): what moves it first is NOT READ.
+
+Limits: the tick is counted from the asking; "first moves" is over 0.01 mm in bottle29 and over 1 mm in first93; the balls are my copy (section 123's limits).
+
+The hands' paper (the lead's B6562 (4)): pipeline/look/bench/hands_tools/LINE_A_BY_PLACE.md at c74207c9, 42 lines, read once by the API into /tmp, nothing mailed to its writer. It says by file what section 157 says: serveSide is Sal's carrying hand. It gives, by a sum on balls and not by a cloth read, the right hand's forearm against glass.You at each list place: under 0 mm at 39 of the 47 to the player's right, 14 mm or more at 8 (bottle rocket 6; dice 15, 19, 20; darts 10, 14; quarters 10; flare 7), 137.1 mm or more at each of the 24 to his left. His, not mine; I lean on it in section 159's forecasts and say so there.
+
+No mend, no place named.
