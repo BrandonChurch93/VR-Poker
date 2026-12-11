@@ -1,0 +1,74 @@
+fold2_forms_paper_XII.txt -- Vince's head, FILM: ONE PAPER for the lead's B6282 (4). By /root/vince_head_second, clock read
+8:42:29 AM MT, Dec 11, 2026. BY FILE, NO BUILD, NO RUN: every number is from a pushed print or paper named beside it, or is
+marked FORECAST or RECKONED. Nothing built, placed, named, offered or laid. The lead chooses after this paper.
+My reading of "the pressed shapes": the shapes that press the lips shut (mouthPressLeft/Right, mouthClose) and the faces that
+hold them; the resting face holds mouthPress 0.3 (presets.json line 5). If another set is meant, the rows below named
+"pressed" are to be read again for it.
+
+WHAT IS KNOWN OF THE CAUSE (walk X, 726f9647; call XI, 83b99781): the fold's rest places date from the first fit of the head onto
+ Brandon's file (commit 2fb2dc12, built from c7d70eb7); the two carry steps of that fit's tool are today's lines 822-827 and
+ 1008-1013, letter for letter. Neither knows the lower lip's rim. lower_lip_fold (later) takes the fold down in mouthLowerDown
+ alone and moves nothing at rest.
+
+FORM A: the 27 points' REST rows lowered in y, each to stand 0.45 mm over the rim at the laugh's peak (paper VII, 369c4a79)
+ At rest: the 27 go down 0.07 mm least, 0.29 mean, 0.86 most (held print own_peak_fold_sums.print.txt, Dec 10). A rest move rides
+   in EVERY face. The rest record's count (87 of 212 over 0.5 mm, read VI): FORECAST 76 to 86 of 212; not 0.
+ At the pressed shapes: the same move, whole. Triangle 36991 [5886, 5887, 6013], which lay under 12 of the 38 open cells of
+   the rest slit before the lower four, has all three corners among the 27: down 0.323, 0.277, 0.316 mm (RECKONED). Row 996:
+   FORECAST 0 | 0 | 0 | 12 to 40 (paper ec6b2c9a). It takes back, at 5886 and 5887, more than the lead's placed lower four gave.
+ Lines, FORECAST:  P1 film: 27 of 134 -> 0 of 134, highest 0.50 mm (the held print's sum): AT the bar's 0.5, a margin of 0.00.
+   H2: as P1.  H1: NOT READ for this form: UNKNOWN; my FORECAST NOT MET (the fold before the lower row goes down in every
+   face; the trial's drop read 6 and 10 px against the bar's 1 and 3).  Line 6: MET -> NOT MET, held 4 to 1.  Line 10: front
+   0.074 0.095, seat 0.114 0.139, as placed (held print).  Line 8: the points move, their stored normals do not, at rest AND at
+   the laugh: UNKNOWN which way.  Toothpick -2.50 as placed.  Line 16 (5830, not one of the 27): UNKNOWN.  Lines 9, 11, 12: not
+   touched.  Stored least and greatest (B6120 (3)): not read point by point; FORECAST inside.
+ Bytes: +0 B (324 bytes rewritten in 27 rows that stand); the spare stays 10,468 B.
+
+FORM C: the form of read C (print fold2_three_reads_3.C.print.txt): the trial's form of 98 rows in the two stretch shapes with
+ the 21 points left at the tip's place and SIX RIM POINTS RAISED there (5880 +0.8311, 5938 +0.2473, 6009 +0.8311, 6455 +0.0821,
+ 6456 +0.4372, 6470 +0.4372 mm; fold2_three_reads_words_C.txt line 7); carrier mouthStretchLeft and mouthStretchRight alone
+ At rest: nothing. No rest row is written. With no weight the file's points are the placed film's.
+ At the pressed shapes: nothing. presets.json holds no mouthStretch in any of its faces (grep: 0 lines); of the page's four
+   records read IV found the carrier's weight 1.0000 at the laugh and 0.0000 at rest, restj and cards. Row 996: FORECAST
+   0 | 0 | 0 | 0, as placed. It moves only where the stretch shapes weigh; other faces of the page with mouthStretch: NOT READ.
+ Lines, MEASURED in memory by read C unless marked:  P1 film: 27 of 134 -> 0 of 134, highest 0.48 mm: a margin of 0.02 mm, not
+   room.  H2: MET as worded, the same margin.  H1: box 1 1 px against 1, box 2 3 px against 3: at the bars' own numbers, no
+   margin.  Line 10: front 0.074 0.095 in band, seat 0.114 0.139 (paper VII gives the margin as 0.003).  Toothpick -2.59 against
+   -2.50 (rows parked).  Line 6: FORECAST unchanged.  Line 8: at rest unchanged; at the laugh the six rim points are SHOWING
+   skin and move up to 0.83 mm with their stored normals unchanged: UNKNOWN which way.  Line 16: UNKNOWN.  Lines 9, 11, 12: not
+   touched.  Stored least and greatest of the two shapes: every row inside, rows to add 0 (read C).
+ Bytes: +0 B; the spare stays 10,468 B.
+ NOT READ for form C: what the raised rim does to the lips' line in a still at the laugh; the seat; the rough head.
+
+WHAT A BUILD OF EITHER COSTS (FORECAST from held prints; every file under /dev/shm; one process at a time)
+ writing the film file: form A under 5 s; form C 65 to 80 s (draw paper, 6:52 AM); memory under 500 MB under the cap; /dev/shm
+   10 MB; ROOT 0 MB.
+ the read of the made file by the sums (P1's row, line 10, toothpick): about 65 s, under 300 MB, root 0 MB.
+ the head's tests on the made file in the gate's tree: 43.5 s and 1.7 s (MEASURED today on the trial's film, headtest.log);
+   root: the gate's tree is put back after; what it wrote under root was not printed: UNKNOWN, FORECAST under 5 MB.
+ row 996 by rest_teeth_sum.sh: 5 to 15 s; root UNKNOWN, FORECAST under 5 MB.
+ two draws (close camera, laugh and rest): 190 to 260 s, 2,600 to 2,900 MB of memory each at the highest, root 0 MB (MEASURED
+   0 MB on the last draws), /dev/shm 15 MB.
+ Whole, either form: 6 to 8 minutes of run, root 0 to 10 MB. Root stands at 1,674 MB: 34 MB over the no-run line.
+
+WHICH I WOULD BUILD FIRST: FORM C. Why, in the order of weight:
+ 1. It leaves the rest slit (line 6) as it reads; form A is forecast to open it again, 4 to 1.
+ 2. It undoes nothing the lead placed; form A lowers 5886 and 5887 under where "rest lips close" left them.
+ 3. It is of the make's own kind: lower_lip_fold mends the same fold in shapes and moves nothing at rest.
+ 4. Its P1, H1 and H2 are MEASURED in memory; form A's H1 is not read and I forecast it NOT MET.
+ Against it, said plainly: its margins are 0.02 mm (P1, H2), none (H1) and 0.003 (line 10): margins, not room; a file as
+ written may read one cell or 0.01 mm otherwise than the sum in memory. And it raises six points of showing skin at the laugh.
+
+MY OWN SCRATCH ON ROOT (du, 8:41 AM; NOTHING IS FREED before the lead's word): /tmp/vh 7,320 MB.
+ Needed for a build, a gate or a draw, not offered: game 5,901 MB (the gate's tree), tip 407 MB (the export; stays by B6174
+   (4)), lower4 57, restteeth 42 (stays, B6185 (3)), excess 2, u2 2, pw 1.
+ Parked by ruling, not offered: tpick 13, pair_tpick 14, stick 26, tps 38, tpr2 9, paints 47.
+ Could be freed, the closed fold trial and the closed make: foldnormal 55 MB, foldswap 39 MB, foldpoint 23 MB, normals 36 MB:
+   153 MB. In them the made .glb copies and stills alone are 143 MB (glb 38+16+12+12, pictures 14+21+9+21). Whether B6185 (3)'s
+   "the other twelve" names any of these four: I do not hold those twelve names now: UNKNOWN; the lead's record decides.
+ Could be freed if the lead holds their trials as ruled: linepaint 46, linepaint2 18, linepaint3 31, linepaint4 38, linepaint5
+   28, linedark 42 (203 MB); ulr 32, ulr2 50, trace 24, sr 23, pale 21, brow 14, byface 16 (180 MB). Their state by my notes
+   today: UNKNOWN, so by B6167 (4) they stay unless the lead says otherwise.
+ Not offered, state UNKNOWN or holding what exists nowhere else: sheetL 48, sheetT 35, sheetD 21 (sheets and keys), joinrest 54,
+   stills 21, and the folders under 10 MB each.
+ Before any freeing I would check each folder's index of pushed commits against ls-remote and say its MB first.
