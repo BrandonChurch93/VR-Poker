@@ -1,0 +1,13 @@
+c112v: words and forecast, written before the run. A read at rest, no draw, no trial, no src line. From the kept
+logs of c112 (the base), w13 and w11: the lower edge of the upper row by column, as each log prints it with no bar,
+and the low points recounted by the test's rule. To say why row 10 counted 5 low points on w11 and 6 on w13 and on
+the base. I have read by grep the three logs' low points (their x runs) and the first 48 columns of each by-column
+line; the columns from x 198 on I have not read.
+FORECAST
+X1. The recount by the rule gives 6, 6 and 5, as the logs print.
+X2. The three logs read alike from x 132 to x 201 at the least.
+X3. On w11 a level run at y 111 stands between x 212 and x 233 (the fifth tooth's tip) and is not a low point because
+    one neighbour is not higher: its y is over 111.
+What the read cannot say: why the edge stands so on w11 (the piece's shape at that step); what the seat sees.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the
+box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
