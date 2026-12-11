@@ -1,0 +1,14 @@
+b6464 paper (2): the table with turn 34.5 added. Written at 1:24:45 PM MT Dec 11 (clock read).
+MEASURED (python3 c115t.py c114r.py page_c114.film.log page_c113.film.log c114.lowest c114.prog donnie.fit.base.json 32,34,34.5,35,36,38,40 30; out in b6464/c115t.out):
+The tool takes a half turn. c115t.py is c114t.py with the last two lines printing the half; the sums are the same.
+turn | row 7 by L, C, G | row 12 right by the count's stand-in | row 3 left | holds all three by every way
+34   | 1.017, 1.027, 1.023 | 0.657, 0.638, 0.650 | 0.829, 0.829, 0.822 | YES
+34.5 | 1.020, 1.031, 1.026 | 0.657, 0.642, 0.653 | 0.829, 0.828, 0.823 | YES
+35   | 1.024, 1.034, 1.029 | 0.657, 0.646, 0.653 | 0.829, 0.828, 0.824 | YES
+32, 36, 38, 40 read as in b6459's table to three places; none of them holds all three.
+The least edges (row 7 under 1.036, row 12 right over 0.637, row 3 left under 0.84):
+34: 0.009, 0.001, 0.011. 34.5: 0.005, 0.005, 0.011. 35: 0.002, 0.009, 0.011.
+The thinnest edge: 0.001 at 34, 0.005 at 34.5, 0.002 at 35. The widest thinnest edge is at 34.5.
+Forecasts V1 to V5 of c115t.words.txt: all five HELD.
+A forecast by stand-ins from one draw at one turn, not a measure. No value is named for placing.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.

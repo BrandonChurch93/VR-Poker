@@ -1,0 +1,18 @@
+c115 words, written before the build and the draw. Clock read: 1:24:45 PM MT Dec 11.
+B6464 (3): the ONE measuring draw, once.
+WHICH TURN AND WHY: 34.5. By the paper its thinnest edge is 0.005; at 35 it is 0.002, at 34 it is 0.001. It is the draw's turn, not a value named for placing.
+WHAT IS ADDED against c114's copy, one thing: at the peak's first still the stored normals of his upper teeth are turned in the page's memory from the key's 40 to 34.5 by c114r.py's own sum; the still is taken; the page's rows read THAT still by their own rules; the normals are put back number for number; the first still is taken again and counted against the first; each outline px goes out with R, G, B of both stills. The same is done at the seat's read, since the page calls the same lines there.
+No file of the game written, no fit number moved, no src line, no test of the branch changed, no make, no paint.
+FORECASTS:
+X1: the block takes the page's still a second and a third time and the head line c115 is printed. If not, I mail that and make nothing more.
+X2: the first still comes back px for px: 0 channel values differ.
+X3: the turned still differs from the first on more than 2,000 px inside the row's box. Outside the box: UNKNOWN, printed.
+X4: the outline's mean Lum as lit by the readers' weights reads 163.5 to 166.0 (169.96 at the key's turn).
+X5: each px against the three carries: mean difference without sign under 3 Lum by each way, the largest under 20. This is the thing not measured before; I lean on nothing.
+X6: rows by their own rules on the turned still: row 7 reads 1.020 to 1.031, inside its bar, and turns green. Row 12: right 0.642 to 0.657, over 0.637; left stays red, so the row stays RED. Row 3 green (left at 0.84 or under). Row 6 keeps green (not carried by the paper). Row 13 keeps RED. Row 8 keeps RED at 1.064 (the lip's own). Rows 1, 5, 9, 15 keep RED; row 1's count 33 or more. Rows 2, 4, 10, 11, 14, 16 keep green. The Tests line: 7 failed, 9 passed. Reds by place 1, 5, 8, 9, 12, 13, 15.
+    The thinnest: row 10 is green by one px on the base. I forecast it keeps green; if it or any other row turns red against this list I mail at once.
+X7: the run 640 to 780 s (four more stills); lowest free disk 3,150 MB or more (my forecast 3,160; the draw starts only if the read before it gives 3,250 or more and this forecast stands at 3,100 or over); memory over 6,000 MB at the chain's reads.
+    Risk named: each row's time limit of 480 s stands as it is. If a row fails by time I lengthen nothing and mail.
+c113's and c114's px lines will not come back to the letter: they read the turned still.
+After the draw /tmp/lay is taken away. The reader c115r.py is pushed before its run.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
