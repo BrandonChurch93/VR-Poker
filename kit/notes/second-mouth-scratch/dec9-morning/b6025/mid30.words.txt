@@ -1,0 +1,9 @@
+Line 3's near class on the film (71 and 78 px on the old base's film), read at the middle. Written at 9:37:47 PM MT Dec 10, before any number.
+By files, the kept records of tonight's film draw (/tmp/l31/keep_film/film.pose.on.71.json and .100.json); no bar; no draw.
+ONE THING CHANGED from b6025/mid29b.words.txt, named: the tier; t2_mid29.py as pushed; the px are the film's whole near class as
+ its own log lists it (/tmp/l31/film.log).
+A print: at how many of the 71 and 78 px the nearest thing the page draws at the middle is the piece, and at how many a skin
+ triangle with its back to the eye lies before it (the thing my tool piece_before_skin.py leaves out, b6025/mid29.out).
+WHAT IT WOULD NOT SAY: what the film's still shows at those px. The film's still is a sum of jittered draws by the page's own
+ words, and my layings do not read the film px for px (b6025/film.out). "Drawn by the page" is my reading, laid on the rough alone.
+Line 3 stays NOT MET whatever it prints. Nothing made, carried, placed or named. I change no file.
