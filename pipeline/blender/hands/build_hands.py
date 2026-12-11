@@ -2079,8 +2079,6 @@ def build_denim_cuff(side, level):
             if region in ("lip", "cuff", "seam"):
                 # Subtle organic cloth softness around the turned cuff band (breaks rigid cylinder look!)
                 fold += math.sin(th * 3.0 + dy * 28.0 + 0.6) * 0.0009 + math.cos(th * 5.0 - dy * 18.0) * 0.0005
-                if region == "seam":
-                    y_local += math.sin(th * 4.0 + 1.1) * 0.0010 + math.cos(th * 7.0) * 0.0005
                 # Asymmetric overlapping 3D cuff placket flap centered around u = 0.50 (outer wrist)
                 if 0.462 <= u_frac <= 0.548:
                     if u_frac < 0.474:
