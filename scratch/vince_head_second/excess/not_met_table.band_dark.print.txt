@@ -1,0 +1,256 @@
+ADDENDUM AA TO THE NOT MET FILE -- written 8:17:54 PM MT by band_dark_addendum.sh. The read band_dark on line 9's kept stills, named
+under B6014 (6) as the next read I could name: the red band over the lips' line on the kept lit stills of the placed pair (85a2bb58; the
+join's C rest; close view and seat view; rough and film), set beside three made pictures run forward through the page's curve and colour
+step. Reads by files and kept stills alone: no make, no draw, no build, no test. NO BAR IS MOVED AND NO ROW IS CALLED MET; nothing here
+judges a row. No file of any tree is changed. No word is said on how a still reads to the eye. All MEASURED by the runs below.
+
+PART 1. THE LINES IN WORDS, each number checked by this script to stand in the outputs below:
+1. THE MODEL GIVES THE BAND BACK within the 1.0 px the words ask (D0 not so): close rough, the lit still 8.0 px, BOTH 7.0 px; close film,
+   7.0 px and 7.0 px. All 14280 px over the line in the columns were read whole, each tier.
+2. WHAT THE WORDS' TEST GIVES, and the two tiers do not give one answer:
+   close rough: PAINT (the px's own paint, the light held even) 2.0 px; LIGHT (the px's own light, the paint held even) 9.0 px: by the
+     words BETWEEN, UNKNOWN (PAINT stands over the 1.0 px that D1 asks; LIGHT stands over half of H, 4.00).
+   close film: PAINT 0.0 px; LIGHT 1.0 px: by the words D4: ONLY THE TWO TOGETHER give it.
+3. THE BAND'S PX AGAINST THEIR COLUMN'S SKIN (middles): the light's share k / k_s IN THE BAND 0.538 (close rough), 0.564 (close film), 0.523
+   (seat rough, 13 px), 0.581 (seat film, 15 px); the paint's Lum against the column's skin there 0.855, 0.874, 0.913, 0.905. OVER THE BAND
+   the light's share 1.059, 1.065 (close) and the paint's 1.070, 1.063.
+4. BY ROW at the close view: at 20 px over the line the light's share stands at 0.991 (rough) and 0.989 (film) of the column's skin and
+   the paint's Lum at 1.168 and 1.167; at the px next over the line the light's share 0.593 and 0.586, the paint's Lum 0.747 and 0.833.
+5. THE SEAT VIEW: D is not read there, as the words say; the band's middle is 0.0 px on the lit still, 0.0 or 0.5 px on BOTH, 0.0 px on
+   PAINT, 0.0 or 0.5 px on LIGHT (rough, film).
+6. WHAT IT SETTLES AND WHAT NOT: with addenda X and Z: before the curve the band's px stand at their own unlit colour times one triple, at
+   0.52 to 0.58 of their column's skin light by the middles of word 3 and 0.86 to 0.91 of its paint's Lum; through the curve as the files
+   write it the model's px carry a band of 7.0 px at the close view. Which of the two gives the band is NOT settled as one answer for both
+   tiers: BETWEEN at rough, D4 at film. What the light's share k holds (shade, the lamp's fall, a dimming map) is NOT split: UNKNOWN.
+   The paint of the placed pair is the game's; the light and the curve are their owners'; I mend nothing and offer no bar.
+A model that fits is no proof of what the page does on each sample. NOT in the model: the other lights' colours, any shine, the mean of the
+tier's samples, the lens's blur, the 8-bit rounding.
+
+PART 2. THE WORDS, whole: band_dark_words.txt (42 lines, 4974 B; one form; pushed before its tool existed):
+band_dark_words.txt -- THE WORDS OF THE READ band_dark_read.py, WRITTEN AND PUSHED BEFORE THE TOOL EXISTS AND BEFORE ANY NUMBER OF IT IS READ.
+By /root/vince_head_second, Dec 10, 2026; a read on line 9's kept stills, named under B6014 (6) as the next read I can name; it follows addendum Z
+(scratch excess/not_met_table.grade_share.print.txt). Known before these words, from addenda X and Z: at the close view the red band over the
+lips' line stands at 8.0 px (rough) and 7.0 px (film) on the lit still, 1.0 px and 0.0 px once the colour step and the curve are taken back, 0.0
+px on the unlit drawn colour; each px read shows the whole skin grade (m_g middle 0.997 to 0.999 in the band and over it); the middle of a's Lum
+is 0.3070 (rough) and 0.3108 (film) IN THE BAND against 0.3784 and 0.3793 OVER THE BAND. NOT known before these words: any number of the light's
+share k below, and any band height of the three made pictures below. A read by files and kept stills alone: no make, no draw, no build, no test;
+it writes prints alone; it rules nothing, moves no bar, calls no row met; no file of any tree is changed.
+
+TAKES IN: what grade_share_read.py takes in (page_steps_read.py's own lines up to its part (b)): the kept lit still of the placed pair at the
+  join's C rest (close or seat, rough or film), each px of the columns' rows taken back to linear X; the unlit drawn colour of the same px made
+  linear, a; each column's own line px y1; that tool's rule for the band (upward from the line, a px counts while its q is at or over the
+  column's skin q plus 2.0; the skin q is the mean over the column's skin rows, 84 to 73 px over the line at the close view, 14 to 12 at the
+  seat view); and that tool's own forward lines (the curve, then the colour step, then toSrgb, as look.json and headsetgrade.ts write them).
+THE MODEL, said as a model: X = k x P, with P = a x lamp x grade channel by channel (lamp made linear from ffe6c2; grade 0.38, 0.84, 1.11), and
+  k = Lum(X) / Lum(P): THE LIGHT'S SHARE of the px, all that multiplies the paint under the model (shade, the lamp's fall, any other dimming),
+  not split further. Per column: k_s, the mean of k over the column's skin rows; a_s, the mean of a over the same rows, channel by channel.
+GIVES OUT, no line cut, for the px of each column from its skin rows down to the px next over the line:
+ (1) THREE MADE PICTURES, each run forward through the curve and the colour step (not rounded to 8 bits; said), and on each the band's height
+     by the same rule, the skin q being that picture's own over the skin rows:
+       BOTH:  forward(k x a x lamp x grade)      -- the model's px as it stands; a check beside the lit still's band.
+       PAINT: forward(k_s x a x lamp x grade)    -- the px's own paint under the column's skin light: the light held even.
+       LIGHT: forward(k x a_s x lamp x grade)    -- the column's skin paint under the px's own light: the paint held even.
+     For each: the height's middle, least, greatest over the columns, columns with 0.
+ (2) Two groups of px by the LIT still's band (IN THE BAND, OVER THE BAND, as addendum Z): px, the middle of k / k_s (the light, against the
+     column's skin) and of Lum(a x lamp x grade) / Lum(a_s x lamp x grade) (the paint, against the column's skin), and the middle of q on each
+     of the three made pictures.
+ (3) BY ROW from the line, rows -30 to -1 at the close view (all rows over the line at the seat view): the middle over the columns of k / k_s
+     and of the paint's ratio.
+WHAT WOULD COUNT (written before any number; no bar of the table, and it moves none), close view, each tier, with H the middle height of the
+band on the lit still as this tool counts it:
+ D0: if the middle height on BOTH is not within 1.0 px of H: the model does not give the band back; D1 to D4 are NOT read: UNKNOWN.
+ D1: if the middle on PAINT is 1.0 px or less and the middle on LIGHT is H / 2 or more: THE LIGHT'S FALL TOWARD THE LINE, THROUGH THE PAGE'S
+     CURVE, CAN BE WRITTEN AS GIVING THE BAND; the paint's own darkness and colour alone do not.
+ D2: if the middle on LIGHT is 1.0 px or less and the middle on PAINT is H / 2 or more: THE PAINT'S OWN DARKNESS AND COLOUR, THROUGH THE CURVE,
+     CAN BE WRITTEN AS GIVING THE BAND; the light's fall alone does not.
+ D3: if both are H / 2 or more: EITHER ALONE gives a band of half or more.  D4: if both are 1.0 px or less: ONLY THE TWO TOGETHER give it.
+ Any other pair of numbers: BETWEEN; said with both numbers; UNKNOWN.
+ At the seat view the lit band's middle is 0.0 px (addendum Z): D0 to D4 are not read there; (1) to (3) are printed.
+A model that fits is no proof of what the page does on each sample. NOT in the model: the other lights' colours, any shine, the mean of the
+tier's samples, the lens's blur, the 8-bit rounding. No word is said on how a still reads to the eye. The paint of the placed pair is the
+game's (B5779 (4)); the light is its owner's; I mend nothing and offer no bar.
+
+PART 3. THE LINES THAT SETTLE, by grep, each run's head, band, group and D lines:
+band_dark_read.py close rough | lamp x grade (linear): 0.3800, 0.6647, 0.5988 | columns 170 | rows over the line -84 to -1; the skin rows -84 to -73 | px 14280, read whole 14280
+(1) THE BAND by the rule, close rough: on the LIT STILL as this tool counts it: middle 8.0 px, least 0, greatest 20, columns with 0: 37 of 170 | the skin q, middle over the columns 12.7
+    on BOTH : middle 7.0 px, least 0, greatest 20, columns with 0: 39 of 170 | the skin q, middle over the columns 12.7 | q of the px next over the line, middle 18.3
+    on PAINT: middle 2.0 px, least 0, greatest 13, columns with 0: 59 of 170 | the skin q, middle over the columns 12.7 | q of the px next over the line, middle 15.8
+    on LIGHT: middle 9.0 px, least 0, greatest 20, columns with 0: 61 of 170 | the skin q, middle over the columns 12.7 | q of the px next over the line, middle 15.1
+    IN THE BAND | 1342 | 0.538 | 0.855 | 16.1, 16.0, 12.5, 14.1
+    OVER THE BAND | 12938 | 1.059 | 1.070 | 10.6, 10.5, 11.2, 12.3
+D close rough: H 8.0 px (half 4.00) | BOTH 7.0 px | PAINT (the light held even) 2.0 px | LIGHT (the paint held even) 9.0 px | BETWEEN: UNKNOWN
+band_dark_read.py close film | lamp x grade (linear): 0.3800, 0.6647, 0.5988 | columns 170 | rows over the line -84 to -1; the skin rows -84 to -73 | px 14280, read whole 14280
+(1) THE BAND by the rule, close film: on the LIT STILL as this tool counts it: middle 7.0 px, least 0, greatest 18, columns with 0: 43 of 170 | the skin q, middle over the columns 12.8
+    on BOTH : middle 7.0 px, least 0, greatest 18, columns with 0: 47 of 170 | the skin q, middle over the columns 12.8 | q of the px next over the line, middle 16.7
+    on PAINT: middle 0.0 px, least 0, greatest 10, columns with 0: 103 of 170 | the skin q, middle over the columns 12.8 | q of the px next over the line, middle 14.6
+    on LIGHT: middle 1.0 px, least 0, greatest 17, columns with 0: 78 of 170 | the skin q, middle over the columns 12.8 | q of the px next over the line, middle 15.0
+    IN THE BAND | 1184 | 0.564 | 0.874 | 16.0, 15.9, 12.4, 14.3
+    OVER THE BAND | 13096 | 1.065 | 1.063 | 10.7, 10.7, 11.3, 12.3
+D close film: H 7.0 px (half 3.50) | BOTH 7.0 px | PAINT (the light held even) 0.0 px | LIGHT (the paint held even) 1.0 px | D4: ONLY THE TWO TOGETHER give it
+band_dark_read.py seat rough | lamp x grade (linear): 0.3800, 0.6647, 0.5988 | columns 28 | rows over the line -14 to -1; the skin rows -14 to -12 | px 392, read whole 392
+(1) THE BAND by the rule, seat rough: on the LIT STILL as this tool counts it: middle 0.0 px, least 0, greatest 2, columns with 0: 18 of 28 | the skin q, middle over the columns 13.2
+    on BOTH : middle 0.0 px, least 0, greatest 2, columns with 0: 20 of 28 | the skin q, middle over the columns 13.1 | q of the px next over the line, middle 13.3
+    on PAINT: middle 0.0 px, least 0, greatest 1, columns with 0: 25 of 28 | the skin q, middle over the columns 13.1 | q of the px next over the line, middle 13.2
+    on LIGHT: middle 0.0 px, least 0, greatest 2, columns with 0: 20 of 28 | the skin q, middle over the columns 13.1 | q of the px next over the line, middle 14.1
+    IN THE BAND | 13 | 0.523 | 0.913 | 14.9, 15.4, 11.0, 13.7
+    OVER THE BAND | 379 | 1.070 | 1.076 | 10.9, 10.8, 11.6, 12.5
+D seat rough: not read at the seat view (the lit band's middle is 0.0 px)
+band_dark_read.py seat film | lamp x grade (linear): 0.3800, 0.6647, 0.5988 | columns 28 | rows over the line -14 to -1; the skin rows -14 to -12 | px 392, read whole 392
+(1) THE BAND by the rule, seat film: on the LIT STILL as this tool counts it: middle 0.0 px, least 0, greatest 2, columns with 0: 16 of 28 | the skin q, middle over the columns 13.1
+    on BOTH : middle 0.5 px, least 0, greatest 2, columns with 0: 14 of 28 | the skin q, middle over the columns 13.1 | q of the px next over the line, middle 14.6
+    on PAINT: middle 0.0 px, least 0, greatest 1, columns with 0: 27 of 28 | the skin q, middle over the columns 13.1 | q of the px next over the line, middle 13.1
+    on LIGHT: middle 0.5 px, least 0, greatest 2, columns with 0: 14 of 28 | the skin q, middle over the columns 13.1 | q of the px next over the line, middle 13.4
+    IN THE BAND | 15 | 0.581 | 0.905 | 15.0, 15.4, 12.9, 13.2
+    OVER THE BAND | 377 | 1.078 | 1.065 | 10.8, 10.8, 11.6, 12.3
+D seat film: not read at the seat view (the lit band's middle is 0.0 px)
+
+PART 4. THE FOUR OUTPUTS OF band_dark_read.py, WHOLE, each with what its run wrote of disk, memory, exit and times (one run at a time,
+nothing beside it):
+##### bdr_close_rough.out: 43 lines, 3252 B | before the run: root 1704 MB free;memory available 7088 MB; | exit 0 started 8:16:44 PM ended 8:16:54 PM; stderr 0 B
+page_steps_read.py close rough: the still /tmp/vh/joinrest/L_C_rough/vince_rough_close_rest.png | 170 columns x 488..657 | the line's px y1: least 467, middle 470, greatest 474 | 1 px is 0.349 thousandths at the lips | look.json: exposure 1.0, toneCurve aces, gain [1.13, 0.93, 0.93], lift [0, 0, 0], saturation 1 | sampler.ts: 9134 bytes, the 15 lines of its last pass each found once; the words bloom and glow in it: 0 | the earlier tool's lines from /tmp/vh/u1/lit_shift_close.py | raster and pictures 9.7 s
+(a) THE PX TAKEN BACK, close rough: px of the columns' rows 27710 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 27710 | of the whole px, linear numbers after both steps (x 255): Lum least 10.8, middle 44.2, greatest 101.0; the lit still's Lum there: least 41.2, middle 122.0, greatest 179.8
+band_dark_read.py close rough | lamp x grade (linear): 0.3800, 0.6647, 0.5988 | columns 170 | rows over the line -84 to -1; the skin rows -84 to -73 | px 14280, read whole 14280
+(1) THE BAND by the rule, close rough: on the LIT STILL as this tool counts it: middle 8.0 px, least 0, greatest 20, columns with 0: 37 of 170 | the skin q, middle over the columns 12.7
+    on BOTH : middle 7.0 px, least 0, greatest 20, columns with 0: 39 of 170 | the skin q, middle over the columns 12.7 | q of the px next over the line, middle 18.3
+    on PAINT: middle 2.0 px, least 0, greatest 13, columns with 0: 59 of 170 | the skin q, middle over the columns 12.7 | q of the px next over the line, middle 15.8
+    on LIGHT: middle 9.0 px, least 0, greatest 20, columns with 0: 61 of 170 | the skin q, middle over the columns 12.7 | q of the px next over the line, middle 15.1
+(2) TWO GROUPS OF PX by the lit still's band, close rough: group | px | k / k_s middle | paint's Lum against the column's skin, middle | q middle: lit still, BOTH, PAINT, LIGHT
+    IN THE BAND | 1342 | 0.538 | 0.855 | 16.1, 16.0, 12.5, 14.1
+    OVER THE BAND | 12938 | 1.059 | 1.070 | 10.6, 10.5, 11.2, 12.3
+(3) BY ROW from the line, close rough: row | k / k_s middle over the columns | the paint's Lum against the column's skin, middle
+    row  -30 | 1.169 | 1.159
+    row  -29 | 1.157 | 1.166
+    row  -28 | 1.150 | 1.174
+    row  -27 | 1.128 | 1.177
+    row  -26 | 1.085 | 1.183
+    row  -25 | 1.073 | 1.190
+    row  -24 | 1.066 | 1.191
+    row  -23 | 1.054 | 1.192
+    row  -22 | 1.031 | 1.191
+    row  -21 | 1.024 | 1.177
+    row  -20 | 0.991 | 1.168
+    row  -19 | 0.951 | 1.150
+    row  -18 | 0.927 | 1.136
+    row  -17 | 0.881 | 1.113
+    row  -16 | 0.848 | 1.090
+    row  -15 | 0.827 | 1.070
+    row  -14 | 0.794 | 1.053
+    row  -13 | 0.750 | 1.023
+    row  -12 | 0.721 | 0.998
+    row  -11 | 0.687 | 0.986
+    row  -10 | 0.648 | 0.974
+    row   -9 | 0.626 | 0.957
+    row   -8 | 0.602 | 0.939
+    row   -7 | 0.583 | 0.919
+    row   -6 | 0.570 | 0.908
+    row   -5 | 0.573 | 0.901
+    row   -4 | 0.580 | 0.881
+    row   -3 | 0.581 | 0.862
+    row   -2 | 0.590 | 0.802
+    row   -1 | 0.593 | 0.747
+D close rough: H 8.0 px (half 4.00) | BOTH 7.0 px | PAINT (the light held even) 2.0 px | LIGHT (the paint held even) 9.0 px | BETWEEN: UNKNOWN
+ended; 9.8 s; peak memory 1232 MB
+
+##### bdr_close_film.out: 43 lines, 3262 B | before the run: root 1704 MB free;memory available 7087 MB; | exit 0 started 8:17:02 PM ended 8:17:12 PM; stderr 0 B
+page_steps_read.py close film: the still /tmp/vh/joinrest/L_C_film/vince_film_close_rest.png | 170 columns x 488..657 | the line's px y1: least 462, middle 470, greatest 472 | 1 px is 0.351 thousandths at the lips | look.json: exposure 1.0, toneCurve aces, gain [1.13, 0.93, 0.93], lift [0, 0, 0], saturation 1 | sampler.ts: 9134 bytes, the 15 lines of its last pass each found once; the words bloom and glow in it: 0 | the earlier tool's lines from /tmp/vh/u1/lit_shift_close.py | raster and pictures 10.0 s
+(a) THE PX TAKEN BACK, close film: px of the columns' rows 27710 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 27710 | of the whole px, linear numbers after both steps (x 255): Lum least 15.2, middle 42.9, greatest 86.5; the lit still's Lum there: least 56.0, middle 119.9, greatest 170.2
+band_dark_read.py close film | lamp x grade (linear): 0.3800, 0.6647, 0.5988 | columns 170 | rows over the line -84 to -1; the skin rows -84 to -73 | px 14280, read whole 14280
+(1) THE BAND by the rule, close film: on the LIT STILL as this tool counts it: middle 7.0 px, least 0, greatest 18, columns with 0: 43 of 170 | the skin q, middle over the columns 12.8
+    on BOTH : middle 7.0 px, least 0, greatest 18, columns with 0: 47 of 170 | the skin q, middle over the columns 12.8 | q of the px next over the line, middle 16.7
+    on PAINT: middle 0.0 px, least 0, greatest 10, columns with 0: 103 of 170 | the skin q, middle over the columns 12.8 | q of the px next over the line, middle 14.6
+    on LIGHT: middle 1.0 px, least 0, greatest 17, columns with 0: 78 of 170 | the skin q, middle over the columns 12.8 | q of the px next over the line, middle 15.0
+(2) TWO GROUPS OF PX by the lit still's band, close film: group | px | k / k_s middle | paint's Lum against the column's skin, middle | q middle: lit still, BOTH, PAINT, LIGHT
+    IN THE BAND | 1184 | 0.564 | 0.874 | 16.0, 15.9, 12.4, 14.3
+    OVER THE BAND | 13096 | 1.065 | 1.063 | 10.7, 10.7, 11.3, 12.3
+(3) BY ROW from the line, close film: row | k / k_s middle over the columns | the paint's Lum against the column's skin, middle
+    row  -30 | 1.122 | 1.151
+    row  -29 | 1.112 | 1.163
+    row  -28 | 1.099 | 1.169
+    row  -27 | 1.081 | 1.172
+    row  -26 | 1.071 | 1.177
+    row  -25 | 1.055 | 1.186
+    row  -24 | 1.030 | 1.191
+    row  -23 | 1.019 | 1.193
+    row  -22 | 1.018 | 1.188
+    row  -21 | 1.004 | 1.178
+    row  -20 | 0.989 | 1.167
+    row  -19 | 0.970 | 1.148
+    row  -18 | 0.946 | 1.129
+    row  -17 | 0.904 | 1.108
+    row  -16 | 0.863 | 1.102
+    row  -15 | 0.831 | 1.099
+    row  -14 | 0.798 | 1.093
+    row  -13 | 0.759 | 1.075
+    row  -12 | 0.714 | 1.057
+    row  -11 | 0.694 | 1.027
+    row  -10 | 0.673 | 0.989
+    row   -9 | 0.649 | 0.971
+    row   -8 | 0.619 | 0.951
+    row   -7 | 0.602 | 0.938
+    row   -6 | 0.592 | 0.930
+    row   -5 | 0.595 | 0.918
+    row   -4 | 0.601 | 0.905
+    row   -3 | 0.610 | 0.882
+    row   -2 | 0.608 | 0.860
+    row   -1 | 0.586 | 0.833
+D close film: H 7.0 px (half 3.50) | BOTH 7.0 px | PAINT (the light held even) 0.0 px | LIGHT (the paint held even) 1.0 px | D4: ONLY THE TWO TOGETHER give it
+ended; 10.1 s; peak memory 1336 MB
+
+##### bdr_seat_rough.out: 27 lines, 2688 B | before the run: root 1704 MB free;memory available 7090 MB; | exit 0 started 8:16:36 PM ended 8:16:37 PM; stderr 0 B
+page_steps_read.py seat rough: the still /tmp/vh/joinrest/L_C_rough/vince_rough_seat_rest.png | 28 columns x 624..651 | the line's px y1: least 364, middle 365, greatest 365 | 1 px is 2.100 thousandths at the lips | look.json: exposure 1.0, toneCurve aces, gain [1.13, 0.93, 0.93], lift [0, 0, 0], saturation 1 | sampler.ts: 9134 bytes, the 15 lines of its last pass each found once; the words bloom and glow in it: 0 | the earlier tool's lines from /tmp/vh/u1/seat_kinds_read.py | raster and pictures 1.5 s
+(a) THE PX TAKEN BACK, seat rough: px of the columns' rows 784 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 784 | of the whole px, linear numbers after both steps (x 255): Lum least 16.6, middle 44.2, greatest 91.2; the lit still's Lum there: least 60.6, middle 121.9, greatest 172.8
+band_dark_read.py seat rough | lamp x grade (linear): 0.3800, 0.6647, 0.5988 | columns 28 | rows over the line -14 to -1; the skin rows -14 to -12 | px 392, read whole 392
+(1) THE BAND by the rule, seat rough: on the LIT STILL as this tool counts it: middle 0.0 px, least 0, greatest 2, columns with 0: 18 of 28 | the skin q, middle over the columns 13.2
+    on BOTH : middle 0.0 px, least 0, greatest 2, columns with 0: 20 of 28 | the skin q, middle over the columns 13.1 | q of the px next over the line, middle 13.3
+    on PAINT: middle 0.0 px, least 0, greatest 1, columns with 0: 25 of 28 | the skin q, middle over the columns 13.1 | q of the px next over the line, middle 13.2
+    on LIGHT: middle 0.0 px, least 0, greatest 2, columns with 0: 20 of 28 | the skin q, middle over the columns 13.1 | q of the px next over the line, middle 14.1
+(2) TWO GROUPS OF PX by the lit still's band, seat rough: group | px | k / k_s middle | paint's Lum against the column's skin, middle | q middle: lit still, BOTH, PAINT, LIGHT
+    IN THE BAND | 13 | 0.523 | 0.913 | 14.9, 15.4, 11.0, 13.7
+    OVER THE BAND | 379 | 1.070 | 1.076 | 10.9, 10.8, 11.6, 12.5
+(3) BY ROW from the line, seat rough: row | k / k_s middle over the columns | the paint's Lum against the column's skin, middle
+    row  -14 | 0.985 | 0.985
+    row  -13 | 0.968 | 1.003
+    row  -12 | 1.052 | 1.022
+    row  -11 | 1.205 | 1.040
+    row  -10 | 1.224 | 1.050
+    row   -9 | 1.134 | 1.059
+    row   -8 | 1.119 | 1.093
+    row   -7 | 1.120 | 1.118
+    row   -6 | 1.151 | 1.131
+    row   -5 | 1.160 | 1.159
+    row   -4 | 1.140 | 1.194
+    row   -3 | 1.079 | 1.196
+    row   -2 | 0.919 | 1.105
+    row   -1 | 0.724 | 0.975
+D seat rough: not read at the seat view (the lit band's middle is 0.0 px)
+ended; 1.6 s; peak memory 300 MB
+
+##### bdr_seat_film.out: 27 lines, 2679 B | before the run: root 1704 MB free;memory available 7090 MB; | exit 0 started 8:17:12 PM ended 8:17:17 PM; stderr 0 B
+page_steps_read.py seat film: the still /tmp/vh/joinrest/L_C_film/vince_film_seat_rest.png | 28 columns x 624..651 | the line's px y1: least 364, middle 365, greatest 369 | 1 px is 2.108 thousandths at the lips | look.json: exposure 1.0, toneCurve aces, gain [1.13, 0.93, 0.93], lift [0, 0, 0], saturation 1 | sampler.ts: 9134 bytes, the 15 lines of its last pass each found once; the words bloom and glow in it: 0 | the earlier tool's lines from /tmp/vh/u1/seat_kinds_read.py | raster and pictures 4.1 s
+(a) THE PX TAKEN BACK, seat film: px of the columns' rows 784 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 784 | of the whole px, linear numbers after both steps (x 255): Lum least 18.9, middle 41.9, greatest 86.1; the lit still's Lum there: least 67.4, middle 118.2, greatest 170.0
+band_dark_read.py seat film | lamp x grade (linear): 0.3800, 0.6647, 0.5988 | columns 28 | rows over the line -14 to -1; the skin rows -14 to -12 | px 392, read whole 392
+(1) THE BAND by the rule, seat film: on the LIT STILL as this tool counts it: middle 0.0 px, least 0, greatest 2, columns with 0: 16 of 28 | the skin q, middle over the columns 13.1
+    on BOTH : middle 0.5 px, least 0, greatest 2, columns with 0: 14 of 28 | the skin q, middle over the columns 13.1 | q of the px next over the line, middle 14.6
+    on PAINT: middle 0.0 px, least 0, greatest 1, columns with 0: 27 of 28 | the skin q, middle over the columns 13.1 | q of the px next over the line, middle 13.1
+    on LIGHT: middle 0.5 px, least 0, greatest 2, columns with 0: 14 of 28 | the skin q, middle over the columns 13.1 | q of the px next over the line, middle 13.4
+(2) TWO GROUPS OF PX by the lit still's band, seat film: group | px | k / k_s middle | paint's Lum against the column's skin, middle | q middle: lit still, BOTH, PAINT, LIGHT
+    IN THE BAND | 15 | 0.581 | 0.905 | 15.0, 15.4, 12.9, 13.2
+    OVER THE BAND | 377 | 1.078 | 1.065 | 10.8, 10.8, 11.6, 12.3
+(3) BY ROW from the line, seat film: row | k / k_s middle over the columns | the paint's Lum against the column's skin, middle
+    row  -14 | 0.984 | 0.984
+    row  -13 | 0.960 | 1.003
+    row  -12 | 1.061 | 1.017
+    row  -11 | 1.190 | 1.026
+    row  -10 | 1.193 | 1.042
+    row   -9 | 1.163 | 1.053
+    row   -8 | 1.134 | 1.078
+    row   -7 | 1.124 | 1.091
+    row   -6 | 1.120 | 1.106
+    row   -5 | 1.124 | 1.123
+    row   -4 | 1.091 | 1.150
+    row   -3 | 1.034 | 1.180
+    row   -2 | 0.904 | 1.071
+    row   -1 | 0.675 | 0.961
+D seat film: not read at the seat view (the lit band's middle is 0.0 px)
+ended; 4.2 s; peak memory 404 MB
+
