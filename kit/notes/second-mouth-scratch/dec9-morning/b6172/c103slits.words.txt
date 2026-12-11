@@ -1,0 +1,8 @@
+c103slits, WORDS AND FORECAST, written 6:04:31 AM MT Dec 11 (clock read), before the run. A read at rest of c103's kept print.
+WHAT: row 2's count at the cut of 127 and at 194, from the column line: the columns inside the upper row (the 6 at each end left out)
+ whose mean Lum as lit stands under 0.8 of the columns' median (lines 489, 503, 505, 710 of the test, read with sed and grep).
+WHY: row 2 is the one outline row with no bar on film; Mail 443 wrote it UNKNOWN at 194. The print holds what it needs.
+THE CHECK, seen first: at 127 the tool must give the log's own 12 columns in the runs 143+1 219+1 233+1 243+4 252+5, 5 under 0.7,
+ median 0.692. If it does not, the tool is wrong and nothing of it is said.
+FORECAST at 194: 10 to 12 columns under 0.8; 4 or 5 under 0.7; the median 0.695 to 0.705.
+NO BAR: row 2 carries none on film, so no colour is in play. Makes nothing, draws nothing, changes no file.
