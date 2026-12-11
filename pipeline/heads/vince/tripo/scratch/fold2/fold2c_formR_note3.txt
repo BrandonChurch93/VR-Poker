@@ -1,0 +1,8 @@
+fold2c_formR_note3.txt -- dated note beside fold2c_formR_note2.txt (which stays as pushed), written after the clock read
+11:07:54 AM MT, Friday December 11, by /root/vince_head_second: one correction of my own to note 2, found on reading it again
+against the print (fold2c_formR.print.txt, lines 51 to 90).
+Note 2 says 5982 fell "at every step" and 6009 rose "at every step". By the print: 5982 fell at each of steps 1 to 8 (70.5917,
+67.6805, 66.7339, 66.5063, 66.4598, 66.4508, 66.4491, 66.4487), reads 66.4487 at steps 9 and 10 and 66.4486 from step 11 to
+step 40. 6009 rose at each of steps 1 to 8 (20.2695, 20.5403, 20.6586, 20.6895, 20.6959, 20.6972, 20.6974, 20.6975) and reads
+20.6975 from step 8 to step 40. So "at every step" holds for steps 1 to 8; after them the path stood. Nothing else of note 2
+is changed, and its last sentence stands as written.
