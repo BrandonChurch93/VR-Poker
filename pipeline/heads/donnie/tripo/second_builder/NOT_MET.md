@@ -5211,3 +5211,17 @@ read, in a private copy of the folder (the folder's readers write their readings
 rows then read beside the standing pair's in its copy, s1). By the n1 run's times the chains took 43, 1,221, 844,
 1,241, 1,223, 684, 55, 2,198, 44 and 755 s (8,308 s by my sum, both tiers); the film alone takes less. Chain 1 first.
 Nothing is landed, named or placed by these reads.
+
+## 10:29 PM MT, Dec 10: job 1209 (89 s) READ: the private copy made, the fit over fs1, chain 1; the suite's rows beside the folder's
+
+MEASURED (rhf6/unit_by_value/job1209.log, standing_folder.rows.json, rhf6.rows.after1.vs_folder.json): the scratch film
+a4ed93f6 fits over the second mouth's tree to a07f6bdb (7,732,964 B; the standing film's fs1 fit is c2ba657f). The copy
+/dev/shm/x/fold.rhf6 holds the standing rough 0ede6f9a and the scratch film. suite_rows.py, the same tool on both:
+- the standing folder as it stands: 362 rows, 190 passed, 172 not (169 by value, 3 for no reading of the file);
+- the copy after chain 1 (the readings of the files alone): 362 rows, 102 passed, 260 not (117 by value, 143 for no
+  reading of this file); red now and not in the standing folder 86; red BY VALUE now and not by value there: 0.
+So after chain 1 no row is red by value on the scratch film that is not red by value on the standing pair; 143 rows
+still have no reading of this file (the chains to come draw and read them).
+A CORRECTION of my forecast mailed at 10:25 PM (8,308 s by my sum): it left out the lids chain; the chain's own head
+says about 1,030 s a draw on swiftshader, six draws a tier (STATED there). The film alone is then more than I mailed.
+Next: job 1210, chain 2 (the mouth's stills), film; then one chain a job, the rows after each.

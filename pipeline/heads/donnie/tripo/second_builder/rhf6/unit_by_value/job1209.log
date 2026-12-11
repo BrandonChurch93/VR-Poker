@@ -1,0 +1,7 @@
+job 1209 start, free 2740 MB; main 74de45e98, 0 files differing 10:25:29 PM
+fit over fs: rhf6 film raw a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b7539 fitted a07f6bdb0628173f2b7c9be75e93d4116119d404b72891a0731d072483e254e7 7732964 B;tree's pipeline/mouth before 533f922d976c after 533f922d976c; 10:26:15 PM
+standing fitted over fs: film c2ba657f rough 695d329a; scratch film fitted a07f6bdb 10:26:16 PM
+chain 1 exit 0 10:26:52 PM
+the copy: copy of 74de45e98ac7ffe4c61d0250142961f0ce13c265 made 10:26:17 PM MT 0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd  /dev/shm/t/w7.rough.glb a4ed93f6a86663b651150880d7951907245736ef2 10:26:52 PM
+rows 1 exit 0 10:26:58 PM
+after: main 0 files differing; free 2740 MB; done 10:26:58 PM
