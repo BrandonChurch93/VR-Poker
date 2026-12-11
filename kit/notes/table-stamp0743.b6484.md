@@ -48,3 +48,18 @@ seed 21 row is not in it. So the group cannot show the fault on this tree; the s
 
 A red row in either group; a row green before and red after; a stamp other than the 61 that differs; a count
 of steps over 60 mm that differs before to after; any of the three cards leaving before its touch.
+
+## Added 2:02 PM, before its run: the ante of seed 15, in full
+
+5. A fifth read, last in the line: the seed 21 probe with one line changed (the night is night.first, played
+   by itself, silent lengths), seed 15, stack.Sal.20 and stack.Sal.21, ticks 25,870 to 25,960, before and after.
+   It prints, tick by tick: Sal's action; the stamp the stack carries; his giver's steps; the drawn stack's step;
+   the drawn stack to each of his holds.
+Forecast: the move is Sal's, kind "ante", thing stack.Sal.20, first tick 25,881, on the same tick as 19 stacks of
+his top-up (stack.Sal.21 to 39). Before: the stamp carries "sip" begun 25,880, written 25,881, cut 25,884.
+After: "top up" begun and written 25,884, cut 25,908. Before: no giver's steps, as with seed 21's cards. After:
+a touch and a let-go are stated for stack.Sal.20. The ticks of them, the tick the stack first moves as drawn and
+how far his hold is from it then: NOT forecast; I have not read them.
+My doubt in words: after the change an ante carries an action named "top up", not "ante". If his top-up's hand
+goes to the stacks he buys and not to the one he antes, the ante would leave with a hand's steps stated and
+no hand at it. The read above is what would show that.
