@@ -4799,3 +4799,26 @@ alone (STATED). By file the fault lies on the joined line too; as a count there 
 > The rest I hold right by file: (B), (D) (lines 634 and 654 ask no "where"), (E), (F), (G) (line 355), (I), (J), and his section 5 that neither way 1 nor way 2 mends the cause.
 > 
 > MY OWN ORDER, for the lead to weigh, not a ruling asked: way 3 if the hands' builder can take the moved ticks on nights with a buy; way 1 only with the reads of his section 4 done; way 2 not before one scratch measure of its 900 starts, since its forecast is the least sure of the three.
+
+## 89. The found fault of the tipped glass: two solids by file, and one read in words, forecast first (6:23 AM MT)
+
+Section 88 went up as ade37c2e. MEASURED before its push: `npx vitest run --project unit tests/shop.print.test.ts tests/shop.cap.test.ts` exit 0, 75 passed, 3 expected fail of 78, 187.73 s; push exit 0; `git ls-remote origin notes/shop_wire_builder` reads ade37c2e3260a19f283a2059a2770941e3cbecb1.
+
+Nothing here is a mend, a row, a bar or an offer. No file of the table's or the hands' is touched (the lead's B6204 (3)). The found fault stands by its name: on 1c6baf8b the scripted right hand's take tips the player's own glass (58 of my 900 starts, section 88).
+
+BY FILE, STATED, on 1c6baf8b (the same lines stand on the joined line's tip 0743e0b4: `git diff --numstat` of section 88 reads 0 lines differing in these files):
+
+1. The hands keep off what stands by one solid. src/hands/sources/scripted.ts line 142 passes the take's reach to the grip (phases[1]) through overWhatStands (line 568). overWhatStands reads the way ahead tick by tick with solidClear (lines 459 to 480): balls at the wrist (radius 0.026), the palm (0.012), the five finger ends (0.0095) and the four knuckles (0.0115), src/hands/skeleton.ts lines 47 to 52; each ball's gap to a standing thing's round outline and top. Where the least gap is under KEEP_OFF_M + REST_OVER_MORE_M (0.010 + 0.004 m) the arc is raised by the least of 0.01 to 0.08 m that clears; where none clears, line 587 hands the way back as it was, not raised.
+2. The table pushes by another solid. src/scenes/table/index.ts line 261 reads the hand's point as gripPointOf(wrist): the wrist and HAND.gripOffset [0, -0.02, -0.08] turned by the wrist (src/scenes/table/queries.ts lines 26 and 75 to 78). pushWith (queries.ts line 829) pushes every free thing whose axis is within HAND.pushRadiusM (0.045 m, src/scenes/table/things.ts line 1990, HAND_FLAT) and its own radius of that point, flat, in front of the hand's way, and whose top is no lower than the point less 0.025 m; a thing of a kind that tips is tipped where the push's speed is over HAND.tipPushSpeed (1.2 m/s, queries.ts line 33).
+3. So, STATED, the two do not hold one shape. For the glass (radius 0.039, half height 0.0425, MEASURED in section 87's read H) the table's push reaches 0.084 m flat from the grip point, and 0.025 m under it; the hands' reckon holds a ball of at most 0.026 m to 0.014 m from the glass. A grip point 0.08 m before the wrist with nothing of the hand's eleven balls near it can stand inside the push's reach while every ball is clear. Which of the two it is in the 58 starts (the hands' own rule not kept on the way; or the hands' rule kept and the table's push reaching further) is UNKNOWN until the read below.
+
+THE READ IN WORDS (scratch /tmp/fg/lv/cfg/solids.mts, read-only, in no branch; the tree 1c6baf8b; the 58 starts of section 88, all right hand: rocket seeds 9, 14, 46, 54, 58; darts 24 seeds; quarters 15; flare 14):
+
+For each start, from the asking of the take, on every tick: the hands' own reckon for the glass alone at its sleeping place, by a copy in the scratch file of solidClear's lines, on the world's hand (wrist, pinch, curl as world.hands.right holds them; no watch balls, a right hand). On the first tick the glass has moved over 1 mm from its place: the grip point the table read on that tick (world.things.handWas.right.p), its height over the glass's top, its flat distance from the glass's axis against the push's reach (0.045 + 0.039 m); the reckon on that tick and its least on the ticks before it since the asking, with the ball.
+
+- S1: in how many of the 58 the reckon reads 10 mm (KEEP_OFF_M) or more on the tick of the push. FORECAST: 50 or more.
+- S2: in how many it reads 10 mm or more on every tick before it since the asking. FORECAST: 50 or more.
+- S3: in how many the grip point is no more than 25 mm over the glass's top and within the push's reach flat on that tick. FORECAST: 58 of 58 (by pushWith's own lines; a check on the scratch file more than on the tree).
+- S4: in how many the grip point is under the glass's top on that tick. FORECAST: 20 or fewer (the wrist stood 74 to 76 mm over the glass's middle, 32 to 33 mm over its top, in two starts of read H).
+
+LIMITS, said before the run: the reckon is a copy in a scratch file, not the hands' own call; it reads the hand the world holds, not the hand the script asks (system.ts lets the one follow the other); the glass is read at its sleeping place; whether overWhatStands raised the arc in a start is not read (the phase's lift is the script's own and is not in the world). A forecast that falls is said as fallen.
