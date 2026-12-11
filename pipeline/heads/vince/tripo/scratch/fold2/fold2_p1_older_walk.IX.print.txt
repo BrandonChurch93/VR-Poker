@@ -1,0 +1,28 @@
+[2a386830c0c48164e0958dd5628d6aa3e1078cab] 7:58:32 AM before: Avail 1674M 3802M 
+bring exit 0, 1 s, 9990576 B, hash-object 2a386830c0c48164e0958dd5628d6aa3e1078cab 
+fold2_p1_older_read.py rows | root free at the start 1673 MB (no run under 1,640 MB), /dev/shm free 3792 MB
+the film /dev/shm/fold2_older/film_2a386830c0c48164e0958dd5628d6aa3e1078cab.glb: blob 2a386830c0c48164e0958dd5628d6aa3e1078cab, 9990576 B | the reference: blob 72111dd267045354bc5684d048816b2779a702a1, 28273 points
+the head has 28273 points, as the reference | of the 22, at another rest place than the reference's: 0: none | of the five: 0: none
+ended: 0.0 s, memory at its peak 87 MB, root free 1673 MB, /dev/shm free 3792 MB
+read exit 0
+after, the copy gone: Avail 1674M 3802M 
+[9a83d8be1c68e91040161031174af03f585d65aa] 7:58:42 AM before: Avail 1674M 3802M 
+bring exit 0, 1 s, 9990576 B, hash-object 9a83d8be1c68e91040161031174af03f585d65aa 
+fold2_p1_older_read.py rows | root free at the start 1673 MB (no run under 1,640 MB), /dev/shm free 3792 MB
+the film /dev/shm/fold2_older/film_9a83d8be1c68e91040161031174af03f585d65aa.glb: blob 9a83d8be1c68e91040161031174af03f585d65aa, 9990576 B | the reference: blob 72111dd267045354bc5684d048816b2779a702a1, 28273 points
+the head has 28273 points, as the reference | of the 22, at another rest place than the reference's: 0: none | of the five: 0: none
+ended: 0.0 s, memory at its peak 87 MB, root free 1673 MB, /dev/shm free 3792 MB
+read exit 0
+after, the copy gone: Avail 1674M 3802M 
+[4810ec7ffe74ba2adf509117648e8bce085217aa] 7:58:53 AM before: Avail 1674M 3802M 
+bring exit 0, 1 s, 9557516 B, hash-object 4810ec7ffe74ba2adf509117648e8bce085217aa 
+fold2_p1_older_read.py rows | root free at the start 1673 MB (no run under 1,640 MB), /dev/shm free 3792 MB
+the film /dev/shm/fold2_older/film_4810ec7ffe74ba2adf509117648e8bce085217aa.glb: blob 4810ec7ffe74ba2adf509117648e8bce085217aa, 9557516 B | the reference: blob 72111dd267045354bc5684d048816b2779a702a1, 28273 points
+ANOTHER MESH: the head has 20182 points, the reference 28273; no row is read by number. Beside it, by place alone: of the 27 reference places, a point of this head stands within 0.001 mm of 0, the farthest nearest point 2.448 mm
+ended: 0.0 s, memory at its peak 85 MB, root free 1673 MB, /dev/shm free 3792 MB
+read exit 0
+after, the copy gone: Avail 1674M 3802M 
+blob 9a83d8be1c68e91040161031174af03f585d65aa: 9990576 B, sha256 ec19b6187f1e47647c02abd3d7c9dd4fbdb7671d1e93a28f40e2d884794015d4
+blob 2a386830c0c48164e0958dd5628d6aa3e1078cab: 9990576 B, sha256 b737181d1b7768989c158ca5293425960091de9b21501a4198c91d8a53aa7b9a
+blob c7ad6fb56ad7a72bbd654e74c56d9d18592bdc81: 9990576 B, sha256 1a1d0f636cb68e5fc0bde09154964fe21fa2d91e89112d3a7b1271c795d06795
+the make's record: {"bytes":9990576,"sha256":"2ffa98d65fc4a93221f63a385de6a90cca1fa3de79c9a693e8c65f034c890e7e"}
