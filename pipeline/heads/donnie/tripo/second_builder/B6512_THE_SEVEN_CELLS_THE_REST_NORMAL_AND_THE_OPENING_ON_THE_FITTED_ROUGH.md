@@ -375,3 +375,26 @@ opened for this; so "in part".
   his holds it: NOT READ.
 - The placed film against the fit of this folder's film: not read
   against his records.
+
+## Which commit moved the four shapes, by file
+
+FORECAST (STATED, from no run, 2:43 PM MT), written and committed before
+two_head_files_shapes_point_by_point_in_the_files_own_order.py is
+run on this folder's film head file as each of six commits holds
+it (git's own blobs, copied to /dev/shm; files NOT FITTED), each
+beside the next: e5d84f06, e4ee031d, c79d6710, 96e49972, 33b25fd1,
+ecafd11e.
+- C1. All six hold the same count of points in the draw head and
+  67 shapes, none in one alone.
+- C2. Rest: 0 points differ at every one of the five steps.
+- C3. e5d84f06 to e4ee031d (the corners' moves at the widest
+  speech): viseme_aa and jawOpen differ; the mouthLowerDown pair
+  does not.
+- C4. e4ee031d to c79d6710 (the lining's band): one or more of the
+  four differ; no shape outside the four.
+- C5. Each of the three steps of the second builder's time
+  (c79d6710 to 96e49972 to 33b25fd1 to ecafd11e) changes jawOpen,
+  and no shape outside the four.
+- C6. Over the five steps together no shape outside the four
+  (viseme_aa, jawOpen, mouthLowerDownLeft, mouthLowerDownRight)
+  differs at any step.
