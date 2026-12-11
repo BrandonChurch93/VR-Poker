@@ -1,0 +1,8 @@
+folders_read_note3.txt -- a dated note beside folders_read_note1.txt and note 2, written 12:43:53 AM MT, Friday December 11, by
+/root/vince_head_second. Nothing reworded.
+READ AGAIN at this time by rg in the game tree's src: the folder's name pipeline/look/bench stands on 48 lines of 13 files: 12 lines in 8
+code files (as notes 1 and 2 say; each a comment but src/scenes/donnie/built/bench.shots.mjs 19) and 36 lines in 5 files of words
+(src/shop/AGAINST-KIT13.md 11, LATE.md 7, ROUGH-THINGS.md 6, src/world/HANDOVER.md 11, README.md 1). Note 1 did not say the 36; they are
+no code and no run reads them.
+By ls at this time: pipeline/look/bench holds 298 entries in the game tree and 15 in the export; the export's audio/ holds FORMAT.json
+alone.
