@@ -1,0 +1,14 @@
+445,362 at tick 71: what stands at the px's middle. Written at 9:35:55 PM MT Dec 10, before any number of it. By files; no bar; no draw.
+WHY: my far-dots file's near-class row counts 445,362 (triangle 11811, the skin 1.15 mm behind, read at the px's middle), on the
+ base and on wr2. Yet no draw with the samples off shows the piece at that px, on either GL (b6025/twin28.out line 7).
+THE TOOL: t2_mid29.py, on the kept record of the page's own pose (/tmp/l17/far_keep/rough.pose.on.71.json, the old base): every
+ triangle that covers the px's middle, nearest first, by piece_before_skin.py's own projection and cover rule, with its kind and
+ which way it faces. Beside it a control: 454,372, a near-class px that the draws with the samples off do show.
+WHAT I LOOK FOR, worded before the run:
+ (a) at 445,362 the nearest thing the page draws at the middle is NOT the piece: a skin triangle (a back, which piece_before_skin.py
+     leaves out of "nearest", or a front) or a mixed triangle lies before 11811. Then the near-class rule counts a px whose middle the
+     piece does not hold, and the px is in the list by a sample alone.
+ (b) at 454,372 the nearest drawn is the piece's 11817.
+ If (a) fails, 11811 nearest and drawn, then a draw with the samples off should show the piece there and does not: my reading of how
+ the page draws, or of the record, is wrong somewhere, and I say so.
+piece_before_skin.py is read as it lies at bcbbbe7c; I change no line of it and no test. Nothing made, carried, placed or named.
