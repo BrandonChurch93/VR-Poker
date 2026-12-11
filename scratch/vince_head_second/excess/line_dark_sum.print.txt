@@ -1,0 +1,442 @@
+line_dark_sum.print.txt: the print of line_dark_sum.py, a read by sum on rough of line_height.py's two marks for sets of paint by rule at lighter factors; no make, no draw, no head file written, nothing placed, named or laid; it rules nothing, has no bar and proposes no make (B5985 (1) stands). No line of the tool's output is cut: 439 lines, 70415 B, stderr 0 B.
+the run: exit 0 started 5:26:17 PM ended 5:26:33 PM; under ulimit -v 3000000, python3 -B, from the clone at 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7; nothing ran beside it.
+----- the tool's output, whole -----
+line_dark_sum.py: line_set_search2.py's model run as it stands (44 lines of its print held back); the placed rough file public/assets/men/vince-head.rough.glb, blob b8de1b3f95d5de4ba7b3567688b892013957f8fc, 3539896 B
+the line's own within the 133: 47 points; of them DARK in K4: 47; K4's DARK that are not the line's own: 81
+===== no paint (check) | points by state: OUT 168, 0.08 0, 0.25 0, 0.5 0, 0.75 0
+   C    A: row y 365 | R1 0.467 NOT MET (bar 0.51) | R2 18.2 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 10 NOT MET (red with the placed pair)
+        C    A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.48, middle 0.61, greatest 0.87
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 2 2 2 2 2 2 1 2 3 2 2 2 2 2 2 1 1 1 1 1 1 1 1 2 1 2 2 2
+        MARK S (half the skin): middle 0.0, least 0, greatest 1 | the 28 columns: 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1
+   C    I: row y 365 | R1 0.467 NOT MET (bar 0.51) | R2 18.2 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 10 NOT MET (red with the placed pair)
+        C    I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.48, middle 0.61, greatest 0.87
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 2 2 2 2 2 2 1 2 3 2 2 2 2 2 2 1 1 1 1 1 1 1 1 2 1 2 2 2
+        MARK S (half the skin): middle 0.0, least 0, greatest 1 | the 28 columns: 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1
+   bare A: row y 365 | R1 0.484 MET (bar 0.484) | R2 12.9 MET (green with the placed pair) | U1 18 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 9 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        bare A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.41, middle 0.56, greatest 0.83
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 2 2 2 2 2 2 2 2 3 3 2 2 2 2 3 3 2 1 1 1 1 3 3 3 1 3 3 3
+        MARK S (half the skin): middle 0.0, least 0, greatest 1 | the 28 columns: 1 1 1 0 0 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 1 1
+   bare I: row y 365 | R1 0.484 MET (bar 0.484) | R2 12.9 MET (green with the placed pair) | U1 18 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 9 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        bare I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.41, middle 0.56, greatest 0.83
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 2 2 2 2 2 2 2 2 3 3 2 2 2 2 3 3 2 1 1 1 1 3 3 3 1 3 3 3
+        MARK S (half the skin): middle 0.0, least 0, greatest 1 | the 28 columns: 1 1 1 0 0 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 1 1
+   P10  A: row y 365 | R1 0.445 (no bar here) | R2 15.2 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        P10  A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.46, middle 0.56, greatest 0.85
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 3 2 2 2 2 2 2 2 2 2 2 2 2 2 2 1 1 1 1 1 1 1 1 2 1 2 2 2
+        MARK S (half the skin): middle 0.0, least 0, greatest 1 | the 28 columns: 0 0 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1
+   P10  I: row y 365 | R1 0.445 (no bar here) | R2 15.2 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        P10  I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.46, middle 0.56, greatest 0.85
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 3 2 2 2 2 2 2 2 2 2 2 2 2 2 2 1 1 1 1 1 1 1 1 2 1 2 2 2
+        MARK S (half the skin): middle 0.0, least 0, greatest 1 | the 28 columns: 0 0 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1
+===== K4 as made (check) | points by state: OUT 39, 0.08 128, 0.25 0, 0.5 1, 0.75 0
+   C    A: row y 365 | R1 0.698 MET (bar 0.51) | R2 6.1 MET (green with the placed pair) | U1 18 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 10 and 0.0 NOT MET (red with the placed pair) | U4 3.5 and 8 NOT MET (red with the placed pair)
+        C    A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.10, middle 0.15, greatest 0.60
+        MARK H (half way)     : middle 4.0, least 2, greatest 9 | the 28 columns: 2 2 2 2 2 2 9 5 4 4 4 4 3 7 8 9 9 6 6 5 6 5 4 5 8 3 3 4
+        MARK S (half the skin): middle 3.5, least 0, greatest 7 | the 28 columns: 0 1 1 0 0 0 4 3 3 4 4 3 3 3 7 7 5 5 5 5 6 5 4 5 3 3 3 4
+   C    I: row y 365 | R1 0.898 MET (bar 0.51) | R2 2.4 MET (green with the placed pair) | U1 8 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 0 and 2.0 MET (red with the placed pair) | U4 1.0 and 4 MET (red with the placed pair)
+        C    I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.01, middle 0.04, greatest 0.58
+        MARK H (half way)     : middle 4.0, least 1, greatest 9 | the 28 columns: 3 2 2 2 2 3 8 5 4 4 4 4 3 8 8 9 9 6 1 6 6 6 5 5 2 3 4 4
+        MARK S (half the skin): middle 4.0, least 0, greatest 9 | the 28 columns: 0 1 1 0 0 2 2 3 4 4 4 4 3 8 8 9 9 6 1 5 6 6 5 5 2 3 3 4
+   bare A: row y 365 | R1 0.739 MET (bar 0.484) | R2 4.2 MET (green with the placed pair) | U1 10 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 4 and 2.0 NOT MET (red with the placed pair) | U4 1.0 and 7 MET (green with the placed pair)
+        bare A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.08, middle 0.12, greatest 0.51
+        MARK H (half way)     : middle 5.0, least 2, greatest 10 | the 28 columns: 2 2 2 2 2 2 4 3 4 6 5 5 5 5 10 10 6 6 7 6 6 6 6 5 5 5 5 4
+        MARK S (half the skin): middle 5.0, least 0, greatest 10 | the 28 columns: 1 1 1 0 0 2 2 3 4 4 5 5 5 5 10 10 5 4 6 5 5 6 6 5 5 5 4 4
+   bare I: row y 365 | R1 0.922 MET (bar 0.484) | R2 1.0 MET (green with the placed pair) | U1 5 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 0 and 2.0 MET (red with the placed pair) | U4 1.0 and 5 MET (green with the placed pair)
+        bare I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.02, middle 0.03, greatest 0.52
+        MARK H (half way)     : middle 5.0, least 2, greatest 11 | the 28 columns: 2 2 2 2 3 2 4 4 4 5 6 6 5 5 10 11 6 7 2 6 7 6 6 6 3 5 5 5
+        MARK S (half the skin): middle 5.0, least 0, greatest 10 | the 28 columns: 1 1 1 0 1 2 4 4 4 5 6 6 5 5 10 10 6 7 2 6 7 6 6 6 3 5 5 5
+   P10  A: row y 365 | R1 0.724 (no bar here) | R2 5.1 MET (green with the placed pair) | U1 17 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 9 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 7 MET (green with the placed pair)
+        P10  A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.10, middle 0.15, greatest 0.53
+        MARK H (half way)     : middle 4.5, least 2, greatest 9 | the 28 columns: 3 2 2 2 2 2 9 3 4 4 4 5 4 8 8 9 9 6 6 6 6 6 5 5 8 3 3 4
+        MARK S (half the skin): middle 4.0, least 0, greatest 9 | the 28 columns: 0 0 1 1 1 2 2 3 3 4 4 4 4 8 8 9 5 5 6 5 6 5 5 5 4 3 3 4
+   P10  I: row y 365 | R1 0.905 (no bar here) | R2 1.4 MET (green with the placed pair) | U1 8 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 0 and 2.0 MET (red with the placed pair) | U4 1.0 and 4 MET (green with the placed pair)
+        P10  I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.01, middle 0.04, greatest 0.53
+        MARK H (half way)     : middle 4.0, least 2, greatest 10 | the 28 columns: 3 2 2 2 2 2 9 3 4 4 4 5 5 8 8 9 10 6 2 6 6 6 6 5 3 3 4 4
+        MARK S (half the skin): middle 4.0, least 0, greatest 10 | the 28 columns: 0 1 1 1 1 2 3 3 4 4 4 5 5 8 8 9 10 6 1 6 6 6 6 5 3 3 4 4
+===== the line's own alone at 0.08 | points by state: OUT 121, 0.08 47, 0.25 0, 0.5 0, 0.75 0
+   C    A: row y 365 | R1 0.485 NOT MET (bar 0.51) | R2 5.5 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 10 NOT MET (red with the placed pair)
+        C    A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.42, middle 0.60, greatest 0.73
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 2 2 2 2 2 2 2 2 3 2 2 2 2 2 2 1 1 2 1 1 1 1 1 2 1 2 2 2
+        MARK S (half the skin): middle 0.0, least 0, greatest 1 | the 28 columns: 0 1 1 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1
+   C    I: row y 365 | R1 0.485 NOT MET (bar 0.51) | R2 4.3 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 10 NOT MET (red with the placed pair)
+        C    I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.36, middle 0.60, greatest 0.72
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 3 2 2 2 2 2 2 2 3 2 2 2 2 2 2 1 1 2 1 1 1 1 1 2 1 2 2 2
+        MARK S (half the skin): middle 0.0, least 0, greatest 1 | the 28 columns: 0 1 1 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1
+   bare A: row y 366 | R1 0.674 MET (bar 0.484) | R2 50.4 NOT MET (green with the placed pair) | U1 13 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 7 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 10 NOT MET (green with the placed pair)
+        bare A | the line's row y 366 | L at the line's px as a share of the skin's: least 0.24, middle 0.40, greatest 0.52
+        MARK H (half way)     : middle 2.0, least 1, greatest 4 | the 28 columns: 2 2 2 2 2 2 2 2 2 2 2 2 3 3 2 2 2 2 2 1 2 2 3 3 1 4 4 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 2 | the 28 columns: 1 1 1 0 0 2 2 2 1 1 1 1 2 2 2 1 1 1 1 1 1 1 1 2 1 1 2 1
+   bare I: row y 366 | R1 0.696 MET (bar 0.484) | R2 101.6 NOT MET (green with the placed pair) | U1 13 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 7 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 10 NOT MET (green with the placed pair)
+        bare I | the line's row y 366 | L at the line's px as a share of the skin's: least 0.16, middle 0.37, greatest 0.52
+        MARK H (half way)     : middle 2.0, least 1, greatest 4 | the 28 columns: 2 2 2 2 2 2 2 2 2 2 2 2 3 3 2 2 2 2 2 1 2 2 3 3 1 4 4 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 2 | the 28 columns: 1 1 1 0 1 2 2 2 1 1 1 1 2 2 2 1 2 1 1 1 2 1 1 2 1 1 2 1
+   P10  A: row y 365 | R1 0.498 (no bar here) | R2 2.2 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        P10  A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.37, middle 0.52, greatest 0.68
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 3 2 2 2 2 2 2 2 2 2 2 2 2 2 3 2 2 2 1 1 2 2 1 3 1 2 2 2
+        MARK S (half the skin): middle 0.0, least 0, greatest 1 | the 28 columns: 0 0 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1
+   P10  I: row y 365 | R1 0.487 (no bar here) | R2 2.9 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        P10  I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.31, middle 0.52, greatest 0.68
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 3 2 2 2 2 2 2 2 2 2 2 2 2 2 3 2 2 2 1 1 2 2 1 3 1 2 2 2
+        MARK S (half the skin): middle 0.0, least 0, greatest 1 | the 28 columns: 0 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1
+===== the line's own alone at 0.25 | points by state: OUT 121, 0.08 0, 0.25 47, 0.5 0, 0.75 0
+   C    A: row y 365 | R1 0.483 NOT MET (bar 0.51) | R2 8.2 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 10 NOT MET (red with the placed pair)
+        C    A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.43, middle 0.61, greatest 0.76
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 2 2 2 2 2 2 2 2 3 2 2 2 2 2 2 1 1 1 1 1 1 1 1 2 1 2 2 2
+        MARK S (half the skin): middle 0.0, least 0, greatest 1 | the 28 columns: 0 1 1 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1
+   C    I: row y 365 | R1 0.485 NOT MET (bar 0.51) | R2 7.4 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 10 NOT MET (red with the placed pair)
+        C    I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.39, middle 0.61, greatest 0.75
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 3 2 2 2 2 2 2 2 3 2 2 2 2 2 2 1 1 1 1 1 1 1 1 2 1 2 2 2
+        MARK S (half the skin): middle 0.0, least 0, greatest 1 | the 28 columns: 0 1 1 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1
+   bare A: row y 365 | R1 0.619 MET (bar 0.484) | R2 4.5 MET (green with the placed pair) | U1 18 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 9 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        bare A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.31, middle 0.45, greatest 0.61
+        MARK H (half way)     : middle 2.0, least 1, greatest 4 | the 28 columns: 2 2 2 2 2 2 2 2 2 2 2 2 3 3 2 2 2 1 1 1 2 2 2 3 1 4 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 1 | the 28 columns: 1 1 1 0 0 1 1 1 1 1 1 1 1 0 1 1 1 0 1 1 0 1 1 1 1 1 1 1
+   bare I: row y 365 | R1 0.628 MET (bar 0.484) | R2 5.6 MET (green with the placed pair) | U1 18 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 9 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        bare I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.27, middle 0.44, greatest 0.59
+        MARK H (half way)     : middle 2.0, least 1, greatest 4 | the 28 columns: 2 2 2 2 2 2 2 2 2 2 2 2 3 3 2 2 2 1 1 1 2 2 2 3 1 4 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 2 | the 28 columns: 1 1 1 0 0 1 2 1 1 1 1 1 1 0 1 1 1 0 1 1 0 1 1 1 1 1 1 1
+   P10  A: row y 365 | R1 0.485 (no bar here) | R2 2.6 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        P10  A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.39, middle 0.52, greatest 0.71
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 3 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 1 1 1 2 1 2 1 2 2 2
+        MARK S (half the skin): middle 0.0, least 0, greatest 1 | the 28 columns: 0 0 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1
+   P10  I: row y 365 | R1 0.491 (no bar here) | R2 2.0 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        P10  I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.35, middle 0.53, greatest 0.70
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 3 2 2 2 2 2 2 2 2 2 2 2 2 2 3 2 2 2 1 1 1 2 1 2 1 2 2 2
+        MARK S (half the skin): middle 0.0, least 0, greatest 1 | the 28 columns: 0 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1
+===== the line's own alone at 0.5 | points by state: OUT 121, 0.08 0, 0.25 0, 0.5 47, 0.75 0
+   C    A: row y 365 | R1 0.477 NOT MET (bar 0.51) | R2 10.9 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 10 NOT MET (red with the placed pair)
+        C    A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.45, middle 0.61, greatest 0.80
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 2 2 2 2 2 2 2 2 3 2 2 2 2 2 2 1 1 1 1 1 1 1 1 2 1 2 2 2
+        MARK S (half the skin): middle 0.0, least 0, greatest 1 | the 28 columns: 0 1 1 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1
+   C    I: row y 365 | R1 0.477 NOT MET (bar 0.51) | R2 10.6 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 10 NOT MET (red with the placed pair)
+        C    I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.42, middle 0.61, greatest 0.79
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 3 2 2 2 2 2 2 2 3 2 2 2 2 2 2 1 1 1 1 1 1 1 1 2 1 2 2 2
+        MARK S (half the skin): middle 0.0, least 0, greatest 1 | the 28 columns: 0 1 1 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1
+   bare A: row y 365 | R1 0.558 MET (bar 0.484) | R2 2.1 MET (green with the placed pair) | U1 18 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 9 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        bare A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.35, middle 0.49, greatest 0.69
+        MARK H (half way)     : middle 2.0, least 1, greatest 4 | the 28 columns: 2 2 2 2 2 2 2 2 2 2 2 2 3 3 2 2 2 1 1 1 1 2 3 3 1 4 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 1 | the 28 columns: 1 1 1 0 0 1 1 1 1 1 1 0 0 0 1 0 0 0 0 1 0 0 0 1 1 1 1 1
+   bare I: row y 365 | R1 0.567 MET (bar 0.484) | R2 1.6 MET (green with the placed pair) | U1 18 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 9 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        bare I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.33, middle 0.48, greatest 0.68
+        MARK H (half way)     : middle 2.0, least 1, greatest 4 | the 28 columns: 2 2 2 2 2 2 2 2 2 2 2 2 3 3 2 2 2 1 1 1 2 2 2 3 1 4 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 1 | the 28 columns: 1 1 1 0 0 1 1 1 1 1 1 0 0 0 1 0 0 0 0 1 0 0 0 1 1 1 1 1
+   P10  A: row y 365 | R1 0.483 (no bar here) | R2 6.7 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        P10  A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.41, middle 0.53, greatest 0.76
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 3 2 2 2 2 2 2 2 2 2 2 2 2 2 2 1 1 1 1 1 1 1 1 2 1 2 2 2
+        MARK S (half the skin): middle 0.0, least 0, greatest 1 | the 28 columns: 0 0 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1
+   P10  I: row y 365 | R1 0.483 (no bar here) | R2 6.0 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        P10  I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.40, middle 0.53, greatest 0.75
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 3 2 2 2 2 2 2 2 2 2 2 2 2 2 2 1 1 1 1 1 1 1 1 2 1 2 2 2
+        MARK S (half the skin): middle 0.0, least 0, greatest 1 | the 28 columns: 0 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1
+===== the line's own alone at 0.75 | points by state: OUT 121, 0.08 0, 0.25 0, 0.5 0, 0.75 47
+   C    A: row y 365 | R1 0.475 NOT MET (bar 0.51) | R2 14.8 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 10 NOT MET (red with the placed pair)
+        C    A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.47, middle 0.61, greatest 0.84
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 2 2 2 2 2 2 2 3 3 2 2 2 2 2 2 1 1 1 1 1 1 1 1 2 1 2 2 2
+        MARK S (half the skin): middle 0.0, least 0, greatest 1 | the 28 columns: 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1
+   C    I: row y 365 | R1 0.475 NOT MET (bar 0.51) | R2 14.1 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 10 NOT MET (red with the placed pair)
+        C    I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.46, middle 0.61, greatest 0.83
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 2 2 2 2 2 2 2 3 3 2 2 2 2 2 2 1 1 1 1 1 1 1 1 2 1 2 2 2
+        MARK S (half the skin): middle 0.0, least 0, greatest 1 | the 28 columns: 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1
+   bare A: row y 365 | R1 0.516 MET (bar 0.484) | R2 7.9 MET (green with the placed pair) | U1 18 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 9 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        bare A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.38, middle 0.52, greatest 0.76
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 2 2 2 2 2 2 2 2 3 3 2 2 2 2 2 2 2 1 1 1 1 2 3 3 1 3 3 3
+        MARK S (half the skin): middle 0.0, least 0, greatest 1 | the 28 columns: 1 1 1 0 0 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1
+   bare I: row y 365 | R1 0.521 MET (bar 0.484) | R2 7.6 MET (green with the placed pair) | U1 18 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 9 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        bare I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.37, middle 0.52, greatest 0.76
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 2 2 2 2 2 2 2 2 3 3 2 2 2 2 2 2 2 1 1 1 1 2 3 3 1 3 3 3
+        MARK S (half the skin): middle 0.0, least 0, greatest 1 | the 28 columns: 1 1 1 0 0 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1
+   P10  A: row y 365 | R1 0.454 (no bar here) | R2 11.1 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        P10  A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.44, middle 0.54, greatest 0.80
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 3 2 2 2 2 2 2 2 2 2 2 2 2 2 2 1 1 1 1 1 1 1 1 2 1 2 2 2
+        MARK S (half the skin): middle 0.0, least 0, greatest 1 | the 28 columns: 0 0 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1
+   P10  I: row y 365 | R1 0.459 (no bar here) | R2 11.1 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        P10  I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.43, middle 0.54, greatest 0.80
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 3 2 2 2 2 2 2 2 2 2 2 2 2 2 2 1 1 1 1 1 1 1 1 2 1 2 2 2
+        MARK S (half the skin): middle 0.0, least 0, greatest 1 | the 28 columns: 0 0 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1
+===== K4 with its 128 DARK at 0.25 | points by state: OUT 39, 0.08 0, 0.25 128, 0.5 1, 0.75 0
+   C    A: row y 365 | R1 0.547 MET (bar 0.51) | R2 10.1 MET (green with the placed pair) | U1 24 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 3.5 and 10 NOT MET (red with the placed pair)
+        C    A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.23, middle 0.32, greatest 0.60
+        MARK H (half way)     : middle 3.0, least 1, greatest 11 | the 28 columns: 2 2 2 2 2 2 3 3 3 4 4 3 3 3 3 4 4 3 1 2 3 2 3 4 11 3 3 3
+        MARK S (half the skin): middle 2.0, least 0, greatest 3 | the 28 columns: 0 1 1 0 0 0 1 2 3 3 3 3 3 3 2 2 2 1 1 1 1 2 2 3 2 3 3 3
+   C    I: row y 365 | R1 0.579 MET (bar 0.51) | R2 9.1 MET (green with the placed pair) | U1 23 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 4.0 and 8 NOT MET (red with the placed pair)
+        C    I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.20, middle 0.28, greatest 0.61
+        MARK H (half way)     : middle 3.0, least 1, greatest 5 | the 28 columns: 3 2 2 2 2 3 3 3 4 4 4 4 3 3 3 5 4 3 1 3 3 3 3 5 2 3 3 4
+        MARK S (half the skin): middle 2.0, least 0, greatest 4 | the 28 columns: 0 1 1 0 0 0 2 3 3 4 4 3 3 3 3 2 2 2 1 2 2 2 2 3 2 3 3 3
+   bare A: row y 365 | R1 0.580 MET (bar 0.484) | R2 7.4 MET (green with the placed pair) | U1 11 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 5 and 2.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        bare A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.21, middle 0.27, greatest 0.53
+        MARK H (half way)     : middle 4.0, least 1, greatest 5 | the 28 columns: 2 2 2 2 2 2 3 3 4 4 4 5 5 5 4 4 4 3 1 2 4 4 4 5 5 5 4 4
+        MARK S (half the skin): middle 3.0, least 0, greatest 4 | the 28 columns: 1 1 1 0 0 2 2 3 3 4 3 3 4 4 4 3 3 1 1 2 2 3 3 4 1 4 4 4
+   bare I: row y 365 | R1 0.622 MET (bar 0.484) | R2 6.1 MET (green with the placed pair) | U1 10 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 5 and 2.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        bare I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.17, middle 0.23, greatest 0.53
+        MARK H (half way)     : middle 4.0, least 1, greatest 5 | the 28 columns: 2 2 2 2 3 2 3 4 4 5 5 5 5 5 5 5 4 3 1 3 4 4 4 5 1 5 4 4
+        MARK S (half the skin): middle 3.0, least 0, greatest 5 | the 28 columns: 1 1 1 0 0 2 2 3 4 4 4 4 5 4 4 4 3 2 1 2 2 3 4 4 1 5 4 4
+   P10  A: row y 365 | R1 0.571 (no bar here) | R2 9.0 MET (green with the placed pair) | U1 21 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 10 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        P10  A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.23, middle 0.31, greatest 0.53
+        MARK H (half way)     : middle 3.0, least 1, greatest 4 | the 28 columns: 3 2 2 2 2 2 3 3 3 4 4 3 4 4 4 4 4 3 1 2 3 3 4 4 4 3 3 4
+        MARK S (half the skin): middle 2.0, least 0, greatest 3 | the 28 columns: 0 0 1 1 1 1 2 2 3 3 3 3 3 3 3 2 2 1 1 1 1 2 2 3 2 3 3 3
+   P10  I: row y 365 | R1 0.603 (no bar here) | R2 7.4 MET (green with the placed pair) | U1 19 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 10 and 0.0 NOT MET (red with the placed pair) | U4 2.0 and 9 NOT MET (green with the placed pair)
+        P10  I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.20, middle 0.27, greatest 0.53
+        MARK H (half way)     : middle 4.0, least 1, greatest 6 | the 28 columns: 3 2 2 2 2 2 3 3 4 4 4 4 4 4 5 6 4 4 1 3 3 4 4 5 3 3 4 4
+        MARK S (half the skin): middle 2.5, least 0, greatest 4 | the 28 columns: 0 1 1 1 1 2 2 3 3 4 4 3 3 3 4 3 2 2 1 1 2 3 2 3 2 3 3 4
+===== K4 with its 128 DARK at 0.5 | points by state: OUT 39, 0.08 0, 0.25 0, 0.5 129, 0.75 0
+   C    A: row y 365 | R1 0.491 NOT MET (bar 0.51) | R2 13.3 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 10 NOT MET (red with the placed pair)
+        C    A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.33, middle 0.47, greatest 0.62
+        MARK H (half way)     : middle 2.5, least 1, greatest 4 | the 28 columns: 2 2 2 2 2 2 3 3 3 3 3 3 3 3 3 2 2 2 1 1 1 2 2 3 4 3 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 2 | the 28 columns: 0 1 1 0 0 0 0 1 1 2 2 2 1 1 1 1 0 0 0 1 1 1 1 1 1 2 2 2
+   C    I: row y 365 | R1 0.499 NOT MET (bar 0.51) | R2 13.3 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 10 NOT MET (red with the placed pair)
+        C    I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.32, middle 0.45, greatest 0.61
+        MARK H (half way)     : middle 2.5, least 1, greatest 3 | the 28 columns: 3 2 2 2 2 2 3 3 3 3 3 3 3 3 3 2 2 2 1 1 2 2 2 3 2 3 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 2 | the 28 columns: 0 1 1 0 0 0 1 1 1 2 2 2 2 1 1 1 0 0 0 1 1 1 1 2 1 2 2 2
+   bare A: row y 365 | R1 0.512 MET (bar 0.484) | R2 9.1 MET (green with the placed pair) | U1 16 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 9 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        bare A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.30, middle 0.40, greatest 0.58
+        MARK H (half way)     : middle 3.0, least 1, greatest 4 | the 28 columns: 2 2 2 2 2 2 3 3 3 4 3 3 4 4 4 3 3 2 1 2 2 3 3 4 1 4 4 4
+        MARK S (half the skin): middle 2.0, least 0, greatest 3 | the 28 columns: 1 1 1 0 0 2 2 2 2 2 2 2 2 2 2 1 0 0 1 1 1 2 2 3 1 3 3 3
+   bare I: row y 365 | R1 0.515 MET (bar 0.484) | R2 9.1 MET (green with the placed pair) | U1 16 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 9 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        bare I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.28, middle 0.39, greatest 0.56
+        MARK H (half way)     : middle 3.0, least 1, greatest 5 | the 28 columns: 2 2 2 2 3 2 3 3 4 4 3 3 4 4 4 4 3 2 1 2 2 3 3 4 1 5 4 4
+        MARK S (half the skin): middle 2.0, least 0, greatest 3 | the 28 columns: 1 1 1 0 0 2 2 2 2 3 2 2 2 2 2 2 1 0 1 1 1 2 2 3 1 3 3 3
+   P10  A: row y 365 | R1 0.504 (no bar here) | R2 12.0 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        P10  A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.34, middle 0.43, greatest 0.60
+        MARK H (half way)     : middle 3.0, least 1, greatest 4 | the 28 columns: 3 2 2 2 2 2 2 3 3 3 3 3 3 3 4 3 2 2 1 1 2 3 2 4 2 3 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 2 | the 28 columns: 0 0 1 1 1 1 1 2 2 2 2 2 2 1 1 0 0 0 0 1 1 1 1 2 1 2 2 2
+   P10  I: row y 365 | R1 0.512 (no bar here) | R2 11.1 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        P10  I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.32, middle 0.41, greatest 0.58
+        MARK H (half way)     : middle 3.0, least 1, greatest 4 | the 28 columns: 3 2 2 2 2 2 3 3 3 3 3 3 3 3 4 3 2 2 1 1 2 3 2 4 2 3 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 2 | the 28 columns: 0 1 1 1 1 1 2 2 2 2 2 2 2 1 1 1 0 0 0 1 1 1 1 2 1 2 2 2
+===== K4 with its 128 DARK at 0.75 | points by state: OUT 39, 0.08 0, 0.25 0, 0.5 1, 0.75 128
+   C    A: row y 365 | R1 0.475 NOT MET (bar 0.51) | R2 16.2 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (red with the placed pair)
+        C    A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.41, middle 0.55, greatest 0.75
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 2 2 2 2 2 2 3 3 3 3 2 2 2 2 2 2 1 1 1 1 1 1 2 2 2 2 2 2
+        MARK S (half the skin): middle 0.0, least 0, greatest 2 | the 28 columns: 0 0 1 0 0 0 0 0 0 1 1 0 1 0 0 0 0 0 0 0 0 0 0 1 0 1 1 2
+   C    I: row y 365 | R1 0.474 NOT MET (bar 0.51) | R2 15.5 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 10 NOT MET (red with the placed pair)
+        C    I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.41, middle 0.54, greatest 0.74
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 2 2 2 2 2 2 3 3 3 3 2 2 2 2 2 2 1 1 1 1 1 1 2 2 2 3 3 3
+        MARK S (half the skin): middle 0.0, least 0, greatest 2 | the 28 columns: 0 0 1 0 0 0 0 0 0 1 1 1 1 1 0 0 0 0 0 0 0 0 0 1 0 2 2 2
+   bare A: row y 365 | R1 0.487 MET (bar 0.484) | R2 11.6 MET (green with the placed pair) | U1 18 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 9 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        bare A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.37, middle 0.48, greatest 0.72
+        MARK H (half way)     : middle 3.0, least 1, greatest 4 | the 28 columns: 2 2 2 2 2 2 2 3 3 3 3 3 3 3 3 3 3 1 1 1 1 3 3 4 1 3 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 2 | the 28 columns: 1 1 1 0 0 1 2 2 1 1 1 0 1 1 1 0 0 0 0 0 0 0 0 2 1 2 2 2
+   bare I: row y 365 | R1 0.485 MET (bar 0.484) | R2 11.6 MET (green with the placed pair) | U1 16 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 9 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        bare I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.36, middle 0.48, greatest 0.71
+        MARK H (half way)     : middle 3.0, least 1, greatest 4 | the 28 columns: 2 2 2 2 2 2 2 3 3 3 3 3 3 3 3 3 3 1 1 2 2 3 3 4 1 3 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 2 | the 28 columns: 1 1 1 0 0 1 2 2 1 2 1 1 1 1 1 0 0 0 0 1 0 0 0 2 1 2 2 2
+   P10  A: row y 365 | R1 0.458 (no bar here) | R2 13.9 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        P10  A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.42, middle 0.49, greatest 0.74
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 3 2 2 2 2 2 2 2 3 3 3 2 2 2 2 2 1 1 1 1 1 1 2 2 2 3 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 2 | the 28 columns: 0 0 1 1 1 1 1 1 1 1 1 0 1 1 0 0 0 0 0 0 0 0 0 1 0 2 2 2
+   P10  I: row y 365 | R1 0.462 (no bar here) | R2 13.3 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        P10  I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.40, middle 0.48, greatest 0.73
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 3 2 2 2 2 2 2 2 3 3 3 2 2 2 2 2 1 1 1 1 1 1 2 2 2 3 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 2 | the 28 columns: 0 0 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 1 0 2 2 2
+===== the line's own at 0.08, K4's other painted points at 0.5 | points by state: OUT 39, 0.08 47, 0.25 0, 0.5 82, 0.75 0
+   C    A: row y 365 | R1 0.513 MET (bar 0.51) | R2 4.5 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 10 NOT MET (red with the placed pair)
+        C    A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.31, middle 0.46, greatest 0.60
+        MARK H (half way)     : middle 3.0, least 1, greatest 4 | the 28 columns: 2 2 2 2 2 2 3 3 3 3 3 3 3 3 3 2 3 2 1 1 2 2 2 4 4 3 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 2 | the 28 columns: 0 1 1 0 0 0 0 1 2 2 2 2 1 1 1 1 1 0 1 1 1 1 1 1 1 2 2 2
+   C    I: row y 365 | R1 0.521 MET (bar 0.51) | R2 3.3 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 10 NOT MET (red with the placed pair)
+        C    I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.29, middle 0.44, greatest 0.59
+        MARK H (half way)     : middle 3.0, least 1, greatest 4 | the 28 columns: 3 2 2 2 2 2 3 3 3 3 3 3 3 3 3 2 3 2 1 1 3 2 2 4 2 3 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 2 | the 28 columns: 0 1 1 0 0 0 2 2 2 2 2 2 2 1 1 1 1 1 1 1 1 1 1 2 1 2 2 2
+   bare A: row y 365 | R1 0.673 MET (bar 0.484) | R2 5.3 MET (green with the placed pair) | U1 16 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 9 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        bare A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.21, middle 0.31, greatest 0.52
+        MARK H (half way)     : middle 3.0, least 1, greatest 5 | the 28 columns: 2 2 2 2 2 2 2 3 3 3 3 4 4 4 3 3 2 3 2 2 3 3 3 4 1 4 5 3
+        MARK S (half the skin): middle 2.0, least 0, greatest 4 | the 28 columns: 1 1 1 0 0 2 2 2 2 2 2 2 3 3 2 2 2 1 1 1 2 2 2 3 1 4 3 3
+   bare I: row y 365 | R1 0.723 MET (bar 0.484) | R2 5.6 MET (green with the placed pair) | U1 15 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 8 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        bare I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.11, middle 0.28, greatest 0.52
+        MARK H (half way)     : middle 3.0, least 1, greatest 5 | the 28 columns: 2 2 2 2 2 2 2 3 3 3 3 4 4 4 3 3 2 3 2 2 3 3 3 4 1 4 5 4
+        MARK S (half the skin): middle 2.0, least 0, greatest 4 | the 28 columns: 1 1 1 0 1 2 2 2 2 3 2 2 3 3 2 2 2 1 1 1 2 2 2 3 1 4 3 3
+   P10  A: row y 365 | R1 0.520 (no bar here) | R2 1.7 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        P10  A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.28, middle 0.40, greatest 0.53
+        MARK H (half way)     : middle 3.0, least 1, greatest 4 | the 28 columns: 3 2 2 2 2 2 2 2 3 3 3 3 4 3 4 3 3 2 1 1 2 3 3 4 4 3 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 2 | the 28 columns: 0 0 1 1 1 1 1 2 2 2 2 2 2 1 1 1 1 1 1 1 1 1 1 2 1 2 2 2
+   P10  I: row y 365 | R1 0.528 (no bar here) | R2 2.4 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        P10  I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.24, middle 0.37, greatest 0.53
+        MARK H (half way)     : middle 3.0, least 1, greatest 4 | the 28 columns: 3 2 2 2 2 2 2 3 3 3 3 3 4 3 4 3 3 2 1 1 3 3 3 4 2 3 3 3
+        MARK S (half the skin): middle 1.5, least 0, greatest 2 | the 28 columns: 0 1 1 1 1 1 2 2 2 2 2 2 2 1 1 2 2 2 1 1 1 1 1 2 1 2 2 2
+===== the line's own at 0.08, K4's other painted points at 0.75 | points by state: OUT 39, 0.08 47, 0.25 0, 0.5 1, 0.75 81
+   C    A: row y 365 | R1 0.482 NOT MET (bar 0.51) | R2 5.2 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (red with the placed pair)
+        C    A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.38, middle 0.54, greatest 0.64
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 2 2 2 2 2 2 3 3 3 2 2 2 2 2 2 2 1 2 1 1 1 1 2 2 2 2 2 2
+        MARK S (half the skin): middle 0.0, least 0, greatest 2 | the 28 columns: 0 1 1 0 0 0 0 0 0 1 1 1 1 1 0 0 0 0 0 0 0 0 0 1 0 1 1 2
+   C    I: row y 365 | R1 0.481 NOT MET (bar 0.51) | R2 3.7 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 10 NOT MET (red with the placed pair)
+        C    I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.36, middle 0.53, greatest 0.62
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 3 2 2 2 2 2 3 3 3 2 2 2 2 2 2 2 1 2 1 1 1 1 2 2 2 2 2 3
+        MARK S (half the skin): middle 0.0, least 0, greatest 2 | the 28 columns: 0 1 1 0 0 0 0 0 0 1 1 1 1 1 0 0 0 0 0 0 0 0 0 1 0 2 2 2
+   bare A: row y 366 | R1 0.647 MET (bar 0.484) | R2 49.3 NOT MET (green with the placed pair) | U1 12 NOT MET (red with the placed pair) | U2 2.0 MET (red with the placed pair) | U3 6 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 11 NOT MET (green with the placed pair)
+        bare A | the line's row y 366 | L at the line's px as a share of the skin's: least 0.22, middle 0.34, greatest 0.51
+        MARK H (half way)     : middle 3.0, least 1, greatest 4 | the 28 columns: 2 2 2 2 2 2 2 2 3 3 3 4 4 4 3 3 2 2 2 1 3 3 3 4 1 4 4 3
+        MARK S (half the skin): middle 2.0, least 0, greatest 3 | the 28 columns: 1 1 1 0 0 2 2 2 2 2 2 1 3 2 2 2 2 1 1 1 2 2 2 3 1 3 2 2
+   bare I: row y 365 | R1 0.682 MET (bar 0.484) | R2 7.3 MET (green with the placed pair) | U1 16 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 9 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        bare I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.16, middle 0.36, greatest 0.52
+        MARK H (half way)     : middle 2.0, least 1, greatest 4 | the 28 columns: 2 2 2 2 2 2 2 2 3 3 3 2 3 3 2 2 2 2 2 1 2 2 3 3 1 4 4 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 3 | the 28 columns: 1 1 1 0 1 2 2 2 2 2 1 1 2 2 1 1 2 1 1 1 2 1 1 2 1 3 2 2
+   P10  A: row y 365 | R1 0.486 (no bar here) | R2 1.3 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        P10  A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.33, middle 0.46, greatest 0.59
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 3 2 2 2 2 2 2 2 2 2 2 2 2 2 3 3 2 2 1 1 2 2 3 3 2 3 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 2 | the 28 columns: 0 0 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 1 0 2 2 2
+   P10  I: row y 365 | R1 0.487 (no bar here) | R2 2.8 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        P10  I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.30, middle 0.45, greatest 0.58
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 3 2 2 2 2 2 2 2 2 2 2 2 2 2 3 3 2 2 1 1 2 2 3 3 2 3 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 2 | the 28 columns: 0 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 1 0 0 0 1 0 2 2 2
+===== the line's own at 0.25, K4's other painted points at 0.5 | points by state: OUT 39, 0.08 0, 0.25 47, 0.5 82, 0.75 0
+   C    A: row y 365 | R1 0.501 NOT MET (bar 0.51) | R2 7.9 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 10 NOT MET (red with the placed pair)
+        C    A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.33, middle 0.46, greatest 0.60
+        MARK H (half way)     : middle 2.5, least 1, greatest 4 | the 28 columns: 2 2 2 2 2 2 3 3 3 3 3 3 3 3 3 2 2 1 1 1 1 2 2 4 4 3 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 2 | the 28 columns: 0 1 1 0 0 0 0 1 2 2 2 2 1 1 1 1 0 0 1 1 1 1 1 1 1 2 2 2
+   C    I: row y 365 | R1 0.499 NOT MET (bar 0.51) | R2 7.6 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 10 NOT MET (red with the placed pair)
+        C    I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.31, middle 0.44, greatest 0.62
+        MARK H (half way)     : middle 3.0, least 1, greatest 4 | the 28 columns: 3 2 2 2 2 2 3 3 3 3 3 3 3 3 3 2 2 3 1 1 2 2 2 4 2 3 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 2 | the 28 columns: 0 1 1 0 0 0 1 1 2 2 2 2 2 1 1 1 1 0 1 1 1 1 1 2 1 2 2 2
+   bare A: row y 365 | R1 0.592 MET (bar 0.484) | R2 2.1 MET (green with the placed pair) | U1 16 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 9 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        bare A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.25, middle 0.36, greatest 0.53
+        MARK H (half way)     : middle 3.0, least 1, greatest 4 | the 28 columns: 2 2 2 2 2 2 2 3 3 3 3 3 4 4 3 3 3 2 1 2 3 3 3 4 1 4 4 3
+        MARK S (half the skin): middle 2.0, least 0, greatest 3 | the 28 columns: 1 1 1 0 0 2 2 2 2 2 2 2 2 3 2 2 2 1 1 1 1 2 2 3 1 3 3 3
+   bare I: row y 365 | R1 0.608 MET (bar 0.484) | R2 1.4 MET (green with the placed pair) | U1 15 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 8 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        bare I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.22, middle 0.32, greatest 0.53
+        MARK H (half way)     : middle 3.0, least 1, greatest 4 | the 28 columns: 2 2 2 2 2 2 2 3 3 3 3 3 4 4 3 3 3 2 1 2 3 3 3 4 1 4 4 4
+        MARK S (half the skin): middle 2.0, least 0, greatest 3 | the 28 columns: 1 1 1 0 0 2 2 2 2 3 2 2 3 3 2 2 2 1 1 1 1 2 2 3 1 3 3 3
+   P10  A: row y 365 | R1 0.515 (no bar here) | R2 4.8 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        P10  A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.31, middle 0.41, greatest 0.53
+        MARK H (half way)     : middle 3.0, least 1, greatest 4 | the 28 columns: 3 2 2 2 2 2 2 3 3 3 3 3 3 3 4 3 3 2 1 1 1 3 3 4 4 3 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 2 | the 28 columns: 0 0 1 1 1 1 1 2 2 2 2 2 2 1 1 1 0 0 1 1 1 1 1 2 1 2 2 2
+   P10  I: row y 365 | R1 0.523 (no bar here) | R2 4.1 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        P10  I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.28, middle 0.38, greatest 0.53
+        MARK H (half way)     : middle 3.0, least 1, greatest 4 | the 28 columns: 3 2 2 2 2 2 2 3 3 3 3 3 3 3 4 3 3 3 1 1 2 3 3 4 2 3 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 2 | the 28 columns: 0 1 1 1 1 1 2 2 2 2 2 2 2 1 1 1 1 0 1 1 1 1 1 2 1 2 2 2
+===== the line's own at 0.25, K4's other painted points at 0.75 | points by state: OUT 39, 0.08 0, 0.25 47, 0.5 1, 0.75 81
+   C    A: row y 365 | R1 0.479 NOT MET (bar 0.51) | R2 7.6 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (red with the placed pair)
+        C    A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.40, middle 0.54, greatest 0.67
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 2 2 2 2 2 2 3 3 3 2 2 2 2 2 2 2 1 1 1 1 1 1 2 2 2 2 2 2
+        MARK S (half the skin): middle 0.0, least 0, greatest 2 | the 28 columns: 0 1 1 0 0 0 0 0 0 1 1 1 1 1 0 0 0 0 0 0 0 0 0 1 0 1 1 2
+   C    I: row y 365 | R1 0.479 NOT MET (bar 0.51) | R2 7.5 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 10 NOT MET (red with the placed pair)
+        C    I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.39, middle 0.54, greatest 0.66
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 3 2 2 2 2 2 3 3 3 2 2 2 2 2 2 2 1 1 1 1 1 1 2 2 2 2 2 3
+        MARK S (half the skin): middle 0.0, least 0, greatest 2 | the 28 columns: 0 1 1 0 0 0 0 0 0 1 1 1 1 1 0 0 0 0 0 0 0 0 0 1 0 2 2 2
+   bare A: row y 365 | R1 0.588 MET (bar 0.484) | R2 3.0 MET (green with the placed pair) | U1 18 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 9 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        bare A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.29, middle 0.40, greatest 0.55
+        MARK H (half way)     : middle 2.0, least 1, greatest 4 | the 28 columns: 2 2 2 2 2 2 2 2 3 3 3 3 3 3 3 2 2 1 1 1 2 2 3 3 1 4 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 2 | the 28 columns: 1 1 1 0 0 1 2 2 2 2 1 1 1 1 1 1 1 0 1 1 0 1 1 2 1 2 2 2
+   bare I: row y 365 | R1 0.607 MET (bar 0.484) | R2 4.2 MET (green with the placed pair) | U1 16 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 9 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        bare I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.26, middle 0.39, greatest 0.53
+        MARK H (half way)     : middle 2.0, least 1, greatest 4 | the 28 columns: 2 2 2 2 2 2 2 2 3 3 3 3 3 3 3 2 2 1 1 1 2 2 3 3 1 4 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 2 | the 28 columns: 1 1 1 0 0 2 2 2 2 2 1 1 1 1 1 1 1 0 1 1 0 1 1 2 1 2 2 2
+   P10  A: row y 365 | R1 0.484 (no bar here) | R2 3.8 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        P10  A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.35, middle 0.47, greatest 0.63
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 3 2 2 2 2 2 2 2 2 2 2 2 2 2 3 3 2 2 1 1 1 2 2 3 2 3 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 2 | the 28 columns: 0 0 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 1 0 2 2 2
+   P10  I: row y 365 | R1 0.481 (no bar here) | R2 2.5 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        P10  I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.33, middle 0.46, greatest 0.61
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 3 2 2 2 2 2 2 2 2 2 2 2 2 2 3 3 2 2 1 1 1 2 2 3 2 3 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 2 | the 28 columns: 0 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 1 0 2 2 2
+===== the line's own at 0.5, K4's other painted points at 0.75 | points by state: OUT 39, 0.08 0, 0.25 0, 0.5 48, 0.75 81
+   C    A: row y 365 | R1 0.479 NOT MET (bar 0.51) | R2 11.8 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (red with the placed pair)
+        C    A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.41, middle 0.55, greatest 0.71
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 2 2 2 2 2 2 3 3 3 3 2 2 2 2 2 2 1 1 1 1 1 1 2 2 2 2 2 2
+        MARK S (half the skin): middle 0.0, least 0, greatest 2 | the 28 columns: 0 1 1 0 0 0 0 0 0 1 1 1 1 1 0 0 0 0 0 0 0 0 0 1 0 1 1 2
+   C    I: row y 365 | R1 0.478 NOT MET (bar 0.51) | R2 11.1 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 10 NOT MET (red with the placed pair)
+        C    I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.41, middle 0.54, greatest 0.70
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 3 2 2 2 2 2 3 3 3 3 2 2 2 2 2 2 1 1 1 1 1 1 2 2 2 3 3 3
+        MARK S (half the skin): middle 0.0, least 0, greatest 2 | the 28 columns: 0 1 1 0 0 0 0 0 0 1 1 1 1 1 0 0 0 0 0 0 0 0 0 1 0 2 2 2
+   bare A: row y 365 | R1 0.518 MET (bar 0.484) | R2 5.7 MET (green with the placed pair) | U1 18 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 9 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        bare A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.33, middle 0.45, greatest 0.64
+        MARK H (half way)     : middle 2.5, least 1, greatest 4 | the 28 columns: 2 2 2 2 2 2 2 2 3 3 3 3 3 3 3 3 2 1 1 1 1 3 3 3 1 4 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 2 | the 28 columns: 1 1 1 0 0 1 2 2 1 2 1 1 1 1 1 0 0 0 0 1 0 0 1 2 1 2 2 2
+   bare I: row y 365 | R1 0.532 MET (bar 0.484) | R2 5.5 MET (green with the placed pair) | U1 16 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 9 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        bare I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.32, middle 0.44, greatest 0.63
+        MARK H (half way)     : middle 3.0, least 1, greatest 4 | the 28 columns: 2 2 2 2 2 2 2 3 3 3 3 3 3 3 3 3 2 1 1 1 1 3 3 3 1 4 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 2 | the 28 columns: 1 1 1 0 0 2 2 2 2 2 1 1 1 1 1 1 1 0 0 1 0 1 1 2 1 2 2 2
+   P10  A: row y 365 | R1 0.477 (no bar here) | R2 8.9 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        P10  A | the line's row y 365 | L at the line's px as a share of the skin's: least 0.39, middle 0.49, greatest 0.68
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 3 2 2 2 2 2 2 2 3 3 2 2 2 2 2 2 1 1 1 1 1 1 2 2 2 3 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 2 | the 28 columns: 0 0 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 1 0 2 2 2
+   P10  I: row y 365 | R1 0.478 (no bar here) | R2 7.9 MET (green with the placed pair) | U1 25 NOT MET (red with the placed pair) | U2 0.0 NOT MET (red with the placed pair) | U3 11 and 0.0 NOT MET (red with the placed pair) | U4 1.0 and 9 MET (green with the placed pair)
+        P10  I | the line's row y 365 | L at the line's px as a share of the skin's: least 0.37, middle 0.48, greatest 0.67
+        MARK H (half way)     : middle 2.0, least 1, greatest 3 | the 28 columns: 3 2 2 2 2 2 2 2 3 3 2 2 2 2 2 2 1 1 1 1 1 1 2 2 2 3 3 3
+        MARK S (half the skin): middle 1.0, least 0, greatest 2 | the 28 columns: 0 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 1 0 2 2 2
+===== SIDE BY SIDE (a sum, no bar): the set | pose, picture | R1 | R2 | U1 | U2 | the middle of the 28 heights by MARK H | by MARK S (greatest) ; the middle of L at the line's px as a share of the skin's
+   beside, the stills as drawn (line_height.print.txt): the copy at the seat's px 2.0 | 1.0 ; 0.44; the copy at its own px 1.45 | 0.87 ; 0.32; the placed pair's rough C 2.0 | 0.0 ; 0.61, bare 2.0 | 0.0 ; 0.56, P10 2.0 | 0.0 ; 0.56; the fifth make's rough C 4.0 | 3.5 ; 0.04, bare 5.0 | 5.0 ; 0.03, P10 4.5 | 4.5 ; 0.04
+   no paint (check)                                           | C    A | R1 0.467 | R2  18.2 | U1 25 | U2 0.0 | 2.0 | 0.0 ( 1) ; 0.61
+   no paint (check)                                           | C    I | R1 0.467 | R2  18.2 | U1 25 | U2 0.0 | 2.0 | 0.0 ( 1) ; 0.61
+   no paint (check)                                           | bare A | R1 0.484 | R2  12.9 | U1 18 | U2 0.0 | 2.0 | 0.0 ( 1) ; 0.56
+   no paint (check)                                           | bare I | R1 0.484 | R2  12.9 | U1 18 | U2 0.0 | 2.0 | 0.0 ( 1) ; 0.56
+   no paint (check)                                           | P10  A | R1 0.445 | R2  15.2 | U1 25 | U2 0.0 | 2.0 | 0.0 ( 1) ; 0.56
+   no paint (check)                                           | P10  I | R1 0.445 | R2  15.2 | U1 25 | U2 0.0 | 2.0 | 0.0 ( 1) ; 0.56
+   K4 as made (check)                                         | C    A | R1 0.698 | R2   6.1 | U1 18 | U2 0.0 | 4.0 | 3.5 ( 7) ; 0.15
+   K4 as made (check)                                         | C    I | R1 0.898 | R2   2.4 | U1  8 | U2 2.0 | 4.0 | 4.0 ( 9) ; 0.04
+   K4 as made (check)                                         | bare A | R1 0.739 | R2   4.2 | U1 10 | U2 2.0 | 5.0 | 5.0 (10) ; 0.12
+   K4 as made (check)                                         | bare I | R1 0.922 | R2   1.0 | U1  5 | U2 2.0 | 5.0 | 5.0 (10) ; 0.03
+   K4 as made (check)                                         | P10  A | R1 0.724 | R2   5.1 | U1 17 | U2 0.0 | 4.5 | 4.0 ( 9) ; 0.15
+   K4 as made (check)                                         | P10  I | R1 0.905 | R2   1.4 | U1  8 | U2 2.0 | 4.0 | 4.0 (10) ; 0.04
+   the line's own alone at 0.08                               | C    A | R1 0.485 | R2   5.5 | U1 25 | U2 0.0 | 2.0 | 0.0 ( 1) ; 0.60
+   the line's own alone at 0.08                               | C    I | R1 0.485 | R2   4.3 | U1 25 | U2 0.0 | 2.0 | 0.0 ( 1) ; 0.60
+   the line's own alone at 0.08                               | bare A | R1 0.674 | R2  50.4 | U1 13 | U2 2.0 | 2.0 | 1.0 ( 2) ; 0.40
+   the line's own alone at 0.08                               | bare I | R1 0.696 | R2 101.6 | U1 13 | U2 2.0 | 2.0 | 1.0 ( 2) ; 0.37
+   the line's own alone at 0.08                               | P10  A | R1 0.498 | R2   2.2 | U1 25 | U2 0.0 | 2.0 | 0.0 ( 1) ; 0.52
+   the line's own alone at 0.08                               | P10  I | R1 0.487 | R2   2.9 | U1 25 | U2 0.0 | 2.0 | 0.0 ( 1) ; 0.52
+   the line's own alone at 0.25                               | C    A | R1 0.483 | R2   8.2 | U1 25 | U2 0.0 | 2.0 | 0.0 ( 1) ; 0.61
+   the line's own alone at 0.25                               | C    I | R1 0.485 | R2   7.4 | U1 25 | U2 0.0 | 2.0 | 0.0 ( 1) ; 0.61
+   the line's own alone at 0.25                               | bare A | R1 0.619 | R2   4.5 | U1 18 | U2 0.0 | 2.0 | 1.0 ( 1) ; 0.45
+   the line's own alone at 0.25                               | bare I | R1 0.628 | R2   5.6 | U1 18 | U2 0.0 | 2.0 | 1.0 ( 2) ; 0.44
+   the line's own alone at 0.25                               | P10  A | R1 0.485 | R2   2.6 | U1 25 | U2 0.0 | 2.0 | 0.0 ( 1) ; 0.52
+   the line's own alone at 0.25                               | P10  I | R1 0.491 | R2   2.0 | U1 25 | U2 0.0 | 2.0 | 0.0 ( 1) ; 0.53
+   the line's own alone at 0.5                                | C    A | R1 0.477 | R2  10.9 | U1 25 | U2 0.0 | 2.0 | 0.0 ( 1) ; 0.61
+   the line's own alone at 0.5                                | C    I | R1 0.477 | R2  10.6 | U1 25 | U2 0.0 | 2.0 | 0.0 ( 1) ; 0.61
+   the line's own alone at 0.5                                | bare A | R1 0.558 | R2   2.1 | U1 18 | U2 0.0 | 2.0 | 1.0 ( 1) ; 0.49
+   the line's own alone at 0.5                                | bare I | R1 0.567 | R2   1.6 | U1 18 | U2 0.0 | 2.0 | 1.0 ( 1) ; 0.48
+   the line's own alone at 0.5                                | P10  A | R1 0.483 | R2   6.7 | U1 25 | U2 0.0 | 2.0 | 0.0 ( 1) ; 0.53
+   the line's own alone at 0.5                                | P10  I | R1 0.483 | R2   6.0 | U1 25 | U2 0.0 | 2.0 | 0.0 ( 1) ; 0.53
+   the line's own alone at 0.75                               | C    A | R1 0.475 | R2  14.8 | U1 25 | U2 0.0 | 2.0 | 0.0 ( 1) ; 0.61
+   the line's own alone at 0.75                               | C    I | R1 0.475 | R2  14.1 | U1 25 | U2 0.0 | 2.0 | 0.0 ( 1) ; 0.61
+   the line's own alone at 0.75                               | bare A | R1 0.516 | R2   7.9 | U1 18 | U2 0.0 | 2.0 | 0.0 ( 1) ; 0.52
+   the line's own alone at 0.75                               | bare I | R1 0.521 | R2   7.6 | U1 18 | U2 0.0 | 2.0 | 0.0 ( 1) ; 0.52
+   the line's own alone at 0.75                               | P10  A | R1 0.454 | R2  11.1 | U1 25 | U2 0.0 | 2.0 | 0.0 ( 1) ; 0.54
+   the line's own alone at 0.75                               | P10  I | R1 0.459 | R2  11.1 | U1 25 | U2 0.0 | 2.0 | 0.0 ( 1) ; 0.54
+   K4 with its 128 DARK at 0.25                               | C    A | R1 0.547 | R2  10.1 | U1 24 | U2 0.0 | 3.0 | 2.0 ( 3) ; 0.32
+   K4 with its 128 DARK at 0.25                               | C    I | R1 0.579 | R2   9.1 | U1 23 | U2 0.0 | 3.0 | 2.0 ( 4) ; 0.28
+   K4 with its 128 DARK at 0.25                               | bare A | R1 0.580 | R2   7.4 | U1 11 | U2 2.0 | 4.0 | 3.0 ( 4) ; 0.27
+   K4 with its 128 DARK at 0.25                               | bare I | R1 0.622 | R2   6.1 | U1 10 | U2 2.0 | 4.0 | 3.0 ( 5) ; 0.23
+   K4 with its 128 DARK at 0.25                               | P10  A | R1 0.571 | R2   9.0 | U1 21 | U2 0.0 | 3.0 | 2.0 ( 3) ; 0.31
+   K4 with its 128 DARK at 0.25                               | P10  I | R1 0.603 | R2   7.4 | U1 19 | U2 0.0 | 4.0 | 2.5 ( 4) ; 0.27
+   K4 with its 128 DARK at 0.5                                | C    A | R1 0.491 | R2  13.3 | U1 25 | U2 0.0 | 2.5 | 1.0 ( 2) ; 0.47
+   K4 with its 128 DARK at 0.5                                | C    I | R1 0.499 | R2  13.3 | U1 25 | U2 0.0 | 2.5 | 1.0 ( 2) ; 0.45
+   K4 with its 128 DARK at 0.5                                | bare A | R1 0.512 | R2   9.1 | U1 16 | U2 0.0 | 3.0 | 2.0 ( 3) ; 0.40
+   K4 with its 128 DARK at 0.5                                | bare I | R1 0.515 | R2   9.1 | U1 16 | U2 0.0 | 3.0 | 2.0 ( 3) ; 0.39
+   K4 with its 128 DARK at 0.5                                | P10  A | R1 0.504 | R2  12.0 | U1 25 | U2 0.0 | 3.0 | 1.0 ( 2) ; 0.43
+   K4 with its 128 DARK at 0.5                                | P10  I | R1 0.512 | R2  11.1 | U1 25 | U2 0.0 | 3.0 | 1.0 ( 2) ; 0.41
+   K4 with its 128 DARK at 0.75                               | C    A | R1 0.475 | R2  16.2 | U1 25 | U2 0.0 | 2.0 | 0.0 ( 2) ; 0.55
+   K4 with its 128 DARK at 0.75                               | C    I | R1 0.474 | R2  15.5 | U1 25 | U2 0.0 | 2.0 | 0.0 ( 2) ; 0.54
+   K4 with its 128 DARK at 0.75                               | bare A | R1 0.487 | R2  11.6 | U1 18 | U2 0.0 | 3.0 | 1.0 ( 2) ; 0.48
+   K4 with its 128 DARK at 0.75                               | bare I | R1 0.485 | R2  11.6 | U1 16 | U2 0.0 | 3.0 | 1.0 ( 2) ; 0.48
+   K4 with its 128 DARK at 0.75                               | P10  A | R1 0.458 | R2  13.9 | U1 25 | U2 0.0 | 2.0 | 1.0 ( 2) ; 0.49
+   K4 with its 128 DARK at 0.75                               | P10  I | R1 0.462 | R2  13.3 | U1 25 | U2 0.0 | 2.0 | 1.0 ( 2) ; 0.48
+   the line's own at 0.08, K4's other painted points at 0.5   | C    A | R1 0.513 | R2   4.5 | U1 25 | U2 0.0 | 3.0 | 1.0 ( 2) ; 0.46
+   the line's own at 0.08, K4's other painted points at 0.5   | C    I | R1 0.521 | R2   3.3 | U1 25 | U2 0.0 | 3.0 | 1.0 ( 2) ; 0.44
+   the line's own at 0.08, K4's other painted points at 0.5   | bare A | R1 0.673 | R2   5.3 | U1 16 | U2 0.0 | 3.0 | 2.0 ( 4) ; 0.31
+   the line's own at 0.08, K4's other painted points at 0.5   | bare I | R1 0.723 | R2   5.6 | U1 15 | U2 0.0 | 3.0 | 2.0 ( 4) ; 0.28
+   the line's own at 0.08, K4's other painted points at 0.5   | P10  A | R1 0.520 | R2   1.7 | U1 25 | U2 0.0 | 3.0 | 1.0 ( 2) ; 0.40
+   the line's own at 0.08, K4's other painted points at 0.5   | P10  I | R1 0.528 | R2   2.4 | U1 25 | U2 0.0 | 3.0 | 1.5 ( 2) ; 0.37
+   the line's own at 0.08, K4's other painted points at 0.75  | C    A | R1 0.482 | R2   5.2 | U1 25 | U2 0.0 | 2.0 | 0.0 ( 2) ; 0.54
+   the line's own at 0.08, K4's other painted points at 0.75  | C    I | R1 0.481 | R2   3.7 | U1 25 | U2 0.0 | 2.0 | 0.0 ( 2) ; 0.53
+   the line's own at 0.08, K4's other painted points at 0.75  | bare A | R1 0.647 | R2  49.3 | U1 12 | U2 2.0 | 3.0 | 2.0 ( 3) ; 0.34
+   the line's own at 0.08, K4's other painted points at 0.75  | bare I | R1 0.682 | R2   7.3 | U1 16 | U2 0.0 | 2.0 | 1.0 ( 3) ; 0.36
+   the line's own at 0.08, K4's other painted points at 0.75  | P10  A | R1 0.486 | R2   1.3 | U1 25 | U2 0.0 | 2.0 | 1.0 ( 2) ; 0.46
+   the line's own at 0.08, K4's other painted points at 0.75  | P10  I | R1 0.487 | R2   2.8 | U1 25 | U2 0.0 | 2.0 | 1.0 ( 2) ; 0.45
+   the line's own at 0.25, K4's other painted points at 0.5   | C    A | R1 0.501 | R2   7.9 | U1 25 | U2 0.0 | 2.5 | 1.0 ( 2) ; 0.46
+   the line's own at 0.25, K4's other painted points at 0.5   | C    I | R1 0.499 | R2   7.6 | U1 25 | U2 0.0 | 3.0 | 1.0 ( 2) ; 0.44
+   the line's own at 0.25, K4's other painted points at 0.5   | bare A | R1 0.592 | R2   2.1 | U1 16 | U2 0.0 | 3.0 | 2.0 ( 3) ; 0.36
+   the line's own at 0.25, K4's other painted points at 0.5   | bare I | R1 0.608 | R2   1.4 | U1 15 | U2 0.0 | 3.0 | 2.0 ( 3) ; 0.32
+   the line's own at 0.25, K4's other painted points at 0.5   | P10  A | R1 0.515 | R2   4.8 | U1 25 | U2 0.0 | 3.0 | 1.0 ( 2) ; 0.41
+   the line's own at 0.25, K4's other painted points at 0.5   | P10  I | R1 0.523 | R2   4.1 | U1 25 | U2 0.0 | 3.0 | 1.0 ( 2) ; 0.38
+   the line's own at 0.25, K4's other painted points at 0.75  | C    A | R1 0.479 | R2   7.6 | U1 25 | U2 0.0 | 2.0 | 0.0 ( 2) ; 0.54
+   the line's own at 0.25, K4's other painted points at 0.75  | C    I | R1 0.479 | R2   7.5 | U1 25 | U2 0.0 | 2.0 | 0.0 ( 2) ; 0.54
+   the line's own at 0.25, K4's other painted points at 0.75  | bare A | R1 0.588 | R2   3.0 | U1 18 | U2 0.0 | 2.0 | 1.0 ( 2) ; 0.40
+   the line's own at 0.25, K4's other painted points at 0.75  | bare I | R1 0.607 | R2   4.2 | U1 16 | U2 0.0 | 2.0 | 1.0 ( 2) ; 0.39
+   the line's own at 0.25, K4's other painted points at 0.75  | P10  A | R1 0.484 | R2   3.8 | U1 25 | U2 0.0 | 2.0 | 1.0 ( 2) ; 0.47
+   the line's own at 0.25, K4's other painted points at 0.75  | P10  I | R1 0.481 | R2   2.5 | U1 25 | U2 0.0 | 2.0 | 1.0 ( 2) ; 0.46
+   the line's own at 0.5, K4's other painted points at 0.75   | C    A | R1 0.479 | R2  11.8 | U1 25 | U2 0.0 | 2.0 | 0.0 ( 2) ; 0.55
+   the line's own at 0.5, K4's other painted points at 0.75   | C    I | R1 0.478 | R2  11.1 | U1 25 | U2 0.0 | 2.0 | 0.0 ( 2) ; 0.54
+   the line's own at 0.5, K4's other painted points at 0.75   | bare A | R1 0.518 | R2   5.7 | U1 18 | U2 0.0 | 2.5 | 1.0 ( 2) ; 0.45
+   the line's own at 0.5, K4's other painted points at 0.75   | bare I | R1 0.532 | R2   5.5 | U1 16 | U2 0.0 | 3.0 | 1.0 ( 2) ; 0.44
+   the line's own at 0.5, K4's other painted points at 0.75   | P10  A | R1 0.477 | R2   8.9 | U1 25 | U2 0.0 | 2.0 | 1.0 ( 2) ; 0.49
+   the line's own at 0.5, K4's other painted points at 0.75   | P10  I | R1 0.478 | R2   7.9 | U1 25 | U2 0.0 | 2.0 | 1.0 ( 2) ; 0.48
+ended after 15 s; peak memory 547 MB
