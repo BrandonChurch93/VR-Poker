@@ -1,0 +1,37 @@
+sets_b6537.py | the rough file /dev/shm/mi/b6374/draw/vince_tip.rough.glb: sha256 cf2fda54cd2315dc; rows 7,439; triangles 12,646; mixed 451; lining 804; skin 6795
+   seed triangle 9418: rows [1916, 1706, 1704], parts [0, 0, 0], kind 0
+   seed triangle 8626: rows [1778, 1788, 1779], parts [0, 0, 0], kind 0
+   SHEET: 19 skin triangles (8 about 9418, 11 about 8626, 0 in both): [8612, 8617, 8618, 8619, 8623, 8626, 8627, 8674, 9320, 9321, 9322, 9328, 9330, 9331, 9332, 9333, 9334, 9338, 9418]
+   SEAM: 26 triangles of mixed parts sharing a row with a SHEET triangle: [8621, 8682, 8683, 8684, 8685, 8686, 8736, 8737, 9416, 9426, 9427, 9428, 9429, 9430, 9431, 9432, 9433, 9435, 9438, 9441, 9444, 9541, 9544, 9575, 9576, 9579]
+      seam 8621: rows [1709, 1734, 1754], parts [5, 0, 0]
+      seam 8682: rows [1703, 2735, 1794], parts [0, 5, 0]
+      seam 8683: rows [1778, 2748, 2744], parts [0, 5, 5]
+      seam 8684: rows [1704, 2625, 1916], parts [0, 5, 0]
+      seam 8685: rows [2625, 1704, 2695], parts [5, 0, 5]
+      seam 8686: rows [2668, 1916, 2625], parts [5, 0, 5]
+      seam 8736: rows [1708, 1709, 2702], parts [0, 5, 5]
+      seam 8737: rows [2669, 2748, 1794], parts [5, 5, 0]
+      seam 9416: rows [1918, 1709, 1702], parts [0, 5, 0]
+      seam 9426: rows [2747, 2694, 1918], parts [5, 5, 0]
+      seam 9427: rows [2747, 1918, 1788], parts [5, 0, 0]
+      seam 9428: rows [1703, 7331, 2612], parts [0, 0, 5]
+      seam 9429: rows [1703, 2612, 2735], parts [0, 5, 5]
+      seam 9430: rows [2694, 2656, 1918], parts [5, 5, 0]
+      seam 9431: rows [1916, 2668, 2671], parts [0, 5, 5]
+      seam 9432: rows [1916, 2671, 1700], parts [0, 5, 0]
+      seam 9433: rows [1709, 1918, 2656], parts [5, 0, 5]
+      seam 9435: rows [2670, 1705, 1700], parts [5, 0, 0]
+      seam 9438: rows [1708, 2702, 2695], parts [0, 5, 5]
+      seam 9441: rows [2695, 1704, 1708], parts [5, 0, 0]
+      seam 9444: rows [1709, 1708, 1734], parts [5, 0, 0]
+      seam 9541: rows [1794, 2735, 2669], parts [0, 5, 5]
+      seam 9544: rows [1700, 2671, 2670], parts [0, 5, 5]
+      seam 9575: rows [2744, 2747, 1788], parts [5, 5, 0]
+      seam 9576: rows [2744, 1788, 1778], parts [5, 0, 0]
+      seam 9579: rows [1778, 1794, 2748], parts [0, 0, 5]
+   the 24 rows: [1916, 1706, 1704, 1778, 1788, 1779, 1712, 1716, 68, 6782, 1757, 1785, 1784, 0, 1062, 2125, 3187, 4250, 5312, 6375, 7438, 531, 1593, 2124]; their parts [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 2, 0, 6, 0, 0, 0]
+   triangle 1535: rows [1712, 1716, 68], parts [0, 0, 0], kind 0
+   triangle 3985: rows [68, 6782, 1712], parts [0, 0, 0], kind 0
+   triangle 1559: rows [1757, 1785, 1784], parts [0, 0, 0], kind 0
+   written /dev/shm/mi/b6537/sets.json
+exit 0

@@ -81,3 +81,7 @@ No start under root 1,900 MB, shared memory 900 MB, memory 1,500 MB, or over loa
 
 It meets no bar. It says nothing of c2 (504, 545) or c4 (540, 566), nor of the film tier. The eye's side is made, not read: it is
 checked only by B's px against the stills, as before.
+
+## Added Dec 11, 3:34 PM MT (the clock read), by B6554 (2)(a)
+
+The reader read_b6537.py was NOT pushed before its run, against "The read" above: it was written while the draw ran and run from shared memory. Its sha256 as mailed in Report 402: e5c02264899897a73940adb2209225dc8157813addf0b88e3e81b7c43a944a16. Its print read.out: 8631617cb0da6f5acf8d6415776b7b4cbe91433c7ae60315d54c4c752f450b14. Nothing above this line is changed.

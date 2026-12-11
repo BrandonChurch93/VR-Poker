@@ -1,0 +1,22 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+[7.3 s] the page is open
+[11.0 s] the page is ready
+[25.5 s] frame 0 timed first: 13.74 s; the run forecast by it 740 s (so far + 52 frames at that time; the stills not counted); the limit 900 s
+[125.5 s] frame 25 of 52: 3.88 s; {"f":25,"tick":50,"action":"laugh","variant":1,"lineId":"C6.21","jaw":0.02964}
+[223.8 s] frame 50 of 52: 3.95 s; {"f":50,"tick":100,"action":"laugh","variant":1,"lineId":"C6.21","jaw":0.198}
+[231.7 s] frame 52 of 52: 3.90 s; {"f":52,"tick":104,"action":"idle","variant":0,"lineId":"C6.21","jaw":0.25759}
+[231.7 s] the instant {"f":46,"tick":92,"action":"laugh","variant":1,"lineId":"C6.21","jaw":0.35537}; wanted {"f":46,"tick":92,"jaw":0.35537}
+[235.6 s] the paints: {"partsFrom":"the page's own attribute _part","seeds":{"8626":{"page":[1778,1788,1779],"file":[1778,1788,1779],"same":true},"9418":{"page":[1916,1706,1704],"file":[1916,1706,1704],"same":true}},"painted":{"sheet":19,"seam":26,"lining":804},"headSide":0,"depthTest":true,"aim":[-0.7625,1.225,0.072],"aimTo9":[-0.762485093,1.22501182,0.0720049259]}
+[239.1 s] the plain still: 3.55 s; sha256 f36f01080fceefe5; the eye [-0.1471,1.2,1.0355]
+[239.2 s] the probe: cameras found 0; draws 7; points 24; captions {"elementsNamedCaptionOrSubtitle":[],"count":0,"canvases":1,"stateTalk":"{\"started\":[],\"speaking\":[{\"lineId\":\"C6.21\",\"speaker\":\"Vince\",\"what\":\"line\",\"startTick\":0,\"endTick\":235,\"cutTick\":null,\"momentId\":null}],\"coming\":[],\"said\":1,\"memory\":{\"nightsPlayed\":0,\"lastNightBust\":false,\"heard\":[]}}"}
+[242.2 s] the sheet still: sha256 ef45c9dae44226d8
+[245.2 s] the seam still: sha256 f36f01080fceefe5
+[248.1 s] the lining still: sha256 ff3081679ac53bb7
+== the trace drawer: 248 s; cells 1; the head given by route {"file":"/dev/shm/mi/b6374/draw/vince_tip.rough.glb","bytes":3539896,"sha256":"cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f"}
+  the take: {"sha256":"ee5c6f57bbf8f00fa08c20e53fdb219e0cd4fd1ae274a7d3113cce7dd3bc7c40","ticks":1200,"loaded":{"preset":"night.first","seed":1987,"ticks":1200,"frames":601}}; the head: {"mesh":"head","headMeshesUnderTheMount":1,"skinned":false,"shapes":68,"points":7439,"holdsJawOpen":true,"material":"MeshStandardMaterial"}
+  the instant's rule: the action "laugh" (50 frames); the instant {"f":46,"tick":92,"action":"laugh","variant":1,"lineId":"C6.21","jaw":0.35537}; jawOpen over the rule's frames {"least":0,"greatest":0.35537,"framesAtTheGreatest":1,"firstFrameOfThePool":2,"lastFrameOfThePool":51}
+  the cell: {"key":"c3_seat_l20","eye":[-0.1471,1.2,1.0355],"fovDegrees":70,"plain":"/dev/shm/mi/b6537/draw/c3_seat_l20.png","plainSha256":"f36f01080fceefe5af195debb90a0900b9cbecc124afbbbb48a9050306e35e00","paints":{"sheet":{"file":"/dev/shm/mi/b6537/draw/c3_seat_l20.sheet.png","sha256":"ef45c9dae44226d84b709c21ec6dd5b410327ae0d438ee92f80de9d0920ece0c","triangles":19},"seam":{"file":"/dev/shm/mi/b6537/draw/c3_seat_l20.seam.png","sha256":"f36f01080fceefe5af195debb90a0900b9cbecc124afbbbb48a9050306e35e00","triangles":26},"lining":{"file":"/dev/shm/mi/b6537/draw/c3_seat_l20.lining.png","sha256":"ff3081679ac53bb79bbfd7b1f9a728675aa9953d884976689668918e88936c55","triangles":804}},"weightsAfterThePlain":{"eyeBlinkLeft":0.1374,"eyeLookOutLeft":0.7031,"eyeLookUpLeft":0.1559,"eyeSquintLeft":0.5674,"eyeBlinkRight":0.1374,"eyeLookInRight":0.63,"eyeLookUpRight":0.1559,"eyeSquintRight":0.5674,"jawOpen":0.3554,"mouthSmileLeft":1,"mouthSmileRight":1,"mouthStretchLeft":0.45,"mouthStretchRight":0.45,"mouthLowerDownLeft":0.1974,"mouthLowerDownRight":0.1974,"mouthUpperUpLeft":0.1382,"mouthUpperUpRight":0.1382,"browInnerUp":0.9,"cheekSquintLeft":0.4977,"cheekSquintRight":0.4977,"noseSneerLeft":0.11,"noseSneerRight":0.11},"weightsAfterTheLastPaintTheSame":true}
+  head asks 1; sound asks 38, with the tip's bytes 38; the page's notes (0): []
+the print: /dev/shm/mi/b6537/draw/print.json

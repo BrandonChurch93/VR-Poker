@@ -1,0 +1,157 @@
+#!/usr/bin/env node
+// tracedraw_b6537.mjs (B6537 (4), (5); WORDS_b6537.md pushed first at 809f943a4): a scratch copy of sheetdraw_b6374.mjs. ONE page, rough, ONE cell
+// (c3_seat_l20). Changed against b6374's drawer, each named in the words: the scan asks frames 0 to --last (52); frame 0 is timed first and a line
+// printed every 25 frames, and the drawer stops itself if the first frame's time forecasts over 900 s; the instant must be --wantframe, --wanttick,
+// --wantjaw or nothing is drawn; four stills (plain, SHEET, SEAM, LINING), each b6374's own flat paint with the triangles of --sets (LINING: every
+// triangle wholly of part 5); after the plain still the page PRINTS (sets nothing): any camera it holds, each draw under the head's mount with its
+// matrixWorld, the head's weights to 9 digits, and for the rows of --sets the page's own place in the room and its px through an eye MADE from
+// setCamera's arguments with the page's own matrix class (as the second mouth's builder's probe, his commit 49992fb1). Captions are looked for.
+// Lays nothing; writes in --out alone.
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { openPage, pngOf } from "../../tools/lib/page.mjs";
+
+const argv = process.argv.slice(2);
+const flag = (n, d = null) => { const i = argv.indexOf(`--${n}`); return i >= 0 && argv[i + 1] ? argv[i + 1] : d; };
+for (const n of ["preset", "line", "head", "tipmap", "rootpublic", "sound", "out", "sets"]) if (!flag(n)) { console.error(`usage: --${n} is wanted`); process.exit(2); }
+const PRESET = flag("preset"), LINE = flag("line"), LAST = Number(flag("last", "52")), OUT = resolve(flag("out")), ROOTPUBLIC = resolve(flag("rootpublic")), SOUND = resolve(flag("sound")), SIZE = 1080;
+const WANT = { f: Number(flag("wantframe", "46")), tick: Number(flag("wanttick", "92")), jaw: Number(flag("wantjaw", "0.35537")) }, LIMIT = 900;
+mkdirSync(OUT, { recursive: true });
+const MAN = "Vince", TIER = "rough", SEAT = [0, 1.2, 0.9];
+const SETS = JSON.parse(readFileSync(resolve(flag("sets")), "utf8"));
+const sha256 = (b) => createHash("sha256").update(b).digest("hex");
+const blobName = (b) => createHash("sha1").update(Buffer.concat([Buffer.from(`blob ${b.length}\0`), b])).digest("hex");
+const tipMap = Object.fromEntries(readFileSync(flag("tipmap"), "utf8").split("\n").filter(Boolean).map((l) => { const [blob, ...p] = l.trim().split(/\s+/); return [p.join(" "), blob]; }));
+const HEAD = readFileSync(resolve(flag("head")));
+const rec = { asked: { preset: PRESET, line: LINE, lastFrameAsked: LAST, want: WANT, man: MAN, tier: TIER, seed: 1987, width: SIZE, height: SIZE, seatEye: SEAT, headGiven: { file: resolve(flag("head")), bytes: HEAD.length, sha256: sha256(HEAD) }, setsGlbSha256: SETS.glbSha256 }, cells: [] };
+const notes = [], sound = [], heads = []; const t0 = Date.now(); let code = 0, opened = null; const el = () => ((Date.now() - t0) / 1000).toFixed(1);
+try {
+  if (SETS.glbSha256 !== rec.asked.headGiven.sha256) throw new Error("the sets were not summed from the head given");
+  opened = await openPage({ width: SIZE, height: SIZE, tier: TIER, seed: 1987, query: { preset: PRESET } });
+  console.log(`[${el()} s] the page is open`);
+  const page = opened.page;
+  page.on("console", (m) => { if (m.type() === "warning" || m.type() === "error") notes.push(`${m.type()}: ${m.text().slice(0, 300)}`); });
+  await page.route("**/audio/*/voice/*.json", (route) => {
+    const path = new URL(route.request().url()).pathname, want = tipMap[`public${path}`] ?? null;
+    for (const [dir, from] of [[SOUND, "shared memory (read from the tip by git show)"], [ROOTPUBLIC, "the root clone's file"]]) { const file = `${dir}${path}`;
+      if (want && existsSync(file)) { const b = readFileSync(file); if (blobName(b) === want) { sound.push({ path, answered: `the tip's bytes, from ${from}` }); return route.fulfill({ status: 200, contentType: "application/json", body: b }); } } }
+    sound.push({ path, answered: "the page's own server" }); return route.continue();
+  });
+  await page.route("**/vince-head.rough.glb*", (route) => { heads.push(new URL(route.request().url()).pathname); return route.fulfill({ status: 200, contentType: "model/gltf-binary", body: HEAD }); });
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => Boolean(window.vrPoker && window.vrPoker.ready), null, { timeout: 600000 });
+  await page.evaluate(() => window.vrPoker.ready);
+  console.log(`[${el()} s] the page is ready`);
+  rec.take = await page.evaluate(async ({ preset, line }) => { const t = await window.vrPoker.makeTake({ preset, line }); const l = await window.vrPoker.loadTake(t.text); return { sha256: t.sha256, ticks: t.ticks, loaded: l }; }, { preset: PRESET, line: LINE });
+  rec.head = await page.evaluate(() => {
+    let root = window.vrPokerWorld?.lights?.group; if (!root) return { error: "the page holds no vrPokerWorld.lights.group" };
+    while (root.parent) root = root.parent;
+    const mount = root.getObjectByName("vince_head_mount"); if (!mount) return { error: "no vince_head_mount in the scene" };
+    let head = null, n = 0; mount.traverse((o) => { if (o.isMesh && o.morphTargetDictionary && Object.keys(o.morphTargetDictionary).length > 20) { head = o; n += 1; } });
+    if (!head) return { error: "no head mesh with shapes under vince_head_mount" };
+    window.__b6537 = { head, root, mount };
+    return { mesh: head.name, headMeshesUnderTheMount: n, skinned: Boolean(head.isSkinnedMesh), shapes: Object.keys(head.morphTargetDictionary).length, points: head.geometry.attributes.position.count, holdsJawOpen: "jawOpen" in head.morphTargetDictionary, material: (Array.isArray(head.material) ? head.material[0] : head.material).type };
+  });
+  if (rec.head.error) throw new Error(`the head: ${rec.head.error}`);
+  if (!rec.head.holdsJawOpen) throw new Error("the page's head holds no shape jawOpen");
+  if (rec.head.points !== SETS.rows) throw new Error(`the page's head holds ${rec.head.points} points, the file ${SETS.rows}`);
+  // the instant, by b6374's rule; frame 0 timed first, a line every 25 frames
+  const scan = [];
+  for (let f = 0; f <= LAST; f++) { const tf = Date.now();
+    scan.push(await page.evaluate(async ({ f, man }) => { await window.vrPoker.frame(f); const w = window.vrPoker.state(), m = w.men?.[man], h = window.__b6537.head;
+      return { f, tick: w.tick, action: m?.action ?? null, variant: m?.variant ?? null, lineId: m?.lineId ?? null, jaw: Number(h.morphTargetInfluences[h.morphTargetDictionary.jawOpen].toFixed(5)) }; }, { f, man: MAN }));
+    const dt = (Date.now() - tf) / 1000;
+    if (f === 0) { const fc = (Date.now() - t0) / 1000 + dt * LAST; rec.firstFrame = { seconds: dt, forecastSeconds: Number(fc.toFixed(1)), limit: LIMIT };
+      console.log(`[${el()} s] frame 0 timed first: ${dt.toFixed(2)} s; the run forecast by it ${fc.toFixed(0)} s (so far + ${LAST} frames at that time; the stills not counted); the limit ${LIMIT} s`);
+      if (fc > LIMIT) throw new Error(`the first frame's time forecasts ${fc.toFixed(0)} s, over ${LIMIT}; nothing is drawn`); }
+    else if (f % 25 === 0 || f === LAST) console.log(`[${el()} s] frame ${f} of ${LAST}: ${dt.toFixed(2)} s; ${JSON.stringify(scan[f])}`);
+  }
+  rec.scan = scan;
+  const laugh = scan.filter((s) => s.action === "laugh"), said = scan.filter((s) => s.lineId === LINE), pool = laugh.length ? laugh : said;
+  rec.instantRule = laugh.length ? `the action "laugh" (${laugh.length} frames)` : said.length ? `no frame with the action "laugh"; the line ${LINE} (${said.length} frames)` : null;
+  if (!pool.length) throw new Error(`the page gives ${MAN} neither the action "laugh" nor the line ${LINE} in frames 0 to ${LAST}; nothing is drawn`);
+  const best = pool.reduce((a, s) => (s.jaw > a.jaw ? s : a), pool[0]); rec.instant = best;
+  rec.jawOfThePool = { least: Math.min(...pool.map((s) => s.jaw)), greatest: best.jaw, framesAtTheGreatest: pool.filter((s) => s.jaw === best.jaw).length, firstFrameOfThePool: pool[0].f, lastFrameOfThePool: pool[pool.length - 1].f };
+  console.log(`[${el()} s] the instant ${JSON.stringify(best)}; wanted ${JSON.stringify(WANT)}`);
+  if (best.f !== WANT.f || best.tick !== WANT.tick || best.jaw !== WANT.jaw) throw new Error(`the instant is not the one wanted (rt2); nothing is drawn`);
+  rec.frame = await page.evaluate((f) => window.vrPoker.frame(f), best.f);
+  // the paints (hidden) and the aim
+  rec.setup = await page.evaluate(({ sets }) => {
+    const { head, root } = window.__b6537, g = head.geometry, key = Object.keys(g.attributes).find((k) => /^_?part$/i.test(k)); if (!key) return { error: "the page keeps no part attribute" };
+    const pa = g.attributes[key], pos = g.attributes.position, idx = g.index; if (!idx) return { error: "the page's head has no index" };
+    const part = new Int32Array(pa.count); for (let i = 0; i < pa.count; i++) part[i] = Math.round(pa.getX(i));
+    const seeds = {}; for (const [t, rows] of Object.entries(sets.seeds)) { const mine = [0, 1, 2].map((k) => idx.getX(3 * Number(t) + k)); seeds[t] = { page: mine, file: rows, same: JSON.stringify(mine) === JSON.stringify(rows) }; }
+    if (!Object.values(seeds).every((s) => s.same)) return { error: `the page's triangles are not the file's: ${JSON.stringify(seeds)}` };
+    const lining = []; for (let t = 0; t + 2 < idx.count; t += 3) { const a = idx.getX(t), b = idx.getX(t + 1), c = idx.getX(t + 2); if (part[a] === 5 && part[b] === 5 && part[c] === 5) lining.push(a, b, c); }
+    const tri = { sheet: sets.sheet, seam: sets.seam, lining };
+    let Basic = null; root.traverse((o) => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; for (const m of ms) if (m && m.isMeshBasicMaterial && !Basic) Basic = m.constructor; });
+    if (!Basic) return { error: "the page's scene holds no MeshBasicMaterial to take the class from" };
+    const hm = Array.isArray(head.material) ? head.material[0] : head.material, over = {};
+    for (const k of Object.keys(tri)) {
+      const mat = new Basic({ color: 0x00ff00 }); mat.toneMapped = false; mat.fog = false; mat.side = hm.side; mat.polygonOffset = false;
+      const geo = new g.constructor(); for (const [n, a] of Object.entries(g.attributes)) geo.setAttribute(n, a);
+      geo.morphAttributes = g.morphAttributes; geo.morphTargetsRelative = g.morphTargetsRelative; geo.setIndex(tri[k]);
+      const o = new head.constructor(geo, mat); o.name = `b6537_${k}_flat`; o.morphTargetInfluences = head.morphTargetInfluences; o.morphTargetDictionary = head.morphTargetDictionary;
+      o.renderOrder = head.renderOrder + 1; o.frustumCulled = false; if (head.isSkinnedMesh) o.bind(head.skeleton, head.bindMatrix); o.visible = false; head.add(o); over[k] = o; }
+    window.__b6537.over = over;
+    let sx = 0, sy = 0, sz = 0, n = 0; for (let i = 0; i < pos.count; i++) if (part[i] === 1 || part[i] === 2) { sx += pos.getX(i); sy += pos.getY(i); sz += pos.getZ(i); n += 1; }
+    if (!n) return { error: "no row of part 1 or 2" };
+    head.updateWorldMatrix(true, false);
+    const V3 = head.position.constructor, mid = [sx / n, sy / n, sz / n], v = (x, y, z) => head.localToWorld(new V3(x, y, z));
+    const aim = v(mid[0], mid[1], mid[2]);
+    const r4 = (q) => [q.x, q.y, q.z].map((x) => Number(x.toFixed(4)));
+    return { partsFrom: `the page's own attribute ${key}`, seeds, painted: Object.fromEntries(Object.entries(tri).map(([k, t]) => [k, t.length / 3])), headSide: hm.side, depthTest: true, aim: r4(aim), aimTo9: [aim.x, aim.y, aim.z].map((x) => Number(x.toPrecision(9))) };
+  }, { sets: SETS });
+  if (rec.setup.error) throw new Error(`the setup failed: ${rec.setup.error}`);
+  console.log(`[${el()} s] the paints: ${JSON.stringify(rec.setup)}`);
+  const still = (eye, fov, part) => page.evaluate(({ eye, aim, fov, part }) => { const k = window.__b6537; for (const o of Object.values(k.over)) o.visible = false; if (part && k.over[part]) k.over[part].visible = true;
+    window.vrPoker.setCamera(eye, aim, fov); const url = window.vrPoker.still("eyes"); for (const o of Object.values(k.over)) o.visible = false; return url; }, { eye, aim: rec.setup.aim, fov, part });
+  const readHead = () => page.evaluate(() => { const h = window.__b6537.head, w = {}; for (const [k, i] of Object.entries(h.morphTargetDictionary)) { const v = h.morphTargetInfluences[i]; if (Math.abs(v) > 1e-6) w[k] = Number(v.toFixed(4)); } return w; });
+  const A = rec.setup.aim, add = (p, q, k) => p.map((x, i) => Number((x + k * q[i]).toFixed(4))), nrm = (p) => { const l = Math.hypot(...p); return p.map((x) => x / l); };
+  const f = nrm(A.map((x, i) => x - SEAT[i])), r = nrm([-f[2], 0, f[0]]);
+  const C = { key: "c3_seat_l20", eye: add(SEAT, r, -0.2), fov: 70 }; rec.eye = C.eye;
+  const base = `${OUT}/${C.key}`, ts = Date.now(), a = pngOf(await still(C.eye, C.fov, 0)); writeFileSync(`${base}.png`, a); const wa = await readHead();
+  console.log(`[${el()} s] the plain still: ${((Date.now() - ts) / 1000).toFixed(2)} s; sha256 ${sha256(a).slice(0, 16)}; the eye ${JSON.stringify(C.eye)}`);
+  // the probe: after the plain still, the eye already set; it reads and prints, sets nothing
+  rec.probe = await page.evaluate(({ rows, eye, aim, fov, size }) => {
+    const { head, root, mount } = window.__b6537, p9 = (q) => Number(Number(q).toPrecision(9)), out = { cameras: [], draws: [], points: [] };
+    const seen = new Set(), note = (o, where) => { if (o && typeof o === "object" && o.isCamera && !seen.has(o)) { seen.add(o); o.updateMatrixWorld?.(true); out.cameras.push({ where, type: o.type, fov: o.fov, aspect: o.aspect, near: o.near, far: o.far, projectionMatrix: Array.from(o.projectionMatrix.elements).map(p9), matrixWorld: Array.from(o.matrixWorld.elements).map(p9) }); } };
+    root.traverse((o) => note(o, `under the root (${o.name || o.type})`));
+    for (const [nm, src] of [["window.vrPoker", window.vrPoker], ["window.vrPokerWorld", window.vrPokerWorld]]) { if (!src) continue;
+      for (const k of Object.keys(src)) { let v = null; try { v = src[k]; } catch { v = null; } note(v, `${nm}.${k}`);
+        if (v && typeof v === "object" && !v.isObject3D) for (const k2 of Object.keys(v).slice(0, 60)) { let v2 = null; try { v2 = v[k2]; } catch { v2 = null; } note(v2, `${nm}.${k}.${k2}`); } } }
+    out.hooks = { vrPoker: Object.keys(window.vrPoker || {}), vrPokerWorld: Object.keys(window.vrPokerWorld || {}), window: Object.keys(window).filter((k) => /three|world|poker|camera|caption/i.test(k)) };
+    const M4 = head.matrixWorld.constructor, V3 = head.position.constructor, e = new V3(eye[0], eye[1], eye[2]), t = new V3(aim[0], aim[1], aim[2]);
+    const mw = new M4().lookAt(e, t, new V3(0, 1, 0)).setPosition(e), mwi = mw.clone().invert(), near = 0.05, far = 100, top = near * Math.tan((fov * Math.PI) / 360), pm = new M4().makePerspective(-top, top, top, -top, near, far);
+    out.made = { how: "MADE from setCamera's arguments with the page's own matrix class (lookAt, up 0 1 0; makePerspective, aspect 1, near 0.05, far 100)", eye, aim, fov, size, projectionMatrix: Array.from(pm.elements).map(p9), matrixWorld: Array.from(mw.elements).map(p9) };
+    mount.traverse((o) => { if (!o.isMesh) return; o.updateWorldMatrix(true, false); const d = o.morphTargetDictionary, inf = o.morphTargetInfluences ?? [];
+      out.draws.push({ name: o.name, under: o.parent?.name ?? null, points: o.geometry.attributes.position.count, bones: o.isSkinnedMesh ? o.skeleton.bones.length : 0, relative: Boolean(o.geometry.morphTargetsRelative), shapes: d ? Object.keys(d).length : 0, visible: o.visible,
+        weights: d ? Object.fromEntries(Object.entries(d).filter(([, i]) => inf[i]).map(([k, i]) => [k, p9(inf[i])])) : {}, matrixWorld: Array.from(o.matrixWorld.elements).map(p9) }); });
+    const g = head.geometry, mp = g.morphAttributes?.position, inf = head.morphTargetInfluences, v = new V3(), d = new V3(), b = new V3();
+    for (const i of rows) { v.fromBufferAttribute(g.attributes.position, i); b.copy(v);
+      if (mp && inf) for (let k = 0; k < mp.length; k++) { const w = inf[k]; if (!w) continue; d.fromBufferAttribute(mp[k], i); if (!g.morphTargetsRelative) d.sub(b); v.addScaledVector(d, w); }
+      v.applyMatrix4(head.matrixWorld); const room = [p9(v.x), p9(v.y), p9(v.z)]; v.applyMatrix4(mwi).applyMatrix4(pm);
+      out.points.push({ row: i, room, px: [Number((((v.x + 1) * size) / 2).toFixed(4)), Number((((1 - v.y) * size) / 2).toFixed(4))], depth: Number(v.z.toFixed(7)) }); }
+    const cap = []; for (const n of document.querySelectorAll("*")) { const id = `${n.id || ""} ${typeof n.className === "string" ? n.className : ""}`; if (/caption|subtitle/i.test(id)) cap.push({ tag: n.tagName, id: id.trim().slice(0, 60), text: (n.textContent || "").slice(0, 80), display: getComputedStyle(n).display }); }
+    out.captions = { elementsNamedCaptionOrSubtitle: cap.slice(0, 8), count: cap.length, canvases: document.querySelectorAll("canvas").length, stateTalk: JSON.stringify(window.vrPoker.state().talk ?? null).slice(0, 400) };
+    return out;
+  }, { rows: SETS.probeRows, eye: C.eye, aim: rec.setup.aim, fov: C.fov, size: SIZE });
+  writeFileSync(`${OUT}/probe.json`, JSON.stringify(rec.probe, null, 1) + "\n");
+  console.log(`[${el()} s] the probe: cameras found ${rec.probe.cameras.length}; draws ${rec.probe.draws.length}; points ${rec.probe.points.length}; captions ${JSON.stringify(rec.probe.captions)}`);
+  const paints = {};
+  for (const k of ["sheet", "seam", "lining"]) { const b = pngOf(await still(C.eye, C.fov, k)); writeFileSync(`${base}.${k}.png`, b); paints[k] = { file: `${base}.${k}.png`, sha256: sha256(b), triangles: rec.setup.painted[k] }; console.log(`[${el()} s] the ${k} still: sha256 ${sha256(b).slice(0, 16)}`); }
+  const wb = await readHead();
+  rec.cells.push({ key: C.key, eye: C.eye, fovDegrees: C.fov, plain: `${base}.png`, plainSha256: sha256(a), paints, weightsAfterThePlain: wa, weightsAfterTheLastPaintTheSame: JSON.stringify(wa) === JSON.stringify(wb) });
+} catch (e) { code = 7; rec.error = String(e && e.stack ? e.stack : e).slice(0, 1500); }
+finally { if (opened) { try { await opened.close(); } catch (e) { rec.closeError = String(e).slice(0, 200); } } }
+rec.headAsks = heads; rec.sound = sound; rec.notes = notes; rec.seconds = Math.round((Date.now() - t0) / 1000);
+writeFileSync(`${OUT}/print.json`, JSON.stringify(rec, null, 1) + "\n");
+if (rec.error) console.log(`THE PAGE FAILED: ${rec.error}`);
+console.log(`== the trace drawer: ${rec.seconds} s; cells ${rec.cells.length}; the head given by route ${JSON.stringify(rec.asked.headGiven)}`);
+console.log(`  the take: ${JSON.stringify(rec.take)}; the head: ${JSON.stringify(rec.head)}`);
+console.log(`  the instant's rule: ${rec.instantRule}; the instant ${JSON.stringify(rec.instant)}; jawOpen over the rule's frames ${JSON.stringify(rec.jawOfThePool)}`);
+console.log(`  the cell: ${JSON.stringify(rec.cells[0] ?? null)}`);
+console.log(`  head asks ${heads.length}; sound asks ${sound.length}, with the tip's bytes ${sound.filter((s) => s.answered.startsWith("the tip's")).length}; the page's notes (${notes.length}): ${JSON.stringify(notes.slice(0, 6))}`);
+console.log(`the print: ${OUT}/print.json`);
+process.exit(code);
