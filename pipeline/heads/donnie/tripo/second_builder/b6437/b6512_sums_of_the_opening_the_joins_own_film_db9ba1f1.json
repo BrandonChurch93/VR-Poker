@@ -1,0 +1,189 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/sums_of_an_opening_as_a_loop_record.py",
+ "firstLine": "SUMS OF A READ OF A FITTED FILE: they call nothing MET. Straight from the front; not what a seat draws.",
+ "record": "open.pfilm.json",
+ "head": {
+  "file": "donnie-head.film.glb",
+  "sha256": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c"
+ },
+ "loopsPoints": 81,
+ "loopIsOneSimpleRing": true,
+ "arcsPoints": [
+  44,
+  39
+ ],
+ "upperRowsShapes": [
+  "mouthSmileLeft",
+  "mouthSmileRight"
+ ],
+ "faces": {
+  "the test's laugh": {
+   "upperRowsXFromTo": [
+    -40.0,
+    39.6
+   ],
+   "sides": {
+    "plusX": {
+     "cornerAtRestMm": [
+      37.4,
+      -91.0,
+      16.6
+     ],
+     "cornerAtThatFaceMm": [
+      49.7,
+      -80.6,
+      -0.3
+     ],
+     "carriedOutMm": 12.3,
+     "cornerOutsideRowsEndMm": 10.1,
+     "openingMm": {
+      "1 mm inward": 5.83,
+      "2 mm inward": 7.5,
+      "3 mm inward": 9.04,
+      "4 mm inward": 11.2,
+      "6 mm inward": 12.4,
+      "8 mm inward": 15.01
+     },
+     "rowsPointsAtThatX": {
+      "1 mm inward": 0,
+      "2 mm inward": 0,
+      "3 mm inward": 0,
+      "4 mm inward": 0,
+      "6 mm inward": 0,
+      "8 mm inward": 0
+     },
+     "least": 5.83,
+     "stepsUnder0": 0,
+     "stepsWithNoHeight": 0,
+     "mmPerMmInward": 1.31
+    },
+    "minusX": {
+     "cornerAtRestMm": [
+      -36.5,
+      -91.2,
+      17.3
+     ],
+     "cornerAtThatFaceMm": [
+      -49.9,
+      -82.5,
+      0.3
+     ],
+     "carriedOutMm": 13.4,
+     "cornerOutsideRowsEndMm": 9.9,
+     "openingMm": {
+      "1 mm inward": 3.26,
+      "2 mm inward": 4.64,
+      "3 mm inward": 6.83,
+      "4 mm inward": 8.32,
+      "6 mm inward": 10.55,
+      "8 mm inward": 12.65
+     },
+     "rowsPointsAtThatX": {
+      "1 mm inward": 0,
+      "2 mm inward": 0,
+      "3 mm inward": 0,
+      "4 mm inward": 0,
+      "6 mm inward": 0,
+      "8 mm inward": 0
+     },
+     "least": 3.26,
+     "stepsUnder0": 0,
+     "stepsWithNoHeight": 0,
+     "mmPerMmInward": 1.34
+    }
+   },
+   "plusXLessMinusX": {
+    "1 mm inward": 2.57,
+    "2 mm inward": 2.86,
+    "3 mm inward": 2.21,
+    "4 mm inward": 2.88,
+    "6 mm inward": 1.85,
+    "8 mm inward": 2.36
+   }
+  },
+  "the laugh's peak": {
+   "upperRowsXFromTo": [
+    -40.0,
+    39.6
+   ],
+   "sides": {
+    "plusX": {
+     "cornerAtRestMm": [
+      37.4,
+      -91.0,
+      16.6
+     ],
+     "cornerAtThatFaceMm": [
+      49.2,
+      -80.2,
+      -1.6
+     ],
+     "carriedOutMm": 11.8,
+     "cornerOutsideRowsEndMm": 9.6,
+     "openingMm": {
+      "1 mm inward": 8.96,
+      "2 mm inward": 11.19,
+      "3 mm inward": 13.19,
+      "4 mm inward": 15.83,
+      "6 mm inward": 17.38,
+      "8 mm inward": 20.32
+     },
+     "rowsPointsAtThatX": {
+      "1 mm inward": 0,
+      "2 mm inward": 0,
+      "3 mm inward": 0,
+      "4 mm inward": 0,
+      "6 mm inward": 0,
+      "8 mm inward": 0
+     },
+     "least": 8.96,
+     "stepsUnder0": 0,
+     "stepsWithNoHeight": 0,
+     "mmPerMmInward": 1.62
+    },
+    "minusX": {
+     "cornerAtRestMm": [
+      -36.5,
+      -91.2,
+      17.3
+     ],
+     "cornerAtThatFaceMm": [
+      -49.4,
+      -82.2,
+      -1.1
+     ],
+     "carriedOutMm": 12.9,
+     "cornerOutsideRowsEndMm": 9.4,
+     "openingMm": {
+      "1 mm inward": 6.8,
+      "2 mm inward": 8.92,
+      "3 mm inward": 11.22,
+      "4 mm inward": 13.32,
+      "6 mm inward": 15.6,
+      "8 mm inward": 18.25
+     },
+     "rowsPointsAtThatX": {
+      "1 mm inward": 0,
+      "2 mm inward": 0,
+      "3 mm inward": 0,
+      "4 mm inward": 0,
+      "6 mm inward": 0,
+      "8 mm inward": 0
+     },
+     "least": 6.8,
+     "stepsUnder0": 0,
+     "stepsWithNoHeight": 0,
+     "mmPerMmInward": 1.64
+    }
+   },
+   "plusXLessMinusX": {
+    "1 mm inward": 2.16,
+    "2 mm inward": 2.27,
+    "3 mm inward": 1.97,
+    "4 mm inward": 2.51,
+    "6 mm inward": 1.78,
+    "8 mm inward": 2.07
+   }
+  }
+ }
+}

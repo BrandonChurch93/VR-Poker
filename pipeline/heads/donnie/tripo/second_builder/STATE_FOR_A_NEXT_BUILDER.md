@@ -1800,3 +1800,11 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   laugh are about 9.5 mm tall within 2 to 3 mm of x. LESSON: after
   a chain of && with a heredoc, the next line runs even if the
   chain failed; check the parse line's output before the commit.
+- 2:41 PM MT Dec 11: the PLACED film db9ba1f1's opening read by file
+  (forecast P1 to P6 held): same corners and row's ends as
+  2da45963, but 2.4 to 5.2 mm MORE open beside the corners. The
+  placed film is the join's fit of e5d84f06 (Dec 7); five later
+  commits of the film head file are not in it (two before
+  second_builder began, three after). So no film number of mine on
+  2da45963 or on the film at bcbbbe7c is of the placed film.
+  Next: mail B6512 (due 3:05 PM); then hold to the lead's word.

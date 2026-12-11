@@ -294,3 +294,60 @@ of them in the laugh (jawOpen, the mouthLowerDown pair).
   7.49) by 1 mm or more on at least one side.
 - P6. The ring's farthest point at the test's laugh is not the
   rest corner on either side, and under 1.5 mm farther out.
+
+### Read (2:41 PM MT, after 222be3738): MEASURED by file, film, FITTED
+
+The join's own film db9ba1f1, the PLACED film. Not read against
+his records. Records: b6437/b6512_opening_as_a_loop_by_the_corners_
+the_joins_own_film_db9ba1f1.json, b6437/b6512_sums_of_the_opening_
+the_joins_own_film_db9ba1f1.json, b6437/b6512_ring_points_by_the_
+carried_corners_the_joins_own_film_db9ba1f1.json. Head-on in the
+head's own frame; not what a seat draws. It calls nothing MET.
+
+Forecast: P1 to P6 all HELD (81 points, the same two rest corners;
+49.7 and -49.9; 10.1 and 9.9; 0 steps under 0; 3.15 and 5.16 mm
+apart at 8 mm inward; farthest 0.98 and 0.24 mm out, not the rest
+corner).
+
+| Cell, the test's laugh | placed film db9ba1f1 +x | -x | fit of this folder's film 2da45963 +x | -x |
+|---|---|---|---|---|
+| corner at the laugh, x and y mm | 49.7, -80.6 | -49.9, -82.5 | 49.7, -80.6 | -49.9, -82.5 |
+| corner outside the row's end, mm | 10.1 | 9.9 | 10.1 | 9.9 |
+| opening 1 mm inward, mm | 5.83 | 3.26 | 3.39 | 0.26 |
+| 2 mm inward | 7.50 | 4.64 | 4.30 | 1.06 |
+| 3 mm inward | 9.04 | 6.83 | 5.23 | 2.38 |
+| 4 mm inward | 11.20 | 8.32 | 7.66 | 3.50 |
+| 6 mm inward | 12.40 | 10.55 | 9.10 | 6.45 |
+| 8 mm inward | 15.01 | 12.65 | 11.86 | 7.49 |
+| mm for each mm inward (8 against 1) | 1.31 | 1.34 | 1.21 | 1.03 |
+
+At the laugh's peak the placed film reads 8.96 to 20.32 (+x) and
+6.80 to 18.25 (-x); 1.62 and 1.64 mm for each mm.
+
+What the cells say, no more:
+- The carried corners and the row's ends are the same on the two
+  films; the opening beside the corners is not. The placed film
+  stands 2.44 and 3.00 mm MORE open 1 mm inward and 3.15 and 5.16
+  mm more open 8 mm inward (my sums by python3).
+- So every film number of mine on the opening that is of 2da45963
+  or of the film at bcbbbe7c (the B6492 paper, (c)) is NOT of the
+  placed film.
+
+Why the two films part, STATED from git log of this folder's film
+head file (six commits listed, each file's sha256 by sha256sum of
+the commit's own blob; not read against his notes beyond NOT_MET.md
+403): the placed film is the join's fit of e5d84f06 (675c7a583,
+Dec 7; NOT_MET.md 403, STATED there by the second mouth's builder).
+Five commits changed the file after it: e4ee031d (3e1e7bad7, the
+mouth corners' moves at the widest speech) and c79d6710
+(6027d941a, the lining's band over the tooth tops), both before
+second_builder was begun; then 96e49972, 33b25fd1 and ecafd11e
+(52097c355, 92beef09e, 47ee8bddd: the upper lip's under side, its
+front, its edge toward the corners at the laugh), in the second
+builder's time. Which commit moved which of the four shapes: NOT
+READ. That the join's own film is not the fit of this folder's
+film is on my paper since Dec 10 (NOT_MET.md 5133) and is the
+gate's row mouth.bytes, red by record.
+
+Forecast cells of this paper in all, by python3: A 4, B 7, R 4,
+P 6 = 21; not held 4 (B6 on -x, R1 on +x, R2, R3).
