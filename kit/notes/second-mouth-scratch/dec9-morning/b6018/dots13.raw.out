@@ -1,0 +1,47 @@
+tick 40: box x 428 to 693, y 305 to 465; triangles of the piece, of both parts and of the teeth, facing or not: 851; dots drawn 6
+      rounded: 0 of the 851 triangles have no area on the grid, 413 turn from the eye; skin planes of no area 0
+   samples as written: plain skin px in the box 41179; foretold 0 px; of the 6 dots foretold 0, not foretold 6; foretold where no dot was drawn 0
+      dots not foretold: 503,400 504,404 505,409 506,413 507,418 508,422
+      rounded: 0 of the 851 triangles have no area on the grid, 413 turn from the eye; skin planes of no area 0
+   samples y turned over: plain skin px in the box 41179; foretold 6 px; of the 6 dots foretold 6, not foretold 0; foretold where no dot was drawn 0
+      dot 503,400 foretold: teeth_lower triangle 225 (teeth_lower) at sample 0.875 0.625, 40.1 mm behind the skin there; the dot's needed colour points to teeth_lower: the same
+      dot 504,404 foretold: teeth_lower triangle 224 (teeth_lower) at sample 0.625 0.125, 37.6 mm behind the skin there; the dot's needed colour points to teeth_lower: the same
+      dot 505,409 foretold: teeth_lower triangle 225 (teeth_lower) at sample 0.875 0.625, 42.3 mm behind the skin there; the dot's needed colour points to teeth_lower: the same
+      dot 506,413 foretold: teeth_lower triangle 224 (teeth_lower) at sample 0.625 0.125, 38.1 mm behind the skin there; the dot's needed colour points to teeth_lower: the same
+      dot 507,418 foretold: teeth_lower triangle 225 (teeth_lower) at sample 0.875 0.625, 43.7 mm behind the skin there; the dot's needed colour points to teeth_lower: the same
+      dot 508,422 foretold: teeth_lower triangle 224 (teeth_lower) at sample 0.625 0.125, 37.4 mm behind the skin there; the dot's needed colour points to teeth_lower: the same
+tick 71: box x 430 to 722, y 298 to 464; triangles of the piece, of both parts and of the teeth, facing or not: 851; dots drawn 1
+      rounded: 1 of the 851 triangles have no area on the grid, 407 turn from the eye; skin planes of no area 0
+   samples as written: plain skin px in the box 42368; foretold 8 px; of the 1 dots foretold 0, not foretold 1; foretold where no dot was drawn 8
+      dots not foretold: 448,358
+      foretold where no dot was drawn (the first 24): 440,368 by head 11817 (part 5); 443,365 by head 11812 (part 5); 447,355 by head 11810 (part 5); 448,354 by head 11810 (part 5); 452,349 by head 11810 (part 5); 453,348 by head 11810 (part 5); 455,376 by head 11817 (part 5); 457,377 by head 11817 (part 5)
+      rounded: 1 of the 851 triangles have no area on the grid, 407 turn from the eye; skin planes of no area 0
+   samples y turned over: plain skin px in the box 42365; foretold 4 px; of the 1 dots foretold 1, not foretold 0; foretold where no dot was drawn 3
+      dot 448,358 foretold: head triangle 11812 (part 5) at sample 0.875 0.625, 5.2 mm behind the skin there; the dot's needed colour points to part 5: the same
+      foretold where no dot was drawn (the first 24): 446,356 by head 11810 (part 5); 447,355 by head 11810 (part 5); 451,350 by head 11810 (part 5)
+tick 100: box x 428 to 724, y 297 to 461; triangles of the piece, of both parts and of the teeth, facing or not: 851; dots drawn 4
+      rounded: 0 of the 851 triangles have no area on the grid, 396 turn from the eye; skin planes of no area 0
+   samples as written: plain skin px in the box 41537; foretold 7 px; of the 4 dots foretold 0, not foretold 4; foretold where no dot was drawn 7
+      dots not foretold: 618,424 502,454 511,455 520,456
+      foretold where no dot was drawn (the first 24): 443,352 by head 11810 (part 5); 445,355 by head 11811 (part 5); 445,356 by head 11812 (part 5); 535,458 by head 11739 (part 5); 615,428 by head 11590 (part 4); 705,357 by head 11836 (part 5); 706,355 by head 11837 (part 5)
+      rounded: 0 of the 851 triangles have no area on the grid, 396 turn from the eye; skin planes of no area 0
+   samples y turned over: plain skin px in the box 41542; foretold 8 px; of the 4 dots foretold 4, not foretold 0; foretold where no dot was drawn 4
+      dot 618,424 foretold: head triangle 11590 (part 4) at sample 0.125 0.375, 33.3 mm behind the skin there; the dot's needed colour points to part 4: the same
+      dot 502,454 foretold: head triangle 11739 (part 5) at sample 0.875 0.625, 7.5 mm behind the skin there; the dot's needed colour points to part 5: the same
+      dot 511,455 foretold: head triangle 11739 (part 5) at sample 0.875 0.625, 12.1 mm behind the skin there; the dot's needed colour points to part 5: the same
+      dot 520,456 foretold: head triangle 11739 (part 5) at sample 0.875 0.625, 17.0 mm behind the skin there; the dot's needed colour points to part 5: the same
+      foretold where no dot was drawn (the first 24): 442,353 by head 11810 (part 5); 445,356 by head 11812 (part 5); 705,357 by head 11837 (part 5); 706,355 by head 11837 (part 5)
+tick 125: box x 444 to 712, y 302 to 459; triangles of the piece, of both parts and of the teeth, facing or not: 851; dots drawn 2
+      rounded: 0 of the 851 triangles have no area on the grid, 421 turn from the eye; skin planes of no area 0
+   samples as written: plain skin px in the box 42201; foretold 6 px; of the 2 dots foretold 1, not foretold 1; foretold where no dot was drawn 5
+      dot 690,365 foretold: head triangle 11837 (part 5) at sample 0.125 0.625, 3.4 mm behind the skin there; the dot's needed colour points to part 5: the same
+      dots not foretold: 617,419
+      foretold where no dot was drawn (the first 24): 605,389 by teeth_upper 38 (teeth_upper); 614,423 by head 11590 (part 4); 619,416 by head 11590 (part 4); 689,369 by head 11837 (part 5); 691,360 by head 11837 (part 5)
+      rounded: 0 of the 851 triangles have no area on the grid, 421 turn from the eye; skin planes of no area 0
+   samples y turned over: plain skin px in the box 42204; foretold 4 px; of the 2 dots foretold 2, not foretold 0; foretold where no dot was drawn 2
+      dot 690,365 foretold: head triangle 11837 (part 5) at sample 0.125 0.375, 3.8 mm behind the skin there; the dot's needed colour points to part 5: the same
+      dot 617,419 foretold: head triangle 11590 (part 4) at sample 0.125 0.375, 40.4 mm behind the skin there; the dot's needed colour points to part 4: the same
+      foretold where no dot was drawn (the first 24): 691,360 by head 11838 (part 5); 691,361 by head 11837 (part 5)
+== THE COUNTS
+samples as written: dots foretold 1 of 13 (with the colour pointed to 1); foretold where no dot was drawn 20 -> the bar (10 or more, 6 or fewer, each colour the same): NOT MET
+samples y turned over: dots foretold 13 of 13 (with the colour pointed to 13); foretold where no dot was drawn 9 -> the bar (10 or more, 6 or fewer, each colour the same): NOT MET

@@ -19,3 +19,12 @@ THE BAR, dots8's and dots9's, not moved: on one way of the samples 10 of the 13 
  This is the second read against that bar. If it is met I say that it was met on a second try, and by how much.
 TRUST before the run: dots9's three lines stand. (4) The source rounds in 32-bit numbers; I round in 64-bit: a corner that lies within
  0.002 of a half step may round the other way. (5) No road is called met on its number alone near a bar's edge (B6015 (5)).
+ADDED at 8:42:27 PM MT Dec 10, after dots13.raw (y turned over: 13 of 13 dots, each colour the same, 9 px foretold where no dot was drawn:
+ the bar NOT MET by 3 px; I do not call it held), before any number of this part (t2_dots14.py; a print, NO bar; the bar is not moved):
+ THE JOIN. My far-dots file keeps, for each tick, every px where the piece shows on the stills (the two stills differ by more than 8 in a
+ channel; fardots lines 15 and 301 to 305; /tmp/l17/far_keep/rough.pose.on.<tick>.json, key px). t2_dots14.py = t2_dots13.py with one
+ print added: (a) each px foretold where no dot was drawn is looked up in that list: IN it = the piece was drawn there and the far-dots
+ file counted the px under another clause than the dots (the opening's piece, clause (b), (c)); NOT in it = foretold and nothing drawn
+ over 8 in a channel; (b) the other way round: the list's px that the files call plain skin at all four samples, how many, and how many
+ of them the rule foretells; those not foretold are named.
+ TRUST: a sample in four of a colour near the skin's may differ by 8 or less and so stand in no list though drawn.
