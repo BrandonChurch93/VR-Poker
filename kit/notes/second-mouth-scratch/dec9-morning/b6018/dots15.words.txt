@@ -1,0 +1,14 @@
+Line 4, the far dots, rough: the same read on the old base's own file 695d329a, where the kept records, lists and file are one run's.
+Written at 8:45:13 PM MT Dec 10, before any number of it. No make, no draw, no bar moved. Nothing carried, placed or named. No road is named.
+WHY: Mail 362's miss. The join of dots13.out read the old base's lists against wr2's file. Here file and lists are of one run.
+THE READ: python3 t2_dots14.py (9c3a4be4, not changed) with ONE thing changed in its call, named: the file laid is /tmp/s113/base.rough.glb
+ (695d329a) in place of wr2's. The pose, the lists and the dots are the base's own records (/tmp/l17/far_keep). MEASURED before this:
+ the base's records name the same 13 dot px as wr2's run (python3 print of the records' key dots).
+THE BAR, dots8's, dots9's and dots13's, not moved: on one way of the samples 10 of the 13 dots or more foretold, no more than 6 px foretold
+ where no dot was drawn, each dot foretold with the colour its needed colour points to. Else it does not hold, and I say so.
+ This is the third read against that bar and the first on this file. I have seen dots13's numbers on a file that differs from this one
+ at one row of points (wr2's one change): this is no blind read, and I say so in its report.
+THE JOIN, a print with NO bar, as dots13.words.txt words it: (a) px foretold where no dot was drawn, in the still's list or not;
+ (b) the list's px my files call plain skin at all four samples, foretold or not, those not foretold named.
+TRUST before the run: the dots' needed colours are wr2's run's (the base's stills' colours were not kept): the colour clause is read
+ against another run's colours on the same px. dots13's other lines of trust stand.
