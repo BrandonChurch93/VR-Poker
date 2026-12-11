@@ -2256,3 +2256,15 @@ and 179 on ss in 73 of 167: the mouth's piece 4 108 and 109, piece
 What stays UNKNOWN: the dark line on a fitted film, and the band
 on either fitted tier (I found no record; I looked only for this
 one file's name).
+
+Set right (1:45 PM MT), wrong word 27, mine, the same miss a third
+time: I wrote three times today that whether the page draws by
+the points' colour is "not measured on the page". It is on the
+first builder's record for the fitted rough. STATED by his file
+line_px_on_the_join_painted_parts.json (fitted rough 6d6ee6fb,
+drawer gl, the laugh's peak; A FITTED READ, nothing MET): with the
+points' colour of the 244 points marked 3, 4 and 5 set to green,
+177 of the line's 178 dark px change by more than 8 in a channel,
+in 72 of 72 columns; 1 px does not. My count by file of those
+marks' points is the same 244 (62 + 104 + 78, added by tool).
+On film and on ss: I found no such record.

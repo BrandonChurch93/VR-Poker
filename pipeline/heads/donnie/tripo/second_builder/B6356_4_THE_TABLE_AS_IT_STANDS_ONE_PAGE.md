@@ -108,6 +108,12 @@ points to a block at its foot. Nothing is built.
     the long paper, without looking in the first builder's
     records. His line_px_on_the_join_by_part.json holds the dark
     line on the fitted rough 6d6ee6fb (see the bullet below).
+24. Added 1:45 PM MT, wrong word 27, the same miss a third time: I
+    wrote that the page's drawing by the points' colour was "not
+    measured on the page". For the fitted rough on gl it is on the
+    first builder's record (line_px_on_the_join_painted_parts.json:
+    177 of the line's 178 dark px change when the 244 points of
+    marks 3, 4, 5 are painted green). Film and ss: no record found.
 
 ## The 169 rows red by value on the standing folder
 
@@ -317,7 +323,8 @@ moved (B6402 (4)); the classes above stand as they were.
   159; the head file's own points' colour (COLOR_0) reads 0.014
   to 0.031: under 0.1 at 248 of the line's 251 lining px and 146
   of the band's 146. Whether the page's material multiplies by it
-  is STATED of the format, not measured on the page. No points'
+  is STATED of the format, not measured on the page (SET RIGHT
+  1:46 PM MT: on record for the fitted rough, Misses 24). No points'
   colour is changed; nothing is offered as a trial.
 - By file (1:35 PM MT): points under 0.1: film 2,450 of 15,756,
   all used by lining rows only; rough 141 of 6,677: 136 the
@@ -339,6 +346,7 @@ moved (B6402 (4)); the classes above stand as they were.
   ss: the mouth's piece 4 108 and 109, piece 5 61 and 61, the
   head's skin 6 and 6, piece 3 3 and 3. The dark line on a fitted
   film and the band on a fitted tier: UNKNOWN, no record found.
+  (Searched: both fitted files' sha256 over this folder's jsons.)
 - Eyes' discs' hue 2 (rough): the file before commit 08250668e
   reads 0.3 deg from F3's, the file at it 60.5 (read 2).
 
