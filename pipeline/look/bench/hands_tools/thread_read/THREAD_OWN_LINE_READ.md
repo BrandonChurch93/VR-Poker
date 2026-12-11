@@ -252,7 +252,8 @@ sides), since the recorded cuff luma of an end third is taken partly in shade (t
 **What was wrong.** row_along.py (7:31 PM) and row_ends.py (the section above) call a column of a row "thread" where
 its red less blue lies over the middle of the row's 10th and 90th percentiles, and "gap" elsewhere. Red less blue is
 a difference: it falls with the light. Read by runs (`row_runs.py`, print `t_row_runs.txt`), the copies' "gaps" by
-that split lie in a few long unbroken stretches (to 50 px, where ours' are 2 to 3 px at a beat of 6.5 to 9 px): the
+that split lie in a few long unbroken stretches (the longest 54 px; ours' longest is 11 px, their median 2 to 3 px at a
+beat of 6.5 to 9 px): the
 part of the cuff in less light, not the spaces between stitches.
 
 The light along a stretch (the cloth's luma beside the row, column by column, 9 px mean, least over greatest):
@@ -290,7 +291,7 @@ three prints are the recorded ones again, 0 lines differ). Each column of a row 
   film rows lie wholly over the copies' (1.31 against 1.29), ours' rough rows partly inside.
 - Does not stand: that those dark columns are "gaps where the thread is not" on the copies. With the light out the
   colour stays the thread's over most of each of the copies' rows; the dark columns are dark thread as well as cloth.
-- H4's two rows read as cloth for 5 to 40 px at a stretch's ends on the mended split too. UNKNOWN whether the row is
+- H4's two rows read as cloth for up to 38 px at a stretch's ends, on its first and last thirds, on the mended split too. UNKNOWN whether the row is
   covered there or the hem's walked line leaves it.
 
 UNKNOWN: a stitch's length on H3 and H4 (no beat found but on one row); whether the copies' dark columns are the
