@@ -1,0 +1,295 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/corner_pit_rows_px_by_kind_from_the_record.py",
+ "firstLine": "THE RECORD IS OF FITTED FILES: a read on a fitted file calls nothing MET.",
+ "record": "corner_pit_at_the_carried_hold_fitted.json",
+ "recordSha256": "dcffa81106425e513426af89b51ded40189a87dfab95e62197903f7ca87d9a50",
+ "darkIsLumUnder": 40.0,
+ "cells": [
+  {
+   "tier": "film",
+   "drawer": "gl",
+   "side": "pictureRight",
+   "fittedSha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+   "faceShapes": {
+    "mouthSmileLeft": 0.75,
+    "mouthSmileRight": 0.75,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "mouthLowerDownLeft": 0.4,
+    "mouthLowerDownRight": 0.4,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36,
+    "jawOpen": 0.6,
+    "mouthUpperUpLeft": 0.22,
+    "mouthUpperUpRight": 0.22
+   },
+   "cornerPx": [
+    873.8,
+    538.0
+   ],
+   "pxOfTheBox": 60,
+   "pxByKind": {
+    "the mouth's piece 5": 34,
+    "the head's skin": 26
+   },
+   "darkPx": 34,
+   "darkPxByKind": {
+    "the mouth's piece 5": 34
+   },
+   "darkPxOfTheMouthsPiece": 34,
+   "pxOfTheMouthsPiece5And4": 34,
+   "loopsWidestOpeningPx": 5.6
+  },
+  {
+   "tier": "film",
+   "drawer": "gl",
+   "side": "pictureLeft",
+   "fittedSha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+   "faceShapes": {
+    "mouthSmileLeft": 0.75,
+    "mouthSmileRight": 0.75,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "mouthLowerDownLeft": 0.4,
+    "mouthLowerDownRight": 0.4,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36,
+    "jawOpen": 0.6,
+    "mouthUpperUpLeft": 0.22,
+    "mouthUpperUpRight": 0.22
+   },
+   "cornerPx": [
+    728.4,
+    538.8
+   ],
+   "pxOfTheBox": 60,
+   "pxByKind": {
+    "the head's skin": 22,
+    "the mouth's piece 5": 38
+   },
+   "darkPx": 34,
+   "darkPxByKind": {
+    "the mouth's piece 5": 34
+   },
+   "darkPxOfTheMouthsPiece": 34,
+   "pxOfTheMouthsPiece5And4": 38,
+   "loopsWidestOpeningPx": 0.7
+  },
+  {
+   "tier": "film",
+   "drawer": "ss",
+   "side": "pictureRight",
+   "fittedSha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+   "faceShapes": {
+    "mouthSmileLeft": 0.75,
+    "mouthSmileRight": 0.75,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "mouthLowerDownLeft": 0.4,
+    "mouthLowerDownRight": 0.4,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36,
+    "jawOpen": 0.6,
+    "mouthUpperUpLeft": 0.22,
+    "mouthUpperUpRight": 0.22
+   },
+   "cornerPx": [
+    873.8,
+    538.0
+   ],
+   "pxOfTheBox": 60,
+   "pxByKind": {
+    "the mouth's piece 5": 34,
+    "the head's skin": 26
+   },
+   "darkPx": 34,
+   "darkPxByKind": {
+    "the mouth's piece 5": 34
+   },
+   "darkPxOfTheMouthsPiece": 34,
+   "pxOfTheMouthsPiece5And4": 34,
+   "loopsWidestOpeningPx": 5.6
+  },
+  {
+   "tier": "film",
+   "drawer": "ss",
+   "side": "pictureLeft",
+   "fittedSha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+   "faceShapes": {
+    "mouthSmileLeft": 0.75,
+    "mouthSmileRight": 0.75,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "mouthLowerDownLeft": 0.4,
+    "mouthLowerDownRight": 0.4,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36,
+    "jawOpen": 0.6,
+    "mouthUpperUpLeft": 0.22,
+    "mouthUpperUpRight": 0.22
+   },
+   "cornerPx": [
+    728.4,
+    538.8
+   ],
+   "pxOfTheBox": 60,
+   "pxByKind": {
+    "the head's skin": 22,
+    "the mouth's piece 5": 38
+   },
+   "darkPx": 35,
+   "darkPxByKind": {
+    "the mouth's piece 5": 35
+   },
+   "darkPxOfTheMouthsPiece": 35,
+   "pxOfTheMouthsPiece5And4": 38,
+   "loopsWidestOpeningPx": 0.7
+  },
+  {
+   "tier": "rough",
+   "drawer": "gl",
+   "side": "pictureRight",
+   "fittedSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+   "faceShapes": {
+    "mouthSmileLeft": 0.75,
+    "mouthSmileRight": 0.75,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "mouthLowerDownLeft": 0.4,
+    "mouthLowerDownRight": 0.4,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36,
+    "jawOpen": 0.6,
+    "mouthUpperUpLeft": 0.22,
+    "mouthUpperUpRight": 0.22
+   },
+   "cornerPx": [
+    872.5,
+    528.6
+   ],
+   "pxOfTheBox": 60,
+   "pxByKind": {
+    "the head's skin": 60
+   },
+   "darkPx": 12,
+   "darkPxByKind": {
+    "the head's skin": 12
+   },
+   "darkPxOfTheMouthsPiece": 0,
+   "pxOfTheMouthsPiece5And4": 0,
+   "loopsWidestOpeningPx": 15.9
+  },
+  {
+   "tier": "rough",
+   "drawer": "gl",
+   "side": "pictureLeft",
+   "fittedSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+   "faceShapes": {
+    "mouthSmileLeft": 0.75,
+    "mouthSmileRight": 0.75,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "mouthLowerDownLeft": 0.4,
+    "mouthLowerDownRight": 0.4,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36,
+    "jawOpen": 0.6,
+    "mouthUpperUpLeft": 0.22,
+    "mouthUpperUpRight": 0.22
+   },
+   "cornerPx": [
+    729.3,
+    543.2
+   ],
+   "pxOfTheBox": 60,
+   "pxByKind": {
+    "the head's skin": 34,
+    "the mouth's piece 5": 26
+   },
+   "darkPx": 21,
+   "darkPxByKind": {
+    "the mouth's piece 5": 21
+   },
+   "darkPxOfTheMouthsPiece": 21,
+   "pxOfTheMouthsPiece5And4": 26,
+   "loopsWidestOpeningPx": 31.4
+  },
+  {
+   "tier": "rough",
+   "drawer": "ss",
+   "side": "pictureRight",
+   "fittedSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+   "faceShapes": {
+    "mouthSmileLeft": 0.75,
+    "mouthSmileRight": 0.75,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "mouthLowerDownLeft": 0.4,
+    "mouthLowerDownRight": 0.4,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36,
+    "jawOpen": 0.6,
+    "mouthUpperUpLeft": 0.22,
+    "mouthUpperUpRight": 0.22
+   },
+   "cornerPx": [
+    872.5,
+    528.6
+   ],
+   "pxOfTheBox": 60,
+   "pxByKind": {
+    "the head's skin": 60
+   },
+   "darkPx": 12,
+   "darkPxByKind": {
+    "the head's skin": 12
+   },
+   "darkPxOfTheMouthsPiece": 0,
+   "pxOfTheMouthsPiece5And4": 0,
+   "loopsWidestOpeningPx": 15.9
+  },
+  {
+   "tier": "rough",
+   "drawer": "ss",
+   "side": "pictureLeft",
+   "fittedSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+   "faceShapes": {
+    "mouthSmileLeft": 0.75,
+    "mouthSmileRight": 0.75,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "mouthLowerDownLeft": 0.4,
+    "mouthLowerDownRight": 0.4,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36,
+    "jawOpen": 0.6,
+    "mouthUpperUpLeft": 0.22,
+    "mouthUpperUpRight": 0.22
+   },
+   "cornerPx": [
+    729.3,
+    543.2
+   ],
+   "pxOfTheBox": 60,
+   "pxByKind": {
+    "the head's skin": 34,
+    "the mouth's piece 5": 26
+   },
+   "darkPx": 21,
+   "darkPxByKind": {
+    "the mouth's piece 5": 21
+   },
+   "darkPxOfTheMouthsPiece": 21,
+   "pxOfTheMouthsPiece5And4": 26,
+   "loopsWidestOpeningPx": 31.4
+  }
+ ]
+}

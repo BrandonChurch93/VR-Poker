@@ -1604,3 +1604,34 @@ browser run, NOT RUN, time UNKNOWN.
 
 Disk / 2659 MB. Nothing built, named, offered, laid, turned or
 repainted.
+
+### The 6 rows at the laugh's hold: their px by kind, from the record (12:55 PM MT)
+
+THE RECORD IS OF FITTED FILES (film 2da45963, rough 6d6ee6fb): a
+read on a fitted file calls nothing MET. No draw. Reader
+corner_pit_rows_px_by_kind_from_the_record.py (2114feedf, committed
+before its run) on corner_pit_at_the_carried_hold_fitted.json, the
+record the 8 rows read; record b6437/corner_pit_rows_px_by_kind.json.
+MEASURED, of the 60 px beside each corner (dark is Lum under 40):
+  film gl, picture right   box: piece 5 34, skin 26; dark 34, all
+                           piece 5; the loop's widest opening 5.6 px
+  film gl, picture left    box: piece 5 38, skin 22; dark 34, all
+                           piece 5; loop 0.7 px
+  film ss, picture right   as gl
+  film ss, picture left    dark 35, all piece 5; else as gl
+  rough gl, picture right  box: skin 60; dark 12, all skin; of the
+                           piece 0 (this row is not red); loop 15.9
+  rough gl, picture left   box: skin 34, piece 5 26; dark 21, all
+                           piece 5; loop 31.4 px
+  rough ss                 as gl, both corners
+("piece 5" is the fitted mouth's part 5, the hollow by the test's
+note, STATED there.) So in all 6 red rows every dark px is drawn
+by the mouth's hollow, none by the head's skin. Whose the mend is
+the record does not say: the hollow shows where the lips' loop
+stands open, and by today's read on the head files not fitted the
+list's jawOpen 0.60 opens the lips 20 to 21 mm at the middle. The
+older record under the test's note (the hold before B4383 (1) laid
+jawOpen 0.60 in it) read 8 such px at film's picture right and 0
+at the other three corners (STATED by the note). The owner stays
+UNKNOWN (B6437 (1)); nothing is tried on the lips' gap.
+Disk / 2659 MB.

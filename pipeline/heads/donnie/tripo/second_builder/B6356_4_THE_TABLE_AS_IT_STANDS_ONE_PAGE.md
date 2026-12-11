@@ -287,6 +287,14 @@ mouth's piece's 12, named 2, owner UNKNOWN 6 (the laugh's hold:
 step not made, STATED by the second mouth's builder at 12:34 PM),
 no owner of a mend 4. In all: named 38, owner UNKNOWN 6.
 
+The 6, from the record they read (fitted files; MEASURED by print,
+2114feedf; calls nothing MET): every dark px of all 6 is drawn by
+the fitted mouth's hollow (film 34, 34, 34, 35; rough's picture
+left 21, 21), none by the head's skin. By points on the head files
+not fitted the list's jawOpen 0.60 alone parts the lips 21.10 mm
+(film) and 19.76 mm (rough) at the middle; the whole hold 29.24
+and 28.04. The record does not say whose the mend is.
+
 ### For the 16 "cannot say": the read that would let the note say (12:41 PM MT)
 
 On paper. None is run, none is asked of anyone, and no row moves.

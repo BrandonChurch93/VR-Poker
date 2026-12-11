@@ -1593,3 +1593,24 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   the second mouth's rows 7 and 8 are not of the 169.
 - Do not change a tool behind these numbers; write a new file.
 - Next mail due 12:55 PM. Nothing built, turned, repainted or run.
+
+### 12:55 PM MT, Dec 11: B6437 answered; mail sent 12:54 PM
+
+- B6437 (1): the laugh's hold's 6 rows stand on the one page as step
+  not made (STATED by the second mouth's builder, 12:34 PM), owner
+  UNKNOWN. The one line was mailed (test file, 6 titles, B4245).
+- B6437 (2), RUN, head files not fitted, lips_gap_by_parts.py: gap
+  over rest, film / rough: hold 29.24 / 28.04 mm; jawOpen 0.60
+  alone 21.10 / 19.76. Three forecast lines missed.
+- B6437 (3): read 1 (229 = 154 + 75; forecast missed), read 2 (hue
+  0.3 on the rough before 08250668e, 60.5 at it; forecast missed),
+  read 4 (new reader bfb101a83; lining first; forecast missed on
+  film), read 5 (from records; film all rib, rough cannot say).
+  Read 3 NOT RUN: hands a head file to the page, two draws, and
+  wants a new reader (his file has no shapes): nineteenth wrong word.
+- Records in second_builder/b6437/. Traces of read 4 on /dev/shm/o/r5.
+- The 6 rows' px by kind (2114feedf): all dark px the mouth's hollow.
+- Nothing built, turned, repainted; nothing tried on the lips' gap.
+- Owed by the lead: owner of the 6; whose the lining is to turn;
+  whether "the eye rows" take in the 22. Next mail by 1:19 PM.
+- Disk / 2659 MB.
