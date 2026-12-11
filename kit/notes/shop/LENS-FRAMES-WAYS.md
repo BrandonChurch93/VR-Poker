@@ -3418,3 +3418,168 @@ as lit. No number of the headset comes from this.
 - What stays UNKNOWN by name: whether in the headset a player takes that sound for "the rocket will not go
   from here" and not for a lighter that failed. The lighter is lit when it sounds.
 - Rules 1, 3 and 4 of section 64 are not opened.
+
+## 68. On paper, by B6063: the comment's two lines, the sign for every kind of refusal, a cheaper asking, and the config (11:59 PM MT)
+
+Nothing in this section is built. No file of the tree is changed for it.
+The lead's B6063 (4) and (5) name section 67 for the cheaper asking and for the config. Section 67 was pushed
+before that mail and is left as it was pushed; both are here, under their own headings below.
+
+**The two comment lines the mend set right (B6063 (1)).** src/shop/rocket.ts, in the comment over
+`rocketLiesOnTheFelt`, the comment's last two lines (lines 75 and 76 of the file at ee40bab0 and at d276f59e).
+Before the mend they read: "held in the lit lighter's flame (src/shop/hears.ts, worksHeard) goes to the engine as
+it did; this guard does" / "not read it." After it: "held in the lit lighter's flame (src/shop/hears.ts,
+worksHeard) is not read by this guard; it has its own," / "flightStaysOverTheTop below." The lead's word: a
+comment the mend makes untrue is part of the mend.
+
+**What the seat sees and hears in the flame today (STATED, my read of the files at d276f59e; not looked at and
+not heard, on this machine or in a headset).**
+- Hears: nothing from the shop, let or not, until a launch. The lighter's flick pushes no sound (src/shop/items.ts,
+  the case `lighter`, kind `flick`). MEASURED: `rg` over the .ts files of src finds no line that names
+  `lighter.open`, `lighter.strike`, `lighter.miss`, `lighter.flame` or `lighter.close`; all five are bought
+  (public/audio/manifest.json) and src/sound/PLAYED.md names "nothing" as what plays `lighter.miss` and
+  `lighter.flame`.
+- Sees: the rocket in one hand and the lighter in the other. src/shop/PARTS-LIST.md says of the lighter "The
+  flame is not drawn (`world.shop.lighterLit` says it; nothing reads it)"; MEASURED by `rg lighterLit src`: src/shop/hears.ts
+  alone reads it; src/shop/items.ts and src/shop/engine.ts write it.
+- So a rocket that is not let cannot be told, at the seat, from a lighter that is not lit, from a rocket not yet
+  within the flame's reach (FLAME_REACH_M), or from a dud. That was so before the mend for the first two; the
+  mend adds the third.
+
+**The kinds of refusal the map shows (section 67; the level turn, inside the arm).**
+- IN THE RUN ALONG THE FELT, 1,038 starts: the rocket's skin is under the table's top where its first 0.35 m,
+  flown at the height it is held, crosses the rail or the felt. Where: at the table's edge and beside the table
+  under 0.772 m (the rail's top and the rocket's half thickness), in the lap, under the table.
+- IN THE CLIMB, 21 starts: under the top a little later, as the rocket lifts tail-last.
+- IN THE FALL, 1,410 starts: the run of 1.9 m ends over the table and the rocket comes down through it. Where:
+  behind the seat, and out to the player's left and a little back.
+- With the nose straight up or straight down the first kind grows (1,233 and 1,431); the other two do not move.
+
+**The sign, for every kind (B6063 (3), B6040 (5)): one sound the shop's files already hold, and no look.**
+- What sounds: `lighter.miss` (the sound's words for it: "the lighter; the wheel is struck and nothing
+  catches"), from the rocket's place, on the first tick a rocket is in the lit lighter's flame and is not let.
+  Not again while it stays in the flame. Again on the first tick of each new coming into the flame not let.
+- What the seat would then hear and see, kind by kind:
+  - the run along the felt: on bringing the rocket to the flame under the top, that one sound; nothing new is
+    seen. Raised, still in the flame, until its skin is at the rail's top: the launch, with no second act of
+    the hands, because a rocket not let is not remembered as lit (the three rows' second half).
+  - the climb: the same sound; the launch on raising it or bringing it over the table.
+  - the fall: the same sound; the launch on bringing it forward or to the right, still in the flame, to where
+    the run ends past the table.
+  - a turned rocket (nose up or down) near the top: the same sound; the launch on levelling or raising it.
+- Why one sign and not one a kind: the shop holds nothing that says a way (up, forward, right). It holds no
+  look for a fuse or a flame; the only sparks it draws are the flare's (src/shop/flare3d.ts). A second sound for
+  the fall would have to be chosen among pieces the sound's own ranking picks (src/sound/ranked.json), which
+  is not the shop's.
+- No wait and no number: "once a coming" is kept as a set of ids in the hears' memory, cleared for an id when
+  it leaves the flame. A sound that repeats while the rocket stays would need a wait; none is proposed.
+- What it would touch if built (STATED, nothing tried): src/shop/hears.ts (a second thing heard, and the set);
+  src/shop/items.ts (a use that pushes the sound and raises no event); src/shop/engine.ts only if that use needs
+  a line there; a row of mine. Not the shop's to give: src/sound/plan.json and src/sound/PLAYED.md give
+  `lighter.miss` to the table's unit by B234.
+- Where the sign falls short, by name: it does not say which way to move; it is the same for every kind; with
+  no flame drawn and no flame heard it may be taken for a lighter that failed, though the lighter is lit.
+  UNKNOWN: what a player in the headset makes of it.
+
+**A cheaper asking while a start stays refused (B6063 (4)); the same answer on every tick, so also on the tick a
+launch is heard.**
+- The way: the hears' memory keeps, for a rocket that was not let, the tick of the flight on which a point
+  first went under. On the next step the guard tries that tick first. A point under on it is a refusal by the
+  measure itself (the measure refuses on any tick under), so the answer is the measure's own. Only when that
+  tick is over the top is the whole flight asked, as now; so a launch is heard on the same step as now, and the
+  flight that is let is asked whole, once.
+- Its cost in lines (STATED, a count of what I would write, not written): src/shop/rocket.ts, about 8 new and
+  about 10 moved (the inner loop into a helper; a second function that gives the tick, 0 for none, and takes
+  the tick to try first; `flightStaysOverTheTop` becomes that function's answer `=== 0`); src/shop/hears.ts,
+  about 9 (the map in the memory, made, read and written at the guard, forgotten when the rocket leaves the
+  flame or launches); a row of about 35 lines (over the three rows' places and their ways back, on every step
+  the answer with the remembered tick is the answer without it).
+- What it would save is a forecast, not a measure: for a start refused in the fall, one tick of 281 places
+  where today up to the whole of the flight before it is read (0.7308 ms a call on this machine at the second
+  row's stay). For a start refused in the run along the felt it saves little: those return within the first
+  24 ticks today (0.0697 and 0.0924 ms). A headset's cost is UNKNOWN.
+- Not proposed: asking every few ticks. It needs a number and a wait, and a launch could come late.
+
+**The config (B6063 (5)): whether any caller gives the shop's engine a config other than the default.**
+- The road (MEASURED by reading): the engine is made in src/shop/system.ts (line 481 with `baseConfig`, line 590
+  with `ctx.config`); the shop's system is made in src/core/systems.ts line 44 with `setup.config ?? showcase`;
+  src/capture/worldtake.ts gives `o.config ?? showcase` to both `makeSystems` and `createEngine`.
+- The callers that give a config that is not the default object (MEASURED: `rg` over src, tests, tools, scripts
+  and pipeline for every call of `startNight`, `makeSystems`, `shopSystem`, `createShopEngine` and
+  `new ShopEngine` whose arguments name a config, each then read):
+  - src/capture/testing/drawwait.ts line 53: `game.orderedRowsWhole` changed.
+  - tests/men.rowseconds.test.ts lines 80 and 142: the same key.
+  - tests/men.rowswhole.test.ts line 94: the same key.
+  - tests/shop.fuzz.test.ts line 608: the shop's seconds (`reachUnderSeconds`, `slideAcrossSeconds` and others).
+- For these four callers the guard is NOT MET BY NAME (the lead's word): the guard reckons the flight's length
+  by the default config, the engine by theirs.
+- Beside it, MEASURED: none of the four changes `clock.tickHz`; `rg "clock:\s*\{|tickHz\s*[:=]" src tests`
+  finds no config written with another rate, and config/showcase.json is the one file that sets it (60). So
+  for all four the two lengths are the same number today, 180.
+- STATED limit of the read: a call that hands its options in a variable not named config would not be found.
+- The row and the mend proposed (mailed before any mend, Mail 368): a row of mine, in words first and seen
+  failing: with a config of another tick rate, a rocket in the flame is let or not by the flight of that
+  config's length. The mend: `worksHeard` takes the config (src/shop/hears.ts) and src/shop/system.ts line 683
+  hands it `ctx.config`. src/shop/system.ts is the shop's file but outside the two files of B6040 (2).
+
+**The refusals that are not at the table's edge, as found, with where they lie (B6063 (2)); not forecast.**
+MEASURED from the map's own print (/tmp/fg/lv/map/out/slices-held.txt, the level turn, inside the arm; a count
+of the X marks by height, which sums to the map's 2,469). The print marks let and not let, not the kind, by
+start; the kinds' sums are the map's (1,038 the run, 21 the climb, 1,410 the fall).
+
+| height y (m) | not let | nearest to the table: z | at x | x from | to | of them to the left (x < 0) | to the right (x > 0) |
+|---|---|---|---|---|---|---|---|
+| 1.50 | 3 | 1.15 | -0.35 | -0.35 | -0.25 | 3 | 0 |
+| 1.45 | 16 | 1.05 | -0.55 | -0.55 | -0.10 | 16 | 0 |
+| 1.40 | 33 | 1.00 | -0.60 | -0.60 | 0.15 | 30 | 3 |
+| 1.35 | 52 | 0.95 | -0.65 | -0.65 | 0.30 | 43 | 8 |
+| 1.30 | 67 | 0.95 | -0.65 | -0.65 | 0.40 | 54 | 11 |
+| 1.25 | 86 | 0.90 | -0.70 | -0.70 | 0.45 | 66 | 18 |
+| 1.20 | 93 | 0.90 | -0.70 | -0.70 | 0.45 | 71 | 20 |
+| 1.15 | 102 | 0.90 | -0.70 | -0.70 | 0.50 | 77 | 22 |
+| 1.10 | 112 | 0.85 | -0.75 | -0.75 | 0.50 | 83 | 26 |
+| 1.05 | 120 | 0.85 | -0.75 | -0.75 | 0.50 | 88 | 29 |
+| 1.00 | 116 | 0.85 | -0.75 | -0.75 | 0.55 | 84 | 28 |
+| 0.95 | 120 | 0.85 | -0.75 | -0.75 | 0.55 | 85 | 31 |
+| 0.90 | 112 | 0.90 | -0.70 | -0.70 | 0.55 | 79 | 29 |
+| 0.85 | 102 | 0.90 | -0.70 | -0.70 | 0.50 | 73 | 26 |
+| 0.80 | 93 | 0.90 | -0.70 | -0.70 | 0.50 | 68 | 22 |
+
+- These fifteen heights hold 1,227 starts not let. None of them is nearer the table than z 0.85 (the shoulders'
+  line is z 0.90; the rail's outer edge is at 0.600 m from the table's middle). At every height more lie to the
+  player's left than to the right.
+- STATED, not marked by the print: at 0.80 m and over a level rocket's skin is over the rail's top, so these
+  1,227 are the fall's and the climb's. The fall's sum is 1,410, so at least 183 of the fall's lie at 0.75 m and
+  under, among the 1,242 starts not let there (337, 286, 241, 189, 140 and 49 at 0.75 down to 0.50). Which
+  of those 1,242 are the fall's is UNKNOWN by start from this print.
+- No start over 1.50 m is refused inside the arm.
+
+## 69. The whole group on d276f59e, each file alone (11:59 PM MT)
+
+MEASURED: `bash /tmp/fg/lv/each3.sh rk3` on the trial's branch at d276f59e (each of the 92 files tests/shop.*
+alone by `npx vitest run --project unit|browser <file>`, one after another, the browser files last), begun
+11:06:59 PM MT, ended 11:57:51 PM MT. The summary was read whole and each of the four exit-1 files to its
+rows' ends before this was written.
+
+- 92 files: 88 exit 0, 4 exit 1. The files' counts summed: 1,107 passed, 7 failed, 8 expected fail, 4 skipped
+  of 1,126. It is not "0 failed": seven rows are red.
+- The seven red rows, by name, each as its file prints it:
+  - tests/shop.rocketseam.test.ts (1 failed, 16 passed of 17): "from the launch on no hand holds the rocket's
+    thing": a hand holds the rocket's thing on 2 of the flight's 180 ticks; the launch on tick 778 from
+    (0.283, 0.845, 0.201). The seam's row, the hands' and the lead's (B6040 (6)).
+  - tests/shop.overframe.browser.test.ts (3 failed, 3 passed of 6): the snap's first frame (tick 1458), the
+    camera held: 101 draws against 100; the shop's share on the snap's first frame: 12 against 10; on its
+    first drawing: 13 against 10.
+  - tests/shop.flareglow.browser.test.ts (1 failed, 3 passed of 4): (c) the falling-off: 0.614 against 0.35
+    (2,883 of the ring's 4,696 cloth px over 240 in R).
+  - tests/shop.printpicture.browser.test.ts (2 failed, 30 passed, 4 skipped of 36): P15 on the rough tier and
+    on the film tier: 54,220 px of the print's picture are the snap's own print, against 0.
+- Against the group on ee40bab0 (section 65), MEASURED by `diff` of the two summaries with the seconds and the
+  disk taken out: one file differs, tests/shop.rocketlow.test.ts, from exit 1 with 2 failed of 2 to exit 0 with
+  3 passed of 3 (the third row is the third measure's, B6040 (3)). The other 91 files have the same exit and
+  the same counts.
+- The longest row among the rows that print their ms (363 rows do): 27,406 ms, tests/shop.guard.test.ts, "the
+  still-head night of seed 1, the whole menu round and round, through the game's own spend"; no printed row
+  is over 30,000 ms. The same row was 27,463 ms on ee40bab0. A row that prints no ms: UNKNOWN by row.
+- Free disk before each file: 5,975 MB at the first, 5,974 MB at the last.
+- The browser files ran inside the group, each alone, as on ee40bab0 (the lead's B6048).
