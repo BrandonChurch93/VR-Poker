@@ -345,7 +345,7 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
       eyesFirst(hand, shape.p),
       ...(over ? [reach(hand, s[hand].p, over), reach(hand, over.p, pose, { lift: 0.002, bow: [0, 0, 0] })] : [{ ...reach(hand, s[hand].p, asked), to: pose }]),
       pause(hand, stream.range(c.hands.motion.holdBeforeGrabSeconds[0], c.hands.motion.holdBeforeGrabSeconds[1])),
-      { hand, ticks: ticks(0.1), to: { ...pose, ...closed }, holds: shape.id, ease: "both", ...(over ? {} : { again: true, aims: { thing: shape.id, at: shape.p } }) },
+      { hand, ticks: ticks(0.1), to: { ...pose, ...closed }, holds: shape.id, ease: "both", ...(over ? {} : { again: true, aims: { thing: shape.id, at: [shape.p[0], shape.p[1], shape.p[2]] as Vec3 } }) },
       pause(hand, c.hands.checks.blendInSeconds * (shape.flat ? 2 : 1)),
       // the settle: the hand gives a little under the new weight and comes back
       { hand, ticks: ticks(stream.range(0.1, 0.14)), to: { ...pose, ...closed, p: add(pose.p, scale(up, settle + 0.012)) }, ease: "both", bow: [stream.range(-0.002, 0.002), 0, stream.range(-0.002, 0.002)] },
@@ -637,7 +637,8 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
           const step = sub(lies.p, ph.aims.at);
           const up: Vec3 = [0, 2 * lies.halfHeight + TAKE_OVER_CLEAR_M, 0];
           const open: HandPose = { ...ph.to, pinch: h.pinch, curl: h.curl };
-          const aims = { thing: ph.holds, at: lies.p };
+          // (its own copy of the place: the port's shape may hand the thing's own place, which moves under it)
+          const aims = { thing: ph.holds, at: [lies.p[0], lies.p[1], lies.p[2]] as Vec3 };
           const moved = s.phases.map((later, i) => ({ ...later, ...(later.to ? { to: { ...later.to, p: add(later.to.p, step) } } : {}), ...(i === 0 ? { again: false, aims } : {}) }));
           s.phases = [
             { hand: ph.hand, ticks: ticks(0.28), to: { ...open, p: add(h.p, up) }, ease: "both" },
@@ -654,7 +655,7 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
         const step = lies ? sub(lies.p, ph.aims.at) : null;
         if (lies && step && Math.hypot(step[0], step[1], step[2]) > 1e-6) {
           const thing = ph.aims.thing;
-          s.phases = s.phases.map((later) => ({ ...later, ...(later.to ? { to: { ...later.to, p: add(later.to.p, step) } } : {}), ...(later.aims && later.aims.thing === thing ? { aims: { thing, at: lies.p } } : {}) }));
+          s.phases = s.phases.map((later) => ({ ...later, ...(later.to ? { to: { ...later.to, p: add(later.to.p, step) } } : {}), ...(later.aims && later.aims.thing === thing ? { aims: { thing, at: [lies.p[0], lies.p[1], lies.p[2]] as Vec3 } } : {}) }));
           ph = s.phases[0]!;
         }
       }
