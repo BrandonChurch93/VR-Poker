@@ -42,3 +42,24 @@ A paper READ.B6295.md / PAGE.B6295.md: what makes the 12, whether the 22 share t
 12 to 0 with the rows forecast to move; one paragraph on the five count rows of tests/men.pacestep. If the
 first way lies in my own files alone, its bars and forecast are pushed as WORDS.B6295.trial.md BEFORE any line
 is built, and the same twelve files are read on it, one process at a time.
+
+## Addendum, 9:00 AM MT: the first print is read; a second read-only print, words before it
+
+READ (8:58:54 to 8:59:16 AM, 22 s, 1 passed, copy removed, git status 0 lines): 12 of 468 cuts, 22 steps, all
+right wrist, all in the clip itself, rough and film line for line the same. All 12 are sip.1 and sip.2 cut
+after steps 34 to 39 by "raise" variant 2 (clip raise.3); the steps over are raise.3 steps 1 and 2, drawn
+61.18 to 61.24 mm against the clip's own 60.16 and 60.17 from rest, over their bars by 0.01 to 0.08 mm.
+MY FORECAST OF THE CAUSE WAS WRONG: the drawn shoulders' yaw steps by 0.000 degrees on every one of the 22
+(it stands held at -2.3 to -6.3 degrees). The 22 are not the shoulders' pace stepping.
+
+SECOND PRINT (the same copy way, tests/zz_b6295_n.test.ts, one row "B6295 where the mm comes from", removed
+at once): "raise" variant 2, Vince rough, yaw 0, the right wrist's steps into raise.3 steps 1 to 3
+(a) from his rest begun at tick T0 (the reader's own);
+(b) from his rest begun on other ticks, among them the tick the cut's clip begins on (the sip's end, T0 + 43
+    drawn steps), with the breath's numbers of the drawing;
+(c) after the cut of sip.1 on steps 35, 39, 40 and 41, with the breath's numbers, the sip's offset, the reach
+    and the shoulders' yaw of each drawing.
+FORECAST: (b) on the tick the cut's clip begins on reads about 61.2 mm into steps 1 and 2 with no cut at all:
+the 1.0 mm is the breath of that tick, which the reader's "own step from rest" (read at T0) does not carry; a
+smaller part (about 0.014 mm a degree) is the shoulders standing turned. MOST LIKELY WRONG: that it is the
+breath; it may be the reach to the money solved from turned shoulders. Cost 20 to 40 s, 0 MB.
