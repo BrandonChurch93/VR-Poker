@@ -1,0 +1,30 @@
+l7.words.txt: NOT MET line 7, the page rows; this part: film row 13 and the film rows that read the ends of his upper row (5, 9, 12). A read by files alone (B6011 (5c)). No build, no make, no draw. Written before the tool's run.
+
+THE BARS, as the page's file and its kept log have them (/tmp/s95/page_read.film.log on bcbbbe7c). None moved, none reworded:
+ Film 13: the dark outward of each end of the row, as a share of the mouth's width, within 0.04 of 0.097 (picture's left) and of 0.168 (right); the row's width within 0.04 of 0.735 of the mouth's.
+   Today: 12 and 15 px of a mouth of 157 px, 0.076 (holds) and 0.096 (RED); the row 130 px, 0.828 (RED).
+ Film 5: the end bands' height over the middle third's: bars 0.61 and 0.76. Today 0.756 and 0.805 (RED both).
+ Film 9: the outermost 8 in 100 of the columns within 0.06 of 0.39 and 0.64. Today 0.712 and 0.805 (RED both).
+ Film 12: the end tenths of the row as lit within 0.06 of 0.443 and 0.697. Today 0.673 (RED) and 0.668 (holds). On wt1, my film base carried: 0.645 against the limit 0.637, a thin hold, NOT MET by name.
+ Film 7 on wt1: a thin hold by 0.4 Lum, NOT MET by name. No part of this read speaks of it.
+
+THE ROAD READ: the knob upperRowWideIn.film in pipeline/mouth/fit/donnie.json (mine), 1.19 at each side today. A lower number at one side or both. Nothing else.
+ In the way before any make: B5393 "No mend of the ends is opened"; the lead's word.
+
+THE TOOL: t2_row13k.py. It lays the base's film file 1b847a62 at the laugh's peak (the kept still's record, laughPeakA62f) from the page's eye:
+ the seat's eye turned about the aim onto his head's forward line. It counts, a column at a time, the px where his upper teeth's draw stands nearest the eye
+ (skin, hollow, gums, tongue and lower teeth before it hide it). No light.
+ The knob's rule is written out from fit_mouth.py's own lines: in mouthSmileLeft and mouthSmileRight the row stands k times as far from x 0 on that shape's side.
+ The gum's own points in the head's draw are left as they lie; said here, not reckoned.
+
+THE CHECK, before any step is read: at 1.19 and 1.19 the tool must give back the page's own counts of the node's outline:
+ 132 columns; the end bands 15.5 and 16.5 px over a middle of 20.5 px (22 columns a band); the outermost 11 columns 14.6 and 16.5 px.
+ Each within 0.5 px, the columns within 1. If it does not, it rules nothing on rows 5 and 9 and the print says THE CHECK FAILS.
+
+WHAT FILES CANNOT SAY, named before the run:
+ The row as lit (rows 12 and 13 count px over Lum 100) and the dark (Lum under 70). The tool carries no light.
+ For row 13 it reckons from the page's own px: the lit row's ends taken to move with the outline's ends px for px, the mouth's 157 px taken to stay (no skin point moves),
+ and the px the row leaves taken to read dark. All three are takings, not readings. A step that reckons row 13 met stands UNKNOWN on a draw.
+
+A ROAD RECKONS MET only if: row 13 reads met at both ends and on the row's width; and no row of 5, 9, 12 that holds today turns red by the tool; and the check passed.
+ If none does I say so in one line and go on.
