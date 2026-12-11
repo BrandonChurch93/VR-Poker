@@ -4573,3 +4573,28 @@ Against the list by nearness (2550, 2578, 3894, 3905, 4124, 4179, 4222): 2578, 3
 3909, 4134, 4247 are. Three float32 records made from QH4's float32 places with these 8 shortened (the record maker's
 print: 28 places kept bit for bit; greatest move 1.419 mm in each; mean 0.668, 0.604, 0.54 mm at 0.75, 0.5, 0.25).
 Jobs 1178 (times 0.5), 1179 (0.75), 1180 (0.25) count each, one at a time. No file written; nothing built; no bar moved.
+
+## 7:16 PM MT, Dec 10: job 1178 read (371 s): QH4 with the 8 carrying places times 0.5
+
+MEASURED by the tools' prints (counts in memory on the standing rough 0ede6f9a with the record e1abe646; not a file;
+each record says 0 files differing from commit e3550107c). QH5's number in brackets. Seat reads: 26.3; 13.3; 26.3
+mirrored; 13.3 mirrored.
+
+- Bars red by the counts: none. Bar 1: over 3 mm 0; over 2 mm 737 (714); greatest 2.81 mm (2.81). Bars 2 and 3: turned
+  over 0, newly against normals 0, area 0: 0, places split 0, outside the box 0, greatest move 1.419 mm.
+  Bar 4: 538; 1,097; 2,147; 3,200 (538; 1,092; 2,149; 3,179) against the standing 554; 1,187; 2,209; 3,366.
+  Bar 5: 482; 1,210; 1,903; 3,337 (482; 1,197; 1,905; 3,287) against 482; 1,281; 1,921; 3,488. The mirrored 26.3 cell
+  stands AT its bar here too (482, room 0).
+- Px above the brows over 0.25 mm, toward / from his: 1,230 / 1,067; 1,469 / 2,295; 1,151 / 1,022; 1,435 / 2,326
+  (1,258 / 1,144; 1,564 / 2,569; 1,186 / 1,135; 1,545 / 2,700). Over 1 mm: 69 / 52; 133 / 30; 66 / 49; 95 / 28.
+  Temples over 0.25 mm: 810 / 101; 3,397 / 379; 851 / 98; 3,487 / 425 (814 / 141; 3,404 / 546; 855 / 109; 3,481 / 465).
+- In the box over 0.25 mm (the two parts' numbers summed by me): 1,593 / 1,050; 3,115 / 2,589; 1,488 / 1,070;
+  2,821 / 2,625 (1,625 / 1,167; 3,217 / 3,030; 1,527 / 1,194; 2,925 / 3,039).
+- By the carrying corner: px that change 3,208; 7,540; 3,122; 7,673 (3,357; 8,083; 3,285; 8,191); places with more px
+  from his than toward in all four reads: 4: 2509, 2550, 4179, 4222 (QH5: 8).
+
+Read of it: all five bars met by count; px from his fall in every read against QH5 (at 13.3 in the box 2,589 against
+3,030; mirrored 2,625 against 3,039) and the px toward his fall less (3,115 against 3,217; 2,821 against 2,925); his
+nearer cells stand higher than QH5's (1,097; 3,200; 1,210; 3,337 against 1,092; 3,179; 1,197; 3,287), under their
+bars; his points over 2 mm 737 against 714. Above the brows at 13.3 from his stays over toward (2,295 against 1,469).
+Not worded as a rule until jobs 1179 and 1180 have read. No file written; nothing built; no bar moved.

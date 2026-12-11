@@ -1,0 +1,19 @@
+start 7:09:14 PM rough 0ede6f9a his 0e612e02 record e1abe646
+points moved 36 ; greatest move mm 1.419 ; mean 0.604
+points named 8 ; points whose move is shortened (with those that share a place) 8 [2509, 2550, 3909, 4124, 4134, 4179, 4222, 4247]
+standing bar 1 {'hisSeenPoints': 92432, 'medianMm': 0.5, 'p95Mm': 1.45, 'greatestMm': 3.44, 'over1mm': 15223, 'over2mm': 1231, 'over3mm': 29}
+the record WHOLE bar 1 {'hisSeenPoints': 92432, 'medianMm': 0.5, 'p95Mm': 1.42, 'greatestMm': 2.81, 'over1mm': 14978, 'over2mm': 737, 'over3mm': 0}
+the record WHOLE bars 2 and 3 {'pointsMoved': 36, 'placesMoved': 33, 'outsideTheBox': 0, 'greatestMoveMm': 1.419, 'movesOver1p5Mm': 0, 'trianglesWithAMovedCorner': 154, 'statesRead': 13, 'placesSplit': 0, 'turnedOver': 0, 'newlyAgainstTheirPointsNormals': 0, 'ofArea0': 0, 'ofArea0Standing': 0}
+the record WHOLE seat 26.3 [('ours', 538, 'standing', 554), ('hisN', 1097, 'standing', 1187)]
+the record WHOLE seat 13.3 [('ours', 2147, 'standing', 2209), ('hisN', 3200, 'standing', 3366)]
+the record WHOLE seat 26.3 MIRRORED [('ours', 482, 'standing', 482), ('hisN', 1210, 'standing', 1281)]
+the record WHOLE seat 13.3 MIRRORED [('ours', 1903, 'standing', 1921), ('hisN', 3337, 'standing', 3488)]
+the record WHOLE bars red by the counts: []
+the named points times 1.0 bar 1 {'hisSeenPoints': 92432, 'medianMm': 0.5, 'p95Mm': 1.42, 'greatestMm': 2.81, 'over1mm': 14978, 'over2mm': 737, 'over3mm': 0}
+the named points times 1.0 bars 2 and 3 {'pointsMoved': 36, 'placesMoved': 33, 'outsideTheBox': 0, 'greatestMoveMm': 1.419, 'movesOver1p5Mm': 0, 'trianglesWithAMovedCorner': 154, 'statesRead': 13, 'placesSplit': 0, 'turnedOver': 0, 'newlyAgainstTheirPointsNormals': 0, 'ofArea0': 0, 'ofArea0Standing': 0}
+the named points times 1.0 seat 26.3 [('ours', 538, 'standing', 554), ('hisN', 1097, 'standing', 1187)]
+the named points times 1.0 seat 13.3 [('ours', 2147, 'standing', 2209), ('hisN', 3200, 'standing', 3366)]
+the named points times 1.0 seat 26.3 MIRRORED [('ours', 482, 'standing', 482), ('hisN', 1210, 'standing', 1281)]
+the named points times 1.0 seat 13.3 MIRRORED [('ours', 1903, 'standing', 1921), ('hisN', 3337, 'standing', 3488)]
+the named points times 1.0 bars red by the counts: []
+exit 0 7:11:50 PM
