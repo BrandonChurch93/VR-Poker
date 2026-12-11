@@ -4503,3 +4503,35 @@ the points that share its place): its px, the four ways (stood before his / behi
 toward his, from his, and the middle of ours less his at standing; the points with more px from his than toward, in
 each seat read and in all four. On QH5's float32 record. It names no bar and words no rule. No file written; nothing
 built; the ONE build unspent; no bar moved.
+
+## 7:05 PM MT, Dec 10: job 1176 read (109 s): QH5's px by the corner that carries them
+
+MEASURED by the tool's print (a count in memory on the standing rough 0ede6f9a with QH5's record 596298bf; the record
+says 0 files differing from commit 168b4dd09). 33 moved places, 154 triangles with a moved corner. The px that change
+by over 0.25 mm where his file has a place read 3,357; 8,083; 3,285; 8,191, as job 1173 read them; of those 19; 74;
+22; 76 lie on a front triangle with no moved corner at standing. Seat reads: 26.3; 13.3; 26.3 mirrored; 13.3 mirrored.
+
+Places with more px from his than toward in ALL four reads, by the carrying corner: 8: 2509, 2550, 3894, 3909, 4134,
+4179, 4222, 4247. (By nearness in the picture, job 1173, the list read 2550, 2578, 3894, 4222.)
+
+| place | place mm | QH5 move mm | px toward / from his in the four reads | ours less his at standing, middle mm |
+|---|---|---|---|---|
+| 2509 | (-6.9, 80.2, 9.9) | 1.4 | 2 / 49; 13 / 250; 3 / 61; 12 / 287 | -0.457; -0.467; -0.732; -0.767 |
+| 2550 | (9.5, 85.8, 5.5) | 0.674 | 5 / 101; 16 / 474; 12 / 79; 44 / 354 | -0.295; -0.306; -0.142; -0.162 |
+| 3894 | (-83.2, 77.8, -30.4) | 0.391 | 0 / 7; 5 / 27; 1 / 2; 2 / 14 | 4.695; 4.312; 0.457; 0.292 |
+| 3909 | (-81.2, 73.0, -26.7) | 0.785 | 4 / 66; 10 / 248; 9 / 16; 27 / 52 | 2.309; 2.303; 0.767; 0.566 |
+| 4134 | (-19.5, 105.8, -3.3) | 1.361 | 27 / 51; 30 / 104; 30 / 103; 14 / 274 | 0.482; 0.715; 0.465; 0.767 |
+| 4179 | (-17.6, 88.2, 13.5) | 0.745 | 58 / 149; 328 / 592; 65 / 165; 320 / 618 | 0.184; 0.077; 0.241; 0.152 |
+| 4222 | (-7.0, 99.7, 7.6) | 0.706 | 56 / 148; 282 / 534; 58 / 169; 287 / 569 | 0.179; 0.048; 0.086; 0.048 |
+| 4247 | (2.8, 91.7, 14.8) | 0.98 | 19 / 33; 73 / 139; 13 / 26; 48 / 110 | 0.346; 0.234; 0.316; 0.265 |
+
+Of the 7 points QH5 shortened (a list by nearness): 2578 and 3905 carry 0 px in every read; 4124 carries 13; 49; 20; 83
+px, more of them toward his (8 / 5; 38 / 11; 11 / 9; 51 / 32); 2550, 3894, 4179, 4222 are on the list above. Not
+shortened by QH5 and on the list above: 2509, 3909, 4134, 4247.
+At 13.3 the ways read: 2509 and 2550 stood before his and come nearer (233 and 369 px); 3909 stood behind his and goes
+farther back (248); 4179 and 4222 stood within 0.2 mm of his and go back (426 and 388 px stood before his and go back;
+494 and 428 stood behind and go farther back).
+
+So the 7:00 PM read's "not so" at 2578 and 3905 has its answer by this count: they carry no px; the px near them in
+the picture are carried by other corners. QH5's bars and px counts stand as counted; its choice of points rested on a
+list by nearness. It names no bar and words no rule. No file written; nothing built; the ONE build unspent; no bar moved.

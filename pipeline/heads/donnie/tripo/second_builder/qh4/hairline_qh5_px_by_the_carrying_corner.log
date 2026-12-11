@@ -1,0 +1,8 @@
+start 7:02:52 PM rough 0ede6f9a his 0e612e02 record 596298bf
+points moved 36 ; greatest move mm 1.419 ; mean 0.622
+seat 26.3 {'pxThatChangeByOver0p25MmWhereHisFileHasAPlace': 3357, 'ofThosePxWhoseFrontTriangleAtStandingHasNoMovedCorner': 19, 'placesWhosePxGoFromHisInMorePxThanToward': [2509, 2550, 3894, 3909, 4134, 4179, 4222, 4247, 4427, 4438, 4447]}
+seat 13.3 {'pxThatChangeByOver0p25MmWhereHisFileHasAPlace': 8083, 'ofThosePxWhoseFrontTriangleAtStandingHasNoMovedCorner': 74, 'placesWhosePxGoFromHisInMorePxThanToward': [2509, 2550, 3894, 3909, 4134, 4179, 4222, 4247, 4548]}
+seat 26.3 MIRRORED {'pxThatChangeByOver0p25MmWhereHisFileHasAPlace': 3285, 'ofThosePxWhoseFrontTriangleAtStandingHasNoMovedCorner': 22, 'placesWhosePxGoFromHisInMorePxThanToward': [2509, 2550, 3894, 3909, 4134, 4140, 4179, 4222, 4247, 4438]}
+seat 13.3 MIRRORED {'pxThatChangeByOver0p25MmWhereHisFileHasAPlace': 8191, 'ofThosePxWhoseFrontTriangleAtStandingHasNoMovedCorner': 76, 'placesWhosePxGoFromHisInMorePxThanToward': [2509, 2550, 3894, 3909, 4134, 4179, 4222, 4238, 4247, 4391]}
+places with more px from his than toward in all the seat reads [2509, 2550, 3894, 3909, 4134, 4179, 4222, 4247]
+exit 0 7:04:41 PM
