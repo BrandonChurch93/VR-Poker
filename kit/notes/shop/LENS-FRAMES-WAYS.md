@@ -2621,3 +2621,47 @@ being named, and the group is run whole before any naming. So the six red rows t
 section 33 (P15 on the rough tier and on the film tier; flareglow (c); the three rows of
 tests/shop.overframe.browser.test.ts) are not read on fcdb1c5c: UNKNOWN there. Whether any of those rows' files
 reads the one file that differs I have not looked into.
+
+## 52. The six red rows read on the merge with the joiner's tip 0743e0b4 (6:11 PM MT)
+
+A read. Nothing built, nothing named; no src, test, bar, pin or limit changed. It ends section 51's UNKNOWN.
+
+**Why by a run and not by reading (MEASURED, `git show fcdb1c5c:<file>`).** The three browser files open the whole
+page through tools/lib/page.mjs, so src/scenes/table/cards.ts, the one file the joiner's new tip changes, is in
+what they draw.
+
+**The runs on the local merge fcdb1c5c (MEASURED; `npx vitest run --project browser <file>`, each alone, one at a
+time, free disk printed before each).**
+
+| file | disk before | start to end, MT | read |
+| --- | --- | --- | --- |
+| tests/shop.overframe.browser.test.ts | 6,027 MB | 5:59:45 to 6:00:35 PM | exit 1; 3 failed, 3 passed, of 6; 49.56 s |
+| tests/shop.flareglow.browser.test.ts | 6,027 MB | 6:00:40 to 6:02:57 PM | exit 1; 1 failed, 3 passed, of 4; 135.65 s |
+| tests/shop.printpicture.browser.test.ts | 6,022 MB | 6:03:02 to 6:10:58 PM | exit 1; 2 failed, 30 passed, 4 skipped, of 36; 475.13 s |
+
+**The red, by row and by word (MEASURED in the prints).**
+
+- overframe, "the snap's first frame (tick 1458), the camera held …": "expected 101 to be less than or equal to
+  100", 14,053 ms. Its print: the page's own count 100 draws, the lens's part 1, together 101.
+- overframe, "the snap's first frame (tick 1458): the shop draws no more than its share of 10": "expected 12 to be
+  less than or equal to 10", 3,332 ms.
+- overframe, "the snap's first frame (tick 1458) on its first drawing …": "expected 13 to be less than or equal to
+  10", 4,072 ms.
+- flareglow (c): "the ring's cloth px 4696; with R over 240: 2836, 0.604 of them …: expected 0.6039182282793867 to
+  be less than or equal to 0.35". The light's.
+- printpicture P15, twice (the rough tier's and the film tier's): "px of the print's picture that are the snap's
+  own print: expected 54220 to be +0". The first table's to turn (B5656).
+
+**Against the afternoon's read on fcab55c7 (MEASURED, `diff` of the two prints with the colour codes taken out).**
+The rows' marks, row by row, are the same in all three files (the row times left out of the compare). The
+`MEASURED` lines and the `AssertionError` lines of overframe (4 lines) and of flareglow (8 lines) are the same to
+the letter. Of printpicture's 34 `MEASURED` lines, 32 are the same to the letter; the two that differ are P16.8's
+two lines of this machine's times in ms, which carry no bar (B5713 (1)). The longest row of the three files that
+has a time printed: 14,322 ms.
+
+**What it comes to.** On these three files the joiner's move from 3d532969 to 0743e0b4 changes no count, no px
+number and no row's mark that the prints show. The six red rows are the same six, each held by the ruling that
+holds it: overframe's three by B5850 (1), B5883 (1) and B5904 (2); flareglow (c) the light's by B5643; P15 the
+first table's by B5656. Of the shop's group of 89 files, six are read on fcdb1c5c: these three, and in section
+51 tests/shop.print.test.ts, tests/shop.cap.test.ts and tests/shop.economy-stress.test.ts. The other 83 were not
+run there.
