@@ -351,3 +351,27 @@ gate's row mouth.bytes, red by record.
 
 Forecast cells of this paper in all, by python3: A 4, B 7, R 4,
 P 6 = 21; not held 4 (B6 on -x, R1 on +x, R2, R3).
+
+## The ring's finds against his records (2:42 PM MT, by file, in part)
+
+Read: the headers of four of his tools (corner_points_onto_a_line.py,
+corner_moves_blend.py, corner_split.py, mouth_corners.py; all first
+committed before second_builder was begun). No json of his was
+opened for this; so "in part".
+
+- Film, "the ring's farthest point at the laugh is not the rest
+  corner": KNOWN in his records as a shape of the file, not written
+  there as a fault. corner_points_onto_a_line.py's header names
+  "the corner's cluster (2464, 2222, 2401, 8154, 2342)" on film
+  e4ee031d at the widest speech: my +x corner 2342 and the three
+  points next to it on the lower arc (2401, 8154, 2222) are four of
+  its five. His read is of the widest speech from the seat; mine of
+  the laugh head-on.
+- Rough, "the opening's ends at the laugh are about 9.5 mm tall":
+  NOT in those four headers. corner_split.py names the rough's far
+  corner by points of the file NOT FITTED (2868, 2869, 6494; rows
+  2918 to 2920); the fitted rough's points carry other numbers, so
+  no point of mine is matched to his by number. Whether a json of
+  his holds it: NOT READ.
+- The placed film against the fit of this folder's film: not read
+  against his records.
