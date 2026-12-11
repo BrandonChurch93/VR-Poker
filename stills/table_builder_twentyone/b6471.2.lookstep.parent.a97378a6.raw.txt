@@ -1,0 +1,59 @@
+HEAD a97378a6d2ebc40be872409cee0ad7c0faea5ad4 changes 0 (the probe tests/zz_lookstep.test.ts untracked beside)
+PROBE /home/user/probes/zz_lookstep.test.ts sha256 659cfd7d42483b907e80261e94caf008777b520742961dcd72b405c8f5fd8f73
+COMMAND ZZ_CUT=30968 NO_COLOR=1 npx vitest run --project unit tests/zz_lookstep.test.ts   (by /tmp/probe.sh zz_lookstep /home/user/prints/b6471.2.lookstep.parent.a97378a6.raw.txt ZZ_CUT=30968)
+START 1:51:00 PM free 4327 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_lookstep.test.ts > zz_lookstep > seed 2, the cut at tick 30968: the men for 8 ticks before it, and Sal's left hold's step on it posed four ways
+LOOKSTEP seed 2, the cut at tick 30968: Sal's action "deal the draw" variant 0 since 30968; on the tick before: "puff his cigar" variant 2 since 30908
+LOOKSTEP tick 30960 (cut - 8) Sal: action "puff his cigar" variant 2 since 30908 until 31092; look Donnie variant 1 since 30852 until 30924; line null since 30813; his left hold's step as drawn 0.47 mm
+LOOKSTEP tick 30960 (cut - 8) Vince: action "idle" variant 0 since 30592 until 30608; look Sal variant 2 since 30888 until 30989; line null since 29424; his left hold's step as drawn 0.04 mm
+LOOKSTEP tick 30960 (cut - 8) Donnie: action "idle" variant 0 since 30672 until 30688; look cards variant 0 since 30804 until 31078; line null since 30050; his left hold's step as drawn 0.38 mm
+LOOKSTEP tick 30961 (cut - 7) Sal: action "puff his cigar" variant 2 since 30908 until 31092; look Donnie variant 1 since 30852 until 30924; line null since 30813; his left hold's step as drawn 0.00 mm
+LOOKSTEP tick 30961 (cut - 7) Vince: action "idle" variant 0 since 30592 until 30608; look Sal variant 2 since 30888 until 30989; line null since 29424; his left hold's step as drawn 0.00 mm
+LOOKSTEP tick 30961 (cut - 7) Donnie: action "idle" variant 0 since 30672 until 30688; look cards variant 0 since 30804 until 31078; line null since 30050; his left hold's step as drawn 0.00 mm
+LOOKSTEP tick 30962 (cut - 6) Sal: action "puff his cigar" variant 2 since 30908 until 31092; look Donnie variant 1 since 30852 until 30924; line null since 30813; his left hold's step as drawn 0.00 mm
+LOOKSTEP tick 30962 (cut - 6) Vince: action "idle" variant 0 since 30592 until 30608; look Sal variant 2 since 30888 until 30989; line null since 29424; his left hold's step as drawn 0.00 mm
+LOOKSTEP tick 30962 (cut - 6) Donnie: action "idle" variant 0 since 30672 until 30688; look cards variant 0 since 30804 until 31078; line null since 30050; his left hold's step as drawn 0.00 mm
+LOOKSTEP tick 30963 (cut - 5) Sal: action "puff his cigar" variant 2 since 30908 until 31092; look Donnie variant 1 since 30852 until 30924; line null since 30813; his left hold's step as drawn 0.00 mm
+LOOKSTEP tick 30963 (cut - 5) Vince: action "idle" variant 0 since 30592 until 30608; look Sal variant 2 since 30888 until 30989; line null since 29424; his left hold's step as drawn 0.00 mm
+LOOKSTEP tick 30963 (cut - 5) Donnie: action "idle" variant 0 since 30672 until 30688; look cards variant 0 since 30804 until 31078; line null since 30050; his left hold's step as drawn 0.00 mm
+LOOKSTEP tick 30964 (cut - 4) Sal: action "puff his cigar" variant 2 since 30908 until 31092; look Donnie variant 1 since 30852 until 30924; line null since 30813; his left hold's step as drawn 0.40 mm
+LOOKSTEP tick 30964 (cut - 4) Vince: action "idle" variant 0 since 30592 until 30608; look Sal variant 2 since 30888 until 30989; line null since 29424; his left hold's step as drawn 0.07 mm
+LOOKSTEP tick 30964 (cut - 4) Donnie: action "idle" variant 0 since 30672 until 30688; look cards variant 0 since 30804 until 31078; line null since 30050; his left hold's step as drawn 0.41 mm
+LOOKSTEP tick 30965 (cut - 3) Sal: action "puff his cigar" variant 2 since 30908 until 31092; look Donnie variant 1 since 30852 until 30924; line null since 30813; his left hold's step as drawn 0.00 mm
+LOOKSTEP tick 30965 (cut - 3) Vince: action "idle" variant 0 since 30592 until 30608; look Sal variant 2 since 30888 until 30989; line null since 29424; his left hold's step as drawn 0.00 mm
+LOOKSTEP tick 30965 (cut - 3) Donnie: action "idle" variant 0 since 30672 until 30688; look cards variant 0 since 30804 until 31078; line null since 30050; his left hold's step as drawn 0.00 mm
+LOOKSTEP tick 30966 (cut - 2) Sal: action "puff his cigar" variant 2 since 30908 until 31092; look Donnie variant 1 since 30852 until 30924; line null since 30813; his left hold's step as drawn 0.00 mm
+LOOKSTEP tick 30966 (cut - 2) Vince: action "idle" variant 0 since 30592 until 30608; look Sal variant 2 since 30888 until 30989; line null since 29424; his left hold's step as drawn 0.00 mm
+LOOKSTEP tick 30966 (cut - 2) Donnie: action "idle" variant 0 since 30672 until 30688; look cards variant 0 since 30804 until 31078; line null since 30050; his left hold's step as drawn 0.00 mm
+LOOKSTEP tick 30967 (cut - 1) Sal: action "puff his cigar" variant 2 since 30908 until 31092; look Donnie variant 1 since 30852 until 30924; line null since 30813; his left hold's step as drawn 0.00 mm
+LOOKSTEP tick 30967 (cut - 1) Vince: action "idle" variant 0 since 30592 until 30608; look Sal variant 2 since 30888 until 30989; line null since 29424; his left hold's step as drawn 0.00 mm
+LOOKSTEP tick 30967 (cut - 1) Donnie: action "idle" variant 0 since 30672 until 30688; look cards variant 0 since 30804 until 31078; line null since 30050; his left hold's step as drawn 0.00 mm
+LOOKSTEP tick 30968 (cut) Sal: action "deal the draw" variant 0 since 30968 until 31048; look Donnie variant 1 since 30852 until 31048; line null since 30813; his left hold's step as drawn 12.12 mm
+LOOKSTEP tick 30968 (cut) Vince: action "idle" variant 0 since 30592 until 30608; look You variant 0 since 30968 until 31051; line null since 29424; his left hold's step as drawn 0.11 mm
+LOOKSTEP tick 30968 (cut) Donnie: action "ask for cards" variant 0 since 30968 until 31060; look cards variant 0 since 30804 until 31078; line null since 30050; his left hold's step as drawn 0.44 mm
+LOOKSTEP keys of Sal's slice that differ between the tick before and the cut: look keys [lookUntil]; other keys [action, actionSince, actionUntil, args, before, befores, beforesLong, busyUntil, cut, cutOf, from, head, inbox, mouth, variant]
+LOOKSTEP look before: at Donnie variant 1 since 30852 until 30924; look on the cut: at Donnie variant 1 since 30852 until 31048
+LOOKSTEP Sal's left hold's step on the cut, from where it was drawn on tick 30967:
+LOOKSTEP   A as it is:                         12.12 mm (x -10.24, y 5.48, z 3.48)
+LOOKSTEP   B his look kept, his action new:    12.12 mm (x -10.24, y 5.48, z 3.48)
+LOOKSTEP   C his action kept, his look new:    0.32 mm (x 0.00, y -0.32, z 0.00)
+LOOKSTEP   D both kept (the slice before):     0.32 mm (x 0.00, y -0.32, z 0.00)
+LOOKSTEP   between the four: A from B (the look's part with the new action) 0.00 mm (x 0.00, y 0.00, z 0.00); A from C (the action's part with the new look) 12.27 mm (x -10.24, y 5.80, z 3.48); C from D (the look's part with the old action) 0.00 mm (x 0.00, y 0.00, z 0.00); B from D (the action's part with the old look) 12.27 mm (x -10.24, y 5.80, z 3.48)
+LOOKSTEP   drawn as he is again after the four: 0.00 mm from A
+
+ ✓ |unit| tests/zz_lookstep.test.ts (1 test) 7714ms
+     ✓ seed 2, the cut at tick 30968: the men for 8 ticks before it, and Sal's left hold's step on it posed four ways  7712ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  20:51:01
+   Duration  10.60s (transform 2.16s, setup 0ms, import 2.71s, tests 7.71s, environment 0ms)
+
+EXIT 0
+END 1:51:11 PM
+Headset: UNKNOWN
+after: changes 0, zz 0
+PROBE DONE
