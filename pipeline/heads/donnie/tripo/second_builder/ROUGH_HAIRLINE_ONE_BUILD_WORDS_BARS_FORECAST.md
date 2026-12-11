@@ -731,3 +731,47 @@ over 73 there would be a red of my tree's drawing beside the record, said at onc
 "as standing in my tree", not "within the row's floor". (2) rough: 1 leaf differs, "head"; other than head 0. Film: 1
 leaf, "head" (2da45963 for db9ba1f1); other than head 0. On the tree as it lies: 0 and 0.
 Cost: about 380 s (four stills at about 90 s; the lips' read 3 s a run); 0 MB on /; under 12 MB on /dev/shm.
+
+## 7:34 AM MT, Dec 11: the two rows BY VALUE are read (job 1260, 81 s; disk 2,706 MB before and after)
+MEASURED from commit 3d39c3c02 with 0 files differing; records qh4/x5_by_value.*.json and the job's log. A read on the
+scratch file fitted: it calls nothing MET and places nothing; nothing was laid in the join's tree (j3: 0 files differing).
+MISSES FIRST: the cost. I wrote about 380 s; it took 81 s (a rough still drew in 12 to 24 s, not 90). No other line missed.
+- THE DARK LINE above the tooth tops, the laugh's peak, 26.3, box 700,515,885,615, the row's floor 73 columns:
+  | head, fitted | gl: columns with a line of 167, dark px | ss: columns with a line of 167, dark px |
+  |---|---|---|
+  | the tree's record of 6d6ee6fb (page tree b08c7556) | 72, 178 | 73, 179 |
+  | standing 6d6ee6fb drawn in my tree /tmp/w/j2 | 72, 178 | 73, 179 |
+  | x5 scratch 1a3f4fea drawn in my tree | 72, 178 | 73, 179 |
+  The columns' x are the same list for both heads on each drawer; columns whose first tooth-like px is not the top 96 (gl)
+  and 95 (ss) for both. BY VALUE the fitted x5 reads as the standing fitted rough, at the row's floor on ss (73 of 73).
+  The row itself stays red by record for any rough but 6d6ee6fb until its record is written for a landed file.
+- THE PX THAT DIFFER between the two fitted files' stills at the laugh's peak (26.3): gl 6,144 px, 917 by over 8 of 255,
+  greatest 251; ss 5,939 px, 930 by over 8, greatest 252; ONE box holds them: 266 by 164 px from 688,150 (gl), 267 by 165
+  (ss): rows 150 to 314, above the row's box (rows 515 to 615), which they do not meet. This is the hairline in a drawing
+  for the first time: SOME HUNDREDS OF PX DIFFER BY OVER 8 and the greatest difference is near the whole range. Whether a
+  reader sees it at 1x is UNKNOWN; no px-over-8 bar is worded for the rough hairline; by B3311 a difference no reader sees
+  is not a step, and one a reader does see is not thereby toward Brandon's file. The count's line says toward (px over
+  1 mm either way under standing by 231; 249; 142; 42); the drawing says only that the px differ.
+- THE LIPS' MEASURES (the tree's measureLips by its --dir; 38 leaves a set): fitted x5 rough: 1 leaf differs from the
+  record, "head" (6d6ee6fb -> 1a3f4fea); other than head 0. Fitted standing film: 1 leaf, "head" (db9ba1f1 -> 2da45963);
+  other than head 0. The tree as it lies: 0 and 0. BY VALUE the lips' measures read as the record's.
+SO: of the gate's three rows red by record, b. and c. read BY VALUE as the standing fitted rough; a. reads which file is
+landed and has no value. The trial is not stopped by them. It places nothing and is offered to no one.
+
+## 7:34 AM MT, Dec 11: WORDS AND A FORECAST for row (c), before it runs
+(c) EIGHT STILLS AT REST AND TWO DRAWN AGAIN (job 1261): the seat's camera, 1600 by 900, tier rough, my page tree /tmp/w/j2;
+the standing rough 0ede6f9a and the x5 scratch rough a8b7eb27, UNFITTED, each on gl and on ss at 26.3 and at 13.3; and the
+standing rough drawn a second time at 13.3 on each drawer. THIS READ RUNS WITH THE NECK STEP AND THE JOIN'S FIT LEFT OUT
+(B6077 (5)): it is not laid beside a read that ran with them (job 1260's stills are of the fitted files). Then the px that
+differ between the two stills of one drawer and angle (two_stills_cropped_alike_at_1x.py, not changed): how many, how many
+by over 8 of 255, the box that holds them. NO px-over-8 bar is worded for the rough hairline: the numbers stand against no
+bar and call nothing MET. The stills go to no one. Job 1230's old stills are cleared first (B4934; their px records are in
+rhf6/stills2/).
+FORECAST: the standing drawn twice: 0 px differ on gl and on ss (if not 0, that count is the drawer's own noise and is said
+beside every number of that drawer). x5 against standing: more than 0 px differ on each of the four pairs; ONE box holds
+them, at the hairline, above the brows (the top of the box above px row 330 at 26.3 and above row 210 at 13.3, b4's brow
+boxes' tops; none at the lids, the ears or the mouth); more px at 13.3 than at 26.3. HOW MANY: job 1260 read the two FITTED files at the laugh's peak at 26.3: 6,144 px differ on gl and 5,939 on ss, 917 and 930
+by over 8, in a box of 266 by 164 px from 688,150. From that one read, for the unfitted files at rest: at 26.3 between
+4,000 and 8,000 px differ and between 600 and 1,300 by over 8, on each drawer; at 13.3 between 16,000 and 32,000 and
+between 2,400 and 5,200 (four times the px a place covers). Outside these: a miss, said first.
+Cost: between 150 and 900 s (ten stills; job 1260 drew a rough still in 12 to 24 s, job 1230 a film still in about 90 s); 0 MB on /; about 20 MB on /dev/shm, 20 MB freed first.

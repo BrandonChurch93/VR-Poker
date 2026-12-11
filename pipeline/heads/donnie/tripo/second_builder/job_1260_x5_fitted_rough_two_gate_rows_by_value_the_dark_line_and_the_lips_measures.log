@@ -1,0 +1,28 @@
+job 1260 start 7:32:19 AM free on / 2706 MB; main 3d39c3c02, 0 files differing
+j2 3ee7ed375 differs 0; j3 0743e0b4e differs 0
+== (2) the tree as it lies
+Donnie rough: head file laid 6d6ee6fb; leaves 38; that differ from the record 0; other than head 0: []
+Donnie film: head file laid db9ba1f1; leaves 38; that differ from the record 0; other than head 0: []
+exit 0
+== (2) the fitted x5 rough and the fitted standing film, by --dir
+Donnie rough: head file laid 1a3f4fea; leaves 38; that differ from the record 1; other than head 0: [{"key":"head","record":"\"6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a\"","now":"\"1a3f4fea6c2d866dd78d02c69ba6fa961139a3339420b275caed6866bbe50fe1\""}]
+Donnie film: head file laid 2da45963; leaves 38; that differ from the record 1; other than head 0: [{"key":"head","record":"\"db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c\"","now":"\"2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de\""}]
+exit 0
+j3 differs 0 7:32:24 AM
+free before the browser 2706 MB
+line.standing.laugh.gl exit 0 7:32:37 AM
+line.x5.laugh.gl exit 0 7:32:49 AM
+line.standing.laugh.ss exit 0 7:33:14 AM
+line.x5.laugh.ss exit 0 7:33:38 AM
+stills done
+stills 4; j2 differs 0
+the tree's record (head 6d6ee6fb, page tree b08c7556): gl 72 of 167 columns (178 px), ss 73 of 167 columns (179 px); the row's floor 73
+standing gl: reader exit 0; head 6d6ee6fb; drawer asked gl; columns with a teeth top 167; whose first tooth-like px is not the top 96; COLUMNS WITH A LINE 72; dark px 178; at x [732, 733, 734, 735, 736, 737, 738, 739, 740, 741, 742, 743, 744, 746, 747, 748, 750, 751, 757, 758, 809, 814, 815, 816, 817, 818, 819, 820, 821, 822, 823, 824, 825, 826, 827, 828, 829, 830, 831, 832, 833, 834, 835, 839, 840, 841, 842, 843, 844, 845, 846, 847, 848, 849, 850, 851, 852, 853, 854, 855, 856, 857, 858, 859, 860, 861, 862, 863, 864, 865, 866, 867]
+x5 gl: reader exit 0; head 1a3f4fea; drawer asked gl; columns with a teeth top 167; whose first tooth-like px is not the top 96; COLUMNS WITH A LINE 72; dark px 178; at x [732, 733, 734, 735, 736, 737, 738, 739, 740, 741, 742, 743, 744, 746, 747, 748, 750, 751, 757, 758, 809, 814, 815, 816, 817, 818, 819, 820, 821, 822, 823, 824, 825, 826, 827, 828, 829, 830, 831, 832, 833, 834, 835, 839, 840, 841, 842, 843, 844, 845, 846, 847, 848, 849, 850, 851, 852, 853, 854, 855, 856, 857, 858, 859, 860, 861, 862, 863, 864, 865, 866, 867]
+== px that differ, standing fitted and x5 fitted, the laugh's peak, gl
+{'px': [1600, 900], 'pxThatDiffer': 6144, 'theBoxThatHoldsThem': [688, 150, 266, 164], 'greatestDifferenceOf255': 251, 'pxThatDifferByOver8Of255': 917, 'leftOfColumn800': {'pxThatDiffer': 2426, 'box': [688, 170, 112, 144]}, 'fromColumn800On': {'pxThatDiffer': 3718, 'box': [800, 150, 154, 156]}}
+standing ss: reader exit 0; head 6d6ee6fb; drawer asked ss; columns with a teeth top 167; whose first tooth-like px is not the top 95; COLUMNS WITH A LINE 73; dark px 179; at x [732, 733, 734, 735, 736, 737, 738, 739, 740, 741, 742, 743, 744, 746, 747, 748, 750, 751, 756, 757, 758, 809, 814, 815, 816, 817, 818, 819, 820, 821, 822, 823, 824, 825, 826, 827, 828, 829, 830, 831, 832, 833, 834, 835, 839, 840, 841, 842, 843, 844, 845, 846, 847, 848, 849, 850, 851, 852, 853, 854, 855, 856, 857, 858, 859, 860, 861, 862, 863, 864, 865, 866, 867]
+x5 ss: reader exit 0; head 1a3f4fea; drawer asked ss; columns with a teeth top 167; whose first tooth-like px is not the top 95; COLUMNS WITH A LINE 73; dark px 179; at x [732, 733, 734, 735, 736, 737, 738, 739, 740, 741, 742, 743, 744, 746, 747, 748, 750, 751, 756, 757, 758, 809, 814, 815, 816, 817, 818, 819, 820, 821, 822, 823, 824, 825, 826, 827, 828, 829, 830, 831, 832, 833, 834, 835, 839, 840, 841, 842, 843, 844, 845, 846, 847, 848, 849, 850, 851, 852, 853, 854, 855, 856, 857, 858, 859, 860, 861, 862, 863, 864, 865, 866, 867]
+== px that differ, standing fitted and x5 fitted, the laugh's peak, ss
+{'px': [1600, 900], 'pxThatDiffer': 5939, 'theBoxThatHoldsThem': [688, 150, 267, 165], 'greatestDifferenceOf255': 252, 'pxThatDifferByOver8Of255': 930, 'leftOfColumn800': {'pxThatDiffer': 2331, 'box': [688, 170, 112, 145]}, 'fromColumn800On': {'pxThatDiffer': 3608, 'box': [800, 150, 155, 156]}}
+end 7:33:40 AM free on / 2706 MB; j3 differs 0; j2 differs 0

@@ -1,0 +1,23 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/lips_measured_by_key_of_the_tree_as_it_lies.mts",
+ "tree": "/tmp/w/j3",
+ "who": "Donnie",
+ "sets": {
+  "rough": {
+   "headFileLaid": "/tmp/w/j3/public/assets/men/donnie-head.rough.glb",
+   "headFileLaidSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+   "leavesInAll": 38,
+   "leavesThatDiffer": 0,
+   "leavesThatDifferOtherThanHead": 0,
+   "differing": []
+  },
+  "film": {
+   "headFileLaid": "/tmp/w/j3/public/assets/men/donnie-head.film.glb",
+   "headFileLaidSha256": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c",
+   "leavesInAll": 38,
+   "leavesThatDiffer": 0,
+   "leavesThatDifferOtherThanHead": 0,
+   "differing": []
+  }
+ }
+}

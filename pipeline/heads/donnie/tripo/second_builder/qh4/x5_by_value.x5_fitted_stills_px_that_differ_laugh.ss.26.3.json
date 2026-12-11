@@ -1,0 +1,47 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/two_stills_cropped_alike_at_1x.py",
+ "says": "the standing rough fitted 6d6ee6fb and the x5 scratch rough fitted 1a3f4fea from the seat at 26.3, the laugh's peak, drawer ss: the px that differ; no cut; a read on a scratch file",
+ "checkout": {
+  "commit": "3d39c3c02d74a1bcf3fa99690b13624c0ce0cf2e",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "a": {
+  "file": "line.standing.laugh.ss.png",
+  "sha256": "8c242040dcd2b0892a791a0210a167b0794479662f349ad5701f45e6eec463ed"
+ },
+ "b": {
+  "file": "line.x5.laugh.ss.png",
+  "sha256": "5dbf305182a2871e30650ba690a5b337a802c95f8a87095b21793eb40bd279ac"
+ },
+ "px": [
+  1600,
+  900
+ ],
+ "pxThatDiffer": 5939,
+ "theBoxThatHoldsThem": [
+  688,
+  150,
+  267,
+  165
+ ],
+ "greatestDifferenceOf255": 252,
+ "pxThatDifferByOver8Of255": 930,
+ "leftOfColumn800": {
+  "pxThatDiffer": 2331,
+  "box": [
+   688,
+   170,
+   112,
+   145
+  ]
+ },
+ "fromColumn800On": {
+  "pxThatDiffer": 3608,
+  "box": [
+   800,
+   150,
+   155,
+   156
+  ]
+ }
+}

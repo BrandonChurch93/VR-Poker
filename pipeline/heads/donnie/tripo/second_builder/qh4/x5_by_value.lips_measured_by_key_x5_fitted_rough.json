@@ -1,0 +1,35 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/lips_measured_by_key_of_the_tree_as_it_lies.mts",
+ "tree": "/tmp/w/j3",
+ "who": "Donnie",
+ "sets": {
+  "rough": {
+   "headFileLaid": "/dev/shm/f/x5men/donnie-head.rough.glb",
+   "headFileLaidSha256": "1a3f4fea6c2d866dd78d02c69ba6fa961139a3339420b275caed6866bbe50fe1",
+   "leavesInAll": 38,
+   "leavesThatDiffer": 1,
+   "leavesThatDifferOtherThanHead": 0,
+   "differing": [
+    {
+     "key": "head",
+     "record": "\"6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a\"",
+     "now": "\"1a3f4fea6c2d866dd78d02c69ba6fa961139a3339420b275caed6866bbe50fe1\""
+    }
+   ]
+  },
+  "film": {
+   "headFileLaid": "/dev/shm/f/x5men/donnie-head.film.glb",
+   "headFileLaidSha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+   "leavesInAll": 38,
+   "leavesThatDiffer": 1,
+   "leavesThatDifferOtherThanHead": 0,
+   "differing": [
+    {
+     "key": "head",
+     "record": "\"db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c\"",
+     "now": "\"2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de\""
+    }
+   ]
+  }
+ }
+}
