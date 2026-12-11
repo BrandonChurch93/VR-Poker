@@ -1,0 +1,36 @@
+rough left, all terms (control): 5 rings within 90 mm; what slants -0.58 to +0.39 mm; dents 30 mm or longer 0, shorter 0; rings with a place 0.8 mm under: []
+   gather:                      leaves -0.25 to +0.25 mm
+   hem_fold:                    leaves -0.06 to +0.06 mm
+   gather + hem_fold:           leaves -0.24 to +0.27 mm
+   diag1:                       leaves -0.01 to +0.01 mm
+   diag2:                       leaves -0.01 to +0.01 mm
+   cross_f:                     leaves -0.56 to +0.38 mm
+   diag1 + diag2 + cross_f:     leaves -0.57 to +0.38 mm
+   no fold term (the oval alone): leaves -0.01 to +0.01 mm
+rough right, all terms (control): 5 rings within 90 mm; what slants -0.52 to +0.48 mm; dents 30 mm or longer 0, shorter 0; rings with a place 0.8 mm under: []
+   gather:                      leaves -0.25 to +0.26 mm
+   hem_fold:                    leaves -0.05 to +0.04 mm
+   gather + hem_fold:           leaves -0.25 to +0.24 mm
+   diag1:                       leaves -0.01 to +0.01 mm
+   diag2:                       leaves -0.01 to +0.01 mm
+   cross_f:                     leaves -0.54 to +0.47 mm
+   diag1 + diag2 + cross_f:     leaves -0.54 to +0.47 mm
+   no fold term (the oval alone): leaves -0.00 to +0.00 mm
+film left, all terms (control): 11 rings within 90 mm; what slants -1.03 to +1.05 mm; dents 30 mm or longer 0, shorter 0; rings with a place 0.8 mm under: [1]
+   gather:                      leaves -0.95 to +0.89 mm
+   hem_fold:                    leaves -0.58 to +0.69 mm
+   gather + hem_fold:           leaves -1.06 to +1.03 mm
+   diag1:                       leaves -0.08 to +0.10 mm
+   diag2:                       leaves -0.08 to +0.10 mm
+   cross_f:                     leaves -0.40 to +0.36 mm
+   diag1 + diag2 + cross_f:     leaves -0.40 to +0.35 mm
+   no fold term (the oval alone): leaves -0.08 to +0.09 mm
+film right, all terms (control): 11 rings within 90 mm; what slants -1.11 to +1.03 mm; dents 30 mm or longer 0, shorter 1; rings with a place 0.8 mm under: [1]
+   gather:                      leaves -0.89 to +0.89 mm
+   hem_fold:                    leaves -0.44 to +0.45 mm
+   gather + hem_fold:           leaves -1.14 to +0.97 mm
+   diag1:                       leaves -0.01 to +0.01 mm
+   diag2:                       leaves -0.01 to +0.01 mm
+   cross_f:                     leaves -0.38 to +0.38 mm
+   diag1 + diag2 + cross_f:     leaves -0.38 to +0.38 mm
+   no fold term (the oval alone): leaves -0.01 to +0.00 mm

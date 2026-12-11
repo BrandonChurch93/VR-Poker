@@ -193,3 +193,41 @@ Forecast: the control within 0.2 mm of the measured ranges at both ends on both 
 I say so). diag1 and diag2 each leave under 0.1 mm on both tiers. cross_f leaves 0.3 to 0.9 mm on film. The gather with the fold
 kept under the hem, which run straight along the arm but come in over the first 20 mm, leave 0.4 to 1.2 mm on film at the first
 rings. UNKNOWN until summed.
+
+## Line 1: the sum read, 02:00 MT (by sum outside Blender, fold_terms.py, print t_fold_terms.txt; no build, no test run or touched; no bar called on it)
+
+The control, all terms together against the built files' lines of the 01:37 run: the same to the digit on all four sleeves.
+
+| sleeve | built file, MEASURED 01:37 | the sum, all terms | dents 30 mm or longer, shorter (file; sum) |
+|---|---|---|---|
+| rough left | -0.58 to +0.39 mm | -0.58 to +0.39 | 0, 0; 0, 0 |
+| rough right | -0.52 to +0.48 | -0.52 to +0.48 | 0, 0; 0, 0 |
+| film left | -1.03 to +1.05 | -1.03 to +1.05 | 0, 0; 0, 0 |
+| film right | -1.11 to +1.03 | -1.11 to +1.03 | 0, 1; 0, 1 |
+
+What the row's two takings-off leave of each term alone, mm (least to most over the rings within 90 mm, all strips):
+
+| term (build_hands.py) | written size | rough left | rough right | film left | film right |
+|---|---|---|---|---|---|
+| diag1, 2 round, slanting | 4.6 mm | -0.01 to +0.01 | -0.01 to +0.01 | as the oval alone | -0.01 to +0.01 |
+| diag2, 3 round, slanting | 3.2 mm | -0.01 to +0.01 | -0.01 to +0.01 | as the oval alone | -0.01 to +0.01 |
+| cross_f, 1.5 round, slanting | 2.6 mm | -0.56 to +0.38 | -0.54 to +0.47 | -0.40 to +0.36 | -0.38 to +0.38 |
+| gather, 5 and 8 round, along the arm | 2.6 and 1.5 mm | -0.25 to +0.25 | -0.25 to +0.26 | -0.95 to +0.89 | -0.89 to +0.89 |
+| the fold kept under the hem, along the arm | 0.9, 0.5 and the placket's 2.8 mm | -0.06 to +0.06 | -0.05 to +0.04 | -0.58 to +0.69 | -0.44 to +0.45 |
+| gather with the fold under the hem | | -0.24 to +0.27 | -0.25 to +0.24 | -1.06 to +1.03 | -1.14 to +0.97 |
+| no fold term, the oval alone | | -0.01 to +0.01 | -0.00 to +0.00 | -0.08 to +0.09 | -0.01 to +0.00 |
+
+Against the forecast: the control within 0.2 mm: HELD (0.00 on all eight ends). diag1 and diag2 under 0.1 mm each: HELD (0.01; on
+film left the 0.08 to 0.10 is the oval's own, the left sleeve's rise under the watch). cross_f 0.3 to 0.9 mm on film: HELD (0.36
+to 0.40). The gather with the fold under the hem 0.4 to 1.2 mm on film at the first rings: HELD (0.97 to 1.14).
+
+What the standing 0, 0, 0, 0 is made of (by the sum, which gives the built files' lines to the digit): the two terms the builder
+writes as the sleeve's diagonal wrinkles, 4.6 and 3.2 mm, leave 0.01 mm in the row's read, being of 2 and 3 whole turns round
+the arm; the one term the row can count as slanting, cross_f, leaves 0.38 to 0.56 mm, under the row's 0.8 mm; and film's deepest
+places, -1.03 and -1.11 mm, lie on the sleeve's first ring alone and are the gather and the hem's fold changing over the first
+20 mm, which run along the arm (film right's one shorter dent is there). On the rough tier nothing reaches 0.8 mm.
+
+It opens no road: the thirteen dent forms stay closed as recorded, 34 degrees, 3, 3, 4, 4 and 30,000 stay, and nothing is built.
+What it gives: the fold row's four lines can be read by sum for any form of the sleeve's folds without a build, with a control
+that holds to the digit as the sleeve stands. UNKNOWN: whether the sum holds to the digit for a form other than the standing one
+(not built, so not read); the ribs' row is not in this sum.
