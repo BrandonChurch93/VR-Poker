@@ -1,0 +1,82 @@
+fold2_draw_paper_and_page.txt -- the paper of the lead's B6227 (4) and the page of B6227 (5), by /root/vince_head_second, written from
+6:55 AM MT, Dec 11, 2026. NO RUN was made for it and NO DRAW is opened. Every number is MEASURED in a print or a file's own stamp
+named beside it, or it is called a FORECAST. No bar is reworded. No word here is on how anything reads to the eye.
+
+PART 1. THE PAPER: ONE DRAW OF THE FORM, at rest and at the laugh's peak, close and from the seat, beside the placed tip.
+What the draw would need that does not exist today: the form as a head file. The form is held in memory alone (B6227 (2): nothing
+  is written). A drawer takes a file by --head, so the form would be written ONCE to /dev/shm (not root, not the clone, no commit:
+  B6120 (4)), as the trial film's bytes with the 21 points' rows of the two stretch shapes put back to the tip's and the 6 rises
+  of fold2_three_reads_C_list.txt added, the stored normals as they are. Its byte count would be the trial film's, 9,989,532 B (read
+  C: 0 rows added, the stored min and max kept). That writing needs the lead's word and, by B6167 (2), its list of points in pushed
+  words first (21 + 6, the lists that stand pushed). Not asked here; named as the draw's first cost.
+MEASURED costs I hold, of the last two film draws, both from /dev/shm with TMPDIR and scratch in /dev/shm (draw.tip.print.txt and
+  draw.trial.print.txt in /dev/shm/fold2_sheet, 2:53:30 to 3:02:30 AM today, tool fold2_sheet_draw2.sh, six stills each):
+  266 s and 263 s; root free 1,656 -> 1,657 -> 1,657 MB (the draws took 0 MB of root); /dev/shm 3,751 -> 3,744 -> 3,738 MB
+  (7 and 6 MB for a folder of six stills); memory's low while each ran 4,260 and 4,213 MB against 6,921 and 6,949 MB before
+  (about 2,660 and 2,740 MB taken at the highest). By the stills' own time stamps in the tip's folder: 64 s from the tool's start
+  to the first close still, then 33 and 33 s for each further close still, 48, 44 and 43 s for each seat still.
+The tip's stills that lie kept and could stand beside (no draw of the tip): the laugh at tick 60, close and seat, in
+  /dev/shm/fold2_sheet/tip (drawn 2:53 AM by that tool); rest, close and seat, in /dev/shm/vh_w5/V_k00_film. A draw of one file
+  repeats: four kept folders of rest stills (L_C_film, D4_film_placed, V_s00_film, V_k00_film; stamps Dec 10 11:17 AM, 11:50 AM,
+  9:59 PM, 10:53 PM MT) hold close stills of 1,026,970 B and seat stills of 1,246,685 B with one and the same first 16 characters
+  of sha256 each (read at 6:53:41 AM). That the four were all drawn from the placed film with the light's file as it stands is by
+  their names and my notes; their own logs were not read again for this paper: STATED by me, not re-read.
+FORECAST of the cost, the form drawn by the two command lines the kept tip stills were drawn by (so each form still has a tip still
+  of the same line beside it): draw 1, --faces rest, two stills; draw 2, --faces laugh --line C6.21 --ticks 60, two stills. One
+  after the other, never side by side.
+    seconds: 95 to 130 each, 190 to 260 for both (from 64 + about 45 s); the writing of the form's file before them 65 to 80 s
+      under the cap; the read of the px after them under 20 s.
+    memory: 2,600 to 2,900 MB taken at the highest by each draw (the browser is not under my cap of 3,000,000 KB; the reads are).
+    root: 0 MB by the draws and the file; under 1 MB by the pushed words, tools and prints. No run under 1,640 MB; at 6:52:21 AM
+      root stood at 1,675 MB.
+    /dev/shm: 10 MB for the form's file, 5 MB for four stills, the browser's scratch while it runs (emptied by the tool after):
+      15 MB kept of 3,803 MB free.
+  Whether ONE drawer run with --faces rest,laugh gives stills equal to the two separate lines' is UNKNOWN to me (not tried); that
+  is why I forecast two short runs and not one.
+FORECAST of the px that differ, the form's still against the tip's still of the same line (any channel, any amount, of 921,600):
+    rest, close: 0 px.   rest, seat: 0 px.   Ground: read IV, the form's points against the tip's at the rest record apart by
+      0.0000 mm; the stored normals are the tip's; the bytes that differ lie in the two stretch shapes' rows, which weigh 0 at rest.
+    laugh, close: 400 to 6,000 px by any amount; by more than 8 levels 30 to 500. Less sure than the rest rows: I hold no count of
+      whole stills for the trial against the tip, only the two boxes. Ground: 77 points lie lower than the tip's (the trial's 98
+      lie lower by 0.024 to 0.860 mm, 21 of them go back) and 6 lie higher than the trial's by 0.08 to 0.83 mm; 1 px is 0.362 mm
+      close, so no point moves more than 2.4 px; the triangles that touch them are shaded anew.
+    laugh, close, inside H1's two boxes: px whose middle is on lower teeth 1 and 3, as the tip's (read IV, a SUM); the px there
+      that differ by any amount: 5 to 60.
+    laugh, seat: 10 to 170 px by any amount; by more than 8 levels 0 to 15 (1 px is 2.175 mm: no point moves more than 0.4 px).
+  If 5982's stored normal were turned as well (it is NOT in the form as held; read IV shows no state that buys the laugh without
+    cost at rest): at rest then no longer 0: close 0 to 200 px, seat 0 to 12 px. Guide: the closed make turned 25 normals and its
+    seat stills differ from the placed pair's in 66 px at rest and 56 at the laugh (the table's line 8).
+What the draw would NOT show: a face between rest and the laugh, a spoken line, the rough head, the toothpick's rows.
+
+PART 2. THE PAGE: three NOT MET lines most seen from the seat, with the count held and the cheapest read that would place the cause.
+(1) LINE 8, film (stored normals under the lower lip's line over 20 degrees off the laugh's own surface; the table says bar: none).
+    Held: 25 of 81 over 20, greatest 66.4 at 5982, the other 24 between 20.2 and 29.0 (read II). FROM THE SEAT, COUNT: the placed
+    pair's stills against the closed make that read 0 over 20: film rest 66 px differ (9 by over 3.0 Lum), film laugh 56 (7). On
+    sheet m514 two readers, blind, named no difference in any row (STATED by the clerk's mail, as the table has it).
+    What reads I to IV place already: at rest the stored normals lie within 1.1 degrees of the rest's own surface (0 of 81 over
+    20); the surface at 5982 turns 66.38 degrees between rest and the laugh. So the 25 are points whose SURFACE turns more than 20
+    degrees while the stored normal stays the rest's.
+    NOT placed: whether the film's shapes carry rows for the normals at all, and whether the page lays them. The port reads the
+    stored normal against the posed surface; if the page turns the normal with the shapes, line 8 reads something the page does
+    not draw; if it does not, no stored normal mends a point that turns over 40 degrees, and one that turns 20 to 40 can be bought
+    only by spending at rest.
+    THE CHEAPEST READ (its words are pushed apart as fold2_line8_cause_words_V.txt, this page's "first one's paper"): the placed
+    film's own list of shapes for the head's parts read by bytes (do the targets hold NORMAL rows; if so, how far do they turn the
+    25 at the laugh's weights); the game's source read for whether the page lays shape normals; and, in the port, each of the 25
+    points' own turn of surface between rest and the laugh. In memory, no file, no draw: 70 to 90 s, under 500 MB, root 0 MB.
+(2) P1, film (at the faces' own laugh at its peak no skin behind the lower lip over 0.5 mm over the rim; bar 0 points).
+    Held: 27 of 134, the highest 1.31 mm. FROM THE SEAT, COUNT in a kept still: 69 triangles; the middle 12 places in 12 px; an
+    8 x 8 grid 527 places in 41 px = 8.23 px of area. Read IV: the form reads 0 of 134 (highest 0.48 mm) at the laugh.
+    What the fold trial placed: lowering 98 points brings the row to 0 and uncovers lower teeth (H1 NOT MET); the form keeps 21 of
+    them at the tip's place. NOT placed: WHICH of the laugh's 22 shapes lifts the 27 over the rim, and by how much each.
+    THE CHEAPEST READ: the sum's stands() at the laugh with one shape taken out at a time (22 rows: points over 0.5 mm, the
+    highest), in memory: 70 to 100 s, under 500 MB, root 0 MB. I hold no such print before me today; if an earlier print of mine
+    has it, I name it in place of the read.
+(3) LINE 9, rough (a side of the band over 90 degrees at the laugh; the table says bar: none).
+    Held: 1 side, 167.0 between triangles 4022 and 4023. FROM THE SEAT, COUNT: the placed rough's stills against the make "rough
+    fold point": rest 6 px differ, laugh 13, spoken 5. That make is not placed (A9 (c) NOT MET, 10 against 6, close view).
+    THE CHEAPEST READ is offer (iii), which waits by B6215 (4) and B6227 (5): line 9's own points on the rough head opened as line
+    8's 81 were in read II (which corners of 4022 and 4023 turn the side, at rest and at the laugh), in memory: under 60 s.
+LEFT OUT, and why: lines 1 to 5, 13, 14, P2 (toothpick rows, parked); 11 and 12 (seat numbers in part_fall's print; their next
+    read waits on the ruling on the light's file); 16 (0 places of 73 a px from the seat at three pose records); 10 (the face is
+    reached on no row of 171, STATED by the table); 7 and 17 (no picture of mine); 19 to 25 (the faces' owner's).
