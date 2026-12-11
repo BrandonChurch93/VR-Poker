@@ -5759,3 +5759,39 @@ The lead's B6403 (4) asked five lines, one for each mend I hold on paper, with t
 > C. THE ONE LINE ON THE AROUND. My reading stands if the system, on the ticks where its keep-out raises the wrist, names glass.You as the thing its thumb is getting ready for and reckons the number on the things as they lie before the step; it falls if on any such tick it names another thing or none, or reckons the number some other way than my copy does (my copy meets the record to 0.001 on 739 of 739 ticks and names glass.You, and the whiskey bottle in 7 starts). The record has no field for which thing, so that word needs one line in the hands' file; I do not open it.
 
 **Limits, said here and not in the mail.** The five lines draw their counts from the sections named; no tree was run for them. "The bottle" on way 1, way 2, road (b) and the stand-in is said by file or UNKNOWN, not counted; only 1c6baf8b, 0743e0b4, 1708c54c and f0aca6de carry a count of it (section 121). "Never held 52" and "moved before its hold 777 of 848" are 1c6baf8b's numbers by section 106's tool, and asked2's SUM all line on 1c6baf8b reads the same (held 848, 777 of 848, never held 52; MEASURED, `rg "^SUM all" /tmp/fg/lv/asked2.base.txt`). The other set, held 856, never 44, moved 441 of 856, is asked2 on the hands' trial 1708c54c (section 114) and is not 1c6baf8b's; the two trees are not to be mixed. PUT RIGHT in the commit after this section's first: the first commit of this section (c8dace1e) said here that asked2 "counts the hold another way (held 856 on 1c6baf8b)"; that was wrong, written from my head and not from the print.
+
+## 123. In words, forecast first (the lead's B6424): the bottle in the 900 on aa4fa84f and on d6e4e1a5; and which ball of the hand is first inside the bottle in the 93 (12:29 PM MT)
+
+The lead's B6424 (12:26 PM MT): (2) the same bottle900 print on aa4fa84f (the hand that comes a second time) and on d6e4e1a5 (the push that leaves a thing alone), each once, no branch made, forecast pushed first; (3) then one read by print for the bottle, which none of the five mends: for the 93 starts of the base, which ball of the hand touches the bottle first, how deep in mm, at which share of the reach, and from which first place the hand came; no mend is opened from it. All read-only, on trees checked out with no branch, the tree's status 0 after each, one process at a time, disk printed before each. No src line.
+
+**(2a) bottle900.mts unchanged (sha256 c1afb3fd…) on aa4fa84fbd1a0e5fcad2f12d8578d8fe8bb5e2a9.** FORECAST:
+
+- A1: the print is byte for byte the base (1c6baf8b, section 118): glass tipped 58, whiskey bottle 93, both 7. Good trust. Reason: the tool reads to the tick before the hold tick of the phases as they stand on the first tick, and by file the second way does nothing before the first reach ends.
+
+**(2b) the same on d6e4e1a5623c7a321b534803c8c0db2baa43d7d2.** FORECAST, low trust:
+
+- B1, THE CONTROL: at the asking neither tipped in 900; a whiskey bottle on the list in 900.
+- B2: the whiskey bottle tipped in 29 or fewer of 900. Reason: by file (queries.ts on d6e4e1a5) the push passes by a thing that is not flat and whose skin, by the larger of its radius and half height, is within the hands' reach of the pinch point; the bottle is tall. The starts where the struck glass sends it (29 of the 180, section 99) may stand.
+- B3: glass.You tipped in 1 to 58 of 900. Reason: section 84 found on this road that the hand still shoves the glass in rocket seeds 9, 14, 46 and 54.
+
+**(3) A new scratch tool, `/tmp/fg/lv/cfg/first93.mts`** (100 lines, sha256 cbfc16b40bf9c9457f91e86aab2a21383f485333aa2f41576a378cad2be3723a; not in the tree; parsed, not run, before this push), on 1c6baf8b. It reads its starts from the base print: the 93 in which the whiskey bottle is tipped on the tick before the phases' hold tick. Per start, started as bottle900 starts it, on each tick from the asking to the tick before the hold tick: every ball of the world's hand's solid (a copy of solidClear of scripted.ts: the wrist, the palm, five tips, the knuckles) against the whiskey bottle as it stood before that tick's step, the least named. It prints, per start and as sums:
+
+- the first place: where the wrist stood at the asking, to the mm, and what the hand held;
+- the tick the bottle first lies over 1 mm from where it stood, as a share of the ticks to the hold, and by the script's phase;
+- whether the bottle's own record of a hit is new on that tick, and whom it names;
+- the first tick a ball is inside the bottle (the least at or under 0 mm): which ball, how deep, its share of the ticks to the hold; and the least and its ball on the tick the bottle first moves.
+
+THE CONTROL: in each start the bottle is tipped on the tick before the hold tick and is first tipped on the tick the base's line says.
+
+FORECAST:
+
+- C1, THE CONTROL: met in 93 of 93.
+- C2: the bottle's own record of a hit is new on the tick it first moves, naming glass.You, in 5 to 29 of the 93; not new in the rest (the hand's push). Low trust in the count.
+- C3: in the starts where that record is not new, no ball is inside the bottle on the tick it first moves in at least half. Reason: the table's push takes a thing within 45 mm plus its radius of the hand's point (queries.ts 829 to 855), wider than the balls. Low trust.
+- C4: where a ball is first inside, it is a finger's tip or a knuckle, not the wrist or the palm, in at least 9 of 10. Low trust.
+- C5: the first place: the hand holds nothing in 93 of 93, and there are no more than 3 different places of the wrist. Low trust.
+- C6: the bottle first moves at a share of 0.35 to 0.80 of the ticks to the hold (section 96: 17 to 30 ticks after the asking, 10 to 24 before the hold).
+
+LIMITS, said before the run: the bottle is read as an upright round where it stood before the step, so a line after it is tipped means nothing and none is taken; the hand is the world's hand after the step, not the way read ahead; the table moves a thing by its own push shape and not by these balls, so "which ball touches first" is the hands' solid's answer and may come after the bottle has already been moved; the first place is the wrist's at the asking, not the place the script names.
+
+A forecast that falls is said as fallen, first. Nothing is mended, named, offered or laid.
