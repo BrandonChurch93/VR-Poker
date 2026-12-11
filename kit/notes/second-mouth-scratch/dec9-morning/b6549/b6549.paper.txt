@@ -1,0 +1,70 @@
+b6549 paper, the second mouth's builder. Written at 3:45:15 PM MT Dec 11 (clock read). One film draw, c124, two probes. The body is Mail 492's, before its header is filled.
+Mail 492, the second mouth's builder to the lead, on B6549: the full read of the draw c124. One draw carried both probes. It is a trace, not a mend.
+
+RED AND MISSES FIRST
+M1. The row at place 1 ended red by a time-out at 480,000 ms (Mail 491). F1 MISSED twice: I wrote "No time-out", and 620 to 720 s where the draw took 857 s. No time was lengthened.
+M2. F6 MISSED at the high end, his +x: on turned 0 of 9 px rise to Lum 70 (I forecast 2 to 4). Of the 7 skin px there 6 go darker and 1 rises by 2 Lum: mean 53.7 to 39.0.
+M3. My sum of Mail 489 missed at the high end: it said 4 of 7 px take more light and 2 of 7 would reach 70. On the page 1 of 7 takes more, by 2 Lum, and 0 reach 70.
+M4. F8 MISSED by one: the control rest1 lifts 8 of the 33 px over 70 (I forecast fewer than 8). The rule alone moves these px. So moved1 cannot be read without rest1.
+M5. On turned row 1 takes 4 columns that were not dark before: box x 146, 164, 165, 255.
+M6 and M7 stand as in Mail 490 (W1 was shut by my own log; one refused command).
+
+MEASURED, commands: python3 c124r.py page_c124.film.log page_c115.film.log 40; python3 c120r.py /tmp/s113/base.film.glb page_c124.film.log page_c115.film.log 40
+THE RUN: 3:28:30 to 3:42:48 PM, 857 s. Before: disk 3305 MB, memory 7144 MB. Lowest disk 3159 MB at 3:30:05 PM. After: disk 3304 MB, memory 7150 MB.
+Rows: 8 failed, 8 passed, red by place 1, 5, 7, 8, 9, 12, 13, 15. Place 1 by time-out; the page's own print still reads 33 dark px in 15 columns there.
+The copy in /tmp/lay is taken away. No file in the tree changed on disk.
+
+PROBE TWO, the page's own camera
+The served line of gamescene.ts ran 1 time and named 1 camera. It stands 0.00000000 m from the eye used. The capture owner's file is not changed on disk; the print says so.
+The page's camera, read as it stands, no call on it: fov 26.3, aspect 1.77777778, near 0.05, far 60, view null.
+Against my made eye, largest difference of the 16 numbers: matrixWorld 0.00000000, matrixWorldInverse 0.00000000, projectionMatrix 0.000667556.
+By the two printed lines 14 of the projection's 16 numbers are the same to 9 digits. The two that differ are the depth pair: far is 60 on the page, 100 in mine.
+The 24 points through the two eyes: largest 0.0000 px between them. F2, F3 HELD.
+The lay through the page's own matrices: 24 of 24 points within 1 px, mean 0.0035, most 0.0066 px. F4 HELD.
+So the first limit of B6534 (1) is answered by print, on one draw. The second (the three columns) stands UNKNOWN.
+
+PROBE ONE, the normal written anew
+The head draw: 12,499 points at 10,671 places, 22,333 faces, 18 shapes on. The stored normal against rest1: 10.22 degrees in the mean over all points. Against moved1 21.17. Against turned 15.82. Points turned over 1 degree: 9,485.
+px of the whole still that differ from the first: moved1 121,939; rest1 17,673; turned 120,407; back 0. At the end the normal's numbers stand as they were: true. F5 HELD.
+The tool's own check HELD: on the first still row 1 by the test's rule gives 33 px in row 1's 15 columns.
+Of the 33 px, how many stand at Lum 70 or over (low end 24 px, high end 9 px), and row 1 by the rule (bar 0):
+turned: low 19, high 0, in all 19. Row 1: 18 dark px in 10 columns, tallest run 5.
+moved1, your words: low 13, high 1, in all 14. Row 1: 30 dark px in 15 columns, tallest run 12.
+rest1, the control: low 6, high 2, in all 8. Row 1: 30 dark px in 13 columns, tallest run 13.
+back: 0. Row 1: 33 dark px in 15 columns, as the first.
+Row 1 turns on no arm. F7, F9 HELD.
+On turned, by end: the 19 skin px of box x 134 to 142 all rise (81 to 133). The 16 of box x 134 to 139 go from 58.8 to 103.8 in the mean (summed by hand from the line below). My sum had said 115.8. Paint alone is about 150.
+The 5 px of box x 132 do not move (49 to 66 before and after). They are no skin by the lay.
+At the high end nothing rises. Row 1's columns on turned: box x 132, 146, 164, 165, 255, 256, 257, 258, 260, 263.
+THE 33 PX, box x,y: Lum first > moved1/rest1/turned/back:
+132,545:49>37/34/49/49 132,544:62>53/51/62/62 132,543:66>58/56/66/66 132,542:64>57/54/65/64 132,541:63>55/53/63/63
+134,534:50>45/32/82/50 134,533:59>150/60/133/59 134,532:67>147/75/131/67 135,534:50>46/31/82/50 135,533:59>145/60/123/59 135,532:67>130/75/120/67
+136,534:50>48/31/81/50 136,533:60>134/64/119/60 136,532:66>120/75/114/66 137,534:51>60/37/82/51 137,533:60>123/67/115/60 137,532:70>112/78/105/70
+138,534:51>65/41/83/51 138,533:62>117/70/108/62 139,534:53>68/40/84/53 139,533:66>107/74/99/66 140,534:54>76/45/85/54 141,534:57>82/54/84/57 142,534:59>84/60/81/59
+256,533:66>47/69/42/66 257,533:54>45/59/38/54 258,533:47>65/72/43/47 258,532:63>50/65/43/63 260,533:40>74/78/42/40 260,532:44>30/47/30/44 260,531:62>44/64/35/62
+263,549:30>24/26/28/30 263,548:56>52/53/54/56
+
+WHAT THE TRACE SAYS, in three lines
+His named cause is carried by the page's own px at his -x end: with the stored normal turned by the move, 19 of 19 skin px leave the dark.
+It is not carried at his +x end: 0 of 7 skin px leave it, and 6 of 7 go darker.
+The normal alone does not turn row 1: 18 dark px stand, 4 columns of them new.
+Limits: turned is made by me, and its turn comes from the one-place rule. One draw. No file carries such a normal; none was made.
+
+UNKNOWN
+Why the high end goes darker. Why box x 146, 164, 165, 255 turn dark. The cause of the three columns. What a head file with shapes' normals would draw.
+
+NOT MET, worst first, none taken off
+The 15 lines of t79.table.txt by name; lines 16, 17, 18.
+Film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED. Rows 7 and 8 stay red by name.
+Rows 2, 3, 4, 6, 14, 16 green on the base, no end MET. Row 12 right green on the base, RED at the turn of c115.
+Rows 10 and 11 under the named weakness; row 10 green by one px.
+The road by the turn, closed NOT MET. Trials w13, w11, wl14, wr07 closed NOT MET. F2, F3, nk1, trial (a), the knobs on paper.
+My two bands, marked as not holding. The lamps' and the grade's side of rows 7 and 8. bcbbbe7c not placeable. Neither end MET.
+The lay's eye side: now read off the page's camera on one draw; yours to take off or keep. The lay's naming of the part at the lip's edge.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+
+Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No mail to either owner.
+Paper: b6549/b6549.paper.txt at the tip above, with c124r.out, c124s.out, the words and the build.
+
+NEXT: at rest on the mouth. No second draw, make or trial without your word. Next mail within 30 minutes or on your ruling.

@@ -1,0 +1,21 @@
+THE RUN (forecast: 8 failed, 8 passed; reds by place 1, 5, 7, 8, 9, 12, 13, 15): "Tests  8 failed | 8 passed | 15 skipped (31)"; rows read 16; red by place [1, 5, 7, 8, 9, 12, 13, 15]; lines saying "timed out" 2; probe lines in the log 25
+the probe says: lines left out: 0 of 14; limit 60
+THE EYE: eye: READ off the page's own camera as it stands (named by the served line of gamescene.ts; no call on it); still 1600 x 900; front true; eye used -0.0430942181 1.25000000 0.856311305; aim 0.827000000 1.26000000 0.00000000; fov 26.3
+THE DRAWS under the mount: eyeball_L under donnie_head, 434 points, bones 0, relative false, shapes 0, weights not 0: 0; eyeball_R under donnie_head, 434 points, bones 0, relative false, shapes 0, weights not 0: 0; hair under donnie_head, 10542 points, bones 0, relative false, shapes 0, weights not 0: 0; head under donnie_head, 12499 points, bones 0, relative true, shapes 67, weights not 0: 18; teeth_upper under donnie_head, 804 points, bones 0, relative true, shapes 2, weights not 0: 2; teeth_lower under donnie_head, 804 points, bones 0, relative true, shapes 19, weights not 0: 3
+THE LAY of eyeball_L: file points 434 against the page's 434; shapes laid on 0 of the page's 0 not 0
+THE LAY of eyeball_R: file points 434 against the page's 434; shapes laid on 0 of the page's 0 not 0
+THE LAY of hair: file points 10542 against the page's 10542; shapes laid on 0 of the page's 0 not 0
+THE LAY of head: file points 12499 against the page's 12499; shapes laid on 18 of the page's 18 not 0
+THE LAY of teeth_upper: file points 804 against the page's 804; shapes laid on 2 of the page's 2 not 0
+THE LAY of teeth_lower: file points 804 against the page's 804; shapes laid on 3 of the page's 3 not 0
+SCORE 1, the lay against the page's own px: 24 points; within 1 px: 24; no px: 0; the miss: mean 0.0035, most 0.0066 px. WITHIN 1 px ON EVERY POINT
+   head 3746: page 833.14, 528.25; lay 833.14, 528.25; miss 0.003 | head 3943: page 842.21, 537.74; lay 842.21, 537.74; miss 0.005 | head 3563: page 824.38, 525.87; lay 824.38, 525.87; miss 0.005 | head 4120: page 858.97, 525.85; lay 858.97, 525.85; miss 0.004
+   head 3483: page 817.90, 526.79; lay 817.90, 526.79; miss 0.004 | head 3834: page 877.94, 526.39; lay 877.94, 526.39; miss 0.004 | head 4029: page 865.62, 526.40; lay 865.62, 526.40; miss 0.007 | head 3925: page 871.86, 524.80; lay 871.86, 524.80; miss 0.002
+   head 0: page 828.45, 683.85; lay 828.45, 683.85; miss 0.005 | head 1785: page 702.19, 520.98; lay 702.19, 520.98; miss 0.002 | head 3570: page 692.67, 372.31; lay 692.67, 372.31; miss 0.003 | head 5355: page 793.09, 404.91; lay 793.09, 404.91; miss 0.002
+   head 7140: page 926.90, 344.00; lay 926.90, 344.00; miss 0.004 | head 8925: page 872.28, 405.11; lay 872.28, 405.11; miss 0.003 | head 10710: page 1016.79, 437.38; lay 1016.79, 437.38; miss 0.005 | head 12498: page 758.84, 535.52; lay 758.84, 535.52; miss 0.002
+   teeth_upper 0: page 858.88, 520.37; lay 858.88, 520.37; miss 0.004 | teeth_upper 114: page 862.41, 549.40; lay 862.41, 549.40; miss 0.003 | teeth_upper 228: page 886.75, 523.41; lay 886.75, 523.41; miss 0.003 | teeth_upper 342: page 905.08, 525.53; lay 905.08, 525.53; miss 0.003
+   teeth_upper 456: page 822.34, 555.88; lay 822.34, 555.88; miss 0.003 | teeth_upper 570: page 813.79, 529.25; lay 813.79, 529.25; miss 0.004 | teeth_upper 684: page 779.83, 524.05; lay 779.83, 524.05; miss 0.004 | teeth_upper 803: page 783.47, 550.08; lay 783.47, 550.08; miss 0.002
+SCORE 2, the eye's side against the kept outline of c115 (box x 132 to 263, 132 columns): the lay's teeth_upper stands on box x 132 to 263. the middle third: 44 columns; the lay's lowest px less the outline's end: mean -0.57, middle -1.0, least -3, most +0; within 1 px 43, within 2 px 43. all columns: 132 columns; the lay's lowest px less the outline's end: mean -0.52, middle +0.0, least -8, most +0; within 1 px 129, within 2 px 130
+   the tops, the middle third (the lip stands over the row there, so the lay should begin higher): the lay's top px less the outline's top: mean -15.68, least -18, most -8
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+(0 lines left out of 20; limit 40)
