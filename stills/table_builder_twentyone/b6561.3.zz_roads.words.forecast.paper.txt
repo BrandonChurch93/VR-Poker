@@ -1,0 +1,28 @@
+B6561 (3), THE CONDITION OF ROAD W, TO BE MEASURED: WORDS AND FORECAST, WRITTEN BEFORE THE RUN.
+Written 4:00 PM MT Dec 11, 2026, by the table's second builder. MINE, NOT CAST by the first table. Headset: UNKNOWN.
+
+WHAT IS RUN. Probe zz_roads (beside this paper as b6561.3.zz_roads.test.ts.txt; its sha256 is printed in each raw
+print), untracked on ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1, taken out again; no line written in any tree.
+  /tmp/probe.sh zz_roads <raw> ZZ_SEED=2 ZZ_OUT=<out>      then the same with ZZ_SEED=1987, one at a time.
+  = ZZ_SEED=<n> ZZ_OUT=<out> NO_COLOR=1 npx vitest run --project unit tests/zz_roads.test.ts
+A CUT, HERE: a tick T on which Sal's action begins, his fan starts down from whole (salFanUp under 1 at T by T's
+slice; at 1 at T - 1 by the slice of T - 1 itself), and every card of his fan stood in his hand with no fanUp number
+on T - 1. So a tick like 11080 of the night of 1987 (fan not whole) is not a cut here.
+WHAT IS READ at each cut: Sal's left hold of T - 1, posed by man.drawAt five ways, each against the hold as the
+whole scene drew it on T - 1 (the night standing on T - 1):
+  S1 the world of T, his action set back by befores (the first scratch's way)
+  W  S1 and the nine fields of his look as they stood on T - 1          <- road W
+  WT W and talk as it stood on T - 1;   WX  WT and things as they stood on T - 1
+  F  a copy of the whole world of T - 1                                 <- road F
+The probe's own limit is 900 s (a probe's, not a row's).
+
+FORECAST.
+  seed 2: 34 cuts or fewer (my sum of world-laid cuts had 34). F 0.000 mm at every cut. S1 over 0.01 mm at 7 cuts
+  at the least (5964, 31056, 37280, 46120, 50964, 55656, 67220) and at 20 at the most, every one a cut on which his
+  look begins. W: I forecast 0.01 mm or under at every cut, and say it is the number I am least sure of; if W is
+  over at a cut where WX is not, the things or the talk are the rest, as the paper doubts. WT and WX: no farther
+  than W.
+  seed 1987: 50 cuts or fewer; the same forecast.
+  man.drawAt on the standing world of T - 1 against the scene's own draw of it: 0.000 mm.
+  EXIT 0 on both (the probe asserts nothing). Seconds: UNKNOWN; under 360 s each forecast (it draws fewer ticks than
+  zz_cut36t, which took 352 to 369 s, but copies the world as text on about one tick in four while his fan is whole).
