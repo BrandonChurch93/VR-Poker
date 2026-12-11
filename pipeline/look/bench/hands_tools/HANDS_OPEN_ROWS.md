@@ -529,3 +529,10 @@ measured again for this page.
   out, what is left from 0.19 to 0.51 W is 0.47 to 0.60 of the standing on the right and 0.72 to 0.75 on the left;
   the right's rest lies at 31.4 to 48.5 degrees, one-wayed 0.15 to 0.40 (rough: 3.5 to 12.7 degrees). The tiers do
   not agree under the field. The rows stay NOT MET by name; no bar is moved.
+
+## Added 20:42 MT (no row above is taken away)
+
+- F1 to F4 by file read (FOLD_MESH_READ.md in band_seeds/; no draw): the right body's mesh carries the same folds on
+  both tiers (2.83 and 2.80 mm rms); rough's rings stand 16.3 mm apart and film's 7.6, rough's slopes along the arm
+  are 0.80 of film's. The normal picture carries the weave alone (0.06 to 0.18 degrees in forms 5 mm or wider,
+  against the mesh's 8.4 and 11.6). The rows stay NOT MET by name; no bar is moved.

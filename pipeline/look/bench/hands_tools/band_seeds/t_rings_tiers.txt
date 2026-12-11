@@ -1,0 +1,10 @@
+rough: 6505 corners in the file; the body 20 to 200 mm up the arm from the hem: 11 rings, 16.3 mm apart (16.3 to 16.3), 29 corners round
+   the sleeve's own shape round, the same on every ring: 4.61 mm rms (from -8.1 to +6.7), taken off
+   the mesh's own folds there: 2.83 mm rms in and out (from -6.9 to +6.7); slopes 8.9 degrees rms along the arm, 8.2 round it; their bands lie 59.3 degrees off the arm's axis on the cloth, one-wayed 0.19; 28 corners 9.8 mm apart round
+   the file's normals there: tilt along the arm 8.4 degrees rms about each ring's mean
+   one whole wave of each built fold along the arm (291 mm per whole v, MEASURED at frame 833 on rough): diag1 104 mm = 6.4 rings; diag2 77 mm = 4.7 rings; cross 56 mm = 3.4 rings
+film: 3932 corners in the file; the body 20 to 200 mm up the arm from the hem: 24 rings, 7.6 mm apart (7.6 to 7.6), 57 corners round
+   the sleeve's own shape round, the same on every ring: 4.60 mm rms (from -7.6 to +6.6), taken off
+   the mesh's own folds there: 2.80 mm rms in and out (from -7.0 to +7.2); slopes 11.1 degrees rms along the arm, 8.7 round it; their bands lie 74.6 degrees off the arm's axis on the cloth, one-wayed 0.30; 56 corners 4.9 mm apart round
+   the file's normals there: tilt along the arm 11.6 degrees rms about each ring's mean
+   one whole wave of each built fold along the arm (291 mm per whole v, MEASURED at frame 833 on rough): diag1 104 mm = 13.7 rings; diag2 77 mm = 10.1 rings; cross 56 mm = 7.4 rings
