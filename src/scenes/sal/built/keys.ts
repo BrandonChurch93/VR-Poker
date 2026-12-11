@@ -16,6 +16,13 @@
 // steered on whole-step ticks alone, and the touch and the let go stand on whole steps of the action (28 and 56,
 // each within a tick or two of the puppet's marks at 0.4 and 0.8 of its 72).
 //
+// NINE EVEN STEPS (the lead's B6020 (3), Dec 10, 2026; a TRIAL on scratch alone, named to no one): the touch at
+// age 32 and the let go at age 60 (the puppet's marks at 29 and 58 are not moved). The reach has its first move on
+// the action's own first tick and goes on 9 whole steps; the right hold moves EVENLY along its way (no ease); the
+// lean comes in evenly over the whole reach; the elbow comes in by the weight (`keysHandOver`, the clip's elbow);
+// from one whole step before the touch to the let go the plan is marked CARRYING, so the drawer leaves out the
+// serving hand's lift over the felt (./man.ts) and the hold comes down to KEYS_HOLD_OVER_M over the keys.
+//
 // The same way is given to the table (./handsteps.ts, kind "keys") and to the drawer (./man.ts, a ServePlan
 // for the right arm), so the keys ride where the hand is drawn.
 import * as THREE from "three";
@@ -25,7 +32,9 @@ import type { ServePlan, ServeSide } from "./serve";
 /** The puppet's action this part is for. */
 export const KEYS_ACTION = "take the keys";
 /** The part's ticks from the action's first (60 a second): the whole steps next under 0.4 and 0.8 of its 72, and 12 ticks home after it. */
-export const KEYS_TICKS = { touch: 28, letGo: 56, end: 72, rest: 84 } as const;
+export const KEYS_TICKS = { touch: 32, letGo: 60, end: 72, rest: 84 } as const;
+/** B6020 (3): the ticks of one whole step of his body (clock.tickHz / clock.puppetStepHz); the reach's first move is on age 0. */
+export const KEYS_STEP_TICKS = 4;
 /**
  * B6013 (3): the tick of his body's last whole step at `tick`, the steps counted from `actionSince` with `k` ticks
  * to a step (src/scenes/men/lookhold.ts `sinceBodyStep`, the same sum). The part's way is read at this tick.
@@ -39,6 +48,8 @@ export const KEYS_HOLD_OVER_M = 0.008;
 /** How far the hold rises over the straight way at the middle of the carry, and of the ways in and home, metres. */
 export const KEYS_CARRY_RISE_M = 0.03;
 export const KEYS_WAY_RISE_M = 0.04;
+/** B6020 (3), the trial: no rise on the reach. Read on scratch before the commit, seed 3: with the 40 mm rise the hold's whole steps grew from 52.62 to 68.90 mm along the reach (the arc's share); the straight way is 9 even steps. */
+export const KEYS_REACH_RISE_M = 0;
 /** The ticks over which the arm comes in over the clip's pose and goes out again. */
 export const KEYS_BLEND_TICKS = 10;
 /** B5551 (1): turns of the arm alone after the wrist's guard has held, so the hold stands on the place again. */
@@ -55,9 +66,9 @@ export interface KeysMove {
   readonly to: Vec3 | null;
 }
 
-const smooth = (u: number): number => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
 const way = (a: Vec3, b: Vec3, u: number, riseM: number): Vec3 => {
-  const e = smooth(u);
+  // B6020 (3): evenly along the way (no ease), so each whole step is the same share of it.
+  const e = u <= 0 ? 0 : u >= 1 ? 1 : u;
   return [a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e + Math.sin(Math.PI * e) * riseM, a[2] + (b[2] - a[2]) * e];
 };
 
@@ -65,8 +76,8 @@ const way = (a: Vec3, b: Vec3, u: number, riseM: number): Vec3 => {
 export const keysHoldAt = (from: Vec3, to: Vec3, rest: Vec3, age: number): Vec3 => {
   const a: Vec3 = [from[0], from[1] + KEYS_HOLD_OVER_M, from[2]];
   const b: Vec3 = [to[0], to[1] + KEYS_HOLD_OVER_M, to[2]];
-  if (!(age > 0) || age >= KEYS_TICKS.rest) return [rest[0], rest[1], rest[2]];
-  if (age < KEYS_TICKS.touch) return way(rest, a, age / KEYS_TICKS.touch, KEYS_WAY_RISE_M);
+  if (!(age >= 0) || age >= KEYS_TICKS.rest) return [rest[0], rest[1], rest[2]];
+  if (age < KEYS_TICKS.touch) return way(rest, a, (age + KEYS_STEP_TICKS) / (KEYS_TICKS.touch + KEYS_STEP_TICKS), KEYS_REACH_RISE_M);
   if (age <= KEYS_TICKS.letGo) return way(a, b, (age - KEYS_TICKS.touch) / (KEYS_TICKS.letGo - KEYS_TICKS.touch), KEYS_CARRY_RISE_M);
   return way(b, rest, (age - KEYS_TICKS.letGo) / (KEYS_TICKS.rest - KEYS_TICKS.letGo), KEYS_WAY_RISE_M);
 };
@@ -106,15 +117,36 @@ export const keysMoveOf = (things: readonly Thing[] | undefined, slice: { action
 /** The right arm's plan for the keys on this tick, or null: outside the part. `restHold` is where his right hold is in the clip's pose now. */
 export const keysPlanAt = (move: Readonly<KeysMove>, tick: number, restShoulder: Record<ServeSide, Vec3>, restHold: Vec3, palmReachM: number): ServePlan | null => {
   const age = tick - move.since;
-  if (!(age > 0) || age >= KEYS_TICKS.rest) return null;
-  const target = keysHoldAt(move.from, move.to ?? move.from, restHold, age);
+  if (!(age >= 0) || age >= KEYS_TICKS.rest) return null;
+  const to = move.to ?? move.from;
+  const target = keysHoldAt(move.from, to, restHold, age);
   const sh = restShoulder.R;
-  const d = Math.hypot(target[0] - sh[0], target[1] - sh[1], target[2] - sh[2]);
   // The take-off's own sum (./takeoff.ts, `leanForTarget`): none while the place is 140 mm inside his palm's reach, the most at the reach.
   // The place is the hold's; the knuckle the arm's rig reaches with stands KEYS_KNUCKLE_M further out (./man.ts).
-  const need = target[2] <= sh[2] ? 0 : Math.max(0, Math.min(1, (d + KEYS_KNUCKLE_M - (palmReachM - 0.14)) / 0.14)) * KEYS_LEAN_MOST_RAD;
-  const armWeight = Math.min(smooth(age / KEYS_BLEND_TICKS), smooth((KEYS_TICKS.rest - age) / KEYS_BLEND_TICKS));
-  return { phase: "sliding", side: "R", target, armWeight, leanRad: need * armWeight, carrying: false, underTable: false };
+  const needAt = (x: number, y: number, z: number): number => {
+    const d = Math.hypot(x - sh[0], y - sh[1], z - sh[2]);
+    return z <= sh[2] ? 0 : Math.max(0, Math.min(1, (d + KEYS_KNUCKLE_M - (palmReachM - 0.14)) / 0.14)) * KEYS_LEAN_MOST_RAD;
+  };
+  // B6020 (3): the sum is read once for the place over the keys and once for the place over their landing. The lean
+  // goes evenly from none to the first over the reach, evenly to the second over the carry, evenly to none on the
+  // way home; the arm's weight evenly from one step's share to 1 over the reach, 1 on the carry, evenly out.
+  const needA = needAt(move.from[0], move.from[1] + KEYS_HOLD_OVER_M, move.from[2]);
+  const needB = needAt(to[0], to[1] + KEYS_HOLD_OVER_M, to[2]);
+  let armWeight: number;
+  let leanRad: number;
+  if (age <= KEYS_TICKS.touch) {
+    armWeight = (age + KEYS_STEP_TICKS) / (KEYS_TICKS.touch + KEYS_STEP_TICKS);
+    leanRad = needA * armWeight;
+  } else if (age <= KEYS_TICKS.letGo) {
+    armWeight = 1;
+    leanRad = needA + (needB - needA) * ((age - KEYS_TICKS.touch) / (KEYS_TICKS.letGo - KEYS_TICKS.touch));
+  } else {
+    armWeight = 1 - (age - KEYS_TICKS.letGo) / (KEYS_TICKS.rest - KEYS_TICKS.letGo);
+    leanRad = needB * armWeight;
+  }
+  // B6020 (4): CARRYING from one whole step before the touch to the let go (the drawer's lift of the serving hand is left out).
+  const carrying = age >= KEYS_TICKS.touch - KEYS_STEP_TICKS && age <= KEYS_TICKS.letGo;
+  return { phase: "sliding", side: "R", target, armWeight, leanRad, carrying, underTable: false };
 };
 
 const _hB = new THREE.Vector3();
@@ -197,8 +229,32 @@ export const keysHandOver = (
   headZ: number,
   weight: number,
   guard?: () => void,
+  clipElbow?: readonly [number, number, number],
 ): void => {
   if (!(weight > 1e-4)) return;
+  // B6020 (3): THE ELBOW COMES IN BY THE WEIGHT. `clipElbow` is the clip's elbow from the clip's shoulder. The whole
+  // arm is turned about the line shoulder to wrist from the side the rig gave the elbow toward the clip's side, by
+  // (1 - weight) of the angle between them (the wrist stands on that line and does not move).
+  if (clipElbow && weight < 1 - 1e-6) {
+    upper.getWorldPosition(_hS);
+    fore.getWorldPosition(_hE);
+    hand.getWorldPosition(_hB);
+    _hAx.subVectors(_hB, _hS);
+    if (_hAx.lengthSq() > 1e-12) {
+      _hAx.normalize();
+      _hU.subVectors(_hE, _hS);
+      _hU.addScaledVector(_hAx, -_hU.dot(_hAx));
+      _hV.set(clipElbow[0], clipElbow[1], clipElbow[2]);
+      _hV.addScaledVector(_hAx, -_hV.dot(_hAx));
+      if (_hU.lengthSq() > 1e-10 && _hV.lengthSq() > 1e-10) {
+        _hU.normalize();
+        _hV.normalize();
+        const ang = Math.atan2(_hN.crossVectors(_hU, _hV).dot(_hAx), _hU.dot(_hV));
+        _hQ.setFromAxisAngle(_hAx, ang * (1 - weight));
+        turnInRoom(upper, _hQ);
+      }
+    }
+  }
   /** Turns the arm's two bones so the hold stands on the place, the hand held as it stands to the room. False: no arm to turn. */
   const armToPlace = (): boolean => {
     // Where the wrist must stand for the hold to stand on the place.
