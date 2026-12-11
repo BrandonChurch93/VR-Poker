@@ -1359,3 +1359,14 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
 - ORDER LEFT: 1281 chain 5 film (runs; about 2,120 s) ; 1282 chain 6 nose; rec.sh and after.sh; commit; 1283 chain 10;
   1276 chain 7 lids rough (about 100 min). Next free job number 1284.
 - UNREAD BY NAME without the lead's word: 2 neck rows and 2 dark-line rows of the join's tree.
+
+## 10:37 AM MT, Dec 11: heartbeat while job 1281 runs; B6330 read (lead, 10:34 AM); disk 2695 MB
+- B6330 (2) GRANTED: a read-only chain for the four rows of the join's tree (2 neck, 2 dark line); forecast first, pushed
+  before the run; no src line.
+- B6330 (3): the second mouth's paper b6321.paper.txt (kit/notes/second-mouth-scratch/dec9-morning/b6321/ at ccd5cd49; read by
+  one gh api call into /dev/shm/k, sha256 c5ac8b6a; nothing of it copied into a branch). THE ONE QUESTION, mine: can the 13
+  points of corner skin stand behind the hollow's rim at the hold? On paper first, yes or no, points and distances; no
+  build, no head file changed. His base film head 1b847a62 lies here as /dev/shm/f/fs1e.n.film.glb (MEASURED: sha256 1b847a62).
+- B6330 (4): one line asked: is a record of the seven rows against the film's sha256 mine to write or another's.
+- Mail by 11:20 AM MT, misses first.
+- ORDER: 1281 ends; 1282 nose; records; commit chain 10 and its page; 1283; then the join's-tree chain's forecast.
