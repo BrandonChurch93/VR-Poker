@@ -1,0 +1,10 @@
+LOG page_c112.film.log: row x 133 to 262, 130 px; gaps 12 (left) and 15 (right) px; mouth 157 px; shares 0.076, 0.096, row 0.828; left in, right OUT, row OUT
+  bands in px of this mouth: left gap 8.9 to 21.5; right gap 20.1 to 32.7; row 109.1 to 121.7
+  ARITHMETIC, whole px, the mouth standing at 157 px and each px an end leaves read as dark:
+    the right end alone farther in: 9 to 17 px take all three inside
+    the left end alone farther in: no step takes all three inside
+    both: 93 pairs of steps take all three inside; the least sum is 9 px (left [0, 1, 2, 3] with right [6, 7, 8, 9])
+LOG page_w13.film.log: no corners line that parses
+LOG page_w11.film.log: row x 133 to 258, 126 px; gaps 12 (left) and 18 (right) px; mouth 156 px; shares 0.077, 0.115, row 0.808; left in, right OUT, row OUT
+  against the base: row first x +0, last x -4, row -4 px; left gap +0, right gap +3; mouth -1 px
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.

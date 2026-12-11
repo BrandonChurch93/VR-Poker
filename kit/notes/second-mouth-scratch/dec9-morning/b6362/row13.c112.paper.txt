@@ -1,0 +1,57 @@
+ROW 13 ON PAPER, AT REST, from kept logs. No draw, no trial, no src line. Nothing asked, no number named.
+Labels: MEASURED (I ran it; command given), STATED (who), UNKNOWN, ARITHMETIC (on measured numbers, no draw).
+
+THE ROW. At the laugh's peak, close: the dark (Lum under 70) between each end of his upper row and his mouth's
+corner, and the row's width, each as a share of the mouth's width. Bars: left 0.097, right 0.168, row 0.735, each
+within 0.04. RED on the base.
+
+THE BASE (MEASURED: python3 c112u.py page_c112.film.log page_c111.film.log page_wr07.film.log)
+- c112 and c111 read alike: row x 133 to 262, 130 px; gaps 12 px (left) and 15 px (right); mouth 157 px.
+  Shares 0.076 (in), 0.096 (OUT), row 0.828 (OUT).
+- The bands in px of this mouth: left gap 8.9 to 21.5; right gap 20.1 to 32.7; row 109.1 to 121.7.
+  So the right gap is 5.1 px short and the row 8.3 px over.
+
+WHOSE PX
+- The row's width: my row (the teeth's ends).
+- The dark of the gaps: my hollow, seen between the row's end and the corner.
+- Where the gap ends, and the mouth's width of 157 px: the head's lips.
+
+ARITHMETIC (the same run; whole px; IF the mouth stands at 157 px and each px an end leaves reads dark)
+- The picture's right end alone, 9 to 17 px farther in, takes all three shares inside.
+- The picture's left end alone: no step does.
+- Both ends: the least sum is 9 px.
+
+WHAT THE CLOSED TRIALS READ (all stay closed NOT MET)
+- wr07, the picture's left end in (mouthSmileRight 1.19 to 1.07): row first x +7, row 123 px, left gap 19 (in), right
+  gap 15 (OUT), mouth 157, row 0.783 (OUT). Both ifs held at that end. (MEASURED: the run above.)
+- w11, the picture's right end in (mouthSmileLeft 1.19 to 1.11): last x -4, row 126 px, right gap 18 (OUT), mouth 156,
+  row 0.808 (OUT). Of the 4 px the end left, 3 joined the gap and the mouth lost 1. Row 10 went green to RED on it.
+  (MEASURED: python3 c112u.py page_c112.film.log /tmp/l89/page_w13.film.log /tmp/l90/page_w11.film.log; row 10 from
+  w11.cmp.out.)
+- w13, the same end farther (mouthSmileLeft 1.19 to 1.07): row x 133 to 255, 123 px; gaps 12 and 22.5 px; mouth 157.5
+  px; shares 0.076 (in), 0.143 (in), row 0.781 (OUT, the band ends at 0.775: about 0.9 px over). Every other row
+  kept its state on w13. (MEASURED: grep -o -E '\[mouthpage\] film corners.{0,420}' /tmp/l89/page_w13.film.log; the
+  rows from w13.cmp.out. My tool c112u.py did not parse this line: it takes whole px only and the line holds half px.)
+
+WHAT THE PAPER SAYS
+- Row 13 is the row's width at the picture's right end, mine. The nearest any draw stood is w13: two shares inside,
+  the row's share about 0.9 px over.
+- A step past w13's has been in no draw. Row 10 turned RED at the smaller step (w11) and not at the larger (w13), so
+  I can give no forecast that a further step takes no green row out.
+- The knob is the one of the closed trials, and B5393, B6312 (6) and B6350 (2) hold the ends shut: no number, no ask.
+- B6362 (3): the three points of corner skin do not turn row 13 by my count (Mail 469).
+
+UNKNOWN
+- What the seat sees.
+- What a step past w13's would read.
+- Why row 10 turned at w11 and not at w13.
+- What the copy's corners hold: the approved pictures stay shut to me.
+
+MISSES OF THIS PAPER'S READS
+- V1 not read by the tool (no parse); by the log's own line its numbers stand (row 123, right gap 22.5, mouth 157.5).
+- V2 MISSED in its numbers: I said last x about 5 px in, row 125, right gap 20; the log reads 4, 126, 18.
+- V3 MISSED: I said the mouth stands at 157 px and each px the end left reads dark; on w11 the mouth lost 1 px and
+  3 of 4 px joined the gap; on w13 the mouth reads 157.5.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the
+box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
