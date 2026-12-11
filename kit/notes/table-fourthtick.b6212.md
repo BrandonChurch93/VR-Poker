@@ -75,3 +75,39 @@ place on a159ce21).
   has named the trial (STATED, by my notes).
 - The trial was built over the fourth build (94f55891), which is on scratch too. The fan's change alone over
   0743e0b4 is a tree that is not made and not read.
+
+## The 35 steps: one cause or more (by the logs on file; no run)
+
+The 35 are all cards, on 13 ticks of 9 nights of 94f55891, every tick a multiple of four, 2 to 5 cards a
+tick, 60.0 to 61.2 mm:
+
+| seed | tick | cards | mm | the laying tick read by a narrow print |
+|---|---|---|---|---|
+| 4 | 111,364 | 2 | 60.3 to 60.8 | yes, today (20 ticks after "pull in the pot" began) |
+| 6 | 85,744 | 3 | 60.2 to 61.0 | not read |
+| 10 | 99,360 | 3 | 60.2 to 61.1 | yes, on 3d532969 (table-fandown-handstep.b5949.md; 20 ticks after) |
+| 16 | 14,772 | 5 | 60.0 to 61.0 | yes (tests/table.fandown, d69238e8) |
+| 16 | 59,440 | 2 | 60.3 to 60.8 | not read |
+| 17 | 61,452 | 2 | 60.3 to 60.7 | not read |
+| 17 | 78,864 | 2 | 60.1 to 60.6 | not read |
+| 18 | 24,076 | 4 | 60.1 to 61.2 | not read |
+| 19 | 18,896 | 3 | 60.1 to 60.9 | not read |
+| 19 | 61,976 | 3 | 60.1 to 60.9 | yes, today (20 ticks after) |
+| 22 | 13,188 | 2 | 60.0 to 60.5 | yes, today (20 ticks after) |
+| 24 | 111,568 | 2 | 60.3 to 60.7 | not read |
+| 24 | 114,108 | 2 | 60.3 to 60.8 | not read |
+
+First road: on 5 of the 13 ticks (15 of the 35 cards) a narrow print shows the tick is the laying tick of
+Donnie's fan in "pull in the pot". On the other 8 ticks (20 cards) the whole-night logs name the man and
+what he does and no more: Donnie, "pull in the pot", on every one.
+
+Second road: from 94f55891 to a159ce21 the only lines of src that change are the 8 in cards.ts and the 6 in
+draw.ts that give the way down no share on the laying tick (MEASURED by diff). On 2a58bbd1, which has the
+same src, the same nine nights read 0 steps over 60 mm (0 lines in each of the nine logs). So all 35 go
+with that one change.
+
+By sum, on a later fourth tick of the way down the card takes eight twelfths or fewer of the hand's step:
+44.4, 43.6 and 43.9 mm read today, under 60.
+
+So: one cause for all 35 by the second road; the laying tick itself is read on 5 ticks of 13 and is NOT READ
+on the other 8.
