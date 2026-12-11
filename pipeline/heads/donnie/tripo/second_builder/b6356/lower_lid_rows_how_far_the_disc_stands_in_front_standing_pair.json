@@ -1,0 +1,582 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/lower_lid_rows_how_far_the_disc_stands_in_front.py",
+ "record": {
+  "file": "../lid_looks_on_the_file.json",
+  "sha256": "f09b1d21e0b1e4873e32d27c30237eacd6ea24eb4c20370e6b6a1de8cfc9ee7b"
+ },
+ "heads": {
+  "film": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+  "rough": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+ },
+ "rows": 24,
+ "withThePagesLidsAgainstTheLidsAtRest": {
+  "fewerPlaces": 15,
+  "morePlaces": 9,
+  "theSame": 0
+ },
+ "inFrontAtMostWithThePagesLids": {
+  "tier": "film",
+  "ball": "eyeball_L",
+  "look": "away",
+  "lidsAtRest": {
+   "places": 3373,
+   "mm2": 33.73,
+   "inFrontAtMostMm": 2.25,
+   "mmUnderTheBallsMiddleFromTo": [
+    -4.5,
+    8.3
+   ]
+  },
+  "pagesLids": {
+   "places": 2833,
+   "mm2": 28.33,
+   "inFrontAtMostMm": 2.41,
+   "mmUnderTheBallsMiddleFromTo": [
+    -5.3,
+    8.6
+   ]
+  }
+ },
+ "each": [
+  {
+   "tier": "film",
+   "ball": "eyeball_R",
+   "look": "towardTheNose",
+   "lidsAtRest": {
+    "places": 2055,
+    "mm2": 20.55,
+    "inFrontAtMostMm": 1.69,
+    "mmUnderTheBallsMiddleFromTo": [
+     -5.0,
+     7.0
+    ]
+   },
+   "pagesLids": {
+    "places": 2795,
+    "mm2": 27.95,
+    "inFrontAtMostMm": 1.74,
+    "mmUnderTheBallsMiddleFromTo": [
+     -5.5,
+     7.2
+    ]
+   }
+  },
+  {
+   "tier": "film",
+   "ball": "eyeball_R",
+   "look": "away",
+   "lidsAtRest": {
+    "places": 2887,
+    "mm2": 28.87,
+    "inFrontAtMostMm": 2.11,
+    "mmUnderTheBallsMiddleFromTo": [
+     -5.4,
+     7.3
+    ]
+   },
+   "pagesLids": {
+    "places": 2401,
+    "mm2": 24.01,
+    "inFrontAtMostMm": 2.14,
+    "mmUnderTheBallsMiddleFromTo": [
+     -6.0,
+     7.5
+    ]
+   }
+  },
+  {
+   "tier": "film",
+   "ball": "eyeball_R",
+   "look": "up",
+   "lidsAtRest": {
+    "places": 0,
+    "mm2": 0.0,
+    "inFrontAtMostMm": 0.0,
+    "mmUnderTheBallsMiddleFromTo": []
+   },
+   "pagesLids": {
+    "places": 760,
+    "mm2": 7.6,
+    "inFrontAtMostMm": 1.07,
+    "mmUnderTheBallsMiddleFromTo": [
+     -8.6,
+     -4.7
+    ]
+   }
+  },
+  {
+   "tier": "film",
+   "ball": "eyeball_R",
+   "look": "downAtTheCards",
+   "lidsAtRest": {
+    "places": 583,
+    "mm2": 5.83,
+    "inFrontAtMostMm": 1.33,
+    "mmUnderTheBallsMiddleFromTo": [
+     4.9,
+     7.2
+    ]
+   },
+   "pagesLids": {
+    "places": 922,
+    "mm2": 9.22,
+    "inFrontAtMostMm": 1.45,
+    "mmUnderTheBallsMiddleFromTo": [
+     6.1,
+     9.3
+    ]
+   }
+  },
+  {
+   "tier": "film",
+   "ball": "eyeball_R",
+   "look": "held",
+   "lidsAtRest": {
+    "places": 2119,
+    "mm2": 21.19,
+    "inFrontAtMostMm": 1.51,
+    "mmUnderTheBallsMiddleFromTo": [
+     -4.9,
+     7.7
+    ]
+   },
+   "pagesLids": {
+    "places": 2419,
+    "mm2": 24.19,
+    "inFrontAtMostMm": 1.56,
+    "mmUnderTheBallsMiddleFromTo": [
+     -4.9,
+     8.1
+    ]
+   }
+  },
+  {
+   "tier": "film",
+   "ball": "eyeball_R",
+   "look": "heldEachBallOnItsOwnLine",
+   "lidsAtRest": {
+    "places": 1447,
+    "mm2": 14.47,
+    "inFrontAtMostMm": 1.5,
+    "mmUnderTheBallsMiddleFromTo": [
+     -4.9,
+     7.7
+    ]
+   },
+   "pagesLids": {
+    "places": 1528,
+    "mm2": 15.28,
+    "inFrontAtMostMm": 1.45,
+    "mmUnderTheBallsMiddleFromTo": [
+     -5.1,
+     7.9
+    ]
+   }
+  },
+  {
+   "tier": "film",
+   "ball": "eyeball_L",
+   "look": "towardTheNose",
+   "lidsAtRest": {
+    "places": 2351,
+    "mm2": 23.51,
+    "inFrontAtMostMm": 1.71,
+    "mmUnderTheBallsMiddleFromTo": [
+     -4.1,
+     8.2
+    ]
+   },
+   "pagesLids": {
+    "places": 2883,
+    "mm2": 28.83,
+    "inFrontAtMostMm": 1.8,
+    "mmUnderTheBallsMiddleFromTo": [
+     -4.7,
+     8.2
+    ]
+   }
+  },
+  {
+   "tier": "film",
+   "ball": "eyeball_L",
+   "look": "away",
+   "lidsAtRest": {
+    "places": 3373,
+    "mm2": 33.73,
+    "inFrontAtMostMm": 2.25,
+    "mmUnderTheBallsMiddleFromTo": [
+     -4.5,
+     8.3
+    ]
+   },
+   "pagesLids": {
+    "places": 2833,
+    "mm2": 28.33,
+    "inFrontAtMostMm": 2.41,
+    "mmUnderTheBallsMiddleFromTo": [
+     -5.3,
+     8.6
+    ]
+   }
+  },
+  {
+   "tier": "film",
+   "ball": "eyeball_L",
+   "look": "up",
+   "lidsAtRest": {
+    "places": 0,
+    "mm2": 0.0,
+    "inFrontAtMostMm": 0.0,
+    "mmUnderTheBallsMiddleFromTo": []
+   },
+   "pagesLids": {
+    "places": 2499,
+    "mm2": 24.99,
+    "inFrontAtMostMm": 1.58,
+    "mmUnderTheBallsMiddleFromTo": [
+     -8.3,
+     -4.1
+    ]
+   }
+  },
+  {
+   "tier": "film",
+   "ball": "eyeball_L",
+   "look": "downAtTheCards",
+   "lidsAtRest": {
+    "places": 1533,
+    "mm2": 15.33,
+    "inFrontAtMostMm": 1.35,
+    "mmUnderTheBallsMiddleFromTo": [
+     -4.0,
+     8.4
+    ]
+   },
+   "pagesLids": {
+    "places": 1578,
+    "mm2": 15.78,
+    "inFrontAtMostMm": 1.58,
+    "mmUnderTheBallsMiddleFromTo": [
+     -0.3,
+     10.0
+    ]
+   }
+  },
+  {
+   "tier": "film",
+   "ball": "eyeball_L",
+   "look": "held",
+   "lidsAtRest": {
+    "places": 1699,
+    "mm2": 16.99,
+    "inFrontAtMostMm": 1.64,
+    "mmUnderTheBallsMiddleFromTo": [
+     -4.5,
+     9.0
+    ]
+   },
+   "pagesLids": {
+    "places": 1378,
+    "mm2": 13.78,
+    "inFrontAtMostMm": 1.77,
+    "mmUnderTheBallsMiddleFromTo": [
+     -3.6,
+     9.4
+    ]
+   }
+  },
+  {
+   "tier": "film",
+   "ball": "eyeball_L",
+   "look": "heldEachBallOnItsOwnLine",
+   "lidsAtRest": {
+    "places": 238,
+    "mm2": 2.38,
+    "inFrontAtMostMm": 0.95,
+    "mmUnderTheBallsMiddleFromTo": [
+     -3.8,
+     8.0
+    ]
+   },
+   "pagesLids": {
+    "places": 181,
+    "mm2": 1.81,
+    "inFrontAtMostMm": 0.86,
+    "mmUnderTheBallsMiddleFromTo": [
+     -3.1,
+     8.1
+    ]
+   }
+  },
+  {
+   "tier": "rough",
+   "ball": "eyeball_R",
+   "look": "towardTheNose",
+   "lidsAtRest": {
+    "places": 1725,
+    "mm2": 17.25,
+    "inFrontAtMostMm": 1.55,
+    "mmUnderTheBallsMiddleFromTo": [
+     -5.2,
+     6.7
+    ]
+   },
+   "pagesLids": {
+    "places": 1580,
+    "mm2": 15.8,
+    "inFrontAtMostMm": 1.6,
+    "mmUnderTheBallsMiddleFromTo": [
+     -4.9,
+     6.9
+    ]
+   }
+  },
+  {
+   "tier": "rough",
+   "ball": "eyeball_R",
+   "look": "away",
+   "lidsAtRest": {
+    "places": 3148,
+    "mm2": 31.48,
+    "inFrontAtMostMm": 1.99,
+    "mmUnderTheBallsMiddleFromTo": [
+     -5.2,
+     6.8
+    ]
+   },
+   "pagesLids": {
+    "places": 2074,
+    "mm2": 20.74,
+    "inFrontAtMostMm": 2.16,
+    "mmUnderTheBallsMiddleFromTo": [
+     -5.4,
+     7.0
+    ]
+   }
+  },
+  {
+   "tier": "rough",
+   "ball": "eyeball_R",
+   "look": "up",
+   "lidsAtRest": {
+    "places": 8,
+    "mm2": 0.08,
+    "inFrontAtMostMm": 0.1,
+    "mmUnderTheBallsMiddleFromTo": [
+     -5.3,
+     -5.0
+    ]
+   },
+   "pagesLids": {
+    "places": 0,
+    "mm2": 0.0,
+    "inFrontAtMostMm": 0.0,
+    "mmUnderTheBallsMiddleFromTo": []
+   }
+  },
+  {
+   "tier": "rough",
+   "ball": "eyeball_R",
+   "look": "downAtTheCards",
+   "lidsAtRest": {
+    "places": 857,
+    "mm2": 8.57,
+    "inFrontAtMostMm": 1.51,
+    "mmUnderTheBallsMiddleFromTo": [
+     5.3,
+     7.5
+    ]
+   },
+   "pagesLids": {
+    "places": 1210,
+    "mm2": 12.1,
+    "inFrontAtMostMm": 1.54,
+    "mmUnderTheBallsMiddleFromTo": [
+     -3.8,
+     9.0
+    ]
+   }
+  },
+  {
+   "tier": "rough",
+   "ball": "eyeball_R",
+   "look": "held",
+   "lidsAtRest": {
+    "places": 1873,
+    "mm2": 18.73,
+    "inFrontAtMostMm": 1.52,
+    "mmUnderTheBallsMiddleFromTo": [
+     -5.2,
+     7.5
+    ]
+   },
+   "pagesLids": {
+    "places": 1483,
+    "mm2": 14.83,
+    "inFrontAtMostMm": 1.63,
+    "mmUnderTheBallsMiddleFromTo": [
+     -5.0,
+     7.9
+    ]
+   }
+  },
+  {
+   "tier": "rough",
+   "ball": "eyeball_R",
+   "look": "heldEachBallOnItsOwnLine",
+   "lidsAtRest": {
+    "places": 1263,
+    "mm2": 12.63,
+    "inFrontAtMostMm": 1.46,
+    "mmUnderTheBallsMiddleFromTo": [
+     -5.2,
+     7.5
+    ]
+   },
+   "pagesLids": {
+    "places": 1141,
+    "mm2": 11.41,
+    "inFrontAtMostMm": 1.48,
+    "mmUnderTheBallsMiddleFromTo": [
+     -4.7,
+     7.7
+    ]
+   }
+  },
+  {
+   "tier": "rough",
+   "ball": "eyeball_L",
+   "look": "towardTheNose",
+   "lidsAtRest": {
+    "places": 2609,
+    "mm2": 26.09,
+    "inFrontAtMostMm": 1.45,
+    "mmUnderTheBallsMiddleFromTo": [
+     -4.3,
+     8.1
+    ]
+   },
+   "pagesLids": {
+    "places": 1854,
+    "mm2": 18.54,
+    "inFrontAtMostMm": 1.46,
+    "mmUnderTheBallsMiddleFromTo": [
+     -3.7,
+     8.1
+    ]
+   }
+  },
+  {
+   "tier": "rough",
+   "ball": "eyeball_L",
+   "look": "away",
+   "lidsAtRest": {
+    "places": 4448,
+    "mm2": 44.48,
+    "inFrontAtMostMm": 2.24,
+    "mmUnderTheBallsMiddleFromTo": [
+     -5.0,
+     8.2
+    ]
+   },
+   "pagesLids": {
+    "places": 2692,
+    "mm2": 26.92,
+    "inFrontAtMostMm": 1.88,
+    "mmUnderTheBallsMiddleFromTo": [
+     -5.1,
+     8.5
+    ]
+   }
+  },
+  {
+   "tier": "rough",
+   "ball": "eyeball_L",
+   "look": "up",
+   "lidsAtRest": {
+    "places": 289,
+    "mm2": 2.89,
+    "inFrontAtMostMm": 0.54,
+    "mmUnderTheBallsMiddleFromTo": [
+     -5.0,
+     -3.5
+    ]
+   },
+   "pagesLids": {
+    "places": 0,
+    "mm2": 0.0,
+    "inFrontAtMostMm": 0.0,
+    "mmUnderTheBallsMiddleFromTo": []
+   }
+  },
+  {
+   "tier": "rough",
+   "ball": "eyeball_L",
+   "look": "downAtTheCards",
+   "lidsAtRest": {
+    "places": 1810,
+    "mm2": 18.1,
+    "inFrontAtMostMm": 1.35,
+    "mmUnderTheBallsMiddleFromTo": [
+     -4.3,
+     8.7
+    ]
+   },
+   "pagesLids": {
+    "places": 1133,
+    "mm2": 11.33,
+    "inFrontAtMostMm": 1.55,
+    "mmUnderTheBallsMiddleFromTo": [
+     -0.4,
+     9.8
+    ]
+   }
+  },
+  {
+   "tier": "rough",
+   "ball": "eyeball_L",
+   "look": "held",
+   "lidsAtRest": {
+    "places": 1699,
+    "mm2": 16.99,
+    "inFrontAtMostMm": 1.68,
+    "mmUnderTheBallsMiddleFromTo": [
+     -5.0,
+     8.3
+    ]
+   },
+   "pagesLids": {
+    "places": 993,
+    "mm2": 9.93,
+    "inFrontAtMostMm": 1.61,
+    "mmUnderTheBallsMiddleFromTo": [
+     -3.9,
+     8.8
+    ]
+   }
+  },
+  {
+   "tier": "rough",
+   "ball": "eyeball_L",
+   "look": "heldEachBallOnItsOwnLine",
+   "lidsAtRest": {
+    "places": 585,
+    "mm2": 5.85,
+    "inFrontAtMostMm": 1.1,
+    "mmUnderTheBallsMiddleFromTo": [
+     -4.8,
+     8.6
+    ]
+   },
+   "pagesLids": {
+    "places": 567,
+    "mm2": 5.67,
+    "inFrontAtMostMm": 1.16,
+    "mmUnderTheBallsMiddleFromTo": [
+     -3.6,
+     8.8
+    ]
+   }
+  }
+ ]
+}

@@ -250,3 +250,32 @@ Neither stands among the roughs of /dev/shm/t or /tmp/tripo. So
 from those two commits into /dev/shm would read rows 4 and 5. Not
 run: an x5 read needs its forecast first and the lead's rule of
 B6272 (1), and the two rows are unread on the standing folder too.
+
+### How far the disc stands before the lid, row by row (11:34 AM MT)
+
+MEASURED by `lower_lid_rows_how_far_the_disc_stands_in_front.py`
+(committed at 4adce14a8 before its run; record
+`b6356/lower_lid_rows_how_far_the_disc_stands_in_front_standing_
+pair.json`), from the standing record, no run of the rows:
+
+- With the page's lids the disc stands at most 2.41 mm in front of
+  the skin (film, eyeball_L, away); my paper's 1.77 mm above was
+  one row's (film, eyeball_L, held), not the most.
+- With the page's lids against the lids at rest: fewer places in 15
+  of the 24, more in 9.
+- WEAK SPOT of my lever's words, found here: at the look up the
+  places lie ABOVE the ball's middle alone (film eyeball_R 4.7 to
+  8.6 mm above, 760 places; film eyeball_L 4.1 to 8.3 mm above,
+  2,499) or there are none (rough, both balls, 0). Three of the 22
+  red rows are at that look (film both balls, rough eyeball_R). At
+  those three no disc comes through under the middle, so "the lid's
+  skin in front of the disc" is NOT what would turn them. What does
+  hold them red: UNKNOWN; their steps read 0.6, 0.7 and 0.3 mm and
+  each has 1 column half a mm or more from his line.
+- At the other looks the places reach from above the middle to
+  under it (film eyeball_R toward the nose: 5.5 mm above to 7.2 mm
+  under). How many of a row's places lie at the lower lid and how
+  many at the upper: the record's own count underTheMiddle says, by
+  my scratch sum over the 24 rows 21,389 of 36,904 under the middle.
+- THE FORECAST stays 11 of 22 as corrected; the three rows at the
+  look up are in the 11 I forecast NOT to turn.
