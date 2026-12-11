@@ -608,3 +608,17 @@ Nothing here is mended, named, offered or laid; no mend is opened (the lead's B6
 - WHERE THINGS ARE, unchanged: scratch/shop_wire_builder-rocket 1c6baf8b (the trial of record, named to no one);
   -fromover f0aca6de; -reach d82ec8e5 (holds aa4fa84f and d6e4e1a5); -pushreach e21a994c (no candidate);
   -bottlerow 9531dee0; these notes on notes/shop_wire_builder.
+
+## Brought up to mail 439 (written 1:10 PM MT, Dec 11, 2026, by the clock)
+
+- THE WHISKEY BOTTLE, wider than the bottle, NOT MENDED. On 1c6baf8b, in the 93 starts the bottle lies tipped, at
+  3 s after the asking roll.Donnie.0 carries the tipped mark in 89 and lies over 1 mm from where it stood in 92;
+  glass.Donnie carries the tipped mark in 49 and lies over 1 mm off in 53. The bottle's own record of a hit first
+  names the roll in 88 and the glass in 4; what tips the glass in the other 45 is UNKNOWN. On f0aca6de, in its 100:
+  the roll tipped in 96, the glass in 54. Whether either was tipped at the asking was not read; each one counted
+  also lies over 1 mm from where it stood. No row reads Donnie's things. Sections 127, 128.
+- SETTLED BY A READ: f0aca6de's 100 tipped bottles are the hand's push (the push's mark new in 100 of 100); the
+  thumb's number rises there on some tick in 100 of 100 and is 0 at the hold, the hand not up at the hold in any.
+  Section 128.
+- FALLEN FORECAST since mail 437: the low-trust half of H3 (section 128).
+- A MISS: Mail 437 asked the lead's word for two reads and held; put right in Mail 438.
