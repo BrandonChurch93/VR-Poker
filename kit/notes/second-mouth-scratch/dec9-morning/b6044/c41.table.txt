@@ -22,7 +22,8 @@ point of the lip's edge at 0.000 mm: 12492 on 1705, 12418 on 2343, 12454 on 2342
    V2 as V1, the three rows on a skin point stay: SLIT 4 + 0 | 9 + 0; NOT 0: left 5 to 8 | 3 to 7, right 1 to 2 | 0 to 1; skin -> piece 6 | 5 new.
    V3 back (3.25, 3.00, 0.75 mm):              SLIT 51 + 4 | 43 + 6, most 27.02 mm; left at most 1 | 2 stay.
    V4 back with inward (1.25, 1.00, 0.25 mm):  SLIT 22 + 1 | 27 + 2, most 27.20 mm; 0 to 0.
- So by files every set of rim moves that reaches AT MOST 0 at the far eye opens more SLIT px there than the px it takes off, onto piece faces 22 to 27 mm back.
+ So by files each set of rim moves that reaches AT MOST 0 at the far eye opens SLIT px there onto piece faces 22 to 27 mm back: V1 18 | 26 against 20 | 17 px taken off;
+ V4 23 | 29 against 20 | 17. (A first writing of this line said more SLIT px than taken off for every set; V1 at tick 71 is 18 against 20. Mended before any mail.)
  What a draw makes of a SLIT px is UNKNOWN by name.
 
 (c) MY ROWS, V1, by files. From his face's front on MY OWN EYE (600 mm before each corner, px of 0.25 mm; not a row's camera). His right corner; his left corner.
