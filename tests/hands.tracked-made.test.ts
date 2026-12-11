@@ -13,6 +13,9 @@
 // be under 0: so many ticks BEFORE the hand is whole open; it was printed as 0), F4's limit as it was; and a second
 // line, [tracked-made+], beside each run: the drops that begin on a tick the palm reads under 0.4 m/s and on a tick
 // it reads that or faster, apart. No cell, draw or bar of the three builds is changed.
+// THE PALM'S SPEED OVER 3 TICKS (the lead's B6264 (5): "print it beside the present measure on the same starts and
+// call no bar by it"): a third line, [tracked-made++], beside each run: the shut ticks on which the palm reads
+// under 0.4 m/s by its way over 1 tick and by its way over 3 ticks. No bar, no fall, no test.
 // THIRD BUILD (the lead's B6238 (2)): three GROWN lengths (every bone x 1.17, x 1.24, x 1.33) and a whole fist at
 // the card with the bar "takes none" (TRACKED_MADE_HAND_ROW_3.md, pushed before it). The first two builds' cells,
 // draws and bars stand as they were.
@@ -177,7 +180,7 @@ const easeBoth = (u: number) => 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, Math.
 /** How far along the carry the asked wrist is, 0 to 1, `n` ticks after the hand is whole shut. */
 const carried = (n: number): number => (n <= CARRY_FROM ? 0 : n <= CARRY_FROM + CARRY_TICKS ? easeBoth((n - CARRY_FROM) / CARRY_TICKS) : n <= CARRY_FROM + 2 * CARRY_TICKS ? 1 : 1 - easeBoth((n - CARRY_FROM - 2 * CARRY_TICKS) / CARRY_TICKS));
 interface How { shutOver?: number; carry?: boolean }
-interface Run { falls: string[]; tookAt: number; letAt: number; longest: number; pinchOpen: [number, number]; pinchShut: [number, number]; fistOpen: [number, number]; fistShut: [number, number]; indexOut: number; dropped: number; takenOpen: number; held: [number, number, number]; let: boolean; dropsSlow: number; dropsFast: number; fastTicks: number }
+interface Run { falls: string[]; tookAt: number; letAt: number; longest: number; pinchOpen: [number, number]; pinchShut: [number, number]; fistOpen: [number, number]; fistShut: [number, number]; indexOut: number; dropped: number; takenOpen: number; held: [number, number, number]; let: boolean; dropsSlow: number; dropsFast: number; fastTicks: number; slow1: number; slow3: number; slowBoth: number }
 const played = (L: Lengths, N: Noise, G: Grip, seed: number, how: How = {}): Run => {
   const shutOver = how.shutOver ?? SHUT_OVER;
   const bench = handsBench({ seed: 6208 });
@@ -207,7 +210,7 @@ const played = (L: Lengths, N: Noise, G: Grip, seed: number, how: How = {}): Run
   const held = () => bench.world.hands.right.holds === THING_ID;
   const span = (): [number, number] => [Infinity, -Infinity];
   const see = (s: [number, number], v: number) => { s[0] = Math.min(s[0], v); s[1] = Math.max(s[1], v); };
-  const r: Run = { falls: [], tookAt: -1, letAt: -1, longest: 0, pinchOpen: span(), pinchShut: span(), fistOpen: span(), fistShut: span(), indexOut: NaN, dropped: 0, takenOpen: 0, held: [0, 0, 0], let: false, dropsSlow: 0, dropsFast: 0, fastTicks: 0 };
+  const r: Run = { falls: [], tookAt: -1, letAt: -1, longest: 0, pinchOpen: span(), pinchShut: span(), fistOpen: span(), fistShut: span(), indexOut: NaN, dropped: 0, takenOpen: 0, held: [0, 0, 0], let: false, dropsSlow: 0, dropsFast: 0, fastTicks: 0, slow1: 0, slow3: 0, slowBoth: 0 };
   let tick = 0;
   for (; tick < 40; tick++) hands.step?.(bench.world, inputs(tick, 0), tick, bench.engine.ctx);
   thing = laid.thing;
@@ -222,6 +225,7 @@ const played = (L: Lengths, N: Noise, G: Grip, seed: number, how: How = {}): Run
   // (the palm's speed as system.ts reads it: the tracked wrist's palm point, from the tick before, x, y and z)
   const palmOf = (): Vec3 => toRoom(last.wrist, palmPointLocal("right"));
   let palmWas = palmOf(), heldWas = held();
+  const palms: Vec3[] = [palmWas];
   for (let i = 1; i <= shutOver + SHUT_TICKS; i++, tick++) {
     if (how.carry) {
       along = carried(i - shutOver);
@@ -237,6 +241,14 @@ const played = (L: Lengths, N: Noise, G: Grip, seed: number, how: How = {}): Run
     const palmNow = palmOf();
     const fast = Math.hypot(palmNow[0] - palmWas[0], palmNow[1] - palmWas[1], palmNow[2] - palmWas[2]) * bench.engine.ctx.clock.tickHz >= handsTuning.carryMetresPerSecond;
     palmWas = palmNow;
+    palms.push(palmNow);
+    if (i > shutOver && palms.length >= 4) {
+      const was3 = palms[palms.length - 4]!;
+      const over3 = (Math.hypot(palmNow[0] - was3[0], palmNow[1] - was3[1], palmNow[2] - was3[2]) * bench.engine.ctx.clock.tickHz) / 3 < handsTuning.carryMetresPerSecond;
+      if (!fast) r.slow1++;
+      if (over3) r.slow3++;
+      if (!fast && over3) r.slowBoth++;
+    }
     if (i > shutOver && fast) r.fastTicks++;
     if (i > shutOver && heldWas && !held()) { if (fast) r.dropsFast++; else r.dropsSlow++; }
     heldWas = held();
@@ -276,6 +288,7 @@ const cell = (L: Lengths, N: Noise, G: Grip, how: How = {}): string[] => {
     const r = played(L, N, G, seed, how);
     console.log(`[tracked-made] ${L.name} | ${N.name} | ${G.name} | ${way} | seed ${seed}: pinch open ${f2(r.pinchOpen)}, shut ${f2(r.pinchShut)}; last three fingers open ${f2(r.fistOpen)}, shut ${f2(r.fistShut)}; index end ${(r.indexOut * 1000).toFixed(1)} mm from the palm's middle at the shut; took ${r.tookAt < 0 ? "never" : `on tick ${r.tookAt} of the closing (whole shut on tick ${how.shutOver ?? SHUT_OVER})`}, let go ${!r.let ? "never" : `tick ${r.letAt}`}; ${r.falls.length ? "FALLS: " + r.falls.join("; ") : "no fall"}`);
     console.log(`[tracked-made+] ${L.name} | ${N.name} | ${G.name} | ${way} | seed ${seed}: drops begun on a slow tick ${r.dropsSlow}, on a fast tick ${r.dropsFast}; the palm read at ${handsTuning.carryMetresPerSecond} m/s or over on ${r.fastTicks} of ${SHUT_TICKS} shut ticks`);
+    console.log(`[tracked-made++] ${L.name} | ${N.name} | ${G.name} | ${way} | seed ${seed}: of ${SHUT_TICKS} shut ticks the palm reads under ${handsTuning.carryMetresPerSecond} m/s by its way over 1 tick on ${r.slow1}, over 3 ticks on ${r.slow3}, by both on ${r.slowBoth}`);
     for (const f of r.falls) wrong.push(`${L.name} | ${N.name} | ${G.name} | ${way} | seed ${seed}: ${f}`);
   }
   return wrong;
