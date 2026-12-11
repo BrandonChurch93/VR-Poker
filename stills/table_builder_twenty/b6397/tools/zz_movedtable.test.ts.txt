@@ -1,0 +1,111 @@
+// zz_movedtable (table_builder_twenty; the lead's B6397 (1); the paper and forecast at cd6877d9). A READ, not a test of
+// the repo: copied into tests/, run once, deleted. It changes no src line and lays no file. It wraps setPictureT in
+// this run's memory so that the bottle or the ashtray stands 40 mm from its place, and prints the lists the maker
+// then makes against src/scenes/table/serve-places.json. A made-up table: it calls no bar MET and rules no place.
+import { describe, expect, it, vi } from "vitest";
+import file from "../src/scenes/table/serve-places.json";
+
+type Move = Record<string, [number, number]>;
+const TABLES: [string, Move][] = [
+  ["as the file's (control)", {}],
+  ["bottle at (367, 209)", { whiskey_bottle: [0.367, 0.209] }],
+  ["ashtray at (-132, 217)", { ashtray: [-0.132, 0.217] }],
+  ["both", { whiskey_bottle: [0.367, 0.209], ashtray: [-0.132, 0.217] }],
+];
+const g = globalThis as unknown as { zzMove: Move; zzLoads: number };
+g.zzMove = {};
+g.zzLoads = 0;
+
+vi.mock("../src/scenes/table/setup", async (importOriginal) => {
+  const real = await importOriginal<typeof import("../src/scenes/table/setup")>();
+  const { layAt } = await import("../src/scenes/table/things");
+  const { qLying } = await import("../src/scenes/table/kinds");
+  g.zzLoads++;
+  return {
+    ...real,
+    setPictureT: (things: Parameters<typeof real.setPictureT>[0]) => {
+      real.setPictureT(things);
+      for (const [id, at] of Object.entries(g.zzMove)) {
+        const t = things.list.find((x) => x && x.id === id);
+        if (!t) throw new Error(`no thing ${id}`);
+        layAt(things, t, at[0], at[1], qLying(0));
+        t.data.homeX = at[0];
+        t.data.homeZ = at[1];
+      }
+    },
+  };
+});
+
+const listed = file.places as Record<string, number[][]>;
+const mm = (v: number) => Math.round(v * 1000);
+const key = (r: number[]) => `${mm(r[0])},${mm(r[1])},${r[2]}`;
+const show = (r: number[] | undefined) => (r ? `(${mm(r[0])}, ${mm(r[1])}) ${r[2]} room ${r[3]}` : "none");
+const FIVE = ["flare", "quarters", "darts", "dice", "bottle_rocket"];
+const firstsOf: Record<string, Record<string, string>> = {};
+let lastMaker: unknown = null;
+
+describe("zz movedtable", () => {
+  it.each(TABLES)("%s", async (name, move) => {
+    const started = performance.now();
+    vi.resetModules();
+    g.zzMove = move;
+    const table = await import("../src/scenes/table");
+    const maker = await import("../src/scenes/table/serve-list");
+    const { config } = await import("../src/core/config");
+    const { emptyWorld } = await import("../src/core/world");
+    console.log(`ZZM TABLE ${name}: a fresh load of the maker ${maker.makeServePlaces !== lastMaker ? "yes" : "NO"} (loads of the wrap so far ${g.zzLoads})`);
+    lastMaker = maker.makeServePlaces;
+    const world = emptyWorld(config, config.seed);
+    table.setPictureT(world.things);
+    const onT = world.things.list;
+    for (const id of ["whiskey_bottle", "ashtray", "glass.You"]) {
+      const t = onT.find((x) => x && x.id === id)!;
+      console.log(`ZZM ${name}: ${id} stands at (${mm(t.p[0])}, ${mm(t.p[2])})`);
+    }
+    const items = Object.keys(table.BOUGHT);
+    let firstChanged = 0, listsChanged = 0, rowsAll = 0, withList = 0, newRows = 0, newRowsXunder0 = 0, goneRows = 0;
+    const firsts: Record<string, string> = {};
+    const changedNames: string[] = [];
+    for (const item of items) {
+      const was = listed[item] ?? [];
+      const now = maker.makeServePlaces(item) as number[][];
+      rowsAll += now.length;
+      if (now.length) withList++;
+      firsts[item] = now[0] ? key(now[0]) : "none";
+      const wasKeys = new Set(was.map(key)), nowKeys = new Set(now.map(key));
+      const added = now.filter((r) => !wasKeys.has(key(r))), gone = was.filter((r) => !nowKeys.has(key(r)));
+      const sameOrder = was.length === now.length && was.every((r, i) => key(r) === key(now[i]));
+      const first = (was[0] ? key(was[0]) : "none") !== firsts[item];
+      if (first) { firstChanged++; changedNames.push(item); }
+      if (!sameOrder) listsChanged++;
+      newRows += added.length; goneRows += gone.length;
+      newRowsXunder0 += added.filter((r) => r[0] < 0).length;
+      const by = was[0] && now[0] ? Math.sqrt((now[0][0] - was[0][0]) ** 2 + (now[0][1] - was[0][1]) ** 2) * 1000 : 0;
+      console.log(`ZZL ${name}: ${item}: rows ${was.length} -> ${now.length}; first ${show(was[0])} -> ${show(now[0])}${first ? ` CHANGED by ${by.toFixed(1)} mm, x ${now[0] && was[0] ? (mm(now[0][0]) - mm(was[0][0])) : "?"}` : " the same"}; rows new ${added.length} (x under 0: ${added.filter((r) => r[0] < 0).length}), rows gone ${gone.length} (x under 0: ${gone.filter((r) => r[0] < 0).length}); order ${sameOrder ? "the same" : "changed"}`);
+    }
+    firstsOf[name] = firsts;
+    const inBox = FIVE.every((item) => { const r = maker.makeServePlaces(item)[0] as number[] | undefined; return !!r && r[0] >= 0.18 && r[0] <= 0.29 && r[1] >= 0.09 && r[1] <= 0.17; });
+    console.log(`ZZS ${name}: lists with a place ${withList} of ${items.length}; first place changed on ${firstChanged} (${changedNames.join(", ") || "none"}); lists with a row or its order changed ${listsChanged}; rows in all ${Object.values(listed).reduce((n, v) => n + v.length, 0)} -> ${rowsAll}; rows new ${newRows} (x under 0: ${newRowsXunder0}), rows gone ${goneRows}; the boombox's list ${(maker.makeServePlaces("boombox") as number[][]).length} rows; the five named kinds' first places inside x 180 to 290, z 90 to 170: ${inBox ? "all" : "NOT all"}`);
+    // Rule E, as tests/table.serve.places.test.ts reads it, on this table.
+    for (const item of Object.keys(maker.LEAVES)) {
+      const kind = table.orderKind(item)!;
+      const row = maker.makeServePlaces(item)[0] as number[] | undefined;
+      if (!row) { console.log(`ZZE ${name}: ${item}: no first place`); continue; }
+      const yaw = (row[2] * Math.PI) / 180;
+      const leaves = maker.LEAVES[item].every((other: string) => {
+        const k = table.orderKind(other)!;
+        return table.landingFor(onT, k, table.serveCarry(k), [table.shapeAt(kind, row[0], row[1], yaw)]).on === "felt";
+      });
+      console.log(`ZZE ${name}: ${item}: first place ${show(row)} leaves ${maker.LEAVES[item].join(", ")} a felt place: ${leaves ? "yes" : "NO"}; room on this table ${(table.roomAt(onT, kind, [row[0], row[1]], yaw, table.serveStart(kind, table.serveSide(row[0]))) * 1000).toFixed(2)} mm`);
+    }
+    if (firstsOf["bottle at (367, 209)"] && name === "both") {
+      const b = firstsOf["bottle at (367, 209)"];
+      console.log(`ZZS both: first places the same as with the bottle alone on ${items.filter((i) => listed[i]?.length && b[i] === firsts[i]).length} of ${items.filter((i) => listed[i]?.length).length} lists that have one in the file`);
+    }
+    const ash = onT.find((x) => x && x.id === "ashtray")!;
+    const h = table.LANDING.handBox;
+    console.log(`ZZA ${name}: the ashtray's rim toward the player at z ${mm(ash.p[2]) + 69} mm (138 across by kinds.ts line 47), its middle x ${mm(ash.p[0])} (the left hand's rest box x ${-mm(h.x1)} to ${-mm(h.x0)}, from z ${mm(h.z0)}): ${mm(h.z0) - (mm(ash.p[2]) + 69)} mm from the box, by sum`);
+    console.log(`ZZM ${name}: ${Math.round(performance.now() - started)} ms. Headset: UNKNOWN.`);
+    expect(true).toBe(true);
+  });
+});

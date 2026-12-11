@@ -1,0 +1,136 @@
+HEAD e6404835724c1bbcf7d33484a4afe7405f978216 changes before the probe was laid: 0
+START 12:14:02 PM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_movedtable.test.ts > zz movedtable > as the file's (control)
+ZZM TABLE as the file's (control): a fresh load of the maker yes (loads of the wrap so far 1)
+ZZM as the file's (control): whiskey_bottle stands at (328, 199)
+ZZM as the file's (control): ashtray stands at (-152, 182)
+ZZM as the file's (control): glass.You stands at (238, 328)
+ZZL as the file's (control): lighter: rows 19 -> 19; first (230, 120) 30 room 46.64 -> (230, 120) 30 room 46.64 the same; rows new 0 (x under 0: 0), rows gone 0 (x under 0: 0); order the same
+ZZL as the file's (control): whiskey_bottle: rows 10 -> 10; first (220, 130) 0 room 32.41 -> (220, 130) 0 room 32.41 the same; rows new 0 (x under 0: 0), rows gone 0 (x under 0: 0); order the same
+ZZL as the file's (control): glass: rows 15 -> 15; first (220, 130) 0 room 39.55 -> (220, 130) 0 room 39.55 the same; rows new 0 (x under 0: 0), rows gone 0 (x under 0: 0); order the same
+ZZL as the file's (control): beer: rows 20 -> 20; first (220, 130) 0 room 48.73 -> (220, 130) 0 room 48.73 the same; rows new 0 (x under 0: 0), rows gone 0 (x under 0: 0); order the same
+ZZL as the file's (control): dice: rows 20 -> 20; first (180, 90) 120 room 36.95 -> (180, 90) 120 room 36.95 the same; rows new 0 (x under 0: 0), rows gone 0 (x under 0: 0); order the same
+ZZL as the file's (control): peanuts: rows 6 -> 6; first (220, 130) 0 room 14.06 -> (220, 130) 0 room 14.06 the same; rows new 0 (x under 0: 0), rows gone 0 (x under 0: 0); order the same
+ZZL as the file's (control): darts: rows 15 -> 15; first (220, 150) 0 room 29.31 -> (220, 150) 0 room 29.31 the same; rows new 0 (x under 0: 0), rows gone 0 (x under 0: 0); order the same
+ZZL as the file's (control): ball: rows 18 -> 18; first (240, 120) 0 room 38.86 -> (240, 120) 0 room 38.86 the same; rows new 0 (x under 0: 0), rows gone 0 (x under 0: 0); order the same
+ZZL as the file's (control): quarters: rows 17 -> 17; first (250, 120) 0 room 33.85 -> (250, 120) 0 room 33.85 the same; rows new 0 (x under 0: 0), rows gone 0 (x under 0: 0); order the same
+ZZL as the file's (control): camera: rows 4 -> 4; first (210, 130) 0 room 12.27 -> (210, 130) 0 room 12.27 the same; rows new 0 (x under 0: 0), rows gone 0 (x under 0: 0); order the same
+ZZL as the file's (control): boombox: rows 0 -> 0; first none -> none the same; rows new 0 (x under 0: 0), rows gone 0 (x under 0: 0); order the same
+ZZL as the file's (control): hairspray: rows 18 -> 18; first (220, 130) 0 room 51.27 -> (220, 130) 0 room 51.27 the same; rows new 0 (x under 0: 0), rows gone 0 (x under 0: 0); order the same
+ZZL as the file's (control): flare: rows 11 -> 11; first (250, 160) 90 room 9.5 -> (250, 160) 90 room 9.5 the same; rows new 0 (x under 0: 0), rows gone 0 (x under 0: 0); order the same
+ZZL as the file's (control): firecrackers: rows 6 -> 6; first (210, 150) 0 room 24.27 -> (210, 150) 0 room 24.27 the same; rows new 0 (x under 0: 0), rows gone 0 (x under 0: 0); order the same
+ZZL as the file's (control): bottle_rocket: rows 8 -> 8; first (180, 150) 90 room 9.35 -> (180, 150) 90 room 9.35 the same; rows new 0 (x under 0: 0), rows gone 0 (x under 0: 0); order the same
+ZZL as the file's (control): extinguisher: rows 8 -> 8; first (220, 130) 0 room 13.04 -> (220, 130) 0 room 13.04 the same; rows new 0 (x under 0: 0), rows gone 0 (x under 0: 0); order the same
+ZZL as the file's (control): clippers: rows 11 -> 11; first (220, 160) 0 room 24.31 -> (220, 160) 0 room 24.31 the same; rows new 0 (x under 0: 0), rows gone 0 (x under 0: 0); order the same
+ZZL as the file's (control): tonic: rows 17 -> 17; first (220, 140) 75 room 52.7 -> (220, 140) 75 room 52.7 the same; rows new 0 (x under 0: 0), rows gone 0 (x under 0: 0); order the same
+ZZS as the file's (control): lists with a place 17 of 18; first place changed on 0 (none); lists with a row or its order changed 0; rows in all 223 -> 223; rows new 0 (x under 0: 0), rows gone 0; the boombox's list 0 rows; the five named kinds' first places inside x 180 to 290, z 90 to 170: all
+ZZE as the file's (control): flare: first place (250, 160) 90 room 9.5 leaves bottle_rocket a felt place: yes; room on this table 9.51 mm
+ZZE as the file's (control): bottle_rocket: first place (180, 150) 90 room 9.35 leaves flare a felt place: yes; room on this table 9.36 mm
+ZZA as the file's (control): the ashtray's rim toward the player at z 251 mm (138 across by kinds.ts line 47), its middle x -152 (the left hand's rest box x -210 to -70, from z 300): 49 mm from the box, by sum
+ZZM as the file's (control): 13981 ms. Headset: UNKNOWN.
+
+stdout | tests/zz_movedtable.test.ts > zz movedtable > bottle at (367, 209)
+ZZM TABLE bottle at (367, 209): a fresh load of the maker yes (loads of the wrap so far 1)
+ZZM bottle at (367, 209): whiskey_bottle stands at (367, 209)
+ZZM bottle at (367, 209): ashtray stands at (-152, 182)
+ZZM bottle at (367, 209): glass.You stands at (238, 328)
+ZZL bottle at (367, 209): lighter: rows 19 -> 20; first (230, 120) 30 room 46.64 -> (230, 120) 30 room 46.64 the same; rows new 5 (x under 0: 0), rows gone 4 (x under 0: 1); order changed
+ZZL bottle at (367, 209): whiskey_bottle: rows 10 -> 9; first (220, 130) 0 room 32.41 -> (230, 150) 0 room 52.46 CHANGED by 22.4 mm, x 10; rows new 3 (x under 0: 0), rows gone 4 (x under 0: 0); order changed
+ZZL bottle at (367, 209): glass: rows 15 -> 15; first (220, 130) 0 room 39.55 -> (230, 130) 0 room 39.6 CHANGED by 10.0 mm, x 10; rows new 4 (x under 0: 0), rows gone 4 (x under 0: 0); order changed
+ZZL bottle at (367, 209): beer: rows 20 -> 18; first (220, 130) 0 room 48.73 -> (230, 140) 0 room 58.78 CHANGED by 14.1 mm, x 10; rows new 5 (x under 0: 0), rows gone 7 (x under 0: 0); order changed
+ZZL bottle at (367, 209): dice: rows 20 -> 20; first (180, 90) 120 room 36.95 -> (180, 90) 120 room 36.95 the same; rows new 0 (x under 0: 0), rows gone 0 (x under 0: 0); order the same
+ZZL bottle at (367, 209): peanuts: rows 6 -> 5; first (220, 130) 0 room 14.06 -> (230, 150) 0 room 34.11 CHANGED by 22.4 mm, x 10; rows new 1 (x under 0: 0), rows gone 2 (x under 0: 0); order changed
+ZZL bottle at (367, 209): darts: rows 15 -> 16; first (220, 150) 0 room 29.31 -> (250, 150) 0 room 29.51 CHANGED by 30.0 mm, x 30; rows new 5 (x under 0: 0), rows gone 4 (x under 0: 0); order changed
+ZZL bottle at (367, 209): ball: rows 18 -> 18; first (240, 120) 0 room 38.86 -> (240, 120) 0 room 38.86 the same; rows new 2 (x under 0: 0), rows gone 2 (x under 0: 0); order changed
+ZZL bottle at (367, 209): quarters: rows 17 -> 17; first (250, 120) 0 room 33.85 -> (250, 120) 0 room 33.85 the same; rows new 2 (x under 0: 0), rows gone 2 (x under 0: 0); order changed
+ZZL bottle at (367, 209): camera: rows 4 -> 3; first (210, 130) 0 room 12.27 -> (230, 170) 0 room 44.34 CHANGED by 44.7 mm, x 20; rows new 1 (x under 0: 0), rows gone 2 (x under 0: 0); order changed
+ZZL bottle at (367, 209): boombox: rows 0 -> 0; first none -> none the same; rows new 0 (x under 0: 0), rows gone 0 (x under 0: 0); order the same
+ZZL bottle at (367, 209): hairspray: rows 18 -> 18; first (220, 130) 0 room 51.27 -> (230, 130) 0 room 51.33 CHANGED by 10.0 mm, x 10; rows new 6 (x under 0: 0), rows gone 6 (x under 0: 0); order changed
+ZZL bottle at (367, 209): flare: rows 11 -> 12; first (250, 160) 90 room 9.5 -> (280, 160) 90 room 9.83 CHANGED by 30.0 mm, x 30; rows new 3 (x under 0: 0), rows gone 2 (x under 0: 0); order changed
+ZZL bottle at (367, 209): firecrackers: rows 6 -> 7; first (210, 150) 0 room 24.27 -> (230, 160) 0 room 34.36 CHANGED by 22.4 mm, x 20; rows new 3 (x under 0: 0), rows gone 2 (x under 0: 0); order changed
+ZZL bottle at (367, 209): bottle_rocket: rows 8 -> 9; first (180, 150) 90 room 9.35 -> (200, 140) 105 room 14.15 CHANGED by 22.4 mm, x 20; rows new 1 (x under 0: 0), rows gone 0 (x under 0: 0); order changed
+ZZL bottle at (367, 209): extinguisher: rows 8 -> 7; first (220, 130) 0 room 13.04 -> (230, 170) 0 room 53.08 CHANGED by 41.2 mm, x 10; rows new 1 (x under 0: 0), rows gone 2 (x under 0: 0); order changed
+ZZL bottle at (367, 209): clippers: rows 11 -> 12; first (220, 160) 0 room 24.31 -> (250, 160) 0 room 24.5 CHANGED by 30.0 mm, x 30; rows new 6 (x under 0: 0), rows gone 5 (x under 0: 0); order changed
+ZZL bottle at (367, 209): tonic: rows 17 -> 18; first (220, 140) 75 room 52.7 -> (230, 140) 90 room 57.37 CHANGED by 10.0 mm, x 10; rows new 4 (x under 0: 0), rows gone 3 (x under 0: 0); order changed
+ZZS bottle at (367, 209): lists with a place 17 of 18; first place changed on 13 (whiskey_bottle, glass, beer, peanuts, darts, camera, hairspray, flare, firecrackers, bottle_rocket, extinguisher, clippers, tonic); lists with a row or its order changed 16; rows in all 223 -> 224; rows new 52 (x under 0: 0), rows gone 51; the boombox's list 0 rows; the five named kinds' first places inside x 180 to 290, z 90 to 170: all
+ZZE bottle at (367, 209): flare: first place (280, 160) 90 room 9.83 leaves bottle_rocket a felt place: yes; room on this table 9.83 mm
+ZZE bottle at (367, 209): bottle_rocket: first place (200, 140) 105 room 14.15 leaves flare a felt place: yes; room on this table 12.01 mm
+ZZA bottle at (367, 209): the ashtray's rim toward the player at z 251 mm (138 across by kinds.ts line 47), its middle x -152 (the left hand's rest box x -210 to -70, from z 300): 49 mm from the box, by sum
+ZZM bottle at (367, 209): 12566 ms. Headset: UNKNOWN.
+
+stdout | tests/zz_movedtable.test.ts > zz movedtable > ashtray at (-132, 217)
+ZZM TABLE ashtray at (-132, 217): a fresh load of the maker yes (loads of the wrap so far 1)
+ZZM ashtray at (-132, 217): whiskey_bottle stands at (328, 199)
+ZZM ashtray at (-132, 217): ashtray stands at (-132, 217)
+ZZM ashtray at (-132, 217): glass.You stands at (238, 328)
+ZZL ashtray at (-132, 217): lighter: rows 19 -> 18; first (230, 120) 30 room 46.64 -> (230, 120) 30 room 46.64 the same; rows new 4 (x under 0: 4), rows gone 5 (x under 0: 5); order changed
+ZZL ashtray at (-132, 217): whiskey_bottle: rows 10 -> 9; first (220, 130) 0 room 32.41 -> (220, 130) 0 room 32.41 the same; rows new 2 (x under 0: 2), rows gone 3 (x under 0: 0); order changed
+ZZL ashtray at (-132, 217): glass: rows 15 -> 11; first (220, 130) 0 room 39.55 -> (220, 130) 0 room 39.55 the same; rows new 2 (x under 0: 2), rows gone 6 (x under 0: 1); order changed
+ZZL ashtray at (-132, 217): beer: rows 20 -> 15; first (220, 130) 0 room 48.73 -> (220, 130) 0 room 48.73 the same; rows new 2 (x under 0: 2), rows gone 7 (x under 0: 2); order changed
+ZZL ashtray at (-132, 217): dice: rows 20 -> 19; first (180, 90) 120 room 36.95 -> (-180, 90) 90 room 43.15 CHANGED by 360.0 mm, x -360; rows new 5 (x under 0: 5), rows gone 6 (x under 0: 2); order changed
+ZZL ashtray at (-132, 217): peanuts: rows 6 -> 6; first (220, 130) 0 room 14.06 -> (220, 130) 0 room 14.06 the same; rows new 0 (x under 0: 0), rows gone 0 (x under 0: 0); order the same
+ZZL ashtray at (-132, 217): darts: rows 15 -> 10; first (220, 150) 0 room 29.31 -> (220, 150) 0 room 29.31 the same; rows new 1 (x under 0: 1), rows gone 6 (x under 0: 1); order changed
+ZZL ashtray at (-132, 217): ball: rows 18 -> 14; first (240, 120) 0 room 38.86 -> (240, 120) 0 room 38.86 the same; rows new 2 (x under 0: 2), rows gone 6 (x under 0: 2); order changed
+ZZL ashtray at (-132, 217): quarters: rows 17 -> 13; first (250, 120) 0 room 33.85 -> (250, 120) 0 room 33.85 the same; rows new 2 (x under 0: 2), rows gone 6 (x under 0: 2); order changed
+ZZL ashtray at (-132, 217): camera: rows 4 -> 4; first (210, 130) 0 room 12.27 -> (210, 130) 0 room 12.27 the same; rows new 0 (x under 0: 0), rows gone 0 (x under 0: 0); order the same
+ZZL ashtray at (-132, 217): boombox: rows 0 -> 0; first none -> none the same; rows new 0 (x under 0: 0), rows gone 0 (x under 0: 0); order the same
+ZZL ashtray at (-132, 217): hairspray: rows 18 -> 14; first (220, 130) 0 room 51.27 -> (220, 130) 0 room 51.27 the same; rows new 2 (x under 0: 2), rows gone 6 (x under 0: 2); order changed
+ZZL ashtray at (-132, 217): flare: rows 11 -> 11; first (250, 160) 90 room 9.5 -> (-180, 70) 75 room 12.38 CHANGED by 439.3 mm, x -430; rows new 1 (x under 0: 1), rows gone 1 (x under 0: 0); order changed
+ZZL ashtray at (-132, 217): firecrackers: rows 6 -> 6; first (210, 150) 0 room 24.27 -> (210, 150) 0 room 24.27 the same; rows new 0 (x under 0: 0), rows gone 0 (x under 0: 0); order the same
+ZZL ashtray at (-132, 217): bottle_rocket: rows 8 -> 8; first (180, 150) 90 room 9.35 -> (200, 140) 105 room 14.15 CHANGED by 22.4 mm, x 20; rows new 0 (x under 0: 0), rows gone 0 (x under 0: 0); order changed
+ZZL ashtray at (-132, 217): extinguisher: rows 8 -> 8; first (220, 130) 0 room 13.04 -> (220, 130) 0 room 13.04 the same; rows new 0 (x under 0: 0), rows gone 0 (x under 0: 0); order the same
+ZZL ashtray at (-132, 217): clippers: rows 11 -> 9; first (220, 160) 0 room 24.31 -> (220, 160) 0 room 24.31 the same; rows new 1 (x under 0: 1), rows gone 3 (x under 0: 0); order changed
+ZZL ashtray at (-132, 217): tonic: rows 17 -> 14; first (220, 140) 75 room 52.7 -> (220, 140) 75 room 52.7 the same; rows new 2 (x under 0: 2), rows gone 5 (x under 0: 2); order changed
+ZZS ashtray at (-132, 217): lists with a place 17 of 18; first place changed on 3 (dice, flare, bottle_rocket); lists with a row or its order changed 13; rows in all 223 -> 189; rows new 26 (x under 0: 26), rows gone 60; the boombox's list 0 rows; the five named kinds' first places inside x 180 to 290, z 90 to 170: NOT all
+ZZE ashtray at (-132, 217): flare: first place (-180, 70) 75 room 12.38 leaves bottle_rocket a felt place: yes; room on this table 2.44 mm
+ZZE ashtray at (-132, 217): bottle_rocket: first place (200, 140) 105 room 14.15 leaves flare a felt place: yes; room on this table 12.01 mm
+ZZA ashtray at (-132, 217): the ashtray's rim toward the player at z 286 mm (138 across by kinds.ts line 47), its middle x -132 (the left hand's rest box x -210 to -70, from z 300): 14 mm from the box, by sum
+ZZM ashtray at (-132, 217): 10835 ms. Headset: UNKNOWN.
+
+stdout | tests/zz_movedtable.test.ts > zz movedtable > both
+ZZM TABLE both: a fresh load of the maker yes (loads of the wrap so far 1)
+ZZM both: whiskey_bottle stands at (367, 209)
+ZZM both: ashtray stands at (-132, 217)
+ZZM both: glass.You stands at (238, 328)
+ZZL both: lighter: rows 19 -> 19; first (230, 120) 30 room 46.64 -> (230, 120) 30 room 46.64 the same; rows new 7 (x under 0: 4), rows gone 7 (x under 0: 5); order changed
+ZZL both: whiskey_bottle: rows 10 -> 9; first (220, 130) 0 room 32.41 -> (230, 150) 0 room 52.46 CHANGED by 22.4 mm, x 10; rows new 3 (x under 0: 2), rows gone 4 (x under 0: 0); order changed
+ZZL both: glass: rows 15 -> 12; first (220, 130) 0 room 39.55 -> (230, 130) 0 room 39.6 CHANGED by 10.0 mm, x 10; rows new 4 (x under 0: 2), rows gone 7 (x under 0: 1); order changed
+ZZL both: beer: rows 20 -> 14; first (220, 130) 0 room 48.73 -> (230, 140) 0 room 58.78 CHANGED by 14.1 mm, x 10; rows new 4 (x under 0: 2), rows gone 10 (x under 0: 2); order changed
+ZZL both: dice: rows 20 -> 19; first (180, 90) 120 room 36.95 -> (-180, 90) 90 room 43.15 CHANGED by 360.0 mm, x -360; rows new 5 (x under 0: 5), rows gone 6 (x under 0: 2); order changed
+ZZL both: peanuts: rows 6 -> 5; first (220, 130) 0 room 14.06 -> (230, 150) 0 room 34.11 CHANGED by 22.4 mm, x 10; rows new 1 (x under 0: 0), rows gone 2 (x under 0: 0); order changed
+ZZL both: darts: rows 15 -> 12; first (220, 150) 0 room 29.31 -> (250, 150) 0 room 29.51 CHANGED by 30.0 mm, x 30; rows new 3 (x under 0: 1), rows gone 6 (x under 0: 1); order changed
+ZZL both: ball: rows 18 -> 14; first (240, 120) 0 room 38.86 -> (240, 120) 0 room 38.86 the same; rows new 2 (x under 0: 2), rows gone 6 (x under 0: 2); order changed
+ZZL both: quarters: rows 17 -> 13; first (250, 120) 0 room 33.85 -> (250, 120) 0 room 33.85 the same; rows new 2 (x under 0: 2), rows gone 6 (x under 0: 2); order changed
+ZZL both: camera: rows 4 -> 3; first (210, 130) 0 room 12.27 -> (230, 170) 0 room 44.34 CHANGED by 44.7 mm, x 20; rows new 1 (x under 0: 0), rows gone 2 (x under 0: 0); order changed
+ZZL both: boombox: rows 0 -> 0; first none -> none the same; rows new 0 (x under 0: 0), rows gone 0 (x under 0: 0); order the same
+ZZL both: hairspray: rows 18 -> 14; first (220, 130) 0 room 51.27 -> (230, 130) 0 room 51.33 CHANGED by 10.0 mm, x 10; rows new 6 (x under 0: 2), rows gone 10 (x under 0: 2); order changed
+ZZL both: flare: rows 11 -> 12; first (250, 160) 90 room 9.5 -> (270, 160) 105 room 8.2 CHANGED by 20.0 mm, x 20; rows new 3 (x under 0: 1), rows gone 2 (x under 0: 0); order changed
+ZZL both: firecrackers: rows 6 -> 5; first (210, 150) 0 room 24.27 -> (230, 160) 0 room 34.36 CHANGED by 22.4 mm, x 20; rows new 1 (x under 0: 0), rows gone 2 (x under 0: 0); order changed
+ZZL both: bottle_rocket: rows 8 -> 8; first (180, 150) 90 room 9.35 -> (200, 140) 105 room 14.15 CHANGED by 22.4 mm, x 20; rows new 0 (x under 0: 0), rows gone 0 (x under 0: 0); order changed
+ZZL both: extinguisher: rows 8 -> 7; first (220, 130) 0 room 13.04 -> (230, 170) 0 room 53.08 CHANGED by 41.2 mm, x 10; rows new 1 (x under 0: 0), rows gone 2 (x under 0: 0); order changed
+ZZL both: clippers: rows 11 -> 11; first (220, 160) 0 room 24.31 -> (250, 160) 0 room 24.5 CHANGED by 30.0 mm, x 30; rows new 5 (x under 0: 1), rows gone 5 (x under 0: 0); order changed
+ZZL both: tonic: rows 17 -> 14; first (220, 140) 75 room 52.7 -> (230, 140) 90 room 57.37 CHANGED by 10.0 mm, x 10; rows new 4 (x under 0: 2), rows gone 7 (x under 0: 2); order changed
+ZZS both: lists with a place 17 of 18; first place changed on 14 (whiskey_bottle, glass, beer, dice, peanuts, darts, camera, hairspray, flare, firecrackers, bottle_rocket, extinguisher, clippers, tonic); lists with a row or its order changed 17; rows in all 223 -> 191; rows new 52 (x under 0: 26), rows gone 84; the boombox's list 0 rows; the five named kinds' first places inside x 180 to 290, z 90 to 170: NOT all
+ZZE both: flare: first place (270, 160) 105 room 8.2 leaves bottle_rocket a felt place: yes; room on this table 8.20 mm
+ZZE both: bottle_rocket: first place (200, 140) 105 room 14.15 leaves flare a felt place: yes; room on this table 12.01 mm
+ZZS both: first places the same as with the bottle alone on 15 of 17 lists that have one in the file
+ZZA both: the ashtray's rim toward the player at z 286 mm (138 across by kinds.ts line 47), its middle x -132 (the left hand's rest box x -210 to -70, from z 300): 14 mm from the box, by sum
+ZZM both: 13491 ms. Headset: UNKNOWN.
+
+ ✓ |unit| tests/zz_movedtable.test.ts (4 tests) 50897ms
+     ✓ as the file's (control)  13989ms
+     ✓ bottle at (367, 209)  12569ms
+     ✓ ashtray at (-132, 217)  10838ms
+     ✓ both  13493ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  19:14:03
+   Duration  51.16s (transform 694ms, setup 0ms, import 77ms, tests 50.90s, environment 0ms)
+
+EXIT 0 END 12:14:55 PM disk 2195 MB
+Headset: UNKNOWN
+after: status 0
