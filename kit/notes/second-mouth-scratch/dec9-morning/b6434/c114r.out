@@ -1,0 +1,34 @@
+E1 (forecast: 8 failed, 8 passed; every row keeps its state; red by place 1, 5, 7, 8, 9, 12, 13, 15): c114 "Tests  8 failed | 8 passed | 15 skipped (31)"; rows read 16; red by place [1, 5, 7, 8, 9, 12, 13, 15]; marks and titles as c113 row by row: yes -> HELD
+E2 (forecast: c113's 31 scratch print lines come back to the letter; 12 new lines, each beginning c114): c113 holds 31, c114 43 of which new 12; of c113's 31, 31 stand in c114 to the letter; c114's old lines not in c113: 0 -> HELD
+E3 (forecast: 2379 px carry both normals, every px c113 laid on a triangle): c113's px in this log 2379, on a triangle 2379; px with both normals 2379; of those on a triangle, 2379 have them -> HELD
+E4 (forecast: the up part of the page's normal gives c113's printed angle within 0.1 degree on every px): apart 0.025 degrees in the mean, 0.053 at the most; within 0.1 on 1.0000 of 2379 px -> HELD
+E5 (forecast: the stored normal through the head line's normal matrix gives the page's normal within 0.001 a part on every px): apart 0.00003 in the mean, 0.00011 at the most; within 0.001 on 1.0000 of the px -> HELD
+E6 (forecast: 12 minutes or less; lowest disk 3,150 MB or more; memory over 6,000 MB): the chain's clock reads 12:44:39 PM to 12:54:58 PM; the page's own run 619 s; lowest disk 3164 MB at 12:46:18 PM; memory at the chain's reads [7156, 7151, 7151] -> HELD
+THE CARRY. The key normalsUp.film."1" reads 40.0 degrees. px in the sum 2379, on teeth_upper 2288. Check: at the key's own turn the carry gives each px its own share, apart 0.0001 at the most (rounding of four places). Mean share over the teeth_upper px: 0.720 at the key's turn; 0.447 with no turn; 0.657 at 30; 0.589 at 20.
+   L, the line: lit over paint = 0.201 + 0.918 x share, r 0.73, px off it by 0.085. G, the line before the screen's curve: -0.235 + 1.354 x share, r 0.68. C, the curve of ten lots (share: lit over paint): 0.49: 0.612 | 0.65: 0.773 | 0.69: 0.859 | 0.72: 0.899 | 0.74: 0.916 | 0.75: 0.919 | 0.77: 0.921 | 0.78: 0.912 | 0.79: 0.905 | 0.81: 0.899; px off it by 0.079.
+   the lip's top band 160.6; row 7's bar 0.936 to 1.036; row 3's bars 0.84 left, 0.72 right (no more than); row 6's bars 0.78 left, 0.75 right; 132 columns, a sixth 22, a third 44, a tenth 13.
+   turn, way: the outline's mean Lum; row 7; row 3 stand-in left, right; row 6 stand-in left, right; outline px at Lum 100 or under by the page's weights in all, in the right tenth, in the left tenth
+   40.0 L (the key now, as drawn): 170.0; 1.058 outside; 0.828, 0.703; 0.752, 0.613; 140, 51, 30
+   35.0 L: 164.5; 1.024 inside; 0.829, 0.702; 0.752, 0.614; 149, 54, 30
+   35.0 C: 166.2; 1.034 inside; 0.828, 0.694; 0.754, 0.621; 149, 57, 30
+   35.0 G: 165.4; 1.029 inside; 0.824, 0.694; 0.749, 0.601; 150, 55, 30
+   30.0 L: 158.7; 0.988 inside; 0.830, 0.701; 0.752, 0.616; 162, 66, 30
+   30.0 C: 158.9; 0.989 inside; 0.842, 0.698; 0.750, 0.627; 165, 67, 34
+   30.0 G: 160.3; 0.998 inside; 0.815, 0.683; 0.742, 0.590; 169, 67, 33
+   25.0 L: 152.8; 0.951 inside; 0.831, 0.701; 0.752, 0.618; 181, 77, 34
+   25.0 C: 149.6; 0.931 outside; 0.858, 0.708; 0.743, 0.630; 182, 80, 35
+   25.0 G: 154.8; 0.964 inside; 0.806, 0.669; 0.738, 0.585; 191, 80, 35
+   20.0 L: 146.6; 0.913 outside; 0.832, 0.700; 0.752, 0.620; 200, 85, 38
+   20.0 C: 141.3; 0.880 outside; 0.864, 0.711; 0.742, 0.633; 222, 105, 42
+   20.0 G: 149.3; 0.929 outside; 0.803, 0.661; 0.737, 0.579; 219, 89, 41
+   15.0 L: 140.4; 0.874 outside; 0.834, 0.699; 0.751, 0.621; 226, 97, 45
+   15.0 C: 134.6; 0.838 outside; 0.870, 0.713; 0.740, 0.635; 262, 129, 44
+   15.0 G: 143.5; 0.893 outside; 0.802, 0.652; 0.735, 0.571; 261, 107, 51
+   10.0 L: 134.1; 0.835 outside; 0.836, 0.698; 0.751, 0.623; 277, 120, 54
+   10.0 C: 128.4; 0.799 outside; 0.880, 0.719; 0.732, 0.630; 314, 157, 54
+   10.0 G: 137.3; 0.854 outside; 0.801, 0.640; 0.733, 0.559; 319, 140, 57
+   ROW 7 AT A TURN OF 30, the sum three ways: L 0.988, C 0.989, G 0.998; least 0.988, most 0.998; all three inside its bar of 0.936 to 1.036
+   ROW 7 AT A TURN OF 20, the sum three ways: L 0.913, C 0.880, G 0.929; least 0.880, most 0.929; all three outside its bar of 0.936 to 1.036
+   WHAT THE SUM IS NOT: all three ways are laid across px at ONE turn; that a px moves along them when its normal turns is not measured. The weights in the triangle are the picture's flat ones. Rows 3 and 6 are stand-ins by the readers' weights; the row as lit is a stand-in by Lum alone.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+(0 lines left out of 33; limit 44)

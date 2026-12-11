@@ -1,0 +1,40 @@
+rows7.c114.paper.txt -- written 12:56:06 PM MT Dec 11 (clock read). For B6434 (3) and (4). It follows rows7.c113.paper.txt and corrects it. From draw c114 (the base film 1b847a62 on bcbbbe7c, c113's lay with one print, read by no row; 12:44:39 PM to 12:54:58 PM by the chain's clock reads; the page's own run 619 s). No src line, no number moved, no test of the branch changed. This paper names NO value for placing and asks no draw.
+
+0. CORRECTIONS OF THE EARLIER PAPER AND OF MAIL 478 (misses of mine)
+(i) Part 3 (c) was wrong. Rows 12 and 13 do not cut on R over 127 (that is row 1's rule). By my copy of the page test (mp.base.ts lines 548 to 582) they read "the row as lit": px with Lum by the page's weights over 100 and green over 0.7 of red, joined to a px of the middle tooth; the dark outward is Lum under a cut. So "309 px under Lum 127" was the wrong cut. By the right one: 140 outline px stand at Lum 100 or under now, 51 in the right tenth of the columns, 30 in the left.
+(ii) "Row 3 right rises with turn taken off" does not stand. It came from the unsound carry. By the sound one it stays within 0.003 by the line, rises by the curve, falls by the third way (table below).
+
+1. THE DRAW AGAINST ITS FORECASTS (MEASURED: python3 c114r.py page_c114.film.log page_c113.film.log c114.lowest c114.prog donnie.fit.base.json 44 30 20; out: c114r.out)
+E1 HELD: 8 failed, 8 passed; red by place 1, 5, 7, 8, 9, 12, 13, 15; marks and titles as c113 row by row.
+E2 HELD: c113's 31 scratch print lines to the letter; 12 new.
+E3 HELD: all 2379 px carry both normals.
+E4 HELD: the page's normal gives c113's angle within 0.053 degree on every px.
+E5 HELD: the stored normal through the printed normal matrix gives the page's normal within 0.00011 a part on every px. THE CARRY BY THE STORED NORMAL IS SOUND as a sum of normals.
+E6 HELD: 619 s; lowest disk 3164 MB at 12:46:18 PM; memory 7151 MB or more.
+
+2. THE CARRY
+Each px's stored normal is turned about the across axis from the key's 40.0 to another turn, put through the normal matrix, and its sky share taken. Mean share over the 2288 teeth_upper px: 0.720 now; 0.657 at 30; 0.589 at 20; 0.447 with no turn.
+The px's Lum is carried three ways, all laid across px at the one turn drawn:
+L the line: lit over paint = 0.201 + 0.918 x share, r 0.73.
+C the curve of ten lots by share: 0.49: 0.612 | 0.65: 0.773 | 0.69: 0.859 | 0.72: 0.899 | 0.74: 0.916 | 0.75: 0.919 | 0.77: 0.921 | 0.78: 0.912 | 0.79: 0.905 | 0.81: 0.899. It rises to a share of 0.77 and then falls a little.
+G the line before the screen's curve (power 2.2): r 0.68.
+
+3. ROW 7'S FORECAST AT TWO TURNS (a forecast, not a measure; bar 0.936 to 1.036; now 1.058)
+At a turn of 30: L 0.988, C 0.989, G 0.998. All three INSIDE the bar. Forecast: 0.99, between 0.97 and 1.02.
+At a turn of 20: L 0.913, C 0.880, G 0.929. All three UNDER the bar. Forecast: 0.91, between 0.86 and 0.95.
+The table's other lines (c114r.out): at 35: 1.024, 1.034, 1.029 (inside, by C by 0.002 only); at 25: 0.951, 0.931, 0.964 (the three do not agree).
+F1, F2, F3, F4 HELD. F5 MISSED (row 3 right by L at 20 reads 0.700; I said 0.72 or over).
+WHAT THE FORECAST LEANS ON AND DOES NOT MEASURE: that a px moves along the line or the curve when its normal turns. The top lamp is kept off the teeth by the head's skin and the fill's cone does not hold them (earlier papers), so the sky lamps alone light them; that is why I trust the share. It is still unmeasured at a second turn.
+
+4. THE GREEN ROWS UNDER THE SAME SUM
+Row 3 (bars: no more than 0.84 left, 0.72 right), by a stand-in on the readers' weights: now 0.828, 0.703. At 30: L 0.830, 0.701; C 0.842, 0.698; G 0.815, 0.683. At 20: L 0.832, 0.700; C 0.864, 0.711; G 0.803, 0.661. By C the LEFT passes 0.84 at 30 and beyond; by L and G it does not. Not shown safe on the left.
+Row 6 (bars 0.78 left, 0.75 right), stand-in: now 0.752, 0.613. At 30 and 20 all three ways stay under both bars (most 0.754 and 0.633).
+Row 12 right (green: 13.7 px over 20.5 px = 0.668 against 0.697 within 0.06, so 0.637 at the least). Outline px at Lum 100 or under in the right tenth: 51 now; at 35: 54, 57, 55; at 30: 66, 67, 67; at 20: 85, 105, 89. BY HAND from those counts, if each such px leaves the row as lit and the middle keeps 20.5: at 35 the right reads 0.646 to 0.657 (inside); at 30 it reads 0.608 to 0.612 (UNDER 0.637: the green row would turn red); at 20, 0.47 to 0.54. This is a stand-in by Lum alone, without the green rule and the join.
+Row 12 left (red at 0.673 against 0.443): the left tenth loses 0 to 4 px at 30; it stays red.
+Row 13 (red), rows 5 and 9 (red), row 1 (red): not carried. UNKNOWN.
+
+5. WHAT STANDS
+By this sum a turn that brings row 7 well inside its bar (30) is forecast to take row 12 right out of its bar, by a stand-in. At 35 row 7 stands inside by a thin edge on one way of three and row 12 right stays in, by the same stand-in. So B6306 (7) is not met by this paper: I name no number.
+Rows 7 and 8 stay RED by name. Row 8 is not touched by the key (the lip is the head's skin).
+B6434 (4): the kept c113 log holds, for the teeth's px, Lum by the readers' weights and no R (and no G and no Lum by the page's weights); rows 12 right and 13 cannot be read in R from it, and their own rule is not R (0 (i)).
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
