@@ -1,0 +1,45 @@
+B6548 (3), THE CONTROL: THE CUT'S TICK PLAYED AND DRAWN ALONE. Words and forecast, pushed before its run.
+3:28:48 PM MT Dec 11, 2026. The table's second builder. Every number MINE, NOT CAST by the first table. Headset: UNKNOWN.
+
+BY FILE, what the kept hold is when the tick before was not drawn (second scratch b504a118,
+src/scenes/table/draw.ts, carryFan): the line
+  const holdBefore = firstDown?.() ? fanAt(drawn.before && drawn.beforeTick === frame.tick - 1 ? drawn.before
+                                           : holdLThen(name, man, frame.tick - 1)) : null;
+When the last tick drawn before this one is not this tick less one, nothing kept is used: the hold of the tick
+before is asked of holdLThen (draw.ts), which poses him at that tick with his ACTION set back by his slice's
+"befores" and everything else of the world as it is NOW. That is the first scratch's form on that tick.
+
+WHY I HOLD IT CANNOT BE MADE EQUAL IN draw.ts ALONE (read from files; no run of its own). The hold he was drawn
+with on the tick before hangs on his LOOK as it stood then. MEASURED by reading the two takes of Dec 9 on
+ab14c7dc (first.t31055 and first.t31056 .take.json, men.Sal): at 31055 lookAt "pot", lookSince 31012, lookUntil
+31198, lookVariant 1, lookFromShoulders (0.8555, 1.2965, -0.0018); at 31056 lookAt "Donnie", lookSince 31056,
+lookUntil 31136, lookVariant 2, lookFromShoulders (0.3803, 0.9985, -0.0397). The world of the cut's tick keeps
+the ACTION before ("before", "befores") and NOT the look before: the old look's start, end and variant are gone,
+and what is left (lookFromShoulders) is where his shoulders' aim stood at the change, not the yaw his body held
+from its last whole step (tick 31052, B2864). So draw.ts can KEEP the hold drawn, or ask holdLThen; it cannot
+reckon the tick before's look from the world it is given. Files that would have to change for an equal form
+(NAMED, NOT TOUCHED): src/core/world.ts and src/scenes/sal/puppet/system.ts (a look before kept beside "before";
+system.ts writes lookFromShoulders at its lines 363 and 572), or the capture's frame (src/capture/worldtake.ts,
+api.ts: the men's holds of the ticks before, as FrameInfo.wristsBefore has the player's wrists).
+IN draw.ts ALONE THE TWO FORMS ARE: the first scratch c2e36d6c (the same played or alone, by holdLThen; on the
+night of seed 2 it left 5 card steps over 50 mm, 52.06 mm the most, 0 over 60) and the second b504a118 (the
+reckoned C when played; not the same drawn alone).
+
+THE CONTROL. Probe /home/user/probes/zz_alone.test.ts, made by mk_zz_alone.py from the checkout's own
+tests/table.fansteps.test.ts (its imports, numbers and sceneOf) and the control's body; untracked, taken out
+again. Night of seed 2, rough. Cuts 31056, 37280, 50964 (the three where the first scratch stood farthest
+from the reckoned form on the cut: +13.66, +2.54, -4.59 mm) and the strip's two others, 53836 and 55152.
+PLAYED: stepped with nothing drawn to 64 ticks before the cut, then drawn at every tick to the cut.
+DRAWN ALONE: the same night stepped anew, nothing drawn but the cut's tick. One scene for both, as the
+table's own row "the drawer keeps nothing" has it.
+  /tmp/probe.sh zz_alone /home/user/prints/b6548.3.alone.scratch-c2.b504a118.raw.txt
+
+FORECAST on b504a118: NOT equal. A card of Sal's apart, alone against played: about 14.4 mm at 31056 (11/12 of
+the 15.74 mm the first scratch's card stood from where it was drawn), about 2.7 mm at 37280, about 5.4 mm at
+50964; 0.00 to 0.01 mm at 53836 and 55152. No other card than Sal's five apart at all. The played step on the
+cut as the whole-night probe had it: card.39 38.40 mm at 31056, card.8 41.84 mm at 55152, card.8 39.39 mm at
+53836. The probe has no bar of its own: EXIT 0, 1 passed; time UNKNOWN (two nights stepped to tick 55152,
+some 320 ticks drawn).
+Then the same probe on the first scratch c2e36d6c: forecast 0.00 mm at all five cuts (EXIT 0).
+
+ALSO IN THIS COMMIT: the night of seed 1987 on b504a118 (B6528 (3), the one more night): raw, ticks, men's cuts.

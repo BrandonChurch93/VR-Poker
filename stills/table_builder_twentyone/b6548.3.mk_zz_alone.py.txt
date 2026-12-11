@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+# Makes the control probe of the lead's B6548 (3) from the checkout's own tests/table.fansteps.test.ts: its imports,
+# its numbers and its sceneOf (lines "import ..." to the line before its describe), then the control's own body.
+# Usage: mk_zz_alone.py <repo> <out .test.ts>
+import sys
+repo, out = sys.argv[1:3]
+src = open(repo + "/tests/table.fansteps.test.ts").read().split("\n")
+a = next(i for i, l in enumerate(src) if l.startswith("import "))
+b = next(i for i, l in enumerate(src) if l.startswith("describe("))
+head = "\n".join(src[a:b])
+body = r'''
+import { salFanUp as zzSalFanUp } from "../src/scenes/table/cards";
+// PROBE, never committed (taken out again): THE CONTROL of the lead's B6548 (3). The cut's tick of each cut of ZZ_CUTS
+// read twice in the night of seed 2 (night.first, capture, the player played by the game, the list read): PLAYED
+// (stepped with nothing drawn to ZZ_LEAD ticks before the cut, then drawn at every tick to the cut) and DRAWN ALONE
+// (the same night stepped anew with nothing drawn, drawn at the cut's tick alone, the last tick drawn before it being
+// the cut before or, for the first, the last of the played night). Printed: each of Sal's cards' place as drawn both
+// ways and how far apart, mm; his played step on the cut; the farthest apart of all the cards drawn.
+describe("zz alone", () => {
+  it("the cut's tick played and drawn alone", async () => {
+    const read = await readTheList();
+    console.log(`ZZA LINES TIMED: ${read.said}`);
+    const CUTS = String(process.env.ZZ_CUTS ?? "31056,37280,50964,53836,55152").split(",").map(Number).sort((x, y) => x - y);
+    const LEAD = Number(process.env.ZZ_LEAD ?? 64);
+    const scene = await sceneOf();
+    try {
+      const rowsAt = (world: World): Map<string, number[]> => {
+        scene.draw(world, SEED);
+        const o = new Map<string, number[]>();
+        const rows = scene.cards.userData.rows as string[];
+        const m = new THREE.Matrix4();
+        for (let r = 0; r < scene.cards.count; r++) {
+          scene.cards.getMatrixAt(r, m);
+          o.set(rows[r]!, [...m.elements]);
+        }
+        return o;
+      };
+      const mm = (p: number[]) => `(${[p[12]!, p[13]!, p[14]!].map((v) => (v * 1000).toFixed(2)).join(", ")})`;
+      const far = (p: number[], q: number[]) => Math.hypot(p[12]! - q[12]!, p[13]! - q[13]!, p[14]! - q[14]!) * 1000;
+      const played = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+      const got = new Map<number, { rows: Map<string, number[]>; before: Map<string, number[]> | null }>();
+      for (const cut of CUTS) {
+        while (played.engine.world.tick < cut - LEAD) played.engine.step(1);
+        let before: Map<string, number[]> | null = null;
+        let rows: Map<string, number[]> | null = null;
+        let drawnTicks = 0;
+        while (played.engine.world.tick < cut) {
+          played.engine.step(1);
+          before = rows;
+          rows = rowsAt(played.engine.world);
+          drawnTicks++;
+        }
+        const sal = (played.engine.world.men as unknown as Record<string, { action: string; variant: number; actionSince: number }>).Sal!;
+        console.log(`ZZA PLAYED cut ${cut}: drawn at every tick from ${cut - drawnTicks + 1} to ${cut} (${drawnTicks} ticks); Sal doing "${sal.action}".${sal.variant} since ${sal.actionSince}; salFanUp ${zzSalFanUp(sal as never, cut).toFixed(4)} (the tick before ${zzSalFanUp(sal as never, cut - 1).toFixed(4)})`);
+        got.set(cut, { rows: rows!, before });
+      }
+      const alone = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+      let all = 0;
+      for (const cut of CUTS) {
+        while (alone.engine.world.tick < cut) alone.engine.step(1);
+        const rows = rowsAt(alone.engine.world);
+        const was = got.get(cut)!;
+        const ids = alone.engine.world.things.list.filter((t) => t && t.kind === "card" && t.data?.seat === "Sal" && t.where !== "away").map((t) => t.id as string);
+        let most = 0;
+        let mostId = "";
+        let number = 0;
+        for (const [id, m] of rows) {
+          const p = was.rows.get(id);
+          if (!p) { console.log(`ZZA cut ${cut}: ${id} drawn alone and not played`); continue; }
+          const d = far(m, p);
+          if (d > most) { most = d; mostId = id; }
+          for (let k = 0; k < 16; k++) number = Math.max(number, Math.abs(m[k]! - p[k]!));
+        }
+        for (const id of ids) {
+          const a = rows.get(id);
+          const p = was.rows.get(id);
+          const b = was.before?.get(id);
+          if (!a || !p) { console.log(`ZZA cut ${cut} ${id}: not drawn`); continue; }
+          console.log(`ZZA cut ${cut} ${id}: PLAYED at ${mm(p)} mm, its step on the cut ${b ? far(p, b).toFixed(2) : "none"} mm; DRAWN ALONE at ${mm(a)} mm; apart ${far(a, p).toFixed(2)} mm`);
+        }
+        console.log(`ZZA CUT ${cut}: the ${rows.size} cards drawn alone against played: the farthest apart ${most.toFixed(2)} mm${mostId ? ` (${mostId})` : ""}; the largest difference of a matrix's number ${number}`);
+        all = Math.max(all, most);
+      }
+      console.log(`ZZA ALL ${CUTS.length} cuts: a card's place drawn alone against played, the farthest apart ${all.toFixed(2)} mm; within 0.01 mm: ${all <= 0.01 ? "YES" : "NO"}`);
+    } finally {
+      scene.dispose();
+    }
+  }, 600000);
+});
+'''
+open(out, "w").write(head + "\n" + body)
