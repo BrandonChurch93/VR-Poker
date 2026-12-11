@@ -476,3 +476,21 @@ at 270 points and viseme_aa at 266, by at most 4.94 mm. It was not
 landed; why, I have not found written (UNKNOWN). It is not mine,
 it changes film bytes of two shapes, and it is named here as a
 thing read, not as a trial put forward.
+
+### What is written of why the fold's trial did not land (11:48 AM MT)
+
+STATED by the note over row B2072 (b) in shapes.test.mjs (lines
+1007 to 1011): the black slit under the lower lip on film read 128
+near-black px, and "with the fold unturned (the row above reading 0
+on a trial) the count stays at 128"; the cause it names is the
+skin's own mouth pocket coming out through the skin in jawOpen and
+viseme_aa. STATED by the first builder's two records
+`dark_px_under_the_lower_lip_face_on_film_{llvmpipe,swiftshader}_
+file_sha256_657a61c8_beside_unturn_trial_sha256_5a92f41f.json`,
+whose own field nearBlackPx I read by hand, with no tool of mine:
+the file 128 and the trial 128 on each drawer; 283 and 282 px of
+the box's 4,307 differ. That the trial was left unlanded
+BECAUSE the slit stayed is my holding from those words; no file I
+found says so outright (UNKNOWN). So by the files the fold's three
+rows, turned to 0, did not move the black line they were written
+for.
