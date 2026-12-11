@@ -1,0 +1,45 @@
+the null picture against the standing depth's: texels that differ: 0 of 1048576; greatest step 0; rows y -
+the shade0 picture against it: texels that differ: 13725 of 1048576; greatest step 128; rows y 807..826
+the same draw twice: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest s
+the null fed against as it stands: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest s
+this draw against the trough read's (as it stands): 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest s
+as_it_stands     left, whole            last 3 px 0.709 = 35.3 | rim 1.137 = 56.5 | cuff 49.7 | sleeve 45.3 | of the dark given back -
+as_it_stands     left, first            last 3 px 0.661 = 36.4 | rim 1.059 = 58.4 | cuff 55.2 | sleeve 48.7 | of the dark given back -
+as_it_stands     left, middle           last 3 px 0.673 = 37.5 | rim 1.152 = 64.2 | cuff 55.7 | sleeve 42.9 | of the dark given back -
+as_it_stands     left, last             last 3 px 0.724 = 30.4 | rim 1.236 = 51.9 | cuff 42.0 | sleeve 43.8 | of the dark given back -
+as_it_stands     right, whole           last 3 px 0.707 = 36.0 | rim 1.154 = 58.7 | cuff 50.8 | sleeve 50.5 | of the dark given back -
+as_it_stands     right, first           last 3 px 0.788 = 34.7 | rim 1.189 = 52.4 | cuff 44.1 | sleeve 52.1 | of the dark given back -
+as_it_stands     right, middle          last 3 px 0.740 = 40.3 | rim 1.156 = 63.0 | cuff 54.5 | sleeve 45.4 | of the dark given back -
+as_it_stands     right, last            last 3 px 0.712 = 40.3 | rim 1.054 = 59.7 | cuff 56.7 | sleeve 54.4 | of the dark given back -
+shade            left, whole            last 3 px 0.782 = 38.9 | rim 1.137 = 56.5 | cuff 49.7 | sleeve 45.3 | of the dark given back 25 in 100
+shade            left, first            last 3 px 0.737 = 40.6 | rim 1.059 = 58.4 | cuff 55.2 | sleeve 48.7 | of the dark given back 22 in 100
+shade            left, middle           last 3 px 0.731 = 40.7 | rim 1.152 = 64.2 | cuff 55.7 | sleeve 42.9 | of the dark given back 18 in 100
+shade            left, last             last 3 px 0.785 = 33.0 | rim 1.236 = 51.9 | cuff 42.0 | sleeve 43.8 | of the dark given back 22 in 100
+shade            right, whole           last 3 px 0.806 = 41.0 | rim 1.154 = 58.7 | cuff 50.8 | sleeve 50.5 | of the dark given back 34 in 100
+shade            right, first           last 3 px 0.854 = 37.7 | rim 1.189 = 52.4 | cuff 44.1 | sleeve 52.1 | of the dark given back 31 in 100
+shade            right, middle          last 3 px 0.775 = 42.2 | rim 1.156 = 63.0 | cuff 54.5 | sleeve 45.4 | of the dark given back 13 in 100
+shade            right, last            last 3 px 0.750 = 42.5 | rim 1.054 = 59.7 | cuff 56.7 | sleeve 54.4 | of the dark given back 13 in 100
+turn             left, whole            last 3 px 0.899 = 44.7 | rim 1.152 = 57.3 | cuff 49.7 | sleeve 45.3 | of the dark given back 65 in 100
+turn             left, first            last 3 px 0.842 = 46.4 | rim 1.083 = 59.7 | cuff 55.2 | sleeve 48.7 | of the dark given back 53 in 100
+turn             left, middle           last 3 px 0.899 = 50.1 | rim 1.138 = 63.4 | cuff 55.7 | sleeve 42.9 | of the dark given back 69 in 100
+turn             left, last             last 3 px 0.863 = 36.3 | rim 1.253 = 52.6 | cuff 42.0 | sleeve 43.8 | of the dark given back 51 in 100
+turn             right, whole           last 3 px 0.895 = 45.5 | rim 1.170 = 59.5 | cuff 50.8 | sleeve 50.5 | of the dark given back 64 in 100
+turn             right, first           last 3 px 0.959 = 42.3 | rim 1.212 = 53.4 | cuff 44.1 | sleeve 52.1 | of the dark given back 80 in 100
+turn             right, middle          last 3 px 0.939 = 51.2 | rim 1.153 = 62.9 | cuff 54.5 | sleeve 45.4 | of the dark given back 77 in 100
+turn             right, last            last 3 px 0.892 = 50.6 | rim 1.063 = 60.3 | cuff 56.7 | sleeve 54.4 | of the dark given back 63 in 100
+both             left, whole            last 3 px 0.982 = 48.8 | rim 1.154 = 57.4 | cuff 49.7 | sleeve 45.3 | of the dark given back 94 in 100
+both             left, first            last 3 px 0.939 = 51.8 | rim 1.083 = 59.7 | cuff 55.2 | sleeve 48.7 | of the dark given back 82 in 100
+both             left, middle           last 3 px 0.972 = 54.2 | rim 1.138 = 63.4 | cuff 55.7 | sleeve 42.9 | of the dark given back 92 in 100
+both             left, last             last 3 px 0.923 = 38.7 | rim 1.253 = 52.6 | cuff 42.0 | sleeve 43.8 | of the dark given back 72 in 100
+both             right, whole           last 3 px 1.016 = 51.6 | rim 1.170 = 59.5 | cuff 50.8 | sleeve 50.5 | of the dark given back 105 in 100
+both             right, first           last 3 px 1.026 = 45.2 | rim 1.212 = 53.4 | cuff 44.1 | sleeve 52.1 | of the dark given back 112 in 100
+both             right, middle          last 3 px 0.986 = 53.7 | rim 1.153 = 62.9 | cuff 54.5 | sleeve 45.4 | of the dark given back 95 in 100
+both             right, last            last 3 px 0.939 = 53.2 | rim 1.063 = 60.3 | cuff 56.7 | sleeve 54.4 | of the dark given back 79 in 100
+after_all_back   left, whole            last 3 px 0.709 = 35.3 | rim 1.137 = 56.5 | cuff 49.7 | sleeve 45.3 | of the dark given back 0 in 100
+after_all_back   left, first            last 3 px 0.661 = 36.4 | rim 1.059 = 58.4 | cuff 55.2 | sleeve 48.7 | of the dark given back 0 in 100
+after_all_back   left, middle           last 3 px 0.673 = 37.5 | rim 1.152 = 64.2 | cuff 55.7 | sleeve 42.9 | of the dark given back 0 in 100
+after_all_back   left, last             last 3 px 0.724 = 30.4 | rim 1.236 = 51.9 | cuff 42.0 | sleeve 43.8 | of the dark given back 0 in 100
+after_all_back   right, whole           last 3 px 0.707 = 36.0 | rim 1.154 = 58.7 | cuff 50.8 | sleeve 50.5 | of the dark given back 0 in 100
+after_all_back   right, first           last 3 px 0.788 = 34.7 | rim 1.189 = 52.4 | cuff 44.1 | sleeve 52.1 | of the dark given back 0 in 100
+after_all_back   right, middle          last 3 px 0.740 = 40.3 | rim 1.156 = 63.0 | cuff 54.5 | sleeve 45.4 | of the dark given back 0 in 100
+after_all_back   right, last            last 3 px 0.712 = 40.3 | rim 1.054 = 59.7 | cuff 56.7 | sleeve 54.4 | of the dark given back 0 in 100

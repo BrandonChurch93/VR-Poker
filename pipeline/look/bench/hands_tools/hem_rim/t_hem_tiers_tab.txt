@@ -1,0 +1,9 @@
+frame  400 rough (3 lines): rim over the cuff 1.236 | rim over the sleeve 1.168 | cuff over the sleeve 0.945 | last 3 px over the cuff 0.781 | over the sleeve 0.738 | cuff 48.9, sleeve 51.8, rim 60.5 steps of 255
+frame  400 film  (3 lines): rim over the cuff 1.156 | rim over the sleeve 1.161 | cuff over the sleeve 1.005 | last 3 px over the cuff 0.720 | over the sleeve 0.723 | cuff 50.8, sleeve 50.6, rim 58.7 steps of 255
+frame  400 film less rough: rim over the cuff -0.080 | rim over the sleeve -0.007 | cuff over the sleeve +0.060 | last 3 px over the cuff -0.062 | over the sleeve -0.015
+frame  833 rough (4 lines): rim over the cuff 1.222 | rim over the sleeve 1.190 | cuff over the sleeve 0.974 | last 3 px over the cuff 0.775 | over the sleeve 0.755 | cuff 48.5, sleeve 49.8, rim 59.3 steps of 255
+frame  833 film  (4 lines): rim over the cuff 1.156 | rim over the sleeve 1.196 | cuff over the sleeve 1.034 | last 3 px over the cuff 0.772 | over the sleeve 0.799 | cuff 50.6, sleeve 49.0, rim 58.6 steps of 255
+frame  833 film less rough: rim over the cuff -0.065 | rim over the sleeve +0.006 | cuff over the sleeve +0.060 | last 3 px over the cuff -0.002 | over the sleeve +0.044
+frame 1500 rough (3 lines): rim over the cuff 1.240 | rim over the sleeve 1.165 | cuff over the sleeve 0.939 | last 3 px over the cuff 0.794 | over the sleeve 0.746 | cuff 48.4, sleeve 51.5, rim 60.0 steps of 255
+frame 1500 film  (3 lines): rim over the cuff 1.145 | rim over the sleeve 1.157 | cuff over the sleeve 1.011 | last 3 px over the cuff 0.722 | over the sleeve 0.730 | cuff 51.2, sleeve 50.6, rim 58.6 steps of 255
+frame 1500 film less rough: rim over the cuff -0.095 | rim over the sleeve -0.007 | cuff over the sleeve +0.071 | last 3 px over the cuff -0.072 | over the sleeve -0.016

@@ -337,3 +337,14 @@ measured again for this page.
   under the least of the copies' twelve (0.910). The copies' own rim runs 1.136 to 1.511 over their stretches.
 - A caution written down: the rim's number and the last 3 px are over the cuff's median at 0.06 to 0.18 W in; a
   darker band there raises both with no change at the rim.
+
+## Added 18:33 MT (no row above is taken away)
+
+- The hem's (H3n), by parts and by stretches at frame 400 on a page fed from /tmp (HEM_STRETCH_PARTS_READ.md in
+  hem_rim/; a read, no bar called MET): with the hem's normals unleaned and the shade under the hem left out the last
+  3 px read 0.918 to 1.104 on rough and 0.923 to 1.026 on film over six stretches, inside 0.936 to 1.168 on 9 of 12
+  and under by 0.007 to 0.018 on 3. As it stands 0 of 12 are inside. The rim's number is moved by neither part.
+  (H1n) and (H3n) stay NOT MET on ad2d9f1e. No build.
+- The tiers' gap in the rim, by the sleeve: over the sleeve's median the two tiers' rims stand within 0.007 at
+  frames 400, 833 and 1500; over the cuff's 0.065 to 0.095 apart. A restating of this afternoon's read by another
+  divisor, not a new cause. The row stays red; no bar is moved.

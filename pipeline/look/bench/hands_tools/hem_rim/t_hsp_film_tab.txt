@@ -1,0 +1,12 @@
+left, whole    cuff 49.7 | last 3 px: stands 0.709, shade off 0.782 (25), turn off 0.899 (65), both off 0.982 (94) | left with both off 6 in 100 | rim: stands 1.137, both off 1.154 | last 3 px in steps: 35.3, both off 48.8
+left, first    cuff 55.2 | last 3 px: stands 0.661, shade off 0.737 (22), turn off 0.842 (53), both off 0.939 (82) | left with both off 18 in 100 | rim: stands 1.059, both off 1.083 | last 3 px in steps: 36.4, both off 51.8
+left, middle   cuff 55.7 | last 3 px: stands 0.673, shade off 0.731 (18), turn off 0.899 (69), both off 0.972 (92) | left with both off 9 in 100 | rim: stands 1.152, both off 1.138 | last 3 px in steps: 37.5, both off 54.2
+left, last     cuff 42.0 | last 3 px: stands 0.724, shade off 0.785 (22), turn off 0.863 (51), both off 0.923 (72) | left with both off 28 in 100 | rim: stands 1.236, both off 1.253 | last 3 px in steps: 30.4, both off 38.7
+right, whole   cuff 50.8 | last 3 px: stands 0.707, shade off 0.806 (34), turn off 0.895 (64), both off 1.016 (105) | left with both off 0 in 100 | rim: stands 1.154, both off 1.170 | last 3 px in steps: 36.0, both off 51.6
+right, first   cuff 44.1 | last 3 px: stands 0.788, shade off 0.854 (31), turn off 0.959 (80), both off 1.026 (112) | left with both off 0 in 100 | rim: stands 1.189, both off 1.212 | last 3 px in steps: 34.7, both off 45.2
+right, middle  cuff 54.5 | last 3 px: stands 0.740, shade off 0.775 (13), turn off 0.939 (77), both off 0.986 (95) | left with both off 5 in 100 | rim: stands 1.156, both off 1.153 | last 3 px in steps: 40.3, both off 53.7
+right, last    cuff 56.7 | last 3 px: stands 0.712, shade off 0.750 (13), turn off 0.892 (63), both off 0.939 (79) | left with both off 21 in 100 | rim: stands 1.054, both off 1.063 | last 3 px in steps: 40.3, both off 53.2
+as_it_stands the six stretches: last 3 px 0.661 to 0.788; inside 0.936 to 1.168 on 0 of 6
+shade        the six stretches: last 3 px 0.731 to 0.854; inside 0.936 to 1.168 on 0 of 6
+turn         the six stretches: last 3 px 0.842 to 0.959; inside 0.936 to 1.168 on 2 of 6
+both         the six stretches: last 3 px 0.923 to 1.026; inside 0.936 to 1.168 on 5 of 6
