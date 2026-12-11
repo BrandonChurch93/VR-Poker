@@ -192,3 +192,35 @@ B6322 (3) (a) RESULTS — MEASURED on my machine (4 processors, SwiftShader), ea
      reads of each. Cause UNKNOWN. Not read: whether it holds on a third read, or what it changes in the picture.
  NOT READ: the lobby's first drawn turn's length on either commit (the linking moved there); the rough tier; any row on the trial; any film pin; the tip.
  A SLIP OF MINE: the time "9:54 AM MT" in the heading of the words above was written before the clock was read; the clock read 9:54:40 AM MT in that same step.
+
+B6329 (2) — WORDS, PAPER AND FORECAST, written before any read (the clock is read in the step that writes this; see the commit's time). Disk 1,906 MB; floor 1,500 MB.
+ BY FILE (STATED): the 5,622,032 B pixel map is the caption's card. It is made and first handed to the drawer in src/ui/words3d.ts alone:
+   - `cardOf(key, make)` (lines 140–153) makes the card (`make()` = `captionCard(…)`, the pixels) and its texture (`textureOf`, lines 52–61: a DataTexture with
+     mipmaps asked, needsUpdate = true);
+   - the caption branch (lines 432–450) calls it for each caption in `u.captions`, inside the scene's update, on the first draw in which the caption stands;
+   - `show()` (lines 201–215) puts the texture on the plate in that same call; three.js then lays the pixels when the plate is first drawn, the same turn.
+   src/capture/api.ts and src/core/sampler.ts hold no handle to the card or its texture before that draw; I find no move in those two files that takes the map
+   off that turn. src/ui/words3d.ts is not the lead's by B794 and not mine. By B6322 (3)(a) I build no trial there without the lead's word (mail (1831)).
+ PAPER FOR THE MOVE, no build: two things lie on the plate's turn and both are in src/ui/words3d.ts: (i) making the card's pixels, (ii) laying them in the drawer.
+   WAY 1, the fewest lines: in the caption branch, when a caption's card is not yet kept, make the card and its texture on this draw but do not show the plate
+     until the next draw; hand the texture to the drawer at once. words3d.ts holds no renderer, so "at once" needs either the renderer passed in (a line in the
+     stage's file as well) or a 1-triangle hidden-from-view carrier that wears the map for one draw. The plate then appears one picture later than now.
+   WAY 2: make the card ahead, for the lines in `world.talk.coming` and for a line speaking before its first part's tick (the ui system already places these
+     ahead: src/ui/system.ts lines 1479–1522, B1710 (6)); the plate appears on the same picture as now. More lines, and the caption's key holds the face and
+     the dim level, which must be the same ahead as at the draw.
+   WHAT ELSE THE MOVE COULD SHIFT (STATED, none read): the picture on which the plate first stands (WAY 1: one picture later, on this machine about 60 s of
+     film at one sample a turn, and a caption's own span is ticks 6–73 for this line); any row that reads a caption on its first frame (the caption rows of
+     tests/ui.*, the pictures' pins of frames with a caption); the count of textures and of draw calls on the carrier's draw; the kept-card limit (`KEEP`),
+     if cards are made ahead and never shown; on rough nothing (rough draws words by two batched meshes and makes no texture here, line 146).
+     On the tip itself a film turn sends all 16 samples, so the plate's turn there is some seconds long and 80–100 ms is a small part of it: NOT READ.
+ THE READ I MAKE NOW, the page unchanged: scratch trial 5a50d7fc372d070008a6d87dccf36ad9475f8fda built plain; reader a4.mjs (a3.mjs plus the ms spent inside the
+   drawer's own calls each turn, by call name, and of that the part on the big map's own texture) film 60, twice; the tip back. One process at a time. No row run.
+   Not begun under 1,500 MB.
+ FORECAST: the plate first drawn on turn 46–52 with 0 programs first built (as before); the plate's turn 75–110 ms on the page's thread;
+   of that, inside the calls that lay the big map (texSubImage2D and generateMipmap on its texture): 5 to 40 ms; so the larger part, 40 ms or more, lies
+   outside the drawer's calls (STATED guess: making the card's pixels). A drawing turn without the plate: under 3 ms inside texture calls.
+   If the forecast holds, moving the map's laying alone takes at most 40 ms off that turn and leaves 40 ms or more on it.
+ (3) THE LINE OWED: they measure the SAME stretch on DIFFERENT commits. Both start just before `page.reload` is asked of a seated film page and stop when the
+   new document commits (tests/page.b3635-reload.test.ts lines 360–362; my r.mjs keeps those lines). The third reader's 62.72–67.28 s are the row on the tip
+   0743e0b4; my 5.27–7.86 s are my reader on scratch a6f6f697. Two smaller differences, both in my reader: it runs outside vitest, and it prints lines from
+   hooks in the page (the row has none). On scratch a6f6f697 the third reader's own three reads were 7.174, 6.181, 6.322 s (STATED by him).
