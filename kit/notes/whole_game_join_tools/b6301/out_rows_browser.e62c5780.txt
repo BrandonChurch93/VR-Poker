@@ -1,0 +1,86 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/page.b3198-portraits.test.ts > B3198 (2): defer the three UI portraits past firstDrawEnd with no empty caption portrait > no portrait is asked for before firstDrawEnd
+B3198 (2) row 1 MEASURED: firstDrawEnd=9548.4ms sitEnabled=10132.1ms portraits=portrait-sal.png@9571.6->9634.7ms, portrait-vince.png@9573.1->9642.3ms, portrait-donnie.png@9573.2->9638.5ms beforeFirstDraw=0
+
+stdout | tests/page.b3198-portraits.test.ts > B3198 (2): defer the three UI portraits past firstDrawEnd with no empty caption portrait > no caption plate is ever drawn with an empty portrait (the first caption of each man on night.first, seeds 2 and 1987)
+B3198 (2) row 2 MEASURED seed=2: decodedPortraits=0 (rgbSpans=) firstCaptions={"Donnie":{"tick":13,"lineId":"E1.01","text":"There he is!","hasPlace":true},"Sal":{"tick":254,"lineId":"E1.02","text":"The one with the money?","hasPlace":true},"Vince":{"tick":1014,"lineId":"E1.06","text":"Pal.","hasPlace":true}}
+
+stdout | tests/page.b3198-portraits.test.ts > B3198 (2): defer the three UI portraits past firstDrawEnd with no empty caption portrait > no caption plate is ever drawn with an empty portrait (the first caption of each man on night.first, seeds 2 and 1987)
+B3198 (2) row 2 MEASURED seed=1987: decodedPortraits=0 (rgbSpans=) firstCaptions={"Donnie":{"tick":8,"lineId":"E1.01","text":"There he is!","hasPlace":true},"Sal":{"tick":254,"lineId":"E1.02","text":"The one with the money?","hasPlace":true},"Vince":{"tick":1014,"lineId":"E1.06","text":"Pal.","hasPlace":true}}
+
+ ✓  browser  tests/page.b3198-portraits.test.ts (3 tests) 82704ms
+     ✓ no portrait is asked for before firstDrawEnd  18761ms
+     ✓ no caption plate is ever drawn with an empty portrait (the first caption of each man on night.first, seeds 2 and 1987)  63745ms
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+ ✓  browser  tests/page.prebake.test.ts (4 tests) 75558ms
+     ✓ (a) each stored picture read back in the browser equals its maker value for value on both tiers  39275ms
+     ✓ (b) on a load of the built page no maker runs for a stored recipe  19777ms
+     ✓ (c) a missing stored file falls back to the maker and says so once in the console  16493ms
+stdout | tests/page.b3635-reload.test.ts > B3635 (4): a seated page reloaded takes the new document within 5 s (no worker, Cache-Control: no-store) > film: the reload of a seated page is committed within 5 s (red by name on the builder's machine under software drawing, over 60 s in every read; passes on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head)
+B3635 (4) film: Sit offered 16.12 s after the address; reload of the seated page committed after 63.23 s (bar 5 s); drawn by: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+
+stdout | tests/page.b3635-reload.test.ts > B3635 (4): a seated page reloaded takes the new document within 5 s (no worker, Cache-Control: no-store) > film and rough, no ask of the drawer between the press and the reload: the old page's own beforeunload and pagehide have each ended within 0.25 s of the reload being asked (B4478 (2); the commit is not judged here; the reads are in the head)
+B4478 (2) film: frames given before the press 68, between the press and the reload 0; after the reload was asked: beforeunload began 0.008 s, ended 0.008 s; pagehide began 0.019 s, ended 0.019 s (bar 0.25 s each); committed after 63.83 s (not judged here)
+
+stdout | tests/page.b3635-reload.test.ts > B3635 (4): a seated page reloaded takes the new document within 5 s (no worker, Cache-Control: no-store) > film and rough, no ask of the drawer between the press and the reload: the old page's own beforeunload and pagehide have each ended within 0.25 s of the reload being asked (B4478 (2); the commit is not judged here; the reads are in the head)
+B4478 (2) rough: frames given before the press 55, between the press and the reload 0; after the reload was asked: beforeunload began 0.006 s, ended 0.007 s; pagehide began 0.016 s, ended 0.016 s (bar 0.25 s each); committed after 6.64 s (not judged here)
+
+stdout | tests/page.b3635-reload.test.ts > B3635 (4): a seated page reloaded takes the new document within 5 s (no worker, Cache-Control: no-store) > film and rough: no shader program is first built in the first six frames given after the press (B4561 (2); first built: linked from two sources that no link before the press had; a program linked again from sources linked before is printed, not judged; the reads are in the head)
+B4561 (2) film: 110 programs linked before the press (74 frames given), 6 frames given after it when read; first built after the press: 0
+  linked again after the press from sources linked before it (not judged): 0
+
+stdout | tests/page.b3635-reload.test.ts > B3635 (4): a seated page reloaded takes the new document within 5 s (no worker, Cache-Control: no-store) > film and rough: no shader program is first built in the first six frames given after the press (B4561 (2); first built: linked from two sources that no link before the press had; a program linked again from sources linked before is printed, not judged; the reads are in the head)
+B4561 (2) rough: 67 programs linked before the press (63 frames given), 7 frames given after it when read; first built after the press: 0
+  linked again after the press from sources linked before it (not judged): 2
+    MeshDepthMaterial "(none)" [USE_SHADOWMAP OPAQUE DOUBLE_SIDED] after frame 1, 8.50 s after the press, the thread stood 0.003 s in its asks
+    MeshDepthMaterial "(none)" [USE_SKINNING USE_SHADOWMAP OPAQUE FLIP_SIDED] after frame 1, 8.50 s after the press, the thread stood 0.003 s in its asks
+
+stdout | tests/page.b3635-reload.test.ts > B3635 (4): a seated page reloaded takes the new document within 5 s (no worker, Cache-Control: no-store) > rough: the reload of a seated page is committed within 5 s (at the bar on the builder's machine under software drawing, reads on both sides of 5 s; passes on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head)
+B3635 (4) rough: Sit offered 9.67 s after the address; reload of the seated page committed after 5.16 s (bar 5 s); drawn by: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+
+ ❯  browser  tests/page.b3635-reload.test.ts (5 tests | 2 failed) 513081ms
+     ✓ B4837: the dist these rows read was built from the tree they run on (its commit and its uncommitted changes, by the stamp beside dist) 152ms
+     × film: the reload of a seated page is committed within 5 s (red by name on the builder's machine under software drawing, over 60 s in every read; passes on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head) 143805ms
+     ✓ film and rough, no ask of the drawer between the press and the reload: the old page's own beforeunload and pagehide have each ended within 0.25 s of the reload being asked (B4478 (2); the commit is not judged here; the reads are in the head)  100877ms
+     ✓ film and rough: no shader program is first built in the first six frames given after the press (B4561 (2); first built: linked from two sources that no link before the press had; a program linked again from sources linked before is printed, not judged; the reads are in the head)  240028ms
+     × rough: the reload of a seated page is committed within 5 s (at the bar on the builder's machine under software drawing, reads on both sides of 5 s; passes on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head) 26960ms
+stdout | tests/ui.words3d.test.ts > the words in the room, as drawn > the help card folds out of the watch on the game clock, with the hand's name under the fan
+help card: 26.6 degrees tall at its reading distance (the seat's view is 70.0 degrees tall), smallest capital 1.400 degrees
+
+ ✓  browser  tests/ui.words3d.test.ts (8 tests) 13878ms
+     ✓ Sal's caption is in the picture, off every face and the cards, and tall enough  1191ms
+     ✓ Vince's caption is in the picture, off every face and the cards, and tall enough  465ms
+     ✓ Donnie's caption is in the picture, off every face and the cards, and tall enough  405ms
+     ✓ a caption keeps off the faces when the head is turned to a side man  507ms
+     ✓ the capture switch takes every caption out of the frame  318ms
+     ✓ the help card folds out of the watch on the game clock, with the hand's name under the fan  3876ms
+     ✓ the worn ranking card is the right way up on a plain surface, in the picture, with letters tall enough  1391ms
+     ✓ the same world gives the same picture, byte for byte  576ms
+ ✓  browser  tests/ui.words.pass5.browser.test.ts (3 tests) 5615ms
+     ✓ keeps caption plates level with the room (roll < 1 deg) and sized within help-to-watch bounds  1103ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   browser  tests/page.b3635-reload.test.ts > B3635 (4): a seated page reloaded takes the new document within 5 s (no worker, Cache-Control: no-store) > film: the reload of a seated page is committed within 5 s (red by name on the builder's machine under software drawing, over 60 s in every read; passes on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head)
+AssertionError: expected 63.232 to be less than or equal to 5
+ ❯ tests/page.b3635-reload.test.ts:379:32
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL   browser  tests/page.b3635-reload.test.ts > B3635 (4): a seated page reloaded takes the new document within 5 s (no worker, Cache-Control: no-store) > rough: the reload of a seated page is committed within 5 s (at the bar on the builder's machine under software drawing, reads on both sides of 5 s; passes on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head)
+AssertionError: expected 5.163 to be less than or equal to 5
+ ❯ tests/page.b3635-reload.test.ts:622:35
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  2 failed | 21 passed (23)
+   Start at  18:42:15
+   Duration  698.22s (transform 1.92s, setup 0ms, import 5.92s, tests 690.84s, environment 1ms)
+
+JSON report written to /tmp/b6301/rows_browser_T.json

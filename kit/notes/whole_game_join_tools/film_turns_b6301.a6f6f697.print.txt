@@ -570,3 +570,31 @@ B4, THE UNIT PROJECT, on T built as the tip's dist was built (stamp: e62c5780...
     skipped rows alone. So for these 128 I hold no row-by-row tip reading in that file; with 0 red on T no row can be "green on the tip, red on T".
     The 5 browser files are running; where one comes red I set it beside my own tip readings of that row, and where I hold none I write UNKNOWN
     (B6280 (4)) and mail.
+
+==== B6359 (3): B4 THE BROWSER FILES, AND THE TIP BACK, written 11:54:26 AM MT Dec 11 (clock read in its own step; disk 1,821 MB, floor 1,500) ====
+B4, THE BROWSER PROJECT, on T = e62c57801145d2cc9929d5d0af30f81d16bf11eb built as the tip's dist was built (npx vitest run --project browser <the 5>;
+    11:42:13 to 11:53:53 AM; b6301/rows_browser.e62c5780.json, out_rows_browser.e62c5780.txt). MEASURED: 5 files, 23 rows, 21 green, 2 red.
+      tests/page.b3198-portraits        3 of 3 green
+      tests/page.prebake                4 of 4 green
+      tests/ui.words.pass5.browser      3 of 3 green
+      tests/ui.words3d                  8 of 8 green
+      tests/page.b3635-reload           3 green (B4478, B4561 and one more), 2 red:
+        film reload row   RED, 63.232 s against the bar 5 s. On the list: red by name. On the tip the third reader reads it red every turn, 61.6 to
+                          67.3 s (STATED by him); my own number for it on the tip: UNKNOWN (I hold none, B6280 (4)).
+        rough reload row  RED, 5.163 s against the bar 5 s. On the list: the class red by turns (B5973 (2), B6252 (2)). My own readings of this row on
+                          the tip, my machine, three single runs earlier today: 5.568, 6.237, 5.518 s, red all three (MEASURED). So it is not a row
+                          green on the tip by my reading and red on T. One reading on T; whether T moves it is UNKNOWN.
+    With the unit project: 24 files, 151 rows, 149 green, 2 red, both on the list by name; no red off the list. B4 -> MET within what I hold: for
+    the 149 green rows no tip reading is needed; for the 2 red rows the tip is red too by the readings named above.
+FORECAST H5: every row as on the tip, the reload rows by turns, the film reload row red: HELD.
+ALL BARS OF B6359 (3), in the lead's words:
+  every card's bytes equal to the base's, base against base first      MET (678 of 678 on rough and on film; base against base 678 of 678)
+  the plate's turn read twice on film, with my forecast                READ: 107.7 and 85.2 ms (base 109.8 and 82.8); forecast held; no gain read
+  no row green on the tip red on the trial                             MET within what I hold (above)
+  tsc exit 0                                                           MET
+  what the kept faces cost in memory, counted                          COUNTED: rough 3 x 1,016,576 B; film 3 x 2,277,275 B = 6,831,825 B
+WHAT THE TRIAL DOES NOT SHOW: a gain on the page. The only page turn read is the plate's, where the face is made, not reused. The gain on later
+  cards is read in node alone (12 to 21 % of a card's making, under load), where the backing is drawn and not copied. On the page: NOT READ.
+THE TIP BACK, 11:53:54 AM MT: head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, status 0, dist index sha256 2ae10cca45f9e000..., stamp lobbyStill false,
+  0 browser, the chain alive, disk 1,821 MB (61 MB under the morning's 1,882: /tmp/w3tree, /tmp/w3base and this hour's outputs in /tmp/b6301).
+  agent/whole-game-upper on origin: 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5. Nothing named, offered or laid. No row, bar, pin or limit changed.
