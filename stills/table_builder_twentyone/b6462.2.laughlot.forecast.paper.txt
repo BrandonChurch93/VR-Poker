@@ -1,0 +1,27 @@
+B6462 (2), FORECAST, pushed BEFORE the probe is run. One probe, once on each of the two codes, seed 2, one process.
+Written 1:10:38 PM MT, Dec 11 2026, by the table's second builder (/root/table_builder_twentyone). Headset: UNKNOWN.
+
+THE READ
+ Probe: /home/user/probes/zz_laughlot.test.ts, sha256 40562be6edbac063d7b2187141d31de45e6c8d290e590989d6f26199031ddd86
+ (its text is beside this paper as b6462.2.zz_laughlot.test.ts.txt). Untracked in tests/, taken out after, never
+ committed. The world alone, night.first, seed 2, 21,600 ticks. It wraps the int of the stream "donnie.laugh" inside
+ the probe (no source file changed) and prints, for every draw: the world's tick, his pool, the n handed to int (the
+ length of his choices), the lot, the place drawn. The CONTENT of choices is a local of the men's system and cannot be
+ read without changing a source file; the probe prints its LENGTH. With it: Donnie's cues and laugh rows said so far.
+ Commands, whole, one after the other:
+   git checkout -q --detach ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1
+   /tmp/probe.sh zz_laughlot /home/user/prints/b6462.2.laughlot.joined.ab14c7dc.raw.txt
+   git checkout -q --detach a97378a6d2ebc40be872409cee0ad7c0faea5ad4
+   /tmp/probe.sh zz_laughlot /home/user/prints/b6462.2.laughlot.parent.a97378a6.raw.txt
+   git checkout -q twentyone/local-fan-fourth
+ Gates before each: free memory 1,500 MB or more, disk 2,000 MB or more, nothing else running.
+
+FORECAST
+ a. Each run: EXIT 0, 1 passed of 1, 5 to 30 s.
+ b. On each code exactly ONE draw from donnie.laugh in the 21,600 ticks, at world tick 21484 (21483 to 21485).
+ c. The pool on both: F1.31, F1.32, F1.33, F1.34, F1.35 (5).
+ d. n: 5 on the parent a97378a6, 4 on ab14c7dc. Place drawn: 1 on both.
+ e. The lot: the same number on both codes, at or above 0.25 and under 0.4.
+ f. Said by Donnie before it on both: D1.r02 at tick 4307, moment D1.m02; then the laugh at 21484: F1.33 on ab14c7dc,
+    F1.32 on the parent (the laugh's own line may fall after the probe's last tick's read; then it is not printed).
+ OUTSIDE THE FORECAST (mailed at once): the probe does not run; any of b to e otherwise.

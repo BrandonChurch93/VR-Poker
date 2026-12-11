@@ -1,0 +1,51 @@
+// zz_laughlot (the lead's B6462 (2)): a probe, untracked, never committed, taken out again. The WORLD alone (no
+// drawing), night.first by the made-up player, the sound's list read first, seed 2, to tick ZZ_TICKS (21600). It prints
+// every draw a man's system takes from the stream "donnie.laugh" (src/scenes/sal/puppet/system.ts, the one line that
+// asks it): the world's tick, the n handed to int (the length of his choices), the place drawn, and the lot itself
+// (the stream's next(), read again from the state saved before the draw; the state after is checked to be the same).
+// With it: his pool (laughRowsFor(world, "Donnie").shipped) on that tick, and every line of Donnie's said up to there
+// that is a cue (".r") or a laugh row ("F1."). No source file is changed; the stream's own int is wrapped in the probe.
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import type { World } from "../src/core/world";
+import { laughRowsFor } from "../src/scenes/sal/puppet/system";
+import { readTheList } from "../src/sound/testing/listread";
+
+const SEED = Number(process.env.ZZ_SEED ?? "2");
+const TICKS = Number(process.env.ZZ_TICKS ?? "21600");
+describe("zz_laughlot", () => {
+  it(`seed ${SEED}, ${TICKS} ticks: every draw from donnie.laugh`, async () => {
+    await readTheList();
+    const n = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+    const world: World = n.engine.world;
+    const stream = (n.engine as unknown as { ctx: { random: { stream(name: string): { next(): number; int(n: number): number; save(): number[]; load(s: number[]): void } } } }).ctx.random.stream("donnie.laugh");
+    const own = stream.int;
+    const draws: string[] = [];
+    stream.int = (len: number): number => {
+      const before = stream.save();
+      const place = own(len);
+      const after = stream.save();
+      stream.load(before);
+      const lot = stream.next();
+      const again = stream.save();
+      const same = again.join(",") === after.join(",");
+      const pool = laughRowsFor(world, "Donnie").shipped;
+      draws.push(`LAUGHLOT draw ${draws.length + 1}: world tick ${world.tick}; pool [${pool.join(", ")}] (${pool.length}); n handed to int (choices.length) ${len}; the lot ${lot.toFixed(10)}; floor(lot*n) ${Math.floor(lot * len)}; place drawn ${place}; floor(lot*5) ${Math.floor(lot * 5)}, floor(lot*4) ${Math.floor(lot * 4)}; state before ${before.join(",")}; state after the same as after the second reading: ${same}`);
+      return place;
+    };
+    const said: string[] = [];
+    let ticks = 0;
+    for (let i = 0; i < TICKS && !world.game.over; i++) {
+      n.engine.step(1);
+      ticks += 1;
+      for (const e of world.game.happenings as unknown as { kind?: string; tick?: number; line?: { speaker?: string; lineId?: string; momentId?: string | null; startTick?: number } }[]) {
+        const l = e.line;
+        if (e.kind === "line_said" && l && l.speaker === "Donnie" && (String(l.lineId).includes(".r") || String(l.lineId).startsWith("F1."))) said.push(`LAUGHLOT said: tick ${e.tick} ${l.lineId} moment ${l.momentId ?? "none"} startTick ${l.startTick}`);
+      }
+    }
+    console.info(`LAUGHLOT seed ${SEED}: ${ticks} ticks stepped, the last tick ${world.tick}; draws from donnie.laugh: ${draws.length}`);
+    for (const d of draws) console.info(d);
+    for (const s of said) console.info(s);
+    expect(ticks).toBe(TICKS);
+  }, 300000);
+});
