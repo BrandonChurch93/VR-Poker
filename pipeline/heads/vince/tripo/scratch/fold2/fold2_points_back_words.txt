@@ -1,0 +1,43 @@
+fold2_points_back_words.txt -- words, bars and forecast of ONE read on paper and in memory, ordered by the lead's B6167 (5) (4:35 AM MT,
+Dec 11, 2026): "by point, for each of the 21, what putting that point back alone does to the two teeth counts and to the rim row's
+count. Then say whether any set of points holds the teeth at 1 and 3 px with the rim row at 0 of 134, or that none does. No file
+made, nothing written to root, no draw." /root/vince_head_second, clock read 4:37 AM MT, before any tool of it exists.
+Labels: MEASURED = run and read by me; STATED = named; FORECAST; UNKNOWN. The trial is closed NOT MET (B6154 (1), B6167 (1)); this
+read mends nothing, makes nothing and offers nothing. Line 8 stays NOT MET by name on both pairs whatever is read.
+
+THE POINTS (B6167 (2): the list goes into the pushed words first and matches the order's count): 21 points, and no other is moved:
+ 5883, 5884, 5887, 5939, 5941, 5942, 6010, 6011, 6454, 6468, 6469, 6487, 27815, 27826, 27827, 27828, 27839, 27904, 27906, 27907, 27908
+ (the S+ of fold2_teeth_read.print.txt: the 14 corners of the triangles that hid the teeth in the tip and the 7 moved points that
+ share their places; 12 places). The tool stops before any number if the points it would move are not these 21. "Put back" = the
+ point takes the tip's place (its drop 0) at the two shapes' weights; every other of the trial's 98 moved points stays as the trial
+ has it. Put back ALONE, a point parts from a moved point at its own place where it has one: that is the order's read and is on
+ paper only.
+
+WHAT IT RUNS, once: under ulimit -v 3000000, python3 -B, one process; no draw, no build, no film or other file made (points and moves
+in memory alone); the print goes to /dev/shm; nothing is written to root by the tool.
+ 1. BY POINT, 21 reads: the px of the words' two boxes of the close still of tick 60 whose MIDDLE shows lower teeth (box 1 x 310..330,
+    y 232..242; box 2 x 410..428, y 215..230 of the sheet's cell; the tip 1 and 3, the trial 6 and 10); beside, the 64 places a px;
+    P1's rim row at the page's own peak by the carried sum's own line() (how many of 134 stand over 0.5 mm, the highest), and by
+    its own stands() which points stand over.
+ 2. THE SETS. R = the points of the 21 that stand over 0.5 mm over the rim when put back. Checked in the tool, not assumed: that no
+    point of the rim's own line is among the trial's 98 moved points (then a point's standing depends on its own place alone, and a
+    set holds the rim row at 0 exactly when it holds no point of R); and one read of the 21 less R put back together (the rim row
+    must read 0 of 134; if it does not, the tool says so and the sets are NOT READ). Then EVERY set of the 21 less R (2 to the
+    power of their number; if they are more than 13, the tool reads the single points and the whole and says the sets are NOT ALL
+    READ): the two teeth counts at the middle. Printed: how many sets were read, every set that holds, or that none does and the
+    sets that come nearest. Line 8's number by the carried port for the 21 less R put back together and for the holding set with
+    the fewest points, if one holds.
+ Depth among the head file's and the two balls' triangles alone; the toothpick, the body, the room and the light are not laid.
+
+BARS, written before any number (a set "holds" when both are MET; nothing is offered either way):
+ H1. px whose middle shows lower teeth: box 1 not over 1 and box 2 not over 3 (the tip's own numbers).
+ H2. P1's rim row: 0 of 134 over 0.5 mm.
+
+FORECAST, before any number: R holds 13 of the 21 (way (ii) read 13 of 134 over with all 21 back). By point: no single point put
+ back brings both boxes to 1 and 3; each point of R put back alone gives 1 of 134 over; each other gives 0. The 21 less R put back
+ together: the rim row 0 of 134; the teeth over 1 or over 3 in at least one box. THE SETS: NONE HOLDS. Sets read: 256.
+ Time under 240 s (under the order's 20 minutes); peak memory under 800 MB; ROOT'S FORECAST LOW 1,647 MB (1,646 to 1,648; read
+ 1,648 MB at 4:37:04 AM); under 1,640 MB it is not run. /dev/shm's low 3,800 MB or more.
+
+NOT IN IT: shares between put back and dropped; points outside the 21; a turn of points instead of a drop; ticks 18 and 70; the
+ seat; the rough head; the head's tests; any draw, still, sheet, make, pin or film commit.
