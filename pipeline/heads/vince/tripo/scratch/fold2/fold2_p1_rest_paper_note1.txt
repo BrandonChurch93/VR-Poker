@@ -1,0 +1,37 @@
+fold2_p1_rest_paper_note1.txt -- a dated note beside fold2_p1_rest_paper_VII.txt (369c4a79), which is not reworded. By
+/root/vince_head_second, clock read 7:39:31 AM MT, Dec 11, 2026. FILE READS ONLY (sed, rg, git on the clone at 85a2bb58): what
+the head's own make says of the points behind the lips. Nothing run, nothing built, no draw. Labels as in the paper.
+
+The paper's (d) says "the step ... by file and commit UNKNOWN from this clone". Narrowed here: the FILE is read; the COMMIT stays
+UNKNOWN (the clone is shallow; both files below show 4a8d41e8, the clone's oldest commit, as their last, which says only that
+they are older than the clone's reach).
+
+ (1) THE REST PLACE of a point behind the lips: pipeline/heads/vince/tripo/fit_head.py (blob begins 56454bad).
+     Lines 3 to 7 (its own head): the built head's points are carried onto his file's surface; "the points that do not show
+     (inside the eye openings, behind the lips, under the hair) carried by the bend and their neighbours".
+     Lines 821 to 827, carried(): a point behind the lips takes "the mean of the nearest pressed points' steps".
+     Lines 1008 to 1013: "the mouth's parts and the skin behind the lips stay under his surface" (by lipBackUnderM; tripo.json
+     line 629: 0.0003).
+     So a fold point's rest place is the older head's own place, carried; no line of the make reads it against the lower
+     lip's rim at rest. Whether the older head (8d815493's two tiers, named in line 3) had these points over the rim: UNKNOWN.
+ (2) THE MAKE MEANS THE FOLD TO STAND THERE AT REST. fit_head.py lines 1955 to 1964, lower_lip_fold(), its own words: "The fold
+     is the skin behind the lips on the lower lip: at rest it tucks behind the upper lip; with the lips parted it stood OVER
+     the lower lip's rim before the lower row's front" and "No showing point moves; nothing moves at rest". STATED by the make.
+ (3) WHAT THE MAKE DOES ABOUT IT, and at which face. tripo.json (blob begins a3e89ff5) lines 814 to 824, "lowerLipFold": each
+     fold point is taken down under the rim (underTheEdgeM 0.0003) in the POSE jawOpen 0.5, mouthSmile 1, mouthLowerDown 0.5,
+     mouthUpperUp 0.16, cheekSquint 0.5, noseSneer 0.11; the carriers ("flatAt") are mouthLowerDownLeft and Right ALONE, at 0.5.
+     The page's own peak (held print own_peak_fold_sums, its line 9) lays jawOpen 0.36, mouthLowerDown 0.2, mouthUpperUp 0.14 and
+     mouthStretch 0.45. So the make's step is carried by a shape that the page lays at 0.2 where the make reckoned 0.5.
+     Beside it, MEASURED by read VI: mouthLowerDownLeft at 0.20 moves the 27 by -0.281 mm against the rim, Right by -0.237;
+     without mouthLowerDown 62 of 136 stand over, highest 2.05 mm.
+     RECKONED, straight line, not read: with mouthLowerDown at 0.5 the two would carry 2.5 times as much, about -1.30 mm in the
+     mean against the peak's mean height of 0.738 mm. That is a sum on a line and no forecast of the count.
+ (4) WHAT THIS CHANGES IN THE PAPER, on paper only:
+     - P1 at the page's peak is not from a step that "put the points over the rim": by the make's own words they stand over it
+       at rest on purpose, and the step that takes them down was fitted at another face than the page lays today.
+     - A mend "at rest" (the paper's) works against the make's own meaning of the fold and against the two placed steps.
+       A mend along the make's own line is in the laugh alone: either the make's pose and carriers changed in tripo.json (a
+       whole make by fit_head.py: seconds, MB and what else it moves UNKNOWN; it changes mouthLowerDown's moves, which the pin
+       files hold), or by places on the built pair, as the form of read C does (+0 B, nothing at rest).
+     - Neither is built or offered for building here (B6244 (5), B6251 (4)).
+NOT READ: the older head 8d815493; blob 72111dd2; the rough tier's rows of this; any still; how any of it reads to the eye.
