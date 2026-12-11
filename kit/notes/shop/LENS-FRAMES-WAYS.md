@@ -5680,3 +5680,19 @@ Nothing named, offered or laid. The found faults stand by name, not mended.
 **Where my own lines stand.** No UNKNOWN line of mine is left that a read from outside can settle. Left, and not mine to open: which mend is opened and in whose file (the lead's B6311, 6); the system's own word on which thing the around is for (a src line in the hands' file).
 
 Nothing named, offered or laid. The found faults stand by name, not mended.
+
+## 119. Two put-rights to section 118 (the 4 s struck; the hand's distance by script), the both-7 by seed, and what the re-read found (12:03 PM MT)
+
+**Two put-rights to section 118, and what the re-read found.** No run; a script over the two kept prints (`/tmp/fg/lv/seven.base.txt`, 81 lines; `/tmp/fg/lv/bottle900.base.txt`, 155 lines). Section 118 stands as pushed (83e46b1a); this section does not rewrite it.
+
+(1) STRUCK: section 118's "4 s" for the seven's run. I hold no print of that time. UNKNOWN. The exit 0, the error file of 0 bytes and the 81 lines are MEASURED (`ls -la`, `wc -l`).
+
+(2) RAISED from STATED to MEASURED: the table's record of the hand is 68.3 to 85.6 mm from the thing asked for's middle after the step in which it first moves, 7 of 7, now printed by the script and not read by eye.
+
+(3) MEASURED by the same script, each number section 118 gives, read again: the thing asked for moved 0.2 to 2.7 mm (7); bought.1.2 12.3 to 20.0 mm away, moved 1.1 to 13.3 mm (4 darts), and moving the tick before in darts 54 (11.5 mm) and 79 (4.3 mm); the glass 63.4 to 70.0 mm away in the darts, 62.0 to 64.4 mm in the flares, moved 3.3 to 4.5 mm in the flares, its heading's x changed by 0.039 to 0.211 in the flares; the whiskey bottle 167.8 to 211.0 mm away in the flares; a line with a new hit record on the tick it first moves in darts 45 and 80 only. Not said in section 118: in darts 54 and 79 a third dart, bought.1.3, and the whiskey bottle also moved in that step (the print's "other things that moved in that step: 4").
+
+(4) MEASURED by the script over the 144 BOTTLE lines: on the tick before the hold tick the glass alone is tipped in 51, the bottle alone in 86, both in 7 (quarters 13, 40, 46, 50, 54; flare 54, 60); of the 93 the bottle is in the air in 39 and on the table in 54; a thing is tipped in 62 of the quarters' right-hand starts and 53 of the flare's, 115 of 180. STATED: the seven seeds of "both" are the seven section 117 names for the bottle.
+
+(5) The re-read after the compaction (kit/addenda/016, kit/shared/HOUSE-RULES.md, kit/PROGRESS.md on main 962190e2, fetched to FETCH_HEAD only, no branch, status 0 after; a read not ordered by name, named in Mail 432). STATED: nothing in them turns a standing order of mine. FOUND LET LIE, mine: `kit/notes/shop/NOT-MET.md` was last changed Dec 10, 5:30 AM MT (MEASURED, `git log -1` on the file). It is brought up in the commit after this one.
+
+Nothing named, offered or laid. Nothing mended.
