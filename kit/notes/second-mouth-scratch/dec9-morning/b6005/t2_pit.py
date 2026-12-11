@@ -13,11 +13,14 @@ NOT LAID: the teeth's two draws (nodes teeth_upper, teeth_lower) and every other
 read wrong by this tool; the row's own parts' picture says which part a px is, and its count stands beside mine as a check.
 THE SECOND FILE: the same on the trial's file and the trial's still; then, px by px, what changed.
 PUT RIGHT against this tool's first push (eb35e5ee): that one printed the depth with the word mm; the number was metres. It also leaned on t2_far.py's
-far frames, which a film file cannot pass through."""
+far frames, which a film file cannot pass through.
+PUT RIGHT against the second push (6eaef475): a copy that a knob draws off the skin's edge (film) was not known as a copy, so a band triangle on it
+was printed as the piece's own. With the piece's npz as the last argument the copies are the part-5 points after the piece's own."""
 import json, sys, numpy as np
 from PIL import Image
 sys.path.insert(0, sys.argv[1]); import glbio
 tier = sys.argv[7] if len(sys.argv) > 7 else 'rough'; R = json.load(open(sys.argv[4])); stills = sys.argv[5:7]
+PIECE = int((np.load(sys.argv[8], allow_pickle=True)['part'] == 5).sum()) if len(sys.argv) > 8 else None
 def eyeof(eye, aim, fov, W, H):
     f = aim - eye; f /= np.linalg.norm(f); r = np.cross(f, [0, 1, 0]); r /= np.linalg.norm(r); u = np.cross(r, f); t = np.tan(np.radians(fov) / 2)
     def px(Q):
@@ -53,6 +56,8 @@ class File:
         for i in pc: pk.setdefault(key(i), []).append(int(i))
         s.loop = [int(i) for i in sk if key(i) in pk]; s.copy = np.zeros(len(s.P0), bool)
         for i in s.loop: s.copy[pk[key(i)]] = True
+        if PIECE is not None:  # the second rule: the fit writes its copies after the piece's own part-5 points, and a knob can draw a copy off the skin's edge
+            p5 = np.flatnonzero(s.part == 5); s.off = int((~s.copy[p5[PIECE:]]).sum()); s.copy[p5[PIECE:]] = True; assert not s.copy[p5[:PIECE]].any()
         s.ia = max(s.loop, key=lambda i: s.P0[i, 0]); s.ib = min(s.loop, key=lambda i: s.P0[i, 0]); s.allk = np.zeros(len(s.T), int)
         A, B, C = s.S[s.T[:, 0]], s.S[s.T[:, 1]], s.S[s.T[:, 2]]; area = (B[:, 0] - A[:, 0]) * (C[:, 1] - A[:, 1]) - (B[:, 1] - A[:, 1]) * (C[:, 0] - A[:, 0])
         nr = (s.part[s.T] == 0).all(1) & (np.abs(A[:, :2] - s.S[s.ib, :2]).max(1) < 60); s.sign = 1 if (area[nr] > 0).sum() > (area[nr] < 0).sum() else -1
@@ -66,7 +71,7 @@ class File:
 F = [File(sys.argv[2]), File(sys.argv[3])]; b0, b1 = F
 samepts = b0.P0.shape == b1.P0.shape; mv = np.flatnonzero(np.abs(b1.P0 - b0.P0).max(1) > 1e-9) if samepts else None
 print('%s. the eye: %s at %s. second file against the first: points %d and %d, triangles %d and %d; points that differ at rest: %s; the triangles\' lists the same: %s' % (tier, R['face'].get('name'), R['camera']['fovDeg'], len(b0.P0), len(b1.P0), len(b0.T), len(b1.T), (mv.tolist() if len(mv) <= 12 else '%d points' % len(mv)) if samepts else 'not the same count', bool(b0.T.shape == b1.T.shape and (b0.T == b1.T).all())))
-for nm, f in (('first file', b0), ('second file', b1)): print('%s: the loop: %d skin points with a copy in the piece (%d copies). the corners: the picture\'s right, point %d at px %.1f, %.1f; the picture\'s left, point %d at px %.1f, %.1f' % (nm, len(f.loop), int(f.copy.sum()), f.ia, f.S[f.ia, 0], f.S[f.ia, 1], f.ib, f.S[f.ib, 0], f.S[f.ib, 1]))
+for nm, f in (('first file', b0), ('second file', b1)): print('%s: the loop: %d skin points with a copy in the piece (%d copies%s). the corners: the picture\'s right, point %d at px %.1f, %.1f; the picture\'s left, point %d at px %.1f, %.1f' % (nm, len(f.loop), int(f.copy.sum()), ', of them %d off the skin at rest, found by their place in the file after the piece\'s own %d part-5 points' % (f.off, PIECE) if PIECE is not None else '', f.ia, f.S[f.ia, 0], f.S[f.ia, 1], f.ib, f.S[f.ib, 0], f.S[f.ib, 1]))
 G = 8
 def lum(im): a = np.asarray(Image.open(im).convert('RGB'), float); return 0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]
 L = [lum(stills[0]), lum(stills[1])]
