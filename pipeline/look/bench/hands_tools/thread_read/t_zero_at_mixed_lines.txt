@@ -1,0 +1,8 @@
+rough left, first draw:          the zero on the grid +2.25 px, between the lines +2.069 px: 0.069 above a line, 0.431 under the next; 213 columns
+rough right, first draw:         the zero on the grid +2.25 px, between the lines +2.008 px: 0.008 above a line, 0.492 under the next; 205 columns
+film left, first draw:           the zero on the grid +2.75 px, between the lines +2.506 px: 0.006 above a line, 0.494 under the next; 213 columns
+film right, first draw:          the zero on the grid +1.75 px, between the lines +1.597 px: 0.097 above a line, 0.403 under the next; 205 columns
+rough left, second draw:         the zero on the grid +2.75 px, between the lines +2.676 px: 0.176 above a line, 0.324 under the next; 212 columns
+rough right, second draw:        the zero on the grid +1.75 px, between the lines +1.905 px: 0.405 above a line, 0.095 under the next; 205 columns
+film left, second draw:          the zero on the grid +2.75 px, between the lines +2.523 px: 0.023 above a line, 0.477 under the next; 212 columns
+film right, second draw:         the zero on the grid +2.25 px, between the lines +2.015 px: 0.015 above a line, 0.485 under the next; 205 columns

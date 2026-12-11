@@ -792,3 +792,36 @@ rough left on the second draw +2.676 (0.176).
 Forecast: film left on both draws lies 0.10 to 0.40 px above a line (the whole dark did not move film left's read over 1 step
 by the tool on either draw, so I take it to stand clear of a line); rough left on the first draw 0.10 to 0.40 as well; the right
 cuffs read the same on both draws to 0.005 px (the right cuff is not touched by either draw). UNKNOWN until read.
+
+## 35. The standing zeros read, 01:53 MT (MEASURED on the kept as-it-stands stills, frame 400; prints t_zero_at.txt and t_zero_at_mixed_lines.txt; no draw; no bar called on it)
+
+Two faults of mine first, by name. (i) Section 34 says the right cuff is not touched by either draw. My own record says otherwise:
+the FIRST draw moved the right hem ring's corners by up to 1.21 px (lines400_9a.txt's own print); only the second leaves the right
+cuff as it stands. (ii) My first run of this read (t_zero_at_mixed_lines.txt, kept and pushed) fed two right cuffs with the other
+draw's line. The table below gives each cuff the line the tool was run with on that draw (first draw lines400_9a, second draw
+lines400_9a2, whose right line is the standing lines400.txt).
+
+| cuff | first draw: zero between the lines, px | above a grid line, px | second draw: zero between the lines, px | above a grid line, px |
+|---|---|---|---|---|
+| rough left | +2.069 | 0.069 | +2.676 | 0.176 |
+| film left | +2.506 | 0.006 | +2.523 | 0.023 |
+| rough right | +2.008 | 0.008 | +2.235 | 0.235 |
+| film right | +2.047 | 0.047 | +2.015 | 0.015 |
+
+Against section 34's forecast: film left 0.10 to 0.40 px above a line on both draws: MISSED (0.006 and 0.023). Rough left on the
+first draw 0.10 to 0.40: MISSED (0.069). The right cuffs the same on both draws to 0.005 px: MISSED (rough 0.008 and 0.235, film
+0.047 and 0.015), and the ground I gave for it was wrong (fault (i)). Five of the eight stand within 0.05 px above a line.
+
+Beside it, from the same run (MEASURED): the same still read with the other draw's right line, whose eight points differ by at
+most 1.21 px: rough right first draw +2.008 against +1.714 with the standing line; rough right second draw +2.235 against +1.905
+with the first draw's line; film right first draw +2.047 against +1.597; film right second draw +2.015 against +2.155. So a line
+whose points lie up to 1.21 px elsewhere moves the zero between the lines by 0.14 to 0.45 px, and the zero on the grid by 0.50 px
+in 3 of these 4. The two draws' as-it-stands stills differ in the right cuff's box (280 x 200 px) in 18,462 px on rough and 9,789
+on film; that box holds more than the hem and I did not read which px they are: UNKNOWN.
+
+I call the tool neither wrong nor right. What stands MEASURED: where the standing zero lies within the grid's 0.5 px is not a
+thing the dark sets; it differs by cuff, tier and draw, and by the hand line's place.
+
+Forecast for the three cuffs lay_parts.py has not read (film left on both draws, rough left on the first), pushed before the
+read: by the record none of the three moved over 1 step by the tool under the whole dark, so on each the zero does not cross
+its line (it rises, or falls by less than 0.006, 0.023 and 0.069 px) and the three reads lie within 0.5 of each other.
