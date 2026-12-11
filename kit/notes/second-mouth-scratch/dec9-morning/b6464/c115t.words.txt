@@ -1,0 +1,13 @@
+c115t words, written before the run. Clock read below.
+B6464 (2): the same table on paper with turn 34.5 added; turns 32, 34, 34.5, 35, 36, 38, 40. From the kept logs alone. No draw.
+The tool: c115t.py is c114t.py with one change: the turns in the two last lines print with their half. The sums are the same.
+c114t.py reads a turn as a number with a point, so it takes a half turn; only its last two lines would print 34.5 as 34.
+FORECASTS:
+V1: the rows of 32, 34, 35, 36, 38, 40 come back as in b6459's table to three places.
+V2: at 34.5 row 7 reads between its reads at 34 and 35 by each way: L 1.017 to 1.024, C 1.027 to 1.034, G 1.023 to 1.029.
+V3: at 34.5 row 12 right by the count's stand-in reads 0.638 to 0.657 by each way (a count of px, so it moves in steps).
+V4: 34.5 holds all three by every way by the test's rule (row 3 left green at 0.84 or under).
+V5: the thinnest edge at 34.5 is wider than 0.002 (35's) and 0.001 (34's). If V5 misses I say so and take the wider of 35 and 34.
+The turns are places on a table. None is named for placing. A forecast by stand-ins, not a measure.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+clock read: 1:22:23 PM
