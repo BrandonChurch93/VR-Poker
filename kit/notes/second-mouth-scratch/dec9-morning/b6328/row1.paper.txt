@@ -1,0 +1,34 @@
+row1.paper.txt -- row 1 on paper (B6328 (4), the next item of my list). Written 10:48:33 AM MT Dec 11 (clock read).
+A read at rest of draw c111's log (the base film, /tmp/s113/base.film.glb, laugh's peak, the seat's eye). No draw, no make, no bar moved.
+Command: python3 c111row1.py page_c111.film.log (tool and words pushed in edce1c16 before the run; out: c111row1.out).
+
+MISSES FIRST
+- Forecast R3 missed by one px: 25 of the 26 px carry paint with R over 200 and G under 140; px 902,531 has G 140.
+- The lay's print names parts with R over 200; the branch's test line 516 uses R over 127 (MEASURED: sed -n 518p c111lay/mp.ts; sed -n 516p mp.base.ts). By the branch's own code all 33 px are named skin; by the lay's, 5 are named lower teeth. Those 5 are edge px of the outline (outline picture at Lum 129 to 177), so neither name is sure. UNKNOWN which draw they are.
+
+THE RULE (MEASURED: sed -n 506,521p mp.base.ts): in each column of the outline, from the first px at Lum 90 or more, count up the px under Lum 70 in one run. If no px of the column reaches 90, the count starts under the column's end. Bar 0. The row reads 33 px in 15 of 132 columns: RED.
+
+THE 33 PX IN FOUR GROUPS (MEASURED)
+A. x 774, the row's first column: 5 px, y 541 to 545, inside the outline. No px of this column reaches Lum 90 (c99's print), so the count is the column's own lowest px. Lit 49 to 66; paint alone 83 to 115; share lit over paint 0.57 to 0.59. The column's mean Lum as lit is 65 (c103's column print: 719.7 over 11 px); the middle's columns stand near 174.
+B. x 776 to 784, the left end: 19 px in 9 columns, y 532 to 534, outside the outline, right over the tooth top at y 535. Named skin. Paint R 227 to 230, G 123 to 133: the lip's paint. Lit 50 to 70 (one px reads 70 in the print and is counted, so it stands under 70 before rounding); paint alone 145 to 153; share 0.34 to 0.46.
+C. x 898 to 902, the right end: 7 px in 4 columns, y 531 to 533, outside the outline, right over the tooth top at y 534. Named skin, the lip's paint. Lit 40 to 66; paint alone 151 to 160; share 0.26 to 0.42.
+D. x 905, the row's last column: 2 px, y 548 to 549, the bottom of the outline's run. No px of this column reaches Lum 90. Lit 56 and 30; paint alone 155 and 143 (168 152 145 and 157 140 133); share 0.36 and 0.21. The column's mean Lum is 72.6 (1161.1 over 16 px); x 904 stands at 95.0, x 903 at 112.6.
+M. The middle, x 795 to 884: no dark px.
+
+WHAT IT SAYS
+1. 26 of the 33 px (B and C) are the upper lip's lowest 1 to 3 px at the two ends, in shade. They are no px of my piece: head skin by the parts' name, the lip's paint, outside the outline. Their paint alone stands at Lum 145 to 160; the lamps leave 26 to 46 in 100 of it. To leave the count each must reach Lum 70: lit times 1.00 to 1.40 left, 1.06 to 1.75 right.
+2. 7 of the 33 px (A and D) are the row's own end columns, where the tooth itself stands under Lum 90 from top to bottom. A's px are edge px of the outline with a paint of Lum 83 to 115. D's two px are the tooth's lowest px in the corner's dark, the same dark rows 13 and 15 read.
+3. The count's weakness stands as named: at a cut of 140 column 774 ends at y 544 and holds 4 dark px, not 5 (c103's column print), with no px lighter.
+
+WHOSE
+- B and C (26 px): the head's skin and the lamps. Neither file is mine. No number of my file moves a px of the lip. By B6207 (6) I build nothing; this paper is for the lead to carry. I mail neither owner.
+- A and D (7 px): my teeth at the row's ends. The numbers of mine that touch them are the row's width (the count falls when an end moves in, no px lighter: the named weakness, no mend) and the teeth's paint (the paint trial is shut by B6312 (4)). I name no number.
+- So no number of my own file brings row 1 inside its bar. Row 1 stays RED and NOT MET.
+
+UNKNOWN
+- Why the lip's edge stands in shade at the ends and not in the middle: the lamps' angle, the lip's shape, or the light file's open. No print of mine reads the lip's px over the middle's tooth tops.
+- Which triangles the 26 px lie on. The parts' name says skin; no nearest-triangle print was laid on them.
+
+ONE ASK, read-only, no src line: one draw of the base film with one print, for every column of the row: the 3 px right over the outline's top, each with Lum as lit, Lum with the paint alone, and the nearest triangle as drawn (its draw and least point). It tells where along the row the lip's edge falls under 70 and on whose triangles. Words and forecast pushed first. I do not wait on it.
+
+FAR DOTS, by name: film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.

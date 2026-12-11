@@ -1,0 +1,22 @@
+px read: 33
+x 774 (box 132): 5 px, y 541 to 545 (box 98 to 102); lower teeth, in the outline, lit 63, paint 109 (127 105 101), share 0.58; lower teeth, in the outline, lit 64, paint 112 (130 108 104), share 0.57; lower teeth, in the outline, lit 66, paint 115 (133 111 106), share 0.57; lower teeth, in the outline, lit 62, paint 108 (127 103 99), share 0.57; lower teeth, in the outline, lit 49, paint 83 (105 77 76), share 0.59
+x 776 (box 134): 3 px, y 532 to 534 (box 89 to 91); skin, out of the outline, lit 67, paint 153 (230 133 130), share 0.44; skin, out of the outline, lit 59, paint 150 (229 129 127), share 0.39; skin, out of the outline, lit 50, paint 145 (227 123 122), share 0.34
+x 777 (box 135): 3 px, y 532 to 534 (box 89 to 91); skin, out of the outline, lit 67, paint 153 (229 133 130), share 0.44; skin, out of the outline, lit 59, paint 150 (229 129 127), share 0.39; skin, out of the outline, lit 50, paint 146 (227 124 122), share 0.34
+x 778 (box 136): 3 px, y 532 to 534 (box 89 to 91); skin, out of the outline, lit 66, paint 153 (229 133 130), share 0.43; skin, out of the outline, lit 60, paint 151 (229 130 127), share 0.40; skin, out of the outline, lit 50, paint 146 (227 124 122), share 0.34
+x 779 (box 137): 3 px, y 532 to 534 (box 89 to 91); skin, out of the outline, lit 70, paint 153 (230 133 130), share 0.46; skin, out of the outline, lit 60, paint 151 (229 130 128), share 0.40; skin, out of the outline, lit 51, paint 147 (228 125 123), share 0.35
+x 780 (box 138): 2 px, y 533 to 534 (box 90 to 91); skin, out of the outline, lit 62, paint 151 (229 130 127), share 0.41; skin, out of the outline, lit 51, paint 147 (228 125 123), share 0.35
+x 781 (box 139): 2 px, y 533 to 534 (box 90 to 91); skin, out of the outline, lit 66, paint 152 (229 131 128), share 0.43; skin, out of the outline, lit 53, paint 147 (228 125 123), share 0.36
+x 782 (box 140): 1 px, y 534 to 534 (box 91 to 91); skin, out of the outline, lit 54, paint 147 (228 125 124), share 0.37
+x 783 (box 141): 1 px, y 534 to 534 (box 91 to 91); skin, out of the outline, lit 57, paint 148 (228 127 124), share 0.39
+x 784 (box 142): 1 px, y 534 to 534 (box 91 to 91); skin, out of the outline, lit 59, paint 150 (229 129 126), share 0.39
+x 898 (box 256): 1 px, y 533 to 533 (box 90 to 90); skin, out of the outline, lit 66, paint 156 (229 137 133), share 0.42
+x 899 (box 257): 1 px, y 533 to 533 (box 90 to 90); skin, out of the outline, lit 54, paint 152 (225 132 129), share 0.36
+x 900 (box 258): 2 px, y 532 to 533 (box 89 to 90); skin, out of the outline, lit 63, paint 159 (233 139 136), share 0.40; skin, out of the outline, lit 47, paint 151 (224 131 129), share 0.31
+x 902 (box 260): 3 px, y 531 to 533 (box 88 to 90); skin, out of the outline, lit 62, paint 160 (234 140 137), share 0.39; skin, out of the outline, lit 44, paint 154 (231 134 132), share 0.29; skin, out of the outline, lit 40, paint 153 (230 133 130), share 0.26
+x 905 (box 263): 2 px, y 548 to 549 (box 105 to 106); skin, in the outline, lit 56, paint 155 (168 152 145), share 0.36; skin, in the outline, lit 30, paint 143 (157 140 133), share 0.21
+A, the row's first column (x 774): 5 px in 1 columns; by the parts' name: lower teeth 5; inside the outline: 5; lit 49 to 66; paint alone 83 to 115; share lit over paint 0.57 to 0.59; paint R over 200 and G under 140: 0; px that a Lum of 70 as lit would want: lit times 1.06 to 1.43
+B, the left end beside it (x 775 to 794): 19 px in 9 columns; by the parts' name: skin 19; inside the outline: 0; lit 50 to 70; paint alone 145 to 153; share lit over paint 0.34 to 0.46; paint R over 200 and G under 140: 19; px that a Lum of 70 as lit would want: lit times 1.00 to 1.40
+M, the middle (x 795 to 884): none
+C, the right end (x 885 to 904): 7 px in 4 columns; by the parts' name: skin 7; inside the outline: 0; lit 40 to 66; paint alone 151 to 160; share lit over paint 0.26 to 0.42; paint R over 200 and G under 140: 6; px that a Lum of 70 as lit would want: lit times 1.06 to 1.75
+D, the row's last column (x 905): 2 px in 1 columns; by the parts' name: skin 2; inside the outline: 2; lit 30 to 56; paint alone 143 to 155; share lit over paint 0.21 to 0.36; paint R over 200 and G under 140: 0; px that a Lum of 70 as lit would want: lit times 1.25 to 2.33
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
