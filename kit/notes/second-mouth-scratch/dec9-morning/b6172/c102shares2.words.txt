@@ -1,0 +1,9 @@
+c102shares2 and c102ladder2, WORDS AND FORECAST, written 5:29:24 AM MT Dec 11 (clock read), before the run. Reads at rest; nothing made or drawn.
+MY SLIP, said first: c102shares.py and c102ladder.py reckon the outline picture's Lum by the readers' weights (0.299 0.587 0.114). The
+  test and c102's print use the page's weights (0.2126 0.7152 0.0722; mouthpage line 453, c102's copy line 520). MEASURED by
+  grep -n "const lum = " on both files. So S2's misses and S5's Lums in c102shares.page.txt, and items 6 and 9 of Mail 437, are by the
+  wrong weights. One line changes in each tool; the first versions stay on record.
+THE ONE CHANGE: def lum uses the page's weights. Nothing else.
+FORECAST: the check holds as before (it does not use Lum). The split at each of the 33 px stays as printed. The greatest miss falls
+  under 1.0. The ladder: the outline picture still passes Lum 127 at 3 of 16 samples, by a Lum between 127 and 129; half a px reads
+  193 to 195; a whole px 222 to 224.
