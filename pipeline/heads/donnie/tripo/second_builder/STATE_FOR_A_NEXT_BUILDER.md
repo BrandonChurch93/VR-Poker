@@ -1723,3 +1723,20 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
 - Lesson again: before writing "found", rg the row or point number
   over the first builder's jsons and the join's fit.
 - Nothing built, turned, recoloured, placed, named or offered.
+
+## 1:49 PM MT, Dec 11: B6479 answered at 1:49 PM
+
+- B6479 (1:47 PM) took rough's rows 2918 to 2920 as found and
+  passed them to the second mouth's builder (I mail him nothing).
+  They are not a find: the first builder's corner_shade.py, commit
+  4331d1cb0; a row of their own since B1838 (5); the join's fit
+  sets the colour off on rough. Mailed at once, 1:49 PM.
+- B6479 (2): done by file on both fitted files (0c02dfd80 reader).
+- B6479 (3): read by file in the page tree 3ee7ed375, long paper's
+  foot: head.ts 102, GLTFLoader.js 3445 and 3504, color_fragment,
+  load.ts 57, wear.ts 28 and 72 to 74. His painted-parts record
+  measured it on the page for the fitted rough, gl.
+- Wrong words 24 to 27 on the one page (Misses 20 to 24).
+- Next mail by 2:15 PM (B6479). Next step: my other UNKNOWN lines
+  of today checked against the first builder's records.
+- Nothing built, turned, recoloured, placed, named or offered.
