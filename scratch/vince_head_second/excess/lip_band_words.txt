@@ -1,0 +1,14 @@
+lip_band_words.txt -- words of the read lip_band, written before its tool exists. By /root/vince_head_second. A read of the placed pair's two files
+(public/assets/men/vince-head.film.glb and .rough.glb of the clone at agent/head-vince), opened for reading alone: no make, no draw, no build, no
+test; nothing written beside its print. NO BAR IS OFFERED; nothing is ruled, placed or named. No word on how anything reads to the eye.
+WHY: the cap (downCap) acts wherever the head's normal turns downward; my print cap_under says it takes light both over the lips' line and under
+the lower lip. Whether a term could be laid on the first band and not on the second depends on where the two bands lie in the head's rest frame
+(the shader's vHeadRestPos is the mesh's own position, line 1388 of the light's file). This read gives those places in numbers, for the paper.
+WHAT IS READ, each tier: (1) the lips' line's own points by line_points.py's rule (points of extras.skinBehindTheLips, part 0, that share a
+triangle with skin not behind the lips): their count and, in bins of x 8 mm wide centred on 0, +-8, +-16, +-24 mm, the count, mean y, least y,
+greatest y and mean z. (2) the skin's points (part 0, not behind the lips) with |x| no more than 28 mm, in bands of 2 mm of y from 14 mm over the
+line's middle y to 32 mm under it: count, mean z, the middle value of the normal's y (the file's NORMAL, the mesh's own frame), and how many of
+the band's points have the normal's y under -0.10 (where the cap begins) and under -0.40 (where its smoothstep is half).
+SAID BEFORE: the normal is the file's, at rest, in the mesh's frame; the page's cap reads the WORLD normal after the head's pose and the face's
+morphs, so a band's share here is not the page's share; the head's tilt at rest is not read here (UNKNOWN). Points are not px: a band with few
+points can still be many px.
