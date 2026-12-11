@@ -1,0 +1,39 @@
+HEAD 94f5589136f458af1160a9560f833efccb30f82c
+START 7:43:19 PM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_loose.test.ts > no loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2) > rough, the whole night of seed 17, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer
+ZZO seed 17 tick 61452: card.4 60.3 mm, Donnie doing "pull in the pot", fanUp undefined fanAt undefined mvFirst undefined mvKnown undefined
+ZZO seed 17 tick 61452: card.11 60.7 mm, Donnie doing "pull in the pot", fanUp undefined fanAt undefined mvFirst undefined mvKnown undefined
+ZZO seed 17 tick 78864: card.8 60.6 mm, Donnie doing "pull in the pot", fanUp undefined fanAt undefined mvFirst undefined mvKnown undefined
+ZZO seed 17 tick 78864: card.15 60.1 mm, Donnie doing "pull in the pot", fanUp undefined fanAt undefined mvFirst undefined mvKnown undefined
+MEASURED rough, seed 17, the list read (THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.), 138902 ticks, 30605308 steps of drawn things (195574 on a path, 5044 of those a card with some of its way from a hand left): over 60 mm by the table 4 (4 card, Donnie doing "pull in the pot"), its largest step 60.7 mm at tick 61452, card.11, Donnie doing "pull in the pot"; with a man's hold that itself went over 60 mm 0; in the player's hands 0
+MEASURED the same night, the ten largest steps over 60 mm of a thing that went with a man's hold: none
+MEASURED the same night, a man's glass drawn in his hand: steps over 60 mm 0
+
+ ❯ |unit| tests/zz_loose.test.ts (1 test | 1 failed) 438496ms
+     × rough, the whole night of seed 17, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer 438494ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/zz_loose.test.ts > no loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2) > rough, the whole night of seed 17, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer
+AssertionError: the table's steps over 60 mm: 4 card, Donnie doing "pull in the pot": expected 4 to be less than or equal to 0
+ ❯ tests/zz_loose.test.ts:237:74
+    235|       expect(riding, "cards rode from a hand onto a path in this night…
+    236|       expect(largest, `the table's largest step, at ${largestAt}`).toB…
+    237|       expect(table, `the table's steps over 60 mm: ${named.join("; ")}…
+       |                                                                          ^
+    238|       expect(glasses, "the steps over 60 mm of a man's glass in his ha…
+    239|     } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  02:43:20
+   Duration  441.16s (transform 2.06s, setup 0ms, import 2.48s, tests 438.50s, environment 0ms)
+
+EXIT 1 END 7:50:41 PM
+after: status 0
