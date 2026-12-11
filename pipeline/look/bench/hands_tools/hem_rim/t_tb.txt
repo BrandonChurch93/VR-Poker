@@ -1,0 +1,11 @@
+t px               :   -4.0   -3.5   -3.0   -2.5   -2.0   -1.5   -1.0   -0.5    0.0    0.5    1.0    1.5    2.0    2.5    3.0    3.5    4.0
+the still          :  114.5  116.9  118.2  119.1  115.7  112.8  105.1  100.8   95.2   88.4   85.5   78.4   71.6   70.0   67.9   68.8   68.7
+copy, still's lay  :   -0.7   +1.4   +0.7   -0.7   -0.7   -0.3   +0.3   +0.4   -0.7   +0.2   -0.2   -0.2   +0.5   +0.3   +0.8   -0.1   +0.7
+copy, its own lay  :   -1.6   -0.3   +0.8   -0.1   +3.6   +1.6   +3.8   +1.7   +1.0   +4.2   +1.2   +4.9   +3.1   +1.8   +1.7   +0.9   +1.2
+within 0.5 px of the edge, copy less still: by the still's lay -0.72 to +0.44 (mean -0.01); by its own lay +0.98 to +4.23 (mean +2.29)
+last 3 px: still 111.96; copy by the still's lay 111.93 (-0.03); copy by its own lay 113.84 (+1.88)
+the copy's own-lay profile is the still's moved -0.21 px (rms left 1.60 steps; rms with no move 2.34)
+the lays (each column's slide with the zero in), copy less still, px: mean -0.064, least -0.309, most +0.642, sd 0.254; first third -0.166, middle -0.253, last third +0.222; 157 columns
+  still: five lines of the fall -4.99 -5.28 -5.33 -5.19 -4.80; steepest at +0.25 px; second difference 0.191
+  copy by its own lay: five lines of the fall -4.89 -5.18 -5.18 -5.06 -4.79; steepest at +0.25 px; second difference 0.135
+  copy by the still's lay: five lines of the fall -4.97 -5.27 -5.32 -5.15 -4.72; steepest at +0.25 px; second difference 0.221

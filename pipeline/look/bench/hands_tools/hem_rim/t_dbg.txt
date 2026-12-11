@@ -1,0 +1,8 @@
+columns 157; first step kept: still kept0 97 of 157, copy kept0 97 of 157
+step 1, each column's steepest fall (4 px blur, half px steps): 9 of 157 columns differ; by 0.5 px 9, by 1 px or more 0; the still's own spread about its curve sd 4.60 px
+step 1, the curve through them, copy less still: mean +0.006, by thirds +0.038, +0.018, -0.037
+step 2 round 1, each column laid on the median (half px lags): 9 of 157 columns differ; still's lags from -3.0 to +6.0, 145 not 0; copy's 144 not 0
+   the curve through those lags, copy less still: mean +0.028, by thirds -0.005, +0.001, +0.088
+step 2 round 2, each column laid on the median (half px lags): 8 of 157 columns differ; still's lags from -1.0 to +6.0, 132 not 0; copy's 132 not 0
+   the curve through those lags, copy less still: mean +0.131, by thirds +0.030, -0.043, +0.400
+all three before the zero, copy less still: mean +0.165, by thirds +0.063, -0.024, +0.451, sd 0.254
