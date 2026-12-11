@@ -1,0 +1,29 @@
+B6035 (5): the fault of my own tool, its check seen red first, its mend on scratch, both counts; and the GL's print. Words before any
+of it. Written at 9:59:02 PM MT Dec 10. Disk 3510 MB. Nothing placed, named, offered or laid. No bar moves; no line comes off the NOT MET list.
+THE FAULT, MEASURED before (b6025/mid29.out): pipeline/mouth/piece_before_skin.py (mine) takes "the nearest" at a px's middle from the
+ triangles that FACE the eye. A skin triangle with its back to the eye that lies BEFORE the piece is left out, though the page draws
+ it. So the near-class row can count a px whose middle the skin holds. It goes onto my lists as line 15 of b5889/notmet.files.txt.
+THE CHECK, a row of the unit project, mine: tests/pipeline.mouth.piece-before-skin.test.ts, on a record cut from the kept record of
+ the old base's rough at tick 71 (tests/pipeline.mouth.piece-before-skin.pose.json: the head's mesh as the page posed it, whole,
+ and the two px; made by b6035/mk_fixture.py; no picture in it). Three rows:
+  (a) 454,372, the control: counted by the tool, triangle 11817. Looked for: passes before and after the mend.
+  (b) 445,362: the count "by what the page draws" holds 454,372 alone. Where the tool gives one count only, that one is read.
+      Looked for: RED on the tool as it lies (it counts both px), on a scratch commit named in the mail; passes after the mend.
+  (c) the old rule's count stays as it was: 2 px, 445,362 by 11811 with the skin 1.15 mm behind, 454,372 by 11817.
+      Looked for: passes before and after: the mend moves no number the far-dots rows read.
+THE MEND, in the tool alone, on scratch alone: in the pass that reads the skin's backs, a back that lies before the piece at the
+ px's middle is noted; each counted px says "backBefore"; beside the old keys (px, outside, inside, at: not changed, the rows read
+ them as before) the tool prints "drawn": the count without those px, with its outside and inside. The far-dots file is not
+ changed for this; its bar stays on the old count until the lead rules.
+NOT IN THE MEND, said so it is not lost: triangles with both skin points and piece points are left out of both rules, as before.
+BOTH COUNTS, a print: on the old base by the kept records of 5:19 PM (the swiftshader) and of tonight on Mesa's, four ticks, by
+ files; on wr2 by Mesa's kept records of tonight by files, and on the swiftshader by ONE draw of wr2's rough (below), since no record
+ of wr2 on the swiftshader was kept.
+THE GL'S PRINT ((iv), yes by B6035 (5)), in my far-dots file on scratch, no bar: before the page opens, on a blank page of the same
+ browser, a strip behind a sheet whose depth plane is nearer at the sample's place turned over in x, its control, and a strip
+ before the sheet; the file prints the GL's own name and "turns a sample's depth over in x: yes" or "no" with the three px counts.
+ Looked for: "yes" on the swiftshader, "no" on Mesa's; the strip before the sheet at 32 of 32 on both (not blind).
+THE ONE DRAW, under B6035 (3)'s disk rule: wr2's rough on the swiftshader from the scratch commit that holds the mend and the print,
+ with the two keep lines of b5995 laid on its far-dots file. 50 to 100 s; LOWEST DISK FORECAST about 3,350 MB; FLOOR 3,000 MB.
+ Looked for: the rows as wr2 stood (5 failed, 3 passed: dots 6, 1, 4, 2; near class 1 px at tick 71); the kept record of tick 71:
+ old count 1, "drawn" 0; the print "yes". The unit row's two runs dip the disk the same way; one process at a time.
