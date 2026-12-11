@@ -438,22 +438,34 @@ describe("the head's step while a sip gives the look back, over whole nights of 
     expect(k).toBe(4);
   });
 
-  it("Vince's own release is the six drawn steps after `back`, each giving back the same sixth; nothing up to `back` is changed", () => {
+  // VINCE'S RELEASE IS EIGHT (the lead's B6036 (3), Dec 10, 2026: "for Vince's release after back the eight stands in
+  // the place of the six. ... B706 (1) stands for every other release, Donnie's among them"). THE OLD PIN: "Vince's
+  // own release is the six drawn steps after `back`, each giving back the same sixth" (six sixths, B706 (1)'s six),
+  // which stood till b6d9ada6 wrote the eight for the clip of bb21df51 (B5762 (3)) and read red from then ("expected
+  // 8 to be 6"). The 0.24 rad rows below are not touched by this.
+  const VINCE_EIGHT = [0.1959, 0.165, 0.1924, 0.1666, 0.0658, 0.064, 0.0755, 0.0748];
+  it("Vince's own release is the eight drawn steps after `back` (B6036 (3); six sixths till b6d9ada6): 0.1959, 0.165, 0.1924, 0.1666, 0.0658, 0.064, 0.0755, 0.0748 of the turn, the largest 0.1959; all of the look is back at `back` + 8; nothing up to `back` is changed", () => {
     const row: SipRow = { grab: 12, back: 39, steps: 60, top: 25, lowers: 30 };
     const own = SIP_RELEASE.Vince!;
-    expect(own.fall.length).toBe(SIP_EASE_STEPS);
+    expect(own.fall, "his release, entry by entry").toEqual(VINCE_EIGHT);
+    expect(own.fall.length).toBe(8);
     expect(own.fall.reduce((a, b) => a + b, 0)).toBeCloseTo(1, 12);
+    expect(Math.max(...own.fall), "the largest part of the turn given back in one drawn step").toBe(0.1959);
     for (let s = 0; s <= row.back; s++) expect(sipShareAt(row, s, own), `step ${s}`).toBe(sipShareAt(row, s));
     for (let s = row.back + 1; s < row.steps; s++) {
       const gaveBack = sipShareAt(row, s - 1, own) - sipShareAt(row, s, own);
-      expect(gaveBack, `step ${s}`).toBeCloseTo(s <= row.back + SIP_EASE_STEPS ? 1 / SIP_EASE_STEPS : 0, 12);
+      expect(gaveBack, `step ${s}`).toBeCloseTo(VINCE_EIGHT[s - row.back - 1] ?? 0, 12);
     }
-    for (let s = row.back + SIP_EASE_STEPS; s < row.steps; s++) expect(sipShareAt(row, s, own)).toBe(0);
+    // What the eight costs the look: 0.1503 of the turn still off at `back` + 6 and 0.0748 at `back` + 7, where six
+    // sixths left none; all of it is back from `back` + 8 on.
+    expect(sipShareAt(row, row.back + 6, own), "still off at `back` + 6").toBeCloseTo(0.1503, 12);
+    expect(sipShareAt(row, row.back + 7, own), "still off at `back` + 7").toBeCloseTo(0.0748, 12);
+    for (let s = row.back + 8; s < row.steps; s++) expect(sipShareAt(row, s, own), `step ${s}: all back from \`back\` + 8`).toBe(0);
     // The common share's largest step after `back`, for the two to be read side by side.
     let common = 0;
     for (let s = row.back + 1; s < row.steps; s++) common = Math.max(common, sipShareAt(row, s - 1) - sipShareAt(row, s));
-    console.log(`MEASURED the largest part of the look's turn given back in one drawn step: the common share ${common.toFixed(3)}, Vince's own ${(1 / SIP_EASE_STEPS).toFixed(3)}`);
-    expect(common).toBeGreaterThan(1 / SIP_EASE_STEPS);
+    console.log(`MEASURED the largest part of the look's turn given back in one drawn step: the common share ${common.toFixed(3)}, Vince's own ${Math.max(...own.fall).toFixed(4)}`);
+    expect(common).toBeGreaterThan(Math.max(...own.fall));
     // A clip with fewer steps after `back` than his release has: the common share.
     const short: SipRow = { ...row, steps: row.back + 4 };
     for (let s = 0; s < short.steps; s++) expect(sipShareAt(short, s, own)).toBe(sipShareAt(short, s));
@@ -465,6 +477,26 @@ describe("the head's step while a sip gives the look back, over whole nights of 
       expect(lookOffAt(rows, plays(s), own)).toBe(share);
       expect(lookOffsAt(rows, plays(s), SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, own)).toEqual({ off: share, plus: share, minus: share });
       expect(lookOffAt(rows, plays(s))).toBe(sipShareAt(row, s));
+    }
+  });
+
+  // HIS LIST IS READ ONLY BY A CLIP LONG ENOUGH FOR IT (the lead's B6036 (4)(c), Dec 10, 2026: "each of Vince's two
+  // sips has at least 8 drawn steps after back, so that a shorter clip turns red by name and does not fall to the
+  // common share unseen"). `sipShareAt` gives a man's own release only to a clip with at least as many steps after
+  // `back` as the list has entries; a shorter one takes the common share (largest step 0.241) and says nothing.
+  // MEASURED Dec 10, 2026: both have exactly 8 (43 steps, `back` 34): no room.
+  it("each of Vince's two sips has at least 8 drawn steps after `back`, as many as his release has entries: a shorter clip would fall to the common share unseen (B6036 (4)(c))", () => {
+    const his = Object.entries((JSON.parse(readFileSync(new URL("../src/scenes/vince/built/seconds.json", import.meta.url), "utf8")) as { sips: Record<string, SipRow> }).sips);
+    expect(his.map(([name]) => name)).toEqual(["vince.action.sip.1", "vince.action.sip.2"]);
+    const need = 8;
+    expect(SIP_RELEASE.Vince!.fall.length, "the entries of his release").toBe(need);
+    for (const [name, row] of his) {
+      const left = row.steps - 1 - row.back;
+      console.log(`MEASURED ${name}: ${left} drawn steps after \`back\` (${row.steps} steps, back ${row.back}); his release has ${need} entries`);
+      expect(left, `${name}: drawn steps after \`back\``).toBeGreaterThanOrEqual(need);
+      expect(releaseFallOf(row, SIP_RELEASE.Vince!), `${name}: the list this clip reads`).toBe(SIP_RELEASE.Vince!.fall);
+      // His list is the one read: one step after `back` the share is 1 less its first entry, not the common ease's.
+      expect(sipShareAt(row, row.back + 1, SIP_RELEASE.Vince!), `${name}: the share one step after \`back\``).toBeCloseTo(1 - SIP_RELEASE.Vince!.fall[0]!, 12);
     }
   });
 
