@@ -1,0 +1,32 @@
+commit 373438d836fa0c569793a3796a92b0515084c59c, changes 0, START 1:04:28 AM
+TSC EXIT 0
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/wt[39m
+
+[90mstdout[2m | tests/table.rowstep.test.ts[2m > [22m[2mthe player's row from card to card: a print with no bar (B6039 (2))[2m > [22m[2mprints the row as it is: middle, step, turn, width (no bar)
+[22m[39mPRINT, NO BAR (B6039 (2)): the player's row: middle (0.0, 418.0) mm, step (24.0, 0.0) mm, turn 0, width 159.5 mm; by sums alone 24.0 mm from card to card would be 159.5 mm wide
+
+[90mstdout[2m | tests/table.rowstep.test.ts[2m > [22m[2mthe player's row from card to card: a print with no bar (B6039 (2))[2m > [22m[2mseed 2: prints the five dealt cards in the row, their heights where they overlap, and standing things under them (no bar)
+[22m[39mPRINT, NO BAR (B6039 (2)): seed 2: 5 of 5 cards at rest in the row by tick 4595; width 159.5 mm, corners off the felt 0; 7 pairs overlap, the later over the earlier by 1.00 of a card's thickness at the least; no card on or through a standing thing
+
+[90mstdout[2m | tests/table.rowstep.test.ts[2m > [22m[2mthe player's row from card to card: a print with no bar (B6039 (2))[2m > [22m[2mseed 3: prints the five dealt cards in the row, their heights where they overlap, and standing things under them (no bar)
+[22m[39mPRINT, NO BAR (B6039 (2)): seed 3: 5 of 5 cards at rest in the row by tick 4535; width 159.5 mm, corners off the felt 0; 7 pairs overlap, the later over the earlier by 1.00 of a card's thickness at the least; no card on or through a standing thing
+
+[90mstdout[2m | tests/table.rowstep.test.ts[2m > [22m[2mthe player's row from card to card: a print with no bar (B6039 (2))[2m > [22m[2mseed 5: prints the five dealt cards in the row, their heights where they overlap, and standing things under them (no bar)
+[22m[39mPRINT, NO BAR (B6039 (2)): seed 5: 5 of 5 cards at rest in the row by tick 4403; width 159.5 mm, corners off the felt 0; 7 pairs overlap, the later over the earlier by 1.00 of a card's thickness at the least; no card on or through a standing thing
+
+[90mstdout[2m | tests/table.rowstep.test.ts[2m > [22m[2mthe player's row from card to card: a print with no bar (B6039 (2))[2m > [22m[2mseed 8: prints the five dealt cards in the row, their heights where they overlap, and standing things under them (no bar)
+[22m[39mPRINT, NO BAR (B6039 (2)): seed 8: 5 of 5 cards at rest in the row by tick 4871; width 159.5 mm, corners off the felt 0; 7 pairs overlap, the later over the earlier by 1.00 of a card's thickness at the least; no card on or through a standing thing
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.rowstep.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 3700[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 2: prints the five dealt cards in the row, their heights where they overlap, and standing things under them (no bar) [33m 1504[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 3: prints the five dealt cards in the row, their heights where they overlap, and standing things under them (no bar) [33m 824[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 5: prints the five dealt cards in the row, their heights where they overlap, and standing things under them (no bar) [33m 700[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 8: prints the five dealt cards in the row, their heights where they overlap, and standing things under them (no bar) [33m 668[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 08:04:34
+[2m   Duration [22m 5.88s[2m (transform 1.59s, setup 0ms, import 2.02s, tests 3.70s, environment 0ms)[22m
+
+EXIT 0 END 1:04:40 AM
