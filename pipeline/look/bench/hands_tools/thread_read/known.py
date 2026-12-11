@@ -7,6 +7,7 @@
 #   d, px: the whole still is moved by d along the mean of the hem line's normals (plus = outward, away from the cuff): by a cubic spline and the same
 #      rounding by lot for a part of a px, by whole px with no px changed for the two whole moves. The known answer for the hem's last 3 px: 0.0 steps.
 # The control of each copy: the as-it-stands lay moved, column by column, by the amount put in, read on the copy; it must give the known answer.
+# With ONLY=<number> the one copy is written and left for the tools' own files (known_tools.sh reads it and removes it); added after the first print.
 # Copies are written to /tmp/wp/thr2/known/, removed as each is read, never pushed.
 import sys, os, numpy as np
 from PIL import Image
@@ -28,7 +29,9 @@ print('%s: %d columns; the mean normal (%+.3f, %+.3f); as it stands by the tool 
 COPIES = [('value', 0, None, v) for v in (-0.5, -0.8, -1.2, -2.0, -3.0, +0.8, +2.0)] + [('move', d, None, 0) for d in (-0.60, -0.30, -0.10, -0.03, +0.03, +0.10, +0.30, +0.60)] \
     + [('whole px', 0, (0, 1), 0), ('whole px', 0, (0, -1), 0)] + [('both', d, None, v) for d in (-0.03, +0.03) for v in (-0.5, -2.0)] + [('there and back', 0.30, 'back', 0)]
 print('kind | d put in, px | mean move along the normals, px | v put in, levels | KNOWN ANSWER, steps | control | by the tool as it stands | kept lay | one rule | the zero on the grid, px | between the lines, px | slides mean, px | left over by the tool, px | rim by the tool | px that differ in the cuff\'s box')
+ONLY = os.environ.get('ONLY')
 for ci, (kind, d, whole, v) in enumerate(COPIES):
+    if ONLY is not None and int(ONLY) != ci: continue
     F = IA.copy(); rng = np.random.default_rng(1987 + ci)
     if v: F[MASK] += v
     if whole == 'back':
@@ -40,7 +43,9 @@ for ci, (kind, d, whole, v) in enumerate(COPIES):
         F = np.stack([ndi.shift(F[..., c], (d * my, d * mx), order=3, mode='nearest') for c in range(3)], 2); mcol = d * (mx * nx + my * ny); exact = False
     else: mcol = np.zeros(len(x)); exact = False
     M = F if exact else np.floor(F + rng.random(F.shape[:2])[..., None]); M = np.clip(M, 0, 255).astype(np.uint8)
-    fm = '/tmp/wp/thr2/known/c%d.png' % ci; Image.fromarray(M).save(fm); K = lay(fm, pts, W); os.remove(fm)
+    fm = '/tmp/wp/thr2/known/c%d.png' % ci; Image.fromarray(M).save(fm)
+    if ONLY is not None: print('KEPT %s | %s | d %+.2f | v %+.1f' % (fm, kind, d if whole is None else 0, v)); continue   # the copy is left for the tools' own files; known_tools.sh removes it
+    K = lay(fm, pts, W); os.remove(fm)
     nd = int((np.abs(M.astype(int) - IA.astype(int)).max(2)[y0:y1, x0:x1] > 0).sum())
     _, vc, _, _, _ = read(K, A['slides'] + A['zg'] + mcol); _, vt, _, rt, _ = read(K, K['slides'] + K['zg']); _, vk, _, _, _ = read(K, A['slides'] + A['zg']); _, vs, _, _, _ = read(K, K['slides'] + K['zs'])
     dsl = (K['slides'] - A['slides']).mean(); dzg = K['zg'] - A['zg']

@@ -905,3 +905,88 @@ UNKNOWN (sections 33 and 36: the slides and the zero trade):
   kept lay both over 3 steps off; by the one rule within 0.4 of 0.0.
 - both: by the tool v + 1.9 at d -0.03 and v + 0.1 at d +0.03; the kept lay within 0.3 of v; the one rule within 0.4 of v.
 - there and back: all three within 0.2 of 0.0.
+
+## 38. B6110 (3), the known answer read, 02:11 MT (MEASURED; one kept still, film, right cuff, frame 400; no bar called on it; nothing built or drawn; the tools' files untouched)
+
+Two prints of the same 22 copies: t_known.txt (lay_parts.py's copy of the tool's lay, with the control and the lay's parts) and
+t_known_tools.txt (the tools' OWN files: hem_rows.py as it stands, hem_rows_f.py with the as-it-stands lay kept, hem_rows_g.py
+with HEM_ZERO=sub, each through trg_abs.py as every hem print of this row was made); t_known_sum.txt sets them side by side. The
+two agree within 0.15 steps on all 66 reads. known.py gained one switch after the forecast was pushed (ONLY=number: write the
+one copy and leave it for the tools' files); the copies and their lot are the same. Each copy was removed as it was read (0 left).
+
+As it stands by the tools' files: the tool and the kept lay 35.9 steps (rim 58.6), the one rule 37.0. Each read below is the
+copy less that, in steps; the first number is the tool's own file (it prints to 0.1), the second the copy of its lay.
+
+| # | kind | d put in, px | mean move along the normals, px | v put in = KNOWN ANSWER for the last 3 px, steps | control | used | by the tool as it stands | rim by the tool | kept lay | one rule |
+|---|---|---|---|---|---|---|---|---|---|---|
+|  0 | value | +0.00 | +0.000 | -0.5 | -0.49 | yes | +0.0; -0.06 | -0.2 | -0.4; -0.49 | -0.2; -0.24 |
+|  1 | value | +0.00 | +0.000 | -0.8 | -0.79 | yes | +0.6; +0.52 | -0.6 | -0.8; -0.79 | -0.3; -0.35 |
+|  2 | value | +0.00 | +0.000 | -1.2 | -1.13 | yes | +0.2; +0.19 | -1.0 | -1.1; -1.13 | -1.1; -1.06 |
+|  3 | value | +0.00 | +0.000 | -2.0 | -1.86 | yes | -0.3; -0.39 | -1.7 | -1.8; -1.86 | -1.8; -1.75 |
+|  4 | value | +0.00 | +0.000 | -3.0 | -2.77 | NO | -2.8; -2.85 | -2.7 | -2.7; -2.77 | -3.1; -3.06 |
+|  5 | value | +0.00 | +0.000 | +0.8 | +0.83 | yes | +2.6; +2.53 | +1.0 | +0.9; +0.83 | +1.0; +1.02 |
+|  6 | value | +0.00 | +0.000 | +2.0 | +1.78 | NO | +3.4; +3.31 | +2.1 | +1.8; +1.78 | +2.4; +2.45 |
+|  7 | move | -0.60 | -0.571 | +0.0 | +0.05 | yes | +0.4; +0.36 | +0.0 | -2.8; -2.89 | -0.1; -0.16 |
+|  8 | move | -0.30 | -0.285 | +0.0 | +0.27 | NO | +2.5; +2.44 | +0.0 | -1.2; -1.27 | +0.4; +0.42 |
+|  9 | move | -0.10 | -0.095 | +0.0 | +0.10 | yes | +2.0; +1.89 | +0.1 | -0.4; -0.42 | +0.5; +0.49 |
+| 10 | move | -0.03 | -0.029 | +0.0 | +0.11 | yes | +2.2; +2.08 | +0.4 | -0.1; -0.16 | +0.3; +0.32 |
+| 11 | move | +0.03 | +0.029 | +0.0 | -0.02 | yes | +2.0; +1.89 | +0.3 | +0.2; +0.19 | +0.5; +0.44 |
+| 12 | move | +0.10 | +0.095 | +0.0 | -0.09 | yes | +0.3; +0.28 | +0.2 | +0.4; +0.36 | +0.2; +0.24 |
+| 13 | move | +0.30 | +0.285 | +0.0 | -0.09 | yes | +1.5; +1.44 | +0.3 | +1.2; +1.17 | +0.0; +0.02 |
+| 14 | move | +0.60 | +0.571 | +0.0 | +0.08 | yes | +2.5; +2.47 | +0.3 | +2.6; +2.62 | +0.2; +0.22 |
+| 15 | whole px | +0.00 | +0.929 | +0.0 | -0.12 | yes | +2.3; +2.30 | -0.2 | +3.9; +3.88 | +0.4; +0.38 |
+| 16 | whole px | +0.00 | -0.929 | +0.0 | +0.06 | yes | +1.7; +1.66 | -0.1 | -4.9; -5.04 | +0.2; +0.16 |
+| 17 | both | -0.03 | -0.029 | -0.5 | -0.34 | yes | +0.0; -0.01 | -0.4 | -0.5; -0.53 | -0.3; -0.24 |
+| 18 | both | -0.03 | -0.029 | -2.0 | -1.83 | yes | +0.2; +0.11 | -1.8 | -1.9; -1.92 | -1.9; -1.89 |
+| 19 | both | +0.03 | +0.029 | -0.5 | -0.49 | yes | +0.9; +0.85 | -0.3 | -0.4; -0.43 | -0.1; -0.08 |
+| 20 | both | +0.03 | +0.029 | -2.0 | -1.92 | yes | -0.1; -0.20 | -1.7 | -1.8; -1.88 | -1.6; -1.64 |
+| 21 | there and back | +0.00 | +0.000 | +0.0 | +0.04 | yes | +2.1; +2.06 | +0.3 | +0.1; +0.04 | +0.4; +0.37 |
+
+The control (the as-it-stands lay moved by the amount put in, read on the copy) lies within my stated 0.2 steps on 19 of 22.
+Three copies hold no known answer by that tolerance and are not used: v -3.0 (control -2.77), v +2.0 (+1.78), d -0.30 (+0.27).
+
+Counts over the 19 used, by the tools' own files (MEASURED; I call no read wrong or right):
+
+| read | gives the known answer within 0.3 steps | on the known answer's side of the bar's 1 step | farthest from the known answer |
+|---|---|---|---|
+| the tool as it stands | 1 of 19 | 6 of 19 | 2.5 steps |
+| the kept lay | 12 of 19 | 14 of 19 | 4.9 steps |
+| the one rule | 12 of 19 | 19 of 19 | 0.5 steps |
+
+By kind (MEASURED):
+- The hem's last 3 px truly changed by more than 1 step and nothing or 0.03 px moved (4 copies: v -1.2, v -2.0, and v -2.0 with
+  d -0.03 and +0.03): by the tool +0.2, -0.3, +0.2, -0.1, all four inside the bar; the kept lay -1.1, -1.8, -1.9, -1.8; the one
+  rule -1.1, -1.8, -1.9, -1.6.
+- The hem's last 3 px truly changed by 1 step or less (15 copies): by the tool 9 read over 1 step (+1.5 to +2.6), among them the
+  copy moved 0.30 px there and back with the hem where it was (+2.1) and the two whole-px moves in which no px value is changed
+  (+2.3, +1.7). The kept lay reads 5 over 1 step, every one a copy whose hem was moved by 0.29 px or more (it does not follow a
+  hem that moved; -4.9 to +3.9). The one rule reads none over 1 step (-0.3 to +0.5; at v +0.8 its file prints +1.0, the copy +1.02).
+- The rim by the tool lies within 0.4 steps of the known answer on all 19.
+- The lay's parts (t_known.txt): in the five value copies used the hem is not moved and no px is resampled; the slides' mean moves
+  -0.069 to -0.304 px with the zero on its grid line (four) or +0.082 with the zero a line lower (v +0.8), and the zero between
+  the lines moves the other way (+0.020 to +0.326, -0.148): their sum stays within 0.07 px. What the tool's lay is left with after
+  the grid: -0.07 to -0.42 px.
+
+What could not be done, as said beforehand, with its size now MEASURED: a move by part of a px changes 18,228 to 49,223 px of the
+cuff's box (the whole-px moves leave every value as it was, 50,952 px then differ by place alone); the copy moved there and back
+differs in 30,452 px from the still and its control reads +0.04.
+
+Against section 37's forecast, by name:
+- controls all 22 within 0.2: MISSED, 19 of 22 (0.23, 0.22, 0.27).
+- v alone, all three reads within 0.3 of v at -0.5, -0.8, -1.2, +0.8 with the zero not crossing: HELD for the kept lay; MISSED
+  for the tool on all four (+0.0, +0.6, +0.2, +2.6; at +0.8 the zero did cross) and for the one rule at -0.8 (off 0.5). I had
+  taken the slides to stay; they do not.
+- d alone by the tool (+1.6, [+0.8], +1.6, +1.9, +0.1, +0.4, +1.2, +0.4): HELD within 0.4 at -0.10, -0.03, +0.10, +0.30; MISSED
+  at -0.60 (+0.4), +0.03 (+2.0) and +0.60 (+2.5). I wrote 4 of 8 over the bar; 5 of the 7 used are, and the unused one.
+- d alone by the kept lay: HELD on 7 of 8 (missed -0.60 by 0.09). By the one rule within 0.4 of 0.0: MISSED at -0.10 (+0.5) and
+  +0.03 (+0.5), and the unused -0.30 (+0.4).
+- the whole-px moves by the tool, one near +1.8 and one near +0.2: MISSED (+2.3 and +1.7); kept lay and one rule HELD.
+- both by the tool (+1.4, -0.1, -0.4, -1.9): HELD on one (+0.2 against -0.1), MISSED on three (+0.0, +0.9, -0.1). Kept lay HELD;
+  the one rule MISSED on one (off 0.42).
+- there and back, all three within 0.2: HELD for the kept lay, MISSED for the tool (+2.1) and the one rule (+0.4).
+
+What this print is and is not. It is one cuff of one still on one tier at frame 400, whose standing zero lies 0.015 px above a
+line of the grid. A value put in ends at the hem's own edge, as a dark in the cuff's cloth that reached the hem would; a change
+that stops short of the last 3 px has the known answer 0.0 and was read in sections 26 to 36, not here. UNKNOWN: the other three
+cuffs and the rough tier by known answers; a cuff whose standing zero lies far from a line; frames 833 and 1500; what a tracked
+hand does. The row is judged by the tool as it stands and stays NOT MET by name until the lead rules.

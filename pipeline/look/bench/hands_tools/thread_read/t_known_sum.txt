@@ -1,0 +1,27 @@
+copy | kind | d, px | mean move along the normals, px | v = KNOWN ANSWER, steps | control | used | BY THE TOOL AS IT STANDS (its file; the copy of its lay) | rim by the tool | KEPT LAY (file; copy) | ONE RULE (file; copy) | gives the known answer within 0.3 (tool, kept, rule) | side of the 1 step bar: known; tool, kept, rule
+ 0 | value | +0.00 | +0.000 | -0.5 | -0.49 | yes | +0.0; -0.06 | -0.2 | -0.4; -0.49 | -0.2; -0.24 | no, yes, yes | in; in, in, in
+ 1 | value | +0.00 | +0.000 | -0.8 | -0.79 | yes | +0.6; +0.52 | -0.6 | -0.8; -0.79 | -0.3; -0.35 | no, yes, no | in; in, in, in
+ 2 | value | +0.00 | +0.000 | -1.2 | -1.13 | yes | +0.2; +0.19 | -1.0 | -1.1; -1.13 | -1.1; -1.06 | no, yes, yes | OUT; in, OUT, OUT
+ 3 | value | +0.00 | +0.000 | -2.0 | -1.86 | yes | -0.3; -0.39 | -1.7 | -1.8; -1.86 | -1.8; -1.75 | no, yes, yes | OUT; in, OUT, OUT
+ 4 | value | +0.00 | +0.000 | -3.0 | -2.77 | NO | -2.8; -2.85 | -2.7 | -2.7; -2.77 | -3.1; -3.06 | yes, yes, yes | OUT; OUT, OUT, OUT
+ 5 | value | +0.00 | +0.000 | +0.8 | +0.83 | yes | +2.6; +2.53 | +1.0 | +0.9; +0.83 | +1.0; +1.02 | no, yes, yes | in; OUT, in, in
+ 6 | value | +0.00 | +0.000 | +2.0 | +1.78 | NO | +3.4; +3.31 | +2.1 | +1.8; +1.78 | +2.4; +2.45 | no, yes, no | OUT; OUT, OUT, OUT
+ 7 | move | -0.60 | -0.571 | +0.0 | +0.05 | yes | +0.4; +0.36 | +0.0 | -2.8; -2.89 | -0.1; -0.16 | no, no, yes | in; in, OUT, in
+ 8 | move | -0.30 | -0.285 | +0.0 | +0.27 | NO | +2.5; +2.44 | +0.0 | -1.2; -1.27 | +0.4; +0.42 | no, no, no | in; OUT, OUT, in
+ 9 | move | -0.10 | -0.095 | +0.0 | +0.10 | yes | +2.0; +1.89 | +0.1 | -0.4; -0.42 | +0.5; +0.49 | no, no, no | in; OUT, in, in
+10 | move | -0.03 | -0.029 | +0.0 | +0.11 | yes | +2.2; +2.08 | +0.4 | -0.1; -0.16 | +0.3; +0.32 | no, yes, yes | in; OUT, in, in
+11 | move | +0.03 | +0.029 | +0.0 | -0.02 | yes | +2.0; +1.89 | +0.3 | +0.2; +0.19 | +0.5; +0.44 | no, yes, no | in; OUT, in, in
+12 | move | +0.10 | +0.095 | +0.0 | -0.09 | yes | +0.3; +0.28 | +0.2 | +0.4; +0.36 | +0.2; +0.24 | yes, no, yes | in; in, in, in
+13 | move | +0.30 | +0.285 | +0.0 | -0.09 | yes | +1.5; +1.44 | +0.3 | +1.2; +1.17 | +0.0; +0.02 | no, no, yes | in; OUT, OUT, in
+14 | move | +0.60 | +0.571 | +0.0 | +0.08 | yes | +2.5; +2.47 | +0.3 | +2.6; +2.62 | +0.2; +0.22 | no, no, yes | in; OUT, OUT, in
+15 | whole px | +0.00 | +0.929 | +0.0 | -0.12 | yes | +2.3; +2.30 | -0.2 | +3.9; +3.88 | +0.4; +0.38 | no, no, no | in; OUT, OUT, in
+16 | whole px | +0.00 | -0.929 | +0.0 | +0.06 | yes | +1.7; +1.66 | -0.1 | -4.9; -5.04 | +0.2; +0.16 | no, no, yes | in; OUT, OUT, in
+17 | both | -0.03 | -0.029 | -0.5 | -0.34 | yes | +0.0; -0.01 | -0.4 | -0.5; -0.53 | -0.3; -0.24 | no, yes, yes | in; in, in, in
+18 | both | -0.03 | -0.029 | -2.0 | -1.83 | yes | +0.2; +0.11 | -1.8 | -1.9; -1.92 | -1.9; -1.89 | no, yes, yes | OUT; in, OUT, OUT
+19 | both | +0.03 | +0.029 | -0.5 | -0.49 | yes | +0.9; +0.85 | -0.3 | -0.4; -0.43 | -0.1; -0.08 | no, yes, no | in; in, in, in
+20 | both | +0.03 | +0.029 | -2.0 | -1.92 | yes | -0.1; -0.20 | -1.7 | -1.8; -1.88 | -1.6; -1.64 | no, yes, no | OUT; in, OUT, OUT
+21 | there and back | +0.00 | +0.000 | +0.0 | +0.04 | yes | +2.1; +2.06 | +0.3 | +0.1; +0.04 | +0.4; +0.37 | no, yes, no | in; OUT, in, in
+copies used (control within 0.2): 19 of 22
+the tool as it stands: gives the known answer within 0.3 on 1 of 19; on the known answer's side of the 1 step bar on 6 of 19; farthest from the known answer 2.5 steps
+the kept lay: gives the known answer within 0.3 on 12 of 19; on the known answer's side of the 1 step bar on 14 of 19; farthest from the known answer 4.9 steps
+the one rule: gives the known answer within 0.3 on 12 of 19; on the known answer's side of the 1 step bar on 19 of 19; farthest from the known answer 0.5 steps
