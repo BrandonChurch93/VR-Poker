@@ -565,6 +565,26 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
   const REST_OVER_LIFTS_M = [0.01, 0.02, 0.03, 0.045, 0.06, 0.08];
   /** The solid hand follows the asked one a little behind (system.ts): the way read ahead is kept this much clearer, metres. */
   const REST_OVER_MORE_M = 0.004;
+  // A STAND-IN ON A SCRATCH BRANCH, NOT OFFERED (the lead's B6217, 3). The way also counts as not clear where the
+  // table's own push would reach a standing thing the way already reads: the grip point the table pushes by (the
+  // wrist and PUSH_GRIP_OFFSET turned by it: a copy of src/scenes/table/queries.ts line 26, HAND.gripOffset) within
+  // the push's flat reach of the thing (PUSH_RADIUS_M and the thing's radius: a copy of src/scenes/table/things.ts
+  // line 1990, HAND_FLAT.radiusM) while the thing's top is no lower than the point less PUSH_BELOW_M (the same
+  // line, HAND_FLAT.belowM). The margin on each of the two is the one the way already keeps for the solid,
+  // KEEP_OFF_M + REST_OVER_MORE_M (0.014 m): no number of its own. The raise is still the least of
+  // REST_OVER_LIFTS_M that clears; where none clears the way is handed back as it was.
+  const PUSH_GRIP_OFFSET: Vec3 = [0, -0.02, -0.08];
+  const PUSH_RADIUS_M = 0.045;
+  const PUSH_BELOW_M = 0.025;
+  const pushReaches = (world: Readonly<World>, pose: Pose, but: string): boolean => {
+    const g = add(pose.p, rot(pose.q, PUSH_GRIP_OFFSET));
+    const more = KEEP_OFF_M + REST_OVER_MORE_M;
+    for (const o of port.all(world)) {
+      if (o.flat || o.where !== "table" || o.id === but) continue;
+      if (Math.hypot(g[0] - o.p[0], g[2] - o.p[2]) <= PUSH_RADIUS_M + o.radius + more && o.p[1] + o.halfHeight >= g[1] - PUSH_BELOW_M - more) return true;
+    }
+    return false;
+  };
   const overWhatStands = (world: Readonly<World>, hand: HandSide, ph: Phase, but = ""): Phase => {
     const to = ph.to;
     if (!to || s[hand].holds !== null) return ph;
@@ -577,6 +597,7 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
         const arc = Math.sin(Math.PI * e);
         const f = easeBoth(clamp01(u * 1.5));
         const at: Pose = { p: add(lerp3(from.p, to.p, e), add([0, lift * arc, 0], scale(ph.bow ?? [0, 0, 0], arc))), q: qSlerp(from.q, to.q, e) };
+        if (pushReaches(world, at, but)) return -Infinity;
         clear = Math.min(clear, solidClear(world, hand, at, but, lerp(from.pinch, to.pinch, f), from.curl.map((v, k) => lerp(v, to.curl[k]!, f)) as unknown as FiveFingers));
       }
       return clear;
