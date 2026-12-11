@@ -1,0 +1,89 @@
+FILE /tmp/l41/mouthpage.ts, 1127 lines, sha256 c030376fbaa13dd6
+PART 1, the lines that name the teeth nodes or their colours:
+1:// B3074 (3), B3108: the page's own counts on Donnie's upper teeth at his laugh's peak, close (1600 x 900 at 26.3
+18://     over the light of its middle third. In the copy the end teeth dim into the shade (ka7 on m110: Lum 133 at the
+26://     one height end to end" that "stops square and bright", where the copy's teeth shrink and darken into the corners).
+38://     how much of the lit number is the teeth's own colour before any lamp.
+41:// PM MT: "from the test's commit on the rows read by the teeth_upper node's outline. The paint outline stays one
+43:// outline is drawn: a third picture with his teeth_upper draw in flat white and every other draw of his head in flat
+45:// over Lum 0.55 of 255 with saturation under 0.3, which hangs on the teeth's own colour: a row as dark as the copy's
+46:// (Lum 155) with shaded ends loses px from it (a trial at teethLight 0.55: 1,621 px for 1,766, the row's light 183.3
+51:// (6) THE NOTCHES (B3270 (5), lead: "the copy's row runs corner to corner in whole rounded teeth ... one tooth right of
+73:// (7) THE CORNERS (B3270 (3)(b); B3292 (3), lead: "The copy's shaded end teeth ARE read by the threshold as it is, the
+76://     does not meet it by cutting the row short; the last teeth fall into shade as the copy's do"). One rule for
+135://     drawn for this row alone, the outline picture with his upper teeth flat black as well. A px his upper teeth
+191: *  and fails the one they put nearer, because the copy stands under another light. Restated as the readers measured it: the upper teeth's mean Lum
+193: *  read off a copy in /tmp (never the approved folder) by pipeline/mouth/teethlip.py: upper strip 1,857 px at a mean Lum of 157.1,
+205:/** B4766 (1), the lead, Dec 9: "the row is split in two. (a) The teeth against the lip's TOP BAND, the band the four readers took, written out in
+206: *  teethlip.py as a second rule (the middle fifth of the opening's width, about 0.05 W high, from 3 px under the lower teeth), within 0.05 of the
+209: *  m371 and m372 read the copy's teeth over its lip at 1.00 to 1.02 in a band right under the lower teeth, where the old row's box (the middle 0.7
+211: *  are read off the copy in /tmp by pipeline/mouth/teethlip.py's second rule, 12:2x AM MT, Dec 9: top band x 142 to 174, y 123 to 130 of the
+212: *  sheet's cut (8 rows) at a mean Lum of 159.4; teeth 157.1 over it 0.986 (by the page's weights 1.017; reader tz4 by those weights 1.01); the
+215: *  B4788 (2), the lead, Dec 9: "By the written rule the copy reads 0.986 (the teeth over the top band) and 1.180 (the band over the old box); my
+223: *  copy of fs1hb whose teeth_upper COLOR_0 is times 0.85 on all 804 points (sha256 0e97216a, in no commit, never a kind) reads 0.884 (157.4 over
+269:/** (11), B3495 (3): px of the outline that are the same in the outline picture and in that picture with his upper teeth black as well (each channel within this) are lit by no upper tooth. */
+275:  /** (12), B3747 (2): the upper teeth's mean Lum over the lower lip's, by the readers' Lum weights. */
+276:  teethLip: { teeth: number; lip: number; ratio: number; pageRatio: number; colourRatio: number; colourTeeth: number; colourPx: number; under: string; wide: number; first: number; last: number; top: number; crease: number; box
+413:              const up = o.name === "teeth_upper" || o.parent?.name === "teeth_upper";
+418:            if (!upperDraws) throw new Error("no teeth_upper draw under donnie_head_mount");
+423:            // tongue red, gums green, hollow blue; the upper teeth yellow, the lower cyan, any other draw of his head magenta)
+427:              const up = o.name === "teeth_upper" || o.parent?.name === "teeth_upper", low = o.name === "teeth_lower" || o.parent?.name === "teeth_lower";
+440:            // (11) the outline picture once more with his upper teeth flat black as well: what no upper tooth lights stays as it was
+442:              const up = o.name === "teeth_upper" || o.parent?.name === "teeth_upper";
+458:        // outline picture and in that picture with his upper teeth black as well). Every column of that piece counts.
+491:        if (!cols.length) return { teethLip: { teeth: 0, lip: 0, ratio: 0, pageRatio: 0, under: "", wide: 0, first: 0, last: 0, top: 0, crease: 0, box: [0, 0, 0, 0], lowerColumns: 0, colourRatio: 0, colourTeeth: 0, colourPx: 0
+492:        // (11) the px the outline takes that no upper tooth lights: the same colour in the outline picture and in the same picture with his upper teeth black
+621:        // (12) B3747 (2), the lead: "the upper teeth's mean Lum over the lower lip's mean Lum, on film at the laugh from his face's front, within 0.05 of
+622:        // the copy's read by the same rule". The rule is reader m2's on sheet m245, written out (pipeline/mouth/teethlip.py reads the copy by it):
+624:        //   the upper teeth = the teeth_upper node's outline (the rows' own, B3270 (1)); on the copy, which holds no node, the 4-joined piece of
+625:        //     teeth-coloured px (hue 17 to 45, sat under 0.47, Lum 90 or over) that is his upper row;
+626:        //   the opening = the upper teeth and the dark (Lum under 50) of the picture as lit, 8-joined to them inside the box; its width W;
+628:        //     teeth-coloured px that begins within 0.35 W (his lower row as the picture shows it; the same rule on the copy), under the opening's
+629:        //     lowest px where the column holds no such run; the median of the 7. Not the teeth_lower node: MEASURED 8:54 and 8:59 AM, Dec 8, on the
+635:        const teethLip = ((): Read["teethLip"] => {
+649:          // a teeth-coloured px, reader m2's rule on sheet m245: hue 17 to 45 degrees, sat (max - min) / max under 0.47, Lum 90 or over, read on the picture as lit
+674:          const teeth = tSum / Math.max(1, outlinePx), lip = lSum / Math.max(1, lPx);
+675:          // B4766 (1): the lip's top band, the second rule of pipeline/mouth/teethlip.py: the middle fifth of W wide, round(0.05 W) rows high (1 at
+676:          // the least), from the third row under the lower teeth's last row (the lip's top + 2), whatever the lip's height.
+681:          // teeth found as pipeline/mouth/teethlip.py finds them on the copy: the largest 4-joined piece of teeth-coloured px that touches no edge of the
+699:          return { teeth: +teeth.toFixed(1), lip: +lip.toFixed(1), ratio: +(teeth / Math.max(1, lip)).toFixed(3), colourRatio: +(colourTeeth / Math.max(1, lip)).toFixed(3), colourTeeth: +colourTeeth.toFixed(1), colourPx, pageR
+703:          teethLip,
+733:const PART_NAMES = ["none of his head's draws", "hollow", "gums", "lower teeth", "tongue", "another draw of his head", "upper teeth", "skin"];
+765:describe(`the page's own counts on Donnie's upper teeth at his laugh's peak, close ${EYE === "front" ? "from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where t
+772:    it(`${tier}: no dark px stands between his lip's edge and the tops of his upper teeth (the copy of F3: ${DARK_OVER_TOPS_BAR}; reader ka7 on sheet m110 counts 199 to 510)`, async () => {
+783:      ? `${tier}: no column inside his upper row (the ${SLIT_ENDS} at each end left out) is lit under ${SLIT_SHARE} of the row's median on the page's still (B3108 (ii), the page's count of the slits between his teeth)`
+802:      console.log(`[mouthpage] ${tier} outline: the teeth_upper draw in flat white, ${r.outlinePx} px in ${r.columns} columns`);
+831:    const TEETH_OVER_LIP_OLD_TITLE = `film: his upper teeth as lit stand over his lower lip as the copy's do: the mean Lum (0.299 R + 0.587 G + 0.114 B, the readers' weights) over the teeth_upper node's outline, over the mean 
+832:    if (tier === "film") it(`film: his upper teeth as lit stand over the top band of his lower lip as the copy's do: the mean Lum (0.299 R + 0.587 G + 0.114 B, the readers' weights) over the teeth_upper node's outline, over th
+834:      const t = r.teethLip, lit = +(r.rowLight * 255).toFixed(1);
+835:      console.log(`[mouthpage] film teeth over lip on ${head}: the upper teeth a mean Lum of ${t.teeth} over ${r.outlinePx} px, the lower lip ${t.lip} in the box x ${t.box[0]! - BOX.x0} to ${t.box[1]! - BOX.x0}, y ${t.box[2]! 
+836:      beside(tier, seat, (s) => `the upper teeth over the lower lip ${s.teethLip.ratio} (${s.teethLip.teeth} over ${s.teethLip.lip}; by the page's weights ${s.teethLip.pageRatio}); over the lip's top band ${s.teethLip.bandRati
+839:      expect(Math.abs(t.bandRatio - TEETH_OVER_LIPTOP_COPY), `the upper teeth stand at ${t.teeth} and the lip's top band at ${t.band}: ${t.bandRatio} against the copy's ${TEETH_OVER_LIPTOP_COPY}`).toBeLessThanOrEqual(TEETH_OVE
+843:      const t = r.teethLip;
+PART 2, the lines that could mix a colour into a px:
+3:// B3429 (2) and B3495 (2) from his face's front, the seat's numbers beside: see (10) below.
+297:  black: { lit: number; paintToo: number; paint: [number, number, number]; inside: number; insideBlack: number; by: number[]; insideBy: number[]; insideColour: [number, number, number]; at: [number, number, number, number] };
+393:          const g = c.getContext("2d")!; g.drawImage(img, 0, 0);
+404:            const bare = (mat: any): any => new T.MeshBasicMaterial({ map: mat.map ?? null, color: mat.color ? mat.color.clone() : 0xffffff, vertexColors: !!mat.vertexColors, side: mat.side, transparent: !!mat.transparent, opa
+415:              const flat = (mat: any): any => new T.MeshBasicMaterial({ map: up ? null : (mat.map ?? null), color: up ? 0xffffff : 0x000000, side: mat.side, transparent: !!mat.transparent, opacity: mat.opacity ?? 1, alphaTest:
+434:              const flat = (mat: any): any => new T.MeshBasicMaterial({ color: marks ? 0xffffff : up ? 0xffff00 : low ? 0x00ffff : 0xff00ff, vertexColors: !!marks, side: mat.side, toneMapped: false });
+443:              const flat = (mat: any): any => new T.MeshBasicMaterial({ map: up ? null : (mat.map ?? null), color: 0x000000, side: mat.side, transparent: !!mat.transparent, opacity: mat.opacity ?? 1, alphaTest: mat.alphaTest ?
+491:        if (!cols.length) return { teethLip: { teeth: 0, lip: 0, ratio: 0, pageRatio: 0, under: "", wide: 0, first: 0, last: 0, top: 0, crease: 0, box: [0, 0, 0, 0], lowerColumns: 0, colourRatio: 0, colourTeeth: 0, colourPx: 0
+586:        const black = ((): { lit: number; paintToo: number; paint: [number, number, number]; inside: number; insideBlack: number; by: number[]; insideBy: number[]; insideColour: [number, number, number]; at: [number, number, n
+598:          // the dark inside: the px under the dark cut that hang together (by their sides) with the px straight under the row's middle column
+774:      console.log(`[mouthpage] ${tier} eye: ${EYE === "front" ? `his face's front, ${r.eye.join(", ")}: the seat's eye turned ${r.turnDegrees} degrees about the aim onto his head's forward line, his look left on the seat's eye
+804:      console.log(`[mouthpage] ${tier} inside on ${head}, no bar (B3304 (1)): ${r.black.lit} px of the box stand at exactly 0, 0, 0 as lit; the same px with the paint alone are a mean ${r.black.paint.join(", ")} of 255, ${r.bl
+939:interface Pit { side: string; point: number; at: [number, number]; box: [number, number, number, number]; by: number[]; darkBy: number[]; darkPiece: number; leastLum: number; lumOfDarkPiece: number }
+998:          const g = c.getContext("2d")!; g.drawImage(img, 0, 0);
+1053:            const flat = (mat: any): any => new T.MeshBasicMaterial({ color: marks ? 0xffffff : up ? 0xffff00 : low ? 0x00ffff : 0xff00ff, vertexColors: !!marks, side: mat.side, toneMapped: false });
+1071:          return { side: n === 0 ? "the picture's right" : "the picture's left", point: c.point, at: [+c.x.toFixed(1), +c.y.toFixed(1)], box: [x0, y0, x1, y1], by, darkBy, darkPiece, leastLum: +least.toFixed(1), lumOfDarkPiec
+PART 3, the lines that read a code of the parts' picture:
+423:            // tongue red, gums green, hollow blue; the upper teeth yellow, the lower cyan, any other draw of his head magenta)
+430:                for (let i = 0; i < marks.count; i++) { const q = Math.round(marks.getX(i)); col.set(q === 0 ? [1, 1, 1] : q === 3 ? [1, 0, 0] : q === 4 ? [0, 1, 0] : q === 5 ? [0, 0, 1] : q === 1 ? [1, 1, 0] : [0, 1, 1], i * 
+516:            const i = (y * WW + c.x) * 4, q = (partsPic[i]! > 127 ? 4 : 0) + (partsPic[i + 1]! > 127 ? 2 : 0) + (partsPic[i + 2]! > 127 ? 1 : 0);
+520:          if (n) { const i = ((from - 1 - n) * WW + c.x) * 4; darkUnderBy[(partsPic[i]! > 127 ? 4 : 0) + (partsPic[i + 1]! > 127 ? 2 : 0) + (partsPic[i + 2]! > 127 ? 1 : 0)]!++; }
+590:          const partAt = (i: number): number => (partsPic[i]! > 127 ? 4 : 0) + (partsPic[i + 1]! > 127 ? 2 : 0) + (partsPic[i + 2]! > 127 ? 1 : 0);
+668:            const i = (y * WW + x) * 4, q = (partsPic[i]! > 127 ? 4 : 0) + (partsPic[i + 1]! > 127 ? 2 : 0) + (partsPic[i + 2]! > 127 ? 1 : 0);
+1049:              for (let i = 0; i < marks.count; i++) { const q = Math.round(marks.getX(i)); col.set(q === 0 ? [1, 1, 1] : q === 3 ? [1, 0, 0] : q === 4 ? [0, 1, 0] : q === 5 ? [0, 0, 1] : q === 1 ? [1, 1, 0] : [0, 1, 1], i * 3
+1062:        const partAt = (x: number, y: number): number => { const i = (y * a.W + x) * 4; return (parts[i]! > 127 ? 4 : 0) + (parts[i + 1]! > 127 ? 2 : 0) + (parts[i + 2]! > 127 ? 1 : 0); };
+1063:        const piece = (k: number): boolean => k === 1 || k === 2 || k === 3 || k === 4 || k === 6;
