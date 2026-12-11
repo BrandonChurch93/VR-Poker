@@ -1,0 +1,39 @@
+roads15, paper only, by B6109 (5). Written 2:04:17 AM MT Dec 11, 2026 (clock read). The second mouth's builder. Nothing made, nothing drawn for this page.
+One line for each of the 15 NOT MET lines of b6044/t79.table.txt, worst first as the table stands. Each: the road I would take next, its forecast against the bar, its cost,
+or the word none; and what bars it. Costs MEASURED tonight: a make about 10 s; a film page draw about 620 s and 146 MB of disk at its peak; a rough page draw about 100 s
+and 141 MB. My reckoner has no light and its check failed on rough (c94.out) and missed on film (c97.out): by B6109 (3) it is no ground for a margin under 2 px.
+Every forecast below is a reckoning or a guess and is said so. No line is called met.
+
+ 1 Rough hold pit, 18 px. ROAD: none. No road of mine reckons the pit, R2, R3 and R9 all met (roads2.out). BARRED: B5813, B6011.
+ 2 Film hold pits, 38 | 27. ROAD: none. No road of mine reckons B1, B2, B3 and F9 met. BARRED: ps1 closed by name; B5368; B5194.
+ 3 Far dots, film; at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw.
+   3a the near class. ROAD: none open. The one knob is edgeBack.film. BARRED: B5194; B6079 (2), the rim moves V1 to V4 closed on paper.
+   3b the slit 22. ROAD: paper only, one read by files: the gap's width at rest at the 22 places on the head's file before my fit and after it. It would turn the
+      UNKNOWN (mine or the head's) to MEASURED. FORECAST against the bar: none, it meets nothing. COST: one read, no draw, no make. Not barred by a ruling I know.
+   3c clause (b), 9 and 2. ROAD: none of mine; the head's (jawOpen's step). BARRED: B5684.
+ 4 Far dots, rough; dots 6, 1, 4, 2. ROAD: none of mine. BARRED: B6025 "No make on the dots." A graphics card's draw is yours.
+ 5 The notch, 19 against 18. ROAD: none. BARRED: closed by name; B5368.
+ 6 Rough row A, 16 columns. ROAD: none of mine; the model's (make_piece.py), the first mouth's builder's. BARRED: B5640.
+ 7 The page's rows.
+   Rough 1, 137 px: the head's 130 and the light's 7. ROAD: none of mine. BARRED: B5684; B5287.
+   Rough 10: made once (wl14), RED still. ROAD: none; the knob is on paper. BARRED: B6100 (2), B6109 (3).
+   Rough 3 and 12, green on the base: no road wanted; the trial wl14 that turned them red is closed and nothing of it is carried.
+   Rough 4, level run. ROAD: none. BARRED: closed by name; B5368; B5485 (1).
+   Rough 2, 5, 8, 9, 11: the model's. ROAD: none of mine. BARRED: B5640; B5393. Rough 7: lights.ts. BARRED: B5287.
+   Film 13: two draws, 1.07 and 1.11. ROAD: none. By the two draws no value of the one knob meets the width and keeps row 12's right end. BARRED: B6100 (2).
+   Film 7. ROAD: none while my reckoner has no light: the table's one reading (wt1) is "met by 0.048 of 0.05", at a bar's edge by B6015. BARRED: B5982.
+   Film 1, 5, 8, 9, 12: the head's or the model's. ROAD: none of mine. BARRED: B5684; B5640; B5393.
+ 8 Mouth-inside film, 0.63 on the tip against the bar 0.58; 0.55 on bcbbbe7c. ROAD: the carrying, yours to rule on b6100/carry.page.txt with the tip's 16 rows of
+   B6109 (4) beside it. FORECAST against the bar: 0.55, room 0.03, MEASURED on bcbbbe7c and no reckoning. COST: every row the carrying turns red, on that page
+   (scene.men.holds' lips row; ui.portraits 1; join.portraits 2, a guess; the bytes rows UNKNOWN). I make nothing for it.
+ 9 Seven loop edges, 6.45 mm. ROAD: none open. The knob is edgeBack.film. BARRED: B5194.
+10 The holds' lips row. ROAD: none of mine; the men's builder's record. BARRED: B2446 (4), I do not run men:holds.
+11 tests/faces.donnie-laugh-mouth throws at load. ROAD: none of mine; the faces' owner's. My words for him stand at cb8a8eb3. BARRED: B6025; the file is not mine.
+12 Mouth-tone. ROAD: none. It reads 4 of 4 on the tip and on bcbbbe7c; the 0 of 4 stood on a trial alone and my table was wrong. It stays NOT MET by name until you say.
+13 pipeline.mouth.bytes, 2 rows. ROAD: none open. The cause is the test's line 72 and the record bytes.json, both mine. FORECAST: UNKNOWN, I hold no reckoning of
+   the two rows after a new record. BARRED: B5905; B6025; B6079 (5).
+14 scene.men.holds, ui.portraits, join.portraits, men.headdrawn's head.json. ROAD: none of mine; the men's builder's. BARRED: B2446 (4); not my files.
+15 piece_before_skin.py's fault. ROAD: none further. By B6100 (4) the mended count is the count of my prints with the old count beside it; it changes no standing test.
+
+THE SUM. Roads I would take next: one, line 3b, a read by files that meets no bar. One is yours: line 8, the carrying. Every other line: none.
+No make is asked on this page. No line is taken off the list.

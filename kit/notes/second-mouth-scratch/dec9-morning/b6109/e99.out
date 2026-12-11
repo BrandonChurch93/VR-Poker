@@ -1,0 +1,15 @@
+e99, why rough 12's lit end moved 5 px on the trial wl14, from the two kept logs alone (B6109 (5)). Written 2:04:35 AM MT Dec 11, 2026 (clock read). No draw, no run.
+Logs: base /tmp/s106/page_base.rough.log; trial /tmp/l95/page_wl14.rough.log. Read by: grep -m1 -E '^\[mouthpage\] rough corners on' <log>. Goes on from b6100/e96.out.
+MEASURED by the logs' line "rough corners on", base then trial, his left at the picture's right:
+  the node's outline ends at x 257, then 261: 4 px out.
+  the row as lit (Lum over 100, green over 0.7 of red) ends at x 255, then 260: 5 px out.
+  the dark outward of that end, by three cuts: at Lum 60, 17 then 12 px; at Lum 70, 26 then 21 px; at Lum 80, 27 then 22 px. Each 5 px less.
+  the other end: the lit row's start x 135 and 135; the dark 15 and 15 px. Not moved.
+WHAT THE NUMBERS SAY, MEASURED: the dark's outer edge at his left did not move (each cut lost the 5 px the lit end gained). So the corner's dark stood still and the
+  lit row's end alone moved, 5 px. On the base the outline's last 2 columns are not lit (255 against 257); on the trial its last 1 column is not lit (260 against 261).
+A READING, no proof: the 1 px over the outline's 4 is one end column that passes Lum 100 on the trial and not on the base. On film the same end reads so by files
+  (b6100/c98.out): the end tooth covers the row's last column in part, and how much of it is covered turns with where the end falls inside a px. If rough's end
+  does the same, a move of the end by a part of a px can light or darken one whole column, and no reckoner of mine that counts whole columns of the outline sees it.
+UNKNOWN: whether that is the cause on rough (no file read of rough's end column is made here); which lamp or shade lights the end; the Lum of the two end columns
+  on either draw (the logs print no column's Lum).
+WHAT IT MEANS FOR A FORECAST, by B6109 (3): at a lit row's end the room is to be said in px, and room of 1 px is none.
