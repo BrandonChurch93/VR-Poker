@@ -1,0 +1,63 @@
+bars PAPER, by B6155 (2) to (5). Written 4:17:23 AM MT Dec 11 (clock read). ON PAPER ONLY: no test file changed, nothing made, nothing drawn.
+Numbers marked MEASURED are from prints on file (b6148/q2ends.out, a16.out; b6109/t16.cmp.out; b6138/q1bar.out). Every forecast is a RECKONING and says so.
+
+FIRST, YOUR READING OF MY PRINT
+ 1 The left: as my print has it. The copy reads 0.912 to 0.978 by five rules, all over the old 0.84.
+ 2 The right: 0.693 to 0.710 is FOUR of my five rules (P 0.700, C60 0.693, C95 0.710, Z 0.709). The fifth, rule X, reads 0.747. By five rules the
+   copy's right is 0.693 to 0.748. Your ground in (2) is the left, so I do not take this as a misread that stops the paper; but it changes what
+   bcbbbe7c's right reads under the wording, so both are set out below and the choice is yours. If you hold it a misread, read no further.
+ 3 Two things my print already said, so that "the same rule and the same eye" is plain:
+   the old bars are read by the page from his face's FRONT by its outline; the copy is a picture from the SEAT and holds no outline. Like against like
+   means the row reads from the seat's eye by colour rules. No picture of the copy from the front is held.
+   the old 0.84 was itself a reader's number on the copy (ka7: Lum 133 over 158). My five rules do not give it; by what rule he read it is UNKNOWN.
+
+THE WORDING, two lines. From the seat's eye (1600 x 900 at 26.3 degrees, the page's cut), at the laugh's peak, the mean Lum of an end band of his upper
+row (a sixth of its columns) over the mean Lum of its middle third, by each of the five colour rules of q2ends (P the page's own, C60, C95, X, Z),
+the rule's own px:
+ LEFT:  reads no less than 0.910 and no more than 0.980. The copy's 0.912 to 0.978 by the five rules, 0.002 either side.
+ RIGHT: reads no less than 0.691 and no more than 0.750. The copy's 0.693 to 0.748 by the five rules, 0.002 either side.
+ The tolerance 0.002 and its source: the most that the two ways of counting a column (the whole column; the rule's own px) differ anywhere in q2ends'
+ table (the tip's right by C95, 0.894 and 0.896; on the copy 0.001 at most). It is the print's only measure of the count's own play.
+ The range is the copy alone, by every rule the print holds. No film's number went into either.
+
+TWO CHOICES IN IT THAT ARE YOURS, each with what it turns (F1 is bcbbbe7c as it stands, MEASURED):
+ a) the right by five rules (as worded) or by the four you named (0.691 to 0.712):
+    five: F1's five readings 0.712 to 0.748 all stand inside; the least room is 0.002 (C95, 0.748). AT THE EDGE; I do not call it MET (B6015).
+    four: F1 reads inside by C60 alone (0.712, on the edge); over by 0.002 (Z), 0.018 (X), 0.029 (P), 0.036 (C95). RED.
+ b) every one of the five rules inside (as worded), or the page's own rule P alone: for F1 it changes no colour; P's room at the right is 0.009.
+ A third wording I looked at and do not offer: rule by rule within a tolerance of the copy's by the same rule. My print holds no tolerance for that
+ but half the copy's own spread across rules (0.033 left, 0.028 right), which is the range said twice.
+
+WHAT THE WORDING WOULD TOUCH (nothing changes before your answer): my own test tests/world.donnie.mouthpage.test.ts, film row 3: its eye (the seat's
+picture, which the page already draws beside), its rule (five colour rules for one outline) and its bars (a floor and a ceiling for a ceiling).
+The old front reading can stay printed with no bar. Rough's row 3 is not read from the seat by me: UNKNOWN; my sheet's row 5 holds the cells.
+
+FORECAST, film rows, three films. F1 bcbbbe7c as it stands. F2 the key's left stops lighter (pairs 0.93 and 0.78 to 0.97 and 0.87), right as it
+stands. F3 the key off at the left alone, right as it stands. Rows not named do not turn (the key moves no point): 2, 4, 10, 11, 14, 16 green;
+5, 7, 8, 9, 15 RED.
+ row                         F1 (MEASURED)                 F2 (RECKONING)                        F3 (RECKONING)
+ 3 left, as worded           0.845 to 0.873: RED,          between F1's and the tip's; by a16    about the tip's 0.946 to 0.952:
+                             0.037 to 0.065 under          about 0.90 to 0.95 by rule P:         inside, room 0.028 and 0.036.
+                                                           ON THE LOW EDGE, not forecast.        Forecast green.
+ 3 right, as worded          0.712 to 0.748: inside,       as F1                                 as F1
+                             room 0.002. AT THE EDGE.
+ 6 left (at most 0.78)       0.736 green                   between 0.736 and 0.905. Forecast RED about the tip's 0.905. Forecast RED
+ 6 right (at most 0.75)      0.614 green                   as F1                                 as F1
+ 12 left (the ends as lit)   0.673 RED                     RED, further                          RED, further (the tip's 0.913)
+ 13                          0.076, 0.096, row 0.828 RED   RED (130 or 131 columns lit)          RED (131 or 132: about 0.830)
+ 1                           33 px RED                     RED, count not forecast               RED, count not forecast
+ in all, of 16               9 failed (row 3 turns RED)    9 or 10 failed (6 RED; 3 not known)   9 failed (6 RED; 3 green at the edge)
+ By the old wording F1 is 8 failed, 8 passed (MEASURED). The tip's film stands in for "no key"; it is another head's film (a13, a16 C1).
+
+WHICH I WOULD MAKE FIRST: F3, the key off at the left alone. Why:
+ - it is the only one whose row 3 forecast stands off the bar's edges. F2's sits on the low edge, where a16 cannot tell the key from the scatter.
+ - it measures, on bcbbbe7c's own film, what the tip has stood in for. After it a stop shape is set from two measured ends, not from a reckoning.
+ - one thing changed and named: the left stops out of a copy of the fit in /tmp.
+ What it costs: by forecast it turns row 6's left red (about 0.905 against at most 0.78). So by B6089 (5) it is on paper until you say.
+ Row 6 and the new left line pull against each other on any plain lightening: row 6 asks the last 5 columns to fall to 0.78 of the light 20 px in,
+ the left line asks the whole band to stand at 0.91 or more of the middle. A fall held to the last few columns may meet both. Not forecast today;
+ it is the make I would set after F3's measure, on paper first.
+ Its disk low: a make about 10 s and 8 MB; one film page draw about 620 s and 146 MB at its peak (MEASURED tonight, roads15, c101); one seat still
+ about 2 MB. From 3,340 MB now: a low of about 3,185 MB, over the floor of 3,000; the start over the wrappers' 3,200.
+
+MADE: none. The key-off trial of both ends (nk1) stays on paper by B6155 (5).
