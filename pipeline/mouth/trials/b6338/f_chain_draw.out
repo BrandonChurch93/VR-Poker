@@ -1,0 +1,17 @@
+11:00:42 AM before the ONE draw of B6338 (5), read F: root 763 MB (780816 KB), /dev/shm 2487 MB, load 0.47, memory 5287 MB
+the clone: HEAD 0743e0b4; its own heads: rough b59581fc60e6c303, film a461f884fc73ff3e
+the tip's voice json paths: 1270
+the draw: exit 0, 827 s
+== film_tip: film, the tip's own head a461f884; 827 s; cells 6
+  the take: {"sha256":"b312dc88e6f86cb3a32e7670fe41033b349c9210cfb8d0405aebb3dd211bdd55","ticks":1200,"loaded":{"preset":"night.first","seed":1987,"ticks":1200,"frames":601}}; frame {"index":124,"tick":248}
+  at the frame: {"infoPreset":"night.first","worldPreset":"night.first","tier":"film","sceneTier":"film","assets":"film","worldTick":248,"action":"laugh","variant":2,"actionSince":204,"actionUntil":300,"lineId":"F1.03"}; at the end: {"infoPreset":"night.first","worldTick":248,"action":"laugh","actionSince":204,"lineId":"F1.03"}
+  the head and the paint: {"mesh":"head","skinned":false,"shapes":70,"points":26221,"paint":{"partsFrom":"the page's own attribute _part","pointsOfPart2":804,"trianglesOfTheHead":49288,"trianglesPainted":1452,"material":"a MeshBasicMaterial of the page's own three, colour 0x00ff00, no light, not tone mapped","polygonOffset":"set at each still: 0, 0 or -1, -1","depthTest":true,"headMaterial":"MeshStandardMaterial"}}
+  the aim [0.0466,1.1657,-0.7011]; the head's scale in the room 1.55; the head's forward {"vector":[0.0002,0.0349,0.9994],"turnDegrees":0.01,"pitchDegrees":2}; the line from the mouth to the eye {"vector":[-0.0291,0.0526,0.9982],"turnDegrees":-1.67,"pitchDegrees":3.02,"metres":1.602}; the angle between 1.96; the head's turn from the line 1.68, pitch -1.02
+  checks: {"headGiven":["/assets/men/sal-head.film.glb 200 5451236 B a461f884"],"headIsTheNamed":true,"otherWeightsTheSameInEveryCell":true,"lowerRowReadsTheHold":true,"paintLeftTheWeights":true,"soundAsks":38,"soundWithTheTipsBytes":38}
+  the eyes: [["c1_draws_close",[0,1.25,0.898]],["c2_draws_seat",[0,1.25,0.898]],["c3_seat",[0,1.2,0.9]],["c4_seat_r20",[0.1999,1.2,0.9058]],["c5_seat_l20",[-0.1999,1.2,0.8942]],["c8_draws_close_w1",[0,1.25,0.898]]]; the seat's right [0.9996,0,0.0291]
+  sound asks not answered with the tip's bytes: []; from shared memory 8
+  the page's notes (0): []
+the print: /dev/shm/mi/b6338f/draw/print.json
+files: 16, png 12, 20 MB
+the clone after: status [?? pipeline/mouth/proofb29.mjs ]; its heads: rough b59581fc60e6c303, film a461f884fc73ff3e
+11:14:30 AM after the draw: root 763 MB (780892 KB), /dev/shm 2467 MB

@@ -1,0 +1,8 @@
+c1_draws_close | the draws' eye, close 13.313 degrees, weight 0 | differ 1 (in the picture's crop 1) | pass the rule 0 (columns 0, tallest 0) | moved toward green 1 | box of those that differ (467, 508, 467, 508)
+      (467, 508) plain (99, 48, 33) painted (82, 73, 16) least -9 | the plain px over its 8 neighbours' median luma by 24.0 | passes False
+c2_draws_seat | the draws' eye, 70 degrees, weight 0 | differ 0 (in the picture's crop 0) | pass the rule 0 (columns 0, tallest 0) | moved toward green 0 | box of those that differ None
+c3_seat | the seat's eye (0, 1.20, 0.90), 70 degrees, weight 0 | differ 0 (in the picture's crop 0) | pass the rule 0 (columns 0, tallest 0) | moved toward green 0 | box of those that differ None
+c4_seat_r20 | the seat's eye 0.20 m to the right, 70 degrees, weight 0 | differ 0 (in the picture's crop 0) | pass the rule 0 (columns 0, tallest 0) | moved toward green 0 | box of those that differ None
+c5_seat_l20 | the seat's eye 0.20 m to the left, 70 degrees, weight 0 | differ 0 (in the picture's crop 0) | pass the rule 0 (columns 0, tallest 0) | moved toward green 0 | box of those that differ None
+c8_draws_close_w1 | the draws' eye, close 13.313 degrees, weight 1 (the tool's control) | differ 3229 (in the picture's crop 3181) | pass the rule 2807 (columns 242, tallest 20) | moved toward green 3229 | box of those that differ (427, 496, 670, 530)
+the picture: /dev/shm/mi/b6338f/b6338f_sheet.png, 3160 x 2400

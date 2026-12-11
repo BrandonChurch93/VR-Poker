@@ -1,0 +1,571 @@
+{
+ "asked": {
+  "preset": "night.first",
+  "line": "F1.03",
+  "frame": 124,
+  "seed": 1987,
+  "width": 1080,
+  "height": 1080,
+  "eye": [
+   0,
+   1.25,
+   0.898
+  ],
+  "lowerRowMiddleInTheHeadsFrame": [
+   0.00103,
+   -0.09362,
+   0.01467
+  ],
+  "closeFovDegrees": 13.313,
+  "weights": [
+   0,
+   1
+  ],
+  "seatEye": [
+   0,
+   1.2,
+   0.9
+  ],
+  "offsets": [
+   "0, 0"
+  ]
+ },
+ "pages": {
+  "film_tip": {
+   "label": "film, the tip's own head a461f884",
+   "tier": "film",
+   "cells": [
+    {
+     "key": "c1_draws_close",
+     "weight": 0,
+     "view": "close",
+     "what": "the draws' eye, close 13.313 degrees, weight 0",
+     "eye": [
+      0,
+      1.25,
+      0.898
+     ],
+     "fovDegrees": 13.313,
+     "plain": "/dev/shm/mi/b6338f/draw/c1_draws_close.png",
+     "plainSha256": "d47be4b715c23e14635888c3ffc8c9247d5ef727f7158fbcf7c29654373fc8bd",
+     "paint": "/dev/shm/mi/b6338f/draw/c1_draws_close.paint00.png",
+     "paintSha256": "8284c71c0f2e229be14c5cc29c55896e18e67e4bf81021220da3ce97ce485494",
+     "weightsAfterThePlain": {
+      "eyeBlinkLeft": 0.0381,
+      "eyeLookDownLeft": 0.0847,
+      "eyeLookInLeft": 0.4767,
+      "eyeBlinkRight": 0.0402,
+      "eyeLookDownRight": 0.0847,
+      "eyeLookOutRight": 0.3088,
+      "jawOpen": 0.2168,
+      "mouthSmileLeft": 0.78,
+      "mouthSmileRight": 0.78,
+      "mouthFrownLeft": 0.4,
+      "mouthFrownRight": 0.4,
+      "mouthShrugLower": 0.6,
+      "mouthLowerDownLeft": 0.2168,
+      "mouthLowerDownRight": 0.2464,
+      "mouthUpperUpLeft": 0.4928,
+      "mouthUpperUpRight": 0.4928,
+      "browInnerUp": 0.12,
+      "browOuterUpLeft": 0.52,
+      "browOuterUpRight": 0.11,
+      "cheekSquintLeft": 0.6,
+      "cheekSquintRight": 0.6,
+      "noseSneerLeft": 0.14,
+      "noseSneerRight": 0.14,
+      "sal_cigarClench": 1,
+      "sal_laughUpperLip": 0.9949
+     },
+     "weightsAfterThePaintTheSame": true
+    },
+    {
+     "key": "c2_draws_seat",
+     "weight": 0,
+     "view": "seat",
+     "what": "the draws' eye, 70 degrees, weight 0",
+     "eye": [
+      0,
+      1.25,
+      0.898
+     ],
+     "fovDegrees": 70,
+     "plain": "/dev/shm/mi/b6338f/draw/c2_draws_seat.png",
+     "plainSha256": "b2d92cf3d5500d0db907ddd67af1a9370b9236cdd9d94c0f194f6e31662c21e2",
+     "paint": "/dev/shm/mi/b6338f/draw/c2_draws_seat.paint00.png",
+     "paintSha256": "b2d92cf3d5500d0db907ddd67af1a9370b9236cdd9d94c0f194f6e31662c21e2",
+     "weightsAfterThePlain": {
+      "eyeBlinkLeft": 0.0381,
+      "eyeLookDownLeft": 0.0847,
+      "eyeLookInLeft": 0.4767,
+      "eyeBlinkRight": 0.0402,
+      "eyeLookDownRight": 0.0847,
+      "eyeLookOutRight": 0.3088,
+      "jawOpen": 0.2168,
+      "mouthSmileLeft": 0.78,
+      "mouthSmileRight": 0.78,
+      "mouthFrownLeft": 0.4,
+      "mouthFrownRight": 0.4,
+      "mouthShrugLower": 0.6,
+      "mouthLowerDownLeft": 0.2168,
+      "mouthLowerDownRight": 0.2464,
+      "mouthUpperUpLeft": 0.4928,
+      "mouthUpperUpRight": 0.4928,
+      "browInnerUp": 0.12,
+      "browOuterUpLeft": 0.52,
+      "browOuterUpRight": 0.11,
+      "cheekSquintLeft": 0.6,
+      "cheekSquintRight": 0.6,
+      "noseSneerLeft": 0.14,
+      "noseSneerRight": 0.14,
+      "sal_cigarClench": 1,
+      "sal_laughUpperLip": 0.9949
+     },
+     "weightsAfterThePaintTheSame": true
+    },
+    {
+     "key": "c3_seat",
+     "weight": 0,
+     "view": "seat",
+     "what": "the seat's eye (0, 1.20, 0.90), 70 degrees, weight 0",
+     "eye": [
+      0,
+      1.2,
+      0.9
+     ],
+     "fovDegrees": 70,
+     "plain": "/dev/shm/mi/b6338f/draw/c3_seat.png",
+     "plainSha256": "7ed40e6b2399ce8ce10471cd59c4fea430ee2cd90faeb68c25948c768019e5bc",
+     "paint": "/dev/shm/mi/b6338f/draw/c3_seat.paint00.png",
+     "paintSha256": "7ed40e6b2399ce8ce10471cd59c4fea430ee2cd90faeb68c25948c768019e5bc",
+     "weightsAfterThePlain": {
+      "eyeBlinkLeft": 0.0381,
+      "eyeLookDownLeft": 0.0847,
+      "eyeLookInLeft": 0.4767,
+      "eyeBlinkRight": 0.0402,
+      "eyeLookDownRight": 0.0847,
+      "eyeLookOutRight": 0.3088,
+      "jawOpen": 0.2168,
+      "mouthSmileLeft": 0.78,
+      "mouthSmileRight": 0.78,
+      "mouthFrownLeft": 0.4,
+      "mouthFrownRight": 0.4,
+      "mouthShrugLower": 0.6,
+      "mouthLowerDownLeft": 0.2168,
+      "mouthLowerDownRight": 0.2464,
+      "mouthUpperUpLeft": 0.4928,
+      "mouthUpperUpRight": 0.4928,
+      "browInnerUp": 0.12,
+      "browOuterUpLeft": 0.52,
+      "browOuterUpRight": 0.11,
+      "cheekSquintLeft": 0.6,
+      "cheekSquintRight": 0.6,
+      "noseSneerLeft": 0.14,
+      "noseSneerRight": 0.14,
+      "sal_cigarClench": 1,
+      "sal_laughUpperLip": 0.9949
+     },
+     "weightsAfterThePaintTheSame": true
+    },
+    {
+     "key": "c4_seat_r20",
+     "weight": 0,
+     "view": "seat",
+     "what": "the seat's eye 0.20 m to the right, 70 degrees, weight 0",
+     "eye": [
+      0.1999,
+      1.2,
+      0.9058
+     ],
+     "fovDegrees": 70,
+     "plain": "/dev/shm/mi/b6338f/draw/c4_seat_r20.png",
+     "plainSha256": "ddef4b7ec32c3a313c2a61cf4470b1fc340ef735d01a2366806a3b52b8f30934",
+     "paint": "/dev/shm/mi/b6338f/draw/c4_seat_r20.paint00.png",
+     "paintSha256": "ddef4b7ec32c3a313c2a61cf4470b1fc340ef735d01a2366806a3b52b8f30934",
+     "weightsAfterThePlain": {
+      "eyeBlinkLeft": 0.0381,
+      "eyeLookDownLeft": 0.0847,
+      "eyeLookInLeft": 0.4767,
+      "eyeBlinkRight": 0.0402,
+      "eyeLookDownRight": 0.0847,
+      "eyeLookOutRight": 0.3088,
+      "jawOpen": 0.2168,
+      "mouthSmileLeft": 0.78,
+      "mouthSmileRight": 0.78,
+      "mouthFrownLeft": 0.4,
+      "mouthFrownRight": 0.4,
+      "mouthShrugLower": 0.6,
+      "mouthLowerDownLeft": 0.2168,
+      "mouthLowerDownRight": 0.2464,
+      "mouthUpperUpLeft": 0.4928,
+      "mouthUpperUpRight": 0.4928,
+      "browInnerUp": 0.12,
+      "browOuterUpLeft": 0.52,
+      "browOuterUpRight": 0.11,
+      "cheekSquintLeft": 0.6,
+      "cheekSquintRight": 0.6,
+      "noseSneerLeft": 0.14,
+      "noseSneerRight": 0.14,
+      "sal_cigarClench": 1,
+      "sal_laughUpperLip": 0.9949
+     },
+     "weightsAfterThePaintTheSame": true
+    },
+    {
+     "key": "c5_seat_l20",
+     "weight": 0,
+     "view": "seat",
+     "what": "the seat's eye 0.20 m to the left, 70 degrees, weight 0",
+     "eye": [
+      -0.1999,
+      1.2,
+      0.8942
+     ],
+     "fovDegrees": 70,
+     "plain": "/dev/shm/mi/b6338f/draw/c5_seat_l20.png",
+     "plainSha256": "52189f07b5ff2aa68a09756d52fb349afa3bd74f8831fa41d2779b82f6534edd",
+     "paint": "/dev/shm/mi/b6338f/draw/c5_seat_l20.paint00.png",
+     "paintSha256": "52189f07b5ff2aa68a09756d52fb349afa3bd74f8831fa41d2779b82f6534edd",
+     "weightsAfterThePlain": {
+      "eyeBlinkLeft": 0.0381,
+      "eyeLookDownLeft": 0.0847,
+      "eyeLookInLeft": 0.4767,
+      "eyeBlinkRight": 0.0402,
+      "eyeLookDownRight": 0.0847,
+      "eyeLookOutRight": 0.3088,
+      "jawOpen": 0.2168,
+      "mouthSmileLeft": 0.78,
+      "mouthSmileRight": 0.78,
+      "mouthFrownLeft": 0.4,
+      "mouthFrownRight": 0.4,
+      "mouthShrugLower": 0.6,
+      "mouthLowerDownLeft": 0.2168,
+      "mouthLowerDownRight": 0.2464,
+      "mouthUpperUpLeft": 0.4928,
+      "mouthUpperUpRight": 0.4928,
+      "browInnerUp": 0.12,
+      "browOuterUpLeft": 0.52,
+      "browOuterUpRight": 0.11,
+      "cheekSquintLeft": 0.6,
+      "cheekSquintRight": 0.6,
+      "noseSneerLeft": 0.14,
+      "noseSneerRight": 0.14,
+      "sal_cigarClench": 1,
+      "sal_laughUpperLip": 0.9949
+     },
+     "weightsAfterThePaintTheSame": true
+    },
+    {
+     "key": "c8_draws_close_w1",
+     "weight": 1,
+     "view": "close",
+     "what": "the draws' eye, close 13.313 degrees, weight 1 (the tool's control)",
+     "eye": [
+      0,
+      1.25,
+      0.898
+     ],
+     "fovDegrees": 13.313,
+     "plain": "/dev/shm/mi/b6338f/draw/c8_draws_close_w1.png",
+     "plainSha256": "6af6aa3749c2186c5e3678d83721c913e8c6991d1dcffb30ddf3643f63269e24",
+     "paint": "/dev/shm/mi/b6338f/draw/c8_draws_close_w1.paint00.png",
+     "paintSha256": "1b7caceea091fb9c7c81e79e4cb508360a9cc50e78673ebc02bd264c57892ab8",
+     "weightsAfterThePlain": {
+      "eyeBlinkLeft": 0.0381,
+      "eyeLookDownLeft": 0.0847,
+      "eyeLookInLeft": 0.4767,
+      "eyeBlinkRight": 0.0402,
+      "eyeLookDownRight": 0.0847,
+      "eyeLookOutRight": 0.3088,
+      "jawOpen": 0.2168,
+      "mouthSmileLeft": 0.78,
+      "mouthSmileRight": 0.78,
+      "mouthFrownLeft": 0.4,
+      "mouthFrownRight": 0.4,
+      "mouthShrugLower": 0.6,
+      "mouthLowerDownLeft": 0.2168,
+      "mouthLowerDownRight": 0.2464,
+      "mouthUpperUpLeft": 0.4928,
+      "mouthUpperUpRight": 0.4928,
+      "browInnerUp": 0.12,
+      "browOuterUpLeft": 0.52,
+      "browOuterUpRight": 0.11,
+      "cheekSquintLeft": 0.6,
+      "cheekSquintRight": 0.6,
+      "noseSneerLeft": 0.14,
+      "noseSneerRight": 0.14,
+      "sal_cigarClench": 1,
+      "sal_laughUpperLip": 0.9949,
+      "sal_laughLowerRow": 1
+     },
+     "weightsAfterThePaintTheSame": true
+    }
+   ],
+   "take": {
+    "sha256": "b312dc88e6f86cb3a32e7670fe41033b349c9210cfb8d0405aebb3dd211bdd55",
+    "ticks": 1200,
+    "loaded": {
+     "preset": "night.first",
+     "seed": 1987,
+     "ticks": 1200,
+     "frames": 601
+    }
+   },
+   "frame": {
+    "index": 124,
+    "tick": 248
+   },
+   "at": {
+    "infoPreset": "night.first",
+    "worldPreset": "night.first",
+    "tier": "film",
+    "sceneTier": "film",
+    "assets": "film",
+    "worldTick": 248,
+    "action": "laugh",
+    "variant": 2,
+    "actionSince": 204,
+    "actionUntil": 300,
+    "lineId": "F1.03"
+   },
+   "setup": {
+    "mesh": "head",
+    "headMeshesUnderTheMount": 1,
+    "skinned": false,
+    "shapes": 70,
+    "points": 26221,
+    "lowerRowShapeIndex": 69,
+    "paint": {
+     "partsFrom": "the page's own attribute _part",
+     "pointsOfPart2": 804,
+     "trianglesOfTheHead": 49288,
+     "trianglesPainted": 1452,
+     "material": "a MeshBasicMaterial of the page's own three, colour 0x00ff00, no light, not tone mapped",
+     "polygonOffset": "set at each still: 0, 0 or -1, -1",
+     "depthTest": true,
+     "headMaterial": "MeshStandardMaterial"
+    },
+    "aim": [
+     0.0466,
+     1.1657,
+     -0.7011
+    ],
+    "headScaleInTheRoom": 1.55,
+    "headForward": {
+     "vector": [
+      0.0002,
+      0.0349,
+      0.9994
+     ],
+     "turnDegrees": 0.01,
+     "pitchDegrees": 2
+    },
+    "headUp": [
+     0.1187,
+     0.9923,
+     -0.0347
+    ],
+    "lineFromTheMouthToTheEye": {
+     "vector": [
+      -0.0291,
+      0.0526,
+      0.9982
+     ],
+     "turnDegrees": -1.67,
+     "pitchDegrees": 3.02,
+     "metres": 1.602
+    },
+    "angleBetweenTheHeadsForwardAndTheLineDegrees": 1.96,
+    "turnOfTheHeadFromTheLineDegrees": 1.68,
+    "pitchOfTheHeadFromTheLineDegrees": -1.02
+   },
+   "seatRight": [
+    0.9996,
+    0,
+    0.0291
+   ],
+   "atTheEnd": {
+    "infoPreset": "night.first",
+    "worldTick": 248,
+    "action": "laugh",
+    "actionSince": 204,
+    "lineId": "F1.03"
+   },
+   "heads": [
+    {
+     "path": "/assets/men/sal-head.film.glb",
+     "status": 200,
+     "bytes": 5451236,
+     "sha256": "a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351"
+    }
+   ],
+   "sound": [
+    {
+     "path": "/audio/opus/voice/B2.r01.json",
+     "answered": "the tip's bytes, from the root clone's file"
+    },
+    {
+     "path": "/audio/opus/voice/D1.r01.json",
+     "answered": "the tip's bytes, from the root clone's file"
+    },
+    {
+     "path": "/audio/opus/voice/D1.r03.json",
+     "answered": "the tip's bytes, from the root clone's file"
+    },
+    {
+     "path": "/audio/opus/voice/D2.r02.json",
+     "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+    },
+    {
+     "path": "/audio/opus/voice/D2.106.json",
+     "answered": "the tip's bytes, from the root clone's file"
+    },
+    {
+     "path": "/audio/opus/voice/F1.01.json",
+     "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+    },
+    {
+     "path": "/audio/opus/voice/F1.02.json",
+     "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+    },
+    {
+     "path": "/audio/opus/voice/F1.05.json",
+     "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+    },
+    {
+     "path": "/audio/opus/voice/F1.03.json",
+     "answered": "the tip's bytes, from the root clone's file"
+    },
+    {
+     "path": "/audio/opus/voice/F1.04.json",
+     "answered": "the tip's bytes, from the root clone's file"
+    },
+    {
+     "path": "/audio/opus/voice/F1.06.json",
+     "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+    },
+    {
+     "path": "/audio/opus/voice/F1.08.json",
+     "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+    },
+    {
+     "path": "/audio/opus/voice/F1.16.json",
+     "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+    },
+    {
+     "path": "/audio/opus/voice/G5.r01.json",
+     "answered": "the tip's bytes, from the root clone's file"
+    },
+    {
+     "path": "/audio/opus/voice/C8.r01.json",
+     "answered": "the tip's bytes, from the root clone's file"
+    },
+    {
+     "path": "/audio/opus/voice/C6.21.json",
+     "answered": "the tip's bytes, from the root clone's file"
+    },
+    {
+     "path": "/audio/opus/voice/D2.r01.json",
+     "answered": "the tip's bytes, from the root clone's file"
+    },
+    {
+     "path": "/audio/opus/voice/D2.r04.json",
+     "answered": "the tip's bytes, from the root clone's file"
+    },
+    {
+     "path": "/audio/opus/voice/F1.18.json",
+     "answered": "the tip's bytes, from the root clone's file"
+    },
+    {
+     "path": "/audio/opus/voice/F1.19.json",
+     "answered": "the tip's bytes, from the root clone's file"
+    },
+    {
+     "path": "/audio/opus/voice/F1.20.json",
+     "answered": "the tip's bytes, from the root clone's file"
+    },
+    {
+     "path": "/audio/opus/voice/F1.22.json",
+     "answered": "the tip's bytes, from the root clone's file"
+    },
+    {
+     "path": "/audio/opus/voice/F1.23.json",
+     "answered": "the tip's bytes, from the root clone's file"
+    },
+    {
+     "path": "/audio/opus/voice/F1.24.json",
+     "answered": "the tip's bytes, from the root clone's file"
+    },
+    {
+     "path": "/audio/opus/voice/F1.25.json",
+     "answered": "the tip's bytes, from the root clone's file"
+    },
+    {
+     "path": "/audio/opus/voice/F1.26.json",
+     "answered": "the tip's bytes, from the root clone's file"
+    },
+    {
+     "path": "/audio/opus/voice/F1.27.json",
+     "answered": "the tip's bytes, from the root clone's file"
+    },
+    {
+     "path": "/audio/opus/voice/F1.29.json",
+     "answered": "the tip's bytes, from the root clone's file"
+    },
+    {
+     "path": "/audio/opus/voice/G5.r02.json",
+     "answered": "the tip's bytes, from the root clone's file"
+    },
+    {
+     "path": "/audio/opus/voice/B6.r01.json",
+     "answered": "the tip's bytes, from the root clone's file"
+    },
+    {
+     "path": "/audio/opus/voice/C10.r01.json",
+     "answered": "the tip's bytes, from the root clone's file"
+    },
+    {
+     "path": "/audio/opus/voice/D1.r02.json",
+     "answered": "the tip's bytes, from the root clone's file"
+    },
+    {
+     "path": "/audio/opus/voice/F1.31.json",
+     "answered": "the tip's bytes, from the root clone's file"
+    },
+    {
+     "path": "/audio/opus/voice/F1.32.json",
+     "answered": "the tip's bytes, from the root clone's file"
+    },
+    {
+     "path": "/audio/opus/voice/F1.34.json",
+     "answered": "the tip's bytes, from the root clone's file"
+    },
+    {
+     "path": "/audio/opus/voice/F1.35.json",
+     "answered": "the tip's bytes, from the root clone's file"
+    },
+    {
+     "path": "/audio/opus/voice/F1.33.json",
+     "answered": "the tip's bytes, from the root clone's file"
+    },
+    {
+     "path": "/audio/opus/voice/F1.45.json",
+     "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+    }
+   ],
+   "notes": [],
+   "seconds": 827,
+   "checks": {
+    "headGiven": [
+     "/assets/men/sal-head.film.glb 200 5451236 B a461f884"
+    ],
+    "headIsTheNamed": true,
+    "otherWeightsTheSameInEveryCell": true,
+    "lowerRowReadsTheHold": true,
+    "paintLeftTheWeights": true,
+    "soundAsks": 38,
+    "soundWithTheTipsBytes": 38
+   }
+  }
+ }
+}
