@@ -31,8 +31,10 @@ STATED by rough_fold_swap.px.print.txt (the page's own mesh and camera).
    seat_speak_t14: the window x 636..647 y 371..380, px that differ outside it 0 | px that differ 5 | beside the four with no move: 1 (in the four 6 px, of them differ 4) | the least over the moves: 0, reached at 76 of 1,681 moves, dx +0.10..+0.80, dy -0.50..-0.05; the nearest of them to no move: dx +0.15, dy -0.05 (in the four 5 px, of them differ 5)
    ALL SIX STILLS TOGETHER: moves at which the count beside the four is the least on every still at once: 0
    the sum over the six stills of the px beside the four: with no move 49 (15, 14, 13, 4, 2, 1); the least 22, at 1 moves, the nearest to no move dx -0.55, dy -0.35, where the six read 5, 7, 4, 1, 4, 1; A9 (c)'s set at the close rest there: 1
-   In words, by those lines: with the four points moved up by about a third of a px the px beside the four fall on the close stills (15 to 3, 14 to
-   6, 13 to 4) and A9 (c)'s 10 fall to 0; no one move is the least on all six stills. WHY the printed px stand lower than the stills have the
+   In words, by those lines (SECOND FORM of this sentence, 6:23 PM: the first left out the move to the left and that each still has its own move):
+   on the close stills the px beside the four fall, each still at its own nearest move, 15 to 3 at dx -0.20, dy -0.35; 14 to 6 at dx -0.05,
+   dy -0.35; 13 to 4 at dx -0.40, dy -0.30 (dy under 0 is up, dx under 0 is left), and A9 (c)'s 10 fall to 0 at the first of them; from the seat
+   4 to 1, 2 to 0, 1 to 0, the laugh's at dy over 0. No one move is the least on all six stills. WHY the printed px stand lower than the stills have the
    triangles is UNKNOWN. Read in the tree's files and the kept page log, with no draw: the print's px rule and my tool's agree (px i covers i to
    i + 1); the sampler shifts nothing at one sample a px (src/core/sampler.ts); src/world/materials.ts moves no point in the vertex program; the
    kept weights.jsonl of that page run has the still's own tick and camera and a mesh that is not skinned. Not read: whether the page drew again
