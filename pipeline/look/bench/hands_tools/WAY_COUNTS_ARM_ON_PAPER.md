@@ -84,3 +84,10 @@ miss dice.0 before the hold; I cannot say, so the row is as wide as it can be.
 ## What a trial of this paper would NOT settle
 The arm through the glass at the grasp (miss 1); the discard's put (miss 3); the film tier; a hand that does
 not start from rest; a night with an earlier order lying at place 1 (ONE SEED IS ONE SEED); a tracked hand.
+
+## Under this paper, by the lead's B6508 (2), 2:33 PM MT Dec 11
+The read of 2:18 PM (ARM_WIDTHS_READ.md, sleeve_line/armwide.ad2d9f1e.txt; 100 starts, 17,230 ticks): this
+paper's widths as written catch the cloth's 6,273 ticks, 0 missed, and say too much on 2,852 ticks in 60 starts;
+the ring's own widths catch 6,273, 0 missed, and say too much on 1,245 ticks in 43 starts, 1,206 of them dice.0
+at the standing grasp; a ball at the hem's end over-says dice.1; one width of 34 mm misses 6. The widths above
+stay as written.
