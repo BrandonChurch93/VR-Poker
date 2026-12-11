@@ -4161,3 +4161,21 @@ temples' 8; 8 of the 28 and 4 of the 8 have under half of their move along the l
 - UNKNOWN: why 10 points move back where most of his far points pull out; whether the holds (0.75) or the sharing of a
   place bring it. Not read here.
 A count, not a measurement of a file. No file written; nothing built; the ONE build unspent; no bar moved.
+
+## 5:41 PM MT, Dec 10: words pushed BEFORE the count: QH4 without the 7 points, against the five bars (job 1165)
+
+Job 1163 listed 7 moved points that take more px from his file than toward it in all four seat reads: 2550, 2578, 3894,
+3905, 4124, 4179, 4222. The count: QH4's own moves (as a float32 file holds them, record `qh4/hairline_qh4_float32.json`)
+with the moves of those 7 points, and of the points that share their places, set to 0; no move made anew. Counted against
+the five bars of 4:12 AM AS THEY STAND:
+1. his seen points over 3 mm from our triangles 0; over 2 mm at most 1,231; greatest at most 3.00 mm;
+2. triangles turned over 0, newly against their points' normals 0, of area 0: 0; places split 0;
+3. points outside the box 0; greatest move at most 1.50 mm;
+4. the seat's cells at 26.3 and 13.3 at most the standing counts (554; 1,187; 2,209; 3,366);
+5. the same mirrored (482; 1,281; 1,921; 3,488).
+The tool counts the record WHOLE first as a check on itself: it must give QH4's own numbers (0; 817; 2.81 mm; 1.489 mm;
+529; 1,095; 2,132; 3,187; mirrored 477; 1,214; 1,886; 3,362). If it does not, the count is not used.
+By B5863 (1) a further rule is worded only if its forecast by counts meets all five bars. If a bar is red here, I write
+that and word nothing. If all five are met, the px toward his and from his are counted on the left moves next, before any
+word of a rule. Tool `hairline_a_records_places_without_some_points_against_the_five_bars.py`; job 1165.
+No file written; nothing built; the ONE build unspent; no bar moved.
