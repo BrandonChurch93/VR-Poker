@@ -2376,3 +2376,57 @@ ruling on the keys' exchange, STATED).
 **Not taken.** No file changed, no row written, nothing named. My default: the gag's night stands as it is; the
 number of `buy.short` to read is the night apart, 0.2 s, as the tool's header says. The old file's item 6 holds
 but for that one row. The print is kept in /tmp/fg/lv/late1 and is not in the tree.
+
+## 47. Why the keys' exchange is said before `buy.short` in its gag's night now (5:13 PM MT)
+
+A read, for the UNKNOWN of section 46. No file of src, tests or pipeline changed; no row written; nothing named.
+
+**What was run (MEASURED).** A scratch file outside the tree, /tmp/fg/lv/kn/keysnight.mts: the night of
+`presetOfGag("buy.short")` stepped a tick at a time for the gag's 43 s, with every line as it begins, every
+happening of the game about money and keys, and the shop's raised events. Run with `npx tsx` on 9a228d22 detached
+and on 4e648464 detached (the commit of the old file, of Dec 5), exit 0 in 2 s each, no browser. Free disk printed
+before the runs: 6,096 MB, then 10,267 MB with 4e648464 checked out, then 6,108 MB back on the notes branch
+(STATED: the older tree is smaller on disk; not looked into further). Tree clean before and after each checkout.
+
+**What the two nights have alike (MEASURED).** The game is the same to the tick. The fourth boombox is paid on
+tick 893 and takes his last 50 dollars; `keys_offered` (holdSeconds 20) is on tick 893 on both; `keys_kept` on
+tick 2093 on both. The shop raises `buy.again` on ticks 519, 820, 1121 and `buy.short` on tick 1193 on both.
+
+**What differs (MEASURED): the order of the talk from tick 916, when Sal's G3.18 ends.**
+
+| from tick | 4e648464 | 9a228d22 |
+|---|---|---|
+| 916 | G1.03 (G1.m03, the same thing bought again) | B12.04 (B12.m01, out of money) |
+| 1061 | | B12.05, Sal's offer for the keys, to 1345 |
+| 1136 | A1.10 | |
+| 1268 | G1.02 (G1.m02, the answer to `buy.short`) | |
+| 1345 | | A1.10 |
+| 1436 | B12.04 | |
+| 1477 | | B12.06 |
+| 1581 | B12.05, Sal's offer for the keys, to 1865 | |
+| 1602 | | A1.11 |
+| 1758 | | B12.07 |
+| 1842 | | B12.08 |
+| 1865 | A1.11 | |
+| 1950 | | G1.02 (the answer to `buy.short`) |
+| 2021 | B12.06 | |
+| 2118 | | G1.03 |
+| 2190, 2274 | B12.07, B12.08 | |
+
+**The cause (STATED, from the talk's own file; not tried by taking it out).** src/talk/triggers.ts at 9a228d22,
+the row of B12.m01, has `ahead: true` with the words "B1427 (2): it belongs to the hand itself
+(kit/11-TALK.md, section 4): it goes ahead of the waiting moments of its level (the words on buys), so that Sal's
+offer for the keys (B12.05) is said while the keys can still be put in. It cuts no line that is being said." At
+4e648464 the row is `row("B12.m01", ["player.broke"], "The player cannot pay the ante")` and no more.
+script/moments.json at 9a228d22 has B12.m01, G1.m02 and G1.m03 all at level 2. So on Dec 5 the three waited in
+the order they came (G1.m03, G1.m02, B12.m01); now B12.m01 goes first of the three, by the lead's ruling as the
+file cites it.
+
+**What follows for section 46.** The 12.62 s of `buy.short` in its gag's night is the talk's order by B1427 (2),
+not a thing of the shop's and not a fault I can name: the offer for the keys ends on tick 1345 now, 748 ticks
+before the keys are kept, where on Dec 5 it ended on tick 1865, 228 ticks before. The section's default stands:
+no change, no row; the number of `buy.short` to read is the night apart, 0.2 s.
+
+**What it does not tell.** Whether `buy.short`'s answer ought to wait behind all five lines of the keys'
+exchange or only behind the offer: the talk's and the lead's; not asked as a change. I did not read B1427 itself
+in kit/PROGRESS.md; its words here are the file's citation of it.
