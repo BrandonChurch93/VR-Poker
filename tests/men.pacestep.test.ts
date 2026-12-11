@@ -265,13 +265,27 @@ const OLD: Record<string, string> = { "Donnie rest": "17 of 148", "Donnie sip.1"
  */
 const N0: Record<string, string> = {
   "Vince rest": "9 starts: 3 3 3 3 3 3 3 3 8",
-  "Vince sip.1": "36 starts: 10 22 21 16 10 22 21 17 10 22 21 15 10 22 21 16 10 22 21 17 10 22 21 16 10 22 21 16 10 22 21 17 15 27 26 17",
-  "Vince sip.2": "36 starts: 10 22 21 16 10 22 21 17 10 22 21 15 10 22 21 16 10 22 21 17 10 22 21 16 10 22 21 16 10 22 21 17 15 27 27 17",
+  "Vince sip.1": "36 starts: 9 19 19 16 9 19 19 17 9 19 19 16 9 19 19 16 9 19 19 17 9 19 19 17 9 19 19 16 9 19 19 17 14 24 24 17",
+  "Vince sip.2": "36 starts: 9 19 19 16 9 19 19 17 9 19 19 16 9 19 19 16 9 19 19 17 9 19 19 17 9 19 19 16 9 19 19 17 14 24 24 17",
   "Donnie rest": "8 starts: 7 9 7 9 8 9 9 13",
   "Donnie sip.1": "32 starts: 12 20 20 13 14 22 22 14 12 20 20 13 14 22 22 14 13 21 21 13 14 22 22 14 14 22 22 14 18 26 26 18",
   "Donnie sip.2": "32 starts: 12 20 19 13 14 22 21 13 12 20 19 13 14 22 21 13 13 21 20 13 14 22 21 13 14 22 21 13 18 26 25 17",
   "Donnie sip.3": "32 starts: 12 21 21 13 14 23 23 14 12 21 21 13 14 23 23 14 13 22 22 13 14 23 23 14 14 23 23 14 18 27 27 18",
 };
+/**
+ * VINCE'S TWO START LISTS RE-PINNED (the lead's B6036 (5), Dec 10, 2026: rows with no bar behind them, "rewritten to
+ * the read now"; scratch). THE MOVER: bb21df51, his sips on an 18-step way home (B5749 (2)); the list was not what
+ * that commit was made for, and why each start moved is NOT TRACED. The old lists stay in the rows' titles. Of the
+ * 36 starts 27 stand earlier (by 1 to 3 drawn steps), 7 the same and 2 ONE DRAWN STEP LATER: the 12th, push-a-bet.3
+ * begun as the cutter after the sip's last cut of four (after its step 36 on this clip), 15 to 16; the 24th,
+ * call.3 after the same cut, 16 to 17. The same two on sip.1 and on sip.2. MEASURED 9:50 PM MT Dec 10, 2026.
+ * THE TWO COUNTS beside them (64 of 549 and 63 of 550; they read 27 of 551) are NOT re-pinned here: B3598 (2), above.
+ */
+const N0_OLD: Record<string, string> = {
+  "Vince sip.1": "36 starts: 10 22 21 16 10 22 21 17 10 22 21 15 10 22 21 16 10 22 21 17 10 22 21 16 10 22 21 16 10 22 21 17 15 27 26 17",
+  "Vince sip.2": "36 starts: 10 22 21 16 10 22 21 17 10 22 21 15 10 22 21 16 10 22 21 17 10 22 21 16 10 22 21 16 10 22 21 17 15 27 27 17",
+};
+const N0_MOVED = "re-pinned by B6036 (5) to the read after bb21df51 (his 18-step way home): 27 starts earlier, 7 the same, 2 one drawn step later (the 12th, push-a-bet.3 after the sip's last cut, 15 to 16; the 24th, call.3 after the same cut, 16 to 17)";
 /** Where n0 moved with the faces' two commits: the starts on which it stands one drawn step later than before them. */
 const N0_LATER: Record<string, string> = { "Donnie rest": "3 of 8", "Donnie sip.1": "11 of 32", "Donnie sip.2": "12 of 32", "Donnie sip.3": "11 of 32" };
 
@@ -288,7 +302,7 @@ describe("the pace of the shoulders' turn, step by step (the man as the page dra
       expect(`${r.late} of ${r.reached} starts late`).toBe(`0 of ${r.reached} starts late`);
       expect(`${r.fast} of ${r.counted}`).toBe(was);
     }, 240_000);
-    it(`${title}: the drawn step by which the pace alone lets the turn stand on the look's own is, start by start, the one pinned (B3598 (3)${N0_LATER[key] ? `; one drawn step later than before the faces' c1c16b694 and 2bad8517 on ${N0_LATER[key]} starts` : ""})`, async () => {
+    it(`${title}: the drawn step by which the pace alone lets the turn stand on the look's own is, start by start, the one pinned (B3598 (3)${N0_LATER[key] ? `; one drawn step later than before the faces' c1c16b694 and 2bad8517 on ${N0_LATER[key]} starts` : ""}${N0_OLD[key] ? `; ${N0_MOVED}; before bb21df51: ${N0_OLD[key]}` : ""})`, async () => {
       const r = await readOf(who, from);
       expect(`${r.n0s.length} starts: ${r.n0s.join(" ")}`).toBe(N0[key] ?? "no step said");
     }, 240_000);
