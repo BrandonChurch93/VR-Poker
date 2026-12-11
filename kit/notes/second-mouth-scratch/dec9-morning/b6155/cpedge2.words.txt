@@ -1,0 +1,12 @@
+cpedge2 WORDS, written 4:36:01 AM MT Dec 11 (clock read), BEFORE the run. A read at rest; no draw, no make, no knob stepped, no test changed.
+RED FIRST: cpedge.py's check FAILED (cpedge.out, run 4:35:13 AM MT). It found the test's row (x 96 to 213, 118 columns, a tenth 12, the middle
+16.8 px, the end columns 2 and 8 px) and missed the two ends: 8.4 and 12.3 px where the test's words say 7.4 and 11.7.
+THE CAUSE AS I READ IT, my fault: my tenths leave the row's first and last column out. The test's words say "the leftmost tenth of the row's
+columns". The same slip stands in t2_r12.py and in my reader t2_row13k.py's "end tenths" print (b6155/r12.page.txt, R1, stage by stage).
+THE ONE CHANGE, named: cpedge2.py is cpedge.py with the tenths taken as the test's words say: the first tenth of the columns, the last tenth, and
+the middle tenth, the end columns in. No cut, seed or colour rule changed. Nothing is moved to pass: if the check fails again I say so and stop.
+FORECAST, a guess from the first print's own columns: the check passes (7.4, 11.7, 16.8). On the copy the left end's upper edge stands 1 to 2 px
+under the middle's and its lower edge 7 to 8 px over it.
+MY FIRST FORECAST (cpedge.words.txt), read against the first print: "the copy's left upper edge 5 px or more under the middle's, more than half
+of the shortening": MISSED: 1.1 px of 8.3. "bcbbbe7c's ends' upper edges within 2 px of the middle's": MISSED: 2.9 and 3.4 px OVER it.
+So the bars paper's N2, which lays the copy's short left end on the lip standing lower there, does not stand as written. Put right after this run.

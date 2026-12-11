@@ -1,0 +1,23 @@
+RUN began 4:35:13 AM MT Dec 11 (clock read); tool cpedge.py at 9e9b6aa6; the copy sha256 0fdc9fa0c9c6d4aa
+THE COPY (/tmp/don/f3copy.png, its cut 1640, 440 to 1960, 658; box px). The rule: Lum over 100, green over 0.7 of red, hanging together by their sides with the seed (155, 66).
+THE COPY at Lum 100: the row on x 96 to 213, 118 columns, a tenth 12; heights 8.4, 16.8 and 12.3 px (left, middle, right): 0.502 and 0.736; the end columns 2 and 8 px.
+   the upper edge, mean box y: left tenth 61.2, middle tenth 60.1, right tenth 59.2. The lower edge: 68.6, 75.8, 70.6.
+   the left end: its upper edge stands 1.1 px under the middle's; its lower edge 7.2 px over the middle's; together 8.3 of the 8.3 px the end is shorter by (px inside the run that are not row: -0.0 a column).
+   the right end: its upper edge stands -0.8 px under the middle's; its lower edge 5.2 px over the middle's; together 4.4 of the 4.4 px the end is shorter by (px inside the run that are not row: -0.0 a column).
+   column by column, the outermost 24 at the left (x: upper to lower edge): 96:65-66 97:63-67 98:62-68 99:62-68 100:61-69 101:61-69 102:62-68 103:62-68 104:62-67 105:61-67 106:60-69 107:59-71 108:59-72 109:59-72 110:58-73 111:58-73 112:58-73 113:58-73 114:58-73 115:58-73 116:59-72 117:59-71 118:59-71 119:58-72
+   the outermost 24 at the right: 190:57-75 191:57-74 192:57-74 193:57-73 194:57-72 195:58-71 196:59-70 197:59-71 198:58-72 199:58-73 200:58-73 201:58-73 202:58-73 203:58-73 204:57-73 205:58-72 206:58-72 207:58-70 208:59-69 209:61-68 210:64-68 211:61-68 212:61-68 213:61-68
+   the middle tenth: 149:58-77 150:58-77 151:59-77 152:59-77 153:59-77 154:60-76 155:61-76 156:61-75 157:62-73 158:62-74 159:61-75 160:61-76
+THE CHECK against the test's words (x 96 to 213, 118 columns, a tenth 12, 7.4 and 11.7 over 16.8 px, end columns 2 and 8): FAILS: what stands above is this tool's own and is laid on no row
+   at Lum 90: 0.517 and 0.786 (the test's words: 0.458 and 0.711)
+   at Lum 110: 0.444 and 0.755 (the test's words: 0.388 and 0.745)
+   at Lum 120: 0.366 and 0.530 (the test's words: 0.317 and 0.525)
+bcbbbe7c's FILM by my reader (the page's eye; the upper teeth as SEEN under the skin, not as lit; page px; my reader's check fails by 63 px of 2379).
+bcbbbe7c as seen: the row on x 774 to 905, 132 columns, a tenth 13; heights 15.4, 20.1 and 16.3 px (left, middle, right): 0.766 and 0.812; the end columns 2 and 16 px.
+   the upper edge, mean page y: left tenth 534.1, middle tenth 537.0, right tenth 533.6. The lower edge: 548.5, 556.1, 548.9.
+   the left end: its upper edge stands -2.9 px under the middle's; its lower edge 7.6 px over the middle's; together 4.7 of the 4.7 px the end is shorter by (px inside the run that are not row: -0.0 a column).
+   the right end: its upper edge stands -3.4 px under the middle's; its lower edge 7.2 px over the middle's; together 3.8 of the 3.8 px the end is shorter by (px inside the run that are not row: -0.0 a column).
+   column by column, the outermost 24 at the left (x: upper to lower edge): 774:536-537 775:534-548 776:534-548 777:534-548 778:534-548 779:534-548 780:534-548 781:534-548 782:534-548 783:534-548 784:534-548 785:534-550 786:534-550 787:535-550 788:535-550 789:535-550 790:535-550 791:535-550 792:535-550 793:535-550 794:535-550 795:535-550 796:535-550 797:535-552
+   the outermost 24 at the right: 882:536-553 883:536-552 884:536-552 885:536-552 886:536-551 887:536-550 888:536-551 889:536-551 890:535-551 891:535-550 892:535-550 893:535-550 894:535-550 895:534-550 896:534-549 897:533-549 898:533-549 899:533-549 900:533-548 901:533-548 902:533-548 903:533-548 904:533-548 905:533-548
+   the middle tenth: 833:537-557 834:537-557 835:537-557 836:537-556 837:537-556 838:537-556 839:537-556 840:537-556 841:537-555 842:537-555 843:537-556 844:537-556 845:537-556
+The page's own row as lit on bcbbbe7c (its log, line 59): 13.8, 20.5 and 13.7 px: 0.673 and 0.668; the end columns 11 and 9 px.
+exit 0; RUN ended 4:35:15 AM MT
