@@ -1,0 +1,65 @@
+THE GAP PAPER, written 6:18:38 AM MT Dec 11 (clock read), the second mouth's builder to the lead.
+
+B6207 (5): for each red film row, how far it stands from its bar and which one change would bring it inside. By sum only, from c103's
+kept print (/tmp/l99/page_c103.film.log). No draw, no make, no test changed, no bar moved; the cut stays 127.
+MEASURED where a command is named: python3 /tmp/l99/c103gap.py /tmp/l99/page_c103.film.log (out b6207/c103gap.out), sed and grep.
+
+MY MISSES ON THIS PAPER, first
+ M1. The tool's first run took the ends' heights from my own reader's bands, not the rows' own. Seen by its own print (row 5 as
+     0.752, the log 0.756). Put right in pushed words before a second run; the first out is kept (b6207/c103gap.first.out). The tool
+     now checks its six ratios against the log's own first: the worst differs by 0.0003.
+ M2. One command of mine was refused by my wrapper (a process substitution, the second time today). Nothing ran; run again without it.
+
+A. ROWS 7 AND 8 (both read the lip's top band)
+ The log's numbers: upper teeth 170.0, the band 160.7 (x 181 to 215, y 160 to 167 of the box: 8 rows), the lip's box 151.0 (x 181
+ to 215, y 161 to 178: 18 rows). Row 7: 1.058 against 0.986 within 0.05: outside by 0.022. Row 8: 1.064 against 1.18 within 0.05:
+ outside by 0.066.
+ A1. Does one change of the band's mean bring both inside? By sum, yes, in a narrow window.
+     Row 7 wants the band at 164.1 to 181.6 (up by 3.4 to 20.9), the teeth held.
+     Row 8 wants the band at 170.6 to 185.7 (up by 9.9 to 25.0) IF the box held at 151.0.
+     But 7 of the box's 18 rows are the band's own rows: every px of the band up by d lifts the box by 0.389 d.
+     Then row 8 wants d 17.7 to 48.0 and row 7 wants d 3.4 to 20.9. Both: d 17.7 to 20.9, the band at 178.4 to 181.6.
+     The window is 3.2 Lum wide. The sum takes every px of the band up alike; how the light lies row by row is not in the print.
+ A2. The other single changes: the teeth's mean alone, down by 3.5 to 19.6, brings row 7 inside and leaves row 8 at 1.064. The
+     box's 11 rows under the band alone, down by 14.4 to 33.3, bring row 8 inside and leave row 7 at 1.058.
+ A3. What a change of the band alone does to the rows that pass: rows 2, 3, 4, 6, 10, 11 and 14 read the upper teeth's outline, which
+     ends above the lip's top (y 158); they share no px with the band. By sum, unmoved. Row 16 reads the hold's still, which the
+     print does not hold for the band: UNKNOWN.
+     One named risk: rows 12 and 13 grow their row through px with Lum over 100 and green over 0.7 of red. The band is over 100
+     already. If the band is made lighter by a change that also lifts green against red, the row may grow into the lip. The band's
+     own colour is not in the print: UNKNOWN.
+ A4. Whose line sets the band's mean. Not mine, as far as read:
+     - the band's px are the head's skin. MEASURED for the 7 middle columns: 406 px, all at 239, 219, 219 on the parts' picture. The
+       band's other 28 columns were not printed: UNKNOWN.
+     - the lip's top is the first px under the lower teeth's seen run (line 661 of the test): the lip's own edge, the head's.
+     - my files hold no paint and no lamp of the lip's skin. pipeline/mouth/fit/donnie.json holds the teeth's scale, place and
+       shifts and the faces' weights; paint_tone.py prints a tone and paints nothing (read by git show at bcbbbe7c).
+     - src/world/lights.ts, read only, no line touched (git show bcbbbe7c, lines 157 to 168 and 1445 to 1462): Donnie's skin is
+       multiplied by a grade of 1.92, 2.48, 2.28 where a mask lets it through, and the mask is shut inside a mouth box: centre
+       0, -0.084, 0.010, radii 0.036, 0.012, 0.018 of the head's rest place, open from 0.75 to 1.15 of the radii.
+       Whether the band or the box under it lies inside that mouth box: UNKNOWN; the print holds no rest place of any px.
+       I say only that the line exists. I do not say it is the cause.
+     So the band's mean is set by the head's paint (the head's builder), the lamps and the skin grade (lights.ts, the light's owner)
+     and the page's grade (config/look.json). None is mine. By B6207 (6): nothing built; this paper is sent.
+
+B. THE OTHER RED ROWS
+ Row 1: 33 px against a bar of 0. 26 are lip skin above the outline, as lit 40 to 70 against the dark cut of 70: up by as much as
+   30 Lum. Not mine (B6188 (5)). 7 are in the two end columns, mixes of tooth and hollow. With those 7 gone 26 remain: no change
+   in my files brings row 1 inside.
+ Row 5 (at or under 0.61 and 0.76): 0.756 and 0.805, outside by 0.146 and 0.045. The left end band 3.00 px too tall, the right 0.92.
+ Row 9 (0.39 and 0.64 within 0.06): 0.712 and 0.805, outside by 0.262 and 0.105. Left 5.38 to 7.83 px too tall, right 2.15 to 4.61.
+ Row 12 left (0.443 within 0.06): 0.673, outside by 0.170. The left tenth 3.49 to 5.95 px too tall. The right, 0.668, is inside.
+   One change tried by sum for rows 5, 9 and 12, a model and not measured: every column shorter by the same s px. Rows 5 and 9
+   want s 9.77 to 10.98. Row 12's right, green now, leaves its bar at s over 1.77; row 12's left wants s 7.02 to 9.64. No one s
+   serves, and it turns a green part red: on paper only (B6089 (5)). What is left is the ends' own shape: B5393, no mend opened.
+ Row 13 (0.097, 0.168, the row 0.735, each within 0.04): left 0.076 inside; right 0.096 outside by 0.032; the row 0.828 outside by
+   0.053. One change by sum: 9 to 17 px of the row's right end turned from lit to dark (under Lum 70), the mouth's 157 px held.
+   Which px, and whose: UNKNOWN.
+ Row 15: 38 and 27 px of hollow under Lum 40 in the hold's corner boxes, bar 0. The boxes' px were not printed. No sum can be made.
+
+C. B6207 (6)
+ No change inside my own files brings a red row inside by sum without turning a green part red. Nothing is built. Nothing is drawn.
+
+D. WHAT ONE PRINT WOULD TELL (on paper only; no draw is opened or asked)
+ The lip's rows y by y in the band's 35 columns: Lum as lit, the paint alone, the parts' code. That says whether the light lies
+ in the top rows or the lower ones, and whether the px are all skin.

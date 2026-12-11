@@ -1,0 +1,22 @@
+INPUTS from the log: teeth 170.0, band 160.7 (x 181 to 215, y 160 to 167: 8 rows), box 151.0 (x 181 to 215, y 161 to 178: 18 rows); rows of the band inside the box: 7
+row 7: 1.058 against 0.986 within 0.05: off 0.072, outside by 0.022
+row 8: 1.064 against 1.180 within 0.05: off 0.116, outside by 0.066
+ONE CHANGE (i), the band's mean alone:
+  row 7 inside with the band at 164.1 to 181.6 (up by 3.4 to 20.9), the teeth held at 170.0
+  row 8 inside with the band at 170.6 to 185.7 (up by 9.9 to 25.0), IF the box held at 151.0
+  both, the box held: band 170.6 to 181.6 (up by 9.9 to 20.9)
+  but 7 of the box's 18 rows are the band's own: every px of the band up by d lifts the box by 0.389 d.
+  then row 8 inside for d 17.7 to 48.0, row 7 for d 3.4 to 20.9; both for d 17.7 to 20.9: band 178.4 to 181.6, box 157.9 to 159.1; the window 3.2 Lum wide
+ONE CHANGE (ii), the teeth's mean alone: row 7 inside with the teeth at 150.4 to 166.5 (down by 3.5 to 19.6); row 8 reads no teeth: stays 1.064
+ONE CHANGE (iii), the box's rows under the band alone (11 of 18): row 8 inside with the box at 130.7 to 142.2: those rows down by 14.4 to 33.3; row 7 stays 1.058
+CHECK: the six ratios from the log's printed heights against the log's own printed ratios: the worst differs by 0.0003 (the heights are printed to 0.1 px)
+THE ENDS, heights in px: end bands 15.50 16.50, middle 20.50; outer 8 in 100 14.60 16.50; tenths as lit 13.8 13.7, middle tenth 20.5
+row 5 (at or under 0.61, 0.76): 0.756 0.805; outside by 0.146 and 0.045; the left sixth 3.00 px too tall, the right 0.92, the middle held
+row 9 (0.39 and 0.64 within 0.06): 0.712 0.805; outside by 0.262 and 0.105; left 5.38 to 7.83 px too tall, right 2.15 to 4.61, the middle held
+row 12 (0.443 and 0.697 within 0.06): 0.673 0.668; left outside by 0.170: the left tenth 3.49 to 5.95 px too tall; right inside while the right tenth is 13.06 to 15.52 px
+ONE CHANGE (iv), every column shorter by the same s px (a model, not measured):
+  row 5 inside from s 7.68; row 9 left for s 9.77 to 11.69, right 7.17 to 10.98: both 9.77 to 10.98
+  row 12 left inside for s 7.02 to 9.64; row 12 right (inside now) leaves at s over 1.77
+  so no one s serves: rows 5 and 9 want 9.77 to 10.98, where row 12's right is outside and its left is outside (over 9.64)
+row 13 (0.097, 0.168, row 0.735, each within 0.04): left 0.076 inside; right 0.096 outside by 0.032; the row 0.828 outside by 0.053
+  ONE CHANGE (v), k px of the row's right end turned to dark, the mouth's 157 px held: all three inside for k 9 to 17
