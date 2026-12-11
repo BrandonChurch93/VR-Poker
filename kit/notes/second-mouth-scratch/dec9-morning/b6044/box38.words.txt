@@ -1,0 +1,9 @@
+box38, words before the run. The second mouth's builder, Dec 10, 2026. By files alone: no make, no draw, no bar, no row.
+WHY: the head's material says doubleSided False in his files, so by three's loader the game draws his skin's fronts alone. The far-dots row's px list comes from flat
+stills in which a turned copy of the skin (head_2) is laid, so a px where a skin's back lies before the piece is held by that copy in the stills and is not in the list.
+The old rule of piece_before_skin.py (the nearest of the triangles that FACE the eye) says what the game is shown at a px; it has been read on the list's px alone.
+WHAT: for each kept pose record (samples on, ticks 40, 71, 100, 125) the scratch piece_before_skin.py is run twice: on the px list as kept, and on the list with every
+px of a box added, the box being the list's own bounds widened 25 px each way. Printed per tick: the old rule's near class (mm under 50) by end (frame's right is x over 600),
+the count by what the stills draw, and how many of the old rule's near px lie outside the kept list, with their triangles.
+ON: base film (keep_film), base rough (far_keep), wr2 rough (keep_sw_wr2).
+FORECAST: I do not know the number outside the list. The right end's box of line37 added none on the base film at ticks 71 and 100. Time: under 3 minutes, disk under 20 MB.
