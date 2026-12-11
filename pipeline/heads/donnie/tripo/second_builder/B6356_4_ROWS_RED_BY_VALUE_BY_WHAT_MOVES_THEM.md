@@ -303,3 +303,31 @@ row's own lines here only to say what the look's shapes do.
   the outer corner, 0.5 mm; rough eyeball_R at 11.5 mm toward the
   outer corner, 0.5 mm.
 - The forecast stays 11 of 22. Nothing is built.
+
+### The 8 chin rows by ty8's rules, and a list I had not read (11:38 AM MT)
+
+Read by file (the row's body in shapes.test.mjs and the folder's
+two records `chin_depth_and_dark_band_at_the_laugh_{film,rough}
+.json`, of ecafd11e and 0ede6f9a); no run.
+
+- The 8 are two sorts, 4 and 4. The chin's depth over the mouth's
+  width: film 0.623 (gl), 0.63 (ss), rough 0.613, 0.609, against at
+  most 0.552 (the copy's 0.512 and 0.04). The fold's darkest row
+  over the chin's brightest: film 0.353, 0.362, rough 0.235, 0.235,
+  against at least 0.52 (the copy's 0.56 less 0.04).
+- WRONG in my table: I put all 8 under the head's shape. The row's
+  own words say of the fold: "the fold's row is dark as lit, so its
+  mend may not be the head's" (lit at 0.52 of unlit against 1.13 on
+  the pad, STATED there). By those words the 4 fold rows stand with
+  the lamps and the grade: shape 95, lamps and grade 17 (my sums).
+  The tool's record stands as counted by my first holding; its
+  starts cannot part the two sorts.
+- A LIST I HAD NOT READ before I wrote "on no closed list I hold":
+  NOT_MET.md lines 822 to 827, "Rows that stay red by name", names
+  "the chin rows (B3731)", "the eye rows" and "the shape-normal rows
+  (B2266 (5))". Whether "the eye rows" takes in the 22 lower-lid
+  rows: UNKNOWN; the file says no more than those three words.
+- So: the chin's 4 depth rows have no open lever of mine (they stay
+  red by name, B3731). For the trial above, my word "on no closed
+  list" stands only if "the eye rows" are not the lower lids'; that
+  is the lead's to say. Nothing is built.

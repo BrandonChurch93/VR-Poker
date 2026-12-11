@@ -1426,3 +1426,16 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   3304148b5 and 6b59d6648 (for the two unread nc1 rows). Not run.
 - LESSON: a row's message shows its FIRST failing line. Read the
   row's body in shapes.test.mjs before counting rows by message.
+
+## 11:38 AM MT, Dec 11: the paper's foot grows; a list to read first
+
+- At the foot of B6356_4_ROWS_RED_BY_VALUE_BY_WHAT_MOVES_THEM.md:
+  21 of the 22 red lower-lid rows fail with the ball turned and no
+  shape laid too (d5dad1538); at the look up no disc comes through
+  under the middle (4adce14a8); the 4 fold rows of the chin by ty8
+  stand with the lamps by the row's own words (shape 95, lamps 17).
+- READ FIRST next time: NOT_MET.md lines 822 to 827, "Rows that
+  stay red by name" (the chin rows B3731, the eye rows, the
+  shape-normal rows). I named a trial at the lower lids before
+  reading it. Whether "the eye rows" are the lower lids': UNKNOWN.
+- The trial is NOT BUILT; forecast 11 of 22; the lead's word first.
