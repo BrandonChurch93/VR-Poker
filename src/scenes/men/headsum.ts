@@ -33,7 +33,7 @@ import { faceBodyOf, frameOf } from "../sal/puppet/pose";
 import { BREATH_ACT_CHEST_M, BREATH_ACT_DIP_RAD, breathActAt } from "./breathact";
 import { drawnAt, enteredAt, enteredBeforeAt, lateOfStartAt, SHOULDERS_BAND_MOST_RAD, shouldersBandAt, type Book, type Drawn } from "./drawn";
 import { faceRowWorld, withBodyBreath } from "./facerow";
-import { makeWalkKept, walkIdOf, walkNum, walkObjId, walkStateKey, walkWorldKey } from "./walkkept";
+import { makeWalkKept, walkIdOf, walkObjId, walkShareKey, walkStateKey, walkWorldKey } from "./walkkept";
 import { lateDrawn, type LateTable, type LateWorld } from "./latestep";
 import { laidOverOf, type OverBefore } from "./laughs";
 import { cardOnWay, riseInsideEase, sinceBodyStep, withShouldersHeld, yawKeptIn } from "./lookhold";
@@ -391,9 +391,9 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
     let walkOn: string | null = null;
     const walkOnOf = (): string => {
       if (walkOn !== null) return walkOn;
-      const share = told;
+      // The share is in the key only where the turn reads it (the second trial, B6170; `walkShareKey`).
       const file = (id: string | null | undefined): number => walkObjId((o.lines ? o.lines.get(id) : lineFileOf(id, c)) ?? null);
-      walkOn = String(walkIdOf(`${walkWorldKey(world, man)}|${walkNum(share.puff)},${walkNum(share.smile)},${walkNum(share.brow)},${s.action === "laugh" ? walkNum(share.mouthOpen) : "-"}|${stepped}|${walkObjId(c)}|${file(s.lineId)},${file(s.lastLineId)},${file(s.faceLineId)}`));
+      walkOn = String(walkIdOf(`${walkWorldKey(world, man)}|${walkShareKey(man, s.action === "laugh", () => told)}|${stepped}|${walkObjId(c)}|${file(s.lineId)},${file(s.lastLineId)},${file(s.faceLineId)}`));
       return walkOn;
     };
     const eased = (f: Face, offNow: number | LookOff, pace: Pace | null, second = false): Face => {

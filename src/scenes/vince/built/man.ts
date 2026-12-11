@@ -18,7 +18,7 @@ import { enteredBeforeOf, enteredOf, drawnCutOfStart, HOME_PERFORMANCE, lateOfSt
 import { BREATH_ACT_CHEST_M, BREATH_ACT_DIP_RAD, breathActAt } from "../../men/breathact";
 import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../../men/drawn";
 import { faceRowWorld, withBodyBreath } from "../../men/facerow";
-import { makeWalkKept, walkIdOf, walkNum, walkObjId, walkPlaceKey, walkStateKey, walkWorldKey } from "../../men/walkkept";
+import { makeWalkKept, walkIdOf, walkObjId, walkPlaceKey, walkShareKey, walkStateKey, walkWorldKey } from "../../men/walkkept";
 import { sinceBodyStep, withShouldersHeld, yawKeptIn } from "../../men/lookhold";
 import { makePoser } from "../../men/mix";
 import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, sipRowOf, type HoldPose, type LookOff, type SipRow } from "../../men/sip";
@@ -325,9 +325,9 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
       let walkOn: string | null = null;
       const walkOnOf = (): string => {
         if (walkOn !== null) return walkOn;
-        const share = faceBodyOf(s, tick, world.seed, VINCE, c, man.stepped);
+        // The share is in the key only where the turn reads it (the second trial, B6170; `walkShareKey`).
         const file = (id: string | null | undefined): number => walkObjId(options.lines?.get(id) ?? null);
-        walkOn = String(walkIdOf(`${walkWorldKey(world, "Vince")}|${walkNum(share.puff)},${walkNum(share.smile)},${walkNum(share.brow)},${s.action === "laugh" ? walkNum(share.mouthOpen) : "-"}|${man.stepped}|${walkObjId(man.reach)}|${walkPlaceKey(root)}|${file(s.lineId)},${file(s.lastLineId)},${file(s.faceLineId)}`));
+        walkOn = String(walkIdOf(`${walkWorldKey(world, "Vince")}|${walkShareKey("Vince", s.action === "laugh", () => faceBodyOf(s, tick, world.seed, VINCE, c, man.stepped))}|${man.stepped}|${walkObjId(man.reach)}|${walkPlaceKey(root)}|${file(s.lineId)},${file(s.lastLineId)},${file(s.faceLineId)}`));
         return walkOn;
       };
       const eased = (f: Face, offNow: number | LookOff, pace: Pace | null, second = false): Face => {

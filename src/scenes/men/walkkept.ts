@@ -20,14 +20,16 @@
 //     never asked here); world.talk.speaking whole; of world.things.list, in its order, the stamps of every thing
 //     that carries `mvSeat` (what `onMove` of reach.ts and of latestep.ts read); world.tick where a number of his
 //     slice equals it (both `onMove` ask whether this is the action's first tick);
-//   - what the caller adds (`walkIdOf` of the whole): the body's share handed to the faces' reader on this drawing,
-//     stepped or smooth, which reach is on him, which files of his lines the reader is handed, where his root
+//   - what the caller adds (`walkIdOf` of the whole): the body's share handed to the faces' reader on this drawing
+//     WHERE THE TURN READS IT (`walkShareKey` below; the second trial, B6170), stepped or smooth, which reach is on him, which files of his lines the reader is handed, where his root
 //     stands, the config;
 //   - the walk's own: the state walked, how he came in, its first step, how deep.
 // Numbers are written exactly (a number that is not finite, an undefined and a minus zero each by their own mark).
 //
 // NOT IN THE KEY, and so NOT KNOWN to be safe: a config, a table or a file of a line changed in place between two
 // drawings of the same world.
+
+import { LAUGH_DOWN_HEAD_PITCH_CAP_BY_MAN } from "../../faces/live";
 
 /** The fields of his slice the walk does not read (see above). */
 const NOT_READ: ReadonlySet<string> = new Set(["head", "mouth", "handL", "handR"]);
@@ -44,6 +46,31 @@ const exact = (_name: string, v: unknown): unknown =>
 
 /** A number as the key writes it: exactly. */
 export const walkNum = (v: number | null | undefined): string => (typeof v !== "number" ? `#${v}` : Object.is(v, -0) ? "-0" : String(v));
+
+/**
+ * THE BODY'S SHARE IN THE KEY (the second trial; the lead's B6170 (3), (4), Dec 11, 2026; WORDS.B6170.md on the
+ * builder's holds branch). The first trial wrote the four numbers of the body's share (puff, smile, brow and, in a
+ * laugh, the mouth's opening) into every key. Through a laugh they differ on every drawing, so no walk of a laugh
+ * was ever found again: MEASURED on e9fbd4a3, the five "then laugh" rows of tests/men.sipcuts 35.0 to 43.6 s on
+ * clocks of 30 s.
+ *
+ * A walked step reads of the face the head's turn, the shoulders' turn and the breath, and nothing else. BY READING
+ * (said as reading; held by tests/men.walkshare.test.ts and by the sums of the trial, not trusted): in
+ * src/faces/live.ts `addsAt` the four numbers go into the shapes of the face alone; the one road from a shape to the
+ * head's turn is the jaw in the cap on the head's downward pitch (`downHeadPitchCapDeg`), and that reads the jaw
+ * only for a man with a rule in `LAUGH_DOWN_HEAD_PITCH_CAP_BY_MAN`. The laugh's first and last tick, which the
+ * head's shake and the cap's ease do read, are of his slice and stay in the key.
+ *
+ * So the share is written for a man WITH a rule (Sal alone today, whom no walk of these files draws) and left out
+ * for a man without one. Give Vince or Donnie a rule and his key takes the share again by itself.
+ */
+export const walkReadsShare = (man: string): boolean => (LAUGH_DOWN_HEAD_PITCH_CAP_BY_MAN as Partial<Record<string, unknown>>)[man] !== undefined;
+/** The share's part of a key. `share` is asked only where the turn reads it. */
+export const walkShareKey = (man: string, laugh: boolean, share: () => { readonly puff: number; readonly smile: number; readonly brow: number; readonly mouthOpen: number }): string => {
+  if (!walkReadsShare(man)) return "-";
+  const b = share();
+  return `${walkNum(b.puff)},${walkNum(b.smile)},${walkNum(b.brow)},${laugh ? walkNum(b.mouthOpen) : "-"}`;
+};
 
 /** A man's state as the key writes it: every enumerable field but the four the walk does not read. */
 export const walkStateKey = (s: object): string => {
