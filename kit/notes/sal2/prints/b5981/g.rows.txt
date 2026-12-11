@@ -1,0 +1,96 @@
+tests/scene.sal.actions-props.test.ts exit 0 | Tests 5 passed (5) | disk before 1677 after 1677 4:27:54 PM
+tests/scene.sal.all-clips.test.ts exit 0 | Tests 3 passed (3) | disk before 1677 after 1677 4:28:12 PM
+tests/scene.sal.audio-and-perf.test.ts exit 0 | Tests 2 passed (2) | disk before 1677 after 1677 4:28:27 PM
+tests/scene.sal.b1000-cigar-return.test.ts exit 0 | Tests 1 passed (1) | disk before 1677 after 1677 4:28:32 PM
+tests/scene.sal.b1000-rest-hand.test.ts exit 0 | Tests 2 passed (2) | disk before 1677 after 1677 4:28:36 PM
+tests/scene.sal.b1197-cut-sip.test.ts exit 0 | Tests 2 passed (2) | disk before 1677 after 1677 4:28:39 PM
+tests/scene.sal.b1813-sip1-looks.test.ts exit 0 | Tests 6 passed (6) | disk before 1677 after 1677 4:28:42 PM
+tests/scene.sal.b2518-brow-fold-nostril.test.ts exit 0 | Tests 3 passed (3) | disk before 1677 after 1677 4:28:44 PM
+tests/scene.sal.b2763-eyeball-radial-guard.test.ts exit 0 | Tests 3 passed (3) | disk before 1677 after 1677 4:28:45 PM
+tests/scene.sal.b707-sip-look.test.ts exit 0 | Tests 16 passed (16) | disk before 1677 after 1677 4:35:47 PM
+tests/scene.sal.b720-hand-rule.test.ts exit 0 | Tests 5 passed (5) | disk before 1677 after 1677 4:36:32 PM
+tests/scene.sal.b798-holdsteps.test.ts exit 0 | Tests 4 passed (4) | disk before 1677 after 1677 4:37:02 PM
+tests/scene.sal.b931-gather.test.ts exit 0 | Tests 6 passed (6) | disk before 1677 after 1677 4:37:41 PM
+tests/scene.sal.befores-keep.test.ts exit 0 | Tests 2 passed (2) | disk before 1677 after 1677 4:37:43 PM
+tests/scene.sal.befores-knocks.test.ts exit 0 | Tests 1 passed (1) | disk before 1677 after 1677 4:37:49 PM
+tests/scene.sal.cigar-drawn.test.ts exit 0 | Tests 7 passed (7) | disk before 1677 after 1677 4:38:20 PM
+tests/scene.sal.collar-cap.test.ts exit 0 | Tests 4 passed (4) | disk before 1677 after 1677 4:38:28 PM
+tests/scene.sal.collar-yield-edges.test.ts exit 0 | Tests 2 passed (2) | disk before 1677 after 1677 4:38:30 PM
+tests/scene.sal.collar.test.ts exit 0 | Tests 3 passed (3) | disk before 1677 after 1677 4:38:32 PM
+tests/scene.sal.concurrency.test.ts exit 0 | Tests 2 passed (2) | disk before 1677 after 1677 4:38:40 PM
+tests/scene.sal.draw-cost.test.ts exit 0 | Tests 5 passed (5) | disk before 1677 after 1677 4:43:01 PM
+tests/scene.sal.ended-pace.test.ts exit 0 | Tests 5 passed (5) | disk before 1677 after 1677 4:43:04 PM
+tests/scene.sal.engine-integration.test.ts exit 0 | Tests 2 passed (2) | disk before 1677 after 1677 4:44:54 PM
+tests/scene.sal.fold1-one-track.test.ts exit 0 | Tests 1 passed (1) | disk before 1677 after 1677 4:44:57 PM
+tests/scene.sal.handsteps.test.ts exit 0 | Tests 10 passed (10) | disk before 1677 after 1677 4:46:14 PM
+tests/scene.sal.head-cost.test.ts exit 0 | Tests 16 passed (16) | disk before 1677 after 1677 4:46:43 PM
+tests/scene.sal.head-nod.test.ts exit 0 | Tests 6 passed (6) | disk before 1677 after 1677 4:47:09 PM
+tests/scene.sal.head-seat.test.ts exit 0 | Tests 2 passed (2) | disk before 1677 after 1677 4:47:45 PM
+tests/scene.sal.head-serve.test.ts exit 0 | Tests 2 passed (2) | disk before 1677 after 1677 4:47:52 PM
+tests/scene.sal.head-slice.test.ts exit 0 | Tests 25 passed (25) | disk before 1677 after 1677 4:48:50 PM
+tests/scene.sal.head-takeoff-calledoff.test.ts exit 0 | Tests 6 passed (6) | disk before 1677 after 1677 4:48:56 PM
+tests/scene.sal.head-takeoff.test.ts exit 0 | Tests 2 passed (2) | disk before 1677 after 1677 4:49:03 PM
+tests/scene.sal.headsteps.test.ts exit 0 | Tests 2 passed (2) | disk before 1677 after 1677 4:49:11 PM
+tests/scene.sal.headsum-once.test.ts exit 0 | Tests 4 passed (4) | disk before 1677 after 1677 4:49:45 PM
+tests/scene.sal.idle-start.test.ts exit 0 | Tests 7 passed (7) | disk before 1677 after 1677 4:52:55 PM
+tests/scene.sal.jaw-open-parity.test.ts exit 0 | Tests 3 passed (3) | disk before 1677 after 1677 4:52:57 PM
+tests/scene.sal.joined.test.ts exit 0 | Tests 14 passed (14) | disk before 1677 after 1677 4:53:18 PM
+tests/scene.sal.k4-brow-and-skin.test.ts exit 0 | Tests 4 passed (4) | disk before 1677 after 1677 4:53:20 PM
+tests/scene.sal.laugh-line-at-start.test.ts exit 0 | Tests 3 passed (3) | disk before 1677 after 1677 4:53:32 PM
+tests/scene.sal.laugh-look.test.ts exit 0 | Tests 9 passed (9) | disk before 1677 after 1677 4:54:45 PM
+tests/scene.sal.laugh-stop-headstep.test.ts exit 0 | Tests 4 passed (4) | disk before 1677 after 1677 4:54:58 PM
+tests/scene.sal.lid-edge-and-glint.test.ts exit 0 | Tests 8 passed (8) | disk before 1677 after 1677 4:55:00 PM
+tests/scene.sal.lifecycle.test.ts exit 0 | Tests 4 passed (4) | disk before 1677 after 1677 4:55:18 PM
+tests/scene.sal.lip-seam-parity.test.ts exit 0 | Tests 2 passed (2) | disk before 1677 after 1677 4:55:19 PM
+tests/scene.sal.loading.test.ts exit 0 | Tests 7 passed (7) | disk before 1677 after 1677 4:55:21 PM
+tests/scene.sal.money-top-landing.test.ts exit 0 | Tests 2 passed (2) | disk before 1677 after 1677 4:55:23 PM
+tests/scene.sal.mouth-drawn.test.ts exit 0 | Tests 4 passed (4) | disk before 1677 after 1677 4:55:46 PM
+tests/scene.sal.pbr-and-budget.test.ts exit 0 | Tests 4 passed (4) | disk before 1677 after 1676 4:55:52 PM
+tests/scene.sal.pitch30-clearance.test.ts exit 0 | Tests 2 passed (2) | disk before 1676 after 1676 4:56:32 PM
+tests/scene.sal.places.test.ts exit 0 | Tests 3 passed (3) | disk before 1676 after 1676 4:56:34 PM
+tests/scene.sal.plainchange.test.ts exit 0 | Tests 4 passed (4) | disk before 1676 after 1676 4:56:38 PM
+tests/scene.sal.played.test.ts exit 0 | Tests 7 passed (7) | disk before 1676 after 1676 4:56:41 PM
+tests/scene.sal.rough-albedo-card.test.ts exit 0 | Tests 1 passed (1) | disk before 1676 after 1676 4:56:42 PM
+tests/scene.sal.rough-cull.test.ts exit 0 | Tests 1 passed (1) | disk before 1676 after 1676 4:56:43 PM
+tests/scene.sal.rough-shape-parity.test.ts exit 0 | Tests 2 passed (2) | disk before 1676 after 1676 4:56:44 PM
+tests/scene.sal.serve-step.test.ts exit 0 | Tests 2 passed (2) | disk before 1676 after 1676 4:57:02 PM
+tests/scene.sal.serve.test.ts exit 0 | Tests 10 passed (10) | disk before 1676 after 1676 4:57:49 PM
+tests/scene.sal.sip-glass.test.ts exit 0 | Tests 5 passed (5) | disk before 1676 after 1676 4:58:08 PM
+tests/scene.sal.slerp-alias.test.ts exit 0 | Tests 1 passed (1) | disk before 1676 after 1676 4:58:09 PM
+tests/scene.sal.slice-keys.test.ts exit 0 | Tests 1 passed (1) | disk before 1676 after 1676 4:58:12 PM
+tests/scene.sal.smoke-stress.test.ts exit 0 | Tests 4 passed (4) | disk before 1676 after 1676 4:58:26 PM
+tests/scene.sal.smoke-track.test.ts exit 0 | Tests 3 passed (3) | disk before 1676 after 1676 4:58:32 PM
+tests/scene.sal.smokecaption.test.ts exit 0 | Tests 8 passed (8) | disk before 1676 after 1676 4:58:37 PM
+tests/scene.sal.steptalk.test.ts exit 0 | Tests 6 passed | 3 expected fail (9) | disk before 1676 after 1676 4:58:38 PM
+tests/scene.sal.sync-fan.test.ts exit 0 | Tests 2 passed (2) | disk before 1676 after 1676 4:58:54 PM
+tests/scene.sal.takeoff-fingers.test.ts exit 0 | Tests 2 passed (2) | disk before 1676 after 1676 4:59:00 PM
+tests/scene.sal.takeoff-onehold.test.ts exit 0 | Tests 2 passed (2) | disk before 1676 after 1676 4:59:11 PM
+tests/scene.sal.takeoff-slide.test.ts exit 0 | Tests 2 passed (2) | disk before 1676 after 1676 4:59:17 PM
+tests/scene.sal.takeoff.test.ts exit 0 | Tests 3 passed (3) | disk before 1676 after 1676 4:59:19 PM
+tests/scene.sal.tier-switch.test.ts exit 0 | Tests 2 passed (2) | disk before 1676 after 1676 4:59:27 PM
+tests/scene.sal.transitions.test.ts exit 0 | Tests 5 passed (5) | disk before 1676 after 1676 4:59:47 PM
+tests/scene.sal.vr-and-resilience.test.ts exit 0 | Tests 3 passed (3) | disk before 1676 after 1676 4:59:54 PM
+tests/scene.sal.walkhome-cutters.test.ts exit 0 | Tests 34 passed (34) | disk before 1676 after 1676 5:02:44 PM
+tests/scene.sal.walkhome-seeds.test.ts exit 0 | Tests 11 passed (11) | disk before 1676 after 1676 5:06:28 PM
+tests/scene.sal.walkhome-table.test.ts exit 0 | Tests 1 passed (1) | disk before 1676 after 1676 5:06:37 PM
+tests/scene.sal.walkhome.test.ts exit 0 | Tests 4 passed (4) | disk before 1676 after 1676 5:06:49 PM
+tests/scene.sal.wrist.test.ts exit 0 | Tests 3 passed (3) | disk before 1676 after 1676 5:06:54 PM
+tests/scene.sal.wristjump.test.ts exit 0 | Tests 5 passed (5) | disk before 1676 after 1676 5:07:22 PM
+tests/world.sal.bodymask.whole.test.ts exit 0 | Tests 2 passed (2) | disk before 1676 after 1676 5:08:17 PM
+tests/world.sal.browband.test.ts exit 0 | Tests 2 passed (2) | disk before 1676 after 1676 5:08:20 PM
+tests/world.sal.eyewhite.test.ts exit 0 | Tests 2 passed (2) | disk before 1676 after 1676 5:08:21 PM
+tests/world.sal.sockets.test.ts exit 0 | Tests 8 passed | 5 expected fail (13) | disk before 1676 after 1676 5:09:57 PM
+tests/scene.sal.b2611-brow-holes.browser.test.ts exit 0 | Tests 4 passed (4) | ports seen: 4614 | up before 0 after 1 | disk before 1676 after 1676 5:13:45 PM
+tests/scene.sal.b2617-laugh-eye-opening.browser.test.ts exit 0 | Tests 4 passed (4) | ports seen: 4537 | up before 0 after 1 | disk before 1676 after 1676 5:15:22 PM
+tests/scene.sal.b2712-laugh-pupil-hidden.browser.test.ts exit 0 | Tests 2 passed (2) | ports seen: 4569 | up before 0 after 1 | disk before 1676 after 1676 5:17:14 PM
+tests/scene.sal.blink-slit.browser.test.ts exit 0 | Tests 1 passed (1) | ports seen: 4533 | up before 0 after 1 | disk before 1676 after 1676 5:19:32 PM
+tests/scene.sal.closed-lid-colour.browser.test.ts exit 0 | Tests 1 passed (1) | ports seen: 40429 | up before 0 after 1 | disk before 1676 after 1676 5:21:26 PM
+tests/scene.sal.closed-lid-spread.browser.test.ts exit 0 | Tests 1 passed (1) | ports seen: 4869 | up before 0 after 1 | disk before 1676 after 1676 5:22:55 PM
+tests/scene.sal.collar-fold-dark.browser.test.ts exit 0 | Tests 1 passed | 1 expected fail (2) | ports seen: 4765 | up before 0 after 1 | disk before 1676 after 1676 5:24:25 PM
+tests/scene.sal.collar.browser.test.ts exit 0 | Tests 8 passed | 1 expected fail (9) | ports seen: 36807 42561 | up before 0 after 0 | disk before 1676 after 1676 5:26:21 PM
+tests/scene.sal.eye-glint.browser.test.ts exit 0 | Tests 6 passed | 2 expected fail (8) | ports seen: 4573 | up before 0 after 1 | disk before 1676 after 1676 5:35:24 PM
+tests/scene.sal.eyewhite-film.browser.test.ts exit 0 | Tests 1 passed (1) | ports seen: 4735 | up before 0 after 1 | disk before 1676 after 1676 5:37:33 PM
+tests/scene.sal.laugh-flap.browser.test.ts exit 0 | Tests 1 passed (1) | ports seen: 4791 | up before 0 after 1 | disk before 1676 after 1676 5:39:35 PM
+tests/scene.sal.rough-lid-wedge-block.browser.test.ts exit 0 | Tests 1 passed (1) | ports seen: 4827 | up before 0 after 1 | disk before 1676 after 1676 5:41:01 PM
+tests/scene.sal.under-eye-color.browser.test.ts exit 0 | Tests 2 passed (2) | ports seen: 4705 4863 | up before 0 after 1 | disk before 1676 after 1676 5:44:37 PM
+tests/scene.sal.whole-blink.browser.test.ts exit 0 | Tests 1 passed (1) | ports seen: 4568 | up before 0 after 1 | disk before 1676 after 1676 5:47:16 PM

@@ -44,3 +44,15 @@ b2701 (2), lid-rim (1), lower-lip-step (1) stand on the joiner's print under Sal
 UNKNOWN: why the film Lab record row is red with 45814ad0 beyond what its line says (man.ts's sum in the record is not the tree's; the
 record is not my file and stays as it is, B5303).
 At the end: tree on agent/sal2-wrist-trial ff16c96a, status 0, no vite, chromium or vitest left.
+
+## (3) The 96 green own files on 45814ad0 itself, one at a time, 4:27:38 to 5:47:17 PM (prints/b5981/g.rows.txt)
+
+No ruling having come by 4:27 PM, read by default. The reader scratch/b5981.g.sh was pushed before its run (dca0f422); its head text says
+"Written 4:28 PM", the clock read 4:27 PM: my slip of one minute, the file left as pushed.
+- 96 files read (82 unit, 14 browser), 96 exit 0, 0 red. Rows 441 = 429 green, 12 expected fail, 0 red.
+- Beside the lay anew's reading of the same 96 (prints/b5950/l.own.txt): every file's exit and count line the same, 96 THE SAME, 0 DIFFER.
+- So 45814ad0 itself now stands read whole in my own files: 105 files, 96 green and the 9 red read at B5906.
+- Ports of the 14 browser files: 4614, 4537, 4569, 4533, 40429, 4869, 4765, 36807/42561, 4573, 4735, 4791, 4827, 4705/4863, 4568; none 4810.
+  13 of 14 left a vite process at file end, killed by the chain.
+- Disk 1,676 to 1,677 MB before each file; 1,676 at the end. Tree back on agent/sal2-wrist-trial ff16c96a, status 0; no vite, chromium or
+  vitest left.

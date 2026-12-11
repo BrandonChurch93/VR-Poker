@@ -1,0 +1,17 @@
+START ff16c96a485b0334fda4c5d30cebbd7f64983f07 disk 1677 4:27:37 PM
+on 45814ad0 45814ad0 | status 0 disk 1677 4:27:38 PM
+LEFT after scene.sal.b2611-brow-holes.browser: 30356, killed
+LEFT after scene.sal.b2617-laugh-eye-opening.browser: 895, killed
+LEFT after scene.sal.b2712-laugh-pupil-hidden.browser: 2256, killed
+LEFT after scene.sal.blink-slit.browser: 3743, killed
+LEFT after scene.sal.closed-lid-colour.browser: 5562, killed
+LEFT after scene.sal.closed-lid-spread.browser: 7117, killed
+LEFT after scene.sal.collar-fold-dark.browser: 8452, killed
+LEFT after scene.sal.eye-glint.browser: 11386, killed
+LEFT after scene.sal.eyewhite-film.browser: 17958, killed
+LEFT after scene.sal.laugh-flap.browser: 19670, killed
+LEFT after scene.sal.rough-lid-wedge-block.browser: 21327, killed
+LEFT after scene.sal.under-eye-color.browser: 24160, killed
+LEFT after scene.sal.whole-blink.browser: 25495, killed
+GREEN DONE: 96 read, 0 red files | status 0 disk 1676 5:47:17 PM
+ALL DONE tree ff16c96a | status 0 disk 1676 5:47:18 PM
