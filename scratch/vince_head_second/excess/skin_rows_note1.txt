@@ -1,0 +1,35 @@
+skin_rows_note1.txt -- a dated note beside skin_rows_words.txt (which is not reworded), written 12:16:15 AM MT, Friday December 11, by
+/root/vince_head_second: the reads against the page's forecast, on the lead's B6074 (7). Numbers are MEASURED in the print
+not_met_table.skin_rows.print.txt (99 lines, no line cut; files and the kept stills alone; two runs, rough 0.7 s and 141 MB of memory, film
+1.2 s and 245 MB; root free 1,673 MB before and after: 0 MB) unless said RECKONED or UNKNOWN. No word on how a still reads to the eye.
+
+CONTROLS. (a) The tool prints the still's skin q and peak q by column but does NOT itself set them beside the print line11_level, as the
+ words said it would; I set them side by side by reading both prints: the 11 skin q and the 11 peak q read the same to 0.1 on both tiers
+ (44 numbers). (b) The raster's own line: rough 365 in 6 columns and 366 in 5; film 366 in all 11; the reader's is 365. (c) The eyeballs
+ stand 105 to 106 thousandths over the lips' mean, 49 to 52 to either side, and 37 to 44 BEHIND it in z: so y is up and z runs to the front.
+ The two eyeballs are 100.6 thousandths apart: the file's thousandth is not taken here as a millimetre of a man.
+
+F1 (peak rows y 357..363): every cell showing skin, its own paint (448 of 448 in every column, both tiers): AS FORECAST. The normal's up part
+   -0.05 to -0.15 rough, -0.05 to +0.08 film (over -0.3): AS FORECAST. Their place: the rows' mean 12.8 to 13.1 thousandths over the lips'
+   mean; I forecast 2 to 12: WRONG by about 1 (and the rows themselves reach higher than their mean; 1 px is 2.10 and 2.11 thousandths).
+F2 (skin rows y 351..353): every cell showing skin, its own paint (192 of 192): AS FORECAST. The normal's up part under -0.3 in 10 of 11
+   columns on rough (-0.31 to -0.75; x 637 reads -0.17) and in 8 of 11 on film (-0.47 to -0.78 in x 639..646; x 637 +0.09, x 638 -0.20,
+   x 647 -0.23): AS FORECAST (6 or more). Their place: 29.3 to 29.7 thousandths over the lips' mean, and in z 8.6 to 15.6 thousandths before
+   the peak rows' place in x 639..646 on rough (8.7 to 17.7 on film); 9 of 11 columns by 5 or more on each tier.
+   SO, RECKONED by place and normal (the file names no such part): in the middle columns the reader's skin rows stand on faces turned
+   downward, before the skin over the lip and 16.5 thousandths over the peak rows: the under side of the nose. The peak rows stand on
+   skin turned to the front, over the lip.
+F3 (paint or after): the unlit colour (texel times COLOR_0; COLOR_0 reads 1.000 there, so the texel alone) gives peak less skin, at the
+   still's own rows, a middle of -0.81 on both tiers (by column -0.2 to -1.9 rough, -0.2 to -2.1 film); the still's middle is -3.49 rough
+   and -3.31 film. AS FORECAST (between -2.0 and +0.5). What is left, still's less unlit's: a middle of -2.85 rough, -2.51 film (RECKONED,
+   a difference of two reads). So about a quarter of the still's difference is in the texels (MEASURED: the paint under the nose holds a
+   little more red share than the paint over the lip: q about 17.1 against 16.3) and about three quarters comes after the texels.
+   Beside it, MEASURED: the still's q stands UNDER the unlit q everywhere, by about 2.4 in the skin rows (film middle 17.09 to 14.70) and by
+   about 5.4 at the peak rows (16.3 to 10.9); R / G falls from about 1.60 to 1.50 in the skin rows and from about 1.54 to 1.30 in the peak
+   rows. The peak rows' px are the brighter (about 176, 135, 117 against 114, 77, 63). WHICH of light or grade takes the more red share
+   from the brighter px: UNKNOWN by this read (the light's file is not run here).
+F4: AS FORECAST. F5: rough reads the same kind as film: AS FORECAST.
+
+NOT READ HERE: my own earlier prints not_met_table.normal_seat (addendum AI: the normal's y by row -14 to -1 on the 28 columns) and
+ not_met_table.grade_share (addendum Z: the skin grade's share by row) read near this ground; they are not set beside this print yet.
+WHAT THIS DOES NOT SAY: nothing here moves or rewords bar U1 to U3 or the reader's recipe; line 11 stays NOT MET by name on both tiers.
