@@ -94,3 +94,19 @@ base's 10.256 mm: MISSED, 11.767 mm; the count and the forecast part at welded p
 before the skin on the trial and 1.641 mm on the base. Rows outside the named shapes 0: so.
 
 UNKNOWN: how the second mouth's fit would lay his ring and fans on a rim so moved; any draw; how the lips are seen.
+
+## The second mouth's side, STATED by him by mail at 12:22:05 AM, Dec 11 (not read here)
+
+His prints: scratch/mouth_builder_second-tools at d5d27d9b, b6044/c41.table.txt (table41.py, slit41.py), on his fit
+eff5cb15 of the trial.
+
+- The piece hangs on no skin point; three of its rim rows lie on skin points at 0.000 mm: 12492 on 1705, 12418 on
+  2343, 12454 on 2342.
+- Least move of his rim rows at rest that puts what is left behind the skin at ticks 71 and 100: left 12492 to 12496
+  inward 0.75 | 0.75 mm, back 3.00 | 3.25 mm; left 12418, 12498 inward 0.50 | 1.00 mm; right 12454, 12177 inward
+  0.25 | 0.25 mm.
+- Each such move takes his rim off the lip's edge and opens a slit into the bag: at the far eye 18 | 26 px for the
+  inward moves, 55 | 49 px for back. He does not put a move of his rim alone forward.
+
+Beside the read above (MEASURED here): 12418 and 12492 are the two places that read as welded to the skin and stand
+before the facing skin (7.783 and 2.689 mm at tick 71). The lead rules; nothing is made on either table.

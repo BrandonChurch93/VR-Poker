@@ -5391,3 +5391,54 @@ trial mend of the rim on scratch in the gap before chain 8.
   stand under a draw's. None of these numbers is mine.
 - Heartbeat: this section was committed while chain 8 (job 1213) ran in
   the private copy; docs alone, no tool, no head file.
+
+## The by-value read of the scratch film: chain 8, its 18 reds and their cause (11:52 PM Dec 10 to 12:16 AM Dec 11)
+
+- MEASURED: job 1213 (chain 8 on the fs1 fits, 1,192 s): 101 passed, 166 red by value, 95 unread; red by value now
+  and not by value on the standing folder: 18 by the job's print. Mailed at once at 11:52 PM.
+- The cause, MEASURED by files: each of those rows fails on its record's own line `filesThatDifferFromTheCommit`
+  (bar 0); in the private copy the nine records read 49 to 56, since the copy holds the earlier chains' records. None
+  of them fails on a value of the head.
+- My slip: job 1212's last line counts the copy against the standing FOLDER. The chains were handed the fs1 fits
+  (film a07f6bdb, rough 695d329a), meant so from job 1209 on, and their base is the standing pair over fs1 in a
+  private copy (`suite_rows_standing_pair_over_fs1_in_a_copy_after_chains_8_and_9.json`: 170 passed, 189 red by value,
+  3 unread). Against that base: red by value after chain 8 and not there: 0. My mail of 11:55 PM named the fits as the
+  slip; corrected by mail at 11:57 PM.
+- Like with like, leaf by leaf (`records_of_a_copy_beside_the_folders.py`):
+  six records of job 1213's read step, scratch beside standing, both over fs1: 0 numbers part, 0 words part
+  (`rhf6/unit_by_value/chain8_fs1_records_scratch_beside_standing_over_fs1.json`);
+  job 1218 (chain 8 on the join's fits 883c6eb2 and 6d6ee6fb, 1,186 s): nine records, scratch beside the folder's
+  own: 0 numbers part, 0 words part; the leaves that differ end in says, commit, filesThatDifferFromTheCommit, file,
+  sha256, still (`rhf6/unit_by_value/chain8j_records_scratch_beside_the_folders_on_the_joins_fits.json`).
+- After job 1218 the copy reads 102 passed, 166 red by value, 94 unread; the same 18 names stand red on the
+  files-differing line. That line cannot read 0 in a private copy; those rows are read by their records' values, as
+  above.
+- NOT READ: the neck step of chain 8 (its tree /tmp/w/jn is gone from this machine); it was left out of job 1218 and
+  failed in job 1213 ("cannot change to /tmp/w/jn").
+- From job 1220 on the chains run through job 1218's file (the join's fits).
+
+## B6073 (5): the rim's least further move on paper (12:18 AM, Dec 11): the rim alone does not reach 0
+
+- MEASURED by files on the trial as fitted here (ff39c83c; the second mouth STATED eff5cb15 for his fit): px counted
+  10 and 4 at ticks 71 and 100, all at the frame's left; two loop places stand before the skin (7.783 and 2.689 mm
+  at tick 71). Pushed back with the piece's own points held: further move at weight 1 11.767 mm (viseme_E,
+  viseme_I), 9.499 mm (viseme_SS); px left 8 and 3 on the piece's ring points 12493 to 12498 and its fans' middles.
+- One forecast line MISSED: "further move under the base's 10.256 mm" read 11.767 mm; count and forecast part at
+  welded point 12418 (7.783 mm before the skin on the trial, 1.641 mm on the base).
+- UNKNOWN: how the second mouth's fit would lay his piece on a rim so moved; any draw; how the lips are seen.
+- Words, forecast and read: `RIM_PAPER_B6073_WORDS_FORECAST.md`; reports in `b6073/`. No make, no draw; nothing
+  named, offered or laid.
+
+## The by-value read of the scratch film: chain 4 (the chin) on the join's fits (12:32 AM, Dec 11)
+
+- MEASURED: job 1220 (chain 4 through job 1218's file, 671 s, exit 0): 132 passed, 168 red by value, 62 unread
+  (after chain 8 on the join's fits: 102, 166, 94).
+- The two rows red by value now that were unread before: the chin at line A6.79's frame 171, film, at 26.3 and at
+  70 handed to the camera (B3503 (2)); both are red by value on the standing folder too. New reds: 0.
+- The rows "by value now, not on the folder": the same names as after chain 8 (the files-differing line; 18 by the
+  job's print, which cuts names at 200 letters; 19 by whole names).
+- Like with like, leaf by leaf, the two records chain 4 wrote (chin_px_at_line_A6.79_film.json, 694 leaves;
+  chin_before_the_body_on_the_page.json, 1,267 leaves), scratch beside the folder's: 0 numbers part; 1 word parts in
+  each, the head file's sha256 (a4ed93f6 beside ecafd11e)
+  (`rhf6/unit_by_value/chain4j_records_scratch_beside_the_folders_on_the_joins_fits.json`).
+- a4ed93f6 stays on scratch, named to no one but the lead (B6030 (3)).
