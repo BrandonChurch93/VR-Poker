@@ -1,0 +1,605 @@
+ADDENDUM Y TO THE NOT MET FILE -- written 8:03:17 PM MT by before_curve_addendum.sh. The read named in Report 284 as done while
+waiting on nothing: what stands BEFORE the page's tone curve on the kept lit stills of the placed pair (85a2bb58) at the join's C rest, close
+view and seat view, rough and film. It follows addendum X, whose word 2 left UNKNOWN why a px taken back through the colour step and the curve
+stands under its own unlit q. A read by files and kept stills alone: no make, no draw, no build, no test. NO BAR IS MOVED AND NO ROW IS CALLED
+MET; nothing here judges a row. No file of the tree is changed. No word is said on how a still reads to the eye. All MEASURED by the four
+runs below unless marked. X is a px of the lit still taken back through both steps (linear); a is the same px's unlit drawn colour made linear.
+
+PART 1. THE LINES IN WORDS, each number checked by this script to stand in the outputs below, or taken from them by awk:
+1. F1 (written before any number): NOT so, in all four runs. In set OVER, over the steps of 20 px or more, the ratio X / a stands at a G/R
+   from 1.741 to 1.760 and a B/R from 1.569 to 1.573 (close rough); 1.736 to 1.752 and 1.565 to 1.574 (close film); 1.739 to 1.751 and 1.568
+   to 1.580 (seat rough); 1.743 to 1.754 and 1.567 to 1.580 (seat film). White's is 1.000, 1.000; the lamp's is 0.791, 0.539. Within 0.05 of
+   white's in every step: NO; of the lamp's: NO; all four.
+2. F2 (written before any number): NOT so, in all four runs: the leftover's share, greatest of the steps' middles, is 0.0739 with white and
+   0.0424 with the lamp's colour (close rough); 0.0736 and 0.0423 (close film); 0.0721 and 0.0389 (seat rough); 0.0737 and 0.0369 (seat
+   film); the words asked under 0.02. By the words: NEITHER: UNKNOWN.
+3. WHAT THE RATIO IS, in numbers and no more: over all the px of each set (OVER, UNDER, BEHIND) of each run, 12 set lines: the ratio's R from 0.201 to 0.426; its G/R from 1.743 to 1.757; its B/R from 1.546 to 1.577.
+   So in these sets the px before the curve stands at its own unlit colour, channel by channel, times one triple whose G/R and B/R are those,
+   while the triple's size (its R) changes with the set and the view. The steps' own lines stand in part 4.
+4. (3), named after the first run was read: X's own G/R and B/R (not divided by a), set OVER, steps of 20 px or more: 0.572 to 0.678 and
+   0.438 to 0.503 where a's are 0.328 to 0.384 and 0.278 to 0.321 (close rough); 0.589 to 0.683 and 0.450 to 0.511 where a's are 0.340 to
+   0.391 and 0.287 to 0.326 (close film); 0.609 to 0.668 and 0.462 to 0.498 where a's are 0.348 to 0.382 and 0.294 to 0.317 (seat rough);
+   0.618 to 0.683 and 0.460 to 0.512 where a's are 0.351 to 0.391 and 0.292 to 0.325 (seat film).
+5. (4), named after the four runs of the second form were read: with the texel alone in place of a (a without the file's COLOR_0), the
+   G/R and B/R of X / t, set OVER, steps of 20 px or more: 1.741 to 1.760 and 1.569 to 1.573 (close rough); 1.736 to 1.752 and 1.565 to 1.574
+   (close film); 1.739 to 1.751 and 1.568 to 1.580 (seat rough); 1.743 to 1.754 and 1.567 to 1.580 (seat film). Both within 0.05 of the
+   lamp's in every step: NO, all four. The middle of COLOR_0 over the px of each set, as the (4) lines print it:
+      bcr_close_rough: set OVER, all its px: left out for a channel of P under 1 of 255: 0 | P, the px's mean of COLOR_0, the middle: R 255.0, G 255.0, B 255.0 of 255
+      bcr_close_rough: set UNDER, all its px: left out for a channel of P under 1 of 255: 0 | P, the px's mean of COLOR_0, the middle: R 255.0, G 255.0, B 255.0 of 255
+      bcr_close_rough: set BEHIND, all its px: left out for a channel of P under 1 of 255: 0 | P, the px's mean of COLOR_0, the middle: R 255.0, G 255.0, B 255.0 of 255
+      bcr_close_film: set OVER, all its px: left out for a channel of P under 1 of 255: 0 | P, the px's mean of COLOR_0, the middle: R 255.0, G 255.0, B 255.0 of 255
+      bcr_close_film: set UNDER, all its px: left out for a channel of P under 1 of 255: 0 | P, the px's mean of COLOR_0, the middle: R 255.0, G 255.0, B 255.0 of 255
+      bcr_close_film: set BEHIND, all its px: left out for a channel of P under 1 of 255: 0 | P, the px's mean of COLOR_0, the middle: R 255.0, G 255.0, B 255.0 of 255
+      bcr_seat_rough: set OVER, all its px: left out for a channel of P under 1 of 255: 0 | P, the px's mean of COLOR_0, the middle: R 255.0, G 255.0, B 255.0 of 255
+      bcr_seat_rough: set UNDER, all its px: left out for a channel of P under 1 of 255: 0 | P, the px's mean of COLOR_0, the middle: R 255.0, G 255.0, B 255.0 of 255
+      bcr_seat_rough: set BEHIND, all its px: left out for a channel of P under 1 of 255: 0 | P, the px's mean of COLOR_0, the middle: R 255.0, G 255.0, B 255.0 of 255
+      bcr_seat_film: set OVER, all its px: left out for a channel of P under 1 of 255: 0 | P, the px's mean of COLOR_0, the middle: R 255.0, G 255.0, B 255.0 of 255
+      bcr_seat_film: set UNDER, all its px: left out for a channel of P under 1 of 255: 0 | P, the px's mean of COLOR_0, the middle: R 255.0, G 255.0, B 255.0 of 255
+      bcr_seat_film: set BEHIND, all its px: left out for a channel of P under 1 of 255: 0 | P, the px's mean of COLOR_0, the middle: R 250.4, G 245.5, B 245.1 of 255
+   (those lines are parts of the (4) lines, taken by grep -o; the whole lines stand in part 4).
+6. THE LIGHTS' COLOURS AS config/look.json WRITES THEM, lines 7 to 96 (its lightGroups, by my read of the keys' line numbers; only the
+   matched words are printed, not the whole lines), with whether the G byte is above the R byte:
+      look.json line 9: "colour": "#ffe6c2" | R 255, G 230, B 194 of 255 | G above R: NO
+      look.json line 26: "sky": "#ffe6c2" | R 255, G 230, B 194 of 255 | G above R: NO
+      look.json line 27: "ground": "#000000" | R 0, G 0, B 0 of 255 | G above R: NO
+      look.json line 74: "shadeInside": "#fff0c8" | R 255, G 240, B 200 of 255 | G above R: NO
+      look.json line 75: "bulb": "#ffe9b0" | R 255, G 233, B 176 of 255 | G above R: NO
+      look.json line 80: "colour": "#ff3d8c" | R 255, G 61, B 140 of 255 | G above R: NO
+      look.json line 85: "tube": "#ff58b4" | R 255, G 88, B 180 of 255 | G above R: NO
+      look.json line 89: "sky": "#6a5a4a" | R 106, G 90, B 74 of 255 | G above R: NO
+      look.json line 90: "ground": "#120c08" | R 18, G 12, B 8 of 255 | G above R: NO
+   9 colours; with the G byte above the R byte: 0. So by these numbers the triple of word 3, whose G/R is above 1, is the colour of none
+   of the lights written there, alone or mixed (a mix of colours whose G is not above their R has no G above its R;
+   the bytes' order holds when they are made linear).
+7. WHAT GIVES THE TRIPLE: UNKNOWN. Not read here: whether the page's light on the head is those lights alone; whether the page multiplies
+   the texel by a colour of its own before its light; whether another pass stands between the head's own colour and the page's last pass.
+   A read that could part these, by kept stills alone, named for the lead and not begun: the same taking back on px of another thing of
+   the same still whose drawn colour the file writes plainly, to see whether its ratio stands at the same G/R and B/R.
+8. NO ROW IS JUDGED BY THIS; a ratio that stands is no proof of what the page does. The files that write the light and the page's steps are
+   not mine; I mend nothing there.
+NOT UNDONE, as addendum X says: the 8-bit rounding; the cuts to 0..1; the mean of the tier's samples and the lens's blur.
+
+PART 2. THE WORDS, whole, in their three forms (the first pushed before the tool existed; the second and third each pushed before the
+tool's form that runs them, each after numbers were read, and each says so): 43 lines, 5272 B
+before_curve_words.txt -- THE WORDS OF THE READ before_curve_read.py, WRITTEN AND PUSHED BEFORE THE TOOL EXISTS AND BEFORE ANY NUMBER OF IT IS READ.
+By /root/vince_head_second, named to the lead in Report 284 as the read done while waiting on nothing. It follows addendum X (the sum of B6014 (2)),
+whose word 2 left UNKNOWN why a px taken back through the page's colour step and tone curve stands 8.5 to 9.2 under its own unlit q. The numbers of
+addendum X were read before these words. A read by files and kept stills alone: no make, no draw, no build, no test; it writes prints alone; it
+rules nothing, moves no bar, calls no row met; no file of the tree is changed.
+
+TAKES IN: what page_steps_read.py takes in and makes (its own lines, taken from its file at run time, from its imports to the line before its part
+  (b)): the kept lit still of the placed pair at the join's C rest (close or seat, rough or film), each px of the columns' rows taken back through the
+  colour step and the tone curve to linear numbers X; the unlit drawn colour of the same px made linear, a; the three sets OVER, UNDER, BEHIND.
+GIVES OUT, for each set, by the lit still's Lum in steps of 10 (every step that holds a px), the middle over the step's px of:
+  (1) THE RATIO X / a, channel by channel (R, G, B), and of its G over its R and its B over its R. If a px were its unlit colour times one light,
+      this ratio would be that light's colour. Beside them, printed once: white (1, 1) and the lamp's "#ffe6c2" made linear (its G/R and B/R).
+  (2) A FIT IN TWO PARTS, for a white light: X = k a + s (1, 1, 1), k and s by least squares on the three channels of each px: the middle of k, of
+      s, of s as a share of X's Lum, and of what is left over (the root of the mean square of the three leftovers) as a share of X's Lum. And the
+      same with the lamp's colour W in place of white: X = k a W + s W.
+  One line a set with the same middles over all its px. q and Lum as before. No line is cut.
+WHAT WOULD COUNT AS EXPLAINING (written before any number; no bar of the table, and it moves none), set OVER, the steps of 20 px or more:
+  F1: if in every such step both G/R and B/R of the ratio stand within 0.05 of white's (1, 1), or both within 0.05 of the lamp's, the px before the
+      curve READS AS ITS UNLIT COLOUR TIMES THAT LIGHT; then the 8.5 to 9.2 is not explained by this read and stays UNKNOWN.
+  F2: if not F1, and for one of the two lights the leftover's middle is under 0.02 of X's Lum in every such step, the px READS AS ITS UNLIT COLOUR
+      TIMES THAT LIGHT PLUS A PART OF THE LIGHT'S OWN COLOUR that does not take the skin's colour; its share s of X's Lum is printed by step. What
+      that part is in the page (a shine, a light from the room, or other) this read does not say: UNKNOWN.
+  Neither: said so; UNKNOWN.
+  A fit that fits is no proof of what the page does: it says only that the numbers can be written so. No word is said on how a still reads to the eye.
+
+SECOND FORM OF THESE WORDS, ADDED AFTER THE FIRST RUN (seat, rough) WAS READ, and said so: nothing above is changed. That run's ratio X / a stood at
+ one G/R and one B/R in every step (its F1 line stands in the print), which is neither white's nor the lamp's. So one plain line is ADDED, named after
+ those numbers were seen and therefore no test of F1 or F2:
+ (3) THE PX'S OWN COLOUR BEFORE THE CURVE: for each set and step, the middle of X's own G over R and B over R (not divided by a), and once a set the
+     middle of a's R, G, B and of X's R, G, B; beside the lamp's G/R and B/R printed in the head line. One line a view and tier, set OVER, steps of
+     20 px or more: the least and greatest of the steps' middles of X's own G/R and B/R, and the same of a's. No bar; it rules nothing; that X's
+     colour stands near or far from a light's says nothing by itself of what the page does.
+ The tool's second form adds (3) and changes no other sum; the first run's output is kept (bcr_seat_rough.first.out).
+
+THIRD FORM OF THESE WORDS, ADDED AFTER ALL FOUR RUNS OF THE SECOND FORM WERE READ, and said so: nothing above is changed. In all four runs the ratio
+ X / a stood at one G/R and one B/R in every step and set, above 1, and no light written in config/look.json's lightGroups has its G byte above its R
+ byte. a is the texel times the file's COLOR_0. So one plain line is ADDED, named after those numbers were seen and therefore no test of F1 or F2:
+ (4) THE TWO PARTS OF a: for each set, all its px: the middle of P, the px's mean of COLOR_0 as the earlier tool holds it (R, G, B of 255); the
+     middle of the texel alone made linear, t = a / (P / 255); and the middle of X / t channel by channel with its G/R and B/R. One line a view
+     and tier, set OVER, steps of 20 px or more: the least and greatest of the steps' middles of the G/R and B/R of X / t, and whether both stand
+     within 0.05 of the lamp's in every step (YES or NO). No bar; it rules nothing; a YES would say only that the numbers can be written as the
+     texel alone times the lamp's colour, not what the page does. A px with a channel of P under 1 of 255 is left out and counted.
+ The tool's third form adds (4) and changes no other sum; the second form's outputs are kept (bcr_<view>_<tier>.second.out).
+
+PART 3. THE LINES THAT SETTLE, by grep from the four outputs (the set lines, the F1, F2, (3) and (4) lines of each run):
+===== close rough, set OVER: 13499 px, of them read 13499 (left out: a px not taken back whole, or with a channel of a or of X at nothing) | all its px: the ratio X / a: R 0.376, G 0.657, B 0.591; its G/R 1.747, B/R 1.571 | the fit with a white light: k 0.254, s 0.0938, s's share of X's Lum 0.472, the leftover's share 0.0697 | the fit with the lamp's colour: k 0.090, s 0.2135, s's share of X's Lum 0.878, the leftover's share 0.0337
+===== close rough, set UNDER: 11220 px, of them read 11220 (left out: a px not taken back whole, or with a channel of a or of X at nothing) | all its px: the ratio X / a: R 0.258, G 0.450, B 0.405; its G/R 1.743, B/R 1.570 | the fit with a white light: k 0.171, s 0.0589, s's share of X's Lum 0.480, the leftover's share 0.0705 | the fit with the lamp's colour: k 0.052, s 0.1342, s's share of X's Lum 0.897, the leftover's share 0.0331
+===== close rough, set BEHIND: 1287 px, of them read 1287 (left out: a px not taken back whole, or with a channel of a or of X at nothing) | all its px: the ratio X / a: R 0.201, G 0.352, B 0.317; its G/R 1.753, B/R 1.575 | the fit with a white light: k 0.144, s 0.0381, s's share of X's Lum 0.434, the leftover's share 0.0602 | the fit with the lamp's colour: k 0.074, s 0.0854, s's share of X's Lum 0.791, the leftover's share 0.0444
+F1 close rough, set OVER, 12 steps of 20 px or more: the ratio's G/R from 1.741 to 1.760, its B/R from 1.569 to 1.573 (least and greatest of the steps' middles) | within 0.05 of white's in every step: NO | within 0.05 of the lamp's in every step: NO
+F2 close rough: the leftover's share of X's Lum, greatest of the steps' middles: white 0.0739, the lamp's colour 0.0424 | under 0.02 in every step: white NO, the lamp's colour NO | s's share of X's Lum, least and greatest of the steps' middles: white 0.432 to 0.490, the lamp's colour 0.799 to 0.910 | by the words: NEITHER: UNKNOWN
+(3) close rough, set OVER, 12 steps of 20 px or more, least and greatest of the steps' middles: X's own G/R 0.572 to 0.678, B/R 0.438 to 0.503 | a's G/R 0.328 to 0.384, B/R 0.278 to 0.321 | the lamp's G/R 0.791, B/R 0.539; white's 1.000, 1.000
+(4) close rough, set OVER, 12 steps of 20 px or more, least and greatest of the steps' middles: X / t's G/R 1.741 to 1.760, B/R 1.569 to 1.573 | the lamp's G/R 0.791, B/R 0.539 | both within 0.05 of the lamp's in every step: NO
+===== close film, set OVER: 14134 px, of them read 14134 (left out: a px not taken back whole, or with a channel of a or of X at nothing) | all its px: the ratio X / a: R 0.363, G 0.634, B 0.570; its G/R 1.747, B/R 1.571 | the fit with a white light: k 0.243, s 0.0901, s's share of X's Lum 0.470, the leftover's share 0.0705 | the fit with the lamp's colour: k 0.083, s 0.2053, s's share of X's Lum 0.876, the leftover's share 0.0334
+===== close film, set UNDER: 11220 px, of them read 11220 (left out: a px not taken back whole, or with a channel of a or of X at nothing) | all its px: the ratio X / a: R 0.255, G 0.446, B 0.402; its G/R 1.744, B/R 1.570 | the fit with a white light: k 0.170, s 0.0576, s's share of X's Lum 0.479, the leftover's share 0.0719 | the fit with the lamp's colour: k 0.051, s 0.1314, s's share of X's Lum 0.897, the leftover's share 0.0310
+===== close film, set BEHIND: 704 px, of them read 704 (left out: a px not taken back whole, or with a channel of a or of X at nothing) | all its px: the ratio X / a: R 0.426, G 0.767, B 0.684; its G/R 1.757, B/R 1.577 | the fit with a white light: k 0.321, s 0.0506, s's share of X's Lum 0.424, the leftover's share 0.0602 | the fit with the lamp's colour: k 0.187, s 0.1115, s's share of X's Lum 0.772, the leftover's share 0.0413
+F1 close film, set OVER, 11 steps of 20 px or more: the ratio's G/R from 1.736 to 1.752, its B/R from 1.565 to 1.574 (least and greatest of the steps' middles) | within 0.05 of white's in every step: NO | within 0.05 of the lamp's in every step: NO
+F2 close film: the leftover's share of X's Lum, greatest of the steps' middles: white 0.0736, the lamp's colour 0.0423 | under 0.02 in every step: white NO, the lamp's colour NO | s's share of X's Lum, least and greatest of the steps' middles: white 0.445 to 0.490, the lamp's colour 0.821 to 0.919 | by the words: NEITHER: UNKNOWN
+(3) close film, set OVER, 11 steps of 20 px or more, least and greatest of the steps' middles: X's own G/R 0.589 to 0.683, B/R 0.450 to 0.511 | a's G/R 0.340 to 0.391, B/R 0.287 to 0.326 | the lamp's G/R 0.791, B/R 0.539; white's 1.000, 1.000
+(4) close film, set OVER, 11 steps of 20 px or more, least and greatest of the steps' middles: X / t's G/R 1.736 to 1.752, B/R 1.565 to 1.574 | the lamp's G/R 0.791, B/R 0.539 | both within 0.05 of the lamp's in every step: NO
+===== seat rough, set OVER: 385 px, of them read 385 (left out: a px not taken back whole, or with a channel of a or of X at nothing) | all its px: the ratio X / a: R 0.376, G 0.657, B 0.589; its G/R 1.748, B/R 1.572 | the fit with a white light: k 0.251, s 0.0915, s's share of X's Lum 0.471, the leftover's share 0.0698 | the fit with the lamp's colour: k 0.092, s 0.2081, s's share of X's Lum 0.873, the leftover's share 0.0340
+===== seat rough, set UNDER: 328 px, of them read 328 (left out: a px not taken back whole, or with a channel of a or of X at nothing) | all its px: the ratio X / a: R 0.277, G 0.481, B 0.436; its G/R 1.747, B/R 1.571 | the fit with a white light: k 0.178, s 0.0635, s's share of X's Lum 0.477, the leftover's share 0.0698 | the fit with the lamp's colour: k 0.052, s 0.1448, s's share of X's Lum 0.891, the leftover's share 0.0340
+===== seat rough, set BEHIND: 32 px, of them read 32 (left out: a px not taken back whole, or with a channel of a or of X at nothing) | all its px: the ratio X / a: R 0.381, G 0.651, B 0.568; its G/R 1.747, B/R 1.546 | the fit with a white light: k 0.293, s 0.0492, s's share of X's Lum 0.416, the leftover's share 0.0618 | the fit with the lamp's colour: k 0.172, s 0.1109, s's share of X's Lum 0.772, the leftover's share 0.0410
+F1 seat rough, set OVER, 8 steps of 20 px or more: the ratio's G/R from 1.739 to 1.751, its B/R from 1.568 to 1.580 (least and greatest of the steps' middles) | within 0.05 of white's in every step: NO | within 0.05 of the lamp's in every step: NO
+F2 seat rough: the leftover's share of X's Lum, greatest of the steps' middles: white 0.0721, the lamp's colour 0.0389 | under 0.02 in every step: white NO, the lamp's colour NO | s's share of X's Lum, least and greatest of the steps' middles: white 0.454 to 0.482, the lamp's colour 0.843 to 0.898 | by the words: NEITHER: UNKNOWN
+(3) seat rough, set OVER, 8 steps of 20 px or more, least and greatest of the steps' middles: X's own G/R 0.609 to 0.668, B/R 0.462 to 0.498 | a's G/R 0.348 to 0.382, B/R 0.294 to 0.317 | the lamp's G/R 0.791, B/R 0.539; white's 1.000, 1.000
+(4) seat rough, set OVER, 8 steps of 20 px or more, least and greatest of the steps' middles: X / t's G/R 1.739 to 1.751, B/R 1.568 to 1.580 | the lamp's G/R 0.791, B/R 0.539 | both within 0.05 of the lamp's in every step: NO
+===== seat film, set OVER: 392 px, of them read 392 (left out: a px not taken back whole, or with a channel of a or of X at nothing) | all its px: the ratio X / a: R 0.361, G 0.634, B 0.567; its G/R 1.750, B/R 1.572 | the fit with a white light: k 0.242, s 0.0893, s's share of X's Lum 0.474, the leftover's share 0.0709 | the fit with the lamp's colour: k 0.083, s 0.2029, s's share of X's Lum 0.877, the leftover's share 0.0333
+===== seat film, set UNDER: 334 px, of them read 334 (left out: a px not taken back whole, or with a channel of a or of X at nothing) | all its px: the ratio X / a: R 0.265, G 0.461, B 0.417; its G/R 1.745, B/R 1.571 | the fit with a white light: k 0.176, s 0.0630, s's share of X's Lum 0.479, the leftover's share 0.0718 | the fit with the lamp's colour: k 0.051, s 0.1438, s's share of X's Lum 0.895, the leftover's share 0.0319
+===== seat film, set BEHIND: 17 px, of them read 17 (left out: a px not taken back whole, or with a channel of a or of X at nothing) | all its px: the ratio X / a: R 0.398, G 0.694, B 0.621; its G/R 1.751, B/R 1.562 | the fit with a white light: k 0.290, s 0.0660, s's share of X's Lum 0.425, the leftover's share 0.0633 | the fit with the lamp's colour: k 0.156, s 0.1487, s's share of X's Lum 0.777, the leftover's share 0.0393
+F1 seat film, set OVER, 8 steps of 20 px or more: the ratio's G/R from 1.743 to 1.754, its B/R from 1.567 to 1.580 (least and greatest of the steps' middles) | within 0.05 of white's in every step: NO | within 0.05 of the lamp's in every step: NO
+F2 seat film: the leftover's share of X's Lum, greatest of the steps' middles: white 0.0737, the lamp's colour 0.0369 | under 0.02 in every step: white NO, the lamp's colour NO | s's share of X's Lum, least and greatest of the steps' middles: white 0.456 to 0.491, the lamp's colour 0.846 to 0.919 | by the words: NEITHER: UNKNOWN
+(3) seat film, set OVER, 8 steps of 20 px or more, least and greatest of the steps' middles: X's own G/R 0.618 to 0.683, B/R 0.460 to 0.512 | a's G/R 0.351 to 0.391, B/R 0.292 to 0.325 | the lamp's G/R 0.791, B/R 0.539; white's 1.000, 1.000
+(4) seat film, set OVER, 8 steps of 20 px or more, least and greatest of the steps' middles: X / t's G/R 1.743 to 1.754, B/R 1.567 to 1.580 | the lamp's G/R 0.791, B/R 0.539 | both within 0.05 of the lamp's in every step: NO
+
+PART 4. THE FOUR OUTPUTS OF THE THIRD FORM, WHOLE, each with what its run wrote of disk, memory, exit and times (one run at a time, nothing
+beside it):
+##### bcr_close_rough.out: 128 lines, 23733 B | before the run: root 1705 MB free;memory available 7088 MB; | exit 0 started 8:01:41 PM ended 8:01:51 PM; stderr 0 B
+page_steps_read.py close rough: the still /tmp/vh/joinrest/L_C_rough/vince_rough_close_rest.png | 170 columns x 488..657 | the line's px y1: least 467, middle 470, greatest 474 | 1 px is 0.349 thousandths at the lips | look.json: exposure 1.0, toneCurve aces, gain [1.13, 0.93, 0.93], lift [0, 0, 0], saturation 1 | sampler.ts: 9134 bytes, the 15 lines of its last pass each found once; the words bloom and glow in it: 0 | the earlier tool's lines from /tmp/vh/u1/lit_shift_close.py | raster and pictures 9.4 s
+(a) THE PX TAKEN BACK, close rough: px of the columns' rows 27710 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 27710 | of the whole px, linear numbers after both steps (x 255): Lum least 10.8, middle 44.2, greatest 101.0; the lit still's Lum there: least 41.2, middle 122.0, greatest 179.8
+before_curve_read.py close rough | white: G/R 1.000, B/R 1.000 | the lamp's #ffe6c2 made linear: 1.0000 0.7913 0.5395; its G/R 0.791, B/R 0.539
+===== close rough, set OVER: 13499 px, of them read 13499 (left out: a px not taken back whole, or with a channel of a or of X at nothing) | all its px: the ratio X / a: R 0.376, G 0.657, B 0.591; its G/R 1.747, B/R 1.571 | the fit with a white light: k 0.254, s 0.0938, s's share of X's Lum 0.472, the leftover's share 0.0697 | the fit with the lamp's colour: k 0.090, s 0.2135, s's share of X's Lum 0.878, the leftover's share 0.0337
+      (4) set OVER, all its px: left out for a channel of P under 1 of 255: 0 | P, the px's mean of COLOR_0, the middle: R 255.0, G 255.0, B 255.0 of 255 | the texel alone made linear t, the middle: R 0.7524, G 0.2797, B 0.2308; its G/R 0.370, B/R 0.308 | X / t, the middle: R 0.376, G 0.657, B 0.591; its G/R 1.747, B/R 1.571
+      (3) set OVER, all its px: the unlit colour made linear a, the middle: R 0.7524, G 0.2797, B 0.2308; its G/R 0.370, B/R 0.308 | X, the middle: R 0.2790, G 0.1804, B 0.1348; X's own G/R 0.648, B/R 0.484
+   lit Lum  50.. 59:     6 px | the ratio X / a: R 0.184, G 0.320, B 0.289; its G/R 1.742, B/R 1.570 | the fit with a white light: k 0.138, s 0.0258, s's share of X's Lum 0.408, the leftover's share 0.0723 | the fit with the lamp's colour: k 0.075, s 0.0587, s's share of X's Lum 0.760, the leftover's share 0.0218
+      (3) the same step: X's own G/R 0.554, B/R 0.396 | a's G/R 0.320, B/R 0.255
+      (4) the same step: 6 px | X / t: its G/R 1.742, B/R 1.570 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  60.. 69:   137 px | the ratio X / a: R 0.186, G 0.322, B 0.291; its G/R 1.741, B/R 1.569 | the fit with a white light: k 0.134, s 0.0327, s's share of X's Lum 0.432, the leftover's share 0.0642 | the fit with the lamp's colour: k 0.068, s 0.0741, s's share of X's Lum 0.799, the leftover's share 0.0391
+      (3) the same step: X's own G/R 0.572, B/R 0.438 | a's G/R 0.328, B/R 0.278
+      (4) the same step: 137 px | X / t: its G/R 1.741, B/R 1.569 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  70.. 79:   724 px | the ratio X / a: R 0.195, G 0.338, B 0.306; its G/R 1.745, B/R 1.572 | the fit with a white light: k 0.136, s 0.0384, s's share of X's Lum 0.451, the leftover's share 0.0628 | the fit with the lamp's colour: k 0.062, s 0.0866, s's share of X's Lum 0.830, the leftover's share 0.0424
+      (3) the same step: X's own G/R 0.597, B/R 0.458 | a's G/R 0.342, B/R 0.292
+      (4) the same step: 724 px | X / t: its G/R 1.745, B/R 1.572 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  80.. 89:   462 px | the ratio X / a: R 0.222, G 0.387, B 0.349; its G/R 1.744, B/R 1.573 | the fit with a white light: k 0.155, s 0.0454, s's share of X's Lum 0.452, the leftover's share 0.0652 | the fit with the lamp's colour: k 0.069, s 0.1025, s's share of X's Lum 0.834, the leftover's share 0.0386
+      (3) the same step: X's own G/R 0.605, B/R 0.457 | a's G/R 0.346, B/R 0.290
+      (4) the same step: 462 px | X / t: its G/R 1.744, B/R 1.573 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  90.. 99:   441 px | the ratio X / a: R 0.260, G 0.454, B 0.409; its G/R 1.744, B/R 1.571 | the fit with a white light: k 0.181, s 0.0535, s's share of X's Lum 0.448, the leftover's share 0.0675 | the fit with the lamp's colour: k 0.080, s 0.1214, s's share of X's Lum 0.829, the leftover's share 0.0351
+      (3) the same step: X's own G/R 0.606, B/R 0.451 | a's G/R 0.346, B/R 0.286
+      (4) the same step: 441 px | X / t: its G/R 1.744, B/R 1.571 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 100..109:   482 px | the ratio X / a: R 0.286, G 0.499, B 0.450; its G/R 1.743, B/R 1.569 | the fit with a white light: k 0.198, s 0.0622, s's share of X's Lum 0.455, the leftover's share 0.0678 | the fit with the lamp's colour: k 0.083, s 0.1413, s's share of X's Lum 0.841, the leftover's share 0.0352
+      (3) the same step: X's own G/R 0.614, B/R 0.460 | a's G/R 0.352, B/R 0.292
+      (4) the same step: 482 px | X / t: its G/R 1.743, B/R 1.569 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 110..119:   986 px | the ratio X / a: R 0.312, G 0.545, B 0.488; its G/R 1.744, B/R 1.569 | the fit with a white light: k 0.211, s 0.0740, s's share of X's Lum 0.463, the leftover's share 0.0687 | the fit with the lamp's colour: k 0.081, s 0.1682, s's share of X's Lum 0.862, the leftover's share 0.0339
+      (3) the same step: X's own G/R 0.634, B/R 0.474 | a's G/R 0.363, B/R 0.303
+      (4) the same step: 986 px | X / t: its G/R 1.744, B/R 1.569 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 120..129:  2715 px | the ratio X / a: R 0.360, G 0.631, B 0.567; its G/R 1.745, B/R 1.570 | the fit with a white light: k 0.247, s 0.0855, s's share of X's Lum 0.465, the leftover's share 0.0694 | the fit with the lamp's colour: k 0.095, s 0.1937, s's share of X's Lum 0.862, the leftover's share 0.0329
+      (3) the same step: X's own G/R 0.634, B/R 0.474 | a's G/R 0.363, B/R 0.302
+      (4) the same step: 2715 px | X / t: its G/R 1.745, B/R 1.570 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 130..139:  3562 px | the ratio X / a: R 0.381, G 0.665, B 0.598; its G/R 1.748, B/R 1.570 | the fit with a white light: k 0.253, s 0.0980, s's share of X's Lum 0.477, the leftover's share 0.0704 | the fit with the lamp's colour: k 0.083, s 0.2230, s's share of X's Lum 0.888, the leftover's share 0.0336
+      (3) the same step: X's own G/R 0.657, B/R 0.491 | a's G/R 0.376, B/R 0.312
+      (4) the same step: 3562 px | X / t: its G/R 1.748, B/R 1.570 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 140..149:   854 px | the ratio X / a: R 0.442, G 0.772, B 0.693; its G/R 1.747, B/R 1.571 | the fit with a white light: k 0.292, s 0.1103, s's share of X's Lum 0.478, the leftover's share 0.0710 | the fit with the lamp's colour: k 0.091, s 0.2515, s's share of X's Lum 0.896, the leftover's share 0.0342
+      (3) the same step: X's own G/R 0.663, B/R 0.495 | a's G/R 0.382, B/R 0.315
+      (4) the same step: 854 px | X / t: its G/R 1.747, B/R 1.571 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 150..159:   674 px | the ratio X / a: R 0.497, G 0.865, B 0.780; its G/R 1.746, B/R 1.570 | the fit with a white light: k 0.326, s 0.1311, s's share of X's Lum 0.481, the leftover's share 0.0721 | the fit with the lamp's colour: k 0.097, s 0.3000, s's share of X's Lum 0.900, the leftover's share 0.0331
+      (3) the same step: X's own G/R 0.673, B/R 0.497 | a's G/R 0.384, B/R 0.317
+      (4) the same step: 674 px | X / t: its G/R 1.746, B/R 1.570 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 160..169:  2298 px | the ratio X / a: R 0.558, G 0.980, B 0.877; its G/R 1.751, B/R 1.573 | the fit with a white light: k 0.367, s 0.1554, s's share of X's Lum 0.483, the leftover's share 0.0721 | the fit with the lamp's colour: k 0.111, s 0.3536, s's share of X's Lum 0.898, the leftover's share 0.0324
+      (3) the same step: X's own G/R 0.668, B/R 0.498 | a's G/R 0.380, B/R 0.317
+      (4) the same step: 2298 px | X / t: its G/R 1.751, B/R 1.573 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 170..179:   158 px | the ratio X / a: R 0.565, G 0.984, B 0.886; its G/R 1.760, B/R 1.570 | the fit with a white light: k 0.369, s 0.1662, s's share of X's Lum 0.490, the leftover's share 0.0739 | the fit with the lamp's colour: k 0.101, s 0.3774, s's share of X's Lum 0.910, the leftover's share 0.0305
+      (3) the same step: X's own G/R 0.678, B/R 0.503 | a's G/R 0.383, B/R 0.321
+      (4) the same step: 158 px | X / t: its G/R 1.760, B/R 1.570 | P, the middle: R 255.0, G 255.0, B 255.0
+===== close rough, set UNDER: 11220 px, of them read 11220 (left out: a px not taken back whole, or with a channel of a or of X at nothing) | all its px: the ratio X / a: R 0.258, G 0.450, B 0.405; its G/R 1.743, B/R 1.570 | the fit with a white light: k 0.171, s 0.0589, s's share of X's Lum 0.480, the leftover's share 0.0705 | the fit with the lamp's colour: k 0.052, s 0.1342, s's share of X's Lum 0.897, the leftover's share 0.0331
+      (4) set UNDER, all its px: left out for a channel of P under 1 of 255: 0 | P, the px's mean of COLOR_0, the middle: R 255.0, G 255.0, B 255.0 of 255 | the texel alone made linear t, the middle: R 0.6724, G 0.2464, B 0.2051; its G/R 0.380, B/R 0.317 | X / t, the middle: R 0.258, G 0.450, B 0.405; its G/R 1.743, B/R 1.570
+      (3) set UNDER, all its px: the unlit colour made linear a, the middle: R 0.6724, G 0.2464, B 0.2051; its G/R 0.380, B/R 0.317 | X, the middle: R 0.1726, G 0.1134, B 0.0843; X's own G/R 0.662, B/R 0.497
+   lit Lum  70.. 79:   620 px | the ratio X / a: R 0.203, G 0.353, B 0.318; its G/R 1.743, B/R 1.570 | the fit with a white light: k 0.137, s 0.0412, s's share of X's Lum 0.467, the leftover's share 0.0688 | the fit with the lamp's colour: k 0.052, s 0.0936, s's share of X's Lum 0.864, the leftover's share 0.0352
+      (3) the same step: X's own G/R 0.633, B/R 0.477 | a's G/R 0.362, B/R 0.303
+      (4) the same step: 620 px | X / t: its G/R 1.743, B/R 1.570 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  80.. 89:  3029 px | the ratio X / a: R 0.220, G 0.384, B 0.345; its G/R 1.743, B/R 1.570 | the fit with a white light: k 0.146, s 0.0481, s's share of X's Lum 0.475, the leftover's share 0.0705 | the fit with the lamp's colour: k 0.048, s 0.1095, s's share of X's Lum 0.885, the leftover's share 0.0338
+      (3) the same step: X's own G/R 0.652, B/R 0.491 | a's G/R 0.374, B/R 0.312
+      (4) the same step: 3029 px | X / t: its G/R 1.743, B/R 1.570 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  90.. 99:  2165 px | the ratio X / a: R 0.243, G 0.424, B 0.381; its G/R 1.743, B/R 1.569 | the fit with a white light: k 0.160, s 0.0551, s's share of X's Lum 0.481, the leftover's share 0.0706 | the fit with the lamp's colour: k 0.050, s 0.1256, s's share of X's Lum 0.897, the leftover's share 0.0328
+      (3) the same step: X's own G/R 0.660, B/R 0.498 | a's G/R 0.378, B/R 0.318
+      (4) the same step: 2165 px | X / t: its G/R 1.743, B/R 1.569 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 100..109:  1371 px | the ratio X / a: R 0.282, G 0.490, B 0.442; its G/R 1.743, B/R 1.570 | the fit with a white light: k 0.187, s 0.0642, s's share of X's Lum 0.482, the leftover's share 0.0692 | the fit with the lamp's colour: k 0.054, s 0.1460, s's share of X's Lum 0.902, the leftover's share 0.0344
+      (3) the same step: X's own G/R 0.662, B/R 0.500 | a's G/R 0.380, B/R 0.319
+      (4) the same step: 1371 px | X / t: its G/R 1.743, B/R 1.570 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 110..119:  1729 px | the ratio X / a: R 0.315, G 0.549, B 0.495; its G/R 1.742, B/R 1.570 | the fit with a white light: k 0.205, s 0.0752, s's share of X's Lum 0.484, the leftover's share 0.0702 | the fit with the lamp's colour: k 0.056, s 0.1717, s's share of X's Lum 0.910, the leftover's share 0.0330
+      (3) the same step: X's own G/R 0.678, B/R 0.502 | a's G/R 0.390, B/R 0.320
+      (4) the same step: 1729 px | X / t: its G/R 1.742, B/R 1.570 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 120..129:  1067 px | the ratio X / a: R 0.357, G 0.622, B 0.559; its G/R 1.743, B/R 1.569 | the fit with a white light: k 0.229, s 0.0841, s's share of X's Lum 0.483, the leftover's share 0.0718 | the fit with the lamp's colour: k 0.059, s 0.1932, s's share of X's Lum 0.911, the leftover's share 0.0312
+      (3) the same step: X's own G/R 0.683, B/R 0.502 | a's G/R 0.392, B/R 0.319
+      (4) the same step: 1067 px | X / t: its G/R 1.743, B/R 1.569 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 130..139:   952 px | the ratio X / a: R 0.385, G 0.672, B 0.605; its G/R 1.743, B/R 1.570 | the fit with a white light: k 0.242, s 0.1035, s's share of X's Lum 0.500, the leftover's share 0.0751 | the fit with the lamp's colour: k 0.050, s 0.2381, s's share of X's Lum 0.940, the leftover's share 0.0278
+      (3) the same step: X's own G/R 0.707, B/R 0.521 | a's G/R 0.405, B/R 0.332
+      (4) the same step: 952 px | X / t: its G/R 1.743, B/R 1.570 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 140..149:   225 px | the ratio X / a: R 0.469, G 0.827, B 0.741; its G/R 1.748, B/R 1.570 | the fit with a white light: k 0.331, s 0.1106, s's share of X's Lum 0.457, the leftover's share 0.0688 | the fit with the lamp's colour: k 0.149, s 0.2528, s's share of X's Lum 0.832, the leftover's share 0.0351
+      (3) the same step: X's own G/R 0.600, B/R 0.457 | a's G/R 0.344, B/R 0.292
+      (4) the same step: 225 px | X / t: its G/R 1.748, B/R 1.570 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 150..159:    45 px | the ratio X / a: R 0.572, G 1.001, B 0.903; its G/R 1.750, B/R 1.574 | the fit with a white light: k 0.402, s 0.1171, s's share of X's Lum 0.442, the leftover's share 0.0641 | the fit with the lamp's colour: k 0.191, s 0.2631, s's share of X's Lum 0.815, the leftover's share 0.0405
+      (3) the same step: X's own G/R 0.590, B/R 0.447 | a's G/R 0.340, B/R 0.283
+      (4) the same step: 45 px | X / t: its G/R 1.750, B/R 1.574 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 160..169:    17 px | the ratio X / a: R 0.641, G 1.128, B 1.015; its G/R 1.763, B/R 1.578 | the fit with a white light: k 0.451, s 0.1365, s's share of X's Lum 0.449, the leftover's share 0.0655 | the fit with the lamp's colour: k 0.207, s 0.3062, s's share of X's Lum 0.825, the leftover's share 0.0388
+      (3) the same step: X's own G/R 0.595, B/R 0.451 | a's G/R 0.340, B/R 0.284
+      (4) the same step: 17 px | X / t: its G/R 1.763, B/R 1.578 | P, the middle: R 255.0, G 255.0, B 255.0
+===== close rough, set BEHIND: 1287 px, of them read 1287 (left out: a px not taken back whole, or with a channel of a or of X at nothing) | all its px: the ratio X / a: R 0.201, G 0.352, B 0.317; its G/R 1.753, B/R 1.575 | the fit with a white light: k 0.144, s 0.0381, s's share of X's Lum 0.434, the leftover's share 0.0602 | the fit with the lamp's colour: k 0.074, s 0.0854, s's share of X's Lum 0.791, the leftover's share 0.0444
+      (4) set BEHIND, all its px: left out for a channel of P under 1 of 255: 0 | P, the px's mean of COLOR_0, the middle: R 255.0, G 255.0, B 255.0 of 255 | the texel alone made linear t, the middle: R 0.6042, G 0.1945, B 0.1680; its G/R 0.319, B/R 0.278 | X / t, the middle: R 0.201, G 0.352, B 0.317; its G/R 1.752, B/R 1.574
+      (3) set BEHIND, all its px: the unlit colour made linear a, the middle: R 0.6035, G 0.1939, B 0.1674; its G/R 0.319, B/R 0.278 | X, the middle: R 0.1249, G 0.0740, B 0.0576; X's own G/R 0.557, B/R 0.433
+   lit Lum  40.. 49:    22 px | the ratio X / a: R 0.192, G 0.337, B 0.306; its G/R 1.781, B/R 1.607 | the fit with a white light: k 0.148, s 0.0198, s's share of X's Lum 0.403, the leftover's share 0.0547 | the fit with the lamp's colour: k 0.093, s 0.0439, s's share of X's Lum 0.722, the leftover's share 0.0459
+      (3) the same step: X's own G/R 0.485, B/R 0.383 | a's G/R 0.267, B/R 0.226
+      (4) the same step: 22 px | X / t: its G/R 1.781, B/R 1.607 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  50.. 59:    79 px | the ratio X / a: R 0.195, G 0.343, B 0.310; its G/R 1.764, B/R 1.593 | the fit with a white light: k 0.144, s 0.0247, s's share of X's Lum 0.421, the leftover's share 0.0568 | the fit with the lamp's colour: k 0.083, s 0.0551, s's share of X's Lum 0.761, the leftover's share 0.0459
+      (3) the same step: X's own G/R 0.525, B/R 0.408 | a's G/R 0.300, B/R 0.257
+      (4) the same step: 79 px | X / t: its G/R 1.764, B/R 1.593 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  60.. 69:   293 px | the ratio X / a: R 0.193, G 0.334, B 0.301; its G/R 1.741, B/R 1.567 | the fit with a white light: k 0.140, s 0.0318, s's share of X's Lum 0.434, the leftover's share 0.0571 | the fit with the lamp's colour: k 0.073, s 0.0713, s's share of X's Lum 0.794, the leftover's share 0.0484
+      (3) the same step: X's own G/R 0.557, B/R 0.437 | a's G/R 0.320, B/R 0.279
+      (4) the same step: 293 px | X / t: its G/R 1.741, B/R 1.567 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  70.. 79:   438 px | the ratio X / a: R 0.197, G 0.344, B 0.309; its G/R 1.740, B/R 1.565 | the fit with a white light: k 0.139, s 0.0377, s's share of X's Lum 0.453, the leftover's share 0.0597 | the fit with the lamp's colour: k 0.064, s 0.0845, s's share of X's Lum 0.830, the leftover's share 0.0478
+      (3) the same step: X's own G/R 0.591, B/R 0.462 | a's G/R 0.340, B/R 0.295
+      (4) the same step: 438 px | X / t: its G/R 1.740, B/R 1.565 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  80.. 89:    43 px | the ratio X / a: R 0.224, G 0.394, B 0.351; its G/R 1.749, B/R 1.566 | the fit with a white light: k 0.157, s 0.0445, s's share of X's Lum 0.452, the leftover's share 0.0622 | the fit with the lamp's colour: k 0.071, s 0.1005, s's share of X's Lum 0.831, the leftover's share 0.0430
+      (3) the same step: X's own G/R 0.601, B/R 0.455 | a's G/R 0.342, B/R 0.291
+      (4) the same step: 43 px | X / t: its G/R 1.749, B/R 1.566 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  90.. 99:    18 px | the ratio X / a: R 0.388, G 0.648, B 0.562; its G/R 1.710, B/R 1.512 | the fit with a white light: k 0.300, s 0.0439, s's share of X's Lum 0.365, the leftover's share 0.0595 | the fit with the lamp's colour: k 0.186, s 0.1056, s's share of X's Lum 0.702, the leftover's share 0.0404
+      (3) the same step: X's own G/R 0.498, B/R 0.383 | a's G/R 0.297, B/R 0.258
+      (4) the same step: 18 px | X / t: its G/R 1.710, B/R 1.512 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 100..109:    21 px | the ratio X / a: R 0.376, G 0.654, B 0.575; its G/R 1.754, B/R 1.543 | the fit with a white light: k 0.285, s 0.0544, s's share of X's Lum 0.396, the leftover's share 0.0643 | the fit with the lamp's colour: k 0.164, s 0.1234, s's share of X's Lum 0.741, the leftover's share 0.0376
+      (3) the same step: X's own G/R 0.525, B/R 0.395 | a's G/R 0.301, B/R 0.255
+      (4) the same step: 21 px | X / t: its G/R 1.754, B/R 1.543 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 110..119:    22 px | the ratio X / a: R 0.466, G 0.835, B 0.717; its G/R 1.794, B/R 1.565 | the fit with a white light: k 0.356, s 0.0645, s's share of X's Lum 0.391, the leftover's share 0.0651 | the fit with the lamp's colour: k 0.208, s 0.1438, s's share of X's Lum 0.721, the leftover's share 0.0383
+      (3) the same step: X's own G/R 0.534, B/R 0.361 | a's G/R 0.301, B/R 0.259
+      (4) the same step: 22 px | X / t: its G/R 1.690, B/R 1.416 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 120..129:    25 px | the ratio X / a: R 0.573, G 0.990, B 0.888; its G/R 1.753, B/R 1.550 | the fit with a white light: k 0.450, s 0.0670, s's share of X's Lum 0.379, the leftover's share 0.0604 | the fit with the lamp's colour: k 0.290, s 0.1546, s's share of X's Lum 0.696, the leftover's share 0.0380
+      (3) the same step: X's own G/R 0.481, B/R 0.365 | a's G/R 0.283, B/R 0.242
+      (4) the same step: 25 px | X / t: its G/R 1.753, B/R 1.550 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 130..139:    64 px | the ratio X / a: R 0.687, G 1.239, B 1.098; its G/R 1.802, B/R 1.609 | the fit with a white light: k 0.528, s 0.0848, s's share of X's Lum 0.395, the leftover's share 0.0642 | the fit with the lamp's colour: k 0.335, s 0.1845, s's share of X's Lum 0.711, the leftover's share 0.0317
+      (3) the same step: X's own G/R 0.491, B/R 0.359 | a's G/R 0.272, B/R 0.225
+      (4) the same step: 64 px | X / t: its G/R 1.802, B/R 1.609 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 140..149:   103 px | the ratio X / a: R 0.777, G 1.385, B 1.241; its G/R 1.803, B/R 1.612 | the fit with a white light: k 0.608, s 0.0960, s's share of X's Lum 0.395, the leftover's share 0.0634 | the fit with the lamp's colour: k 0.388, s 0.2113, s's share of X's Lum 0.707, the leftover's share 0.0323
+      (3) the same step: X's own G/R 0.484, B/R 0.361 | a's G/R 0.270, B/R 0.223
+      (4) the same step: 103 px | X / t: its G/R 1.803, B/R 1.612 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 150..159:    96 px | the ratio X / a: R 0.840, G 1.509, B 1.346; its G/R 1.795, B/R 1.607 | the fit with a white light: k 0.647, s 0.1128, s's share of X's Lum 0.408, the leftover's share 0.0621 | the fit with the lamp's colour: k 0.402, s 0.2473, s's share of X's Lum 0.724, the leftover's share 0.0366
+      (3) the same step: X's own G/R 0.495, B/R 0.375 | a's G/R 0.274, B/R 0.232
+      (4) the same step: 96 px | X / t: its G/R 1.791, B/R 1.605 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 160..169:    62 px | the ratio X / a: R 0.776, G 1.376, B 1.217; its G/R 1.785, B/R 1.591 | the fit with a white light: k 0.574, s 0.1307, s's share of X's Lum 0.423, the leftover's share 0.0651 | the fit with the lamp's colour: k 0.326, s 0.2924, s's share of X's Lum 0.759, the leftover's share 0.0358
+      (3) the same step: X's own G/R 0.540, B/R 0.399 | a's G/R 0.303, B/R 0.252
+      (4) the same step: 62 px | X / t: its G/R 1.784, B/R 1.588 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 170..179:     1 px | the ratio X / a: R 0.870, G 1.718, B 1.104; its G/R 1.975, B/R 1.269 | the fit with a white light: k 0.666, s 0.1264, s's share of X's Lum 0.366, the leftover's share 0.1474 | the fit with the lamp's colour: k 0.365, s 0.3034, s's share of X's Lum 0.718, the leftover's share 0.0546
+      (3) the same step: X's own G/R 0.599, B/R 0.321 | a's G/R 0.303, B/R 0.253
+      (4) the same step: 1 px | X / t: its G/R 1.975, B/R 1.269 | P, the middle: R 255.0, G 255.0, B 255.0
+F1 close rough, set OVER, 12 steps of 20 px or more: the ratio's G/R from 1.741 to 1.760, its B/R from 1.569 to 1.573 (least and greatest of the steps' middles) | within 0.05 of white's in every step: NO | within 0.05 of the lamp's in every step: NO
+F2 close rough: the leftover's share of X's Lum, greatest of the steps' middles: white 0.0739, the lamp's colour 0.0424 | under 0.02 in every step: white NO, the lamp's colour NO | s's share of X's Lum, least and greatest of the steps' middles: white 0.432 to 0.490, the lamp's colour 0.799 to 0.910 | by the words: NEITHER: UNKNOWN
+(3) close rough, set OVER, 12 steps of 20 px or more, least and greatest of the steps' middles: X's own G/R 0.572 to 0.678, B/R 0.438 to 0.503 | a's G/R 0.328 to 0.384, B/R 0.278 to 0.321 | the lamp's G/R 0.791, B/R 0.539; white's 1.000, 1.000
+(4) close rough, set OVER, 12 steps of 20 px or more, least and greatest of the steps' middles: X / t's G/R 1.741 to 1.760, B/R 1.569 to 1.573 | the lamp's G/R 0.791, B/R 0.539 | both within 0.05 of the lamp's in every step: NO
+ended; 9.5 s; peak memory 1231 MB
+
+##### bcr_close_film.out: 116 lines, 21702 B | before the run: root 1705 MB free;memory available 7083 MB; | exit 0 started 8:01:58 PM ended 8:02:08 PM; stderr 0 B
+page_steps_read.py close film: the still /tmp/vh/joinrest/L_C_film/vince_film_close_rest.png | 170 columns x 488..657 | the line's px y1: least 462, middle 470, greatest 472 | 1 px is 0.351 thousandths at the lips | look.json: exposure 1.0, toneCurve aces, gain [1.13, 0.93, 0.93], lift [0, 0, 0], saturation 1 | sampler.ts: 9134 bytes, the 15 lines of its last pass each found once; the words bloom and glow in it: 0 | the earlier tool's lines from /tmp/vh/u1/lit_shift_close.py | raster and pictures 9.6 s
+(a) THE PX TAKEN BACK, close film: px of the columns' rows 27710 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 27710 | of the whole px, linear numbers after both steps (x 255): Lum least 15.2, middle 42.9, greatest 86.5; the lit still's Lum there: least 56.0, middle 119.9, greatest 170.2
+before_curve_read.py close film | white: G/R 1.000, B/R 1.000 | the lamp's #ffe6c2 made linear: 1.0000 0.7913 0.5395; its G/R 0.791, B/R 0.539
+===== close film, set OVER: 14134 px, of them read 14134 (left out: a px not taken back whole, or with a channel of a or of X at nothing) | all its px: the ratio X / a: R 0.363, G 0.634, B 0.570; its G/R 1.747, B/R 1.571 | the fit with a white light: k 0.243, s 0.0901, s's share of X's Lum 0.470, the leftover's share 0.0705 | the fit with the lamp's colour: k 0.083, s 0.2053, s's share of X's Lum 0.876, the leftover's share 0.0334
+      (4) set OVER, all its px: left out for a channel of P under 1 of 255: 0 | P, the px's mean of COLOR_0, the middle: R 255.0, G 255.0, B 255.0 of 255 | the texel alone made linear t, the middle: R 0.7491, G 0.2789, B 0.2307; its G/R 0.371, B/R 0.306 | X / t, the middle: R 0.363, G 0.634, B 0.570; its G/R 1.747, B/R 1.571
+      (3) set OVER, all its px: the unlit colour made linear a, the middle: R 0.7491, G 0.2789, B 0.2307; its G/R 0.371, B/R 0.306 | X, the middle: R 0.2684, G 0.1733, B 0.1291; X's own G/R 0.648, B/R 0.482
+   lit Lum  60.. 69:   173 px | the ratio X / a: R 0.183, G 0.316, B 0.286; its G/R 1.736, B/R 1.565 | the fit with a white light: k 0.129, s 0.0338, s's share of X's Lum 0.445, the leftover's share 0.0639 | the fit with the lamp's colour: k 0.060, s 0.0764, s's share of X's Lum 0.821, the leftover's share 0.0411
+      (3) the same step: X's own G/R 0.589, B/R 0.450 | a's G/R 0.340, B/R 0.289
+      (4) the same step: 173 px | X / t: its G/R 1.736, B/R 1.565 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  70.. 79:  1135 px | the ratio X / a: R 0.190, G 0.331, B 0.299; its G/R 1.745, B/R 1.574 | the fit with a white light: k 0.133, s 0.0377, s's share of X's Lum 0.451, the leftover's share 0.0629 | the fit with the lamp's colour: k 0.060, s 0.0846, s's share of X's Lum 0.832, the leftover's share 0.0423
+      (3) the same step: X's own G/R 0.600, B/R 0.458 | a's G/R 0.343, B/R 0.292
+      (4) the same step: 1135 px | X / t: its G/R 1.745, B/R 1.574 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  80.. 89:   460 px | the ratio X / a: R 0.210, G 0.366, B 0.330; its G/R 1.745, B/R 1.574 | the fit with a white light: k 0.146, s 0.0449, s's share of X's Lum 0.455, the leftover's share 0.0662 | the fit with the lamp's colour: k 0.063, s 0.1012, s's share of X's Lum 0.840, the leftover's share 0.0373
+      (3) the same step: X's own G/R 0.612, B/R 0.462 | a's G/R 0.350, B/R 0.293
+      (4) the same step: 460 px | X / t: its G/R 1.745, B/R 1.574 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  90.. 99:   406 px | the ratio X / a: R 0.261, G 0.456, B 0.411; its G/R 1.743, B/R 1.570 | the fit with a white light: k 0.183, s 0.0530, s's share of X's Lum 0.448, the leftover's share 0.0675 | the fit with the lamp's colour: k 0.081, s 0.1203, s's share of X's Lum 0.829, the leftover's share 0.0353
+      (3) the same step: X's own G/R 0.602, B/R 0.453 | a's G/R 0.345, B/R 0.287
+      (4) the same step: 406 px | X / t: its G/R 1.743, B/R 1.570 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 100..109:   548 px | the ratio X / a: R 0.284, G 0.495, B 0.445; its G/R 1.743, B/R 1.570 | the fit with a white light: k 0.197, s 0.0626, s's share of X's Lum 0.455, the leftover's share 0.0688 | the fit with the lamp's colour: k 0.081, s 0.1422, s's share of X's Lum 0.843, the leftover's share 0.0340
+      (3) the same step: X's own G/R 0.620, B/R 0.461 | a's G/R 0.356, B/R 0.294
+      (4) the same step: 548 px | X / t: its G/R 1.743, B/R 1.570 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 110..119:  1461 px | the ratio X / a: R 0.317, G 0.555, B 0.498; its G/R 1.744, B/R 1.570 | the fit with a white light: k 0.216, s 0.0746, s's share of X's Lum 0.463, the leftover's share 0.0701 | the fit with the lamp's colour: k 0.084, s 0.1696, s's share of X's Lum 0.862, the leftover's share 0.0335
+      (3) the same step: X's own G/R 0.635, B/R 0.474 | a's G/R 0.364, B/R 0.302
+      (4) the same step: 1461 px | X / t: its G/R 1.744, B/R 1.570 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 120..129:  3298 px | the ratio X / a: R 0.352, G 0.616, B 0.554; its G/R 1.747, B/R 1.570 | the fit with a white light: k 0.239, s 0.0859, s's share of X's Lum 0.467, the leftover's share 0.0702 | the fit with the lamp's colour: k 0.088, s 0.1950, s's share of X's Lum 0.867, the leftover's share 0.0325
+      (3) the same step: X's own G/R 0.640, B/R 0.477 | a's G/R 0.366, B/R 0.303
+      (4) the same step: 3298 px | X / t: its G/R 1.747, B/R 1.570 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 130..139:  3347 px | the ratio X / a: R 0.373, G 0.654, B 0.587; its G/R 1.749, B/R 1.571 | the fit with a white light: k 0.248, s 0.0966, s's share of X's Lum 0.478, the leftover's share 0.0711 | the fit with the lamp's colour: k 0.079, s 0.2202, s's share of X's Lum 0.891, the leftover's share 0.0333
+      (3) the same step: X's own G/R 0.660, B/R 0.493 | a's G/R 0.378, B/R 0.314
+      (4) the same step: 3347 px | X / t: its G/R 1.749, B/R 1.571 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 140..149:   803 px | the ratio X / a: R 0.425, G 0.741, B 0.668; its G/R 1.745, B/R 1.569 | the fit with a white light: k 0.277, s 0.1143, s's share of X's Lum 0.485, the leftover's share 0.0713 | the fit with the lamp's colour: k 0.080, s 0.2604, s's share of X's Lum 0.906, the leftover's share 0.0341
+      (3) the same step: X's own G/R 0.672, B/R 0.503 | a's G/R 0.387, B/R 0.321
+      (4) the same step: 803 px | X / t: its G/R 1.745, B/R 1.569 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 150..159:   856 px | the ratio X / a: R 0.485, G 0.847, B 0.761; its G/R 1.746, B/R 1.571 | the fit with a white light: k 0.312, s 0.1333, s's share of X's Lum 0.490, the leftover's share 0.0718 | the fit with the lamp's colour: k 0.083, s 0.3039, s's share of X's Lum 0.919, the leftover's share 0.0336
+      (3) the same step: X's own G/R 0.683, B/R 0.511 | a's G/R 0.391, B/R 0.326
+      (4) the same step: 856 px | X / t: its G/R 1.746, B/R 1.571 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 160..169:  1645 px | the ratio X / a: R 0.549, G 0.962, B 0.864; its G/R 1.752, B/R 1.574 | the fit with a white light: k 0.364, s 0.1512, s's share of X's Lum 0.475, the leftover's share 0.0736 | the fit with the lamp's colour: k 0.119, s 0.3469, s's share of X's Lum 0.886, the leftover's share 0.0280
+      (3) the same step: X's own G/R 0.661, B/R 0.484 | a's G/R 0.379, B/R 0.307
+      (4) the same step: 1645 px | X / t: its G/R 1.752, B/R 1.574 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 170..179:     2 px | the ratio X / a: R 0.558, G 0.986, B 0.876; its G/R 1.766, B/R 1.569 | the fit with a white light: k 0.361, s 0.1660, s's share of X's Lum 0.490, the leftover's share 0.0749 | the fit with the lamp's colour: k 0.101, s 0.3774, s's share of X's Lum 0.910, the leftover's share 0.0305
+      (3) the same step: X's own G/R 0.678, B/R 0.503 | a's G/R 0.384, B/R 0.321
+      (4) the same step: 2 px | X / t: its G/R 1.766, B/R 1.569 | P, the middle: R 255.0, G 255.0, B 255.0
+===== close film, set UNDER: 11220 px, of them read 11220 (left out: a px not taken back whole, or with a channel of a or of X at nothing) | all its px: the ratio X / a: R 0.255, G 0.446, B 0.402; its G/R 1.744, B/R 1.570 | the fit with a white light: k 0.170, s 0.0576, s's share of X's Lum 0.479, the leftover's share 0.0719 | the fit with the lamp's colour: k 0.051, s 0.1314, s's share of X's Lum 0.897, the leftover's share 0.0310
+      (4) set UNDER, all its px: left out for a channel of P under 1 of 255: 0 | P, the px's mean of COLOR_0, the middle: R 255.0, G 255.0, B 255.0 of 255 | the texel alone made linear t, the middle: R 0.6724, G 0.2484, B 0.2051; its G/R 0.383, B/R 0.316 | X / t, the middle: R 0.255, G 0.446, B 0.402; its G/R 1.744, B/R 1.570
+      (3) set UNDER, all its px: the unlit colour made linear a, the middle: R 0.6724, G 0.2484, B 0.2051; its G/R 0.383, B/R 0.316 | X, the middle: R 0.1715, G 0.1117, B 0.0825; X's own G/R 0.668, B/R 0.495
+   lit Lum  70.. 79:  1333 px | the ratio X / a: R 0.199, G 0.347, B 0.313; its G/R 1.743, B/R 1.571 | the fit with a white light: k 0.134, s 0.0411, s's share of X's Lum 0.463, the leftover's share 0.0697 | the fit with the lamp's colour: k 0.051, s 0.0932, s's share of X's Lum 0.860, the leftover's share 0.0339
+      (3) the same step: X's own G/R 0.633, B/R 0.473 | a's G/R 0.362, B/R 0.302
+      (4) the same step: 1333 px | X / t: its G/R 1.743, B/R 1.571 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  80.. 89:  2601 px | the ratio X / a: R 0.216, G 0.377, B 0.340; its G/R 1.743, B/R 1.570 | the fit with a white light: k 0.144, s 0.0475, s's share of X's Lum 0.476, the leftover's share 0.0705 | the fit with the lamp's colour: k 0.046, s 0.1082, s's share of X's Lum 0.886, the leftover's share 0.0327
+      (3) the same step: X's own G/R 0.654, B/R 0.491 | a's G/R 0.376, B/R 0.314
+      (4) the same step: 2601 px | X / t: its G/R 1.743, B/R 1.570 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  90.. 99:  2061 px | the ratio X / a: R 0.245, G 0.426, B 0.384; its G/R 1.744, B/R 1.570 | the fit with a white light: k 0.164, s 0.0549, s's share of X's Lum 0.476, the leftover's share 0.0712 | the fit with the lamp's colour: k 0.051, s 0.1251, s's share of X's Lum 0.892, the leftover's share 0.0318
+      (3) the same step: X's own G/R 0.662, B/R 0.492 | a's G/R 0.380, B/R 0.313
+      (4) the same step: 2061 px | X / t: its G/R 1.744, B/R 1.570 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 100..109:  1577 px | the ratio X / a: R 0.278, G 0.486, B 0.438; its G/R 1.743, B/R 1.570 | the fit with a white light: k 0.183, s 0.0646, s's share of X's Lum 0.481, the leftover's share 0.0731 | the fit with the lamp's colour: k 0.051, s 0.1479, s's share of X's Lum 0.905, the leftover's share 0.0296
+      (3) the same step: X's own G/R 0.679, B/R 0.497 | a's G/R 0.389, B/R 0.318
+      (4) the same step: 1577 px | X / t: its G/R 1.743, B/R 1.570 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 110..119:  1417 px | the ratio X / a: R 0.310, G 0.542, B 0.487; its G/R 1.743, B/R 1.570 | the fit with a white light: k 0.200, s 0.0744, s's share of X's Lum 0.486, the leftover's share 0.0739 | the fit with the lamp's colour: k 0.051, s 0.1705, s's share of X's Lum 0.914, the leftover's share 0.0283
+      (3) the same step: X's own G/R 0.687, B/R 0.504 | a's G/R 0.394, B/R 0.322
+      (4) the same step: 1417 px | X / t: its G/R 1.743, B/R 1.570 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 120..129:  1122 px | the ratio X / a: R 0.354, G 0.618, B 0.557; its G/R 1.744, B/R 1.570 | the fit with a white light: k 0.225, s 0.0857, s's share of X's Lum 0.490, the leftover's share 0.0734 | the fit with the lamp's colour: k 0.054, s 0.1969, s's share of X's Lum 0.922, the leftover's share 0.0305
+      (3) the same step: X's own G/R 0.691, B/R 0.509 | a's G/R 0.397, B/R 0.324
+      (4) the same step: 1122 px | X / t: its G/R 1.744, B/R 1.570 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 130..139:   945 px | the ratio X / a: R 0.379, G 0.661, B 0.595; its G/R 1.745, B/R 1.570 | the fit with a white light: k 0.237, s 0.1010, s's share of X's Lum 0.498, the leftover's share 0.0761 | the fit with the lamp's colour: k 0.047, s 0.2331, s's share of X's Lum 0.940, the leftover's share 0.0272
+      (3) the same step: X's own G/R 0.712, B/R 0.520 | a's G/R 0.408, B/R 0.331
+      (4) the same step: 945 px | X / t: its G/R 1.745, B/R 1.570 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 140..149:    85 px | the ratio X / a: R 0.496, G 0.870, B 0.780; its G/R 1.753, B/R 1.576 | the fit with a white light: k 0.352, s 0.1016, s's share of X's Lum 0.446, the leftover's share 0.0665 | the fit with the lamp's colour: k 0.163, s 0.2292, s's share of X's Lum 0.823, the leftover's share 0.0359
+      (3) the same step: X's own G/R 0.599, B/R 0.448 | a's G/R 0.342, B/R 0.284
+      (4) the same step: 85 px | X / t: its G/R 1.753, B/R 1.576 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 150..159:    64 px | the ratio X / a: R 0.563, G 0.988, B 0.886; its G/R 1.755, B/R 1.577 | the fit with a white light: k 0.395, s 0.1209, s's share of X's Lum 0.449, the leftover's share 0.0665 | the fit with the lamp's colour: k 0.178, s 0.2725, s's share of X's Lum 0.826, the leftover's share 0.0360
+      (3) the same step: X's own G/R 0.599, B/R 0.449 | a's G/R 0.342, B/R 0.285
+      (4) the same step: 64 px | X / t: its G/R 1.755, B/R 1.577 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 160..169:    15 px | the ratio X / a: R 0.632, G 1.110, B 0.997; its G/R 1.761, B/R 1.582 | the fit with a white light: k 0.443, s 0.1385, s's share of X's Lum 0.452, the leftover's share 0.0679 | the fit with the lamp's colour: k 0.191, s 0.3108, s's share of X's Lum 0.835, the leftover's share 0.0347
+      (3) the same step: X's own G/R 0.611, B/R 0.453 | a's G/R 0.345, B/R 0.287
+      (4) the same step: 15 px | X / t: its G/R 1.761, B/R 1.582 | P, the middle: R 255.0, G 255.0, B 255.0
+===== close film, set BEHIND: 704 px, of them read 704 (left out: a px not taken back whole, or with a channel of a or of X at nothing) | all its px: the ratio X / a: R 0.426, G 0.767, B 0.684; its G/R 1.757, B/R 1.577 | the fit with a white light: k 0.321, s 0.0506, s's share of X's Lum 0.424, the leftover's share 0.0602 | the fit with the lamp's colour: k 0.187, s 0.1115, s's share of X's Lum 0.772, the leftover's share 0.0413
+      (4) set BEHIND, all its px: left out for a channel of P under 1 of 255: 0 | P, the px's mean of COLOR_0, the middle: R 255.0, G 255.0, B 255.0 of 255 | the texel alone made linear t, the middle: R 0.6120, G 0.1986, B 0.1689; its G/R 0.312, B/R 0.267 | X / t, the middle: R 0.408, G 0.674, B 0.600; its G/R 1.751, B/R 1.571
+      (3) set BEHIND, all its px: the unlit colour made linear a, the middle: R 0.6057, G 0.1935, B 0.1650; its G/R 0.310, B/R 0.264 | X, the middle: R 0.2131, G 0.1049, B 0.0819; X's own G/R 0.542, B/R 0.414
+   lit Lum  60.. 69:   149 px | the ratio X / a: R 0.188, G 0.327, B 0.294; its G/R 1.738, B/R 1.567 | the fit with a white light: k 0.136, s 0.0328, s's share of X's Lum 0.439, the leftover's share 0.0590 | the fit with the lamp's colour: k 0.067, s 0.0738, s's share of X's Lum 0.801, the leftover's share 0.0462
+      (3) the same step: X's own G/R 0.570, B/R 0.440 | a's G/R 0.333, B/R 0.284
+      (4) the same step: 149 px | X / t: its G/R 1.736, B/R 1.567 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  70.. 79:   141 px | the ratio X / a: R 0.203, G 0.350, B 0.316; its G/R 1.740, B/R 1.564 | the fit with a white light: k 0.145, s 0.0359, s's share of X's Lum 0.443, the leftover's share 0.0593 | the fit with the lamp's colour: k 0.071, s 0.0809, s's share of X's Lum 0.813, the leftover's share 0.0454
+      (3) the same step: X's own G/R 0.579, B/R 0.447 | a's G/R 0.333, B/R 0.287
+      (4) the same step: 141 px | X / t: its G/R 1.738, B/R 1.562 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  80.. 89:    36 px | the ratio X / a: R 0.324, G 0.533, B 0.479; its G/R 1.766, B/R 1.584 | the fit with a white light: k 0.253, s 0.0405, s's share of X's Lum 0.404, the leftover's share 0.0598 | the fit with the lamp's colour: k 0.155, s 0.0911, s's share of X's Lum 0.749, the leftover's share 0.0401
+      (3) the same step: X's own G/R 0.509, B/R 0.392 | a's G/R 0.293, B/R 0.251
+      (4) the same step: 36 px | X / t: its G/R 1.741, B/R 1.552 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  90.. 99:    37 px | the ratio X / a: R 0.398, G 0.716, B 0.640; its G/R 1.771, B/R 1.586 | the fit with a white light: k 0.296, s 0.0500, s's share of X's Lum 0.409, the leftover's share 0.0588 | the fit with the lamp's colour: k 0.177, s 0.1072, s's share of X's Lum 0.734, the leftover's share 0.0409
+      (3) the same step: X's own G/R 0.504, B/R 0.391 | a's G/R 0.282, B/R 0.244
+      (4) the same step: 37 px | X / t: its G/R 1.761, B/R 1.576 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 100..109:    27 px | the ratio X / a: R 0.449, G 0.793, B 0.708; its G/R 1.761, B/R 1.580 | the fit with a white light: k 0.357, s 0.0543, s's share of X's Lum 0.381, the leftover's share 0.0588 | the fit with the lamp's colour: k 0.231, s 0.1201, s's share of X's Lum 0.689, the leftover's share 0.0399
+      (3) the same step: X's own G/R 0.468, B/R 0.355 | a's G/R 0.266, B/R 0.227
+      (4) the same step: 27 px | X / t: its G/R 1.754, B/R 1.577 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 110..119:    76 px | the ratio X / a: R 0.473, G 0.833, B 0.747; its G/R 1.772, B/R 1.589 | the fit with a white light: k 0.360, s 0.0660, s's share of X's Lum 0.404, the leftover's share 0.0602 | the fit with the lamp's colour: k 0.223, s 0.1454, s's share of X's Lum 0.726, the leftover's share 0.0387
+      (3) the same step: X's own G/R 0.500, B/R 0.379 | a's G/R 0.281, B/R 0.238
+      (4) the same step: 76 px | X / t: its G/R 1.769, B/R 1.583 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 120..129:    83 px | the ratio X / a: R 0.496, G 0.877, B 0.782; its G/R 1.767, B/R 1.587 | the fit with a white light: k 0.373, s 0.0750, s's share of X's Lum 0.409, the leftover's share 0.0612 | the fit with the lamp's colour: k 0.219, s 0.1655, s's share of X's Lum 0.743, the leftover's share 0.0379
+      (3) the same step: X's own G/R 0.518, B/R 0.392 | a's G/R 0.292, B/R 0.246
+      (4) the same step: 83 px | X / t: its G/R 1.761, B/R 1.584 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 130..139:    66 px | the ratio X / a: R 0.536, G 0.951, B 0.850; its G/R 1.771, B/R 1.588 | the fit with a white light: k 0.396, s 0.0919, s's share of X's Lum 0.423, the leftover's share 0.0626 | the fit with the lamp's colour: k 0.221, s 0.2021, s's share of X's Lum 0.764, the leftover's share 0.0384
+      (3) the same step: X's own G/R 0.541, B/R 0.405 | a's G/R 0.305, B/R 0.255
+      (4) the same step: 66 px | X / t: its G/R 1.763, B/R 1.581 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 140..149:    67 px | the ratio X / a: R 0.554, G 0.981, B 0.879; its G/R 1.765, B/R 1.582 | the fit with a white light: k 0.404, s 0.0981, s's share of X's Lum 0.425, the leftover's share 0.0610 | the fit with the lamp's colour: k 0.220, s 0.2183, s's share of X's Lum 0.773, the leftover's share 0.0413
+      (3) the same step: X's own G/R 0.542, B/R 0.414 | a's G/R 0.309, B/R 0.263
+      (4) the same step: 67 px | X / t: its G/R 1.761, B/R 1.575 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 150..159:    13 px | the ratio X / a: R 0.671, G 1.180, B 1.054; its G/R 1.760, B/R 1.569 | the fit with a white light: k 0.503, s 0.1166, s's share of X's Lum 0.426, the leftover's share 0.0633 | the fit with the lamp's colour: k 0.274, s 0.2606, s's share of X's Lum 0.767, the leftover's share 0.0369
+      (3) the same step: X's own G/R 0.546, B/R 0.408 | a's G/R 0.310, B/R 0.259
+      (4) the same step: 13 px | X / t: its G/R 1.760, B/R 1.569 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 160..169:     9 px | the ratio X / a: R 0.715, G 1.269, B 1.121; its G/R 1.772, B/R 1.588 | the fit with a white light: k 0.524, s 0.1281, s's share of X's Lum 0.426, the leftover's share 0.0657 | the fit with the lamp's colour: k 0.283, s 0.2850, s's share of X's Lum 0.775, the leftover's share 0.0358
+      (3) the same step: X's own G/R 0.552, B/R 0.413 | a's G/R 0.311, B/R 0.260
+      (4) the same step: 9 px | X / t: its G/R 1.772, B/R 1.588 | P, the middle: R 255.0, G 255.0, B 255.0
+F1 close film, set OVER, 11 steps of 20 px or more: the ratio's G/R from 1.736 to 1.752, its B/R from 1.565 to 1.574 (least and greatest of the steps' middles) | within 0.05 of white's in every step: NO | within 0.05 of the lamp's in every step: NO
+F2 close film: the leftover's share of X's Lum, greatest of the steps' middles: white 0.0736, the lamp's colour 0.0423 | under 0.02 in every step: white NO, the lamp's colour NO | s's share of X's Lum, least and greatest of the steps' middles: white 0.445 to 0.490, the lamp's colour 0.821 to 0.919 | by the words: NEITHER: UNKNOWN
+(3) close film, set OVER, 11 steps of 20 px or more, least and greatest of the steps' middles: X's own G/R 0.589 to 0.683, B/R 0.450 to 0.511 | a's G/R 0.340 to 0.391, B/R 0.287 to 0.326 | the lamp's G/R 0.791, B/R 0.539; white's 1.000, 1.000
+(4) close film, set OVER, 11 steps of 20 px or more, least and greatest of the steps' middles: X / t's G/R 1.736 to 1.752, B/R 1.565 to 1.574 | the lamp's G/R 0.791, B/R 0.539 | both within 0.05 of the lamp's in every step: NO
+ended; 9.7 s; peak memory 1336 MB
+
+##### bcr_seat_rough.out: 110 lines, 20632 B | before the run: root 1705 MB free;memory available 7087 MB; | exit 0 started 8:00:00 PM ended 8:00:02 PM; stderr 0 B
+page_steps_read.py seat rough: the still /tmp/vh/joinrest/L_C_rough/vince_rough_seat_rest.png | 28 columns x 624..651 | the line's px y1: least 364, middle 365, greatest 365 | 1 px is 2.100 thousandths at the lips | look.json: exposure 1.0, toneCurve aces, gain [1.13, 0.93, 0.93], lift [0, 0, 0], saturation 1 | sampler.ts: 9134 bytes, the 15 lines of its last pass each found once; the words bloom and glow in it: 0 | the earlier tool's lines from /tmp/vh/u1/seat_kinds_read.py | raster and pictures 1.5 s
+(a) THE PX TAKEN BACK, seat rough: px of the columns' rows 784 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 784 | of the whole px, linear numbers after both steps (x 255): Lum least 16.6, middle 44.2, greatest 91.2; the lit still's Lum there: least 60.6, middle 121.9, greatest 172.8
+before_curve_read.py seat rough | white: G/R 1.000, B/R 1.000 | the lamp's #ffe6c2 made linear: 1.0000 0.7913 0.5395; its G/R 0.791, B/R 0.539
+===== seat rough, set OVER: 385 px, of them read 385 (left out: a px not taken back whole, or with a channel of a or of X at nothing) | all its px: the ratio X / a: R 0.376, G 0.657, B 0.589; its G/R 1.748, B/R 1.572 | the fit with a white light: k 0.251, s 0.0915, s's share of X's Lum 0.471, the leftover's share 0.0698 | the fit with the lamp's colour: k 0.092, s 0.2081, s's share of X's Lum 0.873, the leftover's share 0.0340
+      (4) set OVER, all its px: left out for a channel of P under 1 of 255: 0 | P, the px's mean of COLOR_0, the middle: R 255.0, G 255.0, B 255.0 of 255 | the texel alone made linear t, the middle: R 0.7492, G 0.2779, B 0.2298; its G/R 0.369, B/R 0.307 | X / t, the middle: R 0.376, G 0.657, B 0.589; its G/R 1.748, B/R 1.572
+      (3) set OVER, all its px: the unlit colour made linear a, the middle: R 0.7492, G 0.2779, B 0.2298; its G/R 0.369, B/R 0.307 | X, the middle: R 0.2753, G 0.1776, B 0.1323; X's own G/R 0.644, B/R 0.482
+   lit Lum  60.. 69:     2 px | the ratio X / a: R 0.177, G 0.309, B 0.277; its G/R 1.744, B/R 1.563 | the fit with a white light: k 0.128, s 0.0333, s's share of X's Lum 0.430, the leftover's share 0.0648 | the fit with the lamp's colour: k 0.065, s 0.0752, s's share of X's Lum 0.794, the leftover's share 0.0371
+      (3) the same step: X's own G/R 0.571, B/R 0.430 | a's G/R 0.328, B/R 0.275
+      (4) the same step: 2 px | X / t: its G/R 1.744, B/R 1.563 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  70.. 79:    10 px | the ratio X / a: R 0.193, G 0.333, B 0.307; its G/R 1.747, B/R 1.563 | the fit with a white light: k 0.135, s 0.0385, s's share of X's Lum 0.441, the leftover's share 0.0647 | the fit with the lamp's colour: k 0.061, s 0.0877, s's share of X's Lum 0.822, the leftover's share 0.0406
+      (3) the same step: X's own G/R 0.590, B/R 0.453 | a's G/R 0.342, B/R 0.285
+      (4) the same step: 10 px | X / t: its G/R 1.747, B/R 1.563 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  80.. 89:    24 px | the ratio X / a: R 0.213, G 0.372, B 0.333; its G/R 1.748, B/R 1.580 | the fit with a white light: k 0.148, s 0.0450, s's share of X's Lum 0.459, the leftover's share 0.0648 | the fit with the lamp's colour: k 0.063, s 0.1007, s's share of X's Lum 0.844, the leftover's share 0.0389
+      (3) the same step: X's own G/R 0.609, B/R 0.465 | a's G/R 0.348, B/R 0.296
+      (4) the same step: 24 px | X / t: its G/R 1.748, B/R 1.580 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  90.. 99:     7 px | the ratio X / a: R 0.263, G 0.455, B 0.407; its G/R 1.756, B/R 1.592 | the fit with a white light: k 0.178, s 0.0582, s's share of X's Lum 0.467, the leftover's share 0.0673 | the fit with the lamp's colour: k 0.071, s 0.1309, s's share of X's Lum 0.863, the leftover's share 0.0370
+      (3) the same step: X's own G/R 0.629, B/R 0.475 | a's G/R 0.350, B/R 0.294
+      (4) the same step: 7 px | X / t: its G/R 1.756, B/R 1.592 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 100..109:    21 px | the ratio X / a: R 0.295, G 0.512, B 0.468; its G/R 1.739, B/R 1.568 | the fit with a white light: k 0.202, s 0.0636, s's share of X's Lum 0.462, the leftover's share 0.0661 | the fit with the lamp's colour: k 0.080, s 0.1439, s's share of X's Lum 0.856, the leftover's share 0.0368
+      (3) the same step: X's own G/R 0.621, B/R 0.470 | a's G/R 0.355, B/R 0.295
+      (4) the same step: 21 px | X / t: its G/R 1.739, B/R 1.568 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 110..119:    32 px | the ratio X / a: R 0.322, G 0.564, B 0.505; its G/R 1.744, B/R 1.573 | the fit with a white light: k 0.219, s 0.0738, s's share of X's Lum 0.454, the leftover's share 0.0672 | the fit with the lamp's colour: k 0.090, s 0.1676, s's share of X's Lum 0.843, the leftover's share 0.0351
+      (3) the same step: X's own G/R 0.616, B/R 0.462 | a's G/R 0.353, B/R 0.294
+      (4) the same step: 32 px | X / t: its G/R 1.744, B/R 1.573 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 120..129:    89 px | the ratio X / a: R 0.352, G 0.624, B 0.555; its G/R 1.749, B/R 1.573 | the fit with a white light: k 0.240, s 0.0853, s's share of X's Lum 0.466, the leftover's share 0.0703 | the fit with the lamp's colour: k 0.092, s 0.1939, s's share of X's Lum 0.866, the leftover's share 0.0326
+      (3) the same step: X's own G/R 0.635, B/R 0.477 | a's G/R 0.364, B/R 0.302
+      (4) the same step: 89 px | X / t: its G/R 1.749, B/R 1.573 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 130..139:    97 px | the ratio X / a: R 0.381, G 0.667, B 0.598; its G/R 1.747, B/R 1.571 | the fit with a white light: k 0.252, s 0.0979, s's share of X's Lum 0.474, the leftover's share 0.0698 | the fit with the lamp's colour: k 0.088, s 0.2226, s's share of X's Lum 0.885, the leftover's share 0.0336
+      (3) the same step: X's own G/R 0.651, B/R 0.490 | a's G/R 0.374, B/R 0.312
+      (4) the same step: 97 px | X / t: its G/R 1.747, B/R 1.571 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 140..149:    29 px | the ratio X / a: R 0.437, G 0.760, B 0.686; its G/R 1.745, B/R 1.572 | the fit with a white light: k 0.290, s 0.1085, s's share of X's Lum 0.476, the leftover's share 0.0704 | the fit with the lamp's colour: k 0.091, s 0.2473, s's share of X's Lum 0.889, the leftover's share 0.0345
+      (3) the same step: X's own G/R 0.661, B/R 0.489 | a's G/R 0.381, B/R 0.313
+      (4) the same step: 29 px | X / t: its G/R 1.745, B/R 1.572 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 150..159:    23 px | the ratio X / a: R 0.513, G 0.896, B 0.810; its G/R 1.746, B/R 1.570 | the fit with a white light: k 0.337, s 0.1346, s's share of X's Lum 0.480, the leftover's share 0.0716 | the fit with the lamp's colour: k 0.103, s 0.3077, s's share of X's Lum 0.896, the leftover's share 0.0335
+      (3) the same step: X's own G/R 0.664, B/R 0.497 | a's G/R 0.382, B/R 0.316
+      (4) the same step: 23 px | X / t: its G/R 1.746, B/R 1.570 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 160..169:    51 px | the ratio X / a: R 0.560, G 0.974, B 0.878; its G/R 1.751, B/R 1.573 | the fit with a white light: k 0.367, s 0.1560, s's share of X's Lum 0.482, the leftover's share 0.0721 | the fit with the lamp's colour: k 0.114, s 0.3549, s's share of X's Lum 0.898, the leftover's share 0.0324
+      (3) the same step: X's own G/R 0.668, B/R 0.498 | a's G/R 0.381, B/R 0.317
+      (4) the same step: 51 px | X / t: its G/R 1.751, B/R 1.573 | P, the middle: R 255.0, G 255.0, B 255.0
+===== seat rough, set UNDER: 328 px, of them read 328 (left out: a px not taken back whole, or with a channel of a or of X at nothing) | all its px: the ratio X / a: R 0.277, G 0.481, B 0.436; its G/R 1.747, B/R 1.571 | the fit with a white light: k 0.178, s 0.0635, s's share of X's Lum 0.477, the leftover's share 0.0698 | the fit with the lamp's colour: k 0.052, s 0.1448, s's share of X's Lum 0.891, the leftover's share 0.0340
+      (4) set UNDER, all its px: left out for a channel of P under 1 of 255: 0 | P, the px's mean of COLOR_0, the middle: R 255.0, G 255.0, B 255.0 of 255 | the texel alone made linear t, the middle: R 0.6764, G 0.2458, B 0.2037; its G/R 0.375, B/R 0.313 | X / t, the middle: R 0.277, G 0.481, B 0.436; its G/R 1.747, B/R 1.571
+      (3) set UNDER, all its px: the unlit colour made linear a, the middle: R 0.6764, G 0.2458, B 0.2037; its G/R 0.375, B/R 0.313 | X, the middle: R 0.1819, G 0.1226, B 0.0911; X's own G/R 0.658, B/R 0.493
+   lit Lum  70.. 79:    18 px | the ratio X / a: R 0.203, G 0.354, B 0.319; its G/R 1.742, B/R 1.574 | the fit with a white light: k 0.137, s 0.0419, s's share of X's Lum 0.466, the leftover's share 0.0685 | the fit with the lamp's colour: k 0.052, s 0.0948, s's share of X's Lum 0.865, the leftover's share 0.0354
+      (3) the same step: X's own G/R 0.631, B/R 0.477 | a's G/R 0.364, B/R 0.303
+      (4) the same step: 18 px | X / t: its G/R 1.742, B/R 1.574 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  80.. 89:    85 px | the ratio X / a: R 0.221, G 0.387, B 0.347; its G/R 1.749, B/R 1.569 | the fit with a white light: k 0.145, s 0.0485, s's share of X's Lum 0.477, the leftover's share 0.0710 | the fit with the lamp's colour: k 0.047, s 0.1107, s's share of X's Lum 0.891, the leftover's share 0.0331
+      (3) the same step: X's own G/R 0.658, B/R 0.493 | a's G/R 0.376, B/R 0.313
+      (4) the same step: 85 px | X / t: its G/R 1.749, B/R 1.569 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  90.. 99:    46 px | the ratio X / a: R 0.241, G 0.421, B 0.378; its G/R 1.743, B/R 1.570 | the fit with a white light: k 0.159, s 0.0550, s's share of X's Lum 0.478, the leftover's share 0.0694 | the fit with the lamp's colour: k 0.051, s 0.1250, s's share of X's Lum 0.895, the leftover's share 0.0334
+      (3) the same step: X's own G/R 0.658, B/R 0.494 | a's G/R 0.376, B/R 0.315
+      (4) the same step: 46 px | X / t: its G/R 1.743, B/R 1.570 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 100..109:    48 px | the ratio X / a: R 0.282, G 0.493, B 0.444; its G/R 1.744, B/R 1.571 | the fit with a white light: k 0.181, s 0.0658, s's share of X's Lum 0.490, the leftover's share 0.0690 | the fit with the lamp's colour: k 0.050, s 0.1504, s's share of X's Lum 0.912, the leftover's share 0.0344
+      (3) the same step: X's own G/R 0.670, B/R 0.509 | a's G/R 0.386, B/R 0.322
+      (4) the same step: 48 px | X / t: its G/R 1.744, B/R 1.571 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 110..119:    36 px | the ratio X / a: R 0.310, G 0.541, B 0.488; its G/R 1.740, B/R 1.571 | the fit with a white light: k 0.201, s 0.0738, s's share of X's Lum 0.483, the leftover's share 0.0698 | the fit with the lamp's colour: k 0.055, s 0.1682, s's share of X's Lum 0.909, the leftover's share 0.0334
+      (3) the same step: X's own G/R 0.675, B/R 0.500 | a's G/R 0.389, B/R 0.319
+      (4) the same step: 36 px | X / t: its G/R 1.740, B/R 1.571 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 120..129:    47 px | the ratio X / a: R 0.359, G 0.626, B 0.561; its G/R 1.743, B/R 1.569 | the fit with a white light: k 0.230, s 0.0855, s's share of X's Lum 0.479, the leftover's share 0.0705 | the fit with the lamp's colour: k 0.059, s 0.1966, s's share of X's Lum 0.906, the leftover's share 0.0330
+      (3) the same step: X's own G/R 0.682, B/R 0.498 | a's G/R 0.390, B/R 0.317
+      (4) the same step: 47 px | X / t: its G/R 1.743, B/R 1.569 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 130..139:    37 px | the ratio X / a: R 0.411, G 0.710, B 0.646; its G/R 1.750, B/R 1.573 | the fit with a white light: k 0.288, s 0.0976, s's share of X's Lum 0.463, the leftover's share 0.0712 | the fit with the lamp's colour: k 0.127, s 0.2250, s's share of X's Lum 0.844, the leftover's share 0.0332
+      (3) the same step: X's own G/R 0.615, B/R 0.460 | a's G/R 0.346, B/R 0.290
+      (4) the same step: 37 px | X / t: its G/R 1.750, B/R 1.573 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 140..149:     6 px | the ratio X / a: R 0.516, G 0.908, B 0.809; its G/R 1.762, B/R 1.572 | the fit with a white light: k 0.368, s 0.1016, s's share of X's Lum 0.441, the leftover's share 0.0662 | the fit with the lamp's colour: k 0.181, s 0.2296, s's share of X's Lum 0.806, the leftover's share 0.0357
+      (3) the same step: X's own G/R 0.578, B/R 0.438 | a's G/R 0.327, B/R 0.277
+      (4) the same step: 6 px | X / t: its G/R 1.762, B/R 1.572 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 150..159:     5 px | the ratio X / a: R 0.577, G 1.027, B 0.896; its G/R 1.759, B/R 1.563 | the fit with a white light: k 0.411, s 0.1187, s's share of X's Lum 0.438, the leftover's share 0.0643 | the fit with the lamp's colour: k 0.198, s 0.2663, s's share of X's Lum 0.803, the leftover's share 0.0404
+      (3) the same step: X's own G/R 0.574, B/R 0.435 | a's G/R 0.326, B/R 0.280
+      (4) the same step: 5 px | X / t: its G/R 1.759, B/R 1.563 | P, the middle: R 255.0, G 255.0, B 255.0
+===== seat rough, set BEHIND: 32 px, of them read 32 (left out: a px not taken back whole, or with a channel of a or of X at nothing) | all its px: the ratio X / a: R 0.381, G 0.651, B 0.568; its G/R 1.747, B/R 1.546 | the fit with a white light: k 0.293, s 0.0492, s's share of X's Lum 0.416, the leftover's share 0.0618 | the fit with the lamp's colour: k 0.172, s 0.1109, s's share of X's Lum 0.772, the leftover's share 0.0410
+      (4) set BEHIND, all its px: left out for a channel of P under 1 of 255: 0 | P, the px's mean of COLOR_0, the middle: R 255.0, G 255.0, B 255.0 of 255 | the texel alone made linear t, the middle: R 0.5914, G 0.1902, B 0.1621; its G/R 0.313, B/R 0.266 | X / t, the middle: R 0.381, G 0.651, B 0.568; its G/R 1.747, B/R 1.546
+      (3) set BEHIND, all its px: the unlit colour made linear a, the middle: R 0.5862, G 0.1854, B 0.1576; its G/R 0.310, B/R 0.263 | X, the middle: R 0.1978, G 0.0999, B 0.0771; X's own G/R 0.547, B/R 0.413
+   lit Lum  60.. 69:     9 px | the ratio X / a: R 0.181, G 0.306, B 0.276; its G/R 1.683, B/R 1.503 | the fit with a white light: k 0.131, s 0.0294, s's share of X's Lum 0.417, the leftover's share 0.0574 | the fit with the lamp's colour: k 0.065, s 0.0695, s's share of X's Lum 0.801, the leftover's share 0.0509
+      (3) the same step: X's own G/R 0.568, B/R 0.446 | a's G/R 0.336, B/R 0.295
+      (4) the same step: 9 px | X / t: its G/R 1.683, B/R 1.503 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  70.. 79:     3 px | the ratio X / a: R 0.210, G 0.374, B 0.328; its G/R 1.778, B/R 1.587 | the fit with a white light: k 0.146, s 0.0401, s's share of X's Lum 0.458, the leftover's share 0.0650 | the fit with the lamp's colour: k 0.064, s 0.0898, s's share of X's Lum 0.835, the leftover's share 0.0410
+      (3) the same step: X's own G/R 0.601, B/R 0.461 | a's G/R 0.339, B/R 0.290
+      (4) the same step: 3 px | X / t: its G/R 1.778, B/R 1.587 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  80.. 89:     2 px | the ratio X / a: R 0.300, G 0.514, B 0.459; its G/R 1.731, B/R 1.544 | the fit with a white light: k 0.222, s 0.0448, s's share of X's Lum 0.422, the leftover's share 0.0624 | the fit with the lamp's colour: k 0.119, s 0.1018, s's share of X's Lum 0.782, the leftover's share 0.0408
+      (3) the same step: X's own G/R 0.559, B/R 0.426 | a's G/R 0.322, B/R 0.276
+      (4) the same step: 2 px | X / t: its G/R 1.731, B/R 1.544 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  90.. 99:     5 px | the ratio X / a: R 0.383, G 0.659, B 0.576; its G/R 1.702, B/R 1.520 | the fit with a white light: k 0.295, s 0.0490, s's share of X's Lum 0.397, the leftover's share 0.0594 | the fit with the lamp's colour: k 0.175, s 0.1112, s's share of X's Lum 0.737, the leftover's share 0.0431
+      (3) the same step: X's own G/R 0.514, B/R 0.395 | a's G/R 0.297, B/R 0.260
+      (4) the same step: 5 px | X / t: its G/R 1.702, B/R 1.520 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 110..119:     1 px | the ratio X / a: R 0.413, G 0.738, B 0.654; its G/R 1.789, B/R 1.585 | the fit with a white light: k 0.301, s 0.0701, s's share of X's Lum 0.430, the leftover's share 0.0647 | the fit with the lamp's colour: k 0.163, s 0.1550, s's share of X's Lum 0.777, the leftover's share 0.0385
+      (3) the same step: X's own G/R 0.549, B/R 0.416 | a's G/R 0.307, B/R 0.263
+      (4) the same step: 1 px | X / t: its G/R 1.789, B/R 1.585 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 120..129:     6 px | the ratio X / a: R 0.531, G 0.904, B 0.803; its G/R 1.758, B/R 1.561 | the fit with a white light: k 0.399, s 0.0759, s's share of X's Lum 0.413, the leftover's share 0.0639 | the fit with the lamp's colour: k 0.226, s 0.1708, s's share of X's Lum 0.760, the leftover's share 0.0373
+      (3) the same step: X's own G/R 0.540, B/R 0.400 | a's G/R 0.306, B/R 0.258
+      (4) the same step: 6 px | X / t: its G/R 1.758, B/R 1.561 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 130..139:     2 px | the ratio X / a: R 0.589, G 1.026, B 0.905; its G/R 1.739, B/R 1.536 | the fit with a white light: k 0.444, s 0.0838, s's share of X's Lum 0.403, the leftover's share 0.0641 | the fit with the lamp's colour: k 0.255, s 0.1899, s's share of X's Lum 0.746, the leftover's share 0.0365
+      (3) the same step: X's own G/R 0.529, B/R 0.397 | a's G/R 0.304, B/R 0.259
+      (4) the same step: 2 px | X / t: its G/R 1.722, B/R 1.520 | P, the middle: R 252.7, G 250.2, B 250.1
+   lit Lum 140..149:     1 px | the ratio X / a: R 0.636, G 1.115, B 0.983; its G/R 1.752, B/R 1.544 | the fit with a white light: k 0.480, s 0.0905, s's share of X's Lum 0.404, the leftover's share 0.0652 | the fit with the lamp's colour: k 0.278, s 0.2042, s's share of X's Lum 0.744, the leftover's share 0.0352
+      (3) the same step: X's own G/R 0.527, B/R 0.394 | a's G/R 0.301, B/R 0.255
+      (4) the same step: 1 px | X / t: its G/R 1.752, B/R 1.544 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 150..159:     1 px | the ratio X / a: R 0.907, G 1.766, B 1.615; its G/R 1.948, B/R 1.781 | the fit with a white light: k 0.664, s 0.1270, s's share of X's Lum 0.445, the leftover's share 0.0654 | the fit with the lamp's colour: k 0.399, s 0.2626, s's share of X's Lum 0.752, the leftover's share 0.0324
+      (3) the same step: X's own G/R 0.514, B/R 0.380 | a's G/R 0.264, B/R 0.213
+      (4) the same step: 1 px | X / t: its G/R 1.948, B/R 1.781 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 160..169:     1 px | the ratio X / a: R 0.694, G 1.245, B 1.108; its G/R 1.794, B/R 1.598 | the fit with a white light: k 0.499, s 0.1347, s's share of X's Lum 0.439, the leftover's share 0.0671 | the fit with the lamp's colour: k 0.256, s 0.2978, s's share of X's Lum 0.794, the leftover's share 0.0352
+      (3) the same step: X's own G/R 0.568, B/R 0.425 | a's G/R 0.316, B/R 0.266
+      (4) the same step: 1 px | X / t: its G/R 1.794, B/R 1.598 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 170..179:     1 px | the ratio X / a: R 0.988, G 1.989, B 1.508; its G/R 2.013, B/R 1.526 | the fit with a white light: k 0.729, s 0.1491, s's share of X's Lum 0.417, the leftover's share 0.1117 | the fit with the lamp's colour: k 0.409, s 0.3262, s's share of X's Lum 0.745, the leftover's share 0.0154
+      (3) the same step: X's own G/R 0.566, B/R 0.354 | a's G/R 0.281, B/R 0.232
+      (4) the same step: 1 px | X / t: its G/R 2.013, B/R 1.526 | P, the middle: R 255.0, G 255.0, B 255.0
+F1 seat rough, set OVER, 8 steps of 20 px or more: the ratio's G/R from 1.739 to 1.751, its B/R from 1.568 to 1.580 (least and greatest of the steps' middles) | within 0.05 of white's in every step: NO | within 0.05 of the lamp's in every step: NO
+F2 seat rough: the leftover's share of X's Lum, greatest of the steps' middles: white 0.0721, the lamp's colour 0.0389 | under 0.02 in every step: white NO, the lamp's colour NO | s's share of X's Lum, least and greatest of the steps' middles: white 0.454 to 0.482, the lamp's colour 0.843 to 0.898 | by the words: NEITHER: UNKNOWN
+(3) seat rough, set OVER, 8 steps of 20 px or more, least and greatest of the steps' middles: X's own G/R 0.609 to 0.668, B/R 0.462 to 0.498 | a's G/R 0.348 to 0.382, B/R 0.294 to 0.317 | the lamp's G/R 0.791, B/R 0.539; white's 1.000, 1.000
+(4) seat rough, set OVER, 8 steps of 20 px or more, least and greatest of the steps' middles: X / t's G/R 1.739 to 1.751, B/R 1.568 to 1.580 | the lamp's G/R 0.791, B/R 0.539 | both within 0.05 of the lamp's in every step: NO
+ended; 1.6 s; peak memory 279 MB
+
+##### bcr_seat_film.out: 98 lines, 18611 B | before the run: root 1705 MB free;memory available 7092 MB; | exit 0 started 8:01:28 PM ended 8:01:32 PM; stderr 0 B
+page_steps_read.py seat film: the still /tmp/vh/joinrest/L_C_film/vince_film_seat_rest.png | 28 columns x 624..651 | the line's px y1: least 364, middle 365, greatest 369 | 1 px is 2.108 thousandths at the lips | look.json: exposure 1.0, toneCurve aces, gain [1.13, 0.93, 0.93], lift [0, 0, 0], saturation 1 | sampler.ts: 9134 bytes, the 15 lines of its last pass each found once; the words bloom and glow in it: 0 | the earlier tool's lines from /tmp/vh/u1/seat_kinds_read.py | raster and pictures 3.9 s
+(a) THE PX TAKEN BACK, seat film: px of the columns' rows 784 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 784 | of the whole px, linear numbers after both steps (x 255): Lum least 18.9, middle 41.9, greatest 86.1; the lit still's Lum there: least 67.4, middle 118.2, greatest 170.0
+before_curve_read.py seat film | white: G/R 1.000, B/R 1.000 | the lamp's #ffe6c2 made linear: 1.0000 0.7913 0.5395; its G/R 0.791, B/R 0.539
+===== seat film, set OVER: 392 px, of them read 392 (left out: a px not taken back whole, or with a channel of a or of X at nothing) | all its px: the ratio X / a: R 0.361, G 0.634, B 0.567; its G/R 1.750, B/R 1.572 | the fit with a white light: k 0.242, s 0.0893, s's share of X's Lum 0.474, the leftover's share 0.0709 | the fit with the lamp's colour: k 0.083, s 0.2029, s's share of X's Lum 0.877, the leftover's share 0.0333
+      (4) set OVER, all its px: left out for a channel of P under 1 of 255: 0 | P, the px's mean of COLOR_0, the middle: R 255.0, G 255.0, B 255.0 of 255 | the texel alone made linear t, the middle: R 0.7481, G 0.2782, B 0.2295; its G/R 0.371, B/R 0.307 | X / t, the middle: R 0.361, G 0.634, B 0.567; its G/R 1.750, B/R 1.572
+      (3) set OVER, all its px: the unlit colour made linear a, the middle: R 0.7481, G 0.2782, B 0.2295; its G/R 0.371, B/R 0.307 | X, the middle: R 0.2682, G 0.1729, B 0.1286; X's own G/R 0.648, B/R 0.483
+   lit Lum  70.. 79:    14 px | the ratio X / a: R 0.193, G 0.339, B 0.301; its G/R 1.758, B/R 1.573 | the fit with a white light: k 0.135, s 0.0386, s's share of X's Lum 0.451, the leftover's share 0.0670 | the fit with the lamp's colour: k 0.060, s 0.0867, s's share of X's Lum 0.826, the leftover's share 0.0373
+      (3) the same step: X's own G/R 0.600, B/R 0.454 | a's G/R 0.342, B/R 0.285
+      (4) the same step: 14 px | X / t: its G/R 1.758, B/R 1.573 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  80.. 89:    24 px | the ratio X / a: R 0.202, G 0.355, B 0.322; its G/R 1.753, B/R 1.572 | the fit with a white light: k 0.138, s 0.0460, s's share of X's Lum 0.465, the leftover's share 0.0679 | the fit with the lamp's colour: k 0.053, s 0.1023, s's share of X's Lum 0.856, the leftover's share 0.0369
+      (3) the same step: X's own G/R 0.620, B/R 0.472 | a's G/R 0.353, B/R 0.300
+      (4) the same step: 24 px | X / t: its G/R 1.753, B/R 1.572 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  90.. 99:    13 px | the ratio X / a: R 0.247, G 0.438, B 0.395; its G/R 1.766, B/R 1.589 | the fit with a white light: k 0.168, s 0.0544, s's share of X's Lum 0.468, the leftover's share 0.0671 | the fit with the lamp's colour: k 0.069, s 0.1219, s's share of X's Lum 0.849, the leftover's share 0.0367
+      (3) the same step: X's own G/R 0.614, B/R 0.468 | a's G/R 0.350, B/R 0.292
+      (4) the same step: 13 px | X / t: its G/R 1.766, B/R 1.589 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 100..109:    20 px | the ratio X / a: R 0.289, G 0.507, B 0.459; its G/R 1.748, B/R 1.574 | the fit with a white light: k 0.200, s 0.0642, s's share of X's Lum 0.464, the leftover's share 0.0699 | the fit with the lamp's colour: k 0.084, s 0.1456, s's share of X's Lum 0.850, the leftover's share 0.0332
+      (3) the same step: X's own G/R 0.618, B/R 0.466 | a's G/R 0.351, B/R 0.292
+      (4) the same step: 20 px | X / t: its G/R 1.748, B/R 1.574 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 110..119:    39 px | the ratio X / a: R 0.331, G 0.578, B 0.522; its G/R 1.748, B/R 1.571 | the fit with a white light: k 0.223, s 0.0729, s's share of X's Lum 0.456, the leftover's share 0.0691 | the fit with the lamp's colour: k 0.096, s 0.1654, s's share of X's Lum 0.846, the leftover's share 0.0336
+      (3) the same step: X's own G/R 0.621, B/R 0.460 | a's G/R 0.356, B/R 0.292
+      (4) the same step: 39 px | X / t: its G/R 1.748, B/R 1.571 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 120..129:   101 px | the ratio X / a: R 0.349, G 0.610, B 0.551; its G/R 1.748, B/R 1.571 | the fit with a white light: k 0.236, s 0.0851, s's share of X's Lum 0.468, the leftover's share 0.0707 | the fit with the lamp's colour: k 0.087, s 0.1938, s's share of X's Lum 0.868, the leftover's share 0.0321
+      (3) the same step: X's own G/R 0.642, B/R 0.478 | a's G/R 0.366, B/R 0.303
+      (4) the same step: 101 px | X / t: its G/R 1.748, B/R 1.571 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 130..139:    95 px | the ratio X / a: R 0.372, G 0.653, B 0.588; its G/R 1.752, B/R 1.574 | the fit with a white light: k 0.248, s 0.0964, s's share of X's Lum 0.479, the leftover's share 0.0714 | the fit with the lamp's colour: k 0.080, s 0.2193, s's share of X's Lum 0.889, the leftover's share 0.0332
+      (3) the same step: X's own G/R 0.657, B/R 0.493 | a's G/R 0.377, B/R 0.313
+      (4) the same step: 95 px | X / t: its G/R 1.752, B/R 1.574 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 140..149:    27 px | the ratio X / a: R 0.419, G 0.733, B 0.660; its G/R 1.743, B/R 1.567 | the fit with a white light: k 0.275, s 0.1120, s's share of X's Lum 0.485, the leftover's share 0.0710 | the fit with the lamp's colour: k 0.080, s 0.2566, s's share of X's Lum 0.906, the leftover's share 0.0341
+      (3) the same step: X's own G/R 0.671, B/R 0.503 | a's G/R 0.387, B/R 0.321
+      (4) the same step: 27 px | X / t: its G/R 1.743, B/R 1.567 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 150..159:    23 px | the ratio X / a: R 0.479, G 0.834, B 0.750; its G/R 1.743, B/R 1.568 | the fit with a white light: k 0.307, s 0.1309, s's share of X's Lum 0.491, the leftover's share 0.0715 | the fit with the lamp's colour: k 0.081, s 0.2985, s's share of X's Lum 0.919, the leftover's share 0.0338
+      (3) the same step: X's own G/R 0.683, B/R 0.512 | a's G/R 0.391, B/R 0.325
+      (4) the same step: 23 px | X / t: its G/R 1.743, B/R 1.568 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 160..169:    36 px | the ratio X / a: R 0.550, G 0.967, B 0.869; its G/R 1.754, B/R 1.580 | the fit with a white light: k 0.364, s 0.1511, s's share of X's Lum 0.476, the leftover's share 0.0737 | the fit with the lamp's colour: k 0.121, s 0.3453, s's share of X's Lum 0.884, the leftover's share 0.0283
+      (3) the same step: X's own G/R 0.660, B/R 0.484 | a's G/R 0.378, B/R 0.307
+      (4) the same step: 36 px | X / t: its G/R 1.754, B/R 1.580 | P, the middle: R 255.0, G 255.0, B 255.0
+===== seat film, set UNDER: 334 px, of them read 334 (left out: a px not taken back whole, or with a channel of a or of X at nothing) | all its px: the ratio X / a: R 0.265, G 0.461, B 0.417; its G/R 1.745, B/R 1.571 | the fit with a white light: k 0.176, s 0.0630, s's share of X's Lum 0.479, the leftover's share 0.0718 | the fit with the lamp's colour: k 0.051, s 0.1438, s's share of X's Lum 0.895, the leftover's share 0.0319
+      (4) set UNDER, all its px: left out for a channel of P under 1 of 255: 0 | P, the px's mean of COLOR_0, the middle: R 255.0, G 255.0, B 255.0 of 255 | the texel alone made linear t, the middle: R 0.6777, G 0.2470, B 0.2045; its G/R 0.381, B/R 0.315 | X / t, the middle: R 0.265, G 0.461, B 0.417; its G/R 1.745, B/R 1.571
+      (3) set UNDER, all its px: the unlit colour made linear a, the middle: R 0.6777, G 0.2470, B 0.2045; its G/R 0.381, B/R 0.315 | X, the middle: R 0.1813, G 0.1207, B 0.0890; X's own G/R 0.665, B/R 0.494
+   lit Lum  70.. 79:    29 px | the ratio X / a: R 0.203, G 0.354, B 0.320; its G/R 1.747, B/R 1.577 | the fit with a white light: k 0.136, s 0.0421, s's share of X's Lum 0.467, the leftover's share 0.0686 | the fit with the lamp's colour: k 0.051, s 0.0952, s's share of X's Lum 0.867, the leftover's share 0.0350
+      (3) the same step: X's own G/R 0.636, B/R 0.477 | a's G/R 0.363, B/R 0.302
+      (4) the same step: 29 px | X / t: its G/R 1.747, B/R 1.577 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  80.. 89:    74 px | the ratio X / a: R 0.213, G 0.373, B 0.334; its G/R 1.746, B/R 1.569 | the fit with a white light: k 0.142, s 0.0466, s's share of X's Lum 0.473, the leftover's share 0.0713 | the fit with the lamp's colour: k 0.048, s 0.1061, s's share of X's Lum 0.883, the leftover's share 0.0314
+      (3) the same step: X's own G/R 0.652, B/R 0.487 | a's G/R 0.373, B/R 0.310
+      (4) the same step: 74 px | X / t: its G/R 1.746, B/R 1.569 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  90.. 99:    56 px | the ratio X / a: R 0.244, G 0.427, B 0.384; its G/R 1.749, B/R 1.577 | the fit with a white light: k 0.161, s 0.0552, s's share of X's Lum 0.481, the leftover's share 0.0706 | the fit with the lamp's colour: k 0.049, s 0.1253, s's share of X's Lum 0.896, the leftover's share 0.0325
+      (3) the same step: X's own G/R 0.666, B/R 0.495 | a's G/R 0.380, B/R 0.314
+      (4) the same step: 56 px | X / t: its G/R 1.749, B/R 1.577 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 100..109:    42 px | the ratio X / a: R 0.277, G 0.485, B 0.438; its G/R 1.745, B/R 1.574 | the fit with a white light: k 0.180, s 0.0668, s's share of X's Lum 0.487, the leftover's share 0.0738 | the fit with the lamp's colour: k 0.049, s 0.1524, s's share of X's Lum 0.912, the leftover's share 0.0293
+      (3) the same step: X's own G/R 0.683, B/R 0.504 | a's G/R 0.392, B/R 0.320
+      (4) the same step: 42 px | X / t: its G/R 1.745, B/R 1.574 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 110..119:    48 px | the ratio X / a: R 0.310, G 0.543, B 0.490; its G/R 1.746, B/R 1.573 | the fit with a white light: k 0.202, s 0.0735, s's share of X's Lum 0.483, the leftover's share 0.0724 | the fit with the lamp's colour: k 0.053, s 0.1678, s's share of X's Lum 0.911, the leftover's share 0.0315
+      (3) the same step: X's own G/R 0.684, B/R 0.502 | a's G/R 0.392, B/R 0.320
+      (4) the same step: 48 px | X / t: its G/R 1.746, B/R 1.573 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 120..129:    40 px | the ratio X / a: R 0.349, G 0.609, B 0.547; its G/R 1.739, B/R 1.563 | the fit with a white light: k 0.223, s 0.0853, s's share of X's Lum 0.490, the leftover's share 0.0740 | the fit with the lamp's colour: k 0.054, s 0.1969, s's share of X's Lum 0.924, the leftover's share 0.0299
+      (3) the same step: X's own G/R 0.691, B/R 0.509 | a's G/R 0.397, B/R 0.323
+      (4) the same step: 40 px | X / t: its G/R 1.739, B/R 1.563 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 130..139:    31 px | the ratio X / a: R 0.381, G 0.663, B 0.596; its G/R 1.747, B/R 1.571 | the fit with a white light: k 0.240, s 0.1013, s's share of X's Lum 0.496, the leftover's share 0.0756 | the fit with the lamp's colour: k 0.051, s 0.2333, s's share of X's Lum 0.937, the leftover's share 0.0273
+      (3) the same step: X's own G/R 0.705, B/R 0.517 | a's G/R 0.403, B/R 0.329
+      (4) the same step: 31 px | X / t: its G/R 1.747, B/R 1.571 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 140..149:    11 px | the ratio X / a: R 0.500, G 0.871, B 0.778; its G/R 1.744, B/R 1.567 | the fit with a white light: k 0.355, s 0.1029, s's share of X's Lum 0.436, the leftover's share 0.0659 | the fit with the lamp's colour: k 0.167, s 0.2306, s's share of X's Lum 0.804, the leftover's share 0.0359
+      (3) the same step: X's own G/R 0.582, B/R 0.436 | a's G/R 0.332, B/R 0.281
+      (4) the same step: 11 px | X / t: its G/R 1.744, B/R 1.567 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 150..159:     1 px | the ratio X / a: R 0.598, G 1.046, B 0.934; its G/R 1.749, B/R 1.562 | the fit with a white light: k 0.429, s 0.1219, s's share of X's Lum 0.435, the leftover's share 0.0664 | the fit with the lamp's colour: k 0.210, s 0.2754, s's share of X's Lum 0.803, the leftover's share 0.0360
+      (3) the same step: X's own G/R 0.580, B/R 0.435 | a's G/R 0.332, B/R 0.279
+      (4) the same step: 1 px | X / t: its G/R 1.749, B/R 1.562 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 160..169:     2 px | the ratio X / a: R 0.628, G 1.090, B 0.978; its G/R 1.737, B/R 1.557 | the fit with a white light: k 0.447, s 0.1310, s's share of X's Lum 0.438, the leftover's share 0.0666 | the fit with the lamp's colour: k 0.210, s 0.2978, s's share of X's Lum 0.813, the leftover's share 0.0355
+      (3) the same step: X's own G/R 0.591, B/R 0.442 | a's G/R 0.340, B/R 0.284
+      (4) the same step: 2 px | X / t: its G/R 1.737, B/R 1.557 | P, the middle: R 255.0, G 255.0, B 255.0
+===== seat film, set BEHIND: 17 px, of them read 17 (left out: a px not taken back whole, or with a channel of a or of X at nothing) | all its px: the ratio X / a: R 0.398, G 0.694, B 0.621; its G/R 1.751, B/R 1.562 | the fit with a white light: k 0.290, s 0.0660, s's share of X's Lum 0.425, the leftover's share 0.0633 | the fit with the lamp's colour: k 0.156, s 0.1487, s's share of X's Lum 0.777, the leftover's share 0.0393
+      (4) set BEHIND, all its px: left out for a channel of P under 1 of 255: 0 | P, the px's mean of COLOR_0, the middle: R 250.4, G 245.5, B 245.1 of 255 | the texel alone made linear t, the middle: R 0.6321, G 0.2003, B 0.1717; its G/R 0.317, B/R 0.275 | X / t, the middle: R 0.365, G 0.600, B 0.531; its G/R 1.713, B/R 1.513
+      (3) set BEHIND, all its px: the unlit colour made linear a, the middle: R 0.6051, G 0.1897, B 0.1620; its G/R 0.312, B/R 0.268 | X, the middle: R 0.2410, G 0.1350, B 0.1019; X's own G/R 0.547, B/R 0.418
+   lit Lum  60.. 69:     1 px | the ratio X / a: R 0.201, G 0.345, B 0.301; its G/R 1.715, B/R 1.495 | the fit with a white light: k 0.150, s 0.0316, s's share of X's Lum 0.406, the leftover's share 0.0650 | the fit with the lamp's colour: k 0.081, s 0.0728, s's share of X's Lum 0.766, the leftover's share 0.0390
+      (3) the same step: X's own G/R 0.547, B/R 0.416 | a's G/R 0.319, B/R 0.278
+      (4) the same step: 1 px | X / t: its G/R 1.715, B/R 1.495 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum  90.. 99:     4 px | the ratio X / a: R 0.342, G 0.596, B 0.532; its G/R 1.734, B/R 1.550 | the fit with a white light: k 0.260, s 0.0453, s's share of X's Lum 0.397, the leftover's share 0.0596 | the fit with the lamp's colour: k 0.157, s 0.1017, s's share of X's Lum 0.731, the leftover's share 0.0403
+      (3) the same step: X's own G/R 0.509, B/R 0.386 | a's G/R 0.292, B/R 0.248
+      (4) the same step: 4 px | X / t: its G/R 1.710, B/R 1.528 | P, the middle: R 252.7, G 250.2, B 250.1
+   lit Lum 100..109:     2 px | the ratio X / a: R 0.377, G 0.660, B 0.585; its G/R 1.753, B/R 1.554 | the fit with a white light: k 0.276, s 0.0604, s's share of X's Lum 0.423, the leftover's share 0.0635 | the fit with the lamp's colour: k 0.148, s 0.1357, s's share of X's Lum 0.777, the leftover's share 0.0400
+      (3) the same step: X's own G/R 0.551, B/R 0.420 | a's G/R 0.314, B/R 0.270
+      (4) the same step: 2 px | X / t: its G/R 1.646, B/R 1.452 | P, the middle: R 241.2, G 226.5, B 225.3
+   lit Lum 110..119:     5 px | the ratio X / a: R 0.402, G 0.705, B 0.633; its G/R 1.776, B/R 1.580 | the fit with a white light: k 0.291, s 0.0671, s's share of X's Lum 0.425, the leftover's share 0.0639 | the fit with the lamp's colour: k 0.152, s 0.1492, s's share of X's Lum 0.783, the leftover's share 0.0380
+      (3) the same step: X's own G/R 0.560, B/R 0.423 | a's G/R 0.318, B/R 0.269
+      (4) the same step: 5 px | X / t: its G/R 1.587, B/R 1.400 | P, the middle: R 232.0, G 207.4, B 205.5
+   lit Lum 120..129:     3 px | the ratio X / a: R 0.465, G 0.810, B 0.716; its G/R 1.771, B/R 1.590 | the fit with a white light: k 0.346, s 0.0776, s's share of X's Lum 0.432, the leftover's share 0.0624 | the fit with the lamp's colour: k 0.190, s 0.1759, s's share of X's Lum 0.777, the leftover's share 0.0405
+      (3) the same step: X's own G/R 0.544, B/R 0.417 | a's G/R 0.312, B/R 0.265
+      (4) the same step: 3 px | X / t: its G/R 1.740, B/R 1.538 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 130..139:     1 px | the ratio X / a: R 0.509, G 0.899, B 0.803; its G/R 1.768, B/R 1.579 | the fit with a white light: k 0.371, s 0.0891, s's share of X's Lum 0.430, the leftover's share 0.0608 | the fit with the lamp's colour: k 0.200, s 0.1979, s's share of X's Lum 0.781, the leftover's share 0.0436
+      (3) the same step: X's own G/R 0.548, B/R 0.423 | a's G/R 0.310, B/R 0.268
+      (4) the same step: 1 px | X / t: its G/R 1.768, B/R 1.579 | P, the middle: R 255.0, G 255.0, B 255.0
+   lit Lum 140..149:     1 px | the ratio X / a: R 0.527, G 0.933, B 0.818; its G/R 1.770, B/R 1.553 | the fit with a white light: k 0.383, s 0.1002, s's share of X's Lum 0.429, the leftover's share 0.0654 | the fit with the lamp's colour: k 0.201, s 0.2243, s's share of X's Lum 0.786, the leftover's share 0.0395
+      (3) the same step: X's own G/R 0.558, B/R 0.425 | a's G/R 0.315, B/R 0.274
+      (4) the same step: 1 px | X / t: its G/R 1.758, B/R 1.542 | P, the middle: R 253.5, G 251.8, B 251.7
+F1 seat film, set OVER, 8 steps of 20 px or more: the ratio's G/R from 1.743 to 1.754, its B/R from 1.567 to 1.580 (least and greatest of the steps' middles) | within 0.05 of white's in every step: NO | within 0.05 of the lamp's in every step: NO
+F2 seat film: the leftover's share of X's Lum, greatest of the steps' middles: white 0.0737, the lamp's colour 0.0369 | under 0.02 in every step: white NO, the lamp's colour NO | s's share of X's Lum, least and greatest of the steps' middles: white 0.456 to 0.491, the lamp's colour 0.846 to 0.919 | by the words: NEITHER: UNKNOWN
+(3) seat film, set OVER, 8 steps of 20 px or more, least and greatest of the steps' middles: X's own G/R 0.618 to 0.683, B/R 0.460 to 0.512 | a's G/R 0.351 to 0.391, B/R 0.292 to 0.325 | the lamp's G/R 0.791, B/R 0.539; white's 1.000, 1.000
+(4) seat film, set OVER, 8 steps of 20 px or more, least and greatest of the steps' middles: X / t's G/R 1.743 to 1.754, B/R 1.567 to 1.580 | the lamp's G/R 0.791, B/R 0.539 | both within 0.05 of the lamp's in every step: NO
+ended; 4.0 s; peak memory 397 MB
+
+THE EARLIER FORMS' RUNS, kept: the first form ran seat rough alone (exit 0 started 7:52:27 PM ended 7:52:29 PM; stderr 0 B; 40 lines, 12712 B). The second form ran all four:
+   bcr_close_rough.second.out: 87 lines, 18497 B | exit 0 started 7:55:08 PM ended 7:55:18 PM; stderr 0 B | lines of it that differ from the third form's output when the (4) lines, the ended line and the head line's seconds are left out: 0
+   bcr_close_film.second.out: 79 lines, 16898 B | exit 0 started 7:55:36 PM ended 7:55:46 PM; stderr 0 B | lines of it that differ from the third form's output when the (4) lines, the ended line and the head line's seconds are left out: 0
+   bcr_seat_rough.second.out: 75 lines, 16089 B | exit 0 started 7:53:29 PM ended 7:53:31 PM; stderr 0 B | lines of it that differ from the third form's output when the (4) lines, the ended line and the head line's seconds are left out: 0
+   bcr_seat_film.second.out: 67 lines, 14494 B | exit 0 started 7:54:11 PM ended 7:54:15 PM; stderr 0 B | lines of it that differ from the third form's output when the (4) lines, the ended line and the head line's seconds are left out: 0
+   and of the first form's seat rough against the second form's, the (3) lines left out likewise: 0
