@@ -1,0 +1,24 @@
+skin_rows_note2.txt -- a dated note beside skin_rows_note1.txt, written 12:30:37 AM MT, Friday December 11, by /root/vince_head_second, as promised
+in Report 303: two earlier prints of mine set beside tonight's skin_rows print. No run; kept prints alone. Nothing is reworded.
+
+THE OPEN WORD of skin_rows: about a quarter of the larger red share of the skin rows (12 to 14 over the line) against the peak rows (2 to 8
+over it) stands in the texels; the rest comes after them; "which of light or grade: UNKNOWN".
+
+1. THE STILLS ARE THE SAME. Addenda Z and AI read /tmp/vh/joinrest/L_C_<tier>/vince_<tier>_seat_rest.png; skin_rows read
+   V_asis_<tier>/...; cmp of the two, both tiers: the same bytes (MEASURED now). Z and AI read 28 columns, x 624..651, each row's MIDDLE;
+   skin_rows read the 11 middle columns, x 637..647. So what follows is of the 28, not of the 11 alone.
+2. THE GRADE'S SHARE (addendum Z, gsr_seat_rough, MEASURED there): m_g by row, 1 being the whole grade [0.38, 0.84, 1.11]:
+   rows -14, -13, -12: 1.000, 1.000, 1.001; rows -8 to -2: 1.001, 0.996, 0.998, 1.000, 1.000, 0.995, 0.992. Film (STATED by Z's line 4):
+   the 28 rows' m_g from 0.995 to 1.004. So the grade stands whole on both sets of rows; its share does not part them.
+   Z's lit q by row, rough: 14.0, 13.2, 12.2 on rows -14 to -12; 10.9, 10.5, 9.9, 9.5, 9.1, 9.6, 11.0 on rows -8 to -2.
+3. THE LIGHT'S OWN TERM (addendum AI, normal_seat, MEASURED there by the export's lights.ts formulas on the head's normals):
+   F = hfFelt x hfDownCap, the rows' middles. Rough: rows -14, -13, -12: 0.580, 0.580, 0.655; rows -8 to -2: 0.815, 0.823, 0.831, 0.847,
+   0.899, 0.928, 0.806. Film: 0.572, 0.580, 0.628; and 0.807, 0.821, 0.798, 0.791, 0.793, 0.846, 0.842.
+   So the skin rows stand at about 0.57 to 0.66 of that term and the peak rows at about 0.79 to 0.93.
+4. WHAT THIS NARROWS. RECKONED from 2 and 3, not measured on the 11 columns and not by a sum made for it: the part that comes after the
+   texels is not a differing share of the grade (whole on both); it goes with the LEVEL of the light, lower on the skin rows (the under side
+   of the nose, skin_rows), carried through the page's one triple and its tone curve. HOW MUCH of the 2.85 (rough) and 2.51 (film) left
+   after the texels the level gives is UNKNOWN: no sum here puts a level through the curve and reads q.
+5. A READ THAT WOULD MEASURE IT, by kept stills and files alone, not made: take the 11 columns' px back through the colour step and the
+   curve (Z's own way), and read the red share BEFORE the curve on both sets of rows against the texels'. Words and a forecast would be
+   pushed first. The hf terms lie in the light's file: I read them and change no line (B6024 (2)).
