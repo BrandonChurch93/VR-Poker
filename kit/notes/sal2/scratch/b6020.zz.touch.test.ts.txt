@@ -1,0 +1,102 @@
+// SCRATCH B6017 (4), the lead's, 8:10 PM MT, Dec 10, 2026. Written 8:15 PM MT and pushed BEFORE its run. A PROBE on a484f8f5 as it lies:
+// no file of the tree is changed; ./keys is wrapped here (vi.mock) only to READ what goes in and out of it. Nothing is mended.
+// THE QUESTION: keys-part (c) read his drawn hold 42.7 mm (seed 3) and 38.6 mm (seed 7) from where the keys lie at the touch, 37.2 mm
+// over them, where the plan's place is 8 mm over them. In which link do the about 29 mm come in.
+// WHAT IT READS, AT THE TOUCH'S TICK ALONE (the action's first tick + 28), night.first seeds 3 and 7, rough, the man made and drawn as
+// the row makes and draws him (joinFromDisk(tier), his giver registered, drawn on every tick from keys_lost):
+//   1. THE PLAN'S HOLD PLACE: keysPlanAt's target, and the arm's weight; and the place man.ts hands keysHandOver (wx, wy, wz: the
+//      plan's place brought in by the weight from the clip's hold).
+//   2. THE SOLVED HOLD PLACE, twice: his hold (sal_hold_R) as the arm's rig leaves it (read as keysHandOver is entered), and as
+//      keysHandOver leaves it (read as it returns).
+//   3. THE DRAWN HOLD PLACE: his hold after drawAt has ended.
+//   4. THE KEYS' PLACE: where they lay at keys_lost, where the world has them on that tick, where the table draws them (drawnOnMove).
+// Each as x, y, z in mm, and the way from each link to the next as dx, dy, dz and its length, and each link's way from where the keys lie.
+// SAID BEFORE THE RUN: the link is the one whose way to the next carries the most of the difference between the plan's place and the
+// drawn hold. If it is after keysHandOver's end, the lines of man.ts that follow it with a plan on are liftBlendClearance(offSide) and
+// liftBlendClearance(servePlan.side) (by reading the file); the probe cannot stand between those two lines without changing a file,
+// and says so. If the row's own numbers (42.7 and 38.6 mm from where they lie) do not come back, that is said and the read is not trusted.
+// No forecast. Run: npx vitest run tests/zz.b6017.touch.test.ts --project unit, on a484f8f5; the file is removed after.
+import * as THREE from "three";
+import { afterEach, expect, it, vi } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { Thing, World } from "../src/core/world";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import { forgetNoSteps } from "../src/scenes/table/handsteps";
+import { drawnOnMove } from "../src/scenes/table/onmove";
+import { readTheList } from "../src/sound/testing/listread";
+
+type Rec = { target?: number[]; kw?: number; lean?: number; planTick?: number; given?: number[]; inHold?: number[]; outHold?: number[] };
+const G = globalThis as unknown as { __TR: Rec };
+G.__TR = {};
+vi.mock("../src/scenes/sal/built/keys", async (importOriginal) => {
+  const m = await importOriginal<typeof import("../src/scenes/sal/built/keys")>();
+  const g = globalThis as unknown as { __TR: Rec };
+  const T3 = await import("three");
+  const v = new T3.Vector3();
+  return {
+    ...m,
+    keysPlanAt: (move: never, tick: number, a: never, b: never, c: never) => {
+      const plan = m.keysPlanAt(move, tick, a, b, c);
+      if (plan) { g.__TR.target = [...plan.target]; g.__TR.kw = plan.armWeight; g.__TR.lean = plan.leanRad; g.__TR.planTick = tick; }
+      return plan;
+    },
+    keysHandOver: (u: never, f: never, h: never, c: never, hold: { getWorldPosition: (t: unknown) => { x: number; y: number; z: number } }, wx: number, wy: number, wz: number, ...rest: never[]) => {
+      hold.getWorldPosition(v); g.__TR.inHold = [v.x, v.y, v.z]; g.__TR.given = [wx, wy, wz];
+      (m.keysHandOver as unknown as (...a: unknown[]) => void)(u, f, h, c, hold, wx, wy, wz, ...rest);
+      hold.getWorldPosition(v); g.__TR.outHold = [v.x, v.y, v.z];
+    },
+  };
+});
+const off: (() => void)[] = [];
+afterEach(() => { while (off.length) off.pop()!(); forgetNoSteps(); });
+const shown = (world: World, kind: string): boolean => (world.game.happenings as unknown as { kind: string }[]).some((h) => h.kind === kind);
+const p3 = (a: readonly number[] | undefined): string => (a ? `(${a.map((x) => (x * 1000).toFixed(1)).join(", ")})` : "-");
+const way = (a: readonly number[] | undefined, b: readonly number[] | undefined): string =>
+  a && b ? `d (${[0, 1, 2].map((i) => ((b[i]! - a[i]!) * 1000).toFixed(1)).join(", ")}) ${(Math.hypot(b[0]! - a[0]!, b[1]! - a[1]!, b[2]! - a[2]!) * 1000).toFixed(1)} mm` : "-";
+
+for (const seed of (process.env.TP_SEEDS ?? "3,7").split(",").map(Number)) it(`B6017 (4) touch probe, night.first seed ${seed}`, async () => {
+  await readTheList();
+  const man = await joinFromDisk("rough");
+  seatSal(man, config);
+  off.push(registerSalHandSteps(man, config));
+  const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+  const world = night.engine.world as World;
+  const keysOf = (): Thing => (world.things.list as Thing[]).find((t) => t && t.kind === "keys")!;
+  let lost = -1;
+  for (let i = 0; i < 400_000 && !world.game.over; i++) { night.engine.step(1); if (shown(world, "keys_lost")) { lost = world.tick; break; } }
+  expect(lost).toBeGreaterThan(0);
+  const lay = [keysOf().p[0], keysOf().p[1], keysOf().p[2]];
+  const hold = new THREE.Vector3();
+  let since = -1, done = false;
+  for (let i = 0; i < 200 && !done; i++) {
+    night.engine.step(1);
+    const tick = world.tick;
+    const s = world.men.Sal;
+    if (since < 0 && s.action === "take the keys") since = s.actionSince;
+    G.__TR = {};
+    man.drawAt(world, tick);
+    man.root.updateMatrixWorld(true);
+    man.body.holds.R.getWorldPosition(hold);
+    if (since >= 0 && tick === since + 32) {
+      const r = { ...G.__TR };
+      const k = keysOf();
+      const d = drawnOnMove(world, k, tick);
+      const drawn = [hold.x, hold.y, hold.z];
+      const kd = d ? [d.p[0], d.p[1], d.p[2]] : null;
+      console.log(
+        `TP seed ${seed}: keys_lost ${lost}, "take the keys" since ${since}, the touch's tick ${tick} (age ${tick - since}); the plan read at tick ${r.planTick}, arm's weight ${r.kw?.toFixed(3)}, lean ${r.lean === undefined ? "-" : ((r.lean * 180) / Math.PI).toFixed(2)} deg\n` +
+        `TP  1 the plan's place ${p3(r.target)}; as handed to keysHandOver ${p3(r.given)}\n` +
+        `TP  2 the hold as the rig leaves it ${p3(r.inHold)}; as keysHandOver leaves it ${p3(r.outHold)}\n` +
+        `TP  3 the hold as drawn ${p3(drawn)}\n` +
+        `TP  4 the keys: where they lay ${p3(lay)}; the world's ${p3([k.p[0], k.p[1], k.p[2]])}; as the table draws them ${kd ? p3(kd) : "as the world has them"} (${d ? d.part : "-"})\n` +
+        `TP  ways: plan to handed ${way(r.target, r.given)}; handed to the rig's ${way(r.given, r.inHold)}; the rig's to keysHandOver's ${way(r.inHold, r.outHold)}; handed to keysHandOver's ${way(r.given, r.outHold)}; keysHandOver's to drawn ${way(r.outHold, drawn)}; plan to drawn ${way(r.target, drawn)}\n` +
+        `TP  from where the keys lay: the plan ${way(lay, r.target)}; the rig's ${way(lay, r.inHold)}; keysHandOver's ${way(lay, r.outHold)}; drawn ${way(lay, drawn)}`,
+      );
+      done = true;
+    }
+  }
+  expect(done).toBe(true);
+}, 300_000);
