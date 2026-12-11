@@ -1,0 +1,57 @@
+CHECK 1, seen first: page_c112.film.log prints 16 rows, 8 failed and 8 passed; page_c111.film.log prints 16 rows, 8 failed. CHECK HOLDS (16 rows each).
+  row  1: RED in the new draw, RED in the old; the row's words the same
+  row  2: green in the new draw, green in the old; the row's words the same
+  row  3: green in the new draw, green in the old; the row's words the same
+  row  4: green in the new draw, green in the old; the row's words the same
+  row  5: RED in the new draw, RED in the old; the row's words the same
+  row  6: green in the new draw, green in the old; the row's words the same
+  row  7: RED in the new draw, RED in the old; the row's words the same
+  row  8: RED in the new draw, RED in the old; the row's words the same
+  row  9: RED in the new draw, RED in the old; the row's words the same
+  row 10: green in the new draw, green in the old; the row's words the same
+  row 11: green in the new draw, green in the old; the row's words the same
+  row 12: RED in the new draw, RED in the old; the row's words the same
+  row 13: RED in the new draw, RED in the old; the row's words the same
+  row 14: green in the new draw, green in the old; the row's words the same
+  row 15: RED in the new draw, RED in the old; the row's words the same
+  row 16: green in the new draw, green in the old; the row's words the same
+  rows that did not keep their state from draw to draw: 0
+PRINT LINES ([mouthpage] and [mouthhold] film lines, the side prints with them): new 40, old 32; the same to the letter 32; only in the new 8; only in the old 0
+  only in the new: [mouthpage SCRATCH c112] film the 3 px right over the outline's top in every column, by the nearest triangle as drawn, no bar: lamps: under the root (a scene) 10 lamps, 10 with a strength over 0: L0 SpotLight world.light.man-top-s
+  only in the new: [mouthpage SCRATCH c112] film the 3 px right over the outline's top in every column, by the nearest triangle as drawn, no bar: the print: 132 columns, box x 132 to 263, picture y 531 to 537; each px: box x, picture y: Lum as lit, 
+  only in the new: [mouthpage SCRATCH c112] film the 3 px right over the outline's top in every column, by the nearest triangle as drawn, no bar: px: 132,534: lit 49.4, paint 145.3; head<donnie_head, skin, front, point 2919, 1145.8 mm, at 763 1209 4
+  only in the new: [mouthpage SCRATCH c112] film the 3 px right over the outline's top in every column, by the nearest triangle as drawn, no bar: px: 154,535: lit 87.6, paint 160.7; head<donnie_head, skin, front, point 3151, 1132.8 mm, at 763 1209 6
+  only in the new: [mouthpage SCRATCH c112] film the 3 px right over the outline's top in every column, by the nearest triangle as drawn, no bar: px: 176,536: lit 100.9, paint 160.2; head<donnie_head, skin, front, point 3483, 1125.1 mm, at 767 1210 
+  only in the new: [mouthpage SCRATCH c112] film the 3 px right over the outline's top in every column, by the nearest triangle as drawn, no bar: px: 198,537: lit 96.6, paint 160.4; head<donnie_head, skin, front, point 3746, 1123.7 mm, at 773 1210 8
+  only in the new: [mouthpage SCRATCH c112] film the 3 px right over the outline's top in every column, by the nearest triangle as drawn, no bar: px: 220,536: lit 95.8, paint 161.3; head<donnie_head, skin, front, point 4029, 1124.5 mm, at 785 1210 9
+  only in the new: [mouthpage SCRATCH c112] film the 3 px right over the outline's top in every column, by the nearest triangle as drawn, no bar: px: 242,536: lit 86.1, paint 163.1; head<donnie_head, skin, front, point 3546, 1130.3 mm, at 798 1210 9
+ROW 13's DARK GAPS, px by px (the new log's c107 print; box x and y):
+  the picture's left: the row's end column x 133, its run y 94 to 104; 153 dark px in 13 rows of px; the middle gap 12 px
+     y 93: 0 lit px, then dark x 116 to 132 (17 px), gap 17, ended by Lum 91.9
+     y 94: 1 lit px, then dark x 116 to 131 (16 px), gap 17, ended by Lum 82.9
+     y 95: 1 lit px, then dark x 116 to 131 (16 px), gap 17, ended by Lum 131.8
+     y 96: 1 lit px, then dark x 119 to 131 (13 px), gap 14, ended by Lum 110.2
+     y 97: 1 lit px, then dark x 120 to 131 (12 px), gap 13, ended by Lum 135.7
+     y 98: 0 lit px, then dark x 121 to 132 (12 px), gap 12, ended by Lum 74.0
+     y 99: 0 lit px, then dark x 121 to 132 (12 px), gap 12, ended by Lum 148.4
+     y 100: 0 lit px, then dark x 122 to 132 (11 px), gap 11, ended by Lum 127.2
+     y 101: 0 lit px, then dark x 123 to 132 (10 px), gap 10, ended by Lum 101.4
+     y 102: 0 lit px, then dark x 124 to 132 (9 px), gap 9, ended by Lum 91.6
+     y 103: 0 lit px, then dark x 124 to 132 (9 px), gap 9, ended by Lum 143.1
+     y 104: 0 lit px, then dark x 125 to 132 (8 px), gap 8, ended by Lum 80.3
+     y 105: 0 lit px, then dark x 125 to 132 (8 px), gap 8, ended by Lum 119.2
+     the reader's own middle of the 13 gaps: 12.0 px (least 8, most 17)
+  the picture's right: the row's end column x 262, its run y 95 to 103; 157 dark px in 11 rows of px; the middle gap 15 px
+     y 94: 1 lit px, then dark x 264 to 281 (18 px), gap 19, ended by Lum 83.4
+     y 95: 1 lit px, then dark x 264 to 281 (18 px), gap 19, ended by Lum 97.5
+     y 96: 1 lit px, then dark x 264 to 280 (17 px), gap 18, ended by Lum 94.5
+     y 97: 1 lit px, then dark x 264 to 279 (16 px), gap 17, ended by Lum 101.1
+     y 98: 1 lit px, then dark x 264 to 278 (15 px), gap 16, ended by Lum 88.1
+     y 99: 1 lit px, then dark x 264 to 277 (14 px), gap 15, ended by Lum 99.5
+     y 100: 1 lit px, then dark x 264 to 276 (13 px), gap 14, ended by Lum 98.7
+     y 101: 1 lit px, then dark x 264 to 275 (12 px), gap 13, ended by Lum 78.9
+     y 102: 1 lit px, then dark x 264 to 275 (12 px), gap 13, ended by Lum 143.1
+     y 103: 1 lit px, then dark x 264 to 274 (11 px), gap 12, ended by Lum 96.2
+     y 104: 1 lit px, then dark x 264 to 274 (11 px), gap 12, ended by Lum 126.3
+     the reader's own middle of the 11 gaps: 15.0 px (least 12, most 19)
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
