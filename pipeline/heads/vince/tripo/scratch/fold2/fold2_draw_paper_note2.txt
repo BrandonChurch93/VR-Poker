@@ -1,0 +1,25 @@
+fold2_draw_paper_note2.txt -- a second dated note beside fold2_draw_paper_and_page.txt (not reworded), by /root/vince_head_second;
+the clock read 7:08:18 AM MT, Dec 11, 2026 before this note was written. No run was made for it: two kept prints laid side by
+side. No bar is reworded; P1 stays NOT MET by name. No word here is on how anything reads to the eye.
+
+The page's (2), on P1, says the cheapest read is the sum's stands() with one shape taken out at a time, and "I hold no such print
+before me today; if an earlier print of mine has it, I name it in place of the read". An earlier print HAS it:
+/tmp/vh/excess/own_peak_fold_sums.print.txt (its own first line: written 7:50:29 AM MT, Dec 10, on the placed pair at 85a2bb58;
+sha256 as read at 7:08:18 AM begins 2338af5491c1bb8f). So that read is NOT asked again. What it holds for the film (MEASURED there,
+read by me again from its lines 8 to 104 at 7:08:03 AM):
+  the page's own peak: 27 of 134 over 0.5 mm, highest 1.31 mm.
+  with one shape of the peak (both sides) taken away: jawOpen 41 of 132, 1.41 mm; mouthSmile 38 of 181, 1.16; mouthStretch 36 of
+    151, 1.35; mouthLowerDown 62 of 136, 2.05; mouthUpperUp 28 of 134, 1.32; cheekSquint 25 of 136, 1.26; noseSneer 28 of 134, 1.32.
+    No shape taken away reads under 25 over.
+  what each shape does at those 27 points, the fold's mean move less the rim's (mm): jawOpen -0.26; mouthSmileLeft -0.08, Right
+    -0.11; mouthStretchLeft -0.01, Right -0.02; mouthLowerDownLeft -0.22, Right -0.37; mouthUpperUp -0.00 and -0.00; cheekSquint
+    +0.03 and +0.01; noseSneer -0.01 and -0.00. Their sum, by my arithmetic at 7:08:18 AM: -1.04 mm. Twelve of thirteen lower
+    the fold against the rim or leave it; the two that raise it raise it by 0.04 mm together.
+Beside it, read IV of today (fold2_faces_read.IV.print.txt): the same stands() at the REST record reads 87 of 212 fold points over
+  0.5 mm, highest 1.99 mm, for the placed tip.
+What the two prints say together, as arithmetic on MEASURED numbers and NOT a read made for it: the fold stands over the rim at
+  rest already, and the laugh's shapes together bring it down against the rim by about 1 mm in the mean, which leaves 27 over.
+  On these numbers no shape of the laugh is what lifts it; the points' own place in the rest head is where it comes from.
+What stays UNKNOWN: whether stands() means at a closed mouth what it means at the laugh (it was made for the laugh); which of the
+  27 are among the 87; the same on the rough head. A read that would close the first two: the 27 points' own heights over the rim
+  at rest and at the peak, one by one, in memory, 70 to 90 s, under 500 MB, root 0 MB. Not written as a tool and not run; offered.
