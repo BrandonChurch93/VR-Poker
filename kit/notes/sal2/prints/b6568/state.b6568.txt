@@ -1,0 +1,8 @@
+B6568-d START on d13ae142f0b325be609ca707d06838cde1f95a18 | status 1 disk 1571 4:22:03 PM
+B6568-d rough night 14 EXIT 0, 250 s, disk before 1571 low 1565 | status 1 disk 1571 4:26:13 PM
+B6568-d film night 14 EXIT 124, 600 s, disk before 1571 low 1565 | status 1 disk 1565 4:36:14 PM
+B6568-d rough night 27 EXIT 0, 122 s, disk before 1565 low 1559 | status 1 disk 1565 4:38:17 PM
+B6568-k runner stopped before film 27; procs left 0; tree ff16c96a status 0 4:38:20 PM
+B6568-d DONE (by b6568.k.sh: rough 14, rough 27 drawn; film 14 killed at 600 s; film 27 not started) 4:38:20 PM
+B6568-t on 6a6963ec EXIT 0, 5 s, lines 11, disk before 1566 low 1559, tree ff16c96a | status 0 disk 1565 4:38:27 PM
+B6568-q ALL DONE 4:38:27 PM

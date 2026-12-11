@@ -1,0 +1,30 @@
+// SCRATCH B6568 (3c): the baked track of his right hold over the top up's clip (handsteps.ts, bakeSalHoldTracks), printed; the sums of a tick.
+import { it } from "vitest";
+import { config } from "../src/core/config";
+import { bakeSalHoldTracks } from "../src/scenes/sal/built/handsteps";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
+import { readTheList } from "../src/sound/testing/listread";
+it.skipIf(!builtOnDisk("rough"))("B6568 (3c): the top up's baked track", async () => {
+  await readTheList();
+  const man = await joinFromDisk("rough", { stepped: true });
+  seatSal(man, config);
+  const name = "sal.action.top-up-his-money.1";
+  const tr = bakeSalHoldTracks(man).get(name);
+  if (!tr) { console.log("T: no track for " + name); return; }
+  const P = tr.R; const mm = (n: number) => (n * 1000).toFixed(1);
+  const d = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
+  console.log(`T: ${name}: track steps ${tr.steps}, points ${P.length}`);
+  const ds: number[] = []; for (let i = 0; i + 1 < P.length; i++) ds.push(d(P[i]!, P[i + 1]!));
+  console.log(`T: the right hold's way in each clip step, mm, steps 0>1 to ${P.length - 2}>${P.length - 1}: ${ds.map(mm).join(", ")}`);
+  for (const i of [0, 5, 16, 24, 32]) if (P[i]) console.log(`T: step ${i} at ${P[i]!.map(mm).join(",")}`);
+  const at = (f: number) => { const last = P.length - 1; if (f <= 0) return P[0]!; if (f >= last) return P[last]!; const i = Math.floor(f), t = f - i; return P[i]!.map((x, q) => x + (P[i + 1]![q]! - x) * t); };
+  for (const [label, kEff, span] of [["a step in 4 ticks (unsqueezed)", 4, 96], ["today's giver, 52/24", 52 / 24, 54], ["an action of 28 ticks, 26/24", 26 / 24, 28], ["an action of 24 ticks, 22/24", 22 / 24, 24]] as const) {
+    const touch = Math.floor(16 * kEff), letGo = Math.floor(24 * kEff);
+    let all = 0, allAt = -1, ride = 0, rideAt = -1;
+    for (let t = 1; t <= letGo; t++) { const s = d(at((t - 1) / kEff), at(t / kEff)); if (s > all) { all = s; allAt = t; } if (t > touch && s > ride) { ride = s; rideAt = t; } }
+    let whole = 0, wholeAt = -1;
+    for (let t = 4; t <= Math.ceil(letGo / 4) * 4; t += 4) { const s = d(at(Math.floor((t - 4) / kEff)), at(Math.floor(t / kEff))); if (s > whole) { whole = s; wholeAt = t; } }
+    console.log(`T: ${label} (${kEff.toFixed(4)} ticks a step, action of ${span} ticks): touch +${touch}, let go +${letGo}; the hold's way in a tick at the most ${mm(all)} mm (tick +${allAt}) from the start to the let go; from the touch to the let go ${mm(ride)} mm (tick +${rideAt}); the drawn body's hold in a whole step of 4 ticks at the most ${mm(whole)} mm (to tick +${wholeAt}, by whole clip steps as man.ts floors them)`);
+  }
+}, 600000);

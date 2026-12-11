@@ -4309,6 +4309,115 @@ apart (the control that the drawing does take the keys' way out)." MEASURED toda
 What E's sentence does not read: his body's own going on that tick (32.3, 32.8 mm), which B1's letter does read.
 
 
+## 57. B6568: THE STRIP FROM THE SEAT (ROUGH DRAWN, FILM NOT DRAWN); WHICH LINE TURNS THE CHEST 26.6 mm; THE GIVING HAND ON A TOP UP, BY FILE AND BY SUM (written Dec 11, 2026, 4:39 PM MT)
+
+Rulings of B6568 (STATED, the lead): B1 stands as written, NOT MET by its letter on nights 14 and 27 (6.8, 32.3, 9.0, 32.8 mm), not reworded,
+not closed. Sentence E stands beside it as a row of its own, MET by print on rough and no more than that. No src line, no build, nothing
+offered, nothing laid.
+
+### 57.0 Misses first
+
+1. FILM IS NOT DRAWN. The film page of night 14 (51 draws) was killed by my own limit of 600 s, unfinished; the rough page of night 14 took
+   250 s for the same 51 draws. I then stopped the runner before film 27 so as to mail on time. The strip holds the rough row alone on both
+   nights; the film row says NOT DRAWN. My forecast of 30 to 90 s a page fell: rough 250 s (51 draws) and 122 s (22 draws); film over 600 s.
+2. Forecast line 4 (the px) fell: the hold moves 20.1 px on the first tick and 48.6 px at age 4 on night 14, 20.4 and 52.1 px on night 27;
+   I wrote 5 to 20 and 15 to 45.
+3. The way was changed midway, pushed first (e78f0287): from rough 27 on a page is stepped to 13 ticks before the first tick and draws 22
+   ticks, not 51. Rough 27 so drawn reads the unit print to the decimal on all five steps, as forecast.
+4. A slip: commits e78f0287 and 27815bbb were pushed without the check of references/approved before them. Run after: status prints nothing,
+   15 OK.
+5. TAKEN BACK from 56.3 and my 3:41 PM mail: "the film tier of the whole steps stays UNKNOWN". The film prints of 56 (h.film.seed<n>.txt)
+   hold the nine whole-step lines; they differ from the rough's on 0 lines on each of the twelve nights (MEASURED, unit, TIER=film). It was
+   in hand and I wrote UNKNOWN.
+
+### 57.1 The strip (a trial picture; no cell stands for a build)
+
+kit/notes/sal2/prints/b6568/print.b6568-3a.strip.n14.png and .n27.png: d13ae142 + keysend.ts of 7ed25e2f, the seat's eye ("eyes", 1280 x 960),
+night.first in capture mode, autoplay; five cells across, ages -8, -4, 0, +4, +8; each cell a plain cut (x 400 to 860, y 240 to 680) at its
+own size, nothing painted on it; the mm in a band over each cell. Rough row drawn; film row NOT DRAWN.
+
+### 57.2 The page's read (MEASURED in the page, rough, sal_hold_R and the chain above it after each draw; /dev/shm/b6568/draw3.mjs)
+
+| night | age | hold's step mm | on the picture px | chest's turn deg | chest alone mm | ticks between mm |
+|---|---|---|---|---|---|---|
+| 14 | -8 | 11.9 | 2.5 | 1.40 | 16.3 | 0.0, 0.6, 1.5 |
+| 14 | -4 | 14.7 | 9.3 | 1.61 | 19.7 | 1.6, 0.0, 0.0 |
+| 14 | 0 | 32.3 | 20.1 | 2.14 | 26.6 | 1.6, 1.6, 1.6 |
+| 14 | +4 | 74.5 | 48.6 | 1.03 | 11.5 | 0.3, 0.3, 0.0 |
+| 14 | +8 | 57.5 | 33.2 | 2.95 | 31.1 | not drawn past +8 |
+| 27 | -8 | 12.7 | 4.0 | 1.41 | 16.4 | 0.0, 0.0, 0.0 |
+| 27 | -4 | 15.3 | 9.3 | 1.71 | 20.0 | 2.6, 0.1, 2.8 |
+| 27 | 0 | 32.8 | 20.4 | 2.29 | 26.6 | 0.0, 0.0, 0.0 |
+| 27 | +4 | 82.4 | 52.1 | 0.84 | 9.2 | 0.0, 0.0, 0.0 |
+| 27 | +8 | 47.7 | 28.9 | 2.26 | 24.2 | not drawn past +8 |
+
+The page's mm are the unit print's to the decimal on all ten cells (forecast lines 1 and 3 hold; line 2, film against rough in the page, NOT
+READ). Night 14 was drawn from 42 ticks back, night 27 from 13. Film by the unit print: the same mm (57.0, 5).
+What stands in the cells, by eye, no mm: at ages -8, -4 and 0 his head is bowed over the pot and both hands are over it; at +4 his face is
+toward the seat and the right hand is lower on the picture; at +8 the crown of his head is toward the seat. The head's mm between the cells:
+UNKNOWN (not read). I say nothing of the look.
+Cost: rough 14 250 s, film 14 600 s (killed), rough 27 122 s. Root before 1,571, lows 1,565, 1,565, 1,559 (MEASURED, df).
+
+### 57.3 (b) By file, no run: which line gives the chest 26.6 mm in one tick
+
+man.ts:2355 on d13ae142 (man.ts:2342 on today's join): `yawOnTop(chest, face.shoulders.yaw + takeYaw);`. It lays
+the look's yaw of his shoulders on the chest, on top of the pose. On the whole step onto the keys' first tick that yaw goes 6.83 to 4.70 deg
+on night 14 (-2.13) and 2.36 to 0.21 deg on night 27 (-2.15) (MEASURED, the prints of 56); the chest's whole turn there is 2.14 and 2.29 deg,
+the pose's own share 0.25 and 0.28 deg (55). 26.6 mm for 2.13 deg is a lever of about 0.72 m from the chest to the hold (RECKONED).
+Where the yaw's pace is set (not my file, named only): src/faces/live.ts lines 504 to 511 (lookShares: shoulders = ease((since - 0.25 s) /
+0.9 s), ease = t*t*(3-2t), line 126), line 612 to 615 (shouldersOf: 0.35 of the yaw past 30 deg, 20 deg at the most) and line 664 or 672;
+config faces.live.shoulderDelaySeconds 0.25, shoulderSeconds 0.9. The look at the pot began with "pull in the pot", 40 ticks before the
+keys' first tick on both nights (lookSince 29,432 and 29,660): on the first tick the shoulders' ease stands at 25/54 = 0.46 of its way, where
+the ease is steepest (0.5) (RECKONED). So the first tick of the keys falls on the fastest whole step of the pot's look, by the two lengths
+(40 ticks of the pull; 15 + 54 ticks of the shoulders). The yaw's steps before it: -0.18, -0.49, -1.00, -1.58 deg (14).
+Night 16's 4.8 and 4.3 mm stay UNKNOWN until read.
+
+### 57.4 (c) The giving hand on a top up: is it so, by my own file; and the sum
+
+IT IS SO, by file (src/scenes/sal/built/handsteps.ts on today's join, the same file on d13ae142):
+- lines 286 to 293: for a top up the touch is the clip's held step "wallet_out" and the let go its held step "chips_grab"; the record
+  (record.seated.film.json, sal.action.top-up-his-money.1) holds them at steps 16 and 24 of 40 (held 0, 5, 16, 24, 32).
+- line 291: `squeezeTicks = Math.max(1, Math.round(0.9 * clk.tickHz) - 2)` = 52. A fixed number: 0.9 s less 2 ticks. It is not the ticks the
+  action was given.
+- lines 173 to 178: kEff = min(4, 52 / 24) = 2.1667 ticks a step; touch = actionSince + floor(16 x 2.1667) = +34; let go = actionSince +
+  floor(24 x 2.1667) = +52. As the first table's builder says.
+- his body, by file, is paced otherwise: played.ts lines 165 to 168 (stepTicksOf) and 191: min(4, (actionUntil - actionSince - 2) / 24): 0.9167
+  ticks a step in an action of 24 ticks, 1.0833 in one of 28; man.ts about line 1000 floors the drawn step to whole steps of 4 ticks. So in an
+  action of 24 ticks his drawn body stands at clip steps 0, 4, 8, 13, 17, 21 on ticks +0, +4, ..., +20; in one of 28 at 0, 3, 7, 11, 14, 18,
+  22 (RECKONED from the two lines). His hand is drawn at or past wallet_out (16) from tick +16 (24 ticks) or +20 (28 ticks), while the giver
+  says the touch for +34: after the action has ended. The giver and the body are in step only in an action of 54 ticks.
+- why the giver cannot know: the move the table hands it (src/scenes/table/handsteps.ts lines 30 to 63, the table's file, named only) carries
+  action, variant, actionSince and cutAt; not the ticks the action was given.
+That it is so on all 63 top ups of his 24 nights is STATED by the first table's builder; I cast no count.
+
+THE SUM (RECKONED; nothing built). To bring the touch inside 24 ticks the giver would pace by the action's own span as played.ts does:
+| action's ticks | ticks a step | touch | let go | steps 0 to 16 take | steps 16 to 24 take |
+|---|---|---|---|---|---|
+| 54 (today's giver, whatever the span) | 2.1667 | +34 | +52 | 34 ticks | 18 ticks |
+| 28 | 1.0833 | +17 | +26 | 17 ticks | 9 ticks |
+| 24 | 0.9167 | +14 | +22 | 14 ticks | 8 ticks |
+Which steps shorten: in his body none (it is paced so already); in the giver's reckoning all 24 steps to the let go, each from 2.1667 ticks
+to 1.0833 or 0.9167. What it costs: (1) the action's given ticks must reach the giver: a field on the table's move (the table's file) or
+a read of his slice by the giver (handsteps.ts lines 174, 291; call.2 uses the same fixed 52 at line 272); (2) the let go at step 24 falls
+on +22 or +26, and his drawn body does not stand at step 24 inside an action of 24 or 28 ticks (its last drawn steps are 21 at +20 and 22
+at +24): the stack would be let go 3 or 2 clip steps past where his hand is drawn, or the let go must be set to the last drawn step;
+(3) the hold's way in a tick grows by 2.36 times (24 ticks) or 2.0 times (28 ticks) over today's giver's (the mm below).
+THE HOLD'S MM (MEASURED, forecast 27815bbb first; scratch zz.b6568.t on today's join, rough, 5 s; bakeSalHoldTracks as the page calls it; 40
+points). The right hold's way in each clip step, steps 0>1 to 23>24: 1.2, 137.4, 81.7, 21.4, 8.5, then 0.0 seven times (5 to 12), 69.0, 53.2,
+24.3, 9.7 (12 to 16), 0.0 four times (16 to 20), 114.1, 49.5, 23.5, 9.7 (20 to 24). By the giver's own sampling (a line between baked steps):
+| pace | touch | let go | fastest tick, start to let go | fastest tick, touch to let go | his drawn hold in one whole step of 4 ticks, most |
+|---|---|---|---|---|---|
+| a step in 4 ticks (unsqueezed) | +64 | +96 | 34.3 mm | 28.5 mm | 137.4 mm |
+| today's giver, 52/24 | +34 | +52 | 63.4 mm | 52.7 mm | 195.2 mm |
+| an action of 28 ticks, 26/24 | +17 | +26 | 116.2 mm | 88.2 mm | 194.9 mm |
+| an action of 24 ticks, 22/24 | +14 | +22 | 133.8 mm | 83.0 mm | 216.0 mm |
+So with the touch inside 24 ticks the stack in his hand would go 83.0 mm (24 ticks) or 88.2 mm (28 ticks) in its fastest tick, against 52.7 mm
+by today's giver; the table's STEPS.stepMostM is 0.06 m a tick for a thing after the let go (the table's file; whether it binds a carried
+thing is the table's to say: UNKNOWN to me). The last column is RECKONED from the baked steps alone, whole clip steps as man.ts floors them,
+with no mix at the action's start in the sum: it is not a drawn read and reads no row. The forecast's lines 1 to 4 hold (114.1; 34.3, 63.4,
+116.2, 133.8; low 1,559).
+
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -4536,3 +4645,5 @@ OPEN trial by name: d13ae142 alone, not offered, not laid. No longer UNKNOWN: th
 UNKNOWN: the film tier of the whole steps; night 7's 15.1 mm (by name, not chased); what moves the hold 4.8 and 4.3 mm on night 16's two
 ticks between, and whether they stand on the branch of record or on today's join; row (i)'s depth on d13ae142 (row (i) is green on nights
 3 and 7 alone on the branch of record); skin against the rail; why the yaw rises at age 8.
+
+ADDED Dec 11 (section 57, B6568): B1 stands as written, NOT MET by its letter on nights 14 and 27, not reworded, not closed; sentence E a row of its own beside it, MET by print on rough and no more (STATED, the lead). The strip from the seat: rough drawn on nights 14 and 27, the page's mm the unit's to the decimal; FILM NOT DRAWN. No longer UNKNOWN: the film tier of the whole steps in the unit print (0 lines differ from rough on twelve nights). The chest's 26.6 mm: man.ts:2355, the look's yaw of the shoulders laid on the chest, paced in src/faces/live.ts (not my file). The giving hand on a top up: touch +34 and let go +52 by a fixed 52 at handsteps.ts line 291, so by file; the sum in 57.4. UNKNOWN: night 16's 4.8 and 4.3 mm until read; the head's mm between the strip's cells; whether the table's 60 mm a tick binds a carried thing.

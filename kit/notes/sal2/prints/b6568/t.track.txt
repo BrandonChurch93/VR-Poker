@@ -1,0 +1,11 @@
+T: sal.action.top-up-his-money.1: track steps 39, points 40
+T: the right hold's way in each clip step, mm, steps 0>1 to 38>39: 1.2, 137.4, 81.7, 21.4, 8.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 69.0, 53.2, 24.3, 9.7, 0.0, 0.0, 0.0, 0.0, 114.1, 49.5, 23.5, 9.7, 0.0, 0.0, 0.0, 0.0, 92.0, 61.4, 34.2, 12.0, 4.5, 5.0, 5.1, 4.8, 3.9, 2.9, 1.2
+T: step 0 at -232.9,813.5,-503.8
+T: step 5 at -102.2,967.8,-550.3
+T: step 16 at -172.8,920.4,-450.9
+T: step 24 at -234.3,835.6,-321.7
+T: step 32 at -217.5,797.3,-490.6
+T: a step in 4 ticks (unsqueezed) (4.0000 ticks a step, action of 96 ticks): touch +64, let go +96; the hold's way in a tick at the most 34.3 mm (tick +7) from the start to the let go; from the touch to the let go 28.5 mm (tick +82); the drawn body's hold in a whole step of 4 ticks at the most 137.4 mm (to tick +8, by whole clip steps as man.ts floors them)
+T: today's giver, 52/24 (2.1667 ticks a step, action of 54 ticks): touch +34, let go +52; the hold's way in a tick at the most 63.4 mm (tick +4) from the start to the let go; from the touch to the let go 52.7 mm (tick +45); the drawn body's hold in a whole step of 4 ticks at the most 195.2 mm (to tick +8, by whole clip steps as man.ts floors them)
+T: an action of 28 ticks, 26/24 (1.0833 ticks a step, action of 28 ticks): touch +17, let go +26; the hold's way in a tick at the most 116.2 mm (tick +2) from the start to the let go; from the touch to the let go 88.2 mm (tick +23); the drawn body's hold in a whole step of 4 ticks at the most 194.9 mm (to tick +4, by whole clip steps as man.ts floors them)
+T: an action of 24 ticks, 22/24 (0.9167 ticks a step, action of 24 ticks): touch +14, let go +22; the hold's way in a tick at the most 133.8 mm (tick +2) from the start to the let go; from the touch to the let go 83.0 mm (tick +19); the drawn body's hold in a whole step of 4 ticks at the most 216.0 mm (to tick +4, by whole clip steps as man.ts floors them)
