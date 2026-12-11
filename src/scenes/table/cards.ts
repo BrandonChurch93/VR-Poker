@@ -924,6 +924,14 @@ export const salCardPoseFor = (
 export const FAN_WAY_TICKS = 12;
 /** How much of the way is gone, 0 to 1, `ticks` ticks after the fan was laid down or taken up (0 on that tick). */
 export const fanWayShare = (ticks: number): number => Math.min(1, (Math.max(0, ticks) + 1) / FAN_WAY_TICKS);
+/**
+ * The same for a fan a man lays down in what he plays (the lead's B6039 (4), Dec 10, 2026: "the table's way
+ * down beginning one tick later"): 0 on the laying tick, so the way begins on the tick after. He lays it down
+ * on a tick his body steps, and a card going down is placed toward his hand of this tick: with a twelfth of
+ * its way gone on that same tick it took that twelfth and eleven twelfths of the hand's step in one step
+ * (MEASURED, seed 16, tick 14,772: 61.0 mm, 5 cards; tests/table.fandown.test.ts). The way up is not changed.
+ */
+export const fanWayShareDown = (ticks: number): number => Math.min(1, Math.max(0, ticks) / FAN_WAY_TICKS);
 
 const qBetween = (a: Quat, b: Quat, s: number): Quat => {
   let d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];

@@ -9,7 +9,7 @@ import { loadGlb } from "../../core/prefetch";
 import type { Ctx, FrameInfo, Pose, Stage, Thing, World } from "../../core/world";
 import { CRATE, LINE, REACH_LINE, ROOM, SEATS, SEAT_HEIGHT_M, SEAT_NAMES, SIDE_TABLE, TABLE, VIEW_FROM_ABOVE, VIEW_FROM_SEAT } from "./layout";
 import { KINDS, hasKind, kindOf, qTurn } from "./kinds";
-import { fanCardPose, fanUpOf, fanWayPose, fanWayShare, rideWayPose, rowCardPose, salFanHoldAt, salFanUp, showTurnOf, spotOf, wayFromOf, wayShareOf } from "./cards";
+import { fanCardPose, fanUpOf, fanWayPose, fanWayShare, fanWayShareDown, rideWayPose, rowCardPose, salFanHoldAt, salFanUp, showTurnOf, spotOf, wayFromOf, wayShareOf } from "./cards";
 import { drawnOnMove, saysDrawnWayFar } from "./onmove";
 import { drawsLiquid, liquidOf, salHoldsGlassAt, salSipGlassPose, salSipGlassRow, tiltOf } from "./glass";
 import { setDrawer } from "./index";
@@ -1913,8 +1913,8 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
           name,
           held.man as unknown as HeldBody,
           (now) => {
-            const gone = fanWayShare(held.fanFlipTicks(world.men[name], frame.tick));
-            return held.fanDown(now()) ? 1 - gone : gone;
+            const ticks = held.fanFlipTicks(world.men[name], frame.tick);
+            return held.fanDown(now()) ? 1 - fanWayShareDown(ticks) : fanWayShare(ticks);
           },
           held.fanHold,
         );
