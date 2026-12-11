@@ -659,3 +659,24 @@ Four rows carried since the morning, by file read and the records alone (nothing
 - The cover's run of 8:54 PM from /tmp: B6038 (8), it stands as a control and rules nothing by itself.
 - (L3): a name with no bar behind it. By B6038 (9) it leaves the red line from here on. It is NOT called MET: no bar
   was ever found for it in the records, so there is nothing it could be read against.
+
+## Added 23:32 MT, on the lead's B6047, B6060 and B6066 (no row above is taken away)
+
+- Way 3 (the cloth's dark through the row's line): closed NOT MET by name on both tiers (B6060 (2)). Its film at frames
+  833 and 1500 was NOT drawn and stays not drawn tonight (B6060 (3)).
+- The narrower thread (half 0.00212): NOT BUILT (B6060 (2), B6066 (1)). The reason as measured: at frame 400 it has one
+  line outside, the left cuff's first row of (RF3), 0.040 against 0.038, on both tiers. Frames 833 and 1500: UNKNOWN.
+- (RF6): which lay it is read by is not ruled (B6066 (2)). Until it is, every (RF6) number is said twice, by the tool as
+  it stands and by the kept lay, with the count of what differs near the hem's line beside it. A move that shows by the
+  fresh lay alone is said as the tool's and closes no way and opens none. thread_read/HEM_LAY_READ.md has the read.
+- The fifth way (the gaps' dark) on the page at frame 400: NOT MET by name at every share on both tiers (B6066 (3));
+  rough's right cuff r/g 1.410 against 1.40 at share 0.08 was a red not forecast. The cuff's median by the hem tool has
+  no bar and moves with any dark on or by the rows.
+- B6038 (7)'s read is made and is a read; no row is called MET (B6066 (4)). The old left outline is 0.25 body and 0.74
+  far piece by px. Until the lead rules which outline the rows are read by, both reads are said by name. Film's own
+  corners, frames 400 and 1500 and a tracked hand: UNKNOWN.
+- The new scratch page row's film limit is 360 s with its measured reason beside it (B6060 (4)); its 8 rows read 8 failed
+  of 8 on the page as it stands. No standing row's limit is touched.
+- The sixth way (both darks at once): a read on the page at frame 400 from /tmp; nothing built, named or offered.
+  thread_read/FURROW_W_READ.md has it, with my slip on the order of its forecast's push.
+- Stills: from B6066 (5) a still that an open number or a standing control reads is kept until the mail that closes it.

@@ -1,0 +1,14 @@
+film stands left           cuff 49.6 | sleeve 44.8 | cuff over sleeve 1.107 | rim 1.143 = 56.7 | last 3 px 0.688 = 34.1 | least by the rows 47.6 | greatest 57.0
+film stands right          cuff 50.5 | sleeve 50.5 | cuff over sleeve 1.000 | rim 1.161 = 58.6 | last 3 px 0.716 = 36.2 | least by the rows 47.0 | greatest 59.1
+film g008 left             cuff 48.6 | sleeve 44.8 | cuff over sleeve 1.085 | rim 1.165 = 56.6 | last 3 px 0.701 = 34.1 | least by the rows 46.7 | greatest 53.5
+film g008 right            cuff 49.5 | sleeve 50.5 | cuff over sleeve 0.980 | rim 1.186 = 58.7 | last 3 px 0.731 = 36.2 | least by the rows 46.5 | greatest 54.5
+film h212 left             cuff 43.7 | sleeve 45.0 | cuff over sleeve 0.971 | rim 1.301 = 56.9 | last 3 px 0.801 = 35.0 | least by the rows 39.8 | greatest 48.5
+film h212 right            cuff 43.0 | sleeve 50.4 | cuff over sleeve 0.853 | rim 1.369 = 58.9 | last 3 px 0.880 = 37.8 | least by the rows 38.7 | greatest 46.4
+rough stands left          cuff 48.5 | sleeve 47.8 | cuff over sleeve 1.015 | rim 1.197 = 58.1 | last 3 px 0.759 = 36.8 | least by the rows 45.1 | greatest 54.8
+rough stands right         cuff 48.2 | sleeve 51.6 | cuff over sleeve 0.934 | rim 1.246 = 60.1 | last 3 px 0.778 = 37.5 | least by the rows 44.8 | greatest 53.5
+rough g008 left            cuff 47.3 | sleeve 48.0 | cuff over sleeve 0.985 | rim 1.229 = 58.1 | last 3 px 0.773 = 36.6 | least by the rows 44.0 | greatest 51.1
+rough g008 right           cuff 47.3 | sleeve 51.7 | cuff over sleeve 0.915 | rim 1.271 = 60.1 | last 3 px 0.798 = 37.7 | least by the rows 44.9 | greatest 49.2
+rough h212 left            cuff 43.8 | sleeve 47.9 | cuff over sleeve 0.914 | rim 1.331 = 58.3 | last 3 px 0.817 = 35.8 | least by the rows 36.8 | greatest 49.1
+rough h212 right           cuff 43.4 | sleeve 51.5 | cuff over sleeve 0.843 | rim 1.387 = 60.2 | last 3 px 0.873 = 37.9 | least by the rows 39.1 | greatest 45.1
+rough c008 left            cuff 43.4 | sleeve 47.9 | cuff over sleeve 0.906 | rim 1.342 = 58.2 | last 3 px 0.824 = 35.8 | least by the rows 36.5 | greatest 47.7
+rough c008 right           cuff 42.4 | sleeve 51.7 | cuff over sleeve 0.820 | rim 1.425 = 60.4 | last 3 px 0.928 = 39.3 | least by the rows 38.2 | greatest 46.6
