@@ -16,6 +16,16 @@ no bar is moved, no row is run for it. The table is no bar.
 - MISS: the trial's forecast is from no run and no print of mine on
   the lever; it is a sum on the standing record's numbers.
 
+## Read with the foot (added 11:43 AM MT)
+
+Blocks at this paper's foot correct lines below; the lines are left
+as first written. In short: each lower-lid row holds both bars; the
+forecast is 11 of 22, not 14; by the row's own words the chin's 4
+fold rows stand with the lamps (shape 95, lamps and grade 17, my
+sums); a like lid trial was made before me and did not land
+(B1971 (4), B2319 (3)); NOT_MET.md lines 822 to 827 name rows that
+stay red by name, read by me only after I named the trial.
+
 ## How it is counted (MEASURED by the tool)
 
 Tool `rows_red_by_value_grouped_by_what_moves_them.py`, committed
