@@ -291,3 +291,16 @@ What this says and does not: the hairline has NO line over 1 mm; none is worded 
 one worded for the brows (not more than standing, each read alone) stood for the hairline, QH4, QH5 and QH6 would each read
 NOT MET on it at 13.3, seat and mirrored, by these counts. The five bars as written still read met by count for all three.
 Whether such a line is to stand, and whether either rule is built, is the lead's. Nothing is built; the ONE build is unspent.
+
+## 5:17 AM MT, Dec 11: the same count on the 8 places times 0.75 and times 0.25: WORDS AND A FORECAST BEFORE THE COUNT (job 1241)
+Of my own list. QH4 is the 8 carrying places times 1; QH6 is times 0.5. Their records at 0.75 and 0.25 stand since jobs 1179
+and 1180 (sha256 begin 721c3ee3 and bab237ba; none red on a bar by those counts; at 0.25 bar 1's greatest 2.99 mm against
+3.00). The count over 1 mm either way was not read for them. It is read now by the same tool as job 1234, unchanged.
+A count in memory on the standing rough; no file written; nothing built; no bar moved; no line worded; no rule worded.
+
+FORECAST (STATED, before the count; by a straight line through QH4's and QH6's sums at 13.3, my arithmetic):
+- times 0.75: over standing at 13.3, seat and mirrored (near 26,770 and 26,014 against 26,305 and 25,302).
+- times 0.25: at 13.3 from the seat NOT over standing (near 26,059 against 26,305); at 13.3 mirrored over standing by less
+  than QH6's 393 (near 25,376 against 25,302).
+- both: at 26.3, seat and mirrored, not over standing; the five bars read as each record's own, none red.
+If any of these is missed it is written as missed.
