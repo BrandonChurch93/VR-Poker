@@ -732,3 +732,17 @@ Nothing here is mended, named, offered or laid; no mend is opened (the lead's B6
 - MISSES: Mail 447 called the flare's never-held take not on my list (corrected, Mail 448, section 148); the row
   made locally on a yes the lead withdrew, stopped before its push (section 151); the flare3 read run a minute
   before the lead's "run nothing" reached me (section 151).
+
+## Brought up to mail 452 (written 3:20 PM MT, Dec 11, 2026, by the clock)
+
+- THE LEFT HAND WITH THE BOTTLE ON THREE BEARINGS (sections 152, 153), on 1c6baf8b. The bottle over 1 mm from where
+  it stood before the hold tick: quarters turn 0, 0 of 90; turn 180, 90 of 90; turn 195, 0 of 90. Flare turn 0, 0 of
+  90; turn 180 counted out; turn 195, 90 of 90, tipped in 8, Donnie's roll over in 6 and his glass in 2. With the
+  right hand's read: the quarters' turn 195 keeps the bottle for both hands; for the flare none of the three does.
+  A measure for the lead's ruling, not a place.
+- STILL NOT READ: any turn but 0, 180, 195 for the left hand in the game itself; what tips Donnie's things in the
+  left hand's 8 (STATED, the bottle); the hand's balls against Donnie's two things; anything after 3 s; the other
+  three things by bearing.
+- FALLEN FORECASTS since mail 451: L5 for the quarters' turn 195 (section 153).
+- A RUN CUT OFF: the command for section 152 was cut off during the units; shell and units run 186 killed, the rest
+  run again in sight; the read ran once (section 153).
