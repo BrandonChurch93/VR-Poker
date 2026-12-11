@@ -4413,3 +4413,33 @@ from it by part. Set beside QH5: bars 0; 714; 2.81 mm; move 1.419 mm; cells 538;
 1,197; 1,905; 3,287; above the brows toward / from 1,258 / 1,144; 1,564 / 2,569; 1,186 / 1,135; 1,545 / 2,700.
 A factor is worded as a rule only if all five bars read met by its count; a red is said as red. Counts in memory; no
 head file written; nothing built; the ONE build unspent; no bar moved.
+
+## 6:56 PM MT, Dec 10: job 1174 read (803 s): the 4 points of QH5 shortened again: five bars and px by part
+
+MEASURED by the tools' prints (counts in memory on the standing rough 0ede6f9a, each factor on its own float32 record;
+not a file; each record says 0 files differing from commit 4e5c64ce1). Order: his seen points over 3 mm; over 2 mm;
+greatest mm; seat cells 26.3 ours, his nearer; 13.3 ours, his nearer; then the same four mirrored. Greatest move
+1.419 mm, outside the box 0, turned over 0, newly against normals 0, area 0: 0, places split 0, at every factor.
+
+| the 4 points' moves | bar 1 | seat cells | mirrored | bars red by the counts |
+|---|---|---|---|---|
+| QH5 (times 1; job 1172) | 0; 714; 2.81 | 538; 1,092; 2,149; 3,179 | 482; 1,197; 1,905; 3,287 | none |
+| times 0.75 | 0; 721; 2.81 | 538; 1,092; 2,152; 3,176 | 482; 1,197; 1,908; 3,288 | none |
+| times 0.5 | 0; 727; 2.81 | 540; 1,091; 2,157; 3,176 | 482; 1,197; 1,910; 3,290 | none |
+| times 0.25 | 0; 733; 2.93 | 540; 1,091; 2,161; 3,174 | 483; 1,198; 1,912; 3,289 | 5 (483 against 482) |
+
+Px above the brows over 0.25 mm, toward his / from his (26.3; 13.3; 26.3 mirrored; 13.3 mirrored):
+
+- QH5: 1,258 / 1,144; 1,564 / 2,569; 1,186 / 1,135; 1,545 / 2,700.
+- times 0.75: 1,256 / 1,105; 1,565 / 2,381; 1,178 / 1,076; 1,535 / 2,514.
+- times 0.5: 1,250 / 1,033; 1,533 / 2,132; 1,170 / 995; 1,472 / 2,228.
+- times 0.25: 1,236 / 971; 1,466 / 1,845; 1,149 / 923; 1,388 / 1,930.
+
+Over 1 mm above the brows: times 0.75: 83 / 55; 164 / 21; 89 / 53; 154 / 45 (QH5 84 / 57; 171 / 29; 89 / 53;
+154 / 46). Temples over 0.25 mm at times 0.5: 814 / 138; 3,405 / 532; 851 / 108; 3,474 / 456.
+
+Read of it: times 0.25 is RED on bar 5 (the mirrored 26.3 cell, 483 against the standing 482). Times 0.75 and 0.5 meet
+the five bars by count, but each takes cells toward the bars as it takes px from "from his": at 13.3 ours 2,152 and
+2,157 against QH5's 2,149, his points over 2 mm 721 and 727 against 714; at 13.3 from his stays over toward at every
+factor. So no new rule is worded from this pass; QH5 stands as worded, with its risks as written. Why the px go from
+his: UNKNOWN. What a reader sees at 1x: UNKNOWN. No file written; nothing built; the ONE build unspent; no bar moved.
