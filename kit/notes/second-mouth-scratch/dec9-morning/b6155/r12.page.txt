@@ -32,3 +32,6 @@ R9 IF B5393 WERE LIFTED, the one step for row 12, on paper, not made: a knob tha
    would have to come from the tooth's lower edge or pass 10.69 px. A lower edge raised at the ends bears on rows 4, 5, 9 and 10. I do not
    offer it.
 NOT MET: film row 12 left, 0.673. Nothing here closes it.
+
+PUT RIGHT 4:39:11 AM MT Dec 11 (clock read), by b6155/cpedge.page.txt (E7): this page's tenths left the row's end columns out; the test's take them in.
+R1's "seen" line reads 0.713 and 0.812. R4 reads 0.5 and 2.6 px. R5 reads 4.0 to 5.2 px. R2 and R3 stand. R6's "by a shape alone" stands.

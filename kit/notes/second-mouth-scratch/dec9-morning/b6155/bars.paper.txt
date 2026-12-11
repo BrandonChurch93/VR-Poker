@@ -81,3 +81,10 @@ check fails by 63 px of 2379, so its px rule nothing on a row.
  N5 THE CHOICE. F3 still stands first of the three, for the reason given: it measures the left line off the bar's edges. Its cost by forecast is
     now: row 6 left turns RED; row 12 left goes further RED (to at most about 0.77); row 13 the same or 1 px worse; row 1 between 19 and 33.
     It closes none of rows 1, 12, 13. On paper until the lead says (B6089 (5)).
+
+PUT RIGHT 4:39:11 AM MT Dec 11 (clock read), N1 and N2, by b6155/cpedge.page.txt (E7). My tenths left the end columns out; the test's take them in.
+ N1 reads: with the paint off the left end can rise to about 0.70 to 0.72, not "0.75 to 0.77". RED still.
+ N2 does not stand as written: the copy's ends are short from below, as bcbbbe7c's are; what parts them is the upper edge, 4.4 px at the left end
+ against the middle, not "about 6 px" and not "17 px hidden". The upper edge of the seen row is the lip's, the head's (B5684).
+ THE FIFTH RULE, by B6168 (2), one line: rule X is the px whose red less green is under 0.235 of red, with Lum over 50, hanging with the seed
+ (q1bar.py line 37); on the copy it reads 0.747 at the right end (0.748 by its own px) and 0.978 at the left. Neither end is called MET.

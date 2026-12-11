@@ -1,0 +1,35 @@
+cpedge PAGE, written 4:39:11 AM MT Dec 11 (clock read). The upper row's two edges on the /tmp copy of F3 and on bcbbbe7c's film. Reads at rest; nothing
+made, nothing drawn, no knob stepped, no test changed. No px of the picture is in any file here: numbers alone. Prints cpedge.out (4:35:13 AM MT)
+and cpedge2.out (4:36:05 AM MT); words and tools pushed before each run (9e9b6aa6, 9ba7c366).
+
+RED FIRST
+ E1 The first tool's check FAILED: ends 8.4 and 12.3 px against the test's words 7.4 and 11.7. Cause, my fault: my tenths left the end columns out.
+ E2 The second tool, with that one change, prints the test's own numbers at every digit the words give: x 96 to 213, 118 columns, a tenth 12; 7.4,
+    16.8 and 11.7 px; 0.443 and 0.697; end columns 2 and 8; and at Lum 90, 110 and 120 the words' 0.458 and 0.711, 0.388 and 0.745, 0.317 and
+    0.525. ITS CHECK LINE STILL SAYS FAILS: the middle is 16.75 px, the words say 16.8, and my check allowed 0.05. I said I would stop on a
+    second failure and I do: no third build. What stands below is this tool's own and is laid on no row. Whether it may be leaned on is the lead's.
+ E3 Both forecasts of the first words MISSED (E6). The bars paper's N1 and N2 and r12.page's R1, R4, R5 carry the tenths' slip: put right in E7.
+ Film row 12 left stays NOT MET, 0.673.
+
+ E4 MEASURED (cpedge2.out). The copy, as lit, by the test's row rule. Heights 7.4, 16.8, 11.7 px (left tenth, middle tenth, right tenth).
+    Left end: its upper edge stands 1.6 px UNDER the middle's; its lower edge 7.8 px OVER the middle's. Right end: upper 0.6 px over; lower 5.7 over.
+    So the copy's ends are short from BELOW: the row's lower edge rises toward both ends. Its upper edge runs near level.
+ E5 MEASURED (cpedge2.out; my reader, the teeth as SEEN, not as lit; its check fails by 63 px of 2379). bcbbbe7c: 14.3, 20.1, 16.3 px: 0.713, 0.812.
+    Left end: its upper edge stands 2.8 px OVER the middle's; its lower edge 8.6 px over. Right end: upper 3.5 px over; lower 7.3 over.
+    So bcbbbe7c's lower edge rises toward the ends about as the copy's does (8.6 and 7.3 against 7.8 and 5.7), and its upper edge rises toward
+    the ends where the copy's does not: by 4.4 px at the left and 2.9 px at the right, end against middle.
+ E6 MY FORECASTS (cpedge.words.txt): "the copy's left upper edge 5 px or more under the middle's, more than half of the shortening": MISSED, 1.6
+    px of 9.3. "bcbbbe7c's ends' upper edges within 2 px of the middle's": MISSED, 2.8 and 3.5 px over. The second words' forecast held but for
+    the check's line (E2).
+ E7 PUT RIGHT, by the test's own tenths:
+    - r12.page R1's "seen" line 0.766 and 0.812 reads 0.713 and 0.812; R4's "my ends paint takes 1.6 and 2.6 px" reads 0.5 and 2.6 px (14.3 to
+      13.8; 16.3 to 13.7); R5's "5.1 to 6.3 px more would have to go" reads 4.0 to 5.2 (14.3 against 10.3 and 9.1). R2 and R3 stand: the model's
+      and my fit's stages differ by 0.007 under either tenths (the end column there is a quarter px), and all the hiding is from above.
+    - the bars paper's N1 "at most about 0.75 to 0.77" reads "about 0.70 to 0.72": with the paint off the left end can rise from 13.8 to the seen
+      14.3 px (14.8 if the page's outline is half a px taller than my reader's).
+    - the bars paper's N2 does not stand as written. It said the copy's left end is short because the lip hides about 17 px there, "about 6 px
+      lower at his right end". By E4 and E5: both ends are short from below on the copy and on bcbbbe7c alike; what parts bcbbbe7c from the copy
+      is the upper edge, level on the copy and 2.8 px higher at the left end than at the middle on bcbbbe7c: 4.4 px, not 6. What N2 keeps: the
+      upper edge of the seen row is the lip's (r12 R3), the head's (B5684), and no paint of mine meets row 12's left with the new left line.
+ E8 UNKNOWN: what the copy's upper edge is made of (lip, shade or tooth); whether the copy's head is tipped; bcbbbe7c's LIT edges (the page's log
+    gives heights alone); the two pictures' px are each its own (mouths of 160.5 and 157 px).
