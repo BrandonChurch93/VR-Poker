@@ -178,3 +178,61 @@ All numbers MEASURED on this machine unless marked. Headset: UNKNOWN against eve
   crosses the keys once they lie there (the row reads lying things); the dealer's own giver's "take the keys"
   to the new place beyond tests/table.keysend's seed 3; the browser files; whether a hand at the new place
   stands clear of his money, which is Sal's scene's rows' to say.
+
+## Paper, no build (B6033 (3)), Dec 10, 2026, 9:25 to 9:40 PM MT: a rule that holds on every ask
+
+Read by files on 7ed25e2f; no run was made for this part. Headset: UNKNOWN.
+
+### Why the search answers 8.0 mm off a point that "reads clear" (my item 4), by files alone
+
+The point read clear by MY bar (3 mm), not by the search's. With room asked for, src/scenes/table/letgo.ts
+reads more than the room:
+- `standingFor` (the line "What lies flat does not bar a laid thing; with room asked for, a pile does"): with
+  room over 0 every flat thing that stands as high as a pile (LET_GO.pileM) bars the place. The deck is such a
+  pile. So is a card lifted on its way.
+- `freeBesideStanding`: `lay = LAY_CLEAR_M + room`, 5 mm + 3 mm = 8 mm, is asked of every such thing.
+- The felt's edge: the farthest corner lies inside the felt by the room at the asked place, and by the room
+  and LET_GO.edgeM (1 mm), 4 mm, at a place on a ring.
+At the bare point the deck is 5.7 mm from the keys' outline (MEASURED, the probe): under 8, so the asked place
+is barred. The rings are 1 mm apart; the answer is 8.0 mm off, where the deck is 8.4 mm (over 8) and the
+edge 4.8 mm (over 4). It goes sideways and not straight off the deck because straight off the deck is toward
+the felt's edge: STATED from the two numbers, the ring's own places not reckoned again.
+The same lines give the one ask NOT MET: on seed 14, tick 6,000, cards lifted on their way lie 0.0 and 2.0 mm
+from the keys' outline at the usual answer, they are read as standing, and the search steps on.
+
+### The ways, in words (none built)
+
+A. Ask again, in src/scenes/table/keysend.ts alone. The place is found on keys_lost as now and asked again on
+   each tick while the keys still lie as staked, until their way begins (two ticks before the grab mark of
+   his "take the keys"); the answer kept is the one nearest the point. A card that passes then bars the place
+   only if it is there on the very tick the way begins.
+   Touches: keysend.ts (`stepKeysTaken`). Rows that would move: none of the standing rows by their words;
+   my own scratch row's K-F ("kept no later than the tick after keys_lost") would need other words, and
+   that is a bar of mine: a mail first. Cost: one call of the search with room on each of those ticks; one
+   such call for the keys once cost 479 ms (B1735, STATED), so the cost is read before anything else.
+   What it does not cure: a pile that stands at the place when the way begins.
+B. A second point, in keysend.ts alone. If the answer for the point is under 60 mm from money (landing.ts's
+   own gap), the next of a short list of points is asked and the first clear answer is taken.
+   Touches: keysend.ts. Rows that would move: none. What stands against it: on the paper's grid only two
+   places of the band held on every ask, 10 mm apart and both under the gathered cards' way, so no second
+   point is known that holds.
+C. Room by kind, in the search. `freePlaceNear` takes a second room for money, 60 mm, added where
+   `standingFor` and `freeBesideStanding` read a pile; 0 by default so every call of today answers as today.
+   Touches: queries.ts, letgo.ts. Rows at risk: tests/table.steady-alloc (it counts what the search makes),
+   tests/table.freeplace and tests/table.sameplace (they hold the search's answers to the last bit). What it
+   does not cure: the passing card still moves the answer; it then moves to a place 60 mm from money, and on
+   the paper's grid such a place lay up to 144.2 mm away.
+D. Things on a way are not read for this call (a list of ids left out). Touches: queries.ts (one more
+   argument) and keysend.ts. Rows at risk: as C, less. What it does not cure: a card that comes to rest there.
+E. The gathered cards go another way. Not the keys' rule; it touches the cards' ways and the dealer's hand,
+   and the handsteps rows. Not taken.
+
+### Which I would take
+
+A, and nothing else: one file, no standing row's words touched, and it meets the one form that was
+measured (a card passing on one tick; ten ticks before and after the answer was the usual one). Its bars
+before any build: the row on every ask of the eight seeds read here (60 mm, 281 asks), the cost of the
+asks read on the keys_lost ticks, tests/table.keysend whole, the table's group before and after. If a pile
+is found standing at the place when the way begins: numbers only, and then C is the next paper.
+Not known: whether a thing other than a gathered card passes there (money sent to a winner); how many ticks
+lie between keys_lost and the way's start on the six lost nights (NOT READ).
