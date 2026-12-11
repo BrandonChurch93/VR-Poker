@@ -5198,3 +5198,16 @@ it stopped: 28 record names and 1 row with no name within 60 lines (my method, S
 the one it stopped at). Most rows: chin_before_the_body_on_the_page.json 16; lower_lip_on_the_page.json 7; three names
 with 5 each. This is what a placing of a4ed93f6 would have to draw again before those rows read by value. Not drawn:
 no placing is ruled, and the file is named to no one.
+
+## 10:25 PM MT, Dec 10: job 1208 (543 s) READ: the held look and the blink on swiftshader, film: as the standing's
+
+MEASURED (rhf6/rows/held_look_and_blink_ss_film_scratch_beside_standing.json; the log): swiftshader, film, my page, each
+head with its own marked counting copy; every draw and reader exit 0. The scratch film a4ed93f6 beside the standing
+film (job 1207): held look, lid_edge 153 cells, 4 differ; lid_edge_lamp_left_out 155 cells, 4 differ; the blink's page
+rows 171 cells, 8 differ; every differing cell a file name or sha256. So on both drawers no cell of the page's readers
+(cards look, held look, blink) parts the two films.
+STILL NOT READ: the unit rows by value. Next, job 1209 and after: the scratch film read as the trials h2 and n1 were
+read, in a private copy of the folder (the folder's readers write their readings of the pair into the copy; the suite's
+rows then read beside the standing pair's in its copy, s1). By the n1 run's times the chains took 43, 1,221, 844,
+1,241, 1,223, 684, 55, 2,198, 44 and 755 s (8,308 s by my sum, both tiers); the film alone takes less. Chain 1 first.
+Nothing is landed, named or placed by these reads.

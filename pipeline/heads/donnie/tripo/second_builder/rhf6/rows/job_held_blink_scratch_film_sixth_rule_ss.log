@@ -1,0 +1,13 @@
+start 10:15:11 PM free 2740 MB; drawer ss; tier film; page 3ee7ed37, 0 files differing; trials: scratch_film_sixth_rule_hb=none; head a4ed93f6; marked copy of a4ed93f6; cards stills 2
+scratch_film_sixth_rule_hb: my page as it stands; 0 files differing 10:15:11 PM
+scratch_film_sixth_rule_hb n.held.film.26.ss exit 0 10:16:26 PM
+scratch_film_sixth_rule_hb wb.held.film.26.ss exit 0 10:17:44 PM
+scratch_film_sixth_rule_hb blink.film.ss exit 0 10:24:01 PM
+scratch_film_sixth_rule_hb held.film.26.ss lid_edge exit 0 10:24:05 PM
+scratch_film_sixth_rule_hb held.film.26.ss lid_edge_lamp_left_out exit 0 10:24:09 PM
+scratch_film_sixth_rule_hb pagerows (blink) exit 0 10:24:13 PM
+scratch_film_sixth_rule_hb: put back; 0 files differing 10:24:13 PM
+trees: j2 0 main-tracked 0 files differing; free 2740 MB; done 10:24:14 PM
+  held.film.26.ss.lid_edge.json cells 153 ; differ 4 ; of them not a file name or sha256 0
+  held.film.26.ss.lid_edge_lamp_left_out.json cells 155 ; differ 4 ; of them not a file name or sha256 0
+  pagerows.film.ss.json cells 171 ; differ 8 ; of them not a file name or sha256 0
