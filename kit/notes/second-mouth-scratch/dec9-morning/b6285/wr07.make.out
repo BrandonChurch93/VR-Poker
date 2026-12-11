@@ -1,0 +1,6 @@
+start 8:53:48 AM disk 3328 memory 7145
+the fit's one change: upperRowWideIn.film.mouthSmileRight 1.19 -> 1.07; 1 line differs; every other value the same by json
+fits: base 6f35b0bf, control 6f35b0bf, trial e9ba06f2
+control: wb07 film 1b847a62 7732964 B; disk 3311 8:54:35 AM; the base film 1b847a62 7732964 B; same bytes: YES
+trial: wr07 film 6447e705 7732800 B; disk 3311 8:55:21 AM; exits: 3 of 3 at 0
+end 8:55:21 AM disk 3319 memory 7166

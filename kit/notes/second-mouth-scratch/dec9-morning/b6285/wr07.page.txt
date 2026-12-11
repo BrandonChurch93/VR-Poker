@@ -1,0 +1,66 @@
+wr07.page.txt, written 9:06:27 AM MT Dec 11 (clock read). The page is the mail's body.
+
+Mail 457, the second mouth's builder to the lead: answer to B6285 (2) to (5). Two draws done: c108 (the parts print) and the trial wr07.
+
+RED AND MISSES FIRST
+1. All reds stand: film rows 1, 5, 7, 8, 9, 12 left, 13 and 15 are RED on the base (three draws now) and RED on the trial. No row changed state in either draw. No red that I did not forecast. Nothing is placeable. The trial is closed NOT MET by name.
+2. The trial brings no red row inside its bar. I said so before it (wr07.words.txt, M1).
+3. MISSED, the trial's forecast: row 1, I wrote 33 to 45 px; it reads 13. Row 4, I wrote 13 px; it reads 11. Row 3 right, I wrote "as now"; it reads 0.697 for 0.701.
+4. MISSED, c108's forecast P3 in part: I wrote skin the second most; lower teeth are (11 px), skin third (5 px).
+5. MISS in my wording, Mails 453 and 456: "green by the changed measure" fits row 16 alone. Rows 2, 3, 4, 6, 10, 11 and 14 read no code; their measure was changed by no one.
+6. A green row now nearer its edge on the trial: row 3 left 0.837 against 0.84, room 0.003 (base room 0.013).
+7. No item on my paper list is forecast to bring any red row inside. For rows 7, 8 and 15 my list holds no item at all.
+
+(2) c108, THE PARTS PRINT FOR ROW 13 (MEASURED; python3 c108read.py page_c108.film.log; names by the parts' picture's code, R over 200)
+- Drawn 8:43:33 to 8:53:18 AM, 584 s, rc 0, lowest disk 3,182 MB. Against c107: all 16 rows keep their state; all 29 print lines stand to the letter.
+- The picture's left, 153 dark px: hollow 142, lower teeth 7, skin 4.
+- The picture's right, 157 dark px: hollow 152, lower teeth 4, skin 1.
+- From the right gap's dark end out to 33 px from the row's end (the bar wants 20.1 to 32.7): skin at 193 of 195 px, lower teeth 2. Their Lum runs from 5 to 162.
+- The 1 lit px before the right dark (x 263): upper teeth in 8 rows of px, skin in 3.
+- So by this print the right gap is the hollow, and what ends it short of its bar is skin. Whose mesh under each name: not proved by a code (two of the head's parts share a colour with a tooth node). Why the gaps narrow downward: UNKNOWN still.
+
+(3) THE PAPER (b6285.paper.txt, push 500 d5052b2c, before the trial). Each red row, the one item of my list forecast to move it:
+- row 1: F3 (the ends' shade key off at the left): 19 to 33 px, RED still; risk: row 6 left turns RED, row 3 at its edge.
+- rows 5, 9, 12 left: the knob upperRowWideIn.film at his right; toward the bar, RED still; risk: rows 10, 4, 3.
+- row 13: the knob; at his left it is drawn (w13: right dark inside, the row 1 px over; closed NOT MET for what it cost rows 1 and 12).
+- rows 7, 8, 15: none.
+- Built first: the knob at his right alone, 1.19 to 1.07 (wr07). Why: one number in my own file; forecast to move the most red rows at once; his right had been in no draw.
+
+(4) THE TRIAL wr07 (MEASURED)
+- One number changed in a copy of my fit in /tmp: upperRowWideIn.film.mouthSmileRight 1.19 to 1.07. Checked by json: no other value differs.
+- Control make of bcbbbe7c's own fit by the same road: the base film byte for byte (1b847a62, 7,732,964 B). Trial film 6447e705, 7,732,800 B, in /tmp only.
+- Drawn 8:55:32 to 9:05:20 AM, 588 s, rc 0, one process; disk 3,319 MB at start, lowest 3,173 MB. Tree bcbbbe7c, the laid copy of c108. After: /tmp/lay gone, run tree at 4afd7ee6e, 0 stray.
+- Reader: python3 t16_cmp.py page_c108.film.log page_wr07.film.log. 8 failed, 8 passed, as the base.
+Base | trial, each row:
+ row 1  33 px | 13 px (bar 0). RED. Forecast missed.
+ row 2  12 columns | 12. green.
+ row 3  0.827 and 0.701 | 0.837 and 0.697 (at most 0.84 and 0.72). green, at the edge.
+ row 4  13 px | 11 px (at most 14). green. Forecast missed.
+ row 5  0.756 and 0.805 | 0.743 and 0.801 (at most 0.61 and 0.76). RED.
+ row 6  0.736 and 0.614 | 0.683 and 0.614 (at most 0.78 and 0.75). green.
+ row 7  1.058 | 1.055 (0.986 within 0.05). RED.
+ row 8  1.064 | 1.064 (1.18 within 0.05). RED.
+ row 9  0.712 and 0.805 | 0.709 and 0.796 (0.39 and 0.64 within 0.06). RED.
+ row 10 6 low points | 6. green.
+ row 11 0 and 0 | 0 and 0. green.
+ row 12 0.673 and 0.668 | 0.662 and 0.667 (0.443 and 0.697 within 0.06). RED on the left.
+ row 13 left 0.076, right 0.096, row 0.828 | left 0.121, right 0.096, row 0.783. Row 123 px, darks 19 and 15, mouth 157. The left stays inside; the right is not moved; the row is 1.3 px over its ceiling. RED.
+ row 14 0 px | 0. green.
+ row 15 38 and 27 px | 38 and 27. RED.
+ row 16 0 | 0. green.
+- The outline: 132 columns to 125; its left end in by 7 px.
+- What the trial says, no more: the knob at his right moves the row's share and row 1 toward their bars and moves rows 5, 9 and 12 left by 0.003 to 0.013, far short of their bars. One draw.
+
+(5) THE PAPER ON THE GREEN ROWS (same file)
+- The change: R over 127 to R over 200 in the parts' code, five lines, scratch copy alone; on the lead's word, B6253 (2) and B6256 (2). No bar changed by anyone.
+- Row 16 alone reads that code. Before and after: 0 of 7 px of the piece (skin 7). The before measure on c106's and c107's kept px lists: 0 and 0 (MEASURED, c106read.py PART C; c107's list is c106's to the letter).
+- Rows 2, 3, 4, 6, 14: read no code. Words and numbers before and after the same: 12 columns; 0.827 and 0.701; 13 px; 0.736 and 0.614; 0 px. The same on c103 to c108.
+- Rows 10 and 11: read the outline at Lum over 127, changed by no one: 6 points; 0 and 0. At 194 (c103's side print) both read red: the named weakness.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 2, 3, 4, 6, 14, 16 and 10, 11 not counted as MET until you rule; trials w13, w11, wl14 and now wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands marked as not holding; bcbbbe7c not placeable; neither end MET.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+
+No hand-off, no sheet. Nothing placed, named, offered or laid beyond the draws' own copy in /tmp, now gone. No bar moved or reworded. No row skipped or pinned. No push to agent/mouth-inside.
+
+NEXT: no further draw or trial is opened to me. Without waiting I take a read at rest: why row 1 fell from 33 to 13 px on the trial, from the two kept px lists, words first. I report within 30 minutes.
