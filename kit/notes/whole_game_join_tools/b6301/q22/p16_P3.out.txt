@@ -1,0 +1,5 @@
+the lobby's long turn: turn -3178, callbacks 66011 to 60768 ms before the press (5243 ms); it began 2900 ms on the page's clock
+the longest wait between lobby turns after it: after turn -3176, from 60619 to 52956 ms before the press (7663 ms with no redraw callback); it begins 149 ms after the long turn's end
+   in it THE PAGE'S THREAD AT WORK 807.0 ms, IDLE 6858.2 ms; most own time: (program) 509.7; (garbage collector) 83.6; decodeAudioData 72.6; Qe 32.6; TA.set 23.0; c8e 22.7
+   after that wait, 3175 lobby turns to the press; ms between their starts: median 16.7, longest 74.7
+sample spacings: 72937; under 900 us 1412; under 0: 3; over 2000 us 578

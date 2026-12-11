@@ -6829,3 +6829,17 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - No word from the lead since mail (1850) of 3:44 PM. No mail from any reader since 4:00 PM.
 - MEASURED 4:18:06 PM: root 1,783 MB free; agent/whole-game-upper at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (git ls-remote); chain pid 26565 alive, idle;
   0 test runs of mine. Tip held; nothing laid; T2 stays scratch.
+
+### B6570: by record over 14 presses, and one third press with the lobby standing 60 s (written 4:29:32 PM MT Dec 11)
+- B6570 (4:19 PM), STATED by the lead: the second press's profile taken as MEASURED on one press; corrections from the engine's owner by file; (4) by
+  record, no press: last function before and first after each idle stand, redraw callbacks inside each, how long the lobby stood before each press,
+  whether turn 2 drew with the fence signalled; (5) YES to one third press with the lobby standing 60 s; (6) nothing laid. Mail by 4:50 PM.
+- (4) and the forecast pushed 305a5898 4:26 PM (a10.mjs = a9.mjs and one line). The press 4:27:22 to 4:28:57 PM; exits 0, 0; profile whole (1,042,816 bytes).
+- MEASURED: in 14 presses the press came 0.5 to 0.9 s after the lobby's one long turn (5.5 to 6.9 s on the page's thread; P2: 5,343.3 ms in
+  getProgramParameter). With the lobby left 60 s: 7,663 ms with no redraw callback lay in the lobby right after its long turn; turn 1 came 0.01 s after the
+  press; the stand of turn 2 stayed (5,162.4 ms, 4,996.4 in getProgramParameter); the stand of turn 4 stayed (3,991.9 ms, idle 3,801.3).
+  By record: after the game's first drawn frames, a drawn frame comes every 3.48 to 4.12 s as far as read (21 waits in 14 presses).
+  In no press did turn 2 draw with a fence standing (10 of 14: no fence laid on turn 1; 4 of 14: fence laid on turn 1 and turn 2 sent 0 draw calls).
+- Misses: a9's own 200 us profiler after every press never named by me (N1); the recurring 3.5 to 4.1 s wait not said before (V1); sample spacings under
+  900 us and 3 under 0 (cause UNKNOWN); source lines STATED by reading.
+- The tip back 4:28:58 PM, status 0, 3,913 files, root 1,781 MB. Tip held; nothing laid; T2 stays scratch. Mail (1851) follows this commit.

@@ -1400,3 +1400,38 @@ FORECAST:
   U4  The first long stand after turn 1 (about 5 s, inside the call or between turns) is STILL over 4 s. Trust 6 in 10.
   U5  The second long stand (about 4 s) is STILL over 3 s. Trust 6 in 10.
   U6  Turn 2 draws with no fence standing, as in 10 of 14. Trust 7 in 10.
+
+==== B6570 (4), ONE MORE READING BY RECORD, AND (5) THE THIRD PRESS, READ. Written 4:29:32 PM MT Dec 11 (clock read in its own step) ====
+MISSES FIRST:
+  V1  A THING THE 14 READINGS HELD AND I HAD NOT SAID (script b6301/p15.py, print b6301/q21/p15_14presses.out.txt): the "second stand" is not one stand. In
+      every one of the 14 presses, as far as each was read (12 to 14 turns, 20 to 26 s after the press), the page sends a drawn frame (81 draw calls), then
+      no drawn frame for 3.48 to 4.12 s, again and again: 21 such waits read, none under 3.48 s. The wait after the game's first drawn frame is longer (5.26
+      to 5.89 s, or 8.86 to 9.54 s where turns 1 and 2 both drew). My earlier mails named two stands and stopped there.
+  V2  The third press's profile holds 3 sample spacings under 0 us and 1,412 of 72,937 under 900 us (1,000 us asked). Cause UNKNOWN.
+  V3  "Press to seated 5.29 s" in a10's own print is the reader's question answered late (the page's thread was inside turn 2); it is not a page mark.
+  V4  The 60 s is the reader's wait from when Sit down was offered: 60,768 ms from the end of the lobby's long turn to the press.
+THE THIRD PRESS, MEASURED. Record b6301/q22/q22.record.json: lines' commit 305a5898d618772a92a13408830e4a0c230025e1, zero changes; tip
+  0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, zero changes, plain build; 4:27:22 to 4:28:57 PM MT; a10 exit 0, prof2 exit 0; root 1,780 MB at the start.
+  Profile whole: 1,042,816 bytes, 72,937 samples, 79,172 ms; sha256 d92da415dbc27679...; b6301/q22/profile_P3.json. 4 cores, software drawing.
+  THE LOBBY. Its long turn began 2,900 ms on the page's clock: 5,243 ms, page's thread at work 5,250.1 ms, idle 0.0; 4,632.6 ms of it own time in
+     getProgramParameter. 149 ms after that turn ended came 7,663 ms WITH NO REDRAW CALLBACK, NOBODY PRESSING: page's thread at work 807.0 ms ((program)
+     509.7), idle 6,858.2 ms. After it 3,175 lobby turns to the press, median 16.7 ms apart, longest 74.7 ms.
+     The lobby standing, from the end of its long turn to the press (60,768.1 ms): at work 1,466.6 ms, IDLE 59,301.2 ms. Draw calls from the page's start to
+     the first callback after the press: 80, the same as in the second press: the lobby sent no draw call while it stood.
+  THE PRESS. Turn 1 began 0.01 s after the press (6.5 ms; 6.79 to 9.36 s in the 14 presses before). Turns as draw calls/fences laid/ms on the page's
+     thread/ms to the next turn: 1: 80/0/119.8/122.5  2: 81/1/5,140.8/5,162.4  3: 0/0/7.6/12.5  4: 0/0/0.1/3,991.9  5: 81/1/24.2/25.6  6: 0/0/1.5/13.3
+     7: 0/0/1.0/3,567.8  8: 81/1/20.7/23.0. Drawn frames at 0.01, 0.13, 9.30, 12.90, 16.40 s after the press.
+  STAND OF TURN 2 (5,162.4 ms): page's thread AT WORK 5,162.9 ms, IDLE 0.0 ms; getProgramParameter 4,996.4 ms own time (a9's wrapper: 4,993.8 ms, the
+     first ask, ACTIVE_UNIFORMS, on turn 2); the same chain as in the second press (WebGLUniforms < onFirstUse < getUniforms < setProgram < ... <
+     sampler.ts render < api.ts drawGame < draw < loop); whole in q22/p11_P3.out.txt. Next by own time: blit 23.8, Qu 19.3, fse 11.7.
+  STAND OF TURN 4 (3,991.9 ms): AT WORK 190.5 ms ((program) 180.5), IDLE 3,801.3 ms. By the limit: not the page's own work, and no more.
+  Turn 2 drew with no fence standing (turn 1 laid none) and laid the first.
+FORECAST AGAINST THE READING: U1 MET. U2 MET (idle 59,301.2 ms; 0 draw calls). U3 MET (0.01 s). U4 MET (5,162.4 ms). U5 MET (3,991.9 ms). U6 MET.
+WHAT THE THREE PRESSES AND THE RECORD SHOW TOGETHER, MEASURED, software drawing, this machine:
+  - The wait of 7 to 9 s "after Sit down" follows the LOBBY'S long turn, pressed or not: in 14 presses the press came 0.5 to 0.9 s after that turn and turn
+    1 came 6.79 to 9.36 s later; with the lobby left 60 s the same wait (7.66 s) lay in the lobby and turn 1 came 0.01 s after the press.
+  - The 5 s wait after the game's first drawn frame STAYS with the lobby left 60 s (4,993.8 ms inside the first ask of the already linked program).
+  - Each later drawn frame is followed by 3.5 to 4.1 s with no drawn frame, as far as read.
+THE LIMIT: none of this reads the drawer's process. Where the page is idle the stand is named not the page's own work, and no more. What the drawer does in
+  the 7.66 s, the 5 s and the 3.5 to 4.1 s: UNKNOWN. With a card or a headset: UNKNOWN. The third press is one press.
+The tip back 4:28:58 PM MT: head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, status 0, index 2ae10cca45f9e000, 3,913 of 3,913 files, root 1,781 MB.

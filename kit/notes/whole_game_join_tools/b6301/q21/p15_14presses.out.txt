@@ -1,0 +1,14 @@
+TIP_1  turns that sent draw calls (turn:calls@s after the press): 1:80@8.79 3:81@14.05 6:81@18.04 9:81@21.79 12:81@25.64 | s between them: 5.26 3.99 3.75 3.85 | turns read 14
+TIP_2  turns that sent draw calls (turn:calls@s after the press): 1:80@7.28 2:81@7.45 5:81@16.99 8:81@20.73 11:81@24.43 | s between them: 0.17 9.54 3.74 3.69 | turns read 13
+TIP_3  turns that sent draw calls (turn:calls@s after the press): 1:80@7.24 2:81@7.36 6:81@16.45 9:81@20.05 | s between them: 0.12 9.09 3.60 | turns read 12
+TIP_4  turns that sent draw calls (turn:calls@s after the press): 1:80@7.29 4:81@12.87 7:81@16.93 10:81@20.70 | s between them: 5.58 4.05 3.78 | turns read 12
+TIP_5  turns that sent draw calls (turn:calls@s after the press): 1:80@7.70 4:81@13.59 7:81@17.71 10:81@21.57 | s between them: 5.89 4.12 3.85 | turns read 12
+TIP_6  turns that sent draw calls (turn:calls@s after the press): 1:80@8.40 2:81@8.53 5:81@17.71 8:81@21.48 11:81@25.19 | s between them: 0.13 9.18 3.77 3.72 | turns read 13
+T2_1   turns that sent draw calls (turn:calls@s after the press): 1:80@7.54 2:81@7.67 5:81@17.19 8:81@20.92 11:81@24.63 | s between them: 0.13 9.52 3.73 3.71 | turns read 13
+T2_2   turns that sent draw calls (turn:calls@s after the press): 1:80@8.87 3:81@14.20 7:81@18.18 10:81@21.97 | s between them: 5.32 3.98 3.79 | turns read 12
+T2_3   turns that sent draw calls (turn:calls@s after the press): 1:80@8.85 2:81@8.99 5:81@17.85 8:81@21.56 11:81@25.25 | s between them: 0.14 8.86 3.71 3.69 | turns read 14
+T2_4   turns that sent draw calls (turn:calls@s after the press): 1:80@9.36 2:81@9.50 5:81@18.90 8:81@22.69 11:81@26.37 | s between them: 0.14 9.39 3.80 3.68 | turns read 13
+T2_5   turns that sent draw calls (turn:calls@s after the press): 1:80@7.70 2:81@7.91 5:81@17.30 8:81@21.10 11:81@24.89 | s between them: 0.21 9.39 3.79 3.79 | turns read 13
+T2_6   turns that sent draw calls (turn:calls@s after the press): 1:80@7.79 2:81@7.93 5:81@17.29 8:81@21.18 12:81@24.93 | s between them: 0.14 9.36 3.89 3.75 | turns read 14
+P1     turns that sent draw calls (turn:calls@s after the press): 1:80@7.89 2:81@8.03 5:81@17.17 9:81@20.65 12:81@24.69 | s between them: 0.14 9.14 3.48 4.03 | turns read 14
+P2     turns that sent draw calls (turn:calls@s after the press): 1:80@6.79 2:81@6.94 5:81@16.04 8:81@19.63 11:81@23.24 | s between them: 0.15 9.10 3.59 3.61 | turns read 13

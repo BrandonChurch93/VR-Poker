@@ -1,0 +1,75 @@
+profile: 72937 samples over 79172 ms; the page's clock just before the start 64.5 ms and just after 99.1 ms (bracket 34.6 ms); at the stop 79238.4 and 79303.4 ms; the page's clock ran 79139 to 79239 ms between, the profile's 79172 ms
+sample spacing: median 1063 us, least -5 us (asked 1000 us, no finer)
+a9's own numbers for this press: turn 1 began 0.01 s after the press; turns 1 to 6, ms on the page's thread | ms to the next turn's start: 1:119.8|122.5 2:5140.8|5162.4 3:7.6|12.5 4:0.1|3991.9 5:24.2|25.6 6:1.5|13.3
+   calls of 50 ms or over after the press: [('getProgramParameter', 4993.8, 2)]; first built 0; hook error None
+THE STAND FROM THE PRESS TO TURN 1 (not asked). 6.5 ms long; samples cover 6.5 ms of it.
+   THE PAGE'S THREAD: AT WORK 0.0 ms, IDLE 6.5 ms
+   the ten functions with the most own time (ms, name, built file:line:column):
+THE STAND OF TURN 2 (the first long stand): turn 2's start to turn 3's start; turn 2 itself 5140.8 ms on the page's thread. 5162.4 ms long; samples cover 5162.9 ms of it.
+   THE PAGE'S THREAD: AT WORK 5162.9 ms, IDLE 0.0 ms
+   the ten functions with the most own time (ms, name, built file:line:column):
+        4996.4  getProgramParameter (the browser itself, no file)
+          23.8  blit index-C6eN8f4K.js:7006:4369
+          19.3  Qu index-C6eN8f4K.js:4219:499058
+          11.7  fse index-C6eN8f4K.js:4219:502249
+           9.0  g index-C6eN8f4K.js:4219:502136
+           7.5  texSubImage2D (the browser itself, no file)
+           7.0  addQuad index-C6eN8f4K.js:7006:7490
+           7.0  TA.set (the browser itself, no file)
+           6.2  (garbage collector) (the browser itself, no file)
+           6.1  snap (the browser itself, no file)
+   THE CHAIN INTO getProgramParameter (4993.2 ms of own time in this stand), from the call up to the root:
+      getProgramParameter (the browser itself, no file)
+      p.<computed> (the browser itself, no file)
+      p.<computed> (the browser itself, no file)
+      Yc index-C6eN8f4K.js:4068:2423
+      w index-C6eN8f4K.js:360:295
+      Aie.getUniforms index-C6eN8f4K.js:367:283
+      lt index-C6eN8f4K.js:4119:30909
+      renderBufferDirect index-C6eN8f4K.js:4119:19536
+      it index-C6eN8f4K.js:4119:27597
+      rt index-C6eN8f4K.js:4119:27365
+      tt index-C6eN8f4K.js:4119:25577
+      render index-C6eN8f4K.js:4119:22399
+      render index-C6eN8f4K.js:4162:3114
+      he index-C6eN8f4K.js:7218:5175
+      _e index-C6eN8f4K.js:7218:6599
+      (anonymous) index-C6eN8f4K.js:7218:7953
+      Xe index-C6eN8f4K.js:4119:22071
+      i index-C6eN8f4K.js:7:50026
+      (anonymous) (the browser itself, no file)
+      (anonymous) (the browser itself, no file)
+      (root) (the browser itself, no file)
+THE STAND OF TURN 4 (the second long stand): turn 4's start to turn 5's start; turn 4 itself 0.1 ms on the page's thread. 3991.9 ms long; samples cover 3991.8 ms of it.
+   THE PAGE'S THREAD: AT WORK 190.5 ms, IDLE 3801.3 ms
+   the ten functions with the most own time (ms, name, built file:line:column):
+         180.5  (program) (the browser itself, no file)
+           2.3  ty index-C6eN8f4K.js:6859:115227
+           2.3  (garbage collector) (the browser itself, no file)
+           1.5  step index-C6eN8f4K.js:7171:25703
+           1.1  Ve index-C6eN8f4K.js:7003:83883
+           1.1  l index-C6eN8f4K.js:7003:110095
+           1.1  se index-C6eN8f4K.js:7003:69960
+           0.7  pw index-C6eN8f4K.js:6954:5010
+THE CHAIN INTO THE getProgramParameter WITH THE MOST OWN TIME AFTER THE PRESS (4993.2 ms), from the call up to the root:
+      getProgramParameter (the browser itself, no file)
+      p.<computed> (the browser itself, no file)
+      p.<computed> (the browser itself, no file)
+      Yc index-C6eN8f4K.js:4068:2423
+      w index-C6eN8f4K.js:360:295
+      Aie.getUniforms index-C6eN8f4K.js:367:283
+      lt index-C6eN8f4K.js:4119:30909
+      renderBufferDirect index-C6eN8f4K.js:4119:19536
+      it index-C6eN8f4K.js:4119:27597
+      rt index-C6eN8f4K.js:4119:27365
+      tt index-C6eN8f4K.js:4119:25577
+      render index-C6eN8f4K.js:4119:22399
+      render index-C6eN8f4K.js:4162:3114
+      he index-C6eN8f4K.js:7218:5175
+      _e index-C6eN8f4K.js:7218:6599
+      (anonymous) index-C6eN8f4K.js:7218:7953
+      Xe index-C6eN8f4K.js:4119:22071
+      i index-C6eN8f4K.js:7:50026
+      (anonymous) (the browser itself, no file)
+      (anonymous) (the browser itself, no file)
+      (root) (the browser itself, no file)

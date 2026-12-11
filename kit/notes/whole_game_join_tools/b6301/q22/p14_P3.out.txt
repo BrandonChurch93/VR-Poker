@@ -1,0 +1,12 @@
+addr>press 68.91 s; press at 68912 ms on the page's clock (prof2 read 68912); lobby callback turns before the press 3221; samples 72937; profile 79172 ms
+the three longest lobby turns (ms of redraw callbacks' span; turn; start and end, ms before the press): 5243 ms, turn -3178, 66011>60768; 1 ms, turn -1547, 25824>25823; 1 ms, turn -2006, 33480>33480
+the three longest waits between the starts of lobby turns after the long one, ms: 7663 (turn -3176, 60619 ms before the press); 5297 (turn -3178, 66011 ms before the press); 95 (turn -3177, 60714 ms before the press); turns from the long one to the press: 3178
+THE LOBBY'S LONG TURN: 5243.2 ms; THE PAGE'S THREAD AT WORK 5250.1 ms, IDLE 0.0 ms
+   most own time, ms: getProgramParameter 4632.6; texSubImage2D 179.1; a index-C6eN8f4K.js:261:4077 35.9; shaderSource 25.4; oA index-C6eN8f4K.js:7000:65196 24.7; yie index-C6eN8f4K.js:317:346 24.7; (garbage collector) 15.3; hash 14.6; texSubImage3D 13.5; RegExp: ^\s*#define FLIP_SIDED\b 12.8; Sie index-C6eN8f4K.js:317:1460 12.8
+THE LOBBY STANDING, from the end of its long turn to the press: 60768.1 ms; THE PAGE'S THREAD AT WORK 1466.6 ms, IDLE 59301.2 ms
+   most own time, ms: (program) 914.3; (garbage collector) 136.4; decodeAudioData 100.5; requestAnimationFrame 77.7; Qe index-C6eN8f4K.js:1:51076 32.6; TA.set 25.8; c8e index-C6eN8f4K.js:7006:18596 22.7; Yde index-C6eN8f4K.js:6859:26290 17.2; (anonymous) index-C6eN8f4K.js:1:49828 17.0; tick 14.9
+draw calls counted by the reader from the page's start to the first callback after the press: 80 (80 in the second press)
+turns as draw calls/fences laid/ms on the page's thread/ms to the next turn: 1:80/0/119.8/122.5  2:81/1/5140.8/5162.4  3:0/0/7.6/12.5  4:0/0/0.1/3991.9  5:81/1/24.2/25.6  6:0/0/1.5/13.3  7:0/0/1.0/3567.8  8:81/1/20.7/23.0
+turn 1 began 0.01 s after the press; redraw callbacks between the press and turn 1: 0
+calls of 50 ms or over after the press: [('getProgramParameter', 4993.8, 2)]
+getProgramParameter on turns 1..4, ms/count: 1:4.2/4  2:4993.6/2  3:0.0/0  4:0.0/0
