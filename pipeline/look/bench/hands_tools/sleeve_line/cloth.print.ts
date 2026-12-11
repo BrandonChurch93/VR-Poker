@@ -18,22 +18,27 @@ import { SLEEVE, armAimDrawn, elbowFor } from "/home/user/workspace/VR-Poker/src
 import { tablePort } from "/home/user/workspace/VR-Poker/src/hands/table-port";
 
 const GROW = Number(process.argv[2]);
-if (!Number.isFinite(GROW) || GROW <= 0 || GROW > 0.2) throw new Error(`GROW in metres, over 0 and at most 0.2: ${process.argv[2]}`);
+if (!Number.isFinite(GROW) || GROW <= 0 || GROW > 0.3) throw new Error(`GROW in metres, over 0 and at most 0.3: ${process.argv[2]}`);
+// A second width, if given, is read in the same pass as SOLVED2 and DRAWN2 (added 12:53 MT after the ring read's reds).
+const GROW2 = process.argv[3] === undefined ? 0 : Number(process.argv[3]);
+if (!Number.isFinite(GROW2) || GROW2 < 0 || GROW2 > 0.3) throw new Error(`the second GROW in metres, at most 0.3: ${process.argv[3]}`);
+const GROW_OF: Record<string, number> = { SOLVED: GROW, DRAWN: GROW, DRAWN0: 0, SOLVED2: GROW2, DRAWN2: GROW2 };
 const SEEDS = [1987, 2, 5, 9];
 const TICKS = 9300;
 const SIDES: HandSide[] = ["left", "right"];
-const READS = ["SOLVED", "DRAWN", "DRAWN0"] as const;
+const READS: string[] = GROW2 > 0 ? ["SOLVED", "DRAWN", "DRAWN0", "SOLVED2", "DRAWN2"] : ["SOLVED", "DRAWN", "DRAWN0"];
 const mm = (v: number): string => (v * 1000).toFixed(2);
 type Run = { ticks: number; first: number; last: number; runs: number; longest: number; deep: number; deepTick: number; deepAlong: number; now: number; prev: number };
 const total: Record<string, { ticks: number; nights: number }> = {};
 const anyTicks: Record<string, number[]> = {};
-console.log(`CLOTH grown by ${mm(GROW)} mm (every thing's radius and top); nights ${SEEDS.join(", ")}; ${TICKS} ticks each`);
+console.log(`CLOTH grown by ${mm(GROW)} mm (every thing's radius and top)${GROW2 > 0 ? `, and as SOLVED2 and DRAWN2 by ${mm(GROW2)} mm` : ""}; nights ${SEEDS.join(", ")}; ${TICKS} ticks each`);
 for (const seed of SEEDS) {
   const night = startNight({ preset: "hand.whole", seed });
   const world = night.engine.world;
   const rows = new Map<string, Run>();
   const seen = new Set<string>();
-  const any: Record<string, number> = { SOLVED: 0, DRAWN: 0, DRAWN0: 0 };
+  const any: Record<string, number> = {};
+  for (const read of READS) any[read] = 0;
   let beforeLeast = Infinity;
   for (let t = 1; t <= TICKS; t++) {
     night.engine.step(1);
@@ -41,7 +46,7 @@ for (const seed of SEEDS) {
     for (const o of things) seen.add(o.id);
     const wristsBefore = night.wristsBefore();
     beforeLeast = Math.min(beforeLeast, wristsBefore.length);
-    const hit: Record<string, boolean> = { SOLVED: false, DRAWN: false, DRAWN0: false };
+    const hit: Record<string, boolean> = {};
     for (const side of SIDES) {
       const w = world.hands[side].wrist;
       const line = norm(sub(elbowFor(side, w).elbow, w.p as Vec3));
@@ -57,8 +62,8 @@ for (const seed of SEEDS) {
       }
       for (const o of things) {
         for (const read of READS) {
-          const grow = read === "DRAWN0" ? 0 : GROW;
-          const pts = read === "SOLVED" ? solved : drawn;
+          const grow = GROW_OF[read]!;
+          const pts = read.startsWith("SOLVED") ? solved : drawn;
           const top = o.p[1] + o.halfHeight + grow;
           const r2 = (o.radius + grow) * (o.radius + grow);
           let deep = 0; let at = 0;
@@ -84,7 +89,7 @@ for (const seed of SEEDS) {
     }
     for (const read of READS) if (hit[read]) any[read]!++;
   }
-  console.log(`CLOTH seed ${seed}: ${TICKS} ticks; ${seen.size} things read; the wrists before given: ${beforeLeast} at the least; ticks with any arm inside any thing: SOLVED ${any.SOLVED}, DRAWN ${any.DRAWN}, DRAWN0 ${any.DRAWN0}`);
+  console.log(`CLOTH seed ${seed}: ${TICKS} ticks; ${seen.size} things read; the wrists before given: ${beforeLeast} at the least; ticks with any arm inside any thing: ${READS.map((read) => `${read} ${any[read]}`).join(", ")}`);
   for (const read of READS) (anyTicks[read] ??= []).push(any[read]!);
   for (const [key, r] of [...rows.entries()].sort()) {
     console.log(`CLOTH seed ${seed} ${key}: ${r.ticks} ticks in ${r.runs} runs (ticks ${r.first} to ${r.last}, the longest run ${r.longest}); the most under the grown top ${mm(r.deep)} mm at tick ${r.deepTick}, ${mm(r.deepAlong)} mm from the wrist`);
