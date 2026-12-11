@@ -581,6 +581,10 @@ of theirs is of another kind. Alone in its run a must is not squeezed before or 
   nights the room is 331 to 378 ticks, MEASURED, because Sal's line holds end_hand.
 - Also read: the puppet's ticksOf is `Math.round(seconds * tickHz)`, tickHz 60 (system.ts 141 to 144); a mark's tick is
   `actionSince + Math.round(at * length)` (api.ts 141).
+- CORRECTED Dec 11, 2026 (B6130 (3); section 20): the table's line on "good night" above is WRONG in one point, and the slip is
+  mine. A waiting "look at his cards" cannot fall into good night's run: system.ts line 705 keeps what waits off every step
+  that brings a must. So good night is alone in its run, 120 ticks before the mend and after it, and nothing is pushed later
+  behind it. The line is left as it was written, with this beside it.
 ### 17.3 B6075 (7). A TENTH WAY, on paper only: the take written longer, both marks later in the same proportion. RECKONED; no build
 What I take the way to be, said before the numbers: the take is L ticks; the marks stay at 0.4 and 0.8 of it (actions.ts 341,
 342); the part keeps its three legs in the proportion it has now (touch 28, let go 56, rest 84 on 72), each leg n whole steps of
@@ -706,6 +710,96 @@ could close night 3's 20.8 mm along (RECKONED); the take's length alone closes n
 the three: the hand's shape at the keys (T1, mine, UNKNOWN by how much), where the keys ride on the hand (T2, the table's), or the
 row's own measure (T3, a bar; no bar moves; I do not ask for it). Nothing here is built; the reach stays NOT MET by name.
 
+
+## 20. B6130 (3). THE TWO FILES BEHIND THE FOLLOWER, by files alone (c2ad106d), no run
+Files read: src/scenes/sal/puppet/system.ts (lines 627, 669 to 681, 703 to 761, 871) and src/scenes/sal/puppet/respond.ts (every
+`must: true`, lines 36 to 104), with actions.ts for each action's kind. WHICH MAN EACH SERVES: all three. system.ts is
+makeManSystem, taken by Donnie's scene by name (src/scenes/donnie/index.ts 6 and 20) and by Vince's (STATED in 17.2, not
+re-read now); respond.ts answers for whichever man `me` is (system.ts 627). The dealer's answers are Sal's by
+config/showcase.json game.dealer.
+RED FIRST, MY SLIP: section 17.2 said a waiting "look at his cards" could fall into one run with "good night" and then begin 72
+ticks later. By the file it cannot. system.ts 705: `midGame = musts.length > 0 || s.queue.length > 0 || ...`; 706: what waits
+for his cards is made a must only `!midGame`. On the step that brings good night, musts.length is 1, so what waits stays waiting.
+- Every action a `must: true` of respond.ts can name, 26 in all, read for its kind in actions.ts: 24 are of kind game; two are
+  of kind react: "take the keys" (actions.ts 335, 336) and "good night" (618, 619). Both are the dealer's alone (respond.ts
+  104, 36). Donnie and Vince have no must of another kind: the mend's line changes no tick of theirs.
+- The mend's line changes a tick only where one step brings two or more musts and one of them is not of kind game. Alone in
+  its run a must has squeeze 1 (last / sum), before the mend and after it.
+| must not of kind game | can it stand in a run of two | before | now | what is behind it | pushed later, at the most |
+|---|---|---|---|---|---|
+| take the keys (Sal, as dealer) | yes: behind "pull in the pot", when pot_pushed and keys_lost come in one call and he is among the winners (respond.ts 95, 104) | 28 ticks | 72 ticks | nothing in the run: it is the last. The pull before it is 40 ticks as before | NOTHING pushed later. Its own end is 44 ticks later at the most |
+| good night (Sal, as dealer) | no, by files: night_ended is said alone by its own step (game.ts sayNightEnded, `next = null`), and what waits for his cards is held off that step (system.ts 705, 706) | 120 ticks | 120 ticks | nothing in the run | NOTHING, 0 ticks |
+- What comes AFTER either, on a later step, is not pushed later by the mend, by files: a new must while a react action runs is
+  not `inRow` (system.ts 749 asks kind game), so it starts at once and cuts it (753 to 755), as before the mend. A may also
+  starts over a react action (`free`, line 716, then 763 on), as before.
+- So what the mend changes behind the take is not WHEN a follower begins but WHAT it cuts: a must or a may that begins 29 to 72
+  ticks after the take's start cut nothing before (the take had ended at 28) and now cuts the take. By files the next must
+  of Sal's is "gather the cards" at hand_ended, 120 ticks after pot_pushed by the pace at the earliest: 4 ticks of room
+  behind the take's end at 116, RECKONED (17.2). MEASURED on the four nights: 331 to 378 ticks of room. Whether a may begins
+  over the take on other nights stays UNKNOWN BY NAME (B6058 (7)).
+- If a waiting look at his cards is still there when good night has begun (only if the night ends with no hand_ended and no
+  hand_started before it, which empty what waits by `cards: "none"`, system.ts 681; whether any night does: UNKNOWN), it falls
+  due on a later step as a run of its own and cuts good night at once, the same before the mend and after it.
+- LIMIT OF THIS PAGE, in my words: files alone, no run. I did not re-read game.ts for every call that can say two happenings at
+  once to the dealer; 17.2's reading (pot_pushed with keys_lost, game.ts 897, 905) stands as it was.
+
+## 21. B6130 (4). THE REACH: where the height comes from, by parts and by files. FILES AND KEPT NUMBERS ALONE, no print
+Why no print: every way I have of making one writes to disk (a scratch test file copied into tests/ and vitest's own cache), and
+the lead's leave was for a print that writes nothing. So this page stands on files and on the kept prints of section 19, and
+every part that a print would settle is marked RECKONED. Lines are of the rows' commit 6a6963ec (built/man.ts, built/keys.ts).
+
+BY FILES, the order on the keys' part (man.ts 2359 to 2388, mine):
+1. keysPlanAt (keys.ts 107 to 118) gives the hold's aim: the keys' place + KEYS_HOLD_OVER_M 8 mm (keys.ts 38, 66).
+2. serveRig.applyArm, then keysHandOver (keys.ts 187 to 248): the hand is levelled as far as the wrist's guard lets it
+   (levelHand, keys.ts 147; the guard, built/wrist.ts) and the arm's two bones are turned so the HOLD stands on the aim.
+   If the aim is further than the arm is long, the arm goes straight at it: `Math.min(a + b - 1e-4, ...)`, keys.ts 213.
+3. liftBlendClearance(servePlan.side) (call man.ts 2387; body 570 to 634) turns the whole arm about the shoulder, up to 5
+   rounds, until every probe and every tip is over the felt by the margin. Probes: the hold and the hand's and fingers' bones
+   (man.ts 488 to 491). Tips: a point 35 mm along each last finger bone (man.ts 492, 614). The margin here is 2 mm: line 600
+   gives `0.002 + 0.03 * max(stackW, restRightWeight)` and the call at 2387 passes neither, so both are 0.
+   (Section 5 wrote "0.002 + 0.03 * weight" without saying the weight is 0 at this call. It is 2 mm, not 32.)
+
+THE HEIGHT BY PARTS (mm; hold over the keys' place at age 28; nights 3, 7, 11 unmended join, 11 mended join, 12):
+| part | 3 | 7 | 11 u | 11 m | 12 | label | file and owner |
+|---|---|---|---|---|---|---|---|
+| A. the part's own ask over the keys | 8.0 | 8.0 | 8.0 | 8.0 | 8.0 | by file | keys.ts 38, mine |
+| B. the lift over that | 29.2 | 29.3 | 38.0 | 32.9 | 28.2 | MEASURED as the height less 8; that step 3 above makes it is RECKONED | man.ts 2387 and 570 to 634, mine |
+| A + B = the height | 37.2 | 37.3 | 46.0 | 40.9 | 36.2 | MEASURED (section 19) | |
+The lift's size, by what the file asks: the lowest tip or probe stands 2 mm over the felt, and the keys' place is 4 mm over it
+(744 and 740; the table's). So the hold stands over the lowest tip by the height + 2:
+| the hold over the hand's lowest tip | 39.2 | 39.3 | 48.0 | 42.9 | 38.2 | RECKONED | |
+|---|---|---|---|---|---|---|---|
+| B1. hold over the lowest bone's joint (little_3_R) | 12.4 | 11.1 | 14.0 | 12.1 | 10.4 | MEASURED (hold over felt less bone over felt) | the hand's pose after levelHand and the guard: keys.ts 147, built/wrist.ts, mine |
+| B2. that joint over the lowest tip | 26.8 | 28.2 | 34.0 | 30.8 | 27.8 | RECKONED (bone over felt less 2), of the tip's 35 mm | the last finger bones' droop at the touch: which file writes the fingers' curl under "take the keys" is UNKNOWN, not read (candidates: the clip's hand pose, built/handsteps.ts mine, or the puppet's pose.ts); the 35 mm is man.ts 614, mine |
+| the lowest drawn skin over the felt | 7.6 | 9.0 | 13.1 | 11.0 | 8.7 | MEASURED | |
+| so the 35 mm tip reaches lower than the drawn skin by | 5.6 | 7.0 | 11.1 | 9.0 | 6.7 | RECKONED | man.ts 614, mine |
+Which finger's tip is the lowest is UNKNOWN (the kept print names the lowest bone, not the lowest tip). If it is the little
+finger's, its last bone points 50 to 76 degrees under level at the touch (asin of B2 / 35), RECKONED.
+
+WHAT BY FILES could lessen the lift, each with its file and owner (none built, none proposed for laying):
+- the tip's length, 35 mm, down to the drawn finger's end: 5.6 to 11.1 mm, RECKONED. man.ts 614, mine. It serves every call
+  of the lift, both hands, all his actions: a change there is wide.
+- the fingers flatter at the touch: up to B2 in kind; by how much UNKNOWN. File UNKNOWN as said above.
+- the wrist's guard letting the hand lie more level: UNKNOWN by how much. built/wrist.ts, mine; the row's bar (e) stands on it.
+- the margin: 2 mm at the most. man.ts 600, mine.
+- where the keys ride on the hand: the table's keysend.ts; lines not read; it waits for the lead's word (B6130 (5)).
+- For the row's 30 mm with the flat distance closed the lift must fall by 7.2, 7.3, 16.0 (10.9 mended), 6.2 mm (section 19).
+
+NIGHT 3, 20.8 mm SHORT ALONG AT FULL STRETCH: what by files could bring the keys inside the arm's reach
+MEASURED: stretch 544.9 of 545.0 mm, which is keys.ts 213's `a + b - 1e-4` to the tenth of a millimetre: the aim is beyond the
+arm, and the hold stops short on the line to it. The shoulder is 616.0 mm from the keys, flat; 505 mm on the other nights. Its
+place at age 28 is (-356.2, 954.6, -572.6) against (-306.6, 940.9, -471.4) on night 7: 101 mm further back, 50 mm further out.
+| what | file and lines | owner | by how much |
+|---|---|---|---|
+| more lean for the keys | keys.ts 49 (25 deg at the most) and 115; serve.ts 214 (27 deg, the rig's own most), applied at man.ts 2002 | mine; serve.ts read and proposed on only (B6021); "the lean's change is not built" (B5845) | UNKNOWN in degrees; it must bring the shoulder 21 mm or more nearer |
+| the trunk's turn toward the keys | man.ts 1986: takeYaw is given for the take-off's plan alone; 2342, 2353: the chest turns by his look's shoulders' yaw + takeYaw | mine (man.ts); the look's yaw comes from the face's sum, not mine | UNKNOWN. Whether night 3's 101 mm is his shoulders turned with his look is UNKNOWN: the kept print holds no yaw |
+| the pose he is in when the take begins | the puppet's clip under the take and what he did before it: at age 0 on night 3 the shoulder is 866 mm off, 817 on nights 7 and 12 | src/scenes/sal/puppet/, not changed on my branch of record | UNKNOWN |
+| the keys' kept place nearer him | the table's; keysend.ts; lines not read | the table's owner; waits for the lead's word | 20.8 mm or more along, RECKONED |
+| a later touch | keys.ts 28 (mine) with the grab mark, actions.ts 341 (the mark stays, B6017) | mine and the puppet's | row (a) lets the touch stand at age 32 at the latest: the shoulder is then 7 mm nearer (616.0 to 609), not enough, RECKONED |
+| the arm's length, 295 + 250 mm | the body's bones | not mine to change; not proposed | - |
+The first three are the ones in my own files or in what my part reads; which of them is the cause of night 3's 111 mm is
+UNKNOWN from files and kept numbers. One print would say it: the chest's yaw, the lean in degrees and the rest shoulder at ages
+0 and 28 on nights 3 and 7. I make it only with the lead's word, since it writes a scratch test file and vitest's cache.
 
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
