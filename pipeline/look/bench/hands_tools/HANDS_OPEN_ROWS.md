@@ -392,3 +392,14 @@ measured again for this page.
 - Hem (H1n) and (H3n) (red, unchanged, no number read again): the four middle stretches face the eye by 0.70 to
   0.97 along their whole length and are recorded at last 3 px 0.673 to 0.782 and rim 1.152 to 1.218, outside both
   bars. The cuff's turn to its side is not the cause of either.
+
+## Added 19:24 MT (no row above is taken away)
+
+- The row as the median along a stretch (red, no bar), with the smear out (THREAD_OWN_LINE_READ.md in
+  thread_read/; the rows read along the line the page's geometry gives them, middles, frame 400): ours' top reads
+  1.19 to 1.33 of the cuff's luma against the copies' 1.00 to 1.11 at their tops; red less blue +18 to +25 against
+  +29 to +66, and less the cloth's over the cuff's luma 0.76 to 0.93 against 0.78 to 0.94. The weak red was the
+  smear and the dimmer picture; the pale top is new by number.
+- The dark beside the rows (red, no bar), with the smear out: ours' lesser side 0.81 to 0.92 against 0.69 to 0.79 on
+  seven of the copies' eight rows. At the 6:08 PM page's depth 1.20 it reads 0.71 to 0.86 on the own line and the
+  top 1.27 to 1.41. No build.
