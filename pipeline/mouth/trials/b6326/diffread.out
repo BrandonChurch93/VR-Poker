@@ -1,0 +1,85 @@
+10:34 AM before the read R (no draw): root 764 MB, shm 2527 MB
+rough_tip | close | weight 0 | differ 14 | pass the rule 0 | differ and do not pass 14 | pass and do not differ 0 | differ inside the crop 14 | moved toward green 14 | greatest change of a channel among those that do not pass 60
+    x 434 y 512 | plain (226, 125, 93) least -101 | painted (203, 174, 88) least -29 | in the crop True | from the row's px at weight 1: 12 px
+    x 491 y 517 | plain (226, 120, 90) least -106 | painted (203, 173, 86) least -30 | in the crop True | from the row's px at weight 1: 9 px
+    x 473 y 518 | plain (224, 118, 88) least -106 | painted (201, 172, 84) least -29 | in the crop True | from the row's px at weight 1: 13 px
+    x 479 y 518 | plain (226, 120, 90) least -106 | painted (203, 173, 86) least -30 | in the crop True | from the row's px at weight 1: 11 px
+    x 500 y 518 | plain (219, 110, 81) least -109 | painted (197, 170, 79) least -27 | in the crop True | from the row's px at weight 1: 9 px
+    x 504 y 519 | plain (220, 111, 82) least -109 | painted (197, 170, 80) least -27 | in the crop True | from the row's px at weight 1: 10 px
+    x 510 y 519 | plain (224, 118, 87) least -106 | painted (201, 172, 84) least -29 | in the crop True | from the row's px at weight 1: 10 px
+    x 518 y 521 | plain (229, 124, 93) least -105 | painted (206, 174, 89) least -32 | in the crop True | from the row's px at weight 1: 11 px
+    x 526 y 522 | plain (238, 139, 106) least -99 | painted (217, 179, 99) least -38 | in the crop True | from the row's px at weight 1: 12 px
+    x 534 y 523 | plain (237, 139, 106) least -98 | painted (215, 179, 99) least -36 | in the crop True | from the row's px at weight 1: 13 px
+    x 584 y 529 | plain (249, 157, 125) least -92 | painted (230, 185, 115) least -45 | in the crop True | from the row's px at weight 1: 10 px
+    x 595 y 530 | plain (249, 157, 124) least -92 | painted (230, 185, 115) least -45 | in the crop True | from the row's px at weight 1: 11 px
+    x 620 y 536 | plain (246, 154, 118) least -92 | painted (226, 184, 110) least -42 | in the crop True | from the row's px at weight 1: 17 px
+    x 624 y 536 | plain (246, 155, 119) least -91 | painted (227, 184, 111) least -43 | in the crop True | from the row's px at weight 1: 17 px
+rough_tip | close | weight 0.5 | differ 236 | pass the rule 158 | differ and do not pass 78 | pass and do not differ 0 | differ inside the crop 236 | moved toward green 236 | greatest change of a channel among those that do not pass 59
+rough_tip | close | weight 1 | differ 2601 | pass the rule 2453 | differ and do not pass 148 | pass and do not differ 0 | differ inside the crop 2601 | moved toward green 2601 | greatest change of a channel among those that do not pass 66
+rough_tip | seat | weight 0 | differ 7 | pass the rule 0 | differ and do not pass 7 | pass and do not differ 0 | differ inside the crop 5 | moved toward green 7 | greatest change of a channel among those that do not pass 86
+    x 522 y 535 | plain (225, 124, 92) least -101 | painted (202, 174, 87) least -28 | in the crop True | from the row's px at weight 1: 3 px
+    x 523 y 535 | plain (225, 122, 90) least -103 | painted (202, 173, 86) least -29 | in the crop True | from the row's px at weight 1: 2 px
+    x 529 y 536 | plain (225, 119, 88) least -106 | painted (202, 172, 85) least -30 | in the crop True | from the row's px at weight 1: 3 px
+    x 537 y 537 | plain (233, 134, 101) least -99 | painted (212, 177, 95) least -35 | in the crop True | from the row's px at weight 1: 3 px
+    x 557 y 539 | plain (245, 155, 119) least -90 | painted (225, 185, 111) least -40 | in the crop True | from the row's px at weight 1: 4 px
+    x 539 y 545 | plain (163, 75, 51) least -88 | painted (149, 161, 54) least 12 | in the crop False | from the row's px at weight 1: 10 px
+    x 539 y 547 | plain (187, 123, 88) least -64 | painted (156, 163, 59) least 7 | in the crop False | from the row's px at weight 1: 12 px
+rough_tip | seat | weight 0.5 | differ 14 | pass the rule 5 | differ and do not pass 9 | pass and do not differ 0 | differ inside the crop 13 | moved toward green 14 | greatest change of a channel among those that do not pass 84
+rough_tip | seat | weight 1 | differ 101 | pass the rule 68 | differ and do not pass 33 | pass and do not differ 0 | differ inside the crop 100 | moved toward green 101 | greatest change of a channel among those that do not pass 71
+rough_make | close | weight 0 | differ 14 | pass the rule 0 | differ and do not pass 14 | pass and do not differ 0 | differ inside the crop 14 | moved toward green 14 | greatest change of a channel among those that do not pass 60
+    x 434 y 512 | plain (226, 125, 93) least -101 | painted (203, 174, 88) least -29 | in the crop True | from the row's px at weight 1: 12 px
+    x 491 y 517 | plain (226, 120, 90) least -106 | painted (203, 173, 86) least -30 | in the crop True | from the row's px at weight 1: 9 px
+    x 473 y 518 | plain (224, 118, 88) least -106 | painted (201, 172, 84) least -29 | in the crop True | from the row's px at weight 1: 13 px
+    x 479 y 518 | plain (226, 120, 90) least -106 | painted (203, 173, 86) least -30 | in the crop True | from the row's px at weight 1: 11 px
+    x 500 y 518 | plain (219, 110, 81) least -109 | painted (197, 170, 79) least -27 | in the crop True | from the row's px at weight 1: 9 px
+    x 504 y 519 | plain (220, 111, 82) least -109 | painted (197, 170, 80) least -27 | in the crop True | from the row's px at weight 1: 10 px
+    x 510 y 519 | plain (224, 118, 87) least -106 | painted (201, 172, 84) least -29 | in the crop True | from the row's px at weight 1: 10 px
+    x 518 y 521 | plain (229, 124, 93) least -105 | painted (206, 174, 89) least -32 | in the crop True | from the row's px at weight 1: 11 px
+    x 526 y 522 | plain (238, 139, 106) least -99 | painted (217, 179, 99) least -38 | in the crop True | from the row's px at weight 1: 12 px
+    x 534 y 523 | plain (237, 139, 106) least -98 | painted (215, 179, 99) least -36 | in the crop True | from the row's px at weight 1: 13 px
+    x 584 y 529 | plain (249, 157, 125) least -92 | painted (230, 185, 115) least -45 | in the crop True | from the row's px at weight 1: 10 px
+    x 595 y 530 | plain (249, 157, 124) least -92 | painted (230, 185, 115) least -45 | in the crop True | from the row's px at weight 1: 11 px
+    x 620 y 536 | plain (246, 154, 118) least -92 | painted (226, 184, 110) least -42 | in the crop True | from the row's px at weight 1: 17 px
+    x 624 y 536 | plain (246, 155, 119) least -91 | painted (227, 184, 111) least -43 | in the crop True | from the row's px at weight 1: 17 px
+rough_make | close | weight 0.5 | differ 483 | pass the rule 368 | differ and do not pass 115 | pass and do not differ 0 | differ inside the crop 483 | moved toward green 483 | greatest change of a channel among those that do not pass 58
+rough_make | close | weight 1 | differ 3250 | pass the rule 3093 | differ and do not pass 157 | pass and do not differ 0 | differ inside the crop 3250 | moved toward green 3250 | greatest change of a channel among those that do not pass 68
+rough_make | seat | weight 0 | differ 7 | pass the rule 0 | differ and do not pass 7 | pass and do not differ 0 | differ inside the crop 5 | moved toward green 7 | greatest change of a channel among those that do not pass 86
+    x 522 y 535 | plain (225, 124, 92) least -101 | painted (202, 174, 87) least -28 | in the crop True | from the row's px at weight 1: 3 px
+    x 523 y 535 | plain (225, 122, 90) least -103 | painted (202, 173, 86) least -29 | in the crop True | from the row's px at weight 1: 2 px
+    x 529 y 536 | plain (225, 119, 88) least -106 | painted (202, 172, 85) least -30 | in the crop True | from the row's px at weight 1: 3 px
+    x 537 y 537 | plain (233, 134, 101) least -99 | painted (212, 177, 95) least -35 | in the crop True | from the row's px at weight 1: 3 px
+    x 557 y 539 | plain (245, 155, 119) least -90 | painted (225, 185, 111) least -40 | in the crop True | from the row's px at weight 1: 4 px
+    x 539 y 545 | plain (163, 75, 51) least -88 | painted (149, 161, 54) least 12 | in the crop False | from the row's px at weight 1: 10 px
+    x 539 y 547 | plain (187, 123, 88) least -64 | painted (156, 163, 59) least 7 | in the crop False | from the row's px at weight 1: 12 px
+rough_make | seat | weight 0.5 | differ 26 | pass the rule 10 | differ and do not pass 16 | pass and do not differ 0 | differ inside the crop 25 | moved toward green 26 | greatest change of a channel among those that do not pass 84
+rough_make | seat | weight 1 | differ 119 | pass the rule 87 | differ and do not pass 32 | pass and do not differ 0 | differ inside the crop 117 | moved toward green 119 | greatest change of a channel among those that do not pass 83
+film_tip | close | weight 0 | differ 6 | pass the rule 0 | differ and do not pass 6 | pass and do not differ 0 | differ inside the crop 6 | moved toward green 6 | greatest change of a channel among those that do not pass 25
+    x 467 y 508 | plain (99, 48, 33) least -51 | painted (82, 73, 16) least -9 | in the crop True | from the row's px at weight 1: 0 px
+    x 434 y 510 | plain (248, 153, 117) least -95 | painted (243, 163, 116) least -80 | in the crop True | from the row's px at weight 1: 5 px
+    x 437 y 510 | plain (247, 152, 116) least -95 | painted (242, 162, 114) least -80 | in the crop True | from the row's px at weight 1: 5 px
+    x 439 y 511 | plain (247, 151, 115) least -96 | painted (242, 162, 114) least -80 | in the crop True | from the row's px at weight 1: 5 px
+    x 569 y 521 | plain (217, 111, 87) least -106 | painted (210, 130, 85) least -80 | in the crop True | from the row's px at weight 1: 3 px
+    x 565 y 522 | plain (235, 140, 111) least -95 | painted (229, 153, 109) least -76 | in the crop True | from the row's px at weight 1: 5 px
+film_tip | close | weight 0.5 | differ 1343 | pass the rule 932 | differ and do not pass 411 | pass and do not differ 0 | differ inside the crop 1343 | moved toward green 1343 | greatest change of a channel among those that do not pass 69
+film_tip | close | weight 1 | differ 3238 | pass the rule 2807 | differ and do not pass 431 | pass and do not differ 0 | differ inside the crop 3238 | moved toward green 3238 | greatest change of a channel among those that do not pass 76
+film_tip | seat | weight 0 | differ 16 | pass the rule 0 | differ and do not pass 16 | pass and do not differ 0 | differ inside the crop 13 | moved toward green 16 | greatest change of a channel among those that do not pass 31
+    x 517 y 534 | plain (247, 157, 123) least -90 | painted (242, 166, 121) least -76 | in the crop True | from the row's px at weight 1: 4 px
+    x 518 y 534 | plain (245, 156, 122) least -89 | painted (236, 173, 117) least -63 | in the crop True | from the row's px at weight 1: 3 px
+    x 519 y 534 | plain (241, 152, 117) least -89 | painted (230, 170, 112) least -60 | in the crop True | from the row's px at weight 1: 2 px
+    x 520 y 534 | plain (241, 152, 118) least -89 | painted (231, 170, 113) least -61 | in the crop True | from the row's px at weight 1: 1 px
+    x 521 y 534 | plain (237, 146, 111) least -91 | painted (225, 166, 106) least -59 | in the crop True | from the row's px at weight 1: 1 px
+    x 522 y 534 | plain (226, 130, 97) least -96 | painted (218, 144, 94) least -74 | in the crop True | from the row's px at weight 1: 1 px
+    x 523 y 535 | plain (246, 155, 120) least -91 | painted (241, 164, 118) least -77 | in the crop True | from the row's px at weight 1: 2 px
+    x 524 y 535 | plain (243, 151, 116) least -92 | painted (237, 160, 114) least -77 | in the crop True | from the row's px at weight 1: 1 px
+    x 549 y 537 | plain (218, 112, 83) least -106 | painted (212, 132, 81) least -80 | in the crop True | from the row's px at weight 1: 1 px
+    x 557 y 538 | plain (228, 131, 97) least -97 | painted (222, 146, 96) least -76 | in the crop True | from the row's px at weight 1: 1 px
+    x 555 y 539 | plain (230, 125, 92) least -105 | painted (224, 141, 90) least -83 | in the crop True | from the row's px at weight 1: 2 px
+    x 561 y 539 | plain (231, 135, 102) least -96 | painted (220, 161, 99) least -59 | in the crop True | from the row's px at weight 1: 2 px
+    x 562 y 539 | plain (233, 144, 110) least -89 | painted (222, 165, 106) least -57 | in the crop True | from the row's px at weight 1: 2 px
+    x 524 y 542 | plain (172, 80, 54) least -92 | painted (168, 110, 54) least -58 | in the crop False | from the row's px at weight 1: 8 px
+    x 528 y 543 | plain (165, 77, 52) least -88 | painted (162, 108, 53) least -54 | in the crop False | from the row's px at weight 1: 9 px
+    x 552 y 547 | plain (166, 77, 54) least -89 | painted (162, 108, 54) least -54 | in the crop False | from the row's px at weight 1: 10 px
+film_tip | seat | weight 0.5 | differ 66 | pass the rule 31 | differ and do not pass 35 | pass and do not differ 0 | differ inside the crop 63 | moved toward green 66 | greatest change of a channel among those that do not pass 65
+film_tip | seat | weight 1 | differ 120 | pass the rule 83 | differ and do not pass 37 | pass and do not differ 0 | differ inside the crop 118 | moved toward green 120 | greatest change of a channel among those that do not pass 69
+the px that differ at weight 0, all 6 cells: 64
+exit 0
