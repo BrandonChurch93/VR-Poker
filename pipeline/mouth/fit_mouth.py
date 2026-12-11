@@ -1531,6 +1531,21 @@ def main():
         wr = np.where((pp == 5) & np.isin(ring, cb.get("rings", [1])), cb_weight(pturn), 0.0)
         pc[:n_new] += (tgt - pc[:n_new]) * wr[:, None]
         report["cornerBand"].update({"colourTimes": g_, "rings": [int(x) for x in cb.get("rings", [1])], "theBandsColour": [round(float(x), 4) for x in tgt], "loopCopiesLifted": int((cb_wl > 0).sum()), "ringPointsLifted": int((wr > 0).sum())})
+    # wallColourTimes (Dec 10, 2026, B6009 (5); off unless a fit names it for the tier, and a fit without it is left byte for
+    # byte as it was): {tier: [{rings, turnFrom, turnTo, times}]}. The hollow's own points of the named rings between the two
+    # turns take their colour times `times`, after every other colour step and before the cut at 1. No point moves, no triangle
+    # changes. A trial on the rough hold's pit at the corner of his mouth: the wall's first px inside the lip's edge draw under
+    # Lum 40 there (tests/world.donnie.mouthpage.test.ts, (13)).
+    wct = fit.get("wallColourTimes"); wct = wct.get(a.tier) if isinstance(wct, dict) else None
+    if wct:
+        said_c = []
+        for w_ in wct:
+            sel = np.nonzero((pp == 5) & np.isin(ring, w_["rings"]) & (pturn >= float(w_["turnFrom"]) - 1e-6) & (pturn <= float(w_["turnTo"]) + 1e-6))[0]
+            before = [[round(float(x), 4) for x in pc[r]] for r in sel]
+            pc[sel] *= float(w_["times"])
+            said_c.append({"rings": list(w_["rings"]), "turnFrom": w_["turnFrom"], "turnTo": w_["turnTo"], "times": float(w_["times"]), "points": [int(n_old + r) for r in sel],
+                           "colourBefore": before, "colourAfter": [[round(float(x), 4) for x in pc[r]] for r in sel]})
+        report["wallColourTimes"] = said_c
     pc = np.clip(pc, 0.0, 1.0)
     report["colourOverOne"] = int((pc > 1.0).any(1).sum())
     new_attrs = {}

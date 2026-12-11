@@ -343,6 +343,17 @@
    }
   ]
  },
+ "wallColourTimes": {
+  "rough": [
+   {
+    "rings": [2],
+    "turnFrom": 0.49,
+    "turnTo": 0.51,
+    "times": 2.1
+   }
+  ]
+ },
+ "wallColourTimesNote": "B6009 (5), Dec 10, 2026, a TRIAL on scratch (wk1), not placed: on rough the hollow's ring 2 at turn 0.50 (one point, 6728 of the head's draw) takes its colour times 2.1. At the hold from the seat the 19 px of the wall's first 4 px inside the lip's edge at the picture's left corner drew Lum 31.5 to 31.8 (the page's pit row counts px of the piece under Lum 40 there: 18). Reckoned by files before the make: those px at Lum 42.2 to 45.1. Rough alone: film names no wallColourTimes and its file is byte for byte as it was.",
  "wallsInNote": "B3788 (1), B3859 (2), Dec 8, 2026: on rough the hollow's ring 1 at the bottom (turns 0.714 and 0.786, two points) stood up to 0.84 mm before the skin of his chin in the far frame (triangle 11741 of the head's draw at tick 100 of E3.04, and 11739 beside it at tick 40): dots under his lower lip. The two points go 2.5 mm toward the hollow's middle at rest. MEASURED by tests/world.donnie.fardots.test.ts on ea4567a4 with this head as a trial: no dot at the chin at ticks 40, 71 and 100; 4.0 mm reads the same. Rough alone: film names no wallsIn and its file is byte for byte as it was.",
  "edgeBack": {
   "film": [
