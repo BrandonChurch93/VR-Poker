@@ -1240,3 +1240,31 @@ THE LIST BY FILE (the tip 0743e0b4; sizes worked from the files' own numbers, 4 
      0.01 MB by the file's numbers.
   NOT ON THE LIST BECAUSE NOT READ: which pictures the 6 + 5 + 4 texSubImage2D calls carry beyond items 1 and 2, and their MB.
 WHAT WOULD MAKE THE LIST MEASURED (lines named, not run, not begun): a9 handing back the width, height and turn it already notes for each upload.
+
+==== B6560 (2): ONE SECOND PRESS ON THE TIP WITH THE PAGE'S OWN CPU PROFILER. WORDS AND FORECAST BEFORE THE RUN, written 3:39:40 PM MT Dec 11 (clock read in its own step) ====
+B6560, STATED by the lead: the first press's miss taken; no press spent on why the trace did not answer. YES to one second press; if the profile does not
+  come back, mail at once and begin no third. No press if root stands under 1,720 MB. Root now 1,786 MB.
+THE LINES (committed with these words, under kit/notes/whole_game_join_tools/b6301/):
+  a9.mjs        unchanged (sha256 a62c09187c7ffa46...).
+  prof_hook.mjs unchanged (4 lines: the browser a9 starts is given --remote-debugging-port=9333).
+  prof2.mjs     beside it, through that port, on the page's own session: Profiler.enable, Profiler.setSamplingInterval 1000 us (1 ms, no finer),
+                Profiler.start when the page is found, with performance.now() read just before and just after (to set the profile's clock beside the
+                page's); one small evaluate a second (turns since the press: A THING BESIDE THE PRESS, said); Profiler.stop when turn 7 has begun; the
+                profile written to /dev/shm/b6547/profile_P2.json, not to root.
+  seq21.sh.txt  the run: the tip built plain, one browser, the tip's standing dist back after.
+SAID BEFORE: the profiler runs from when the page is found, so it lies on the load and the lobby too. "File and line" is the built file's line and
+  column (dist holds no source map) with the built name; where the name is the drawing library's own, its source line is given by reading the library.
+THE LIMIT, IN THE SAME BREATH: this does not read the drawer's process. A stand with the page's thread idle is named not the page's own work, and no more.
+WHAT WILL BE READ, BY SCRIPT: for the stand of turn 2 and the stand of turn 4 (the first and the second long stand after turn 1, wherever each lies in
+  this press), the ms at work and the ms idle on the page's thread; the ten functions with the most own time in each; the chain of calls into
+  getProgramParameter on turn 2. The stand from the press to turn 1 is printed too, from the same profile, not asked.
+FORECAST:
+  S1  The profile comes back whole. Trust 8 in 10.
+  S2  The press's own numbers stay inside the twelve presses' spans with 10 in 100 added (turn 1 at 7.2 to 10.3 s; first stand 4.6 to 6.3 s; second 3.8
+      to 4.7 s). Trust 7 in 10.
+  S3  THE STAND OF TURN 2. If it lies inside turn 2 (4 of the 7 tip presses so far): the page's thread is AT WORK for over 4.5 s of it, nearly all of
+      that inside the browser's own getProgramParameter (a call that waits), idle under 200 ms. If it lies between turns: IDLE for over 4 s of it, at
+      work under 500 ms. Which of the two this press gives: 5 in 10 each.
+  S4  THE STAND OF TURN 4 (about 4 s): the page's thread IDLE for over 3 s of it, at work under 500 ms. Trust 6 in 10.
+  S5  The chain into getProgramParameter: a9's own wrapper; the drawing library's maker of a program's uniforms, called when the program is first used,
+      from the library's draw of the words batch's mesh; the page's own line is the one that asks the frame drawn. Trust 7 in 10.
