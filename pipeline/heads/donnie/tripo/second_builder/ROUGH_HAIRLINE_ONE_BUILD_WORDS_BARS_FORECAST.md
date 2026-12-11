@@ -1018,3 +1018,4 @@ a9462bf3b before it ran).
   skin beside the opening (B2488 (3)): 2 red by value; open mouth on the page, no black piece beside the opening and no skin-coloured
   row from deep under: 3 passed, 1 red by value; open mouth on the page, no skin drawn inside the opening (B2686 (3)): 1 passed, 2 red.
 - The step `neck` of chain 8 is the step left out; what it is and what it leaves open: B6313_ASKS_ANSWERED_ON_PAPER_BY_FILE.md.
+| 1271, 8 points,stills,read (9:37 to 9:57 AM; a later line of the table CHAIN BY CHAIN) | 1,186 s (forecast about 1,180 s) | 139 | 137 | 86 | 18 by cut names (F3 forecast 18) | NECK STEP LEFT OUT; every step exit 0 |

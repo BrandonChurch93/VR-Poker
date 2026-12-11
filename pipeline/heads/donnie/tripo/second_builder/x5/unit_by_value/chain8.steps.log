@@ -1,0 +1,13 @@
+chain 8 steps points,stills,read film ecafd11e fitted 2da45963 rough a8b7eb27 fitted 1a3f4fea 16:37:32
+points exit 0: 5 of 5 exit 0 16:37:34
+jobs 15 16:37:34
+stills_by_jobs exit 0: 15 stills, j2 differs 0 16:52:57
+traces: 19 of 19 16:57:02
+corner_pit corner_pit_at_the_carried_hold_fitted.json exit 0 16:57:03
+corner_pit corner_pit_at_the_hold_fitted.json exit 0 16:57:05
+corner_pit corner_pit_at_the_pages_closed_smile_fitted_film_gl.json exit 0 16:57:05
+lip_edge_bow F1.32 exit 0 16:57:06
+lip_edge_bow carried hold exit 0 16:57:08
+lip_point_off_middle exit 0 16:57:09
+lining_px saw-tooth box exit 0 16:57:09
+chain 8 done 16:57:09
