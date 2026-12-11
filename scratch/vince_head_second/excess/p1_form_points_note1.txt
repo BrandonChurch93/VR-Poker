@@ -1,0 +1,38 @@
+p1_form_points_note1.txt -- dated note, written 2:09:33 AM MT, Friday December 11, by /root/vince_head_second, after reading
+not_met_table.p1_form_points.print.txt whole on screen in earlier commands (126 lines, 12,567 B; its 98 point lines read three
+to a row and summed by awk in a command before this one). It stands beside p1_make_paper.txt (not reworded) and closes the item
+of its part D "the points the form moves were not laid under the px". It rules nothing and names no make.
+
+READ (MEASURED; the placed film AS PLACED, nothing moved; the kept seat still of the laugh of drawB, 1280 x 720; my projection
+against the still's own row within 0.004 px; my 8 x 8 grid of 64 places a px; depth among head, balls and, second, the stick).
+ 1. The form found again reads as Dec 10's kept line, character for character: rounds 1, 71 places, 98 points, greatest drop
+    0.86 mm, greatest step 0.28 mm.
+ 2. The 98 are all fold points; the 27 over 0.5 mm over the rim are all among them. Drops: greatest 0.86 mm, least 0.024 mm.
+    0.86 mm is 0.40 px at this still's scale (0.460 px a mm); the drop's direction in the view: NOT READ.
+ 3. Triangles of the head holding a moved point: 192 of 50,600: 69 fold triangles holding a point over the rim, 123 other fold
+    triangles; none of another kind.
+ 4. Places whose nearest surface is a triangle holding a moved point, without | with the stick: 854 in 63 px (13.34 px in sum) |
+    785 in 58 px (12.27 px in sum); the greatest in one px 37 of 64 both ways. By kind: on the 69: 527 | 460; on the 123: 327 | 325.
+    The control read as before: 527 in 41 px | 460 in 36 px. Every px of the control holds a place of the moved; 22 px hold a
+    place of the moved and none of the control, both ways.
+ 5. The 98 points fall in 28 px. 71 fall in a px of the control; 21 in a px with a place of the moved but none of the control;
+    6 in a px with no such place (5946, 5961, 5987, 6368, 27262, 27830; their drops sum 0.629 mm of the 98's 20.654 mm).
+    5 points (6378, 6379, 6383, 6384, 27889; px 648,373 and 649,373) lie in px that hold places without the stick and none with it.
+    17 of the 98 have no rim edge over them.
+
+FORECAST AGAINST READ.
+ F1: HELD. F2: HELD. F3: HELD (527 in 41 | 460 in 36).
+ F4 (triangles 150 to 300; places 600 to 1,600 in 45 to 80 px, 9 to 25 px in sum; with the stick 5 to 20 % fewer): HELD
+    (192; 854 in 63 px, 13.34 px; 785 is 8.1 % fewer).
+ F5 (0 to 40 places on triangles that are not fold triangles): HELD (0).
+ F6 (50 to 98 of the 98 in a px of the control): HELD (71).
+ Sizes: print 8 to 16 kB: 12,567 B, held. Memory 350 to 900 MB: 401, held. Time 90 to 220 s: 126.4 s, held (the form's part
+ 46.9 s; the two counts 30.4 s and 31.6 s). Root 1,666 MB before and after by the print's own lines; nothing written but the print.
+
+WHAT IT SAYS AND DOES NOT. In this one still as placed, the surface that the form would move is nearest at 854 of the 64-places
+(13.34 px in sum, in 63 px), of which 527 (8.23 px, in 41 px) are the triangles that hold a point over the rim. It does NOT say
+how those px would read with the form laid: nothing was moved, no colour was read, and a drop of at most 0.40 px is under one px.
+Dec 10's sum by cells and a scale (STATED by way2_forecast.print): 7.6 px for the triangles holding a point over, and 3.6 px of
+cells whose kind changes with the form; tonight's 8.23 px is the first of those two by another measure; the second was not read
+again. P1 stays NOT MET by name on both tiers (film 27 of 134, rough 3 of 27, bar 0). No make is ruled (B6103 (4)).
+NOT READ: other poses; the close camera; the drawer's own 16 places; the rough; the body and the room.
