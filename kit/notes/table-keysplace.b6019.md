@@ -189,7 +189,8 @@ The point read clear by MY bar (3 mm), not by the search's. With room asked for,
 reads more than the room:
 - `standingFor` (the line "What lies flat does not bar a laid thing; with room asked for, a pile does"): with
   room over 0 every flat thing that stands as high as a pile (LET_GO.pileM) bars the place. The deck is such a
-  pile. So is a card lifted on its way.
+  pile and so is a card lifted on its way: STATED from the line and from what the probe shows barred; their
+  heights against pileM were not read.
 - `freeBesideStanding`: `lay = LAY_CLEAR_M + room`, 5 mm + 3 mm = 8 mm, is asked of every such thing.
 - The felt's edge: the farthest corner lies inside the felt by the room at the asked place, and by the room
   and LET_GO.edgeM (1 mm), 4 mm, at a place on a ring.
@@ -220,8 +221,9 @@ C. Room by kind, in the search. `freePlaceNear` takes a second room for money, 6
    `standingFor` and `freeBesideStanding` read a pile; 0 by default so every call of today answers as today.
    Touches: queries.ts, letgo.ts. Rows at risk: tests/table.steady-alloc (it counts what the search makes),
    tests/table.freeplace and tests/table.sameplace (they hold the search's answers to the last bit). What it
-   does not cure: the passing card still moves the answer; it then moves to a place 60 mm from money, and on
-   the paper's grid such a place lay up to 144.2 mm away.
+   does not cure: the passing card still moves the answer; it then moves to a place 60 mm from money. How
+   far from the point that place lies: NOT READ. (A line here first gave 144.2 mm for it. That number is the
+   paper's for another thing, how far the "nearest his money" rule moves through a night; it is struck.)
 D. Things on a way are not read for this call (a list of ids left out). Touches: queries.ts (one more
    argument) and keysend.ts. Rows at risk: as C, less. What it does not cure: a card that comes to rest there.
 E. The gathered cards go another way. Not the keys' rule; it touches the cards' ways and the dealer's hand,
