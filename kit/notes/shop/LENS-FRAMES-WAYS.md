@@ -6125,3 +6125,26 @@ Forecasts.
 - M3 (low trust): in at least 50 of the 100 the first tick a ball is inside is on or before the first tick the push's mark on the bottle is new.
 
 **What it can and cannot say.** The control holds the starts to bottle900's; it does not hold the ball measure, which is a copy of mine with no control of its own on this tree. The hand's way is the one f0aca6de leads with the bottle pushed; whether the source leads the hand another way past a bottle that stayed is not read. It reads to the tick before the hold tick alone. It is not a count on a tree holding both, and the forecast stays a forecast. The bar does not move on it. Nothing named, offered or laid. No mend is opened.
+
+## 134. As found: on f0aca6de's own way a ball of the hand is inside a bottle that stayed in 100 of 100 (1:39 PM MT)
+
+`npx tsx /tmp/fg/lv/cfg/through100.mts` on f0aca6de, checked out detached, once, 18 s, exit 0, nothing on the error stream, 104 lines, `git status --short` empty after it. Print: /tmp/fg/lv/through100.fo.txt. Words and forecasts were pushed first (9bdbfe19). All counts below are the script's own lines.
+
+**A miss in section 133, said first.** Its words give the tool as 98 lines; that is right. The body I first wrote said 99 and I set it right before the commit; no pushed line is wrong. Said so the count of lines is not taken from my head.
+
+MEASURED, of f0aca6de's 100 starts, against the bottle as it stood at the asking (radius 46.0 mm), from the asking to the tick before the hold tick:
+
+- The control: met in 100 of 100 (the bottle tipped on the tick before the hold tick, and first tipped on the tick bottle900's line says).
+- A ball of the hand's solid is inside the bottle's outline on some tick in 100 of 100; on no tick in 0. Inside on 27 to 40 ticks a start.
+- The first tick a ball is inside: tip 4 in 82, knuckle 3 in 18; 0.0 to 11.5 mm deep. Before the first tick the push's mark on the bottle is new in 39, on it in 61, after it in 0 (that tick less the mark's tick, -1 to 0).
+- The deepest on any tick: 11.5 to 16.3 mm; by the wrist's ball in 56, by knuckle 3 in 44. The depth stops at the ball's radius (tip 9.5, knuckle 11.5, palm 12.0, wrist 26.0 mm), so a knuckle's 11.5 mm is its stop and not a depth; the wrist's 16.3 mm is under its stop.
+
+Forecasts: M1 MET (100 of 100). M2 MET (100 of 100; forecast at least 90). M3 MET (100 of 100 on or before the mark's tick; forecast at least 50). None fell. STATED: M3 was set far too low; I had no ground for 50.
+
+**What this is.** By a copy of mine on f0aca6de's own way of the hand, a bottle that stayed where it stood would have a ball of the hand inside its outline in every one of the 100, for 27 or more ticks. With section 132 (road (b)'s line passes the bottle by on every tick the flat reaches it), the forecast for a tree holding both now leans on two reads by copy: the bottle is not pushed, and the hand goes through it. That is the found fault of d6e4e1a5 (the hand through the standing bottle, 93 of 93, section 126) forecast to stand on such a tree, in 100.
+
+**What this is not.** Not a count on a tree holding both; none is made. The ball measure has no control of its own on this tree. The hand's way is the one f0aca6de leads with the bottle pushed; whether the source leads another way past a bottle that stayed is not read. It reads to the tick before the hold tick alone.
+
+**Where this leaves the bottle, STATED from sections 96, 126, 132 and this one.** The quarters lie 111.0 mm and the flare 87.2 mm flat from the bottle's middle at the asking (section 96). No way of the hand that I hold, and not the push's one line, keeps both the bottle standing and the hand out of it. What is left is the place the thing is served to (the table's: landing.ts, bought.ts) or the grasp (the hands'). Neither is mine; I open nothing.
+
+The found faults stay found, not mended. The bar does not move. Nothing named, offered or laid. No mend is opened.
