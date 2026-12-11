@@ -1,0 +1,7 @@
+MEASURED the top up of 24 ticks, the step at each drawn step: 0, 4, 8, 13, 17, 21
+MEASURED plan.ts, the ended top up of 24 ticks read back at the start after it: "call": step 21; "ante": step 21
+MEASURED man.ts (rough), the ended top up of 24 ticks: "call": drawn sal.action.top-up-his-money.1 step 21, read back step 21; "ante": drawn sal.action.top-up-his-money.1 step 21, read back step 21
+MEASURED the puppet, a top up and a call asked on one step: "idle" since 0 given 16; "top up" since 68 given 24; "call" since 92 given 24; "idle" since 116 given 16
+ ✓  unit  tests/scene.sal.ended-pace.test.ts (5 tests) 677ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)

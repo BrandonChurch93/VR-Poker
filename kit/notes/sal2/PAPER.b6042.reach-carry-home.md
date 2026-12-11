@@ -15,6 +15,8 @@ Labels: MEASURED (I ran it; the command is given), RECKONED (arithmetic on measu
    (113.5, 105.0, 121.8, 216.5 mm), which way (d) was built for and did not mend. No further way passes a read tonight.
 5. THE ACTION'S LENGTH does not hold it: reach 9 steps + carry 7 steps = 64 ticks, 8 ticks left of 72. Inside ages 0 to 84 (the
    part's own end) it holds with a way home of 5 steps (39.2 to 45.9 mm even), and only with the carry in 7.
+   PUT RIGHT 11:17 PM MT (section 11): that puts the let go at age 64, 6 ticks after the release mark, and row (a) asks the let go
+   within 4 ticks of it. I had weighed only the row's first half. It fits by ticks and it breaks row (a) as the release mark stands.
 6. THE TOUCH'S 30 mm is height, and no way of timing changes it: the hand's lowest drawn point is 5.2 to 9.2 mm over the felt from
    age 24 to 60 and the hold stands about 33.6 mm above that point. 8 mm lower puts the skin at or in the felt.
 7. THE OTHER MEN'S MONEY (B6052 (4)), MEASURED: the piles are the pot by the table's own stamp, but they are NOT on their way. They
@@ -72,6 +74,8 @@ Ways for the hold (RECKONED on the straight chords; a drawn way is never shorter
 - Row (i) and the room over the money under A or C: UNKNOWN, not drawn. The touch's 30 mm: not changed by either.
 - The way I would take is still C, and it still waits on the first table's place (B6041 (5), B6045 (5)). With the reach in 9
   steps as well, C does not fit before age 84 (section 4); A does, with 3.8 to 8.2 mm of room under the bar.
+  PUT RIGHT 11:17 PM MT (section 11): C, D, E and F of f7cc25e0 let go at ages 64, 64, 68 and 72: 6, 6, 10 and 14 ticks after the
+  release mark at age 58. Each breaks row (a)'s second half as that mark stands. A (56) and B (60) hold it. I take back C as my word.
 
 ## 4. THE WAY HOME, and whether the action's length holds all three
 - MEASURED chords of the hold, age 56 to 84: 197.7, 195.9, 199.9, 229.4 mm. Largest whole steps now, hold / elbow / shoulder:
@@ -196,8 +200,12 @@ does not say the action's length. The cause below is BY FILES.
 - The puppet's other rows a change of the squeeze touches, by name (read by files, none run): tests/scene.sal.ended-pace.test.ts
   (row 1 pins the squeezed top up of 24 ticks at step 21); tests/men.squeeze.test.ts (B752: a push squeezed to 28 ticks, the
   table PUSH_LEAST_TICKS and pushVariantFor); tests/scene.sal.plainchange.test.ts (its header names a squeezed call).
-- The row I reckon would be seen red first under S1: tests/scene.sal.ended-pace.test.ts, row 1, because it reads the 24 ticks
-  themselves. RECKONED, not run. Under S2 with the pair alone excepted: none of the three by their words; UNKNOWN beyond them.
+- STRUCK 11:19 PM MT, wrong by the file: "The row I reckon would be seen red first under S1: tests/scene.sal.ended-pace.test.ts,
+  row 1, because it reads the 24 ticks themselves." Rows 1 to 4 of that file make their state by hand with 24 ticks written in
+  (GIVEN = 24) and row 5 compares the entry with whatever the puppet gave; tests/men.squeeze.test.ts gives its lengths by hand too.
+  None of the three reads the squeeze of system.ts, so by their words none turns red under S1 or S2 (section 13 has them read).
+  What I read by files as the row that would under S1: tests/men.test.ts, "every action of the game ends before the game asks the
+  same man for the next one" (line 434 on 6a6963ec). RECKONED, not run.
 - With nothing mended, the rows red first are mine: (f), (g) and (j) on night 11 in tests/scene.sal.keys-part.test.ts, as read.
 - My word, if asked: S2, in the puppet's owner's hands. The read I asked of myself is in 7.4; what is left is whether the game
   waits on the puppet.
@@ -243,6 +251,101 @@ before and after; ended 10:56:56 PM. Prints: prints/b6052/nextmust.join.seed11.t
 - (Closed in 7.4: Sal's next must on night 11; the lengths 40 and 28 with the built man seated.)
 - Whether B5845 (2) would let the lean be spread; I treat it as kept unbuilt.
 - What his next action's arm does in the 12 ticks after the action's end.
+
+## 11. ADDED 11:21 PM MT (B6058 (3)): THE GRAB MARK, every reader of it, and the reach in 9 with the mark moved. BY FILES; no run, no build
+All lines as on 6a6963ec unless said.
+### 11.1 What sets it
+- src/scenes/sal/puppet/actions.ts (the puppet's), lines 335 to 344, the action "take the keys": seconds fixed(1.2); two keys:
+  `{ at: 0.4, R: R("pot", 0.03), holdR: "keys", mark: "grab" }` and `{ at: 0.8, R: R("money", 0.05, 0.1), holdR: null, mark: "release" }`.
+- src/scenes/sal/puppet/api.ts, lines 137 to 143, marksOf: the mark's tick is `actionSince + Math.round(key.at * (actionUntil -
+  actionSince))`. For 72 ticks: grab at age 29 (28.8), release at age 58 (57.6). For the short 28: grab at age 11, release at 22.
+- So ONE number, the key's `at`, sets three things at once: the mark's tick, the tick the stand-in puppet's right hand is at the
+  pot (pose.ts line 308 on, toldAt reads the same keys), and the tick the puppet says he holds "keys" (pose.ts lines 369 to 384).
+### 11.2 Every reader
+| reader | file and lines | whose | what it does with the grab mark of the take |
+|---|---|---|---|
+| marksOf, actionMarks, marksNow | src/scenes/sal/puppet/api.ts 137 to 146 | the puppet's | makes the tick |
+| the puppet's pose and hold | src/scenes/sal/puppet/pose.ts 308, 369 to 384, 596; draw.ts 155; system.ts 428 to 434 | the puppet's | reads the key's `at`, not the mark: the stand-in's hand and its held thing move with it |
+| stepKeysTaken | src/scenes/table/keysend.ts 106 to 111 (119 to 124 on 7ed25e2f), called from src/scenes/table/index.ts 366 to 368 | the table's | begins the keys' way two ticks before the mark, so the world's keys first leave the middle on the mark's tick |
+| the sound | src/sound/system.ts 251 to 264 (soundsOfMarks) | the sound's | reads every man's marks; its table MARK_SOUNDS (246 to 248) has one row, "drum the rail" / "knock": no sound hangs on this mark today |
+| the deal's record | src/scenes/table/index.ts 218 to 221; src/capture/testing/drawwait.ts 75 | the table's; the capture's | read "card:" marks of the deal only: not this mark |
+| my part | src/scenes/sal/built/keys.ts 28 (KEYS_TICKS) and its header lines 3 to 17; keysMoveOf 81 to 101 | mine | does NOT read the mark: the ages 28 and 56 are written numbers, and the move's first tick is the action's or the table's stamp |
+| row (a) | tests/scene.sal.keys-part.test.ts 182 to 184, 272 to 273 | mine | the touch within 4 ticks of the grab mark; the let go within 4 ticks of the release mark |
+| K4 and its giver | tests/table.keysend.test.ts 173 to 176, 201 to 203, 211 to 218, 242 to 245 | the table's | makes a giver whose touch IS the grab mark and whose let go IS the release mark; K4: off the middle no later than the grab mark's tick |
+| the nights' record | tests/men.test.ts 204 | the puppet's | lists every mark of every started action; I found no line there that pins this one (not read to the end) |
+| other "grab" words | built seconds.json, glass.json, head.json, holds.measured.json ("grab": a clip's step of the glass); src/shop/* (a hand on a man) | others' | not this mark |
+- tests/sound.businessmark.test.ts line 104 gives a "grab" row of its own to the sound with a business action: not the take.
+- NOT READ: src/core/HANDOVER.md beyond the grep; tests that read marks through men.test.ts's record.
+### 11.3 The reach in 9 whole steps with the mark moved by the least (RECKONED on the measured chords of section 2)
+- The touch at age 36. Row (a) needs the grab mark at age 32 or later. It stands at 29. THE LEAST IS 3 TICKS: `at` from 0.4 to
+  between 0.4375 and 0.4514 (31.5 to 32.5 of 72; 4/9 = 0.4444 is age 32 exactly). The touch then stands 4 ticks after the mark.
+- What moves with it, by the readers above: the table's keys leave the middle 3 ticks later (the world's place at age 32, their
+  way begun at age 30); the stand-in's hand is at the pot 3 ticks later; K4's own giver touches at age 32. Drawn with my part the
+  keys stand till my touch at age 36 whatever the mark (onmove.ts: standing till his touch): 4 ticks after the world's keys have
+  left. That gap is 1 tick today (touch 28, mark 29, the other way round). UNKNOWN what the table's rows make of 4.
+- WHAT IT LEAVES, and here the paper's section 4 was wrong: row (a)'s second half holds the let go within 4 ticks of the release
+  mark, age 58. With the release mark where it is the let go stands at age 60 at the latest: the carry has 6 whole steps.
+  Even and straight: 60.5, 65.3, 65.6, 65.2 mm (nights 3, 7, 11, 12). OVER 60 mm on all four. So with the grab mark alone moved
+  the reach comes under and the carry goes red. By the read it is not a way.
+- With the release mark moved too, by the least, 2 ticks (age 58 to 60; `at` from 0.8 to between 0.8264 and 0.8403): let go at
+  age 64, carry in 7 steps 51.8, 55.9, 56.2, 55.9 mm; way home ages 64 to 84 in 5 steps 39.5, 39.2, 40.0, 45.9 mm. All under
+  60 mm, even and straight, RECKONED; the least room is 0.3 mm (the reach, night 11, 59.7 mm) and 3.8 mm (the carry).
+| part | ages | whole steps | nights 3, 7, 11, 12, mm a step, even and straight | marks |
+|---|---|---|---|---|
+| reach | 0 to 36 | 9 | 57.2, 35.6, 59.7, 54.3 | grab 29 to 32 (+3) |
+| carry | 36 to 64 | 7 | 51.8, 55.9, 56.2, 55.9 | release 58 to 60 (+2) |
+| way home | 64 to 84 | 5 | 39.5, 39.2, 40.0, 45.9 | none; at rest 12 ticks after the action's end, as now |
+- WHAT IT DOES NOT GIVE: the shoulder and so the elbow (section 2: the lean), the touch's 30 mm (section 5), the elbow at age 84
+  (section 4), row (i). Each number is a floor: a drawn way with any rise or ease is longer than its chord. The reach on night 11
+  has 0.3 mm and on night 3 2.8 mm; with the 40 mm rise of way() as it is, neither would hold. So even with both marks moved the
+  reach in 9 is under 60 mm only as a flat, even, straight way. In 10 steps (touch at 40, the grab mark at 36 or later, +7) it
+  is 51.5, 32.0, 53.8, 48.9 mm, and then the carry has 6 steps before age 64 or the way home 4 after 68.
+- Night 11 as it runs (the take 28 ticks long) holds none of this: section 7.
+- Nothing here is built, and B6058 (2) rules that tonight none of the three moves.
+
+## 12. ADDED 11:21 PM MT (B6058 (5)): the table's gather and Sal's action. BY FILES; no run
+All lines as on 6a6963ec.
+- THE STEP: hand_ended is said by the game's step end_hand (src/game/game.ts 911 to 927). The night makes that step due
+  `paceSeconds.gatherCards` after the step before it (src/game/night.ts 224 to 225 and 283; src/game/gaps.ts 41: 2 s = 120 ticks)
+  and, being a dealer's step (night.ts 64, DEALER_STEPS), asks `hook.mayMove(dealer)` before it advances (night.ts 355 to 356,
+  372 to 373).
+- THE GATE: mayMove (src/game/system.ts 81 to 100; the same in src/scenes/sal/puppet/night.ts 84 to 87) says no while the man's
+  `busyUntil` is not null and the tick is under it; then the rows' gate, which needs config.game.orderedRowsWhole true (it is
+  false: config/showcase.json line 617); then the talk's own mayMove (src/talk/adapter.ts 228 to 233).
+- WHO IS BUSY: src/scenes/sal/puppet/system.ts line 547: `s.busyUntil = def.kind === "game" ? T + busyTicks : null`. "pull in the
+  pot" is of kind game: the gather is held until its end. "take the keys" is of kind react (actions.ts 335 to 336): it writes
+  busyUntil null. THE TAKE HOLDS NOTHING.
+- SO, MEASURED BY FILES: the table's gather at the pot + 120 ticks is still held by an action of Sal's until its end, but only by
+  an action of kind game. As the night runs the pull ends 44 ticks after keys_lost and holds nothing at + 120; the take never does.
+- A TAKE ENDING AT + 184 would not hold the gather. It is the other way round: on hand_ended the table gathers (src/scenes/
+  table/index.ts 126 to 128) and respond.ts line 96 gives Sal the must "gather the cards"; by system.ts 734 to 751 that must cuts
+  what he is doing and replaces his queue. Under S1 (pull + 4 to + 112, take + 112 to + 184) a hand_ended at + 120 would cut the
+  take at its age 8. Under S2 with the pull left at its squeezed 40 (take + 44 to + 116) the take ends 4 ticks before + 120.
+- WHAT THE NIGHTS SHOW (MEASURED, section 7.4): hand_ended does not come at + 120. Sal's gather begins 416 ticks after keys_lost
+  on night 3, and on night 11 not within 421. Something holds end_hand about 296 ticks longer. By the files the only holder left
+  is the talk's mayMove (a man saying a line). UNKNOWN BY NAME: that it is the talk, and that it would hold as long on every night.
+- One more by files: game.ts 912 and 926: after a lost keys' hand end_hand ends the night (finishNight "lost_keys_hand"). So no
+  deal follows the take; his next must is the gather, then the night's end.
+- THE PAPER'S 7.4 PUT RIGHT: the "candidate cost" there (the table's gather waiting on a longer take) does not stand: a react
+  holds nothing. The cost of S1 is the reverse, the gather's must cutting the take, if hand_ended comes before the take ends.
+
+## 13. ADDED 11:22 PM MT (B6058 (6)): the three rows named for the short action, read alone on the join. MEASURED
+Forecast pushed first at ad5df03d (kit/notes/sal2/WORDS.b6058-6.md): green, green, green. Then, on the join in the working tree
+alone (6a6963ec + keysend.ts of 7ed25e2f, put back after), each file alone, one process, rough, disk 1,638 MB before and after,
+ended 11:20:18 PM:
+| file | command | exit | count | forecast |
+|---|---|---|---|---|
+| tests/scene.sal.ended-pace.test.ts | npx vitest run tests/scene.sal.ended-pace.test.ts --project unit | 0 | 5 green of 5 | held |
+| tests/men.squeeze.test.ts | npx vitest run tests/men.squeeze.test.ts --project unit | 0 | 3 green of 3 | held |
+| tests/scene.sal.plainchange.test.ts | npx vitest run tests/scene.sal.plainchange.test.ts --project unit | 0 | 4 green of 4 | held |
+Prints: kit/notes/sal2/prints/b6058/rows.join.scene.sal.ended-pace.txt, rows.join.men.squeeze.txt, rows.join.scene.sal.plainchange.txt.
+- The squeeze itself is in the first file's print (row 5, the puppet alone): "a top up and a call asked on one step: top up since
+  68 given 24; call since 92 given 24". Two musts of one step, each 24 ticks.
+- None of the three reads the take or the pull. They are green with the short action red beside them, and by their words they
+  stay green under S1 and S2 (section 7.3's struck line).
+- No row was written: all three stood already. No row for the take's written length through the puppet exists in these files; the
+  one I would write on scratch (a pull and a take asked on one step, the take's length read) I have not written, since B6058 (4)
+  takes the mends to their owner and (6) asked the three.
 
 ## 10. Lists by name, as they stand
 RED BY NAME: keys-part rows (h), the no-hand rows, (i) on night 7, (f)/(g)/(j) on nights 3, 7, 11, 12; the short action on night 11.
