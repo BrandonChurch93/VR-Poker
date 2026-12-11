@@ -1,0 +1,20 @@
+capped: root 1670 MB, /dev/shm 3778 MB, memory 6994 MB free, 11:33:27 AM
+lip11_sets.py rough | root free at the start: 1669 MB (no run under 1,640 MB), /dev/shm 3777 MB
+the files: /tmp/vh/u1/seat_kinds_read.py blob 97be61895fba61f75e4a6893b5fc5fa6acdc078c | the row's file /tmp/vh/tip/tests/world.vince.crease-seam.browser.test.ts blob 17c07a9e545603044ee71577b89665924feac921 (its tests' lines found once each as copied) | the head public/assets/men/vince-head.rough.glb blob b8de1b3f95d5de4ba7b3567688b892013957f8fc, 3539896 B | the still /tmp/vh/joinrest/L_C_rough/vince_rough_seat_rest.png sha256 eccc71cf5d305415115694f23c095c4817e0eab0beb7d06738bc38ad7d6fd5a2
+######## (rough) SET A as lip11_paper.py takes it: 84 px, 809 distinct texels, 32 corner points (its print read 809 and 32)
+######## (rough) THE ROW'S SETS BY THE FILE: the head's points 7439, of them with _part no more than 0.5: 4203 | lips_seam's points 33 (inside its box 245, its texel test passed by 33 of the box's) | cheek_skin's points 255
+   SET A's 32 corner points: in lips_seam's set 0; inside its box 29; in cheek_skin's set 0 | their own texels' sgL: least 0.293, middle 0.377, greatest 0.424 (the set takes 0.01 < sgL < 0.25); R less B (linear) least 0.439
+   with the texels' linear green and blue times 0.8903 (q + 2.0): set A's corner points that would pass lips_seam's tests 0 of 32; their sgL then: least 0.276, middle 0.353
+   with the texels' linear green and blue times 0.7936 (q + 4.0): set A's corner points that would pass lips_seam's tests 0 of 32; their sgL then: least 0.260, middle 0.332
+   with the texels' linear green and blue times 0.7080 (q + 6.0): set A's corner points that would pass lips_seam's tests 2 of 32; their sgL then: least 0.246, middle 0.313
+   a point colour: the row's test reads the picture's texel and the file's place alone (its code holds no read of the point colour), so a paint by point colours moves no point into or out of its sets: KNOWN from its lines, not run
+######## (rough) lips_seam's 33 points against set A: sharing a triangle (by index) with a set A corner point 4; triangles reached (holding a set A corner point) 90 | their own texels inside set A's texels 0, inside set B's 0; the least distance from one of their texels to a set A texel 5.0 texels
+######## (rough) THE ROW'S FRAME AS RECKONED (aim -0.8427 1.3270 0.0142; 1 px there is 0.702 mm at the lips, the seat's 2.100 mm; so set A's 84 seat px are about 751 px there, RECKONED): set A's corner points land in x 416..517, y 382..408; inside faceRedPx's box (x 340..619, y 100..439) 32 of 32; inside mouthRedPx's box (x 420..539, y 300..379) 0 of 32
+   lips_seam's points land (rest places under the world matrix, as the row lays them) on 30 distinct px, x 428..538, y 368..414; of them under a reached triangle's footprint: 5
+######## (rough) SET A's 84 px OF THE SEAT'S LIT STILL: R / G least 1.244, middle 1.311, greatest 1.457; with R over 40: 84; over 2.0 now 0, over 2.2 now 0
+   RECKONED BY HAND, green times 0.9483 (the q + 2.0 colour's green byte over the green byte now): R / G greatest 1.537; over 2.0: 0, over 2.2: 0 of 84
+   RECKONED BY HAND, green times 0.8995 (the q + 4.0 colour's green byte over the green byte now): R / G greatest 1.620; over 2.0: 0, over 2.2: 0 of 84
+   RECKONED BY HAND, green times 0.8534 (the q + 6.0 colour's green byte over the green byte now): R / G greatest 1.708; over 2.0: 0, over 2.2: 0 of 84
+THE FORECAST AGAINST THE READ (rough): (S1) in the set 0, inside its box 29 of 32: HELD | (S2) entering at the three factors 0, 0, 2: HELD | (S3) lips_seam's points sharing a triangle 4: HELD | (S4) inside the boxes 32 and 0 of 32: FELL | (S5) over 2.0 now 0, at q + 6.0 0: HELD
+ended | 1.9 s | the greatest memory held 207 MB | root free 1669 MB, /dev/shm 3777 MB
+capped: exit 0
