@@ -1,0 +1,13 @@
+box_dark_words.txt -- words of the read box_dark, written before its tool exists. By /root/vince_head_second. A read by kept stills alone: no draw,
+no test, no build. NO BAR IS OFFERED and nothing is ruled, placed or named by it.
+WHY: the light's own row tests/world.vince.mouthbox.test.ts (the export's, 250 lines, read whole by me) counts, on a still at the camera
+[0, 1.25, 0.898] -> [-0.827, 1.26, 0] at 13.3 degrees, 1280 x 720, the px of the patch x 440..839, y 340..659 whose
+lum = 0.2126 R + 0.7152 G + 0.0722 B (8-bit levels) is under 25, and holds those OUTSIDE the mouth's inside to no more than 2,411 (rough) and
+2,196 (film), at rest and at the laugh C6.21. The paper of B6024 (5) must say what the box's move does to that row; no test may run tonight.
+WHAT IS READ: on each of the eight close stills of part_fall (/tmp/vh/joinrest/V_<way>_<tier>/vince_<tier>_close_rest.png; the same camera
+numbers as the test's by the draw tool's CAMS line) the count of px of that patch with lum under 25: the test's totalDark. Beside it, the same
+count inside and outside the px rows and columns where the way's still differs from asis (so one sees where the count changed).
+WHAT IT IS NOT, said before any number: (1) it is not the test: my stills are the draw tool's rest (--faces rest, tick 1260), the test sets its own
+state (look point at the seat eye, tick 1260); whether the two rests are the same picture is UNKNOWN, so the count is not laid against the test's
+bar as met or not met; (2) the test's mask of the mouth's inside is not in my stills: only the total is read, and the total is no less than the
+outside count; (3) the laugh is NOT read: there is no still of the laugh in the four ways; what the moved box does at the laugh stays UNKNOWN.
