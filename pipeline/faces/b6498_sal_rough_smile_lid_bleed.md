@@ -20,3 +20,5 @@ Read `public/assets/men/sal-head.film.glb` and `public/assets/men/sal-head.rough
 - **`mouthSmileRight`**: film `-1.62 px` vs rough **`-6.01 px`** (`+4.39 px` extra closure on rough).
 - **`cheekSquintLeft`**: film `-0.94 px` vs rough `-1.37 px` (`+0.43 px` extra on L).
 - **`cheekSquintRight` + `eyeSquintLeft/Right`**: all close rough **less** than film (rough `cheekSquintRight -0.12` + `eyeSquintRight -0.14` = `-0.26 px` total).
+
+**B6523 (2) withdrawal (2:46 PM MT Dec 11):** The film numbers above read stale checkout `8998bf131` (`dd4b91b2`) rather than tip `0743e0b4` (`a461f884`), and the claim that rough's `mouthSmile` closes Sal more than film is withdrawn; on `0743e0b4`, the ruled raycast stands at film `6.900 / 5.650 mm` and rough `5.650 / 6.900 mm` at weight `1.0`.
