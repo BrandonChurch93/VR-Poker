@@ -300,6 +300,10 @@ mouth's piece at picture right / left: the hold with no jaw film
 8 / 0, rough 0 / 0; jaw 0.30 film 32 / 28, rough 0 / 19; jaw 0.45
 film 29 / 38; jaw 0.60 (the list's now) film 34 / 34, rough 0 / 21.
 So 4 of the 6 read 0 before a jaw stood in the hold, and 2 read 8.
+By the traces the record read (MEASURED by print, 3664a7511, gl):
+84 of the 89 dark px are the hollow with no front side of the
+lips' skin behind it (seen through the open lips); 5 at film's
+picture left have the skin's front under 7 mm behind.
 
 ### For the 16 "cannot say": the read that would let the note say (12:41 PM MT)
 

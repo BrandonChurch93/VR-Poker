@@ -1718,3 +1718,24 @@ stands before the skin there); on rough's picture left under half.
 Tells: a px of the hollow with the lips' skin close behind it is
 the piece drawn before the skin; one with no skin behind is seen
 through the open lips. It does not say whose the mend is.
+
+### The 6 rows: what stands behind their dark px. RUN (1:00 PM MT)
+
+A READ OF FITTED FILES; calls nothing MET; no draw. Reader 3664a7511
+(committed before its run); record b6437/corner_pit_dark_px_and_
+the_skin_behind.json. MEASURED, the gl stills, each dark px of the
+mouth's piece (all of them the hollow, nearest to the camera):
+  film, picture right   34 px: a front side of the head's skin
+                        behind 0; only back sides behind 34
+  film, picture left    34 px: a front side of the skin behind 5
+                        (0.41 to 6.55 mm behind); only back sides 29
+  rough, picture left   21 px: a front side behind 0; only back
+                        sides 21
+  rough, picture right  no dark px of the piece
+FORECAST MISSED on film: I wrote over half with the skin's front
+close behind; it is 0 of 34 and 5 of 34. Held on rough (0 of 21).
+What it says: 84 of the 89 dark px are the hollow seen with no
+front of the lips' skin behind it, that is through the open lips;
+5 px at film's picture left have the skin's front under 7 mm
+behind the hollow. Whose the mend is it does not say.
+Disk / 2658 MB.

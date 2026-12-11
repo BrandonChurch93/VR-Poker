@@ -1,0 +1,93 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/corner_pit_dark_px_and_the_skin_behind_them.py",
+ "firstLine": "THE RECORD AND TRACES ARE OF FITTED FILES: a read on a fitted file calls nothing MET.",
+ "record": "corner_pit_at_the_carried_hold_fitted.json",
+ "recordSha256": "dcffa81106425e513426af89b51ded40189a87dfab95e62197903f7ca87d9a50",
+ "nearMm": [
+  5.0,
+  15.0,
+  30.0
+ ],
+ "cells": [
+  {
+   "still": "film_hold_gl",
+   "side": "pictureRight",
+   "fittedSha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+   "trace": {
+    "file": "k60.tr.film.right.json",
+    "sha256": "fb1e917b01502952a3778a24408efe10776765219a70cc4c63b60312d28bb20d"
+   },
+   "darkPxOfTheMouthsPiece": 34,
+   "frontSkinBehindWithinMm": {
+    "5": 0,
+    "15": 0,
+    "30": 0
+   },
+   "frontSkinBehindFarther": 0,
+   "onlyBackSidesOfTheSkinBehind": 34,
+   "noSkinBehind": 0,
+   "nearestFrontSkinBehindMm": null
+  },
+  {
+   "still": "film_hold_gl",
+   "side": "pictureLeft",
+   "fittedSha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+   "trace": {
+    "file": "k60.tr.film.left.json",
+    "sha256": "42eb05a42afc72e14bb3cbd32ac985a1c1be6dcaf3b83225e28f9dd278132241"
+   },
+   "darkPxOfTheMouthsPiece": 34,
+   "frontSkinBehindWithinMm": {
+    "5": 2,
+    "15": 5,
+    "30": 5
+   },
+   "frontSkinBehindFarther": 0,
+   "onlyBackSidesOfTheSkinBehind": 29,
+   "noSkinBehind": 0,
+   "nearestFrontSkinBehindMm": {
+    "least": 0.41,
+    "middle": 5.35,
+    "most": 6.55
+   }
+  },
+  {
+   "still": "rough_hold_gl",
+   "side": "pictureRight",
+   "fittedSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+   "trace": {
+    "file": "k60.tr.rough.right.json",
+    "sha256": "ac0e0bc865387fa783ca59eee2adb175ff629a5b29af4d3b6f99a015121210ad"
+   },
+   "darkPxOfTheMouthsPiece": 0,
+   "frontSkinBehindWithinMm": {
+    "5": 0,
+    "15": 0,
+    "30": 0
+   },
+   "frontSkinBehindFarther": 0,
+   "onlyBackSidesOfTheSkinBehind": 0,
+   "noSkinBehind": 0,
+   "nearestFrontSkinBehindMm": null
+  },
+  {
+   "still": "rough_hold_gl",
+   "side": "pictureLeft",
+   "fittedSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+   "trace": {
+    "file": "k60.tr.rough.left.json",
+    "sha256": "5676fbe6df905a684d37b6071f3d602edb721728f58a6be232ee67d1663c993e"
+   },
+   "darkPxOfTheMouthsPiece": 21,
+   "frontSkinBehindWithinMm": {
+    "5": 0,
+    "15": 0,
+    "30": 0
+   },
+   "frontSkinBehindFarther": 0,
+   "onlyBackSidesOfTheSkinBehind": 21,
+   "noSkinBehind": 0,
+   "nearestFrontSkinBehindMm": null
+  }
+ ]
+}
