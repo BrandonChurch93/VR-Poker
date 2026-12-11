@@ -3954,6 +3954,138 @@ ab14c7dc is not on my line.
 Root 1,575 MB before and after every run; each run's low 1,561 MB; five runs of one process (night 14 twice), 23, 22, 18, 24 and 52 s, each
 exit 0; logs and prints under /dev/shm; nothing new on root but commits. Tree at rest on agent/sal2-wrist-trial ff16c96a, status 0.
 
+## 54. B6490 WITHDRAWN BY B6495; B2 BY THE ROW'S WORDS ON ALL TWELVE NIGHTS; THE WHOLE STEPS ABOUT THE KEYS' FIRST TICK ON NIGHTS 14, 27; A READING BESIDE B1, IN WORDS (written Dec 11, 2026, 2:35 PM MT)
+
+No src line (B6495 (4)). Reads by print on scratch (d13ae142 + keysend.ts of 7ed25e2f in the working tree, rough, one process); no row turned;
+nothing named, offered or laid; no bar moved. No look is claimed anywhere below. Prints: prints/b6495/ (g.seed<n>.txt, the test, the runner,
+the state lines); prints/b6490/ (the withdrawn trial's).
+
+### 54.0 Misses, first
+
+1. Forecast c3abb9be line 2: I said the serve's lean (man.ts:1961) would call the measure on some ticks of the part on the long nights.
+   MEASURED: on all ten nights read the only caller is man.ts:2001, on every tick. MISS (it made no difference to the row).
+2. Forecast line 3: "the hold's step 5 to 25 mm each" on the four whole steps before. MEASURED 34.8, 29.5 (night 14) and 25.2, 28.5 (night 27)
+   at ages -16, -12. MISS on three of eight. I also wrote "that look's own whole steps": the four steps before are in the action "pull in the
+   pot", whose own go (the step without the chest's change 37.1, 37.8, 22.4, 8.8 mm on night 14) is larger than the chest's on three of four.
+3. Forecast line 4: "the rest 40 to 230 mm" after. MEASURED 22.6 mm at age 12 on night 27. MISS on one of eight.
+4. Forecast line 5: "0.0 to 1.7 mm" on the ticks between. MEASURED 2.6 and 2.8 mm (night 27, ages -3, -1) and 2.3 mm (night 27, age 9). MISS.
+5. B6490's forecast (a0ab2da9) line 8 said scene.sal.body-wholestep "FORECAST RED" on the trial. Made without reading the file: by file
+   (tests/scene.sal.body-wholestep.test.ts line 666, "his face drawn smooth (B2864)") it draws the face smooth, where the trial's change (under
+   `if (man.stepped)`) does nothing. A likely MISS; its run: see 54.5.
+6. B6490's forecast said the three ticks between on the trial would step 5 to 9 mm. MEASURED on night 27: 2.4, 0.0, 0.0. MISS.
+7. No mail went at 2:35 PM for B6490: B6495 (2:22 PM) took it back; what was run of it is in 54.5.
+8. The second trial was built on a YES that the lead has taken back as his own miss; my part of it: I read face.ts 87 to 93 and man.ts 2355 and
+   did not read B2864's hold or the rows that ask for the whole step before I worded WAY A and WAY B (section 53.6).
+
+### 54.1 (3) Which holds the yaw to the grid on d13ae142: MEASURED by file (`git show d13ae142:src/scenes/sal/built/man.ts`, lines 2226 to 2242, 2785; `git show d13ae142:src/faces/face.ts`)
+
+In my reads the man is built stepped (man.ts 2785 `stepped: options.stepped !== false`; my probe printed "stepped true and true"), and the
+yaw is held to the grid by the STEPPED ASK of faceAt (face.ts 87 to 93, `tick = step * per`). B2864's hold (man.ts 2226 to 2242,
+`if (!play && !man.stepped)` then `withShouldersHeld(face, then.shoulders.yaw ...)`) acts only where the face is drawn smooth (the page:
+src/scenes/sal/built/index.ts 46 `let stepped = false`). So: in the unit reads of sections 51 to 54, the stepped ask; in the room, B2864's
+hold. Both give the chest the yaw of the body's last whole step. Whether the two give the same mm at the hold in the room: UNKNOWN (no
+smooth-face read of the keys' part by me).
+
+### 54.2 First: ROW B2 by the row's words (c3abb9be), on every tick of the keys' part: MEASURED
+
+`NIGHTS="14 27 3 7 12 13 21 26 28 29" bash b6495.s.sh` (each: `PL_FORM=d13 PL_SEED=<n> PL_TIER=rough npx vitest run tests/zz.b6495.g.test.ts
+--project unit`), every run EXIT 0, 1 passed of 1, 17 to 35 s.
+
+| night | ticks of the part | the keys' call (man.ts:2001) on | other callers | the hold after from before, at the most | over 0.1 mm | between the move and the put-back's end |
+|---|---|---|---|---|---|---|
+| 3 | 72 | 72 | none | 0.000 mm | 0 | serve.ts:1253, 1254, 1256, man.ts:2005 |
+| 7 | 72 | 72 | none | 0.000 mm | 0 | the same |
+| 12 | 72 | 72 | none | 0.000 mm | 0 | the same |
+| 13 | 72 | 72 | none | 0.000 mm | 0 | the same |
+| 21 | 72 | 72 | none | 0.000 mm | 0 | the same |
+| 26 | 72 | 72 | none | 0.000 mm | 0 | the same |
+| 28 | 72 | 72 | none | 0.000 mm | 0 | the same |
+| 29 | 72 | 72 | none | 0.000 mm | 0 | the same |
+| 14 | 28 | 28 | none | 0.000 mm | 0 | the same (again; section 53.1) |
+| 27 | 28 | 28 | none | 0.000 mm | 0 | the same (again) |
+| 11, 16 | 28 | 28 | not read by caller | 0.000 mm | 0 | the same (section 53.1, the f print) |
+
+ROW B2 by the new words: MET on all twelve nights by print on d13ae142 (rough). The UNKNOWN of section 53 on the eight nights is closed.
+B2 as first pushed (7d23c086) stays NOT MET by its letter (the lead's B6490 (3)); I move no bar. Film tier: not read, UNKNOWN.
+
+### 54.3 Second: the right hold's step on the whole steps about the keys' first tick, nights 14 and 27: MEASURED (the same g prints)
+
+mm; "chest alone" = the first tick posed with the chest alone as now and the rest as before; "without the chest" = the step with the chest's
+change left out; "yaw" = the change of the face's shoulders' yaw laid on top. Ages -16 to -4 are in the action "pull in the pot".
+
+| age | night 14: step | chest's turn | chest alone | without the chest | yaw | night 27: step | chest's turn | chest alone | without the chest | yaw |
+|---|---|---|---|---|---|---|---|---|---|---|
+| -16 | 34.8 | 1.41 | 14.4 | 37.1 | 4.7 | 25.2 | 1.35 | 15.1 | 29.6 | 5.9 |
+| -12 | 29.5 | 1.65 | 18.0 | 37.8 | 4.0 | 28.5 | 1.60 | 18.1 | 36.2 | 9.6 |
+| -8 | 11.9 | 1.40 | 16.3 | 22.4 | 10.7 | 12.7 | 1.41 | 16.4 | 20.4 | 15.3 |
+| -4 | 14.7 | 1.61 | 19.7 | 8.8 | 19.0 | 15.3 | 1.71 | 20.0 | 6.4 | 20.8 |
+| 0 (the keys' first tick) | 32.3 | 2.14 | 26.6 | 7.7 | 26.6 | 32.8 | 2.29 | 26.6 | 6.4 | 25.1 |
+| 4 | 74.5 | 1.03 | 11.5 | 84.2 | 2.0 | 82.4 | 0.84 | 9.2 | 88.6 | 0.4 |
+| 8 | 57.5 | 2.95 | 31.1 | 66.4 | 21.4 | 47.7 | 2.26 | 24.2 | 51.4 | 25.8 |
+| 12 | 32.0 | 4.21 | 41.8 | 55.1 | 45.4 | 15.1 | 3.80 | 35.3 | 22.6 | 28.6 |
+| 16 | 46.0 | 3.64 | 34.4 | 80.4 | 33.1 | 36.3 | 1.99 | 17.6 | 53.6 | 0.0 |
+
+The three ticks between whole steps: night 14: 1.0, 1.2, 1.3 (after -16); 0.0, 0.6, 1.5 (after -8); 1.6 (after -4); 1.6, 1.6, 1.6 (after 0);
+0.3, 0.3 (after 4); 0.7, 1.3, 1.2 (after 12); else 0.0. Night 27: 2.6, 0.1, 2.8 (after -4); 2.3 (after 8); 0.8 (after 16); else 0.0.
+
+What the table says, numbers only:
+- The step as drawn. 32.3 mm is the fifth of the nine on night 14 (larger: 74.5, 57.5, 46.0 after and 34.8 before); 32.8 mm is the fourth of
+  the nine on night 27 (larger: 82.4, 47.7, 36.3, all after; the largest before is 28.5, so it is 4.3 mm over every step before it there).
+- The chest alone. 26.6 mm is the largest of the five up to and with the first tick on both nights (before: 14.4 to 19.7 and 15.1 to 20.0),
+  1.35 and 1.33 times the step before it; after it the chest alone carries more on three of four steps on night 14 (31.1, 41.8, 34.4) and on
+  one of four on night 27 (35.3).
+- Without the chest. 7.7 mm is the smallest of the nine on night 14; 6.4 mm equals the smallest of the nine on night 27.
+So: 32.3 and 32.8 mm are of the size of the whole steps about them, not apart from them; what is larger on the first tick than on any step
+before it is the chest's own share (26.6 against 20.0 at the most), and the yaw's share of it grows step by step through the look
+(4.7, 4.0, 10.7, 19.0, 26.6 and 5.9, 9.6, 15.3, 20.8, 25.1 mm). Why the yaw's steps grow so through the look: UNKNOWN (not read).
+
+### 54.4 Third, WORDS ONLY, for the lead's ruling: a reading beside B1 that leaves the body's own whole step out
+
+B1 as pushed stays as it is beside it: "On the action's first tick on nights 11, 14, 16, 27 the hold's step is 30 mm or less": NOT MET on nights
+14 and 27 on d13ae142 (32.3, 32.8 mm). No bar moved; none of the three below is a row or a bar until ruled.
+
+READING P ("the part's own", the table's second builder's way, 20867cd1): on the keys' first tick the men are posed twice in the one drawing:
+A, as it is; D, with nothing new (Sal's slice of the tick before set on this tick, every key of it; the tick, the other men and the table as
+they are). The part's own is the right hold's place in A from its place in D, in mm; beside it are printed D's own step from the tick before
+(what the body would have done with nothing new) and A's step (B1's number). Afterward he is drawn as he is again and must stand 0.000 mm from A.
+On my trees: NOT READ, UNKNOWN in mm on every night. One read on scratch would give it (a probe of mine, 20 s a night, no src line).
+
+READING Q (by the stages of the drawing; MEASURED already): on the keys' first tick the right hold's step read BEFORE the face's shoulders'
+yaw is laid on top. d13ae142, rough: 6.7 (night 14), 8.5 (27), 6.9 (11), 9.4 (16), 9.9 (7), 0.0 (3, 12, 13, 21, 26, 28, 29) mm.
+
+READING R (by the joints; MEASURED already): the first tick's step with the chest's change left out. d13ae142, rough: 7.7 (14), 6.4 (27),
+8.3 (11), 6.8 (16), 9.9 (7), 0.0 (the other seven) mm.
+
+What each leaves out, said so the lead can choose: P leaves out all that the body would have done anyway (the look's whole step AND what
+is left of the action before, here "pull in the pot"), and keeps all the keys' part itself adds, through the chest too. Q leaves out the
+look's yaw alone and keeps the pot's leftover go. R leaves out the whole chest, so a turn of the chest that the keys' part itself asked for
+on its first tick would be hidden by it (on these two nights the chest's 26.6 mm is the yaw's 26.6 and 25.1 mm, so 0.0 and 1.5 mm of the
+chest's share is not the yaw's, RECKONED by taking one from the other). My word: P is the reading that says what the lead's words ask ("as it is, with nothing new, the part's
+own"); Q and R are what I hold today. With a number of 30 mm, Q and R read under it on all twelve nights by print; P: UNKNOWN.
+
+### 54.5 The withdrawn second trial ff8aaec5 (agent/sal2-chest-yaw-at-tick-trial; man.ts alone, +11 -2): what was run before and after the ruling: MEASURED
+
+Kept on scratch; not offered; not laid; no second started (B6495 (1)). Bars and forecast: a0ab2da9. Rough, one process.
+- `npx tsc --noEmit` exit 0.
+- The first tick's step (f print), trial against d13ae142: night 14: 13.7 against 32.3 mm; night 27: 14.1 against 32.8; night 11: 6.8 and
+  6.8; night 16: 9.0 and 9.0. The chest alone: 8.4 mm (0.65 degrees), 7.9 (0.70), 3.4, 2.7. Without the chest: 7.7, 6.4 (unchanged).
+- The ticks between, which d13ae142 holds to the whole step: on the trial the hold steps 7.3, 7.6, 7.9 mm at ages 1 to 3 on night 14 (d13ae142:
+  1.6, 1.6, 1.6) and 5.3, 4.5, 6.0, 6.3, 6.6 mm at ages -5 to -1 (4.5 at age -4, a whole step); night 27: 2.4, 0.0, 0.0 at ages 1 to 3 and 4.7, 5.0, 5.3, 4.1, 6.4, 6.3, 7.1 mm at ages -7 to -1 (4.1 at age -4, a whole step). This is the move between whole
+  steps that B2864 and the body-wholestep rows are there to forbid; it is what the ruling names.
+- B2 by the new words: 28 of 28 ticks, 0.000 mm, on nights 14, 27, 11, 16. Probes a, c, d on nights 11, 21, 13: 0 lines differ from d13ae142.
+- My rows (tests/scene.sal.keys-part on the night's seed): night 14: 2 failed, 3 passed; nights 27, 11, 16: 4 failed, 1 passed each; the lines
+  of marks equal to d13ae142's on all four (same rows red, same rows green).
+- Others' files on the trial against d13ae142: men.laughbuild 30 passed (30 passed); men.headturn 2 passed (2 passed);
+  men.salholdstands 3 passed (3 passed); men.salglassbetween 3 passed (3 passed); scene.sal.body-wholestep (the row the ruling names): begun 2:44 PM, still running at this writing (2:44 PM MT); UNKNOWN until it ends;
+  its count is added under this line when it does. It was not read on d13ae142 either: UNKNOWN there.
+- Not read on the trial: film tier, browser files, ms a tick (no row of mine reads it).
+
+### 54.6 Disk and runs: MEASURED
+
+Root 1,573 MB before and after every run of this section; each run's low 1,559 MB; no start under 1,500. Logs and prints under /dev/shm; nothing
+new on root but the commits. The withdrawn trial's queue was stopped between two of its files (after men.headturn, 2:28:20 PM), the ten reads
+of 54.2 and 54.3 ran 2:28:20 to 2:32:19 PM, then the queue's tail was let run to its end. The tree rests on ff16c96a, status 0, between runs.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -4151,3 +4283,13 @@ ADDED Dec 11 (section 53, B6474 (2) to (5)): B2 as reworded read on every tick o
 input: the look's shoulders' yaw laid on the chest at man.ts:2355, read on the faces' step grid of 4 ticks; the keys' first tick is a grid
 tick, so four ticks' turn (-2.13, -2.15 degrees; -0.60 and -0.53 a tick unstepped) falls on it. No look starts on the first tick on nights 14
 and 27 (lookSince 29,432 and 29,660 on both ticks, 40 ticks before). Found, not mended; WAY A and WAY B on paper only. Trial open by name.
+ADDED Dec 11 (section 54, B6495): the second trial ff8aaec5 (the chest's yaw at the tick on every tick) is WITHDRAWN by the lead's ruling:
+it undoes B2864 in Sal's chest (the hold moves 7.3 to 7.9 mm on the ticks between whole steps on night 14); kept on scratch, offered to no
+one, not laid; WAY A and WAY B (53.6) stay unbuilt. ROW B2 by the new words (c3abb9be) MET on all twelve nights by print on d13ae142,
+rough: the keys' call on every tick of the part, 0.000 mm, between only serve.ts:1253, 1254, 1256, man.ts:2005. B2 as first pushed stays
+NOT MET by its letter. B1 as pushed stays NOT MET on nights 14 and 27 (32.3, 32.8 mm), where the first tick is a whole step of his body by
+design (26.6 mm by the chest alone); those steps are the fifth and the fourth of the nine whole steps about them by size (54.3). ON PAPER
+ONLY, for the lead's ruling: readings P, Q, R beside B1 (54.4); none is a row or a bar. OPEN trial by name: d13ae142 alone (B1 NOT MET,
+B2 as pushed NOT MET by its letter, B3 to B5 MET), not offered, not laid. UNKNOWN: reading P's mm; the film tier of every read here; the
+room's (smooth face) mm at the hold over the keys' part; row (i)'s depth on d13ae142; skin against the rail; why the yaw rises at age 8.
+Row (i) is green on nights 3 and 7 alone on the branch of record.
