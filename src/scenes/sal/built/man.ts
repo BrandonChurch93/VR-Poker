@@ -2040,6 +2040,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // is what cb91bd57 took away; tests/men.salholdstands on three seeds is the only guard of it (3.9 mm at the
     // most there).
     let stepFace: Face | null = null;
+    let chestYawGrid: number | null = null;
+    let chestYawTick = 0;
     if (!face) {
       const eyeL = head.eyes.left;
       const eyeR = head.eyes.right;
@@ -2079,6 +2081,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         stepped: man.stepped,
         head: head.numbers,
       });
+      // TRIAL (B6490 (4), scratch): with his face in its steps the look's shoulders' yaw is asked a second time at the tick
+      // itself; the chest takes that one below wherever no hold of the shoulders has changed the face's own.
+      if (man.stepped) {
+        chestYawGrid = face.shoulders.yaw;
+        chestYawTick = shouldersYawAt(faceWorld, "Sal", faceTick, c, seat, head.numbers);
+      }
       // On the ticks his face's row is ahead of his body's (1 to 3 a play), the breath (it lifts his chest) stays
       // his body's row's: a second read on his body's row, made on those ticks alone.
       if (rowWorld !== safeWorld) {
@@ -2352,7 +2360,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       _chestPoseQ.copy(chest.quaternion);
       _chestPoseP.copy(chest.position);
     }
-    yawOnTop(chest, face.shoulders.yaw + takeYaw);
+    const chestYaw = chestYawGrid !== null && face.shoulders.yaw === chestYawGrid ? chestYawTick : face.shoulders.yaw;
+    yawOnTop(chest, chestYaw + takeYaw);
     order.push("shoulders");
     riseOnTop(chest, BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)) * look);
     order.push("breath");
@@ -2363,7 +2372,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       _chestLiveP.copy(chest.position);
       chest.quaternion.copy(_chestPoseQ);
       chest.position.copy(_chestPoseP);
-      yawOnTop(chest, face.shoulders.yaw + takeYaw);
+      yawOnTop(chest, chestYaw + takeYaw);
       const riseLive = BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)) * look;
       const riseStep = BREATH_M * Math.max(-2, Math.min(2, stepFace.breath.chest * stepFace.breath.depth)) * look;
       riseOnTop(chest, Math.abs(riseLive - riseStep) <= STEP_BREATH_RIDE_M ? riseStep : riseLive);
