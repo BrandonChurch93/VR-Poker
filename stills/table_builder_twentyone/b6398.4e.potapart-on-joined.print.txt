@@ -1,0 +1,69 @@
+B6398 (4), THE FIFTH READ, RUN ONCE: THE POT TRIAL'S OWN TEST, UNCHANGED, AGAINST THE JOINED LINE'S CODE. RED, AS FORECAST.
+Written 12:50:14 PM MT, Dec 11 2026, by the table's second builder (/root/table_builder_twentyone).
+Every number MEASURED by the run below, MINE, NOT CAST by the first table. Headset: UNKNOWN.
+Read-only: one process, nothing built, laid, named, offered, placed or reverted; the trial's mend was NOT put on this code.
+The forecast was pushed BEFORE the run: b6398.4e.potapart-on-joined.forecast.paper.txt at acdaa01a.
+SAID PLAINLY: this run began at 12:48:57 PM under B6398 (4). The lead's B6443 (sent 12:49 PM), whose (4) says the pot trial
+is not asked of me today, reached me while it ran; it ended at 12:49:32 PM. I name and run no further read on the pot trial.
+
+THE RUN (MEASURED)
+Tree: ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 detached, 0 changes; the probe untracked beside, taken out after (changes 0, zz 0).
+Probe: tests/table.potapart.test.ts as at aef3b018 (git blob 506808c5a717, the same on 34cd2458), copied unchanged to
+  tests/zz_potapart.test.ts, sha256 27c7083c58b5216a0180a64c6055c2d7f5e623ac6d5a211ed24fc617e33594f1.
+Command, whole: /tmp/probe.sh zz_potapart /home/user/prints/b6398.4e.potapart.joined.ab14c7dc.raw.txt
+  which ran: NO_COLOR=1 npx vitest run --project unit tests/zz_potapart.test.ts
+START 12:48:57 PM (free 4486 MB; disk 10,919 MB free), END 12:49:32 PM, Duration 34.16 s, EXIT 1, 2 failed of 2.
+ seed 2:    pots of 2 pieces or more read to their end 12, pieces 200; drawn off their place before the world's own tick or
+            more than 4 ticks after it 150; the most pieces off their place on one drawn tick 34; pairs out of the world's
+            order 0; the largest drawn step 48.65 mm, steps over 50 mm 0.
+ seed 1987: pots 13, pieces 247; off their place early or late 206; the most on one drawn tick 36; out of order 0; the
+            largest drawn step 48.67 mm, steps over 50 mm 0. (The test reads 70,000 ticks of each night, no man built.)
+
+AGAINST THE FORECAST
+ a. FORECAST: RED, 2 failed of 2, EXIT 1, 25 to 50 s.   MEASURED: 2 failed of 2, EXIT 1, 34.16 s.   HELD.
+ b. FORECAST: the most on one tick 34 on seed 2 and 36 on seed 1987.   MEASURED: 34 and 36.   HELD.
+ c. Bars (1), (3), (4), (5): not forecast. MEASURED: (1) fails with 150 and 206 pieces; (3) 0 pairs; (4), (5) 0 steps over
+    50 mm (48.65 and 48.67 mm the largest).
+ Nothing outside the forecast.
+
+WHAT IT SAYS, and what it does NOT
+ SAYS: the fault the pot trial mends is on the joined line's code of Dec 9 as its test reads it, on both seeds.
+ DOES NOT SAY the mend is green there: the mend's two files were not put on this code and I put nothing. By git alone
+ their blobs are the same on aef3b018 and ab14c7dc (handsteps.ts 11d39dd0c32d, money.ts 199d4873bbb6).
+
+THE RUN'S RAW PRINT, its first 24 lines and its last 10 (the whole is /home/user/prints/b6398.4e.potapart.joined.ab14c7dc.raw.txt, 427 lines)
+HEAD ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 changes 0 (the probe tests/zz_potapart.test.ts untracked beside)
+PROBE /home/user/probes/zz_potapart.test.ts sha256 27c7083c58b5216a0180a64c6055c2d7f5e623ac6d5a211ed24fc617e33594f1
+COMMAND  NO_COLOR=1 npx vitest run --project unit tests/zz_potapart.test.ts   (by /tmp/probe.sh zz_potapart /home/user/prints/b6398.4e.potapart.joined.ab14c7dc.raw.txt )
+START 12:48:57 PM free 4486 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_potapart.test.ts > a pot that goes by no hand is drawn leaving piece by piece, as the world sends it (B5402, 3) > night.first, seed 2, 70000 ticks, a giver with no steps at the three seats: every pot of 2 pieces or more: (1) each piece's first drawn tick off its place is the world's own or up to 4 ticks after it; (2) no more than 2 pieces leave on one drawn tick; (3) none before a piece the world sends before it; (4) and (5) no drawn step over 50 mm, the way's end among them
+POTAPART seed 2: pots of 2 pieces or more, read to their end: 12, pieces 200; pieces drawn off their place before the world's own tick or more than 4 ticks after it: 150; the most pieces off their place on one drawn tick: 34; pairs out of the world's order: 0; the largest drawn step 48.65 mm, steps over 50 mm: 0
+
+stdout | tests/zz_potapart.test.ts > a pot that goes by no hand is drawn leaving piece by piece, as the world sends it (B5402, 3) > night.first, seed 1987, 70000 ticks, a giver with no steps at the three seats: every pot of 2 pieces or more: (1) each piece's first drawn tick off its place is the world's own or up to 4 ticks after it; (2) no more than 2 pieces leave on one drawn tick; (3) none before a piece the world sends before it; (4) and (5) no drawn step over 50 mm, the way's end among them
+POTAPART seed 1987: pots of 2 pieces or more, read to their end: 13, pieces 247; pieces drawn off their place before the world's own tick or more than 4 ticks after it: 206; the most pieces off their place on one drawn tick: 36; pairs out of the world's order: 0; the largest drawn step 48.67 mm, steps over 50 mm: 0
+
+ ❯ |unit| tests/zz_potapart.test.ts (2 tests | 2 failed) 31436ms
+     × night.first, seed 2, 70000 ticks, a giver with no steps at the three seats: every pot of 2 pieces or more: (1) each piece's first drawn tick off its place is the world's own or up to 4 ticks after it; (2) no more than 2 pieces leave on one drawn tick; (3) none before a piece the world sends before it; (4) and (5) no drawn step over 50 mm, the way's end among them 15365ms
+     × night.first, seed 1987, 70000 ticks, a giver with no steps at the three seats: every pot of 2 pieces or more: (1) each piece's first drawn tick off its place is the world's own or up to 4 ticks after it; (2) no more than 2 pieces leave on one drawn tick; (3) none before a piece the world sends before it; (4) and (5) no drawn step over 50 mm, the way's end among them 16070ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/zz_potapart.test.ts > a pot that goes by no hand is drawn leaving piece by piece, as the world sends it (B5402, 3) > night.first, seed 2, 70000 ticks, a giver with no steps at the three seats: every pot of 2 pieces or more: (1) each piece's first drawn tick off its place is the world's own or up to 4 ticks after it; (2) no more than 2 pieces leave on one drawn tick; (3) none before a piece the world sends before it; (4) and (5) no drawn step over 50 mm, the way's end among them
+AssertionError: (1) each piece's first drawn tick off its place against the world's own: expected [ …(150) ] to deeply equal []
+
+- Expected
++ Received
+...
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  19:48:58
+   Duration  34.16s (transform 1.99s, setup 0ms, import 2.52s, tests 31.44s, environment 0ms)
+
+EXIT 1
+END 12:49:32 PM
+Headset: UNKNOWN
+after: changes 0, zz 0
+PROBE DONE
