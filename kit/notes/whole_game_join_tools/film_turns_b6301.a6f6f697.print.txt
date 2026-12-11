@@ -691,3 +691,42 @@ THIRD READER, his mail of 12:01:30 PM (STATED by him): turns 19, 20 on the tip: 
 A LINE SET RIGHT, 12:13:39 PM MT (clock read in its own step): in "WHAT THE SPLIT SAYS" 3 I wrote the gaps as "6.85 to 11.64 s, 11.66 to 15.46 s".
   The first of these is turn 2's hold itself, not a gap. MEASURED: in T1 the page's thread worked 18.3 ms in turn 3 and 0 ms in turn 4 and was given
   no turn from 11.66 to 15.46 s (3.80 s) and from 15.50 to 19.39 s (3.89 s); in U1 from 11.83 to 15.60 s (3.77 s) and from 15.63 to 19.19 s (3.56 s).
+
+==== B6414 (2): THE FORM AS A SCRATCH TRIAL. THE FILES AND WHOSE THEY ARE, THE WORDS AND THE FORECAST, written 12:23:08 PM MT Dec 11 BEFORE THE CHANGE ====
+(clock read in its own step; disk 1,825 MB free, floor 1,500, MEASURED)
+THE FILES IT CHANGES, AND WHOSE BY THE KIT:
+  src/ui/roughbatch.ts and src/ui/words3d.ts, no other. By kit/05-ARCHITECTURE.md line 35: "src/ui/ the page; lettering of captions, watch card,
+  house card (build team)". By parts/PARTS.json: roughbatch.ts stands under table.words.watch and table.words.watch-help, words3d.ts under
+  table.words.captions, .caption-face-pictures, .watch, .watch-help (lines 1016-1019): unit "table", group "words". Their last changes by the log:
+  roughbatch.ts 3846187e1 of Dec 6, words3d.ts 7452a51eb of Dec 9. Which builder holds the words today: UNKNOWN to me (the lead's B6359 (4): not
+  read by him either). The trial in them is mine by the lead's word B6414 (2), scratch alone; a naming would be his to rule.
+THE FORM, for the trial alone:
+  - roughbatch.ts, RoughUnlitWordsBatch: one new method. While the batch's mesh has never been drawn, it shows the mesh with nothing in it (draw
+    range 0, as it already stands when no caption shows); the mesh's own onAfterRender notes the first draw; after that the method does nothing.
+    end() is unchanged, so the next words draw hides the mesh again when it holds nothing.
+  - words3d.ts: on rough alone, the scene's onBeforeRender is chained (the tip's own way, src/core/instances.ts lines 154-155) to call that method.
+    It runs only at a real render; a test in node never renders, so the batch's count at rest (tests/ui.words.roughbudget, "mainDraws <= 2") stays.
+  - So on the first real render of the scene, which is the lobby turn that pays the other asks, three sets the program of the batch and asks its
+    uniforms; one draw call of 0 indices goes out once; the batch's 1024x1024 map is laid then and not on turn 2. No picture moves: 0 indices
+    draw nothing. On film the batch does not exist; the trial's code does not run there.
+  - Trial commit on the tip 0743e0b4, branch scratch/whole-game-w4-rough-words-asked-early, pushed, named and offered to no one.
+THE READS, two a tier, before (the tip built plain) and after (the trial built plain), reader a8.mjs = a7.mjs with no waiting call of its own
+  ("plain") and the turn of each program's first ask written down; one process at a time, 10 s between, the tip back after. PRINTED for each read:
+  turn 2 on the page's thread; the press to the first caption's card asked; the press to the end of that turn's callbacks; the press to the next
+  turn's start (the first moment the page can know the drawer took the turn with the caption in it).
+  ROUGH: 12 turns after the press. FILM: 2 turns after the press, for turn 2 on the page's thread.
+  NOT BEGUN, said before: the press to the first caption ON FILM ON THE TIP. On the tip a film turn sends 16 samples; by the reload row's 61.6 to
+  67.3 s (STATED by the third reader) a turn is about a minute, and the first caption stands about 50 turns after the press (turn 50 and 47 on
+  5a50d7fc, MEASURED): about 50 minutes a read, four reads. On the one-sample scratch it is 74 s after the press (R: 74.65, 74.11 s); a read there
+  would need a merge with 5a50d7fc, which is not "off 0743e0b4" alone: the lead's word.
+FORECAST, before the change:
+  L1  ROUGH, before, two reads: turn 2 on the page's thread 4,300 to 5,500 ms each (T1 4,783.5); the batch's program first asked on turn 2.
+  L2  ROUGH, after, two reads: the batch's program first asked before the press (on the lobby's first drawn turn); turn 2 on the page's thread
+      under 150 ms each; no drawer call of 50 ms or over after the press. Trust 6 in 10: if another call that waits falls on turn 2 or 3 (the
+      atlas's first laying, a uniform's first sending), the hold moves to it and I say so.
+  L3  ROUGH, the press to the first caption: the card asked 6.4 to 8.2 s after the press, before and after alike (it follows the page's turns);
+      the next turn's start after the caption's turn 11.5 to 13.5 s after the press, before and after alike within 1.0 s. So: no sooner.
+  L4  FILM, before and after alike: turn 2 on the page's thread the same within the two reads' own spread; no number of my own to forecast it by
+      (I hold no tip film read of turn 2): UNKNOWN before the read. The trial's code does not run on film.
+  L5  tsc exit 0. The files that name the batch or words3d in tests (unit project), run on the trial after the reads: all green.
+  A red I do not forecast: a hook error, a program first built after the press, or status not 0: stop and mail.
