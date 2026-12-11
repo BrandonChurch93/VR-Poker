@@ -1,0 +1,136 @@
+HEAD b44c7c6425fef03ade7af9767402dcfb6fc25a68
+START 7:09:11 PM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_late.test.ts > zz late > seed 1
+ZZL seed 1: 95 moves in 6840 ticks. By kind: 3 x [card with a way from his hand, a hand's steps, written 1 after first]; 6 x [card with a way from his hand, a hand's steps, written 2 after first]; 25 x [other, a hand's steps, written 0 after first]; 49 x [other, a hand's steps, written 1 after first]; 9 x [other, a hand's steps, written 2 after first]; 3 x [other, a hand's steps, written 3 after first]
+ZZL seed 1: 0 moves with a step over 55 mm, 0 over 60 mm
+
+stdout | tests/zz_late.test.ts > zz late > seed 2
+ZZL seed 2: 41 moves in 6840 ticks. By kind: 5 x [card with a way from his hand, a hand's steps, written 0 after first]; 4 x [card with a way from his hand, a hand's steps, written 3 after first]; 22 x [other, a hand's steps, written 0 after first]; 3 x [other, a hand's steps, written 1 after first]; 3 x [other, a hand's steps, written 2 after first]; 4 x [other, a hand's steps, written 3 after first]
+ZZL seed 2: 0 moves with a step over 55 mm, 0 over 60 mm
+
+stdout | tests/zz_late.test.ts > zz late > seed 3
+ZZL seed 3: 45 moves in 6840 ticks. By kind: 1 x [card with a way from his hand, a hand's steps, written 0 after first]; 3 x [card with a way from his hand, a hand's steps, written 1 after first]; 3 x [card with a way from his hand, a hand's steps, written 2 after first]; 24 x [other, a hand's steps, written 0 after first]; 3 x [other, a hand's steps, written 1 after first]; 4 x [other, a hand's steps, written 2 after first]; 7 x [other, a hand's steps, written 3 after first]
+ZZL seed 3: 0 moves with a step over 55 mm, 0 over 60 mm
+
+stdout | tests/zz_late.test.ts > zz late > seed 4
+ZZL seed 4: 101 moves in 6840 ticks. By kind: 1 x [card with a way from his hand, a hand's steps, written 0 after first]; 3 x [card with a way from his hand, a hand's steps, written 1 after first]; 3 x [card with a way from his hand, a hand's steps, written 2 after first]; 79 x [other, a hand's steps, written 0 after first]; 3 x [other, a hand's steps, written 1 after first]; 6 x [other, a hand's steps, written 2 after first]; 6 x [other, a hand's steps, written 3 after first]
+ZZL seed 4: 0 moves with a step over 55 mm, 0 over 60 mm
+
+stdout | tests/zz_late.test.ts > zz late > seed 5
+ZZL seed 5: 45 moves in 6840 ticks. By kind: 5 x [card with a way from his hand, a hand's steps, written 1 after first]; 3 x [card with a way from his hand, a hand's steps, written 2 after first]; 1 x [card with a way from his hand, a hand's steps, written 3 after first]; 26 x [other, a hand's steps, written 0 after first]; 8 x [other, a hand's steps, written 2 after first]; 2 x [other, a hand's steps, written 3 after first]
+ZZL seed 5: 0 moves with a step over 55 mm, 0 over 60 mm
+
+stdout | tests/zz_late.test.ts > zz late > seed 6
+ZZL seed 6: 105 moves in 6840 ticks. By kind: 3 x [card with a way from his hand, a hand's steps, written 2 after first]; 8 x [card with a way from his hand, a hand's steps, written 3 after first]; 42 x [other, a hand's steps, written 0 after first]; 1 x [other, a hand's steps, written 1 after first]; 7 x [other, a hand's steps, written 2 after first]; 44 x [other, a hand's steps, written 3 after first]
+ZZL seed 6: 0 moves with a step over 55 mm, 0 over 60 mm
+
+stdout | tests/zz_late.test.ts > zz late > seed 7
+ZZL seed 7: 38 moves in 6840 ticks. By kind: 3 x [card with a way from his hand, a hand's steps, written 2 after first]; 5 x [card with a way from his hand, a hand's steps, written 3 after first]; 23 x [other, a hand's steps, written 0 after first]; 7 x [other, a hand's steps, written 2 after first]
+ZZL seed 7: 0 moves with a step over 55 mm, 0 over 60 mm
+
+stdout | tests/zz_late.test.ts > zz late > seed 8
+ZZL seed 8: 93 moves in 6840 ticks. By kind: 5 x [card with a way from his hand, a hand's steps, written 1 after first]; 6 x [card with a way from his hand, a hand's steps, written 2 after first]; 22 x [other, a hand's steps, written 0 after first]; 49 x [other, a hand's steps, written 1 after first]; 7 x [other, a hand's steps, written 2 after first]; 4 x [other, a hand's steps, written 3 after first]
+ZZL seed 8: 0 moves with a step over 55 mm, 0 over 60 mm
+
+stdout | tests/zz_late.test.ts > zz late > seed 9
+ZZL seed 9: 49 moves in 6840 ticks. By kind: 4 x [card with a way from his hand, a hand's steps, written 0 after first]; 8 x [card with a way from his hand, a hand's steps, written 1 after first]; 28 x [other, a hand's steps, written 0 after first]; 5 x [other, a hand's steps, written 1 after first]; 4 x [other, a hand's steps, written 2 after first]
+ZZL seed 9: 0 moves with a step over 55 mm, 0 over 60 mm
+
+stdout | tests/zz_late.test.ts > zz late > seed 10
+ZZL seed 10: 49 moves in 6840 ticks. By kind: 3 x [card with a way from his hand, a hand's steps, written 1 after first]; 3 x [card with a way from his hand, a hand's steps, written 2 after first]; 3 x [card with a way from his hand, a hand's steps, written 3 after first]; 25 x [other, a hand's steps, written 0 after first]; 3 x [other, a hand's steps, written 1 after first]; 5 x [other, a hand's steps, written 2 after first]; 7 x [other, a hand's steps, written 3 after first]
+ZZL seed 10: 0 moves with a step over 55 mm, 0 over 60 mm
+
+stdout | tests/zz_late.test.ts > zz late > seed 11
+ZZL seed 11: 90 moves in 6840 ticks. By kind: 3 x [card with a way from his hand, a hand's steps, written 1 after first]; 4 x [card with a way from his hand, a hand's steps, written 3 after first]; 56 x [other, a hand's steps, written 0 after first]; 8 x [other, a hand's steps, written 1 after first]; 9 x [other, a hand's steps, written 2 after first]; 10 x [other, a hand's steps, written 3 after first]
+ZZL seed 11: 0 moves with a step over 55 mm, 0 over 60 mm
+
+stdout | tests/zz_late.test.ts > zz late > seed 12
+ZZL seed 12: 53 moves in 6840 ticks. By kind: 3 x [card with a way from his hand, a hand's steps, written 0 after first]; 3 x [card with a way from his hand, a hand's steps, written 2 after first]; 5 x [card with a way from his hand, a hand's steps, written 3 after first]; 28 x [other, a hand's steps, written 0 after first]; 7 x [other, a hand's steps, written 2 after first]; 7 x [other, a hand's steps, written 3 after first]
+ZZL seed 12: 0 moves with a step over 55 mm, 0 over 60 mm
+
+stdout | tests/zz_late.test.ts > zz late > seed 13
+ZZL seed 13: 46 moves in 6840 ticks. By kind: 1 x [card with a way from his hand, a hand's steps, written 1 after first]; 6 x [card with a way from his hand, a hand's steps, written 3 after first]; 24 x [other, a hand's steps, written 0 after first]; 1 x [other, a hand's steps, written 1 after first]; 1 x [other, a hand's steps, written 2 after first]; 13 x [other, a hand's steps, written 3 after first]
+ZZL seed 13: 0 moves with a step over 55 mm, 0 over 60 mm
+
+stdout | tests/zz_late.test.ts > zz late > seed 14
+ZZL seed 14: 53 moves in 6840 ticks. By kind: 3 x [card with a way from his hand, a hand's steps, written 0 after first]; 8 x [card with a way from his hand, a hand's steps, written 1 after first]; 32 x [other, a hand's steps, written 0 after first]; 4 x [other, a hand's steps, written 1 after first]; 3 x [other, a hand's steps, written 2 after first]; 3 x [other, a hand's steps, written 3 after first]
+ZZL seed 14: 0 moves with a step over 55 mm, 0 over 60 mm
+
+stdout | tests/zz_late.test.ts > zz late > seed 15
+ZZL seed 15: 84 moves in 6840 ticks. By kind: 8 x [card with a way from his hand, a hand's steps, written 0 after first]; 6 x [card with a way from his hand, a hand's steps, written 1 after first]; 5 x [card with a way from his hand, a hand's steps, written 2 after first]; 29 x [other, a hand's steps, written 0 after first]; 1 x [other, a hand's steps, written 1 after first]; 34 x [other, a hand's steps, written 2 after first]; 1 x [other, a hand's steps, written 3 after first]
+ZZL seed 15: 2 moves with a step over 55 mm, 0 over 60 mm
+ZZL seed 15: 59.1 mm at tick 8699, part stands: card.33, Sal gather card nth 17 of 27; first 8690, written 8692, touch 8702; ticks from written to touch 10
+ZZL seed 15: 56.1 mm at tick 8701, part stands: card.1, Sal gather card nth 1 of 27; first 8690, written 8692, touch 8702; ticks from written to touch 10
+
+stdout | tests/zz_late.test.ts > zz late > seed 16
+ZZL seed 16: 106 moves in 6840 ticks. By kind: 3 x [card with a way from his hand, a hand's steps, written 0 after first]; 3 x [card with a way from his hand, a hand's steps, written 1 after first]; 1 x [card with a way from his hand, a hand's steps, written 3 after first]; 34 x [other, a hand's steps, written 0 after first]; 9 x [other, a hand's steps, written 1 after first]; 52 x [other, a hand's steps, written 2 after first]; 4 x [other, a hand's steps, written 3 after first]
+ZZL seed 16: 0 moves with a step over 55 mm, 0 over 60 mm
+
+stdout | tests/zz_late.test.ts > zz late > seed 17
+ZZL seed 17: 47 moves in 6840 ticks. By kind: 5 x [card with a way from his hand, a hand's steps, written 0 after first]; 6 x [card with a way from his hand, a hand's steps, written 1 after first]; 23 x [other, a hand's steps, written 0 after first]; 6 x [other, a hand's steps, written 1 after first]; 7 x [other, a hand's steps, written 2 after first]
+ZZL seed 17: 0 moves with a step over 55 mm, 0 over 60 mm
+
+stdout | tests/zz_late.test.ts > zz late > seed 18
+ZZL seed 18: 45 moves in 6840 ticks. By kind: 5 x [card with a way from his hand, a hand's steps, written 0 after first]; 5 x [card with a way from his hand, a hand's steps, written 2 after first]; 28 x [other, a hand's steps, written 0 after first]; 2 x [other, a hand's steps, written 1 after first]; 1 x [other, a hand's steps, written 2 after first]; 4 x [other, a hand's steps, written 3 after first]
+ZZL seed 18: 0 moves with a step over 55 mm, 0 over 60 mm
+
+stdout | tests/zz_late.test.ts > zz late > seed 19
+ZZL seed 19: 41 moves in 6840 ticks. By kind: 5 x [card with a way from his hand, a hand's steps, written 1 after first]; 1 x [card with a way from his hand, a hand's steps, written 2 after first]; 3 x [card with a way from his hand, a hand's steps, written 3 after first]; 26 x [other, a hand's steps, written 0 after first]; 2 x [other, a hand's steps, written 2 after first]; 4 x [other, a hand's steps, written 3 after first]
+ZZL seed 19: 0 moves with a step over 55 mm, 0 over 60 mm
+
+stdout | tests/zz_late.test.ts > zz late > seed 20
+ZZL seed 20: 53 moves in 6840 ticks. By kind: 8 x [card with a way from his hand, a hand's steps, written 0 after first]; 3 x [card with a way from his hand, a hand's steps, written 3 after first]; 28 x [other, a hand's steps, written 0 after first]; 8 x [other, a hand's steps, written 1 after first]; 3 x [other, a hand's steps, written 2 after first]; 3 x [other, a hand's steps, written 3 after first]
+ZZL seed 20: 0 moves with a step over 55 mm, 0 over 60 mm
+
+stdout | tests/zz_late.test.ts > zz late > seed 21
+ZZL seed 21: 52 moves in 6840 ticks. By kind: 1 x [card with a way from his hand, a hand's steps, written 0 after first]; 11 x [card with a way from his hand, a hand's steps, written 3 after first]; 28 x [other, a hand's steps, written 0 after first]; 4 x [other, a hand's steps, written 1 after first]; 2 x [other, a hand's steps, written 2 after first]; 6 x [other, a hand's steps, written 3 after first]
+ZZL seed 21: 0 moves with a step over 55 mm, 0 over 60 mm
+
+stdout | tests/zz_late.test.ts > zz late > seed 22
+ZZL seed 22: 51 moves in 6840 ticks. By kind: 9 x [card with a way from his hand, a hand's steps, written 1 after first]; 22 x [other, a hand's steps, written 0 after first]; 11 x [other, a hand's steps, written 1 after first]; 3 x [other, a hand's steps, written 2 after first]; 6 x [other, a hand's steps, written 3 after first]
+ZZL seed 22: 0 moves with a step over 55 mm, 0 over 60 mm
+
+stdout | tests/zz_late.test.ts > zz late > seed 23
+ZZL seed 23: 56 moves in 6840 ticks. By kind: 3 x [card with a way from his hand, a hand's steps, written 1 after first]; 6 x [card with a way from his hand, a hand's steps, written 3 after first]; 30 x [other, a hand's steps, written 0 after first]; 3 x [other, a hand's steps, written 1 after first]; 3 x [other, a hand's steps, written 2 after first]; 11 x [other, a hand's steps, written 3 after first]
+ZZL seed 23: 0 moves with a step over 55 mm, 0 over 60 mm
+
+stdout | tests/zz_late.test.ts > zz late > seed 24
+ZZL seed 24: 43 moves in 6840 ticks. By kind: 4 x [card with a way from his hand, a hand's steps, written 0 after first]; 3 x [card with a way from his hand, a hand's steps, written 2 after first]; 25 x [other, a hand's steps, written 0 after first]; 1 x [other, a hand's steps, written 1 after first]; 4 x [other, a hand's steps, written 2 after first]; 6 x [other, a hand's steps, written 3 after first]
+ZZL seed 24: 0 moves with a step over 55 mm, 0 over 60 mm
+
+ ✓ |unit| tests/zz_late.test.ts (24 tests) 127784ms
+     ✓ seed 1  5135ms
+     ✓ seed 2  6858ms
+     ✓ seed 3  5402ms
+     ✓ seed 4  3992ms
+     ✓ seed 5  6764ms
+     ✓ seed 6  3641ms
+     ✓ seed 7  4722ms
+     ✓ seed 8  4087ms
+     ✓ seed 9  5736ms
+     ✓ seed 10  6012ms
+     ✓ seed 11  3775ms
+     ✓ seed 12  6221ms
+     ✓ seed 13  5747ms
+     ✓ seed 14  5880ms
+     ✓ seed 15  5648ms
+     ✓ seed 16  3127ms
+     ✓ seed 17  5964ms
+     ✓ seed 18  5854ms
+     ✓ seed 19  5683ms
+     ✓ seed 20  5958ms
+     ✓ seed 21  4059ms
+     ✓ seed 22  5889ms
+     ✓ seed 23  5916ms
+     ✓ seed 24  5712ms
+
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+   Start at  02:09:12
+   Duration  130.29s (transform 1.83s, setup 0ms, import 2.34s, tests 127.78s, environment 0ms)
+
+EXIT 0 END 7:11:23 PM
+after: status 0

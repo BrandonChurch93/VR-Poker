@@ -1,0 +1,47 @@
+HEAD 3d532969e4cbbdee711ac2e2ff9962a75e84be64, with tests/table.gatherslot.test.ts of d35cc6936c0bdc50f8b33acfccf9858153a24948 copied in
+START 7:06:43 PM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/table.gatherslot.test.ts > a card that leaves a man's fan is stamped as the card of the fan it was in (B5949 (2)) > seed 2: every card stamped on the tick it leaves a man's fan carries its place in that fan; at least one is read
+MEASURED seed 2, 6840 ticks, the world alone: 40 cards stamped on the tick they left a man's fan, 0 with another place than they had in it
+
+stdout | tests/table.gatherslot.test.ts > a card that leaves a man's fan is stamped as the card of the fan it was in (B5949 (2)) > seed 5: every card stamped on the tick it leaves a man's fan carries its place in that fan; at least one is read
+MEASURED seed 5, 6840 ticks, the world alone: 25 cards stamped on the tick they left a man's fan, 0 with another place than they had in it
+
+stdout | tests/table.gatherslot.test.ts > a card that leaves a man's fan is stamped as the card of the fan it was in (B5949 (2)) > seed 9: every card stamped on the tick it leaves a man's fan carries its place in that fan; at least one is read
+MEASURED seed 9, 6840 ticks, the world alone: 35 cards stamped on the tick they left a man's fan, 0 with another place than they had in it
+
+stdout | tests/table.gatherslot.test.ts > a card that leaves a man's fan is stamped as the card of the fan it was in (B5949 (2)) > seed 15: every card stamped on the tick it leaves a man's fan carries its place in that fan; at least one is read
+MEASURED seed 15, 6840 ticks, the world alone: 40 cards stamped on the tick they left a man's fan, 4 with another place than they had in it: card.30 tick 8691: was card 2 of 5 in Donnie's fan, stamped 2 of 4 (now deck); card.33 tick 8691: was card 1 of 5 in Donnie's fan, stamped 1 of 3 (now deck); card.35 tick 8691: was card 0 of 5 in Donnie's fan, stamped 0 of 2 (now deck); card.36 tick 8691: was card 3 of 5 in Donnie's fan, stamped 0 of 1 (now deck)
+
+ ❯ |unit| tests/table.gatherslot.test.ts (4 tests | 1 failed) 25575ms
+     ✓ seed 2: every card stamped on the tick it leaves a man's fan carries its place in that fan; at least one is read  7503ms
+     ✓ seed 5: every card stamped on the tick it leaves a man's fan carries its place in that fan; at least one is read  7036ms
+     ✓ seed 9: every card stamped on the tick it leaves a man's fan carries its place in that fan; at least one is read  5597ms
+     × seed 15: every card stamped on the tick it leaves a man's fan carries its place in that fan; at least one is read 5438ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/table.gatherslot.test.ts > a card that leaves a man's fan is stamped as the card of the fan it was in (B5949 (2)) > seed 15: every card stamped on the tick it leaves a man's fan carries its place in that fan; at least one is read
+AssertionError: stamped with another place than it had in the fan: card.30 tick 8691: was card 2 of 5 in Donnie's fan, stamped 2 of 4 (now deck); card.33 tick 8691: was card 1 of 5 in Donnie's fan, stamped 1 of 3 (now deck); card.35 tick 8691: was card 0 of 5 in Donnie's fan, stamped 0 of 2 (now deck); card.36 tick 8691: was card 3 of 5 in Donnie's fan, stamped 0 of 1 (now deck): expected 4 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 4
+
+ ❯ tests/table.gatherslot.test.ts:59:114
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  02:06:44
+   Duration  28.05s (transform 1.77s, setup 0ms, import 2.29s, tests 25.57s, environment 0ms)
+
+EXIT 1 END 7:07:12 PM
+after: status 0

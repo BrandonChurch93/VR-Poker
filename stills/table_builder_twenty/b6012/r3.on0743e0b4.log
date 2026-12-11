@@ -1,0 +1,117 @@
+HEAD 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5
+START 7:14:15 PM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/table.gatherslot.test.ts > a card that leaves a man's fan is stamped as the card of the fan it was in (B5949 (2)) > seed 2: every card stamped on the tick it leaves a man's fan carries its place in that fan; at least one is read
+MEASURED seed 2, 6840 ticks, the world alone: 40 cards stamped on the tick they left a man's fan, 0 with another place than they had in it
+
+stdout | tests/table.handsteps.moreseeds.test.ts > hand.whole with a made-up giver for the three men, the seeds 10, 11 and 15: every move of chips or cards by a man's hand, as drawn (B5949, 1) > seed 10: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+Hand steps, MEASURED (hand.whole, seed 10, made-up giver): 49 moves {"Donnie ante stack":1,"Vince ante stack":1,"Sal ante stack":1,"Sal deal card":32,"Donnie bet stack":3,"Vince call stack":1,"Sal call stack":1,"Donnie discard card":3,"Vince discard card":3,"Sal discard card":3}; left early 0; over 30 mm at the touch 0 (farthest 20.0 mm); over 60 mm in a tick 1 (longest 62.2 mm: card.21, Donnie discard, tick 5877, stands); a move begun before the one before had landed 0, of them a step over 60 mm 0; no steps {}. The moves over 60 mm: card.21, Donnie discard, place 1 of 3: 62.2 mm at tick 5877, stands; the move's first tick 5873, his action written 5876, the touch 5881.
+
+stdout | tests/table.handsteps.moreseeds.test.ts > hand.whole with a made-up giver for the three men, the seeds 10, 11 and 15: every move of chips or cards by a man's hand, as drawn (B5949, 1) > seed 11: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+Hand steps, MEASURED (hand.whole, seed 11, made-up giver): 90 moves {"Donnie ante stack":1,"Vince ante stack":1,"Sal ante stack":1,"Sal deal card":27,"Donnie bet stack":3,"Vince call stack":8,"Sal raise stack":6,"Donnie call stack":1,"Donnie discard card":3,"Vince discard card":3,"Sal discard card":1,"Donnie raise stack":4,"Sal call stack":2,"Sal pot stack":29}; left early 0; over 30 mm at the touch 0 (farthest 20.0 mm); over 60 mm in a tick 1 (longest 62.2 mm: card.19, Donnie discard, tick 6509, stands); a move begun before the one before had landed 0, of them a step over 60 mm 0; no steps {}. The moves over 60 mm: card.19, Donnie discard, place 1 of 3: 62.2 mm at tick 6509, stands; the move's first tick 6505, his action written 6508, the touch 6513.
+
+stdout | tests/table.gatherslot.test.ts > a card that leaves a man's fan is stamped as the card of the fan it was in (B5949 (2)) > seed 5: every card stamped on the tick it leaves a man's fan carries its place in that fan; at least one is read
+MEASURED seed 5, 6840 ticks, the world alone: 25 cards stamped on the tick they left a man's fan, 0 with another place than they had in it
+
+stdout | tests/table.handsteps.moreseeds.test.ts > hand.whole with a made-up giver for the three men, the seeds 10, 11 and 15: every move of chips or cards by a man's hand, as drawn (B5949, 1) > seed 15: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+Hand steps, MEASURED (hand.whole, seed 15, made-up giver): 84 moves {"Donnie ante stack":1,"Vince ante stack":1,"Sal ante stack":1,"Sal deal card":27,"Sal bet stack":1,"Donnie call stack":1,"Vince fold card":5,"Donnie discard card":3,"Sal discard card":1,"Donnie bet stack":2,"Sal fold card":5,"Donnie pot stack":9,"Sal gather card":27}; left early 0; over 30 mm at the touch 0 (farthest 20.0 mm); over 60 mm in a tick 2 (longest 64.1 mm: card.33, Sal gather, tick 8695, stands); a move begun before the one before had landed 0, of them a step over 60 mm 0; no steps {}. The moves over 60 mm: card.1, Sal gather, place 2 of 27: 61.4 mm at tick 8693, stands; the move's first tick 8690, his action written 8692, the touch 8702; card.33, Sal gather, place 18 of 27: 64.1 mm at tick 8693, stands; the move's first tick 8690, his action written 8692, the touch 8702.
+
+ ❯ |unit| tests/table.handsteps.moreseeds.test.ts (3 tests | 3 failed) 19156ms
+     × seed 10: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick 8724ms
+     × seed 11: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick 4414ms
+     × seed 15: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick 6017ms
+stdout | tests/table.gatherslot.test.ts > a card that leaves a man's fan is stamped as the card of the fan it was in (B5949 (2)) > seed 9: every card stamped on the tick it leaves a man's fan carries its place in that fan; at least one is read
+MEASURED seed 9, 6840 ticks, the world alone: 35 cards stamped on the tick they left a man's fan, 0 with another place than they had in it
+
+stdout | tests/table.gatherslot.test.ts > a card that leaves a man's fan is stamped as the card of the fan it was in (B5949 (2)) > seed 15: every card stamped on the tick it leaves a man's fan carries its place in that fan; at least one is read
+MEASURED seed 15, 6840 ticks, the world alone: 40 cards stamped on the tick they left a man's fan, 4 with another place than they had in it: card.30 tick 8691: was card 2 of 5 in Donnie's fan, stamped 2 of 4 (now deck); card.33 tick 8691: was card 1 of 5 in Donnie's fan, stamped 1 of 3 (now deck); card.35 tick 8691: was card 0 of 5 in Donnie's fan, stamped 0 of 2 (now deck); card.36 tick 8691: was card 3 of 5 in Donnie's fan, stamped 0 of 1 (now deck)
+
+ ❯ |unit| tests/table.gatherslot.test.ts (4 tests | 1 failed) 25828ms
+     ✓ seed 2: every card stamped on the tick it leaves a man's fan carries its place in that fan; at least one is read  8214ms
+     ✓ seed 5: every card stamped on the tick it leaves a man's fan carries its place in that fan; at least one is read  6658ms
+     ✓ seed 9: every card stamped on the tick it leaves a man's fan carries its place in that fan; at least one is read  5583ms
+     × seed 15: every card stamped on the tick it leaves a man's fan carries its place in that fan; at least one is read 5371ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/table.gatherslot.test.ts > a card that leaves a man's fan is stamped as the card of the fan it was in (B5949 (2)) > seed 15: every card stamped on the tick it leaves a man's fan carries its place in that fan; at least one is read
+AssertionError: stamped with another place than it had in the fan: card.30 tick 8691: was card 2 of 5 in Donnie's fan, stamped 2 of 4 (now deck); card.33 tick 8691: was card 1 of 5 in Donnie's fan, stamped 1 of 3 (now deck); card.35 tick 8691: was card 0 of 5 in Donnie's fan, stamped 0 of 2 (now deck); card.36 tick 8691: was card 3 of 5 in Donnie's fan, stamped 0 of 1 (now deck): expected 4 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 4
+
+ ❯ tests/table.gatherslot.test.ts:59:114
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |unit| tests/table.handsteps.moreseeds.test.ts > hand.whole with a made-up giver for the three men, the seeds 10, 11 and 15: every move of chips or cards by a man's hand, as drawn (B5949, 1) > seed 10: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+AssertionError: the moves with a step over 60 mm: card.21, Donnie discard, place 1 of 3: 62.2 mm at tick 5877, stands; the move's first tick 5873, his action written 5876, the touch 5881: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/table.handsteps.moreseeds.test.ts:151:83
+    149|       expect(r.leftEarly).toBe(0);
+    150|       expect(r.farAtTouch).toBe(0);
+    151|       expect(r.over60, `the moves with a step over 60 mm: ${r.overs.jo…
+       |                                                                                   ^
+    152|       expect(r.noSteps).toEqual({});
+    153|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |unit| tests/table.handsteps.moreseeds.test.ts > hand.whole with a made-up giver for the three men, the seeds 10, 11 and 15: every move of chips or cards by a man's hand, as drawn (B5949, 1) > seed 11: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+AssertionError: the moves with a step over 60 mm: card.19, Donnie discard, place 1 of 3: 62.2 mm at tick 6509, stands; the move's first tick 6505, his action written 6508, the touch 6513: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/table.handsteps.moreseeds.test.ts:151:83
+    149|       expect(r.leftEarly).toBe(0);
+    150|       expect(r.farAtTouch).toBe(0);
+    151|       expect(r.over60, `the moves with a step over 60 mm: ${r.overs.jo…
+       |                                                                                   ^
+    152|       expect(r.noSteps).toEqual({});
+    153|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |unit| tests/table.handsteps.moreseeds.test.ts > hand.whole with a made-up giver for the three men, the seeds 10, 11 and 15: every move of chips or cards by a man's hand, as drawn (B5949, 1) > seed 15: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+AssertionError: the moves with a step over 60 mm: card.1, Sal gather, place 2 of 27: 61.4 mm at tick 8693, stands; the move's first tick 8690, his action written 8692, the touch 8702; card.33, Sal gather, place 18 of 27: 64.1 mm at tick 8693, stands; the move's first tick 8690, his action written 8692, the touch 8702: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/table.handsteps.moreseeds.test.ts:151:83
+    149|       expect(r.leftEarly).toBe(0);
+    150|       expect(r.farAtTouch).toBe(0);
+    151|       expect(r.over60, `the moves with a step over 60 mm: ${r.overs.jo…
+       |                                                                                   ^
+    152|       expect(r.noSteps).toEqual({});
+    153|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 3 passed (7)
+   Start at  02:14:16
+   Duration  28.31s (transform 3.49s, setup 0ms, import 4.58s, tests 44.98s, environment 0ms)
+
+exit 1
+END 7:14:44 PM status 0
