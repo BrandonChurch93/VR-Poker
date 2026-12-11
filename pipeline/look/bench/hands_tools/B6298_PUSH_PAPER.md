@@ -59,3 +59,17 @@ STATED to me by the lead. His tool I read by file at 0c965fce (tests/shop.takemo
 - (TF8) the left hand at the flare reads -6.2 mm against the bottle in 90 of 90 on 1c6baf8b and on f0aca6de,
   the bottle not leaving its place. By sum: the open thumb's tip.
 - (TF9) one dart start of the right hand reads -0.1 mm against the glass on f0aca6de.
+
+## WHEN THE THUMB CLOSES ON A TAKE, BY FILE, 09:01 MT
+- poses.ts 67-70 (graspPose): the pose a take reaches to has pinch 0 and the open curls (thumb 0.05): the hand
+  comes to the grasp's place OPEN.
+- scripted.ts 462-476 (take): the reach to that pose; then a pause there of 0.05 to 0.2 s
+  (config/showcase.json 1160: 3 to 12 ticks at 60 a second), the hand still open; then the closing over
+  0.1 s (6 ticks) to the closed shape (poses.ts 64: for a pinch, pinch 1 and the pinch's rest curls), on
+  which the thing is held.
+- So by file the open thumb stands at the grasp's flat place for the whole pause and the first of the closing,
+  3 to 12 ticks and more, before the hold: those ticks lie in his way down. A least clearance that is the
+  same in 90 of 90 starts fits a hand standing still in one pose at one place; it does not fit a way that the
+  seed draws. BY FILE, not MEASURED.
+- And a hand that stands still pushes nothing (queries.ts 793): through the pause the push's first gate is
+  shut as well as its third.
