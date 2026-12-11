@@ -1,0 +1,31 @@
+import json,struct,sys,math
+exec(open('/tmp/eye_read3.py').read().split("print('head mesh'")[0])
+# controls of the ray test
+for nm in ('eyeball_L',):
+    node=[n for n in js['nodes'] if n.get('name')==nm][0]; tr=node['translation']
+    for label,o,d in (('from the ball middle straight back (-Z)',tr,[0,0,-1]),('from the ball middle straight up (+Y)',tr,[0,1,0]),('from the ball middle straight ahead (+Z)',tr,[0,0,1]),('from 12 mm above the ball middle straight ahead (+Z)',[tr[0],tr[1]+0.012,tr[2]],[0,0,1]),('from 12 mm below the ball middle straight ahead (+Z)',[tr[0],tr[1]-0.012,tr[2]],[0,0,1]),('from 7 mm below straight ahead (+Z)',[tr[0],tr[1]-0.007,tr[2]],[0,0,1]),('from 9 mm below straight ahead (+Z)',[tr[0],tr[1]-0.009,tr[2]],[0,0,1]),('from 7 mm above straight ahead (+Z)',[tr[0],tr[1]+0.007,tr[2]],[0,0,1])):
+        h=ray(o,d); print(' control,',nm,label,':',('%d hits, nearest %.2f mm, _PART %d'%(len(h),h[0][0]*1000,h[0][2])) if h else 'no hit')
+for nm in ('eyeball_L','eyeball_R'):
+    node=[n for n in js['nodes'] if n.get('name')==nm][0]
+    pr=js['meshes'][node['mesh']]['primitives'][0]
+    P=acc(pr['attributes']['POSITION']); T=acc(pr['indices']); N=acc(pr['attributes']['NORMAL'])
+    key={}
+    def same(i):
+        k=(round(P[3*i],6),round(P[3*i+1],6),round(P[3*i+2],6)); return key.setdefault(k,len(key))
+    tris=[tuple(same(T[3*t+j]) for j in range(3)) for t in range(len(T)//3)]
+    edges={}
+    for t,(a,b,c) in enumerate(tris):
+        for u,v in ((a,b),(b,c),(c,a)): edges.setdefault((u,v),[]).append(t)
+    def fn(t):
+        a,bb,c=T[3*t:3*t+3]; A=P[3*a:3*a+3];B=P[3*bb:3*bb+3];C=P[3*c:3*c+3]
+        n=cross(sub(B,A),sub(C,A)); L=math.sqrt(dot(n,n)) or 1; return [x/L for x in n]
+    for t in (22,23):
+        a,b,c=tris[t]; out=[]
+        for u,v in ((a,b),(b,c),(c,a)):
+            opp=edges.get((v,u),[]); samedir=[x for x in edges.get((u,v),[]) if x!=t]
+            out.append('edge: across it triangle(s) %s wound the matching way%s'%(opp, ('; triangle(s) %s wound the SAME way along it'%samedir) if samedir else ''))
+        nb=set(x for u,v in ((a,b),(b,c),(c,a)) for x in edges.get((v,u),[]))
+        ang=[round(math.degrees(math.acos(max(-1,min(1,dot(fn(t),fn(x)))))),1) for x in sorted(nb)]
+        # stored point normals vs face normal
+        pn=[round(dot(fn(t),N[3*i:3*i+3]),3) for i in T[3*t:3*t+3]]
+        print(' ',nm,'triangle',t,'|',' | '.join(out),'| angle of its face to each neighbour (deg)',dict(zip(sorted(nb),ang)),'| its face normal against its three stored point normals (cos)',pn,'| face normal',[round(x,3) for x in fn(t)])

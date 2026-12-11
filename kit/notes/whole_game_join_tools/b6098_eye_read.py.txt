@@ -1,0 +1,53 @@
+import json,struct,sys,math
+f=sys.argv[1]
+b=open(f,'rb').read()
+assert struct.unpack_from('<I',b,0)[0]==0x46546c67
+at=12;js=None;bn=None
+while at<len(b):
+    ln,kind=struct.unpack_from('<II',b,at); body=b[at+8:at+8+ln]
+    if kind==0x4e4f534a: js=json.loads(body)
+    elif kind==0x004e4942: bn=body
+    at+=8+ln
+SZ={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4}
+def acc(i):
+    a=js['accessors'][i]; bv=js['bufferViews'][a['bufferView']]; per=SZ[a['type']]; t=a['componentType']
+    w=4 if t in(5126,5125) else 2 if t in(5123,5122) else 1
+    fmt={5126:'f',5125:'I',5123:'H',5122:'h',5121:'B',5120:'b'}[t]
+    stride=bv.get('byteStride',w*per); st=bv.get('byteOffset',0)+a.get('byteOffset',0)
+    return [struct.unpack_from('<'+fmt,bn,st+i*stride+k*w)[0] for i in range(a['count']) for k in range(per)]
+print('file',f,'bytes',len(b))
+print('meshes:',[(m.get('name'),len(m['primitives'])) for m in js['meshes']])
+for mi,m in enumerate(js['meshes']):
+    if not str(m.get('name','')).startswith('eyeball'): continue
+    node=[n for n in js['nodes'] if n.get('mesh')==mi]
+    print('==',m['name'],'node',[{k:v for k,v in n.items() if k in('name','translation','rotation','scale','matrix','skin')} for n in node])
+    allP=[]
+    prims=[]
+    for pr in m['primitives']:
+        P=acc(pr['attributes']['POSITION']); T=acc(pr['indices']); N=acc(pr['attributes']['NORMAL']) if 'NORMAL' in pr['attributes'] else None
+        prims.append((P,T,N,pr)); allP+=P
+    lo=[min(allP[k::3]) for k in range(3)]; hi=[max(allP[k::3]) for k in range(3)]
+    mid=[(lo[k]+hi[k])/2 for k in range(3)]
+    print('  box lo',[round(x,5) for x in lo],'hi',[round(x,5) for x in hi],'middle',[round(x,5) for x in mid],'half sizes',[round((hi[k]-lo[k])/2,5) for k in range(3)])
+    for pi,(P,T,N,pr) in enumerate(prims):
+        n=len(T)//3; out=0; bad=[]
+        for t in range(n):
+            a,bb,c=T[3*t:3*t+3]
+            A=P[3*a:3*a+3];B=P[3*bb:3*bb+3];C=P[3*c:3*c+3]
+            u=[B[k]-A[k] for k in range(3)]; v=[C[k]-A[k] for k in range(3)]
+            nx=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]]
+            cen=[(A[k]+B[k]+C[k])/3-mid[k] for k in range(3)]
+            d=sum(nx[k]*cen[k] for k in range(3))
+            if d>0: out+=1
+            else: bad.append((t,(a,bb,c),A,B,C,nx,cen,d))
+        print('  primitive',pi,'material',js['materials'][pr['material']].get('name') if 'material' in pr else None,'points',len(P)//3,'triangles',n,'facing out',out)
+        for t,idx,A,B,C,nx,cen,d in bad:
+            area=0.5*math.sqrt(sum(x*x for x in nx)); r=math.sqrt(sum(x*x for x in cen))
+            nn=math.sqrt(sum(x*x for x in nx)) or 1
+            cosang=d/(nn*r) if r else 0
+            print('   NOT OUT: triangle',t,'points',idx)
+            for nm,X in (('a',A),('b',B),('c',C)): print('     ',nm,[round(x,6) for x in X])
+            print('      area mm2',round(area*1e6,6),'| its middle from the ball middle (x,y,z) mm',[round(x*1000,3) for x in cen],'dist mm',round(r*1000,3),'| dot',d,'| cos(face normal, outward)',round(cosang,4))
+            print('      edge lengths mm',[round(1000*math.dist(p,q),4) for p,q in ((A,B),(B,C),(C,A))])
+            same=[(i,j) for i,j,p,q in ((idx[0],idx[1],A,B),(idx[1],idx[2],B,C),(idx[2],idx[0],C,A)) if p==q]
+            print('      points at one place:',same)

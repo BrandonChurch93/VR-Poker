@@ -1,0 +1,78 @@
+== python3 /tmp/eye_read.py public/assets/men/sal-head.rough.glb
+file public/assets/men/sal-head.rough.glb bytes 3397200
+meshes: [('cigar.001', 1), ('eyeball_L.001', 1), ('eyeball_R.001', 1), ('head.001', 1), ('cigar_3', 1)]
+== eyeball_L.001 node [{'name': 'eyeball_L', 'translation': [0.041324373334646225, 0.00024273635062854737, 0.0069832275621593]}]
+  box lo [-0.01692, -0.01935, -0.02154] hi [0.01972, 0.02042, 0.02154] middle [0.0014, 0.00053, 0.0] half sizes [0.01832, 0.01988, 0.02154]
+  primitive 0 material clay_eye_atlas points 302 triangles 428 facing out 426
+   NOT OUT: triangle 22 points (17, 29, 30)
+      a [-0.001889, -0.007049, 0.02027]
+      b [-0.006982, -0.005004, 0.018113]
+      c [0.003234, -0.005725, 0.01621]
+      area mm2 18.256963 | its middle from the ball middle (x,y,z) mm [-3.28, -6.459, 18.198] dist mm 19.586 | dot -9.062087339995184e-08 | cos(face normal, outward) -0.1267
+      edge lengths mm [5.8975, 10.4168, 6.6695]
+      points at one place: []
+   NOT OUT: triangle 23 points (17, 30, 18)
+      a [-0.001889, -0.007049, 0.02027]
+      b [0.003234, -0.005725, 0.01621]
+      c [-0.0, -0.007298, 0.02027]
+      area mm2 4.30381 | its middle from the ball middle (x,y,z) mm [-0.952, -7.223, 18.917] dist mm 20.271 | dot -1.505724061059229e-08 | cos(face normal, outward) -0.0863
+      edge lengths mm [6.6695, 5.4239, 1.9051]
+      points at one place: []
+== eyeball_R.001 node [{'name': 'eyeball_R', 'translation': [-0.0413125604391098, -0.0003004325262736529, 0.006917301099747419]}]
+  box lo [-0.01972, -0.01966, -0.02154] hi [0.01777, 0.02042, 0.02154] middle [-0.00098, 0.00038, 0.0] half sizes [0.01874, 0.02004, 0.02154]
+  primitive 0 material clay_eye_atlas points 302 triangles 428 facing out 426
+   NOT OUT: triangle 22 points (17, 29, 30)
+      a [-0.001889, -0.007049, 0.02027]
+      b [-0.006406, -0.004591, 0.016618]
+      c [0.003596, -0.006366, 0.018026]
+      area mm2 17.274832 | its middle from the ball middle (x,y,z) mm [-0.59, -6.382, 18.305] dist mm 19.395 | dot -1.0898194111393379e-07 | cos(face normal, outward) -0.1626
+      edge lengths mm [6.3075, 10.2557, 5.9654]
+      points at one place: []
+   NOT OUT: triangle 23 points (17, 30, 18)
+      a [-0.001889, -0.007049, 0.02027]
+      b [0.003596, -0.006366, 0.018026]
+      c [-0.0, -0.007298, 0.02027]
+      area mm2 2.515802 | its middle from the ball middle (x,y,z) mm [1.546, -7.284, 19.522] dist mm 20.894 | dot -2.179523667563272e-08 | cos(face normal, outward) -0.2073
+      edge lengths mm [5.9654, 4.34, 1.9051]
+      points at one place: []
+== python3 /tmp/eye_read3.py public/assets/men/sal-head.rough.glb
+head mesh head.001 points 6525 triangles 11709 | _PART values seen [0, 1, 2, 3, 4, 5]
+head node extras keys []
+  eyeball_L points at z 21.54 mm: 24, distance from the z axis 0.00 to 0.00 mm
+  eyeball_L points at z 21.46 mm: 24, distance from the z axis 1.86 to 1.86 mm
+  eyeball_L points at z 21.22 mm: 24, distance from the z axis 3.70 to 3.70 mm
+  eyeball_L points at z 20.27 mm: 34, distance from the z axis 7.30 to 7.30 mm
+  eyeball_L triangle 22: middle in the head (mm) [39.45, -5.68, 25.18]; 19.5 deg below and -10.2 deg to +X of straight ahead from the ball middle; ray straight ahead (+Z): hits nothing of the head mesh
+  eyeball_L triangle 22: middle in the head (mm) [39.45, -5.68, 25.18]; 19.5 deg below and -10.2 deg to +X of straight ahead from the ball middle; ray outward from the ball middle: hits nothing of the head mesh
+  eyeball_L triangle 23: middle in the head (mm) [41.77, -6.45, 25.9]; 20.9 deg below and -2.9 deg to +X of straight ahead from the ball middle; ray straight ahead (+Z): hits nothing of the head mesh
+  eyeball_L triangle 23: middle in the head (mm) [41.77, -6.45, 25.9]; 20.9 deg below and -2.9 deg to +X of straight ahead from the ball middle; ray outward from the ball middle: hits nothing of the head mesh
+  eyeball_R points at z 21.54 mm: 24, distance from the z axis 0.00 to 0.00 mm
+  eyeball_R points at z 21.46 mm: 24, distance from the z axis 1.86 to 1.86 mm
+  eyeball_R points at z 21.22 mm: 24, distance from the z axis 3.70 to 3.70 mm
+  eyeball_R points at z 20.27 mm: 34, distance from the z axis 7.30 to 7.30 mm
+  eyeball_R triangle 22: middle in the head (mm) [-42.88, -6.3, 25.22]; 19.2 deg below and -1.8 deg to +X of straight ahead from the ball middle; ray straight ahead (+Z): hits nothing of the head mesh
+  eyeball_R triangle 22: middle in the head (mm) [-42.88, -6.3, 25.22]; 19.2 deg below and -1.8 deg to +X of straight ahead from the ball middle; ray outward from the ball middle: hits nothing of the head mesh
+  eyeball_R triangle 23: middle in the head (mm) [-40.74, -7.2, 26.44]; 20.5 deg below and 4.5 deg to +X of straight ahead from the ball middle; ray straight ahead (+Z): hits nothing of the head mesh
+  eyeball_R triangle 23: middle in the head (mm) [-40.74, -7.2, 26.44]; 20.5 deg below and 4.5 deg to +X of straight ahead from the ball middle; ray outward from the ball middle: hits nothing of the head mesh
+== python3 /tmp/eye_read4.py public/assets/men/sal-head.rough.glb
+ control, eyeball_L from the ball middle straight back (-Z) : 3 hits, nearest 14.16 mm, _PART 0
+ control, eyeball_L from the ball middle straight up (+Y) : 2 hits, nearest 27.02 mm, _PART 0
+ control, eyeball_L from the ball middle straight ahead (+Z) : no hit
+ control, eyeball_L from 12 mm above the ball middle straight ahead (+Z) : 2 hits, nearest 19.16 mm, _PART 0
+ control, eyeball_L from 12 mm below the ball middle straight ahead (+Z) : 2 hits, nearest 19.55 mm, _PART 0
+ control, eyeball_L from 7 mm below straight ahead (+Z) : no hit
+ control, eyeball_L from 9 mm below straight ahead (+Z) : 2 hits, nearest 21.50 mm, _PART 0
+ control, eyeball_L from 7 mm above straight ahead (+Z) : 2 hits, nearest 23.57 mm, _PART 0
+  eyeball_L triangle 22 | edge: across it triangle(s) [21] wound the matching way | edge: across it triangle(s) [46] wound the matching way | edge: across it triangle(s) [23] wound the matching way | angle of its face to each neighbour (deg) {21: 172.1, 23: 2.9, 46: 100.8} | its face normal against its three stored point normals (cos) [-0.448, -0.157, -0.18] | face normal [-0.149, -0.869, -0.472]
+  eyeball_L triangle 23 | edge: across it triangle(s) [22] wound the matching way | edge: across it triangle(s) [24] wound the matching way | edge: across it triangle(s) [424] wound the matching way | angle of its face to each neighbour (deg) {22: 2.9, 24: 17.4, 424: 172.1} | its face normal against its three stored point normals (cos) [-0.418, -0.137, -0.419] | face normal [-0.117, -0.891, -0.439]
+  eyeball_R triangle 22 | edge: across it triangle(s) [21] wound the matching way | edge: across it triangle(s) [46] wound the matching way | edge: across it triangle(s) [23] wound the matching way | angle of its face to each neighbour (deg) {21: 142.2, 23: 3.5, 46: 97.0} | its face normal against its three stored point normals (cos) [-0.461, -0.185, -0.175] | face normal [-0.087, -0.873, -0.48]
+  eyeball_R triangle 23 | edge: across it triangle(s) [22] wound the matching way | edge: across it triangle(s) [24] wound the matching way | edge: across it triangle(s) [424] wound the matching way | angle of its face to each neighbour (deg) {22: 3.5, 24: 24.6, 424: 177.9} | its face normal against its three stored point normals (cos) [-0.507, -0.234, -0.509] | face normal [-0.111, -0.842, -0.527]
+== python3 /tmp/eye_read.py public/assets/men/sal-head.film.glb
+file public/assets/men/sal-head.film.glb bytes 5451236
+meshes: [('cigar', 4), ('eyeball_L', 1), ('eyeball_R', 1), ('head', 1)]
+== eyeball_L node [{'name': 'eyeball_L', 'translation': [0.041324373334646225, 0.00024273635062854737, 0.0069832275621593]}]
+  box lo [-0.02145, -0.02145, -0.02154] hi [0.02145, 0.02145, 0.02154] middle [0.0, 0.0, 0.0] half sizes [0.02145, 0.02145, 0.02154]
+  primitive 0 material clay_eye.001 points 456 triangles 768 facing out 768
+== eyeball_R node [{'name': 'eyeball_R', 'translation': [-0.0413125604391098, -0.0003004325262736529, 0.006917301099747419]}]
+  box lo [-0.02145, -0.02145, -0.02154] hi [0.02145, 0.02145, 0.02154] middle [0.0, 0.0, 0.0] half sizes [0.02145, 0.02145, 0.02154]
+  primitive 0 material clay_eye.001 points 456 triangles 768 facing out 768

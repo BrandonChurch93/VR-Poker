@@ -6498,3 +6498,9 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - The 17 rows not read, each with what it needs: appended to kit/notes/whole_game_join_tools/b6091_noDownload_skipped10.0743e0b4.print.txt, with the command for a machine that may download and build.
 - (4): kit/notes/whole_game_join_tools/placer_seed2_red.0743e0b4.print.txt (its whole error, tick 6064 at 2.613 ms, what differed from the green readings, whose file, all 27 readings one line each); the red reading's whole log beside it.
 - MY OWN CORRECTION: 27 readings of the placer's row on this hash, red 1, green 26 (not 37 and 36: I counted sets A and B twice). red_rows.0743e0b4.print.txt is corrected and says so.
+
+### B6098 (3): the table of the 9 rows and the eyeball, by files and git alone (clock read 1:25:51 AM MT, Dec 11; disk 1,176 MB free)
+- Appended to kit/notes/whole_game_join_tools/b6091_noDownload_skipped10.0743e0b4.print.txt: the four landed files (all Sal's: head film and rough, body film and rough) each with its last commit on the tip and author line; PARTS.json names none of the three tests nor the four files (grep -c 0 lines each); kit/05-ARCHITECTURE.md's words on who holds pipeline/blender/look and pipeline/blender/sal; the table row by row.
+- The eyeball, MEASURED from the file without a draw: Sal's rough head, eyeball_L.001, triangles 22 and 23, on the front of the ball at the lower rim of the 7.30 mm ring, in the opening between the lids at rest; folded 172 degrees against a neighbour each. The right eyeball has the same two (my reader; the test stopped before it). Readers and their output beside the print (b6098_eye_read*).
+- B6098 (4): the four commands stay on the paper, run on no machine; the 17 stay NOT READ by name.
+- Owed next: B6098 (5), the placer probe, only if it needs no change in src and its disk is under 30 MB.
