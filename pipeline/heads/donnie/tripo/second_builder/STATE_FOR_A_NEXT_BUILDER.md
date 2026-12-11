@@ -1253,3 +1253,15 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
    any rule holds more room than 1 and 2 cells. Cost: UNKNOWN until its first run; my guess 300 to 500 s (the film's draw has
    15,756 rows against 6,677); 0 MB on /. Forecast: none of which rule; no film byte changes for it (B5784) and no build
    comes of it without the lead's word.
+
+## 6:48 AM MT, Dec 11: line 1 after its step (job 1253): s2 is RED on bar 4 as float32; what each line's next step is now
+- Line 1, rough brows: the step of the section above is DONE (job 1253, 192 s, 0 MB on /, 1 MB on /dev/shm). s2 as float32
+  holds its moves: every count the float64's, bar 5 met (no other part's value differs; the brows' rank among the parts
+  changes in 2 lines of each reader), but ONE row's move reads 3.000000492 mm: bar 4 RED by value. s2 is not built and not
+  offered (B5792 (1)). Its cheapest next step now: the same rule with every move held to 2.99 mm, counted by the place tool
+  and then by the tool of job 1253: about 270 s together (75 s and 192 s MEASURED for these tools), 0 MB on /. Forecast: bar 4
+  met as float32; the line and bar 3: NO forecast (a cap moves 3 places' triangles). I count no further rule on the rough
+  brows without the lead's word (said before job 1251). Open besides: whether a point past his front is toward his file.
+- Line 2, rough hairline, and line 3, film brows: as in the section above; nothing changed.
+- Next from me, allowed by B6221 (1): a second reader of his points to ours that is stable under ties, a small tool, words
+  and forecast pushed first, printed beside the sent reader; no bar reworded; no written count replaced.
