@@ -1100,3 +1100,22 @@ repaint".
 Where the 21 stand on the one page: the lamps' group 13 (6 upper
 lip, 6 lower lip, 1 pale rim by the light alone), the head's shape
 5, the paint 3 (the hair's front edge, bar by bar).
+
+### Of the 21, five name their owner in the same note (12:22 PM MT)
+
+Read in shapes.test.mjs lines 1900 to 1911 and 1936 to 1948 (my
+reading of words, STATED there). The 5 rows of the head's shape
+whose note cannot say "which light makes a px dark" (mouth corners
+on the page 4, B2488 (3); open mouth, no black piece 1) count px
+"drawn by a pair's row or by a row that lies under the skin at
+rest" and px of the head's own lining beside the opening: "Those
+are rows of this head file drawn where its skin should stand; the
+mouth's piece, the teeth and the body are not counted." So the
+note names the head file for the count; what it cannot say is the
+light on one px, not whose the row is.
+
+So, my sum: 16 red rows stand under a note that cannot say whose
+the cause is (upper lip lit 6, lower lip redder 4, lower lip's top
+rim 2, pale rim by the light alone 1, the hair's front edge bar by
+bar 3). The silent rows are not in this count; a silent note names
+no owner either, and those are not yet counted by a tool.

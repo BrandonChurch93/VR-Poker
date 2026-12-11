@@ -163,3 +163,10 @@ light makes a px dark); in the paint 3 (the hair's front edge, bar
 by bar). Seventeenth wrong word: 6 of the 10 rows I moved to the
 lamps "by a note" carry a note that cannot say; they stay where
 they are with those words (B6402 (4)).
+Of the 21, the 5 of the head's shape name the head file for their
+count in the same note ("rows of this head file drawn where its
+skin should stand"); what they cannot say is the light on one px.
+So 16 red rows stand under a note that cannot say whose the cause
+is (my sum): upper lip lit 6, lower lip redder 4, lower lip's top
+rim 2, pale rim by the light alone 1, the hair's front edge bar by
+bar 3. Rows whose note is silent on the owner: not yet counted.
