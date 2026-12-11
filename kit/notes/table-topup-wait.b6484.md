@@ -36,10 +36,10 @@ it. The table's cut does what its words say.
 
 ## How wide, from the logs already held (MEASURED from the stamp dumps; as drawn NOT READ)
 
-Top-ups over the 24 nights, each of the four reads, both trees: 63 moves, 1,113 stacks
-(Sal 19, Donnie 30, Vince 14).
+Top-ups over the 24 nights, the silent read and the list read, each on both trees: 63 moves, 1,113 stacks
+(Sal 19, Donnie 30, Vince 14). The two reads of single hands hold no top-up.
 
-| ticks from the action's start to its cut | moves, silent read, 0743e0b4 | moves, the other three reads |
+| ticks from the action's start to its cut | moves, silent read on 0743e0b4 | moves, each of the other three (silent on fe5aba7b, list on both) |
 |---|---|---|
 | 4 (the stamp carries "sip": seed 15) | 1 | 0 |
 | 24 | 47 | 48 |
