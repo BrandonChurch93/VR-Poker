@@ -42,3 +42,35 @@ WHAT IS MEASURED AND WHAT IS NOT:
  The env word was my own offer (1791) with the lead's yes (B6091 (3)); the tree's own run on this hash never reads these rows. So the count on the tip by the tree's own run does not change: 33 against 36. I add no row to the list and move nothing.
 
 FILES BESIDE THIS PRINT: b6091_skipA_clay.0743e0b4.log.txt, b6091_skipB_winding.0743e0b4.log.txt, b6091_skipC_blendersal.0743e0b4.log.txt (vitest's whole output of each); b6091_pr133_pr134.0743e0b4.chainlog.txt; n27_prio.keep134.
+
+THE 17 ROWS THIS RUN COULD NOT READ, EACH BY NAME WITH WHAT IT WOULD NEED (written after a clock read of 1:13:22 AM MT, Dec 11; MEASURED by file read and `ls`; the numbers are those of skipped27.rows.0743e0b4.print.txt, where each row's skipping line stands). All 17: NOT READ, UNKNOWN.
+tests/blender.sal.test.ts (10 rows). Each needs record.seated.film.json in the SAME folder as the bodies (the file reads `${SAL_BODY_DIR}/record.seated.film.json`). public/assets/men holds no record (`ls public/assets/men | grep -iE "record|same"`: 0 lines); src/scenes/sal/built holds record.seated.film.json but no body. So they need a folder made outside the repo holding the two landed bodies and that record (a copy, no download, about 12 MB), or BODY-BUILD in out/work/sal (Blender, the head of HEAD-BUILD, TEMPLATES).
+  5. Sal's built body: the record says when a hand has the cigar, and which asked action a row shows > every performance of the record is an animation of the film file, by name
+  6. (same describe) > `cigar` is in the four performances that take it out, with the hand-over's steps, and in no other
+  7. (same describe) > `shows` is in every row, in the game's own words; three different puffs, one squaring of the deck, the tell not among them
+  8. (same describe) > every row says what of his face a hand covers from the eye; the hand at the cigar stays under a quarter of it
+  9. Sal's built body: the head is drawn larger by ONE number, on the node sal_head_mount > the node's scale in both built files is body.json headMount.scale, and the drawn head over the shoulder corners is the one rule's share (needs both bodies and the record)
+ 10. Sal's laugh: the action holds the posture, the shoulders' beat is ONE number of body.json for the scene > both records carry `laughBeat` as a top-level key, and it is body.json's: bones, degrees at beat 1, rise, turn (needs record.seated.rough.json too; that file is in neither folder: only a BODY-BUILD makes it)
+ 11. the dealt cards name the seat they go to from Sal's own chair > `cardLeaves[].to`: a pose to his left names Donnie, to his right Vince, to the player You, his own Sal
+ 12. the draw as a chain of pieces (a TRIAL, the lead's M83, way B, way (ii)): ten rows beside the three built draws > each piece says what it is, chains pose-to-pose with no lead step after take-up, and has zero counts
+ 13. the pat on his head: he sinks under the hand from the first moving step, not toward it > `sal.answer.hands.head.sal`: the mount goes down, never up or back first
+ 14. the record is the same from the same source: it holds no time of the build > neither record has the top-level key `seconds`; same.json, when it names the records, names one sha256
+  After what rows 7 to 10 above printed (the landed bodies are not what the file asks of a body), whether a read of 5 to 14 on a folder of copies would say anything of the record alone is UNKNOWN. I have not made that folder and not run it: it is a third way, not in the yes of B6091 (3).
+tests/look.lip.test.ts (4 rows). Two ways, by line 363 `useLiveDir = Boolean(process.env.LOOK_HEAD_DIR) || salHasCarryFloor()`: (a) with LOOK_HEAD_DIR=public/assets/men the rows read the landed heads, no download, no Blender; the titles then name the landed file, not the "6f1b3722 fixture on base B"; not run by me: the file was not in my offer of 10 and what else its live way needs was NOT READ. (b) as titled: .tools/blender/blender (on my machine, 1,259 MB) AND TEMPLATES (a download), and the file builds its own fixture head in a temp folder (its beforeAll, 120 s limit); disk UNKNOWN.
+ 17. look: the upper lip of Sal's film head is not met from its back (6f1b3722 fixture on base B) > LP (u0.51): 0 skin back-face pixels from player's eye and front
+ 18. (same, film) > u0.6: 0 skin back-face pixels from player's eye and front
+ 19. look: the upper lip of Sal's rough head is not met from its back (6f1b3722 fixture on base B) > LP (u0.51): 0 skin back-face pixels from player's eye and front
+ 20. (same, rough) > u0.6: 0 skin back-face pixels from player's eye and front
+tests/look.rides.test.ts (1 row). Needs .tools/blender/blender AND TEMPLATES (.tools/templates/ICT-FaceKit, a clone of https://github.com/USC-ICT/ICT-FaceKit at da5f95a607f5e6b37755b38d3385d7f2853732e5 by pipeline/blender/look/fetch_templates.sh, which also fetches the MPFB2 packs); it builds a full head twice. No env word. Disk and time UNKNOWN.
+ 25. look: rides and ridesFromZ on lateOps in pipeline/blender/look/sculpt.py > a full head built with no rides word comes out byte-for-byte identical with vs without rest passed
+tests/pipeline-faces.test.ts (1 row). Reads one path only, out/work/look/ict_facekit/sal-head.film.glb (pipeline/faces/faces.mjs HEADS.Sal); no env word. Needs HEAD-BUILD (`pipeline/blender/look/rebuild_all.sh --only=ict_facekit`: Blender and TEMPLATES), or a file put at that path by hand, which I do not do.
+ 26. the checks the gate calls: npm run faces -- check (kit/14, section 9) > with Sal's head built: every shape of his files is on his head, and the shares over his voiced lines are reported with the worst twenty
+tests/scene.vince.loading.test.ts (1 row). Nothing a machine can bring: src/scenes/vince/built/shipped.ts:7 `export const BUILT_FILES_ON_MAIN = true` skips it on every machine.
+ 27. loading the built Vince > when BUILT_FILES_ON_MAIN is false, nothing is fetched and stand-in draws cleanly
+
+FOR THE THIRD READER, IF THE LEAD PASSES IT (not run by me; no download and no Blender build on my machine, B6001; its disk is UNKNOWN to me, so I give no forecast): in a checkout of 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 that has .tools/blender/blender:
+  `bash pipeline/blender/look/fetch_templates.sh` (the download)
+  `bash pipeline/blender/look/rebuild_all.sh --only=ict_facekit` (HEAD-BUILD, writes out/work/look/ict_facekit/)
+  `bash pipeline/blender/sal/make_body.sh quick` (BODY-BUILD, writes out/work/sal/; STATED in the script 1 min 18 s)
+  `npx vitest run --project unit tests/blender.sal tests/look.clay tests/look.winding tests/look.lip tests/look.rides tests/pipeline-faces` (6 files; 26 of the 27 rows, on the files the rows were written for)
+ That read would also say what my 9 reds cannot: whether a fresh build holds these rows.

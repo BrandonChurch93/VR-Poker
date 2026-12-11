@@ -1,0 +1,123 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/ui.placer-budget.test.ts > B1677 (4) / B1961 (4) ui.step 2.0 ms bar on night.first seeds 2 and 1987 (3 runs, min of worsts + control) > ui.step least of 3 worsts stays <= 2.0 ms on night.first seed 2
+MEASURED B1961(4) control loop (no game): {
+  ticks: 7200,
+  runs: 3,
+  worstsMs: [ 0.03, 0.06, 0.025 ],
+  leastWorstMs: 0.025,
+  sink: 77749200
+}
+MEASURED B1961(4) ui.step night.first s2 (3 runs): {
+  seed: 2,
+  barMs: 2,
+  worstsMs: [ 2.613, 32.473, 3.657 ],
+  leastWorstMs: 2.613,
+  runs: [
+    {
+      run: 0,
+      ticks: 7200,
+      p50Ms: 0.01,
+      p95Ms: 0.024,
+      p99Ms: 0.303,
+      peakMs: 2.613,
+      peakTick: 6064,
+      over2ms: 1
+    },
+    {
+      run: 1,
+      ticks: 7200,
+      p50Ms: 0.01,
+      p95Ms: 0.029,
+      p99Ms: 0.275,
+      peakMs: 32.473,
+      peakTick: 6504,
+      over2ms: 4
+    },
+    {
+      run: 2,
+      ticks: 7200,
+      p50Ms: 0.009,
+      p95Ms: 0.024,
+      p99Ms: 0.209,
+      peakMs: 3.657,
+      peakTick: 4048,
+      over2ms: 2
+    }
+  ]
+}
+
+stdout | tests/ui.placer-budget.test.ts > B1677 (4) / B1961 (4) ui.step 2.0 ms bar on night.first seeds 2 and 1987 (3 runs, min of worsts + control) > ui.step least of 3 worsts stays <= 2.0 ms on night.first seed 1987
+MEASURED B1961(4) control loop (no game): {
+  ticks: 7200,
+  runs: 3,
+  worstsMs: [ 0.03, 0.06, 0.025 ],
+  leastWorstMs: 0.025,
+  sink: 77749200
+}
+MEASURED B1961(4) ui.step night.first s1987 (3 runs): {
+  seed: 1987,
+  barMs: 2,
+  worstsMs: [ 1.698, 1.172, 2.053 ],
+  leastWorstMs: 1.172,
+  runs: [
+    {
+      run: 0,
+      ticks: 7200,
+      p50Ms: 0.009,
+      p95Ms: 0.022,
+      p99Ms: 0.227,
+      peakMs: 1.698,
+      peakTick: 5895,
+      over2ms: 0
+    },
+    {
+      run: 1,
+      ticks: 7200,
+      p50Ms: 0.005,
+      p95Ms: 0.013,
+      p99Ms: 0.196,
+      peakMs: 1.172,
+      peakTick: 3520,
+      over2ms: 0
+    },
+    {
+      run: 2,
+      ticks: 7200,
+      p50Ms: 0.006,
+      p95Ms: 0.018,
+      p99Ms: 0.203,
+      peakMs: 2.053,
+      peakTick: 546,
+      over2ms: 1
+    }
+  ]
+}
+
+ ❯  nights  tests/ui.placer-budget.test.ts (2 tests | 1 failed) 9998ms
+     × ui.step least of 3 worsts stays <= 2.0 ms on night.first seed 2 18ms
+     ✓ ui.step least of 3 worsts stays <= 2.0 ms on night.first seed 1987 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   nights  tests/ui.placer-budget.test.ts > B1677 (4) / B1961 (4) ui.step 2.0 ms bar on night.first seeds 2 and 1987 (3 runs, min of worsts + control) > ui.step least of 3 worsts stays <= 2.0 ms on night.first seed 2
+AssertionError: expected 2.613 to be less than or equal to 2
+ ❯ tests/ui.placer-budget.test.ts:106:29
+    104|     console.log("MEASURED B1961(4) ui.step night.first s2 (3 runs):", …
+    105|     expect(s2.worstsMs.length).toBe(RUNS);
+    106|     expect(s2.leastWorstMs).toBeLessThanOrEqual(BAR_MS);
+       |                             ^
+    107|   });
+    108|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  22:01:40
+   Duration  12.88s (transform 2.06s, setup 0ms, import 2.67s, tests 10.00s, environment 0ms)
+
+JSON report written to /tmp/n20_B_l_t88_placer_alone.json
+exit 1

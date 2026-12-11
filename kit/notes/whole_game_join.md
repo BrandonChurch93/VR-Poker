@@ -6493,3 +6493,8 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - (2) print: kit/notes/whole_game_join_tools/b6091_expected_failures56.0743e0b4.print.txt (the 56 by name, 21 files).
 - (3) MEASURED: PR134 ran 1:09:30 to 1:09:56 AM, three runs (3 files), lowest free 1,185 MB. 10 skipped rows read on the landed files of public/assets/men: 1 green, 9 RED (look.clay 2 of 2, look.winding 3 of 4, blender.sal 4 of 4). Print: b6091_noDownload_skipped10.0743e0b4.print.txt. Whether the landed files owe these rows is UNKNOWN; the tree's own run skips them; the count 33 against 36 does not change; nothing mended, nothing moved.
 - Still owed on B6091: the 17 rows not read, each with what it needs; (4) the placer's seed 2 from kept logs.
+
+### B6091 (3) the 17 rows and (4) the placer's seed 2, by kept logs (clock read 1:13:22 AM MT, Dec 11; disk 1,177 MB free)
+- The 17 rows not read, each with what it needs: appended to kit/notes/whole_game_join_tools/b6091_noDownload_skipped10.0743e0b4.print.txt, with the command for a machine that may download and build.
+- (4): kit/notes/whole_game_join_tools/placer_seed2_red.0743e0b4.print.txt (its whole error, tick 6064 at 2.613 ms, what differed from the green readings, whose file, all 27 readings one line each); the red reading's whole log beside it.
+- MY OWN CORRECTION: 27 readings of the placer's row on this hash, red 1, green 26 (not 37 and 36: I counted sets A and B twice). red_rows.0743e0b4.print.txt is corrected and says so.
