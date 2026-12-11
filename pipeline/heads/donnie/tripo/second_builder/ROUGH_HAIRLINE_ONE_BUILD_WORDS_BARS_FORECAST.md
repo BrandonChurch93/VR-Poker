@@ -1037,3 +1037,14 @@ and x5/unit_by_value/x5_kinds_read_by_chain_8.json. Cost 1,186 s (forecast about
 - THE 4 ROWS, RED THERE, THAT THIS CHAIN READ, each red by value as there: the lips' skin beside the mouth corners at the hold stands
   open by no more than 0.6 mm (B4327 (4)) 2; mouth corners at the laugh's hold, no dark px of the mouth's piece (B4220 (5)) 2.
 | 1272, 4 rough, the chin (9:58 to 10:00 AM; a later line of the table CHAIN BY CHAIN) | 103 s (the film's took 665 s) | 149 | 159 | 54 | 18 by cut names (chain 8's) | NECK STEP LEFT OUT |
+
+## Chain 4 rough, the chin (job 1272) by whole names and by kind (10:00 AM MT, Dec 11); NECK STEP LEFT OUT
+
+A read on a scratch file: nothing MET, nothing placed. Records: x5/unit_by_value/x5_after4r_beside_the_standing_folder_by_whole_names_and_by_kind.json
+and x5/unit_by_value/x5_kinds_read_by_chain_4_rough.json. Cost 103 s (I named the film's 665 s beside it; the rough's own is shorter).
+- MISSES: none of the forecast's lines. New by value: the 19 of chain 8, no other (0 now and not forecast). Red there and passed now: 0.
+- By whole names, of the 169 red by value on the standing folder: 140 red by value now, 29 unread now, 0 passed now. Of the 190 passed
+  there: 149 passed now, 19 red by value now (chain 8's), 22 unread now.
+- THE 32 ROWS THIS CHAIN READ, each as on the standing folder: the chin on the page (the body before no px of the chin's skin): 14
+  red by value, 2 passed; the chin at a spoken frame (line A6.79's frame 171): 6 red by value, 2 passed; the chin at the spoken frame
+  with the jaw open widest (frame 119): 2 red by value, 6 passed.
