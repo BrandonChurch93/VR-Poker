@@ -1,0 +1,12 @@
+== the right end, rows [12454, 12177] moved at rest in the head's frame (x + is outward here); file trialR.film.glb; box x 695..722, y 350..378
+ no move, ticks 71 | 100: by middles 0 | 0; at least 1 | 0; at most 2 | 1; by piece (px with a place or the middle near) {22332: 2} | {22332: 1}
+ LEFT OUT of the counts below: pieces [], which hang on none of the moved rows; with them left out, no move: at least 1 | 0, at most 2 | 1
+ triangles that hang on the rows: 12454: 3; 12177: 7
+ back [0.0, 0.0, -1.0]: AT LEAST 0 at both ticks from 0.25 mm; AT MOST 0 at both ticks from 0.75 mm; at 0.25 mm at most 1 | 0, by piece {22332: 1} | {}
+ inward [-1.0, 0.0, 0.0]: AT LEAST 0 at both ticks from 0.25 mm; AT MOST 0 at both ticks from 0.25 mm
+ outward [1.0, 0.0, 0.0]: AT LEAST 0 at both ticks not to 12 mm; AT MOST 0 at both ticks not to 12 mm; at 12 mm at least 125 | 105, at most 138 | 116, by piece {21866: 112, 22206: 16, 22332: 33} | {21866: 97, 22206: 11, 22332: 26}
+ up [0.0, 1.0, 0.0]: AT LEAST 0 at both ticks from 0.25 mm; AT MOST 0 at both ticks from 0.50 mm; at 0.25 mm at most 1 | 0, by piece {22332: 1} | {}
+ down [0.0, -1.0, 0.0]: AT LEAST 0 at both ticks not to 12 mm; AT MOST 0 at both ticks not to 12 mm; at 12 mm at least 135 | 160, at most 145 | 173, by piece {21866: 85, 22204: 31, 22205: 30, 22206: 29} | {21866: 110, 22204: 34, 22205: 36, 22206: 41}
+ back with inward [-0.707, 0.0, -0.707]: AT LEAST 0 at both ticks from 0.25 mm; AT MOST 0 at both ticks from 0.25 mm
+ back with up [0.0, 0.707, -0.707]: AT LEAST 0 at both ticks from 0.25 mm; AT MOST 0 at both ticks from 0.50 mm; at 0.25 mm at most 2 | 0, by piece {22332: 2} | {}
+ back with down [0.0, -0.707, -0.707]: AT LEAST 0 at both ticks not to 12 mm; AT MOST 0 at both ticks not to 12 mm; at 12 mm at least 10 | 0, at most 13 | 0, by piece {22204: 11, 22205: 2} | {}

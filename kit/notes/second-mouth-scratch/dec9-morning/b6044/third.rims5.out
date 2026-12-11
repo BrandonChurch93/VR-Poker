@@ -1,0 +1,12 @@
+== the left end, rows [12492, 12493, 12494, 12495, 12496] moved at rest in the head's frame (x - is outward here); file trialR.film.glb; box x 438..470, y 350..380
+ no move, ticks 71 | 100: by middles 10 | 3; at least 12 | 8; at most 18 | 16; by piece (px with a place or the middle near) {22263: 1, 22266: 1, 22267: 2, 22268: 4, 22270: 4, 22271: 9, 22272: 2} | {22263: 3, 22264: 1, 22266: 2, 22267: 2, 22268: 4, 22270: 3, 22271: 7, 22272: 1}
+ LEFT OUT of the counts below: pieces [22263, 22264], which hang on none of the moved rows; with them left out, no move: at least 11 | 6, at most 17 | 14
+ triangles that hang on the rows: 12492: 2; 12493: 3; 12494: 2; 12495: 2; 12496: 2
+ back [0.0, 0.0, -1.0]: AT LEAST 0 at both ticks from 3.00 mm; AT MOST 0 at both ticks from 3.25 mm; at 3.00 mm at most 2 | 0, by piece {22268: 2} | {}
+ inward [1.0, 0.0, 0.0]: AT LEAST 0 at both ticks from 0.75 mm; AT MOST 0 at both ticks from 0.75 mm
+ outward [-1.0, 0.0, 0.0]: AT LEAST 0 at both ticks not to 12 mm; AT MOST 0 at both ticks not to 12 mm; at 12 mm at least 180 | 134, at most 183 | 143, by piece {22266: 34, 22267: 18, 22268: 24, 22270: 112, 22271: 46} | {22266: 21, 22267: 19, 22268: 17, 22270: 96, 22271: 33}
+ up [0.0, 1.0, 0.0]: AT LEAST 0 at both ticks from 1.50 mm; AT MOST 0 at both ticks from 1.75 mm; at 1.50 mm at most 1 | 0, by piece {22271: 1} | {}
+ down [0.0, -1.0, 0.0]: AT LEAST 0 at both ticks not to 12 mm; AT MOST 0 at both ticks not to 12 mm; at 12 mm at least 74 | 75, at most 77 | 81, by piece {22266: 77} | {22266: 81}
+ back with inward [0.707, 0.0, -0.707]: AT LEAST 0 at both ticks from 0.75 mm; AT MOST 0 at both ticks from 1.25 mm; at 0.75 mm at most 2 | 0, by piece {22270: 1, 22271: 1} | {}
+ back with up [0.0, 0.707, -0.707]: AT LEAST 0 at both ticks from 1.75 mm; AT MOST 0 at both ticks from 2.00 mm; at 1.75 mm at most 2 | 0, by piece {22270: 1, 22271: 1} | {}
+ back with down [0.0, -0.707, -0.707]: AT LEAST 0 at both ticks not to 12 mm; AT MOST 0 at both ticks not to 12 mm; at 12 mm at least 23 | 14, at most 27 | 20, by piece {22266: 27} | {22266: 20}
