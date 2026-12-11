@@ -1,0 +1,25 @@
+Written 7:32:19 AM MT Dec 11 (clock read).
+codes, WORDS AND FORECAST, before the run. Not opened by a ruling: the default I named as NEXT in Mail 451 (rule 7).
+A paper, words and sums only. No test file is opened for writing (B6025, B6155). No draw. Nothing made, placed or offered.
+WHAT IT IS: codes.py reads one kept print (c105read.out: the 70 px of y 155 and 156 of the box, each with the parts'
+  picture's colour and the top as the card draws it) and sums three ways of reading a px of the parts' picture:
+  (a) the test's own: each channel cut at 127;
+  (b) the same with the R channel cut at 200, G and B left at 127;
+  (c) the nearest of the eight read-back colours (the seven flat colours through the still's last step, and black).
+  It prints, for each way: at how many of the 70 px the reading names the draw that is on top; and what it calls a px
+  that is half one colour and half another (the 28 pairs; the mix is made before the step, as the sampler's lines sum
+  the samples before the grade's quad).
+  The step is laststep.py's own (the step's lines copied; the walk back left out); its check (flat white as 239, 219, 219) prints first.
+WEAKNESSES, said first: the 70 px hold two draws only (the head's skin and the lower teeth's node), so they say nothing of
+  gums, tongue, hollow or the upper teeth. A px's top as drawn is read at its middle; a px that holds two draws has no
+  one right name. The half mixes are a sum, not a draw. This is not the "cut at Lum 127" of rows 10 and 11 (B6207 (3)):
+  that cut is on the lit picture's Lum and is not touched here in thought or deed.
+FORECAST:
+  N1 way (a) names the top draw at 20 of the 70 px (the skin px only).
+  N2 way (b) names it at 60 or more.
+  N3 way (c) names it at 60 or more.
+  N4 by the sum, way (b) gives all seven flat colours the code the test means.
+  N5 each way calls some half mix by a third name: (a) at 4 or more of the 28 pairs, (b) at 4 or more, (c) at 2 or more.
+  N2 to N5 at about even odds each.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+  0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
