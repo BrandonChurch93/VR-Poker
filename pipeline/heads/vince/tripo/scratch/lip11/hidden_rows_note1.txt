@@ -1,0 +1,45 @@
+hidden_rows_note1.txt -- dated note beside hidden_rows_words.txt (b5a4be8c), by /root/vince_head_second; written after the clock
+read 4:25:28 PM MT, Friday December 11. Each number was read on the prints hidden_rows.rough.print.txt (de1d3d49) and
+hidden_rows.film.print.txt (2ba021c2) or on the lines of the files named, before this note was written. Tool 457acd98, pushed
+before its run; one run a tier through the guard; exit 0, stderr 0 B both. Read only: no make, no mend, no head file changed.
+
+THE FORECAST AGAINST THE READ: none fell.
+F1 film, at least 1,800 of the 2,093 rows of the colour in at least one list: read 2,045. HELD.
+F2 film, their entries 20,000 to 60,000: read 30,658 = 429,212 B (6.36 of 100 of the lists' 481,777). HELD.
+F3 rough, at least 500 of 598, entries 5,000 to 18,000: read 519 rows, 7,880 entries = 110,320 B (6.73 of 100 of 117,134). HELD.
+F4 hair rows of the colour, 0 entries: read 0 entries; no hair row carries the colour at all on either tier. HELD, on nothing.
+F5 under 1 in 100 of the entries a move of 0: read 0 of 30,658 and 0 of 7,880. HELD.
+(c)'s forecast, at least 300 of film's 393 in the skin behind the lips: read 393 of 393 (rough 45 of 45). HELD.
+Cost: 114 MB and 0.5 s film, 80 MB and 0.4 s rough; root's free the same at start and end by the tool's lines. HELD.
+
+A LIMIT OF THE WORDS, found by (c): the words took "hidden row" as a row of the colour 157, 52, 44. The rows at the hidden rows'
+picture place that do not carry the colour (film 393, rough 45) carry 13, 4, 4, all stand in the list skinBehindTheLips, and a
+triangle holds each. They are hidden rows whose colour a later step darkened (see (c)). Counted with them, RECKONED by adding
+two MEASURED counts: film 2,486 skin rows at the picture place, 30,658 + 17,548 = 48,206 entries = 674,884 B; rough 643 rows,
+7,880 + 2,075 = 9,955 entries = 139,370 B. Film's 17,548 reads the same as the entries of the rows by an eye; the two are sums
+over different rows (by an eye 1,757 rows; these 393), not checked further.
+
+(a) BY FILE: fit_head.py, in lay(): line 1350 goes through the old head's shapes, line 1351 turns each stored move by the
+frame of its own point (Js; lines 1025 to 1027 say it in words), lines 1455 to 1460 still the hair's shell (part 6), leave
+out a move under leastMoveStoredM and store the rest. Between lines 1350 and 1460 no line reads whether a point is hidden
+(by a search for the words st, nopic and hidden there: none). Line 830 names skin and hair "outer"; line 831 welds points by
+the old head's place to 0.001 mm; line 1034 gives every outer point its welded place's evened frame. So a hidden skin point
+takes the old head's own move at that point, like any skin point. In unwrap_and_draw lines 2512 to 2522 give a seam's copy
+or a no-room copy its source's moves. NOT READ: why two points near and not equal carry different moves (the old head's moves
+at the two, or two frames); which rows are copies and which are points of their own; whether the file names the net's count.
+THE COUNT, MEASURED: film, rows of the colour 2,093: by an eye 1,757 rows, 17,548 entries; behind the lips 252 rows, 11,338;
+neither 84 rows, 1,772; no triangle holds 76 rows, 1,396 entries. Rough, 598: by an eye 470 rows, 3,849; behind the lips 60,
+2,743; neither 68, 1,288; no triangle holds 68, 1,288 (the two last read alike; whether they are the same rows: NOT COUNTED).
+Every one of the 67 lists holds hidden rows; the most: film browInnerUp 1,229 of 9,558, rough cheekSquintRight 252 of 2,365.
+
+(b) BY FILE. Colours: in fit_head.py no line after 2638 gives a point colour again (by a search for col[ ... ] = after line
+2076; line 2767 in write() only brings 16 bits to 8). lip_shade.py, a step on a pair already built, writes COLOR_0 again:
+lines 37 to 46. Normals: in fit_head.py NRM is given once, line 2329, and written at line 2769; in pipeline/, outside scratch,
+a search for a NORMAL given finds two more lines, tri_paint.py 70 and still_head.py 355; into which file each writes: NOT READ.
+NOT READ: which steps the placed pair's own record names; the mouth's fitting script (not in this tree); the scratch folders.
+
+(c) BY FILE: lip_shade.py line 37 takes the rows of extras.skinBehindTheLips of part 0; lines 38 to 43 keep the lower middle
+that goes with the jaw and the line's own points; line 44 gives the rest tripo.json's fit.lipShade.factor (tripo.json line 496:
+0.08); line 46 multiplies the three colours and rounds. RECKONED: 157, 52, 44 times 0.08 is 12.56, 4.16, 3.52, rounded 13, 4, 4.
+MEASURED: all 393 (rough 45) carry 13, 4, 4, lie in skinBehindTheLips (film 946 rows, of the colour 252; rough 144, 60), at
+x -45.3 to 43.4, y -111.0 to -102.4, z 22.2 to 60.7 mm on film; no triangle that holds one has a corner in the pictures.
