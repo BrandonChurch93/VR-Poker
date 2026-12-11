@@ -1,0 +1,42 @@
+B6589: ROAD W AS A SCRATCH TRIAL. WORDS AND FORECAST, PUSHED BEFORE A LINE
+IS WRITTEN AND BEFORE A RUN.
+Written 4:42:25 PM MT, Dec 11 2026, by the table's second builder. MINE, NOT CAST.
+Headset: UNKNOWN. Every ms and second: UNKNOWN. A trial: not offered, not
+laid, named to no one; I mail no owner.
+
+WHAT IS BUILT (on a scratch branch of my own, from ab14c7dc)
+ - src/core/world.ts: one optional field of a man's slice, lookBefore (the
+   nine fields of the look he was in before the look he is in now, or null);
+   null in stillMan from tick 0. NOT MINE (the core's).
+ - src/scenes/sal/puppet/system.ts, look(): where a look begins, the nine
+   fields as they stand before a line of the new look is written are laid in
+   lookBefore. Not written twice on one tick: if a look already began on
+   this tick the look before it is kept. NOT MINE (the men's).
+ - src/scenes/table/draw.ts, holdLThen: after the action is set back, on a
+   tick before lookSince the nine fields of lookBefore are laid on the
+   slice; left out or null: the slice as it is (as the line does today).
+   The posed look goes into the key of the kept hold. MINE.
+ - src/capture/worldtake.ts: no line. Version left at 1.
+ - tests/table.cutalone.test.ts, the control, as on my other scratch. MINE.
+ Not touched: tests/men.test.ts, the mouth's kept slice, any kept take, any
+ bar, pin or title. Both rows red by name stay red by name.
+
+FORECAST (written before any run)
+ (a) The two nights of my roads print, the reader on the written field: W
+     0.000 mm from the drawn hold at 41 of 41 cuts (seed 2) and 62 of 62
+     (seed 1987). The nine written fields equal the nine of the world of the
+     tick before at every cut where a look begins on the cut (24 and 37).
+     What could fell it: lookUntil is moved by two other lines of the men's
+     step (system.ts 915, 921) and by look() itself before it knows the look
+     is new (343); if the pose reads lookUntil a difference shows.
+ (b) npm run typecheck GREEN (the field is optional, so men.test.ts line 349
+     stands); tests/scene.sal.slice-keys GREEN; the six mouth tests GREEN;
+     the control cutalone GREEN at 0.00 mm.
+ (c) table.loosesteps, table.carryfan, table.heldcards, table.fansteps:
+     numbers before and after, NO colour forecast.
+ (d) Ways with two or more looks begun inside them: MORE THAN 0 on each
+     night (a look before had stood 4 ticks; a card's way is 12 or more).
+     The farthest the posed hold stands from the drawn one there: under
+     30 mm (S1's farthest was 24.011). By file no stack is drawn from a hold
+     of a tick gone by (holdLThen has two callers, both cards): I forecast 0
+     stack ways and will say what I find.
