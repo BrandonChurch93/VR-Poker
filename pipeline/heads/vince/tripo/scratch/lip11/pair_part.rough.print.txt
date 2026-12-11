@@ -1,0 +1,25 @@
+capped: root 2195 MB, /dev/shm 3778 MB, memory 6979 MB free, 2:28:33 PM
+pair_part.py rough | root free at the start: 2194 MB (no run under 1,640 MB), /dev/shm 3777 MB
+the files: the head public/assets/men/vince-head.rough.glb blob b8de1b3f95d5de4ba7b3567688b892013957f8fc, 3539896 B | mouth_read.py blob 9cfe4c7506e6de06ebb6d11dba62f52119cb6c31 | the kept seat rest /tmp/vh/joinrest/L_C_rough/restb.rough.json blob bea8a8765a435e4ecb0880581bf7845df76ea178
+THE POSE: /tmp/vh/pw/laugh.rough.json blob bdf31b283b55220f08238c8b8a49b1fbae11373b | its own words: "what the page lays on Vince's head at the laugh's still (line C6.21, 60 ticks into the laugh that starts at tick 1,200): every shape's weight that is not 0 and the head's place in the room, read from the page's own scene by pipeline/heads/vince/tripo/page_weights.mjs" | its state: {"tick": 1260, "seed": 1987} | its weights: {"eyeBlinkLeft": 0.05721, "eyeLookDownLeft": 0.09575, "eyeLookInLeft": 0.13887, "eyeSquintLeft": 0.57, "eyeBlinkRight": 0.05721, "eyeLookDownRight": 0.09575, "eyeLookInRight": 0.03015, "eyeSquintRight": 0.57, "jawOpen": 0.36, "mouthSmileLeft": 1, "mouthSmileRight": 1, "mouthStretchLeft": 0.45, "mouthStretchRight": 0.45, "mouthLowerDownLeft": 0.2, "mouthLowerDownRight": 0.2, "mouthUpperUpLeft": 0.14, "mouthUpperUpRight": 0.14, "browInnerUp": 0.9, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "noseSneerLeft": 0.11, "noseSneerRight": 0.11} | weights it names that the head has no shape for: []
+######## (rough) THE HEAD: 7439 rows, 4203 skin rows, 68 rows no triangle holds | the skinBehindTheLips rows at rest: 144, x -44.7..42.2 (W 86.9, xm -1.2), y -111.3..-102.9 (ym -107.1), z 23.3..61.2 mm; the skin rows' middle z 4.1 mm, the lips on its greater side
+######## (rough) (a) ROWS 1058 AND 3500:
+   one place at rest (56.263, 27.108, 24.046 mm): apart at rest 0.000 mm | at the kept seat rest 0.130 mm (the CONTROL, mesh_three's print read 0.130: THE SAME) | AT THE POSE 0.934 mm | each row's move from rest at the pose: row 1058 -0.409, 0.094, 0.109 mm; row 3500 -0.197, 0.980, 0.314 mm
+######## (rough) (b) THE 68 ROWS NO TRIANGLE HOLDS: their move from rest at the pose: least 0.000, greatest 2.333 mm | the widest two of them apart: at rest 0.000 mm, AT THE POSE 4.218 mm | distinct places at rest 1, at the pose (to 0.001 mm) 62
+######## (rough) (c) DOUBLED SKIN ROWS (rows a triangle holds): 474 places hold two rows or more (430 places of 2 rows, 28 places of 3 rows, 7 places of 4 rows, 6 places of 5 rows, 1 places of 6 rows, 2 places of 8 rows), 1024 rows, 687 pairs; all 0.000 mm apart at rest: True
+   AT THE POSE: pairs parting by over 0.05 mm: 1 | over 0.2 mm: 1 | over 0.5 mm: 1 | over 1.0 mm: 0 | the widest 0.934 mm, the middle of all pairs 0.000 mm | beside, at the kept seat rest: over 0.05 mm: 1, the widest 0.130 mm
+   the pairs parting by over 0.05 mm at the pose, by where they lie: lip 0, corner 0, cheek 0, else 1
+   THE TEN WIDEST AT THE POSE (rows; mm apart at the pose; mm apart at the kept seat rest; the place at rest x, y, z mm; mm from the nearest skinBehindTheLips row; where; skin triangles each row holds):
+     rows 1058 and 3500: 0.934 mm | 0.130 mm | 56.3, 27.1, 24.0 | 133.4 | else | 5 and 5
+     rows 1973 and 7042: 0.000 mm | 0.000 mm | 119.2, 8.3, -100.4 | 186.1 | else | 0 and 0
+     rows 1973 and 7044: 0.000 mm | 0.000 mm | 119.2, 8.3, -100.4 | 186.1 | else | 0 and 0
+     rows 1973 and 7055: 0.000 mm | 0.000 mm | 119.2, 8.3, -100.4 | 186.1 | else | 0 and 0
+     rows 1973 and 7131: 0.000 mm | 0.000 mm | 119.2, 8.3, -100.4 | 186.1 | else | 0 and 0
+     rows 6433 and 7042: 0.000 mm | 0.000 mm | 119.2, 8.3, -100.4 | 186.1 | else | 6 and 0
+     rows 6433 and 7044: 0.000 mm | 0.000 mm | 119.2, 8.3, -100.4 | 186.1 | else | 6 and 0
+     rows 6433 and 7055: 0.000 mm | 0.000 mm | 119.2, 8.3, -100.4 | 186.1 | else | 6 and 0
+     rows 6433 and 7131: 0.000 mm | 0.000 mm | 119.2, 8.3, -100.4 | 186.1 | else | 6 and 0
+     rows 1944 and 7054: 0.000 mm | 0.000 mm | 119.0, 9.3, -106.3 | 190.6 | else | 0 and 0
+THE FORECAST AGAINST THE READ (rough): judged by me from the lines above and said in the mail; this tool judges the control's line alone.
+ended | 0.6 s | the greatest memory held 76 MB | root free 2194 MB, /dev/shm 3777 MB
+capped: exit 0
