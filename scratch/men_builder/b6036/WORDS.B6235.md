@@ -58,3 +58,19 @@ FORECAST: the cut's step 1 carries `arm` (his left arm is the call's from the cu
 not carry uncut; steps 2 to 4 of the cut are a going-over with one share for every bone or `ahead` L.
 WHERE MOST LIKELY WRONG: that it is `arm`; the right wrist moving 3.41 mm under a left arm would need a bone
 both arms hang on. Cost 5 s, the 23 KB copy for that long, removed; 0 MB.
+
+## The second where-read as read (added 7:05 AM MT). MEASURED 7:04:53 to 7:04:58 AM MT, 4 s, 1 passed; disk 1,877 MB
+
+Forecast WRONG on its first half, as I said it most likely was: the men's drawn layer says the SAME of the cut's
+step 1 and of the uncut step 42 ({sip.2, step 42, PLAYS}, no arm, no going-over), and the wrist still stands
+3.41 mm apart. Second half right: steps 2 to 5 of the cut are a going-over with `ahead` R, as from his rest.
+So the 3.41 mm is laid UNDER the drawn layer, by something the man's own drawer keys to the action's tick.
+
+## A third where-read, its words before it
+
+WHAT: the same row; beside each step what the man's drawer says it did (breathM, sipOff, reached, the shoulders'
+yaw, the order), by a copy whose stage hands the whole of it over (copy5.py: one line of the copy's stage and
+the print). No build, no drawing.
+FORECAST: on the cut's step 1 `reached` is not null (the reach is eased in from the call's own tick while the
+body is still on the sip's last step) and on the uncut step 42 it is null. WHERE MOST LIKELY WRONG: it is the
+sip's take-off (sipOff) or the shoulders instead. Cost 5 s, the 23 KB copy for that long, removed; 0 MB.

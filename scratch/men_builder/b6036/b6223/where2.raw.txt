@@ -1,0 +1,31 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_b6235_n.test.ts > B6235 > B6235 where the wrist stands
+B6235W rest | idle-at-the-table.1 step 0 HOLD || {"name":"vince.action.idle-at-the-table.1","step":0,"as":"HOLD"} | from his rest 0.00 mm | at -0.6344 0.8133 0.1887
+B6235W fromrest0 | call.3 step 0 PLAYS from mix 0.20 || {"name":"vince.action.call.3","step":0,"as":"PLAYS","from":{"name":"vince.action.idle-at-the-table.1","step":0,"as":"HOLD"},"mix":0.2,"over":{"name":"vince.action.call.3","step":0,"as":"PLAYS"},"ahead":"R"} | from his rest 26.17 mm | at -0.6133 0.8101 0.1737
+B6235W fromrest1 | call.3 step 1 PLAYS from mix 0.40 || {"name":"vince.action.call.3","step":1,"as":"PLAYS","from":{"name":"vince.action.idle-at-the-table.1","step":0,"as":"HOLD"},"mix":0.4,"over":{"name":"vince.action.call.3","step":0,"as":"PLAYS"},"ahead":"R"} | from his rest 86.04 mm | at -0.5653 0.8073 0.1378
+B6235W fromrest2 | call.3 step 2 PLAYS from mix 0.60 || {"name":"vince.action.call.3","step":2,"as":"PLAYS","from":{"name":"vince.action.idle-at-the-table.1","step":0,"as":"HOLD"},"mix":0.6,"over":{"name":"vince.action.call.3","step":0,"as":"PLAYS"},"ahead":"R"} | from his rest 157.60 mm | at -0.5081 0.8039 0.0950
+B6235W fromrest3 | call.3 step 3 PLAYS from mix 0.80 || {"name":"vince.action.call.3","step":3,"as":"PLAYS","from":{"name":"vince.action.idle-at-the-table.1","step":0,"as":"HOLD"},"mix":0.8,"over":{"name":"vince.action.call.3","step":0,"as":"PLAYS"},"ahead":"R"} | from his rest 199.05 mm | at -0.4780 0.8093 0.0656
+B6235W fromrest4 | call.3 step 4 PLAYS || {"name":"vince.action.call.3","step":4,"as":"PLAYS"} | from his rest 201.52 mm | at -0.4802 0.8178 0.0591
+B6235W uncut40 | sip.2 step 40 PLAYS || {"name":"vince.action.sip.2","step":40,"as":"PLAYS"} | from his rest 93.61 mm | at -0.5901 0.8441 0.1122
+B6235W uncut41 | sip.2 step 41 PLAYS || {"name":"vince.action.sip.2","step":41,"as":"PLAYS"} | from his rest 45.75 mm | at -0.6129 0.8251 0.1501
+B6235W uncut42 | sip.2 step 42 PLAYS || {"name":"vince.action.sip.2","step":42,"as":"PLAYS"} | from his rest 7.15 mm | at -0.6344 0.8061 0.1887
+B6235W uncut43 | idle-at-the-table.1 step 0 HOLD || {"name":"vince.action.idle-at-the-table.1","step":0,"as":"HOLD"} | from his rest 7.04 mm | at -0.6344 0.8062 0.1887
+B6235W cut0 | sip.2 step 41 PLAYS || {"name":"vince.action.sip.2","step":41,"as":"PLAYS"} | from his rest 45.75 mm | at -0.6129 0.8251 0.1501
+B6235W cut1 | sip.2 step 42 PLAYS || {"name":"vince.action.sip.2","step":42,"as":"PLAYS"} | from his rest 7.92 mm | at -0.6366 0.8061 0.1913
+B6235W cut2 | call.3 step 0 PLAYS from mix 0.20 || {"name":"vince.action.call.3","step":0,"as":"PLAYS","from":{"name":"vince.action.sip.2","step":42,"as":"PLAYS"},"mix":0.2,"over":{"name":"vince.action.call.3","step":0,"as":"PLAYS"},"ahead":"R"} | from his rest 26.04 mm | at -0.6145 0.8030 0.1754
+B6235W cut3 | call.3 step 1 PLAYS from mix 0.40 || {"name":"vince.action.call.3","step":1,"as":"PLAYS","from":{"name":"vince.action.sip.2","step":42,"as":"PLAYS"},"mix":0.4,"over":{"name":"vince.action.call.3","step":0,"as":"PLAYS"},"ahead":"R"} | from his rest 86.04 mm | at -0.5657 0.8001 0.1386
+B6235W cut4 | call.3 step 2 PLAYS from mix 0.60 || {"name":"vince.action.call.3","step":2,"as":"PLAYS","from":{"name":"vince.action.sip.2","step":42,"as":"PLAYS"},"mix":0.6,"over":{"name":"vince.action.call.3","step":0,"as":"PLAYS"},"ahead":"R"} | from his rest 158.18 mm | at -0.5081 0.7968 0.0950
+B6235W cut5 | call.3 step 3 PLAYS from mix 0.80 || {"name":"vince.action.call.3","step":3,"as":"PLAYS","from":{"name":"vince.action.sip.2","step":42,"as":"PLAYS"},"mix":0.8,"over":{"name":"vince.action.call.3","step":0,"as":"PLAYS"},"ahead":"R"} | from his rest 199.32 mm | at -0.4780 0.8023 0.0656
+B6235W apart | cut0 to uncut41: 0.00 mm; cut1 to uncut42: 3.41 mm; uncut42 to rest: 7.15 mm; uncut43 to rest: 7.04 mm; cut1 to rest: 7.92 mm; cut2 to fromrest0: 7.36 mm; cut3 to fromrest1: 7.16 mm; cut4 to fromrest2: 7.10 mm; cut5 to fromrest3: 7.04 mm; fromrest0 to rest: 26.17 mm
+B6235W steps | from rest: 59.92, 71.57, 42.35, 10.85 | the cut: 51.20, 27.41, 61.19, 72.37, 42.36
+
+ ✓ |unit| tests/zz_b6235_n.test.ts (34 tests | 33 skipped) 788ms
+     ✓ B6235 where the wrist stands  786ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 33 skipped (34)
+   Start at  14:04:54
+   Duration  3.58s (transform 2.04s, setup 0ms, import 2.62s, tests 788ms, environment 0ms)
+
