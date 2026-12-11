@@ -107,3 +107,43 @@ What it says (MEASURED, rough, frame 833 alone):
 
 UNKNOWN: film; any frame but 833; which of the mesh, the normal picture and the light holds what is left; why the
 outside build differs from the page's picture in that box (not gone through).
+
+## Added 20:38 MT: the same page read on film (frame 833)
+
+Named to the lead in the 8:25 PM mail before it was drawn. `owf.sh` (as `ow.sh`, on film), `fw2f.sh`; prints
+`t_ow_film.txt`, `t_fold_width_g0_film.txt`; `fw_tab2.py` sets a print in rows. A read (B5780 (2)); no bar is
+called MET on it and no row is moved by it.
+
+Controls (MEASURED): the same draw twice 0 px; this draw against the 11:45 AM film still 0 px; the tree at
+ad2d9f1e, 0 changed before and after. The colour picture built outside as it stands against the page's own: 6,151
+px differ (2,469 by a step over 8 of 255, the greatest step 28), all in the box x 1207 to 1672, y 736 to 1177 (the
+same place as on rough); on the two bodies the tool's line and all six bands come back the same as the page's own
+(right 11.9 degrees, 10.2 %; left 53.3 degrees, 8.6 %). The four bands summed against the tool's field: 0.000000.
+
+With the broad field out 199,816 px differ from the page as it stands.
+
+| sleeve, film | tool: way, rms %, one-wayed | 0.12 W | 0.19 W | 0.31 W | 0.51 W | 0.83 W* |
+|---|---|---|---|---|---|---|
+| right, as it stands | 11.9, 10.2, 0.48 | 1.2 %, 12.9, 0.20 | 1.9 %, 9.0, 0.57 | 3.2 %, 13.3, 0.63 | 4.7 %, 19.3, 0.52 | 6.1 %, 27.2, 0.44 |
+| left, as it stands | 53.3, 8.6, 0.20 | 1.0 %, 49.2, 0.19 | 1.8 %, 53.4, 0.27 | 2.9 %, 43.0, 0.20 | 3.6 %, 39.1, 0.12 | 4.4 %, 75.5, 0.04 |
+| right, broad field out | 65.3, 5.3, 0.05 | 0.8 %, 38.9, 0.28 | 0.9 %, 31.4, 0.15 | 1.6 %, 48.5, 0.21 | 2.8 %, 42.1, 0.40 | 3.8 %, 33.9, 0.40 |
+| left, broad field out | 69.0, 6.2, 0.39 | 0.8 %, 57.4, 0.28 | 1.3 %, 69.7, 0.43 | 2.1 %, 66.8, 0.35 | 2.7 %, 55.5, 0.20 | 2.9 %, 32.4, 0.19 |
+
+What it says (MEASURED, frame 833 alone):
+- The two tiers do not agree on what lies under the broad field. From 0.19 to 0.51 W what is left of the standing
+  light and shade is 0.47, 0.50, 0.60 on film's right (rough 0.47, 0.40, 0.41) and 0.72, 0.72, 0.75 on film's left
+  (rough 0.37, 0.28, 0.34).
+- Against the least copy at those widths what is left on film is 0.33, 0.55, 1.17 on the right and 0.48, 0.72,
+  1.13 on the left (rough: 0.33, 0.41, 0.71 and 0.26, 0.28, 0.50).
+- On film the right's rest does not lie along the arm: 31.4, 48.5 and 42.1 degrees from 0.19 to 0.51 W (rough 12.6,
+  3.5, 12.7), but weakly one-wayed: 0.15, 0.21, 0.40 (the copies 0.43 to 0.66). The left's rest: 69.7, 66.8, 55.5
+  degrees, one-wayed 0.43, 0.35, 0.20.
+- The tool's own line with the broad field out on film: right 65.3 degrees at 5.3 % rms, one-wayed 0.05; left 69.0
+  degrees at 6.2 %, one-wayed 0.39. Both ways lie over (F1)'s top of 63.8 and both rms under (F3)'s floor of 9.0;
+  no bar is called on a page read.
+- So on film a way near the bar's stands under the colour field at 0.31 and 0.51 W on the right, and the colour
+  field's way along the arm stands over it (as it stands: 13.3 and 19.3 degrees, one-wayed 0.63 and 0.52). On rough
+  nothing near the bar's way stands under it on the right.
+
+UNKNOWN: why the tiers differ under the field (the mesh's rings and the normal picture on each tier: next, by file
+read); any frame but 833; a tracked hand.

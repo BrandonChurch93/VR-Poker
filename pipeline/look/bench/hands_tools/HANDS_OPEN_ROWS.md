@@ -522,3 +522,10 @@ measured again for this page.
   broad colour field out, the light and shade from 0.19 to 0.51 W falls to 0.40 to 0.47 of what stands on the right
   and 0.28 to 0.37 on the left; what is left is 0.26 to 0.71 of the least copy and on the right lies at 3.5 to 12.7
   degrees. The rows stay NOT MET by name; no bar is moved.
+
+## Added 20:39 MT (no row above is taken away)
+
+- F1 to F4, the same page read on film (frame 833; B5780 (2), no bar called MET on it): with the broad colour field
+  out, what is left from 0.19 to 0.51 W is 0.47 to 0.60 of the standing on the right and 0.72 to 0.75 on the left;
+  the right's rest lies at 31.4 to 48.5 degrees, one-wayed 0.15 to 0.40 (rough: 3.5 to 12.7 degrees). The tiers do
+  not agree under the field. The rows stay NOT MET by name; no bar is moved.
