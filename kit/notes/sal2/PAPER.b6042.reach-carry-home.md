@@ -4078,6 +4078,11 @@ Kept on scratch; not offered; not laid; no second started (B6495 (1)). Bars and 
 - Others' files on the trial against d13ae142: men.laughbuild 30 passed (30 passed); men.headturn 2 passed (2 passed);
   men.salholdstands 3 passed (3 passed); men.salglassbetween 3 passed (3 passed); scene.sal.body-wholestep (the row the ruling names): begun 2:44 PM, still running at this writing (2:44 PM MT); UNKNOWN until it ends;
   its count is added under this line when it does. It was not read on d13ae142 either: UNKNOWN there.
+  ADDED 2:51 PM MT: ended 2:51:09 PM, EXIT 0, 404 s, 27 passed of 27 on ff8aaec5 (`npx vitest run tests/scene.sal.body-wholestep.test.ts --project
+  unit`; seeds 2, 1987, 3; root 1,573 MB before and after, low 1,558). My forecast of RED (a0ab2da9 line 8): MISS. What the green says and
+  does not: the file draws his face smooth, and the trial's change stands under `if (man.stepped)`, so by file the row does not pass through
+  the changed lines; the 7.3 to 7.9 mm between whole steps above were MEASURED in the stepped draw of my own reads. The trial stays withdrawn,
+  on scratch, offered to no one; no second run of it is started; the queue is ended and the tree rests on ff16c96a, status 0.
 - Not read on the trial: film tier, browser files, ms a tick (no row of mine reads it).
 
 ### 54.6 Disk and runs: MEASURED

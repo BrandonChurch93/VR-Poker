@@ -1,16 +1,18 @@
-B6490-n x.after.men.laughbuild.test.ts on ff8aaec5 EXIT 0, 140 s,  Tests 30 passed (30), disk before 1573 low 1559 | status 0 disk 1573 2:24:44 PM
+B6490-n DONE tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1573 2:51:09 PM
 B6490-n x.after.men.headturn.test.ts on ff8aaec5 EXIT 0, 213 s,  Tests 2 passed (2), disk before 1573 low 1559 | status 0 disk 1573 2:28:17 PM
-B6495-s the queue stopped between runs, tree at rest | status 0 disk 1573 2:28:20 PM
-B6495-s g.14 on d13ae142 EXIT 0, 22 s, lines 51, disk before 1573 low 1559 | status 0 disk 1573 2:28:42 PM
-B6495-s g.27 on d13ae142 EXIT 0, 18 s, lines 52, disk before 1573 low 1559 | status 0 disk 1573 2:29:01 PM
-B6495-s g.3 on d13ae142 EXIT 0, 35 s, lines 53, disk before 1573 low 1559 | status 0 disk 1573 2:29:36 PM
-B6495-s g.7 on d13ae142 EXIT 0, 33 s, lines 52, disk before 1573 low 1559 | status 0 disk 1573 2:30:09 PM
+B6490-n x.after.men.laughbuild.test.ts on ff8aaec5 EXIT 0, 140 s,  Tests 30 passed (30), disk before 1573 low 1559 | status 0 disk 1573 2:24:44 PM
+B6490-n x.after.men.salglassbetween.test.ts on ff8aaec5 EXIT 0, 398 s,  Tests 3 passed (3), disk before 1573 low 1559 | status 0 disk 1573 2:44:25 PM
+B6490-n x.after.men.salholdstands.test.ts on ff8aaec5 EXIT 0, 327 s,  Tests 3 passed (3), disk before 1573 low 1559 | status 0 disk 1573 2:37:47 PM
+B6490-n x.after.scene.sal.body-wholestep.test.ts on ff8aaec5 EXIT 0, 404 s,  Tests 27 passed (27), disk before 1573 low 1558 | status 0 disk 1573 2:51:09 PM
 B6495-s g.12 on d13ae142 EXIT 0, 27 s, lines 52, disk before 1573 low 1559 | status 0 disk 1573 2:30:36 PM
 B6495-s g.13 on d13ae142 EXIT 0, 24 s, lines 53, disk before 1573 low 1559 | status 0 disk 1573 2:31:00 PM
+B6495-s g.14 on d13ae142 EXIT 0, 22 s, lines 51, disk before 1573 low 1559 | status 0 disk 1573 2:28:42 PM
 B6495-s g.21 on d13ae142 EXIT 0, 21 s, lines 53, disk before 1573 low 1559 | status 0 disk 1573 2:31:21 PM
 B6495-s g.26 on d13ae142 EXIT 0, 17 s, lines 52, disk before 1573 low 1559 | status 0 disk 1573 2:31:38 PM
+B6495-s g.27 on d13ae142 EXIT 0, 18 s, lines 52, disk before 1573 low 1559 | status 0 disk 1573 2:29:01 PM
 B6495-s g.28 on d13ae142 EXIT 0, 19 s, lines 53, disk before 1573 low 1559 | status 0 disk 1573 2:31:58 PM
 B6495-s g.29 on d13ae142 EXIT 0, 21 s, lines 52, disk before 1573 low 1559 | status 0 disk 1573 2:32:19 PM
+B6495-s g.3 on d13ae142 EXIT 0, 35 s, lines 53, disk before 1573 low 1559 | status 0 disk 1573 2:29:36 PM
+B6495-s g.7 on d13ae142 EXIT 0, 33 s, lines 52, disk before 1573 low 1559 | status 0 disk 1573 2:30:09 PM
 B6495-s reads DONE tree ff16c96a | status 0 disk 1573 2:32:19 PM
-B6490-n x.after.men.salholdstands.test.ts on ff8aaec5 EXIT 0, 327 s,  Tests 3 passed (3), disk before 1573 low 1559 | status 0 disk 1573 2:37:47 PM
-B6490-n x.after.men.salglassbetween.test.ts on ff8aaec5 EXIT 0, 398 s,  Tests 3 passed (3), disk before 1573 low 1559 | status 0 disk 1573 2:44:25 PM
+B6495-s the queue stopped between runs, tree at rest | status 0 disk 1573 2:28:20 PM
