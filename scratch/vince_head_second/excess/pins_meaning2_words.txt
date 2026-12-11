@@ -1,0 +1,11 @@
+pins_meaning2_words.txt -- words and forecast BEFORE the read, written 1:59:07 AM MT, Friday December 11, by /root/vince_head_second.
+The print pins_meaning.print (part D) and the test's lines 1016 to 1029 and 1100 to 1108, read on screen at 1:58 AM MT, show that
+the row at line 1018 has THREE ways through: (1) it returns at once if the file's asset.generator does not end with fit_head.py;
+(2) if the head's mesh carries extras.mouthInside it asks point by point through shape_pins.points.json and returns before the
+hash loop; (3) else the hash loop of lines 1103 to 1107 and the expect of line 1146. My paper's notes 1 and 3 forecast a red at
+line 1146 without reading which way the placed film takes. This read is of that alone: the placed film's and rough's
+asset.generator and whether a mesh carries extras.mouthInside. By the glb's JSON part; no make, no draw, no test run.
+
+FORECAST: both tiers: the generator ends with fit_head.py and no mesh carries extras.mouthInside, so way (3), and the forecast of
+notes 1 and 3 stands as a forecast. If way (1) or (2), I say in the note that notes 1 and 3 named the wrong line.
+DISK AND SIZE: root 1,666 MB (1:58:29 AM MT, the last print's own line). Print under 3 kB; three pushes; memory under 100 MB.
