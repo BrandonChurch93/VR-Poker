@@ -6385,3 +6385,8 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Estimate, STATED only: vitest's cache on my machine sums the unit files' last durations to 21,536 s (786 entries, 1 file read); the whole would end near midnight MT. Mailed to the lead as (1787) with the choice of the clip row first; no answer yet; the whole runs on.
 - STATED by the third reader (6:23:25 and 6:35:10 PM): in his second browser whole on 0743e0b4 (begun 6:14:53 PM) the reload file read 5 rows, 4 passed, 1 failed (film 61.656 s against 5); B4478 99.6 s, B4561 233.2 s, rough 4.87 s against 5, all passed; the named nine failed again, each the same value; none off the list; 7 of 83 files ended.
 - Mails sent: (1785) sets A and B; (1786) the third reader's END into the print; (1787) the whole's length.
+
+### Heartbeat: the unit whole of B6001 (3)(b) runs (clock read 6:54:10 PM MT, Dec 10; disk 1,190 MB free)
+- MEASURED: 15 files of 728 printed at 6:54 PM (begun 5:53:28 PM); files with failed rows 9, failed rows 25, none new since 6:01 PM. Last three printed: ✓ unit tests/men.wrists60.test.ts (6 tests) 398675ms; ✓ unit tests/talk.siren.test.ts (15 tests) 377925ms; ✓ unit tests/scene.sal.body-wholestep.test.ts (27 tests) 394375ms;
+- STATED by the third reader (6:46:49 PM): second browser whole on 0743e0b4: 8 of 83 files ended, failed 9 = the named nine, same values; none off the list; headset file not yet reached in it.
+- No word from the lead since (1787). The whole runs on; the tests/tools.media clip row alone waits behind it.
