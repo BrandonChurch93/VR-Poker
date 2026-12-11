@@ -106,7 +106,9 @@ What is reached, against the copies' own numbers (STATED above):
 | run under 0.95 (0.017 to 0.038 W) | inside | three of four (one 0.040) | three of four (one 0.040) | outside | two of four | inside (0.031 to 0.036) |
 | on the row's line (0.61 to 0.82) | outside | one of four (0.79) | inside (0.72 to 0.82) | outside | outside | one of four (0.80) |
 
-- (T1) by its own measure stays inside its bar, 1.37 to 1.61, at every depth read: rough 1.394 to 1.558, film 1.442
+- [MENDED 21:46: wrong name and, on film's left cuff, wrong. These are the band tool's box along the hem's line, not the
+  bar's own tool and boxes; by those film's left reads 1.625 at depth 0.65, outside. See the section at the foot.]
+  (T1) by its own measure stays inside its bar, 1.37 to 1.61, at every depth read: rough 1.394 to 1.558, film 1.442
   to 1.594. It rises with the depth, by 0.12 to 0.15 on rough and 0.06 to 0.07 on film at 0.65; film's left stands 0.016 under
   the bar's top there.
 - The thread over the cloth with the thread left out, by the span: inside the copies' 1.500 to 1.785 at every depth
@@ -119,3 +121,27 @@ What is reached, against the copies' own numbers (STATED above):
 - What the bend picture would add if the furrow were a form.
 
 No trial is offered here beyond the words mailed to the lead. No bar is moved.
+
+## Mended 21:46 MT: (T1) and (T2) by the bars' own tool and boxes
+
+The tables' column "(T1)'s own measure by the box" is cloth_rows.py's control: a box laid along the hem's line by that
+tool. It is not the bar's tool. The bar's tool is thread_colour_bars.py with its two boxes set by hand for frame 400
+(left 1045..1105, 1132..1172; right 1715..1765, 1130..1168). Run on the same stills (frw_t2.sh, print t_frw_t2.txt):
+
+Control: on the four stills as they stand it gives the recorded lines back to the last figure (rough right 1.392,
+rough left 1.427, film right 1.442, film left 1.554).
+
+| tier, cuff | (T1) as it stands | depth 0.35 | 0.50 | 0.65 | bar 1.37 to 1.61 |
+|---|---|---|---|---|---|
+| rough, right | 1.392 | 1.467 | 1.482 | 1.515 | inside |
+| rough, left | 1.427 | 1.475 | 1.510 | 1.516 | inside |
+| film, right | 1.442 | 1.473 | 1.488 | 1.520 | inside |
+| film, left | 1.554 | 1.576 | 1.605 | 1.625 | OUTSIDE at 0.65 by 0.015; 0.005 under the top at 0.50 |
+
+(T2)'s four on all sixteen reads: hue 2.5 to 6.7 degrees (bar 0 to 21), saturation 0.287 to 0.314 (0.27 to 0.44),
+r/g 1.362 to 1.400 (1.34 to 1.40; film's left at 0.65 reads 91 over 65, 1.400, on the bar's top), g/b 1.018 to 1.051
+(1.00 to 1.27). None outside.
+
+Red: the thread stands still (film's left 72.2 to 70.4 steps) and the box's cloth falls (46.4 to 43.3), so (T1) rises
+with every depth. On film's left cuff, which stands 0.056 under the bar's top before any dark is laid, the depth that
+brings one row of four inside the copies' lowest line already puts (T1) outside.
