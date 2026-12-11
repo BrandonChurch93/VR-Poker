@@ -1439,3 +1439,13 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   shape-normal rows). I named a trial at the lower lids before
   reading it. Whether "the eye rows" are the lower lids': UNKNOWN.
 - The trial is NOT BUILT; forecast 11 of 22; the lead's word first.
+
+## 11:40 AM MT, Dec 11: a like trial was made before me and not landed
+
+- The first builder's lid_over_disc.py (B1971 (4); film e7aa375f,
+  not landed) took the lids forward over the disc in the REST shape
+  and split three sets of points that share a place (B2319 (3)).
+  I named my trial before reading it. Said at the paper's foot,
+  with bar L6 (no set of points that share a place carried apart).
+- READ FIRST before naming any trial: rg the kind's B number over
+  pipeline/heads/donnie/tripo/*.py and shapes.test.mjs.

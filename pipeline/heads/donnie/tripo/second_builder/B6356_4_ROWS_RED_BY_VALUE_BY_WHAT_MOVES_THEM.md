@@ -331,3 +331,41 @@ two records `chin_depth_and_dark_band_at_the_laugh_{film,rough}
   red by name, B3731). For the trial above, my word "on no closed
   list" stands only if "the eye rows" are not the lower lids'; that
   is the lead's to say. Nothing is built.
+
+### A trial at this same end was made before me and did not land (11:40 AM MT)
+
+Found by file after I named the trial; I had not read it. All
+STATED by the first builder's files unless marked.
+
+- THE LEAD'S OWN WORD for this end, as `lid_over_disc.py`'s first
+  lines quote it (B1971 (4)): "the lids' rims clear the proud disc
+  over those looks ... No point of the ball is moved and the disc
+  keeps its bulge".
+- THE FIRST BUILDER'S TRIAL (`lid_over_disc.py`, commits c5c4e5a7c
+  to 39ce31274, Dec 7): the lids' skin taken forward along +z in the
+  file's REST shape alone, x and y kept, no shape and no normal
+  changed. Its record `lid_over_disc_trial_film_the_held_look_of_
+  75eaf0d8_eyeball_R_lower_lid_sha256_e7aa375f_not_landed.json`
+  (read by me now): film 657a61c8 to e7aa375f, one look (held each
+  ball on its own line), eyeball_R, under the middle alone: 15
+  points forward by at most 1.788 mm, 2 socket points back by at
+  most 5.491 mm; places from 1,528 to 257 left; of the white, 18
+  places newly hidden and 113 newly seen over 6 looks. NOT LANDED.
+- WHY IT DID NOT LAND, by the row of B2319 (3) in shapes.test.mjs
+  (lines 1659 to 1668): it took the two points of three sets that
+  share a place forward by different lengths (0.305, 0.042 and
+  0.029 mm apart), which opens a slit at a seam; two of those sets
+  are the points the far eye's specks were traced to. "A trial does
+  not land while it fails."
+- HOW MINE DIFFERS: the rest shape is Brandon's file's (B970), so
+  mine changes no rest point; it changes the eyeLook shapes' rows.
+  It is still a second trial at the same end and it is the lead's
+  to say whether a second one is asked.
+- A BAR I HAD LEFT OUT, added in words: L6 every set of points that
+  share a place at rest takes the same row in every changed shape
+  (0 sets carried apart by a changed shape, by `split_points.py`'s
+  count), and the row of B2319 (3) reads as it does today.
+- A RISK I HAD LEFT OUT: the white newly seen or hidden beside a
+  moved rim (113 and 18 places in his trial). L4 holds it only
+  through the rows that pass today.
+- The forecast stays 11 of 22, from no run. Nothing is built.
