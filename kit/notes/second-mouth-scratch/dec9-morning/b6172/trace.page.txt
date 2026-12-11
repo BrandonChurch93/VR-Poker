@@ -61,3 +61,17 @@ ADDED, 5:39:11 AM MT Dec 11 (clock read), reads at rest by sed -n on the test's 
  c103 stands on paper, not opened: b6172/c103.words.txt (words, checks, forecast), c103.build.py, c103.copy.diff (7 lines added, 1
     swapped, against c102's laid copy), c103read.py. MEASURED: the laid copy passes esbuild's parse (rc 0, no line printed); c103read.py
     run on c102's log prints "no c103 print in this log" after its check.
+
+PUT RIGHT, 6:01:56 AM MT Dec 11 (clock read), after c103.
+ MY FORECAST ABOVE MISSED: at 194 the outline keeps 132 columns, x 774 to 905 (I wrote 130); columns are 0 px shorter at 65, 1 px at
+ 59, 2 px at 7, 4 px or more at 1 (I wrote 0 to 2 at each); the ends' heights over the middle move by 0.010 and 0.007 (under 0.03, as
+ I wrote); rows 5 and 9 fail at both cuts (as I wrote). The numbers are in b6172/cut194.page.txt and c103rows.out.
+ N2 answered by number: 78 of the outline's 2,379 px stand under Lum 194 of the flat white picture within the columns' runs.
+ N1 closed. Rows 7 and 8, lines 621 to 700 now read whole (sed -n). Row 7: the teeth's mean (readers' weights) over every px of the
+ outline, over the mean of the lip's top band (the middle fifth of the opening's width W, round(0.05 W) rows from the lip's top + 2).
+ Row 8: that band's mean over the lip box's mean (the middle fifth of W, the middle 0.7 of top to crease). All on the picture as lit.
+ The outline feeds row 8 only through the opening (its px start it), so through W, the middle column and the lip's top. The parts'
+ code at line 668 feeds a print only. What stood above for rows 7 and 8 holds.
+ MEASURED (python3 /tmp/l99/c103mean.py, words pushed first; out b6172/c103mean.out): the mean Lum as lit over the outline's px by
+ the page's weights is 168.34 at 127 and 171.07 at 194 (check: 0.660 of white against the log's own 0.66). Forecast 1.5 to 4 over: held.
+ Row 7's own number at 194: UNKNOWN (it reads by the readers' weights, which the print does not hold).

@@ -31,3 +31,11 @@ ON PAPER ONLY, no draw asked: what a draw of the hold would have to print to set
 
 WHAT THIS PAGE CANNOT SAY: a colour between two parts on one face of the head is not one of the eight and would show as a miss; none
  of the 33 px shows one. It says nothing of why a px is dark.
+
+PUT RIGHT, 6:01:56 AM MT Dec 11 (clock read), after c103 (one film draw by B6188 (3), 5:48:09 to 5:59:01 AM MT).
+ A2's forecast MISSED. I wrote: at least 1 of the hold's 7 line px holds a sample that is not skin. MEASURED (python3
+ /tmp/l99/c103read.py /tmp/l99/page_c103.film.log; out b6172/c103read.out): all 7 px (x 811 and 813 to 818, y 537) print 239 219 219
+ on the parts' picture: skin 16 of 16, one split only, miss 0.2, the next nearest sum 1.6 off; Lum as lit 36 to 40. So on that print
+ row 16's "of the mouth's piece 0" holds by number, as I wrote it would if all 7 were skin. The row's name on the list is the lead's.
+ A1 stays as measured at the peak: the code reads a mix of upper teeth and hollow as skin (7 px there). A3 stays UNKNOWN: the corner
+ boxes' px were not printed (B6188 (3) names the line's px only).

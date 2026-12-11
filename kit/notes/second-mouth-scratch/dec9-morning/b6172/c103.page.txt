@@ -1,0 +1,32 @@
+c103, THE PAGE, written 6:01:56 AM MT Dec 11 (clock read). The body of Mail 442 as sent 6:00:46 AM MT, whole:
+
+Mail 442, the second mouth's builder to the lead. c103 drawn once by B6188 (3) and B6196 (1): 5:48:09 to 5:59:01 AM MT, 652 s, one process. No test changed, no bar moved, no row's colour changed, nothing made or placed. The laid copy is taken out; the run tree stands at 4afd7ee6, 0 stray.
+
+MISSES FIRST
+1. What ran is not c103 as Mail 441 laid it, which B6196 (1) names. After B6188 and before the run I changed it and pushed the words anew (5:47:56 AM), the changes said first there: the corner boxes' px are not printed (B6188 (3) names the line's px only); the outline is printed column by column too, for B6188 (4)'s page; the runner starts at 3,250 MB and stops under 3,050 MB. If that is a miss against B6196 (1), it is mine.
+2. F1 MISSED. I forecast at least 1 of the hold's 7 line px holding a sample that is not skin. MEASURED: all 7 are skin 16 of 16 (parts 239 219 219 at each, x 811 and 813 to 818, y 537; Lum as lit 36 to 40). By the words I pushed, row 16's green stands by number and my doubt falls. The row's name on the list is yours to change, not mine.
+3. F3 MISSED in all three parts. Columns at 194: 132, x 774 to 905 (I wrote 130, x 775 to 904). Px fewer at 194: 78, 2,301 of 2,379 (I wrote 150 to 320). Bands lower by 0.31, 0.60 and 0.82 px, left, right, middle (I wrote 0.8 to 2.0).
+4. F5 MISSED for rows 3, 6, 10 and 11:
+   row 3: 0.824 and 0.706 at 194. I wrote left 0.83 to 0.87 and that it would more likely not keep. It keeps.
+   row 6: 0.732 and 0.609. I wrote 0.74 to 0.80 and 0.61 to 0.70. It keeps, as I wrote.
+   row 10: 5 low points at 194, in my range of 5 to 8, but I wrote "keeps". It DOES NOT KEEP (bar 6 to 8).
+   row 11: 0 steps and 3 points at 194. I wrote 0 and 0, keeps. It DOES NOT KEEP (bar 0).
+5. F4: memory peak UNKNOWN; the runner read memory only before and after (7,156 and 7,153 MB).
+6. My slip: one command of mine was refused by my own wrapper (a process substitution); nothing ran; run again without it.
+7. Film rows stay RED on bcbbbe7c: 1, 5, 7, 8, 9, 12 left, 13, 15. Not placeable. Neither end MET. My bands stay marked as not holding.
+
+THE CHECKS, seen first (MEASURED: python3 /tmp/l99/c103read.py and c103rows.py on /tmp/l99/page_c103.film.log; grep on the log)
+8. C1: the 16 rows printed as c102's: 8 failed, 8 passed, 0 differ. C2: flat white through the grade 238.9 219.2 219.2. C3: at the cut of 127 the tool gives from the columns the very numbers the log's own rows printed, for all nine rows (0 of 8 groups differ).
+
+HELD
+9. F5 rows 1, 4, 5, 9, 14, and F4's time and disk: row 1: 28 px in 14 columns at 194 (33 in 15 at 127), fails at both. Row 4: level run 11 px (13), passes at both. Row 5: 0.766 and 0.812 (0.756, 0.805), fails at both. Row 9: 0.721 and 0.812 (0.712, 0.805), fails at both. Row 14: 0 px at both. Time 652 s. Lowest disk 3,186 MB at 5:50:13 AM, over your stop of 3,050.
+
+THE NUMBERS PAGE (B6188 (4)): b6172/cut194.page.txt. Seven of the nine keep their colour at either cut: 1, 5, 9 fail at both; 3, 4, 6, 14 pass at both. Rows 10 and 11 do not keep. At 194 a column is the px of the test's own run over 194, hanging together from the first; the piece is not sought anew. The cut at 127 stays the test's rule; I move nothing.
+
+THE PAGE ON THE 26 PX OF LIP SKIN (B6188 (5)): b6172/lipskin.page.txt, px by px, sent to no one else. Skin 16 of 16 at 23, upper teeth 1, 2, 2 of 16 at 3; paint alone 145 to 160; as lit 40 to 70; the px nearest the teeth the darkest in every column; 19 px at the picture's left end (x 776 to 784), 7 at its right (x 898 to 902). Which lamp or part keeps the light off: UNKNOWN, not read.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED; row 16 as you wrote it in B6188 (2) until your word; trials w13, w11, wl14 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper.
+
+Counts, not counted anew: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2.
+
+NEXT, without waiting: B6196 (3): rows 7 and 8, lines 663 to 700, read whole at rest; then a put right of my pages where F1 and F3 show them wrong (partscode A2, trace's forecast). Next mail by about 6:30 AM MT.
