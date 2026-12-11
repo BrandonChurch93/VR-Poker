@@ -4337,3 +4337,15 @@ move, reckoned from the float32 values; the moves are written unrounded; it prin
 1170's moves. Then the five bars and the px toward his are counted AGAIN on that record (job 1172) before QH5's forecast
 is taken as standing; until then QH5's numbers of 6:21 PM are counts on moves within that rounding. The first tool is
 left as pushed, not used. No head file written; nothing built; no bar moved.
+
+## 6:23 PM MT, Dec 10: QH5's own float32 record made; how far the rounded moves stood; job 1172 counts again
+
+MEASURED (record `qh4/hairline_qh5_float32.json`, from commit d4ffb534f, 0 files differing): 36 points; 7 named; 29 keep
+QH4's float32 place bit for bit; move least 0.024 mm, greatest 1.419 mm, mean 0.622 mm (QH4: 0.024; 1.489; 0.732). Beside
+job 1170's record at 0.5: the greatest difference of a move is 7.450580596923828e-06 mm (at point 2550); 21 points' moves
+differ at all. So the moves the counts of 6:13 and 6:21 PM stood on lie within 0.0000075 mm of these.
+MEASURED (the scratch writer WITHOUT --out, record `qh4/hairline_qh5_writer_without_out.json`): rows named 36; rows whose
+bytes would differ 36; bytes that would differ 298; the moves differ from the record by at most 0.0 mm; the accessor's
+min and max stay. NO file written; the standing rough reads 0ede6f9a after it.
+Job 1172 (words above, 6:22 PM): the five bars on this record by job 1170's tool unchanged (--times 1: the record whole
+in float64 and the same places rounded to float32 again must agree), then the px toward his and from his by part.

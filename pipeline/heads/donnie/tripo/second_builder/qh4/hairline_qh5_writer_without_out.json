@@ -1,0 +1,29 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/hairline_places_of_a_record_into_a_scratch_copy_of_the_rough.py",
+ "says": "QH5: what a write would change; no --out, no head file written",
+ "places": {
+  "file": "hairline_qh5_float32.json",
+  "sha256": "596298bfd36b5847798dcd38df917fc3748c6d63443d74cb850acca0d18ac2f1",
+  "tool": "pipeline/heads/donnie/tripo/second_builder/hairline_a_float32_records_places_with_some_points_moves_times_a_factor.py"
+ },
+ "in": {
+  "path": "/dev/shm/t/w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "bytes": 3550244
+ },
+ "rowsNamedInTheRecord": 36,
+ "rowsWhoseBytesWouldDiffer": 36,
+ "bytesThatWouldDiffer": 298,
+ "movesDifferFromTheRecordByAtMostMm": 0.0,
+ "moveMm": {
+  "least": 0.024,
+  "greatest": 1.419,
+  "mean": 0.622
+ },
+ "accessorMinMaxSame": true,
+ "wrote": null,
+ "checkout": {
+  "commit": "d4ffb534f238b4f0ede14e37ea2b9bfbc34ca9ed",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
