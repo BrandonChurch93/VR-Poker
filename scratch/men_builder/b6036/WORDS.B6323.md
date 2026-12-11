@@ -70,3 +70,23 @@ One process at a time, raws to /dev/shm, 0 MB of disk forecast, no run under 1,8
 run said. Order: tsc; the two far rows (21 s); men.pacestep (14 s); the yaw print (13 s); then facereads, heads,
 walk, startcost, pacejoin, secondturn (5 min); wrists60, sipcuts, pacebefore (16 min); joinread last (17 min).
 The mail goes by 11:15 AM MT with what is read by then; what is still running is named in it. Nothing drawn.
+
+## As read (MEASURED, 10:41 AM MT; the emulator's unit rows in Node; headset UNKNOWN by name)
+
+Built fc51f11b on scratch/men_builder-b6323-narrow (one file, 6 lines in, 1 out, against c6abe358), pushed 10:38 AM.
+N1 MET: tsc clean; drawn.ts alone.
+N2 MET: 10:38:45 to 10:39:08 AM, both rows 0 of 468 cuts over (right 0, left 0), rough and film; going-over 0 of
+   1,728; the clip itself 0 of 7,398; printed failed because written to fail.
+N3 MET, and narrower than forecast: 10:39:22 to 10:39:34 AM, 468 lines; the trial's shoulders stand off feff06f0's
+   on 34 of 468 cuts, every one by "raise" variant 2 (I forecast about 50 with 16 of "call" variant 2: none of
+   "call" differs); all 12 red cuts are among the 34; 248 of 11,700 drawn steps differ (1,963 on c6abe358); the
+   most 0.50 degrees on 32 cuts, 0.464 on one, 0.327 on one. raise.3's steps 1 and 2 read 60.25 mm at the most
+   (61.24 on feff06f0). B6323 (3) BY ITS LETTER: NOT MET by 22 cuts (34 against the 12), as said before the run.
+N4 NOT MET, on Vince: 10:39:09 to 10:39:21 AM. Vince 27 of 551 twice against my bar of 25: 2 over on each, and
+   f0ce806f's own count; in 15 of 36 starts against 12 on feff06f0. Donnie 40 of 606, 41 of 609, 40 of 606:
+   exactly feff06f0's, as forecast. So the narrowed yield keeps Donnie's whole gain and gives back Vince's whole
+   gain (3 drawn steps a sip). The runner prints 5 failed: Vince's two as before (27 against the titles' 64 and
+   63), Donnie's three as on feff06f0 (40, 41, 40 against the titles' 68, 65, 68); 9 passed, 7 expected fail.
+N5 NOT READ by name: I stopped at N4 as these words say. No further file was run on fc51f11b.
+THE YIELD IS CLOSED NOT MET BY NAME (B6323 (5)). Nothing named, offered or laid; fc51f11b named to no one.
+Disk 1,867 MB throughout; lowest sampled 1,867. The copy tests/zz_b6295_n.test.ts removed, git status 0 lines.

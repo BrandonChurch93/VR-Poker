@@ -1,0 +1,57 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.moneyfar.test.ts > a money move that cuts a sip with the glass not in his hand: the wrists' steps (the lead's B3155 (3)) > NOT MET (B3155 (3)): Vince, rough, yaw 0: 0 money cuts with the glass not in his hand draw a wrist step over 60 mm (or, where the clip's own step from rest is over 60 mm, over that step plus 1.0 mm: B2756 (C))
+MEASURED Vince rough, the shoulders' yaw at rest 0.0, every sip: 468 money cuts with the glass not in his hand, 24 drawn steps read after each; cuts with a right-wrist step over the bar 0, with a left-wrist step over 0. Right wrist: on the sip's own steps 0 of 2106 steps over, the longest 54.1 mm (sip.2 cut after step 35 by ante.0, drawn step 4 after the cut (sip.2 step 39)); in the going-over 0 of 1728 steps over, the longest 60.0 mm against 59.9 mm from rest (sip.1 cut after step 9 by call.2, drawn step 11 after the cut (call.3 step 1, mix 0.40)); in the clip itself 0 of 7398 steps over, the longest 55.9 mm against 55.9 mm from rest (sip.1 cut after step 36 by ante.0, drawn step 24 after the cut (push-a-bet.1 step 17)). Left wrist: the longest 51.1 mm. 14.9 s, 31.9 ms a cut.
+
+stdout | tests/men.moneyfar.test.ts > a money move that cuts a sip with the glass not in his hand: the wrists' steps (the lead's B3155 (3)) > NOT MET (B3155 (3)): Vince, film, yaw 0: 0 money cuts with the glass not in his hand draw a wrist step over 60 mm (or, where the clip's own step from rest is over 60 mm, over that step plus 1.0 mm: B2756 (C))
+MEASURED Vince film, the shoulders' yaw at rest 0.0, every sip: 468 money cuts with the glass not in his hand, 24 drawn steps read after each; cuts with a right-wrist step over the bar 0, with a left-wrist step over 0. Right wrist: on the sip's own steps 0 of 2106 steps over, the longest 54.1 mm (sip.2 cut after step 35 by ante.0, drawn step 4 after the cut (sip.2 step 39)); in the going-over 0 of 1728 steps over, the longest 60.0 mm against 59.9 mm from rest (sip.1 cut after step 9 by call.2, drawn step 11 after the cut (call.3 step 1, mix 0.40)); in the clip itself 0 of 7398 steps over, the longest 55.9 mm against 55.9 mm from rest (sip.1 cut after step 36 by ante.0, drawn step 24 after the cut (push-a-bet.1 step 17)). Left wrist: the longest 51.1 mm. 12.5 s, 26.8 ms a cut.
+
+ ❯ |unit| tests/men.moneyfar.test.ts (33 tests | 2 failed | 31 skipped) 17626ms
+     ↓ Vince, rough: the two looks stand within 0.5 degrees of a shoulders' yaw at rest of 0 and of -20
+     ↓ Vince, rough, yaw 0, sip.1: its cuts are read (a part of the row below; one sip a row, B2996 (b))
+     ↓ Vince, rough, yaw 0, sip.2: its cuts are read (a part of the row below; one sip a row, B2996 (b))
+     × NOT MET (B3155 (3)): Vince, rough, yaw 0: 0 money cuts with the glass not in his hand draw a wrist step over 60 mm (or, where the clip's own step from rest is over 60 mm, over that step plus 1.0 mm: B2756 (C)) 9469ms
+     ↓ Vince, rough, yaw -20, sip.1: its cuts are read (a part of the row below; one sip a row, B2996 (b))
+     ↓ Vince, rough, yaw -20, sip.2: its cuts are read (a part of the row below; one sip a row, B2996 (b))
+     ↓ Vince, rough, yaw -20: 0 money cuts with the glass not in his hand draw a wrist step over 60 mm (or, where the clip's own step from rest is over 60 mm, over that step plus 1.0 mm: B2756 (C))
+     ↓ Donnie, rough: the two looks stand within 0.5 degrees of a shoulders' yaw at rest of 0 and of 20
+     ↓ Donnie, rough, yaw 0, sip.1: its cuts are read (a part of the row below; one sip a row, B2996 (b))
+     ↓ Donnie, rough, yaw 0, sip.2: its cuts are read (a part of the row below; one sip a row, B2996 (b))
+     ↓ Donnie, rough, yaw 0, sip.3: its cuts are read (a part of the row below; one sip a row, B2996 (b))
+     ↓ Donnie, rough, yaw 0: 0 money cuts with the glass not in his hand draw a wrist step over 60 mm (or, where the clip's own step from rest is over 60 mm, over that step plus 1.0 mm: B2756 (C))
+     ↓ Donnie, rough, yaw 20, sip.1: its cuts are read (a part of the row below; one sip a row, B2996 (b))
+     ↓ Donnie, rough, yaw 20, sip.2: its cuts are read (a part of the row below; one sip a row, B2996 (b))
+     ↓ Donnie, rough, yaw 20, sip.3: its cuts are read (a part of the row below; one sip a row, B2996 (b))
+     ↓ Donnie, rough, yaw 20: 0 money cuts with the glass not in his hand draw a wrist step over 60 mm (or, where the clip's own step from rest is over 60 mm, over that step plus 1.0 mm: B2756 (C))
+     ↓ Vince, film: the two looks stand within 0.5 degrees of a shoulders' yaw at rest of 0 and of -20
+     ↓ Vince, film, yaw 0, sip.1: its cuts are read (a part of the row below; one sip a row, B2996 (b))
+     ↓ Vince, film, yaw 0, sip.2: its cuts are read (a part of the row below; one sip a row, B2996 (b))
+     × NOT MET (B3155 (3)): Vince, film, yaw 0: 0 money cuts with the glass not in his hand draw a wrist step over 60 mm (or, where the clip's own step from rest is over 60 mm, over that step plus 1.0 mm: B2756 (C)) 8153ms
+     ↓ Vince, film, yaw -20, sip.1: its cuts are read (a part of the row below; one sip a row, B2996 (b))
+     ↓ Vince, film, yaw -20, sip.2: its cuts are read (a part of the row below; one sip a row, B2996 (b))
+     ↓ Vince, film, yaw -20: 0 money cuts with the glass not in his hand draw a wrist step over 60 mm (or, where the clip's own step from rest is over 60 mm, over that step plus 1.0 mm: B2756 (C))
+     ↓ Donnie, film: the two looks stand within 0.5 degrees of a shoulders' yaw at rest of 0 and of 20
+     ↓ Donnie, film, yaw 0, sip.1: its cuts are read (a part of the row below; one sip a row, B2996 (b))
+     ↓ Donnie, film, yaw 0, sip.2: its cuts are read (a part of the row below; one sip a row, B2996 (b))
+     ↓ Donnie, film, yaw 0, sip.3: its cuts are read (a part of the row below; one sip a row, B2996 (b))
+     ↓ Donnie, film, yaw 0: 0 money cuts with the glass not in his hand draw a wrist step over 60 mm (or, where the clip's own step from rest is over 60 mm, over that step plus 1.0 mm: B2756 (C))
+     ↓ Donnie, film, yaw 20, sip.1: its cuts are read (a part of the row below; one sip a row, B2996 (b))
+     ↓ Donnie, film, yaw 20, sip.2: its cuts are read (a part of the row below; one sip a row, B2996 (b))
+     ↓ Donnie, film, yaw 20, sip.3: its cuts are read (a part of the row below; one sip a row, B2996 (b))
+     ↓ Donnie, film, yaw 20: 0 money cuts with the glass not in his hand draw a wrist step over 60 mm (or, where the clip's own step from rest is over 60 mm, over that step plus 1.0 mm: B2756 (C))
+     ↓ the reader is seen failing on a seeded fault: Donnie, rough, yaw 0, his first sip, every second drawn step left out
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/men.moneyfar.test.ts > a money move that cuts a sip with the glass not in his hand: the wrists' steps (the lead's B3155 (3)) > NOT MET (B3155 (3)): Vince, rough, yaw 0: 0 money cuts with the glass not in his hand draw a wrist step over 60 mm (or, where the clip's own step from rest is over 60 mm, over that step plus 1.0 mm: B2756 (C))
+ FAIL  |unit| tests/men.moneyfar.test.ts > a money move that cuts a sip with the glass not in his hand: the wrists' steps (the lead's B3155 (3)) > NOT MET (B3155 (3)): Vince, film, yaw 0: 0 money cuts with the glass not in his hand draw a wrist step over 60 mm (or, where the clip's own step from rest is over 60 mm, over that step plus 1.0 mm: B2756 (C))
+Error: Expect test to fail
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 31 skipped (33)
+   Start at  17:38:47
+   Duration  20.86s (transform 2.28s, setup 0ms, import 2.97s, tests 17.63s, environment 0ms)
+

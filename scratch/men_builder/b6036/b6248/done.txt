@@ -35,3 +35,5 @@ yield men.sipcuts on c6abe358: 9:19:24 AM to 9:23:28 AM, 244 s; EXIT 0; Tests  4
 yield men.wrists60 on c6abe358: 9:23:28 AM to 9:30:18 AM, 410 s; EXIT 0; Tests  6 passed (6); git status 0 lines; disk 1879 MB, lowest sampled 1879
 yield men.pacebefore on c6abe358: 9:30:18 AM to 9:35:23 AM, 305 s; EXIT 0; Tests  23 passed (23); git status 0 lines; disk 1879 MB, lowest sampled 1879
 yield men.joinread on c6abe358: 9:35:23 AM to 9:52:05 AM, 1002 s; EXIT 0; Tests  8 passed (8); git status 0 lines; disk 1879 MB, lowest sampled 1879
+narrow men.moneyfar on fc51f11b: 10:38:45 AM to 10:39:08 AM, 23 s; EXIT 1; Tests  2 failed | 31 skipped (33); git status 0 lines; disk 1867 MB, lowest sampled 1867
+narrow men.pacestep on fc51f11b: 10:39:09 AM to 10:39:21 AM, 12 s; EXIT 1; Tests  5 failed | 9 passed | 7 expected fail (21); git status 0 lines; disk 1867 MB, lowest sampled 1867

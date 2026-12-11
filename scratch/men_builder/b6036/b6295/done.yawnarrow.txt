@@ -1,0 +1,3 @@
+BEGIN 10:39:22 AM on fc51f11b53b7078a841c63581d8a48ee4c19a4ed, branch scratch/men_builder-b6323-narrow, git status 0 lines; disk 1867 MB
+copy made
+END 10:39:34 AM: EXIT 0; Tests  1 passed | 33 skipped (34); 12 s; git status 0 lines; zz files 0; disk 1867 MB
