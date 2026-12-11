@@ -1,0 +1,10 @@
+{
+ "what": "B6547 (3): one press on the tip with the browser's own trace asked beside it; THE TRACE DID NOT COME BACK (0 bytes); a9's reading of the press is whole",
+ "day": "Dec 11, America/Boise", "begun": "3:27:37 PM MT", "ended": "3:28:22 PM MT",
+ "lines_commit": "e125a5c1090c3f382da2286ca55ab245e5c7e84b", "lines_changes": "",
+ "lines": ["kit/notes/whole_game_join_tools/b6301/a9.mjs", "kit/notes/whole_game_join_tools/b6301/prof_hook.mjs", "kit/notes/whole_game_join_tools/b6301/prof.mjs"],
+ "command": "node --import prof_hook.mjs a9.mjs rough 12 P1 plain ; beside it: node --experimental-websocket prof.mjs /dev/shm/b6547/trace_P1.json",
+ "tree": {"commit": "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5", "changes": "", "build": "npm run build", "index": "2ae10cca45f9e0000f42ebfe971408ee10b2b335e0716df0fd54cfdaf2df612a"},
+ "exits": {"a9": 0, "prof": 13}, "root_free_mb_at_start": 1786, "reading": "q20/a9_P1.got.json", "profile": "NOT READ",
+ "tip_back": "3:28:23 PM MT head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 status 0 index 2ae10cca45f9e000 files 3913 of 3913 root 1787 MB"
+}

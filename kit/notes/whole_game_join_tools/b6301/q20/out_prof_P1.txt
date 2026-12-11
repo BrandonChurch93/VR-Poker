@@ -1,0 +1,8 @@
+22:27:38.682 port up: Chrome/159.0.8154.6
+22:27:48.877 trace started
+22:27:48.888 page found: http://127.0.0.1:38255/?tier=rough&seed=7&sw=0
+22:27:49.892 turns since the press: 0
+22:28:01.932 turns since the press: 2
+22:28:02.934 turns since the press: 4
+22:28:05.942 turns since the press: 8
+22:28:05.942 ending the trace; polls made 12
