@@ -6260,3 +6260,26 @@ Forecasts, each with its ground.
 - Q5 (medium trust): (b) is clear from no farther out than (a) in at least 150 of the 180. Ground: 180 of 180 on f0aca6de (section 136); the push's circle is 45 mm at the grip point, inside the spread of the hand's balls.
 
 **What it can and cannot say.** As section 135: copies of mine; one bearing; the hand's way as this tree leads it with the bottle where it is; nothing of the felt's reach or of what else stands there; to the tick before the hold tick; the right hand's quarters and flare alone. On this tree 3 flare starts are never held (section 96); the read still ends at the tick before the phases' hold tick. The bar does not move on it. Nothing named, offered or laid. No mend is opened.
+
+## 140. As found: on 1c6baf8b the bottle would be out of the hand from the same distances as on f0aca6de, within 1 mm in every start (2:09 PM MT)
+
+`npx tsx /tmp/fg/lv/cfg/far180.mts base` on 1c6baf8b, checked out detached, once, 29 s, exit 0, nothing on the error stream, 184 lines, `git status --short` empty after it. Print: /tmp/fg/lv/far180.base.txt. Words and forecasts with their ground were pushed first (685e1c75). The counts are the script's own lines; the lines marked AWK and CMP are an awk over the two prints' FAR lines, no run.
+
+**Misses first.** No forecast fell. One thing the control says against the read, said first: control (2), my copy of the push's reach at the bottle's own place, is NOT MET in 18 of the 179 starts it is asked in (the quarters 7, the flare 11; in the three I read, my copy says "reaches" one tick before the push's mark is new). I forecast up to 29 and said why before the run. In those 18 the (b) distance stands on a copy whose control is not met; the (a) distance does not lean on it.
+
+MEASURED, the 180 right-hand starts of the quarters and the flare on 1c6baf8b (93 with the bottle tipped by bottle900's line):
+
+- Control (1): the quarters 111.0 mm in 90 of 90, the flare 87.2 mm in 90 of 90.
+- Control (2): asked in 179 (in 1, the flare seed 4, the push's mark is new on no tick), met in 161.
+- At its own place a ball of the hand is inside the bottle's outline on some tick before the hold tick in 180 of 180; of the 93 tipped, in 93.
+- The bottle set out along its own bearing, in steps of 1 mm to 600 mm:
+  - the quarters: (a) no ball inside from 137.0 to 153.0 mm on, in 90 of 90; (b) the flat does not reach from 120.0 to 145.0 mm on, in 90 of 90; both clear from 137.0 to 153.0 mm on.
+  - the flare: (a) no ball inside from 127.2 to 131.2 mm on, in 90 of 90; (b) the flat does not reach from 121.2 to 124.2 mm on, in 90 of 90; both clear from 127.2 to 131.2 mm on.
+  - not within 600 mm: 0.
+- The two trees, start by start (CMP): (a) is the same on 1c6baf8b and f0aca6de in 86 of 90 (the quarters; 1 mm farther on 1c6baf8b in 4) and in 89 of 90 (the flare; 1 mm nearer in 1). (b) is the same in 77 of 90 and 88 of 90.
+
+Forecasts: Q1 MET. Q2 MET (met in 161 of 179; not met in 18, forecast at most 29). Q3 MET (93 of 93; 180 of 180). Q4 MET (180 within 600 mm; at or over the floor in 90 and 90). Q5 MET (180 of 180). None fell.
+
+**What this is, STATED.** The distance is the same on the two ways of the hand to within 1 mm in every start. So by this read it is not the way to the thing that sets it: coming from over does not bring it nearer. My reading, not shown: the hand near its grasp sets it, and the grasp is the same on both trees (section 96).
+
+**The distance paper, in one place.** The quarters lie 111.0 mm from the bottle's middle; along that bearing the bottle is out of the hand's balls and the flat's reach from 153.0 mm on in every start, on both trees. The flare lies 87.2 mm from it; from 131.2 mm on in every start, on both trees. Limits as sections 135 and 139 say: copies of mine; one bearing; the hand's way as it is with the bottle where it is; nothing of the felt's reach or of what else stands there; to the tick before the hold tick; the right hand's quarters and flare alone. Not a bar; not a number for any file.
