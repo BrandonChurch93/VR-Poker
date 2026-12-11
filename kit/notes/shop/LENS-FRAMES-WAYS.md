@@ -3340,3 +3340,81 @@ two rows of tests/shop.rocketseam.test.ts that say "on every other step usedUp i
 rows seen red first are the hands' five, on his side; on the shop's side the seam's row is red already, at 2 of
 180, and is forecast to read 1 of 180 after the hands' change. If the field were to be filled in `emptyWorld`
 as an empty list instead, those two rows' words would have to change, and that is the lead's to rule.
+
+## 67. The map of where a launch from the hand is let, what the guard costs, and one sign on paper (11:03 PM MT)
+
+All of it is a print with no bar (B6040 (4), (5)). The tools are scratch, outside the tree.
+
+**The map (MEASURED 10:59 to 11:00 PM MT on the mended tree d276f59e: `npx tsx /tmp/fg/lv/map/map.mts`; 95.5 s;
+it asks src/shop/rocket.ts `flightStaysOverTheTop` itself).** Bounds, step and turn as section 66 said them
+before it ran. The table by `groundAt`, read along z to 1 mm: felt out to 0.517 m, rail out to 0.600 m; the
+felt's top 0.740, the rail's top 0.752. The flight's length 180 ticks.
+
+| the turn of the rocket | inside the arm: starts | let | not let | in the lean: starts | let | not let |
+|---|---|---|---|---|---|---|
+| level, the nose away from the seat (as held on the rows' night) | 8,881 | 6,412 | 2,469 | 24,536 | 11,410 | 13,126 |
+| the nose straight up | 8,881 | 6,217 | 2,664 | 24,536 | 11,025 | 13,511 |
+| the nose straight down | 8,881 | 6,019 | 2,862 | 24,536 | 10,937 | 13,599 |
+
+Where the not-let flights first go under (the tool's own copy of the measure; it found a tick under for every
+start the guard refused, 0 without):
+
+| the turn | inside the arm: in the run along the felt (ticks 1 to 24) | in the climb (to tick 107) | in the fall | in the lean: run | climb | fall |
+|---|---|---|---|---|---|---|
+| level | 1,038 | 21 | 1,410 | 3,842 | 168 | 9,116 |
+| the nose straight up | 1,233 | 21 | 1,410 | 4,227 | 168 | 9,116 |
+| the nose straight down | 1,431 | 21 | 1,410 | 4,315 | 168 | 9,116 |
+
+**The level turn by height, inside the arm (let, not let).** 1.60: 2, 0. 1.55: 133, 0. 1.50: 222, 3. 1.45: 287,
+16. 1.40: 334, 33. 1.35: 371, 52. 1.30: 390, 67. 1.25: 417, 86. 1.20: 430, 93. 1.15: 439, 102. 1.10: 447, 112.
+1.05: 459, 120. 1.00: 443, 116. 0.95: 439, 120. 0.90: 429, 112. 0.85: 413, 102. 0.80: 390, 93. 0.75: 106, 337.
+0.70: 89, 286. 0.65: 76, 241. 0.60: 58, 189. 0.55: 37, 140. 0.50: 1, 49. Under 0.50 and over 1.60 no start is
+inside the arm.
+
+**The table's edge, finer (the level turn).** At x of 0, 0.14 and 0.30 and z from 0.45 to 0.75 by 0.05 (21
+columns: over the felt, over the rail and beside the table), heights read from 0.600 to 1.300 by 1 mm: the least
+height let is 0.772 m in every column, and no height over it is refused. 0.772 is the rail's top and the
+rocket's half thickness: the rocket's skin at the rail's top. The hands' own rest place (src/hands/poses.ts
+`restPose`, (-0.14, 0.825, 0.52) and (0.14, 0.825, 0.52)) is let, with the rocket's middle there and with the
+rows' night's step from wrist to rocket ((-0.172, 0.816, 0.431) and (0.108, 0.816, 0.431)).
+
+**What the map shows that was not forecast.** Of the arm's 2,469 refusals at the level turn, 1,410 are not at
+the table's edge: the flight's run of 1.9 m ends over the table and the rocket comes down through it. At the
+height 1.00 these are, inside the arm: every start from z 1.30 back but x 0.35 to 0.50; at z 1.25, x -0.60 to
+0.00; at z 1.20, x -0.65 to -0.20; at z 1.00, x -0.70 to -0.55; at z 0.90 (the shoulders' line), x -0.75 and
+-0.70. So: behind the seat, and out to the player's left and a little back. Mailed red first (Mail 367).
+
+**What the map is not.** The rocket's middle stands for the hand. A tracked hand's reach and its turn in the
+headset are UNKNOWN from this machine. Whether a hand that rests on the rail holds the rocket's middle over
+0.772 m is UNKNOWN. The slices by height are in /tmp/fg/lv/map/out/slices-held.txt, outside the tree.
+
+**The cost (MEASURED 11:01 PM MT, this machine only, Node v20.20.2: `npx tsx /tmp/fg/lv/map/cost.mts`; 2,000
+calls a round, 5 rounds after one thrown away; ms a call, least, middle, most).**
+
+| the start | says | least | middle | most |
+|---|---|---|---|---|
+| not let, the first row's stay (0.322, 0.24, 0.783) | false | 0.0696 | 0.0697 | 0.0885 |
+| not let, the second row's stay (0.022, 0.89, 1.483) | false | 0.7283 | 0.7308 | 0.7847 |
+| not let, the third row's stay (0.522, 0.76, 0.633) | false | 0.0779 | 0.0924 | 0.1087 |
+| let, the third row's launch (0.446, 0.773, 0.496) | true | 0.8446 | 0.8476 | 0.8613 |
+
+The guard returns at the first tick under, so a start refused late in the flight costs most and one that is let
+costs the whole flight. `worksHeard` asks it once a tick while a rocket is in the flame and not yet remembered
+as lit. No number of the headset comes from this.
+
+**One sign, on paper only (B6040 (5)); nothing of it is built and no sound is bought.**
+- The sign: the bought sound `lighter.miss` (public/audio/manifest.json: two pieces, 0.17 s and 0.44 s; the
+  sound's own words for it in src/sound/PLAYED.md: "the lighter; the wheel is struck and nothing catches"),
+  once, from the rocket's place, on the first tick a rocket is in the lit flame and is not let, and not again
+  until it has left the flame and come back.
+- Why this one: it is the only thing the shop's files hold that says "it did not catch". src/sound/PLAYED.md
+  names nothing that plays it today (its column reads "nothing"). The shop holds no look for a fuse: the sparks
+  it draws are the flare's (src/shop/flare3d.ts).
+- What it would touch (STATED, my read; nothing tried): src/shop/hears.ts (a second thing heard for a rocket in
+  the flame, and in the hears' memory the ids already told, so it sounds once a coming); src/shop/items.ts
+  (the use that pushes the sound and no event); src/shop/engine.ts only if the new use needs a line there; a
+  row of mine for it. Not the shop's: src/sound/plan.json and src/sound/PLAYED.md give `lighter.miss` to the
+  table's unit by B234, so whether the shop may play it is the lead's and the sound's owner's word.
+- What stays UNKNOWN by name: whether in the headset a player takes that sound for "the rocket will not go
+  from here" and not for a lighter that failed. The lighter is lit when it sounds.
+- Rules 1, 3 and 4 of section 64 are not opened.
