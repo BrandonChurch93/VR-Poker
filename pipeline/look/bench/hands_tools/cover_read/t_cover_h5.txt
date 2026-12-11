@@ -1,0 +1,12 @@
+H5, the fan in the left hand, crop x 480 to 1120, y 820 to 1460 of the copy
+as set: the cover 0.125 (16723 of 134295 px; the cards' px 84883; skin-coloured px inside the outline not joined to the hand: 4220); the outline's box 463 by 458 px
+   where the skin lies in the outline's box (0 left and top, 1 right and bottom): its middle at 0.32 across, 0.56 down
+   by quarters, share of the outline: upper left 0.0330, upper right 0.0000, lower left 0.0915, lower right 0.0000
+   by thirds across (left to right): 0.0692 0.0553 0.0000; by thirds down (top to bottom): 0.0000 0.1104 0.0141
+how far the whole moves with each limit:
+   the cards' least light 150, 170, 190: 0.124 (outline 134775 px); 0.125 (outline 134295 px); none
+   the cards' most saturation 0.12, 0.18, 0.25: none; 0.125 (outline 134295 px); 0.098 (outline 136224 px)
+   the bridge cut 2, 3, 5 px: 0.125 (outline 134295 px); 0.125 (outline 134295 px); 0.083 (outline 108324 px)
+   the skin's hue 5 to 30, 8 to 34, 10 to 40: 0.145 (outline 134295 px); 0.125 (outline 134295 px); 0.105 (outline 134295 px)
+   the skin's saturation from 0.12, 0.18, 0.25: 0.142 (outline 134295 px); 0.125 (outline 134295 px); 0.090 (outline 134295 px)
+   the skin's least light 50, 70, 100: 0.125 (outline 134295 px); 0.125 (outline 134295 px); 0.111 (outline 134295 px)

@@ -582,3 +582,10 @@ Four rows carried since the morning, by file read and the records alone (nothing
 - (L3): I find no bar of the hands under this name in the tree, on this scratch or in /tmp; in the kit's files L3
   names the room's live light. Where the name on this page came from is UNKNOWN. The name stays on the page (no row
   is deleted) and is marked so: a name with no bar found.
+
+## Added 20:58 MT (no row above is taken away)
+
+- The cover on H5's copy, a where-read tried and NOT given (COVER_PARTS_READ.md, cover_h5.py in cover_read/): my
+  tool's whole reads 0.125 as set and 0.083 to 0.145 with its limits moved one step, against the recorded 0.104: the
+  control did not come back. The picture tool of the recorded 0.104 is found in no file: its limits UNKNOWN. The
+  bar stands as written.

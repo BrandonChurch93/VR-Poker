@@ -59,3 +59,21 @@ No build, no browser, no picture, no test run or touched. The tree stands at ad2
 
 - Which parts fill H5's 0.104 (the picture's skin is not split by part).
 - A tracked hand. Any seed but 2, any count but five cards, the right hand.
+
+## Tried and NOT given: where H5's skin lies in the outline, added 20:58 MT (cover_h5.py; a /tmp copy, never pushed)
+
+The control did not come back, so no where-read is given from it.
+
+- The control named beforehand: the whole of H5 by the test's words (the cards' pixels of the fan, their convex
+  hull, the skin inside it) comes back at the recorded 0.104.
+- MEASURED with my tool's limits as first set: 0.125 (16,723 of 134,295 px). With each limit moved one step either
+  way, one at a time, the whole reads 0.083 to 0.145, and at two settings the cards' piece is not found at all.
+  Print: `t_cover_h5.txt`.
+- Why it is loose, by looking at the tool's own mask in /tmp: the thumb's shadow falls on the cards under it, so
+  the shaded card is not pale and its edge against the skin is not steady; and the shaded skin between the thumb
+  and the finger below is too dark for the skin's limits. Both lie inside the outline.
+- The tool by which the recorded 0.104 and 0.079 were read on the pictures is found in no file of the tree, of this
+  scratch or of /tmp (looked for by name and by the word hull): its limits are UNKNOWN to me now. The bar stands as
+  it is written; I move nothing and ask for nothing by this.
+
+UNKNOWN stays: which parts fill H5's 0.104 and where in the outline they lie.
