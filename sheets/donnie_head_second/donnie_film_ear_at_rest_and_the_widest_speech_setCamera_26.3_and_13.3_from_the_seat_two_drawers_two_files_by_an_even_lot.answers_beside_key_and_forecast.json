@@ -1,0 +1,413 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/ear_sheet_answers_beside_key_and_forecast.py",
+ "says": "the two readers answers beside the key and the forecast pushed before the sheet went; names nothing, places nothing",
+ "madeUp": false,
+ "sheetSha256": "5d3026987280ba7157aa16fc1f6ac010a91df279b7f4df1ad0b9fafbb0ff2d49",
+ "allReaders": {
+  "readers": [
+   "x2",
+   "z2"
+  ],
+  "rows": [
+   {
+    "row": 1,
+    "draws": "film, at rest, setCamera 13.3, the camera at the seat, 1 to 1",
+    "onePictureTwice": false,
+    "standsTwiceWithRow": 4,
+    "sidesChanged": false,
+    "cellsLeftToRight": [
+     "rhf6",
+     "standing"
+    ],
+    "measuredBoxInCellPx": [
+     120,
+     183,
+     43,
+     212
+    ],
+    "q1": {
+     "x2": "yes",
+     "z2": "yes"
+    },
+    "q1YesWithABoxThatOverlaps": {
+     "x2": true,
+     "z2": true
+    },
+    "q1Forecast": "HELD",
+    "q2q3q4": {
+     "numbersGiven": 10,
+     "greatestDifferenceAToBPx": 0,
+     "withinPx": 1,
+     "forecast": "HELD"
+    }
+   },
+   {
+    "row": 2,
+    "draws": "film, at rest, setCamera 26.3, the camera at the seat, 1 to 1",
+    "onePictureTwice": false,
+    "standsTwiceWithRow": null,
+    "sidesChanged": false,
+    "cellsLeftToRight": [
+     "rhf6",
+     "standing"
+    ],
+    "measuredBoxInCellPx": [
+     85,
+     115,
+     31,
+     104
+    ],
+    "q1": {
+     "x2": "yes",
+     "z2": "yes"
+    },
+    "q1YesWithABoxThatOverlaps": {
+     "x2": true,
+     "z2": true
+    },
+    "q1Forecast": "MISSED",
+    "q2q3q4": {
+     "numbersGiven": 10,
+     "greatestDifferenceAToBPx": 1,
+     "withinPx": 1,
+     "forecast": "HELD"
+    }
+   },
+   {
+    "row": 3,
+    "draws": "film, at rest, setCamera 13.3, the camera at the seat, 1 to 1",
+    "onePictureTwice": true,
+    "standsTwiceWithRow": null,
+    "sidesChanged": false,
+    "cellsLeftToRight": [
+     "standingAgain",
+     "standing"
+    ],
+    "measuredBoxInCellPx": null,
+    "q1": {
+     "x2": "no",
+     "z2": "no"
+    },
+    "q1YesWithABoxThatOverlaps": {
+     "x2": false,
+     "z2": false
+    },
+    "q1Forecast": "HELD",
+    "q2q3q4": {
+     "numbersGiven": 10,
+     "greatestDifferenceAToBPx": 0,
+     "withinPx": 1,
+     "forecast": "HELD"
+    }
+   },
+   {
+    "row": 4,
+    "draws": "film, at rest, setCamera 13.3, the camera at the seat, 1 to 1",
+    "onePictureTwice": false,
+    "standsTwiceWithRow": null,
+    "sidesChanged": false,
+    "cellsLeftToRight": [
+     "rhf6",
+     "standing"
+    ],
+    "measuredBoxInCellPx": [
+     120,
+     183,
+     43,
+     212
+    ],
+    "q1": {
+     "x2": "yes",
+     "z2": "yes"
+    },
+    "q1YesWithABoxThatOverlaps": {
+     "x2": true,
+     "z2": true
+    },
+    "q1Forecast": "HELD",
+    "q2q3q4": {
+     "numbersGiven": 10,
+     "greatestDifferenceAToBPx": 0,
+     "withinPx": 1,
+     "forecast": "HELD"
+    }
+   },
+   {
+    "row": 5,
+    "draws": "film, the widest speech, setCamera 13.3, the camera at the seat, 1 to 1",
+    "onePictureTwice": false,
+    "standsTwiceWithRow": 9,
+    "sidesChanged": true,
+    "cellsLeftToRight": [
+     "rhf6",
+     "standing"
+    ],
+    "measuredBoxInCellPx": [
+     112,
+     180,
+     45,
+     219
+    ],
+    "q1": {
+     "x2": "yes",
+     "z2": "yes"
+    },
+    "q1YesWithABoxThatOverlaps": {
+     "x2": true,
+     "z2": true
+    },
+    "q1Forecast": "HELD",
+    "q2q3q4": {
+     "numbersGiven": 10,
+     "greatestDifferenceAToBPx": 0,
+     "withinPx": 1,
+     "forecast": "HELD"
+    }
+   },
+   {
+    "row": 6,
+    "draws": "film, at rest, setCamera 26.3, the camera at the seat, the handed drawer, 1 to 1",
+    "onePictureTwice": false,
+    "standsTwiceWithRow": null,
+    "sidesChanged": false,
+    "cellsLeftToRight": [
+     "rhf6",
+     "standing"
+    ],
+    "measuredBoxInCellPx": [
+     84,
+     115,
+     31,
+     115
+    ],
+    "q1": {
+     "x2": "yes",
+     "z2": "yes"
+    },
+    "q1YesWithABoxThatOverlaps": {
+     "x2": true,
+     "z2": true
+    },
+    "q1Forecast": "MISSED",
+    "q2q3q4": {
+     "numbersGiven": 10,
+     "greatestDifferenceAToBPx": 0,
+     "withinPx": 1,
+     "forecast": "HELD"
+    }
+   },
+   {
+    "row": 7,
+    "draws": "film, at rest, setCamera 13.3, the camera at the seat, the handed drawer, 1 to 1",
+    "onePictureTwice": false,
+    "standsTwiceWithRow": null,
+    "sidesChanged": false,
+    "cellsLeftToRight": [
+     "standing",
+     "rhf6"
+    ],
+    "measuredBoxInCellPx": [
+     120,
+     183,
+     43,
+     211
+    ],
+    "q1": {
+     "x2": "yes",
+     "z2": "yes"
+    },
+    "q1YesWithABoxThatOverlaps": {
+     "x2": true,
+     "z2": true
+    },
+    "q1Forecast": "HELD",
+    "q2q3q4": {
+     "numbersGiven": 10,
+     "greatestDifferenceAToBPx": 1,
+     "withinPx": 1,
+     "forecast": "HELD"
+    }
+   },
+   {
+    "row": 8,
+    "draws": "film, the widest speech, setCamera 26.3, the camera at the seat, 1 to 1",
+    "onePictureTwice": false,
+    "standsTwiceWithRow": null,
+    "sidesChanged": false,
+    "cellsLeftToRight": [
+     "rhf6",
+     "standing"
+    ],
+    "measuredBoxInCellPx": [
+     80,
+     113,
+     32,
+     119
+    ],
+    "q1": {
+     "x2": "yes",
+     "z2": "yes"
+    },
+    "q1YesWithABoxThatOverlaps": {
+     "x2": true,
+     "z2": true
+    },
+    "q1Forecast": "MISSED",
+    "q2q3q4": {
+     "numbersGiven": 10,
+     "greatestDifferenceAToBPx": 0,
+     "withinPx": 1,
+     "forecast": "HELD"
+    }
+   },
+   {
+    "row": 9,
+    "draws": "film, the widest speech, setCamera 13.3, the camera at the seat, 1 to 1",
+    "onePictureTwice": false,
+    "standsTwiceWithRow": null,
+    "sidesChanged": false,
+    "cellsLeftToRight": [
+     "standing",
+     "rhf6"
+    ],
+    "measuredBoxInCellPx": [
+     112,
+     180,
+     45,
+     219
+    ],
+    "q1": {
+     "x2": "yes",
+     "z2": "yes"
+    },
+    "q1YesWithABoxThatOverlaps": {
+     "x2": true,
+     "z2": true
+    },
+    "q1Forecast": "HELD",
+    "q2q3q4": {
+     "numbersGiven": 10,
+     "greatestDifferenceAToBPx": 0,
+     "withinPx": 1,
+     "forecast": "HELD"
+    }
+   },
+   {
+    "row": 10,
+    "draws": "film, the widest speech, setCamera 26.3, the camera at the seat, the handed drawer, 1 to 1",
+    "onePictureTwice": false,
+    "standsTwiceWithRow": null,
+    "sidesChanged": false,
+    "cellsLeftToRight": [
+     "standing",
+     "rhf6"
+    ],
+    "measuredBoxInCellPx": [
+     80,
+     114,
+     32,
+     119
+    ],
+    "q1": {
+     "x2": "yes",
+     "z2": "yes"
+    },
+    "q1YesWithABoxThatOverlaps": {
+     "x2": true,
+     "z2": true
+    },
+    "q1Forecast": "MISSED",
+    "q2q3q4": {
+     "numbersGiven": 10,
+     "greatestDifferenceAToBPx": 0,
+     "withinPx": 1,
+     "forecast": "HELD"
+    }
+   },
+   {
+    "row": 11,
+    "draws": "film, the widest speech, setCamera 13.3, the camera at the seat, the handed drawer, 1 to 1",
+    "onePictureTwice": false,
+    "standsTwiceWithRow": null,
+    "sidesChanged": false,
+    "cellsLeftToRight": [
+     "rhf6",
+     "standing"
+    ],
+    "measuredBoxInCellPx": [
+     112,
+     180,
+     46,
+     220
+    ],
+    "q1": {
+     "x2": "yes",
+     "z2": "yes"
+    },
+    "q1YesWithABoxThatOverlaps": {
+     "x2": true,
+     "z2": true
+    },
+    "q1Forecast": "HELD",
+    "q2q3q4": {
+     "numbersGiven": 10,
+     "greatestDifferenceAToBPx": 0,
+     "withinPx": 1,
+     "forecast": "HELD"
+    }
+   },
+   {
+    "row": 12,
+    "draws": "film, at rest, setCamera 13.3, the camera at the seat, every px 3 by 3",
+    "onePictureTwice": false,
+    "standsTwiceWithRow": null,
+    "sidesChanged": false,
+    "cellsLeftToRight": [
+     "standing",
+     "rhf6"
+    ],
+    "measuredBoxInCellPx": [
+     60,
+     251,
+     9,
+     518
+    ],
+    "q1": {
+     "x2": "yes",
+     "z2": "yes"
+    },
+    "q1YesWithABoxThatOverlaps": {
+     "x2": true,
+     "z2": true
+    },
+    "q1Forecast": "HELD",
+    "q2q3q4": {
+     "numbersGiven": 4,
+     "greatestDifferenceAToBPx": 0,
+     "withinPx": 3,
+     "forecast": "HELD"
+    }
+   }
+  ],
+  "q1": {
+   "HELD": 8,
+   "MISSED": 4,
+   "UNREAD": 0
+  },
+  "q2q3q4": {
+   "HELD": 12,
+   "MISSED": 0,
+   "UNREAD": 0
+  },
+  "theClosingLine": {
+   "oneToOneRowsOfARealPair": 10,
+   "ofThemEveryReaderAnsweredNo": 0,
+   "readsAsWorded": false
+  }
+ },
+ "saidOfAReader": {
+  "x2": [],
+  "z2": []
+ },
+ "withoutTheReadersSaidOf": null
+}

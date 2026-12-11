@@ -1,0 +1,571 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/sheet_rows_by_an_even_lot_a_row_again_and_a_pair_turned.py",
+ "toolSha256": "e5c14b7a3cbf8944cd9a9542746767e7af01fe3259df5d352f041cfe2d9b01af",
+ "file": "donnie_film_ear_at_rest_and_the_widest_speech_setCamera_26.3_and_13.3_from_the_seat_two_drawers_two_files_by_an_even_lot.png",
+ "bytes": 2281112,
+ "px": [
+  972,
+  3786
+ ],
+ "sha256": "5d3026987280ba7157aa16fc1f6ac010a91df279b7f4df1ad0b9fafbb0ff2d49",
+ "says": "Donnie's film ear from the seat, at rest and at the widest speech, setCamera 26.3 and 13.3, two drawers; two head files by an even lot; a copy of F3 at the left of each row, not in the lot",
+ "blind": "each row's cells stand in an order drawn by lot for that row alone, the lot drawn again until each kind stands in each place within one of an even share; one given row stands a second time in the same order and one a second time with its sides changed, at places drawn by lot; this record does not say the order, nor which row is null, nor which rows are shown again; the key was written outside the repo and goes to the lead alone",
+ "scaling": "every cell of the lot is the still cut to its box; in a row with enlarged 1 at its own px, 1 to 1; in a row with enlarged N every px of the cut is drawn N by N times (nearest, no px mixed); a 6 px grey line parts cells and rows",
+ "rows": [
+  {
+   "row": 1,
+   "says": "film, at rest, setCamera 13.3, the camera at the seat, 1 to 1",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 13.3
+   },
+   "drawer": "gl",
+   "tier": "film",
+   "boxOfTheStillPx": [
+    1100,
+    260,
+    1420,
+    600
+   ],
+   "cellPx": [
+    320,
+    340
+   ],
+   "cellsInTheLot": 2,
+   "enlarged": 1,
+   "leftPicture": {
+    "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot",
+    "file": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1840,
+     250,
+     2160,
+     590
+    ],
+    "scaled": null
+   }
+  },
+  {
+   "row": 2,
+   "says": "film, at rest, setCamera 26.3, the camera at the seat, 1 to 1",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "drawer": "gl",
+   "tier": "film",
+   "boxOfTheStillPx": [
+    925,
+    345,
+    1125,
+    545
+   ],
+   "cellPx": [
+    200,
+    200
+   ],
+   "cellsInTheLot": 2,
+   "enlarged": 1,
+   "leftPicture": {
+    "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot",
+    "file": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1900,
+     320,
+     2100,
+     520
+    ],
+    "scaled": null
+   }
+  },
+  {
+   "row": 3,
+   "says": "film, at rest, setCamera 13.3, the camera at the seat, 1 to 1",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 13.3
+   },
+   "drawer": "gl",
+   "tier": "film",
+   "boxOfTheStillPx": [
+    1100,
+    260,
+    1420,
+    600
+   ],
+   "cellPx": [
+    320,
+    340
+   ],
+   "cellsInTheLot": 2,
+   "enlarged": 1,
+   "leftPicture": {
+    "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot",
+    "file": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1840,
+     250,
+     2160,
+     590
+    ],
+    "scaled": null
+   }
+  },
+  {
+   "row": 4,
+   "says": "film, at rest, setCamera 13.3, the camera at the seat, 1 to 1",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 13.3
+   },
+   "drawer": "gl",
+   "tier": "film",
+   "boxOfTheStillPx": [
+    1100,
+    260,
+    1420,
+    600
+   ],
+   "cellPx": [
+    320,
+    340
+   ],
+   "cellsInTheLot": 2,
+   "enlarged": 1,
+   "leftPicture": {
+    "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot",
+    "file": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1840,
+     250,
+     2160,
+     590
+    ],
+    "scaled": null
+   }
+  },
+  {
+   "row": 5,
+   "says": "film, the widest speech, setCamera 13.3, the camera at the seat, 1 to 1",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 13.3
+   },
+   "drawer": "gl",
+   "tier": "film",
+   "boxOfTheStillPx": [
+    1100,
+    260,
+    1420,
+    600
+   ],
+   "cellPx": [
+    320,
+    340
+   ],
+   "cellsInTheLot": 2,
+   "enlarged": 1,
+   "leftPicture": {
+    "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot",
+    "file": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1840,
+     250,
+     2160,
+     590
+    ],
+    "scaled": null
+   }
+  },
+  {
+   "row": 6,
+   "says": "film, at rest, setCamera 26.3, the camera at the seat, the handed drawer, 1 to 1",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "drawer": "ss",
+   "tier": "film",
+   "boxOfTheStillPx": [
+    925,
+    345,
+    1125,
+    545
+   ],
+   "cellPx": [
+    200,
+    200
+   ],
+   "cellsInTheLot": 2,
+   "enlarged": 1,
+   "leftPicture": {
+    "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot",
+    "file": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1900,
+     320,
+     2100,
+     520
+    ],
+    "scaled": null
+   }
+  },
+  {
+   "row": 7,
+   "says": "film, at rest, setCamera 13.3, the camera at the seat, the handed drawer, 1 to 1",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 13.3
+   },
+   "drawer": "ss",
+   "tier": "film",
+   "boxOfTheStillPx": [
+    1100,
+    260,
+    1420,
+    600
+   ],
+   "cellPx": [
+    320,
+    340
+   ],
+   "cellsInTheLot": 2,
+   "enlarged": 1,
+   "leftPicture": {
+    "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot",
+    "file": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1840,
+     250,
+     2160,
+     590
+    ],
+    "scaled": null
+   }
+  },
+  {
+   "row": 8,
+   "says": "film, the widest speech, setCamera 26.3, the camera at the seat, 1 to 1",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "drawer": "gl",
+   "tier": "film",
+   "boxOfTheStillPx": [
+    925,
+    345,
+    1125,
+    545
+   ],
+   "cellPx": [
+    200,
+    200
+   ],
+   "cellsInTheLot": 2,
+   "enlarged": 1,
+   "leftPicture": {
+    "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot",
+    "file": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1900,
+     320,
+     2100,
+     520
+    ],
+    "scaled": null
+   }
+  },
+  {
+   "row": 9,
+   "says": "film, the widest speech, setCamera 13.3, the camera at the seat, 1 to 1",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 13.3
+   },
+   "drawer": "gl",
+   "tier": "film",
+   "boxOfTheStillPx": [
+    1100,
+    260,
+    1420,
+    600
+   ],
+   "cellPx": [
+    320,
+    340
+   ],
+   "cellsInTheLot": 2,
+   "enlarged": 1,
+   "leftPicture": {
+    "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot",
+    "file": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1840,
+     250,
+     2160,
+     590
+    ],
+    "scaled": null
+   }
+  },
+  {
+   "row": 10,
+   "says": "film, the widest speech, setCamera 26.3, the camera at the seat, the handed drawer, 1 to 1",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "drawer": "ss",
+   "tier": "film",
+   "boxOfTheStillPx": [
+    925,
+    345,
+    1125,
+    545
+   ],
+   "cellPx": [
+    200,
+    200
+   ],
+   "cellsInTheLot": 2,
+   "enlarged": 1,
+   "leftPicture": {
+    "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot",
+    "file": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1900,
+     320,
+     2100,
+     520
+    ],
+    "scaled": null
+   }
+  },
+  {
+   "row": 11,
+   "says": "film, the widest speech, setCamera 13.3, the camera at the seat, the handed drawer, 1 to 1",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 13.3
+   },
+   "drawer": "ss",
+   "tier": "film",
+   "boxOfTheStillPx": [
+    1100,
+    260,
+    1420,
+    600
+   ],
+   "cellPx": [
+    320,
+    340
+   ],
+   "cellsInTheLot": 2,
+   "enlarged": 1,
+   "leftPicture": {
+    "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot",
+    "file": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1840,
+     250,
+     2160,
+     590
+    ],
+    "scaled": null
+   }
+  },
+  {
+   "row": 12,
+   "says": "film, at rest, setCamera 13.3, the camera at the seat, every px 3 by 3",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 13.3
+   },
+   "drawer": "gl",
+   "tier": "film",
+   "boxOfTheStillPx": [
+    1200,
+    300,
+    1300,
+    480
+   ],
+   "cellPx": [
+    300,
+    540
+   ],
+   "cellsInTheLot": 2,
+   "enlarged": 3,
+   "leftPicture": {
+    "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot",
+    "file": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1960,
+     330,
+     2060,
+     510
+    ],
+    "scaled": {
+     "fromPx": [
+      100,
+      180
+     ],
+     "toPx": [
+      300,
+      540
+     ],
+     "by": "Lanczos"
+    }
+   }
+  }
+ ],
+ "theLotWasDrawnTimes": 2,
+ "pageCheckoutTheStillsWereDrawnIn": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+ "stillsSha256Sorted": [
+  "09e830223abe70170fe9660ee7ea02bd90247e8f3a1b20b9a8ed3a6baf863f0f",
+  "0c1ab04031fe1d8e74b1813003c9a527caaf89a162d2256fb441f4495c037352",
+  "1720064c78e21bc36afd46332f408c1b063c66e9c7b84d3d5808cdeab0879237",
+  "1755f83b5d3243f6eb6f2736edf0c9b2123dd89be28b512055deab6c9a81474f",
+  "213d24fbae24da306ff4fd31b0bf75f4473b77eb7e83ae18efdf8055f5b2cf76",
+  "31b30390bc3450e54f7d31e3bb34508045a3adae23585ef1a13e89fad802cf83",
+  "333f4e20f202ab490eb388a40983e328f8c742d4847155f8c61e4ceb5dfb49e5",
+  "45621877eba0acbc0aa8f2a20c3af9646901258649eabcf6d6be55df714110b1",
+  "5651e997d915ef763302c82f98f9d9d4e53fffbd2132a565a6c900fe96e8c822",
+  "674fef79fe9c40429f629d914e638312b22bcb095457d13e5a05237640bd188d",
+  "af09b3b0a54c8d65dfd042aad9f03444127cba2f28640fb2cad1d7d9b1d664d3",
+  "bd6ebaa46d27fe30885f745ca60872a3945215e03b42a75b0b536d2852a99413",
+  "cd8a7c5d466365dcb0853872ecb3e65c561d5b971a8e8bd26f5c576f01f50186",
+  "d625c5675b7c3d8f4dc535c63ecd9524defbb118e8f95ac3a537a41c92af644c",
+  "db8c55609024347d9a50ce4ed0750fe392ecb478d3ad894928ad0ee36086cbe2",
+  "ddb03caed0074ba8aeba09286c2fbb2209a46a857bb2d38664043e4519ab5cad"
+ ],
+ "headFilesSha256Sorted": [
+  "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b7539",
+  "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+ ],
+ "keySha256": "1fae08a99d595a1e3a29d7bb8b4372a1f38ec6e212a0165eec9901c889fb73a5",
+ "checkout": {
+  "commit": "e5a9392a10c773488a4eb8fc851d57a36031e25b",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
