@@ -1,0 +1,14 @@
+row_a_record.print -- the read of row_a_record_words.txt (pushed before the read). By /root/vince_head_second. Started 1:23:54 AM MT, Dec 11 | root free 1669 MB, /dev/shm 3835 MB. GitHub's record alone and my own tree; nothing fetched into a tree; no python. No line is cut.
+== (1) the tip 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, folder pipeline/look/bench/vince_head_tripo, entries whose name holds lid_fold_drawn (name, blob, bytes):
+lid_fold_drawn.3cf57d29.rows.json 46d94957bb18cd6cdf78a357be3ab637876192ea 29113
+lid_fold_drawn.a078412c.rows.json 23d629c2826d450be001f750c0b87841d935a76c 56372
+lid_fold_drawn.eeeacfdf.rows.json 120c9810f917c6c582a34461ae9e3a838c63f25e 40172
+   gh exit 0
+   entries in that folder in all: 1000
+== (2) my clone's commit 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7, the same folder by git ls-tree (name, blob, bytes):
+lid_fold_drawn.3cf57d29.rows.json 46d94957bb18cd6cdf78a357be3ab637876192ea 29113
+lid_fold_drawn.a078412c.rows.json 23d629c2826d450be001f750c0b87841d935a76c 56372
+lid_fold_drawn.eeeacfdf.rows.json 120c9810f917c6c582a34461ae9e3a838c63f25e 40172
+   entries in that folder in all: 1154
+== (3) pipeline/heads/vince/tripo/lid_fold_drawn.json: at the tip dd275bf8ef59797eb12b291245bb3e519a2def62 5599 | in my clone dd275bf8ef59797eb12b291245bb3e519a2def62 5599
+ended 1:23:56 AM MT | root free 1669 MB | clone status lines 0
