@@ -1,0 +1,11 @@
+The old base's rough against wr2's rough, points and triangles. A print by files; no bar; no draw. Written at 9:32:09 PM MT Dec 10.
+RED FIRST
+1. MY SLIP: this tool ran before it was pushed. It reads two files and writes nothing; it is pushed with this print, after its run.
+2. Whether the base's 5 twin px lie on the triangles of the one point that differs is NOT read. So why wr2 has no twin stays UNKNOWN.
+MEASURED (python3 -B t2_cmp27.py; it loads both files as t2_dots5.py's own head does):
+points 6785 and 6785; triangles 11840 and 11840
+points that differ at rest: 1 (largest 0.0040 in the file's own unit); in the pose's step: 1 (largest 0.0040)
+  at rest, by the part's number: part 5: 1; rows 6714 to 6714
+  in the step, by the part's number: part 5: 1; rows 6714 to 6714
+the parts' numbers the same: True; triangles the same: True
+IN WORDS: wr2's rough differs from the old base's in ONE point, row 6714 of the piece's part 5, by 0.0040 of the file's own unit; all other points, all triangles and the parts' numbers are the same. So my words "not in shape there" (eeae09d4) were wrong: there is a change of shape, of one point.
