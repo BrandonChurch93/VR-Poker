@@ -1,0 +1,43 @@
+mesh_three_note1.txt -- dated note beside mesh_three_words.txt (caa3a145), by /root/vince_head_second; written after the clock read
+1:54:21 PM MT, Friday December 11. Each number below was read on screen or on the prints mesh_three.rough.print.txt (ff086564) and
+mesh_three.film.print.txt (af77a4d8) before this note was written. Read only: no mend, no mark written, no file of a head changed.
+The placed pair at 85a2bb58: film blob 4bcaaff2, rough blob b8de1b3f (the tool's own line names each file's blob).
+
+READ (3), by file; tool 1ede22c7 pushed before its run; one run a tier through the guard; exit 0, stderr 0 B both.
+ The head's mesh: rough 7439 rows, 12646 triangles, 4203 skin rows, 6795 skin triangles; film 28273 rows, 50600 triangles, 16050
+ skin rows, 27395 skin triangles.
+ (i) OPEN EDGES OF SKIN (a side held by one skin triangle alone): rough (A) by the rows' numbers 1326, (B) with rows at one place
+     taken as one 492; film (A) 4073, (B) 846. Sides held by more than two skin triangles: rough (A) 246, (B) 302; film 160, 190.
+     Of (B)'s open edges, both ends among the node's skinBehindTheLips: rough 32, film 64.
+ (ii) ROWS NO TRIANGLE HOLDS: rough 68, the one run 6090..6157, all skin, all at one place at rest (-2.0, -192.6, -107.2 mm), each
+     at a place where another row stands. Film 76: row 870 and the run 18763..18837 (75), all skin; 75 of them at a place where
+     another row stands.
+ (iii) ROWS 1058 AND 3500: rough: both skin, one place at rest (0.000 mm apart), no other row there; as posed at the kept seat rest
+     0.130 mm apart; the seat's px of each 669.3, 303.3. Film: not one place: 181.292 mm apart at rest.
+ (iv) THE MARK: the key mouthInside stands at 0 places in each file's JSON; the head's mesh has extras with the one key
+     targetNames; the asset's generator reads pipeline/heads/vince/tripo/fit_head.py in both.
+ THE FORECAST AGAINST THE READ:
+ (R1) rough, rows no triangle holds 68, 6090..6157: HELD.
+ (R2) rough, one of my two counts of open edges reads 300: FELL (1326 and 492).
+ (R3) rough, rows 1058 and 3500 one place at rest, both skin: HELD; as posed 0.792 mm within 0.05: FELL (0.130 mm at the kept seat
+      rest; with which pose the first mouth's builder read 0.792 is UNKNOWN to me; his px (583, 447) is not my kept rest's px).
+ (R4) film, rows no triangle holds more than 0: HELD (76).
+ (R5) film, open edges by the rows' numbers more than rough's: HELD (4073 over 1326).
+ (R6) film, rows 1058 and 3500 not one place: HELD.
+ (R7) the mark stands nowhere in either file: HELD.
+ COST: rough 1.8 s, 206 MB; film 4.3 s, 316 MB; root's free 2,196 MB at each run's start and end by the tool's own lines: HELD.
+
+READ (4), by grep at 85a2bb58:
+ (K1) FELL in its first half: pipeline/mouth holds 0 tracked files in this tree, so fit_mouth.py is not here to be read. The second
+      half HELD: no script under pipeline/heads/vince writes the mark; the name mouthInside stands on 1 line of
+      pipeline/heads/vince/tripo/shape_pins_points.py (line 6, a sentence of its heading) and on 6 lines of tests/faces.head.vince.test.ts.
+ (K2) FELL: src/world/lights.ts has 155 lines in this tree; no line names 0.11 or userData.
+ fit_head.py line 2792 takes the head's mesh table from the head it starts from, all keys but primitives, and line 2811 writes
+ the file's JSON anew; it names no mark.
+
+READ (1), by grep and ls: the readers' files found, each with 0 lines naming lips_rest_outline and 0 naming any of the 42 names:
+ line 13 pick_hold.py (tracked); line 14 /tmp/vh/stick (21 scripts, toothpick_rest_place.py among them); P1 and P2 /tmp/vh/ownpeak
+ (3 scripts); E3 /tmp/vh/eyew (4 scripts, eye_white_e3.py among them); A9 (c) /tmp/vh/foldpoint (2 scripts); H1 /dev/shm/fold2_sheet
+ and /dev/shm/fold2c (12 and 19 scripts). (L1) HELD for these. G1 to G3 stand in /tmp/vh/linepaint4/line_paint_4.bars.txt; its tool
+ line_paint4.py names none; line_less_sum.py beside it runs upper_lip_red_row.py (2 lines). A bars file that names G4 was not found
+ outside shade5830_bars.txt's own sentence: whose reader G4 has stays UNKNOWN: (L2) HELD.
