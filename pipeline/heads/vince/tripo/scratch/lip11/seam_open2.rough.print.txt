@@ -1,0 +1,117 @@
+capped: root 2194 MB, /dev/shm 3777 MB, memory 6990 MB free, 4:45:07 PM
+seam_open2.py rough | root free at the start: 2193 MB (no run under 1,640 MB), /dev/shm 3776 MB
+the files: the head public/assets/men/vince-head.rough.glb blob b8de1b3f95d5de4ba7b3567688b892013957f8fc, 3539896 B, rows 7439 | T92 /dev/shm/lip11/mb/tick92.pose.json blob 8351d0abe3c0a4b4e9e7aa2c45038f6771b951dc | pipeline/heads/vince/tripo/tripo.json blob a3e89ff5259f4e2bdc44128e37c7f305d7a7885d
+the head node's extras, the names of its keys: blinkShutAt, eyeTurnDegrees, partNumbers, skinBehindTheLips
+the laugh and the smile are tripo.json's fit.openingShape.poses
+the pose LAUGH: 19 weights, of them not a shape of the head: none | jawOpen 0.36
+the pose T92: 22 weights, of them not a shape of the head: none | jawOpen 0.3554
+the pose SMILE: 13 weights, of them not a shape of the head: none | jawOpen 0
+the shapes named viseme_: 15: viseme_sil, viseme_PP, viseme_FF, viseme_TH, viseme_DD, viseme_kk, viseme_CH, viseme_SS, viseme_nn, viseme_RR, viseme_aa, viseme_E, viseme_I, viseme_O, viseme_U
+the places that hold rows: 6598; rows a place: 1 rows at 5921 places, 2 rows at 617 places, 3 rows at 39 places, 4 rows at 9 places, 5 rows at 7 places, 6 rows at 2 places, 8 rows at 2 places, 68 rows at 1 places
+the parked picture place 0.9922, 0.9922 holds 2323 rows (skin 643)
+######## (rough) THE PAIRS AT ONE PLACE at rest (to 0.000001 m, line 831's rule): 3222 pairs
+   by part: skin with skin 2965; hair with hair 232; hair with skin 18; brow with brow 7
+   all: 3222 pairs | the two stored moves equal in every list: 964; the largest distance between the two moves over the lists: over 0.01 mm for 2258, over 0.1 mm for 2254, over 1 mm for 2046; the largest 8.528 mm (rows 6095 and 6127, jawOpen) | the two rows stand in the same lists: 995 | at rest apart: the greatest 0.0000 mm
+   skin with skin: 2965 pairs | the two stored moves equal in every list: 707; the largest distance between the two moves over the lists: over 0.01 mm for 2258, over 0.1 mm for 2254, over 1 mm for 2046; the largest 8.528 mm (rows 6095 and 6127, jawOpen) | the two rows stand in the same lists: 738 | at rest apart: the greatest 0.0000 mm
+   the rest: 257 pairs | the two stored moves equal in every list: 257; the largest distance between the two moves over the lists: over 0.01 mm for 0, over 0.1 mm for 0, over 1 mm for 0; the largest 0.000 mm (rows 43 and 6829, eyeBlinkLeft) | the two rows stand in the same lists: 257 | at rest apart: the greatest 0.0000 mm
+   each viseme_ alone at 1, skin with skin: opened pairs, the largest mm: viseme_sil 0, 0.000; viseme_PP 682, 0.132; viseme_FF 1374, 0.263; viseme_TH 1872, 2.721; viseme_DD 1843, 1.124; viseme_kk 2173, 2.663; viseme_CH 1900, 1.484; viseme_SS 2241, 4.247; viseme_nn 1717, 0.815; viseme_RR 1900, 1.008; viseme_aa 1927, 5.062; viseme_E 2242, 4.839; viseme_I 2242, 4.781; viseme_O 1927, 1.781; viseme_U 1953, 2.066
+   skin with skin at LAUGH: OPENED 2025; the largest 1.832 mm (rows 6115 and 6127); BY THE LIPS 0, BY AN EYE 1, ELSEWHERE 2024 | reads as: SEAM'S copy 0; NO-ROOM copy 0; OTHER COPY 0; TWO POINTS OF THEIR OWN 2025 | the two ends of one triangle side: 1; a triangle holds both rows: 1
+   skin with skin at T92: OPENED 2258; the largest 4.194 mm (rows 6096 and 6110); BY THE LIPS 0, BY AN EYE 1, ELSEWHERE 2257 | reads as: SEAM'S copy 0; NO-ROOM copy 0; OTHER COPY 0; TWO POINTS OF THEIR OWN 2258 | the two ends of one triangle side: 1; a triangle holds both rows: 1
+   skin with skin at SMILE: OPENED 2026; the largest 1.834 mm (rows 6115 and 6141); BY THE LIPS 0, BY AN EYE 1, ELSEWHERE 2025 | reads as: SEAM'S copy 0; NO-ROOM copy 0; OTHER COPY 0; TWO POINTS OF THEIR OWN 2026 | the two ends of one triangle side: 1; a triangle holds both rows: 1
+   skin with skin at SPEECH (viseme_E at 1): OPENED 2242; the largest 4.839 mm (rows 6096 and 6110); BY THE LIPS 0, BY AN EYE 0, ELSEWHERE 2242 | reads as: SEAM'S copy 0; NO-ROOM copy 0; OTHER COPY 0; TWO POINTS OF THEIR OWN 2242 | the two ends of one triangle side: 0; a triangle holds both rows: 0
+   the rest at LAUGH: OPENED 0
+   the rest at T92: OPENED 0
+   the rest at SMILE: OPENED 0
+   the rest at SPEECH (viseme_E at 1): OPENED 0
+   the pairs OPENED at any of the 4 poses: 2258; the 30 that open the most, each: rows | parts | place at rest mm | where | reads as | in the pictures | opens mm at LAUGH, T92, SMILE, SPEECH (viseme_E at 1) | the largest distance between the two moves, its shape | lists that hold the one row, the other
+      6096 and 6110 | skin, skin | -2.0, -192.6, -107.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | parked, parked | 0.774, 4.194, 1.100, 4.839 | 5.447 mm, jawOpen | 28, 29
+      6098 and 6110 | skin, skin | -2.0, -192.6, -107.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | parked, parked | 0.755, 3.940, 1.231, 4.745 | 5.793 mm, jawOpen | 28, 29
+      6096 and 6112 | skin, skin | -2.0, -192.6, -107.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | parked, parked | 0.753, 3.933, 1.225, 4.734 | 5.768 mm, jawOpen | 28, 29
+      6096 and 6124 | skin, skin | -2.0, -192.6, -107.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | parked, parked | 0.538, 4.134, 0.966, 4.643 | 4.734 mm, viseme_I | 28, 28
+      6098 and 6112 | skin, skin | -2.0, -192.6, -107.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | parked, parked | 0.719, 3.673, 1.340, 4.628 | 6.040 mm, jawOpen | 28, 29
+      6090 and 6110 | skin, skin | -2.0, -192.6, -107.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | parked, parked | 0.527, 4.119, 0.950, 4.612 | 4.716 mm, mouthStretchRight | 27, 29
+      6104 and 6110 | skin, skin | -2.0, -192.6, -107.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | parked, parked | 0.691, 3.550, 1.492, 4.609 | 6.462 mm, jawOpen | 31, 29
+      6096 and 6122 | skin, skin | -2.0, -192.6, -107.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | parked, parked | 0.687, 3.551, 1.491, 4.608 | 6.443 mm, jawOpen | 28, 32
+      6097 and 6110 | skin, skin | -2.0, -192.6, -107.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | parked, parked | 0.657, 3.963, 1.063, 4.596 | 4.872 mm, jawOpen | 27, 29
+      6096 and 6116 | skin, skin | -2.0, -192.6, -107.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | parked, parked | 0.658, 3.963, 1.064, 4.596 | 4.874 mm, jawOpen | 28, 28
+      6098 and 6124 | skin, skin | -2.0, -192.6, -107.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | parked, parked | 0.513, 3.876, 1.113, 4.557 | 4.763 mm, jawOpen | 28, 28
+      6105 and 6110 | skin, skin | -2.0, -192.6, -107.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | parked, parked | 0.677, 3.575, 1.335, 4.527 | 5.932 mm, jawOpen | 30, 29
+      6090 and 6112 | skin, skin | -2.0, -192.6, -107.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | parked, parked | 0.499, 3.853, 1.094, 4.514 | 4.716 mm, mouthStretchRight | 27, 29
+      6096 and 6117 | skin, skin | -2.0, -192.6, -107.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | parked, parked | 0.668, 3.580, 1.309, 4.506 | 5.824 mm, jawOpen | 28, 31
+      6098 and 6116 | skin, skin | -2.0, -192.6, -107.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | parked, parked | 0.606, 3.697, 1.197, 4.497 | 5.202 mm, jawOpen | 28, 28
+      6096 and 6125 | skin, skin | -2.0, -192.6, -107.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | parked, parked | 0.363, 4.071, 0.889, 4.485 | 4.939 mm, mouthStretchLeft | 28, 27
+      6097 and 6112 | skin, skin | -2.0, -192.6, -107.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | parked, parked | 0.603, 3.690, 1.191, 4.484 | 5.174 mm, jawOpen | 27, 29
+      6098 and 6122 | skin, skin | -2.0, -192.6, -107.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | parked, parked | 0.668, 3.295, 1.566, 4.481 | 6.556 mm, jawOpen | 28, 32
+      6107 and 6110 | skin, skin | -2.0, -192.6, -107.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | parked, parked | 0.360, 4.066, 0.883, 4.476 | 4.928 mm, mouthStretchRight | 26, 29
+      6104 and 6112 | skin, skin | -2.0, -192.6, -107.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | parked, parked | 0.671, 3.289, 1.564, 4.474 | 6.561 mm, jawOpen | 31, 29
+      6104 and 6124 | skin, skin | -2.0, -192.6, -107.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | parked, parked | 0.524, 3.498, 1.411, 4.446 | 5.652 mm, jawOpen | 31, 28
+      6106 and 6110 | skin, skin | -2.0, -192.6, -107.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | parked, parked | 0.674, 3.662, 1.163, 4.431 | 5.296 mm, jawOpen | 27, 29
+      6096 and 6123 | skin, skin | -2.0, -192.6, -107.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | parked, parked | 0.674, 3.661, 1.161, 4.428 | 5.288 mm, jawOpen | 28, 28
+      6090 and 6122 | skin, skin | -2.0, -192.6, -107.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | parked, parked | 0.511, 3.486, 1.402, 4.419 | 5.579 mm, jawOpen | 27, 32
+      6108 and 6110 | skin, skin | -2.0, -192.6, -107.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | parked, parked | 0.367, 4.002, 0.875, 4.415 | 4.744 mm, mouthStretchRight | 26, 29
+      6096 and 6126 | skin, skin | -2.0, -192.6, -107.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | parked, parked | 0.372, 3.998, 0.878, 4.413 | 4.735 mm, mouthStretchLeft | 28, 27
+      6090 and 6124 | skin, skin | -2.0, -192.6, -107.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | parked, parked | 0.282, 4.052, 0.782, 4.411 | 4.738 mm, viseme_I | 27, 28
+      6105 and 6112 | skin, skin | -2.0, -192.6, -107.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | parked, parked | 0.656, 3.311, 1.427, 4.402 | 6.129 mm, jawOpen | 30, 29
+      6098 and 6125 | skin, skin | -2.0, -192.6, -107.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | parked, parked | 0.314, 3.808, 1.046, 4.400 | 4.939 mm, mouthStretchLeft | 28, 27
+      6097 and 6124 | skin, skin | -2.0, -192.6, -107.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | parked, parked | 0.413, 3.889, 0.918, 4.399 | 4.732 mm, mouthStretchLeft | 27, 28
+   of the pairs OPENED at any pose, BY THE LIPS: 0
+######## (rough) THE NEAR PAIRS (under 0.05 mm at rest, not at one place): 2 pairs
+   by part: skin with skin 2
+   all: 2 pairs | the two stored moves equal in every list: 0; the largest distance between the two moves over the lists: over 0.01 mm for 2, over 0.1 mm for 2, over 1 mm for 2; the largest 4.359 mm (rows 1131 and 1372, jawOpen) | the two rows stand in the same lists: 0 | at rest apart: the greatest 0.0132 mm
+   skin with skin: 2 pairs | the two stored moves equal in every list: 0; the largest distance between the two moves over the lists: over 0.01 mm for 2, over 0.1 mm for 2, over 1 mm for 2; the largest 4.359 mm (rows 1131 and 1372, jawOpen) | the two rows stand in the same lists: 0 | at rest apart: the greatest 0.0132 mm
+   the rest: 0 pairs
+   each viseme_ alone at 1, skin with skin: opened pairs, the largest mm: viseme_sil 0, 0.000; viseme_PP 2, 0.390; viseme_FF 2, 0.240; viseme_TH 2, 1.601; viseme_DD 2, 0.722; viseme_kk 2, 1.152; viseme_CH 2, 1.132; viseme_SS 2, 0.620; viseme_nn 2, 0.502; viseme_RR 2, 1.112; viseme_aa 2, 2.729; viseme_E 2, 1.646; viseme_I 2, 1.057; viseme_O 2, 2.391; viseme_U 2, 1.504
+   skin with skin at LAUGH: OPENED 2; the largest 1.775 mm (rows 1131 and 1372); BY THE LIPS 0, BY AN EYE 0, ELSEWHERE 2 | reads as: SEAM'S copy 0; NO-ROOM copy 0; OTHER COPY 0; TWO POINTS OF THEIR OWN 2 | the two ends of one triangle side: 2; a triangle holds both rows: 2
+   skin with skin at T92: OPENED 2; the largest 2.156 mm (rows 1112 and 1352); BY THE LIPS 0, BY AN EYE 0, ELSEWHERE 2 | reads as: SEAM'S copy 0; NO-ROOM copy 0; OTHER COPY 0; TWO POINTS OF THEIR OWN 2 | the two ends of one triangle side: 2; a triangle holds both rows: 2
+   skin with skin at SMILE: OPENED 2; the largest 0.492 mm (rows 1112 and 1352); BY THE LIPS 0, BY AN EYE 0, ELSEWHERE 2 | reads as: SEAM'S copy 0; NO-ROOM copy 0; OTHER COPY 0; TWO POINTS OF THEIR OWN 2 | the two ends of one triangle side: 2; a triangle holds both rows: 2
+   skin with skin at SPEECH (viseme_aa at 1): OPENED 2; the largest 2.729 mm (rows 1131 and 1372); BY THE LIPS 0, BY AN EYE 0, ELSEWHERE 2 | reads as: SEAM'S copy 0; NO-ROOM copy 0; OTHER COPY 0; TWO POINTS OF THEIR OWN 2 | the two ends of one triangle side: 2; a triangle holds both rows: 2
+   the rest at LAUGH: OPENED 0
+   the rest at T92: OPENED 0
+   the rest at SMILE: OPENED 0
+   the rest at SPEECH (viseme_aa at 1): OPENED 0
+   the pairs OPENED at any of the 4 poses: 2; the 2 that open the most, each: rows | parts | place at rest mm | where | reads as | in the pictures | opens mm at LAUGH, T92, SMILE, SPEECH (viseme_aa at 1) | the largest distance between the two moves, its shape | lists that hold the one row, the other
+      1131 and 1372 | skin, skin | 25.6, -182.3, -33.9 | ELSEWHERE | TWO POINTS OF THEIR OWN | yes, yes | 1.775, 1.837, 0.224, 2.729 | 4.359 mm, jawOpen | 42, 43
+      1112 and 1352 | skin, skin | 37.2, -176.0, -46.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | yes, yes | 1.738, 2.156, 0.492, 2.633 | 4.297 mm, jawOpen | 38, 38
+   of the pairs OPENED at any pose, BY THE LIPS: 0
+######## (rough) THE PAIRS AT ONE PLACE of which a triangle holds both rows: 944 pairs
+   by part: skin with skin 687; hair with hair 232; hair with skin 18; brow with brow 7
+   all: 944 pairs | the two stored moves equal in every list: 943; the largest distance between the two moves over the lists: over 0.01 mm for 1, over 0.1 mm for 1, over 1 mm for 1; the largest 1.873 mm (rows 1058 and 3500, browOuterUpLeft) | the two rows stand in the same lists: 944 | at rest apart: the greatest 0.0000 mm
+   skin with skin: 687 pairs | the two stored moves equal in every list: 686; the largest distance between the two moves over the lists: over 0.01 mm for 1, over 0.1 mm for 1, over 1 mm for 1; the largest 1.873 mm (rows 1058 and 3500, browOuterUpLeft) | the two rows stand in the same lists: 687 | at rest apart: the greatest 0.0000 mm
+   the rest: 257 pairs | the two stored moves equal in every list: 257; the largest distance between the two moves over the lists: over 0.01 mm for 0, over 0.1 mm for 0, over 1 mm for 0; the largest 0.000 mm (rows 43 and 6829, eyeBlinkLeft) | the two rows stand in the same lists: 257 | at rest apart: the greatest 0.0000 mm
+   each viseme_ alone at 1, skin with skin: opened pairs, the largest mm: viseme_sil 0, 0.000; viseme_PP 0, 0.000; viseme_FF 0, 0.000; viseme_TH 0, 0.000; viseme_DD 0, 0.000; viseme_kk 0, 0.000; viseme_CH 0, 0.000; viseme_SS 0, 0.000; viseme_nn 0, 0.000; viseme_RR 0, 0.000; viseme_aa 0, 0.000; viseme_E 0, 0.000; viseme_I 0, 0.000; viseme_O 0, 0.000; viseme_U 0, 0.000
+   skin with skin at LAUGH: OPENED 1; the largest 0.097 mm (rows 1058 and 3500); BY THE LIPS 0, BY AN EYE 1, ELSEWHERE 0 | reads as: SEAM'S copy 0; NO-ROOM copy 0; OTHER COPY 0; TWO POINTS OF THEIR OWN 1 | the two ends of one triangle side: 1; a triangle holds both rows: 1
+   skin with skin at T92: OPENED 1; the largest 0.792 mm (rows 1058 and 3500); BY THE LIPS 0, BY AN EYE 1, ELSEWHERE 0 | reads as: SEAM'S copy 0; NO-ROOM copy 0; OTHER COPY 0; TWO POINTS OF THEIR OWN 1 | the two ends of one triangle side: 1; a triangle holds both rows: 1
+   skin with skin at SMILE: OPENED 1; the largest 0.293 mm (rows 1058 and 3500); BY THE LIPS 0, BY AN EYE 1, ELSEWHERE 0 | reads as: SEAM'S copy 0; NO-ROOM copy 0; OTHER COPY 0; TWO POINTS OF THEIR OWN 1 | the two ends of one triangle side: 1; a triangle holds both rows: 1
+   skin with skin at SPEECH (viseme_U at 1): OPENED 0
+   the rest at LAUGH: OPENED 0
+   the rest at T92: OPENED 0
+   the rest at SMILE: OPENED 0
+   the rest at SPEECH (viseme_U at 1): OPENED 0
+   the pairs OPENED at any of the 4 poses: 1; the 1 that open the most, each: rows | parts | place at rest mm | where | reads as | in the pictures | opens mm at LAUGH, T92, SMILE, SPEECH (viseme_U at 1) | the largest distance between the two moves, its shape | lists that hold the one row, the other
+      1058 and 3500 | skin, skin | 56.3, 27.1, 24.0 | BY AN EYE | TWO POINTS OF THEIR OWN | yes, yes | 0.097, 0.792, 0.293, 0.000 | 1.873 mm, browOuterUpLeft | 12, 12
+   of the pairs OPENED at any pose, BY THE LIPS: 0
+######## (rough) THE NEAR PAIRS of which a triangle holds both rows: 2 pairs
+   by part: skin with skin 2
+   all: 2 pairs | the two stored moves equal in every list: 0; the largest distance between the two moves over the lists: over 0.01 mm for 2, over 0.1 mm for 2, over 1 mm for 2; the largest 4.359 mm (rows 1131 and 1372, jawOpen) | the two rows stand in the same lists: 0 | at rest apart: the greatest 0.0132 mm
+   skin with skin: 2 pairs | the two stored moves equal in every list: 0; the largest distance between the two moves over the lists: over 0.01 mm for 2, over 0.1 mm for 2, over 1 mm for 2; the largest 4.359 mm (rows 1131 and 1372, jawOpen) | the two rows stand in the same lists: 0 | at rest apart: the greatest 0.0132 mm
+   the rest: 0 pairs
+   each viseme_ alone at 1, skin with skin: opened pairs, the largest mm: viseme_sil 0, 0.000; viseme_PP 2, 0.390; viseme_FF 2, 0.240; viseme_TH 2, 1.601; viseme_DD 2, 0.722; viseme_kk 2, 1.152; viseme_CH 2, 1.132; viseme_SS 2, 0.620; viseme_nn 2, 0.502; viseme_RR 2, 1.112; viseme_aa 2, 2.729; viseme_E 2, 1.646; viseme_I 2, 1.057; viseme_O 2, 2.391; viseme_U 2, 1.504
+   skin with skin at LAUGH: OPENED 2; the largest 1.775 mm (rows 1131 and 1372); BY THE LIPS 0, BY AN EYE 0, ELSEWHERE 2 | reads as: SEAM'S copy 0; NO-ROOM copy 0; OTHER COPY 0; TWO POINTS OF THEIR OWN 2 | the two ends of one triangle side: 2; a triangle holds both rows: 2
+   skin with skin at T92: OPENED 2; the largest 2.156 mm (rows 1112 and 1352); BY THE LIPS 0, BY AN EYE 0, ELSEWHERE 2 | reads as: SEAM'S copy 0; NO-ROOM copy 0; OTHER COPY 0; TWO POINTS OF THEIR OWN 2 | the two ends of one triangle side: 2; a triangle holds both rows: 2
+   skin with skin at SMILE: OPENED 2; the largest 0.492 mm (rows 1112 and 1352); BY THE LIPS 0, BY AN EYE 0, ELSEWHERE 2 | reads as: SEAM'S copy 0; NO-ROOM copy 0; OTHER COPY 0; TWO POINTS OF THEIR OWN 2 | the two ends of one triangle side: 2; a triangle holds both rows: 2
+   skin with skin at SPEECH (viseme_aa at 1): OPENED 2; the largest 2.729 mm (rows 1131 and 1372); BY THE LIPS 0, BY AN EYE 0, ELSEWHERE 2 | reads as: SEAM'S copy 0; NO-ROOM copy 0; OTHER COPY 0; TWO POINTS OF THEIR OWN 2 | the two ends of one triangle side: 2; a triangle holds both rows: 2
+   the rest at LAUGH: OPENED 0
+   the rest at T92: OPENED 0
+   the rest at SMILE: OPENED 0
+   the rest at SPEECH (viseme_aa at 1): OPENED 0
+   the pairs OPENED at any of the 4 poses: 2; the 2 that open the most, each: rows | parts | place at rest mm | where | reads as | in the pictures | opens mm at LAUGH, T92, SMILE, SPEECH (viseme_aa at 1) | the largest distance between the two moves, its shape | lists that hold the one row, the other
+      1131 and 1372 | skin, skin | 25.6, -182.3, -33.9 | ELSEWHERE | TWO POINTS OF THEIR OWN | yes, yes | 1.775, 1.837, 0.224, 2.729 | 4.359 mm, jawOpen | 42, 43
+      1112 and 1352 | skin, skin | 37.2, -176.0, -46.2 | ELSEWHERE | TWO POINTS OF THEIR OWN | yes, yes | 1.738, 2.156, 0.492, 2.633 | 4.297 mm, jawOpen | 38, 38
+   of the pairs OPENED at any pose, BY THE LIPS: 0
+######## (rough) EACH PAIR BY THE LIPS whose two moves differ in some list by over 0.01 mm: rows | at rest apart mm | the two ends of one triangle side | triangles that hold the one row, the other | in extras.skinBehindTheLips | parked | opens mm at LAUGH, T92, SMILE | the parts of the other corners of their triangles
+   such pairs: 0 (at most 40 listed)
+######## (rough) (3) ON PAPER, THE HIDDEN ROWS (skin rows at the parked picture place): 643 rows, their entries 9955 = 139370 B at 14 B an entry (padding and the count's words NOT counted)
+   triangles that hold a hidden row: 1085 | of those with a row in the pictures: 0 (the parts of those rows: none) | of those with a parked row of another part: 64 (mouth_interior 96)
+   hidden rows that are a corner of a triangle with a row in the pictures: 0, their entries 0 = 0 B | the other hidden rows: 643, their entries 9955 = 139370 B | hidden rows no triangle holds: 68, their entries 1288 = 18032 B
+ended | 0.6 s | the greatest memory held 102 MB | root free 2193 MB, /dev/shm 3776 MB
+capped: exit 0
