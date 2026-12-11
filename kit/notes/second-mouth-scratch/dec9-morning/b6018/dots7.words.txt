@@ -1,0 +1,17 @@
+Line 4, the far dots, rough, wr2 89529eaa: one more read by files, taken without a ruling (rule 7; said in Mail 357). Written at 8:23:00 PM MT Dec 10,
+before any number. No make, no draw, no bar moved. Nothing carried, placed or named.
+THE GUESS IS MINE AND UNKNOWN: a dot is the DEPTH of a hidden thin triangle (the piece's or the teeth's), not a colour. A GL lays each corner
+on a grid of part px before it draws. A triangle that lies nearly edge-on to the eye is a sliver on the page; laid on the grid its plane can
+tilt, and at one sample of four it can then stand before the skin. How the software GL lays its corners I have NOT read from its source: UNKNOWN.
+THE READ, on the 13 dot px and the same 13 control px as b6018/dots5 (same row, 3 columns right, else left), by t2_dots.py's laying:
+ (1) as the files lie: per px, the hidden triangles that face the eye and cover a sample place behind the skin (the piece's, both parts',
+     the teeth's): which, its least height on the page (px), how far behind the skin it stands at the sample (mm), its slope (mm a px).
+ (2) every corner of the head's draw and the teeth laid on a grid of 1/16 px (nearest), then the owner of each sample place again
+     (the nearest that the flat-colour still draws: a facing triangle, or an all-skin triangle seen from behind). A px counts if at one
+     sample or more the owner is no skin. Beside it the same with a grid of 1/256 px. The samples as written and y turned over, each alone.
+ (3) at the px so counted: the owner's colour in the flat-colour still, beside the colour one sample of four would need (l4.out D2).
+THE BAR, mine, for the guess alone (it opens no road): the guess holds on a grid if, on one way of laying the samples,
+ the count of (2) names 7 of the 13 dot px or more, names more dot px than control px, and at each dot px named the owner's colour is
+ the part the dot's needed colour points to (green the lower teeth, white part 5, magenta part 4). Else it does not hold, and I say so.
+TRUST before the run: the laying is t2_dots.py's (at most 3.5 mm from the records' posed points; the teeth as the records' file poses them).
+ A sliver's plane is the thing most open to that error. So even if the bar is met the guess stays a guess until a GL's own rule is read.
