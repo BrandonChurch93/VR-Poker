@@ -731,3 +731,17 @@ Four rows carried since the morning, by file read and the records alone (nothing
      recorded eight again. Whether that stands is the lead's to say.
 - Awaited from the lead: the three questions on the known answer (the cause on rough 1500 left; whether that pose is one the
   row is read at; the kept stills not read); whether the copies' read stands; the bars in words for any second seam build.
+
+## THE KEPT-EDGE RULE OF READING (the lead's B6195 (3), written 05:52 MT Dec 11)
+A rule of reading. It changes no bar and no tool.
+- Found, not mended (my mail of 5:41 AM): on a still whose hem did not move, the lay alone swings the hem's last 3 px
+  by 0.29 to 0.34 (shade off: 0.818, 0.861, 0.782, 0.806 at the kept lay; 1.114, 1.188, 1.070, 1.147 by the tool's own
+  walk, which laid its zero 5.4 to 5.8 px into the cuff).
+- The rule: where a build changes the dark under the hem, the hem's last 3 px are read at the KEPT EDGE of the standing
+  still (the lay saved from the standing still at the same frame and cuff); the tool's own walk is printed beside it;
+  a number by the walk alone calls nothing, MET or NOT MET.
+- Beside it, UNKNOWN (B6195 (4)): over 48 lines with a known answer the old tool lays 16 and the one rule 17 within
+  0.45 px. The one rule stays a candidate for frame 400 alone. Nothing further is opened on it.
+- The hem's last 3 px rests NOT MET by name, its paper HEM_LAST3_WAYS.md (nine ways). No further way without the
+  lead's word. The first tick of the first night stays UNKNOWN by name; rows are read at frame 400 alone.
+- Crossed, not a miss (B6195 (4)): the lay read of 5:43 AM ran before B6187 reached me.
