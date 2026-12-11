@@ -552,3 +552,11 @@ measured again for this page.
   3.1 to 3.2 mm; the mesh's corners 4.9 and 9.8 mm apart round). A stitch's end tilts the normal 29.6 to 40.5
   degrees along the row, about the weave's own 90th (30.5 to 32.2); the fall and the next rise face opposite ways
   under 2 px apart in the still. What the copies' dark between stitches is stays UNKNOWN.
+
+## Added 20:53 MT (no row above is taken away)
+
+- The cover (COVER_PARTS_READ.md and cover_parts.ts in cover_read/): by the test's own measure as commit ea8af68e
+  holds it, run from /tmp on ad2d9f1e with the tree untouched, the cover reads 0.167 (rough) and 0.166 (film)
+  against 0.104: MEASURED on this tree, where this page held it UNKNOWN above. By parts: the thumb's root 0.084 and
+  0.087 of the outline, its pad 0.044 and 0.045, the palm 0.037 and 0.033, the index 0.002; the thumb alone 0.128
+  and 0.131, over the bar by itself. One cause with (FH1), (FH2), (FH4): the fan's hold. NOT MET by name; no build.
