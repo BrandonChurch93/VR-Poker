@@ -1,0 +1,32 @@
+fold2_p1_shapes_words_VI.txt -- words and forecast for read VI, ordered by the lead's B6244 (3) (7:24 AM MT, Dec 11, 2026). Written
+by /root/vince_head_second after the clock read 7:26:38 AM MT, BEFORE its tool (fold2_p1_shapes_read.py) exists. In memory alone:
+no file made, no point written, no draw, no mend built. No bar is reworded; P1 stays NOT MET by name (film 27 of 134, highest
+1.31 mm, bar 0).
+
+WHAT AN OLDER PRINT ALREADY HOLDS (said so in Report 329 and fold2_draw_paper_note2.txt, so it is not ordered twice):
+  /tmp/vh/excess/own_peak_fold_sums.print.txt of Dec 10 holds the rim's row with one shape of the peak taken away BOTH SIDES AT
+  ONCE, seven rows, for 13 of the laugh's 22 shapes, and each of those 13 shapes' mean move of the 27 points against the rim.
+WHAT IT DOES NOT HOLD, and what VI reads on the placed film at the laugh's record (22 shapes with a weight):
+  (a) the 22 rows as ordered, ONE shape taken out at a time: fold points read, over 0.5 mm, the highest; and for the 27 points
+      that stand over at the peak, how much that one shape lifts (+) or lowers (-) them against the rim: their mean height at the
+      peak less their mean height without the shape. The 9 shapes the older print never took out are among them.
+  (b) the older print's seven both-sides rows again, as a check of this tool against it.
+  (c) ONE ROW MORE than the 22 ordered, which I name openly as mine: none of the 22 (the head with no shape) and the rest record,
+      with the 27 points one by one: height over the rim with no shape, at the rest record, at the peak. The lead's B6244 (5)
+      asks which shapes lift the 27 and by how much each; without the height they start from, that sum has no foot. If this row
+      is not wanted it is struck from the mail, not from the print.
+
+FORECAST VI, before the tool:
+  the peak: 27 of 134 over, highest 1.31 mm.
+  (b): the seven rows equal the older print's, number for number.
+  (a): no row of the 22 reads under 20 over. The 9 shapes outside the older print's 13 read 27 of 134 and 1.31 unchanged, each
+      lifting the 27 by 0.00 (less sure: 3 to 1 for all nine). The greatest count is with mouthLowerDownLeft or Right out: 35 to
+      50 over. One shape's lift of the 27 against the rim, mm: jawOpen -0.2 to -0.4; mouthLowerDownLeft -0.1 to -0.35, Right
+      -0.2 to -0.5; each mouthSmile -0.2 to 0.0; every other shape within 0.06 of 0; NO shape lifts the 27 by more than +0.10.
+  (c): with no shape: 87 of 212 over, highest 1.99 mm (as the rest record in read IV, within 5 points). Of the 27: at least 20
+      are read with no shape and stand over 0.5 mm there; their mean with no shape is higher than at the peak by 0.7 to 1.3 mm
+      (less sure: even).
+  Cost forecast: 62 to 75 s, peak under 400 MB, root moves by no more than 2 MB, no file but the print in /dev/shm.
+
+NOT READ by VI: the rough head; any other face; the seat; a still; whether stands() means at a closed mouth what it means at the
+  laugh (it was made for the laugh); how any of it reads to the eye.
