@@ -56,9 +56,13 @@ What I would take if asked: C (even, 9 steps, 8 ticks). It is the one with room 
   moves. It is a change to the part's lean in keysPlanAt (mine). UNKNOWN whether B5845 (2) covers it; I treat it as covered: paper only.
 - The elbow at age 36 on seed 3, and the same at age 24 on the reach: MEASURED (prints/b6041/elbowside.read1.seed3.txt), from age 24
   to 32 his shoulder and wrist are 544.9 mm apart and the arm's two bones are 295.0 + 250.0 mm: full stretch, at the full 25 deg of
-  lean. The hold stands 42.7 mm short of the keys at the touch on the join; that is the red of "keys moving with no hand" on seed 3.
-  Going into and out of the stretch the elbow steps 127.5 and 134.0 mm whatever its side. A longer carry does not change it. It is
-  the reach's: he cannot reach the keys where they lie from where he sits on seed 3.
+  lean. Going into and out of the stretch the elbow steps 127.5 and 134.0 mm whatever its side. A longer carry does not change it. It is
+  the reach's: on seed 3 the arm has no length left at the keys.
+- The touch's 30 mm ("keys moving with no hand", 42.7 / 38.6 mm at the touch) is NOT explained by the stretch. MEASURED on the join:
+  at the touch the hold stands 37.2 / 37.3 mm OVER the keys in height on both nights, and at the most 19.0 / 18.2 mm from them seen
+  from above. The part asks for 8 mm over (KEYS_HOLD_OVER_M). So about 29 mm of height is lost on both nights, stretched arm or not.
+  UNKNOWN what holds the hand up (not read tonight). No way of this paper touches it.
+  (A first writing of this paper laid that red to the stretch. That was wrong and is struck here.)
 - The elbow on the way home (ages 76 to 84): by the read, way (d) brings these to 21.7, 19.7, 11.4 mm (RECKONED on a484f8f5). The
   build of (d) is running; its rows say.
 
