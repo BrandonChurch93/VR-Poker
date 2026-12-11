@@ -143,6 +143,16 @@ out('THE SEAM AT THE 7 HIGH-END PX AND THE NEW COLUMNS\' PX: %s' % ' | '.join(s[
 out('THE SEAM, counted: of these %d px, %d hold a point at a shared place; the sum says darker with the one-place turn on %d and with the within-a-part turn on %d' % (len(ss), sum(1 for s in ss if s[1]), sum(1 for s in ss if s[2] < 0), sum(1 for s in ss if s[3] < 0)))
 sl = [seam_said(x, y) for x, y, r in rows if x <= 142]
 out('THE SEAM AT THE LOW END, for a like read: of %d px, %d hold a point at a shared place; the sum says lighter with the one-place turn on %d and with the within-a-part turn on %d' % (len(sl), sum(1 for s in sl if s[1]), sum(1 for s in sl if s[2] > 0), sum(1 for s in sl if s[3] > 0)))
+# (6) ADDED before the third run (c125.words3.txt): L5 man-fill-donnie at these px: degrees off its axis, the share its cone
+# lets through by my sum, and what it would give with the stored and the turned normal if the cone let all of it through.
+L5 = [Lp for Lp in lamps if Lp['k'] == 5][0]
+def l5(G, n):
+    l = L5['at'] - G; l = l / np.linalg.norm(l); ax = (L5['aim'] - L5['at']) / np.linalg.norm(L5['aim'] - L5['at']); ca = float(-l @ ax)
+    c0 = np.cos(np.radians(L5['cone'])); c1 = np.cos(np.radians(L5['cone']) * (1 - L5['soft'])); t = min(1.0, max(0.0, (ca - c0) / max(c1 - c0, 1e-9)))
+    return float(np.degrees(np.arccos(min(1.0, ca)))), t * t * (3 - 2 * t), L5['s'] * L5['c'] * max(0.0, float(n @ l))
+hi6 = [(x, y, r) + l5(r['G'], r['n0']) + (l5(r['G'], r['n_turned'])[2],) for x, y, r in rows if x >= 256]; lo6 = [l5(r['G'], r['n0']) + (l5(r['G'], r['n_turned'])[2],) for x, y, r in rows if x <= 142]
+out('L5 man-fill-donnie (cone %.1f degrees, softness %.2f) AT THE HIGH END, px: degrees off its axis; the share its cone lets through; its light with the whole cone, stored>turned; the page first>turned: %s' % (L5['cone'], L5['soft'], ' | '.join('%d,%d: %.2f; %.4f; %.4f>%.4f; %.0f>%.0f' % (h[0], h[1], h[3], h[4], h[5], h[6], L('first', h[0], h[1]), L('turned', h[0], h[1])) for h in hi6)))
+if lo6: out('L5 AT THE LOW END, the %d skin px in the mean: %.2f degrees off its axis; the share its cone lets through %.4f; its light with the whole cone, stored>turned: %.4f>%.4f' % (len(lo6), np.mean([h[0] for h in lo6]), np.mean([h[1] for h in lo6]), np.mean([h[2] for h in lo6]), np.mean([h[3] for h in lo6])))
 # the px right over the tooth tops, all columns
 d1 = {bx: L('turned', bx, run[bx][0] - 1) - L('first', bx, run[bx][0] - 1) for bx in run if run[bx][0] - 1 >= Y0}
 bands = (('box x 132 to 142', 132, 142), ('143 to 199', 143, 199), ('200 to 255', 200, 255), ('256 to 263', 256, 263))
