@@ -268,3 +268,22 @@ What goes with it, by the files:
   creases and (RF1), (RF2), (RF4) on the left all read it. None of those is forecast here: UNKNOWN until drawn.
 - tests/hands.cuff-button.test.ts and the sleeve's tests read the cloth as the page seats it: what they give by it is UNKNOWN.
 - B3142 (5) and B5865 stand on the rest pose; whether the cloth's lay at rest falls under them is the lead's to say.
+
+## 16. What each change does to the hem's own place: forecast, 00:26 MT, before the read (the same arithmetic, no draw)
+
+Left out of section 15 and it matters to a ruling: with the smooth step kept, a longer blendM does not only shorten the cloth
+where the twins lie, it draws ALL the cloth between the lip and the far end further toward the hand, the hem with it, and puts
+the stretch into the sleeve beyond the hem. The read: for each change, the move of the hem's ring (v 0.1920) along the arm against
+the page as it stands, over rough's seen third; the hem to the first row in mm; the greatest move of any cloth corner.
+Also one more form, (a2): the draw forward split in two, the part that undoes the builder's arch falling evenly as the arch does,
+and the 3 mm past the wrist's line falling by a smooth step over the first 25 mm from the lip (before the rows).
+Forecast (rough's left, the seen third; 2.37 px to the mm):
+- blendM 0.10: the hem's ring moves toward the hand by 3 to 6 mm (7 to 14 px); 0.14: 5 to 10 mm (12 to 24 px); 0.20: 6 to 12 mm.
+- (a) the fall even: the hem's ring moves by under 1.8 mm either way.
+- (a2): the twins 6.80 to 6.95 mm over the seen third (the right's 6.84 to 7.14); the hem's ring moves by under 1.8 mm; the lip's
+  corners by 0.13 mm or under.
+- The right cuff's hem under every one of them: under 0.6 mm.
+And from the recorded lines of section 1, the run's width between the two places where the dark crosses 0.95, taken straight
+between neighbours (arithmetic on recorded numbers; in no bar): rough's left 8 + (0.95 - 0.89)/(0.97 - 0.89) + (0.95 - 0.91)/
+(1.06 - 0.91) = 9.02 px; film's left 8 + (0.95 - 0.943)/(1.10 - 0.943) + (0.95 - 0.92)/(0.99 - 0.92) = 8.47 px. A width w holds
+its whole part or one more whole lines. The right cuff, whose cloth is not stretched, reads 7 px (rough) and 8 px (film) now.
