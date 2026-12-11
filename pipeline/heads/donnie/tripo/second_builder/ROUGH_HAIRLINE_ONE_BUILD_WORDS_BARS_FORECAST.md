@@ -1059,3 +1059,4 @@ and x5/unit_by_value/x5_kinds_read_by_chain_9.json. Cost 55 s (forecast about 49
   there: 150 passed now, 19 red by value now (chain 8's), 21 unread now.
 - THE 3 ROWS THIS CHAIN READ, each as on the standing folder: the left mouth corner at the widest speech shape, 26.3 from the seat
   (B1838 (5)): 1 red by value, 1 passed; the picture-right corner at the carried hold, no thin pale line (B4516 (3), B4546): 1 red.
+| 1274, 5 rough, the eyes' stills (10:02 to 10:10 AM; a later line of the table CHAIN BY CHAIN) | 462 s (forecast about 459 s) | 150 | 161 | 51 | 18 by cut names (chain 8's) | NECK STEP LEFT OUT; stills alone, 20 in e; the count does not move, chain 6 reads them |
