@@ -1,0 +1,50 @@
+7:52:08 AM before the record's tool on the today pair (no draw): root 779 MB, /dev/shm 2603 MB, load 0.00, memory 5426 MB
+laugh_strip.py, the today pair:
+   film level: width share 0.514 (bar 0.50 to 0.70), greatest share 0.261 (bar 0.25 to 0.40), median share 0.203; strip 72 of 140 columns
+   film seat: width share 0.543 (bar 0.50 to 0.70), greatest share 0.285 (bar 0.25 to 0.40), median share 0.235; strip 76 of 140 columns
+   rough level: width share 0.575 (bar 0.50 to 0.70), greatest share 0.207 (bar 0.25 to 0.40), median share 0.200; strip 73 of 127 columns
+   rough seat: width share 0.569 (bar 0.50 to 0.70), greatest share 0.226 (bar 0.25 to 0.40), median share 0.227; strip 74 of 130 columns
+   today rough level: sha256 b59581fc; width 0.575 (73 of 127); greatest 2.02 of 9.75 mm = 0.207; median share 0.200
+   today rough seat: sha256 b59581fc; width 0.569 (74 of 130); greatest 2.18 of 9.64 mm = 0.226; median share 0.227
+   today film level: sha256 a461f884; width 0.514 (72 of 140); greatest 2.84 of 10.88 mm = 0.261; median share 0.203
+   today film seat: sha256 a461f884; width 0.543 (76 of 140); greatest 3.02 of 10.58 mm = 0.285; median share 0.235
+7:52:10 AM before the record's tool on the made pair (no draw): root 779 MB, /dev/shm 2603 MB, load 0.32, memory 5425 MB
+laugh_strip.py, the made pair:
+   film level: width share 0.514 (bar 0.50 to 0.70), greatest share 0.261 (bar 0.25 to 0.40), median share 0.203; strip 72 of 140 columns
+   film seat: width share 0.543 (bar 0.50 to 0.70), greatest share 0.285 (bar 0.25 to 0.40), median share 0.235; strip 76 of 140 columns
+   rough level: width share 0.662 (bar 0.50 to 0.70), greatest share 0.266 (bar 0.25 to 0.40), median share 0.264; strip 86 of 130 columns
+   rough seat: width share 0.652 (bar 0.50 to 0.70), greatest share 0.266 (bar 0.25 to 0.40), median share 0.293; strip 88 of 135 columns
+   made rough level: sha256 11352250; width 0.662 (86 of 130); greatest 2.64 of 9.93 mm = 0.266; median share 0.264
+   made rough seat: sha256 11352250; width 0.652 (88 of 135); greatest 2.81 of 10.58 mm = 0.266; median share 0.293
+   made film level: sha256 a461f884; width 0.514 (72 of 140); greatest 2.84 of 10.88 mm = 0.261; median share 0.203
+   made film seat: sha256 a461f884; width 0.543 (76 of 140); greatest 3.02 of 10.58 mm = 0.285; median share 0.235
+7:52:11 AM before roughrows.py on the today rough (the least room; no draw): root 779 MB, /dev/shm 2603 MB, load 0.32, memory 5431 MB
+roughrows.py, the today rough:
+   == level (+0.0 degrees over the level): columns 180 of 0.50 mm; the upper row seen in 127, x -30.25 to +32.75; its greatest seen height 9.75 mm, median 6.00
+   the lower strip seen in 73 columns, x -16.75 to +20.75; width share 0.575; greatest 2.02 mm at x +17.75 = share 0.207; median 1.20 mm = share 0.200
+   seen columns stopped at their top by the window (the upper tips or the rim) and not by the lower row's own tops: 0 of 73
+     d 0.00: strip 73 columns, width share 0.575 (in), greatest 2.02 mm = share 0.207 (OUT), median share 0.200; least room between the lower tops and the upper tips 9.70 mm
+   == seat (+0.44 degrees over the level): columns 180 of 0.50 mm; the upper row seen in 130, x -30.75 to +33.75; its greatest seen height 9.64 mm, median 5.89
+   the lower strip seen in 74 columns, x -16.75 to +20.75; width share 0.569; greatest 2.18 mm at x +17.75 = share 0.226; median 1.34 mm = share 0.227
+   seen columns stopped at their top by the window (the upper tips or the rim) and not by the lower row's own tops: 0 of 74
+     d 0.00: strip 74 columns, width share 0.569 (in), greatest 2.18 mm = share 0.226 (OUT), median share 0.227; least room between the lower tops and the upper tips 9.65 mm
+7:52:11 AM before roughrows.py on the made rough (the least room; no draw): root 779 MB, /dev/shm 2603 MB, load 0.32, memory 5436 MB
+roughrows.py, the made rough:
+   == level (+0.0 degrees over the level): columns 180 of 0.50 mm; the upper row seen in 130, x -30.75 to +33.75; its greatest seen height 9.93 mm, median 6.00
+   the lower strip seen in 86 columns, x -17.75 to +24.75; width share 0.662; greatest 2.64 mm at x +17.75 = share 0.266; median 1.59 mm = share 0.264
+   seen columns stopped at their top by the window (the upper tips or the rim) and not by the lower row's own tops: 0 of 86
+     d 0.00: strip 86 columns, width share 0.662 (in), greatest 2.64 mm = share 0.266 (in), median share 0.264; least room between the lower tops and the upper tips 9.08 mm
+   == seat (+0.44 degrees over the level): columns 180 of 0.50 mm; the upper row seen in 135, x -30.75 to +36.25; its greatest seen height 10.58 mm, median 5.93
+   the lower strip seen in 88 columns, x -17.75 to +25.75; width share 0.652; greatest 2.81 mm at x +17.75 = share 0.266; median 1.73 mm = share 0.293
+   seen columns stopped at their top by the window (the upper tips or the rim) and not by the lower row's own tops: 0 of 88
+     d 0.00: strip 88 columns, width share 0.652 (in), greatest 2.81 mm = share 0.266 (in), median share 0.293; least room between the lower tops and the upper tips 9.02 mm
+7:52:12 AM before glbsame.py, today's rough against the make: root 779 MB, /dev/shm 2603 MB, load 0.32, memory 5443 MB
+glbsame.py:
+   a /dev/shm/mi/b6255/today/sal-head.rough.glb (3357828 B of buffer), b /dev/shm/mi/b6255/made/sal-head.rough.glb (3357828 B)
+   accessors 95 and 95; meshes 5 and 5; the json less its accessors' min and max the same: True
+   accessor 94 (mesh 3 prim 0 shape sal_laughLowerRow POSITION): differs; rows 206 of 6525; by part {2: 154, 4: 52}; x +0.0000 to +0.0000, y +0.6257 to +0.6257, z -0.0492 to -0.0492 mm
+   accessors that differ: 1
+   --stiff sal_laughLowerRow: part 2 holds 154 points; the greatest change of a distance between two of them, a to b, at weight 1: 0.00000 mm; against the rest place: a 1.8396 mm, b 1.8396 mm
+(M6) the film file: today's 5451236 B, sha256 a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351; beside the make 5451236 B, sha256 a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351; the same bytes: yes
+7:52:12 AM the end of stage read: root 779 MB, /dev/shm 2603 MB
+exit 0

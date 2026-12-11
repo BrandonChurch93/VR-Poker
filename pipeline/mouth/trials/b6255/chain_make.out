@@ -1,0 +1,12 @@
+7:52:02 AM before the ONE make: root 779 MB, /dev/shm 2620 MB, load 0.00, memory 5448 MB
+today's rough: 3397200 B, sha256 b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54 (asked b59581fc...); today's film: 5451236 B, sha256 a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351 (asked a461f884fc73ff3e...)
+in: /dev/shm/mi/b6255/today/sal-head.rough.glb: 3397200 B, sha256 b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54; json 39344 B, bin 3357828 B
+the more for every row with a step in sal_laughLowerRow: x 0, y +0.6257 mm, z -0.0492 mm (axis 35.0 to 39.0 mm behind the front, 9.0 degrees)
+mesh 3 primitive 0: accessor 94 (sparse, 206 rows named, 6525 points): rows with a step 206, moved 206; by part {"2": 154, "4": 52}
+   the step written, less the step before, mm: y +0.62574 to +0.62574, z -0.04925 to -0.04925, x +0.00000 to +0.00000
+   min, max before [[0.0, -0.0021864373702555895, -0.0003312047338113189], [0.0, 0.006969790440052748, 0.003269751323387027]]; after [[0.0, -0.001560699543915689, -0.0003804513835348189], [0.0, 0.00759552838280797, 0.003220504615455866]]
+json written in the form it had: 39344 B before, 39344 B after; bin bytes that differ 1292 of 3357828; accessors changed 1; rows moved 206
+out: /dev/shm/mi/b6255/made/sal-head.rough.glb: 3397200 B, sha256 11352250144f610e124edf80d7d467fa0c7c9a3961e04367e500fef89bc7a5b3
+the make: 3397200 B, sha256 11352250144f610e124edf80d7d467fa0c7c9a3961e04367e500fef89bc7a5b3, git blob 23743603; in shared memory alone
+7:52:03 AM the end of stage make: root 779 MB, /dev/shm 2603 MB
+exit 0
