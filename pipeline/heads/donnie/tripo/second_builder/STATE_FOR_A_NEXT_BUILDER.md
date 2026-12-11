@@ -1158,3 +1158,13 @@ State at 12:29 PM MT, Dec 9:
   holds no number); the 8 older sheet pngs in the sheets branch's tip.
 - The print of px_of_a_tmp_copy_of_f3_in_pushed_pictures.py is in as text (…print_of_dec_11.txt): block counts, no px.
 - READ YOUR OWN EARLIER PAGES BEFORE A FORECAST. A count is not a file. A read on a scratch film calls nothing MET.
+
+## 5:16 AM MT, Dec 11: a sheet tool whose left picture is a recipe stands (3d59ebb5b); use it for any next sheet
+
+- sheet_rows_by_an_even_lot_left_picture_as_a_recipe.py: a row's left is {"picture": NAME, "box": [..], "says": ".."}; the
+  picture is never opened or drawn; --recipe writes the text for the clerk's mail. It stops if a left holds a file or if a
+  cell lies under references/approved or /tmp/ap. Words and the test (job 1240, four forecasts held):
+  SHEET_TOOL_LEFT_PICTURE_AS_A_RECIPE_WORDS_AND_TEST.md.
+- This takes the place of the line above "The sheet tools here still paste /tmp/ap/F3.png at left": the OLDER tools still
+  do; they are not changed (they stand behind sheets already out). Do not make a sheet for the clerk with them.
+- No sheet is made, asked for or sent by this. A sheet goes only by the lead's word; its key to the lead alone.
