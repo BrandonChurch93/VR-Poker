@@ -19,7 +19,7 @@ for k in ('teethEndsShade.film.left', 'teethEndsShade.film.right', 'upperRow.edg
 print("(b) THE PAINT THE FILES HOLD on the upper teeth's points (COLOR_0, Lum 0.2126, 0.7152, 0.0722), at rest, by the points' place across the row:")
 P = {}
 for lab, glb, *_ in FILES:
-    g, bb = glbio.read(glb); D = glbio.read_draw(g, bb, 'teeth_upper'); pos = D['attrs']['POSITION'].reshape(-1, 3); col = D['attrs']['COLOR_0'].reshape(len(pos), -1)[:, :3]
+    g, bb = glbio.load(glb); D = glbio.read_draw(g, bb, 'teeth_upper'); pos = D['attrs']['POSITION'].reshape(-1, 3); col = D['attrs']['COLOR_0'].reshape(len(pos), -1)[:, :3]
     L = col @ np.array([0.2126, 0.7152, 0.0722]); ax = int(np.argmax(pos.max(0) - pos.min(0))); x = pos[:, ax]; lo, hi = x.min(), x.max(); t = (x - lo) / (hi - lo)
     P[lab] = (pos, L)
     low, mid, high = L[t < 1 / 6].mean(), L[(t >= 1 / 3) & (t <= 2 / 3)].mean(), L[t > 5 / 6].mean()
