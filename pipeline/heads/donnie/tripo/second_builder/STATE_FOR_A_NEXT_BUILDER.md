@@ -1576,3 +1576,20 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   limits written on the long paper: for three kinds it took
   another text for the note. Do not change it; write a new file.
 - Next mail due 12:55 PM. Nothing built, turned or run.
+
+## 12:40 PM MT, Dec 11: the one page's owner table is added by tools
+
+- Two adders, committed before their runs: whose_by_the_notes_
+  sums.py (fb86fe4da) and whose_by_the_notes_by_group.py
+  (b1a7962c4); records in b6356/. The classes and the groups stay
+  my reading by hand; the tools add and stop on a row with no kind
+  or two, or on groups that do not add to the page's seven sums.
+- As it stands: named 44; cannot say 16; "may not be the head's"
+  4; "the head's skin" 3; no owner of a mend 102. The 12:30 PM
+  mail said 42, 2 and 105 with 7 not read; the next mail sets it.
+- Also on the page since the mail: 3 red rows carry "red by name
+  on software drawing" in their title (d44a1255c); the first
+  builder's record on the light's mouth ellipsoid (older files);
+  the second mouth's rows 7 and 8 are not of the 169.
+- Do not change a tool behind these numbers; write a new file.
+- Next mail due 12:55 PM. Nothing built, turned, repainted or run.
