@@ -75,3 +75,11 @@ PUT RIGHT, 6:01:56 AM MT Dec 11 (clock read), after c103.
  MEASURED (python3 /tmp/l99/c103mean.py, words pushed first; out b6172/c103mean.out): the mean Lum as lit over the outline's px by
  the page's weights is 168.34 at 127 and 171.07 at 194 (check: 0.660 of white against the log's own 0.66). Forecast 1.5 to 4 over: held.
  Row 7's own number at 194: UNKNOWN (it reads by the readers' weights, which the print does not hold).
+
+ADDED 6:02:45 AM MT Dec 11 (clock read): rows 7 and 8 as c103's log printed them at the test's cut of 127 (grep on /tmp/l99/page_c103.film.log).
+ Row 7 (bar at line 839): the upper teeth 170 (readers' weights) over 2,379 px, the lip's top band 160.7 (x 181 to 215, y 160 to 167 of
+ the box): 1.058 against the copy's 0.986 within 0.05: off by 0.072, fails. No bar: by the page's weights 1.1 against 1.017.
+ Row 8 (bar at line 847): the band 160.7 over the lip's box 151: 1.064 against the copy's 1.18 within 0.05: off by 0.116, fails.
+ A second check of c103mean: the log's own "168.3 by the page's weights" against my 168.34 from the columns.
+ By direction only, no number: row 7 stands over the copy's already; a higher teeth mean at 194 moves it away from the copy's, not toward.
+ Row 7's number at 194 stays UNKNOWN. Row 8 reads no px of the outline's light; what a cut of 194 does to the opening's W: UNKNOWN.
