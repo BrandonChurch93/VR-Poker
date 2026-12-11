@@ -1,0 +1,38 @@
+B6141 (2): WHICH TESTS, AND WHICH SCRIPTS THAT TESTS START, READ AN OLD COMMIT BY GIT (written after my clock read of 3:24:28 AM MT, Dec 11)
+By files alone on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (my whole tree, git status 0 lines). No run, no fetch, nothing laid. All MEASURED by file read unless marked.
+
+HOW IT WAS READ (b6141_reach.py.txt, its print b6141_reach.out.txt):
+ - 3,245 tracked code files (.ts .mjs .js .py .sh .cjs; kit/notes left out), 862 of them under tests/. From every file under tests/ I followed each code file it names (by path, by import, or by base name alone, taken wide) five levels deep: 1,532 files reached, tests in. 30 of them my sparse tree does not hold (pipeline/look/bench); those were read by git in memory.
+ - In the 1,532 I looked for a line with a git call that reads history: show, cat-file, log, rev-list, ls-tree, merge-base, archive, worktree, diff, describe, clone, fetch, blame, checkout, and rev-parse of anything but HEAD. 16 files hold such a line. I then read each of the 16 and the tests that name it, to see whether a test starts that line.
+ - Beside it: 481 tracked code files hold a git call of any kind; 54 of them are reached from tests; the 38 beyond the 16 call only status, rev-parse HEAD, hash-object, check-ignore, ls-files or grep, which read no old commit. 22 more reached files hold a history word as a quoted argument ("show"): all 22 are the game's own word, none a git call.
+
+A. TEST FILES WHOSE ROWS READ AN OLD COMMIT BY GIT: 2, the two already named. No third was found.
+ 1. tests/head.sal-b3004-forehead-unchanged.test.ts (group unit, 1 row). Its own python, line 23: git -C ROOT show 73f2fef20:public/assets/men/sal-head.<tier>.glb, film and rough. Where the commit is missing the row fails ("invalid object name"). 73f2fef2006f57ebd085043ffa7f18bd75cc133a is an ancestor of the tip.
+ 2. tests/pipeline.mouth.bytes.test.ts (group unit, 4 rows). Line 52: git show <readAt>:public/assets/men/<man>-head.<tier>.glb, from pipeline/mouth/built/bytes.json:
+      donnie, readAt 9deed3b5ff9b4e0439e72243670eefe3c22e4953, no whereMissing mark: where the commit is missing his 2 rows FAIL ("not in this clone ... the row cannot tell and does not pass", line 59).
+      sal, readAt 7396dda57a3dfc869c8a2149048277dad556570c, whereMissing "skip": where the commit is missing his 2 rows print the commit to fetch and are SKIPPED (lines 54 to 57).
+    Both commits are on my clone and are ancestors of the tip. On my machine: donnie 2 passed, sal 2 failed on value (named rows).
+
+B. SCRIPTS REACHED FROM TESTS THAT HOLD SUCH A LINE, AND NO TEST STARTS THAT LINE BY MY READING: 14 files.
+  pipeline/sound/marknumbers.mjs (git show <before>:..., lines 29, 201, 208): only when run as the main script with --before; tests/sound.marknumbers imports its functions; the two other tests name it in a comment.
+  pipeline/sound/restbuyer.mjs (diff HEAD, fetch origin main, merge-base, lines 229 to 247; rev-parse origin/<branch>, line 60): only when not --dry-dir. tests/sound.restloop runs it with --dry-dir, and once without, which ends at line 36 ("SOUND_CREDENTIAL is not set", exit 1) before line 60. tests/sound.rest reads its text.
+  src/sound/testing/dealtable.mjs (git log -1 --format=%h %p, line 213): only as the main script with --keep; the two tests import its functions.
+  tools/gate.mjs (rev-parse origin/main, rev-list origin/main..HEAD, merge-base, diff <c> HEAD; lines 128, 129, 286 to 289): inside the gate's own run, begun only as the main script (lines 386, 387); tests/tools.gate imports four helpers and starts no process.
+  pipeline/mouth/build.sh (git show <from>:..., line 17) and pipeline/blender/look/trials/letters/build.sh (git diff of the working tree, git show HEAD:...): named in the comments of tests/pipeline.mouth.bytes only; the test does the read itself (A.2).
+  pipeline/blender/look/fetch_templates.sh (clone and checkout of another repo), by way of pipeline/blender/sal/make_body.sh: named in comments of tests/blender.sal and tests/scene.sal.played; neither starts a process.
+  pipeline/look/bench/shop_tools/capnights.ts: rev-parse HEAD only (my search took it for the word "changes"); no old commit.
+  pipeline/sound/hisssteady.mjs, src/scenes/men/headtable.tool.ts, tests/join.oneglass.walk.ts: the line is a comment.
+  tests/shop.notes/guards.py, lay-trial2.py, lay2.py (git checkout of four files; git log -1): notes scripts; no .ts file under tests/ names them.
+
+C. THE THIRD READER'S EARLIER WHOLES ON THE SHALLOW CLONE: WAS A ROW OF LIST A IN IT, AND WHAT DID IT READ
+ By vite.config.ts on this hash: BROWSER_TESTS 83 files, NIGHT_TESTS 30 files, the group unit 728 files (841 by its include, less the two lists). Both files of list A are in neither list: they are in the group unit alone.
+  - His browser wholes on this hash (first, 83 files; second; third; the fourth, a part of 2 files): NO row of list A in them. Nothing of the list was read there.
+  - tests/engine.headset read alone (browser): no row of list A.
+  - The nights, 30 files each alone (1:07:53 to 2:13:09 AM): no row of list A.
+  - tests/tools.media read alone in the group unit (12:44:54 to 12:45:34 AM): not a file of list A.
+  - The unit group, each file alone, on the shallow clone from 2:13:09 AM to his stop at 2:53:20 AM (191 files ended, STATED): ONE file of list A was in it, tests/head.sal-b3004-forehead-unchanged (place 181 of 728 by name): its 1 row read no forehead and fell on the missing commit; green on his whole clone at 2:54:20 AM (STATED).
+    tests/pipeline.mouth.bytes is place 312 of 728 by name. His order runs by name as far as his lines show (the forehead file at place 181 fell at 2:52:48 AM, tests/head.sal-b4038-laugh-lower-row at place 185 at 2:52:54 AM; tests/men.emptyhold, place 238, was in hand at 3:08 AM with 235 ended). So it was NOT among the 191 read on the shallow clone: an inference of mine from his lines, not a reading; he has not yet stated a reading of it.
+  - On a shallow clone that file would have read: donnie's 2 rows FAILED (off the named list), sal's 2 rows SKIPPED (which would hide the 2 named reds). On his clone as it is now (whole in commits, made with --filter=blob:none by his word) the four blobs are not on his disk until git fetches each on demand; what the rows read there is UNKNOWN until he reads them.
+  - His wholes on earlier hashes (3d532969 and before): whether those clones were shallow is UNKNOWN to me; the same holds by files: no row of list A is in the browser list or the nights list.
+
+WHAT THIS READ DOES NOT COVER: a git call put together over several lines or under another name than "git" in a file I did not open by hand; a process started by a process more than five files deep; python or node started with code read from a file at run time. No row was run for this.

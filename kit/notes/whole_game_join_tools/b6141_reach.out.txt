@@ -1,0 +1,49 @@
+tracked code files (.ts .mjs .js .py .sh .cjs, kit/notes left out): 3245; under tests/: 862; new files by level 1 to 5: [503, 111, 36, 8, 12]; reached in all, tests in: 1532; read by git because my sparse tree does not hold them: 30
+files reached that hold such a line: 16
+== pipeline/blender/look/fetch_templates.sh | chain tests/blender.sal.test.ts -> pipeline/blender/sal/make_body.sh -> pipeline/blender/look/fetch_templates.sh
+   20 [clone] git clone --quiet "$repo" "$dest/$folder"
+   22 [checkout] git -C "$dest/$folder" checkout --quiet "$commit"
+== pipeline/blender/look/trials/letters/build.sh | chain tests/pipeline.mouth.bytes.test.ts -> pipeline/blender/look/trials/letters/build.sh
+   13 [diff] git diff --quiet -- pipeline/blender/look/build_head.py pipeline/blender/look/sculpt.py || { echo "build_head.py or sculpt.py has changes: commit or stash them first"; exit 1; }
+   18 [show] git show HEAD:pipeline/blender/sal/sal.json > $W/pipeline/blender/sal/sal.json
+== pipeline/look/bench/shop_tools/capnights.ts | chain tests/shop.guard.test.ts -> pipeline/look/bench/shop_tools/capnights.ts
+   71 [rev-parse] const commit = git("rev-parse", "HEAD") + (changes.length > 0 ? `+${changes.length} changes` : "");
+== pipeline/mouth/build.sh | chain tests/pipeline.mouth.bytes.test.ts -> pipeline/mouth/build.sh
+   17 [show] git -C "$root" show "$from:$dir/$man-head.$tier.glb" > "$tmp/$man-head.$tier.glb"
+== pipeline/sound/hisssteady.mjs | chain tests/sound.hisssteady.test.ts -> pipeline/sound/hisssteady.mjs
+   6 [show] //   git show origin/main:public/audio/opus/sfx/tape.hiss.ogg > out/work/sound/old.ogg   (an older loop to hold beside it)
+== pipeline/sound/marknumbers.mjs | chain tests/livesound.listread.test.ts -> pipeline/sound/marknumbers.mjs
+   29 [show] const was = isMain ? git("show", `${before}:public/audio/manifest.json`) : null;
+   201 [show] const nightBefore = pinnedNight(git("show", `${before}:${LIST_TEST}`).stdout);
+   208 [show] const silentBefore = pinnedSilentNight(git("show", `${before}:${LIST_TEST}`).stdout);
+== pipeline/sound/restbuyer.mjs | chain tests/sound.rest.test.ts -> pipeline/sound/restbuyer.mjs
+   60 [rev-parse] let unpushed = !dryDir && git("rev-parse", "HEAD").stdout.trim() !== git("rev-parse", `origin/${branch}`).stdout.trim() ? 1 : 0;
+   229 [diff] if (git("diff", "--quiet", "HEAD", "--", "public/audio/manifest.json").status !== 0) {
+   245 [fetch] const fetched = git("fetch", "-q", "origin", "main");
+   247 [merge-base] if (git("merge-base", "--is-ancestor", "origin/main", "HEAD").status !== 0) {
+== src/scenes/men/headtable.tool.ts | chain tests/men.headdrawn.test.ts -> src/scenes/men/headtable.tool.ts
+   21 [ls-tree] /** The file's blob as git names it (the same 40 letters `git ls-tree` prints for it). */
+== src/sound/testing/dealtable.mjs | chain tests/livesound.deal.test.ts -> src/sound/testing/dealtable.mjs
+   213 [log] const [head, ...parents] = git("log", "-1", "--format=%h %p").split(" ");
+== tests/head.sal-b3004-forehead-unchanged.test.ts | chain tests/head.sal-b3004-forehead-unchanged.test.ts
+   23 [show] raw73 = subprocess.check_output(['git', '-C', ROOT, 'show', f'73f2fef20:public/assets/men/sal-head.{tier}.glb'])
+== tests/join.oneglass.walk.ts | chain tests/join.oneglass.walk.ts
+   10 [log] // (`git log -1 --format=%H -- public/audio/manifest.json`).
+== tests/pipeline.mouth.bytes.test.ts | chain tests/pipeline.mouth.bytes.test.ts
+   52 [show] head = execFileSync("git", ["show", `${rec.readAt}:public/assets/men/${man}-head.${tier}.glb`], { maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "pipe"] });
+   55 [fetch] const note = `${man} ${tier}: SKIPPED, not told: ${man}'s head pair before the mouth is read at ${rec.readAt}, which is not in this clone; fetch it with: git fetch origin ${rec.readAt}`;
+   59 [fetch] throw new Error(`${man}'s head pair before the mouth is read at ${rec.readAt}, which is not in this clone (git fetch origin ${rec.readAt}); the row cannot tell and does not pass`);
+== tests/shop.notes/guards.py | chain tests/shop.notes/guards.py
+   3 [checkout] subprocess.run("git checkout src/shop/system.ts src/shop/buying.ts src/game/system.ts src/game/game.ts",shell=True,check=True,capture_output=True)
+== tests/shop.notes/lay-trial2.py | chain tests/shop.notes/lay-trial2.py
+   12 [log] m = git("log", "--format=%B", "-1", c).rstrip() + "\n"
+   15 [log] print(git("log", "--format=%h %s", "-1").strip()[:120])
+== tests/shop.notes/lay2.py | chain tests/shop.notes/lay2.py
+   17 [log] m = git("log", "--format=%B", "-1", c).rstrip() + "\n"
+   23 [log] print(git("log", "--format=%h %s", "-1").strip()[:120])
+== tools/gate.mjs | chain tests/tools.gate.test.ts -> tools/gate.mjs
+   128 [rev-parse] const remote = git("rev-parse", "--short", "origin/main");
+   129 [rev-list] const ahead = git("rev-list", "--count", "origin/main..HEAD");
+   286 [rev-parse] const full = spawnSync("git", ["rev-parse", "--verify", "--quiet", `${c}^{commit}`], { cwd: root, encoding: "utf8" });
+   288 [merge-base] if (spawnSync("git", ["merge-base", "--is-ancestor", c, "HEAD"], { cwd: root }).status !== 0) return { ok: false, why: "neither HEAD nor an ancestor of HEAD" };
+   289 [diff] const same = spawnSync("git", ["diff", "--quiet", c, "HEAD", "--", "src", "public", "index.html"], { cwd: root }).status === 0;

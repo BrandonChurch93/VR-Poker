@@ -1,0 +1,53 @@
+# B6141 (2): by files alone, no run. Which code files do the files under tests/ name (by path, by import, or by
+# base name), and which of those hold a git call that reads history (an old commit, or the line of commits)?
+# Followed five levels deep. A file my sparse tree does not hold is read by `git show HEAD:<path>` in memory.
+import subprocess,os,re,collections,json
+allf=[f for f in subprocess.run(['git','ls-files'],capture_output=True,text=True).stdout.split('\n') if f and re.search(r'\.(ts|mjs|js|py|sh|cjs)$',f) and not f.startswith('kit/notes')]
+tests=[f for f in allf if f.startswith('tests/')]
+tok=re.compile(r'[\w./-]+\.(?:py|mjs|js|sh|ts|cjs)\b')
+imp=re.compile(r'''(?:from|import)\s*\(?\s*['"]([^'"]+)['"]''')
+aset=set(allf); bybase=collections.defaultdict(list)
+for f in allf: bybase[os.path.basename(f)].append(f)
+bygit=[]; cache={}
+def rd(f):
+    if f in cache: return cache[f]
+    try: s=open(f,errors='replace').read()
+    except Exception:
+        s=subprocess.run(['git','show','HEAD:'+f],capture_output=True).stdout.decode(errors='replace'); bygit.append(f)
+    cache[f]=s; return s
+def refs(f):
+    s=rd(f); out=set(); d=os.path.dirname(f)
+    for t in tok.findall(s):
+        t2=t.lstrip('./'); b=os.path.basename(t)
+        for c in bybase.get(b,[]):
+            if c==f: continue
+            if '/' in t2:
+                if c.endswith(t2) or os.path.normpath(os.path.join(d,t))==c: out.add(c)
+            else: out.add(c)          # base name only: taken in, wide
+    for sp in imp.findall(s):
+        if not sp.startswith('.'): continue
+        p=os.path.normpath(os.path.join(d,sp))
+        for c in (p,p+'.ts',p+'.mjs',p+'.js',p+'/index.ts'):
+            if c in aset: out.add(c)
+    return out
+seen={t:(t,) for t in tests}; front=list(tests); lv=[]
+for lvl in range(1,6):
+    nxt=[]
+    for f in front:
+        for r in refs(f):
+            if r in seen: continue
+            seen[r]=seen[f]+(r,); nxt.append(r)
+    lv.append(len(nxt)); front=nxt
+print('tracked code files (.ts .mjs .js .py .sh .cjs, kit/notes left out): %d; under tests/: %d; new files by level 1 to 5: %s; reached in all, tests in: %d; read by git because my sparse tree does not hold them: %d'%(len(allf),len(tests),lv,len(seen),len(set(bygit))))
+pat=re.compile(r'''\bgit\b.{0,90}?(?<![\w.-])(show|cat-file|log|rev-list|ls-tree|merge-base|archive|worktree|diff|diff-tree|describe|clone|fetch|blame|checkout|shortlog|reflog|name-rev|for-each-ref|bisect|rev-parse)(?![\w-])''')
+files=collections.OrderedDict()
+for f in sorted(seen):
+    for i,ln in enumerate(rd(f).split('\n'),1):
+        m=pat.search(ln)
+        if m and not (m.group(1)=='rev-parse' and not re.search(r'rev-parse.{0,40}(\^|~|origin|main|verify|\$\{|is-shallow)',ln)):
+            files.setdefault(f,[]).append((i,m.group(1),ln.strip()[:230]))
+print('files reached that hold such a line: %d'%len(files))
+for f,ls in files.items():
+    print('== %s | chain %s'%(f,' -> '.join(seen[f][:5])))
+    for i,k,ln in ls[:10]: print('   %d [%s] %s'%(i,k,ln))
+json.dump({'seen':{k:list(v) for k,v in seen.items()},'files':files},open('/dev/shm/reach.json','w'))

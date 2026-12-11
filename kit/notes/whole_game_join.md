@@ -6587,3 +6587,7 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - (1) Ruled by the lead: the one red on the third reader's shallow clone (tests/head.sal-b3004-forehead-unchanged) does not count against the tip; written beside the tip by name as a fault of the read's setup. Count unchanged: 33 against 36.
 - (2) In hand, by files alone, no run: the scripts that tests start which read an old commit by git, beside the two test files; then, for each of the reader's earlier wholes on the shallow clone, whether a row of that list was in it and what it read. Disk forecast: 0 MB (files read in place; the 183 code files of pipeline/look/bench that my sparse tree does not hold are read by git in memory).
 - The tip is held at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; nothing laid.
+
+### B6141 (2) read (clock read 3:24:28 AM MT, Dec 11; disk 1,168 MB free)
+- MEASURED by files alone: 1,532 of 3,245 tracked code files are reached from tests/; 16 hold a git line that reads history; in 2 of them a test row runs it (tests/head.sal-b3004-forehead-unchanged, tests/pipeline.mouth.bytes); in the other 14 no test starts that line (main-only, --keep, not --dry-dir, comments, notes scripts). Both test files are in the group unit; neither is in the browser list (83) or the nights list (30).
+- Print: kit/notes/whole_game_join_tools/old_commit_reads_b6141.0743e0b4.print.txt. Tip held, nothing laid.
