@@ -40,7 +40,7 @@ the tracked source fed a MADE hand. What a tracked hand in a headset does stays 
 - (TF2) AN OPEN SMALL HAND TAKES THE CARD for 1 tick: (L1)(G1), 3 of 4 runs. Its open pinch stands at 0.15 with no
   noise (thumb to index 58 mm against the 66 mm that reads 0) and rose to 0.87 at its most (the bar to take: 0.7).
 - (TF3) THE FIST AT THE GLASS: taken 17 ticks after the shut in 1 of 16 runs ((L2), bar 12; the 16 takes came on
-  ticks 0 to 17, seven of them after tick 0), and dropped for 2 ticks in 1 of 16 ((L1)). The shut fist's curl fell
+  ticks 0 to 17, nine of them after tick 0), and dropped for 2 ticks in 1 of 16 ((L1)). The shut fist's curl fell
   to 0.33 to 0.41 at its least (bar to let go 0.45), its pinch to 0.06 to 0.27.
 There is no hold-over in what was seen: one tick's reading under a bar lets go, one tick's over it takes.
 Whether that is a fault a player meets rests on how much of a headset's error is new each tick: UNKNOWN.
