@@ -3062,6 +3062,26 @@ the hands have not stepped between the shop's word and that reading. That it wou
 read above, not a measure: nothing of the hands was changed to try it. Whether the row's bar is restated for the
 launch's own step is the lead's to rule.
 
+**The hands' answer (Dec 10, 2026; mailed by the hands' builder at 10:17 PM MT, passed on by the lead in B6048 (3)
+at 10:36 PM MT; written here at 10:40 PM MT; STATED, as the lead passed it, I have not seen the hands' own mail).** He
+would take it by one new call on the hands' own port in src/hands/table-port.ts, not straight from the world. Five
+red rows come first on his side. The field is the engine's owner's and the shop's to add.
+
+**The field and its file.** The field is `usedUp`, on `ShopSlice` in src/core/world.ts: optional, a list of the
+ids of the things this step's `gone` takes even from a hand, beside `gone` and filled in `emptyWorld` as `gone`
+is. Today src/shop/engine.ts sets it on world.shop past the type and src/scenes/table/bought.ts reads it by a
+type of its own (MEASURED: `git grep -n usedUp ee40bab0 -- src`).
+
+**Whose that file is.** By parts/PARTS.json: UNKNOWN. MEASURED (a count over the files of its 1,838 rows): no row
+names a file under src/core/, and none names src/hands/table-port.ts. What the tree says beside it (MEASURED by
+reading): the comment over the type in src/core/world.ts is "world.shop, owned by src/shop (Phase 6)";
+src/core/CONTRACT.md says of a field a slice lacks "Add it to your slice's type in `world.ts` in your own branch
+(additive only, filled in `emptyWorld`) and say so in your report. Never add to another owner's slice." and of
+the types and itself "Change either only through the lead."
+
+**Nothing of it is built.** No line of src/core/world.ts, of the hands or of the shop is changed for it until the
+lead rules (B6048 (3)); the hands builds nothing of it either. The seam's row stays red by name at 2 of 180.
+
 ## 63. The first row seen failing, and the same fault by a second way: the flight comes down through the table (9:25 PM MT)
 
 **The row of section 61, seen failing (MEASURED).** tests/shop.rocketlow.test.ts at 436258fb on
