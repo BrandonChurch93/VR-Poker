@@ -1,0 +1,138 @@
+ADDENDUM AI TO THE NOT MET FILE -- written 8:49:05 PM MT by normal_seat_addendum.sh. The read normal_seat, SEAT view (the view
+that decides, B5066), both tiers: addendum AH's read made on the 28 columns of the seat view of the placed pair (85a2bb58). A read by
+files alone: no make, no draw, no build, no test. NO BAR IS MOVED AND NO ROW IS CALLED MET. No file of any tree is changed. No word is
+said on how a still reads to the eye. Numbers are MEASURED by the runs below; what a line of the export says is STATED by that file.
+
+PART 1. THE LINES IN WORDS, each number checked by this script to stand in the outputs below:
+1. S1 ON BOTH TIERS (the words' test, written before any number of the normal at this view; I was NOT blind to k there and the words
+   say so): the normal's y by the middle at row -1 is -0.468 (rough) and -0.460 (film) against 0.145 and 0.193 over rows -14 to -5:
+   lower by 0.613 and 0.653, 0.15 or more; hfDownCap at row -1 is 0.724 and 0.739, under 0.95. BY THE FILES' NUMBERS, AT THE SEAT VIEW
+   TOO, THE HEAD'S OWN FORM TURNS DOWNWARD IN THE ROW JUST OVER THE LINE. On the line's own row the normal's y is -0.668 and -0.695.
+2. SET SIDE BY SIDE, WITHOUT A TEST OF ITS OWN: hfDownCap's row middle at rows -1 and -2 is 0.724 and 0.903 (rough), 0.739 and 0.968
+   (film); k / k_s in the same rows is 0.724 and 0.919 (rough), 0.675 and 0.904 (film). That the two stand close there is MEASURED; that
+   the one gives the other is NOT shown (the lamps' own shade falls with the same normal and is not run): UNKNOWN.
+3. The rank correlation of the normal's y with k / k_s over rows -14 to -1, printed without a test: 0.622 (rough), 0.912 (film).
+4. FOR B6014 (3) AT THE VIEW THAT DECIDES, in one line: the fall of the light's share in the row just over the line goes with the form of
+   the lip in the placed pair's own files; k is read on px taken back through the colour step and the curve, so the fall stands before
+   those two steps. Which written term of the light gives how much of it: UNKNOWN.
+5. NOT READ: whether the form at the lip is as it should be. No approved picture is opened for it and no bar is offered. I mend nothing
+   and name nothing to an owner; the lead rules whose it is.
+
+PART 2. THE WORDS, whole: normal_seat_words.txt (30 lines, 2853 B; one form; pushed before its tool existed). One thing in
+them said plainly here: their line on seat film ('I have seen its rows on my screen now') was written in the same command that printed
+those rows; I read them on my screen after that command and before any number of the normal was made.
+normal_seat_words.txt -- the words of the read normal_seat, written before its tool exists and before any number of the normal at the seat
+view is read. By /root/vince_head_second. The same read as normal_terms (addendum AH; its words stand and are not reworded), made at the SEAT
+view, which decides (B5066: seat1 at 1280 x 720): the placed pair's two glb files (85a2bb58; read, not changed), the kept pose files of the
+stills, the export's src/world/lights.ts (text), my band_dark outputs at the seat view. No make, no draw, no build, no test. NO BAR; no row
+is judged by it; nothing is mended.
+
+SAID FIRST: I AM NOT BLIND TO k AT THE SEAT VIEW. I have read band_dark's rows there (seat rough: k / k_s 0.724 at row -1, 0.919 at row -2,
+between 0.968 and 1.224 in rows -14 to -3; seat film is in the same file of mine and I have seen its rows on my screen now). I am blind to
+the normal at the seat view: no number of it is read. So the test below is written on the normal and the fill's term alone, not on a rank
+correlation with k (k's rows are not in one order above row -2; a rank test written now, after reading them, would be a test fitted to
+numbers I have seen). The rank correlation is printed without a test.
+
+WHAT IT TAKES IN: as normal_terms, through the same PREP at the seat view (seat_kinds_read.py's joining of samples to the 28 columns x
+624..651, rows from 14 px over each column's own line px to 13 px under it).
+
+WHAT IT GIVES OUT:
+(0) as normal_terms (0), without the export's lines 141 to 156 (they are whole in addendum AH); the tool checks the same lines by assert.
+(1) by row from 14 px over the line to 13 px under it, the middle over the 28 columns of: N's y; the y of my own normal from the posed world
+    triangles; dot(N, toFelt); hfFelt; hfDownCap; F = hfFelt * hfDownCap; k / k_s from band_dark where it holds the row.
+(2) N's y at row -1 and at row -2; its middle over rows -14 to -5; the difference (the upper rows less row -1); hfDownCap at rows -1 and -2;
+    k / k_s at rows -1 and -2; the rank correlation of N's y with k / k_s over rows -14 to -1 (no test).
+
+WHAT WOULD COUNT, written before any number of the normal at the seat view:
+S1: N's y by the middle at row -1 is lower than its middle over rows -14 to -5 by 0.15 or more AND hfDownCap's middle at row -1 is under
+    0.95. Then BY THE FILES' NUMBERS, AT THE SEAT VIEW TOO, THE HEAD'S OWN FORM TURNS DOWNWARD IN THE ROW JUST OVER THE LINE, the row where k
+    stands lowest over the line. Which written term gives how much of k's fall: UNKNOWN, as in addendum AH.
+S2: the difference is under 0.05. Then the normal's y does not fall toward the line at the seat view by the files' numbers: UNKNOWN what
+    gives k's fall there.
+S3: other, said with its numbers: UNKNOWN.
+The files are not mine; I name nothing to their owners; the lead rules whose it is.
+
+PART 3. THE LINES THAT SETTLE, by grep:
+normal_seat_read.py seat rough | the glb public/assets/men/vince-head.rough.glb | (0) the glb holds NORMAL: yes, 7439 normals, number kind float32 | shape targets: 68, of them holding NORMAL: 0 (their change of the normal is LEFT OUT) | the pose's world matrix, lengths of its three columns: 1.0000 1.0000 1.0000; its place -0.7730 1.3272 0.0815 | the pose /tmp/vh/joinrest/L_C_rough/restb.rough.json
+(2) seat rough: N's y by the middle at row -1: -0.468; at row -2: -0.282 | its middle over rows -14 to -5: 0.145 | the upper rows less row -1: 0.613 | hfDownCap's middle at row -1: 0.724; at row -2: 0.903 | k / k_s at row -1: 0.724; at row -2: 0.919 | the rank correlation of N's y with k / k_s over rows -14 to -1 (no test): 0.622
+N seat rough: S1: BY THE FILES' NUMBERS, AT THE SEAT VIEW TOO, THE HEAD'S OWN FORM TURNS DOWNWARD IN THE ROW JUST OVER THE LINE (N's y lower at row -1 by 0.613, 0.15 or more; hfDownCap there 0.724, under 0.95); which written term gives how much of k's fall: UNKNOWN
+normal_seat_read.py seat film | the glb public/assets/men/vince-head.film.glb | (0) the glb holds NORMAL: yes, 28273 normals, number kind float32 | shape targets: 68, of them holding NORMAL: 0 (their change of the normal is LEFT OUT) | the pose's world matrix, lengths of its three columns: 1.0000 1.0000 1.0000; its place -0.7730 1.3272 0.0815 | the pose /tmp/vh/joinrest/L_C_film/restb.film.json
+(2) seat film: N's y by the middle at row -1: -0.460; at row -2: -0.158 | its middle over rows -14 to -5: 0.193 | the upper rows less row -1: 0.653 | hfDownCap's middle at row -1: 0.739; at row -2: 0.968 | k / k_s at row -1: 0.675; at row -2: 0.904 | the rank correlation of N's y with k / k_s over rows -14 to -1 (no test): 0.912
+N seat film: S1: BY THE FILES' NUMBERS, AT THE SEAT VIEW TOO, THE HEAD'S OWN FORM TURNS DOWNWARD IN THE ROW JUST OVER THE LINE (N's y lower at row -1 by 0.653, 0.15 or more; hfDownCap there 0.739, under 0.95); which written term gives how much of k's fall: UNKNOWN
+
+PART 4. THE TWO OUTPUTS OF normal_seat_read.py, WHOLE, each with what its run wrote of disk, memory, exit and times (one run at a time,
+nothing beside it):
+##### nsr_seat_rough.out: 35 lines, 4261 B | before the run: root 1702 MB free;memory available 7095 MB; | exit 0 started 8:48:18 PM ended 8:48:20 PM; stderr 0 B
+page_steps_read.py seat rough: the still /tmp/vh/joinrest/L_C_rough/vince_rough_seat_rest.png | 28 columns x 624..651 | the line's px y1: least 364, middle 365, greatest 365 | 1 px is 2.100 thousandths at the lips | look.json: exposure 1.0, toneCurve aces, gain [1.13, 0.93, 0.93], lift [0, 0, 0], saturation 1 | sampler.ts: 9134 bytes, the 15 lines of its last pass each found once; the words bloom and glow in it: 0 | the earlier tool's lines from /tmp/vh/u1/seat_kinds_read.py | raster and pictures 1.5 s
+(a) THE PX TAKEN BACK, seat rough: px of the columns' rows 784 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 784 | of the whole px, linear numbers after both steps (x 255): Lum least 16.6, middle 44.2, greatest 91.2; the lit still's Lum there: least 60.6, middle 121.9, greatest 172.8
+normal_seat_read.py seat rough | the glb public/assets/men/vince-head.rough.glb | (0) the glb holds NORMAL: yes, 7439 normals, number kind float32 | shape targets: 68, of them holding NORMAL: 0 (their change of the normal is LEFT OUT) | the pose's world matrix, lengths of its three columns: 1.0000 1.0000 1.0000; its place -0.7730 1.3272 0.0815 | the pose /tmp/vh/joinrest/L_C_rough/restb.rough.json
+(1) BY ROW from each column's own line px, seat rough: row | N's y middle | the y of my own normal from the posed world triangles, middle | dot(N, toFelt) middle | hfFelt middle | hfDownCap middle | F = hfFelt * hfDownCap middle | k / k_s middle (band_dark; - where it holds no such row)
+    row  -14 |  -0.282 |  -0.051 |   0.170 | 0.800 | 0.879 | 0.580 | 0.985
+    row  -13 |   0.035 |   0.073 |   0.100 | 0.740 | 1.000 | 0.580 | 0.968
+    row  -12 |   0.128 |   0.145 |   0.108 | 0.747 | 1.000 | 0.655 | 1.052
+    row  -11 |   0.162 |   0.146 |   0.116 | 0.754 | 1.000 | 0.751 | 1.205
+    row  -10 |   0.176 |   0.146 |   0.158 | 0.791 | 1.000 | 0.791 | 1.224
+    row   -9 |   0.183 |   0.146 |   0.178 | 0.808 | 1.000 | 0.808 | 1.134
+    row   -8 |   0.178 |   0.115 |   0.187 | 0.815 | 1.000 | 0.815 | 1.119
+    row   -7 |   0.163 |   0.092 |   0.196 | 0.823 | 1.000 | 0.823 | 1.120
+    row   -6 |   0.126 |   0.048 |   0.206 | 0.831 | 1.000 | 0.831 | 1.151
+    row   -5 |   0.077 |   0.051 |   0.224 | 0.847 | 1.000 | 0.847 | 1.160
+    row   -4 |   0.017 |  -0.006 |   0.290 | 0.899 | 1.000 | 0.899 | 1.140
+    row   -3 |  -0.127 |  -0.070 |   0.396 | 0.964 | 0.992 | 0.928 | 1.079
+    row   -2 |  -0.282 |  -0.263 |   0.486 | 0.994 | 0.903 | 0.806 | 0.919
+    row   -1 |  -0.468 |  -0.536 |   0.549 | 1.000 | 0.724 | 0.665 | 0.724
+    row    0 |  -0.668 |  -0.705 |   0.592 | 0.999 | 0.596 | 0.581 | -
+    row    1 |   0.040 |   0.044 |   0.145 | 0.824 | 0.849 | 0.608 | -
+    row    2 |   0.117 |   0.111 |   0.370 | 0.948 | 1.000 | 0.926 | -
+    row    3 |  -0.009 |   0.076 |   0.434 | 0.983 | 1.000 | 0.980 | -
+    row    4 |  -0.142 |  -0.052 |   0.490 | 0.997 | 0.988 | 0.946 | -
+    row    5 |  -0.335 |  -0.357 |   0.551 | 1.000 | 0.852 | 0.786 | -
+    row    6 |  -0.562 |  -0.574 |   0.594 | 1.000 | 0.636 | 0.615 | -
+    row    7 |  -0.597 |  -0.543 |   0.624 | 1.000 | 0.613 | 0.598 | -
+    row    8 |  -0.586 |  -0.462 |   0.637 | 1.000 | 0.620 | 0.599 | -
+    row    9 |  -0.571 |  -0.479 |   0.637 | 1.000 | 0.630 | 0.623 | -
+    row   10 |  -0.536 |  -0.478 |   0.629 | 1.000 | 0.659 | 0.656 | -
+    row   11 |  -0.414 |  -0.397 |   0.589 | 1.000 | 0.776 | 0.754 | -
+    row   12 |  -0.243 |  -0.262 |   0.511 | 0.999 | 0.935 | 0.914 | -
+    row   13 |  -0.076 |  -0.176 |   0.449 | 0.988 | 0.999 | 0.980 | -
+(2) seat rough: N's y by the middle at row -1: -0.468; at row -2: -0.282 | its middle over rows -14 to -5: 0.145 | the upper rows less row -1: 0.613 | hfDownCap's middle at row -1: 0.724; at row -2: 0.903 | k / k_s at row -1: 0.724; at row -2: 0.919 | the rank correlation of N's y with k / k_s over rows -14 to -1 (no test): 0.622
+N seat rough: S1: BY THE FILES' NUMBERS, AT THE SEAT VIEW TOO, THE HEAD'S OWN FORM TURNS DOWNWARD IN THE ROW JUST OVER THE LINE (N's y lower at row -1 by 0.613, 0.15 or more; hfDownCap there 0.724, under 0.95); which written term gives how much of k's fall: UNKNOWN
+ended; 1.6 s; peak memory 288 MB
+
+##### nsr_seat_film.out: 35 lines, 4251 B | before the run: root 1702 MB free;memory available 7086 MB; | exit 0 started 8:48:28 PM ended 8:48:33 PM; stderr 0 B
+page_steps_read.py seat film: the still /tmp/vh/joinrest/L_C_film/vince_film_seat_rest.png | 28 columns x 624..651 | the line's px y1: least 364, middle 365, greatest 369 | 1 px is 2.108 thousandths at the lips | look.json: exposure 1.0, toneCurve aces, gain [1.13, 0.93, 0.93], lift [0, 0, 0], saturation 1 | sampler.ts: 9134 bytes, the 15 lines of its last pass each found once; the words bloom and glow in it: 0 | the earlier tool's lines from /tmp/vh/u1/seat_kinds_read.py | raster and pictures 3.9 s
+(a) THE PX TAKEN BACK, seat film: px of the columns' rows 784 | with a channel at 0 or 255 in the still: 0 | leaving 0..1 after the colour step is taken back: 0 | outside the curve's reach: 0 | taken back whole: 784 | of the whole px, linear numbers after both steps (x 255): Lum least 18.9, middle 41.9, greatest 86.1; the lit still's Lum there: least 67.4, middle 118.2, greatest 170.0
+normal_seat_read.py seat film | the glb public/assets/men/vince-head.film.glb | (0) the glb holds NORMAL: yes, 28273 normals, number kind float32 | shape targets: 68, of them holding NORMAL: 0 (their change of the normal is LEFT OUT) | the pose's world matrix, lengths of its three columns: 1.0000 1.0000 1.0000; its place -0.7730 1.3272 0.0815 | the pose /tmp/vh/joinrest/L_C_film/restb.film.json
+(1) BY ROW from each column's own line px, seat film: row | N's y middle | the y of my own normal from the posed world triangles, middle | dot(N, toFelt) middle | hfFelt middle | hfDownCap middle | F = hfFelt * hfDownCap middle | k / k_s middle (band_dark; - where it holds no such row)
+    row  -14 |   0.106 |   0.169 |   0.059 | 0.715 | 1.000 | 0.572 | 0.984
+    row  -13 |   0.168 |   0.193 |  -0.052 | 0.620 | 1.000 | 0.580 | 0.960
+    row  -12 |   0.191 |   0.194 |  -0.035 | 0.631 | 1.000 | 0.628 | 1.061
+    row  -11 |   0.211 |   0.197 |  -0.022 | 0.643 | 1.000 | 0.643 | 1.190
+    row  -10 |   0.211 |   0.181 |   0.016 | 0.674 | 1.000 | 0.674 | 1.193
+    row   -9 |   0.214 |   0.164 |   0.092 | 0.735 | 1.000 | 0.735 | 1.163
+    row   -8 |   0.194 |   0.138 |   0.179 | 0.807 | 1.000 | 0.807 | 1.134
+    row   -7 |   0.180 |   0.111 |   0.193 | 0.821 | 1.000 | 0.821 | 1.124
+    row   -6 |   0.190 |   0.114 |   0.167 | 0.798 | 1.000 | 0.798 | 1.120
+    row   -5 |   0.197 |   0.091 |   0.158 | 0.791 | 1.000 | 0.791 | 1.124
+    row   -4 |   0.162 |   0.068 |   0.160 | 0.793 | 1.000 | 0.793 | 1.091
+    row   -3 |   0.083 |   0.043 |   0.222 | 0.846 | 1.000 | 0.846 | 1.034
+    row   -2 |  -0.158 |  -0.265 |   0.343 | 0.936 | 0.968 | 0.842 | 0.904
+    row   -1 |  -0.460 |  -0.492 |   0.461 | 0.991 | 0.739 | 0.613 | 0.675
+    row    0 |  -0.695 |  -0.705 |   0.491 | 0.997 | 0.605 | 0.584 | -
+    row    1 |   0.112 |   0.184 |   0.183 | 0.791 | 0.857 | 0.592 | -
+    row    2 |   0.372 |   0.451 |   0.084 | 0.726 | 1.000 | 0.726 | -
+    row    3 |   0.062 |   0.134 |   0.317 | 0.916 | 0.999 | 0.907 | -
+    row    4 |  -0.289 |  -0.367 |   0.489 | 0.995 | 0.885 | 0.827 | -
+    row    5 |  -0.532 |  -0.548 |   0.551 | 1.000 | 0.664 | 0.632 | -
+    row    6 |  -0.647 |  -0.667 |   0.569 | 1.000 | 0.591 | 0.584 | -
+    row    7 |  -0.645 |  -0.560 |   0.584 | 1.000 | 0.591 | 0.583 | -
+    row    8 |  -0.592 |  -0.468 |   0.592 | 1.000 | 0.617 | 0.603 | -
+    row    9 |  -0.522 |  -0.399 |   0.591 | 1.000 | 0.670 | 0.634 | -
+    row   10 |  -0.436 |  -0.388 |   0.584 | 1.000 | 0.753 | 0.688 | -
+    row   11 |  -0.348 |  -0.372 |   0.562 | 1.000 | 0.844 | 0.796 | -
+    row   12 |  -0.235 |  -0.300 |   0.526 | 1.000 | 0.943 | 0.926 | -
+    row   13 |  -0.081 |  -0.115 |   0.463 | 0.991 | 0.998 | 0.989 | -
+(2) seat film: N's y by the middle at row -1: -0.460; at row -2: -0.158 | its middle over rows -14 to -5: 0.193 | the upper rows less row -1: 0.653 | hfDownCap's middle at row -1: 0.739; at row -2: 0.968 | k / k_s at row -1: 0.675; at row -2: 0.904 | the rank correlation of N's y with k / k_s over rows -14 to -1 (no test): 0.912
+N seat film: S1: BY THE FILES' NUMBERS, AT THE SEAT VIEW TOO, THE HEAD'S OWN FORM TURNS DOWNWARD IN THE ROW JUST OVER THE LINE (N's y lower at row -1 by 0.653, 0.15 or more; hfDownCap there 0.739, under 0.95); which written term gives how much of k's fall: UNKNOWN
+ended; 4.0 s; peak memory 397 MB
+
