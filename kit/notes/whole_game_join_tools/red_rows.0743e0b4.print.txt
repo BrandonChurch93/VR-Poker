@@ -155,3 +155,22 @@ MY UNIT WHOLE ON 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 AND THE CLIP ROW ALONE
  tests/tools.media alone, three readings (10:02:40, 10:03:07, 10:03:34 PM): 32 rows, 31 passed, 1 failed each; the clip row red each time on "Only 1.2 GB of disk is free; work.freeDiskGb asks for 5." The clip itself is NOT READ on this hash by me and cannot be on this machine.
  The six rows red by turns stay beside the count, cause UNKNOWN, none called MET; they hold any lay to main and review stop 3.
  Added after a clock read of 10:19:55 PM MT, STATED by the third reader (10:19:44 PM): A, a sixth reading on 0743e0b4, in his third whole (begun 9:18:33 PM): tests/engine.headset ended 10:19:40 PM, 8 rows, 8 passed, 394.4 s; row A passed 135.4 s (ended 10:15:33 PM), row B passed 123.7 s (ended 10:17:37 PM); no page error, no browser lost. His readings of the two rows on this hash: whole 1, alone x3, whole 2, whole 3, all green; on 3d532969: whole 1 green, whole 2 RED, alone x3 green. Cause of that fall UNKNOWN; not called MET. His third whole at 10:19 PM: 12 of 83 files ended, failed 9 = the named nine, values unchanged, none off the list.
+
+THE THIRD READER'S THIRD WHOLE ON 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (added after a clock read of 12:24:36 AM MT, Dec 11; every line STATED by the third reader in his END of 12:24:40 AM MT by his clock, written as he states it)
+ THE WHOLE (browser group, his third on this hash, tree 36aa81c505329e71c858dbc49d3a837008148d23): alone on his machine, 9:18:33 PM Dec 10 to 12:23:37 AM Dec 11, 11,102.80 s, one file at a time, same checkout and same build as his first two: 83 files (76 passed whole, 7 with failed rows), 347 rows, 323 passed, 9 failed, 15 expected failures (apart), 0 skipped. No file error, no hook timed out, no browser lost.
+ FAILED ROWS: nine, all on the named list, none off it, each the same value as in his first two wholes:
+  1 tests/page.b3635-reload.test.ts film reload row: 63.02 s against 5 (Sit 15.84 s);
+  2 tests/scene.sal.lid-rim.browser.test.ts: rough 189.5 > film 174.2 + 15;
+  3 tests/scene.sal.lower-lip-step.browser.test.ts: 12 vs 7.9;
+  4 tests/shop.flareglow.browser.test.ts (c): 0.604 vs 0.35;
+  5 tests/faces.sal-laugh-eye-arch.test.ts film: 0.05012 vs 0.05;
+  6, 7 tests/scene.sal.b2701-iris-lower-arc.browser.test.ts film and rough: notch 2px > 1px;
+  8, 9 tests/world.donnie.eyewhite.test.ts rough (158.7 < 170.1) and film (-1.1 < 10).
+ ROW BY ROW: against his first whole of 0743e0b4, against its second whole, and against his first whole of 3d532969: 347 against 347 each time, 0 rows changed state.
+ RED BY TURNS in this whole: A tests/engine.headset rows A and B GREEN (135.4 s, 123.7 s; file 8 of 8, 394.4 s, ended 10:19:40 PM); B tests/page.b3635-reload rows B4478, B4561 and rough GREEN (96.6 s, 222.2 s, rough printed 4.75 s against 5, Sit 8.62 s; file ended 9:26:42 PM).
+ His sum, STATED: on 0743e0b4 the five rows are green in 6 readings of each file (3 wholes, 3 alone). "A count of readings, not a cause." The rough reload row on this hash: 4.74, 4.82, 4.80, 4.76, 4.87, 4.75 s against 5; not called MET by him. On 3d532969: headset whole 2 RED (11:46 AM Dec 10); reload whole 3 RED (lost browser 2:17:40 PM Dec 10).
+ EXPECTED FAILURES by file (15): faces.eye-disc-drawn 4, faces.sal-laugh-eye-arch 2, scene.sal.collar-fold-dark.browser 1, scene.sal.collar.browser 1, scene.sal.eye-glint.browser 2, world.sal.sockets 5.
+ NOT READ by him on this hash: every unit file and every nights file.
+ Tops by his ls-remote 12:23 AM: agent/whole-game-upper-unread-2 = agent/whole-game-upper = 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5.
+ A fourth whole of the browser group on the same hash was begun by him at 12:24:06 AM; STATED to end about 3:28 AM.
+ The count is not changed by this: 33 against 36 by value; the six rows stay red by turns, cause UNKNOWN, none called MET; they hold any lay to main and review stop 3 (B5973 (2), B5983 (2)).

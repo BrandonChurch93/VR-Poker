@@ -6446,3 +6446,7 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 ### The third reader's headset reading in his third whole written into the red rows' print (clock read 10:19:55 PM MT, Dec 10)
 - STATED by the third reader (10:19:44 PM): tests/engine.headset 8 of 8 in his third browser whole on 0743e0b4 (row A 135.4 s, row B 123.7 s); 12 of 83 files ended, failed 9 = the named nine, none off the list. Written into kit/notes/whole_game_join_tools/red_rows.0743e0b4.print.txt. No count changed, no row called MET.
 - My machine: nothing of mine runs; the tip is held; nothing laid (B5941 (5), B5992).
+
+### The third reader's third-whole END written into the red rows' print (clock read 12:24:36 AM MT, Dec 11)
+- STATED by the third reader (END 12:24:40 AM by his clock): third browser whole on 0743e0b4: 83 files, 347 rows, 323 passed, 9 failed = the named nine, 15 expected failures, 0 skipped; 0 rows changed against his two earlier wholes on this hash and his first on 3d532969; headset rows A and B and reload rows B4478, B4561, rough green in it (6 readings of each file green on this hash). Written into kit/notes/whole_game_join_tools/red_rows.0743e0b4.print.txt. No count changed, no row called MET.
+- My machine: nothing of mine runs; the tip is held; nothing laid (B5941 (5), B5992). No word from the lead since my (1789).
