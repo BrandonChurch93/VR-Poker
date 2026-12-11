@@ -1,0 +1,150 @@
+lip_band.print -- the read of lip_band_words.txt and its note 1 by lip_band_read.py (words, note and both forms of the tool pushed before their runs). By /root/vince_head_second. Written 9:44:04 PM MT; form 1 ran and was read at 9:42:36 PM, form 2 at 9:43:10 PM. Each under ulimit -v 3000000, python3 -B; exit 0 and stderr 0 B both times; nothing ran beside them. The placed pair's files were opened for reading alone; the clone's status read 0 lines after. No make, no draw, no test. NO BAR IS OFFERED; it rules nothing. No line is cut.
+---- FORM 2 (part (2) with z no less than 20 mm), whole:
+lip_band_read.py: the placed pair in /home/user/workspace/VR-Poker/public/assets/men, read alone. Lengths in mm of the mesh's own frame; the normal is the file's NORMAL at rest (not the page's world normal).
+== rough: file bytes 3539896; points 7439; triangles 12646; the line's own points 39; their x -42.7 to 41.0, y -109.8 to -105.6, z 29.0 to 61.2
+   (1) the line by bins of x (8 mm wide): centre | points | mean y | least y | greatest y | mean z
+       x -24 |   4 | -107.74 | -108.53 | -106.56 |  48.66
+       x -16 |   2 | -107.96 | -108.66 | -107.26 |  55.85
+       x  -8 |   4 | -108.40 | -109.35 | -106.90 |  58.79
+       x  +0 |   4 | -107.20 | -108.96 | -105.61 |  60.09
+       x  +8 |   3 | -109.23 | -109.83 | -108.93 |  57.02
+       x +16 |   2 | -108.10 | -108.68 | -107.52 |  55.63
+       x +24 |   2 | -107.84 | -108.61 | -107.06 |  49.11
+   the line's middle y (mean of the 4 points of the bin at 0): -107.20 mm
+   (2) FORM 2 (z no less than 20 mm; lip_band_words_note1.txt): the skin's points with |x| no more than 28 mm, by bands of 2 mm of y from the line's middle (plus is over it): band | y of the band's foot | points | mean z | middle of the normal's y | points with normal y under -0.10 | under -0.40
+       +12 to +14 |   -95.20 |    3 |  66.06 | +0.052 |    0 |    0
+       +10 to +12 |   -97.20 |    4 |  63.50 | +0.032 |    0 |    0
+        +8 to +10 |   -99.20 |    2 |  63.07 | -0.259 |    2 |    0
+        +6 to  +8 |  -101.20 |    2 |  66.05 | -0.400 |    2 |    1
+        +4 to  +6 |  -103.20 |    4 |  62.44 | -0.506 |    4 |    4
+        +2 to  +4 |  -105.20 |    5 |  61.19 | -0.740 |    5 |    5
+        +0 to  +2 |  -107.20 |    1 |  62.60 | -0.807 |    1 |    1
+        -2 to  +0 |  -109.20 |    4 |  57.25 | +0.651 |    0 |    0
+        -4 to  -2 |  -111.20 |   11 |  60.34 | +0.246 |    0 |    0
+        -6 to  -4 |  -113.20 |    1 |  61.22 | +0.137 |    0 |    0
+        -8 to  -6 |  -115.20 |    1 |  62.44 | -0.068 |    0 |    0
+       -10 to  -8 |  -117.20 |    5 |  58.16 | -0.205 |    3 |    0
+       -12 to -10 |  -119.20 |    4 |  59.04 | -0.377 |    4 |    2
+       -14 to -12 |  -121.20 |    5 |  59.57 | -0.615 |    5 |    4
+       -16 to -14 |  -123.20 |    3 |  53.26 | -0.493 |    3 |    3
+       -18 to -16 |  -125.20 |    5 |  56.23 | -0.654 |    5 |    5
+       -20 to -18 |  -127.20 |    0 | none
+       -22 to -20 |  -129.20 |    2 |  49.28 | -0.479 |    2 |    1
+       -24 to -22 |  -131.20 |    5 |  48.90 | -0.484 |    5 |    4
+       -26 to -24 |  -133.20 |    0 | none
+       -28 to -26 |  -135.20 |    2 |  49.96 | -0.321 |    2 |    0
+       -30 to -28 |  -137.20 |    3 |  47.82 | -0.176 |    3 |    0
+       -32 to -30 |  -139.20 |    2 |  48.88 | +0.051 |    0 |    0
+== film: file bytes 9989532; points 28273; triangles 50600; the line's own points 252; their x -46.8 to 44.3, y -113.0 to -104.1, z 23.3 to 62.3
+   (1) the line by bins of x (8 mm wide): centre | points | mean y | least y | greatest y | mean z
+       x -24 |  15 | -108.99 | -112.52 | -104.11 |  53.34
+       x -16 |  13 | -107.58 | -113.02 | -104.38 |  55.84
+       x  -8 |  15 | -107.64 | -109.20 | -105.85 |  59.48
+       x  +0 |  11 | -107.78 | -110.33 | -105.97 |  60.50
+       x  +8 |   8 | -107.90 | -109.13 | -105.44 |  59.35
+       x +16 |  12 | -109.35 | -112.68 | -106.08 |  54.56
+       x +24 |  10 | -109.52 | -112.29 | -106.66 |  51.09
+   the line's middle y (mean of the 11 points of the bin at 0): -107.78 mm
+   (2) FORM 2 (z no less than 20 mm; lip_band_words_note1.txt): the skin's points with |x| no more than 28 mm, by bands of 2 mm of y from the line's middle (plus is over it): band | y of the band's foot | points | mean z | middle of the normal's y | points with normal y under -0.10 | under -0.40
+       +12 to +14 |   -95.78 |   18 |  64.84 | +0.214 |    0 |    0
+       +10 to +12 |   -97.78 |    5 |  61.71 | +0.140 |    0 |    0
+        +8 to +10 |   -99.78 |   11 |  66.24 | -0.141 |    7 |    0
+        +6 to  +8 |  -101.78 |   17 |  63.92 | -0.488 |   16 |    9
+        +4 to  +6 |  -103.78 |   17 |  62.08 | -0.764 |   17 |   17
+        +2 to  +4 |  -105.78 |   25 |  59.00 | -0.833 |   24 |   24
+        +0 to  +2 |  -107.78 |    7 |  57.45 | +0.429 |    3 |    3
+        -2 to  +0 |  -109.78 |   17 |  57.97 | +0.638 |    0 |    0
+        -4 to  -2 |  -111.78 |   16 |  59.38 | +0.499 |    0 |    0
+        -6 to  -4 |  -113.78 |   16 |  59.15 | +0.326 |    2 |    0
+        -8 to  -6 |  -115.78 |   23 |  56.28 | +0.471 |    7 |    1
+       -10 to  -8 |  -117.78 |   10 |  60.34 | -0.368 |    9 |    4
+       -12 to -10 |  -119.78 |    7 |  59.09 | -0.497 |    7 |    7
+       -14 to -12 |  -121.78 |   12 |  57.60 | -0.633 |   12 |   12
+       -16 to -14 |  -123.78 |   12 |  55.89 | -0.669 |   12 |   12
+       -18 to -16 |  -125.78 |    4 |  49.32 | -0.433 |    4 |    4
+       -20 to -18 |  -127.78 |   11 |  53.34 | -0.590 |   11 |   11
+       -22 to -20 |  -129.78 |    6 |  51.20 | -0.525 |    6 |    5
+       -24 to -22 |  -131.78 |    7 |  49.73 | -0.361 |    7 |    2
+       -26 to -24 |  -133.78 |    4 |  49.98 | -0.345 |    4 |    0
+       -28 to -26 |  -135.78 |    7 |  47.93 | -0.222 |    7 |    0
+       -30 to -28 |  -137.78 |    3 |  47.86 | -0.084 |    1 |    0
+       -32 to -30 |  -139.78 |   10 |  48.50 | +0.039 |    0 |    0
+ended
+---- FORM 1 (part (2) with no bound on z: my fault, said in note 1; kept as it printed), whole:
+lip_band_read.py: the placed pair in /home/user/workspace/VR-Poker/public/assets/men, read alone. Lengths in mm of the mesh's own frame; the normal is the file's NORMAL at rest (not the page's world normal).
+== rough: file bytes 3539896; points 7439; triangles 12646; the line's own points 39; their x -42.7 to 41.0, y -109.8 to -105.6, z 29.0 to 61.2
+   (1) the line by bins of x (8 mm wide): centre | points | mean y | least y | greatest y | mean z
+       x -24 |   4 | -107.74 | -108.53 | -106.56 |  48.66
+       x -16 |   2 | -107.96 | -108.66 | -107.26 |  55.85
+       x  -8 |   4 | -108.40 | -109.35 | -106.90 |  58.79
+       x  +0 |   4 | -107.20 | -108.96 | -105.61 |  60.09
+       x  +8 |   3 | -109.23 | -109.83 | -108.93 |  57.02
+       x +16 |   2 | -108.10 | -108.68 | -107.52 |  55.63
+       x +24 |   2 | -107.84 | -108.61 | -107.06 |  49.11
+   the line's middle y (mean of the 4 points of the bin at 0): -107.20 mm
+   (2) the skin's points with |x| no more than 28 mm, by bands of 2 mm of y from the line's middle (plus is over it): band | y of the band's foot | points | mean z | middle of the normal's y | points with normal y under -0.10 | under -0.40
+       +12 to +14 |   -95.20 |    3 |  66.06 | +0.052 |    0 |    0
+       +10 to +12 |   -97.20 |    4 |  63.50 | +0.032 |    0 |    0
+        +8 to +10 |   -99.20 |    2 |  63.07 | -0.259 |    2 |    0
+        +6 to  +8 |  -101.20 |    2 |  66.05 | -0.400 |    2 |    1
+        +4 to  +6 |  -103.20 |    4 |  62.44 | -0.506 |    4 |    4
+        +2 to  +4 |  -105.20 |    5 |  61.19 | -0.740 |    5 |    5
+        +0 to  +2 |  -107.20 |    1 |  62.60 | -0.807 |    1 |    1
+        -2 to  +0 |  -109.20 |    6 | -19.29 | +0.615 |    2 |    2
+        -4 to  -2 |  -111.20 |   12 |  41.01 | +0.216 |    1 |    1
+        -6 to  -4 |  -113.20 |    1 |  61.22 | +0.137 |    0 |    0
+        -8 to  -6 |  -115.20 |    1 |  62.44 | -0.068 |    0 |    0
+       -10 to  -8 |  -117.20 |    5 |  58.16 | -0.205 |    3 |    0
+       -12 to -10 |  -119.20 |    6 | -14.20 | -0.522 |    6 |    4
+       -14 to -12 |  -121.20 |    6 |  23.27 | -0.621 |    6 |    5
+       -16 to -14 |  -123.20 |    3 |  53.26 | -0.493 |    3 |    3
+       -18 to -16 |  -125.20 |    5 |  56.23 | -0.654 |    5 |    5
+       -20 to -18 |  -127.20 |    2 | -152.66 | -0.497 |    2 |    2
+       -22 to -20 |  -129.20 |    4 | -52.15 | -0.349 |    4 |    1
+       -24 to -22 |  -131.20 |    6 |  15.06 | -0.472 |    6 |    4
+       -26 to -24 |  -133.20 |    0 | none
+       -28 to -26 |  -135.20 |    4 | -51.70 | -0.104 |    2 |    0
+       -30 to -28 |  -137.20 |    6 | -53.49 | +0.016 |    3 |    0
+       -32 to -30 |  -139.20 |    2 |  48.88 | +0.051 |    0 |    0
+== film: file bytes 9989532; points 28273; triangles 50600; the line's own points 252; their x -46.8 to 44.3, y -113.0 to -104.1, z 23.3 to 62.3
+   (1) the line by bins of x (8 mm wide): centre | points | mean y | least y | greatest y | mean z
+       x -24 |  15 | -108.99 | -112.52 | -104.11 |  53.34
+       x -16 |  13 | -107.58 | -113.02 | -104.38 |  55.84
+       x  -8 |  15 | -107.64 | -109.20 | -105.85 |  59.48
+       x  +0 |  11 | -107.78 | -110.33 | -105.97 |  60.50
+       x  +8 |   8 | -107.90 | -109.13 | -105.44 |  59.35
+       x +16 |  12 | -109.35 | -112.68 | -106.08 |  54.56
+       x +24 |  10 | -109.52 | -112.29 | -106.66 |  51.09
+   the line's middle y (mean of the 11 points of the bin at 0): -107.78 mm
+   (2) the skin's points with |x| no more than 28 mm, by bands of 2 mm of y from the line's middle (plus is over it): band | y of the band's foot | points | mean z | middle of the normal's y | points with normal y under -0.10 | under -0.40
+       +12 to +14 |   -95.78 |   18 |  64.84 | +0.214 |    0 |    0
+       +10 to +12 |   -97.78 |    5 |  61.71 | +0.140 |    0 |    0
+        +8 to +10 |   -99.78 |   11 |  66.24 | -0.141 |    7 |    0
+        +6 to  +8 |  -101.78 |   17 |  63.92 | -0.488 |   16 |    9
+        +4 to  +6 |  -103.78 |   17 |  62.08 | -0.764 |   17 |   17
+        +2 to  +4 |  -105.78 |   26 |  50.04 | -0.832 |   25 |   25
+        +0 to  +2 |  -107.78 |    8 |  28.61 | -0.036 |    4 |    4
+        -2 to  +0 |  -109.78 |   19 |  33.71 | +0.632 |    2 |    2
+        -4 to  -2 |  -111.78 |   17 |  45.78 | +0.497 |    1 |    1
+        -6 to  -4 |  -113.78 |   17 |  46.06 | +0.301 |    3 |    1
+        -8 to  -6 |  -115.78 |   23 |  56.28 | +0.471 |    7 |    1
+       -10 to  -8 |  -117.78 |   11 |  40.42 | -0.387 |   10 |    5
+       -12 to -10 |  -119.78 |    8 |  31.58 | -0.512 |    8 |    8
+       -14 to -12 |  -121.78 |   13 |  40.98 | -0.652 |   13 |   13
+       -16 to -14 |  -123.78 |   12 |  55.89 | -0.669 |   12 |   12
+       -18 to -16 |  -125.78 |    5 |   8.92 | -0.439 |    5 |    5
+       -20 to -18 |  -127.78 |   12 |  36.16 | -0.587 |   12 |   12
+       -22 to -20 |  -129.78 |    9 | -17.12 | -0.517 |    9 |    6
+       -24 to -22 |  -131.78 |    7 |  49.73 | -0.361 |    7 |    2
+       -26 to -24 |  -133.78 |    4 |  49.98 | -0.345 |    4 |    0
+       -28 to -26 |  -135.78 |   11 | -25.49 | -0.178 |    7 |    0
+       -30 to -28 |  -137.78 |    4 |  -2.92 | -0.068 |    1 |    0
+       -32 to -30 |  -139.78 |   10 |  48.50 | +0.039 |    0 |    0
+ended
+---- READ OFF FORM 2, no more (points of the file at rest, the file's own normal; not px, not the page's world normal):
+film: the bands from 2 to 8 mm over the line's middle (y -105.78 to -99.78) hold 59 points, 57 of them with the normal's y under -0.10 and 50 under -0.40. The bands from the line's middle to 8 mm under it (y -107.78 down to -115.78) hold 72 points, 9 of them under -0.10 and 1 under -0.40 (4 bands; the band 0 to 2 over, which the line crosses, holds 7 with 3). The bands from 8 to 22 mm under (y -115.78 down to -129.78) hold 62 points, 61 of them under -0.10 and 55 under -0.40.
+rough: 2 to 8 mm over: 11 points, 11 under -0.10, 10 under -0.40. The line's middle to 8 mm under: 17 points, 0 and 0. 8 to 22 mm under: 24 points (one band of the seven empty), 22 under -0.10 and 15 under -0.40.
+So in the mesh's own frame the two downward bands are parted by about 8 mm of y (the lower lip's upper face) on both tiers.
+---- THE CHECK of the hand sums above by lip_band_sums.py (pushed, then run 9:44:27 PM MT; the same lines had run once before their push, at 9:44 PM: my slip, said in that file). Each group: (points, with normal y under -0.10, under -0.40):
+rough over 2..8: (11, 11, 10) | 0..2: (1, 1, 1) | under 0..8: (17, 0, 0) | under 8..22: (24, 22, 15)
+film over 2..8: (59, 57, 50) | 0..2: (7, 3, 3) | under 0..8: (72, 9, 1) | under 8..22: (62, 61, 55)
