@@ -1,0 +1,185 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/hairline_how_far_a_records_points_lie_from_point_1457.py",
+ "says": "the rough hairline: how far QH4's moved points lie from point 1457 against the reach of the hair-edge rows' box; arithmetic, no head file written",
+ "checkout": {
+  "commit": "604c3edafa8228d5e85c75165b94bc868b28792c",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "in": {
+  "path": "/dev/shm/t/w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+ },
+ "places": {
+  "file": "hairline_qh4_float32.json",
+  "sha256": "6c061e9f2cf23b313dc1bf6f9a7e890746369c84d793061318d6ef41339f1e02"
+ },
+ "stillRecord": {
+  "file": "file.rough.x3.rest.rest.png.record.json",
+  "sha256": "ce62a67b1c4c034474953ae768e3cdcd2417e4c587011e942acdfc7019e3a1fb",
+  "camera": {
+   "name": "x3",
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.698,
+    1.32,
+    0.041
+   ],
+   "fovDeg": 26.3,
+   "headsRiseDrawnAsTheCameraLoweredM": 0,
+   "headsStepToTheCamerasRightDrawnAsTheCameraMovedLeftM": 0
+  }
+ },
+ "rowsRecord": {
+  "file": "pale_rim_line_by_line_26_3.json",
+  "sha256": "01488d0cb3a1c4628cfdc429a222fbb8c8f271b0e3bac7fd4f598c5b24f971ec"
+ },
+ "point": 1457,
+ "placeMm": [
+  104.8,
+  -31.0,
+  -83.5
+ ],
+ "pxPerMmAtTheHeadInTheStill": 1.976,
+ "camerasDistanceToTheMiddleOfTheEyesMm": 1169.5,
+ "box": [
+  1190,
+  730,
+  1280,
+  790
+ ],
+ "boxMm": [
+  45.5,
+  30.4
+ ],
+ "footsLineY": {
+  "ss": {
+   "y": 774,
+   "boxReachesAboveItPx": 44,
+   "aboveItMm": 22.3,
+   "belowItPx": 16,
+   "belowItMm": 8.1
+  },
+  "gl": {
+   "y": 774,
+   "boxReachesAboveItPx": 44,
+   "aboveItMm": 22.3,
+   "belowItPx": 16,
+   "belowItMm": 8.1
+  }
+ },
+ "moved": [
+  {
+   "point": 4568,
+   "aboveThePointMm": 104.1,
+   "distanceMm": 122.5,
+   "moveMm": 1.369
+  },
+  {
+   "point": 6391,
+   "aboveThePointMm": 104.1,
+   "distanceMm": 122.5,
+   "moveMm": 1.369
+  },
+  {
+   "point": 4548,
+   "aboveThePointMm": 108.5,
+   "distanceMm": 124.5,
+   "moveMm": 0.046
+  },
+  {
+   "point": 2195,
+   "aboveThePointMm": 109.1,
+   "distanceMm": 122.4,
+   "moveMm": 0.844
+  },
+  {
+   "point": 2550,
+   "aboveThePointMm": 116.8,
+   "distanceMm": 175.0,
+   "moveMm": 1.348
+  },
+  {
+   "point": 4287,
+   "aboveThePointMm": 117.5,
+   "distanceMm": 176.3,
+   "moveMm": 0.079
+  },
+  {
+   "point": 6361,
+   "aboveThePointMm": 117.5,
+   "distanceMm": 176.3,
+   "moveMm": 0.079
+  },
+  {
+   "point": 4247,
+   "aboveThePointMm": 122.7,
+   "distanceMm": 187.4,
+   "moveMm": 0.98
+  },
+  {
+   "point": 4270,
+   "aboveThePointMm": 129.3,
+   "distanceMm": 184.4,
+   "moveMm": 0.077
+  },
+  {
+   "point": 4238,
+   "aboveThePointMm": 133.7,
+   "distanceMm": 191.1,
+   "moveMm": 1.031
+  },
+  {
+   "point": 4410,
+   "aboveThePointMm": 133.9,
+   "distanceMm": 167.4,
+   "moveMm": 0.024
+  },
+  {
+   "point": 4391,
+   "aboveThePointMm": 134.2,
+   "distanceMm": 172.0,
+   "moveMm": 0.133
+  },
+  {
+   "point": 4262,
+   "aboveThePointMm": 136.0,
+   "distanceMm": 188.3,
+   "moveMm": 0.95
+  },
+  {
+   "point": 2606,
+   "aboveThePointMm": 139.4,
+   "distanceMm": 188.7,
+   "moveMm": 1.324
+  },
+  {
+   "point": 4427,
+   "aboveThePointMm": 152.5,
+   "distanceMm": 180.8,
+   "moveMm": 0.474
+  },
+  {
+   "point": 4438,
+   "aboveThePointMm": 153.3,
+   "distanceMm": 186.0,
+   "moveMm": 1.25
+  },
+  {
+   "point": 4447,
+   "aboveThePointMm": 155.5,
+   "distanceMm": 181.4,
+   "moveMm": 0.178
+  }
+ ],
+ "movedPointsOnThatSide": 17,
+ "movedPointsOnTheOtherSideOrTheMiddle": 19,
+ "leastAboveThePointMm": 104.1,
+ "leastDistanceMm": 122.4,
+ "boxReachAboveTheFootMm": 22.3,
+ "movedPointsWithinThatReach": 0,
+ "movedPointsWithinThatReachAnd5MmMore": 0
+}

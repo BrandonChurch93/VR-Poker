@@ -129,3 +129,10 @@ file each fails at its first line until these are run on stills of that file, bo
 `wedge_and_dash_px.py`, `texels_to_his_at_their_place.py`. The standing rough's values on them (all red on ss) are in
 NOT_MET.md, section of 5:21 PM. In a build these runs come after the file's own bars and before the page rows; on a
 scratch copy the records are written to /dev/shm, not into T, since a trial is laid nowhere.
+
+## Added 5:25 PM MT, Dec 10: CORRECTION to the two sections above: the 8 hair-edge rows read the sideburn's foot, not the temples
+
+By arithmetic on files (qh4/hairline_qh4_points_from_point_1457.json): the rows' box reaches 22.3 mm above the foot's line;
+QH4's lowest moved point on that side lies 104.1 mm above point 1457; 0 moved places lie in the rows' boxes. So QH4 would
+not change what those rows read. The four readers must still be run on a written file's stills (the records are tied to
+the file's sha256), and their values should then read as the standing rough's.

@@ -3973,3 +3973,28 @@ the box's reach. Arithmetic along the head file's up, as if the head stood uprig
 so a count near the reach's edge would say nothing; a count far from it says the rows' box does not hold the moved points.
 A light read of files (no drawer, no queue); the still's record is the standing rough's x3 rest record on ss in my scratch
 (/dev/shm/rr3/t8/ear.ss.lit). No bar named or moved; nothing built.
+
+## 5:25 PM MT, Dec 10: A CORRECTION of my own words of 5:05 and 5:10 PM: the hair-edge rows do NOT read where QH4's points lie
+
+MEASURED by arithmetic on files (record `qh4/hairline_qh4_points_from_point_1457.json`, checkout 604c3edaf, 0 files
+differing; the standing rough 0ede6f9a; no drawer, no head file written):
+- Point 1457 of the head's draw lies at (104.8, -31.0, -83.5) mm. That place lies inside the box in mm that the texels row
+  reads (x 95 to 112, y -40 to 0, z -100 to -60; from texels_to_his_at_their_place_rough.json). So it is the sideburn's foot.
+- In the rows' still (x3, 26.3, 1920 by 1080; camera 1,169.5 mm from the middle of the eyes): 1.976 px per mm at the head.
+  The pale rim's box 1190,730 to 1280,790 is 45.5 by 30.4 mm; the foot's line reads y 774 on both drawers; the box reaches
+  44 px = 22.3 mm above it and 16 px = 8.1 mm below.
+- QH4's moved points on that side of the head: 17 (19 on the other side or the middle). The lowest lies 104.1 mm above
+  point 1457 (points 4568 and 6391), the nearest 122.4 mm from it (point 2195). Within the box's reach above the foot: 0;
+  within that reach and 5 mm more: 0. The lowest moved point lies 81.8 mm over the box's reach (by my subtraction).
+- Of QH4's 36 moved places, inside the texels row's box in mm: 0 (their heights run 72.1 to 124.5 mm; the box ends at 0).
+The arithmetic runs along the head file's up as if the head stood upright in the still; 81.8 mm is far past what a tilt of
+the head could take back.
+CORRECTION, STATED: at 5:05 PM I wrote, from the rows' titles alone, that the rows of B2571 (6), B2660 (1), B2711 (2) and
+B2129 (4) read "where 8 of the points lie", and at 5:10 PM I mailed that QH4's temple points "bear on" them. That was
+wrong: those rows read the sideburn's foot, about 104 mm under the temples' points of this head. QH4's places do not lie in
+their boxes. What stands of it: the rows are FAILED on the standing rough (true, by record); and a written rough has
+another sha256, so the rows fail at their first line until their four readers are run on its stills (true). What falls:
+that QH4 would change what those rows read. By this arithmetic it would not; on a written file that is still to be read.
+No unit row of shapes.test.mjs is known to me to read the temples or the front hairline above the brows: UNKNOWN until
+the 80 describes' boxes are read through (names only; next step).
+Nothing built; no bar named or moved; the ONE build stays unspent.
