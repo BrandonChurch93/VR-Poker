@@ -1886,3 +1886,12 @@ Forecast: ss reads as gl.
 - Rough's line: 48 columns; lining first, over 100 px.
 - Film's line: 12 columns; the lining and the draw gums within 3
   px of each other; the skin under 10.
+
+MISS, a wrong word in a pushed paper (the twenty-second, 1:23 PM MT):
+the forecast above says the rough's ss still stands at
+/tmp/rr/s/rough.laugh.ss.png. It does not: I wrote the path before
+the print came back. The still of his record (b1d59627, of head
+0ede6f9a, MEASURED now) stands at /dev/shm/rr3/s/rough.laugh.ss.png
+with its record beside it. The first run on rough stopped at once
+(exit 1, no number made). Rough's ss is read from that path, after
+film's; the forecast stands as written.
