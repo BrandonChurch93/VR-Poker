@@ -1,0 +1,12 @@
+c103gap, WORDS AND FORECAST, written 6:16:42 AM MT Dec 11 (clock read), before the run. B6207 (5): a paper by sum, no draw.
+WHAT: from c103's kept print, for each red film row how far it stands from its bar, and the one change that by sum brings it inside.
+ Rows 7 and 8 first: both read the lip's top band. Inputs are the log's own lines; bars are the test's own (lines 184 to 264).
+NO BAR is moved; the cut stays 127; nothing is made or drawn; no test and no row's colour changes.
+FORECAST, from my hand sums before the tool:
+ the band's mean alone, the box held: both rows inside with the band up by 9.9 to 20.9 Lum.
+ but 7 of the box's 18 rows are the band's own rows; with every px of the band up by d, both inside only for d 17.7 to 20.9.
+ the teeth's mean alone brings row 7 in (down by 3.5 to 19.6) and leaves row 8 red.
+ every column shorter by one s: rows 5 and 9 want s 9.8 to 10.8 px; row 12's right leaves its bar at s over 1.8. No one s serves.
+ row 13: 9 to 17 px of the row's right end turned dark.
+If the tool differs from a hand sum by more than 0.2, the hand sum is my miss and is said first.
+WHAT IT CANNOT SAY: which line sets the band's light; the lip's rows y by y are not in the print. Rows 1 and 15 hold no ratio to sum.
