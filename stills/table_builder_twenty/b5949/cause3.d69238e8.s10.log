@@ -1,0 +1,107 @@
+HEAD d69238e83945e47caa661139e9ef726ffb51356e
+START 6:02:32 PM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_cause.test.ts > no loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2) > rough, the whole night of seed 10, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer
+ZZC tick 76484: Sal "sip" since 76484 until 76716; read back 0 start(s) to "sip" since 76484 until 76716; L hold at tick 76484 (273.9, 823.1, -519.6) mm
+ZZC tick 76485: Sal "sip" since 76484 until 76716; read back 0 start(s) to "sip" since 76484 until 76716; L hold at tick 76484 (273.9, 823.1, -519.6) mm; from the hold kept 0.0 mm
+ZZC tick 76486: Sal "sip" since 76484 until 76716; read back 0 start(s) to "sip" since 76484 until 76716; L hold at tick 76484 (273.9, 823.1, -519.6) mm; from the hold kept 0.0 mm
+ZZC tick 76487: Sal "sip" since 76484 until 76716; read back 0 start(s) to "sip" since 76484 until 76716; L hold at tick 76484 (273.9, 823.1, -519.6) mm; from the hold kept 0.0 mm
+ZZC tick 76488: Sal "sip" since 76484 until 76716; read back 0 start(s) to "sip" since 76484 until 76716; L hold at tick 76484 (273.9, 823.1, -519.6) mm; from the hold kept 0.0 mm
+ZZC tick 76489: Sal "sip" since 76484 until 76716; read back 0 start(s) to "sip" since 76484 until 76716; L hold at tick 76484 (273.9, 823.1, -519.6) mm; from the hold kept 0.0 mm
+ZZC tick 76490: Sal "sip" since 76484 until 76716; read back 0 start(s) to "sip" since 76484 until 76716; L hold at tick 76484 (273.9, 823.1, -519.6) mm; from the hold kept 0.0 mm
+ZZC tick 76491: Sal "sip" since 76484 until 76716; read back 0 start(s) to "sip" since 76484 until 76716; L hold at tick 76484 (273.9, 823.1, -519.6) mm; from the hold kept 0.0 mm
+ZZC tick 76492: Sal "idle" since 76492 until 76508; read back 1 start(s) to "sip" since 76484 until 76492; L hold at tick 76484 (297.3, 823.1, -541.9) mm; from the hold kept 32.3 mm
+ZZC   field lookAt: kept "Donnie", read back "You"; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field lineId: kept null, read back "A5.33"; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field lineSince: kept 76345, read back 76489; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field actionUntil: kept 76716, read back 76492; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field cut: kept false, read back true; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field cutOf: kept null, read back {"action":"sip","variant":2,"since":76484,"line":"A5.22","lineSince":7…; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field lineAtStart: kept "A5.22", read back "A5.33"; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field lineSinceAtStart: kept 76345, read back 76489; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field beforesLong: kept [{"action":"idle","variant":0,"since":76416,"line":"A5.22","lineSince"…, read back [{"action":"sip","variant":2,"since":76484,"line":"A5.22","lineSince":…; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field idlePick: kept 526370, read back 344817; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field lineUntil: kept 76444, read back 76584; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field lookPoint: kept [0.8555,1.2965,-0.0018], read back [0,1.2,0.9]; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field lookFromPoint: kept [-0.6399927172113691,1.2195996198261105,-0.12860728786230624], read back [0.5852200336841944,1.2826018165291848,-0.02471784446528913]; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field lookFromEyes: kept [-0.8591,1.341,-0.0018000000000000238], read back [0.8554999999999999,1.2965,-0.0018]; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field lookFromShoulders: kept [-0.20182281156327797,0.9768236041253874,-0.38219601686734744], read back [0.38547131528838696,1.154389119346499,-0.17090354862517348]; with it put back the hold is 36.5 mm from the hold kept
+ZZC   field lookFromStand: kept [-0.8591,1.341,-0.0018], read back [0.8555,1.2965,-0.0018]; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field lookSince: kept 76448, read back 76492; with it put back the hold is 0.0 mm from the hold kept
+ZZC   field lookUntil: kept 76520, read back 76584; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field lookVariant: kept 1, read back 0; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field lastLineId: kept "A5.22", read back "A5.33"; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field homing: kept null, read back {"action":"sip","variant":2,"since":76484,"line":"A5.22","lineSince":7…; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field head: kept [-0.0122,1.291,-0.8487], read back [-0.0122,1.2916,-0.8487]; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field mouth: kept [0.0788,1.2344,-0.7599], read back [0.0788,1.2349,-0.7599]; with it put back the hold is 32.3 mm from the hold kept
+ZZC   all 23 fields put back: 0.0 mm from the hold kept
+ZZC   the 9 fields of his look put back (lookAt, lookPoint, lookFromPoint, lookFromEyes, lookFromShoulders, lookFromStand, lookSince, lookUntil, lookVariant): 0.0 mm from the hold kept
+ZZC   the 14 other fields put back (lineId, lineSince, actionUntil, cut, cutOf, lineAtStart, lineSinceAtStart, beforesLong, idlePick, lineUntil, lastLineId, homing, head, mouth): 32.3 mm from the hold kept
+ZZC   lookSince, lookFromShoulders, lookPoint put back: 0.0 mm from the hold kept
+ZZC   lookSince, lookFromShoulders put back: 0.0 mm from the hold kept
+ZZC   read back once more: 0.0 mm from the first read
+ZZC tick 76493: Sal "idle" since 76492 until 76508; read back 1 start(s) to "sip" since 76484 until 76492; L hold at tick 76484 (297.3, 823.1, -541.9) mm; from the hold kept 32.3 mm
+ZZC   field lookAt: kept "Donnie", read back "You"; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field lineId: kept null, read back "A5.33"; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field lineSince: kept 76345, read back 76489; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field actionUntil: kept 76716, read back 76492; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field cut: kept false, read back true; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field cutOf: kept null, read back {"action":"sip","variant":2,"since":76484,"line":"A5.22","lineSince":7…; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field lineAtStart: kept "A5.22", read back "A5.33"; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field lineSinceAtStart: kept 76345, read back 76489; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field beforesLong: kept [{"action":"idle","variant":0,"since":76416,"line":"A5.22","lineSince"…, read back [{"action":"sip","variant":2,"since":76484,"line":"A5.22","lineSince":…; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field idlePick: kept 526370, read back 344817; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field lineUntil: kept 76444, read back 76584; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field lookPoint: kept [0.8555,1.2965,-0.0018], read back [0,1.2,0.9]; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field lookFromPoint: kept [-0.6399927172113691,1.2195996198261105,-0.12860728786230624], read back [0.5852200336841944,1.2826018165291848,-0.02471784446528913]; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field lookFromEyes: kept [-0.8591,1.341,-0.0018000000000000238], read back [0.8554999999999999,1.2965,-0.0018]; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field lookFromShoulders: kept [-0.20182281156327797,0.9768236041253874,-0.38219601686734744], read back [0.38547131528838696,1.154389119346499,-0.17090354862517348]; with it put back the hold is 36.5 mm from the hold kept
+ZZC   field lookFromStand: kept [-0.8591,1.341,-0.0018], read back [0.8555,1.2965,-0.0018]; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field lookSince: kept 76448, read back 76492; with it put back the hold is 0.0 mm from the hold kept
+ZZC   field lookUntil: kept 76520, read back 76584; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field lookVariant: kept 1, read back 0; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field lastLineId: kept "A5.22", read back "A5.33"; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field homing: kept null, read back {"action":"sip","variant":2,"since":76484,"line":"A5.22","lineSince":7…; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field head: kept [-0.0122,1.291,-0.8487], read back [-0.0122,1.2916,-0.8487]; with it put back the hold is 32.3 mm from the hold kept
+ZZC   field mouth: kept [0.0788,1.2344,-0.7599], read back [0.0788,1.2349,-0.7599]; with it put back the hold is 32.3 mm from the hold kept
+ZZC   all 23 fields put back: 0.0 mm from the hold kept
+ZZC   the 9 fields of his look put back (lookAt, lookPoint, lookFromPoint, lookFromEyes, lookFromShoulders, lookFromStand, lookSince, lookUntil, lookVariant): 0.0 mm from the hold kept
+ZZC   the 14 other fields put back (lineId, lineSince, actionUntil, cut, cutOf, lineAtStart, lineSinceAtStart, beforesLong, idlePick, lineUntil, lastLineId, homing, head, mouth): 32.3 mm from the hold kept
+ZZC   lookSince, lookFromShoulders, lookPoint put back: 0.0 mm from the hold kept
+ZZC   lookSince, lookFromShoulders put back: 0.0 mm from the hold kept
+ZZC   read back once more: 0.0 mm from the first read
+
+ ❯ |unit| tests/zz_cause.test.ts (1 test | 1 failed) 233503ms
+     × rough, the whole night of seed 10, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer 233501ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/zz_cause.test.ts > no loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2) > rough, the whole night of seed 10, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer
+AssertionError: the night was played to its end: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/zz_cause.test.ts:295:66
+    293|         holdWas = holdNow;
+    294|       }
+    295|       expect(world.game.over, "the night was played to its end").toBe(…
+       |                                                                  ^
+    296|       const named = [...byWhat.entries()].sort((a, b) => b[1] - a[1]).…
+    297|       console.log(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  01:02:33
+   Duration  236.26s (transform 2.12s, setup 0ms, import 2.58s, tests 233.50s, environment 0ms)
+
+EXIT 1 END 6:06:30 PM
+after: status 0

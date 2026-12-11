@@ -1,0 +1,20 @@
+HEAD d69238e83945e47caa661139e9ef726ffb51356e
+START 5:39:28 PM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_look.test.ts > no loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2) > rough, the whole night of seed 12, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer
+ZZK seed 12, 65579 ticks: 30 times a man's look began with a card of his on its way from his hand (counted once a leaving tick); the hold as it was moved over 5 mm 1, over 10 mm 0, over 20 mm 0, over 30 mm 0; the most 9.6 mm at tick 25968, Sal "dealer draws" since 25968, the card left on tick 25967 (card.8); the most by the share of the way left 8.6 mm at tick 25968, card.20, Sal "dealer draws", the hold moved 9.6 mm, share of the way left 0.894
+MEASURED rough, seed 12, the list read (THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.), 65579 ticks, 10583763 steps of drawn things (88914 on a path, 2326 of those a card with some of its way from a hand left): over 60 mm by the table 0, its largest step 58.6 mm at tick 13592, stack.Vince.13, Vince doing "ante"; with a man's hold that itself went over 60 mm 0; in the player's hands 0
+MEASURED the same night, the ten largest steps over 60 mm of a thing that went with a man's hold: none
+MEASURED the same night, a man's glass drawn in his hand: steps over 60 mm 0
+
+ ✓ |unit| tests/zz_look.test.ts (1 test) 211069ms
+     ✓ rough, the whole night of seed 12, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer  211067ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:39:29
+   Duration  213.89s (transform 2.20s, setup 0ms, import 2.64s, tests 211.07s, environment 0ms)
+
+EXIT 0 END 5:43:03 PM
