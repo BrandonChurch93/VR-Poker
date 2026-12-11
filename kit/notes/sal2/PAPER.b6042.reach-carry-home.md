@@ -3614,7 +3614,7 @@ read it (tests/men.salholdstands, men.salglassbetween, men.lookhold, men.headtur
 table.twonights, shop.cap, shop.drawnhead, faces.card-eye-convergence, faces.sal-laugh-pitch-ease): with both changes inside the keys' lines,
 only on ticks of the keys' part. Whether any of them reads such a tick: UNKNOWN. The men's builder's trial on a man.ts: not read by me.
 
-## 51. B6429: THE COLLARS KEPT OVER THE KEYS' MEASURE, BUILT ON SCRATCH; SIX NIGHTS, MY ROWS, THE OTHERS' FILES (written Dec 11, 2026, 1:01 PM MT)
+## 51. B6429: THE COLLARS KEPT OVER THE KEYS' MEASURE, BUILT ON SCRATCH; SIX NIGHTS, MY ROWS, THE OTHERS' FILES (written Dec 11, 2026, 1:25 PM MT)
 
 One change, on scratch alone: d13ae142 on agent/sal2-collars-kept-keys-trial (parent 6a6963ec; src/scenes/sal/built/man.ts alone, +14 -1;
 serve.ts untouched). Bars and forecast pushed before the build (7d23c086). Not offered, not laid, named to no one but the lead. "The trial" =
@@ -3633,7 +3633,8 @@ nights 3 and 7 alone on the branch of record; on the short nights it is green on
   table.twonights the likeliest: it does not).
 - Forecast 9 fell in part: the rows took 40, 31, 134, 32 s on nights 11, 14, 16, 27 (forecast 60 to 120).
 - Of 9 forecast lines: 1, 2, 8 fell; 4, 5, 9 fell in part; 3, 6, 7 held.
-- Disk: before 1,576, every run's low 1,562, after 1,576 MB (floor 1,400).
+- Disk: 1,576 MB at every start; each run's low 1,562, and 1,561 on five of the later runs of the others' files (my notes commits landed
+  on root meanwhile); after 1,576 MB (floor 1,400).
 
 ### 51.2 The change (MEASURED: `git show --stat d13ae142`; `npx tsc --noEmit` on it exit 0, 6 s)
 
@@ -3692,7 +3693,7 @@ after it with `updateMatrixWorld(true)`, and the measure's answer goes to `keysP
 | B2 no move over 1 mm between the read of the hold and the measure's return | NOT MET by its letter | made and unmade: 0.0 mm apart after the put-back on 16 of 16 ticks |
 | B3 nights 21 and 13 within 0.1 mm of today's | MET | 0 lines differ of 124 (night 21) and of 24 (night 13) |
 | B4 no green row turns red | MET | 51.4 |
-| B5 the others' files: the same passes and fails | OPEN (the same passes on the 1 file of 4 run through; 3 files not through at this writing) | 51.6 |
+| B5 the others' files: the same passes and fails | MET (the same passes before and after on the 4 files run: 3, 3, 2 and 30 tests; 0 printed lines differ but for the runs' times) | 51.6 |
 
 So the trial is NOT MET against its bars as pushed. It is not closed by me and not offered; the lead rules.
 
@@ -3722,14 +3723,14 @@ Run whole, before (6a6963ec + keysend.ts) and after (the trial + keysend.ts), on
 | file | before | after |
 |---|---|---|
 | men.salholdstands | 3 passed of 3, exit 0, 331 s | 3 passed of 3, exit 0, 331 s |
-| men.salglassbetween | not through at this writing | not through at this writing |
-| men.headturn | not through at this writing | not through at this writing |
-| men.laughbuild | not through at this writing | not through at this writing |
+| men.salglassbetween | 3 passed of 3, exit 0, 400 s | 3 passed of 3, exit 0, 401 s |
+| men.headturn | 2 passed of 2, exit 0, 215 s | 2 passed of 2, exit 0, 214 s |
+| men.laughbuild | 30 passed of 30, exit 0, 142 s | 30 passed of 30, exit 0, 148 s |
 
 A run of one of these files takes about 5.5 minutes, so after the first pair the queue was stopped between two runs (tree at rest, status 0),
 B6442 (4)'s two reads were run (section 52), and the other six runs went on in their order; no run was cut.
 
-## 52. B6442 (4), (5): THE YAW ON TOP ABOUT THE KEYS' START; THE BAR FOR "KEPT AND PUT BACK", ON PAPER (written Dec 11, 2026, 1:01 PM MT)
+## 52. B6442 (4), (5): THE YAW ON TOP ABOUT THE KEYS' START; THE BAR FOR "KEPT AND PUT BACK", ON PAPER (written Dec 11, 2026, 1:25 PM MT)
 
 Read only, by print, on scratch; no src line changed; turns no row; nothing named, offered or laid. Tree: the trial d13ae142 with keysend.ts
 of 7ed25e2f, rough. Forecast pushed first (25db0ba7). No look is claimed.
@@ -3987,7 +3988,7 @@ written in 50.5, on paper only; none is forecast to turn a row green by itself.
 ADDED Dec 11 (section 51, B6429): THE COLLARS KEPT OVER THE KEYS' MEASURE, BUILT ON SCRATCH d13ae142 (agent/sal2-collars-kept-keys-trial; man.ts
 alone, +14 -1; not offered, not laid). The first tick's hold step falls from 261.4 to 385.1 mm to 6.8, 32.3, 9.0, 32.8 mm on nights 11, 14,
 16, 27. AGAINST ITS BARS AS PUSHED: B1 NOT MET (nights 14 and 27 over 30 mm), B2 NOT MET BY ITS LETTER (the move is made and unmade, 0.0 mm
-apart), B3 MET, B4 MET (no green row red, no red row green), B5 OPEN (the same passes on the 1 file of 4 run through; 3 files not through at this writing). Row (h) stays red on all four short nights (279.5 to 447.7 mm); the
+apart), B3 MET, B4 MET (no green row red, no red row green), B5 MET (the same passes before and after on the 4 files run: 3, 3, 2 and 30 tests; 0 printed lines differ but for the runs' times). Row (h) stays red on all four short nights (279.5 to 447.7 mm); the
 lift at the touch is not mended (40.0 to 42.3 mm under the felt's top + 2 mm). OPEN TRIAL BY NAME: d13ae142; the lead rules.
 ADDED Dec 11 (section 52, B6442 (4), (5)): what is left of the first tick's step on nights 14 and 27 is the shoulders' yaw of `faceAt`
 stepping about 2.1 degrees on a tick of the face's grid (every fourth tick), FROM THE TICK and not from his action's change (the world alone:

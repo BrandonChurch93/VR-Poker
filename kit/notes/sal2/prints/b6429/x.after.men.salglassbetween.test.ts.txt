@@ -1,0 +1,6 @@
+ ✓  unit  tests/men.salglassbetween.test.ts (3 tests) 395812ms
+     ✓ night.first, seed 2, the list read, the rough files: between two steps no point of his left hand is over 2 mm inside the standing glass and none of the lift's clearance on his left over 0.5 mm under the table's top, that did not stand so on the step  95653ms
+     ✓ night.first, seed 1987, the list read, the rough files: between two steps no point of his left hand is over 2 mm inside the standing glass and none of the lift's clearance on his left over 0.5 mm under the table's top, that did not stand so on the step  164675ms
+     ✓ night.first, seed 3, the list read, the rough files: between two steps no point of his left hand is over 2 mm inside the standing glass and none of the lift's clearance on his left over 0.5 mm under the table's top, that did not stand so on the step  135481ms
+ Test Files  1 passed (1)
+      Tests  3 passed (3)

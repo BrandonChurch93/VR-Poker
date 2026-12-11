@@ -1,0 +1,9 @@
+ ✓  unit  tests/men.laughbuild.test.ts (30 tests) 142360ms
+     ✓ rough: the read is made: the overlay is built for Sal and for Donnie and laid on draws of both  17546ms
+     ✓ film: the read is made: the overlay is built for Sal and for Donnie and laid on draws of both  15902ms
+     ✓ rough: the read is made: the overlay is built for Sal and for Donnie and laid on draws of both  30587ms
+     ✓ film: the read is made: the overlay is built for Sal and for Donnie and laid on draws of both  31268ms
+     ✓ rough: the read is made: the overlay is built for Sal and for Donnie and laid on draws of both  22869ms
+     ✓ film: the read is made: the overlay is built for Sal and for Donnie and laid on draws of both  24175ms
+ Test Files  1 passed (1)
+      Tests  30 passed (30)
