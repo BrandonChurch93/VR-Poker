@@ -1,0 +1,24 @@
+P rough seed 21 form floor: age 16 events 664, the last that names keys.ts 547; the hold by the bones' turns 0.0 mm from the hold as drawn (the probe's own check)
+P rough seed 21 form floor: age 16 END -89.4,838.0,-229.0 DRAWN -89.4,838.0,-229.0 DRAWN less END -0.0, +0.0, +0.0 = 0.0 mm | first event after keys.ts: sal/built/man.ts:2378
+P rough seed 21 form floor: age 16 LOW at END (second drawing of the tick: events 664, END 0.0 mm from the first's): hold 98.0 over felt | worst tip of little_3_R -42.7 under top + 2 mm (44.7 over felt, 173.7 out), from the hold: ahead +105.8 aside -69.3 up -53.4 | all under: none
+P rough seed 21 form floor: age 16 MOVES 0; after the last event to the drawing's end 0.0 mm
+P rough seed 21 form floor: age 24 events 726, the last that names keys.ts 579; the hold by the bones' turns 0.0 mm from the hold as drawn (the probe's own check)
+P rough seed 21 form floor: age 24 END -12.0,765.6,-92.6 DRAWN -6.6,794.9,-79.9 DRAWN less END +5.4, +29.2, +12.6 = 32.3 mm | first event after keys.ts: sal/built/man.ts:2378
+P rough seed 21 form floor: age 24 MOVE 1 at event 696: +5.4, +29.2, +12.6 = 32.3 mm | before: liftBlendClearance sal/built/man.ts:628 < sal/built/man.ts:2387 | after: liftBlendClearance sal/built/man.ts:631 < sal/built/man.ts:2387
+P rough seed 21 form floor: age 24 LOW at END (second drawing of the tick: events 726, END 0.0 mm from the first's): hold 25.6 over felt | worst tip of little_3_R 31.5 under top + 2 mm (-29.5 over felt, 58.5 out), from the hold: ahead +106.0 aside -67.7 up -55.2 | all under: tip of little_3_R 31.5, tip of ring_3_R 24.9, tip of middle_3_R 15.7, little_3_R 4.1
+P rough seed 21 form floor: age 24 MOVES 1; after the last event to the drawing's end 0.0 mm
+P rough seed 21 form floor: age 28 events 728, the last that names keys.ts 573; the hold by the bones' turns 0.0 mm from the hold as drawn (the probe's own check)
+P rough seed 21 form floor: age 28 END 0.4,751.9,-70.2 DRAWN 7.9,792.4,-53.4 DRAWN less END +7.5, +40.5, +16.7 = 44.4 mm | first event after keys.ts: sal/built/man.ts:2378
+P rough seed 21 form floor: age 28 MOVE 1 at event 690: +7.5, +40.5, +16.7 = 44.4 mm | before: liftBlendClearance sal/built/man.ts:628 < sal/built/man.ts:2387 | after: liftBlendClearance sal/built/man.ts:631 < sal/built/man.ts:2387
+P rough seed 21 form floor: age 28 LOW at END (second drawing of the tick: events 728, END 0.0 mm from the first's): hold 11.9 over felt | worst tip of little_3_R 43.1 under top + 2 mm (-41.1 over felt, 62.0 out), from the hold: ahead +107.0 aside -67.7 up -53.0 | all under: tip of little_3_R 43.1, tip of ring_3_R 36.2, tip of middle_3_R 26.8, little_3_R 16.0, tip of index_3_R 10.5, ring_3_R 9.8, middle_3_R 1.0
+P rough seed 21 form floor: age 28 MOVES 1; after the last event to the drawing's end 0.0 mm
+P rough seed 21 form floor: age 44 events 866, the last that names keys.ts 711; the hold by the bones' turns 0.0 mm from the hold as drawn (the probe's own check)
+P rough seed 21 form floor: age 44 END -49.9,780.3,-306.5 DRAWN -46.0,794.6,-300.9 DRAWN less END +3.9, +14.3, +5.6 = 15.9 mm | first event after keys.ts: sal/built/man.ts:2378
+P rough seed 21 form floor: age 44 MOVE 1 at event 828: +3.9, +14.3, +5.6 = 15.9 mm | before: liftBlendClearance sal/built/man.ts:628 < sal/built/man.ts:2387 | after: liftBlendClearance sal/built/man.ts:631 < sal/built/man.ts:2387
+P rough seed 21 form floor: age 44 LOW at END (second drawing of the tick: events 866, END 0.0 mm from the first's): hold 40.3 over felt | worst tip of little_3_R 15.7 under top + 2 mm (-13.7 over felt, 191.3 out), from the hold: ahead +106.3 aside -68.1 up -54.0 | all under: tip of little_3_R 15.7, tip of ring_3_R 9.4, tip of middle_3_R 0.6
+P rough seed 21 form floor: age 44 MOVES 1; after the last event to the drawing's end 0.0 mm
+P rough seed 21 form floor: age 56 events 516, the last that names keys.ts 421; the hold by the bones' turns 0.0 mm from the hold as drawn (the probe's own check)
+P rough seed 21 form floor: age 56 END -83.0,752.0,-459.5 DRAWN -71.0,777.8,-444.3 DRAWN less END +11.9, +25.8, +15.2 = 32.3 mm | first event after keys.ts: sal/built/man.ts:2378
+P rough seed 21 form floor: age 56 MOVE 1 at event 478: +11.9, +25.8, +15.2 = 32.3 mm | before: liftBlendClearance sal/built/man.ts:628 < sal/built/man.ts:2387 | after: liftBlendClearance sal/built/man.ts:631 < sal/built/man.ts:2387
+P rough seed 21 form floor: age 56 LOW at END (second drawing of the tick: events 516, END 0.0 mm from the first's): hold 12.0 over felt | worst tip of little_3_R 29.8 under top + 2 mm (-27.8 over felt, 335.5 out), from the hold: ahead +112.3 aside -68.3 up -39.8 | all under: tip of little_3_R 29.8, tip of ring_3_R 21.4, tip of middle_3_R 11.1, little_3_R 5.4
+P rough seed 21 form floor: age 56 MOVES 1; after the last event to the drawing's end 0.0 mm
