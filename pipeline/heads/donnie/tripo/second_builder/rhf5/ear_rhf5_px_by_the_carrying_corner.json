@@ -1,0 +1,1836 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/hairline_px_from_his_by_the_corner_that_carries_them.py",
+ "says": "the film ears: rule RHF5's px from the seat by the corner that carries them, toward his or from it; a count in memory, no head file written",
+ "checkout": {
+  "commit": "dfaaf5c8ba847beb454233adfe155006355e05fe",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f"
+ },
+ "in": {
+  "path": "/dev/shm/t/w7.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+ },
+ "places": {
+  "file": "ear_rhf5_float32.json",
+  "sha256": "cbeacff89ed617c7f23a533fec0987094c51afea0f5818029d8a4308fcedd7dd"
+ },
+ "records": [
+  {
+   "file": "o2S.film.open.png.record.json",
+   "sha256": "8fe76d817f2966b94319b68d8bb3eca1039ee25570b50dd6913466f3db48a5b1"
+  },
+  {
+   "file": "o2S.film.open.13.png.record.json",
+   "sha256": "3b1c4b59d4efd404ae5773d4de6b0c652557137b112bad08e4777b4064f07d5c"
+  }
+ ],
+ "pointsMoved": 22,
+ "placesMoved": 22,
+ "trianglesWithAMovedCorner": 83,
+ "picture": [
+  1600,
+  900
+ ],
+ "stepMm": 0.25,
+ "placesWithMorePxFromHisThanTowardInAllTheSeatReads": [],
+ "fromTheSeat": {
+  "o2S.film.open.png.record.json at 26.3": {
+   "pxThatChangeByOver0p25MmWhereHisFileHasAPlace": 161,
+   "ofThosePxWhoseFrontTriangleAtStandingHasNoMovedCorner": 0,
+   "byTheCarryingCorner": [
+    {
+     "point": 14030,
+     "pointsThatShareThePlace": [
+      14030
+     ],
+     "placeMm": [
+      100.3,
+      -38.1,
+      -120.4
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14081,
+     "pointsThatShareThePlace": [
+      14081
+     ],
+     "placeMm": [
+      98.6,
+      -34.6,
+      -123.9
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14095,
+     "pointsThatShareThePlace": [
+      14095
+     ],
+     "placeMm": [
+      105.6,
+      -34.0,
+      -118.1
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14109,
+     "pointsThatShareThePlace": [
+      14109
+     ],
+     "placeMm": [
+      105.4,
+      -32.5,
+      -119.7
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14197,
+     "pointsThatShareThePlace": [
+      14197
+     ],
+     "placeMm": [
+      105.7,
+      -30.7,
+      -120.7
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14305,
+     "pointsThatShareThePlace": [
+      14305
+     ],
+     "placeMm": [
+      101.3,
+      -28.6,
+      -123.8
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14711,
+     "pointsThatShareThePlace": [
+      14711
+     ],
+     "placeMm": [
+      115.0,
+      14.4,
+      -127.4
+     ],
+     "moveMm": 0.422,
+     "px": 6,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 5,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 1,
+     "towardHis": 5,
+     "fromHis": 1,
+     "middleOfOurDepthLessHisAtStandingMm": -0.729
+    },
+    {
+     "point": 14730,
+     "pointsThatShareThePlace": [
+      14730
+     ],
+     "placeMm": [
+      119.6,
+      6.3,
+      -138.3
+     ],
+     "moveMm": 1.0,
+     "px": 80,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 50,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 30,
+     "towardHis": 30,
+     "fromHis": 50,
+     "middleOfOurDepthLessHisAtStandingMm": -0.098
+    },
+    {
+     "point": 14776,
+     "pointsThatShareThePlace": [
+      14776
+     ],
+     "placeMm": [
+      114.1,
+      16.5,
+      -132.7
+     ],
+     "moveMm": 0.075,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14780,
+     "pointsThatShareThePlace": [
+      14780
+     ],
+     "placeMm": [
+      114.5,
+      17.1,
+      -134.9
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14786,
+     "pointsThatShareThePlace": [
+      14786
+     ],
+     "placeMm": [
+      117.7,
+      16.1,
+      -129.5
+     ],
+     "moveMm": 1.0,
+     "px": 17,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 17,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 17,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": -6.157
+    },
+    {
+     "point": 14789,
+     "pointsThatShareThePlace": [
+      14789
+     ],
+     "placeMm": [
+      121.7,
+      8.2,
+      -141.4
+     ],
+     "moveMm": 1.0,
+     "px": 51,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 26,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 25,
+     "towardHis": 17,
+     "fromHis": 34,
+     "middleOfOurDepthLessHisAtStandingMm": -0.033
+    },
+    {
+     "point": 14790,
+     "pointsThatShareThePlace": [
+      14790
+     ],
+     "placeMm": [
+      118.0,
+      16.6,
+      -131.9
+     ],
+     "moveMm": 0.024,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14792,
+     "pointsThatShareThePlace": [
+      14792
+     ],
+     "placeMm": [
+      118.5,
+      17.2,
+      -134.1
+     ],
+     "moveMm": 0.422,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14795,
+     "pointsThatShareThePlace": [
+      14795
+     ],
+     "placeMm": [
+      121.3,
+      10.3,
+      -141.9
+     ],
+     "moveMm": 0.1,
+     "px": 7,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 6,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 1,
+     "towardHis": 6,
+     "fromHis": 1,
+     "middleOfOurDepthLessHisAtStandingMm": -1.819
+    },
+    {
+     "point": 15294,
+     "pointsThatShareThePlace": [
+      15294
+     ],
+     "placeMm": [
+      -99.8,
+      -33.0,
+      -124.8
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 15304,
+     "pointsThatShareThePlace": [
+      15304
+     ],
+     "placeMm": [
+      -100.8,
+      -31.7,
+      -125.1
+     ],
+     "moveMm": 0.056,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 15353,
+     "pointsThatShareThePlace": [
+      15353
+     ],
+     "placeMm": [
+      -101.5,
+      -27.3,
+      -123.0
+     ],
+     "moveMm": 0.562,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 15395,
+     "pointsThatShareThePlace": [
+      15395
+     ],
+     "placeMm": [
+      -105.5,
+      -32.8,
+      -119.6
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 15433,
+     "pointsThatShareThePlace": [
+      15433
+     ],
+     "placeMm": [
+      -98.7,
+      -37.4,
+      -121.7
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 15446,
+     "pointsThatShareThePlace": [
+      15446
+     ],
+     "placeMm": [
+      -98.4,
+      -34.8,
+      -123.8
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 15493,
+     "pointsThatShareThePlace": [
+      15493
+     ],
+     "placeMm": [
+      -105.5,
+      -33.3,
+      -119.1
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    }
+   ],
+   "placesWhosePxGoFromHisInMorePxThanToward": [
+    14730,
+    14789
+   ]
+  },
+  "o2S.film.open.13.png.record.json at 13.3": {
+   "pxThatChangeByOver0p25MmWhereHisFileHasAPlace": 657,
+   "ofThosePxWhoseFrontTriangleAtStandingHasNoMovedCorner": 0,
+   "byTheCarryingCorner": [
+    {
+     "point": 14030,
+     "pointsThatShareThePlace": [
+      14030
+     ],
+     "placeMm": [
+      100.3,
+      -38.1,
+      -120.4
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14081,
+     "pointsThatShareThePlace": [
+      14081
+     ],
+     "placeMm": [
+      98.6,
+      -34.6,
+      -123.9
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14095,
+     "pointsThatShareThePlace": [
+      14095
+     ],
+     "placeMm": [
+      105.6,
+      -34.0,
+      -118.1
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14109,
+     "pointsThatShareThePlace": [
+      14109
+     ],
+     "placeMm": [
+      105.4,
+      -32.5,
+      -119.7
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14197,
+     "pointsThatShareThePlace": [
+      14197
+     ],
+     "placeMm": [
+      105.7,
+      -30.7,
+      -120.7
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14305,
+     "pointsThatShareThePlace": [
+      14305
+     ],
+     "placeMm": [
+      101.3,
+      -28.6,
+      -123.8
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14711,
+     "pointsThatShareThePlace": [
+      14711
+     ],
+     "placeMm": [
+      115.0,
+      14.4,
+      -127.4
+     ],
+     "moveMm": 0.422,
+     "px": 40,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 37,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 3,
+     "towardHis": 35,
+     "fromHis": 5,
+     "middleOfOurDepthLessHisAtStandingMm": -1.305
+    },
+    {
+     "point": 14730,
+     "pointsThatShareThePlace": [
+      14730
+     ],
+     "placeMm": [
+      119.6,
+      6.3,
+      -138.3
+     ],
+     "moveMm": 1.0,
+     "px": 315,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 205,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 110,
+     "towardHis": 113,
+     "fromHis": 202,
+     "middleOfOurDepthLessHisAtStandingMm": -0.076
+    },
+    {
+     "point": 14776,
+     "pointsThatShareThePlace": [
+      14776
+     ],
+     "placeMm": [
+      114.1,
+      16.5,
+      -132.7
+     ],
+     "moveMm": 0.075,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14780,
+     "pointsThatShareThePlace": [
+      14780
+     ],
+     "placeMm": [
+      114.5,
+      17.1,
+      -134.9
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14786,
+     "pointsThatShareThePlace": [
+      14786
+     ],
+     "placeMm": [
+      117.7,
+      16.1,
+      -129.5
+     ],
+     "moveMm": 1.0,
+     "px": 66,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 66,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 66,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": -6.919
+    },
+    {
+     "point": 14789,
+     "pointsThatShareThePlace": [
+      14789
+     ],
+     "placeMm": [
+      121.7,
+      8.2,
+      -141.4
+     ],
+     "moveMm": 1.0,
+     "px": 213,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 115,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 98,
+     "towardHis": 75,
+     "fromHis": 138,
+     "middleOfOurDepthLessHisAtStandingMm": -0.031
+    },
+    {
+     "point": 14790,
+     "pointsThatShareThePlace": [
+      14790
+     ],
+     "placeMm": [
+      118.0,
+      16.6,
+      -131.9
+     ],
+     "moveMm": 0.024,
+     "px": 1,
+     "stoodBeforeHisAndComesNearer_outPastHis": 1,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 1,
+     "middleOfOurDepthLessHisAtStandingMm": -1.971
+    },
+    {
+     "point": 14792,
+     "pointsThatShareThePlace": [
+      14792
+     ],
+     "placeMm": [
+      118.5,
+      17.2,
+      -134.1
+     ],
+     "moveMm": 0.422,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14795,
+     "pointsThatShareThePlace": [
+      14795
+     ],
+     "placeMm": [
+      121.3,
+      10.3,
+      -141.9
+     ],
+     "moveMm": 0.1,
+     "px": 22,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 21,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 1,
+     "towardHis": 21,
+     "fromHis": 1,
+     "middleOfOurDepthLessHisAtStandingMm": -1.607
+    },
+    {
+     "point": 15294,
+     "pointsThatShareThePlace": [
+      15294
+     ],
+     "placeMm": [
+      -99.8,
+      -33.0,
+      -124.8
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 15304,
+     "pointsThatShareThePlace": [
+      15304
+     ],
+     "placeMm": [
+      -100.8,
+      -31.7,
+      -125.1
+     ],
+     "moveMm": 0.056,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 15353,
+     "pointsThatShareThePlace": [
+      15353
+     ],
+     "placeMm": [
+      -101.5,
+      -27.3,
+      -123.0
+     ],
+     "moveMm": 0.562,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 15395,
+     "pointsThatShareThePlace": [
+      15395
+     ],
+     "placeMm": [
+      -105.5,
+      -32.8,
+      -119.6
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 15433,
+     "pointsThatShareThePlace": [
+      15433
+     ],
+     "placeMm": [
+      -98.7,
+      -37.4,
+      -121.7
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 15446,
+     "pointsThatShareThePlace": [
+      15446
+     ],
+     "placeMm": [
+      -98.4,
+      -34.8,
+      -123.8
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 15493,
+     "pointsThatShareThePlace": [
+      15493
+     ],
+     "placeMm": [
+      -105.5,
+      -33.3,
+      -119.1
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    }
+   ],
+   "placesWhosePxGoFromHisInMorePxThanToward": [
+    14730,
+    14789,
+    14790
+   ]
+  },
+  "o2S.film.open.png.record.json at 26.3 MIRRORED": {
+   "pxThatChangeByOver0p25MmWhereHisFileHasAPlace": 0,
+   "ofThosePxWhoseFrontTriangleAtStandingHasNoMovedCorner": 0,
+   "byTheCarryingCorner": [
+    {
+     "point": 14030,
+     "pointsThatShareThePlace": [
+      14030
+     ],
+     "placeMm": [
+      100.3,
+      -38.1,
+      -120.4
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14081,
+     "pointsThatShareThePlace": [
+      14081
+     ],
+     "placeMm": [
+      98.6,
+      -34.6,
+      -123.9
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14095,
+     "pointsThatShareThePlace": [
+      14095
+     ],
+     "placeMm": [
+      105.6,
+      -34.0,
+      -118.1
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14109,
+     "pointsThatShareThePlace": [
+      14109
+     ],
+     "placeMm": [
+      105.4,
+      -32.5,
+      -119.7
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14197,
+     "pointsThatShareThePlace": [
+      14197
+     ],
+     "placeMm": [
+      105.7,
+      -30.7,
+      -120.7
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14305,
+     "pointsThatShareThePlace": [
+      14305
+     ],
+     "placeMm": [
+      101.3,
+      -28.6,
+      -123.8
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14711,
+     "pointsThatShareThePlace": [
+      14711
+     ],
+     "placeMm": [
+      115.0,
+      14.4,
+      -127.4
+     ],
+     "moveMm": 0.422,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14730,
+     "pointsThatShareThePlace": [
+      14730
+     ],
+     "placeMm": [
+      119.6,
+      6.3,
+      -138.3
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14776,
+     "pointsThatShareThePlace": [
+      14776
+     ],
+     "placeMm": [
+      114.1,
+      16.5,
+      -132.7
+     ],
+     "moveMm": 0.075,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14780,
+     "pointsThatShareThePlace": [
+      14780
+     ],
+     "placeMm": [
+      114.5,
+      17.1,
+      -134.9
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14786,
+     "pointsThatShareThePlace": [
+      14786
+     ],
+     "placeMm": [
+      117.7,
+      16.1,
+      -129.5
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14789,
+     "pointsThatShareThePlace": [
+      14789
+     ],
+     "placeMm": [
+      121.7,
+      8.2,
+      -141.4
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14790,
+     "pointsThatShareThePlace": [
+      14790
+     ],
+     "placeMm": [
+      118.0,
+      16.6,
+      -131.9
+     ],
+     "moveMm": 0.024,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14792,
+     "pointsThatShareThePlace": [
+      14792
+     ],
+     "placeMm": [
+      118.5,
+      17.2,
+      -134.1
+     ],
+     "moveMm": 0.422,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14795,
+     "pointsThatShareThePlace": [
+      14795
+     ],
+     "placeMm": [
+      121.3,
+      10.3,
+      -141.9
+     ],
+     "moveMm": 0.1,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 15294,
+     "pointsThatShareThePlace": [
+      15294
+     ],
+     "placeMm": [
+      -99.8,
+      -33.0,
+      -124.8
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 15304,
+     "pointsThatShareThePlace": [
+      15304
+     ],
+     "placeMm": [
+      -100.8,
+      -31.7,
+      -125.1
+     ],
+     "moveMm": 0.056,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 15353,
+     "pointsThatShareThePlace": [
+      15353
+     ],
+     "placeMm": [
+      -101.5,
+      -27.3,
+      -123.0
+     ],
+     "moveMm": 0.562,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 15395,
+     "pointsThatShareThePlace": [
+      15395
+     ],
+     "placeMm": [
+      -105.5,
+      -32.8,
+      -119.6
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 15433,
+     "pointsThatShareThePlace": [
+      15433
+     ],
+     "placeMm": [
+      -98.7,
+      -37.4,
+      -121.7
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 15446,
+     "pointsThatShareThePlace": [
+      15446
+     ],
+     "placeMm": [
+      -98.4,
+      -34.8,
+      -123.8
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 15493,
+     "pointsThatShareThePlace": [
+      15493
+     ],
+     "placeMm": [
+      -105.5,
+      -33.3,
+      -119.1
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    }
+   ],
+   "placesWhosePxGoFromHisInMorePxThanToward": []
+  },
+  "o2S.film.open.13.png.record.json at 13.3 MIRRORED": {
+   "pxThatChangeByOver0p25MmWhereHisFileHasAPlace": 3,
+   "ofThosePxWhoseFrontTriangleAtStandingHasNoMovedCorner": 0,
+   "byTheCarryingCorner": [
+    {
+     "point": 14030,
+     "pointsThatShareThePlace": [
+      14030
+     ],
+     "placeMm": [
+      100.3,
+      -38.1,
+      -120.4
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14081,
+     "pointsThatShareThePlace": [
+      14081
+     ],
+     "placeMm": [
+      98.6,
+      -34.6,
+      -123.9
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14095,
+     "pointsThatShareThePlace": [
+      14095
+     ],
+     "placeMm": [
+      105.6,
+      -34.0,
+      -118.1
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14109,
+     "pointsThatShareThePlace": [
+      14109
+     ],
+     "placeMm": [
+      105.4,
+      -32.5,
+      -119.7
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14197,
+     "pointsThatShareThePlace": [
+      14197
+     ],
+     "placeMm": [
+      105.7,
+      -30.7,
+      -120.7
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14305,
+     "pointsThatShareThePlace": [
+      14305
+     ],
+     "placeMm": [
+      101.3,
+      -28.6,
+      -123.8
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14711,
+     "pointsThatShareThePlace": [
+      14711
+     ],
+     "placeMm": [
+      115.0,
+      14.4,
+      -127.4
+     ],
+     "moveMm": 0.422,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14730,
+     "pointsThatShareThePlace": [
+      14730
+     ],
+     "placeMm": [
+      119.6,
+      6.3,
+      -138.3
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14776,
+     "pointsThatShareThePlace": [
+      14776
+     ],
+     "placeMm": [
+      114.1,
+      16.5,
+      -132.7
+     ],
+     "moveMm": 0.075,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14780,
+     "pointsThatShareThePlace": [
+      14780
+     ],
+     "placeMm": [
+      114.5,
+      17.1,
+      -134.9
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14786,
+     "pointsThatShareThePlace": [
+      14786
+     ],
+     "placeMm": [
+      117.7,
+      16.1,
+      -129.5
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14789,
+     "pointsThatShareThePlace": [
+      14789
+     ],
+     "placeMm": [
+      121.7,
+      8.2,
+      -141.4
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14790,
+     "pointsThatShareThePlace": [
+      14790
+     ],
+     "placeMm": [
+      118.0,
+      16.6,
+      -131.9
+     ],
+     "moveMm": 0.024,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14792,
+     "pointsThatShareThePlace": [
+      14792
+     ],
+     "placeMm": [
+      118.5,
+      17.2,
+      -134.1
+     ],
+     "moveMm": 0.422,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 14795,
+     "pointsThatShareThePlace": [
+      14795
+     ],
+     "placeMm": [
+      121.3,
+      10.3,
+      -141.9
+     ],
+     "moveMm": 0.1,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 15294,
+     "pointsThatShareThePlace": [
+      15294
+     ],
+     "placeMm": [
+      -99.8,
+      -33.0,
+      -124.8
+     ],
+     "moveMm": 1.0,
+     "px": 3,
+     "stoodBeforeHisAndComesNearer_outPastHis": 1,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 2,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 2,
+     "fromHis": 1,
+     "middleOfOurDepthLessHisAtStandingMm": 13.018
+    },
+    {
+     "point": 15304,
+     "pointsThatShareThePlace": [
+      15304
+     ],
+     "placeMm": [
+      -100.8,
+      -31.7,
+      -125.1
+     ],
+     "moveMm": 0.056,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 15353,
+     "pointsThatShareThePlace": [
+      15353
+     ],
+     "placeMm": [
+      -101.5,
+      -27.3,
+      -123.0
+     ],
+     "moveMm": 0.562,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 15395,
+     "pointsThatShareThePlace": [
+      15395
+     ],
+     "placeMm": [
+      -105.5,
+      -32.8,
+      -119.6
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 15433,
+     "pointsThatShareThePlace": [
+      15433
+     ],
+     "placeMm": [
+      -98.7,
+      -37.4,
+      -121.7
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 15446,
+     "pointsThatShareThePlace": [
+      15446
+     ],
+     "placeMm": [
+      -98.4,
+      -34.8,
+      -123.8
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    },
+    {
+     "point": 15493,
+     "pointsThatShareThePlace": [
+      15493
+     ],
+     "placeMm": [
+      -105.5,
+      -33.3,
+      -119.1
+     ],
+     "moveMm": 1.0,
+     "px": 0,
+     "stoodBeforeHisAndComesNearer_outPastHis": 0,
+     "stoodBeforeHisAndGoesBack": 0,
+     "stoodBehindHisAndComesNearer": 0,
+     "stoodBehindHisAndGoesFartherBack_inUnderHis": 0,
+     "towardHis": 0,
+     "fromHis": 0,
+     "middleOfOurDepthLessHisAtStandingMm": null
+    }
+   ],
+   "placesWhosePxGoFromHisInMorePxThanToward": []
+  }
+ }
+}

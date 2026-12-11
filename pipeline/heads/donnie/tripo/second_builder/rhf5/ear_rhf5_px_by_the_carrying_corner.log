@@ -1,0 +1,8 @@
+start 8:23:06 PM film ecafd11e his 0e612e02 record cbeacff8
+points moved 22 ; greatest move mm 1.0 ; mean 0.757
+seat 26.3 {'pxThatChangeByOver0p25MmWhereHisFileHasAPlace': 161, 'ofThosePxWhoseFrontTriangleAtStandingHasNoMovedCorner': 0, 'placesWhosePxGoFromHisInMorePxThanToward': [14730, 14789]}
+seat 13.3 {'pxThatChangeByOver0p25MmWhereHisFileHasAPlace': 657, 'ofThosePxWhoseFrontTriangleAtStandingHasNoMovedCorner': 0, 'placesWhosePxGoFromHisInMorePxThanToward': [14730, 14789, 14790]}
+seat 26.3 MIRRORED {'pxThatChangeByOver0p25MmWhereHisFileHasAPlace': 0, 'ofThosePxWhoseFrontTriangleAtStandingHasNoMovedCorner': 0, 'placesWhosePxGoFromHisInMorePxThanToward': []}
+seat 13.3 MIRRORED {'pxThatChangeByOver0p25MmWhereHisFileHasAPlace': 3, 'ofThosePxWhoseFrontTriangleAtStandingHasNoMovedCorner': 0, 'placesWhosePxGoFromHisInMorePxThanToward': []}
+places with more px from his than toward in all the seat reads []
+exit 0 8:24:54 PM

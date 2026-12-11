@@ -4869,3 +4869,29 @@ in each seat read, the px (over 0.25 mm, where his file has a place) that its mo
 reader's list "in all the seat reads" will not be quoted for the ears (each ear is seen from one side); the rows by seat
 are. It names no bar and words no rule; if a list of places comes of it, a rule is worded only with its bars and counted
 before anything else. Counts in memory; the film read, not written; no film byte changes.
+
+## 8:28 PM MT, Dec 10: job 1186 READ (108 s): the film ears: two places carry nearly all of RHF5's px from his; words for the next counts (jobs 1187 to 1189) pushed BEFORE they run; NO build
+
+Report: second_builder/rhf5/ear_rhf5_px_by_the_carrying_corner.json and .log (tool at dfaaf5c8b; film ecafd11e read, not
+written). Counts in memory on RHF5's float32 record. The reader names a place by its lowest ROW of the head draw (the ear
+tool's "place" numbers are another numbering). MEASURED by the reader's rows, seat 26.3; 13.3 (mirrored: 0 px; 3 px, 2
+toward and 1 from, at row 15294's place):
+- Px that change by over 0.25 mm where his file has a place: 161; 657; none of them on a front triangle with no moved
+  corner.
+- Row 14730's place (move 1.0 mm): toward / from his 30 / 50; 113 / 202. Row 14789's place (1.0 mm): 17 / 34; 75 / 138.
+- Row 14786's place (1.0 mm): 17 / 0; 66 / 0. Row 14711's (0.422 mm): 5 / 1; 35 / 5. Row 14795's (0.1 mm): 6 / 1; 21 / 1.
+  Row 14790's (0.024 mm): 0 / 0; 0 / 1.
+- The other 16 moved places carry no px over 0.25 mm in any of the four seat reads.
+So the places of rows 14730 and 14789 carry 84 of the 86 px from his at 26.3 and 340 of the 347 at 13.3 (by my sums).
+
+THE NEXT COUNTS, in words (in memory alone; the film alone; no head file written): RHF5's float32 record with the moves
+of the rows at the places of rows 14730 and 14789 multiplied by a factor, each place rounded to float32 again, the other
+rows kept bit for bit; the five bars of 4:20 AM read from those moves; then the seat reader toward his / from his.
+Job 1187: the factor 1 (a check of the new tool on itself: it must read job 1184's numbers). Job 1188: the factor 0.5.
+Job 1189: the factor 0 (the two places left out). No rule is run again and no pass.
+THE BARS: the five of 4:20 AM, word for word, not moved. Set beside them (a read of mine, no bar): of the px changed by
+over 0.25 mm, toward his against from his, and their middle distance to his standing and with the moves.
+STATED beforehand: the outcome is UNKNOWN; bar 1 can read red when a place that brought his points under 3 mm is
+shortened. I offer no rule that reads red on a bar, and none whose changed px read farther from his in the middle than
+at standing. Nothing is built without the lead's word; a build would change film bytes (B5784).
+Tool: `ear_a_float32_records_places_with_some_rows_moves_times_a_factor_against_the_five_bars.py`.
