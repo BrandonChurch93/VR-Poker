@@ -1052,3 +1052,4 @@ State at 12:29 PM MT, Dec 9:
 - 2:05 AM MT Dec 11: heartbeat, this file alone, while job 1225 runs: lid draw 2 of 6 said exit 0 at 2:02 AM (draw 1 at 1:45 AM).
 - 2:24 AM MT Dec 11: heartbeat, this file alone, while job 1225 runs: lid draw 3 of 6 (the last of frame first) said exit 0 at 2:19 AM.
 - 2:43 AM MT Dec 11: heartbeat, this file alone, while job 1225 runs: lid draw 4 of 6 (frame cards, 1) said exit 0 at 2:35 AM.
+- 3:02 AM MT Dec 11: heartbeat, this file alone, while job 1225 runs: lid draw 5 of 6 said exit 0 at 2:52 AM; draw 6 runs.
