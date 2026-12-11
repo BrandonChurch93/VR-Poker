@@ -1,0 +1,215 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/records_of_a_copy_beside_the_folders.py",
+ "copy": "/dev/shm/x/fold.rhf6",
+ "folder": "pipeline/heads/donnie/tripo",
+ "keysCountedApart": [
+  "at",
+  "checkout",
+  "commit",
+  "drawnFrom",
+  "file",
+  "fitReport",
+  "fitted",
+  "from",
+  "glb",
+  "in",
+  "jobs",
+  "json",
+  "made",
+  "name",
+  "out",
+  "path",
+  "picture",
+  "raw",
+  "record",
+  "report",
+  "says",
+  "sha256",
+  "still",
+  "stills",
+  "tool",
+  "toolSha256",
+  "trace",
+  "when"
+ ],
+ "records": {
+  "shape_normals_at_the_laugh_and_the_blink.json": {
+   "leavesInBoth": 188,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 1,
+   "theGreatestSix": [
+    {
+     "path": "/tiers/film/faces/widestSpeech/allOfTheHead/offOver10Deg",
+     "copy": 2555,
+     "folder": 2554
+    }
+   ],
+   "valuesThatAreWordsAndDiffer": 1,
+   "theFirstFour": [
+    {
+     "path": "/tiers/film/headSha256",
+     "copy": "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b",
+     "folder": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963c"
+    }
+   ],
+   "leavesDifferingUnderTheKeysCountedApart": 0,
+   "filesThatDifferFromTheCommitInTheCopysRecord": []
+  },
+  "mustache_on_the_page.json": {
+   "leavesInBoth": 355,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 5,
+   "theFirstFour": [
+    {
+     "path": "/tiers/film/headSha256",
+     "copy": "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b",
+     "folder": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963c"
+    },
+    {
+     "path": "/tiers/film/rest/stillSha256",
+     "copy": "31b30390bc3450e54f7d31e3bb34508045a3adae23585ef1a13e89fad802",
+     "folder": "09e830223abe70170fe9660ee7ea02bd90247e8f3a1b20b9a8ed3a6baf86"
+    },
+    {
+     "path": "/tiers/film/rest/headSha256",
+     "copy": "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b",
+     "folder": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963c"
+    },
+    {
+     "path": "/tiers/film/laugh/stillSha256",
+     "copy": "d91e8ff51671f24f8520dbbf59c8c382472869898f03c6c5335499040180",
+     "folder": "1479d6d7900a812fcbc6a2d7a116cde93b520df0d987501195b2bd7f7f77"
+    }
+   ],
+   "leavesDifferingUnderTheKeysCountedApart": 1,
+   "filesThatDifferFromTheCommitInTheCopysRecord": [
+    0
+   ]
+  },
+  "lower_lip_top_band_on_the_page.json": {
+   "leavesInBoth": 251,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 3,
+   "theFirstFour": [
+    {
+     "path": "/tiers/film/headSha256",
+     "copy": "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b",
+     "folder": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963c"
+    },
+    {
+     "path": "/tiers/film/rest/stillSha256",
+     "copy": "31b30390bc3450e54f7d31e3bb34508045a3adae23585ef1a13e89fad802",
+     "folder": "09e830223abe70170fe9660ee7ea02bd90247e8f3a1b20b9a8ed3a6baf86"
+    },
+    {
+     "path": "/tiers/film/laugh/stillSha256",
+     "copy": "d91e8ff51671f24f8520dbbf59c8c382472869898f03c6c5335499040180",
+     "folder": "1479d6d7900a812fcbc6a2d7a116cde93b520df0d987501195b2bd7f7f77"
+    }
+   ],
+   "leavesDifferingUnderTheKeysCountedApart": 1,
+   "filesThatDifferFromTheCommitInTheCopysRecord": [
+    0
+   ]
+  },
+  "lower_lip_on_the_page.json": {
+   "leavesInBoth": 1148,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 3,
+   "theFirstFour": [
+    {
+     "path": "/tiers/film/headSha256",
+     "copy": "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b",
+     "folder": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963c"
+    },
+    {
+     "path": "/tiers/film/rest/pictureSha256",
+     "copy": "31b30390bc3450e54f7d31e3bb34508045a3adae23585ef1a13e89fad802",
+     "folder": "09e830223abe70170fe9660ee7ea02bd90247e8f3a1b20b9a8ed3a6baf86"
+    },
+    {
+     "path": "/tiers/film/laugh/pictureSha256",
+     "copy": "d91e8ff51671f24f8520dbbf59c8c382472869898f03c6c5335499040180",
+     "folder": "1479d6d7900a812fcbc6a2d7a116cde93b520df0d987501195b2bd7f7f77"
+    }
+   ],
+   "leavesDifferingUnderTheKeysCountedApart": 1,
+   "filesThatDifferFromTheCommitInTheCopysRecord": [
+    0
+   ]
+  },
+  "lips_on_the_page.json": {
+   "leavesInBoth": 1367,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 3,
+   "theFirstFour": [
+    {
+     "path": "/tiers/film/headSha256",
+     "copy": "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b",
+     "folder": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963c"
+    },
+    {
+     "path": "/tiers/film/rest/stillSha256",
+     "copy": "31b30390bc3450e54f7d31e3bb34508045a3adae23585ef1a13e89fad802",
+     "folder": "09e830223abe70170fe9660ee7ea02bd90247e8f3a1b20b9a8ed3a6baf86"
+    },
+    {
+     "path": "/tiers/film/laugh/stillSha256",
+     "copy": "d91e8ff51671f24f8520dbbf59c8c382472869898f03c6c5335499040180",
+     "folder": "1479d6d7900a812fcbc6a2d7a116cde93b520df0d987501195b2bd7f7f77"
+    }
+   ],
+   "leavesDifferingUnderTheKeysCountedApart": 1,
+   "filesThatDifferFromTheCommitInTheCopysRecord": [
+    0
+   ]
+  },
+  "lips_bands_along_the_skin.json": {
+   "leavesInBoth": 1463,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 1,
+   "theFirstFour": [
+    {
+     "path": "/tiers/film/headSha256",
+     "copy": "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b",
+     "folder": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963c"
+    }
+   ],
+   "leavesDifferingUnderTheKeysCountedApart": 0,
+   "filesThatDifferFromTheCommitInTheCopysRecord": []
+  },
+  "doubled_pairs_in_front_of_the_skin_at_the_laugh.json": {
+   "leavesInBoth": 7575,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 1,
+   "theFirstFour": [
+    {
+     "path": "/tiers/film/headSha256",
+     "copy": "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b",
+     "folder": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963c"
+    }
+   ],
+   "leavesDifferingUnderTheKeysCountedApart": 1,
+   "filesThatDifferFromTheCommitInTheCopysRecord": []
+  }
+ }
+}

@@ -5567,3 +5567,25 @@ A read on the scratch film calls nothing MET and places nothing.
   eye_aim_at_the_held_look_26_3_llvmpipe_named_film_sha256_a4ed93f6_on_3ee7ed37.json beside the folder's
   ..._ecafd11e_on_3ee7ed37.json, leaf by leaf, 93 leaves: 0 numbers part; 2 words part (the still's sha256 and
   the readAgain line) (`rhf6/unit_by_value/chain6j_aim_record_a4ed93f6_beside_the_folders_ecafd11e.json`).
+
+## The by-value read of the scratch film: chain 3's composing readers; ONE NUMBER PARTS (3:18 AM, Dec 11)
+
+A read on the scratch film calls nothing MET and places nothing. NECK STEP LEFT OUT in this copy.
+
+- MEASURED: job 1227 (chain 3, steps page,comp, on the rough; 179 s, exit 0): page rough, page compose and
+  composites each exit 0 (in chain 3a the last two said exit 1 for want of the rough's stills).
+- The copy's rows: 168 passed, 188 red by value, 6 unread. 9 rows are red by value that were unread before; each
+  of the 9 is red by value on the standing folder too (9 of 9 by whole names). Red by value on the folder and not
+  red by value here: 0.
+- Leaf by leaf, the seven records it wrote beside the folder's (188 to 7,575 leaves each): six read 0 numbers
+  apart. ONE NUMBER PARTS, in shape_normals_at_the_laugh_and_the_blink.json:
+  tiers/film/faces/widestSpeech/allOfTheHead/offOver10Deg reads 2,555 on the scratch film a4ed93f6 and 2,554 on
+  the standing film ecafd11e: over the whole head at the widest speech, one point more whose shaded normal stands
+  over 10 degrees off the moved surface's. The other leaves of that face are the same in both (points the face
+  moves 7,009; over 5 degrees 3,543; over 20 degrees 1,316; over 30 degrees 881; largest 166.2; mean 13.13;
+  52,230.8 mm2).
+- No row of shapes.test.mjs reads that leaf (its two rows of this file read laughPeak in the box and blink over
+  the whole head; rg). So no bar stands on it and no row turns on it.
+- Which point it is, and whether it lies in the ears the sixth rule moved: UNKNOWN until read.
+- The words that part are the head's sha256 and the stills' sha256.
+  (`rhf6/unit_by_value/chain3rj_records_scratch_beside_the_folders.json`)
