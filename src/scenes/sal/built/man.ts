@@ -24,7 +24,7 @@ import cigarSteps from "./cigar.json";
 import glassSteps from "./glass.json";
 import puffSteps from "./puff.json";
 import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, type CigarStepsRow, type Now } from "./played";
-import { keysHandOver, keysMoveOf, keysPlanAt, keysStepTick } from "./keys";
+import { keysFingersLevel, keysHandOver, keysMoveOf, keysPlanAt, keysStepTick } from "./keys";
 import { makeServeRig, MAX_LEAN_RAD, serveLeanAt, type ServePlan } from "./serve";
 import { makeTakeOffTracker, takeOffTrunkYawRad, type ShopTakeOff } from "./takeoff";
 import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear, type RightWatch } from "./sip";
@@ -462,6 +462,13 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const keysForeR = root.getObjectByName("forearm_R") ?? null;
   const keysHandR = root.getObjectByName("hand_R") ?? null;
   const keysCupR = root.getObjectByName("middle_1_R") ?? null;
+  // B6135 (3), scratch trial: the two fingers that hang lowest at the keys, and the finger they are levelled to (./keys.ts `keysFingersLevel`).
+  const keysLevelR = root.getObjectByName("middle_3_R") ?? null;
+  const keysFingersR = (["ring", "little"] as const).flatMap((f) => {
+    const knuckle = root.getObjectByName(`${f}_1_R`);
+    const last = root.getObjectByName(`${f}_3_R`);
+    return knuckle && last ? [{ knuckle, last }] : [];
+  });
   const _kClipHold = new THREE.Vector3();
   const _kSh = new THREE.Vector3();
   root.updateMatrixWorld(true);
@@ -2376,6 +2383,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         // B5551 (1), scratch: the wrist's guard holds after the hand is levelled; the arm alone is turned after it.
         keysHandOver(keysUpperR, keysForeR, keysHandR, keysCupR, body.holds.R, wx, wy, wz, wx - _kSh.x, wz - _kSh.z, kw, () => wristGuard.apply());
         root.updateMatrixWorld(true);
+        // B6135 (3), scratch trial: his ring and little fingers no lower than his middle finger, so the lift below is less.
+        if (keysLevelR) keysFingersLevel(keysLevelR, keysFingersR, kw);
       } else {
         serveRig.applyArm(servePlan, () => wristGuard.apply());
       }

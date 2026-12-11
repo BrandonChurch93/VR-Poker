@@ -45,6 +45,10 @@ export const KEYS_BLEND_TICKS = 10;
 export const KEYS_ARM_ALONE_TURNS = 2;
 /** How far beyond the hold the knuckle `middle_1_R` stands with the hand level (measured 53.8 mm on the built body). */
 export const KEYS_KNUCKLE_M = 0.055;
+/** B6135 (3), scratch trial: where the lift reads a finger's tip, metres along its last bone (./man.ts `liftBlendClearance`, the tips). */
+export const KEYS_TIP_M = 0.035;
+/** B6135 (3), scratch trial: the most a finger is turned up at its knuckle at the keys, radians. */
+export const KEYS_FINGERS_TURN_MOST_RAD = 0.9;
 /** The most he leans for it (the take-off's own most for a carry, ./takeoff.ts). */
 export const KEYS_LEAN_MOST_RAD = (25 * Math.PI) / 180;
 
@@ -171,6 +175,37 @@ const levelHand = (hand: THREE.Object3D, cup: THREE.Object3D, hold: THREE.Object
   hand.parent!.getWorldQuaternion(_hPar);
   hand.quaternion.copy(_hPar.invert()).multiply(_hNow);
   hand.updateMatrixWorld(true);
+};
+
+/**
+ * B6135 (3), SCRATCH TRIAL, the lead's word of Dec 11, 2026, 2:55 AM MT: lessens the lift at the keys. MEASURED by the
+ * print of that morning (kit/notes/sal2/READ.b6135-print.md): the lift over the felt (./man.ts `liftBlendClearance`) is
+ * one turn driven by one point, the tip of his little finger, which hangs 34 to 36 mm under the hold while the tip of
+ * his index finger is level with it. After `keysHandOver`: each of `fingers` is turned up at its knuckle, as the room
+ * sees it, until the tip of its last bone stands no lower than the tip of `level`'s last bone, by `weight`. The tip is
+ * the lift's own point, `KEYS_TIP_M` along the last bone. The hold is the hand's and does not move. Nothing is kept.
+ */
+export const keysFingersLevel = (level: THREE.Object3D, fingers: readonly { knuckle: THREE.Object3D; last: THREE.Object3D }[], weight: number): void => {
+  if (!(weight > 1e-4)) return;
+  const wantY = _hC.set(0, KEYS_TIP_M, 0).applyMatrix4(level.matrixWorld).y;
+  for (const f of fingers) {
+    if (!f.knuckle.parent) continue;
+    f.knuckle.getWorldPosition(_hB);
+    _hH.set(0, KEYS_TIP_M, 0).applyMatrix4(f.last.matrixWorld);
+    if (_hH.y >= wantY) continue;
+    _hU.subVectors(_hH, _hB);
+    const r = _hU.length();
+    const horiz = Math.hypot(_hU.x, _hU.z);
+    if (!(r > 1e-6) || !(horiz > 1e-6)) continue;
+    const now = Math.asin(Math.max(-1, Math.min(1, _hU.y / r)));
+    const want = Math.asin(Math.max(-1, Math.min(1, (wantY - _hB.y) / r)));
+    const turn = Math.min(KEYS_FINGERS_TURN_MOST_RAD, (want - now) * Math.min(1, weight));
+    if (!(turn > 0)) continue;
+    // A level axis square to the finger seen from above: a turn about it by a positive angle lifts the tip.
+    _hAx.set(-_hU.z / horiz, 0, _hU.x / horiz);
+    _hQ.setFromAxisAngle(_hAx, turn);
+    turnInRoom(f.knuckle, _hQ);
+  }
 };
 
 /**
