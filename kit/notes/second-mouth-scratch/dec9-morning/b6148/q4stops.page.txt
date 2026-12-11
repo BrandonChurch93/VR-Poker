@@ -1,0 +1,34 @@
+q4stops PAGE. Written 3:52:27 AM MT Dec 11 (clock read). A PAPER ONLY: no film read, no draw, no make, no bar, no test, no paint key changed.
+MEASURED as sums: python3 -B q4stops.py > q4stops.out (b6148/); words pushed first at d0ff7903. Every number below is a RECKONING from numbers on file
+(q2ends.out, a13.out, a15.out, c101.out, the page's logs) unless it repeats one of them.
+
+RED FIRST: film row 13 stays RED, mine. A line of mine in Mail 419 and a15.page (P4) is STRUCK below (T2). Nothing here is made.
+
+T1 How the stills answer my key. The tip's film holds no key and its middle reads as bcbbbe7c's does (180.6 and 181.9 by rule P), so it stands in for
+   bcbbbe7c's with no key. With k the power in "reading with the key = reading without it x (mean gain) to the k":
+   from the seat, five rules: left k 0.24 to 0.33; right k 0.33 to 0.39. The page's own, from the front: left 0.26, right 0.40.
+   All twelve stand at 0.24 to 0.40. In step would be 1. So a reading falls far less than the gain does.
+T2 STRUCK: a15.page P4 and Mail 419's "the 9 left px would read 84 to 90 with no key, not dark". That took k = 1, which T1 speaks against.
+   By k 0.24 to 0.40 the 9 would read 57 to 70 with no key: dark at 9 of 9 by the test's 70. The 4 at the right: 48 to 86, dark at 2 or 3 of 4.
+   So by this reckoning the key is not what makes the 13 top-row px dark. It stands with P3 (the lit row under them carries the same gain).
+T3 The end columns. A px now under 90 would be lit with no key if it reads now at or over 70 to 77 (page x 774) or 66 to 74 (page x 905).
+   c101.out gives no Lum for the px of those columns but the dark ones at their foot. So whether the key alone keeps them unlit hangs on k and on
+   numbers I do not hold: UNKNOWN still.
+T4 The left stops that would set bcbbbe7c's left end at the copy's, from the seat. By rules P, C60, C95 and Z the left band's mean gain would be
+   0.93, 0.90, 0.87 and 0.95, where it is 0.712 now. By rule X the copy (0.978) stands over the tip's with no key at all (0.948): no stop reaches it.
+   Three pairs on paper, the middle stop and the end stop: (0.93, 0.78) gives 0.871; (0.95, 0.82) gives 0.899; (0.97, 0.87) gives 0.931.
+T5 What the page would read then, by its own k: left 0.874, 0.882, 0.890. Each is over the old bar's 0.84: RED. By B6089 (5) such a make is put on paper
+   and not made. With no key at all the tip's left reads 0.908 on the page.
+   Said the other way: under the old 0.84 the page lets the left band's mean gain be no more than about 0.74 (0.84 over 0.908, to the 1 over 0.26),
+   and by four rules the copy asks for 0.87 to 0.95.
+T6 The 9 top-row px under the pair (0.95, 0.82): 55 to 66, dark at 9 of 9. Lighter left stops would not move that count by this reckoning.
+T7 The right end: from the seat bcbbbe7c's reads within 0.041 of the copy by all five rules (q2ends). Nothing is reckoned for it.
+
+WHAT STANDS AGAINST ALL OF IT. The tip's film is another head's film: its lip edge differs (a13) and it shows gum at the ends where bcbbbe7c's shows
+none (Q16). k mixes the key with those. Only a draw measures, and none is asked here.
+
+FORECASTS (not blind: rough sums by hand came first). k 0.24 to 0.39: the tool gives 0.24 to 0.40 with the page's two. P4 falls to under 72: held (70 at
+most). The mean gain 0.87 to 0.95 by four rules, X out of reach: held. The page's left over 0.84 under such stops: held.
+
+UNKNOWN: k on bcbbbe7c's own film with no key; why k stands so far under 1 (the picture's coding, the lamps, the px a rule takes that are not tooth);
+the Lum of the end columns' px; what a lamp or a graphics card does.

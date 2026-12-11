@@ -33,3 +33,8 @@ FORECASTS
 
 UNKNOWN: what sets the top row dark beside the row under it; whether the page drew tooth or lip there; whether the key alone keeps the end columns unlit;
 the tip's end columns; whether Lum falls in step with the gain; what a lamp or a graphics card does.
+
+PUT RIGHT 3:52:27 AM MT Dec 11 (clock read). P4 is STRUCK. It took it that Lum falls in step with the gain. q2ends' own numbers speak against that: by twelve
+readings the power is 0.24 to 0.40, not 1 (b6148/q4stops.out, T1). By that power the 9 left px would read 57 to 70 with no key, dark at 9 of 9.
+P8 So by reckoning the key is not what makes the 13 top-row px dark, as P3 has it by files. P7's "the only thing of mine these numbers point at" is
+   struck with it for the 13; for the end columns it stays UNKNOWN (q4stops T3).
