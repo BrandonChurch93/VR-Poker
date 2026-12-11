@@ -171,98 +171,38 @@ is (my sum): upper lip lit 6, lower lip redder 4, lower lip's top
 rim 2, pale rim by the light alone 1, the hair's front edge bar by
 bar 3. Rows whose note is silent on the owner: not yet counted.
 
-Owner beside each kind, as far as read (12:25 PM MT; all sums mine;
-the long paper's last two blocks hold the kinds): of the 169, the
-note names whose the cause or the mend is for 25 rows (the faces'
-owner 2, the second mouth 2 and 6 with step UNKNOWN, Brandon's
-file 5, this head file 9, the head's shape at the laugh 1); says
-"cannot say" for 16; says "its mend may not be the head's" for 4
-(the chin's fold) and "the head's skin" for 2 (rough on the join);
-and for 122 says whose the bar or the look is, or nothing, and not
-whose the mend is (29 the faces' look or hold, 24 the body's draw,
-69 others). The 122 were read from cut sentences, not whole notes.
 
-The lower lids' 22, the note read whole (12:26 PM MT; shapes.test.mjs
-lines 805 to 819, the first builder's, STATED): "The cause read so
-far (B1961 (1), B1971 (2)): the painted disc stands 1.6 mm proud
-of the white's ball and comes through the lid's skin once the ball
-turns". So the note names a cause on the ball and says no owner of
-a mend. The standing rule "no eyeball point moved" lies across it.
-B1961 and B1971 themselves: not read by me. The rows stay on their
-own line (B6402 (1)); nothing is built on them.
+## Whose, by the rows' own notes (as it stands 12:33 PM MT, Dec 11)
 
-Set right 12:28 PM MT (the long paper's last block): with more notes
-read whole, the note names whose for 36 rows (the 25, and 11 more
-that name the head file: skin under the lower lip 4, left mouth
-corner 1, upper lip in the spoken frame 2, eyes' forwards 4); 16
-cannot say; 4 "may not be the head's"; 2 "the head's skin"; 111
-say no owner of a mend, 64 of them from whole notes and 47 from
-cut reads or none (all sums mine). The 122 above is now 111.
+Nine blocks stood here from 12:25 to 12:32 PM, each setting the
+one before right; they are drawn into this one table, and the long
+paper's foot holds each lot with the notes' words and lines. All
+sums are mine, by hand from the notes; quoted words are STATED.
 
-Set right 12:29 PM MT: the note names whose for 37 rows (mouth pocket
-1 more: "The cause in the file"); 16 cannot say; 4 "may not be the
-head's"; 2 "the head's skin"; 110 say no owner of a mend. Of the
-110, 31 rows' notes name a cause (the lower lids' 22, moved normal
-4, no skin drawn inside 4, closed smile 1); 24 rows stand on cut
-reads; five long notes' ends are not read. All sums mine.
+| The note says | Kinds (rows) | Rows |
+| --- | --- | --- |
+| The faces' owner's to lay | eyes held on the player 2 | 2 |
+| The second mouth's | lower lip's left corner at the hold 2; corners at the laugh's hold 6 (the second mouth's first, step UNKNOWN, B6411 (1)) | 8 |
+| Brandon's file (B970) | mustache's ends 1, mustache's colour 4 | 5 |
+| This head file: its rows, lining, skin's back or shapes | mouth corners on the page 4, open mouth no black piece 1, laugh: none of the head file's own 2, no lit px 1, no pale px 1, skin under the lower lip 4, left mouth corner 1, upper lip in the spoken frame 2, eyes' forwards 4, mouth pocket 1, lips' skin beside the corners 5, upper lip keeps its height 2 | 28 |
+| The head's shape at the laugh, not the paint | shade under the temple end 1 | 1 |
+| Named, in all | | 44 |
+| "cannot say" | upper lip lit 6, lower lip redder 4, lower lip's top rim 2, pale rim by the light alone 1, hair's front edge bar by bar 3 | 16 |
+| "its mend may not be the head's" | chin's fold 4 | 4 |
+| "the head's skin" | rough head on the join 2, picture-right corner at the carried hold 1 | 3 |
+| No owner of a mend: a cause is named | lower lids' 22 (the disc 1.6 mm proud of the ball), moved normal 4, no skin drawn inside 4, closed smile 1 | 31 |
+| No owner of a mend: red by name on software drawing (B3884 (4); MEASURED by title, d44a1255c) | lids from the seat 2, lids on the page 1 | 3 |
+| No owner of a mend: the bar is on the body's draw | chin on the page 14, at frame 171 8, jaw open widest 2 | 24 |
+| No owner of a mend: the bar's owner or nothing | upper lids at the look down 2, fold 3, lids at his laugh's peak 8, lids from the seat 1, eyes at the copy's size 3, each eye's dark part 2, the dark's share 4, eyes at the laugh 13.3 2, chin's depth 4, upper lip's point 2, eyes' discs 2, skin beside the hair's front edge 3, round black middle 1, eyes at rest 4, no band 1, no dark line 2 | 44 |
+| No owner of a mend, in all | | 102 |
+| All | | 169 |
 
-Notes read, a fourth lot (12:29 PM MT; all sums mine). One more kind's
-note names the head, 5 rows: lips' skin beside the mouth corners:
-"the corner pit at the laugh's hold ... is given to the head by
-both prints: the second mouth's (Report 125 ...) and
-corner_slit_by_points.py's" (STATED, mine of Dec 8). So, as it
-stands: the note names whose for 42 rows; 16 cannot say; 4 "may
-not be the head's"; 2 "the head's skin"; 105 say no owner of a
-mend. Sum 169. Read and naming no owner in this lot: jaw open
-widest 2, fold 3, eyes at the copy's size 3, skin beside the
-hair's front edge 3, round black middle 1. Not read, 7 rows:
-upper lids at the look down 2 and picture-right corner at the
-carried hold 1 (the reader took another text for their notes),
-eyes' discs 2 (the note is longer than the reader's 60 lines),
-upper lip keeps its height 2 (its middle was cut from my print).
-
-The 7 rows not read are read (12:31 PM MT; all sums mine; mailed at
-12:30 PM as 42, 16, 4, 2, 105 with 7 not read).
-- Upper lip keeps its height 2: "the shapes of the laugh draw the
-  band's lower edge up" (lines 1527 to 1529): names the file's
-  shapes. Named whose: 44.
-- Picture-right corner at the carried hold 1: "the line px are the
-  head's skin, not paler by the paint nor by COLOR_0; the points
-  there are lit by their normals at rest" (mine, of Dec 9): "the
-  head's skin": 3. The normals road stays closed.
-- Eyes' discs 2: "Read on the file alone: each eyeball's own
-  points and their colours"; no owner of a mend is said.
-- Upper lids at the look down 2: no note stands above the row;
-  its title: "the rough lid follows as the film lid does".
-As it stands: named 44; cannot say 16; "may not be the head's" 4;
-"the head's skin" 3; no owner of a mend 102. Sum 169. None left
-unread, but five long notes' ends (the third lot) are not read.
-
-The five long notes' ends are read (12:32 PM MT). Three end in words
-on how the row looks or on drawers and name no owner (no skin
-drawn inside, the dark's share, upper lip's point). Two name a
-drawer, STATED by the note (B3884 (4)): lids from the seat at 26.3
-and lids on the page: "the px stand on SwiftShader's stills and on
-none of the machine's GL's; by trace the skin faces the camera
-there and the ball stands 6 to 25 mm behind it"; the case on the
-software drawer is "red by name on software drawing". By a look of
-mine with no committed reader, 3 red rows of the standing folder
-carry those words in their names (lids from the seat 2, lids on
-the page 1); the third lids' row from the seat: its name not read.
-The sums stand: named 44; cannot say 16; "may not be the head's"
-4; "the head's skin" 3; no owner of a mend 102. No note is left
-unread to its end by me, by prints cut where I have said.
-
-Rows red by name among the 169 (12:32 PM MT). MEASURED by
-red_rows_whose_title_says_red_by_name.py (d44a1255c, committed
-before its run; record b6356/
-red_rows_whose_title_says_red_by_name_standing_folder.json): 3 of
-the 169 rows red by value carry "red by name on software drawing"
-in their own title, all rough: lids from the seat at 26.3, the
-look at his cards (it reads 2 px there) and eyeBlink 1 (1 and 0
-px); lids on the page, the look at his cards (7 px). STATED by
-their notes: B3884 (4) made them cases of the software drawer
-alone, "No bar is moved and no row is dropped." So of the 102 with
-no owner of a mend, 3 stand red by name already and 99 do not (my
-sum). The third red row of lids from the seat carries no such
-words.
+Limits. The notes were read from prints cut at 1,250 to 1,500
+characters with their ends read after; the reader
+kinds_and_the_words_of_their_notes_on_whose.py took another text
+for the note of three kinds, read by hand since. The 5 rows of
+mouth corners on the page and open mouth name the head file for
+their count and cannot say which light makes a px dark. The lower
+lids' 22 stay on their own line (B6402 (1)); the rule "no eyeball
+point moved" lies across the cause their note names. Nothing is
+built, turned, repainted or run on any of this.
