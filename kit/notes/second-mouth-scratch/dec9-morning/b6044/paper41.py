@@ -48,7 +48,7 @@ if mode == 'left':
         print(f" triangle {k} (points {I[k].tolist()}, parts {pt[k].tolist()}): {len(ps)} px, {sum(1 for p in ps if p['backBefore'])} with a skin's back before it, {sum(1 for p in ps if p['back'])} with a back between; the skin's front {min(mmv):.2f} to {max(mmv):.2f} mm behind, triangles {sk[:8]}{' ...' if len(sk) > 8 else ''}")
         z = (mid - eye) @ f; print(f"   its middle, px {Wd / 2 + ((mid - eye) @ r) / z / t * (Ht / 2):.1f},{Ht / 2 - ((mid - eye) @ u) / z / t * (Ht / 2):.1f}: {say(ln, {k})}")
         print(f"   the middle is {'BEHIND a skin face by %.2f mm' % max(before) if before else 'NOT behind a skin face'}")
-else:
+elif mode.startswith('px:'):
     x0, x1, y0, y1 = map(int, mode[3:].split(','))
     for y in range(y0, y1 + 1):
         for x in range(x0, x1 + 1):
