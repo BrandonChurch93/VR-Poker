@@ -790,3 +790,34 @@ Lines 1, 2 and 3 above were read again against the rows' bodies
 For 3: point_1457_rows_c_and_sp.json holds readings of the roughs
 cb12ef97, 5e9db3a0, 729b8e4f, 70f50376, fa1c1f2c and 22389dbb; none
 of 0ede6f9a or a8b7eb27.
+
+### The standing folder's 3 unread, and the lining by the join's box (12:05 PM MT)
+
+The standing folder's 3 unread are lines 3, 4 and 5 of the five
+above, read from `rhf6/unit_by_value/standing_folder.rows.json`
+(MEASURED: the same three row names, with 0ede6f9a in place of
+a8b7eb27). No fourth row.
+- Line 3, point 1457: `rows_c_and_sp.py` takes two stills drawn
+  by the hair's builder's tool in his game tree (its doc names
+  /tmp/n1457/t at his commit 656f81298a64). That tree is not on
+  this disk now (MEASURED: no such folder). The record's last
+  reading is of rough 22389dbb (28183c41b, Dec 7). A reading of
+  0ede6f9a needs his tree and two browser draws: not run, not
+  asked.
+- Lines 4 and 5: the block before this one.
+
+For the lead's owed word on the lining, what the first builder's
+reader's record already holds (`b6356/
+turned_under_the_lip_by_part_standing_pair.json`, MEASURED Dec 11,
+unchanged). The reader's doc says the join's mouth fit takes the
+head file's lining out inside one box (STATED there; the fit's
+file is not on this branch and I did not read it).
+At the widest speech face, turned triangles inside that box:
+- film ecafd11e: lining 244 of 458; rest of the skin 69 of 101.
+- rough 0ede6f9a: lining 23 of 27; rest of the skin 110 of 115.
+At jawOpen 0.678 alone: film lining 49 of 66, rest 6 of 17; rough
+lining 15 of 17, rest 27 of 27.
+So on film 214 turned lining triangles stand OUTSIDE the box the
+fit is said to clear (my sum, 458 less 244). What the fitted head
+reads there is UNKNOWN to me: the reader has a --fitted road and I
+have not run it.
