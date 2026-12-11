@@ -1,0 +1,39 @@
+B6044 (3) and (4) as they ran. Written at 10:33:34 PM MT Dec 10. Disk 3470 MB. Nothing made, carried, placed or named. No bar moved; no line off the NOT MET list.
+RED FIRST
+1. Line 4 stays NOT MET: dots 6, 1, 4, 2 on the tests' library (10:04 PM). wr2's near class at tick 71: old count 1 px (445,362), by what the page draws 0.
+2. This draw's own rows (8 failed) are NOT rows: the one colour paints over the parts' colours the teeth rule reads. They are not mailed as counts.
+3. The draw took 235 s where I forecast 50 to 100 s, and the disk read 3,320 MB at its lowest read where I forecast about 3,326. Records 23 MB.
+4. With the samples on, 445,362 is NOT the colour of the still without the piece (187,209,218 against 162,220,219): the piece is in the px's mix.
+   My print's fit in quarters is off by 13 in a channel there, so how many of the four places hold the piece is NOT read.
+(3) wt1's FLAT PAIR AGAINST THE OLD BASE'S, MEASURED (bash /tmp/l34/flat33.sh, then flat33b.sh; prints b6044/flat33.first.out, flat33b.out):
+ mask.glb and nomask.glb: the bytes DIFFER (sha 2c079d11 against 29775bc7; d3f101e4 against 0377e654), same size 8,087,212.
+ The JSON part is the same. 4,807 bytes differ, all in ONE buffer view, 160 (6,432 bytes = 804 rows of 8), which an accessor of the file still lists.
+ By cmp33.py (first run): no attribute, triangle list or shape of any mesh differs, and no picture. So no mesh of the flat files draws from those bytes.
+ STATED from join_variants.py's own header: teethflat drops COLOR_0 from the teeth meshes. That the page's loader leaves an unused list unread: UNKNOWN to me by a run.
+ The folder held 79 MB at its most, each run; all ten flat files and the two tools' copies removed; disk 3,502 before, 3,425 then, 3,501 after.
+ IN WORDS: a far draw of wt1's film would be handed flat files that differ from the base's only in bytes no mesh draws from. A forecast, no count.
+(4) THE STILL, MEASURED (bash /tmp/l34/draw4.sh sw_wr2_flat beb0e4ab rough s /tmp/l18/wr2.rough.glb "DONNIE_FARDOTS_ONEFLAT=/tmp/l34/oneflat.py DONNIE_FARDOTS_PX=445,362;454,372;455,365"):
+ wr2's rough 89529eaa on the swiftshader, the piece's 1,830 points painted 255,0,255; 10:28:48 to 10:32:47 PM MT; disk 3,501 before, 3,470 after.
+ the draw's own print, tick 71:
+[fardots px] rough, tick 71, the samples on: 445,362 with the piece 187,209,218, without it 162,220,219; 454,372 with the piece 162,220,219, without it 162,220,219; 455,365 with the piece 221,176,214, without it 174,215,214 (a print, no bar)
+[fardots px] rough, tick 71, the samples off: 445,362 with the piece 162,220,219, without it 162,220,219; 454,372 with the piece 162,220,219, without it 162,220,219; 455,365 with the piece 255,39,221, without it 162,220,219 (a print, no bar)
+ by files against the kept window and pose (python3 -B /tmp/l34/px34.py <pose.off.71> <win.off.71> <win.on.71> 445,362 454,372 455,365):
+window 71 x 71 px from 415,332; by my laying at the middles: piece 444 px, teeth 42 px, skin front 4194 px, skin back 361 px, mixed 0 px, nothing 0 px
+  piece: the still with the piece, samples off, shows 255,39,221 at 444 px (1 colours in all)
+  teeth: the still with the piece, samples off, shows 255,15,19 at 42 px (1 colours in all)
+  skin front: the still with the piece, samples off, shows 208,191,191 at 4194 px (1 colours in all)
+  skin back: the still with the piece, samples off, shows 162,220,219 at 359 px; 208,191,191 at 2 px (2 colours in all)
+  px that show their class's commonest colour: 5039 of 5041
+px 445,362: by my laying the page draws at its middle: skin back (triangle 1091). Samples OFF, with the piece 162,220,219: the commonest colour of skin back; without the piece 162,220,219.
+      Samples ON (4), with the piece 187,209,218; without it 162,220,219; nearest mix in quarters: skin front 2, skin back 2, piece 0 (off by 13 at the most in a channel)
+px 454,372: by my laying the page draws at its middle: skin back (triangle 3772). Samples OFF, with the piece 162,220,219: the commonest colour of skin back; without the piece 162,220,219.
+      Samples ON (4), with the piece 162,220,219; without it 162,220,219; nearest mix in quarters: skin front 0, skin back 4, piece 0 (off by 0 at the most in a channel)
+px 455,365: by my laying the page draws at its middle: piece (triangle 11761). Samples OFF, with the piece 255,39,221: the commonest colour of piece; without the piece 162,220,219.
+      Samples ON (4), with the piece 221,176,214; without it 174,215,214; nearest mix in quarters: skin front 2, skin back 1, piece 1 (off by 16 at the most in a channel)
+IN WORDS: with the samples off the still reads each px at its middle. Of the window's 5,041 px, 5,039 show the colour of what my laying says the page draws.
+ 445,362: the colour of the skin seen from behind, the same with the piece and without it. The piece is NOT at its middle. The still and the new count agree.
+ 454,372, the lead's control: on wr2 the skin seen from behind, as the kept pose said (triangle 3772). The still and my laying agree.
+ 455,365, my control: the piece's colour (255,39,221), triangle 11761. The still and my laying agree.
+ So the new count is not at fault at any of the three px. The old count's 1 px at 445,362 is a px whose middle the skin holds and whose 4-sample mix holds the piece.
+MY SLIPS: (a) my words named 454,372 a px of the piece; on wr2 it is not; I read that by files and put the words right before the push (db1fb946).
+ (b) t2_mid29.py was run on wr2's kept pose for that, a tool pushed earlier tonight (a7795dba); its use here was not in the words.

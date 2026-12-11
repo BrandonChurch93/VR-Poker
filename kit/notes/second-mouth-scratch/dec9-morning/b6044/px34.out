@@ -1,0 +1,12 @@
+window 71 x 71 px from 415,332; by my laying at the middles: piece 444 px, teeth 42 px, skin front 4194 px, skin back 361 px, mixed 0 px, nothing 0 px
+  piece: the still with the piece, samples off, shows 255,39,221 at 444 px (1 colours in all)
+  teeth: the still with the piece, samples off, shows 255,15,19 at 42 px (1 colours in all)
+  skin front: the still with the piece, samples off, shows 208,191,191 at 4194 px (1 colours in all)
+  skin back: the still with the piece, samples off, shows 162,220,219 at 359 px; 208,191,191 at 2 px (2 colours in all)
+  px that show their class's commonest colour: 5039 of 5041
+px 445,362: by my laying the page draws at its middle: skin back (triangle 1091). Samples OFF, with the piece 162,220,219: the commonest colour of skin back; without the piece 162,220,219.
+      Samples ON (4), with the piece 187,209,218; without it 162,220,219; nearest mix in quarters: skin front 2, skin back 2, piece 0 (off by 13 at the most in a channel)
+px 454,372: by my laying the page draws at its middle: skin back (triangle 3772). Samples OFF, with the piece 162,220,219: the commonest colour of skin back; without the piece 162,220,219.
+      Samples ON (4), with the piece 162,220,219; without it 162,220,219; nearest mix in quarters: skin front 0, skin back 4, piece 0 (off by 0 at the most in a channel)
+px 455,365: by my laying the page draws at its middle: piece (triangle 11761). Samples OFF, with the piece 255,39,221: the commonest colour of piece; without the piece 162,220,219.
+      Samples ON (4), with the piece 221,176,214; without it 174,215,214; nearest mix in quarters: skin front 2, skin back 1, piece 1 (off by 16 at the most in a channel)
