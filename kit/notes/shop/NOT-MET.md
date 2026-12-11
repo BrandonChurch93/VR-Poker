@@ -645,3 +645,15 @@ Nothing here is mended, named, offered or laid; no mend is opened (the lead's B6
 - STILL NOT READ: whether the source leads the hand another way past a bottle that stayed; whether a tree holding
   both brings the hand through the standing bottle (forecast, at least 90 of 100).
 - FALLEN FORECASTS since mail 440: none (L1 to L4 met, section 132).
+
+## Brought up to mail 442 (written 1:39 PM MT, Dec 11, 2026, by the clock)
+
+- THE HAND THROUGH A BOTTLE THAT STAYED, on f0aca6de's own way, NOT MENDED. Of f0aca6de's 100 starts, against the
+  bottle as it stood at the asking, a ball of the hand's solid is inside its outline on some tick before the hold
+  tick in 100 of 100 (27 to 40 ticks a start; first tip 4 in 82, knuckle 3 in 18; the deepest 16.3 mm by the wrist's
+  ball). A read on one tree by a copy; NOT a count on a tree holding both. Sections 133, 134.
+- So the forecast for a tree holding f0aca6de and d6e4e1a5 stands as: glass 0, bottle 0, both 0, and the hand
+  through the standing bottle in 100. A forecast; nothing built.
+- STILL NOT READ: whether the source leads the hand another way past a bottle that stayed; roll.Donnie.0 at the
+  asking on 1c6baf8b's 93.
+- FALLEN FORECASTS since mail 441: none (M1 to M3 met, section 134). M3 was set too low without ground.
