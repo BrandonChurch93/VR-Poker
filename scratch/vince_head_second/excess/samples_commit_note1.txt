@@ -1,0 +1,16 @@
+samples_commit_note1.txt -- a dated note on the lead's B6083 (2), written 12:38:39 AM MT, Friday December 11, by /root/vince_head_second.
+Read by files and by GitHub's own API (one file and commit records; no tree fetched, no branch fetched, nothing written into my clone).
+
+1. WHICH COMMIT SET tiers.rough.samples TO 4. MEASURED by GitHub's commit record: e439688c933a2452024de983eee503a1115c14c4, committed
+   2026-12-05T11:15:27Z (Dec 5, 4:15:27 AM MT by the date command), subject "rough: 4x MSAA from config.tiers.rough.samples in headset &
+   stills (B609)", parent 5e229cd1ec1446ffe86053308c9bbcae73a5b6dc. Its patch of config/showcase.json: "samples": 1 with "one sample, with
+   the smaller set of assets..." taken out; "samples": 4 with "4x hardware MSAA (switch back: 1) in one pass, ..." put in.
+   NOT by my local objects: my clone is shallow (git says so) and the history under a47f466e ends in it at 09ad72e7, which holds 4 already.
+2. WHAT THE JOINED LINE'S TIP HOLDS. MEASURED by GitHub's contents record at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (committed
+   2026-12-10T20:55:34Z): config/showcase.json blob 2874227e87f3c4f38f30f1cf0960358db2bd0cd6, 63,770 B: the same blob as my game tree
+   a47f466e and my export hold (git hash-object), whose tiers read rough 4, preview 4, film 16. GitHub's compare: 0743e0b4 holds e439688c
+   (status ahead, behind by 0).
+3. MY OWN BRANCH. agent/head-vince 85a2bb58 holds "samples": 1 with the words "one sample". GitHub's compare of e439688c with 85a2bb58:
+   diverged, merge base fc7c1554e04dc73d8fb64599af48d0ab1f04a7e8 of 2026-12-04T19:45:37Z. So the head's branch parted from the line
+   before the commit of Dec 5 and never took it. Whether a test or gate run IN MY CLONE draws rough stills at one sample because of it is
+   not read here: UNKNOWN.
