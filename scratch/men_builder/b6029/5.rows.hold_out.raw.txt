@@ -1,0 +1,115 @@
+start Thu Dec 10 21:19:45 MST 2026
+disk before: 1823M
+HEAD 1e3f3b1ffb7f59d1b580db8ae806f6e6ce2c052e; man.ts 5047bfd8ea3bff1c83186f7dbd74e5d416c7e13eb8e8ed66913183a542963512 (hold out, working tree alone)
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.joinread.test.ts > Vince's body reads the turn before a joined step as his sum reads it (B4834) > seed 1, his whole night: his body and his sum ask his face for the same ticks on every tick, both joins draw the same shoulders' yaw, and his body makes the join's read on at least one tick of this night
+JOINREAD seed 1, Vince, the list read first: 101286 ticks drawn; his face asked for 479724 times by his body (smooth) and 479724 by his sum; no ask seen on 0 ticks; the ticks his body asks for and the ticks his sum asks for differ on 112 ticks in 1 runs (59724 to 59835; the first: tick 59724, "idle" since 59704: his body asks for 59704, 59723, 59724; his sum for 59704, 59720, 59724); the join's read is made by his body on 112 ticks (joined in steps on 112, no bar), and on 112 of them his body and his sum ask for different ticks; the shoulders' yaw differs between the join in steps and the smooth join on 0 ticks
+
+stdout | tests/men.joinread.test.ts > Vince's body reads the turn before a joined step as his sum reads it (B4834) > seed 5, his whole night: his body and his sum ask his face for the same ticks on every tick, both joins draw the same shoulders' yaw, and his body makes the join's read on at least one tick of this night
+JOINREAD seed 5, Vince, the list read first: 97596 ticks drawn; his face asked for 465130 times by his body (smooth) and 465130 by his sum; no ask seen on 0 ticks; the ticks his body asks for and the ticks his sum asks for differ on 228 ticks in 3 runs (3716 to 3795; 34308 to 34379; 38876 to 38951; the first: tick 3716, "idle" since 3712: his body asks for 3712, 3715, 3716; his sum for 3712, 3716); the join's read is made by his body on 376 ticks (joined in steps on 376, no bar), and on 228 of them his body and his sum ask for different ticks; the shoulders' yaw differs between the join in steps and the smooth join on 0 ticks
+
+stdout | tests/men.joinread.test.ts > Vince's body reads the turn before a joined step as his sum reads it (B4834) > seed 7, his whole night: his body and his sum ask his face for the same ticks on every tick, both joins draw the same shoulders' yaw, and his body makes the join's read on at least one tick of this night
+JOINREAD seed 7, Vince, the list read first: 73166 ticks drawn; his face asked for 337098 times by his body (smooth) and 337098 by his sum; no ask seen on 0 ticks; the ticks his body asks for and the ticks his sum asks for differ on 124 ticks in 1 runs (17104 to 17227; the first: tick 17104, "idle" since 17096: his body asks for 17096, 17103, 17104; his sum for 17096, 17100, 17104); the join's read is made by his body on 124 ticks (joined in steps on 124, no bar), and on 124 of them his body and his sum ask for different ticks; the shoulders' yaw differs between the join in steps and the smooth join on 0 ticks
+
+stdout | tests/men.joinread.test.ts > Vince's body reads the turn before a joined step as his sum reads it (B4834) > seed 1988, his whole night: his body and his sum ask his face for the same ticks on every tick, both joins draw the same shoulders' yaw, and his body makes the join's read on at least one tick of this night
+JOINREAD seed 1988, Vince, the list read first: 93660 ticks drawn; his face asked for 445610 times by his body (smooth) and 445610 by his sum; no ask seen on 0 ticks; the ticks his body asks for and the ticks his sum asks for differ on 384 ticks in 5 runs (12768 to 12855; 22688 to 22699; 56092 to 56167; 68804 to 68923; 92544 to 92631; the first: tick 12768, "idle" since 12724: his body asks for 12724, 12767, 12768; his sum for 12724, 12764, 12768); the join's read is made by his body on 420 ticks (joined in steps on 420, no bar), and on 324 of them his body and his sum ask for different ticks; the shoulders' yaw differs between the join in steps and the smooth join on 0 ticks
+
+ ❯ |unit| tests/men.joinread.test.ts (8 tests | 4 failed | 4 skipped) 546393ms
+     ↓ seed 3, his whole night: his body and his sum ask his face for the same ticks on every tick, and both joins draw the same shoulders' yaw
+     ↓ seed 2, his whole night: his body and his sum ask his face for the same ticks on every tick, and both joins draw the same shoulders' yaw
+     ↓ seed 1987, his whole night: his body and his sum ask his face for the same ticks on every tick, and both joins draw the same shoulders' yaw
+     ↓ seeds 3, 2, 1987 together: his body makes the join's read on at least one tick of the three nights (with none the rows above read no join and show nothing)
+     × seed 1, his whole night: his body and his sum ask his face for the same ticks on every tick, both joins draw the same shoulders' yaw, and his body makes the join's read on at least one tick of this night 156813ms
+     × seed 5, his whole night: his body and his sum ask his face for the same ticks on every tick, both joins draw the same shoulders' yaw, and his body makes the join's read on at least one tick of this night 146711ms
+     × seed 7, his whole night: his body and his sum ask his face for the same ticks on every tick, both joins draw the same shoulders' yaw, and his body makes the join's read on at least one tick of this night 104088ms
+     × seed 1988, his whole night: his body and his sum ask his face for the same ticks on every tick, both joins draw the same shoulders' yaw, and his body makes the join's read on at least one tick of this night 138725ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/men.joinread.test.ts > Vince's body reads the turn before a joined step as his sum reads it (B4834) > seed 1, his whole night: his body and his sum ask his face for the same ticks on every tick, both joins draw the same shoulders' yaw, and his body makes the join's read on at least one tick of this night
+AssertionError: ticks of the join's read on which his body and his sum ask his face for different ticks: expected 112 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 112
+
+ ❯ tests/men.joinread.test.ts:199:123
+    197|       expect(got.ticks, "ticks drawn").toBeGreaterThan(50_000);
+    198|       expect(got.unseen, "ticks on which the wrap saw no ask of his fa…
+    199|       expect(got.joinedDiffer, "ticks of the join's read on which his …
+       |                                                                                                                           ^
+    200|       expect(got.differ, "ticks on which his body and his sum ask his …
+    201|       expect(got.yaw, "ticks on which the shoulders' yaw differs betwe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |unit| tests/men.joinread.test.ts > Vince's body reads the turn before a joined step as his sum reads it (B4834) > seed 5, his whole night: his body and his sum ask his face for the same ticks on every tick, both joins draw the same shoulders' yaw, and his body makes the join's read on at least one tick of this night
+AssertionError: ticks of the join's read on which his body and his sum ask his face for different ticks: expected 228 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 228
+
+ ❯ tests/men.joinread.test.ts:199:123
+    197|       expect(got.ticks, "ticks drawn").toBeGreaterThan(50_000);
+    198|       expect(got.unseen, "ticks on which the wrap saw no ask of his fa…
+    199|       expect(got.joinedDiffer, "ticks of the join's read on which his …
+       |                                                                                                                           ^
+    200|       expect(got.differ, "ticks on which his body and his sum ask his …
+    201|       expect(got.yaw, "ticks on which the shoulders' yaw differs betwe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |unit| tests/men.joinread.test.ts > Vince's body reads the turn before a joined step as his sum reads it (B4834) > seed 7, his whole night: his body and his sum ask his face for the same ticks on every tick, both joins draw the same shoulders' yaw, and his body makes the join's read on at least one tick of this night
+AssertionError: ticks of the join's read on which his body and his sum ask his face for different ticks: expected 124 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 124
+
+ ❯ tests/men.joinread.test.ts:199:123
+    197|       expect(got.ticks, "ticks drawn").toBeGreaterThan(50_000);
+    198|       expect(got.unseen, "ticks on which the wrap saw no ask of his fa…
+    199|       expect(got.joinedDiffer, "ticks of the join's read on which his …
+       |                                                                                                                           ^
+    200|       expect(got.differ, "ticks on which his body and his sum ask his …
+    201|       expect(got.yaw, "ticks on which the shoulders' yaw differs betwe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |unit| tests/men.joinread.test.ts > Vince's body reads the turn before a joined step as his sum reads it (B4834) > seed 1988, his whole night: his body and his sum ask his face for the same ticks on every tick, both joins draw the same shoulders' yaw, and his body makes the join's read on at least one tick of this night
+AssertionError: ticks of the join's read on which his body and his sum ask his face for different ticks: expected 324 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 324
+
+ ❯ tests/men.joinread.test.ts:199:123
+    197|       expect(got.ticks, "ticks drawn").toBeGreaterThan(50_000);
+    198|       expect(got.unseen, "ticks on which the wrap saw no ask of his fa…
+    199|       expect(got.joinedDiffer, "ticks of the join's read on which his …
+       |                                                                                                                           ^
+    200|       expect(got.differ, "ticks on which his body and his sum ask his …
+    201|       expect(got.yaw, "ticks on which the shoulders' yaw differs betwe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 4 skipped (8)
+   Start at  04:19:46
+   Duration  549.34s (transform 2.14s, setup 0ms, import 2.75s, tests 546.39s, environment 0ms)
+
+exit 1
+end Thu Dec 10 21:28:56 MST 2026
+disk after: 1823M
