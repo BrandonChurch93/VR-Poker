@@ -1,0 +1,48 @@
+HEAD bafb9403ab8e51d7b96c4575af8d7e1e8e376698 + the row's file alone
+START 8:51:36 PM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/table.keysplace.test.ts > the taken keys land where a hand at them stands clear of the dealer's money (B6019) > LOST, night.first, seed 3, the world alone: at the place kept for the keys, on every tick from the tick it is kept to the night's end: (K-A) 60 mm clear of every piece of money, (K-B) no money within 60 mm of the line to the dealer's seat, (K-C) 395 to 520 mm from his seat on his right, (K-E) 3 mm from every other thing and the felt's edge, 60 mm from a glass, the ashtray and the pot; (K-F) the keys lie there at the night's end
+KEYSPLACE seed 3: keys_lost shown 101161; the place kept on tick 101162 (-153.6, -363.0), 519.3 mm from the dealer's seat's middle, 153.6 mm to his right; 653 ticks read; his pieces lying at the most 24; the least clear distance to money 8.1 mm (stack.Donnie.2, owner Sal, tick 101162); the line to his seat from money 53.2 mm (stack.Donnie.2, owner Sal); a glass, the ashtray or the pot 259.2 mm (glass.Vince); any other thing 34.3 mm (card.49); the felt's edge 77.0 mm; at the night's last tick 101814 the keys lie 0.0 mm from it, where table, owner Sal. Headset: UNKNOWN.
+
+stdout | tests/table.keysplace.test.ts > the taken keys land where a hand at them stands clear of the dealer's money (B6019) > LOST, night.first, seed 7, the world alone: at the place kept for the keys, on every tick from the tick it is kept to the night's end: (K-A) 60 mm clear of every piece of money, (K-B) no money within 60 mm of the line to the dealer's seat, (K-C) 395 to 520 mm from his seat on his right, (K-E) 3 mm from every other thing and the felt's edge, 60 mm from a glass, the ashtray and the pot; (K-F) the keys lie there at the night's end
+KEYSPLACE seed 7: keys_lost shown 72515; the place kept on tick 72516 (-151.9, -360.5), 521.2 mm from the dealer's seat's middle, 151.9 mm to his right; 651 ticks read; his pieces lying at the most 22; the least clear distance to money 8.4 mm (stack.Sal.34, owner Sal, tick 72516); the line to his seat from money 53.9 mm (stack.Sal.34, owner Sal); a glass, the ashtray or the pot 258.5 mm (glass.Vince); any other thing 31.3 mm (card.44); the felt's edge 79.9 mm; at the night's last tick 73166 the keys lie 0.0 mm from it, where table, owner Sal. Headset: UNKNOWN.
+
+ ❯ |unit| tests/table.keysplace.test.ts (2 tests | 2 failed) 41303ms
+     × LOST, night.first, seed 3, the world alone: at the place kept for the keys, on every tick from the tick it is kept to the night's end: (K-A) 60 mm clear of every piece of money, (K-B) no money within 60 mm of the line to the dealer's seat, (K-C) 395 to 520 mm from his seat on his right, (K-E) 3 mm from every other thing and the felt's edge, 60 mm from a glass, the ashtray and the pot; (K-F) the keys lie there at the night's end 25085ms
+     × LOST, night.first, seed 7, the world alone: at the place kept for the keys, on every tick from the tick it is kept to the night's end: (K-A) 60 mm clear of every piece of money, (K-B) no money within 60 mm of the line to the dealer's seat, (K-C) 395 to 520 mm from his seat on his right, (K-E) 3 mm from every other thing and the felt's edge, 60 mm from a glass, the ashtray and the pot; (K-F) the keys lie there at the night's end 16217ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/table.keysplace.test.ts > the taken keys land where a hand at them stands clear of the dealer's money (B6019) > LOST, night.first, seed 3, the world alone: at the place kept for the keys, on every tick from the tick it is kept to the night's end: (K-A) 60 mm clear of every piece of money, (K-B) no money within 60 mm of the line to the dealer's seat, (K-C) 395 to 520 mm from his seat on his right, (K-E) 3 mm from every other thing and the felt's edge, 60 mm from a glass, the ashtray and the pot; (K-F) the keys lie there at the night's end
+AssertionError: (K-A) the keys' outline at the place, clear of every piece of money: expected 0.008124748898143082 to be greater than or equal to 0.059999
+ ❯ tests/table.keysplace.test.ts:103:98
+    101|       expect(to, "(K-F) a place is kept for the keys").not.toBeNull();
+    102|       expect(kept, "(K-F) kept no later than the tick after keys_lost …
+    103|       expect(least.money, "(K-A) the keys' outline at the place, clear…
+       |                                                                                                  ^
+    104|       expect(least.lane, "(K-B) the line from the place to the dealer'…
+    105|       expect(fromSeat, "(K-C) no nearer his seat than his hand has let…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/table.keysplace.test.ts > the taken keys land where a hand at them stands clear of the dealer's money (B6019) > LOST, night.first, seed 7, the world alone: at the place kept for the keys, on every tick from the tick it is kept to the night's end: (K-A) 60 mm clear of every piece of money, (K-B) no money within 60 mm of the line to the dealer's seat, (K-C) 395 to 520 mm from his seat on his right, (K-E) 3 mm from every other thing and the felt's edge, 60 mm from a glass, the ashtray and the pot; (K-F) the keys lie there at the night's end
+AssertionError: (K-A) the keys' outline at the place, clear of every piece of money: expected 0.008364436859113995 to be greater than or equal to 0.059999
+ ❯ tests/table.keysplace.test.ts:103:98
+    101|       expect(to, "(K-F) a place is kept for the keys").not.toBeNull();
+    102|       expect(kept, "(K-F) kept no later than the tick after keys_lost …
+    103|       expect(least.money, "(K-A) the keys' outline at the place, clear…
+       |                                                                                                  ^
+    104|       expect(least.lane, "(K-B) the line from the place to the dealer'…
+    105|       expect(fromSeat, "(K-C) no nearer his seat than his hand has let…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  03:51:36
+   Duration  43.52s (transform 1.59s, setup 0ms, import 2.04s, tests 41.30s, environment 0ms)
+
+EXIT 1 END 8:52:20 PM

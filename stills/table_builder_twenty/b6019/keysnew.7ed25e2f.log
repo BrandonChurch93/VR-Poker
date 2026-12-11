@@ -1,0 +1,51 @@
+HEAD 7ed25e2f6b31c9922c2bebc44bd0feb8e4982fbb + the probe's file alone
+START 9:06:55 PM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_keysnew.test.ts > ZZ keys' new place > seed 1987
+ZZN seed 1987 END tick 122309: the point (-75.0, -460.0); keys_lost -1; asks 61, no answer 0; answers (-83.0, -459.5) x61; the answer moves from its first by at the most 0.0 mm and lies from the point at the most 8.0 mm (tick 2000); LEAST AT THE ANSWER: money 61.4 [roll.Sal.0 owner Sal tick 2000]; lane 106.4 [roll.Sal.0 owner Sal tick 2000]; card 8.4 [card.0 tick 2000]; glass, ashtray or pot 227.7; any other 522.2; edge 4.8; from his seat 408.0 to 408.0; LEAST AT THE BARE POINT: money 66.2, card 5.7 [card.0 tick 2000], edge 5.6. Headset: UNKNOWN.
+
+stdout | tests/zz_keysnew.test.ts > ZZ keys' new place > seed 2
+ZZN seed 2 END tick 71492: the point (-75.0, -460.0); keys_lost -1; asks 35, no answer 0; answers (-83.0, -459.5) x35; the answer moves from its first by at the most 0.0 mm and lies from the point at the most 8.0 mm (tick 2000); LEAST AT THE ANSWER: money 61.4 [roll.Sal.0 owner Sal tick 2000]; lane 106.4 [roll.Sal.0 owner Sal tick 2000]; card 8.4 [card.0 tick 2000]; glass, ashtray or pot 227.7; any other 522.2; edge 4.8; from his seat 408.0 to 408.0; LEAST AT THE BARE POINT: money 66.2, card 5.7 [card.0 tick 2000], edge 5.6. Headset: UNKNOWN.
+
+stdout | tests/zz_keysnew.test.ts > ZZ keys' new place > seed 3
+ZZN seed 3 tick 101161 AT keys_lost: answer (-83.0, -459.5), 8.0 mm from the point; money 114.8 [stack.Sal.6 owner Sal]; lane 160.3; card 8.4 [card.1]; edge 4.8; AT THE BARE POINT: money 121.6, card 5.7 [card.1], edge 5.6
+ZZN seed 3 END tick 101814: the point (-75.0, -460.0); keys_lost 101161; asks 51, no answer 0; answers (-83.0, -459.5) x51; the answer moves from its first by at the most 0.0 mm and lies from the point at the most 8.0 mm (tick 2000); LEAST AT THE ANSWER: money 61.4 [roll.Sal.0 owner Sal tick 2000]; lane 106.4 [roll.Sal.0 owner Sal tick 2000]; card 8.4 [card.0 tick 2000]; glass, ashtray or pot 227.7; any other 522.2; edge 4.8; from his seat 408.0 to 408.0; LEAST AT THE BARE POINT: money 66.2, card 5.7 [card.0 tick 2000], edge 5.6. Headset: UNKNOWN.
+
+stdout | tests/zz_keysnew.test.ts > ZZ keys' new place > seed 7
+ZZN seed 7 tick 72515 AT keys_lost: answer (-83.0, -459.5), 8.0 mm from the point; money 113.9 [stack.Sal.34 owner Sal]; lane 159.5; card 8.4 [card.2]; edge 4.8; AT THE BARE POINT: money 120.6, card 5.7 [card.2], edge 5.6
+ZZN seed 7 END tick 73166: the point (-75.0, -460.0); keys_lost 72515; asks 37, no answer 0; answers (-83.0, -459.5) x37; the answer moves from its first by at the most 0.0 mm and lies from the point at the most 8.0 mm (tick 2000); LEAST AT THE ANSWER: money 61.4 [roll.Sal.0 owner Sal tick 2000]; lane 106.4 [roll.Sal.0 owner Sal tick 2000]; card 8.4 [card.0 tick 2000]; glass, ashtray or pot 227.7; any other 522.2; edge 4.8; from his seat 408.0 to 408.0; LEAST AT THE BARE POINT: money 66.2, card 5.7 [card.0 tick 2000], edge 5.6. Headset: UNKNOWN.
+
+stdout | tests/zz_keysnew.test.ts > ZZ keys' new place > seed 11
+ZZN seed 11 tick 39781 AT keys_lost: answer (-83.0, -459.5), 8.0 mm from the point; money 61.4 [roll.Sal.0 owner Sal]; lane 106.4; card 8.4 [card.2]; edge 4.8; AT THE BARE POINT: money 66.2, card 5.7 [card.2], edge 5.6
+ZZN seed 11 END tick 40468: the point (-75.0, -460.0); keys_lost 39781; asks 21, no answer 0; answers (-83.0, -459.5) x21; the answer moves from its first by at the most 0.0 mm and lies from the point at the most 8.0 mm (tick 2000); LEAST AT THE ANSWER: money 61.4 [roll.Sal.0 owner Sal tick 2000]; lane 106.4 [roll.Sal.0 owner Sal tick 2000]; card 8.4 [card.0 tick 2000]; glass, ashtray or pot 227.7; any other 522.2; edge 4.8; from his seat 408.0 to 408.0; LEAST AT THE BARE POINT: money 66.2, card 5.7 [card.0 tick 2000], edge 5.6. Headset: UNKNOWN.
+
+stdout | tests/zz_keysnew.test.ts > ZZ keys' new place > seed 12
+ZZN seed 12 tick 64886 AT keys_lost: answer (-83.0, -459.5), 8.0 mm from the point; money 61.4 [roll.Sal.0 owner Sal]; lane 106.4; card 8.4 [card.3]; edge 4.8; AT THE BARE POINT: money 66.2, card 5.7 [card.3], edge 5.6
+ZZN seed 12 END tick 65579: the point (-75.0, -460.0); keys_lost 64886; asks 33, no answer 0; answers (-83.0, -459.5) x33; the answer moves from its first by at the most 0.0 mm and lies from the point at the most 8.0 mm (tick 2000); LEAST AT THE ANSWER: money 61.4 [roll.Sal.0 owner Sal tick 2000]; lane 106.4 [roll.Sal.0 owner Sal tick 2000]; card 8.4 [card.0 tick 2000]; glass, ashtray or pot 227.7; any other 522.2; edge 4.8; from his seat 408.0 to 408.0; LEAST AT THE BARE POINT: money 66.2, card 5.7 [card.0 tick 2000], edge 5.6. Headset: UNKNOWN.
+
+stdout | tests/zz_keysnew.test.ts > ZZ keys' new place > seed 13
+ZZN seed 13 tick 52749 AT keys_lost: answer (-83.0, -459.5), 8.0 mm from the point; money 118.1 [stack.Donnie.18 owner Sal]; lane 163.8; card 8.4 [card.0]; edge 4.8; AT THE BARE POINT: money 124.6, card 5.7 [card.0], edge 5.6
+ZZN seed 13 END tick 53788: the point (-75.0, -460.0); keys_lost 52749; asks 27, no answer 0; answers (-83.0, -459.5) x27; the answer moves from its first by at the most 0.0 mm and lies from the point at the most 8.0 mm (tick 2000); LEAST AT THE ANSWER: money 61.4 [roll.Sal.0 owner Sal tick 2000]; lane 106.4 [roll.Sal.0 owner Sal tick 2000]; card 8.4 [card.0 tick 2000]; glass, ashtray or pot 227.7; any other 522.2; edge 4.8; from his seat 408.0 to 408.0; LEAST AT THE BARE POINT: money 66.2, card 5.7 [card.0 tick 2000], edge 5.6. Headset: UNKNOWN.
+
+stdout | tests/zz_keysnew.test.ts > ZZ keys' new place > seed 14
+ZZN seed 14 tick 29430 AT keys_lost: answer (-83.0, -459.5), 8.0 mm from the point; money 121.7 [stack.Sal.0 owner Sal]; lane 167.3; card 8.4 [card.0]; edge 4.8; AT THE BARE POINT: money 128.4, card 5.7 [card.0], edge 5.6
+ZZN seed 14 END tick 30116: the point (-75.0, -460.0); keys_lost 29430; asks 16, no answer 0; answers (-83.0, -459.5) x15 (-119.9, -450.1) x1; the answer moves from its first by at the most 38.1 mm and lies from the point at the most 46.0 mm (tick 6000); LEAST AT THE ANSWER: money 36.8 [roll.Sal.0 owner Sal tick 6000]; lane 82.1 [roll.Sal.0 owner Sal tick 6000]; card 8.4 [card.0 tick 2000]; glass, ashtray or pot 227.7; any other 514.9; edge 4.8; from his seat 408.0 to 426.1; LEAST AT THE BARE POINT: money 66.2, card 5.7 [card.0 tick 2000], edge 5.6. Headset: UNKNOWN.
+
+ ✓ |unit| tests/zz_keysnew.test.ts (8 tests) 118784ms
+     ✓ seed 1987  29731ms
+     ✓ seed 2  14119ms
+     ✓ seed 3  21869ms
+     ✓ seed 7  15043ms
+     ✓ seed 11  7792ms
+     ✓ seed 12  13896ms
+     ✓ seed 13  10762ms
+     ✓ seed 14  5570ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  04:06:56
+   Duration  121.16s (transform 1.73s, setup 0ms, import 2.21s, tests 118.78s, environment 0ms)
+
+EXIT 0 END 9:08:57 PM
