@@ -4129,3 +4129,35 @@ the brows: the rest): how many pull out toward the seat, how many back, the midd
 QH4's 36 points: how many move toward the seat, how many back, by part. Tool
 `hairline_which_way_his_points_pull_and_the_points_move.py`; job 1164. The seat's line is the 26.3 seat record's. It names
 no bar and words no rule. No file written; nothing built.
+
+## 5:40 PM MT, Dec 10: job 1164 read (66 s): which way his far points pull and QH4's points move
+
+MEASURED by count in memory on the standing rough 0ede6f9a against his file 0e612e02 (record
+`qh4/hairline_qh4_which_way_his_points_pull.json`, from commit d963591e9, 0 files differing). The seat's line is the 26.3
+seat record's; the camera stands at (333.7, -46.3, 1115.1) mm in the head file's axes. His seen points in the box: 92,432.
+
+| his seen points at standing | points | pull out toward the seat | pull back | middle of the pull along the line |
+|---|---|---|---|---|
+| over 2.5 mm, at the temples | 67 | 36 | 31 | 0.15 mm |
+| over 2.5 mm, above the brows | 204 | 179 | 25 | 2.36 mm |
+| over 3.0 mm, at the temples | 14 | 2 | 12 | -0.44 mm |
+| over 3.0 mm, above the brows | 15 | 9 | 6 | 2.22 mm |
+
+| QH4's moved points | points | move toward the seat | move back | sum along the line | middle |
+|---|---|---|---|---|---|
+| the temples' 8 | 8 | 2 | 6 | -1.225 mm | -0.055 mm |
+| the other 28 | 28 | 18 | 10 | 2.105 mm | 0.043 mm |
+
+Of the 7 points of job 1163's list, along the seat's line: 2550 +1.159 mm of 1.348; 2578 +1.031 of 1.411; 3894 -0.535 of
+0.782; 3905 -0.721 of 1.050; 4124 -0.417 of 0.439; 4179 -1.362 of 1.489; 4222 -1.274 of 1.411. By my own arithmetic on the
+record's rows: the middle of (the part along the line) over (the move) is 0.747 for the other 28 and 0.376 for the
+temples' 8; 8 of the 28 and 4 of the 8 have under half of their move along the line.
+
+- The words of 5:38 PM asked whether his far points above the brows pull our surface BACK. They do not: 179 of 204 pull
+  OUT toward the seat, middle 2.36 mm. That cause is NOT borne out.
+- Yet 10 of the 28 points move back, 4179 and 4222 by 1.362 and 1.274 mm, and job 1163 counted more px going back than
+  nearer above the brows. Two of the 7 (2550, 2578) move toward the seat by over 1 mm and still take more px from his than
+  toward. So the way of a point's move along the seat's line does not by itself say whether its px go toward his.
+- UNKNOWN: why 10 points move back where most of his far points pull out; whether the holds (0.75) or the sharing of a
+  place bring it. Not read here.
+A count, not a measurement of a file. No file written; nothing built; the ONE build unspent; no bar moved.
