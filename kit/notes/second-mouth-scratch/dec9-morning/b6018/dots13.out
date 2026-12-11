@@ -1,6 +1,17 @@
 Line 4, the far dots, rough, wr2 89529eaa: the read on the source's own grid, and the join. Written at 8:43:24 PM MT Dec 10. Disk 3235 MB.
 No make, no draw, no bar moved. Nothing carried, placed or named. No road is named.
 RED FIRST
+PUT RIGHT at 8:44:23 PM MT Dec 10, a miss of mine in items 2 and 3 below and in Mail 361: the lists the join read are NOT wr2's stills' lists.
+   /tmp/l17/far_keep holds the records of the OLD BASE's run (695d329a): its lists hold 1655, 6580, 7455, 304 px at ticks 40, 71, 100, 125;
+   wr2's own run showed 1655, 6561, 7447, 304 (MEASURED: rg on /tmp/s113/far_base.rough.log and /tmp/l18/far_wr2.rough.log). wr2's own lists
+   were not kept (the far-dots file removes them after its read, line 307).
+   So: the two patches of item 3 (19 px at tick 71, 8 px at tick 100) match, by their counts and their place, the 19 and the 8 px the base
+   shows and wr2 does not (6580 less 6561, 7455 less 7447): the old near class at his right corner, which wr2's one change took away. That
+   they are those px is read by the counts, not px for px. They do not stand against the rule. What stays against it: 10 single px
+   (tick 40: 459,377 463,377 643,378; tick 71: 549,403 588,369 680,377; tick 100: 684,354; tick 125: 524,376 564,380 609,376), on the
+   base's lists; whether wr2's stills show them is UNKNOWN.
+   And item 2's "6 of the 9 stand in the list" is the base's list; on wr2's own stills it is UNKNOWN.
+   Item 1, the bar, does not rest on the lists and stands as written: NOT MET by 3 px.
 1. THE BAR IS NOT MET, by 3 px, on its second read: samples y turned over, 13 of 13 dots foretold, each with the colour its needed colour points
    to, and 9 px foretold where no dot was drawn (the bar: 10 or more, 6 or fewer). I do not call it held. MEASURED: python3 t2_dots13.py.
    dots9, the first read against the same bar: 9 of 13 and 11 px. Samples as written, this read: 1 of 13 and 20 px.
