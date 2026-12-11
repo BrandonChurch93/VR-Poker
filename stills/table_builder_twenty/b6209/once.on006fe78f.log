@@ -1,0 +1,78 @@
+HEAD 006fe78f6c10b9f2c5578be6adfb6e6c85b57665 changes before the probe was laid: 0
+START 6:26:59 AM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_once.test.ts > zz once > seed 14, ticks 6,000 to 6,060: the answer of an ask made afresh on each tick
+ZZK world tick 6000 (table tick 5999) ask 1.483 ms: (-119.9, -450.1), 46.0 mm from his point; nearest to the keys' outline at the usual place: card.10 0.0 mm (table, on a path, spot discards)
+ZZK world tick 6001 (table tick 6000) ask 0.853 ms: (-122.5, -448.1), 49.0 mm from his point; nearest to the keys' outline at the usual place: card.10 0.0 mm (table, on a path, spot discards)
+ZZK world tick 6002 (table tick 6001) ask 0.820 ms: (-124.9, -449.6), 51.0 mm from his point; nearest to the keys' outline at the usual place: card.10 0.0 mm (table, on a path, spot discards)
+ZZK world tick 6003 (table tick 6002) ask 0.752 ms: (-127.4, -447.2), 54.0 mm from his point; nearest to the keys' outline at the usual place: card.10 0.0 mm (table, on a path, spot discards)
+ZZK world tick 6004 (table tick 6003) ask 0.914 ms: (-129.5, -447.1), 56.0 mm from his point; nearest to the keys' outline at the usual place: card.10 0.0 mm (table, on a path, spot discards)
+ZZK world tick 6005 (table tick 6004) ask 0.790 ms: as the tick before
+ZZK world tick 6006 (table tick 6005) ask 1.046 ms: (-124.9, -449.6), 51.0 mm from his point; nearest to the keys' outline at the usual place: card.19 0.0 mm (table, on a path, spot discards)
+ZZK world tick 6007 (table tick 6006) ask 1.727 ms: (-108.5, -454.0), 34.0 mm from his point; nearest to the keys' outline at the usual place: card.19 6.6 mm (table, on a path, spot discards)
+ZZK world tick 6008 (table tick 6007) ask 0.889 ms: (-83.0, -459.5), 8.0 mm from his point; nearest to the keys' outline at the usual place: card.0 8.4 mm (table, spot deck)
+ZZK world tick 6009 (table tick 6008) ask 0.816 ms: as the tick before
+ZZK world tick 6010 (table tick 6009) ask 0.675 ms: as the tick before
+ZZK world tick 6011 (table tick 6010) ask 0.673 ms: as the tick before
+ZZK world tick 6012 (table tick 6011) ask 0.646 ms: as the tick before
+ZZK world tick 6013 (table tick 6012) ask 0.628 ms: as the tick before
+ZZK world tick 6014 (table tick 6013) ask 0.606 ms: as the tick before
+ZZK world tick 6015 (table tick 6014) ask 0.649 ms: as the tick before
+ZZK world tick 6016 (table tick 6015) ask 0.653 ms: as the tick before
+ZZK world tick 6017 (table tick 6016) ask 0.619 ms: as the tick before
+ZZK world tick 6018 (table tick 6017) ask 0.610 ms: as the tick before
+ZZK world tick 6019 (table tick 6018) ask 0.611 ms: as the tick before
+ZZK world tick 6020 (table tick 6019) ask 0.633 ms: as the tick before
+ZZK world tick 6021 (table tick 6020) ask 0.619 ms: as the tick before
+ZZK world tick 6022 (table tick 6021) ask 0.597 ms: as the tick before
+ZZK world tick 6023 (table tick 6022) ask 0.592 ms: as the tick before
+ZZK world tick 6024 (table tick 6023) ask 0.562 ms: as the tick before
+ZZK world tick 6025 (table tick 6024) ask 0.581 ms: as the tick before
+ZZK world tick 6026 (table tick 6025) ask 0.666 ms: as the tick before
+ZZK world tick 6027 (table tick 6026) ask 0.564 ms: as the tick before
+ZZK world tick 6028 (table tick 6027) ask 1.459 ms: as the tick before
+ZZK world tick 6029 (table tick 6028) ask 0.569 ms: as the tick before
+ZZK world tick 6030 (table tick 6029) ask 0.548 ms: as the tick before
+ZZK world tick 6031 (table tick 6030) ask 0.577 ms: as the tick before
+ZZK world tick 6032 (table tick 6031) ask 0.564 ms: as the tick before
+ZZK world tick 6033 (table tick 6032) ask 0.549 ms: as the tick before
+ZZK world tick 6034 (table tick 6033) ask 0.577 ms: as the tick before
+ZZK world tick 6035 (table tick 6034) ask 0.558 ms: as the tick before
+ZZK world tick 6036 (table tick 6035) ask 0.556 ms: as the tick before
+ZZK world tick 6037 (table tick 6036) ask 0.546 ms: as the tick before
+ZZK world tick 6038 (table tick 6037) ask 0.564 ms: as the tick before
+ZZK world tick 6039 (table tick 6038) ask 0.576 ms: as the tick before
+ZZK world tick 6040 (table tick 6039) ask 0.612 ms: as the tick before
+ZZK world tick 6041 (table tick 6040) ask 0.519 ms: as the tick before
+ZZK world tick 6042 (table tick 6041) ask 0.524 ms: as the tick before
+ZZK world tick 6043 (table tick 6042) ask 0.523 ms: as the tick before
+ZZK world tick 6044 (table tick 6043) ask 0.571 ms: as the tick before
+ZZK world tick 6045 (table tick 6044) ask 0.521 ms: as the tick before
+ZZK world tick 6046 (table tick 6045) ask 0.543 ms: as the tick before
+ZZK world tick 6047 (table tick 6046) ask 0.525 ms: as the tick before
+ZZK world tick 6048 (table tick 6047) ask 0.558 ms: as the tick before
+ZZK world tick 6049 (table tick 6048) ask 0.532 ms: as the tick before
+ZZK world tick 6050 (table tick 6049) ask 0.621 ms: as the tick before
+ZZK world tick 6051 (table tick 6050) ask 0.495 ms: as the tick before
+ZZK world tick 6052 (table tick 6051) ask 0.528 ms: as the tick before
+ZZK world tick 6053 (table tick 6052) ask 0.501 ms: as the tick before
+ZZK world tick 6054 (table tick 6053) ask 0.505 ms: as the tick before
+ZZK world tick 6055 (table tick 6054) ask 0.513 ms: as the tick before
+ZZK world tick 6056 (table tick 6055) ask 0.513 ms: as the tick before
+ZZK world tick 6057 (table tick 6056) ask 0.505 ms: as the tick before
+ZZK world tick 6058 (table tick 6057) ask 0.524 ms: as the tick before
+ZZK world tick 6059 (table tick 6058) ask 0.493 ms: as the tick before
+ZZK world tick 6060 (table tick 6059) ask 0.510 ms: as the tick before
+
+ ✓ |unit| tests/zz_once.test.ts (1 test) 1877ms
+     ✓ seed 14, ticks 6,000 to 6,060: the answer of an ask made afresh on each tick  1875ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  13:27:00
+   Duration  4.24s (transform 1.71s, setup 0ms, import 2.19s, tests 1.88s, environment 0ms)
+
+EXIT 0 END 6:27:04 AM disk 2314 MB
+after: status 0
