@@ -92,3 +92,7 @@ Nothing is pushed to agent/mouth-inside, placed, named or offered. bcbbbe7c cann
    THE TWO END BARS (film row 3; 0.84 and 0.72): the lead's to set after the print of B6148 (2). Until then they stay written as they are, no test row
       changes, and neither end is called MET by them. A found thing, taken by the lead: the copy reads 0.912 to 0.978 at the left, over the old 0.84.
       By the same rules from the seat bcbbbe7c's left end reads 0.845 to 0.873, darker than the copy; the tip's 0.946 to 0.952.
+   PUT RIGHT 3:42:48 AM MT Dec 11 (clock read). In the lines above on line 18's lump, "4 to 10 px lower ... on all 28 columns read" is STRUCK: I laid z2's box,
+      the seat's px, on my reader's columns, which are from his face's front. Read again from the seat's eye (b6148/a13.out): in the laugh bcbbbe7c's lip
+      edge stands 3 to 9 px lower than the tip's (8.0 in the middle) on all 31 columns of page x 882 to 912; skin's share of the box 0.84 against 0.29.
+      Whether that is what z2 saw: UNKNOWN.

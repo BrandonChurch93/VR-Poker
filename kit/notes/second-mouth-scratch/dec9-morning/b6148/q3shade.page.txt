@@ -20,3 +20,11 @@ S5 What that says, on paper alone: the copy's left (0.912 to 0.978 by the five r
    (B6089 (5): on paper and not made). The two bars are the lead's to set.
 FORECASTS. The tip's fit holds no key: held. The check within 5 points: held. Left 0.62 to 0.75: held. Middle 1.00: held. Right 0.50 to 0.62: MISSED by 0.001 (0.621).
 UNKNOWN: what the left would read with other stops (no make, no draw); the same from his face's front; how the still's Lum goes with the gain.
+
+PUT RIGHT 3:42:48 AM MT Dec 11 (clock read). S3's numbers are STRUCK: a slip of mine. MEASURED (python3 -B a13.py > a13.out, its part 3; words pushed first at b68482ad).
+S6 The slip. S3 said "at the seat's eye" and took the seat still's columns (x 770 to 900), but my reader draws from his face's front, where the row stands
+   on x 774 to 905. So S3's bands stood 4 to 5 px off the row. Read again, each eye with its own row, the laugh's peak, bcbbbe7c's film, mean gain by px:
+   his face's front, the page's eye (row x 774 to 905): left end band 0.701 (0.530 to 0.813), middle third 1.000, right end band 0.581 (0.450 to 0.686).
+   the seat's eye (row x 770 to 900):                   left end band 0.712 (0.530 to 0.837), middle third 1.000, right end band 0.580 (0.462 to 0.671).
+   S3's 0.667 and 0.621 were off by 0.045 and 0.041. S1, S2, S4's still numbers and S5 stand; in S4 read 0.712 for 0.667 and 0.580 for 0.621.
+   Forecasts: the front 0.60 to 0.72 and 0.52 to 0.64, held; the seat within 0.05 of S3's, held.

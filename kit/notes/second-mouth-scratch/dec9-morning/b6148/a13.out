@@ -1,0 +1,19 @@
+THE LAUGH'S PEAK, FROM THE SEAT'S EYE.
+   1. CHECK, bcbbbe7c's film: upper teeth stand at some place on page x 770 to 901 (132 columns), whole px on x 770 to 901; rule P's row on the seat's still of bcbbbe7c's: x 770 to 900.
+   1. CHECK, the tip's film: upper teeth stand at some place on page x 770 to 901 (132 columns), whole px on x 770 to 901; rule P's row on the seat's still of bcbbbe7c's: x 770 to 900.
+   2. the upper lip's seen edge, page x 882 to 912, bcbbbe7c's: 536 536 536 536 536 535 535 534 534 534 534 534 534 534 534 534 534 534 534 534 534 533 533 532 532 531 531 531 532 532 532
+   2. the upper lip's seen edge, page x 882 to 912, the tip's: 527 527 527 527 527 526 526 526 526 525 525 525 525 525 525 526 526 526 526 526 526 526 527 527 527 527 527 528 528 528 529
+      bcbbbe7c's edge stands from the tip's (y grows down): 3 px at least, 9 px at most, 8.0 in the middle, on 31 columns of 31; lower by 3 px or more on 31.
+      the box x 882 to 912, y 523 to 535, bcbbbe7c's film, shares of its places: upper teeth 0.06, skin 0.84, hollow 0.10, gum 0.00, tongue 0.00, lower teeth 0.00; none of these 0.00.
+      the box x 882 to 912, y 523 to 535, the tip's film, shares of its places: upper teeth 0.29, skin 0.29, hollow 0.20, gum 0.22, tongue 0.00, lower teeth 0.00; none of these 0.00.
+THE HOLD, FROM THE SEAT'S EYE.
+   1. CHECK, bcbbbe7c's film: upper teeth stand at some place on page x 772 to 898 (127 columns), whole px on x 773 to 898; rule P's row on the seat's still of bcbbbe7c's: x 773 to 897.
+   1. CHECK, the tip's film: upper teeth stand at some place on page x 772 to 898 (127 columns), whole px on x 773 to 898; rule P's row on the seat's still of bcbbbe7c's: x 773 to 897.
+   2. the upper lip's seen edge, page x 882 to 912, bcbbbe7c's: 536 535 535 535 535 535 535 535 535 536 536 536 536 536 536 536 536 536 536 536 536 536 537 537 538 539 538 539 539 539 541
+   2. the upper lip's seen edge, page x 882 to 912, the tip's: 532 532 532 532 532 532 532 532 532 532 532 533 533 533 533 534 534 534 534 534 534 535 535 535 536 536 537 536 537 538 542
+      bcbbbe7c's edge stands from the tip's (y grows down): -1 px at least, 4 px at most, 3.0 in the middle, on 31 columns of 31; lower by 3 px or more on 17.
+      the box x 882 to 912, y 523 to 535, bcbbbe7c's film, shares of its places: upper teeth 0.01, skin 0.99, hollow 0.00, gum 0.00, tongue 0.00, lower teeth 0.00; none of these 0.00.
+      the box x 882 to 912, y 523 to 535, the tip's film, shares of its places: upper teeth 0.14, skin 0.84, hollow 0.02, gum 0.00, tongue 0.00, lower teeth 0.00; none of these 0.00.
+3. MY ENDS PAINT ON THE ROW 3 BOX, the laugh's peak, bcbbbe7c's film, each eye with its own row (mean gain by px of the triangles that face the eye; what the lips hide is not taken off):
+   his face's front, the page's eye; the row's own columns x 774 to 905 (c101.out). The points' px span x 774 to 906. left end band x 774 to 795: 0.701 (0.530 to 0.813; the piece's x -26.7 to -18.0 mm; 1291 px); middle third x 818 to 861: 1.000 (1.000 to 1.000; the piece's x -9.2 to 8.4 mm; 1700 px); right end band x 884 to 905: 0.581 (0.450 to 0.686; the piece's x 17.2 to 26.7 mm; 1465 px)
+   the seat's eye; the row rule P finds on the still, x 770 to 900 (q2ends.out). The points' px span x 770 to 902. left end band x 770 to 791: 0.712 (0.530 to 0.837; the piece's x -26.7 to -17.2 mm; 1453 px); middle third x 814 to 856: 1.000 (1.000 to 1.000; the piece's x -8.2 to 8.7 mm; 1643 px); right end band x 879 to 900: 0.580 (0.462 to 0.671; the piece's x 17.6 to 26.1 mm; 1418 px)

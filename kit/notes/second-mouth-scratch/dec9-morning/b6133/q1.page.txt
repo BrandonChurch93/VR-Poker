@@ -99,3 +99,17 @@ Q26 z2's lump on a map, by files alone. His words (STATED, Mail 180): film rows 
    down to 530, the tip's at y 527 to 524 and 526: bcbbbe7c's the lower by 4 to 10 px on every one. So in that box a band of lip skin stands on
    bcbbbe7c's film where the tip's shows what is under the lip. The rim's points there differ between the head's two films (Q21); my making moves the same
    points by the same 0.20 mm at most on both (Q0). Whether what z2 saw is that band: UNKNOWN. No look of mine; his px may be counted otherwise.
+
+PUT RIGHT 3:42:48 AM MT Dec 11 (clock read). Q26's numbers are STRUCK: a slip of mine. MEASURED (python3 -B a13.py > a13.out; words pushed first at b68482ad).
+Q27 The slip. My reader (c98.py, by t2_row13k.py line 28) draws from HIS FACE'S FRONT, the page's eye. z2's px and the sheet's cells are from the SEAT'S eye.
+   Q26 laid his box in the seat's px on a10.out's columns, which are the front's. a13 turns the same reader to the seat's eye (the record's camera place)
+   in memory. Its check: by parts the upper row stands on page x 770 to 901 from the seat, where rule P finds it on the seat's still on x 770 to 900;
+   the hold 773 to 898 against 773 to 897. The check holds.
+   Q15, Q16, Q18 and Q21 to Q23 are the page's eye's, as their "page x" says, and stand as that. They are not the sheet's px.
+Q28 z2's box from the seat's eye, IF his px are his cell's own (page x 882 to 912, y 523 to 535):
+   the laugh: bcbbbe7c's upper lip edge stands at y 536 to 531, the tip's at y 525 to 529; bcbbbe7c's the lower by 3 to 9 px, 8.0 in the middle, on all 31 columns.
+     In the box, shares of the places: bcbbbe7c's skin 0.84, hollow 0.10, upper teeth 0.06; the tip's skin 0.29, upper teeth 0.29, gum 0.22, hollow 0.20.
+   the hold: bcbbbe7c's the lower by 3.0 px in the middle (-1 to 4), by 3 px or more on 17 of 31 columns. Skin 0.99 against 0.84.
+   By the rule written before the read: in the laugh z2's box lies where the two films' lip edge differs (31 columns of 31, 25 asked).
+   Whether what z2 saw is that: UNKNOWN. No look of mine; his px may be counted otherwise.
+   Forecasts: the check, held. The laugh 4 to 10 px on 25 columns or more: held on 29, the least is 3. Shares: held. The hold 1 to 4 px: MISSED at one end (-1).
