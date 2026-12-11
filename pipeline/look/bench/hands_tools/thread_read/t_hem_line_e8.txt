@@ -1,0 +1,140 @@
+## op rough
+rough left_hand: the ring at v 0.1920: 29 corners, widths 89.6 and 70.3 mm, off its plane by 2.85 mm at most | the eye is 530 mm away | the eye's way meets the ring's plane at 24.2 degrees (0 is edge on) | the hand lies beyond the ring as seen (2 mm along the eye's way)
+   in the still: the ring is 204 px wide (2.28 px per mm of its wider width); its corners facing the eye: 15 of 29, a line 206 px end to end that rises 46.4 px at the most (0.225 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 24.2 degrees a ring 70.3 mm deep rises 32.8 px by that angle alone
+rough right_hand: the ring at v 0.1920: 29 corners, widths 89.5 and 65.0 mm, off its plane by 1.51 mm at most | the eye is 531 mm away | the eye's way meets the ring's plane at 23.9 degrees (0 is edge on) | the hand lies beyond the ring as seen (2 mm along the eye's way)
+   in the still: the ring is 202 px wide (2.25 px per mm of its wider width); its corners facing the eye: 15 of 29, a line 205 px end to end that rises 38.6 px at the most (0.189 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 23.9 degrees a ring 65.0 mm deep rises 29.7 px by that angle alone
+## op film
+film left_denim_cuff: the ring at v 0.1920: 57 corners, widths 90.0 and 70.3 mm, off its plane by 3.35 mm at most | the eye is 529 mm away | the eye's way meets the ring's plane at 23.6 degrees (0 is edge on) | the hand lies beyond the ring as seen (2 mm along the eye's way)
+   in the still: the ring is 204 px wide (2.27 px per mm of its wider width); its corners facing the eye: 30 of 57, a line 203 px end to end that rises 48.8 px at the most (0.240 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 23.6 degrees a ring 70.3 mm deep rises 31.8 px by that angle alone
+film right_denim_cuff: the ring at v 0.1920: 57 corners, widths 90.0 and 65.6 mm, off its plane by 1.63 mm at most | the eye is 530 mm away | the eye's way meets the ring's plane at 23.9 degrees (0 is edge on) | the hand lies beyond the ring as seen (2 mm along the eye's way)
+   in the still: the ring is 202 px wide (2.24 px per mm of its wider width); its corners facing the eye: 33 of 57, a line 195 px end to end that rises 46.5 px at the most (0.238 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 23.9 degrees a ring 65.6 mm deep rises 29.8 px by that angle alone
+## op9a2 rough
+rough left_hand: the ring at v 0.1920: 29 corners, widths 89.6 and 70.3 mm, off its plane by 1.69 mm at most | the eye is 530 mm away | the eye's way meets the ring's plane at 23.8 degrees (0 is edge on) | the hand lies beyond the ring as seen (2 mm along the eye's way)
+   in the still: the ring is 204 px wide (2.27 px per mm of its wider width); its corners facing the eye: 15 of 29, a line 206 px end to end that rises 42.9 px at the most (0.209 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 23.8 degrees a ring 70.3 mm deep rises 32.3 px by that angle alone
+rough right_hand: the ring at v 0.1920: 29 corners, widths 89.5 and 65.0 mm, off its plane by 1.51 mm at most | the eye is 531 mm away | the eye's way meets the ring's plane at 23.9 degrees (0 is edge on) | the hand lies beyond the ring as seen (2 mm along the eye's way)
+   in the still: the ring is 202 px wide (2.25 px per mm of its wider width); its corners facing the eye: 15 of 29, a line 205 px end to end that rises 38.6 px at the most (0.189 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 23.9 degrees a ring 65.0 mm deep rises 29.7 px by that angle alone
+## op9a2 film
+film left_denim_cuff: the ring at v 0.1920: 57 corners, widths 90.0 and 70.3 mm, off its plane by 2.07 mm at most | the eye is 529 mm away | the eye's way meets the ring's plane at 23.4 degrees (0 is edge on) | the hand lies beyond the ring as seen (2 mm along the eye's way)
+   in the still: the ring is 204 px wide (2.26 px per mm of its wider width); its corners facing the eye: 30 of 57, a line 203 px end to end that rises 45.1 px at the most (0.222 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 23.4 degrees a ring 70.3 mm deep rises 31.6 px by that angle alone
+film right_denim_cuff: the ring at v 0.1920: 57 corners, widths 90.0 and 65.6 mm, off its plane by 1.63 mm at most | the eye is 530 mm away | the eye's way meets the ring's plane at 23.9 degrees (0 is edge on) | the hand lies beyond the ring as seen (2 mm along the eye's way)
+   in the still: the ring is 202 px wide (2.24 px per mm of its wider width); its corners facing the eye: 33 of 57, a line 195 px end to end that rises 46.5 px at the most (0.238 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 23.9 degrees a ring 65.6 mm deep rises 29.8 px by that angle alone
+## op rough
+rough left_hand: the ring at v 0.1880: 29 corners, widths 90.8 and 71.4 mm, off its plane by 2.93 mm at most | the eye is 531 mm away | the eye's way meets the ring's plane at 24.6 degrees (0 is edge on) | the hand lies beyond the ring as seen (1 mm along the eye's way)
+   in the still: the ring is 206 px wide (2.27 px per mm of its wider width); its corners facing the eye: 13 of 29, a line 208 px end to end that rises 39.5 px at the most (0.190 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 24.6 degrees a ring 71.4 mm deep rises 33.8 px by that angle alone
+rough right_hand: the ring at v 0.1880: 29 corners, widths 90.7 and 66.2 mm, off its plane by 1.54 mm at most | the eye is 532 mm away | the eye's way meets the ring's plane at 24.1 degrees (0 is edge on) | the hand lies beyond the ring as seen (1 mm along the eye's way)
+   in the still: the ring is 204 px wide (2.25 px per mm of its wider width); its corners facing the eye: 13 of 29, a line 205 px end to end that rises 32.5 px at the most (0.158 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 24.1 degrees a ring 66.2 mm deep rises 30.4 px by that angle alone
+## op film
+film left_denim_cuff: the ring at v 0.1880: 57 corners, widths 91.2 and 71.5 mm, off its plane by 3.43 mm at most | the eye is 530 mm away | the eye's way meets the ring's plane at 23.9 degrees (0 is edge on) | the hand lies beyond the ring as seen (1 mm along the eye's way)
+   in the still: the ring is 206 px wide (2.26 px per mm of its wider width); its corners facing the eye: 27 of 57, a line 209 px end to end that rises 44.7 px at the most (0.213 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 23.9 degrees a ring 71.5 mm deep rises 32.8 px by that angle alone
+film right_denim_cuff: the ring at v 0.1880: 57 corners, widths 91.2 and 66.8 mm, off its plane by 1.65 mm at most | the eye is 531 mm away | the eye's way meets the ring's plane at 24.1 degrees (0 is edge on) | the hand lies beyond the ring as seen (1 mm along the eye's way)
+   in the still: the ring is 204 px wide (2.23 px per mm of its wider width); its corners facing the eye: 26 of 57, a line 207 px end to end that rises 35.2 px at the most (0.170 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 24.1 degrees a ring 66.8 mm deep rises 30.5 px by that angle alone
+## op9a2 rough
+rough left_hand: the ring at v 0.1880: 29 corners, widths 90.8 and 71.4 mm, off its plane by 1.70 mm at most | the eye is 531 mm away | the eye's way meets the ring's plane at 24.0 degrees (0 is edge on) | the hand lies beyond the ring as seen (1 mm along the eye's way)
+   in the still: the ring is 206 px wide (2.27 px per mm of its wider width); its corners facing the eye: 13 of 29, a line 207 px end to end that rises 34.8 px at the most (0.168 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 24.0 degrees a ring 71.4 mm deep rises 33.0 px by that angle alone
+rough right_hand: the ring at v 0.1880: 29 corners, widths 90.7 and 66.2 mm, off its plane by 1.54 mm at most | the eye is 532 mm away | the eye's way meets the ring's plane at 24.1 degrees (0 is edge on) | the hand lies beyond the ring as seen (1 mm along the eye's way)
+   in the still: the ring is 204 px wide (2.25 px per mm of its wider width); its corners facing the eye: 13 of 29, a line 205 px end to end that rises 32.5 px at the most (0.158 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 24.1 degrees a ring 66.2 mm deep rises 30.4 px by that angle alone
+## op9a2 film
+film left_denim_cuff: the ring at v 0.1880: 57 corners, widths 91.2 and 71.5 mm, off its plane by 2.07 mm at most | the eye is 530 mm away | the eye's way meets the ring's plane at 23.6 degrees (0 is edge on) | the hand lies beyond the ring as seen (1 mm along the eye's way)
+   in the still: the ring is 206 px wide (2.26 px per mm of its wider width); its corners facing the eye: 27 of 57, a line 209 px end to end that rises 40.2 px at the most (0.192 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 23.6 degrees a ring 71.5 mm deep rises 32.3 px by that angle alone
+film right_denim_cuff: the ring at v 0.1880: 57 corners, widths 91.2 and 66.8 mm, off its plane by 1.65 mm at most | the eye is 531 mm away | the eye's way meets the ring's plane at 24.1 degrees (0 is edge on) | the hand lies beyond the ring as seen (1 mm along the eye's way)
+   in the still: the ring is 204 px wide (2.23 px per mm of its wider width); its corners facing the eye: 26 of 57, a line 207 px end to end that rises 35.2 px at the most (0.170 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 24.1 degrees a ring 66.8 mm deep rises 30.5 px by that angle alone
+## op rough
+rough left_hand: the ring at v 0.1960: 29 corners, widths 86.4 and 67.1 mm, off its plane by 2.86 mm at most | the eye is 530 mm away | the eye's way meets the ring's plane at 24.0 degrees (0 is edge on) | the hand lies beyond the ring as seen (2 mm along the eye's way)
+   in the still: the ring is 197 px wide (2.28 px per mm of its wider width); its corners facing the eye: 15 of 29, a line 199 px end to end that rises 44.4 px at the most (0.223 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 24.0 degrees a ring 67.1 mm deep rises 31.1 px by that angle alone
+rough right_hand: the ring at v 0.1960: 29 corners, widths 86.3 and 61.8 mm, off its plane by 1.49 mm at most | the eye is 530 mm away | the eye's way meets the ring's plane at 23.8 degrees (0 is edge on) | the hand lies beyond the ring as seen (2 mm along the eye's way)
+   in the still: the ring is 195 px wide (2.25 px per mm of its wider width); its corners facing the eye: 15 of 29, a line 197 px end to end that rises 36.7 px at the most (0.186 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 23.8 degrees a ring 61.8 mm deep rises 28.2 px by that angle alone
+## op film
+film left_denim_cuff: the ring at v 0.1960: 57 corners, widths 86.8 and 67.1 mm, off its plane by 3.35 mm at most | the eye is 529 mm away | the eye's way meets the ring's plane at 23.4 degrees (0 is edge on) | the hand lies beyond the ring as seen (2 mm along the eye's way)
+   in the still: the ring is 197 px wide (2.27 px per mm of its wider width); its corners facing the eye: 30 of 57, a line 196 px end to end that rises 46.7 px at the most (0.238 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 23.4 degrees a ring 67.1 mm deep rises 30.2 px by that angle alone
+film right_denim_cuff: the ring at v 0.1960: 57 corners, widths 86.8 and 62.5 mm, off its plane by 1.62 mm at most | the eye is 530 mm away | the eye's way meets the ring's plane at 23.8 degrees (0 is edge on) | the hand lies beyond the ring as seen (2 mm along the eye's way)
+   in the still: the ring is 194 px wide (2.24 px per mm of its wider width); its corners facing the eye: 31 of 57, a line 194 px end to end that rises 40.5 px at the most (0.209 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 23.8 degrees a ring 62.5 mm deep rises 28.3 px by that angle alone
+## op9a2 rough
+rough left_hand: the ring at v 0.1960: 29 corners, widths 86.4 and 67.1 mm, off its plane by 1.72 mm at most | the eye is 530 mm away | the eye's way meets the ring's plane at 23.7 degrees (0 is edge on) | the hand lies beyond the ring as seen (2 mm along the eye's way)
+   in the still: the ring is 196 px wide (2.27 px per mm of its wider width); its corners facing the eye: 15 of 29, a line 198 px end to end that rises 41.1 px at the most (0.207 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 23.7 degrees a ring 67.1 mm deep rises 30.7 px by that angle alone
+rough right_hand: the ring at v 0.1960: 29 corners, widths 86.3 and 61.8 mm, off its plane by 1.49 mm at most | the eye is 530 mm away | the eye's way meets the ring's plane at 23.8 degrees (0 is edge on) | the hand lies beyond the ring as seen (2 mm along the eye's way)
+   in the still: the ring is 195 px wide (2.25 px per mm of its wider width); its corners facing the eye: 15 of 29, a line 197 px end to end that rises 36.7 px at the most (0.186 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 23.8 degrees a ring 61.8 mm deep rises 28.2 px by that angle alone
+## op9a2 film
+film left_denim_cuff: the ring at v 0.1960: 57 corners, widths 86.8 and 67.1 mm, off its plane by 2.10 mm at most | the eye is 529 mm away | the eye's way meets the ring's plane at 23.3 degrees (0 is edge on) | the hand lies beyond the ring as seen (2 mm along the eye's way)
+   in the still: the ring is 196 px wide (2.26 px per mm of its wider width); its corners facing the eye: 30 of 57, a line 196 px end to end that rises 43.3 px at the most (0.221 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 23.3 degrees a ring 67.1 mm deep rises 30.0 px by that angle alone
+film right_denim_cuff: the ring at v 0.1960: 57 corners, widths 86.8 and 62.5 mm, off its plane by 1.62 mm at most | the eye is 530 mm away | the eye's way meets the ring's plane at 23.8 degrees (0 is edge on) | the hand lies beyond the ring as seen (2 mm along the eye's way)
+   in the still: the ring is 194 px wide (2.24 px per mm of its wider width); its corners facing the eye: 31 of 57, a line 194 px end to end that rises 40.5 px at the most (0.209 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 23.8 degrees a ring 62.5 mm deep rises 28.3 px by that angle alone
+## op rough
+rough left_hand: the ring at v 0.2039: 29 corners, widths 86.4 and 67.1 mm, off its plane by 1.41 mm at most | the eye is 528 mm away | the eye's way meets the ring's plane at 23.5 degrees (0 is edge on) | the hand lies beyond the ring as seen (3 mm along the eye's way)
+   in the still: the ring is 197 px wide (2.28 px per mm of its wider width); its corners facing the eye: 13 of 29, a line 199 px end to end that rises 35.3 px at the most (0.178 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 23.5 degrees a ring 67.1 mm deep rises 30.6 px by that angle alone
+rough right_hand: the ring at v 0.2039: 29 corners, widths 86.3 and 61.8 mm, off its plane by 0.15 mm at most | the eye is 529 mm away | the eye's way meets the ring's plane at 23.6 degrees (0 is edge on) | the hand lies beyond the ring as seen (3 mm along the eye's way)
+   in the still: the ring is 196 px wide (2.27 px per mm of its wider width); its corners facing the eye: 13 of 29, a line 197 px end to end that rises 28.0 px at the most (0.142 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 23.6 degrees a ring 61.8 mm deep rises 28.1 px by that angle alone
+## op film
+film left_denim_cuff: the ring at v 0.2039: 57 corners, widths 86.8 and 67.1 mm, off its plane by 1.26 mm at most | the eye is 528 mm away | the eye's way meets the ring's plane at 22.9 degrees (0 is edge on) | the hand lies beyond the ring as seen (3 mm along the eye's way)
+   in the still: the ring is 197 px wide (2.27 px per mm of its wider width); its corners facing the eye: 26 of 57, a line 200 px end to end that rises 37.2 px at the most (0.186 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 22.9 degrees a ring 67.1 mm deep rises 29.6 px by that angle alone
+film right_denim_cuff: the ring at v 0.2039: 57 corners, widths 86.8 and 62.4 mm, off its plane by 0.19 mm at most | the eye is 529 mm away | the eye's way meets the ring's plane at 23.6 degrees (0 is edge on) | the hand lies beyond the ring as seen (3 mm along the eye's way)
+   in the still: the ring is 196 px wide (2.26 px per mm of its wider width); its corners facing the eye: 26 of 57, a line 198 px end to end that rises 30.2 px at the most (0.152 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 23.6 degrees a ring 62.4 mm deep rises 28.2 px by that angle alone
+## op9a2 rough
+rough left_hand: the ring at v 0.2039: 29 corners, widths 86.4 and 67.1 mm, off its plane by 0.84 mm at most | the eye is 528 mm away | the eye's way meets the ring's plane at 23.5 degrees (0 is edge on) | the hand lies beyond the ring as seen (3 mm along the eye's way)
+   in the still: the ring is 197 px wide (2.28 px per mm of its wider width); its corners facing the eye: 13 of 29, a line 198 px end to end that rises 32.2 px at the most (0.163 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 23.5 degrees a ring 67.1 mm deep rises 30.5 px by that angle alone
+rough right_hand: the ring at v 0.2039: 29 corners, widths 86.3 and 61.8 mm, off its plane by 0.15 mm at most | the eye is 529 mm away | the eye's way meets the ring's plane at 23.6 degrees (0 is edge on) | the hand lies beyond the ring as seen (3 mm along the eye's way)
+   in the still: the ring is 196 px wide (2.27 px per mm of its wider width); its corners facing the eye: 13 of 29, a line 197 px end to end that rises 28.0 px at the most (0.142 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 23.6 degrees a ring 61.8 mm deep rises 28.1 px by that angle alone
+## op9a2 film
+film left_denim_cuff: the ring at v 0.2039: 57 corners, widths 86.8 and 67.1 mm, off its plane by 0.69 mm at most | the eye is 528 mm away | the eye's way meets the ring's plane at 23.1 degrees (0 is edge on) | the hand lies beyond the ring as seen (3 mm along the eye's way)
+   in the still: the ring is 197 px wide (2.27 px per mm of its wider width); its corners facing the eye: 26 of 57, a line 200 px end to end that rises 35.8 px at the most (0.179 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 23.1 degrees a ring 67.1 mm deep rises 29.8 px by that angle alone
+film right_denim_cuff: the ring at v 0.2039: 57 corners, widths 86.8 and 62.4 mm, off its plane by 0.19 mm at most | the eye is 529 mm away | the eye's way meets the ring's plane at 23.6 degrees (0 is edge on) | the hand lies beyond the ring as seen (3 mm along the eye's way)
+   in the still: the ring is 196 px wide (2.26 px per mm of its wider width); its corners facing the eye: 26 of 57, a line 198 px end to end that rises 30.2 px at the most (0.152 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 23.6 degrees a ring 62.4 mm deep rises 28.2 px by that angle alone
+## op rough
+rough left_hand: the ring at v 0.2089: 29 corners, widths 121.9 and 72.9 mm, off its plane by 0.01 mm at most | the eye is 466 mm away | the eye's way meets the ring's plane at 48.7 degrees (0 is edge on) | the hand lies beyond the ring as seen (15 mm along the eye's way)
+   in the still: the ring is 426 px wide (3.49 px per mm of its wider width); its corners facing the eye: 11 of 29, a line 392 px end to end that rises 84.2 px at the most (0.215 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 48.7 degrees a ring 72.9 mm deep rises 95.7 px by that angle alone
+rough right_hand: the ring at v 0.2089: 29 corners, widths 122.0 and 73.1 mm, off its plane by 0.01 mm at most | the eye is 466 mm away | the eye's way meets the ring's plane at 48.7 degrees (0 is edge on) | the hand lies beyond the ring as seen (16 mm along the eye's way)
+   in the still: the ring is 427 px wide (3.50 px per mm of its wider width); its corners facing the eye: 15 of 29, a line 410 px end to end that rises 203.6 px at the most (0.496 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 48.7 degrees a ring 73.1 mm deep rises 96.1 px by that angle alone
+## op film
+film left_denim_cuff: the ring at v 0.2089: 57 corners, widths 122.2 and 73.0 mm, off its plane by 0.01 mm at most | the eye is 466 mm away | the eye's way meets the ring's plane at 48.7 degrees (0 is edge on) | the hand lies beyond the ring as seen (15 mm along the eye's way)
+   in the still: the ring is 426 px wide (3.48 px per mm of its wider width); its corners facing the eye: 23 of 57, a line 408 px end to end that rises 117.6 px at the most (0.288 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 48.7 degrees a ring 73.0 mm deep rises 95.6 px by that angle alone
+film right_denim_cuff: the ring at v 0.2089: 57 corners, widths 122.3 and 73.1 mm, off its plane by 0.01 mm at most | the eye is 466 mm away | the eye's way meets the ring's plane at 48.8 degrees (0 is edge on) | the hand lies beyond the ring as seen (16 mm along the eye's way)
+   in the still: the ring is 429 px wide (3.50 px per mm of its wider width); its corners facing the eye: 32 of 57, a line 414 px end to end that rises 239.7 px at the most (0.579 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 48.8 degrees a ring 73.1 mm deep rises 96.3 px by that angle alone
+## op9a2 rough
+rough left_hand: the ring at v 0.2089: 29 corners, widths 121.9 and 72.9 mm, off its plane by 0.01 mm at most | the eye is 466 mm away | the eye's way meets the ring's plane at 48.7 degrees (0 is edge on) | the hand lies beyond the ring as seen (15 mm along the eye's way)
+   in the still: the ring is 426 px wide (3.49 px per mm of its wider width); its corners facing the eye: 11 of 29, a line 392 px end to end that rises 84.2 px at the most (0.215 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 48.7 degrees a ring 72.9 mm deep rises 95.7 px by that angle alone
+rough right_hand: the ring at v 0.2089: 29 corners, widths 122.0 and 73.1 mm, off its plane by 0.01 mm at most | the eye is 466 mm away | the eye's way meets the ring's plane at 48.7 degrees (0 is edge on) | the hand lies beyond the ring as seen (16 mm along the eye's way)
+   in the still: the ring is 427 px wide (3.50 px per mm of its wider width); its corners facing the eye: 15 of 29, a line 410 px end to end that rises 203.6 px at the most (0.496 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 48.7 degrees a ring 73.1 mm deep rises 96.1 px by that angle alone
+## op9a2 film
+film left_denim_cuff: the ring at v 0.2089: 57 corners, widths 122.2 and 73.0 mm, off its plane by 0.01 mm at most | the eye is 466 mm away | the eye's way meets the ring's plane at 48.7 degrees (0 is edge on) | the hand lies beyond the ring as seen (15 mm along the eye's way)
+   in the still: the ring is 426 px wide (3.48 px per mm of its wider width); its corners facing the eye: 23 of 57, a line 408 px end to end that rises 117.6 px at the most (0.288 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 48.7 degrees a ring 73.0 mm deep rises 95.6 px by that angle alone
+film right_denim_cuff: the ring at v 0.2089: 57 corners, widths 122.3 and 73.1 mm, off its plane by 0.01 mm at most | the eye is 466 mm away | the eye's way meets the ring's plane at 48.8 degrees (0 is edge on) | the hand lies beyond the ring as seen (16 mm along the eye's way)
+   in the still: the ring is 429 px wide (3.50 px per mm of its wider width); its corners facing the eye: 32 of 57, a line 414 px end to end that rises 239.7 px at the most (0.579 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 48.8 degrees a ring 73.1 mm deep rises 96.3 px by that angle alone
