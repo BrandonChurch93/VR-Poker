@@ -57,8 +57,8 @@ it.skipIf(!builtOnDisk(tier))(`row (k) as a print, ${tier}, seed ${seed}`, async
   let lost = -1;
   for (let i = 0; i < 400_000 && !world.game.over; i++) { night.engine.step(1); if (hs().some((h) => h.kind === "keys_lost")) { lost = world.tick; break; } }
   const lay = [keysOf().p[0], keysOf().p[1], keysOf().p[2]] as [number, number, number];
-  const size = kindOf(keysOf()).size;
-  const shape = kindOf(keysOf()).shape;
+  const size = kindOf(keysOf().kind).size;
+  const shape = kindOf(keysOf().kind).shape;
   const rad = size[0] / 2, half = size[1] / 2;
   const handBones = man.bones.filter((o) => /_R$/.test(o.name) && /hand|thumb|index|middle|ring|little/.test(o.name));
   const handNames = new Set(handBones.map((b) => b.name));
