@@ -1,0 +1,13 @@
+c118 words, written before the run. B6491 (5): my open line, settled by file. No draw, no make, no test changed.
+The tool: c118.py, a read of tests/world.donnie.mouthpage.test.ts at bcbbbe7c by git show in my main clone. It prints matching lines with their numbers, a print limit as an argument, and the count left out.
+The line to settle: in b6306's paper (line 101) I wrote "The outline is cut at Lum 127 of a picture that draws the teeth with their paint."
+Today I STATED from my own read of my lay's copy that the test draws the teeth flat white for the outline.
+FORECASTS, to be marked HELD or MISSED from the test's own lines:
+Z1. The test swaps the teeth_upper's material for a flat white one (unlit), takes a still, and puts the material back.
+Z2. The outline is the px of that flat still over a cut of Lum 127. So the outline does not move with the teeth's paint or light.
+Z3. Row 7's teeth Lum is the mean of the LIT still over the outline's px.
+Z4. Row 1 counts dark px of the LIT still by a rule on the outline's top; which px (over the top, or inside) and what cut: I do not forecast; I read it.
+Z5. Rows 12 and 13 read "the row as lit" from the lit still by Lum over 100 and G over 0.7 R, not the outline.
+IF Z1 and Z2 HOLD: b6306's line 101 falls, and with it every line of mine that says a darker paint moves the outline's cut.
+IF they MISS: my read of the lay's copy today falls.
+Then, from c117.py's own lines: whether "px under 70 in row 1's columns, 20 to 26" counts what row 1 counts. To be said after the read.
