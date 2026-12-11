@@ -1,0 +1,18 @@
+w2_r1_words.txt -- words of ONE read beside the trial W2, written 10:17:17 PM MT by /root/vince_head_second BEFORE its tool or any number of it
+exists. No draw, no page, no bar: a print laid against nothing. No word on how a still reads to the eye. Nothing is placed, named or laid.
+
+WHAT IS ASKED: in the trial W2 line 12's R1 (the middle value over the 11 middle columns of 1 - line / lips beside) read, film, 0.434 / 0.432 /
+0.426 / 0.419 and, rough, 0.467 / 0.461 / 0.460 / 0.452 on s00 / s05 / s10 / s20 (not_met_table.w2.print.txt). R1 is a ratio of two lumas. The read
+says which of the two moved: the line's px, the lips beside it, or both.
+
+WHAT IS READ, on the eight kept seat stills /tmp/vh/joinrest/V_<s00|s05|s10|s20>_<tier>/vince_<tier>_seat_rest.png, by lips_line_rest.py's own
+recipe, taken over unchanged (Rec. 709 luma of the 8 bit px; columns x 624..663, the 11 middle x 637..647; the line's row = the row of y 363..369
+of least mean luma over the 11 middle; in each column the line's px = the px of least luma within 2 rows of that row, the upper at a tie; the lips
+beside = the mean of the px 2 rows over and 2 rows under the line's px):
+ 1 per rung and tier: the line's row; the middle value over the 11 middle columns of the line's luma, of the lips beside, of the px 2 rows over
+   alone and of the px 2 rows under alone; R1's share as the tool of record prints it (the read must give the same three decimals, or it says so).
+ 2 per tier, for each of the 11 middle columns: the line's px (y), its luma and the lips' luma beside it at s00 and at s20, and the two differences.
+ 3 per rung and tier, the same px as 1 in R, G and B apart (middle values over the 11 columns) for the line's px and for the px 2 rows over and
+   under, since the rung changes the grade's keep and the grade is [0.38, 0.84, 1.11] by channel as I read it earlier (STATED by my own print
+   lip_room; it is not read again here).
+The print cuts no line.
