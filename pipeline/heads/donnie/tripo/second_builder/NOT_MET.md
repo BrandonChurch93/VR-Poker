@@ -5490,3 +5490,12 @@ MEASURED now by sha256sum; nothing from memory.
   head's side; the lips' look under his fit stays UNKNOWN; no make is opened on either side from the two tables.
 - The rim trial d8ca3420 stays on its scratch branch, named, offered and laid nowhere.
 - B6077 (1): the 18 reds of 11:52 PM stand as a read withdrawn, not as reds and not as greens.
+
+## The by-value read of the scratch film: chain 5 (the eyes' stills), NECK STEP LEFT OUT in this copy (1:12 AM, Dec 11)
+
+- MEASURED: job 1222 (chain 5 through job 1218's file, 2,126 s, exit 0): 24 lines of its steps' log say exit 0,
+  none says another exit; 20 stills in the copy's e folder; tree /tmp/w/j2 0 files differing after it. The stills
+  are of the scratch film a4ed93f6 fitted by the join's fit (883c6eb2).
+- The chain writes stills alone: 0 files of the folder's copy changed, and the copy's rows read as after chain 9
+  (133 passed, 168 red by value, 61 unread). The stills are read by chain 6. No still was looked at; no look is
+  stated.
