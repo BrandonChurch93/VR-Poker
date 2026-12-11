@@ -5611,3 +5611,31 @@ A read on the scratch film calls nothing MET and places nothing. NECK STEP LEFT 
 - 465 s, exit 0; every step said exit 0; 40 stills in the view; the page tree differs 0. It writes stills alone
   and no record, so no leaf is laid beside the folder's and no row count is taken after it.
   (`rhf6/unit_by_value/chain5rj.steps.log`)
+
+## Chain 6 nose in the private copy (job 1229, 3:28 AM MT Dec 11; neck step left out; a read, nothing MET)
+
+- 10 s, exit 0. It read the nose corner again on both tiers from the stills that stand in the view (film
+  a4ed93f6 by the join's fit 883c6eb2, rough 0ede6f9a).
+- `nose_corner_near_black_px_on_the_page.json` beside the folder's, leaf by leaf: 211 leaves in both, 0 in one
+  alone, 0 numbers apart, 1 word apart (the copy's readAgain ends with one sentence more, saying it is a trial
+  pair in a private copy), 9 leaves under the keys counted apart.
+  (`rhf6/unit_by_value/chain6nj_records_scratch_beside_the_folders.json`)
+- Rows of the copy after it (never laid beside the folder's 190/169/3, which ran with the neck step): 170 passed,
+  188 red by value, 4 unread, of 362. The two rows that left the unread list are the film's nose corner rows at
+  13.3 and 26.3; no row was added to the reds by value.
+  (`rhf6/unit_by_value/rhf6.rows.after6nj.vs_folder.json`)
+
+## The by-value read of the scratch film a4ed93f6, closed as a read (3:29 AM MT Dec 11; nothing MET, nothing placed)
+
+- Every chain ran in the private copy with the neck step left out, one process at a time: 8, 4, 9, 5 film, 6,
+  7 far eye, 7 lids, 2 rough, 3 page and comp rough, 5 rough, 6 nose (jobs 1218 to 1229).
+- Records laid beside the folder's leaf by leaf: every number the same as on the standing film ecafd11e, but ONE:
+  shape normals at widestSpeech over 10 degrees, 2,555 beside 2,554 (point 14707, section above). No row reads it.
+- Reds by value in the copy: 188. Of them 169 are red by value on the standing folder too (whole names). The
+  other 19 (whole names) pass on the folder and are the rows of chain 8's read, which the lead withdrew in
+  B6077 (1): they stand as a read withdrawn, not as reds and not as greens.
+- Unread: 4. Three are unread on the standing folder too (rough's point 1457; the hair's fold's texels, two
+  rows). The fourth, "film head ... is the file its json names", cannot be read in a copy whose film is a scratch
+  file.
+- UNKNOWN: any look. No still of this read was put before a reader. a4ed93f6 stays on scratch, named to no one,
+  until the lead rules (B6030 (3)).

@@ -1053,3 +1053,4 @@ State at 12:29 PM MT, Dec 9:
 - 2:24 AM MT Dec 11: heartbeat, this file alone, while job 1225 runs: lid draw 3 of 6 (the last of frame first) said exit 0 at 2:19 AM.
 - 2:43 AM MT Dec 11: heartbeat, this file alone, while job 1225 runs: lid draw 4 of 6 (frame cards, 1) said exit 0 at 2:35 AM.
 - 3:02 AM MT Dec 11: heartbeat, this file alone, while job 1225 runs: lid draw 5 of 6 said exit 0 at 2:52 AM; draw 6 runs.
+- 3:29 AM MT Dec 11: the by-value read of scratch film a4ed93f6 is closed as a read (NOT_MET.md, last section): copy rows 170 passed, 188 red by value, 4 unread; queue idle; next free job number 1230.
