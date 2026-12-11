@@ -5639,3 +5639,22 @@ A read on the scratch film calls nothing MET and places nothing. NECK STEP LEFT 
   file.
 - UNKNOWN: any look. No still of this read was put before a reader. a4ed93f6 stays on scratch, named to no one,
   until the lead rules (B6030 (3)).
+
+## The scratch film's ear from the seat: ss at rest, both drawers at the widest speech; WORDS BEFORE THE DRAW (3:32 AM MT Dec 11; job 1230; a read)
+
+Why this line: the by-value read is closed, and two things it left UNKNOWN can be read by stills alone, with no
+build and no sheet. (1) Job 1194 read the px that differ from the seat at rest on gl alone (137 px in the box
+1010,376,31,74 at 26.3; 516 px in the box 1220,303,64,170 at 13.3); no drawer but gl was read. (2) At the widest
+speech one point (14707) parts in the count of shape normals; whether that shows in px from the seat was not read.
+What is drawn: twelve stills by the tool and camera of job 1194 (the seat; 1600 by 900; setCamera 26.3 and 13.3;
+tier film; the page tree /tmp/w/j2), the standing film ecafd11e and the scratch film a4ed93f6: at rest on ss; at
+widestSpeech (viseme_aa 1, jawOpen 0.749) on gl and on ss. Then the px that differ in each pair, counted by
+`two_stills_cropped_alike_at_1x.py` as in job 1194. The head files are handed to the page as they are (no fit, as
+in job 1194); no row is read, so no neck step is in it.
+FORECAST, written before the draw (a forecast, not a bar; a miss is said as a miss):
+- F1: in all six pairs no px differs left of column 800.
+- F2: at rest on ss the px that differ lie inside gl's boxes widened by 2 px on each side (26.3: x 1008 to 1042,
+  y 374 to 451; 13.3: x 1218 to 1285, y 301 to 474).
+- F3: at widestSpeech, on each drawer, the px that differ lie inside the same widened boxes: the point that parts
+  brings no px outside the ear.
+Nothing is placed, named or offered; no sheet; a4ed93f6 stays on scratch (B6030 (3)). Nothing is called MET.
