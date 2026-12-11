@@ -1,0 +1,422 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/corner_pit_by_the_holds_jaw_from_three_records.py",
+ "firstLine": "THE RECORDS ARE OF FITTED FILES: a read on a fitted file calls nothing MET.",
+ "rows": [
+  {
+   "record": "corner_pit_at_the_hold_fitted.json",
+   "recordSha256": "bf099a62a351ccb4ef19bee8e1e286fa1fea81a66b0af7ba7fd8f18469130160",
+   "still": "film_hold_gl",
+   "fittedSha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+   "drawer": "gl",
+   "jawOpen": 0,
+   "mouthUpperUp": 0,
+   "otherShapes": {
+    "mouthSmileLeft": 0.75,
+    "mouthSmileRight": 0.75,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "mouthLowerDownLeft": 0.4,
+    "mouthLowerDownRight": 0.4,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "pictureRight": {
+    "darkPxOfTheMouthsPiece": 8,
+    "darkPx": 9,
+    "pxByKind": {
+     "the head's skin": 48,
+     "the mouth's piece 5": 10,
+     "the mouth's piece 4": 2
+    },
+    "loopsWidestOpeningPx": 2.5
+   },
+   "pictureLeft": {
+    "darkPxOfTheMouthsPiece": 0,
+    "darkPx": 0,
+    "pxByKind": {
+     "the head's skin": 58,
+     "the mouth's piece 5": 2
+    },
+    "loopsWidestOpeningPx": -0.6
+   }
+  },
+  {
+   "record": "corner_pit_at_the_hold_fitted.json",
+   "recordSha256": "bf099a62a351ccb4ef19bee8e1e286fa1fea81a66b0af7ba7fd8f18469130160",
+   "still": "film_hold_ss",
+   "fittedSha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+   "drawer": "ss",
+   "jawOpen": 0,
+   "mouthUpperUp": 0,
+   "otherShapes": {
+    "mouthSmileLeft": 0.75,
+    "mouthSmileRight": 0.75,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "mouthLowerDownLeft": 0.4,
+    "mouthLowerDownRight": 0.4,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "pictureRight": {
+    "darkPxOfTheMouthsPiece": 8,
+    "darkPx": 9,
+    "pxByKind": {
+     "the head's skin": 48,
+     "the mouth's piece 5": 10,
+     "the mouth's piece 4": 2
+    },
+    "loopsWidestOpeningPx": 2.5
+   },
+   "pictureLeft": {
+    "darkPxOfTheMouthsPiece": 0,
+    "darkPx": 0,
+    "pxByKind": {
+     "the head's skin": 58,
+     "the mouth's piece 5": 2
+    },
+    "loopsWidestOpeningPx": -0.6
+   }
+  },
+  {
+   "record": "corner_pit_at_the_hold_fitted.json",
+   "recordSha256": "bf099a62a351ccb4ef19bee8e1e286fa1fea81a66b0af7ba7fd8f18469130160",
+   "still": "rough_hold_gl",
+   "fittedSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+   "drawer": "gl",
+   "jawOpen": 0,
+   "mouthUpperUp": 0,
+   "otherShapes": {
+    "mouthSmileLeft": 0.75,
+    "mouthSmileRight": 0.75,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "mouthLowerDownLeft": 0.4,
+    "mouthLowerDownRight": 0.4,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "pictureRight": {
+    "darkPxOfTheMouthsPiece": 0,
+    "darkPx": 54,
+    "pxByKind": {
+     "the head's skin": 60
+    },
+    "loopsWidestOpeningPx": 7.1
+   },
+   "pictureLeft": {
+    "darkPxOfTheMouthsPiece": 0,
+    "darkPx": 1,
+    "pxByKind": {
+     "the head's skin": 59,
+     "the mouth's piece 5": 1
+    },
+    "loopsWidestOpeningPx": 1.1
+   }
+  },
+  {
+   "record": "corner_pit_at_the_hold_fitted.json",
+   "recordSha256": "bf099a62a351ccb4ef19bee8e1e286fa1fea81a66b0af7ba7fd8f18469130160",
+   "still": "rough_hold_ss",
+   "fittedSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+   "drawer": "ss",
+   "jawOpen": 0,
+   "mouthUpperUp": 0,
+   "otherShapes": {
+    "mouthSmileLeft": 0.75,
+    "mouthSmileRight": 0.75,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "mouthLowerDownLeft": 0.4,
+    "mouthLowerDownRight": 0.4,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "pictureRight": {
+    "darkPxOfTheMouthsPiece": 0,
+    "darkPx": 54,
+    "pxByKind": {
+     "the head's skin": 60
+    },
+    "loopsWidestOpeningPx": 7.1
+   },
+   "pictureLeft": {
+    "darkPxOfTheMouthsPiece": 0,
+    "darkPx": 1,
+    "pxByKind": {
+     "the head's skin": 59,
+     "the mouth's piece 5": 1
+    },
+    "loopsWidestOpeningPx": 1.1
+   }
+  },
+  {
+   "record": "corner_pit_at_the_hold_with_a_jaw_fitted.json",
+   "recordSha256": "aa31a056f2a5a31a3b8e9db4c12f6e2b2f50ffdc53b1727941eb5f7a3117ef7e",
+   "still": "k30_film_hold_gl",
+   "fittedSha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+   "drawer": "gl",
+   "jawOpen": 0.3,
+   "mouthUpperUp": 0.18,
+   "otherShapes": {
+    "mouthSmileLeft": 0.75,
+    "mouthSmileRight": 0.75,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "mouthLowerDownLeft": 0.4,
+    "mouthLowerDownRight": 0.4,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "pictureRight": {
+    "darkPxOfTheMouthsPiece": 32,
+    "darkPx": 33,
+    "pxByKind": {
+     "the head's skin": 24,
+     "the mouth's piece 5": 36
+    },
+    "loopsWidestOpeningPx": 0.7
+   },
+   "pictureLeft": {
+    "darkPxOfTheMouthsPiece": 28,
+    "darkPx": 28,
+    "pxByKind": {
+     "the head's skin": 24,
+     "the mouth's piece 5": 36
+    },
+    "loopsWidestOpeningPx": 0.6
+   }
+  },
+  {
+   "record": "corner_pit_at_the_hold_with_a_jaw_fitted.json",
+   "recordSha256": "aa31a056f2a5a31a3b8e9db4c12f6e2b2f50ffdc53b1727941eb5f7a3117ef7e",
+   "still": "k30_rough_hold_gl",
+   "fittedSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+   "drawer": "gl",
+   "jawOpen": 0.3,
+   "mouthUpperUp": 0.18,
+   "otherShapes": {
+    "mouthSmileLeft": 0.75,
+    "mouthSmileRight": 0.75,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "mouthLowerDownLeft": 0.4,
+    "mouthLowerDownRight": 0.4,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "pictureRight": {
+    "darkPxOfTheMouthsPiece": 0,
+    "darkPx": 27,
+    "pxByKind": {
+     "the head's skin": 60
+    },
+    "loopsWidestOpeningPx": 7.4
+   },
+   "pictureLeft": {
+    "darkPxOfTheMouthsPiece": 19,
+    "darkPx": 19,
+    "pxByKind": {
+     "the head's skin": 30,
+     "the mouth's piece 5": 30
+    },
+    "loopsWidestOpeningPx": 23.8
+   }
+  },
+  {
+   "record": "corner_pit_at_the_hold_with_a_jaw_fitted.json",
+   "recordSha256": "aa31a056f2a5a31a3b8e9db4c12f6e2b2f50ffdc53b1727941eb5f7a3117ef7e",
+   "still": "k45_film_hold_gl",
+   "fittedSha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+   "drawer": "gl",
+   "jawOpen": 0.45,
+   "mouthUpperUp": 0.2,
+   "otherShapes": {
+    "mouthSmileLeft": 0.75,
+    "mouthSmileRight": 0.75,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "mouthLowerDownLeft": 0.4,
+    "mouthLowerDownRight": 0.4,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "pictureRight": {
+    "darkPxOfTheMouthsPiece": 29,
+    "darkPx": 29,
+    "pxByKind": {
+     "the mouth's piece 5": 33,
+     "the head's skin": 27
+    },
+    "loopsWidestOpeningPx": 1.9
+   },
+   "pictureLeft": {
+    "darkPxOfTheMouthsPiece": 38,
+    "darkPx": 38,
+    "pxByKind": {
+     "the head's skin": 21,
+     "the mouth's piece 5": 39
+    },
+    "loopsWidestOpeningPx": 1.0
+   }
+  },
+  {
+   "record": "corner_pit_at_the_carried_hold_fitted.json",
+   "recordSha256": "dcffa81106425e513426af89b51ded40189a87dfab95e62197903f7ca87d9a50",
+   "still": "film_hold_gl",
+   "fittedSha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+   "drawer": "gl",
+   "jawOpen": 0.6,
+   "mouthUpperUp": 0.22,
+   "otherShapes": {
+    "mouthSmileLeft": 0.75,
+    "mouthSmileRight": 0.75,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "mouthLowerDownLeft": 0.4,
+    "mouthLowerDownRight": 0.4,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "pictureRight": {
+    "darkPxOfTheMouthsPiece": 34,
+    "darkPx": 34,
+    "pxByKind": {
+     "the mouth's piece 5": 34,
+     "the head's skin": 26
+    },
+    "loopsWidestOpeningPx": 5.6
+   },
+   "pictureLeft": {
+    "darkPxOfTheMouthsPiece": 34,
+    "darkPx": 34,
+    "pxByKind": {
+     "the head's skin": 22,
+     "the mouth's piece 5": 38
+    },
+    "loopsWidestOpeningPx": 0.7
+   }
+  },
+  {
+   "record": "corner_pit_at_the_carried_hold_fitted.json",
+   "recordSha256": "dcffa81106425e513426af89b51ded40189a87dfab95e62197903f7ca87d9a50",
+   "still": "film_hold_ss",
+   "fittedSha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+   "drawer": "ss",
+   "jawOpen": 0.6,
+   "mouthUpperUp": 0.22,
+   "otherShapes": {
+    "mouthSmileLeft": 0.75,
+    "mouthSmileRight": 0.75,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "mouthLowerDownLeft": 0.4,
+    "mouthLowerDownRight": 0.4,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "pictureRight": {
+    "darkPxOfTheMouthsPiece": 34,
+    "darkPx": 34,
+    "pxByKind": {
+     "the mouth's piece 5": 34,
+     "the head's skin": 26
+    },
+    "loopsWidestOpeningPx": 5.6
+   },
+   "pictureLeft": {
+    "darkPxOfTheMouthsPiece": 35,
+    "darkPx": 35,
+    "pxByKind": {
+     "the head's skin": 22,
+     "the mouth's piece 5": 38
+    },
+    "loopsWidestOpeningPx": 0.7
+   }
+  },
+  {
+   "record": "corner_pit_at_the_carried_hold_fitted.json",
+   "recordSha256": "dcffa81106425e513426af89b51ded40189a87dfab95e62197903f7ca87d9a50",
+   "still": "rough_hold_gl",
+   "fittedSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+   "drawer": "gl",
+   "jawOpen": 0.6,
+   "mouthUpperUp": 0.22,
+   "otherShapes": {
+    "mouthSmileLeft": 0.75,
+    "mouthSmileRight": 0.75,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "mouthLowerDownLeft": 0.4,
+    "mouthLowerDownRight": 0.4,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "pictureRight": {
+    "darkPxOfTheMouthsPiece": 0,
+    "darkPx": 12,
+    "pxByKind": {
+     "the head's skin": 60
+    },
+    "loopsWidestOpeningPx": 15.9
+   },
+   "pictureLeft": {
+    "darkPxOfTheMouthsPiece": 21,
+    "darkPx": 21,
+    "pxByKind": {
+     "the head's skin": 34,
+     "the mouth's piece 5": 26
+    },
+    "loopsWidestOpeningPx": 31.4
+   }
+  },
+  {
+   "record": "corner_pit_at_the_carried_hold_fitted.json",
+   "recordSha256": "dcffa81106425e513426af89b51ded40189a87dfab95e62197903f7ca87d9a50",
+   "still": "rough_hold_ss",
+   "fittedSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+   "drawer": "ss",
+   "jawOpen": 0.6,
+   "mouthUpperUp": 0.22,
+   "otherShapes": {
+    "mouthSmileLeft": 0.75,
+    "mouthSmileRight": 0.75,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "mouthLowerDownLeft": 0.4,
+    "mouthLowerDownRight": 0.4,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "pictureRight": {
+    "darkPxOfTheMouthsPiece": 0,
+    "darkPx": 12,
+    "pxByKind": {
+     "the head's skin": 60
+    },
+    "loopsWidestOpeningPx": 15.9
+   },
+   "pictureLeft": {
+    "darkPxOfTheMouthsPiece": 21,
+    "darkPx": 21,
+    "pxByKind": {
+     "the head's skin": 34,
+     "the mouth's piece 5": 26
+    },
+    "loopsWidestOpeningPx": 31.4
+   }
+  }
+ ],
+ "theOtherShapesAreTheSameInEveryStill": true
+}

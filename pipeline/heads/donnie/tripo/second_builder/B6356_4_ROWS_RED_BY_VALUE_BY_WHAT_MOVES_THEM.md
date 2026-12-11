@@ -1635,3 +1635,32 @@ jawOpen 0.60 in it) read 8 such px at film's picture right and 0
 at the other three corners (STATED by the note). The owner stays
 UNKNOWN (B6437 (1)); nothing is tried on the lips' gap.
 Disk / 2659 MB.
+
+### The 6 rows by the hold's jaw, from three records (12:57 PM MT)
+
+Set right first: in the block above I wrote "20 to 21 mm". The
+numbers are 19.76 mm (rough) and 21.10 mm (film).
+
+THE RECORDS ARE OF FITTED FILES: a read on a fitted file calls
+nothing MET. No draw; no forecast was written for this print.
+Reader corner_pit_by_the_holds_jaw_from_three_records.py
+(8985f3f76, committed before its run); record
+b6437/corner_pit_by_the_holds_jaw.json. The same 60 px beside each
+corner, the same fitted files in every still (film 2da45963, rough
+6d6ee6fb), and every other shape of the face the same in every
+still (MEASURED by the reader). The dark px drawn by the mouth's
+piece, picture right / picture left:
+  jawOpen 0,    lift 0      film 8 / 0 (gl and ss)   rough 0 / 0
+  jawOpen 0.30, lift 0.18   film 32 / 28 (gl)        rough 0 / 19
+  jawOpen 0.45, lift 0.20   film 29 / 38 (gl)        rough not read
+  jawOpen 0.60, lift 0.22   film 34 / 34 (ss 34 / 35) rough 0 / 21
+(lift is mouthUpperUp; the last line is the hold the list carries
+since B4383 (1) and B4405 (b), and what the rows read.)
+What it says: with the head files and their fitted files the
+same, 4 of the 6 red rows read 0 at the hold with no jaw and 2
+read 8 (film's picture right, both drawers). The jaw and the lift
+were laid together in every lot, so the records cannot part the
+two; by today's points read the jaw gives 21.10 / 19.76 mm of gap
+and the lift 3.15 / 3.10. Whose the mend is the records do not
+say. The owner stays UNKNOWN (B6437 (1)). Nothing is tried.
+Disk / 2658 MB.

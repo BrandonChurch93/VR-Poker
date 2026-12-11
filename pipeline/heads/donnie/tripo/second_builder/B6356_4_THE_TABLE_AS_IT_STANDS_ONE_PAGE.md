@@ -294,6 +294,12 @@ left 21, 21), none by the head's skin. By points on the head files
 not fitted the list's jawOpen 0.60 alone parts the lips 21.10 mm
 (film) and 19.76 mm (rough) at the middle; the whole hold 29.24
 and 28.04. The record does not say whose the mend is.
+From three records on the same fitted files, every other shape
+the same (MEASURED by print, 8985f3f76), the dark px of the
+mouth's piece at picture right / left: the hold with no jaw film
+8 / 0, rough 0 / 0; jaw 0.30 film 32 / 28, rough 0 / 19; jaw 0.45
+film 29 / 38; jaw 0.60 (the list's now) film 34 / 34, rough 0 / 21.
+So 4 of the 6 read 0 before a jaw stood in the hold, and 2 read 8.
 
 ### For the 16 "cannot say": the read that would let the note say (12:41 PM MT)
 
