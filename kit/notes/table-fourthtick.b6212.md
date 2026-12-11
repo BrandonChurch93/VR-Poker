@@ -114,7 +114,8 @@ on the other 8.
 
 ## B6247 (2): one night, one seed, for the laying tick. Words and forecast, pushed before the run
 
-Dec 11, 2026, 7:30 AM MT. The lead's word is for ONE night of ONE seed. The 8 ticks no log holds lie on six
+Dec 11, 2026 (a time stood here first, "7:30 AM MT", that was not read from a clock: struck; this part was
+pushed at 3a0137f2 before the run's START, 7:28:02 AM MT). The lead's word is for ONE night of ONE seed. The 8 ticks no log holds lie on six
 seeds (6: 85,744; 16: 59,440; 17: 61,452 and 78,864; 18: 24,076; 19: 61,976; 24: 111,568 and 114,108), so
 one night reads 2 of the 8 at the most. The night read is seed 17 (two ticks, the earlier pair). The other 6
 ticks on 5 seeds stay NOT READ.
@@ -133,3 +134,23 @@ FORECAST
 - The probe's own row goes red by my stop line (the night is not played to its end): a print, no bar.
   Exit 1. About 4.5 minutes (3 to 6). Headset: UNKNOWN.
 - A miss on any of these is said first, with numbers. No bar is called MET by this read.
+
+### The read (seed 17 on 94f55891, 0 changes before, status 0 after, START 7:28:02 AM, END 7:32:02 AM MT)
+
+Miss first: I named the wrong word in the forecast. The cards' data has no `fanSeat` on these ticks (it
+prints undefined); that the card is in his fan reads as `where man, spot fan, seat Donnie`. No other miss.
+
+MEASURED, as forecast:
+- The four steps again: tick 61,452 card.4 60.3 mm and card.11 60.7 mm; tick 78,864 card.8 60.6 mm and
+  card.15 60.1 mm, Donnie doing "pull in the pot".
+- Donnie's "pull in the pot" began on ticks 61,432 and 78,844: 20 ticks before each step.
+- On each of the two ticks the world's own step of the stepping card is 0.0 mm; on the tick before, its
+  drawn step is 0.0 mm and it is where man, spot fan, seat Donnie, 66.5 to 67.1 mm from Donnie's left hold.
+- The probe's own row red by my stop line at tick 78,870 (the night not played to its end): a print, no
+  bar. Exit 1. 4 min 0 s (forecast about 4.5). Headset: UNKNOWN.
+
+So the laying tick is now read by print on 7 of the 13 ticks (19 of the 35 cards). NOT READ: the other 6
+ticks on 5 seeds (6: 85,744; 16: 59,440; 18: 24,076; 19: 61,976; 24: 111,568 and 114,108), 16 cards. The
+second road (the nine nights read 0 on 2a58bbd1) stands for all 35. No bar is called MET.
+Log: branch stills/table_builder_twenty, stills/table_builder_twenty/b6247/s17lay.on94f55891.log, with the
+probe zz_s17lay.test.ts and run17.sh.
