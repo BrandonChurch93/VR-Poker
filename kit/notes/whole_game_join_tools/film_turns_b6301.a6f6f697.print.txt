@@ -341,3 +341,67 @@ FORECASTS AGAINST THE READ:
   F6 (rough): NOT YET READ.
   No red I did not forecast: no 2D call on the turn, no font load open, no hook error printed, the plate seen on turn 50 both times at the same place.
 WHAT IS NOT READ: the tip; a6f6f697; any row; drawRound's own inner split (the loop, the per-pixel arrays it makes); why P1 and P2 differ by 16 ms in drawRound (UNKNOWN).
+
+==== B6340 (3): RESULT, rough once (P3), written 11:04:07 AM MT Dec 11 (clock read in its own step) ====
+MEASURED, same scratch 5a50d7fc, same dist, a5.mjs rough, 240 turns after the press (303.83 s). Output in full: b6301/out_P3.txt.
+ NOT FORECAST, said first: on rough the second turn after the press held the page's thread 5,029.4 ms. Of that 4,934.6 ms lies inside ONE drawer call,
+   getProgramParameter, reached from three's renderBufferDirect -> the program's getUniforms (the first draw with a program "linked again from sources
+   linked before": 2 such on turn 1). The card of the first caption is asked on that same turn (20.0 ms after its callbacks begin).
+   Beside it, MEASURED before: my B6301 rough print on scratch a6f6f697 (b6301 out_G_rough.txt) gave turn 6 at 15.56 s after the press, this read 16.48 s:
+   so a hold of that size stood on a6f6f697 too, STATED from the turn times (that print timed no call). On the tip: UNKNOWN, not read by me.
+   This is no row and no red of a row; the B4561 row counts programs FIRST BUILT after the press (0 here too) and does not time a turn.
+ The plate with the 5,622,032 B map: NOT SEEN in 240 turns. Rough keeps no texture for a caption's card (texture false in the kept-card map) and draws
+   words through its batch (the bundle's class with blit and addQuad).
+ 2D canvas work: turn 1 only (the same calls as film: getContext(2d) 2, fillRect 170, stroke 28, fill 40, strokeText 13, fillText 18, measureText 19; 3.4 ms);
+   none on any card's turn. Fonts' status "loaded", 0 loads open, 0 font loads after the press.
+ The kept-card map: 4 cards asked and made in 240 turns, each 1551x401 (2,487,804 B):
+     turn 2   "There he is!"                         ask -> set 29.4 ms   the turn 5,029.4 ms (see above)
+     turn 38  "Guys, this is my buddy / I was..."    ask -> set 20.2 ms   the turn 78.0 ms
+     turn 131 "The one with the money?" (Sal)        ask -> set 13.8 ms   the turn 51.8 ms
+     turn 189 "The one who... / yeah, that one."     ask -> set 16.2 ms   the turn 53.3 ms
+   On turn 2: the baked backing copied in 2.9 ms; the caption arrow first-to-last 62.4 ms, sampled inside 61.3 ms; in the functions themselves:
+   the batch's blit 27.0 ms, drawRound 17.4 ms, samplePicture's inner 2.7 ms. Turns 38, 131, 189 by function: NOT READ (the profile is kept, /tmp/b6301/a5_P3.profile.json).
+ F6 against the read: the card is made (HELD); no 2D canvas call (HELD); 30 to 90 ms: MISSED, ask -> set was 29.4, 20.2, 13.8, 16.2 ms.
+THE TIP BACK, 11:03:07 AM MT: head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, status 0, dist index sha256 2ae10cca45f9e000..., stamp lobbyStill false,
+ 0 browser, 0 runner, the chain alive, disk 1,889 MB (17 MB under before: the reads' own json, profiles and the bundle's copy in /tmp/b6301).
+
+==== B6340 (5): THE PAPER, NO BUILD. Numbers are P1 | P2 of the film read above (hooks and profiler inside them). I choose none. ====
+ What stands on the plate's turn (109.8 | 82.8 ms): before the card is asked 12.9 | 9.9; the card asked -> set 69.9 | 48.9 (captionCard 62.4 | 44.8, of it the
+ round face 45.6 | 29.3, the baked backing's copy 6.9 | 8.3); after it 27.0 | 24.0 (the stage's render 24.3 | 22.2, of it laying the map 3.9 | 3.1 and the
+ reader's own getUniform 4.5 | 3.9). The collector 7.9 | 6.8 somewhere in the turn. 2D canvas work 0.
+ WAY 1. The card and its texture made on the draw the caption first stands in; the plate shown from the next draw.
+   Takes from the plate's turn: 69.9 | 48.9 ms, and 3.9 | 3.1 more only if the texture is handed to the drawer at once (words3d holds no renderer: a line
+     in the stage's file, or a carrier that wears the map for one draw). The plate's turn would then read about 36 | 31 ms. The same 70 | 49 ms land on the
+     draw before (a 24.2 | 21.5 ms turn): moved by one draw, not taken away.
+   Could shift: the picture on which the plate first stands. At one sample a turn the plate misses the first of the 16 samples of its first picture, so that
+     picture's bytes change (the plate at 15 of 16): every pin of a picture on which a caption first stands, and rows that read a caption on its first frame.
+     On the tip (16 samples a turn) the plate comes one whole picture later. Texture count: the same, one draw earlier. Draw calls: one fewer on the first
+     draw (or one more with a carrier). The kept-card limit (KEEP = 24): unchanged. Rough: no texture is kept there; the branch would differ by tier.
+   Cost: 45 to 60 minutes for the build and the caption rows (STATED guess).
+ WAY 2. The card made ahead, for a line that is coming (the ui system already pre-places a line up to 12 ticks before its first part:
+     src/ui/system.ts lines 1479-1524, one job a tick).
+   Takes from the plate's turn: 69.9 | 48.9 ms, onto an earlier draw. The laying (3.9 | 3.1) stays on the plate's turn. The plate's turn would read about 40 | 34 ms.
+   Could shift: the picture on which the plate first stands: not at all, IF the key made ahead equals the key at the draw (speaker, face or stand-in, dim
+     level, text, width); if one differs the card is made twice and nothing is gained. Rows on a caption's first frame and pins: unchanged if the bytes are.
+     Textures: one texture object more held before the plate is drawn; a row that counts textures before a caption could move (which: NOT READ).
+     Draw calls: none. KEEP = 24: a card made ahead takes a place; a line cut before it speaks leaves a card never shown.
+     Needs: the draw sees only ui.captions today. Either words3d reads the world's talk itself, or the ui state carries the coming card's rows and
+     width (a new field in the world's ui state: any pin of that state could move).
+   Cost: 75 to 100 minutes (STATED guess).
+ WAY 3, opened by this read: the round face is 45.6 | 29.3 ms of captionCard's 62.4 | 44.8 (drawRound, src/ui/lettering/lettering.ts lines 362-399, called
+     from one place, src/ui/cards.ts line 162). By file its loop makes, for each pixel of the disc, one 4-number array in samplePicture (line 335) and one
+     3-number array for blend; the collector took 7.9 | 6.8 ms on that turn.
+   3a. Keep the finished disc for a speaker, a size and a dim level (colour and cover for each pixel) and blend it in with the same blend.
+     Takes: up to 45.6 | 29.3 ms less the blending-in (UNKNOWN; my guess 2 to 6 ms) from every card after the speaker's first at that dim; from THIS plate's
+     turn (Donnie's first card) only if the disc is made before the press, when the face arrives.
+   3b. The same loop without the per-pixel arrays: the same arithmetic. Takes: UNKNOWN, not measured (my guess a third to a half of drawRound).
+   Could shift: nothing of the picture, the textures, the draws or KEEP, if and only if the card's bytes stay the same; that needs a byte-for-byte test of the
+     card old against new, and if one byte differs every caption picture's pin moves. 3a holds memory: one disc a speaker and dim, under 604x604 pixels each.
+     Rough has the same drawRound (17.4 ms on its first card's turn).
+   Cost: 3b 30 to 45 minutes, 3a 50 to 70, each with its byte test (STATED guess). Files: src/ui/lettering/lettering.ts, src/ui/cards.ts: their owner is UNKNOWN to me.
+ What no way takes: the 12.9 | 9.9 ms before the card is asked, the baked backing's copy (6.9 | 8.3), the render after (about 20 | 18 without the reader's call).
+ B6340 (6), ONE LINE: one sample a turn on the tip IS scratch a6f6f69793876ba083fc989fb476906756a49786: 52 lines added, 16 taken out, in src/core/sampler.ts and
+   src/capture/api.ts (both the lead's by B794; `git diff --stat 0743e0b4 a6f6f697`: 2 files). It would take the lead's word naming it; a dist with the lobby
+   still (row C fell without it, on scratch); the film rows on it (my 8 on scratch: 8 green, but G and B then read a shorter stretch of the picture than on
+   the tip); the pair's whole read on the new tip; and it does NOT by itself turn the film reload row: 6 of 6 red against 5 s on scratch (5.33 to 6.19 s; the
+   third reader's 7.174, 6.181, 6.322 s). All of that already MEASURED on scratch is in film_rows_scratch_b6268.a6f6f697.print.txt; on the tip: nothing read.
