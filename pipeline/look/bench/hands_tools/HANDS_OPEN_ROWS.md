@@ -560,3 +560,25 @@ measured again for this page.
   against 0.104: MEASURED on this tree, where this page held it UNKNOWN above. By parts: the thumb's root 0.084 and
   0.087 of the outline, its pad 0.044 and 0.045, the palm 0.037 and 0.033, the index 0.002; the thumb alone 0.128
   and 0.131, over the bar by itself. One cause with (FH1), (FH2), (FH4): the fan's hold. NOT MET by name; no build.
+
+## Added 20:55 MT (no row above is taken away)
+
+Four rows carried since the morning, by file read and the records alone (nothing run, nothing measured): STATED.
+
+- (R9): written in tests/hands.camera-turn.test.ts as this scratch holds it (not in the tree at ad2d9f1e, which has
+  no wrap: no CAMERA_WRAP in src/hands/grips.ts, no (R8), (W1) or (R9) in its test). It asks that an unscripted
+  source's empty right hand, brought to the wrap's place, reads the same fingers with the bought camera there and
+  with none. The record of its red (the commit's own words, on the wrap's trial, seeds 1987, 2, 5, 9): the thumb's
+  way round differs by 0.9136 at the most; pinch, curls and blend by 0.0000. It lies on the camera's chain; the
+  camera's place is closed (B5662).
+- (W1): written in camera_script/BARS.md on this scratch. From the first held tick to the let-go the camera's turn
+  in the hand's own frame changes by no more than 3 degrees a tick and 15 in all, its middle by no more than 3 mm
+  a tick. Before the wrap: 23.6 degrees in one tick, a quarter turn in all. The same chain; the same closing.
+- (LC1): written in LEFT_CUFF_BARS.md on this scratch, in two wordings. By the first (the LEFT hand holding the
+  fan up, as H5 shows) NOT MET: no frame of the take has it, and no build of the hands' alone can turn it (the
+  money lies on the player's left in the approved top view and under the right hand in H5: between two approved
+  pictures, not mine to settle). By the second (a hand holding the fan up) it is read where it says, with (LC2) to
+  (LC4) MET there.
+- (L3): I find no bar of the hands under this name in the tree, on this scratch or in /tmp; in the kit's files L3
+  names the room's live light. Where the name on this page came from is UNKNOWN. The name stays on the page (no row
+  is deleted) and is marked so: a name with no bar found.
