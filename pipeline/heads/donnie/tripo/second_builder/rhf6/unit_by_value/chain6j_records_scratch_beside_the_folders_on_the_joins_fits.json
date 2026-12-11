@@ -1,0 +1,310 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/records_of_a_copy_beside_the_folders.py",
+ "copy": "/dev/shm/x/fold.rhf6",
+ "folder": "pipeline/heads/donnie/tripo",
+ "keysCountedApart": [
+  "at",
+  "checkout",
+  "commit",
+  "drawnFrom",
+  "file",
+  "fitReport",
+  "fitted",
+  "from",
+  "glb",
+  "in",
+  "jobs",
+  "json",
+  "made",
+  "name",
+  "out",
+  "path",
+  "picture",
+  "raw",
+  "record",
+  "report",
+  "says",
+  "sha256",
+  "still",
+  "stills",
+  "tool",
+  "toolSha256",
+  "trace",
+  "when"
+ ],
+ "records": {
+  "shade_under_the_roll_at_the_laugh_on_the_page.json": {
+   "leavesInBoth": 141,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 4,
+   "theFirstFour": [
+    {
+     "path": "/tiers/film/gl/headSha256",
+     "copy": "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b",
+     "folder": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963c"
+    },
+    {
+     "path": "/tiers/film/gl/before/headSha256",
+     "copy": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963c",
+     "folder": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d240"
+    },
+    {
+     "path": "/tiers/film/ss/headSha256",
+     "copy": "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b",
+     "folder": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963c"
+    },
+    {
+     "path": "/tiers/film/ss/before/headSha256",
+     "copy": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963c",
+     "folder": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d240"
+    }
+   ],
+   "leavesDifferingUnderTheKeysCountedApart": 0,
+   "filesThatDifferFromTheCommitInTheCopysRecord": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "ring_parted_on_the_page_26_3.json": {
+   "leavesInBoth": 122,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 4,
+   "theFirstFour": [
+    {
+     "path": "/tiers/film/headSha256",
+     "copy": "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b",
+     "folder": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963c"
+    },
+    {
+     "path": "/tiers/film/marked/headSha256",
+     "copy": "c8d03b08c4f1007ca977b5b933234edebb519f643726cde083b82d4832fb",
+     "folder": "eb524cafcd7368b0c73d0d306b6f69de7f23385096cd7380dd845a1c91d1"
+    },
+    {
+     "path": "/tiers/film/namedStillsHeadSha256",
+     "copy": "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b",
+     "folder": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963c"
+    },
+    {
+     "path": "/tiers/film/markedStillsHeadSha256",
+     "copy": "c8d03b08c4f1007ca977b5b933234edebb519f643726cde083b82d4832fb",
+     "folder": "eb524cafcd7368b0c73d0d306b6f69de7f23385096cd7380dd845a1c91d1"
+    }
+   ],
+   "leavesDifferingUnderTheKeysCountedApart": 2,
+   "filesThatDifferFromTheCommitInTheCopysRecord": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "pupil_on_the_page.json": {
+   "leavesInBoth": 213,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 2,
+   "theFirstFour": [
+    {
+     "path": "/tiers/film/headSha256",
+     "copy": "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b",
+     "folder": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963c"
+    },
+    {
+     "path": "/tiers/film/markedCopySha256",
+     "copy": "3572ea7d1ab1e934ec3abd15c33f2bd41d0a6bea50dfb54ccab0724b721d",
+     "folder": "055dc52873b8e910dcd368cdce0ee28b3024251b472cf71bff3683e7c5a6"
+    }
+   ],
+   "leavesDifferingUnderTheKeysCountedApart": 3,
+   "filesThatDifferFromTheCommitInTheCopysRecord": []
+  },
+  "lid_edge_on_the_page_26_3.json": {
+   "leavesInBoth": 660,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 6,
+   "theFirstFour": [
+    {
+     "path": "/tiers/film/headSha256",
+     "copy": "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b",
+     "folder": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963c"
+    },
+    {
+     "path": "/tiers/film/markedCopySha256",
+     "copy": "c8d03b08c4f1007ca977b5b933234edebb519f643726cde083b82d4832fb",
+     "folder": "eb524cafcd7368b0c73d0d306b6f69de7f23385096cd7380dd845a1c91d1"
+    },
+    {
+     "path": "/tiers/film/held/headSha256",
+     "copy": "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b",
+     "folder": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963c"
+    },
+    {
+     "path": "/tiers/film/held/markedCopySha256",
+     "copy": "c8d03b08c4f1007ca977b5b933234edebb519f643726cde083b82d4832fb",
+     "folder": "eb524cafcd7368b0c73d0d306b6f69de7f23385096cd7380dd845a1c91d1"
+    }
+   ],
+   "leavesDifferingUnderTheKeysCountedApart": 6,
+   "filesThatDifferFromTheCommitInTheCopysRecord": []
+  },
+  "lid_edge_on_the_page.json": {
+   "leavesInBoth": 292,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 2,
+   "theFirstFour": [
+    {
+     "path": "/tiers/film/headSha256",
+     "copy": "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b",
+     "folder": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963c"
+    },
+    {
+     "path": "/tiers/film/markedCopySha256",
+     "copy": "c8d03b08c4f1007ca977b5b933234edebb519f643726cde083b82d4832fb",
+     "folder": "eb524cafcd7368b0c73d0d306b6f69de7f23385096cd7380dd845a1c91d1"
+    }
+   ],
+   "leavesDifferingUnderTheKeysCountedApart": 2,
+   "filesThatDifferFromTheCommitInTheCopysRecord": []
+  },
+  "lid_edge_at_the_laugh_on_the_page.json": {
+   "leavesInBoth": 1244,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 9,
+   "theFirstFour": [
+    {
+     "path": "/tiers/film/26.3/headSha256",
+     "copy": "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b",
+     "folder": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963c"
+    },
+    {
+     "path": "/tiers/film/26.3/markedCopySha256",
+     "copy": "c8d03b08c4f1007ca977b5b933234edebb519f643726cde083b82d4832fb",
+     "folder": "eb524cafcd7368b0c73d0d306b6f69de7f23385096cd7380dd845a1c91d1"
+    },
+    {
+     "path": "/tiers/film/headSha256",
+     "copy": "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b",
+     "folder": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963c"
+    },
+    {
+     "path": "/tiers/film/13.3/headSha256",
+     "copy": "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b",
+     "folder": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963c"
+    }
+   ],
+   "leavesDifferingUnderTheKeysCountedApart": 8,
+   "filesThatDifferFromTheCommitInTheCopysRecord": []
+  },
+  "eye_ring_on_the_page.json": {
+   "leavesInBoth": 51,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 1,
+   "theFirstFour": [
+    {
+     "path": "/tiers/film/headSha256",
+     "copy": "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b",
+     "folder": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963c"
+    }
+   ],
+   "leavesDifferingUnderTheKeysCountedApart": 0,
+   "filesThatDifferFromTheCommitInTheCopysRecord": []
+  },
+  "eye_aim_on_the_page.json": {
+   "leavesInBoth": 193,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 2,
+   "theFirstFour": [
+    {
+     "path": "/tiers/film/onThePage/stillSha256",
+     "copy": "f2ef7a24957b6b42bc760547ee76a9370453c66a85d4995e22564f910a10",
+     "folder": "90b05b0e078ebe962cdcec8d39eb92f804aa074fe647621b144c5f5406ae"
+    },
+    {
+     "path": "/readAgain",
+     "copy": "read again on checkout b08c7556269a71fe35269a1b6f5a9b17aedc7",
+     "folder": "read again on checkout b08c7556269a71fe35269a1b6f5a9b17aedc7"
+    }
+   ],
+   "leavesDifferingUnderTheKeysCountedApart": 1,
+   "filesThatDifferFromTheCommitInTheCopysRecord": [
+    0,
+    0
+   ]
+  },
+  "eye_aim_at_the_held_look_row.json": {
+   "leavesInBoth": 3,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 1,
+   "theFirstFour": [
+    {
+     "path": "/film",
+     "copy": "eye_aim_at_the_held_look_26_3_llvmpipe_named_film_sha256_a4e",
+     "folder": "eye_aim_at_the_held_look_26_3_llvmpipe_named_film_sha256_eca"
+    }
+   ],
+   "leavesDifferingUnderTheKeysCountedApart": 0,
+   "filesThatDifferFromTheCommitInTheCopysRecord": []
+  },
+  "dark_part_of_each_eye_on_the_page.json": {
+   "leavesInBoth": 915,
+   "inTheCopyAlone": 0,
+   "inTheFolderAlone": 0,
+   "valuesThatAreNumbersAndDiffer": 0,
+   "theGreatestSix": [],
+   "valuesThatAreWordsAndDiffer": 15,
+   "theFirstFour": [
+    {
+     "path": "/tiers/film/rest_26.3_ss/headSha256",
+     "copy": "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b",
+     "folder": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963c"
+    },
+    {
+     "path": "/tiers/film/rest_26.3_ss/markedCopySha256",
+     "copy": "c8d03b08c4f1007ca977b5b933234edebb519f643726cde083b82d4832fb",
+     "folder": "eb524cafcd7368b0c73d0d306b6f69de7f23385096cd7380dd845a1c91d1"
+    },
+    {
+     "path": "/tiers/film/headSha256",
+     "copy": "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b",
+     "folder": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963c"
+    },
+    {
+     "path": "/tiers/film/rest_26.3_gl/headSha256",
+     "copy": "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b",
+     "folder": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963c"
+    }
+   ],
+   "leavesDifferingUnderTheKeysCountedApart": 12,
+   "filesThatDifferFromTheCommitInTheCopysRecord": []
+  }
+ }
+}

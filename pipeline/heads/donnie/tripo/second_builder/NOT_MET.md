@@ -5499,3 +5499,33 @@ MEASURED now by sha256sum; nothing from memory.
 - The chain writes stills alone: 0 files of the folder's copy changed, and the copy's rows read as after chain 9
   (133 passed, 168 red by value, 61 unread). The stills are read by chain 6. No still was looked at; no look is
   stated.
+
+## The by-value read of the scratch film: chain 6 (the eyes' readings), NECK STEP LEFT OUT in this copy (1:15 AM, Dec 11)
+
+A read on the scratch film calls nothing MET and places nothing (B6096 (3)).
+
+- MEASURED: job 1223 (chain 6 through job 1218's file, 45 s, exit 0; its steps page, page2, aim, shade each exit 0,
+  NaN in the aim 0). It reads chain 5's stills of the scratch film a4ed93f6 fitted by the join's fit (883c6eb2).
+- The copy's rows now: 151 passed, 179 red by value, 32 unread. 11 rows are red by value that were unread after
+  chain 5; each of the 11 is red by value on the standing folder too (by whole names: 11 of 11). Red by value here
+  and not red by value on the folder, beyond the files-differing names of chain 8: 0.
+- Leaf by leaf, the ten records the chain wrote beside the folder's (3 to 1,244 leaves each): 0 numbers part; 46
+  words part. Of those the reader lists the first four of each record: headSha256 (a4ed93f6 beside ecafd11e),
+  markedCopySha256, namedStillsHeadSha256, markedStillsHeadSha256, stillSha256, a readAgain line, and the name of
+  the film's aim record. The eleventh file, eye_aim_at_the_held_look_26_3_llvmpipe_named_film_sha256_a4ed93f6_on_
+  3ee7ed37.json, has no fellow in the folder by name (the folder's is ..._ecafd11e_on_3ee7ed37.json); its values
+  reach the rows through eye_aim_on_the_page.json, which reads 0 numbers apart.
+  (`rhf6/unit_by_value/chain6j_records_scratch_beside_the_folders_on_the_joins_fits.json`)
+
+## B6096 (2): what the left-out neck step means for the stills, by files (1:15 AM)
+
+- neck_rows_on_the_join.py reads the folder's raw ROUGH through the fit of a tree of the join and writes one file,
+  neck_px_in_the_mouth_on_the_join.json; for its run it lays the fitted rough in that tree and puts the tree's own
+  back. It draws no still and writes no head file.
+- Chain 5's 20 stills are of the FILM, drawn on tree /tmp/w/j2 (0 files differing after), and its scripts name
+  neither that json nor the tree /tmp/w/jn (rg over the folder's sh, py, mjs). So the step could change none of
+  the 20 stills, nor any still of chains 2, 3, 4, 8 or 9: none of them reads what it writes.
+- What it could change is that one json and the two neck rows of shapes.test.mjs that read it by the rough's
+  sha256. In the copy that json is the folder's own, byte for byte (sha256 f4531de4 in both), its entry
+  `landed` keyed to rough 0ede6f9a, which is this pair's rough; no row with neck in its name is unread.
+- UNKNOWN: what the step would read if run again on this machine (the tree is gone).
