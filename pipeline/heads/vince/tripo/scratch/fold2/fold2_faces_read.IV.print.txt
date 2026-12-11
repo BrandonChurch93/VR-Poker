@@ -1,0 +1,225 @@
+fold2_faces_read.py IV (the carried reads C, II and III are printed again first)  | | root free at the start: 1682 MB (no run under 1,640 MB), /dev/shm 3802 MB | tip film public/assets/men/vince-head.film.glb blob 4bcaaff2541e780a61e9c549424e8c0e0a355568 | trial film /dev/shm/fold2/vince-head.film.glb blob 4aa3ba627f3681091b2132a18834e73624c521a9 | shade_sum.py blob e5be74ae838e075e1392561bb60b58b4c50c02d3 | the pose record /tmp/vh/pw/laugh.film.json blob 18b0ea1c21e54e2501fba5889d5bf20a709dd084 | camera 0,1.25,0.898,-0.827,1.26,0,13.3, 1280 x 720 | way2_forecast.py blob 256c11b2f5d1aaf2954c8cb30c8a3fbfa006f08a | line8_by_shape.py blob 1a061b3cba01512db40f7d5c5d19113422f3d150
+   the sheet's cell is the still's x 192..831, y 308..707; every x, y below is the CELL's. Boxes: box 1 x 310..330, y 232..242; box 2 x 410..428, y 215..230
+== 1. loaded: 28273 points of the head, 52072 triangles with the balls' | this tool's own projection of the tip's points against shade_sum.py's own X, Y, Z: apart by at most 0.00e+00 (px, m)
+   points that lie elsewhere in the trial at this pose: 98, lower along the still's up by 0.024 to 0.860 mm | 1 px is 0.362 mm at the lips (shade_sum.py's own number)
+   the tip  : box 1: middle on lower teeth 1 px, on upper teeth 0, not skin 114; of the 64 places a px, on lower teeth 13 places in 3 px | box 2: middle on lower teeth 3 px, on upper teeth 0, not skin 138; of the 64 places a px, on lower teeth 198 places in 14 px
+   the trial: box 1: middle on lower teeth 6 px, on upper teeth 0, not skin 126; of the 64 places a px, on lower teeth 293 places in 15 px | box 2: middle on lower teeth 10 px, on upper teeth 0, not skin 154; of the 64 places a px, on lower teeth 660 places in 27 px
+== the carried sum: /tmp/vh/excess/way2_forecast.py up to its line 'def wf(face):'; its line 'THE FORM found again' against Dec 10's kept line: one and the same, character for character: True (49.7 s so far) | THE FORM found again: rounds 1; places that move 71 (not fold 0), points 98; greatest drop 0.86 mm; greatest step 0.28 mm; each of mouthStretchLeft and mouthStretchRight would carry up to 0.96 mm more down
+   the sum's points against shade_sum.py's: 28273 against 28273; the form's moved points are the 98 that lie elsewhere in the trial, one for one: True | the page's own peak holds mouthStretchLeft 0.45, mouthStretchRight 0.45
+== the 21 points of the words: 21 at 12 places; every moved point at those places: 21; one and the same set: True
+== line 8's port carried: THE PORT AGAINST THE ROW'S OWN PRINT (points, median, over 10, over 20, greatest): the row (81, 16.7, 60, 25, 66.4), this tool (81, 16.7, 60, 25, 66.4): EQUAL | its points are the sum's points, one for one: True (50.6 s so far)
+== the placed film by git show of 85a2bb58: 9989532 B, blob by my own sum 4bcaaff2541e780a61e9c549424e8c0e0a355568, the commit's own word 4bcaaff2541e780a61e9c549424e8c0e0a355568, equal: True
+   mouthStretchLeft: 6091 rows; of the form's 98 points named in its rows: 98 | stored min y -0.0044587, max y 0.0027797 (m)
+   mouthStretchRight: 6348 rows; of the form's 98 points named in its rows: 98 | stored min y -0.0048273, max y 0.0027673 (m)
+== (1) THE HEIGHTS. All 21 at the tip's place: fold  13 of 134 over, highest  1.31 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.50 mm | the trial as made: fold   0 of 134 over, highest  0.45 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.50 mm
+   points of the 21 that the sum's stands() does not read: none | over 0.5 mm at the tip's place: 13: 5883, 5884, 5887, 6010, 6011, 6454, 6468, 6469, 27815, 27839, 27904, 27906, 27907 | not over: 8: 5939, 5941, 5942, 6487, 27826, 27827, 27828, 27908 | a drop lowers a point by its own length: height at the tip's place less the trial's drop against the trial's read height, apart by at most 0.00001 mm
+   places where the least drop would be more than the trial's own, the trial's kept: none
+   point | place | mm over the rim at the tip's place | the trial's drop mm | the least drop mm (to stand 0.48 mm over, 0.02 mm under the bar's 0.5; a margin) | its share of the trial's drop | mm over the rim read with the least-drop form laid
+    5883 | 12351 | 0.5725 | 0.5741 | 0.0925 | 0.161 | 0.4800
+    5884 | 12372 | 0.6995 | 0.5741 | 0.2195 | 0.382 | 0.4800
+    5887 | 12376 | 0.7273 | 0.2773 | 0.2473 | 0.892 | 0.4800
+    5939 | 12621 | -0.8003 | 0.2870 | 0.0000 | 0.000 | -0.8003
+    5941 | 12632 | -0.6223 | 0.2156 | 0.0000 | 0.000 | -0.6223
+    5942 | 12624 | -0.3287 | 0.1849 | 0.0000 | 0.000 | -0.3287
+    6010 | 12082 | 1.0398 | 0.5898 | 0.5598 | 0.949 | 0.4800
+    6011 | 12107 | 1.3111 | 0.8611 | 0.8311 | 0.965 | 0.4800
+    6454 | 14550 | 0.5621 | 0.3115 | 0.0821 | 0.264 | 0.4800
+    6468 | 14948 | 0.9172 | 0.4672 | 0.4372 | 0.936 | 0.4800
+    6469 | 15002 | 0.6727 | 0.3115 | 0.1927 | 0.619 | 0.4800
+    6487 | 14063 | 0.1529 | 0.1557 | 0.0000 | 0.000 | 0.1529
+   27815 | 12351 | 0.5725 | 0.5741 | 0.0925 | 0.161 | 0.4800
+   27826 | 12621 | -0.8003 | 0.2870 | 0.0000 | 0.000 | -0.8003
+   27827 | 12632 | -0.6223 | 0.2156 | 0.0000 | 0.000 | -0.6223
+   27828 | 12624 | -0.3287 | 0.1849 | 0.0000 | 0.000 | -0.3287
+   27839 | 12082 | 1.0398 | 0.5898 | 0.5598 | 0.949 | 0.4800
+   27904 | 14550 | 0.5621 | 0.3115 | 0.0821 | 0.264 | 0.4800
+   27906 | 14948 | 0.9172 | 0.4672 | 0.4372 | 0.936 | 0.4800
+   27907 | 15002 | 0.6727 | 0.3115 | 0.1927 | 0.619 | 0.4800
+   27908 | 14063 | 0.1529 | 0.1557 | 0.0000 | 0.000 | 0.1529
+== the head's own up at the pose, from the 98 moved points: (0.01075, 0.99871, 0.04958), length 1.00000; a point's own up apart from the mean by at most 0.00000; against the close still's up: cos 0.99904
+   the least-drop form's 21 points laid by shares against the tip's place less the least drop along the head's own up: apart by at most 1.42e-11 m
+== C. THE RIM'S OWN LINE RAISED. The pushed list /dev/shm/fold2_sheet/fold2_three_reads_C_list.txt (blob 4f6665b05c83dde98bce79c9d7961d831435437e): 6 points; this tool's own list: 6 points; one and the same, point for point and rise for rise: True
+   mouthStretchLeft: of the list's 6 points named in its rows 6 (rows that a file would have to add: 0); stored min y -0.0044587, max y 0.0027797 m
+   mouthStretchRight: of the list's 6 points named in its rows 6 (rows that a file would have to add: 0); stored min y -0.0048273, max y 0.0027673 m
+   rises that would leave a stored min or max, NOT MADE: 0 points: none
+   P1's rim row and line 10's rows by the sum's own line():
+      the placed tip                          : fold  27 of 134 over, highest  1.31 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.50 mm
+      the 21 at the tip's place, rim as it is : fold  13 of 134 over, highest  1.31 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.50 mm
+      the 21 at the tip's place, rim RAISED   : fold   0 of 134 over, highest  0.48 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.59 mm
+      the 13 with the rim raised, mm over the rim: 5883 -0.2119, 5884 -0.0647, 5887 -0.0369, 6010 0.2087, 6011 0.4800, 6454 0.3681, 6468 0.4800, 6469 0.2355, 27815 -0.2119, 27839 0.2087, 27904 0.3681, 27906 0.4800, 27907 0.2355
+      line 8's row B (points, median, over 10, over 20, greatest): (81, 16.5, 61, 26, 77.5); greatest unrounded 77.4665; against 75.0: +2.4665 (the line NOT MET by name whatever it reads)
+      teeth px at the close camera: box 1: middle on lower teeth 1 px, on upper teeth 0, not skin 114; of the 64 places a px, on lower teeth 20 places in 4 px | box 2: middle on lower teeth 3 px, on upper teeth 0, not skin 138; of the 64 places a px, on lower teeth 198 places in 14 px
+      stored min and max, the form's 98 rows with the 21 at the tip's place: mouthStretchLeft: y of the 98 rows -1.0937 to 0.1143 mm, every one inside the stored min and max: True; the rows' least and greatest after are the stored ones: True; rows that would be added: 0 | mouthStretchRight: y of the 98 rows -1.0870 to 0.0895 mm, every one inside the stored min and max: True; the rows' least and greatest after are the stored ones: True; rows that would be added: 0 | inside and 0 rows added: True
+== C AGAINST THE BARS AS WORDED (not reworded): H1 MET (box 1 1 against 1, box 2 3 against 3) | H2 MET (0 of 134 over, highest 0.48 mm) | rises not made 0 of 6 points | rows a file would have to add: mouthStretchLeft 0, mouthStretchRight 0
+NOT READ: what the raised rim does to the lips' line in a still, at rest or in any other face (the rise is laid on the two stretch shapes' carrier alone, as the trial's drop was); the seat; other ticks; the rough head; the toothpick, the body, the room, the light; the head's tests; the film's bytes; how any of it reads to the eye. In memory alone: no point is written to any file.
+== II. LINE 8's 81 POINTS ONE BY ONE. (points, median, over 10, over 20, greatest): the placed tip (81, 16.7, 60, 25, 66.4) | the trial as made (81, 16.5, 60, 25, 75.0) | C's form (81, 16.5, 61, 26, 77.5), greatest unrounded 77.4665 | C's form by read C's block above (81, 16.5, 61, 26, 77.5): one and the same: True
+   the 6 raised points: 5880: in the band True, at its place 1 points, corners of the triangles that hold it 5 places, its rise 0.8311 mm; 5938: in the band True, at its place 1 points, corners of the triangles that hold it 7 places, its rise 0.2473 mm; 6009: in the band True, at its place 1 points, corners of the triangles that hold it 6 places, its rise 0.8311 mm; 6455: in the band False, at its place 1 points, corners of the triangles that hold it 6 places, its rise 0.0821 mm; 6456: in the band False, at its place 1 points, corners of the triangles that hold it 5 places, its rise 0.4372 mm; 6470: in the band False, at its place 1 points, corners of the triangles that hold it 7 places, its rise 0.4372 mm
+   point | mm under the line | degrees: tip | trial as made | C's form | C less tip | nearest of the 6 at rest: point, mm | shares a triangle with (or is) | over 20: tip, C
+    5982 |  0.48 | 66.3806 | 74.9692 | 77.4665 | +11.0858 | 6009, 3.28 | 6009 | yes, yes
+    6440 |  8.57 | 29.0411 | 29.0411 | 29.0411 |  +0.0000 | 5938, 11.91 | none | yes, yes
+    5945 |  9.80 | 28.6347 | 28.6347 | 28.6347 |  +0.0000 | 5938, 11.40 | none | yes, yes
+    5935 |  8.63 | 28.1437 | 28.1437 | 28.1437 |  +0.0000 | 5938, 8.10 | none | yes, yes
+    6664 |  1.75 | 25.2321 | 25.4408 | 25.4408 |  +0.2087 | 6009, 13.61 | none | yes, yes
+   27970 |  1.75 | 25.2321 | 25.4408 | 25.4408 |  +0.2087 | 6009, 13.61 | none | yes, yes
+   27259 |  1.75 | 25.2321 | 25.4408 | 25.4408 |  +0.2087 | 6009, 13.61 | none | yes, yes
+   27261 |  1.75 | 25.2321 | 25.4408 | 25.4408 |  +0.2087 | 6009, 13.61 | none | yes, yes
+    5514 |  7.73 | 23.4416 | 23.4416 | 23.4416 |  +0.0000 | 5938, 9.42 | none | yes, yes
+    6474 |  6.31 | 22.6859 | 22.6859 | 22.6859 |  +0.0000 | 6470, 10.54 | none | yes, yes
+    5957 |  9.41 | 22.4225 | 22.4225 | 22.4225 |  +0.0000 | 6009, 16.43 | none | yes, yes
+    6509 |  9.64 | 22.2537 | 22.2537 | 22.2537 |  +0.0000 | 6456, 12.07 | none | yes, yes
+    6475 |  9.73 | 21.7411 | 21.7411 | 21.7411 |  +0.0000 | 6470, 13.90 | none | yes, yes
+    6006 |  8.25 | 21.6282 | 21.6282 | 21.6282 |  +0.0000 | 6009, 7.15 | none | yes, yes
+    5868 |  8.77 | 21.2524 | 21.2524 | 21.2524 |  +0.0000 | 5880, 7.80 | none | yes, yes
+    6652 |  1.86 | 21.2394 | 21.2394 | 21.2394 |  +0.0000 | 6009, 18.05 | none | yes, yes
+   27257 |  1.86 | 21.2394 | 21.2394 | 21.2394 |  +0.0000 | 6009, 18.05 | none | yes, yes
+   27960 |  1.86 | 21.2394 | 21.2394 | 21.2394 |  +0.0000 | 6009, 18.05 | none | yes, yes
+   27255 |  1.86 | 21.2394 | 21.2394 | 21.2394 |  +0.0000 | 6009, 18.05 | none | yes, yes
+   27279 |  1.82 | 20.9919 | 20.9919 | 20.9919 |  +0.0000 | 6470, 5.88 | none | yes, yes
+   27277 |  1.82 | 20.9919 | 20.9919 | 20.9919 |  +0.0000 | 6470, 5.88 | none | yes, yes
+    6700 |  1.82 | 20.9919 | 20.9919 | 20.9919 |  +0.0000 | 6470, 5.88 | none | yes, yes
+   27999 |  1.82 | 20.9919 | 20.9919 | 20.9919 |  +0.0000 | 6470, 5.88 | none | yes, yes
+    6460 |  7.62 | 20.2607 | 20.2607 | 20.2607 |  +0.0000 | 6456, 10.61 | none | yes, yes
+    6373 |  8.56 | 20.1616 | 20.1616 | 20.1616 |  +0.0000 | 6456, 12.69 | none | yes, yes
+    6009 |  1.21 | 19.3068 | 18.0639 | 20.0453 |  +0.7385 | 6009, 0.00 | 5880, 6009 | no, yes
+    6375 |  8.43 | 19.7129 | 19.7129 | 19.7129 |  +0.0000 | 6470, 14.70 | none | no, no
+    5970 |  5.87 | 19.5722 | 19.5722 | 19.5722 |  +0.0000 | 6009, 16.00 | none | no, no
+   27275 |  1.81 | 19.1355 | 19.1355 | 19.1355 |  +0.0000 | 6470, 8.59 | none | no, no
+   27273 |  1.81 | 19.1355 | 19.1355 | 19.1355 |  +0.0000 | 6470, 8.59 | none | no, no
+   27989 |  1.81 | 19.1355 | 19.1355 | 19.1355 |  +0.0000 | 6470, 8.59 | none | no, no
+    6688 |  1.81 | 19.1355 | 19.1355 | 19.1355 |  +0.0000 | 6470, 8.59 | none | no, no
+    5971 |  9.09 | 19.0465 | 19.0465 | 19.0465 |  +0.0000 | 6009, 18.76 | none | no, no
+    5956 |  6.23 | 18.6919 | 18.6919 | 18.6919 |  +0.0000 | 6009, 13.30 | none | no, no
+    6481 |  7.28 | 18.4816 | 18.4816 | 18.4816 |  +0.0000 | 6456, 10.71 | none | no, no
+    6366 |  5.17 | 17.8332 | 17.8332 | 17.8332 |  +0.0000 | 6470, 11.64 | none | no, no
+    6510 |  8.13 | 17.7618 | 17.7618 | 17.7618 |  +0.0000 | 6456, 9.74 | none | no, no
+    5976 |  9.91 | 17.6222 | 17.6222 | 17.6222 |  +0.0000 | 6009, 15.05 | none | no, no
+    5977 |  6.77 | 16.9969 | 16.9969 | 16.9969 |  +0.0000 | 6009, 11.37 | none | no, no
+    5870 |  8.03 | 16.7230 | 16.7230 | 16.7230 |  +0.0000 | 6009, 21.60 | none | no, no
+    5978 |  3.52 | 16.5331 | 16.5331 | 16.5331 |  +0.0000 | 6009, 8.25 | none | no, no
+    5861 |  4.85 | 16.1784 | 16.1784 | 16.1784 |  +0.0000 | 6009, 19.15 | none | no, no
+    5880 |  1.01 | 17.0591 | 14.3088 | 16.0670 |  -0.9921 | 5880, 0.00 | 5880, 5938, 6009 | no, no
+    5969 |  2.62 | 15.3196 | 15.3196 | 15.3196 |  +0.0000 | 6009, 13.81 | none | no, no
+    6473 |  2.86 | 15.2570 | 15.2570 | 15.2570 |  +0.0000 | 6470, 7.43 | none | no, no
+    6686 |  1.85 | 15.0692 | 15.0692 | 15.0692 |  +0.0000 | 6470, 12.81 | none | no, no
+   27269 |  1.85 | 15.0692 | 15.0692 | 15.0692 |  +0.0000 | 6470, 12.81 | none | no, no
+   27271 |  1.85 | 15.0692 | 15.0692 | 15.0692 |  +0.0000 | 6470, 12.81 | none | no, no
+   27267 |  1.85 | 15.0692 | 15.0692 | 15.0692 |  +0.0000 | 6470, 12.81 | none | no, no
+   27281 |  1.85 | 15.0692 | 15.0692 | 15.0692 |  +0.0000 | 6470, 12.81 | none | no, no
+   27987 |  1.85 | 15.0692 | 15.0692 | 15.0692 |  +0.0000 | 6470, 12.81 | none | no, no
+    5851 |  1.81 | 14.0125 | 14.0125 | 14.0125 |  +0.0000 | 6009, 17.33 | none | no, no
+    6329 |  0.67 | 13.9181 | 13.9181 | 13.9181 |  +0.0000 | 6470, 11.02 | none | no, no
+    6008 |  2.98 | 12.6514 | 12.6514 | 13.3176 |  +0.6662 | 6009, 2.27 | 6009 | no, no
+    5979 |  0.68 | 12.9342 | 12.9342 | 12.9342 |  +0.0000 | 6009, 6.06 | none | no, no
+    6356 |  1.96 | 12.7973 | 12.7973 | 12.7973 |  +0.0000 | 6470, 8.77 | none | no, no
+    6482 |  3.85 | 12.5543 | 12.5543 | 12.5543 |  +0.0000 | 6456, 7.72 | none | no, no
+    5955 |  3.10 | 12.2834 | 12.2834 | 12.2834 |  +0.0000 | 6009, 10.86 | none | no, no
+    6512 |  2.85 | 12.0258 | 12.0258 | 12.0258 |  +0.0000 | 6455, 7.20 | none | no, no
+    5875 |  3.30 |  9.8973 |  9.8973 | 10.8980 |  +1.0007 | 5880, 2.62 | 5880, 5938, 6009 | no, no
+    6007 |  5.47 | 10.5125 | 10.5125 | 10.5125 |  +0.0000 | 6009, 4.65 | none | no, no
+    5938 |  0.53 |  9.9083 |  9.2917 |  9.7178 |  -0.1905 | 5938, 0.00 | 5880, 5938 | no, no
+    5954 |  0.20 |  9.6631 |  9.6631 |  9.6631 |  +0.0000 | 6009, 9.01 | none | no, no
+    6459 |  4.28 |  9.5524 |  9.5524 |  9.5524 |  +0.0000 | 6456, 7.54 | none | no, no
+    5937 |  3.53 |  8.7635 |  8.7635 |  8.8086 |  +0.0450 | 5938, 3.19 | 5938 | no, no
+    6472 |  0.09 |  8.7657 |  8.7657 |  8.7657 |  +0.0000 | 6470, 4.46 | none | no, no
+    5517 |  0.41 |  8.4805 |  8.2092 |  8.2504 |  -0.2301 | 5938, 4.16 | 5938 | no, no
+    6458 |  0.44 |  7.7199 |  7.7199 |  7.7199 |  +0.0000 | 6456, 4.64 | none | no, no
+    5869 |  6.06 |  7.2316 |  7.2316 |  7.2316 |  +0.0000 | 5880, 5.31 | none | no, no
+    5936 |  6.17 |  7.1815 |  7.1815 |  7.1815 |  +0.0000 | 5938, 5.74 | none | no, no
+    6380 |  3.06 |  7.0903 |  7.0903 |  7.0903 |  +0.0000 | 6455, 10.53 | none | no, no
+    6374 |  5.80 |  6.9116 |  6.9116 |  6.9116 |  +0.0000 | 6456, 11.84 | none | no, no
+    6513 |  1.05 |  6.8761 |  6.8167 |  6.8167 |  -0.0595 | 6455, 6.64 | none | no, no
+    5516 |  5.55 |  6.6924 |  6.6924 |  6.6924 |  +0.0000 | 5938, 7.53 | none | no, no
+    6385 |  0.83 |  6.3471 |  6.6691 |  6.6691 |  +0.3221 | 6455, 10.08 | none | no, no
+    6483 |  0.96 |  6.5306 |  6.5306 |  6.5306 |  +0.0000 | 6456, 5.46 | none | no, no
+    6511 |  5.27 |  6.4937 |  6.4937 |  6.4937 |  +0.0000 | 6456, 8.46 | none | no, no
+    6441 |  6.08 |  6.3691 |  6.3691 |  6.3691 |  +0.0000 | 5938, 10.26 | none | no, no
+    6442 |  3.44 |  5.9383 |  5.9383 |  5.9383 |  +0.0000 | 5938, 8.86 | none | no, no
+    5515 |  4.11 |  5.5599 |  5.5599 |  5.6016 |  +0.0417 | 5938, 6.33 | 5938 | no, no
+    6443 |  0.51 |  4.5508 |  4.4791 |  4.4791 |  -0.0717 | 5938, 8.03 | none | no, no
+   THE GREATEST in C's form: point 5982, 77.4665 degrees (the tip 66.3806, the trial as made 74.9692); at rest 6.58 mm from 5880 and 3.28 mm from 6009; its place is 5880's or 6009's or a corner of a triangle that holds one of them: True
+   points that change by over 1.0 degree, C's form against the tip: 2 of 81: 5875 +1.00, 5982 +11.09 | of them up 2, down 0 | of them sharing a triangle with one of the 6 (or one of the 6): 2 | points sharing a triangle with one of the 6 that change by 1.0 or less: 7
+   the greatest among the points that do NOT change by over 1.0 degree: 29.0411 in C's form | over 20 in the tip and not in C's form: none | over 20 in C's form and not in the tip: 6009
+== II AGAINST ITS FORECAST: (a) the greatest lies within one triangle of 5880 or 6009: inside | (b) no more than 6 of the 81 change by over 1 degree (read: 2): inside
+== III. THE FEW POINTS' STORED NORMALS TURNED, C's form. The few (change by over 1.0 degree): 2 points: 5875, 5982 | of them over 20 degrees in C's form and turned: 1 points at 1 places: 5982 | of them not over 20 and left as stored: 5875
+   place of [5982] (points at the place 1, of them in the band 1; their stored normals apart by at most 0.0e+00): stored (-0.1239, 0.7412, 0.6598) -> (-0.4954, -0.1245, 0.8597); turned 57.57 degrees; from C's form's laugh surface 77.47 -> 19.90; from the placed tip's laugh surface 66.38 -> 8.96; from the REST's own surface 0.00 -> 57.57
+   LINE 8's row B with those normals (points, median, over 10, over 20, greatest): on C's form (81, 16.5, 61, 25, 29.0), greatest unrounded 29.0411 at point 6440; against 75.0: -45.9589; against the placed tip's 66.4 (unrounded 66.3806): -37.3395 (the line NOT MET by name whatever it reads)
+   beside, NO BAR: the same normals on the placed tip's own laugh (81, 16.5, 59, 24, 29.0), greatest unrounded 29.0411 | on the trial as made (81, 16.5, 60, 24, 29.0) | against the REST's own surface: as stored (81, 0.0, 0, 0, 1.1), turned (81, 0.0, 1, 1, 57.6)
+   written in place these normals would be the first 12 bytes of the NORMAL rows of 1 points (5982): +0 B to the film file; NOT WRITTEN, no file is made.
+   by read C's block above, in this same run, which a normal does not enter: fold   0 of 134 over, highest  0.48 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.59 mm | teeth px box 1 1, box 2 3: box 1: middle on lower teeth 1 px, on upper teeth 0, not skin 114; of the 64 places a px, on lower teeth 20 places in 4 px | box 2: middle on lower teeth 3 px, on upper teeth 0, not skin 138; of the 64 places a px, on lower teeth 198 places in 14 px | stored min and max inside and 0 rows added (the 98 rows): True; rises not made 0 of 6; rows a file would have to add: mouthStretchLeft 0, mouthStretchRight 0
+NOT READ by III: what the turned normals do to the light on the skin in a still, at rest or in any face (the stored normal is one for every face); the seat; other ticks; the rough head; the head's tests; how any of it reads to the eye. In memory alone: no normal and no point is written to any file. No bar is reworded.
+== IV. THE FORM AT THE PAGE'S FACES (64.4 s so far)
+   record laugh: /tmp/vh/pw/laugh.film.json (blob 18b0ea1c21e54e2501fba5889d5bf20a709dd084): 22 shapes with a weight; mouthStretchLeft 0.450, mouthStretchRight 0.450; the carrier weighs 1.0000; shapes the sum does not hold: none; shapes line 8's port does not hold: none
+   record rest: /tmp/vh/pw/rest.film.json (blob 9b4358a1cadc12ea98069aee22eb28973b87e571): 6 shapes with a weight; mouthStretchLeft 0.000, mouthStretchRight 0.000; the carrier weighs 0.0000; shapes the sum does not hold: none; shapes line 8's port does not hold: none
+   record restj: /tmp/vh/pw/restj.film.json (blob f8e5db5547df99a5d35b06dc82ca8a2f535dbb99): 11 shapes with a weight; mouthStretchLeft 0.000, mouthStretchRight 0.000; the carrier weighs 0.0000; shapes the sum does not hold: none; shapes line 8's port does not hold: none
+   record cards: /tmp/vh/pw/cards.film.json (blob 77df3bbb9a1b1e5dad076269f19dd8cd2a253d04): 4 shapes with a weight; mouthStretchLeft 0.000, mouthStretchRight 0.000; the carrier weighs 0.0000; shapes the sum does not hold: none; shapes line 8's port does not hold: none
+   record d2r04: /tmp/vh/pw/d2r04.film.json (blob 7b422a0badbf5543c3de5b38a603e6c94c3b273a): 7 shapes with a weight; mouthStretchLeft 0.000, mouthStretchRight 0.000; the carrier weighs 0.0000; shapes the sum does not hold: none; shapes line 8's port does not hold: none
+   (1) THE RIM'S ROW by the sum's own stands(), the placed tip | the form:
+      laugh: tip: 134 fold points read, 27 over 0.5 mm, the highest 1.31 mm | form: 134 fold points read, 0 over 0.5 mm, the highest 0.48 mm | a point's height in the form against the tip's: apart by at most 1.4201 mm
+      rest : tip: 212 fold points read, 87 over 0.5 mm, the highest 1.99 mm | form: 212 fold points read, 87 over 0.5 mm, the highest 1.99 mm | a point's height in the form against the tip's: apart by at most 0.0000 mm
+      restj: tip: 203 fold points read, 68 over 0.5 mm, the highest 1.65 mm | form: 203 fold points read, 68 over 0.5 mm, the highest 1.65 mm | a point's height in the form against the tip's: apart by at most 0.0000 mm
+      cards: tip: 212 fold points read, 87 over 0.5 mm, the highest 1.99 mm | form: 212 fold points read, 87 over 0.5 mm, the highest 1.99 mm | a point's height in the form against the tip's: apart by at most 0.0000 mm
+      d2r04: tip: 199 fold points read, 46 over 0.5 mm, the highest 1.42 mm | form: 199 fold points read, 46 over 0.5 mm, the highest 1.42 mm | a point's height in the form against the tip's: apart by at most 0.0000 mm
+   (2) POINT 5982's STORED NORMAL IN FOUR STATES (points at its place: [5982]; from C's form's laugh surface as stored 77.4665 degrees; the whole turn 57.5665 degrees):
+      (a) as stored             : turned 0.00 degrees; (-0.1239, 0.7412, 0.6598); from C's form's laugh surface 77.47; from the placed tip's laugh surface 66.38; from the REST's own surface 0.00
+      (b) to 46.6 from the rest : turned 46.60 degrees; (-0.4544, 0.0599, 0.8888); from C's form's laugh surface 30.87; from the placed tip's laugh surface 19.84; from the REST's own surface 46.60
+      (c) half way              : turned 28.78 degrees; (-0.3533, 0.3518, 0.8668); from C's form's laugh surface 48.68; from the placed tip's laugh surface 37.62; from the REST's own surface 28.78
+      (d) whole, read III       : turned 57.57 degrees; (-0.4954, -0.1245, 0.8597); from C's form's laugh surface 19.90; from the placed tip's laugh surface 8.96; from the REST's own surface 57.57
+   (3) LINE 8's PORT AT EACH FACE (points, median, over 10, over 20, greatest), 5982's own angle and the point that reads the greatest; on the form | on the placed tip:
+      FACE the test's own still (the laugh) (mouthStretchLeft 0.450, Right 0.450; the band's angles on the form against the tip's, stored normals: apart by at most 11.0858 degrees):
+         (a) as stored             : form (81, 16.5, 61, 26, 77.5), 5982 at 77.4665, greatest 77.4665 at 5982 | tip (81, 16.7, 60, 25, 66.4), 5982 at 66.3806, greatest 66.3806 at 5982
+         (b) to 46.6 from the rest : form (81, 16.5, 61, 26, 30.9), 5982 at 30.8665, greatest 30.8665 at 5982 | tip (81, 16.7, 60, 24, 29.0), 5982 at 19.8379, greatest 29.0411 at 6440
+         (c) half way              : form (81, 16.5, 61, 26, 48.7), 5982 at 48.6832, greatest 48.6832 at 5982 | tip (81, 16.7, 60, 25, 37.6), 5982 at 37.6185, greatest 37.6185 at 5982
+         (d) whole, read III       : form (81, 16.5, 61, 25, 29.0), 5982 at 19.9000, greatest 29.0411 at 6440 | tip (81, 16.5, 59, 24, 29.0), 5982 at 8.9602, greatest 29.0411 at 6440
+      FACE rest, no shape (mouthStretchLeft 0.000, Right 0.000; the band's angles on the form against the tip's, stored normals: apart by at most 0.0000 degrees):
+         (a) as stored             : form (81, 0.0, 0, 0, 1.1), 5982 at 0.0000, greatest 1.0993 at 5880 | tip (81, 0.0, 0, 0, 1.1), 5982 at 0.0000, greatest 1.0993 at 5880
+         (b) to 46.6 from the rest : form (81, 0.0, 1, 1, 46.6), 5982 at 46.6000, greatest 46.6000 at 5982 | tip (81, 0.0, 1, 1, 46.6), 5982 at 46.6000, greatest 46.6000 at 5982
+         (c) half way              : form (81, 0.0, 1, 1, 28.8), 5982 at 28.7833, greatest 28.7833 at 5982 | tip (81, 0.0, 1, 1, 28.8), 5982 at 28.7833, greatest 28.7833 at 5982
+         (d) whole, read III       : form (81, 0.0, 1, 1, 57.6), 5982 at 57.5665, greatest 57.5665 at 5982 | tip (81, 0.0, 1, 1, 57.6), 5982 at 57.5665, greatest 57.5665 at 5982
+      FACE record laugh (mouthStretchLeft 0.450, Right 0.450; the band's angles on the form against the tip's, stored normals: apart by at most 11.0858 degrees):
+         (a) as stored             : form (81, 16.5, 61, 26, 77.5), 5982 at 77.4665, greatest 77.4665 at 5982 | tip (81, 16.7, 60, 25, 66.4), 5982 at 66.3806, greatest 66.3806 at 5982
+         (b) to 46.6 from the rest : form (81, 16.5, 61, 26, 30.9), 5982 at 30.8665, greatest 30.8665 at 5982 | tip (81, 16.7, 60, 24, 29.0), 5982 at 19.8379, greatest 29.0411 at 6440
+         (c) half way              : form (81, 16.5, 61, 26, 48.7), 5982 at 48.6832, greatest 48.6832 at 5982 | tip (81, 16.7, 60, 25, 37.6), 5982 at 37.6185, greatest 37.6185 at 5982
+         (d) whole, read III       : form (81, 16.5, 61, 25, 29.0), 5982 at 19.9000, greatest 29.0411 at 6440 | tip (81, 16.5, 59, 24, 29.0), 5982 at 8.9602, greatest 29.0411 at 6440
+      FACE record rest (mouthStretchLeft 0.000, Right 0.000; the band's angles on the form against the tip's, stored normals: apart by at most 0.0000 degrees):
+         (a) as stored             : form (81, 0.0, 0, 0, 1.1), 5982 at 0.0000, greatest 1.0993 at 5880 | tip (81, 0.0, 0, 0, 1.1), 5982 at 0.0000, greatest 1.0993 at 5880
+         (b) to 46.6 from the rest : form (81, 0.0, 1, 1, 46.6), 5982 at 46.6000, greatest 46.6000 at 5982 | tip (81, 0.0, 1, 1, 46.6), 5982 at 46.6000, greatest 46.6000 at 5982
+         (c) half way              : form (81, 0.0, 1, 1, 28.8), 5982 at 28.7833, greatest 28.7833 at 5982 | tip (81, 0.0, 1, 1, 28.8), 5982 at 28.7833, greatest 28.7833 at 5982
+         (d) whole, read III       : form (81, 0.0, 1, 1, 57.6), 5982 at 57.5665, greatest 57.5665 at 5982 | tip (81, 0.0, 1, 1, 57.6), 5982 at 57.5665, greatest 57.5665 at 5982
+      FACE record restj (mouthStretchLeft 0.000, Right 0.000; the band's angles on the form against the tip's, stored normals: apart by at most 0.0000 degrees):
+         (a) as stored             : form (81, 3.1, 0, 0, 9.9), 5982 at 6.1261, greatest 9.8857 at 6385 | tip (81, 3.1, 0, 0, 9.9), 5982 at 6.1261, greatest 9.8857 at 6385
+         (b) to 46.6 from the rest : form (81, 3.1, 1, 1, 51.7), 5982 at 51.7060, greatest 51.7060 at 5982 | tip (81, 3.1, 1, 1, 51.7), 5982 at 51.7060, greatest 51.7060 at 5982
+         (c) half way              : form (81, 3.1, 1, 1, 34.0), 5982 at 33.9645, greatest 33.9645 at 5982 | tip (81, 3.1, 1, 1, 34.0), 5982 at 33.9645, greatest 33.9645 at 5982
+         (d) whole, read III       : form (81, 3.1, 1, 1, 62.6), 5982 at 62.6430, greatest 62.6430 at 5982 | tip (81, 3.1, 1, 1, 62.6), 5982 at 62.6430, greatest 62.6430 at 5982
+      FACE record cards (mouthStretchLeft 0.000, Right 0.000; the band's angles on the form against the tip's, stored normals: apart by at most 0.0000 degrees):
+         (a) as stored             : form (81, 0.0, 0, 0, 1.1), 5982 at 0.0000, greatest 1.0993 at 5880 | tip (81, 0.0, 0, 0, 1.1), 5982 at 0.0000, greatest 1.0993 at 5880
+         (b) to 46.6 from the rest : form (81, 0.0, 1, 1, 46.6), 5982 at 46.6000, greatest 46.6000 at 5982 | tip (81, 0.0, 1, 1, 46.6), 5982 at 46.6000, greatest 46.6000 at 5982
+         (c) half way              : form (81, 0.0, 1, 1, 28.8), 5982 at 28.7833, greatest 28.7833 at 5982 | tip (81, 0.0, 1, 1, 28.8), 5982 at 28.7833, greatest 28.7833 at 5982
+         (d) whole, read III       : form (81, 0.0, 1, 1, 57.6), 5982 at 57.5665, greatest 57.5665 at 5982 | tip (81, 0.0, 1, 1, 57.6), 5982 at 57.5665, greatest 57.5665 at 5982
+      FACE record d2r04 (mouthStretchLeft 0.000, Right 0.000; the band's angles on the form against the tip's, stored normals: apart by at most 0.0000 degrees):
+         (a) as stored             : form (81, 3.7, 7, 0, 16.5), 5982 at 8.9971, greatest 16.4577 at 6385 | tip (81, 3.7, 7, 0, 16.5), 5982 at 8.9971, greatest 16.4577 at 6385
+         (b) to 46.6 from the rest : form (81, 3.7, 8, 1, 53.9), 5982 at 53.9268, greatest 53.9268 at 5982 | tip (81, 3.7, 8, 1, 53.9), 5982 at 53.9268, greatest 53.9268 at 5982
+         (c) half way              : form (81, 3.7, 8, 1, 36.3), 5982 at 36.2792, greatest 36.2792 at 5982 | tip (81, 3.7, 8, 1, 36.3), 5982 at 36.2792, greatest 36.2792 at 5982
+         (d) whole, read III       : form (81, 3.7, 8, 1, 64.8), 5982 at 64.8247, greatest 64.8247 at 5982 | tip (81, 3.7, 8, 1, 64.8), 5982 at 64.8247, greatest 64.8247 at 5982
+   (4) THE TEETH PX in H1's two boxes at the close camera, each record (64.8 s so far):
+      laugh: the trial film's points against the tip's at this record apart by at most 0.8600 mm; the carrier's weight read from them 1.0000; the form's points against the tip's apart by at most 0.8300 mm
+             tip : box 1: middle on lower teeth 1 px, on upper teeth 0, not skin 114; of the 64 places a px, on lower teeth 13 places in 3 px | box 2: middle on lower teeth 3 px, on upper teeth 0, not skin 138; of the 64 places a px, on lower teeth 198 places in 14 px
+             form: box 1: middle on lower teeth 1 px, on upper teeth 0, not skin 114; of the 64 places a px, on lower teeth 20 places in 4 px | box 2: middle on lower teeth 3 px, on upper teeth 0, not skin 138; of the 64 places a px, on lower teeth 198 places in 14 px
+             the form's kinds in both boxes, middle and 64 places, one and the same as the tip's: False (66.9 s so far)
+      rest : the trial film's points against the tip's at this record apart by at most 0.0000 mm; the carrier's weight read from them 0.0000; the form's points against the tip's apart by at most 0.0000 mm
+             tip : box 1: middle on lower teeth 0 px, on upper teeth 0, not skin 0; of the 64 places a px, on lower teeth 0 places in 0 px | box 2: middle on lower teeth 0 px, on upper teeth 0, not skin 0; of the 64 places a px, on lower teeth 0 places in 0 px
+             form: box 1: middle on lower teeth 0 px, on upper teeth 0, not skin 0; of the 64 places a px, on lower teeth 0 places in 0 px | box 2: middle on lower teeth 0 px, on upper teeth 0, not skin 0; of the 64 places a px, on lower teeth 0 places in 0 px
+             the form's kinds in both boxes, middle and 64 places, one and the same as the tip's: True (68.1 s so far)
+      restj: the trial film's points against the tip's at this record apart by at most 0.0000 mm; the carrier's weight read from them 0.0000; the form's points against the tip's apart by at most 0.0000 mm
+             tip : box 1: middle on lower teeth 0 px, on upper teeth 0, not skin 0; of the 64 places a px, on lower teeth 0 places in 0 px | box 2: middle on lower teeth 0 px, on upper teeth 0, not skin 0; of the 64 places a px, on lower teeth 0 places in 0 px
+             form: box 1: middle on lower teeth 0 px, on upper teeth 0, not skin 0; of the 64 places a px, on lower teeth 0 places in 0 px | box 2: middle on lower teeth 0 px, on upper teeth 0, not skin 0; of the 64 places a px, on lower teeth 0 places in 0 px
+             the form's kinds in both boxes, middle and 64 places, one and the same as the tip's: True (69.4 s so far)
+      cards: the trial film's points against the tip's at this record apart by at most 0.0000 mm; the carrier's weight read from them 0.0000; the form's points against the tip's apart by at most 0.0000 mm
+             tip : box 1: middle on lower teeth 0 px, on upper teeth 0, not skin 0; of the 64 places a px, on lower teeth 0 places in 0 px | box 2: middle on lower teeth 0 px, on upper teeth 0, not skin 0; of the 64 places a px, on lower teeth 0 places in 0 px
+             form: box 1: middle on lower teeth 0 px, on upper teeth 0, not skin 0; of the 64 places a px, on lower teeth 0 places in 0 px | box 2: middle on lower teeth 0 px, on upper teeth 0, not skin 0; of the 64 places a px, on lower teeth 0 places in 0 px
+             the form's kinds in both boxes, middle and 64 places, one and the same as the tip's: True (71.0 s so far)
+      d2r04: the trial film's points against the tip's at this record apart by at most 0.0000 mm; the carrier's weight read from them 0.0000; the form's points against the tip's apart by at most 0.0000 mm
+             tip : box 1: middle on lower teeth 0 px, on upper teeth 0, not skin 0; of the 64 places a px, on lower teeth 0 places in 0 px | box 2: middle on lower teeth 0 px, on upper teeth 0, not skin 0; of the 64 places a px, on lower teeth 0 places in 0 px
+             form: box 1: middle on lower teeth 0 px, on upper teeth 0, not skin 0; of the 64 places a px, on lower teeth 0 places in 0 px | box 2: middle on lower teeth 0 px, on upper teeth 0, not skin 0; of the 64 places a px, on lower teeth 0 places in 0 px
+             the form's kinds in both boxes, middle and 64 places, one and the same as the tip's: True (71.6 s so far)
+NOT READ by IV: any face the page lays that has no record on this machine (a spoken line; a blend between two faces, the two stretch shapes between 0 and 0.45); the teeth px outside the two boxes; the seat; the rough head; a still; the light; the head's tests; how any of it reads to the eye. In memory alone: no normal and no point is written to any file. No bar is reworded.
+ended; 71.6 s; peak memory 459 MB | root free at the end: 1682 MB, /dev/shm 3802 MB
