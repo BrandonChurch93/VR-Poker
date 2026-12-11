@@ -274,7 +274,24 @@ export class RoughUnlitWordsBatch {
     mesh.castShadow = false;
     mesh.receiveShadow = false;
     mesh.userData.roughBatch = true;
+    // B6414 (2), a scratch trial: notes the mesh's first draw (askAtRender below).
+    mesh.onAfterRender = () => {
+      this.drawnOnce = true;
+    };
     this.mesh = mesh;
+  }
+
+  private drawnOnce = false;
+
+  /**
+   * B6414 (2), a scratch trial: called at a real render of the scene. Until the batch's mesh has been drawn once, shows it
+   * with nothing in it (draw range 0), so the drawer's program for it is set and its uniforms asked at that render and not
+   * on the turn the first caption stands. end() hides it again at the next words draw when it holds nothing.
+   */
+  askAtRender(): void {
+    if (this.drawnOnce || this.mesh.visible) return;
+    this.geometry.setDrawRange(0, 0);
+    this.mesh.visible = true;
   }
 
   begin(): void {

@@ -306,6 +306,16 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
   if (roughUnlit && roughLit) {
     group.add(roughUnlit.mesh, roughLit.mesh, roughLit.helpMesh);
   }
+  // B6414 (2), a scratch trial: at a real render of the scene the rough batch is shown once with nothing in it, so its
+  // program is asked then (src/ui/roughbatch.ts, askAtRender). Chained as src/core/instances.ts chains the same hook.
+  const sceneOfStage = stage.scene as THREE.Scene | undefined;
+  if (roughUnlit && sceneOfStage) {
+    const before = sceneOfStage.onBeforeRender;
+    sceneOfStage.onBeforeRender = (...given) => {
+      before.apply(sceneOfStage, given);
+      roughUnlit.askAtRender();
+    };
+  }
 
   /** The speakers' round face pictures, once the heads are built; until then a caption wears a flagged disc. */
   const faces = new Map<string, Pixels>();
