@@ -1,0 +1,14 @@
+c112.words.txt -- words and forecast before draw c112. Written 10:54:55 AM MT Dec 11 (clock read).
+WHY: B6346 (2): "one draw of the base film with the one print, for every column of the row the 3 px right over the outline's top, with Lum as lit, Lum with the paint alone and the nearest triangle as drawn", with "the part each of those triangles belongs to and the angle its normal makes with the way to each lamp", in the one draw.
+THE ONE THING CHANGED against c111's copy, named: the print [mouthpage SCRATCH c112] (c112.build.py; c112.copy.diff). Read-only: no row, no bar, no fit key, no paint, no src line. The base film /tmp/s113/base.film.glb.
+WHAT THE PRINT CANNOT SAY: the normal is the triangle's flat one, not the smoothed one the paint is lit by; no shadow is read; a lamp's fall with distance is not printed (the middle's place and the lamps' places are, in mm).
+FORECAST:
+L0. 8 failed, 8 passed; every row keeps its state; c111's print lines come back to the letter; the only new lines are c112's.
+L1. 396 px are printed (132 columns by 3), none "nothing drawn".
+L2. The 26 px of row 1's groups B and C (box x 134 to 142, y 532 to 534; box x 256 to 260, y 531 to 533) lie on the head's draw, part skin, front: 26 of 26.
+L3. In the middle (box x 153 to 242) the px right over the top is the head's skin in 85 of 90 columns or more, and stands at Lum 70 or more in each of them.
+L4. The share lit over paint of the px right over the top: the middle's mean 0.50 or more; B and C's 0.26 to 0.46 (c111row1.out).
+L5. The flat normal on B and C's px stands further from the way to the strongest cone lamp than on the middle's px right over the top: by 10 degrees or more in the mean.
+L6. The flat normal on B and C's px points further down than the middle's: its angle with straight up larger by 10 degrees or more in the mean.
+If L5 and L6 both miss, the angles do not tell why the ends stand in shade, and the paper says so.
+MISS before the draw: my first command for this build held a process substitution; the guard refused it and nothing was run.
