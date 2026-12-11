@@ -1,0 +1,27 @@
+capped: root 1670 MB, /dev/shm 3778 MB, memory 6967 MB free, 11:14:56 AM
+lip11_paper.py film | root free at the start: 1669 MB (no run under 1,640 MB), /dev/shm 3777 MB
+the files: /tmp/vh/u1/seat_kinds_read.py blob 97be61895fba61f75e4a6893b5fc5fa6acdc078c | the head public/assets/men/vince-head.film.glb blob 4bcaaff2541e780a61e9c549424e8c0e0a355568, 9989532 B | the still /tmp/vh/joinrest/L_C_film/vince_film_seat_rest.png sha256 ad6abb69943d5bd237df30e0c6b1f9e7bcdf0066106eaf09dcb98d7484a8fadd
+######## (film) IN WHICH PICTURE: the file holds 4 picture(s); the head's base colour is picture 0, kind image/jpeg, 2048 x 2048 texels, 365762 B in the file (of the file's 9989532 B); the head's points 28273, of them 19780 hold the point colour 255 255 255 and 2093 hold 157 52 44
+######## (film) SET A (px 2, 3, 4 over the line's px): 84 px, 5376 samples: by kind showing skin, its own paint: 5376
+   WHICH TEXELS AND HOW MANY: 3500 distinct texels of the picture; their box: columns 623..1033, rows 67..728 (411 x 662)
+   the triangles under the samples: 117; their corner points: 88, of them 88 hold 255 255 255, 0 hold 157 52 44, 0 are skin behind the lips
+   the unlit drawn colour, the middle over the set's px: R 226.8, G 148.7, B 136.8; q of that colour 15.24, Lum 164.5
+######## (film) SET B (px 1 to 8 over the line's px): 224 px, 14336 samples: by kind showing skin, its own paint: 14336
+   WHICH TEXELS AND HOW MANY: 8887 distinct texels of the picture; their box: columns 619..1039, rows 44..728 (421 x 685)
+   the triangles under the samples: 262; their corner points: 166, of them 166 hold 255 255 255, 0 hold 157 52 44, 0 are skin behind the lips
+   the unlit drawn colour, the middle over the set's px: R 225.7, G 146.2, B 134.6; q of that colour 15.69, Lum 162.2
+######## (film) THE NEED, 2.0 less (peak less skin), per column:
+   unlit   2.8   2.7   2.9   2.8   3.0   2.9   3.0   2.8   2.7   2.5   2.3   2.1   2.9   3.5   4.0   3.7   3.1   2.9   2.8   2.6   2.5   2.5   2.6   2.2   1.9   2.0   1.8   2.2 | the 28: middle 2.74, greatest 4.04, the 24th from the least 3.01 | the 11 middle: middle 2.81, greatest 4.04, the 9th from the least 3.55
+   lit     1.7   2.0   2.6   2.7   2.9   3.6   2.4   2.2   1.9   1.4   1.7   2.0   2.9   4.3   6.2   6.8   6.6   6.3   5.8   5.3   5.0   4.3   4.0   2.6   0.6  -0.4  -0.5  -0.5 | the 28: middle 2.69, greatest 6.75, the 24th from the least 5.81 | the 11 middle: middle 5.31, greatest 6.75, the 9th from the least 6.33
+######## (film) A FACTOR ON THE LINEAR GREEN AND BLUE of set A's middle unlit colour, red kept (RECKONED; the page's light is not read):
+   q + 2.0: f 0.8903 (a point colour of 255 would hold 227 in green and blue) | the colour R 226.8, G 141.0, B 129.7; q 17.24 against 15.24 now; Lum 158.5 against 164.5 now: a fall of 3.7 of 100
+   q + 4.0: f 0.7935 (a point colour of 255 would hold 202 in green and blue) | the colour R 226.8, G 133.8, B 122.9; q 19.24 against 15.24 now; Lum 152.8 against 164.5 now: a fall of 7.1 of 100
+   q + 6.0: f 0.7080 (a point colour of 255 would hold 181 in green and blue) | the colour R 226.8, G 126.9, B 116.6; q 21.24 against 15.24 now; Lum 147.4 against 164.5 now: a fall of 10.4 of 100
+######## (film) LINE 12's px by the lit still, the 11 middle columns (no number of line 12):
+   the middle Lum: the line's px 74.8, the px 2 over 143.4, the px 2 under 129.5 | the share by this tool's lines 0.4344 | CONTROL: the kept record /tmp/vh/u2/lips_line_rest.asis.json (its still sha256 ad6abb69943d5bd237df30e0c6b1f9e7bcdf0066106eaf09dcb98d7484a8fadd: the same still) reads 0.434: THE SAME to 3 places
+   RECKONED BY HAND, the px 2 over times 0.9634 (the unlit Lum's ratio at q + 2.0): the share 0.4228 against 0.4344 now (the bar of R1: no less than 0.51)
+   RECKONED BY HAND, the px 2 over times 0.9289 (the unlit Lum's ratio at q + 4.0): the share 0.4114 against 0.4344 now (the bar of R1: no less than 0.51)
+   RECKONED BY HAND, the px 2 over times 0.8963 (the unlit Lum's ratio at q + 6.0): the share 0.4002 against 0.4344 now (the bar of R1: no less than 0.51)
+THE FORECAST AGAINST THE READ (film): (T1) 2048 x 2048: HELD | (T2) set A 3500 distinct texels (forecast 800 to 4000): HELD | (T3) set A's corner points 88, of them 0 at 157 52 44 and 88 at 255 255 255; set B 0 at 157 52 44: FELL | (T4) f 0.7935, Lum's fall 7.1 of 100: FELL | (T5): HELD
+ended | 4.2 s | the greatest memory held 315 MB | root free 1669 MB, /dev/shm 3777 MB
+capped: exit 0
