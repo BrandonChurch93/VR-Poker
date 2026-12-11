@@ -95,5 +95,5 @@ outline, which is why the right reads 69.5 here and 75.7 there.)
 - Beside it, from this page's record of frame 400 (STATED, not measured again): there F1 read 2.0 to 11.0 on both
   sleeves and both tiers. So where the left lies as the right does, its way reads as the right's; the left's 35.3
   at frame 833 goes with the moved arm and the far piece in the outline.
-- The rows' frame, 833, is the one frame of the three recorded where the bars are read; the left row's make-up is
-  a matter of the pose there, not of the cloth's picture alone.
+- The rows of record are read at frame 833. There the left row's make-up is a matter of the pose, not of the
+  cloth's picture alone.
