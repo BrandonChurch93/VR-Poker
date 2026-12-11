@@ -405,7 +405,7 @@ MEASURED by file (the join's tree at 0743e0b4e, three 0.185.0),
 nothing drawn; not a matter his records speak of:
 - GLTFLoader.js names KHR_mesh_quantization among the extensions
   it takes (lines 97, 528, 644, 2062).
-- WebGLMorphtargets.js line 83 reads a shape's normal with
+- WebGLMorphtargets.js line 85 (I first wrote 83, wrong) reads a shape's normal with
   morph.fromBufferAttribute(morphNormal, j); Vector3's
   fromBufferAttribute calls getX, getY, getZ; BufferAttribute's
   getX denormalizes where "normalized" is set.
@@ -435,3 +435,34 @@ the join's teeth step stops. Both files are their owners'. And the
 page adds each shape's row (his record), so the laugh's shapes
 laid together still would not bring the normal onto the moved
 surface. A sum, not a make; nothing is offered.
+
+## What rows in the laugh's shapes would do, BY SUM; FORECAST (3:43 PM MT)
+
+Sought first. His reader shape_normals.py and his record
+shape_normals_at_the_laugh_and_the_blink.json (first committed
+04cc18d17, Dec 7; 8 commits touch it, some mine) say, for film
+ecafd11e at HIS laugh's peak (jawOpen 0.5, 10 shapes not 0), in
+the lips' box x -45 to 45, y -110 to -70: 799 skin points moved;
+shaded normal off the moved surface's by over 10 degrees at 717,
+over 20 at 451, over 30 at 239; mean 27.62 degrees. My z2 record
+(the smile's pair alone carrying rows; a trial FILE of Dec 9, not
+landed) says by the same reader: 466, 178, 101; mean 16.49.
+
+Next, a SUM IN MEMORY, no head file made: the same numbers if
+named shapes carried the 5 degree rule's rows, the page adding
+weight times row. Reader: shaded_normal_under_a_face_if_named_
+shapes_carried_rows_by_sum_no_file_made.py, committed with this
+block, not yet run. Film ecafd11e (NOT FITTED).
+
+STATED, from no run:
+- Z1 (a check): his face, no rows: his record's numbers to the
+  digit (799; 717; 451; 239; 27.62).
+- Z2 (a check): his face, rows in the smile's pair: over 10
+  degrees within 30 of 466; mean within 1.5 of 16.49.
+- Z3: F1.33's peak (14 shapes), no rows: over 10 degrees at 700
+  or more points of the box; mean 26 to 30.
+- Z4: F1.33's peak, rows in all 14: over 10 degrees at 250 to 420
+  points; mean 10 to 15. So the sum leaves a part off.
+- Z5: the blink's pair at weight 1, rows in both, all of the
+  head: over 10 degrees at under 20 points (one shape alone, the
+  row is exact but for points under 5 degrees).
