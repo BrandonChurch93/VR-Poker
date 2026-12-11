@@ -1,0 +1,12 @@
+fold2c_draw.sh rest formC | 9:25:26 AM MT | root free 1672 MB (no draw under 1,640); shm free 3711 MB; mem avail 6915 MB | the drawer's words for the face: --faces rest
+head given: /dev/shm/fold2c/vince-head.film.glb blob fb14891a608324a3f59630c3269e1ab8516600ac 9989532 B (as the pushed word names it) | the export's lights.ts before: 100e9233f64047534d45888269ca2980d3b27735 | the drawer: blob 69a3582efd3c94b9b932d7c455bc31551d200eb3
+draw exit 0 in 116 s; memory's low while it ran: 4395 MB; the log's lines without WARN: 3 (all of them follow, each cut at 220 chars)
+fatal: not a git repository (or any of the parent directories): .git
+/dev/shm/fold2c/draw_rest_formC/vince_film_close_rest.png
+/dev/shm/fold2c/draw_rest_formC/vince_film_seat_rest.png
+   vince_film_close_rest.png 1026970 B sha256 8dfda98f085f1e3072be2a068427786e92203ba31e40e1e368d4c920e844f57b
+   vince_film_seat_rest.png 1246685 B sha256 ad6abb69943d5bd237df30e0c6b1f9e7bcdf0066106eaf09dcb98d7484a8fadd
+   the laid weights by grep of weights.jsonl (cell | tick | line | mouthStretchLeft | mouthStretchRight | jawOpen; a name that is not there has no weight):
+   vince_film_close_rest.png | "tick":1260 |  |  |  | 
+   vince_film_seat_rest.png | "tick":1260 |  |  |  | 
+after: the export's lights.ts 100e9233f64047534d45888269ca2980d3b27735: the same blob as before | clone status lines 0 | exit 0 | root free 1672 MB; shm free 3709 MB; mem avail 6902 MB | 9:27:22 AM MT
