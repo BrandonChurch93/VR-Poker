@@ -1,0 +1,7 @@
+selftest | close | weight 0 | lower row px 3107 | columns 238 | tallest column 19 | box (433, 597, 670, 620) | of them in the sheet's crop 35 | px that differ plain to painted 3276
+selftest | close | weight 0.5 | lower row px 3107 | columns 238 | tallest column 19 | box (433, 597, 670, 620) | of them in the sheet's crop 35 | px that differ plain to painted 3276
+selftest | close | weight 1 | lower row px 3107 | columns 238 | tallest column 19 | box (433, 597, 670, 620) | of them in the sheet's crop 35 | px that differ plain to painted 3276
+selftest | seat | weight 0 | lower row px 3107 | columns 238 | tallest column 19 | box (433, 597, 670, 620) | of them in the sheet's crop 0 | px that differ plain to painted 3276
+selftest | seat | weight 0.5 | lower row px 3107 | columns 238 | tallest column 19 | box (433, 597, 670, 620) | of them in the sheet's crop 0 | px that differ plain to painted 3276
+selftest | seat | weight 1 | lower row px 3107 | columns 238 | tallest column 19 | box (433, 597, 670, 620) | of them in the sheet's crop 0 | px that differ plain to painted 3276
+the sheet: /dev/shm/mi/b6320/selftest/sheet.png, 1660 x 1154, 420713 B
