@@ -19,6 +19,15 @@
 // THIRD BUILD (the lead's B6238 (2)): three GROWN lengths (every bone x 1.17, x 1.24, x 1.33) and a whole fist at
 // the card with the bar "takes none" (TRACKED_MADE_HAND_ROW_3.md, pushed before it). The first two builds' cells,
 // draws and bars stand as they were.
+// FIFTH BUILD (the lead's B6284 (4); scratch only): A CHOICE OF HOW A MADE HAND CLOSES, NOT A MEASURE OF A PERSON'S
+// HAND. The four builds above shut the made hand at the MODEL's joint angles whatever its lengths, so a hand with
+// longer fingers passes its own finger ends by each other and its pinch reads short of a full one. G4 shuts the
+// thumb and the index until the made hand's OWN two pads meet: the pair of curls, sought once for each hand on a
+// grid of 0.01 (the model's own shut pinch first), at which its thumb-tip and index-tip joints stand 18 to 20 mm
+// apart, the pair nearest the model's shut curls; where there is none, the pair of least gap, printed as PADS DO
+// NOT MEET (those cells are the maker's limit and are read as such). It is one way a longer hand could close,
+// chosen by the builder; how a person's hand closes is UNKNOWN. Words and forecast: PADS_MEET_FORECAST.md (pushed
+// before this). No cell, draw, bar or printed line of the four builds is changed.
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import type { FiveFingers, HandInput, Inputs, Pose, Quat, Vec3 } from "../src/core/world";
@@ -26,7 +35,7 @@ import { handsBench, handsSystem, handsTuning, jointsOf, trackedHand } from "../
 import { add, qMul, rot, scale, sub, toRoom } from "../src/hands/math";
 import { CURLS, graspPose, restPose } from "../src/hands/poses";
 import type { TablePort, ThingShape } from "../src/hands/port";
-import { JOINT, jointPlace, palmPointLocal } from "../src/hands/skeleton";
+import { JOINT, PINCH, jointPlace, palmPointLocal, pinchPointLocal } from "../src/hands/skeleton";
 
 const HEAD: Pose = { p: [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3], q: [0, 0, 0, 1] };
 const THING_ID = "thing.made";
@@ -146,6 +155,8 @@ const noiseOf = (N: Noise, g: () => number, hz: number) => {
 interface Grip {
   name: string;
   shut: { pinch: number; curl: FiveFingers };
+  /** The fifth build: the shut of a made hand of these lengths, where it is not the model's (G4). */
+  shutFor?: (L: Lengths) => { pinch: number; curl: FiveFingers };
   /** The wrist asked, and the thing laid for a made hand of these lengths (its own finger ends or palm on it). */
   lay: (L: Lengths) => { wrist: Pose; thing: ThingShape };
   /** The bar of this grip is that the thing is held on NO tick (its one fall is F5). */
@@ -184,7 +195,52 @@ const FIST_AT_CARD: Grip = {
   lay: (L) => GRIPS[0]!.lay(L),
   takesNone: true,
 };
-const gripNo = (G: Grip) => (G === FIST_AT_CARD ? 2 : GRIPS.indexOf(G));
+// ---- the fifth build's grip: the made hand shuts until its OWN pads meet (a choice of how a made hand closes) ----
+const PADS_FROM_M = 0.018, PADS_TO_M = 0.02;
+interface Pads { thumb: number; index: number; gapM: number; meet: boolean }
+const padsWrist = (): Pose => ({ p: AIR, q: restPose("right", config).q });
+const padsJoints = (L: Lengths, thumb: number, index: number): number[] => relaid(jointsOf("right", padsWrist(), 0, [thumb, index, 0.1, 0.1, 0.1]), L);
+const padsGap = (j: readonly number[]): number => {
+  const a = jointPlace(j, JOINT["thumb-tip"]), b = jointPlace(j, JOINT["index-finger-tip"]);
+  return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+};
+const padsFound = new Map<Lengths, Pads>();
+const padsOf = (L: Lengths): Pads => {
+  const had = padsFound.get(L);
+  if (had) return had;
+  const near = (t: number, x: number) => (t - PINCH.thumb) ** 2 + (x - PINCH.index) ** 2;
+  let best: Pads | null = null, least: Pads = { thumb: PINCH.thumb, index: PINCH.index, gapM: Infinity, meet: false };
+  const tryAt = (t: number, x: number) => {
+    const gapM = padsGap(padsJoints(L, t, x));
+    if (gapM < least.gapM) least = { thumb: t, index: x, gapM, meet: false };
+    if (gapM >= PADS_FROM_M && gapM <= PADS_TO_M && (!best || near(t, x) < near(best.thumb, best.index))) best = { thumb: t, index: x, gapM, meet: true };
+  };
+  tryAt(PINCH.thumb, PINCH.index);
+  for (let a = 0; a <= 100; a++) for (let b = 0; b <= 100; b++) tryAt(a / 100, b / 100);
+  const out: Pads = best ?? least;
+  padsFound.set(L, out);
+  return out;
+};
+const PADS_MEET: Grip = {
+  name: "G4 pinch that shuts until the made hand's own pads meet, the card out of the fan",
+  shut: PINCH_SHUT,
+  shutFor: (L) => ({ pinch: 0, curl: [padsOf(L).thumb, padsOf(L).index, 0.1, 0.1, 0.1] }),
+  lay: (L) => {
+    const wrist = padsWrist();
+    const j = padsJoints(L, padsOf(L).thumb, padsOf(L).index);
+    const mid = scale(add(jointPlace(j, JOINT["thumb-tip"]), jointPlace(j, JOINT["index-finger-tip"])), 0.5);
+    return { wrist, thing: { id: THING_ID, kind: "card", p: mid, q: wrist.q, radius: 0.045, halfHeight: 0.0002, flat: true, where: "hand", owner: "You" } as ThingShape };
+  },
+};
+/** One line for each hand of the fifth build: what the search found. */
+const padsLine = (L: Lengths): void => {
+  const f = padsOf(L), laid = PADS_MEET.lay(L);
+  const j = padsJoints(L, f.thumb, f.index);
+  const from = toRoom(laid.wrist, pinchPointLocal("right")), palm = toRoom(laid.wrist, palmPointLocal("right")), tip = jointPlace(j, JOINT["index-finger-tip"]);
+  const d = (a: Vec3, b: Vec3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+  console.log(`[tracked-made-pads] ${L.name}: ${f.meet ? "pads meet" : "PADS DO NOT MEET"}, thumb curl ${f.thumb.toFixed(3)} (the model's shut ${PINCH.thumb.toFixed(3)}), index curl ${f.index.toFixed(3)} (the model's ${PINCH.index.toFixed(3)}), gap ${(f.gapM * 1000).toFixed(1)} mm; the card lies ${(d(laid.thing.p, from) * 1000).toFixed(1)} mm from the pinch point the source reads; index end ${(d(tip, palm) * 1000).toFixed(1)} mm from the palm's middle`);
+};
+const gripNo = (G: Grip) => (G === FIST_AT_CARD ? 2 : G === PADS_MEET ? 3 : GRIPS.indexOf(G));
 
 const OPEN_TICKS = 90, SHUT_OVER = 6, SHUT_TICKS = 240, GRACE = 12, AFTER = 60;
 // the carry: from CARRY_FROM ticks after the shut, CARRY_M sideways in CARRY_TICKS, stands CARRY_TICKS, back in CARRY_TICKS
@@ -208,6 +264,7 @@ const played = (L: Lengths, N: Noise, G: Grip, seed: number, how: How = {}): Run
   hands.init?.(bench.world, bench.engine.ctx);
   const left = restPose("left", config);
   const laid = G.lay(L);
+  const shut = G.shutFor?.(L) ?? G.shut;
   // (the first build's cells draw as they did; a drift, a one-tick shut and a carry each draw apart)
   // (the third build's cells, a grown length or the fist at the card, draw apart again)
   const g = rng(seed * 7919 + lengthNo(L) * 101 + (N.tau ? 4 + DRIFTS.indexOf(N) : NOISES.indexOf(N)) * 11 + gripNo(G) + (how.shutOver !== undefined ? 1000003 : 0) + (how.carry ? 2000003 : 0) + (GROWN.includes(L) || G === FIST_AT_CARD ? 3000017 : 0) + (RESHAPED.includes(L) ? 4000037 : 0));
@@ -216,7 +273,7 @@ const played = (L: Lengths, N: Noise, G: Grip, seed: number, how: How = {}): Run
   const wristNow = (): Pose => ({ p: [laid.wrist.p[0] + along * CARRY_M, laid.wrist.p[1], laid.wrist.p[2]], q: laid.wrist.q });
   let last: HandInput = { tracked: true, wrist: laid.wrist, pinch: 0, curl: CURLS.open, joints: null };
   const inputs = (tick: number, closed: number): Inputs => {
-    const model = jointsOf("right", wristNow(), mix(0, G.shut.pinch, closed), CURLS.open.map((c, i) => mix(c, G.shut.curl[i]!, closed)) as FiveFingers);
+    const model = jointsOf("right", wristNow(), mix(0, shut.pinch, closed), CURLS.open.map((c, i) => mix(c, shut.curl[i]!, closed)) as FiveFingers);
     last = trackedHand("right", noisy(relaid(model, L)), last);
     return { tick, head: HEAD, hands: { left: { tracked: true, wrist: { p: left.p, q: left.q }, pinch: 0, curl: left.curl, joints: null }, right: last }, presses: [] };
   };
@@ -313,6 +370,8 @@ const [N0, N1, N2, N3] = NOISES as [Noise, Noise, Noise, Noise];
 const [D1, D2, D3] = DRIFTS as [Noise, Noise, Noise];
 
 describe("a tracked hand that is not the model's hand: other bone lengths, and noise from tick to tick (ruling B6208 (5))", () => {
+  // (the fifth build's search, once for each hand, before any test runs: no test's time holds it)
+  for (const L of [L0, ...RESHAPED]) padsOf(L);
   it("(TM1) the control, the model's lengths and no noise: a pinch takes the card, a fist the glass, each is held 240 ticks and let go", () => {
     expect(handsTuning.grabPinch).toBeGreaterThan(handsTuning.releasePinch);
     expect(over([L0], [N0])).toEqual([]);
@@ -382,5 +441,21 @@ describe("a tracked hand that is not the model's hand: other bone lengths, and n
     });
   it("(TM20) the palm kept and the fingers longer, shut in ONE tick, no noise: both grips", () => {
     expect(over(RESHAPED, [N0], { shutOver: 1 })).toEqual([]);
+  });
+  // ---- the fifth build: the made hand shuts until its own pads meet (a choice of how a made hand closes) ----
+  it("(TM21) the pinch that shuts until the made hand's own pads meet, no noise, shut over 6 ticks: the control (the model's lengths) and the six hands with longer fingers", () => {
+    for (const L of [L0, ...RESHAPED]) padsLine(L);
+    expect(over([L0, ...RESHAPED], [N0], {}, [PADS_MEET])).toEqual([]);
+  });
+  for (const L of RESHAPED)
+    it(`(TM22) the pinch that shuts until the pads meet, with noise, ${L.name}: 1 mm and 1 degree, 3 mm and 3 degrees, four seeds`, () => {
+      expect(over([L], [N1, N2], {}, [PADS_MEET])).toEqual([]);
+    });
+  for (const L of RESHAPED)
+    it(`(TM23) the pinch that shuts until the pads meet, the figures STATED for a headset laid on white, 11 mm and 9.6 degrees, ${L.name}, four seeds`, () => {
+      expect(over([L], [N3], {}, [PADS_MEET])).toEqual([]);
+    });
+  it("(TM24) the pinch that shuts until the pads meet, shut in ONE tick, no noise: the control and the six hands with longer fingers", () => {
+    expect(over([L0, ...RESHAPED], [N0], { shutOver: 1 }, [PADS_MEET])).toEqual([]);
   });
 });
