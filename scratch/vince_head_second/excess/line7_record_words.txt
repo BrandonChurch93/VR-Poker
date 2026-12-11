@@ -1,0 +1,19 @@
+line7_record_words.txt -- words and a forecast, written 12:40:14 AM MT, Friday December 11, by /root/vince_head_second, BEFORE the read. On the
+lead's B6083 (5), down the table after line 10: LINE 7 (scene.men.holds, "Vince: lips.measured.json is what is read from his head and
+body files now", film; bar: the record equals the read; the table has it red: "the file names the head 2eae7bc5..., the placed film reads
+29570caa... The file is in the joiner's tree"). A read by files I already hold: no fetch, no make, no draw, no test, no bar; I change no
+file; the record is the joiner's and I mend nothing and say nothing of it to him.
+
+THE READ, a few lines of shell and no tool: in my game tree (a47f466e) and in my export of the joiner's tip (/tmp/vh/tip), the lines of
+src/scenes/men/lips.measured.json that name Vince's head and body files (the names and hashes as the file writes them), and beside them
+sha256sum and the git blob of public/assets/men/vince-head.film.glb and .rough.glb in the game tree, in the export and in my clone
+(agent/head-vince 85a2bb58, the placed pair). No test row is run: whether the row reads red or green is NOT said by this read; only
+whether the hash the record names is the hash of a file I hold.
+
+FORECAST (written now, the record not opened since the table was written):
+ J1. In the export the record names for Vince's film head a hash that is the hash of the export's own film head file (the joiner keeps
+     his record with his tree).
+ J2. That hash is NOT the placed film's of my branch (sha256 beginning 29570caa by the table, blob 4bcaaff2): the joined line carries
+     another film head than agent/head-vince places, or the same one; I forecast another.
+ J3. In my game tree the record still names 2eae7bc5 as the table says.
+ If the record's form holds no hash I can match by sha256 or blob, I say UNKNOWN and stop.
