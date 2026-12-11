@@ -1,0 +1,6 @@
+l8.words.txt: NOT MET lines 8 to 14, read again by files (B6011 (5c), B6015 (4)). Written 8:04:40 PM MT, Dec 10, before any run. No build, no make, no draw. No new tool.
+Line 8 (mouth-inside, film, on the tip, 0.63 against 0.58): no new read. What is said: the kept prints alone (the row on bcbbbe7c and on wt1; B5952 (3)'s two draws). Closed to my trials by name.
+Line 9 (seven loop edges, 6.45 mm, a number, no bar): ONE read, t2_open.py as it lies (b5960), on wt1's film f616c3b4, my film base carried, beside the base's 1b847a62.
+   What I expect: 7 open edges, 6.45 mm, as on the base, since wt1's fit differs from the base's by one colour entry. A reading; no bar; no trial on edgeBack.film (B5194, B5965).
+Lines 10, 11, 14: not mine; one line each, no read.
+Lines 12, 13: on the trial 8261cbba alone, not carried; one line each, no read.
