@@ -1741,3 +1741,13 @@ front of the lips' skin behind it, that is through the open lips;
 5 px at film's picture left have the skin's front under 7 mm
 behind the hollow. Whose the mend is it does not say.
 Disk / 2658 MB.
+
+### The 6 rows' dark px on the ss stills. FORECAST, before any run (1:02 PM MT)
+
+A READ OF FITTED FILES; calls nothing MET; no draw. A new file,
+corner_pit_dark_px_and_the_skin_behind_them_by_still.py (the gl
+reader is not changed behind its sent numbers), on the ss stills'
+own traces (/tmp/rr/k60/*.ss.json; sha256 checked by the reader).
+Forecast: ss reads as gl. Film's picture right 34 px, none with a
+front of the skin behind; film's picture left 35 px, 4 to 6 with
+one; rough's picture left 21 px, none.
