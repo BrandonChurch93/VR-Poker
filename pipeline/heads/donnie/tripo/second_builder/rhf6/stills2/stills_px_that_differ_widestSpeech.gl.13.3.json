@@ -1,0 +1,42 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/two_stills_cropped_alike_at_1x.py",
+ "says": "the standing film and the scratch film of the sixth rule from the seat at 13.3, widestSpeech.gl: the px that differ; no cut",
+ "checkout": {
+  "commit": "afb5d5959d5b00cd4e48b6e60fe6f8ed283722fb",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "a": {
+  "file": "ear.standing.widestSpeech.gl.13.3.png",
+  "sha256": "bd6ebaa46d27fe30885f745ca60872a3945215e03b42a75b0b536d2852a99413"
+ },
+ "b": {
+  "file": "ear.rhf6.widestSpeech.gl.13.3.png",
+  "sha256": "cd8a7c5d466365dcb0853872ecb3e65c561d5b971a8e8bd26f5c576f01f50186"
+ },
+ "px": [
+  1600,
+  900
+ ],
+ "pxThatDiffer": 503,
+ "theBoxThatHoldsThem": [
+  1212,
+  305,
+  69,
+  175
+ ],
+ "greatestDifferenceOf255": 100,
+ "pxThatDifferByOver8Of255": 75,
+ "leftOfColumn800": {
+  "pxThatDiffer": 0,
+  "box": null
+ },
+ "fromColumn800On": {
+  "pxThatDiffer": 503,
+  "box": [
+   1212,
+   305,
+   69,
+   175
+  ]
+ }
+}

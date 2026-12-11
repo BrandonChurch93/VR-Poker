@@ -1,0 +1,12 @@
+ear.standing.rest.ss.26.3|film|/dev/shm/t/w7.film.glb|ss|26.3||
+ear.rhf6.rest.ss.26.3|film|/dev/shm/t/rhf6.film.glb|ss|26.3||
+ear.standing.widestSpeech.gl.26.3|film|/dev/shm/t/w7.film.glb|gl|26.3|widestSpeech|{"viseme_aa":1,"jawOpen":0.749}
+ear.rhf6.widestSpeech.gl.26.3|film|/dev/shm/t/rhf6.film.glb|gl|26.3|widestSpeech|{"viseme_aa":1,"jawOpen":0.749}
+ear.standing.widestSpeech.ss.26.3|film|/dev/shm/t/w7.film.glb|ss|26.3|widestSpeech|{"viseme_aa":1,"jawOpen":0.749}
+ear.rhf6.widestSpeech.ss.26.3|film|/dev/shm/t/rhf6.film.glb|ss|26.3|widestSpeech|{"viseme_aa":1,"jawOpen":0.749}
+ear.standing.rest.ss.13.3|film|/dev/shm/t/w7.film.glb|ss|13.3||
+ear.rhf6.rest.ss.13.3|film|/dev/shm/t/rhf6.film.glb|ss|13.3||
+ear.standing.widestSpeech.gl.13.3|film|/dev/shm/t/w7.film.glb|gl|13.3|widestSpeech|{"viseme_aa":1,"jawOpen":0.749}
+ear.rhf6.widestSpeech.gl.13.3|film|/dev/shm/t/rhf6.film.glb|gl|13.3|widestSpeech|{"viseme_aa":1,"jawOpen":0.749}
+ear.standing.widestSpeech.ss.13.3|film|/dev/shm/t/w7.film.glb|ss|13.3|widestSpeech|{"viseme_aa":1,"jawOpen":0.749}
+ear.rhf6.widestSpeech.ss.13.3|film|/dev/shm/t/rhf6.film.glb|ss|13.3|widestSpeech|{"viseme_aa":1,"jawOpen":0.749}

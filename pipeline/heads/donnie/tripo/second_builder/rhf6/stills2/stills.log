@@ -1,0 +1,29 @@
+start 3:32:59 AM free on / 2722 MB
+j2 3ee7ed375 differs 0 ; standing ecafd11e scratch a4ed93f6
+ear.standing.rest.ss.26.3 exit 0 3:34:32 AM
+ear.rhf6.rest.ss.26.3 exit 0 3:36:04 AM
+ear.standing.widestSpeech.gl.26.3 exit 0 3:36:44 AM
+ear.rhf6.widestSpeech.gl.26.3 exit 0 3:37:22 AM
+ear.standing.widestSpeech.ss.26.3 exit 0 3:39:57 AM
+ear.rhf6.widestSpeech.ss.26.3 exit 0 3:42:34 AM
+ear.standing.rest.ss.13.3 exit 0 3:43:54 AM
+ear.rhf6.rest.ss.13.3 exit 0 3:45:13 AM
+ear.standing.widestSpeech.gl.13.3 exit 0 3:45:49 AM
+ear.rhf6.widestSpeech.gl.13.3 exit 0 3:46:25 AM
+ear.standing.widestSpeech.ss.13.3 exit 0 3:48:37 AM
+ear.rhf6.widestSpeech.ss.13.3 exit 0 3:50:50 AM
+stills done
+j2 differs 0
+== rest.ss 26.3 (free 2722 MB)
+{'px': [1600, 900], 'pxThatDiffer': 135, 'theBoxThatHoldsThem': [1009, 376, 32, 85], 'greatestDifferenceOf255': 72, 'pxThatDifferByOver8Of255': 21, 'leftOfColumn800': {'pxThatDiffer': 0, 'box': None}, 'fromColumn800On': {'pxThatDiffer': 135, 'box': [1009, 376, 32, 85]}}
+== widestSpeech.gl 26.3 (free 2722 MB)
+{'px': [1600, 900], 'pxThatDiffer': 138, 'theBoxThatHoldsThem': [1005, 377, 34, 88], 'greatestDifferenceOf255': 79, 'pxThatDifferByOver8Of255': 21, 'leftOfColumn800': {'pxThatDiffer': 0, 'box': None}, 'fromColumn800On': {'pxThatDiffer': 138, 'box': [1005, 377, 34, 88]}}
+== widestSpeech.ss 26.3 (free 2722 MB)
+{'px': [1600, 900], 'pxThatDiffer': 137, 'theBoxThatHoldsThem': [1005, 377, 35, 88], 'greatestDifferenceOf255': 75, 'pxThatDifferByOver8Of255': 20, 'leftOfColumn800': {'pxThatDiffer': 0, 'box': None}, 'fromColumn800On': {'pxThatDiffer': 137, 'box': [1005, 377, 35, 88]}}
+== rest.ss 13.3 (free 2722 MB)
+{'px': [1600, 900], 'pxThatDiffer': 504, 'theBoxThatHoldsThem': [1220, 303, 64, 169], 'greatestDifferenceOf255': 97, 'pxThatDifferByOver8Of255': 82, 'leftOfColumn800': {'pxThatDiffer': 0, 'box': None}, 'fromColumn800On': {'pxThatDiffer': 504, 'box': [1220, 303, 64, 169]}}
+== widestSpeech.gl 13.3 (free 2722 MB)
+{'px': [1600, 900], 'pxThatDiffer': 503, 'theBoxThatHoldsThem': [1212, 305, 69, 175], 'greatestDifferenceOf255': 100, 'pxThatDifferByOver8Of255': 75, 'leftOfColumn800': {'pxThatDiffer': 0, 'box': None}, 'fromColumn800On': {'pxThatDiffer': 503, 'box': [1212, 305, 69, 175]}}
+== widestSpeech.ss 13.3 (free 2722 MB)
+{'px': [1600, 900], 'pxThatDiffer': 496, 'theBoxThatHoldsThem': [1212, 306, 69, 175], 'greatestDifferenceOf255': 99, 'pxThatDifferByOver8Of255': 72, 'leftOfColumn800': {'pxThatDiffer': 0, 'box': None}, 'fromColumn800On': {'pxThatDiffer': 496, 'box': [1212, 306, 69, 175]}}
+end 3:50:52 AM
