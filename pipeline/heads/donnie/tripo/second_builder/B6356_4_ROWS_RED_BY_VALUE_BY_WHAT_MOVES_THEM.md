@@ -279,3 +279,27 @@ pair.json`), from the standing record, no run of the rows:
   my scratch sum over the 24 rows 21,389 of 36,904 under the middle.
 - THE FORECAST stays 11 of 22 as corrected; the three rows at the
   look up are in the 11 I forecast NOT to turn.
+
+### The rows put to the lids at rest too (11:36 AM MT)
+
+MEASURED by `lower_lid_rows_red_with_the_lids_at_rest_too.py`
+(committed at d5dad1538 before its run; record
+`b6356/lower_lid_rows_red_with_the_lids_at_rest_too_standing_
+pair.json`), from the standing record. The lids at rest (the ball
+turned, no shape laid) are held by no row; they are put to the
+row's own lines here only to say what the look's shapes do.
+
+- Of the 24: 21 fail at both readings; 1 fails with the page's lids
+  alone (film, eyeball_L, up: step 0.7 mm and 1 column with the
+  shapes; 0.2 mm and 0 columns without); 1 fails with the lids at
+  rest alone (film, eyeball_L, held each ball on its own line); 1
+  fails at neither (rough, eyeball_L, up).
+- So 21 of the 22 red rows are red with the ball turned alone and
+  the look's shapes leave them red; 1 is brought by its own shape
+  (eyeLookUpLeft on film).
+- The up rows' one column: film eyeball_R at 5.0 mm toward the
+  nose, 1.0 mm from his line, red at both readings, the ball not
+  showing under his line there; film eyeball_L at 10.5 mm toward
+  the outer corner, 0.5 mm; rough eyeball_R at 11.5 mm toward the
+  outer corner, 0.5 mm.
+- The forecast stays 11 of 22. Nothing is built.

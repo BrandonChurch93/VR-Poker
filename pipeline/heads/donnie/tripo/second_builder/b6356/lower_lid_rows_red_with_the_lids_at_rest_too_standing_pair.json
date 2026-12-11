@@ -1,0 +1,1078 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/lower_lid_rows_red_with_the_lids_at_rest_too.py",
+ "record": {
+  "file": "../lid_looks_on_the_file.json",
+  "sha256": "f09b1d21e0b1e4873e32d27c30237eacd6ea24eb4c20370e6b6a1de8cfc9ee7b"
+ },
+ "heads": {
+  "film": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+  "rough": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+ },
+ "rows": 24,
+ "fails": {
+  "both readings": 21,
+  "the page's lids alone": 1,
+  "the lids at rest alone": 1,
+  "neither": 1
+ },
+ "each": [
+  {
+   "tier": "film",
+   "ball": "eyeball_R",
+   "look": "towardTheNose",
+   "fails": "both readings",
+   "pagesLids": {
+    "greatestStepMm": 0.7,
+    "stepAtMmFromTheBallsMiddle": 4.6,
+    "atMostMmFromHisPaintedLine": 2.8,
+    "thereAtMmFromTheBallsMiddle": 4.5,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "+2.5",
+     "+3.0",
+     "+3.5",
+     "+4.0",
+     "+4.5",
+     "+5.0",
+     "+5.5",
+     "+6.0",
+     "+6.5",
+     "+7.0",
+     "+7.5",
+     "+8.0",
+     "+8.5",
+     "+9.0",
+     "+9.5",
+     "+10.0",
+     "+10.5",
+     "+11.0",
+     "+11.5",
+     "+12.0"
+    ]
+   },
+   "lidsAtRest": {
+    "greatestStepMm": 0.8,
+    "stepAtMmFromTheBallsMiddle": 3.4,
+    "atMostMmFromHisPaintedLine": 1.7,
+    "thereAtMmFromTheBallsMiddle": 7.0,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "+4.0",
+     "+4.5",
+     "+5.0",
+     "+5.5",
+     "+6.0",
+     "+6.5",
+     "+7.0",
+     "+7.5",
+     "+8.0",
+     "+8.5",
+     "+9.0",
+     "+9.5",
+     "+10.0",
+     "+10.5",
+     "+11.0",
+     "+11.5",
+     "+12.0"
+    ]
+   }
+  },
+  {
+   "tier": "film",
+   "ball": "eyeball_R",
+   "look": "away",
+   "fails": "both readings",
+   "pagesLids": {
+    "greatestStepMm": 0.9,
+    "stepAtMmFromTheBallsMiddle": -18.8,
+    "atMostMmFromHisPaintedLine": 1.9,
+    "thereAtMmFromTheBallsMiddle": -12.0,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "-12.0",
+     "-11.5",
+     "-11.0",
+     "-10.5",
+     "-10.0",
+     "-9.5",
+     "-9.0",
+     "-8.0",
+     "-7.0",
+     "+5.0",
+     "+5.5"
+    ]
+   },
+   "lidsAtRest": {
+    "greatestStepMm": 0.7,
+    "stepAtMmFromTheBallsMiddle": 5.0,
+    "atMostMmFromHisPaintedLine": 1.4,
+    "thereAtMmFromTheBallsMiddle": -12.0,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "-12.0",
+     "-11.5",
+     "-11.0",
+     "-10.5",
+     "-10.0",
+     "-9.5",
+     "+5.0"
+    ]
+   }
+  },
+  {
+   "tier": "film",
+   "ball": "eyeball_R",
+   "look": "up",
+   "fails": "both readings",
+   "pagesLids": {
+    "greatestStepMm": 0.6,
+    "stepAtMmFromTheBallsMiddle": 5.3,
+    "atMostMmFromHisPaintedLine": 1.0,
+    "thereAtMmFromTheBallsMiddle": 5.0,
+    "theBallShowsUnderHisLineThere": false,
+    "columnsHalfAMmOrMore": [
+     "+5.0"
+    ]
+   },
+   "lidsAtRest": {
+    "greatestStepMm": 0.6,
+    "stepAtMmFromTheBallsMiddle": 5.0,
+    "atMostMmFromHisPaintedLine": 0.8,
+    "thereAtMmFromTheBallsMiddle": 5.0,
+    "theBallShowsUnderHisLineThere": false,
+    "columnsHalfAMmOrMore": [
+     "+5.0"
+    ]
+   }
+  },
+  {
+   "tier": "film",
+   "ball": "eyeball_R",
+   "look": "downAtTheCards",
+   "fails": "both readings",
+   "pagesLids": {
+    "greatestStepMm": 0.7,
+    "stepAtMmFromTheBallsMiddle": -9.4,
+    "atMostMmFromHisPaintedLine": 1.2,
+    "thereAtMmFromTheBallsMiddle": -9.0,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "-10.0",
+     "-9.5",
+     "-9.0",
+     "-8.5",
+     "-0.5",
+     "+0.0",
+     "+0.5",
+     "+1.0",
+     "+1.5",
+     "+2.0",
+     "+2.5",
+     "+3.0",
+     "+3.5",
+     "+4.0",
+     "+4.5"
+    ]
+   },
+   "lidsAtRest": {
+    "greatestStepMm": 0.9,
+    "stepAtMmFromTheBallsMiddle": -7.8,
+    "atMostMmFromHisPaintedLine": 1.3,
+    "thereAtMmFromTheBallsMiddle": -10.5,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "-11.0",
+     "-10.5",
+     "-10.0",
+     "-9.5",
+     "-9.0",
+     "-8.5",
+     "+3.5",
+     "+4.0",
+     "+4.5"
+    ]
+   }
+  },
+  {
+   "tier": "film",
+   "ball": "eyeball_R",
+   "look": "held",
+   "fails": "both readings",
+   "pagesLids": {
+    "greatestStepMm": 0.6,
+    "stepAtMmFromTheBallsMiddle": 12.3,
+    "atMostMmFromHisPaintedLine": 3.0,
+    "thereAtMmFromTheBallsMiddle": 4.5,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "+1.5",
+     "+2.0",
+     "+2.5",
+     "+3.0",
+     "+3.5",
+     "+4.0",
+     "+4.5",
+     "+5.0",
+     "+5.5",
+     "+6.0",
+     "+6.5",
+     "+7.0",
+     "+7.5",
+     "+8.0",
+     "+8.5",
+     "+9.0",
+     "+9.5",
+     "+10.0",
+     "+10.5",
+     "+11.5"
+    ]
+   },
+   "lidsAtRest": {
+    "greatestStepMm": 0.9,
+    "stepAtMmFromTheBallsMiddle": 2.8,
+    "atMostMmFromHisPaintedLine": 2.8,
+    "thereAtMmFromTheBallsMiddle": 4.5,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "+3.5",
+     "+4.0",
+     "+4.5",
+     "+5.0",
+     "+5.5",
+     "+6.0",
+     "+6.5",
+     "+7.0",
+     "+7.5",
+     "+8.0",
+     "+8.5",
+     "+9.0",
+     "+9.5",
+     "+10.0",
+     "+10.5",
+     "+11.0",
+     "+11.5",
+     "+12.0"
+    ]
+   }
+  },
+  {
+   "tier": "film",
+   "ball": "eyeball_R",
+   "look": "heldEachBallOnItsOwnLine",
+   "fails": "both readings",
+   "pagesLids": {
+    "greatestStepMm": 0.7,
+    "stepAtMmFromTheBallsMiddle": 2.7,
+    "atMostMmFromHisPaintedLine": 2.8,
+    "thereAtMmFromTheBallsMiddle": 4.5,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "+2.5",
+     "+3.0",
+     "+3.5",
+     "+4.0",
+     "+4.5",
+     "+5.0",
+     "+5.5",
+     "+6.0",
+     "+6.5",
+     "+7.0",
+     "+7.5",
+     "+8.0",
+     "+8.5",
+     "+9.0"
+    ]
+   },
+   "lidsAtRest": {
+    "greatestStepMm": 0.8,
+    "stepAtMmFromTheBallsMiddle": 2.7,
+    "atMostMmFromHisPaintedLine": 2.8,
+    "thereAtMmFromTheBallsMiddle": 4.5,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "+3.0",
+     "+3.5",
+     "+4.0",
+     "+4.5",
+     "+5.0",
+     "+5.5",
+     "+6.0",
+     "+6.5",
+     "+7.0",
+     "+7.5",
+     "+8.0",
+     "+8.5",
+     "+9.0",
+     "+9.5"
+    ]
+   }
+  },
+  {
+   "tier": "film",
+   "ball": "eyeball_L",
+   "look": "towardTheNose",
+   "fails": "both readings",
+   "pagesLids": {
+    "greatestStepMm": 0.5,
+    "stepAtMmFromTheBallsMiddle": -13.5,
+    "atMostMmFromHisPaintedLine": 1.3,
+    "thereAtMmFromTheBallsMiddle": -5.5,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "-11.5",
+     "-11.0",
+     "-10.5",
+     "-10.0",
+     "-9.5",
+     "-9.0",
+     "-8.5",
+     "-8.0",
+     "-7.5",
+     "-7.0",
+     "-6.5",
+     "-6.0",
+     "-5.5",
+     "-5.0",
+     "-4.5",
+     "-4.0",
+     "-3.5",
+     "-3.0",
+     "-2.5",
+     "+10.5",
+     "+11.0"
+    ]
+   },
+   "lidsAtRest": {
+    "greatestStepMm": 0.5,
+    "stepAtMmFromTheBallsMiddle": -3.4,
+    "atMostMmFromHisPaintedLine": 1.0,
+    "thereAtMmFromTheBallsMiddle": -8.0,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "-11.5",
+     "-10.5",
+     "-10.0",
+     "-9.5",
+     "-9.0",
+     "-8.5",
+     "-8.0",
+     "-7.5",
+     "-7.0",
+     "-6.5",
+     "-6.0",
+     "-5.5",
+     "-5.0",
+     "-4.5"
+    ]
+   }
+  },
+  {
+   "tier": "film",
+   "ball": "eyeball_L",
+   "look": "away",
+   "fails": "both readings",
+   "pagesLids": {
+    "greatestStepMm": 0.6,
+    "stepAtMmFromTheBallsMiddle": 9.7,
+    "atMostMmFromHisPaintedLine": 2.1,
+    "thereAtMmFromTheBallsMiddle": 12.0,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "+9.0",
+     "+9.5",
+     "+10.0",
+     "+10.5",
+     "+11.0",
+     "+11.5",
+     "+12.0"
+    ]
+   },
+   "lidsAtRest": {
+    "greatestStepMm": 0.8,
+    "stepAtMmFromTheBallsMiddle": 18.9,
+    "atMostMmFromHisPaintedLine": 1.6,
+    "thereAtMmFromTheBallsMiddle": 12.0,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "+9.5",
+     "+10.0",
+     "+10.5",
+     "+11.0",
+     "+11.5",
+     "+12.0"
+    ]
+   }
+  },
+  {
+   "tier": "film",
+   "ball": "eyeball_L",
+   "look": "up",
+   "fails": "the page's lids alone",
+   "pagesLids": {
+    "greatestStepMm": 0.7,
+    "stepAtMmFromTheBallsMiddle": 17.1,
+    "atMostMmFromHisPaintedLine": 0.5,
+    "thereAtMmFromTheBallsMiddle": 10.5,
+    "theBallShowsUnderHisLineThere": false,
+    "columnsHalfAMmOrMore": [
+     "+10.5"
+    ]
+   },
+   "lidsAtRest": {
+    "greatestStepMm": 0.2,
+    "stepAtMmFromTheBallsMiddle": -11.9,
+    "atMostMmFromHisPaintedLine": 0.4,
+    "thereAtMmFromTheBallsMiddle": 10.5,
+    "theBallShowsUnderHisLineThere": false,
+    "columnsHalfAMmOrMore": []
+   }
+  },
+  {
+   "tier": "film",
+   "ball": "eyeball_L",
+   "look": "downAtTheCards",
+   "fails": "both readings",
+   "pagesLids": {
+    "greatestStepMm": 0.4,
+    "stepAtMmFromTheBallsMiddle": -12.6,
+    "atMostMmFromHisPaintedLine": 1.5,
+    "thereAtMmFromTheBallsMiddle": -5.5,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "-8.5",
+     "-8.0",
+     "-7.5",
+     "-7.0",
+     "-6.5",
+     "-6.0",
+     "-5.5",
+     "-5.0",
+     "-4.5",
+     "-4.0",
+     "-3.5",
+     "-3.0",
+     "-2.5",
+     "-2.0",
+     "-1.5",
+     "-1.0"
+    ]
+   },
+   "lidsAtRest": {
+    "greatestStepMm": 0.6,
+    "stepAtMmFromTheBallsMiddle": -2.5,
+    "atMostMmFromHisPaintedLine": 1.2,
+    "thereAtMmFromTheBallsMiddle": -5.5,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "-10.5",
+     "-10.0",
+     "-9.5",
+     "-9.0",
+     "-8.5",
+     "-8.0",
+     "-7.5",
+     "-7.0",
+     "-6.5",
+     "-6.0",
+     "-5.5",
+     "-5.0",
+     "-4.5",
+     "-4.0",
+     "-3.5"
+    ]
+   }
+  },
+  {
+   "tier": "film",
+   "ball": "eyeball_L",
+   "look": "held",
+   "fails": "both readings",
+   "pagesLids": {
+    "greatestStepMm": 0.6,
+    "stepAtMmFromTheBallsMiddle": 9.3,
+    "atMostMmFromHisPaintedLine": 2.0,
+    "thereAtMmFromTheBallsMiddle": 9.0,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "+7.5",
+     "+8.0",
+     "+8.5",
+     "+9.0",
+     "+9.5",
+     "+10.0",
+     "+10.5",
+     "+11.0",
+     "+11.5",
+     "+12.0"
+    ]
+   },
+   "lidsAtRest": {
+    "greatestStepMm": 0.7,
+    "stepAtMmFromTheBallsMiddle": 8.0,
+    "atMostMmFromHisPaintedLine": 1.8,
+    "thereAtMmFromTheBallsMiddle": 11.5,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "+8.0",
+     "+8.5",
+     "+9.0",
+     "+9.5",
+     "+10.0",
+     "+10.5",
+     "+11.0",
+     "+11.5",
+     "+12.0"
+    ]
+   }
+  },
+  {
+   "tier": "film",
+   "ball": "eyeball_L",
+   "look": "heldEachBallOnItsOwnLine",
+   "fails": "the lids at rest alone",
+   "pagesLids": {
+    "greatestStepMm": 0.3,
+    "stepAtMmFromTheBallsMiddle": -2.4,
+    "atMostMmFromHisPaintedLine": 0.4,
+    "thereAtMmFromTheBallsMiddle": -4.5,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": []
+   },
+   "lidsAtRest": {
+    "greatestStepMm": 0.4,
+    "stepAtMmFromTheBallsMiddle": -2.5,
+    "atMostMmFromHisPaintedLine": 0.5,
+    "thereAtMmFromTheBallsMiddle": -3.5,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "-3.5"
+    ]
+   }
+  },
+  {
+   "tier": "rough",
+   "ball": "eyeball_R",
+   "look": "towardTheNose",
+   "fails": "both readings",
+   "pagesLids": {
+    "greatestStepMm": 0.5,
+    "stepAtMmFromTheBallsMiddle": 5.2,
+    "atMostMmFromHisPaintedLine": 1.7,
+    "thereAtMmFromTheBallsMiddle": 4.5,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "+3.5",
+     "+4.0",
+     "+4.5",
+     "+5.0",
+     "+5.5",
+     "+6.0",
+     "+6.5",
+     "+7.0",
+     "+8.0"
+    ]
+   },
+   "lidsAtRest": {
+    "greatestStepMm": 0.7,
+    "stepAtMmFromTheBallsMiddle": 3.7,
+    "atMostMmFromHisPaintedLine": 1.1,
+    "thereAtMmFromTheBallsMiddle": 6.5,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "+4.5",
+     "+5.0",
+     "+5.5",
+     "+6.0",
+     "+6.5",
+     "+7.0",
+     "+7.5",
+     "+8.0",
+     "+8.5",
+     "+9.0",
+     "+9.5"
+    ]
+   }
+  },
+  {
+   "tier": "rough",
+   "ball": "eyeball_R",
+   "look": "away",
+   "fails": "both readings",
+   "pagesLids": {
+    "greatestStepMm": 0.7,
+    "stepAtMmFromTheBallsMiddle": -18.1,
+    "atMostMmFromHisPaintedLine": 1.2,
+    "thereAtMmFromTheBallsMiddle": -12.0,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "-12.0",
+     "-11.5",
+     "-11.0",
+     "-10.5",
+     "-10.0",
+     "-9.5",
+     "-9.0",
+     "-8.5",
+     "-8.0",
+     "-7.5",
+     "-7.0"
+    ]
+   },
+   "lidsAtRest": {
+    "greatestStepMm": 0.5,
+    "stepAtMmFromTheBallsMiddle": -17.5,
+    "atMostMmFromHisPaintedLine": 1.0,
+    "thereAtMmFromTheBallsMiddle": -12.0,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "-12.0",
+     "-11.5",
+     "-11.0",
+     "-10.5",
+     "-10.0",
+     "-9.5",
+     "-9.0",
+     "-8.5",
+     "-8.0",
+     "+10.0",
+     "+10.5"
+    ]
+   }
+  },
+  {
+   "tier": "rough",
+   "ball": "eyeball_R",
+   "look": "up",
+   "fails": "both readings",
+   "pagesLids": {
+    "greatestStepMm": 0.3,
+    "stepAtMmFromTheBallsMiddle": 4.8,
+    "atMostMmFromHisPaintedLine": 0.5,
+    "thereAtMmFromTheBallsMiddle": -11.5,
+    "theBallShowsUnderHisLineThere": false,
+    "columnsHalfAMmOrMore": [
+     "-11.5"
+    ]
+   },
+   "lidsAtRest": {
+    "greatestStepMm": 0.3,
+    "stepAtMmFromTheBallsMiddle": -16.2,
+    "atMostMmFromHisPaintedLine": 0.5,
+    "thereAtMmFromTheBallsMiddle": 10.0,
+    "theBallShowsUnderHisLineThere": false,
+    "columnsHalfAMmOrMore": [
+     "+10.0",
+     "+10.5"
+    ]
+   }
+  },
+  {
+   "tier": "rough",
+   "ball": "eyeball_R",
+   "look": "downAtTheCards",
+   "fails": "both readings",
+   "pagesLids": {
+    "greatestStepMm": 0.5,
+    "stepAtMmFromTheBallsMiddle": 1.8,
+    "atMostMmFromHisPaintedLine": 1.4,
+    "thereAtMmFromTheBallsMiddle": -8.5,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "-10.0",
+     "-9.5",
+     "-9.0",
+     "-8.5",
+     "-8.0",
+     "-7.5",
+     "-7.0",
+     "-6.5",
+     "-6.0",
+     "-5.5",
+     "+1.5",
+     "+2.0",
+     "+2.5",
+     "+3.0",
+     "+3.5",
+     "+4.0",
+     "+4.5",
+     "+10.5",
+     "+11.0",
+     "+11.5"
+    ]
+   },
+   "lidsAtRest": {
+    "greatestStepMm": 0.5,
+    "stepAtMmFromTheBallsMiddle": 2.9,
+    "atMostMmFromHisPaintedLine": 1.3,
+    "thereAtMmFromTheBallsMiddle": 3.5,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "-10.5",
+     "-10.0",
+     "-9.5",
+     "-9.0",
+     "-8.5",
+     "-8.0",
+     "-7.5",
+     "-7.0",
+     "-6.5",
+     "-6.0",
+     "-5.5",
+     "+2.5",
+     "+3.0",
+     "+3.5",
+     "+4.0",
+     "+4.5"
+    ]
+   }
+  },
+  {
+   "tier": "rough",
+   "ball": "eyeball_R",
+   "look": "held",
+   "fails": "both readings",
+   "pagesLids": {
+    "greatestStepMm": 0.7,
+    "stepAtMmFromTheBallsMiddle": 12.9,
+    "atMostMmFromHisPaintedLine": 2.1,
+    "thereAtMmFromTheBallsMiddle": 4.5,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "+2.5",
+     "+3.0",
+     "+3.5",
+     "+4.0",
+     "+4.5",
+     "+5.0",
+     "+5.5",
+     "+6.0",
+     "+6.5",
+     "+7.0",
+     "+7.5",
+     "+8.0",
+     "+9.0"
+    ]
+   },
+   "lidsAtRest": {
+    "greatestStepMm": 0.4,
+    "stepAtMmFromTheBallsMiddle": -16.4,
+    "atMostMmFromHisPaintedLine": 2.0,
+    "thereAtMmFromTheBallsMiddle": 4.5,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "+2.5",
+     "+3.0",
+     "+3.5",
+     "+4.0",
+     "+4.5",
+     "+5.0",
+     "+5.5",
+     "+6.0",
+     "+6.5",
+     "+7.0",
+     "+7.5",
+     "+8.0",
+     "+8.5",
+     "+9.0",
+     "+9.5"
+    ]
+   }
+  },
+  {
+   "tier": "rough",
+   "ball": "eyeball_R",
+   "look": "heldEachBallOnItsOwnLine",
+   "fails": "both readings",
+   "pagesLids": {
+    "greatestStepMm": 0.5,
+    "stepAtMmFromTheBallsMiddle": -16.2,
+    "atMostMmFromHisPaintedLine": 2.1,
+    "thereAtMmFromTheBallsMiddle": 4.5,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "+2.5",
+     "+3.0",
+     "+3.5",
+     "+4.0",
+     "+4.5",
+     "+5.0",
+     "+5.5",
+     "+6.0",
+     "+6.5",
+     "+7.0",
+     "+7.5",
+     "+8.0"
+    ]
+   },
+   "lidsAtRest": {
+    "greatestStepMm": 0.4,
+    "stepAtMmFromTheBallsMiddle": -16.4,
+    "atMostMmFromHisPaintedLine": 2.0,
+    "thereAtMmFromTheBallsMiddle": 4.5,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "+2.5",
+     "+3.0",
+     "+3.5",
+     "+4.0",
+     "+4.5",
+     "+5.0",
+     "+5.5",
+     "+6.0",
+     "+6.5",
+     "+7.0",
+     "+7.5",
+     "+8.0",
+     "+8.5",
+     "+9.0"
+    ]
+   }
+  },
+  {
+   "tier": "rough",
+   "ball": "eyeball_L",
+   "look": "towardTheNose",
+   "fails": "both readings",
+   "pagesLids": {
+    "greatestStepMm": 0.6,
+    "stepAtMmFromTheBallsMiddle": -13.9,
+    "atMostMmFromHisPaintedLine": 0.9,
+    "thereAtMmFromTheBallsMiddle": -5.5,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "-12.0",
+     "-11.5",
+     "-7.5",
+     "-6.5",
+     "-6.0",
+     "-5.5",
+     "-5.0",
+     "-4.5",
+     "-4.0",
+     "-3.5",
+     "-3.0",
+     "+0.5"
+    ]
+   },
+   "lidsAtRest": {
+    "greatestStepMm": 0.3,
+    "stepAtMmFromTheBallsMiddle": -13.5,
+    "atMostMmFromHisPaintedLine": 1.1,
+    "thereAtMmFromTheBallsMiddle": -8.5,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "-9.5",
+     "-9.0",
+     "-8.5",
+     "-8.0",
+     "-7.5",
+     "-7.0",
+     "-6.5",
+     "-6.0",
+     "-5.5",
+     "-5.0"
+    ]
+   }
+  },
+  {
+   "tier": "rough",
+   "ball": "eyeball_L",
+   "look": "away",
+   "fails": "both readings",
+   "pagesLids": {
+    "greatestStepMm": 0.7,
+    "stepAtMmFromTheBallsMiddle": 18.7,
+    "atMostMmFromHisPaintedLine": 1.9,
+    "thereAtMmFromTheBallsMiddle": 12.0,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "+8.0",
+     "+8.5",
+     "+9.0",
+     "+9.5",
+     "+10.0",
+     "+10.5",
+     "+11.0",
+     "+11.5",
+     "+12.0"
+    ]
+   },
+   "lidsAtRest": {
+    "greatestStepMm": 0.7,
+    "stepAtMmFromTheBallsMiddle": 18.6,
+    "atMostMmFromHisPaintedLine": 1.4,
+    "thereAtMmFromTheBallsMiddle": 12.0,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "+9.0",
+     "+9.5",
+     "+10.0",
+     "+10.5",
+     "+11.0",
+     "+11.5",
+     "+12.0"
+    ]
+   }
+  },
+  {
+   "tier": "rough",
+   "ball": "eyeball_L",
+   "look": "up",
+   "fails": "neither",
+   "pagesLids": {
+    "greatestStepMm": 0.2,
+    "stepAtMmFromTheBallsMiddle": -12.7,
+    "atMostMmFromHisPaintedLine": 0.4,
+    "thereAtMmFromTheBallsMiddle": -0.5,
+    "theBallShowsUnderHisLineThere": false,
+    "columnsHalfAMmOrMore": []
+   },
+   "lidsAtRest": {
+    "greatestStepMm": 0.3,
+    "stepAtMmFromTheBallsMiddle": -12.5,
+    "atMostMmFromHisPaintedLine": 0.4,
+    "thereAtMmFromTheBallsMiddle": -0.5,
+    "theBallShowsUnderHisLineThere": false,
+    "columnsHalfAMmOrMore": []
+   }
+  },
+  {
+   "tier": "rough",
+   "ball": "eyeball_L",
+   "look": "downAtTheCards",
+   "fails": "both readings",
+   "pagesLids": {
+    "greatestStepMm": 0.3,
+    "stepAtMmFromTheBallsMiddle": -13.1,
+    "atMostMmFromHisPaintedLine": 1.1,
+    "thereAtMmFromTheBallsMiddle": -5.5,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "-12.0",
+     "-11.5",
+     "-10.0",
+     "-9.5",
+     "-8.5",
+     "-8.0",
+     "-7.5",
+     "-7.0",
+     "-6.5",
+     "-6.0",
+     "-5.5",
+     "-5.0",
+     "-4.5",
+     "-4.0",
+     "-3.5",
+     "-3.0",
+     "-2.5",
+     "-2.0",
+     "-1.5"
+    ]
+   },
+   "lidsAtRest": {
+    "greatestStepMm": 0.3,
+    "stepAtMmFromTheBallsMiddle": -12.5,
+    "atMostMmFromHisPaintedLine": 1.2,
+    "thereAtMmFromTheBallsMiddle": -6.0,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "-9.5",
+     "-9.0",
+     "-8.5",
+     "-8.0",
+     "-7.5",
+     "-7.0",
+     "-6.5",
+     "-6.0",
+     "-5.5",
+     "-5.0",
+     "-4.5",
+     "-4.0",
+     "-3.5",
+     "-3.0",
+     "-2.5",
+     "-2.0",
+     "-1.5"
+    ]
+   }
+  },
+  {
+   "tier": "rough",
+   "ball": "eyeball_L",
+   "look": "held",
+   "fails": "both readings",
+   "pagesLids": {
+    "greatestStepMm": 0.2,
+    "stepAtMmFromTheBallsMiddle": -12.5,
+    "atMostMmFromHisPaintedLine": 1.9,
+    "thereAtMmFromTheBallsMiddle": 9.5,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "+7.5",
+     "+8.0",
+     "+8.5",
+     "+9.0",
+     "+9.5",
+     "+10.0",
+     "+10.5",
+     "+11.0",
+     "+11.5",
+     "+12.0"
+    ]
+   },
+   "lidsAtRest": {
+    "greatestStepMm": 0.3,
+    "stepAtMmFromTheBallsMiddle": -12.5,
+    "atMostMmFromHisPaintedLine": 1.7,
+    "thereAtMmFromTheBallsMiddle": 9.5,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "+8.0",
+     "+8.5",
+     "+9.0",
+     "+9.5",
+     "+10.0",
+     "+10.5",
+     "+11.0",
+     "+11.5",
+     "+12.0"
+    ]
+   }
+  },
+  {
+   "tier": "rough",
+   "ball": "eyeball_L",
+   "look": "heldEachBallOnItsOwnLine",
+   "fails": "both readings",
+   "pagesLids": {
+    "greatestStepMm": 0.3,
+    "stepAtMmFromTheBallsMiddle": -12.3,
+    "atMostMmFromHisPaintedLine": 1.0,
+    "thereAtMmFromTheBallsMiddle": -3.0,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "-4.0",
+     "-3.5",
+     "-3.0",
+     "-2.5",
+     "-2.0",
+     "-1.5"
+    ]
+   },
+   "lidsAtRest": {
+    "greatestStepMm": 0.3,
+    "stepAtMmFromTheBallsMiddle": -12.5,
+    "atMostMmFromHisPaintedLine": 1.0,
+    "thereAtMmFromTheBallsMiddle": -3.0,
+    "theBallShowsUnderHisLineThere": true,
+    "columnsHalfAMmOrMore": [
+     "-4.0",
+     "-3.5",
+     "-3.0",
+     "-2.5",
+     "-2.0"
+    ]
+   }
+  }
+ ]
+}
