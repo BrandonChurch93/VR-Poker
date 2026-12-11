@@ -5424,3 +5424,42 @@ TICK 24: the least against glass.You 10.3 mm, by the wrist at (0.2272, 0.8354, 0
 **Nothing mended.**
 
 **Reds by name, unchanged:** the seam row at 2 of 180, the three overframe rows, flareglow (c), P15 on both tiers; on scratch only, the four bottle rows.
+
+## 111. As found: the left hand's flare ball on f0aca6de is the thumb's tip; the table's top does not hold the hand up by my copy (two forecasts fell). In words: the system's own record on four starts, and asked2 on 0743e0b4 (11:06 AM MT)
+
+**The two reads of section 110 as found.** Both run after section 110 was pushed (95d8da6c), each on its tree checked out with no branch, the tree's status 0 after.
+
+(a) MEASURED (`npx tsx /tmp/fg/lv/cfg/flare40.mts` on f0aca6de, exit 0, 2 s, error file 0 bytes, 6 lines).
+
+- N1 MET, the control: tick 40 reads -6.2 mm against the whiskey bottle.
+- N2 MET: the ball is tip 0, and tip 0 is the thumb's tip (src/hands/skeleton.ts, handPoints, line 301: the tips begin with the thumb's chain). The line whole:
+
+  `TICK 40: the least against whiskey_bottle -6.2 mm, by tip 0 at (0.2800, 0.8520, 0.1878) (radius 9.5 mm); the next knuckle 0 29.1 mm, tip 1 34.4 mm; whiskey_bottle at (0.3280, 0.8800, 0.1990); the flare asked for at (0.2500, 0.7590, 0.1600); the wrist at (0.1779, 0.8666, 0.2216); pinch 0.000, curl 0.05 0.08 0.10 0.10 0.10; 5 tips, 4 knuckles (numbered as handPoints of src/hands/skeleton.ts gives them)`
+
+- Ticks 38 to 42: -5.5, -6.1, -6.2, -6.2, -6.2 mm, tip 0 on each. The bottle: radius 46.0 mm, half height 140.0 mm, at (0.3280, 0.8800, 0.1990). Seed 1987, the left hand; the other 89 seeds were not read ball by ball.
+
+(b) MEASURED (`npx tsx /tmp/fg/lv/cfg/asked4.mts` on 1c6baf8b, exit 0, 136 s, error file 0 bytes, 3,641 lines).
+
+- M1 MET, the control: the print less its MORE4 and SUM4 lines is byte for byte asked3.mts's (diff exit 0).
+- M2 FELL: in the 42 the lowest ball of a hand set at the source's wrist lies under the table's top by the world's wrist's rise in 0 (forecast at least 35). It lies OVER the table's top in every one of the 900 starts (the nearest: 9.6 mm over, the darts; the wrist's ball in all 42), the same in the 42 as in the other starts of the same order.
+- M3 FELL: in the 42 the thing asked for stands as it stood (its own up axis 1.000) in 42 of 42 (forecast: not, in at least 25).
+- So by my copy of the points the table's top does not hold the hand up either. UNKNOWN still.
+
+**Found while reading, STATED from the files on 1c6baf8b:** the hands' system's own record of each hand lies in the world (`world.hands.more`, read by `moreOf`, src/hands/system.ts line 19; its fields in src/hands/state.ts: `real`, `blocked`, `lag`, `blockedBy`), and `keepOut` is exported. So the record can be read from outside with no src line. What it does not keep is the name of the solid when that is not a man (`blockedBy` is null for the table, the rail or a wall).
+
+**Two reads, read-only, in words before they run, one process at a time.**
+
+(c) On 1c6baf8b: `npx tsx /tmp/fg/lv/cfg/why9.mts`: four starts in the right hand, the darts seed 1987 (the control, 0.0 mm) and the darts, the flare and the bottle rocket of seed 9 (57.0, 39.0 and 43.2 mm). On each tick from the asking to the phases' hold tick, after the step: the record's real wrist against the wrist the source gave; the world's wrist against the real one; the record's blocked, lag and blockedBy; and the system's own keepOut called on the real wrist with my copy of the points of a hand that holds nothing: whether it moves the wrist, how far up, and by which solid. Seconds; no build.
+
+- P1, THE CONTROL, good trust: on the tick before the phases' hold tick the world's wrist stands 0.0, 57.0, 39.0 and 43.2 mm above the real one, as the MORE2 lines say; and the real wrist is the wrist the source gave on every tick (0.0 mm).
+- P2, low trust: on the first tick the world's wrist stands over 1 mm above the real one the record says blocked true, in the three seed 9 starts.
+- P3, low trust: on that tick keepOut on the real wrist with my copy of the points moves it, by the table (no name).
+- If P3 falls with "not moved", the system's points differ from my copy or the rise is not the keep-out's; I name the one line a read would need and stop there (the lead's B6351, 3).
+
+(d) Ordered by the lead (B6351, 4), on the joiner's 0743e0b4: `npx tsx /tmp/fg/lv/cfg/asked2.mts`, the tool unchanged, read-only; no word to the joiner, nothing on his branch.
+
+- Q1, good trust: the print is byte for byte that of 1c6baf8b (1,821 lines): the world's wrist over 5 mm above the source's in 42 (bottle rocket right 5, darts right 24, flare right 13); of the 26 the glass's own record names the thing in 19, none in 7.
+
+**Nothing mended.**
+
+**Reds by name, unchanged:** the seam row at 2 of 180, the three overframe rows, flareglow (c), P15 on both tiers; on scratch only, the four bottle rows.
