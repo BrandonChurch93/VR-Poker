@@ -2279,3 +2279,39 @@ shape, not at the laugh. Its record corner_black_on_the_page_26_3
 counted at the laugh (128 px of the box, 122 and 113 under Lum 40)
 is the same three rows in another pose, on a thing ruled on
 before me. It adds one pose to his record and no finding.
+
+### B6479 (3), by file, no draw (1:48 PM MT)
+
+B6479 came at 1:47 PM and takes the three rows as found. They are
+not a find (wrong word 24 above); mailed at once.
+
+Whether the page multiplies the head's skin by the points' colour.
+READ by file in the page tree /tmp/w/j2 at 3ee7ed375 (three
+0.185.0); not drawn by me:
+- src/faces/head.ts line 102: the head file is loaded by
+  `new GLTFLoader().loadAsync(...)`; the file holds no line with
+  the word material.
+- node_modules/three/examples/jsm/loaders/GLTFLoader.js line 3445:
+  `const useVertexColors = geometry.attributes.color !== undefined;`
+  and line 3504: `if ( useVertexColors ) cachedMaterial.vertexColors
+  = true;`.
+- node_modules/three/src/renderers/shaders/ShaderChunk/
+  color_fragment.glsl.js: `diffuseColor *= vColor;`.
+- src/scenes/donnie/built/load.ts line 57 hands the man to
+  wearWorld; src/scenes/donnie/built/wear.ts line 28 lists
+  donnie_clay_face under KEPT, and line 72 to 74 return a KEPT
+  material as it is. The head draw of both tiers wears
+  donnie_clay_face (read from the files).
+- No line under src sets vertexColors to false (rg).
+And MEASURED on the page by the first builder, fitted rough, gl:
+his painted-parts record above (177 of 178 px change).
+
+Which step wrote the colour into the three rows: no step of mine.
+STATED by file and by git log -S on donnie-head.rough.json:
+commit 4331d1cb0 (Dec 6, the first builder: "the far corner's
+rows 2918 to 2920 are drawn again, dark as the lining"), tool
+corner_shade.py, record farCornerRowsDrawnAgain, colourAfter
+0.011 to 0.024 by channel (my 0.014 to 0.021 is the mean of three
+channels). The lining's 0.014 to 0.031: his mouth_dark.py, record
+mouthDark, first at commit 3d07821d5 (Dec 6). My build carried
+both unchanged.
