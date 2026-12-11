@@ -1,4 +1,4 @@
-"""before_curve_read.py -- the read named in Report 284. ITS WORDS ARE before_curve_words.txt, pushed before this tool existed: what it takes in, what
+"""before_curve_read.py -- the read named in Report 284. SECOND FORM: (3) added (the words' second form says why and when); no other sum changed. ITS WORDS ARE before_curve_words.txt, pushed before this tool existed: what it takes in, what
 it gives out, and what would count as explaining (F1, F2). A read by files and kept stills alone; it writes nothing; it rules nothing, moves no bar,
 calls no row met. Usage: before_curve_read.py close|seat rough|film   (one view and one tier a run). No line is cut."""
 import sys
@@ -12,7 +12,7 @@ def fit2(X, a, W):
     b = a * W; w = np.broadcast_to(W, X.shape); bb = (b * b).sum(1); bw = (b * w).sum(1); ww = (w * w).sum(1); bx = (b * X).sum(1); wx = (w * X).sum(1); det = bb * ww - bw * bw; det = np.where(np.abs(det) < 1e-18, 1e-18, det)
     k = (bx * ww - wx * bw) / det; s = (wx * bb - bx * bw) / det; r = X - k[:, None] * b - s[:, None] * w; LX = np.maximum(X @ LW, 1e-9); return k, s, s * (W @ LW) / LX, np.sqrt((r * r).mean(1)) / LX
 SETS = (("OVER", RO, lambda y, i: KC[1, y - YA_, i] == 64), ("UNDER", RU, lambda y, i: KC[1, y - YA_, i] == 64), ("BEHIND", BEH, lambda y, i: KC[3, y - YA_, i] >= 33))
-FV = {}
+FV = {}; F3 = {}
 for sname, rows, test in SETS:
     R = [(Y1[i] + k, i) for i in range(NC) for k in rows if test(Y1[i] + k, i)]
     if not R: print("===== %s %s, set %s: 0 px" % (view, tier, sname)); continue
@@ -20,10 +20,14 @@ for sname, rows, test in SETS:
     X = X[ok]; a = a[ok]; Ll = Ll[ok]; rt = X / a; gr = rt[:, 1] / rt[:, 0]; br = rt[:, 2] / rt[:, 0]; FW = fit2(X, a, WHITE); FL = fit2(X, a, LAMP)
     def line(m): return "the ratio X / a: R %.3f, G %.3f, B %.3f; its G/R %.3f, B/R %.3f | the fit with a white light: k %.3f, s %.4f, s's share of X's Lum %.3f, the leftover's share %.4f | the fit with the lamp's colour: k %.3f, s %.4f, s's share of X's Lum %.3f, the leftover's share %.4f" % (med(rt[m, 0]), med(rt[m, 1]), med(rt[m, 2]), med(gr[m]), med(br[m]), med(FW[0][m]), med(FW[1][m]), med(FW[2][m]), med(FW[3][m]), med(FL[0][m]), med(FL[1][m]), med(FL[2][m]), med(FL[3][m]))
     print("===== %s %s, set %s: %d px, of them read %d (left out: a px not taken back whole, or with a channel of a or of X at nothing) | all its px: %s" % (view, tier, sname, len(R), int(ok.sum()), line(np.ones(len(X), bool))))
+    xg = X[:, 1] / X[:, 0]; xb = X[:, 2] / X[:, 0]; ag = a[:, 1] / a[:, 0]; ab = a[:, 2] / a[:, 0]          # (3), second form
+    print("      (3) set %s, all its px: the unlit colour made linear a, the middle: R %.4f, G %.4f, B %.4f; its G/R %.3f, B/R %.3f | X, the middle: R %.4f, G %.4f, B %.4f; X's own G/R %.3f, B/R %.3f" % (sname, med(a[:, 0]), med(a[:, 1]), med(a[:, 2]), med(ag), med(ab), med(X[:, 0]), med(X[:, 1]), med(X[:, 2]), med(xg), med(xb)))
     for b0 in range(0, 256, 10):
         m = (Ll >= b0) & (Ll < b0 + 10)
         if not m.any(): continue
         print("   lit Lum %3d..%3d: %5d px | %s" % (b0, min(b0 + 9, 255), int(m.sum()), line(m)))
+        print("      (3) the same step: X's own G/R %.3f, B/R %.3f | a's G/R %.3f, B/R %.3f" % (med(xg[m]), med(xb[m]), med(ag[m]), med(ab[m])))
+        if sname == "OVER" and m.sum() >= 20: F3[b0] = (med(xg[m]), med(xb[m]), med(ag[m]), med(ab[m]))
         if sname == "OVER" and m.sum() >= 20: FV[b0] = (med(gr[m]), med(br[m]), med(FW[3][m]), med(FL[3][m]), med(FW[2][m]), med(FL[2][m]))
 # ---- F1 and F2, by the words pushed before this tool
 if FV:
@@ -34,4 +38,5 @@ if FV:
         f2w = all(FV[k][2] < 0.02 for k in ks); f2l = all(FV[k][3] < 0.02 for k in ks)
         print("F2 %s %s: the leftover's share of X's Lum, greatest of the steps' middles: white %.4f, the lamp's colour %.4f | under 0.02 in every step: white %s, the lamp's colour %s | s's share of X's Lum, least and greatest of the steps' middles: white %.3f to %.3f, the lamp's colour %.3f to %.3f | by the words: %s" % (view, tier, max(FV[k][2] for k in ks), max(FV[k][3] for k in ks), "YES" if f2w else "NO", "YES" if f2l else "NO", min(FV[k][4] for k in ks), max(FV[k][4] for k in ks), min(FV[k][5] for k in ks), max(FV[k][5] for k in ks), ("the px READS AS ITS UNLIT COLOUR TIMES A LIGHT PLUS A PART OF THE LIGHT'S OWN COLOUR (" + " and ".join(n for n, f in (("white", f2w), ("the lamp's colour", f2l)) if f) + "); what that part is in the page: UNKNOWN") if (f2w or f2l) else "NEITHER: UNKNOWN"))
 else: print("F1 %s %s: no step of 20 px or more in set OVER: UNKNOWN" % (view, tier))
+if F3: k3 = sorted(F3); print("(3) %s %s, set OVER, %d steps of 20 px or more, least and greatest of the steps' middles: X's own G/R %.3f to %.3f, B/R %.3f to %.3f | a's G/R %.3f to %.3f, B/R %.3f to %.3f | the lamp's G/R %.3f, B/R %.3f; white's 1.000, 1.000" % (view, tier, len(k3), min(F3[k][0] for k in k3), max(F3[k][0] for k in k3), min(F3[k][1] for k in k3), max(F3[k][1] for k in k3), min(F3[k][2] for k in k3), max(F3[k][2] for k in k3), min(F3[k][3] for k in k3), max(F3[k][3] for k in k3), LAMP[1] / LAMP[0], LAMP[2] / LAMP[0]))
 print("ended; %.1f s; peak memory %d MB" % (time.time() - T0, resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024))
