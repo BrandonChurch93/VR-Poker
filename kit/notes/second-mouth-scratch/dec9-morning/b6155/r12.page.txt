@@ -1,0 +1,34 @@
+r12 PAGE, written 4:23:53 AM MT Dec 11 (clock read). Film row 12, line B of the lines18 page. A read by files at rest; nothing made, nothing drawn.
+Words first: b6155/r12.words.txt and the tool t2_r12.py at 58fa7570 (4:23:19 AM MT); the run 4:23:24 to 4:23:25 AM MT; print r12.out.
+The row's left is the picture's left, HIS RIGHT. All numbers are my tool's own: my reader's check fails (2316 px against the page's 2379).
+
+R1 MEASURED. End tenth over middle tenth, picture's left and right, stage by stage:
+     the model's piece as it lies (piece.film.npz, upper teeth), flat from the front   0.739  0.735   (8.98, 12.15, 8.94 mm)
+     the base film's teeth_upper at rest, after my fit                                0.732  0.734   (15.55, 21.25, 15.60 mm)
+     the same in the laugh's face                                                     0.733  0.731
+     the whole draw from the page's eye                                               0.720  0.726   (26.1, 36.2, 26.3 px)
+     what is left seen, the skin before it                                            0.766  0.812   (15.4, 20.1, 16.3 px)
+     the page's row as lit (STATED by the page's log)                                 0.673  0.668   (13.8, 20.5, 13.7 px)
+     the copy (the test's lines 261, 262)                                             0.443  0.697
+R2 MEASURED. The tall end is in the model's piece before any fit: 0.739 and 0.735. My fit's shaping moves it by 0.007 at most (0.732, 0.734).
+   My fit makes the three tenths 1.73 to 1.75 times as tall (8.98 to 15.55 mm; 12.15 to 21.25 mm) and keeps the ratio.
+R3 MEASURED. All of the hiding is above the seen run, none under it or inside it: 10.69 px a column at the picture's left tenth, 16.15 at the
+   middle tenth, 10.00 at the right. The lip hides more of the middle than of the ends, so the ratio rises from 0.720 and 0.726 to 0.766 and 0.812.
+   What stands before the row there is the head's skin (the upper lip), by my reader's laying.
+R4 MEASURED from R1 and the page's log. My ends paint takes the seen 15.4 and 16.3 px to a lit 13.8 and 13.7: 1.6 and 2.6 px.
+R5 ARITHMETIC. At the page's middle of 20.5 px the copy's 0.443 asks a left end of 9.1 px, and the bar's top (0.503) 10.3 px. The seen end
+   stands 15.4 px. So 5.1 to 6.3 px more would have to go at the picture's left end.
+R6 STATED by me, a reckoning. Three things can take those px: the upper lip standing lower at his right end (the head's; B5684); a shorter
+   tooth at the row's ends (the model's, B5640; or a new knob of my fit's that shortens the end teeth, which is a mend of the ends, B5393); a
+   darker paint at the top of the end (mine). The paint cannot serve: the copy's left end is LIGHT (0.912 to 0.978) and the bars paper asks no
+   less than 0.910 there. So row 12's left and the new left line can be met together by a shape alone, not by my paint.
+R7 The model's piece is the same at both ends (0.739, 0.735). The copy is not (0.443, 0.697). What makes the copy's two ends differ: UNKNOWN;
+   in bcbbbe7c the lip's line is the one thing in this chain that differs end from end (10.69 against 10.00 px).
+R8 MY FORECAST of the words, read against the print: stage 1 "0.75 to 0.90" MISSED (0.739, 0.735); "my fit moves it by under 0.10" held
+   (0.007); "the hiding takes most at the top" held (all of it).
+R9 IF B5393 WERE LIFTED, the one step for row 12, on paper, not made: a knob that shortens the end teeth's tops in my fit (the row's outer
+   tenth at his right by about 5 px, 3 mm). Cost: one make and one film draw, 8 MB and 146 MB, low about 3,186 MB. Forecast: UNKNOWN. The
+   hidden top is 10.69 px there, so the first 10 px cut from the top are cut from what the lip already hides and change nothing seen; the cut
+   would have to come from the tooth's lower edge or pass 10.69 px. A lower edge raised at the ends bears on rows 4, 5, 9 and 10. I do not
+   offer it.
+NOT MET: film row 12 left, 0.673. Nothing here closes it.

@@ -1,0 +1,26 @@
+RUN began 4:23:24 AM MT Dec 11 (clock read); tool t2_r12.py at 58fa7570; piece.film.npz sha256 85ce9740a96f4816 (bcbbbe7c); film /tmp/s113/base.film.glb (1b847a62)
+THE EYE: my reader's laying (t2_row13k.py), the page's eye, his face's FRONT. His left stands at the picture's right. Flat stages: 1.654 px a mm, 4 places a px each way.
+THE MODEL'S PIECE: 2295 points, 4112 triangles; parts of 1452 triangles: [np.int32(1), np.int32(2)]; the upper teeth taken as part 1 (mean y 4.9 mm against -2.8)
+1 the model's piece, flat from the front: 88.5 px wide (53.5 mm); a tenth 8.8 px; picture's left 14.85 px (8.98 mm), middle 20.10 px (12.15 mm), right 14.78 px (8.94 mm): 0.739 and 0.735
+2 the base film's teeth_upper at rest, flat : 110.8 px wide (67.0 mm); a tenth 11.0 px; picture's left 25.73 px (15.55 mm), middle 35.15 px (21.25 mm), right 25.80 px (15.60 mm): 0.732 and 0.734
+3 the same in the laugh's face, flat          : 131.8 px wide (79.7 mm); a tenth 13.0 px; picture's left 25.77 px (15.58 mm), middle 35.15 px (21.25 mm), right 25.68 px (15.52 mm): 0.733 and 0.731
+4 the whole draw from the page's eye          : 132.0 px wide (79.8 mm); a tenth 13.0 px; picture's left 26.08 px (15.77 mm), middle 36.23 px (21.90 mm), right 26.31 px (15.91 mm): 0.720 and 0.726
+  the whole draw on x 774 to 905; what is seen on x 774 to 905
+4 the whole draw, on the seen columns alone    : 132.0 px wide (79.8 mm); a tenth 13.0 px; picture's left 26.08 px (15.77 mm), middle 36.23 px (21.90 mm), right 26.31 px (15.91 mm): 0.720 and 0.726
+5 what is left seen (skin and lower teeth before): 132.0 px wide (79.8 mm); a tenth 13.0 px; picture's left 15.38 px (9.30 mm), middle 20.08 px (12.14 mm), right 16.31 px (9.86 mm): 0.766 and 0.812
+6 the page's row as lit: 13.8, 20.5 and 13.7 px: 0.673 and 0.668 (STATED by the page's log; not read here). The copy: 0.443 and 0.697 (the test's lines 261, 262).
+THE HIDING, 4 to 5, mean px a column (above the seen run | under it | inside it):
+  picture's left tenth   10.69 | 0.00 | 0.00
+  middle tenth           16.15 | 0.00 | 0.00
+  picture's right tenth  10.00 | 0.00 | 0.00
+THE SUM, end tenth over middle tenth, picture's left and right:
+  the model's piece            0.739  0.735
+  after my fit, at rest        0.732  0.734
+  in the laugh                 0.733  0.731
+  from the page's eye, whole   0.720  0.726
+  whole, on the seen columns   0.720  0.726
+  seen                         0.766  0.812
+  as lit                       0.673  0.668   (the page's; the bars 0.383 to 0.503 and 0.637 to 0.757)
+ARITHMETIC: at the page's middle of 20.5 px the copy's 0.443 asks a left end of 9.1 px and its bar's top 10.3 px; the seen end stands 15.4 px by this tool.
+MY READER'S CHECK FAILS by its own print (2316 px against the page's 2379): these numbers are the tool's own and rule nothing on a row.
+exit 0; RUN ended 4:23:25 AM MT
