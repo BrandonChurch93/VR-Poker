@@ -3964,3 +3964,52 @@ at the three clocks.
 tracked hand in the headset does the like (no headset number from this machine); whether the 6.0 mm to
 spare at 60 holds for another seed, another place of the rocket or the left hand; what the seam's row
 (2 of 180) has to do with it, if anything.
+
+## 77. A slip of mine on "2 of 180", and the two prints of the lead's B6116 (3) in words with their forecast, before their first run (2:23 AM MT)
+
+**The slip.** In Mail 378 I offered "the same reckoning over the 180 starts of the seam's row", from memory,
+without opening the row. There are no 180 starts. The row (tests/shop.rocketseam.test.ts, "from the launch on
+no hand holds the rocket's thing") plays one night (night.later, seed 1987) and its red reads "a hand holds
+the rocket's thing on 2 of the flight's 180 ticks". The 180 are the ticks of one flight. The lead's B6116
+(3)(a) and (4) were ruled on my wrong words; said to the lead at once in Mail 379. The seam row's night takes
+the rocket by the same script as section 76's print at 60 (bought on the 30th input, 120 ticks after it
+sleeps the left hand takes the lighter, 150 ticks later the right takes the rocket; STATED by reading both),
+so its one start is the one already printed: 56.0 mm, held at tick 565, 6.0 mm to spare.
+
+**Print (a) in words** (`npx tsx /tmp/fg/lv/cfg/starts.mts`, outside the tree, on the trial's branch at
+1c6baf8b, 60 ticks a second). 180 starts that I name myself and that are NOT of the seam's row: the seeds
+1987 and 1 to 89 (90 seeds) by the two hands (left, right). For each: night.later with that seed, the
+scripted hands, the rocket bought half a second in; two seconds after it sleeps that hand alone is asked to
+take it (the other hand takes nothing); 2.5 seconds given. For each start one line: where the rocket slept;
+the tick it first wakes and how far it lies off its rest on the first tick the script names the hold; the
+mm to spare, which is 42.0 less the reckoning of section 76 (the pinch point to the rocket's middle, less
+0.020) on the tick before that first named tick; whether the hold is given in the 2.5 seconds; whether
+pushWith named it on the tick it woke. Then the counts: starts under 0 mm to spare, starts never held, and
+the least and the greatest mm to spare by hand. A start that throws or serves no rocket is said by name.
+
+**Print (b) in words** (`npx tsx /tmp/fg/lv/cfg/grips.mts`, outside the tree): for each of the 18 rows of
+BOUGHT (src/scenes/table/kinds.ts, "What a thing of the buy menu is made as when it is served"), a thing of
+its kind made by hand on the felt of an empty world, its shape asked of the hands' table port
+(tablePort.shape), and for each hand the hands' gripFor of that shape by name; then whether the scripted
+hand gives it the way from over it, by the words of `fromOver` (src/hands/sources/scripted.ts lines 322 and
+323: not flat, not a roll, not the keys, and the grip named "fist") or the one reach. The thing is made by
+hand, not served by the shop: what the shop's serving adds to its data is not in it.
+
+**Forecast** (STATED from reading, nothing measured):
+
+- G1. Starts under 0 mm to spare: 0 of 180. Starts never held: 0 of 180.
+- G2. The right hand's 90 starts read near 6.0 mm to spare, most of them the same to the tenth, since the
+  seed changes the men and the script's pauses and not, as I read it, where the rocket is served or where
+  the hand rests. If the served place moves with the seed this line falls.
+- G3. The left hand's 90 starts have more to spare than the right's: the seam's first row prints "by the
+  launch the hand's reach had moved the rocket 20.5 mm" for the left hand at seed 1987.
+- G4. "Whether the two red starts of the seam's row are among them" (B6116 (4)): there are no such starts;
+  see the slip above.
+- G5. Pinched, of the 18 orders: 5, namely dice, darts, quarters, flare and bottle rocket; each gets the one
+  reach. By my reading of gripNameFor (src/hands/grips.ts line 164: "fist" for a kind of FIST_KINDS or a
+  thing not flat with a radius over 0.024) and plainRadius (kinds.ts line 113: the lesser of the kind's
+  size along x and z, halved). The flare is the one I am least sure of: the table's word for it is "fist",
+  and a wrapped grip, which I have not read, would overrule the generic one.
+
+If a print parts from a line of this forecast, that line is said first in the mail. A start never held is
+mailed at once.
