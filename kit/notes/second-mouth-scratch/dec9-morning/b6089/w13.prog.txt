@@ -1,0 +1,5 @@
+before the make 1:07:38 AM memory 7163 disk 3396
+after the make: w13 film 7a0e61ff 7732880 B; disk 3382 1:08:27 AM; lowest so far 3389 MB at 1:08:26 AM 1:08:27 AM memory 7147 disk 3389
+before the film page draw, trial 7a0e61ff 1:08:27 AM memory 7158 disk 3389
+page film: CAP ended after 619 s; wtJ 4afd7ee6e stray 0 1:18:46 AM   1:18:46 AM memory 7143 disk 3389
+the watcher: lowest free disk 3243 MB at 1:11:20 AM, 648 reads 1:18:46 AM memory 7143 disk 3389
