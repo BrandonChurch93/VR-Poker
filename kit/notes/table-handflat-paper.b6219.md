@@ -75,3 +75,15 @@ The tip reads the hand's whole speed, not its share toward the glass's axis: at 
 
 Not read: his notes, his base, his trial; the scripted hand's speed; where the mouse hand rides when it
 pushes; any of this run. Nothing here calls a bar MET.
+
+## E. Where the mouse hand's flat rides in the idle hover: forecast before one read under ten seconds
+
+By file (src/hands/sources/mouse.ts 492 to 496, read only): a hand that follows the pointer and holds nothing
+has its pinch point 80 mm over the felt, turned by `reachTurn` (fingers tipped up 0.15 rad). The read: the
+grip point's height over the felt in that pose, both hands, by the hands' own functions, no line changed, no
+file laid in the repo.
+FORECAST: the grip point rides 60 to 110 mm over the felt on both hands, so the flat's under side rides 35
+to 85 mm over the felt at 25 mm and 45 to 95 mm at 15 mm; no thing under 35 mm tall on the felt is in the
+band from the hover at either number. If so, a player with the mouse loses nothing on thin things in the
+hover, and the loss in B falls on a hand in a line of its own, on the tracked hand (UNKNOWN by name) and on
+standing things between the two heights.
