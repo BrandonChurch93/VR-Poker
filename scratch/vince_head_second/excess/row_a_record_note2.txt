@@ -1,0 +1,21 @@
+row_a_record_note2.txt -- the forecast against the second read, written 1:25:04 AM MT, Friday December 11, by /root/vince_head_second,
+after reading not_met_table.row_a_record2.print.txt whole (28 lines; its first line alone is longer than 400 characters and is the
+header I wrote). Every number MEASURED by that print. No make, no draw, no test, no bar; nothing fetched into a tree; the list in
+/dev/shm deleted (the print's last line); root 1,669 MB before and after; clone status 0 lines.
+
+THE READ. The folder pipeline/look/bench/vince_head_tripo at the joined tip 0743e0b4 is ONE TREE with my clone's at 85a2bb58:
+a7d187ca2ee7ecd4575d900436f095503810d2f0 in both. 1154 entries, "truncated: false". Entries whose name holds lid_fold: three at the
+tip, the three of my clone by name, blob and bytes (3cf57d29, a078412c, eeeacfdf by their names).
+SAID of the print's parts (4) and (5): the six lines "at the tip alone" and "in my clone alone" are the SAME six sub-folders with the
+same tree hash; they differ only in my own print of their size ("0" from GitHub's record where it gives none, "-" from git ls-tree).
+An artefact of my command, not a difference of the trees: the one tree hash above is the measure.
+
+FORECAST AGAINST THE READ.
+ R1 (no lid_fold_drawn file more at the tip): HELD.  R2 (lid_fold_drawn.json one blob, dd275bf8, 5,599 B): HELD (first print).
+ R3 (1154 entries or more, truncated false): 1154, false. HELD.
+
+WHAT IT MEASURES AND WHAT IT DOES NOT. No kept record of a later read of row (a) stands in that folder or in lid_fold_drawn.json at
+the joined tip: both are as my clone has them. NOT read: any other folder of the tip; any mail or note outside the repository; any
+branch but the tip. So row (a) stays in the words of B6094 (2), NOT MET by name under my name: on the placed pair UNKNOWN; whether it
+was closed after, UNKNOWN (no record of a close FOUND where its records are kept). It leaves the list only by a read on the placed
+pair (no. 6 of next_reads_sheet.txt: not runnable on this machine) or by a kept record of its close.
