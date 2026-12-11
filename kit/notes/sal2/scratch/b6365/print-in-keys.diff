@@ -1,0 +1,36 @@
+130a131,134
+> // PRINT, B6365 (3), scratch, laid in the working tree alone and taken out after: where the hold stands when keysHandOver
+> // is done (and before the floor's passes), beside the place it was asked to stand on. Read by the scratch sums' test.
+> const _pV = new THREE.Vector3();
+> let _pRec: { aim: number[]; w: number; base: number[] | null; end: number[] | null; passes: number } | null = null;
+198c202
+< export const keysHandOver = (
+---
+> const keysHandOverInner = (
+289a294
+>   if (_pRec) { hold.getWorldPosition(_pV); _pRec.base = [_pV.x, _pV.y, _pV.z]; }
+291a297
+>     if (_pRec) _pRec.passes++;
+296a303,324
+> };
+> 
+> export const keysHandOver = (
+>   upper: THREE.Object3D,
+>   fore: THREE.Object3D,
+>   hand: THREE.Object3D,
+>   cup: THREE.Object3D,
+>   hold: THREE.Object3D,
+>   wx: number,
+>   wy: number,
+>   wz: number,
+>   headX: number,
+>   headZ: number,
+>   weight: number,
+>   guard?: () => void,
+> ): void => {
+>   _pRec = { aim: [wx, wy, wz], w: weight, base: null, end: null, passes: 0 };
+>   keysHandOverInner(upper, fore, hand, cup, hold, wx, wy, wz, headX, headZ, weight, guard);
+>   hold.getWorldPosition(_pV);
+>   _pRec.end = [_pV.x, _pV.y, _pV.z];
+>   (globalThis as unknown as { __kho: unknown }).__kho = _pRec;
+>   _pRec = null;

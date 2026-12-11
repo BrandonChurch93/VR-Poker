@@ -1,0 +1,8 @@
+61a62
+>     (globalThis as unknown as { __kho: unknown }).__kho = null;
+119a121,125
+>         {
+>           const kho = (globalThis as unknown as { __kho: { aim: number[]; w: number; base: number[] | null; end: number[] | null; passes: number } | null }).__kho;
+>           const A = (p: number[] | null) => (p ? p.map((x) => (x * 1000).toFixed(2)).join(",") : "none");
+>           console.log(`${T}: age ${age} KHO ${kho ? `aim ${A(kho.aim)} base ${A(kho.base)} end ${A(kho.end)} drawn ${A([H.x, H.y, H.z])} w ${kho.w.toFixed(4)} passes ${kho.passes}` : "none"}`);
+>         }
