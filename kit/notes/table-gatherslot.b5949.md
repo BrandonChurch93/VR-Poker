@@ -1,6 +1,6 @@
 # A card gathered from a man's fan: its first step, and the third build's fault on it (B5949 (2))
 
-Paper first: the cause by print and the bars, pushed before any build. Dec 10, 2026, 7:05 PM MT.
+Paper first: the cause by print and the bars, pushed before any build. Dec 10, 2026, pushed 7:02 PM MT (clock MEASURED at the push).
 Headset: UNKNOWN. Nothing here is mended yet.
 
 ## What was found (MEASURED, the men's own givers, clean checkouts, one run at a time)
@@ -61,6 +61,11 @@ as it is: with (a) gone its 40 mm is the step.
    9 (the world alone, no drawer): every card that leaves a man's fan in a tick with a stamp is stamped
    as the card of the fan it was in before that tick, and at least one such card is read on each seed.
    Red on the tip and on the third build; passes on the build.
+   CORRECTED before any build (MEASURED, ended before 7:05:34 PM MT, on the third build's tree, the row run on the short
+   nights of seeds 1 to 24): on seeds 2, 5 and 9 no card is gathered from a man's fan (0 wrong of 40, 25
+   and 35 cards read), so the row could not be red there. The dealer gathers from a fan on seed 15 alone
+   (tick 8,691: 4 of Donnie's 5 cards stamped wrong). The row reads seeds 2, 5, 9 and 15; it is red on
+   seed 15 on the tip and on the third build, and all four seeds pass on the build.
 2. Seed 18 with the men's own givers, tick 24,356: card.42 and card.32 step no more than the tip's 56.9
    and 50.5 mm. Seed 17, tick 61,553, card.38: under 60 mm.
 3. Whole nights of seeds 17, 18 and 19 with the men's own givers: 0 steps over 60 mm in Sal's "gather the
