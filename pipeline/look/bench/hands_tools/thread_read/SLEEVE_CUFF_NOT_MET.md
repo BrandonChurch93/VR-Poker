@@ -173,3 +173,12 @@ and 30,000 stay (B5900 (2)). No road of mine with a forecast inside: unchanged.
 
 Lines 2 and 3 are named by number in the records already and I add nothing: FOLD_WIDTH_READ.md and BODY_FROM_HEM_READ.md (F1 to
 F4), band_seeds/SLEEVE_BAND_SEEDS_READ.md (B1: six seeds 3.2 to 5.8 against 2.3).
+
+### Mended at 01:57 MT: the two draws' logs do hold the four lines
+
+The section above says the same file's logs on the eighth way's two draws hold no such lines. I had looked in the runs' joined
+logs (t8_a.log, t8_a2.log); the file's own logs (t8_a/sleeve-folds.log, t8_a2/sleeve-folds.log) hold all four lines. MEASURED on
+b1068186 and on 6d2c341f: rough left 0 (-0.58 to +0.39 mm), rough right 0 (-0.52 to +0.48), film left 0 (-1.03 to +1.05), film
+right 0 and 1 shorter (-1.11 to +1.03): the standing tree's four lines to the digit. The file reads the four built hand files,
+which neither draw rebuilds. So (RF7)'s second half, the fold rows no lower, reads 0, 0, 0, 0 against 0, 0, 0, 0 on both draws:
+no lower, and the file fails on both as it fails on the standing tree.
