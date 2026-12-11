@@ -11,7 +11,7 @@ import type { Vec3 } from "../../../core/world";
 import { registerHandSteps, type HandMove, type HandSteps, type StepsGiver } from "../../table/handsteps";
 import type { BuiltSal } from "./man";
 import { HOME_PERFORMANCE, playedFor } from "./played";
-import { KEYS_TICKS, keysHoldAt } from "./keys";
+import { KEYS_TICKS, keysHoldAt, keysStepTick } from "./keys";
 import recordData from "./record.seated.film.json";
 
 type HandSide = "L" | "R";
@@ -190,7 +190,8 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
     if (move.kind === "keys") {
       const touch = Math.max(move.first, move.actionSince + KEYS_TICKS.touch);
       const letGo = Math.max(touch, move.actionSince + KEYS_TICKS.letGo);
-      return { touch, letGo, holdAt: (tick: number) => keysHoldAt(move.from, move.to, move.from, tick - move.actionSince) };
+      // B6013 (3), scratch: the hold's place is that of his body's last whole step, as the drawer has it (./man.ts).
+      return { touch, letGo, holdAt: (tick: number) => keysHoldAt(move.from, move.to, move.from, keysStepTick(tick, move.actionSince, k) - move.actionSince) };
     }
 
     // Resolve the clip that Sal's body actually plays for `move.action` / `move.variant`.

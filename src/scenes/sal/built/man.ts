@@ -24,7 +24,7 @@ import cigarSteps from "./cigar.json";
 import glassSteps from "./glass.json";
 import puffSteps from "./puff.json";
 import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, type CigarStepsRow, type Now } from "./played";
-import { keysHandOver, keysMoveOf, keysPlanAt } from "./keys";
+import { keysHandOver, keysMoveOf, keysPlanAt, keysStepTick } from "./keys";
 import { makeServeRig, MAX_LEAN_RAD, serveLeanAt, type ServePlan } from "./serve";
 import { makeTakeOffTracker, takeOffTrunkYawRad, type ShopTakeOff } from "./takeoff";
 import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear, type RightWatch } from "./sip";
@@ -1985,10 +1985,13 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       }
       if (isTakeOffPlan && servePlan) takeYaw = takeOffTrunkYawRad(Math.min(leanRad, MAX_LEAN_RAD), servePlan.side);
       if (!servePlan) {
-        const keysMove = keysMoveOf(worldThings, s, safeTick);
+        // B6013 (3), scratch: the keys' way is read at his body's last whole step, so his hold is placed and his
+        // arm and lean steered on whole-step ticks alone (B2864).
+        const keysTick = keysStepTick(safeTick, s.actionSince, k);
+        const keysMove = keysMoveOf(worldThings, s, keysTick);
         if (keysMove) {
           body.holds.R.getWorldPosition(restHoldV);
-          const keysPlan = keysPlanAt(keysMove, safeTick, serveRig.measureRestShoulders(), [restHoldV.x, restHoldV.y, restHoldV.z], serveRig.palmReachM);
+          const keysPlan = keysPlanAt(keysMove, keysTick, serveRig.measureRestShoulders(), [restHoldV.x, restHoldV.y, restHoldV.z], serveRig.palmReachM);
           if (keysPlan) {
             servePlan = keysPlan;
             isKeysPlan = true;

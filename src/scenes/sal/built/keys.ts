@@ -6,9 +6,15 @@
 // would have gone with no hand at them. This is the part: a closed form of the move and the tick, as the
 // take-off is (./takeoff.ts). Nothing is kept from one drawing to the next.
 //
-//   age 0..29   the right hold goes from where it rests to over the keys (the touch at age 29);
-//   age 29..58  it carries them to over their landing place (the let go at age 58);
-//   age 58..84  it goes home (the action ends at age 72; the hand is at rest 12 ticks after).
+//   age 0..28   the right hold goes from where it rests to over the keys (the touch at age 28);
+//   age 28..56  it carries them to over their landing place (the let go at age 56);
+//   age 56..84  it goes home (the action ends at age 72; the hand is at rest 12 ticks after).
+//
+// ON WHOLE STEPS ALONE (the lead's B6013 (3), Dec 10, 2026; a SCRATCH build, not named): the whole-step rule
+// (B2864) stands for this move as for every other of his. The drawer (./man.ts) and the table's giver
+// (./handsteps.ts) read the way at his body's LAST WHOLE STEP (`keysStepTick`), so his hold is placed and his arm
+// steered on whole-step ticks alone, and the touch and the let go stand on whole steps of the action (28 and 56,
+// each within a tick or two of the puppet's marks at 0.4 and 0.8 of its 72).
 //
 // The same way is given to the table (./handsteps.ts, kind "keys") and to the drawer (./man.ts, a ServePlan
 // for the right arm), so the keys ride where the hand is drawn.
@@ -18,8 +24,16 @@ import type { ServePlan, ServeSide } from "./serve";
 
 /** The puppet's action this part is for. */
 export const KEYS_ACTION = "take the keys";
-/** The part's ticks from the action's first (60 a second): 0.4 and 0.8 of its 72, and 12 ticks home after it. */
-export const KEYS_TICKS = { touch: 29, letGo: 58, end: 72, rest: 84 } as const;
+/** The part's ticks from the action's first (60 a second): the whole steps next under 0.4 and 0.8 of its 72, and 12 ticks home after it. */
+export const KEYS_TICKS = { touch: 28, letGo: 56, end: 72, rest: 84 } as const;
+/**
+ * B6013 (3): the tick of his body's last whole step at `tick`, the steps counted from `actionSince` with `k` ticks
+ * to a step (src/scenes/men/lookhold.ts `sinceBodyStep`, the same sum). The part's way is read at this tick.
+ */
+export const keysStepTick = (tick: number, actionSince: number, k: number): number => {
+  if (!Number.isFinite(tick) || !Number.isFinite(actionSince) || !(k > 1)) return tick;
+  return tick - ((((tick - actionSince) % k) + k) % k);
+};
 /** How far over the keys' own place the hold stands at the touch and at the let go, metres (under the table's 30 mm). */
 export const KEYS_HOLD_OVER_M = 0.008;
 /** How far the hold rises over the straight way at the middle of the carry, and of the ways in and home, metres. */
