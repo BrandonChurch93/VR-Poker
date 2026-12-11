@@ -3808,6 +3808,152 @@ Against that wording, what is known today:
 - One thing the wording does not cover and I name: the plan is given the hold as posed (collars as posed) and the shoulders as measured
   (collars at rest), on the trial as on today's join; whether that pair should be of one state is not mine to rule and was not read.
 
+## 53. B6474 (2) to (5): B2 AS REWORDED, READ ON EVERY TICK; THE FIRST TICK'S STEP BY PARTS ON NIGHTS 14, 27, 11, 16; THE SMALLEST CHANGE, ON PAPER (written Dec 11, 2026, 1:58 PM MT)
+
+Read only, by print, on scratch: the trial d13ae142 with keysend.ts of 7ed25e2f laid in the working tree, rough; no src line changed; turns no
+row; names nothing. Words and forecast pushed first (cf4dacd8). The trial stays the open trial by name, not closed, not offered, not laid. No
+bar moves. No look is claimed anywhere below. Prints: kit/notes/sal2/prints/b6474/.
+
+### 53.0 Misses, first
+
+1. Forecast 4 said the chest alone carries under 2 mm on nights 11 and 16: it carries 3.4 and 2.7 mm (the chest turns 0.25 and 0.28 degrees
+   there with the shoulders' yaw at 0.00: the pose's and the lifts' own).
+2. Forecast said one run a night: night 14 was run twice. The first pass's column "from the top down to it" was wrong by a slip of mine in
+   the scratch test (it laid one joint's turn on every joint above it); the test was mended and the four nights run; the first pass's print
+   is kept beside (f.seed14.pass1.txt) and none of its figures is used.
+3. Forecast 5 named "a look begun earlier is still turning" and did not name what lays four ticks' turn on one tick: the faces' step grid
+   (53.3). Sections 51 and 52 wrote "from the input tick" and left it UNKNOWN; it is named here.
+4. Every other line of the forecast held (53.5).
+
+### 53.1 B2 as reworded by the lead (B6474 (2)), read on every tick of the keys' part: MEASURED
+
+Command, once a night: `PL_FORM=trial PL_SEED=<n> PL_TIER=rough npx vitest run tests/zz.b6474.f.test.ts --project unit` (runner b6474.f.sh).
+
+| night | ticks of the part drawn | with the measure called (man.ts:2001) | hold after the put-back from its place before the call, at the most | ticks over 0.1 mm | what stands between the move and the put-back's end (stacks' top lines) |
+|---|---|---|---|---|---|
+| 14 | 28 | 28 | 0.000 mm | 0 | serve.ts:1253, 1254, 1256; man.ts:2005 |
+| 27 | 28 | 28 | 0.000 mm | 0 | the same four |
+| 11 | 28 | 28 | 0.000 mm | 0 | the same four |
+| 16 | 28 | 28 | 0.000 mm | 0 | the same four |
+
+By file (section 52.3) and now by print: no reader of the hold stands between the move and the put-back. Named, as the lead asked: the two
+lines serve.ts:1254 and 1256 read the two UPPER ARMS' places while the collars stand at rest; they are the measure's own answer and read no
+hold. Before the part (keys_lost to the tick before, 42 or 43 ticks a night) the measure is called from man.ts:2001 on 0 ticks.
+Standing: against B2 as PUSHED for this trial, NOT MET by its letter, unchanged. Against the words for the next pass: met by print on these
+four nights, with the two reads named for the lead's ruling; nights 3, 7, 12, 13, 21, 26, 28, 29 by these words: UNKNOWN.
+
+### 53.2 The first tick's step by joints (the chain from the top to the right hold, 13 joints; the chain's hold equals the drawn hold to 0.000 mm): MEASURED
+
+"Alone": the tick before with that one joint as on the first tick; "without": the first tick with that one joint as on the tick before.
+
+| | night 14 | night 27 | night 11 | night 16 |
+|---|---|---|---|---|
+| the step, mm | 32.3 | 32.8 | 6.8 | 9.0 |
+| chest: turn, deg / alone, mm / step without it, mm | 2.14 / 26.6 / 7.7 | 2.29 / 26.6 / 6.4 | 0.25 / 3.4 / 8.3 | 0.28 / 2.7 / 6.8 |
+| shoulder_R (the collar) | 0.71 / 8.1 / 24.3 | 0.58 / 6.1 / 26.8 | 0.71 / 8.0 / 4.2 | 0.58 / 5.8 / 5.4 |
+| upper_arm_R | 1.32 / 6.4 / 34.0 | 1.22 / 1.8 / 33.4 | 1.37 / 7.3 / 9.0 | 1.05 / 6.7 / 7.6 |
+| forearm_R | 0.73 / 2.8 / 33.4 | 0.75 / 3.0 / 33.5 | 0.74 / 2.9 / 8.1 | 1.38 / 6.3 / 13.4 |
+| hand_R | 0.69 / 0.3 / 32.0 | 0.67 / 0.3 / 32.6 | 0.69 / 0.3 / 6.6 | 0.75 / 0.4 / 9.0 |
+| spine_1, spine_2 alone, mm | 0.0, 0.2 | 0.3, 0.9 | 0.0, 0.2 | 0.3, 0.9 |
+| from the top down to the chest, mm | 26.6 | 27.8 | 3.6 | 3.6 |
+| the alone parts summed as lengths, mm | 44.5 | 39.1 | 22.2 | 23.2 |
+
+Root, hips and the three above them: turn 0.00 degrees, carry 0.0 mm on all four nights. The arm's four joints carry 2 to 8 mm each on all
+four nights alike; what sets nights 14 and 27 apart is the chest alone: 26.6 mm against 3.4 and 2.7 mm.
+
+### 53.3 The inputs: MEASURED
+
+By stages of the one drawing (first tick against the tick before):
+
+| | night 14 | night 27 | night 11 | night 16 |
+|---|---|---|---|---|
+| hold before the yaw on top (man.ts:2355), step, mm | 6.7 | 8.5 | 6.9 | 9.4 |
+| the yaw on top's change, mm | 26.6 | 25.1 | 0.0 | 0.0 |
+| after it to the drawing's end, change, mm | 0.8 | 0.7 | 0.4 | 0.7 |
+| shoulders' yaw of `faceAt`, tick before to first tick, deg | 6.83 to 4.70 | 2.36 to 0.21 | 0.00 to 0.00 | 0.00 to 0.00 |
+| his look on both ticks | "pot", since 29,432 | "pot", since 29,660 | "pot", since 39,784 | "pot", since 133,856 |
+| the look's from-point of the shoulders | 0.8555, 1.2965, -0.0018 | the same | -0.0002, 0.7553, -0.1240 | -0.0001, 0.7604, -0.0690 |
+| `faceAt` asked unstepped (stepped false), tick before to first tick, deg | 5.31 to 4.70 (-0.60) | 0.73 to 0.21 (-0.53) | 0.00 to 0.00 | 0.00 to 0.00 |
+
+What carries the chest's 26.6 mm, by file and by print:
+- `yawOnTop(chest, face.shoulders.yaw + takeYaw)` (man.ts:2355) lays the look's shoulders' yaw on the chest; `faceAt` (src/faces/face.ts 87
+  to 93) is asked stepped, and stepped it reads the look at `step * per`, the faces' step grid (`tickHz / faceStepHz` ticks a step). By
+  print the yaw changes on every fourth tick alone (ages -8, -4, 0, 4, 8, 12, 16) and by 0.00 degrees on the ticks between, on both nights.
+- The keys' first tick is a grid tick on all four nights (29,472; 29,700; 39,824; 133,896: each a whole multiple of 4). So the grid's step
+  of the look falls on it: four ticks' turn of the shoulders (-2.13, -2.15 degrees) laid on one tick; asked unstepped the same turn is -0.60
+  and -0.53 degrees a tick.
+- The look is the look at the pot begun 40 ticks before (53.4), from a point 0.86 m to his side and 1.30 m up; its shoulders are still on
+  their way on the first tick. On nights 11 and 16 the same look began from a point by the pot itself, the shoulders' yaw is 0.00 on every
+  tick printed, and the chest carries 3.4 and 2.7 mm.
+- The same input steps the hold before the keys' part too: on nights 14 and 27 the yaw's change carries 10.7 and 19.0 mm (14), 15.3 and 20.8
+  mm (27) at ages -8 and -4, and the hold as drawn steps 11.9 and 14.7 mm, 12.7 and 15.3 mm there; on the first tick the yaw's 26.6 / 25.1 mm
+  and the arm's 6.7 / 8.5 mm point nearly one way (32.3 / 32.8 mm drawn).
+- Past the first tick (not asked, printed beside): the yaw on top's change carries 2.0, 21.4, 45.4, 33.1 mm at ages 4, 8, 12, 16 on night 14
+  and 0.4, 25.8, 28.6, 0.0 mm on night 27, under the reach's own moves (53.8 to 221.0 mm after it). Why the yaw rises again at age 8 (+2.35,
+  +2.45 degrees): UNKNOWN (the seat's input moves with his body there; not read by parts).
+
+### 53.4 (4) Does a look start on the keys' first tick on nights 14 and 27? NO: MEASURED
+
+On both nights his slice reads lookAt "pot" on the tick before and on the first tick, with the same lookSince (29,432 on night 14; 29,660 on
+night 27: 40 ticks before the first tick), the same lookPoint and the same from-points. Only lookUntil differs (29,472 to 29,500; 29,700 to
+29,728): the look that was to end on the first tick is held to the part's end; it is not begun again. So the first tick's step on my nights
+is a grid step of a look already under way, not a look's start.
+Beside the table's second builder's print (STATED, his commit 20867cd1, b6471.2.lookstep.print.txt, seed 2, ab14c7dc): Sal's left hold as
+drawn steps 10.67 mm at his cut - 8, 13.26 mm at cut - 4 and 0.00 mm on the ticks between, while Sal looks at the pot since 31,012; on his
+cut (31,056) a look at Donnie starts. His ticks 31,048, 31,052 and 31,056 are whole multiples of 4 as mine are. That his 26.53 mm is the
+same grid step with a new look's first step on top: UNKNOWN to me, not run by me.
+
+### 53.5 The forecast (cf4dacd8) against the print
+
+| # | said | read | |
+|---|---|---|---|
+| 1 | B2 as worded: 28 of 28, within 0.001 mm, between only serve.ts:1253, 1254, 1256, man.ts:2005 | so on four nights | held |
+| 2 | nights 14, 27: before the yaw 5 to 12; the yaw's change 24 to 28; after under 2 mm | 6.7, 8.5; 26.6, 25.1; 0.8, 0.7 | held |
+| 3 | chest 2.0 to 2.3 deg and 24 to 28 mm alone; others under 10 mm; arm joints under 1.5 deg | 2.14, 2.29; 26.6, 26.6; most 8.1; most 1.32 | held |
+| 4 | nights 11, 16: yaw within 0.1 of 0; chest under 2 mm; the whole step before the yaw | 0.00; 3.4, 2.7; 6.9 of 6.8, 9.4 of 9.0 | chest MISSED |
+| 5 | no look starts; lookSince the same, 20 to 60 ticks before | the same, 40 | held |
+| 6 | asked again within 0.01 deg; nights 11, 16 each input under 0.1 | 0.00 apart; 0.00 | held |
+| 7 | 15 to 45 s (14, 27, 11), 40 to 120 s (16); starts at 1,500 or more; lows 1,555 or more | 22, 18, 24, 52 s; 1,575 at each start; low 1,561 each | held |
+
+### 53.6 The smallest change I would word for it: ON PAPER ONLY, nothing built, nothing named, no file of another's touched
+
+FOUND, NOT MENDED. The line is man.ts:2355 (Sal's file, not mine but for the collars' lines); the grid is src/faces (not mine).
+- WAY A (one input of one line): on the ticks of "take the keys" the yaw laid on the chest at man.ts:2355 is the look's shoulders' yaw at
+  the tick itself (the same `faceAt` asked with stepped false, for the chest's yaw alone), not at the grid's tick; head, eyes and all of
+  src/faces as they are. RECKONED from the print: the chest's part of the first tick falls from 26.6 to about 7.5 mm on night 14
+  (26.6 x 0.60 / 2.13) and to about 6.6 mm on night 27 (26.6 x 0.53 / 2.15), and the first tick's step to at most 15.2 and 13.0 mm (lengths
+  summed with the 7.7 and 6.4 mm left without the chest). UNKNOWN until built. Its cost, named: on those ticks the chest, and with it both
+  arms and the head, then turns on every tick where today it turns on every fourth; tests/scene.sal.body-wholestep reads the holds on
+  off-step ticks (by its own header, on seed 2), and whether a row of it or of another turns: UNKNOWN. And the switch from the grid's yaw
+  to the tick's yaw on the first tick is itself a step unless the tick before is asked the same way: on night 14 the tick before reads
+  6.83 on the grid and 5.31 at its tick, so the first tick's turn from 6.83 to 4.70 stays -2.13 degrees unless the three ticks before the
+  part are asked at their ticks too. A part's start is not known three ticks ahead by the drawing; so WAY A alone does NOT take the step
+  from the first tick, it only stops the steps after it. Written so, not hidden.
+- WAY B (the same line): on the keys' first tick the yaw on top is kept as on the tick before, and from then to the part's end goes to the
+  look's yaw at the tick by the tick's own turn (no more than the unstepped turn a tick, 0.60 and 0.53 degrees here). RECKONED: the chest's
+  part of the first tick about 0 mm of yaw, the step 7.7 and 6.4 mm on nights 14 and 27; it needs one kept number (the yaw of the tick
+  before) in the man's own state, which a drawing made alone does not hold: a frame drawn alone would then differ from the frame in a run.
+  That is against the faces' rule as written in live.ts ("a frame drawn alone equals the frame in a run") unless the kept yaw is written
+  into his slice by the engine: not mine, and more than one line. UNKNOWN until built.
+- Neither way is smaller than one line of another's file plus a rule's question; I word WAY B as the one that answers B1 on the first tick,
+  WAY A as the one line. Which, if either: the lead's.
+- A fact beside, no bar moved and none asked: the keys' first tick is a whole step of the puppet's grid on all four nights, and the 60 mm
+  whole-step rule that stands reads 32.3 and 32.8 mm there; B1's bar of 30 mm is the trial's own and stays as pushed, NOT MET on 14 and 27.
+
+### 53.7 (5) ab14c7dc and seed 2 past tick 21,484, by file (`git grep` and `git show` on ff16c96a; nothing run)
+
+The rows I wrote for the keys' part read nights 3, 7, 11, 12 and the short nights by probe (STATED from my own earlier read; seed 2 is not
+among them). Of the 106 files named tests/scene.sal.* and tests/world.sal.* that I run before naming a commit, others' files among them DO
+read seed 2 past 21,484: tests/scene.sal.idle-start.test.ts (NIGHT_SEEDS [2, 1987, 3]; line 102 pins "seed 2 tick 22700" and later ticks)
+and tests/scene.sal.body-wholestep.test.ts (seed 2 to the night's end; its header names seed 2 tick 28,701), and by their seeds' lists
+scene.sal.b707-sip-look, headsum-once (40,000 ticks) and b720-hand-rule (35,000); these three by the numbers in the files, not read line by line. Whether any of them turns on ab14c7dc: UNKNOWN, not run;
+ab14c7dc is not on my line.
+
+### 53.8 Disk and runs: MEASURED
+
+Root 1,575 MB before and after every run; each run's low 1,561 MB; five runs of one process (night 14 twice), 23, 22, 18, 24 and 52 s, each
+exit 0; logs and prints under /dev/shm; nothing new on root but commits. Tree at rest on agent/sal2-wrist-trial ff16c96a, status 0.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -3997,3 +4143,11 @@ between the measure's move and the put-back's end but the measure's own two read
 UNKNOWN BY NAME, added Dec 11 (sections 51, 52): what inside `lookAtTick` turns with the tick; the yaw's step on nights 11 and 16; whether row
 (i)'s green on the trial holds only by the edge's line and by how many mm; the collars' turns after the put-back by print; nights 3, 7, 12,
 26, 28, 29 on the trial; the film files and every browser file on the trial.
+
+ADDED Dec 11 (section 53, B6474 (2) to (5)): B2 as reworded read on every tick of the keys' part on nights 14, 27, 11, 16 on d13ae142: 28 of
+28 ticks, the hold after the put-back 0.000 mm from its place before the call, between the move and the put-back's end only serve.ts:1253,
+1254, 1256 (the two reads of the upper arms, named) and man.ts:2005. The first tick's 32.3 and 32.8 mm by joints: the chest alone 26.6 and
+26.6 mm (2.14, 2.29 degrees), the arm's four joints 0.3 to 8.1 mm each, as on nights 11 and 16 where the chest carries 3.4 and 2.7 mm. Its
+input: the look's shoulders' yaw laid on the chest at man.ts:2355, read on the faces' step grid of 4 ticks; the keys' first tick is a grid
+tick, so four ticks' turn (-2.13, -2.15 degrees; -0.60 and -0.53 a tick unstepped) falls on it. No look starts on the first tick on nights 14
+and 27 (lookSince 29,432 and 29,660 on both ticks, 40 ticks before). Found, not mended; WAY A and WAY B on paper only. Trial open by name.
