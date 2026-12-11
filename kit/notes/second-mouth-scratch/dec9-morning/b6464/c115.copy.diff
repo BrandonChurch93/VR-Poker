@@ -1,0 +1,30 @@
+397a398
+>         let lamps0c115: Uint8ClampedArray | null = null; let head15 = "not taken"; // SCRATCH c115
+401c402,419
+<           lamps = await pixels(api.still("eyes"));
+---
+>           lamps0c115 = await pixels(api.still("eyes")); // SCRATCH c115: the first still, at the key's own turn
+>           { // SCRATCH c115: his upper teeth's stored normals turned in memory, the still taken, the normals put back, the first still taken again
+>             const t15 = -(40.0 - 34.5) * Math.PI / 180, c15 = Math.cos(t15), s15 = Math.sin(t15);
+>             const keep15: [any, any][] = []; const seen15 = new Set<any>(); let pts15 = 0; const names15: string[] = [];
+>             mount.traverse((o: any) => {
+>               if (!o.isMesh) return; const up15 = o.name === "teeth_upper" || o.parent?.name === "teeth_upper"; const na: any = up15 ? o.geometry?.attributes?.normal : null;
+>               if (!na || seen15.has(na)) return; seen15.add(na); names15.push(`${o.name} ${na.count} ${na.array?.constructor?.name}${na.isInterleavedBufferAttribute ? " interleaved" : ""}${na.normalized ? " normalized" : ""}`);
+>               keep15.push([na, na.array.slice()]);
+>               for (let i = 0; i < na.count; i++) { const y = na.getY(i), z = na.getZ(i); na.setY(i, y * c15 + z * s15); na.setZ(i, -y * s15 + z * c15); pts15++; }
+>               na.needsUpdate = true;
+>             });
+>             try { lamps = await pixels(api.still("eyes")); } finally { for (const [na, was] of keep15) { na.array.set(was); na.needsUpdate = true; } }
+>             const back15 = await pixels(api.still("eyes"));
+>             let nb15 = 0, mb15 = 0, pxIn15 = 0, pxOut15 = 0, mt15 = 0;
+>             for (let i = 0; i < back15.length; i++) { const d = Math.abs(back15[i]! - lamps0c115[i]!); if (d) { nb15++; if (d > mb15) mb15 = d; } }
+>             for (let y = 0; y < 900; y++) for (let x = 0; x < 1600; x++) { const i = (y * 1600 + x) * 4; const d = Math.max(Math.abs(lamps[i]! - lamps0c115[i]!), Math.abs(lamps[i + 1]! - lamps0c115[i + 1]!), Math.abs(lamps[i + 2]! - lamps0c115[i + 2]!)); if (d) { if (d > mt15) mt15 = d; if (x >= a.box.x0 && x < a.box.x1 && y >= a.box.y0 && y < a.box.y1) pxIn15++; else pxOut15++; } }
+>             head15 = `the key's turn ${40.0}, the draw's turn ${34.5}; normals turned on ${keep15.length} draws, ${pts15} points (${names15.join("; ")}); the first still taken again after the normals were put back: ${nb15} channel values of ${back15.length} differ from the first, the most by ${mb15}; the turned still against the first: ${pxIn15} px differ inside the row's box and ${pxOut15} outside it, the most by ${mt15} in a channel`;
+>           }
+852a871,872
+>                 let part15: string[] = []; // SCRATCH c115
+>                 lipTriScratch.push(`c115 head line: ${head15}; each px: box x,picture y:R,G,B in the first still (the key's own turn),R,G,B in the still with the normals turned (the still the rows read)`); // SCRATCH c115
+858a879
+>                     if (lamps0c115) { const i15 = (y * WW + c.x) * 4; part15.push(`${c.x - x0},${y}:${lamps0c115[i15]},${lamps0c115[i15 + 1]},${lamps0c115[i15 + 2]},${lamps[i15]},${lamps[i15 + 1]},${lamps[i15 + 2]}`); } // SCRATCH c115
+874a896
+>                   if ((k + 1) % 12 === 0 || k === cols.length - 1) { lipTriScratch.push(`c115 px: ${part15.join(" ")}`); part15 = []; } // SCRATCH c115
