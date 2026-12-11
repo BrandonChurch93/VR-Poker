@@ -1,0 +1,33 @@
+w13, words and forecast before the make. The second mouth's builder, Dec 11, 2026. By B6089 (3): ONE trial on scratch, named, offered and placed to no one.
+THE ONE THING CHANGED, named: pipeline/mouth/fit/donnie.json, upperRowWideIn.film.mouthSmileLeft 1.19 -> 1.07 (his left; the picture's right). mouthSmileRight stays 1.19.
+  Nothing else: the tool is the standing tool of bcbbbe7c (fit 6f35b0bf -> 557cc44c, one line differs: diff, line 321). The head's file is not touched: in ecafd11e, read.
+MY SLIP, said first: the table's offer b) and Mail 394 said "forecast: row 13 met". That is not what my own print says. row13k.out (b6011, Dec 10), his left 1.07 with his right
+  1.19: the dark 0.076 met and 0.134 met, the row 124 px of 157: 0.790 MISSED (the bar is 0.735 within 0.04). Row 13 reckons met at all three only with his right at 1.15 or under
+  as well, which is a second number. B6089 (3) rules his left 1.19 to 1.07; the reckoner shows no step between 1.19 and 1.07 that meets row 13 (none with his left over 1.07 meets
+  the right end), so by the ruling's own words I make 1.07, his left alone. So the forecast for row 13 is RED, on its width.
+THE RECKONER, as it stands: t2_row13k.py's check FAILED on one count of six (13.8 px against the page's 14.6), so each number below is a reckoning and not a measure.
+ONE MAKE: bash /tmp/l11/l11_make.sh w13 /tmp/l89/tool film /tmp/l38/in.film.glb 708fd212 (the control by the same road gave the base 1b847a62: ctlB.film.log).
+ONE DRAW: the film page (tests/world.donnie.mouthpage -t film) on bcbbbe7c with the trial laid by DONNIE_MOUTHPAGE_FILM, under cap.sh's 1,200 s; it reads all 16 film rows,
+  12 and 13 among them. Not a far draw: rows 12 and 13 are the page's. The same draw on wt1 took 619 s (STATED by wt1_chain.prog). One process at a time.
+THE WATCHER: reads free disk each second through the make and the draw and keeps the lowest with its clock (w13.lowest); under 3,000 MB it stops both at once (w13.floor).
+DISK FORECAST: at least 3,300 MB at the lowest (3,398 now; the wt1 page draw's prog read 3,145 before and 3,143 after; a film make leaves 7.7 MB). The peak inside: UNKNOWN till read.
+FORECAST, the 16 film rows of the page, the base's reading (kept log /tmp/s95/page_read.film.log, 8 failed | 8 passed) then the trial's:
+  1 dark over the tooth tops: base 33 px, RED. Trial RED, 33 px or fewer (the dark is the head's skin; fewer columns at the picture's right).
+  2 slits, no bar: green. Trial green.
+  3 the ends' light 0.827 and 0.701 (bars 0.84 and 0.72): green. Trial: I do not know. The right end holds by 0.019 and it moves in toward the light. My guess: the right end RED.
+  4 level run 13 px (bar 14): green. Trial green, 13 (the run lies on his right side, which is not moved).
+  5 the ends' height 0.756 and 0.805 (bars 0.61 and 0.76): RED at both. Trial RED at the left; the right reckons 0.752, at the bar's edge: called neither way.
+  6 the fall into the corners 0.736 and 0.614 (bars 0.78 and 0.75): green. Trial green: a guess, no reckoning.
+  7 teeth over the lip's top band 1.058 against 0.986 within 0.05: RED. Trial RED (the row loses its darkest end columns, so its mean rises).
+  8 the lip's fall 1.064 against 1.18: RED. Trial RED, the same number (the head's and the lamps').
+  9 the outermost 8 in 100, 0.712 and 0.805 (the copy 0.39 and 0.64 within 0.06): RED at both. Trial RED at the left; the right reckons 0.710 against 0.70: at the edge, called neither way.
+ 10 low points 6 (bar 6 to 8): green. Trial: a guess, green at 6; it stands at the bar's lower edge and his left tips grow narrower by a tenth.
+ 11 steps of 3 px 0, low points of 4 columns or fewer 0: green. Trial: a guess, green.
+ 12 the end tenths as lit 0.673 (left, red) and 0.668 (right, holds; floor 0.637): RED. Trial RED, and THE RIGHT END TURNS RED: reckoned 0.604 (the outline's tenth falls 0.064).
+ 13 the dark at the corners 0.076 and 0.096, the row 0.828: RED. Trial RED: the left 0.076 met, the right 0.134 met (21 px of 157), the row 0.790 (124 px) MISSED.
+ 14 the outline's px outside his head 0: green. Trial green: a guess.
+ 15 the hold's pits 38 (picture's right) and 27 (left): RED. Trial RED: 27 at the left; at the right 38 or more (a narrower row bares more of the piece): a guess.
+ 16 the hold's line over the tooth tops: green. Trial green: a guess.
+  THE SUM forecast: 8 failed | 8 passed if my guess on row 3 misses, 9 failed | 7 passed if it holds. One green reading forecast to turn red by reckoning (row 12's right end),
+  one by guess (row 3's right end).
+AFTER: every row the draw reads, by name, red first, each beside this forecast, the misses named. Nothing of the trial is carried, placed, named or offered.
