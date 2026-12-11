@@ -185,3 +185,20 @@ The bars of b5 read at 3 mm alone and do not count it.
 STATED, my answer to the lead: it is a cost a bar should hold; no bar is worded or moved by me. What a reader would be shown:
 the rough's brows from the seat at 26.3 and 13.3, standing beside a built file, a copy of F3 at the left; that needs the ONE
 scratch build, which I do not ask for on this rule. NOT offered. Nothing is built.
+
+## The line that holds the cost, WORDED ON PAPER before any further count (B6162 (4); 4:22 AM MT, Dec 11)
+Asked for by the lead. It is his to make a bar; until he does it is called "the line over 1 mm" here. No bar of b5 is moved
+or reworded by it. It is grounded on what the STANDING rough 0ede6f9a reads and on nothing a trial reads.
+
+THE LINE OVER 1 MM. From the seat, at rest, at 26.3 and at 13.3 (the two seat records the sent reader reads), in each brow's
+px (his left; his right): the px where our surface and his file stand over 1 mm apart along the camera's axis EITHER WAY (the
+px where his is nearer by over 1 mm plus the px where ours is nearer by over 1 mm) are not more than the standing rough reads:
+- at 26.3: 1,750 and 1,219 (standing: his nearer 1,589 and 1,068; ours nearer 161 and 151);
+- at 13.3: 6,789 and 4,771 (standing: his nearer 6,150 and 4,162; ours nearer 639 and 609).
+The same number meets it; one px more does not. Four cells; each is read alone; a rule meets the line when it meets all four.
+(The sums are of the sent reader's numbers for "standing", by `brow_counts_over_1_mm_either_way_by_sums.py`.)
+
+STATED plainly, so that no one reads more into the order than is there: these words are written AFTER jobs 1231 and 1232
+were counted and after I had summed them; I have seen what the shares read against these four numbers. The four numbers
+themselves are the standing file's and were not chosen from any trial's read. What comes next (B6162 (5)): a committed reader
+lays each share counted beside bar 3, bar 4, bar 6 and this line, MET or NOT MET, each with its number; I name no further share.
