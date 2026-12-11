@@ -1,0 +1,49 @@
+part_fall_words.txt -- the words and the bars of the draw part_fall (the lead's B6024 (3)), written before its tool exists and before any
+of its stills is drawn. By /root/vince_head_second. IT IS A PRINT: no bar of any row is moved, nothing is placed, nothing is named, no row
+is called met by it.
+
+WHERE: the export of the joiner's tip at /tmp/vh/tip (no .git; outside every branch), the tree the kept lit stills were drawn on. My clone's
+src/world/lights.ts holds none of the terms (0 lines with hfDownCap, downCap or mouthBox), so the trial cannot be made there; the clone is not
+changed and nothing is committed to a named branch. The export's src/world/lights.ts is changed ONLY for the length of one draw and put back
+after it from a copy kept in /dev/shm/vh; no other file of the export is changed.
+
+WHAT IS DRAWN: Vince at rest, the placed pair at 85a2bb58 (the clone's two head files given to the page, as for the kept stills), by
+join_rest_draw.sh as it stands (close view and seat view in one draw, one tier a draw, 1280 x 720), four ways, rough and film: 8 draws, one
+at a time, nothing beside a draw.
+  asis: the export's lights.ts as it stands.
+  cap0: line 151 "    downCap: 0.42," written as "    downCap: 0," and nothing else.
+  boxz: line 155 "    mouthBox: [0.0, -0.102, 0.010, 0.036, 0.012, 0.018]," written as "    mouthBox: [0.0, -0.102, 0.059, 0.036, 0.012, 0.018],"
+        and nothing else (the box serves the grade's keep and the fill's hfMouthOut alike, line 1344; both move with it).
+  both: the two lines together.
+Stills to /tmp/vh/joinrest/V_<way>_<tier>; the pose file restb.<tier>.json is copied there from L_C_<tier> (the pose is not the light's).
+
+WHAT IS READ ON EACH WAY (reads after the draws, each python under the cap, one at a time):
+(a) the light's share by row, k / k_s, by band_dark_read.py as it stands, close and seat, both tiers, run from copies of its four files in
+    /tmp/vh/u2/<way> in which ONLY the paths are replaced (L_C_ -> V_<way>_, /tmp/vh/u1/ -> /tmp/vh/u2/<way>/ for the four files); the tool
+    says the count of replacements. SAID BEFORE: band_dark takes each px back through the grade as whole; on the ways boxz and both the grade
+    is kept off inside the box, so there k holds the grade's absence as well as the light's change, and I say that beside each such number.
+(b) line 11 by /tmp/vh/ulrow/upper_lip_red_row.py and line 12 by /tmp/vh/lipline/lips_line_rest.py, as they stand, on the way's two seat
+    stills (film, rough); their printed numbers U1 to U4, R1, R2 and their exits.
+(c) line 9 (row A: a side of the band over 90 degrees at the laugh) is a count on the head's own triangles; no term of the light enters it and
+    the head files are the same in all four ways. It is NOT run four times: its standing numbers are copied with their source, and said so.
+
+BARS OF THE DRAW ITSELF (controls; written before any still):
+V1: each asis draw's two stills differ from the kept L_C stills of the same tier in 0 px. If NOT MET the count is said and stands beside
+    every difference read between ways (a difference under it is not read as the term's).
+V2: after every draw the export's lights.ts has the blob it had before the trial (read by command at the start, not typed), and the clone's
+    status is 0 lines. If NOT MET: stop, mail at once.
+V3: in each changed way the lines of the export's lights.ts that differ from the kept copy at the draw are exactly 1 (cap0, boxz) or 2
+    (both), and they are the lines named above. If NOT MET: that draw is not made.
+V4: root free is read before each draw; under 1,640 MB no draw starts (the stop is 1,600 MB; a draw's folder weighs about 3 MB by the
+    kept ones). Mail at once if it stops me.
+
+WHAT THE PRINT SAYS, written before any number:
+F (how much of the fall each term gives). Close view: f = (k / k_s at row -6) / (k / k_s at row -30), as addendum AH has it for asis
+   (0.488 rough, 0.528 film); the fall is 1 - f. Seat view: g = k / k_s at row -1 (0.724 rough, 0.675 film for asis); the fall is 1 - g.
+   For a way w the part of the fall that the way takes away is (f_w - f_asis) / (1 - f_asis), and (g_w - g_asis) / (1 - g_asis); printed
+   for cap0, boxz and both, each view, each tier. No bar on it.
+M (whether a term moves a line). A term MOVES line 11 or 12 if a printed number of that line on the way differs from asis by more than the
+   line's own step (1 column for a count of columns, 0.5 px for a middle of px, 0.01 for a share, 1 level for a count of levels); it CARRIES
+   the line over its bar if the tool's exit or a bar's side changes. Said for each way, each line, each tier. A line moved is a number in a
+   print, not a row met.
+Then B6024 (5) on paper for each term that moves a line, or B6024 (6) in one line if neither does.
