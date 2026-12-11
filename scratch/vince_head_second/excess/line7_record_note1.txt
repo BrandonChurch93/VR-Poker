@@ -1,0 +1,32 @@
+line7_record_note1.txt -- the forecast of line7_record_words.txt against the read, written 12:42:42 AM MT, Friday December 11, by
+/root/vince_head_second. The print: not_met_table.line7_record.print.txt (90 lines). Every number MEASURED by that print. No fetch, no
+make, no draw, no test; I changed no file; the record is the joiner's and nothing of this is said to him by me.
+
+WHAT WAS READ. The record src/scenes/men/lips.measured.json names for each set its head file's sha256 (its own line 2 says so); Vince's
+rough on its line 5, Vince's film on its line 88. Read in my game tree (a47f466e), in my export (which is of the tip bfa3d3fa, Dec 10
+11:07 AM, not of 0743e0b4), and at the joined tip 0743e0b4 by GitHub's contents record (one file, no fetch).
+                          the record's line 88 (film) names      the tree's own film head file
+ my game tree a47f466e    2eae7bc5...                            sha256 e46e8164..., blob ce2108cb   -> NOT the same
+ my export bfa3d3fa       e46e8164...                            sha256 e46e8164..., blob ce2108cb   -> the same
+ the joined tip 0743e0b4  29570caa... (record blob 35935627)     blob 4bcaaff2, 9,989,532 B          -> the same: blob 4bcaaff2 is the placed
+                                                                                                       film of my clone, sha256 29570caa...
+ The rough: line 5 names cf2fda54... in all three, and the rough head is blob b8de1b3f (sha256 cf2fda54...) in all three and in my clone.
+ holds.measured.json's files list names the same film hash as the record in each of the three.
+ The record at 0743e0b4 against my export's: line 88 alone differs (diff's output 4 lines).
+
+FORECAST AGAINST THE READ.
+ J1 (in the export the record names the export's own film head): HELD.
+ J2 (that hash is not the placed film's; "the joined line carries another film head than agent/head-vince places"): the first half HELD
+    for the export (e46e8164 against 29570caa). The second half is WRONG at the joined tip 0743e0b4: it carries the placed film
+    (blob 4bcaaff2) and its record names it.
+ J3 (in my game tree the record still names 2eae7bc5): HELD.
+ A FAULT OF THE READ ITSELF, said in the print: my first greps (the words vince, sha, hash, blob) did not reach the record's hash lines;
+ the key is "head". Read again and added before the push, with its time.
+
+WHAT THIS SAYS OF LINE 7, and what it does not. The table's red of line 7 was read in my game tree a47f466e, whose record is older than
+the joiner's. By files, the cause the table names (the record names another head than the placed film) is NOT so at the joined tip
+0743e0b4: MEASURED. NOT read: the test row scene.men.holds itself at that tip (no test tonight; I hold no tree of 0743e0b4); whether the
+record's numbers equal a new measure of the placed film (between my export's record, made for film ce2108cb, and the tip's, made for
+4bcaaff2, no number differs but the hash; whether they were measured again and came out the same or the hash alone was set: UNKNOWN);
+whether 0743e0b4 is still the joined line's tip (the lead names it; I read no ref of the joiner's). I reword no row of the table: line 7
+stays NOT MET by name as read in a47f466e until the lead rules or the row is run at the tip.
