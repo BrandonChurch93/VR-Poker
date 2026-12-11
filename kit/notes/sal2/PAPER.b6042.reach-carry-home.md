@@ -1704,6 +1704,88 @@ be red by this form on all four nights, at one whole step. The other form's fore
 Neither form is inside every bar. The END rests NOT MET by name on these readings. E4's skin is missed by both, by its letter,
 because both lower the elbow at ages 56 to 64 where the arm's skin already stands under the felt's top (31.1).
 
+## 33. THE RED OF 31.1 (the arm's skin under the felt's top): WHOSE IT IS BY FILE. From kept prints and files alone (written 6:27 AM MT Dec 11). No run, nothing built
+
+No run was made for this section: every number is from the rule-off prints of 6:12 to 6:13 AM (kit/notes/sal2/prints/b6194/r/
+r.rule0.*), made into tables by `python3 skinred.py`, `python3 guard.py`, `python3 skinroad.py` (kit/notes/sal2/prints/b6194/s/).
+The files are read at 6a6963ec. Nothing is built, no row is written or turned, nothing is named or offered.
+
+### 33.0 MY SLIP, first
+Section 31.1 and my 6:17 AM mail said "at ages 44 to 60". The table there began at age 36. The same prints, read whole, show
+points under the felt's top inside 600 mm on the WAY IN too. MEASURED (the same 5 runs):
+| run, today | ages with points under the felt's top inside 600 mm: age: points (lowest over the rail's top @ mm out) |
+|---|---|
+| rough night 3 | 12: 4 (-40.5 @ 583.0); 44: 26; 48: 53; 52: 60; 56: 78; 60: 51 |
+| rough night 7 | 4: 4 (-26.5 @ 560.0); 8: 4 (-34.1 @ 553.3); 44: 23; 48: 54; 52: 72; 56: 78; 60: 53 |
+| rough night 11 | 44: 12; 48: 42; 52: 51; 56: 70; 60: 51 |
+| rough night 12 | 12: 5 (-33.5 @ 555.4); 44: 26; 48: 54; 52: 60; 56: 78; 60: 50 |
+| film night 7 | 4: 48 (-43.6 @ 590.1); 8: 102 (-39.4 @ 550.5); 16: 10 (-14.3 @ 454.9); 36: 2 (-12.3 @ 425.7); 44: 203; 48: 168; 52: 168; 56: 181; 60: 116 |
+So: ages 44 to 60 on 4 of 4 nights (as said), AND ages 4 to 12 on 3 of 4 rough nights (4 or 5 points) and ages 4, 8, 16, 36 on
+film night 7 (48, 102, 10, 2 points). The way in was left out of my mail; it is said here.
+
+### 33.1 What stands where, TODAY, MEASURED (skinred.md; rough nights 3, 7, 11, 12; mm over the felt's top, mm out from the middle)
+| ages | the hold | the wrist | the elbow's joint | the forearm's line at 600 mm out, over the RAIL'S top | the skin's lowest over the RAIL'S top | points under the felt's top |
+|---|---|---|---|---|---|---|
+| 44 | 41.7 to 48.4 over at 307.2 to 309.8 out | 73.2 to 80.0 over at 368.1 to 371.5 out | -4.6 to 5.0 over at 603.8 to 611.7 out | -14.8 to -3.6 | -58.2 to -43.1 | 12 to 26 |
+| 48 to 60 | 37.9 to 43.4 over at 381.0 to 461.5 out | 64.0 to 72.4 over at 440.9 to 524.6 out | -9.4 to 2.4 over at 679.2 to 764.1 out | 5.3 to 35.8 | -52.0 to -22.0 | 42 to 78 |
+At ages 48 to 60 the skin's lowest stands 48.3 to 58.1 mm under the forearm's line at 600 mm out.
+In words: he draws the keys to a place 450 to 461 mm out on his own side (the hold at the let go, age 56: 449.7 to 450.9 mm out,
+37.9 to 38.8 mm over the felt). His wrist then stands at the felt's edge (511.7 to 524.6 mm out at ages 56, 60; the edge is 517)
+at 64.0 to 69.8 mm over the felt, which is 52.0 to 57.8 mm over the rail's top. His elbow's joint stands OUTSIDE the table at the
+felt's own height (9.6 to 21.4 mm under the rail's top). So the forearm lies across the rail's ring nearly level and low, and its
+sleeve, 48 to 58 mm under the line, stands in the ring's body.
+
+### 33.2 Whose, by file (files read, not changed)
+(a) THE RIG'S POLE, src/scenes/sal/built/serve.ts 1333 to 1355 (not mine; B6021). The pole is (-0.45, 0.04, -0.85) for the right
+arm: the elbow back and a little out, level. Its one guard for the rail (1348 to 1355) reads THE ELBOW'S JOINT ALONE, and only
+when the joint is within TABLE.radius + 0.02 = 620 mm of the middle and under the felt + 12 + 16 = 28 mm; then it raises the
+pole's height once by at most 0.22 and solves once more, with no check after. By file, then:
+  - at ages 48 to 60 the joint stands 679.2 to 764.1 mm out (MEASURED), over 620: the guard's test is false. These are the ages
+    with the most points (42 to 78).
+  - at age 44 the joint stands 603.8 to 611.7 mm out at -4.6 to 5.0 mm over the felt (MEASURED, drawn): inside 620 and 23 to 33 mm
+    under the guard's own height. Whether the guard raised it on that step is UNKNOWN: the rig's turn as printed (50.8 to 52.4)
+    stands with my reckoning WITHOUT the guard (49.7 to 52.1) and not with it (65.1 to 73.8), but my reckoning from the drawn
+    shoulder and wrist is off the printed turn by up to 21.7 deg at ages 36 to 40 and by 0.9 to 3.7 at ages 48 to 68 (guard.md),
+    so it settles nothing at age 44. RECKONED, not measured.
+  - nothing in serve.ts 1296 to 1360 reads the FOREARM'S LINE or the arm's skin against the rail. MEASURED by reading the lines.
+(b) MY FILES, src/scenes/sal/built/keys.ts and the keys' part of man.ts. `rg -i rail` on keys.ts and `rg 'railRise|railClear|
+TABLE\.radius'` on man.ts print nothing: neither reads the rail. keys.ts gives the plan the hold's place alone (keysHoldAt: 8 mm
+over the keys' place at the touch and the let go by KEYS_HOLD_OVER_M, 30 mm more at the middle of the carry, 40 mm at the middle
+of the ways in and home), `underTable: false`, and a lean. It sets no elbow and no height over the rail. KEYS_HOLD_OVER_M is not
+to be changed (B5544).
+(c) WHERE THE KEYS LAND, the table's (keysend.ts and onmove.ts; not mine, not read past what keys.ts takes from the stamp). The
+hold at the let go is 449.7 to 450.9 mm out: 66 to 67 mm inside the felt's edge. The wrist stands 62 mm further out than the hold
+there, which puts it at the edge.
+(d) THE TABLE'S BODY. STATED by file: layout.ts TABLE.radius 0.600, feltRadius 0.517, railRise 0.012; src/hands/system.ts 58 to 60
+calls the table "a round slab under the felt, plus the raised leather rail ring (feltRadius < r <= tableRadius)". The DRAWN mesh
+of the table is not read: whether the points stand inside a drawn body is UNKNOWN by name.
+So the red has no one owner by file: the pole and its guard (serve.ts) leave the elbow at the felt's height outside the table; the
+landing place (the table's) puts the wrist at the rail; my keys.ts asks for a hold 38 to 43 mm over the felt there and reads no rail.
+
+### 33.3 Roads ON PAPER (RECKONED from the prints; none built, none read on scratch, none offered)
+A turn of the elbow about the shoulder-to-wrist line, the drawn shoulder, wrist and bend kept (skinroad.md):
+| aim | the turn needed over today's, by age (nights 3, 7, 11, 12) | the elbow's joint then | what it would leave |
+|---|---|---|---|
+| both of the arm's lines 45 mm or more over the rail's top through the ring (517 to 600) | 44: +18, +21, +20, +21; 48: +21, +23, +21, +22; 52: +21, +23, +20, +21; 56: +21, +23, +20, +21; 60: +16, +19, +16, +15; 0 or +1 at 36, 40, 64, 68 | 28 to 58 mm over the felt at 611 to 770 out | by the 48.3 to 58.1 mm of 33.1 the skin's lowest would stand about 3 to 13 mm UNDER the rail's top still (about 9 over to 1 under the felt's top); and the step from age 60 to 64 would be 68.8, 80.6, 68.5, 61.4 mm (over 60 on all four nights) unless eased |
+| both lines 62 mm or more over the rail's top | 44: +24 to +27; 48: +31 to +34; 52: +49 to +55; 56: +97 to +106; 60: NO TURN reaches it on any night | at age 56: 255 to 273 mm over the felt | not a road: the wrist itself stands 52.0 to 57.8 mm over the rail's top at the ring's inner edge at ages 56, 60 |
+So, RECKONED: by the elbow's turn alone the skin can be brought to about the felt's top and no further at ages 56 to 60; over the
+rail's top it cannot be brought by the turn alone, because the wrist is the low end there. The rest would have to come from the
+hold's height near the let go (KEYS_HOLD_OVER_M, closed by B5544), from the landing place (the table's), or from the hand's pitch
+(wrist higher over the same hold; the hand's level is the hand-over's, and the knuckles' line of row E5 would move with it).
+Beside it, MEASURED today: the wrist's joint stands ON its limit toward the thumb (-15.00) at ages 40 to 48 on nights 7, 11, 12
+(age 40 alone on night 3), with the bend 12.6 to 28.8 of 45. A raised elbow at ages 44 to 48 would be laid on a wrist already
+held by the guard; which way it would push the joint is UNKNOWN, as the other form's was before section 32.
+
+### 33.4 What I do not know, by name
+The drawn mesh of the table; whether the guard of serve.ts fired at age 44; the cause by file of the points on the way in (ages 4
+to 12: the arm is coming in over the clip's pose at weight 0.35, 0.90, 1.00 at ages 4, 8, 12; not reckoned here); the same reading in his other
+actions (the serve, the slide, the take-off: not read; the pole and its guard are theirs too, B6135 (4)); other nights; film beyond
+night 7; which meshes a seated eye sees there (no picture made).
+
+### 33.5 Where it stands
+The red is MEASURED on 4 of 4 nights and RESTS UNMENDED, named here; no row reads it; I write no row and build no mend without the
+lead's word. Nothing in serve.ts, keysend.ts or any table file is touched or proposed past these lines on paper.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -1748,3 +1830,10 @@ ADDED Dec 11 (section 24, B6159): the hand against the keys' drawn mesh at the t
 the fingers 37.3 to 59.5 mm, no run under 5.0 mm. STILL UNKNOWN BY NAME: the hold's place before and after the lift at the touch;
 whether the home pose stands alone or in a mix at the touch. ANSWERED by files (24.3): the fingers at the touch are the home
 pose's (sal.action.idle-at-the-table.1), the keys' plan carries no grip. NOT BUILT: any mend of section 24.2's candidates; a grip on the keys' plan.
+ADDED Dec 11 (sections 30 to 33): THE END OF ROW (h) RESTS NOT MET BY NAME on scratch readings: neither form of the end's rule is inside
+every bar of E1 to E7 (31, 32); no trial was opened (B6211); row (h) whole stands at 46 over 60 today. NOT BUILT: the end's rule in
+either form; PAPER 3 (a rule from age 68); any mend of section 33. RED BY NAME, MEASURED, read by no row (31.1, 33): his right arm's
+skin under the felt's top inside 600 mm at ages 44 to 60 on 4 of 4 nights, and at ages 4 to 12 on 3 of 4 rough nights; by file it
+has no one owner (the pole and its guard, serve.ts 1333 to 1355; the landing place, the table's; the hold's height, keys.ts).
+UNKNOWN BY NAME (33.4): the table's drawn mesh; whether the guard of serve.ts fired at age 44; the cause of the points on the way
+in; the same reading in his other actions; which meshes a seated eye sees there.
