@@ -134,7 +134,8 @@ const ONE_LATER = (real: Draw, way: number): Draw => (e) => (e <= way ? real(e) 
 describe("(b) a sip cut by another action: the cutter's drawn last step comes no later than the way home's own length after the action's last puppet step, 18 drawn steps at the most (B2820 (2)(b))", () => {
   // The lead's B2906, Dec 7, 2026: the 60 mm bar of the wrist stands over the count of steps; Vince's way home is
   // 22 drawn steps for the cuts after his sips' steps 20 to 31, and this row carries the NOT MET mark with 22.
-  for (const { name, played: P, keep } of MEN) (name === "Vince" ? it.fails : it)(`${name === "Vince" ? "NOT MET (B2906), 22 drawn steps: " : ""}${name}, every step of his sips cut by every clip of his, his rest begun at the clock's end`, () => {
+  // THE MARK STRUCK (B5997 (3)(b), Dec 10, 2026: the mark is struck; the row read green three times alone, said in the commit): his row no longer reads over 18.
+  for (const { name, played: P, keep } of MEN) it(`${name}, every step of his sips cut by every clip of his, his rest begun at the clock's end`, () => {
     const r = lateOf(P, keep);
     console.log(`MEASURED ${name}: ${r.cuts} cuts of a sip (${r.walks} with a way home); the largest lateness of the cutter's last step ${r.most} drawn steps (${r.mostAt || "none"}); cuts by lateness in drawn steps: ${Object.entries(r.byLate).map(([l, n]) => `${l}: ${n}`).join(", ")}; the last step not drawn in ${r.never}; later than the way home's own length or than ${LATE_MOST_STEPS} in ${r.over}${r.first ? `; the first: ${r.first}` : ""}`);
     expect(r.cuts).toBeGreaterThan(1000);
