@@ -1,0 +1,16 @@
+r12 WORDS, written 4:22:26 AM MT Dec 11 (clock read), BEFORE the run. A read by files at rest: no make, no draw, no build, no test changed, 0 MB.
+WHY: lines18 page, line B (film row 12, the ends as lit against the middle). The row's left (the picture's left, HIS RIGHT) reads 0.673 where the
+copy's 0.443 asks 0.383 to 0.503. Whose the 0.673 is, the model's or my fit's, I hold no measure of.
+THE TOOL: t2_r12.py. It runs my reader t2_row13k.py's own laying (the page's eye, his face's FRONT) and prints, at each stage, the mean height of a
+tenth of the row's columns at each end over the middle tenth, by the test's own tenths (first and last column left out):
+  1 the model's piece as it lies in bcbbbe7c (pipeline/mouth/built/piece.film.npz, the upper teeth), seen flat from the front, 1.654 px a mm;
+  2 the base film's teeth_upper at rest (1b847a62), flat from the front: the model's piece after my fit's own shaping;
+  3 the same in the laugh's face (the shapes of the still's record), flat from the front;
+  4 the whole draw from the page's eye, nothing before it;
+  5 what is left seen of it once the head's skin and the lower teeth stand before it (my reader printed 0.766 and 0.812 for this);
+  6 the page's row as lit: 0.673 and 0.668, STATED by the page's log, not read again here.
+  And for stage 4 to 5: how many px the hiding takes at the top and at the bottom, at each end tenth and at the middle tenth.
+MY READER'S CHECK FAILS by its own print (outline 2316 px against the page's 2379): its numbers are its own alone and rule nothing on a row.
+FORECAST, a guess: stage 1 reads 0.75 to 0.90 at both ends; my fit (2, 3) moves it by under 0.10; the hiding takes most at the top.
+If stage 1 already reads far over 0.50, the tall end is the model's own shape and no knob of my fit's that I hold thins it to 0.443.
+WHAT IT CANNOT SAY: what the lamps and the paint do (stage 6 is the page's); the copy's heights in px (I hold the two ratios alone).
