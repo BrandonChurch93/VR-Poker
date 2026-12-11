@@ -1,0 +1,33 @@
+line9_formula_words.txt -- words and a forecast, written 12:20:48 AM MT, Friday December 11, by /root/vince_head_second, BEFORE the tool exists and
+before any of its numbers is read. On the lead's B6074 (9). By files alone: no make, no draw, no test, no picture opened, no bar. It rules
+nothing and rewords nothing; the table's line 9 and addendum O stand as written.
+
+WHICH LINE AND WHY. The table's own order is 1, 2, 3, 4, 5, 8, 9, 10, 7, 19 to 25, 11 to 17, P1, P2 (it states no rank of worst; taken top down).
+ Lines 1 to 5: NOT TAKEN: the toothpick rows, parked by B5851 (3) and B5916 (3); B6074 lifts no park by name.
+ Line 8: NOT TAKEN: its prints (row_b_read, rowb_places, row_b_rough_forecast, line8_normal_bytes, line8_smile_turn, lower four's lines 8 and
+   10, under_lip_normals) hold a read by files, a count from the seat and a blind sheet (m514); the make is closed (B5901 (1)); the only
+   UNKNOWNs those prints name (grep of the word, tonight) are the bytes on film and what a NORMAL row costs the page in memory or time, and
+   each needs a make or a draw. I name no read by files or kept stills left on it.
+ LINE 9: TAKEN. Its addendum O (not_met_table.fold_seat.print.txt) names one UNKNOWN: "WHY the printed px stand lower than the stills have
+   the triangles (dy under 0 on five of the six; the seat's laugh over 0)", and says of it "Not read: whether the page drew again between the
+   still and the print. Learning it would take a draw". One part of that can be read by files alone and was not: whether the px the page
+   PRINTED for the four points are the px the camera's own numbers give from the head file and the page's pose. If they are, the print is not
+   what stands off; if they are not, the print is.
+
+THE READ (one tool, line9_formula_read.py, one process under the cap):
+ the head: the made rough of that page run, /tmp/vh/foldswap/pair/vince-head.rough.glb (the px print names it 08b19ebd; the tool prints its
+ blob); the poses: /tmp/vh/pw/rest.rough.json and /tmp/vh/pw/laugh.rough.json (the page's own read of Dec 9: weights and the head's place);
+ the cameras: close 0,1.25,0.898,-0.827,1.26,0,13.3 and seat 0,1.25,0.898,-0.859,1.23,0,70, 1280 x 720, projected by
+ /tmp/vh/seam/shade_sum.py's own lines (run up to its raster, as line_edge_read.py runs them; px i covers i to i + 1);
+ the printed px: the lines "foldRead" of /tmp/vh/foldswap/draw/make_rough_px/weights.jsonl (the page's print, two decimals) for close_rest,
+ seat_rest, close_laugh, seat_laugh: points 1689, 1767, 1776, 1870: 16 places, 32 numbers.
+ CONTROL: each pose's weights against the weights the page wrote beside the still in weights.jsonl (the greatest difference; the names that
+ stand in one and not the other). The spoken stills (tick 14 of C6.07) have no pose record with the head's place: NOT READ.
+ PRINTED: for each still and point the formula's px, the printed px and the difference (formula less printed) in x and y; the greatest
+ absolute difference over the 32; and, beside it and with no test, addendum O's nearest moves for the same four stills.
+
+FORECAST (written now):
+ F1. The control reads the same weights to 0.0001 on both poses.
+ F2. The formula's px equal the printed px within 0.02 px in all 32 numbers. (If any differs by 0.10 or more, F2 is wrong, and I say which.)
+ F3. So the print is NOT what stands off: what addendum O read (close stills dy -0.30 to -0.35) would lie between the camera's numbers and
+     the drawn px, or in how that addendum counts; which of the two stays UNKNOWN by this read.
