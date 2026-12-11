@@ -1,0 +1,293 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/two_fitted_files_at_named_weights_point_by_point_in_the_lips_box.py",
+ "firstLine": "A READ OF TWO FITTED FILES BY THEIR POINTS: it calls nothing MET. Points in the files' own order; a box of rest places; not what a seat draws.",
+ "a": {
+  "file": "join.film.copy.glb",
+  "sha256": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c",
+  "bytes": 7731296,
+  "points": 12499,
+  "shapes": 67
+ },
+ "b": {
+  "file": "w7.j3.n.film.glb",
+  "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+  "bytes": 7733064,
+  "points": 12499,
+  "shapes": 67
+ },
+ "weights": {
+  "eyeBlinkLeft": 0.067,
+  "eyeBlinkRight": 0.067,
+  "jawOpen": 0.6,
+  "mouthSmileLeft": 1.0,
+  "mouthSmileRight": 1.0,
+  "mouthLowerDownLeft": 1.0,
+  "mouthLowerDownRight": 1.0,
+  "mouthUpperUpLeft": 0.25,
+  "mouthUpperUpRight": 0.25,
+  "browInnerUp": 0.36,
+  "browOuterUpLeft": 0.34,
+  "browOuterUpRight": 0.38,
+  "cheekSquintLeft": 0.75,
+  "cheekSquintRight": 0.75
+ },
+ "weightsNamedThatAFileLacks": [],
+ "rest": {
+  "pointsApartOver0_001Mm": 0,
+  "largestMm": 0.0
+ },
+ "shapesThatDiffer": {
+  "jawOpen": {
+   "weightGivenHere": 0.6,
+   "wholeDraw": {
+    "points": 707,
+    "largestMm": 8.01
+   },
+   "skinAlone": {
+    "points": 213,
+    "largestMm": 7.36
+   }
+  },
+  "mouthSmileLeft": {
+   "weightGivenHere": 1.0,
+   "wholeDraw": {
+    "points": 19,
+    "largestMm": 1.6
+   },
+   "skinAlone": {
+    "points": 0,
+    "largestMm": 0.0
+   }
+  },
+  "mouthLowerDownLeft": {
+   "weightGivenHere": 1.0,
+   "wholeDraw": {
+    "points": 164,
+    "largestMm": 6.78
+   },
+   "skinAlone": {
+    "points": 94,
+    "largestMm": 6.78
+   }
+  },
+  "mouthLowerDownRight": {
+   "weightGivenHere": 1.0,
+   "wholeDraw": {
+    "points": 201,
+    "largestMm": 6.64
+   },
+   "skinAlone": {
+    "points": 98,
+    "largestMm": 6.64
+   }
+  },
+  "viseme_PP": {
+   "weightGivenHere": 0.0,
+   "wholeDraw": {
+    "points": 410,
+    "largestMm": 0.04
+   },
+   "skinAlone": {
+    "points": 0,
+    "largestMm": 0.0
+   }
+  },
+  "viseme_TH": {
+   "weightGivenHere": 0.0,
+   "wholeDraw": {
+    "points": 415,
+    "largestMm": 0.2
+   },
+   "skinAlone": {
+    "points": 0,
+    "largestMm": 0.0
+   }
+  },
+  "viseme_DD": {
+   "weightGivenHere": 0.0,
+   "wholeDraw": {
+    "points": 410,
+    "largestMm": 0.09
+   },
+   "skinAlone": {
+    "points": 0,
+    "largestMm": 0.0
+   }
+  },
+  "viseme_kk": {
+   "weightGivenHere": 0.0,
+   "wholeDraw": {
+    "points": 414,
+    "largestMm": 0.14
+   },
+   "skinAlone": {
+    "points": 0,
+    "largestMm": 0.0
+   }
+  },
+  "viseme_CH": {
+   "weightGivenHere": 0.0,
+   "wholeDraw": {
+    "points": 410,
+    "largestMm": 0.08
+   },
+   "skinAlone": {
+    "points": 0,
+    "largestMm": 0.0
+   }
+  },
+  "viseme_SS": {
+   "weightGivenHere": 0.0,
+   "wholeDraw": {
+    "points": 410,
+    "largestMm": 0.03
+   },
+   "skinAlone": {
+    "points": 0,
+    "largestMm": 0.0
+   }
+  },
+  "viseme_nn": {
+   "weightGivenHere": 0.0,
+   "wholeDraw": {
+    "points": 410,
+    "largestMm": 0.06
+   },
+   "skinAlone": {
+    "points": 0,
+    "largestMm": 0.0
+   }
+  },
+  "viseme_RR": {
+   "weightGivenHere": 0.0,
+   "wholeDraw": {
+    "points": 410,
+    "largestMm": 0.09
+   },
+   "skinAlone": {
+    "points": 0,
+    "largestMm": 0.0
+   }
+  },
+  "viseme_aa": {
+   "weightGivenHere": 0.0,
+   "wholeDraw": {
+    "points": 702,
+    "largestMm": 16.99
+   },
+   "skinAlone": {
+    "points": 213,
+    "largestMm": 12.12
+   }
+  },
+  "viseme_E": {
+   "weightGivenHere": 0.0,
+   "wholeDraw": {
+    "points": 415,
+    "largestMm": 0.16
+   },
+   "skinAlone": {
+    "points": 0,
+    "largestMm": 0.0
+   }
+  },
+  "viseme_I": {
+   "weightGivenHere": 0.0,
+   "wholeDraw": {
+    "points": 412,
+    "largestMm": 0.07
+   },
+   "skinAlone": {
+    "points": 0,
+    "largestMm": 0.0
+   }
+  },
+  "viseme_O": {
+   "weightGivenHere": 0.0,
+   "wholeDraw": {
+    "points": 412,
+    "largestMm": 0.23
+   },
+   "skinAlone": {
+    "points": 0,
+    "largestMm": 0.0
+   }
+  },
+  "viseme_U": {
+   "weightGivenHere": 0.0,
+   "wholeDraw": {
+    "points": 410,
+    "largestMm": 0.09
+   },
+   "skinAlone": {
+    "points": 0,
+    "largestMm": 0.0
+   }
+  }
+ },
+ "boxMm": {
+  "x": [
+   -40.0,
+   40.0
+  ],
+  "y": [
+   -102.0,
+   -78.0
+  ],
+  "lineY": -90.1
+ },
+ "atTheWeights": {
+  "the upper lip's side": {
+   "points": 223,
+   "apartOver0_01Mm": 172,
+   "largestApartMm": 6.78,
+   "yMostPlusMm": 6.78,
+   "yMostMinusMm": -2.74,
+   "eachShapesLargestPartMm": {
+    "jawOpen": 3.18,
+    "mouthSmileLeft": 0.0,
+    "mouthLowerDownLeft": 6.78,
+    "mouthLowerDownRight": 6.64,
+    "viseme_PP": 0.0,
+    "viseme_TH": 0.0,
+    "viseme_DD": 0.0,
+    "viseme_kk": 0.0,
+    "viseme_CH": 0.0,
+    "viseme_SS": 0.0,
+    "viseme_nn": 0.0,
+    "viseme_RR": 0.0,
+    "viseme_aa": 0.0,
+    "viseme_E": 0.0,
+    "viseme_I": 0.0,
+    "viseme_O": 0.0,
+    "viseme_U": 0.0
+   }
+  },
+  "the lower lip's side": {
+   "points": 246,
+   "apartOver0_01Mm": 140,
+   "largestApartMm": 4.42,
+   "yMostPlusMm": 4.41,
+   "yMostMinusMm": -3.69,
+   "eachShapesLargestPartMm": {
+    "jawOpen": 4.42,
+    "mouthSmileLeft": 0.0,
+    "mouthLowerDownLeft": 4.41,
+    "mouthLowerDownRight": 3.08,
+    "viseme_PP": 0.0,
+    "viseme_TH": 0.0,
+    "viseme_DD": 0.0,
+    "viseme_kk": 0.0,
+    "viseme_CH": 0.0,
+    "viseme_SS": 0.0,
+    "viseme_nn": 0.0,
+    "viseme_RR": 0.0,
+    "viseme_aa": 0.0,
+    "viseme_E": 0.0,
+    "viseme_I": 0.0,
+    "viseme_O": 0.0,
+    "viseme_U": 0.0
+   }
+  }
+ }
+}

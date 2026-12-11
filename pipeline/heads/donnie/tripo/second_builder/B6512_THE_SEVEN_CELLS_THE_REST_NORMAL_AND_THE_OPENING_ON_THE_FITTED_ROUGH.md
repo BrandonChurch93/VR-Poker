@@ -1287,3 +1287,41 @@ in upper_lip_by_parts.json). Skin alone (the fit's mark 0).
 - X4: on the lower lip's side the largest apart is under 3.0 mm.
 - X5: jawOpen's own largest part (at 0.6) on the upper lip's side
   is under 1.0 mm.
+
+## B6551 (2), third line: the read (3:26 PM MT)
+
+A READ OF TWO FITTED FILES BY THEIR POINTS; film; it calls nothing
+MET; no row run, nothing drawn. A = a copy of the join's film
+db9ba1f1, B = 2da45963 (the join's fit of this folder's film
+ecafd11e). Reader at 741d71802, unchanged. Not read against his
+records (the reader is mine). Record: b6437/b6551_a_copy_of_
+db9ba1f1_less_2da45963_at_F1_33s_peak_weights_in_the_lips_
+box.json. MEASURED:
+
+- Rest: 0 of 12,499 points apart.
+- On the skin alone (mark 0) 4 shapes differ, as the read with no
+  forecast said: viseme_aa (213 points, 12.12 mm), jawOpen (213,
+  7.36), mouthLowerDownLeft (94, 6.78), mouthLowerDownRight (98,
+  6.64).
+- Over the WHOLE draw head (the fit's marks 3, 4, 5 with the
+  skin) 17 shapes differ: those 4 (jawOpen 707 points, 8.01 mm;
+  viseme_aa 702, 16.99; LowerDownLeft 164, 6.78; LowerDownRight
+  201, 6.64), mouthSmileLeft (19 points, 1.60 mm) and 12 more
+  visemes (410 to 415 points, 0.03 to 0.23 mm), none of those 13
+  on the skin.
+- At F1.33's peak weights (the 14 above; viseme_aa's weight is
+  0), A less B, skin points whose rest place is in the box:
+
+| side of the box | points | apart over 0.01 mm | largest apart | y most plus (A higher) | y most minus | jawOpen's part at 0.6 | LowerDownLeft's | LowerDownRight's |
+|---|---|---|---|---|---|---|---|---|
+| upper lip's (rest y -90.1 to -78) | 223 | 172 | 6.78 mm | 6.78 | -2.74 | 3.18 | 6.78 | 6.64 |
+| lower lip's (rest y -102 to -90.1) | 246 | 140 | 4.42 mm | 4.41 | -3.69 | 4.42 | 4.41 | 3.08 |
+
+Forecast: X1 MISSED as I worded it (4 on the skin, 17 over the
+whole draw; rest held). X2 HELD. X3 MISSED (6.78, over my 6.0;
+A higher held). X4 MISSED (4.42, not under 3.0). X5 MISSED (3.18,
+not under 1.0). Sum of the paper's forecasts by a tool's adding:
+58 cells, 22 not held, 1 not judged.
+The box is of rest places, not the lips' painted edge; the
+largest numbers may be at the corners' skin. It lays nothing
+beside a px and offers nothing.
