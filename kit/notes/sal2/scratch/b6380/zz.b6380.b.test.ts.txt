@@ -1,0 +1,46 @@
+import * as THREE from "three";
+import { it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
+import { readTheList } from "../src/sound/testing/listread";
+// B6380 (3), the second read, scratch, no src line changed, turns no row: on the ticks about the start of "take the keys", his action as the
+// world names it, the row and step the drawing says it posed from (Shown.now, Shown.mix), and where the right hold and the right elbow's joint stand.
+const seed = Number(process.env.PL_SEED ?? 14);
+const tier = (process.env.PL_TIER ?? "rough") as "rough" | "film";
+const FORM = process.env.PL_FORM ?? "today";
+it.skipIf(!builtOnDisk(tier))(`the hold about the start of take the keys, ${tier}, seed ${seed}`, async () => {
+  await readTheList();
+  const man = await joinFromDisk(tier);
+  seatSal(man, config);
+  const off = registerSalHandSteps(man, config);
+  const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+  const world = night.engine.world as World;
+  const T = `S ${tier} seed ${seed} form ${FORM}`;
+  const hold = man.body.holds.R, elbow = man.root.getObjectByName("forearm_R")!;
+  const mm = (n: number) => (n * 1000).toFixed(1);
+  const rows: { tick: number; act: string; since: number; until: number; now: string; mix: string; h: THREE.Vector3; e: THREE.Vector3 }[] = [];
+  let since = -1;
+  for (let i = 0; i < 400_000 && !world.game.over; i++) {
+    const sal = world.men.Sal!;
+    if (since < 0 && sal.action === "take the keys") since = sal.actionSince;
+    const s = man.drawAt(world, world.tick);
+    man.root.updateMatrixWorld(true);
+    const m = s.mix ? `base ${s.mix.base.name}#${s.mix.base.step} ${s.mix.base.as}; over it ${s.mix.chain.map((c) => `${c.pose.name}#${c.pose.step} ${c.pose.as} w ${c.weight.toFixed(3)}`).join(", ")}` : "none";
+    rows.push({ tick: world.tick, act: String(sal.action), since: sal.actionSince, until: (sal as unknown as { actionUntil?: number }).actionUntil ?? -1, now: `${s.now.name}#${s.now.step} ${s.now.as}`, mix: m, h: hold.getWorldPosition(new THREE.Vector3()), e: elbow.getWorldPosition(new THREE.Vector3()) });
+    if (rows.length > 40 && since < 0) rows.shift();
+    if (since >= 0 && world.tick >= since + 14) break;
+    night.engine.step(1);
+  }
+  off();
+  console.log(`${T}: "take the keys" since ${since}; ticks printed ${since - 10} to ${since + 14}`);
+  for (let j = 1; j < rows.length; j++) {
+    const r = rows[j]!, p = rows[j - 1]!;
+    if (r.tick < since - 10) continue;
+    const mark = r.tick === since - 1 ? " LAST OF THE ONE BEFORE" : r.tick === since ? " FIRST OF TAKE THE KEYS" : "";
+    console.log(`${T}: tick ${r.tick} age ${r.tick - since}${mark} | action "${r.act}" ${r.since} to ${r.until} | posed from ${r.now} | mix ${r.mix} | hold ${mm(r.h.x)},${mm(r.h.y)},${mm(r.h.z)} step ${mm(r.h.distanceTo(p.h))} | elbow ${mm(r.e.x)},${mm(r.e.y)},${mm(r.e.z)} step ${mm(r.e.distanceTo(p.e))}`);
+  }
+}, 300_000);
