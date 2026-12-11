@@ -150,3 +150,41 @@ Forecast: the mesh's corner-to-corner gaps stand (they came back to the digit ag
 u 0.295 to 0.580 the part ALONG the arm reads 7.5 mm or under (the file's arch), and the greater length is travel ACROSS the arm:
 the cloth there leans out or in from ring to ring by 3 mm or more in 7.5. If instead the part along the arm itself reads 8 mm or
 more there, the page's mesh does not carry line 2059 as I read it and I say so, with nothing called a cause.
+
+## 11. The read of section 10, and the cause, 00:20 MT (MEASURED: rings_axial.py, t_rings_axial_rough.txt, t_rings_axial_film.txt; files STATED)
+
+Control: along and across give twins_mm.py's corner-to-corner gaps back (least and greatest 7.44 and 8.70 rough left, 7.50 and 7.85
+rough right; 7.43 and 8.55, 7.50 and 7.84 film).
+| | gaps along the arm's line, mm: least, median, greatest | across, mm: least, median, greatest | the ring next the hem, spread round the arm along the line | the ring three on toward the lip |
+|---|---|---|---|---|
+| rough, left | 7.44, 7.59, 8.70 | 0.01, 0.15, 0.48 | 3.4 mm | 6.4 mm |
+| rough, right | 7.50, 7.50, 7.85 | 0.01, 0.14, 0.48 | 0.6 mm | 1.6 mm |
+| film, left | 7.43, 7.57, 8.55 | 0.00, 0.14, 0.47 | 3.1 mm | 5.9 mm |
+| film, right | 7.50, 7.50, 7.83 | 0.00, 0.14, 0.48 | 0.5 mm | 1.5 mm |
+On rough's left over u 0.295 to 0.580 the gaps ALONG the line read 8.05 to 8.70 mm, and there each ring stands nearer the HAND than
+the rest of its own ring: by 2.1 to 3.4 mm at the ring next the hem and by 4.4 to 6.4 mm three rings on toward the lip.
+Against the forecast of section 10: MISSED. The length is along the arm (8.05 to 8.70, where I said 7.5 or under) and the travel
+across is 0.02 to 0.48 mm (where I said 3 or more). The page's mesh does not carry line 2059 alone.
+
+The cause (STATED by the file, and it fits what is MEASURED): the page moves the left cuff's cloth when it loads the hand.
+src/hands/clay-pose.ts, lines 619 to 634, by its own words on rulings B561 and B732 (4): "The built lip dips back up the arm over
+the watch: the cloth is drawn forward there to one level round the arm, so the watch lies under it at rest". Each cloth corner
+where the built lip stands back is moved toward the hand by its share of the fill (the lip's greatest dip plus 3 mm, CUFF.lipRestM
+-0.003), whole at the lip and falling by a smooth step to nothing CUFF.blendM = 0.07 m up the arm from the lip (src/hands/sleeve.ts,
+lines 83 to 90). So two moves lie on the left's cloth over the watch: the builder's arch BACK (21.5 mm at the peak, falling evenly
+to nothing 85 mm up the arm, which alone would set the rings 0.25 closer at the peak) and the page's draw FORWARD (falling by a
+smooth step over 70 mm from the lip). They meet at the lip and at the far end and do not cancel between: where the twins lie, 37 to
+44 mm up the arm, the page's step is steepest, and the cloth is left 0.07 to 0.16 longer between rings (8.05 to 8.70 against 7.50).
+That is the 1.13, and it is in both tiers, at rest, on every frame. It is not the pose of frame 400 and not the sheet.
+NOT yet MEASURED: that the page's step with the file's numbers gives the dump back corner for corner (the next read: the built
+file's corners, the page's rule laid on them in arithmetic, against the dump). Until then the cause is STATED, not MEASURED.
+
+## 12. The least change, named again (arithmetic to come; nothing drawn, offered or built)
+
+- (a) is now by name: the fall of the page's draw forward (clay-pose.ts line 630, CUFF.blendM in sleeve.ts), made to fall as the
+  builder's arch falls, so that the two cancel behind the lip and the left's rings stand as the right's (7.5 mm). The lip's own
+  place, and so the watch's cover, would not move by it at the lip; what moves is the cloth behind the lip, by up to the 3.4 to
+  6.4 mm read above. It is a change to src/hands (mine to edit, not to offer without a ruling), it moves the left cuff's cloth at
+  rest on every frame (B3142 and B5865 stand on the rest pose: the lead's to say whether the cloth's lay falls under them), and
+  every left row along the sleeve reads it. Its size in the page's numbers, and the forecast of the twins' mm and the run's px by
+  it: the next read, forecast pushed first.
