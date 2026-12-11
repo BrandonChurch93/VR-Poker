@@ -1,0 +1,101 @@
+A. EACH PRESS, FROM a9's READING. addr>press = s from the address to the press (a9 presses as soon as Sit down is offered); lobby cb = redraw callbacks' turns before the press;
+   link>press = ms from the start of the turn on which the long call's program was linked (the lobby's one drawn frame and its rest-link) to the press;
+   then turns 1..6 as  draw calls/fences laid/ms on the page's thread/ms to the next turn.  '-' = no GL call of the timed list on that turn.
+TIP_1  addr>press  9.62 s; press at 9645.800000071526 ms on the page's clock; first lobby cb at 484 ms; lobby cb turns 47; link turn -2; link>press 6701 ms; cb between press and turn 1: 0; cb inside the long stands after the turn's own work, turn 2>3: 0 turn 5>6: 0
+        1:80/1/144.1/153.3  2:0/0/15.0/5106.1  3:81/1/155.5/156.5  4:0/0/3.3/4.2  5:0/0/0.9/3828.2  6:81/1/15.6/15.9
+        the last lobby turns, ms before the press, start>end of the redraw callbacks on each: turn -4: 7061>7061  turn -3: 7058>7058  turn -2: 6701>834  turn -1: 828>828  turn 0: 725>725
+TIP_2  addr>press  9.75 s; press at 9737 ms on the page's clock; first lobby cb at 481 ms; lobby cb turns 41; link turn -2; link>press 6806 ms; cb between press and turn 1: 0; cb inside the long stands after the turn's own work, turn 2>3: 0 turn 4>5: 0
+        1:80/0/167.9/169.8  2:81/1/5694.3/5700.3  3:0/0/12.8/14.2  4:0/0/0.1/3829.3  5:81/1/20.4/22.0  6:0/0/1.1/4.8
+        the last lobby turns, ms before the press, start>end of the redraw callbacks on each: turn -4: 7175>7175  turn -3: 7163>7162  turn -2: 6806>535  turn -1: 524>524  turn 0: 420>420
+TIP_3  addr>press  9.97 s; press at 9968.799999952316 ms on the page's clock; first lobby cb at 557 ms; lobby cb turns 43; link turn -2; link>press 6914 ms; cb between press and turn 1: 0; cb inside the long stands after the turn's own work, turn 2>3: 0 turn 5>6: 0
+        1:80/0/117.0/118.4  2:81/1/5121.4/5129.2  3:0/0/6.5/33.1  4:0/0/0.1/0.3  5:0/0/2.9/3925.7  6:81/1/20.2/20.7
+        the last lobby turns, ms before the press, start>end of the redraw callbacks on each: turn -4: 7279>7279  turn -3: 7261>7261  turn -2: 6914>619  turn -1: 570>570  turn 0: 414>414
+TIP_4  addr>press 10.10 s; press at 10087.300000071526 ms on the page's clock; first lobby cb at 528 ms; lobby cb turns 43; link turn -2; link>press 7068 ms; cb between press and turn 1: 0; cb inside the long stands after the turn's own work, turn 3>4: 0 turn 6>7: 0
+        1:80/1/194.3/196.7  2:0/0/16.9/19.2  3:0/0/2.1/5365.1  4:81/1/155.0/155.8  5:0/0/3.6/12.6  6:0/0/1.2/3886.4
+        the last lobby turns, ms before the press, start>end of the redraw callbacks on each: turn -4: 7440>7440  turn -3: 7426>7426  turn -2: 7068>702  turn -1: 695>695  turn 0: 559>558
+TIP_5  addr>press 10.78 s; press at 10767.5 ms on the page's clock; first lobby cb at 541 ms; lobby cb turns 45; link turn -2; link>press 7488 ms; cb between press and turn 1: 0; cb inside the long stands after the turn's own work, turn 3>4: 0 turn 6>7: 0
+        1:80/1/182.4/189.4  2:0/0/20.1/21.6  3:0/0/0.1/5679.0  4:81/1/157.0/158.3  5:0/0/3.6/16.3  6:0/0/1.1/3946.4
+        the last lobby turns, ms before the press, start>end of the redraw callbacks on each: turn -4: 7956>7956  turn -3: 7949>7949  turn -2: 7488>726  turn -1: 679>679  turn 0: 577>576
+TIP_6  addr>press  9.45 s; press at 9453.5 ms on the page's clock; first lobby cb at 443 ms; lobby cb turns 41; link turn -2; link>press 6642 ms; cb between press and turn 1: 0; cb inside the long stands after the turn's own work, turn 2>3: 0 turn 4>5: 0
+        1:80/0/122.5/126.5  2:81/1/5005.7/5008.3  3:0/0/15.0/15.5  4:0/0/0.1/4159.4  5:81/1/21.1/22.3  6:0/0/1.2/12.8
+        the last lobby turns, ms before the press, start>end of the redraw callbacks on each: turn -4: 7056>7056  turn -3: 7052>7052  turn -2: 6642>658  turn -1: 626>626  turn 0: 463>463
+T2_1   addr>press 10.10 s; press at 10095.700000047684 ms on the page's clock; first lobby cb at 642 ms; lobby cb turns 42; link turn None; link>press n/a; cb between press and turn 1: 0; cb inside the long stands after the turn's own work, turn 2>3: 0 turn 4>5: 0
+        1:80/0/128.5/130.3  2:81/1/100.0/5516.1  3:0/0/12.4/14.0  4:0/0/1.0/3989.2  5:81/1/24.6/25.3  6:0/0/1.1/8.1
+        the last lobby turns, ms before the press, start>end of the redraw callbacks on each: turn -4: 7343>7343  turn -3: 7341>7341  turn -2: 6953>613  turn -1: 605>605  turn 0: 510>510
+T2_2   addr>press  9.78 s; press at 9780.100000023842 ms on the page's clock; first lobby cb at 503 ms; lobby cb turns 42; link turn None; link>press n/a; cb between press and turn 1: 0; cb inside the long stands after the turn's own work, turn 2>3: 0 turn 6>7: 0
+        1:80/1/167.1/178.0  2:0/0/25.8/5145.6  3:81/1/97.7/99.6  4:0/0/4.0/4.3  5:0/0/1.7/11.9  6:0/0/0.1/3868.3
+        the last lobby turns, ms before the press, start>end of the redraw callbacks on each: turn -4: 7155>7155  turn -3: 7153>7153  turn -2: 7151>7151  turn -1: 6714>820  turn 0: 781>781
+T2_3   addr>press  9.51 s; press at 9509.5 ms on the page's clock; first lobby cb at 461 ms; lobby cb turns 42; link turn None; link>press n/a; cb between press and turn 1: 0; cb inside the long stands after the turn's own work, turn 2>3: 0 turn 4>5: 0
+        1:80/0/137.0/141.7  2:81/1/83.1/4656.4  3:0/0/6.2/7.3  4:0/0/0.1/4192.4  5:81/1/17.1/17.6  6:0/0/1.1/6.1
+        the last lobby turns, ms before the press, start>end of the redraw callbacks on each: turn -4: 6964>6964  turn -3: 6963>6963  turn -2: 6573>649  turn -1: 639>639  turn 0: 535>535
+T2_4   addr>press  9.97 s; press at 9963.299999952316 ms on the page's clock; first lobby cb at 487 ms; lobby cb turns 41; link turn None; link>press n/a; cb between press and turn 1: 0; cb inside the long stands after the turn's own work, turn 2>3: 0 turn 4>5: 0
+        1:80/0/136.4/139.2  2:81/1/98.4/5135.5  3:0/0/12.7/13.7  4:0/0/2.1/4245.6  5:81/1/28.5/29.3  6:0/0/1.1/1.8
+        the last lobby turns, ms before the press, start>end of the redraw callbacks on each: turn -4: 7449>7449  turn -3: 7386>7386  turn -2: 7385>7385  turn -1: 7018>867  turn 0: 834>834
+T2_5   addr>press  9.81 s; press at 9803 ms on the page's clock; first lobby cb at 530 ms; lobby cb turns 44; link turn None; link>press n/a; cb between press and turn 1: 0; cb inside the long stands after the turn's own work, turn 2>3: 0 turn 4>5: 0
+        1:80/0/203.7/206.8  2:81/1/111.4/5185.3  3:0/0/5.4/6.0  4:0/0/0.1/4202.7  5:81/1/14.5/15.0  6:0/0/1.0/15.4
+        the last lobby turns, ms before the press, start>end of the redraw callbacks on each: turn -4: 7081>7081  turn -3: 7080>7080  turn -2: 6724>535  turn -1: 529>529  turn 0: 418>418
+T2_6   addr>press 10.00 s; press at 10010.699999928474 ms on the page's clock; first lobby cb at 484 ms; lobby cb turns 44; link turn None; link>press n/a; cb between press and turn 1: 0; cb inside the long stands after the turn's own work, turn 2>3: 0 turn 4>5: 0
+        1:80/0/132.9/138.2  2:81/1/141.0/5360.1  3:0/0/8.7/9.4  4:0/0/0.1/3989.6  5:81/1/17.4/18.0  6:0/0/0.9/3.7
+        the last lobby turns, ms before the press, start>end of the redraw callbacks on each: turn -4: 7391>7391  turn -3: 7388>7388  turn -2: 7020>560  turn -1: 523>523  turn 0: 432>432
+P1     addr>press  9.37 s; press at 9361.700000047684 ms on the page's clock; first lobby cb at 414 ms; lobby cb turns 44; link turn -2; link>press 6376 ms; cb between press and turn 1: 0; cb inside the long stands after the turn's own work, turn 2>3: 0 turn 4>5: 0
+        1:80/0/131.7/137.6  2:81/1/5252.7/5268.9  3:0/0/6.9/11.6  4:0/0/1.1/3860.7  5:81/1/20.7/21.1  6:0/0/0.1/1.4
+        the last lobby turns, ms before the press, start>end of the redraw callbacks on each: turn -4: 6778>6778  turn -3: 6769>6769  turn -2: 6376>878  turn -1: 851>851  turn 0: 645>645
+P2     addr>press  9.68 s; press at 9683 ms on the page's clock; first lobby cb at 656 ms; lobby cb turns 40; link turn -2; link>press 6486 ms; cb between press and turn 1: 0; cb inside the long stands after the turn's own work, turn 2>3: 0 turn 4>5: 0
+        1:80/0/144.5/150.0  2:81/1/5261.8/5289.1  3:0/0/14.9/17.4  4:0/0/0.1/3791.8  5:81/1/22.3/24.6  6:0/0/1.3/1.5
+        the last lobby turns, ms before the press, start>end of the redraw callbacks on each: turn -4: 6863>6863  turn -3: 6861>6861  turn -2: 6486>556  turn -1: 504>504  turn 0: 419>419
+B. THE SAMPLE SPACINGS UNDER 900 us, set against a9's own Profiler.start (a9.mjs line 169, interval 200 us, about 167 ms after the press by a9's wall clock): before it 1076 of 9086 spacings, after it 198 of 14573
+C. IDLE RUNS OF 50 ms OR OVER IN THE STAND press to turn 1 (6792.0 ms), from the profile; ms after the press; the last function at work before and the first after, each with its callers:
+   idle     720.8 to     777.3 ms (   56.4 ms)
+      before: (program)
+      after:  (program)
+   idle     819.9 to     894.3 ms (   74.4 ms)
+      before: (program)
+      after:  (program)
+   idle    1507.0 to    1613.9 ms (  106.9 ms)
+      before: (program)
+      after:  (program)
+   idle    1639.9 to    1718.9 ms (   78.9 ms)
+      before: Qe index-C6eN8f4K.js:1:51076
+      after:  (program)
+   idle    1735.7 to    1953.7 ms (  217.9 ms)
+      before: (program)
+      after:  (program)
+   idle    2084.6 to    2138.5 ms (   53.9 ms)
+      before: (program)
+      after:  (program)
+   idle    2234.5 to    3007.5 ms (  773.0 ms)
+      before: B index-C6eN8f4K.js:4219:676238 < te index-C6eN8f4K.js:4219:676370 < (anonymous) index-C6eN8f4K.js:4219:676575
+      after:  (program)
+   idle    3008.5 to    4493.0 ms ( 1484.5 ms)
+      before: (program)
+      after:  (program)
+   idle    4497.8 to    6807.6 ms ( 2309.8 ms)
+      before: (program)
+      after:  tick
+   bursts of work inside it (samples at work less than 3 ms apart): 94; of them inside the library's redraw loop (three's onAnimationFrame): 0
+        415.5 ms under (program)
+         40.6 ms under re index-C6eN8f4K.js:4219:676724
+         23.2 ms under Qe index-C6eN8f4K.js:1:51076
+         12.4 ms under (anonymous) index-C6eN8f4K.js:4219:676575
+          3.3 ms under (anonymous)
+          1.1 ms under (anonymous) index-C6eN8f4K.js:4219:673907
+          1.1 ms under sitDown index-C6eN8f4K.js:7383:4046
+      burst      33.2 to     192.4 ms: (program) 144.9, re index-C6eN8f4K.js:4219:676724 11.2
+      burst     302.5 to     332.6 ms: (program) 30.1
+      burst     925.2 to    1007.7 ms: (program) 81.5, (anonymous) index-C6eN8f4K.js:4219:676575 1.0
+      burst    2162.3 to    2234.5 ms: (program) 52.2, re index-C6eN8f4K.js:4219:676724 10.9, Qe index-C6eN8f4K.js:1:51076 3.2
+C. IDLE RUNS OF 50 ms OR OVER IN THE STAND turn 4 to turn 5 (3791.8 ms), from the profile; ms after the press; the last function at work before and the first after, each with its callers:
+   idle   12264.8 to   16056.8 ms ( 3792.1 ms)
+      before: (program)
+      after:  e index-C6eN8f4K.js:7171:29287 < a index-C6eN8f4K.js:7171:30227 < near index-C6eN8f4K.js:7171:30989 < s index-C6eN8f4K.js:7003:33538 < step index-C6eN8f4K.js:7003:44384 < l index-C6eN8f4K.js:7003:110095 < follow index-C6eN8f4K.js:7003:110372 < ...
+   bursts of work inside it (samples at work less than 3 ms apart): 1; of them inside the library's redraw loop (three's onAnimationFrame): 1
+         12.7 ms under REDRAW LOOP (anonymous)
+          2.1 ms under tick
+          1.3 ms under (garbage collector)
+          1.1 ms under (program)
+          0.0 ms under (anonymous)
+      burst   12247.6 to   12264.8 ms: REDRAW LOOP (anonymous) 12.7, tick 2.1, (garbage collector) 1.3
+D. P2, the load, from the profile's start to the lobby's link turn (turn -2): 3126.6 ms; THE PAGE'S THREAD AT WORK 2858.3 ms, IDLE 268.1 ms; most own time: (program) 728.6; readPixels 155.3; bO index-C6eN8f4K.js:7000:22459 151.7; getContext 94.8; AudioContext 76.8; (garbage collector) 70.3; Sg index-C6eN8f4K.js:4381:1311 64.1; multiplyMatrices index-C6eN8f4K.js:3:69046 54.2
+   idle runs of 500 ms or over, ms before the press: 
+D. P2, the lobby, from the start of its link turn (turn -2) to the press: 6485.5 ms; THE PAGE'S THREAD AT WORK 6464.7 ms, IDLE 18.2 ms; most own time: getProgramParameter 5343.3; (program) 270.3; texSubImage2D 166.6; (garbage collector) 80.8; decodeAudioData 52.4; a index-C6eN8f4K.js:261:4077 38.1; yie index-C6eN8f4K.js:317:346 28.0; Kde index-C6eN8f4K.js:6859:26113 25.8; shaderSource 18.9
+   idle runs of 500 ms or over, ms before the press: 

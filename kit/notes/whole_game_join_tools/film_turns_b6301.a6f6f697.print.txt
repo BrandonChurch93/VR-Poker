@@ -1344,3 +1344,59 @@ FORECAST AGAINST THE READING: S1 MET. S2 MISSED (M1). S3 MET on its "inside turn
 WHAT IS STILL UNKNOWN: what the drawer's process does in the 5.1 s the call waits, in the 3.8 s idle stand and in the 6.3 s idle before turn 1; whether any
   of this holds with a card or a headset. One press: the split of at work and idle is one reading, not a span.
 The tip back 3:41:34 PM MT: head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, status 0, index 2ae10cca45f9e000, 3,913 of 3,913 files, root 1,785 MB.
+
+==== B6570 (4): BY RECORD, NO PRESS. Written 4:25:33 PM MT Dec 11 (clock read in its own step). Script b6301/p13.py; its print b6301/q21/p13_14presses.out.txt ====
+B6570 (4:19 PM), STATED by the lead: the profile taken as MEASURED on one press. Corrections from the engine's owner, STATED by file: the rough lit batch and
+  its two atlases are already drawn in the lobby, only the help atlas is hidden; the live fence gate trips when turn 1 draws over 50 ms, later turns return
+  early at src/capture/api.ts 548. Whether the headset's browser gives KHR_parallel_shader_compile: UNKNOWN until read on a headset; no line rests on it.
+MISSES FIRST:
+  N1  a9 ITSELF STARTS A CPU PROFILER OF ITS OWN, at 200 us, about 0.17 s after every press (a9.mjs line 169; it stood in a8 before it). I did not name it in
+      my words before the second press, where 1 ms and no finer was the lead's line for the profiler I added. It ran through the stands of all 14 presses.
+      Whether it changes the stands: UNKNOWN. MEASURED beside it: of the second press's sample spacings under 900 us, 1,076 lie before a9's start (of 9,086
+      spacings) and 198 after (of 14,573), so a9's profiler is not what laid most of them; their cause stays UNKNOWN.
+  N2  In my 3:44 PM print the draw calls of turn 1 are right (80), but the profile's edges sit about 17 ms late against a9's clock: the one burst of work the
+      profile shows at the start of the stand of turn 4 is the end of turn 3.
+  N3  Fences: the reader counts fenceSync by turn; it does not count getSyncParameter. "Signalled" below is worked from the file's lines 546 to 551
+      (a turn with a fence standing draws only if the fence reads signalled), not read from the browser.
+(a) HOW LONG THE LOBBY STOOD BEFORE EACH PRESS, MEASURED, all 14 presses (12 of B6519, P1, P2): a9 presses as soon as Sit down is offered, 9.37 to 10.78 s
+    after the address. The lobby's redraw callbacks ran on 40 to 47 turns before the press. ONE LOBBY TURN IS LONG IN EVERY PRESS: its callbacks begin 6,376
+    to 7,488 ms before the press and end 535 to 878 ms before it (turn -2 in 12 presses, turn -1 in T2 2 and T2 4). So the lobby had stood, drawn, for
+    0.5 to 0.9 s when it was pressed. In P2, by the profile, from that turn's start to the press (6,485.5 ms): page's thread AT WORK 6,464.7 ms, IDLE 18.2 ms;
+    5,343.3 ms of it own time in getProgramParameter, texSubImage2D 166.6, (program) 270.3. The load before it (3,126.6 ms): at work 2,858.3, idle 268.1.
+(b) THE LAST FUNCTION BEFORE AND THE FIRST AFTER EACH IDLE STAND, P2, from the profile:
+    Press to turn 1 (6,792.0 ms): not one idle run but nine of 50 ms or over; the three longest 773.0 ms (2,234.5 to 3,007.5 ms after the press), 1,484.5 ms
+    (3,008.5 to 4,493.0) and 2,309.8 ms (4,497.8 to 6,807.6). Before the 773.0: B < te < (anonymous) index-C6eN8f4K.js:4219:676238, the sound loader's
+    queue (src/sound/loader.ts, near line 441, STATED). Before the other two: (program), the browser itself outside any function. After the last: tick, the
+    reader's own redraw callback, which is turn 1. 94 bursts of work lie inside the stand: (program) 415.5 ms, the sound loader 53.0 ms, decode under Qe
+    23.2 ms, sitDown 1.1 ms; NONE inside the library's redraw loop.
+    Turn 4 to turn 5 (3,791.8 ms): one idle run of 3,792.1 ms. Before: (program). After: the game's step under follow under the page's redraw loop
+    (e < a < near < s < step < l < follow, index-C6eN8f4K.js:7171 and 7003), which is turn 5.
+(c) REDRAW CALLBACKS INSIDE EACH STAND, MEASURED by a9's record in all 14 presses: 0 between the press and turn 1; 0 inside each long stand once the turn's
+    own work has ended. By the profile in P2: 0 in both idle stands.
+(d) WHETHER TURN 2 DREW WITH THE FENCE SIGNALLED. MEASURED, draw calls / fences laid, by turn, two kinds of press:
+    10 of 14 (TIP 2, 3, 6; P1; P2; T2 1, 3, 4, 5, 6): turn 1 sends 80 draw calls (81 on T2) and lays NO fence; turn 2 sends 81 and lays the first fence;
+       turns 3 and 4 send 0; the next 81 come on turn 5 (turn 6 in TIP 3), with a new fence. In these turn 2 drew with NO FENCE STANDING.
+    4 of 14 (TIP 1, 4, 5; T2 2): turn 1 sends 80 (81) AND lays a fence; turn 2 sends 0 draw calls; the next 81 come on turn 3 (TIP 1, T2 2) or turn 4
+       (TIP 4, 5), after the 5 s stand between turns. In these turn 2 did not draw.
+    So in no press of the 14 did turn 2 draw with a fence standing. Turn 1's whole callback took 117.0 to 203.7 ms in all 14, over the gate's 50 ms, yet it
+    laid a fence in 4: the gate reads the draw's own ms (api.ts 584 to 589), which the reader does not hold: UNKNOWN.
+    In P2 the second idle stand begins on turn 4, two turns after turn 2 laid the fence, and ends with turn 5's draw.
+
+==== B6570 (5): ONE THIRD PRESS ON THE TIP, THE LOBBY STANDING 60 s FIRST. WORDS AND FORECAST BEFORE THE RUN, written 4:25:33 PM MT Dec 11 ====
+THE LINES (committed with these words): a10.mjs = a9.mjs and ONE added line (after Sit down is offered the reader waits 60,000 ms, then presses as before);
+  the diff is b6301/q22/a10_against_a9.diff.txt and here:
+    163a164
+    >   { const LOBBY_MS = Number(process.argv[6] || 0); if (LOBBY_MS > 0) await new Promise((r) => setTimeout(r, LOBBY_MS)); } // B6570 (5): the lobby stands this long, offered and untouched, before the press
+  prof_hook.mjs and prof2.mjs unchanged (1 ms asked; profile to /dev/shm/b6547/profile_P3.json; Profiler.start when the page is found, so it lies on the
+  load, the 60 s and the press; stop when turn 7 has begun). seq22.sh.txt: no press under 1,720 MB free, killed at 1,600; one browser; tip's dist back after.
+SAID BEFORE: a9's own 200 us profiler after the press (N1) is LEFT AS IT IS, so that this press differs from the second in one thing, the 60 s. Beside the
+  press during the 60 s: the reader's own callback each frame, and prof2's one small evaluate a second (about 60 more of them than in the second press).
+THE LIMIT: it does not read the drawer's process; a stand with the page idle is named not the page's own work, and no more. One press is one press.
+FORECAST:
+  U1  The profile comes back whole (about 90 s of it). Trust 8 in 10.
+  U2  During the 60 s the page's thread is idle for over 55 s; the page's redraw loop sends no draw call (by file it returns once the lobby is drawn). 8 in 10.
+  U3  Press to turn 1: under 2.0 s (it was 6.79 to 9.36 s in 14 presses, each pressed 0.5 to 0.9 s after the lobby's long turn). Trust 6 in 10. If it stays
+      over 6 s, the stand does not come from what the lobby left with the drawer.
+  U4  The first long stand after turn 1 (about 5 s, inside the call or between turns) is STILL over 4 s. Trust 6 in 10.
+  U5  The second long stand (about 4 s) is STILL over 3 s. Trust 6 in 10.
+  U6  Turn 2 draws with no fence standing, as in 10 of 14. Trust 7 in 10.
