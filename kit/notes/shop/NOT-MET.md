@@ -771,3 +771,18 @@ Nothing here is mended, named, offered or laid; no mend is opened (the lead's B6
   tips Donnie's things in the left hand's 8 (STATED, the bottle); the hand's balls against Donnie's two things;
   anything after 3 s.
 - FALLEN FORECASTS since mail 454: none (P1 to P3 met, section 156).
+
+## Brought up to mail 458 (written 4:03 PM MT, Dec 11, 2026, by the clock)
+
+- THE CONTROL OF B6566 (3) MET (sections 159, 160): place 1 set against place 1 as bought, 100 of 100 pairs equal.
+- THE READ OF THE 66 PLACES, RUN ONCE (section 160): 46 read, 20 counted out in every start (why NOT READ; section
+  161 opens it). Fallen forecasts: R1, K4, R3, R7.
+- WHICH HAND THE GAME SENDS WHEN NO HAND IS ASKED: NOT READ. The scripted source takes no take with no hand named.
+- By the print, a set thing and 10 seeds: the dice, the darts and the quarters each have list places where both
+  hands read pushed 0, tipped 0, glass.You 0 and held 10 of 10; the bottle rocket and the flare have none for the
+  right hand. No place is named for the game.
+- B6562 (5), by record (section 158): the bottle is first moved by the hand's push in 151 and by the struck
+  glass.You in 29 of the right hand's 180; on ticks 18 to 31 after the asking. The sleeve's cloth: NOT READ.
+- STILL NOT READ: why the 20 are counted out; the 30 cells of section 154; why glass.You stands on the quarters'
+  turn 195; what tips Donnie's things in the left hand's 8; the hand's balls against Donnie's two things; anything
+  after 3 s; a cloth read at any place.
