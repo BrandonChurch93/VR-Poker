@@ -186,6 +186,11 @@ points to a block at its foot. Nothing is built.
     tool; read again Dec 8) already holds it: the join's film's
     upper lip 1.26 to 5.28 mm higher than ecafd11e's at the
     laugh's peak, the join's rough within 0.09. Not found by me.
+40. Added 3:10 PM MT, wrong word 37: I wrote that whether a px shows
+    the join's film's higher lip is NOT READ. My own paper of Dec
+    10 (B5893, lines 104 to 113) holds px by part at the laugh:
+    the join's film 2,321 px of upper teeth, the standing film
+    1,508 on the same turn. The cause is not parted there.
 
 ## The 169 rows red by value on the standing folder
 

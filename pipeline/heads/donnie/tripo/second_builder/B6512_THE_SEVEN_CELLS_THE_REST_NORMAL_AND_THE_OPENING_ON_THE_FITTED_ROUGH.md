@@ -1009,3 +1009,35 @@ film; 1.26 mm over ecafd11e's). The other four of his records
 that name db9ba1f1 hold no "what" line but one (mouth_inside_row_
 on_two_join_commits.json, B3548, a unit test run on two join
 commits); their bodies are NOT READ.
+
+## SET RIGHT: px of the join's film at the laugh ARE in a paper (3:10 PM MT)
+
+A wrong word of mine above: "whether a px shows it is NOT READ".
+The second builder's own paper of Dec 10,
+B5893_THE_HEAD_FROM_THE_SEAT_AT_THE_TIPS_TURN.md (jobs 1091, 1092;
+no head file changed), drew "tip" = the join's own pair (rough
+6d6ee6fb, film db9ba1f1) beside the standing pair, from the seat,
+at the laugh, and counted px by part in a fixed box
+(700,515,885,615). Its lines 104 to 113, MEASURED there, carried
+here as STATED from that paper (not drawn again):
+
+| pair and turn | head | mouth or gums | teeth_upper | teeth_lower |
+|---|---|---|---|---|
+| film, tip's pair, tip's turn | 15,447 | | 2,321 | 838 |
+| film, standing, tip's turn | 13,883 | 2,176 | 1,508 | 872 |
+| film, standing, my turn | 14,273 | | 1,468 | 690 |
+
+So in that box the join's film showed 2,321 px of the upper teeth
+where the standing film showed 1,508 on the same turn. That paper
+does not name the upper lip's height as the cause and neither do
+I: the two films' mouths differ too (its point 5, "this
+difference is the file's (the second mouth's)"). UNKNOWN which
+part of the 813 px is the lip's.
+His other three records that name db9ba1f1, opened now for what
+they are (STATED from their bodies): mouth_inside_row_on_two_join_
+commits.json (teeth px rows, a unit test on two join commits);
+disc_against_his_landed_pair_and_film_db9ba1f1.json (the eyes'
+discs); eye_disc_row_by_parts_pair_db9ba1f1_...json (the eye disc
+row by parts); and turned_under_the_lip_by_part.json (triangles
+turned in the rows' box at two speech faces), whose_teeth_px.json
+(draws and parts). None is of the upper lip at the laugh.
