@@ -908,3 +908,16 @@ unknown_lines_papers_lines_499_to_880_against_its_records.json;
 The table's 416 and 178 were not sought in their own records in
 this check: NOT READ here.
 Forecasts in all: 159 cells, 49 not held, 2 not judged.
+
+## The same check on the one page's items 56 to 72: FORECAST (4:43 PM MT)
+
+Tool at 700532846 unchanged. Lines 261 to 384 of B6356_4_THE_
+TABLE_AS_IT_STANDS_ONE_PAGE.md against all 129 json records of
+b6437 (mine) and, beside them, the records of his that those
+items name: chin_before_the_body_on_the_page.json and lid_looks_
+on_the_file.json. Forecast:
+- G1: 70 to 90 in 100 of the numbers read are found in a record.
+- G2: of those found in none, read by eye, none is a count that
+  a record holds under another value.
+With so many records a number may be found by chance; the check
+is weaker here than on the two papers, and says so.
