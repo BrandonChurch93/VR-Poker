@@ -4876,3 +4876,33 @@ On every tick: how far the ashtray stands from where it stood at the night's sta
 - A3: happenings that name the ashtray. FORECAST: none.
 
 LIMITS, said before the run: pushWith is asked on a copy alone, with no other thing in the list; the hand's point of the tick before is the table's own handWas read before the step. A forecast that falls is said as fallen; it is a found thing by name, not mended, and the table's and the hands' to read through the lead.
+
+## 92. The lead's B6217: the ashtray as found; the stand-in of (3) as found, both counted bars missed; one read in words, forecast first (6:52 AM MT)
+
+Section 91 went up as 3e0a08a8. MEASURED before its push: approved status empty, 15 OK, `npx tsc --noEmit` exit 0, units exit 0, 75 passed, 3 expected fail of 78, 181.93 s.
+
+THE ASHTRAY AS FOUND, MEASURED (`npx tsx /tmp/fg/lv/cfg/ashtray.mts`, exit 0, tree 1c6baf8b, the print /tmp/fg/lv/ashtray.txt): A1, A2, A3 MET. The ashtray stands at (-0.152, 0.755, 0.182), radius 0.0690, half 0.0150. Ticks inside the push's shape: seed 1987, 6011 to 6019; seed 2, 6216 to 6223; seed 5, 6564 to 6571; seed 9, 6524 to 6531. pushWith on a copy names it on 0 of the 33. It stands over 1 mm from its place on 0 of 4 nights (the most 0.00 mm). No happening names it.
+
+THE LEAD'S B6217 (6:35 AM MT), in short: the tipped glass's cause is taken as placed (the two solids differ); (3) one scratch measure, a stand-in and no offer, the hands' file changed on a scratch branch alone: the way over what stands also reads the table's push reach, a margin of my choosing written down, the raise inside 10 to 80 mm; bars: tipped glass 0 of 900, never held no more than 52 of 900, both test groups read, every pinned row that moves listed by name and none pinned again; (4) after it the from-over way for the 52 starts; (5) I mail neither owner; (7) one mail when (2) and (3) are read.
+
+THE STAND-IN: scratch/shop_wire_builder-pushreach e21a994c826299a396696195bb6d5d563b0035d4, off 1c6baf8b; src/hands/sources/scripted.ts alone, 21 lines added, none taken out. The bars and my forecast stand in that commit's message, pushed before the first run (units before the push exit 0, 75 passed, 3 expected fail of 78, 184.46 s; approved status empty, 15 OK; tsc exit 0). Margin chosen: 0.014 m on the flat reach and on the height, the one the way already keeps (KEEP_OFF_M + REST_OVER_MORE_M).
+
+AS FOUND, MEASURED (`npx tsx /tmp/fg/lv/cfg/tipped.mts`, tree e21a994c, exit 0 in 377 s, the print /tmp/fg/lv/tipped.p.txt):
+
+- B1 NOT MET: "tipped" and "spill" for the player's own glass in 65 of 900 (58 on 1c6baf8b). F1 (8, range 0 to 30) FELL. Right hand: rocket 5 (9, 14, 46, 54, 58), darts 24, quarters 15, flare 14, each the same seeds as on 1c6baf8b; dice 7 (10, 14, 17, 46, 50, 54, 58), where 1c6baf8b had 0. Left hand 0. Before the asking 0. Held and tipped in 48.
+- B2 NOT MET: never held 53 of 900 (held 847; 52 and 848 on 1c6baf8b). The one more is in the dice, right hand (held 89 of 90). F2 (52, range 40 to 56) is inside its range and over the bar.
+- B3 not yet read.
+Mailed at once to the lead as Mail 400 (6:51 AM MT).
+
+THE CAUSE, STATED, not measured: the same seeds in four of the things say the way was handed back not raised. The table's own two dice stand at (0.088, 0.158) and (0.131, 0.145) (src/scenes/table/layout.ts, key 8), a die 0.016 m across (src/scenes/table/kinds.ts line 50); the bought rocket slept at (0.180, 0.150) in read H. A die inside the push's reach and margin at the grip itself, where the arc is 0 at every raise, lets no raise clear. Why the bought dice tip the glass on the stand-in is UNKNOWN.
+
+THE READ IN WORDS (scratch /tmp/fg/lv/cfg/why.mts, read-only, in no branch; run once on the tree 1c6baf8b and once on e21a994c; the 58 starts and the 7 dice starts, right hand):
+
+For each start, from the asking to the tick the hold is given (or the end where never held), on the world's hand: the wrist's greatest height; each standing thing other than the thing taken that the grip point stands inside the stand-in's shape of (0.045 m and the radius and 0.014 m, flat; the top no lower than the point less 0.039 m), with its first and last tick; the things inside on the last tick read; the glass's first move over 1 mm with the grip point's height over its top.
+
+- W1: in the 58 starts, the wrist's greatest height the same on the two trees to 0.01 mm. FORECAST: 58 of 58 (not raised).
+- W2: in the 58 starts on e21a994c, a standing thing other than the glass inside the shape on the last tick read. FORECAST: 58 of 58; a die of the table's in the rocket's, the quarters' and the flare's; a dart of the buy or a die in the darts'.
+- W3: in the 7 dice starts, the wrist's greatest height differs between the trees by over 5 mm. FORECAST: 7 of 7 (raised on the stand-in).
+- W4: in the 7 dice starts on e21a994c, the grip point no more than 39 mm over the glass's top when the glass first moves. FORECAST: 7 of 7.
+
+LIMITS, said before the run: the world's hand, not the way read ahead (the phase is the script's own); "the last tick read" is the tick the hold is given, not the end of the reach; a start never held is read to the end of its ticks.
