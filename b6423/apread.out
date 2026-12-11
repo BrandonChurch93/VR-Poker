@@ -1,0 +1,21 @@
+==== (4) the lead's sum against the stills
+   a colour [10, 2, 2] has luma 4.39 (0.299, 0.587, 0.114); 12 over that is 2.73
+   if the page takes the stored numbers as LINEAR light (glTF's rule for COLOR_0; NOT read in src): at a light of 1 the screen colour is [56, 22, 22], luma 31.9; it reads luma 12 at a light of 0.249; with no tone curve counted
+   the stored colours of the 419 rows of part 5 (lining): [10, 2, 2] x 419 (1 colours)
+   70 degrees: px whose 64 cells are all lining 39: luma least 0.3, middle 1.2, 95 in 100 under 4.6, greatest 72.6; under 12: 38 (0.974); exactly [0, 0, 0]: 0; the commonest colours: [1, 0, 0] x 10, [4, 0, 0] x 7, [3, 0, 0] x 4, [7, 2, 1] x 3, [11, 2, 1] x 3, [5, 0, 0] x 3
+      the mouth's parts by the lay (teeth, gums, tongue, lining): 501 px, corners x 604 and 658 (55 px wide), y 359..377; in the box px under luma 12: 50, under 24: 57, under 40: 95; of the parts' px, under 12: 0.098; the px under 12 by tenths of the width, left to right: [16, 0, 0, 0, 0, 0, 0, 0, 15, 18] (outside the corners: 1)
+   13.3 degrees: px whose 64 cells are all lining 2179: luma least 0.0, middle 1.2, 95 in 100 under 4.6, greatest 4.6; under 12: 2179 (1.000); exactly [0, 0, 0]: 128; the commonest colours: [1, 0, 0] x 535, [4, 0, 0] x 499, [7, 2, 1] x 192, [3, 0, 0] x 165, [11, 2, 1] x 130, [0, 0, 0] x 128
+      the mouth's parts by the lay (teeth, gums, tongue, lining): 18042 px, corners x 420 and 753 (334 px wide), y 356..469; in the box px under luma 12: 2321, under 24: 2846, under 40: 4284; of the parts' px, under 12: 0.128; the px under 12 by tenths of the width, left to right: [677, 83, 1, 0, 5, 21, 0, 8, 596, 928] (outside the corners: 2)
+   the drawer's c4 (page's own instant, draws' eye, 1080 x 1080), the opening's box x 497..580, y 529..556 grown 4 px: px under luma 12: 123, under 24: 154, under 40: 209; the px under 12 by tenths of the width: [15, 0, 0, 0, 0, 0, 0, 1, 61, 46] (outside the corners: 0)
+==== (5) the copy of the approved laughing mouth (R4 F2; /dev/shm/mi/apcopy/F2.png; crop x 1650..1939, y 480..647, 290 x 168)
+   at its own size: px under luma 12: 414; under 24: 1748; under 40: 2604; exactly [0, 0, 0]: 0; the least luma 2.7 at (85, 71) of the crop, colour [9, 0, 0]
+   the opening by the rule: 3610 px, corners x 56 and 244 of the crop (189 px wide), y 47..107; of its px under luma 12: 0.115, under 24: 0.484, under 40: 0.721; its darkest tenth of px: luma under 11.5
+   the px under luma 12 by tenths of the width, left to right: [57, 239, 79, 6, 16, 10, 0, 0, 7, 0] (outside the corners: 0)
+   the px under luma 24 by tenths of the width, left to right: [142, 326, 367, 280, 228, 135, 29, 4, 232, 5] (outside the corners: 0)
+   the px under luma 40 by tenths of the width, left to right: [182, 336, 452, 345, 296, 197, 151, 198, 360, 87] (outside the corners: 0)
+   px under luma 40 in the left half: 1596; their luma least 2.7, middle 16.6; mean colour [33, 11, 10]
+   px under luma 40 in the right half: 1008; their luma least 5.4, middle 26.9; mean colour [47, 18, 15]
+   brought to the size of read K at 70 degrees (mouth 55 px wide): 0.291 times, Lanczos, 84 x 49: px under luma 12: 46; under 24: 132; under 40: 212; [0, 0, 0]: 0; the least luma 1.8
+   brought to the size of the drawer's c4 (mouth 84 px wide): 0.444 times, Lanczos, 129 x 75: px under luma 12: 104; under 24: 330; under 40: 505; [0, 0, 0]: 0; the least luma 3.6
+   brought to the size of read K at 13.3 degrees (mouth 334 px wide): 1.767 times, Lanczos, 512 x 297: px under luma 12: 1337; under 24: 5425; under 40: 8107; [0, 0, 0]: 0; the least luma 1.8
+the picture: /dev/shm/mi/b6423/b6423_approved.png, 2078 x 1132, 425,717 B
