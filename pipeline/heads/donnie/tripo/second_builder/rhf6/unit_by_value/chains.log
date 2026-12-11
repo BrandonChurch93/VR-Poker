@@ -20,3 +20,16 @@ chain 3b exit 0 1217 s 11:24:25 PM
 rows 3b exit 0 11:24:31 PM
   rows 362 ; passed 110 (standing folder 190 ); not passed by value 135 ( 169 ); for no reading of this file 117 ( 3 ); red now, not there 78 ; red there, not now 0 ; by value now, not by value there 0 ; by value there, not by value now 33
 after: main 0 files differing; free 2738 MB; done 11:24:31 PM
+chain 8 start (trial_chain_8_the_fitted_pair.sh points,stills,read,neck), free 2729 MB; main 2e4d74cee 11:32:09 PM
+chain 8 exit 0 1186 s 11:51:55 PM
+rows 8 exit 0 11:52:01 PM
+  rows 362 ; passed 101 (standing folder 190 ); not passed by value 166 ( 169 ); for no reading of this file 95 ( 3 ); red now, not there 87 ; red there, not now 0 ; by value now, not by value there 18 ; by value there, not by value now 22
+     BY VALUE NOW, NOT THERE: Donnie's laugh's hold opens under the upper teeth and bares no more of them than the peak (B4288 (4)) film, the hold the lead carried (B4383 (1): jawOpen 0.60, mouthUpperUp 0.22), by points 
+     BY VALUE NOW, NOT THERE: Donnie's laugh's hold opens under the upper teeth and bares no more of them than the peak (B4288 (4)) film, the laugh's hold as the join lays it, by points at face x 0: the mouth stands open
+     BY VALUE NOW, NOT THERE: Donnie's laugh's hold opens under the upper teeth and bares no more of them than the peak (B4288 (4)) film, the laugh's hold as the join lays it, by points at face x 0: the upper lip's foot 
+     BY VALUE NOW, NOT THERE: Donnie's laugh's hold opens under the upper teeth and bares no more of them than the peak (B4288 (4)) rough, the hold the lead carried (B4383 (1): jawOpen 0.60, mouthUpperUp 0.22), by points
+     BY VALUE NOW, NOT THERE: Donnie's laugh's hold opens under the upper teeth and bares no more of them than the peak (B4288 (4)) rough, the laugh's hold as the join lays it, by points at face x 0: the mouth stands ope
+     BY VALUE NOW, NOT THERE: Donnie's laugh's hold opens under the upper teeth and bares no more of them than the peak (B4288 (4)) rough, the laugh's hold as the join lays it, by points at face x 0: the upper lip's foot
+     BY VALUE NOW, NOT THERE: Donnie's mouth corners at the laugh's hold show no dark px of the mouth's piece (B4220 (5)) rough, the laugh's hold, 26.3 handed to setCamera, drawer gl, the corner at picture right: none of
+     BY VALUE NOW, NOT THERE: Donnie's mouth corners at the laugh's hold show no dark px of the mouth's piece (B4220 (5)) rough, the laugh's hold, 26.3 handed to setCamera, drawer ss, the corner at picture right: none of
+after: main 0 files differing; free 2729 MB; done 11:52:01 PM
