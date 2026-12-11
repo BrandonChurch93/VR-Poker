@@ -3811,3 +3811,24 @@ over 0.1, 0.25, 0.5 and 1.0 mm; the greatest change; their box. Tool
 `hairline_px_that_change_from_the_seat_by_a_records_places.py` (the forecast tool's seat readers letter for letter); job 1159.
 What it can say: how many px of the seat's picture have another place in front. What it cannot: the light on the moved
 triangles (normals are not changed, B4600), so not what a reader sees. It names no bar and moves none; no file written.
+
+## 5:10 PM MT, Dec 10: job 1159 read (110 s): the px of the seat's picture that QH4's 36 places would change: MEASURED by count
+
+Record `qh4/hairline_qh4_px_from_the_seat.json` (.log beside), on the standing rough 0ede6f9a, checkout 185d15c0a, 0 files
+differing. A count in memory; no head file written. Picture 1600 by 900.
+
+| seat read | px our head covers, standing / with the moves | outline px came / went | px whose depth changes over 0.1 / 0.25 / 0.5 / 1.0 mm | px that change at all | greatest change mm | box of the px over 0.25 mm (columns; rows) |
+|---|---|---|---|---|---|---|
+| 26.3 | 198,690 / 198,690 | 0 / 0 | 5,586 / 3,519 / 1,980 / 682 | 10,510 | 34.859 | 688 to 952; 161 to 312 |
+| 13.3 | 635,668 / 635,668 | 0 / 0 | 12,360 / 8,701 / 5,574 / 2,480 | 20,744 | 35.315 | 576 to 1105; 0 to 174 |
+| 26.3 mirrored | 198,939 / 198,939 | 0 / 0 | 5,261 / 3,468 / 2,181 / 830 | 9,957 | 32.315 | 692 to 956; 159 to 308 |
+| 13.3 mirrored | 634,656 / 634,656 | 0 / 0 | 13,069 / 8,905 / 6,158 / 3,069 | 20,295 | 33.923 | 582 to 1113; 0 to 169 |
+
+Read of it, STATED:
+- The head's outline does not change by one px from any of the four seats.
+- The greatest move of a point is 1.489 mm, yet px change by up to 35.3 mm. So at some px the place in front goes from one
+  layer of our draws to another (a layer in front gives way to one about 3 cm behind, or the other way). How many px do
+  that, and where, this tool does not print (its last step is over 1.0 mm). UNKNOWN until counted; a new tool file, as this
+  one's numbers are written.
+- This is depth, not light: it does not say what a reader sees at 1x (B3311 stays unread without a file).
+Nothing built; no bar named or moved; the ONE build stays unspent.
