@@ -3738,3 +3738,15 @@ counted on; wrote: none). A write of QH4's record would change 36 rows of the he
 those rows; the moves differ from the record's by at most 0.0000005 mm; least move 0.024 mm, greatest 1.489 mm, mean
 0.732 mm; the accessor's min and max stay, so the JSON part and the byte count would stay. The rough 0ede6f9a is unchanged
 (sha256 read after). Nothing built; the ONE build stays unspent.
+
+## 5:01 PM MT, Dec 10: a reader of the five bars ON A FILE, and the row read on the standing rough: words pushed BEFORE the read
+
+The forecasts count a rule in memory. A written file, if the lead rules one, must be read on what the file holds. So a
+reader is pushed now: `hairline_five_bars_on_a_written_rough_against_the_standing.py` reads the standing rough (--in) and a
+written rough (--trial), takes the moves as the two files' places differ, and reads the five bars of 4:12 AM, none moved,
+with the forecast tool's own readers letter for letter; each bar is said by value, "met" or "red"; it says too whether
+indices, normals, shapes and every other draw's places are the same in the two files.
+THE READ NOW (job 1158): --trial the standing rough itself: the row as it stands, before any file (a row is red first in
+its own commit before any head file). Forecast from the records: bar 1 red (29 over 3 mm, greatest 3.44 mm); bars 2 to 5
+met with no point moved (the cells as standing). If the reader reads otherwise, the reader is wrong and I say so.
+No head file is written; nothing built; no bar named or moved.
