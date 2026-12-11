@@ -6331,3 +6331,8 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - MEASURED: F1 table's draws on rough 25 of 20; F2 Sal's head group 5 of 4; F3 Donnie's head group 5 of 4 (drawlines rough, exit 1, 61 s; print's bytes equal 3d532969's print by `cmp`, 2 files). F4 Vince's rest mouth: still's bytes equal 3d532969's still by `cmp`, 2 files; against ec9a27e2: 215,723 px differ, 35,487 outside the "tenth" box, 2,151 outside the widest. All four read as on 3d532969; all four STAND.
 - Paths: kit/notes/whole_game_join_tools/b5992_faults/drawlines_rough.0743e0b4.log.txt; kit/notes/whole_game_join_tools/stills_b5839/where_vince_0743e0b4_vs_ec9a27e2_film.txt; kit/notes/whole_game_join_tools/stills_b5839/0743e0b4/.
 - Next by B5992 (4): at the third reader's END on 0743e0b4, the placer alone three times, then a mail of what a move would rest on. No move without the lead's word.
+
+### Heartbeat (clock read 5:10:54 PM MT, Dec 10)
+- (1781) mailed to the lead after a clock read of 4:55:06 PM MT: the four found faults on 0743e0b4 all read as on 3d532969, all STAND.
+- Waiting for the third reader's END on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (STATED by him 4:54:31 PM: 44 of 83 files ended, failed 9 = the named nine, none off the list). PR129 (n27_prio.keep129, the placer alone three times) is written and NOT queued.
+- Chain alive (pid 26565), idle; whole tree on 0743e0b4, status 0 lines; disk 1,213 MB free. Nothing laid; tip stays 3d532969e4cbbdee711ac2e2ff9962a75e84be64.
