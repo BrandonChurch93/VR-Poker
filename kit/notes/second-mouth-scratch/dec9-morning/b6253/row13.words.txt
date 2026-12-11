@@ -1,0 +1,21 @@
+Written 8:04:06 AM MT Dec 11 (clock read).
+row13, WORDS AND FORECAST, pushed before the run. The second mouth's builder. A read at rest (B6168 (3)): kept logs only,
+no draw, no browser process, nothing made, no test file opened.
+
+WHY: Mail 453's NEXT. Row 13 px by px stands on my UNKNOWN list, and no ruling is needed for a read at rest.
+
+WHAT IT READS: the row's own line ("corners on the trial head") in the kept logs of c103, c104, c105 and c106, with
+python3 row13.py <the four logs>. It sums the line's own numbers against the row's own bars. No bar moves.
+
+FORECAST
+ R1. The sum left gap + row + right gap equals the mouth's width in each log. (12 + 130 + 15 = 157.)
+ R2. The picture's left gap stands inside its bar in each log.
+ R3. The picture's right gap is short of its bar's floor by 5 to 6 px.
+ R4. The row is over its bar's ceiling by 8 to 9 px.
+ R5. The four logs give the same numbers.
+ R6. No kept SCRATCH line of the teeth page names a corner: so "px by px" stays UNKNOWN after this read; it would take a
+     print in a draw, and no draw is open to me.
+WEAKNESS: it is sums on one printed line; it says how far, not why. It names no cause and no part.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
