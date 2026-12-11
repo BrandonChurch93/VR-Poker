@@ -67,3 +67,34 @@ ecafd11e; page tree 3ee7ed375; from the seat at 26.3; three columns; Lum by 0.21
   one shape that lifts the upper lip, with mouthSmile (0.75; 1) drawing the corners up and out; which of the two sets the
   foot's height at the end teeth's x: UNKNOWN. The read that would say: lip_foot_by_points.py at the end teeth's face x,
   each shape alone at its weight, beside the teeth's foot there as his file gives it. No file of mine is changed for it.
+
+## B6299 (2), the one line (written 11:27 AM MT, Dec 11; by file, no run)
+
+THE LINE: I HOLD the near-black px to be the GROUND side of the two sky-and-ground lights where no spot reaches:
+world.light.lamp-bounce, made at line 734 of the page's src/world/lights.ts (tree 3ee7ed375), its ground #000000 at line 27
+of config/look.json; and world.light.fill, line 732, its ground #120c08 at line 114 of config/look.json. Both files are the
+world's light's owner's (STATED; not mine to edit, not mended). This is a HOLDING, not a measure: the lines and the colours
+were read again by file at the time above; the page was not drawn for it. The draft under it is as written at 9:40 AM.
+
+## B6299 (2): the near-black px, a found thing of the light: which light and which line of whose file I HOLD it to be
+(written 9:40 AM MT, Dec 11; by file and by my own arithmetic; NO RUN, no draw; nothing here is MEASURED on the page but the
+counts of job 1267's record, which ran WITH ITS NECK STEP AND THE JOIN'S FIT LEFT OUT. Not mine to mend and not mended.)
+- WHAT I HOLD: the two sky-and-ground lights' GROUND side, where no spot reaches. world.light.lamp-bounce (the page's
+  src/world/lights.ts line 734 in tree 3ee7ed375; config/look.json lightGroups.lamp.bounce: sky #ffe6c2, ground #000000;
+  1.176 in the still's record) and world.light.fill (line 732; lightGroups.fill: sky #6a5a4a, ground #120c08; 1.5 live).
+  Both files are the world's light's owner's; config/look.json is not mine to edit (the first builder's rule 9).
+- WHY, by the record (qh4/x5_rest_near_black_by_the_heads_triangles.gl.26.3.json, the standing rough): of the 4,469
+  near-black px 2,688 are turned from world.light.man-top-donnie (line 725, by makeMenSpot at line 691; it stands at
+  0.76, 2.51, 0, steeply over the head) against 6,274 of the 37,487 other px of the head: 60% against 17% (my divisions).
+  A normal turned from a light that stands overhead is a normal that leans DOWN; a normal that leans down takes the
+  GROUND colour of both sky-and-ground lights, and the bounce's ground is #000000.
+- BY MY ARITHMETIC (a grey paint of Lum 44.4, the record's mean paint at those px; the two sky-and-ground lights alone; a
+  common short form of the ACES curve with three's 1/0.6, toneCurve "aces", exposure 1.0; the grade's gain left out): a
+  normal straight up reads about 25, 19, 12 of 255; level about 11, 8, 5; 45 degrees down about 2.5, 1.8, 1.2; straight
+  down 0. So the hair's dark paint falls under 8 in every channel from about level on down wherever no spot adds to it.
+- WHAT I DO NOT HOLD: that the lamp's shadow makes them. The head stands between the place and the lamp at 1,806 of the
+  4,469 (40%) and at 6,585 of the 37,487 others (18%); on the rough the men's top spots cast no shadow (line 792: film
+  alone), so the lamp is the one caster.
+- UNKNOWN: how many of the near-black px have a normal that leans down (the record holds no such count); what the
+  spots' cones add at each px (my tool knows no cone); whether the page lays any other light on the head than the ten of
+  the record. The read that would say, not run: the same tool with one more count, the normal's up part at each px.

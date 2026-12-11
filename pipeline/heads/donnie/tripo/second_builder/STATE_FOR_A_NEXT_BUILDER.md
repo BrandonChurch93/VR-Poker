@@ -1388,3 +1388,25 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
 - THE 5 UNREAD AT THE END, by name: the rough is the file its json names; point 1457 (rows C and SP); the fold's texels step
   nc1, two rows; the lower lids' probe's count. No end MET; none taken off a list.
 - Nothing placed, named, offered or laid; no sheet without the lead's word; x5 stays on scratch (a8b7eb27, in no commit).
+
+## 11:27 AM MT, Dec 11: chain 7d's end, the table of B6356 (4), B6299 (2)
+
+- Chain 7d (job 1287, 390 s against a forecast of 6,200 s: MISS):
+  the first-frame row passed; the lids' counted px on the software
+  drawer red by value, 7 px, red on the standing folder by its own
+  name too (my fifth wrong word: I forecast it passed there).
+- The x5 scratch copy, WITH THE NECK STEP: passed 169, red by value
+  188, unread 5 of 362. Standing folder: 190, 169, 3. A read on the
+  scratch file calls nothing MET.
+- B6356 (4), B6369 (3): the table is on paper at
+  B6356_4_ROWS_RED_BY_VALUE_BY_WHAT_MOVES_THEM.md (5a85595ae; tool
+  cbf5bc2d3, record b6356/). Groups STATED: shape 99, paint 19,
+  lamps and grade 13, mouth's piece 14, page 24; chain 8's 19 apart.
+- The one trial named there (the eight eyeLook shapes' position
+  rows at the lower lids' points; forecast 14 of 22) is NOT BUILT.
+  Build nothing of it before the lead's word.
+- B6299 (2)'s one line is at the foot of
+  B6313_ASKS_ANSWERED_ON_PAPER_BY_FILE.md: a holding, by file.
+- B6356 (2): the corner skin's smallest change stays on paper by
+  name and is not made.
+- Queue empty; next free job number 1288. Lists unchanged.
