@@ -1,0 +1,62 @@
+standing moved 0 outside 0 greatest 0.0 mean 0.0 turned [0, 0, 0, 0, 0, 0, 0] rounds None still named None made smaller None
+   front cells (his before ours over 1, over 3; ours before his over 1, over 3): browHisLeft 2058, 1277; 225, 0 ; browHisRight 1733, 696; 203, 0
+   seat o2S.film.open.png.record.json at 26.3 (his nearer over 1, over 3; ours nearer over 1, over 3): browHisLeft 1589, 986; 161, 0 ; browHisRight 1068, 603; 151, 0
+   seat o2S.film.open.13.png.record.json at 13.3 (his nearer over 1, over 3; ours nearer over 1, over 3): browHisLeft 6150, 3892; 639, 0 ; browHisRight 4162, 2302; 609, 0
+   bar 1 more: triangles with a moved corner 0 ; area under 1e-9 before, after 0 0 ; places split 0 ; against normals before>after 0>0 0>0 0>0 0>0 0>0 0>0 0>0
+H moved 51 outside 0 greatest 2.986 mean 0.707 turned [0, 0, 0, 0, 0, 0, 0] rounds None still named None made smaller None
+   front cells (his before ours over 1, over 3; ours before his over 1, over 3): browHisLeft 1693, 790; 616, 0 ; browHisRight 1581, 448; 421, 0
+   seat o2S.film.open.png.record.json at 26.3 (his nearer over 1, over 3; ours nearer over 1, over 3): browHisLeft 1273, 592; 449, 0 ; browHisRight 983, 456; 331, 8
+   seat o2S.film.open.13.png.record.json at 13.3 (his nearer over 1, over 3; ours nearer over 1, over 3): browHisLeft 5014, 2388; 1833, 4 ; browHisRight 3830, 1773; 1344, 25
+   bar 1 more: triangles with a moved corner 137 ; area under 1e-9 before, after 0 0 ; places split 0 ; against normals before>after 2>2 2>2 0>0 2>2 2>2 4>4 3>3
+N moved 51 outside 0 greatest 2.986 mean 0.654 turned [0, 0, 0, 0, 0, 0, 0] rounds 20 still named 0 made smaller 9
+   front cells (his before ours over 1, over 3; ours before his over 1, over 3): browHisLeft 1748, 802; 616, 0 ; browHisRight 1598, 455; 370, 0
+   seat o2S.film.open.png.record.json at 26.3 (his nearer over 1, over 3; ours nearer over 1, over 3): browHisLeft 1320, 604; 448, 0 ; browHisRight 988, 462; 285, 0
+   seat o2S.film.open.13.png.record.json at 13.3 (his nearer over 1, over 3; ours nearer over 1, over 3): browHisLeft 5201, 2466; 1828, 0 ; browHisRight 3874, 1800; 1161, 0
+   bar 1 more: triangles with a moved corner 137 ; area under 1e-9 before, after 0 0 ; places split 0 ; against normals before>after 2>2 2>2 0>0 2>2 2>2 4>4 3>3
+H at 0.78 moved 51 outside 0 greatest 2.99 mean 0.733 turned [0, 0, 0, 0, 0, 0, 0] rounds None still named None made smaller None
+   front cells (his before ours over 1, over 3; ours before his over 1, over 3): browHisLeft 1658, 775; 622, 0 ; browHisRight 1573, 440; 440, 0
+   seat o2S.film.open.png.record.json at 26.3 (his nearer over 1, over 3; ours nearer over 1, over 3): browHisLeft 1246, 578; 455, 0 ; browHisRight 980, 454; 341, 9
+   seat o2S.film.open.13.png.record.json at 13.3 (his nearer over 1, over 3; ours nearer over 1, over 3): browHisLeft 4914, 2336; 1857, 4 ; browHisRight 3806, 1758; 1377, 24
+   bar 1 more: triangles with a moved corner 137 ; area under 1e-9 before, after 0 0 ; places split 0 ; against normals before>after 2>2 2>2 0>0 2>2 2>2 4>4 3>3
+N at 0.78 moved 51 outside 0 greatest 2.99 mean 0.677 turned [0, 0, 0, 0, 0, 0, 0] rounds 22 still named 0 made smaller 9
+   front cells (his before ours over 1, over 3; ours before his over 1, over 3): browHisLeft 1725, 787; 622, 0 ; browHisRight 1587, 448; 386, 0
+   seat o2S.film.open.png.record.json at 26.3 (his nearer over 1, over 3; ours nearer over 1, over 3): browHisLeft 1305, 594; 454, 0 ; browHisRight 986, 460; 294, 0
+   seat o2S.film.open.13.png.record.json at 13.3 (his nearer over 1, over 3; ours nearer over 1, over 3): browHisLeft 5133, 2417; 1852, 0 ; browHisRight 3853, 1788; 1205, 0
+   bar 1 more: triangles with a moved corner 137 ; area under 1e-9 before, after 0 0 ; places split 0 ; against normals before>after 2>2 2>2 0>0 2>2 2>2 4>4 3>3
+N at 0.78, as float32 holds it moved 51 outside 0 greatest 2.99 mean 0.677 turned [0, 0, 0, 0, 0, 0, 0] rounds None still named None made smaller 36
+   front cells (his before ours over 1, over 3; ours before his over 1, over 3): browHisLeft 1725, 787; 622, 0 ; browHisRight 1587, 448; 386, 0
+   seat o2S.film.open.png.record.json at 26.3 (his nearer over 1, over 3; ours nearer over 1, over 3): browHisLeft 1305, 594; 454, 0 ; browHisRight 986, 460; 294, 0
+   seat o2S.film.open.13.png.record.json at 13.3 (his nearer over 1, over 3; ours nearer over 1, over 3): browHisLeft 5133, 2417; 1852, 0 ; browHisRight 3853, 1788; 1205, 0
+   bar 1 more: triangles with a moved corner 137 ; area under 1e-9 before, after 0 0 ; places split 0 ; against normals before>after 2>2 2>2 0>0 2>2 2>2 4>4 3>3
+H at 0.79 moved 51 outside 0 greatest 2.99 mean 0.742 turned [0, 0, 0, 0, 0, 0, 0] rounds None still named None made smaller None
+   front cells (his before ours over 1, over 3; ours before his over 1, over 3): browHisLeft 1648, 770; 627, 0 ; browHisRight 1570, 438; 447, 0
+   seat o2S.film.open.png.record.json at 26.3 (his nearer over 1, over 3; ours nearer over 1, over 3): browHisLeft 1243, 574; 456, 0 ; browHisRight 979, 451; 340, 10
+   seat o2S.film.open.13.png.record.json at 13.3 (his nearer over 1, over 3; ours nearer over 1, over 3): browHisLeft 4881, 2324; 1860, 4 ; browHisRight 3802, 1751; 1394, 25
+   bar 1 more: triangles with a moved corner 137 ; area under 1e-9 before, after 0 0 ; places split 0 ; against normals before>after 2>2 2>2 0>0 2>2 2>2 4>4 3>3
+N at 0.79 moved 51 outside 0 greatest 2.99 mean 0.683 turned [0, 0, 0, 0, 0, 0, 0] rounds 22 still named 0 made smaller 9
+   front cells (his before ours over 1, over 3; ours before his over 1, over 3): browHisLeft 1717, 784; 627, 0 ; browHisRight 1585, 447; 392, 0
+   seat o2S.film.open.png.record.json at 26.3 (his nearer over 1, over 3; ours nearer over 1, over 3): browHisLeft 1299, 590; 455, 0 ; browHisRight 985, 459; 295, 0
+   seat o2S.film.open.13.png.record.json at 13.3 (his nearer over 1, over 3; ours nearer over 1, over 3): browHisLeft 5101, 2400; 1855, 0 ; browHisRight 3847, 1782; 1216, 0
+   bar 1 more: triangles with a moved corner 137 ; area under 1e-9 before, after 0 0 ; places split 0 ; against normals before>after 2>2 2>2 0>0 2>2 2>2 4>4 3>3
+N at 0.79, as float32 holds it moved 51 outside 0 greatest 2.99 mean 0.683 turned [0, 0, 0, 0, 0, 0, 0] rounds None still named None made smaller 28
+   front cells (his before ours over 1, over 3; ours before his over 1, over 3): browHisLeft 1717, 784; 627, 0 ; browHisRight 1585, 447; 392, 0
+   seat o2S.film.open.png.record.json at 26.3 (his nearer over 1, over 3; ours nearer over 1, over 3): browHisLeft 1299, 590; 455, 0 ; browHisRight 985, 459; 295, 0
+   seat o2S.film.open.13.png.record.json at 13.3 (his nearer over 1, over 3; ours nearer over 1, over 3): browHisLeft 5101, 2400; 1855, 0 ; browHisRight 3847, 1782; 1216, 0
+   bar 1 more: triangles with a moved corner 137 ; area under 1e-9 before, after 0 0 ; places split 0 ; against normals before>after 2>2 2>2 0>0 2>2 2>2 4>4 3>3
+H at 0.8 moved 51 outside 0 greatest 2.99 mean 0.751 turned [0, 0, 0, 0, 0, 0, 0] rounds None still named None made smaller None
+   front cells (his before ours over 1, over 3; ours before his over 1, over 3): browHisLeft 1637, 768; 628, 0 ; browHisRight 1566, 437; 450, 0
+   seat o2S.film.open.png.record.json at 26.3 (his nearer over 1, over 3; ours nearer over 1, over 3): browHisLeft 1236, 568; 458, 0 ; browHisRight 975, 450; 351, 10
+   seat o2S.film.open.13.png.record.json at 13.3 (his nearer over 1, over 3; ours nearer over 1, over 3): browHisLeft 4843, 2316; 1870, 4 ; browHisRight 3791, 1743; 1409, 27
+   bar 1 more: triangles with a moved corner 137 ; area under 1e-9 before, after 0 0 ; places split 0 ; against normals before>after 2>2 2>2 0>0 2>2 2>2 4>4 3>3
+N at 0.8 moved 51 outside 0 greatest 2.99 mean 0.691 turned [0, 0, 0, 0, 0, 0, 0] rounds 22 still named 0 made smaller 9
+   front cells (his before ours over 1, over 3; ours before his over 1, over 3): browHisLeft 1709, 780; 628, 0 ; browHisRight 1582, 444; 394, 0
+   seat o2S.film.open.png.record.json at 26.3 (his nearer over 1, over 3; ours nearer over 1, over 3): browHisLeft 1286, 583; 457, 0 ; browHisRight 983, 457; 305, 0
+   seat o2S.film.open.13.png.record.json at 13.3 (his nearer over 1, over 3; ours nearer over 1, over 3): browHisLeft 5067, 2388; 1865, 0 ; browHisRight 3842, 1775; 1229, 0
+   bar 1 more: triangles with a moved corner 137 ; area under 1e-9 before, after 0 0 ; places split 0 ; against normals before>after 2>2 2>2 0>0 2>2 2>2 4>4 3>3
+N at 0.8, as float32 holds it moved 51 outside 0 greatest 2.99 mean 0.691 turned [0, 0, 0, 0, 0, 0, 0] rounds None still named None made smaller 24
+   front cells (his before ours over 1, over 3; ours before his over 1, over 3): browHisLeft 1709, 780; 628, 0 ; browHisRight 1582, 444; 394, 0
+   seat o2S.film.open.png.record.json at 26.3 (his nearer over 1, over 3; ours nearer over 1, over 3): browHisLeft 1286, 583; 457, 0 ; browHisRight 983, 457; 305, 0
+   seat o2S.film.open.13.png.record.json at 13.3 (his nearer over 1, over 3; ours nearer over 1, over 3): browHisLeft 5067, 2388; 1865, 0 ; browHisRight 3842, 1775; 1229, 0
+   bar 1 more: triangles with a moved corner 137 ; area under 1e-9 before, after 0 0 ; places split 0 ; against normals before>after 2>2 2>2 0>0 2>2 2>2 4>4 3>3
+float32: {0.78: {'greatestDifferenceOfAMoveMm': 8.940696734072162e-07, 'movedPointsWhoseRoundedMoveIsNotOver0': 0}, 0.79: {'greatestDifferenceOfAMoveMm': 8.816520354337776e-07, 'movedPointsWhoseRoundedMoveIsNotOver0': 0}, 0.8: {'greatestDifferenceOfAMoveMm': 8.940696716308594e-07, 'movedPointsWhoseRoundedMoveIsNotOver0': 0}}
+exit 0
