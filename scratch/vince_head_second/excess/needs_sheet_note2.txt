@@ -1,0 +1,15 @@
+needs_sheet_note2.txt -- a dated note beside needs_sheet_note1.txt (not reworded), written 1:08:55 AM MT, Friday December 11, by
+/root/vince_head_second. A WRONG ROW OF MY OWN, found when I read not_met_table.partD.print.txt whole for the next read.
+
+needs_sheet_note1's row for line 16 says "MAKE's step (lip_shade.py run on the film): not run", and Report 306 said of line 16 "needs
+lip_shade.py run on the film, a make's step: not taken". Both are WRONG as to what stands: line 16 WAS read on the placed pair, by me,
+on Dec 10 at 8:58 AM (partD, its lines 17 to 34, MEASURED there): the tree's lip_shade.py, run on a copy of the placed pair in /tmp,
+gives a film file of 9,989,532 B that differs from the placed film in 3 bytes (1-based places 1008985 to 1008987: one point's colour,
+(13, 4, 4) made against (157, 52, 44) placed); rough equal. NOT MET on film by name on 85a2bb58. The copies were deleted then.
+The same partD holds line 13 MEASURED on the placed pair (pick_hold.py, 545 s: NOT MET in 247 readings, film 122, rough 125), and says
+lines 11, 12 and 14 on film UNKNOWN as of then (11 and 12 were read on the placed film later, by the draws of Dec 10 evening).
+So for lines 13 and 16 the sheet's "NEEDS" should have said: read on the placed pair already; nothing run tonight. My count (part (i))
+did name partD for both; I did not open it before writing column (ii), against my own promise never to write of an earlier print
+without reading it. Said to the lead in the next mail, red first.
+WHAT IS LEFT OPEN ON LINE 16 by partD's own words: "which point it is today is not read here". That can be read by the placed film
+alone (no make): line16_point_words.txt, next.
