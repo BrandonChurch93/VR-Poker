@@ -1,0 +1,44 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_b6223_n.test.ts > B6223 > B6223 strip numbers
+B6223N stage | vince.action.sip.2 | steps 43 grab 9 back 34 variant 1 | look deg 58 yaw 0.000 | T0 4000 K 4
+B6223N roworder | drawn step 1 after the cut | vince.action.sip.2 step 42 | R 51.20 mm
+B6223N roworder | drawn step 2 after the cut | vince.action.call.3 step 0 | R 27.41 mm
+B6223N roworder | drawn step 3 after the cut | vince.action.call.3 step 1 | R 59.91 mm
+B6223N roworder | drawn step 4 after the cut | vince.action.call.3 step 2 | R 71.55 mm
+B6223N roworder | drawn step 5 after the cut | vince.action.call.3 step 3 | R 43.77 mm
+B6223N roworder | drawn step 6 after the cut | vince.action.call.3 step 4 | R 11.59 mm
+B6223N roworder | drawn step 7 after the cut | vince.action.call.3 step 5 | R 0.26 mm
+B6223N roworder | drawn step 8 after the cut | vince.action.call.3 step 6 | R 0.29 mm
+B6223N cut | sip step 39 (not kept) | vince.action.sip.2 step 39 PLAYS | R - mm | ref
+B6223N cut | sip step 40, 2 before the cut | vince.action.sip.2 step 40 PLAYS | R 47.97 mm | kept
+B6223N cut | sip step 41, 1 before the cut | vince.action.sip.2 step 41 PLAYS | R 48.11 mm | kept
+B6223N cut | drawn step 1 after the cut | vince.action.sip.2 step 42 PLAYS | R 51.20 mm | kept
+B6223N cut | drawn step 2 after the cut | vince.action.call.3 step 0 PLAYS mix 0.20 | R 27.41 mm | kept
+B6223N cut | drawn step 3 after the cut | vince.action.call.3 step 1 PLAYS mix 0.40 | R 59.91 mm | kept
+B6223N cut | drawn step 4 after the cut | vince.action.call.3 step 2 PLAYS mix 0.60 | R 71.55 mm | kept
+B6223N cut | drawn step 5 after the cut | vince.action.call.3 step 3 PLAYS mix 0.80 | R 43.77 mm | kept
+B6223N cut | drawn step 6 after the cut | vince.action.call.3 step 4 PLAYS | R 11.59 mm | kept
+B6223N cut | drawn step 7 after the cut | vince.action.call.3 step 5 PLAYS | R 0.26 mm | kept
+B6223N cut | drawn step 8 after the cut | vince.action.call.3 step 6 PLAYS | R 0.29 mm | kept
+B6223N whole | sip step 39 (not kept) | vince.action.sip.2 step 39 PLAYS | R - mm | ref
+B6223N whole | sip step 40, no cut | vince.action.sip.2 step 40 PLAYS | R 47.97 mm | kept
+B6223N whole | sip step 41, no cut | vince.action.sip.2 step 41 PLAYS | R 48.11 mm | kept
+B6223N whole | sip step 42, no cut | vince.action.sip.2 step 42 PLAYS | R 48.10 mm | kept
+B6223N whole | sip step 43, no cut | vince.action.idle-at-the-table.1 step 0 HOLD | R 0.11 mm | kept
+B6223N whole | sip step 44, no cut | vince.action.idle-at-the-table.1 step 0 HOLD | R 0.14 mm | kept
+B6223N whole | sip step 45, no cut | vince.action.idle-at-the-table.1 step 0 HOLD | R 0.17 mm | kept
+B6223N whole | sip step 46, no cut | vince.action.idle-at-the-table.1 step 0 HOLD | R 0.21 mm | kept
+B6223N whole | sip step 47, no cut | vince.action.idle-at-the-table.1 step 0 HOLD | R 0.24 mm | kept
+B6223N whole | sip step 48, no cut | vince.action.idle-at-the-table.1 step 0 HOLD | R 0.26 mm | kept
+B6223N whole | sip step 49, no cut | vince.action.idle-at-the-table.1 step 0 HOLD | R 0.29 mm | kept
+
+ ✓ |unit| tests/zz_b6223_n.test.ts (34 tests | 33 skipped) 870ms
+     ✓ B6223 strip numbers  869ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 33 skipped (34)
+   Start at  14:16:54
+   Duration  3.96s (transform 2.26s, setup 0ms, import 2.90s, tests 870ms, environment 0ms)
+
