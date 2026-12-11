@@ -1,0 +1,4 @@
+[way-d] seed 1987: 0 takes of the keys or the roll over 9300 ticks; knocks set down by the hands in the night: 2; the felt at 0.74 m
+[way-d] seed 2: 0 takes of the keys or the roll over 9300 ticks; knocks set down by the hands in the night: 2; the felt at 0.74 m
+[way-d] seed 5: 0 takes of the keys or the roll over 9300 ticks; knocks set down by the hands in the night: 0; the felt at 0.74 m
+[way-d] seed 9: 0 takes of the keys or the roll over 9300 ticks; knocks set down by the hands in the night: 1; the felt at 0.74 m
