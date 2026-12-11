@@ -1,0 +1,13 @@
+G over R 0.65, Y 90: row x 96 to 214; left sixth over middle third 0.892; right sixth over middle third 0.707
+G over R 0.65, Y 100: row x 96 to 213; left sixth over middle third 0.903; right sixth over middle third 0.727
+G over R 0.65, Y 110: row x 96 to 208; left sixth over middle third 0.914; right sixth over middle third 0.768
+G over R 0.70, Y 90: row x 96 to 214; left sixth over middle third 0.917; right sixth over middle third 0.704
+G over R 0.70, Y 100: row x 96 to 213; left sixth over middle third 0.922; right sixth over middle third 0.719
+G over R 0.70, Y 110: row x 96 to 208; left sixth over middle third 0.917; right sixth over middle third 0.763
+G over R 0.75, Y 90: row x 97 to 209; left sixth over middle third 0.948; right sixth over middle third 0.750
+G over R 0.75, Y 100: row x 97 to 209; left sixth over middle third 0.948; right sixth over middle third 0.750
+G over R 0.75, Y 110: row x 97 to 208; left sixth over middle third 0.949; right sixth over middle third 0.759
+rules read 9
+left: least 0.892 greatest 0.949; right: least 0.704 greatest 0.768
+the rules whose row keeps its ends at x 96 and x 213 or 214: 4; left 0.892 to 0.922; right 0.704 to 0.727
+my bars paper: left no less than 0.910 and no more than 0.980; right no less than 0.691 and no more than 0.750 (0.712 by four rules)

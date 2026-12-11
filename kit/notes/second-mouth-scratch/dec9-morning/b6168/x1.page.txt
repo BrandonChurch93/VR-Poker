@@ -1,0 +1,25 @@
+x1 PAGE, written 4:55:17 AM MT Dec 11 (clock read). My read of reader x1's answer on m525 (the recipe of B6168 (5)); the answer came by the clerk at
+4:53 AM MT, 15,384 bytes, sha256 begins 62127169. The reader's file is not pushed. Ratios and px counts only here. Nothing made, no test changed.
+
+RED FIRST
+ X1 ONE reader only; the second (w2) is out. Nothing lands. No row, bar or band is changed or called MET by this.
+ X2 My bars paper's two bands do not hold all of this reader's nine rules (MEASURED: python3 /tmp/r69/x1read2.py, his line 28). His left end
+    over the middle runs 0.892 to 0.949: two of nine fall under my floor of 0.910. His right runs 0.704 to 0.768: three of nine stand over my
+    ceiling of 0.750. By his own first rule: 0.922 and 0.719. My four-rule right band, 0.691 to 0.712, holds two of his nine and not his first.
+    His three highest at the right are rules that cut the row's right end back to x 208 or 209.
+ X3 My slip: x1read.py was run before it was pushed (B6005). Pushed after, with its print. x1read2.py did not start at first (a bracket);
+    mended, pushed, then run.
+
+WHAT AGREES WITH THE TEST'S WORDS AND WITH cpedge2, MEASURED (python3 /tmp/r69/x1read.py, on his column counts and lower edges)
+ X4 The row: x 96 to 213, 118 columns, the end columns 2 and 8 px. The test's words say the same.
+ X5 The tenths by the test's rule over HIS columns: 7.67, 16.75 and 12.33 px: 0.458 and 0.736. The test's words: 7.4, 16.8, 11.7: 0.443 and
+    0.697. Apart by 0.015 and 0.039. His rule takes a px "at or over" where the test's takes "over", and joins by a corner too.
+ X6 The edges from his columns: the left end's upper edge 1.5 px under the middle's, its lower edge 7.6 px over it; the right end's upper edge
+    1.2 px over, lower 5.6 over. cpedge2 printed 1.6 and 7.8; 0.6 and 5.7. So at the left the two agree within 0.2 px: the copy's left end is
+    short from below. He says the lower edge does not move with his rules (0 px unsure) and the upper edge moves 2 to 3 px.
+WHAT HE SAYS OF THE DARK (STATED by reader x1)
+ X7 Dark px on one line between each end and the corner: 13 and 14 with dark under 50; 6 and 12 under 40; 20 and 20 under 60. End to corner
+    18 and 26 px. The mouth x 78 to 239. "The picture itself fixes no one number." Beside the right end 9 px are neither tooth nor dark.
+    By my sum: the row 118 of 162 columns, 0.728; end to corner 0.111 and 0.160; dark alone 0.080 and 0.086. The test's words: 0.735; 0.097
+    and 0.168. So the right bar of 0.168 is met on this reader's copy only when the px that are neither are counted with the dark.
+UNKNOWN: what the second reader finds; which rule is the right one for the ends' light; why his right upper edge and mine part by 0.6 px.
