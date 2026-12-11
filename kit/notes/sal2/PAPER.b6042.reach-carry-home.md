@@ -541,6 +541,81 @@ largest measured steps: reach hold 178.3 (as before), carry hold 86.6 (was 87.1)
   take ends 331 to 378 ticks before hand_ended (337, 337, 331, 378) (MEASURED); on other nights UNKNOWN.
 - By file a may can begin over an action of kind react (the man counts as free, puppet/system.ts about 716). Whether one does
   on nights other than 3, 7, 11, 12 stays UNKNOWN by name (B6058 (7)).
+## 17. ADDED 12:17 AM MT Dec 11 (B6075): the before, the whole keys-part file on both joins, the musts the line leaves whole, and a tenth way
+### 17.1 B6075 (4)(a), (b). MEASURED, unit project, one process at a time; disk 1,636 MB before the first, 1,635 after the last
+Runner kit/notes/sal2/scratch/b6070.whole.sh; words and forecast first at b9a15e5c. Unmended join: 6a6963ec with keysend.ts of
+7ed25e2f laid over in the working tree alone. Mended join: c2ad106d with the same lay-over.
+| read | join | command | exit | count |
+|---|---|---|---|---|
+| tests/men.test.ts | unmended | `npx vitest run tests/men.test.ts --project unit` | 0 | 27 of 27 |
+| tests/men.test.ts | mended (section 16.2) | the same | 0 | 27 of 27 |
+| tests/scene.sal.keys-part.test.ts, whole | unmended | `npx vitest run tests/scene.sal.keys-part.test.ts --project unit --reporter=verbose` | 1 | 22 red, 6 green of 28 |
+| tests/scene.sal.keys-part.test.ts, whole | mended | the same | 1 | 22 red, 6 green of 28 |
+- RED on both joins, the same 22 by name (`diff` of the rows' names and marks, times taken out: nothing): the hand at the keys he
+  takes, 4 (nights 3, 7; film, rough); the elbow's joint (h), 4; the hand against his money (f), (g), 6 (nights 7, 11, 12; film,
+  rough); the hand against every pile (j), 8 (nights 3, 7, 11, 12; film, rough).
+- GREEN on both joins, the same 6: the hand against his money on night 3, film and rough; the elbow (i) on nights 3 and 7, film and
+  rough. (Section 10 lists (i) on night 7 red: that was the base's read. On both joins it reads green; MEASURED here.)
+- The mend turned no row of either file. tests/men.test.ts by name on both joins: the same 27.
+- The 28 prints: 24 byte for byte the same on both joins (nights 3, 7, 12). Night 11's four move in one number only: "take the
+  keys" 39824 to 39896 where it read 39824 to 39852. Every measure in them is as it was (bone-ticks 4 at ages 64 to 67, least
+  height -3.4 mm, point-ticks 72 film and 16 rough, deepest 10.7 and 7.6 mm): the table's part runs by its own written ages.
+- THE FORECAST held on every point. Prints: kit/notes/sal2/prints/b6070/whole/.
+### 17.2 B6075 (4)(d). BY FILES (c2ad106d), no build: every must not of kind "game" that the line now leaves whole
+The puppet's file serves all three men (makeManSystem: src/scenes/sal/, donnie/, vince/). A must is made in two places only:
+respond.ts (`must: true`) and system.ts 706 to 711 (an action that waited for his cards: "look at his cards", kind
+game). Of every action a must can name, two are not of kind game (actions.ts 336, 619: "take the keys", "good night"); both are answered by the dealer alone
+(`me === dealer(c)`), and config/showcase.json game.dealer is Sal. So for Donnie and Vince the line changes nothing: no must
+of theirs is of another kind. Alone in its run a must is not squeezed before or after (the squeeze is last / sum = 1).
+| must | kind | written | when it is in a run of two | before the mend | now | what is behind it, and how much later |
+|---|---|---|---|---|---|---|
+| take the keys (respond.ts 104) | react | 1.2 s, 72 ticks | behind "pull in the pot", when the dealer is among the winners of the keys' hand: pot_pushed and keys_lost are said in one call (game.ts 897, 905) | 28 ticks (0.48 s) | 72 | nothing in the run (it is last). Its own end is 44 ticks later at the most (MEASURED night 11: 72 to 116 after keys_lost). The pull before it is as it was, 40. |
+| good night (respond.ts 36) | react | P.goodNight x 0.5 = 2.0 s, 120 ticks | night_ended is said alone by its own step (game.ts 942 to 947, `next = null`), 4 s by the pace after the night's last happening (night.ts 226, 227). A run of two only if a waiting "look at his cards" of his falls due on that very step (system.ts 706; it waits 8 s at the most, line 114) | 48 ticks (0.81 s: squeeze 1.35 / 3.35) | 120 | "look at his cards" (kind game, 1.35 s written, squeezed to 0.54 s as before) would begin 72 ticks later at the most, after the night has ended and the game asks no more. RECKONED. Whether any night shows this run: UNKNOWN. |
+- The game's gate: `busyUntil` is set for kind game alone (system.ts 547), so neither must holds a step of the game, before or
+  after the mend. MEASURED on night 11: hand_ended on the same tick, +447.
+- A must that comes while a react action runs cuts it at once (it is not a whole row of the game's: system.ts 749 on the mended file), as before;
+  so no later must waits behind the take or the good night. config/showcase.json game.orderedRowsWhole is false as the file
+  stands: then a new must also replaces what waits in his queue (system.ts 753 to 755 on the mended file).
+- The least room behind the take BY FILES: end_hand comes 2 s (120 ticks) after pot_pushed by the pace (night.ts 224, 225) if
+  nothing else holds it; the take ends 116 ticks after keys_lost at the most (4 + 40 + 72). 4 ticks, RECKONED. On the four
+  nights the room is 331 to 378 ticks, MEASURED, because Sal's line holds end_hand.
+- Also read: the puppet's ticksOf is `Math.round(seconds * tickHz)`, tickHz 60 (system.ts 141 to 144); a mark's tick is
+  `actionSince + Math.round(at * length)` (api.ts 141).
+### 17.3 B6075 (7). A TENTH WAY, on paper only: the take written longer, both marks later in the same proportion. RECKONED; no build
+What I take the way to be, said before the numbers: the take is L ticks; the marks stay at 0.4 and 0.8 of it (actions.ts 341,
+342); the part keeps its three legs in the proportion it has now (touch 28, let go 56, rest 84 on 72), each leg n whole steps of
+4 ticks: touch at age 4n, let go at 8n, rest at 12n. L on the 4-tick grid nearest 72n/7. "More than a margin" I take, in my
+words and before the read, as 3 mm or more under 60, by the chord AND along the drawn path; the lead may set another.
+Lengths: the chords and the drawn paths of section 16.4 and places.sums.txt (reach 514.6/522.5, 320.2/354.0, 537.9/593.8,
+488.7/493.2; carry 362.9/376.9, 391.5/392.1, 392.8/393.5, 391.3/391.9; home 197.7/209.4, 195.9/206.3, 200.2/212.1, 229.4/241.0).
+Even steps; nights 3, 7, 11, 12; mm a whole step.
+| n a leg | L | marks | touch, let go | (a) halves | reach by chord | reach along path | carry chord / path, the largest | home chord / path, the largest |
+|---|---|---|---|---|---|---|---|---|
+| 7 (as written) | 72 | 29, 58 | 28, 56 | held 1, 2 | 73.5, 45.7, 76.8, 69.8 | 74.6, 50.6, 84.8, 70.5 | 56.1 / 56.2 | 32.8 / 34.4 |
+| 9 | 92 | 37, 74 | 36, 72 | held 1, 2 | 57.2, 35.6, 59.8, 54.3 | 58.1, 39.3, 66.0, 54.8 | 43.6 / 43.7 | 25.5 / 26.8 |
+| 10 | 100 | 40, 80 | 40, 80 | held 0, 0 | 51.5, 32.0, 53.8, 48.9 | 52.2, 35.4, 59.4, 49.3 | 39.3 / 39.4 | 22.9 / 24.1 |
+| 11 | 112 | 45, 90 | 44, 88 | held 1, 2 | 46.8, 29.1, 48.9, 44.4 | 47.5, 32.2, 54.0, 44.8 | 35.7 / 35.8 | 20.9 / 21.9 |
+| 12 | 124 | 50, 99 | 48, 96 | held 2, 3 | 42.9, 26.7, 44.8, 40.7 | 43.5, 29.5, 49.5, 41.1 | 32.7 / 32.8 | 19.1 / 20.1 |
+- THE SHORTEST LENGTH: 112 ticks written (1.867 s), 11 whole steps a leg. Least room 6.0 mm (the reach along the drawn path on
+  night 11, 54.0). At 100 ticks the chord has 6.2 mm of room but along the path the reach on night 11 is 59.4: 0.6 mm, a margin.
+  At 92 it is over 60 along the path (66.0).
+- THAT IS FOR EVEN STEPS. With the ease kept as it is drawn (the largest step now 0.30 of the path on night 11: 178.3 of 593.8),
+  reckoned roughly as the largest step x 7 / n: the reach on night 11 is 113.5 at 11 steps, 104.0 at 12, 59.4 at 21 (a margin),
+  56.7 at 22 (L 220 to 228). So the tenth way holds at 112 only if the reach is also drawn even, which is a change of the part's
+  shape besides its length. A drawn way with a rise is longer than both numbers: each is a floor.
+- THE ROOM IN TIME, MEASURED from the prints of section 16: the take begins 4, 2, 44, 3 ticks after keys_lost, so at 112 it ends
+  at +116, +114, +156, +115 and the part rests at +136, +134, +176, +135. hand_ended is at +413, +411, +447, +453: 291 ticks of
+  room at the least. But Sal's own line B12.15 begins at +93, +91, +127, +133 and does not move with the take (night 11, before
+  and after the mend: +127). So at 112 the take runs under the first 23, 23, 29 ticks of his line on nights 3, 7, 11 (not on
+  night 12). By file that line starts no action of his (parts.ts 8 to 15 names six lines; B12.15 is not one). How a line said
+  over the take reads to the eye: not judged here.
+- WHAT IT WOULD CHANGE, by files: actions.ts 337 (`fixed(1.2)`), under src/scenes/sal/puppet/ (B6053: not mine to change); the
+  part's written ages in the table's file (touch 28, let go 56, rest 84; not mine); the rows that read those ages and the
+  marks (keys-part 184, 272, 273; table.keysend.test.ts 175, 203, 211, 243); the scratch row's 72. It stands on c2ad106d being
+  laid: without it the longer take is squeezed again behind a pull.
+- Not in the table, red or UNKNOWN whatever the way: the elbow and the shoulder (largest steps on night 11: 466.1 and 160.6 mm
+  in the reach as drawn), the touch's 30 mm, the money rows (f), (g), (j).
+- Nothing of this is built. The reach stays NOT MET by name.
 ## 10. Lists by name, as they stand
 RED BY NAME: keys-part rows (h), the no-hand rows, (i) on night 7, (f)/(g)/(j) on nights 3, 7, 11, 12; the short action on night 11
 (green on the NOT-TO-LAY trial c2ad106d alone, not laid; section 16); the reach NOT MET.

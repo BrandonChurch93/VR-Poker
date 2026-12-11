@@ -1,0 +1,5 @@
+ ✓  unit  tests/men.test.ts (27 tests) 173716ms
+     ✓ the same seed gives the same poses at every puppet step, and another seed gives others  6672ms
+     ✓ the men look at the player more when his hand moves than when he sits still  456ms
+     ✓ put into the engine's own list of systems in place of the stand-in men, they do not move one happening of a night by a tick  136552ms
+      Tests  27 passed (27)
