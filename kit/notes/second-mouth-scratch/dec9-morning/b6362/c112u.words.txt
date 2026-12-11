@@ -1,0 +1,15 @@
+c112u: words and forecast, written before the run. A read at rest of film row 13 from kept logs (c112 the base, c111,
+and the closed trial wr07, which stood his right end, the picture's left, farther in). No draw, no trial, no src line.
+It prints row 13's own numbers in each log and, for the base, plain arithmetic: by how many px each end of the row
+would have to stand farther in for all three shares to stand inside their bands, IF the px an end leaves read dark
+and the mouth's width stands. The read shows neither of those two ifs; wr07's log shows what one end's step did.
+The ends' shape stays shut (B5393, B6312 (6)); wr07 stays closed NOT MET. Nothing is asked.
+FORECAST
+U1. c112 and c111 read alike: row x 133 to 262, 130 px, gaps 12 and 15 px, mouth 157 px; left in, right OUT, row OUT.
+U2. wr07 reads the row's first x 7 px farther in (140), the row 123 px, the left gap 19 px, the right gap 15, the
+    mouth 157: left in, right OUT, row OUT.
+U3. By the arithmetic the right end alone, 9 to 17 px farther in, takes all three inside; the left end alone does not.
+U4. The least sum of both ends' steps is 9 px.
+What the read cannot say: whether the px an end leaves read dark; what the seat sees; what the copy shows.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the
+box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
