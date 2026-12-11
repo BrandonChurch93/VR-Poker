@@ -1,0 +1,18 @@
+/tmp/wp/seam2/way_seen.py:22: RuntimeWarning: invalid value encountered in divide
+  P = X[q]; tg = np.gradient(P, axis=0); tg /= np.linalg.norm(tg, axis=1)[:, None]; nr = np.c_[-tg[:, 1], tg[:, 0]]
+rough right (rings v 0.1860, 0.1578 beside the row):
+  the ring v 0.1880: first 14.57 px (6 corners), middle 11.27 (6), last 12.34 (6) | first against the middle +0.0147 W, last against the middle +0.0048 W
+  the ring v 0.1860: first 9.26 px (6 corners), middle 9.81 (6), last 8.11 (6) | first against the middle -0.0024 W, last against the middle -0.0075 W
+  the flat ring's slides scaled by the two ways' lengths (x 1.33): first against the middle -0.0032 W, last against the middle -0.0101 W
+rough left (rings v 0.1859, 0.1579 beside the row):
+  the ring v 0.1880: first 10.54 px (6 corners), middle 11.90 (4), last 15.25 (8) | first against the middle -0.0060 W, last against the middle +0.0149 W
+  the ring v 0.1860: first 8.52 px (6 corners), middle 10.05 (4), last 9.54 (8) | first against the middle -0.0068 W, last against the middle -0.0022 W
+  the flat ring's slides scaled by the two ways' lengths (x 1.25): first against the middle -0.0085 W, last against the middle -0.0028 W
+film right (rings v 0.1718, 0.1577 beside the row):
+  the ring v 0.1880: first 15.24 px (6 corners), middle 11.36 (5), last 12.20 (7) | first against the middle +0.0172 W, last against the middle +0.0037 W
+  the ring v 0.1860: first 9.38 px (6 corners), middle 9.84 (5), last 7.73 (6) | first against the middle -0.0020 W, last against the middle -0.0094 W
+  the flat ring's slides scaled by the two ways' lengths (x 1.30): first against the middle -0.0026 W, last against the middle -0.0122 W
+film left (rings v 0.1718, 0.1577 beside the row):
+  the ring v 0.1880: first 10.39 px (5 corners), middle 11.62 (5), last 15.20 (7) | first against the middle -0.0054 W, last against the middle +0.0159 W
+  the ring v 0.1860: first 7.70 px (6 corners), middle 10.13 (5), last 9.46 (8) | first against the middle -0.0108 W, last against the middle -0.0030 W
+  the flat ring's slides scaled by the two ways' lengths (x 1.23): first against the middle -0.0133 W, last against the middle -0.0037 W

@@ -1,0 +1,4 @@
+right_denim_cuff: corners moved by file 171, on the page 171, both 171; farthest by file 1.50 mm, on the page 1.50 mm; the page's move less the file's, in size: -0.00 to 0.05 mm (median 0.00); the two moves run alike (r 1.000)
+   the lip's place by the page's 24 bins round the arm (the least z of the page's corners in a bin, after its draw), mm: standing -1.78 to 0.12, build -1.78 to 0.12; a bin moves by 0.00 to 0.00
+left_denim_cuff: corners moved by file 171, on the page 171, both 171; farthest by file 1.50 mm, on the page 2.10 mm; the page's move less the file's, in size: -0.01 to 0.69 mm (median 0.01); the two moves run alike (r 0.986)
+   the lip's place by the page's 24 bins round the arm (the least z of the page's corners in a bin, after its draw), mm: standing -3.04 to 0.44, build -3.04 to 0.44; a bin moves by 0.00 to 0.00

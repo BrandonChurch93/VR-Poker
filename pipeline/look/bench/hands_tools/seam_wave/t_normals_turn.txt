@@ -1,0 +1,20 @@
+film right_denim_cuff: cloth corners 3932; moved by over 0.01 mm 171 (farthest 1.50 mm); normals turned by over 0.5 degrees 214, over 2 degrees 114, the greatest 13.8 degrees
+   ring v 0.1860: 57 corners; moved up to 0.00 mm; normals turned 1.7 (median) to 13.7 degrees
+   ring v 0.1880: 57 corners; moved up to 1.50 mm; normals turned 1.8 (median) to 13.8 degrees
+   ring v 0.1920: 57 corners; moved up to 1.50 mm; normals turned 2.6 (median) to 8.0 degrees
+   ring v 0.1960: 57 corners; moved up to 1.50 mm; normals turned 2.5 (median) to 7.5 degrees
+film left_denim_cuff: cloth corners 3932; moved by over 0.01 mm 171 (farthest 2.10 mm); normals turned by over 0.5 degrees 214, over 2 degrees 128, the greatest 35.9 degrees
+   ring v 0.1860: 57 corners; moved up to 0.00 mm; normals turned 2.2 (median) to 35.4 degrees
+   ring v 0.1880: 57 corners; moved up to 2.10 mm; normals turned 2.5 (median) to 35.9 degrees
+   ring v 0.1920: 57 corners; moved up to 2.09 mm; normals turned 2.6 (median) to 7.9 degrees
+   ring v 0.1960: 57 corners; moved up to 2.09 mm; normals turned 2.5 (median) to 7.5 degrees
+rough right_hand: cloth corners 1854; moved by over 0.01 mm 174 (farthest 1.36 mm); normals turned by over 0.5 degrees 216, over 2 degrees 106, the greatest 7.9 degrees
+   ring v 0.1860: 58 corners; moved up to 0.00 mm; normals turned 1.8 (median) to 7.9 degrees
+   ring v 0.1880: 58 corners; moved up to 1.36 mm; normals turned 1.7 (median) to 7.9 degrees
+   ring v 0.1920: 58 corners; moved up to 1.36 mm; normals turned 1.9 (median) to 5.7 degrees
+   ring v 0.1960: 58 corners; moved up to 1.36 mm; normals turned 1.9 (median) to 5.6 degrees
+rough left_hand: cloth corners 1854; moved by over 0.01 mm 174 (farthest 2.04 mm); normals turned by over 0.5 degrees 216, over 2 degrees 116, the greatest 18.9 degrees
+   ring v 0.1860: 58 corners; moved up to 0.00 mm; normals turned 2.0 (median) to 18.9 degrees
+   ring v 0.1880: 58 corners; moved up to 2.04 mm; normals turned 2.2 (median) to 15.5 degrees
+   ring v 0.1920: 58 corners; moved up to 2.02 mm; normals turned 1.7 (median) to 5.8 degrees
+   ring v 0.1960: 58 corners; moved up to 2.02 mm; normals turned 1.9 (median) to 5.5 degrees

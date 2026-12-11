@@ -1,0 +1,147 @@
+# The seam build be0330db: the cause, by files, of each of the three missed forecasts
+
+Written 03:52 MT Dec 11 by the hands' builder, on B6143 (1). A paper. **Nothing is built on it, nothing is drawn for it, no page was
+opened and no picture was read.** The build stays CLOSED NOT MET on scratch, named, offered and placed nowhere.
+
+Marks used here. BY FILE: read in a file's lines, named with the lines. BY SUM: arithmetic I ran now on dumps and prints that
+were held before this paper (the page's corners by dump.mjs, the corners' seen places by proj.mjs, the hand files' corners by
+glb_dump.py, the prints of the build's read); the scripts and their prints lie beside this paper. Neither is MEASURED on a
+still. MEASURED is kept for what the build's read measured on its stills (3:18 AM MT). What a tracked hand in a headset does
+stays UNKNOWN. Frames 833 and 1500 stay UNKNOWN by name.
+
+## 0. Red first: one of my numbers on this build was short
+
+I named the build's change at rest as "the hem's edge of both cuffs, by up to 1.50 mm along the arm", "at most 3.4 px from
+the seat". The 1.50 mm was BY FILE (the hand files' corners); the 3.4 px was by sum from it. I did not read it on the page's
+corners. BY SUM now (page_move.py, normals_turn.py, way_seen_b.py):
+
+| cuff | moved by file, farthest | moved on the page, farthest | in the seat's still at frame 400, farthest, by the local map |
+|---|---|---|---|
+| film right | 1.50 mm | 1.50 mm | 3.35 px |
+| rough right | 1.36 mm | 1.36 mm | 3.23 px |
+| film left | 1.50 mm | **2.10 mm** | **5.01 px** |
+| rough left | 1.36 mm | **2.04 mm** | **4.90 px** |
+
+The same 171 corners a cuff move (film); no other corner moves by over 0.01 mm. The cause is BY FILE: the page draws each
+cloth corner of the cuff forward along the arm at load, `z -= share * fill`, where `share` holds
+`1 - smoothStep((z - here) / CUFF.blendM)` (src/hands/clay-pose.ts lines 622 to 632; CUFF.blendM 0.07, src/hands/sleeve.ts
+line 90). The draw depends on the corner's own place along the arm, so a corner moved by d in the file moves by more than d
+on the page where the draw is on. It is on at the left cuff (the lip dips back over the watch there; the page's move less
+the file's is -0.01 to 0.69 mm, median 0.01) and next to off at the right (0.00 to 0.05 mm). The lip the page reads (the
+least place in each of its 24 bins, clay-pose.ts lines 366 to 395) does not move with the build: 0.00 mm in every bin.
+
+So the build's change at rest reads, said whole: **the hem's edge of both cuffs, by up to 1.50 mm along the arm by file; on
+the page by up to 1.50 mm on the right cuff and up to 2.10 mm on the left; by sum up to 3.4 px (right) and 5.0 px (left)
+from the seat at frame 400.** The stills' own count stands as mailed (11,579 and 10,069 px differ, MEASURED).
+
+## 1. (SW1): the way from the hem to the first row, on the page's corners
+
+- The bar: at most what ring_thirds.py read on the standing files from the flat ring at v 0.1860: 0.002 (right cuffs), 0.005
+  (film left), 0.007 (rough left) of the ring's wide width.
+- The forecast: MET on all four. The read (page's corners of the build): film right 0.000 to 0.002, inside; film left 0.008;
+  rough right 0.003; rough left 0.009. NOT MET on three.
+- The cause, in two parts.
+  1. BY FILE, the bar was taken on a shorter way than the thing it bars. The flat ring at v 0.1860 lies at dy -0.0480 and
+     the hem's ring at v 0.1880 at dy -0.0498 (pipeline/blender/hands/build_hands.py lines 1987 to 1989: the hem's rings are
+     laid at -cuff_len - 0.0018 and on). The way to the first stitch row (v 0.1708) is 4.0 to 4.2 mm from the flat ring and
+     5.8 to 6.1 mm from the hem's ring on the right cuffs (3.98 to 4.69 and 5.75 to 6.76 on the left), BY SUM on the page's
+     corners (t_sw1.txt).
+  2. What is left with the wave out is not zero and grows with the way's length. Two things in the files make it:
+     (i) the left cuffs' lip is drawn back over the watch by `WATCH_LIP_BACK_M * dorsal_w * cuff_fade_y`, with
+     `cuff_fade_y = 1 - (-dy) / 0.085` (build_hands.py lines 177, 2058, 2059): the fade is 0.4141 at the hem's ring, 0.4353
+     at the flat ring and 0.4826 at the first row, so the draw differs between hem and row by 1.47 mm times dorsal_w, and
+     between the flat ring and the row by 1.02 mm times dorsal_w: 1.44 times as much. (ii) the page's own draw forward of
+     the lip (section 0 above; rulings B561 and B732 (4) in its note), which also depends on the place along the arm; it is
+     why the right cuffs read 0.000 by file and 0.16 to 0.24 mm on the page.
+  3. BY SUM the four cuffs' remainders on the build are the flat ring's times 1.38 to 1.43: 0.16 to 0.22 mm (film right),
+     0.17 to 0.24 (rough right), 0.49 to 0.70 (film left), 0.59 to 0.82 (rough left); of 91 mm: 0.002, 0.003, 0.008, 0.009.
+- So: with only the wave taken out, the hem's ring could not read at or under the flat ring's number on three cuffs. My
+  forecast took the flat ring's number as the hem ring's floor without reading the two ways' lengths. That is mine.
+- UNKNOWN: how the remainder splits between (i) and (ii) on each cuff (I summed the two together, not each alone); and
+  whether a hem that keeps 0.008 and 0.009 on the left is seen as slanted from the seat: no blind read was made.
+
+## 2. (SW2): the rows' slide against the hem's edge, from the seat
+
+- The bar: at most 0.002 W in size on the four stretch pairs that keep the pattern's shape. The forecast: inside on three,
+  rough left 0.003. The read (MEASURED, 3:18 AM MT): by the old tool -0.002, -0.003, -0.003, -0.004 W (rough right, film
+  right, rough left, film left); by the one rule -0.003 on all four. NOT MET; two forecasts missed.
+- The cause BY SUM (way_seen_b.py, t_way_seen_b.txt): from the seat a flat hem is not at one seen distance from the first row
+  in the three stretches. The cuff is round and the seat sees its middle more face on than its sides. Each corner of the
+  hem's ring that faces the eye (26 or 27 a cuff) is placed in the still, and the seen way to the first row is taken across
+  the hem's own seen line:
+
+  | cuff, pair | standing, by sum | standing, read (old tool; one rule) | build, by sum | build, read (old tool; one rule) |
+  |---|---|---|---|---|
+  | rough right, first against the middle | +0.0147 W | +0.015; +0.013 | **-0.0035 W** | -0.002; -0.003 |
+  | film right, first against the middle | +0.0172 | +0.013; +0.014 | **-0.0029** | -0.003; -0.003 |
+  | rough left, last against the middle | +0.0149 | +0.002; +0.004 | **-0.0033** | -0.003; -0.003 |
+  | film left, last against the middle | +0.0159 | +0.005; +0.005 | **-0.0051** | -0.004; -0.003 |
+
+  On the build the sum is within 0.0015 W (0.34 px) of the read on all four pairs, and of the same sign. The seen ways on the
+  build, by sum: rough right 12.98, 13.76, 11.19 px (first, middle, last); film right 13.17, 13.83, 10.94; rough left 11.71,
+  14.07, 13.33; film left 11.13, 14.34, 13.20. The bar's 0.002 W is 0.45 px. A flat ring one way's length from the row
+  cannot be inside it from this seat, by this sum.
+- Why the forecast missed: I took the page read of 18:55 MT Dec 10 (-0.002, -0.001, -0.003, +0.000) as the build's and
+  allowed 0.002 about it. That page slid the rings on the page and kept the old normals; the build makes the hem's normals
+  anew. BY SUM (normals_turn.py) the build turns the cloth's normals on the rings v 0.1860 to 0.1960 by 1.7 to 2.6 degrees
+  at the median and by up to 13.8 (film right), 35.9 (film left), 7.9 (rough right), 18.9 (rough left) degrees; the ring
+  v 0.1860 itself does not move and its normals turn by up to 35.4 degrees. The tool finds the hem's edge by the steepest
+  fall of light, so a turned normal can move the found edge.
+- What is NOT accounted for, said plainly:
+  - On the STANDING tree the same sum fits the two right cuffs (within 0.004 W) and does not fit the two left cuffs: +0.015
+    and +0.016 by sum against +0.002 to +0.005 read. Cause UNKNOWN. So the sum is a fit on the build's four pairs and on two
+    of the standing four; it is a candidate cause, not a proven one.
+  - On the four outer stretches (in no bar, likeness 0.35 to 0.69) the build's sum is -0.0115, -0.0128, -0.0105, -0.0143 W
+    against -0.015, -0.018, -0.009, +0.001 read: three near, film left first not.
+  - How much of the 0.001 to 0.004 W between the page read and the build is the normals and how much is the view: UNKNOWN.
+  - The placing of the build's corners is by a local map (it misses a neighbour's seen place by up to 0.32 px), not by the
+    page's bones.
+- The read that would settle it (named, not made): proj.mjs on the scratch build, frame 400, both tiers (one page each;
+  it writes the corners and three stills, about 20 MB a tier as it did on the standing tree; with 5,046 MB free and 5,000
+  to keep, a tier's stills would be cleared before the next, the corners alone being under 2 MB), giving the build's
+  corners their seen places by the page's own bones.
+
+## 3. (SW6): three stretches of the hem read lower by over 0.02
+
+- The bar: no standing row of the hem read lower. The forecast: none lower by more than 0.02. The read (MEASURED): six
+  numbers on three stretches lower by 0.023 to 0.035 (film left first, film left middle, rough right middle).
+- The cause of the miss, BY SUM on the held prints (t_sw6.txt): my allowance of 0.02 was not taken from any repeat of the
+  measure on a hem whose line is found anew. On these same stills:
+  - the old tool and the one rule, reading the same stretch of the same still, are apart by up to 0.029 on the standing
+    still and 0.030 on the build's; on the move (build less standing) by up to 0.031 (rough right middle: -0.003 by the old
+    tool, -0.034 by the one rule). On 7 of the 12 stretches the two are apart by over 0.02 on the move;
+  - of the 48 numbers (12 stretches, rim and last 3 px, two tools) 6 fell by over 0.02, 20 rose by over 0.02 and 22 stayed
+    within 0.02. The moves run -0.035 to +0.082;
+  - the hem's line was found again on the build's still: it lies -3 to +8 px from the standing line on the left cuffs, where
+    the finder's own scatter was -4 to +5 px; the known-answer print (section 40 of RF3_LEFT_ROW_READ.md) read a 0.3 px move
+    of a still as up to 0.5 steps by the one rule.
+  So an allowance of 0.02 was tighter than what the two tools differ by on one still. By B6122 (2) the old tool is no measure
+  of the row, and the one rule is a candidate: these six numbers are quoted "by the old tool" and "by the one rule" and
+  call nothing.
+- BY SUM the normals turn at the hem (section 2): the light on the hem's rim can change by that alone. Which way and by how
+  much on each stretch: UNKNOWN. Whether the six falls are a change of light or the measure's scatter: UNKNOWN.
+- The read that would settle it (named, not made): the two stills that are held, read again on ONE set of lines (the
+  standing lines carried to the build by each corner's own move, not found anew), by the one rule; arithmetic on held
+  stills, no draw. I make it on the lead's word, since B5791 (5) lets no recorded number be measured again without it.
+
+## 4. What a second build would need first (the lead's to rule; I offer none and build none)
+
+1. (SW1): a build that only takes the wave out reads what be0330db read; no second such build can read lower. The left's
+   0.008 and 0.009 sit in the lip's fade (build_hands.py line 2058) and in the page's draw (clay-pose.ts line 630). Either
+   one moved changes what is seen at rest on the whole left cuff, not the hem alone. So either the bar is read on the
+   hem's own way (a bar is the lead's; "No bar moves"), or (SW1) stays NOT MET on the left by build.
+2. (SW2): by the sum a flat hem reads -0.003 to -0.005 W from the seat and the standing wave +0.015 to +0.017 on the right;
+   between them the sum crosses zero with about 0.81 to 0.86 of the wave out on the right cuffs. That is a sum from one eye
+   at one frame; on the left the sum does not fit the standing read, so no share is known there; and a wave fitted to the
+   seat's eye is not fitted to any other eye. I do not propose it: it would be a mend by a number I have not read
+   (B3313), and what a headset sees is UNKNOWN.
+3. (SW6): no build's hem can be read "no lower" until the measure's own repeat on a hem found anew is known and ruled.
+4. Before any of it: the correction of section 0 stands beside the build's name. No blind read at rest was made of this
+   build; none is drawn.
+
+## 5. The files beside this paper
+
+way_seen.py, t_way_seen.txt (the standing tree: the hem's ring and the flat ring); way_seen_b.py, t_way_seen_b.txt (standing
+and build); normals_turn.py, t_normals_turn.txt; page_move.py, t_page_move.txt. Held and read, not made again: the page's
+corners of the standing tree (dump.mjs, 11:44 MT Dec 10) and of the build (03:09 MT Dec 11); the seen places of the standing
+tree's corners at frame 400 (proj.mjs); the hand files' corners of both; t_sw1.txt, t_sw2.txt, t_sw6.txt.
