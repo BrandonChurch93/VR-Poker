@@ -1,0 +1,41 @@
+HEAD e6404835724c1bbcf7d33484a4afe7405f978216 changes before the probe was laid: 0
+START 8:27:13 AM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_pile3.test.ts > zz pile3 > seed 14: a made-up stack at the keys' kept place before the way begins
+ZZP world tick 29476: K (-82.98, -459.51), 8.00 mm from his point; mode stack: found 4, narrowed 4, then 4 (stack: with nothing over them, on a pile, 4 mm high or more; card: at rest off the deck, on the felt with nothing over it)
+ZZP the stack made up as the pile: stack.Donnie.31, kind stack, owner Donnie, 6.00 mm high, it lay at (387.09, 69.06) mm, 24.00 mm under side over the felt, asleep true, data {"rest":0,"on":"felt","spot":"pile","pile":1,"path":false,"pathT0":19606,"pathFly":13,"pathSlide":17,"fromX":0.497,"fromY":0.94,"fromZ":0,"landX":0.4310535180360079,"landZ":0.04143660399131477,"toX":0.3870891967266798,"toZ":0.06906100665219128,"arc":0.03557681691971781,"fromYaw":0,"toYaw":1.78917950
+ZZP set down at K: the keys' outline at K to the stack's outline 0.00 mm
+ZZG world tick 29476, the keys' outline laid at the ask afresh (2.69, -466.98): to the thing set down (stack.Donnie.31) 8.57 mm; to the nearest other money off the pot 191.36 mm (stack.Sal.4); to the nearest other card or the deck 9.60 mm (card.0); to the felt's edge 4.13 mm
+ZZG world tick 29476, the keys' outline laid at the kept place (-82.98, -459.51): to the thing set down (stack.Donnie.31) 0.00 mm; to the nearest other money off the pot 115.57 mm (stack.Sal.4); to the nearest other card or the deck 8.38 mm (card.0); to the felt's edge 4.84 mm
+ZZP world tick 29476: kept (-82.98, -459.51); an ask made afresh (2.69, -466.98), 78.00 mm from his point, 86.00 mm from K; keys (0.00, -70.00) mm, 0.00 mm under side over the felt, path false, owner Sal; the stack (-82.98, -459.51) mm, 0.00 mm under side over the felt, 0.00 mm from where it was put
+ZZP world tick 29477: kept (-82.98, -459.51); an ask made afresh (2.69, -466.98), 78.00 mm from his point, 86.00 mm from K; keys (0.00, -70.00) mm, 0.00 mm under side over the felt, path false, owner Sal; the stack (-82.98, -459.51) mm, 0.00 mm under side over the felt, 0.00 mm from where it was put
+ZZP world tick 29478: kept (-82.98, -459.51); an ask made afresh (2.69, -466.98), 78.00 mm from his point, 86.00 mm from K; keys (0.00, -70.00) mm, 0.00 mm under side over the felt, path false, owner Sal; the stack (-82.98, -459.51) mm, 0.00 mm under side over the felt, 0.00 mm from where it was put
+ZZP world tick 29479: kept (-82.98, -459.51); an ask made afresh (2.69, -466.98), 78.00 mm from his point, 86.00 mm from K; keys (0.00, -70.00) mm, 0.00 mm under side over the felt, path false, owner Sal; the stack (-82.98, -459.51) mm, 0.00 mm under side over the felt, 0.00 mm from where it was put
+ZZP world tick 29480: kept (-82.98, -459.51); an ask made afresh (2.69, -466.98), 78.00 mm from his point, 86.00 mm from K; keys (0.00, -70.00) mm, 0.00 mm under side over the felt, path false, owner Sal; the stack (-82.98, -459.51) mm, 0.00 mm under side over the felt, 0.00 mm from where it was put
+ZZG world tick 29481, the keys' outline laid at the ask afresh (2.69, -466.98): to the thing set down (stack.Donnie.31) 8.57 mm; to the nearest other money off the pot 191.36 mm (stack.Sal.4); to the nearest other card or the deck 9.60 mm (card.0); to the felt's edge 4.13 mm
+ZZG world tick 29481, the keys' outline laid at the kept place (-82.98, -459.51): to the thing set down (stack.Donnie.31) 0.00 mm; to the nearest other money off the pot 115.57 mm (stack.Sal.4); to the nearest other card or the deck 8.38 mm (card.0); to the felt's edge 4.84 mm
+ZZP world tick 29481: kept (-82.98, -459.51); an ask made afresh (2.69, -466.98), 78.00 mm from his point, 86.00 mm from K; keys (0.00, -70.00) mm, 0.00 mm under side over the felt, path false, owner Sal; the stack (-82.98, -459.51) mm, 0.00 mm under side over the felt, 0.00 mm from where it was put
+ZZP world tick 29482: kept none; an ask made afresh not made or none; keys (0.00, -70.00) mm, 0.00 mm under side over the felt, path true, owner Sal; the stack (-82.98, -459.51) mm, 0.00 mm under side over the felt, 0.00 mm from where it was put
+ZZP the way seen begun on world tick 29482: to (-82.98, -459.51), 0.00 mm from K; the kept place changed on 0 ticks
+ZZP world tick 29483: kept none; an ask made afresh not made or none; keys (-4.31, -90.23) mm, 0.00 mm under side over the felt, path true, owner Sal; the stack (-82.98, -459.51) mm, 0.00 mm under side over the felt, 0.00 mm from where it was put
+ZZP world tick 29492 (10 after): keys (-37.93, -248.03) mm, 0.00 mm under side over the felt, where air, path true, owner Sal; the stack (-82.98, -459.51) mm, 0.00 mm under side over the felt, 0.00 mm from where it was put; outline to outline 104.03 mm; keys 216.22 mm from K
+ZZP world tick 29502 (20 after): keys (-64.36, -372.11) mm, 3.31 mm under side over the felt, where air, path true, owner Sal; the stack (-82.98, -459.51) mm, 0.00 mm under side over the felt, 0.00 mm from where it was put; outline to outline 0.00 mm; keys 89.36 mm from K
+ZZP world tick 29512 (30 after): keys (-79.31, -442.24) mm, 5.47 mm under side over the felt, where air, path true, owner Sal; the stack (-82.98, -459.51) mm, 0.00 mm under side over the felt, 0.00 mm from where it was put; outline to outline 0.00 mm; keys 17.65 mm from K
+ZZP the way seen ended on world tick 29520 (38 after): keys (-82.98, -459.51) mm, 6.00 mm under side over the felt, where table, on felt, asleep true; largest step of the keys 20.68 mm on world tick 29483, of the stack 0.00 mm
+ZZP world tick 29520 (38 after): keys (-82.98, -459.51) mm, 6.00 mm under side over the felt, where table, path false, owner Sal; the stack (-82.98, -459.51) mm, 0.00 mm under side over the felt, 0.00 mm from where it was put; outline to outline 0.00 mm; keys 0.00 mm from K
+ZZP world tick 29732 (250 after): keys (-82.98, -459.51) mm, 6.00 mm under side over the felt, where table, path false, owner Sal; the stack (-82.98, -459.51) mm, 0.00 mm under side over the felt, 0.00 mm from where it was put; outline to outline 0.00 mm; keys 0.00 mm from K
+ZZP world tick 29982 (500 after): keys (-82.98, -459.51) mm, 6.00 mm under side over the felt, where table, path false, owner Sal; the stack (-82.98, -459.51) mm, 0.00 mm under side over the felt, 0.00 mm from where it was put; outline to outline 0.00 mm; keys 0.00 mm from K
+ZZP ended on world tick 30116, night over true, the way begun 29482, ended 29520, a pile stack.Donnie.31; the kept place changed on 0 ticks; largest step of the keys 20.68 mm on world tick 29483, of the stack 0.00 mm. Headset: UNKNOWN.
+
+ ✓ |unit| tests/zz_pile3.test.ts (1 test) 7483ms
+     ✓ seed 14: a made-up stack at the keys' kept place before the way begins  7482ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  15:27:14
+   Duration  10.01s (transform 1.86s, setup 0ms, import 2.35s, tests 7.48s, environment 0ms)
+
+EXIT 0 END 8:27:24 AM disk 2309 MB
+after: status 0
