@@ -4401,3 +4401,15 @@ toward (2,925); above the brows at 13.3 from his is still over toward (job 1172:
 against 1,545); 4 points still take more px from his in all four reads. Why those points' px go from his: UNKNOWN.
 What a reader sees at 1x: UNKNOWN. No rule worded from this read; no file written; nothing built; the ONE build unspent;
 no bar moved.
+
+## 6:41 PM MT, Dec 10: words pushed BEFORE the counts: the 4 points of QH5 shortened again (job 1174)
+
+Job 1173 left 4 moved points that take more px from his than toward in all four seat reads of QH5: 2550, 2578, 3894,
+3905 is not one of them; the 4 are 2550, 2578, 3894, 4222. As with the 7 of QH4 (jobs 1170, 1171), one pass, the list
+not counted again: those 4 points' QH5 moves times 0.75, 0.5 and 0.25, each made as its own float32 record from QH5's
+float32 record (moves taken from the float32 places, not from a rounded move), every other point bit for bit QH5's.
+Then on each record, tools unchanged: the five bars (bars as written 4:12 AM; none moved) and the px toward his or
+from it by part. Set beside QH5: bars 0; 714; 2.81 mm; move 1.419 mm; cells 538; 1,092; 2,149; 3,179; mirrored 482;
+1,197; 1,905; 3,287; above the brows toward / from 1,258 / 1,144; 1,564 / 2,569; 1,186 / 1,135; 1,545 / 2,700.
+A factor is worded as a rule only if all five bars read met by its count; a red is said as red. Counts in memory; no
+head file written; nothing built; the ONE build unspent; no bar moved.
