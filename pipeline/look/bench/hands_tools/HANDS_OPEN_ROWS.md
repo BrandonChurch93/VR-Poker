@@ -680,3 +680,54 @@ Four rows carried since the morning, by file read and the records alone (nothing
 - The sixth way (both darks at once): a read on the page at frame 400 from /tmp; nothing built, named or offered.
   thread_read/FURROW_W_READ.md has it, with my slip on the order of its forecast's push.
 - Stills: from B6066 (5) a still that an open number or a standing control reads is kept until the mail that closes it.
+
+## Added 05:20 MT, Dec 11, on the lead's B6072 to B6175 (no row above is taken away; words alone, nothing measured for this entry; numbers STATED from the papers named)
+
+- What stands is ad2d9f1e. Nothing landed in the night. No bar moved. The NOT MET list stands in full; its cloth part, worst
+  first from the seat at rest, is thread_read/SLEEVE_CUFF_NOT_MET.md (01:41 MT).
+- r/g: one level of green is 0.024 of r/g and is said beside every r/g number (B6072 (5)). (RF3): W as written stands, the
+  twins' distance is said beside it by name and in no bar (B6072 (6)). Frames 833 and 1500 stay UNKNOWN by name (B6072 (7)).
+- The hem's last 3 px: the standing bar stays 0.936 to 1.168; the print by the one rule, 0.945 to 1.189 and the rim 1.256 to
+  1.396, is written beside it; a row is called MET only when it reads MET by both (B6078 (2)). The dark's bell and the weave
+  line are not opened (B6078 (4)).
+- The old tool (hem_rows.py) is not a measure of that row: nothing is called MET or NOT MET by its number, and a number it
+  gave before is quoted only with the words by the old tool. The row stays NOT MET by name. No pin is written. The one rule
+  is a candidate and nothing more (B6122 (2), (3); B6175 (3), (4)). The known answer on four cuffs' kept stills:
+  thread_read/RF3_LEFT_ROW_READ.md sections 37 to 40. None of the three reads gives the known answer on every used copy of
+  any still; the one rule falls on rough 1500 left (the bar's side on 4 of 13), cause NOT READ, UNKNOWN.
+- The eighth way: its change is a change of what is seen at rest, the left cuff's cloth by up to 4.27 mm. Its scratch stays at
+  6d2c341fed4fdcd4427cc1b89509aca6e6214b9b, offered to no one; not landed or offered without a blind read at rest, and no
+  blind read at rest is opened (B6099 (2), B6110 (5), B6175 (6)). Read from the seat at rest on both tiers:
+  thread_read/READ_E8_REST.md; the hem's seen line on its tip by sum: thread_read/HEM_LINE_E8_READ.md (by the angle alone
+  0.157 and 0.156 of the line's length against the copies' 0.008 to 0.034). night.first's first tick as a second rest is on
+  paper only (thread_read/NIGHT_FIRST_REST_PAPER.md); it changes no row.
+- Nothing more of the ride is drawn (B6104). The crease build is not opened (B6110 (5)).
+- The seam build be0330db2840d68655c8f067e1b096dd7d145125: CLOSED NOT MET by name, on scratch, named, offered and placed
+  nowhere (B6143 (1)). Its change at rest: the hem's edge of both cuffs, by up to 1.50 mm along the arm. (SW1), (SW2) and (SW6)
+  read NOT MET (seam_wave/SEAM_WAVE_BUILD.md); (SW2) and (SW6) stay NOT MET by name; the (SW2) bar, 0.002 W, does not move
+  (B6158 (2), B6175 (3), (4)). No second seam build now; one comes only after its bars in words are pushed (B6175 (5)).
+  Nothing is mended in the scripted way and no from-over reach is added (B6143 (2)).
+- The measure's ground, read by files and held stills, no draw (seam_wave/): where the tool's zero falls per stretch
+  (SEAM_WAVE_CAUSES.md section 9); the whole line under the lay (WHOLE_LINE_LAY_READ.md); the zero under the lay
+  (ZERO_UNDER_LAY_READ.md: a cuff's three stretches differ by 0.41 px at the median by the old tool and 0.13 px by the one
+  rule, over 0.45 px on 28 and on 1 of 64); (SW2)'s number under the lay on ours (SW2_UNDER_LAY_READ.md) and on the copies
+  (COPIES_SW2_LAY_READ.md: size at the median 0.001 W on the copies, 0.003 on the build, 0.004 on the standing left cuffs,
+  0.014 on the standing right cuffs). They call nothing. UNKNOWN: lays farther off than 1 px, frames 833 and 1500, a tracked
+  hand.
+- BY FILE and BY SUM are not MEASURED; what a tracked hand in a headset does stays UNKNOWN (B6143 (4)).
+- My misses of the night, in my words (B6158 (1), B6175 (2)):
+  1. I mailed a fit of the (SW2) cause before I had checked which ring the tool's zero follows; I withdrew it at 4:03 AM.
+  2. I pushed no forecast before the sum of 4:09 AM.
+  3. At 4:49 AM I promised a NEXT on the cover that named the cuff's rings before I had opened the record; the cover is the
+     hand over the fan and its ground is recorded. Withdrawn at 4:51 AM.
+  4. Section 26 of RF3_LEFT_ROW_READ.md gave the box of the px that differ by over 8 as the box of all px that differ; mended
+     in place at 4:44 AM.
+  5. Forecasts missed: on the zero under the lay, 1 of 64 and 11 of 64 where I said 5 to 35 and 30 to 75 in 100, +0.40 against
+     0.35 px, 0.41 against 0.4 px; on (SW2) under the lay, the build at 0 or over on 0 of 64 where I said 2 to 20 in 100; on
+     the copies, H5 +0.003 on 1 of 32 where I said within 0.002; and those named in each read's own page.
+  6. My words of 5:10 AM, that the build is not told in or out of the bar by this measure, leaned too far; mended at 5:15 AM:
+     true of one lay, not of the 16 together.
+  7. I ran the lays on the /tmp copies at 5:11 AM on my own NEXT, without the lead's word; its control gave the copies'
+     recorded eight again. Whether that stands is the lead's to say.
+- Awaited from the lead: the three questions on the known answer (the cause on rough 1500 left; whether that pose is one the
+  row is read at; the kept stills not read); whether the copies' read stands; the bars in words for any second seam build.
