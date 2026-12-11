@@ -66,6 +66,19 @@ const GROWN: Lengths[] = [
   { name: "L6 every bone x 1.33", palm: 1.33, thumb: 1.33, finger: 1.33 },
 ];
 const ALL_LENGTHS: Lengths[] = [...LENGTHS, ...GROWN];
+// The fourth build's lengths (the lead's B6267 (1)(a)): the model's palm kept, the fingers at the index bones STATED
+// for people (75.7 / 83.0 / 90.4 mm at the 5th / mean / 95th) over the model's 62.0; the thumb at x 1.00 and at the
+// fingers' factor, since no thumb figure is held. Apart from ALL_LENGTHS so that no cell of the first three reads them.
+const RESHAPED: Lengths[] = [
+  { name: "R1 palm x 1.00, fingers x 1.22, thumb x 1.00", palm: 1, thumb: 1, finger: 1.22 },
+  { name: "R2 palm x 1.00, fingers x 1.22, thumb x 1.22", palm: 1, thumb: 1.22, finger: 1.22 },
+  { name: "R3 palm x 1.00, fingers x 1.34, thumb x 1.00", palm: 1, thumb: 1, finger: 1.34 },
+  { name: "R4 palm x 1.00, fingers x 1.34, thumb x 1.34", palm: 1, thumb: 1.34, finger: 1.34 },
+  { name: "R5 palm x 1.00, fingers x 1.46, thumb x 1.00", palm: 1, thumb: 1, finger: 1.46 },
+  { name: "R6 palm x 1.00, fingers x 1.46, thumb x 1.46", palm: 1, thumb: 1.46, finger: 1.46 },
+];
+/** A length's number in the draw: the first three builds' as they were; the fourth's after them. */
+const lengthNo = (L: Lengths) => (ALL_LENGTHS.includes(L) ? ALL_LENGTHS.indexOf(L) : ALL_LENGTHS.length + RESHAPED.indexOf(L));
 const SEEDS = [1987, 2, 5, 9];
 /** The mean length of a draw of three even axes is this many times one axis's sd. */
 const MEAN_OF_3 = Math.sqrt(8 / Math.PI);
@@ -197,7 +210,7 @@ const played = (L: Lengths, N: Noise, G: Grip, seed: number, how: How = {}): Run
   const laid = G.lay(L);
   // (the first build's cells draw as they did; a drift, a one-tick shut and a carry each draw apart)
   // (the third build's cells, a grown length or the fist at the card, draw apart again)
-  const g = rng(seed * 7919 + ALL_LENGTHS.indexOf(L) * 101 + (N.tau ? 4 + DRIFTS.indexOf(N) : NOISES.indexOf(N)) * 11 + gripNo(G) + (how.shutOver !== undefined ? 1000003 : 0) + (how.carry ? 2000003 : 0) + (GROWN.includes(L) || G === FIST_AT_CARD ? 3000017 : 0));
+  const g = rng(seed * 7919 + lengthNo(L) * 101 + (N.tau ? 4 + DRIFTS.indexOf(N) : NOISES.indexOf(N)) * 11 + gripNo(G) + (how.shutOver !== undefined ? 1000003 : 0) + (how.carry ? 2000003 : 0) + (GROWN.includes(L) || G === FIST_AT_CARD ? 3000017 : 0) + (RESHAPED.includes(L) ? 4000037 : 0));
   const noisy = noiseOf(N, g, bench.engine.ctx.clock.tickHz);
   let along = 0;
   const wristNow = (): Pose => ({ p: [laid.wrist.p[0] + along * CARRY_M, laid.wrist.p[1], laid.wrist.p[2]], q: laid.wrist.q });
@@ -351,5 +364,23 @@ describe("a tracked hand that is not the model's hand: other bone lengths, and n
     });
   it("(TM15) grown lengths shut in ONE tick, no noise: both grips", () => {
     expect(over(GROWN, [N0], { shutOver: 1 })).toEqual([]);
+  });
+  // ---- the fourth build: the palm kept, the fingers longer ----
+  it("(TM16) the palm kept and the fingers x 1.22, x 1.34, x 1.46, the thumb kept or grown with them, no noise: both grips, shut over 6 ticks", () => {
+    expect(over(RESHAPED, [N0])).toEqual([]);
+  });
+  for (const L of RESHAPED)
+    it(`(TM17) the palm kept and the fingers longer, with noise, ${L.name}: 1 mm and 1 degree, 3 mm and 3 degrees, four seeds`, () => {
+      expect(over([L], [N1, N2])).toEqual([]);
+    });
+  it("(TM18) a WHOLE FIST at the card out of the fan, shut in ONE tick, no noise, the palm kept and the fingers longer: the card is taken on no tick", () => {
+    expect(over(RESHAPED, [N0], { shutOver: 1 }, [FIST_AT_CARD])).toEqual([]);
+  });
+  for (const L of RESHAPED)
+    it(`(TM19) the figures STATED for a headset laid on white, 11 mm and 9.6 degrees, ${L.name}, four seeds`, () => {
+      expect(over([L], [N3])).toEqual([]);
+    });
+  it("(TM20) the palm kept and the fingers longer, shut in ONE tick, no noise: both grips", () => {
+    expect(over(RESHAPED, [N0], { shutOver: 1 })).toEqual([]);
   });
 });
