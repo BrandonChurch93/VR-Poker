@@ -1,0 +1,12 @@
+B6025 (3)(c): the film's records and t2_dots17.py on them. Written at 9:07:08 PM MT Dec 10, while the draw runs and before any number of the tool.
+A PRINT FOR LINE 3, NO BAR. Nothing made, carried, placed or named. No bar moved.
+THE DRAW: bash draw.sh film /tmp/l17/b5995/fardots.keep.test.ts film s: the keep copy as it lies, the film tier of the base (1b847a62),
+ the swiftshader, under the 1,200 s cap. The far draw of wt1's film took 717 s at 3:40 PM (its capdone line).
+THE TOOL: t2_dots17.py (4604d38f) not changed. It reads records by the names rough.pose.on.<tick>.json, so the film's four records are
+ handed to it under those names by links in /tmp/l31/keep_film_as (the records themselves not changed); the file laid and the records'
+ file are both /tmp/s113/base.film.glb; its two other prints (farlog.wr2.out, dots2.out) are handed as they lie.
+WHAT WILL SAY NOTHING, written before: "the part the same" counts: the needed colours in dots2.out are the rough's dots', so the film's
+ dots find no colour there and that count reads 0. The tool's last lines print "THE BAR" with dots17's numbers; they are no bar of this
+ print (B6025 (3)(c)). If the tool stops on a name or a shape the film has and the rough has not, I say so and print what it printed.
+WHAT IS READ: at each tick, the turned read's list and the true read's list against the still's own list of px where the piece shows:
+ sizes, px in both, px in one alone; and the film's own dots, if the record holds any, in each list.
