@@ -1,0 +1,18 @@
+fold2_forms_paper_note2.txt -- a dated note beside fold2_forms_paper_XII.txt (which stays as pushed, B6046 (2)). By
+/root/vince_head_second, clock read 9:03:28 AM MT, Dec 11, 2026. A MISS OF MINE in the paper, found by reading my own pushed
+prints while preparing the scratch build of form C (B6296). Nothing is built yet; no run was made for this note.
+
+Paper XII, its lines 37 and 38, says of form C: "Line 8: at rest unchanged; at the laugh the six rim points are SHOWING skin and
+move up to 0.83 mm with their stored normals unchanged: UNKNOWN which way."
+
+That was NOT UNKNOWN on the branch. Two pushed prints hold it, MEASURED in memory, by line 8's port (line8_by_shape.py carried),
+at the laugh's still, with form C's moves laid (the 21 at the tip's place and the six rim points raised):
+  fold2_three_reads_3.C.print.txt, its line 50:
+    line 8's row B (points, median, over 10, over 20, greatest): (81, 16.5, 61, 26, 77.5); greatest unrounded 77.4665
+  fold2_line8_points_read.II.print.txt, its line 55:
+    the placed tip (81, 16.7, 60, 25, 66.4) | the trial as made (81, 16.5, 60, 25, 75.0) | C's form (81, 16.5, 61, 26, 77.5)
+So in memory form C reads line 8's row B at 26 points over 20 degrees against the placed film's 25, and the greatest at 77.5
+degrees against the placed film's 66.4. Line 8 stands NOT MET by name on the placed film; in memory form C reads it further
+from its bar, not nearer. The paper should have said so beside its advice "form C first".
+
+What stays UNKNOWN: what a WRITTEN file of form C reads at line 8 (the build of B6296 reads it); how any of it shows in a still.
