@@ -1,0 +1,38 @@
+ADDENDUM Q TO THE NOT MET FILE -- written 6:38:01 PM MT by the clock, Dec 10, 2026, by /root/vince_head_second. Beside line 11 (U1) and addendum P,
+part 2. A read by kept prints alone (f2_rows_read.py, pushed before its run; run 6:37:03 PM MT, exit 0, stderr 0 B, under ulimit -v 3000000,
+python3 -B; before it / 1707 MB free; nothing beside it). No picture of any kind was opened and no approved picture touched: the copy of F2's rest
+panel stands here only as my kept print of Dec 9 has it (skin_paint/lips_rest_outline.out.txt on scratch, whose q table is in whole numbers), so its
+numbers are STATED by that print; its copy came by the recipe that print names. Blocks 1 and 2 of that print are the page's lit stills it read on
+Dec 9; their "columns with none" (film 12, rough 18) are the numbers the table's line 11 and addendum M carry. No make, no draw, no build. NO BAR
+IS OFFERED. No row is reworded. No word is said on how a still reads to the eye. The output is whole: 17 lines, 3138 B.
+----- the tool's output, whole -----
+f2_rows_read.py: the kept print /tmp/vh/u1/lro.out.txt (git show of scratch's skin_paint/lips_rest_outline.out.txt), 128 lines, 3 blocks
+===== block 1: film, the page's lit still at rest, seat1 | the line's row y 366
+   q by row from the line's row, -14 to +13, the middle over the first 28 columns: 13.0 12.0 11.0 11.0 11.0 11.0 10.0 10.0 10.0 9.5 11.0 13.0 16.0 19.0 18.0 13.0 13.0 13.0 14.0 14.0 14.0 14.0 13.0 12.0 12.0 11.0 11.0 10.0
+   the middle over the 28 columns: skin q over 12.0, peak q over 14.0, skin q under 11.0, peak q under 15.0; columns where the peak over less the skin over is 2 or more: 16 of 28; the middle of that difference 3.0; upper lip px: middle 2.0, columns with none 12
+===== block 2: rough, the page's lit still at rest, seat1 | the line's row y 365
+   q by row from the line's row, -14 to +13, the middle over the first 28 columns: 13.0 12.5 12.0 11.0 11.0 11.0 10.0 10.0 10.0 9.0 9.0 11.0 14.0 16.5 19.0 15.5 11.5 13.0 13.0 13.0 14.0 14.0 14.0 13.0 12.0 12.0 12.0 11.0
+   the middle over the 28 columns: skin q over 12.5, peak q over 14.0, skin q under 11.0, peak q under 15.0; columns where the peak over less the skin over is 2 or more: 14 of 28; the middle of that difference 1.5; upper lip px: middle 0.0, columns with none 18
+===== block 3: the copy of F2's rest panel, brought to the same px across the mouth | the line's row y 14
+   q by row from the line's row, -14 to +13, the middle over the first 28 columns: 12.0 11.5 12.0 11.0 11.0 11.0 11.0 10.5 10.5 12.0 13.0 16.0 19.0 23.5 23.5 13.0 12.0 13.0 15.0 15.0 14.0 15.0 14.0 14.0 14.0 14.0 13.0 11.0
+   the middle over the 28 columns: skin q over 11.5, peak q over 17.5, skin q under 13.0, peak q under 16.0; columns where the peak over less the skin over is 2 or more: 28 of 28; the middle of that difference 5.0; upper lip px: middle 3.0, columns with none 0
+===== the placed rough's OWN PICTURE at the join's C rest (own_picture_read's own lines)
+   q by row from the line's row, -14 to +13, the middle over the 28 columns: the own picture: 16.9 17.0 17.0 16.8 16.6 16.4 16.1 15.8 15.6 15.5 15.3 15.2 16.1 17.3 17.5 19.0 18.1 17.7 17.6 17.0 16.5 16.2 15.8 15.5 15.4 15.2 15.1 14.7
+   the rule on the head's OWN PICTURE | the line's row y 365 | upper lip px high: middle 0.0, least 0, greatest 0, columns with none 28 | lower lip: middle 5.0, least 3, greatest 7, columns with none 0 | q, middle over the 28 columns: the skin over 17.2, the peak over 16.4, the skin under 15.0, the peak under 18.5
+===== the placed film's OWN PICTURE at the join's C rest (own_picture_read's own lines)
+   q by row from the line's row, -14 to +13, the middle over the 28 columns: the own picture: 16.9 16.9 17.0 16.7 16.6 16.4 16.0 15.9 15.7 15.5 15.2 15.2 15.9 17.4 17.8 18.7 18.1 17.7 17.4 17.0 16.7 16.0 15.7 15.4 15.4 15.2 14.9 14.7
+   the rule on the head's OWN PICTURE | the line's row y 365 | upper lip px high: middle 0.0, least 0, greatest 0, columns with none 28 | lower lip: middle 5.0, least 3, greatest 7, columns with none 0 | q, middle over the 28 columns: the skin over 17.0, the peak over 16.3, the skin under 15.0, the peak under 18.3
+ended
+----- in words (each number checked by this file's writer to stand in the lines above) -----
+1. The copy of F2's rest panel: by the middle of the 28 columns the redness q goes, from 5 rows over the line's row to the line's row,
+   12.0 13.0 16.0 19.0 23.5 23.5; the rule's skin q over 11.5, peak q over 17.5; the peak stands 2 or more over the skin in 28 of 28 columns
+   (the middle of that difference 5.0); upper lip px: middle 3.0, columns with none 0.
+2. The placed pair's OWN PICTURE at the join's C rest (no light, no point colour), the same six rows: rough 15.5 15.3 15.2 16.1 17.3 17.5,
+   film 15.5 15.2 15.2 15.9 17.4 17.8; the rule's skin over 17.2 and peak over 16.4 on rough, 17.0 and 16.3 on film; upper lip columns
+   with none 28 of 28 on both (addendum P).
+3. The lit stills of Dec 9, the same six rows: film 9.5 11.0 13.0 16.0 19.0 18.0; rough 9.0 9.0 11.0 14.0 16.5 19.0 (SECOND FORM of this row: the first
+   gave film's rows from 6 over the line to 1 over it, not the same six; no other number changed);
+   the peak 2 or more over the skin in 16 of 28 columns on film and 14 of 28 on rough.
+4. So, by these prints: in the copy of F2 the redness climbs over three rows above the line's row to the line; in the head's own picture it climbs
+   in the two rows beside the line and stands, 2 to 8 px over the line's px, under the redness of the rule's skin rows. That stands beside line
+   11; it rules nothing and no bar is offered on it. What follows from it is the lead's to rule; the ladder of the line's paint is closed (B5985 (1)).
