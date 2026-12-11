@@ -6616,3 +6616,6 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 
 ### Third reader's Donnie mouth-inside red (clock read 4:55:53 AM MT, Dec 11; disk 1,164 MB free)
 - STATED by him (4:54 AM): tests/scene.donnie.mouth-inside, 1 row red on value, 0.631578947368421 against 0.58. MEASURED by me, file read: on the named list, row 13, same number. Tip held at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; nothing laid.
+
+### Third reader's four idle-sipcut reds (clock read 5:14:06 AM MT, Dec 11; disk 1,163 MB free)
+- STATED by him (5:11 AM): tests/scene.sal.idle-sipcut, 4 rows red on value. MEASURED by me, file read: on the named list, rows 30 to 33, same four values. Tip held at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; nothing laid.
