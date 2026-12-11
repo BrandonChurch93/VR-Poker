@@ -177,6 +177,15 @@ points to a block at its foot. Nothing is built.
     readers' face "the test's laugh" with no count; it holds 7
     weights (jawOpen 0.5), the second mouth's draw holds 18 not 0.
     My numbers on (c) and the opening are not at his draw's face.
+38. Added 3:06 PM MT (B6512): N2, N3, Q2, R2 (one x of five) and T1
+    missed. The B6512 paper's sum: 47 forecast cells, 15 not held,
+    1 not judged.
+39. Added 3:06 PM MT, wrong word 36: I ran four reads of the lip's
+    foot on the join's files and wrote "not read against his
+    records" under each. upper_lip_by_parts.json (his record and
+    tool; read again Dec 8) already holds it: the join's film's
+    upper lip 1.26 to 5.28 mm higher than ecafd11e's at the
+    laugh's peak, the join's rough within 0.09. Not found by me.
 
 ## The 169 rows red by value on the standing folder
 

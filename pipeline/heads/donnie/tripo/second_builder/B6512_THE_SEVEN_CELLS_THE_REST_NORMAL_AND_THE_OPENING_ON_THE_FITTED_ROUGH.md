@@ -927,3 +927,40 @@ since by the second builder (not parted here by whose).
 The two records that hold db9ba1f1: upper_lip_by_parts.json and
 upper_row_under_the_lip.json (each holds ecafd11e and 6d6ee6fb
 too).
+
+## SET RIGHT: the join's film's upper lip is already in a record (3:06 PM MT)
+
+A miss of mine. The blocks above say "Not read against his
+records" under the lip's foot reads. Read now (MEASURED by opening
+the record; git log --diff-filter=A and merge-base for whose):
+
+- upper_lip_by_parts.json, by upper_lip_by_parts.py. First
+  committed e3a601b7c, before 2c1ff4ebe: HIS record and his tool.
+  Last changed caab99a72 (the second builder's time, "Donnie film
+  ecafd11e: three readings of the file alone, read again").
+- It holds four files by name: film ecafd11e, "join's film"
+  db9ba1f1, rough 0ede6f9a, "join's rough" 6d6ee6fb, and the face
+  laughPeakA62f (12 weights: jawOpen 0.6, the smile pair 1, the
+  cheekSquint pair 0.75, the lowerDown pair 1, the upperUp pair
+  0.25, three brow weights).
+- Its own numbers at that face, the upper lip's edge y, mm, by
+  band of x (film; join's film; the join's less this folder's):
+  -24 to -16: -81.32; -76.45; 4.87
+  -16 to -8:  -81.23; -77.51; 3.72
+  -8 to 0:    -81.31; -80.05; 1.26
+  0 to 8:     -81.31; -79.68; 1.63
+  8 to 16:    -81.31; -78.52; 2.79
+  16 to 24:   -81.21; -75.93; 5.28
+  Rough beside the join's rough, the same bands: 0.06, 0.05, 0.04,
+  0.09, 0.06, 0.04.
+- So the thing my reads of today show (the join's film's upper
+  lip 1.26 to 5.27 mm higher at the laugh's peak than this
+  folder's; the join's rough within 0.12 mm) was ALREADY IN A
+  RECORD since Dec 8, to the same numbers at four of five x. It
+  is not found by me. I ran four reads and made one reader
+  before seeking it in the records.
+- By the test's lines 1221 to 1253 the rows that open this record
+  and upper_row_under_the_lip.json ask for "this tier's head
+  file" by its own sha256; no line of shapes.test.mjs holds the
+  words "join's film" (rg). So no row of this file reads the
+  record's join's film entry: STATED from those lines.
