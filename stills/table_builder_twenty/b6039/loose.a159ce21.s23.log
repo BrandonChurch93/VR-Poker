@@ -1,0 +1,20 @@
+HEAD a159ce212340e6561fc65a566093e1d84ee0c63c
+START 12:59:02 AM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_loose.test.ts > no loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2) > rough, the whole night of seed 23, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer
+MEASURED rough, seed 23, the list read (THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.), 90206 ticks, 15032503 steps of drawn things (121018 on a path, 3415 of those a card with some of its way from a hand left): over 60 mm by the table 0, its largest step 59.8 mm at tick 22284, card.28, Sal doing "fold", on a path; with a man's hold that itself went over 60 mm 0; in the player's hands 0
+MEASURED the same night, the ten largest steps over 60 mm of a thing that went with a man's hold: none
+MEASURED the same night, a man's glass drawn in his hand: steps over 60 mm 0
+
+ ✓ |unit| tests/zz_loose.test.ts (1 test) 253159ms
+     ✓ rough, the whole night of seed 23, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer  253157ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  07:59:03
+   Duration  255.78s (transform 2.04s, setup 0ms, import 2.46s, tests 253.16s, environment 0ms)
+
+EXIT 0 END 1:03:19 AM
+after: status 0
