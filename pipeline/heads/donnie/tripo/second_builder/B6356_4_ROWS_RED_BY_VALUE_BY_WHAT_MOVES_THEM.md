@@ -904,3 +904,59 @@ Two things the notes say that my table did not carry:
 So of the 12: 2 are the second mouth's by note; 6 are his first by
 the lead's order; 4 are silent. None is open to a trial of mine
 now (nothing is built in the mouth).
+
+### B6402: misses, the lining's three lines, the page's 24 (12:16 PM MT)
+
+MISSES FIRST.
+- Fourteenth wrong word. I wrote that the first builder's fitted
+  readings are "of OLDER files, not of the standing pair's fit".
+  For ROUGH that is wrong: `fitted_by_the_joins_fit_rough.json`
+  names 6d6ee6fb as the fitted file of the standing rough 0ede6f9a,
+  and his record's reading of 6d6ee6fb is 175 turned at the widest
+  speech face = 136 the head's skin as handed to the fit, 39 the
+  fit's piece (46 = 45 and 1 at jawOpen alone). For FILM it holds:
+  the standing film's fitted file is 2da45963, which his record
+  does not read.
+- A print of mine at 12:16 PM ran long (a whole record walked).
+  No number went out from it wrong; the lesson stands.
+
+(3) THE LINING, three lines (STATED by the tools' own words; I
+measured none of it and turned nothing):
+1. First made by the FIRST BUILDER'S step. fit.py (85f9f7e10,
+   Dec 5) lays "the game head's own points" on Brandon's surface
+   and holds as lining what of that skin is not seen from outside
+   ("sockets, the mouth's inside", its line 56). mouth_dark.py
+   (b6e28fc3d, Dec 6) made it dark and hung a bag on rough. Not his
+   file as it came; not the mouths' build. Whether his file holds a
+   mouth's inside of its own: UNKNOWN, not read.
+2. A turn of the 214 would change the head file,
+   donnie-head.film.glb (this folder and public/assets/men): the
+   POSITION rows of jawOpen and viseme_aa of the draw head at the
+   lining's points, as unturn.py mends. The other road changes no
+   head byte: the fit's box (pipeline/mouth/fit/donnie.json
+   mouthBoxMm, named in the reader's doc; not on this branch)
+   made to take them out.
+3. By the kit the head file is the head's builder's (the first
+   builder's handover: pipeline/heads/donnie/ and the two head
+   files under public/assets/men). The fit's file is not the
+   head's builder's. Two rulings stand over the head file here:
+   no film byte changes (B5784) and nothing built in the mouth.
+A bound from his record, my sum: the fitted older film holds 154
+turned triangles of the head's skin in ALL its parts, of 646 not
+fitted. So most of the 458 lining triangles are not counted on a
+fitted file. How many of the 214 are: UNKNOWN (read 1 below).
+
+THE PAGE'S 24, by the first builder's records (MEASURED by his
+tools, read by me; no note names an owner):
+- B2103 (4), 14 rough rows. On film at the same 16 poses the px
+  with the body first are the jacket's, its rib's, the zipper's and
+  the tee's: 1,729, 1,680, 512 and 14 over the 16 (my sums); the
+  body's skin 0 at every pose, and film's bar reads the skin
+  alone. On rough the body is one draw. chin_px_by_part_rough.json
+  (of 0ede6f9a) names every counted rough px at 26.3 by the film
+  body's nearest draw: jacket, rib, zipper, tee; none the skin.
+- B3503 (2) and B3542 (1), 10 rows (film 2, rough 8): 1 to 18 px
+  each, counted against every draw on both tiers. By which draw:
+  not in the record.
+So the 14 are red by the bar's reach on a one-draw body; no head
+byte moves them unless the chin no longer drops behind the jacket.
