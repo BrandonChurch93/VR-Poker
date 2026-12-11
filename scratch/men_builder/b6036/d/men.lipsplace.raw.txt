@@ -1,0 +1,29 @@
+TREE dbdcbcae with what git status shows:  men.lipsplace 4edfd1998040
+START 10:50:39 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.lipsplace.test.ts > one point a place: the lips' point does not move with the copies of a point (B1805 (4)) > a made head with the left of its lips written three times over reads the mouth of the head written once
+MEASURED made head: the mouth written once [0.000, 0.000, 104.000] mm, with its left written three times [0.000, 0.000, 104.000] mm, apart 0.0000 mm
+
+stdout | tests/men.lipsplace.test.ts > one point a place: the lips' point does not move with the copies of a point (B1805 (4)) > Vince, rough: his built head with every triangle's corners written as points of their own reads the same mouth to 0.001 mm
+MEASURED Vince rough: mouthRollUpper moves 1327 points at 1184 places; mouthRollLower moves 1111 points at 967 places; 30499 points more with every corner its own; the mouth moved 0.0000 mm
+
+stdout | tests/men.lipsplace.test.ts > one point a place: the lips' point does not move with the copies of a point (B1805 (4)) > Vince, film: his built head with every triangle's corners written as points of their own reads the same mouth to 0.001 mm
+MEASURED Vince film: mouthRollUpper moves 6133 points at 5428 places; mouthRollLower moves 4378 points at 3853 places; 123527 points more with every corner its own; the mouth moved 0.0000 mm
+
+stdout | tests/men.lipsplace.test.ts > one point a place: the lips' point does not move with the copies of a point (B1805 (4)) > Donnie, rough: his built head with every triangle's corners written as points of their own reads the same mouth to 0.001 mm
+MEASURED Donnie rough: mouthRollUpper moves 1405 points at 1081 places; mouthRollLower moves 759 points at 623 places; 29807 points more with every corner its own; the mouth moved 0.0000 mm
+
+stdout | tests/men.lipsplace.test.ts > one point a place: the lips' point does not move with the copies of a point (B1805 (4)) > Donnie, film: his built head with every triangle's corners written as points of their own reads the same mouth to 0.001 mm
+MEASURED Donnie film: mouthRollUpper moves 2264 points at 1870 places; mouthRollLower moves 1208 points at 1101 places; 61604 points more with every corner its own; the mouth moved 0.0000 mm
+
+ ✓ |unit| tests/men.lipsplace.test.ts (6 tests) 907ms
+     ✓ Vince, film: his built head with every triangle's corners written as points of their own reads the same mouth to 0.001 mm  370ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  05:50:40
+   Duration  2.28s (transform 934ms, setup 0ms, import 1.20s, tests 907ms, environment 0ms)
+
+EXIT 0 END 10:50:42 PM

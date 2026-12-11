@@ -1,0 +1,49 @@
+TREE dbdcbcae with what git status shows:  men.laughover 4b7ba70953ea
+START 10:52:56 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.laughover.test.ts > the laugh laid over an action (B1581 (2)) > D2.10 said while Sal's action is shuffle: read on the beats, the hands within 2 mm of the action alone, the head carried
+MEASURED D2.10 under shuffle: the body's laugh whole from tick 17 to 116 of the row (beats 18 to 105, last letter 194); laid over on 136 ticks, the game's action on 208; the hands' bones (32) at most 0.417 mm from the action alone; the head at most 92.7 mm from it; on 4 ticks an arm did not reach under the whole size and less was laid, at the least 0.58 of the rule's size
+
+stdout | tests/men.laughover.test.ts > the laugh laid over an action (B1581 (2)) > D2.38 said while Sal's action is shuffle: read on the beats, the hands within 2 mm of the action alone, the head carried
+MEASURED D2.38 under shuffle: the body's laugh whole from tick 5 to 68 of the row (beats 7 to 59, last letter 139); laid over on 100 ticks, the game's action on 144; the hands' bones (32) at most 0.385 mm from the action alone; the head at most 84.9 mm from it; on 12 ticks an arm did not reach under the whole size and less was laid, at the least 0.72 of the rule's size
+
+stdout | tests/men.laughover.test.ts > the laugh laid over an action (B1581 (2)) > D2.38 said while Sal's action is deal: read on the beats, the hands within 2 mm of the action alone, the head carried
+MEASURED D2.38 under deal: the body's laugh whole from tick 5 to 68 of the row (beats 7 to 59, last letter 139); laid over on 100 ticks, the game's action on 144; the hands' bones (32) at most 0.480 mm from the action alone; the head at most 84.9 mm from it; on 16 ticks an arm did not reach under the whole size and less was laid, at the least 0.17 of the rule's size
+
+stdout | tests/men.laughover.test.ts > the laugh laid over an action (B1581 (2)) > D2.78 said while Donnie's action is look at his cards: read on the beats, the hands within 2 mm of the action alone, the head carried
+MEASURED D2.78 under look at his cards: the body's laugh whole from tick 5 to 48 of the row (beats 5 to 37, last letter 100); laid over on 80 ticks, the game's action on 112; the hands' bones (32) at most 0.000 mm from the action alone; the head at most 45.1 mm from it; on 0 ticks an arm did not reach under the whole size and less was laid, at the least 1.00 of the rule's size
+
+stdout | tests/men.laughover.test.ts > the laugh's end (B1581 (3)) > F1.03 said to Sal at rest: after the laugh stops its size falls evenly to 0 on the row's last sounding tick
+MEASURED F1.03: the action laugh's last tick 520 of the row, the last beat 513, the sound's end 533; the rule falls from tick 521 to 0 on tick 533 over 3 puppet steps (sizes 1.00 0.67 0.33); drawn laid over from tick 521 (sizes 1.00 0.67 0.33); the head's way from the action alone, mm: 52.7 32.9 16.5; after the end 0 steps of 16 with anything laid; the head's longest step, mm: 54.0 while his action is the laugh, 53.1 on the falling steps, 17.0 after the end (the first step after it 17.0)
+
+stdout | tests/men.laughover.test.ts > the laugh's end (B1581 (3)) > F1.04 said to Sal at rest: after the laugh stops its size falls evenly to 0 on the row's last sounding tick
+MEASURED F1.04: the action laugh's last tick 184 of the row, the last beat 178, the sound's end 213; the rule falls from tick 185 to 0 on tick 213 over 7 puppet steps (sizes 1.00 0.86 0.71 0.57 0.43 0.29 0.14); drawn laid over from tick 185 (sizes 1.00 0.86 0.71 0.57 0.43 0.29 0.14); the head's way from the action alone, mm: 36.1 29.3 24.4 19.5 1.3 0.0 0.0; after the end 0 steps of 16 with anything laid; the head's longest step, mm: 49.9 while his action is the laugh, 36.5 on the falling steps, 2.1 after the end (the first step after it 2.1)
+
+stdout | tests/men.laughover.test.ts > the laugh's end (B1581 (3)) > F1.32 said to Donnie at rest: after the laugh stops its size falls evenly to 0 on the row's last sounding tick
+MEASURED F1.32: the action laugh's last tick 344 of the row, the last beat 339, the sound's end 389; the rule falls from tick 345 to 0 on tick 389 over 11 puppet steps (sizes 1.00 0.91 0.82 0.73 0.64 0.55 0.45 0.36 0.27 0.18 0.09); drawn laid over from tick 345 (sizes 1.00 0.91 0.82 0.73 0.64 0.55 0.45 0.36 0.27 0.18 0.09); the head's way from the action alone, mm: 14.4 10.3 1.6 12.7 17.1 19.1 13.3 5.3 1.2 4.3 3.5; after the end 0 steps of 16 with anything laid; the head's longest step, mm: 22.3 while his action is the laugh, 19.0 on the falling steps, 4.5 after the end (the first step after it 3.5)
+
+stdout | tests/men.laughover.test.ts > a laugh cut under its own line goes on from the pose he left > D2.38 said to Sal at rest, his laugh cut for idle part way: the head turns no more than 0.3 rad in any puppet step to the line's end
+MEASURED D2.38 Sal (rough), the laugh sal.act.D2.38.1 cut for idle on its step 8 (the laugh 4192 to 4288, the line 4187 to 4334), 27.5 puppet steps before the line's end: the head's largest turn in one puppet step 0.2754 rad with the laugh laid over, 0.2558 rad with the action alone; laid on 17 steps; by step from the cut: +0: 0.2754 (alone 0.2558, size 1.00); +4: 0.0709 (alone 0.0092, size 1.00); +8: 0.0163 (alone 0.0149, size 1.00); +12: 0.0154 (alone 0.0189, size 1.00); +16: 0.0875 (alone 0.0207, size 1.00); +20: 0.0137 (alone 0.0203, size 1.00); +24: 0.0148 (alone 0.0179, size 1.00); +28: 0.0680 (alone 0.0137, size 1.00); +32: 0.0050 (alone 0.0084, size 0.90); +36: 0.0107 (alone 0.0027, size 0.80); +40: 0.0406 (alone 0.0003, size 0.70); +44: 0.0231 (alone 0.0003, size 0.60); +48: 0.0192 (alone 0.0003, size 0.50); +52: 0.0493 (alone 0.0003, size 0.40); +56: 0.0100 (alone 0.0003, size 0.30); +60: 0.0358 (alone 0.0469, size 0.20); +64: 0.0146 (alone 0.0102, size 0.10); +68: 0.0559 (alone 0.0370, size 0.00); +72: 0.0043 (alone 0.0043, size 0.00); +76: 0.0046 (alone 0.0046, size 0.00); +80: 0.0003 (alone 0.0003, size 0.00); +84: 0.0003 (alone 0.0003, size 0.00); +88: 0.0003 (alone 0.0003, size 0.00); +92: 0.0469 (alone 0.0469, size 0.00); +96: 0.0102 (alone 0.0102, size 0.00); +100: 0.0370 (alone 0.0370, size 0.00); +104: 0.0043 (alone 0.0043, size 0.00); +108: 0.0046 (alone 0.0046, size 0.00); +112: 0.0003 (alone 0.0003, size 0.00); +116: 0.0003 (alone 0.0003, size 0.00); +120: 0.0003 (alone 0.0003, size 0.00)
+
+stdout | tests/men.laughover.test.ts > a laugh cut under its own line goes on from the pose he left > D2.78 said to Donnie at rest, his laugh cut for idle part way: the head turns no more than 0.3 rad in any puppet step to the line's end
+MEASURED D2.78 Donnie (rough), the laugh donnie.act.D2.78.1 cut for idle on its step 5 (the laugh 4192 to 4304, the line 4187 to 4304), 23 puppet steps before the line's end: the head's largest turn in one puppet step 0.0502 rad with the laugh laid over, 0.0407 rad with the action alone; laid on 15 steps; by step from the cut: +0: 0.0313 (alone 0.0120, size 1.00); +4: 0.0106 (alone 0.0100, size 1.00); +8: 0.0343 (alone 0.0093, size 1.00); +12: 0.0445 (alone 0.0094, size 1.00); +16: 0.0349 (alone 0.0086, size 1.00); +20: 0.0226 (alone 0.0000, size 1.00); +24: 0.0298 (alone 0.0000, size 0.90); +28: 0.0502 (alone 0.0001, size 0.80); +32: 0.0466 (alone 0.0001, size 0.70); +36: 0.0275 (alone 0.0000, size 0.60); +40: 0.0361 (alone 0.0374, size 0.50); +44: 0.0293 (alone 0.0119, size 0.40); +48: 0.0255 (alone 0.0407, size 0.30); +52: 0.0101 (alone 0.0162, size 0.20); +56: 0.0135 (alone 0.0076, size 0.10); +60: 0.0038 (alone 0.0000, size 0.00); +64: 0.0000 (alone 0.0000, size 0.00); +68: 0.0000 (alone 0.0000, size 0.00); +72: 0.0000 (alone 0.0000, size 0.00); +76: 0.0000 (alone 0.0000, size 0.00); +80: 0.0000 (alone 0.0000, size 0.00); +84: 0.0000 (alone 0.0000, size 0.00); +88: 0.0000 (alone 0.0000, size 0.00); +92: 0.0000 (alone 0.0000, size 0.00); +96: 0.0000 (alone 0.0000, size 0.00); +100: 0.0000 (alone 0.0000, size 0.00)
+
+ ✓ |unit| tests/men.laughover.test.ts (9 tests) 7934ms
+     ✓ D2.10 said while Sal's action is shuffle: read on the beats, the hands within 2 mm of the action alone, the head carried  1698ms
+     ✓ D2.38 said while Sal's action is shuffle: read on the beats, the hands within 2 mm of the action alone, the head carried  953ms
+     ✓ D2.38 said while Sal's action is deal: read on the beats, the hands within 2 mm of the action alone, the head carried  804ms
+     ✓ D2.78 said while Donnie's action is look at his cards: read on the beats, the hands within 2 mm of the action alone, the head carried  727ms
+     ✓ F1.03 said to Sal at rest: after the laugh stops its size falls evenly to 0 on the row's last sounding tick  816ms
+     ✓ F1.04 said to Sal at rest: after the laugh stops its size falls evenly to 0 on the row's last sounding tick  571ms
+     ✓ F1.32 said to Donnie at rest: after the laugh stops its size falls evenly to 0 on the row's last sounding tick  818ms
+     ✓ D2.38 said to Sal at rest, his laugh cut for idle part way: the head turns no more than 0.3 rad in any puppet step to the line's end  471ms
+     ✓ D2.78 said to Donnie at rest, his laugh cut for idle part way: the head turns no more than 0.3 rad in any puppet step to the line's end  492ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  05:52:57
+   Duration  10.99s (transform 2.21s, setup 0ms, import 2.87s, tests 7.93s, environment 0ms)
+
+EXIT 0 END 10:53:08 PM

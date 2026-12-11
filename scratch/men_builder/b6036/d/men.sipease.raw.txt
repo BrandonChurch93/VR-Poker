@@ -1,0 +1,13 @@
+TREE dbdcbcae with what git status shows:  men.sipease ad5a7a171bc2
+START 10:51:11 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/men.sipease.test.ts (10 tests) 22ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  05:51:12
+   Duration  247ms (transform 48ms, setup 0ms, import 61ms, tests 22ms, environment 0ms)
+
+EXIT 0 END 10:51:12 PM

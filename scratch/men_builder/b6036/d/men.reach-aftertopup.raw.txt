@@ -1,0 +1,20 @@
+TREE dbdcbcae with what git status shows:  men.reach-aftertopup 0f0bf8d6e310
+START 12:08:13 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.reach-aftertopup.test.ts > a push with no stack on its move, begun as a cut over his top up (B1949 (2), B2010 (4)) > Vince, rough: every push clip from every step of every top-up clip: the way home is drawn whole and no step of it is longer than the reach's most or the clip's own
+MEASURED Vince rough: 9 push clips x 1 top-up clips, 234 cases, 179 with a late touch; not home on the last step: 0 (the furthest 0.0 mm, none); steps going back: 0; steps after the touch over the most: 0; the longest step after the touch 57.8 mm (vince.action.call.1 from vince.action.top-up-his-money.1 step 0, the clip's steps 16 -> 17)
+
+stdout | tests/men.reach-aftertopup.test.ts > a push with no stack on its move, begun as a cut over his top up (B1949 (2), B2010 (4)) > Donnie, rough: every push clip from every step of every top-up clip: the way home is drawn whole and no step of it is longer than the reach's most or the clip's own
+MEASURED Donnie rough: 9 push clips x 1 top-up clips, 189 cases, 181 with a late touch; not home on the last step: 0 (the furthest 0.0 mm, none); steps going back: 0; steps after the touch over the most: 0; the longest step after the touch 51.4 mm (donnie.action.raise.1 from donnie.action.top-up-his-money.1 step 0, the clip's steps 20 -> 21)
+
+ ✓ |unit| tests/men.reach-aftertopup.test.ts (2 tests) 1467ms
+     ✓ Vince, rough: every push clip from every step of every top-up clip: the way home is drawn whole and no step of it is longer than the reach's most or the clip's own  1382ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  07:08:14
+   Duration  4.37s (transform 2.15s, setup 0ms, import 2.73s, tests 1.47s, environment 0ms)
+
+EXIT 0 END 12:08:18 AM

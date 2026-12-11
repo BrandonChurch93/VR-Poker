@@ -1,0 +1,16 @@
+files read 78 of 78; sum now {'passed': 602, 'expected fail': 19, 'failed': 4} rows 625
+sum on f4ddf42f (6:03 to 7:57 PM) {'passed': 589, 'expected fail': 19, 'failed': 12} rows 620
+files with at least one failed: [('men.pacestep', '2 failed | 12 passed | 7 expected fail (21)'), ('men.facereads', '2 failed | 3 passed | 5 expected fail (10)')]
+files with expected fail: [('men.moneyfar', 2), ('men.pacestep', 7), ('men.facereads', 5), ('men.headcost', 2), ('men.headdrawn', 3)]
+exit not 0: ['men.pacestep', 'men.facereads']
+DIFFER FROM f4ddf42f:
+  men.pacestep: now 2 failed | 12 passed | 7 expected fail (21) (exit 1); on f4ddf42f 4 failed | 10 passed | 7 expected fail (21)
+  men.headcost: now 4 passed | 2 expected fail (6) (exit 0); on f4ddf42f 2 failed | 2 passed | 2 expected fail (6)
+  men.headturn: now 2 passed (2) (exit 0); on f4ddf42f 1 failed | 1 passed (2)
+  men.lookbound: now 8 passed (8) (exit 0); on f4ddf42f 1 failed | 7 passed (8)
+  men.sip: now 5 passed (5) (exit 0); on f4ddf42f 1 failed | 4 passed (5)
+  men.siprelease: now 11 passed (11) (exit 0); on f4ddf42f 1 failed | 9 passed (10)
+  men.joinread: now 8 passed (8) (exit 0); on f4ddf42f 4 passed (4)
+NOT READ: []
+Worker exited in: []
+scene.men.heads (outside the 78): ('12 passed (12)', {'passed': 12}, '0', False)

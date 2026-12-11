@@ -1,0 +1,33 @@
+TREE dbdcbcae with what git status shows:  men.startcost b1975bb10490
+START 10:55:25 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.startcost.test.ts > what a second start's drawing writes (the man as the page draws him, rough; the lead's B2995 (1), B3281) > Vince, sip.1 cut by "call" then "raise": a drawing with the pace writes every bone's place at most 1 time more than the same drawing with no pace laid
+MEASURED Vince, sip.1 cut by "call" then "raise": 7.6 s, 717 second starts, 5736 drawn steps each drawn with the pace and with none; whole writes of his bones a drawing: 5.38 with the pace, 4.38 with none; over 1 more in 0 of 5736, the most 1 more (sip.1 cut after step 1 by call.1, then raise.1 1 drawn steps later, its drawn step 1 (raise.1 step 0): 5 writes with the pace, 4 with none); by how many more: 1 more: 5736; PRINTED, NO BAR: 0.91 ms a drawing with the pace, 0.31 with none
+
+stdout | tests/men.startcost.test.ts > what a second start's drawing writes (the man as the page draws him, rough; the lead's B2995 (1), B3281) > Vince, sip.2 cut by "call" then "raise": a drawing with the pace writes every bone's place at most 1 time more than the same drawing with no pace laid
+MEASURED Vince, sip.2 cut by "call" then "raise": 6.6 s, 717 second starts, 5736 drawn steps each drawn with the pace and with none; whole writes of his bones a drawing: 5.38 with the pace, 4.38 with none; over 1 more in 0 of 5736, the most 1 more (sip.2 cut after step 1 by call.1, then raise.1 1 drawn steps later, its drawn step 1 (raise.1 step 0): 5 writes with the pace, 4 with none); by how many more: 1 more: 5736; PRINTED, NO BAR: 0.85 ms a drawing with the pace, 0.30 with none
+
+stdout | tests/men.startcost.test.ts > what a second start's drawing writes (the man as the page draws him, rough; the lead's B2995 (1), B3281) > Donnie, sip.1 cut by "call" then "raise": a drawing with the pace writes every bone's place at most 1 time more than the same drawing with no pace laid
+MEASURED Donnie, sip.1 cut by "call" then "raise": 6.1 s, 548 second starts, 4384 drawn steps each drawn with the pace and with none; whole writes of his bones a drawing: 5.00 with the pace, 4.00 with none; over 1 more in 0 of 4384, the most 1 more (sip.1 cut after step 1 by call.1, then raise.1 1 drawn steps later, its drawn step 1 (raise.1 step 0): 5 writes with the pace, 4 with none); by how many more: 1 more: 4384; PRINTED, NO BAR: 1.02 ms a drawing with the pace, 0.35 with none
+
+stdout | tests/men.startcost.test.ts > what a second start's drawing writes (the man as the page draws him, rough; the lead's B2995 (1), B3281) > Donnie, sip.2 cut by "call" then "raise": a drawing with the pace writes every bone's place at most 1 time more than the same drawing with no pace laid
+MEASURED Donnie, sip.2 cut by "call" then "raise": 5.6 s, 510 second starts, 4080 drawn steps each drawn with the pace and with none; whole writes of his bones a drawing: 5.00 with the pace, 4.00 with none; over 1 more in 0 of 4080, the most 1 more (sip.2 cut after step 1 by call.1, then raise.1 1 drawn steps later, its drawn step 1 (raise.1 step 0): 5 writes with the pace, 4 with none); by how many more: 1 more: 4080; PRINTED, NO BAR: 1.02 ms a drawing with the pace, 0.35 with none
+
+stdout | tests/men.startcost.test.ts > what a second start's drawing writes (the man as the page draws him, rough; the lead's B2995 (1), B3281) > Donnie, sip.3 cut by "call" then "raise": a drawing with the pace writes every bone's place at most 1 time more than the same drawing with no pace laid
+MEASURED Donnie, sip.3 cut by "call" then "raise": 6.2 s, 586 second starts, 4688 drawn steps each drawn with the pace and with none; whole writes of his bones a drawing: 5.00 with the pace, 4.00 with none; over 1 more in 0 of 4688, the most 1 more (sip.3 cut after step 1 by call.1, then raise.1 1 drawn steps later, its drawn step 1 (raise.1 step 0): 5 writes with the pace, 4 with none); by how many more: 1 more: 4688; PRINTED, NO BAR: 0.98 ms a drawing with the pace, 0.35 with none
+
+ ✓ |unit| tests/men.startcost.test.ts (5 tests) 32181ms
+     ✓ Vince, sip.1 cut by "call" then "raise": a drawing with the pace writes every bone's place at most 1 time more than the same drawing with no pace laid  7631ms
+     ✓ Vince, sip.2 cut by "call" then "raise": a drawing with the pace writes every bone's place at most 1 time more than the same drawing with no pace laid  6612ms
+     ✓ Donnie, sip.1 cut by "call" then "raise": a drawing with the pace writes every bone's place at most 1 time more than the same drawing with no pace laid  6126ms
+     ✓ Donnie, sip.2 cut by "call" then "raise": a drawing with the pace writes every bone's place at most 1 time more than the same drawing with no pace laid  5593ms
+     ✓ Donnie, sip.3 cut by "call" then "raise": a drawing with the pace writes every bone's place at most 1 time more than the same drawing with no pace laid  6216ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  05:55:26
+   Duration  35.09s (transform 2.15s, setup 0ms, import 2.72s, tests 32.18s, environment 0ms)
+
+EXIT 0 END 10:56:01 PM
