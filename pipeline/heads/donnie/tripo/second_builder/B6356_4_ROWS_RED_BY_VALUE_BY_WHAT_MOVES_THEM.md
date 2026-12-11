@@ -2033,3 +2033,20 @@ Not done and not offered as a trial: any change of a points'
 colour. B5784 (no film byte), "build nothing in the mouth" and
 B6385 stand. The three rows stay red; their notes name no owner.
 Records: b6437/points_colour.{line,band}.{film,rough}.{gl,ss}.not_fitted.json.
+STATED by file, in the page tree /tmp/w/j2 (not mine, read only):
+node_modules/three/examples/jsm/loaders/GLTFLoader.js lines 3445
+and 3504 set the material's vertexColors when the geometry has a
+colour attribute. Whether the page later swaps the head's
+material: not read.
+
+### Which points of the head file read under 0.1. FORECAST, before any run (1:34 PM MT)
+
+By file only (standing pair, film ecafd11e and rough 0ede6f9a):
+new reader points_own_colour_by_row_kind_on_a_head_file.py splits
+the head's draw's points by their own colour and by the kind of
+row that uses them. No still, no trace, no draw.
+Forecast, not sure: on each tier over nine in ten of the points
+used by lining rows only read under 0.1; of the points used by
+skin rows only, under 1 in 100 read under 0.1; the points used by
+both kinds (the rim) are split, and on rough more of them read
+under 0.1 than on film by share (rough's dark skin px above).
