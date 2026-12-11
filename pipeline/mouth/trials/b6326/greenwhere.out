@@ -1,0 +1,39 @@
+10:38 AM before the read (no draw): root 764 MB, shm 2526 MB
+(a) rough_tip | close | weight 0 | plain px that pass the green rule 0 | box None | inside the mouth's crop 0 | their median colour None
+(a) rough_tip | close | weight 0.5 | plain px that pass the green rule 0 | box None | inside the mouth's crop 0 | their median colour None
+(a) rough_tip | close | weight 1 | plain px that pass the green rule 0 | box None | inside the mouth's crop 0 | their median colour None
+(b) rough_tip | close | plain at weight 0 against plain at weight 0.5 | differ 236 | box (462, 502, 624, 519) | inside the crop 236 | outside 0 | box of those outside None
+(b) rough_tip | close | plain at weight 0 against plain at weight 1 | differ 2601 | box (432, 492, 657, 520) | inside the crop 2601 | outside 0 | box of those outside None
+(a) rough_tip | seat | weight 0 | plain px that pass the green rule 179 | box (494, 186, 589, 203) | inside the mouth's crop 0 | their median colour (72, 112, 64)
+(a) rough_tip | seat | weight 0.5 | plain px that pass the green rule 179 | box (494, 186, 589, 203) | inside the mouth's crop 0 | their median colour (72, 112, 64)
+(a) rough_tip | seat | weight 1 | plain px that pass the green rule 179 | box (494, 186, 589, 203) | inside the mouth's crop 0 | their median colour (72, 112, 64)
+(b) rough_tip | seat | plain at weight 0 against plain at weight 0.5 | differ 14 | box (527, 533, 553, 547) | inside the crop 13 | outside 1 | box of those outside (539, 547, 539, 547)
+      outside: (539, 547) at weight 0 (187, 123, 88), at weight 0.5 (172, 84, 58)
+(b) rough_tip | seat | plain at weight 0 against plain at weight 1 | differ 100 | box (521, 532, 559, 547) | inside the crop 98 | outside 2 | box of those outside (539, 540, 540, 547)
+      outside: (540, 540) at weight 0 (202, 102, 73), at weight 1 (203, 126, 92)
+      outside: (539, 547) at weight 0 (187, 123, 88), at weight 1 (172, 84, 58)
+(a) rough_make | close | weight 0 | plain px that pass the green rule 0 | box None | inside the mouth's crop 0 | their median colour None
+(a) rough_make | close | weight 0.5 | plain px that pass the green rule 0 | box None | inside the mouth's crop 0 | their median colour None
+(a) rough_make | close | weight 1 | plain px that pass the green rule 0 | box None | inside the mouth's crop 0 | their median colour None
+(b) rough_make | close | plain at weight 0 against plain at weight 0.5 | differ 483 | box (458, 500, 627, 519) | inside the crop 483 | outside 0 | box of those outside None
+(b) rough_make | close | plain at weight 0 against plain at weight 1 | differ 3250 | box (428, 490, 665, 521) | inside the crop 3250 | outside 0 | box of those outside None
+(a) rough_make | seat | weight 0 | plain px that pass the green rule 179 | box (494, 186, 589, 203) | inside the mouth's crop 0 | their median colour (72, 112, 64)
+(a) rough_make | seat | weight 0.5 | plain px that pass the green rule 179 | box (494, 186, 589, 203) | inside the mouth's crop 0 | their median colour (72, 112, 64)
+(a) rough_make | seat | weight 1 | plain px that pass the green rule 179 | box (494, 186, 589, 203) | inside the mouth's crop 0 | their median colour (72, 112, 64)
+(b) rough_make | seat | plain at weight 0 against plain at weight 0.5 | differ 26 | box (527, 533, 554, 547) | inside the crop 25 | outside 1 | box of those outside (539, 547, 539, 547)
+      outside: (539, 547) at weight 0 (187, 123, 88), at weight 0.5 (172, 84, 58)
+(b) rough_make | seat | plain at weight 0 against plain at weight 1 | differ 118 | box (521, 531, 559, 547) | inside the crop 116 | outside 2 | box of those outside (539, 540, 540, 547)
+      outside: (540, 540) at weight 0 (202, 102, 73), at weight 1 (205, 130, 96)
+      outside: (539, 547) at weight 0 (187, 123, 88), at weight 1 (172, 84, 58)
+(a) film_tip | close | weight 0 | plain px that pass the green rule 0 | box None | inside the mouth's crop 0 | their median colour None
+(a) film_tip | close | weight 0.5 | plain px that pass the green rule 0 | box None | inside the mouth's crop 0 | their median colour None
+(a) film_tip | close | weight 1 | plain px that pass the green rule 0 | box None | inside the mouth's crop 0 | their median colour None
+(b) film_tip | close | plain at weight 0 against plain at weight 0.5 | differ 1338 | box (434, 502, 656, 529) | inside the crop 1338 | outside 0 | box of those outside None
+(b) film_tip | close | plain at weight 0 against plain at weight 1 | differ 3229 | box (427, 496, 670, 530) | inside the crop 3229 | outside 0 | box of those outside None
+(a) film_tip | seat | weight 0 | plain px that pass the green rule 140 | box (494, 186, 587, 203) | inside the mouth's crop 0 | their median colour (73, 113, 65)
+(a) film_tip | seat | weight 0.5 | plain px that pass the green rule 140 | box (494, 186, 587, 203) | inside the mouth's crop 0 | their median colour (73, 113, 65)
+(a) film_tip | seat | weight 1 | plain px that pass the green rule 140 | box (494, 186, 587, 203) | inside the mouth's crop 0 | their median colour (73, 113, 65)
+(b) film_tip | seat | plain at weight 0 against plain at weight 0.5 | differ 60 | box (523, 533, 558, 538) | inside the crop 60 | outside 0 | box of those outside None
+(b) film_tip | seat | plain at weight 0 against plain at weight 1 | differ 115 | box (521, 532, 561, 538) | inside the crop 115 | outside 0 | box of those outside None
+plain px that pass the green rule, all 18 plain stills: 1494
+exit 0
