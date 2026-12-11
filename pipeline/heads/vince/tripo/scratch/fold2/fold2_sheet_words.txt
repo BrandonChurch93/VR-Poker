@@ -1,0 +1,60 @@
+fold2_sheet_words.txt -- the ONE blind sheet of the lead's B6128 (4) for the scratch trial "fold 2" (film alone).
+Written by /root/vince_head_second, clock read 2:49:20 AM MT, Dec 11, 2026, before the sheet's lot, its draw tool, its stills or its
+sheet tool exist. Labels: MEASURED (I ran it and read it), STATED (someone says so, named), UNKNOWN.
+
+WHY IT MAY OPEN (B6128 (3), MEASURED 2:44:32 AM by line8_decimal_read.py, its print pushed): the trial film's greatest on line 8 is
+74.9692 degrees against the limit 75.0: not over, under by 0.0308 -- a margin and not room. Line 8 stays NOT MET by name on both
+pairs whatever the readers say (B6128 (4)). The rough is not in the sheet.
+
+THE TWO FILMS. tip: the placed film of agent/head-vince 85a2bb58, the clone's public/assets/men/vince-head.film.glb (blob 4bcaaff2).
+trial: /dev/shm/fold2/vince-head.film.glb (blob 4aa3ba62 on scratch/vince_head_second-fold2 at 9543c55f). Both 9,989,532 B. The trial is
+handed to the drawer by its --head option, as every scratch head before; it is laid in no folder of any tree. Nothing is placed, named
+or offered; no pin is written; no film file is committed.
+
+THE POSES, AND WHAT IS NOT AS THE RULING SUPPOSES. B6128 (4) asks for "the three poses of your records where the two shapes weigh most".
+MEASURED 2:45:15 AM on my records (/tmp/vh/pw/{rest,restb,restj,laugh,cards,d2r04}.film.json and the 8 rows of
+/tmp/vh/lower4/drawB/weights.jsonl): ONE pose holds the two shapes -- the laugh's still (line C6.21 from tick 1,200, the still 60 ticks on):
+mouthStretchLeft 0.45, mouthStretchRight 0.45. Every other record of mine holds 0 and 0 for both (rest, restb, restj, cards, D2.r04, the
+drawer's smile, C6.07 at tick 14). There are not three records that hold them. At a pose with 0 and 0 the two films lay the same points
+by arithmetic (the trial differs from the tip in rows of these two shapes alone -- STATED by fold2_make.print.txt, mine); such a row would
+be a second and third "same picture" row and would not serve the reading.
+What I do, said here before any still, and mailed to the lead: the three poses are the laugh of record at three ticks after its start:
+18, 60 and 70 (60 is my record; 18 and 70 are the two ticks the drawer proofb29f.mjs names itself in its own text for its --ticks
+option). By the page's code as I read it at 2:47 AM (src/faces/live.ts: the hold mix times laughEnvelope, ease 0.25 s = 15 ticks of a
+line 240 ticks long) the two shapes weigh 0.45 at every tick from 15 to 225: FORECAST 0.45 and 0.45 at each of the three. What the
+page lays is read back from the drawer's own weights.jsonl after each draw and printed; a still whose two weights are not 0.45 is said by
+name. If the lead wants other poses, the sheet is drawn again on his word; I do not wait.
+
+THE TREE THE STILLS ARE DRAWN IN: the export /tmp/vh/tip (the tree of w5's draws). MEASURED 2:48:41 AM: it is NOT the tree of 85a2bb58
+in every file: src/world/lights.ts 100e9233 (85a2bb58: 09827754), config/showcase.json 2874227e (5b059b5b), src/faces/live.ts 69c900b9
+(3a6ddc01), config/look.json 15a5ac94 (529b9e84), src/faces/face.ts 13a74e0c (1004857f). Both cells of every row are drawn in this one
+tree with this one drawer; no export is made anew (407 MB of root, which I do not have). So: what the page of 85a2bb58 lays today on
+either film is UNKNOWN from this sheet; the sheet shows the two films beside each other in one tree.
+
+WHAT THE SHEET HOLDS: one PNG, every row at drawn size. Stills 1280 x 720 by proofb29f.mjs, preset hand.before-draw, seed 1987, the
+close camera 0,1.25,0.898,-0.827,1.26,0,13.3 and the seat camera 0,1.25,0.898,-0.859,1.23,0,70. Cells cut 640 x 400 at drawn size, the
+cut's middle as on lower_four_sheet_1 for the laugh: close (512, 508), seat (640, 366), the same for the three ticks.
+6 pairs: 3 poses x (close, seat); in each the trial beside the tip, the side by lot. One row more shows one of the 6 again with its
+sides changed (which, by lot). One row shows the same picture twice (its pose, its camera and its film by lot). 8 rows, their order by
+lot. ON THE SHEET: over each row its number, the pose (line C6.21, the tick) and the camera -- B6128 (4) "named on the sheet" -- and
+nothing else: no letter over a side, no name of a file or a film.
+THE LOT is drawn by os.urandom by a tool pushed first, BEFORE any still exists, into a file outside the tree with 32 bytes of salt.
+B6128 (4) says "the lot pushed first"; B5156 says a sheet's key is never pushed, and the repository is public. I hold both so: the
+lot's sha256 (the seal) is pushed before the first draw; the lot itself is not pushed and goes to /root alone in the key's mail; the
+sheet tool lays the rows by the lot's file and refuses if its sha256 is not the seal. If the lead wants the lot itself on the branch, he says so.
+
+ASKED OF THE READERS (through /root/sheet_clerk, the same words to all): for each row, are the two pictures the same or not; if not,
+where they differ and what is seen there in the left and in the right; whether an edge, a point or a step stands out of the rim of either
+lip, and on which side; whether a hard line or a crease stands at a corner of the mouth or under the lower lip, and on which side.
+No word of mine names a side or a film. NO BAR OF NUMBERS is set on the answers by me; the lead rules on them.
+
+FORECAST, written before any draw (root now 1,657 MB, /dev/shm 3,825 MB, memory free 7,003 MB, read 2:48:13 AM):
+ root: the two draws 0 MB (TMPDIR, the stills, the copies and the scratch lie in /dev/shm; w5's 18 draws there read 1,673 MB before and
+   1,673 MB after each; root DURING a draw is UNKNOWN to the second); the words, tools and prints under 0.1 MB; the sheet's one commit
+   its PNG's size, forecast 1.6 to 2.8 MB (lower_four_sheet_1: 9 rows, 2,071,806 B). ROOT'S LOW: FORECAST 1,654 MB (1,653 to 1,657).
+   That is at or over 1,640 MB: the sheet opens. The draw tool reads root before each draw and makes none under 1,640 MB; under 1,600 MB I
+   stop and mail. If the PNG is over 4 MB it is not committed and I mail its size instead.
+ /dev/shm: 14 copies of approved pictures 77,215,140 B (for the export's page; under /dev/shm/vh_appr5, deleted at the end, the count of
+   copies printed), 12 stills at most 1.3 MB each, the browser's scratch: LOW FORECAST 3,500 MB or more.
+ memory: low forecast 4,000 MB or more. time: 200 to 350 s each draw, two draws, ONE at a time, nothing beside them.
+No copy of an approved picture is in the PNG or in any commit (B5993 (3)(e)): the cells are cut from stills of the page.
