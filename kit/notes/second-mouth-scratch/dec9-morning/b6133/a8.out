@@ -1,0 +1,14 @@
+AT REST, all 11731 skin points, bcbbbe7c's film against the tip's: POSITION differs by 0.0001 or more at 0 points (the most 0.0000).
+AT REST, all 11731 skin points, bcbbbe7c's film against the tip's: NORMAL differs by 0.0001 or more at 0 points (the most 0.0000).
+AT REST, all 11731 skin points, bcbbbe7c's film against the tip's: TEXCOORD_0 differs by 0.0001 or more at 0 points (the most 0.0000).
+   bcbbbe7c's film: 4 pictures in the file, sha256: 2b3010c2 292d7e88 b0983c35 16a9c32f
+   the tip's film: 4 pictures in the file, sha256: 2b3010c2 292d7e88 b0983c35 16a9c32f
+THE LAUGH (12 shapes weigh; the three: viseme_aa 0, jawOpen 0.6, mouthLowerDownLeft 1, mouthLowerDownRight 1): 1084 skin points in the window, page x 730 to 950, y 490 to 590.
+   posed, 352 differ between the two films by 0.05 px or more; the middle of those 2.61 px, the most 11.52 px; by quarter (about x 841, y 528): upper left 32, upper right 29, lower left 158, lower right 133.
+   shapes that weigh here and whose step differs in the window: mouthLowerDownLeft 6.78 mm at its weight, mouthLowerDownRight 6.64 mm at its weight, jawOpen 4.42 mm at its weight.
+THE SPOKEN SHAPE (10 shapes weigh; the three: viseme_aa 1, jawOpen 0, mouthLowerDownLeft 0, mouthLowerDownRight 0): 1398 skin points in the window, page x 730 to 950, y 490 to 590.
+   posed, 202 differ between the two films by 0.05 px or more; the middle of those 3.57 px, the most 16.74 px; by quarter (about x 842, y 520): upper left 0, upper right 0, lower left 119, lower right 83.
+   shapes that weigh here and whose step differs in the window: viseme_aa 12.12 mm at its weight.
+THE HOLD (12 shapes weigh; the three: viseme_aa 0, jawOpen 0.6, mouthLowerDownLeft 0.4, mouthLowerDownRight 0.4): 1238 skin points in the window, page x 730 to 950, y 490 to 590.
+   posed, 349 differ between the two films by 0.05 px or more; the middle of those 1.98 px, the most 5.92 px; by quarter (about x 849, y 527): upper left 8, upper right 5, lower left 185, lower right 151.
+   shapes that weigh here and whose step differs in the window: jawOpen 4.42 mm at its weight, mouthLowerDownLeft 2.71 mm at its weight, mouthLowerDownRight 2.66 mm at its weight.

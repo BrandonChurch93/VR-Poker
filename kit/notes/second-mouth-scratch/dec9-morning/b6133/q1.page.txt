@@ -25,3 +25,21 @@ Q4 "slits at the picture's right end only" (z2, rough rows 5, 6, 7).
    It stands with list lines 4 and 6.
 Q5 a7's forecast: held (all within 0.20 mm; 134 under 150; the quarters alike). Where the head's own points that the film no longer holds stand was not read
    closely enough to say "in the opening": by quarter 951, 938, 247, 222 of 2,358.
+
+PUT ON 3:06:35 AM MT Dec 11 (clock read): Q2 and Q3 read in three poses. MEASURED by files (b6133/a8.out; python3 -B a8.py; words before in a8.words.txt).
+The poses are the records of my own kept stills at the page's seat. The "hold" there is the held laugh: jawOpen 0.6, mouthLowerDown 0.4 and 0.4.
+Q6 At rest, all 11,731 skin points, bcbbbe7c's film against the tip's: place, normal and uv differ at 0 points. The 4 pictures in each file are the same
+   bytes by sha256 (2b3010c2, 292d7e88, b0983c35, 16a9c32f). So at rest the skin of the two films is one skin, and its paint is one paint.
+Q7 The spoken shape: 202 skin points of 1,398 in the window differ, the middle 3.57 px, the most 16.74 px. All 202 stand in the lower half (119 at the
+   picture's left, 83 at its right); in the upper half 0. One shape carries it: viseme_aa, 12.12 mm at its weight.
+Q8 The laugh: 352 of 1,084 differ, the most 11.52 px: upper left 32, upper right 29, lower left 158, lower right 133. Three shapes: mouthLowerDownLeft
+   6.78 mm, mouthLowerDownRight 6.64 mm, jawOpen 4.42 mm, each at its weight.
+Q9 The hold: 349 of 1,238 differ, the most 5.92 px: upper left 8, upper right 5, lower left 185, lower right 151. The same three shapes.
+Q10 What that says of Q2: in the spoken shape the lower lip and the corners below stand elsewhere on bcbbbe7c's film by the head's viseme_aa; the upper lip
+   is point for point the tip's. A saw-toothed edge at the corners in bcbbbe7c's cell alone lies where the head's film differs. Whether the head's shape
+   draws it, or my piece's meeting of that shape (list line 9, the loop's edges): UNKNOWN.
+Q11 What that says of Q3: at the upper lip few points differ (29 in the laugh, 5 in the hold, the picture's right), and at rest none, with one paint and one
+   set of normals. So a lump on the upper rim in bcbbbe7c's cell alone is not the skin's rest shape, paint or rest normals. Left: those few moved points,
+   the shapes' own normals (not read), what stands behind the rim (my piece, the teeth), or the light. UNKNOWN.
+Q12 a8's forecast: normals and uv alike, held. The pictures not the same bytes: MISSED, they are the same; my end paint is not in a picture of the file.
+   The spoken shape over 100 points: held (202). The hold under 20 points and under 1 px: MISSED (349, up to 5.92 px); I took the hold for a shut mouth.
