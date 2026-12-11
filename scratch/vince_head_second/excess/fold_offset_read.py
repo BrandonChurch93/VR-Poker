@@ -15,7 +15,11 @@ still: that count with no move; the least count over all moves; how many moves r
 nearest to no move; at that move the px in the four and the px that differ in the four. Then FOR ALL SIX STILLS TOGETHER: the moves at which
 the count is the least on every still at once (if any), and the one move at which the sum over the six stills is least, with its six counts.
 For the close rest also A9 (c)'s set (beside the four and darker in the make by more than 3.0 Lum) with no move and at those moves.
-WHAT IT CAN SAY: by how much, if at all, the printed px stand off the stills' own. WHAT IT CANNOT: why (not read). No line is cut."""
+WHAT IT CAN SAY: by how much, if at all, the printed px stand off the stills' own. WHAT IT CANNOT: why (not read). No line is cut.
+SIZED (B5935 (1)), THE SECOND FORM: the first form (scratch 97615c6b) tested all 921,600 px of a still for each of 1,681 moves and 4 triangles; I had
+not sized it; it was stopped by me after 94 s (5:52:20 to 5:53:54 PM) with nothing printed. This form tests only the px of a window 3 px round the
+four points' box (a move is at most 1 px, so no px outside the window can come into the four); the px that differ outside the window are beside
+the four at every move and are counted so. The rule of moves and what is printed are unchanged."""
 import json, re, sys, resource
 import numpy as np
 from PIL import Image
@@ -33,17 +37,19 @@ STEPS = [round(-1.0 + 0.05 * i, 2) for i in range(41)]; NAMES = ("close_rest", "
 print("fold_offset_read.py: placed stills %s | the make's stills %s | the four points' px from %s | moves %d x %d, %.2f to %+.2f by 0.05" % (sp, sm, pxprint, len(STEPS), len(STEPS), STEPS[0], STEPS[-1]))
 for nm in NAMES:
     A = np.asarray(Image.open("%s/vince_rough_%s.png" % (sp, nm)).convert("RGB")).astype(float); B = np.asarray(Image.open("%s/vince_rough_%s.png" % (sm, nm)).convert("RGB")).astype(float)
-    assert A.shape == B.shape == (720, 1280, 3); dif = np.abs(A - B).max(2) > 0; dk = (lum(B) - lum(A)) < -N; Y, X = np.mgrid[0:720, 0:1280]; X = X + 0.5; Y = Y + 0.5; px = PX[nm]
+    assert A.shape == B.shape == (720, 1280, 3); dif = np.abs(A - B).max(2) > 0; dk = (lum(B) - lum(A)) < -N; px = PX[nm]; xs_ = [v[0] for v in px.values()]; ys_ = [v[1] for v in px.values()]
+    wx0, wx1, wy0, wy1 = int(np.floor(min(xs_))) - 3, int(np.ceil(max(xs_))) + 3, int(np.floor(min(ys_))) - 3, int(np.ceil(max(ys_))) + 3; difT, dkT = int(dif.sum()), int(dk.sum())
+    Y, X = np.mgrid[wy0:wy1 + 1, wx0:wx1 + 1]; X = X + 0.5; Y = Y + 0.5; dif = dif[wy0:wy1 + 1, wx0:wx1 + 1]; dk = dk[wy0:wy1 + 1, wx0:wx1 + 1]; outD, outK = difT - int(dif.sum()), dkT - int(dk.sum())
     def four(dx, dy):
-        q = {k: [v[0] + dx, v[1] + dy] for k, v in px.items()}; f = np.zeros(A.shape[:2], bool)
+        q = {k: [v[0] + dx, v[1] + dy] for k, v in px.items()}; f = np.zeros(X.shape, bool)
         for t in TRI: f |= inside(t, q, X, Y)
         return f
     C = np.zeros((41, 41), int); K = np.zeros((41, 41), int)
     for iy, dy in enumerate(STEPS):
         for ix, dx in enumerate(STEPS):
-            f = four(dx, dy); C[iy, ix] = (dif & ~f).sum(); K[iy, ix] = (dk & ~f).sum()
+            f = four(dx, dy); C[iy, ix] = (dif & ~f).sum() + outD; K[iy, ix] = (dk & ~f).sum() + outK
     ALL[nm] = (C, K); least = C.min(); ys, xs = np.nonzero(C == least); d2 = np.array([STEPS[x] ** 2 + STEPS[y] ** 2 for y, x in zip(ys, xs)]); j = int(d2.argmin()); bx, by = STEPS[xs[j]], STEPS[ys[j]]; f0 = four(0, 0); fb = four(bx, by)
-    print("%s: px that differ %d | beside the four with no move: %d (in the four %d px, of them differ %d) | the least over the moves: %d, reached at %d of 1,681 moves, dx %+.2f..%+.2f, dy %+.2f..%+.2f; the nearest of them to no move: dx %+.2f, dy %+.2f (in the four %d px, of them differ %d)" % (nm, dif.sum(), C[20, 20], f0.sum(), (dif & f0).sum(), least, len(ys), min(STEPS[x] for x in xs), max(STEPS[x] for x in xs), min(STEPS[y] for y in ys), max(STEPS[y] for y in ys), bx, by, fb.sum(), (dif & fb).sum()))
+    print("%s: the window x %d..%d y %d..%d, px that differ outside it %d | px that differ %d | beside the four with no move: %d (in the four %d px, of them differ %d) | the least over the moves: %d, reached at %d of 1,681 moves, dx %+.2f..%+.2f, dy %+.2f..%+.2f; the nearest of them to no move: dx %+.2f, dy %+.2f (in the four %d px, of them differ %d)" % (nm, wx0, wx1, wy0, wy1, outD, difT, C[20, 20], f0.sum(), (dif & f0).sum(), least, len(ys), min(STEPS[x] for x in xs), max(STEPS[x] for x in xs), min(STEPS[y] for y in ys), max(STEPS[y] for y in ys), bx, by, fb.sum(), (dif & fb).sum()))
     if nm == "close_rest": print("   close_rest, A9 (c)'s set (beside the four and darker in the make by more than %.1f Lum): with no move %d; at dx %+.2f, dy %+.2f: %d; the least over the moves %d" % (N, K[20, 20], bx, by, K[ys[j], xs[j]], K.min()))
 assert STEPS[20] == 0.0
 allmin = np.all([ALL[nm][0] == ALL[nm][0].min() for nm in NAMES], 0); ys, xs = np.nonzero(allmin)
