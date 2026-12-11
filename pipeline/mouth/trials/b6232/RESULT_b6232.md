@@ -27,9 +27,11 @@ but my one untracked drawer (status printed before and after each).
 ## Which readings of my last list stood on a page without its sound
 - The two readings of this file in B6203, and no other test reading: of the nine test files this one alone opens a page (searched by
   word, WORDS_b6232_3.md). Both are read again above: 2 of 2 passed, 0 red.
-- So in RESULT_b6203.md: (K4)'s count "9 files, rows red with the refit laid and not on the tip: 0" stands, and one of its rows changes
-  what it compared: this file read red and red there; with the sound laid it reads passed and passed. The row's name comes off my list of
-  reds found in B6203. (K5) is as it was: 1 row against 0, the film file's sha256 against its record, a node test, no page.
+- So in RESULT_b6203.md (corrected 7:04 AM MT: my first wording of this line named (K4) and a count that RESULT_b6203.md does not hold; (K4)
+  is the lip-rim file alone, a node test, no page, and is not touched by this): the smile's teeth band file is one of (K5)'s eight. There
+  it read red on the tip and red with the refit laid, so it added nothing to (K5)'s count; with the sound laid it reads passed and passed
+  and adds nothing still. (K5) is as it was: 1 row against 0, NOT MET, the film file's sha256 against its record in
+  head.sal-b4038-laugh-lower-row, a node test. What changes is the row's name: it is no red found by B6203.
 - The four draws of (K6): pages. The drawer answers every ask for <set>/voice/<id>.json itself with a made sound, so the file that turned
   this row never came from the tree in a draw; whether that page asks for another sound file is UNKNOWN by file. (K6) stands as two files
   side by side in one tree, 0 of 921,600 px apart at each face. Not drawn again: no draw is named in B6232.
