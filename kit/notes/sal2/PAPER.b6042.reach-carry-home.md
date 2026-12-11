@@ -2908,6 +2908,169 @@ Film, each cell today -> trial (B). Tests: G green, R red, - not read.
 | 27 | R (a) -> R (a) | 50.0 -> 49.6 | 297.1 (0) -> 297.1 (0) | R -> R: 4 -> 4, 68 -> 68 | R -> R: 68 -> 68 | R -> R: 410.1 (8) -> 410.1 (8); 4 -> 4 | G -> G: -, 0 -> -, 0 | 41 |
 | 29 | R (c) -> R (c) | 41.6 -> 41.6 | 108.5 (8) -> 108.5 (8) | G -> G: 0 -> 0, 0 -> 0 | R -> R: 201 -> 201 | R -> R: 195.0 (12) -> 195.0 (12); 14 -> 14 | G -> G: -, 0 -> -, 0 | 85 |
 
+## 45. B6324 (4), B6335: THE FLOOR UNDER THE ELBOW'S JOINT AFTER THE LAST TURN, IN keysHandOver IN keys.ts ALONE, AS ONE SCRATCH TRIAL; THE RAIL'S READ ON NIGHT 13 (written Dec 11, 2026)
+
+Scratch. Nothing here is named, offered or laid; no bar is moved or reworded; no row is skipped or pinned. Way (B), trial 5c91bd85, is CLOSED NOT MET
+(STATED, the lead's B6324 (2): the elbow row red on 3 of 12 nights).
+
+### 45.1 What is built. Trial 3e8aa419 on agent/sal2-elbow-floor-keys-trial, parent 6a6963ec, keys.ts alone, 49 lines added, none taken out
+
+After the last turn of keysHandOver (with the wrist's guard): where the elbow's joint stands lower than the floor, the whole arm is turned about the
+line from shoulder to wrist, the shorter way round, until the joint stands on the floor (or at the top of its circle where that is lower); then the
+hand is levelled, the guard clamps and the arm's two bones bring the hold onto the plan's place again (three turns); up to three passes. The floor:
+inside the table's edge (600 mm) 55 mm over the felt's top; outside it falls in a straight line over 120 mm to 30 mm under the felt's top and ends
+at 720 mm (it crosses the felt's top at 678 mm). The lift is taken by the part's weight. One import (TABLE, from the table's layout: read, not
+changed). KEYS_HOLD_OVER_M, the plan, the ticks, man.ts, the rig: not changed. MEASURED: npx tsc --noEmit exit 0 (8 s).
+Words and forecast before the first run: WORDS.b6324-4-floor-in-keys.md (7653f9f1, stamped 10:35 AM).
+
+### 45.2 The rough rows on the twelve nights, today's join -> trial. MEASURED
+
+Command: RUNS="tsc trial.rough.<n> ... today.rough.13" SUMS=1 bash b6324.c.sh, 10:35 to 10:52 AM, twelve trial runs of 42 to 174 s; disk 1,583 MB before
+and after each, low 1,569. Tables by cmpC.py, every.py, whC.py (pushed under scratch/b6324/). The scratch sums here read EVERY age 0 to 84 (the
+body is drawn in steps of four ticks, so each figure stands for four ages).
+
+THE LEAD'S BAR (B6324 (4)): green on 12 with 0 skin points under the felt. RESULT: RED. The elbow row is green on 12; the skin is 0 on no night.
+
+MISSES FIRST.
+
+1. THE ARM'S SKIN UNDER THE FELT'S TOP INSIDE THE EDGE IS NOT 0 ON ANY OF THE TWELVE NIGHTS: on 16 ticks a night (ages 48 to 63, the way home),
+   840 to 1,028 point-ticks a night, the lowest 34.4 to 37.7 mm under. On ages 0 to 47: 0 points on all twelve.
+   Why, MEASURED: on ages 48 to 63 the joint stands 677 to 764 mm from the middle (today's fourth-age sums), at or beyond where this floor
+   crosses the felt's top, 10 mm under to 5 mm over the felt's top; the trial's figures there are today's (night 13, ages 48 to 51: 54 points, lowest 36.8 mm under, in both). What the floor took away
+   is the skin on ages 12 to 15 and 44 to 47 (night 13 today: 4 and 26 points).
+2. THE HOLD MOVES ON ALL TWELVE NIGHTS (over 1.0 mm is a red): night 21 by 16.6 mm at age 24 (14.9 at age 28), and at the touch it stands 51.8 mm
+   from the keys where today reads 36.9; the other eleven nights by 6.1 to 8.6 mm at age 44, the touch unchanged to 0.1 mm.
+   Why: UNKNOWN. Not the reach: the arm is not at its length there (MEASURED: shoulder to wrist 320 to 373 mm of 545 mm on night 21 ages 20 to 32,
+   335 mm at age 44 on nights 26 and 13). Three turns of the arm after the floor may not close.
+3. ROW (h) IS WORSE ON EIGHT NIGHTS: the joint's largest step in a tick rises by 23 to 89 mm (night 26 154.6 -> 243.1, 21 211.7 -> 269.0,
+   12 216.4 -> 259.3, 28 177.3 -> 248.4, 3 178.7 -> 235.0, 29 195.0 -> 244.3, 13 210.1 -> 243.1, at age 12; night 7 218.5 -> 241.7, at age 4);
+   night 14 410.4 -> 412.4; nights 11, 16, 27 the same. Ticks over 60 mm: night 26 12 -> 13, 13 8 -> 9, 11 4 -> 5, 7 10 -> 9. Red on all twelve
+   as today. The floor lifts the joint in one step of the body where it comes in over the edge.
+4. The wrist's place moves by 12.3 to 18.1 mm (age 44) on eleven nights and by 32.8 mm on night 21 (age 24). The wrist's angles stand at the
+   guard's limit (dev -15.00) as today.
+5. ROW (i): GREEN ON ALL TWELVE, 0 ticks (today red on nights 21, 26, 28: 24, 4, 4 ticks). On no night only by the edge's line: no age with the
+   joint lower than the felt's top within 678 mm of the middle. The joint's lowest inside the edge: 55.0 to 63.7 mm over the felt. Beyond 678 mm
+   the joint stands lower than the felt's top on the home side as today (third table, last column).
+6. Row (j): night 21 48 -> 28, 26 82 -> 79, 7 48 -> 44; the other nine the same; night 14 stays 0 (green). Row (d): night 21 102.1 -> 101.8,
+   night 7 86.5 -> 83.6, the others the same. Rows (f)+(g): night 7 turns GREEN ((g) 4 -> 0); the other eleven the same. Rows (a) to (e): red on
+   all twelve, the same first stop. No test that is green today is red on the trial.
+
+Forecasts that fell: skin 0 on nights 11, 14, 16, 27 (840 to 860 point-ticks; today's sums show skin there on ages 44 to 60 too, under the action
+"idle", which had not been read); the hold 1.0 mm or less on at least six nights and 12 mm at most; the touch within 10 mm on night 21 (14.9 off);
+row (h)'s largest step +80 mm at most (night 26 +88.5). Forecasts that held: row (i) green on twelve, not by the edge's line; the skin red on the
+way home; the wrist within 40 mm; (d) within 10 mm; (j) within 25; (f)+(g) no worse; (a) to (e) as today; no green turned red; runs; disk.
+
+VERDICT, my read: NOT MET by the lead's bar. No film stills and no strip were made (the bar's condition for them is not met). The trial stays
+scratch; no second form is built. Row (i) is green on nights 3 and 7 alone as the row is written on the branch of record.
+
+Rough, each cell today -> trial. Tests: G green, R red.
+
+| night | (a)-(e) test, first stop | hold from keys at touch, mm | (d) hold's largest step, mm (age) | (f)+(g) test: (f), (g) | (j) test: points | (h) test: largest step, mm (age); ticks over 60 | (i) test: ticks under, lowest mm under | ticks read by (h), (i) |
+|---|---|---|---|---|---|---|---|---|
+| 21 | R (c) -> R (c) | 36.9 -> 51.8 | 102.1 (16) -> 101.8 (16) | G -> G: 0 -> 0, 0 -> 0 | R -> R: 48 -> 28 | R -> R: 211.7 (16) -> 269.0 (12); 11 -> 11 | R -> G: 24, 42.6 -> -, 0 | 85 |
+| 26 | R (c) -> R (c) | 37.6 -> 37.6 | 101.9 (16) -> 101.9 (16) | R -> R: 4 -> 4, 16 -> 16 | R -> R: 82 -> 79 | R -> R: 154.6 (16) -> 243.1 (12); 12 -> 13 | R -> G: 4, 12.5 -> -, 0 | 85 |
+| 28 | R (c) -> R (c) | 41.1 -> 41.1 | 109.0 (8) -> 109.0 (8) | G -> G: 0 -> 0, 0 -> 0 | R -> R: 92 -> 92 | R -> R: 177.3 (12) -> 248.4 (12); 13 -> 13 | R -> G: 4, 4.0 -> -, 0 | 85 |
+| 13 | R (c) -> R (c) | 37.6 -> 37.6 | 103.3 (16) -> 103.3 (16) | G -> G: 0 -> 0, 0 -> 0 | R -> R: 70 -> 70 | R -> R: 210.1 (16) -> 243.1 (12); 8 -> 9 | G -> G: -, 0 -> -, 0 | 85 |
+| 3 | R (c) -> R (c) | 42.7 -> 42.7 | 108.8 (8) -> 108.8 (8) | G -> G: 0 -> 0, 0 -> 0 | R -> R: 26 -> 26 | R -> R: 178.7 (12) -> 235.0 (12); 13 -> 13 | G -> G: -, 0 -> -, 0 | 85 |
+| 7 | R (c) -> R (c) | 38.6 -> 38.6 | 86.5 (44) -> 83.6 (44) | R -> G: 0 -> 0, 4 -> 0 | R -> R: 48 -> 44 | R -> R: 218.5 (4) -> 241.7 (4); 10 -> 9 | G -> G: -, 0 -> -, 0 | 85 |
+| 11 | R (a) -> R (a) | 48.0 -> 48.0 | 356.2 (0) -> 356.2 (0) | R -> R: 4 -> 4, 16 -> 16 | R -> R: 16 -> 16 | R -> R: 466.1 (12) -> 466.1 (12); 4 -> 5 | G -> G: -, 0 -> -, 0 | 41 |
+| 12 | R (c) -> R (c) | 37.7 -> 37.7 | 103.6 (16) -> 103.6 (16) | R -> R: 0 -> 0, 8 -> 8 | R -> R: 82 -> 82 | R -> R: 216.4 (84) -> 259.3 (12); 14 -> 14 | G -> G: -, 0 -> -, 0 | 85 |
+| 14 | R (a) -> R (a) | 48.0 -> 48.0 | 385.1 (0) -> 385.1 (0) | G -> G: 0 -> 0, 0 -> 0 | G -> G: 0 -> 0 | R -> R: 410.4 (12) -> 412.4 (12); 4 -> 4 | G -> G: -, 0 -> -, 0 | 41 |
+| 16 | R (a) -> R (a) | 50.2 -> 50.2 | 261.4 (0) -> 261.4 (0) | R -> R: 0 -> 0, 4 -> 4 | R -> R: 4 -> 4 | R -> R: 375.9 (8) -> 375.9 (8); 5 -> 5 | G -> G: -, 0 -> -, 0 | 41 |
+| 27 | R (a) -> R (a) | 50.0 -> 50.0 | 297.1 (0) -> 297.1 (0) | R -> R: 4 -> 4, 16 -> 16 | R -> R: 16 -> 16 | R -> R: 410.1 (8) -> 410.1 (8); 4 -> 4 | G -> G: -, 0 -> -, 0 | 41 |
+| 29 | R (c) -> R (c) | 41.6 -> 41.6 | 108.5 (8) -> 108.5 (8) | G -> G: 0 -> 0, 0 -> 0 | R -> R: 114 -> 114 | R -> R: 195.0 (12) -> 244.3 (12); 14 -> 14 | G -> G: -, 0 -> -, 0 | 85 |
+
+The hold's, the wrist's and the joint's largest move between the two forms, per fourth age (rough), and the joint's lowest inside the edge:
+
+| night | hold: largest move, mm (age) | wrist: largest move, mm (age) | shoulder: largest move | joint: largest move, mm (age) | ages where the joint moved over 0.05 mm | joint lowest inside edge today -> trial |
+|---|---|---|---|---|---|---|
+| 21 | 16.6 (24) | 32.8 (24) | 0.0 | 181.4 (12) | 12, 20, 24, 28, 32, 36, 40, 44 | -42.6 (24) -> 59.4 (40) |
+| 26 | 8.3 (44) | 17.8 (44) | 0.0 | 135.3 (12) | 12, 24, 32, 36, 44, 48 | -12.5 (12) -> 55.9 (16) |
+| 28 | 7.0 (44) | 14.2 (44) | 0.0 | 101.0 (12) | 12, 20, 36, 44, 48 | -4.0 (12) -> 55.0 (20) |
+| 13 | 8.4 (44) | 17.8 (44) | 0.0 | 151.9 (12) | 12, 20, 24, 28, 32, 36, 40, 44 | 52.3 (36) -> 55.1 (20) |
+| 3 | 6.1 (44) | 12.3 (44) | 0.0 | 80.7 (12) | 12, 16, 36, 44 | 9.4 (12) -> 55.0 (16) |
+| 7 | 8.2 (44) | 17.7 (44) | 0.0 | 79.5 (44) | 4, 8, 16, 36, 44, 48 | 18.5 (8) -> 55.8 (8) |
+| 11 | 8.4 (44) | 17.9 (44) | 0.0 | 78.3 (44) | 32, 36, 40, 44 | 54.9 (36) -> 58.7 (40) |
+| 12 | 8.6 (44) | 18.1 (44) | 0.0 | 80.7 (12) | 12, 32, 36, 40, 44 | 14.9 (12) -> 57.1 (40) |
+| 14 | 8.4 (44) | 17.8 (44) | 0.0 | 78.1 (44) | 8, 32, 36, 40, 44 | 51.7 (8) -> 55.0 (8) |
+| 16 | 7.8 (44) | 17.3 (44) | 0.0 | 79.6 (44) | 36, 44, 48 | 61.1 (36) -> 63.7 (36) |
+| 27 | 7.8 (44) | 17.2 (44) | 0.0 | 79.5 (44) | 32, 36, 44, 48 | 59.9 (36) -> 62.6 (4) |
+| 29 | 7.1 (44) | 14.4 (44) | 0.0 | 71.0 (12) | 12, 16, 20, 36, 44, 48 | 13.6 (12) -> 55.0 (16) |
+
+Every age 0 to 84 (rough): the arm's skin under the felt's top inside the edge; in the rail's band (517 to 600 mm) under the rail's top (felt + 12 mm);
+the joint lower than the felt's top inside the edge, outside it within 678 mm, and beyond. "today" was read on night 13 alone.
+
+| night | form | ages read | skin under the felt's top inside the edge: ages; point-ticks; lowest mm | skin under the rail's top in the band: ages; point-ticks | joint lower than the felt's top INSIDE the edge: ages; lowest mm | joint lower, outside the edge within 678 mm: ages; lowest mm at mm | joint lower beyond 678 mm: ages |
+|---|---|---|---|---|---|---|---|
+| 21 | trial | 0 to 84 | 48 to 63; 948; -36.3 | 40 to 43, 48 to 67; 1236 | none; - | none; - | 0 to 7, 48 to 51, 68 to 71 |
+| 26 | trial | 0 to 84 | 48 to 63; 996; -36.1 | 16 to 19, 40 to 67; 1300 | none; - | none; - | 48 to 75, 84 |
+| 28 | trial | 0 to 84 | 48 to 63; 1028; -37.7 | 16 to 19, 44 to 67; 1284 | none; - | none; - | 0 to 3, 48 to 75 |
+| 13 | today | 0 to 84 | 12 to 15, 44 to 63; 1092; -36.8 | 12 to 15, 40 to 67; 1332 | none; - | 12 to 15, 44 to 47; -26.5 at 609 | 0 to 3, 8 to 11, 48 to 51, 64 to 79, 84 |
+| 13 | trial | 0 to 84 | 48 to 63; 972; -36.8 | 40 to 67; 1292 | none; - | none; - | 0 to 3, 8 to 11, 48 to 51, 64 to 79, 84 |
+| 3 | trial | 0 to 84 | 48 to 63; 968; -35.1 | 16 to 19, 40 to 67; 1228 | none; - | none; - | 48 to 51, 64 to 71 |
+| 7 | trial | 0 to 84 | 48 to 63; 976; -35.8 | 4 to 11, 40 to 67; 1292 | none; - | none; - | 48 to 71 |
+| 11 | trial | 0 to 84 | 48 to 63; 856; -35.6 | 48 to 67; 1184 | none; - | none; - | 48 to 51, 64 to 71 |
+| 12 | trial | 0 to 84 | 48 to 63; 968; -36.7 | 16 to 19, 40 to 63; 1168 | none; - | none; - | 48 to 51, 60 to 67 |
+| 14 | trial | 0 to 84 | 48 to 63; 840; -34.9 | 8 to 11, 48 to 67; 1200 | none; - | none; - | 48 to 51 |
+| 16 | trial | 0 to 84 | 48 to 63; 852; -34.4 | 48 to 63; 1156 | none; - | none; - | 48 to 67 |
+| 27 | trial | 0 to 84 | 48 to 63; 860; -34.4 | 4 to 7, 48 to 67; 1212 | none; - | none; - | 48 to 71 |
+| 29 | trial | 0 to 84 | 48 to 63; 1024; -37.7 | 16 to 19, 44 to 67; 1252 | none; - | none; - | 48 to 71 |
+
+### 45.3 B6335 (3), read-only: skin against the rail on night 13, today's join, every age. MEASURED
+
+The rail is taken as the plain ring of src/scenes/table/layout.ts (read, not changed): from the felt's edge at 517 mm to the table's edge at 600 mm,
+its top 12 mm over the felt's top. Against the rail's drawn mesh: UNKNOWN. The skin: the drawn points of upper_arm_R and forearm_R as the scratch
+sums pick them; whether a point is sleeve or arm: UNKNOWN.
+
+At ages 12 to 15, where row (i) is green only by the edge's line (the joint 26.5 mm lower than the felt's top, 9 mm outside the edge): 4 skin
+points stand under the felt's top inside the edge, the lowest 31.7 mm under, and 5 points stand in the rail's band under the rail's top.
+On the way home: on ages 44 to 63, 26 to 78 points under the felt's top inside the edge (lowest 36.8 mm under); in the rail's band under its top,
+1 point on ages 40 to 43 and 4 to 107 points on ages 44 to 67. Sums: 1,092 point-ticks under the felt's top, 1,332 in the band.
+Forecast fell: "none on ages 15 to 40" (age 15 has 5, age 40 has 1), and nothing was forecast after age 40.
+
+| age | skin points under the felt's top inside the edge | skin points in the rail's band under the rail's top | skin's lowest inside the edge, mm over the felt | joint, mm over the felt | joint, mm from the middle |
+|---|---|---|---|---|---|
+| 12 | 4 | 5 | -31.7 | -26.5 | 608.9 |
+| 13 | 4 | 5 | -31.7 | -26.5 | 608.9 |
+| 14 | 4 | 5 | -31.7 | -26.5 | 608.9 |
+| 15 | 4 | 5 | -31.7 | -26.5 | 608.9 |
+| 40 | 0 | 1 | 6.9 | 56.5 | 533.1 |
+| 41 | 0 | 1 | 6.9 | 56.5 | 533.1 |
+| 42 | 0 | 1 | 6.9 | 56.5 | 533.1 |
+| 43 | 0 | 1 | 6.9 | 56.5 | 533.1 |
+| 44 | 26 | 6 | -34.7 | -2.7 | 606.3 |
+| 45 | 26 | 6 | -34.7 | -2.7 | 606.3 |
+| 46 | 26 | 6 | -34.7 | -2.7 | 606.3 |
+| 47 | 26 | 6 | -34.7 | -2.7 | 606.3 |
+| 48 | 54 | 4 | -36.8 | -4.6 | 681.0 |
+| 49 | 54 | 4 | -36.8 | -4.6 | 681.0 |
+| 50 | 54 | 4 | -36.8 | -4.6 | 681.0 |
+| 51 | 54 | 4 | -36.8 | -4.6 | 681.0 |
+| 52 | 60 | 82 | -12.5 | 0.9 | 733.8 |
+| 53 | 60 | 82 | -12.5 | 0.9 | 733.8 |
+| 54 | 60 | 82 | -12.5 | 0.9 | 733.8 |
+| 55 | 60 | 82 | -12.5 | 0.9 | 733.8 |
+| 56 | 78 | 107 | -13.2 | 3.0 | 753.1 |
+| 57 | 78 | 107 | -13.2 | 3.0 | 753.1 |
+| 58 | 78 | 107 | -13.2 | 3.0 | 753.1 |
+| 59 | 78 | 107 | -13.2 | 3.0 | 753.1 |
+| 60 | 51 | 101 | -10.8 | 2.0 | 763.3 |
+| 61 | 51 | 101 | -10.8 | 2.0 | 763.3 |
+| 62 | 51 | 101 | -10.8 | 2.0 | 763.3 |
+| 63 | 51 | 101 | -10.8 | 2.0 | 763.3 |
+| 64 | 0 | 27 | 3.9 | -1.4 | 778.3 |
+| 65 | 0 | 27 | 3.9 | -1.4 | 778.3 |
+| 66 | 0 | 27 | 3.9 | -1.4 | 778.3 |
+| 67 | 0 | 27 | 3.9 | -1.4 | 778.3 |
+
+### 45.4 ON PAPER ONLY, not built; a second build comes only after its bars in words are pushed and the lead's word (B6173 (7))
+
+(a) The floor carried out to about 780 mm so that it holds on ages 48 to 63; by the sums the joint would need 15 to 40 mm more height there.
+    What that does to the end of the way home (the joint at home stands 0.5 to 16.6 mm lower than the felt's top at 739 to 822 mm) and to row (h): UNKNOWN.
+(b) More turns of the arm after the floor, until the hold stands within 0.5 mm of its place. Whether they close: UNKNOWN.
+(c) The lift spread over the ages before the edge, since row (h) rises where the lift comes in one step at age 12.
+No line of serve.ts is needed for this form; none is named.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -3034,3 +3197,15 @@ lead's word. ONE STRIP from the seat on film at the touch (nights 21, 26, 28; to
 log the rig's lines 1336 to 1355 of serve.ts were last changed in 16476d16 (Dec 5); the owner's name is UNKNOWN from the log alone. Nothing is
 named, offered or laid; no bar moved; no row skipped or pinned. UNKNOWN: which other actions the floor bites; the browser files and
 tests/scene.sal.* / world.sal.* on the trial; seeds after 30; skin against the rail on every green by the edge's line.
+
+ADDED Dec 11 (section 45, B6324 (4), B6335): THE FLOOR UNDER THE ELBOW'S JOINT AFTER THE LAST TURN, IN keysHandOver IN keys.ts ALONE (scratch
+trial 3e8aa419 on agent/sal2-elbow-floor-keys-trial, 49 lines) is NOT MET BY THE LEAD'S BAR (green on 12 with 0 skin points), rough: ROW (i) IS
+GREEN ON ALL TWELVE NIGHTS and on none only by the edge's line (no joint lower than the felt's top within 678 mm), but THE ARM'S SKIN IS UNDER THE
+FELT'S TOP INSIDE THE EDGE ON EVERY NIGHT on ages 48 to 63 (840 to 1,028 point-ticks, lowest 34.4 to 37.7 mm under; the joint there stands 677
+to 764 mm out, at or beyond where the floor crosses the felt's top); THE HOLD MOVES ON ALL TWELVE (16.6 mm on night 21, 51.8 mm from the keys at the touch against 36.9;
+6.1 to 8.6 mm at age 44 on the others); ROW (h) IS WORSE ON EIGHT NIGHTS (largest step up by 23 to 89 mm). Night 7's (f)+(g) test turns green;
+no test green today is red on the trial. No stills, no strip. Way (B), trial 5c91bd85, is CLOSED NOT MET (the lead's ruling). THE RAIL'S READ ON
+NIGHT 13, today's join: at ages 12 to 15, where row (i) is green only by the edge's line, 4 skin points stand under the felt's top inside the
+edge (lowest 31.7 mm under) and 5 in the rail's band under the rail's top; the rail taken as the plain ring of layout.ts, its drawn mesh UNKNOWN.
+On paper only: the floor carried out to about 780 mm, more turns for the hold, the lift spread before the edge. UNKNOWN: film on the trial; the
+browser files and tests/scene.sal.* / world.sal.* on it; seeds after 30; why the hold moves.
