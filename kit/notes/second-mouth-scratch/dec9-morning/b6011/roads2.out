@@ -57,3 +57,10 @@ step 4.00 (6714 at px 779.0, 544.2): px that change their part 319; wall to band
    D's weak side: the band's Lum is taken from ONE band px of wr2's still (81.8). Step 1 is 695d329a's own place, where the pit is MEASURED 18 px by the page; the reckoning gives 19 there by my laying. D clears the pit only past step 1.5, with R2 and R9 (ii) both red, and it brings the band back among the skin (line 4).
 
 ROADS B, C, E as in roads.out: B 622 px outside (not reckoned again); C closed by name (pr1); E the head's shape, not mine.
+
+== ROAD A, held, the k above wk1's (run after the scan; python3 -B t2_held.py ... roads)
+6728:2.2: P 2 left at 39.7 to 40.0; R2 outside 60 (30), in all 83 (60); R3 0; R9 (i) 0, (ii) 0 (the wall's most 42.6): not all met
+6728:2.25: P 1 left at 40.0 to 40.0; R2 outside 63 (30), in all 86 (60); R3 0; R9 (i) 0, (ii) 0 (the wall's most 43.6): not all met
+6728:2.3: P 0 left; R2 outside 106 (30), in all 129 (60); R3 0; R9 (i) 0, (ii) 0 (the wall's most 43.8): not all met
+6728:2.4: P 0 left; R2 outside 117 (30), in all 140 (60); R3 0; R9 (i) 0, (ii) 0 (the wall's most 44.2): not all met
+6728:2.6: P 0 left; R2 outside 144 (30), in all 168 (60); R3 0; R9 (i) 0, (ii) 0 (the wall's most 45.9): not all met
