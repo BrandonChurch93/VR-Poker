@@ -190,6 +190,16 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
         const shape = port.shape(world, step.thing);
         if (!shape) return skip(step);
         const pose = graspPose(step.hand, c, shape);
+        // TRIAL (the lead's B6341, 3): a pinched bought thing from over, where the named hand reads clear from over.
+        const overTrial = fromOver(step.hand, shape) ? undefined : overPinched(shape);
+        if (overTrial && s[step.hand].holds === null) {
+          const drawn = stream.save();
+          const tried = take(step.hand, shape, pose, overTrial, takenOff(world, step.hand, shape, pose));
+          tried[1] = overWhatStands(world, step.hand, tried[1]!, shape.id);
+          const least = Math.min(wayClear(world, step.hand, s[step.hand], tried[1]!, shape), wayClear(world, step.hand, tried[1]!.to!, tried[2]!, shape));
+          if (least >= KEEP_OFF_M + REST_OVER_MORE_M) return tried;
+          stream.load(drawn);
+        }
         const phases = take(step.hand, shape, pose, fromOver(step.hand, shape), takenOff(world, step.hand, shape, pose));
         // (phases[1] is the reach to the grip: see overWhatStands)
         if (phases[1]) phases[1] = overWhatStands(world, step.hand, phases[1], shape.id);
@@ -395,6 +405,44 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
   const TAKE_OVER_CLEAR_M = 0.04;
   const fromOver = (hand: HandSide, shape: ThingShape): Vec3 | undefined =>
     !shape.flat && shape.kind !== "roll" && shape.kind !== "keys" && gripFor(hand, shape).name === "fist" ? [0, 2 * shape.halfHeight + TAKE_OVER_CLEAR_M, 0] : undefined;
+  /**
+   * TRIAL (the lead's B6341, 3; scratch, not offered): the five pinched bought kinds are taken from over as the fist
+   * is, where the named hand's way reads clear (wayClear, below). Only a thing whose id begins "bought": the table's
+   * own dice keep the level way.
+   */
+  const OVER_PINCHED_KINDS = new Set(["bottle_rocket", "die", "dart", "quarters", "flare"]);
+  const overPinched = (shape: ThingShape): Vec3 | undefined =>
+    shape.id.startsWith("bought") && shape.where === "table" && !shape.flat && OVER_PINCHED_KINDS.has(shape.kind) ? [0, 2 * shape.halfHeight + TAKE_OVER_CLEAR_M, 0] : undefined;
+  /**
+   * The least clearance of the hand's balls on a phase's way read ahead tick by tick (as overWhatStands reads it),
+   * against every standing thing but the thing asked for and the other bought things of its kind (its own order).
+   */
+  const wayClear = (world: Readonly<World>, hand: HandSide, from: HandPose, ph: Phase, shape: ThingShape): number => {
+    const to = ph.to;
+    if (!to) return Infinity;
+    const others = port.all(world).filter((o) => !o.flat && o.where === "table" && o.id !== shape.id && !(o.id.startsWith("bought") && o.kind === shape.kind));
+    let clear = Infinity;
+    for (let i = 1; i <= ph.ticks; i++) {
+      const u = clamp01(i / ph.ticks);
+      const e = easeOf(ph.ease, u);
+      const arc = Math.sin(Math.PI * e);
+      const f = easeBoth(clamp01(u * 1.5));
+      const at: Pose = { p: add(lerp3(from.p, to.p, e), add([0, (ph.lift ?? 0) * arc, 0], scale(ph.bow ?? [0, 0, 0], arc))), q: qSlerp(from.q, to.q, e) };
+      const points = handPoints(hand, at, lerp(from.pinch, to.pinch, f), from.curl.map((v, k) => lerp(v, to.curl[k]!, f)) as unknown as FiveFingers);
+      const balls: { c: Vec3; r: number }[] = [
+        { c: at.p, r: HAND.wristRadius },
+        { c: add(at.p, rot(at.q, HAND.palmCollider)), r: HAND.palmRadius },
+        ...points.tips.map((c) => ({ c, r: HAND.tipRadius })),
+        ...points.knuckles.map((c) => ({ c, r: HAND.knuckleRadius })),
+        ...(hand === "left" ? HAND.watchColliders.map((w) => ({ c: add(at.p, rot(at.q, w.at)), r: w.r })) : []),
+      ];
+      for (const o of others) {
+        const top = o.p[1] + o.halfHeight;
+        for (const b of balls) clear = Math.min(clear, Math.hypot(Math.max(0, Math.hypot(b.c[0] - o.p[0], b.c[2] - o.p[2]) - o.radius), Math.max(0, b.c[1] - top)) - b.r);
+      }
+    }
+    return clear;
+  };
   /**
    * Where the wrist stands for the camera's own pose (LENS, above): the held thing as it lies in the hand this tick,
    * turned as the hand turns a camera (grips.ts, lensAcross), its lens toward the man's head. Null: no place of
