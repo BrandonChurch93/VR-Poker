@@ -4934,3 +4934,41 @@ As overWhatStands is asked for the take's reach, for the way read ahead itself (
 - D4: in the 7 dice starts, the solid's read is under 14 mm at the lift in use and 14 mm or more at a raise of 0.045 m or less; and the push's read names the glass at every raise. FORECAST: 7 of 7 for each.
 
 LIMITS, said before the run: 23 starts of the 65, not all; the push's read printed on 1c6baf8b is the stand-in's words put there for the print alone.
+
+## 94. As found: the way read ahead goes through the glass by the hands' own solid; the from-over way alone on scratch meets both counted bars in one run of a new tool; three reads in words, forecast first (7:15 AM MT)
+
+All of this is on scratch and in these notes. Nothing is named, offered or laid. Found faults stand by name, not mended.
+
+**The read of section 93 as found** (MEASURED: `npx tsx /tmp/fg/lv/cfg/why2.mts` with print lines put into the working copy of src/hands/sources/scripted.ts by /tmp/fg/lv/cfg/ows-dbg.py and taken out again by `git checkout -- src/hands/sources/scripted.ts`; on 1c6baf8b and on e21a994c, the two prints the same byte for byte, 184 lines; 23 starts):
+
+- D1 FELL. The push's read names the glass at raises 0 to 20 mm (in some at 30 and 45), and at none at 60 and 80 mm in the rocket. I forecast every raise in 10 of 10.
+- D2 MET. In the rocket's 5 and the darts' 5 the solid's read is under 14 mm at the lift in use and at every raise.
+- D3 FELL. In the quarters and the flare the thing the solid's read names is the whiskey bottle, not the glass, at the higher raises.
+- D4: first half MET (dice: under 14 mm at the lift in use, 14 mm or more first at a raise of 45 mm: 15.3 to 17.8 mm); second half FELL (the push's read does not name the glass at every raise).
+- At the lift in use the solid's read to the glass is NEGATIVE: rocket -13.4 to -21.8 mm (tick 12 to 16 of 18 to 24), darts -19.7 to -26.0, flare -26.0, dice -4.3 to -11.2. In the quarters it is -16.3 mm to the whiskey bottle at the last tick, at every raise: the grasp itself.
+- At a raise of 80 mm: rocket 2.5 to 5.2 mm, darts -3.7 to -9.7, flare -11.5 (the bottle).
+- So in 16 of the 23 no raise reaches 14 mm, and line 587 hands the way back not raised. The table's push takes the glass at ticks 6 to 10 of the way, before the ball of the solid would at ticks 12 to 17.
+
+**My correction, as mailed (Mail 402):** the cause is not only that the two solids differ. The way read ahead goes through the glass by the hands' own solid; no raise to 80 mm clears it; the way goes on as it was. A second form of the stand-in that leaves a thing out of the question cannot meet its first bar by this read, so by default I did not build it.
+
+**Found things by name, not mended:** (i) on 1c6baf8b the scripted right hand's take tips the player's own glass, 58 of 900 starts; (ii) its cause as measured, above; (iii) at the grasp of the bought quarters a ball of the solid is read 16.3 mm inside the whiskey bottle's outline, 3 of 3 read.
+
+**The from-over way alone, the lead's B6217 (4), as found.** scratch/shop_wire_builder-fromover, f0aca6ded38da429abd25462a03814f3ac69dd76, off 1c6baf8b; one file, src/hands/sources/scripted.ts, 5 lines added and 1 out; bars and forecast in the commit's message, pushed before the first run. MEASURED (`npx tsx /tmp/fg/lv/cfg/tipped2.mts > /tmp/fg/lv/tipped.fo.txt`, exit 0, 347 s), my 900 starts:
+
+| | bar | found | |
+|---|---|---|---|
+| B1, "tipped" or "spill" for the player's own glass | 0 of 900 | 0 of 900 | MET |
+| B2, the thing never held | no more than 52 of 900 | 0 of 900 | MET |
+
+- Beside them, no bar: the grip point's least height over the glass's top while within the push's flat reach of the glass's place, right hand: rocket 39.3 to 79.5 mm (58 starts), dice 30.1 to 68.7 (52), darts 28.3 to 60.3 (80), quarters 26.7 to 67.0 (90), flare 35.3 to 68.7 (90). Left hand: within reach in 0 of 450 starts.
+- My F1 (2, range 0 to 10): 0, in range. My F2 (3, range 0 to 10): 0, in range. My F3: first half MET (25 mm or less in 0 of 370 starts); second half FELL (I wrote 30 to 90 mm; the least is 26.7 mm).
+- LIMIT: tipped2.mts is new (tipped.mts with two reads more). Until the control below prints as forecast, these are one run of a new tool.
+- By default I do not build from-over joined with e21a994c: the lead ruled e21a994c no candidate, and from-over alone meets both counted bars. The aim alone is not measured: the from-over count did not miss its forecast.
+
+**Three reads, in words, before the first run of each:**
+
+1. THE CONTROL. `npx tsx /tmp/fg/lv/cfg/tipped2.mts` with the tree at 1c6baf8b. FORECAST: tipped glass 58 of 900 (rocket 5, darts 24, quarters 15, flare 14, dice 0, all the right hand) and never held 52 of 900 (rocket 35, darts 12, flare 5), as tipped.mts and my earlier count gave; and the grip point's least height over the glass's top 25 mm or less in at least 58 starts of the right hand. If it prints otherwise the tool is in doubt and the lead hears at once.
+2. BOTH TEST GROUPS on f0aca6de, the lead's B6234 (2), this being the first form that meets both counted bars: `npx vitest run --project unit tests/hands. --reporter=default --reporter=json --outputFile=/tmp/fg/lv/g.hands.fo.json` and the same for tests/table., each read against its base print on 1c6baf8b (/tmp/fg/lv/g.hands.base.json: 78 files, 462 rows, 1 failed, hands.stroke-calls, a row in ms; /tmp/fg/lv/g.table.base.json: 89 files, 1,066 rows, 2 failed, table.fansteps and table.loosesteps). THE LEAD'S BAR: both groups read; every pinned row that moves is listed by name; none is pinned again to pass. MY FORECAST: in the hands' group 0 rows change their state against the base, and in the table's group 0. My reading, low trust: no file of either group names a bought thing or asks the scripted hand to take the table's dice (`rg` over tests/hands.* for the bought ids and the five kinds: 0 files), and the kind die is the only one of the five that stands on the table without the shop. Of the rows in ms I say nothing from this machine. I do not say 0 failed of either group.
+3. WHAT ELSE THE NEW WAY MOVES. Over the same 900 starts, on 1c6baf8b and on f0aca6de: for each thing of the table other than the one taken, the count of starts in which it lies over 1 mm (flat) from where it lay at the asking, at any tick from the asking to the end of the read, by thing; and the greatest such move. FORECAST, low trust: the whiskey bottle and the ashtray in 0 starts on both trees; the glass in 58 on 1c6baf8b and 0 on f0aca6de; another piece of the same buy (a dart, the other die) in some starts on both trees, no more on f0aca6de than on 1c6baf8b. UNKNOWN until read.
+
+**Reds by name, unchanged:** the seam row at 2 of 180, the three overframe rows, flareglow (c), P15 on both tiers.
