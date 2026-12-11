@@ -20,3 +20,13 @@ For each eye (`R` = viewer's left, `L` = viewer's right):
 
 - **Target**: All 12 cells of `/dev/shm/b6523_sal_2x_draw/` (`film` & `rough` x `rest`, `F1.03`, `D2.10` hold x `L`, `R`), compared against exact perspective raycast of `0743e0b4` `sal-head.{film,rough}.glb` at the stills' own weights (`rest`: `eyeBlink = 0.0123`; `F1.03`: `LAUGH_MIX_BY_MAN.Sal.hold` + `jawOpen = 0.0634`, `eyeBlink = 0`; `D2.10` hold: `LAUGH_MIX_BY_MAN.Sal.hold` + `jawOpen = 0.0907`, `eyeBlink = 0`), camera `FOV = 13.3 deg`, `W = 640`, `H = 480`, **view pitch `0.00 deg` relative to head local forward** (`sal_head_mount` local `+Z`), traced at the same pupil column `cx`.
 - **Bar**: Every cell (`12/12`) within `<= 1` whole 2x pixel (`<= 0.324 px @ 94`). If any cell fails (`|diff| > 1 px`), stop and report at once.
+
+## Illuminant-aware studio branch (Control Two on copies of F1, F2, F3)
+- Let `w_ill = skin_rb / max(skin_lum, 1.0)` be the illuminant warmth ratio of the cheek patch below the eye.
+- Warm poker-table build renders have `w_ill > 0.68` (`0.80..1.11`): the warm-lamp rules above apply unchanged (`12/12` on Sal 2x Control One).
+- Neutral studio-lit copies (`F1`, `F2`, `F3`) have `w_ill <= 0.68` (`0.38..0.64`): every pixel in `[cy - 22 .. cy + 22]` at pupil column `cx` is classified independently without seed-walk dependence, and the opening is the longest contiguous run of `WHITE + IRIS`:
+  - `SKIN`: `L >= 0.65 * skin_lum` AND `RB >= 0.30 * skin_rb`
+  - `WHITE`: `RB < 0.30 * skin_rb` AND `L >= 0.42 * skin_lum` AND `S < 0.28`
+  - `LASH`: `L < 45.0` AND (`S >= 0.62` OR `R/G >= 2.20`)
+  - `SHADE`: (`RB >= 0.27 * skin_rb` AND `L >= 35.0`) OR (`RB >= 0.32 * skin_rb`)
+  - `IRIS`: otherwise
