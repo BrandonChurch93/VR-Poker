@@ -1,0 +1,25 @@
+lines 41 C1 numbers equal the record in 41 C2 41 C3 41 no-sample lines 0
+TOTAL bottle_rocket 9 turn 2.94 to 2.95
+   GRASP inside in 9 of 9; nearest 50.68 to 50.68; farthest 127.23 to 127.23; past in part 0, wholly 0; deepest 34.12 to 34.12 mm in, 89.14 to 89.14 mm along, PAST in 0, rings 8 to 8
+   TO 0 inside in 9 of 9; nearest 282.28 to 283.64; farthest 359.84 to 361.34; past in part 9, wholly 9; deepest 38.66 to 38.75 mm in, 320.92 to 322.42 mm along, PAST in 9, rings 20 to 20
+   TO 14 inside in 9 of 9; nearest 298.47 to 299.97; farthest 374.81 to 376.31; past in part 9, wholly 9; deepest 37.80 to 37.88 mm in, 335.89 to 337.39 mm along, PAST in 9, rings 20 to 20
+TOTAL dice 10 turn 1.60 to 1.61
+   GRASP inside in 10 of 10; nearest 98.66 to 98.66; farthest 176.19 to 176.19; past in part 0, wholly 0; deepest 27.20 to 27.20 mm in, 140.83 to 140.83 mm along, PAST in 0, rings 11 to 11
+   TO 0 inside in 10 of 10; nearest 290.99 to 292.48; farthest 367.32 to 368.82; past in part 10, wholly 10; deepest 33.40 to 33.43 mm in, 329.90 to 331.40 mm along, PAST in 10, rings 20 to 20
+   TO 14 inside in 10 of 10; nearest 304.46 to 305.96; farthest 382.29 to 383.79; past in part 10, wholly 10; deepest 33.76 to 33.79 mm in, 344.87 to 346.37 mm along, PAST in 10, rings 20 to 20
+TOTAL darts 9 turn 1.98 to 1.99
+   GRASP inside in 9 of 9; nearest 47.54 to 47.54; farthest 124.51 to 124.51; past in part 0, wholly 0; deepest 29.37 to 29.37 mm in, 87.78 to 87.78 mm along, PAST in 0, rings 8 to 8
+   TO 0 inside in 9 of 9; nearest 290.99 to 292.48; farthest 368.82 to 368.82; past in part 9, wholly 9; deepest 32.95 to 32.96 mm in, 331.40 to 331.40 mm along, PAST in 9, rings 20 to 20
+   TO 14 inside in 9 of 9; nearest 305.96 to 307.45; farthest 382.29 to 383.79; past in part 9, wholly 9; deepest 33.28 to 33.30 mm in, 344.87 to 346.37 mm along, PAST in 9, rings 20 to 20
+TOTAL quarters 6 turn 1.46 to 1.46
+   GRASP inside in 6 of 6; nearest 75.54 to 75.54; farthest 154.43 to 154.43; past in part 0, wholly 0; deepest 38.83 to 38.83 mm in, 113.62 to 113.62 mm along, PAST in 0, rings 9 to 9
+   TO 0 inside in 6 of 6; nearest 277.47 to 277.47; farthest 356.85 to 356.85; past in part 6, wholly 6; deepest 37.43 to 37.43 mm in, 316.43 to 316.43 mm along, PAST in 6, rings 20 to 20
+   TO 14 inside in 6 of 6; nearest 293.98 to 293.98; farthest 371.82 to 371.82; past in part 6, wholly 6; deepest 36.66 to 36.66 mm in, 332.90 to 332.90 mm along, PAST in 6, rings 20 to 20
+TOTAL flare 7 turn 1.89 to 1.89
+   GRASP inside in 7 of 7; nearest 34.91 to 34.91; farthest 113.62 to 113.62; past in part 0, wholly 0; deepest 38.18 to 38.18 mm in, 74.18 to 74.18 mm along, PAST in 0, rings 7 to 7
+   TO 0 inside in 7 of 7; nearest 274.96 to 274.96; farthest 353.85 to 353.85; past in part 7, wholly 7; deepest 33.67 to 33.67 mm in, 313.44 to 313.44 mm along, PAST in 7, rings 20 to 20
+   TO 14 inside in 7 of 7; nearest 292.48 to 292.48; farthest 370.32 to 370.32; past in part 7, wholly 7; deepest 32.87 to 32.87 mm in, 329.90 to 329.90 mm along, PAST in 7, rings 20 to 20
+TOTAL ALL 41 turn 1.46 to 2.95
+   GRASP inside in 41 of 41; nearest 34.91 to 98.66; farthest 113.62 to 176.19; past in part 0, wholly 0; deepest 27.20 to 38.83 mm in, 74.18 to 140.83 mm along, PAST in 0, rings 7 to 11
+   TO 0 inside in 41 of 41; nearest 274.96 to 292.48; farthest 353.85 to 368.82; past in part 41, wholly 41; deepest 32.95 to 38.75 mm in, 313.44 to 331.40 mm along, PAST in 41, rings 20 to 20
+   TO 14 inside in 41 of 41; nearest 292.48 to 307.45; farthest 370.32 to 383.79; past in part 41, wholly 41; deepest 32.87 to 37.88 mm in, 329.90 to 346.37 mm along, PAST in 41, rings 20 to 20
