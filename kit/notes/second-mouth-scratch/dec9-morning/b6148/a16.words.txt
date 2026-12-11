@@ -1,0 +1,19 @@
+a16 WORDS BEFORE THE READ. Files alone: no draw, no make, no build, no bar, no test, no paint key changed.
+
+WHAT. q4stops reckoned, band by band, that a reading falls as my key's mean gain to a power k of 0.24 to 0.40, with the tip's film standing in for
+"no key". This asks whether that holds INSIDE the band, column by column, on the two laugh cells of my sheet s96 (row 1: the tip's at the left, bcbbbe7c's
+at the right; both from the seat's eye), by the page's own colour rule P, the rule's own px.
+
+HOW. For each column of bcbbbe7c's row: its mean Lum over the row's middle third (a), the same for the tip's column the same count in from the same end
+(b), and the key's mean gain in that column from the seat (a13's reckoning: the fit's stops laid along the piece, by the triangles that face the eye).
+r = a over b. k = log r over log gain. Columns are grouped by gain: 0.45 to 0.60, 0.60 to 0.70, 0.70 to 0.80, 0.80 to 0.90, 0.90 to 0.98; each group
+prints its columns, mean gain, mean r and k from the means. Columns with gain over 0.98 are the check: there r should stand near 1.
+
+WHAT STANDS AGAINST IT. The tip's film is another head's film; at the ends its lip stands higher and gum shows (a13, Q16). Columns are matched by count
+from the end, not by the tooth. The rule's px at an end column may be few. So k by column mixes the key with those. A reckoning from two pictures.
+
+FORECAST.
+- The check: over the columns with gain over 0.98, mean r 0.97 to 1.03.
+- Every group with gain under 0.90, at both ends: k 0.20 to 0.50.
+- k does not run in one direction across the groups by more than 0.15 at either end.
+- If the check misses, the groups are printed and nothing is said from them.
