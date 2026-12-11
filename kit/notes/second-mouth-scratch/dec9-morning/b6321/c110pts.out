@@ -1,0 +1,63 @@
+cut 127: 132 columns, box x 132 to 263, the outer 11 columns at each end off row 11; 6 low points, 0 of them points
+   low point at box x 156 to 162 (7 columns), end y 111: not a point (over 4 columns)
+   low point at box x 171 to 177 (7 columns), end y 111: not a point (over 4 columns)
+   low point at box x 185 to 197 (13 columns), end y 115: not a point (over 4 columns)
+   low point at box x 202 to 212 (11 columns), end y 115: not a point (over 4 columns)
+   low point at box x 221 to 227 (7 columns), end y 111: not a point (over 4 columns)
+   low point at box x 236 to 241 (6 columns), end y 111: not a point (over 4 columns)
+cut 140: 132 columns, box x 132 to 263, the outer 11 columns at each end off row 11; 6 low points, 0 of them points
+   low point at box x 157 to 162 (6 columns), end y 111: not a point (over 4 columns)
+   low point at box x 171 to 177 (7 columns), end y 111: not a point (over 4 columns)
+   low point at box x 186 to 196 (11 columns), end y 115: not a point (over 4 columns)
+   low point at box x 203 to 211 (9 columns), end y 115: not a point (over 4 columns)
+   low point at box x 221 to 227 (7 columns), end y 111: not a point (over 4 columns)
+   low point at box x 236 to 240 (5 columns), end y 111: not a point (over 4 columns)
+   columns whose end moved against the cut of 127: 12: x 132 y 102 to 101, x 156 y 111 to 110, x 164 y 110 to 109, x 167 y 110 to 109, x 179 y 112 to 111, x 185 y 115 to 114, x 197 y 115 to 114, x 202 y 115 to 114, x 212 y 115 to 114, x 241 y 111 to 110, x 249 y 109 to 108, x 257 y 107 to 106
+cut 150: 132 columns, box x 132 to 263, the outer 11 columns at each end off row 11; 6 low points, 0 of them points
+   low point at box x 158 to 162 (5 columns), end y 111: not a point (over 4 columns)
+   low point at box x 172 to 176 (5 columns), end y 111: not a point (over 4 columns)
+   low point at box x 186 to 196 (11 columns), end y 115: not a point (over 4 columns)
+   low point at box x 204 to 211 (8 columns), end y 115: not a point (over 4 columns)
+   low point at box x 221 to 227 (7 columns), end y 111: not a point (over 4 columns)
+   low point at box x 236 to 240 (5 columns), end y 111: not a point (over 4 columns)
+   columns whose end moved against the cut of 140: 5: x 154 y 110 to 109, x 157 y 111 to 110, x 171 y 111 to 110, x 177 y 111 to 110, x 203 y 115 to 114
+cut 160: 132 columns, box x 132 to 263, the outer 11 columns at each end off row 11; 6 low points, 0 of them points
+   low point at box x 158 to 162 (5 columns), end y 111: not a point (over 4 columns)
+   low point at box x 172 to 176 (5 columns), end y 111: not a point (over 4 columns)
+   low point at box x 186 to 196 (11 columns), end y 115: not a point (over 4 columns)
+   low point at box x 204 to 211 (8 columns), end y 115: not a point (over 4 columns)
+   low point at box x 221 to 227 (7 columns), end y 111: not a point (over 4 columns)
+   low point at box x 236 to 240 (5 columns), end y 111: not a point (over 4 columns)
+   columns whose end moved against the cut of 150: 0
+cut 170: 132 columns, box x 132 to 263, the outer 11 columns at each end off row 11; 7 low points, 4 of them points
+   low point at box x 158 to 161 (4 columns), end y 111: a POINT of row 11
+   low point at box x 173 to 176 (4 columns), end y 111: a POINT of row 11
+   low point at box x 186 to 196 (11 columns), end y 115: not a point (over 4 columns)
+   low point at box x 204 to 211 (8 columns), end y 115: not a point (over 4 columns)
+   low point at box x 221 to 227 (7 columns), end y 111: not a point (over 4 columns)
+   low point at box x 238 to 240 (3 columns), end y 111: a POINT of row 11
+   low point at box x 246 to 247 (2 columns), end y 109: a POINT of row 11
+   columns whose end moved against the cut of 160: 9: x 132 y 101 to 100, x 143 y 108 to 107, x 162 y 111 to 110, x 172 y 111 to 110, x 236 y 111 to 110, x 237 y 111 to 110, x 245 y 109 to 108, x 248 y 109 to 108, x 256 y 107 to 106
+cut 180: 132 columns, box x 132 to 263, the outer 11 columns at each end off row 11; 6 low points, 3 of them points
+   low point at box x 158 to 160 (3 columns), end y 111: a POINT of row 11
+   low point at box x 187 to 194 (8 columns), end y 115: not a point (over 4 columns)
+   low point at box x 207 to 211 (5 columns), end y 115: not a point (over 4 columns)
+   low point at box x 221 to 226 (6 columns), end y 111: not a point (over 4 columns)
+   low point at box x 239 to 240 (2 columns), end y 111: a POINT of row 11
+   low point at box x 247 to 247 (1 columns), end y 109: a POINT of row 11
+   columns whose end moved against the cut of 170: 19: x 132 y 100 to 97, x 161 y 111 to 110, x 168 y 110 to 109, x 173 y 111 to 110, x 174 y 111 to 110, x 175 y 111 to 110, x 176 y 111 to 110, x 180 y 113 to 112, x 186 y 115 to 114, x 195 y 115 to 114, x 196 y 115 to 114, x 200 y 114 to 113, x 204 y 115 to 114, x 205 y 115 to 114, x 206 y 115 to 114, x 227 y 111 to 110, x 238 y 111 to 110, x 244 y 110 to 109, x 246 y 109 to 108
+cut 190: 132 columns, box x 132 to 263, the outer 11 columns at each end off row 11; 5 low points, 3 of them points
+   low point at box x 159 to 159 (1 columns), end y 111: a POINT of row 11
+   low point at box x 188 to 192 (5 columns), end y 115: not a point (over 4 columns)
+   low point at box x 208 to 210 (3 columns), end y 115: a POINT of row 11
+   low point at box x 221 to 226 (6 columns), end y 111: not a point (over 4 columns)
+   low point at box x 239 to 240 (2 columns), end y 111: a POINT of row 11
+   columns whose end moved against the cut of 180: 13: x 158 y 111 to 110, x 160 y 111 to 110, x 179 y 111 to 110, x 187 y 115 to 114, x 193 y 115 to 114, x 194 y 115 to 114, x 207 y 115 to 114, x 211 y 115 to 114, x 216 y 114 to 113, x 230 y 110 to 109, x 247 y 109 to 108, x 254 y 107 to 106, x 255 y 107 to 106
+cut 194: 132 columns, box x 132 to 263, the outer 11 columns at each end off row 11; 5 low points, 3 of them points
+   low point at box x 159 to 159 (1 columns), end y 111: a POINT of row 11
+   low point at box x 188 to 192 (5 columns), end y 115: not a point (over 4 columns)
+   low point at box x 208 to 210 (3 columns), end y 115: a POINT of row 11
+   low point at box x 221 to 226 (6 columns), end y 111: not a point (over 4 columns)
+   low point at box x 239 to 240 (2 columns), end y 111: a POINT of row 11
+   columns whose end moved against the cut of 190: 0
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.

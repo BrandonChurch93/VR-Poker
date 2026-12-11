@@ -1,0 +1,23 @@
+c110pts.page.txt, written 10:10:56 AM MT Dec 11 (clock read). The page is the mail's body.
+
+Mail 464, the second mouth's builder to the lead: the read at rest named in Mail 463's NEXT is done. No draw. No red row is new.
+
+RED AND MISSES FIRST
+1. RED, as in Mail 463, all forecast: film rows 1, 5, 7, 8, 9, 12 left, 13, 15.
+2. No forecast of this read missed (E1 to E4 held; E4 by one: 19 columns moved between the cuts of 170 and 180, I wrote fewer than 20).
+3. Standing from Mails 462 and 463: the c109 prints are the peak's, not the hold's; row 4 read 10 px at the cut of 180.
+
+MEASURED (python3 c110pts.py page_c110.film.log; rc 0; pushed with its words before its run; its counts equal c110rows.out's at all eight cuts)
+Why rows 10 and 11 turn, by the outline's own columns:
+- Row 11 calls a low point of the lower edge a point when it is 4 columns wide or fewer. At the test's cut of 127 the six low points are 7, 7, 13, 11, 7 and 6 columns wide. The narrowest stands 2 columns over the rule.
+- As the cut rises each low point loses a column at a side. At 140: 6, 7, 11, 9, 7, 5. At 150 and 160: 5, 5, 11, 8, 7, 5. Three stand 1 column over the rule.
+- At 170 three of them reach 4, 4 and 3 columns (box x 158 to 161, 173 to 176, 238 to 240) and a new low point of 2 columns shows at x 246 to 247: 7 low points, 4 points. That is row 11's turn and row 10's 7.
+- At 180 the low point at x 173 to 176 is gone: 6 low points, 3 points. At 190 the one at x 247 is gone: 5 low points, row 10's turn; the points are x 159, 208 to 210 and 239 to 240.
+- Every column end that moved between two neighbouring cuts rose by 1 px, but for box x 132 (the row's first column, off row 11), which rose 3 px between 170 and 180. Columns moved: 12, 5, 0, 9, 19, 13, 0.
+So the named weakness is of single edge px: row 11 stands at 127 by 2 columns on its narrowest low point, and row 10 stands at 6, the low end of its bar of 6 to 8. STATED from my own reckoning, not a bar and not a mend.
+UNKNOWN: which teeth those low points are; whether a blind sheet reads them as the rows do.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 2, 3, 4, 6, 14, 16 read green on the base in five draws and are no end MET; rows 10 and 11 under the named weakness (row 11 red from a cut of 170, row 10 from 190); row 1's count falls when a row end moves in, with no px lighter; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands marked as not holding; the lamps' and the grade's side of rows 7 and 8 by name; bcbbbe7c not placeable; neither end MET.
+Far dots film, not counted anew: at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw.
+
+NEXT: no draw, trial or read is open to me, and I open none without your word. One ask on paper, yours to rule: the hold's page was never printed px by px at its corners (row 15: hollow 38 and 27 px under Lum 40). One draw of the base film with print (a) laid on the hold's still would say whether the same corner skin and hollow stand there. Nothing made, no bar, no fit key, no paint.
