@@ -1,0 +1,99 @@
+black_lip_read.print.txt -- the print of black_lip_read.py (pushed before its run), whole, no line cut. A READ BY KEPT STILLS; no bar; it rules nothing. Run: (ulimit -v 3000000; timeout 120 python3 -B /tmp/vh/u1/black_lip_read.py); exit 0 started 6:07:14 PM ended 6:07:17 PM; stderr 0 B. Every number below is MEASURED by that run unless it says STATED.
+black_lip_read.py: BLACK = Lum under 30; the reader of record on every kept seat rest still; the 28 columns x 624..651
+===== ROUGH, THE PLACED PAIR
+   placed, join's rest C  | row y 365 | upper lip px 6; black 0; under 50 0; middle Lum 98.2 | U1 25, U2 0.0 | black not counted: columns with none 25, middle 0.0 | lower lip px 98; black 0; under 50 0; middle Lum 113.7 | U4 1.0 and 10 | skin Lum over 118.3, under 123.5 | the line's px Lum 69.6
+   placed, join's rest P10 | row y 365 | upper lip px 6; black 0; under 50 0; middle Lum 92.7 | U1 25, U2 0.0 | black not counted: columns with none 25, middle 0.0 | lower lip px 80; black 0; under 50 0; middle Lum 118.5 | U4 1.0 and 9 | skin Lum over 118.9, under 115.7 | the line's px Lum 66.6
+   placed, join's rest P00 | row y 365 | upper lip px 8; black 0; under 50 0; middle Lum 82.4 | U1 24, U2 0.0 | black not counted: columns with none 24, middle 0.0 | lower lip px 73; black 0; under 50 0; middle Lum 113.8 | U4 1.0 and 9 | skin Lum over 118.8, under 113.3 | the line's px Lum 65.8
+   placed, join's rest P20 | row y 365 | upper lip px 6; black 0; under 50 0; middle Lum 95.7 | U1 25, U2 0.0 | black not counted: columns with none 25, middle 0.0 | lower lip px 90; black 0; under 50 0; middle Lum 116.0 | U4 1.0 and 10 | skin Lum over 118.8, under 119.6 | the line's px Lum 67.5
+   placed, join's rest B25 | row y 365 | upper lip px 6; black 0; under 50 0; middle Lum 94.7 | U1 25, U2 0.0 | black not counted: columns with none 25, middle 0.0 | lower lip px 86; black 0; under 50 0; middle Lum 117.1 | U4 1.0 and 10 | skin Lum over 118.4, under 117.0 | the line's px Lum 68.6
+   placed, join's rest B00 | row y 365 | upper lip px 6; black 0; under 50 0; middle Lum 91.2 | U1 25, U2 0.0 | black not counted: columns with none 25, middle 0.0 | lower lip px 70; black 0; under 50 0; middle Lum 120.5 | U4 1.0 and 9 | skin Lum over 118.8, under 113.7 | the line's px Lum 67.4
+   placed, bare rest      | row y 365 | upper lip px 24; black 0; under 50 0; middle Lum 78.6 | U1 18, U2 0.0 | black not counted: columns with none 18, middle 0.0 | lower lip px 47; black 0; under 50 0; middle Lum 130.1 | U4 1.0 and 9 | skin Lum over 122.7, under 104.6 | the line's px Lum 61.1
+===== ROUGH, MAKE 1 OF THE LINE'S PAINT (/tmp/vh/linepaint)
+   make 1, join's rest C  | row y 365 | upper lip px 14; black 10; under 50 12; middle Lum 9.8 | U1 21, U2 0.0 | black not counted: columns with none 25, middle 0.0 | lower lip px 74; black 2; under 50 5; middle Lum 97.7 | U4 1.0 and 9 | skin Lum over 118.3, under 123.5 | the line's px Lum 57.5
+   make 1, join's rest P10 | row y 365 | upper lip px 21; black 16; under 50 17; middle Lum 15.0 | U1 18, U2 0.0 | black not counted: columns with none 25, middle 0.0 | lower lip px 56; black 2; under 50 9; middle Lum 98.3 | U4 1.0 and 9 | skin Lum over 118.9, under 115.7 | the line's px Lum 52.5
+   make 1, join's rest P00 | row y 365 | upper lip px 23; black 14; under 50 17; middle Lum 14.8 | U1 17, U2 0.0 | black not counted: columns with none 22, middle 0.0 | lower lip px 56; black 3; under 50 12; middle Lum 95.4 | U4 1.0 and 9 | skin Lum over 118.8, under 113.3 | the line's px Lum 49.6
+   make 1, join's rest P20 | row y 365 | upper lip px 20; black 16; under 50 17; middle Lum 16.4 | U1 19, U2 0.0 | black not counted: columns with none 26, middle 0.0 | lower lip px 67; black 1; under 50 7; middle Lum 97.5 | U4 1.0 and 8 | skin Lum over 118.8, under 119.6 | the line's px Lum 54.3
+   make 1, join's rest B25 | NOT KEPT: /tmp/vh/linepaint/J_B25_rough/vince_rough_seat_rest.png
+   make 1, join's rest B00 | NOT KEPT: /tmp/vh/linepaint/J_B00_rough/vince_rough_seat_rest.png
+   make 1, bare rest      | row y 365 | upper lip px 30; black 15; under 50 19; middle Lum 30.0 | U1 13, U2 1.5 | black not counted: columns with none 19, middle 0.0 | lower lip px 48; black 4; under 50 11; middle Lum 84.5 | U4 1.0 and 7 | skin Lum over 122.7, under 104.6 | the line's px Lum 48.3
+===== ROUGH, MAKE 2 OF THE LINE'S PAINT (/tmp/vh/linepaint2)
+   make 2, join's rest C  | row y 365 | upper lip px 16; black 6; under 50 9; middle Lum 44.4 | U1 20, U2 0.0 | black not counted: columns with none 21, middle 0.0 | lower lip px 145; black 17; under 50 23; middle Lum 84.9 | U4 6.0 and 9 | skin Lum over 118.3, under 123.5 | the line's px Lum 3.4
+   make 2, join's rest P10 | NOT KEPT: /tmp/vh/linepaint2/J_P10_rough/vince_rough_seat_rest.png
+   make 2, join's rest P00 | NOT KEPT: /tmp/vh/linepaint2/J_P00_rough/vince_rough_seat_rest.png
+   make 2, join's rest P20 | NOT KEPT: /tmp/vh/linepaint2/J_P20_rough/vince_rough_seat_rest.png
+   make 2, join's rest B25 | NOT KEPT: /tmp/vh/linepaint2/J_B25_rough/vince_rough_seat_rest.png
+   make 2, join's rest B00 | NOT KEPT: /tmp/vh/linepaint2/J_B00_rough/vince_rough_seat_rest.png
+   make 2, bare rest      | NOT KEPT: /tmp/vh/linepaint2/B_rough/vince_rough_seat_rest.png
+===== ROUGH, MAKE 3 OF THE LINE'S PAINT (/tmp/vh/linepaint3)
+   make 3, join's rest C  | row y 365 | upper lip px 42; black 37; under 50 40; middle Lum 8.5 | U1 7, U2 2.0 | black not counted: columns with none 23, middle 0.0 | lower lip px 74; black 59; under 50 72; middle Lum 18.6 | U4 2.5 and 5 | skin Lum over 118.3, under 123.5 | the line's px Lum 3.8
+   make 3, join's rest P10 | NOT KEPT: /tmp/vh/linepaint3/J_P10_rough/vince_rough_seat_rest.png
+   make 3, join's rest P00 | NOT KEPT: /tmp/vh/linepaint3/J_P00_rough/vince_rough_seat_rest.png
+   make 3, join's rest P20 | NOT KEPT: /tmp/vh/linepaint3/J_P20_rough/vince_rough_seat_rest.png
+   make 3, join's rest B25 | NOT KEPT: /tmp/vh/linepaint3/J_B25_rough/vince_rough_seat_rest.png
+   make 3, join's rest B00 | NOT KEPT: /tmp/vh/linepaint3/J_B00_rough/vince_rough_seat_rest.png
+   make 3, bare rest      | row y 365 | upper lip px 62; black 60; under 50 60; middle Lum 6.3 | U1 5, U2 2.0 | black not counted: columns with none 26, middle 0.0 | lower lip px 43; black 28; under 50 41; middle Lum 21.5 | U4 1.0 and 5 | skin Lum over 122.7, under 104.6 | the line's px Lum 2.8
+===== ROUGH, MAKE 4 OF THE LINE'S PAINT (/tmp/vh/linepaint4)
+   make 4, join's rest C  | row y 365 | upper lip px 49; black 35; under 50 42; middle Lum 10.9 | U1 5, U2 2.0 | black not counted: columns with none 21, middle 0.0 | lower lip px 77; black 57; under 50 70; middle Lum 19.6 | U4 3.0 and 5 | skin Lum over 118.3, under 123.5 | the line's px Lum 3.9
+   make 4, join's rest P10 | row y 365 | upper lip px 47; black 37; under 50 42; middle Lum 9.8 | U1 6, U2 2.0 | black not counted: columns with none 22, middle 0.0 | lower lip px 75; black 58; under 50 70; middle Lum 19.6 | U4 2.0 and 6 | skin Lum over 118.9, under 115.7 | the line's px Lum 3.8
+   make 4, join's rest P00 | row y 365 | upper lip px 56; black 44; under 50 50; middle Lum 9.1 | U1 3, U2 2.0 | black not counted: columns with none 21, middle 0.0 | lower lip px 71; black 54; under 50 61; middle Lum 21.0 | U4 1.5 and 6 | skin Lum over 118.8, under 113.3 | the line's px Lum 3.4
+   make 4, join's rest P20 | row y 365 | upper lip px 49; black 40; under 50 45; middle Lum 10.7 | U1 5, U2 2.0 | black not counted: columns with none 23, middle 0.0 | lower lip px 73; black 52; under 50 67; middle Lum 20.6 | U4 3.0 and 5 | skin Lum over 118.8, under 119.6 | the line's px Lum 3.8
+   make 4, join's rest B25 | row y 365 | upper lip px 51; black 39; under 50 45; middle Lum 10.7 | U1 4, U2 2.0 | black not counted: columns with none 22, middle 0.0 | lower lip px 78; black 56; under 50 73; middle Lum 19.3 | U4 2.0 and 6 | skin Lum over 118.4, under 117.0 | the line's px Lum 3.8
+   make 4, join's rest B00 | row y 365 | upper lip px 51; black 42; under 50 46; middle Lum 9.8 | U1 5, U2 2.0 | black not counted: columns with none 23, middle 0.0 | lower lip px 56; black 37; under 50 52; middle Lum 21.4 | U4 1.0 and 6 | skin Lum over 118.8, under 113.7 | the line's px Lum 3.4
+   make 4, bare rest      | row y 365 | upper lip px 65; black 55; under 50 58; middle Lum 6.6 | U1 4, U2 2.5 | black not counted: columns with none 22, middle 0.0 | lower lip px 39; black 20; under 50 33; middle Lum 28.4 | U4 1.0 and 5 | skin Lum over 122.7, under 104.6 | the line's px Lum 3.0
+===== ROUGH, MAKE 5 OF THE LINE'S PAINT (/tmp/vh/linepaint5)
+   make 5, join's rest C  | row y 365 | upper lip px 47; black 39; under 50 42; middle Lum 8.8 | U1 7, U2 2.0 | black not counted: columns with none 23, middle 0.0 | lower lip px 49; black 27; under 50 29; middle Lum 24.0 | U4 1.0 and 5 | skin Lum over 118.3, under 123.5 | the line's px Lum 3.8
+   make 5, join's rest P10 | row y 365 | upper lip px 49; black 43; under 50 46; middle Lum 8.8 | U1 7, U2 2.0 | black not counted: columns with none 22, middle 0.0 | lower lip px 50; black 31; under 50 37; middle Lum 22.3 | U4 1.0 and 4 | skin Lum over 118.9, under 115.7 | the line's px Lum 3.8
+   make 5, join's rest P00 | row y 365 | upper lip px 58; black 49; under 50 51; middle Lum 7.7 | U1 5, U2 2.0 | black not counted: columns with none 21, middle 0.0 | lower lip px 46; black 23; under 50 30; middle Lum 28.7 | U4 1.0 and 5 | skin Lum over 118.8, under 113.3 | the line's px Lum 3.1
+   make 5, join's rest P20 | row y 365 | upper lip px 49; black 43; under 50 47; middle Lum 8.6 | U1 7, U2 2.0 | black not counted: columns with none 24, middle 0.0 | lower lip px 56; black 32; under 50 38; middle Lum 27.2 | U4 1.0 and 5 | skin Lum over 118.8, under 119.6 | the line's px Lum 3.8
+   make 5, join's rest B25 | row y 365 | upper lip px 52; black 45; under 50 49; middle Lum 7.7 | U1 7, U2 2.0 | black not counted: columns with none 23, middle 0.0 | lower lip px 48; black 24; under 50 31; middle Lum 29.9 | U4 1.0 and 4 | skin Lum over 118.4, under 117.0 | the line's px Lum 3.4
+   make 5, join's rest B00 | row y 365 | upper lip px 49; black 43; under 50 46; middle Lum 8.8 | U1 6, U2 2.0 | black not counted: columns with none 24, middle 0.0 | lower lip px 37; black 16; under 50 24; middle Lum 39.3 | U4 1.0 and 4 | skin Lum over 118.8, under 113.7 | the line's px Lum 3.4
+   make 5, bare rest      | row y 365 | upper lip px 67; black 59; under 50 62; middle Lum 6.3 | U1 5, U2 3.0 | black not counted: columns with none 23, middle 0.0 | lower lip px 35; black 14; under 50 19; middle Lum 36.8 | U4 1.0 and 5 | skin Lum over 122.7, under 104.6 | the line's px Lum 2.8
+===== FILM, THE PLACED PAIR
+   placed, join's rest C  | row y 365 | upper lip px 6; black 0; under 50 0; middle Lum 104.8 | U1 25, U2 0.0 | black not counted: columns with none 25, middle 0.0 | lower lip px 116; black 0; under 50 0; middle Lum 94.7 | U4 1.5 and 9 | skin Lum over 115.1, under 122.6 | the line's px Lum 72.9
+   placed, join's rest P10 | row y 365 | upper lip px 8; black 0; under 50 0; middle Lum 100.4 | U1 24, U2 0.0 | black not counted: columns with none 24, middle 0.0 | lower lip px 104; black 0; under 50 0; middle Lum 98.7 | U4 1.0 and 9 | skin Lum over 115.4, under 114.4 | the line's px Lum 70.1
+   placed, join's rest P00 | row y 365 | upper lip px 8; black 0; under 50 0; middle Lum 96.8 | U1 24, U2 0.0 | black not counted: columns with none 24, middle 0.0 | lower lip px 78; black 0; under 50 0; middle Lum 103.9 | U4 1.0 and 9 | skin Lum over 115.6, under 112.8 | the line's px Lum 68.6
+   placed, join's rest P20 | row y 365 | upper lip px 6; black 0; under 50 0; middle Lum 101.3 | U1 25, U2 0.0 | black not counted: columns with none 25, middle 0.0 | lower lip px 106; black 0; under 50 0; middle Lum 100.8 | U4 1.5 and 10 | skin Lum over 115.1, under 118.4 | the line's px Lum 71.1
+   placed, join's rest B25 | row y 365 | upper lip px 6; black 0; under 50 0; middle Lum 99.3 | U1 25, U2 0.0 | black not counted: columns with none 25, middle 0.0 | lower lip px 95; black 0; under 50 0; middle Lum 106.4 | U4 1.0 and 9 | skin Lum over 115.1, under 114.6 | the line's px Lum 72.6
+   placed, join's rest B00 | row y 365 | upper lip px 8; black 0; under 50 0; middle Lum 96.8 | U1 24, U2 0.0 | black not counted: columns with none 24, middle 0.0 | lower lip px 81; black 0; under 50 0; middle Lum 108.2 | U4 1.0 and 9 | skin Lum over 115.1, under 112.4 | the line's px Lum 71.5
+   placed, bare rest      | row y 366 | upper lip px 35; black 0; under 50 0; middle Lum 73.8 | U1 12, U2 2.0 | black not counted: columns with none 12, middle 2.0 | lower lip px 78; black 0; under 50 0; middle Lum 114.2 | U4 1.0 and 9 | skin Lum over 123.4, under 114.0 | the line's px Lum 63.6
+===== FILM, MAKE 1 OF THE LINE'S PAINT (/tmp/vh/linepaint)
+   make 1, join's rest C  | row y 364 | upper lip px 8; black 1; under 50 2; middle Lum 81.5 | U1 23, U2 0.0 | black not counted: columns with none 23, middle 0.0 | lower lip px 65; black 2; under 50 3; middle Lum 91.5 | U4 1.0 and 7 | skin Lum over 109.2, under 111.2 | the line's px Lum 69.1
+   make 1, join's rest P10 | row y 364 | upper lip px 10; black 2; under 50 2; middle Lum 81.1 | U1 22, U2 0.0 | black not counted: columns with none 23, middle 0.0 | lower lip px 51; black 2; under 50 4; middle Lum 87.4 | U4 1.0 and 5 | skin Lum over 109.3, under 108.9 | the line's px Lum 64.6
+   make 1, join's rest P00 | row y 364 | upper lip px 12; black 3; under 50 4; middle Lum 78.1 | U1 21, U2 0.0 | black not counted: columns with none 22, middle 0.0 | lower lip px 54; black 1; under 50 4; middle Lum 86.9 | U4 1.0 and 5 | skin Lum over 109.2, under 107.5 | the line's px Lum 64.6
+   make 1, join's rest P20 | row y 364 | upper lip px 8; black 1; under 50 2; middle Lum 80.0 | U1 23, U2 0.0 | black not counted: columns with none 23, middle 0.0 | lower lip px 62; black 1; under 50 3; middle Lum 95.1 | U4 1.0 and 8 | skin Lum over 109.3, under 109.9 | the line's px Lum 66.6
+   make 1, join's rest B25 | NOT KEPT: /tmp/vh/linepaint/J_B25_film/vince_film_seat_rest.png
+   make 1, join's rest B00 | NOT KEPT: /tmp/vh/linepaint/J_B00_film/vince_film_seat_rest.png
+   make 1, bare rest      | row y 363 | upper lip px 10; black 4; under 50 4; middle Lum 70.4 | U1 23, U2 0.0 | black not counted: columns with none 25, middle 0.0 | lower lip px 36; black 1; under 50 5; middle Lum 84.4 | U4 1.0 and 4 | skin Lum over 109.2, under 90.3 | the line's px Lum 62.6
+===== FILM, MAKE 2 OF THE LINE'S PAINT (/tmp/vh/linepaint2)
+   make 2, join's rest C  | row y 366 | upper lip px 27; black 1; under 50 4; middle Lum 73.8 | U1 15, U2 0.0 | black not counted: columns with none 15, middle 0.0 | lower lip px 203; black 2; under 50 6; middle Lum 87.2 | U4 8.0 and 9 | skin Lum over 122.5, under 127.3 | the line's px Lum 18.4
+   make 2, join's rest P10 | NOT KEPT: /tmp/vh/linepaint2/J_P10_film/vince_film_seat_rest.png
+   make 2, join's rest P00 | NOT KEPT: /tmp/vh/linepaint2/J_P00_film/vince_film_seat_rest.png
+   make 2, join's rest P20 | NOT KEPT: /tmp/vh/linepaint2/J_P20_film/vince_film_seat_rest.png
+   make 2, join's rest B25 | NOT KEPT: /tmp/vh/linepaint2/J_B25_film/vince_film_seat_rest.png
+   make 2, join's rest B00 | NOT KEPT: /tmp/vh/linepaint2/J_B00_film/vince_film_seat_rest.png
+   make 2, bare rest      | NOT KEPT: /tmp/vh/linepaint2/B_film/vince_film_seat_rest.png
+===== FILM, MAKE 3 OF THE LINE'S PAINT (/tmp/vh/linepaint3)
+   make 3, join's rest C  | NOT KEPT: /tmp/vh/linepaint3/J_C_film/vince_film_seat_rest.png
+   make 3, join's rest P10 | NOT KEPT: /tmp/vh/linepaint3/J_P10_film/vince_film_seat_rest.png
+   make 3, join's rest P00 | NOT KEPT: /tmp/vh/linepaint3/J_P00_film/vince_film_seat_rest.png
+   make 3, join's rest P20 | NOT KEPT: /tmp/vh/linepaint3/J_P20_film/vince_film_seat_rest.png
+   make 3, join's rest B25 | NOT KEPT: /tmp/vh/linepaint3/J_B25_film/vince_film_seat_rest.png
+   make 3, join's rest B00 | NOT KEPT: /tmp/vh/linepaint3/J_B00_film/vince_film_seat_rest.png
+   make 3, bare rest      | row y 365 | upper lip px 36; black 4; under 50 7; middle Lum 62.5 | U1 12, U2 2.0 | black not counted: columns with none 12, middle 1.0 | lower lip px 97; black 13; under 50 25; middle Lum 80.2 | U4 2.0 and 8 | skin Lum over 118.8, under 108.4 | the line's px Lum 11.1
+===== FILM, MAKE 4 OF THE LINE'S PAINT (/tmp/vh/linepaint4)
+   make 4, join's rest C  | NOT KEPT: /tmp/vh/linepaint4/J_C_film/vince_film_seat_rest.png
+   make 4, join's rest P10 | NOT KEPT: /tmp/vh/linepaint4/J_P10_film/vince_film_seat_rest.png
+   make 4, join's rest P00 | NOT KEPT: /tmp/vh/linepaint4/J_P00_film/vince_film_seat_rest.png
+   make 4, join's rest P20 | NOT KEPT: /tmp/vh/linepaint4/J_P20_film/vince_film_seat_rest.png
+   make 4, join's rest B25 | NOT KEPT: /tmp/vh/linepaint4/J_B25_film/vince_film_seat_rest.png
+   make 4, join's rest B00 | NOT KEPT: /tmp/vh/linepaint4/J_B00_film/vince_film_seat_rest.png
+   make 4, bare rest      | NOT KEPT: /tmp/vh/linepaint4/B_film/vince_film_seat_rest.png
+===== FILM, MAKE 5 OF THE LINE'S PAINT (/tmp/vh/linepaint5)
+   make 5, join's rest C  | NOT KEPT: /tmp/vh/linepaint5/J_C_film/vince_film_seat_rest.png
+   make 5, join's rest P10 | NOT KEPT: /tmp/vh/linepaint5/J_P10_film/vince_film_seat_rest.png
+   make 5, join's rest P00 | NOT KEPT: /tmp/vh/linepaint5/J_P00_film/vince_film_seat_rest.png
+   make 5, join's rest P20 | NOT KEPT: /tmp/vh/linepaint5/J_P20_film/vince_film_seat_rest.png
+   make 5, join's rest B25 | NOT KEPT: /tmp/vh/linepaint5/J_B25_film/vince_film_seat_rest.png
+   make 5, join's rest B00 | NOT KEPT: /tmp/vh/linepaint5/J_B00_film/vince_film_seat_rest.png
+   make 5, bare rest      | NOT KEPT: /tmp/vh/linepaint5/B_film/vince_film_seat_rest.png
+ended; peak memory 94 MB
