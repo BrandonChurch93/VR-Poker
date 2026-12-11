@@ -1,0 +1,180 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/two_fitted_files_heads_draws_point_by_point.py",
+ "firstLine": "A READ OF TWO FITTED FILES: it calls nothing MET.",
+ "a": {
+  "file": "donnie-head.film.glb",
+  "sha256": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c",
+  "bytes": 7731296,
+  "draws": {
+   "eyeball_L": 434,
+   "eyeball_R": 434,
+   "hair": 10542,
+   "head": 12499,
+   "teeth_upper": 804,
+   "teeth_lower": 804
+  },
+  "headsMaterial": "donnie_clay_face",
+  "headsPicture": {
+   "bytes": 469482,
+   "sha256": "b0983c35023b97fa13f34b605fd850e73be8b24126e8cf870209bfc659f3fd0a"
+  },
+  "headsPointsInAll": 12499,
+  "headsRowsInAll": 22333,
+  "headsShapes": 67,
+  "headByMark": {
+   "0": {
+    "points": 11731,
+    "leastOwnColourByMean": 0.233,
+    "under0p1ByMean": 0,
+    "under0p5ByMean": 109,
+    "under0p1ByTheLargestOfThree": 0,
+    "under0p1ByTheLeastOfThree": 0
+   },
+   "3": {
+    "points": 122,
+    "leastOwnColourByMean": 0.019,
+    "under0p1ByMean": 100,
+    "under0p5ByMean": 122,
+    "under0p1ByTheLargestOfThree": 96,
+    "under0p1ByTheLeastOfThree": 109
+   },
+   "4": {
+    "points": 324,
+    "leastOwnColourByMean": 0.041,
+    "under0p1ByMean": 68,
+    "under0p5ByMean": 324,
+    "under0p1ByTheLargestOfThree": 8,
+    "under0p1ByTheLeastOfThree": 240
+   },
+   "5": {
+    "points": 322,
+    "leastOwnColourByMean": 0.039,
+    "under0p1ByMean": 241,
+    "under0p5ByMean": 322,
+    "under0p1ByTheLargestOfThree": 241,
+    "under0p1ByTheLeastOfThree": 322
+   }
+  }
+ },
+ "b": {
+  "file": "w7.j3.n.film.glb",
+  "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+  "bytes": 7733064,
+  "draws": {
+   "eyeball_L": 434,
+   "eyeball_R": 434,
+   "hair": 10542,
+   "head": 12499,
+   "teeth_upper": 804,
+   "teeth_lower": 804
+  },
+  "headsMaterial": "donnie_clay_face",
+  "headsPicture": {
+   "bytes": 469482,
+   "sha256": "b0983c35023b97fa13f34b605fd850e73be8b24126e8cf870209bfc659f3fd0a"
+  },
+  "headsPointsInAll": 12499,
+  "headsRowsInAll": 22333,
+  "headsShapes": 67,
+  "headByMark": {
+   "0": {
+    "points": 11731,
+    "leastOwnColourByMean": 0.233,
+    "under0p1ByMean": 0,
+    "under0p5ByMean": 109,
+    "under0p1ByTheLargestOfThree": 0,
+    "under0p1ByTheLeastOfThree": 0
+   },
+   "3": {
+    "points": 122,
+    "leastOwnColourByMean": 0.019,
+    "under0p1ByMean": 100,
+    "under0p5ByMean": 122,
+    "under0p1ByTheLargestOfThree": 96,
+    "under0p1ByTheLeastOfThree": 109
+   },
+   "4": {
+    "points": 324,
+    "leastOwnColourByMean": 0.041,
+    "under0p1ByMean": 68,
+    "under0p5ByMean": 324,
+    "under0p1ByTheLargestOfThree": 8,
+    "under0p1ByTheLeastOfThree": 240
+   },
+   "5": {
+    "points": 322,
+    "leastOwnColourByMean": 0.039,
+    "under0p1ByMean": 241,
+    "under0p5ByMean": 322,
+    "under0p1ByTheLargestOfThree": 241,
+    "under0p1ByTheLeastOfThree": 322
+   }
+  }
+ },
+ "sameCountOfPointsAndRows": true,
+ "pointsWhoseMarkDiffers": 0,
+ "byMarkInTheFilesOwnOrder": {
+  "0": {
+   "pointsWithThatMarkInBoth": 11731,
+   "placeLargestMm": 0.0,
+   "placeOver0p001Mm": 0,
+   "ownColourLargest": 0.0,
+   "ownColourOver0p001": 0,
+   "uvLargest": 0.0,
+   "uvOver0p00001": 0,
+   "normalLargest": 0.0,
+   "normalOver0p001": 0
+  },
+  "3": {
+   "pointsWithThatMarkInBoth": 122,
+   "placeLargestMm": 0.0,
+   "placeOver0p001Mm": 0,
+   "ownColourLargest": 0.0,
+   "ownColourOver0p001": 0,
+   "uvLargest": 0.0,
+   "uvOver0p00001": 0,
+   "normalLargest": 0.0,
+   "normalOver0p001": 0
+  },
+  "4": {
+   "pointsWithThatMarkInBoth": 324,
+   "placeLargestMm": 0.0,
+   "placeOver0p001Mm": 0,
+   "ownColourLargest": 0.0,
+   "ownColourOver0p001": 0,
+   "uvLargest": 0.0,
+   "uvOver0p00001": 0,
+   "normalLargest": 0.0,
+   "normalOver0p001": 0
+  },
+  "5": {
+   "pointsWithThatMarkInBoth": 322,
+   "placeLargestMm": 0.0,
+   "placeOver0p001Mm": 0,
+   "ownColourLargest": 0.0,
+   "ownColourOver0p001": 0,
+   "uvLargest": 0.0,
+   "uvOver0p00001": 0,
+   "normalLargest": 0.0,
+   "normalOver0p001": 0
+  }
+ },
+ "rowsIndicesTheSame": true,
+ "shapesInAOnly": [],
+ "shapesInBOnly": [],
+ "shapesOnMark0": {
+  "shapesInBoth": 67,
+  "largestMm": 12.1181,
+  "shapesOver0p001Mm": 4,
+  "the8ThatDifferMost": {
+   "viseme_aa": 12.1181,
+   "jawOpen": 7.3618,
+   "mouthLowerDownLeft": 6.7833,
+   "mouthLowerDownRight": 6.6403,
+   "eyeBlinkLeft": 0.0,
+   "eyeLookDownLeft": 0.0,
+   "eyeLookInLeft": 0.0,
+   "eyeLookOutLeft": 0.0
+  }
+ }
+}

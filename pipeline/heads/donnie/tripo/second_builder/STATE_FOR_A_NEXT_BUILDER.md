@@ -1764,3 +1764,17 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
 - The second mouth's builder is mailed nothing (B6479 (4)).
 - Nothing built, turned, recoloured, placed, named or offered.
 - Next: mail the lead on B6492; then hold to the lead's word.
+- 2:31 PM MT Dec 11: B6492 mailed 2:22 PM. B6503 (the five faults a line
+  each; the 11 by my own records) on paper:
+  B6503_THE_FIVE_FAULTS_A_LINE_EACH_AND_THE_11_BY_MY_OWN_RECORDS.md.
+  WRONG WORDS 30, 31: No. 6's record is the second builder's, not
+  his; the count is 2, 4, 12, 3. "His records" = files first
+  committed before 2c1ff4ebe (Dec 8, 5:50 AM MT), NOT every file
+  outside second_builder: check a file's first date with
+  git log --diff-filter=A before calling it his.
+- The placed pair = the join's own files at 0743e0b4e: rough
+  6d6ee6fb, film db9ba1f1. By file today the placed film and the
+  fit of this folder's film (2da45963) are the same at rest and
+  part in 4 shapes (viseme_aa 12.1 mm, jawOpen 7.4, lowerDown 6.8
+  and 6.6). Why: UNKNOWN.
+- Nothing built, turned, recoloured, placed, named or offered.

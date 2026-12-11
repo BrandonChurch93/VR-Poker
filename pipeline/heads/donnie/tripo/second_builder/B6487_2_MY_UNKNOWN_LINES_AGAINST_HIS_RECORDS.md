@@ -191,3 +191,18 @@ the 11,731 skin points lie wholly inside (under 0.75); the skin's
 edge at the opening lies wholly inside at 9 in 10 points or more;
 the edge's two ends (the corners) read |d| between 0.6 and 1.15.
 It calls nothing MET and does not say what the page draws.
+
+## SET RIGHT 2:31 PM MT, Dec 11 (B6503): two wrong words above
+
+The table above is left as it was pushed. Read it with these.
+
+- No. 6: "red by his own record" is wrong. The pit's reader, its
+  two records and its row are the second builder's own (first
+  committed Dec 9). The word for No. 6 is: not in his records.
+- The count: known and by design 2, known and a fault 4, not in
+  his records 12, no word 3; in all 21.
+- "His records" was taken as every json and py of this folder
+  outside second_builder; 99 of those 794 were first committed in
+  the second builder's time. Nos. 13 and 18 name such files as
+  his; their word holds.
+- In full: B6503_THE_FIVE_FAULTS_A_LINE_EACH_AND_THE_11_BY_MY_OWN_RECORDS.md

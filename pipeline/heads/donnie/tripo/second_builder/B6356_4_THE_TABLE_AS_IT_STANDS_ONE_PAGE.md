@@ -141,6 +141,13 @@ points to a block at its foot. Nothing is built.
     films 1, the opening by the corners 3); one reader's rule failed
     and no number of it is taken; one line on which shape carries
     the corner was written before it was looked at, and held.
+30. Added 2:31 PM MT (B6503), wrong word 30: No. 6 of the paper of my
+    UNKNOWN lines called the pit's record "his own". It is the
+    second builder's. The count is 2, 4, 12, 3, not 2, 5, 11, 3.
+31. Added 2:31 PM MT, wrong word 31: "his records" was taken as every
+    json and py outside second_builder; 99 of those 794 were first
+    committed in the second builder's time. One read of the join's
+    own film was run with no forecast written first.
 
 ## The 169 rows red by value on the standing folder
 
