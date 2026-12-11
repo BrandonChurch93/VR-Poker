@@ -1,0 +1,51 @@
+lip11_bars.txt -- the NAME, its BARS and the FORECAST of the scratch trial "lip 11", written BEFORE any tool of it exists. By
+/root/vince_head_second; clock read 11:04:24 AM MT, Friday December 11; root free 1,671 MB, /dev/shm 3,779 MB (read in the same
+command). On the lead's B6325 (5) and B6348 (5): the next failed name of my own list, chosen by what the seat sees.
+
+THE NAME: LINE 11 of the standing NOT MET table, the row of the upper lip's red at rest (upper_lip_red_row.py), NOT MET under my
+name. WHY THIS NAME, in one line: of my failed names that are not parked, closed, spent or another's, it is the one read on the
+seat's own still (1280 x 720, the view that decides by B5066) at the rest face, and it fails there in 25 of the seat's 28 columns.
+Beside it, by the same table (not_met_table.print.txt), what the seat's stills count for the others: line 8, 66 and 56 px (film;
+its make closed, B5901 (1)); P1 on film, 7.6 px by a sum (the fold: spent this morning, NOT MET by name); line 3, 2.8 to 5.0 px
+(a toothpick row, parked); line 9, 6, 13 and 5 px on rough (waits, B6215 (4)); line 16, 0 places from the seat in the three poses
+read. Line 12 (lips_line_rest.py) is read on the same seat still and is read beside line 11 wherever line 11 is read.
+
+THE BARS, which stand as they are and are not mine to word (upper_lip_red_row's own words, read from upper_lip_red_row.asis.json):
+ U1  of the 28 columns free of the stick (x 624..651) the columns with no upper lip read are no more than 4.
+ U2  the middle value of the upper lip's px high over those 28 columns is no less than 2.0 and no more than 4.0.
+ U3  of the 11 middle columns (x 637..647) the columns with no upper lip read are no more than 2 and their middle value is no
+     less than 1.0.
+ U4  the lower lip's middle value over the 28 columns is 1.0 and its greatest no more than 9.
+WHAT THEY READ, MEASURED earlier (the same file, whose still it names "part_fall_asis", film, the page as it stood): U1 25, U2 0.0,
+U3 11 with none and 0.0, U4 1.5 and 9: each NOT MET on film. Rough, by line11_level_note1: U1 25, U2 0.0, U3 11 with none.
+
+WHAT IS KNOWN FROM MY OWN PRINTS (each MEASURED then; none read again here):
+ (a) the reader holds "peak less skin" against 2.0 in q = 100 (R - G) / (R + G + B): the peak 2 to 8 rows over the line less
+     the skin 12 to 14 rows over (line11_level.print, note 1). On film as the page stands: middle -0.69, 3 columns at 2.0 or over.
+ (b) a darker line does not move it (W5 K 0.25, 0.35: middle move 0.00, U1 25); a redder one does (W2 S 0.20: U1 14 film), and
+     the box way read U1 4 (line11_level_note1, item 3). Those three are lines of the light's file; none is placed.
+ (c) the head's OWN paint, unlit, as the seat's 28 columns sample it, by the middle of each row (seat_kinds.print, film):
+     q 17.0 at 12 to 14 rows over the line; 15.2 to 16.0 at 3 to 8 rows over; 15.9 at 2 over; 17.4 at 1 over; 17.7 on the
+     line's row. The point colour there is 255 255 255. One seat px is 2.100 thousandths at the lips (the same print, rough).
+ (d) UNKNOWN, named in line11_level_note1: which part of the head lies 12 to 14 rows over the line in the middle columns, and
+     whether the red share there comes from the head's paint or from the light's grade.
+
+THE FIRST STEP, a READ BY FILES and no more (no make, no draw, no test; root 0 MB; its tool is written after this file and
+pushed before its run; through the guard): on the placed film and the placed rough, at the kept seat still's own pose, per
+column of the 28: (1) the head's unlit drawn colour by the reader's own recipe, peak (2 to 8 rows over the line) less skin (12
+to 14 rows over), and the count of columns at 2.0 or over; (2) for the reader's skin rows and peak rows, how many mm over the
+lips' line the head's surface lies there (the rest shape's y), least, middle, greatest; (3) the lit still's same numbers beside,
+as line11_level.print has them, so that the two stand in one table.
+FORECAST (before the tool exists):
+ (L1) unlit, film: columns at 2.0 or over: no more than 4 of 28; the middle of peak less skin between -2.5 and 0.0. Rough: the
+      same two ranges.
+ (L2) the reader's skin rows in the 11 middle columns lie 20 mm or more over the lips' line by the middle; the peak rows 3 to
+      18 mm over.
+ (L3) no row from 2 to 8 over the line holds, by the middle of the 11 middle columns, an unlit q of 2.0 or more over the skin
+      rows' unlit q.
+ If (L1) and (L3) hold, the head's own paint gives the reader no upper lip in those rows whatever the light does to both alike;
+ what follows from that is the lead's to rule and I build nothing on it: a paint of the upper lip is a make of the placed pair,
+ and whether it falls under the closed ladder of the line's paint (B5985 (1)) is the lead's word, not mine.
+ Cost forecast: one run a tier, each under 10 s and under 600 MB of memory, root 0 MB, /dev/shm under 1 MB.
+WHAT THIS STEP DOES NOT READ: line 11's own number (the reader of record's alone); line 12; any other pose; the gate; a sheet.
+Nothing placed, named, offered or laid. The light's file is not touched and nothing of it is said to anyone but the lead.
