@@ -1,0 +1,28 @@
+row_a_record2.print -- the second read of row_a_record_note1.txt (pushed before the read). By /root/vince_head_second. Started 1:24:36 AM MT, Dec 11 | root free 1669 MB, /dev/shm 3835 MB. GitHub's tree record alone and my own tree; nothing fetched into a tree; no python. No line is cut.
+== (1) the folder's tree at the tip 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5: a7d187ca2ee7ecd4575d900436f095503810d2f0 | in my clone at 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7: a7d187ca2ee7ecd4575d900436f095503810d2f0
+entries 1154 | truncated: false
+   gh exit 0
+   lines: tip 1154, my clone 1154 | lines one and the same in both: 1148 | at the tip alone: 6 | in my clone alone: 6
+== (2) entries at the tip whose name holds lid_fold (name, blob, bytes):
+lid_fold_drawn.3cf57d29.rows.json 46d94957bb18cd6cdf78a357be3ab637876192ea 29113
+lid_fold_drawn.a078412c.rows.json 23d629c2826d450be001f750c0b87841d935a76c 56372
+lid_fold_drawn.eeeacfdf.rows.json 120c9810f917c6c582a34461ae9e3a838c63f25e 40172
+== (3) the same in my clone:
+lid_fold_drawn.3cf57d29.rows.json 46d94957bb18cd6cdf78a357be3ab637876192ea 29113
+lid_fold_drawn.a078412c.rows.json 23d629c2826d450be001f750c0b87841d935a76c 56372
+lid_fold_drawn.eeeacfdf.rows.json 120c9810f917c6c582a34461ae9e3a838c63f25e 40172
+== (4) lines at the tip alone (name, blob, bytes), whole:
+base_s 5a2ab2b30486b78890dc2228a61f0fdf2fecff2b 0
+laugh_corner_out 3852392fdc6942838619089370fedb1c9af46683 0
+rest_lips_close dfd8597b65af7183c9b130503b832c2ca8ac608d 0
+rough_brow_normal 1aa6ba1ea71cb8a3ccd0b74b7395c9136cbd6f73 0
+toothpick_ride 15222d5ed24c27b9169292143c53386ac854c067 0
+toothpick_ride_2 5751fa02707600610705057f4ecd14e7f1244c8d 0
+== (5) lines in my clone alone, whole:
+base_s 5a2ab2b30486b78890dc2228a61f0fdf2fecff2b -
+laugh_corner_out 3852392fdc6942838619089370fedb1c9af46683 -
+rest_lips_close dfd8597b65af7183c9b130503b832c2ca8ac608d -
+rough_brow_normal 1aa6ba1ea71cb8a3ccd0b74b7395c9136cbd6f73 -
+toothpick_ride 15222d5ed24c27b9169292143c53386ac854c067 -
+toothpick_ride_2 5751fa02707600610705057f4ecd14e7f1244c8d -
+ended 1:24:37 AM MT | /dev/shm/vh_rowa there: no | root free 1669 MB | clone status lines 0
