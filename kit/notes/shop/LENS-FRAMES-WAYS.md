@@ -5833,3 +5833,59 @@ FELL, first: C2 and C3. MET: A1, B1, B2, B3, C1, C4, C5, C6.
 **Limits.** As section 123 said: the bottle as an upright round where it stood before the step; the world's hand after the step; the table moves things by its own push shape. "Inside" is the hands' solid's answer, not the table's.
 
 Nothing named, offered or laid. No mend is opened from it.
+
+## 125. The hands' paper on the thumb against my five mends (the lead's B6438); in words, forecast first: where the bottle stands on d6e4e1a5, and what the table's own records say moved it on 1c6baf8b (12:47 PM MT)
+
+Two things in this section: (A) what the hands' builder's paper on the thumb changes in my five mends on paper (the lead's B6438), and (B) the words and forecasts of two reads of my own, pushed before either runs. Nothing named, offered or laid. No mend is opened.
+
+**(A) The hands' builder's paper, read by the API, and what it changes.**
+
+MEASURED: `gh api repos/BrandonChurch93/VR-Poker/contents/pipeline/look/bench/hands_tools/THUMB_READY_BY_FILE.md?ref=8ef23a1b` (raw), exit 0, 50 lines, 4,021 bytes; `git ls-remote` gives scratch/hands_unit_twentyfive-wrap at 8ef23a1b49d7036b2b1be59b9395e2700ccf558d. One call; main not fetched. His paper is BY FILE on ad2d9f1e and says so: nothing run.
+
+MEASURED, on which file his paper was read against mine: `git diff --stat ad2d9f1e 1c6baf8b -- src/hands/system.ts` gives 4 lines in, 6 out, in three places (line 9, an import; lines 564 and 580, the camera's lens turn and the fist's pinch). None lies in the thumb's lines 523 to 536, which read on 1c6baf8b as his paper quotes them. src/hands/system.ts is one blob (f2b81b90) on 1c6baf8b, f0aca6de, d6e4e1a5 and 0743e0b4; src/hands/table-port.ts is one blob (070ce63c) on those four and on ad2d9f1e.
+
+What the paper says, as I read it: the system names NO thing for the thumb; `m.around` is one number, the most over every wrapped thing near; it is reckoned on the input's wrist, before the keep-out, on the things as the tick before left them, and only on a tick the hand is empty and the input's wrist moved; the keep-out's solids are the felt, the rail, the three men and the walls, and no thing on the table.
+
+Against my one line on the around (section 122, C):
+
+- FELL by its own letter: I wrote that my reading stands if the system "names glass.You" and falls if it names "another thing or none". It names none. There is no word of the system's on which thing, and so STRUCK: "that word needs one line in the hands' file". No line could print a name the system does not keep.
+- The other half is MET by file: the system reckons the number as my copy does. My copy (why58.mts lines 90 to 100) takes the most over the wrapped things within 0.34 m of the palm's point, on the record's real wrist, on the things as they lay before the step, on ticks the hand holds nothing and the real wrist moved. MEASURED before (section 116): it reads the record's around to 0.001 on 739 of 739 ticks.
+- So what stands is a copy's word, and no read can make it more: by a copy that reads the system's number on 739 of 739, the thing that gives the most is glass.You alone in the 42 of 42 starts that rise, and my copy gives the whiskey bottle a number too in 7 starts (section 117, X5).
+- The raise I meant is the system's keep-out off the table's top (section 112: "by the table (no named solid)"), not the scripted arc and not a raise off the glass. The paper agrees with that link: the thumb laid back this tick is in the hand the keep-out raises this tick, and the felt is a solid of the keep-out. New to me from the paper: the number is on the input's wrist, not the raised one, so the raise does not lower it.
+
+What it changes in the five mends on paper (section 122, B). No count changes; nothing was run for this.
+
+1. Way 1 (aa4fa84f): nothing.
+2. Way 2 (paper only): nothing in its lines. STATED: the aim alone leaves the number as it is, so the rise stays; that is what "cannot mend the cause" already said.
+3. Way 3 (f0aca6de): its counts stand. One UNKNOWN is added: the bottle lies tipped in 100 of 900 on it and is a wrapped thing my copy gives a number, so whether the thumb's number rises for the lying bottle there and puts the hand up is UNKNOWN, not read. Never held is 0 of 900 on it (section 106), so if it rises it costs no hold in the 900.
+4. Road (b) (d6e4e1a5): nothing in its lines. STATED by file: the number is reckoned before the table's step and the keep-out knows no thing, so a change to the table's push cannot take the rise away; the glass tips in 57 of 900 on it (section 124), in keeping with its never held of rocket 4 and darts 17.
+5. The stand-in (e21a994c): nothing; no candidate.
+
+Across the five, STATED: none touches the thumb's lines or the keep-out. The paper shows a sixth place a mend could lie that is not among my five and is not mine: the thumb's number rises for any wrapped thing near, whether or not it is the thing asked for (lines 529 to 533). I name the place, word no line for it and open nothing.
+
+**(B) Two reads of my own, in words before they run.**
+
+Section 124 left two UNKNOWNs of mine that a read by print can settle: where the bottle stands on d6e4e1a5, and why the bottle's own record of a hit is new in 0 of 93 (C2). Said to the lead in Mail 436 as a run he did not order. Read-only, no branch, each tree checked out detached, each once.
+
+The tool: `/tmp/fg/lv/cfg/stand93.mts` (scratch, not in the tree, 133 lines, sha256 2f3c9a30380742a646b64c439f3cf540788dacf5ef5ee76414271fde436b362a; parsed, not run). It reads the 93 starts from bottle900's print on 1c6baf8b and starts each as bottle900.mts does. On each tick from the asking to the tick before the phases' hold tick it reads: how far the bottle's middle lies from where it stood at the asking, how upright it is (the y of its own up), its tipped mark and its "where"; whether the push's mark on the bottle (data.byX, data.byZ, which pushWith of the table's queries.ts writes where a hand pushes a thing) is new in that step; the rows of world.things.happened that name the bottle; which other thing's own record of a hit is new and names the bottle; whether the bottle's own is new; and the least of the hand's balls against the bottle as it stood before the step, as first93.mts.
+
+STATED, from a read of the table's file and not from a run (src/scenes/table/things.ts line 2441, queries.ts lines 861 to 866; I change no line of either): where two standing things meet, the hit is written on the one that comes first in the list, naming the other; a hand's push writes no hit on the thing, it writes `pushed`, `byX`, `byZ`, and tips the thing itself if the hand is fast enough. So C2's field is where the table writes a hit, and a pushed bottle would carry no hit of its own.
+
+1. `npx tsx /tmp/fg/lv/cfg/stand93.mts roadb` on d6e4e1a5. THE CONTROL: on the tick before the hold tick the bottle and glass.You carry the tipped mark as bottle900's print on d6e4e1a5 says of each start (by script over the two prints: the bottle in 0 of the 93, the glass in 6 of the 93).
+2. `npx tsx /tmp/fg/lv/cfg/stand93.mts base` on 1c6baf8b. THE CONTROL: the bottle tipped on the tick before the hold tick and first tipped on the tick the base's line says, in each.
+
+Forecasts.
+
+- D1, the control on d6e4e1a5 (high trust): met in 93 of 93.
+- D2 (medium trust): on d6e4e1a5 the bottle lies within 1 mm of where it stood on the tick before the hold tick in at least 80 of the 93, and the push's mark on it is new on no tick in at least 80. Why: road (b)'s line passes by a thing within the hands' reach of the pinch point, measured from the thing's middle less the greater of its radius and half height, and the bottle's half height is 140 mm.
+- D3 (low trust): on d6e4e1a5 the bottle is over 1 mm from its place on that tick in the 6 starts where the glass lies tipped, and in few others.
+- D4 (medium trust): on d6e4e1a5 a ball of the hand is inside the bottle on some tick in at least 80 of the 93, and the deepest is over the base's 11.5 mm in at least half of those. Why: the hand goes the same way and the bottle no longer gives way. If met, that is road (b)'s own fault said in mm: the open hand passes through the bottle's outline.
+- D5 (medium trust): on d6e4e1a5 the bottle's own up is 1.000 on that tick wherever it is not tipped.
+- E1, the control on 1c6baf8b (high trust): met in 93 of 93.
+- E2 (medium trust): on 1c6baf8b, in the step the bottle is first over 1 mm from its place, the push's mark on the bottle is new in the 86 starts where a ball was inside before it moved, and not in the 7 others.
+- E3 (low trust): in at least 4 of those 7 another thing's own record of a hit is new in that step or the one before and names the bottle, and the thing is glass.You.
+- E4 (medium trust): a "tipped" row naming the bottle is among that step's rows in 70 of the 93 (section 124: first tipped on the tick it first moves in 70).
+- E5 (low trust): the bottle's own record of a hit is new on some tick up to the tick before the hold tick in under 30 of the 93.
+- E6 (low trust): none of the three records (the push's mark, a row, another thing's hit) in that step in under 5 of the 93.
+
+**Limits.** The 93 are the base's starts; on d6e4e1a5 the same seeds are read, whatever the bottle does there. The push's mark is read as new where its two numbers differ from the tick before; a hand that pushes twice from one place would read as not new the second time. "Inside" is the hands' solid against an upright round, not the table's push shape. Nothing here is a measure in ms and nothing is said of a look.
