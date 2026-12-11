@@ -1,0 +1,33 @@
+fold2_normals_words_III.txt -- words and forecast for read III, opened by the lead's B6215 (3) (6:30 AM MT, Dec 11, 2026) because
+read II read inside its forecast (print fold2_line8_points_read.II.print.txt, commit 55a411a3: (a) inside, the greatest is point
+5982, which shares a triangle with 6009; (b) inside, 2 of 81 change by over 1.0 degree). Written by /root/vince_head_second after
+reading that print whole and BEFORE read III runs. The tool is fold2_line8_points_read.py as pushed at 63c67993, not changed.
+
+WHAT IS READ, in memory alone, no file made, no normal and no point written to any file:
+  Read C's form (the 21 at the tip's place, the other 77 as the trial, the 6 points of fold2_three_reads_C_list.txt raised).
+  "Those few points" are the band's points whose angle changes by over 1.0 degree from the tip to C's form: by read II they are
+  two, 5875 (+1.0007, 10.8980 in C's form) and 5982 (+11.0858, 77.4665 in C's form).
+  Turned "as the closed make turned its 25": the make's own rule turns a point that stands over 20 degrees, along the great arc
+  toward the laugh's own surface, to stop at 19.9 degrees from it, the points of one place alike. By that rule 5982 is turned (the
+  surface is C's form's) and 5875 stays as stored. Point 6009 reads 20.0453 in C's form (19.3068 on the tip) and changed by 0.7385:
+  it is NOT one of the few by the words above and is NOT turned; I say so here before the run.
+  Read: line 8's row B on C's form with that normal; beside it, with no bar, the same normal on the placed tip's own laugh and
+  against the rest's own surface; and by read C's own block in the same run the rim's row, line 10, the teeth px in both boxes
+  and the stored min and max (a normal enters none of them).
+
+NO BAR IS REWORDED. Line 8's bar is "none over 20 degrees" and the line stays NOT MET by name whatever this reads; 75.0 was the
+  closed fold trial's own limit and is quoted as that. H1 and H2 stand as worded and are written MET for no file.
+
+FORECAST III, written before the run:
+  - turned: 1 point at 1 place, 5982, alone at its place; turned by about 57.6 degrees; from C's form's laugh surface 77.47 -> 19.90.
+  - line 8's row B on C's form: (81, 16.5, 61, 25, 29.0); greatest 29.0411 at point 6440; under 75.0 by 45.96; under the placed
+    tip's 66.38. Over 20 at 25 points: the tip's 25 less 5982 and with 6009.
+  - beside, no bar, less sure: the turned normal of 5982 from the placed tip's own laugh surface between 9 and 31 degrees (stored:
+    66.38); from the rest's own surface between 40 and 65 degrees (the closed make's turn left it at 46.5).
+  - by read C's block, as read C read them: the rim's row 0 of 134 over, highest 0.48 mm; line 10 front 0.074 0.095 IN BAND, seat
+    0.114 0.139 AT OR UNDER; teeth px 1 and 3; stored min and max inside, 0 rows added, rises not made 0.
+  - written in place it would be 12 bytes of one NORMAL row, +0 B to the film file; NOT WRITTEN.
+  Cost forecast: 60 to 75 s, peak memory under 450 MB, root moves by no more than 2 MB, no file but the print in /dev/shm.
+
+NOT READ by III: what the turned normal does to the light on the skin in a still, at rest or in any face (a stored normal is one
+  for every face); the seat; other ticks; the rough head; the head's tests; how any of it reads to the eye.
