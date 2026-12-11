@@ -1,0 +1,11 @@
+B6025 (6), the paper's row by files: the far-dots file's own first rule laid on each read's list. Written at 9:23:49 PM MT Dec 10, before any number.
+A PRINT, NO BAR, by files; no draw. Nothing made, carried, placed or named. No bar moved. I change no test.
+WHAT I READ AFTER dots24: the file's first rule (its lines 250 to 278, read, not changed) is: the largest 4-joined piece, its holes
+ filled, GROWN 2 PX; a px where the piece shows outside that is a dot by the first rule. dots24 counted px off the largest piece and
+ left the growing out; that is why it said 5 at tick 125 where the file's log says 4.
+THE READ: t2_rule25.py = t2_dots24.py with ONE thing added: that rule laid on the turned read's list, the true read's and the still's.
+THE CHECK ON MY COPY OF THE RULE, worded before: laid on the still's own list it must give the file's logged "by the first rule alone"
+ on the old base: tick 125: 4 (the log line I have read); the other ticks' logged numbers I read after the run and lay beside.
+ If it does not give them, my copy of the rule is wrong and I say so; nothing is then said of the row.
+WHAT IT IS NOT: clauses (b) and (c) and the teeth colours are not laid; they only take px INTO the opening, so the row's count is at
+ most this number.
