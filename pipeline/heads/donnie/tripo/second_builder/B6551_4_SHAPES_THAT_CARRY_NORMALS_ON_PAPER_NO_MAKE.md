@@ -1574,3 +1574,46 @@ none of his, none of mine sums this. Forecast:
   100.
 - FK5: with no rows, over all the points the face moves, the
   reader says the record's 715 of 799.
+
+## The sum on the points the fit keeps: the read (4:58 PM MT). FK4 FELL; FK1, 2, 3, 5 held
+
+A READ THAT TAKES IN A FITTED FILE: it calls nothing MET. A SUM
+IN MEMORY: no head file made, no fit run, no draw. Reader at
+698bc0bd2, committed before its run; three records b6437/b6551_
+shaded_normal_by_sum_on_kept_points_f133_peak_film_ecafd11e_
+beside_2da45963_{no_rows, rows_in_all_14_on_every_kept_point,
+rows_in_all_14_withheld_on_points_moved_at_rest}.json. Film
+ecafd11e NOT FITTED beside scratch fitted 2da45963; F1.33's
+peak; the lips' box. Not read against his records: none of his
+sums it. Points over 10 degrees off, of the points the face
+moves (mean off, degrees):
+
+| points of the box | count | no rows | rows on every kept point (14,724 rows) | rows withheld on points moved at rest (13,753 rows) |
+|---|---|---|---|---|
+| all the face moves | 799 | 715 (28.0) | 405 (15.92) | 449 (19.76) |
+| those the fit keeps | 630 | 578 (28.99) | 268 (13.67) | 312 (18.54) |
+| kept, not moved at rest | 443 | 393 (26.57) | 127 (11.71) | 127 (11.71) |
+| kept, moved at rest | 187 | 185 (34.72) | 141 (18.3) | 185 (34.72) |
+
+- FK1 held (630 of 799; 169 are not kept). FK2 held (578 of
+  630, 91.7 in 100). FK3 held (268 of 630, 42.5 in 100). FK4
+  FELL by half a point: 312 of 630 is 49.5 in 100; I forecast
+  50 to 70. FK5 held (715 of 799).
+- the rows given agree with the read of 4:53 PM: 14,724, and
+  14,724 - 971 = 13,753.
+- the 187 points the fit moved at rest are the ones most off:
+  185 of 187 over 10 degrees with no rows, the mean 34.72; with
+  rows 141 still are. On the 443 kept and not moved, rows take
+  393 down to 127.
+What it says, by sum only: on the points the fit keeps, rows in
+the laugh's 14 take the lips' box from 578 to 268 points over
+10 degrees off; with the rows withheld where the fit moves the
+rest, to 312. The points where the fit closes the lips gain
+least. The 405 of the first line differs from the 342 of the
+sum of 3:0x PM because here no row stands on the 169 points
+not kept.
+Limits: the sum is made on the file NOT FITTED; what the page
+would shade on the fitted file it does not say; a sum is not a
+draw; rough not summed. Nothing made, fitted, named, offered or
+laid.
+Forecasts in all: 184 cells, 56 not held, 2 not judged.
