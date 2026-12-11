@@ -6577,3 +6577,8 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 ### B6129 (2) read (clock read 2:52:07 AM MT, Dec 11; root 1,169 MB free)
 - MEASURED: the scratch file's two balls read 428 of 428 facing out on each, the same as the builder's count; one point moved on each ball (point 30: 4.894 mm left, 2.922 mm right); index lists equal the tip's. Print: kit/notes/whole_game_join_tools/eyeball_scratch_read_b6129.0743e0b4.print.txt. Nothing fetched, nothing laid; blobs dropped from /dev/shm.
 - B6124 (2): both numbers are mine, MEASURED: 96 commits, 47 with both balls whole, 49 not.
+
+### Third reader's red off the list (clock read 3:05:36 AM MT, Dec 11; disk 1,169 MB free)
+- STATED by him: tests/head.sal-b3004-forehead-unchanged's one row fell at 2:52:48 AM on his shallow clone ("invalid object name '73f2fef20'"), green at 2:54:20 AM after he made the clone whole. MEASURED by me, file read: not on the named list; green on my whole clone in my unit whole of this hash. Mailed to the lead as (1803) by B4978 (2). The two laugh-lower-row rows are rows 11 and 12 of the list, same numbers.
+- His two mails came at 2:53 and 2:54 AM; I read them at 3:05:08 AM (I was waiting in a cell). Said in the mail.
+- The tip is held at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; nothing laid.
