@@ -1,0 +1,7 @@
+Line 4's twin by files, on wr2. Written at 9:31:03 PM MT Dec 10, before any number of it. A print, no bar; no draw.
+ONE THING CHANGED from b6025/twin26.words.txt (25ed8caf), named: the file read is wr2's rough 89529eaa in place of the old base's;
+ the tool t2_twin26.py as pushed. The still's list beside it is the BASE's kept list (wr2's own was not kept), so the check
+ "left out whole is absent from the still's list" is weaker here and I say so.
+WHAT I LOOK FOR, worded before the run: the same 5 px and the same 1 px left out whole as on the base (b6025/twin26.out), since wr2
+ differs from the base in the teeth's paint and not in shape there by my earlier reads. If the px differ, I say which.
+Nothing made, carried, placed or named. No bar moved. Line 4 stays NOT MET whatever it prints.
