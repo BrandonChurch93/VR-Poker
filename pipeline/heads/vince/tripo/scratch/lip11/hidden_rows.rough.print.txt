@@ -1,0 +1,27 @@
+capped: root 2194 MB, /dev/shm 3777 MB, memory 6970 MB free, 4:24:02 PM
+hidden_rows.py rough | root free at the start: 2193 MB (no run under 1,640 MB), /dev/shm 3776 MB
+the file: public/assets/men/vince-head.rough.glb blob b8de1b3f95d5de4ba7b3567688b892013957f8fc, 3539896 B | rows 7439 | point colours' type uint8
+the shapes 68, with a sparse list 67; entries in all 117134; bytes of an index [2], of one of a move's three numbers [4]; one entry = 14 B (padding and the count's words NOT counted)
+rows of the colour 157, 52, 44: skin 598 (a triangle holds 530), hair 0 (a triangle holds 0), other parts 0
+######## (rough) (a) THE HIDDEN ROWS IN THE SHAPES' LISTS
+   hidden skin rows, all: rows 598 | in at least one list 519 | entries 7880 = 110320 B (6.73 of 100 of the lists' entries) | of those entries a move of 0: 0 | entries a row: least 0, greatest 49
+   of them a triangle holds: rows 530 | in at least one list 458 | entries 6592 = 92288 B (5.63 of 100 of the lists' entries) | of those entries a move of 0: 0 | entries a row: least 0, greatest 49
+   of them no triangle holds: rows 68 | in at least one list 61 | entries 1288 = 18032 B (1.10 of 100 of the lists' entries) | of those entries a move of 0: 0 | entries a row: least 0, greatest 36
+   of them in the skin behind the lips: rows 60 | in at least one list 60 | entries 2743 = 38402 B (2.34 of 100 of the lists' entries) | of those entries a move of 0: 0 | entries a row: least 39, greatest 49
+   of them no more than 45 mm from an eyeball node's place (and not behind the lips): rows 470 | in at least one list 398 | entries 3849 = 53886 B (3.29 of 100 of the lists' entries) | of those entries a move of 0: 0 | entries a row: least 0, greatest 25
+   of them neither: rows 68 | in at least one list 61 | entries 1288 = 18032 B (1.10 of 100 of the lists' entries) | of those entries a move of 0: 0 | entries a row: least 0, greatest 36
+   hidden hair rows: rows 0 | in at least one list 0 | entries 0 = 0 B (0.00 of 100 of the lists' entries) | of those entries a move of 0: 0 | entries a row: least 0, greatest 0
+   for scale: all skin rows: rows 4203 | in at least one list 3713 | entries 87155 = 1220170 B (74.41 of 100 of the lists' entries) | of those entries a move of 0: 0 | entries a row: least 0, greatest 52
+   for scale: all rows: rows 7439 | in at least one list 4968 | entries 117134 = 1639876 B (100.00 of 100 of the lists' entries) | of those entries a move of 0: 0 | entries a row: least 0, greatest 53
+   the ten shapes with the most hidden skin rows in their list (hidden entries of the list's entries): cheekSquintRight 252 of 2365; cheekSquintLeft 250 of 2375; browInnerUp 216 of 2059; eyeLookOutLeft 208 of 620; eyeLookInLeft 207 of 627; eyeBlinkLeft 204 of 803; noseSneerLeft 199 of 2107; eyeLookOutRight 195 of 594; eyeLookInRight 195 of 607; eyeBlinkRight 194 of 694
+   shapes with no hidden skin row in their list: 0 of 67
+######## (rough) (c) THE SKIN ROWS AT THE HIDDEN ROWS' PICTURE PLACE WITHOUT THE COLOUR
+   the picture place 0.9922, 0.9922 | skin rows there 643, of the colour 598, NOT of the colour 45 | rows of other parts there: teeth_upper 441, teeth_lower 441, tongue 57, gums 322, mouth_interior 419, hair 0, brow 0
+   their colours: 1 distinct; the commonest: [13, 4, 4, 255] on 45
+   a triangle holds 45 of 45 | in the skin behind the lips 45; by an eye (45 mm, not behind the lips) 0; neither 0 | in at least one list 45; entries 2075
+   row numbers: these 1687 to 1921 | the hidden skin rows 1699 to 7404 | hidden skin rows in the skin behind the lips 60; the list skinBehindTheLips holds 144 rows, of the colour 60
+   at the same place (to 0.001 mm) stands: no other row for 45; a row of the colour for 0; a white row for 0
+   triangles that hold one of them: 133 | of those wholly of them 46; with a corner of the colour 62; with a corner in the pictures (not at the place) 0
+   their places at rest, mm: x -44.7 to 42.2, y -109.8 to -103.1, z 23.3 to 59.6
+ended | 0.4 s | the greatest memory held 80 MB | root free 2193 MB, /dev/shm 3776 MB
+capped: exit 0
