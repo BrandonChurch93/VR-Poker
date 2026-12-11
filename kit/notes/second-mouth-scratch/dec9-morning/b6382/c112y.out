@@ -1,0 +1,74 @@
+== lines of bcbbbe7c's src that name a shadow (file:line: the line, cut at 200 letters)
+src/capture/api.ts:179:  renderer.shadowMap.enabled = true;
+src/capture/api.ts:180:  renderer.shadowMap.type = THREE.PCFShadowMap;
+src/faces/headcast.ts:40:// `mesh.castShadow = mesh.userData.castShadow !== false`; this sets `userData.castShadow = false` (and
+src/faces/headcast.ts:41:// `castShadow = false`) on the shapes named below, in the head's own loaded scene, before it is hung on the body.
+src/faces/headcast.ts:71:    mesh.castShadow = false;
+src/faces/headcast.ts:72:    mesh.userData.castShadow = false;
+src/hands/clay-pose.ts:208:      mesh.castShadow = smallShadows || !SMALL_PARTS.test(mesh.name);
+src/hands/clay-pose.ts:209:      mesh.receiveShadow = true;
+src/hands/draw.ts:52:    m.castShadow = true;
+src/hands/draw.ts:53:    m.receiveShadow = true;
+src/hands/draw.ts:61:    m.castShadow = true;
+src/hands/draw.ts:62:    m.receiveShadow = true;
+src/hands/draw.ts:72:  palm.castShadow = true;
+src/hands/draw.ts:73:  palm.receiveShadow = true;
+src/hands/draw.ts:91:    watch.castShadow = true;
+src/hands/draw.ts:92:    watch.receiveShadow = true;
+src/scenes/donnie/built/bench.page.ts:24:renderer.shadowMap.enabled = true;
+src/scenes/donnie/built/bench.page.ts:25:renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+src/scenes/donnie/built/load.ts:61:    // A mesh casts unless its file says it casts none: `extras.castShadow: false` on its node, which the loader
+src/scenes/donnie/built/load.ts:64:    mesh.castShadow = mesh.userData.castShadow !== false;
+src/scenes/donnie/built/load.ts:74:    mesh.receiveShadow = true;
+src/scenes/donnie/built/props.ts:176:  cards.castShadow = true;
+src/scenes/donnie/built/props.ts:177:  cards.receiveShadow = true;
+src/scenes/donnie/built/props.ts:230:  base.castShadow = true;
+src/scenes/donnie/built/props.ts:236:  wall.castShadow = true;
+src/scenes/donnie/built/props.ts:363:  mesh.castShadow = false;
+src/scenes/donnie/built/props.ts:364:  mesh.userData.castShadow = false;
+src/scenes/donnie/built/props.ts:365:  mesh.receiveShadow = true;
+src/scenes/phase0/scene.ts:39:      mesh.castShadow = true;
+src/scenes/phase0/scene.ts:40:      mesh.receiveShadow = true;
+src/scenes/phase0/scene.ts:227:  chips.castShadow = true;
+src/scenes/phase0/scene.ts:228:  chips.receiveShadow = true;
+src/scenes/phase0/scene.ts:247:  thrownChip.castShadow = true;
+src/scenes/phase0/scene.ts:298:      mesh.castShadow = true;
+src/scenes/phase0/scene.ts:299:      mesh.receiveShadow = true;
+src/scenes/phase0/scene.ts:356:  lamp.castShadow = true;
+src/scenes/phase0/scene.ts:357:  lamp.shadow.mapSize.set(L.lamp.shadowMapPx, L.lamp.shadowMapPx);
+src/scenes/phase0/scene.ts:358:  lamp.shadow.bias = -0.0004;
+src/scenes/phase0/scene.ts:359:  lamp.shadow.camera.near = 0.2;
+src/scenes/phase0/scene.ts:360:  lamp.shadow.camera.far = 4;
+src/scenes/phase0/scene.ts:366:  for (const o of lampRig.children) if ((o as THREE.Mesh).isMesh) o.castShadow = false;
+src/scenes/phase0/scene.ts:491:      else if (part === "shadows") lamp.castShadow = on;
+src/scenes/room/shapes.ts:416:    mesh.receiveShadow = mapped;
+src/scenes/room/shapes.ts:433:    const joinable = list.length > 1 && list.every((m) => m.position.lengthSq() === 0 && m.receiveShadow === list[0].receiveShadow);
+src/scenes/room/shapes.ts:454:    mesh.receiveShadow = list[0].receiveShadow;
+src/scenes/sal/built/bench.page.ts:29:renderer.shadowMap.enabled = true;
+src/scenes/sal/built/bench.page.ts:30:renderer.shadowMap.type = THREE.PCFShadowMap;
+src/scenes/sal/built/load.ts:40:  // A mesh casts unless its file says it casts none (`extras.castShadow: false` -> `userData.castShadow`), or
+src/scenes/sal/built/load.ts:41:  // on Sal's rough body `sal_body` stays off the shadow pass until the file itself carries `extras.castShadow: false` (B373 / B453).
+src/scenes/sal/built/load.ts:48:    const fileCasts = mesh.userData.castShadow !== false;
+src/scenes/sal/built/load.ts:49:    mesh.castShadow = o.tier === "rough" && (mesh as THREE.SkinnedMesh).isSkinnedMesh ? fileCasts && mesh.name !== "sal_body" : fileCasts;
+src/scenes/sal/built/load.ts:57:    mesh.receiveShadow = true;
+src/scenes/sal/puppet/draw.ts:41:    m.castShadow = lit;
+src/scenes/sal/puppet/draw.ts:42:    m.receiveShadow = lit;
+src/scenes/table/draw.ts:196:    out.castShadow = node.castShadow;
+src/scenes/table/draw.ts:198:    out.receiveShadow = node.receiveShadow;
+src/scenes/table/draw.ts:531: * `table.cast` and `table.flat`, and says on each which it is: `castShadow` in the node's extras, which three hands
+src/scenes/table/draw.ts:535:export const tableShapeCasts = (shape: string, userData: { castShadow?: unknown } | undefined, tier: Stage["tier"]): boolean => {
+src/scenes/table/draw.ts:537:  if (typeof userData?.castShadow === "boolean") return userData.castShadow;
+src/scenes/table/draw.ts:568:  m.shadowSide = THREE.DoubleSide;
+rc 0
+== files of bcbbbe7c's src that name a shadow, with their counts
+src/capture/api.ts:2
+src/faces/headcast.ts:4
+src/hands/clay-pose.ts:2
+src/hands/draw.ts:8
+src/scenes/donnie/built/bench.page.ts:2
+src/scenes/donnie/built/load.ts:3
+src/scenes/donnie/built/props.ts:7
+src/scenes/phase0/scene.ts:11
+src/scenes/room/shapes.ts:3
+src/scenes/sal/built/bench.page.ts:2
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.

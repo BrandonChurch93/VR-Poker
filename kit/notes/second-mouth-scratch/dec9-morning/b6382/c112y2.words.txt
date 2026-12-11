@@ -1,0 +1,7 @@
+c112y2.words.txt -- words and forecast before the run of c112y2.py. Written after the clock read of 12:10:17 PM MT Dec 11. A read at rest of two src files of bcbbbe7c by git show and of the film file's node list. No draw, no fetch, no line changed. Neither src file is mine; I read and touch nothing.
+WHAT I HAD READ BEFORE THESE WORDS: c112z.out (A1 and A2 held: with my piece left out the head's skin stands first in the way on every px of the lip and on 0.95 of the seen teeth) and c112y.out. c112y.out shows: Donnie's loader line 64 sets a mesh to cast unless its file says it casts none, and line 74 sets it to take a shadow; src/faces/headcast.ts lines 40 to 72 set named shapes of the head to cast none. Which shapes it names I have not read. c112y.sh's print stopped at its 60 lines, so src files after src/scenes/table are not in it: a miss of the tool's own limit.
+FORECAST:
+Y3. The film file's nodes teeth_upper and teeth_lower carry no castShadow in their extras.
+Y4. The shapes headcast.ts names to cast none do not hold teeth_upper or teeth_lower.
+Y5. The count over all of src is more than the 60 lines c112y.sh printed, and src/world holds some of them.
+Whatever these read, the loader's line 74 says each draw of his head takes a shadow, and by c112z.py the head's skin alone stands in the way; whether the game's shadow map draws it so at the mouth is not read by any of this.
