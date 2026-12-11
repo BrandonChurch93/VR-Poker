@@ -1,0 +1,19 @@
+lip_shade_record_note1.txt -- the forecast against the read, written 1:27:35 AM MT, Friday December 11, by /root/vince_head_second, after
+reading not_met_table.lip_shade_record.print.txt whole (19 lines, none longer than 420 characters by the check printed before it).
+Every number MEASURED by that print. My clone's files alone; no python; nothing made; root 1,669 MB before and after.
+
+THE READ. Six files under pipeline/heads/vince hold the tool's word; five are tools' texts, ONE is a record:
+pipeline/heads/vince/tripo/scratch/fl/sh/x.ls.json (blob 9eb06222...). Its rows:
+ film : changed 422 | kept at the lower middle 197 | the line's own kept 327 | skin behind 946 | 9,990,576 B before and after
+ rough: changed 45  | kept 51 | the line's own 48 | skin behind 144 | 3,540,812 B before and after
+ The four blobs it names (before and after, each tier) are NOT held in my clone's object store; none is the placed film, the film
+ before, the film of 4a8d41e8 or the placed rough.
+BESIDE TONIGHT'S READS (line16_before2.print, line16_rule.print): by the rule as it stands, the film of 4a8d41e8 gives kept 197, the
+line's own 327, S 422, sb 946: the record's own counts. The placed film gives kept 196, S 423. One point passed from kept to S: 5830.
+That the record's film is a forebear of the film of 4a8d41e8: NOT measured (its bytes are 9,990,576, not 9,989,532; its blobs are
+not held); the counts agree, no more is said.
+
+FORECAST AGAINST THE READ.
+ L1 (a record found; film changed 422): HELD.   L2 (no record names 4bcaaff2 as the shade's after): HELD.
+ L3 (no "before" blob held in my clone): HELD. So the pair before the shade is not in my clone; elsewhere: UNKNOWN.
+It moves no row. Line 16 stays NOT MET on film by name (one point, 5830).
