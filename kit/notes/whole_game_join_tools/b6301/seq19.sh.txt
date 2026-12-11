@@ -1,0 +1,40 @@
+#!/bin/bash
+# B6519 (3): one reading of record, read only: six presses a side, the tip and T2 by turns, the tip first, each on its own plain build; reader a9.mjs
+# run from its committed path. One process at a time. No start under 1,700 MB of root; a run is killed at 1,600. The dist not in turn lies in /dev/shm.
+cd /home/user/workspace/VR-Poker
+L=/tmp/b6301/seq19.log; S=/dev/shm/b6467; R=/home/user/workspace/VR-Poker-hb/kit/notes/whole_game_join_tools/b6301/a9.mjs
+T2=6c4b78473303cad4475bb300fefeed8426a9af13; TIP=0743e0b4e5e8990add0835022de9bcdd1b7c9ec5
+now() { TZ=America/Boise date '+%-I:%M:%S %p MT'; }
+free_mb() { df -m / | tail -1 | awk '{print $4}'; }
+ok() { f=$(free_mb); if [ "$f" -lt 1700 ]; then echo "NOT BEGUN $1 (root $f MB under 1,700) $(now)" >> $L; return 1; fi; [ -e /tmp/b6301/STOP ] && { echo "NOT BEGUN $1 (stopped)" >> $L; return 1; }; return 0; }
+[ "$(git rev-parse HEAD)" = "$TIP" ] || { echo "NOT BEGUN: head is not the tip" >> $L; exit 1; }
+[ "$(git status --short | wc -l)" = "0" ] || { echo "NOT BEGUN: status not 0" >> $L; exit 1; }
+ok builds || exit 1
+echo "START $(now) root $(free_mb) MB reader $(sha256sum $R | cut -c1-16) notes head $(git -C /home/user/workspace/VR-Poker-hb rev-parse HEAD) notes status $(git -C /home/user/workspace/VR-Poker-hb status --short | wc -l)" >> $L
+hash_of() { [ "$1" = "T2" ] && echo $T2 || echo $TIP; }
+cp dist.stamp.json /tmp/b6261/dist.stamp.tip.json; n0=$(find dist -type f | wc -l)
+cp dist.stamp.json $S/stamp_KEEP.json && mv dist $S/dist_KEEP
+npm run build > /tmp/b6301/build19_TIP.log 2>&1; echo "build TIP plain exit $? $(now) head $(git rev-parse HEAD) status $(git status --short | wc -l) stamp $(tr -d '\n' < dist.stamp.json | cut -c1-190)" >> $L
+cp dist.stamp.json $S/stamp_TIP.json && mv dist $S/dist_TIP
+git switch -q --detach $T2 2>/dev/null
+npm run build > /tmp/b6301/build19_T2.log 2>&1; echo "build T2 plain exit $? $(now) head $(git rev-parse HEAD) status $(git status --short | wc -l) stamp $(tr -d '\n' < dist.stamp.json | cut -c1-190)" >> $L
+side=T2
+swap_to() { [ "$side" = "$1" ] && return 0
+  cp dist.stamp.json $S/stamp_$side.json && mv dist $S/dist_$side || { echo "SWAP FAILED out $side $(now)" >> $L; return 1; }
+  git switch -q --detach $(hash_of $1) 2>/dev/null
+  mv $S/dist_$1 dist && cp $S/stamp_$1.json dist.stamp.json || { echo "SWAP FAILED in $1 $(now)" >> $L; return 1; }
+  side=$1; }
+press() { s=$1; i=$2; swap_to $s || return 1; ok "press $i $s" || return 1; sleep 10
+  b=$(now); f=$(free_mb)
+  node $R rough 12 ${s}_$i plain > /tmp/b6301/out_q19_${s}_$i.txt 2>&1 & pid=$!
+  while kill -0 $pid 2>/dev/null; do if [ "$(free_mb)" -lt 1600 ]; then kill $pid; echo "KILLED press $i $s (root under 1,600) $(now)" >> $L; fi; sleep 2; done
+  wait $pid; x=$?
+  echo "PRESS $i $s exit $x begun $b ended $(now) head $(git rev-parse HEAD | cut -c1-8) status $(git status --short | wc -l) root at start $f MB" >> $L
+  [ -s /tmp/b6301/a9_${s}_$i.got.json ] || { echo "NO READING press $i $s" >> $L; [ $i = 1 ] && return 1; }; return 0; }
+for i in 1 2 3 4 5 6; do press TIP $i || break; press T2 $i || break; done
+echo "PRESSES DONE $(now)" >> $L
+# the tip's standing dist back
+swap_to TIP
+rm -rf dist $S/dist_T2 $S/stamp_T2.json $S/stamp_TIP.json
+mv $S/dist_KEEP dist && cp $S/stamp_KEEP.json dist.stamp.json && rm -f $S/stamp_KEEP.json
+echo "TIP BACK $(now) head $(git rev-parse HEAD) status $(git status --short | wc -l) index $(sha256sum dist/index.html | cut -c1-16) files $(find dist -type f | wc -l) of $n0 root $(free_mb) MB" >> $L
