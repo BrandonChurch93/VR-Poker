@@ -1,0 +1,13 @@
+P rough seed 7 form d13: the keys' first tick 72516 (actionSince 72516), the tick before 72515 action "idle"; keys of Sal's slice that differ from the tick before: 13 (action, actionSince, actionUntil, from, before, befores, beforesLong, lookUntil, lastVariant, inbox, head, mouth, handL); keys of the keys' thing that differ: owner, data; of its data: takeX, takeZ; its data now has mvSeat undefined mvSince undefined
+P rough seed 7 form d13: his slice of the tick before: action "idle" actionSince 72504 actionUntil 72520 busyUntil null lookUntil 72532; now: action "take the keys" actionSince 72516 actionUntil 72588 lookUntil 72588 cut false | drawn: A sal.action.idle-at-the-table.1@0 HOLD, the mix; D sal.action.idle-at-the-table.1@0 HOLD, the mix; E sal.action.idle-at-the-table.1@0 HOLD, the mix
+P rough seed 7 form d13: order of the drawings on the first tick: E, D, D2, A, A again
+P rough seed 7 form d13: A as it is: the right hold's step from the tick before 9.4 (1.2, 9.3, 0.3) mm
+P rough seed 7 form d13: D with nothing new (his slice of the tick before; the tick, the other men and the things as they are): step 15.9 (2.6, 6.3, -14.4) mm | THE PART'S OWN (A from D) 15.1 (-1.4, 3.0, 14.8) mm | shoulders yaw in D 0.00 deg, in A 0.00, the tick before 0.00
+P rough seed 7 form d13: D2 the same and the keys' thing of the tick before: step 15.9 (2.6, 6.3, -14.4) mm | the part's own (A from D2) 15.1 (-1.4, 3.0, 14.8) mm | D2 from D 0.000 mm
+P rough seed 7 form d13: E as it is with the keys' thing left out of the things (his slice, the tick, the men as they are): step 9.4 (1.2, 9.3, 0.3) mm | THE KEYS' WAY'S OWN (A from E) 0.0 (0.0, 0.0, 0.0) mm | shoulders yaw in E 0.00 deg | the chest's own turn in E from A 0.00 deg
+P rough seed 7 form d13: drawn as he is again after them: 0.000 mm from A
+P rough seed 7 form d13: CHEST age -16: not drawn
+P rough seed 7 form d13: CHEST age -12: not drawn
+P rough seed 7 form d13: CHEST age -8: not drawn
+P rough seed 7 form d13: CHEST age -4: not drawn
+P rough seed 7 form d13: CHEST age 0: not drawn

@@ -4091,6 +4091,126 @@ Root 1,573 MB before and after every run of this section; each run's low 1,559 M
 new on root but the commits. The withdrawn trial's queue was stopped between two of its files (after men.headturn, 2:28:20 PM), the ten reads
 of 54.2 and 54.3 ran 2:28:20 to 2:32:19 PM, then the queue's tail was let run to its end. The tree rests on ff16c96a, status 0, between runs.
 
+## 55. B6532: READING P ON THE KEYS' FIRST TICK, TWELVE NIGHTS; THE DRAWING E BESIDE IT; WHICH LINE TURNS THE CHEST BEFORE THAT TICK; THE TWO SENTENCES OF B2; THE ROOM'S READ, ON PAPER (written Dec 11, 2026, 3:07 PM MT)
+
+No src line. Reads by print on scratch (d13ae142 + keysend.ts of 7ed25e2f in the working tree, rough, one process); no row turned; nothing
+named, offered or laid; no bar moved; none of P, Q, R, E is a row or a bar (B6532 (6)). No look is claimed. CLOSED NOT MET BY NAME (B6532 (1)):
+ff8aaec5. Prints: prints/b6532/. Forecasts pushed before each run: 082705a5 (P), 4467ff67 (E), 4a6637d1 (E's control).
+
+### 55.0 Misses, first
+
+1. Forecast 082705a5 line 2 (nights 14, 27): D's step 22 to 36 mm, the part's own 4 to 20 mm, D's yaw within 0.3 degrees of A's. MEASURED:
+   D's step 378.5 and 362.8 mm; A from D 361.0 and 342.7 mm; D's yaw 3.17 degrees on both against A's 4.70 and 0.21. MISS on all three.
+2. Line 3 (nights 11, 16, 7): D's step 0.0 to 3.0, the part's own 5 to 11 mm. MEASURED: D 351.3, 359.2, 15.9; A from D 346.0, 352.9, 15.1. MISS.
+3. Forecast 4467ff67 lines 2, 3: the keys' way's own 3 to 12 mm (14, 27) and 5 to 11 mm (11, 16, 7); E's step 0.0 to 3.0 on 11, 16, 7.
+   MEASURED: A from E 0.0 mm on all twelve nights; E's step 6.8, 9.0, 9.4. MISS. Line 5: D on night 7 forecast 0 to 15: 15.9. MISS by 0.9.
+4. What I wrote before this read and now take back: sections 53 and 54 and my mails called the first tick's step with the chest's change
+   left out (7.7 and 6.4 mm on nights 14 and 27; the lead's B6495 (2) has it as "the part's own 7.7 and 6.4 mm") the part's share. MEASURED
+   here: with the keys' thing left out of the drawing the same step is drawn to 0.0 mm. Those mm are his body's (the mix of the pot's pull
+   into the idle hold at the action's start), not the keys' way's.
+5. In 54.4 I wrote that P "is the reading that says what the lead's words ask". On the four short nights it does not read that: D there is
+   a slice past its own end (55.1).
+6. One run of the probe on night 14 went before the two prints and the drawing E were added (kept: p.seed14.pass1.txt; the same numbers).
+
+### 55.1 READING P as worded (A as it is; D his slice of the tick before set on this tick; A from D): MEASURED
+
+`NIGHTS="14 27 11 16 7 3 12 13 21 26 28 29" bash b6532.p.sh` (each: `PL_FORM=d13 PL_SEED=<n> PL_TIER=rough npx vitest run tests/zz.b6532.p.test.ts
+--project unit`), every run EXIT 0, 1 passed of 1, 12 to 36 s. Order of the drawings on the first tick: E, D, D2, A, A again. Controls: A's
+step equals the print of sections 53 and 54 on all twelve nights; A again stands 0.000 mm from A on all twelve; D2 (the keys' thing of the
+tick before as well) stands 0.000 mm from D on all twelve; nights 14 and 27 once more with A drawn first: the same numbers to 0.1 mm.
+
+| night | his slice of the tick before | A's step (B1's number) | D's step | A from D ("the part's own" as worded) | D drawn by | A drawn by | E's step | A from E (the keys' way's own) |
+|---|---|---|---|---|---|---|---|---|
+| 14 | "pull in the pot", until 29,472 = the first tick | 32.3 | 378.5 | 361.0 | no mix | the mix | 32.3 | 0.0 |
+| 27 | "pull in the pot", until 29,700 = the first tick | 32.8 | 362.8 | 342.7 | no mix | the mix | 32.8 | 0.0 |
+| 11 | "pull in the pot", until 39,824 = the first tick | 6.8 | 351.3 | 346.0 | no mix | the mix | 6.8 | 0.0 |
+| 16 | "pull in the pot", until 133,896 = the first tick | 9.0 | 359.2 | 352.9 | no mix | the mix | 9.0 | 0.0 |
+| 7 | "idle", until 72,520 (4 ticks past the first tick 72,516) | 9.4 | 15.9 | 15.1 | the mix | the mix | 9.4 | 0.0 |
+| 3 | "idle", until 101,060 (ended 104 ticks before) | 0.4 | 0.4 | 0.0 | no mix | no mix | 0.4 | 0.0 |
+| 12 | "idle", until 64,796 | 0.3 | 0.3 | 0.0 | no mix | no mix | 0.3 | 0.0 |
+| 13 | "idle", until 52,396 | 0.5 | 0.5 | 0.0 | no mix | no mix | 0.5 | 0.0 |
+| 21 | "idle", until 40,504 | 0.8 | 0.8 | 0.0 | no mix | no mix | 0.8 | 0.0 |
+| 26 | "idle", until 25,656 | 0.5 | 0.5 | 0.0 | no mix | no mix | 0.5 | 0.0 |
+| 28 | "idle", until 34,816 | 0.2 | 0.2 | 0.0 | no mix | no mix | 0.2 | 0.0 |
+| 29 | "idle", until 45,184 | 0.6 | 0.6 | 0.0 | no mix | no mix | 0.6 | 0.0 |
+
+All mm. Every drawing shows the pose sal.action.idle-at-the-table.1@0 HOLD; on the first tick the keys' thing carries no stamp yet (mvSeat,
+mvSince undefined) and "cut" is false on all twelve.
+
+What P as worded reads, by these prints: on the seven long nights where he idles, 0.0 mm. On the four short nights the action before is not
+cut by the keys; it ENDS on that very tick (actionUntil = the first tick). His slice of the tick before set on this tick is then a slice past
+its own end, a state the world does not make; the man draws it without the mix (A is drawn by the mix: base pull-in-the-pot@9, the idle hold
+at 0.022), and the hold stands 343 to 361 mm from where the world's own slice puts it. So on nights 14, 27, 11, 16 A from D is NOT what the keys'
+part adds to what his body would have done; it is the distance between the mix and no mix. Night 7 (15.1 mm, D's step 15.9 against A's 9.4):
+the idle before had 4 ticks to go; both are drawn by the mix; what in the slice makes the 15.1 mm: UNKNOWN (13 keys of his slice differ).
+
+### 55.2 The drawing E beside it ("the keys' way's own"; words pushed 4467ff67 before the run): MEASURED
+
+E = he is drawn as he is (his slice, the tick, the men as they are) with the keys' thing left out of the things for that one drawing, so that
+the keys' way is not found (keys.ts 80 to 83) and all else is as it is. A from E on the keys' first tick: 0.0 mm on all twelve nights; E shows
+A's pose, A's mix and A's shoulders' yaw on all twelve; the chest's own turn in E from A 0.00 degrees.
+CONTROL (4a6637d1, `PL_CTRL=4`, nights 14 and 27): on the part's second whole step (age 4) A stands 75.9 and 79.1 mm from E (A's step 74.5 and
+82.4 mm, E's 50.1 and 27.4 mm); A again 0.000 mm from A. So leaving the keys' thing out does take the keys' way out of the drawing, and the
+0.0 mm on the first tick is a reading and not a blind print.
+What it says, numbers only: on d13ae142 the keys' way puts 0.0 mm on the right hold's step on the keys' first tick on every one of the twelve
+nights. The first tick's 32.3 and 32.8 mm (nights 14, 27) and 6.8, 9.0, 9.4 mm (11, 16, 7) are drawn the same with no keys on the table: they
+are his body's step at the action's start (the chest's whole step by the look, 26.6 mm on nights 14 and 27, and the mix of the action before
+into the idle hold). Whether another action begun on that tick in the keys' place would draw the same step: UNKNOWN (not read).
+
+### 55.3 Beside it: which line asks the chest's turn on the four whole steps before the first tick and on it: MEASURED by print, the lines by file (`git show d13ae142:src/scenes/sal/built/man.ts`)
+
+Two lines turn the chest's own bone. (a) The action's pose: the mix (the branch from man.ts 1627, `if (blendBase && blendChain.length > 0)`)
+or the pose alone (man.ts 1923, `pose(now.name, now.step)`). (b) The yaw on top: man.ts 2355, `yawOnTop(chest, face.shoulders.yaw + takeYaw)`,
+the look's shoulders as faceAt gives them. The chest's own turn from whole step to whole step, in degrees:
+
+| age | night 14: pose shown, laid by | as drawn | by the pose alone | the yaw's step | night 27: pose shown, laid by | as drawn | by the pose alone | the yaw's step |
+|---|---|---|---|---|---|---|---|---|
+| -16 | pull-in-the-pot.3@6, the mix (base lean-back.1@21) | 1.41 | 1.39 | 0.18 | pull-in-the-pot.2@6, the mix (base lean-back.3@21) | 1.35 | 1.43 | 0.60 |
+| -12 | @7, the mix | 1.65 | 1.57 | 0.49 | @7, the mix | 1.60 | 1.65 | 1.04 |
+| -8 | @8, the mix | 1.40 | 0.97 | 1.00 | @8, the mix | 1.41 | 1.02 | 1.41 |
+| -4 | @9, the pose alone | 1.61 | 0.32 | 1.58 | @9, the pose alone | 1.71 | 0.33 | 1.81 |
+| 0 | idle-at-the-table.1@0 HOLD, the mix (base pull-in-the-pot.3@9) | 2.14 | 0.25 | 2.13 | the same (base pull-in-the-pot.2@9) | 2.29 | 0.28 | 2.15 |
+
+So: at ages -16 and -12 it is the pot's pull that turns the chest (the mix's pose, 1.39 to 1.65 degrees against the yaw's 0.18 to 1.04); at
+age -8 the two are of a size (0.97 and 1.00; 1.02 and 1.41); at ages -4 and 0 it is the look (the yaw on top at man.ts 2355, 1.58 to 2.15
+degrees against the pose's 0.25 to 0.33). The two turns are not about one axis, so the columns do not add to the first.
+
+### 55.4 (3) The two sentences of B2, word for word, and the reading that fails the first one's letter
+
+FIRST, the bar as pushed (7d23c086, kit/notes/sal2/WORDS.b6429-collars-kept-bars-and-forecast.md line 19):
+"B2. No move over 1 mm lies between man.ts:1993 and the measure's return on any tick probed, on all six nights."
+NOT MET by its letter on d13ae142.
+
+SECOND, the new words as a row of its own (c3abb9be, kit/notes/sal2/WORDS.b6495-b2-row-eight-nights-and-whole-steps-forecast.md), there
+headed "ROW B2"; a name of its own is the lead's to give (I use "the put-back row" below and name nothing):
+"On every tick of the keys' part ("take the keys", from its first tick to its last), on each of the twelve readable nights (3, 7, 11,
+12, 13, 14, 16, 21, 26, 27, 28, 29): wherever the keys' call of the measure (serve.ts `measureRestShoulders`, called from man.ts for the
+keys' way) is made in the drawing, the right hold's place after the call and its put-back is equal to its place before the call within
+0.1 mm; and between the measure's move (serve.ts 1251 to 1253) and the put-back's end no line reads the hold. The measure's own two reads of
+the upper arms (serve.ts 1254, 1256) are no reader of the hold (ruled). A tick of the part with no keys' call of the measure meets the row."
+MET by print on twelve nights, rough (54.2); film UNKNOWN.
+
+THE ONE READING THAT FAILS THE FIRST ONE'S LETTER (MEASURED, section 51, on d13ae142): inside the keys' call, between the read of the hold and
+the measure's return, the measure itself sets the two collars to their rest (serve.ts 1251 to 1253) and with them the right hold moves 350.0,
+353.3, 252.7 and 264.5 mm on the first tick on nights 11, 14, 16, 27, and 162.5 to 325.5 mm at ages 4, 8, 12. The put-back (man.ts 2005 on
+d13ae142) comes AFTER the measure's return and takes the same mm back: 0.0 mm apart on 16 of 16 ticks probed there, 0.000 mm on every tick of
+the part on twelve nights since (54.2). So the letter "no move over 1 mm ... between ... and the measure's return" is failed by a move that is
+made and unmade within the one call's lines, with no reader of the hold between.
+
+### 55.5 (2) The room's mm at the hold over the keys' part (the face drawn smooth): the cheapest read, NOT RUN
+
+The read: the print of 54.3 (zz.b6495.g) with one line of the scratch test changed, `joinFromDisk(tier, { stepped: false })`, the page's own
+draw as tests/scene.sal.body-wholestep line 190 makes it; on nights 14 and 27 it prints the hold's step on the keys' first tick, on the three
+ticks between and on the four whole steps each side, by the same parts, beside the stepped print.
+Its cost: 13 to 22 s a night, so about 40 s for nights 14 and 27 and about 5 minutes for all twelve; one process; root 14 to 15 MB lower while
+it runs (lows 1,558 against 1,572 at rest) and 0 MB after; prints under /dev/shm.
+It turns no row and names nothing; forecast first (B6173 (6)). What it cannot say: the headset; the film tier unless run again on it.
+
+### 55.6 Disk and runs: MEASURED
+
+Root 1,572 MB before and after every run; each run's low 1,558 MB; no start under 1,500. 17 runs of the probe (1 + 12 + 2 + 2), 12 to 36 s
+each, 2:58:46 to 3:05:53 PM. The tree rests on ff16c96a, status 0, between runs. Logs and prints under /dev/shm.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -4298,3 +4418,14 @@ ONLY, for the lead's ruling: readings P, Q, R beside B1 (54.4); none is a row or
 B2 as pushed NOT MET by its letter, B3 to B5 MET), not offered, not laid. UNKNOWN: reading P's mm; the film tier of every read here; the
 room's (smooth face) mm at the hold over the keys' part; row (i)'s depth on d13ae142; skin against the rail; why the yaw rises at age 8.
 Row (i) is green on nights 3 and 7 alone on the branch of record.
+ADDED Dec 11 (section 55, B6532): CLOSED NOT MET BY NAME: ff8aaec5 (the chest's yaw at the tick on every tick; first tick 13.7 and 14.1 mm
+but the hold moves 4.7 to 7.9 mm between whole steps in the stepped draw; scratch only, no second). READING P as worded read on twelve
+nights on d13ae142, rough: 361.0, 342.7, 346.0, 352.9 mm on nights 14, 27, 11, 16, where it does NOT read the part's own (the action before
+ends on that tick; the slice of the tick before is a slice past its end, drawn with no mix); 15.1 mm on night 7; 0.0 mm on the other seven.
+THE DRAWING E (the keys' thing left out): the keys' way puts 0.0 mm on the first tick's step on all twelve nights (control at age 4: 75.9
+and 79.1 mm). So the 7.7 and 6.4 mm I called the part's share are his body's, and B1's 32.3 and 32.8 mm on nights 14 and 27 are drawn the
+same with no keys on the table. B1 as pushed stays NOT MET on nights 14 and 27 by its letter; which of P, Q, R (or E) reads B1 is the
+lead's ruling; none is a row or a bar. B2: two sentences stand side by side (55.4); the first is the bar and NOT MET by its letter; which
+is the bar is the lead's ruling. ON PAPER, NOT RUN: the room's read (55.5). UNKNOWN: the room's (smooth face) mm at the hold over the keys'
+part; the film tier of every read here; what makes night 7's 15.1 mm; whether another action begun on that tick would draw the same step;
+row (i)'s depth on d13ae142; skin against the rail. Row (i) is green on nights 3 and 7 alone on the branch of record.

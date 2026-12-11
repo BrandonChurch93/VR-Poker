@@ -1,0 +1,21 @@
+B6532-p p.14 on d13ae142 EXIT 0, 13 s, lines 11, disk before 1572 low 1558 | status 0 disk 1572 2:58:59 PM
+B6532-p DONE tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1572 2:59:00 PM
+B6532-p p.14 on d13ae142 EXIT 0, 13 s, lines 13, disk before 1572 low 1558 | status 0 disk 1572 3:00:34 PM
+B6532-p p.27 on d13ae142 EXIT 0, 13 s, lines 13, disk before 1572 low 1558 | status 0 disk 1572 3:00:47 PM
+B6532-p p.11 on d13ae142 EXIT 0, 16 s, lines 13, disk before 1572 low 1558 | status 0 disk 1572 3:01:03 PM
+B6532-p p.16 on d13ae142 EXIT 0, 36 s, lines 13, disk before 1572 low 1558 | status 0 disk 1572 3:01:40 PM
+B6532-p p.7 on d13ae142 EXIT 0, 21 s, lines 13, disk before 1572 low 1558 | status 0 disk 1572 3:02:02 PM
+B6532-p p.3 on d13ae142 EXIT 0, 30 s, lines 13, disk before 1572 low 1558 | status 0 disk 1572 3:02:33 PM
+B6532-p p.12 on d13ae142 EXIT 0, 21 s, lines 13, disk before 1572 low 1558 | status 0 disk 1572 3:02:54 PM
+B6532-p p.13 on d13ae142 EXIT 0, 18 s, lines 13, disk before 1572 low 1558 | status 0 disk 1572 3:03:12 PM
+B6532-p p.21 on d13ae142 EXIT 0, 15 s, lines 13, disk before 1572 low 1558 | status 0 disk 1572 3:03:27 PM
+B6532-p p.26 on d13ae142 EXIT 0, 12 s, lines 13, disk before 1572 low 1558 | status 0 disk 1572 3:03:40 PM
+B6532-p p.28 on d13ae142 EXIT 0, 14 s, lines 13, disk before 1572 low 1558 | status 0 disk 1572 3:03:54 PM
+B6532-p p.29 on d13ae142 EXIT 0, 16 s, lines 13, disk before 1572 low 1558 | status 0 disk 1572 3:04:11 PM
+B6532-p DONE tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1572 3:04:11 PM
+B6532-p p.14 on d13ae142 EXIT 0, 13 s, lines 13, disk before 1572 low 1558 | status 0 disk 1572 3:04:24 PM
+B6532-p p.27 on d13ae142 EXIT 0, 13 s, lines 13, disk before 1572 low 1558 | status 0 disk 1572 3:04:37 PM
+B6532-p DONE tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1572 3:04:37 PM
+B6532-p p.14 on d13ae142 EXIT 0, 13 s, lines 14, disk before 1572 low 1558 | status 0 disk 1572 3:05:40 PM
+B6532-p p.27 on d13ae142 EXIT 0, 13 s, lines 14, disk before 1572 low 1558 | status 0 disk 1572 3:05:53 PM
+B6532-p DONE tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1572 3:05:53 PM

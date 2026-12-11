@@ -1,0 +1,13 @@
+P rough seed 3 form d13: the keys' first tick 101164 (actionSince 101164), the tick before 101163 action "idle"; keys of Sal's slice that differ from the tick before: 19 (action, actionSince, lookAt, actionUntil, before, befores, beforesLong, lookPoint, lookFromPoint, lookFromEyes, lookFromShoulders, lookFromStand, lookSince, lookUntil, lookVariant, lastVariant, inbox, head, mouth); keys of the keys' thing that differ: none; of its data: none; its data now has mvSeat undefined mvSince undefined
+P rough seed 3 form d13: his slice of the tick before: action "idle" actionSince 101044 actionUntil 101060 busyUntil null lookUntil 101225; now: action "take the keys" actionSince 101164 actionUntil 101236 lookUntil 101236 cut false | drawn: A sal.action.idle-at-the-table.1@0 HOLD, no mix; D sal.action.idle-at-the-table.1@0 HOLD, no mix; E sal.action.idle-at-the-table.1@0 HOLD, no mix
+P rough seed 3 form d13: order of the drawings on the first tick: E, D, D2, A, A again
+P rough seed 3 form d13: A as it is: the right hold's step from the tick before 0.4 (0.0, 0.4, 0.0) mm
+P rough seed 3 form d13: D with nothing new (his slice of the tick before; the tick, the other men and the things as they are): step 0.4 (0.0, 0.4, 0.0) mm | THE PART'S OWN (A from D) 0.0 (0.0, 0.0, 0.0) mm | shoulders yaw in D -9.36 deg, in A -9.36, the tick before -9.36
+P rough seed 3 form d13: D2 the same and the keys' thing of the tick before: step 0.4 (0.0, 0.4, 0.0) mm | the part's own (A from D2) 0.0 (0.0, 0.0, 0.0) mm | D2 from D 0.000 mm
+P rough seed 3 form d13: E as it is with the keys' thing left out of the things (his slice, the tick, the men as they are): step 0.4 (0.0, 0.4, 0.0) mm | THE KEYS' WAY'S OWN (A from E) 0.0 (0.0, 0.0, 0.0) mm | shoulders yaw in E -9.36 deg | the chest's own turn in E from A 0.00 deg
+P rough seed 3 form d13: drawn as he is again after them: 0.000 mm from A
+P rough seed 3 form d13: CHEST age -16: not drawn
+P rough seed 3 form d13: CHEST age -12: not drawn
+P rough seed 3 form d13: CHEST age -8: not drawn
+P rough seed 3 form d13: CHEST age -4: not drawn
+P rough seed 3 form d13: CHEST age 0: not drawn
