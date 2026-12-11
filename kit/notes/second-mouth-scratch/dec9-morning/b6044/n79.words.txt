@@ -1,0 +1,10 @@
+n79, words before the run. The second mouth's builder, Dec 11, 2026. B6079 (5), the list's line 7, rough page row 1, its 7 teeth px. By files alone: no make, no draw, no bar.
+THE QUESTION: those 7 px read Lum 41.5 as lit against 145.4 with the paint alone (the base's kept rough page log). Is that my teeth's normals or the lamps?
+READ, NOT CHANGED (B5957): src/world/lights.ts and config/look.json of the run tree at rest (4afd7ee6e). STATED by those two files: on rough no man's lamp casts a shadow (the top
+  spot's shadow is for film alone); the top spot stands 0.9 m over the lamp's rest place at 0.76 m out and aims at 1.03 m high at 0.88 m out, so it shines nearly straight down;
+  the bounce and the fill are sky lights (the bounce's ground is black), so they too fall with the normal's lean upward.
+  STATED by the kept log, light by light on the row: top spot 166.0, bounce 99.1, fill 23.2, all 186.9.
+WHAT IS PRINTED (python3 -B n79.py): the base's rough 695d329a, draw teeth_upper at the laugh's peak (the page's weights), the head's frame, up = +y: its points in bands of height
+  over the biting edge (mm), each band's count, mean colour (COLOR_0 lum) and mean normal's up part (n.y) and front part (n.z). The head's lean on the page is not laid: the
+  head's frame stands in for the room's (said as a limit).
+FORECAST: I do not know. My guess: in the bands at the roots the normal's up part is half or less of the middle band's.
