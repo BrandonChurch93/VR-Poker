@@ -1,0 +1,54 @@
+fold2_trial.print -- a part of the NOT MET file, laid 2:33:52 AM MT Dec 11 by /root/vince_head_second: below this line, word for word, fold2_trial_note2.txt (blob 8c005fd29975e6cb55c77b2aede8a3137ce1d3d3) as it lies on branch scratch/vince_head_second-fold2 at 9543c55f143411012de89157441b5ef0c0898518. The trial is NOT placed: every line of the table stands as it is on the placed pair 85a2bb58 until the lead rules.
+fold2_trial_note2.txt -- THE TRIAL'S READS BESIDE ITS BARS AND FORECASTS. A dated note beside fold2_trial_words.txt; no word of that
+file or of note 1 is changed. 2:32:03 AM MT, Dec 11, /root/vince_head_second. Every number below was read on screen in a command
+before this note was written, from the pushed fold2_make.print.txt, fold2_headtest.log, fold2_headtest.head.log,
+fold2_headtest.faces.log and from GitHub's own answer at 2:31 AM MT. No word here says how anything reads to the eye. Nothing is
+placed, named, offered or laid; no sheet; the lead rules.
+
+THE MAKE (2:26:50 to 2:27:44 AM MT, 53.8 s, peak 265 MB against my forecast of under 700 MB): the form found again as Dec 10's line,
+character for character; both shapes name all 98 points; each shape read out dense is the carried sum's own moves number for number;
+the JSON part's min and max of both accessors are the moves' own least and greatest before and after the write. Written:
+/dev/shm/fold2/vince-head.film.glb, 9,989,532 B, +0 B, spare 10,468 B as it stood; blob 4aa3ba627f3681091b2132a18834e73624c521a9,
+sha256 cc1d3530695b0350ff6a80c26bc6551f751c939b619e5f360a09f400dd265c1b; 721 bytes differ (forecast: at most 784), all in the y of
+a row of one of the 98 points in one of the two shapes; the JSON part equal. By the pin tool's own function: the placed film 68 of
+68 as the pin file has them; the made film 66 of 68, the two that differ mouthStretchLeft and mouthStretchRight (as forecast).
+By the carried sum with the made moves: the page's own peak 0 of 134 over, the highest 0.45 mm (as forecast); the row's face
+(jawOpen 0.50) 0 of 151, the highest 0.47 mm; at the page's own peak line 10's four numbers and the toothpick's sum print as placed.
+
+THE TEST (2:29:34 to 2:30:24 AM MT; the made film over the tip's own files in the game tree; the tree put back, its status the same
+2 lines of mine before and after, its film back at its own blob):
+ the head's test, the standing rows' file: exit 1 in 45 s; 14 failed | 32 passed | 5 expected fail of 51 (forecast: the same count).
+ Against the kept log of the same file on the tip (Dec 10), times left out, the lines that differ are these and no other:
+   the film's SCRATCH P1 print and its mark; the film's pin row print and its mark; the film's row B print; the failure blocks of
+   those two rows and the numbering of the failures. Every print line of the rough head: the same. Every print line of the
+   toothpick's rows, the teeth's row, row A and the seeds' rows on film: the same.
+ (a) P1 on film, the standing row: PASSES; "134 points ...; 0 stand over 0.5 mm over the rim, the highest 0.45 mm" (on the tip:
+     27 stand over, the highest 1.31 mm). Bar 0 of 134: MET. The highest stands 0.05 mm under the 0.5 by the print's two
+     decimals: a margin, not room.
+ (b) line 8 on film, row B's print: 81 points; median 16.5; over 10 degrees at 60; over 20 at 25; greatest 75.0 (on the tip: 81;
+     16.7; 60; 25; 66.4; forecast: 81; 16.5; 60; 25; 75.0). By the rule written before the number (a printed greatest of 75.1 or
+     more is "over 75.0") the trial is NOT closed by this bar. The print reads AT the limit, with no margin; the number past its
+     one decimal: NOT READ. Line 8 stays NOT MET by name, and reads worse than on the tip in its greatest by 8.6 degrees.
+ (c) every other row: (1) no row that passes on the tip fails, but the film's pin row of (d); (2) no print line outside (a), (b),
+     (d) differs: 0 lines. MET by the rule as written. Red rows by name, 14: on film the toothpick's 6 rows (the one beside F2's
+     in its four cells; on the lower lip at jawOpen 0.50; SCRATCH P2; through no tooth along the rise; the inner end hidden from
+     the seat; out between the lips in his closed faces) and the pin row; on rough SCRATCH P1 and the same 6 toothpick rows.
+     The two faces' files with -t Vince: exit 0 in 3 s; 2 files passed; 5 expected fail | 8 skipped of 13; every line of their
+     log but those two count lines stands whole in the kept log of Dec 10 (their 4 MEASURED lines the same).
+     NOT READ, by name: tests/faces.eye-disc-drawn.test.ts (a draw; note 1); tsc; the tests of the table, the shop and the hands;
+     the gate; any draw; any still; any blind sheet; the page.
+ (d) the pin row on film: RED AS FORECAST, a forecast red: it fails at the expect of the shapes the mend does not name (line 1220
+     of the run's file; the tip's file has it at 1146), and prints "shapes that move a point otherwise and are not named:
+     mouthStretchLeft, mouthStretchRight", no third name. On rough the row passes. The pin files as they stand: shape_pins.json
+     96fd21dc and shape_pins.points.json b06c75c6 before (2:21 AM MT) and after (2:31 AM MT): the same; not written.
+ (e) the rough: no rough file was written by the trial; in the trial branch's tree GitHub answers b8de1b3f for both rough files
+     and 4bcaaff2 for both film files in public/assets/men/ and built/ (the tip's own). MET. The trial's film lies only at
+     pipeline/heads/vince/tripo/scratch/fold2/vince-head.film.glb, blob 4aa3ba62.
+
+DISK AND MEMORY, forecast | read: root's low 1,654 MB | 1,657 MB (from 1,666; the film's commit took 9 MB; the tests 0 MB by df);
+/dev/shm's low 3,800 MB | 3,825 MB; memory's low 4,000 MB | 6,500 MB while the head's test ran, 6,703 MB while the faces' two ran.
+
+MY OWN ERRORS in this trial: (1) the words named a test that is a draw (note 1, written before the test script). (2) At 2:31 AM MT
+I pushed the three logs in one command, against my own promise of one push a command; each push's three lines were read.
+(3) My first start of the make refused itself: its guard counted a python3 of the machine's own (pid 2981, asleep, its output
+/tmp/.execution_flusher.log, not mine); nothing ran; the guard was narrowed to processes of mine and the make was started once.
