@@ -6397,3 +6397,30 @@ NOT READ, by name:
 A MISS found in the answering. Donnie's row prints glass.Donnie in flare seed 12 first over 1 mm on tick 37; donnie49 prints tick 36. MEASURED by file (`rg -n hypot` on the tools): the scratch tools measure in three dimensions, the row flat (x and z), as the row's words say. Neither is changed; the small differences in mm between the row and the prints have the same cause.
 
 The kit's re-read after a compaction (AGENTS.md), 2:25 to 2:28 PM MT, by `git show` on the object of main's tip 962190e2 already in the tree; main NOT fetched: kit/PROGRESS.md (4,682 lines), its first 40 lines and its last 25; kit/addenda/ listed, the newest 016, read whole; kit/shared/HOUSE-RULES.md (122 lines) read to its end, lines over 520 characters cut at 520 in the read.
+
+## 144. The push's mark on Donnie's things: words and forecasts before the run (2:29 PM MT)
+
+WORDS AND FORECASTS, PUSHED BEFORE THE FIRST RUN. The default named in Mail 445 (3), "say no and I stop"; no no has come. Read only, once, on 1c6baf8b checked out detached. No file of the tree changes. Not a bar, not a number for any file. No mend.
+
+What it closes: the two NOT READ of section 143.
+
+The tool: /tmp/fg/lv/cfg/donpush.mts, scratch, not in the tree, 104 lines, sha256 287ad0a048d5093639b34ea689b361ff949950ea60ec427758a22bf947dd3256; parsed, not run before this push. `npx tsx /tmp/fg/lv/cfg/donpush.mts`.
+
+What it reads. The 93 starts in which the whiskey bottle lies tipped on the tick before the hold tick on 1c6baf8b (bottle900's print), started as bottle900.mts starts them, from the asking to 3 s after it, as after93 and donnie49. For each of roll.Donnie.0 and glass.Donnie:
+- whether it carries the tipped mark at the asking (for the roll on this tree this is the read left UNKNOWN on my list);
+- the tick it is first tipped;
+- the first tick the push's mark on it is new, if any. BY FILE (src/scenes/table/queries.ts on 1c6baf8b, pushWith, read not changed): the table's push writes data.byX and data.byZ on every thing it pushes in that step. For Donnie's two things the mark counts as new only when it is there after the step and differs from the step before;
+- in the step it is first tipped or the one before: the table's own rows that name it, whether its own record of a hit is new and whom it names, which other things' own records are new and name it;
+- the least flat distance from the table's record of the hand (world.things.handWas, after each step) to the thing's middle (before that step), up to the tick it is first tipped.
+
+THE CONTROL: the first tick the push's mark on the whiskey bottle is new is the tick stand93's line on this tree says, start by start. It holds my reading of the push's mark to a print whose own control was met. It does NOT show that the mark is written on Donnie's things when a hand pushes them: if the mark is new on neither thing in any start, that reading has no control of its own, and I say so.
+
+FORECASTS, each with its ground:
+- U1. The control is met in 93 of 93. Ground: stand93's print is of the same 93 starts on the same tree with the same start; after93's control against it was met in 93 of 93.
+- U2. roll.Donnie.0 tipped at the asking in 0; first tipped by 3 s in 89. Ground: after93 printed tipped at 3 s in 89 of 93; pinch100 printed tipped at the asking in 0 of 100, but on f0aca6de, another tree, so that half's ground is weak.
+- U3. glass.Donnie tipped at the asking in 0; first tipped by 3 s in 49. Ground: donnie49's print on this tree.
+- U4. The push's mark on glass.Donnie is new on no tick up to and on the tick it is first tipped, in 49 of 49. Ground: donnie49 printed the table's row "hit of whiskey_bottle on glass.Donnie" in 49 of 49. Weak in this: nothing of the hand near the glass has been read.
+- U5. The push's mark on roll.Donnie.0 is first new before or on the tick it is first tipped in at most 1 of 89. Ground: after93 printed the bottle's own record first naming the roll in 88 of the 89; the one not named I leave open. Weak in this: nothing of the hand near the roll has been read.
+- U6. The table's row "hit of whiskey_bottle on roll.Donnie.0" stands in the step the roll is first tipped or the one before in at least 80 of 89. Ground: for the glass that row stood in 49 of 49. Weak in this: the table may write the row the other way round, the roll on the bottle; then U6 falls and I say so.
+
+Limits, said before the run. The push's mark says the table's push took the thing in a step; it does not say the push tipped it. A thing the table's push does not take (not free, in the air, in its seat, out of the palm's height) gets no mark however near the hand is. The hand's distance is from the table's record of the hand, not from the push's own circle and not from the hand's balls. To 3 s after the asking. The 93 starts alone, the right hand's quarters and flare.
