@@ -1,0 +1,34 @@
+grade_share_words.txt -- THE WORDS OF THE READ grade_share_read.py, WRITTEN AND PUSHED BEFORE THE TOOL EXISTS AND BEFORE ANY NUMBER OF IT IS READ.
+By /root/vince_head_second, named to the lead in the at-once mail of 8:09 PM MT (Report 286). It follows the text read tip_colour (scratch
+excess/tip_colour.print.txt): the tree the kept lit stills were drawn on writes, in its src/world/lights.ts, the head's own colour as
+mix(colour, colour x (0.38, 0.84, 1.11), sgMask) before the page's light. Known before these words: addendum Y's set lines (the ratio X / a's
+G/R 1.743 to 1.757 over all px of each set, beside 1.749 for the whole grade under the lamp's colour and 0.791 for none). No number BY ROW and no
+number of the band's own px was read before these words. A read by files and kept stills alone: no make, no draw, no build, no test; it writes
+prints alone; it rules nothing, moves no bar, calls no row met; no file of any tree is changed.
+
+TAKES IN: what page_steps_read.py takes in and makes (its own lines, from its imports to the line before its part (b)): the kept lit still of
+  the placed pair at the join's C rest (close or seat, rough or film), each px of the columns' rows taken back to linear X; the unlit drawn
+  colour of the same px made linear, a; each column's own line px; and the rule of that tool's part (b) for the red band over the line on the
+  lit still (a px counts while its q is at or over the column's skin q plus 2.0, upward from the line).
+THE MODEL, said as a model: a px is k x a x lamp x (1 + m (grade - 1)), channel by channel, with the lamp's colour made linear (G/R 0.7913,
+  B/R 0.5395) and grade (0.38, 0.84, 1.11). Then, with r the G/R of X / a: m_g = (r - 0.7913) / (0.62 r - 0.16 x 0.7913); and with s the B/R of
+  X / a: m_b = (s - 0.5395) / (0.62 s + 0.11 x 0.5395). m is not cut to 0..1. The other lights, any shine, the mean of the tier's samples and
+  the lens's blur are NOT in the model; where m_g and m_b part, the model does not hold for that px.
+GIVES OUT, no line cut:
+ (1) BY ROW from each column's own line px (close: -84 to 78; seat: -14 to 13), over the columns: px read, the middle of m_g and of m_b, the
+     count of columns with m_g under 0.5, the middle of the lit still's q, the middle of a's Lum (linear).
+ (2) THE MASK'S FIRST PARTS AS THE EXPORT'S LINES 1458 TO 1460 WRITE THEM, run on a (the px's mean; the page runs them on each sample): with
+     Y = a's Lum, O = smoothstep(0.14, 0.26, Y) x smoothstep(0.03, 0.09, aR - aB); C = smoothstep(0.004, 0.014, Y) x smoothstep(0.04, 0.14,
+     (aR - aB) / max(aR, 0.001)); M = max(O, C). By row: the middle of O and of M. The mouth ellipsoid and the teeth's and inside's marks are
+     NOT in it (I hold no rest place by px); which of the two branches the page takes for Vince is NOT read.
+ (3) THE BAND: by column the band's height h on the lit still by the rule above; its middle, least, greatest. Then two groups of px in set
+     OVER's rows (above the line): IN THE BAND (the h px next over the line) and OVER THE BAND (the rest): px read, the middle of m_g, of m_b,
+     of O, of M, and the share of px with m_g under 0.90.
+WHAT WOULD COUNT (written before any number; no bar of the table, and it moves none), close view, each tier:
+ H1: if the middle of m_g IN THE BAND is under 0.90 and the middle of m_g OVER THE BAND is 0.95 or more: THE BAND'S PX SHOW LESS OF THE PAGE'S
+     SKIN GRADE THAN THE SKIN OVER THEM. If the middle IN THE BAND is 0.95 or more: the band does NOT stand where the grade falls, by this read.
+     Between: said as between; UNKNOWN.
+ H2, only if H1 is so: if the middle of M IN THE BAND stands within 0.10 of the middle of m_g IN THE BAND: the mask's Lum and redness parts,
+     run on my unlit colour, CAN BE WRITTEN as giving that fall; else what gives it (the ellipsoid, the samples' mean, or other): UNKNOWN.
+ At the seat view the rule reads a band of 0.0 px on the lit still (addendum X), so (3) holds no px there and H1 is not read: UNKNOWN.
+ A model that fits is no proof of what the page does. No word is said on how a still reads to the eye. The files are not mine; I mend nothing.
