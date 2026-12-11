@@ -537,3 +537,25 @@ is by words alone; a record that holds it under other words is not
 ruled out (UNKNOWN). His many rough corner trials (r1 to r14, w1 to
 w4, c1 to c7; "not landed") count px and rows at the corner, on
 older rough files; not opened one by one (NOT READ but for four).
+
+## FORECAST: the lip's foot by points on the join's film's raw file (2:51 PM MT)
+
+STATED, from no run, written and committed before the run.
+The reader: second_builder/lip_foot_by_points.py as committed
+(the second builder's, unchanged), with the record's own carried
+hold. The file: the film head file of commit 675c7a583, sha256
+e5d84f06 (NOT FITTED; the join's film db9ba1f1 is STATED to be its
+fit, NOT_MET.md 403), read beside this folder's film ecafd11e.
+The row it stands beside: shapes.test.mjs line 3082 (B4151 (2));
+the row itself is not run on it and nothing is judged MET or red.
+
+- L1. The reader runs on e5d84f06: both corner points stand within
+  0.5 mm of their places (no assert stops it).
+- L2. ecafd11e reads as its record does (peak -81.32, -81.05,
+  -81.31, -81.19, -81.21; hold at x 0, -2.99 under the line).
+- L3. e5d84f06 at the laugh's peak: the foot at face x 0 stands 2
+  to 5 mm higher than -81.31 (y from -79.31 to -76.31).
+- L4. e5d84f06 at the peak: at each of the five x the foot stands
+  more than 0.5 mm from the row's pin.
+- L5. e5d84f06 at the hold, x 0: from -6.0 to -3.5 mm under the
+  corner line (that is, over it), inside the row's 0.9.
