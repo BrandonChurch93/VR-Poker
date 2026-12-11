@@ -1,0 +1,17 @@
+pins_readers.print -- the read of pins_readers_words.txt (pushed before this read), by /root/vince_head_second. Started 2:00:54 AM MT, Dec 11 | root free 1667 MB | the clone at 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7 | git grep -c over the tracked files (binary files counted as git grep counts them). No make, no draw, no test run. No line cut.
+=== tracked files that name shape_pins, with the count of lines in each
+pipeline/heads/vince/tripo/scratch/rr_dec8b/gate5.sh:3
+pipeline/heads/vince/tripo/scratch/rr_dec8b/one_test2.sh:4
+pipeline/heads/vince/tripo/shape_pins.json:1
+pipeline/heads/vince/tripo/shape_pins.points.json:1
+pipeline/heads/vince/tripo/shape_pins.py:4
+pipeline/heads/vince/tripo/shape_pins_points.py:7
+pipeline/heads/vince/tripo/trials/rest_lips_close/gate.trial.result.txt:1
+pipeline/heads/vince/tripo/trials/rest_lips_close/shape_pins.json:1
+pipeline/heads/vince/tripo/trials/rest_lips_close/shape_pins.points.json:1
+pipeline/look/bench/vince_head_tripo/band_sides_nights.0c634518.x.print.txt:1
+pipeline/look/bench/vince_head_tripo/rest_lips_close/gate.c697548f.rlc_placed.b446_three.txt:1
+pipeline/look/bench/vince_head_tripo/toothpick_ride/gate.pair_n.c697548f.result.txt:1
+tests/faces.head.vince.test.ts:15
+=== of them under src/: 0 | under pipeline/mouth/: 0 | under tests/: 1 | under .github/ or package.json: 0 | in all: 13
+ended 2:00:56 AM MT | root free after 1667 MB | clone status lines 0
