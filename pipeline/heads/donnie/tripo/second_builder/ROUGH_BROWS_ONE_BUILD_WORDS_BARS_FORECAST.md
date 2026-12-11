@@ -253,3 +253,33 @@ FORECAST, before the count:
    at 13.3 on the base, my subtraction; I do not expect one place to carry that and leave bar 3 at 448 or under).
 4. No forecast of which places carry his right's px over the line; that is what the count is for.
 If the count names places, a second job counts worded rules from them; each such rule is fitted to its own line and is said so.
+
+## 6:32 AM MT, Dec 11: job 1249 read (240 s; disk 2,711 MB before and after): what each moved place carries; then WORDS AND A FORECAST for job 1250
+MEASURED (rough_brows_each_moved_place_at_0.job_1249.json; 42 rules: standing, the base, 40 places): the base moves 51 rows at
+40 places, 20 at his left, 20 at his right. Forecast line 3 HELD: no rule of one place at 0 meets the line with no bar red.
+The base: line 1,694, 1,300 at 26.3; 6,723, 5,118 at 13.3 (standing 1,750, 1,219; 6,789, 4,771); bar 3 705, 423.
+His right, each place at 0 alone, px against the base at 26.3; 13.3, and bar 3's cells against the base (my subtractions):
+- cost no cell of bar 3: 2217: -29; -133. 2124: -18; -67. 2180: -8; -43. 1971: -4; -18. 2078: -4; -15. 2013: -3; -19.
+  2179: -2; -11. 2164: -1; -7. 2113: 0; -2. 2317: 0; -2. 1910: 0; 0. 2175: +5; +13.
+- cost cells of bar 3: 2075: -24; -122; +18 cells. 2112: the same numbers. 2121: -10; -54; +18. 2022: -23; -88; +49 (bar 3 red).
+  2276: -25; -106; +39 (bar 3 red). 2074: +4; +22; +20. 2122: +11; +41; +30 (bar 3 red). 2120: +24; +101; +26 (bar 3 red).
+NOT FORETOLD, said here: 2075 at 0 and 2112 at 0 print ONE state (43 rows moved; held() made 6 rows smaller in each): a triangle
+would turn, so the tool's held() takes its other corners down with it; 2121 at 0 is held with 4 rows. A place at 0 is then
+more than that place. Each such rule prints how many rows held() made smaller.
+His left (the base meets the line there): no cell of bar 3 and px off: 2198: -32; -110. 2094: -16; -56. 2097: -3; -14.
+1993: -3; -9. 1936: -1; -9. 2251: 0; -7. 1994: 0; -2. 2046: 0; -1.
+
+Job 1250 counts six rules worded from these counts. EACH IS FITTED to its own line and to bar 3, on the reads it was chosen
+on; that is said with every number of them. Base N at 1.0 held to 3.00 mm; the named places at 0; the rest as the base:
+- r1: the ten places of his right that cost no cell and add no px (2217, 2124, 2180, 1971, 2078, 2013, 2179, 2164, 2113, 2317).
+- r2: r1 and 2075. r3: r1 and 2075, 2112, 2121. r4: 2217, 2124, 2180, 1971, 2078, 2013, 2075. r5: 2217, 2124, 2180, 2075.
+- r6: r2 and his left's 2198, 2094, 2097, 1993, 1936, 2251, 1994, 2046.
+FORECAST by sums of the one-place counts (my sums; they hold only if the places add, which is NOT known):
+- r1: his right 1,231 at 26.3; 4,801 at 13.3: over the line by 12 and 30; bar 3 right 423. NOT MET on the line.
+- r2: his right 1,207; 4,679; bar 3 right 441; his left as the base (1,694; 6,723; 705). Meets the line; no bar red.
+- r3: every number as r2 (held() ties the three places).
+- r4: his right 1,210; 4,701; bar 3 right 441. Meets the line; no bar red.
+- r5: his right 1,221; 4,753: over the line at 26.3 by 2. NOT MET on the line.
+- r6: his right as r2; his left 1,639; 6,515; bar 3 left 705.
+Whatever it reads: a rule that meets these is met BY COUNT on bars 1, 2, 3, 4, 6's counted lines and the line alone; bars 5 and
+7 and the px over 8 are not read; no build without the lead's word. The rough's brows stay NOT MET by name.

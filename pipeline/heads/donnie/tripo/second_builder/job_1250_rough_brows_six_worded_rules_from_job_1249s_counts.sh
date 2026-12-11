@@ -1,0 +1,10 @@
+#!/bin/bash
+# job 1250 (second builder; own list): COUNTS IN MEMORY on the standing rough 0ede6f9a of six rules worded from job 1249's counts (base rule N
+# at share 1.0 held to 3.00 mm; named places of his right, and in r6 of his left, at 0). Each is FITTED to its own line and bar 3 and is said so.
+# No head file written; no build; no bar moved; bars 5 and 7 and the px over 8 are not read.
+S=/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder; G=/dev/shm/g/b50; mkdir -p $G; L=$G/job_1250.log
+free=$(df -m / | awk 'NR>1{print $4}'); [ "$free" -ge 2000 ] || { echo "not run: $free MB free on /, under the floor" > $L; exit 3; }
+cd $S; echo "start $(TZ=America/Boise date '+%-I:%M:%S %p') free $free MB rough $(sha256sum /dev/shm/t/w7.rough.glb | cut -c1-8) his $(sha256sum /tmp/tripo/his.inframe.glb | cut -c1-8)" > $L
+python3 -B brow_a_factor_for_each_moved_place_against_bars_2_3_4_6_and_the_line_over_1_mm.py --his /tmp/tripo/his.inframe.glb --in /dev/shm/t/w7.rough.glb --record /dev/shm/rr3/st/o2S.film.open.png.record.json --record /dev/shm/rr3/st/o2S.film.open.13.png.record.json --base N:1.0 --cap 3.0 --rule r1=2217:0,2124:0,2180:0,1971:0,2078:0,2013:0,2179:0,2164:0,2113:0,2317:0 --rule r2=2217:0,2124:0,2180:0,1971:0,2078:0,2013:0,2179:0,2164:0,2113:0,2317:0,2075:0 --rule r3=2217:0,2124:0,2180:0,1971:0,2078:0,2013:0,2179:0,2164:0,2113:0,2317:0,2075:0,2112:0,2121:0 --rule r4=2217:0,2124:0,2180:0,1971:0,2078:0,2013:0,2075:0 --rule r5=2217:0,2124:0,2180:0,2075:0 --rule r6=2217:0,2124:0,2180:0,1971:0,2078:0,2013:0,2179:0,2164:0,2113:0,2317:0,2075:0,2198:0,2094:0,2097:0,1993:0,1936:0,2251:0,1994:0,2046:0 --says "Dec 11, job 1250: counts in memory on the standing rough 0ede6f9a; six rules worded from job 1249's counts, each fitted to its own line and bar 3; no head file written; no build; no bar moved" --out $G/rough_brows_six_worded_rules.json > $G/count.log 2>&1
+echo "exit $? $(TZ=America/Boise date '+%-I:%M:%S %p') free $(df -m / | awk 'NR>1{print $4}') MB" >> $L; grep '^SUMMARY r' $G/count.log | cut -c1-200 >> $L; tail -1 $G/count.log >> $L
+find $S/.. -name __pycache__ -exec rm -rf {} + 2>/dev/null
