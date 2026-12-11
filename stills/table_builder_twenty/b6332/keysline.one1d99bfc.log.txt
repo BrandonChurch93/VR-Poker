@@ -1,0 +1,50 @@
+HEAD e1d99bfce17af9b1cc5db01ca96801a8d2fffc43 changes before the probe was laid: 0
+START 10:52:36 AM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_keysline.test.ts > zz keysline > seed 16: what lies at the keys' place, tick by tick
+ZZL seed 16: night over true on world tick 134459; his point (-75.00, -460.00); keys lying on 133859 ticks read; a place kept from world tick 133855 on 51 ticks read, at (-82.98, -459.51), changed on 0 ticks; the way begun on 133906; the keys end at (-82.98, -459.51), under side 0.00 mm over the felt
+ZZL seed 16: ticks with a thing under 8 mm of the keys' outline at the place: WHILE KEPT standing 0, thin 0, going 0; ALL TICKS READ (the usual place when none is kept) standing 112, thin 0, going 636
+ZZK seed 16: going card: 51 things, 1560 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 16: going stack: 5 things, 69 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 16: standing card: 46 things, 298 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 16: going roll: 1 things, 13 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZT seed 16: standing card.43 (card): 15 ticks, 6141 to 117405, least 0.00 mm, while kept 0
+ZZT seed 16: standing card.9 (card): 12 ticks, 16509 to 47233, least 0.00 mm, while kept 0
+ZZT seed 16: standing card.3 (card): 12 ticks, 19974 to 91753, least 0.00 mm, while kept 0
+ZZT seed 16: standing card.19 (card): 12 ticks, 25792 to 129787, least 0.00 mm, while kept 0
+ZZT seed 16: standing card.0 (card): 12 ticks, 77529 to 118624, least 0.00 mm, while kept 0
+ZZT seed 16: standing card.36 (card): 11 ticks, 23441 to 104800, least 0.00 mm, while kept 0
+ZZT seed 16: standing card.46 (card): 11 ticks, 70781 to 133615, least 2.02 mm, while kept 0
+ZZT seed 16: standing card.44 (card): 10 ticks, 23441 to 74924, least 0.00 mm, while kept 0
+ZZL seed 16 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysline.test.ts > zz keysline > seed 21: what lies at the keys' place, tick by tick
+ZZL seed 21: night over true on world tick 41961; his point (-75.00, -460.00); keys lying on 40993 ticks read; a place kept from world tick 41010 on 30 ticks read, at (-82.98, -459.51), changed on 0 ticks; the way begun on 41040; the keys end at (-82.98, -459.51), under side 0.00 mm over the felt
+ZZL seed 21: ticks with a thing under 8 mm of the keys' outline at the place: WHILE KEPT standing 0, thin 0, going 0; ALL TICKS READ (the usual place when none is kept) standing 29, thin 0, going 301
+ZZK seed 21: going stack: 30 things, 1165 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 21: going card: 19 things, 393 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 21: going roll: 2 things, 34 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZK seed 21: standing card: 18 things, 81 thing-ticks, least 0.00 mm, while kept 0 thing-ticks
+ZZT seed 21: standing card.49 (card): 12 ticks, 12241 to 28444, least 0.00 mm, while kept 0
+ZZT seed 21: standing card.31 (card): 8 ticks, 6949 to 40261, least 0.00 mm, while kept 0
+ZZT seed 21: standing card.39 (card): 7 ticks, 6949 to 21077, least 0.00 mm, while kept 0
+ZZT seed 21: standing card.25 (card): 6 ticks, 6949 to 26085, least 2.02 mm, while kept 0
+ZZT seed 21: standing card.13 (card): 6 ticks, 12241 to 16998, least 2.02 mm, while kept 0
+ZZT seed 21: standing card.46 (card): 6 ticks, 12241 to 16998, least 0.00 mm, while kept 0
+ZZT seed 21: standing card.42 (card): 5 ticks, 33521 to 36161, least 0.00 mm, while kept 0
+ZZT seed 21: standing card.28 (card): 5 ticks, 38917 to 40261, least 0.00 mm, while kept 0
+ZZL seed 21 done. Headset: UNKNOWN.
+
+ ✓ |unit| tests/zz_keysline.test.ts (2 tests) 77285ms
+     ✓ seed 16: what lies at the keys' place, tick by tick  62427ms
+     ✓ seed 21: what lies at the keys' place, tick by tick  14856ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  17:52:37
+   Duration  79.51s (transform 1.63s, setup 0ms, import 2.07s, tests 77.29s, environment 0ms)
+
+EXIT 0 END 10:53:56 AM disk 2199 MB
+after: status 0

@@ -1,0 +1,72 @@
+// zz_keysdrawn: a reading probe of table_builder_twenty's, not a test of the repo (the lead's B6332 (3)). Nights
+// night.first of ZZ_SEEDS (mode capture, the player played by the game, the list read) stepped whole, the built man's
+// own giver registered at rough as tests/table.twonights registers it. On every tick: where the table draws the keys
+// (drawnOnMove) against where the world has them. Prints only. No src line changed.
+import { beforeAll, describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { Thing } from "../src/core/world";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { seatSal, type BuiltSal } from "../src/scenes/sal/built/man";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import { forgetNoSteps, forgetSteps } from "../src/scenes/table/handsteps";
+import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
+import { readTheList } from "../src/sound/testing/listread";
+
+const SEEDS = (process.env.ZZ_SEEDS ?? "14").split(",").map(Number);
+const SHOW = new Set((process.env.ZZ_SHOW ?? "14").split(",").map(Number));
+const mm = (x: number) => (x * 1000).toFixed(1);
+
+describe("zz keysdrawn", () => {
+  let man: BuiltSal;
+  beforeAll(async () => {
+    await readTheList();
+    man = await joinFromDisk("rough");
+    seatSal(man, config);
+  }, 120000);
+  for (const seed of SEEDS) {
+    it(`seed ${seed}`, () => {
+      forgetSteps();
+      forgetNoSteps();
+      const off = registerSalHandSteps(man, config);
+      try {
+        const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+        const world = n.engine.world;
+        let apartTicks = 0, drawnTicks = 0, most = 0, mostTick = -1, mostPart = "", first = -1, last = -1, stampFirst = -1, wayBegun = -1, wayRest = -1, was = false, kept = -1;
+        const parts: Record<string, [number, number, number]> = {};
+        const stepsSeen = new Set<string>();
+        const lines: string[] = [];
+        for (let i = 0; i < 400_000 && !world.game.over; i++) {
+          n.engine.step(1);
+          const keys = world.things.list.find((t) => t && t.kind === "keys") as Thing | undefined;
+          if (!keys) continue;
+          if (kept < 0 && typeof keys.data.takeX === "number") kept = world.tick;
+          const stamped = typeof keys.data.mvSeat === "string";
+          const onWay = keys.data.path === true;
+          if (stamped && stampFirst < 0) stampFirst = world.tick;
+          if (stamped && onWay && wayBegun < 0) wayBegun = world.tick;
+          if (stamped && was && !onWay && wayRest < 0) wayRest = world.tick;
+          was = stamped && onWay;
+          const d = drawnOnMove(world, keys, world.tick);
+          if (!d) continue;
+          drawnTicks++;
+          const flat = Math.sqrt((d.p[0] - keys.p[0]) ** 2 + (d.p[2] - keys.p[2]) ** 2);
+          const up = d.p[1] - keys.p[1];
+          const on = stepsOnMove(world.things.list, keys);
+          if (on) stepsSeen.add(`first ${on.move.first}, action since ${on.move.actionSince}, cut at ${String(on.move.cutAt)}, touch ${on.steps.touch}, let go ${on.steps.letGo}, alone ${String(on.alone === true)}, by ${String(keys.data.mvSeat)} kind ${String(keys.data.mvKind)}`);
+          const pr = (parts[d.part] ??= [world.tick, world.tick, 0]);
+          pr[1] = world.tick; pr[2]++;
+          if (flat > 0.00005 || Math.abs(up) > 0.00005) { apartTicks++; if (first < 0) first = world.tick; last = world.tick; }
+          if (flat > most) { most = flat; mostTick = world.tick; mostPart = d.part; }
+          if (SHOW.has(seed)) lines.push(`${world.tick} ${d.part} world (${mm(keys.p[0])}, ${mm(keys.p[2])}) drawn (${mm(d.p[0])}, ${mm(d.p[2])}) flat ${mm(flat)} up ${mm(up)}`);
+        }
+        console.log(`ZZD seed ${seed}: night over ${String(world.game.over)} on tick ${world.tick}; a place kept from ${kept}; the keys stamped from ${stampFirst}, their stamped way begun ${wayBegun}, at rest ${wayRest}; ticks with a drawn place of the table's ${drawnTicks}, of them apart from the world's ${apartTicks} (first ${first}, last ${last}); the most apart ${mm(most)} mm flat on tick ${mostTick}, part ${mostPart || "none"}`);
+        for (const [k, v] of Object.entries(parts)) console.log(`ZZP seed ${seed}: part ${k}: ticks ${v[0]} to ${v[1]}, ${v[2]} ticks`);
+        for (const s of stepsSeen) console.log(`ZZS seed ${seed}: steps: ${s}`);
+        for (const l of lines) console.log(`ZZT seed ${seed}: ${l}`);
+        console.log(`ZZD seed ${seed} done. Headset: UNKNOWN.`);
+        expect(world.tick).toBeGreaterThan(0);
+      } finally { off(); }
+    }, 120000);
+  }
+});

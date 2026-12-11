@@ -1,0 +1,209 @@
+HEAD e6404835724c1bbcf7d33484a4afe7405f978216 changes before the probe was laid: 0
+SEEDS 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24
+START 10:39:48 AM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 1
+ZZD seed 1: night over true on tick 101286; a place kept from -1; the keys stamped from -1, their stamped way begun -1, at rest -1; ticks with a drawn place of the table's 0, of them apart from the world's 0 (first -1, last -1); the most apart 0.0 mm flat on tick -1, part none
+ZZD seed 1 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 2
+ZZD seed 2: night over true on tick 71492; a place kept from -1; the keys stamped from -1, their stamped way begun -1, at rest -1; ticks with a drawn place of the table's 0, of them apart from the world's 0 (first -1, last -1); the most apart 0.0 mm flat on tick -1, part none
+ZZD seed 2 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 3
+ZZD seed 3: night over true on tick 101814; a place kept from 101162; the keys stamped from 101192, their stamped way begun 101192, at rest 101230; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 101193, last 101229); the most apart 92.1 mm flat on tick 101201, part rides
+ZZP seed 3: part stands: ticks 101192 to 101192, 1 ticks
+ZZP seed 3: part rides: ticks 101193 to 101222, 30 ticks
+ZZP seed 3: part landed: ticks 101223 to 101229, 7 ticks
+ZZS seed 3: steps: first 101191, action since 101164, cut at null, touch 101193, let go 101222, alone false, by Sal kind keys
+ZZD seed 3 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 4
+ZZD seed 4: night over true on tick 133336; a place kept from -1; the keys stamped from -1, their stamped way begun -1, at rest -1; ticks with a drawn place of the table's 0, of them apart from the world's 0 (first -1, last -1); the most apart 0.0 mm flat on tick -1, part none
+ZZD seed 4 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 5
+ZZD seed 5: night over true on tick 97596; a place kept from -1; the keys stamped from -1, their stamped way begun -1, at rest -1; ticks with a drawn place of the table's 0, of them apart from the world's 0 (first -1, last -1); the most apart 0.0 mm flat on tick -1, part none
+ZZD seed 5 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 6
+ZZD seed 6: night over true on tick 101464; a place kept from -1; the keys stamped from -1, their stamped way begun -1, at rest -1; ticks with a drawn place of the table's 0, of them apart from the world's 0 (first -1, last -1); the most apart 0.0 mm flat on tick -1, part none
+ZZD seed 6 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 7
+ZZD seed 7: night over true on tick 73166; a place kept from 72516; the keys stamped from 72544, their stamped way begun 72544, at rest 72582; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 72545, last 72581); the most apart 92.1 mm flat on tick 72553, part rides
+ZZP seed 7: part stands: ticks 72544 to 72544, 1 ticks
+ZZP seed 7: part rides: ticks 72545 to 72574, 30 ticks
+ZZP seed 7: part landed: ticks 72575 to 72581, 7 ticks
+ZZS seed 7: steps: first 72543, action since 72516, cut at null, touch 72545, let go 72574, alone false, by Sal kind keys
+ZZD seed 7 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 8
+ZZD seed 8: night over true on tick 109913; a place kept from -1; the keys stamped from -1, their stamped way begun -1, at rest -1; ticks with a drawn place of the table's 0, of them apart from the world's 0 (first -1, last -1); the most apart 0.0 mm flat on tick -1, part none
+ZZD seed 8 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 9
+ZZD seed 9: night over true on tick 143852; a place kept from -1; the keys stamped from -1, their stamped way begun -1, at rest -1; ticks with a drawn place of the table's 0, of them apart from the world's 0 (first -1, last -1); the most apart 0.0 mm flat on tick -1, part none
+ZZD seed 9 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 10
+ZZD seed 10: night over true on tick 100208; a place kept from -1; the keys stamped from -1, their stamped way begun -1, at rest -1; ticks with a drawn place of the table's 0, of them apart from the world's 0 (first -1, last -1); the most apart 0.0 mm flat on tick -1, part none
+ZZD seed 10 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 11
+ZZD seed 11: night over true on tick 40468; a place kept from 39782; the keys stamped from 39834, their stamped way begun 39834, at rest 39872; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 39835, last 39871); the most apart 287.9 mm flat on tick 39852, part stands
+ZZP seed 11: part stands: ticks 39834 to 39852, 19 ticks
+ZZP seed 11: part goes: ticks 39853 to 39867, 15 ticks
+ZZP seed 11: part landed: ticks 39868 to 39871, 4 ticks
+ZZS seed 11: steps: first 39833, action since 39824, cut at null, touch 39853, let go 39882, alone false, by Sal kind keys
+ZZS seed 11: steps: first 39833, action since 39824, cut at 39852, touch 39853, let go 39882, alone false, by Sal kind keys
+ZZD seed 11 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 12
+ZZD seed 12: night over true on tick 65579; a place kept from 64887; the keys stamped from 64916, their stamped way begun 64916, at rest 64954; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 64917, last 64953); the most apart 92.1 mm flat on tick 64925, part rides
+ZZP seed 12: part stands: ticks 64916 to 64916, 1 ticks
+ZZP seed 12: part rides: ticks 64917 to 64946, 30 ticks
+ZZP seed 12: part landed: ticks 64947 to 64953, 7 ticks
+ZZS seed 12: steps: first 64915, action since 64888, cut at null, touch 64917, let go 64946, alone false, by Sal kind keys
+ZZD seed 12 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 13
+ZZD seed 13: night over true on tick 53788; a place kept from 52750; the keys stamped from 52780, their stamped way begun 52780, at rest 52818; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 52781, last 52817); the most apart 92.1 mm flat on tick 52789, part rides
+ZZP seed 13: part stands: ticks 52780 to 52780, 1 ticks
+ZZP seed 13: part rides: ticks 52781 to 52810, 30 ticks
+ZZP seed 13: part landed: ticks 52811 to 52817, 7 ticks
+ZZS seed 13: steps: first 52779, action since 52752, cut at null, touch 52781, let go 52810, alone false, by Sal kind keys
+ZZD seed 13 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 14
+ZZD seed 14: night over true on tick 30116; a place kept from 29431; the keys stamped from 29482, their stamped way begun 29482, at rest 29520; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 29483, last 29519); the most apart 287.9 mm flat on tick 29500, part stands
+ZZP seed 14: part stands: ticks 29482 to 29500, 19 ticks
+ZZP seed 14: part goes: ticks 29501 to 29515, 15 ticks
+ZZP seed 14: part landed: ticks 29516 to 29519, 4 ticks
+ZZS seed 14: steps: first 29481, action since 29472, cut at null, touch 29501, let go 29530, alone false, by Sal kind keys
+ZZS seed 14: steps: first 29481, action since 29472, cut at 29500, touch 29501, let go 29530, alone false, by Sal kind keys
+ZZT seed 14: 29482 stands world (0.0, -70.0) drawn (0.0, -70.0) flat 0.0 up 0.0
+ZZT seed 14: 29483 stands world (-4.3, -90.2) drawn (0.0, -70.0) flat 20.7 up 0.0
+ZZT seed 14: 29484 stands world (-8.5, -109.9) drawn (0.0, -70.0) flat 40.8 up 0.0
+ZZT seed 14: 29485 stands world (-12.6, -129.1) drawn (0.0, -70.0) flat 60.4 up 0.0
+ZZT seed 14: 29486 stands world (-16.6, -147.7) drawn (0.0, -70.0) flat 79.4 up 0.0
+ZZT seed 14: 29487 stands world (-20.4, -165.8) drawn (0.0, -70.0) flat 97.9 up 0.0
+ZZT seed 14: 29488 stands world (-24.1, -183.3) drawn (0.0, -70.0) flat 115.8 up 0.0
+ZZT seed 14: 29489 stands world (-27.8, -200.3) drawn (0.0, -70.0) flat 133.2 up 0.0
+ZZT seed 14: 29490 stands world (-31.3, -216.7) drawn (0.0, -70.0) flat 150.0 up 0.0
+ZZT seed 14: 29491 stands world (-34.7, -232.7) drawn (0.0, -70.0) flat 166.3 up 0.0
+ZZT seed 14: 29492 stands world (-37.9, -248.0) drawn (0.0, -70.0) flat 182.0 up 0.0
+ZZT seed 14: 29493 stands world (-41.1, -262.9) drawn (0.0, -70.0) flat 197.2 up 0.0
+ZZT seed 14: 29494 stands world (-44.1, -277.2) drawn (0.0, -70.0) flat 211.8 up 0.0
+ZZT seed 14: 29495 stands world (-47.1, -290.9) drawn (0.0, -70.0) flat 225.9 up 0.0
+ZZT seed 14: 29496 stands world (-49.9, -304.1) drawn (0.0, -70.0) flat 239.4 up 0.0
+ZZT seed 14: 29497 stands world (-52.6, -316.8) drawn (0.0, -70.0) flat 252.4 up 0.0
+ZZT seed 14: 29498 stands world (-55.2, -329.0) drawn (0.0, -70.0) flat 264.8 up 0.0
+ZZT seed 14: 29499 stands world (-57.6, -340.6) drawn (0.0, -70.0) flat 276.6 up 0.0
+ZZT seed 14: 29500 stands world (-60.0, -351.6) drawn (0.0, -70.0) flat 287.9 up 0.0
+ZZT seed 14: 29501 goes world (-62.2, -362.1) drawn (-10.0, -117.2) flat 250.5 up 0.0
+ZZT seed 14: 29502 goes world (-64.4, -372.1) drawn (-19.4, -161.3) flat 215.6 up 0.0
+ZZT seed 14: 29503 goes world (-66.4, -381.6) drawn (-28.2, -202.4) flat 183.2 up 0.0
+ZZT seed 14: 29504 goes world (-68.3, -390.5) drawn (-36.3, -240.4) flat 153.4 up 0.0
+ZZT seed 14: 29505 goes world (-70.1, -398.8) drawn (-43.8, -275.4) flat 126.2 up 0.0
+ZZT seed 14: 29506 goes world (-71.7, -406.6) drawn (-50.6, -307.4) flat 101.5 up 0.0
+ZZT seed 14: 29507 goes world (-73.3, -413.9) drawn (-56.7, -336.3) flat 79.4 up 0.0
+ZZT seed 14: 29508 goes world (-74.7, -420.7) drawn (-62.2, -362.1) flat 59.8 up 0.0
+ZZT seed 14: 29509 goes world (-76.0, -426.9) drawn (-67.1, -385.0) flat 42.9 up 0.0
+ZZT seed 14: 29510 goes world (-77.2, -432.5) drawn (-71.3, -404.7) flat 28.4 up 0.0
+ZZT seed 14: 29511 goes world (-78.3, -437.7) drawn (-74.9, -421.5) flat 16.6 up 0.0
+ZZT seed 14: 29512 goes world (-79.3, -442.2) drawn (-77.8, -435.2) flat 7.2 up 0.0
+ZZT seed 14: 29513 goes world (-80.2, -446.3) drawn (-80.1, -445.8) flat 0.5 up 0.0
+ZZT seed 14: 29514 goes world (-80.9, -449.8) drawn (-81.7, -453.4) flat 3.7 up 0.0
+ZZT seed 14: 29515 goes world (-81.5, -452.8) drawn (-82.7, -458.0) flat 5.3 up 0.0
+ZZT seed 14: 29516 landed world (-82.1, -455.2) drawn (-83.0, -459.5) flat 4.4 up 0.0
+ZZT seed 14: 29517 landed world (-82.5, -457.1) drawn (-83.0, -459.5) flat 2.5 up 0.0
+ZZT seed 14: 29518 landed world (-82.8, -458.4) drawn (-83.0, -459.5) flat 1.1 up 0.0
+ZZT seed 14: 29519 landed world (-82.9, -459.2) drawn (-83.0, -459.5) flat 0.3 up 0.0
+ZZD seed 14 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 15
+ZZD seed 15: night over true on tick 117186; a place kept from -1; the keys stamped from -1, their stamped way begun -1, at rest -1; ticks with a drawn place of the table's 0, of them apart from the world's 0 (first -1, last -1); the most apart 0.0 mm flat on tick -1, part none
+ZZD seed 15 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 16
+ZZD seed 16: night over true on tick 134459; a place kept from 133855; the keys stamped from 133906, their stamped way begun 133906, at rest 133944; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 133907, last 133943); the most apart 287.9 mm flat on tick 133924, part stands
+ZZP seed 16: part stands: ticks 133906 to 133924, 19 ticks
+ZZP seed 16: part goes: ticks 133925 to 133939, 15 ticks
+ZZP seed 16: part landed: ticks 133940 to 133943, 4 ticks
+ZZS seed 16: steps: first 133905, action since 133896, cut at null, touch 133925, let go 133954, alone false, by Sal kind keys
+ZZS seed 16: steps: first 133905, action since 133896, cut at 133924, touch 133925, let go 133954, alone false, by Sal kind keys
+ZZD seed 16 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 17
+ZZD seed 17: night over true on tick 138902; a place kept from -1; the keys stamped from -1, their stamped way begun -1, at rest -1; ticks with a drawn place of the table's 0, of them apart from the world's 0 (first -1, last -1); the most apart 0.0 mm flat on tick -1, part none
+ZZD seed 17 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 18
+ZZD seed 18: night over true on tick 129419; a place kept from -1; the keys stamped from -1, their stamped way begun -1, at rest -1; ticks with a drawn place of the table's 0, of them apart from the world's 0 (first -1, last -1); the most apart 0.0 mm flat on tick -1, part none
+ZZD seed 18 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 19
+ZZD seed 19: night over true on tick 127947; a place kept from -1; the keys stamped from -1, their stamped way begun -1, at rest -1; ticks with a drawn place of the table's 0, of them apart from the world's 0 (first -1, last -1); the most apart 0.0 mm flat on tick -1, part none
+ZZD seed 19 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 20
+ZZD seed 20: night over true on tick 133345; a place kept from -1; the keys stamped from -1, their stamped way begun -1, at rest -1; ticks with a drawn place of the table's 0, of them apart from the world's 0 (first -1, last -1); the most apart 0.0 mm flat on tick -1, part none
+ZZD seed 20 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 21
+ZZD seed 21: night over true on tick 41961; a place kept from 41010; the keys stamped from 41040, their stamped way begun 41040, at rest 41078; ticks with a drawn place of the table's 38, of them apart from the world's 37 (first 41041, last 41077); the most apart 92.1 mm flat on tick 41049, part rides
+ZZP seed 21: part stands: ticks 41040 to 41040, 1 ticks
+ZZP seed 21: part rides: ticks 41041 to 41070, 30 ticks
+ZZP seed 21: part landed: ticks 41071 to 41077, 7 ticks
+ZZS seed 21: steps: first 41039, action since 41012, cut at null, touch 41041, let go 41070, alone false, by Sal kind keys
+ZZD seed 21 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 22
+ZZD seed 22: night over true on tick 91767; a place kept from -1; the keys stamped from -1, their stamped way begun -1, at rest -1; ticks with a drawn place of the table's 0, of them apart from the world's 0 (first -1, last -1); the most apart 0.0 mm flat on tick -1, part none
+ZZD seed 22 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 23
+ZZD seed 23: night over true on tick 90206; a place kept from -1; the keys stamped from -1, their stamped way begun -1, at rest -1; ticks with a drawn place of the table's 0, of them apart from the world's 0 (first -1, last -1); the most apart 0.0 mm flat on tick -1, part none
+ZZD seed 23 done. Headset: UNKNOWN.
+
+stdout | tests/zz_keysdrawn.test.ts > zz keysdrawn > seed 24
+ZZD seed 24: night over true on tick 120653; a place kept from -1; the keys stamped from -1, their stamped way begun -1, at rest -1; ticks with a drawn place of the table's 0, of them apart from the world's 0 (first -1, last -1); the most apart 0.0 mm flat on tick -1, part none
+ZZD seed 24 done. Headset: UNKNOWN.
+
+ ✓ |unit| tests/zz_keysdrawn.test.ts (24 tests) 524080ms
+     ✓ seed 1  23618ms
+     ✓ seed 2  14317ms
+     ✓ seed 3  21565ms
+     ✓ seed 4  33030ms
+     ✓ seed 5  20464ms
+     ✓ seed 6  21414ms
+     ✓ seed 7  15349ms
+     ✓ seed 8  23475ms
+     ✓ seed 9  34130ms
+     ✓ seed 10  22545ms
+     ✓ seed 11  7925ms
+     ✓ seed 12  13815ms
+     ✓ seed 13  11058ms
+     ✓ seed 14  5760ms
+     ✓ seed 15  26054ms
+     ✓ seed 16  30755ms
+     ✓ seed 17  36097ms
+     ✓ seed 18  30947ms
+     ✓ seed 19  26765ms
+     ✓ seed 20  30515ms
+     ✓ seed 21  8107ms
+     ✓ seed 22  19979ms
+     ✓ seed 23  18710ms
+     ✓ seed 24  27266ms
+
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+   Start at  17:39:49
+   Duration  526.89s (transform 2.07s, setup 0ms, import 2.64s, tests 524.08s, environment 0ms)
+
+EXIT 0 END 10:48:36 AM disk 2199 MB
+Headset: UNKNOWN
+after: status 0

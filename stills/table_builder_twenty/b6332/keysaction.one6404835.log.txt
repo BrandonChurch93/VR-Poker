@@ -1,0 +1,82 @@
+HEAD e6404835724c1bbcf7d33484a4afe7405f978216 changes before the probe was laid: 0
+SEEDS 14,3,7,11,12,13,16,21
+START 10:50:39 AM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_keysaction.test.ts > zz keysaction > seed 14
+ZZA seed 14: tick 29431 (kept + 0): action "idle" variant 0, since 29404, until 29420 (16 ticks), busy until null, engine until undefined; marks none
+ZZA seed 14: tick 29432 (kept + 1): action "pull in the pot" variant 2, since 29432, until 29472 (40 ticks), busy until 29472, engine until undefined; marks grab 29442, release 29456
+ZZA seed 14: tick 29472 (kept + 41): action "take the keys" variant 0, since 29472, until 29500 (28 ticks), busy until null, engine until undefined; marks grab 29483, release 29494
+ZZA seed 14: tick 29482 (kept + 51): THE KEYS' WAY BEGUN; stamp: since 29472, known 29481, action take the keys, first 29481; his action now "take the keys" since 29472 until 29500
+ZZA seed 14: tick 29500 (kept + 69): action "idle" variant 0, since 29500, until 29516 (16 ticks), busy until null, engine until undefined; marks none
+ZZA seed 14 done: kept from 29431, way begun 29482, read to tick 29572. Headset: UNKNOWN.
+
+stdout | tests/zz_keysaction.test.ts > zz keysaction > seed 3
+ZZA seed 3: tick 101162 (kept + 0): action "idle" variant 0, since 101044, until 101060 (16 ticks), busy until null, engine until undefined; marks none
+ZZA seed 3: tick 101164 (kept + 2): action "take the keys" variant 0, since 101164, until 101236 (72 ticks), busy until null, engine until undefined; marks grab 101193, release 101222
+ZZA seed 3: tick 101192 (kept + 30): THE KEYS' WAY BEGUN; stamp: since 101164, known 101191, action take the keys, first 101191; his action now "take the keys" since 101164 until 101236
+ZZA seed 3: tick 101236 (kept + 74): action "idle" variant 0, since 101236, until 101252 (16 ticks), busy until null, engine until undefined; marks none
+ZZA seed 3 done: kept from 101162, way begun 101192, read to tick 101282. Headset: UNKNOWN.
+
+stdout | tests/zz_keysaction.test.ts > zz keysaction > seed 7
+ZZA seed 7: tick 72516 (kept + 0): action "take the keys" variant 0, since 72516, until 72588 (72 ticks), busy until null, engine until undefined; marks grab 72545, release 72574
+ZZA seed 7: tick 72544 (kept + 28): THE KEYS' WAY BEGUN; stamp: since 72516, known 72543, action take the keys, first 72543; his action now "take the keys" since 72516 until 72588
+ZZA seed 7: tick 72588 (kept + 72): action "idle" variant 0, since 72588, until 72604 (16 ticks), busy until null, engine until undefined; marks none
+ZZA seed 7 done: kept from 72516, way begun 72544, read to tick 72634. Headset: UNKNOWN.
+
+stdout | tests/zz_keysaction.test.ts > zz keysaction > seed 11
+ZZA seed 11: tick 39782 (kept + 0): action "idle" variant 0, since 39752, until 39768 (16 ticks), busy until null, engine until undefined; marks none
+ZZA seed 11: tick 39784 (kept + 2): action "pull in the pot" variant 2, since 39784, until 39824 (40 ticks), busy until 39824, engine until undefined; marks grab 39794, release 39808
+ZZA seed 11: tick 39824 (kept + 42): action "take the keys" variant 0, since 39824, until 39852 (28 ticks), busy until null, engine until undefined; marks grab 39835, release 39846
+ZZA seed 11: tick 39834 (kept + 52): THE KEYS' WAY BEGUN; stamp: since 39824, known 39833, action take the keys, first 39833; his action now "take the keys" since 39824 until 39852
+ZZA seed 11: tick 39852 (kept + 70): action "idle" variant 0, since 39852, until 39868 (16 ticks), busy until null, engine until undefined; marks none
+ZZA seed 11 done: kept from 39782, way begun 39834, read to tick 39924. Headset: UNKNOWN.
+
+stdout | tests/zz_keysaction.test.ts > zz keysaction > seed 12
+ZZA seed 12: tick 64887 (kept + 0): action "idle" variant 0, since 64780, until 64796 (16 ticks), busy until null, engine until undefined; marks none
+ZZA seed 12: tick 64888 (kept + 1): action "take the keys" variant 0, since 64888, until 64960 (72 ticks), busy until null, engine until undefined; marks grab 64917, release 64946
+ZZA seed 12: tick 64916 (kept + 29): THE KEYS' WAY BEGUN; stamp: since 64888, known 64915, action take the keys, first 64915; his action now "take the keys" since 64888 until 64960
+ZZA seed 12: tick 64960 (kept + 73): action "idle" variant 0, since 64960, until 64976 (16 ticks), busy until null, engine until undefined; marks none
+ZZA seed 12 done: kept from 64887, way begun 64916, read to tick 65006. Headset: UNKNOWN.
+
+stdout | tests/zz_keysaction.test.ts > zz keysaction > seed 13
+ZZA seed 13: tick 52750 (kept + 0): action "idle" variant 0, since 52380, until 52396 (16 ticks), busy until null, engine until undefined; marks none
+ZZA seed 13: tick 52752 (kept + 2): action "take the keys" variant 0, since 52752, until 52824 (72 ticks), busy until null, engine until undefined; marks grab 52781, release 52810
+ZZA seed 13: tick 52780 (kept + 30): THE KEYS' WAY BEGUN; stamp: since 52752, known 52779, action take the keys, first 52779; his action now "take the keys" since 52752 until 52824
+ZZA seed 13: tick 52824 (kept + 74): action "idle" variant 0, since 52824, until 52840 (16 ticks), busy until null, engine until undefined; marks none
+ZZA seed 13 done: kept from 52750, way begun 52780, read to tick 52870. Headset: UNKNOWN.
+
+stdout | tests/zz_keysaction.test.ts > zz keysaction > seed 16
+ZZA seed 16: tick 133855 (kept + 0): action "idle" variant 0, since 133840, until 133856 (16 ticks), busy until null, engine until undefined; marks none
+ZZA seed 16: tick 133856 (kept + 1): action "pull in the pot" variant 1, since 133856, until 133896 (40 ticks), busy until 133896, engine until undefined; marks grab 133864, release 133873, grab 133881, release 133890
+ZZA seed 16: tick 133896 (kept + 41): action "take the keys" variant 0, since 133896, until 133924 (28 ticks), busy until null, engine until undefined; marks grab 133907, release 133918
+ZZA seed 16: tick 133906 (kept + 51): THE KEYS' WAY BEGUN; stamp: since 133896, known 133905, action take the keys, first 133905; his action now "take the keys" since 133896 until 133924
+ZZA seed 16: tick 133924 (kept + 69): action "idle" variant 0, since 133924, until 133940 (16 ticks), busy until null, engine until undefined; marks none
+ZZA seed 16 done: kept from 133855, way begun 133906, read to tick 133996. Headset: UNKNOWN.
+
+stdout | tests/zz_keysaction.test.ts > zz keysaction > seed 21
+ZZA seed 21: tick 41010 (kept + 0): action "idle" variant 0, since 40488, until 40504 (16 ticks), busy until null, engine until undefined; marks none
+ZZA seed 21: tick 41012 (kept + 2): action "take the keys" variant 0, since 41012, until 41084 (72 ticks), busy until null, engine until undefined; marks grab 41041, release 41070
+ZZA seed 21: tick 41040 (kept + 30): THE KEYS' WAY BEGUN; stamp: since 41012, known 41039, action take the keys, first 41039; his action now "take the keys" since 41012 until 41084
+ZZA seed 21: tick 41084 (kept + 74): action "idle" variant 0, since 41084, until 41100 (16 ticks), busy until null, engine until undefined; marks none
+ZZA seed 21 done: kept from 41010, way begun 41040, read to tick 41130. Headset: UNKNOWN.
+
+ ✓ |unit| tests/zz_keysaction.test.ts (8 tests) 113089ms
+     ✓ seed 14  7126ms
+     ✓ seed 3  22513ms
+     ✓ seed 7  14885ms
+     ✓ seed 11  7394ms
+     ✓ seed 12  13254ms
+     ✓ seed 13  10699ms
+     ✓ seed 16  29668ms
+     ✓ seed 21  7548ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  17:50:40
+   Duration  115.35s (transform 1.61s, setup 0ms, import 2.08s, tests 113.09s, environment 0ms)
+
+EXIT 0 END 10:52:35 AM disk 2199 MB
+Headset: UNKNOWN
+after: status 0

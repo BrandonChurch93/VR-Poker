@@ -1,0 +1,44 @@
+// zz_keysaction: a reading probe of table_builder_twenty's, not a test of the repo (the lead's B6332 (3)). Nights
+// night.first of ZZ_SEEDS (mode capture, the player played by the game, the list read), stepped to 90 ticks after
+// the keys' stamped way has begun. From the tick the keys' place is kept: every change of the dealer's action
+// (name, since, until, busy until) and the marks his state gives. Prints only. No src line changed, no giver.
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { ManState, Thing } from "../src/core/world";
+import type { ManName } from "../src/game/events";
+import { marksOf } from "../src/scenes/sal/puppet/api";
+import { readTheList } from "../src/sound/testing/listread";
+
+const DEALER = config.game.dealer as ManName;
+const SEEDS = (process.env.ZZ_SEEDS ?? "14,3").split(",").map(Number);
+
+describe("zz keysaction", () => {
+  for (const seed of SEEDS) {
+    it(`seed ${seed}`, async () => {
+      await readTheList();
+      const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+      const world = n.engine.world as unknown as { tick: number; game: { over: boolean }; things: { list: (Thing | null)[] }; men: Record<string, ManState> };
+      let kept = -1, begun = -1, lastKey = "";
+      for (let i = 0; i < 400_000 && !world.game.over && (begun < 0 || world.tick < begun + 90); i++) {
+        n.engine.step(1);
+        const keys = world.things.list.find((t) => t && t.kind === "keys") as Thing | undefined;
+        if (!keys) continue;
+        if (kept < 0 && typeof keys.data.takeX === "number") kept = world.tick;
+        if (kept < 0) continue;
+        const s = world.men[DEALER]!;
+        const key = `${s.action}|${s.variant}|${s.actionSince}|${s.actionUntil}|${String(s.busyUntil)}`;
+        if (key !== lastKey) {
+          lastKey = key;
+          console.log(`ZZA seed ${seed}: tick ${world.tick} (kept + ${world.tick - kept}): action "${s.action}" variant ${s.variant}, since ${s.actionSince}, until ${s.actionUntil} (${s.actionUntil - s.actionSince} ticks), busy until ${String(s.busyUntil)}, engine until ${String((s as { engineUntil?: number }).engineUntil)}; marks ${marksOf(s, DEALER).map((m) => `${m.mark} ${m.tick}`).join(", ") || "none"}`);
+        }
+        if (begun < 0 && typeof keys.data.mvSeat === "string" && keys.data.path === true) {
+          begun = world.tick;
+          console.log(`ZZA seed ${seed}: tick ${world.tick} (kept + ${world.tick - kept}): THE KEYS' WAY BEGUN; stamp: since ${String(keys.data.mvSince)}, known ${String(keys.data.mvKnown)}, action ${String(keys.data.mvAction)}, first ${String(keys.data.mvFirst)}; his action now "${s.action}" since ${s.actionSince} until ${s.actionUntil}`);
+        }
+      }
+      console.log(`ZZA seed ${seed} done: kept from ${kept}, way begun ${begun}, read to tick ${world.tick}. Headset: UNKNOWN.`);
+      expect(kept).toBeGreaterThan(0);
+    }, 120000);
+  }
+});
