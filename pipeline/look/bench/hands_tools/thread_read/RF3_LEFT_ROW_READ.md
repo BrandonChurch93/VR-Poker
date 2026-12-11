@@ -990,3 +990,33 @@ line of the grid. A value put in ends at the hem's own edge, as a dark in the cu
 that stops short of the last 3 px has the known answer 0.0 and was read in sections 26 to 36, not here. UNKNOWN: the other three
 cuffs and the rough tier by known answers; a cuff whose standing zero lies far from a line; frames 833 and 1500; what a tracked
 hand does. The row is judged by the tool as it stands and stays NOT MET by name until the lead rules.
+
+## 39. B6122 (3), the known answer on the other cuff and on two more kept stills: which stills, the W of each and the forecast. Written 03:27 MT, before any copy is made or read
+
+On scratch words and in /tmp alone; no draw, no build, no new still; no bar called on it; the tool's file untouched. By B6122 (2)
+the tool as it stands is not a measure of the row: its numbers here are "by the old tool" and call nothing. The copies are made
+the same way as in section 37 (known.py, the same 22 amounts, the same lots, seed 1987 + the copy's number, the value put in from
+the standing zero to 30 px in). Each still's own as-it-stands lay is kept by hem_rows_f.py (HEM_FIT_MODE=save) and laid on its
+copies as "the kept lay"; the one rule is hem_rows_g.py with HEM_ZERO=sub. Tolerances as before: a copy is used when its control
+gives the known answer within 0.2 steps; a read "gives the known answer" within 0.3; the bar's side is 1 step.
+
+The three prints, chosen before any read (I hold no other poses than frames 400, 833 and 1500):
+- (A) the OTHER CUFF: film, frame 400, the LEFT cuff, the standing tree's kept still of_film/as_it_stands.png, the line
+  "left, whole" of lines400.txt (length 214.1 px), W 225.
+- (B) ANOTHER POSE: rough, frame 833, the RIGHT cuff, op_rough_833/before.png, "right, whole" of lines833.txt (the cuff moved
+  107.2 to 127.1 px from frame 400; line length 194.6 px against 204.8 at 400). W 214 = 225 x 194.6 / 204.8, mine, set here.
+- (C) ANOTHER POSE: rough, frame 1500, the LEFT cuff, op_rough_1500/before.png, "left, whole" of lines1500.txt (the cuff moved
+  477.9 to 530.4 px; line length 156.9 px against 214.1). W 165 = 225 x 156.9 / 214.1, mine, set here. Its points lie 2.2 to 9.6 px
+  from their ring corners and the line's last point lies at the cuff's outline: the hardest of the three.
+Held and NOT read in this print: frame 833 left and frame 1500 right (1500 right moved only 19.2 to 23.1 px from frame 400).
+Frames 833 and 1500 are read here for this print alone, as B6122 (3) asks; no row of theirs is read (B6072 (7) stands).
+
+FORECAST (mine, before any copy):
+- copies used: 17 to 21 of 22 on each.
+- by the old tool: the known answer on 4 or fewer of the used on each; on the known answer's side of the bar on 10 or fewer.
+- the kept lay: the known answer on 9 to 14; on the bar's side on 12 to 16; farthest 3 to 6 steps.
+- the one rule: the known answer on 9 to 14 on each. On the bar's side: (A) on every used copy, farthest 0.8 or under;
+  (B) on every used copy or all but one, farthest 1.0 or under; (C) it MISSES on 1 to 3 used copies, farthest up to 1.5.
+  So my forecast is that the rule does NOT fall on the right side on every copy of each: (C) is where I expect the miss.
+- if a tool cannot lay on a still at all (no edge found within its search), that print is said as not made, by name.
+A miss is mailed as a miss and the rule stays a candidate. Nothing is named, offered or placed by this print.
