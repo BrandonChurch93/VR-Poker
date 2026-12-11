@@ -1786,6 +1786,82 @@ night 7; which meshes a seated eye sees there (no picture made).
 The red is MEASURED on 4 of 4 nights and RESTS UNMENDED, named here; no row reads it; I write no row and build no mend without the
 lead's word. Nothing in serve.ts, keysend.ts or any table file is touched or proposed past these lines on paper.
 
+## 34. ROW (h), THE OTHER 33 STEPS: floors on paper, from kept prints alone (written 6:31 AM MT Dec 11). No run, nothing built
+
+No run: the rule-off prints of 6:12 to 6:13 AM (rough nights 3, 7, 11, 12), by `python3 floor.py` (kit/notes/sal2/prints/b6194/s/
+floor.py, floor.md). Section 29 counted the 46 by cause; this section asks of the 33 that are not the end's what the LEAST largest
+step could be. Every "floor" is RECKONED from MEASURED places and is no pose the build makes.
+
+### 34.1 The 46 by span, MEASURED (the elbow's whole steps over 60 mm; 7 whole steps a span)
+| night | way in, ages 0 to 28 | carry, 28 to 56 | way home, 56 to 84 | all |
+|---|---|---|---|---|
+| 3 | 6 | 4 | 3 | 13 |
+| 7 | 4 | 3 | 3 | 10 |
+| 11 | 3 | 3 | 3 | 9 |
+| 12 | 6 | 4 | 4 | 14 |
+| sum | 19 | 14 | 13 | 46 |
+The 13 of the way home are the end's (sections 30 to 32). The other 33 are 19 on the way in and 14 on the carry.
+
+### 34.2 Floors (floor.md)
+"Straight / 7" = the straight distance between the joint's two drawn ends of the span, over its 7 steps: the least the largest
+step can be by ANY way between today's two ends in 7 steps. "Length / 7" = today's way's own length over 7: the least by any
+timing along today's way.
+| | night 3 | night 7 | night 11 | night 12 |
+|---|---|---|---|---|
+| ELBOW, way in: largest step today | 178.7 | 218.6 | 466.1 | 208.3 |
+| ELBOW, way in: length / 7 | 118.1 OVER | 92.6 OVER | 136.3 OVER | 121.1 OVER |
+| ELBOW, way in: straight / 7 | 66.1 OVER | 53.9 | 77.6 OVER | 57.0 |
+| ELBOW, carry: largest step today | 134.0 | 113.1 | 109.6 | 108.7 |
+| ELBOW, carry: length / 7 | 68.1 OVER | 61.4 OVER | 61.0 OVER | 60.5 OVER |
+| ELBOW, carry: straight / 7 | 57.3 | 55.7 | 55.6 | 55.2 |
+| WRIST, way in: steps over 60 today; straight / 7 | 5; 73.1 OVER | 4; 45.8 | 4; 71.3 OVER | 5; 69.0 OVER |
+| WRIST, carry: steps over 60 today; straight / 7 | 3; 51.1 | 3; 55.2 | 3; 55.6 | 3; 55.3 |
+| SHOULDER, way in: steps over 60 today; largest; straight / 7 | 3; 121.6; 43.5 | 3; 118.9; 50.2 | 2; 160.7; 46.5 | 3; 116.6; 50.2 |
+| SHOULDER, carry: steps over 60 today; largest | 1; 66.7 | 2; 74.2 | 2; 73.4 | 2; 71.6 |
+In words:
+1. THE WAY IN, nights 3 and 11: the elbow's two ends stand 462.9 and 543.4 mm apart, and 7 steps of 60 reach 420. NO way of the
+   elbow between today's ends, at any pace, has every step at 60 or under. To be met there the row would need an end moved (where
+   the elbow stands at the touch would have to be 42.9 and 123.4 mm nearer its place at age 0) or more steps before the touch (the
+   touch is at tick 28 with the table's grab mark, which stays). Nights 7 and 12: the floor is 53.9 and 57.0, so only a way within
+   11 and 5 per cent of straight, at an even pace, would be inside; today's way is 1.72 and 2.12 times the straight.
+2. THE WAY IN, the wrist: on nights 3, 11, 12 the wrist's own ends are 483 to 511 mm apart (69.0 to 73.1 a step at an even pace).
+   The hand cannot get from home to the keys in 7 steps of 60 on those nights. Row (h) reads the elbow, not the wrist; I say it
+   beside, because the elbow hangs between the wrist and the shoulder.
+3. THE CARRY, all four nights: by today's way no pace is inside (60.5 to 68.1); by a straight way at an even pace 55.2 to 57.3,
+   that is 2.7 to 4.8 mm of room. Today's way is 1.10 to 1.19 times the straight.
+4. THE SHOULDER steps over 60 itself on 2 or 3 steps of the way in (116.6 to 160.7 the largest) and 1 or 2 of the carry (66.7 to
+   74.2): the lean going on and coming off. Its ends are near (43.5 to 50.2 a step if even).
+
+### 34.3 PAPER 5, the carry at an even pace (RECKONED by straight lines between today's drawn steps; coarse)
+On the carry the plan's weight is 1 and the keys ride his hold (STATED by the comment at keysend.ts line 33), so the pace is keys.ts's own (`way`,
+the `smooth` of the share). With the share made even:
+| night | the wrist's steps | the elbow's steps | elbow over 60 (today) |
+|---|---|---|---|
+| 3 | 33.8, 58.1, 57.3, 55.3, 53.1, 51.6, 50.2 | 82.4, 90.0, 61.8, 63.4, 54.5, 53.0, 51.6 | 4 (4) |
+| 7 | 59.6, 58.6, 57.3, 56.2, 54.0, 52.6, 51.0 | 61.7, 57.4, 55.6, 75.9, 59.3, 56.4, 53.7 | 2 (3) |
+| 11 | 60.1, 59.0, 57.6, 56.3, 54.1, 52.8, 51.7 | 61.6, 57.9, 56.0, 73.6, 59.0, 56.4, 53.6 | 2 (3) |
+| 12 | 59.9, 58.9, 57.4, 56.0, 53.8, 52.5, 50.9 | 62.3, 57.9, 55.6, 73.0, 58.3, 55.6, 52.4 | 2 (4) |
+PAPER 5 is NO ROAD: 10 of the carry's 14 would still stand (on nights 7, 11, 12 the first step, and the step where the lean comes off: the shoulder
+goes from 17 to 50 mm a step there; on night 3 the first four steps, the arm's stretch). It would also make the hand start and stop the carry at full pace; not built, not offered.
+
+### 34.4 Whose, by file
+- The ticks (touch 28, let go 56, end 72, rest 84): KEYS_TICKS in keys.ts (mine by file), bound to the table's grab mark (B6013).
+- The hold's pace and rise (`way`, `smooth`, 40 mm and 30 mm): keys.ts, mine.
+- The lean and when it comes on and off (`need` x the plan's weight): keys.ts, mine by file; its change is closed (B5845 (2)).
+- The elbow's side on every step: the rig's pole, serve.ts 1333 to 1355, not mine.
+- The elbow's place at age 0 and after 84: the clip's (the home pose), not mine (B6166 (4)).
+- Where the keys lie and where they land: the table's.
+
+### 34.5 Where row (h) stands after this paper
+RECKONED from MEASURED places: on nights 3 and 11 the row as it is written (every whole step of the elbow at 60 mm or under) has
+NO road on the way in with the touch at tick 28 and today's two ends, whatever is built in my files. On nights 7 and 12 and on the
+carry a road would have to be a near-straight, even way of the elbow, which neither the hold's pace (PAPER 5) nor the end's rule
+gives. So: ROW (h) WHOLE RESTS NOT MET BY NAME; 46 over 60 today; the end's 13 closable on paper by a rule that is outside other
+bars (31, 32); the other 33 with no road on paper inside the bar. I move no bar, restate nothing, build nothing.
+UNKNOWN by name: the same on film (the floors are from rough; film night 7 read as rough night 7 on every place in sections 30 to
+32); other nights; whether any row reads the wrist's or the shoulder's whole step in the keys' part (not looked for here); what the
+mended join reads.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -1837,3 +1913,7 @@ skin under the felt's top inside 600 mm at ages 44 to 60 on 4 of 4 nights, and a
 has no one owner (the pole and its guard, serve.ts 1333 to 1355; the landing place, the table's; the hold's height, keys.ts).
 UNKNOWN BY NAME (33.4): the table's drawn mesh; whether the guard of serve.ts fired at age 44; the cause of the points on the way
 in; the same reading in his other actions; which meshes a seated eye sees there.
+ADDED Dec 11 (section 34): ROW (h) WHOLE RESTS NOT MET BY NAME: of its 46 steps over 60, 19 are on the way in, 14 on the carry, 13 on
+the way home. RECKONED from measured places: on nights 3 and 11 no way of the elbow between today's ends has every step of the way
+in at 60 or under (floors 66.1 and 77.6); the carry's floor is 55.2 to 57.3 by a straight even way alone. NOT BUILT: PAPER 5 (the
+carry at an even pace; no road, 10 of 14 would stand).
