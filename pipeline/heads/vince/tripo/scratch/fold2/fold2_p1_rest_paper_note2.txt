@@ -1,0 +1,20 @@
+fold2_p1_rest_paper_note2.txt -- a second dated note beside fold2_p1_rest_paper_VII.txt (369c4a79) and its note1 (ab09cf67);
+neither is reworded. By /root/vince_head_second, clock read 7:40:28 AM MT, Dec 11, 2026. FILE READ ONLY (jq on the clone at
+85a2bb58). Nothing run, nothing built, no draw.
+
+THE MAKE'S OWN RECORD OF ITS LOWER FOLD STEP: pipeline/heads/vince/tripo/built/fit_head.json (120,171 B, blob begins 601fe4f8;
+last commit in the clone's reach 4a8d41e8, the clone's oldest, so its true commit is UNKNOWN). STATED by that record, at the
+make's OWN pose (note1 (3): jawOpen 0.5, mouthLowerDown 0.5), keys tiers.<tier>.drawn.lowerLipFold:
+  film, "first": foldPoints 213, edgePoints 63, pointsUnderTheEdge 159, deepestUnderTheEdgeMm 11.94 (the head is handed to the
+        step with y turned, so "under" there is over the rim); atTheMix: needCarried 0.703, pointsLeftOver0.5MmUnder 54,
+        deepestLeftMm 10.54; mouthLowerDownLeft weightAtTheMix 0.5, pointsLifted 138, mostLiftAt1Mm 8.54, edgesTornByTheLift 0;
+        mouthLowerDownRight 0.5, 148, 9.41, 0. "again" holds 2 entries.
+  film, "readLast": pointsOverTheRim 57, highestOverTheRimMm 10.54, pointsLeftOver0.5MmOver 54, highestLeftMm 10.54;
+        edgesTornByAllTheMoves 0 and 0.
+  rough, "readLast": pointsOverTheRim 19, highestOverTheRimMm 6.52, pointsLeftOver0.5MmOver 7, highestLeftMm 6.52; torn 0 and 0.
+WHAT IT SAYS, in the record's own measure: the make's step ended with 54 film points and 7 rough points left more than 0.5 mm
+over at its own pose; it carried 0.703 of the need on film in its first pass.
+NOT THE SAME MEASURE as stands(): the make's need adds riseBehindTheEdge (0.5 on this step, tripo.json line 817) for each unit
+a point stands behind the rim, up to riseOverM; stands() reads y against the rim alone. So 54 and 10.54 mm are not to be laid
+beside P1's 27 and 1.31 mm as one row. Which of the 54 are among P1's 27: UNKNOWN (the record names no point).
+Whether this record is of the build that pair n's film 72111dd2 came from: UNKNOWN from the record's keys read here.
