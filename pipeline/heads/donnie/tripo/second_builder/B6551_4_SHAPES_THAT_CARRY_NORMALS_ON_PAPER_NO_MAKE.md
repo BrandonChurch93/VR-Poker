@@ -1236,3 +1236,21 @@ short form "of 799" in items 5 of the blocks "in one place"
 dropped the word moved. Whether my 3:39 to 4:04 PM mails kept
 it: UNKNOWN, no copy kept. Both records mine, NOT FITTED; his
 records hold neither count.
+
+## A check of this paper's numbers since 4:18 PM: FORECAST (4:39 PM MT)
+
+The block of 4:11 PM was written by a tool from the records; the
+blocks after it (lines 1025 to 1237) I wrote by hand from tools'
+prints. A check, by a new tool that only reads
+(numbers_of_a_papers_lines_sought_in_json_records.py): each
+number of 100 or more, or with a decimal part, in those lines:
+is it a leaf of one of my b6437 records named b6551_ or b6580_
+(45 files)? Forecast:
+- C1: over 80 in 100 of the numbers read are found in a record.
+- C2: of those found in none, read by eye, none is a count of
+  rows, points, bytes or characters of a head file that one of
+  those records holds under another value (a wrong number). Each
+  is a bar, a sum or difference of mine, a line number, a number
+  from git or from his record outside b6437.
+The tool cannot say whether a found number stands by the right
+words; that stays a reading by eye, not made here.
