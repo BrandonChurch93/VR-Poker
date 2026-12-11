@@ -1,0 +1,280 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/piece_before_the_skin_on_the_far_eyes_lines.py",
+ "toolSha256": "e0ae322c415eb62a21bbe4d94eb1149bb5fbdffc071b66bf6f27088cef0afed4",
+ "file": {
+  "name": "rim1.fs1.n.film.glb",
+  "sha256": "ff39c83c9857ea13ff7701210af6664b6b96385e589cb6ed7839ff538c3cca66"
+ },
+ "given": {
+  "name": "given_by_the_second_mouth_far_frame_ticks_71_and_100.json",
+  "sha256": "567b45206420e4838fa436e7eba03221c7944410cd69674c70240e36708acfaa"
+ },
+ "headDraw": {
+  "points": 12499,
+  "triangles": 22333,
+  "skinTriangles": 14844,
+  "pieceTriangles": 7489,
+  "borderPoints": 81,
+  "rimRows": 322
+ },
+ "boxesPx": "420,340,500,410;680,340,740,400",
+ "namedSkinRows": [
+  10160,
+  9893,
+  9873
+ ],
+ "ticks": {
+  "71": {
+   "weightsOfTheNamedShapes": {
+    "viseme_E": 0.3176,
+    "viseme_I": 0.3608,
+    "viseme_SS": 0.0
+   },
+   "rimRowsBackToTheEye": 29,
+   "ends": [
+    {
+     "boxPx": [
+      420.0,
+      340.0,
+      500.0,
+      410.0
+     ],
+     "pxCounted": 10,
+     "pieceRowsFirst": {
+      "22263": 1,
+      "22267": 1,
+      "22268": 3,
+      "22270": 1,
+      "22271": 4
+     },
+     "facingSkinRowsBehind": {
+      "9893": 3,
+      "10160": 6,
+      "10162": 1
+     },
+     "mmBetween": [
+      0.45,
+      4.35
+     ],
+     "skinRowsBackToTheEyeOnThoseLines": {
+      "9794": 1,
+      "9866": 2,
+      "9867": 1,
+      "9872": 2,
+      "9892": 2,
+      "9906": 3,
+      "10222": 1
+     },
+     "ofThemRimRows": [
+      9794,
+      9866,
+      9867,
+      9872,
+      9892,
+      10222
+     ],
+     "onPaperTheGreatestMmOverTheSumOfTheTicksWeightsOfTheNamedShapes": 6.41,
+     "sumOfThoseWeights": 0.6784,
+     "px": [
+      [
+       452.5,
+       363.5,
+       22263,
+       10162,
+       4.35
+      ],
+      [
+       454.5,
+       364.5,
+       22267,
+       10160,
+       3.1
+      ],
+      [
+       454.5,
+       365.5,
+       22268,
+       10160,
+       3.19
+      ],
+      [
+       455.5,
+       365.5,
+       22268,
+       10160,
+       2.71
+      ],
+      [
+       455.5,
+       366.5,
+       22268,
+       9893,
+       0.45
+      ],
+      [
+       454.5,
+       367.5,
+       22271,
+       10160,
+       3.14
+      ],
+      [
+       455.5,
+       367.5,
+       22270,
+       10160,
+       2.14
+      ],
+      [
+       455.5,
+       368.5,
+       22271,
+       10160,
+       3.25
+      ],
+      [
+       456.5,
+       369.5,
+       22271,
+       9893,
+       1.38
+      ],
+      [
+       457.5,
+       370.5,
+       22271,
+       9893,
+       1.04
+      ]
+     ]
+    },
+    {
+     "boxPx": [
+      680.0,
+      340.0,
+      740.0,
+      400.0
+     ],
+     "pxCounted": 0,
+     "pieceRowsFirst": {},
+     "facingSkinRowsBehind": {},
+     "mmBetween": null,
+     "skinRowsBackToTheEyeOnThoseLines": {},
+     "ofThemRimRows": [],
+     "onPaperTheGreatestMmOverTheSumOfTheTicksWeightsOfTheNamedShapes": null,
+     "sumOfThoseWeights": 0.6784,
+     "px": []
+    }
+   ],
+   "rimRowsBackToTheEyeThatShareAPointWithTheNamedSkinRows": [
+    9845,
+    9867,
+    9872,
+    9892,
+    10220,
+    10222
+   ]
+  },
+  "100": {
+   "weightsOfTheNamedShapes": {
+    "viseme_E": 0.0,
+    "viseme_I": 0.0157,
+    "viseme_SS": 0.8353
+   },
+   "rimRowsBackToTheEye": 21,
+   "ends": [
+    {
+     "boxPx": [
+      420.0,
+      340.0,
+      500.0,
+      410.0
+     ],
+     "pxCounted": 4,
+     "pieceRowsFirst": {
+      "22263": 1,
+      "22264": 1,
+      "22271": 2
+     },
+     "facingSkinRowsBehind": {
+      "9873": 1,
+      "9893": 2,
+      "10162": 1
+     },
+     "mmBetween": [
+      0.63,
+      5.21
+     ],
+     "skinRowsBackToTheEyeOnThoseLines": {
+      "9794": 1,
+      "9795": 1,
+      "9866": 1,
+      "9867": 1,
+      "9896": 1
+     },
+     "ofThemRimRows": [
+      9794,
+      9795,
+      9866,
+      9867
+     ],
+     "onPaperTheGreatestMmOverTheSumOfTheTicksWeightsOfTheNamedShapes": 6.12,
+     "sumOfThoseWeights": 0.851,
+     "px": [
+      [
+       449.5,
+       359.5,
+       22263,
+       10162,
+       5.21
+      ],
+      [
+       450.5,
+       359.5,
+       22264,
+       9873,
+       0.85
+      ],
+      [
+       452.5,
+       364.5,
+       22271,
+       9893,
+       0.66
+      ],
+      [
+       453.5,
+       365.5,
+       22271,
+       9893,
+       0.63
+      ]
+     ]
+    },
+    {
+     "boxPx": [
+      680.0,
+      340.0,
+      740.0,
+      400.0
+     ],
+     "pxCounted": 0,
+     "pieceRowsFirst": {},
+     "facingSkinRowsBehind": {},
+     "mmBetween": null,
+     "skinRowsBackToTheEyeOnThoseLines": {},
+     "ofThemRimRows": [],
+     "onPaperTheGreatestMmOverTheSumOfTheTicksWeightsOfTheNamedShapes": null,
+     "sumOfThoseWeights": 0.851,
+     "px": []
+    }
+   ],
+   "rimRowsBackToTheEyeThatShareAPointWithTheNamedSkinRows": [
+    9845,
+    9867,
+    9892,
+    10222
+   ]
+  }
+ }
+}

@@ -43,3 +43,54 @@ own points are held where the fitted file has them. What a move does to how the 
 - The greatest further move of a row at weight 1: under the base's 10.256 mm.
 - Rows moved outside the named shapes: 0. The count at rest: the file's own (shapes alone are moved).
 If the read misses one of these lines it is said so, by B6022 (6).
+
+## The read (12:18 AM MT, Dec 11), MEASURED by files; no make, no draw
+
+The file: job 1219 (47 s) laid the second mouth's fit of tree /tmp/w/fs on d8ca3420: fitted ff39c83c, 7,732,964 B.
+The second mouth STATED eff5cb15 for his fit of it. They part by hash, as my standing fit c2ba657f parts from his
+1b847a62 (those two hold the same head draw, MEASURED earlier). Whether ff39c83c and eff5cb15 hold the same head
+draw: UNKNOWN, his file is not here. The rows and mm below match his STATED ones at tick 71.
+
+Reports: `b6073/piece_before_skin_on_the_fitted_trial_ff39c83c.json`,
+`b6073/least_move_on_the_fitted_trial_ff39c83c.json`.
+
+| | tick 71 | tick 100 |
+|---|---|---|
+| px counted, left + right | 10 + 0 | 4 + 0 |
+| piece rows first | 22263, 22267, 22268, 22270, 22271 | 22263, 22264, 22271 |
+| facing skin rows behind | 10160, 9893, 10162 | 9893, 9873, 10162 |
+| mm between | 0.45 to 4.35 | 0.63 to 5.21 |
+| rim rows back to the far eye | 29 | 21 |
+| of them sharing a point with skin 10160, 9893, 9873 | 9845, 9867, 9872, 9892, 10220, 10222 | 9845, 9867, 9892, 10222 |
+| rim rows back to the eye on the counted px's lines | 9794, 9866, 9867, 9872, 9892, 10222 | 9794, 9795, 9866, 9867 |
+| welded points of those piece rows before the skin | 12418 by 7.783 mm, 12492 by 2.689 mm | 12418 by 7.919 mm, 12492 by 2.398 mm |
+| the piece's own points before the skin | 12493 to 12498, 0.598 to 3.771 mm | 12493, 12497, 12498, 2.923 to 4.006 mm |
+| px left after the sum | 8 + 0 | 3 + 0 |
+
+The second mouth STATED 10 and 3 px with his box, the same five piece rows at tick 71, skin 10160 and 9893 by 0.45 to
+4.35 mm; at tick 100 piece rows 22263 and 22271 before skin 9893 and 9873 by 0.56 to 1.53 mm. One px more here at
+tick 100 (piece row 22264).
+
+THE SUM, the piece's own points held:
+
+- The rim's loop points that stand before the skin are two rest places (2 skin rows of the draw and the piece's 2
+  copies). Pushed back behind the skin: 7.983 mm at tick 71's weights, 8.119 mm at tick 100's.
+- As moves of the named shapes at weight 1, the greatest further move of a row: viseme_E 11.767 mm, viseme_I
+  11.767 mm, viseme_SS 9.499 mm.
+- The greatest change of any row from the standing fitted film c2ba657f at weight 1: as the trial is 7.016, 8.142,
+  6.255 mm (E, I, SS); after the sum 10.032, 8.633, 6.648 mm.
+- Px left: 8 and 3, not 0. They lie on the same piece rows, which hold the piece's own points: ring points 12493 to
+  12498 and the fans' middles 12200, 12201, 12202. The rim rows back to the eye stay 29 and 21.
+- The count at rest: 4 rim rows back on the fitted file (3 on the unfitted file); the sum moves no rest point.
+- Rows moved outside the named shapes: 0. Shapes outside the named that differ from the standing fitted film: none.
+
+The other way on paper, the facing skin brought forward level with the piece, the piece held: the greatest mm between
+(4.35 at tick 71, 5.21 at tick 100) over the sum of the tick's weights of the named shapes (0.6784, 0.851) is 6.41 mm
+and 6.12 mm at weight 1 (my sums are the tool's prints). Those are skin rows 10160, 9893, 9873, 10162, not rim rows
+back to the eye; no count was made of the px after such a move.
+
+Against the forecast: px near 10 and 3: 10 and 4. Rim alone not to 0: so (8 and 3 left). Further move under the
+base's 10.256 mm: MISSED, 11.767 mm; the count and the forecast part at welded point 12418, which stands 7.783 mm
+before the skin on the trial and 1.641 mm on the base. Rows outside the named shapes 0: so.
+
+UNKNOWN: how the second mouth's fit would lay his ring and fans on a rim so moved; any draw; how the lips are seen.

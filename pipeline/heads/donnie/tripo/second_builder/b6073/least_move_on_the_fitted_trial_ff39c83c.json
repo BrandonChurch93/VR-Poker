@@ -1,0 +1,847 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/rims_least_move_on_paper.py",
+ "toolSha256": "47cae3e9841efbd22ee8693cc67660a146ce273d4e14427392ca9f8059104dee",
+ "file": {
+  "name": "rim1.fs1.n.film.glb",
+  "sha256": "ff39c83c9857ea13ff7701210af6664b6b96385e589cb6ed7839ff538c3cca66"
+ },
+ "given": {
+  "name": "given_by_the_second_mouth_far_frame_ticks_71_and_100.json",
+  "sha256": "567b45206420e4838fa436e7eba03221c7944410cd69674c70240e36708acfaa"
+ },
+ "headDraw": {
+  "points": 12499,
+  "triangles": 22333,
+  "skinTriangles": 14844,
+  "rimRows": 322
+ },
+ "marginMm": 0.2,
+ "rounds": [
+  {
+   "round": 0,
+   "ticks": {
+    "71": {
+     "pxCounted": [
+      10,
+      0
+     ],
+     "ends": [
+      {
+       "boxPx": [
+        420.0,
+        340.0,
+        500.0,
+        410.0
+       ],
+       "pxCounted": 10,
+       "pieceRowsFirst": {
+        "22263": 1,
+        "22267": 1,
+        "22268": 3,
+        "22270": 1,
+        "22271": 4
+       }
+      },
+      {
+       "boxPx": [
+        680.0,
+        340.0,
+        740.0,
+        400.0
+       ],
+       "pxCounted": 0,
+       "pieceRowsFirst": {}
+      }
+     ],
+     "rimRowsBackToTheEye": 29,
+     "pointsOfThePieceRowsFirst": [
+      {
+       "row": 12200,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -34.8,
+        -90.0,
+        15.4
+       ],
+       "mmBeforeTheFacingSkin": null
+      },
+      {
+       "row": 12201,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -36.0,
+        -91.2,
+        15.3
+       ],
+       "mmBeforeTheFacingSkin": null
+      },
+      {
+       "row": 12202,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -35.8,
+        -92.1,
+        13.2
+       ],
+       "mmBeforeTheFacingSkin": null
+      },
+      {
+       "row": 12418,
+       "weldedToTheSkin": true,
+       "restMm": [
+        -35.2,
+        -90.4,
+        19.1
+       ],
+       "mmBeforeTheFacingSkin": 7.783
+      },
+      {
+       "row": 12492,
+       "weldedToTheSkin": true,
+       "restMm": [
+        -35.4,
+        -91.4,
+        17.6
+       ],
+       "mmBeforeTheFacingSkin": 2.689
+      },
+      {
+       "row": 12493,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -36.4,
+        -91.6,
+        14.9
+       ],
+       "mmBeforeTheFacingSkin": 2.958
+      },
+      {
+       "row": 12494,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -35.2,
+        -91.8,
+        15.1
+       ],
+       "mmBeforeTheFacingSkin": 0.598
+      },
+      {
+       "row": 12495,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -35.9,
+        -91.3,
+        15.6
+       ],
+       "mmBeforeTheFacingSkin": 3.452
+      },
+      {
+       "row": 12496,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -35.9,
+        -91.3,
+        15.6
+       ],
+       "mmBeforeTheFacingSkin": 3.251
+      },
+      {
+       "row": 12498,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -36.1,
+        -91.0,
+        15.8
+       ],
+       "mmBeforeTheFacingSkin": 3.771
+      }
+     ],
+     "pieceRowsFirstWhoseWeldedPointsAllStandBehindOrLevel": [
+      22267,
+      22268,
+      22270
+     ]
+    },
+    "100": {
+     "pxCounted": [
+      4,
+      0
+     ],
+     "ends": [
+      {
+       "boxPx": [
+        420.0,
+        340.0,
+        500.0,
+        410.0
+       ],
+       "pxCounted": 4,
+       "pieceRowsFirst": {
+        "22263": 1,
+        "22264": 1,
+        "22271": 2
+       }
+      },
+      {
+       "boxPx": [
+        680.0,
+        340.0,
+        740.0,
+        400.0
+       ],
+       "pxCounted": 0,
+       "pieceRowsFirst": {}
+      }
+     ],
+     "rimRowsBackToTheEye": 21,
+     "pointsOfThePieceRowsFirst": [
+      {
+       "row": 12200,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -34.8,
+        -90.0,
+        15.4
+       ],
+       "mmBeforeTheFacingSkin": null
+      },
+      {
+       "row": 12202,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -35.8,
+        -92.1,
+        13.2
+       ],
+       "mmBeforeTheFacingSkin": null
+      },
+      {
+       "row": 12418,
+       "weldedToTheSkin": true,
+       "restMm": [
+        -35.2,
+        -90.4,
+        19.1
+       ],
+       "mmBeforeTheFacingSkin": 7.919
+      },
+      {
+       "row": 12492,
+       "weldedToTheSkin": true,
+       "restMm": [
+        -35.4,
+        -91.4,
+        17.6
+       ],
+       "mmBeforeTheFacingSkin": 2.398
+      },
+      {
+       "row": 12493,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -36.4,
+        -91.6,
+        14.9
+       ],
+       "mmBeforeTheFacingSkin": 2.923
+      },
+      {
+       "row": 12497,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -36.5,
+        -91.2,
+        15.3
+       ],
+       "mmBeforeTheFacingSkin": 3.19
+      },
+      {
+       "row": 12498,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -36.1,
+        -91.0,
+        15.8
+       ],
+       "mmBeforeTheFacingSkin": 4.006
+      }
+     ],
+     "pieceRowsFirstWhoseWeldedPointsAllStandBehindOrLevel": [
+      22264
+     ]
+    }
+   }
+  },
+  {
+   "round": 1,
+   "ticks": {
+    "71": {
+     "pxCounted": [
+      8,
+      0
+     ],
+     "ends": [
+      {
+       "boxPx": [
+        420.0,
+        340.0,
+        500.0,
+        410.0
+       ],
+       "pxCounted": 8,
+       "pieceRowsFirst": {
+        "22263": 1,
+        "22267": 1,
+        "22268": 3,
+        "22270": 1,
+        "22271": 2
+       }
+      },
+      {
+       "boxPx": [
+        680.0,
+        340.0,
+        740.0,
+        400.0
+       ],
+       "pxCounted": 0,
+       "pieceRowsFirst": {}
+      }
+     ],
+     "rimRowsBackToTheEye": 29,
+     "pointsOfThePieceRowsFirst": [
+      {
+       "row": 12200,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -34.8,
+        -90.0,
+        15.4
+       ],
+       "mmBeforeTheFacingSkin": null
+      },
+      {
+       "row": 12201,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -36.0,
+        -91.2,
+        15.3
+       ],
+       "mmBeforeTheFacingSkin": null
+      },
+      {
+       "row": 12202,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -35.8,
+        -92.1,
+        13.2
+       ],
+       "mmBeforeTheFacingSkin": null
+      },
+      {
+       "row": 12418,
+       "weldedToTheSkin": true,
+       "restMm": [
+        -35.2,
+        -90.4,
+        19.1
+       ],
+       "mmBeforeTheFacingSkin": null
+      },
+      {
+       "row": 12492,
+       "weldedToTheSkin": true,
+       "restMm": [
+        -35.4,
+        -91.4,
+        17.6
+       ],
+       "mmBeforeTheFacingSkin": 1.766
+      },
+      {
+       "row": 12493,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -36.4,
+        -91.6,
+        14.9
+       ],
+       "mmBeforeTheFacingSkin": 2.958
+      },
+      {
+       "row": 12494,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -35.2,
+        -91.8,
+        15.1
+       ],
+       "mmBeforeTheFacingSkin": 0.598
+      },
+      {
+       "row": 12495,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -35.9,
+        -91.3,
+        15.6
+       ],
+       "mmBeforeTheFacingSkin": 3.452
+      },
+      {
+       "row": 12496,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -35.9,
+        -91.3,
+        15.6
+       ],
+       "mmBeforeTheFacingSkin": 3.251
+      },
+      {
+       "row": 12498,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -36.1,
+        -91.0,
+        15.8
+       ],
+       "mmBeforeTheFacingSkin": 3.771
+      }
+     ],
+     "pieceRowsFirstWhoseWeldedPointsAllStandBehindOrLevel": [
+      22263,
+      22267,
+      22268,
+      22270
+     ]
+    },
+    "100": {
+     "pxCounted": [
+      3,
+      0
+     ],
+     "ends": [
+      {
+       "boxPx": [
+        420.0,
+        340.0,
+        500.0,
+        410.0
+       ],
+       "pxCounted": 3,
+       "pieceRowsFirst": {
+        "22263": 1,
+        "22264": 1,
+        "22271": 1
+       }
+      },
+      {
+       "boxPx": [
+        680.0,
+        340.0,
+        740.0,
+        400.0
+       ],
+       "pxCounted": 0,
+       "pieceRowsFirst": {}
+      }
+     ],
+     "rimRowsBackToTheEye": 21,
+     "pointsOfThePieceRowsFirst": [
+      {
+       "row": 12200,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -34.8,
+        -90.0,
+        15.4
+       ],
+       "mmBeforeTheFacingSkin": null
+      },
+      {
+       "row": 12202,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -35.8,
+        -92.1,
+        13.2
+       ],
+       "mmBeforeTheFacingSkin": null
+      },
+      {
+       "row": 12418,
+       "weldedToTheSkin": true,
+       "restMm": [
+        -35.2,
+        -90.4,
+        19.1
+       ],
+       "mmBeforeTheFacingSkin": null
+      },
+      {
+       "row": 12492,
+       "weldedToTheSkin": true,
+       "restMm": [
+        -35.4,
+        -91.4,
+        17.6
+       ],
+       "mmBeforeTheFacingSkin": null
+      },
+      {
+       "row": 12493,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -36.4,
+        -91.6,
+        14.9
+       ],
+       "mmBeforeTheFacingSkin": 2.923
+      },
+      {
+       "row": 12497,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -36.5,
+        -91.2,
+        15.3
+       ],
+       "mmBeforeTheFacingSkin": 3.19
+      },
+      {
+       "row": 12498,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -36.1,
+        -91.0,
+        15.8
+       ],
+       "mmBeforeTheFacingSkin": 4.006
+      }
+     ],
+     "pieceRowsFirstWhoseWeldedPointsAllStandBehindOrLevel": [
+      22263,
+      22264,
+      22271
+     ]
+    }
+   }
+  },
+  {
+   "round": 2,
+   "ticks": {
+    "71": {
+     "pxCounted": [
+      8,
+      0
+     ],
+     "ends": [
+      {
+       "boxPx": [
+        420.0,
+        340.0,
+        500.0,
+        410.0
+       ],
+       "pxCounted": 8,
+       "pieceRowsFirst": {
+        "22263": 1,
+        "22267": 1,
+        "22268": 3,
+        "22270": 1,
+        "22271": 2
+       }
+      },
+      {
+       "boxPx": [
+        680.0,
+        340.0,
+        740.0,
+        400.0
+       ],
+       "pxCounted": 0,
+       "pieceRowsFirst": {}
+      }
+     ],
+     "rimRowsBackToTheEye": 29,
+     "pointsOfThePieceRowsFirst": [
+      {
+       "row": 12200,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -34.8,
+        -90.0,
+        15.4
+       ],
+       "mmBeforeTheFacingSkin": null
+      },
+      {
+       "row": 12201,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -36.0,
+        -91.2,
+        15.3
+       ],
+       "mmBeforeTheFacingSkin": null
+      },
+      {
+       "row": 12202,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -35.8,
+        -92.1,
+        13.2
+       ],
+       "mmBeforeTheFacingSkin": null
+      },
+      {
+       "row": 12418,
+       "weldedToTheSkin": true,
+       "restMm": [
+        -35.2,
+        -90.4,
+        19.1
+       ],
+       "mmBeforeTheFacingSkin": null
+      },
+      {
+       "row": 12492,
+       "weldedToTheSkin": true,
+       "restMm": [
+        -35.4,
+        -91.4,
+        17.6
+       ],
+       "mmBeforeTheFacingSkin": null
+      },
+      {
+       "row": 12493,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -36.4,
+        -91.6,
+        14.9
+       ],
+       "mmBeforeTheFacingSkin": 2.958
+      },
+      {
+       "row": 12494,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -35.2,
+        -91.8,
+        15.1
+       ],
+       "mmBeforeTheFacingSkin": 0.598
+      },
+      {
+       "row": 12495,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -35.9,
+        -91.3,
+        15.6
+       ],
+       "mmBeforeTheFacingSkin": 3.452
+      },
+      {
+       "row": 12496,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -35.9,
+        -91.3,
+        15.6
+       ],
+       "mmBeforeTheFacingSkin": 3.251
+      },
+      {
+       "row": 12498,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -36.1,
+        -91.0,
+        15.8
+       ],
+       "mmBeforeTheFacingSkin": 3.771
+      }
+     ],
+     "pieceRowsFirstWhoseWeldedPointsAllStandBehindOrLevel": [
+      22263,
+      22267,
+      22268,
+      22270,
+      22271
+     ]
+    },
+    "100": {
+     "pxCounted": [
+      3,
+      0
+     ],
+     "ends": [
+      {
+       "boxPx": [
+        420.0,
+        340.0,
+        500.0,
+        410.0
+       ],
+       "pxCounted": 3,
+       "pieceRowsFirst": {
+        "22263": 1,
+        "22264": 1,
+        "22271": 1
+       }
+      },
+      {
+       "boxPx": [
+        680.0,
+        340.0,
+        740.0,
+        400.0
+       ],
+       "pxCounted": 0,
+       "pieceRowsFirst": {}
+      }
+     ],
+     "rimRowsBackToTheEye": 21,
+     "pointsOfThePieceRowsFirst": [
+      {
+       "row": 12200,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -34.8,
+        -90.0,
+        15.4
+       ],
+       "mmBeforeTheFacingSkin": null
+      },
+      {
+       "row": 12202,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -35.8,
+        -92.1,
+        13.2
+       ],
+       "mmBeforeTheFacingSkin": null
+      },
+      {
+       "row": 12418,
+       "weldedToTheSkin": true,
+       "restMm": [
+        -35.2,
+        -90.4,
+        19.1
+       ],
+       "mmBeforeTheFacingSkin": null
+      },
+      {
+       "row": 12492,
+       "weldedToTheSkin": true,
+       "restMm": [
+        -35.4,
+        -91.4,
+        17.6
+       ],
+       "mmBeforeTheFacingSkin": null
+      },
+      {
+       "row": 12493,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -36.4,
+        -91.6,
+        14.9
+       ],
+       "mmBeforeTheFacingSkin": 2.923
+      },
+      {
+       "row": 12497,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -36.5,
+        -91.2,
+        15.3
+       ],
+       "mmBeforeTheFacingSkin": 3.19
+      },
+      {
+       "row": 12498,
+       "weldedToTheSkin": false,
+       "restMm": [
+        -36.1,
+        -91.0,
+        15.8
+       ],
+       "mmBeforeTheFacingSkin": 4.006
+      }
+     ],
+     "pieceRowsFirstWhoseWeldedPointsAllStandBehindOrLevel": [
+      22263,
+      22264,
+      22271
+     ]
+    }
+   }
+  }
+ ],
+ "rimRowsBackToTheEyeAtRest": 4,
+ "asMovesOfTheNamedShapes": {
+  "weights": {
+   "71": {
+    "viseme_E": 0.3176,
+    "viseme_I": 0.3608
+   },
+   "100": {
+    "viseme_SS": 0.8353,
+    "viseme_I": 0.0157
+   }
+  },
+  "matrixScale": 1.0,
+  "rowsMoved": 4,
+  "rowsMovedThatAreSkin": 2,
+  "rowsMovedThatAreThePiecesCopiesOfTheLoop": 2,
+  "greatestFurtherMoveMmAtWeight1": {
+   "viseme_E": 11.767,
+   "viseme_I": 11.767,
+   "viseme_SS": 9.499
+  },
+  "greatestPushMmAtTheTicksWeights": {
+   "71": 7.983,
+   "100": 8.119
+  },
+  "greatestMoveOfAnyRowMmAtWeight1AfterIt": {
+   "viseme_E": 20.742,
+   "viseme_I": 22.306,
+   "viseme_SS": 17.653
+  },
+  "greatestMoveOfAnyRowMmAtWeight1InTheFileAsItIs": {
+   "viseme_E": 18.042,
+   "viseme_I": 14.956,
+   "viseme_SS": 11.864
+  },
+  "rowsMovedOutsideTheNamedShapes": 0,
+  "restIsTheFiles": true
+ },
+ "beside": {
+  "name": "w7.fs1.n.film.glb",
+  "sha256": "c2ba657f49d23ba8bab35cf5374efac51be12cceac0d84590ec04ce7a81b9a7f",
+  "restPointsTheSame": true,
+  "greatestChangeOfARowMmAtWeight1FromItInTheFileAsItIs": {
+   "viseme_E": 7.016,
+   "viseme_I": 8.142,
+   "viseme_SS": 6.255
+  },
+  "greatestChangeOfARowMmAtWeight1FromItAfterTheSum": {
+   "viseme_E": 10.032,
+   "viseme_I": 8.633,
+   "viseme_SS": 6.648
+  },
+  "shapesOutsideTheNamedThatDifferFromIt": []
+ }
+}
