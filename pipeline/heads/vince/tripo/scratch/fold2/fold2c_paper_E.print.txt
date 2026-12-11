@@ -1,0 +1,60 @@
+capped: root 1671 MB, /dev/shm 3780 MB, memory 6988 MB free, 9:56:11 AM
+fold2c_paper_DE.py | FORM E on paper | root free at the start: 1670 MB (no run under 1,640 MB), /dev/shm 3779 MB | carried: /dev/shm/fold2_sheet/fold2_three_reads_3.py, 31345 B
+fold2_three_reads_3.py C | | root free at the start: 1670 MB (no run under 1,640 MB), /dev/shm 3779 MB | tip film public/assets/men/vince-head.film.glb blob 4bcaaff2541e780a61e9c549424e8c0e0a355568 | trial film /dev/shm/fold2/vince-head.film.glb blob 4aa3ba627f3681091b2132a18834e73624c521a9 | shade_sum.py blob e5be74ae838e075e1392561bb60b58b4c50c02d3 | the pose record /tmp/vh/pw/laugh.film.json blob 18b0ea1c21e54e2501fba5889d5bf20a709dd084 | camera 0,1.25,0.898,-0.827,1.26,0,13.3, 1280 x 720 | way2_forecast.py blob 256c11b2f5d1aaf2954c8cb30c8a3fbfa006f08a | line8_by_shape.py blob 1a061b3cba01512db40f7d5c5d19113422f3d150
+   the sheet's cell is the still's x 192..831, y 308..707; every x, y below is the CELL's. Boxes: box 1 x 310..330, y 232..242; box 2 x 410..428, y 215..230
+== 1. loaded: 28273 points of the head, 52072 triangles with the balls' | this tool's own projection of the tip's points against shade_sum.py's own X, Y, Z: apart by at most 0.00e+00 (px, m)
+   points that lie elsewhere in the trial at this pose: 98, lower along the still's up by 0.024 to 0.860 mm | 1 px is 0.362 mm at the lips (shade_sum.py's own number)
+   the tip  : box 1: middle on lower teeth 1 px, on upper teeth 0, not skin 114; of the 64 places a px, on lower teeth 13 places in 3 px | box 2: middle on lower teeth 3 px, on upper teeth 0, not skin 138; of the 64 places a px, on lower teeth 198 places in 14 px
+   the trial: box 1: middle on lower teeth 6 px, on upper teeth 0, not skin 126; of the 64 places a px, on lower teeth 293 places in 15 px | box 2: middle on lower teeth 10 px, on upper teeth 0, not skin 154; of the 64 places a px, on lower teeth 660 places in 27 px
+== the carried sum: /tmp/vh/excess/way2_forecast.py up to its line 'def wf(face):'; its line 'THE FORM found again' against Dec 10's kept line: one and the same, character for character: True (50.4 s so far) | THE FORM found again: rounds 1; places that move 71 (not fold 0), points 98; greatest drop 0.86 mm; greatest step 0.28 mm; each of mouthStretchLeft and mouthStretchRight would carry up to 0.96 mm more down
+   the sum's points against shade_sum.py's: 28273 against 28273; the form's moved points are the 98 that lie elsewhere in the trial, one for one: True | the page's own peak holds mouthStretchLeft 0.45, mouthStretchRight 0.45
+== the 21 points of the words: 21 at 12 places; every moved point at those places: 21; one and the same set: True
+== line 8's port carried: THE PORT AGAINST THE ROW'S OWN PRINT (points, median, over 10, over 20, greatest): the row (81, 16.7, 60, 25, 66.4), this tool (81, 16.7, 60, 25, 66.4): EQUAL | its points are the sum's points, one for one: True (51.3 s so far)
+== the placed film by git show of 85a2bb58: 9989532 B, blob by my own sum 4bcaaff2541e780a61e9c549424e8c0e0a355568, the commit's own word 4bcaaff2541e780a61e9c549424e8c0e0a355568, equal: True
+   mouthStretchLeft: 6091 rows; of the form's 98 points named in its rows: 98 | stored min y -0.0044587, max y 0.0027797 (m)
+   mouthStretchRight: 6348 rows; of the form's 98 points named in its rows: 98 | stored min y -0.0048273, max y 0.0027673 (m)
+== (1) THE HEIGHTS. All 21 at the tip's place: fold  13 of 134 over, highest  1.31 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.50 mm | the trial as made: fold   0 of 134 over, highest  0.45 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.50 mm
+   points of the 21 that the sum's stands() does not read: none | over 0.5 mm at the tip's place: 13: 5883, 5884, 5887, 6010, 6011, 6454, 6468, 6469, 27815, 27839, 27904, 27906, 27907 | not over: 8: 5939, 5941, 5942, 6487, 27826, 27827, 27828, 27908 | a drop lowers a point by its own length: height at the tip's place less the trial's drop against the trial's read height, apart by at most 0.00001 mm
+   places where the least drop would be more than the trial's own, the trial's kept: none
+   point | place | mm over the rim at the tip's place | the trial's drop mm | the least drop mm (to stand 0.48 mm over, 0.02 mm under the bar's 0.5; a margin) | its share of the trial's drop | mm over the rim read with the least-drop form laid
+    5883 | 12351 | 0.5725 | 0.5741 | 0.0925 | 0.161 | 0.4800
+    5884 | 12372 | 0.6995 | 0.5741 | 0.2195 | 0.382 | 0.4800
+    5887 | 12376 | 0.7273 | 0.2773 | 0.2473 | 0.892 | 0.4800
+    5939 | 12621 | -0.8003 | 0.2870 | 0.0000 | 0.000 | -0.8003
+    5941 | 12632 | -0.6223 | 0.2156 | 0.0000 | 0.000 | -0.6223
+    5942 | 12624 | -0.3287 | 0.1849 | 0.0000 | 0.000 | -0.3287
+    6010 | 12082 | 1.0398 | 0.5898 | 0.5598 | 0.949 | 0.4800
+    6011 | 12107 | 1.3111 | 0.8611 | 0.8311 | 0.965 | 0.4800
+    6454 | 14550 | 0.5621 | 0.3115 | 0.0821 | 0.264 | 0.4800
+    6468 | 14948 | 0.9172 | 0.4672 | 0.4372 | 0.936 | 0.4800
+    6469 | 15002 | 0.6727 | 0.3115 | 0.1927 | 0.619 | 0.4800
+    6487 | 14063 | 0.1529 | 0.1557 | 0.0000 | 0.000 | 0.1529
+   27815 | 12351 | 0.5725 | 0.5741 | 0.0925 | 0.161 | 0.4800
+   27826 | 12621 | -0.8003 | 0.2870 | 0.0000 | 0.000 | -0.8003
+   27827 | 12632 | -0.6223 | 0.2156 | 0.0000 | 0.000 | -0.6223
+   27828 | 12624 | -0.3287 | 0.1849 | 0.0000 | 0.000 | -0.3287
+   27839 | 12082 | 1.0398 | 0.5898 | 0.5598 | 0.949 | 0.4800
+   27904 | 14550 | 0.5621 | 0.3115 | 0.0821 | 0.264 | 0.4800
+   27906 | 14948 | 0.9172 | 0.4672 | 0.4372 | 0.936 | 0.4800
+   27907 | 15002 | 0.6727 | 0.3115 | 0.1927 | 0.619 | 0.4800
+   27908 | 14063 | 0.1529 | 0.1557 | 0.0000 | 0.000 | 0.1529
+== the head's own up at the pose, from the 98 moved points: (0.01075, 0.99871, 0.04958), length 1.00000; a point's own up apart from the mean by at most 0.00000; against the close still's up: cos 0.99904
+   the least-drop form's 21 points laid by shares against the tip's place less the least drop along the head's own up: apart by at most 1.42e-11 m
+== C. THE RIM'S OWN LINE RAISED. The pushed list /dev/shm/fold2_sheet/fold2_three_reads_C_list.txt (blob 4f6665b05c83dde98bce79c9d7961d831435437e): 6 points; this tool's own list: 6 points; one and the same, point for point and rise for rise: True
+   FORM E: 5982 is given 6009's rise 0.8311 mm; 5982 among the moved points: False, in the list before: False; the list now holds 7 points
+   mouthStretchLeft: of the list's 7 points named in its rows 7 (rows that a file would have to add: 0); stored min y -0.0044587, max y 0.0027797 m
+   mouthStretchRight: of the list's 7 points named in its rows 7 (rows that a file would have to add: 0); stored min y -0.0048273, max y 0.0027673 m
+   rises that would leave a stored min or max, NOT MADE: 0 points: none
+   P1's rim row and line 10's rows by the sum's own line():
+      the placed tip                          : fold  27 of 134 over, highest  1.31 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.50 mm
+      the 21 at the tip's place, rim as it is : fold  13 of 134 over, highest  1.31 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.50 mm
+      the 21 at the tip's place, rim RAISED   : fold   0 of 134 over, highest  0.48 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.59 mm
+      the 13 with the rim raised, mm over the rim: 5883 -0.2119, 5884 -0.0647, 5887 -0.0369, 6010 0.2087, 6011 0.4800, 6454 0.3681, 6468 0.4800, 6469 0.2355, 27815 -0.2119, 27839 0.2087, 27904 0.3681, 27906 0.4800, 27907 0.2355
+      line 8's row B (points, median, over 10, over 20, greatest): (81, 16.5, 61, 26, 77.5); greatest unrounded 77.4665; against 75.0: +2.4665 (the line NOT MET by name whatever it reads)
+      line 8's four greatest, point and degrees (off()'s values taken in the band's own order): 5982 77.4665, 6440 29.0411, 5945 28.6347, 5935 28.1437
+      teeth px at the close camera: box 1: middle on lower teeth 1 px, on upper teeth 0, not skin 114; of the 64 places a px, on lower teeth 20 places in 4 px | box 2: middle on lower teeth 3 px, on upper teeth 0, not skin 138; of the 64 places a px, on lower teeth 198 places in 14 px
+      stored min and max, the form's 98 rows with the 21 at the tip's place: mouthStretchLeft: y of the 98 rows -1.0937 to 0.1143 mm, every one inside the stored min and max: True; the rows' least and greatest after are the stored ones: True; rows that would be added: 0 | mouthStretchRight: y of the 98 rows -1.0870 to 0.0895 mm, every one inside the stored min and max: True; the rows' least and greatest after are the stored ones: True; rows that would be added: 0 | inside and 0 rows added: True
+== C AGAINST THE BARS AS WORDED (not reworded): H1 MET (box 1 1 against 1, box 2 3 against 3) | H2 MET (0 of 134 over, highest 0.48 mm) | rises not made 0 of 7 points | rows a file would have to add: mouthStretchLeft 0, mouthStretchRight 0
+NOT READ: what the raised rim does to the lips' line in a still, at rest or in any other face (the rise is laid on the two stretch shapes' carrier alone, as the trial's drop was); the seat; other ticks; the rough head; the toothpick, the body, the room, the light; the head's tests; the film's bytes; how any of it reads to the eye. In memory alone: no point is written to any file.
+ended; 65.2 s; peak memory 280 MB | root free at the end: 1670 MB, /dev/shm 3779 MB
+capped: exit 0
