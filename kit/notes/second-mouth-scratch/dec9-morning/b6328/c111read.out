@@ -1,0 +1,43 @@
+draws under the mount: eyeball_L<donnie_head (864 triangles, 434 points, side 2); eyeball_R<donnie_head (864 triangles, 434 points, side 2); hair<donnie_head (20576 triangles, 10542 points, side 2); head<donnie_head (22333 triangles, 12499 points, side 0); teeth_upper<donnie_head (1452 triangles, 804 points, side 0); teeth_lower<donnie_head (1452 triangles, 804 points, side 0)
+the check: loop point 2342 by the print's own sums at px 912.1, 540.5, 1155.5 mm from the eye, by the row's at 912.1, 540.5; loop point 1705 by the print's own sums at px 762.1, 545.9, 1158.3 mm from the eye, by the row's at 762.1, 545.9
+==== the picture's right ====
+the picture's right, box x 906 to 915, y 540 to 545: the box's px as drawn: head<donnie_head 555 front: 39 px (points 12177 to 12273), head<donnie_head 000 front: 21 px (points 1755 to 8511)
+the picture's right, the px under Lum 40 as drawn: head<donnie_head 555 front: 38 px (points 12177 to 12273), head<donnie_head 000 front: 2 px (points 1833 to 2104)
+px read: 60
+the dark px, the parts' name against the triangle drawn: hollow = head<donnie_head 555 front 38, skin = head<donnie_head 000 front 2
+the px named lower teeth, as drawn: head<donnie_head 555 front 1
+all px, the parts' name against the triangle drawn: hollow = head<donnie_head 555 front 38, skin = head<donnie_head 000 front 21, lower teeth = head<donnie_head 555 front 1
+px drawn as the head's 000: 21; their least points: 1755, 1809, 1833, 1899, 1956, 1976, 2104, 2106, 2145, 2221, 8511; of the 13 printed at the peak: 1755, 2106
+next behind the px drawn as 000: head<donnie_head 555 front 21
+the 000 px: 1153.7 to 1160.3 mm from the eye; the hollow next behind them: 16.8 to 24.0 mm behind (21 px)
+the 555 px: 39, 1154.5 to 1182.1 mm from the eye; the dark ones: 38, 1154.6 to 1182.1 mm
+the corner point stands 1155.5 mm from the eye; the dark 555 px stand -0.9 to 26.6 mm behind it; 10 to 35 mm behind: 27 of 38
+the 555 px by their least point: 12273 27, 12224 8, 12177 4
+   y 540: Hd 24 Hd 24 Hd 24 Hd 24 Hd 24 Hd 12 S. 41 S. 48 S. 57 S. 64
+   y 541: Hd 24 Hd 24 Hd 24 Hd 24 Hd 23 Hd  9 Sd 28 S. 44 S. 51 S. 61
+   y 542: Hd 24 Hd 24 Hd 24 Hd 24 Hd 20 Hd  7 Hd 12 S. 44 S. 48 S. 60
+   y 543: Hd 24 Hd 24 Hd 24 Hd 24 Hd 15 Hd  9 Hd 18 S. 58 S. 56 S. 65
+   y 544: Hd 24 Hd 24 Hd 24 Hd 23 Hd 10 Hd 14 H. 42 S. 66 S. 47 S. 74
+   y 545: Hd 24 Hd 24 Hd 24 Hd 21 Hd 11 Hd 28 S. 49 Sd 34 S. 57 S. 88
+   (H the hollow 555, S the head's 000, ? another; d under the dark cut; then Lum; x runs 906 to 915)
+==== the picture's left ====
+the picture's left, box x 759 to 768, y 545 to 550: the box's px as drawn: head<donnie_head 000 front: 30 px (points 1281 to 1704), head<donnie_head 555 front: 30 px (points 12201 to 12297)
+the picture's left, the px under Lum 40 as drawn: head<donnie_head 555 front: 27 px (points 12201 to 12297)
+px read: 60
+the dark px, the parts' name against the triangle drawn: hollow = head<donnie_head 555 front 27
+the px named lower teeth, as drawn: head<donnie_head 555 front 3, head<donnie_head 000 front 1
+all px, the parts' name against the triangle drawn: skin = head<donnie_head 000 front 29, hollow = head<donnie_head 555 front 27, lower teeth = head<donnie_head 555 front 3, lower teeth = head<donnie_head 000 front 1
+px drawn as the head's 000: 30; their least points: 1281, 1332, 1333, 1413, 1414, 1468, 1469, 1556, 1558, 1559, 1704; of the 13 printed at the peak: 1333, 1556, 1559
+next behind the px drawn as 000: head<donnie_head 555 front 30
+the 000 px: 1157.7 to 1164.9 mm from the eye; the hollow next behind them: 0.4 to 28.3 mm behind (30 px)
+the 555 px: 30, 1161.8 to 1187.7 mm from the eye; the dark ones: 27, 1161.8 to 1187.7 mm
+the corner point stands 1158.3 mm from the eye; the dark 555 px stand 3.5 to 29.4 mm behind it; 10 to 35 mm behind: 20 of 27
+the 555 px by their least point: 12297 14, 12201 8, 12296 8
+   y 545: S. 96 S. 92 S. 79 Hd 15 Hd 20 Hd 24 Hd 24 Hd 26 Hd 26 Hd 26
+   y 546: S.143 S.130 S.126 S. 98 Hd 22 Hd 25 Hd 25 Hd 26 Hd 26 Hd 26
+   y 547: S.157 S.154 S.153 S.138 S. 65 Hd 25 Hd 25 Hd 26 Hd 26 Hd 26
+   y 548: S.162 S.165 S.165 S.157 S.147 H. 88 Hd 26 Hd 26 Hd 26 Hd 26
+   y 549: S.164 S.169 S.166 S.164 S.163 S.158 H. 97 Hd 26 Hd 26 Hd 26
+   y 550: S.168 S.170 S.167 S.169 S.164 S.159 S.159 H.101 Hd 26 Hd 26
+   (H the hollow 555, S the head's 000, ? another; d under the dark cut; then Lum; x runs 759 to 768)
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
