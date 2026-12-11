@@ -247,6 +247,12 @@ const saidOf = (who: Man, from: string, r: Read): string =>
 //     degrees against 0.25 (the look's own turn -5.375 -> -4.977 degrees, drawn -4.976);
 //   - the clip's drawn step 8 of raise.3 begun after the sip's step 44 (1 step): 0.310 degrees against 0.25 (the
 //     look's own -7.826 -> -6.280, drawn -7.515).
+//
+// TONIGHT'S READ OF THOSE TWO ROWS, A NOTE AND NO PIN (the lead's B6043 (2), Dec 10, 2026; scratch): each reads 27 of
+// 551, against the pins 64 of 549 (sip.1) and 63 of 550 (sip.2). MEASURED 9:54 PM MT Dec 10, 2026, and again in the
+// whole read of 10:06 PM MT Dec 10 to 12:08 AM MT Dec 11. No pin and no bar is changed by this note; the two rows
+// stay RED BY NAME by B3598 (2). The 27 came with bb21df51 (his sips on an 18-step way home; the rows read 79 and 78
+// on the commit before it), with no change of src/faces/live.ts.
 const NOT_MET: Record<string, string> = {
   "Vince rest": "9 of 122",
   "Vince sip.1": "64 of 549",
