@@ -2619,24 +2619,34 @@ back and its status 0 after each. Prints: kit/notes/sal2/prints/b6290/.
 ROUGH. Each cell: today -> trial. Tests: G green, R red, - not read.
 | night | (a)-(e) test, first stop | hold from keys at touch, mm | (d) hold's largest step, mm (age) | (f)+(g) test: (f), (g) | (j) test: points | (h) test: largest step, mm (age); ticks over 60 | (i) test: ticks under, lowest mm under | ticks read by (h), (i) |
 |---|---|---|---|---|---|---|---|---|
-| 21 | -  -> R (c) | - -> 36.9 | - (-) -> 140.2 (12) | G -> G: 0 -> 0, 0 -> 0 | R -> G: 48 -> 0 | R -> R: 211.7 (16) -> 220.3 (12); 11 -> 11 | R -> R: 24, 42.6 -> 20, 30.9 | 85 |
-| 26 | -  -> R (c) | - -> 37.6 | - (-) -> 147.2 (12) | R -> R: 4 -> 4, 16 -> 16 | R -> R: 82 -> 33 | R -> R: 154.6 (16) -> 213.5 (12); 12 -> 10 | R -> G: 4, 12.5 -> -, 0 | 85 |
-| 28 | -  -> R (c) | - -> 41.1 | - (-) -> 167.1 (8) | G -> G: 0 -> 0, 0 -> 0 | R -> R: 92 -> 98 | R -> R: 177.3 (12) -> 249.1 (8); 13 -> 12 | R -> G: 4, 4.0 -> -, 0 | 85 |
-| 13 | -  -> R (c) | - -> 37.6 | - (-) -> 153.4 (12) | G -> G: 0 -> 0, 0 -> 0 | R -> R: 70 -> 4 | R -> R: 210.1 (16) -> 223.1 (12); 8 -> 7 | G -> G: -, 0 -> -, 0 | 85 |
-| 3 | -  -> R (c) | - -> 42.7 | - (-) -> 166.6 (8) | G -> G: 0 -> 0, 0 -> 0 | R -> R: 26 -> 22 | R -> R: 178.7 (12) -> 262.6 (8); 13 -> 12 | G -> G: -, 0 -> -, 0 | 85 |
-| 7 | -  -> R (c) | - -> 38.6 | - (-) -> 91.5 (12) | R -> R: 0 -> 0, 4 -> 8 | R -> R: 48 -> 13 | R -> R: 218.5 (4) -> 219.9 (4); 10 -> 11 | G -> G: -, 0 -> -, 0 | 85 |
-| 11 | -  -> R (a) | - -> 48.0 | - (-) -> 356.2 (0) | R -> R: 4 -> 4, 16 -> 16 | R -> R: 16 -> 16 | R -> R: 466.1 (12) -> 448.2 (12); 4 -> 4 | G -> G: -, 0 -> -, 0 | 41 |
-| 12 | -  -> R (c) | - -> 37.7 | - (-) -> 141.2 (12) | R -> R: 0 -> 0, 8 -> 8 | R -> R: 82 -> 25 | R -> R: 216.4 (84) -> 279.7 (8); 14 -> 12 | G -> G: -, 0 -> -, 0 | 85 |
-| 14 | -  -> R (a) | - -> 48.0 | - (-) -> 385.1 (0) | - -> G: - -> 0, - -> 0 | - -> G: - -> 0 | - -> R: - (-) -> 454.0 (12); - -> 5 | G -> G: -, 0 -> -, 0 | 41 |
-| 16 | -  -> R (a) | - -> 50.2 | - (-) -> 261.4 (0) | - -> R: - -> 0, - -> 4 | - -> R: - -> 4 | - -> R: - (-) -> 388.1 (8); - -> 5 | G -> G: -, 0 -> -, 0 | 41 |
-| 27 | -  -> R (a) | - -> 50.0 | - (-) -> 297.1 (0) | - -> R: - -> 4, - -> 16 | - -> R: - -> 16 | - -> R: - (-) -> 410.8 (8); - -> 3 | G -> G: -, 0 -> -, 0 | 41 |
-| 29 | -  -> R (c) | - -> 41.6 | - (-) -> 166.1 (8) | - -> G: - -> 0, - -> 0 | - -> R: - -> 89 | - -> R: - (-) -> 276.4 (8); - -> 13 | G -> G: -, 0 -> -, 0 | 85 |
+| 21 | R (c) -> R (c) | 36.9 -> 36.9 | 102.1 (16) -> 140.2 (12) | G -> G: 0 -> 0, 0 -> 0 | R -> G: 48 -> 0 | R -> R: 211.7 (16) -> 220.3 (12); 11 -> 11 | R -> R: 24, 42.6 -> 20, 30.9 | 85 |
+| 26 | R (c) -> R (c) | 37.6 -> 37.6 | 101.9 (16) -> 147.2 (12) | R -> R: 4 -> 4, 16 -> 16 | R -> R: 82 -> 33 | R -> R: 154.6 (16) -> 213.5 (12); 12 -> 10 | R -> G: 4, 12.5 -> -, 0 | 85 |
+| 28 | R (c) -> R (c) | 41.1 -> 41.1 | 109.0 (8) -> 167.1 (8) | G -> G: 0 -> 0, 0 -> 0 | R -> R: 92 -> 98 | R -> R: 177.3 (12) -> 249.1 (8); 13 -> 12 | R -> G: 4, 4.0 -> -, 0 | 85 |
+| 13 | R (c) -> R (c) | 37.6 -> 37.6 | 103.3 (16) -> 153.4 (12) | G -> G: 0 -> 0, 0 -> 0 | R -> R: 70 -> 4 | R -> R: 210.1 (16) -> 223.1 (12); 8 -> 7 | G -> G: -, 0 -> -, 0 | 85 |
+| 3 | R (c) -> R (c) | 42.7 -> 42.7 | 108.8 (8) -> 166.6 (8) | G -> G: 0 -> 0, 0 -> 0 | R -> R: 26 -> 22 | R -> R: 178.7 (12) -> 262.6 (8); 13 -> 12 | G -> G: -, 0 -> -, 0 | 85 |
+| 7 | R (c) -> R (c) | 38.6 -> 38.6 | 86.5 (44) -> 91.5 (12) | R -> R: 0 -> 0, 4 -> 8 | R -> R: 48 -> 13 | R -> R: 218.5 (4) -> 219.9 (4); 10 -> 11 | G -> G: -, 0 -> -, 0 | 85 |
+| 11 | R (a) -> R (a) | 48.0 -> 48.0 | 356.2 (0) -> 356.2 (0) | R -> R: 4 -> 4, 16 -> 16 | R -> R: 16 -> 16 | R -> R: 466.1 (12) -> 448.2 (12); 4 -> 4 | G -> G: -, 0 -> -, 0 | 41 |
+| 12 | R (c) -> R (c) | 37.7 -> 37.7 | 103.6 (16) -> 141.2 (12) | R -> R: 0 -> 0, 8 -> 8 | R -> R: 82 -> 25 | R -> R: 216.4 (84) -> 279.7 (8); 14 -> 12 | G -> G: -, 0 -> -, 0 | 85 |
+| 14 | R (a) -> R (a) | 48.0 -> 48.0 | 385.1 (0) -> 385.1 (0) | G -> G: 0 -> 0, 0 -> 0 | G -> G: 0 -> 0 | R -> R: 410.4 (12) -> 454.0 (12); 4 -> 5 | G -> G: -, 0 -> -, 0 | 41 |
+| 16 | R (a) -> R (a) | 50.2 -> 50.2 | 261.4 (0) -> 261.4 (0) | R -> R: 0 -> 0, 4 -> 4 | R -> R: 4 -> 4 | R -> R: 375.9 (8) -> 388.1 (8); 5 -> 5 | G -> G: -, 0 -> -, 0 | 41 |
+| 27 | R (a) -> R (a) | 50.0 -> 50.0 | 297.1 (0) -> 297.1 (0) | R -> R: 4 -> 4, 16 -> 16 | R -> R: 16 -> 16 | R -> R: 410.1 (8) -> 410.8 (8); 4 -> 3 | G -> G: -, 0 -> -, 0 | 41 |
+| 29 | R (c) -> R (c) | 41.6 -> 41.6 | 108.5 (8) -> 166.1 (8) | G -> G: 0 -> 0, 0 -> 0 | R -> R: 114 -> 89 | R -> R: 195.0 (12) -> 276.4 (8); 14 -> 13 | G -> G: -, 0 -> -, 0 | 85 |
 
 FILM. Each cell: today -> trial. Tests: G green, R red, - not read.
 | night | (a)-(e) test, first stop | hold from keys at touch, mm | (d) hold's largest step, mm (age) | (f)+(g) test: (f), (g) | (j) test: points | (h) test: largest step, mm (age); ticks over 60 | (i) test: ticks under, lowest mm under | ticks read by (h), (i) |
 |---|---|---|---|---|---|---|---|---|
-| 21 | -  -> R (c) | - -> 36.9 | - (-) -> 140.2 (12) | - -> G: - -> 0, - -> 0 | - -> G: - -> 0 | - -> R: - (-) -> 220.3 (12); - -> 11 | R -> R: 24, 42.6 -> 20, 30.9 | 85 |
-| 26 | -  -> R (c) | - -> 37.6 | - (-) -> 147.2 (12) | - -> R: - -> 4, - -> 80 | - -> R: - -> 109 | - -> R: - (-) -> 213.5 (12); - -> 10 | R -> G: 4, 12.5 -> -, 0 | 85 |
+| 21 | R (c) -> R (c) | 36.9 -> 36.9 | 102.1 (16) -> 140.2 (12) | G -> G: 0 -> 0, 0 -> 0 | R -> G: 92 -> 0 | R -> R: 211.7 (16) -> 220.3 (12); 11 -> 11 | R -> R: 24, 42.6 -> 20, 30.9 | 85 |
+| 26 | R (c) -> R (c) | 37.6 -> 37.6 | 101.9 (16) -> 147.2 (12) | R -> R: 4 -> 4, 80 -> 80 | R -> R: 213 -> 109 | R -> R: 154.6 (16) -> 213.5 (12); 12 -> 10 | R -> G: 4, 12.5 -> -, 0 | 85 |
+| 28 | R (c) -> R (c) | 41.1 -> 41.1 | 109.0 (8) -> 167.1 (8) | G -> G: 0 -> 0, 0 -> 0 | R -> R: 182 -> 188 | R -> R: 177.3 (12) -> 249.1 (8); 13 -> 12 | R -> G: 4, 4.0 -> -, 0 | 85 |
+| 13 | R (c) -> R (c) | 37.6 -> 37.6 | 103.3 (16) -> 153.4 (12) | G -> G: 0 -> 0, 0 -> 0 | R -> R: 138 -> 10 | R -> R: 210.1 (16) -> 223.1 (12); 8 -> 7 | G -> G: -, 0 -> -, 0 | 85 |
+| 3 | R (c) -> R (c) | 42.7 -> 42.7 | 108.8 (8) -> 166.6 (8) | G -> G: 0 -> 0, 0 -> 0 | R -> R: 48 -> 50 | R -> R: 178.7 (12) -> 262.6 (8); 13 -> 12 | G -> G: -, 0 -> -, 0 | 85 |
+| 7 | R (c) -> R (c) | 38.6 -> 38.6 | 86.5 (44) -> 91.5 (12) | R -> R: 0 -> 0, 4 -> 32 | R -> R: 110 -> 48 | R -> R: 218.5 (4) -> 219.9 (4); 10 -> 11 | G -> G: -, 0 -> -, 0 | 85 |
+| 11 | -  -> R (a) | - -> 48.0 | - (-) -> 356.2 (0) | R -> R: 4 -> 4, 72 -> 72 | R -> R: 72 -> 72 | R -> R: 466.1 (12) -> 448.2 (12); 4 -> 4 | G -> G: -, 0 -> -, 0 | 41 |
+| 12 | -  -> R (c) | - -> 37.7 | - (-) -> 141.2 (12) | R -> R: 0 -> 0, 56 -> 56 | R -> R: 197 -> 88 | R -> R: 216.4 (84) -> 279.7 (8); 14 -> 12 | G -> G: -, 0 -> -, 0 | 85 |
+| 14 | R (a) -> R (a) | 48.0 -> 48.0 | 385.1 (0) -> 385.1 (0) | G -> G: 0 -> 0, 0 -> 0 | G -> G: 0 -> 0 | R -> R: 410.4 (12) -> 454.0 (12); 4 -> 5 | G -> G: -, 0 -> -, 0 | 41 |
+| 16 | R (a) -> R (a) | 50.2 -> 50.2 | 261.4 (0) -> 261.4 (0) | R -> R: 0 -> 0, 44 -> 44 | R -> R: 44 -> 44 | R -> R: 375.9 (8) -> 388.1 (8); 5 -> 5 | G -> G: -, 0 -> -, 0 | 41 |
+| 27 | R (a) -> R (a) | 50.0 -> 50.0 | 297.1 (0) -> 297.1 (0) | R -> R: 4 -> 4, 68 -> 68 | R -> R: 68 -> 68 | R -> R: 410.1 (8) -> 410.8 (8); 4 -> 3 | G -> G: -, 0 -> -, 0 | 41 |
+| 29 | R (c) -> R (c) | 41.6 -> 41.6 | 108.5 (8) -> 166.1 (8) | G -> G: 0 -> 0, 0 -> 0 | R -> R: 201 -> 192 | R -> R: 195.0 (12) -> 276.4 (8); 14 -> 13 | G -> G: -, 0 -> -, 0 | 85 |
 
 READING, misses first:
 - THE AIM IS NOT MET. Row (i) stays RED on night 21: 20 ticks (ages 20 to 39), the lowest 30.9 mm under at age 28, the touch
@@ -2646,8 +2656,11 @@ READING, misses first:
   age): in the trial the joint's low pass comes one whole step sooner, at age 8, where it is still lower than the felt's top
   but outside the 600 mm edge: night 26 10.2 mm lower at 623 mm from the centre, night 28 14.3 at 631, night 21 21.5 at 612,
   night 13 26.5 at 649 (today, at age 12: 12.5 at 590, 4.0 at 595, 34.1 at 582, 26.5 at 609). Inside the edge the trial's lowest
-  on nights 26 and 28 is +45.2 and +52.5 mm. The row reads green; whether the arm's skin clears the rail on that pass is
-  UNKNOWN (no skin read here; the arm's skin under the felt's top stays a found fault, unmended).
+  on nights 26 and 28 is +45.2 and +52.5 mm. THE ROW'S GREEN ON NIGHTS 26 AND 28 HOLDS ONLY BY THE
+  EDGE'S LINE: the joint 10.2 and 14.3 mm lower than the felt's top, 23 and 31 mm outside the edge; skin against the rail UNKNOWN
+  (no skin read here; the arm's skin under the felt's top stays a found fault, unmended). The same on night 13 in the trial (26.5
+  mm lower, 49 mm outside) and ON TODAY'S JOIN on night 13 at age 12 (26.5 mm lower, 9 mm outside): green only by the edge's
+  line, skin against the rail UNKNOWN.
 - ROW (d) IS WORSE, as forecast and by more on night 3 than forecast: the hold's largest step in the trial is 140.2 to 167.1 mm on
   seven of the eight nights with a whole take (ages 8 or 12), 91.5 on night 7; today's is in the same table. The 60 mm whole-step rule stands;
   the trial breaks it by more than today does.
@@ -2663,8 +2676,23 @@ READING, misses first:
   27's 20.0 is outside the 15 mm I gave.
 - PRINTED BESIDE IT, today's join, not a row: on the way home at age 44 the joint is lower than the felt's top and 1 to 6 mm
   OUTSIDE the edge on nights 21, 26, 13, 7, 11, 12, 14, 16, 27 (1.4 to 9.7 mm lower, 601 to 606 mm from the centre). Row (i) is
-  green there by those 1 to 6 mm.
-- AT THE TIME OF THIS PRINT the film runs of the trial and today's rough runs beside it are still going; the tables above hold what had ended. A cell "-" is not read.
+  green there ONLY BY THE EDGE'S LINE, by those 1 to 6 mm; skin against the rail UNKNOWN. By night, mm lower than the felt's top
+  / mm from the centre: 21: 9.7 / 601; 26: 4.1 / 606; 13: 2.7 / 606; 7: 4.6 / 605; 11: 1.6 / 604; 12: 2.7 / 606; 14: 1.4 / 604;
+  16: 4.0 / 602; 27: 4.0 / 602. The trial is the same there (ages after 28 are unchanged).
+- FILM (the trial's 12 runs 9:13 to 9:24 AM; today's film beside, words e964b819, 10 runs 9:35 to 9:45 AM, nights 11 and 12 from
+  section 41): rows (h), (i) and the hold's numbers are the same ticks and mm as rough on every night, today and trial. Row (i)
+  on film: red on night 21 (20 ticks, 30.9 mm), green on 26 and 28 BY THE EDGE'S LINE as above, green on the other nine. Row (j)
+  on film: green on night 21 (92 points to 0); 213 to 109 on night 26, 138 to 10 on 13, 110 to 48 on 7, 197 to 88 on 12; 182 to
+  188 on 28, 48 to 50 on 3. MISS: night 7's (g) on film is 32 points where today has 4 (I gave "within 8"); red in both.
+- NO TEST THAT IS GREEN ON TODAY'S JOIN IS RED ON THE TRIAL, rough or film, on the 12 nights (the tables above, every row read on
+  both; the "-" cells of nights 11 and 12 on film are the (a) to (e) test, not read on today's film: UNKNOWN).
+- TODAY'S JOIN, rows (a) to (e) on the ten nights not read before: the test is RED on all 12, rough (stopping at (c) on the eight
+  nights with a whole take and at (a) on nights 11, 14, 16, 27); the hold's largest step today is 101.9 to 109.0 mm (86.5 on night
+  7), on nights 11, 14, 16, 27 it is 261.4 to 385.1 mm at age 0 in both.
+- Runs: the trial 24 (8:57 to 9:24 AM), today's rough 12 (9:24 to 9:35 AM), today's film 10 (9:35 to 9:45
+  AM); one process at a time; lowest disk 1,580 MB; the tree's status 0 after each (state lines "B6290-a").
+- CLOSED BY B6314 (2): the trial 48f5bd8d is NOT MET IN SUBSTANCE: not placed, not named, not offered; it stays on scratch as a
+  read.
 WHICH WAY FIRST, AFTER THE RUN. (A) was tried first because it is my file. By this print (A) cannot meet the aim: it does not
 reach night 21's touch, it makes rows (d) and (h) worse, and its green on nights 26 and 28 is the edge's line. (B), a floor under
 the joint in the arm's rig, is the one way of the two that by sum reaches all three nights; it is in serve.ts, not mine, not
@@ -2781,7 +2809,10 @@ reading 41 ticks on nights 11, 14, 16, 27. The elbow's side on the reach is the 
 ADDED Dec 11 (section 43): B6290. (3) ROWS (h), (i) ON AGES 41 TO 84 OF NIGHTS 11, 14, 16, 27: row (i) 0 ticks, rough and film
 (that UNKNOWN is closed); row (h) over 60 mm there on all four. (5) WAY (A), SCRATCH TRIAL 48f5bd8d (agent/sal2-elbow-over-felt-
 trial; keys.ts alone): NOT MET IN SUBSTANCE, not named, offered or laid: row (i) stays RED on night 21 (20 ticks, 30.9 mm under,
-at the touch); green on nights 26, 28 by the edge's line (the joint 10.2, 14.3 mm lower than the felt's top 23, 31 mm outside
-the edge at age 8); rows (d), (h) worse. (4)(B) THE POLE'S FLOOR: on paper by sum, in serve.ts, not mine, NOT BUILT. FOUND,
+at the touch); green on nights 26, 28 ONLY BY THE EDGE'S LINE (the joint 10.2, 14.3 mm lower than the felt's top 23, 31 mm outside
+the edge at age 8; skin against the rail UNKNOWN); rows (d), (h) worse; closed NOT MET in substance by B6314 (2). ON TODAY'S JOIN
+row (i)'s green holds ONLY BY THE EDGE'S LINE at age 44 on 9 of the 12 nights (21, 26, 13, 7, 11, 12, 14, 16, 27: the joint 1.4
+to 9.7 mm lower than the felt's top, 1 to 6 mm outside the edge) and on night 13 at age 12 (26.5 mm lower, 9 mm outside); skin
+against the rail UNKNOWN. (4)(B) THE POLE'S FLOOR: on paper by sum, in serve.ts, not mine, NOT BUILT. FOUND,
 UNMENDED, BY NAME, as before: the joint of his right elbow under the felt inside the table's edge on nights 21, 26, 28 (today's
 join). ROW (i) IS GREEN ON NIGHTS 3 AND 7 ALONE AS WRITTEN. Row (h) NOT MET by name.
