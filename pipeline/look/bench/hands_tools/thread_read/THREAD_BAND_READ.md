@@ -67,3 +67,34 @@ this noon read 1.392 and 1.442.
 - It does not say which band the bar should name. It moves no bar and offers no mend.
 - Seven of the copies' eleven cuffs are not read here (their hem lines for this tool are not laid); frames 833 and
   1500 are not read by this band.
+
+## The cloth by the rows on the sheets themselves, added 21:03 MT (sheet_cloth.py; the colour sheets alone, no draw, no still)
+
+The row "thread close by the rows" stays red by name, with no bar. This reads what "What makes ours paler by the
+rows: UNKNOWN, not read" above left open, on the two tiers' colour sheets as made in /tmp from the standing script
+(the sheets sheet_row.py read). The cloth on a line is its texels that do not read as thread. The two bands above
+are turned from W into the sheet's v by 69 mm a W and 291 mm a whole v (recorded sizes; a sum): 0.020 W is 0.0047
+of v, 1.4 mm. Print: `t_sheet_cloth.txt`.
+
+| the cloth within 0.020 W of the rows over the box's cloth | film | rough |
+|---|---|---|
+| on the sheet, line by line | 1.021 (by the first row 1.010, by the second 1.033) | 0.999 (0.990 and 1.008) |
+| on the sheet, texel by texel | 1.004 | 0.988 |
+| in the stills, as recorded above (STATED) | 1.025 to 1.045 on ours' four; the copies 0.921 to 0.961 | |
+
+- On the sheets the cloth by the rows stands at the box's own level (0.988 to 1.021): not paler, as the stills
+  read it, and not darker, as the copies' is.
+- Does the lip's wide pale band reach the rows? By file its seam term (0.36 at v 0.186, falling over 0.011 of v)
+  is 0.05 to 0.06 at the first row, 0.09 to 0.19 on the row's hem side and nil at the second row; the hem's even rim is nil
+  at both. On the same lines the trough takes up to 0.07 to 0.10. The two meet: the lines on the first row's hem
+  side read 0.967 to 1.007 of the box's cloth (rough) and 0.966 to 0.997 (film). The pale band itself stands further out:
+  1.04 to 1.19 from v 0.179 to 0.190, 2.4 to 5.6 mm past the first row.
+- The trough's own lines read 0.949 to 0.978 of the box's cloth, one to two texels each side of a row on rough.
+- So what the stills hold over the sheets (0.02 to 0.06) is not laid on the colour sheet. Set beside, not proven:
+  a px of the still spans about 1.5 texels on film and 0.8 on rough, and the thread beside it reads 1.39 to
+  1.57 of the cloth on the sheets; the normal sheet tilts the thread's flanks 28 to 34 degrees each way (this
+  evening's read). Which of them holds it: UNKNOWN.
+- Against the copies the difference is the other way and larger (0.92 to 0.96): their cloth by the rows is darker
+  than their box's. The script lays a trough 0.6 to 1.2 mm wide each side that lowers a line by 2 to 5 in 100.
+
+No trial is offered. No bar is moved.

@@ -589,3 +589,11 @@ Four rows carried since the morning, by file read and the records alone (nothing
   tool's whole reads 0.125 as set and 0.083 to 0.145 with its limits moved one step, against the recorded 0.104: the
   control did not come back. The picture tool of the recorded 0.104 is found in no file: its limits UNKNOWN. The
   bar stands as written.
+
+## Added 21:03 MT (no row above is taken away)
+
+- The thread close by the rows (red by name, no bar), read on the colour sheets themselves (THREAD_BAND_READ.md,
+  sheet_cloth.py in thread_read/; no draw): the cloth within 0.020 W of the rows stands at the box's own level on
+  the sheets (0.988 to 1.021), where the stills read it paler (1.025 to 1.045) and the copies' is darker (0.921 to
+  0.961). The lip's wide pale band stands 2.4 to 5.6 mm past the first row; its foot at the row is met by the
+  trough. What the stills hold over the sheets (0.02 to 0.06) is not on the colour sheet: UNKNOWN which part holds it.
