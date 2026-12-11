@@ -25,7 +25,8 @@ J3  THE LINE'S DARK, the middle over the 28 columns (px high by the half-way mar
        the first make's rough (C, bare, P10, P00, P20)   2.0 to 3.0 | 1.0 to 1.5 ; 0.39 to 0.43   (that make: CLOSED NOT MET by B5964 (2), G1)
     [line_height.print.txt, line_height_panel.print.txt, line_height_makes.print.txt]
 J4  R1 (line 12; the bar's words: no less than 0.51; the reader's own text gives the copy as 0.56): the fifth make's rough reads 0.882 to 0.990 at the
-    seven rests [line_paint_5.stills.print.txt]. The bar has no upper side; U1 and U3 have none either; U2 has one (4.0).
+    seven rests [line_paint_5.stills.print.txt]. R1's bar has no upper side; U3's middle (no less than 1.0) has none; U2 has one (4.0); U1 and U3's first half count columns with none.
+    [J4's last sentence corrected at this print's second push: the first said "U1 and U3 have none either", which was loosely put.]
 
 WHAT J SAYS AND DOES NOT: the rows of record stand as printed and mailed: with the fifth make R1, R2, U2, U3, U4 MET and U1 NOT MET on rough at the
 rests as Reports 270 to 272 gave them. J says what those numbers stand on: the line's px at 0.03 to 0.04 of the skin's brightness where the copy's
