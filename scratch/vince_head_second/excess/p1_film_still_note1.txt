@@ -1,0 +1,32 @@
+p1_film_still_note1.txt -- the forecast of p1_film_still_words.txt against the read, written 1:31:50 AM MT, Friday December 11, by
+/root/vince_head_second, after reading not_met_table.p1_film_still.print.txt (84 lines; 40.3 s, peak memory 300 MB, exit 0; root
+1,669 MB before and after; clone status 0 lines). READ ON SCREEN at a cut of 700 characters: ONE line is longer (line 44, 1,946
+characters, the list of the 69 triangles by number and corners); of it I read the first 700 characters; the print holds it whole.
+Every number MEASURED by that print. No make, no draw, no test, no bar. No word on how the still reads to the eye.
+
+THE READ. Placed film 4bcaaff2; kept still /tmp/vh/lower4/drawB/vince_film_seat_laugh.png (blob bf04a420...; drawn Dec 10, 4:32 AM,
+its log: head 4bcaaff2); the still's weights line and the pose record of Dec 9 hold the same shapes within 0.0001 and give poses
+0.0000 mm apart on the fold's points; 1 px is 2.175 mm at the lips.
+ Fold points within 36 mm of the middle with a rim edge over them: 134; over 0.5 mm over the rim: 27, the highest 1.31 mm (point 6011).
+ Fold triangles: 484; holding a point over the rim: 69; their area with nothing before them 12.47 px.
+ Places whose NEAREST surface (of the head's file) is such a triangle:
+   the px's middle  12 places in 12 px | covered but something nearer: 0
+   pattern A        25 places in 16 px (7 px with 1 of 4, 9 px with 2 of 4) | 2 nearer: the lower lip's showing skin
+   pattern B        34 places in 27 px (20 px with 1, 7 px with 2) | 0 nearer
+   the 64           527 places in 41 px = 8.23 px of area; 3 px with 32 or more of 64; none with all 64; the greatest 37 of 64
+ The px under A, B or the middle: 28, each with the still's colour and its four neighbours in the print (lines 51 to 78).
+ Beside: the rough (p1_seat_still.print): 3 of 27 points, 10 triangles; A 6 places in 5 px, B 7 in 5 px. The sum of
+ way2_forecast (film): 7.6 px of area; here 8.23 by the 64.
+
+FORECAST AGAINST THE READ.
+ F1 (134; 27; 1.31 mm; both poses alike): HELD.
+ F2 (A and B: 12 to 40 places in 6 to 20 px; the 64: 250 to 700): A 25 in 16 px HELD; B 34 places HELD, in 27 px: WRONG (over 20);
+    the 64: 527 HELD.
+ F3 (shapes the same within 0.0001; poses under 0.01 mm apart): True; 0.0000 mm. HELD.
+
+WHAT IT MEASURES AND WHAT IT DOES NOT. Row P1 on film now has a count in a kept still of the placed film from the seat, as the
+rough has. No px holds such a triangle at all of its places; under the 4-place patterns no px holds more than 2 of 4. NOT read:
+which tree and which light's file drew that still (its log does not say); the drawer's own 16 places; whether the toothpick, the
+body or the room stands before these px. Row P1 stays NOT MET on both tiers by name: film 27 of 134 points over 0.5 mm over the rim
+against a bar of 0, rough 3 of 27. The table's words "NOT COUNTED in a still" for P1 are behind this read on both tiers; the table
+is not reworded (a dated note beside it when the lead says where).
