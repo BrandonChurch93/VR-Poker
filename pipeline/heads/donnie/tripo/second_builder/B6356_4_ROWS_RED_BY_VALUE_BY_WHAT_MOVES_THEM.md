@@ -2354,3 +2354,19 @@ Neither counts near-black px of the mouth's inside with the grade
 on and off, so what the light's blocks do to a near-black product
 stays UNKNOWN by me; the search's words are now true as written
 here, not as written above.
+
+### Rough's 5 corner points at their place in the fitted rough. FORECAST, before any run (1:53 PM MT)
+
+The forecast line left NOT ANSWERED at 1:43 PM, asked again with a
+reader that can answer what a place can answer. A READ THAT TAKES
+IN A FITTED FILE: nothing MET. By file only: new reader
+named_points_of_a_head_file_at_their_place_in_its_fitted_file.py
+on points 2867, 2868, 2869, 6494, 6528 of rough 0ede6f9a (his
+record's five) in fitted 6d6ee6fb.
+Forecast, not sure:
+- each of the 5 reads under 0.1 in the head file and has 2 points
+  of the head file at its place (itself and its partner);
+- at each place the fitted rough holds 2 points, all mark 0, all
+  at 0.9 or over, each used by one row or more (the fit keeps the
+  three rows and sets their colour off). If the fit dropped the
+  rows the place would hold 1 point, or a point no row uses.
