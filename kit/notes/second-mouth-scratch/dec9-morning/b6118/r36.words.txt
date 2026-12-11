@@ -1,0 +1,12 @@
+r36, words and forecast before the read. Written 2:27:15 AM MT Dec 11, 2026 (clock read). B6118 (3): "For rows 3, 4 and 6 say beside them, by files alone and no draw,
+what in the tip's film differs from bcbbbe7c's at the places those rows read." Paper and files alone: python3 -B r36.py. No draw, no make, no light, no bar.
+WHAT IS READ: (a) the two fit files (the tip bfa3d3fa, bcbbbe7c): the keys that name the ends' shade and the lower edge on film. (b) the paint the two film files
+  hold on the upper teeth's points, at rest, by bands across the row: an end sixth at each side over the middle third (row 3's bands), the outermost 8 in 100.
+  (c) the lower edge in the page's pose by c98.py's reader and the page's own level-run rule (row 4), with the check against the page's outline counts.
+WHAT IT CANNOT READ: the light. Rows 3 and 6 read the picture as lit; the paint a file holds is one part of that. Row 6's own places (the last 20 px into each
+  corner) are px of a draw; the nearest thing by files is the paint of the outermost points. Which side is his left is not named in this print.
+MEASURED already, before these words (a diff of the two fit files, 28 keys of 148 differ): bcbbbe7c's fit holds teethEndsShade.film (left 1.0 at 11 mm down to 0.53 at
+  26.7; right down to 0.45 at 26.5) and upperRow.edgeByTier.film (6 teeth, notch 0.6 mm, step 1.2 mm); the tip's fit holds neither key.
+FORECAST: (b) the tip's end sixths' paint 0.93 to 1.05 of its middle; bcbbbe7c's 0.60 to 0.90 of its middle, one side under the other. (c) the check met on both
+  (outline within 30 px, columns within 1); the level run by files within 2 px of the page's: the tip 15 to 19, bcbbbe7c 11 to 15; the tip's ends about as tall as
+  its middle (0.95 to 1.10), bcbbbe7c's 0.70 to 0.85. If the check misses, (c) rules nothing and I say so.
