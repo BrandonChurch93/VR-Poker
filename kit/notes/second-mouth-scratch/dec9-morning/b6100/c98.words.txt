@@ -1,0 +1,15 @@
+c98, words before the run. Written 1:59:44 AM MT Dec 11, 2026 (clock read). B6100 (3), one more read by files. No draw, no light, no bar, nothing made.
+WHAT I READ IN THE PAGE'S FILE (/tmp/l41/mouthpage.ts lines 437 to 503, a copy; my file, not changed): the outline is the piece of px over Lum 127 of the outline
+  picture, and its px count is the SUM OF EACH COLUMN'S RUN from its top to its end. The picture is drawn with the page's samples, so a px a tooth covers in part can
+  pass Lum 127. The parts' picture is drawn the same way: a px is called skin when all three of its channels pass 127, which a px shared by a tooth and the skin
+  does, and by the channels' rule a px shared by a tooth and the hollow does too. So an edge px can be outline and "skin" at once. That would be the 66 px.
+THE ONE THING CHANGED from c92c (B2983): each px is read at FOUR places (a 2 by 2 grid; the page's own sample places are UNKNOWN to me) and not at its middle.
+  Outline px by two rules named here: A, one place or more of the four is the upper teeth's; B, two or more.
+THE CHECK, said before the run: the rule whose sum of column runs lies nearer the page's on the BASE (2379 px in 132 columns) is taken; then on the TRIAL its sum
+  must lie within 30 px of the page's 2252 and its columns within 1 of 126. If not, no column is named.
+WHAT IT PRINTS per column: the outline's top; the first px down that is the teeth's at all four places; the px between them that the parts' rule would call skin
+  (the run inside the outline over the first whole tooth px). Then the column where that run is tallest, its top and bottom rows, and the same column on the other file.
+  Beside, the page's log: dark px inside the outline's own run, 21 on the trial and 7 on the base. Dark px are a part of the px counted here.
+FORECAST (a guess): rule B is taken; the check is met; the trial's tallest run is 12 px or more in one column at his left end (page x 880 or more); the base's
+  same column holds 5 or fewer; the sums are 21 or more and 7 or more.
+WHAT IT STILL CANNOT PRINT: which px are dark. The column named is a stand-in by files and is called so.
