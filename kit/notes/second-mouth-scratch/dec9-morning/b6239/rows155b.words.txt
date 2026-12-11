@@ -1,0 +1,28 @@
+rows155b, WORDS AND FORECAST, written 7:03:50 AM MT Dec 11 (clock read), before the run. OPENED BY THE LEAD'S WORD: B6239 (2), 7:00 AM MT:
+"Your default read goes on: from the head's file alone, which triangles stand at y 155 to 157 of the box in the band's columns and
+what parts they carry. Words first, no draw." A read at rest: no draw, nothing made, no file changed, nothing of the head's mended.
+WHY A SECOND TOOL: rows155.py (run 6:55 AM, Mail 448) failed its own check and laid the head flat. The draw is from a near eye, so a
+  thing behind the lip stands rows off in a flat laying. rows155b.py lays from a near eye.
+WHAT IT DOES: python3 /tmp/l99/rows155b.py /tmp/s113/base.film.glb /tmp/l99/page_c103.film.log /tmp/l99/page_c104.film.log
+  - poses the head's draw and the two teeth nodes of the film file with the peak's shapes (each node by the shapes it names);
+  - the eye is not in the file. Three numbers are fitted: its tilt over the level, its distance, the picture's row offset. They are
+    fitted so that the nearest all-skin triangle's mean rest y and z, row by row, give c104's own printed rest y and z on rows y 159
+    to 185 of the box. The picture's middle column is set by the two lip corners, as in gradeopen.py. The test's FOV of 26.3 is used.
+  - then, at each px of rows y 150 to 161 in the band's 35 columns: what is nearest the eye among the head's triangles of any part
+    and the two teeth nodes (a one-sided draw shows its front faces only, as the card draws it); the parts those triangles carry;
+    how many of the head's tops read white by the test's own colours; the paint's Lum by the file; the rest place.
+WEAKNESSES, said first: the eye is fitted, not read; a fit can hold on its rows and stand off elsewhere. How the page moves the teeth
+  nodes with the jaw is taken to be by the shapes they name and their place in the file; if the page moves them another way, their
+  rows are wrong. The paint by the file stood 12 to 13 Lum under the drawn paint in rows155.out for a cause UNKNOWN; so paint is set
+  beside the draw but no check leans on it.
+THE CHECKS, seen first:
+  A on the fit's own rows the worst gap of rest y or z is 0.6 mm or under.
+  B on rows kept out of the fit, the nearest all-skin triangle's mean rest place stands by c104's print: y 155 and 156 within 15 mm
+    of y and 25 mm of z (c104: -131.5, -165.8 and -113.6, -79.3); y 157 within 3 and 8; y 158, 186, 187 within 1.5 and 1.5.
+  If A or B fails, the rows over the lip's top are not leaned on, as before.
+FORECAST, before any print:
+  H1 A holds and B holds.
+  H2 the fitted tilt is 2 to 7 degrees over the level; the distance 1.05 to 1.30 m.
+  H3 at y 155 what is nearest the eye is the lower teeth's node at 25 or more of the 35 px, and its paint by the file is 185 to 225.
+  H4 if H3 holds it stands against c104's print, which says the parts' picture calls all 35 px skin (a lower-teeth px would be cyan
+     there). Then one of the two is wrong, and which one stays UNKNOWN without a px print from the page.
