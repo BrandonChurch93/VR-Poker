@@ -5723,3 +5723,37 @@ The shapes of widestSpeech carry the 20 moved points in the picture by 1.534 to 
 F3 took the rest's boxes for a face that moves the ear in the picture. No px that differs lies further than 0.29 px
 from such a triangle. The tool says nothing of which triangle is in front.
 (`rhf6/stills2/px_outside_against_moved_points_*.json`)
+
+## The px that differ in the 8 still pairs, by what stands nearest at the px middle (4:04 AM MT Dec 11; by files, no draw; a read)
+
+A read on the scratch film calls nothing MET and places nothing. No row is read, so no neck step is in it.
+Why: "the light on the moved triangles" stood NOT READ as a count of its own (10:05 PM Dec 10). The 16 stills of jobs
+1194 and 1230 carry the light and the paint; this read sorts their differing px by what the camera's numbers put there.
+MEASURED by `px_that_differ_in_two_stills_by_what_stands_nearest_at_the_px_middle.py` (committed f2eddcc24 before the
+run; one pair, rest gl 26.3, had been run from the draft while it was written and reads the same): standing film ecafd11e
+(a) beside scratch film a4ed93f6 (b); the two records of each pair name the same camera and head place (apart 0.0);
+20 points of the draw head differ in rest place, 73 triangles hold one; no other draw holds a point that differs.
+Px that differ, by kind (26.3; 13.3):
+| pair | all | outline | another triangle in front | the same triangle, moved | the same triangle, not moved | no triangle |
+|---|---|---|---|---|---|---|
+| rest gl | 137; 516 | 0; 0 | 19; 82 | 100; 396 | 18; 38 | 0; 0 |
+| rest ss | 135; 504 | 0; 0 | 20; 78 | 91; 384 | 24; 42 | 0; 0 |
+| widestSpeech gl | 138; 503 | 0; 0 | 21; 74 | 90; 386 | 27; 43 | 0; 0 |
+| widestSpeech ss | 137; 496 | 0; 0 | 22; 74 | 88; 379 | 27; 43 | 0; 0 |
+- THE OUTLINE: in no pair does a px that differs lie where one file has a triangle at the px middle and the other none.
+- NOT MOVED: every px that differs where the same triangle stands unmoved in both files (18 to 43 a pair) has one of
+  its 8 neighbours in a kind whose place changed; with none: 0 in all eight pairs. So no px differs away from where a
+  place changed by the camera's numbers: the stills show no change of light or shadow at a distance from the 73 triangles.
+- THE SAME TRIANGLE, MOVED: middle brightness change without its sign 1.0 to 1.21 of 255; over 8 of 255: 8; 43 (rest gl),
+  9; 45 (rest ss), 12; 46 (widestSpeech gl), 10; 46 (widestSpeech ss); greatest 72 to 100; b brighter / darker 65 / 35;
+  247 / 149 (rest gl), 59 / 32; 242 / 142, 50 / 40; 224 / 162, 52 / 36; 227 / 152; middle depth change 0.141 to 0.157 mm;
+  over 0.25 mm 27; 108, 29; 105, 25; 114, 24; 112.
+- ANOTHER TRIANGLE IN FRONT: middle brightness change 3.53 to 5.71 of 255; over 8 of 255: 8; 32, 8; 33, 8; 27, 9; 25;
+  greatest 44 to 98; b brighter / darker 17 / 2; 66 / 16, 19 / 1; 64 / 14, 16 / 5; 59 / 15, 17 / 5; 59 / 15; middle depth
+  change 0.956 to 1.269 mm.
+- NOT MOVED, differing: over 8 of 255: 3; 4, 4; 4, 1; 2, 1; 1; greatest 15 to 25.
+- The check on what it does not see: px in the widened box that do NOT differ though their place changed (kinds 2 and 3
+  by my sum): 16; 85, 25; 101, 28; 104, 29; 111.
+WHAT IT CANNOT SAY: which of the light and the paint moved a px's brightness (it reads the stills' bytes); what a reader
+sees at 1x (B3311: UNKNOWN; the sheet is laid and not sent). The page's eye shapes are not laid on; the box holds the ear.
+(`rhf6/stills2/px_by_what_stands_nearest_*.json`, `px_by_what_stands_nearest.run.log`)

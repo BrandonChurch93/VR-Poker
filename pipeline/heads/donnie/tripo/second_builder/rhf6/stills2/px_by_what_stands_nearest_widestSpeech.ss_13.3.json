@@ -1,0 +1,159 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/px_that_differ_in_two_stills_by_what_stands_nearest_at_the_px_middle.py",
+ "fovDeg": 13.3,
+ "shapes": {
+  "viseme_aa": 1,
+  "jawOpen": 0.749
+ },
+ "greatestDifferenceOfTheTwoRecordsCameraAndHeadPlace": 0.0,
+ "a": {
+  "still": "ear.standing.widestSpeech.ss.13.3.png",
+  "stillSha256": "af09b3b0a54c8d65dfd042aad9f03444127cba2f28640fb2cad1d7d9b1d664d3",
+  "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+ },
+ "b": {
+  "still": "ear.rhf6.widestSpeech.ss.13.3.png",
+  "stillSha256": "db8c55609024347d9a50ce4ed0750fe392ecb478d3ad894928ad0ee36086cbe2",
+  "headSha256": "a4ed93f6a86663b651150880d7951907245736ef299e5b5081536e9b381b7539"
+ },
+ "draws": [
+  {
+   "name": "eyeball_L",
+   "points": 434,
+   "triangles": 864,
+   "pointsWhoseRestPlaceDiffers": 0,
+   "trianglesThatHoldOne": 0
+  },
+  {
+   "name": "eyeball_R",
+   "points": 434,
+   "triangles": 864,
+   "pointsWhoseRestPlaceDiffers": 0,
+   "trianglesThatHoldOne": 0
+  },
+  {
+   "name": "hair",
+   "points": 10542,
+   "triangles": 20576,
+   "pointsWhoseRestPlaceDiffers": 0,
+   "trianglesThatHoldOne": 0
+  },
+  {
+   "name": "head",
+   "points": 15756,
+   "triangles": 26531,
+   "pointsWhoseRestPlaceDiffers": 20,
+   "trianglesThatHoldOne": 73
+  },
+  {
+   "name": "gums",
+   "points": 658,
+   "triangles": 1304,
+   "pointsWhoseRestPlaceDiffers": 0,
+   "trianglesThatHoldOne": 0
+  },
+  {
+   "name": "teeth_lower",
+   "points": 460,
+   "triangles": 872,
+   "pointsWhoseRestPlaceDiffers": 0,
+   "trianglesThatHoldOne": 0
+  },
+  {
+   "name": "teeth_upper",
+   "points": 760,
+   "triangles": 1472,
+   "pointsWhoseRestPlaceDiffers": 0,
+   "trianglesThatHoldOne": 0
+  }
+ ],
+ "boxOfThePxThatDifferWidened": [
+  1209,
+  303,
+  1283,
+  483
+ ],
+ "pad": 3,
+ "pxInTheBox": 13575,
+ "pxThatDiffer": 496,
+ "pxThatDifferByKind": {
+  "theOutline": {
+   "px": 0
+  },
+  "anotherTriangleInFront": {
+   "px": 74,
+   "over8Of255": 25,
+   "greatestOf255": 93,
+   "bBrighter": 59,
+   "bDarker": 15,
+   "middleBrightnessChangeWithoutSign": 4.07,
+   "middleDepthChangeMmWithoutSign": 1.16,
+   "depthChangeOver025Mm": 66,
+   "greatestDepthChangeMm": 2.17
+  },
+  "theSameTriangleMoved": {
+   "px": 379,
+   "over8Of255": 46,
+   "greatestOf255": 99,
+   "bBrighter": 227,
+   "bDarker": 152,
+   "middleBrightnessChangeWithoutSign": 1.21,
+   "middleDepthChangeMmWithoutSign": 0.151,
+   "depthChangeOver025Mm": 112,
+   "greatestDepthChangeMm": 2.245
+  },
+  "theSameTriangleNotMoved": {
+   "px": 43,
+   "over8Of255": 1,
+   "greatestOf255": 25,
+   "bBrighter": 27,
+   "bDarker": 16,
+   "middleBrightnessChangeWithoutSign": 1.0,
+   "withANeighbourOfKind1To3": 43,
+   "withNone": 0
+  },
+  "noTriangleAtThePxMiddle": {
+   "px": 0
+  }
+ },
+ "pxInTheBoxThatDoNotDifferByKind": {
+  "theOutline": {
+   "px": 0
+  },
+  "anotherTriangleInFront": {
+   "px": 7,
+   "over8Of255": 0,
+   "greatestOf255": 0,
+   "bBrighter": 0,
+   "bDarker": 0,
+   "middleBrightnessChangeWithoutSign": 0.0,
+   "middleDepthChangeMmWithoutSign": 0.284,
+   "depthChangeOver025Mm": 4,
+   "greatestDepthChangeMm": 0.942
+  },
+  "theSameTriangleMoved": {
+   "px": 104,
+   "over8Of255": 0,
+   "greatestOf255": 0,
+   "bBrighter": 0,
+   "bDarker": 0,
+   "middleBrightnessChangeWithoutSign": 0.0,
+   "middleDepthChangeMmWithoutSign": 0.073,
+   "depthChangeOver025Mm": 16,
+   "greatestDepthChangeMm": 0.536
+  },
+  "theSameTriangleNotMoved": {
+   "px": 12968,
+   "over8Of255": 0,
+   "greatestOf255": 0,
+   "bBrighter": 0,
+   "bDarker": 0,
+   "middleBrightnessChangeWithoutSign": 0.0,
+   "withANeighbourOfKind1To3": 209,
+   "withNone": 12759
+  },
+  "noTriangleAtThePxMiddle": {
+   "px": 0
+  }
+ }
+}

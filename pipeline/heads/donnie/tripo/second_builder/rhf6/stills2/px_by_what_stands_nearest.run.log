@@ -1,0 +1,120 @@
+== rest.gl 26.3
+fov 26.3 shapes {} ; records apart at most 0.0 ; box [1007, 373, 1043, 452] ; px that differ 137 of 2960
+ draws: [('eyeball_L', 0, 0), ('eyeball_R', 0, 0), ('hair', 0, 0), ('head', 20, 73), ('gums', 0, 0), ('teeth_lower', 0, 0), ('teeth_upper', 0, 0)]
+  differ | theOutline {'px': 0}
+  differ | anotherTriangleInFront {'px': 19, 'over8Of255': 8, 'greatestOf255': 54, 'bBrighter': 17, 'bDarker': 2, 'middleBrightnessChangeWithoutSign': 5.57, 'middleDepthChangeMmWithoutSign': 1.269, 'depthChangeOver025Mm': 17, 'greatestDepthChangeMm': 2.021}
+  differ | theSameTriangleMoved {'px': 100, 'over8Of255': 8, 'greatestOf255': 74, 'bBrighter': 65, 'bDarker': 35, 'middleBrightnessChangeWithoutSign': 1.11, 'middleDepthChangeMmWithoutSign': 0.141, 'depthChangeOver025Mm': 27, 'greatestDepthChangeMm': 2.043}
+  differ | theSameTriangleNotMoved {'px': 18, 'over8Of255': 3, 'greatestOf255': 21, 'bBrighter': 12, 'bDarker': 6, 'middleBrightnessChangeWithoutSign': 1.64, 'withANeighbourOfKind1To3': 18, 'withNone': 0}
+  differ | noTriangleAtThePxMiddle {'px': 0}
+  do not | theOutline {'px': 0}
+  do not | anotherTriangleInFront {'px': 2}
+  do not | theSameTriangleMoved {'px': 14}
+  do not | theSameTriangleNotMoved {'px': 2807, 'withANeighbourOfKind1To3': 95, 'withNone': 2712}
+  do not | noTriangleAtThePxMiddle {'px': 0}
+exit 0
+== rest.gl 13.3
+fov 13.3 shapes {} ; records apart at most 0.0 ; box [1217, 300, 1286, 475] ; px that differ 516 of 12320
+ draws: [('eyeball_L', 0, 0), ('eyeball_R', 0, 0), ('hair', 0, 0), ('head', 20, 73), ('gums', 0, 0), ('teeth_lower', 0, 0), ('teeth_upper', 0, 0)]
+  differ | theOutline {'px': 0}
+  differ | anotherTriangleInFront {'px': 82, 'over8Of255': 32, 'greatestOf255': 98, 'bBrighter': 66, 'bDarker': 16, 'middleBrightnessChangeWithoutSign': 3.53, 'middleDepthChangeMmWithoutSign': 1.163, 'depthChangeOver025Mm': 75, 'greatestDepthChangeMm': 2.53}
+  differ | theSameTriangleMoved {'px': 396, 'over8Of255': 43, 'greatestOf255': 79, 'bBrighter': 247, 'bDarker': 149, 'middleBrightnessChangeWithoutSign': 1.21, 'middleDepthChangeMmWithoutSign': 0.141, 'depthChangeOver025Mm': 108, 'greatestDepthChangeMm': 1.83}
+  differ | theSameTriangleNotMoved {'px': 38, 'over8Of255': 4, 'greatestOf255': 19, 'bBrighter': 20, 'bDarker': 18, 'middleBrightnessChangeWithoutSign': 1.0, 'withANeighbourOfKind1To3': 38, 'withNone': 0}
+  differ | noTriangleAtThePxMiddle {'px': 0}
+  do not | theOutline {'px': 0}
+  do not | anotherTriangleInFront {'px': 4}
+  do not | theSameTriangleMoved {'px': 81}
+  do not | theSameTriangleNotMoved {'px': 11719, 'withANeighbourOfKind1To3': 218, 'withNone': 11501}
+  do not | noTriangleAtThePxMiddle {'px': 0}
+exit 0
+== rest.ss 26.3
+fov 26.3 shapes {} ; records apart at most 0.0 ; box [1006, 373, 1043, 463] ; px that differ 135 of 3458
+ draws: [('eyeball_L', 0, 0), ('eyeball_R', 0, 0), ('hair', 0, 0), ('head', 20, 73), ('gums', 0, 0), ('teeth_lower', 0, 0), ('teeth_upper', 0, 0)]
+  differ | theOutline {'px': 0}
+  differ | anotherTriangleInFront {'px': 20, 'over8Of255': 8, 'greatestOf255': 53, 'bBrighter': 19, 'bDarker': 1, 'middleBrightnessChangeWithoutSign': 5.71, 'middleDepthChangeMmWithoutSign': 1.199, 'depthChangeOver025Mm': 18, 'greatestDepthChangeMm': 2.021}
+  differ | theSameTriangleMoved {'px': 91, 'over8Of255': 9, 'greatestOf255': 72, 'bBrighter': 59, 'bDarker': 32, 'middleBrightnessChangeWithoutSign': 1.21, 'middleDepthChangeMmWithoutSign': 0.144, 'depthChangeOver025Mm': 29, 'greatestDepthChangeMm': 2.043}
+  differ | theSameTriangleNotMoved {'px': 24, 'over8Of255': 4, 'greatestOf255': 20, 'bBrighter': 16, 'bDarker': 8, 'middleBrightnessChangeWithoutSign': 1.21, 'withANeighbourOfKind1To3': 24, 'withNone': 0}
+  differ | noTriangleAtThePxMiddle {'px': 0}
+  do not | theOutline {'px': 0}
+  do not | anotherTriangleInFront {'px': 1}
+  do not | theSameTriangleMoved {'px': 24}
+  do not | theSameTriangleNotMoved {'px': 3298, 'withANeighbourOfKind1To3': 97, 'withNone': 3201}
+  do not | noTriangleAtThePxMiddle {'px': 0}
+exit 0
+== rest.ss 13.3
+fov 13.3 shapes {} ; records apart at most 0.0 ; box [1217, 300, 1286, 474] ; px that differ 504 of 12250
+ draws: [('eyeball_L', 0, 0), ('eyeball_R', 0, 0), ('hair', 0, 0), ('head', 20, 73), ('gums', 0, 0), ('teeth_lower', 0, 0), ('teeth_upper', 0, 0)]
+  differ | theOutline {'px': 0}
+  differ | anotherTriangleInFront {'px': 78, 'over8Of255': 33, 'greatestOf255': 97, 'bBrighter': 64, 'bDarker': 14, 'middleBrightnessChangeWithoutSign': 4.1, 'middleDepthChangeMmWithoutSign': 1.259, 'depthChangeOver025Mm': 73, 'greatestDepthChangeMm': 2.53}
+  differ | theSameTriangleMoved {'px': 384, 'over8Of255': 45, 'greatestOf255': 78, 'bBrighter': 242, 'bDarker': 142, 'middleBrightnessChangeWithoutSign': 1.21, 'middleDepthChangeMmWithoutSign': 0.146, 'depthChangeOver025Mm': 105, 'greatestDepthChangeMm': 1.83}
+  differ | theSameTriangleNotMoved {'px': 42, 'over8Of255': 4, 'greatestOf255': 20, 'bBrighter': 27, 'bDarker': 15, 'middleBrightnessChangeWithoutSign': 0.93, 'withANeighbourOfKind1To3': 42, 'withNone': 0}
+  differ | noTriangleAtThePxMiddle {'px': 0}
+  do not | theOutline {'px': 0}
+  do not | anotherTriangleInFront {'px': 8}
+  do not | theSameTriangleMoved {'px': 93}
+  do not | theSameTriangleNotMoved {'px': 11645, 'withANeighbourOfKind1To3': 214, 'withNone': 11431}
+  do not | noTriangleAtThePxMiddle {'px': 0}
+exit 0
+== widestSpeech.gl 26.3
+/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder/px_that_differ_in_two_stills_by_what_stands_nearest_at_the_px_middle.py:94: RuntimeWarning: invalid value encountered in subtract
+  box = (slice(y0 - gy0, y1 - gy0 + 1), slice(x0 - gx0, x1 - gx0 + 1)); K = kind[box]; NB = nb[box]; Dz = np.where(np.isfinite(ZA) & np.isfinite(ZB), ZB - ZA, np.nan)[box]
+fov 26.3 shapes {'viseme_aa': 1, 'jawOpen': 0.749} ; records apart at most 0.0 ; box [1002, 374, 1041, 467] ; px that differ 138 of 3760
+ draws: [('eyeball_L', 0, 0), ('eyeball_R', 0, 0), ('hair', 0, 0), ('head', 20, 73), ('gums', 0, 0), ('teeth_lower', 0, 0), ('teeth_upper', 0, 0)]
+  differ | theOutline {'px': 0}
+  differ | anotherTriangleInFront {'px': 21, 'over8Of255': 8, 'greatestOf255': 47, 'bBrighter': 16, 'bDarker': 5, 'middleBrightnessChangeWithoutSign': 4.06, 'middleDepthChangeMmWithoutSign': 0.956, 'depthChangeOver025Mm': 18, 'greatestDepthChangeMm': 2.144}
+  differ | theSameTriangleMoved {'px': 90, 'over8Of255': 12, 'greatestOf255': 79, 'bBrighter': 50, 'bDarker': 40, 'middleBrightnessChangeWithoutSign': 1.0, 'middleDepthChangeMmWithoutSign': 0.15, 'depthChangeOver025Mm': 25, 'greatestDepthChangeMm': 1.161}
+  differ | theSameTriangleNotMoved {'px': 27, 'over8Of255': 1, 'greatestOf255': 16, 'bBrighter': 20, 'bDarker': 7, 'middleBrightnessChangeWithoutSign': 0.93, 'withANeighbourOfKind1To3': 27, 'withNone': 0}
+  differ | noTriangleAtThePxMiddle {'px': 0}
+  do not | theOutline {'px': 0}
+  do not | anotherTriangleInFront {'px': 2}
+  do not | theSameTriangleMoved {'px': 26}
+  do not | theSameTriangleNotMoved {'px': 3593, 'withANeighbourOfKind1To3': 100, 'withNone': 3493}
+  do not | noTriangleAtThePxMiddle {'px': 1, 'withANeighbourOfKind1To3': 0, 'withNone': 1}
+exit 0
+== widestSpeech.gl 13.3
+/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder/px_that_differ_in_two_stills_by_what_stands_nearest_at_the_px_middle.py:94: RuntimeWarning: invalid value encountered in subtract
+  box = (slice(y0 - gy0, y1 - gy0 + 1), slice(x0 - gx0, x1 - gx0 + 1)); K = kind[box]; NB = nb[box]; Dz = np.where(np.isfinite(ZA) & np.isfinite(ZB), ZB - ZA, np.nan)[box]
+fov 13.3 shapes {'viseme_aa': 1, 'jawOpen': 0.749} ; records apart at most 0.0 ; box [1209, 302, 1283, 482] ; px that differ 503 of 13575
+ draws: [('eyeball_L', 0, 0), ('eyeball_R', 0, 0), ('hair', 0, 0), ('head', 20, 73), ('gums', 0, 0), ('teeth_lower', 0, 0), ('teeth_upper', 0, 0)]
+  differ | theOutline {'px': 0}
+  differ | anotherTriangleInFront {'px': 74, 'over8Of255': 27, 'greatestOf255': 93, 'bBrighter': 59, 'bDarker': 15, 'middleBrightnessChangeWithoutSign': 4.07, 'middleDepthChangeMmWithoutSign': 1.142, 'depthChangeOver025Mm': 64, 'greatestDepthChangeMm': 2.131}
+  differ | theSameTriangleMoved {'px': 386, 'over8Of255': 46, 'greatestOf255': 100, 'bBrighter': 224, 'bDarker': 162, 'middleBrightnessChangeWithoutSign': 1.21, 'middleDepthChangeMmWithoutSign': 0.151, 'depthChangeOver025Mm': 114, 'greatestDepthChangeMm': 1.608}
+  differ | theSameTriangleNotMoved {'px': 43, 'over8Of255': 2, 'greatestOf255': 20, 'bBrighter': 26, 'bDarker': 17, 'middleBrightnessChangeWithoutSign': 0.93, 'withANeighbourOfKind1To3': 43, 'withNone': 0}
+  differ | noTriangleAtThePxMiddle {'px': 0}
+  do not | theOutline {'px': 0}
+  do not | anotherTriangleInFront {'px': 7}
+  do not | theSameTriangleMoved {'px': 97}
+  do not | theSameTriangleNotMoved {'px': 12968, 'withANeighbourOfKind1To3': 209, 'withNone': 12759}
+  do not | noTriangleAtThePxMiddle {'px': 0}
+exit 0
+== widestSpeech.ss 26.3
+/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder/px_that_differ_in_two_stills_by_what_stands_nearest_at_the_px_middle.py:94: RuntimeWarning: invalid value encountered in subtract
+  box = (slice(y0 - gy0, y1 - gy0 + 1), slice(x0 - gx0, x1 - gx0 + 1)); K = kind[box]; NB = nb[box]; Dz = np.where(np.isfinite(ZA) & np.isfinite(ZB), ZB - ZA, np.nan)[box]
+fov 26.3 shapes {'viseme_aa': 1, 'jawOpen': 0.749} ; records apart at most 0.0 ; box [1002, 374, 1042, 467] ; px that differ 137 of 3854
+ draws: [('eyeball_L', 0, 0), ('eyeball_R', 0, 0), ('hair', 0, 0), ('head', 20, 73), ('gums', 0, 0), ('teeth_lower', 0, 0), ('teeth_upper', 0, 0)]
+  differ | theOutline {'px': 0}
+  differ | anotherTriangleInFront {'px': 22, 'over8Of255': 9, 'greatestOf255': 44, 'bBrighter': 17, 'bDarker': 5, 'middleBrightnessChangeWithoutSign': 3.75, 'middleDepthChangeMmWithoutSign': 0.956, 'depthChangeOver025Mm': 19, 'greatestDepthChangeMm': 2.144}
+  differ | theSameTriangleMoved {'px': 88, 'over8Of255': 10, 'greatestOf255': 75, 'bBrighter': 52, 'bDarker': 36, 'middleBrightnessChangeWithoutSign': 1.21, 'middleDepthChangeMmWithoutSign': 0.157, 'depthChangeOver025Mm': 24, 'greatestDepthChangeMm': 1.161}
+  differ | theSameTriangleNotMoved {'px': 27, 'over8Of255': 1, 'greatestOf255': 15, 'bBrighter': 16, 'bDarker': 11, 'middleBrightnessChangeWithoutSign': 1.0, 'withANeighbourOfKind1To3': 27, 'withNone': 0}
+  differ | noTriangleAtThePxMiddle {'px': 0}
+  do not | theOutline {'px': 0}
+  do not | anotherTriangleInFront {'px': 1}
+  do not | theSameTriangleMoved {'px': 28}
+  do not | theSameTriangleNotMoved {'px': 3684, 'withANeighbourOfKind1To3': 100, 'withNone': 3584}
+  do not | noTriangleAtThePxMiddle {'px': 4, 'withANeighbourOfKind1To3': 0, 'withNone': 4}
+exit 0
+== widestSpeech.ss 13.3
+/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder/px_that_differ_in_two_stills_by_what_stands_nearest_at_the_px_middle.py:94: RuntimeWarning: invalid value encountered in subtract
+  box = (slice(y0 - gy0, y1 - gy0 + 1), slice(x0 - gx0, x1 - gx0 + 1)); K = kind[box]; NB = nb[box]; Dz = np.where(np.isfinite(ZA) & np.isfinite(ZB), ZB - ZA, np.nan)[box]
+fov 13.3 shapes {'viseme_aa': 1, 'jawOpen': 0.749} ; records apart at most 0.0 ; box [1209, 303, 1283, 483] ; px that differ 496 of 13575
+ draws: [('eyeball_L', 0, 0), ('eyeball_R', 0, 0), ('hair', 0, 0), ('head', 20, 73), ('gums', 0, 0), ('teeth_lower', 0, 0), ('teeth_upper', 0, 0)]
+  differ | theOutline {'px': 0}
+  differ | anotherTriangleInFront {'px': 74, 'over8Of255': 25, 'greatestOf255': 93, 'bBrighter': 59, 'bDarker': 15, 'middleBrightnessChangeWithoutSign': 4.07, 'middleDepthChangeMmWithoutSign': 1.16, 'depthChangeOver025Mm': 66, 'greatestDepthChangeMm': 2.17}
+  differ | theSameTriangleMoved {'px': 379, 'over8Of255': 46, 'greatestOf255': 99, 'bBrighter': 227, 'bDarker': 152, 'middleBrightnessChangeWithoutSign': 1.21, 'middleDepthChangeMmWithoutSign': 0.151, 'depthChangeOver025Mm': 112, 'greatestDepthChangeMm': 2.245}
+  differ | theSameTriangleNotMoved {'px': 43, 'over8Of255': 1, 'greatestOf255': 25, 'bBrighter': 27, 'bDarker': 16, 'middleBrightnessChangeWithoutSign': 1.0, 'withANeighbourOfKind1To3': 43, 'withNone': 0}
+  differ | noTriangleAtThePxMiddle {'px': 0}
+  do not | theOutline {'px': 0}
+  do not | anotherTriangleInFront {'px': 7}
+  do not | theSameTriangleMoved {'px': 104}
+  do not | theSameTriangleNotMoved {'px': 12968, 'withANeighbourOfKind1To3': 209, 'withNone': 12759}
+  do not | noTriangleAtThePxMiddle {'px': 0}
+exit 0

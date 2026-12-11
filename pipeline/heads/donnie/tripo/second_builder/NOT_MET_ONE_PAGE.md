@@ -153,8 +153,12 @@ Differences "red by" are by my own subtraction of the tools' numbers. A count is
      points at the place the face carries it to (rhf6/stills2/px_outside_against_moved_points_*.json).
    - A blind sheet of the ear (3:59 AM): LAID on scratch from those 16 stills, 972 x 3786 px, 12 rows, sha256
      5d3026987280; NOT sent; key and record unpushed (STATE_FOR_A_NEXT_BUILDER.md). It goes nowhere without the lead's word.
-   STILL NOT READ: a reader at 1x (two readers, by the sheet, on the lead's word alone); the light on the moved triangles
-   as a count of its own. By B6151 (2): a4ed93f6 stays on scratch, not placed, nothing MET by it.
+   - The light on the moved triangles, as the stills hold it (4:05 AM, by files): of the px that differ in the 8 pairs none lies on
+     the head's outline; where the same moved triangle stands the middle brightness change is 1.0 to 1.21 of 255; where another
+     triangle came in front 3.53 to 5.71; every px that differs on an unmoved triangle (18 to 43 a pair) has a neighbour whose
+     place changed, so none differs at a distance (rhf6/stills2/px_by_what_stands_nearest_*.json).
+   STILL NOT READ: a reader at 1x (two readers, by the sheet, on the lead's word alone).
+   By B6151 (2): a4ed93f6 stays on scratch, not placed, nothing MET by it.
 6. THE FOUR ROUGH LIDS ROWS (B2892 (2), B2902 (1)). The eye at the picture's left shows on rough 1.163, 1.180, 1.155, 1.147 of
    film's ball px; the bar is 0.9 to 1.1. B5258: film moves toward the copy, rough is not moved toward film; the ONE trial is
    spent (e1). A build: the film's lower lid toward the copy. Risk: film bytes; the rows' other eye (1.016 to 1.065, inside).
