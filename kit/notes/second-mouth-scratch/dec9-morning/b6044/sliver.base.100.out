@@ -1,0 +1,5 @@
+== base: base.film.glb, tick 100; points moved against the base's kept pose: 0
+ the frame's LEFT (x 430..475, y 345..385, 331 triangles): px whose middle is NEAR 46; px whose middle is not, with 1 or more of 16 places NEAR: 19 (4 or more of 16: 11); by the piece's triangle {22262: 1, 22263: 2, 22265: 3, 22266: 3, 22267: 1, 22268: 7, 22270: 3, 22272: 3, 22273: 2}
+   those of 4 or more of 16: 448,361(4) 448,363(4) 452,363(4) 447,364(7) 441,365(6) 443,367(7) 449,367(6) 453,367(7) 440,368(5) 450,368(4) 453,370(4)
+ the frame's RIGHT (x 690..725, y 345..385, 273 triangles): px whose middle is NEAR 47; px whose middle is not, with 1 or more of 16 places NEAR: 16 (4 or more of 16: 10); by the piece's triangle {22328: 8, 22329: 4, 22330: 7}
+   those of 4 or more of 16: 711,360(8) 712,360(4) 708,361(4) 707,363(4) 713,364(8) 706,365(4) 710,366(5) 704,368(4) 707,368(4) 705,369(7)

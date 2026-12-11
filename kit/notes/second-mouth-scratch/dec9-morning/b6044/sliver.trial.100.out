@@ -1,0 +1,5 @@
+== trial: trialR.film.glb, tick 100; points moved against the base's kept pose: 226
+ the frame's LEFT (x 430..475, y 345..385, 331 triangles): px whose middle is NEAR 3; px whose middle is not, with 1 or more of 16 places NEAR: 13 (4 or more of 16: 5); by the piece's triangle {22263: 2, 22266: 1, 22267: 2, 22268: 4, 22270: 3, 22271: 5, 22272: 1}
+   those of 4 or more of 16: 449,358(4) 451,360(5) 451,361(8) 451,362(6) 454,365(6)
+ the frame's RIGHT (x 690..725, y 345..385, 269 triangles): px whose middle is NEAR 0; px whose middle is not, with 1 or more of 16 places NEAR: 1 (4 or more of 16: 0); by the piece's triangle {22332: 1}
+   those of 4 or more of 16: none
