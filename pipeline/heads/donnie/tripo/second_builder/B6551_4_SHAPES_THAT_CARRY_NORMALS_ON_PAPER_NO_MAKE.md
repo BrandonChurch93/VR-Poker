@@ -73,3 +73,87 @@ in "curves" of Donnie's line files under public/faces.
   three material whose shader holds three's own morph chunks; no
   line of the page strips a shape's normal. So a NORMAL in a
   shape would be taken as it stands.
+
+## The read (3:30 PM MT): MEASURED by file, both FITTED, no make
+
+A READ OF FITTED FILES BY THEIR POINTS; it calls nothing MET.
+Reader at f87897756, unchanged. Not read against his records (the
+reader is mine). Records: b6437/b6551_shapes_by_group_by_the_
+mouth_and_the_eyes_*.json (two). 189 line files of Donnie's read;
+their "curves" name 41 shapes (14 of them visemes).
+
+"By the mouth" = moves a skin point over 1 mm in the box x -60 to
+60, y -115 to -60 of rest places; "by the eyes" = the same in x
+-75 to 75, y -15 to 20. The eyes' box is wide: it holds the
+cheek's top and the nose's bridge, so a smile counts there.
+"Rows by move" = skin points moved over 0.1 mm, summed over the
+group's shapes: a size, NOT his rule (a turn over 5 degrees).
+
+| group | shapes | film 2da45963: by the mouth / the eyes / either | rows by move, x 14 B | rough 6d6ee6fb: by the mouth / the eyes / either | rows by move, x 14 B |
+|---|---|---|---|---|---|
+| laugh (F1.33's 14) | 14 | 9 / 12 / 14 | 47,577; 666,078 B | 9 / 12 / 14 | 21,719; 304,066 B |
+| smile | 4 | 4 / 4 / 4 | 20,504; 287,056 B | 4 / 4 / 4 | 9,396; 131,544 B |
+| blink | 2 | 0 / 2 / 2 | 1,951; 27,314 B | 0 / 2 / 2 | 777; 10,878 B |
+| speech (41 names) | 41 | 32 / 21 / 41 | 158,537; 2,219,518 B | 31 / 21 / 41 | 76,474; 1,070,636 B |
+| the four together, each shape once | 45 | 36 / 23 / 45 | 165,259; 2,313,626 B | 35 / 23 / 45 | 80,318; 1,124,452 B |
+| all of the file | 67 film, 57 rough | 49 / 33 / 66 | 215,167; 3,012,338 B | 39 / 31 / 57 | 86,715; 1,214,010 B |
+
+Forecast: Y1 MISSED (by the mouth 9 held; by the eyes 12, not 7).
+Y2 MISSED (by the eyes 4, not 2). Y3 HELD. Y4 MISSED (41 names,
+not 20 to 30; the visemes among them and how many move skin by
+the mouth: 14 14). Y5 HELD. Y6 HELD by file, below. Of 6 cells, 3
+not held.
+
+## The bytes against the film's limit
+
+- The film's spare is 90,224 B (MEASURED above).
+- By my size, only the blink's pair would go in whole (27,314 B).
+  The laugh's 14 (666,078 B), the smile's 4 (287,056 B) and the
+  speech names (2,219,518 B) are each over the spare by a wide
+  margin; together 2,313,626 B, about 26 times the spare.
+- By HIS rule (STATED, his records, older film e5d84f06): all 67
+  shapes 1,178,968 B; near the lips alone the 8 mouth shapes
+  31,828 B and the 18 that part the lips 10 mm or more 92,216 B,
+  which is 1,992 B over today's spare (a tool's subtraction).
+- So on the film the four groups cannot carry normals over the
+  whole skin under 10,000,000 B. What fits is a part: the blink's
+  pair, or rows near the lips for about 8 shapes. The rough has
+  no byte bar that I hold; its cost is bytes alone.
+- A smaller row is UNKNOWN to me by file: whether the page's
+  loader takes a shape's normal as 1 B a part in place of 4.
+
+## Whether the page takes a shape's normal as it stands (by file)
+
+MEASURED by file in the join's tree at 0743e0b4e, nothing drawn:
+- three is super-three 0.185.0. Its GLTFLoader.js lines 2336 to
+  2406 load a target's NORMAL into geometry.morphAttributes.normal
+  and set morphTargetsRelative. Line 2373: a target WITHOUT a
+  NORMAL is given the geometry's own normal in its place, so every
+  shape must carry an accessor once one does (his tool gives each
+  shape one, a zero row where it has none).
+- WebGLMorphtargets.js line 27 and WebGLPrograms.js line 91 take
+  morphAttributes.normal when it is there (stride 2).
+- The men's material is a three material mended by onBeforeCompile
+  (src/world/materials.ts 293, src/world/lights.ts); its added
+  lines read three's own objectNormal and transformed. No line
+  under src outside the tests removes or names
+  morphAttributes.normal (rg).
+- So by file the loader and the skin's material would take a
+  shape's normal as they stand. Not proved by a draw today; his
+  two trials drew it on the page of an older day.
+- UNKNOWN, not read: whether the join's fit (fit_mouth.py) carries
+  a shape's NORMAL through to the fitted file; what the doubled
+  morph stride costs the page in time and memory.
+
+## What stands against it besides bytes (STATED, his record)
+
+His trial of all shapes says the page "adds each shape's
+numbers": under one shape the shaded normal comes onto the moved
+surface, under the laugh's twelve laid together it does not. So
+normals in shapes serve the blink and one shape alone, and the
+laugh, the case in hand, least. A normal made for the laugh as a
+whole would need a shape of its own or a step in the page: not
+mine, not drawn here, named only.
+
+Nothing is made, tried, offered or laid. The normals road stays
+closed until the lead's word.

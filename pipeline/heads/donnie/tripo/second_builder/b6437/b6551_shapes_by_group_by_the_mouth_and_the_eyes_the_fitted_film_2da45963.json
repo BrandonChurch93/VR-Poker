@@ -1,0 +1,651 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/shapes_by_group_that_move_skin_by_the_mouth_and_the_eyes_on_a_fitted_file.py",
+ "firstLine": "A READ OF ONE FITTED FILE BY ITS POINTS: it calls nothing MET. Boxes of rest places; rows by move are a size, not a build.",
+ "head": {
+  "file": "w7.j3.n.film.glb",
+  "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+  "points": 12499,
+  "skinPoints": 11731,
+  "shapes": 67
+ },
+ "skinPointsInTheMouthsBox": 1056,
+ "skinPointsInTheEyesBox": 2678,
+ "linesOfTheManRead": 189,
+ "speechNames": [
+  "browDownLeft",
+  "browDownRight",
+  "browInnerUp",
+  "browOuterUpLeft",
+  "browOuterUpRight",
+  "cheekSquintLeft",
+  "cheekSquintRight",
+  "eyeBlinkLeft",
+  "eyeBlinkRight",
+  "eyeSquintLeft",
+  "eyeSquintRight",
+  "eyeWideLeft",
+  "eyeWideRight",
+  "jawOpen",
+  "mouthFrownLeft",
+  "mouthFrownRight",
+  "mouthFunnel",
+  "mouthLeft",
+  "mouthPressLeft",
+  "mouthPressRight",
+  "mouthPucker",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "mouthStretchLeft",
+  "mouthStretchRight",
+  "noseSneerLeft",
+  "noseSneerRight",
+  "viseme_CH",
+  "viseme_DD",
+  "viseme_E",
+  "viseme_FF",
+  "viseme_I",
+  "viseme_O",
+  "viseme_PP",
+  "viseme_RR",
+  "viseme_SS",
+  "viseme_TH",
+  "viseme_U",
+  "viseme_aa",
+  "viseme_kk",
+  "viseme_nn"
+ ],
+ "groups": {
+  "laugh": {
+   "shapes": 14,
+   "inTheFile": 14,
+   "notInTheFile": [],
+   "moveSkinByTheMouthOver1Mm": 9,
+   "moveSkinByTheEyesOver1Mm": 12,
+   "byEither": 14,
+   "rowsByMove": 47577
+  },
+  "smile": {
+   "shapes": 4,
+   "inTheFile": 4,
+   "notInTheFile": [],
+   "moveSkinByTheMouthOver1Mm": 4,
+   "moveSkinByTheEyesOver1Mm": 4,
+   "byEither": 4,
+   "rowsByMove": 20504
+  },
+  "blink": {
+   "shapes": 2,
+   "inTheFile": 2,
+   "notInTheFile": [],
+   "moveSkinByTheMouthOver1Mm": 0,
+   "moveSkinByTheEyesOver1Mm": 2,
+   "byEither": 2,
+   "rowsByMove": 1951
+  },
+  "speech": {
+   "shapes": 41,
+   "inTheFile": 41,
+   "notInTheFile": [],
+   "moveSkinByTheMouthOver1Mm": 32,
+   "moveSkinByTheEyesOver1Mm": 21,
+   "byEither": 41,
+   "rowsByMove": 158537
+  }
+ },
+ "theFourTogether": {
+  "shapes": 45,
+  "inTheFile": 45,
+  "notInTheFile": [],
+  "moveSkinByTheMouthOver1Mm": 36,
+  "moveSkinByTheEyesOver1Mm": 23,
+  "byEither": 45,
+  "rowsByMove": 165259
+ },
+ "allOfTheFile": {
+  "shapes": 67,
+  "inTheFile": 67,
+  "notInTheFile": [],
+  "moveSkinByTheMouthOver1Mm": 49,
+  "moveSkinByTheEyesOver1Mm": 33,
+  "byEither": 66,
+  "rowsByMove": 215167
+ },
+ "perShape": {
+  "eyeBlinkLeft": {
+   "skinOver0_1Mm": 954,
+   "skinOver1Mm": 696,
+   "mouthOver1Mm": 0,
+   "eyesOver1Mm": 696,
+   "mouthOver0_1Mm": 0,
+   "eyesOver0_1Mm": 921
+  },
+  "eyeLookDownLeft": {
+   "skinOver0_1Mm": 1199,
+   "skinOver1Mm": 529,
+   "mouthOver1Mm": 0,
+   "eyesOver1Mm": 525,
+   "mouthOver0_1Mm": 0,
+   "eyesOver0_1Mm": 1015
+  },
+  "eyeLookInLeft": {
+   "skinOver0_1Mm": 1209,
+   "skinOver1Mm": 783,
+   "mouthOver1Mm": 0,
+   "eyesOver1Mm": 774,
+   "mouthOver0_1Mm": 0,
+   "eyesOver0_1Mm": 1170
+  },
+  "eyeLookOutLeft": {
+   "skinOver0_1Mm": 1209,
+   "skinOver1Mm": 638,
+   "mouthOver1Mm": 0,
+   "eyesOver1Mm": 630,
+   "mouthOver0_1Mm": 0,
+   "eyesOver0_1Mm": 1172
+  },
+  "eyeLookUpLeft": {
+   "skinOver0_1Mm": 963,
+   "skinOver1Mm": 326,
+   "mouthOver1Mm": 0,
+   "eyesOver1Mm": 326,
+   "mouthOver0_1Mm": 0,
+   "eyesOver0_1Mm": 917
+  },
+  "eyeSquintLeft": {
+   "skinOver0_1Mm": 1835,
+   "skinOver1Mm": 696,
+   "mouthOver1Mm": 3,
+   "eyesOver1Mm": 493,
+   "mouthOver0_1Mm": 64,
+   "eyesOver0_1Mm": 913
+  },
+  "eyeWideLeft": {
+   "skinOver0_1Mm": 640,
+   "skinOver1Mm": 261,
+   "mouthOver1Mm": 0,
+   "eyesOver1Mm": 261,
+   "mouthOver0_1Mm": 0,
+   "eyesOver0_1Mm": 640
+  },
+  "eyeBlinkRight": {
+   "skinOver0_1Mm": 997,
+   "skinOver1Mm": 757,
+   "mouthOver1Mm": 0,
+   "eyesOver1Mm": 750,
+   "mouthOver0_1Mm": 0,
+   "eyesOver0_1Mm": 948
+  },
+  "eyeLookDownRight": {
+   "skinOver0_1Mm": 1266,
+   "skinOver1Mm": 602,
+   "mouthOver1Mm": 0,
+   "eyesOver1Mm": 590,
+   "mouthOver0_1Mm": 0,
+   "eyesOver0_1Mm": 1038
+  },
+  "eyeLookInRight": {
+   "skinOver0_1Mm": 1247,
+   "skinOver1Mm": 784,
+   "mouthOver1Mm": 0,
+   "eyesOver1Mm": 763,
+   "mouthOver0_1Mm": 0,
+   "eyesOver0_1Mm": 1184
+  },
+  "eyeLookOutRight": {
+   "skinOver0_1Mm": 1241,
+   "skinOver1Mm": 695,
+   "mouthOver1Mm": 0,
+   "eyesOver1Mm": 677,
+   "mouthOver0_1Mm": 0,
+   "eyesOver0_1Mm": 1184
+  },
+  "eyeLookUpRight": {
+   "skinOver0_1Mm": 981,
+   "skinOver1Mm": 419,
+   "mouthOver1Mm": 0,
+   "eyesOver1Mm": 419,
+   "mouthOver0_1Mm": 0,
+   "eyesOver0_1Mm": 914
+  },
+  "eyeSquintRight": {
+   "skinOver0_1Mm": 1886,
+   "skinOver1Mm": 694,
+   "mouthOver1Mm": 3,
+   "eyesOver1Mm": 474,
+   "mouthOver0_1Mm": 68,
+   "eyesOver0_1Mm": 923
+  },
+  "eyeWideRight": {
+   "skinOver0_1Mm": 706,
+   "skinOver1Mm": 328,
+   "mouthOver1Mm": 0,
+   "eyesOver1Mm": 328,
+   "mouthOver0_1Mm": 0,
+   "eyesOver0_1Mm": 705
+  },
+  "jawForward": {
+   "skinOver0_1Mm": 5065,
+   "skinOver1Mm": 3364,
+   "mouthOver1Mm": 709,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 957,
+   "eyesOver0_1Mm": 0
+  },
+  "jawLeft": {
+   "skinOver0_1Mm": 5311,
+   "skinOver1Mm": 2739,
+   "mouthOver1Mm": 959,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 959,
+   "eyesOver0_1Mm": 0
+  },
+  "jawRight": {
+   "skinOver0_1Mm": 5315,
+   "skinOver1Mm": 2748,
+   "mouthOver1Mm": 959,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 959,
+   "eyesOver0_1Mm": 1
+  },
+  "jawOpen": {
+   "skinOver0_1Mm": 6627,
+   "skinOver1Mm": 4407,
+   "mouthOver1Mm": 958,
+   "eyesOver1Mm": 9,
+   "mouthOver0_1Mm": 959,
+   "eyesOver0_1Mm": 306
+  },
+  "mouthClose": {
+   "skinOver0_1Mm": 1621,
+   "skinOver1Mm": 1283,
+   "mouthOver1Mm": 823,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 935,
+   "eyesOver0_1Mm": 0
+  },
+  "mouthFunnel": {
+   "skinOver0_1Mm": 4451,
+   "skinOver1Mm": 2864,
+   "mouthOver1Mm": 954,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 959,
+   "eyesOver0_1Mm": 67
+  },
+  "mouthPucker": {
+   "skinOver0_1Mm": 4249,
+   "skinOver1Mm": 2725,
+   "mouthOver1Mm": 957,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 959,
+   "eyesOver0_1Mm": 58
+  },
+  "mouthLeft": {
+   "skinOver0_1Mm": 4029,
+   "skinOver1Mm": 3223,
+   "mouthOver1Mm": 959,
+   "eyesOver1Mm": 1,
+   "mouthOver0_1Mm": 959,
+   "eyesOver0_1Mm": 119
+  },
+  "mouthRight": {
+   "skinOver0_1Mm": 4133,
+   "skinOver1Mm": 3312,
+   "mouthOver1Mm": 959,
+   "eyesOver1Mm": 19,
+   "mouthOver0_1Mm": 959,
+   "eyesOver0_1Mm": 159
+  },
+  "mouthSmileLeft": {
+   "skinOver0_1Mm": 4412,
+   "skinOver1Mm": 2896,
+   "mouthOver1Mm": 713,
+   "eyesOver1Mm": 18,
+   "mouthOver0_1Mm": 745,
+   "eyesOver0_1Mm": 516
+  },
+  "mouthSmileRight": {
+   "skinOver0_1Mm": 4449,
+   "skinOver1Mm": 2871,
+   "mouthOver1Mm": 718,
+   "eyesOver1Mm": 8,
+   "mouthOver0_1Mm": 752,
+   "eyesOver0_1Mm": 518
+  },
+  "mouthFrownLeft": {
+   "skinOver0_1Mm": 2540,
+   "skinOver1Mm": 938,
+   "mouthOver1Mm": 495,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 730,
+   "eyesOver0_1Mm": 46
+  },
+  "mouthFrownRight": {
+   "skinOver0_1Mm": 2530,
+   "skinOver1Mm": 954,
+   "mouthOver1Mm": 498,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 736,
+   "eyesOver0_1Mm": 22
+  },
+  "mouthDimpleLeft": {
+   "skinOver0_1Mm": 1652,
+   "skinOver1Mm": 772,
+   "mouthOver1Mm": 421,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 730,
+   "eyesOver0_1Mm": 7
+  },
+  "mouthDimpleRight": {
+   "skinOver0_1Mm": 1670,
+   "skinOver1Mm": 781,
+   "mouthOver1Mm": 428,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 738,
+   "eyesOver0_1Mm": 0
+  },
+  "mouthStretchLeft": {
+   "skinOver0_1Mm": 2297,
+   "skinOver1Mm": 1056,
+   "mouthOver1Mm": 521,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 760,
+   "eyesOver0_1Mm": 9
+  },
+  "mouthStretchRight": {
+   "skinOver0_1Mm": 2278,
+   "skinOver1Mm": 1069,
+   "mouthOver1Mm": 534,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 767,
+   "eyesOver0_1Mm": 0
+  },
+  "mouthRollLower": {
+   "skinOver0_1Mm": 782,
+   "skinOver1Mm": 213,
+   "mouthOver1Mm": 184,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 564,
+   "eyesOver0_1Mm": 0
+  },
+  "mouthRollUpper": {
+   "skinOver0_1Mm": 1503,
+   "skinOver1Mm": 590,
+   "mouthOver1Mm": 532,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 767,
+   "eyesOver0_1Mm": 0
+  },
+  "mouthShrugLower": {
+   "skinOver0_1Mm": 1915,
+   "skinOver1Mm": 1326,
+   "mouthOver1Mm": 595,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 718,
+   "eyesOver0_1Mm": 0
+  },
+  "mouthShrugUpper": {
+   "skinOver0_1Mm": 1225,
+   "skinOver1Mm": 500,
+   "mouthOver1Mm": 417,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 583,
+   "eyesOver0_1Mm": 0
+  },
+  "mouthPressLeft": {
+   "skinOver0_1Mm": 2528,
+   "skinOver1Mm": 947,
+   "mouthOver1Mm": 472,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 711,
+   "eyesOver0_1Mm": 117
+  },
+  "mouthPressRight": {
+   "skinOver0_1Mm": 2518,
+   "skinOver1Mm": 958,
+   "mouthOver1Mm": 478,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 718,
+   "eyesOver0_1Mm": 96
+  },
+  "mouthLowerDownLeft": {
+   "skinOver0_1Mm": 643,
+   "skinOver1Mm": 434,
+   "mouthOver1Mm": 304,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 406,
+   "eyesOver0_1Mm": 0
+  },
+  "mouthLowerDownRight": {
+   "skinOver0_1Mm": 646,
+   "skinOver1Mm": 411,
+   "mouthOver1Mm": 280,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 407,
+   "eyesOver0_1Mm": 0
+  },
+  "mouthUpperUpLeft": {
+   "skinOver0_1Mm": 2699,
+   "skinOver1Mm": 1420,
+   "mouthOver1Mm": 557,
+   "eyesOver1Mm": 20,
+   "mouthOver0_1Mm": 680,
+   "eyesOver0_1Mm": 199
+  },
+  "mouthUpperUpRight": {
+   "skinOver0_1Mm": 2734,
+   "skinOver1Mm": 1389,
+   "mouthOver1Mm": 561,
+   "eyesOver1Mm": 7,
+   "mouthOver0_1Mm": 687,
+   "eyesOver0_1Mm": 197
+  },
+  "browDownLeft": {
+   "skinOver0_1Mm": 1715,
+   "skinOver1Mm": 1263,
+   "mouthOver1Mm": 0,
+   "eyesOver1Mm": 337,
+   "mouthOver0_1Mm": 0,
+   "eyesOver0_1Mm": 601
+  },
+  "browDownRight": {
+   "skinOver0_1Mm": 1861,
+   "skinOver1Mm": 1411,
+   "mouthOver1Mm": 0,
+   "eyesOver1Mm": 452,
+   "mouthOver0_1Mm": 0,
+   "eyesOver0_1Mm": 708
+  },
+  "browInnerUp": {
+   "skinOver0_1Mm": 4782,
+   "skinOver1Mm": 1961,
+   "mouthOver1Mm": 0,
+   "eyesOver1Mm": 332,
+   "mouthOver0_1Mm": 88,
+   "eyesOver0_1Mm": 1271
+  },
+  "browOuterUpLeft": {
+   "skinOver0_1Mm": 3455,
+   "skinOver1Mm": 1457,
+   "mouthOver1Mm": 0,
+   "eyesOver1Mm": 309,
+   "mouthOver0_1Mm": 19,
+   "eyesOver0_1Mm": 812
+  },
+  "browOuterUpRight": {
+   "skinOver0_1Mm": 3536,
+   "skinOver1Mm": 1442,
+   "mouthOver1Mm": 0,
+   "eyesOver1Mm": 303,
+   "mouthOver0_1Mm": 19,
+   "eyesOver0_1Mm": 831
+  },
+  "cheekPuff": {
+   "skinOver0_1Mm": 4820,
+   "skinOver1Mm": 3401,
+   "mouthOver1Mm": 959,
+   "eyesOver1Mm": 52,
+   "mouthOver0_1Mm": 959,
+   "eyesOver0_1Mm": 336
+  },
+  "cheekSquintLeft": {
+   "skinOver0_1Mm": 5821,
+   "skinOver1Mm": 3686,
+   "mouthOver1Mm": 331,
+   "eyesOver1Mm": 837,
+   "mouthOver0_1Mm": 657,
+   "eyesOver0_1Mm": 1293
+  },
+  "cheekSquintRight": {
+   "skinOver0_1Mm": 5822,
+   "skinOver1Mm": 3726,
+   "mouthOver1Mm": 340,
+   "eyesOver1Mm": 836,
+   "mouthOver0_1Mm": 664,
+   "eyesOver0_1Mm": 1292
+  },
+  "noseSneerLeft": {
+   "skinOver0_1Mm": 4595,
+   "skinOver1Mm": 3050,
+   "mouthOver1Mm": 606,
+   "eyesOver1Mm": 338,
+   "mouthOver0_1Mm": 737,
+   "eyesOver0_1Mm": 765
+  },
+  "noseSneerRight": {
+   "skinOver0_1Mm": 4589,
+   "skinOver1Mm": 3022,
+   "mouthOver1Mm": 609,
+   "eyesOver1Mm": 326,
+   "mouthOver0_1Mm": 743,
+   "eyesOver0_1Mm": 712
+  },
+  "tongueOut": {
+   "skinOver0_1Mm": 5581,
+   "skinOver1Mm": 2029,
+   "mouthOver1Mm": 858,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 959,
+   "eyesOver0_1Mm": 40
+  },
+  "viseme_sil": {
+   "skinOver0_1Mm": 0,
+   "skinOver1Mm": 0,
+   "mouthOver1Mm": 0,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 0,
+   "eyesOver0_1Mm": 0
+  },
+  "viseme_PP": {
+   "skinOver0_1Mm": 3490,
+   "skinOver1Mm": 1459,
+   "mouthOver1Mm": 902,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 959,
+   "eyesOver0_1Mm": 108
+  },
+  "viseme_FF": {
+   "skinOver0_1Mm": 3508,
+   "skinOver1Mm": 2031,
+   "mouthOver1Mm": 958,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 959,
+   "eyesOver0_1Mm": 102
+  },
+  "viseme_TH": {
+   "skinOver0_1Mm": 5555,
+   "skinOver1Mm": 2185,
+   "mouthOver1Mm": 812,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 959,
+   "eyesOver0_1Mm": 5
+  },
+  "viseme_DD": {
+   "skinOver0_1Mm": 4864,
+   "skinOver1Mm": 1975,
+   "mouthOver1Mm": 928,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 959,
+   "eyesOver0_1Mm": 25
+  },
+  "viseme_kk": {
+   "skinOver0_1Mm": 4826,
+   "skinOver1Mm": 1836,
+   "mouthOver1Mm": 781,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 957,
+   "eyesOver0_1Mm": 0
+  },
+  "viseme_CH": {
+   "skinOver0_1Mm": 5074,
+   "skinOver1Mm": 2845,
+   "mouthOver1Mm": 954,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 959,
+   "eyesOver0_1Mm": 77
+  },
+  "viseme_SS": {
+   "skinOver0_1Mm": 5975,
+   "skinOver1Mm": 2943,
+   "mouthOver1Mm": 959,
+   "eyesOver1Mm": 3,
+   "mouthOver0_1Mm": 959,
+   "eyesOver0_1Mm": 322
+  },
+  "viseme_nn": {
+   "skinOver0_1Mm": 4128,
+   "skinOver1Mm": 1229,
+   "mouthOver1Mm": 580,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 959,
+   "eyesOver0_1Mm": 0
+  },
+  "viseme_RR": {
+   "skinOver0_1Mm": 5201,
+   "skinOver1Mm": 2123,
+   "mouthOver1Mm": 954,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 958,
+   "eyesOver0_1Mm": 10
+  },
+  "viseme_aa": {
+   "skinOver0_1Mm": 5865,
+   "skinOver1Mm": 3128,
+   "mouthOver1Mm": 873,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 956,
+   "eyesOver0_1Mm": 103
+  },
+  "viseme_E": {
+   "skinOver0_1Mm": 6073,
+   "skinOver1Mm": 2705,
+   "mouthOver1Mm": 959,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 959,
+   "eyesOver0_1Mm": 146
+  },
+  "viseme_I": {
+   "skinOver0_1Mm": 6234,
+   "skinOver1Mm": 3082,
+   "mouthOver1Mm": 959,
+   "eyesOver1Mm": 3,
+   "mouthOver0_1Mm": 959,
+   "eyesOver0_1Mm": 377
+  },
+  "viseme_O": {
+   "skinOver0_1Mm": 5977,
+   "skinOver1Mm": 3260,
+   "mouthOver1Mm": 954,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 957,
+   "eyesOver0_1Mm": 67
+  },
+  "viseme_U": {
+   "skinOver0_1Mm": 5665,
+   "skinOver1Mm": 2802,
+   "mouthOver1Mm": 956,
+   "eyesOver1Mm": 0,
+   "mouthOver0_1Mm": 959,
+   "eyesOver0_1Mm": 73
+  }
+ }
+}
