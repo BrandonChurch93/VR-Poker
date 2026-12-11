@@ -1,0 +1,19 @@
+rough left_hand: the ring at v 0.1920: 29 corners, .. eye 530 mm away | the eye's way meets the ring's plane at 24.2 degrees (0 is edge on) | 
+   in the still: the ring is 204 px wide ; its corners facing the eye: 15 of 29, a line 206 px end to end that rises 46.4 px at the most (0.225 of its length)
+rough right_hand: the ring at v 0.1920: 29 corners, .. eye 531 mm away | the eye's way meets the ring's plane at 23.9 degrees (0 is edge on) | 
+   in the still: the ring is 202 px wide ; its corners facing the eye: 15 of 29, a line 205 px end to end that rises 38.6 px at the most (0.189 of its length)
+
+rough left_hand: the ring at v 0.1920: 29 of 29 corners face the eye: no one seen line; the eye is 805 mm away and its way meets the ring's plane at 56.0 degrees
+rough right_hand: the ring at v 0.1920: 29 corners, .. eye 531 mm away | the eye's way meets the ring's plane at 23.9 degrees (0 is edge on) | 
+   in the still: the ring is 187 px wide ; its corners facing the eye: 15 of 29, a line 195 px end to end that rises 36.7 px at the most (0.188 of its length)
+
+rough left_hand: the ring at v 0.1920: 29 corners, .. eye 696 mm away | the eye's way meets the ring's plane at 50.9 degrees (0 is edge on) | 
+   in the still: the ring is 129 px wide ; its corners facing the eye: 27 of 29, a line 35 px end to end that rises 100.8 px at the most (2.889 of its length)
+rough right_hand: the ring at v 0.1920: 29 corners, .. eye 531 mm away | the eye's way meets the ring's plane at 23.9 degrees (0 is edge on) | 
+   in the still: the ring is 199 px wide ; its corners facing the eye: 15 of 29, a line 203 px end to end that rises 38.3 px at the most (0.189 of its length)
+
+film left_denim_cuff: the ring at v 0.1920: 57 corners, .. eye 529 mm away | the eye's way meets the ring's plane at 23.6 degrees (0 is edge on) | 
+   in the still: the ring is 204 px wide ; its corners facing the eye: 30 of 57, a line 203 px end to end that rises 48.8 px at the most (0.240 of its length)
+film right_denim_cuff: the ring at v 0.1920: 57 corners, .. eye 530 mm away | the eye's way meets the ring's plane at 23.9 degrees (0 is edge on) | 
+   in the still: the ring is 202 px wide ; its corners facing the eye: 33 of 57, a line 195 px end to end that rises 46.5 px at the most (0.238 of its length)
+

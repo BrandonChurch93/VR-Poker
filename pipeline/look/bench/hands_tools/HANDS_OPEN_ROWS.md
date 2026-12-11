@@ -383,3 +383,12 @@ measured again for this page.
   24.2 degrees off edge on, the eye 529 to 531 mm from it. Whether the copies' cuffs are as round and seen nearer
   edge on, or flatter: UNKNOWN. It touches the camera's place (closed), the reach (red) and the rest (not moved);
   nothing is built.
+
+## Added 19:18 MT (no row above is taken away)
+
+- The hem's seen line (red by name, no bar): the right cuff is seen 23.9 degrees off edge on from 531 mm at frames
+  400, 833 and 1500 alike (rough, MEASURED by the page's geometry); the left at 24.2 degrees from 530 mm at 400,
+  56.0 degrees from 805 mm at 833 and 50.9 degrees from 696 mm at 1500.
+- Hem (H1n) and (H3n) (red, unchanged, no number read again): the four middle stretches face the eye by 0.70 to
+  0.97 along their whole length and are recorded at last 3 px 0.673 to 0.782 and rim 1.152 to 1.218, outside both
+  bars. The cuff's turn to its side is not the cause of either.

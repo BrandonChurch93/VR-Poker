@@ -210,3 +210,56 @@ What it says:
 - This touches rows that are closed or red and are not mine to move: the camera's place (closed), the reach (red,
   0.663 m against 0.54), the rest (not moved). Nothing is built and nothing is asked here but that the number be
   known: ours' hem is seen 24 degrees off edge on at frame 400.
+
+## Other frames, and the hem's bars on the facing part, added 19:18 MT
+
+Both by the page's own geometry or by file; no picture was opened for a number and no recorded number was read
+again. Tools: `prjf.sh FRAME` (proj.mjs on the rough tier at another frame), `proj_view.py TIER [FRAME]` (mended:
+it printed "nan" where every corner of a ring faces the eye; frame 400's numbers print the same as before the
+mend), `face_x.py TIER`. Prints: `t_prj_rough_833.txt`, `t_prj_rough_1500.txt`, `t_pv_all.txt`, `t_face_x.txt`.
+
+Checks (MEASURED): at frames 833 and 1500 the still with the reading on and the one after, against the one before:
+0 px, 0 px, 0 px, 0 px. Tree at ad2d9f1e with 0 changed before and after each.
+
+1. The right cuff is seen the same way through the take's three frames (rough): at 400, 833 and 1500 the eye is
+   531 mm from the hem ring's middle and its way meets the ring's plane at 23.9 degrees each time. The ring is 202,
+   187 and 199 px wide in the still, and the line of its corners facing the eye rises 38.6, 36.7 and 38.3 px, which
+   is 0.189, 0.188 and 0.189 of its length.
+2. The left cuff is not: at 400 the eye is 530 mm away at 24.2 degrees; at 833 it is 805 mm away at 56.0 degrees
+   (the ring 116 px wide, all 29 of its corners facing the eye: no one seen line); at 1500 it is 696 mm away at
+   50.9 degrees (129 px wide, 27 of 29 corners facing).
+3. How far the hem's ring faces the eye along each recorded stretch at frame 400 (1 is square on, 0 side on), beside
+   the recorded numbers of the same stretch (as it stands, from the read by parts; nothing read again):
+
+       rough left: the ring is seen from x 915 to 1119; it faces the eye by 0.60 or more from x 940 to 1105 (most 0.94 at x 1035)
+          whole  x  923 to 1115: facing 0.25 to 0.94 (median 0.79); 164 of 193 px face by 0.60 or more | recorded: last 3 px 0.757, rim 1.211
+          first  x  923 to  978: facing 0.33 to 0.75 (median 0.69);  38 of  56 px face by 0.60 or more | recorded: last 3 px 0.679, rim 1.071
+          middle x  978 to 1033: facing 0.75 to 0.93 (median 0.88);  56 of  56 px face by 0.60 or more | recorded: last 3 px 0.721, rim 1.200
+          last   x 1060 to 1115: facing 0.25 to 0.93 (median 0.79);  45 of  56 px face by 0.60 or more | recorded: last 3 px 0.801, rim 1.375
+       rough right: the ring is seen from x 1599 to 1801; it faces the eye by 0.60 or more from x 1604 to 1784 (most 0.97 at x 1683)
+          whole  x 1603 to 1793: facing 0.44 to 0.97 (median 0.89); 179 of 191 px face by 0.60 or more | recorded: last 3 px 0.777, rim 1.232
+          first  x 1603 to 1657: facing 0.57 to 0.96 (median 0.89);  53 of  55 px face by 0.60 or more | recorded: last 3 px 0.873, rim 1.327
+          middle x 1657 to 1712: facing 0.91 to 0.97 (median 0.96);  56 of  56 px face by 0.60 or more | recorded: last 3 px 0.782, rim 1.218
+          last   x 1739 to 1793: facing 0.44 to 0.87 (median 0.76);  45 of  55 px face by 0.60 or more | recorded: last 3 px 0.712, rim 1.074
+       film left: the ring is seen from x 914 to 1118; it faces the eye by 0.60 or more from x 936 to 1103 (most 0.95 at x 1022)
+          whole  x  923 to 1115: facing 0.11 to 0.95 (median 0.79); 167 of 193 px face by 0.60 or more | recorded: last 3 px 0.709, rim 1.137
+          first  x  923 to  978: facing 0.35 to 0.79 (median 0.72);  43 of  56 px face by 0.60 or more | recorded: last 3 px 0.661, rim 1.059
+          middle x  978 to 1033: facing 0.70 to 0.95 (median 0.85);  56 of  56 px face by 0.60 or more | recorded: last 3 px 0.673, rim 1.152
+          last   x 1060 to 1115: facing 0.11 to 0.92 (median 0.79);  43 of  56 px face by 0.60 or more | recorded: last 3 px 0.724, rim 1.236
+       film right: the ring is seen from x 1599 to 1801; it faces the eye by 0.60 or more from x 1606 to 1784 (most 0.97 at x 1682)
+          whole  x 1603 to 1793: facing 0.08 to 0.97 (median 0.88); 174 of 191 px face by 0.60 or more | recorded: last 3 px 0.707, rim 1.154
+          first  x 1603 to 1657: facing 0.08 to 0.96 (median 0.89);  48 of  55 px face by 0.60 or more | recorded: last 3 px 0.788, rim 1.189
+          middle x 1657 to 1712: facing 0.92 to 0.97 (median 0.95);  56 of  56 px face by 0.60 or more | recorded: last 3 px 0.740, rim 1.156
+          last   x 1739 to 1793: facing 0.46 to 0.89 (median 0.77);  45 of  55 px face by 0.60 or more | recorded: last 3 px 0.712, rim 1.054
+
+4. The four middle stretches face the eye by 0.70 to 0.97 along their whole length (56 of 56 px each) and their
+   recorded last 3 px are 0.673 to 0.782 and their rims 1.152 to 1.218: under (H3n)'s 0.936 and under (H1n)'s
+   1.279. So the cuff's turn to its side does not hold the hem's dark or its low rim; the stretches that face the
+   eye square carry both.
+5. The eight end stretches have 38 to 53 of 55 or 56 px facing by 0.60 or more; their last 3 px are 0.661 to 0.873
+   and their rims 1.054 to 1.375. The two highest rims (1.375 rough left last, 1.327 rough right first) are the
+   inner ends, where the cuff's own median is lowest (38.6 and near 39 against 49 to 58 elsewhere): the rim is read
+   over the cuff's median, so a dark cuff raises it.
+
+UNKNOWN: frames other than 400, 833 and 1500; the film tier at 833 and 1500 (the bones and the camera are the
+same page's, so the same is STATED, not read); what a tracked hand does.
