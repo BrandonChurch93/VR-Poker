@@ -1,0 +1,30 @@
+tree a47f466e2f4d11cdef65c575f29c4b79b0c02634; status before: ?? pipeline/mouth/page_weights.mjs ?? pipeline/mouth/proofb29.mjs 
+before: root 1673 MB, /dev/shm 3792 MB, memory available 6979 MB; start 9:14:25 AM
+laid public/assets/men/vince-head.film.glb 4bcaaff2541e780a61e9c549424e8c0e0a355568 commit's 4bcaaff2541e780a61e9c549424e8c0e0a355568
+laid public/assets/men/vince-head.rough.glb b8de1b3f95d5de4ba7b3567688b892013957f8fc commit's b8de1b3f95d5de4ba7b3567688b892013957f8fc
+laid pipeline/heads/vince/tripo/built/vince-head.film.glb 4bcaaff2541e780a61e9c549424e8c0e0a355568 commit's 4bcaaff2541e780a61e9c549424e8c0e0a355568
+laid pipeline/heads/vince/tripo/built/vince-head.rough.glb b8de1b3f95d5de4ba7b3567688b892013957f8fc commit's b8de1b3f95d5de4ba7b3567688b892013957f8fc
+laid pipeline/heads/vince/tripo/built/fit_head.json 601fe4f81869eb256181e0783df4e5bb686a7397 commit's 601fe4f81869eb256181e0783df4e5bb686a7397
+laid pipeline/heads/vince/tripo/shape_pins.json 96fd21dcb98b9a02664131b259581e6323e4e3a6 commit's 96fd21dcb98b9a02664131b259581e6323e4e3a6
+laid pipeline/heads/vince/tripo/shape_pins.points.json b06c75c6dc80bf810f0467599fbbabd87171870b commit's b06c75c6dc80bf810f0467599fbbabd87171870b
+laid THE MADE FILM over public/assets/men/vince-head.film.glb: fb14891a608324a3f59630c3269e1ab8516600ac, 9989532 B
+laid THE MADE FILM over pipeline/heads/vince/tripo/built/vince-head.film.glb: fb14891a608324a3f59630c3269e1ab8516600ac, 9989532 B
+laid the standing rows' tests/faces.head.vince.test.ts 8994cb38ee9857b7b4f1b8c415fcb1808b373519 branch's 8994cb38ee9857b7b4f1b8c415fcb1808b373519 at e1970e2957d97d50ee1aecd2ab2fca17b9602e35
+== tests/faces.head.vince.test.ts, start 9:14:27 AM
+tests/faces.head.vince.test.ts exit 1 in 47 s; memory's low while it ran: 6444 MB; root 1673 MB, /dev/shm 3792 MB, memory available 6985 MB
+
+ Test Files  1 failed (1)
+      Tests  14 failed | 32 passed | 5 expected fail (51)
+   Start at  16:14:28
+   Duration  44.88s (transform 1.18s, setup 0ms, import 1.51s, tests 43.17s, environment 0ms)
+
+== faces.laugh-shapes and faces.laugh-squeeze -t Vince, start 9:15:14 AM
+faces exit 0 in 3 s; memory's low while it ran: 6619 MB; root 1673 MB, /dev/shm 3792 MB, memory available 7007 MB
+
+ Test Files  2 passed (2)
+      Tests  5 expected fail | 8 skipped (13)
+   Start at  16:15:15
+   Duration  1.78s (transform 390ms, setup 0ms, import 567ms, tests 1.74s, environment 0ms)
+
+status after: ?? pipeline/mouth/page_weights.mjs ?? pipeline/mouth/proofb29.mjs ; film back ce2108cbbc380eef25c1ad16bf692e433231bf95; after: root 1673 MB, /dev/shm 3792 MB, memory available 6980 MB; end 9:15:17 AM
+DONE
