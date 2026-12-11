@@ -1,0 +1,7 @@
+pins_readers_words.txt -- words and forecast BEFORE the read, written 2:00:51 AM MT, Friday December 11, by /root/vince_head_second.
+pins_meaning_note1.txt names as NOT READ "who else reads the two pin files". This read is of that alone: one rg over the tracked
+files of the clone at 85a2bb58 for the words shape_pins (file names and the count of lines in each; node_modules is not tracked).
+No make, no draw, no test run. It rules nothing.
+FORECAST: R1: 4 to 8 files name shape_pins: shape_pins.py, shape_pins_points.py, tests/faces.head.vince.test.ts, the two json
+(by their own "what"), and 0 to 3 more (a mouth's tool or a proof script). R2: no file under src/ names it.
+DISK: root 1,666 MB (2:00:35 AM MT, MEASURED). Print under 3 kB; three pushes.
