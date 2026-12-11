@@ -58,9 +58,10 @@ Words beside the rows, as ruled:
   part 4, the round black middle 1) silent. None is moved on a
   guess (B6402 (4)).
 - The mouth's 12: 2 the second mouth's by note (B3857 (1)); 6 at
-  the laugh's hold THE SECOND MOUTH'S FIRST, STEP UNKNOWN (B6411
-  (1); they read an open mouth since B4383 (1); nothing is tried on
-  the lips' gap); 4 silent (closed smile 1, band 1, dark line 2).
+  the laugh's hold: STEP NOT MADE, STATED by the second mouth's
+  builder at 12:34 PM, OWNER UNKNOWN (B6437 (1); "the second
+  mouth's first" was B4245's order by the test's note; they read an
+  open mouth since B4383 (1); nothing is tried on the lips' gap); 4 silent (closed smile 1, band 1, dark line 2).
   For the band and the dark line the stills are of the head file
   not fitted, so the group's name is wrong for them (fifteenth
   wrong word; long paper's foot).
@@ -193,11 +194,12 @@ sums are mine, by hand from the notes; quoted words are STATED.
 | The note says | Kinds (rows) | Rows |
 | --- | --- | --- |
 | The faces' owner's to lay | eyes held on the player 2 | 2 |
-| The second mouth's | lower lip's left corner at the hold 2; corners at the laugh's hold 6 (the second mouth's first, step UNKNOWN, B6411 (1)) | 8 |
+| The second mouth's | lower lip's left corner at the hold 2 | 2 |
+| Owner UNKNOWN (B6437 (1)): step not made, STATED by the second mouth's builder at 12:34 PM | corners at the laugh's hold 6 (the note's order, B4245: the second mouth first, then the head's lips' gap) | 6 |
 | Brandon's file (B970) | mustache's ends 1, mustache's colour 4 | 5 |
 | This head file: its rows, lining, skin's back or shapes | mouth corners on the page 4, open mouth no black piece 1, laugh: none of the head file's own 2, no lit px 1, no pale px 1, skin under the lower lip 4, left mouth corner 1, upper lip in the spoken frame 2, eyes' forwards 4, mouth pocket 1, lips' skin beside the corners 5, upper lip keeps its height 2 | 28 |
 | The head's shape at the laugh, not the paint | shade under the temple end 1 | 1 |
-| Named, in all | | 44 |
+| Named, in all | | 38 |
 | "cannot say" | upper lip lit 6, lower lip redder 4, lower lip's top rim 2, pale rim by the light alone 1, hair's front edge bar by bar 3 | 16 |
 | "its mend may not be the head's" | chin's fold 4 | 4 |
 | "the head's skin" | rough head on the join 2, picture-right corner at the carried hold 1 | 3 |
@@ -255,6 +257,12 @@ body's draw 24, the bar's owner or nothing 44). They are the sums
 of the table above, to the row. The CLASSES stay my own reading by
 hand of the notes; the tool reads no note.
 
+Since B6437 (1) (12:50 PM MT): the tool is not changed and still holds
+the laugh's hold's 6 under "the second mouth". On this page they
+read: named 38 (the second mouth 2), owner UNKNOWN 6, and the
+other sums as they were; 38 + 6 + 16 + 4 + 3 + 102 = 169 (added by
+tool).
+
 ### Whose, laid across the groups (12:40 PM MT)
 
 MEASURED by whose_by_the_notes_by_group.py (b1a7962c4, committed
@@ -273,6 +281,11 @@ mine by hand. Its groups add to the one page's seven sums.
 | The page | 24 | 0 | 0 | 0 | 0 | 24 (the bar is on the body's draw) |
 | The head's skin, shape or light not told | 2 | 0 | 0 | 0 | 2 | 0 |
 | All | 169 | 44 | 16 | 4 | 3 | 102 |
+
+Since B6437 (1) (12:50 PM MT), on paper, the tool not changed: of the
+mouth's piece's 12, named 2, owner UNKNOWN 6 (the laugh's hold:
+step not made, STATED by the second mouth's builder at 12:34 PM),
+no owner of a mend 4. In all: named 38, owner UNKNOWN 6.
 
 ### For the 16 "cannot say": the read that would let the note say (12:41 PM MT)
 
@@ -310,3 +323,18 @@ not read".
 A sixth read is forecast on the long paper's foot (12:42 PM MT) and
 NOT RUN: light_parts_still.mjs with the skin's parts on the
 standing pair; three forecast lines, one for each lot of the 16.
+
+## Found, not mended (added 12:50 PM MT, Dec 11, on B6437 (4))
+
+- The lower lids' 22 rows. Their note (shapes.test.mjs lines 805 to
+  819; B1961 (1), B1971 (2)): "the painted disc stands 1.6 mm proud
+  of the white's ball and comes through the lid's skin once the
+  ball turns" (STATED by the first builder). No eyeball point is
+  moved; no second lid trial; the 22 stay a line of their own.
+- The rough discs' hue, 60.5 degrees from F3's against a bar of 5
+  (2 rows of the paint's 9). MEASURED today (read 2): the rough
+  before commit 08250668e (B3247 (3), B3263 (3)) reads 0.3, the
+  rough at it 60.5; that commit's own message says the hue landed
+  RED. The film reads 0.3. No paint is changed (B6411).
+- The near-black px: a found thing of the light (B6299 (2)).
+
