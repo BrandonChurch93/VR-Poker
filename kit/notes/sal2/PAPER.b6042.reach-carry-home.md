@@ -2095,6 +2095,140 @@ DOES NOT SAY: how the arm's going into the rail reads to an eye (I say no word o
 other age or night (age 56 alone was drawn; the way in, where the table and not the hand is first on nights 3 and 12, was NOT
 drawn); a headset's eye, which moves (the seat's eye here is the capture's fixed one); the rough tier.
 
+## 37. B6236 (2): ONE MORE DRAW FROM THE SEAT, THE WAY IN (written 7:09 AM MT Dec 11). Two pages one after the other, one tick each, no pose changed, nothing named
+
+Words and forecast pushed before the draw: 3eeb4321 (kit/notes/sal2/WORDS.b6236-2-way-in-draw.md).
+MEASURED: `SEED=7 AGE=4 node draw.mjs /dev/shm/b6220/w.film film`, then (root at 1,614 MB, over 1,500) `SEED=12 AGE=12 node
+draw.mjs /dev/shm/b6220/w.rough rough`, by the runner scratch/b6220/b6236.d.sh, on the join as it stands (6a6963ec + keysend.ts
+of 7ed25e2f in the working tree alone, put back), one Chromium page at a time; exits 0 and 0; 275.4 s and 40.8 s; disk 1,614 MB
+before and after, lows 1,608 (film) and 1,612 (rough). Pixels counted by kit/notes/sal2/prints/b6236/px.py.
+THE PRINTS (each 1280 x 1322: three crops of 424 x 318 at drawn size, A as drawn for the lead's eye, B paint under the depth
+test, C paint over all; under them the whole frame C): kit/notes/sal2/prints/b6236/w.film/print.b6236-2.film.n7.age04.png and
+kit/notes/sal2/prints/b6236/w.rough/print.b6236-2.rough.n12.age12.png; draw.json and draw.log beside each.
+
+### 37.0 Misses first
+1. ROUGH, forecast line 6 ("table 4 to 6, anything else 0 to 2"): MISSED. At the six points' pixels the eye has the rail 1,
+   "the game/table/every stack" 3, "the game/table/every roll" 2. The unit read of section 35 asked the table's three bodies
+   alone, so it could not see the money standing on the felt before the point; I forecast from it as if nothing else stood
+   there. Said at once by mail at 7:06 AM.
+2. ROUGH, forecast line 7 ("C 10 to 54 px"): MISSED. C changes 76 px (45 by the colour rule). Six points that do not overlap
+   paint about 12.7 px each; I had reckoned 9 px a point at the most.
+3. The mail of 7:06 AM called the stacks and rolls "things standing on the table": their drawn names are all I read; whose
+   file draws them is UNKNOWN to me (the names stand under "the game/table").
+No other line of the eight missed.
+
+### 37.1 The read
+| what | film night 7 age 4 | forecast | rough night 12 age 12 | forecast |
+|---|---|---|---|---|
+| the tick | 72520, "take the keys" since 72516 | - | 64900, since 64888 | - |
+| points inside, reckoned in the page | 66, all sal_jacket | 61 to 71 (held) | 6, all sal_jacket | 5 to 7 (held) |
+| at the points' pixels the eye has | sal_body (his own hand) 58, the rail 4, every stack 4 | own 50 to 62, table 4 to 12, thing 0 to 8 (held) | the rail 1, every stack 3, every roll 2 | table 4 to 6, else 0 to 2 (MISSED) |
+| C, paint over all: pixels changed from A | 405 (277 by the colour rule), box x 513 to 564, y 565 to 586 of 1280 x 960; 0 off the frame | 80 to 450, all in frame (held) | 76 (45), box x 533 to 571, y 572 to 583; 0 off | 10 to 54 (MISSED) |
+| B, paint under the depth test: pixels changed from A | 0 (0) | 0 to 10 per cent of C (held) | 0 (0) | 0 to 15 per cent of C (held) |
+| exit, lowest disk | 0, 1,608 MB | 0, over 1,560 (held) | 0, 1,612 MB | 0, over 1,560 (held) |
+
+### 37.2 What the two draws say, and what they do not
+MEASURED: on both ticks no painted point changes one pixel of the frame under the depth test (B = A, 0 of 1,228,800 pixels).
+On film the eye has his own right hand at 58 of 66 points, the rail at 4 and a stack of money at 4. On rough night 12, the
+night and age of my list where the table is first by the unit read (6 of 6), the eye has the rail at 1 point and money on the
+felt at 5.
+Against section 35: the unit read's "table first" asked the rail, slab and felt alone; the page's read asks every drawn thing.
+So the two differ where a thing stands before the table.
+NOT DRAWN: any other age of the way in (film age 8 has 124 points by the unit read, the most of any way-in age; I took age 4
+by the words' rule "the most points with the table first", 7 of 66); nights 3 and 11; a moving headset eye; any other seat.
+UNKNOWN: what a head moved from (0, 1200, 900) mm sees. The fault rests found and unmended by name (B6220 (2), B6236 (1)).
+
+## 38. B6236 (3): WHAT SETS THE HAND'S WAY AT THE RAIL ON THE REACH FOR THE KEYS, BY FILE, AND TWO ROADS (written 7:09 AM MT Dec 11). Paper alone: files read by `git show 6a6963ec:<path>`, numbers from kept prints. No run, nothing built
+
+Tables beside this paper: kit/notes/sal2/prints/b6236/wayin.md (wayin.py; ages 0 to 32 of the five runs, from the kept prints
+/dev/shm/b6194/r/r.rule0.<tier>.seed<n>.txt and section 35's prints) and roadb.md (roadb.py; RECKONED turns and steps).
+
+### 38.0 Misses and unknowns first
+1. Whether the rig's rail guard (serve.ts 1348 to 1355) fired on the fault's ticks is UNKNOWN: I measured the drawn joints,
+   not the rig's first answer before the guard.
+2. Whose serve.ts is by name is UNKNOWN to me beyond "Sal's serve, not mine" (B6021, B6210 (6)); `git log` gives the one
+   commit author for every file.
+3. Both roads are RECKONED from prints of every fourth tick; neither is run. The ticks between are UNKNOWN.
+4. Neither road touches ages 44 to 60 (the hand at the keys: 99 points rough, 235 film). Those lie with the hold's height
+   over the keys (KEYS_HOLD_OVER_M, closed by B5544) and the levelled hand, not with the way at the rail.
+
+### 38.1 By file, in the order of one whole step (all at 6a6963ec)
+| # | what it sets | file and lines | whose | reads the rail? |
+|---|---|---|---|---|
+| 1 | the pose the arm starts from on each tick (the clip) | the body's clip and rig | the body's; not mine (B6166 (4)) | no |
+| 2 | the HOLD'S place alone: a straight way from the rest hold to 8 mm over the keys, risen 40 mm at mid-way (KEYS_WAY_RISE_M), smoothed, touch at tick 28; the arm's weight smooth(age / 10); the lean; `underTable: false` | src/scenes/sal/built/keys.ts 38 to 49, 65 (keysHoldAt), 107 to 117 (keysPlanAt) | mine by file | no; sets no elbow |
+| 3 | the ELBOW: `serveRig.applyArm` (2188) calls `solveTwoBone` (1302 to 1355, called at 2315); the elbow lies by the pole (0.45 to the side, 0.04 up, 0.85 back; 1338). The one rail guard (1348 to 1355) reads the elbow's JOINT alone: if it is within TABLE.radius + 20 mm (620 out) and under the rail's top + 16 mm (felt + 28), the pole is raised once by 0.22 x smoothstep((28 - y) / 30) and solved once more; no check after | src/scenes/sal/built/serve.ts | Sal's serve; not mine (B6021, B6210 (6)) | the joint's point only; not the forearm's line, not the sleeve |
+| 4 | the hand levelled and the arm's two bones turned so the hold stands on its place (KEYS_ARM_ALONE_TURNS 2), the wrist guard between | keys.ts 187 (keysHandOver), called from man.ts 2360 to 2388 | mine by file (keys.ts); man.ts is the built man's | no |
+| 5 | `liftBlendClearance(side)`: lifts the whole arm about the shoulder if the hold, the hand, finger bones 2 and 3 or the tips are under the felt or rail's top + 2 mm | src/scenes/sal/built/man.ts 571 to 633 | the built man's file | the hand's points only; no elbow, no forearm, no sleeve |
+| 6 | the rail, slab and felt as drawn (rail's top 752 at 599 to 600 out; felt 740) | public/models/table/table.<tier>.glb, layout.ts | the table's; not mine | - |
+
+So nothing in any file reads the forearm's line or the sleeve's skin against the rail. The hand's points are kept over the
+rail by (5); the elbow's joint is asked once by (3); between them nothing is asked.
+
+### 38.2 What the prints say of the way in (MEASURED, wayin.md; mm out from the table's middle / over the felt)
+| run, age | elbow's joint | wrist | forearm's line over the rail's top (752) | turn: clip / rig / drawn (deg) | skin's lowest over rail's top | inside points (section 35) |
+|---|---|---|---|---|---|---|
+| rough 3, 12 | 592 / 9.4 (2.6 UNDER the rail's top) | 408 / 172.1 | 63.0 at 517 out; at 600 the joint is inside | -6.6 / 25.4 / 24.5 | -40.5 | 4 |
+| rough 7 and film 7, 4 | 639 / 10.0 (outside 620: the guard's test is false) | 414 / 115.8 | 16.4 at 600 out | -67.1 / 12.5 / 9.9 | -26.5 (film -43.6) | 4 (film 66) |
+| rough 7 and film 7, 8 | 577 / 18.5 (inside 620 and under 28: the test is true on the drawn joint) | 382 / 142.3 | 43.3 at 517 out | -51.3 / 46.1 / 42.7 | -34.1 (film -39.4) | 6 (film 124) |
+| rough 12, 12 | 567 / 14.9 | 403 / 196.1 | 58.0 at 517 out | -7.6 / 22.7 / 21.9 | -33.5 | 6 |
+| rough 11, 4 and 8 (no fault) | 690 / 142.7, 538 / 156.4 | 446 / 155.3, 305 / 163.3 | 135.3, 145.0 | -82.3 / -71.2 / -70.9, -77.9 / -83.7 / -83.2 | 89.3, 84.5 | 0 |
+
+READ: on the three nights with points on the way in, the elbow's JOINT stands at or by the rail's ring (567 to 639 out; the ring is 517 to 620) at 9.4 to 18.5
+mm over the felt, that is from 2.6 mm under to 6.5 over the rail's top, while the wrist is 116 to 196 mm over the felt. The
+sleeve's half thickness is 48.3 to 58.1 mm (section 33), so the skin about the elbow goes 26.5 to 43.6 mm under the rail's
+top. On night 11 the joint crosses at 143 to 156 over the felt and no point is inside.
+The drawn turn follows the rig's answer (3), not the clip (1), from age 4 on (drawn within 3.4 degrees of the rig on every
+row above). So the elbow's place on the way in is set in serve.ts by the pole; keys.ts sets where the hold goes and nothing
+of the elbow.
+NOT A ROAD (RECKONED): a higher way of the hold (KEYS_WAY_RISE_M). On nights 3 and 12 the wrist is already 172 and 196 mm
+over the felt at the fault's tick and the joint is at 9.4 and 14.9.
+RECKONED: one raise of the pole by 0.22 against 0.85 back turns the elbow about 13 degrees; the turn needed is 14 to 39 (38.4).
+
+### 38.3 ROAD A: the rig's rail guard made to hold (serve.ts 1348 to 1355; NOT MINE, no line changed, no change ordered: B6210 (6))
+In words: the guard reads the forearm's line through the ring (not the joint's point alone) and raises the pole until the line
+stands a set height over the rail's top, with a check after.
+Rows it would touch: every action that goes through `solveTwoBone` with `underTable` false, so the serve, the take-off and
+the keys (B6135 (4) in kind: every action of his read, not the take alone); row (h); the wrist's limit rows; the rows of the
+serve's and the take-off's own tests (their names and counts: UNKNOWN to me, not read for this paper).
+FORECAST (RECKONED, not run): way-in points inside 0 at ages 4 to 16 on all five runs if the line is held 60 mm over the
+rail's top; row (h) stays NOT MET on the way in (as Road B's numbers, the same turn by another hand); ticks of the serve and
+the take-off that change: UNKNOWN, more than 0.
+
+### 38.4 ROAD B: a turn of the elbow about the shoulder-to-wrist line in the keys' part, after keysHandOver (keys.ts and its call in man.ts 2360 to 2388; keys.ts mine by file, man.ts the built man's)
+In words: after (4), while the forearm's line through the ring is lower than the aim, the upper arm and forearm turn together
+about the line from shoulder to wrist until it is not; the wrist and the hold stay where they stand; the hand is turned back
+so it stands to the room as before. This is the "other form" of section 32 used on the way in. The keys' part alone.
+RECKONED (roadb.md), the turn needed and the elbow's move at the fault's ticks:
+| run, age | aim 45 mm over the rail's top: turn / elbow moved | aim 60: turn / elbow moved |
+|---|---|---|
+| rough 3, 12 | 23 deg / 85.7 mm | 28 / 104.0 |
+| rough 7 and film 7, 4 | 30 / 94.2 | 39 / 121.5 |
+| rough 7 and film 7, 8 | 14 / 53.1 | 19 / 71.8 |
+| rough 12, 12 | 22 / 83.4 | 27 / 102.0 |
+| other ages 16 to 32 | 2 to 5 deg at 3 ages (rough; film 7 as rough 7) | 1 to 11 deg at 12 ages (rough; film 7 as rough 7) |
+The elbow's whole steps over 60 mm on the way in (ages 4 to 28; nights 3, 7, 11, 12, film 7): today 6, 4, 3, 6, 4; aim 45:
+6, 3, 3, 6, 3; aim 60: 6, 2, 3, 6, 2. The largest step grows: night 3 179 to 239 (aim 45) or 252 (aim 60); night 7 219 to
+268 or 279; night 12 202 to 261 or 274.
+Rows it would touch: row (h) (stays NOT MET on the way in either way; 46 over 60 as it rests); the wrist's limit (the E bars
+of 30.4); the knuckles' line E5; the hold on its place (rows (g), (j)); the grab mark (stays, B6013). No row of
+body-wholestep or bodymask is changed by me in either road.
+FORECAST (RECKONED, not run): at aim 60 the way-in points inside go to 0 at ages 4 to 16 on all five runs, by a margin of 2
+to 12 mm against the sleeve's half thickness; at aim 45 some stay (the skin 3 to 13 mm under the rail's top where the sleeve
+is thickest). The wrist: UNKNOWN; my forecast is at least one age outside the wrist's limit at aim 60 (the other form went
+outside it at age 72, section 32). Ages 44 to 60 unchanged (99 rough, 235 film).
+
+### 38.5 The two roads side by side
+| | Road A (serve.ts) | Road B (keys.ts, man.ts' keys' part) |
+|---|---|---|
+| whose file | Sal's serve; not mine | keys.ts mine by file; man.ts the built man's |
+| actions touched | serve, take-off, keys | the keys alone |
+| mends at the cause (the pole's answer) | yes | no: turns the arm after the rig has answered |
+| way-in points, forecast | 0 at 60 mm | 0 at aim 60; some at aim 45 |
+| row (h) on the way in | NOT MET stays | NOT MET stays; largest step grows by 49 to 73 mm |
+| unknown | every other action's rows | the wrist's limit |
+Neither is built. Whose the mend is, the lead rules (B6236 (3)).
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -2159,3 +2293,14 @@ to 92 per cent of them at ages 36 to 60. UNKNOWN: what the eye sees (nothing dra
 ADDED Dec 11 (section 36): ONE DRAW FROM THE SEAT (film night 7, age 56): 235 points inside; painted under the depth test, 4
 pixels of the frame change; 208 of the points lie behind his own right hand, 21 behind the rail, 6 behind his sleeve. NOT DRAWN:
 the way in, any other age or night, the rough tier. The fault rests unmended by name (B6220 (2)).
+
+ADDED Dec 11 (section 37): THE WAY IN DRAWN FROM THE SEAT (film night 7 age 4: 66 points; rough night 12 age 12: 6). Painted
+under the depth test, 0 pixels of either frame change. At the points' pixels the eye has, on film, his own hand 58, the rail
+4, a stack of money 4; on rough, the rail 1, stacks 3, rolls 2. My forecast of "table first" on rough missed (money stands
+before the table). NOT DRAWN: film age 8, nights 3 and 11, a moving eye.
+
+ADDED Dec 11 (section 38): BY FILE, the elbow's place on the way in is the rig's (serve.ts, the pole and its one guard of the
+joint's point); nothing in any file reads the forearm's line or the sleeve against the rail. TWO ROADS ON PAPER, NOT BUILT:
+A, the rig's guard made to hold (serve.ts, not mine; touches the serve, the take-off and the keys); B, a turn of the elbow in
+the keys' part (keys.ts; RECKONED 19 to 39 degrees at the fault's ticks for 60 mm; the wrist UNKNOWN). Row (h) stays NOT MET
+on the way in by either. Whose the mend is: the lead's ruling.

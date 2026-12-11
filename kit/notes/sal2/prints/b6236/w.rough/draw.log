@@ -1,0 +1,3 @@
+rough ready 7.9 s; patched 1
+autoplay true; keys_lost shown at tick 64886; "take the keys" since tick 64888 (action "take the keys"); the page stands at tick 64888; stepped in 7.6 s
+DRAW rough seed 12 age 12: tick 64900 (since 64888, action "take the keys"); table meshes tablefelt 1216, tablerail 1536, tabletable 2440; arm skin sal_jacket 151, sal_body 229; INSIDE 6 by mesh {"sal_jacket":6}; at the points' pixels {"the game/table/every stack":3,"table/Scene/tablerail":1,"the game/table/every roll":2}; off the frame 0; eye 0.0,1200.0,900.0 fov 70; 40.8 s

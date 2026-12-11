@@ -1,0 +1,3 @@
+film ready 11.1 s; patched 1
+autoplay true; keys_lost shown at tick 72515; "take the keys" since tick 72516 (action "take the keys"); the page stands at tick 72516; stepped in 8.4 s
+DRAW film seed 7 age 4: tick 72520 (since 72516, action "take the keys"); table meshes tablefelt 6016, tablerail 6144, tabletable 4728; arm skin sal_body 125, sal_buttons 162, sal_jacket 1485, sal_shirt 298; INSIDE 66 by mesh {"sal_jacket":66}; at the points' pixels {"Scene/sal_skeleton/sal_body":58,"the game/table/every stack":4,"table/Scene/tablerail":4}; off the frame 0; eye 0.0,1200.0,900.0 fov 70; 275.4 s
