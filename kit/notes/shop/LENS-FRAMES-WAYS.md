@@ -6107,3 +6107,21 @@ Forecasts: L1 MET (100 of 100). L2 MET (100 of 100). L3 MET (100 of 100, forecas
 - The pinch point stands under the bottle's top on the first such tick in every start. That goes with the forecast that a tree holding both brings the hand through the standing bottle; it is not a measure of it.
 
 The found faults stay found, not mended. The bar does not move. Nothing named, offered or laid. No mend is opened.
+
+## 133. In words, forecast first: on f0aca6de's own ticks, would a ball of the hand come inside a bottle that stayed standing (1:34 PM MT)
+
+Section 126 forecast that a tree holding f0aca6de and d6e4e1a5 would bring the hand through the standing bottle (at least 90 of 100). It is STATED. A read on f0aca6de alone can ask it by a copy, without such a tree. Named to the lead in Mail 441 as a default of mine ("say no and I stop"). Read-only, no branch, f0aca6de checked out detached, once. No merge; nothing built.
+
+The tool: `/tmp/fg/lv/cfg/through100.mts` (scratch, not in the tree, 98 lines, sha256 5f61130096ffd8f4a8f7310b496a72be4ed2d9eb66c9dbbb2da3cfb9a6b6250b; parsed, not run). It reads f0aca6de's 100 starts from bottle900's print on that tree and starts each as bottle900.mts does. On each tick from the asking to the tick before the hold tick it holds every ball of the hand's solid (the same copy as first93.mts of section 124) against the whiskey bottle AS IT STOOD AT THE ASKING, an upright round by the port's shape. A ball is inside when the least is at or under 0. The depth stops at the ball's own radius.
+
+THE CONTROL: the bottle tipped on the tick before the hold tick, and first tipped on the tick bottle900's line on this tree says.
+
+`npx tsx /tmp/fg/lv/cfg/through100.mts` on f0aca6de.
+
+Forecasts.
+
+- M1, the control (high trust): met in 100 of 100.
+- M2 (low to medium trust; it is section 126's own number): a ball is inside the standing bottle's outline on some tick before the hold tick in at least 90 of the 100.
+- M3 (low trust): in at least 50 of the 100 the first tick a ball is inside is on or before the first tick the push's mark on the bottle is new.
+
+**What it can and cannot say.** The control holds the starts to bottle900's; it does not hold the ball measure, which is a copy of mine with no control of its own on this tree. The hand's way is the one f0aca6de leads with the bottle pushed; whether the source leads the hand another way past a bottle that stayed is not read. It reads to the tick before the hold tick alone. It is not a count on a tree holding both, and the forecast stays a forecast. The bar does not move on it. Nothing named, offered or laid. No mend is opened.
