@@ -34,6 +34,12 @@ export interface FrameOptions {
   msaaSamples?: number;
   /** Called before each sample is drawn: put what blurs at its place in the shutter. */
   beforeSample?: (s: SampleInfo) => void;
+  /**
+   * SCRATCH TRIAL (B6261 (4)), the live loop alone: draw only this one sample of `samples` in this call. Sample 0
+   * clears the sum; the canvas is given the samples in so far (the exposure times samples over the number in), so
+   * the last sample's call shows the whole sum as a call without this option does. Not given: all samples in one call.
+   */
+  only?: number;
 }
 
 /** Hardware MSAA sample count for the sample target (B609): 0 when configured <= 1, clamped to maxSamples otherwise. */
@@ -324,11 +330,14 @@ export class Sampler {
       gradeInput = sampleTarget.texture;
     } else {
       const sum = this.sumTarget();
-      renderer.setRenderTarget(sum);
-      renderer.setClearColor(0x000000, 0);
-      renderer.clear(true, false, false);
+      const only = o.only === undefined ? -1 : Math.max(0, Math.min(n - 1, Math.floor(o.only)));
+      if (only <= 0) {
+        renderer.setRenderTarget(sum);
+        renderer.setClearColor(0x000000, 0);
+        renderer.clear(true, false, false);
+      }
 
-      for (let i = 0; i < n; i++) {
+      for (let i = only < 0 ? 0 : only; i < (only < 0 ? n : only + 1); i++) {
         // Pixel: the same pattern every frame, so edges do not shimmer from frame to frame.
         const px = radicalInverse(i + 1, 2) - 0.5;
         const py = radicalInverse(i + 1, 3) - 0.5;
@@ -374,7 +383,9 @@ export class Sampler {
 
     const u = this.gradeMaterial.uniforms;
     u.tSum.value = gradeInput;
-    u.exposure.value = o.grade.exposure;
+    // SCRATCH TRIAL (B6261 (4)): a part of the sum is shown as bright as the whole (see FrameOptions.only).
+    const partIn = singlePass || o.only === undefined ? n : Math.max(0, Math.min(n - 1, Math.floor(o.only))) + 1;
+    u.exposure.value = partIn === n ? o.grade.exposure : (o.grade.exposure * n) / partIn;
     u.gain.value.set(...o.grade.gain);
     u.lift.value.set(...o.grade.lift);
     u.saturation.value = o.grade.saturation;

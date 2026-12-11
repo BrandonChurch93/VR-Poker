@@ -212,6 +212,8 @@ export const createStage = (o: StageOptions) => {
   let seated = o.mode !== "live";
   /** True once the frozen tick-0 view has been drawn on a live night; cleared on resize or any picture-changing update (B2353 (2)). */
   let idleDrawn = false;
+  /** SCRATCH TRIAL (B6261 (4)): the sample of the live film picture that the next turn of the loop sends (0 begins a picture). */
+  let livePart = 0;
   let restLinkedFor: GameScene | null = null;
   /** True once after a headset session ends so the single post-session idle frame drains before teardown (B2931). */
   let drainNextIdle = false;
@@ -219,6 +221,7 @@ export const createStage = (o: StageOptions) => {
   let compiling = false;
   const markIdleDirty = () => {
     idleDrawn = false;
+    livePart = 0;
   };
   if (typeof window !== "undefined") window.addEventListener("resize", markIdleDirty);
   /** Presses waiting for the next tick: the keys of live play, and press() from a test. */
@@ -351,7 +354,7 @@ export const createStage = (o: StageOptions) => {
   };
 
   /** Draws one frame of the game: every system's draw() for every sample, each at its place in the open shutter. */
-  const drawGame = (game: { world: World; sceneTick: number; next: World | null; frame: number; wristsBefore?: readonly WristsAt[] }, viewName: string | null, sync = true) => {
+  const drawGame = (game: { world: World; sceneTick: number; next: World | null; frame: number; wristsBefore?: readonly WristsAt[] }, viewName: string | null, sync = true, only?: number) => {
     const g = gameScene;
     if (!g) throw new Error("The game's scene is not built yet: wait for vrPoker.ready.");
     const world = game.world;
@@ -378,6 +381,7 @@ export const createStage = (o: StageOptions) => {
       camera: g.camera,
       samples,
       msaaSamples,
+      only,
       grade: grade(),
       lens: named ? look.lens : lensForEyes(world, look.lens),
       rotate: [valueAt(world.seed, 31, turn), valueAt(world.seed, 32, turn), valueAt(world.seed, 33, turn)],
@@ -418,7 +422,9 @@ export const createStage = (o: StageOptions) => {
   };
 
   /** Draws one frame: the men at the whole tick, everything else spread over the open shutter. */
-  const draw = (tick: number, viewName: string | null, sync = true) => {
+  const draw = (tick: number, viewName: string | null, sync = true, only?: number) => {
+    // SCRATCH TRIAL (B6261 (4)): a whole frame asked for (a still, a capture frame) begins the live picture again.
+    if (only === undefined) livePart = 0;
     const game = gameAt(tick);
     if (game) {
       // A capture's frame has a number; a live or autopilot frame has -1 (src/core/world.ts, FrameInfo).
@@ -426,7 +432,7 @@ export const createStage = (o: StageOptions) => {
       const next = worldTake && Math.floor(tick) + 1 <= worldTake.ticks ? worldAt(worldTake, Math.floor(tick) + 1) : null;
       // The wrists of the ticks before this one, for the hands' drawing: read from the take, or kept by the night as it steps.
       const wristsBefore = worldTake ? wristsBeforeAt(worldTake, Math.floor(tick)) : night?.wristsBefore();
-      drawGame({ ...game, next, frame, wristsBefore }, viewName, sync);
+      drawGame({ ...game, next, frame, wristsBefore }, viewName, sync, only);
       return;
     }
     const s = stage;
@@ -460,6 +466,7 @@ export const createStage = (o: StageOptions) => {
       camera,
       samples,
       msaaSamples,
+      only,
       grade: grade(),
       lens: look.lens,
       rotate: [valueAt(useSeed, 31, frame), valueAt(useSeed, 32, frame), valueAt(useSeed, 33, frame)],
@@ -516,8 +523,17 @@ export const createStage = (o: StageOptions) => {
         }
         const frozenIdle = !!night && !seated && !stepped && !session && !o.continuousIdle;
         if (frozenIdle && idleDrawn) return;
+        // SCRATCH TRIAL (B6261 (4)): on the plain live road a film picture is sent one sample a turn (parts > 1).
+        // Not in a session, not stepped by hand, not with continuousIdle or syncLiveFrames, not rough: those send
+        // the whole frame in one turn as before.
+        const parts = session || stepped || o.continuousIdle || o.syncLiveFrames || tier === "rough" ? 1 : Math.max(1, Math.floor(config.tiers[tier].samples));
+        if (parts === 1) livePart = 0;
+        // The world is followed only on the turn that begins a picture: its samples are all of one tick.
+        const beginsPicture = livePart === 0;
         // Live play follows real time in whole ticks, at most clock.maxCatchUpTicks for one drawn frame.
-        if (night) {
+        if (!beginsPicture) {
+          // a later sample of the picture in hand: no tick is stepped, and `before` stays at the picture's first turn
+        } else if (night) {
           if (!stepped && seated && before !== null) night.engine.follow(ms - before);
           // The night's end is remembered once, in the browser's storage (never in capture).
           if (night.engine.world.game.over && !remembered) {
@@ -533,7 +549,7 @@ export const createStage = (o: StageOptions) => {
           }
         }
         const firstTick = before === null;
-        before = ms;
+        if (beginsPicture) before = ms;
         if (session && night) {
           lastLiveDrawEnd = null;
           drawHeadset(night.engine.world);
@@ -544,7 +560,7 @@ export const createStage = (o: StageOptions) => {
           // The night is over, or the player left the table: the session ends, and with it the player stands up.
           if (night.engine.world.ui.screen === "over") void session.end();
         } else {
-          if (!frozenIdle && !o.continuousIdle && !o.syncLiveFrames && liveFence) {
+          if ((!frozenIdle || parts > 1) && !o.continuousIdle && !o.syncLiveFrames && liveFence) {
             if (gl.getSyncParameter(liveFence, gl.SYNC_STATUS) === gl.UNSIGNALED) return;
             gl.deleteSync(liveFence);
             liveFence = null;
@@ -552,7 +568,7 @@ export const createStage = (o: StageOptions) => {
           const drawStart = performance.now();
           if (!firstDrawn) {
             try {
-              draw(currentTick(), view === "eyes" ? null : view, Boolean(o.syncLiveFrames));
+              draw(currentTick(), view === "eyes" ? null : view, Boolean(o.syncLiveFrames), parts > 1 ? livePart : undefined);
               firstDrawn = true;
             } catch (err) {
               firstDrawFailed = true;
@@ -562,9 +578,18 @@ export const createStage = (o: StageOptions) => {
               return;
             }
           } else {
-            draw(currentTick(), view === "eyes" ? null : view, Boolean(o.syncLiveFrames));
+            draw(currentTick(), view === "eyes" ? null : view, Boolean(o.syncLiveFrames), parts > 1 ? livePart : undefined);
           }
-          if (frozenIdle) {
+          // SCRATCH TRIAL (B6261 (4)): the next turn sends the next sample; after each part but the last the fence is
+          // set here, so one part at the most is with the drawer (the gate below reads the page's own draw times,
+          // which a single sample does not reach).
+          if (parts > 1) livePart = (livePart + 1) % parts;
+          const partsOwed = parts > 1 && livePart !== 0;
+          if (partsOwed) {
+            lastLiveDrawEnd = null;
+            liveFence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+            if (liveFence) gl.flush();
+          } else if (frozenIdle) {
             if (drainNextIdle) {
               drainNextIdle = false;
               if (!contextHold.lost()) gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
@@ -586,12 +611,12 @@ export const createStage = (o: StageOptions) => {
             const drawMs = drawEnd - drawStart;
             const frameMs = lastLiveDrawEnd === null ? drawMs : Math.max(drawMs, drawEnd - lastLiveDrawEnd);
             lastLiveDrawEnd = drawEnd;
-            if (fenceGate.record(frameMs)) {
+            if (fenceGate.record(frameMs) || parts > 1) {
               liveFence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
               if (liveFence) gl.flush();
             }
           }
-          if (firstTick) before = Math.max(ms, performance.now());
+          if (firstTick && beginsPicture) before = Math.max(ms, performance.now());
         }
         o.onDrawn?.(gameAt(currentTick())?.world ?? null, ms);
       };
