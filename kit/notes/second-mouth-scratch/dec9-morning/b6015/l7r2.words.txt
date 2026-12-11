@@ -1,0 +1,18 @@
+l7r2.words.txt: NOT MET line 7, rough row 10, read (b): why my tool's outline stands 1 px off the page's, and the steps read again if the page's edge is given back. Files alone (B6011 (5c)). No build, no make, no draw. Written 8:08:05 PM MT, Dec 10, before the tool's run.
+PUT RIGHT FIRST: read (a) of Mail 354 (a seam of the skin under the dots) was read already at 7:27 PM (b6011/l4.out, D1): skin at 64 of 64 places at all 13 dot px, no open edge through any. My slip to offer it as new. It is not run again.
+
+WHAT IS READ, as the files lie (bcbbbe7c):
+ The page's outline is his teeth_upper draw in flat white, every other draw black, and a px is the row's when its Lum stands over 127 and it hangs with the row (tests/world.donnie.mouthpage.test.ts, lines 456 to 478).
+ On rough the page asks GL for four samples a px (src/capture/api.ts 367, 453). My file starts the browser with --use-angle=swiftshader (its line 946; the far-dots file's line 145): the draws are a software GL's.
+ My tool t2_row10k.py read each px at its middle. A px with one or two samples of four on the tooth may stand over 127 on the page and not in my tool.
+
+THE TOOL: t2_row10s.py = t2_row10k.py with the px read at four places, the usual four-sample places (x, y of a px: .375 .125, .875 .375, .125 .625, .625 .875), and a px counted the row's when N of the four stand on the tooth.
+ FOUR RULES are tried, named here before the run and no others: N = 1 or N = 2, the places as written or turned over top to bottom (which way the GL lays them I do not know).
+THE CHECK, unchanged from l7r.words.txt and made harder: a rule passes only if it gives back the page's whole edge on wr2 COLUMN FOR COLUMN: 125 columns and every one of the 125 heights of the page's log line (so the level run 38 and the low points 24 to 28, 47 to 84, 101 to 104 with it).
+ If no rule passes: THE CHECK FAILS, the tool rules nothing, the why stays UNKNOWN, and I stop on row 10. If two pass, the steps are read by both and a step counts only if both agree.
+
+THE STEPS, only by a rule that passed: his left 1.00 to 1.30 as before (his right at 1.15).
+ ROOM, in place of the eighths: each step is read at 8 places of the picture across a px (the whole picture moved by 0, 1/8 ... 7/8 px). A step reckons row 10 met only if at ALL 8 it reads no low point of 4 columns or fewer and no step of 3 px inside the row.
+ A step that reads so at some of the 8 and not all is said as "hangs on the px" and is not met.
+ Row 13's reckoning as in l7r.words.txt (takings): holds while the row stands at 125 px or under and the dark at his left at 21 px or over.
+A ROAD RECKONS MET only if: a rule passed the check; row 10 reckons met at all 8 places; row 13 reckons to hold. UNKNOWN on a draw all the same; no make without the lead's word.
