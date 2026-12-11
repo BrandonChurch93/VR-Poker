@@ -1,0 +1,65 @@
+lip11_note1.txt -- dated note beside lip11_bars.txt and lip11_paper_words.txt (both stay as pushed), written after the clock read
+11:15:22 AM MT, Friday December 11, by /root/vince_head_second. The forecasts against the reads, and the paper the lead orders
+in B6361 (5). The prints: lip11_read.rough/film.print.txt (f1a84b78, ee94ad20) and lip11_paper.rough/film.print.txt (171fb453,
+0cab73c4); four runs through the guard, 11:11:24 to 11:14:56 AM by the guard's lines, each exit 0, stderr 0 bytes, 1.7 to 4.3 s,
+206 to 349 MB at the most. Every number is MEASURED by those prints unless it says RECKONED BY HAND. It rules nothing. No make,
+no draw, no test. No word on how a still reads to the eye.
+
+1. THE READ (lip11_read.py). CONTROL on both tiers: the recipe laid on the lit still gives the reader of record's own UPPER LIP
+   px column for column (25 columns with none, the line's row y 365).
+   (L1) HELD. The head's own unlit colour by the reader's recipe: columns at 2.0 or over 0 of 28 on film and 0 on rough; peak
+        less skin: film middle -0.74 (least -2.04, greatest 0.16), rough middle -0.70 (least -1.90, greatest 0.71). Lit, the
+        still as it stands: film middle -0.69, 3 columns; rough -1.19, 3 columns.
+   (L2) HELD. The 11 middle columns, mm over the line px in the rest shape: the reader's skin rows 26.1 film, 26.3 rough; the px
+        2 over 4.4 and 4.5; the px 8 over 16.3 and 16.5. Not forecast and read beside: in those 11 columns the skin rows lie on
+        a surface that stands before the line px by a middle of 14.9 mm film (2.7 to 17.9) and 15.0 rough (3.4 to 18.9); in the
+        first 9 columns (x 624..632) by -5.1 to -0.4 film. The skin's foremost point stands 41.5 mm over the line and 29.3 mm
+        before it (film; rough 43.7 and 31.8). The mesh names no part; which part that surface is, I say by place alone.
+   (L3) HELD. Unlit, the middle over the 11 middle columns of q less the column's skin q: -1.85, -1.95, -1.70, -1.41, -1.32,
+        -1.06, -0.81 at 2 to 8 rows over (film); lit there -5.89 to -3.81. Rough: unlit -2.08 to -0.81, lit -6.99 to -4.29.
+   SO: by its own paint the head gives the reader no upper lip in these rows on either tier, and the still as lit stands a
+   further 2.5 q (film) and 2.7 (rough) under in the middle columns (BY HAND from the needs below: 5.31 less 2.81, 5.49 less 2.81).
+
+2. THE PAPER (lip11_paper.py). CONTROL: line 12's share by the tool's lines reads 0.4344 film and 0.4672 rough; the kept record
+   of lips_line_rest on the same stills reads 0.434 and 0.467.
+   (T1) HELD: one base colour picture a tier, picture 0 of 4 in the file, image/jpeg: film 2048 x 2048, 365,762 B of the
+        file's 9,989,532 B; rough 1024 x 1024, 113,215 B of 3,539,896 B.
+   (T2) HELD: set A (the px 2, 3, 4 over the line, 84 px) falls on 3,500 distinct texels on film and 809 on rough; set B (1 to
+        8 over, 224 px) on 8,887 and 2,017. On film set A's texels lie in a box of 411 x 662 texels, so not in one patch (how
+        many patches: not read); on rough in 99 x 24.
+   (T3) FELL in its second half: set A's corner points are 88 film and 32 rough (117 and 39 triangles), every one at 255 255
+        255, none at 157 52 44, none skin behind the lips, as forecast; but set B holds 0 points at 157 52 44 on both tiers
+        (I forecast at least 1): 166 points film, 51 rough, all at 255 255 255; 4 of rough's are skin behind the lips.
+   (T4) FELL: the factor for q + 4.0 reads 0.7935 (I forecast 0.80 to 0.92); Lum's fall 7.1 of 100 (inside 5 to 15).
+        q + 2.0: f 0.8903, a point colour of 255 would hold 227, Lum falls 3.7 of 100; q + 4.0: 0.7935, 202, 7.1; q + 6.0:
+        0.7080, 181, 10.4. The same on both tiers to the third place.
+   (T5) HELD: line 12's share RECKONED with the px 2 over darker in that ratio: film 0.4344 to 0.4228, 0.4114, 0.4002 at q +
+        2.0, 4.0, 6.0; rough 0.4672 to 0.4576, 0.4482, 0.4390. Its bar: no less than 0.51.
+   THE NEED per column, 2.0 less (peak less skin): unlit, film: middle 2.74, greatest 4.04, the 24th of 28 from the least 3.01,
+   the 9th of the 11 middle 3.55; rough 2.70, 3.90, 3.08, 3.15. Lit: film 2.69, 6.75, 5.81, 6.33; rough 3.19, 6.53, 5.65, 6.29.
+
+3. WHAT A PAINT OF THE UPPER LIP WOULD CHANGE BY FILE, on paper, two roads, neither made:
+   (a) BY TEXELS: the texels of (T2) in the one JPEG of (T1). The picture is written again whole; what its bytes come to is
+       UNKNOWN (the film's spare is 10,468 B), and what a second JPEG writing does to the texels not painted is not read.
+   (b) BY POINT COLOURS (the head's COLOR_0, a byte a channel, no byte added): the corner points of (T3), green and blue; for
+       set A 88 points on film and 32 on rough. A point colour paints whole triangles, so it reaches past the px set; how far
+       is not read. None of those points is the line's fill colour and none is skin behind the lips (set A).
+   By the lit still as it stands a paint ALONE would have to bring, on film, q + 5.8 (the 24th column of 28) to q + 6.3 (the 9th of
+   the 11 middle), if the light took from the painted colour what it takes now: RECKONED BY HAND; how the page's light
+   answers a changed paint is NOT read.
+4. WHICH STANDING LINES IT COULD MOVE BESIDES LINE 11 (KNOWN from the readers' own words where I hold them):
+   line 12: its reader takes the px 2 over the line as half of "the lips beside": by (T5) it moves AWAY from its bar.
+   the row B4816's lipsRG (no more than cheek + 0.15; film at rest 1.4290, margin 0.1161: line12_fill_page_note1): a mean over
+     the mouth's dark texels; whether set A's texels are among them is UNKNOWN. Set A's unlit R / G is 1.53 now and 1.70, 1.79
+     at q + 4.0, 6.0 (BY HAND). faceRedPx counts px over R / G 2.2: under it on paper by the unlit colour; lit UNKNOWN.
+   line 16 (lip_shade's rule): set A holds no skin behind the lips; set B on rough holds 4 such points. UNKNOWN beyond that.
+   line 6 (light parts at rest; MET by the table) and line 3 (the stick as the seat sees it): I do not hold their readers' recipes
+     here: UNKNOWN. Lines 8, 9, P1 read normals and points, no colour. Lines 19 to 25 are read about the eyes, brows and chin.
+   the film file's bytes: road (a) UNKNOWN, road (b) none. And any paint is a change at the seat at rest: the gate and a blind
+     sheet would both have to read it before anything is placed.
+5. W2, THE LIGHT'S REDDER LINE, ON THE SAME COLUMNS (line11_level_note1, MEASURED then): S 0.20 moved peak less skin by a middle
+   of +3.64 on both tiers; columns at 2.0 or over 14 film, 13 rough; U1 14 and 15 against no more than 4; it used 0.066 of
+   lipsRG's 0.116 at rest; BY HAND there, on a straight line (UNKNOWN whether straight), the 9 middle columns would still read
+   under 2.0 at the S where lipsRG meets its limit at f11.
+   SET AGAINST THE NEED: +3.64 against the lit need of 5.81 (film, the 24th column) and 6.33 (the 9th of the middle). W2
+   brightened the line's px (by a middle of 5.7 levels film); a paint darkens the px 2 over. Whether the two add is UNKNOWN.
