@@ -20,7 +20,9 @@ MEASURED (python3 /tmp/l99/c102shares3.py, out b6172/c102shares3.out; grep and s
  B2 At all 33 px the nearest sum is given by one split only; the greatest miss 0.5 of 255; the next nearest sum stands 1.7 or more off.
  B3 The 26 above: skin 411 samples, upper teeth 5, nothing else. The 7 inside: hollow 64, upper teeth 48, nothing else.
  B4 33 of 33 read as all three channels over 127; 7 of them with no skin sample. The forecast held in each part.
- B5 The rows that lean on the code by a bar: 15 and 16 only (expect lines 1117 and 1124). Row 1 leans on it for no bar (line 776 prints).
+ B5 The rows whose expect lines name the code's counts: 15 and 16 (lines 1117 and 1124), by grep -n "expect(" over the 40 expect lines.
+    I have not traced every number a bar reads back to its source; whether another bar reads the code by a longer way: UNKNOWN.
+    Row 1 reads it for a print with no bar (line 776).
  B6 Rough draws 4 samples a px in one pass (config/showcase.json tiers.rough). What the code reads there: UNKNOWN, not reckoned.
 
 ON PAPER ONLY, no draw asked: what a draw of the hold would have to print to settle A2: for each of the line's 7 px its three
