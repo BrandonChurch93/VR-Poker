@@ -431,3 +431,14 @@ first commit (tool) 8 his, 13 mine.
   head's opening and of the join's row; none reads Brandon's
   file for a mouth's inside. A search by name, no more.
 Forecasts in all: 99 cells, 38 not held, 2 not judged.
+
+## No. 2: FORECAST before his corner record is opened by key (4:08 PM MT)
+
+No. 2's cell rests on a commit's message and a record's name.
+Next, by file, no run: corner_black_on_the_page_26_3.json opened
+by key, whose cells by git log, and against 2c1ff4ebe.
+STATED, from no read:
+- F2a: it is his alone and the same now as at 2c1ff4ebe.
+- F2b: it holds both tiers and both drawers; the rough's count
+  of black px at the far corner is not 0 on a face of the laugh.
+- F2c: it names the head files; the rough's is 0ede6f9a.

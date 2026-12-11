@@ -893,3 +893,9 @@ row changes the shaded normal at its own point only. So rows kept
 to the lips' box give, inside the box, the counts of rows in all
 14: 342 of 799 points over 10 degrees off (715 as the file
 stands); at the ends 115 of 182 and 116 of 165.
+
+Checked by file after the push (4:08 PM MT): three 0.185.0,
+ShaderLib/meshphysical.glsl.js lines 33, 34, 37, 40:
+beginnormal_vertex, morphnormal_vertex, defaultnormal_vertex,
+begin_vertex in that order; morphnormal_vertex.glsl.js line 11
+adds a shape's normal to objectNormal. The line above holds.
