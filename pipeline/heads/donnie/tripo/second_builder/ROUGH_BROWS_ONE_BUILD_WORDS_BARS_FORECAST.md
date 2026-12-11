@@ -317,3 +317,33 @@ FORECAST (no sums; they missed):
 3. s8 and s9: no forecast. If s9 prints r3's state, held() ties 2075 to the other two there, and I say so.
 Every rule here is fitted to its own line and bar 3 on the reads it was chosen on; one that meets is met BY COUNT on bars 1, 2,
 3, 4, 6's counted lines and the line, and no more; bars 5 and 7 and the px over 8 are not read; no build without the lead's word.
+
+## 6:39 AM MT, Dec 11: job 1251 read (106 s; disk 2,711 MB before and after): seven of the ten meet the line with no bar red BY COUNT
+SAID FIRST, before any number: (a) each of the seven puts one to three points of his right PAST HIS FRONT (by 0.25 to 0.98 mm,
+my arithmetic from the base's moves and gaps); whether that is "toward Brandon's file" (B970) is the lead's to say. (b) Each is
+FITTED to its own line and to bar 3 on the very reads it was chosen on. (c) Bars 5 and 7 and the px over 8 are NOT read; moves
+are float64. (d) A count is not a file. Nothing is built; the ONE scratch build stays unspent; the rough's brows stay NOT MET.
+The forecast: line 1 (bar 2 reads 0 and 0 on each of the ten) HELD. Line 2 (s1 and s2 read bar 3 right at 448 or under) HELD:
+426 and 409. Line 3: s9 prints r3's numbers and s8 prints r2's: held() ties 2075 with 2121 (r2) and with 2112 and 2121 (r3).
+MEASURED (rough_brows_ten_last_rules.job_1251.json). His left is the base's on every rule: the line 1,694; 6,723 (standing
+1,750; 6,789); bar 3 705 (bar 790); bar 6 his nearer over 3 mm 525 (fewer than 986). His right, the line at 26.3; 13.3 (standing
+1,219; 4,771), bar 3 (bar 448), bar 6 his nearer over 3 mm at 26.3 (fewer than 603):
+| rule | the line, his right | under standing by | bar 3 right | bar 6 right | meets |
+|---|---|---|---|---|---|
+| s1: Z3, the three at 1.5 | 1,192; 4,676 | 27; 95 | 426 | 428 | yes |
+| s2: Z3, the three at 2 | 1,171; 4,581 | 48; 190 | 409 | 402 | yes |
+| s3: Z3, 2120 at 2 | 1,188; 4,651 | 31; 120 | 428 | 448 | yes |
+| s4: Z3, 2122 at 2 | 1,205; 4,711 | 14; 60 | 442 | 433 | yes |
+| s5: Z3, 2074 at 2 | 1,215; 4,752 | 4; 19 | 447 | 449 | yes |
+| s6: Z2, the three at 1.5 | 1,204; 4,718 | 15; 53 | 413 | 419 | yes |
+| s7: Z2, the three at 2 | 1,183; 4,623 | 36; 148 | 396 | 393 | yes |
+| s8: r1, 2075, 2121 at 0 | 1,230; 4,807 | over by 11; 36 | 441 | 456 | NO (the line) |
+| s9: r1, 2112, 2121 at 0 | 1,218; 4,765 | 1; 6 | 454 | 465 | NO (bar 3) |
+| s10: the base, the three at 1.5 | 1,277; 5,027 | over by 58; 256 | 398 | 395 | NO (the line) |
+On all ten: turned 0 in the seven states; places split 0; bar 2 0 and 0; ours nearer over 3 mm 0 at 26.3 and 13.3; greatest
+move 3.00 mm (AT bar 4, as the base). Rows moved: 34 (Z3 rules), 36 (Z2 rules), 51 (s10).
+The rule with most room on the line and on bar 3 together is s2: base N at share 1.0 held to 3.00 mm; at his right the 13
+places 2217, 2124, 2180, 1971, 2078, 2013, 2179, 2164, 2113, 2317, 2075, 2112, 2121 not moved; 2120, 2122, 2074 at twice their
+base move (0.98, 1.95, 1.59 mm, my arithmetic; past his front by 0.49, 0.98, 0.79 mm); his left as the base.
+As said before the job: NO FURTHER COUNT of rules on the rough brows from me. What stands open on s2 is not a rule: bar 5 by a
+count in memory and the moves as float32 holds them (both readable in memory, B6162 (6)); bar 7 and the px over 8 need a file.
