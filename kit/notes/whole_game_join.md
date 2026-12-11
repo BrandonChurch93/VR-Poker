@@ -6465,3 +6465,7 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - STATED by the third reader (12:45:40 AM by his clock): tests/engine.headset alone once on 0743e0b4, 8 of 8 (row A 136.9 s, row B 123.1 s); 7 readings of each of the two files on this hash, all green. He begins the tests/tools.media clip row alone. No count changed, no row called MET.
 - A difference to watch: he STATES 37 rows in tests/tools.media by his file read; my readings MEASURED 32 rows.
 - My machine: nothing of mine runs; the tip is held; nothing laid.
+
+### The clip row read by the third reader on 0743e0b4 (clock read 12:45:59 AM MT, Dec 11; disk 1,189 MB free)
+- STATED by the third reader (12:45:46 AM): tests/tools.media alone on his machine, 32 rows, 32 passed; the clip row passed in 21.9 s. Written into the red rows' print. The clip row is no longer NOT READ on this hash (one reading, his). His earlier mail's "37 rows" and its header time are corrected by him: 32 rows; the time was not read from the clock.
+- No count changed (the clip row was never in the 33); no row called MET by me.
