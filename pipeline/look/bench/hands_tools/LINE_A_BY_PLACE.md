@@ -1,7 +1,7 @@
 # Line (a) by place: the right hand's sum at each place of the thing's own list, by record
 
 The hands' builder, Dec 11. NOTHING RAN: BY RECORD (`sleeve_line/farther.ad2d9f1e.txt`, its LIST lines, the sum of
-2:48 PM) and BY FILE (src/scenes/table/bought.ts, read only). Tree ad2d9f1e, 0 changed. No src line, no build, no
+2:47 PM by the print's own clock) and BY FILE (src/scenes/table/bought.ts, read only). Tree ad2d9f1e, 0 changed. No src line, no build, no
 draw, no pose, no place moved.
 
 ## Misses first
