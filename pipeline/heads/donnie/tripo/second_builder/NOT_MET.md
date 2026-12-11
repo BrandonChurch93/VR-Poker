@@ -3750,3 +3750,15 @@ THE READ NOW (job 1158): --trial the standing rough itself: the row as it stands
 its own commit before any head file). Forecast from the records: bar 1 red (29 over 3 mm, greatest 3.44 mm); bars 2 to 5
 met with no point moved (the cells as standing). If the reader reads otherwise, the reader is wrong and I say so.
 No head file is written; nothing built; no bar named or moved.
+
+## 5:04 PM MT, Dec 10: the five bars read by the file reader on the standing rough (job 1158, 156 s): MEASURED; bar 1 RED
+
+Record: `qh4/hairline_bars_on_the_standing_rough.json` and `.log` (checkout 105dcd238, 0 files differing; --in and --trial
+the standing rough 0ede6f9a; his file 0e612e02). Points whose places differ 0; indices, normals, shapes, every other draw's
+places, the byte count and the JSON part the same in both (the same file).
+By value: bar 1 RED: 29 of his seen points over 3 mm (bar 0); over 2 mm 1,231; the greatest 3.44 mm (bar 3.00 mm).
+Bars 2, 3: met with no point moved (0; 0; 0; 0; 0 outside; greatest move 0.0). Bars 4, 5: met, each cell as standing
+(554; 1,187; 2,209; 3,366; mirrored 482; 1,281; 1,921; 3,488).
+This is the row as it stands, red, read by the reader that would read a written file, in its own commit before any file.
+The reader read as the records forecast. No head file written; nothing built; no bar named or moved; the hairline stays
+NOT MET by name on 0ede6f9a.

@@ -1,0 +1,15 @@
+start 5:01:23 PM rough 0ede6f9a his 0e612e02
+standing seat o2S.film.open.png.record.json at 26.3 ours nearer over 3 mm 554 ; his nearer over 3 mm 1187
+standing seat o2S.film.open.13.png.record.json at 13.3 ours nearer over 3 mm 2209 ; his nearer over 3 mm 3366
+standing seat o2S.film.open.png.record.json at 26.3 MIRRORED ours nearer over 3 mm 482 ; his nearer over 3 mm 1281
+standing seat o2S.film.open.13.png.record.json at 13.3 MIRRORED ours nearer over 3 mm 1921 ; his nearer over 3 mm 3488
+files: in 0ede6f9a trial 0ede6f9a ; points whose places differ 0 ; the same in both {'indices': True, 'normals': True, 'shapes': True, 'everyOtherDrawsPlaces': True, 'bytesTheSameCount': True, 'theJsonPart': True}
+seat o2S.film.open.png.record.json at 26.3 ours nearer over 3 mm 554 (standing 554 ); his nearer over 3 mm 1187 (standing 1187 )
+seat o2S.film.open.13.png.record.json at 13.3 ours nearer over 3 mm 2209 (standing 2209 ); his nearer over 3 mm 3366 (standing 3366 )
+seat o2S.film.open.png.record.json at 26.3 MIRRORED ours nearer over 3 mm 482 (standing 482 ); his nearer over 3 mm 1281 (standing 1281 )
+seat o2S.film.open.13.png.record.json at 13.3 MIRRORED ours nearer over 3 mm 1921 (standing 1921 ); his nearer over 3 mm 3488 (standing 3488 )
+bar 1 {'hisSeenPoints': 92432, 'medianMm': 0.5, 'p95Mm': 1.45, 'greatestMm': 3.44, 'over1mm': 15223, 'over2mm': 1231, 'over3mm': 29} (standing {'hisSeenPoints': 92432, 'medianMm': 0.5, 'p95Mm': 1.45, 'greatestMm': 3.44, 'over1mm': 15223, 'over2mm': 1231, 'over3mm': 29} )
+bars 2 and 3 {'pointsMoved': 0, 'placesMoved': 0, 'outsideTheBox': 0, 'greatestMoveMm': 0.0, 'movesOver1p5Mm': 0, 'trianglesWithAMovedCorner': 0, 'statesRead': 2, 'placesSplit': 0, 'turnedOver': 0, 'newlyAgainstTheirPointsNormals': 0, 'ofArea0': 0, 'ofArea0Standing': 0}
+cells over standing []
+the five bars by value {'bar1': 'red', 'bar2': 'met', 'bar3': 'met', 'bar4': 'met', 'bar5': 'met'}
+exit 0 5:03:59 PM
