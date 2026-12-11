@@ -1,0 +1,23 @@
+fold2_p1_older_words_XI.txt -- Vince's head: WORDS AND FORECAST before ONE API call, granted by the lead's B6282 (3). By
+/root/vince_head_second, clock read 8:39:36 AM MT, Dec 11, 2026. Written and pushed before the call.
+
+THE CALL: the contents of pipeline/heads/vince/tripo/fit_head.py as it stood at commit c7d70eb7c8caf8ab77b09b14b37d658d0eb733b2
+ (the one parent of 2fb2dc12, from which the first fit was "built ... with 0 changes" by 2fb2dc12's message), raw, written to
+ /dev/shm/fold2_older/fit_head_c7d70eb7.py. Read by grep and sed alone (no python, no run of it), then removed. Root 0 MB.
+ If the call fails or the path is not there at that commit: I stop, say so, and make no second call without asking.
+
+WHAT IS SET BESIDE IT: today's fit_head.py (blob begins 56454bad, 247,707 B, 2,913 lines) lines 822 to 827 (carried(): a point
+ behind the lips takes the mean of the nearest pressed points' steps: carriedByNearest of them, weighed 1 over distance squared,
+ times exp(-d/carriedFadeM)) and lines 1008 to 1013 (the mouth's parts and the skin behind the lips set under his surface by
+ mouthUnderM and lipBackUnderM).
+
+FORECAST, before the call
+ (a) the file is there, 30,000 to 120,000 B (the first fit's tool, far shorter than today's).
+ (b) carried(): there, and in substance today's (the nearest showing pressed points' steps, weighed by distance): 3 to 1.
+     Letter for letter today's six lines: 1 to 1. What I expect to differ if it differs: no fade by carriedFadeM, or another
+     count of neighbours, or the standing 4 (the mouth's parts) not yet in its "rest".
+ (c) the step of lines 1008 to 1013: NOT there at c7d70eb7 in today's form, 3 to 2. My reason: the list's number 36 (f57de3ac,
+     "teeth and tongue out of the flesh") reads as the make that brought a rule of that kind, two commits after the first fit.
+     If it is not there, then what put the 27 places at the first fit is the carry alone; and since the places hold to 0.001 mm
+     through every later film read, a later under-the-surface step moved none of the 27 (they stood deep enough already).
+ (d) the answer goes to the lead in one line: the same as today's lines 822 to 827 and 1008 to 1013, or what differs.
