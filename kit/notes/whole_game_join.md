@@ -6595,3 +6595,6 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 ### Holding (clock read 3:38:05 AM MT, Dec 11; disk 1,167 MB free)
 - The tip reads 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 by ls-remote at 3:38:00 AM (MEASURED). Nothing laid, nothing fetched, no run.
 - Third reader's line of 3:37:18 AM (STATED): 248 of 728 unit files ended, 13 failed rows, the same thirteen; written in red_rows.0743e0b4.print.txt.
+
+### Holding (clock read 3:54:57 AM MT, Dec 11; disk 1,166 MB free)
+- The tip reads 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 by ls-remote at 3:54:51 AM (MEASURED). Nothing laid, nothing fetched, no run. No mail since the third reader's line of 3:37 AM; no new red.
