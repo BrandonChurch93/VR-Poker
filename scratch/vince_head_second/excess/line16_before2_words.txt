@@ -1,0 +1,18 @@
+line16_before2_words.txt -- words and a forecast, written 1:18:50 AM MT, Friday December 11, by /root/vince_head_second, BEFORE the read.
+LINE 16, one film further back. line16_before.print (MEASURED): on the film before (ce2108cb, of commit 0db74d3a "rest lips close")
+the rule and point 5830 read exactly as on the placed film (move -3.772, the factor given, colour (157, 52, 44), S 423 with 422 at the
+two colours): X1 to X4 HELD. So the step lies before that film. My clone's own history (shallow) holds ONE film more: the blob of
+public/assets/men/vince-head.film.glb at commit 4a8d41e8 (72111dd26704..., 9,989,532 B; read by git log and git rev-parse, MEASURED).
+
+THE READ. That blob written by git cat-file to /dev/shm/vh_l16/film.4a8d41e8.glb (a head file, 10 MB in /dev/shm, no approved
+picture; DELETED after, said in the print), then line16_rule_read2.py on it, as it stands (scratch 041d2f19), under the cap. Read
+only; lip_shade.py not run; no file made but that copy; no draw, no test, no bar. Root: 0 MB forecast (the copy lies in /dev/shm).
+SAID of the tool's second form: its headings still say "the placed film" and its first line names the first form; they are the
+film given by path. Not changed (the tool is pushed); said here and in each print's first line.
+
+FORECAST (written now; nothing read):
+ Y1. That film holds 28,273 points in the head's mesh.
+ Y2. On it the rule does NOT give the factor to point 5830 (it is kept, or the line's own point), and 5830 holds (157, 52, 44): the
+     step that put 5830 on the shading side is "rest lips close" (0db74d3a).
+ Y3. On it no point of S holds an unshaded colour: S's points all hold (13, 4, 4) or (20, 20, 20) (the tool would give that film back).
+ If Y2 fails, the step lies before 4a8d41e8, beyond my clone's history: UNKNOWN from here.
