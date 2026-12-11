@@ -279,6 +279,12 @@ export const faceAt = (input: FaceInput): Face => {
     const v = shapes[name]!;
     shapes[name] = v > top ? top : v > 0 ? v : 0;
   }
+  // B6327 scratch trial: forward sal_laughLowerRow from adds inside src/faces alone
+  // (config/showcase.json extras.Sal does not list it yet and is outside src/faces).
+  if (man === "Sal" && typeof adds.sal_laughLowerRow === "number" && adds.sal_laughLowerRow > 0) {
+    const v = adds.sal_laughLowerRow;
+    shapes.sal_laughLowerRow = v > top ? top : v;
+  }
 
   const laughLine = line.file ?? input.performance ?? input.lastPerformance ?? null;
   const breath = breathAt(world, man, tick, c, laughLine);

@@ -950,6 +950,8 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
       noseSneerLeft: 0.14,
       noseSneerRight: 0.14,
       sal_laughUpperLip: 0.65,
+      // B6327 scratch trial: play Sal's lower teeth row at weight 0.50 (then 0.75).
+      sal_laughLowerRow: 0.5,
     },
     pulse: {
       // B3163 (3) (m125 J24) lowered jawOpen 0.45 -> 0.24, mouthLowerDown 0.16 -> 0.04;
