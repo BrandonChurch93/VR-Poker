@@ -5291,3 +5291,32 @@ TICK 24: the least against glass.You 10.3 mm, by the wrist at (0.2272, 0.8354, 0
 **Nothing mended.**
 
 **Reds by name, unchanged:** the seam row at 2 of 180, the three overframe rows, flareglow (c), P15 on both tiers; on scratch only, the four bottle rows.
+
+## 106. As found: on f0aca6de the thing asked for is not moved before its hold (0 of 900). In words: where the world's hand stands at the reach's end, and the 26 (10:25 AM MT)
+
+**The read of section 105 on f0aca6de as found.** MEASURED (`npx tsx /tmp/fg/lv/cfg/asked.mts`, the tool unchanged, on f0aca6de checked out with no branch, exit 0, 115 s, error file 0 bytes, 911 lines, the tree's status 0 after; run after section 105 was pushed, 47627135).
+
+- F1 MET, the control: held 900 of 900; held later than the phases' tick 0.
+- F2 MET: the thing asked for over 1 mm from where it lay at the asking, at the end of the tick before its hold, in 0 of 900 (forecast under 200); its first move tick is none in 900 of 900, every kind and hand.
+- F3 not tested: no start in which the thing moves.
+- At the reach's end the pinch point stands 0.0 mm flat and 0.0 mm up from the thing in 900 of 900.
+
+**Side by side, the same tool and the same 900 starts.** 1c6baf8b: held 848, never held 52; the thing asked for moved before its hold in 777 of 848 and in 52 of 52 never held; the hand's push names it at its first move in 805; held late 9. f0aca6de: held 900; moved 0 of 900; held late 0. Two trees compared, not a mend tried; f0aca6de keeps its own found faults and stays on scratch, not named and not offered. The tool was not run on the joiner's 0743e0b4 (the lead's order there was for the two prints).
+
+**Read from the two prints on 1c6baf8b, MEASURED** (python over asked.base.txt and the tipped read's seed lists): the right-hand starts in which the pinch point stands over 10 mm up from the thing at the reach's end are, seed for seed, the starts with "tipped" for the player's own glass for the darts (24 and 24) and the bottle rocket (5 and 5); for the flare 13 of the 14 tipped (not seed 17); for the quarters 0 of the 15 tipped. For the darts those 24 are the 8 held late, the 12 never held and 4 held on the phases' tick.
+
+**STATED from the file, 1c6baf8b:** the world's wrist is the hands' system's solid hand, which follows the wrist the source gives and can be held back (src/hands/system.ts, `m.blocked`, `m.lag`, about lines 620 to 651). The script's reach ends at the grasp's pose whatever its lift (the lift is an arc over the way, src/hands/sources/scripted.ts line 636). So a pinch point 48 mm up at the reach's end is the world's hand standing above where the script put it. A reading, not a count.
+
+**One small read, read-only, on 1c6baf8b, in words before it runs:** `npx tsx /tmp/fg/lv/cfg/asked2.mts`: asked.mts with its ASKED and SUM lines unchanged and one line more a start: at the end of the tick before the phases' hold tick, the world's wrist against the wrist the source gave on that tick (up and flat), and the player's own glass (tipped or standing, the world's wrist's place from its middle); and on the tick the thing asked for first moves, every other thing whose own record of a hit names the thing asked for, new on that tick.
+
+**Forecast.**
+
+- G1, THE CONTROL, good trust: the ASKED and SUM lines are byte for byte those of asked.mts on 1c6baf8b.
+- G2, medium trust: for the darts in the right hand the world's wrist stands over 5 mm above the wrist the source gave, at the end of the tick before the phases' hold tick, in the 24 starts with a tipped glass and in no other of the 90.
+- G3, low trust: in the 26 starts in which the thing asked for first moves and the push does not name it, another thing's own record newly names it on that tick in at least 15, the player's own glass in most of those.
+
+**Limits.** The game's record is written only at over 0.35 m/s of closing and on the first thing of the pair; none is not proof of no meeting. The read says where the world's hand stands, not which line of the system held it.
+
+**Nothing mended.**
+
+**Reds by name, unchanged:** the seam row at 2 of 180, the three overframe rows, flareglow (c), P15 on both tiers; on scratch only, the four bottle rows.
