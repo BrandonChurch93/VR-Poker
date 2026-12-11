@@ -6693,3 +6693,52 @@ What it says.
 - Limits: three turns, today's distance; to 3 s; nothing asked of what else stands on a turn beyond section 149's least distances.
 
 No mend, no place. A measure for the lead's ruling.
+
+## 154. One table by thing and hand: as the game stands, and with the bottle on turn 195 (3:26 PM MT)
+
+The lead's B6546 (5), 3:22 PM MT: "from prints already made, no run: one table for my ruling, by thing and hand (five things, two hands), as the game stands: the bottle pushed, the bottle tipped, glass.You tipped, the thing moved before its hold, never held, each of 90; and beside each what your reads say with the bottle on turn 195. Where a cell is not in your notes write NOT READ and run nothing for it."
+
+Nothing of the game was run. MEASURED: `node /tmp/fg/lv/cfg/table5.cjs` (scratch, not in the tree, 32 lines, sha256 2df5bc7957091b3471f9abf072a10b0640f8facb2e90dfbc963ad9ae30e3af67), a script over five prints, all made on 1c6baf8b; exit 0; it found its lines in each ("bottle900 10 of 10; asked 10 of 10; take moves 10 of 10; turn3 and turn3L 12"). No cell is written by hand.
+
+The prints, by letter:
+- [T] tests/shop.notes/takemoves.1c6baf8b.txt (section 100), the WHOLE lines: starts in which the whiskey bottle lay over 1 mm from its place, from the asking to the tick of the hold; where the thing is never held, to 4.5 s after the asking.
+- [B] bottle900.base.txt (section 124): the table's tipped mark on the tick before the phases' hold tick.
+- [A] asked.base.txt (sections 104, 105): the thing asked for over 1 mm from where it lay at the end of the tick before its hold, of those held; and at the read's end, of those never held (4.5 s).
+- [3] turn3.base.txt (the right hand, section 147) and turn3L.base.txt (the left, section 153): on the tick before the phases' hold tick; never held is those not held by 3 s. Turn 0 is the game as it stands; turn 195 has the bottle set in the run's world.
+
+| thing, hand | the bottle pushed | the bottle tipped | glass.You tipped | the thing moved before its hold | never held |
+| --- | --- | --- | --- | --- | --- |
+| bottle rocket, right: as the game stands | 5 of 90 [T] | 0 of 90 [B] | 5 of 90 [B] | 62 of 63 held, 27 of 27 never held [A] | 27 of 90 [A] |
+| bottle rocket, right: the bottle on turn 195 | NOT READ | NOT READ | NOT READ | NOT READ | NOT READ |
+| bottle rocket, left: as the game stands | 0 of 90 [T] | 0 of 90 [B] | 0 of 90 [B] | 82 of 82 held, 8 of 8 never held [A] | 8 of 90 [A] |
+| bottle rocket, left: the bottle on turn 195 | NOT READ | NOT READ | NOT READ | NOT READ | NOT READ |
+| dice, right: as the game stands | 0 of 90 [T] | 0 of 90 [B] | 0 of 90 [B] | 90 of 90 held, 0 of 0 never held [A] | 0 of 90 [A] |
+| dice, right: the bottle on turn 195 | NOT READ | NOT READ | NOT READ | NOT READ | NOT READ |
+| dice, left: as the game stands | 0 of 90 [T] | 0 of 90 [B] | 0 of 90 [B] | 90 of 90 held, 0 of 0 never held [A] | 0 of 90 [A] |
+| dice, left: the bottle on turn 195 | NOT READ | NOT READ | NOT READ | NOT READ | NOT READ |
+| darts, right: as the game stands | 24 of 90 [T] | 0 of 90 [B] | 24 of 90 [B] | 50 of 78 held, 12 of 12 never held [A] | 12 of 90 [A] |
+| darts, right: the bottle on turn 195 | NOT READ | NOT READ | NOT READ | NOT READ | NOT READ |
+| darts, left: as the game stands | 0 of 90 [T] | 0 of 90 [B] | 0 of 90 [B] | 90 of 90 held, 0 of 0 never held [A] | 0 of 90 [A] |
+| darts, left: the bottle on turn 195 | NOT READ | NOT READ | NOT READ | NOT READ | NOT READ |
+| quarters, right: as the game stands | 90 of 90 [T]; 90 of 90 [3] | 52 of 90 [B]; 52 of 90 [3] | 15 of 90 [B]; 15 of 90 [3] | 72 of 90 held, 0 of 0 never held [A]; 72 of 90 [3] | 0 of 90 [A]; 0 of 90 [3] |
+| quarters, right: the bottle on turn 195 | 0 of 90 [3] | 0 of 90 [3] | 0 of 90 [3] | 72 of 90 [3] | 0 of 90 [3] |
+| quarters, left: as the game stands | 0 of 90 [T]; 0 of 90 [3] | 0 of 90 [B]; 0 of 90 [3] | 0 of 90 [B]; 0 of 90 [3] | 90 of 90 held, 0 of 0 never held [A]; 90 of 90 [3] | 0 of 90 [A]; 0 of 90 [3] |
+| quarters, left: the bottle on turn 195 | 0 of 90 [3] | 0 of 90 [3] | 0 of 90 [3] | 90 of 90 [3] | 0 of 90 [3] |
+| flare, right: as the game stands | 90 of 90 [T]; 90 of 90 [3] | 41 of 90 [B]; 41 of 90 [3] | 14 of 90 [B]; 14 of 90 [3] | 63 of 87 held, 3 of 3 never held [A]; 66 of 90 [3] | 3 of 90 [A]; 3 of 90 [3] |
+| flare, right: the bottle on turn 195 | 0 of 90 [3] | 0 of 90 [3] | 14 of 90 [3] | 83 of 90 [3] | 8 of 90 [3] |
+| flare, left: as the game stands | 0 of 90 [T]; 0 of 90 [3] | 0 of 90 [B]; 0 of 90 [3] | 0 of 90 [B]; 0 of 90 [3] | 88 of 88 held, 2 of 2 never held [A]; 90 of 90 [3] | 2 of 90 [A]; 2 of 90 [3] |
+| flare, left: the bottle on turn 195 | 90 of 90 [3] | 8 of 90 [3] | 0 of 90 [3] | 90 of 90 [3] | 2 of 90 [3] |
+
+Limits, said.
+- NOT READ, 30 cells: the bottle rocket, the dice and the darts with the bottle on turn 195, either hand. No print of mine sets the bottle for them. Nothing was run for them.
+- "Turn 195" is a turn about the thing asked for, at the bottle's own distance from that thing (111.0 mm for the quarters, 87.2 mm for the flare, by the prints). The table does not say the two are one place on the felt; that is NOT READ.
+- The windows differ by print as written above: [T] to the hold or 4.5 s, [B] and [3] the tick before the phases' hold tick, [3]'s never held by 3 s, [A]'s by 4.5 s. Where two prints give one cell both are written; they agree in every cell that has two, the thing moved being counted of the held and the never held apart by [A] and of all 90 by [3].
+- [T]'s 5 (bottle rocket, right) and 24 (darts, right) are the bottle over 1 mm and not tipped; what moves it there is not in this table.
+- To 3 s and no further. Donnie's two things are not columns here; they stand in sections 145, 149 and 153.
+
+What it says, MEASURED cell by cell above; the reading is mine, STATED.
+- The quarters: on turn 195 the bottle is neither pushed nor tipped by either hand, and glass.You is tipped in 0 against 15. Why the glass stands there is NOT READ.
+- The flare: on turn 195 the right hand leaves the bottle, glass.You stays at 14, never held goes 3 to 8 and the thing moved 66 to 83; the left hand, which leaves the bottle as the game stands, pushes it in 90 and tips it in 8.
+- The other three things: as the game stands the bottle is tipped in 0 by either hand; the right hand's bottle rocket and darts carry the tipped glass (5, 24) and the takes never held (27, 12; the left hand's bottle rocket 8).
+
+No mend, no place. A measure for the lead's ruling.
