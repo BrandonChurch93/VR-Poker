@@ -1,0 +1,51 @@
+HEAD d1710d18158bce7959db8331a5cef1ad29f781a8 changes before the probe was laid: 0
+START 5:36:57 AM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/table.keysask.test.ts > the taken keys' place is asked again through the dealer's "take the keys" (B6039 (5), way A) > A-1, AS IF, night.first, seed 14, tick 6,000, his action 42 ticks after and 28 long: the place the keys' way goes to is 60 mm or more from every piece of money lying off the pot
+MEASURED seed 14, as if keys_lost on tick 6000: the way begins on tick 6052 to (-83.0, -459.5), 38.1 mm from the place kept on the asked tick; money 61.4 mm (roll.Sal.0); a card or the deck 8.4 mm; the felt's edge 4.8 mm
+
+stdout | tests/table.keysask.test.ts > the taken keys' place is asked again through the dealer's "take the keys" (B6039 (5), way A) > A-2, AS IF, night.first, seed 1987, the tick keys_lost is shown and every 2,000th tick, both timings of his action: the place the keys' way goes to is 60 mm or more from every piece of money lying off the pot
+MEASURED seed 1987, to tick 122309, keys_lost never: 61 asks, 122 ways begun of 122, none begun 0; money under 60 mm on 0, the least 61.4 mm (tick 2000, his action 2 after and 72 long, roll.Sal.0); the place moved after the asked tick on 0, at the most 0.0 mm; no bar: a card or the deck at the least 8.4 mm, the felt's edge 4.8 mm
+
+stdout | tests/table.keysask.test.ts > the taken keys' place is asked again through the dealer's "take the keys" (B6039 (5), way A) > A-2, AS IF, night.first, seed 2, the tick keys_lost is shown and every 2,000th tick, both timings of his action: the place the keys' way goes to is 60 mm or more from every piece of money lying off the pot
+MEASURED seed 2, to tick 71492, keys_lost never: 35 asks, 70 ways begun of 70, none begun 0; money under 60 mm on 0, the least 61.4 mm (tick 2000, his action 2 after and 72 long, roll.Sal.0); the place moved after the asked tick on 0, at the most 0.0 mm; no bar: a card or the deck at the least 8.4 mm, the felt's edge 4.8 mm
+
+stdout | tests/table.keysask.test.ts > the taken keys' place is asked again through the dealer's "take the keys" (B6039 (5), way A) > A-2, AS IF, night.first, seed 3, the tick keys_lost is shown and every 2,000th tick, both timings of his action: the place the keys' way goes to is 60 mm or more from every piece of money lying off the pot
+MEASURED seed 3, to tick 101814, keys_lost on tick 101161: 51 asks, 102 ways begun of 102, none begun 0; money under 60 mm on 0, the least 61.4 mm (tick 2000, his action 2 after and 72 long, roll.Sal.0); the place moved after the asked tick on 0, at the most 0.0 mm; no bar: a card or the deck at the least 8.4 mm, the felt's edge 4.8 mm
+
+stdout | tests/table.keysask.test.ts > the taken keys' place is asked again through the dealer's "take the keys" (B6039 (5), way A) > A-2, AS IF, night.first, seed 7, the tick keys_lost is shown and every 2,000th tick, both timings of his action: the place the keys' way goes to is 60 mm or more from every piece of money lying off the pot
+MEASURED seed 7, to tick 73166, keys_lost on tick 72515: 37 asks, 74 ways begun of 74, none begun 0; money under 60 mm on 0, the least 61.4 mm (tick 2000, his action 2 after and 72 long, roll.Sal.0); the place moved after the asked tick on 0, at the most 0.0 mm; no bar: a card or the deck at the least 8.4 mm, the felt's edge 4.8 mm
+
+stdout | tests/table.keysask.test.ts > the taken keys' place is asked again through the dealer's "take the keys" (B6039 (5), way A) > A-2, AS IF, night.first, seed 11, the tick keys_lost is shown and every 2,000th tick, both timings of his action: the place the keys' way goes to is 60 mm or more from every piece of money lying off the pot
+MEASURED seed 11, to tick 40468, keys_lost on tick 39781: 21 asks, 42 ways begun of 42, none begun 0; money under 60 mm on 0, the least 61.4 mm (tick 2000, his action 2 after and 72 long, roll.Sal.0); the place moved after the asked tick on 0, at the most 0.0 mm; no bar: a card or the deck at the least 8.4 mm, the felt's edge 4.8 mm
+
+stdout | tests/table.keysask.test.ts > the taken keys' place is asked again through the dealer's "take the keys" (B6039 (5), way A) > A-2, AS IF, night.first, seed 12, the tick keys_lost is shown and every 2,000th tick, both timings of his action: the place the keys' way goes to is 60 mm or more from every piece of money lying off the pot
+MEASURED seed 12, to tick 65579, keys_lost on tick 64886: 33 asks, 66 ways begun of 66, none begun 0; money under 60 mm on 0, the least 61.4 mm (tick 2000, his action 2 after and 72 long, roll.Sal.0); the place moved after the asked tick on 0, at the most 0.0 mm; no bar: a card or the deck at the least 8.4 mm, the felt's edge 4.8 mm
+
+stdout | tests/table.keysask.test.ts > the taken keys' place is asked again through the dealer's "take the keys" (B6039 (5), way A) > A-2, AS IF, night.first, seed 13, the tick keys_lost is shown and every 2,000th tick, both timings of his action: the place the keys' way goes to is 60 mm or more from every piece of money lying off the pot
+MEASURED seed 13, to tick 53788, keys_lost on tick 52749: 27 asks, 54 ways begun of 54, none begun 0; money under 60 mm on 0, the least 61.4 mm (tick 2000, his action 2 after and 72 long, roll.Sal.0); the place moved after the asked tick on 0, at the most 0.0 mm; no bar: a card or the deck at the least 8.4 mm, the felt's edge 4.8 mm
+
+stdout | tests/table.keysask.test.ts > the taken keys' place is asked again through the dealer's "take the keys" (B6039 (5), way A) > A-2, AS IF, night.first, seed 14, the tick keys_lost is shown and every 2,000th tick, both timings of his action: the place the keys' way goes to is 60 mm or more from every piece of money lying off the pot
+MEASURED seed 14, to tick 30116, keys_lost on tick 29430: 16 asks, 32 ways begun of 32, none begun 0; money under 60 mm on 0, the least 61.4 mm (tick 2000, his action 2 after and 72 long, roll.Sal.0); the place moved after the asked tick on 2, at the most 38.1 mm; no bar: a card or the deck at the least 8.4 mm, the felt's edge 4.8 mm
+
+ ✓ |unit| tests/table.keysask.test.ts (9 tests) 125172ms
+     ✓ A-1, AS IF, night.first, seed 14, tick 6,000, his action 42 ticks after and 28 long: the place the keys' way goes to is 60 mm or more from every piece of money lying off the pot  1879ms
+     ✓ A-2, AS IF, night.first, seed 1987, the tick keys_lost is shown and every 2,000th tick, both timings of his action: the place the keys' way goes to is 60 mm or more from every piece of money lying off the pot  30531ms
+     ✓ A-2, AS IF, night.first, seed 2, the tick keys_lost is shown and every 2,000th tick, both timings of his action: the place the keys' way goes to is 60 mm or more from every piece of money lying off the pot  14924ms
+     ✓ A-2, AS IF, night.first, seed 3, the tick keys_lost is shown and every 2,000th tick, both timings of his action: the place the keys' way goes to is 60 mm or more from every piece of money lying off the pot  22699ms
+     ✓ A-2, AS IF, night.first, seed 7, the tick keys_lost is shown and every 2,000th tick, both timings of his action: the place the keys' way goes to is 60 mm or more from every piece of money lying off the pot  15214ms
+     ✓ A-2, AS IF, night.first, seed 11, the tick keys_lost is shown and every 2,000th tick, both timings of his action: the place the keys' way goes to is 60 mm or more from every piece of money lying off the pot  8186ms
+     ✓ A-2, AS IF, night.first, seed 12, the tick keys_lost is shown and every 2,000th tick, both timings of his action: the place the keys' way goes to is 60 mm or more from every piece of money lying off the pot  14235ms
+     ✓ A-2, AS IF, night.first, seed 13, the tick keys_lost is shown and every 2,000th tick, both timings of his action: the place the keys' way goes to is 60 mm or more from every piece of money lying off the pot  11354ms
+     ✓ A-2, AS IF, night.first, seed 14, the tick keys_lost is shown and every 2,000th tick, both timings of his action: the place the keys' way goes to is 60 mm or more from every piece of money lying off the pot  6147ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  12:36:58
+   Duration  127.49s (transform 1.65s, setup 0ms, import 2.13s, tests 125.17s, environment 0ms)
+
+EXIT 0 END 5:39:05 AM disk 2316 MB
+Headset: UNKNOWN
+after: status 0

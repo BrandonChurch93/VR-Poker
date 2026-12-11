@@ -1,0 +1,23 @@
+HEAD d1710d18158bce7959db8331a5cef1ad29f781a8 changes before the probe was laid: 0
+START 5:39:12 AM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/table.keysplace.test.ts > the taken keys land where a hand at them stands clear of the dealer's money (B6019) > LOST, night.first, seed 3, the world alone: at the place kept for the keys, on every tick from the tick it is kept to the night's end: (K-A) 60 mm clear of every piece of money, (K-B) no money within 60 mm of the line to the dealer's seat, (K-C) 395 to 520 mm from his seat on his right, (K-E) 3 mm from every other thing and the felt's edge, 60 mm from a glass, the ashtray and the pot; (K-F) the keys lie there at the night's end
+KEYSPLACE seed 3: keys_lost shown 101161; the place kept on tick 101162 (-83.0, -459.5), 408.0 mm from the dealer's seat's middle, 83.0 mm to his right; 653 ticks read; his pieces lying at the most 24; the least clear distance to money 114.8 mm (stack.Sal.6, owner Sal, tick 101162); the line to his seat from money 160.3 mm (stack.Sal.6, owner Sal); a glass, the ashtray or the pot 227.7 mm (glass.Sal); any other thing 8.4 mm (card.1); the felt's edge 4.8 mm; at the night's last tick 101814 the keys lie 0.0 mm from it, where table, owner Sal. Headset: UNKNOWN.
+
+stdout | tests/table.keysplace.test.ts > the taken keys land where a hand at them stands clear of the dealer's money (B6019) > LOST, night.first, seed 7, the world alone: at the place kept for the keys, on every tick from the tick it is kept to the night's end: (K-A) 60 mm clear of every piece of money, (K-B) no money within 60 mm of the line to the dealer's seat, (K-C) 395 to 520 mm from his seat on his right, (K-E) 3 mm from every other thing and the felt's edge, 60 mm from a glass, the ashtray and the pot; (K-F) the keys lie there at the night's end
+KEYSPLACE seed 7: keys_lost shown 72515; the place kept on tick 72516 (-83.0, -459.5), 408.0 mm from the dealer's seat's middle, 83.0 mm to his right; 651 ticks read; his pieces lying at the most 22; the least clear distance to money 113.9 mm (stack.Sal.34, owner Sal, tick 72516); the line to his seat from money 159.5 mm (stack.Sal.34, owner Sal); a glass, the ashtray or the pot 227.7 mm (glass.Sal); any other thing 8.4 mm (card.2); the felt's edge 4.8 mm; at the night's last tick 73166 the keys lie 0.0 mm from it, where table, owner Sal. Headset: UNKNOWN.
+
+ ✓ |unit| tests/table.keysplace.test.ts (2 tests) 38910ms
+     ✓ LOST, night.first, seed 3, the world alone: at the place kept for the keys, on every tick from the tick it is kept to the night's end: (K-A) 60 mm clear of every piece of money, (K-B) no money within 60 mm of the line to the dealer's seat, (K-C) 395 to 520 mm from his seat on his right, (K-E) 3 mm from every other thing and the felt's edge, 60 mm from a glass, the ashtray and the pot; (K-F) the keys lie there at the night's end  23674ms
+     ✓ LOST, night.first, seed 7, the world alone: at the place kept for the keys, on every tick from the tick it is kept to the night's end: (K-A) 60 mm clear of every piece of money, (K-B) no money within 60 mm of the line to the dealer's seat, (K-C) 395 to 520 mm from his seat on his right, (K-E) 3 mm from every other thing and the felt's edge, 60 mm from a glass, the ashtray and the pot; (K-F) the keys lie there at the night's end  15234ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  12:39:13
+   Duration  41.28s (transform 1.74s, setup 0ms, import 2.21s, tests 38.91s, environment 0ms)
+
+EXIT 0 END 5:39:54 AM disk 2316 MB
+Headset: UNKNOWN
+after: status 0
