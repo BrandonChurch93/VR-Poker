@@ -1,0 +1,9 @@
+1:before: memory 7151 disk 3451 11:01:30 PM
+2:laid 34a065c5 over the film head
+3:tree bcbbbe7cec31e2bd19432646fd0917d77837c39b; checked out: memory 7155 disk 3312 11:01:34 PM
+13: ✓  unit  tests/scene.donnie.mouth-neck.test.ts > Donnie's neck is not seen in his open mouth from the seat, at the mouths the game draws > film: the guard (B2312 (2)): no frame of his spoken files and no tick of his laugh drops his chin farther than the widest case counted 2322ms
+17: ✓  unit  tests/scene.donnie.mouth-neck.test.ts > Donnie's neck is not seen in his open mouth from the seat, at the mouths the game draws > film: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head down on his cards as the frame stands it, 0 px of his body stand inside the opening 3402ms
+21: ✓  unit  tests/scene.donnie.mouth-neck.test.ts > Donnie's neck is not seen in his open mouth from the seat, at the mouths the game draws > film: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head 30 degrees down, the steepest the game holds, 0 px of his body stand inside the opening 3113ms
+24:      Tests  3 passed | 3 skipped (6)
+26:   Duration  9.72s (transform 523ms, setup 0ms, import 701ms, tests 8.84s, environment 0ms)
+28:after: memory 7149 disk 3451 11:01:47 PM
