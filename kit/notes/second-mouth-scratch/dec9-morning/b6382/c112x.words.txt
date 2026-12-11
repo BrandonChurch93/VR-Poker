@@ -1,0 +1,8 @@
+c112x.words.txt -- words and forecast before the run of c112x.py. Written 12:06:47 PM MT Dec 11 (clock read). A second read at rest for B6382 (4), on the same paper. No draw, nothing made, no bar, no src line.
+WHAT I HAD READ BEFORE THESE WORDS: c112w.out whole (the lip's box in shade by a ray 1.00 with my upper row first in the way on 0.84; the fill's cone share 0.41 to 0.48 at the lower lip, which my forecast W3 missed; the seen teeth's stored normal 64 degrees from straight up against the flat one's 97; W6 missed at 0.71). After that, by grep: my own fit_mouth.py's lines on normalsUp (B1738 (3): it turns a part's normals about the ear-to-ear axis so one facing the front faces up by that angle) and the fit file's key normalsUp.film: part 1 at 40, part 2 at 20.
+WHY: (1) c112w named only the first draw a ray met, so it does not say whether the head alone shades the lip. (2) The 33 degrees between the teeth's stored and flat normals: is it the turn my own file lays, and what does that turn add to the teeth's share of the sky lamps.
+FORECAST:
+Z1. With the two teeth draws left out, the lip's box still stands in shade from his top lamp by a ray on 0.80 or more of its px.
+Z2. Over the seen teeth the stored normals turned back by the fit's 40 degrees stand under 15 degrees from the flat ones in the mean (over 25 before).
+Z3. With the turn taken off, the seen teeth's sky share stands under 0.55 and their cosine to his top lamp under 0.10.
+IF Z2 holds, the teeth's light on the page is laid in part by a key of my own file; the paper says so and names no new value: no forecast for row 7 can be written from this read (W6 missed; the game's shadow and the teeth's paint are not read).
