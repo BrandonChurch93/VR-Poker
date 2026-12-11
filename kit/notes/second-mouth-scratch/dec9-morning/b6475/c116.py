@@ -33,6 +33,9 @@ def acc(i):
         mx = {5120: 127.0, 5121: 255.0, 5122: 32767.0, 5123: 65535.0}[a['componentType']]; arr = np.maximum(arr / mx, -1.0)
     return arr, a
 hn = [k for k, nd in enumerate(J['nodes']) if nd.get('name') == 'head' and 'mesh' in nd]
+_m0 = J['meshes'][J['nodes'][hn[0]]['mesh']] if hn else None
+out('THE FILE\'S WAYS OF PACKING: extensionsUsed %s; the head\'s first part\'s own: %s; accessors with no bufferView: %d of %d; pip holds DracoPy: %s' % (J.get('extensionsUsed', []), list((_m0['primitives'][0].get('extensions') or {}).keys()) if _m0 else '?', sum(1 for q in J['accessors'] if 'bufferView' not in q), len(J['accessors']), __import__('importlib').util.find_spec('DracoPy') is not None))
+if _m0 and 'bufferView' not in J['accessors'][_m0['primitives'][0]['attributes']['POSITION']]: out('The head\'s points are packed; this tool cannot read them as they stand. Nothing is counted.'); done()
 if not hn: out('no node named head with a draw in the file; nothing is counted'); done()
 mesh = J['meshes'][J['nodes'][hn[0]]['mesh']]; prims = mesh['primitives']
 out('THE FILE: %s, %d bytes. The node named head: draw "%s", %d part(s). Its first part holds: %s; shapes %d' % (GLB, len(raw), mesh.get('name'), len(prims), ', '.join(sorted(prims[0]['attributes'].keys())), len(prims[0].get('targets', []))))
