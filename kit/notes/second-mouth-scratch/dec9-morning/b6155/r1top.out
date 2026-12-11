@@ -1,0 +1,35 @@
+RUN began 4:26:36 AM MT Dec 11 (clock read); tool r1top.py at 0fd7de50; piece.film.npz 85ce9740a96f4816 (bcbbbe7c); film /tmp/s113/base.film.glb (1b847a62)
+THE PAINTS in bcbbbe7c's fit: teethTopShade.film {"from": 3.93, "to": 6.43, "gain": 0.3}; teethEndsShade.film left [[11.0, 1.0], [17.5, 0.83], [26.7, 0.53]], right [[11.0, 1.0], [17.7, 0.66], [26.5, 0.45]].
+THE POINTS: 804 in the film's teeth_upper, 804 in the piece's upper teeth (part 1). The piece's height y -0.15 to 12.61 mm.
+THE CHECK, 1: point for point the piece's x against the film's x at rest correlates 1.0000, the y 0.9937.
+THE CHECK, 2 (as the numbers lie): the file's colour over the piece's, against top times ends: within 0.02 at 0 of 804 points; the greatest miss 0.882; the middle miss 0.266
+THE CHECK, 2 (the file's colour raised to 1/2.2): the file's colour over the piece's, against top times ends: within 0.02 at 0 of 804 points; the greatest miss 2.291; the middle miss 0.747
+THE CHECK, 2 (the piece's colour raised to 2.2): the file's colour over the piece's, against top times ends: within 0.02 at 0 of 804 points; the greatest miss 10.025; the middle miss 1.244
+AT THE PX. For each: places of 4 with a facing tooth triangle; the top paint; the ends paint; top times ends; the file's colour over the piece's; the piece's height in mm. Means over the places.
+LEFT, page x 776 to 784, the top row y 534:
+   x 776: the top row  4 of 4: 0.56 x 0.55 = 0.31 (file 0.62) at 5.9 mm | 1 under  4 of 4: 0.61 x 0.55 = 0.34 (file 0.67) at 5.5 mm | 2 under  4 of 4: 0.66 x 0.55 = 0.37 (file 0.72) at 5.2 mm | 3 under  4 of 4: 0.71 x 0.55 = 0.39 (file 0.78) at 4.8 mm
+   x 777: the top row  4 of 4: 0.56 x 0.57 = 0.32 (file 0.66) at 5.9 mm | 1 under  4 of 4: 0.61 x 0.57 = 0.35 (file 0.71) at 5.5 mm | 2 under  4 of 4: 0.67 x 0.57 = 0.38 (file 0.76) at 5.2 mm | 3 under  4 of 4: 0.71 x 0.57 = 0.40 (file 0.81) at 4.8 mm
+   x 778: the top row  4 of 4: 0.56 x 0.58 = 0.32 (file 0.68) at 5.8 mm | 1 under  4 of 4: 0.61 x 0.58 = 0.36 (file 0.74) at 5.5 mm | 2 under  4 of 4: 0.67 x 0.58 = 0.39 (file 0.79) at 5.2 mm | 3 under  4 of 4: 0.71 x 0.58 = 0.41 (file 0.84) at 4.8 mm
+   x 779: the top row  4 of 4: 0.53 x 0.59 = 0.31 (file 0.58) at 6.0 mm | 1 under  4 of 4: 0.57 x 0.59 = 0.34 (file 0.62) at 5.6 mm | 2 under  4 of 4: 0.62 x 0.59 = 0.37 (file 0.67) at 5.3 mm | 3 under  4 of 4: 0.68 x 0.59 = 0.40 (file 0.73) at 4.9 mm
+   x 780: the top row  4 of 4: 0.53 x 0.61 = 0.32 (file 0.61) at 6.0 mm | 1 under  4 of 4: 0.57 x 0.61 = 0.35 (file 0.65) at 5.6 mm | 2 under  4 of 4: 0.62 x 0.61 = 0.38 (file 0.70) at 5.3 mm | 3 under  4 of 4: 0.68 x 0.61 = 0.41 (file 0.77) at 4.9 mm
+   x 781: the top row  4 of 4: 0.53 x 0.62 = 0.33 (file 0.64) at 6.0 mm | 1 under  4 of 4: 0.58 x 0.62 = 0.36 (file 0.68) at 5.6 mm | 2 under  4 of 4: 0.62 x 0.62 = 0.39 (file 0.73) at 5.3 mm | 3 under  4 of 4: 0.68 x 0.62 = 0.42 (file 0.80) at 4.9 mm
+   x 782: the top row  4 of 4: 0.53 x 0.63 = 0.34 (file 0.67) at 6.0 mm | 1 under  4 of 4: 0.58 x 0.63 = 0.37 (file 0.71) at 5.6 mm | 2 under  4 of 4: 0.62 x 0.63 = 0.40 (file 0.76) at 5.3 mm | 3 under  4 of 4: 0.68 x 0.63 = 0.43 (file 0.83) at 4.9 mm
+   x 783: the top row  4 of 4: 0.53 x 0.65 = 0.34 (file 0.69) at 6.0 mm | 1 under  4 of 4: 0.58 x 0.65 = 0.37 (file 0.74) at 5.6 mm | 2 under  4 of 4: 0.63 x 0.65 = 0.40 (file 0.79) at 5.3 mm | 3 under  4 of 4: 0.68 x 0.65 = 0.44 (file 0.86) at 4.9 mm
+   x 784: the top row  4 of 4: 0.53 x 0.66 = 0.35 (file 0.71) at 5.9 mm | 1 under  4 of 4: 0.58 x 0.66 = 0.38 (file 0.76) at 5.6 mm | 2 under  4 of 4: 0.63 x 0.66 = 0.41 (file 0.82) at 5.3 mm | 3 under  4 of 4: 0.67 x 0.66 = 0.44 (file 0.82) at 5.0 mm
+RIGHT, page x 898, 899, 900, 902, the top row y 533:
+   x 898: the top row  4 of 4: 0.49 x 0.52 = 0.25 (file 0.49) at 6.3 mm | 1 under  4 of 4: 0.54 x 0.52 = 0.28 (file 0.54) at 6.0 mm | 2 under  4 of 4: 0.59 x 0.52 = 0.30 (file 0.58) at 5.6 mm | 3 under  4 of 4: 0.64 x 0.52 = 0.33 (file 0.63) at 5.3 mm
+   x 899: the top row  4 of 4: 0.49 x 0.51 = 0.25 (file 0.47) at 6.3 mm | 1 under  4 of 4: 0.54 x 0.51 = 0.27 (file 0.52) at 6.0 mm | 2 under  4 of 4: 0.59 x 0.51 = 0.30 (file 0.56) at 5.6 mm | 3 under  4 of 4: 0.64 x 0.51 = 0.32 (file 0.61) at 5.3 mm
+   x 900: the top row  4 of 4: 0.49 x 0.50 = 0.24 (file 0.46) at 6.3 mm | 1 under  4 of 4: 0.54 x 0.50 = 0.27 (file 0.50) at 6.0 mm | 2 under  4 of 4: 0.59 x 0.50 = 0.29 (file 0.54) at 5.6 mm | 3 under  4 of 4: 0.64 x 0.50 = 0.32 (file 0.59) at 5.3 mm
+   x 902: the top row  4 of 4: 0.50 x 0.48 = 0.24 (file 0.48) at 6.2 mm | 1 under  4 of 4: 0.56 x 0.48 = 0.27 (file 0.53) at 5.9 mm | 2 under  4 of 4: 0.62 x 0.48 = 0.30 (file 0.59) at 5.5 mm | 3 under  4 of 4: 0.68 x 0.48 = 0.32 (file 0.65) at 5.2 mm
+THE SUM, means over the px read (top paint, ends paint, their product, the file's colour over the piece's):
+   LEFT the top row: top 0.53 to 0.56 (mean 0.54); ends 0.55 to 0.66; product 0.31 to 0.35 (mean 0.33); file 0.58 to 0.71; 9 px
+   LEFT 1 px under: top 0.57 to 0.61 (mean 0.59); ends 0.55 to 0.66; product 0.34 to 0.38 (mean 0.36); file 0.62 to 0.76; 9 px
+   LEFT 2 px under: top 0.62 to 0.67 (mean 0.64); ends 0.55 to 0.66; product 0.37 to 0.41 (mean 0.39); file 0.67 to 0.82; 9 px
+   LEFT 3 px under: top 0.67 to 0.71 (mean 0.69); ends 0.55 to 0.66; product 0.39 to 0.44 (mean 0.42); file 0.73 to 0.86; 9 px
+   RIGH the top row: top 0.49 to 0.50 (mean 0.49); ends 0.48 to 0.52; product 0.24 to 0.25 (mean 0.24); file 0.46 to 0.49; 4 px
+   RIGH 1 px under: top 0.54 to 0.56 (mean 0.54); ends 0.48 to 0.52; product 0.27 to 0.28 (mean 0.27); file 0.50 to 0.54; 4 px
+   RIGH 2 px under: top 0.59 to 0.62 (mean 0.60); ends 0.48 to 0.52; product 0.29 to 0.30 (mean 0.30); file 0.54 to 0.59; 4 px
+   RIGH 3 px under: top 0.64 to 0.68 (mean 0.65); ends 0.48 to 0.52; product 0.32 to 0.33 (mean 0.32); file 0.59 to 0.65; 4 px
+THE ROW'S MIDDLE, page x 839, y 540: top 0.47, ends 1.00, file 0.66, at 5.6 mm.
+NOT READ: a Lum; the lamps; how much of each px the lip's edge takes in the page's draw; the page's colour rule.
+exit 0; RUN ended 4:26:37 AM MT

@@ -1,0 +1,11 @@
+r1top2 WORDS, written 4:27:57 AM MT Dec 11 (clock read), BEFORE the run. A read by files at rest; no knob stepped, no make, no draw.
+PUT RIGHT FIRST: r1top.py's check 2 failed at 804 of 804 points (r1top.out), and the check was wrongly built, my fault: between the model's
+piece's colour and the two paints my fit lays three more steps on a tooth's colour (fit_mouth.py lines 1313, 1378 to 1406): times a gain over the
+skin's palest texel, brought down so that no channel passes 1, then teethLift (c -> 1 - (1 - c) ** 2.5 on the upper row). r1top.out's "file over
+piece" column is therefore no measure of the paints. Its "top" and "ends" columns are the fit's rules laid on the points, not read from the file.
+THE CHECK AGAIN, r1top2.py, with no number chosen by me: the gain is taken from bcbbbe7c's own record (built/donnie.film.json: texel.linear and
+teethBroughtDownBy, blue channel), checked on the green channel; then, point by point, the file's colour against
+(1 - (1 - c) ** 2.5) times top times ends, channel by channel. Printed: how many of 804 points fall within 0.02 on all three channels, the misses,
+and the same count with the top paint left out and with the ends paint left out.
+FORECAST, a guess: within 0.02 at 9 points of 10 with both paints; far fewer with either left out. If it does not hold, the file's colours carry
+something I have not read, and the "top" and "ends" columns of r1top.out stay the rules' own numbers alone.
