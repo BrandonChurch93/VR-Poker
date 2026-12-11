@@ -1,0 +1,341 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/hairline_what_pulls_a_named_point_at_standing_and_how_it_moves.py",
+ "says": "the rough hairline: what his seen points pull at each of the 7 points at standing and how QH5 moves each; a count in memory, no head file written",
+ "checkout": {
+  "commit": "b289536219bd5d3b923f910d5e0b3f33a2164068",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f"
+ },
+ "in": {
+  "path": "/dev/shm/t/w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+ },
+ "places": {
+  "file": "hairline_qh5_float32.json",
+  "sha256": "596298bfd36b5847798dcd38df917fc3748c6d63443d74cb850acca0d18ac2f1"
+ },
+ "seatsLineFrom": {
+  "file": "o2S.film.open.png.record.json",
+  "sha256": "8fe76d817f2966b94319b68d8bb3eca1039ee25570b50dd6913466f3db48a5b1"
+ },
+ "camerasPlaceInTheHeadFilesAxesMm": [
+  333.7,
+  -46.3,
+  1115.1
+ ],
+ "hisSeenPoints": 92432,
+ "pointsMoved": 36,
+ "byPoint": [
+  {
+   "point": 2550,
+   "placeMm": [
+    9.5,
+    85.8,
+    5.5
+   ],
+   "pointsThatShareThePlace": [
+    2550
+   ],
+   "trianglesWithACornerAtThePlace": 6,
+   "thePointsNormalAlongTheSeatsLine": 0.867,
+   "hisSeenPointsWhoseNearestPlaceIsOnThoseTriangles": {
+    "points": 309,
+    "nearerTheSeatThanThatPlace": 91,
+    "fartherFromTheSeat": 218,
+    "middleAlongTheSeatsLineMm": -0.236,
+    "middleMmFromOurSurface": 0.391
+   },
+   "ofThoseOver2p5Mm": {
+    "points": 10,
+    "nearerTheSeatThanThatPlace": 10,
+    "fartherFromTheSeat": 0,
+    "weightedMeanPullMm": [
+     0.115,
+     0.971,
+     2.512
+    ],
+    "lengthMm": 2.696,
+    "alongTheSeatsLineMm": 2.318,
+    "alongThePointsNormalMm": 2.691
+   },
+   "theRecordsMove": {
+    "mm": [
+     0.029,
+     0.243,
+     0.628
+    ],
+    "lengthMm": 0.674,
+    "alongTheSeatsLineMm": 0.579,
+    "alongThePointsNormalMm": 0.673,
+    "cosineWithTheWeightedMeanPull": 1.0
+   }
+  },
+  {
+   "point": 2578,
+   "placeMm": [
+    -20.4,
+    95.0,
+    0.1
+   ],
+   "pointsThatShareThePlace": [
+    2578
+   ],
+   "trianglesWithACornerAtThePlace": 6,
+   "thePointsNormalAlongTheSeatsLine": 0.656,
+   "hisSeenPointsWhoseNearestPlaceIsOnThoseTriangles": {
+    "points": 187,
+    "nearerTheSeatThanThatPlace": 125,
+    "fartherFromTheSeat": 62,
+    "middleAlongTheSeatsLineMm": 0.224,
+    "middleMmFromOurSurface": 0.559
+   },
+   "ofThoseOver2p5Mm": {
+    "points": 16,
+    "nearerTheSeatThanThatPlace": 16,
+    "fartherFromTheSeat": 0,
+    "weightedMeanPullMm": [
+     -0.612,
+     1.122,
+     2.516
+    ],
+    "lengthMm": 2.822,
+    "alongTheSeatsLineMm": 2.062,
+    "alongThePointsNormalMm": 2.804
+   },
+   "theRecordsMove": {
+    "mm": [
+     -0.153,
+     0.281,
+     0.629
+    ],
+    "lengthMm": 0.705,
+    "alongTheSeatsLineMm": 0.515,
+    "alongThePointsNormalMm": 0.701,
+    "cosineWithTheWeightedMeanPull": 1.0
+   }
+  },
+  {
+   "point": 3894,
+   "placeMm": [
+    -83.2,
+    77.8,
+    -30.4
+   ],
+   "pointsThatShareThePlace": [
+    3894
+   ],
+   "trianglesWithACornerAtThePlace": 4,
+   "thePointsNormalAlongTheSeatsLine": -0.785,
+   "hisSeenPointsWhoseNearestPlaceIsOnThoseTriangles": {
+    "points": 476,
+    "nearerTheSeatThanThatPlace": 181,
+    "fartherFromTheSeat": 295,
+    "middleAlongTheSeatsLineMm": -0.099,
+    "middleMmFromOurSurface": 0.625
+   },
+   "ofThoseOver2p5Mm": {
+    "points": 15,
+    "nearerTheSeatThanThatPlace": 0,
+    "fartherFromTheSeat": 15,
+    "weightedMeanPullMm": [
+     -0.425,
+     -1.8,
+     -2.076
+    ],
+    "lengthMm": 2.781,
+    "alongTheSeatsLineMm": -1.903,
+    "alongThePointsNormalMm": 1.479
+   },
+   "theRecordsMove": {
+    "mm": [
+     -0.06,
+     -0.253,
+     -0.292
+    ],
+    "lengthMm": 0.391,
+    "alongTheSeatsLineMm": -0.268,
+    "alongThePointsNormalMm": 0.208,
+    "cosineWithTheWeightedMeanPull": 1.0
+   }
+  },
+  {
+   "point": 4222,
+   "placeMm": [
+    -7.0,
+    99.7,
+    7.6
+   ],
+   "pointsThatShareThePlace": [
+    4222
+   ],
+   "trianglesWithACornerAtThePlace": 5,
+   "thePointsNormalAlongTheSeatsLine": 0.727,
+   "hisSeenPointsWhoseNearestPlaceIsOnThoseTriangles": {
+    "points": 1624,
+    "nearerTheSeatThanThatPlace": 916,
+    "fartherFromTheSeat": 708,
+    "middleAlongTheSeatsLineMm": 0.052,
+    "middleMmFromOurSurface": 0.374
+   },
+   "ofThoseOver2p5Mm": {
+    "points": 16,
+    "nearerTheSeatThanThatPlace": 0,
+    "fartherFromTheSeat": 16,
+    "weightedMeanPullMm": [
+     -0.541,
+     -0.858,
+     -2.634
+    ],
+    "lengthMm": 2.823,
+    "alongTheSeatsLineMm": -2.548,
+    "alongThePointsNormalMm": -2.685
+   },
+   "theRecordsMove": {
+    "mm": [
+     -0.135,
+     -0.215,
+     -0.658
+    ],
+    "lengthMm": 0.706,
+    "alongTheSeatsLineMm": -0.637,
+    "alongThePointsNormalMm": -0.671,
+    "cosineWithTheWeightedMeanPull": 1.0
+   }
+  },
+  {
+   "point": 3905,
+   "placeMm": [
+    -78.5,
+    77.2,
+    -30.9
+   ],
+   "pointsThatShareThePlace": [
+    3905
+   ],
+   "trianglesWithACornerAtThePlace": 7,
+   "thePointsNormalAlongTheSeatsLine": -0.839,
+   "hisSeenPointsWhoseNearestPlaceIsOnThoseTriangles": {
+    "points": 160,
+    "nearerTheSeatThanThatPlace": 73,
+    "fartherFromTheSeat": 87,
+    "middleAlongTheSeatsLineMm": -0.031,
+    "middleMmFromOurSurface": 1.18
+   },
+   "ofThoseOver2p5Mm": {
+    "points": 15,
+    "nearerTheSeatThanThatPlace": 0,
+    "fartherFromTheSeat": 15,
+    "weightedMeanPullMm": [
+     -0.427,
+     -1.808,
+     -2.096
+    ],
+    "lengthMm": 2.8,
+    "alongTheSeatsLineMm": -1.924,
+    "alongThePointsNormalMm": 2.484
+   },
+   "theRecordsMove": {
+    "mm": [
+     -0.08,
+     -0.339,
+     -0.393
+    ],
+    "lengthMm": 0.525,
+    "alongTheSeatsLineMm": -0.361,
+    "alongThePointsNormalMm": 0.466,
+    "cosineWithTheWeightedMeanPull": 1.0
+   }
+  },
+  {
+   "point": 4124,
+   "placeMm": [
+    -23.7,
+    79.6,
+    14.5
+   ],
+   "pointsThatShareThePlace": [
+    4124
+   ],
+   "trianglesWithACornerAtThePlace": 8,
+   "thePointsNormalAlongTheSeatsLine": 0.992,
+   "hisSeenPointsWhoseNearestPlaceIsOnThoseTriangles": {
+    "points": 1286,
+    "nearerTheSeatThanThatPlace": 999,
+    "fartherFromTheSeat": 287,
+    "middleAlongTheSeatsLineMm": 0.404,
+    "middleMmFromOurSurface": 0.587
+   },
+   "ofThoseOver2p5Mm": {
+    "points": 1,
+    "nearerTheSeatThanThatPlace": 0,
+    "fartherFromTheSeat": 1,
+    "weightedMeanPullMm": [
+     -0.155,
+     -0.231,
+     -2.762
+    ],
+    "lengthMm": 2.776,
+    "alongTheSeatsLineMm": -2.634,
+    "alongThePointsNormalMm": -2.539
+   },
+   "theRecordsMove": {
+    "mm": [
+     -0.012,
+     -0.018,
+     -0.218
+    ],
+    "lengthMm": 0.22,
+    "alongTheSeatsLineMm": -0.208,
+    "alongThePointsNormalMm": -0.201,
+    "cosineWithTheWeightedMeanPull": 1.0
+   }
+  },
+  {
+   "point": 4179,
+   "placeMm": [
+    -17.6,
+    88.2,
+    13.5
+   ],
+   "pointsThatShareThePlace": [
+    4179
+   ],
+   "trianglesWithACornerAtThePlace": 5,
+   "thePointsNormalAlongTheSeatsLine": 0.972,
+   "hisSeenPointsWhoseNearestPlaceIsOnThoseTriangles": {
+    "points": 1338,
+    "nearerTheSeatThanThatPlace": 868,
+    "fartherFromTheSeat": 470,
+    "middleAlongTheSeatsLineMm": 0.253,
+    "middleMmFromOurSurface": 0.577
+   },
+   "ofThoseOver2p5Mm": {
+    "points": 17,
+    "nearerTheSeatThanThatPlace": 0,
+    "fartherFromTheSeat": 17,
+    "weightedMeanPullMm": [
+     -0.535,
+     -0.834,
+     -2.809
+    ],
+    "lengthMm": 2.979,
+    "alongTheSeatsLineMm": -2.724,
+    "alongThePointsNormalMm": -2.928
+   },
+   "theRecordsMove": {
+    "mm": [
+     -0.134,
+     -0.208,
+     -0.702
+    ],
+    "lengthMm": 0.745,
+    "alongTheSeatsLineMm": -0.681,
+    "alongThePointsNormalMm": -0.732,
+    "cosineWithTheWeightedMeanPull": 1.0
+   }
+  }
+ ]
+}

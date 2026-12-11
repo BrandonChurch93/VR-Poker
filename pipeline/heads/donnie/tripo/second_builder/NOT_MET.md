@@ -4457,3 +4457,34 @@ normal; QH5's move in the same terms and the cosine between the two; the point's
 What it can say: whether a point moves the way its far points pull at standing while the many near points on the same
 triangles lie the other way from the seat. It names no bar and words no rule. No file written; nothing built; the ONE
 build unspent; no bar moved.
+
+## 7:00 PM MT, Dec 10: job 1175 read (12 s): what pulls the 7 points at standing, and how QH5 moves each
+
+MEASURED by the tool's print (a count at standing on the rough 0ede6f9a with QH5's record 596298bf; the record says 0
+files differing from commit b28953621; the seat's line from the 26.3 record, camera at (333.7, -46.3, 1115.1) mm in
+the head file's axes). "Far" = his seen points over 2.5 mm from our surface whose nearest place lies on a triangle
+with a corner at the point's place. "All" = all his seen points on those triangles. Pull and move in mm along the
+seat's line (+ toward the seat).
+
+| point | place mm | all: nearer the seat / farther | far points: nearer / farther | far pull along the seat | QH5 move along the seat | normal along the seat |
+|---|---|---|---|---|---|---|
+| 4222 | (-7.0, 99.7, 7.6) | 916 / 708 | 0 / 16 | -2.548 | -0.637 | 0.727 |
+| 4179 | (-17.6, 88.2, 13.5) | 868 / 470 | 0 / 17 | -2.724 | -0.681 | 0.972 |
+| 4124 | (-23.7, 79.6, 14.5) | 999 / 287 | 0 / 1 | -2.634 | -0.208 | 0.992 |
+| 2550 | (9.5, 85.8, 5.5) | 91 / 218 | 10 / 0 | 2.318 | 0.579 | 0.867 |
+| 2578 | (-20.4, 95.0, 0.1) | 125 / 62 | 16 / 0 | 2.062 | 0.515 | 0.656 |
+| 3894 | (-83.2, 77.8, -30.4) | 181 / 295 | 0 / 15 | -1.903 | -0.268 | -0.785 |
+| 3905 | (-78.5, 77.2, -30.9) | 73 / 87 | 0 / 15 | -1.924 | -0.361 | -0.839 |
+
+- The cosine between each point's QH5 move and its far points' weighted mean pull at standing reads 1.0 at all 7: each
+  moves along that pull.
+- At 4 of the 7 (4222, 4179, 4124, 2550) the far points lie on the other side of our surface, from the seat, than most
+  of his points on the same triangles: 16, 17 and 1 far points lie farther while 916, 868 and 999 of all lie nearer;
+  10 far points lie nearer while 218 of 309 (by my sum) lie farther. There the point moves the way of its few far
+  points and its triangles' px go from his where most of his points lie the other way.
+- At 3 of the 7 it does not read so by this count: 2578 (16 far nearer; of all, 125 nearer and 62 farther) and the two
+  temple points 3894 and 3905 (far points farther; of all, more farther than nearer; the point's normal turned from
+  the seat, -0.785 and -0.839). Why their px go from his: UNKNOWN.
+
+A count of his points is not a count of px. It names no bar and words no rule; QH5 stands as worded. No file written;
+nothing built; the ONE build unspent; no bar moved.
