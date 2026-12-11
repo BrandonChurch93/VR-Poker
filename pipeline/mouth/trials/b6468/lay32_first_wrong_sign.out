@@ -1,0 +1,43 @@
+apart_b6428.py | head /dev/shm/mi/b6374/draw/vince_tip.rough.glb sha256 cf2fda54cd2315dc, 7,439 rows, 12,646 triangles; triangles a part by the drawer's rule: skin 6795, upper teeth 818, lower teeth 818, tongue 62, gums 525, lining 804, hair 2314, brow 59, seam 451 (the drawer printed painted {'1': 818, '2': 818, '3': 62, '4': 525, '5': 804})
+lay32_b6468.py | head /dev/shm/mi/b6374/draw/vince_tip.rough.glb; rows 7,439; triangles 12,646; shapes 68, with a weight 22 of the print's 22
+the pose summed again in 32-bit against the lay's 64-bit pose: the greatest difference of a row 0.000042 mm; rows over 0.001 mm: 0
+
+#### c2_seat_r20: eye [0.1471, 1.2, 0.7645], fov 70; corners, 32-bit snapped against the 64-bit lay: the greatest move over the rows in the mouth's box 0.00280 px, the mean 0.00151 px; depth 32-bit against 64-bit: 0.00011 mm
+==== c2_seat_r20 (504, 545) the stills' lining | triangles whose box touches the px: 45 (facing the eye 20, looking away or with no area 25); facing changed between 64-bit and 32-bit snapped: 0 []
+   the 65,536 points of the px, nearest facing triangle in 32-bit snapped: skin 65536
+   at the usual 4 points: (6/16, 2/16) skin tri 3990, (14/16, 6/16) skin tri 3990, (2/16, 10/16) skin tri 3990, (10/16, 14/16) skin tri 3990
+   covering triangles (kind, points, the three rows' parts): {1554: ('skin', 15, [0, 0, 0]), 3989: ('skin', 5690, [0, 0, 0]), 3990: ('skin', 59831, [0, 0, 0])}
+   the stills' lining behind the cover, facing the eye: under 0 of 65,536 points
+   the stills' lining behind the cover, of either facing: under 0 of 65,536 points
+
+#### c3_seat_l20: eye [-0.1471, 1.2, 1.0355], fov 70; corners, 32-bit snapped against the 64-bit lay: the greatest move over the rows in the mouth's box 0.00271 px, the mean 0.00149 px; depth 32-bit against 64-bit: 0.00008 mm
+==== c3_seat_l20 (497, 527) the stills' lining | triangles whose box touches the px: 47 (facing the eye 26, looking away or with no area 21); facing changed between 64-bit and 32-bit snapped: 0 []
+   the 65,536 points of the px, nearest facing triangle in 32-bit snapped: skin 65536
+   at the usual 4 points: (6/16, 2/16) skin tri 3985, (14/16, 6/16) skin tri 1535, (2/16, 10/16) skin tri 3985, (10/16, 14/16) skin tri 1535
+   covering triangles (kind, points, the three rows' parts): {1527: ('skin', 1952, [0, 0, 0]), 1528: ('skin', 146, [0, 0, 0]), 1534: ('skin', 19, [0, 0, 0]), 1535: ('skin', 36571, [0, 0, 0]), 1537: ('skin', 402, [0, 0, 0]), 3985: ('skin', 26022, [0, 0, 0]), 4036: ('skin', 61, [0, 0, 0]), 4037: ('skin', 363, [0, 0, 0])}
+   the stills' lining behind the cover, facing the eye: under 0 of 65,536 points
+   the stills' lining behind the cover, of either facing: under 0 of 65,536 points
+==== c3_seat_l20 (502, 562) the stills' lining | triangles whose box touches the px: 25 (facing the eye 13, looking away or with no area 12); facing changed between 64-bit and 32-bit snapped: 0 []
+   the 65,536 points of the px, nearest facing triangle in 32-bit snapped: skin 65536
+   at the usual 4 points: (6/16, 2/16) skin tri 2556, (14/16, 6/16) skin tri 2556, (2/16, 10/16) skin tri 2556, (10/16, 14/16) skin tri 2556
+   covering triangles (kind, points, the three rows' parts): {2496: ('skin', 5390, [0, 0, 0]), 2556: ('skin', 60146, [0, 0, 0])}
+   the stills' lining behind the cover, facing the eye: under 0 of 65,536 points
+   the stills' lining behind the cover, of either facing: under 0 of 65,536 points
+==== c3_seat_l20 (528, 556) the stills' lower teeth | triangles whose box touches the px: 48 (facing the eye 28, looking away or with no area 20); facing changed between 64-bit and 32-bit snapped: 0 []
+   the 65,536 points of the px, nearest facing triangle in 32-bit snapped: skin 65536
+   at the usual 4 points: (6/16, 2/16) skin tri 1559, (14/16, 6/16) skin tri 1559, (2/16, 10/16) skin tri 1559, (10/16, 14/16) skin tri 1559
+   covering triangles (kind, points, the three rows' parts): {1559: ('skin', 65536, [0, 0, 0])}
+   the stills' lower teeth behind the cover, facing the eye: under 0 of 65,536 points
+   the stills' lower teeth behind the cover, of either facing: under 0 of 65,536 points
+
+#### c4_draws_seat: eye [0.0, 1.25, 0.898], fov 70; corners, 32-bit snapped against the 64-bit lay: the greatest move over the rows in the mouth's box 0.00275 px, the mean 0.00149 px; depth 32-bit against 64-bit: 0.00009 mm
+==== c4_draws_seat (540, 566) the stills' lower teeth | triangles whose box touches the px: 28 (facing the eye 15, looking away or with no area 13); facing changed between 64-bit and 32-bit snapped: 0 []
+   the 65,536 points of the px, nearest facing triangle in 32-bit snapped: skin 65536
+   at the usual 4 points: (6/16, 2/16) skin tri 1566, (14/16, 6/16) skin tri 1566, (2/16, 10/16) skin tri 1566, (10/16, 14/16) skin tri 4040
+   covering triangles (kind, points, the three rows' parts): {1566: ('skin', 37955, [0, 0, 0]), 4031: ('skin', 6375, [0, 0, 0]), 4040: ('skin', 21206, [0, 0, 0])}
+   the stills' lower teeth behind the cover, facing the eye: under 0 of 65,536 points
+   the stills' lower teeth behind the cover, of either facing: under 0 of 65,536 points
+
+SUM: points of the 5 px where the nearest facing triangle in 32-bit snapped is not skin: 0; triangles whose facing changed: 0; my own 32-bit pose used: True; near 0.05 m and far 60.0 m are mine (STATED; they do not move a corner)
+seconds 2.2
+exit 0

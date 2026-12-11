@@ -1,0 +1,41 @@
+== placed head files at 0743e0b4
+public/assets/men/donnie-head.film.glb 7731296 B blob 402b828690 here: yes
+public/assets/men/donnie-head.rough.glb 3489212 B blob f233a81f8c here: yes
+public/assets/men/sal-head.film.glb 5451236 B blob b069756197 here: yes
+public/assets/men/sal-head.rough.glb 3397200 B blob f7e0655d1d here: yes
+public/assets/men/vince-head.film.glb 9989532 B blob 4bcaaff254 here: yes
+public/assets/men/vince-head.rough.glb 3539896 B blob b8de1b3f95 here: yes
+== fit_mouth.py at 0743e0b4: the mark's lines (cut 260)
+14:import sys, os, json, io, argparse, math
+24:MOUTH_PARTS = (1, 2, 3, 4, 5)
+122:    mouth = np.isin(part[F], MOUTH_PARTS).any(1)
+388:def main():
+389:    ap = argparse.ArgumentParser()
+390:    ap.add_argument("--man", required=True); ap.add_argument("--tier", required=True)
+391:    ap.add_argument("--in", dest="src", required=True); ap.add_argument("--out", required=True)
+392:    ap.add_argument("--piece", default=None); ap.add_argument("--fit", default=None); ap.add_argument("--report", default=None); ap.add_argument("--from", dest="from_commit", default=None)
+406:    had_part = "_PART" in A
+408:        A["_PART"] = np.zeros((len(P), 1))
+409:    part = np.round(A["_PART"][:, 0]).astype(int)
+416:    # 0. a head whose old inside is not marked by _PART: its lining is the named rows of triangles inside the
+441:                        "byPart": {str(p): int((tp == p).sum()) for p in MOUTH_PARTS}}
+1347:        elif k == "_PART":
+1372:        old_types["_PART"] = {"type": "SCALAR", "componentType": 5126}
+1412:                               "extras": {"by": "pipeline/mouth/fit_mouth.py", "what": "the mouth's pinned point: midway between the lips as the head came, at the game's still face, at their front"}})
+1415:    draw["mesh"].setdefault("extras", {})["mouthInside"] = {"by": "pipeline/mouth/fit_mouth.py", "triangles": int(len(PF) + len(band) - n_left), "points": int(n_add), "loopPoints": int(L),
+1422:                       "byPart": {str(p): int((tp2 == p).sum()) for p in MOUTH_PARTS}}
+== who else writes or reads the mark
+0743e0b4:pipeline/heads/vince/tripo/shape_pins_points.py
+0743e0b4:pipeline/mouth/bake.py
+0743e0b4:pipeline/mouth/fit_mouth.py
+0743e0b4:pipeline/mouth/fit_mouth_first.py
+0743e0b4:pipeline/mouth/look.py
+0743e0b4:pipeline/mouth/shellcut.py
+0743e0b4:pipeline/mouth/sweep.py
+0743e0b4:pipeline/mouth/teeth_nodes.py
+0743e0b4:pipeline/mouth/thin.py
+0743e0b4:src/world/lights.ts
+0743e0b4:tests/faces.head.vince.test.ts
+0743e0b4:tests/mouth.bake.test.ts
+0743e0b4:tests/world.vince.mouth-inside.browser.test.ts
+0743e0b4:tests/world.vince.mouth-switch.test.ts

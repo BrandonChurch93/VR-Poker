@@ -1,0 +1,22 @@
+== fit_mouth.py: where the piece comes from (cut 240)
+398:    piece = np.load(a.piece or os.path.join(HERE, "built", f"piece.{a.tier}.npz"))
+1394:    # The mouth's pinned point (src/scenes/sal/built/places.tool.ts takes a node named "mouth" before it measures the
+1452:                inpiece = piece["v"][thr - n_old].astype(float)
+== fit_mouth.py lines 1408-1424 (cut 420)
+        at = (up.mean(0) + lo.mean(0)) / 2; at[2] = max(up[:, 2].max(), lo[:, 2].max())
+        hi_, hn = glbio.node_of(g, fit.get("headNode", "head"))
+        if glbio.node_of(g, "mouth")[1] is None:
+            g["nodes"].append({"name": "mouth", "translation": [float(x) for x in at],
+                               "extras": {"by": "pipeline/mouth/fit_mouth.py", "what": "the mouth's pinned point: midway between the lips as the head came, at the game's still face, at their front"}})
+            hn.setdefault("children", []).append(len(g["nodes"]) - 1)
+            report["mouthNode"] = {"atMm": [round(float(x) * 1000, 2) for x in at], "stillFace": fit.get("stillFace", {}), "upperPoints": int(len(up)), "lowerPoints": int(len(lo))}
+    draw["mesh"].setdefault("extras", {})["mouthInside"] = {"by": "pipeline/mouth/fit_mouth.py", "triangles": int(len(PF) + len(band) - n_left), "points": int(n_add), "loopPoints": int(L),
+                                                       "texelLinear": [float(x) for x in texel]}
+    size = rw.write(a.out)
+
+    tp2 = new_part[newF].max(1)
+    report["after"] = {"triangles": int(len(newF)), "points": int(len(newP)), "bytes": int(size),
+                       "pieceTriangles": int(len(PF) + len(band) - n_left), "piecePoints": int(n_add), "bandTriangles": int(len(band)),
+                       "byPart": {str(p): int((tp2 == p).sum()) for p in MOUTH_PARTS}}
+    report["fit"] = {k: fit[k] for k in ("scale", "origin", "pitchDegrees", "lowerShiftMm", "upperShiftMm", "lowerFollowsLip", "lowerFollowsLipIn", "lowerFollowsLipBack", "lowerRowUpAtJawOpenMm", "ringFollowsLips") if k in fit}
+    report["lowerRowGoesWithTheLipMm"] = beyond

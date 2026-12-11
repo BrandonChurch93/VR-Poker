@@ -1,0 +1,15 @@
+apart_b6428.py | head /dev/shm/mi/b6374/draw/vince_tip.rough.glb sha256 cf2fda54cd2315dc, 7,439 rows, 12,646 triangles; triangles a part by the drawer's rule: skin 6795, upper teeth 818, lower teeth 818, tongue 62, gums 525, lining 804, hair 2314, brow 59, seam 451 (the drawer printed painted {'1': 818, '2': 818, '3': 62, '4': 525, '5': 804})
+lay32_b6468.py | head /dev/shm/mi/b6374/draw/vince_tip.rough.glb; rows 7,439; triangles 12,646; shapes 68, with a weight 22 of the print's 22
+the pose summed again in 32-bit against the lay's 64-bit pose: the greatest difference of a row 0.000042 mm; rows over 0.001 mm: 0
+
+#### c2_seat_r20: eye [0.1471, 1.2, 0.7645], fov 70; corners, 32-bit snapped against the 64-bit lay: the greatest move over the rows in the mouth's box 0.00280 px, the mean 0.00151 px; depth 32-bit against 64-bit: 0.00011 mm
+==== c2_seat_r20 (504, 545) the stills' lining | triangles whose box touches the px: 45 (facing the eye 20, looking away or with no area 25); facing changed between 64-bit and 32-bit snapped: 0 []
+   the 65,536 points of the px, nearest facing triangle in 32-bit snapped: skin 65536
+   at the usual 4 points: (6/16, 2/16) skin tri 3990, (14/16, 6/16) skin tri 3990, (2/16, 10/16) skin tri 3990, (10/16, 14/16) skin tri 3990
+   covering triangles (kind, points, the three rows' parts): {1554: ('skin', 15, [0, 0, 0]), 3989: ('skin', 5690, [0, 0, 0]), 3990: ('skin', 59831, [0, 0, 0])}
+Traceback (most recent call last):
+  File "/dev/shm/mi/b6468/lay32_b6468.py", line 95, in <module>
+    s = E[0] + E[1] + E[2]; s = np.where(s == 0, 1, s); zz = np.where(ins, 1.0 / (E[0] / s / Zv[a] + E[1] / s / Zv[b_] + E[2] / s / Zv[c_]), np.inf)
+        ~^^^
+IndexError: list index out of range
+exit 1

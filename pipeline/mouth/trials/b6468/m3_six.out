@@ -1,0 +1,89 @@
+==== sal rough: 3,397,200 B, sha256 b59581fc60e6c303, generator 'Khronos glTF Blender I/O v5.3.43'
+   the word 'mouthInside' anywhere in the header: True; 'fit_mouth' anywhere: True; 'pipeline/mouth' anywhere: True
+   node 0 'cigar' mesh 0 children [4]: extras keys ['rideM', 'ridesOn']
+   node 1 'eyeball_L' mesh 1 children None: extras keys None
+   node 2 'eyeball_R' mesh 2 children None: extras keys None
+   node 3 'head' mesh 3 children [0, 1, 2, 5]: extras keys None
+   node 4 'cigar_3' mesh 4 children None: extras keys None
+   node 5 'mouth' mesh None children None: extras keys ['by', 'what']; by 'pipeline/mouth/fit_mouth.py'
+   mesh 0 'cigar.001': extras keys None; primitives 1; attributes ['COLOR_0', 'NORMAL', 'POSITION', 'TEXCOORD_0']; material clay_cigar_atlas
+   mesh 1 'eyeball_L.001': extras keys None; primitives 1; attributes ['COLOR_0', 'NORMAL', 'POSITION', 'TEXCOORD_0']; material clay_eye_atlas
+   mesh 2 'eyeball_R.001': extras keys None; primitives 1; attributes ['COLOR_0', 'NORMAL', 'POSITION', 'TEXCOORD_0']; material clay_eye_atlas
+   mesh 3 'head.001': extras keys ['mouthInside', 'targetNames']; primitives 1; attributes ['COLOR_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', '_PART']; material clay_head.002
+      _PART: rows a part {0: 5942, 1: 154, 2: 154, 3: 62, 4: 104, 5: 109}; triangles a part {0: 10834, 1: 230, 2: 230, 3: 118, 4: 149, 5: 148} (-2 is mixed)
+      the node's partNumbers: None
+   mesh 4 'cigar_3': extras keys None; primitives 1; attributes ['COLOR_0', 'NORMAL', 'POSITION', 'TEXCOORD_0']; material clay_ember
+==== sal film: 5,451,236 B, sha256 a461f884fc73ff3e, generator 'Khronos glTF Blender I/O v5.3.43'
+   the word 'mouthInside' anywhere in the header: True; 'fit_mouth' anywhere: True; 'pipeline/mouth' anywhere: True
+   node 0 'cigar' mesh 0 children None: extras keys ['rideM', 'ridesOn']
+   node 1 'eyeball_L' mesh 1 children None: extras keys None
+   node 2 'eyeball_R' mesh 2 children None: extras keys None
+   node 3 'head' mesh 3 children [0, 1, 2, 5]: extras keys None
+   node 4 'world' mesh None children None: extras keys None
+   node 5 'mouth' mesh None children None: extras keys ['by', 'what']; by 'pipeline/mouth/fit_mouth.py'
+   mesh 0 'cigar': extras keys None; primitives 4; attributes ['COLOR_0', 'NORMAL', 'POSITION', 'TEXCOORD_0']; material clay_cigar.001
+   mesh 1 'eyeball_L': extras keys None; primitives 1; attributes ['COLOR_0', 'COLOR_1', 'NORMAL', 'POSITION', 'TEXCOORD_0']; material clay_eye.001
+   mesh 2 'eyeball_R': extras keys None; primitives 1; attributes ['COLOR_0', 'COLOR_1', 'NORMAL', 'POSITION', 'TEXCOORD_0']; material clay_eye.001
+   mesh 3 'head': extras keys ['mouthInside', 'targetNames']; primitives 1; attributes ['COLOR_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', '_PART']; material clay_head
+      _PART: rows a part {0: 23855, 1: 804, 2: 804, 3: 122, 4: 324, 5: 312}; triangles a part {0: 45057, 1: 1452, 2: 1452, 3: 240, 4: 536, 5: 551} (-2 is mixed)
+      the node's partNumbers: None
+==== vince rough: 3,539,896 B, sha256 cf2fda54cd2315dc, generator 'pipeline/heads/vince/tripo/fit_head.py'
+   the word 'mouthInside' anywhere in the header: False; 'fit_mouth' anywhere: False; 'pipeline/mouth' anywhere: False
+   node 0 'eyeball_L' mesh 0 children None: extras keys None
+   node 1 'eyeball_R' mesh 1 children None: extras keys None
+   node 2 'toothpick' mesh 2 children None: extras keys ['rideM', 'ridesOn']
+   node 3 'head' mesh 3 children [0, 1, 2]: extras keys ['blinkShutAt', 'eyeTurnDegrees', 'partNumbers', 'skinBehindTheLips']
+   node 4 'vince_head' mesh None children [3]: extras keys ['mountStepM']
+   mesh 0 'eyeball_L': extras keys ['castShadow']; primitives 1; attributes ['NORMAL', 'POSITION', 'TEXCOORD_0']; material clay_eye
+   mesh 1 'eyeball_R': extras keys ['castShadow']; primitives 1; attributes ['NORMAL', 'POSITION', 'TEXCOORD_0']; material clay_eye
+   mesh 2 'toothpick': extras keys ['castShadow']; primitives 1; attributes ['NORMAL', 'POSITION']; material clay_toothpick
+   mesh 3 'head': extras keys ['targetNames']; primitives 1; attributes ['COLOR_0', 'NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0', 'TEXCOORD_1', '_PART']; material clay_head
+      _PART: rows a part {0: 4203, 1: 441, 2: 441, 3: 57, 4: 322, 5: 419, 6: 1496, 7: 60}; triangles a part {-2: 451, 0: 6795, 1: 818, 2: 818, 3: 62, 4: 525, 5: 804, 6: 2314, 7: 59} (-2 is mixed)
+      the node's partNumbers: {'skin': 0, 'teeth_upper': 1, 'teeth_lower': 2, 'tongue': 3, 'gums': 4, 'mouth_interior': 5, 'hair': 6, 'brow': 7}
+==== vince film: 9,989,532 B, sha256 29570caa9cfa7558, generator 'pipeline/heads/vince/tripo/fit_head.py'
+   the word 'mouthInside' anywhere in the header: False; 'fit_mouth' anywhere: False; 'pipeline/mouth' anywhere: False
+   node 0 'eyeball_L' mesh 0 children None: extras keys None
+   node 1 'eyeball_R' mesh 1 children None: extras keys None
+   node 2 'toothpick' mesh 2 children None: extras keys ['rideM', 'ridesOn']
+   node 3 'head' mesh 3 children [0, 1, 2]: extras keys ['blinkShutAt', 'eyeTurnDegrees', 'partNumbers', 'skinBehindTheLips']
+   node 4 'vince_head' mesh None children [3]: extras keys ['mountStepM']
+   mesh 0 'eyeball_L': extras keys ['castShadow']; primitives 1; attributes ['NORMAL', 'POSITION', 'TEXCOORD_0']; material clay_eye
+   mesh 1 'eyeball_R': extras keys ['castShadow']; primitives 1; attributes ['NORMAL', 'POSITION', 'TEXCOORD_0']; material clay_eye
+   mesh 2 'toothpick': extras keys ['castShadow']; primitives 1; attributes ['NORMAL', 'POSITION']; material clay_toothpick
+   mesh 3 'head': extras keys ['targetNames']; primitives 1; attributes ['COLOR_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', '_PART']; material clay_head
+      _PART: rows a part {0: 16050, 1: 1263, 2: 1263, 3: 230, 4: 1117, 5: 2105, 6: 6039, 7: 206}; triangles a part {-2: 885, 0: 27395, 1: 2462, 2: 2462, 3: 333, 4: 1995, 5: 4016, 6: 10779, 7: 273} (-2 is mixed)
+      the node's partNumbers: {'skin': 0, 'teeth_upper': 1, 'teeth_lower': 2, 'tongue': 3, 'gums': 4, 'mouth_interior': 5, 'hair': 6, 'brow': 7}
+==== donnie rough: 3,489,212 B, sha256 6d6ee6fb1cdd56d6, generator 'pipeline/heads/donnie/tripo/fit.py'
+   the word 'mouthInside' anywhere in the header: True; 'fit_mouth' anywhere: True; 'pipeline/mouth' anywhere: True
+   node 0 'eyeball_L' mesh 0 children None: extras keys None
+   node 1 'eyeball_R' mesh 1 children None: extras keys None
+   node 2 'head' mesh 2 children [4]: extras keys None
+   node 3 'donnie_head' mesh None children [0, 1, 2, 5, 6]: extras keys None
+   node 4 'mouth' mesh None children None: extras keys ['by', 'what']; by 'pipeline/mouth/fit_mouth.py'
+   node 5 'teeth_upper' mesh 3 children None: extras keys None
+   node 6 'teeth_lower' mesh 4 children None: extras keys None
+   mesh 0 'eyeball_L': extras keys ['castShadow']; primitives 1; attributes ['COLOR_0', 'NORMAL', 'POSITION']; material donnie_clay_eye
+   mesh 1 'eyeball_R': extras keys ['castShadow']; primitives 1; attributes ['COLOR_0', 'NORMAL', 'POSITION']; material donnie_clay_eye
+   mesh 2 'head': extras keys ['castShadow', 'mouthInside', 'targetNames']; primitives 1; attributes ['COLOR_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', '_FLOW', '_FLOWG', '_PART']; material donnie_clay_face
+      _PART: rows a part {0: 4955, 3: 62, 4: 104, 5: 78, 6: 1586}; triangles a part {0: 8721, 3: 120, 4: 152, 5: 119, 6: 2728} (-2 is mixed)
+      the node's partNumbers: None
+   mesh 3 'teeth_upper': extras keys ['by', 'castShadow', 'targetNames']; primitives 1; attributes ['COLOR_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', '_FLOW', '_FLOWG']; material donnie_clay_teeth
+   mesh 4 'teeth_lower': extras keys ['by', 'castShadow', 'targetNames']; primitives 1; attributes ['COLOR_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', '_FLOW', '_FLOWG']; material donnie_clay_teeth
+==== donnie film: 7,731,296 B, sha256 db9ba1f1825a6223, generator 'pipeline/heads/donnie/tripo/fit.py'
+   the word 'mouthInside' anywhere in the header: True; 'fit_mouth' anywhere: True; 'pipeline/mouth' anywhere: True
+   node 0 'eyeball_L' mesh 0 children None: extras keys None
+   node 1 'eyeball_R' mesh 1 children None: extras keys None
+   node 2 'hair' mesh 2 children None: extras keys None
+   node 3 'head' mesh 3 children [5]: extras keys None
+   node 4 'donnie_head' mesh None children [0, 1, 2, 3, 6, 7]: extras keys None
+   node 5 'mouth' mesh None children None: extras keys ['by', 'what']; by 'pipeline/mouth/fit_mouth.py'
+   node 6 'teeth_upper' mesh 4 children None: extras keys None
+   node 7 'teeth_lower' mesh 5 children None: extras keys None
+   mesh 0 'eyeball_L': extras keys None; primitives 1; attributes ['COLOR_0', 'NORMAL', 'POSITION']; material donnie_clay_eye
+   mesh 1 'eyeball_R': extras keys None; primitives 1; attributes ['COLOR_0', 'NORMAL', 'POSITION']; material donnie_clay_eye
+   mesh 2 'hair': extras keys None; primitives 1; attributes ['NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0']; material donnie_clay_hair
+   mesh 3 'head': extras keys ['mouthInside', 'targetNames']; primitives 1; attributes ['COLOR_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', '_PART']; material donnie_clay_face
+      _PART: rows a part {0: 11731, 3: 122, 4: 324, 5: 322}; triangles a part {0: 20996, 3: 240, 4: 536, 5: 561} (-2 is mixed)
+      the node's partNumbers: None
+   mesh 4 'teeth_upper': extras keys ['by', 'castShadow', 'targetNames']; primitives 1; attributes ['COLOR_0', 'NORMAL', 'POSITION', 'TEXCOORD_0']; material donnie_clay_teeth
+   mesh 5 'teeth_lower': extras keys ['by', 'castShadow', 'targetNames']; primitives 1; attributes ['COLOR_0', 'NORMAL', 'POSITION', 'TEXCOORD_0']; material donnie_clay_teeth
