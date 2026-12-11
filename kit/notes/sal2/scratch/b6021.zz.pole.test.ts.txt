@@ -1,0 +1,150 @@
+// SCRATCH B6013 (2), the lead's, 7:41 PM MT, Dec 10, 2026. Written 7:44 PM MT and pushed BEFORE its run. A PROBE: no file of the tree is
+// changed; ./keys is wrapped here (vi.mock) so his own drawing runs three ways on the same world, each way on a man of its own:
+//   AS      the part as it stands;
+//   NOLEAN  the same plan with its lean set to 0 (keysPlanAt's leanRad), the arm steered as it stands;
+//   NOPART  no keys' move given (keysMoveOf null): the clip's pose alone, as on a tree without the part.
+// WHAT IT READS, night.first seed 3, rough, his face drawn smooth as the row draws it, every tick from 60 before "take the keys" to 100
+// after its first (the row draws from the night's first tick; if a number of the row does not come back here, that is said and the
+// read is not trusted):
+//   (i) HIS LEFT HOLD's move in one tick, mm, each way; the same move measured in the frame of the bone his left upper arm hangs on
+//       (0 there: the arm's own bones did not turn, the move comes from above the arm; over 0: his arm's own bones turned, the guard that
+//       keeps the other hand over the felt); the turn of that bone in the room, degrees; the plan's lean, degrees.
+//       THE QUESTION: which part moves his left hold 54.00 mm at tick 101177. Said before the run: it is THE LEAN's if NOLEAN reads
+//       under 0.01 mm there; THE GUARD's if NOLEAN reads as AS; shared if between, both numbers printed. No forecast.
+//   (ii) HIS RIGHT ELBOW (the joint forearm_R turns about) at tick 101166 (the row: 98.10 mm, his hold 5.90 mm): its move each way; and by
+//       stage on the AS man: the clip's elbow (NOPART), the elbow after the arm's rig (read as keysHandOver is entered), the elbow after
+//       keysHandOver; the way between the stages, mm, and the arm's weight. It is the stage whose move carries the 98.10 mm.
+//   (iii) ON TREE kmt ALONE (the same file run there): his right elbow 459.48 mm and hold 510.49 mm at tick 101196: the move keysMoveOf
+//       gives on each tick (its first tick, from, to) and the keys' own stamp (mvSince, mvKind, where, heldBy, path), ticks 101186 to 101206.
+// Runs: on the lay 65ae1d7d, then on kmt e59ec842. npx vitest run tests/zz.b6013.probe.test.ts --project unit; the file is removed after.
+import * as THREE from "three";
+import { afterEach, expect, it, vi } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import { sinceBodyStep } from "../src/scenes/men/lookhold";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import { forgetNoSteps } from "../src/scenes/table/handsteps";
+import { readTheList } from "../src/sound/testing/listread";
+
+type Rec = { lean?: number; kw?: number; since?: number; from?: number[]; to?: number[] | null; eRig?: number[]; target?: number[] };
+const G = globalThis as unknown as { __PM: "as" | "nolean" | "nopart"; __PR: Rec };
+G.__PM = "as"; G.__PR = {};
+vi.mock("../src/scenes/sal/built/keys", async (importOriginal) => {
+  const m = await importOriginal<typeof import("../src/scenes/sal/built/keys")>();
+  const g = globalThis as unknown as { __PM: string; __PR: Rec };
+  const T3 = await import("three");
+  const v = new T3.Vector3();
+  return {
+    ...m,
+    keysMoveOf: (things: never, slice: never, tick: number) => {
+      if (g.__PM === "nopart") return null;
+      const mv = m.keysMoveOf(things, slice, tick);
+      if (mv) { g.__PR.since = mv.since; g.__PR.from = [...mv.from]; g.__PR.to = mv.to ? [...mv.to] : null; }
+      return mv;
+    },
+    keysPlanAt: (move: never, tick: number, a: never, b: never, c: never) => {
+      const plan = m.keysPlanAt(move, tick, a, b, c);
+      if (!plan) return plan;
+      g.__PR.lean = plan.leanRad; g.__PR.kw = plan.armWeight; g.__PR.target = [...plan.target];
+      return g.__PM === "nolean" ? { ...plan, leanRad: 0 } : plan;
+    },
+    keysHandOver: (u: never, f: { getWorldPosition: (t: unknown) => { x: number; y: number; z: number } }, ...rest: never[]) => {
+      f.getWorldPosition(v); g.__PR.eRig = [v.x, v.y, v.z];
+      return (m.keysHandOver as unknown as (...a: unknown[]) => void)(u, f, ...rest);
+    },
+  };
+});
+const off: (() => void)[] = [];
+afterEach(() => { while (off.length) off.pop()!(); forgetNoSteps(); });
+const K = config.clock.tickHz / config.clock.puppetStepHz;
+const SEED = Number(process.env.PB_SEED ?? 3), FIRST = Number(process.env.PB_FIRST ?? 101164);
+const mm = (a: THREE.Vector3, b: THREE.Vector3): number => a.distanceTo(b) * 1000;
+const f2 = (n: number): string => (Number.isFinite(n) ? n.toFixed(2) : "-");
+
+it(`B6013 probe, night.first seed ${SEED}`, async () => {
+  await readTheList();
+  const MODES = ["nopart", "nolean", "as"] as const;
+  const men = [] as Awaited<ReturnType<typeof joinFromDisk>>[];
+  for (const mode of MODES) {
+    const man = await joinFromDisk("rough", { stepped: false });
+    seatSal(man, config);
+    if (mode === "as") off.push(registerSalHandSteps(man, config));
+    men.push(man);
+  }
+  const night = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+  const world = night.engine.world;
+  while (world.tick < FIRST - 61) night.engine.step(1);
+  type Pose = { S: THREE.Vector3; W: THREE.Vector3; L: THREE.Vector3; R: THREE.Vector3; E: THREE.Vector3; Lloc: THREE.Vector3; pq: THREE.Quaternion; eRig: THREE.Vector3 | null; rec: Rec };
+  const was: (Pose | null)[] = [null, null, null];
+  const read = (man: (typeof men)[number], rec: Rec): Pose => {
+    man.root.updateMatrixWorld(true);
+    const L = new THREE.Vector3(), R = new THREE.Vector3(), E = new THREE.Vector3(), pq = new THREE.Quaternion();
+    (man.body.holds.L as THREE.Object3D).getWorldPosition(L);
+    (man.body.holds.R as THREE.Object3D).getWorldPosition(R);
+    man.root.getObjectByName("forearm_R")!.getWorldPosition(E);
+    const par = man.root.getObjectByName("upper_arm_L")!.parent!;
+    par.getWorldQuaternion(pq);
+    const Lloc = par.worldToLocal(L.clone());
+    const S = new THREE.Vector3(), W = new THREE.Vector3();
+    man.root.getObjectByName("upper_arm_R")!.getWorldPosition(S);
+    man.root.getObjectByName("hand_R")!.getWorldPosition(W);
+    return { S, W, L, R, E, Lloc, pq, eRig: rec.eRig ? new THREE.Vector3(...(rec.eRig as [number, number, number])) : null, rec };
+  };
+  let seenAction = "";
+  for (let n = 0; n < 161; n++) {
+    night.engine.step(1);
+    const s = world.men.Sal;
+    const age = world.tick - FIRST;
+    const now: Pose[] = [];
+    for (let i = 0; i < 3; i++) {
+      G.__PM = MODES[i]!; G.__PR = {};
+      men[i]!.drawAt(world, world.tick);
+      now.push(read(men[i]!, { ...G.__PR }));
+    }
+    G.__PM = "as";
+    if (age === 0) seenAction = `"${s.action}" since ${s.actionSince}`;
+    const [np, nl, as] = now as [Pose, Pose, Pose];
+    const [wnp, wnl, was_] = was as [Pose | null, Pose | null, Pose | null];
+    if (wnp && wnl && was_ && age >= -2) {
+      const offS = sinceBodyStep(world.tick, s.actionSince, K);
+      const turn = (a: Pose, b: Pose): number => (2 * Math.acos(Math.min(1, Math.abs(a.pq.dot(b.pq)))) * 180) / Math.PI;
+      const keys = world.things.list.find((t) => t && t.kind === "keys");
+      const d = (keys?.data ?? {}) as Record<string, unknown>;
+      console.log(
+        `PB tick ${world.tick} age ${age} "${s.action}" ${offS} after his step | LEFT HOLD move as ${f2(mm(as.L, was_.L))} nolean ${f2(mm(nl.L, wnl.L))} nopart ${f2(mm(np.L, wnp.L))}` +
+        `; in its arm's frame as ${f2(as.Lloc.distanceTo(was_.Lloc) * 1000)} nolean ${f2(nl.Lloc.distanceTo(wnl.Lloc) * 1000)}; that bone's turn as ${f2(turn(as, was_))} nolean ${f2(turn(nl, wnl))} deg` +
+        `; lean ${as.rec.lean === undefined ? "-" : f2((as.rec.lean * 180) / Math.PI)} deg, arm's weight ${as.rec.kw === undefined ? "-" : as.rec.kw.toFixed(3)}` +
+        ` | RIGHT HOLD move as ${f2(mm(as.R, was_.R))} nolean ${f2(mm(nl.R, wnl.R))} nopart ${f2(mm(np.R, wnp.R))}` +
+        ` | ELBOW move as ${f2(mm(as.E, was_.E))} nolean ${f2(mm(nl.E, wnl.E))} nopart ${f2(mm(np.E, wnp.E))}` +
+        `; after the rig ${as.eRig && was_.eRig ? f2(mm(as.eRig, was_.eRig)) : "-"}; clip to rig ${as.eRig ? f2(mm(np.E, as.eRig)) : "-"}, rig to handOver ${as.eRig ? f2(mm(as.eRig, as.E)) : "-"}, clip to drawn ${f2(mm(np.E, as.E))}` +
+        ` | MOVE since ${as.rec.since ?? "-"} from ${as.rec.from ? as.rec.from.map((x) => x.toFixed(4)).join(",") : "-"} to ${as.rec.to ? as.rec.to.map((x) => x.toFixed(4)).join(",") : "-"}` +
+        `; keys: where ${keys?.where} heldBy ${keys?.heldBy} owner ${keys?.owner} mvSince ${d.mvSince ?? "-"} mvKind ${d.mvKind ?? "-"} path ${d.path ?? "-"} p ${keys ? keys.p.map((x: number) => x.toFixed(4)).join(",") : "-"}`,
+      );
+    }
+    // B6021 (5): the drawn right arm against serve.ts solveTwoBone's own sums (read from that file, no line of it changed): its pole for
+    // the right arm (-0.45, 0.04, -0.85), the line shoulder to wrist, the pole's share square to that line (the elbow's side is that
+    // share made 1 long), the elbow's distance from the table's middle seen from above against 0.62 m (TABLE.radius + 0.02) and its
+    // height against the rail rule's 0.772 m (feltY 0.744 + railRise 0.012 + 0.016).
+    if (age >= 0 && age <= 84 && age % 4 === 0) {
+      const dir = as.W.clone().sub(as.S); const reach = dir.length(); dir.normalize();
+      const pole = new THREE.Vector3(-0.45, 0.04, -0.85); const pl = pole.length();
+      const along = pole.dot(dir); const sq = pole.clone().addScaledVector(dir, -along);
+      const pole2 = new THREE.Vector3(-0.45, 0.26, -0.85); const sq2 = pole2.clone().addScaledVector(dir, -pole2.dot(dir));
+      const bendNow = as.E.clone().sub(as.S); bendNow.addScaledVector(dir, -bendNow.dot(dir)); 
+      const sideDeg = (v: THREE.Vector3): number => (v.lengthSq() > 1e-12 && bendNow.lengthSq() > 1e-12 ? (v.angleTo(bendNow) * 180) / Math.PI : NaN);
+      const rig = as.eRig ? as.eRig.clone().sub(as.S) : null; if (rig) rig.addScaledVector(dir, -rig.dot(dir));
+      console.log(
+        `PC tick ${world.tick} age ${age} | shoulder ${as.S.toArray().map((x) => (x * 1000).toFixed(0)).join(",")} elbow ${as.E.toArray().map((x) => (x * 1000).toFixed(0)).join(",")} wrist ${as.W.toArray().map((x) => (x * 1000).toFixed(0)).join(",")}` +
+        ` | shoulder to wrist ${(reach * 1000).toFixed(0)} mm | the pole to the arm's line ${f2((Math.acos(Math.min(1, Math.abs(along) / pl)) * 180) / Math.PI)} deg, its share square to the line ${f2(sq.length() / pl)} of 1` +
+        ` | the drawn elbow's side to the pole's side ${f2(sideDeg(sq))} deg, to the raised pole's side ${f2(sideDeg(sq2))} deg; the rig's elbow's side to the pole's ${rig ? f2((rig.angleTo(sq) * 180) / Math.PI) : "-"} deg, to the raised pole's ${rig ? f2((rig.angleTo(sq2) * 180) / Math.PI) : "-"} deg` +
+        ` | the elbow from the middle ${(Math.hypot(as.E.x, as.E.z) * 1000).toFixed(0)} mm (rule's edge 620), height ${(as.E.y * 1000).toFixed(0)} mm (rule's 772; felt 744)` +
+        `; the rig's elbow from the middle ${as.eRig ? (Math.hypot(as.eRig.x, as.eRig.z) * 1000).toFixed(0) : "-"} mm, height ${as.eRig ? (as.eRig.y * 1000).toFixed(0) : "-"} mm`,
+      );
+    }
+    was[0] = np; was[1] = nl; was[2] = as;
+  }
+  console.log(`PB at FIRST: ${seenAction}`);
+  expect(seenAction.length).toBeGreaterThan(0);
+}, 600_000);
