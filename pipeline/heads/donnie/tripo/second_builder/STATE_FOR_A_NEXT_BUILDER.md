@@ -2004,3 +2004,10 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   Of the 21 UNKNOWN lines: 8 answered, 8 in part, 3 the lead's
   or his, 1 a read not run (21), 1 no record could hold.
   Forecasts 155 cells, 48 not held. Next mail 4:49 PM.
+- 4:41 PM MT Dec 11: a check tool (700532846) sought the numbers of
+  my two papers' hand-written blocks in my records: (4) paper
+  114 of 159 found (C1 fell), UNKNOWN lines' paper 135 of 169
+  (E1 held); none not found is a wrong count (C2, E2 held);
+  sums added again. Wrong word 46 (kinds counted by hand). The
+  799 of B6580 (4) are points the peak MOVES; 849 rest in the
+  box. Forecasts 159 cells, 49 not held, 2 not judged.

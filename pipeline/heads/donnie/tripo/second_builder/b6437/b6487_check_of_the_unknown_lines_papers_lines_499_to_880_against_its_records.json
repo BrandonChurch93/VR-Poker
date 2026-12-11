@@ -1,0 +1,184 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/numbers_of_a_papers_lines_sought_in_json_records.py",
+ "paper": "B6487_2_MY_UNKNOWN_LINES_AGAINST_HIS_RECORDS.md",
+ "fromLine": 499,
+ "toLine": 880,
+ "records": 5,
+ "leaves": 193,
+ "least": 100.0,
+ "numbersRead": 169,
+ "foundInARecord": 135,
+ "foundInNone": 34,
+ "notFound": [
+  {
+   "line": 508,
+   "number": "954",
+   "text": "gives new numbers to the points it keeps (fit_mouth.py 954 to"
+  },
+  {
+   "line": 509,
+   "number": "956",
+   "text": "956), so a point left out before 2868 would shift that number."
+  },
+  {
+   "line": 543,
+   "number": "195",
+   "text": "file: the lips' closing at rest (fit_mouth.py 195 to 204, called"
+  },
+  {
+   "line": 543,
+   "number": "204",
+   "text": "file: the lips' closing at rest (fit_mouth.py 195 to 204, called"
+  },
+  {
+   "line": 544,
+   "number": "453",
+   "text": "at line 453) moves each lip's skin about its edge toward the"
+  },
+  {
+   "line": 550,
+   "number": "119",
+   "text": "Forecasts in all: 119 cells, 40 not held, 2 not judged."
+  },
+  {
+   "line": 560,
+   "number": "218",
+   "text": "- skinPointsMoved 218; largestMoveMm 0.583; movedOverHalfA"
+  },
+  {
+   "line": 560,
+   "number": "0.583",
+   "text": "- skinPointsMoved 218; largestMoveMm 0.583; movedOverHalfA"
+  },
+  {
+   "line": 562,
+   "number": "218",
+   "text": "jawOpenDeltaRowsTouched 218."
+  },
+  {
+   "line": 564,
+   "number": "0.583",
+   "text": "0.583 mm. The report names no point by number: whether the four"
+  },
+  {
+   "line": 565,
+   "number": "218",
+   "text": "are among its 218 is NOT READ; it fits and is not shown."
+  },
+  {
+   "line": 568,
+   "number": "400",
+   "text": "400 to 403 (STATED there by the second mouth's builder, Dec 9)"
+  },
+  {
+   "line": 568,
+   "number": "403",
+   "text": "400 to 403 (STATED there by the second mouth's builder, Dec 9)"
+  },
+  {
+   "line": 646,
+   "number": "137",
+   "text": "Forecasts in all: 137 cells, 44 not held, 2 not judged."
+  },
+  {
+   "line": 706,
+   "number": "142",
+   "text": "Forecasts in all: 142 cells, 44 not held, 2 not judged."
+  },
+  {
+   "line": 714,
+   "number": "416",
+   "text": "| 2 | answered by a record or by file | his record read by key 4:08 PM: rough alone, the w"
+  },
+  {
+   "line": 717,
+   "number": "178",
+   "text": "| 5 | answered by a record or by file | his painted-parts record, 177 of 178 px; No. 3 see"
+  },
+  {
+   "line": 776,
+   "number": "18.7",
+   "text": "| the frame's own pitch | 24.56 | 4,388 | 821 | 18.7 % |"
+  },
+  {
+   "line": 777,
+   "number": "18.3",
+   "text": "| cards | 24.56 | 4,393 | 806 | 18.3 % |"
+  },
+  {
+   "line": 778,
+   "number": "9.0",
+   "text": "| you | -0.78 | 8,915 | 800 | 9.0 % |"
+  },
+  {
+   "line": 779,
+   "number": "32.8",
+   "text": "| down | 30.0 | 3,592 | 1,177 | 32.8 % |"
+  },
+  {
+   "line": 794,
+   "number": "98.0",
+   "text": "speech (98.0 % of them), at every pitch, 800 px even with the head"
+  },
+  {
+   "line": 800,
+   "number": "3,845",
+   "text": "against every draw are 3,845 at the widest speech and 90 at"
+  },
+  {
+   "line": 803,
+   "number": "147",
+   "text": "Forecasts in all: 147 cells, 46 not held, 2 not judged."
+  },
+  {
+   "line": 839,
+   "number": "99.69",
+   "text": "| the lips' box (-45,-110 to 45,-70) | 3,600 | 3,589 (99.69 %) | 11 (0.31 %) | 0 |"
+  },
+  {
+   "line": 839,
+   "number": "0.31",
+   "text": "| the lips' box (-45,-110 to 45,-70) | 3,600 | 3,589 (99.69 %) | 11 (0.31 %) | 0 |"
+  },
+  {
+   "line": 840,
+   "number": "98.44",
+   "text": "| a box above the eyes (-30,25 to 30,55) | 1,800 | 1,772 (98.44 %) | 28 (1.56 %) | 0 |"
+  },
+  {
+   "line": 840,
+   "number": "1.56",
+   "text": "| a box above the eyes (-30,25 to 30,55) | 1,800 | 1,772 (98.44 %) | 28 (1.56 %) | 0 |"
+  },
+  {
+   "line": 842,
+   "number": "99.69",
+   "text": "- M1 held (99.69 %). M2 held (0.31 %). M3 held (98.44 %)."
+  },
+  {
+   "line": 842,
+   "number": "0.31",
+   "text": "- M1 held (99.69 %). M2 held (0.31 %). M3 held (98.44 %)."
+  },
+  {
+   "line": 842,
+   "number": "98.44",
+   "text": "- M1 held (99.69 %). M2 held (0.31 %). M3 held (98.44 %)."
+  },
+  {
+   "line": 866,
+   "number": "155",
+   "text": "Forecasts in all: 155 cells, 48 not held, 2 not judged."
+  },
+  {
+   "line": 874,
+   "number": "40.1",
+   "text": "nose's tip near y -55 to -40 (57.9), 40.1 near y -85, 34.5 near"
+  },
+  {
+   "line": 874,
+   "number": "34.5",
+   "text": "nose's tip near y -55 to -40 (57.9), 40.1 near y -85, 34.5 near"
+  }
+ ]
+}

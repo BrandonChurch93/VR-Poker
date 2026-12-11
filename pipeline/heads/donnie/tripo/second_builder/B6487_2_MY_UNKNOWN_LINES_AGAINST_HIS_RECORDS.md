@@ -887,3 +887,24 @@ Forecast (the (4) paper's read was 71.7 in 100):
 - E1: 60 to 85 in 100 of the numbers read are found in a record.
 - E2: of those found in none, read by eye, none is a count that
   one of those records holds under another value.
+
+## The check of this paper's numbers: the read (4:41 PM MT). E1, E2 held
+
+Tool at 700532846 unchanged; record b6437/b6487_check_of_the_
+unknown_lines_papers_lines_499_to_880_against_its_records.json;
+5 records of mine (b6487_). Mine alone.
+- numbers read 169; found in a record 135 (79.9 in 100); found
+  in none 34. E1 held.
+- the 34 by kind (counted by tool from the record's lines): 7
+  are lines of fit_mouth.py; 5 are tallies of forecasts; 5 are
+  the fit's own report's (218 and 0.583: the join's file, read
+  by a line of my own and named so there); 2 are the table's
+  words of other records (416; 178); 2 are the middle's z of
+  4:37 PM, named a line of my own; 13 are shares or a sum of
+  mine: added again now by a line of my own, each agrees (18.7,
+  18.3, 9.0, 32.8, 98.0 %; 99.69, 0.31, 98.44, 1.56 %; film's
+  858 + 844 + 877 + 1,266 = 3,845 at the widest speech).
+- E2 held: none is a count a record holds under another value.
+The table's 416 and 178 were not sought in their own records in
+this check: NOT READ here.
+Forecasts in all: 159 cells, 49 not held, 2 not judged.
