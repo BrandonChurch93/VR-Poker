@@ -2079,3 +2079,13 @@ the table above said rough's skin rows "3 of 7,238". 7,238 is the
 count with no such point; the rows are 7,241 (3 + 7,238, added by
 tool; the file's trianglesThatOwnTexels). Set right in the table;
 it stood 1 minute and was in no mail.
+
+### Where rough's 3 skin rows with dark points stand. FORECAST, before any run (1:35 PM MT)
+
+By file, rough 0ede6f9a, and by the two traces of its laugh stills
+already made: new reader
+skin_rows_with_dark_points_where_they_stand.py. No draw.
+Forecast, not sure: the 3 rows stand at a mouth's corner (x beyond
+20 mm from the middle, within 10 mm of the lips' line at -90.7 mm,
+the file's frame); they draw 30 px or more of each traced box, and
+over nine in ten of those px read under Lum 40.
