@@ -86,3 +86,23 @@ that on seed 14 alone.
 4. On 6 of 6: his hold's largest step 300 to 450 mm, on the tick "take the keys" begins (seed 14: 385.1 mm).
 5. About 1 min 15 s.
 No bar of his is called MET or NOT MET by me off the probe.
+
+## Read 4, MEASURED, 11:15:52 to 11:17:18 AM MT, 1 min 26 s (forecast about 1 min 15 s)
+
+The probe on seeds 11, 16, 27, 36, 82, 96, e6404835, rough: 6 of 6 red, each first at (a), 18 against 4 (forecast so).
+
+| seed | "take the keys" | moved, ticks | hold over 30 mm from them, ticks | the furthest | at the touch named | riding | hold's largest step |
+|---|---|---|---|---|---|---|---|
+| 11 | 39,824 to 39,852 | 16 | 16 | 263.3 mm | 48.0 mm | 0 of 30 | 356.2 mm |
+| 16 | 133,896 to 133,924 | 16 | 16 | 263.7 mm | 50.2 mm | 0 of 30 | 261.4 mm |
+| 27 | 29,700 to 29,728 | 16 | 16 | 263.6 mm | 50.0 mm | 0 of 30 | 297.1 mm |
+| 36 | 59,004 to 59,032 | 16 | 16 | 263.8 mm | 50.9 mm | 0 of 30 | 249.6 mm |
+| 82 | 60,300 to 60,328 | 16 | 16 | 263.6 mm | 48.9 mm | 0 of 30 | 276.0 mm |
+| 96 | 44,344 to 44,372 | 16 | 16 | 263.3 mm | 48.5 mm | 0 of 30 | 348.5 mm |
+
+On 6 of 6: action 28 ticks, grab mark 11 ticks in, the move's first tick 9 ticks in, touch named 29 ticks in; the
+furthest on the tick 38 after the action began; the largest step on the tick the action begins.
+Forecast 1, 2, 3: held. Forecast 4 (300 to 450 mm): MISS on four of six (261.4, 297.1, 249.6, 276.0 mm).
+With seed 14 (read 1): on 7 of 7 nights of the second form the drawn keys go 16 ticks with his hold over 30 mm
+from them on every one, up to 263.3 to 263.8 mm, and his hold steps 249.6 to 385.1 mm on the tick "take the keys"
+begins after "pull in the pot". His bar for a step is 60 mm (STEPS.stepMostM); numbers only, his row, his part.
