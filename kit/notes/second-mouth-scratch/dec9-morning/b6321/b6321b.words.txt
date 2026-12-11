@@ -1,0 +1,6 @@
+b6321b.words.txt -- words and forecast before the run of b6321b.py. Written 9:55:18 AM MT Dec 11 (clock read). No draw, nothing made.
+WHY: the run of b6321a.py missed its forecast F5 (the sum at the peak held the draw's number within 3 mm for 4 of 13 points, where I wrote at least 9). The sum took the nearest triangle of the piece behind the skin, of either side. The draw shows one side only. ONE thing is added and named: each triangle of the piece on the forward line is told front or back, and the nearest front one behind is printed. Nothing else in the tool changes.
+FORECAST:
+G1. At the hold the nearest triangle of the piece behind the skin point is a back one for at least 10 of 13 points.
+G2. At the peak the nearest FRONT triangle behind (over the mids of the triangles) holds the draw's per px number within 3 mm for at least 9 of 13 points.
+G3. Every line of b6321a.out that is not a line of a pose stands to the letter.
