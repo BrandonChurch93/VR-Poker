@@ -1,0 +1,37 @@
+== (1) rows naming a hold or a laugh: 24 in all; the first 56:
+tests/scene.donnie.mouth-inside.test.ts:356:describe("what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture)", () => {
+tests/scene.donnie.mouth-inside.test.ts:360:    it(`${set}: the reading with no bar of the slits and the dark ends of his upper row (B3002 (1), B3030): at his laugh's peak from the seat as the picture stands, it prints the runs of columns that are pa
+tests/scene.donnie.mouth-inside.test.ts:384:    it(`${set}: the reading with no bar of the slits by the normals against their faces (B3074 (2), withdrawn as a bar by B3108 (ii)): inside his upper row at his laugh's peak from the seat, it prints the r
+tests/scene.donnie.mouth-inside.test.ts:491:describe("Donnie's lower row of teeth stands level from side to side at his laugh's peak, read from his head's file", () => {
+tests/scene.donnie.mouth-neck.test.ts:298:    it(`${set}: the guard (B2312 (2)): no frame of his spoken files and no tick of his laugh drops his chin farther than the widest case counted`, async () => {
+tests/scene.donnie.mouth-neck.test.ts:312:      it(`${set}: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head ${down === null ? "down on his cards as the frame stands it" : "30 degrees down, the steepest the game ho
+tests/scene.donnie.mouth-reach.test.ts:284:describe("Donnie's upper row across his open mouth at the laugh's peak (B2790 (1)): 0.74 to 0.80 of the opening, 0.09 to 0.17 of it dark at each side", () => {
+tests/scene.donnie.mouth-reach.test.ts:287:      it(`${set}, from the ${from}: the columns that hold upper teeth span 0.74 to 0.80 of the opening's, with 0.09 to 0.17 at each side`, async () => {
+tests/scene.donnie.mouth-reach.test.ts:302:describe("Donnie's upper row does not change its width by 3 px or more between neighbouring steps of the laugh's take, from the seat (B2823 (1))", () => {
+tests/scene.donnie.mouth-reach.test.ts:330:describe("No black corner in Donnie's open mouth at the laugh's peak from the seat (B2823 (3)): 0 px at 0,0,0 inside the opening on rough", () => {
+tests/scene.donnie.mouth-rim.test.ts:256:describe("the rim over Donnie's upper teeth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture)", () => {
+tests/scene.donnie.mouth-rim.test.ts:297:describe("the band between Donnie's upper lip and his upper teeth at his laugh's peak, as the readers' sheet holds it (B2941 (4)(a))", () => {
+tests/scene.donnie.mouth-rows.test.ts:262:describe("Donnie's two rows of teeth at his laugh's peak in the close cell (640 x 480 at 13.3 degrees)", () => {
+tests/scene.donnie.mouth-rows.test.ts:351:describe("Donnie's upper row at his laugh's peak stands 0.27 to 0.35 of his opening's height (B2899 (1))", () => {
+tests/scene.donnie.mouth-speech.test.ts:343:    it(`${set}: at his laugh's peak, from the seat's four eyes close and from the seat at 70 degrees, 0 px of a tooth stand behind the hollow's wall; the s56 shape (viseme_aa 1, jawOpen 0.749) is printed be
+tests/scene.donnie.mouth-tongue-width.test.ts:220:describe("No bar set (B2648 (2)): how wide Donnie's tongue is seen at his laugh's peak as a share of his upper row's width, in the close cell (640 x 480 at 13.3 degrees)", () => {
+tests/world.donnie.fardots.test.ts:357:    it(`film, tick ${tick}, the samples as the tier ships them: clause (b) takes ${LINE_TOOK_BAR} px (the pieces of the mouth's piece that are not the largest, hold no teeth colour and lie whole within ${LINE_PX
+tests/world.donnie.laugh-lip-r255.browser.test.ts:23:describe("B4517 (1): Donnie laugh-hold lower lip has 0 px at 255 on both tiers", () => {
+tests/world.donnie.laugh-lip-r255.browser.test.ts:160:    it(`Donnie ${tier} laugh hold has 0 lower-lip px with a channel at 255`, async () => {
+tests/world.donnie.lower-lid.test.ts:28:describe("Donnie lower-lid laugh shade (B3031 (4) / B3164 (1) / m123)", () => {
+tests/world.donnie.mouthpage.test.ts:765:describe(`the page's own counts on Donnie's upper teeth at his laugh's peak, close ${EYE === "front" ? "from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbe
+tests/world.donnie.mouthpage.test.ts:1105:describe("the page's own counts on Donnie's mouth at his laugh's hold, close from the seat's eye (jawOpen 0.6, the upper lip's lift 0.22; 1600 x 900 at 26.3 degrees; B4443)", () => {
+tests/world.donnie.mouthpage.test.ts:1112:    it(`${tier}, the hold: no px under Lum ${HOLD_DARK} of the mouth's piece stands in the box at either corner of his mouth (10 x 6 px from the lip loop's corner point; bar ${HOLD_PIT_BAR}, Donnie's second's
+tests/world.donnie.mouthpage.test.ts:1119:    it(`${tier}, the hold: the line above the tops of his upper teeth holds no px of the mouth's piece (the 4 px right above each tooth's top under Lum ${HOLD_DARK}; bar ${HOLD_LINE_BAR}; the line's px on his
+== (2) by file
+      4 tests/scene.donnie.mouth-inside.test.ts
+      2 tests/scene.donnie.mouth-neck.test.ts
+      4 tests/scene.donnie.mouth-reach.test.ts
+      2 tests/scene.donnie.mouth-rim.test.ts
+      2 tests/scene.donnie.mouth-rows.test.ts
+      1 tests/scene.donnie.mouth-speech.test.ts
+      1 tests/scene.donnie.mouth-tongue-width.test.ts
+      1 tests/world.donnie.fardots.test.ts
+      2 tests/world.donnie.laugh-lip-r255.browser.test.ts
+      1 tests/world.donnie.lower-lid.test.ts
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
