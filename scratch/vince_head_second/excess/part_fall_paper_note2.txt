@@ -1,0 +1,43 @@
+part_fall_paper_note2.txt -- a second note to part_fall_paper.txt, written 9:26:16 PM MT by /root/vince_head_second, after the reads box_dark and box_red
+(prints on scratch). It proposes; it changes nothing; no bar is moved or reworded; nothing is placed, named or laid; nothing of it is said to
+the joiner or the faces' owner. No word is said on how any still reads to the eye.
+
+1. WHAT THE TWO READS ADD (MEASURED on the kept stills of part_fall, by the rules of the light's own rows, not laid against their bars):
+   box_dark: px of the patch x 440..839, y 340..659 of the close rest still under lum 25: asis 28 rough, 0 film; boxz 2,008 rough, 1,753 film.
+   box_red:  px there with R over 40 and R / G over 2.0: asis 60 rough, 36 film; boxz 2,364 rough, 3,750 film; greatest R / G 2.53 to 5.86
+             rough, 2.27 to 7.17 film. In the seat still's mouth box: asis 0 and 0; boxz 94 rough, 116 film.
+   So the same move of the box that makes the tools of lines 11 and 12 print U1, U2, U3 and R1 on the far side of their bars also makes
+   about two thousand px dark and two to four thousand px red by the rules of two rows of the light's own.
+
+2. TWO ROWS PULL ON THE SAME PX (the files' own words are STATED by the files; the px are MEASURED):
+   - The light's row B4816, tests/world.vince.crease-seam.browser.test.ts (287 lines): its head says the grade was mended so that it
+     "grades dark creases on Vince's head" because the lips' seam showed "raw red-orange outlines"; it holds, at rest and at D2.r04 f11, both
+     tiers, on its own still (960 x 540, 20 degrees): mouthRedPx (R over 40, R / G over 2.0, in its mouth band) no more than 20; faceRedPx no
+     more than 500; lipsRG no more than cheekRG + 0.15, where its lips_seam region is |x| under 0.042, y -0.115 to -0.075, z over 0.020 of the
+     head's rest frame; lidMaxRG no more than 2.7. The placed pair's lips' line at rest (y -0.105, z 0.059) lies INSIDE that region.
+   - Line 11 of my table (upper_lip_red_row.py by lips_rest_outline.py's recipe) reads an upper lip in a column only where the redness
+     q = 100 (R - G) / (R + G + B) peaks no less than 2.0 over the skin's q above it; U1 wants that in all but 4 of 28 columns.
+   - The lights file's own comment (lines 29 to 32) says lips and the mouth's inside are masked out of the grade "so they remain at their ungraded
+     base"; the box at z 0.010 does not hold the placed pair's lips (addenda Z and AE), and row B4816 asks that the lips' seam BE graded. The
+     file's comment and its row do not say the same thing about the lips; which of them is the light's intent is UNKNOWN to me (its builder is
+     not at work tonight).
+   So lines 11 and 12 are NOT MET under a light that grades the lips' line on purpose of one of its own rows, and the term that moves them (the
+   box) moves them by undoing that grade (and the fill) there. Whether both rows can hold on one picture is UNKNOWN: line 11's rule asks only 2.0
+   points of q over the skin, B4816's rule forbids R / G over 2.0 and a lips' R / G more than 0.15 over the cheek's; between the two there may be
+   room, and no draw has looked for it.
+
+3. WHAT I WITHDRAW AND WHAT I PROPOSE.
+   - I withdraw P1 of the paper as written (the grade's keep moved whole to the lips): by (1) it would be expected to reach row B4816, and I
+     will not propose a change that sets one row of the game against another without your ruling on which yields.
+   - For your ruling, three ways, each said with what it costs:
+     W1 Nothing changes in the light's file. Lines 11 and 12 then stand NOT MET by name for the placed pair under this light, with their cause
+        said: the light grades and shades the lips' line (hfDownCap gives 0.54 to 0.97 of the light's fall there; the grade is not kept off the
+        lips). Their bars are not moved. Cost: none.
+     W2 A ladder on the STRENGTH of the grade's keep at the lips, Vince alone, the fill untouched: one new number for Vince (the keep's
+        strength s over a box that holds the lips at rest, z 0.059), s = 0.25, 0.5, 0.75, drawn on the export as part_fall was. Bars written
+        first, of two kinds on every rung, both tiers: lines 11 and 12 by the tools of record; and row B4816's four numbers, read from stills
+        drawn at ITS camera and size (20 degrees, 960 x 540, rest; f11 if the draw tool can lay it), with its bars as its file has them. A rung
+        counts only if both kinds hold; if no rung holds both, that is the answer and it is said. Cost: about 5 MB and 4 minutes a rung by
+        tonight's measure (8 draws: 19 MB, 9 min 20 s), a tool for B4816's still written and pushed first.
+     W3 The question goes to the light's builder when he is at work: which of the file's comment and row B4816 is meant for the lips. Cost: time.
+   - downCap: I propose no value (the paper's term 2 stands as written).
