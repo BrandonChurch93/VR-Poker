@@ -5712,3 +5712,32 @@ Nothing named, offered or laid. Nothing mended.
 - H1: on 1708c54c the print is byte for byte the base. Reason: his one file changes four pairs (bottle rocket left, dice right, darts left, quarters left), and the base has no line in any of them.
 
 A forecast that falls is said as fallen, first. Nothing is mended, named, offered or laid; f0aca6de stays scratch; the hands' trial is his.
+
+## 121. As found: the whiskey bottle tipped in 93 of 900 on the joiner's tip and on the hands' trial (byte for byte), and in 100 of 900 on the from-over scratch, where the glass tips in 0 (12:18 PM MT)
+
+**Section 120's read as found.** Run after section 120 was pushed (e9dc85fd; units155 exit 0, 75 passed, 3 expected fail of 78, 180.18 s). `npx tsx /tmp/fg/lv/cfg/bottle900.mts`, unchanged, on each tree checked out with no branch; the tree's status 0 after each; 111 branches before and after; disk 5,784, 5,784 and 5,816 MB before the three runs. The lead's B6405 (1): the three runs stand; the third is used as a read of the base alone and names nothing of the hands' builder's. All five forecasts MET; none fell.
+
+| tree | exit, time | lines | against the base (`cmp`) | glass.You tipped | whiskey bottle tipped | both |
+|---|---|---|---|---|---|---|
+| 1c6baf8b, the base (section 118) | 0, 116 s | 155 | | 58 | 93 | 7 |
+| 0743e0b4, the joiner's tip | 0, 113 s | 155 | byte for byte | 58 | 93 | 7 |
+| f0aca6de, my scratch | 0, 109 s | 111 | differs | 0 | 100 | 0 |
+| 1708c54c, the hands' trial | 0, 123 s | 155 | byte for byte | 58 | 93 | 7 |
+
+Each error file 0 bytes. At the asking neither is tipped in any of the 900 on each tree, and a whiskey bottle is on the list in 900.
+
+- N1 MET (the control): 0743e0b4 byte for byte the base.
+- F1 MET (the control on f0aca6de): at the asking 0 and 0; glass.You tipped on the tick before the hold tick in 0 of 900.
+- F2 MET: on f0aca6de the whiskey bottle is tipped on the tick before the hold tick in 100 of 900: quarters right 56 (first tipped on ticks 19 to 29; its middle 391.1 to 556.1 mm from where it stood), flare right 44 (ticks 19 to 26; 381.9 to 506.4 mm).
+- F3 MET: on f0aca6de none tipped in the other eight pairs.
+- H1 MET: 1708c54c byte for byte the base.
+
+MEASURED by a script over the two prints (base and f0aca6de):
+
+- The 93 of the base are all among the 100 of f0aca6de. The 7 more: flare 13, 46, 80; quarters 47, 57, 78, 79. In 6 of the 7 the base has the glass tipped and the bottle not; quarters 78 has no line on the base.
+- On f0aca6de the table says the bottle is on the table in 100 of the 100 on that tick (the base: in the air 39, on the table 54). The hold tick in those starts is 45 to 66 on f0aca6de against 29 to 50 on the base, so the tick read is later there; the two "where" counts are not the same moment after the push.
+- Of the base's 29 quarters and flare starts with the glass tipped, the bottle is tipped on f0aca6de in 13.
+
+**What it says of the found fault, STATED.** The whiskey bottle tipped in the right hand's take of the quarters and the flare stands on the line as joined (0743e0b4), on the hands' trial as it is today, and on the from-over scratch, where the glass no longer tips and the bottle tips in 7 starts more. From over does not mend the bottle. That agrees with section 97 (the hand's push names the bottle in 180 of 180 on f0aca6de) and with the small row red on both trees.
+
+Nothing named, offered or laid. Nothing mended. f0aca6de stays scratch.
