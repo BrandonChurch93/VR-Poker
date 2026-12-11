@@ -1,0 +1,72 @@
+skin_rows_curve.print -- the read of skin_rows_curve_words.txt by skin_rows_curve_read.py (scratch 1274e648, both pushed before the run). By /root/vince_head_second. Started 12:57:13 AM MT, Dec 11 | root free 1671 MB, /dev/shm 3835 MB, memory 7029 MB | under ulimit -v 3000000, python3 -B, one tier a run, each alone. No draw, no test. No line is cut.
+################ rough
+skin_rows_curve_read.py rough | page_steps_read.py blob f4802b0dc4fb8e692d9440d0b79ee3e942d68319 | skin_rows_read.py blob fb8568d1fbb7e96db0ac6040b36a93be4b0e92af
+== the page's last pass as each tree writes it (page_steps_read.py reads the clone's; the stills were drawn in the export):
+   my clone: config/look.json blob 529b9e848f6f6b52fa51a917d2aa854e7c46bddc: exposure 1.0, toneCurve aces, grade {"gain": [1.13, 0.93, 0.93], "lift": [0, 0, 0], "saturation": 1} | src/core/sampler.ts blob 3d3a1f120414060a20a04531470953a7dae7ef8f: the 15 lines each found once: True
+   my game tree: config/look.json blob 15a5ac9440b2c54cb020ee9eef2e06e6a6486257: exposure 1.0, toneCurve aces, grade {"gain": [1.13, 0.93, 0.93], "lift": [0, 0, 0], "saturation": 1} | src/core/sampler.ts blob d5263df23a06e852c914c9fdb119c8d5cd609475: the 15 lines each found once: True
+   the export: config/look.json blob 15a5ac9440b2c54cb020ee9eef2e06e6a6486257: exposure 1.0, toneCurve aces, grade {"gain": [1.13, 0.93, 0.93], "lift": [0, 0, 0], "saturation": 1} | src/core/sampler.ts blob d5263df23a06e852c914c9fdb119c8d5cd609475: the 15 lines each found once: True
+   the numbers and the 15 lines the same in the three: True
+== skin_rows_read.py carried whole; its own first line and its line of the middles, as it prints them now:
+   | skin_rows_read.py rough | public/assets/men/vince-head.rough.glb blob b8de1b3f95d5de4ba7b3567688b892013957f8fc, 3539896 B | pose /tmp/vh/joinrest/V_asis_rough/restb.rough.json | still /tmp/vh/joinrest/V_asis_rough/vince_rough_seat_rest.png blob 8ab2c52ff131c01e804716c62143497e308385d0 | camera 0,1.25,0.898,-0.859,1.23,0,70, 1280 x 720 | points of the head 7439, triangles 12646 | COLOR_0 as the raster holds it: greatest 1.000 | 1 px is 2.10 of the file's thousandths at the lips | colour picture 1024 x 1024
+   | THE MIDDLE OF THE 11 COLUMNS: still's peak less skin -3.49 | unlit's at the same rows -0.81 (unlit's own greatest -0.81) | left -2.85 | still's skin q 15.15, unlit's skin q 17.26
+== BY COLUMN, skin rows y 351..353 (mean of the px's q) and the still's peak row (the greatest q of y 357..363). q = 100 x (R - G) / (R + G + B), each stage's colour written as sRGB.
+   x | peak row | peak less skin: D_unlit, D_before the curve, D_after the curve, D_still | parts of LEFT: before the curve, in the curve, in the colour step; LEFT | level before the curve (luminance): skin, peak | what the px has of light and grade, G/R and B/R (before the curve over the unlit, both linear): skin, peak
+   637 | 363 | -1.15, -1.42, -1.89, -1.95 | -0.27, -0.47, -0.06; -0.80 | 0.1365, 0.1359 | 1.730 and 1.575, 1.751 and 1.602
+   638 | 363 | -1.90, -1.65, -2.83, -2.93 | +0.24, -1.17, -0.11; -1.04 | 0.1083, 0.1353 | 1.779 and 1.592, 1.739 and 1.556
+   639 | 363 | -1.67, -1.47, -3.30, -3.49 | +0.20, -1.83, -0.19; -1.82 | 0.1017, 0.1586 | 1.756 and 1.576, 1.715 and 1.551
+   640 | 363 | -1.61, -1.56, -4.27, -4.53 | +0.05, -2.70, -0.26; -2.92 | 0.0900, 0.1868 | 1.734 and 1.570, 1.707 and 1.502
+   641 | 357 | -0.97, -1.31, -4.04, -4.29 | -0.33, -2.73, -0.25; -3.32 | 0.0931, 0.1953 | 1.751 and 1.573, 1.755 and 1.560
+   642 | 357 | -0.67, -1.30, -4.07, -4.33 | -0.63, -2.77, -0.26; -3.66 | 0.0920, 0.1953 | 1.725 and 1.534, 1.756 and 1.562
+   643 | 357 | -0.81, -1.26, -3.88, -4.12 | -0.45, -2.62, -0.24; -3.32 | 0.0947, 0.1926 | 1.746 and 1.560, 1.763 and 1.568
+   644 | 357 | -0.79, -1.01, -3.43, -3.65 | -0.23, -2.42, -0.22; -2.87 | 0.0965, 0.1856 | 1.750 and 1.597, 1.749 and 1.555
+   645 | 357 | -0.69, -0.88, -3.09, -3.29 | -0.19, -2.21, -0.20; -2.61 | 0.1005, 0.1830 | 1.763 and 1.604, 1.759 and 1.570
+   646 | 357 | -0.24, -0.90, -2.91, -3.09 | -0.66, -2.01, -0.18; -2.85 | 0.1178, 0.1914 | 1.711 and 1.557, 1.754 and 1.587
+   647 | 363 | -0.30, -0.27, +0.11, +0.11 | +0.03, +0.39, -0.00; +0.41 | 0.1894, 0.1592 | 1.745 and 1.568, 1.742 and 1.584
+   px read 44; taken back whole 44; columns dropped 0 of 11
+== THE MIDDLE OF THE 11 COLUMNS (each number its own middle; the middles need not add up): D_unlit -0.81 | D_before -1.30 | D_after -3.30 | D_still -3.49
+   parts of LEFT: BEFORE THE CURVE -0.23 | IN THE CURVE -2.21 | IN THE COLOUR STEP -0.20 | LEFT -2.85 | the means of the same: -0.20, -1.87, -0.18; -2.25 (the means do add up)
+   the level before the curve: skin rows middle 0.1005, peak row middle 0.1856, peak over skin middle of the ratios 1.821; higher on the peak row in 9 of 11 columns
+   what the px has of light and grade: G/R skin 1.746, peak 1.751 | B/R skin 1.573, peak 1.562 (middles)
+V1 rough (the part before the curve within 0.5 of 0): -0.23: HELD
+V2 rough (the part in the curve the greatest of the three, negative, -1.5 or lower): -2.21; the greatest of the three by size is IN THE CURVE: HELD
+V3 rough (the part in the colour step within 0.7 of 0): -0.20: HELD
+V4 rough (the level before the curve higher on the peak row in 9 or more of the 11 columns): 9 of 11: HELD
+NOT READ: the 28 columns of addenda Z and AI beyond these 11; which lamp or term of the light's file gives the level; anything of the close view. No bar. Line 12 stays as it reads.
+ended; 1.0 s; peak memory 141 MB
+exit 0 | 12:57:14 AM MT
+################ film
+skin_rows_curve_read.py film | page_steps_read.py blob f4802b0dc4fb8e692d9440d0b79ee3e942d68319 | skin_rows_read.py blob fb8568d1fbb7e96db0ac6040b36a93be4b0e92af
+== the page's last pass as each tree writes it (page_steps_read.py reads the clone's; the stills were drawn in the export):
+   my clone: config/look.json blob 529b9e848f6f6b52fa51a917d2aa854e7c46bddc: exposure 1.0, toneCurve aces, grade {"gain": [1.13, 0.93, 0.93], "lift": [0, 0, 0], "saturation": 1} | src/core/sampler.ts blob 3d3a1f120414060a20a04531470953a7dae7ef8f: the 15 lines each found once: True
+   my game tree: config/look.json blob 15a5ac9440b2c54cb020ee9eef2e06e6a6486257: exposure 1.0, toneCurve aces, grade {"gain": [1.13, 0.93, 0.93], "lift": [0, 0, 0], "saturation": 1} | src/core/sampler.ts blob d5263df23a06e852c914c9fdb119c8d5cd609475: the 15 lines each found once: True
+   the export: config/look.json blob 15a5ac9440b2c54cb020ee9eef2e06e6a6486257: exposure 1.0, toneCurve aces, grade {"gain": [1.13, 0.93, 0.93], "lift": [0, 0, 0], "saturation": 1} | src/core/sampler.ts blob d5263df23a06e852c914c9fdb119c8d5cd609475: the 15 lines each found once: True
+   the numbers and the 15 lines the same in the three: True
+== skin_rows_read.py carried whole; its own first line and its line of the middles, as it prints them now:
+   | skin_rows_read.py film | public/assets/men/vince-head.film.glb blob 4bcaaff2541e780a61e9c549424e8c0e0a355568, 9989532 B | pose /tmp/vh/joinrest/V_asis_film/restb.film.json | still /tmp/vh/joinrest/V_asis_film/vince_film_seat_rest.png blob 822d8673a848dfb2d0d3a3b68d3ffcb32076ab13 | camera 0,1.25,0.898,-0.859,1.23,0,70, 1280 x 720 | points of the head 28273, triangles 50600 | COLOR_0 as the raster holds it: greatest 1.000 | 1 px is 2.11 of the file's thousandths at the lips | colour picture 2048 x 2048
+   | THE MIDDLE OF THE 11 COLUMNS: still's peak less skin -3.31 | unlit's at the same rows -0.81 (unlit's own greatest -0.81) | left -2.51 | still's skin q 14.70, unlit's skin q 17.09
+== BY COLUMN, skin rows y 351..353 (mean of the px's q) and the still's peak row (the greatest q of y 357..363). q = 100 x (R - G) / (R + G + B), each stage's colour written as sRGB.
+   x | peak row | peak less skin: D_unlit, D_before the curve, D_after the curve, D_still | parts of LEFT: before the curve, in the curve, in the colour step; LEFT | level before the curve (luminance): skin, peak | what the px has of light and grade, G/R and B/R (before the curve over the unlit, both linear): skin, peak
+   637 | 363 | -1.55, -1.37, -2.20, -2.27 | +0.18, -0.83, -0.07; -0.72 | 0.1332, 0.1527 | 1.756 and 1.581, 1.733 and 1.570
+   638 | 363 | -2.07, -2.13, -4.05, -4.24 | -0.06, -1.92, -0.19; -2.17 | 0.1153, 0.1746 | 1.772 and 1.581, 1.757 and 1.585
+   639 | 357 | -1.66, -1.83, -4.50, -4.75 | -0.17, -2.68, -0.25; -3.09 | 0.1003, 0.1954 | 1.773 and 1.585, 1.757 and 1.590
+   640 | 357 | -1.06, -1.48, -4.31, -4.57 | -0.42, -2.82, -0.27; -3.51 | 0.0917, 0.1954 | 1.745 and 1.582, 1.755 and 1.587
+   641 | 357 | -0.94, -1.35, -4.07, -4.33 | -0.41, -2.72, -0.25; -3.39 | 0.0937, 0.1954 | 1.744 and 1.567, 1.753 and 1.585
+   642 | 357 | -0.81, -1.08, -3.58, -3.81 | -0.27, -2.49, -0.24; -3.00 | 0.0983, 0.1954 | 1.758 and 1.561, 1.754 and 1.587
+   643 | 357 | -0.59, -0.69, -3.08, -3.31 | -0.10, -2.39, -0.23; -2.72 | 0.0970, 0.1909 | 1.754 and 1.567, 1.732 and 1.565
+   644 | 357 | -0.50, -0.65, -2.80, -3.01 | -0.15, -2.15, -0.21; -2.51 | 0.0988, 0.1807 | 1.754 and 1.573, 1.740 and 1.570
+   645 | 357 | -0.48, -0.39, -2.13, -2.30 | +0.10, -1.74, -0.18; -1.82 | 0.1027, 0.1688 | 1.766 and 1.581, 1.730 and 1.581
+   646 | 358 | -0.65, -0.84, -1.89, -2.00 | -0.18, -1.06, -0.10; -1.34 | 0.1360, 0.1744 | 1.742 and 1.575, 1.747 and 1.571
+   647 | 363 | -0.21, -0.33, -0.60, -0.64 | -0.12, -0.27, -0.04; -0.43 | 0.1904, 0.1909 | 1.743 and 1.565, 1.751 and 1.582
+   px read 44; taken back whole 44; columns dropped 0 of 11
+== THE MIDDLE OF THE 11 COLUMNS (each number its own middle; the middles need not add up): D_unlit -0.81 | D_before -1.08 | D_after -3.08 | D_still -3.31
+   parts of LEFT: BEFORE THE CURVE -0.15 | IN THE CURVE -2.15 | IN THE COLOUR STEP -0.21 | LEFT -2.51 | the means of the same: -0.15, -1.92, -0.18; -2.25 (the means do add up)
+   the level before the curve: skin rows middle 0.1003, peak row middle 0.1909, peak over skin middle of the ratios 1.829; higher on the peak row in 11 of 11 columns
+   what the px has of light and grade: G/R skin 1.754, peak 1.751 | B/R skin 1.575, peak 1.582 (middles)
+V1 film (the part before the curve within 0.5 of 0): -0.15: HELD
+V2 film (the part in the curve the greatest of the three, negative, -1.5 or lower): -2.15; the greatest of the three by size is IN THE CURVE: HELD
+V3 film (the part in the colour step within 0.7 of 0): -0.21: HELD
+V4 film (the level before the curve higher on the peak row in 9 or more of the 11 columns): 11 of 11: HELD
+NOT READ: the 28 columns of addenda Z and AI beyond these 11; which lamp or term of the light's file gives the level; anything of the close view. No bar. Line 12 stays as it reads.
+ended; 1.4 s; peak memory 246 MB
+exit 0 | 12:57:15 AM MT
+root free after the runs 1671 MB
