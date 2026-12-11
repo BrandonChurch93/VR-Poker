@@ -240,7 +240,11 @@ const readOf = (tier: Tier) => {
 
 describe("the dark through the twin rows' own line lies as the approved pictures have it (rulings B6038, 3 and 4)", () => {
   for (const tier of ["rough", "film"] as const) {
-    const limit = tier === "film" ? 240_000 : 180_000;
+    // Ruling B6060 (4): the film row's own limit is 360 s, not 240 s. MEASURED on the builder's machine (4 cores, no GPU): one
+    // film still at 2720 by 1530 draws in 2 min 52 s by itself, and this row's one draw with its load and 1,700 ticks took
+    // 200.7 s. The row holds one draw already, so it cannot be split; a row lost to time would read red for no cause in the
+    // picture. Rough stays at 180 s. No standing row's limit is touched by this.
+    const limit = tier === "film" ? 360_000 : 180_000;
     const each = async () => {
       const read = await readOf(tier);
       return (["right", "left"] as const).flatMap((side) => read[side].rows.map((row, i) => ({ name: `${tier}, ${side}, row ${i + 1}`, row })));
