@@ -1054,3 +1054,20 @@ State at 12:29 PM MT, Dec 9:
 - 2:43 AM MT Dec 11: heartbeat, this file alone, while job 1225 runs: lid draw 4 of 6 (frame cards, 1) said exit 0 at 2:35 AM.
 - 3:02 AM MT Dec 11: heartbeat, this file alone, while job 1225 runs: lid draw 5 of 6 said exit 0 at 2:52 AM; draw 6 runs.
 - 3:29 AM MT Dec 11: the by-value read of scratch film a4ed93f6 is closed as a read (NOT_MET.md, last section): copy rows 170 passed, 188 red by value, 4 unread; queue idle; next free job number 1230.
+
+## 3:59 AM MT, Dec 11: a blind sheet of the scratch film's ear is LAID on scratch, NOT sent; it goes nowhere without the lead's word
+
+- Why: the lead asked in B6151 (2) whether a blind sheet of a4ed93f6 has been read (none had been made). Laid so that
+  it is ready if he rules for one; B6030 (3) holds: a4ed93f6 is named to no one.
+- The sheet (tool sheet_rows_by_an_even_lot_a_row_again_and_a_pair_turned.py; the tool's record names commit
+  e5a9392a1, 0 files differing): /dev/shm/g/earsheet/donnie_film_ear_at_rest_and_the_widest_speech_setCamera_26.3_
+  and_13.3_from_the_seat_two_drawers_two_files_by_an_even_lot.png, 972 x 3786 px, 2,281,112 B, sha256 5d3026987280;
+  12 rows (nine pairs: rest and widestSpeech, 26.3 and 13.3, gl and ss, and rest gl 13.3 every px 3 by 3; one null
+  row; one row again; one row with its sides changed); the lot was drawn 2 times for an even share; a copy of F3
+  (/tmp/ap/F3.png, its picture-right ear) at the left of each row, not in the lot.
+- The stills: job 1194's four (/dev/shm/rr3/ws6) and job 1230's twelve (/dev/shm/rr3/ws7); the head files handed to
+  the page as they stand (standing ecafd11e, scratch a4ed93f6), not fitted by the mouth's fit; page tree 3ee7ed375.
+- The rows as given: /dev/shm/g/earsheet/sheet_rows.json; the questions: /dev/shm/g/earsheet/questions.txt.
+- Key /dev/shm/k/ear.sheet.KEY.json (sha256 1fae08a99d59), record /dev/shm/k/ear.sheet.record.json: NOT pushed.
+- STATED, my own look at a half-size copy for the lay-out alone: each row holds the left cut and two cells with the
+  ear in them; no word is drawn. No word here on how either cell looks.
