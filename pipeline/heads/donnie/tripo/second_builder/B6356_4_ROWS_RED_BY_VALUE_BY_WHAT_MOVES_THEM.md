@@ -1817,3 +1817,22 @@ Read 3, in one line (B6456 (4)): it would need his file
 browser draws (time UNKNOWN) and a new reader, since
 lips_on_the_page.py finds the upper lip by the shape jawOpen. No
 reader is made without the lead's word.
+
+### Read 5, rough by the film body's draw: RUN (1:16 PM MT)
+
+MEASURED cost: the rough's drawn dump 43 s, the film's 478 s (one
+browser at a time, both exit 0, the page tree /tmp/w/j2 differs by
+0 files after each); chin_px_by_part.py 22 s. Disk / 2657 MB after.
+Standing pair, rough 0ede6f9a with the film body's dump beside it.
+The tool names each rough px by the film body's draw NEAREST IN
+THE ROOM, not by a draw on that px (rough's body is one draw).
+
+| Frame of line A6.79 | Counted px | Poses with a px | Nearest draw of the film's body |
+|---|---|---|---|
+| 171 | 35 | 6 | donnie_jacket_rib 35 |
+| 119 | 4 | 2 | donnie_jacket_rib 4 |
+
+Forecast held: every counted px is the jacket's rib's; the body's
+skin 0. It judges nothing and no row is read by it.
+Records: b6437/read5_rough_by_the_film_bodys_draw.record.json and
+b6437/read5_rough_by_the_film_bodys_draw_frames.json.

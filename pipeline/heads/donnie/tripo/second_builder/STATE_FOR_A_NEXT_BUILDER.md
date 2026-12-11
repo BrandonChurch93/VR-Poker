@@ -1631,3 +1631,19 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   two draws, wants a new reader); read 5's rough by draw (one
   browser run for the page's dumps); the sixth read (two draws).
 - Next mail by 1:27 PM. Disk / 2657 MB.
+
+## 1:16 PM MT Dec 11: B6456 answered; read 5's rough run
+
+- B6456 (1:05 PM): the 6 laugh's-hold rows go on the lead's list
+  under shapes.test.mjs; read 3 stays not run, no reader made
+  without his word; (5) the 6 rows' px by part and corner.
+- Misses: the px by kind ran at 12:55 PM with no forecast written;
+  B6456 (2) holds 13 weights, it is 12 (mailed 1:02 PM, again now).
+- The 6 rows (FITTED files, nothing MET): film gl right 34, gl left
+  34, ss right 34, ss left 35; rough gl left 21, ss left 21; sum
+  179, all the fitted mouth's piece 5.
+- Read 5's rough by the film body's draw RUN (43 s + 478 s): frame
+  171 35 px, frame 119 4 px, all nearest donnie_jacket_rib.
+  Forecast held. The dumps are removed; records in b6437/.
+- Not run: read 3; the sixth read (--skin-parts). Not built: any
+  trial. Disk / 2657 MB. Queue /dev/shm/q/run.sh empty.

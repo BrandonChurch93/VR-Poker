@@ -1,0 +1,263 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/chin_line_frames_px_of_one_record.py",
+ "record": "/dev/shm/o/r5/read5_rough_by_the_film_bodys_draw.json",
+ "recordSha256": "27e904343310846b647442e54c3d270bb52bdb94d9d202b79da886d537e6d298",
+ "tier": "rough",
+ "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+ "laid": "the head file itself",
+ "filmDump": true,
+ "body": {
+  "file": "/tmp/w/j2/public/assets/men/donnie-body.rough.glb",
+  "sha256": "7244158f065171462b837cba2625546cfe9c9bffc20efd6b90bdc63568b6f62c",
+  "is": "the men's own file as the page asks for it"
+ },
+ "checkout": {
+  "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+  "parents": [
+   "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+  ],
+  "filesThatDifferFromTheCommit": 0
+ },
+ "frames": {
+  "line A6.79 frame 171": {
+   "posesWithAPx": 6,
+   "posesRead": 8,
+   "posesWithoutTheFrame": 8,
+   "counted": 35,
+   "sums": {
+    "byDraw": {
+     "donnie_body": 35
+    },
+    "byTheFilmBodysNearestDraw": {
+     "donnie_jacket_rib": 35
+    }
+   },
+   "poses": [
+    {
+     "pose": "widestSpeech",
+     "fovDeg": 26.3,
+     "counted": 6,
+     "byDraw": {
+      "donnie_body": 6
+     },
+     "byTheFilmBodysNearestDraw": {
+      "donnie_jacket_rib": 6
+     }
+    },
+    {
+     "pose": "widestSpeech",
+     "fovDeg": 70.0,
+     "counted": 1,
+     "byDraw": {
+      "donnie_body": 1
+     },
+     "byTheFilmBodysNearestDraw": {
+      "donnie_jacket_rib": 1
+     }
+    },
+    {
+     "pose": "laughPeak",
+     "fovDeg": 26.3,
+     "counted": null
+    },
+    {
+     "pose": "laughPeak",
+     "fovDeg": 70.0,
+     "counted": null
+    },
+    {
+     "pose": "cards+widestSpeech",
+     "fovDeg": 26.3,
+     "counted": 6,
+     "byDraw": {
+      "donnie_body": 6
+     },
+     "byTheFilmBodysNearestDraw": {
+      "donnie_jacket_rib": 6
+     }
+    },
+    {
+     "pose": "cards+widestSpeech",
+     "fovDeg": 70.0,
+     "counted": 1,
+     "byDraw": {
+      "donnie_body": 1
+     },
+     "byTheFilmBodysNearestDraw": {
+      "donnie_jacket_rib": 1
+     }
+    },
+    {
+     "pose": "cards+laughPeak",
+     "fovDeg": 26.3,
+     "counted": null
+    },
+    {
+     "pose": "cards+laughPeak",
+     "fovDeg": 70.0,
+     "counted": null
+    },
+    {
+     "pose": "you+widestSpeech",
+     "fovDeg": 26.3,
+     "counted": 0
+    },
+    {
+     "pose": "you+widestSpeech",
+     "fovDeg": 70.0,
+     "counted": 0
+    },
+    {
+     "pose": "you+laughPeak",
+     "fovDeg": 26.3,
+     "counted": null
+    },
+    {
+     "pose": "you+laughPeak",
+     "fovDeg": 70.0,
+     "counted": null
+    },
+    {
+     "pose": "down+widestSpeech",
+     "fovDeg": 26.3,
+     "counted": 18,
+     "byDraw": {
+      "donnie_body": 18
+     },
+     "byTheFilmBodysNearestDraw": {
+      "donnie_jacket_rib": 18
+     }
+    },
+    {
+     "pose": "down+widestSpeech",
+     "fovDeg": 70.0,
+     "counted": 3,
+     "byDraw": {
+      "donnie_body": 3
+     },
+     "byTheFilmBodysNearestDraw": {
+      "donnie_jacket_rib": 3
+     }
+    },
+    {
+     "pose": "down+laughPeak",
+     "fovDeg": 26.3,
+     "counted": null
+    },
+    {
+     "pose": "down+laughPeak",
+     "fovDeg": 70.0,
+     "counted": null
+    }
+   ]
+  },
+  "line A6.79 frame 119": {
+   "posesWithAPx": 2,
+   "posesRead": 8,
+   "posesWithoutTheFrame": 8,
+   "counted": 4,
+   "sums": {
+    "byDraw": {
+     "donnie_body": 4
+    },
+    "byTheFilmBodysNearestDraw": {
+     "donnie_jacket_rib": 4
+    }
+   },
+   "poses": [
+    {
+     "pose": "widestSpeech",
+     "fovDeg": 26.3,
+     "counted": 0
+    },
+    {
+     "pose": "widestSpeech",
+     "fovDeg": 70.0,
+     "counted": 0
+    },
+    {
+     "pose": "laughPeak",
+     "fovDeg": 26.3,
+     "counted": null
+    },
+    {
+     "pose": "laughPeak",
+     "fovDeg": 70.0,
+     "counted": null
+    },
+    {
+     "pose": "cards+widestSpeech",
+     "fovDeg": 26.3,
+     "counted": 0
+    },
+    {
+     "pose": "cards+widestSpeech",
+     "fovDeg": 70.0,
+     "counted": 0
+    },
+    {
+     "pose": "cards+laughPeak",
+     "fovDeg": 26.3,
+     "counted": null
+    },
+    {
+     "pose": "cards+laughPeak",
+     "fovDeg": 70.0,
+     "counted": null
+    },
+    {
+     "pose": "you+widestSpeech",
+     "fovDeg": 26.3,
+     "counted": 0
+    },
+    {
+     "pose": "you+widestSpeech",
+     "fovDeg": 70.0,
+     "counted": 0
+    },
+    {
+     "pose": "you+laughPeak",
+     "fovDeg": 26.3,
+     "counted": null
+    },
+    {
+     "pose": "you+laughPeak",
+     "fovDeg": 70.0,
+     "counted": null
+    },
+    {
+     "pose": "down+widestSpeech",
+     "fovDeg": 26.3,
+     "counted": 3,
+     "byDraw": {
+      "donnie_body": 3
+     },
+     "byTheFilmBodysNearestDraw": {
+      "donnie_jacket_rib": 3
+     }
+    },
+    {
+     "pose": "down+widestSpeech",
+     "fovDeg": 70.0,
+     "counted": 1,
+     "byDraw": {
+      "donnie_body": 1
+     },
+     "byTheFilmBodysNearestDraw": {
+      "donnie_jacket_rib": 1
+     }
+    },
+    {
+     "pose": "down+laughPeak",
+     "fovDeg": 26.3,
+     "counted": null
+    },
+    {
+     "pose": "down+laughPeak",
+     "fovDeg": 70.0,
+     "counted": null
+    }
+   ]
+  }
+ }
+}
