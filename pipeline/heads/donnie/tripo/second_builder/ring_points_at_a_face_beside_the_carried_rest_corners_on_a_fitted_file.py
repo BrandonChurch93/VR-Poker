@@ -4,7 +4,7 @@
     python3 -B second_builder/ring_points_at_a_face_beside_the_carried_rest_corners_on_a_fitted_file.py --glb FITTED.glb [--out r.json]
 
 A NEW FILE beside opening_as_a_loop_and_upper_row_by_the_corners_at_a_face_on_a_fitted_file.py (left as it is). It finds the
-opening's ring and its two REST corners by that file's own lines, copied here unchanged (its lines 22 to 74), and then says
+opening's ring and its two REST corners by that file's own lines, copied here unchanged (its lines 21 to 73), and then says
 only this, at that file's two faces:
 - on each side, WHICH point of the ring stands farthest out in x AT THAT FACE, its place (mm), and whether it is the rest
   corner carried there; and how far out of the carried rest corner it stands (mm in x; 0 where it is the same point);
@@ -13,6 +13,7 @@ only this, at that file's two faces:
   at that face; the corner belongs to both and is written `corner`), the file's point, x, y, z (mm), and y less the corner's y.
 A READ OF A FITTED FILE: it calls nothing MET. No still, no trace, no draw. Straight numbers of points in the head's own frame;
 it does NOT say what the page or a seat draws, nor how an opening looks."""
+import argparse, hashlib, json, os, sys
 from collections import defaultdict
 import numpy as np
 from scipy.spatial import cKDTree
@@ -65,7 +66,6 @@ def posed(M, w, rows=None):
     for nm, v in w.items():
         if nm in names: P = P + v * M['S'][names.index(nm)]
     return (P if rows is None else P[rows]) * 1000.0
-def crossings(Q, x):
 out = dict(tool='pipeline/heads/donnie/tripo/second_builder/' + os.path.basename(__file__),
            firstLine='A READ OF A FITTED FILE: it calls nothing MET. Points of the ring in the head\'s own frame; not what a seat draws.',
            head=dict(file=os.path.basename(a.glb), sha256=hashlib.sha256(open(a.glb, 'rb').read()).hexdigest()),

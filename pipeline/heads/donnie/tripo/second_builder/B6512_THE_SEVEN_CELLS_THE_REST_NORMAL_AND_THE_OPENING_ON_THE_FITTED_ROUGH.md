@@ -195,3 +195,24 @@ What the cells say, no more:
   its -x corner, film's 1.9 mm.
 - These are the rough's own shapes; nothing here is a mend, and
   the shapes are shut by B6402 (2).
+
+## Miss 5 read: the ring's points beside the carried corners
+
+A MISS OF MINE FIRST (2:37 PM MT): commit c70950b6c says it holds a
+reader "with forecasts R1 to R4 written before any run". It held
+neither: the reader's file did not parse (I copied the old file's
+lines 22 to 74 where 21 to 73 were meant) and the forecast was not
+in it. Nothing was run on it. This commit sets the file right and
+holds the forecast; history is not rewritten.
+
+FORECAST (STATED, from no run, 2:37 PM MT), written and committed before
+ring_points_at_a_face_beside_the_carried_rest_corners_on_a_fitted_file.py
+is run on the placed rough 6d6ee6fb and on the fitted film 2da45963:
+- R1. Rough, both faces, both sides: the ring's point farthest out
+  at that face IS the carried rest corner.
+- R2. Film: the same.
+- R3. Rough, the test's laugh, +x: the first point of the lower arc
+  from the corner stands 8 mm or more below the corner and under 4
+  mm inward of it in x.
+- R4. Rough, the test's laugh, +x: the first point of the upper arc
+  from the corner stands within 3 mm of the corner's y.
