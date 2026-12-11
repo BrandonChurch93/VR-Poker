@@ -1,0 +1,23 @@
+chain 1 on rough a8b7eb27 film ecafd11e, git says 1 files differ, 15:47:23
+laid lid_teeth_on_the_file
+laid lid_paint_line_on_the_file
+laid lid_looks_on_the_file
+laid disc_against_his_on_the_file
+laid points_that_share_a_place
+laid teeth_rows_side_to_side
+laid eye_opening entries ['rough_sha256_a8b7eb27', 'film_sha256_ecafd11e']
+gap_at_one_rest_place_jaw_open leaves 3087 differ 1 of them sha256 1 only in one 0 others: []
+upper_lip_by_parts files.film leaves 86 differ 0 of them sha256 0 only in one 0 others: []
+upper_lip_by_parts files.rough leaves 86 differ 1 of them sha256 1 only in one 0 others: []
+upper_row_under_the_lip files.film leaves 90 differ 0 of them sha256 0 only in one 0 others: []
+upper_row_under_the_lip files.rough leaves 90 differ 1 of them sha256 1 only in one 0 others: []
+file rows exit 0
+lid_teeth exit 0 15:47:32
+lid_paint exit 0 15:47:42
+lid_looks exit 0 15:47:52
+disc exit 0 15:47:52
+eye_opening exit 0 15:47:54
+split_points exit 0 15:47:56
+teeth_row exit 0 15:47:56
+r1 done 15:47:56
+chain 1 done 15:47:57
