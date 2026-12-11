@@ -746,3 +746,14 @@ Nothing here is mended, named, offered or laid; no mend is opened (the lead's B6
 - FALLEN FORECASTS since mail 451: L5 for the quarters' turn 195 (section 153).
 - A RUN CUT OFF: the command for section 152 was cut off during the units; shell and units run 186 killed, the rest
   run again in sight; the read ran once (section 153).
+
+## Brought up to mail 454 (written 3:26 PM MT, Dec 11, 2026, by the clock)
+
+- ONE TABLE BY THING AND HAND (the lead's B6546 (5); section 154), from prints already made, nothing run: as the game
+  stands and with the bottle on turn 195. Read for the quarters and the flare, both hands; NOT READ for the bottle
+  rocket, the dice and the darts on turn 195 (30 cells).
+- STILL NOT READ: those 30 cells; whether the quarters' turn 195 and the flare's are one place on the felt; why
+  glass.You stands on the quarters' turn 195 (0 against 15); any turn but 0, 180, 195 for the left hand; what tips
+  Donnie's things in the left hand's 8 (STATED, the bottle); the hand's balls against Donnie's two things; anything
+  after 3 s.
+- FALLEN FORECASTS since mail 452: none; nothing was forecast, nothing run.
