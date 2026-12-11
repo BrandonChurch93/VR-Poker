@@ -1364,3 +1364,16 @@ copy's 1.18 within 0.05. RED." They are rows of his own list. By a
 search of the head's test for 0.986 and for 1.18 as a bar: none,
 so they are not among the 169 by that search. The one page's
 "UNKNOWN, not checked" is set to this. No paint is changed.
+
+The sums of "whose, by the notes", added by a tool (12:39 PM MT).
+MEASURED by whose_by_the_notes_sums.py (fb86fe4da, committed
+before its run; record b6356/
+whose_by_the_notes_sums_standing_folder.json): each of the 169
+rows holds the words of one kind and one only; named 44 (the
+faces' owner 2, the second mouth 8, Brandon's file 5, this head
+file 28, the head's shape at the laugh 1); cannot say 16; "its
+mend may not be the head's" 4; "the head's skin" 3; no owner of a
+mend 102 (a cause named 31, red by name on software drawing 3, the
+body's draw 24, the bar's owner or nothing 44). They are the sums
+of the table above, to the row. The CLASSES stay my own reading by
+hand of the notes; the tool reads no note.

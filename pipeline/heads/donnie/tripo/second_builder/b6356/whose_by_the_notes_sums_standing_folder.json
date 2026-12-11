@@ -1,0 +1,100 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/whose_by_the_notes_sums.py",
+ "says": "the classes are the second builder's own reading by hand; the tool only adds",
+ "rows": 169,
+ "sums": {
+  "no owner: the bar's owner or nothing": 44,
+  "named: this head file": 28,
+  "no owner: red by name on software drawing": 3,
+  "no owner: a cause is named": 31,
+  "no owner: the bar is on the body's draw": 24,
+  "named: the faces' owner": 2,
+  "cannot say": 16,
+  "named: Brandon's file (B970)": 5,
+  "named: the head's shape at the laugh, not the paint": 1,
+  "the head's skin": 3,
+  "\"its mend may not be the head's\"": 4,
+  "named: the second mouth": 8
+ },
+ "namedInAll": 44,
+ "noOwnerInAll": 102,
+ "kindsByClass": {
+  "no owner: the bar's owner or nothing": {
+   "eyes' discs: F3's hue": 2,
+   "upper lids at the look down": 2,
+   "fold under the lower lip does not turn over": 3,
+   "round black middle on the page": 1,
+   "lids at his laugh's peak from the seat": 8,
+   "eyes at rest: the dark part of each eye": 4,
+   "lids from the seat at 26.3 degrees upright": 1,
+   "skin beside the hair's front edge before the ear: the wedge": 3,
+   "laugh on the page: no band under Lum 40": 1,
+   "laugh on the page: no dark line under Lum 40": 2,
+   "eyes at the copy's size: the dark middle": 3,
+   "eyes at the copy's size: each eye's dark part": 2,
+   "eyes at the laugh: the dark's share": 4,
+   "eyes at the laugh, 13.3 from the seat": 2,
+   "by reader ty8": 4,
+   "upper lip's point under the mustache": 2
+  },
+  "named: this head file": {
+   "skin under the lower lip does not turn over": 4,
+   "left mouth corner at the widest speech": 1,
+   "eyes' forwards, on the file": 4,
+   "mouth pocket does not come out": 1,
+   "upper lip in the spoken frame": 2,
+   "upper lip keeps its height": 2,
+   "mouth corners on the page: no row of the head file": 4,
+   "open mouth on the page: no black piece": 1,
+   "laugh on the page: no lit px": 1,
+   "laugh on the page: no pale px of the head file": 1,
+   "laugh on the page: none of the head file's own": 2,
+   "lips' skin beside the mouth corners": 5
+  },
+  "no owner: red by name on software drawing": {
+   "lids from the seat at 26.3 degrees upright": 2,
+   "lids on the page: no counted px": 1
+  },
+  "no owner: a cause is named": {
+   "lower lids' edge on the file": 22,
+   "skin is shaded by the moved surface's normal": 4,
+   "open mouth on the page: no skin is drawn inside": 4,
+   "mouth corners at the page's closed smile": 1
+  },
+  "no owner: the bar is on the body's draw": {
+   "chin on the page: the body is drawn before no px": 14,
+   "chin at a spoken frame: at line A6.79's frame 171": 8,
+   "chin at the spoken frame with the jaw open widest": 2
+  },
+  "named: the faces' owner": {
+   "eyes: held on the player": 2
+  },
+  "cannot say": {
+   "upper lip is lit at the mouth's middle": 3,
+   "upper lip is lit beside the mouth's middle": 3,
+   "lower lip is redder": 4,
+   "lower lip's top rim": 2,
+   "pale rim on the skin at the hair's front edge before the ear, by the light alone": 1,
+   "pale rim at the hair's front edge, bar by bar": 3
+  },
+  "named: Brandon's file (B970)": {
+   "mustache's colour": 4,
+   "mustache's ends and thickness": 1
+  },
+  "named: the head's shape at the laugh, not the paint": {
+   "shade under the temple end": 1
+  },
+  "the head's skin": {
+   "rough head on the join at the laugh's peak": 2,
+   "picture-right mouth corner at the carried hold": 1
+  },
+  "\"its mend may not be the head's\"": {
+   "by reader ty8": 4
+  },
+  "named: the second mouth": {
+   "lower lip's left corner at the hold": 2,
+   "mouth corners at the laugh's hold show no dark px": 6
+  }
+ },
+ "kindsListed": 50
+}

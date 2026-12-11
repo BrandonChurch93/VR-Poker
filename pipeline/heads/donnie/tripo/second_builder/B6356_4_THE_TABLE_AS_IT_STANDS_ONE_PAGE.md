@@ -241,3 +241,16 @@ moves the count by 2 to 4 rows and leaves each cell under the bar
 (6 of 149 is 0.040, my sum). What it says of the standing pair:
 UNKNOWN, not read on it. The six rows stay under "cannot say"; no
 row is moved by this.
+
+The sums of "whose, by the notes", added by a tool (12:39 PM MT).
+MEASURED by whose_by_the_notes_sums.py (fb86fe4da, committed
+before its run; record b6356/
+whose_by_the_notes_sums_standing_folder.json): each of the 169
+rows holds the words of one kind and one only; named 44 (the
+faces' owner 2, the second mouth 8, Brandon's file 5, this head
+file 28, the head's shape at the laugh 1); cannot say 16; "its
+mend may not be the head's" 4; "the head's skin" 3; no owner of a
+mend 102 (a cause named 31, red by name on software drawing 3, the
+body's draw 24, the bar's owner or nothing 44). They are the sums
+of the table above, to the row. The CLASSES stay my own reading by
+hand of the notes; the tool reads no note.
