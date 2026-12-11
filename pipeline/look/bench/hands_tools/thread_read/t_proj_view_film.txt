@@ -1,0 +1,6 @@
+film left_denim_cuff: the ring at v 0.1920: 57 corners, widths 90.0 and 70.3 mm, off its plane by 3.35 mm at most | the eye is 529 mm away | the eye's way meets the ring's plane at 23.6 degrees (0 is edge on) | the hand lies beyond the ring as seen (2 mm along the eye's way)
+   in the still: the ring is 204 px wide (2.27 px per mm of its wider width); its corners facing the eye: 30 of 57, a line 203 px end to end that rises 48.8 px at the most (0.240 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 23.6 degrees a ring 70.3 mm deep rises 31.8 px by that angle alone
+film right_denim_cuff: the ring at v 0.1920: 57 corners, widths 90.0 and 65.6 mm, off its plane by 1.63 mm at most | the eye is 530 mm away | the eye's way meets the ring's plane at 23.9 degrees (0 is edge on) | the hand lies beyond the ring as seen (2 mm along the eye's way)
+   in the still: the ring is 202 px wide (2.24 px per mm of its wider width); its corners facing the eye: 33 of 57, a line 195 px end to end that rises 46.5 px at the most (0.238 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 23.9 degrees a ring 65.6 mm deep rises 29.8 px by that angle alone

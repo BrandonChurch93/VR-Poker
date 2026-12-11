@@ -367,3 +367,19 @@ measured again for this page.
   0.002). On each cuff's outer stretch the pattern changes its shape with the wave in or out (likeness 0.35 to
   0.69, and 0.45 to 0.57); its cause is UNKNOWN (by thought, the view). With the wave out the last 3 px still reads
   under 0.936 on 11 of 12 stretches. No build; no bar is moved.
+
+## Added 19:13 MT (no row above is taken away)
+
+- The row "ours' twin rows run askew of the hem's seen edge": the outer stretch read by the page's own geometry
+  at frame 400 on both tiers (ROWS_SKEW_READ.md, its third part; the cuffs' corners placed in the still by the
+  page's bones and camera; stills 0 px against the standing ones; the hem's ring on the recorded line within 5.1 px;
+  the rows on the still's thread within 0.015 W for the first row). Where the cuff faces the eye by 0.60 or more the
+  first row lies 0.063 to 0.103 W from the hem's ring and the rows 0.057 to 0.079 W apart; at the ends of the seen
+  line (facing under 0.60) the first row lies 0.040 to 0.078 W in and the rows close to 0.017 to 0.075 W or the
+  second is not met. The row stays red by name, with no bar.
+- A new row, red by name, with no bar: the hem's seen line. The copies' four recorded lines rise 0.008 to 0.034 of
+  their length off the straight way and turn 4 to 35 degrees end to end; ours' at frame 400 rise 0.147 and 0.183
+  and turn 55 and 72 degrees. By the page's geometry ours' hem ring (90 mm wide, 65 to 70 mm deep) is seen 23.6 to
+  24.2 degrees off edge on, the eye 529 to 531 mm from it. Whether the copies' cuffs are as round and seen nearer
+  edge on, or flatter: UNKNOWN. It touches the camera's place (closed), the reach (red) and the rest (not moved);
+  nothing is built.

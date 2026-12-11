@@ -1,0 +1,6 @@
+H3 third cuff (cards)        W 319 | 18 points, end to end 272 px = 0.85 W | rises  2.1 px = 0.008 of its length | turns  8 degrees end to end
+H3 second cuff (ring)        W 316 | 18 points, end to end 272 px = 0.86 W | rises  6.2 px = 0.023 of its length | turns  5 degrees end to end
+H4 third cuff (lighter)      W 313 | 19 points, end to end 291 px = 0.93 W | rises 10.0 px = 0.034 of its length | turns 35 degrees end to end
+H5 right cuff                W 290 |  5 points, end to end 209 px = 0.72 W | rises  3.2 px = 0.015 of its length | turns  4 degrees end to end
+ours left at frame 400       W 225 |  8 points, end to end 196 px = 0.87 W | rises 35.9 px = 0.183 of its length | turns 72 degrees end to end
+ours right at frame 400      W 225 |  8 points, end to end 194 px = 0.86 W | rises 28.6 px = 0.147 of its length | turns 55 degrees end to end

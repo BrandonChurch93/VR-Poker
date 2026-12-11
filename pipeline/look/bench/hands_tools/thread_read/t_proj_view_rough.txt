@@ -1,0 +1,6 @@
+rough left_hand: the ring at v 0.1920: 29 corners, widths 89.6 and 70.3 mm, off its plane by 2.85 mm at most | the eye is 530 mm away | the eye's way meets the ring's plane at 24.2 degrees (0 is edge on) | the hand lies beyond the ring as seen (2 mm along the eye's way)
+   in the still: the ring is 204 px wide (2.28 px per mm of its wider width); its corners facing the eye: 15 of 29, a line 206 px end to end that rises 46.4 px at the most (0.225 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 24.2 degrees a ring 70.3 mm deep rises 32.8 px by that angle alone
+rough right_hand: the ring at v 0.1920: 29 corners, widths 89.5 and 65.0 mm, off its plane by 1.51 mm at most | the eye is 531 mm away | the eye's way meets the ring's plane at 23.9 degrees (0 is edge on) | the hand lies beyond the ring as seen (2 mm along the eye's way)
+   in the still: the ring is 202 px wide (2.25 px per mm of its wider width); its corners facing the eye: 15 of 29, a line 205 px end to end that rises 38.6 px at the most (0.189 of its length)
+   had the ring been seen edge on, its line would rise 0 px; seen at 23.9 degrees a ring 65.0 mm deep rises 29.7 px by that angle alone

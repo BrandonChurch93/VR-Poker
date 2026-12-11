@@ -133,3 +133,80 @@ three points, W 225.
   hem's red rows; (H1n) and (H3n) stand NOT MET on ad2d9f1e.
 - Not done: no build. Taking the wave out of the seam's rings, or writing it on the cuff's rings too so the rows
   follow, is a change of the hem's form and waits on the lead's word and on bars written first.
+
+## The cuff's outer stretch, added 19:04 MT: the page's own geometry
+
+A read of the page's state on the standing tree (ad2d9f1e, 0 changed before and after), nothing fed, nothing
+changed; named to the lead at 6:57 PM before it was run. Frame 400, rough first, film in 6 below. The frame is posed and drawn, then every
+corner of both cuffs is placed in the room and in the still by the page's own bones and camera (proj.mjs; the camera
+is caught as each cuff is drawn). No bar is called MET on it and no row is moved by it. Tools: proj.mjs, prj.sh,
+proj_read.py, proj_thread.py, proj_tab.py, proj_view.py, hem_rise.py; prints t_prj_rough.txt, t_proj_*.txt,
+t_hem_rise.txt.
+
+Checks (MEASURED):
+- The still drawn with the catching on, and the one after it, against the one before: 0 px, 0 px. The one before
+  against the 6:56 read's "as it stands": 0 px. The corners of a second run against the first: 0.0 px.
+- The hem's ring at the script's v 0.1920 lands on the hem's recorded line (lines400.txt): -1.6 to +3.0 px on the
+  left cuff (median +0.3), -2.8 to +2.6 px on the right (median +0.7). The ring at v 0.1880 lies 3.1 to 9.5 px to the
+  hand's side of that line, the ring at v 0.1960 0.6 to 8.2 px to the sleeve's side.
+- The rows where the geometry lays them against the thread in the still, on lines square to the hem's seen line at
+  each corner of the ring (proj_thread.py): the still's top lies +0.000 to +0.009 W further in than the geometry's
+  first row at 18 corners; for the second row +0.000 to +0.011 W at 16 corners and +0.027 W at one (left cuff, x
+  946). At one corner the still shows no top at the first row (left, x 946) and at one none at the second (right,
+  x 1774).
+
+What it reads (MEASURED, rough, W 225 px):
+
+1. Along each cuff the first row's way from the hem's ring, square to the hem's seen line, where the cuff faces
+   the eye by 0.60 or more: 0.087 to 0.103 W (left, 5 corners) and 0.065 to 0.097 W (right, 7 corners); the gap
+   between the two rows 0.065 to 0.079 and 0.065 to 0.073 W. On the right cuff it runs 0.088, 0.097, 0.094, 0.076,
+   0.065, 0.077, 0.083 from x 1624 to x 1754: the model's wave, as the first part of this file reads it by file.
+2. Where the cuff faces the eye by less than 0.60 (the ends of each cuff's seen line; 6 corners left, 3 right):
+   the first row lies 0.040 to 0.075 W from the ring. Where both rows are met (6 corners) the gap between them is
+   0.035 to 0.073 W, under 0.065 at 3 of them. At the 3 corners nearest the ends (facing 0.31 to 0.36) the first
+   row lies 0.040 to 0.047 W in and the line square to the hem leaves the cuff before the second row. The rows
+   close on the hem's seen line as the cuff turns to its side.
+3. The way from the hem to a row is not squeezed by the view: 2.29 to 2.41 px for each mm of the model along it,
+   at every corner (2.25 to 2.28 px per mm across the cuff).
+4. How the seat sees the hem's ring (proj_view.py): the eye is 530 mm from the ring's middle; the eye's way meets
+   the ring's plane at 24.2 degrees (left) and 23.9 degrees (right), where 0 is edge on. The ring is 89.6 by 70.3
+   mm (left) and 89.5 by 65.0 mm (right) as posed and 204 and 202 px wide in the still. Its 15 corners that face
+   the eye make a line of 206 and 205 px end to end that rises 46.4 and 38.6 px off the straight way (0.225 and
+   0.189 of its length); a flat ring that deep, seen at that angle, rises 32.8 and 29.7 px by the angle alone.
+5. The hem's recorded lines, ours beside the copies' (hem_rise.py; no picture opened):
+
+   | line | end to end | rises off the straight way | turns end to end |
+   |---|---|---|---|
+   | H3 third cuff | 272 px, 0.85 W | 2.1 px, 0.008 of its length | 8 degrees |
+   | H3 second cuff | 272 px, 0.86 W | 6.2 px, 0.023 | 5 degrees |
+   | H4 third cuff | 291 px, 0.93 W | 10.0 px, 0.034 | 35 degrees |
+   | H5 right cuff | 209 px, 0.72 W | 3.2 px, 0.015 | 4 degrees |
+   | ours left, frame 400 | 196 px, 0.87 W | 35.9 px, 0.183 | 72 degrees |
+   | ours right, frame 400 | 194 px, 0.86 W | 28.6 px, 0.147 | 55 degrees |
+
+6. Film, the same read (added 19:13 MT; t_prj_film.txt, t_proj_*film.txt): the stills 0 px against one another and
+   against the 6:56 read's; the ring at v 0.1920 on the recorded line within -3.3 to +5.1 px (left, median +2.5) and
+   -3.3 to +2.9 px (right, median +0.7); the still's top +0.000 to +0.015 W further in than the geometry's first row
+   at 36 corners (no top at one, right cuff, x 1606) and +0.000 to +0.030 W than the second at 36. Facing 0.60 or
+   more: first row 0.084 to 0.102 W (left, 10 corners) and 0.063 to 0.097 W (right, 15), the gap 0.067 to 0.078 and
+   0.057 to 0.076 W. Facing under 0.60: first row 0.047 to 0.078 and 0.040 to 0.073 W, the gap 0.038 to 0.075 and
+   0.017 to 0.054 W, the second row not met at 5 of 17 corners. The eye's way meets the ring's plane at 23.6
+   degrees (left) and 23.9 (right); the ring is 90.0 by 70.3 and 90.0 by 65.6 mm; its facing corners' line rises
+   48.8 and 46.5 px (0.240 and 0.238 of its length), 31.8 and 29.8 px by the angle alone.
+
+What it says:
+- MEASURED: the rows lie in the still where the model's rings put them, along the whole of each cuff's seen line;
+  nothing but the model's wave and the cuff's turn moves them against the hem.
+- MEASURED: the copies' hem lines run near straight across 0.72 to 0.93 of the cuff's width (a rise of 0.008 to
+  0.034 of their length); ours rise 0.147 to 0.183 of their length over 0.86 to 0.87 of the width, and ours' cuff is
+  round (65 to 70 mm deep on 90 wide) and seen 24 degrees off edge on. So ours' line takes in the cuff's turn to
+  its side at both ends, where the rows close on the hem; the copies' lines show no such turn.
+- By a sum, not a read: a ring of ours' section would rise 0.008 to 0.034 of its length if seen 1 to 5 degrees off
+  edge on. Whether the copies' cuffs are that round and seen so, or flatter on the seen side: UNKNOWN (no model of
+  theirs).
+- UNKNOWN: why the stretch tool's tops read 0.122 to 0.153 W in on the outer stretch and not on the inner end of
+  the same line, where the cuff turns as well. Those tops are a read across rows that close on the hem within the
+  stretch; they are not the first row's place.
+- This touches rows that are closed or red and are not mine to move: the camera's place (closed), the reach (red,
+  0.663 m against 0.54), the rest (not moved). Nothing is built and nothing is asked here but that the number be
+  known: ours' hem is seen 24 degrees off edge on at frame 400.

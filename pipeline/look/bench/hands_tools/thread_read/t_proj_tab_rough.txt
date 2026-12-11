@@ -1,0 +1,7 @@
+   rough left_hand x 946 facing 0.52: no top of the still within 0.030 W of the geometry's first row at 0.074 (tops: 0.136 (+56))
+   rough right_hand x 1774 facing 0.54: no top of the still within 0.030 W of the geometry's second row at 0.122 (tops: 0.076 (+16); 0.187 (+22); 0.193 (+22); 0.200 (+21); 0.213 (+)
+rough: the still's top less the geometry's row: first row +0.000 to +0.009 W (18 corners), second row +0.000 to +0.027 W (17 corners)
+   rough left_hand, facing 0.60 or more: 5 corners | first row 0.087 to 0.103 W from the ring at v 0.1920 | the gap between the rows 0.065 to 0.079 W (5 corners; at 0 the second row is not met)
+   rough right_hand, facing 0.60 or more: 7 corners | first row 0.065 to 0.097 W from the ring at v 0.1920 | the gap between the rows 0.065 to 0.073 W (7 corners; at 0 the second row is not met)
+   rough left_hand, facing under 0.60: 6 corners | first row 0.040 to 0.075 W from the ring at v 0.1920 | the gap between the rows 0.035 to 0.073 W (4 corners; at 2 the second row is not met)
+   rough right_hand, facing under 0.60: 3 corners | first row 0.040 to 0.073 W from the ring at v 0.1920 | the gap between the rows 0.049 to 0.058 W (2 corners; at 1 the second row is not met)
