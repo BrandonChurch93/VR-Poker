@@ -1,0 +1,33 @@
+fold2_p1_older_words_X.txt -- Vince's head, FILM: WORDS AND FORECAST for a walk of a SECOND path's history through GitHub's
+API. By /root/vince_head_second, clock read 8:09:34 AM MT, Dec 11, 2026. WRITTEN BEFORE THE WALK AND NOT STARTED: the lead's
+B6265 (3) orders the one film path; this walk waits on the lead's word (asked in Report 333). Nothing built, placed or laid.
+
+WHY. Walk IX and its note 1 (7ba1322e): on public/assets/men/vince-head.film.glb the 22 points stand where they stand today
+since commit 8d789e90, which made nothing and laid "the same bytes as pipeline/heads/vince/tripo/built/". The make that put
+them there is a commit on the path pipeline/heads/vince/tripo/built/vince-head.film.glb, before 8d789e90.
+
+THE WALK, in this order, every file under /dev/shm/fold2_older, nothing under root, no fetch, no deepening of the clone:
+ (1) the list of commits that touch the second path, from 85a2bb58 back, 100 a page, by
+     gh api "repos/BrandonChurch93/VR-Poker/commits?path=pipeline/heads/vince/tripo/built/vince-head.film.glb&sha=<85a2bb58
+     in full>&per_page=100&page=N".
+ (2) from the list, the commits before 8d789e90's date (2026-12-08T20:12:15Z), newest first. For each one needed: the film's
+     blob hash by the listing of pipeline/heads/vince/tripo/built at that commit; then the blob, ONE at a time, capped, read by
+     fold2_p1_older_read.py in its mode "rows" (bb19d1a6, unchanged), the copy removed before the next is brought.
+     By halves, not one by one: the oldest with 28,273 points is sought, and then the newest in which one of the 22 stands at
+     another rest place.
+ (3) the commit found: its own message and the names of the files it changed, by one call (as note 1 read 8d789e90).
+ AT MOST 9 blobs; if it takes more I stop and say where the walk stands. No blob is brought a second time.
+ Before each bring: root free and /dev/shm free printed; root never under 1,640 MB. A blob is about 10 MB of /dev/shm.
+
+WHAT IS NOT IN THIS WALK: no read of any other path; no read of a commit that is not on the second path's list (so what
+ "film 33c425c2" in 8d789e90's message names stays UNKNOWN unless it shows in the list); no sha256 of a blob unless asked.
+
+FORECAST, written before the list is read:
+ (a) the list: 20 to 90 commits (the film path has 62).
+ (b) the 22 points stand at today's rest places in EVERY film of 28,273 points on the second path: I hold it 3 to 1. Then the
+     step is the first make of this mesh (the fit of the head with the mouth of 28,273 points, fit_head.py), and it is named by
+     that commit's message. In that case no later step "moved" them: they were made there.
+ (c) against (b), 1 in 4: an early make of 28,273 points has some of the 22 lower, and a later make of fit_head.py (a change
+     to the carry behind the lips, lipBackUnderM, or to lower_lip_fold) raised them. Then that commit is the step.
+ (d) blobs brought: 3 to 6. Time: under 3 minutes for the whole walk. Root: 0 MB.
+ If the list's first page fails, or a blob does not come with the hash asked: I stop and mail; the step stays UNKNOWN by name.
