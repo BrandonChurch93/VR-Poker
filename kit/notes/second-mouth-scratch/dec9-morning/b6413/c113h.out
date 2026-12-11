@@ -1,0 +1,59 @@
+== (1) files under tests/, src/, pipeline/, config/ at bcbbbe7c that name holds.measured or lips.measured (file: lines)
+pipeline/blender/donnie/actions.py:2
+pipeline/blender/donnie/make_body.sh:3
+pipeline/blender/donnie/sip_aim.record.json:3
+pipeline/blender/vince/actions.py:2
+pipeline/blender/vince/make_body.sh:3
+pipeline/blender/vince/sip_aim.record.json:3
+pipeline/heads/donnie/NOT_TO_LAY.md:2
+pipeline/heads/vince/tripo/scratch/five.txt:1
+pipeline/heads/vince/tripo/scratch/lips_pin_read.ts:1
+pipeline/heads/vince/tripo/trials/rest_lips_close/gate.trial.reds.txt:1
+pipeline/heads/vince/tripo/trials/rest_lips_close/men_holds/README.txt:2
+pipeline/heads/vince/tripo/trials/rest_lips_close/men_holds/lips.measured.json:1
+   ... 21 lines left out of 33 (limit 12)
+== (2) rows (it/test/describe) of the tests that name them
+tests/men.sipaim.test.ts:95:  it(`the right hand of ${POSE} is told by the rim and carries no written place or turn`, () => {
+tests/men.sipaim.test.ts:106:  it(`the build's standing glass is the game's, ${SAME_MM} mm or nearer`, async () => {
+tests/men.sipaim.test.ts:121:    it(`${who}, ${tier}: the rim's lowest point comes within ${LIPS_MM} mm of the lips' point of the holds' file, at a tilt of ${TILT_DEG} degrees or under`, async () => {
+tests/scene.men.holds.test.ts:20:describe("each man's glass.json and the measures stand on his body files as they are", () => {
+tests/scene.men.holds.test.ts:22:    it(`${who}: glass.json is what his two body files give (rows, hand, sha256)`, async () => {
+tests/scene.men.holds.test.ts:37:    it(`${who}: holds.measured.json is what is measured on his files now`, async () => {
+tests/scene.men.holds.test.ts:54:    it(`${who}: lips.measured.json is what is read from his head and body files now`, async () => {
+tests/scene.men.holds.test.ts:76:describe("a triangle against the glass's solid is read directly, not by its corners", () => {
+tests/scene.men.holds.test.ts:85:  it("a triangle whose three corners are outside and whose face crosses the glass reads inside by its deepest point", () => {
+tests/scene.men.holds.test.ts:98:  it("on 400 triangles about the glass it is never above the least of 1,326 points across each, and under it by less than 0.6 mm (what the points' spacing leaves)", () => {
+tests/scene.men.holds.test.ts:134:describe("the rows are read as Sal's are: carried while grab < step < back of a sip that plays", () => {
+tests/scene.men.holds.test.ts:136:    it(`${who}: every row of his glass.json`, () => {
+   ... 6 lines left out of 18 (limit 12)
+== (3) rows anywhere under tests/ whose line names a hold AND (closed OR shut OR lips OR gap)
+tests/scene.donnie.mouth-reach.test.ts:287:      it(`${set}, from the ${from}: the columns that hold upper teeth span 0.74 to 0.80 of the opening's, with 0.09 to 0.17 at each side`, async () => {
+tests/talk.drawopens.test.ts:98:  it("the ten nights together hold the line often", () => {
+tests/ui.system.test.ts:91:  it("shows the press-and-hold item the hands say a fingertip rests on, from the tick they say, and only while the help is open", () => {
+tests/world.donnie.fardots.test.ts:357:    it(`film, tick ${tick}, the samples as the tier ships them: clause (b) takes ${LINE_TOOK_BAR} px (the pieces of the mouth's piece that are not the largest, hold no teeth colour and lie whole within ${LINE_PX} px of the lips' line; ${TOOK.film[tick]} px on ${TOOK_ON.film})`, async () => 
+tests/world.donnie.mouthpage.test.ts:1105:describe("the page's own counts on Donnie's mouth at his laugh's hold, close from the seat's eye (jawOpen 0.6, the upper lip's lift 0.22; 1600 x 900 at 26.3 degrees; B4443)", () => {
+   (all 5 lines printed)
+== (4) my sent mails in /tmp/r69 that name B5228, holds.measured or men:holds (file, its clock, count of such lines)
+part173c.txt Dec 09 17:55 UTC 1
+part174c.txt Dec 09 18:20 UTC 3
+part174d.txt Dec 09 18:23 UTC 6
+part174e.txt Dec 09 18:27 UTC 2
+part174f.txt Dec 09 18:35 UTC 1
+part175b.txt Dec 09 18:47 UTC 1
+part175c.txt Dec 09 18:49 UTC 4
+part175e.txt Dec 09 19:10 UTC 2
+part176g.txt Dec 09 20:27 UTC 1
+mail191.txt Dec 09 23:04 UTC 1
+mail195.txt Dec 09 23:33 UTC 1
+mail232.txt Dec 10 09:39 UTC 1
+   ... 4 lines left out of 16 (limit 12)
+== (5) the lines of those mails that name holds.measured with a commit or 'no commit' (first 400 letters)
+mail195.txt:14:- So: any new head pair turns the row red until lips.measured.json and holds.measured.json are made again. That file is the men's builder's (B4113); I do not run men:holds and commit no made-again file (B5228). With the piece the making-again would change the two sha256 and no number (forecast from the read, the t
+part174d.txt:3:1. Before (bash /tmp/s92/lips.sh, 11:20:24 AM): npx vitest run --project unit tests/scene.men.holds.test.ts: 1 failed | 14 passed (15), the red row "Donnie: lips.measured.json is what is read from his head and body files now". npx tsx src/scenes/men/holds.tool.ts --check: exit 1, "2 file(s) differ": src/scenes/men
+part174d.txt:8:4. With lips.measured.json alone made again and holds.measured.json put back, as your (3) is worded: the holds' rows read 1 failed | 14 passed. The same row is red, now at tests/scene.men.holds.test.ts:60, "Donnie film: the head's sha256: expected '1b847a62...' to be 'c2ba657f...'": the row reads the head's sha256
+part174d.txt:10:So: by the letter of (3), lips alone, the row is red, and I name nothing. Green needs the tool's second line too, in holds.measured.json (the men's builder's file by B4113; you listed it among the joiner's made-again files for Vince). Your word decides whether line 5 is the green that (3) means. The two files mad
+part174e.txt:2:MEASURED: git ls-remote origin refs/heads/agent/whole-game-upper at 11:23:26 AM: ce45fe8e27fffa90695959c2e96e2e76efb367b6 (it was 9752b6f9c at 10:45:17 AM). One call of gh api .../compare/9752b6f9c...ce45fe8e2: 116 commits ahead, 0 behind, 119 files; among them the four head files of Sal and Vince, src/scenes/men/
+part175c.txt:5: wtJ put back, stray 0. The two files are in no commit (copies /tmp/s92/holds.measured.fs1e.tip.json, lips.measured.fs1e.tip.json).
+part176g.txt:3: holds (npx tsx src/scenes/men/holds.tool.ts, then npx vitest run --project unit tests/scene.men.holds.test.ts, then the tool with --check): the tool exit 0; it changes 2 files, 4 lines, the four head sha256 names alone (holds.measured.json and lips.measured.json: rough 6d6ee6fb to 695d329a, film db9ba1f1 to d7dfe
+   (all 7 lines printed)
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
