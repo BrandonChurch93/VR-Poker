@@ -6749,3 +6749,10 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Clock read in its own step. Disk 1,798 MB, floor 1,500, MEASURED. The tip 0743e0b4 by ls-remote of agent/whole-game-upper, MEASURED; 0 vitest.
 - Third reader, STATED by him (1:31:54 PM): turn 26 on the tip: headset 8 of 8; B4478, B4561 green; rough reload green 4.83 s; film reload red by name 62.06 s. Rough reload 32 readings = 26 green, 6 red. No red off the list. Nothing asked.
 - No word from the lead since B6449. T2 6c4b7847 stays scratch. I hold the tip and lay nothing.
+
+### 2:04:50 PM MT Dec 11: B6467 (3) running: the rough reload row alone, turn about on T2 and the tip
+- Clock read in its own step. Root 1,803 MB (one dist on root, the other in /dev/shm), the lead's line for a start 1,600, MEASURED.
+- Forecast pushed first (9a6f54b5). Run begun 1:50:05 PM; 23 runs ended so far by the log (/tmp/b6301/seq18.log). The pairs end about 2:10 PM, then the group once on T2.
+- Pairs 1 to 9, prints in s, T2 | tip, MEASURED: 4.80 | 5.42, 5.12 | 5.47, 5.67 | 5.18, 5.27 | 5.55, 5.57 | 5.39, 5.20 | 5.21, 5.39 | 5.79, 5.59 | 5.29, 4.98 | 5.37.
+- Third reader, STATED by him (2:01:46 PM): turns 27, 28 on the tip: headset 8 of 8; B4478, B4561 green; rough reload green 4.19, 4.70 s; film reload red by name 62.50, 63.10 s. Rough reload 34 whole-file readings = 28 green, 6 red. No red off the list. Nothing asked.
+- T2 stays scratch. I hold the tip and lay nothing.
