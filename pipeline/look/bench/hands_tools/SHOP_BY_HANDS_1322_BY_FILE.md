@@ -50,7 +50,7 @@ The clippers (1049) and the camera (three files) are fist kinds: taken from over
 - If way 1, 2 or 3 of SLEEVE_ROW_BY_FILE.md were ever built (none is offered), this row would tell a change only
   if the right hand no longer held the bottle rocket when led, or the event came twice or not at all.
 
-## The camera's three files (BY FILE; added 12:24 MT; not run on the trial)
+## The camera's three files (BY FILE; added 12:23 MT; not run on the trial)
 The camera is a fist kind, first place (210, 130) 0, taken from over today; BY FILE the trial's branch is not
 entered for it, so these rows are forecast unmoved on the trial. Not measured: none was run there.
 - tests/hands.camera-tips.test.ts (take at 320; SIDE right; night.later, seeds 1987, 2, 5, 9; buys on tick 30):
