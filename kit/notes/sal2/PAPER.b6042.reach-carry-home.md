@@ -1504,6 +1504,82 @@ mix in man.ts): not yet read for this page. Whether row (h) reads the same on fi
 join reads on night 11. NEXT ON THIS PAPER, by files alone and then one scratch read with its forecast pushed first: where the
 elbow's side is chosen at ages 72 to 84 and 0 to 4, and what a kept side would read there.
 
+## 30. Row (h), the elbow's step: THE ELBOW'S SIDE READ (B6194 (4); written 6:04 AM MT Dec 11)
+
+Forecast pushed first (c7caf99d, kit/notes/sal2/WORDS.b6194-4-elbow-side-read.md), then the run. MEASURED by
+`PL_SEED=<n> PL_TIER=<tier> npx vitest run tests/zz.b6194.e.test.ts --project unit` on the join as it stands (6a6963ec + keysend.ts of
+7ed25e2f) with three printing hooks in man.ts, working tree alone, put back: one control (rough night 7, 5:58 AM) and 5 runs
+(rough nights 3, 7, 11, 12; film night 7; 5:59 to 6:00 AM), all exit 0, one process at a time; disk 1,629 MB before each, low 1,615.
+The control's print and the run's print of night 7 are the same file by cmp. No pose changed: the drawn elbow against the kept
+prints of Dec 10 differs by 0.0 mm on every coordinate of every whole step, 5 of 5 runs. Prints: kit/notes/sal2/prints/b6194/e/.
+
+### 30.1 Forecast misses, first
+1. PAPER 1 (the turn set between the clip's and the drawn by the plan's weight), ages 0 to 4, nights 3 and 12: I said under 60
+   (25 to 55). Read: 71.0 and 83.5. OVER.
+2. PAPER 2 (the clip's turn whole), ages 0 to 4, nights 3 and 12: I said "as PAPER 1 to 15 mm". Read: 34.3 and 22.8 against 71.0
+   and 83.5: 36.7 and 60.7 apart.
+3. PAPER 1, ages 68 to 84, night 12: I reckoned "about 110 and 70". Read: 72.8, 126.3, 86.5 (night 7 "about 70": read 79.0).
+4. (e0) I wrote 218.6 and 216.5 for nights 7 and 12; read 218.5 and 216.4 (my figures came from places kept to 0.1 mm).
+Held: the check; the largest step in one tick is the largest whole step on 5 of 5 (the elbow moves on whole steps alone); the
+rig's turn within 8 deg of the drawn (largest 5, at age 56, 5 of 5); the clip's turn within 12 deg (nights 3, 12: -12 to -3,
+-13 to -5; nights 7, 11 from age 36: -12 to -3, -20 to -11); the clip's elbow at ages 68 to 84, 0.4 to 22.2 mm over the felt;
+PAPER 1 still over 60 at the end on each night; PAPER 2 under 60 at the end on every step (8.9 to 22.6); nights 7 and 11 over at
+the start by both; no low under 1,600. What I called UNKNOWN: the clip's elbow at ages 68 to 84 stands 743.4 to 782.2 mm from
+the table's middle, OUTSIDE its edge (600.0); PAPER 2 is under the felt inside the edge on 4, 8, 5, 7 whole steps.
+
+### 30.2 What stands, MEASURED
+| | night 3 | night 7 | night 11 | night 12 | film night 7 |
+|---|---|---|---|---|---|
+| the clip's turn, age 0 / age 84, deg | -12 / -12 | -76 / -12 | -85 / -12 | -13 / -13 | -76 / -12 |
+| the drawn turn, ages 64, 68, 72, 76, 80, 84 | 23, 13, -2, -21, -40, -12 | 23, 13, -2, -20, -38, -12 | 23, 13, -2, -22, -42, -12 | 23, 14, -4, -34, -67, -13 | as rough |
+| DRAWN: steps over 60, ages 68 to 84 | 85.3, 80.4, 113.5 | 82.0, 76.4, 104.9 | 89.5, 84.4, 121.8 | 72.8, 134.5, 134.4, 216.4 | as rough |
+| DRAWN: over 60, all (ages 0 to 4; 4 to 68; 68 to 84) | 13 (1; 9; 3) | 10 (1; 6; 3) | 9 (1; 5; 3) | 14 (1; 9; 4) | 10 |
+| DRAWN: the elbow over the felt at age 80, then 84 | 52.0, 2.5 | 46.2, 3.5 | 59.0, 3.5 | 158.7, 19.1 | as rough |
+| PAPER 1: over 60, all; ages 68 to 84; under the felt inside the edge | 11; 81.9; 0 | 8; 79.0; 1 | 7; 85.7; 0 | 13; 72.8, 126.3, 86.5; 0 | 8; 79.0; 1 |
+| PAPER 2: over 60, all; ages 68 to 84; under the felt inside the edge; lowest | 8; none; 4; -62.5 | 5; none; 8; -72.8 | 8; none; 5; -60.9 | 5; none; 7; -65.7 | 5; none; 8; -72.8 |
+So, MEASURED, not reckoned any more: (1) the rig sets the elbow's side at every weight over 0 (keysHandOver follows it to 5 deg);
+(2) from age 64 the rig's turn runs from +23 past the clip's -12 to -38 (-67 on night 12) while the plan's weight falls, and the
+last whole step snaps back to the clip's: 104.9 to 216.4 mm in one step with the shoulder nearly still; (3) the clip's turn whole
+through the part (PAPER 2) is NO road: it puts the elbow 60.9 to 72.8 mm under the felt inside the table at age 44; the rig's turn
+in the reach's middle is what keeps the elbow over the table; (4) the plan's own weight (PAPER 1) is NO road: 1 to 3 steps over
+at the end on every night. The ask of the forecast (a paper elbow with every step of ages 0 to 4 and 68 to 84 under 60 on all
+four nights and never under the felt inside the edge) is NOT SHOWN by PAPER 1 or PAPER 2, as forecast.
+The START (ages 0 to 4): nights 7 and 11 over by every paper elbow (90.0 to 142.3): the clip itself is mid-mix there (its turn
+-76 and -85) and the shoulder's own step is 97.4 and 123.2; nights 3 and 12 under 60 by PAPER 2 alone (34.3, 22.8), which then
+is over on the next two steps (108.9, 129.4; 65.5, 112.5): the arm's own stretch. No paper elbow closes the start.
+
+### 30.3 Two more elbows ON PAPER, for the END alone (RECKONED from the kept prints by python, no run; the drawn shoulder, wrist and bend kept)
+| paper elbow | rule | largest step in its ages, nights 3, 7, 11, 12 | under the felt inside 600 mm | the elbow's lowest over the felt, and where |
+|---|---|---|---|---|
+| PAPER 3 | the turn led by a line from the DRAWN turn at age 68 to the clip's at 84 (keeps one number from age 68) | 35.7, 35.3, 36.7, 46.1 | 0, 0, 0, 0 | -4.4 (night 7, age 68, as drawn), 748.8 from the middle |
+| PAPER 4, from 52 | at each whole step, turn = the clip's + (the rig's - the clip's) x k, k a line from 1 at age 52 to 0 at age 84; keeps nothing | 36.7, 36.1, 38.2, 54.7 | 0, 0, 0, 0 | -18.1 (night 7, age 60), 732.9 or more from the middle |
+| PAPER 4, from 56 | the same, from age 56 | 39.8, 39.7, 41.5, 59.3 | 0, 0, 0, 0 | -15.7 |
+| PAPER 4, from 60 / 64 / 68 | the same | night 12: 65.4 / 74.1 / 87.0 OVER | 0 | |
+The forearm's line where it crosses 600 mm from the middle stands 91.9 mm or more over the rail's top by PAPER 3 (the drawn: 91.9;
+the rest pose itself: 143.9 to 174.1). PAPER 4's clip turn is known to whole degrees alone (about 2 mm of elbow). On paper these
+close the END's 13 steps over 60 (3, 3, 3, 4) and no other: the 4 of the start, the 1 flip of night 11 and the 28 of the middle
+stay. Row (h) as a whole would stand at 33 over 60 (10, 7, 6, 10), NOT MET. UNKNOWN until built: what the hand's level and the
+hold's place do when the arm is turned about the shoulder-to-wrist line (the wrist's place is kept; the hand is levelled after
+in keysHandOver); the arm's skin against the rail; any night but these four; film beyond night 7.
+
+### 30.4 BARS IN WORDS for a trial of the END alone (pushed before any build; a trial on a branch of its own, offered to no one)
+The rule: keys.ts and the keys' part of man.ts alone (both mine). man.ts reads the clip's elbow and wrist before the rig (two
+places, no pose changed) and hands the clip's turn to keysHandOver; after the rig's side is taken and before the hand is
+levelled, for an age over 52 the arm's two bones are turned together about the line from shoulder to wrist so the elbow's turn
+is the clip's + (the rig's - the clip's) x (1 - (age - 52) / 32). Nothing is kept from one drawing to the next. serve.ts, the
+rig, the body's files, the table's files, game.ts, respond.ts, the puppet's folder: not a line.
+| bar | words | as it stands | forecast with the rule |
+|---|---|---|---|
+| E1 | every whole step of the elbow from age 52 to 84 is 60.0 mm or less, nights 3, 7, 11, 12, rough and film | 3, 3, 3, 4 over; largest 113.5, 104.9, 121.8, 216.4 | 0 over; largest 36.7, 36.1, 38.2, 54.7, each to 4 mm |
+| E2 | every drawn place of hold, wrist, elbow and shoulder at ages 0 to 52 is as kept, to 0.1 mm | | 0.0 |
+| E3 | the hold's and the wrist's places at ages 56 to 92 within 0.5 mm of as kept; the shoulder's to 0.1 | | hold: UNKNOWN, I say within 0.5; if it is not, the trial is NOT MET |
+| E4 | the elbow on no whole step under the felt inside 600 mm; no drawn point of the arm's skin lower than it stands today over the rail inside 600 mm | 0; 91.9 by the line | 0; UNKNOWN for skin, I say no lower |
+| E5 | the knuckles' line at ages 56 to 84 within 1.0 deg of as it stands | 18.9 to 19.1 at the touch | UNKNOWN, I say within 1.0 |
+| E6 | every test of tests/scene.sal.* and tests/world.sal.* green as today, each file's count written; npx tsc --noEmit exit 0; no limit lengthened; no row of body-wholestep or bodymask changed | | green |
+| E7 | row (h) whole: steps over 60 on the four nights | 46 | 33; the row stays NOT MET by name |
+A row first, seen failing (E1 as a test of ages 52 to 84), then the mend. If any of E1 to E6 is missed the trial closes NOT MET by
+name and is not mended in place.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
