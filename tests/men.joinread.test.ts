@@ -49,6 +49,15 @@
 // changed; one row more asks that over the three nights together his body makes the join's read on at least one
 // tick, and fails by name when it is made on none (the rows then read no join and show nothing). The nights are
 // read once each and the fourth row reads their counts.
+//
+// FOUR NIGHTS MORE, EACH HOLDING THE JOIN'S READ BY ITSELF (the lead's B6016 (7), Dec 10, 2026; scratch). Counted
+// first with no row written (a scratch copy of this file with the seeds changed, removed after; MEASURED on
+// f4ddf42f, 8:39 to 8:49 PM MT): his body makes the join's read on 112 ticks of seed 1 (101,286 ticks), 376 of seed
+// 5 (97,596), 124 of seed 7 (73,166) and 420 of seed 1988 (93,660); the fault's bars read 0 on all four. A seed
+// whose count is 0 gets no row. The rows (`SEEDS_MORE`, a loop of its own after the four that stand, none of which
+// is touched) ask what the three seed rows ask and ONE LINE MORE: the join's read is made on more than 0 ticks of
+// that night, so a night that moves to 0 fails by name and does not stand as a pass that reads no join.
+// NOT SEEN RED: the four have not been read with the hold out of his man.ts; UNKNOWN whether they would fail there.
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
@@ -156,6 +165,8 @@ const readOnce = (seed: number): ReturnType<typeof read> => {
   return got;
 };
 const SEEDS = [3, 2, 1987] as const;
+/** B6016 (7): nights on which his body makes the join's read, each counted before its row was written. */
+const SEEDS_MORE = [1, 5, 7, 1988] as const;
 
 describe("Vince's body reads the turn before a joined step as his sum reads it (B4834)", () => {
   beforeAll(async () => { await readTheList(); });
@@ -180,4 +191,15 @@ describe("Vince's body reads the turn before a joined step as his sum reads it (
     console.log(`JOINREAD the three nights together: the join's read is made by his body on ${sum} ticks (${joined.join("; ")})`);
     expect(sum, `ticks on which his body makes the join's read over the three nights (${joined.join("; ")}): 0, the rows read no join and show nothing`).toBeGreaterThan(0);
   }, 2_700_000);
+  for (const seed of SEEDS_MORE) {
+    it(`seed ${seed}, his whole night: his body and his sum ask his face for the same ticks on every tick, both joins draw the same shoulders' yaw, and his body makes the join's read on at least one tick of this night`, async () => {
+      const got = await readOnce(seed);
+      expect(got.ticks, "ticks drawn").toBeGreaterThan(50_000);
+      expect(got.unseen, "ticks on which the wrap saw no ask of his face, by his body or by his sum: the row read nothing").toBe(0);
+      expect(got.joinedDiffer, "ticks of the join's read on which his body and his sum ask his face for different ticks").toBe(0);
+      expect(got.differ, "ticks on which his body and his sum ask his face for different ticks").toBe(0);
+      expect(got.yaw, "ticks on which the shoulders' yaw differs between the joins").toBe(0);
+      expect(got.joined, "ticks on which his body makes the join's read on this night: 0, the row reads no join and shows nothing").toBeGreaterThan(0);
+    }, 900_000);
+  }
 });
