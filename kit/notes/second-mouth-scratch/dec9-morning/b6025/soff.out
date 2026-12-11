@@ -1,0 +1,16 @@
+B6025 (3)(b): the swiftshader, multisampling off, the four ticks, the rough of the old base 695d329a. Written at 9:05:56 PM MT Dec 10. Disk 3222 MB.
+Words and bar first: d2e1ebb4. Wrapper first: 6b54f213. The file drawn: b5995/fardots.keep.test.ts as it lies (my far-dots file with its
+two keep lines); nothing else changed: the file draws the "off" way itself (0 samples given where the page asks 4).
+RED FIRST
+1. Line 4 stays NOT MET: in the same draw, with the samples as shipped, the dots are drawn 6, 1, 4, 2 against 0; 6 rows of the file red
+   (the four dots rows and the two piece-before-skin rows at ticks 71 and 100), as at 5:19 PM. No new red row.
+2. NOT BLIND: this way was drawn at 5:19 PM and showed 0 dots; the bar was worded knowing it. This draw repeats that one px for px.
+THE GL, MEASURED by glprobe.mjs before and after: "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader
+ driver)", browser 159.0.8154.6, MAX_SAMPLES 4.
+THE BAR, as worded before the run: 0 of the 13 dots at those px with the samples off, if the read is right.
+ MEASURED (bash draw.sh soff /tmp/l17/b5995/fardots.keep.test.ts rough s; 90 s; disk 3,227 MB before, 3,222 after; records
+ /tmp/l31/keep_soff, 6 MB): samples off: dots 0 at the four ticks; 0 of the 13; none of the 13 px and none of the 7 beside is in the
+ list of px where the piece shows (1493, 6392, 7268, 224 px). MET as worded.
+ The same draw, samples as shipped: dots 6, 1, 4, 2; 13 of the 13; the 7 beside all in the list (1655, 6580, 7455, 304 px).
+ Both ways' lists and dots are the same px for px as the 5:19 PM draw's records (/tmp/l17/far_keep): 0 px differ at all four ticks.
+THE THREE DRAWS SIDE BY SIDE, the 13 dot px: swiftshader 4 samples 13; swiftshader samples off 0; Mesa's llvmpipe 4 samples 0 (mesa.out).
