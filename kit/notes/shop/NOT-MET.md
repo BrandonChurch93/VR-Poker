@@ -817,3 +817,14 @@ Nothing here is mended, named, offered or laid; no mend is opened (the lead's B6
 - STILL NOT READ: what touches the thing asked for (which part of the hand, the sleeve's cloth); the 30 cells of
   section 154; why glass.You stands on the quarters' turn 195; what tips Donnie's things in the left hand's 8;
   anything after 3 s; a cloth read at any place.
+
+## Brought up to mail 462 (written 4:38 PM MT, Dec 11, 2026, by the clock)
+
+- THE OTHER TAKES NEVER HELD AT THE CLEAR PLACES (sections 167, 168): the left hand's flare, the right hand's dice
+  11 and darts 2, 3, with place 1 as bought: 9 takes never held of 90, each with the thing asked for moved before
+  the hold tick with the hand's road. P1 FELL for one: the dice's 11, the right hand, seed 1, the die 42.0 mm up.
+- FOUND, NOT MENDED, by name, a second line: "the pushed die raised 42.0 mm". Second fault or the first ending
+  another way: NOT READ (section 169).
+- STILL NOT READ: what lies under that die; what touches the thing asked for (which part of the hand, the sleeve's
+  cloth: the hands' builder's cloth read by the lead's B6578 (4), not mine); the 30 cells of section 154; why
+  glass.You stands on the quarters' turn 195; what tips Donnie's things in the left hand's 8; anything after 3 s.
