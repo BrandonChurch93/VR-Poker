@@ -1,0 +1,49 @@
+needs_sheet_count.sh | 1:04:18 AM MT, Dec 11 | root free 1671 MB | the index print blob d2ec0c92339bbf196a75199eed083ec76b0b75c5 | A COUNT OF TEXT LINES that hold the name (grep -c -i -w); a part can name a line without reading it. No line is cut.
+parts found: 52
+== by line: parts that name it (of 52), text lines that name it over all parts, and the parts' names with their counts
+   1 | parts 2 | text lines 9 | under_rise:8 line7_record:1
+   2 | parts 1 | text lines 3 | line7_record:3
+   3 | parts 1 | text lines 1 | TABLE:1
+   4 | parts 0 | text lines 0 |
+   5 | parts 0 | text lines 0 |
+   8 | parts 1 | text lines 1 | own_close:1
+   9 | parts 9 | text lines 13 | fifth_make_closed:1 fold_seat:3 own_close:1 before_curve:1 band_dark:2 band_rise:2 under_rise:1 box_reach:1 part_fall:1
+   10 | parts 0 | text lines 0 |
+   7 | parts 0 | text lines 0 |
+   19 | parts 0 | text lines 0 |
+   20 | parts 0 | text lines 0 |
+   21 | parts 0 | text lines 0 |
+   22 | parts 1 | text lines 2 | line9_formula:2
+   23 | parts 0 | text lines 0 |
+   24 | parts 0 | text lines 0 |
+   25 | parts 0 | text lines 0 |
+   11 | parts 15 | text lines 41 | film_line:5 line_dark:1 black_skin:3 f2_rows:2 own_close:2 point_colour:3 line_kinds:2 lit_shift:3 seat_kinds:5 page_steps:1 part_fall:4 lip_room:1 w2:4 ways2:1 w5:4
+   12 | parts 7 | text lines 20 | film_line:3 line_dark:2 part_fall:4 w2:4 ways2:1 w5:4 skin_rows_curve:2
+   13 | parts 1 | text lines 1 | partD:1
+   14 | parts 1 | text lines 1 | partD:1
+   16 | parts 1 | text lines 2 | partD:2
+   17 | parts 1 | text lines 1 | partD:1
+   P1 | parts 3 | text lines 8 | TABLE:2 rest_pos:4 upper_lip:2
+   P2 | parts 3 | text lines 5 | TABLE:3 partD:1 rest_pos:1
+== by part (2 to 52): does it name any of the table's lines by 'line N' (N of 1 to 25), P1 or P2
+   name one: 28 of 51 | name none: not_met_table.linepaint.print.txt not_met_table.black_marks.print.txt not_met_table.black_lip.print.txt not_met_table.black_close.print.txt not_met_table.loose_words.print.txt not_met_table.grade_share.print.txt not_met_table.tip_mouth.print.txt not_met_table.normal_terms.print.txt not_met_table.normal_seat.print.txt not_met_table.box_dark.print.txt not_met_table.box_red.print.txt not_met_table.cap_under.print.txt not_met_table.lip_band.print.txt not_met_table.w2_r1.print.txt not_met_table.ways.print.txt not_met_table.b_box_place.print.txt not_met_table.line11_level.print.txt not_met_table.skin_rows.print.txt not_met_table.line9_changed.print.txt not_met_table.line9_msaa.print.txt not_met_table.line10_more2.print.txt not_met_table.line17_record.print.txt not_met_table.p1_seat_still.print.txt
+== the disk of a draw, as part_fall.print holds it (its own BEFORE and AFTER lines, whole):
+10:BEFORE 9:05:01 PM: mem avail 7075 MB; root free 1701M; shm free 3896M
+22:AFTER 9:05:04 PM: mem avail 7064 MB; root free 1701M; shm free 3896M
+28:BEFORE 9:05:49 PM: mem avail 6999 MB; root free 1701M; shm free 3822M
+41:AFTER 9:06:14 PM: mem avail 6991 MB; root free 1699M; shm free 3822M
+47:BEFORE 9:06:21 PM: mem avail 7000 MB; root free 1699M; shm free 3822M
+60:AFTER 9:08:13 PM: mem avail 7007 MB; root free 1697M; shm free 3822M
+67:BEFORE 9:08:14 PM: mem avail 7004 MB; root free 1697M; shm free 3822M
+80:AFTER 9:08:39 PM: mem avail 7022 MB; root free 1695M; shm free 3822M
+87:BEFORE 9:08:39 PM: mem avail 7012 MB; root free 1695M; shm free 3822M
+100:AFTER 9:10:31 PM: mem avail 7017 MB; root free 1693M; shm free 3822M
+107:BEFORE 9:10:31 PM: mem avail 7010 MB; root free 1693M; shm free 3822M
+120:AFTER 9:10:57 PM: mem avail 7010 MB; root free 1690M; shm free 3822M
+127:BEFORE 9:10:57 PM: mem avail 6999 MB; root free 1690M; shm free 3822M
+140:AFTER 9:12:50 PM: mem avail 7009 MB; root free 1688M; shm free 3822M
+148:BEFORE 9:12:50 PM: mem avail 7010 MB; root free 1688M; shm free 3822M
+161:AFTER 9:13:15 PM: mem avail 7008 MB; root free 1686M; shm free 3822M
+169:BEFORE 9:13:16 PM: mem avail 6994 MB; root free 1686M; shm free 3822M
+182:AFTER 9:15:09 PM: mem avail 7010 MB; root free 1684M; shm free 3822M
+ended 1:04:20 AM MT | root free 1671 MB
