@@ -5187,3 +5187,14 @@ WHAT STANDS READ ON THE SCRATCH FILM a4ed93f6 (B6030 (4)), all beside the standi
   file names and sha256 (jobs 1199, 1203 to 1206).
 NOT READ: the held look and the blink on swiftshader with the scratch film; the unit rows by value; any reader's eye.
 a4ed93f6 stays on scratch at dbbbfa6ae, named to no one, until the lead rules (B6030 (3)).
+
+## 10:15 PM MT, Dec 10: job 1207 (549 s) READ (the standing film, held look and blink on swiftshader); a count of the records
+
+Job 1207, MEASURED by its log: the standing film's held look and blink on swiftshader drawn and read, every draw and
+reader exit 0 (the queue's exit 1 is the file's last line, as with job 1205). Job 1208 draws the scratch film next.
+A COUNT, not a read of any file (rhf6/rows/records_a_placing_of_the_scratch_film_would_draw_again.json): the 75 unit
+rows red by record with the scratch film, each given to the record named nearest above the line of shapes.test.mjs where
+it stopped: 28 record names and 1 row with no name within 60 lines (my method, STATED; a row may read more records than
+the one it stopped at). Most rows: chin_before_the_body_on_the_page.json 16; lower_lip_on_the_page.json 7; three names
+with 5 each. This is what a placing of a4ed93f6 would have to draw again before those rows read by value. Not drawn:
+no placing is ruled, and the file is named to no one.
