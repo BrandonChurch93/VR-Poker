@@ -2025,3 +2025,11 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   points out (by its code and report). One page item 74.
   Forecasts 179 cells, 55 not held, 2 not judged. Nothing
   built. Next mail 5:10 PM; B6580 (3) is the lead's.
+- 4:58 PM MT Dec 11: reader 698bc0bd2 (the sum with rows only on
+  points the fit keeps), three reads, film: lips' box 630 of 799
+  moved points kept; over 10 degrees off 578 / 268 / 312 (no
+  rows / rows on kept / rows withheld on points moved at rest).
+  FK4 fell. Wrong word 47 (a time left as "3:0x PM"; set right).
+  One page item 75. Forecasts 184 cells, 56 not held, 2 not
+  judged. Nothing built. Next mail 5:10 PM; B6580 (3) is the
+  lead's.

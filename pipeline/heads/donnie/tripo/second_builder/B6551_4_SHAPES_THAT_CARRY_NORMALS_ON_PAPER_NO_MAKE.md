@@ -1610,10 +1610,26 @@ the laugh's 14 take the lips' box from 578 to 268 points over
 10 degrees off; with the rows withheld where the fit moves the
 rest, to 312. The points where the fit closes the lips gain
 least. The 405 of the first line differs from the 342 of the
-sum of 3:0x PM because here no row stands on the 169 points
+sum of 3:44 PM because here no row stands on the 169 points
 not kept.
 Limits: the sum is made on the file NOT FITTED; what the page
 would shade on the fitted file it does not say; a sum is not a
 draw; rough not summed. Nothing made, fitted, named, offered or
 laid.
 Forecasts in all: 184 cells, 56 not held, 2 not judged.
+
+### Wrong word 47, mine (4:58 PM MT): a time left unwritten in a pushed paper
+
+In the block above, pushed at d46ff19f3, I wrote "the sum of
+3:0x PM". The sum that gave 342 of 799 stands in this paper
+under "The sum (3:44 PM MT)". Set right above. No number was
+wrong; not mailed. And the "because" of that line, said by its
+parts (subtractions made with a tool, across the records
+named): of the 169 points of the box the fit does not keep,
+715 - 578 = 137 stand over 10 degrees off with no rows; 405 -
+268 = 137 still do in this read, where none of them is given a
+row; 342 - 268 = 74 would with rows on them too (the 342 from
+b6437/b6551_shaded_normal_by_sum_f133_peak_rows_in_all_14.json).
+So 405 - 342 = 63 points. STATED by the reader's code: the one
+difference between the two sums is the rows withheld on points
+not kept.

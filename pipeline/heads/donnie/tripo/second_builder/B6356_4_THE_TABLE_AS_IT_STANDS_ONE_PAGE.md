@@ -408,6 +408,18 @@ points to a block at its foot. Nothing is built.
     step 1 by its code and report. RK1, RK2 fell. The checks of
     the papers' numbers: no wrong count met; Q1, Q2, S1, S2 fell.
     Forecasts 179 cells, 55 not held, 2 not judged.
+75. Added 4:58 PM MT, A READ THAT TAKES IN A FITTED FILE, calls nothing
+    MET; BY SUM, no file made, no fit run, no draw (reader
+    698bc0bd2): film ecafd11e NOT FITTED beside scratch fitted
+    2da45963, F1.33's peak, the lips' box: of the 799 points the
+    face moves the fit keeps 630. Over 10 degrees off, of the
+    630: 578 with no rows; 268 with rows of the laugh's 14 on
+    every kept point; 312 with rows withheld where the fit moved
+    the rest. Of the 187 kept and moved at rest, 185 with no
+    rows, 141 with rows. Not read against his records: none of
+    his sums it. FK4 fell (49.5 in 100; forecast 50 to 70).
+    Wrong word 47: a time left unwritten ("3:0x PM"), set right.
+    Forecasts 184 cells, 56 not held, 2 not judged.
 
 ## The 169 rows red by value on the standing folder
 
