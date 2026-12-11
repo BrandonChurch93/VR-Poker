@@ -1,0 +1,7 @@
+control, 0.0044 by name against the former picture (tc/rough_f065): texels that differ: 0 of 983040; greatest step 0; rows y -
+texels changed, w040 against 0.0044: texels that differ: 17813 of 983040; greatest step 6; rows y 224..749
+texels changed, w036 against 0.0044: texels that differ: 19281 of 983040; greatest step 12; rows y 224..749
+the same draw twice (as it stands against after_all_back.png): 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0
+this run's as it stands against the first run's: 2720x1530 px: differ at all 0; by a step over 8 of 255: 0; their box: none; the greatest step 0
+px changed, w040 against as it stands: 2720x1530 px: differ at all 13770; by a step over 8 of 255: 4573; their box: x 928 to 1789, y 1065 to 1217; th
+px changed, w036 against as it stands: 2720x1530 px: differ at all 12771; by a step over 8 of 255: 3632; their box: x 930 to 1788, y 1065 to 1213; th

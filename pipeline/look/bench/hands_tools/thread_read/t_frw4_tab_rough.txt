@@ -1,0 +1,17 @@
+| the bell | cuff | span over box, thread left out | lowest line by the first, second row | where, px off the row | under 0.95 over, W | on the row's line | hem's side, 2 and 3 px off | far side |
+|---|---|---|---|---|---|---|---|---|
+| no dark (stands, this run) | right | 0.998 | 0.90, 0.94 | +3, +1 | 0.004, 0.013 | 1.04, 0.94 | 0.94, 0.96 | 0.96, 1.06 |
+| no dark (stands, this run) | left | 0.992 | 0.90, 0.91 | +5, -1 | 0.009, 0.009 | 1.08, 0.93 | 1.00, 0.99 | 1.03, 1.02 |
+| bell 0.0040 | right | 0.953 | 0.74, 0.73 | -2, +0 | 0.031, 0.022 | 0.81, 0.73 | 0.80, 0.88 | 0.90, 0.98 |
+| bell 0.0040 | left | 0.948 | 0.72, 0.78 | -1, -1 | 0.040, 0.031 | 0.80, 0.82 | 0.87, 0.87 | 0.90, 0.95 |
+| bell 0.0036 | right | 0.960 | 0.77, 0.75 | -2, +0 | 0.018, 0.022 | 0.83, 0.75 | 0.83, 0.90 | 0.92, 0.99 |
+| bell 0.0036 | left | 0.955 | 0.73, 0.80 | -1, -1 | 0.040, 0.027 | 0.81, 0.83 | 0.90, 0.89 | 0.92, 0.96 |
+
+| the bell | cuff | the tool's span over box (thread and all) | (T1)'s own measure by the box | thread over cloth, thread left out: box, span | the cuff's median, steps of 255 | rim over the cuff = steps | last 3 px over the cuff = steps |
+|---|---|---|---|---|---|---|---|
+| no dark (stands, this run) | right | 1.033 | 1.394 | 1.476, 1.489 | 49.1 | 1.232 = 60.5 | 0.777 = 38.2 |
+| no dark (stands, this run) | left | 1.025 | 1.413 | 1.505, 1.530 | 48.8 | 1.211 = 59.1 | 0.757 = 36.9 |
+| bell 0.0040 | right | 0.997 | 1.500 | 1.561, 1.671 | 44.5 | 1.360 = 60.5 | 0.868 = 38.6 |
+| bell 0.0040 | left | 0.977 | 1.523 | 1.611, 1.725 | 44.9 | 1.307 = 58.7 | 0.805 = 36.1 |
+| bell 0.0036 | right | 1.006 | 1.482 | 1.555, 1.642 | 45.2 | 1.338 = 60.5 | 0.853 = 38.6 |
+| bell 0.0036 | left | 0.983 | 1.475 | 1.550, 1.712 | 45.4 | 1.296 = 58.8 | 0.801 = 36.4 |
