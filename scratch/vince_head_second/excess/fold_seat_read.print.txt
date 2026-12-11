@@ -1,0 +1,94 @@
+fold_seat_read.print.txt: the print of fold_seat_read.py, line 9 of my NOT MET table (row A, the rough fold) read by kept stills and kept prints alone, on the lead's B6000 (4); no make, no draw, no build, nothing placed, named or laid; it rules nothing, has no bar and offers none. No line of the tool's output is cut: 90 lines, 13540 B, stderr 0 B.
+the run: exit 0 started 5:49:56 PM ended 5:49:58 PM; under ulimit -v 3000000, python3 -B; before it: / 1708 MB free, /dev/shm 3896 MB free, mem avail 7102 MB; the tool pushed to scratch before its run; nothing ran beside it.
+the stills: the placed rough's six /tmp/vh/foldnormal/draw/placed_rough (drawn Dec 9 for way (a)'s px print); the make "rough fold point"'s six /tmp/vh/foldpoint/draw/make_rough (drawn Dec 9, 10:50 PM; that make is unplaced and closed on its own bar A9 (c)); the four points' px /tmp/vh/foldswap/rough_fold_swap.px.print.txt.
+----- the tool's output, whole -----
+fold_seat_read.py: placed stills /tmp/vh/foldnormal/draw/placed_rough | the make's stills /tmp/vh/foldpoint/draw/make_rough | the four points' px from /tmp/vh/foldswap/rough_fold_swap.px.print.txt
+close_rest   placed sha256 9be7448f29bd6dcf3de10373252c806e7877f4205f96459f295c6dbb94d14e35 | made 6288ceaba46bcb13ff79a480d484491acf7890badd91a77d7565944545a8aa5f
+   PART 1, the placed still: the four points' px {"1689": [599.59, 483.15], "1767": [578.73, 480.87], "1776": [588.61, 480.56], "1870": [601.9, 494.11]}; 1776 stands 1.38 px over the side 1689 - 1767 (the side is 20.98 px long)
+      px in 4022: 12; in 4023: 112; in BOTH: 0 (none); in the four: 124 (x 580..601 y 481..493)
+      the px in both: 0 px | the four's px not in both: 124 px, Lum least 123.1, mean 145.1, greatest 154.2 | the surround: 205 px, Lum least 125.0, mean 143.3, greatest 160.6
+   PART 2, placed against the make: px that differ 116 (x 579..600 y 480..493), greatest 10 levels; in the four 101; beside the four 15
+      beside the four, that differ at all: 15 px: within 0.5 px of a side 15, within 0.71 15, within 1.0 15, within 1.5 15, further 0; the greatest distance 0.38
+      beside the four, darker in the make by more than 3.0 Lum: 10 px: within 0.5 px of a side 10, within 0.71 10, within 1.0 10, within 1.5 10, further 0; the greatest distance 0.31
+         x 580 y 480: 0.31 px from the nearest side; Lum placed 134.7, made 130.5 (-4.2)
+         x 581 y 480: 0.28 px from the nearest side; Lum placed 137.7, made 133.7 (-4.1)
+         x 582 y 480: 0.25 px from the nearest side; Lum placed 140.7, made 135.5 (-5.2)
+         x 583 y 480: 0.22 px from the nearest side; Lum placed 142.7, made 136.7 (-5.9)
+         x 584 y 480: 0.19 px from the nearest side; Lum placed 144.9, made 139.7 (-5.2)
+         x 585 y 480: 0.16 px from the nearest side; Lum placed 147.1, made 141.9 (-5.2)
+         x 586 y 480: 0.13 px from the nearest side; Lum placed 149.0, made 139.9 (-9.1)
+         x 587 y 480: 0.09 px from the nearest side; Lum placed 150.2, made 143.1 (-7.1)
+         x 588 y 480: 0.06 px from the nearest side; Lum placed 151.2, made 145.1 (-6.1)
+         x 589 y 480: 0.26 px from the nearest side; Lum placed 150.5, made 147.0 (-3.5)
+      beside the four, paler in the make by more than 3.0 Lum: 0 px: within 0.5 px of a side 0, within 0.71 0, within 1.0 0, within 1.5 0, further 0; the greatest distance none
+close_laugh   placed sha256 8a6d8bdfb7ec2c68763eb1101416905dfa5a38a58bc346b96487b030021b81cc | made f82bbfed84cd5f464554e6ee003116d01de417233601e63885b26c02825380b0
+   PART 1, the placed still: the four points' px {"1689": [542.15, 543.87], "1767": [508.11, 545.18], "1776": [523.34, 546.59], "1870": [545.81, 566.75]}; 1776 stands 1.99 px UNDER the side 1689 - 1767 (the side is 34.07 px long)
+      px in 4022: 33; in 4023: 392; in BOTH: 33 (x 512..537 y 544..546); in the four: 392 (x 509..545 y 544..566)
+      the px in both: 33 px, Lum least 122.1, mean 136.1, greatest 147.5 | the four's px not in both: 359 px, Lum least 125.4, mean 146.4, greatest 154.2 | the surround: 330 px, Lum least 37.9, mean 140.2, greatest 231.8
+      the px in both, each: x 526 y 544 Lum 147.5; x 527 y 544 Lum 134.7; x 528 y 544 Lum 134.3; x 529 y 544 Lum 135.8; x 530 y 544 Lum 136.7; x 531 y 544 Lum 137.7; x 532 y 544 Lum 139.5; x 533 y 544 Lum 141.2; x 534 y 544 Lum 142.2; x 535 y 544 Lum 144.0; x 536 y 544 Lum 146.8; x 537 y 544 Lum 146.8; x 512 y 545 Lum 126.3; x 513 y 545 Lum 123.4; x 514 y 545 Lum 122.1; x 515 y 545 Lum 122.2; x 516 y 545 Lum 123.4; x 517 y 545 Lum 125.4; x 518 y 545 Lum 127.4; x 519 y 545 Lum 130.3; x 520 y 545 Lum 132.6; x 521 y 545 Lum 135.5; x 522 y 545 Lum 137.5; x 523 y 545 Lum 138.7; x 524 y 545 Lum 139.5; x 525 y 545 Lum 140.5; x 526 y 545 Lum 140.5; x 527 y 545 Lum 139.5; x 528 y 545 Lum 140.0; x 529 y 545 Lum 139.2; x 530 y 545 Lum 139.2; x 522 y 546 Lum 140.3; x 523 y 546 Lum 141.5
+   PART 2, placed against the make: px that differ 305 (x 509..545 y 544..565), greatest 46 levels; in the four 291; beside the four 14
+      beside the four, that differ at all: 14 px: within 0.5 px of a side 14, within 0.71 14, within 1.0 14, within 1.5 14, further 0; the greatest distance 0.36
+      beside the four, darker in the make by more than 3.0 Lum: 0 px: within 0.5 px of a side 0, within 0.71 0, within 1.0 0, within 1.5 0, further 0; the greatest distance none
+      beside the four, paler in the make by more than 3.0 Lum: 8 px: within 0.5 px of a side 8, within 0.71 8, within 1.0 8, within 1.5 8, further 0; the greatest distance 0.36
+         x 516 y 544: 0.36 px from the nearest side; Lum placed 180.8, made 189.6 (+8.7)
+         x 517 y 544: 0.32 px from the nearest side; Lum placed 180.8, made 188.6 (+7.9)
+         x 518 y 544: 0.28 px from the nearest side; Lum placed 175.8, made 184.6 (+8.7)
+         x 519 y 544: 0.24 px from the nearest side; Lum placed 176.1, made 184.6 (+8.4)
+         x 520 y 544: 0.20 px from the nearest side; Lum placed 170.4, made 179.0 (+8.6)
+         x 521 y 544: 0.16 px from the nearest side; Lum placed 170.4, made 178.8 (+8.4)
+         x 522 y 544: 0.13 px from the nearest side; Lum placed 160.0, made 177.8 (+17.7)
+         x 523 y 544: 0.09 px from the nearest side; Lum placed 160.0, made 171.0 (+10.9)
+close_speak_t14   placed sha256 4ba3f9e24e446e8be1f963ea7b1d4c1af8cec5b347dcddf5121fe0f61d6b7565 | made 9fc1889dd4b68b5ae0aaefb844cf7724417e6f15f14f15ba12241b7edfed17c0
+   PART 1, the placed still: the four points' px {"1689": [600.27, 519.34], "1767": [579.27, 523.08], "1776": [588.87, 524.47], "1870": [602.73, 534.62]}; 1776 stands 3.05 px UNDER the side 1689 - 1767 (the side is 21.33 px long)
+      px in 4022: 31; in 4023: 168; in BOTH: 31 (x 582..599 y 519..523); in the four: 168 (x 580..602 y 519..534)
+      the px in both: 31 px, Lum least 103.4, mean 139.1, greatest 165.5 | the four's px not in both: 137 px, Lum least 132.3, mean 148.7, greatest 155.2 | the surround: 214 px, Lum least 44.5, mean 116.3, greatest 169.0
+      the px in both, each: x 599 y 519 Lum 158.0; x 594 y 520 Lum 165.5; x 595 y 520 Lum 156.2; x 596 y 520 Lum 147.8; x 597 y 520 Lum 149.5; x 588 y 521 Lum 103.4; x 589 y 521 Lum 124.4; x 590 y 521 Lum 140.5; x 591 y 521 Lum 140.2; x 592 y 521 Lum 141.0; x 593 y 521 Lum 141.2; x 594 y 521 Lum 143.7; x 583 y 522 Lum 108.8; x 584 y 522 Lum 126.3; x 585 y 522 Lum 129.4; x 586 y 522 Lum 134.5; x 587 y 522 Lum 138.5; x 588 y 522 Lum 141.5; x 589 y 522 Lum 143.5; x 590 y 522 Lum 144.2; x 591 y 522 Lum 145.0; x 592 y 522 Lum 144.0; x 582 y 523 Lum 130.4; x 583 y 523 Lum 128.4; x 584 y 523 Lum 130.6; x 585 y 523 Lum 134.4; x 586 y 523 Lum 138.6; x 587 y 523 Lum 142.3; x 588 y 523 Lum 145.3; x 589 y 523 Lum 146.3; x 590 y 523 Lum 147.0
+   PART 2, placed against the make: px that differ 156 (x 580..601 y 519..533), greatest 66 levels; in the four 143; beside the four 13
+      beside the four, that differ at all: 13 px: within 0.5 px of a side 13, within 0.71 13, within 1.0 13, within 1.5 13, further 0; the greatest distance 0.36
+      beside the four, darker in the make by more than 3.0 Lum: 2 px: within 0.5 px of a side 2, within 0.71 2, within 1.0 2, within 1.5 2, further 0; the greatest distance 0.29
+         x 586 y 521: 0.29 px from the nearest side; Lum placed 74.7, made 46.9 (-27.9)
+         x 587 y 521: 0.11 px from the nearest side; Lum placed 100.2, made 47.9 (-52.3)
+      beside the four, paler in the make by more than 3.0 Lum: 7 px: within 0.5 px of a side 7, within 0.71 7, within 1.0 7, within 1.5 7, further 0; the greatest distance 0.36
+         x 597 y 519: 0.33 px from the nearest side; Lum placed 169.0, made 172.1 (+3.1)
+         x 598 y 519: 0.15 px from the nearest side; Lum placed 155.3, made 163.5 (+8.2)
+         x 592 y 520: 0.22 px from the nearest side; Lum placed 124.9, made 143.0 (+18.1)
+         x 593 y 520: 0.04 px from the nearest side; Lum placed 141.0, made 165.8 (+24.9)
+         x 580 y 522: 0.36 px from the nearest side; Lum placed 120.7, made 141.8 (+21.1)
+         x 581 y 522: 0.18 px from the nearest side; Lum placed 92.8, made 105.4 (+12.6)
+         x 582 y 522: 0.00 px from the nearest side; Lum placed 92.5, made 105.4 (+12.9)
+seat_rest   placed sha256 a6873d5f7f2c1a4056108926f2161d38517b54ce84990538332750459a0f60e6 | made 336d21e8cb0b828d893af227f01cab2fb97937f12435420045a86721f24dbe82
+   PART 1, the placed still: the four points' px {"1689": [643.01, 368.01], "1767": [639.54, 367.63], "1776": [641.18, 367.58], "1870": [643.4, 369.83]}; 1776 stands 0.23 px over the side 1689 - 1767 (the side is 3.49 px long)
+      px in 4022: 0; in 4023: 2; in BOTH: 0 (none); in the four: 2 (x 641..642 y 368..368)
+      the px in both: 0 px | the four's px not in both: 2 px, Lum least 131.8, mean 132.7, greatest 133.6 | the surround: 58 px, Lum least 54.1, mean 113.8, greatest 172.8
+   PART 2, placed against the make: px that differ 6 (x 639..642 y 367..368), greatest 10 levels; in the four 2; beside the four 4
+      beside the four, that differ at all: 4 px: within 0.5 px of a side 4, within 0.71 4, within 1.0 4, within 1.5 4, further 0; the greatest distance 0.38
+      beside the four, darker in the make by more than 3.0 Lum: 2 px: within 0.5 px of a side 2, within 0.71 2, within 1.0 2, within 1.5 2, further 0; the greatest distance 0.38
+         x 640 y 367: 0.10 px from the nearest side; Lum placed 150.9, made 143.9 (-7.0)
+         x 642 y 367: 0.38 px from the nearest side; Lum placed 151.4, made 141.7 (-9.7)
+      beside the four, paler in the make by more than 3.0 Lum: 0 px: within 0.5 px of a side 0, within 0.71 0, within 1.0 0, within 1.5 0, further 0; the greatest distance none
+seat_laugh   placed sha256 424652ffafe0da76e91e82adbf4d4b76df2d42dd7e938adfe212950728c8d112 | made 28f462b17539666a046401abde0d4f19d77d95837f0a2c92cfd9792c27d441b0
+   PART 1, the placed still: the four points' px {"1689": [633.46, 378.09], "1767": [627.81, 378.3], "1776": [630.34, 378.54], "1870": [634.07, 381.89]}; 1776 stands 0.33 px UNDER the side 1689 - 1767 (the side is 5.65 px long)
+      px in 4022: 1; in 4023: 13; in BOTH: 1 (x 630..630 y 378..378); in the four: 13 (x 628..633 y 378..381)
+      the px in both: 1 px, Lum least 138.7, mean 138.7, greatest 138.7 | the four's px not in both: 12 px, Lum least 124.7, mean 142.3, greatest 153.7 | the surround: 79 px, Lum least 42.8, mean 100.4, greatest 153.3
+      the px in both, each: x 630 y 378 Lum 138.7
+   PART 2, placed against the make: px that differ 13 (x 629..633 y 378..381), greatest 9 levels; in the four 11; beside the four 2
+      beside the four, that differ at all: 2 px: within 0.5 px of a side 2, within 0.71 2, within 1.0 2, within 1.5 2, further 0; the greatest distance 0.20
+      beside the four, darker in the make by more than 3.0 Lum: 0 px: within 0.5 px of a side 0, within 0.71 0, within 1.0 0, within 1.5 0, further 0; the greatest distance none
+      beside the four, paler in the make by more than 3.0 Lum: 0 px: within 0.5 px of a side 0, within 0.71 0, within 1.0 0, within 1.5 0, further 0; the greatest distance none
+seat_speak_t14   placed sha256 4b37502c07307371f55e0d0a4fb21887c2adb3222aa7a4748528f5a1fb44694c | made 21efd41519ce5dc24afcbb6d92244466c2b4d5d0c776ac4a7818dacb934f06b5
+   PART 1, the placed still: the four points' px {"1689": [643.12, 374.02], "1767": [639.63, 374.64], "1776": [641.23, 374.88], "1870": [643.53, 376.56]}; 1776 stands 0.52 px UNDER the side 1689 - 1767 (the side is 3.54 px long)
+      px in 4022: 2; in 4023: 6; in BOTH: 2 (x 640..641 y 374..374); in the four: 6 (x 640..643 y 374..376)
+      the px in both: 2 px, Lum least 98.5, mean 107.2, greatest 116.0 | the four's px not in both: 4 px, Lum least 121.4, mean 129.1, greatest 134.1 | the surround: 57 px, Lum least 43.6, mean 94.3, greatest 147.4
+      the px in both, each: x 640 y 374 Lum 98.5; x 641 y 374 Lum 116.0
+   PART 2, placed against the make: px that differ 5 (x 640..643 y 374..375), greatest 23 levels; in the four 4; beside the four 1
+      beside the four, that differ at all: 1 px: within 0.5 px of a side 1, within 0.71 1, within 1.0 1, within 1.5 1, further 0; the greatest distance 0.14
+      beside the four, darker in the make by more than 3.0 Lum: 0 px: within 0.5 px of a side 0, within 0.71 0, within 1.0 0, within 1.5 0, further 0; the greatest distance none
+      beside the four, paler in the make by more than 3.0 Lum: 0 px: within 0.5 px of a side 0, within 0.71 0, within 1.0 0, within 1.5 0, further 0; the greatest distance none
+===== SIDE BY SIDE (no bar): the still | 1776 over (+) or under (-) the side 1689 - 1767, px | px in 4022, 4023, both, the four | mean Lum in the placed still: both, the four's rest, the surround | px that differ placed against the make; beside the four; of them within 0.71 px of a side, within 1.0; the greatest distance | beside and darker by over 3.0 Lum; within 0.71; within 1.0
+   close_rest       | +1.38 | 12, 112, 0, 124 | nan, 145.1, 143.3 | 116; 15; 15, 15; 0.38 | 10; 10; 10
+   close_laugh      | -1.99 | 33, 392, 33, 392 | 136.1, 146.4, 140.2 | 305; 14; 14, 14; 0.36 | 0; 0; 0
+   close_speak_t14  | -3.05 | 31, 168, 31, 168 | 139.1, 148.7, 116.3 | 156; 13; 13, 13; 0.36 | 2; 2; 2
+   seat_rest        | +0.23 | 0, 2, 0, 2 | nan, 132.7, 113.8 | 6; 4; 4, 4; 0.38 | 2; 2; 2
+   seat_laugh       | -0.33 | 1, 13, 1, 13 | 138.7, 142.3, 100.4 | 13; 2; 2, 2; 0.20 | 0; 0; 0
+   seat_speak_t14   | -0.52 | 2, 6, 2, 6 | 107.2, 129.1, 94.3 | 5; 1; 1, 1; 0.14 | 0; 0; 0
+ended; peak memory 255 MB
