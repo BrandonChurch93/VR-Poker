@@ -5330,3 +5330,22 @@ MY SLIP: job 1211's file is job 1210's with another first line; it
 prints the two lists of names, not their counts, and commit
 c8412dc79's message says it prints a count. It does not. Job
 1212's file (a new file) prints the counts; 1211's stays as run.
+
+## B6056 further: each shape alone at weight 1 (11:07 PM)
+
+A read beside the chain (files alone; the tool as committed in
+6bd124a53; given_each_shape_alone_at_weight_1_far_frames_camera
+.json: the far frame's camera and matrix as STATED by the second
+mouth; the "ticks" are my own, one shape alone on rest at weight
+1, not ticks of a line). MEASURED on 1b847a62
+(b6056/film_1b847a62_each_shape_alone_at_weight_1.json): of the
+head draw's 67 shapes, 35 alone at weight 1 turn at least one of
+the four rim rows (9867, 10222, 10298, 10728) back to that eye;
+all four: tongueOut, viseme_TH, viseme_kk, viseme_SS, viseme_E,
+viseme_I. At rest the four face it (dots 0.499, 0.566, 0.433,
+0.73). Shapes that alone at 1 leave over 1 skin triangle back
+and first on the eye's line in the px box: 22 (my count from the
+report). So on paper a mend by shapes' rows would not end at
+three shapes: the rim there turns under most of the mouth's
+shapes. Weight 1 alone is not a weight read from play: UNKNOWN
+which of the 35 play reaches. Nothing is built on this.

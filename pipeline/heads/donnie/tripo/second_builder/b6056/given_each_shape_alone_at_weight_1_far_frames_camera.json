@@ -1,0 +1,251 @@
+{
+"says": "The far frame's camera and the head node's matrixWorld as STATED by the second mouth's builder (mail of 10:54:46 PM MT, Dec 10). The ticks here are NOT ticks of a line: each is one shape of the head draw of film 1b847a62 laid ALONE on rest at weight 1 (my own choice, to say which shapes alone turn the rim's skin back to that eye). No px place is read.",
+"eye": [
+0,
+1.25,
+0.898
+],
+"aim": [
+0.73567,
+1.2123,
+0.15873
+],
+"fovDeg": 13.3,
+"size": [
+1280,
+720
+],
+"matrixWorld": [
+0.7021252073225249,
+3.982847204628878e-09,
+0.712053497761368,
+0,
+-0.034103718180704984,
+0.998852500011368,
+0.03362820757039304,
+0,
+-0.7112364012790185,
+-0.04789490494146568,
+0.7013194634603189,
+0,
+0.7971338223550529,
+1.289905740416741,
+0.06364561306483227,
+1
+],
+"skinPointsUnder": 8527,
+"ticks": {
+"eyeBlinkLeft alone at 1": {
+"eyeBlinkLeft": 1.0
+},
+"eyeLookDownLeft alone at 1": {
+"eyeLookDownLeft": 1.0
+},
+"eyeLookInLeft alone at 1": {
+"eyeLookInLeft": 1.0
+},
+"eyeLookOutLeft alone at 1": {
+"eyeLookOutLeft": 1.0
+},
+"eyeLookUpLeft alone at 1": {
+"eyeLookUpLeft": 1.0
+},
+"eyeSquintLeft alone at 1": {
+"eyeSquintLeft": 1.0
+},
+"eyeWideLeft alone at 1": {
+"eyeWideLeft": 1.0
+},
+"eyeBlinkRight alone at 1": {
+"eyeBlinkRight": 1.0
+},
+"eyeLookDownRight alone at 1": {
+"eyeLookDownRight": 1.0
+},
+"eyeLookInRight alone at 1": {
+"eyeLookInRight": 1.0
+},
+"eyeLookOutRight alone at 1": {
+"eyeLookOutRight": 1.0
+},
+"eyeLookUpRight alone at 1": {
+"eyeLookUpRight": 1.0
+},
+"eyeSquintRight alone at 1": {
+"eyeSquintRight": 1.0
+},
+"eyeWideRight alone at 1": {
+"eyeWideRight": 1.0
+},
+"jawForward alone at 1": {
+"jawForward": 1.0
+},
+"jawLeft alone at 1": {
+"jawLeft": 1.0
+},
+"jawRight alone at 1": {
+"jawRight": 1.0
+},
+"jawOpen alone at 1": {
+"jawOpen": 1.0
+},
+"mouthClose alone at 1": {
+"mouthClose": 1.0
+},
+"mouthFunnel alone at 1": {
+"mouthFunnel": 1.0
+},
+"mouthPucker alone at 1": {
+"mouthPucker": 1.0
+},
+"mouthLeft alone at 1": {
+"mouthLeft": 1.0
+},
+"mouthRight alone at 1": {
+"mouthRight": 1.0
+},
+"mouthSmileLeft alone at 1": {
+"mouthSmileLeft": 1.0
+},
+"mouthSmileRight alone at 1": {
+"mouthSmileRight": 1.0
+},
+"mouthFrownLeft alone at 1": {
+"mouthFrownLeft": 1.0
+},
+"mouthFrownRight alone at 1": {
+"mouthFrownRight": 1.0
+},
+"mouthDimpleLeft alone at 1": {
+"mouthDimpleLeft": 1.0
+},
+"mouthDimpleRight alone at 1": {
+"mouthDimpleRight": 1.0
+},
+"mouthStretchLeft alone at 1": {
+"mouthStretchLeft": 1.0
+},
+"mouthStretchRight alone at 1": {
+"mouthStretchRight": 1.0
+},
+"mouthRollLower alone at 1": {
+"mouthRollLower": 1.0
+},
+"mouthRollUpper alone at 1": {
+"mouthRollUpper": 1.0
+},
+"mouthShrugLower alone at 1": {
+"mouthShrugLower": 1.0
+},
+"mouthShrugUpper alone at 1": {
+"mouthShrugUpper": 1.0
+},
+"mouthPressLeft alone at 1": {
+"mouthPressLeft": 1.0
+},
+"mouthPressRight alone at 1": {
+"mouthPressRight": 1.0
+},
+"mouthLowerDownLeft alone at 1": {
+"mouthLowerDownLeft": 1.0
+},
+"mouthLowerDownRight alone at 1": {
+"mouthLowerDownRight": 1.0
+},
+"mouthUpperUpLeft alone at 1": {
+"mouthUpperUpLeft": 1.0
+},
+"mouthUpperUpRight alone at 1": {
+"mouthUpperUpRight": 1.0
+},
+"browDownLeft alone at 1": {
+"browDownLeft": 1.0
+},
+"browDownRight alone at 1": {
+"browDownRight": 1.0
+},
+"browInnerUp alone at 1": {
+"browInnerUp": 1.0
+},
+"browOuterUpLeft alone at 1": {
+"browOuterUpLeft": 1.0
+},
+"browOuterUpRight alone at 1": {
+"browOuterUpRight": 1.0
+},
+"cheekPuff alone at 1": {
+"cheekPuff": 1.0
+},
+"cheekSquintLeft alone at 1": {
+"cheekSquintLeft": 1.0
+},
+"cheekSquintRight alone at 1": {
+"cheekSquintRight": 1.0
+},
+"noseSneerLeft alone at 1": {
+"noseSneerLeft": 1.0
+},
+"noseSneerRight alone at 1": {
+"noseSneerRight": 1.0
+},
+"tongueOut alone at 1": {
+"tongueOut": 1.0
+},
+"viseme_sil alone at 1": {
+"viseme_sil": 1.0
+},
+"viseme_PP alone at 1": {
+"viseme_PP": 1.0
+},
+"viseme_FF alone at 1": {
+"viseme_FF": 1.0
+},
+"viseme_TH alone at 1": {
+"viseme_TH": 1.0
+},
+"viseme_DD alone at 1": {
+"viseme_DD": 1.0
+},
+"viseme_kk alone at 1": {
+"viseme_kk": 1.0
+},
+"viseme_CH alone at 1": {
+"viseme_CH": 1.0
+},
+"viseme_SS alone at 1": {
+"viseme_SS": 1.0
+},
+"viseme_nn alone at 1": {
+"viseme_nn": 1.0
+},
+"viseme_RR alone at 1": {
+"viseme_RR": 1.0
+},
+"viseme_aa alone at 1": {
+"viseme_aa": 1.0
+},
+"viseme_E alone at 1": {
+"viseme_E": 1.0
+},
+"viseme_I alone at 1": {
+"viseme_I": 1.0
+},
+"viseme_O alone at 1": {
+"viseme_O": 1.0
+},
+"viseme_U alone at 1": {
+"viseme_U": 1.0
+}
+},
+"pairs": [
+[
+9867,
+10222
+],
+[
+10298,
+10728
+]
+],
+"places": []
+}

@@ -147,6 +147,12 @@ Differences "red by" are by my own subtraction of the tools' numbers. A count is
 11. The older rows of the mouth and the suite (NOT_MET.md, "Rows that stay red by name": 362 rows, 172 red at the last reread of
     8:31 PM, Dec 8; the slit's end; the lower lip; the picture-left corner; the far film row at tick 40, t40a closed) stand as
     written there; their numbers are not copied here.
+12. FOUND, NOT MENDED, NO BAR WRITTEN (B6056, 10:50 PM, Dec 10; a read by files; NOT_MET.md, "B6056"): on the far frame at ticks
+    71 and 100 of E3.04 the lip's rim (skin 0 to 2 edges from the open edge) stands back to the seat at both ends of the mouth
+    (rows 9867, 10222; 10298, 10728 of fitted film 1b847a62, made from ecafd11e); facing skin 0.69 to 5.65 mm behind. The
+    speech shapes turn it (viseme_E with viseme_I; viseme_SS); the smile alone does not; 35 of the 67 shapes alone at weight 1
+    turn one of the four. The same dots on c79d6710, before my first step. STATED: not asked for by any word of mine. A mend
+    is named on paper alone (those shapes' rows at the rim; new film bytes, B5784) and waits on the lead's word.
 
 ## On the tip bfa3d3fa and not on my own tree (B5910 (3), B5926)
 
