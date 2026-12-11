@@ -42,8 +42,9 @@ Tilt off straight out, degrees rms, round and along:
   69 mm sleeve. A fold whose crests lie 52 degrees off the arm's axis, with four rings to a wave along the arm, is
   0.74 W across on rough's rings and 0.35 W on film's; with two rings to a wave (the bare least) 0.37 W and 0.17 W.
   By the corners round the same sums give 0.35 and 0.17 W (four to a wave) on rough and film.
-- So rough's rings as they stand cannot carry folds at the lower half of the copies' widths at four rings to a
-  wave; film's can down to 0.35 W. Folds narrower than that would have to be in the normal picture or on more rings.
+- So at four rings to a wave rough's rings as they stand carry no fold inside the copies' 0.19 to 0.51 W (0.74 W
+  is the least), and at two rings to a wave none under 0.37 W; film's carry down to 0.35 W at four. Folds narrower
+  than that would have to be in the normal picture or on more rings.
   (B5900 (2): 30,000 stays; no ring is added here.)
 
 ## UNKNOWN
