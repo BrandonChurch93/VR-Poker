@@ -1,0 +1,20 @@
+q4stops WORDS BEFORE THE SUMS. A PAPER ONLY: no film read, no draw, no make, no build, no bar, no test, no paint key changed.
+
+WHY. Mail 419 named it: by q2ends' numbers, the left stops that would set bcbbbe7c's left end at the copy's, with the forecast of the page's left
+reading and of the 9 px. And one thing I owe: a15.page's P4 took it that Lum falls in step with the gain. q2ends' own numbers can test that, because the
+tip's film holds no key and its middle reads as bcbbbe7c's does (180.6 and 181.9 by rule P).
+
+WHAT THE SUMS ARE. From numbers on file only (q2ends.out, a13.out, a15.out, c101.out, the page's logs):
+1 the power k in "reading with the key = reading without it x (mean gain) to the k", for each of five rules at each end from the seat, and for the
+  page's own two readings from the front. In step is k = 1.
+2 P4 again with that k.
+3 what an end-column px must read now to be lit with no key.
+4 the mean gain on the left band that would set the left end at the copy's by each rule; three stop pairs with their mean and the page's left reading.
+5 the 9 top-row px under one such pair.
+
+WHAT STANDS AGAINST IT. The tip's film is a stand-in: it is another head's film (the lip's edge differs, a13) and shows gum at the ends where
+bcbbbe7c's shows none (Q16). So k mixes the key with those. Every line is a RECKONING, not a measure. Only a draw could measure, and none is asked here.
+
+FORECAST. I did rough sums by hand before writing the tool, so these are not blind: k 0.24 to 0.39 from the seat; P4's 84 to 90 falls to under 72;
+the mean gain asked at the left 0.87 to 0.95 by four rules, with rule X out of reach; the page's left reading over 0.84 under any such stops.
+The tool checks my hand.
