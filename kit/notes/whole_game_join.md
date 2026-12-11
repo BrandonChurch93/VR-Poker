@@ -6550,3 +6550,9 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - As the row stands (depths 1 to 6): 1 run of 6 with a worst over 2.0 (seed 2, third run, tick 5,456, 2.893 ms, no collection inside). Step put back (depth 1 six times): 0 of 6.
 - Forecast: depths held; "as it stands reads more or the same, apart by at most 1" held; "half or more of the slow steps hold a collection" was wrong (0 of 1).
 - A read only: no bar called MET, the row's state unchanged, cause UNKNOWN.
+
+### B6112 (4): the fold's branches and the two files' balls by numbers (clock read 2:16:30 AM MT, Dec 11; disk 1,172 MB free)
+- Paper only, MEASURED by git and files: kit/notes/whole_game_join_tools/eyeball_fold_branches_b6112.0743e0b4.print.txt.
+- Git records no branch of birth. By the remote's tips: b0abac8d and 231c197c stand on agent/sal-k4-on-85489fb5e (the join's merge fc9540b4b858 names it); 68fc84b0 stands 6 commits above that branch's tip on the same first-parent line, whose next tip is agent/sal-k6-on-ff5c27d6.
+- The two files' balls differ in the places of points only (145 of 302 left, 170 of 302 right); points, triangles, index lists and stored normals are the same. 68fc84b0 moved six points by 6.86 mm (left); with 17 and 18 below and before 29 and 30 the triangles 22 and 23 turn over.
+- B6112 (6) taken: no more runs on the placer row tonight.

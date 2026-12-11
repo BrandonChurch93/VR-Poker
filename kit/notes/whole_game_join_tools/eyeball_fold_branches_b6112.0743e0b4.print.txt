@@ -1,0 +1,56 @@
+THE EYEBALL'S FOLD: THE BRANCHES AND THE TWO FILES' BALLS BY NUMBERS (B6112 (4)). public/assets/men/sal-head.rough.glb, tip 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5.
+Written after a clock read of 2:16:30 AM MT, Dec 11, 2026. Paper only, by git and files alone, MEASURED by me unless marked: no file built, drawn or changed; no checkout, no fetch, no test run. One blob on disk at a time, none left. Disk 1,172 MB before and after. I mend nothing.
+
+GIT KEEPS NO RECORD OF WHICH BRANCH A COMMIT WAS MADE ON. What is given below is what git and the remote's list of branch tips do say: the commit's own first-parent line, the oldest branch tip on the remote that stands on that line above it, and the join's merge that names a branch. `git ls-remote origin`: 1,048 branches, 1,041 distinct tips; 408 of those tips are commits on my disk, the other 633 are NOT READ.
+
+A. THE COMMIT THAT BROUGHT THE STANDING FOLD
+ 68fc84b0af7b1a49ee55e5e7d6f9ace3fc2119c1, author line Brandon Church, Dec 7 12:16:43 PM MT, one parent 843b17189990b14791b7a0becabd8f842625ede8.
+ Subject: "sal-head: restore 6 rough eyeball_L/R vertices (17,18,19,295,296,297) onto sphere from 0e7741db (B2726)". (0e7741db names no object on my disk: NOT READ.)
+ No branch tip on the remote is this commit. Its first-parent line, upward: 15 commits above it stands 5e7c5e7b25b862bb1126ef6b310f592fc7134650, the tip of agent/sal-k6-on-ff5c27d6 (Dec 7 3:38 PM MT): the oldest remote branch tip that holds 68fc84b0 on its own first-parent line. Downward: 6 commits below it stands 90567a6d12b2ef09f5e6d164e0ef5c15737299ff, the tip of agent/sal-k4-on-85489fb5e. So by the tips: made on the line that ran on from agent/sal-k4-on-85489fb5e and became agent/sal-k6-on-ff5c27d6. The name ff5c27d6 fits the line's own commits just below it ("sal-head: merge join tip ff5c27d6 into scratch branch", 4013f9a9fcf3; "re-set cheekSquint laugh eye opening on ff5c27d6", a8a05bd70871).
+ How it came onto the joined line: bd15f0bba10a, 13 commits above it on that line, was taken as second parent by 474cb154dee5, Dec 7 3:12 PM MT, "Join: Sal's head's bd15f0bb (the l75 pair on d568e754a with the lower lid's split, eleven test files, four browser files in the list; two marks named by the lead: B2844 and B2865)". That merge names no branch. A merge on the head's line, df98f177be6a, calls the line "Sal l75_new"; no remote branch carries that name (`grep l75` of the ls-remote list: 0 lines).
+ Of the 408 tips on my disk, 170 (175 branches) hold it.
+
+B. THE NEWEST COMMIT WITH BOTH BALLS WHOLE
+ b0abac8d8ed690a2286b81c4edf4a96ce28a8315, author line Brandon Church, Dec 7 4:55 AM MT.
+ Subject: "B2407 (2): add Sal rough inner-lip seam gap row and mend rough _PART=0 inner lip-rim jawOpen".
+ No branch tip on the remote is this commit. Its first-parent line, upward: 1 above it is 231c197cbf0e454683d67a226c237e959cc014f0 (the first turn, B2438 (2)); 10 above it is 90567a6d12b2ef09f5e6d164e0ef5c15737299ff, the tip of agent/sal-k4-on-85489fb5e (Dec 7 11:02 AM MT), the oldest remote branch tip that holds it on its own first-parent line.
+ The join's own merge names that branch, STATED by its subject: fc9540b4b858, Dec 7 9:01 AM MT, "Merge Sal's head's 231c197c (agent/sal-k4-on-85489fb5e): Sal's head pair by its owner (film c9db775f, 9,321,840 B; rough e52cf227, 3,881,240 B), holding abe087ed5 (the blink), a810d9752 (rough jaw parity), b0abac8d8 (rough lip seam parity) and 231c197cb (the rough eyeballs' backs restored), with its rows (the lead's B2491)".
+ Of the 408 tips on my disk, 172 (177 branches) hold it.
+ Both commits, then, stand on one line of Sal's head: agent/sal-k4-on-85489fb5e, carried on as agent/sal-k6-on-ff5c27d6.
+
+C. THE TWO FILES' BALLS BY NUMBERS (reader b6112_eye_two.py.txt; whole output b6112_eye_two.0743e0b4.out.txt)
+ W = the file at b0abac8d (blob 6a186e0e0b8438917f40c83b37e3fa3d0d30bb35, 3,881,240 B). F = the file at 68fc84b0 (blob 884d7eb4a82868a382fccd5763b8adcbc0c2b020, 3,823,312 B). M = the file at 231c197c, between them.
+                                   eyeball_L.001                 eyeball_R.001
+ points, W and F                   302 and 302                   302 and 302
+ triangles, W and F                428 and 428                   428 and 428
+ index lists W against F           equal                         equal
+ stored normals W against F        differ at 0 points            differ at 0 points
+ triangles facing out, W / M / F   428 / 421 / 426               428 / 420 / 426
+ points at another place, W to M   145 of 302                    170 of 302
+ points at another place, M to F   6 of 302 (17, 18, 19,         6 of 302 (the same six),
+                                   295, 296, 297), each by       each by 6.92 to 6.97 mm
+                                   6.86 mm
+ points at another place, W to F   145 of 302, by 2.64 to        170 of 302, by 1.88 to
+                                   13.03 mm, middle 10.80        17.86 mm, middle 15.24
+ points' distance from the middle
+ of the ball's box, least to
+ greatest: W                       7.54 to 21.54 mm              2.64 to 21.54 mm
+           F                       12.45 to 22.09 mm             11.15 to 21.92 mm
+ So the two files' balls differ in the places of points only: no point, no triangle, no index and no stored normal was added, taken away or changed. W is whole by the facing count only: its points reach in to 7.54 and 2.64 mm from the middle (the collapse 231c197c's own message speaks of).
+
+ THE TWO TRIANGLES NAMED (area in mm2; cos of the face against the line outward from the ball's middle; over 0 is out):
+  left ball,  triangle 22, points 17, 29, 30:  W 18.45, +0.301, out | M 31.45, +0.902, out | F 18.26, -0.127, NOT OUT
+  left ball,  triangle 23, points 17, 30, 18:  W  6.97, +0.260, out | M  6.12, +0.824, out | F  4.30, -0.086, NOT OUT
+  right ball, triangle 22, points 17, 29, 30:  W  9.16, +0.105, out | M 28.31, +0.980, out | F 17.27, -0.163, NOT OUT
+  right ball, triangle 23, points 17, 30, 18:  W 10.75, +0.067, out | M  4.90, +0.983, out | F  2.52, -0.207, NOT OUT
+ Their corners, left ball (x, y, z in mm from the middle of the ball's box; r the distance from it):
+  point 17: W (-1.54, -5.73, +16.48) r 17.51 | M (-3.25, -0.73, +20.42) r 20.69 | F (-3.29, -7.58, +20.27) r 21.89
+  point 18: W (-0.00, -5.63, +15.65) r 16.63 | M (-1.40, -0.97, +20.50) r 20.57 | F (-1.40, -7.83, +20.27) r 21.78
+  point 29: W (-2.27, -3.94,  +6.01) r  7.54 | M (-8.38, -5.54, +18.11) r 20.71 | F the same as M
+  point 30: W (+1.18, -4.39,  +6.01) r  7.54 | M (+1.83, -6.26, +16.21) r 17.47 | F the same as M
+ What the numbers say: the first turn (231c197c) pushed points 29 and 30 outward by 10 to 13 mm and left 17 and 18 high (y about -0.7 to -1.0); the second (68fc84b0) set 17, 18, 19 (and 295, 296, 297, which stand at the same three places) down by 6.86 mm, to y -7.6 to -7.8, below points 29 and 30 (y -5.5 and -6.3) and forward of them (z +20.27 against +18.11 and +16.21). With 17 and 18 below and before 29 and 30, triangles 22 and 23 turn over. The right ball shows the same by its own numbers (in the output beside).
+ The other triangles on points 17, 18, 19 (21, 24, 25) face out in F on both balls.
+
+D. BESIDE, by the line's own commits, not read further: three commits later on the same line, 6adc1e6082a9 (Dec 7 12:44 PM MT), "sal(test): add B2763 (3) eyeball sclera >20deg normal-vs-radial refusal and lower-sphere guard (3/3 pass)". What that row reads and why it passed over these two triangles: NOT READ.
+
+UNKNOWN: whether the fold shows from the seat (no draw has read it); which builder's hand made each commit (both author lines are Brandon Church). NOT READ: the 633 remote branch tips not on my disk; the object 0e7741db; the film head's history.

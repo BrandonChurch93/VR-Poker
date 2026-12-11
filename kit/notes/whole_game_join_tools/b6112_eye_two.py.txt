@@ -1,0 +1,76 @@
+# B6112 (4): the two files' balls by numbers. public/assets/men/sal-head.rough.glb at
+#   W = b0abac8d8ed690a2286b81c4edf4a96ce28a8315 (the newest with both balls whole) and
+#   F = 68fc84b0af7b1a49ee55e5e7d6f9ace3fc2119c1 (the commit that brought the standing fold),
+# and, between them, M = 231c197cbf0e454683d67a226c237e959cc014f0. By git and this reader alone:
+# no checkout, no draw, no file built or changed. One blob on disk at a time, removed after its read.
+import json,struct,subprocess,os,math
+TREE='/home/user/workspace/VR-Poker'; F_='public/assets/men/sal-head.rough.glb'; TMP='/tmp/eye_hist/blob.glb'
+def git(*a): return subprocess.run(('git','-C',TREE)+a,capture_output=True,check=True,env=dict(os.environ,GIT_NO_LAZY_FETCH='1')).stdout
+def balls(c):
+    blob=git('rev-parse',c+':'+F_).decode().strip()
+    open(TMP,'wb').write(git('cat-file','blob',blob)); b=open(TMP,'rb').read(); os.remove(TMP)
+    at=12
+    while at<len(b):
+        ln,kind=struct.unpack_from('<II',b,at); body=b[at+8:at+8+ln]
+        if kind==0x4e4f534a: js=json.loads(body)
+        elif kind==0x004e4942: bn=body
+        at+=8+ln
+    def acc(i):
+        a=js['accessors'][i]; bv=js['bufferViews'][a['bufferView']]; per={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4}[a['type']]; t=a['componentType']
+        w=4 if t in(5126,5125) else 2 if t in(5123,5122) else 1
+        fmt={5126:'f',5125:'I',5123:'H',5122:'h',5121:'B',5120:'b'}[t]
+        stride=bv.get('byteStride',w*per); st=bv.get('byteOffset',0)+a.get('byteOffset',0)
+        return [struct.unpack_from('<'+fmt,bn,st+i*stride+k*w)[0] for i in range(a['count']) for k in range(per)]
+    out={}
+    for m in js['meshes']:
+        nm=str(m.get('name',''))
+        if 'eyeball' not in nm.lower(): continue
+        pr=m['primitives'][0]
+        P=acc(pr['attributes']['POSITION']); T=acc(pr['indices']); N=acc(pr['attributes']['NORMAL'])
+        tg=[(len(acc(t['POSITION']))//3) for t in pr.get('targets',[])]
+        out[nm]=dict(P=[P[3*i:3*i+3] for i in range(len(P)//3)],T=[tuple(T[3*i:3*i+3]) for i in range(len(T)//3)],N=[N[3*i:3*i+3] for i in range(len(N)//3)],prims=len(m['primitives']),targets=len(tg))
+    return blob,len(b),out
+def sub(a,b): return [a[k]-b[k] for k in range(3)]
+def cross(u,v): return [u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]]
+def dot(u,v): return sum(u[k]*v[k] for k in range(3))
+def mid(P): return [(min(p[k] for p in P)+max(p[k] for p in P))/2 for k in range(3)]
+def tri(B,t):
+    a,b,c=B['T'][t]; A,Bp,C=B['P'][a],B['P'][b],B['P'][c]; n=cross(sub(Bp,A),sub(C,A)); L=math.sqrt(dot(n,n)) or 1
+    cen=sub([(A[k]+Bp[k]+C[k])/3 for k in range(3)],mid(B['P'])); r=math.sqrt(dot(cen,cen)) or 1
+    return dict(area=0.5*L*1e6,cos=dot(n,cen)/(L*r),out=dot(n,cen)>0)
+W='b0abac8d8ed690a2286b81c4edf4a96ce28a8315'; M='231c197cbf0e454683d67a226c237e959cc014f0'; Fc='68fc84b0af7b1a49ee55e5e7d6f9ace3fc2119c1'
+D={}
+for nm,c in (('W',W),('M',M),('F',Fc)):
+    blob,size,b=balls(c); D[nm]=b; print('%s = %s blob %s %d B; ball meshes %s'%(nm,c,blob,size,sorted(b)))
+for ball in sorted(D['W']):
+    w,m,f=D['W'][ball],D['M'][ball],D['F'][ball]
+    print('\n== %s'%ball)
+    for nm,x in (('W',w),('M',m),('F',f)):
+        outs=[tri(x,t)['out'] for t in range(len(x['T']))]
+        md=mid(x['P']); rad=[math.dist(p,md)*1000 for p in x['P']]
+        print('  %s: points %d, triangles %d, primitives %d, shape targets %d; facing out %d of %d, not out %s; the points\' distance from the middle of the ball\'s box: least %.2f, greatest %.2f mm'%(nm,len(x['P']),len(x['T']),x['prims'],x['targets'],sum(outs),len(outs),[t for t,o in enumerate(outs) if not o],min(rad),max(rad)))
+    print('  index lists: W against M equal %s; M against F equal %s; W against F equal %s'%(w['T']==m['T'],m['T']==f['T'],w['T']==f['T']))
+    print('  stored normals: W against M differ at %d points; M against F at %d; W against F at %d'%tuple(sum(1 for i in range(len(a['N'])) if a['N'][i]!=b['N'][i]) for a,b in ((w,m),(m,f),(w,f))))
+    for la,a,lb,b in (('W',w,'M',m),('M',m,'F',f),('W',w,'F',f)):
+        mv=[(i,math.dist(a['P'][i],b['P'][i])*1000) for i in range(len(a['P'])) if a['P'][i]!=b['P'][i]]
+        ds=sorted(d for i,d in mv)
+        print('  points at another place, %s against %s: %d of %d%s'%(la,lb,len(mv),len(a['P']),('; moved by least %.3f, middle %.3f, greatest %.3f mm'%(ds[0],ds[len(ds)//2],ds[-1])) if mv else ''))
+        if 0<len(mv)<=8: print('     which: '+', '.join('%d by %.3f mm'%(i,d) for i,d in mv))
+    print('  THE TWO TRIANGLES NAMED (area mm2; cos of the face against the outward line; faces out):')
+    for t in (22,23):
+        print('   triangle %d, points %s: '%(t,w['T'][t])+' | '.join('%s area %.2f, cos %+.3f, %s'%(nm,tri(x,t)['area'],tri(x,t)['cos'],'out' if tri(x,t)['out'] else 'NOT OUT') for nm,x in (('W',w),('M',m),('F',f))))
+    print('  THEIR FOUR CORNERS AND THE SIX POINTS THE COMMIT NAMES (x, y, z in mm from the middle of the ball\'s box; distance from it):')
+    for i in (17,18,29,30,19,295,296,297):
+        row=[]
+        for nm,x in (('W',w),('M',m),('F',f)):
+            q=[1000*v for v in sub(x['P'][i],mid(x['P']))]; row.append('%s (%+.2f, %+.2f, %+.2f) r %.2f'%(nm,q[0],q[1],q[2],math.sqrt(dot(q,q))))
+        print('   point %3d: '%i+' | '.join(row)+' | W to F moved %.3f mm'%(1000*math.dist(w['P'][i],f['P'][i])))
+    # points of F that share a place
+    same={}
+    for i,p in enumerate(f['P']): same.setdefault(tuple(p),[]).append(i)
+    grp=[v for v in same.values() if len(v)>1 and any(i in (17,18,19,29,30,295,296,297) for i in v)]
+    print('  in F, points among those eight that stand at one place with another point:',grp if grp else 'none')
+    print('  triangles that use point 17, 18 or 19 (index, points, faces out in W / M / F):')
+    for t,tp in enumerate(w['T']):
+        if set(tp)&{17,18,19}: print('    %d %s %s / %s / %s'%(t,tp,*('out' if tri(x,t)['out'] else 'NOT' for x in (w,m,f))))
+print('\nblob left on disk:',os.path.exists(TMP))
