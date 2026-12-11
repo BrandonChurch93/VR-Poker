@@ -1,0 +1,6 @@
+INPUT bottle_rocket as served: bought.1 p (0.1800, 0.7600, 0.1500), q (0.0000, 0.7071, 0.0000, 0.7071), radius 20.00, half height 20.00, tip undefined, where table, asleep true
+INPUT bottle_rocket one second after the write to (-360, 150) turn 120: bought.1 p (-0.3600, 0.8020, 0.1500), q (0.0000, 0.8660, 0.0000, 0.5000), radius 20.00, half height 20.00, tip undefined, where table, asleep true
+INPUT bottle_rocket the other things the sum reads: 19 as served, 19 after; differ by over 0.1 mm in place, radius or half height: 0 (most 0.00 mm, none); keys p (-0.3900, 0.7440, 0.2000), radius 45.00, half height 4.00
+INPUT dice as served: bought.1 p (0.1860, 0.7480, 0.1004), q (0.0000, 0.8660, 0.0000, 0.5000), radius 8.00, half height 8.00, tip undefined, where table, asleep true
+INPUT dice one second after the write to (170, 10) turn 90: bought.1 p (0.1700, 0.7480, 0.0220), q (0.0000, 0.7071, 0.0000, 0.7071), radius 8.00, half height 8.00, tip undefined, where table, asleep true
+INPUT dice the other things the sum reads: 19 as served, 19 after; differ by over 0.1 mm in place, radius or half height: 0 (most 0.00 mm, none); keys p (-0.3900, 0.7440, 0.2000), radius 45.00, half height 4.00
