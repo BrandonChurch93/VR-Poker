@@ -1,0 +1,29 @@
+under_rise_words.txt -- THE WORDS OF THE READ under_rise_read.py, WRITTEN AND PUSHED BEFORE THE TOOL EXISTS.
+By /root/vince_head_second, Dec 10, 2026; named to the lead in Report 287 as read (ii): addenda AA's and AB's split, on the rows UNDER the lips'
+line. KNOWN BEFORE THESE WORDS, from addendum X's outputs (page_steps_read.py part (b)), close view: the band UNDER the line by the row's own
+rule stands at 3.0 px (rough) and 7.5 px (film) on the lit still, 27.0 and 34.0 px once the colour step and the curve are taken back, 26.0 and
+30.0 px on the unlit drawn colour. NOT known before these words: any number of the three made pictures under the line, and any number of the
+light's share k under the line. A read by files and kept stills alone: no make, no draw, no build, no test; it writes prints alone; it rules
+nothing, moves no bar, calls no row met; no file of any tree is changed.
+
+TAKES IN: what band_dark_read.py takes in (page_steps_read.py's own lines up to its part (b)), for the px of each column from the px next under
+  its line down to its skin rows under the line (close: rows 1 to 78, the skin rows 67 to 78; seat: rows 1 to 13, the skin rows 11 to 13), and
+  that tool's rule for the band under the line (downward from the line, a px counts while its q is at or over the column's skin q under the
+  line plus 2.0; at most 65 px at the close view, 9 at the seat view).
+THE MODEL, as band_dark_words.txt says it: X = k x a x lamp x grade; k_s and a_s are the column's means over its skin rows UNDER the line.
+  The three made pictures, each run forward through the curve and the colour step (not rounded to 8 bits): BOTH = forward(k x a x lamp x grade);
+  PAINT = forward(k_s x a x lamp x grade), the light held even; LIGHT = forward(k x a_s x lamp x grade), the paint held even.
+GIVES OUT, no line cut:
+ (1) THE BAND UNDER THE LINE by the rule, its height by column (middle, least, greatest, columns with 0) on: the lit still, BOTH, PAINT, LIGHT.
+ (2) BY ROW from the line (close: 1 to 40; seat: all rows under the line): the middle over the columns of k / k_s, of the paint's Lum against
+     the column's skin, and of the rise of q over the column's skin q on the lit still, BOTH, PAINT, LIGHT.
+WHAT WOULD COUNT (no bar of the table, and it moves none), close view, each tier, on (1):
+ U0: if BOTH's middle is not within 1.0 px of the lit still's as this tool counts it: the model does not give the lower band back; U1 to U3
+     are NOT read: UNKNOWN.
+ U1: if PAINT's middle is 20.0 px or more and BOTH's is half of PAINT's or less: THE LIGHT UNDER THE LINE, THROUGH THE PAGE'S CURVE, CAN BE
+     WRITTEN AS NARROWING THE LOWER BAND from what the paint alone would show under an even light.
+ U2: if PAINT's middle is within 1.0 px of BOTH's: the light does NOT narrow it; an even light gives the same band.
+ U3: any other pair: BETWEEN; said with both numbers; UNKNOWN.
+ At the seat view U0 to U3 are not read; (1) and (2) are printed.
+A model that fits is no proof of what the page does on each sample. NOT in the model: the other lights' colours, any shine, the mean of the
+tier's samples, the lens's blur, the 8-bit rounding. No word is said on how a still reads to the eye. I mend nothing and offer no bar.
