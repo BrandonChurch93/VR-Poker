@@ -13,7 +13,7 @@ grid = lambda v: (int(np.rint(16 * v[0] - 8)) + 8, 11520 - (int(np.rint(16 * (72
 tally = {}
 for tick, (shown, told) in PX.items():
     F = FAR[tick]; S = F['px'](F['W'] + dP @ F['M'].T)
-    sets = [('head', S, T, kind)] + [(nm, St, It, np.zeros(len(It), int)) for nm, (St, It) in zip(F['tnames'], F['teeth'])]
+    sets = [('head', S, T, kind)] + [(nm, St, It, np.zeros(len(It), int)) for nm, (St, It) in zip([q['name'] for q in json.load(open('%s/rough.pose.on.%d.json' % (ns['argv'][4], tick)))['meshes'] if q['name'] in ('teeth_upper', 'teeth_lower')], F['teeth'])]  # second push: the first (70a75b29) stopped on a name the laying does not keep (KeyError tnames); the teeth's names read as t2_dots9.py reads them
     for what, lst in (('shown by the still, not foretold', shown), ('foretold, not shown by the still', told)):
         for (x, y) in lst:
             print('tick %d, px %d,%d (%s):' % (tick, x, y, what)); takes = 0; noskin = 0; second = 0
