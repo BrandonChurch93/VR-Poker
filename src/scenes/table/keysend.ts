@@ -116,6 +116,19 @@ export const keysLost = (things: ThingsSlice, dealer: ManName): void => {
 export const stepKeysTaken = (things: ThingsSlice, sal: Readonly<ManState>, dealer: ManName, tick: number, clock: ClockNumbers): void => {
   const t = keysIn(things);
   if (!t || t.owner !== dealer || typeof t.data.takeX !== "number" || typeof t.data.takeZ !== "number" || !liesAsStaked(t)) return;
+  // Asked again (the lead's B6039 (5), way A): the place found on keys_lost may have been found on a tick when
+  // something on its way lay at the usual place, so the search stepped aside toward his money. On each tick of
+  // his "take the keys" until the way begins the search is asked once more, the keys read as nobody's as on
+  // keys_lost, and the answer nearer his point is kept. What this does not cure: a pile that stands at the
+  // place when the way begins.
+  const point = takenPoint(dealer);
+  t.owner = null;
+  const again = freePlaceNear(things, t.id, point, REST_CLEAR_M);
+  t.owner = dealer;
+  if (again && hyp2(again[0] - point[0], again[1] - point[1]) < hyp2(t.data.takeX - point[0], t.data.takeZ - point[1])) {
+    t.data.takeX = again[0];
+    t.data.takeZ = again[1];
+  }
   const marks = marksOf(sal, dealer);
   let grab = -1;
   for (const m of marks) if (m.mark === "grab") grab = m.tick;
