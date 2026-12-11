@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig, type Tier } from "../../../core/config";
 import type { ManState, World } from "../../../core/world";
 import { applyBody, bodyOf, mountHead, type Body } from "../../../faces/body";
-import { faceAt } from "../../../faces/face";
+import { faceAt, turnAt } from "../../../faces/face";
 import { seatHeadYawBounds } from "../../../faces/live";
 import { applyFace, type Head } from "../../../faces/head";
 import type { Face, Performance } from "../../../faces/types";
@@ -333,7 +333,15 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         poseDrawn(drawn);
         root.updateMatrixWorld(true);
       };
-      const faceOf = (at: number, offNow: number | LookOff, held: { lo: number; hi: number; weight: number } | null = null, pace: Pace | null = null): Face => {
+      // THE PACE'S READS ASK THE TURN ALONE (the lead's B3302, B3307 (2) and B6344 (3), Dec 11, 2026; scratch trial; the
+      // row: tests/men.facereads). A read of the pace keeps one number of the look, the shoulders' turn. With
+      // `turnAlone` the same two asks are made from the same two seats of the faces' `turnAt` (src/faces/face.ts: the
+      // head's and the shoulders' turn after the seat's bound, no lids, shapes, darts or mouth), and the breath's own
+      // world is not asked. What comes back holds `head` and `shoulders` and nothing else: `keptIn`, `lookEased`,
+      // `lookPaced` and the faces' `applyBody` read no other part. MEASURED on feff06f0 before this was written: on
+      // 402,154 asks (two nights of the game's own readers; this row's own drawings) `turnAt` gave the three numbers
+      // of `faceAt` to the last bit.
+      const faceOf = (at: number, offNow: number | LookOff, held: { lo: number; hi: number; weight: number } | null = null, pace: Pace | null = null, turnAlone = false): Face => {
         let face: Face;
         if (head.eyes.left && head.eyes.right) {
           _v.copy(head.eyes.left.getWorldPosition(_a)).add(head.eyes.right.getWorldPosition(_b)).multiplyScalar(0.5);
@@ -352,8 +360,8 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         // commit 0179ee56 on, as Sal's and Donnie's man.ts pass it there). Laid in by a spread so that this file
         // compiles before and after the face's type names it.
         const laugh = s.action === "laugh" ? { since: s.actionSince, until: s.actionUntil, open: told.mouthOpen } : undefined;
-        const faceOf = (w: Readonly<typeof world>): Face =>
-          faceAt({
+        const faceOf = (w: Readonly<typeof world>): Face => {
+          const asked: Parameters<typeof faceAt>[0] = {
             man: "Vince",
             world: w,
             tick: at,
@@ -364,10 +372,12 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
             body: { puff: told.puff, smile: told.smile, brow: told.brow, ...(laugh ? { laugh } : {}) },
             stepped: man.stepped,
             head: head.numbers,
-          });
+          };
+          return turnAlone ? (turnAt(asked) as Face) : faceAt(asked);
+        };
         // His face's row (src/scenes/men/facerow.ts; the lead's B2279 (2)): his face takes a row up on the tick his
         // step first reads it; his body's `s` keeps the puppet step, and so does the breath, which lifts his chest.
-        const read = (): Face => (rowWorld === world ? faceOf(world) : withBodyBreath(faceOf(rowWorld), faceOf(world)));
+        const read = (): Face => (rowWorld === world || turnAlone ? faceOf(rowWorld) : withBodyBreath(faceOf(rowWorld), faceOf(world)));
         face = eased(keptIn(read(), held), offNow, pace);
         if (head.eyes.left && head.eyes.right) {
           // Read a second time from where his eyes stand once the neck, the head and the shoulders have taken
@@ -397,6 +407,9 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         }
         return face;
       };
+      /** The shoulders' turn of the look alone, for the pace's reads: `faceOf` with `turnAlone`. */
+      const turnOf = (at: number, offNow: number | LookOff, held: { lo: number; hi: number; weight: number } | null = null, pace: Pace | null = null): number =>
+        faceOf(at, offNow, held, pace, true).shoulders.yaw;
       // Through a sip the look's whole turn stays inside the bound the faces' reader gave on the pose of the sip's
       // first step (the lead's B2010 (2)): the reader holds a look past the seat's bound by where the mount stands
       // (src/faces/live.ts, seatHeadYawBounds), and the sip's own steps turn the mount, so on the later steps the
@@ -468,7 +481,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
             poseDrawn(cameIn.before);
             settle();
             const at = Math.min(lookTickBefore(st), lookTickBefore({ actionSince: cameIn.since, lookSince: st.lookSince }));
-            paceWas = { before: faceOf(at, wasSip ? 0 : lookOffsAt(sips, cameIn.before, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince), heldWas).shoulders.yaw, band: cameIn.band, sip: wasSip };
+            paceWas = { before: turnOf(at, wasSip ? 0 : lookOffsAt(sips, cameIn.before, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince), heldWas), band: cameIn.band, sip: wasSip };
           }
         }
         poseDrawn(was);
@@ -483,7 +496,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         const lookTick = lookTickBefore(st);
         const stepFrom = lookTick >= st.actionSince ? st.actionSince : st.before ? st.before.since : lookTick;
         const heldTick = man.stepped ? lookTick : lookTick - sinceBodyStep(lookTick, stepFrom, k);
-        const before = faceOf(heldTick, sip || entered.step > 0 ? 0 : lookOffsAt(sips, was, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince), heldNow ?? heldWas, paceWas).shoulders.yaw;
+        const before = turnOf(heldTick, sip || entered.step > 0 ? 0 : lookOffsAt(sips, was, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince), heldNow ?? heldWas, paceWas);
         backToDrawn();
         return before;
       };
@@ -529,7 +542,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         poseDrawn(cameIn.before);
         settle();
         const at = Math.min(lookTickBefore(st), lookTickBefore({ actionSince: cameIn.since, lookSince: st.lookSince }));
-        const before = faceOf(at, 0, heldWas).shoulders.yaw;
+        const before = turnOf(at, 0, heldWas);
         backToDrawn();
         const band = shouldersBandAt(d.step + 1);
         return band < SHOULDERS_BAND_MOST_RAD ? { before, band, sip: true } : null;
@@ -562,7 +575,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         // moved by it; tests/men.joinread holds his body's asks of his face to his sum's and says what was MEASURED.
         const joinTick = lookTickBefore({ actionSince: st.actionSince + entered.step * k, lookSince: st.lookSince });
         const heldJoinTick = man.stepped ? joinTick : joinTick - sinceBodyStep(joinTick, st.actionSince, k);
-        const before = faceOf(heldJoinTick, 0, heldWalk, walkPace).shoulders.yaw;
+        const before = turnOf(heldJoinTick, 0, heldWalk, walkPace);
         backToDrawn();
         return { before, band: joinBandOf(st, k, names, entered, steps - entered.step, st === s ? s.actionUntil : undefined), sip };
       };
@@ -631,7 +644,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
             const walkPace: Pace | null = out !== undefined ? out : band < SHOULDERS_BAND_MOST_RAD ? { before: paceBeforeOf(cameOf, walked, sipWas, heldWalk), band, sip: sipWas } : null;
             poseDrawn(d);
             root.updateMatrixWorld(true);
-            return faceOf(walkTick, lookOffsAt(sips, d, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince), heldWalk, walkPace).shoulders.yaw;
+            return turnOf(walkTick, lookOffsAt(sips, d, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince), heldWalk, walkPace);
           }
           root.updateMatrixWorld(true);
           // THE WAY'S START IS READ AS THE TICK BEFORE WAS DRAWN (the lead's B5250 (3), Dec 9, 2026: "the smallest change
@@ -644,7 +657,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
           const startTick = lookTickBefore(s);
           const startFrom = startTick >= s.actionSince ? s.actionSince : s.before ? s.before.since : startTick;
           const heldStartTick = man.stepped ? startTick : startTick - sinceBodyStep(startTick, startFrom, k);
-          return faceOf(heldStartTick, lookOffsAt(sips, d, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince)).shoulders.yaw;
+          return turnOf(heldStartTick, lookOffsAt(sips, d, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince));
         };
       }
       // The breath act's dip of the head, on top of the face's own pitch (not on a face a bench or test gave); the neck takes its share in `applyBody`.

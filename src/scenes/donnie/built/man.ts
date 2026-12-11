@@ -5,7 +5,7 @@ import { lookTickBefore, makeReach, type Reach, type Reached, type ThingsOf } fr
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
 import { applyBody, bodyOf, mountHead, type Body } from "../../../faces/body";
-import { faceAt } from "../../../faces/face";
+import { faceAt, turnAt } from "../../../faces/face";
 import { applyFace, type Head } from "../../../faces/head";
 import type { ManState } from "../../../core/world";
 import type { Face, FaceWorld, Performance } from "../../../faces/types";
@@ -302,7 +302,15 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       poseDrawn(drawn);
       root.updateMatrixWorld(true);
     };
-    const faceOf = (at: number, offNow: number | LookOff, pace: Pace | null = null): Face => {
+    // THE PACE'S READS ASK THE TURN ALONE (the lead's B3302, B3307 (2) and B6344 (3), Dec 11, 2026; scratch trial; the
+    // row: tests/men.facereads). A read of the pace keeps one number of the look, the shoulders' turn. With
+    // `turnAlone` the same two asks are made from the same two seats of the faces' `turnAt` (src/faces/face.ts: the
+    // head's and the shoulders' turn after the seat's bound, no lids, shapes, darts or mouth), and the breath's own
+    // world is not asked. What comes back holds `head` and `shoulders` and nothing else: `keptIn`, `lookEased`,
+    // `lookPaced` and the faces' `applyBody` read no other part. MEASURED on feff06f0 before this was written: on
+    // 402,154 asks (two nights of the game's own readers; this row's own drawings) `turnAt` gave the three numbers
+    // of `faceAt` to the last bit.
+    const faceOf = (at: number, offNow: number | LookOff, pace: Pace | null = null, turnAlone = false): Face => {
       let face: Face;
       if (head && head.eyes.left && head.eyes.right) {
         _v.copy(head.eyes.left.getWorldPosition(_a)).add(head.eyes.right.getWorldPosition(_b)).multiplyScalar(0.5);
@@ -322,8 +330,8 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       const up = _b.set(0, 1, 0).applyQuaternion(_want).toArray();
       const told = faceBodyOf(s, tick, world.seed, DONNIE, c, man.stepped);
       let eyeHalfM: number | undefined;
-      const faceOf = (w: Readonly<typeof world>): Face =>
-        faceAt({
+      const faceOf = (w: Readonly<typeof world>): Face => {
+        const asked: Parameters<typeof faceAt>[0] = {
           man: "Donnie",
           world: w,
           tick: at,
@@ -339,10 +347,12 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
           },
           stepped: man.stepped,
           head: head?.numbers,
-        });
+        };
+        return turnAlone ? (turnAt(asked) as Face) : faceAt(asked);
+      };
       // His face's row (src/scenes/men/facerow.ts; the lead's B2279 (2)): his face takes a row up on the tick his
       // step first reads it; his body's `s` keeps the puppet step, and so does the breath, which lifts his chest.
-      const read = (): Face => (rowWorld === world ? faceOf(world) : withBodyBreath(faceOf(rowWorld), faceOf(world)));
+      const read = (): Face => (rowWorld === world || turnAlone ? faceOf(rowWorld) : withBodyBreath(faceOf(rowWorld), faceOf(world)));
       // The first read takes the shoulders' share for the head too; the second, drawn, the head's own (the lead's B3938).
       face = eased(read(), typeof offNow === "number" ? offNow : offNow.off, pace);
       if (head && head.eyes.left && head.eyes.right) {
@@ -373,6 +383,8 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       }
       return face;
     };
+    /** The shoulders' turn of the look alone, for the pace's reads: `faceOf` with `turnAlone`. */
+    const turnOf = (at: number, offNow: number | LookOff, pace: Pace | null = null): number => faceOf(at, offNow, pace, true).shoulders.yaw;
     // The look's turn of the shoulders paced after a change of action (src/scenes/men/drawn.ts, `shouldersBandAt`):
     // where it stood on the step before the action's first, read as that step was drawn (in a sip: before the
     // sip's taking-off, which is laid on the paced turn).
@@ -416,7 +428,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
           poseDrawn(cameIn.before);
           settle();
           const at = Math.min(lookTickBefore(st), lookTickBefore({ actionSince: cameIn.since, lookSince: st.lookSince }));
-          paceWas = { before: faceOf(at, wasSip ? 0 : lookOffAt(sips, cameIn.before, SIP_RELEASE.Donnie)).shoulders.yaw, band: cameIn.band, sip: wasSip };
+          paceWas = { before: turnOf(at, wasSip ? 0 : lookOffAt(sips, cameIn.before, SIP_RELEASE.Donnie)), band: cameIn.band, sip: wasSip };
         }
       }
       poseDrawn(was);
@@ -433,7 +445,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       const lookTick = lookTickBefore(st);
       const stepFrom = lookTick >= st.actionSince ? st.actionSince : st.before ? st.before.since : lookTick;
       const heldTick = man.stepped ? lookTick : lookTick - sinceBodyStep(lookTick, stepFrom, k);
-      const before = faceOf(heldTick, sip || entered.step > 0 ? 0 : lookOffAt(sips, was, SIP_RELEASE.Donnie), paceWas).shoulders.yaw;
+      const before = turnOf(heldTick, sip || entered.step > 0 ? 0 : lookOffAt(sips, was, SIP_RELEASE.Donnie), paceWas);
       backToDrawn();
       return before;
     };
@@ -471,7 +483,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       poseDrawn(cameIn.before);
       settle();
       const at = Math.min(lookTickBefore(st), lookTickBefore({ actionSince: cameIn.since, lookSince: st.lookSince }));
-      const before = faceOf(at, 0).shoulders.yaw;
+      const before = turnOf(at, 0);
       backToDrawn();
       const band = shouldersBandAt(d.step + 1);
       return band < SHOULDERS_BAND_MOST_RAD ? { before, band, sip: true } : null;
@@ -513,7 +525,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       // tests/men.pacejoin.
       const joinTick = lookTickBefore({ actionSince: st.actionSince + entered.step * k, lookSince: st.lookSince });
       const heldJoinTick = man.stepped ? joinTick : joinTick - sinceBodyStep(joinTick, st.actionSince, k);
-      const before = faceOf(heldJoinTick, 0, walkPace).shoulders.yaw;
+      const before = turnOf(heldJoinTick, 0, walkPace);
       backToDrawn();
       return { before, band: joinBandOf(st, k, names, entered, steps - entered.step, st === s ? s.actionUntil : undefined), sip };
     };
@@ -644,7 +656,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
                 const startTick = lookTickBefore(s);
                 const startFrom = startTick >= s.actionSince ? s.actionSince : s.before ? s.before.since : startTick;
                 const heldStartTick = man.stepped ? startTick : startTick - sinceBodyStep(startTick, startFrom, k);
-                yaw = known ? faceOf(walkTick, lookOffAt(sips, d, SIP_RELEASE.Donnie), walkPace).shoulders.yaw : faceOf(heldStartTick, lookOffAt(sips, d, SIP_RELEASE.Donnie)).shoulders.yaw;
+                yaw = known ? turnOf(walkTick, lookOffAt(sips, d, SIP_RELEASE.Donnie), walkPace) : turnOf(heldStartTick, lookOffAt(sips, d, SIP_RELEASE.Donnie));
               }
               yawOnTop(chest, yaw);
               riseOnTop(chest, breathM);
