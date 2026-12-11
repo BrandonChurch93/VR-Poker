@@ -1,4 +1,4 @@
-ADDENDUM W TO THE NOT MET FILE -- written 7:20:58 PM MT by loose_words_addendum.sh (pushed before its run). Addenda M and N (reported in
+ADDENDUM W TO THE NOT MET FILE -- written 7:21:56 PM MT by loose_words_addendum.sh (pushed before its run). Addenda M and N (reported in
 one of Reports 276 to 279; which, I do not read again here) carry words that are not numbers. Here each such word stands quoted with the numbers of its own rows beside it, every still
 on its own, taken by awk from the two whole per-still prints (black_lip_read.print.txt, 99 lines, 17758 B, blob ab3c6acd145f51f1095c3710377feda405d10025;
 black_close_read.print.txt, 99 lines, 34829 B, blob 1ad7c8b61a01079c49863380fba946dea9ae4f94). No still is opened, nothing is run
@@ -52,5 +52,8 @@ PART 3. THE WORDS, each quoted as it stands in its addendum, and what stands for
    the 16; the least share is 2631 of 2787 = 94.4 in 100.
 7. Addendum N, "the close stills read as the seat's did (addendum M)": that sentence names no number and none stands for it here. It is to be read
    as no more than this: parts 1 and 2 above, side by side. Whether the two views agree in any measure is not summed: UNKNOWN.
-8. Nothing else of M or N is touched. The fifth make stays CLOSED, NOT MET by name; rough U1 stays NOT MET by name on the placed rough; nothing
+9. Addendum J, word J2, "The placed pair's stills: the few px so counted stand at 0.45 to 0.80" (seat view; the px the reader counts as upper lip
+   by its test, the 28 columns; from upper_floor.print.txt's side by side lines, 193 lines, 29465 B, blob 72f23714decb1a745eff7112db060b97ec22299b):
+   rough 7 stills, the px counted on each in the print's order 3, 4, 3, 3, 3, 3, 14, so 3 to 14; film 7 stills, the px counted on each in the print's order 4, 4, 3, 3, 3, 4, 19, so 3 to 19. The word "few" is to be read as these.
+8. Nothing else of M, N or J is touched. The fifth make stays CLOSED, NOT MET by name; rough U1 stays NOT MET by name on the placed rough; nothing
    is placed, named or laid; no bar is offered.
