@@ -45,3 +45,17 @@ Tree ad2d9f1e, 0 changed.
 2. The places: `/tmp/wp/fo44/places.json`, { "places": { "<order>": [numbers in the list, 1 the first] } }.
    Without that file the tool prints one line and ends before any world is made.
 3. The forecast, pushed first.
+
+## Added 4:10 PM MT: a thing that moved is said (still NOT RUN)
+
+Why: on record (fromover.ad2d9f1e.txt, the first read) the bottle had moved before the hold in 10 of 10
+right-hand starts at place 1 of quarters and of flare. My cloth tools stop reading a thing once it has moved
+0.1 mm, so their "nothing inside" says nothing on a knocked thing. The tool as first written named a move of
+glass.You and of the bottle alone, with its tick.
+
+What the tool prints now, for every standing thing (not flat, on the table at the take's start, not of the
+order): the tick it moved, whether that is BEFORE the hold, on or after it, or the thing was never held, and
+how far it lies from its place at the last tick read; and in each place's sum, in how many starts each thing
+moved and in how many of them before the hold. No other line of the tool is changed (24 lines differ, 3 of them its own words at the top, counted
+by diff). Typecheck alone: tsc 0 lines for the file, esbuild exit 0 (MEASURED). NOT RUN: that the new lines print
+what they say is BY FILE, my reading of my own lines.

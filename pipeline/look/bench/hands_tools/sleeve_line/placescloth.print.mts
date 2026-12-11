@@ -16,6 +16,9 @@
 //   INSIDE, as on record: the faces sampled every 4 mm at the most against each thing that stands on the table,
 //   is not flat, is not of the order, is held by neither hand and has not moved 0.1 mm since the take's start
 //   (undercloth.print.mts, its very lines): a sample within the thing's radius, under its top, over its bottom.
+//   A THING THAT MOVED (added 4:10 PM, not in undercloth): every standing thing that moves 0.1 mm is no longer
+//   read; it is NAMED in the start's line with its tick, whether that is before the hold, and how far it lies
+//   from its place at the last tick read; the sum counts them. So a knocked thing is said, not passed in silence.
 //   THE LEAST WAY to the outline of each thing WATCHED (glass.You, whiskey_bottle), by faces split to under
 //   0.5 mm across (elbowcloth.print.mts, its very lines): the least over the ticks, its tick, and whether it is
 //   14 mm or more on every tick read.
@@ -131,7 +134,7 @@ const far = (o: Thing, x: number, y: number, z: number): number => {
 };
 type Row = { ticks: number; first: number; last: number; most: number; deep: number; deepTick: number; deepRest: number };
 type Way = { least: number; tick: number; read: number; under: number; moved: number };
-type Start = { laid: boolean; off: number; held: number; rows: Map<string, Row>; ways: Map<string, Way> };
+type Start = { laid: boolean; off: number; held: number; rows: Map<string, Row>; ways: Map<string, Way>; movedAt: Map<string, number> };
 
 const main = async (): Promise<void> => {
   if (!fs.existsSync(PLACES_FILE)) { console.log(`PLACESCLOTH NO PLACES GIVEN (${PLACES_FILE} is not there): no world made, nothing posed`); return; }
@@ -214,6 +217,8 @@ const main = async (): Promise<void> => {
           const bought = new Set(world.things.list.filter((x) => x.id.startsWith("bought")).map((x) => x.id));
           const at0 = new Map<string, Vec3>();
           for (const o of tablePort.all(world)) at0.set(o.id, [o.p[0], o.p[1], o.p[2]]);
+          // the standing things at the take's start (not flat, on the table, not of the order): one that MOVES is said
+          const stood = new Set(tablePort.all(world).filter((o) => !o.flat && o.where === "table" && !bought.has(o.id)).map((o) => o.id));
           const me = at0.get(id);
           const off = me ? Math.min(...b.want().map((w) => Math.hypot(w[0] - me[0], w[1] - me[2])), Infinity) : Infinity;
           const laid = off <= LAID_M;
@@ -275,20 +280,27 @@ const main = async (): Promise<void> => {
             if (holdTick < 0 && world.hands[side].holds === id) holdTick = i;
             if (holdTick >= 0 && i >= holdTick + 2 * hz) break;
           }
-          done.push({ laid, off, held: holdTick, rows, ways });
+          const movedAt = new Map([...moved.entries()].filter(([key]) => stood.has(key)));
+          const endAll = tablePort.all(world);
+          const movedWay = (key: string): string => { const o = endAll.find((x) => x.id === key); const p0 = at0.get(key); return o && p0 ? `${mm(Math.hypot(o.p[0] - p0[0], o.p[1] - p0[1], o.p[2] - p0[2]))} mm from its place at the last tick read` : "gone at the last tick read"; };
+          const when = (i: number): string => (holdTick < 0 ? "the thing never held" : i < holdTick ? "BEFORE the hold" : "on or after the hold");
+          const msaid = [...movedAt.entries()].filter(([key]) => !WATCHED.includes(key)).map(([key, i]) => `${key} on tick ${i} (${when(i)}; ${movedWay(key)})`).join(", ");
+          done.push({ laid, off, held: holdTick, rows, ways, movedAt });
           const said = [...rows.entries()].map(([key, r]) => `${key} on ${r.ticks} ticks (${r.first} to ${r.last}), the most under its top ${mm(r.deep)} mm at tick ${r.deepTick}, at ${mm(r.deepRest)} mm along the cloth at rest, the most samples ${r.most}`).join("; ");
-          const wsaid = [...ways.entries()].map(([key, y]) => `${key}: ${y.read ? `the least way ${mm(y.least)} mm at tick ${y.tick}, under 14 mm on ${y.under} of ${y.read} ticks read` : "NOT READ on any tick"}${y.moved >= 0 ? `, MOVED on tick ${y.moved} and not read after` : ", did not move"}`).join("; ");
-          console.log(`PLACESCLOTH ${order} place ${k} ${side} ${seed}: the thing ${id} at [${me ? `${me[0].toFixed(4)}, ${me[2].toFixed(4)}` : "?"}], ${Number.isFinite(off) ? mm(off) : "?"} mm from the place's landing (${laid ? "LAID" : "NOT LAID THERE"}; ${b.tried()} places tried on the tick of the buy); ${holdTick >= 0 ? `held on tick ${holdTick}` : "NEVER HELD"}; the cloth inside: ${said || "nothing"}; ${wsaid}`);
+          const wsaid = [...ways.entries()].map(([key, y]) => `${key}: ${y.read ? `the least way ${mm(y.least)} mm at tick ${y.tick}, under 14 mm on ${y.under} of ${y.read} ticks read` : "NOT READ on any tick"}${y.moved >= 0 ? `, MOVED on tick ${y.moved} (${when(y.moved)}; ${movedWay(key)}) and not read after` : ", did not move"}`).join("; ");
+          console.log(`PLACESCLOTH ${order} place ${k} ${side} ${seed}: the thing ${id} at [${me ? `${me[0].toFixed(4)}, ${me[2].toFixed(4)}` : "?"}], ${Number.isFinite(off) ? mm(off) : "?"} mm from the place's landing (${laid ? "LAID" : "NOT LAID THERE"}; ${b.tried()} places tried on the tick of the buy); ${holdTick >= 0 ? `held on tick ${holdTick}` : "NEVER HELD"}; the cloth inside: ${said || "nothing"}; ${wsaid}; other standing things that MOVED (not read after): ${msaid || "none"}`);
         }
         const inOf = (key: string): Start[] => done.filter((s) => s.rows.has(key));
         const wsum = WATCHED.map((key) => {
           const ys = done.map((s) => s.ways.get(key)!).filter((y) => y.read > 0);
           const ins = inOf(key);
-          return `${key}: the cloth inside in ${ins.length}${ins.length ? ` (the most under its top ${rng(ins.map((s) => s.rows.get(key)!.deep))} mm)` : ""}; the least way ${rng(ys.map((y) => y.least))} mm in ${ys.length} read; 14 mm or more on every tick read in ${ys.filter((y) => y.under === 0).length}; moved in ${done.filter((s) => s.ways.get(key)!.moved >= 0).length}`;
+          return `${key}: the cloth inside in ${ins.length}${ins.length ? ` (the most under its top ${rng(ins.map((s) => s.rows.get(key)!.deep))} mm)` : ""}; the least way ${rng(ys.map((y) => y.least))} mm in ${ys.length} read; 14 mm or more on every tick read in ${ys.filter((y) => y.under === 0).length}; moved in ${done.filter((s) => s.ways.get(key)!.moved >= 0).length} (before the hold in ${done.filter((s) => s.ways.get(key)!.moved >= 0 && s.held >= 0 && s.ways.get(key)!.moved < s.held).length})`;
         }).join("; ");
+        const mo = new Map<string, [number, number]>();
+        for (const s of done) for (const [key, i] of s.movedAt) if (!WATCHED.includes(key)) { const v = mo.get(key) ?? [0, 0]; v[0]++; if (s.held >= 0 && i < s.held) v[1]++; mo.set(key, v); }
         const others = new Map<string, number>();
         for (const s of done) for (const key of s.rows.keys()) if (!WATCHED.includes(key)) others.set(key, (others.get(key) ?? 0) + 1);
-        console.log(`PLACESCLOTH SUM ${order} place ${k} [${place.at[0]}, ${place.at[1]}] ${side}: ${done.length} starts; laid at the place in ${done.filter((s) => s.laid).length} (off ${rng(done.map((s) => s.off).filter(Number.isFinite))} mm); held in ${done.filter((s) => s.held >= 0).length}; ${wsum}; the cloth inside other things: ${others.size ? [...others.entries()].sort().map(([key, n]) => `${key} in ${n}`).join(", ") : "none"}`);
+        console.log(`PLACESCLOTH SUM ${order} place ${k} [${place.at[0]}, ${place.at[1]}] ${side}: ${done.length} starts; laid at the place in ${done.filter((s) => s.laid).length} (off ${rng(done.map((s) => s.off).filter(Number.isFinite))} mm); held in ${done.filter((s) => s.held >= 0).length}; ${wsum}; the cloth inside other things: ${others.size ? [...others.entries()].sort().map(([key, n]) => `${key} in ${n}`).join(", ") : "none"}; other standing things that moved: ${mo.size ? [...mo.entries()].sort().map(([key, v]) => `${key} in ${v[0]} (before the hold in ${v[1]})`).join(", ") : "none"}`);
       }
       // the list put back as it was
       list.splice(0, list.length, ...orig);
