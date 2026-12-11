@@ -27,7 +27,7 @@ for V, x0, w, h in ((A, 8, AW, AH), (B, 8 + AW + GAP, BW, BH)):
     for r in np.where(zone)[0]:
         x, y = V(P[r]); k = 3 if part[r] == 4 else 1; d.ellipse((x - k, y - k, x + k, y + k), fill=COL.get(int(part[r]), (0, 0, 0)))
     for a, c in OVER: d.line(V(P[a]) + V(P[c]), fill=(220, 0, 0), width=3)
-for (a, c), (dx, dy) in zip(OVER, ((-150, 30), (22, 30))):
+for (a, c), (dx, dy) in zip(OVER, ((-230, 0), (22, 30))):
     x, y = A((P[a] + P[c]) / 2); d.text((x + dx, y + dy), f"{a} to {c}", fill=(220, 0, 0), font=f)
 d.line((8 + 6, TOP + AH - 10, 8 + 6 + 10 * S, TOP + AH - 10), fill=(0, 0, 0), width=2); d.text((8 + 6 + 10 * S + 6, TOP + AH - 18), "10 mm", fill=(0, 0, 0), font=f)
 y = TOP + max(AH, BH) + 10; x = 8
