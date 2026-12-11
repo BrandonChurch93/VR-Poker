@@ -1430,3 +1430,42 @@ FITTED FILE: it calls nothing MET. Forecast:
   point the fit moved at rest (over 0.01 mm).
 - T5: the reader's rows agree with the record of 6a88dcff7
   (16,302; 3,143; 790; 717).
+
+## Rows on points the fit keeps: the read (4:53 PM MT). T1 to T5 held
+
+A READ THAT TAKES IN A FITTED FILE: it calls nothing MET.
+MEASURED by file, no make, no fit run. Reader at cc841aa67,
+committed before its run; record b6437/b6551_shape_normal_rows_
+whose_points_the_fitted_file_keeps_the_laughs_14_film_ecafd11e_
+beside_2da45963.json. Film ecafd11e (NOT FITTED) beside the
+scratch fitted film 2da45963 (in no commit). The laugh's 14.
+Not read against his records: none of his counts it.
+
+| place | skin points; kept; not kept | rows; on kept points; on points not kept | kept rows on a point moved at rest |
+|---|---|---|---|
+| all of the skin | 10,898; 10,332; 566 | 16,302; 14,724 (90.3 %); 1,578 | 971 |
+| the lips' box | 849; 680; 169 | 3,143; 2,568 (81.7 %); 575 | 971 |
+| the -x end | 190; 150; 40 | 790; 613 (77.6 %); 177 | 227 |
+| the +x end | 173; 142; 31 | 717; 605 (84.4 %); 112 | 288 |
+
+- T1 held (81.7). T2 held (90.3). T3 held (77.6 and 84.4). T4
+  held: 971 of the lips' box's 2,568 kept rows (37.8 in 100)
+  stand on a point the fit moved at rest. T5 held: the rows
+  agree with 6a88dcff7's record.
+- every skin point the fit moved at rest lies in the lips' box
+  (187 in all of the skin, 187 in the box); the largest move is
+  1.0 mm.
+- of the 566 skin points the fitted file does not keep, 169
+  rest in the lips' box and 397 elsewhere.
+What it says for "what stands in the way", by sum only: of the
+laugh's 14's rows by the lips' box, 575 would have no point to
+stand on after the fit, and 971 more would stand on a point
+whose rest place the fit has changed, so a normal's row made on
+the head file NOT FITTED would not be that point's after the
+fit. Rows that pass both: 2,568 - 971 = 1,597 of 3,143. The
+kept rows are 35,952 B at 14 B a row, 12,840 B at 5.
+Limits: "kept" is by uv alone (within 1e-6) on a point a fitted
+triangle uses; which step of the fit took a point out or moved
+it the reader does not say; rough not read. A sum is not a
+draw. Nothing made, fitted, named, offered or laid.
+Forecasts in all: 175 cells, 53 not held, 2 not judged.
