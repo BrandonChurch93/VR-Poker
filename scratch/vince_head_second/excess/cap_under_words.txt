@@ -1,0 +1,13 @@
+cap_under_words.txt -- words of the read cap_under, written before its tool exists. By /root/vince_head_second. Kept stills alone (the close rest
+stills of part_fall, asis and cap0, both tiers): no draw, no test. NO BAR IS OFFERED; nothing is ruled, placed or named. No word on how a still
+reads to the eye.
+WHY: way W4 of the paper (downCap upward) meets the light's own row world.vince.left-balance (its "ulip/ck no less than 0.65" reads the skin UNDER
+THE LOWER LIP). This read says where under the lips' line, on my close stills, the cap at 0.42 takes light, and how much, so the paper can say
+what a higher cap would deepen. It is not that row's number: another camera (19 degrees, 960 x 540), another box; nothing is laid against 0.65.
+WHAT IS READ: columns x 488..657 (the 170 columns of the lips' line on the close still, as page_steps_read.py prints them); the line's row taken
+as y 470 for every column (its printed middle; the line's px wander 462..474, said, so rows within about 8 of the line are mixed). For bands of
+8 rows from 88 rows over the line to 160 rows under it: the middle value over the band's px of the 8-bit lum (0.2126 R + 0.7152 G + 0.0722 B) on
+asis and on cap0, and the middle value of the px's own ratio asis / cap0 (px with cap0 lum under 1 left out, counted). 1 px is about 0.35
+thousandths of the head's unit at the lips (page_steps_read.py's print), so 8 rows are about 2.8.
+SAID BEFORE: the lum is after the page's tone curve and colour step; a ratio of it is NOT a light's share (band_dark reads that, over the line
+only). It shows where the two stills part and in which direction.
