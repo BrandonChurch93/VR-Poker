@@ -188,7 +188,10 @@ describe("the way home of a cut sip and the share taken off (src/scenes/men/sip.
     // The bar is the lead's: the share's largest step times the shoulders' yaw it meets stays at or under 3.0 degrees.
     // 0.15 is 3.0 degrees over the shoulders' bound of 20; said here, not tuned toward.
     const ease = SIP_EASE_MINUS.Vince!;
-    const rise = [0.03, 0.04, 0.04, 0.89 / 6, 0.89 / 6, 0.89 / 6, 0.89 / 6, 0.89 / 6, 0.89 / 6];
+    // THE LIST RE-PINNED (the lead's B6036 (5), Dec 10, 2026, scratch: "rewritten to the read now, since b6d9ada6 was made
+    // to write those lists"). THE OLD PIN: 0.03, 0.04, 0.04 and six of 0.89 / 6, and the share 0.11 at step 6, which
+    // stood till b6d9ada6 wrote this list for the clip of bb21df51 (B5762 (3)). The bar is not moved.
+    const rise = [0.0631, 0.0638, 0.0642, 0.0642, 0.146, 0.15, 0.1487, 0.15, 0.15];
     expect(ease).toEqual({ steps: 9, before: 0, rise });
     expect(rise.reduce((a, b) => a + b, 0)).toBeCloseTo(1, 12);
     expect(SIP_EASE_MINUS.Donnie).toBeUndefined();
@@ -221,7 +224,7 @@ describe("the way home of a cut sip and the share taken off (src/scenes/men/sip.
     const yawOf = (deg: number, step: number): number => ((lookEased(face(deg), at(step)) as { shoulders: { yaw: number } }).shoulders.yaw * 180) / Math.PI;
     const both = at(6);
     expect(both.minus).toBe(sipSharePlusAt(vince, 6, ease));
-    expect(both.minus).toBeCloseTo(0.11, 12);
+    expect(both.minus).toBeCloseTo(0.1911, 12);
     expect(both.plus).toBe(sipSharePlusAt(vince, 6, SIP_EASE_PLUS.Vince));
     expect(both.off).toBe(0);
     expect(yawOf(-15, 6)).toBeCloseTo(-15 * (1 - both.minus!), 9);
