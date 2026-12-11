@@ -23,3 +23,15 @@ base men.facereads on f0ce806f: 8:42:05 AM to 8:42:43 AM, 38 s; EXIT 0; Tests  5
 base scene.men.heads on f0ce806f: 8:42:43 AM to 8:42:49 AM, 6 s; EXIT 0; Tests  12 passed (12); git status 0 lines; disk 1876 MB, lowest sampled 1876
 base men.walk on f0ce806f: 8:42:49 AM to 8:43:40 AM, 51 s; EXIT 0; Tests  5 passed (5); git status 0 lines; disk 1876 MB, lowest sampled 1876
 base men.startcost on f0ce806f: 8:43:41 AM to 8:44:18 AM, 37 s; EXIT 0; Tests  5 passed (5); git status 0 lines; disk 1876 MB, lowest sampled 1876
+yield men.moneyfar on c6abe358: 9:13:48 AM to 9:14:09 AM, 21 s; EXIT 1; Tests  2 failed | 31 skipped (33); git status 0 lines; disk 1875 MB, lowest sampled 1875
+yield men.pacestep on c6abe358: 9:14:09 AM to 9:14:23 AM, 14 s; EXIT 1; Tests  2 failed | 12 passed | 7 expected fail (21); git status 0 lines; disk 1875 MB, lowest sampled 1875
+yield men.facereads on c6abe358: 9:14:23 AM to 9:15:01 AM, 38 s; EXIT 0; Tests  5 passed | 5 expected fail (10); git status 0 lines; disk 1876 MB, lowest sampled 1875
+yield scene.men.heads on c6abe358: 9:15:01 AM to 9:15:07 AM, 6 s; EXIT 0; Tests  12 passed (12); git status 0 lines; disk 1875 MB, lowest sampled 1875
+yield men.walk on c6abe358: 9:15:07 AM to 9:16:13 AM, 66 s; EXIT 0; Tests  5 passed (5); git status 0 lines; disk 1871 MB, lowest sampled 1871
+yield men.startcost on c6abe358: 9:16:14 AM to 9:16:54 AM, 40 s; EXIT 0; Tests  5 passed (5); git status 0 lines; disk 1879 MB, lowest sampled 1870
+yield men.pacejoin on c6abe358: 9:16:54 AM to 9:18:01 AM, 67 s; EXIT 0; Tests  3 passed (3); git status 0 lines; disk 1879 MB, lowest sampled 1879
+yield men.secondturn on c6abe358: 9:18:01 AM to 9:19:23 AM, 82 s; EXIT 0; Tests  6 passed (6); git status 0 lines; disk 1879 MB, lowest sampled 1879
+yield men.sipcuts on c6abe358: 9:19:24 AM to 9:23:28 AM, 244 s; EXIT 0; Tests  42 passed (42); git status 0 lines; disk 1879 MB, lowest sampled 1879
+yield men.wrists60 on c6abe358: 9:23:28 AM to 9:30:18 AM, 410 s; EXIT 0; Tests  6 passed (6); git status 0 lines; disk 1879 MB, lowest sampled 1879
+yield men.pacebefore on c6abe358: 9:30:18 AM to 9:35:23 AM, 305 s; EXIT 0; Tests  23 passed (23); git status 0 lines; disk 1879 MB, lowest sampled 1879
+yield men.joinread on c6abe358: 9:35:23 AM to 9:52:05 AM, 1002 s; EXIT 0; Tests  8 passed (8); git status 0 lines; disk 1879 MB, lowest sampled 1879
