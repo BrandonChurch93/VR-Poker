@@ -1,0 +1,8 @@
+TICK 71: 12499 points, 67 shapes; the mesh matrix's scale [1.0, 1.0, 1.0]
+  weights over 0.005: mouthSmileRight 0.467, mouthSmileLeft 0.467, cheekSquintRight 0.408, cheekSquintLeft 0.408, viseme_I 0.361, browOuterUpLeft 0.353, browOuterUpRight 0.353, viseme_E 0.318, browInnerUp 0.294, eyeLookInRight 0.124, eyeSquintRight 0.118, eyeSquintLeft 0.118, jawOpen 0.109, eyeBlinkLeft 0.092, eyeBlinkRight 0.092, eyeLookDownLeft 0.059, eyeLookDownRight 0.059, eyeLookInLeft 0.016
+  left over, all points: middle 0.0000 mm, 99 in 100 under 0.0001, the most 0.0001 (row 4455)
+  left over on the 20 rows of the 11 triangles: the most 0.0001 mm; on rows 12224, 12201, 12202: 0.0000, 0.0000, 0.0000
+TICK 100: 12499 points, 67 shapes; the mesh matrix's scale [1.0, 1.0, 1.0]
+  weights over 0.005: viseme_SS 0.835, mouthSmileRight 0.467, mouthSmileLeft 0.467, cheekSquintLeft 0.408, cheekSquintRight 0.408, browOuterUpLeft 0.353, browOuterUpRight 0.353, browInnerUp 0.294, jawOpen 0.177, eyeLookInRight 0.124, eyeSquintLeft 0.118, eyeSquintRight 0.118, eyeBlinkRight 0.092, eyeBlinkLeft 0.092, eyeLookDownRight 0.059, eyeLookDownLeft 0.059, eyeLookInLeft 0.016, viseme_I 0.016
+  left over, all points: middle 0.0000 mm, 99 in 100 under 0.0001, the most 0.0001 (row 4033)
+  left over on the 20 rows of the 11 triangles: the most 0.0001 mm; on rows 12224, 12201, 12202: 0.0001, 0.0000, 0.0000
