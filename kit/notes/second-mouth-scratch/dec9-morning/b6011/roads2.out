@@ -1,0 +1,59 @@
+roads2.out: B6011 (5b), by files and kept stills alone, no build, no make, no draw. Written 7:11:27 PM MT, Dec 10. RECKONED unless marked MEASURED.
+THE ONE LINE: no road of mine reckons the pit row, R2, R3 and R9 all met.
+WHY, MEASURED on wk1's still against wr2's (t2_held.py where): the wall seen at the corner is a strip, 19 px in the row's box and 30 px outside it that rose over Lum 8, at one Lum (31.3 to 31.9 on wr2) and at one weight on point 6728 (0.53 to 0.63 outside, 0.51 to 0.66 in the box). The pit's px need a rise of 8.5 to pass Lum 40; R2 lets 30 px outside rise over 8. A colour on the wall's points lifts both alike.
+THE RECKONER (t2_held.py, tools 8721ef5e): held against the measured pair wr2 and wk1. It gives wk1 back as measured by its own making, which is no test. Its test is g's spread, and that is wide on the channel that carries most of Lum (G: 0.199 to 0.361 about 0.287), from stills of 8 bits. Its numbers near a bar's edge are within about 1 Lum, UNKNOWN finer.
+
+== the head of the print
+px with a place on the piece in the window: 3145; whole on the piece: 2901; the pair changes C on 669
+g from the pair, R, G, B: middle 0.552 0.287 0.468; tenth to ninth tenth 0.503 to 0.577 0.199 to 0.361 0.354 to 0.566; px used 474 469 435
+L by the pair on 669 px, by a whole px's own number on 2308, by its triangle's middle on 168 (rim px the pair does not change)
+wr2's still against 695d329a's: px over Lum 8 that hold no place of the piece: outside the box 1, in it 4 (these are carried into every road's R2)
+wr2 as it lies (no point changed): P 19 left at 31.5 to 31.8; R2 outside 5 (30), in all 9 (60); R3 0; R9 (i) 0, (ii) 0 (the wall's most 39.9): not all met
+wk1 given back (6728:2.1; by the model's making, no test): P 2 left at 39.3 to 39.5; R2 outside 32 (30), in all 54 (60); R3 0; R9 (i) 0, (ii) 0 (the wall's most 42.2): not all met
+
+== ROAD A again, held: point 6728 times k
+scan 6728:1.80:2.60:0.05: roads walked 17; with all four met 0
+nearest miss 6728:2.05: P 2 left at 39.1 to 39.3; R2 outside 28 (30), in all 49 (60); R3 0; R9 (i) 0, (ii) 0 (the wall's most 42.0): not all met
+nearest miss 6728:2.00: P 3 left at 38.9 to 39.9; R2 outside 27 (30), in all 48 (60); R3 0; R9 (i) 0, (ii) 0 (the wall's most 41.7): not all met
+nearest miss 6728:2.10: P 2 left at 39.3 to 39.5; R2 outside 32 (30), in all 54 (60); R3 0; R9 (i) 0, (ii) 0 (the wall's most 42.2): not all met
+nearest miss 6728:1.85: P 16 left at 37.5 to 39.3; R2 outside 3 (30), in all 10 (60); R3 0; R9 (i) 0, (ii) 0 (the wall's most 40.1): not all met
+nearest miss 6728:1.90: P 16 left at 37.7 to 39.5; R2 outside 3 (30), in all 10 (60); R3 0; R9 (i) 0, (ii) 0 (the wall's most 40.5): not all met
+nearest miss 6728:1.95: P 16 left at 38.7 to 39.8; R2 outside 5 (30), in all 15 (60); R3 0; R9 (i) 0, (ii) 0 (the wall's most 40.7): not all met
+nearest miss 6728:1.80: P 19 left at 37.3 to 39.9; R2 outside 3 (30), in all 10 (60); R3 0; R9 (i) 0, (ii) 0 (the wall's most 39.9): not all met
+nearest miss 6728:2.15: P 2 left at 39.5 to 39.7; R2 outside 45 (30), in all 68 (60); R3 0; R9 (i) 0, (ii) 0 (the wall's most 42.4): not all met
+
+== ROAD F (mine, new): 6728 up, its neighbours 6727 and 6743 down
+scan 6728:2.10:2.60:0.10 6727:0.50:1.00:0.10 6743:0.50:1.00:0.10: roads walked 216; with all four met 0
+nearest miss 6728:2.10,6727:1.00,6743:1.00: P 2 left at 39.3 to 39.5; R2 outside 32 (30), in all 54 (60); R3 0; R9 (i) 0, (ii) 0 (the wall's most 42.2): not all met
+nearest miss 6728:2.10,6727:0.90,6743:1.00: P 2 left at 39.1 to 39.5; R2 outside 33 (30), in all 55 (60); R3 0; R9 (i) 0, (ii) 0 (the wall's most 42.2): not all met
+nearest miss 6728:2.10,6727:0.80,6743:1.00: P 2 left at 39.1 to 39.3; R2 outside 53 (30), in all 74 (60); R3 0; R9 (i) 1, (ii) 0 (the wall's most 48.2): not all met
+nearest miss 6728:2.20,6727:0.90,6743:1.00: P 2 left at 39.5 to 39.7; R2 outside 53 (30), in all 76 (60); R3 0; R9 (i) 0, (ii) 0 (the wall's most 42.6): not all met
+nearest miss 6728:2.20,6727:1.00,6743:1.00: P 2 left at 39.7 to 40.0; R2 outside 60 (30), in all 83 (60); R3 0; R9 (i) 0, (ii) 0 (the wall's most 42.6): not all met
+nearest miss 6728:2.20,6727:0.80,6743:1.00: P 2 left at 39.5 to 39.7; R2 outside 72 (30), in all 95 (60); R3 0; R9 (i) 1, (ii) 0 (the wall's most 48.2): not all met
+nearest miss 6728:2.30,6727:0.90,6743:1.00: P 0 left; R2 outside 97 (30), in all 120 (60); R3 0; R9 (i) 0, (ii) 0 (the wall's most 43.8): not all met
+nearest miss 6728:2.10,6727:0.70,6743:1.00: P 2 left at 38.9 to 39.3; R2 outside 102 (30), in all 123 (60); R3 0; R9 (i) 1, (ii) 1 (the wall's most 54.5): not all met
+
+== ROAD F with 6742 too
+scan 6728:2.20:2.80:0.20 6727:0.40:1.00:0.20 6743:0.40:1.00:0.20 6742:0.70:1.00:0.10: roads walked 256; with all four met 0
+nearest miss 6728:2.20,6727:1.00,6743:1.00,6742:1.00: P 2 left at 39.7 to 40.0; R2 outside 60 (30), in all 83 (60); R3 0; R9 (i) 0, (ii) 0 (the wall's most 42.6): not all met
+nearest miss 6728:2.20,6727:0.80,6743:1.00,6742:1.00: P 2 left at 39.5 to 39.7; R2 outside 72 (30), in all 95 (60); R3 0; R9 (i) 1, (ii) 0 (the wall's most 48.2): not all met
+nearest miss 6728:2.40,6727:1.00,6743:1.00,6742:1.00: P 0 left; R2 outside 117 (30), in all 140 (60); R3 0; R9 (i) 0, (ii) 0 (the wall's most 44.2): not all met
+nearest miss 6728:2.40,6727:0.80,6743:1.00,6742:1.00: P 0 left; R2 outside 134 (30), in all 157 (60); R3 0; R9 (i) 0, (ii) 0 (the wall's most 48.2): not all met
+nearest miss 6728:2.20,6727:1.00,6743:1.00,6742:0.80: P 2 left at 39.3 to 39.5; R2 outside 39 (30), in all 61 (60); R3 190; R9 (i) 0, (ii) 0 (the wall's most 48.3): not all met
+nearest miss 6728:2.20,6727:1.00,6743:1.00,6742:0.90: P 2 left at 39.5 to 39.7; R2 outside 47 (30), in all 70 (60); R3 190; R9 (i) 0, (ii) 0 (the wall's most 42.5): not all met
+nearest miss 6728:2.60,6727:1.00,6743:1.00,6742:1.00: P 0 left; R2 outside 144 (30), in all 168 (60); R3 0; R9 (i) 0, (ii) 0 (the wall's most 45.9): not all met
+nearest miss 6728:2.20,6727:0.60,6743:1.00,6742:1.00: P 2 left at 39.3 to 39.5; R2 outside 148 (30), in all 170 (60); R3 0; R9 (i) 1, (ii) 1 (the wall's most 59.2): not all met
+   A lowered neighbour that reads lighter here (the wall's most 48.2 and more) is the reckoner's own weak side on rim px, not a read of the road.
+
+== ROAD D, the wall's place (t2_roadd.py, tools 071fd45d; its first push b5a26c49 stopped on two unused lines and printed no step)
+point 6714: wr2 to 695d329a at rest 3.88 0.58 0.78 mm (head-file mm)
+on wr2's still in the reach: band px 1, their middle Lum 81.8 (least 81.8, most 81.8); wall px in the box under Lum 40: 19
+step 0.00 (6714 at px 753.7, 547.7): px that change their part 0; wall to band 0 (in the box 0); skin to band 0; P left 19; R2 outside 5 (30), in all 9 (60); R9 (ii) wall px over 49.9: 0
+step 1.00 (6714 at px 760.0, 546.9): px that change their part 5; wall to band 2 (in the box 0); skin to band 3; P left 19; R2 outside 7 (30), in all 11 (60); R9 (ii) wall px over 49.9: 0
+step 1.50 (6714 at px 763.2, 546.4): px that change their part 43; wall to band 40 (in the box 12); skin to band 3; P left 8; R2 outside 31 (30), in all 47 (60); R9 (ii) wall px over 49.9: 33
+step 2.00 (6714 at px 766.3, 546.0): px that change their part 92; wall to band 89 (in the box 20); skin to band 3; P left 0; R2 outside 72 (30), in all 96 (60); R9 (ii) wall px over 49.9: 80
+step 3.00 (6714 at px 772.6, 545.1): px that change their part 194; wall to band 191 (in the box 20); skin to band 3; P left 0; R2 outside 174 (30), in all 198 (60); R9 (ii) wall px over 49.9: 182
+step 4.00 (6714 at px 779.0, 544.2): px that change their part 319; wall to band 316 (in the box 20); skin to band 3; P left 0; R2 outside 298 (30), in all 322 (60); R9 (ii) wall px over 49.9: 278
+   D's weak side: the band's Lum is taken from ONE band px of wr2's still (81.8). Step 1 is 695d329a's own place, where the pit is MEASURED 18 px by the page; the reckoning gives 19 there by my laying. D clears the pit only past step 1.5, with R2 and R9 (ii) both red, and it brings the band back among the skin (line 4).
+
+ROADS B, C, E as in roads.out: B 622 px outside (not reckoned again); C closed by name (pr1); E the head's shape, not mine.
