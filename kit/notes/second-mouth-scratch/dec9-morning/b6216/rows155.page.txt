@@ -1,0 +1,22 @@
+rows155, WHAT THE READ AT REST PRINTED, written 6:56:56 AM MT Dec 11 (clock read). Words, forecast and tool were pushed first (0a7aed1a,
+6:55:22 AM). MEASURED by: python3 /tmp/l99/rows155.py /tmp/s113/base.film.glb /tmp/l99/page_c103.film.log /tmp/l99/page_c104.film.log
+(rows155.out). No draw, nothing made, no file changed.
+MISSES FIRST
+ 1. CHECK 5 FAILS, and my forecast G1 with it. I wrote: the paint's Lum by the file within 8 of c104's drawn paint on each of the
+    rows y 158 to 162. It stands under the draw by 13.3, 11.9, 12.2, 12.5 and 12.6. By my own words the rows over the lip's top are
+    NOT leaned on. The bar of 8 is not moved.
+ 2. A second weakness seen after the print: my laying is flat. It holds at the lip's own depth (rows y 159 to 162: rest y and z by
+    the file and by the draw agree within 0.1 mm) but the draw is from a near eye, so a thing 25 mm behind the lip can stand rows
+    off in my laying. I did not write this before the run.
+ 3. So item 4 of Mail 447 stays UNKNOWN: what is drawn at y 155 and 156 of the box in the band's columns.
+WHAT PRINTED, not leaned on
+ - by the file, on top at y 155: the piece at 32 of 35 px (tongue 31, hollow 1), all-skin 3; its paint Lum 50.3. The draw: 35 px the
+   parts' picture calls skin, paint 217.0, lit 194.4. At y 156: all-skin 15, piece 20; paint 81.0 against the draw's 189.4.
+   At y 157: all-skin 24, piece 11. At y 158: 34 and 1. From y 159 down: all-skin 35 of 35.
+ - G2 by number: 32 of 35 not all-skin at y 155 (forecast 25 or more). G3 by number: the piece, and its paint 167 under the drawn 217.
+ - G4 HELD: mixed triangles near the mouth 0 of 6,510.
+ - the film file's nodes with a draw: eyeball_L, eyeball_R, hair, head, teeth_lower, teeth_upper.
+WHY THE PAINT STANDS 12 TO 13 UNDER, row after row: UNKNOWN. The steps are near one another (13.3 to 11.9), which fits one cause
+  on all rows and not a laying that is off by rows; that is my reading, not a measure.
+WHAT WOULD ANSWER ITEM 3: only a print from the page itself, px by px at y 155 and 156: the nearest triangle of any part of the
+  head and of the two teeth nodes. That is a draw; none is opened. It waits for the lead's word.
