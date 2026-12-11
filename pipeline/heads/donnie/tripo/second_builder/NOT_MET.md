@@ -4926,3 +4926,21 @@ The writer without --out on RHF6's record (rhf6/ear_rhf6_float32.json, sha256 st
 record): 22 rows named, 20 rows whose bytes would differ, 160 bytes; no file written.
 RHF6 is worded in FILM_EARS_RULE_RHF5_WORDS_BARS_FORECAST.md beside RHF5. Nothing is built: a build would change film
 bytes (B5784); it is the lead's to rule. The film ears stay NOT MET by name on ecafd11e. No bar moved.
+
+## 8:43 PM MT, Dec 10: the rough ears: ONE count more (job 1190), words pushed BEFORE the count; NO build; a rule is worded only if all five bars read met (B5863 (1))
+
+Why: RH3 (3:55 PM) held the seat cells but read red on bar 1 (251 and 59 of his seen points stay over 3 mm). Its passes
+gave a px that came to the triangle in front NOW. The film ears showed tonight (jobs 1182, 1183) that a px can come because
+a moved triangle that stood in front AT STANDING went from it, and that a place shortened many times can be left out. It
+is UNKNOWN whether RH3's passes shortened places that did not bring the seat's px, and so lost bar 1 for nothing.
+
+THE COUNT, in words (in memory alone; the rough 0ede6f9a alone; no head file written): rule RH as at 6:38 AM (cap
+1.50 mm), then the passes of the film's RHF5 (a px that came given to the moved corners of the head triangle in front now
+and of the one that stood in front at standing; a place with a gain over 0 multiplied by 0.75, or left out when its move
+stands under a tenth of what RH gave it; holds run again), at most 12 passes. The tool is RHF5's, unchanged, with --cap 1.50
+on the rough. Nothing else would move.
+THE BARS: the five of 4:26 AM for the rough ears, word for word, not moved.
+If a bar reads red: I write which and by how much; no rule is worded; nothing is built. If every bar reads met: I mail
+the count; no build before a ruling (B5863 (1)); the ONE build stays unspent.
+STATED beforehand: the outcome is UNKNOWN. A check of the tool on itself: its cells before the first pass must read as
+jobs 1084 and 1154 (seat 26.3, ours nearer over 3 mm: 216 and 4; mirrored 26.3: 17 and 314).
