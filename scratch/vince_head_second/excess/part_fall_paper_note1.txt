@@ -1,0 +1,12 @@
+part_fall_paper_note1.txt -- a note to part_fall_paper.txt (second form), written 9:23:22 PM MT by /root/vince_head_second. Two places where the paper
+said more than I had read; the paper's proposals are not changed by it.
+1. The rows of the light's own. The paper's list came from one rg for the words lights.ts, MEN_SKIN and skinSpec; it named
+   world.vince.mouth-switch.test.ts as found by that rg, which it was not (it imports from "../src/world/lights", line 4, read after), and it
+   left out world.vince.sockets.test.ts (line 14 reads MEN_SKIN_GRADE.vince). Counted again by grep over the export's tests for the import
+   of world/lights or the word lights.ts: 44 files, of which with vince in the name: 9
+   (world.vince.cheek-redness.browser.test.ts world.vince.crease-seam.browser.test.ts world.vince.eyewhite.test.ts world.vince.face-lift.browser.test.ts world.vince.left-balance.browser.test.ts world.vince.mouth-inside.browser.test.ts world.vince.mouth-switch.test.ts world.vince.mouthbox.test.ts world.vince.sockets.test.ts ).
+   Which of these files' rows a change of the box or the cap can reach I have not read file by file: UNKNOWN but for world.vince.mouthbox.test.ts
+   (read whole) and world.skin.grade.test.ts lines 102-103.
+2. The laugh's draw. The paper says the tool for it stands (lp_draw5.sh's b line). That line draws ROUGH ALONE and in the game tree /tmp/vh/game
+   (HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634; its src/world/lights.ts has 10 lines with mouthBox or downCap), not in the export. A laugh draw of both tiers on the
+   export would need a tool written and pushed first.
