@@ -1,0 +1,29 @@
+line16_close_words.txt -- words and forecast BEFORE any tool, written 1:53:31 AM MT, Friday December 11, by /root/vince_head_second.
+Line 16 stays NOT MET on film by name with the lead's words of B6103 (3) beside it: "one point, 5830; not seen from the seat in the
+three poses read; other poses, the close camera and the drawer's own 16 places not read." This read takes ONE of those three: the
+close camera. It rules nothing and moves no word of the lead's.
+
+THE READ (by files and two kept stills; no make, no draw, no test, no bar, no file of the tree written).
+ line16_seat_read.py (pushed, run once: line16_seat.print) with the camera changed to the close one,
+ 0,1.25,0.898,-0.827,1.26,0,13.3 (the 13.3 degree camera of my draw5.sh, read 1:52:45 AM MT; proofb29.mjs's own default), 1280 x 720,
+ and the stills changed to close ones of the placed film: (a) the rest, /tmp/vh/joinrest/V_asis_film/vince_film_close_rest.png with
+ that folder's own record restb.film.json; (b) the laugh, /tmp/vh/lower4/drawB/vince_film_close_laugh.png with the laugh's record of
+ Dec 9; (c) the cards, the record of Dec 9, no still. The same 73 places a px (the middle, A, B, an 8 x 8 grid of mine).
+ ADDED, one check a pose: where the still's own row in its folder's weights.jsonl holds px of points (foldRead.fourPx), those px
+ against this projection; that says whether the camera and the pose are the still's. Whether drawB's close stills were drawn with
+ this camera is UNKNOWN before the check (its log does not say; read 1:52:33 AM MT: its rows hold foldRead).
+ NOT read: the drawer's own 16 places; other poses; the stick, the body and the room (not laid). No word on how a still reads.
+
+FORECAST, before the tool exists.
+ The two cameras' strings hold the same eye, 0, 1.25, 0.898. What is nearest along a ray from one eye does not hang on the aim or
+ the angle; the close view only takes its places about 6 times finer each way (RECKONED: tan 35 / tan 6.65 degrees = 6.0).
+ C1: places whose nearest surface is a triangle of 5830: 0 at all three poses, under every pattern; its share of any px 0.0000.
+     (From the seat: 0, 0, 0 by line16_seat.print.) If not 0, I forecast under 20 of the 64's places at a pose.
+ C2: the px check, where a row holds px: within 0.05 px. If it is over 0.5 px, the camera or pose is not the still's and the pose's
+     colours are not used.
+ C3: 6 triangles hold the point; covered with no depth tested by the 64: 10 to 60 times the seat's number at each pose.
+ A red I would mail at once: C1 over 20 places at a pose (the point would show at the close camera).
+
+DISK AND SIZE, said first (B6103 (5): sized from the seat read's 524 MB, not from my 296): root 1,667 MB, /dev/shm 3,835 MB
+(1:51:59 AM MT, MEASURED). No file written but the print (forecast under 12 kB) and about six pushes. Memory forecast 450 to 650 MB
+under the cap of 3,000 MB (the same three loads; a box of more px). Time forecast 10 to 60 s.
