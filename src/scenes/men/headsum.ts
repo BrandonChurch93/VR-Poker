@@ -33,6 +33,7 @@ import { faceBodyOf, frameOf } from "../sal/puppet/pose";
 import { BREATH_ACT_CHEST_M, BREATH_ACT_DIP_RAD, breathActAt } from "./breathact";
 import { drawnAt, enteredAt, enteredBeforeAt, lateOfStartAt, SHOULDERS_BAND_MOST_RAD, shouldersBandAt, type Book, type Drawn } from "./drawn";
 import { faceRowWorld, withBodyBreath } from "./facerow";
+import { makeWalkKept, walkIdOf, walkNum, walkObjId, walkStateKey, walkWorldKey } from "./walkkept";
 import { lateDrawn, type LateTable, type LateWorld } from "./latestep";
 import { laidOverOf, type OverBefore } from "./laughs";
 import { cardOnWay, riseInsideEase, sinceBodyStep, withShouldersHeld, yawKeptIn } from "./lookhold";
@@ -305,6 +306,9 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
     return size < 0 ? qBack(q) : q;
   };
 
+  // THE WALK KEPT (a trial; the lead's B6137 (3); ./walkkept.ts): this man's store of walks. With it this sum holds
+  // memory between calls where it held none; what a kept step stood at is given only under the key of all it read.
+  const walkKept = makeWalkKept();
   const at = (world: Readonly<FaceWorld>, tick: number, c: ShowcaseConfig, o: HeadSumOptions = {}, posed?: Readonly<Drawn>, said?: { name: string; step: number; laugh: number }): HeadSummed => {
     const s = world.men[man];
     const clock = clockNumbers(c);
@@ -382,6 +386,16 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
     // turn leaves them: the one summed); each reading is paced from its own paced turn of the step before (`was1`, `was`).
     let pacedTurn = 0;
     let pacedTurn1 = 0;
+    // THE WALK KEPT (a trial; the lead's B6137 (3); src/scenes/men/walkkept.ts): what this drawing lays on every walked
+    // step beside the world, for a walk's key. Made once, and only where a pace is walked.
+    let walkOn: string | null = null;
+    const walkOnOf = (): string => {
+      if (walkOn !== null) return walkOn;
+      const share = told;
+      const file = (id: string | null | undefined): number => walkObjId((o.lines ? o.lines.get(id) : lineFileOf(id, c)) ?? null);
+      walkOn = String(walkIdOf(`${walkWorldKey(world, man)}|${walkNum(share.puff)},${walkNum(share.smile)},${walkNum(share.brow)},${s.action === "laugh" ? walkNum(share.mouthOpen) : "-"}|${stepped}|${walkObjId(c)}|${file(s.lineId)},${file(s.lastLineId)},${file(s.faceLineId)}`));
+      return walkOn;
+    };
     const eased = (f: Face, offNow: number | LookOff, pace: Pace | null, second = false): Face => {
       if (!pace) return lookEased(f, offNow);
       const paced = lookPaced(pace.sip ? f : lookEased(f, offNow), pace.before, pace.band, second ? pace.was : pace.was1, pace.step);
@@ -515,7 +529,18 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
       const befores = new Map<string, number>();
       let was: number | undefined;
       let was1: number | undefined;
-      for (let m = first; ; m++) {
+      // THE WALK KEPT (a trial; the lead's B6137 (3), Dec 11, 2026; src/scenes/men/walkkept.ts says what, why and what
+      // the key holds). "Nothing is kept" above stays true of the numbers and is no longer true of the work: what
+      // this walk stood at after each walked step is kept under a key of all the walked steps read, and a walk with
+      // the same key starts after the furthest kept step. Step `upTo` itself is never kept and never taken.
+      const walkKey = `${walkOnOf()}|${deep}|${first}|${st === s ? "s" : walkStateKey(st)}|${JSON.stringify(entered)}`;
+      const stood = walkKept.from(walkKey, upTo - 1);
+      if (stood) {
+        was = stood.was;
+        was1 = stood.was1;
+        for (const [kind, before] of stood.befores) befores.set(kind, before);
+      }
+      for (let m = stood ? stood.m + 1 : first; ; m++) {
         const end = m >= upTo;
         const t = st.actionSince + (m - 1) * k;
         const d = end ? last.d : drawnAt(book, st, t, k, names);
@@ -540,11 +565,13 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
         if (!p) {
           was = undefined;
           was1 = undefined;
+          walkKept.keep(walkKey, m, was, was1, befores);
           continue;
         }
         faceOn(laidOf(lateDrawn(table.late, world as unknown as LateWorld, st, d, spec.clipOf, (of) => enteredAt(book, of, k, names))), t, offsOf(d), held, p);
         was = pacedTurn;
         was1 = pacedTurn1;
+        walkKept.keep(walkKey, m, was, was1, befores);
       }
     }
 

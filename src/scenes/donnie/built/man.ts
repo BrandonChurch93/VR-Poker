@@ -16,6 +16,7 @@ import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../../men/drawn";
 import { cardOnWay, riseInsideEase, sinceBodyStep, withShouldersHeld } from "../../men/lookhold";
 import { makePoser } from "../../men/mix";
 import { faceRowWorld, withBodyBreath } from "../../men/facerow";
+import { makeWalkKept, walkIdOf, walkNum, walkObjId, walkPlaceKey, walkStateKey, walkWorldKey } from "../../men/walkkept";
 import { laidOverOf, makeLaughOver, noteLaid, type LaughOverBody } from "../../men/laughover";
 import { ACT_OF_LINE, BOOK } from "./played";
 import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_RELEASE, sipRowOf, type HoldPose, type LookOff, type SipRow } from "../../men/sip";
@@ -257,6 +258,8 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
   // any draw, and a step's turns the first time a draw lays that step (src/scenes/men/laughover.ts).
   const laughOverBody: LaughOverBody | null = makeLaughOver({ root, bones }, pose, new Map([...clips].filter(([n]) => isLaughClip(n)).map(([n, cl]) => [n, cl.steps])), { name: HOME_PERFORMANCE, step: 0 });
 
+  // THE WALK KEPT (a trial; the lead's B6137 (3); src/scenes/men/walkkept.ts): this man's store of walks.
+  const walkKept = makeWalkKept();
   const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawDonnieOptions = {}): ShownDonnie => {
     const s = world.men.Donnie;
     const rowWorld = faceRowWorld(world, "Donnie");
@@ -286,6 +289,16 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     // turn leaves them: the one summed); each reading is paced from its own paced turn of the step before (`was1`, `was`).
     let pacedTurn = 0;
     let pacedTurn1 = 0;
+    // THE WALK KEPT (a trial; the lead's B6137 (3); src/scenes/men/walkkept.ts): what this drawing lays on every walked
+    // step beside the world, for a walk's key. Made once, and only where a pace is walked.
+    let walkOn: string | null = null;
+    const walkOnOf = (): string => {
+      if (walkOn !== null) return walkOn;
+      const share = faceBodyOf(s, tick, world.seed, DONNIE, c, man.stepped);
+      const file = (id: string | null | undefined): number => walkObjId(options.lines?.get(id) ?? null);
+      walkOn = String(walkIdOf(`${walkWorldKey(world, "Donnie")}|${walkNum(share.puff)},${walkNum(share.smile)},${walkNum(share.brow)},${s.action === "laugh" ? walkNum(share.mouthOpen) : "-"}|${man.stepped}|${walkObjId(man.reach)}|${walkPlaceKey(root)}|${file(s.lineId)},${file(s.lastLineId)},${file(s.faceLineId)}`));
+      return walkOn;
+    };
     const eased = (f: Face, offNow: number | LookOff, pace: Pace | null, second = false): Face => {
       if (!pace) return lookEased(f, offNow);
       const paced = lookPaced(pace.sip ? f : lookEased(f, offNow), pace.before, pace.band, second ? pace.was : pace.was1, pace.step);
@@ -542,7 +555,18 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       const befores = new Map<string, number>();
       let was: number | undefined;
       let was1: number | undefined;
-      for (let m = first; ; m++) {
+      // THE WALK KEPT (a trial; the lead's B6137 (3), Dec 11, 2026; src/scenes/men/walkkept.ts says what, why and what
+      // the key holds). "Nothing is kept" above stays true of the numbers and is no longer true of the work: what
+      // this walk stood at after each walked step is kept under a key of all the walked steps read, and a walk with
+      // the same key starts after the furthest kept step. Step `upTo` itself is never kept and never taken.
+      const walkKey = `${walkOnOf()}|${deep}|${first}|${st === s ? "s" : walkStateKey(st)}|${JSON.stringify(entered)}`;
+      const stood = walkKept.from(walkKey, upTo - 1);
+      if (stood) {
+        was = stood.was;
+        was1 = stood.was1;
+        for (const [kind, before] of stood.befores) befores.set(kind, before);
+      }
+      for (let m = stood ? stood.m + 1 : first; ; m++) {
         const end = m >= upTo;
         const t = st.actionSince + (m - 1) * k;
         const d = end ? last.d : performanceAt(st, t, k, names);
@@ -569,6 +593,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
         if (!p) {
           was = undefined;
           was1 = undefined;
+          walkKept.keep(walkKey, m, was, was1, befores);
           continue;
         }
         poseDrawn(man.reach ? man.reach.drawnOf(world as ThingsOf, st, d, (of) => enteredOf(of ?? st, k, names)) : d);
@@ -576,6 +601,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
         faceOf(t, lookOffsAt(sips, d, undefined, undefined, SIP_RELEASE.Donnie), p);
         was = pacedTurn;
         was1 = pacedTurn1;
+        walkKept.keep(walkKey, m, was, was1, befores);
       }
     }
     let pace: Pace | null = null;
