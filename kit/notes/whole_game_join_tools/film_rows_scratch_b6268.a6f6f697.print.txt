@@ -1,0 +1,23 @@
+THE ROWS THAT READ A LIVE FILM PAGE, ON THE SCRATCH a6f6f69793876ba083fc989fb476906756a49786, FOR B6268 (4): NAMES, COST AND FORECAST BEFORE THE FIRST RUN
+(written after my clock read of 8:23:16 AM MT, Dec 11; disk 1,912 MB free, MEASURED; main checkout at 0743e0b4, status 0)
+
+WHICH ROWS, AND BY WHAT COMMAND. B6268 (4) says "the film pin rows". My paper used "film pin" loosely; so the set is named here by command, not by that word.
+ The browser list of vite.config.ts holds 113 test files (grep of tests/*.test.ts names after the word browser, sort -u, wc -l: 113). 72 of them hold the word film (grep -c film, files with 1 or more: 72).
+ The trial changes one road only: the plain live loop of a film page (src/capture/api.ts: not capture mode, not stepped, not a session, not rough). In capture mode the loop is not set at all (line "if (o.mode !== "capture")"), and a still asked of a live page is drawn whole. So the rows the two files can reach are those that open a LIVE page at the film tier. By grep of the 72 for a live page (sw=0, #sit, seated(), vrPoker.sit) and then by their row names: 5 files, 8 rows named film:
+   A. tests/page.firstframe.test.ts: "still after Sit down is byte-for-byte equal with and without the live-path changes (film)". Cost on the tip 117.6 s.
+   B. tests/page.b4797-uploads.test.ts: "film: in each of three seated frames no load is sent more than once (the calls that send data are as many as the loads)". 322.3 s.
+   C. tests/page.b4045-reloadparts.test.ts: "film, no worker: the document is asked for at once and alone, no more requests, bytes, picture decodes or programs than the first load, the page answers (bars 1 to 5)". 190.4 s.
+   D, E. tests/join.shaderconsole.test.ts: "the plain page, film: the first 3 frames from the seat of hand.ante and ... write 0 shader faults" (128.5 s) and "the plain page, film: at frame 1470 of hand.whole the console holds 0 shader faults and the mesh "every card" is drawn ..." (77.6 s).
+   F. tests/page.b3635-reload.test.ts: "film and rough, no ask of the drawer between the press and the reload: the old page's own beforeunload and pagehide have each ended within 0.25 s ..." (the B4478 row). 99.0 s.
+   G. tests/page.b3635-reload.test.ts: "film and rough: no shader program is first built in the first six frames given after the press ..." (the B4561 row). 228.3 s.
+   H. tests/page.b3635-reload.test.ts: "film: the reload of a seated page is committed within 5 s": already read six times on the scratch (5.33 to 6.19 s, 6 red); not read again.
+ COST: the seconds are each row's own time on the tip in the third reader's last whole of the browser group that holds it (his rows.jsonl, STATED to me, MEASURED by him, his machine, software drawing). A to G: 1,163.7 s, about 19.4 minutes, and about 2 minutes more for seven starts and the 10 s between. On the scratch a row that waits for film frames may end sooner (a turn is one sample) or not; UNKNOWN.
+ WHAT IS NOT RUN, said before: the other 67 files of the 72 (they read film in capture mode or by a whole still). The trial has no line that runs on their road; the one capture still I read is the same to the byte on tip and scratch. That is a reason, not a read: those rows stay NOT READ on the scratch, UNKNOWN by name as a set.
+ HOW: each row its own vitest process (-t by the row's name), one at a time, 10 s between, on the scratch's dist built as the tip's was (VRP_SKIP_LOBBY_STILL=1), from the commit with status 0. Order A, B, C, D and E together, F, G. No row is begun that by its cost on the tip would end after 8:47 AM MT (the mail is due 8:55 AM); a row not begun is said NOT READ by name. Floor: the lead's, 1,000 MB; mine for these runs 1,500 MB; forecast 1,630 MB while the scratch's dist stands. After: the tip back as before, status 0.
+ FORECAST, each UNKNOWN until read:
+   A: green. The still is asked whole, and a whole frame begins the live picture again.
+   B: green, weakly: in one turn each load is sent once; if the row counts on a whole frame's loads in a turn it may fall.
+   C: green.
+   D, E: green.
+   F: green more likely than not; the page's thread now holds about 0.35 s in each sample it sends, so a leave event that falls in one can come later than 0.25 s. A red here would be the trial's.
+   G: RED on film likely, and the trial's own: in the trial the linking of what the scene holds hidden (compileRest) waits for the lobby's sixteenth sample, about 64 s after the first; the row presses Sit as soon as it is offered (about 20 s), so programs would be first built after the press. Put last for that reason. If it comes red I stop there and mail at once, as B6268 (4) says; it is the last row anyway.
