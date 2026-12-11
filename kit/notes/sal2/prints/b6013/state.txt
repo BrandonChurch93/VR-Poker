@@ -1,0 +1,13 @@
+START ff16c96a485b0334fda4c5d30cebbd7f64983f07 disk 1667 7:44:36 PM
+lay: on 65ae1d7d | status 0 disk 1667 7:44:37 PM
+lay probe EXIT 0 disk before 1667 | status 0 disk 1667 7:45:05 PM
+kmt: on e59ec842 | status 0 disk 1667 7:45:05 PM
+kmt probe EXIT 0 disk before 1667 | status 0 disk 1667 7:45:34 PM
+PROBE DONE tree ff16c96a | status 0 disk 1667 7:45:35 PM
+RUNS b1 START on a484f8f5125e1039fe4c404f619db889bdbada54 | status 0 disk 1666 7:52:35 PM
+b1 tsc EXIT 0 | status 0 disk 1666 7:52:40 PM
+b1 world.sal.bodymask EXIT 1 disk before 1666 |  | status 0 disk 1666 7:52:41 PM
+b1 scene.sal.body-wholestep EXIT 1 disk before 1666 |  Tests 2 failed | 25 passed (27) | status 0 disk 1666 7:59:19 PM
+b1 scene.sal.keys-part EXIT 1 disk before 1666 |  Tests 14 failed | 2 passed (16) | status 0 disk 1666 8:03:13 PM
+b1 table.keysend EXIT 1 disk before 1666 |  Tests 1 failed | 2 passed (3) | status 0 disk 1666 8:04:12 PM
+RUNS b1 DONE | status 0 disk 1666 8:04:12 PM
