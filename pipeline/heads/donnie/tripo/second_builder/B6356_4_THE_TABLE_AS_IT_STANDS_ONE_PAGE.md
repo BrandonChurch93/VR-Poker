@@ -128,6 +128,12 @@ points to a block at its foot. Nothing is built.
     (I wrote 2); one place holds 0 fitted points and one 4 (I wrote
     2 each). Held: all 10 fitted points found are skin (mark 0) at
     colour 1.0, each used by a row.
+27. Added 2:00 PM MT, wrong word 29: the long paper's line 931 gives
+    mouth_dark.py as "b6e28fc3d". That commit added the tool; the
+    colour was laid on the pair at 3d07821d5 (as mailed 1:49 PM).
+28. Added 2:00 PM MT: a sum made by hand in the new paper
+    B6487_2_MY_UNKNOWN_LINES_AGAINST_HIS_RECORDS.md was wrong
+    before its push (7 for 8); a tool's sum stands there now.
 
 ## The 169 rows red by value on the standing folder
 
