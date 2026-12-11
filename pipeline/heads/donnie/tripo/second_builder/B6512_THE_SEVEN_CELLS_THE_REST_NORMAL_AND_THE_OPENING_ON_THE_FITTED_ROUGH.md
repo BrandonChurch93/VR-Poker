@@ -1153,3 +1153,43 @@ join's film db9ba1f1 and rough 6d6ee6fb; 2da45963; his base film
 If V1 holds, my records' "the laugh's peak" numbers are the
 ring's places at LAUGH_PEAK's 12 named weights; not at his
 draw's 18, of which 6 stay UNKNOWN.
+
+## The run: the brow shapes DO move points in the mouth's box (3:20 PM MT)
+
+A READ OF FILES BY THEIR POINTS, all four FITTED; it calls nothing
+MET; no row run, nothing drawn. Reader named_shapes_moves_in_a_
+box_of_rest_places.py at 93b75c832, unchanged since. Not read
+against his records (the reader is mine). Records: b6437/b6512_
+brow_shapes_moves_in_the_mouths_box_*.json (four). MEASURED, in
+the order browOuterUpLeft, browOuterUpRight, browInnerUp; box
+x -60 to 60, y -115 to -60 mm at rest:
+
+| file | points in the box | moved over 0.001 mm in the box | largest move in the box, mm | lowest rest y of a point moved over 0.01 mm |
+|---|---|---|---|---|
+| copy of the join's film db9ba1f1 | 1,797 | 40, 43, 236 | 0.3834, 0.3651, 0.2215 | -192.5, -192.6, -87.2 |
+| 2da45963 | 1,797 | 40, 43, 236 | 0.3834, 0.3651, 0.2215 | -192.5, -192.6, -87.2 |
+| his base film 1b847a62 | 1,797 | 40, 43, 236 | 0.3834, 0.3651, 0.2215 | -192.5, -192.6, -87.2 |
+| copy of the join's rough 6d6ee6fb | 931 | 16, 20, 107 | 0.2439, 0.4418, 0.2516 | -198.1, -197.4, -94.7 |
+
+Forecast against it:
+- V1 MISSED in all 12 cells: every brow shape moves points in the
+  box (16 to 236 of them).
+- V2 HELD in all 12.
+- V3 MISSED in all 12: the lowest moved point stands at rest y
+  -87.2 to -198.1 mm, far under -40.
+Sum of the paper's forecasts now: 50 cells, 17 not held, 1 not
+judged (47 and 15 before; V1 and V3 each counted as one cell).
+
+What it means for my records' "the laugh's peak" (9 weights):
+they are NOT the ring's places at LAUGH_PEAK's 12. By a tool's
+sum of each shape's largest move in the box times its weight
+(0.34, 0.38, 0.36), no point in the box stands more than 0.349
+mm (films) or 0.341 mm (join's rough) from its 9-weight place; a
+bound, not a read of the ring's own points. Whether a ring point
+is among the moved: NOT READ. And his draw's other 6 weights
+stay UNKNOWN. So (c) at his draw's face stays NOT READ; what is
+new is only that 12 of the 18 are known by name and value.
+A found thing, not mended and not mine to mend here: Brandon's
+brow shapes carry small moves far from the brows (down to the
+neck's rest y near -198 mm on the rough). Named to the lead
+alone; nothing is tried on it.
