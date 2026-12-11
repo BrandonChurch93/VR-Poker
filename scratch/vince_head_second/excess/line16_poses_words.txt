@@ -1,0 +1,25 @@
+line16_poses_words.txt -- words and forecast BEFORE any tool, written 1:55:40 AM MT, Friday December 11, by /root/vince_head_second.
+Line 16 stays NOT MET on film by name with the lead's words of B6103 (3). Of what those words name as not read, "other poses":
+three more poses, from the close camera (read at three poses before: line16_close.print, 0 places). It rules nothing.
+
+THE READ (by files and two kept stills; no make, no draw, no test, no bar; no file of the tree written; two records made in
+/dev/shm and deleted at the end). line16_close_read.py with its poses changed:
+ (d) the line D2.r04, 22 ticks on: the record /tmp/vh/pw/d2r04.film.json of Dec 9 as it is (its own head's place, its own balls). No still.
+ (e) the smile of drawB: the SHAPES of drawB's own row for vince_film_close_smile.png laid at the HEAD'S PLACE of the laugh's record
+     (I hold no record of the head's place at that still). The still: drawB's close smile.
+ (f) the speech C6.07 at tick 14 of drawB: the SHAPES of drawB's own row for vince_film_close_speak_t14.png laid at the HEAD'S PLACE
+     of the kept rest record restb.film.json. The still: drawB's close speech.
+ (e) and (f) are MIXED poses: the shapes are the still's, the head's place is another still's. The check of the row's px says how far
+ off the head's place is; whatever it says, the pose stays a pose that the head can be read in, and I print the difference beside
+ it. If it is over 0.5 px I use no colour of that still.
+ NOT read: the drawer's own 16 places; the stick, the body, the room (not laid). No word on how a still reads to the eye.
+
+FORECAST, before the tool exists.
+ D1: places whose nearest surface is a triangle of 5830: 0 at (d), (e) and (f), under every pattern; share 0.0000.
+ D2: the px check of (e) and (f): over 0.5 px at both (the head's place is not the still's): 1 to 30 px.
+ D3: covered with no depth tested by the 64: 300 to 4,000 places at each pose.
+ A red I would mail at once: D1 over 20 places at a pose.
+
+DISK AND SIZE, said first: root 1,667 MB, /dev/shm 3,835 MB (1:55:02 AM MT, MEASURED). Two records in /dev/shm of under 20 kB each,
+deleted at the end; the print (forecast under 14 kB); about six pushes. Memory forecast 500 to 600 MB (the close read: 550).
+Time forecast 1 to 5 s (the close read: 1.6 s).
