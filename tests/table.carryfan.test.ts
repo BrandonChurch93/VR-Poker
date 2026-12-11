@@ -101,6 +101,7 @@ describe("the table carries each man's fan of the game's cards in his left hand"
           let down = 0;
           let far = 0;
           let way = 0;
+          let wayDown = 0;
           const downAt: string[] = [];
           const check = (label: string, cards: typeof hand, now: { name: string; step: number; as: string }): void => {
             const isDown = fanDownAt(who, now, held.man.clips);
@@ -116,6 +117,7 @@ describe("the table carries each man's fan of the game's cards in his left hand"
               // On its way: on the straight line between its place in the row and its place in the hand, at
               // the share of the way that is gone.
               way += 1;
+              if (isDown) wayDown += 1;
               const share = isDown ? 1 - gone : gone;
               cards.forEach((t, i) => {
                 const row = rowCardPose(who, Number(t.data.slot), false);
@@ -153,6 +155,37 @@ describe("the table carries each man's fan of the game's cards in his left hand"
               for (let s = 0; s < steps; s += s + 4 < steps ? 4 : Math.max(1, steps - 1 - s)) check(`${tier} ${who} ${action}.${variant}@${s}`, hand, play(action, variant, s, steps));
             }
           }
+          // The two ticks the way down's words stand on (the lead's B6097 (2)(a), Dec 11, 2026), for each move of
+          // the way down read above: on the tick he lays the fan down every card is at its place in his hand
+          // of that tick, and on the FAN_WAY_TICKS-th tick after it every card lies at its place in his row.
+          let laid = 0;
+          for (const action of actions) {
+            for (let variant = 0; variant < 3; variant++) {
+              const steps = held.man.clips.get(play(action, variant, 0, 400).name)?.steps ?? 44;
+              for (let s = 0; s < steps; s += s + 4 < steps ? 4 : Math.max(1, steps - 1 - s)) {
+                const since = fanDownAt(who, play(action, variant, s, steps), held.man.clips) ? held.fanFlipTicks(world.men[who], tick) : FAN_WAY_TICKS;
+                if (since >= FAN_WAY_TICKS) continue;
+                laid += 1;
+                const label = `${tier} ${who} ${action}.${variant}@${s}`;
+                // The laying tick: `since` ticks before this read.
+                expect(fanDownAt(who, play(action, variant, s - since / k, steps), held.man.clips), `${label}, the laying tick: his fan is down`).toBe(true);
+                expect(held.fanFlipTicks(world.men[who], tick), `${label}, the laying tick: ticks since he laid it down`).toBe(0);
+                const hold = fanHoldOf(who, holdPose(held.man.body.holds.L as THREE.Object3D));
+                hand.forEach((t, i) => {
+                  expect(dist3(drawn(t.id).p, fanCardPose(hold, i, hand.length).p) * 1000, `${label}, the laying tick: ${t.id} is at its place in his hand, mm`).toBeLessThan(0.01);
+                });
+                // The FAN_WAY_TICKS-th tick after the laying tick.
+                expect(fanDownAt(who, play(action, variant, s + (FAN_WAY_TICKS - since) / k, steps), held.man.clips), `${label}, ${FAN_WAY_TICKS} ticks after the laying tick: his fan is down`).toBe(true);
+                expect(held.fanFlipTicks(world.men[who], tick), `${label}, ${FAN_WAY_TICKS} ticks after the laying tick: ticks since he laid it down`).toBe(FAN_WAY_TICKS);
+                for (const t of hand) {
+                  expect(dist3(drawn(t.id).p, rowCardPose(who, Number(t.data.slot), false).p) * 1000, `${label}, ${FAN_WAY_TICKS} ticks after the laying tick: ${t.id} lies at its place in his row, mm`).toBeLessThan(0.01);
+                }
+              }
+            }
+          }
+          expect(wayDown, `${who}: steps read with his cards on their way down`).toBeGreaterThan(0);
+          expect(laid, `${who}: moves of the way down read at their laying tick and ${FAN_WAY_TICKS} ticks after it`).toBe(wayDown);
+          console.log(`MEASURED ${tier} ${who}: ${laid} moves of the way down read at their laying tick (each card at its place in his hand) and ${FAN_WAY_TICKS} ticks after it (each card at its place in his row)`);
           // After a draw the game has three cards in his fan: three are fanned, the two he gave lie where the game has them.
           const gave = hand.slice(3);
           for (const t of gave) t.data.spot = "discards";
