@@ -419,3 +419,33 @@ ready and name the cuff or the sleeve. tests/hands.cuff-stitch.test.ts, cuff-hem
 Against the forecast: "4 to 8 files": 2 name the numbers (MISSED by the narrow count), 8 read places on a readied hand (held by the
 wide one). A number on the lip's place over the watch: held (5 mm round the arm; lipRestM less 2 mm). None holds the rings'
 distance behind the lip or the twins' in the mesh: held by the words searched in the two files; not read line by line in the rest.
+
+## 23. The eighth way (B6078 as B6087 mends it): the draw's name and the forecast, 00:36 MT, before any build or draw
+
+THE DRAW, named: scratch branch scratch/hands_unit_twentyfive-fall off ad2d9f1e, two commits, (a) then (a2) on it; each drawn at
+frame 400, hand.whole seed 1987, eyes, 2720x1530, rough then film, ONE process at a time: proj.mjs (the corners in the still),
+then the seventh way's own harness (as it stands, the thread's colour pictures of the seventh way fed from /tmp, all put back).
+"The eighth way" is read as the seventh way's fed pictures on the changed step; the as-it-stands still of the same tip is read
+beside it. A read on scratch: no bar is called MET on it.
+(a): on line 630 the fall is clamp(1 - (z - here) / (CUFF.archEndM - here)), archEndM 0.086 (one new line in sleeve.ts): even, to
+nothing where the builder's arch is nothing. Both cuffs take it (the right's cloth moves 0.52 mm at most by the mesh).
+(a2): where the lip dips (lip.back over CUFF.lipSideM: the left cuff alone) the draw is share x ((lip.back - lipSideM) x the even
+fall + (lipSideM - lipRestM) x (1 - smoothStep((z - here) / 0.025))); a cuff with no dip (the right) keeps the step as it stands.
+The hem's seen lines (lines400.txt) are moved with the hem ring's corners as lines_frame.py moves them between frames; control:
+the standing corners against themselves give lines400.txt back.
+
+FORECAST (by the mesh arithmetic of sections 14 to 20; W 225; 2.37 px per mm):
+- left first row's run under 0.95: (a) rough 8 or 9 px (8.24), film 7 or 8 (7.68); (a2) rough 8 or 9 (8.00), film 7 or 8 (7.44).
+  Rough is as likely NOT MET as MET. Right first row: 7 px rough, 8 px film, as now, on both.
+- twins: rough left 7.76 mm to 7.09 (a), 6.88 (a2): 18 px to 16 or 17; film left 17 px to 15 or 16. Right 6.84 mm as now.
+- rows' place from the hem, left: now 0.102 and 0.183 W; (a) 8.80 and 15.77 mm (0.093, 0.166 W); (a2) 8.52 and 15.35 (0.090, 0.162).
+- hem's seen line's rise, left: about 5 px less of 35.9 by (a2) (bow +4.70/+2.57 mm to +2.53/+0.59), about 4 by (a) (+3.08/+1.15).
+- hem's place: left moves -0.21 to +1.41 mm (a), -1.42 to +0.96 (a2): 3.4 px at most. Lip 0.13 mm or under.
+- (RF1), (RF2), (RF4), (RF5): the right cuff as the seventh way read it; the left within the seventh way's own spread; the left
+  first row of (RF3) the only line that may turn. (RF6): right cuff under (a2) as the seventh way to the print's digits (its mesh
+  does not move); left UNKNOWN before the draw (the hem's cloth turns by the bow's change). The kept lay was fitted on the standing
+  hem: on a hem moved 3 px it is said beside the tool's read and is not the same lay.
+- cover: 0.167 rough, 0.166 film, unmoved (no skin and no card moves).
+- tests: hands.cuff-button, hands.cuff and the sleeve's files pass on both tips; the row most at risk is the button's
+  ("top 2 mm or more over the cloth under it", "underside does not float"): the cloth 15 to 21 mm behind the lip moves 2.59 mm (a),
+  4.27 mm (a2) back up the arm under a button seated by seatCuffButton. A red there is NOT forecast but is named as the risk.
