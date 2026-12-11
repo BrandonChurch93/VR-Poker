@@ -1,0 +1,3 @@
+SH seed 3 keys_lost shown at tick 95852; the last happenings of those kinds: [{"kind":"pot_pushed","to":["Donnie"],"tick":95851,"hand":18},{"kind":"keys_lost","tick":95851,"hand":18}]
+SH seed 3 tick 95852: Sal take the keys 95852 to 95924 (72 ticks), queue []
+SH seed 3 tick 95924: Sal idle 95924 to 95940 (16 ticks), queue []

@@ -1,0 +1,5 @@
+SH seed 11 keys_lost shown at tick 36567; the last happenings of those kinds: [{"kind":"pot_pushed","to":["Sal"],"tick":36566,"hand":6},{"kind":"keys_lost","tick":36566,"hand":6}]
+SH seed 11 tick 36567: Sal idle 36532 to 36548 (16 ticks), queue []
+SH seed 11 tick 36568: Sal pull in the pot 36568 to 36608 (40 ticks), queue ["take the keys 29"]
+SH seed 11 tick 36608: Sal take the keys 36608 to 36636 (28 ticks), queue []
+SH seed 11 tick 36636: Sal idle 36636 to 36652 (16 ticks), queue []
