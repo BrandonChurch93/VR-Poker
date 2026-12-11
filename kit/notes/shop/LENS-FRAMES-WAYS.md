@@ -6627,3 +6627,22 @@ What it says. MEASURED: the table's own push writes its mark on the flare for 5 
 C. WHAT TIPS glass.You ON THE FLARE'S TURN 195: FROM THE NOTES, NOTHING RUN. MEASURED by `rg` and `sed` over turn3's print: the 14 starts with glass.You tipped before the hold tick on the flare's turn 195 are seeds 1987 4 9 10 13 14 17 46 47 54 58 60 80 85; on turn 0, the same 14; and bottle900's line for the game as it stands names the same 14 ("SUMB flare right: ... glass.You tipped in 14 (seeds 1987 4 9 10 13 14 17 46 47 54 58 60 80 85)"). They are the flare's 14 of the found fault of the tipped glass (58 of 900; sections 88, 89, 107 to 116: the right hand's take tips the player's own glass). Limit: on turn 195 itself the push's mark on glass.You was not printed; the seeds are the same and the flare lies where it lay.
 
 No mend, no place, no row. Nothing named, offered or laid.
+
+## 152. The left hand's take with the bottle on three bearings: words and forecasts before the run (3:11 PM MT)
+
+WORDS AND FORECASTS, PUSHED BEFORE THE RUN. A default of mine, named to the lead in Mail 451 ("say no and I stop"). A measure for his ruling on where the bottle stands; not a place, not a mend, not a row.
+
+Why. As the game stands the whiskey bottle is tipped in the right hand's takes alone (bottle900: the left hand's quarters and flare 0 of 90 each; section 100: over 1 mm in the left hand's 0 of 90 each). Sections 146 and 147 set the bottle on turns 180 and 195 and read the right hand. Whether a turn that clears the right hand puts the bottle in the LEFT hand's way is not read. My notes searched by word first ("left" with "bottle"): no read of the left hand with the bottle set stands there; NOT-MET lists "the left hand" as still not read.
+
+The tool: /tmp/fg/lv/cfg/turn3L.mts, scratch, not in the tree, 123 lines, sha256 44203e7d6ddac1c0ee6094afb3d5c833e500d3b9d99ca3b0417c580816658a73; parsed, not run. It is turn3.mts (section 146) with the hand left for right and the control read from bottle900's left-hand lines; `diff` of the two prints 4 lines changed and no other. `npx tsx /tmp/fg/lv/cfg/turn3L.mts` on 1c6baf8b checked out detached, read only, once, about 150 s. The quarters and the flare, seeds 1987 and 1 to 89, the bottle set in the run's world on turns 0 (nothing set), 180 and 195 around the thing asked for, as section 146 says; counted out by the same rule.
+
+THE CONTROL: on turn 0 the bottle lies tipped on the tick before the hold tick in none of the seeds, as bottle900's print says for the left hand (SUMB quarters left, SUMB flare left: 0).
+
+FORECASTS, each with its ground.
+- L1. The control met in 90 of 90 for each order. Ground: the same starts on the same tree.
+- L2. Counted out: quarters 0 on each turn; flare turn 180, 90 of 90; flare turn 195, 0. Ground: strong; the setting comes before the take, so the hand asked does not reach it; turn3 counted so.
+- L3. Turn 0: the bottle over 1 mm from where it stood before the hold tick in 0 of 90 each; glass.You tipped in 0 each. Ground: section 100 and bottle900.
+- L4. Turn 0: the hand holds the thing by 3 s in 90 (quarters) and 88 (flare). Ground: asked.base, SUM quarters left held 90, SUM flare left held 88.
+- L5. Turns 180 and 195, the quarters, and turn 195, the flare: the bottle over 1 mm from where it stood before the hold tick in 45 or more of the starts read, on each. Ground: WEAK, a reckon of mine and STATED: the right hand's way lies 60 and 75 degrees off the bottle's bearing (section 141) and sends it away in 90 of 90; if the left hand's rest place mirrors the right's, turns 180 and 195 put the bottle about as far off the left hand's way as it stands off the right's today. The left rest place is assumed, not read.
+- L6. Turn 0: at 3 s Donnie's roll and glass tipped in 0 each. Ground: medium; the bottle stands and glass.You is not tipped before the hold; the ticks after the hold to 3 s are not read as the game stands for the left hand.
+- Not forecast: held, Donnie's things and glass.You on turns 180 and 195. I hold no ground for them.
