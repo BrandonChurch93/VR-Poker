@@ -11,7 +11,7 @@ the runs: rough exit 0, started 6:24:57 PM, ended 6:24:57 PM MT (its end line: 0
 $(cat $R)
 ----- the tool's output, film, whole -----
 $(cat $F)
------ in words (each number checked by this print's writer to stand in the lines above) -----
+----- in words, SECOND FORM (row 4 says 'rise less' where the first said 'shorter', and names make 1; no number changed) (each number checked by this print's writer to stand in the lines above) -----
 1. The film file of make 3 is make 2's film file (STATED by line_paint3.record.json: film sameAsTheSecondMakesFile True, ring 0 points); make 4 painted no point on film; make 5 made no film. So on film only two sets were ever painted: make 1's 17 points and make 2's 197.
 2. The sides that go upward from a painted point to an unpainted point before the lips rise, by the middle and the greatest, in close px (seat px):
    make 1: rough 6.63, 24.31 (1.10, 4.04) on 17 sides; film 5.44, 10.95 (0.90, 1.82) on 25 sides.
@@ -19,6 +19,6 @@ $(cat $F)
    make 3: rough 14.61, 28.92 (2.43, 4.81) on 20 sides; film as make 2's: 3.14, 8.03 (0.52, 1.34).
    make 4: rough 11.75, 28.92 (1.96, 4.81); make 5's dark points: rough 9.60, 28.92 (1.60, 4.81); no film of either.
 3. The painted points in the 170 columns stand at close y: make 1 rough 445.8..478.2, film 435.7..467.6; make 2 rough 462.6..480.1, film 464.7..479.2; makes 3, 4 and 5 rough 439.3..500.2 (make 3: points 168 against make 2's points 75); film of make 3 as make 2's, 464.7..479.2 (points 197).
-4. Beside addendum N (the black on kept close stills): there, for makes 2 and 3, the black joined over the line stood lower on film than on rough. Here, by files, for the same two makes the sides upward from the painted points are shorter on film than on rough (rows 2), and for make 3 the rough's painted set is taller than the film's (row 3), the film's being make 2's. The two reads stand beside one another; that the one is the cause of the other is NOT read (no still was opened here and no px of black was laid on a side).
+4. Beside addendum N (the black on kept close stills): there, for makes 2 and 3, the black joined over the line stood lower on film than on rough. Here, by files, for the same two makes the sides upward from the painted points rise less on film than on rough by the middle and by the greatest (rows 2), and for make 3 the rough's painted set is taller than the film's (row 3), the film's being make 2's. For make 1 the sides also rise less on film than on rough (rows 2), while addendum N did not find the black lower on film for make 1; so the sides' rise alone does not order the three makes as the kept stills do. The two reads stand beside one another; that the one is the cause of the other is NOT read (no still was opened here and no px of black was laid on a side).
 5. The row ALL: its window close y 520..600 was written before the painted points' y were read; the painted points stand at close y 435.7..500.2, so that row's sides lie below the painted points on the still and not around them. The row stands as written; I draw nothing from it.
 TXT
