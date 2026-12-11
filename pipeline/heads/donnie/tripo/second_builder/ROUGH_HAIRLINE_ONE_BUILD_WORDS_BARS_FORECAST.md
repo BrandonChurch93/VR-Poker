@@ -646,3 +646,38 @@ the line's own four reads; room 0 on one cell of bar 5; 42 px on the line; what 
 NOT yet read on the file, next, one job at a time, reds by name: (a) the file's own bars and the parts by part (job 1257,
 the job file of 1243 with the names changed; forecast above); (b) the fit; (c) px over 8 on both drawers; (d) the unit rows;
 (e) the page's rows on both drawers.
+
+## 7:20 AM MT, Dec 11: row (a) on the x5 scratch file is read (job 1257, 123 s, disk 2,709 MB before and after); then WORDS AND A FORECAST for the fit and the gate (jobs 1258, 1259)
+MEASURED from commit 788815c74 with 0 files differing (qh4/x5_files_counts_against_the_files_bars.json,
+qh4/x5_head_against_brandons_file_by_part.json, qh4/x5_brandons_file_against_a_head_by_part.json,
+qh4/x5_values_that_differ_by_part.json; the job's log). A read on a scratch file: it calls nothing MET and places nothing.
+MISSES AND REDS FIRST: none against the forecast written before the file.
+- The file's own bars: 13,951 triangles, 7,765 points, 4 draws, 3,550,244 B, as the standing rough; over a bar: none
+  (bars 14,000; 8,000; 4).
+- Our points to his nearest point: 5 values differ, 4 of the hairline (points 168 -> 169; over 1 mm 18 -> 16; p95 1.23 ->
+  1.19 mm) and our points seen from the front 3,179 -> 3,180. No other part's value differs.
+- His points to our triangles (the sent reader, sixRows): 20 values differ: hairline 5 (over 1 mm 15,807 -> 15,313; over
+  3 mm 317 -> 305; p95 1.51 -> 1.46 mm), lids 7, the ears' three boxes 8. The nose's, lips', brows' and chin's: none.
+- THE LIDS' AND THE EARS' VALUES that differ are the SAME values that differed on QH6 (lids over 3 mm 17 -> 16; ears over
+  1 mm 21,064 -> 21,057, over 3 mm 6,138 -> 6,142; earHisRight 10,525 -> 10,517 and 3,358 -> 3,362), though x5 moves other
+  rows than QH6 and none in those boxes. Foretold as "may differ by the reader's ties". Job 1254 MEASURED that this reader
+  reads other numbers for one head when its rows stand in another order (18 values, in lids, ears and hairline). Whether
+  THESE 15 values come of the ties is still STATED, not counted: the count is the second reader on the two files (by its
+  stable rule the lids' and the ears' values should not differ at all); about 663 s a file; not run yet.
+
+NEXT, each a job of its own, pushed before it runs:
+JOB 1258, row (b), THE FIT: the join's fit (0743e0b4, /tmp/w/j3) on the x5 scratch rough, as job 1200 fitted the standing
+pair; the fit report's lines beside the standing rough's; the fitted files' own counts; the bytes that differ between the
+two fitted files. No browser. FORECAST: the fit runs; of the report's lines none differs but those named apart (in,
+inSha256, after.bytes if the bytes differ); the fitted x5 rough is 3,489,212 B as the standing fitted rough (6d6ee6fb);
+its counts are the standing fitted rough's and over no bar; 265 bytes differ between the two fitted files (the fit moves
+no row of the hairline). Cost: about 60 s; under 8 MB on /dev/shm; 0 MB on /.
+JOB 1259, THE GATE on 0743e0b4 in /tmp/w/j3 with the fitted x5 rough beside the standing film fitted: tsc and the join's
+seven test files, unchanged, no test skipped or given more time; its rows beside the rows of the same gate on the standing
+pair fitted the same way (g6s, job 1202, 9:36 PM, Dec 10). FORECAST: tsc exit 0; 0 rows whose word differs; the rows red
+on the standing pair (3 of pipeline.mouth.bytes, 1 of scene.men.holds) red here too with the same message, or, if a message
+holds a number of the rough file, I say which. A row red here and not on the standing pair stops the trial (B4920).
+Cost: about 444 s (job 1201's); disk: no fall forecast (jobs 1201, 1202 read 2,742 -> 2,741 MB).
+AFTER THEM, not yet worded: (c) eight stills from the seat at rest, gl and ss, 26.3 and 13.3, the standing rough and x5,
+and the px over 8 between them (about 720 s by job 1230's 90 s a still); (d), (e) the folder's rows by value in a private
+copy, chain by chain (hours; the rough chains 2, 3, 5 took 230, 179 and 465 s; chain 8 took 1,186 s).
