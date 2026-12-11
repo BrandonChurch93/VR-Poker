@@ -80,6 +80,7 @@ D9 The page's dark at a corner is the middle, over the rows of the lit row's own
    the tip's opening, the tip's rows          16.0 px               17.0 px
 D10 So the rows that count change the middle by 1 px or none, and toward the shorter. The skin changes it by 3.0 and 2.5 px on bcbbbe7c's rows, 4.0 and 3.5 px
    on the tip's. D5 stands: the gap is the skin's, and the skin's difference is the head's two films' (D3), my making within 0.20 mm of the head's on both.
-D11 Row by row: above y 534 at the left and y 533 at the right bcbbbe7c's opening is 0 px where the tip's is 11 to 17 px; from y 538 down the tip's is 3 to 5 px
-   the longer at the left and 2 to 3 px at the right; at y 533 to 536 at the right bcbbbe7c's is 1 to 2 px the longer.
+D11 Row by row: above y 534 at the left and y 533 at the right bcbbbe7c's opening is 0 px; the tip's there is 11 to 16 px in the 4 rows above at the left and
+   15 to 17 px in the 5 rows above at the right, less further up (my first words here said 11 to 17 for both; put right from a6.out). From y 538 down the
+   tip's is 3 to 5 px the longer at the left, and 2 to 3 px at the right down to y 547; at y 533 to 536 at the right bcbbbe7c's is 1 to 2 px the longer.
 D12 a6's forecast: held (rows 1 px or less; skin 2 px or more, 1.5 px or more).
