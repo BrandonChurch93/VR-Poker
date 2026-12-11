@@ -1,0 +1,8 @@
+c111row12.words.txt -- words and forecast before the run of c111row12.py. Written 10:50:14 AM MT Dec 11 (clock read). A read at rest of c111's log (its own c103 column print and the page's taper line); no draw, nothing made, no bar.
+WHY: B6328 (4), the next item of my list after row 1: row 12 left, the taper: left tenth 13.8 px over the middle's 20.5 px = 0.673, the copy 0.443 within 0.06: RED. The right reads 0.668 against 0.697: inside. By B6312 (6) nothing is opened on rows 5, 9 and 12 left, and by B5393 no mend of the ends: this is a paper only.
+FORECAST:
+T1. The page's left and right tenths read alike (within 0.2 px); the copy's two ends differ by more than 4 px. The band asks a left end 3.5 to 6 px shorter than now, with the right left as it is.
+T2. The outline's own height (the upper teeth's draw alone, cut 127) on the page's columns: left tenth 15 to 16 px, right tenth 15 to 16.5 px, middle tenth 16 to 17 px: the outline is level within 2 px end to middle.
+T3. So the page's middle (20.5 px) stands 3.5 to 4.5 px over the outline's middle: px of the row as lit that are no px of the upper teeth's draw.
+T4. Mean Lum of the outline's px: the left tenth more than 40 under the middle tenth.
+T5. At cuts up to 190 the outline's left tenth stays over 13 px.
