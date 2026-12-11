@@ -1,0 +1,279 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/px_from_the_seat_drawn_by_the_triangles_on_a_point.py",
+ "head": {
+  "file": "w7.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+ },
+ "point": 14707,
+ "shapes": {},
+ "shapesLaidOnDraws": {},
+ "draws": [
+  {
+   "name": "eyeball_L",
+   "points": 434,
+   "triangles": 864
+  },
+  {
+   "name": "eyeball_R",
+   "points": 434,
+   "triangles": 864
+  },
+  {
+   "name": "hair",
+   "points": 10542,
+   "triangles": 20576
+  },
+  {
+   "name": "head",
+   "points": 15756,
+   "triangles": 26531
+  },
+  {
+   "name": "gums",
+   "points": 658,
+   "triangles": 1304
+  },
+  {
+   "name": "teeth_lower",
+   "points": 460,
+   "triangles": 872
+  },
+  {
+   "name": "teeth_upper",
+   "points": 760,
+   "triangles": 1472
+  }
+ ],
+ "trianglesOfTheDrawHeadThatHoldThePoint": [
+  11191,
+  11828,
+  11830
+ ],
+ "otherPointsOfTheDrawHeadAtThePointsPlace": [],
+ "pictures": [
+  {
+   "record": "ear.standing.rest.ss.26.3.png.record.json",
+   "fovDeg": 26.3,
+   "px": [
+    1600,
+    900
+   ],
+   "thePointInThePicturePx": [
+    1028.34,
+    379.79
+   ],
+   "thePointsDepthMm": 1252.56,
+   "trianglesOfTheFileNearItsBox": 139,
+   "pxMiddlesCoveredByATriangleThatHoldsThePoint": 3,
+   "pxMiddlesDrawnByATriangleThatHoldsThePoint": 0,
+   "sumOfTheirAreasPx2": 3.6697,
+   "triangles": [
+    {
+     "triangle": 11191,
+     "points": [
+      14707,
+      14711,
+      14752
+     ],
+     "cornersPx": [
+      [
+       1028.34,
+       379.79
+      ],
+      [
+       1026.42,
+       380.49
+      ],
+      [
+       1029.68,
+       378.9
+      ]
+     ],
+     "depthMm": [
+      1252.56,
+      1253.57,
+      1252.4
+     ],
+     "areaPx2Signed": 0.3849,
+     "pxMiddlesItCovers": 1,
+     "ofThemWithNothingNearer": 0,
+     "pxMiddlesWithin1PxOfItsBox": 18
+    },
+    {
+     "triangle": 11828,
+     "points": [
+      14677,
+      14707,
+      14752
+     ],
+     "cornersPx": [
+      [
+       1022.72,
+       380.51
+      ],
+      [
+       1028.34,
+       379.79
+      ],
+      [
+       1029.68,
+       378.9
+      ]
+     ],
+     "depthMm": [
+      1255.06,
+      1252.56,
+      1252.4
+     ],
+     "areaPx2Signed": -2.0118,
+     "pxMiddlesItCovers": 2,
+     "ofThemWithNothingNearer": 0,
+     "pxMiddlesWithin1PxOfItsBox": 36
+    },
+    {
+     "triangle": 11830,
+     "points": [
+      14711,
+      14707,
+      14677
+     ],
+     "cornersPx": [
+      [
+       1026.42,
+       380.49
+      ],
+      [
+       1028.34,
+       379.79
+      ],
+      [
+       1022.72,
+       380.51
+      ]
+     ],
+     "depthMm": [
+      1253.57,
+      1252.56,
+      1255.06
+     ],
+     "areaPx2Signed": -1.273,
+     "pxMiddlesItCovers": 1,
+     "ofThemWithNothingNearer": 0,
+     "pxMiddlesWithin1PxOfItsBox": 21
+    }
+   ]
+  },
+  {
+   "record": "ear.standing.rest.ss.13.3.png.record.json",
+   "fovDeg": 13.3,
+   "px": [
+    1600,
+    900
+   ],
+   "thePointInThePicturePx": [
+    1257.56,
+    309.3
+   ],
+   "thePointsDepthMm": 1252.56,
+   "trianglesOfTheFileNearItsBox": 71,
+   "pxMiddlesCoveredByATriangleThatHoldsThePoint": 15,
+   "pxMiddlesDrawnByATriangleThatHoldsThePoint": 0,
+   "sumOfTheirAreasPx2": 14.7357,
+   "triangles": [
+    {
+     "triangle": 11191,
+     "points": [
+      14707,
+      14711,
+      14752
+     ],
+     "cornersPx": [
+      [
+       1257.56,
+       309.3
+      ],
+      [
+       1253.71,
+       310.7
+      ],
+      [
+       1260.25,
+       307.52
+      ]
+     ],
+     "depthMm": [
+      1252.56,
+      1253.57,
+      1252.4
+     ],
+     "areaPx2Signed": 1.5456,
+     "pxMiddlesItCovers": 2,
+     "ofThemWithNothingNearer": 0,
+     "pxMiddlesWithin1PxOfItsBox": 40
+    },
+    {
+     "triangle": 11828,
+     "points": [
+      14677,
+      14707,
+      14752
+     ],
+     "cornersPx": [
+      [
+       1246.29,
+       310.75
+      ],
+      [
+       1257.56,
+       309.3
+      ],
+      [
+       1260.25,
+       307.52
+      ]
+     ],
+     "depthMm": [
+      1255.06,
+      1252.56,
+      1252.4
+     ],
+     "areaPx2Signed": -8.0784,
+     "pxMiddlesItCovers": 8,
+     "ofThemWithNothingNearer": 0,
+     "pxMiddlesWithin1PxOfItsBox": 80
+    },
+    {
+     "triangle": 11830,
+     "points": [
+      14711,
+      14707,
+      14677
+     ],
+     "cornersPx": [
+      [
+       1253.71,
+       310.7
+      ],
+      [
+       1257.56,
+       309.3
+      ],
+      [
+       1246.29,
+       310.75
+      ]
+     ],
+     "depthMm": [
+      1253.57,
+      1252.56,
+      1255.06
+     ],
+     "areaPx2Signed": -5.1117,
+     "pxMiddlesItCovers": 7,
+     "ofThemWithNothingNearer": 0,
+     "pxMiddlesWithin1PxOfItsBox": 56
+    }
+   ]
+  }
+ ]
+}

@@ -5658,3 +5658,47 @@ FORECAST, written before the draw (a forecast, not a bar; a miss is said as a mi
 - F3: at widestSpeech, on each drawer, the px that differ lie inside the same widened boxes: the point that parts
   brings no px outside the ear.
 Nothing is placed, named or offered; no sheet; a4ed93f6 stays on scratch (B6030 (3)). Nothing is called MET.
+
+## Job 1230 READ (1,073 s, 3:33 to 3:50 AM MT Dec 11): the scratch film's ear from the seat on ss at rest and on both drawers at the widest speech (3:53 AM)
+
+A read by stills; no row read, so no neck step is in it; nothing is called MET and nothing is placed. Twelve stills,
+each exit 0; the page tree differs 0 before and after; records in `rhf6/stills2/`; the stills stand outside the tree.
+MEASURED by the job's print, the px that differ between the standing film ecafd11e and the scratch film a4ed93f6:
+| state, drawer | 26.3: px, box (x,y,wide,high), over 8 of 255, greatest | 13.3: px, box, over 8, greatest |
+|---|---|---|
+| rest, gl (job 1194) | 137; 1010,376,31,74; 19; 74 | 516; 1220,303,64,170; 79; 98 |
+| rest, ss | 135; 1009,376,32,85; 21; 72 | 504; 1220,303,64,169; 82; 97 |
+| widestSpeech, gl | 138; 1005,377,34,88; 21; 79 | 503; 1212,305,69,175; 75; 100 |
+| widestSpeech, ss | 137; 1005,377,35,88; 20; 75 | 496; 1212,306,69,175; 72; 99 |
+THE FORECAST AGAINST THE READ:
+- F1 (no px differs left of column 800): held in all six pairs (0 px).
+- F2 (rest on ss inside gl's boxes widened by 2 px): held at 13.3 (0 px outside); MISSED at 26.3 by 1 px (at 1009,460,
+  differing by 1 of 255).
+- F3 (widestSpeech inside the same boxes): MISSED in all four pairs. MEASURED by
+  `px_that_differ_in_two_stills_outside_a_box.py` (committed 948130fdc before the run): px outside, greatest of 255, box
+  of those outside: 26.3 gl 17, 4, x 1005 to 1008, y 447 to 464; 26.3 ss 15, 4, the same box; 13.3 gl 46, 5, x 1212 to
+  1217, y 445 to 479; 13.3 ss 48, 6, x 1212 to 1217, y 445 to 480. None outside differs by over 8 of 255.
+- Where the forecast and the read part: the px outside lie at the box's lower left, 67 and more rows under the place of
+  the point that parts (y 380 at 26.3; 135 and more rows under y 310 at 13.3), not at it. By the point reader below,
+  the face itself carries point 14707 left in the picture by 2.06 px at 26.3 and 4.13 px at 13.3 (my subtractions),
+  alike in both files; the forecast's boxes were the rest's. Why the lower rows differ under the face: UNKNOWN, not
+  read further.
+
+## B6151 (3): is any px from the seat drawn by a triangle that holds point 14707? (3:53 AM MT Dec 11; by files, no draw)
+
+MEASURED by `px_from_the_seat_drawn_by_the_triangles_on_a_point.py` (committed 948130fdc before the run; the camera
+and the head's place from the stills' own records; places alone, no page, no light): three triangles of the draw head
+hold the point (11191, 11828, 11830); no other point stands at its place. Px MIDDLES they cover, and of those the px
+middles where no other triangle of the file stands nearer the seat:
+| file, state | 26.3: covered; nothing nearer | 13.3: covered; nothing nearer |
+|---|---|---|
+| scratch a4ed93f6, rest | 2; 0 | 8; 0 |
+| scratch a4ed93f6, widestSpeech | 3; 0 | 9; 0 |
+| standing ecafd11e, rest | 3; 0 | 15; 0 |
+| standing ecafd11e, widestSpeech | 4; 0 | 14; 0 |
+So by the camera's numbers no px middle from the seat is drawn by a triangle that holds the point, in either file, at
+either angle, at rest or at the widest speech: other triangles stand nearer in each px middle they cover. The tool's
+check on itself: for the head's nearest skin point to the seat (5900) it reads 631 of 631 px middles with nothing
+nearer; for the moved neighbour 14711, 242 of 266; for 14752, 260 of 289 (prints of 3:52 AM, at 13.3, scratch, rest;
+not in a report). NOT COUNTED: a part of a px a drawer that smooths edges gives a triangle whose middle it misses.
+(`rhf6/stills2/point_14707_px_from_the_seat_*.json`)

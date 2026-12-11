@@ -1,0 +1,89 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/px_that_differ_in_two_stills_outside_a_box.py",
+ "a": {
+  "file": "ear.standing.widestSpeech.gl.13.3.png",
+  "sha256": "bd6ebaa46d27fe30885f745ca60872a3945215e03b42a75b0b536d2852a99413"
+ },
+ "b": {
+  "file": "ear.rhf6.widestSpeech.gl.13.3.png",
+  "sha256": "cd8a7c5d466365dcb0853872ecb3e65c561d5b971a8e8bd26f5c576f01f50186"
+ },
+ "box": [
+  1218,
+  301,
+  1285,
+  474
+ ],
+ "pxThatDiffer": 503,
+ "ofThemOutsideTheBox": 46,
+ "greatestDifferenceOf255OutsideTheBox": 5,
+ "outsideByOver8Of255": 0,
+ "theBoxThatHoldsThoseOutside": [
+  1212,
+  445,
+  1217,
+  479
+ ],
+ "theFirstTwelveOutside": [
+  [
+   1213,
+   445,
+   2
+  ],
+  [
+   1214,
+   445,
+   1
+  ],
+  [
+   1215,
+   445,
+   1
+  ],
+  [
+   1213,
+   446,
+   2
+  ],
+  [
+   1214,
+   446,
+   2
+  ],
+  [
+   1215,
+   446,
+   1
+  ],
+  [
+   1216,
+   446,
+   1
+  ],
+  [
+   1213,
+   447,
+   1
+  ],
+  [
+   1214,
+   447,
+   2
+  ],
+  [
+   1215,
+   447,
+   1
+  ],
+  [
+   1216,
+   447,
+   1
+  ],
+  [
+   1213,
+   448,
+   1
+  ]
+ ]
+}
