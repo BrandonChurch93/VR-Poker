@@ -678,3 +678,21 @@ Passed on by the lead; STATED by him, not measured by me but (3).
   UNKNOWN" is now STATED by him: it did. His base film holds the
   skin and shapes of 2da45963 (0 of 11,731 points differing), not
   those of the join's own film db9ba1f1.
+
+## Mail sent 2:56 PM MT; FORECAST for the like read (2:57 PM MT)
+
+The mail to the lead went at 2:56 PM MT (149 words, tip d8b88dee9).
+
+STATED, from no run, committed before the run. The reader:
+lip_foot_by_points.py unchanged, the same carried hold. The file:
+2da45963 (FITTED; the join's fit of this folder's film ecafd11e;
+the copy at /dev/shm/f/w7.j3.n.film.glb), so that a fitted file is
+laid beside a fitted file. The header does not cover a fitted
+file; named so wherever quoted.
+- N1. It runs; both corner points within 0.5 mm of their places.
+- N2. 2da45963's peak foot stands 0.5 to 1.5 mm higher than raw
+  ecafd11e's at each of the five x (as db9ba1f1 did beside its
+  raw file), so it is off the row's pin by that much.
+- N3. db9ba1f1's peak foot stands higher than 2da45963's by 3 to
+  4.5 mm at x -30 and 30, and by under 1 mm at x 0.
+- N4. The hold at x 0 on 2da45963: from -3.6 to -3.0.

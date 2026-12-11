@@ -170,6 +170,13 @@ points to a block at its foot. Nothing is built.
     foot by points on e5d84f06, raw) 2 did not hold: L3 (0.69 mm
     higher at x 0, not 2 to 5) and L5 (-2.73, not -6.0 to -3.5).
     The paper's sum is 32 forecast cells, 8 not held, 1 not judged.
+36. Added 2:57 PM MT (B6512): M1 and M2 missed (the lip's foot reader
+    ran on a copy of the join's film; its peak is 0.57 to 1.50 mm
+    off the raw file's). Sum: 34 forecast cells, 10 not held.
+37. Added 2:57 PM MT (B6535), wrong word 35: both papers call my
+    readers' face "the test's laugh" with no count; it holds 7
+    weights (jawOpen 0.5), the second mouth's draw holds 18 not 0.
+    My numbers on (c) and the opening are not at his draw's face.
 
 ## The 169 rows red by value on the standing folder
 
