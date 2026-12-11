@@ -1740,3 +1740,27 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
 - Next mail by 2:15 PM (B6479). Next step: my other UNKNOWN lines
   of today checked against the first builder's records.
 - Nothing built, turned, recoloured, placed, named or offered.
+
+### 2:21 PM MT, Dec 11: B6487 (2) done; B6492 answered on paper
+
+- B6487 (2): paper B6487_2_MY_UNKNOWN_LINES_AGAINST_HIS_RECORDS.md,
+  21 things, all read: known and by design 2, known and a fault 5,
+  not in his records 11, no word 3 (counted by tool). Mailed 2:03
+  PM. Its foot: what my own records say of the 11, and the light's
+  blocks on the head by file (they multiply the product).
+- B6487 (3) stands: a line sent as found says in the same line
+  whether it was read against the first builder's records.
+- B6492 (the lead, 2:07 PM): roads 3 and 4 of the second mouth's
+  paper (68c04657), on paper, by file, no make, no draw. Paper:
+  B6492_ROADS_3_AND_4_OF_THE_SECOND_MOUTHS_PAPER_ON_PAPER_BY_FILE.md.
+  Three readers of today, each committed before its run: two fitted
+  files point by point; skin points inside the light's mouth
+  ellipsoid; the opening as a loop by the corners. A fourth
+  (opening_and_upper_row_by_the_corners...) failed by its rule: no
+  number of it is taken; it is left as it was.
+- By file: the repo's film at bcbbbe7c holds the same skin, shapes
+  and picture as my fitted film 2da45963; pieces 4 and 5 differ.
+- /dev/shm/m holds his film at bcbbbe7c and his paper (copies).
+- The second mouth's builder is mailed nothing (B6479 (4)).
+- Nothing built, turned, recoloured, placed, named or offered.
+- Next: mail the lead on B6492; then hold to the lead's word.

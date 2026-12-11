@@ -134,6 +134,13 @@ points to a block at its foot. Nothing is built.
 28. Added 2:00 PM MT: a sum made by hand in the new paper
     B6487_2_MY_UNKNOWN_LINES_AGAINST_HIS_RECORDS.md was wrong
     before its push (7 for 8); a tool's sum stands there now.
+29. Added 2:21 PM MT (B6487 (2), B6492): the cell of No. 16 in the
+    paper of my UNKNOWN lines was written before his record was
+    opened again; opened since, it held. In the B6492 paper 7
+    forecast cells did not hold (the light's ellipsoid 3, the two
+    films 1, the opening by the corners 3); one reader's rule failed
+    and no number of it is taken; one line on which shape carries
+    the corner was written before it was looked at, and held.
 
 ## The 169 rows red by value on the standing folder
 
