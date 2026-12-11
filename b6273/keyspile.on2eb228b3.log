@@ -1,0 +1,52 @@
+HEAD 2eb228b3301b97b9a635b5d42babbf32c5b03d3a changes: 0
+START 8:34:43 AM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/table.keyspile.test.ts > the keys' kept place under a pile (scratch; B6254 (3), B6273 (2)) > P1, MADE UP, night.first, seed 14, a stack at rest at the kept place on tick 29,476: the keys end on the felt, 8 mm or more from every thing at rest that stands
+MEASURED seed 14, stack.Donnie.31 set at the kept place (-82.98, -459.51) on tick 29476: the way begun on tick 29482, ended on 29520 at (-82.98, -459.51), 0.00 mm from the kept place; the keys' under side 6.00 mm over the felt; the nearest thing at rest that stands 0.00 mm (stack.Donnie.31). Headset: UNKNOWN.
+
+stdout | tests/table.keyspile.test.ts > the keys' kept place under a pile (scratch; B6254 (3), B6273 (2)) > P2, the same way: no step of the keys over 60 mm in a tick, and the stack set down does not move
+MEASURED seed 14, stack.Donnie.31 at the kept place: the keys' largest step in one tick 20.68 mm; the stack's most from where it was set 0.00 mm.
+
+stdout | tests/table.keyspile.test.ts > the keys' kept place under a pile (scratch; B6254 (3), B6273 (2)) > P3, MADE UP, night.first, seed 14, a card on a way lying over the kept place on the tick the keys' way begins: the way ends at the kept place
+MEASURED seed 14, card.44 on a way, lying at the kept place from tick 29476 for 12 ticks: the keys' way begun on tick 29482, ended on 29520, 0.00 mm from the kept place; under side 0.00 mm over the felt.
+
+stdout | tests/table.keyspile.test.ts > the keys' kept place under a pile (scratch; B6254 (3), B6273 (2)) > P8, the same way as P1: every piece of money lying off the pot, the stack set down among them, is 60 mm or more from the keys' outline at the way's end
+MEASURED seed 14, stack.Donnie.31 at the kept place: at the way's end the nearest money off the pot 0.00 mm (stack.Donnie.31); the nearest other than the stack set down 115.57 mm (stack.Sal.4).
+
+ ❯ |unit| tests/table.keyspile.test.ts (4 tests | 2 failed) 13528ms
+     × P1, MADE UP, night.first, seed 14, a stack at rest at the kept place on tick 29,476: the keys end on the felt, 8 mm or more from every thing at rest that stands 7285ms
+     ✓ P2, the same way: no step of the keys over 60 mm in a tick, and the stack set down does not move 1ms
+     ✓ P3, MADE UP, night.first, seed 14, a card on a way lying over the kept place on the tick the keys' way begins: the way ends at the kept place  6239ms
+     × P8, the same way as P1: every piece of money lying off the pot, the stack set down among them, is 60 mm or more from the keys' outline at the way's end 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/table.keyspile.test.ts > the keys' kept place under a pile (scratch; B6254 (3), B6273 (2)) > P1, MADE UP, night.first, seed 14, a stack at rest at the kept place on tick 29,476: the keys end on the felt, 8 mm or more from every thing at rest that stands
+AssertionError: the keys' under side over the felt at the way's end, m: expected 0.006000000000000005 to be less than or equal to 0.000001
+ ❯ tests/table.keyspile.test.ts:131:89
+    129|     expect(r.set, "a top stack of a pile was found to set down").not.t…
+    130|     expect(r.ended, "the keys' way ended").toBeGreaterThan(0);
+    131|     expect(Math.abs(r.under), "the keys' under side over the felt at t…
+       |                                                                                         ^
+    132|     expect(r.standing, `the nearest thing at rest that stands, from th…
+    133|   }, 60000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/table.keyspile.test.ts > the keys' kept place under a pile (scratch; B6254 (3), B6273 (2)) > P8, the same way as P1: every piece of money lying off the pot, the stack set down among them, is 60 mm or more from the keys' outline at the way's end
+AssertionError: money from the keys' outline at the way's end, m (stack.Donnie.31): expected 0 to be greater than or equal to 0.059999
+ ❯ tests/table.keyspile.test.ts:153:88
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  15:34:44
+   Duration  15.79s (transform 1.64s, setup 0ms, import 2.09s, tests 13.53s, environment 0ms)
+
+EXIT 1 END 8:34:59 AM
+after: status 0
