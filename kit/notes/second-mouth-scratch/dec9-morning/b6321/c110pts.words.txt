@@ -1,0 +1,8 @@
+c110pts.words.txt -- words and forecast before the run of c110pts.py. Written 10:10:13 AM MT Dec 11 (clock read). A read at rest of c110's log; no draw, nothing made, no bar.
+WHY: Mail 463 left UNKNOWN why row 10 reads 6, 7, 6, 5 low points at the cuts of 160, 170, 180, 190 and which columns make row 11's 4 points at 170. Taken as the next item with no ruling in hand (rule 7), and said so in Mail 463.
+THE CHECK: the tool's count of low points and points at each cut must equal c110rows.out's (6 and 0 at 127 to 160; 7 and 4 at 170; 6 and 3 at 180; 5 and 3 at 190; 5 and 3 at 194). If not, its lines are NOT TO BE LEANED ON.
+FORECAST:
+E1. The check holds at all eight cuts.
+E2. At 127 to 160 each of the 6 low points is over 4 columns wide (so none is a point of row 11).
+E3. At 170 the points are low points that were wide at 160 and are 4 columns or fewer at 170, or new ones 1 or 2 columns wide; the ends that moved rose by 1 px each (none by 2 or more).
+E4. Fewer than 20 columns move their end between any two neighbouring cuts.
