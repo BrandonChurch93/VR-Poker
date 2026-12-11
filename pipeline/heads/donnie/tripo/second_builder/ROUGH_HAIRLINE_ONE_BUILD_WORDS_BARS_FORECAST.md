@@ -107,3 +107,16 @@ fit, the gates on both drawers and the stills about 60 to 90 minutes.
 ## What I ask
 Nothing. By the count rule QH3 meets its five bars, one of them with nothing to spare. I build nothing without the lead's
 word; the rough hairline stays NOT MET by name on 0ede6f9a.
+
+## Added 5:19 PM MT, Dec 10: three reads of QH4 by depth from the seat (jobs 1159, 1160, 1161; counts in memory, no file)
+
+Whole tables in NOT_MET.md (sections of 5:10 PM to 5:19 PM). In short, MEASURED by count:
+- The head's outline changes by 0 px from the four seat reads.
+- px whose depth changes by over 0.25 mm: 3,519 (26.3), 8,701 (13.3); mirrored 3,468, 8,905.
+- px that change layer (over 5 mm): 74, 312; mirrored 51, 166; by the temples' 8 points 68, 289, 36, 153; the greatest
+  group 51 px at 26.3. The reader is not the cause (lone px at standing 0 and 3). Toward his file: 67, 282, 37, 151.
+- px over 0.25 mm whose place of his lies in the box: at 13.3 more go from his than toward (3,789 against 3,076; mirrored
+  3,812 against 2,866); at 26.3 toward 1,596, from 1,358; mirrored 1,526, 1,378.
+- The 8 unit rows at the hair's front edge before the ear stand FAILED on the standing rough on the tip's page (job 1143);
+  a written file is read on them by value against the standing rough's (B4920).
+These name no bar and move none. They are risks a build would have to read on a file, both drawers.

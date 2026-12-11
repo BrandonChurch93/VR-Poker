@@ -3898,3 +3898,43 @@ moves. Tool `hairline_px_that_change_from_the_seat_toward_his_or_from_it.py`; jo
 What a FROM count would say: px where the forecast takes the seat's picture from Brandon's file though the five bars are
 met by count (bars 4 and 5 count only px over 1 and over 3 mm from his, not the direction of each px). It names no bar and
 moves none; no file written; nothing built.
+
+## 5:19 PM MT, Dec 10: job 1161 read (110 s): QH4's changed px, toward Brandon's file or from it: MEASURED by count
+
+Record `qh4/hairline_qh4_px_toward_his.json` (.log beside), on the standing rough 0ede6f9a, checkout 28e0c9233, 0 files
+differing. A count in memory; no head file written. His file has a place in every changed px. "Toward": our place in front
+lies nearer to his place in that px with the moves than at standing; "from": farther. Same: 0 in every cell.
+
+| seat read | step | px | toward / from | in the box: toward / from | middle mm ours to his: standing / with the moves |
+|---|---|---|---|---|---|
+| 26.3 | over 0.25 mm | 3,519 | 2,043 / 1,476 | 1,596 / 1,358 | 0.98 / 0.95 |
+| 26.3 | over 1 mm | 682 | 366 / 316 | 287 / 313 | 1.42 / 1.51 |
+| 26.3 | over 2 mm | 182 | 165 / 17 | 105 / 15 | 5.52 / 1.50 |
+| 26.3 | over 5 mm | 74 | 67 / 7 | 46 / 5 | 8.49 / 2.31 |
+| 13.3 | over 0.25 mm | 8,701 | 4,827 / 3,874 | 3,076 / 3,789 | 0.87 / 0.91 |
+| 13.3 | over 1 mm | 2,480 | 1,437 / 1,043 | 1,110 / 1,035 | 1.45 / 1.55 |
+| 13.3 | over 2 mm | 665 | 628 / 37 | 389 / 29 | 5.78 / 1.62 |
+| 13.3 | over 5 mm | 312 | 282 / 30 | 192 / 23 | 8.56 / 2.52 |
+| 26.3 mirrored | over 0.25 mm | 3,468 | 2,040 / 1,428 | 1,526 / 1,378 | 1.09 / 0.99 |
+| 26.3 mirrored | over 1 mm | 830 | 497 / 333 | 348 / 300 | 1.61 / 1.25 |
+| 26.3 mirrored | over 2 mm | 131 | 104 / 27 | 78 / 18 | 4.67 / 1.71 |
+| 26.3 mirrored | over 5 mm | 51 | 37 / 14 | 31 / 11 | 7.44 / 2.65 |
+| 13.3 mirrored | over 0.25 mm | 8,905 | 4,967 / 3,938 | 2,866 / 3,812 | 0.93 / 0.90 |
+| 13.3 mirrored | over 1 mm | 3,069 | 1,878 / 1,191 | 1,273 / 1,103 | 1.41 / 1.25 |
+| 13.3 mirrored | over 2 mm | 438 | 412 / 26 | 305 / 25 | 5.23 / 1.31 |
+| 13.3 mirrored | over 5 mm | 166 | 151 / 15 | 131 / 15 | 9.16 / 2.02 |
+
+Read of it, STATED:
+- The px that change layer (over 5 mm) go toward his file: 67 of 74, 282 of 312, 37 of 51, 151 of 166; the middle distance
+  of ours to his there falls from 7.44 to 9.16 mm at standing to 2.02 to 2.65 mm with the moves.
+- The px that change a little (over 0.25 mm, most of them under 2 mm) are near even, and IN THE BOX AT 13.3 MORE GO FROM
+  HIS than toward: 3,789 from against 3,076 toward (713 more, by my subtraction); mirrored 3,812 against 2,866 (946 more).
+  At 26.3 in the box, over 1 mm: 313 from against 287 toward. The middle distance there hardly moves (0.87 to 0.91 mm at
+  13.3; 0.98 to 0.95 at 26.3).
+- So by depth from the seat QH4 does two things: it brings the layer changes at the temples toward his file, and it shifts
+  the rest of the box by under 2 mm with no gain toward his file by this count (a small loss at 13.3). Bars 4 and 5 do not
+  read this: they count px over 1 and over 3 mm from his. No bar is named for it and none is moved.
+- A rule of the temples' 8 points alone cannot bring bar 1 to 0 (15 of the 29 points over 3 mm lie elsewhere, by my
+  subtraction from 14); no such rule is worded.
+- UNKNOWN: what a reader sees of either at 1x (B3311); that needs a file, and a file needs the lead's word.
+Nothing built; no bar named or moved; the ONE build stays unspent.
