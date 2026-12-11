@@ -517,3 +517,20 @@ lamps, 27 of the 99 are not open to a trial of mine as the rules
 stand. The lower lids' 22 are the largest kind left; whether "the
 eye rows" of NOT_MET.md lines 822 to 827 take them in is UNKNOWN
 and has been put to the lead.
+
+### The rough's lids at the laugh and at 26.3: what the two files hold (11:51 AM MT)
+
+STATED by the first builder's records
+`rough_trial_w4_suite_32_rows_read_not_landed.json` (commit
+70561c68b, Dec 8) and
+`rough_trial_w4m_with_disc_B_suite_read_not_landed.json`
+(0ae883b4d, Dec 8), read by hand: trial w4 of rough (8619b6ae, a
+mouth-corner trial that also changed cheekSquintLeft at 229 points
+and cheekSquintRight at 238, round the eyes) read 8 rows of that
+day's 252 from fail to pass and 1 from pass to fail; 7 of the 8
+are rows of the mouth's opening, and the eighth (a lid row) the
+record itself says was not by w4. Neither file is a trial at the
+rough's lids at the laugh. So for the 8 rows of the lids at the
+laugh's peak and the 3 at 26.3 upright (all rough) I have found no
+trial of their own in the folder by name. The rough they were read
+on (22389dbb) is not the standing rough.
