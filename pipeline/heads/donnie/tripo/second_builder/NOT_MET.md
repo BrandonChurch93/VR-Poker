@@ -4443,3 +4443,17 @@ the five bars by count, but each takes cells toward the bars as it takes px from
 2,157 against QH5's 2,149, his points over 2 mm 721 and 727 against 714; at 13.3 from his stays over toward at every
 factor. So no new rule is worded from this pass; QH5 stands as worded, with its risks as written. Why the px go from
 his: UNKNOWN. What a reader sees at 1x: UNKNOWN. No file written; nothing built; the ONE build unspent; no bar moved.
+
+## 6:59 PM MT, Dec 10: words pushed BEFORE the count: what pulls the points whose px go from his (job 1175)
+
+Why the px of some moved points go from his file is UNKNOWN (5:40 PM: his far points above the brows pull OUT in 179 of
+204, so the cause first worded was not borne out). A read point by point, at standing, by a new tool
+(`hairline_what_pulls_a_named_point_at_standing_and_how_it_moves.py`; setup letter for letter that of the 5:38 PM tool):
+for each of the 7 points (2550, 2578, 3894, 4222 that still take more px from his in QH5; 3905, 4124, 4179 that no
+longer do): the triangles with a corner at the point's place; of his seen points whose nearest place lies on those
+triangles, how many lie nearer the seat than that place and how many farther; of those over 2.5 mm (the ones rule Q
+lets pull): how many, and the mean of their pulls weighted at that corner, along the seat's line and along the point's
+normal; QH5's move in the same terms and the cosine between the two; the point's normal along the seat's line.
+What it can say: whether a point moves the way its far points pull at standing while the many near points on the same
+triangles lie the other way from the seat. It names no bar and words no rule. No file written; nothing built; the ONE
+build unspent; no bar moved.
