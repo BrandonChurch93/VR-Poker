@@ -517,3 +517,43 @@ mouth's px box). STATED, from no run:
 - Z7: with rows in all 14, over half of each end's moved points
   stay over 10 degrees off (the ends are where the most shapes
   lie together).
+
+## The sum at the lips' two ends (3:45 PM MT), film ecafd11e
+
+A SUM IN MEMORY, head NOT FITTED, no file made; reader 45b5fd76c
+unchanged; F1.33's peak. Not a matter his records hold by end.
+Records: b6437/b6551_shaded_normal_by_sum_f133_peak_the_*_end_
+rows_*.json (four).
+
+| end's box (rest places, mm) | moved | no rows: over 10 / 20 / 30; mean | rows in all 14: over 10 / 20 / 30; mean |
+|---|---|---|---|
+| -x end, x -40 to -20, y -100 to -78 | 182 | 175 / 154 / 100; 40.13 | 115 / 55 / 33; 21.38 |
+| +x end, x 20 to 40, y -100 to -78 | 165 | 149 / 112 / 70; 31.49 | 116 / 42 / 26; 18.43 |
+
+So at the ends, where the second mouth's builder's sum says the
+dark px would take more light under the moved normal, rows in the
+shapes would leave 115 of 182 (63.2 in 100) and 116 of 165 (70.3
+in 100) points still over 10 degrees off. Z6 HELD (96.2 and 90.3
+in 100 with no rows). Z7 HELD. Sum: 82 cells, 28 not held, 2 not
+judged.
+
+## Named only, by sum: one row for the laugh as a whole
+
+BY SUM from the table above (no new run, no make, not offered):
+at F1.33's peak 5,569 skin points of film ecafd11e are shaded
+over 5 degrees off as the file stands. One shape of the laugh's
+own, holding those points' rows, would be 77,966 B as floats
+(12,258 B under the spare) or 27,845 B as signed bytes, before
+the accessors' words. It would be exact at the peak alone, and it
+asks a shape that the faces drive with the laugh: the faces are
+not mine (src/faces), the fit and the teeth step are their
+owners'. Named so the lead has it; nothing is built on it.
+
+## FORECAST for the same sum on the rough (3:45 PM MT)
+
+Reader unchanged; rough 0ede6f9a (NOT FITTED), F1.33's peak, the
+lips' box. STATED, from no run:
+- Z8: no rows: 85 in 100 or more of the box's moved points over
+  10 degrees; mean 24 to 32.
+- Z9: rows in all 14 (6,611 rows): 35 to 55 in 100 over 10
+  degrees; mean 11 to 17.
