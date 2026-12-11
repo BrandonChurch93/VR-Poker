@@ -1,0 +1,63 @@
+Written 7:50:42 AM MT Dec 11 (clock read). Disk free 3329 MB, memory free 7150 MB (df -m, free -m).
+c106, WORDS AND FORECAST, pushed before the draw (B6253 (2) and (3); B6256 (2) and (3)). The second mouth's builder.
+
+MISSES FIRST
+M1. MISS of mine in Mails 450 to 452: I wrote that only row 15 reads the parts' codes with a bar. Row 16 (the hold's line above
+    the tooth tops, "of the mouth's piece") reads them too, by the same line of the test (1062). MEASURED: the laid copy's
+    lines 1209 and 1237.
+M2. MISS of mine, order: c106.build.py ran once in /tmp before its push (it writes one file in /tmp and draws nothing). It is
+    pushed now (push 490, d7da6618) and was run again after the push; the copy it writes is the same byte for byte (sha256 783b8b5a1b108e75 before and 783b8b5a1b108e75 after).
+M3. All reds stand. Nothing is placeable.
+
+WHAT IT IS: the one film draw as c105: the base film /tmp/s113/base.film.glb on bcbbbe7c, the laid copy in /tmp/lay, one
+process, t17_chain.sh as pushed. ONE THING CHANGED AND NAMED: in the parts' picture's code, R > 127 becomes R > 200.
+MEASURED (c106.build.py's own asserts; c106.copy.diff): the swap lands at 5 places, the test's lines 516, 520, 590, 668 (the
+teeth page) and 1062 (the hold). The other two channels' cuts are not touched. No bar, floor or ceiling is touched. The
+outline's cut on Lum is not touched. The test file itself is not opened for writing; the change stands on the copy in /tmp
+and on the scratch branch alone.
+BESIDE IT, three prints that no row reads, each in a try of its own: the hold's two corner boxes px by px (so that row 15 can be
+said under both cuts from this one draw), and counts of px whose colour on the parts' picture stands more than 6 of 255 from
+every flat colour as read back (the outline's runs; the lip's top band; the lip's box). B6256 (1) struck the band from the
+asked print; these counts are my own and are said as a side print only.
+
+B6256 (4), WHERE A STRUCK WORD FITS MY TEST, in my own words:
+ - "five lines": fits. MEASURED above (4 on the teeth page, 1 on the hold).
+ - "G and B stay at 127": fits. MEASURED: the copy's diff changes no other cut.
+ - "16 rows": fits. MEASURED: c106read.py on c105's log counts 16 rows, 8 failed and 8 passed.
+ - "the cut at Lum 127 of rows 10 and 11": fits as the outline's cut (B6188, B6207 (3)); this draw does not touch it.
+ - "two flat colours misnamed": fits codes.page.txt (push 487 to 489): at the cut 127 the gums' green reads as upper teeth and
+   the lower teeth's cyan reads as skin.
+ - "7:33 AM MT": the send time of my Mail 452, from a clock read.
+DIFFERENCE between B6256 (2) and my Mail 452: none that I can name. Mail 452 said the R cut at 200 on paper only; this is it.
+
+FORECAST, row by row, the number under the new cut (the number under the old cut is c105's)
+ row 1  dark px over the tooth tops: 33 -> 33. RED stays. (The row counts by Lum; it reads no code.)
+ row 2  slits: 12 columns -> 12. green stays.
+ row 3  ends' light: as c105 to the last digit. green stays.
+ row 4  level run: 13 px -> 13. green stays.
+ row 5  ends' height: 0.756 and 0.805 -> the same. RED stays.
+ row 6  fall into the corners: 0.736 and 0.614 -> the same. green stays.
+ row 7  teeth over the lip's top band: 1.058 -> 1.058. RED stays.
+ row 8  lip's fall: 1.064 -> 1.064. RED stays.
+ row 9  outer 8 in 100: 0.712 and 0.805 -> the same. RED stays.
+ row 10 low points: 6 -> 6. green stays (red at the outline's cut 194, the named weakness).
+ row 11 steps and points: 0 and 0 -> the same. green stays (as row 10).
+ row 12 taper: 0.673 and 0.668 -> the same. RED on the left stays.
+ row 13 corners' dark share: as c105. RED stays.
+ row 14 outline's px outside his head: 0 -> 0. green stays.
+ row 15 hold's corners, dark px of the mouth's piece: right 38 -> 38 to 40; left 27 -> 27. RED stays.
+        Why a range: 2 dark px of the right box are called skin at 127; a px that mixes hollow and skin can be called lower
+        teeth or hollow at 200, and both are of the piece. Which they are is UNKNOWN before the draw.
+ row 16 hold's line, px of the mouth's piece: 0 -> 0. green stays. MEASURED on c105's kept px (c106read.py, PART C): the 7 px
+        of the line are called skin at both cuts.
+ROWS FORECAST TO CHANGE STATE: none.
+SIDE PRINTS FORECAST TO CHANGE (no bar): "the dark over the tooth tops by parts": skin 33 -> lower teeth 5, skin 28 (MEASURED on
+c105's kept px, PART D); the names in "inside", in "7 columns under the lip's top" and in the hold's "px by the parts'
+picture" change (lower teeth appear; gums no longer read as upper teeth); the exact counts are UNKNOWN.
+A red I did not forecast is mailed at once.
+
+WEAKNESS, said before the draw: one draw; the rule "more than 6 from every flat colour" is mine and no bar; a px that mixes
+two draws can still be called by a third name at either cut (codes.page.txt: 10 of 28 half mixes at 127, 9 at 200).
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.

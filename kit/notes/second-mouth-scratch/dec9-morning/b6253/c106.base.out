@@ -1,0 +1,56 @@
+CHECK 1, seen first: the new log prints 16 rows, 8 failed and 8 passed (c105: 16 rows, 8 failed). CHECK HOLDS (16 rows).
+  row  1 RED   tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, clos
+  row  2 green tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, clos
+  row  3 green tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, clos
+  row  4 green tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, clos
+  row  5 RED   tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, clos
+  row  6 green tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, clos
+  row  7 RED   tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, clos
+  row  8 RED   tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, clos
+  row  9 RED   tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, clos
+  row 10 green tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, clos
+  row 11 green tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, clos
+  row 12 RED   tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, clos
+  row 13 RED   tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, clos
+  row 14 green tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, clos
+  row 15 RED   tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's mouth at his laugh's hold, close from
+  row 16 green tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's mouth at his laugh's hold, close from
+  rows whose mark differs from c105: 0
+CHECK 2 (mouthpage SCRATCH c105): c105's own line prints again letter for letter: yes
+CHECK 2 (mouthpage SCRATCH c104): c105's own line prints again letter for letter: yes
+CHECK 2 (mouthpage SCRATCH c102): c105's own line prints again letter for letter: yes
+CHECK 2 (mouthhold SCRATCH c103): c105's own line prints again letter for letter: yes
+PART A, each row's own line in the two logs (c105 = the cut at 127; the new log = the cut at 200):
+  SAME to the letter: eye: his face's front, -0.0431, 1.25, 0.8563: the seat's eye turned 2.8 degrees about the aim onto his head's forward line, his look left on the seat's eye; the seat's numbers beside: not drawn in this run (film draws for 274 to 359 s of a row's 480 
+  SAME to the letter: the dark over the tooth tops by parts, no bar (B3627 (4)): of the 33 px, by the parts' picture: skin 33; 7 of them inside the outline's own column run; as lit and with the paint alone (mean Lum): skin 56.8 and 143.9; right above each dark run stands:
+  SAME to the letter: outline: the teeth_upper draw in flat white, 2379 px in 132 columns
+  SAME to the letter: by the node outline, the rows' own: outline 2379 px in 132 columns; level run 13 px; ends' height 0.756 and 0.805; outer 8 in 100 0.712 and 0.805; fall 0.736 and 0.614; row's light 168.3; dark over the tops 33 px in 15 columns; slits 12 columns; ends
+  SAME to the letter: inside on the trial head /tmp/s113/base.film.glb, no bar (B3304 (1)): 684 px of the box stand at exactly 0, 0, 0 as lit; the same px with the paint alone are a mean 0, 0, 0 of 255, 684 of them at exactly 0, 0, 0 there too; as a share (B3314 (4)): the
+  SAME to the letter: lower edge on the trial head /tmp/s113/base.film.glb: longest level run 13 px (x 185 to 197, y 115), 6 low points, 132 columns
+  SAME to the letter: lower edge by column on the trial head /tmp/s113/base.film.glb, no bar (B4301 (4): which px make a low point): from x 132, the last tooth px's y in each column: 102 106 106 106 106 106 106 106 106 106 106 108 108 108 108 108 108 108 108 108 108 108 1
+  SAME to the letter: ends' height on the trial head /tmp/s113/base.film.glb: left 15.5 px, right 16.5 px, middle 20.5 px: 0.756 and 0.805 of the middle (bars 0.61 and 0.76), 22 columns a band; no bar: the outermost 11 columns (8 in 100 of the row) 14.6 and 16.5 px: 0.71 
+  SAME to the letter: fall into the corners on the trial head /tmp/s113/base.film.glb: light, lum of 255, left 115.7 over 157.1, right 101 over 164.6: 0.736 and 0.614 (bars 0.78 and 0.75); no bar: the outer columns' height over the inner ones' 0.82 and 0.91 (14.2 over 17.
+  SAME to the letter: teeth over lip on the trial head /tmp/s113/base.film.glb: the upper teeth a mean Lum of 170 over 2379 px, the lower lip 151 in the box x 181 to 215, y 161 to 178 (the opening x 116 to 281, 166 px wide; the lip's top at y 158, under a run of teeth-col
+  SAME to the letter: lip's fall on the trial head /tmp/s113/base.film.glb: the top band x 181 to 215, y 160 to 167 at a mean Lum of 160.7 over the box x 181 to 215, y 161 to 178 at 151: 1.064 against the copy's 1.18 within 0.05 (159.4 over 135.1 on the copy); no bar: by 
+  SAME to the letter: outer 8 in 100 on the trial head /tmp/s113/base.film.glb: the outermost 11 columns 14.6 and 16.5 px against the middle's 20.5 px: 0.712 and 0.805 (the copy 0.39 and 0.64, within 0.06)
+  SAME to the letter: notches on the trial head /tmp/s113/base.film.glb: 6 low points along the lower edge (x 156 to 162 at y 111; x 171 to 177 at y 111; x 185 to 197 at y 115; x 202 to 212 at y 115; x 221 to 227 at y 111; x 236 to 241 at y 111; the row stands on x 132 to
+  SAME to the letter: steps and points on the trial head /tmp/s113/base.film.glb: inside the row (the outermost 11 columns at each end left out) 0 steps of 3 px or more; 0 low points of 4 columns or fewer; the copy 0 and 0; no bar: the largest step of the whole edge 4 px
+  SAME to the letter: taper on the trial head /tmp/s113/base.film.glb: the row as lit on x 133 to 262, a tenth 13 columns: left 13.8 px, right 13.7 px, middle 20.5 px: 0.673 and 0.668 (the copy 7.4 and 11.7 px over 16.8 px: 0.443 and 0.697, within 0.06); no bar: the end c
+  SAME to the letter: corners on the trial head /tmp/s113/base.film.glb: the row as lit (Lum over 100, green over 0.7 of red, 2220 px) stands on x 133 to 262, 130 px (the node's outline on x 132 to 263); the dark (Lum under 70) outward of its ends 12 and 15 px of a mouth 
+  SAME to the letter: outline's px outside his head on the trial head /tmp/s113/base.film.glb: 0 px in 0 columns, of an outline of 2379 px in 132 columns on x 132 to 263 (bar 0; each channel within 8 between the outline picture and the same picture with his upper teeth bl
+  SAME to the letter: , the trial head /tmp/s113/base.film.glb, the hold, the corner at the picture's right: loop point 2342 at px 912.1, 540.5, box x 906 to 915, y 540 to 545; px by the parts' picture: hollow 38, skin 22; under Lum 40: hollow 38, skin 2; dark px of the m
+  SAME to the letter: , the trial head /tmp/s113/base.film.glb, the hold, the corner at the picture's left: loop point 1705 at px 762.1, 545.9, box x 759 to 768, y 545 to 550; px by the parts' picture: hollow 27, skin 33; under Lum 40: hollow 27; dark px of the mouth's pi
+  SAME to the letter: , the trial head /tmp/s113/base.film.glb, the hold, the line above the tooth tops: box x 742 to 932, y 516 to 616; 153 columns with a tooth's top, 7 with a line, 7 px; by the parts' picture: skin 7; of the mouth's piece 0
+PART B, row 15, the hold's corner boxes px by px (the new log's c106 print):
+  no such print in this log
+PART C, row 16, the hold's line above the tooth tops, its dark px (the c103 print of the new log):
+  the cut at 127: 7 px: skin 7; of the mouth's piece 0
+  the cut at 200: 7 px: skin 7; of the mouth's piece 0
+    px that hold two draws 0 (called the piece at 200: 0, called other: 0); the band on the row's number at 200: 0 to 0
+PART D, row 1, the dark px over the tooth tops (the c102 print of the new log); the row's number reads no code:
+  the cut at 127: 33 px: skin 33
+  the cut at 200: 33 px: lower teeth 5, skin 28
+    px that hold two draws 7; the band on the row's number: 26 to 33 (bar 0)
+PART E, the outline's runs, the lip's band and box (the new log's c106 print):
+  no such print in this log
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
