@@ -19,8 +19,9 @@ for ci, a in enumerate(sys.argv[1:]):
     x0, x1, y0, y1 = int(x.min()) - 60, int(x.max()) + 60, int(y.min()) - 60, int(y.max()) + 60
     yy, xx = np.mgrid[y0:y1, x0:x1]; pp = np.stack([xx.ravel(), yy.ravel()], 1).astype(float)
     _, i = cKDTree(np.stack([x, y], 1)).query(pp); dx, dy = pp[:, 0] - x[i], pp[:, 1] - y[i]
-    along = dx * tx[i] + dy * ty[i]; t = dx * nx[i] + dy * ny[i] - (A['slides'][i] + A['zg']); ok = np.abs(along) <= 1.0
+    along = dx * tx[i] + dy * ty[i]; t = dx * nx[i] + dy * ny[i] - (A['slides'][i] + A['zg']); ok = (np.abs(along) <= 1.0) if os.environ.get('ENDS', '') == '' else ~(((i == 0) | (i == len(x) - 1)) & (np.abs(along) > 1.0))
     dif = np.any(IA[yy.ravel(), xx.ravel()] != IF[yy.ravel(), xx.ravel()], axis=1)
+    print('   px within 40 px of the edge on the cuff\'s side that differ and that the 1 px rule leaves fed: %d; of them at the line\'s two end columns: %d' % (int((dif & (np.abs(along) > 1.0) & (t >= -40) & (t <= 0)).sum()), int((dif & (np.abs(along) > 1.0) & (t >= -40) & (t <= 0) & ((i == 0) | (i == len(x) - 1))).sum())))
     a6, am, ac, ar, _ = read(A, A['slides'] + A['zg']); _, ams, _, _, _ = read(A, A['slides'] + A['zs'])
     print('%s: as it stands by the tool %.1f steps, by the one rule %.1f' % (name, am, ams))
     print('   px of the fed still that differ from the as-it-stands still, by their place from the hem\'s edge (cuff\'s side under 0): ' + '; '.join(

@@ -653,3 +653,50 @@ The next read's forecast, before it: K = 24, 28, 32, 40 on the same three. The t
 of the recorded line under a blur of 2 px, and the line lies 2.25 to 2.75 px outside the edge; so px farther than about 22 px from
 the edge should not reach it. Forecast: K = 28, 32 and 40 read within 0.3 by the tool on all three; K = 24 UNKNOWN, my mark still
 over 1 on film right. If K = 28 does NOT read within 0.3, the cause is not in the px at all but in something I have not named.
+
+## 30. Section 29's next read, and my own fault in the mask, 01:36 MT (prints t_mix_k2.txt, t_mix_k3.txt, t_mix_k4.txt; paper, no draw)
+
+The first read of K = 24 to 40 (t_mix_k2.txt): film right +2.1 at every K from 24 to 40, rough right +0.0, rough left +1.1 at 24
+and -0.1 from 28. So the forecast "K = 28, 32 and 40 within 0.3 on all three" MISSED on film right, and by my own words the cause
+was something I had not named. Named now, MEASURED: my mask. It left a px fed whenever it lay over 1 px along the line from its
+nearest column, and at the line's turns that leaves wedges of px fed: 976 (film right), 976 (rough right), 1,139 (rough left)
+differing px within 40 px of the edge were never put back, 47, 31 and 20 of them at the line's two ends. Section 29's table was
+read through that mask. Mended (ENDS=1: only px beyond the line's two ends stay fed) and read again, all K (t_mix_k4.txt), by the
+tool as it stands, fed less as it stands:
+| K px | film right, (a2) | rough right, (a) | rough left, (a2) |
+|---|---|---|---|
+| 0 (the fed still) | +1.6 | +1.8 | +1.1 |
+| 6 | +1.6 | +1.8 | +1.1 |
+| 10 | +1.6 | +1.7 | +1.1 |
+| 14 | +1.6 | +1.5 | +0.9 |
+| 18 | +1.5 | +1.4 | +0.9 |
+| 20 | +1.8 | +0.7 | +1.0 |
+| 22 | +0.0 | +0.2 | +0.0 |
+| 24 | +0.0 | +0.0 | +1.1 |
+| 26 | +0.0 | +0.0 | +0.0 |
+| 28 | +0.0 | +0.0 | +0.0 |
+| 40 | +0.0 | +0.0 | +0.0 |
+The kept lay reads +0.0 at every K. At K = 26 and over the tool's lay of the mixed still is the standing lay to the third decimal
+(zero +0.000 px, slides +0.000) on all three. Rough left reads +0.0 at 22 and +1.1 at 24: a mixed still has a step where the two
+stills meet, and from about 18 to 26 px that step lies in the lay's own reach, so the numbers there carry it (STATED).
+Forecasts: K = 14 at +0.5 or less: MISSED (+1.6, +1.5, +0.9). K = 20 within 0.2: MISSED (+1.8, +0.7, +1.0). K = 28 and 40 within
+0.3: HELD with the mask mended (+0.0 on all three). K = 24 still over 1 on film right: MISSED (+0.0; it is rough left that reads
++1.1 there).
+The px that differ, by their place from the hem's edge into the cuff, mask mended (film right; rough right; rough left): 0 to 3 px
+0; 0; 0. 3 to 6 px 1; 0; 0. 6 to 10 px 18; 9; 12. 10 to 14 px 76; 63; 146. 14 to 20 px 1,028; 1,008; 1,002. 20 to 40 px 3,594;
+3,489; 3,441. Beyond the edge, out to 40 px: 0.
+
+What this says, MEASURED:
+- The tool's lay is moved by the px 14 to 26 px into the cuff from the edge. The first row sits 20 to 23 px in. It is the row's
+  own dark that moves the lay, not the few px near the hem.
+- The whole move of the lay is small: the slides and the zero between the lines together move -0.096 px (film right, (a2)),
+  +0.026 (film right, (a)), +0.027 (rough right, (a)), +0.012 (rough left, (a2)). The slides alone move 0.105 to 0.465 px, and the
+  tool's zero answers in whole steps of 0.5 px or not at all. One step is 2.1 to 2.6 steps of light over the last 3 px's six lines
+  (1.9 to 2.3 in the read).
+- Film right's standing zero between the lines is +2.015 px; the grid's line is at +2.000. A move of 0.015 px toward the cuff
+  crosses it. Rough left's stands 0.176 px from its line (moved 0.217). Rough right's stands 0.235 px from its line and did not
+  cross; there the slides carried the whole +1.8 on (a).
+So section 28's way is withdrawn by its own read: a dark that ends 10 to 14 px short of the hem reads +1.6, +1.5, +0.9, and a dark
+kept 26 px from the edge is no dark at the first row. I have NO way to name, in the ride or in the dark's reach, that I can forecast
+under 1 step on film right by the tool as it stands: any fed change at the first row that moves the lay 0.015 px crosses the line
+there. UNKNOWN: whether some other form of the dark moves the lay less than that. I call the tool neither wrong nor right.
