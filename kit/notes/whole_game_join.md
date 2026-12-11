@@ -6657,3 +6657,7 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - MEASURED on 0743e0b4, dist of that commit with 0 changes, 1 file alone: 1 of 1 passed, 110.03 s; rough ratio 0.0791, film 0.0753 against 0.071; shares 0.3631 and 0.3211 against 0.275.
 - STATED by the first mouth's builder through the lead: rough 0.0558. Why the two differ: UNKNOWN. Print: whole_game_join_tools/teeth_band_alone_b6226.0743e0b4.print.txt.
 - Held. Count 33 against 36, not changed by me.
+
+### B6231 taken: the head files under my teeth-band reading (clock read 6:46:31 AM MT, Dec 11; disk 1,933 MB free)
+- MEASURED: the rough head in my tree and in my dist is sha256 b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54, 3,397,200 B, the tip's blob f7e0655d1d6983b9ea745dc621edba57651bef6f; the film head a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351, 5,451,236 B, the tip's blob b069756197ec8d64b9c097c6580904c717657c3b.
+- Ruled by the lead: the row is UNKNOWN between two readings, not yet a red off the list. Offer 476df052 waits. Floor 1,000 MB. Held.

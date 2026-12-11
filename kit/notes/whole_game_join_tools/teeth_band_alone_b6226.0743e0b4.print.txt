@@ -12,3 +12,12 @@ BESIDE IT:
  STATED by the third reader: his three browser wholes of this hash each 83 files, 347 rows, 9 failed, the named nine, 0 skipped; so this row green three times by his count; its number there not printed to me.
  The row is not on the list of 33.
 WHAT DIFFERS: on my machine the rough ratio is 0.0791, on his 0.0558; at 152 px between the pupils that is 12.02 px of teeth against about 8.5 px (the 8.5 is my sum from his ratio, not a reading). WHY: UNKNOWN. What tree, what dist and what rough head his reading stood on I do not know. One reading of mine is a count of one, not a cause.
+
+ADDED FOR B6231 (1), after my clock read of 6:46:31 AM MT, Dec 11: THE HEAD FILES MY READING STOOD ON (MEASURED, sha256sum, stat, git hash-object; main checkout at the tip):
+ public/assets/men/sal-head.rough.glb  sha256 b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54, 3,397,200 B, git blob f7e0655d1d6983b9ea745dc621edba57651bef6f = the tip's tree's blob.
+ dist/assets/men/sal-head.rough.glb    sha256 b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54, 3,397,200 B: the same bytes; this is the one the page loads.
+ public/assets/men/sal-head.film.glb   sha256 a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351, 5,451,236 B, git blob b069756197ec8d64b9c097c6580904c717657c3b = the tip's tree's blob.
+ dist/assets/men/sal-head.film.glb     sha256 a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351, 5,451,236 B: the same bytes.
+ These two sha256 are the "landed" values the third reader printed for tests/pipeline.mouth.bytes at 4:47 AM (b59581fc...0a54 rough, a461f884...b351 film).
+ THE TWO VALUES THE ROW COMPARES, each against its bar: rough ratio 0.0791 against at least 0.071 and share 0.3631 against at least 0.275; film ratio 0.0753 against at least 0.071 and share 0.3211 against at least 0.275.
+ B6231 (2), the lead's ruling: until the two readings stand side by side the row is UNKNOWN between two readings, not yet a red off the list.
