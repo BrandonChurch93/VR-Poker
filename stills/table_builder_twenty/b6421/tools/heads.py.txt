@@ -1,0 +1,29 @@
+# heads.py (table_builder_twenty, B6421 (2)): from the file the maker MADE (argv[1]) against today's file (argv[2]) and the
+# trial's data file (argv[3]): rows in a new position, first places moved, and how many of the 43 bottle reads and the 26
+# ashtray reads (his print at 802b128c, rows.json) leave the head of the lists. The calls are read from the data file by
+# place and turn, not by row number: another road than reckon.py, which orders row numbers.
+import json, math, sys
+made=json.load(open(sys.argv[1]))['places']; today=json.load(open(sys.argv[2]))['places']; data=json.load(open(sys.argv[3]))
+calls={k:{(c[0],c[1],c[2]):(c[3],c[4]) for c in v} for k,v in data['calls'].items()}
+print('ruleE',data['ruleE'],'from',data['from'])
+tot=0; n=0
+for k in today:
+    assert sorted(map(tuple,today[k]))==sorted(map(tuple,made[k])), k
+    n+=len(today[k]); order=[today[k].index(r)+1 for r in made[k]]
+    ch=sum(1 for i,r in enumerate(order) if r!=i+1); tot+=ch
+    if ch: print(' ',k,order,'rows in a new position',ch)
+    if today[k] and today[k][0]!=made[k][0]:
+        a,b=today[k][0],made[k][0]; print(f"    first place moved: ({a[0]*1000:.0f}, {a[1]*1000:.0f}) turn {a[2]} room {a[3]} -> ({b[0]*1000:.0f}, {b[1]*1000:.0f}) turn {b[2]} room {b[3]}, {math.sqrt((a[0]-b[0])**2+(a[1]-b[1])**2)*1000:.1f} mm")
+print('rows in a new position',tot,'of',n,'; same rows in every list: yes')
+reads=[r for r in json.load(open('/tmp/b6371/rows.json')) if r['lst'] in ('game','tip') and not r['clear']]
+H={'right':0,'left':1}
+def head(lists,kind,row,hand):
+    me=tuple(today[kind][row-1][:3])
+    for r in lists[kind]:
+        if tuple(r[:3])==me: return True
+        if calls[kind].get(tuple(r[:3]),(0,0))[H[hand]]: return False
+for thing in ('whiskey_bottle','ashtray'):
+    rs=[r for r in reads if r['thing']==thing]
+    before=[r for r in rs if head(today,r['kind'],r['row'],r['hand'])]
+    after=[r for r in before if head(made,r['kind'],r['row'],r['hand'])]
+    print(f"{thing}: reads {len(rs)}; at the head today {len(before)}; leave the head {len(before)-len(after)}; stay {len(after)}: {[(r['kind'],r['row'],r['hand']) for r in after]}")
