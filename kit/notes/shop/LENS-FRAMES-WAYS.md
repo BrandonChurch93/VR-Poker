@@ -6742,3 +6742,18 @@ What it says, MEASURED cell by cell above; the reading is mine, STATED.
 - The other three things: as the game stands the bottle is tipped in 0 by either hand; the right hand's bottle rocket and darts carry the tipped glass (5, 24) and the takes never held (27, 12; the left hand's bottle rocket 8).
 
 No mend, no place. A measure for the lead's ruling.
+
+## 155. Where the set bottle stands on turn 195, the quarters and the flare: words and forecasts before the run (3:31 PM MT)
+
+WORDS AND FORECASTS, PUSHED BEFORE THE RUN. A default of mine, named to the lead in Mail 455 ("say no and I stop"). It closes one NOT READ of section 154: whether the quarters' turn 195 and the flare's are one place on the felt. My notes and prints searched first: no print holds the set bottle's place; the notes hold one flare's place for one start on another tree (section 109's quoted line) and no quarters' place.
+
+Not one of the 30 cells the lead ruled "run nothing" for (B6546 (5)); those stay unrun. A measure of where my own tool set the bottle; not a place named for the game; not a mend.
+
+The tool: /tmp/fg/lv/cfg/place195.mts, scratch, not in the tree, 52 lines, sha256 1be85bc0f449480c0a1dbb9b42060e23d5365b195299d9634d06421cbd00aab3; parsed, not run. `npx tsx /tmp/fg/lv/cfg/place195.mts` on 1c6baf8b checked out detached, read only, once, under 1 minute. The quarters and the flare, seeds 1987 and 1 to 89, started as bottle900.mts starts them and stepped to the bought thing asleep, as turn3 does. NOTHING IS SET, nothing is woken, no take is asked. The place of turn 195 is reckoned by turn3's own lines. Per start: the thing asked for (x, z), the bottle's middle (x, z), its flat distance and bearing from the thing, the place of turn 195 (x, z). Sums by order; and seed by seed how far the quarters' place lies from the flare's, flat.
+
+THE CONTROL: the bottle's flat distance from the thing asked for is 111.0 mm (quarters) and 87.2 mm (flare) to 0.1 mm, as turn3's print and section 96 say.
+
+FORECASTS, each with its ground.
+- P1. The control met in 90 of 90 for each order. Ground: turn3's print on the same tree and starts.
+- P2. Within an order the place of turn 195 is one place over the 90 seeds: its x and its z each read one number to 0.1 mm. Ground: turn3 prints one distance over the 90 ("111.0 to 111.0", "87.2 to 87.2") and near195 one least distance ("52.9 to 52.9", "14.7 to 14.7").
+- P3. The quarters' place of turn 195 and the flare's are not one place: over 10 mm apart in 90 of 90. Ground: WEAK. The two distances differ (111.0 against 87.2 mm) and the nearest thing differs (the thing asked for at 52.9 mm; a die at 14.7 mm, section 149); whether the two things are served to one spot is not read, so the two places could still fall near each other.
