@@ -1,0 +1,146 @@
+[
+ {
+  "night": 21,
+  "window": [
+   392,
+   448,
+   812,
+   788
+  ],
+  "tick": [
+   41040,
+   41040
+  ],
+  "age": [
+   28,
+   28
+  ],
+  "action": [
+   "take the keys",
+   "take the keys"
+  ],
+  "joint_today_mm": [
+   -71.8,
+   709.1,
+   -345.5
+  ],
+  "joint_trial_mm": [
+   -2.9,
+   768.7,
+   -365.2
+  ],
+  "joint_px": [
+   [
+    602,
+    618
+   ],
+   [
+    638,
+    585
+   ]
+  ],
+  "joint_move_mm": 93.1,
+  "joint_move_px": 48.8,
+  "hand_move_mm": 15.9,
+  "hand_move_px": 10.6,
+  "shoulder_move_mm": 0.0,
+  "pixels_differing": 26692,
+  "share_pct": 2.172
+ },
+ {
+  "night": 26,
+  "window": [
+   394,
+   395,
+   814,
+   735
+  ],
+  "tick": [
+   26152,
+   26152
+  ],
+  "age": [
+   28,
+   28
+  ],
+  "action": [
+   "take the keys",
+   "take the keys"
+  ],
+  "joint_today_mm": [
+   -68.1,
+   807.5,
+   -369.0
+  ],
+  "joint_trial_mm": [
+   -70.5,
+   803.8,
+   -368.6
+  ],
+  "joint_px": [
+   [
+    604,
+    565
+   ],
+   [
+    603,
+    567
+   ]
+  ],
+  "joint_move_mm": 4.5,
+  "joint_move_px": 2.2,
+  "hand_move_mm": 0.1,
+  "hand_move_px": 0.0,
+  "shoulder_move_mm": 0.0,
+  "pixels_differing": 13636,
+  "share_pct": 1.11
+ },
+ {
+  "night": 28,
+  "window": [
+   330,
+   368,
+   750,
+   708
+  ],
+  "tick": [
+   35672,
+   35672
+  ],
+  "age": [
+   28,
+   28
+  ],
+  "action": [
+   "take the keys",
+   "take the keys"
+  ],
+  "joint_today_mm": [
+   -185.7,
+   866.6,
+   -344.1
+  ],
+  "joint_trial_mm": [
+   -185.7,
+   866.6,
+   -344.1
+  ],
+  "joint_px": [
+   [
+    540,
+    538
+   ],
+   [
+    540,
+    538
+   ]
+  ],
+  "joint_move_mm": 0.0,
+  "joint_move_px": 0.0,
+  "hand_move_mm": 0.0,
+  "hand_move_px": 0.0,
+  "shoulder_move_mm": 0.0,
+  "pixels_differing": 0,
+  "share_pct": 0.0
+ }
+]
