@@ -1,0 +1,10 @@
+B6021 (3)(b): the ONE working-tree edit of src/scenes/sal/built/keys.ts on 494f1fb5 (never committed; taken out after the runs):
+in keysPlanAt, in place of "const carrying = ...; return {...}":
+  let carrying = age >= KEYS_TICKS.touch - KEYS_STEP_TICKS && age <= KEYS_TICKS.letGo;
+  const TRY = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.KEYS_TRY;
+  if (TRY === "markoff") carrying = false;
+  if (TRY === "oldlean") {
+    const sm = (u: number): number => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
+    leanRad = needAt(target[0], target[1], target[2]) * Math.min(sm(age / KEYS_BLEND_TICKS), sm((KEYS_TICKS.rest - age) / KEYS_BLEND_TICKS));
+  }
+  return { phase: "sliding", side: "R", target, armWeight, leanRad, carrying, underTable: false };
