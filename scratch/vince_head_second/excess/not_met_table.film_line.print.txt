@@ -1,0 +1,43 @@
+not_met_table.film_line.print.txt -- Vince's head: AN ADDENDUM to my NOT MET table (not_met_table.print.txt, not_met_table.partD.print.txt and
+not_met_table.linepaint.print.txt, whose lines stand as written and are not reworded here): H. LINES 11 AND 12 ON FILM 4bcaaff2 (85a2bb58), which
+part D left UNKNOWN for want of a still. Written 5:08:37 PM MT, Dec 10, 2026, by /root/vince_head_second (the lead's B5993 (5): down the table by
+files, kept stills and kept logs). A READ BY FILES: no make, no draw, no build; no bar made, moved or reworded; no reader run for this file: every
+line below is the readers' own print of today, MEASURED in the page runs' reads of the fifth make (lp_draw5.sh r, 4:32 to 4:36 PM MT), where film's
+still is the PLACED pair's held still. The stills: the join's rest and the five ladder steps /tmp/vh/joinrest/L_<step>_film/vince_film_seat_rest.png
+(the head given: film 4bcaaff2541e780a61e9c549424e8c0e0a355568, rest_ladder.print.txt); the bare rest /tmp/vh/lower4/drawB/vince_film_seat_rest.png.
+The readers: lips_line_rest.py (line 12: R1, R2) and upper_lip_red_row.py (line 11: U1 to U4), as pushed and unchanged, their bars as written.
+No line is cut. No word is said on how a still reads to the eye. Nothing is placed, named or laid.
+
+H1  FILM AT THE JOIN'S REST (step C) and at the five ladder steps, the readers' lines whole:
+   --- C
+   lips_line_rest film row y 365 | R1 share 0.434 against no less than 0.51 NOT MET | free of the stick 0.418 (no bar) | R2 12 at x 643 against no more than 20 MET
+   upper_lip_red_row film row y 365 | U1 columns with none 25 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.5, greatest 9 against 1.0 and no more than 9 NOT MET
+   --- P20
+   lips_line_rest film row y 365 | R1 share 0.443 against no less than 0.51 NOT MET | free of the stick 0.437 (no bar) | R2 10 at x 643 against no more than 20 MET
+   upper_lip_red_row film row y 365 | U1 columns with none 25 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.5, greatest 10 against 1.0 and no more than 9 NOT MET
+   --- P10
+   lips_line_rest film row y 365 | R1 share 0.445 against no less than 0.51 NOT MET | free of the stick 0.449 (no bar) | R2 6 at x 643 against no more than 20 MET
+   upper_lip_red_row film row y 365 | U1 columns with none 24 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 9 against 1.0 and no more than 9 MET
+   --- P00
+   lips_line_rest film row y 365 | R1 share 0.447 against no less than 0.51 NOT MET | free of the stick 0.451 (no bar) | R2 4 at x 643 against no more than 20 MET
+   upper_lip_red_row film row y 365 | U1 columns with none 24 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 9 against 1.0 and no more than 9 MET
+   --- B25
+   lips_line_rest film row y 365 | R1 share 0.443 against no less than 0.51 NOT MET | free of the stick 0.429 (no bar) | R2 10 at x 643 against no more than 20 MET
+   upper_lip_red_row film row y 365 | U1 columns with none 25 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 9 against 1.0 and no more than 9 MET
+   --- B00
+   lips_line_rest film row y 365 | R1 share 0.446 against no less than 0.51 NOT MET | free of the stick 0.431 (no bar) | R2 6 at x 643 against no more than 20 MET
+   upper_lip_red_row film row y 365 | U1 columns with none 24 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 9 against 1.0 and no more than 9 MET
+H2  FILM AT THE BARE REST, the readers' lines whole:
+   lips_line_rest film row y 366 | R1 share 0.583 against no less than 0.51 MET | free of the stick 0.472 (no bar) | R2 56 at x 642 against no more than 20 NOT MET
+   upper_lip_red_row film row y 366 | U1 columns with none 12 against no more than 4 NOT MET | U2 middle 2.0 against 2.0 to 4.0 MET | U3 7 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 9 against 1.0 and no more than 9 MET
+
+WHAT H SAYS, by the lines above (each NOT MET by name on film 4bcaaff2, the placed film file):
+   line 12, R1 (no less than 0.51): NOT MET at the join's rest (0.434) and at all five steps (0.443 to 0.447); MET at the bare rest (0.583).
+   line 12, R2 (no more than 20): MET at the join's rest and the five steps (4 to 12); NOT MET at the bare rest (56 at x 642).
+   line 11, U1 (no more than 4): NOT MET at all seven (24 or 25; 12 at the bare rest).
+   line 11, U2 (2.0 to 4.0): NOT MET at the join's rest and the five steps (0.0); MET at the bare rest (2.0).
+   line 11, U3 (no more than 2 with none, middle no less than 1.0): NOT MET at all seven (11 and 0.0; 7 and 0.0 at the bare rest).
+   line 11, U4 (middle 1.0, greatest no more than 9): NOT MET at the join's rest (1.5 and 9) and at P20 (1.5 and 10); MET at P10, P00, B25, B00
+            and the bare rest (1.0 and 9).
+   Part D's word UNKNOWN for lines 11 and 12 on film 4bcaaff2 is answered by these; part D's own lines stand as written.
+   Rough beside it, the placed file: as line_paint_5.stills.print.txt gives it (R1 0.467 at the join's rest, 0.484 at the bare rest; U1 18 to 25).
