@@ -187,7 +187,7 @@ does not say the action's length. The cause below is BY FILES.
 ### 7.3 Mends in words, with what each costs
 | mend | whose file | the take's length | what it costs | by the read |
 |---|---|---|---|---|
-| S1 each must keeps its own seconds (no squeeze) | system.ts | 72, after a pull of 108 | every run of two for every man grows (top up then call or raise): the game's pace gives no more time, so the next thing the game asks arrives inside the run; and by lines 746 to 751, with orderedRowsWhole false, a new must REPLACES the queue: the waiting take can be thrown away | UNKNOWN when the next must comes on night 11 |
+| S1 each must keeps its own seconds (no squeeze) | system.ts | 72, after a pull of 108 | every run of two for every man grows (top up then call or raise): the game's pace gives no more time, so the next thing the game asks arrives inside the run; and by lines 746 to 751, with orderedRowsWhole false, a new must REPLACES the queue: the waiting take can be thrown away | on night 11 none in 421 ticks (7.4); UNKNOWN whether the longer run moves the game |
 | S2 the squeeze kept for all runs but this pair; the take waits its turn at its own 72 | system.ts or respond.ts | 72, begins 40 or 108 ticks after keys_lost | as S1 but for this pair alone; the keys lie on the felt that long after they are lost; Sal deals next, and that must can replace the waiting take | UNKNOWN, the same |
 | S3 the take first, the pull after | respond.ts | 40 (0.72 s) | still short: the pull's 1.8 s is then the last, squeeze 0.6 | cannot: 40 is not 72 |
 | S4 keys_lost a pace after pot_pushed | game.ts | 72 | the night's ticks change on every night with a keys' hand after that hand: every row that pins a tick of such a night | UNKNOWN which rows |
@@ -199,7 +199,32 @@ does not say the action's length. The cause below is BY FILES.
 - The row I reckon would be seen red first under S1: tests/scene.sal.ended-pace.test.ts, row 1, because it reads the 24 ticks
   themselves. RECKONED, not run. Under S2 with the pair alone excepted: none of the three by their words; UNKNOWN beyond them.
 - With nothing mended, the rows red first are mine: (f), (g) and (j) on night 11 in tests/scene.sal.keys-part.test.ts, as read.
-- My word, if asked: S2, in the puppet's owner's hands, and only after a read of when Sal's next must arrives on night 11.
+- My word, if asked: S2, in the puppet's owner's hands. The read I asked of myself is in 7.4; what is left is whether the game
+  waits on the puppet.
+
+### 7.4 ADDED 10:57 PM MT: Sal's next must, MEASURED with the built man seated (my default of the 10:54 PM mail)
+Words first at a9cc4725 and 9d2200ce. `NM_SEED=N npx vitest run tests/zz.b6052.nextmust.test.ts --project unit`, nights 11 and 3,
+then night 11 again with the read's end printed; exit 0 three times; on the join in the working tree alone, rough; disk 1,638 MB
+before and after; ended 10:56:56 PM. Prints: prints/b6052/nextmust.join.seed11.txt, nextmust.join.seed3.txt, nextmust2.join.seed11.txt.
+- Night 11, built man seated, talk list read: keys_lost and pot_pushed to Sal at tick 39780; "pull in the pot" 39784 to 39824,
+  40 ticks, with "take the keys" waiting; "take the keys" 39824 to 39852, 28 ticks. So 40 and 28 stand with the built man seated.
+  That UNKNOWN is closed.
+- Night 11: from then to the read's end at tick 40201, 421 ticks after keys_lost, with the night not over, the world names no
+  other action for Sal. A take that waited its turn at full length (S1 or S2: 4 + 108 + 72) would end 184 ticks after keys_lost,
+  237 ticks before the read's end. So on night 11 no next must of his falls inside it, as the night runs now.
+- Night 3: Sal's next action of the game is "gather the cards", 416 ticks after keys_lost.
+- STILL UNKNOWN: whether a longer run would itself move what comes next. BY FILES: the note at respond.ts lines 91 to 94
+  (B931 (2)) says hand_ended is the pot + 120 ticks, the table gathers the cards then, and a gather of Sal's once "blocked
+  hand_ended via mayMove(Sal) until actionUntil + 1". A run that ends 184 ticks after keys_lost stands 64 ticks past that + 120.
+  I have not read mayMove or the table's index.ts for it, and on night 3 his gather began 416 ticks after, not 120. So: a
+  candidate cost of S1 and S2 is that the table's gather waits on him; not measured.
+- BY FILES, new: the action "take the keys" is of kind "react", not "game" (the read prints the kind). By system.ts line 716 a man
+  with an empty queue in an action that is not of the game is free, and by line 759 a free man may begin a may. So a may can cut
+  the take once it has begun. It did not on nights 3, 7, 11, 12. UNKNOWN whether it does on another night.
+- NOT READ: the game's happenings in that span. world.game.happenings held 0 entries at the read's end; it is the tick's own
+  list, so my count from its length saw nothing. Part 2 of the words read nothing and I claim nothing from it.
+- MY SLIP in the runner: the second run's print file was first filled from the first run's log (one name in the runner was not
+  changed). The file in this commit is made again from the second run's own log; the first five lines are the same in both.
 
 ## 8. The two reads by files of B6045 (5)
 1. THE LEAN'S FALL of 6.8 and 7.4 deg in one whole step (the left hold's red on the carry). File: src/scenes/sal/built/keys.ts,
@@ -214,8 +239,8 @@ does not say the action's length. The cause below is BY FILES.
 - The elbow under any even way (no read draws it without a build). Row (i) under any way.
 - Which line holds the hand up (section 5). What flatter fingers would give (T1).
 - Where the pot's piles are between leaving the table's list and lying at the winner's seat.
-- When Sal's next must arrives on night 11, and so whether a waiting take would be thrown away.
-- The two lengths (40, 28) with the built man seated.
+- Whether a longer run of Sal's moves the game's next tick (7.4). Whether a may cuts the take on another night (7.4).
+- (Closed in 7.4: Sal's next must on night 11; the lengths 40 and 28 with the built man seated.)
 - Whether B5845 (2) would let the lean be spread; I treat it as kept unbuilt.
 - What his next action's arm does in the 12 ticks after the action's end.
 
