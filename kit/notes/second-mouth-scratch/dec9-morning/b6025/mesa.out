@@ -1,0 +1,25 @@
+B6025 (3)(a): Mesa's software GL, the four ticks, the rough of the old base 695d329a. Written at 9:03:54 PM MT Dec 10.
+Words and bar first: d2e1ebb4. Probe, wrapper and the one-change copy first: 6b54f213. Nothing made, carried, placed or named. No bar moved.
+RED FIRST
+1. Line 4 stays NOT MET: on the swiftshader, the GL my far-dots file launches, the dots are drawn 6, 1, 4, 2 against 0.
+2. On Mesa's draw 2 rows of the file read red: the piece before the skin's front at ticks 71 and 100, 14 px and 8 px (bar 0). They are
+   the old base's own two patches, red on the swiftshader too (15 px and 7 px, /tmp/l17/far_read.rough.log); wr2 is the trial on them.
+   On my list under line 4 (near class). Not a new red row.
+3. A 0 on Mesa's does NOT say a card draws none. A card's GL stays UNKNOWN (B6025 (4)).
+4. One draw, one file (the base's rough), not wr2's.
+THE GL, MEASURED by glprobe.mjs in the draw's own shell, before and after: "ANGLE (Mesa, llvmpipe (LLVM 22.1.2 256 bits), OpenGL 4.6)",
+ browser 159.0.8154.6, MAX_SAMPLES 8, SAMPLES 4. The page asked GL for 4 samples (the log's own line).
+THE BAR, as worded before the run: Mesa's draw with the samples as shipped shows 0 of the 13 as dots at those px.
+ MEASURED (bash draw.sh mesa fardots.mesa.test.ts rough g; 58 s; disk 3,233 MB before, 3,227 after; records /tmp/l31/keep_mesa, 6 MB):
+ 0 of the 13. MET as worded. None of the 13 px is even in Mesa's list of px where the piece shows; none of the 7 px beside is.
+ The file's four dots rows read green on Mesa's: dots 0, 0, 0, 0 (swiftshader 6, 1, 4, 2).
+BESIDE IT, NO BAR (samples as shipped; ticks 40, 71, 100, 125):
+ the piece shows at, Mesa's:        1646, 6574, 7458, 298 px, each in ONE piece
+ the piece shows at, swiftshader:   1655, 6580, 7455, 304 px, in pieces of 1649 and six of 1; 6575 and five of 1; 7450 and five of 1; 299, 2, 1, 1, 1
+ in both lists:                     1645, 6572, 7450, 297
+ Mesa's alone:                         1,    2,    8,   1
+ swiftshader alone:                   10,    8,    5,   7   (the 13 dots and the 7 beside are 20 of these 30)
+ samples off, Mesa's:               1492, 6389, 7272, 225 px, dots 0; swiftshader 1493, 6392, 7268, 224, dots 0.
+ The true read of dots17 (depth at the sample itself) gave 1649, 6576, 7451, 300; Mesa's 1646, 6574, 7458, 298. Counts, not px for px.
+IN WORDS: a second software GL, on the same file, pose and samples, draws none of the 13 dots. That fits the read that the dots are
+ the swiftshader's depth sampling. It is one draw on one more software GL; no road is called met on it.
