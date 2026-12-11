@@ -167,6 +167,13 @@ const grabHoldCache = new WeakMap<object, Map<string, Pose>>();
  */
 const thenHoldCache = new WeakMap<object, Map<string, Pose>>();
 const THEN_HOLDS_MOST = 48;
+/**
+ * SCRATCH, NOT OFFERED (the lead's B6528 (2), Dec 11, 2026). Per built man: his left hold AS IT WAS DRAWN on the
+ * tick drawn last and on the tick drawn before that one. Unlike `thenHoldCache` this is NOT the answer of a
+ * question with one answer: it is what was drawn, so the cut's tick drawn alone (the tick before never drawn)
+ * has no hold here and falls back on `holdLThen`.
+ */
+const drawnHoldL = new WeakMap<object, { tick: number; pose: Pose; beforeTick: number | null; before: Pose | null }>();
 
 /** Teardown handle for the currently mounted table scene, if any. */
 let activeDispose: (() => void) | null = null;
@@ -1874,7 +1881,14 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       // the line to his hand of the tick. Its turn is not changed. MEASURED before it on ab14c7dc, the night of
       // seed 2: card.39 60.52 mm and card.10 60.14 mm at tick 31056, 11/12 of his hold's 26.53 mm with a twelfth
       // of the way (438.37 mm) in one step.
-      const holdBefore = firstDown?.() ? fanAt(holdLThen(name, man, frame.tick - 1)) : null;
+      // SECOND SCRATCH: `holdLThen` poses him at the tick before IN THE WORLD OF NOW, so his chest's yaw (stepped
+      // every fourth tick, B2864) is this tick's; MEASURED on the first scratch c2e36d6c, tick 31056: the card
+      // then stood 15.74 mm from where it was drawn. So the hold is kept as it was DRAWN (`drawnHoldL`) and the
+      // one of the tick before is used when that tick was the last one drawn; else `holdLThen` as before.
+      let drawn = drawnHoldL.get(man);
+      if (!drawn || drawn.tick !== frame.tick) drawnHoldL.set(man, (drawn = { tick: frame.tick, pose: holdL, beforeTick: drawn ? drawn.tick : null, before: drawn ? drawn.pose : null }));
+      else drawn.pose = holdL;
+      const holdBefore = firstDown?.() ? fanAt(drawn.before && drawn.beforeTick === frame.tick - 1 ? drawn.before : holdLThen(name, man, frame.tick - 1)) : null;
       const seatCode = CARD_HELD_SEAT_CODE[name];
       fan.forEach((t, i) => {
         // The light's held-card fill (B1244, 3) is for a card that is in his hand: one on its way between his
