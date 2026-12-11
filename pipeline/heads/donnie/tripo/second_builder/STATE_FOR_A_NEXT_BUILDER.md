@@ -1168,3 +1168,22 @@ State at 12:29 PM MT, Dec 9:
 - This takes the place of the line above "The sheet tools here still paste /tmp/ap/F3.png at left": the OLDER tools still
   do; they are not changed (they stand behind sheets already out). Do not make a sheet for the clerk with them.
 - No sheet is made, asked for or sent by this. A sheet goes only by the lead's word; its key to the lead alone.
+
+## 5:24 AM MT, Dec 11: B6176 (the lead, 5:19 AM MT): what is ruled on each red; the order of work
+
+- (3) Bar 5 is NOT reworded. The whole draw's count is no part's value while the point lies in no part's box; it reads as on
+  b4, with the one point (row 6804) NAMED BESIDE IT EACH TIME. The 0.24 mm over the brows' box is by hand: STATED until counted.
+- (4) Film brows: NO scratch build by rule N at 0.8; no third trial on those counts. NOT MET by name. Do not ask again.
+- (5) Rough hairline: QH5 is DROPPED; QH6 is the one candidate. Before the ONE build: word the line for the seat px over 1 mm
+  (what count over standing is a miss, and why) and push it with the forecast of every bar and of the rows expected to
+  turn. Then the ONE scratch build by QH6 without a further word. Named, offered and placed to NO ONE. No make if the
+  forecast low of root lies under 2,000 MB.
+  Said to the lead at 5:23 AM MT: job 1241 (de2c8cf45) read the 8 places times 0.25 at 179 under and 82 over standing at
+  13.3 (QH6: 109 and 393 over), bar 1's greatest 2.99 mm against 3.00; it is no worded rule; the build is by QH6 unless his
+  word comes before it.
+- (6) Film ears: a4ed93f6 stays on scratch, unplaced, NOT MET by name; no number in B3311; no second sheet; 1x UNKNOWN.
+- (7) The 8 older sheet pngs go out of the sheets branch's tip in ONE commit; each png's last commit is listed first
+  (WHERE_EACH_RED_STANDS_AND_WHOSE_WORD_IT_WAITS_ON.md, last section). No history changed, nothing forced. The recipe sheet
+  tool (3d59ebb5b) is the one for any next sheet; no sheet without the lead's word.
+- (8) Order: this page, then (7), then (5). Report with MISSES FIRST.
+- My misses he named: I forecast 0 without reading b4's line; one reader was handed the moved rows 2 times.

@@ -37,3 +37,22 @@ Read again, each against the file it names (no number read anew but job 1239's):
   that run is laid here now as text (px_of_a_tmp_copy_of_f3_in_pushed_pictures.print_of_dec_11.txt; block counts, no px):
   the 8 lines that begin origin/sh are the 8 pngs of the tip, each with 8 by 8 blocks found px for px in the /tmp copy of
   F3 at 1 to 1 (4,329 to 14,060 blocks). The tip holds 8 pngs (git ls-tree of 4507860cc, counted now).
+
+## 5:24 AM MT, Dec 11: B6176 (7): the 8 older sheet pngs of the sheets branch's tip, each with its LAST commit, before they go out of the tip
+
+Branch sheets/donnie_head_second, tip 4507860ccaf3d890fbd39f319b01bcd51b6f3310 (15 files: 8 pngs, 7 of text). Each png's last
+commit on that branch (git log -1 of the path; the commit's time in MT), its bytes in the tip, and its name. Each carries px
+of F3 at the left (the print of px_of_a_tmp_copy_of_f3_in_pushed_pictures.py beside this page). After this page is pushed
+ONE commit takes the 8 out of the tip. Each png stays reachable in its last commit named here: no history is changed, nothing
+is force pushed, no branch is removed.
+
+| last commit | its time | bytes | png |
+|---|---|---|---|
+| 1ec2686936640c249cb02e83e53e0a021e88e822 | Dec 9, 12:03 PM MT | 2459431 B | donnie_mouth_laughs_peak_and_closed_smile_film_and_rough_over_the_mouths_pair_setCamera_26.3_and_70_from_the_seat_two_files_by_an_even_lot.png |
+| 647c449a34bef701ca4632e5f94d77c20e24f87a | Dec 9, 5:50 AM MT | 2458829 B | donnie_mouth_laughs_peak_and_closed_smile_film_and_rough_setCamera_26.3_and_70_from_the_seat_two_files_by_an_even_lot.png |
+| 3ee2f3ad1a41f81b076007e447a0fd37122f3c66 | Dec 9, 5:04 PM MT | 913374 B | donnie_mouth_laughs_peak_film_and_rough_over_the_mouths_pair_setCamera_26.3_from_the_seat_1_to_1_and_3_by_3_two_files_by_an_even_lot.png |
+| e461eb2e843ea90d40756a45fd89efb0e629c5eb | Dec 10, 1:53 AM MT | 1526673 B | donnie_mouth_widest_speech_and_jaw_full_open_film_setCamera_26.3_and_13.3_from_the_seat_two_files_by_an_even_lot.png |
+| 0a1a981ba6067788f8775495b532f0f0b80bfe53 | Dec 9, 3:19 AM MT | 857634 B | donnie_rough_mouth_hold_and_closed_smile_setCamera_70_from_the_seat_1_to_1_and_3_by_3_two_files_by_an_even_lot.png |
+| 563d631ce020a1ecc347b87ebfb6146e85410249 | Dec 9, 6:44 AM MT | 1573976 B | donnie_rough_mouth_laughs_peak_hold_and_midway_setCamera_26.3_and_70_from_the_seat_two_files_by_an_even_lot.png |
+| 35d22fb0278ac504affb07923ee50964084f7170 | Dec 9, 12:18 AM MT | 1931138 B | donnie_rough_mouth_rest_smile_hold_widest_speech_setCamera_26.3_and_70_standing_and_one_trial_by_lot.png |
+| e2e99f6682e331bdb7d7e44fdb26f24bdd64d96f | Dec 10, 12:02 AM MT | 1919404 B | donnie_upper_lip_laughs_peak_and_hold_film_and_rough_over_the_mouths_pair_setCamera_26.3_and_13.3_from_the_seat_two_files_by_an_even_lot.png |
