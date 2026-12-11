@@ -72,7 +72,7 @@ for s in rd(LOG115):
         q = re.match(r'^(-?\d+),(\d+):(\d+),(\d+),(\d+),', tok)
         if q: ol.setdefault(int(q.group(1)), {})[int(q.group(2))] = float(np.array([int(q.group(3)), int(q.group(4)), int(q.group(5))]) @ W709)
 seg = [s for s in rd(LOG114) if 'SCRATCH c103 columns' in s and 'cut 127: ' in s]
-colsaid = re.findall(r'(\d+) (\d+) (\d+) ([\d.]+) (\d+) (\d+) (\d+)', seg[0].split('cut 127: ')[1].split(';')[0]) if seg else []
+colsaid = re.findall(r'(\d+) (\d+) (\d+) ([\d.]+) (\d+) (\d+) (\d+)', re.split(r'cut \d+: ', seg[0].split('cut 127: ')[1])[0]) if seg else []
 dark = {int(q[0]) - 642: int(q[4]) for q in colsaid if int(q[4]) > 0}
 R1 = set([132] + list(range(134, 143)) + [256, 257, 258, 260, 263])
 out('H1, row 1\'s px by c114\'s column print: %d columns read; dark px %d in %d columns (forecast 33 in 15); the columns are row 1\'s 15: %s. %s' % (len(colsaid), sum(dark.values()), len(dark), set(dark) == R1, 'HELD' if sum(dark.values()) == 33 and set(dark) == R1 else 'MISSED'))
@@ -113,7 +113,7 @@ for nm, c in (('his +x corner at the laugh', (0.0497, -0.0806, -0.0003)), ('his 
     V = VP @ hd['M'] @ np.array([c[0], c[1], c[2], 1.0]); out('   %s (STATED by him, mm; laid through the head\'s matrixWorld as the file\'s frame): px %.1f, %.1f; box x %.1f (the row\'s outline stands on box x 132 to 263)' % (nm, (V[0] / V[3] + 1) * 800, (1 - V[1] / V[3]) * 450, (V[0] / V[3] + 1) * 800 - 642))
 # (b) normals
 key = {}; grp = np.zeros(len(hd['P0']), dtype=int)
-for i, p in enumerate(np.round(hd['P0'], 6)): grp[i] = key.setdefault(tuple(p), len(key))
+for i, p in enumerate(np.round(hd['P0'], 6)): grp[i] = key.setdefault((int(hd['part'][i]),) + tuple(p), len(key))  # MEND 2: points at one place are one within a _PART only
 def smooth(P):
     fn = np.cross(P[hd['tri'][:, 1]] - P[hd['tri'][:, 0]], P[hd['tri'][:, 2]] - P[hd['tri'][:, 0]]); acc3 = np.zeros((len(key), 3))
     for k in range(3): np.add.at(acc3, grp[hd['tri'][:, k]], fn)
@@ -155,9 +155,10 @@ for x, y, inside, h in skin:
     fl = np.cross(hd['W'][i[1]] - hd['W'][i[0]], hd['W'][i[2]] - hd['W'][i[0]]); fl /= np.linalg.norm(fl)
     base = np.mean([ang(N0[q], S0[q]) for q in i]); c = c112.get((x, y))
     A0, sa = light(G, n0, 'A'); A1, _ = light(G, n1, 'A'); B0, _ = light(G, n0, 'B'); B1, _ = light(G, n1, 'B')
+    ff = fl if float(fl @ (EYE - G)) > 0 else -fl; Af, _ = light(G, ff, 'A'); Bf, _ = light(G, ff, 'B')  # MEND 3: the flat face's own normal, turned to the eye
     for k, v in sa.items(): lampsum[k] = lampsum.get(k, 0) + v
     lit = c['lit'] if c else float('nan')
-    rows.append(dict(x=x, y=y, a=ang(n0, n1), af=ang(n0, fl), base=base, up0=ang(n0, np.array([0, 1.0, 0])), up1=ang(n1, np.array([0, 1.0, 0])), eye0=ang(n0, EYE - G), eye1=ang(n1, EYE - G), A0=A0, A1=A1, B0=B0, B1=B1, lit=lit, paint=c['paint'] if c else float('nan'), upc=c['up'] if c else float('nan'), upf=ang(fl, np.array([0, 1.0, 0]))))
+    rows.append(dict(Af=Af, Bf=Bf, x=x, y=y, a=ang(n0, n1), af=ang(n0, fl), base=base, up0=ang(n0, np.array([0, 1.0, 0])), up1=ang(n1, np.array([0, 1.0, 0])), eye0=ang(n0, EYE - G), eye1=ang(n1, EYE - G), A0=A0, A1=A1, B0=B0, B1=B1, lit=lit, paint=c['paint'] if c else float('nan'), upc=c['up'] if c else float('nan'), upf=ang(fl, np.array([0, 1.0, 0]))))
 if not rows or not lamps: out('(b) not made: skin px %d, lamps read %d' % (len(rows), len(lamps))); done()
 m = lambda k: float(np.nanmean([r[k] for r in rows])); g = lambda r, a, b: (r[b] / r[a]) ** (1 / 2.2) if r[a] > 0 else float('nan')
 out('(b) THE LAMPS read from c112\'s line: %d (%s). The light they give the skin px with the REST normal, by sum A, lamp by lamp (mean): %s' % (len(lamps), ', '.join('L%d %s' % (L['k'], L['name'].split('.')[-1]) for L in lamps), ', '.join('L%d %.4f' % (k, v / len(rows)) for k, v in sorted(lampsum.items()) if v > 0)))
@@ -165,6 +166,7 @@ out('(b) THE NORMALS at the %d skin px: the rest normal against the moved normal
 for nm, a, b in (('A, all lamps', 'A0', 'A1'), ('B, the two sky lamps alone', 'B0', 'B1')):
     more = sum(1 for r in rows if r[b] > r[a]); gs = [g(r, a, b) for r in rows]; lit = [r['lit'] for r in rows if r['lit'] == r['lit']]
     dl = [r['lit'] * (g(r, a, b) - 1) for r in rows if r['lit'] == r['lit'] and g(r, a, b) == g(r, a, b)]
+    fk = 'Af' if a == 'A0' else 'Bf'; out('(b) SUM %s, with the FLAT face\'s own normal turned to the eye (no made normal in it): light %.4f in the mean against the rest normal\'s %.4f; more light than the rest normal on %d of %d px; by a 2.2 curve %.2f of now in the mean' % (nm, m(fk), m(a), sum(1 for r in rows if r[fk] > r[a]), len(rows), float(np.nanmean([g(r, a, fk) for r in rows]))))
     out('(b) SUM %s: light with the rest normal %.4f, with the moved normal %.4f (means); the moved normal takes MORE light on %d of %d px; by a 2.2 curve the px\'s Lum would stand at %.2f of now in the mean (least %.2f, most %.2f); on the %d px whose Lum as lit c112 prints (mean %.1f): %+.1f Lum in the mean, least %+.1f, most %+.1f' % (nm, m(a), m(b), more, len(rows), float(np.nanmean(gs)), float(np.nanmin(gs)), float(np.nanmax(gs)), len(lit), float(np.mean(lit)) if lit else float('nan'), float(np.mean(dl)) if dl else float('nan'), min(dl) if dl else float('nan'), max(dl) if dl else float('nan')))
 out('   px by px (box x,y: degrees rest to moved; sum A rest>moved; sum B rest>moved; Lum as lit, paint): %s' % ' '.join('%d,%d:%.0f;%.3f>%.3f;%.3f>%.3f;%.0f,%.0f' % (r['x'], r['y'], r['a'], r['A0'], r['A1'], r['B0'], r['B1'], r['lit'], r['paint']) for r in rows))
 # (c) the columns over 1 px

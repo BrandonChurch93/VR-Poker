@@ -1,0 +1,6 @@
+c123 words, second part, written before the rerun. The first run (out kept as c123.v1.out, tool as c123.v1.py) showed three flaws of the tool. The forecasts stand as written; none is reworded.
+MEND 1. H1 MISSED at 31 px: c114's column print holds eight cuts on one line and my read took the last cut's counts. The rerun takes cut 127's alone.
+MEND 2. The tool's own miss was 28.6 degrees (stored normal against the smooth normal at rest), as large as the turn it measures. Cause by my read: at the lip's edge the skin's points share their place with the inside's points, and I made them one. The rerun makes points one within a _PART only.
+MEND 3. Added, with no made normal in it: the same sums with the FLAT face's own normal at the laugh, turned to the eye. First run: that face stands 93.7 degrees from straight up by my lay and 93.7 by c112's own print at the same px.
+Said before the rerun, from the first run: H3 stood at 23 of 26 (under 9 in 10); the page's "lower teeth 5" inside the outline are edge px where my lay puts the hollow or the upper teeth in front at the px's middle.
+An empty inline python line ran once in my shell by a slip; it read and wrote nothing.
