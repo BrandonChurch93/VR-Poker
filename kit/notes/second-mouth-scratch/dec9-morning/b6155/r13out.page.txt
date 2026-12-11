@@ -21,7 +21,7 @@ U4 STATED by me, a reckoning. Two things can move a lit end in: the row's own wi
    NOT MET) or a paint that takes the last columns under the row's Lum (my ends paint; against the bars paper's right line, which asks the end's
    light no less than 0.691). One thing can move the dark's outer end out: the lip's corner, the head's (B5684).
 U5 The copy's right dark hangs on the cut (the test's own words: 0 px at 60, 27 at 70, 30.5 at 80). bcbbbe7c's does not: 15 px at 60, 70 and 80.
-   So the copy's right dark is a grey of Lum 60 to 70 and mine is the hollow, far under 60. What the copy's is made of: UNKNOWN.
+   So the copy's right dark is a grey of Lum 60 to 70 and mine reads under 60 on every px of it (the same counts at all three cuts). What the copy's is made of: UNKNOWN.
 U6 MY FORECAST in the words, against the print: "hollow for about 10 px (left) and 13 px (right)": the hollow alone 8 and 10, most places 12 and
    14; held as "about". "The skin holds within 2 px of where the page's dark ends": held (x 761 against 763; x 920 against 919).
 NOT READ: a Lum; which px the page reads dark (the log gives the two counts alone); the copy.
