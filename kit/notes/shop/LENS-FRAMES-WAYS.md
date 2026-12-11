@@ -2936,3 +2936,128 @@ file tests/shop.rocketseam.test.ts is run before and after: its one red row stay
 16 others are forecast to pass. No bar, number or limit is in the mend. The guard of B4028 (1) stays on the
 press's path alone (B6023 (4)); whether a launch by the hands' path can still start from the floor is shown after
 the mend, by a row or a scratch night.
+
+## 59. The mend of the two rockets as made, and what was read on it (9:14 PM MT)
+
+**The commit.** 4b354d37 on scratch/shop_wire_builder-rocket, over the row's commit e1289463: src/shop/hears.ts,
+src/shop/engine.ts and src/shop/system.ts alone, as section 58 worded it. No file of the hands or the table is in
+it.
+
+**MEASURED on 4b354d37 (the prints are kept outside the tree).**
+
+- `npx tsc --noEmit`: exit 0.
+- tests/shop.rocketseam.test.ts with tests/shop.rockettwo.test.ts: 1 failed, 17 passed of 18. The one failed is
+  the seam's row "from the launch on no hand holds the rocket's thing", unchanged at 2 of 180. The row of
+  tests/shop.rockettwo.test.ts passes: the shop's word names bought.1, the thing the hand held.
+- Eight files of the shop's group that touch a use or a rocket (rocketflight, by-hands, wiring, items,
+  engine-integration, marks, props-integration, drawnhead-asks): 8 files passed; 132 passed, 5 expected fail of
+  137; exit 0.
+- The units (tests/shop.print.test.ts, tests/shop.cap.test.ts): 75 passed, 3 expected fail of 78, 183.56 s.
+
+**NOT RUN on 4b354d37 when this is written:** the shop's whole group, the three whole-night files of rule 4, and
+the three browser files (overframe, flareglow, printpicture).
+
+## 60. The strip of the launch from the hand (B6023 (7)), and what it is not (9:14 PM MT)
+
+**What was asked.** One strip of the launch from the hand on the film tier from the seat, eight ticks from the
+launch on, each cut over its whole frame.
+
+**How it was drawn (MEASURED).** On 4b354d37, by the page's own path (tools/lib/page.mjs; the page's makeTake,
+loadTake and still), film tier, the view "eyes", 960 by 540 px a cut. A scratch outside the tree kept the inputs
+of every tick of the seam's night (night.later, seed 1987; the rocket bought, the lighter in the left hand lit,
+the rocket in the right brought to the flame) and the page made its take from them. The take says the launch as
+the live night does: thing bought.1, since 778, until 958. One browser run, exit 0.
+
+**What it is not.** The page draws one frame for every 2 ticks (tickHz 60, captureFps 30) and a still is asked by
+a whole frame's number. The eight cuts are therefore the eight frames from the launch on, the world at ticks 778,
+780, 782, 784, 786, 788, 790 and 792, not eight ticks one after another. The odd ticks cannot be drawn by that
+path, and that path is not the shop's.
+
+**What the page's state says at each cut (MEASURED).** At 778 the shop says no rocket and bought.1 is in the right
+hand. At 780 the shop's rocket is bought.1 since 778, the table's row is away with no holder, and the right hand
+still holds bought.1. From 782 on the right hand holds nothing. The left holds the lit lighter at every cut. The
+page's own count is the same at all eight cuts: 4577 draws.
+
+**The sheet.** 4 by 2, each cut whole and unscaled, its tick on a white band under it. 3840 by 1232 px, sha256
+39ee62d99e2547247e8dd21f6eb058ce0247ca1c0191499523b1b1bbd4df211a. It is kept outside the tree and was mailed to
+the lead, who asked for it. How the flight looks is UNKNOWN: nothing is said of it here. No strip of the rough
+tier is drawn.
+
+## 61. A second fault: a rocket launched from the hand under the table's top flies under it (9:14 PM MT)
+
+**The question (B6023 (4) as B6028 (3) words it).** The guard of B4028 (1) is on the press's path alone: a press
+is not taken unless the rocket lies on the felt. Can a launch by the hands' path still do what that guard stops?
+
+**What the code says (STATED, my read of 4b354d37).** The hands' launch is heard in src/shop/hears.ts for a
+bottle rocket held within reach of the lit lighter in the other hand, wherever in the room the two hands are. It
+goes to the engine by the works loop of src/shop/system.ts, which has no guard; the guard is in handlePress.
+
+**MEASURED, a scratch night outside the tree on 4b354d37.** The seam's night (night.later, seed 1987) with one
+thing more: once the lighter is lit, both wrists are led by the same move to a place beside the seat, and the
+rocket is brought to the flame there. The measure is the one of tests/shop.rocketflight.test.ts: on each tick of
+the flight, a point of the rocket's solid that is over the felt or the rail and under that top.
+
+| the left wrist led to | the launch | the flight starts from | ticks under, of 180 | the lowest |
+| --- | --- | --- | --- | --- |
+| (0.40, 0.30, 0.90) | heard, since 878 | (0.322, 0.240, 0.783) | 35 (894 to 928) | 532.2 mm under, over the rail |
+| (0.20, 0.40, 0.95) | heard, since 878 | (0.122, 0.340, 0.833) | 33 (893 to 925) | 432.2 mm under, over the rail |
+| (0.25, 0.50, 0.45) | heard, since 880 | (0.167, 0.763, 0.330) | 0 | 3.2 mm over the felt |
+| (0.55, 0.15, 0.80) | not heard | | | |
+
+In the third the held things did not go under the felt: the rocket was at (0.167, 0.763, 0.330) at the launch.
+
+**What is not known.** The wrists are scripted. Whether a seated player's hands come to those places is UNKNOWN
+and is the headset's; no number of this machine stands for it.
+
+**The row, in words, before its first run.** A new file of the shop's own on the trial's branch,
+tests/shop.rocketlow.test.ts, one row:
+
+"a rocket launched from the hand held beside the seat under the table's top: from the launch to the flight's end
+no point of the rocket's solid that is over the felt or the rail is under that top"
+
+- The night: night.later, seed 1987; the rocket bought and served; the lighter taken by the left hand and lit,
+  the rocket taken by the right; both wrists led by the same move so that the left is at (0.40, 0.30, 0.90); the
+  rocket brought to the flame there.
+- The row first asks that the launch was heard there and that the shop names the held thing; without a launch it
+  fails, it does not pass empty.
+- The bar is the one of the two rows of tests/shop.rocketflight.test.ts that ask this of the gag's take and of
+  the press on the floor: no tick under, with that file's 1e-6 m for the sums. No new number.
+- It is forecast to fail at 35 of 180. It is left red by name. No mend is made without the lead's word, and the
+  guard of B4028 (1) stays on the press's path alone.
+
+## 62. A proposal for the owner of the hands: the hand lets go on the step the shop's word is first read (9:14 PM MT)
+
+**For whom.** The hands' builder, by the lead's ruling and not tonight (B6023 (5), B6028 (2)). The shop changes
+nothing of it and no file of the hands is touched.
+
+**The row it is about.** tests/shop.rocketseam.test.ts, "from the launch on no hand holds the rocket's thing":
+red at 2 of 180, the world at ticks 779 and 780 (section 55). It is not reworded and stays red by name.
+
+**Why it is 2 (STATED, my read of 4b354d37; section 55 has it whole).** The order of a tick is inputs, hands,
+things, …, shop (src/core/CONTRACT.md, the line of SYSTEM_ORDER), and it stays as it stands. The shop says its
+word (world.shop.gone and world.shop.usedUp) last on the launch's step. On the next step the hands step before
+the table's stepBought has set the thing away, so the hand still holds it; the table then sets it away
+(src/scenes/table/bought.ts, the loop over `gone`). On the step after, the hands let go because the port gives no
+shape for a thing that is away (src/hands/table-port.ts, `shape`).
+
+**The place in the hands' files (my read of 4b354d37; the file was last changed by 57c8ea0c0).**
+src/hands/system.ts, lines 414 to 420:
+
+    let letGo = false;
+    if (st.holds !== null) {
+      const existing = port.shape(world, st.holds);
+      if (input.holds === null || … ) letGo = true;
+      else if (!existing || … ) letGo = true;
+    }
+    if (letGo) releaseHold(st, m, tick);
+
+**The change proposed.** In that block, one more reason to let go: the thing the hand holds is named in the
+world's `shop.usedUp` as the hands' step reads it, which is the shop's word of the step before. The hand then
+lets go on the same step on which the table sets the thing away, not one step later. How the hands read that
+word (straight from the world, or by a new call of the table's port in src/hands/table-port.ts) is its owner's
+choice; `usedUp` is not yet a field of ShopSlice (the engine's owner's file).
+
+**What it would turn.** The seam's row from 2 of 180 to 1 of 180: the world at tick 779 would still count, since
+the hands have not stepped between the shop's word and that reading. That it would be 1 is a forecast from the
+read above, not a measure: nothing of the hands was changed to try it. Whether the row's bar is restated for the
+launch's own step is the lead's to rule.
