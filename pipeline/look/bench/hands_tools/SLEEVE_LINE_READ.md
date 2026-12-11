@@ -7,6 +7,20 @@ Forecasts first: SLEEVE_LINE_FORECAST.md (b3265bee), SLEEVE_UNDER_FORECAST.md (a
 each, 28.0 and 25.9 s); sums over them `sleeve.sum.txt`, `under.sum.txt`. Seeds 1987 and 1 to 9, night.later,
 the five orders at the place the table lays them (place 1), the take as each tree plays it.
 
+## WHOSE TAKE THIS IS (added 12:17 PM MT, the lead's B6404)
+
+The 41 of 50 below is of a take THE TOOL ADDS: a bought order taken from place 1 with the right hand. The
+player's own script (src/hands/player-script.ts) plays no right-hand take of a bought order from place 1: its
+take steps are the fan with the right hand (lines 52, 55) and, with the left, the things of lines 124 and
+134 (his own on the felt, for a bet and for the draw) and the keys (144). No step takes a bought order.
+The strips at 4c4770a2 show added takes of the same kind, seed 1987: from_over_strip_1.jpg the darts with the
+left hand, from_over_strip_2.jpg the dice with the right hand (the one in which the rim was seen over the sleeve).
+In the night as the made-up player plays it (preset hand.whole, seeds 1987, 2, 5, 9, 9300 ticks each, both
+arms, 19 things read each night): MEASURED 12:17, the line inside a thing on 0 ticks, 0 pairs of arm and thing,
+in 4 of 4 nights (sleeve_line/whole.ad2d9f1e.txt, 63 s; forecast SLEEVE_WHOLE_FORECAST.md held in W1 to W4).
+What a mouse's or a tracked hand does at place 1: UNKNOWN. The keys hand, the shop's cards and a night with a
+bought order taken by hand: not in the whole-night read.
+
 ## Whose it is, in one line (BY FILE)
 
 The hands' (mine): `src/hands/sleeve.ts` (`elbowFor`) solves the forearm's line from the wrist alone, and nothing
@@ -52,6 +66,25 @@ standing tree; the trial neither made it nor mends it.
 - The one difference between the trees: the dice, right hand, which the trial takes from over: 52 to 59 ticks
   on the trial against 132 to 140 on the standing tree; the count (10 of 10) and the depth (38.88 mm) the same.
 - The left hand: nothing within 40 mm of glass.You or the whiskey bottle; the line inside no thing the tool read.
+
+## The turn read (added 12:17 PM MT; B6399, 1; forecast SLEEVE_TURN_FORECAST.md; sleeve_line/turn.ad2d9f1e.txt)
+
+One tick a start: the tick deepest under the rim, which is before the hold in 37 of 37 held starts (4 never
+held). What the turn is while the hand stands at the thing is NOT read. The middle line only.
+
+| | forecast | MEASURED |
+|---|---|---|
+| T1 starts read | 41 of 50 | 41 |
+| T2 wrist past the two bones (560 mm) from shoulderOf | 41 of 41 | 41 of 41: 699.07 to 757.20 mm |
+| T3 `lifted` under 1 | 35 or more | 41 of 41, lifted 0.00, no swivel |
+| T4 lesser sideways turn 5 to 30 degrees | 35 or more | MISS: 28; under 5 degrees in 13 (quarters 6, flare 7) |
+| T5 upward turn 10 to 40 degrees | 35 or more | 41 (10.00 to 40.00) |
+| T6 wrist's bend after the lesser sideways turn 75 degrees or less | 30 or more | 41 (13.39 to 34.44) |
+
+Lesser sideways turn by order: bottle rocket 15.75, dice 14.00, darts 26.00, quarters 0.25 to 1.00, flare 0.75
+degrees. The sideways bend after it is over the 25 degree bar in 9 (the darts). T4 missed because at the tick
+read the quarters' and the flare's line is at the outline's edge; my forecast took it at the middle.
+At these ticks the arm has no circle to turn an elbow on: the wrist is 139 to 197 mm past the two bones.
 
 ## In words
 

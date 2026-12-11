@@ -1,0 +1,17 @@
+DART1 the thing bought.1 kind dart, radius 6.0 mm, half height 6.0 mm; it lies at (200.0, 150.0) mm; places in the list 15, read 15
+DART1 PLACE 1 (220, 150) 0: the asked dart at (200.0, 150.0): right NOT CLEAR, least -0.0 mm against glass.You on the first reach; left CLEAR, least 18.9 mm against dice.1 on the way down
+DART1 PLACE 2 (190, 140) 0: the asked dart at (170.0, 140.0): right NOT CLEAR, least -4.5 mm against dice.1 on the way down; left NOT CLEAR, least 6.0 mm against dice.1 on the way down
+DART1 PLACE 3 (250, 150) 165: the asked dart at (269.3, 155.2): right NOT CLEAR, least -12.0 mm against whiskey_bottle on the way down; left NOT CLEAR, least -9.5 mm against whiskey_bottle on the way down
+DART1 PLACE 4 (240, 150) 0: the asked dart at (220.0, 150.0): right NOT CLEAR, least -11.5 mm against whiskey_bottle on the first reach; left CLEAR, least 22.6 mm against dice.1 on the way down
+DART1 PLACE 5 (170, 50) 0: the asked dart at (150.0, 50.0): right CLEAR, least 14.5 mm against glass.You on the first reach; left NOT CLEAR, least 8.2 mm against dice.0 on the way down
+DART1 PLACE 6 (160, 50) 0: the asked dart at (140.0, 50.0): right CLEAR, least 16.0 mm against glass.You on the first reach; left NOT CLEAR, least 8.6 mm against dice.0 on the way down
+DART1 PLACE 7 (160, 60) 165: the asked dart at (179.3, 65.2): right CLEAR, least 14.0 mm against glass.You on the first reach; left NOT CLEAR, least -3.6 mm against dice.1 on the way down
+DART1 PLACE 8 (-180, 40) 0: the asked dart at (-200.0, 40.0): right NOT CLEAR, least -18.0 mm against ashtray on the way down; left NOT CLEAR, least -9.5 mm against roll.Vince.0 on the way down
+DART1 PLACE 9 (-350, 150) 45: the asked dart at (-364.1, 164.1): right NOT CLEAR, least 3.5 mm against keys on the way down; left NOT CLEAR, least 5.8 mm against keys on the way down
+DART1 PLACE 10 (360, 150) 135: the asked dart at (374.1, 164.1): right NOT CLEAR, least -12.0 mm against whiskey_bottle on the first reach; left NOT CLEAR, least -26.0 mm against whiskey_bottle on the way down
+DART1 PLACE 11 (-210, 150) 45: the asked dart at (-224.1, 164.1): right NOT CLEAR, least -20.4 mm against ashtray on the way down; left NOT CLEAR, least -9.5 mm against ashtray on the way down
+DART1 PLACE 12 (220, 140) 120: the asked dart at (230.0, 157.3): right NOT CLEAR, least -11.5 mm against whiskey_bottle on the way down; left NOT CLEAR, least 13.5 mm against whiskey_bottle on the way down
+DART1 PLACE 13 (-420, 50) 120: the asked dart at (-410.0, 67.3): right CLEAR, least 32.2 mm against keys on the way down; left NOT CLEAR, least 1.6 mm against keys on the way down
+DART1 PLACE 14 (420, 50) 60: the asked dart at (410.0, 67.3): right NOT CLEAR, least -26.0 mm against whiskey_bottle on the first reach; left NOT CLEAR, least -26.0 mm against whiskey_bottle on the first reach
+DART1 PLACE 15 (-170, 40) 0: the asked dart at (-190.0, 40.0): right NOT CLEAR, least -16.4 mm against ashtray on the way down; left NOT CLEAR, least -9.5 mm against roll.Vince.0 on the way down
+DART1 SUM: 15 places; right not clear at 1, 2, 3, 4, 8, 9, 10, 11, 12, 14, 15; left not clear at 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15; neither hand at 2, 3, 8, 9, 10, 11, 12, 14, 15; between 0 and 9 draws: right at none, left at none

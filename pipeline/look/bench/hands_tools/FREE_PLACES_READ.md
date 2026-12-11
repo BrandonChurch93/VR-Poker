@@ -4,6 +4,9 @@ The hands' builder, Dec 11, 2026, 12:02 PM MT. Read-only. No src line changed, n
 Forecast first: FREE_PLACES_FORECAST.md (c570e84a). Print: `fromover_prints/free.ad2d9f1e.txt`, 77 lines, 2.6 s,
 standing tree ad2d9f1e, seed 1987, night.later. Tool: `fromover_strips/free.print.ts`, run as pushed.
 
+ONE SEED IS ONE SEED (the lead's B6399, 6): the free places here are of night.later on seed 1987 with nothing
+bought before. With an earlier order lying at place 1 the sums are UNKNOWN.
+
 ## Misses first
 
 - My forecast H3 named "24" places sampled besides the four that lap: that was by head. By tool the 36 samples
@@ -84,3 +87,8 @@ What could be done there, on paper only, none built, none asked for: (a) leave i
 it: a field the game could read, so a start that will push things is known before it plays; (c) another way in
 for the right hand past the whiskey bottle and glass.You, which is a second trial and is not opened; (d) the
 change of hand, CLOSED on paper by the lead (B6375). The line of 14 mm stays.
+
+## Set right at 12:18 PM MT by the asked dart alone (ASKED_DART_READ.md)
+
+The darts' row above is of the worst of three darts. For the dart the take asks: right 5, 6, 7; left 1, 4;
+neither 2, 3, 8, 12. Totals over the 41 free places: right 15, left 15, either hand 27, neither 14.

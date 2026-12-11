@@ -73,3 +73,50 @@ elbow on. The read asked is therefore: for the 41 starts, at the tick of the dee
 line about the wrist (to its own side, to the middle, upward) that takes the middle line out of glass.You, and
 the wrist's bend before and after, against the bend's bars of 75 and 25 degrees. One process, about 30 s, no
 src line, standing tree. It says what ways 1 and 2 would have to find. YES or NO; I hold on nothing.
+
+## Added 12:19 PM MT (B6399, 5 and B6404, 4): BY FILE, nothing run
+
+### The standing rows that play a right-hand take of a bought thing from where the table lays it
+
+By `rg` over tests/ for a take step: 16 test files name one; 5 of them also press shop.buy. In those 5 the
+right hand takes a bought thing in these places (file and line of the take step):
+
+| test file | line | what the right hand takes |
+|---|---|---|
+| shop.by-hands | 1061 | the bought clippers (the row of Donnie's mullet) |
+| shop.by-hands | 1336 | firecrackers, bottle_rocket, hairspray (the row "a thing held to the lit lighter", line 1322, one case each) |
+| hands.camera-tips | 320 | the bought camera (SIDE is right, line 50) |
+| hands.camera-turn | 109, 219 | the bought camera (line 109 by the case's side; line 219 the right hand) |
+| hands.hold-source | 221 | the bought camera |
+
+- Of the five orders of my reads (bottle rocket, dice, darts, quarters, flare) the standing rows play ONE with
+  the right hand: the bottle rocket, in shop.by-hands line 1336. The others are taken with the left there
+  (17 of the file's 20 take lines name the left hand) or not at all.
+- shop.by-hands line 1536 is the right hand taking a peanut from the bowl: not a bought order at a place.
+- hands.take-standing (line 71) takes glass.You with each hand and four bought things with the left.
+- In src no script takes a bought order: player-script.ts (the fan; his own on the felt; the keys) and
+  shop/cardhands.ts (the left hand, lines 328, 347).
+- Whether any of these rows moves on the trial 1708c54c or on any way of this paper: UNKNOWN, none run for
+  this page. BY RECORD the bottle rocket with the right hand at place 1 kept today's way on the trial in 10 of
+  10 starts with the same printed line as the standing tree, so that one case is forecast unmoved; forecast,
+  not MEASURED.
+
+### The mouse's hand at place 1 (src/hands/sources/mouse.ts)
+
+- Lines 144 to 160: with HOVER.onArm (on unless asked otherwise, lines 231 to 240) a press sends a hand to a
+  thing only when its grasp lies within the arm's length, 560 mm from the shoulder; past it the hand "stays on
+  its arm, toward the pointer". The bound of 710 mm with a leaned shoulder is behind BOUND.on, which is off
+  unless asked (src/hands/reach.ts 61).
+- Lines 221 to 229 (`pressReachesAsNow`): with the bound off, the things a press reaches however far are his
+  fan, his cards, his own glass by the hand of its side, the keys, the house's card, the ranking card and his
+  money. A bought order is not among them.
+- MEASURED today for the scripted take (turn read): the right wrist stands 699.07 to 757.20 mm from shoulderOf
+  on the way to place 1. So BY FILE AND BY THAT NUMBER a mouse's right hand, flags off, is not sent to a bought
+  order at place 1: it stays within 560 mm, and from there the forearm lies behind the wrist, away from
+  glass.You (which stands 328 mm from the middle; the shoulder 900 mm). NOT MEASURED: no mouse take was run,
+  and the grasp's own distance for a mouse's press was not read. How a mouse's player takes a bought order
+  laid at place 1 is UNKNOWN to me by file.
+- tests/hands.mouse-press.test.ts holds the rule (its head: the press that sent the right wrist 1.2327 m).
+- So the three sources stand so: the scripted take the tool adds: line through glass.You in 41 of 50; the
+  made-up player's own night: 0 ticks in 4 of 4 nights; the mouse: BY FILE likely not reached, UNKNOWN; a
+  tracked hand in a headset: UNKNOWN.

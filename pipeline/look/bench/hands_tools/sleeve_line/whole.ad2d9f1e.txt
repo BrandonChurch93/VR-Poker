@@ -1,0 +1,9 @@
+WHOLE seed 1987: 9300 ticks; things read (not flat, on the table, in neither hand): ashtray, beer_case, bottle_opener, cigar_box, cigar_cutter, dice.0, dice.1, glass.Donnie, glass.Sal, glass.Vince, glass.You, keys, lighter, peanut_bowl, roll.Donnie.0, roll.Sal.0, roll.Vince.0, roll.You.0, whiskey_bottle
+WHOLE seed 1987: no arm's line inside any thing on any tick
+WHOLE seed 2: 9300 ticks; things read (not flat, on the table, in neither hand): ashtray, beer_case, bottle_opener, cigar_box, cigar_cutter, dice.0, dice.1, glass.Donnie, glass.Sal, glass.Vince, glass.You, keys, lighter, peanut_bowl, roll.Donnie.0, roll.Sal.0, roll.Vince.0, roll.You.0, whiskey_bottle
+WHOLE seed 2: no arm's line inside any thing on any tick
+WHOLE seed 5: 9300 ticks; things read (not flat, on the table, in neither hand): ashtray, beer_case, bottle_opener, cigar_box, cigar_cutter, dice.0, dice.1, glass.Donnie, glass.Sal, glass.Vince, glass.You, keys, lighter, peanut_bowl, roll.Donnie.0, roll.Sal.0, roll.Vince.0, roll.You.0, whiskey_bottle
+WHOLE seed 5: no arm's line inside any thing on any tick
+WHOLE seed 9: 9300 ticks; things read (not flat, on the table, in neither hand): ashtray, beer_case, bottle_opener, cigar_box, cigar_cutter, dice.0, dice.1, glass.Donnie, glass.Sal, glass.Vince, glass.You, keys, lighter, peanut_bowl, roll.Donnie.0, roll.Sal.0, roll.Vince.0, roll.You.0, whiskey_bottle
+WHOLE seed 9: no arm's line inside any thing on any tick
+WHOLE TOTAL: 4 nights of 9300 ticks; arm and thing pairs with the line inside on any tick: 0

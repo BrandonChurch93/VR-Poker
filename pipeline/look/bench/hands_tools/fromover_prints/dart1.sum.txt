@@ -1,0 +1,12 @@
+places read 15 record lines 15
+D1 the record's worst dart is the asked one at 19 place-hands; call and least the record's at 19; not: []
+right: the asked dart CLEAR at [5, 6, 7, 13] (4 of 15); the record (worst of three) CLEAR at [5, 6, 7, 13] (4 of 15); changed at []
+left: the asked dart CLEAR at [1, 4] (2 of 15); the record (worst of three) CLEAR at [] (0 of 15); changed at [1, 4]
+either hand CLEAR at [1, 4, 5, 6, 7, 13] (6 of 15); of the 9 free places at [1, 4, 5, 6, 7] (5 of 9); the record: [5, 6, 7, 13] (4 of 15), free 3 of 9
+free places: right clear at [5, 6, 7], left at [1, 4], neither at [2, 3, 8, 12]
+place-hands where the asked dart reads LESS than the record worst of three (should be none): []
+(1, 'right') asked: NOT CLEAR -0.0 glass.You the first reach | record: NOT CLEAR -11.5 whiskey_bottle dart at 0
+(1, 'left') asked: CLEAR 18.9 dice.1 the way down | record: NOT CLEAR 6.0 whiskey_bottle dart at 20
+(4, 'right') asked: NOT CLEAR -11.5 whiskey_bottle the first reach | record: NOT CLEAR -12.0 whiskey_bottle dart at 20
+(4, 'left') asked: CLEAR 22.6 dice.1 the way down | record: NOT CLEAR -9.5 whiskey_bottle dart at 20
+(10, 'right') asked: NOT CLEAR -12.0 whiskey_bottle the first reach | record: NOT CLEAR -26.0 whiskey_bottle dart at 20

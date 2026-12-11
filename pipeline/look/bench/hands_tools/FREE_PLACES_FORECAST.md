@@ -4,6 +4,9 @@ The hands' builder, Dec 11, 2026, 11:49 AM MT. Read-only. Asked of the lead at 1
 word. Tool in this push: `fromover_strips/free.print.ts` (its syntax read by esbuild; its reading of the print of
 11:15 tried apart: 71 of 71 lines read, right CLEAR at 20, left CLEAR at 22, BY SUM as recorded).
 
+ONE SEED IS ONE SEED (the lead's B6399, 6): the free places here are of night.later on seed 1987 with nothing
+bought before. With an earlier order lying at place 1 the sums are UNKNOWN.
+
 ## Why
 
 INPUTS_READ.md: 4 of my 36 samples were of a thing put where its outline laps another thing. The list sums of
