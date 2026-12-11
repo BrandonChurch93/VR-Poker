@@ -6198,3 +6198,23 @@ Forecasts: N1 MET. N2 MET (180 of 180). N3 MET (100 of 100; 180 of 180). N4 firs
 **What this is, STATED.** On f0aca6de's way of the hand, and along the one bearing the bottle has today, the bottle stands 111.0 mm from the quarters and would be out of the hand's balls and the flat's reach from 153.0 mm on in every start; it stands 87.2 mm from the flare and would be so from 131.2 mm on. The difference of each pair I do not write: the script did not print it.
 
 **What this is not.** Not a bar and not a number for any file. The source may lead the hand another way with the bottle elsewhere; not read. One bearing alone. Nothing asked of whether the felt reaches that far or of what else stands there. The ball measure has no control of its own. To the tick before the hold tick alone. f0aca6de alone: on 1c6baf8b, where the hand does not come from over, it is not read. The place is the table's (landing.ts, bought.ts); I open nothing and mail neither owner.
+
+## 137. In words, forecast first: one row for Donnie's glass and Donnie's roll on the bottle rows' scratch branch (the lead's B6478 (3)) (1:51 PM MT)
+
+The lead's B6478 (3), 1:47 PM MT: "YES to a row for Donnie's things, on scratch/shop_wire_builder-bottlerow alone: one row that reads Donnie's glass and Donnie's roll through the right hand's quarters and flare starts, not tipped and not moved; red by name today, its forecast pushed first; no standing test or limit touched; not offered, not laid."
+
+**The row in words, before its first run.** A new file of my own tests on scratch/shop_wire_builder-bottlerow alone, `tests/shop.donniestays.test.ts`, one row. It touches no standing test: `tests/shop.bottlestays.test.ts` is not changed.
+
+- THE STARTS, six, each started as the bottle rows start theirs (night.later, the thing bought half a second in, the take asked 2 s after it lies asleep, the made-up player's right hand): the bottle rows' own four (the quarters and the flare, seeds 1987 and 2), and for each of the two things the lowest seed in which section 130's print reads Donnie's glass tipped (the quarters seed 6, the flare seed 12). A default of mine, said here: the lead's word names "the right hand's quarters and flare starts" and no list; 180 starts in one row would not end under 30,000 ms as every row of mine must (STATED from the 35 s the 180 took in section 136's tool; no bar in ms is said from this machine).
+- THE MEASURE: glass.Donnie and roll.Donnie.0, each: the table's tipped mark (data.tip), and the middle, flat (x and z), against where it lay on the tick the take is asked; on every tick from the asking to 4.5 s after it, held or not.
+- THE BAR: in every start neither carries the tipped mark on any tick, and neither lies over 1 mm from where it lay. The 1 mm is the lead's own for "moved from its place" (his B6234 (3) and (5)), as in the bottle rows. The 4.5 s is the bottle rows' own length of read where there is no hold; here it is the length of the read in every start, since the bottle strikes Donnie's glass up to 43 ticks after the asking and the things go on moving after the hold (sections 128, 130). No new number is in the bar. No time limit is set.
+- A start in which either thing is not on the table's list fails by name.
+
+FORECAST: RED on scratch/shop_wire_builder-bottlerow (1c6baf8b and my tests).
+
+- R1 (high trust): the row fails.
+- R2 (medium to high trust; section 128's print reads all three): roll.Donnie.0 is named, tipped, in the flare seed 2, the quarters seed 6 and the flare seed 12.
+- R3 (medium to high trust): glass.Donnie is named, tipped, in the quarters seed 6 and the flare seed 12.
+- R4 (low trust): in the other three starts (both things seed 1987; the quarters seed 2), where bottle900 reads the bottle not tipped on the tick before the hold tick, neither of Donnie's things is named. I have no read of them to 4.5 s.
+
+It is written to be seen failing. No mend follows from me: the place is the table's, the way and the grasp the hands'. Not offered, not laid, named to no one but the lead.
