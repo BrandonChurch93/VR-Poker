@@ -1564,3 +1564,15 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   the laugh's hold.
 - Next on paper: whole notes read for the 122, largest kinds
   first (chin on the page 14, lids at the laugh's peak 8 read).
+
+## 12:32 PM MT, Dec 11: whose, by the notes, read to the end
+
+- Mailed 12:30 PM (wrong words 14 to 18; the lining's three
+  lines; 42, 16, 4, 2, 105 with 7 not read).
+- Since the mail, on the one page's foot: named 44; cannot say 16;
+  "may not be the head's" 4; "the head's skin" 3; no owner of a
+  mend 102 (all sums mine, by hand from the notes).
+- The reader kinds_and_the_words_of_their_notes_on_whose.py has
+  limits written on the long paper: for three kinds it took
+  another text for the note. Do not change it; write a new file.
+- Next mail due 12:55 PM. Nothing built, turned or run.

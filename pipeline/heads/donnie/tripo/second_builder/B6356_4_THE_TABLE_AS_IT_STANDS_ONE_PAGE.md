@@ -237,3 +237,18 @@ The 7 rows not read are read (12:31 PM MT; all sums mine; mailed at
 As it stands: named 44; cannot say 16; "may not be the head's" 4;
 "the head's skin" 3; no owner of a mend 102. Sum 169. None left
 unread, but five long notes' ends (the third lot) are not read.
+
+The five long notes' ends are read (12:32 PM MT). Three end in words
+on how the row looks or on drawers and name no owner (no skin
+drawn inside, the dark's share, upper lip's point). Two name a
+drawer, STATED by the note (B3884 (4)): lids from the seat at 26.3
+and lids on the page: "the px stand on SwiftShader's stills and on
+none of the machine's GL's; by trace the skin faces the camera
+there and the ball stands 6 to 25 mm behind it"; the case on the
+software drawer is "red by name on software drawing". By a look of
+mine with no committed reader, 3 red rows of the standing folder
+carry those words in their names (lids from the seat 2, lids on
+the page 1); the third lids' row from the seat: its name not read.
+The sums stand: named 44; cannot say 16; "may not be the head's"
+4; "the head's skin" 3; no owner of a mend 102. No note is left
+unread to its end by me, by prints cut where I have said.
