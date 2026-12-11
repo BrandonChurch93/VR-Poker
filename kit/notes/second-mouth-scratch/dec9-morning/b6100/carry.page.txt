@@ -72,3 +72,6 @@ F. B6100 (5): A BARRED LINE WHOSE RULING'S GROUND I HOLD CHANGED
   One thing that touches grounds, said plainly: my reckoner t2_row13k.py kept the far sides of every draw (c92c.trial.out, MEASURED 1:43 AM MT).
     Prints that stand on it: b6015 row13k.out, l7.out, l7r.out; b6100 c92.*.out, c92b.*.out. Its outlines are the same for both sides; what it says shows is not proven.
     Whether any ruling above leans on those prints: UNKNOWN, not traced. I read them again with the near sides kept before I lean on one.
+  TRACED, written 1:57:55 AM MT Dec 11 (prints b6100/c94.out, c97.out): with the near sides kept the rough reckoner's print is the same line for line (27 lines against 26, the new
+    first line apart) and the film reckoner's differs in one count alone, the px of the draw hidden, 1844 against 1871; every step and every taking stands as printed.
+    So no ruling's ground moves by the facing slip, as far as row13k.out, l7.out and l7r.out go. c92 and c92b stay void: their hollow was the far side.
