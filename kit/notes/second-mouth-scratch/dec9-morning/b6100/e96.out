@@ -1,0 +1,14 @@
+e96, from two kept logs alone, no draw, no run. Written 1:57:09 AM MT Dec 11, 2026 (clock read). After the make wl14 (B6100 (5)).
+Logs: base /tmp/s106/page_base.rough.log (bcbbbe7c, rough 695d329a); trial /tmp/l95/page_wl14.rough.log (bcbbbe7c, the trial rough 406b8e06). Read by grep; print b6100/wl14.cmp.out.
+MEASURED by the logs' own lines, base then trial, his left at the picture's right:
+  the node's outline ends at x 257, then 261: 4 px out, as the reckoner said (l7r.out, c94.out).
+  the row as lit (Lum over 100, green over 0.7 of red) ends at x 255, then 260: 5 px out. On the base the lit row ends 2 px inside the outline; on the trial 1 px inside.
+  the lit row's px 2074, then 2174. The row 121 px of 162 (0.747), then 126 (0.778; ceiling 0.775): rough 12 RED by 1 px.
+  the right end band's light 145.2, then 147.5 over a middle of 203.9, then 203.4: 0.712, then 0.725 (bar 0.72): rough 3 RED by 0.005.
+  the light's fall into the right corner 87.5 over 202.5 (0.432), then 93.5 over 199.8 (0.468): green, bar 0.75.
+PUT RIGHT: Mail 402 says the reckoner "read the end 1 px short". The outline's end it reckoned as the page drew it, 4 px. It took the lit end to move with
+  the outline; the lit end moved 1 px more. My words there were loose.
+WHAT THE TWO UNFORECAST REDS SHARE, a reading and no proof: the end at his left stands lighter as it moves out, so one more column passes Lum 100 (rough 12)
+  and the end band's mean rises (rough 3). Which lamp or which shade does it: UNKNOWN; lights.ts is not mine and I draw nothing in flat colours.
+WHAT MY RECKONER CANNOT DO, said for the next forecast: it has no light. Any row that reads the lit row or a light's ratio (rough 3, 6, 7, 11, 12) it forecasts by the
+  outline alone, and that was short by 1 px here and by more on film (Mail 399). I forecast no hold on such a row within 2 px or 0.02 of its bar from now.
