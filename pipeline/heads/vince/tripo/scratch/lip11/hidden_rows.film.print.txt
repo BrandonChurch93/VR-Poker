@@ -1,0 +1,27 @@
+capped: root 2194 MB, /dev/shm 3777 MB, memory 6983 MB free, 4:24:12 PM
+hidden_rows.py film | root free at the start: 2193 MB (no run under 1,640 MB), /dev/shm 3776 MB
+the file: public/assets/men/vince-head.film.glb blob 4bcaaff2541e780a61e9c549424e8c0e0a355568, 9989532 B | rows 28273 | point colours' type uint8
+the shapes 68, with a sparse list 67; entries in all 481777; bytes of an index [2], of one of a move's three numbers [4]; one entry = 14 B (padding and the count's words NOT counted)
+rows of the colour 157, 52, 44: skin 2093 (a triangle holds 2017), hair 0 (a triangle holds 0), other parts 0
+######## (film) (a) THE HIDDEN ROWS IN THE SHAPES' LISTS
+   hidden skin rows, all: rows 2093 | in at least one list 2045 | entries 30658 = 429212 B (6.36 of 100 of the lists' entries) | of those entries a move of 0: 0 | entries a row: least 0, greatest 52
+   of them a triangle holds: rows 2017 | in at least one list 1976 | entries 29262 = 409668 B (6.07 of 100 of the lists' entries) | of those entries a move of 0: 0 | entries a row: least 0, greatest 52
+   of them no triangle holds: rows 76 | in at least one list 69 | entries 1396 = 19544 B (0.29 of 100 of the lists' entries) | of those entries a move of 0: 0 | entries a row: least 0, greatest 45
+   of them in the skin behind the lips: rows 252 | in at least one list 252 | entries 11338 = 158732 B (2.35 of 100 of the lists' entries) | of those entries a move of 0: 0 | entries a row: least 39, greatest 52
+   of them no more than 45 mm from an eyeball node's place (and not behind the lips): rows 1757 | in at least one list 1716 | entries 17548 = 245672 B (3.64 of 100 of the lists' entries) | of those entries a move of 0: 0 | entries a row: least 0, greatest 29
+   of them neither: rows 84 | in at least one list 77 | entries 1772 = 24808 B (0.37 of 100 of the lists' entries) | of those entries a move of 0: 0 | entries a row: least 0, greatest 47
+   hidden hair rows: rows 0 | in at least one list 0 | entries 0 = 0 B (0.00 of 100 of the lists' entries) | of those entries a move of 0: 0 | entries a row: least 0, greatest 0
+   for scale: all skin rows: rows 16050 | in at least one list 14629 | entries 357315 = 5002410 B (74.17 of 100 of the lists' entries) | of those entries a move of 0: 0 | entries a row: least 0, greatest 52
+   for scale: all rows: rows 28273 | in at least one list 19170 | entries 481777 = 6744878 B (100.00 of 100 of the lists' entries) | of those entries a move of 0: 0 | entries a row: least 0, greatest 53
+   the ten shapes with the most hidden skin rows in their list (hidden entries of the list's entries): browInnerUp 1229 of 9558; cheekSquintRight 1064 of 9720; cheekSquintLeft 1047 of 9841; eyeLookOutLeft 888 of 3165; eyeLookInLeft 884 of 3159; eyeLookOutRight 868 of 2961; eyeLookInRight 868 of 2996; eyeBlinkRight 864 of 3356; eyeBlinkLeft 858 of 3691; noseSneerLeft 835 of 9302
+   shapes with no hidden skin row in their list: 0 of 67
+######## (film) (c) THE SKIN ROWS AT THE HIDDEN ROWS' PICTURE PLACE WITHOUT THE COLOUR
+   the picture place 0.9941, 0.9941 | skin rows there 2486, of the colour 2093, NOT of the colour 393 | rows of other parts there: teeth_upper 1263, teeth_lower 1263, tongue 230, gums 1117, mouth_interior 2046, hair 0, brow 0
+   their colours: 1 distinct; the commonest: [13, 4, 4, 255] on 393
+   a triangle holds 393 of 393 | in the skin behind the lips 393; by an eye (45 mm, not behind the lips) 0; neither 0 | in at least one list 393; entries 17548
+   row numbers: these 5526 to 28000 | the hidden skin rows 870 to 28272 | hidden skin rows in the skin behind the lips 252; the list skinBehindTheLips holds 946 rows, of the colour 252
+   at the same place (to 0.001 mm) stands: no other row for 365; a row of the colour for 0; a white row for 0
+   triangles that hold one of them: 939 | of those wholly of them 604; with a corner of the colour 289; with a corner in the pictures (not at the place) 0
+   their places at rest, mm: x -45.3 to 43.4, y -111.0 to -102.4, z 22.2 to 60.7
+ended | 0.5 s | the greatest memory held 114 MB | root free 2193 MB, /dev/shm 3776 MB
+capped: exit 0
