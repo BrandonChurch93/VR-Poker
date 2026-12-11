@@ -1,0 +1,59 @@
+bcbbbe7c:tests/world.donnie.mouthpage.test.ts: 1128 lines; 424 match the regex; 57 lines to print; limit 60
+* 347:       const shoot = (front: boolean): Promise<Read> => page.evaluate(async (a: { front: boolean; stray: number; eye: number[]; aim: number[]; fov: number; shapes: Record<string, number>; box: { x0: number; y0: number; x1: number; 
+* 348:         /* eslint-disable @typescript-eslint/no-explicit-any */
+  349:         const win = window as any;
+  350:         const api = win.vrPoker;
+  351:         const w = api.state();
+  352:         w.tick = 1260; w.talk.speaking.length = 0;
+  353:         const m = w.men.Donnie;
+  354:         m.lineId = m.lastLineId = null; m.lineSince = m.lineUntil = 0; m.action = "idle"; m.actionSince = m.actionUntil = 0; m.temper = 0; m.tells = [];
+  355:         m.lookPoint = m.lookFromPoint = m.lookFromEyes = m.lookFromShoulders = m.lookFromStand = a.eye; m.lookSince = 1080;
+  356:         api.setCamera(a.eye, a.aim, a.fov);
+  357:         api.still("eyes");
+  358:         // the hook stands once the page has drawn
+  359:         const T = win.__THREE_REF, root = win.__WORLD_ROOT;
+  360:         if (!root || !T) throw new Error("the page gave no hook to its scene");
+  361:         const mount = root.getObjectByName("donnie_head_mount");
+  362:         if (!mount) throw new Error("no donnie_head_mount");
+  363:         // (10) from his face's front: the eye turned about the aim, at the seat's distance and height, onto his head's own forward line
+* 364:         // (the +z column of his head draw's world matrix at the still just drawn); his look stays on the seat's eye
+  365:         let eyeUsed: number[] = a.eye, turnDegrees = 0;
+  366:         if (a.front) {
+  367:           const hd = mount.getObjectByName("head");
+  368:           if (!hd) throw new Error("no head draw under donnie_head_mount");
+* 369:           hd.updateWorldMatrix(true, false);
+* 370:           const el = hd.matrixWorld.elements as number[];
+* 371:           const fx = el[8]!, fz = el[10]!, fl = Math.hypot(fx, fz);
+* 372:           const sx = a.eye[0]! - a.aim[0]!, sz = a.eye[2]! - a.aim[2]!, dist = Math.hypot(sx, sz);
+  373:           if (!(fl > 1e-6)) throw new Error("his head's forward line stands upright");
+* 374:           eyeUsed = [a.aim[0]! + (dist * fx) / fl, a.eye[1]!, a.aim[2]! + (dist * fz) / fl];
+* 375:           turnDegrees = (Math.acos(Math.max(-1, Math.min(1, (sx * fx + sz * fz) / (dist * fl)))) * 180) / Math.PI;
+  376:           api.setCamera(eyeUsed, a.aim, a.fov);
+  377:         }
+* 378:         const eyeSaid = eyeUsed.map((v) => +v.toFixed(4)), turnSaid = +turnDegrees.toFixed(1);
+  379:         // the face held against the page's own writing while the two pictures are drawn, then put back
+  380:         const meshes: any[] = [];
+  381:         mount.traverse((o: any) => { if (o.isMesh && o.morphTargetDictionary) meshes.push(o); });
+  382:         const kept = meshes.map((o) => o.morphTargetInfluences.slice());
+  383:         let shapesSet = 0;
+  384:         for (const o of meshes) for (const [k, i] of Object.entries(o.morphTargetDictionary as Record<string, number>)) {
+  385:           if (k in a.shapes) { o.morphTargetInfluences[i] = a.shapes[k]; shapesSet++; } else if (!k.startsWith("eye")) o.morphTargetInfluences[i] = 0;
+  386:         }
+  387:         const real = meshes.map((o) => o.morphTargetInfluences);
+* 388:         meshes.forEach((o) => { o.morphTargetInfluences = new Proxy(o.morphTargetInfluences, { set: () => true }); });
+* 389:         const pixels = async (url: string): Promise<Uint8ClampedArray> => {
+  390:           const img = new Image();
+  391:           await new Promise<void>((res, rej) => { img.onload = () => res(); img.onerror = () => rej(new Error("the still did not load")); img.src = url; });
+  392:           const c = document.createElement("canvas"); c.width = img.width; c.height = img.height;
+* 393:           const g = c.getContext("2d")!; g.drawImage(img, 0, 0);
+* 394:           if (img.width !== 1600 || img.height !== 900) throw new Error(`the still is ${img.width} x ${img.height}`);
+  395:           return g.getImageData(0, 0, c.width, c.height).data;
+  396:         };
+  397:         let lamps: Uint8ClampedArray, paint: Uint8ClampedArray; let meshesSwapped = 0;
+  398:         let mask: Uint8ClampedArray; let partsPic: Uint8ClampedArray; let noTeeth: Uint8ClampedArray;
+  399:         const swapped: [any, any][] = [];
+  400:         try {
+* 401:           lamps = await pixels(api.still("eyes"));
+  402:           mount.traverse((o: any) => {
+  403:             if (!o.isMesh || !o.material) return;
+lines left out: 0

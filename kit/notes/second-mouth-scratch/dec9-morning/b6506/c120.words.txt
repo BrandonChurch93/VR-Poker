@@ -1,0 +1,16 @@
+c120 words, written before the draw. B6506 (1): YES to the probe as worded in Mail 486; one film draw, one process; my own 24 points.
+THE ONE THING ADDED and named: the probe, on a copy of bcbbbe7c's page test under /tmp/lay. No test of the branch changed. Nothing swapped, no shape moved, no still added. Print lines only, read by no row.
+THE PROBE'S WORDS (the same for both mouths' builders): at the page's first still (as lit, the laugh's peak, the test's own eye) it reads and sets nothing. Arguments: a list of points (draw name and point index) and a print limit; the tier is the chain's. It prints the still's width and height; the camera's projectionMatrix and matrixWorld; for every draw under the head's mount its name, point count, matrixWorld, shape weights not 0 by name, bones' count; then for each point the page's own px and depth, the shapes laid on by the page's own sum; then the count of lines left out. It says where a point falls, not whether it is seen.
+ONE WORD CHANGED AGAINST MAIL 486, said before the draw: by the test's lines (c118h.out, 349 to 356) the page's hooks are vrPoker, __THREE_REF and __WORLD_ROOT, and the eye is set by api.setCamera(eye, aim, fov). No camera is named among them. The probe looks for one under the root and on the two hooks. If it finds none it MAKES the eye's matrices from setCamera's own arguments and its line says so. Then the px are the page's on the head's side and mine on the eye's side.
+MY 24 POINTS: head, 8 that my kept print of c112 names most often at the px over the outline's top (3746, 3943, 3563, 4120, 3483, 3834, 4029, 3925); head, 8 spread by index (0, 1785, 3570, 5355, 7140, 8925, 10710, 12498); teeth_upper, 8 spread by index (0, 114, 228, 342, 456, 570, 684, 803).
+THE SCORE, by a reader pushed before its run: my lay made anew from the film FILE (points, shapes by the printed weights) through the printed matrices, against the page's own px: within 1 px on every point, or the miss printed.
+FORECASTS:
+P1. The run ends in about 620 s; lowest disk 3,150 MB or over; no row changes state against the base (7 failed, 9 passed is c115's; the base's reds by place 1, 5, 7, 8, 9, 12, 13, 15: 8 failed, 8 passed).
+P2. Row 1 does not fail by time (no still is added).
+P3. The probe prints with no "failed" line.
+P4. No camera is found on the hooks: the eye's line says MADE.
+P5. The head's draw prints 12,499 points and teeth_upper 804, bones 0, shapes relative.
+P6. The lay from the file falls within 1 px of the page's px on all 24 points.
+P7. If P4 holds, P6 proves the file-to-page side only. The eye's side is then checked against the kept outline (the c115 log's 2,379 px): the lay's lowest edge of teeth_upper against the outline's column ends, by a second reading in the same reader; forecast within 2 px in the middle third. If it misses, the lay does not stand and I say so.
+Floors: no start under 2,000 MB free (B6506); the chain's own: start at 3,250 MB disk or over, stop under 3,050; memory 1,500.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
