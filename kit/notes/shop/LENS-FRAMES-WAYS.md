@@ -2665,3 +2665,100 @@ holds it: overframe's three by B5850 (1), B5883 (1) and B5904 (2); flareglow (c)
 first table's by B5656. Of the shop's group of 89 files, six are read on fcdb1c5c: these three, and in section
 51 tests/shop.print.test.ts, tests/shop.cap.test.ts and tests/shop.economy-stress.test.ts. The other 83 were not
 run there.
+
+## 53. The shop's whole group on the merge with the joiner's tip 0743e0b4 (7:12 PM MT)
+
+A read, by the lead's B6008 (3). Nothing built, nothing named; no src, test, bar, pin or limit changed.
+
+**The run (MEASURED).** On the local merge fcdb1c5c (section 51), 89 files each alone, one after another, by the
+scratch tool outside the tree (`npx vitest run --project unit|browser <file>` for each): 6:15:29 to 7:11:57 PM MT;
+the files' own seconds summed 3,387; free disk before each file 6,021 MB (76 files) or 6,022 MB (13); no file left
+unrun.
+
+- 86 exit 0, 3 exit 1. Rows: 1,105; 1,087 passed, 6 failed, 4 skipped, 8 expected fail.
+- exit 1, tests/shop.overframe.browser.test.ts, 53 s, 3 failed of 6: "expected 101 to be less than or equal to
+  100" (14,823 ms); "expected 12 to be less than or equal to 10" (3,481 ms); the first drawing, "expected 13 to be
+  less than or equal to 10" (4,371 ms).
+- exit 1, tests/shop.flareglow.browser.test.ts, 137 s, 1 failed of 4: (c), 2836 of 4696, 0.604 against at most
+  0.35. The light's.
+- exit 1, tests/shop.printpicture.browser.test.ts, 485 s, 2 failed, 30 passed, 4 skipped, of 36: P15 on both
+  tiers, "expected 54220 to be +0". The first table's to turn.
+
+**Against the afternoon's group on fcab55c7 (MEASURED, `diff` of the tool's two lists with the times and the disk
+left out).** Every file's exit and row counts are the same, all 89. In the three red files the rows' marks and the
+`AssertionError` lines are the same as in section 52's runs. A search of the 89 prints for "timed out" found none.
+
+**With section 51's numbers** rule 4 is read whole on the joiner's tip 0743e0b4: tsc exit 0; units 75 passed and 3
+expected fail of 78; dealjoin 5 of 5 in 76.31 s; economy-stress 12 of 12 in 84.39 s; playthrough 6 of 6 in 70.89 s.
+The lead's B6008 (1): "No row runs past 30,000 ms" is said of the rows I write and of my search, not of other
+owners' rows in rule 4's three files; the two long rows' ms are printed by name in each mail that runs them
+(dealjoin's "no man's look at his cards …" 60,982 ms; playthrough's "produces bit-exact identical poses …"
+33,705 ms). Nothing is named; the six stay red by name.
+
+## 54. The rocket's line carried as a trial on a scratch branch off 9a228d22 (8:31 PM MT)
+
+By the lead's B6008 (4). Branch scratch/shop_wire_builder-rocket, pushed under my name, named to no one; tip
+fa92c592 (`git ls-remote`, 8:31 PM MT). No bar, pin or limit moved. Nothing is said of how the flight looks; no
+still was made.
+
+**The two commits (MEASURED).**
+
+- 37dcd6a3, the merge of 51a3cc41 (agent/shop-rocket-flight, not pushed to), parents 9a228d22 and 51a3cc41, with
+  the two places of section 49: src/shop/draw3d.ts's three import lines kept; src/sound/PLAYED.md (the sound's made
+  file) made again by `npm run sound:played`, its line of src/shop/engine.ts reading 1196. tsc exit 0. On it the
+  trial's four files: 33 rows, 30 passed, 3 failed, the three of section 49.
+- fa92c592, tests only: the two floor rows of tests/shop.rocketflight.test.ts given a night that still serves the
+  rocket to the floor.
+
+**The night (MEASURED by scratch files outside the tree).** Preset shop.flare; three darts bought on tick 40, the
+rocket on tick 100, the launch pressed on tick 900. With the flare alone the first of the rocket's eight places
+(src/scenes/table/serve-places.json) is clear and the rocket goes to the felt. With the flare and the darts on the
+felt the table's `orderChoice` reads "floor", tried 8: four places near the flare and the darts, the other four by
+the table's own things (the keys, the whiskey bottle, the ashtray, the dice, by my scratch's rough gaps: STATED).
+The rocket sleeps on the floor from tick 774 at 0.352, 0.020, 0.860; the same with the rocket bought on tick 340
+or 640, and with a tonic in the darts' place.
+
+**Seen failing first (MEASURED).** On 37dcd6a3 both rows stop on their own first line, "expected 'table' to be
+'floor'". On the new night with the guard of B4028 (1) taken out of src/shop/rocket.ts as a throwaway, never
+committed: the first row reads 38 ticks with a point of the rocket's solid under the table's top (press + 21 to
+press + 58), the lowest 752.0 mm under the rail's top; the second reads 260 ticks of a launched rocket, with
+rocket.launch and rocket.skitter on tick 900 and the rocket gone from the room. With the guard in, both pass; the
+file reads 10 passed of 10. The rows' names, measures and bars are as they were. No row for the felt was written.
+
+**The runs on fa92c592 (MEASURED; each file alone, one at a time, free disk before each).**
+
+- tsc exit 0. Units: 75 passed, 3 expected fail, of 78, 185.52 s.
+- The shop's group, 90 files (the 88 of 9a228d22 and the rocket's two), 7:23:25 to 8:14:14 PM MT, the files'
+  seconds summed 3,047, 6,020 or 6,021 MB before each: 86 exit 0, 4 exit 1; 1,122 rows, 1,103 passed, 7 failed, 4
+  skipped, 8 expected fail. The 88 files shared with section 53's group have the same exits and row counts file
+  by file. A search of the 90 prints for "timed out" found none.
+- tests/table.dealjoin.test.ts: 5 passed of 5, 77.89 s; its long row "no man's look at his cards …" 62,415 ms.
+- tests/shop.economy-stress.test.ts: 12 passed of 12, 87.29 s.
+- tests/hands.playthrough.test.ts: 6 passed of 6, 68.80 s; its long row "produces bit-exact identical poses …"
+  32,562 ms.
+- tests/shop.overframe.browser.test.ts alone: exit 1, 3 failed of 6, 49.64 s.
+- tests/shop.flareglow.browser.test.ts alone: exit 1, 1 failed of 4, 130.54 s.
+- tests/shop.printpicture.browser.test.ts alone: exit 1, 2 failed, 30 passed, 4 skipped, of 36, 471.27 s.
+
+**The red, seven rows, all forecast.** tests/shop.rocketseam.test.ts "from the launch on no hand holds the
+rocket's thing", 2 of the flight's 180 ticks against 0 (the rocket line's own NOT MET of Dec 8, left red by name);
+overframe's three; flareglow (c), 2883 of 4696, 0.614 against at most 0.35 (the light's; 0.604 on trees that carry
+cdef09248); P15 on both tiers.
+
+**Overframe's three numbers, fa92c592 beside 9a228d22 (MEASURED).** Overframe was run once on 9a228d22 detached
+(8:30:09 to 8:31:00 PM MT, exit 1, 3 failed of 6, 50.15 s).
+
+| | fa92c592 | 9a228d22 | bar |
+| --- | --- | --- | --- |
+| the frame's whole count, tick 1458, the camera held | 101 (page 100, lens 1) | 101 (page 100, lens 1) | 100 |
+| the shop's share, tick 1458 | 12 | 12 | 10 |
+| the shop's share on the first drawing, tick 1458 | 13 | 13 | 10 |
+
+The two prints' marks, `AssertionError` and `MEASURED` lines are the same to the letter (`diff` exit 0). The row's
+night buys no rocket (STATED from the row's script), so the draws of a frame with a rocket in flight are counted
+by no row: UNKNOWN. The one draw more at tick 1456 seen against fcdb1c5c (the page's count 95 against 94) is not
+the rocket's: 9a228d22 alone reads 95, so the 94 comes with the joiner's line.
+
+**NOT MET / UNKNOWN on the trial.** The seam's row; the six carried red rows; the draws of a frame with a rocket
+in flight; how the flight looks on either tier; whether the hands' own launch (a rocket held in the lit lighter's
+flame, which the guard's comment says it does not read) can start from the floor: not looked into.
