@@ -1,0 +1,19 @@
+B6015 (3): does the piece's or the teeth's draw set a depth offset or bias. A read by files, nothing changed. Written 7:59:26 PM MT, Dec 10.
+Tree read: bcbbbe7c (my read base); file wp1.rough.glb 833bd07e (its materials are wr2's own, the make moved one point).
+ONE LINE: NONE IS SET on the head's, the piece's or the teeth's draw, in the file or in the page. The cause of the dots stays UNKNOWN.
+
+WHAT WAS READ (MEASURED: rg in the tree's src; glbio on the file)
+1. The file: three materials. donnie_clay_face (the head node's one primitive: skin and the mouth's piece are one draw, one material), donnie_clay_teeth, donnie_clay_eye (doubleSided, KHR_materials_clearcoat).
+   No other extension is used. No material holds an offset, a bias, alphaMode or alphaCutoff. glTF has no field for a depth offset.
+2. The page: "polygonOffset" stands at one place in src: src/shop/draw3d.ts:2065 to 2067 (factor -1, units -1), a material of the shop's own draw. No file under src/faces, src/scenes/men or src/scenes/donnie names draw3d.
+   The other hit in the tree is a tool, pipeline/heads/vince/tripo/holes.mjs:354; not the page.
+3. "gl_FragDepth", "logarithmicDepthBuffer", "depthBias", a reversed depth, "depthTexture": 0 hits in src (tests left out).
+4. "gl_Position" is written in src only at world/smoke.ts:59 and 117, core/sampler.ts:62 (the full-screen pass), core/instances.ts:28 and 30, scenes/phase0/scene.ts:55, shop/pieces3d.ts:101.
+   core/instances.ts:49 puts a row's matrix before the projection (gl_Position = projectionMatrix * mvPosition); it adds nothing to depth.
+5. src/world/lights.ts: the head's onBeforeCompile (1361 to 1390) adds varyings after begin_vertex (vHeadRestPos, vHeadFeltWorldPos); no line of lights.ts writes gl_Position or a depth. "shadow.bias" stands on the lamps alone (910 to 938): it shifts a shadow, not what stands before what to the eye.
+6. No depthWrite, depthTest, depthFunc, renderOrder, alphaTest or side is set on a man's head material in src/faces, src/scenes/men, src/scenes/donnie (the hits there are props.ts:200 and 356, glass, depthWrite false).
+7. The depth store: src/core/sampler.ts:189 to 216: the sample target has depthBuffer true and no depth texture; with rough's samples it is made anew with samples: msaa (line 216). three 0.185 gives such a target DEPTH_COMPONENT24 (node_modules/three/src/renderers/webgl/WebGLTextures.js:1768).
+   The eye: src/capture/gamescene.ts:48 and 49, near 0.05 m, far 60 m.
+   RECKONED, not measured: one step of a 24-bit depth at distance z is about z*z/(0.05 * 16,777,216) m: 0.011 mm at 3 m, 0.043 mm at 6 m. Beside the 37 mm it is nothing.
+8. Rough's four samples are the GL's own (src/capture/api.ts:367 and 453 hand config.tiers.rough.samples to the sampler as msaaSamples). MEASURED on wp1 by my far-dots file's own lines: with the samples off, 0 dots at ticks 71 and 100; as shipped 1 and 5.
+SO: the lead's guess does not hold by the files: no offset that grows with slope is set. What makes one sample of four take the piece's edge 37 mm behind whole skin is UNKNOWN. The page's files are not mine; I change nothing there.
