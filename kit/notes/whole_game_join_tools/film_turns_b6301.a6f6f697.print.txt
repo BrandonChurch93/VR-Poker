@@ -1171,3 +1171,29 @@ WHAT THE PAGE DOES TODAY TO MAKE PROGRAMS READY BEFORE SIT DOWN (by file, the ti
     So today the words batch's program is linked before the press and its result is first asked when the batch is first drawn, after the press. T2's
     trial (src/ui/roughbatch.ts askAtRender, src/ui/words3d.ts) asks it in the lobby. By these readings the ask moved; the 5 s stand did not shorten.
     What the drawer does in the 5 s: NOT READ.
+
+==== B6547 (3): ONE PRESS ON THE TIP WITH THE BROWSER'S OWN PROFILE. WORDS AND FORECAST BEFORE THE RUN, written 3:26:26 PM MT Dec 11 (clock read in its own step) ====
+B6547 (2), STATED by the lead: T2 is closed as a mend, NOT MET by name; it stays scratch. The found fault: after Sit down on rough under software drawing
+  the picture stands about 7 to 9 s, then about 5 s, then about 4 s; a card or a headset UNKNOWN.
+Root 1,788 MB free before the press (no start under 1,700, killed at 1,600). The trace is written to /dev/shm (3,979 MB free there), not to root.
+THE LINES (committed with these words, under kit/notes/whole_game_join_tools/b6301/):
+  a9.mjs        unchanged (sha256 a62c09187c7ffa46...).
+  prof_hook.mjs 4 lines, loaded before a9 by node --import: the browser a9 starts is given --remote-debugging-port=9333. Nothing else.
+  prof.mjs      the profile beside it: connects to that port, starts the browser's own trace at once (categories devtools.timeline,
+                disabled-by-default-devtools.timeline, disabled-by-default-v8.cpu_profiler, v8.execute, blink.user_timing, toplevel, gpu), asks the page once
+                a second how many turns have come since the press (one small evaluate: A THING BESIDE THE PRESS, said), ends the trace when turn 7 has begun.
+  seq20.sh.txt  the run: the tip built plain as the twelve presses were, one browser, the tip's standing dist back after.
+SAID BEFORE: the trace runs from the browser's start, so it lies on the load and the lobby too, not only from the press. Two node processes stand beside the
+  one browser (a9 and prof). "By file and line" will be the built file's line and column (dist holds no source map); the name is the built name.
+WHAT WILL BE PRINTED: the press's own numbers beside the twelve presses' spans (moved by over 10 in 100 or not); for each of the three stands the ms in
+  which a task of the page's thread runs and its longest task, and the same for the drawer's process; the ten functions with the most own time from the
+  press to turn 6's end; the ms inside draw calls, inside uploads of pictures (texImage2D, texSubImage2D, texStorage2D) and of buffers (bufferData,
+  bufferSubData), from the profile's samples.
+FORECAST:
+  R1  The profile moves the press's numbers: turn 1's start 7.2 to 10.3 s after the press, the first stand 4.6 to 6.3 s, the second 3.8 to 4.7 s (the twelve
+      presses' spans with 10 in 100 added). Trust 6 in 10; if over, both are given.
+  R2  Stand 1 (press to turn 1): UNKNOWN before the read which side holds it; I lean, 5 in 10, that a task of the page's thread runs for over half of it.
+  R3  Stand 2 (about 5 s): where it lies inside turn 2 the page's thread is in one task, waiting in getProgramParameter, and the drawer's process is at
+      work through it: the drawer's. Trust 8 in 10.
+  R4  Stand 3 (about 4 s): no task of the page's thread over 200 ms in it; the drawer's. Trust 6 in 10.
+  R5  If the trace does not come back whole before a9 closes the browser, the press's numbers stand and the profile is NOT READ; said at once.
