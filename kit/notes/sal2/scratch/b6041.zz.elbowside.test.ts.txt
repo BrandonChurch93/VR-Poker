@@ -1,3 +1,6 @@
+// SECOND FORM of the read: three more forms of (d) reckoned, the point of the circle nearest the leaned clip's elbow LIFTED to at
+// least 800, 850 and 900 mm of height; and for each form the whole steps on which its elbow would stand under the felt (744 mm)
+// inside the table's edge (600 mm), which is row (i)'s question.
 // B6041 (6), scratch, a READ before the one build, removed after the run. Base a484f8f5, no source file changed.
 // It draws Sal three ways each tick of the keys' part: "nopart" (no keys' part: the clip), "leanonly" (the part's lean, the arm's
 // weight 0: the clip's arm as the leaned trunk carries it) and "as" (the part as built). From the drawn arm of "as" it reads the
@@ -84,6 +87,11 @@ it(`B6041 elbow's side read, night.first seed ${SEED}`, async () => {
     return { at: best ?? top!, r };
   };
   let wasE: THREE.Vector3 | null = null, wasN: THREE.Vector3 | null = null, wasF: THREE.Vector3 | null = null;
+  const LIFTS = [0.8, 0.85, 0.9];
+  const wasL: (THREE.Vector3 | null)[] = [null, null, null];
+  const mostL = LIFTS.map(() => ({ most: 0, age: -1, over: 0, under: [] as number[] }));
+  const underAs: number[] = [], underNear: number[] = [];
+  const isUnder = (v: THREE.Vector3): boolean => v.y < 0.744 && Math.hypot(v.x, v.z) < 0.6;
   const most = { as: 0, asAge: -1, near: 0, nearAge: -1, floor: 0, floorAge: -1, over: { as: 0, near: 0, floor: 0 } };
   let seenAction = "";
   for (let n = 0; n < 100; n++) {
@@ -113,8 +121,21 @@ it(`B6041 elbow's side read, night.first seed ${SEED}`, async () => {
       ` | (d) NEAREST P: elbow ${p3(near.at)} step ${f1(sN)}, ${f1(mm(near.at, P))} from P, ${f1(Math.hypot(near.at.x, near.at.z) * 1000)} from the middle` +
       ` | (d) NEAREST P NOT UNDER ${f1(FLOOR_M * 1000)} INSIDE 620: elbow ${p3(fl.at)} step ${f1(sF)}, ${f1(mm(fl.at, P))} from P`,
     );
+    if (isUnder(as.E)) underAs.push(age); if (isUnder(near.at)) underNear.push(age);
+    let line = `EL seed ${SEED} age ${age}`;
+    for (let i = 0; i < LIFTS.length; i++) {
+      const PL = new THREE.Vector3(P.x, Math.max(P.y, LIFTS[i]!), P.z);
+      const at = onCircle(as.S, as.E, as.B, PL, null).at;
+      const st = wasL[i] ? mm(at, wasL[i]!) : 0;
+      const m = mostL[i]!;
+      if (st > m.most) { m.most = st; m.age = age; } if (st > 60) m.over++; if (isUnder(at)) m.under.push(age);
+      line += ` | P lifted to ${f1(LIFTS[i]! * 1000)}: elbow ${p3(at)} step ${f1(st)}, ${f1(Math.hypot(at.x, at.z) * 1000)} from the middle`;
+      wasL[i] = at;
+    }
+    console.log(line);
     wasE = as.E; wasN = near.at; wasF = fl.at;
   }
   console.log(`EB seed ${SEED} SUM, whole steps ages 4 to 88: as built the largest ${f1(most.as)} mm (age ${most.asAge}), over 60 mm on ${most.over.as}; (d) nearest P, reckoned: the largest ${f1(most.near)} mm (age ${most.nearAge}), over 60 mm on ${most.over.near}; (d) with the floor, reckoned: the largest ${f1(most.floor)} mm (age ${most.floorAge}), over 60 mm on ${most.over.floor}; at FIRST ${seenAction}`);
+  console.log(`EL seed ${SEED} SUM: under the felt inside the edge on whole steps: as built [${underAs.join(", ")}]; (d) nearest P [${underNear.join(", ")}]` + LIFTS.map((l, i) => `; P lifted to ${f1(l * 1000)}: the largest step ${f1(mostL[i]!.most)} mm (age ${mostL[i]!.age}), over 60 mm on ${mostL[i]!.over}, under the felt inside the edge on [${mostL[i]!.under.join(", ")}]`).join(""));
   expect(seenAction.length).toBeGreaterThan(0);
 }, 600_000);
