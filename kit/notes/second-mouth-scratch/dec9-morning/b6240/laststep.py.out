@@ -1,0 +1,36 @@
+THE STEP, as the lines at bcbbbe7c read: c times exposure / 0.6; the ACES fit (input matrix, the curve, output matrix,
+  cut to 0..1); times gain (1.13, 0.93, 0.93); plus lift (0.0, 0.0, 0.0); saturation 1.0; cut to 0..1; to sRGB.
+THE CHECK, seen first: the sum gives flat white as 239, 219, 219; the test's own print reads 239, 219, 219; within 3 on each channel: CHECK HOLDS.
+PART 1, the seven flat colours of the parts' picture through the step, and the code the test's cut at 127 gives each:
+  skin, white: reads back 239, 219, 219; code 7 (skin); the test means code 7 (skin): as meant
+  tongue, red: reads back 255, 15, 19; code 4 (tongue); the test means code 4 (tongue): as meant
+  gums, green: reads back 156, 221, 86; code 6 (upper teeth); the test means code 2 (gums): NOT as meant
+  hollow, blue: reads back 0, 0, 220; code 1 (hollow); the test means code 1 (hollow): as meant
+  part 1 of the head and the upper teeth's node, yellow: reads back 242, 219, 102; code 6 (upper teeth); the test means code 6 (upper teeth): as meant
+  the lower teeth's node and the head's other parts, cyan: reads back 162, 220, 219; code 7 (skin); the test means code 3 (lower teeth): NOT as meant
+  any other draw, magenta: reads back 255, 39, 221; code 5 (another draw of his head); the test means code 5 (another draw of his head): as meant
+  flat colours whose code is not the one the test means: 2 of 7
+  cyan against the page: the sum 162, 220, 219; c105 printed 162, 220, 219 over the lower teeth's node; apart by 0, 0, 0
+PART 2, a grey of the file through the step (Lum before, Lum after, the lift):
+  100: 101.0 (109, 99, 99), lift +1.0
+  110: 115.1 (124, 113, 113), lift +5.1
+  120: 128.6 (138, 126, 126), lift +8.6
+  130: 141.3 (151, 139, 139), lift +11.3
+  140: 152.9 (164, 150, 150), lift +12.9
+  150: 163.5 (175, 160, 160), lift +13.5
+  160: 173.1 (185, 170, 170), lift +13.1
+  170: 181.6 (194, 178, 178), lift +11.6
+  180: 189.2 (202, 186, 186), lift +9.2
+  190: 195.9 (210, 192, 192), lift +5.9
+  200: 201.7 (216, 198, 198), lift +1.7
+  210: 206.9 (221, 203, 203), lift -3.1
+  220: 211.4 (226, 207, 207), lift -8.6
+  230: 215.4 (230, 211, 211), lift -14.6
+  240: 218.9 (234, 215, 215), lift -21.1
+  250: 222.0 (237, 218, 218), lift -28.0
+PART 3, c105's own px walked back through the step (the colour of the file that the step would turn into the drawn paint):
+  the lip's skin (top as drawn the head's skin, the parts' picture flat white): 10 px; the drawn paint's Lum mean 141.6 (139.2 to 154.8); walked back, the file's Lum mean 129.9 (127.8 to 141.4); the step's lift mean +11.7 (+11.4 to +13.4); the walk's worst miss 0.01 of 255
+  the lower teeth's node (the parts' picture's R at 163 or under): 34 px; the drawn paint's Lum mean 220.2 (220.0 to 220.2); walked back, the file's Lum mean 244.1 (243.3 to 244.1); the step's lift mean -23.8 (-23.9 to -23.3); the walk's worst miss 0.01 of 255
+  set against: rows155 printed the file's paint 11.9 to 13.3 UNDER the drawn paint on the lip (rows y 158 to 162 of the box);
+  rows155b printed the file's paint over the lower teeth's node as 244.9 (y 150 to 154) and 241.5 (y 155) where the draw gave 217.0.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.

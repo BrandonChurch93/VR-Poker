@@ -1,0 +1,64 @@
+Written 7:30:35 AM MT Dec 11 (clock read).
+laststep, THE PAGE. A read at rest of the game's lines at bcbbbe7c and a sum on paper. No draw, no make, no step, no change.
+Not opened by a ruling: the default I named as NEXT in Mail 450 (rule 7). No file of another builder and no test is opened for writing.
+Labels: MEASURED = I ran it (command given). STATED = someone said it. UNKNOWN = no print says.
+Commands: bash /tmp/l99/laststep.sh /home/user/workspace/vr-poker bcbbbe7c; bash /tmp/l99/laststep2.sh (the same two words);
+  git show bcbbbe7c:src/core/sampler.ts, lines 73 to 107; python3 /tmp/l99/laststep.py /tmp/l99/c105read.out.
+
+RED AND MISSES FIRST
+- Film rows 1, 5, 7, 8, 9, 12 left, 13 and 15 stay RED. Nothing is placeable. This read moves no row.
+- A FLAW OF MY OWN TEST, by the sum (not by a draw): 2 of the 7 flat colours of the parts' picture read back with a code
+  the test does not mean. Cyan (the lower teeth's node and the head's other parts) reads back 162, 220, 219: code 7, skin.
+  Green (gums) reads back 156, 221, 86: code 6, upper teeth. The first is MEASURED on the page too (c105: 162, 220, 219
+  at the lower teeth's node, apart from the sum by 0, 0, 0). The second is the sum alone; as drawn UNKNOWN.
+- MISSED, S2: I forecast a saturation under 1. It is 1 (config/look.json line 192 at bcbbbe7c).
+- HELD: S1, S3, S4 and the check.
+- What the flaw touches, by partsread's read of the lines: one row with a bar, row 15 (the hold's corner boxes). There gums
+  read as upper teeth still count as the mouth's piece; a dark lower-teeth px read as skin does not. Row 15's count can stand
+  too low, never too high; it is RED as it is. The side prints "by parts" (no bar) may name gums as upper teeth and lower
+  teeth as skin. Every such print of mine since the parts' picture was made carries this weakness.
+- What I called "the paint alone" in every mail is the paint AFTER this step. On the lip the file's paint is 11 to 13 lower;
+  on the lower teeth it is about 24 higher.
+
+THE STEP (MEASURED as a read of lines, at bcbbbe7c; none of the files is mine)
+- src/capture/api.ts line 167: "the flat-screen canvas only receives the final graded fullscreen quad"; line 799: "every still
+  ends in the grade's quad drawn to the canvas".
+- src/core/sampler.ts lines 83 to 106: the colour times exposure over 0.6; three.js's ACES fit; times gain; plus lift;
+  saturation about the luma; cut to 0..1; to sRGB.
+- config/look.json lines 3, 4, 181 to 193: exposure 1.0; toneCurve aces; gain 1.13, 0.93, 0.93; lift 0, 0, 0; saturation 1.
+- the material's "toneMapped: false" in my test does not reach this quad: it runs over the whole picture afterwards.
+
+THE SUM (MEASURED as a sum, python3 /tmp/l99/laststep.py; a model of the card, set against four prints of the page)
+- CHECK HOLDS: flat white through the step gives 239, 219, 219; the test's own print reads 239, 219, 219 (406 px).
+- cyan gives 162, 220, 219; c105 printed 162, 220, 219.
+- red 255, 15, 19 (code 4, as meant); blue 0, 0, 220 (code 1, as meant); yellow 242, 219, 102 (code 6, as meant);
+  magenta 255, 39, 221 (code 5, as meant); green 156, 221, 86 (code 6, NOT as meant); cyan code 7, NOT as meant.
+- the lip's skin: c105's 10 px walked back through the step give the file's paint at Lum 129.9 where the draw reads 141.6;
+  the step lifts them by 11.7 (11.4 to 13.4). rows155 printed the file 11.9 to 13.3 under the draw on the lip.
+- the lower teeth's node: 34 px walked back give the file's paint at Lum 244.1 where the draw reads 220.2.
+  rows155b printed the file's paint there as 244.9 and 241.5.
+- Lum here by the weights 0.2126, 0.7152, 0.0722 (c105read.out used its own, so its 218.9 is this 220.2).
+- a grey of the file: the step lifts Lum 130 to 170 by 11 to 13.5, leaves 100 and 200 within 2, and lowers 240 by 21.
+
+WHAT IT ANSWERS, and how far
+- Why the parts' picture calls the lower teeth skin: the still's last step lifts cyan's R to 162, over the test's cut of 127.
+  The sum and the page agree to the unit. I write this as the cause by the sum and one print, not as a thing seen on the card.
+- Why the file's paint stands 12 to 13 under the drawn paint: the same step; the sum gives 11.4 to 13.4 at the lip's own px.
+- rows155's check 5 and rows155b's check B stay FAILED as written. I move no bar. They compared the file's paint with the
+  paint after the step.
+- THE ONE LINE OF B6240 (3), put again: the 12 to 13 is made after the material, over the whole picture. STATED from my own
+  earlier read of lights.ts for gradeopen (not read again now): the mask reads the paint inside the material. So by the lines
+  the 12 to 13 does not reach the mask's shares; the 0.977 to 1.000 by the file stand as the read gave them. As drawn: UNKNOWN.
+- Rows 7 and 8: "the paint rises down the lip (148.8 to 160.5)" is after the step. Between Lum 130 and 170 the lift is near
+  level, so the rise stands in the file's numbers too; "as lit over the paint 1.102" is a ratio of two numbers after the
+  step and is weaker than I wrote it.
+
+STILL UNKNOWN: how green reads back as drawn; how many px of any kept print are gums named upper teeth or lower teeth named
+  skin; the mask's shares as drawn.
+NOT DONE AND NOT ASKED: a change of my test so the codes read as meant. B6025 and B6155 stand. No test is changed.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+  0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED;
+  trials w13, w11, wl14 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands marked as not holding;
+  bcbbbe7c not placeable; neither end MET.
