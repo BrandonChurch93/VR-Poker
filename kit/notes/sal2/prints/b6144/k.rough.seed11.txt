@@ -1,0 +1,19 @@
+K rough seed 11: keys_lost 39781; "take the keys" 39824 to 39852 as the world names it; the move's first tick 39833, touch 39852 (age 28), let go 39880 (age 56), alone false; ticks read 85 (ages 0 to 84)
+K rough seed 11: the keys' place (0.0, 744.0, -70.0); the kind's solid: disc, 90.0 by 8.0 by 90.0 mm; felt 740.0; his right hand's drawn points 437 (sal_body 437), of them the fingers' 261
+K rough seed 11: (k1) AT THE TOUCH (age 28, "idle", keys rides at 0.0,744.0,-70.0): the least distance fingers' skin to the keys' solid 46.3 mm (ring_1_R); any skin of the hand 32.3 mm (hand_R); against 5.0 mm: OVER
+K rough seed 11: (k1) RIDING, 29 ticks (ages 28 to 56): the least distance at the most 235.3 mm (age 39, thumb_1_R), at the least 43.0 mm (age 56); ticks over 5.0 mm: 29 (ages 28 to 56)
+K rough seed 11: (k2) INSIDE THE KEYS' SOLID, touch to let go: point-ticks 0 on 0 ticks; the deepest 0.0 mm (age 28, none)
+K rough seed 11: (k2) UNDER THE FELT, every tick read: point-ticks 0 on 0 ticks; the lowest drawn point 6.7 mm over the felt (age 60, little_3_R)
+K rough seed 11: (k3) AT THE TOUCH, from above: the keys' place is INSIDE the outline of his hand's drawn points, 33.1 mm from its edge; the lowest drawn point then 13.1 mm over the felt (little_3_R)
+K rough seed 11: age 20 "take the keys" keys stands at 0.0,744.0,-70.0 | fingers to the solid 11.7 (ring_3_R) | hand to the solid 11.7 | inside 0 | lowest 12.8 (little_3_R) | from above in 61.2
+K rough seed 11: age 24 "take the keys" keys stands at 0.0,744.0,-70.0 | fingers to the solid 40.1 (ring_1_R) | hand to the solid 33.9 | inside 0 | lowest 11.2 (little_3_R) | from above in 58.4
+K rough seed 11: age 28 "idle" keys rides at 0.0,744.0,-70.0 | fingers to the solid 46.3 (ring_1_R) | hand to the solid 32.3 | inside 0 | lowest 13.1 (little_3_R) | from above in 33.1
+K rough seed 11: age 32 "idle" keys goes at -36.3,744.0,-240.4 | fingers to the solid 130.7 (thumb_1_R) | hand to the solid 95.3 | inside 0 | lowest 12.2 (little_3_R) | from above out 109.0
+K rough seed 11: age 36 "idle" keys goes at -62.2,744.0,-362.1 | fingers to the solid 183.4 (thumb_1_R) | hand to the solid 150.8 | inside 0 | lowest 10.6 (little_3_R) | from above out 173.8
+K rough seed 11: age 40 "idle" keys goes at -77.8,744.0,-435.2 | fingers to the solid 183.0 (thumb_1_R) | hand to the solid 149.4 | inside 0 | lowest 9.3 (little_3_R) | from above out 171.2
+K rough seed 11: age 44 "idle" keys landed at -83.0,744.0,-459.5 | fingers to the solid 119.0 (thumb_1_R) | hand to the solid 88.5 | inside 0 | lowest 7.6 (little_3_R) | from above out 98.8
+K rough seed 11: age 48 "idle" keys as the world has it at -83.0,744.0,-459.5 | fingers to the solid 81.1 (thumb_1_R) | hand to the solid 36.5 | inside 0 | lowest 8.0 (little_3_R) | from above out 29.2
+K rough seed 11: age 52 "idle" keys as the world has it at -83.0,744.0,-459.5 | fingers to the solid 57.6 (ring_1_R) | hand to the solid 23.9 | inside 0 | lowest 9.1 (little_3_R) | from above in 11.4
+K rough seed 11: age 56 "idle" keys as the world has it at -83.0,744.0,-459.5 | fingers to the solid 43.0 (ring_1_R) | hand to the solid 20.3 | inside 0 | lowest 9.2 (little_3_R) | from above in 27.4
+K rough seed 11: age 60 "idle" keys as the world has it at -83.0,744.0,-459.5 | fingers to the solid 34.6 (ring_1_R) | hand to the solid 22.1 | inside 0 | lowest 6.7 (little_3_R) | from above in 41.5
+K rough seed 11: age 64 "idle" keys as the world has it at -83.0,744.0,-459.5 | fingers to the solid 55.1 (ring_1_R) | hand to the solid 48.5 | inside 0 | lowest 29.2 (little_3_R) | from above in 60.0

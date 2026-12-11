@@ -1,0 +1,19 @@
+K film seed 3: keys_lost 101161; "take the keys" 101164 to 101236 as the world names it; the move's first tick 101191, touch 101192 (age 28), let go 101220 (age 56), alone false; ticks read 85 (ages 0 to 84)
+K film seed 3: the keys' place (0.0, 744.0, -70.0); the kind's solid: disc, 90.0 by 8.0 by 90.0 mm; felt 740.0; his right hand's drawn points 1088 (sal_body 935, sal_ring 153), of them the fingers' 698
+K film seed 3: (k1) AT THE TOUCH (age 28, "take the keys", keys rides at 0.0,744.0,-70.0): the least distance fingers' skin to the keys' solid 28.9 mm (ring_1_R); any skin of the hand 22.1 mm (hand_R); against 5.0 mm: OVER
+K film seed 3: (k1) RIDING, 29 ticks (ages 28 to 56): the least distance at the most 41.0 mm (age 56, ring_1_R), at the least 9.9 mm (age 44); ticks over 5.0 mm: 29 (ages 28 to 56)
+K film seed 3: (k2) INSIDE THE KEYS' SOLID, touch to let go: point-ticks 48 on 8 ticks (ages 40 to 47); the deepest 4.0 mm (age 44, hand_R)
+K film seed 3: (k2) UNDER THE FELT, every tick read: point-ticks 0 on 0 ticks; the lowest drawn point 5.2 mm over the felt (age 44, little_3_R)
+K film seed 3: (k3) AT THE TOUCH, from above: the keys' place is INSIDE the outline of his hand's drawn points, 66.6 mm from its edge; the lowest drawn point then 7.6 mm over the felt (little_3_R)
+K film seed 3: age 20 "take the keys" keys as the world has it at 0.0,744.0,-70.0 | fingers to the solid 25.0 (ring_3_R) | hand to the solid 25.0 | inside 0 | lowest 28.1 (little_3_R) | from above in 50.0
+K film seed 3: age 24 "take the keys" keys as the world has it at 0.0,744.0,-70.0 | fingers to the solid 28.3 (ring_1_R) | hand to the solid 22.4 | inside 0 | lowest 6.6 (little_3_R) | from above in 71.5
+K film seed 3: age 28 "take the keys" keys rides at 0.0,744.0,-70.0 | fingers to the solid 28.9 (ring_1_R) | hand to the solid 22.1 | inside 0 | lowest 7.6 (little_3_R) | from above in 66.6
+K film seed 3: age 32 "take the keys" keys rides at -4.6,749.2,-91.6 | fingers to the solid 30.9 (ring_1_R) | hand to the solid 15.5 | inside 0 | lowest 8.0 (little_3_R) | from above in 39.9
+K film seed 3: age 36 "take the keys" keys rides at -16.5,761.5,-147.2 | fingers to the solid 18.8 (ring_1_R) | hand to the solid 3.3 | inside 0 | lowest 6.5 (little_3_R) | from above in 41.0
+K film seed 3: age 40 "take the keys" keys rides at -32.7,772.3,-223.3 | fingers to the solid 10.3 (ring_1_R) | hand to the solid 0.0 | inside 6 | lowest 5.5 (little_3_R) | from above in 43.0
+K film seed 3: age 44 "take the keys" keys rides at -50.3,772.3,-306.2 | fingers to the solid 9.9 (ring_1_R) | hand to the solid 0.0 | inside 6 | lowest 5.2 (little_3_R) | from above in 43.4
+K film seed 3: age 48 "take the keys" keys rides at -66.5,761.5,-382.3 | fingers to the solid 20.0 (ring_1_R) | hand to the solid 2.5 | inside 0 | lowest 6.4 (little_3_R) | from above in 38.9
+K film seed 3: age 52 "take the keys" keys rides at -78.4,749.2,-437.9 | fingers to the solid 34.5 (ring_1_R) | hand to the solid 13.3 | inside 0 | lowest 8.0 (little_3_R) | from above in 31.4
+K film seed 3: age 56 "take the keys" keys rides at -83.0,744.0,-459.5 | fingers to the solid 41.0 (ring_1_R) | hand to the solid 17.6 | inside 0 | lowest 8.8 (little_3_R) | from above in 27.9
+K film seed 3: age 60 "take the keys" keys landed at -83.0,744.0,-459.5 | fingers to the solid 34.4 (ring_1_R) | hand to the solid 20.2 | inside 0 | lowest 6.6 (little_3_R) | from above in 41.7
+K film seed 3: age 64 "take the keys" keys landed at -83.0,744.0,-459.5 | fingers to the solid 54.0 (ring_1_R) | hand to the solid 47.4 | inside 0 | lowest 28.1 (little_3_R) | from above in 60.3
