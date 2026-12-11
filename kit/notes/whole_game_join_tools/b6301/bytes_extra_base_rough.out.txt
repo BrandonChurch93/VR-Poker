@@ -1,0 +1,1 @@
+rough capPx 70 hz 60 ticks 7200 (120 s of the night) seed 1987 captions with a place 5040, without 0; cards made 276; speakers Donnie,Sal,Vince; dims 1.000,0.800; sizes 1551x401; first card of a speaker mean 212.8 ms (3), later cards mean 212.8 ms (273); kept null peak 0; list sha ee4fda63217adc0b; wall 63.1 s

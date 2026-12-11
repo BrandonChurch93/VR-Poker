@@ -543,3 +543,30 @@ NEXT, running (b6301/seq14.sh.txt): B3 the plate's turn on R built plain, film 6
 THIRD READER, his mail of 11:31:02 AM (STATED by him): turns 17, 18 on the tip: headset 8 of 8 green both; B4478, B4561 green; rough reload green,
   prints 4.76 and 4.72 s; film reload red by name, 61.81 and 62.97 s. Rough reload row 24 readings = 20 green, 4 red (turns 1, 6, 9, 10). No red off
   the list. Nothing asked.
+
+==== B6359 (3): RESULTS, THE EXTRA, B3 AND THE UNIT ROWS OF B4, written 11:42:26 AM MT Dec 11 (clock read in its own step; disk 1,553 MB with a second dist standing, floor 1,500) ====
+THE EXTRA BEYOND B2 (b6301/bytes_extra.mts.txt), MEASURED: the 46 captions of the night's first 120 s, each made six ways in a row (as the night has
+  it; with the lamp-out dim 0.80 rough, 0.84 film; as the night has it again; with no built face; the lamp-out dim twice more): 276 cards a tier,
+  the tip's src (git archive of 0743e0b4 at /tmp/w3base) against T's: rough 276 of 276 equal, film 276 of 276 equal. So the kept disc made again on a
+  changed dim, and the old way for a caption with no face, give the tip's bytes too. Still not covered: a card of another height.
+B3  THE PLATE'S TURN ON FILM, TWICE, on R = ae7bd3c8dbd0bc06aa2a604fa8ed398c2d5284ed built plain (stamp: that commit, changes ""), reader a5.mjs film 60,
+    hooks and profiler inside, one process, nothing beside it. MEASURED (b6301/out_Q1.txt, out_Q2.txt; wider lists out_Q1_wide.txt, out_Q2_wide.txt):
+                                              R, Q1 | Q2          base 5a50d7fc, P1 | P2
+      the plate's turn (page's thread)        107.7 | 85.2 ms     109.8 | 82.8 ms        (turn 50 | 47; base turn 50 | 50)
+      callbacks begin -> card asked            12.4 | 10.2          12.9 |  9.9
+      card asked -> card set                   64.3 | 49.6          69.9 | 48.9
+      card set -> callbacks' end               31.0 | 25.4          27.0 | 24.0
+      captionCard, with all it calls           56.4 | 46.2          62.4 | 44.8
+      the round face: makeRound + layRound     26.0+8.9 = 34.9 | 23.1+8.5 = 31.6       drawRound 45.6 | 29.3
+      the baked backing's copy                  8.5 |  8.4           6.9 |  8.3  (P by the hook, Q by the profile's TA.set: not one instrument)
+      the render after the branch              27.9 | 23.3          24.3 | 22.2
+    The plate's turn against the base: -2.1 ms and +2.4 ms; the base's own two reads lie 27.0 ms apart. So no change is read on the plate's turn.
+    FORECAST H3: the plate's turn 85 to 125 ms both: HELD (107.7, 85.2). The round face 30 to 55 ms: HELD (34.9, 31.6). Its clause "no less than
+    the base": MISSED on Q1 (34.9 against 45.6), HELD on Q2 (31.6 against 29.3). Names tied to the source by reading the bundle (Qoe = makeRound,
+    vd = layRound, lye = captionCard): STATED.
+B4, THE UNIT PROJECT, on T built as the tip's dist was built (stamp: e62c5780..., changes "", lobbyStill false): 19 files, 128 rows, 128 green, 0 red,
+    0 skipped (npx vitest run --project unit <the 19>; 11:41:23 to 11:42:03 AM). MEASURED.
+    A MISS OF MINE IN THE WORDS: I named b6091_gather.rows.0743e0b4.json as my row-by-row reading of the tip. I had not opened it: it holds the 545
+    skipped rows alone. So for these 128 I hold no row-by-row tip reading in that file; with 0 red on T no row can be "green on the tip, red on T".
+    The 5 browser files are running; where one comes red I set it beside my own tip readings of that row, and where I hold none I write UNKNOWN
+    (B6280 (4)) and mail.

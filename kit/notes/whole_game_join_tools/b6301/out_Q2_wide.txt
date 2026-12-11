@@ -1,0 +1,258 @@
+B6340 (i) THE 2D CANVAS WORK after the press, by turn (name ms, name# calls); turns with none are left out:
+      turn 1: getContext(2d) 0.4, getContext(2d)# 2, fillRect 1.7, fillRect# 170, stroke 0.2, stroke# 28, fill 0.4, fill# 40, strokeText 1.3, strokeText# 13, fillText 0.0, fillText# 18, measureText 0.6, measureText# 19
+   2D canvas work on turn 47 (the turn the card is made on): none; fonts' status/loads open at its start: loaded/0
+   2D canvas work on turn 47 (the turn the plate is first drawn on): none; fonts' status/loads open at its start: loaded/0
+   a font's load: 2 calls in all, 0 after the press; before the press: FontFace.load("Shop Typewriter") 11098.6 ms; FontFace.load("Shop Pen") 11096.5 ms; open at the read's end: 0
+B6340 (ii) THE KEPT-CARD MAP, keys that begin "caption|": 1 asked and not held (the card is then made), 1 set; asked and held on 5 turns (first on turn 47)
+   CARD ASKED on turn 47: key "caption|Donnie|f|100|There he is!|222"; the turn's callbacks begin -> the ask 10.2 ms; the ask -> the card set (captionCard + textureOf) 49.6 ms (2327x604, texture true); the set -> the callbacks' end 25.4 ms; callbacks begin -> end 85.2 ms; page-thread ms of the turn 85.2
+      0.4 ms after the ask: new Uint8ClampedArray from a length, 5622032 B, took 0.2 ms
+      0.6 ms after the ask: set() into Uint8ClampedArray, 5622032 B, source length 5622032, took 8.2 ms
+B6340 (iii) THE PROFILE: 331197 samples, 89.8 s; clocks: the page's time origin by NavigationStart and by a bracketed performance.now() differ by 0.7 ms (NavigationStart used)
+   the caption branch's own function (the arrow given to u.captions.forEach, src/ui/words3d.ts lines 433-460): the bundle's function that starts nearest before the key's text, 187 chars before it: ...aptionsOn&&s.captions.forEach((e,t)=>{let i=p[t];if(!i||!e.place)return;let a=T....
+   TURN 47 (the turn the card is made on): callbacks begin -> end 85.2 ms; sampled inside 84.7 ms; of that (garbage collector) 4.3, (program) 0.3
+      THE CAPTION BRANCH on this turn (samples whose stack holds that arrow): first sample 10.2 ms after the callbacks begin, last ends 64.8 ms; first to last 54.7 ms; sampled inside it 47.7 ms
+      by function, time in the function itself (ms | name file:line:col | the bundle's text there):
+         8.4 | TA.set (no file):100:22 | 
+         8.0 | Qoe index-BeOE2mAH.js:4218:502889 | gd(v*S),gd(y*S)],p*b)}},Qoe=(e,t,n,r,i,a,o)=>{let s=Math.max(0,Math.floor(n-i-1)),c=Math.min(e-1,M
+         7.6 | g index-BeOE2mAH.js:4218:502146 | th+a)*4,h=(c*e.width+s)*4,g=e=>{let t=d[f+e]+(d[p+e]-d[f+e])*l;return t+(d[m+e]+(d[h+e]-d[m+e])*l-
+         6.6 | vd index-BeOE2mAH.js:4218:503608 | 1:c,y1:u,rgb:f,cover:p}},vd=(e,t)=>{let n=-1;for(let r=t.y0;r<=t.y1;r++)for(let i=t.x0;i<=t.x1;i++
+         5.6 | _d index-BeOE2mAH.js:4218:501854 | 55*(P?1:a.opacity*O))}}},_d=(e,t,n)=>{let r=Math.min(e.width-1,Math.max(0,t*(e.width-1))),i=Math.m
+         4.3 | (garbage collector) (no file):-1:-1 | 
+         3.9 | getUniform (no file):-1:-1 | 
+         3.9 | texSubImage2D (no file):-1:-1 | 
+         3.0 | pd index-BeOE2mAH.js:4218:499600 | n),16777619);return t|0},pd=(e,t,n,r)=>{if(r<=0)return;let i=e.data,a=i[t+3]/255,o=r+a*(1-r);o<=0|
+         2.8 | fd index-BeOE2mAH.js:4218:499069 | th.round(e*ad.linePitch),fd=(e,t,n,r,i,a,o=1)=>{let s=n,c=0,l=Yoe(t);for(let n of t){let t=Math.fl
+         2.4 | getProgramParameter (no file):-1:-1 | 
+         2.1 | gd index-BeOE2mAH.js:4218:500153 | ,c*o),fd(e,t,n,r,i,a,o)},gd=e=>{let t=Math.round(e);return t<1?1:t>254?254:t},Xoe=(e,t,n,r=!1,i)=>
+         1.6 | lt index-BeOE2mAH.js:4118:30909 | rn n}return null}function lt(e,t,n,r,i){t.isScene!==!0&&(t=fe),xe.resetTextureUnits();let a=t.fog,
+         1.5 | multiplyMatrices index-BeOE2mAH.js:2:69052 | ces(e,this)}multiplyMatrices(e,t){let n=e.elements,r=t.elements,i=this.elements,a=n[0],o=n[4],s=n[
+         1.4 | lye index-BeOE2mAH.js:6999:20800 | (o,l))/100}},vO=new Map,lye=(e,t)=>{let n=t??e.config??V,{capPx:r}=e,i=e.rows.slice(0,n.captions.m
+         1.0 | s index-BeOE2mAH.js:7002:33534 | oid 0&&delete t.curlFrom},s=(r,i,s,c,l)=>{let u=r.hands[i],d=Vj(r)[i],f=u.tracked,p=!!s?.wrist&&dM
+         1.0 | a index-BeOE2mAH.js:4246:7033 | fterShadow,i=null,a=function(e,r,a,o,s,c,l){n.call(this,e,r,a,o,s,c,l);let u=be.get(o);u!==void 0&
+         0.6 | k_ index-BeOE2mAH.js:6858:5767 | )),O_=(e,t,n)=>e+(t-e)*n,k_=e=>{let t=D_(e,0,1);return t*t*(3-2*t)},A_=new Map,j_=(e,t)=>{let n=`$
+         0.5 | oD index-BeOE2mAH.js:6998:60490 | ],aD[`pinky-finger-tip`],oD=(e,t)=>{let n=dE(e);if(lE(n)<1e-9)return[0,0,0,1];let r=oE(n,-1),i=cE(
+         0.5 | setFromRotationMatrix index-BeOE2mAH.js:2:75439 | ),this}setFromRotationMatrix(e,t=this._order,n=!0){let r=e.elements,i=r[0],a=r[4],o=r[8],s=r[1],c=
+         0.5 | l index-BeOE2mAH.js:7005:21852 | dsUpdate=!0;let c=new Map,l=(e,t)=>{let n=c.get(e);if(!n){let r=t();if(n={texture:i?null:Iz(r),car
+         0.5 | Lc index-BeOE2mAH.js:4067:2423 | |\.)?/g,Lc=class{constructor(e,t){this.seq=[],this.map={};let n=e.getProgramParameter(t,e.ACTIVE_U
+         0.5 | updateMatrix index-BeOE2mAH.js:2:82887 | seAncestors(e))}updateMatrix(){this.matrix.compose(this.position,this.quaternion,this.scale);let e
+         0.5 | draw index-BeOE2mAH.js:7005:25592 | ae=new q(0,0,1);return{draw:(a,o)=>{let s=a.ui,c=a.hands.head.p;A&&A.draw(a,o),C&&C.begin();let u=
+         0.5 | onDrawn index-BeOE2mAH.js:7381:24404 | .page.failedStart)},onDrawn:(e,n)=>{if(Z$=e,NTe(n),!e)return;Pje||(Pje=!0,MTe(),q$===`live`&&(eE.b
+         0.4 | Map.get (no file):95:33 | 
+         0.4 | a index-BeOE2mAH.js:7170:40794 | ||!t)return null;let i=[],a=e=>{if(e.visible){if(Zxe.test(e.name)){let a=[[-.5,-.5],[.5,-.5],[.5,.
+         0.4 | Joe index-BeOE2mAH.js:4218:497544 | se,qoe=ad.strokeUnits/2,Joe=(e,t,n)=>{let r=`${e}|${t}|${n}`,i=id.get(r);if(i)return i;let a=nd(e)
+         0.3 | a index-BeOE2mAH.js:366:74431 | rmsNeedUpdate=!1)}function a(e,r){e.opacity.value=r.opacity,r.color&&e.diffuse.value.copy(r.color)
+         0.3 | bindTexture (no file):-1:-1 | 
+         0.3 | (anonymous) index-BeOE2mAH.js:7170:12246 | :[ve.x,ve.y,ve.z,ve.w]});XB((t,r)=>{if(ge)return;p.visible=(r?.diagnostic??`none`)!==`none`;for(le
+         0.3 | multiplyQuaternions index-BeOE2mAH.js:2:39019 | (e,this)}multiplyQuaternions(e,t){let n=e._x,r=e._y,i=e._z,a=e._w,o=t._x,s=t._y,c=t._z,l=t._w;retu
+         0.3 | qT index-BeOE2mAH.js:6998:40938 | und(a*t.clock.tickHz)})},qT=e=>hm(`bed.neon`,{lamp:{...e.room.lamp,level:+!!e.room.lamp.on}}),JT=(
+         0.3 | Tye index-BeOE2mAH.js:7002:19324 | one:c,up:Sj(i)}}function Tye(e,t,n,r,i,a=0,o,s){if(Ej.has(e))return{};let{root:c,bones:l,restQ:u}=
+         0.3 | gs (no file):38:13 | 
+         0.3 | AE index-BeOE2mAH.js:6998:55027 | ve,lD,uD,dD=t((()=>{kE(),AE=e=>e===`left`?1:-1,jE={knuckleX:[.034,.009,-.016,-.0385],knuckleZ:-.07
+         0.3 | Fre index-BeOE2mAH.js:306:2056 | ddr,t),oc(n,t)}}function Fre(e,t){let n=this.cache;if(t.x!==void 0)(n[0]!==t.x||n[1]!==t.y||n[2]!=
+         0.3 | p.<computed> (no file):76:25 | 
+         0.3 | oc index-BeOE2mAH.js:306:1601 | eturn!1;return!0}function oc(e,t){for(let n=0,r=t.length;n<r;n++)e[n]=t[n]}function sc(e,t){let n=
+         0.3 | sD index-BeOE2mAH.js:6998:61075 | /g,(d+p)/g,g/4,(l-s)/g]},sD=(e,t,n,r,i=0)=>{let a=$E(n,r),o=[],s=SE(t.q,[0,-1,0]),c=(e,n)=>{let r=
+         0.3 | getActiveUniform (no file):-1:-1 | 
+         0.3 | ry index-BeOE2mAH.js:6858:115346 | e.p[2]-ny[1])<=ty.takesM,ry=e=>e.kind===`peanut_bowl`&&e.where===`table`&&e.heldBy===null&&!ey(e)&
+         0.3 | ac index-BeOE2mAH.js:306:1488 | ay(a,i)}return a}function ac(e,t){if(e.length!==t.length)return!1;for(let n=0,r=e.length;n<r;n++)i
+         0.3 | c index-BeOE2mAH.js:7002:43368 | ,solids:_,settled:he},!1},c=(e,t,n)=>{let r=Vj(e).watch,i=e.hands.left,a=e.hands.head;if(!dM(a.p)|
+         0.3 | I6 index-BeOE2mAH.js:6858:193493 | +n.trunk+n.neck-.15),0]},I6=(e,t,n,r,i=V,a=!1)=>{if(a){let a=j6(e,t,n,r,i);return{puff:a.puff,smil
+         0.3 | b index-BeOE2mAH.js:366:25790 | .light=r}return a}function b(n,i,a,o,s){if(n.visible===!1)return;if(n.layers.test(i.layers)&&(n.is
+         0.3 | ie index-BeOE2mAH.js:366:29827 | able(t),u[t]=!0)}function ie(t){u[t]!==!1&&(e.disable(t),u[t]=!1)}function ae(t,n){return f[t]!==n
+         0.3 | (anonymous) index-BeOE2mAH.js:7005:26035 | tionsOn&&s.captions.forEach((e,t)=>{let i=p[t];if(!i||!e.place)return;let a=T.get(e.speaker)??null
+         0.3 | Tle index-BeOE2mAH.js:4244:50393 | ed=!1,t.soundLastAt={}},Tle=(e,t,n,r,i=`seen`)=>{let a=fle(n);e.game?.happenings?.some(e=>e.kind==
+         0.3 | dCe index-BeOE2mAH.js:7185:763806 | o.on,act:l}))}return a},dCe=e=>{let t=Array.isArray(e.things?.happened)?e.things.happened:[],n=[];
+         0.3 | o index-BeOE2mAH.js:260:5766 | let a=new WeakMap;function o(r){let o=i.render.frame,s=r.geometry,l=t.get(r,s);if(a.get(l)!==o&&(t
+         0.3 | lE index-BeOE2mAH.js:6998:52409 | [2],e[0]*t[1]-e[1]*t[0]],lE=e=>Math.hypot(e[0],e[1],e[2]),uE=(e,t)=>lE(aE(e,t)),dE=e=>{let t=lE(e)
+         0.3 | le index-BeOE2mAH.js:7002:71034 | [1],e[2]+(t[2]-e[2])*s]},le=e=>!e.flat&&e.where!==`hand`&&e.halfHeight>=.03,ue=.08,de=(n,r,o,s=!1,
+         0.3 | Qk index-BeOE2mAH.js:6999:61210 | sin(e-t),Math.cos(e-t))),Qk=(e,t,n=V)=>{let r=qk(t),i=Wk(e,n),a=[i[0]+r[0],i[1]+r[1],i[2]+r[2]],o=
+         0.3 | draw index-BeOE2mAH.js:7216:19722 | ;n===h?g=i:i.dispose()},draw(e,n){g&&g.draw(e,n,l5e(e,t),cw(e.shop?.card?.dollars,0))},dispose(){h
+         0.3 | n index-BeOE2mAH.js:366:11639 | ){return e.has(t)}function n(t){let n=e.get(t);return n===void 0&&(n={},e.set(t,n)),n}function r(t
+         0.3 | q0 index-BeOE2mAH.js:6858:76731 | {active:!1,ease:void 0}},q0=e=>{let{man:t,world:n,config:r}=e,i=oe(r),a=i.tickHz/i.faceStepHz,o=e.
+         0.3 | updateWorldMatrix index-BeOE2mAH.js:2:83539 | ixWorld(e)}updateWorldMatrix(e,t,n=!1){let r=this.parent;if(e===!0&&r!==null&&r.updateWorldMatrix(
+         0.3 | g index-BeOE2mAH.js:6858:11550 | ),h=Math.min(f.out,p.out),g=(e,t,n)=>{let r=((n?e>0:e<0)?h:m)*E_*l.eyeUse;return{yaw:D_(e,-r,r),pi
+         0.3 | onDraw (no file):57:19 | 
+      by function, time in it and in all it calls (ms | name file:line:col | the bundle's text there):
+         80.2 | (anonymous) index-BeOE2mAH.js:7217:7997 | e.lose(),i.setAnimationLoop((m,h)=>{if(Ce)return;if(we.lost()||j){we.lost()&&(c=null,l.reset(),u=n
+         80.2 | Xe index-BeOE2mAH.js:4118:22071 | )})};let Ye=null;function Xe(e){Ye&&Ye(e)}function Ze(){$e.stop()}function Qe(){$e.start()}let $e=
+         80.2 | i index-BeOE2mAH.js:6:50046 | =!1,n=null,r=null;function i(t,a){n(t,a),r=e.requestAnimationFrame(i)}return{start:function(){t!==
+         80.2 | (anonymous) (no file):4:46 | 
+         74.8 | ve index-BeOE2mAH.js:7217:6614 | fo.programs?.length??0}},ve=(n,r,u=!0,d)=>{d===void 0&&(O=0);let p=re(n);if(p){let i=y?Math.floor(
+         74.5 | ge index-BeOE2mAH.js:7217:5182 | fo.programs?.length??0}},ge=(e,n,r=!0,s)=>{let f=x;if(!f)throw Error(`The game's scene is not buil
+         54.6 | CN index-BeOE2mAH.js:7002:109475 | e))await r.build?.(t,n)},CN=(e,t,n)=>{for(let r of e)r.draw?.(t,n)},wN=e=>{let t=new Set;for(let n
+         54.6 | draw index-BeOE2mAH.js:7170:36558 | a,views:PO,standIns:Lle,draw(t,n){CN(e,t,n)},aim(e,n,r){if(a.aspect=r,e)a.fov=e.fovDegrees,a.near=
+         48.2 | draw index-BeOE2mAH.js:7005:25592 | ae=new q(0,0,1);return{draw:(a,o)=>{let s=a.ui,c=a.hands.head.p;A&&A.draw(a,o),C&&C.begin();let u=
+         48.2 | e8e index-BeOE2mAH.js:7005:556 | =n(e,t),await pz.ready},e8e=(e,t)=>{pz&&pz.draw(e,t)},t8e={name:`ui`,slot:`ui`,init:Zbe,step:fz,bu
+         47.7 | (anonymous) index-BeOE2mAH.js:7005:26035 [THE CAPTION ARROW] | tionsOn&&s.captions.forEach((e,t)=>{let i=p[t];if(!i||!e.place)return;let a=T.get(e.speaker)??null
+         47.4 | l index-BeOE2mAH.js:7005:21852 | dsUpdate=!0;let c=new Map,l=(e,t)=>{let n=c.get(e);if(!n){let r=t();if(n={texture:i?null:Iz(r),car
+         46.4 | (anonymous) index-BeOE2mAH.js:7005:26307 | 0)}`,{texture:h,card:_}=l(d,()=>lye({rows:o,face:a,speaker:e.speaker,capPx:r,minWidthCaps:s,portra
+         46.2 | lye index-BeOE2mAH.js:6999:20800 | (o,l))/100}},vO=new Map,lye=(e,t)=>{let n=t??e.config??V,{capPx:r}=e,i=e.rows.slice(0,n.captions.m
+         23.3 | render index-BeOE2mAH.js:4161:3113 | t(a),r.toneMapping=o}}render(e){let{renderer:t}=this,{camera:n,scene:r}=e,i=Math.max(1,Math.floor(
+         23.1 | Qoe index-BeOE2mAH.js:4218:502889 | gd(v*S),gd(y*S)],p*b)}},Qoe=(e,t,n,r,i,a,o)=>{let s=Math.max(0,Math.floor(n-i-1)),c=Math.min(e-1,M
+         19.0 | Kc.render index-BeOE2mAH.js:4118:22399 | nd`,Qe),this.render=function(e,t){if(t!==void 0&&t.isCamera!==!0){Lt(`WebGLRenderer.render: camera
+         16.4 | Kc.renderBufferDirect index-BeOE2mAH.js:4118:19536 | .renderBufferDirect=function(e,t,n,r,i,a){t===null&&(t=fe);let o=i.isMesh&&i.matrixWorld.determina
+         15.4 | it index-BeOE2mAH.js:4118:27597 | it(o,t,n,s,l,c)}}function it(e,t,n,r,i,a){e.onBeforeRender(E,t,n,r,i,a),e.modelViewMatrix.multiply
+         15.4 | rt index-BeOE2mAH.js:4118:27365 | ,E.toneMapping=u}function rt(e,t,n){let r=t.isScene===!0?t.overrideMaterial:null;for(let i=0,a=e.l
+         15.4 | tt index-BeOE2mAH.js:4118:25577 | +)et(i[e],t,n,r)}function tt(e,t,n,r){let{opaque:i,transmissive:a,transparent:o}=e;S.setupLightsVi
+         13.0 | _d index-BeOE2mAH.js:4218:501854 | 55*(P?1:a.opacity*O))}}},_d=(e,t,n)=>{let r=Math.min(e.width-1,Math.max(0,t*(e.width-1))),i=Math.m
+         12.0 | lt index-BeOE2mAH.js:4118:30909 | rn n}return null}function lt(e,t,n,r,i){t.isScene!==!0&&(t=fe),xe.resetTextureUnits();let a=t.fog,
+         8.7 | p.<computed> (no file):48:108 | 
+         8.5 | vd index-BeOE2mAH.js:4218:503608 | 1:c,y1:u,rgb:f,cover:p}},vd=(e,t)=>{let n=-1;for(let r=t.y0;r<=t.y1;r++)for(let i=t.x0;i<=t.x1;i++
+         8.4 | TA.set (no file):100:22 | 
+         8.4 | oO index-BeOE2mAH.js:6999:19630 | (),$oe(),sye(),nt(),og(),oO=(e,t,n,r=!1,i)=>{if(!r){let r=nue(t,e.width,e.height,n,i);if(r&&r.leng
+         7.6 | g index-BeOE2mAH.js:4218:502146 | th+a)*4,h=(c*e.width+s)*4,g=e=>{let t=d[f+e]+(d[p+e]-d[f+e])*l;return t+(d[m+e]+(d[h+e]-d[m+e])*l-
+         7.1 | p.<computed> (no file):76:25 | 
+         5.7 | upload index-BeOE2mAH.js:4067:2926 | etValue(e,n,r)}static upload(e,t,n,r){for(let i=0,a=t.length;i!==a;++i){let a=t[i],o=n[a.id];o.nee
+         5.0 | N index-BeOE2mAH.js:366:43396 | orSpace),t.join()}function N(t,i){let a=r.get(t);if(t.isVideoTexture&&U(t),t.isRenderTargetTexture
+         5.0 | Jre index-BeOE2mAH.js:306:4663 | ddr,t),oc(n,t)}}function Jre(e,t,n){let r=this.cache,i=n.allocateTextureUnit();r[0]!==i&&(e.unifor
+         4.7 | l index-BeOE2mAH.js:7002:110096 | s=e.source??Xye(t),c=null,l=()=>{let t=o.tick,n=s.at(t,o);for(let e of a)e.step(o,n,t,i);c=n,o.tic
+         4.7 | follow index-BeOE2mAH.js:7002:110373 | <t;e++)l();return o},follow:e=>{let t=r.owed(e);for(let e=0;e<t;e++)l();return t},build:e=>SN(a,e,
+         4.5 | hd index-BeOE2mAH.js:4218:500032 | u+(m-f)*d+(f-p-m+h)*u*d},hd=(e,t,n,r,i,a,o=1,s=[14,10,8],c=.55)=>{let l=Math.max(1,Math.round(i*.0
+         4.5 | ve index-BeOE2mAH.js:366:33823 | WebGLState:`,e)}}function ve(){try{e.texSubImage2D(...arguments)}catch(e){Lt(`WebGLState:`,e)}}fun
+         4.5 | ee index-BeOE2mAH.js:366:46186 | th.floor(e/n)/t)}function ee(t,r,i,a){let o=t.updateRanges;if(o.length===0)n.texSubImage2D(e.TEXTU
+         4.5 | te index-BeOE2mAH.js:366:47144 | CK_SKIP_ROWS,u)}}function te(t,o,s){if(g)return o.isPendingDeferredUpload||(o.isPendingDeferredUpl
+         4.4 | draw index-BeOE2mAH.js:7185:30348 | rl)).buildMan)(e,n,i)},draw:(e,t)=>g?.draw(e,t)}};tv();var bH=e=>typeof e==`number`?e:e[0],xH=e=>{
+         4.3 | a.render.beforeSample index-BeOE2mAH.js:7217:6016 | eed,33,b)],beforeSample:g>1?({shutter:t})=>{y(),f.draw(h,{...v,shutter:t,wristsBefore:e.wristsBefo
+         4.3 | (garbage collector) (no file):-1:-1 | 
+         4.2 | fd index-BeOE2mAH.js:4218:499069 | th.round(e*ad.linePitch),fd=(e,t,n,r,i,a,o=1)=>{let s=n,c=0,l=Yoe(t);for(let n of t){let t=Math.fl
+         4.2 | onDraw (no file):57:19 | 
+         4.2 | (anonymous) (no file):67:25 | 
+         4.2 | Ore.render index-BeOE2mAH.js:260:3203 | lement},this.render=function(t,o){e.drawElements(r,o,i,t*a),n.update(o,r,1)},this.renderInstances=
+         3.9 | getUniform (no file):-1:-1 | 
+         3.9 | texSubImage2D (no file):-1:-1 | 
+         3.2 | Lc index-BeOE2mAH.js:4067:2423 | |\.)?/g,Lc=class{constructor(e,t){this.seq=[],this.map={};let n=e.getProgramParameter(t,e.ACTIVE_U
+         3.2 | w index-BeOE2mAH.js:359:294 | ,i.linkProgram(h);function w(t){if(e.debug.checkShaderErrors){let n=i.getProgramInfoLog(h)||``,r=i
+         3.2 | Hie.getUniforms index-BeOE2mAH.js:366:282 |  T;this.getUniforms=function(){return T===void 0&&w(this),T};let E;this.getAttributes=function(){r
+         3.0 | pd index-BeOE2mAH.js:4218:499600 | n),16777619);return t|0},pd=(e,t,n,r)=>{if(r<=0)return;let i=e.data,a=i[t+3]/255,o=r+a*(1-r);o<=0|
+         2.6 | b index-BeOE2mAH.js:366:25790 | .light=r}return a}function b(n,i,a,o,s){if(n.visible===!1)return;if(n.layers.test(i.layers)&&(n.is
+         2.6 | render index-BeOE2mAH.js:366:20965 | is.type;this.render=function(t,n,s){if(g.enabled===!1||g.autoUpdate===!1&&g.needsUpdate===!1||t.le
+         2.4 | getProgramParameter (no file):-1:-1 | 
+         2.1 | drawAt index-BeOE2mAH.js:7002:531869 | pped!==!1,reach:null,drawAt:(n,s,c={})=>{let d=n.men.Donnie,p=U9(n,`Donnie`),m=[],_=c.play?{name:c
+         2.1 | draw index-BeOE2mAH.js:7002:542889 | d-in head)`}`,OL.man=s,{draw(e,t){s.stepped=kL,s.drawAt(e,t.tick)},dispose(){f?.(),s.dispose(),OL.
+         2.1 | gd index-BeOE2mAH.js:4218:500153 | ,c*o),fd(e,t,n,r,i,a,o)},gd=e=>{let t=Math.round(e);return t<1?1:t>254?254:t},Xoe=(e,t,n,r=!1,i)=>
+         1.8 | at index-BeOE2mAH.js:7002:89461 | nOf:b,active:()=>_.active,at(e,t){if(d(e)){let n=Math.floor(e);for(;_.tick<n;)_.tick++,We(t)}retur
+         1.8 | at index-BeOE2mAH.js:7217:2919 | urn R&&z?z.name:`mouse`},at:(e,t)=>{let n=R&&z&&R.latest()?z.at(e,t):L?L.at(e,t):ju(e,V);return N.
+         1.8 | at index-BeOE2mAH.js:7216:22741 | es}:{}),{name:`scripted`,at:(e,t)=>m.at(e,t)}):null;h&&p.setSource(h);let g=e=>{h?m=e:p.setSource(
+         1.8 | at index-BeOE2mAH.js:7002:109266 | (e,t)=>({name:`scripted`,at:(n,r)=>r.hands.autoplay?e.at(n,r):t.at(n,r)})})),Yye=t((()=>{kE(),bM()
+         1.6 | N index-BeOE2mAH.js:7002:532355 | i.updateMatrixWorld(!0))},N=(r,c,l=null)=>{let u;f&&f.eyes.left&&f.eyes.right?yL.copy(f.eyes.left.
+         1.6 | q0 index-BeOE2mAH.js:6858:76731 | {active:!1,ease:void 0}},q0=e=>{let{man:t,world:n,config:r}=e,i=oe(r),a=i.tickHz/i.faceStepHz,o=e.
+         1.5 | step index-BeOE2mAH.js:7002:44380 | t,e.hands.right.wrist)},step(e,t,n,i){let a=Number.isFinite(n)&&n>=0&&n<=cM?n:r;a===n&&(r=n);let o
+         1.5 | multiplyMatrices index-BeOE2mAH.js:2:69052 | ces(e,this)}multiplyMatrices(e,t){let n=e.elements,r=t.elements,i=this.elements,a=n[0],o=n[4],s=n[
+         1.5 | updateWorldMatrix index-BeOE2mAH.js:2:83539 | ixWorld(e)}updateWorldMatrix(e,t,n=!1){let r=this.parent;if(e===!0&&r!==null&&r.updateWorldMatrix(
+         1.5 | xt index-BeOE2mAH.js:6858:362904 | eps])),{name:qb,step:0}),xt=(n,c,k={})=>{if(U)return P_e;let A=Number.isFinite(c)?Math.max(-1e6,Ma
+         1.5 | draw index-BeOE2mAH.js:6858:629577 | C.man=c;let h=!1;return{draw(e,t){h||(c.stepped=jC,c.drawAt(e,t.tick))},dispose(){h||(h=!0,p(),c.d
+         1.4 | P index-BeOE2mAH.js:7002:533855 | (TL),j(),u=O(x(),c,l)),u},P=(e,t,n,i=1)=>{let a=t.from,o=ZI(e,r,u),s=null;if(o){let t=a.as===`PLAY
+         1.3 | b index-BeOE2mAH.js:7002:532818 | ,n.seed,tb,t,T.stepped),y,b=n=>q0({man:`Donnie`,world:n,tick:r,config:t,performance:e.lines?.get(n
+   TURN 46 (the drawing turn before, for a side by side): callbacks begin -> end 24.3 ms; sampled inside 22.2 ms; of that (garbage collector) 1.3
+      THE CAPTION BRANCH on this turn (samples whose stack holds that arrow): first sample NONE, last ends ? ms; first to last ? ms; sampled inside it 0.0 ms
+      by function, time in the function itself (ms | name file:line:col | the bundle's text there):
+         2.9 | step index-BeOE2mAH.js:7170:25702 | ;g4e(e.things,t.clock)},step(e,t,n,r){let i=e.things,a=r.clock,o=Number.isFinite(n)?n:0;i.happened
+         2.2 | step index-BeOE2mAH.js:6998:50643 | oming=[],e.talk.said=0},step(r,i,o,s){let c=r.talk;if(c.started=[],!t)return;a();for(let e of n)t.
+         1.6 | fz index-BeOE2mAH.js:7004:6732 | ll),fz(_,i,e%10,t);r()}},fz=(e,t,n,r)=>{let i=r.config,a=e.ui,o=e.game.view;a.screen=e.game.starte
+         1.3 | (garbage collector) (no file):-1:-1 | 
+         1.2 | u index-BeOE2mAH.js:6999:48741 | ,Math.round((C-i.x0)/T))),u=e=>{let n=n=>{let r=i.y0+n*T,a=r-w,c=a>0?a*1.4:-a;if(E&&c>=E.cost)retu
+         1.2 | step index-BeOE2mAH.js:7002:44380 | t,e.hands.right.wrist)},step(e,t,n,i){let a=Number.isFinite(n)&&n>=0&&n<=cM?n:r;a===n&&(r=n);let o
+         0.9 | Dge index-BeOE2mAH.js:6858:285583 | ]*n*(t-.5),up:[0,1,0]}},Dge=e=>{for(let t of e.list){if(!W5(t)||t.where===`away`)continue;let n=Nu
+         0.9 | s index-BeOE2mAH.js:7002:33534 | oid 0&&delete t.curlFrom},s=(r,i,s,c,l)=>{let u=r.hands[i],d=Vj(r)[i],f=u.tracked,p=!!s?.wrist&&dM
+         0.8 | pk index-BeOE2mAH.js:6999:43455 | .caption.marginDegrees)),pk=(e,t,n,r,i,a,o,s,c,l=!0,u=!0)=>{if(!$O(n,e,r)||t.speaker&&QO(n,t.speak
+         0.8 | (anonymous) index-BeOE2mAH.js:6999:52344 | :d,x:t,y:r})})(C,w),E||re(n,(e,t,r,s,l)=>{if(E&&l>=E.cost)return;let u=ne(e,t,r,s,o?62:58);u<0||pk
+         0.7 | pastTheLine index-BeOE2mAH.js:7170:31164 | ll:e=>a(e,null),pastTheLine:e=>{let t=[],r=[],i=!1,a=e.things.list;for(let e=0;e<a.length;e++){let
+         0.5 | se index-BeOE2mAH.js:7002:69956 | .lineTick=0,e.from=null},se=(e,t,n)=>{let r=SE(n,zM.grip),i=SE(n,[0,0,-zM.handM]),o=t[1];for(let n
+         0.4 | iw index-BeOE2mAH.js:6953:4475 | rn Math.ceil(n.price/r)},iw=(e,t=V)=>{if(typeof e!=`number`||!Number.isFinite(e))return 1;let n=Ma
+         0.4 | step index-BeOE2mAH.js:7002:46218 | ng=[],e.hands.moves=[]},step(n,r,i,a){let o=Number.isFinite(i)&&i>=0&&i<=xM?i:t;o===i&&(t=o);let s
+         0.4 | _4 index-BeOE2mAH.js:6858:150746 | o*s,r.v[2]=a/o*s,u2(r)}},_4=(e,t,n,r=my)=>{let i=1/(t.tickHz*t.physicsSubsteps),a=e.list;ume(a,t.t
+         0.3 | ne index-BeOE2mAH.js:6999:47787 | l(0,0,B);let ee=mk,te=hk,ne=(t,n,r,a,o)=>{let c=n*z+t,l=ee[c];if(l!==0){if((l&o)!==0)return-1;let 
+         0.3 | get over index-BeOE2mAH.js:7002:154565 | ck(){return o.tick},get over(){return h.over},pending:()=>C,get waitingSince(){return w},get stepN
+         0.3 | We index-BeOE2mAH.js:7002:88858 | h.max(H(a.p,t.p),u)}])}},We=e=>{C=!0,w=null,_.left.named=null,_.right.named=null;try{for(He(e,`lef
+         0.3 | K0e index-BeOE2mAH.js:6998:41415 | ds:Tf.bedFadeSeconds})},K0e=(e,t)=>{let n=e.room.fan;if(!n.on||!(n.speed>0))return;let r=Math.PI*2
+         0.3 | Ct index-BeOE2mAH.js:4218:578726 | tick:h,kind:e,...t})}let Ct=()=>{for(let e=x.length-1;e>=0;e--)x[e].end<=h&&x.splice(e,1);if(C.len
+         0.3 | step index-BeOE2mAH.js:7185:743303 | ooseStacks+r.stacks,0))}step(e={level1TalkActive:!1,salDealing:!1}){let t=this.ensureValidTick();i
+         0.3 | XR index-BeOE2mAH.js:7002:762936 | xDy,r.head[2]+a.maxDz]}},XR=(e,t,n,r)=>{let i=n?n.slice():[],a=[],o=[],s=[],c=[];for(let s=0;s<JR.
+         0.3 | (anonymous) index-BeOE2mAH.js:7170:49865 | y(e)&&e.length===t&&e.every(e=>typeof e==`number`&&Number.isFinite(e)),p5e=(e,t,n)=>{let r=[Math.s
+         0.3 | (anonymous) index-BeOE2mAH.js:7170:31010 | ,near:(e,t,n,r)=>a(e,r).map(e=>({s:e,d:uE(t,e.p)-e.radius})).filter(e=>e.d<=n).sort((e,t)=>e.d-t.d
+         0.3 | W index-BeOE2mAH.js:7002:73273 | )=>t.letGoTakesPlace===!0,W=(e,n)=>{if(!qM.onArm||!Pk.on||!t.restOf&&!me()||n.mode!==`carry`)retur
+         0.3 | ECe index-BeOE2mAH.js:7185:766616 | ==`left`?`right`:`left`,ECe=(e,t,n)=>{let r=[],i=(t,n)=>{let r=e.hands?.more?.[t]?.thing?.p;return
+         0.3 | vle index-BeOE2mAH.js:4244:43607 | room).handle,gain:.6})},vle=(e,t,n,r,i)=>{let a=e.room,o=a.lamp,s=r.clock.tickHz,c=Wp.lamp,l=[...t
+         0.3 | e index-BeOE2mAH.js:7170:29286 | u`)??h3.step,jxe=()=>{let e=e=>({id:e.id,kind:e.kind,p:e.p,q:e.q,radius:ay(e),halfHeight:$v(e)?Mat
+         0.3 | read index-BeOE2mAH.js:7170:52678 | e.clock.tickHz));return{read(u,d,f){let p=[],m=FV(u,e);if(!m)return c={pose:null,fingers:[],presse
+         0.3 | at index-BeOE2mAH.js:7002:89461 | nOf:b,active:()=>_.active,at(e,t){if(d(e)){let n=Math.floor(e);for(;_.tick<n;)_.tick++,We(t)}retur
+         0.3 | Mv index-BeOE2mAH.js:6858:110780 | sOwnProperty.call(Av,e)),Mv=e=>{let t=jv(e)?Av[e]:void 0;if(!t)throw Error(`No kind of loose thing
+         0.3 | follow index-BeOE2mAH.js:7002:110373 | <t;e++)l();return o},follow:e=>{let t=r.owed(e);for(let e=0;e<t;e++)l();return t},build:e=>SN(a,e,
+         0.3 | QR index-BeOE2mAH.js:7002:764340 | tacles:s,poses:c}},ZR=.8,QR=(e,t)=>{let n=[],r=[],i=[],a=(e,t,n=.055)=>{let r=WO([0,0,-.09],t),i=[
+         0.2 | QO index-BeOE2mAH.js:6999:38911 | {x0:-t,y0:-n,x1:t,y1:n}},QO=(e,t,n=0)=>e.x0<t.x1+n&&e.x1>t.x0-n&&e.y0<t.y1+n&&e.y1>t.y0-n,$O=(e,t,
+         0.2 | cme index-BeOE2mAH.js:6858:149723 | ?1,n.n[i+7]=r?p4(r):0}},cme=e=>{let t=l4.get(e),n=e.list;if(h4=!1,d4=0,!t||t.ids.length!==n.length
+         0.2 | Ve index-BeOE2mAH.js:7002:83879 | n.lift+t,0,u.liftMaxM))},Ve=(n,a)=>{let o=_[a],s=o.line[0];if(s){o.lineTick===0&&(o.from={p:o.p,q:
+         0.2 | near index-BeOE2mAH.js:7170:30988 | ere!==`man`?e(i):null},near:(e,t,n,r)=>a(e,r).map(e=>({s:e,d:uE(t,e.p)-e.radius})).filter(e=>e.d<=
+         0.1 | c index-BeOE2mAH.js:6998:61131 | ),o=[],s=SE(t.q,[0,-1,0]),c=(e,n)=>{let r=wE(t,e),i=n?yE(oD(SE(t.q,aE(n,e)),s),[0,0,0,1]):t.q;o.pu
+         0.1 | (anonymous) (no file):4:46 | 
+      by function, time in it and in all it calls (ms | name file:line:col | the bundle's text there):
+         20.9 | (anonymous) (no file):4:46 | 
+         20.8 | follow index-BeOE2mAH.js:7002:110373 | <t;e++)l();return o},follow:e=>{let t=r.owed(e);for(let e=0;e<t;e++)l();return t},build:e=>SN(a,e,
+         20.8 | (anonymous) index-BeOE2mAH.js:7217:7997 | e.lose(),i.setAnimationLoop((m,h)=>{if(Ce)return;if(we.lost()||j){we.lost()&&(c=null,l.reset(),u=n
+         20.8 | Xe index-BeOE2mAH.js:4118:22071 | )})};let Ye=null;function Xe(e){Ye&&Ye(e)}function Ze(){$e.stop()}function Qe(){$e.start()}let $e=
+         20.8 | i index-BeOE2mAH.js:6:50046 | =!1,n=null,r=null;function i(t,a){n(t,a),r=e.requestAnimationFrame(i)}return{start:function(){t!==
+         20.5 | l index-BeOE2mAH.js:7002:110096 | s=e.source??Xye(t),c=null,l=()=>{let t=o.tick,n=s.at(t,o);for(let e of a)e.step(o,n,t,i);c=n,o.tic
+         5.5 | fz index-BeOE2mAH.js:7004:6732 | ll),fz(_,i,e%10,t);r()}},fz=(e,t,n,r)=>{let i=r.config,a=e.ui,o=e.game.view;a.screen=e.game.starte
+         4.5 | step index-BeOE2mAH.js:7170:25702 | ;g4e(e.things,t.clock)},step(e,t,n,r){let i=e.things,a=r.clock,o=Number.isFinite(n)?n:0;i.happened
+         3.4 | u index-BeOE2mAH.js:6999:48741 | ,Math.round((C-i.x0)/T))),u=e=>{let n=n=>{let r=i.y0+n*T,a=r-w,c=a>0?a*1.4:-a;if(E&&c>=E.cost)retu
+         3.4 | re index-BeOE2mAH.js:6999:48543 | e[d+4]=u,(l&o)===0?u:-1},re=(e,t,n=3)=>{let[r,a]=I(e.y0+F,e.y1-F,i.y0,T),[o,s]=I(e.x0+P,e.x1-P,i.x
+         3.4 | yk index-BeOE2mAH.js:6999:44714 | ));a*=i/l}return a},vk=0,yk=(e,t=V)=>{vk++;let{view:n}=e,r=tt.caption,i=ZO(n),a=BO(zO(e.speaker.mi
+         2.8 | step index-BeOE2mAH.js:7002:44380 | t,e.hands.right.wrist)},step(e,t,n,i){let a=Number.isFinite(n)&&n>=0&&n<=cM?n:r;a===n&&(r=n);let o
+         2.2 | step index-BeOE2mAH.js:6998:50643 | oming=[],e.talk.said=0},step(r,i,o,s){let c=r.talk;if(c.started=[],!t)return;a();for(let e of n)t.
+         2.2 | (anonymous) index-BeOE2mAH.js:6999:52344 | :d,x:t,y:r})})(C,w),E||re(n,(e,t,r,s,l)=>{if(E&&l>=E.cost)return;let u=ne(e,t,r,s,o?62:58);u<0||pk
+         2.2 | n index-BeOE2mAH.js:6999:48751 | d((C-i.x0)/T))),u=e=>{let n=n=>{let r=i.y0+n*T,a=r-w,c=a>0?a*1.4:-a;if(E&&c>=E.cost)return!1;let u
+         1.9 | at index-BeOE2mAH.js:7002:89461 | nOf:b,active:()=>_.active,at(e,t){if(d(e)){let n=Math.floor(e);for(;_.tick<n;)_.tick++,We(t)}retur
+         1.9 | at index-BeOE2mAH.js:7217:2919 | urn R&&z?z.name:`mouse`},at:(e,t)=>{let n=R&&z&&R.latest()?z.at(e,t):L?L.at(e,t):ju(e,V);return N.
+         1.9 | at index-BeOE2mAH.js:7216:22741 | es}:{}),{name:`scripted`,at:(e,t)=>m.at(e,t)}):null;h&&p.setSource(h);let g=e=>{h?m=e:p.setSource(
+         1.9 | at index-BeOE2mAH.js:7002:109266 | (e,t)=>({name:`scripted`,at:(n,r)=>r.hands.autoplay?e.at(n,r):t.at(n,r)})})),Yye=t((()=>{kE(),bM()
+         1.6 | s index-BeOE2mAH.js:7002:33534 | oid 0&&delete t.curlFrom},s=(r,i,s,c,l)=>{let u=r.hands[i],d=Vj(r)[i],f=u.tracked,p=!!s?.wrist&&dM
+         1.5 | We index-BeOE2mAH.js:7002:88858 | h.max(H(a.p,t.p),u)}])}},We=e=>{C=!0,w=null,_.left.named=null,_.right.named=null;try{for(He(e,`lef
+         1.4 | ne index-BeOE2mAH.js:6999:47787 | l(0,0,B);let ee=mk,te=hk,ne=(t,n,r,a,o)=>{let c=n*z+t,l=ee[c];if(l!==0){if((l&o)!==0)return-1;let 
+         1.3 | (garbage collector) (no file):-1:-1 | 
+         1.3 | Ve index-BeOE2mAH.js:7002:83879 | n.lift+t,0,u.liftMaxM))},Ve=(n,a)=>{let o=_[a],s=o.line[0];if(s){o.lineTick===0&&(o.from={p:o.p,q:
+         1.2 | step index-BeOE2mAH.js:7216:17270 | ig),r=n.syncWorld(e,r)},step(e,t,i){if(e.game.view){let t=Jwe(e.game.view,n.config);n.wallet.loose
+         1.1 | step index-BeOE2mAH.js:7002:46218 | ng=[],e.hands.moves=[]},step(n,r,i,a){let o=Number.isFinite(i)&&i>=0&&i<=xM?i:t;o===i&&(t=o);let s
+         1.1 | pk index-BeOE2mAH.js:6999:43455 | .caption.marginDegrees)),pk=(e,t,n,r,i,a,o,s,c,l=!0,u=!0)=>{if(!$O(n,e,r)||t.speaker&&QO(n,t.speak
+         0.9 | Dge index-BeOE2mAH.js:6858:285583 | ]*n*(t-.5),up:[0,1,0]}},Dge=e=>{for(let t of e.list){if(!W5(t)||t.where===`away`)continue;let n=Nu
+         0.8 | se index-BeOE2mAH.js:7002:69956 | .lineTick=0,e.from=null},se=(e,t,n)=>{let r=SE(n,zM.grip),i=SE(n,[0,0,-zM.handM]),o=t[1];for(let n
+         0.7 | near index-BeOE2mAH.js:7170:30988 | ere!==`man`?e(i):null},near:(e,t,n,r)=>a(e,r).map(e=>({s:e,d:uE(t,e.p)-e.radius})).filter(e=>e.d<=
+         0.7 | step index-BeOE2mAH.js:7185:743303 | ooseStacks+r.stacks,0))}step(e={level1TalkActive:!1,salDealing:!1}){let t=this.ensureValidTick();i
+         0.7 | pastTheLine index-BeOE2mAH.js:7170:31164 | ll:e=>a(e,null),pastTheLine:e=>{let t=[],r=[],i=!1,a=e.things.list;for(let e=0;e<a.length;e++){let
+         0.6 | _4 index-BeOE2mAH.js:6858:150746 | o*s,r.v[2]=a/o*s,u2(r)}},_4=(e,t,n,r=my)=>{let i=1/(t.tickHz*t.physicsSubsteps),a=e.list;ume(a,t.t
+         0.6 | step index-BeOE2mAH.js:7002:156426 | pNumber,i=t.stepNumber},step(e){if(t){if(!t.over){let n=Array.isArray(e.shop.held)?e.shop.held:[];
+         0.5 | read index-BeOE2mAH.js:7170:52678 | e.clock.tickHz));return{read(u,d,f){let p=[],m=FV(u,e);if(!m)return c={pose:null,fingers:[],presse
+         0.5 | e index-BeOE2mAH.js:7170:29286 | u`)??h3.step,jxe=()=>{let e=e=>({id:e.id,kind:e.kind,p:e.p,q:e.q,radius:ay(e),halfHeight:$v(e)?Mat
+         0.5 | a index-BeOE2mAH.js:7170:30226 | data.path}),r=null,i=null,a=(n,r)=>{let i=r===null?null:r===`left`?`right`:`left`,a=[],o=t(n);o&&o
+         0.4 | iw index-BeOE2mAH.js:6953:4475 | rn Math.ceil(n.price/r)},iw=(e,t=V)=>{if(typeof e!=`number`||!Number.isFinite(e))return 1;let n=Ma
+         0.4 | stepTheTakeOff index-BeOE2mAH.js:7185:758214 | sounds.length}stepTheTakeOff(e){let t=this.buying.queue,n=t.find(e=>e.phase===`queued`||e.phase===
+         0.3 | get over index-BeOE2mAH.js:7002:154565 | ck(){return o.tick},get over(){return h.over},pending:()=>C,get waitingSince(){return w},get stepN
+         0.3 | K0e index-BeOE2mAH.js:6998:41415 | ds:Tf.bedFadeSeconds})},K0e=(e,t)=>{let n=e.room.fan;if(!n.on||!(n.speed>0))return;let r=Math.PI*2
+         0.3 | step index-BeOE2mAH.js:6998:44838 | nd={events:[]},YT(t,n)},step(t,n,r,i){YT(t,i),K0e(t,i),q0e(t,i,r),e.gameSounds!==!1&&Z0e(t,i),H0e(
+         0.3 | Ct index-BeOE2mAH.js:4218:578726 | tick:h,kind:e,...t})}let Ct=()=>{for(let e=x.length-1;e>=0;e--)x[e].end<=h&&x.splice(e,1);if(C.len
+         0.3 | wt index-BeOE2mAH.js:4218:579528 | t(`talk.quiet`))),lt()}},wt=e=>{for(;h<e;)h++,B.length&&(B=[]),Ct()},Tt=()=>{let e=y;return y=[],e
+         0.3 | Dt index-BeOE2mAH.js:4218:579729 | e.tick),yt(e),lt(),Tt()},Dt=e=>(wt(e),Tt());return{tell:Et,step:Dt,hook:(e,t=[])=>{let n=Dt(e);for
+         0.3 | step index-BeOE2mAH.js:4218:584461 | e=>({...e,tick:a}))))},step:(e,r)=>(t=r,c(n.step(Math.max(e,n.tick)))),mayMove:(e,r,i)=>(t=i,a.pus
+         0.3 | step index-BeOE2mAH.js:6998:50446 | ,t)=>(a(),c.tell(e,t)),step:(e,t)=>(a(),c.step(e,t)),mayMove:(e,t,n)=>(a(),c.mayMove(e,t,n))}},sys
+         0.3 | i2e.hook.step index-BeOE2mAH.js:7002:155915 | =>u?.tell(e,t),step:u?.step?(e,t)=>u.step(e,t):void 0,mayMove:(e,t,r)=>{let i=e===`You`?null:o.men
+         0.3 | ee index-BeOE2mAH.js:7002:152954 | tartNight(),L();let B=!1,ee=e=>{if(h.over)return;if(o.tick>u)throw Error(`The night with seed ${n}
+         0.3 | step index-BeOE2mAH.js:7002:154658 | stepNumber(){return D},step:(e=[])=>ee(e),result:()=>{let e=h.view();return{seed:n,nightNumber:e.n
+         0.3 | XR index-BeOE2mAH.js:7002:762936 | xDy,r.head[2]+a.maxDz]}},XR=(e,t,n,r)=>{let i=n?n.slice():[],a=[],o=[],s=[],c=[];for(let s=0;s<JR.
+         0.3 | (anonymous) index-BeOE2mAH.js:7170:49865 | y(e)&&e.length===t&&e.every(e=>typeof e==`number`&&Number.isFinite(e)),p5e=(e,t,n)=>{let r=[Math.s
+         0.3 | PV index-BeOE2mAH.js:7170:49818 | e=.19,d5e=.125,f5e=.0016,PV=(e,t)=>Array.isArray(e)&&e.length===t&&e.every(e=>typeof e==`number`&&
+         0.3 | FV index-BeOE2mAH.js:7170:50137 | ot:[.36,0,0],scale:.86}),FV=(e,t=V)=>{let n=e.things?.list?.find(e=>e.kind===`house_card`&&e.where
+         0.3 | (anonymous) index-BeOE2mAH.js:7170:31010 | ,near:(e,t,n,r)=>a(e,r).map(e=>({s:e,d:uE(t,e.p)-e.radius})).filter(e=>e.d<=n).sort((e,t)=>e.d-t.d
+         0.3 | W index-BeOE2mAH.js:7002:73273 | )=>t.letGoTakesPlace===!0,W=(e,n)=>{if(!qM.onArm||!Pk.on||!t.restOf&&!me()||n.mode!==`carry`)retur
+         0.3 | ECe index-BeOE2mAH.js:7185:766616 | ==`left`?`right`:`left`,ECe=(e,t,n)=>{let r=[],i=(t,n)=>{let r=e.hands?.more?.[t]?.thing?.p;return
+         0.3 | vle index-BeOE2mAH.js:4244:43607 | room).handle,gain:.6})},vle=(e,t,n,r,i)=>{let a=e.room,o=a.lamp,s=r.clock.tickHz,c=Wp.lamp,l=[...t
+         0.3 | Tle index-BeOE2mAH.js:4244:50393 | ed=!1,t.soundLastAt={}},Tle=(e,t,n,r,i=`seen`)=>{let a=fle(n);e.game?.happenings?.some(e=>e.kind==
+         0.3 | step index-BeOE2mAH.js:6998:18421 | `,slot:`room`,init:hle,step:(t,n,r,i)=>Tle(t,n,r,i,e),...s0e}),c0e=tT(`seen`),tT(`all`)})),l0e,rT,
+         0.3 | Mv index-BeOE2mAH.js:6858:110780 | sOwnProperty.call(Av,e)),Mv=e=>{let t=jv(e)?Av[e]:void 0;if(!t)throw Error(`No kind of loose thing
+         0.3 | iy index-BeOE2mAH.js:6858:115609 | &&-e.v[2]<=ty.stillSpeed,iy=e=>{let t=Mv(e.kind);return ey(e)?t.size[0]/2:t.size[1]/2},ay=e=>Nv(Mv
+         0.3 | all index-BeOE2mAH.js:7170:31139 | s.id?-1:1)).map(e=>e.s),all:e=>a(e,null),pastTheLine:e=>{let t=[],r=[],i=!1,a=e.things.list;for(le
+         0.3 | T index-BeOE2mAH.js:7002:66102 | a.shape:null},C=!1,w=null,T=e=>C?w??=t.all(e):t.all(e),E=(e,n)=>n.holds?t.shape(e,n.holds):null,D=
+         0.3 | QR index-BeOE2mAH.js:7002:764340 | tacles:s,poses:c}},ZR=.8,QR=(e,t)=>{let n=[],r=[],i=[],a=(e,t,n=.055)=>{let r=WO([0,0,-.09],t),i=[
+         0.2 | QO index-BeOE2mAH.js:6999:38911 | {x0:-t,y0:-n,x1:t,y1:n}},QO=(e,t,n=0)=>e.x0<t.x1+n&&e.x1>t.x0-n&&e.y0<t.y1+n&&e.y1>t.y0-n,$O=(e,t,
+         0.2 | cme index-BeOE2mAH.js:6858:149723 | ?1,n.n[i+7]=r?p4(r):0}},cme=e=>{let t=l4.get(e),n=e.list;if(h4=!1,d4=0,!t||t.ids.length!==n.length
+         0.1 | c index-BeOE2mAH.js:6998:61131 | ),o=[],s=SE(t.q,[0,-1,0]),c=(e,n)=>{let r=wE(t,e),i=n?yE(oD(SE(t.q,aE(n,e)),s),[0,0,0,1]):t.q;o.pu
+         0.1 | sD index-BeOE2mAH.js:6998:61075 | /g,(d+p)/g,g/4,(l-s)/g]},sD=(e,t,n,r,i=0)=>{let a=$E(n,r),o=[],s=SE(t.q,[0,-1,0]),c=(e,n)=>{let r=
+         0.1 | Ge index-BeOE2mAH.js:7002:89078 | `)}finally{C=!1,w=null}},Ge=e=>{let t=_[e],n={p:t.p,q:t.q};return{tracked:!0,wrist:n,pinch:t.pinch

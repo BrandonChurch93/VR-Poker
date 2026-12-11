@@ -1,0 +1,105 @@
+dist stamp: commit ae7bd3c8dbd0bc06aa2a604fa8ed398c2d5284ed, changes "", lobbyStill true
+G-PRINT film: Sit offered 16.21 s after the address; press to seated 0.10 s; 60 turns after the press took 86.75 s; drawn by: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+G-PRINT film: 98 programs linked before the press (69 turns given), 62 turns given after it when read; first built after the press (two sources no link before had): 0; linked again from sources linked before: 12
+   THE PLATE (the first draw of 6 indices with the 5,622,032 B pixel map bound; its map laid on turn 50): first drawn on turn 50, 74.65 s after the press; place [0.132,1.438,0.063] m, scale [0.484,0.126]; drawn with a program first built after the press: false
+   TURNS 48 to 52 (turn: page-thread ms in the page's own callbacks | ms to the next turn's start | world tick | captions): 48: 21 | 21.3 | 4 | 0; 49: 6.7 | 3916.3 | 8 | 1; 50: 107.7 | 108.8 | 9 | 1; 51: 0.1 | 8.4 | 13 | 1; 52: 0 | 4226.6 | 13 | 1
+   the world first read at tick 6 or over on turn 49 (tick 8); ui.captions first holds a caption on turn 49 (tick 8)
+   TURN 42: page-thread 17.7 ms; inside the drawer's calls, ms (name ms, name# calls): fenceSync 0.0, fenceSync# 1, flush 0.0, flush# 1; of that on the 5,622,032 B map's own texture: none
+   TURN 45: page-thread 12.2 ms; inside the drawer's calls, ms (name ms, name# calls): fenceSync 0.0, fenceSync# 1, flush 0.0, flush# 1; of that on the 5,622,032 B map's own texture: none
+   TURN 47: page-thread 12.4 ms; inside the drawer's calls, ms (name ms, name# calls): fenceSync 0.0, fenceSync# 1, flush 0.1, flush# 1; of that on the 5,622,032 B map's own texture: none
+   TURN 48: page-thread 21 ms; inside the drawer's calls, ms (name ms, name# calls): none; of that on the 5,622,032 B map's own texture: none
+   TURN 49: page-thread 6.7 ms; inside the drawer's calls, ms (name ms, name# calls): none; of that on the 5,622,032 B map's own texture: none
+   TURN 50 (THE PLATE'S): page-thread 107.7 ms; inside the drawer's calls, ms (name ms, name# calls): bufferSubData 0.2, bufferSubData# 1, bufferData 0.2, bufferData# 8, texSubImage2D 3.8, texSubImage2D# 5, getProgramParameter 2.0, getProgramParameter# 2, getUniformLocation 0.1, getUniformLocation# 103, texStorage2D 0.1, texStorage2D# 1, generateMipmap 0.0, generateMipmap# 1, fenceSync 0.0, fenceSync# 1, flush 0.0, flush# 1; of that on the 5,622,032 B map's own texture: texSubImage2D 3.8, texSubImage2D# 1, generateMipmap 0.0, generateMipmap# 1
+   TURN 53: page-thread 22.6 ms; inside the drawer's calls, ms (name ms, name# calls): fenceSync 0.0, fenceSync# 1, flush 0.0, flush# 1; of that on the 5,622,032 B map's own texture: none
+   ALL TURNS (turn:thread ms|ms to next|tick|captions): 1:186.5|188|0|0 2:0|3.3|4|0 3:0|5514.2|4|0 4:31.8|32.9|4|0 5:0|0.7|4|0 6:0|16.5|4|0 7:0|4231.8|4|0 8:33.4|34.2|4|0 9:0|1.2|4|0 10:0|16.2|4|0 11:0|3904.9|4|0 12:23.1|24|4|0 13:0|4.1|4|0 14:0|3936.6|4|0 15:21.3|22|4|0 16:0|10.4|4|0 17:0.1|3807.8|4|0 18:19.9|20.8|4|0 19:0|2|4|0 20:0.1|3849.8|4|0 21:15.8|16.7|4|0 22:0|0.9|4|0 23:0|16|4|0 24:0|3821.7|4|0 25:20.1|20.7|4|0 26:0|8.6|4|0 27:0.1|3863.4|4|0 28:16.2|17.4|4|0 29:0|0.9|4|0 30:0|3838.2|4|0 31:19.6|20.8|4|0 32:0|8.3|4|0 33:0|3836.2|4|0 34:14.9|15.4|4|0 35:0|14.4|4|0 36:0|3831.7|4|0 37:12.6|13.1|4|0 38:0.1|4.9|4|0 39:0|3784.3|4|0 40:12.1|15.5|4|0 41:0|3849.7|4|0 42:17.7|18.8|4|0 43:0|14.8|4|0 44:0|3985.5|4|0 45:12.2|15.1|4|0 46:0|3914.4|4|0 47:12.4|13.2|4|0 48:21|21.3|4|0 49:6.7|3916.3|8|1 50:107.7|108.8|9|1 51:0.1|8.4|13|1 52:0|4226.6|13|1 53:22.6|22.9|13|1 54:0|0.4|13|1 55:0|16.7|13|1 56:0.1|3813.7|13|1 57:21.8|22.3|13|1 58:0.1|13.8|13|1 59:0|3763.6|13|1 60:26|26.7|13|1 61:0|9.7|13|1 62:0.1|null|13|1
+   words the page drew on canvases after the press (fillText), 18 calls; by turn: 1
+      turn 1, 10.13 s: "Buy it again" on a 1024x674 canvas
+      turn 1, 10.13 s: "Fun and games" on a 1024x674 canvas
+      turn 1, 10.13 s: "Bad ideas" on a 1024x674 canvas
+      turn 1, 10.13 s: "$10" on a 1024x674 canvas
+      turn 1, 10.13 s: "0" on a 1024x674 canvas
+      turn 1, 10.13 s: "$15" on a 1024x674 canvas
+      turn 1, 10.13 s: "$2" on a 1024x674 canvas
+      turn 1, 10.13 s: "$8" on a 1024x674 canvas
+      turn 1, 10.13 s: "$" on a 1024x674 canvas
+      turn 1, 10.13 s: "1" on a 1024x674 canvas
+   THE WORLD on turn 2: events 6; last [{"tick":0,"action":"play","id":"bed.room_tone","kind":"sound","at":null,"source":"room","gain":0.501187,"take":0,"rate":1,"loop":true,"key":"bed.room_tone","offsetTicks":0,"fadeTicks":30},{"tick":0,"action":"play","id":"bed.fan_motor","kind":"sound","at":[-0.797,1.916,-0.9],"source":"fan","gain":0.707946,"take":0,"rate":1,"loop":true,"key":"bed.fan_motor","offsetTicks":0,"fadeTicks":30},{"tick":0,"action":"play","id":"bed.neon","kind":"sound","at":[1.27,1.83,-2.7700000000000005],"source":"neon","gain":0.424768,"take":0,"rate":1,"loop":true,"key":"bed.neon","offsetTicks":0,"fadeTicks":30},{"tick":0,"action":"play","id":"bed.street","kind":"sound","at":[0,1.2,2.2],"source":"street","gain":0.7; state {"version":1,"tick":4,"seed":7,"mode":"live","preset":"night.first","game":{"started":true,"view":{"tick":0,"seed":7,"nightNumber":1,"nightOver":false,"nightEndReason":null,"handNumber":0,"phase":"early","stage":"none","round":null,"keysHand":false,"potStacks":0,"potDollars":0,"turn":null,"turnStartedTick":null,"toCallStacks":0,"toCallDollars":0,"betStacks":0,"raisesMadeThisRound":0,"raisesLeftThisRound":0,"lastBetOrRaiseBy":null,"betOnPlayerFirstTime":false,"lastMove":null,"showdown":null,"seats":{"Donnie":{"name":"Donnie","isMan":true,"dollars":200,"stacks":20,"inHand":false,"folded":false,"putInThisRoundStacks":0,"putInThisHandStacks":0,"cards":[],"handKind":null,"handName":null,"strength":null,"bluffing":false,"swapped":null,"tellsShowing":[],"plainTellHandsLeft":0,"topUpsTonight":0},"You":{"name":"You","isMan":false,"dollars":200,"stacks":20,"inHand":false,"folded":false,"putInThisR
+   THE TALK on turn 2: tick 4; captions on true; speaking [{"lineId":"E1.01","speaker":"Donnie","what":"line","startTick":0,"endTick":239,"cutTick":null,"momentId":"E1.m01"}]; captions []; refusal null
+   linked again, by turn after the press (turn:count): 1:12
+   the turns' own times, s after the press (turn 1, 6, 16, 17, 32, 48, 64, 80, 96): 10.03, 15.77, 27.97, 27.98, 47.28, 70.62, NaN, NaN, NaN
+B6340 (i) THE 2D CANVAS WORK after the press, by turn (name ms, name# calls); turns with none are left out:
+      turn 1: getContext(2d) 0.3, getContext(2d)# 2, fillRect 1.2, fillRect# 170, stroke 0.0, stroke# 28, fill 0.2, fill# 40, strokeText 1.1, strokeText# 13, fillText 0.1, fillText# 18, measureText 0.6, measureText# 19
+   2D canvas work on turn 50 (the turn the card is made on): none; fonts' status/loads open at its start: loaded/0
+   2D canvas work on turn 50 (the turn the plate is first drawn on): none; fonts' status/loads open at its start: loaded/0
+   a font's load: 2 calls in all, 0 after the press; before the press: FontFace.load("Shop Typewriter") 11307.5 ms; FontFace.load("Shop Pen") 11306.4 ms; open at the read's end: 0
+B6340 (ii) THE KEPT-CARD MAP, keys that begin "caption|": 1 asked and not held (the card is then made), 1 set; asked and held on 4 turns (first on turn 50)
+   CARD ASKED on turn 50: key "caption|Donnie|f|100|There he is!|222"; the turn's callbacks begin -> the ask 12.4 ms; the ask -> the card set (captionCard + textureOf) 64.3 ms (2327x604, texture true); the set -> the callbacks' end 31.0 ms; callbacks begin -> end 107.7 ms; page-thread ms of the turn 107.7
+      0.4 ms after the ask: new Uint8ClampedArray from a length, 5622032 B, took 0.2 ms
+      0.8 ms after the ask: set() into Uint8ClampedArray, 5622032 B, source length 5622032, took 7.6 ms
+B6340 (iii) THE PROFILE: 315782 samples, 86.6 s; clocks: the page's time origin by NavigationStart and by a bracketed performance.now() differ by 0.3 ms (NavigationStart used)
+   the caption branch's own function (the arrow given to u.captions.forEach, src/ui/words3d.ts lines 433-460): the bundle's function that starts nearest before the key's text, 187 chars before it: ...aptionsOn&&s.captions.forEach((e,t)=>{let i=p[t];if(!i||!e.place)return;let a=T....
+   TURN 50 (the turn the card is made on): callbacks begin -> end 107.7 ms; sampled inside 106.1 ms; of that (garbage collector) 8.3, (program) 0.6
+      THE CAPTION BRANCH on this turn (samples whose stack holds that arrow): first sample 12.3 ms after the callbacks begin, last ends 81.9 ms; first to last 69.6 ms; sampled inside it 57.7 ms
+      by function, time in the function itself (ms | name file:line:col | the bundle's text there):
+         10.0 | Qoe index-BeOE2mAH.js:4218:502889 | gd(v*S),gd(y*S)],p*b)}},Qoe=(e,t,n,r,i,a,o)=>{let s=Math.max(0,Math.floor(n-i-1)),c=Math.min(e-1,M
+         8.7 | lye index-BeOE2mAH.js:6999:20800 | (o,l))/100}},vO=new Map,lye=(e,t)=>{let n=t??e.config??V,{capPx:r}=e,i=e.rows.slice(0,n.captions.m
+         8.5 | TA.set (no file):100:22 | 
+         8.4 | getUniform (no file):-1:-1 | 
+         8.3 | (garbage collector) (no file):-1:-1 | 
+         7.7 | vd index-BeOE2mAH.js:4218:503608 | 1:c,y1:u,rgb:f,cover:p}},vd=(e,t)=>{let n=-1;for(let r=t.y0;r<=t.y1;r++)for(let i=t.x0;i<=t.x1;i++
+         7.5 | g index-BeOE2mAH.js:4218:502146 | th+a)*4,h=(c*e.width+s)*4,g=e=>{let t=d[f+e]+(d[p+e]-d[f+e])*l;return t+(d[m+e]+(d[h+e]-d[m+e])*l-
+         6.4 | _d index-BeOE2mAH.js:4218:501854 | 55*(P?1:a.opacity*O))}}},_d=(e,t,n)=>{let r=Math.min(e.width-1,Math.max(0,t*(e.width-1))),i=Math.m
+         4.2 | texSubImage2D (no file):-1:-1 | 
+         2.7 | fd index-BeOE2mAH.js:4218:499069 | th.round(e*ad.linePitch),fd=(e,t,n,r,i,a,o=1)=>{let s=n,c=0,l=Yoe(t);for(let n of t){let t=Math.fl
+         2.2 | Tle index-BeOE2mAH.js:4244:50393 | ed=!1,t.soundLastAt={}},Tle=(e,t,n,r,i=`seen`)=>{let a=fle(n);e.game?.happenings?.some(e=>e.kind==
+         2.1 | getProgramParameter (no file):-1:-1 | 
+         2.1 | gd index-BeOE2mAH.js:4218:500153 | ,c*o),fd(e,t,n,r,i,a,o)},gd=e=>{let t=Math.round(e);return t<1?1:t>254?254:t},Xoe=(e,t,n,r=!1,i)=>
+         2.0 | q0 index-BeOE2mAH.js:6858:76731 | {active:!1,ease:void 0}},q0=e=>{let{man:t,world:n,config:r}=e,i=oe(r),a=i.tickHz/i.faceStepHz,o=e.
+      by function, time in it and in all it calls (ms | name file:line:col | the bundle's text there):
+         97.2 | (anonymous) index-BeOE2mAH.js:7217:7997 | e.lose(),i.setAnimationLoop((m,h)=>{if(Ce)return;if(we.lost()||j){we.lost()&&(c=null,l.reset(),u=n
+         97.2 | Xe index-BeOE2mAH.js:4118:22071 | )})};let Ye=null;function Xe(e){Ye&&Ye(e)}function Ze(){$e.stop()}function Qe(){$e.start()}let $e=
+         97.2 | i index-BeOE2mAH.js:6:50046 | =!1,n=null,r=null;function i(t,a){n(t,a),r=e.requestAnimationFrame(i)}return{start:function(){t!==
+         97.2 | (anonymous) (no file):4:46 | 
+         91.4 | ge index-BeOE2mAH.js:7217:5182 | fo.programs?.length??0}},ge=(e,n,r=!0,s)=>{let f=x;if(!f)throw Error(`The game's scene is not buil
+         91.4 | ve index-BeOE2mAH.js:7217:6614 | fo.programs?.length??0}},ve=(n,r,u=!0,d)=>{d===void 0&&(O=0);let p=re(n);if(p){let i=y?Math.floor(
+         66.4 | CN index-BeOE2mAH.js:7002:109475 | e))await r.build?.(t,n)},CN=(e,t,n)=>{for(let r of e)r.draw?.(t,n)},wN=e=>{let t=new Set;for(let n
+         66.4 | draw index-BeOE2mAH.js:7170:36558 | a,views:PO,standIns:Lle,draw(t,n){CN(e,t,n)},aim(e,n,r){if(a.aspect=r,e)a.fov=e.fovDegrees,a.near=
+         58.3 | draw index-BeOE2mAH.js:7005:25592 | ae=new q(0,0,1);return{draw:(a,o)=>{let s=a.ui,c=a.hands.head.p;A&&A.draw(a,o),C&&C.begin();let u=
+         58.3 | e8e index-BeOE2mAH.js:7005:556 | =n(e,t),await pz.ready},e8e=(e,t)=>{pz&&pz.draw(e,t)},t8e={name:`ui`,slot:`ui`,init:Zbe,step:fz,bu
+         57.7 | (anonymous) index-BeOE2mAH.js:7005:26035 [THE CAPTION ARROW] | tionsOn&&s.captions.forEach((e,t)=>{let i=p[t];if(!i||!e.place)return;let a=T.get(e.speaker)??null
+         57.5 | l index-BeOE2mAH.js:7005:21852 | dsUpdate=!0;let c=new Map,l=(e,t)=>{let n=c.get(e);if(!n){let r=t();if(n={texture:i?null:Iz(r),car
+         56.7 | (anonymous) index-BeOE2mAH.js:7005:26307 | 0)}`,{texture:h,card:_}=l(d,()=>lye({rows:o,face:a,speaker:e.speaker,capPx:r,minWidthCaps:s,portra
+         56.4 | lye index-BeOE2mAH.js:6999:20800 | (o,l))/100}},vO=new Map,lye=(e,t)=>{let n=t??e.config??V,{capPx:r}=e,i=e.rows.slice(0,n.captions.m
+         27.9 | render index-BeOE2mAH.js:4161:3113 | t(a),r.toneMapping=o}}render(e){let{renderer:t}=this,{camera:n,scene:r}=e,i=Math.max(1,Math.floor(
+         26.0 | Qoe index-BeOE2mAH.js:4218:502889 | gd(v*S),gd(y*S)],p*b)}},Qoe=(e,t,n,r,i,a,o)=>{let s=Math.max(0,Math.floor(n-i-1)),c=Math.min(e-1,M
+         23.5 | Kc.render index-BeOE2mAH.js:4118:22399 | nd`,Qe),this.render=function(e,t){if(t!==void 0&&t.isCamera!==!0){Lt(`WebGLRenderer.render: camera
+         21.2 | Kc.renderBufferDirect index-BeOE2mAH.js:4118:19536 | .renderBufferDirect=function(e,t,n,r,i,a){t===null&&(t=fe);let o=i.isMesh&&i.matrixWorld.determina
+   TURN 49 (the drawing turn before, for a side by side): callbacks begin -> end 6.7 ms; sampled inside 6.6 ms; of that (garbage collector) 5.0, (program) 0.1
+      THE CAPTION BRANCH on this turn (samples whose stack holds that arrow): first sample NONE, last ends ? ms; first to last ? ms; sampled inside it 0.0 ms
+      by function, time in the function itself (ms | name file:line:col | the bundle's text there):
+         5.0 | (garbage collector) (no file):-1:-1 | 
+         0.5 | Ywe index-BeOE2mAH.js:7216:11883 | rs:cw(e.potDollars,0)}},Ywe=e=>{let t=e.men.Sal.action===`deal`||e.game.view?.stage===`deal`,n=e.t
+         0.3 | ihe index-BeOE2mAH.js:6858:178561 | :n[0]??null,befores:n}},ihe=(e,t,n=k3)=>{let r=new Set,i=[],a=new Map,o=e=>{let r=a.get(e);if(r===
+         0.3 | cy index-BeOE2mAH.js:6858:115804 | ata.takeSince==`number`),cy=e=>!(!e||!jv(e.kind)||e.heldBy!==null||e.where!==`table`&&e.where!==`f
+         0.3 | step index-BeOE2mAH.js:7185:5836 | nit(t,n),l(t,t.tick,n)},step(t,n,r,i){e.step(t,n,r,i),l(t,r+1,i)}}},a7e=180/Math.PI,o7e=(e,t,n)=>{
+         0.3 | oD index-BeOE2mAH.js:6998:60490 | ],aD[`pinky-finger-tip`],oD=(e,t)=>{let n=dE(e);if(lE(n)<1e-9)return[0,0,0,1];let r=oE(n,-1),i=cE(
+         0.1 | (program) (no file):-1:-1 | 
+      by function, time in it and in all it calls (ms | name file:line:col | the bundle's text there):
+         5.0 | (garbage collector) (no file):-1:-1 | 
+         1.6 | l index-BeOE2mAH.js:7002:110096 | s=e.source??Xye(t),c=null,l=()=>{let t=o.tick,n=s.at(t,o);for(let e of a)e.step(o,n,t,i);c=n,o.tic
+         1.6 | follow index-BeOE2mAH.js:7002:110373 | <t;e++)l();return o},follow:e=>{let t=r.owed(e);for(let e=0;e<t;e++)l();return t},build:e=>SN(a,e,
+         1.6 | (anonymous) index-BeOE2mAH.js:7217:7997 | e.lose(),i.setAnimationLoop((m,h)=>{if(Ce)return;if(we.lost()||j){we.lost()&&(c=null,l.reset(),u=n
+         1.6 | Xe index-BeOE2mAH.js:4118:22071 | )})};let Ye=null;function Xe(e){Ye&&Ye(e)}function Ze(){$e.stop()}function Qe(){$e.start()}let $e=
+         1.6 | i index-BeOE2mAH.js:6:50046 | =!1,n=null,r=null;function i(t,a){n(t,a),r=e.requestAnimationFrame(i)}return{start:function(){t!==
+         1.6 | (anonymous) (no file):4:46 | 
+         0.5 | Ywe index-BeOE2mAH.js:7216:11883 | rs:cw(e.potDollars,0)}},Ywe=e=>{let t=e.men.Sal.action===`deal`||e.game.view?.stage===`deal`,n=e.t
+         0.5 | step index-BeOE2mAH.js:7216:17270 | ig),r=n.syncWorld(e,r)},step(e,t,i){if(e.game.view){let t=Jwe(e.game.view,n.config);n.wallet.loose
+         0.3 | ihe index-BeOE2mAH.js:6858:178561 | :n[0]??null,befores:n}},ihe=(e,t,n=k3)=>{let r=new Set,i=[],a=new Map,o=e=>{let r=a.get(e);if(r===
+         0.3 | step index-BeOE2mAH.js:7170:25702 | ;g4e(e.things,t.clock)},step(e,t,n,r){let i=e.things,a=r.clock,o=Number.isFinite(n)?n:0;i.happened
+         0.3 | cy index-BeOE2mAH.js:6858:115804 | ata.takeSince==`number`),cy=e=>!(!e||!jv(e.kind)||e.heldBy!==null||e.where!==`table`&&e.where!==`f
+         0.3 | a index-BeOE2mAH.js:7170:30226 | data.path}),r=null,i=null,a=(n,r)=>{let i=r===null?null:r===`left`?`right`:`left`,a=[],o=t(n);o&&o
+         0.3 | near index-BeOE2mAH.js:7170:30988 | ere!==`man`?e(i):null},near:(e,t,n,r)=>a(e,r).map(e=>({s:e,d:uE(t,e.p)-e.radius})).filter(e=>e.d<=
+         0.3 | s index-BeOE2mAH.js:7002:33534 | oid 0&&delete t.curlFrom},s=(r,i,s,c,l)=>{let u=r.hands[i],d=Vj(r)[i],f=u.tracked,p=!!s?.wrist&&dM
+         0.3 | step index-BeOE2mAH.js:7002:44380 | t,e.hands.right.wrist)},step(e,t,n,i){let a=Number.isFinite(n)&&n>=0&&n<=cM?n:r;a===n&&(r=n);let o
+         0.3 | step index-BeOE2mAH.js:7185:5836 | nit(t,n),l(t,t.tick,n)},step(t,n,r,i){e.step(t,n,r,i),l(t,r+1,i)}}},a7e=180/Math.PI,o7e=(e,t,n)=>{
+         0.3 | oD index-BeOE2mAH.js:6998:60490 | ],aD[`pinky-finger-tip`],oD=(e,t)=>{let n=dE(e);if(lE(n)<1e-9)return[0,0,0,1];let r=oE(n,-1),i=cE(
