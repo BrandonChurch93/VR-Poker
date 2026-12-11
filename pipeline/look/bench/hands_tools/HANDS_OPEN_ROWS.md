@@ -515,3 +515,10 @@ measured again for this page.
   and 0.19 W ours holds 0.48 to 0.70 of the least copy's light and shade; from 0.19 to 0.51 W the copies' bands lie
   at 38.5 to 89.4 degrees (one-wayed 0.43 to 0.66), ours on the right at 6.1 to 19.3 (one-wayed 0.52 to 0.74), ours
   on the left one-wayed 0.12 to 0.39. The rows stay NOT MET by name; no bar is moved.
+
+## Added 20:24 MT (no row above is taken away)
+
+- F1 to F4, one page read fed from /tmp (rough, frame 833; B5780 (2), no bar called MET on it): with the builder's
+  broad colour field out, the light and shade from 0.19 to 0.51 W falls to 0.40 to 0.47 of what stands on the right
+  and 0.28 to 0.37 on the left; what is left is 0.26 to 0.71 of the least copy and on the right lies at 3.5 to 12.7
+  degrees. The rows stay NOT MET by name; no bar is moved.

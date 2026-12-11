@@ -65,3 +65,45 @@ own field by 0.000000 at the most on all eight.
 - Whether more narrow light and shade at the bar's way would bring (F1) to (F4) inside: not tried; no form is
   offered here.
 - A tracked hand.
+
+## Added 20:24 MT: the same widths with the broad colour field out (one page read, rough, frame 833)
+
+A page fed from /tmp (B5780 (2): a read; no bar is called MET on it and no row is moved by it). Named to the lead
+in the 8:19 PM mail before it was drawn. `ow.sh` draws four stills on the standing tree (ad2d9f1e, 0 changed before
+and after): as it stands; the colour picture built outside Blender as it stands; the same with the builder's broad
+field at gain 0 (the weave's own picture kept); all put back. `fw2.sh` reads them; prints `t_ow_rough.txt`,
+`t_fold_width_g0.txt`. The stills are whole frames and stay in /tmp.
+
+Controls (MEASURED):
+- the same draw twice: 0 px differ; this draw against the 11:45 AM still: 0 px differ.
+- the picture built outside as it stands, against the page's own: 5,235 px differ (2,025 by a step over 8 of 255,
+  the greatest step 22), all in the box x 1201 to 1672, y 736 to 1174. So the outside build is NOT the page's
+  picture to the px there. On the two bodies the tool's line and all six bands come back the same as the page's
+  own to the last figure printed (right 6.2 degrees, 9.4 %; left 35.3 degrees, 8.7 %).
+- the four bands summed against the tool's field: 0.000000 at the most on all six reads.
+
+With the broad field out (MEASURED): 177,017 px differ from the page as it stands.
+
+| sleeve | tool: way, rms %, one-wayed | 0.12 W | 0.19 W | 0.31 W | 0.51 W | 0.83 W* |
+|---|---|---|---|---|---|---|
+| right, as it stands | 6.2, 9.4, 0.50 | 1.4 %, 21.9, 0.23 | 1.9 %, 6.1, 0.57 | 3.0 %, 10.4, 0.74 | 4.1 %, 11.8, 0.66 | 5.6 %, 16.3, 0.48 |
+| right, broad field out | 24.9, 3.7, 0.15 | 1.1 %, 32.4, 0.17 | 0.9 %, 12.6, 0.17 | 1.2 %, 3.5, 0.23 | 1.7 %, 12.7, 0.55 | 2.8 %, 12.3, 0.65 |
+| left, as it stands | 35.3, 8.7, 0.30 | 1.2 %, 44.4, 0.18 | 1.9 %, 36.8, 0.27 | 2.9 %, 31.2, 0.39 | 3.5 %, 33.3, 0.39 | 4.4 %, 26.9, 0.32 |
+| left, broad field out | 50.8, 2.8, 0.18 | 0.9 %, 41.4, 0.13 | 0.7 %, 57.5, 0.17 | 0.8 %, 52.2, 0.39 | 1.2 %, 23.4, 0.41 | 2.4 %, 16.6, 0.61 |
+
+What it says (MEASURED, rough, frame 833 alone):
+- From 0.19 to 0.51 W the light and shade left without the broad field is 0.40 to 0.47 of what stands with it on
+  the right (0.9, 1.2, 1.7 % against 1.9, 3.0, 4.1) and 0.28 to 0.37 on the left (0.7, 0.8, 1.2 against 1.9, 2.9,
+  3.5). The broad colour field holds the greater part of ours at the widths where the copies carry their folds.
+- What is left (the mesh, the normal picture, the light, the weave) stands at 0.33 to 0.71 of the least copy on the
+  right over those three widths, and 0.26 to 0.50 on the left (the copies: 2.7 to 3.4, 2.9 to 4.1, 2.4 to 4.6).
+- What is left on the right still lies along the arm: 12.6, 3.5 and 12.7 degrees, one-wayed 0.17, 0.23 and 0.55.
+  At 0.83 W (outside the rule), where the builder's two folds near the bar's way are by the sums, it reads 12.3
+  degrees, one-wayed 0.65: no way near the bar shows there with the broad field out.
+- The tool's own line with the broad field out: right 24.9 degrees at 3.7 % rms, left 50.8 at 2.8 %; one-wayed
+  0.15 and 0.18 (the copies 0.33 to 0.59). (F3)'s bar is 9.0 to 12.2 % rms.
+- The Dec 9 record's "colour picture out, as drawn" (right 16.4 degrees, 3.2 %; left 43.8, 2.1 %; STATED) was
+  another draw than this one; the two are not set against each other here.
+
+UNKNOWN: film; any frame but 833; which of the mesh, the normal picture and the light holds what is left; why the
+outside build differs from the page's picture in that box (not gone through).
