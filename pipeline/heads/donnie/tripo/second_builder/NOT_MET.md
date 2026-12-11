@@ -5359,3 +5359,35 @@ reading of this file. Red now and not red on the standing folder
 there 0; by value there and not by value now 33.
 B6064 (the lead, 11:17 PM): the read is taken as it stands; a
 trial mend of the rim on scratch in the gap before chain 8.
+
+## B6064: the rim trial on scratch (11:32 PM MT, Dec 10): NOT MET to 0
+
+- MEASURED: trial film d8ca3420 (scratch branch
+  `agent/head-donnie-second-scratch-film-rim-trial-NOT-TO-LAY`, commit
+  129e0f00c), from a copy of ecafd11e by
+  `rim_rides_with_the_skin_behind_it.py` (85ed42b63). Words and
+  forecast were pushed first (8b8abf276).
+- Rim rows back to the far eye: tick 71 38, forecast 29, built 29;
+  tick 100 40, 21, 21; rest 3, 3, 3. Greatest move of any row 8.142 mm
+  at weight 1. Rows differing outside viseme_E, viseme_I, viseme_SS: 0.
+  Rest points, normals, triangles and the six other draws the same.
+  9,909,776 B, 7 draws, 29,044 points.
+- NOT MET: the count does not reach 0. Four of the five rows named in
+  B6056 still stand back at tick 71, two at tick 100. With the three
+  shapes wholly at 0 the counts read 11 and 10 (STATED, a read in
+  memory, not in the repo): a mend in those shapes alone has that floor.
+- UNKNOWN: the read on a fitted file (no fit made); any draw (none made).
+- The rough's rim (fitted 695d329a) does not read the same: 164 of 180
+  rim rows back at rest, 156 and 152 at the ticks.
+- Named by hash to the second mouth as a trial at 11:32 PM. Not placed,
+  not offered, nothing built on it. The standing pair is as it was.
+- Files: `RIM_TRIAL_B6064_WORDS_FORECAST.md`, `b6064/`.
+- STATED by the second mouth (his mails of 11:38 and 11:42 PM; his
+  tools branch tip 4f020ab9, read by files, no draw): the trial fitted
+  in his /tmp reads eff5cb15; his far-dot counts at ticks 40, 71, 100,
+  125: the old rule on the list 0, 6, 2, 0 (standing 0, 71, 78, 0); the
+  old rule with the box 0, 10, 3, 0 (0, 78, 93, 0); by what the stills
+  draw 0, 1, 0, 0 on the list. Not 0. He says his counts by px middles
+  stand under a draw's. None of these numbers is mine.
+- Heartbeat: this section was committed while chain 8 (job 1213) ran in
+  the private copy; docs alone, no tool, no head file.
