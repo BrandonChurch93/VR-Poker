@@ -216,3 +216,16 @@ at 26.3 on gl; 0 outside with no light casting a shadow), bar 7 and the rows wer
 A read of two files that stand: the standing raw film and the scratch film b4 (sha256 begins d8bce9b8, as NOT_MET.md names it;
 closed red, laid nowhere). By B6096 (3) a read on a scratch film calls nothing MET and places nothing.
 Forecast: 152 rows' z differ; one point seen in the standing film alone, row 6804; 0 the other way; counts 7,118 and 7,117.
+
+## 5:10 AM MT, Dec 11: job 1239 read (25 s; disk low 2,714 MB free)
+
+MEASURED, from commit fb483e381 with 0 files differing, on the standing raw film (ecafd11e) and the scratch film b4 (d8bce9b8):
+- rows of the draw head whose z differs: 152. Points seen from the front: 7,118 and 7,117, the reader's own counts.
+- points whose seen differs: one, row 6804, at x -26.42, y 34.24, z 20.74 mm, its z the same in both files, outside the
+  brows' box of that reader. Seen in the standing film alone; 0 the other way.
+- frontmost z of its cell: 21.292 mm (standing) and 21.711 mm (b4); it stands 0.555 mm and 0.974 mm behind it (the reader's
+  line is 0.75 mm).
+- seen inside the brows' box: 344 and 344. Cells whose frontmost z differs: 5,584.
+
+The forecast held. Beside job 1238 (rule N at 0.8 in memory, same row 6804, 0.555 to 1.002 mm): the same row in both.
+By B6096 (3) this read calls nothing MET and places nothing. No head file was written.

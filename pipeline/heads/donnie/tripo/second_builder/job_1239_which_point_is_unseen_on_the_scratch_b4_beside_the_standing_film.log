@@ -1,0 +1,3 @@
+points of the draw head seen from the front: A 7118 ; B 7117 ; the reader printed [7118, 7117] ; rows whose z differs 152
+{"row": 6804, "placeInAMm": [-26.42, 34.24, 20.74], "zInBLessZInAMm": 0.0, "seenInA": true, "seenInB": false, "insideTheBrowsBox": false, "frontmostZOfItsCellInAMm": 21.292, "frontmostZOfItsCellInBMm": 21.711, "behindTheFrontmostInAMm": 0.555, "behindTheFrontmostInBMm": 0.974}
+in sum: {"seenInAAloneOfTheTwo": 1, "seenInBAloneOfTheTwo": 0, "ofThoseWithAnotherZ": 0, "ofThoseInsideTheBrowsBox": 0, "seenInsideTheBrowsBoxInA": 344, "seenInsideTheBrowsBoxInB": 344, "cellsWhoseFrontmostZDiffers": 5584}

@@ -1,0 +1,59 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/which_points_seen_from_the_front_differ_between_two_head_files.py",
+ "says": "Dec 11: which points of the draw head differ in seen from the front between the standing raw film ecafd11e (a) and the scratch film b4 d8bce9b8 (b, closed red, laid nowhere); a read; nothing MET, nothing placed",
+ "checkout": {
+  "commit": "fb483e381965df06a7f17693a8e14fdcb4b7dd1e",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f"
+ },
+ "a": {
+  "path": "/dev/shm/t/w7.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+ },
+ "b": {
+  "path": "/dev/shm/t/b4.film.glb",
+  "sha256": "d8bce9b833dfb12ad1ccc7d5354cb4e9af75991f1a62b694c6e982c6eed042ac"
+ },
+ "readerRunInside": {
+  "head_against_brandons_file_by_part.py": "e805ea229c820aff4fec473bce670f7f35f5209191a4d0f2223448a12563fa7b"
+ },
+ "pointsOfTheDrawHeadSeenFromTheFront": {
+  "a": 7118,
+  "b": 7117,
+  "theReadersOwn": [
+   7118,
+   7117
+  ]
+ },
+ "rowsWhoseZDiffers": 152,
+ "pointsWhoseSeenDiffers": [
+  {
+   "row": 6804,
+   "placeInAMm": [
+    -26.42,
+    34.24,
+    20.74
+   ],
+   "zInBLessZInAMm": 0.0,
+   "seenInA": true,
+   "seenInB": false,
+   "insideTheBrowsBox": false,
+   "frontmostZOfItsCellInAMm": 21.292,
+   "frontmostZOfItsCellInBMm": 21.711,
+   "behindTheFrontmostInAMm": 0.555,
+   "behindTheFrontmostInBMm": 0.974
+  }
+ ],
+ "inSum": {
+  "seenInAAloneOfTheTwo": 1,
+  "seenInBAloneOfTheTwo": 0,
+  "ofThoseWithAnotherZ": 0,
+  "ofThoseInsideTheBrowsBox": 0,
+  "seenInsideTheBrowsBoxInA": 344,
+  "seenInsideTheBrowsBoxInB": 344,
+  "cellsWhoseFrontmostZDiffers": 5584
+ }
+}
