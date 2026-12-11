@@ -1,0 +1,75 @@
+fold2_p1_rest_paper_VII.txt -- Vince's head, FILM: paper for the lead's B6251 (3) and (4). By /root/vince_head_second, clock read
+7:35:56 AM MT, Dec 11, 2026. PAPER ONLY: no build, no draw, no make, no file under root, no python run for it; what is below was
+read from prints that are held and from files of the clone by git, sed, rg and jq. Words and forecast: fold2_p1_rest_words_VII.txt
+(c2a8a273), pushed before these reads. Labels: MEASURED (run and read), STATED (by whom), RECKONED (my own subtraction from two
+MEASURED or STATED numbers), FORECAST, UNKNOWN.
+
+B6251 (3)
+ (i) The 27 points' own heights over the rim, one by one, with no shape, at the rest record and at the peak: held already, by read
+     VI's row (c) (fold2_p1_shapes_read.VI.print.txt, 14a5dd78, run 7:28:05 to 7:29:11 AM, BEFORE B6251 came). It is not run twice.
+     MEASURED there: all 27 are read at the rest record and all 27 stand over 0.5 mm there (0.548 to 1.993 mm, mean 1.248); the
+     rest record counts 87 of 212 over 0.5 mm; so all 27 are among the 87. Each point's height at the rest record equals its height
+     with no shape to the 0.001 mm printed. At the peak their mean is 0.738 mm.
+ (ii) stands(), by its own lines (/tmp/vh/excess/own_peak_fold_eased.py lines 40 to 46; its fold and rim from
+     /tmp/vh/excess/jaw050_rows_faces.py lines 25 and 26): fold = skin that goes with the jaw (jawOpen's step at least half the
+     greatest) and is named behind the lips; rim = the edges, with both ends on skin that goes with the jaw and is NOT behind the
+     lips, of triangles that hold a fold corner. For each fold point within 36 mm of the middle whose x lies within some rim
+     edge's x-span, the height is the point's y less the greatest rim y at that x. Nothing else is in it: no depth, no upper lip,
+     no test of what stands before the point. So it is the same sum at a closed mouth and at the laugh, and at NEITHER does it say
+     that a point is in sight. At a closed mouth a height over the lower lip's rim says only that the point is higher than that
+     rim; whether the upper lip stands before it there is not read by stands() (UNKNOWN by this tool).
+
+B6251 (4) WHICH STEP PUT THE POINTS THERE
+ The clone is shallow (58 commits). Three film blobs are in its reach, by `git log -- public/assets/men/vince-head.film.glb`:
+   72111dd2 (pair n; stands at 4a8d41e8, 2026-12-09 12:58 +0000, the oldest commit of the clone that touches the film),
+   ce2108cb (0db74d3a, 2026-12-09 17:19:25 +0000, "rest lips close"), 4bcaaff2 (85a2bb58, 2026-12-10 12:58:12 +0000, "lower four").
+ (a) "rest lips close": tool pipeline/heads/vince/tripo/scratch/rest_lips_close.py (last commit a97ce8f4), fed by the first
+     mouth's file vince_film_lips27.json (local copy /tmp/vh/vince_film_lips27.json, 11,170 B, sha256 begins 23e815e3fe7614a7).
+     STATED by that file: 27 named rows, each with a move of its rest place in y alone. FIVE of P1's 27 are named in it:
+       5883 +0.1813 mm, 5884 +0.3341, 5886 +0.3314, 5887 +0.3435, 27815 +0.1813 (all up).
+     The other 22 of P1's 27 are not named; the named rows stand at x between -8.23 and -5.17 mm, the other 22 at x -21.35 to
+     -10.81 and +8.60 to +21.77 mm (read VI's column), so none of them stands on a named row's place.
+ (b) "lower four": tool rest_lips_lower_four_make.py of commit e25ab281 (2026-12-10 11:27:07 +0000; not in the tree of 85a2bb58),
+     placed at 85a2bb58. MEASURED in its make print: 5888, 5887, 5886 and 27816 each 0.1499 mm up; film rest rows differ in 4.
+     TWO of P1's 27 are among them: 5886 and 5887.
+ (c) RECKONED (height with no shape today less the raises of (a) and (b); the rim taken as not moved, which is NOT read: row
+     5938, +0.0521 mm in the mouth's file, is one of the six rim points of my read C):
+       5883 1.045 - 0.181 = 0.864 | 5884 1.504 - 0.334 = 1.170 | 5886 1.673 - 0.331 - 0.150 = 1.192
+       5887 1.765 - 0.344 - 0.150 = 1.272 | 27815 0.864.   All five over 0.5 mm before either step, on paper.
+ (d) So: 22 of the 27 were moved by NO step of the clone's reach; they stand as pair n's film 72111dd2 has them, and the step
+     of the head's make that put them there lies before 4a8d41e8: by file and commit UNKNOWN from this clone. 5 of the 27
+     were over 0.5 mm already (RECKONED) and were raised further by (a), two of them again by (b); both steps were placed by
+     the lead (B5185 (1), B5829 (3)) to
+     close the slit at rest. No older film blob was read for this; to MEASURE (c) and to name the older step takes one read of
+     blob 72111dd2 (about 65 s, about 290 MB, 0 MB of root) and a deeper history of the one path; neither is run without a word.
+
+THE CHEAPEST MEND AT REST, ON PAPER (no build)
+ What: the 27 points' own POSITION rows lowered in y so each stands 0.45 mm over the rim at the peak. MEASURED by the held print
+   own_peak_fold_sums.print.txt (7:50:29 AM Dec 10, on the placed pair): lowered 0.07 mm least, 0.29 mean, 0.86 most; then at the
+   peak fold 0 of 134 over, highest 0.50 mm; line 10 front 0.074 0.095 (as before); seat 0.114 0.139 (as before); toothpick -2.50.
+ Cost, FORECAST: make under 5 s, under 300 MB, +0 B (324 bytes rewritten inside 27 rows that stand; none added; spare stays
+   10,468 B); one read after it about 65 s, 283 MB; 0 MB of root when written on /dev/shm. The stored least and greatest (B6120
+   (3)): not read point by point; FORECAST inside, the points stand inside the mouth.
+ At rest, RECKONED: the 27 stay over the rim at rest (for one, 6378: 1.993 less its share is still over 1 mm); this mend does
+   not bring the rest record's 87 down to 0. For the five of (a): to reach 0.45 at the peak they go down 0.122 (5883, 27815),
+   0.250 (5884), 0.323 (5886), 0.277 (5887). 5886 and 5887 would then stand 0.173 and 0.127 mm UNDER where "rest lips close"
+   left them: more than the whole of the lower four's 0.15 mm is taken back there. The lower four's sum (all four raised
+   together) read 9 cells at 0.05 mm and 0 at 0.10; here 5888 and 27816 would stay, which is another case, not summed.
+   FORECAST: line 6 (the slit at rest), not on the NOT MET list today, is put at risk; whether it goes back is UNKNOWN.
+ At the laugh, from the seat: held COUNT for P1 on film: 69 triangles, middle 12 px, 527 places in 41 px. FORECAST by the sum:
+   to 0. At rest from the seat: UNKNOWN; FORECAST 0 to 20 px, from line 6's cells alone.
+ NOT MET lines it could touch: P1 (film; could close by the sum); line 6 (put at risk, see above); line 10 (margin 0.003 in
+   read C; unchanged in the held print); line 8 (the points move, their stored normals do not; which way UNKNOWN); H1 and H2
+   (teeth px in the boxes at the laugh; not read for this mend); toothpick rows 1 to 5 (parked; -2.50 in the held print); line
+   16 (5830 is a named row of the mouth's file and not one of the 27; a neighbour's move: UNKNOWN). Not touched on paper: 9, 11, 12.
+ Beside it, already on paper: the form of read C moves nothing at rest (21 points in the laugh's carrier, 6 rim points raised),
+   +0 B, 0 of 134 at the peak with a margin of 0.02 mm; it does not touch line 6. It is not built (B6244 (4), (5)).
+ The rough head: the same question stays UNKNOWN by name until a read is ruled.
+
+OWED FROM REPORT 330: the few-line byte read of 7:30:21 AM on the placed film (run before any push; a miss, named in Report 330):
+ extensionsUsed ['KHR_materials_clearcoat']; bufferViews 155; buffers [9946260]; JSON part 43,244 B; head targets 68, of them
+ sparse 67, none with a bufferView of its own, componentType 5126, sparse counts least 2125 greatest 13498, index type 5123;
+ mouthStretchLeft target 29 sparse count 6091, its accessor's JSON 297 B; mouthStretchRight target 30 count 6348, 298 B; the
+ head's NORMAL accessor bufferView 12, count 28273; one target's JSON {"POSITION":17}. The mend paper of Report 330 (line 8 way A
+ +0 B, way B +2,000 to +3,000 B leaving 7,468 to 8,468 B of spare; P1 by the form of read C +0 B) rests on these lines; FORECAST.
+NOT READ: any still, the seat, the rough head, blob 72111dd2, blob ce2108cb, how any of it reads to the eye.
