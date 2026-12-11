@@ -1,0 +1,13 @@
+B6018 (4), the dots against the sample count, wr2 rough 89529eaa. Printed 8:21:54 PM MT Dec 10. Words first: b6018/dots6.words.txt (a7b47703).
+MEASURED: bash /tmp/l30/draw_give.sh 2 (one draw, 91 s, disk 3,236 MB before and after; run tree at rest after, 0 stray; the knob copy taken out).
+RED FIRST
+ NOT READ: the software GL does not give 2 samples, and gives no 8. (4) cannot be read on this GL.
+ The store's own number, from the log (far_give2.rough.log, "asks" list 4 and 10404 at all four ticks, both passes):
+  the GL's most samples (MAX_SAMPLES) 4; the store given 2 holds 4 (RENDERBUFFER_SAMPLES).
+ So the pass given 2 was drawn with 4. Its dots: 6, 1, 4, 2 at ticks 40, 71, 100, 125, the same px as the shipped pass of the same run
+ (503,400 504,404 505,409 506,413 507,418 508,422 | 448,358 | 618,424 502,454 511,455 520,456 | 690,365 617,419).
+ The draw with 8 was not made: the GL's most is 4 (as the words said before the draw).
+ What stands: 0 samples 0 dots (earlier logs), 4 samples 13 dots, the same px in three runs (far.wr2.out, far_wr2b, this one; MEASURED by farlog.py on each).
+ Whether the dots follow the sample count between 0 and 4, or past 4: UNKNOWN on this GL.
+ The rows of the run: 5 failed | 3 passed | 12 skipped, as wr2 stood (the dots' four rows and the near class's row at tick 71, 1 px).
+MY SLIP: draw_give.sh was pushed 41 s after its start (6e3d247f), not before.
