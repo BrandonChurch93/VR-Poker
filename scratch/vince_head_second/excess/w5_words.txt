@@ -1,0 +1,54 @@
+w5_words.txt -- words, controls and FORECAST of the trial W5 (the lead's B6046 (3)), written 10:39:54 PM MT by /root/vince_head_second BEFORE any tool or
+number of it exists. A trial on the export /tmp/vh/tip alone, outside every branch: nothing is placed, named or laid; no line of the light's file
+changes on any branch; the placed pair stays 85a2bb58; nothing of it goes to the joiner or the faces' owner. No word on how a still reads to the eye.
+
+THE BARS K1 to K7 stand as part_fall_paper_note4.txt has them (blob e6524a5128f54a4d8b25a90a7afbf571f5c180ca) and are not moved after a read.
+Note 5 (part_fall_paper_note5.txt) is pushed. Beside them, by B6046 (3): lines 12 and 11 by their tools of record with their own bars; line 9; the
+row B4816's four numbers by its own code and limits; every row that note 5 says the band touches.
+
+THE ONE CHANGE, put back after every draw (the file's blob read again: 100e9233f64047534d45888269ca2980d3b27735): in line 1504 of the export's
+src/world/lights.ts the fill's product "(hfShadow * hfFelt * hfDownCap * hfPitchCap * hfMouthOut);" gets, before its closing bracket, a string that
+is empty unless manKey is "vince":
+   * (1.0 - K * smoothstep(-0.10, -0.70, hfN.y) * (1.0 - smoothstep(0.75, 1.15, length((vHeadRestPos - vec3(0.0, -0.1028, 0.0580)) / vec3(0.0340, 0.0062, 0.0160)))))
+K = 0.0000 (rung k00, the way switched off by name), 0.1500, 0.2500, 0.3500 (rungs k15, k25, k35). Rung asis changes no line. Form, centre and
+halves are note 4's. downCap 0.42, the mouth's box and the grade's keep stay as they are. Two fields in Vince's entry (note 4) are not made for
+the trial: the numbers stand in the one string.
+
+THE DRAWS, one at a time, nothing beside any, root free read before each (no run under 1,640 MB by B6037 (7); under 1,600 none and a mail):
+per rung and tier ONE draw of the two rest stills (close, seat; 1280 x 720; part_fall's drawer and cameras; the placed head of the tier given) and
+ONE run of the still tool (the row B4816's own code at its camera, as in W2), which this time also lists the sha256 of every shader text the page
+compiles. Stills go to /dev/shm/vh_w5. Copies of approved pictures laid before the first draw and deleted after the last (count read 0).
+
+CONTROLS AND HOW EACH BAR IS READ:
+ K1  rung k00: its four stills (close, seat; both tiers) against the kept asis stills of part_fall: 0 px.
+ K2  (a) the shader texts: the list of rung asis against each rung's list; every text that is not in both lists must hold one of Vince's own
+     marks (the trial's "vec3(0.0, -0.1028, 0.0580)" or his mouth box's "vec3(0.0000, -0.1020, 0.0100)"); all others one and the same by sha256.
+     (b) the seat still: 0 px differ outside x 600..690, y 340..395 (W2's box about Vince's mouth, inside his head).
+ K3  close stills, columns x 488..657, the line's row taken as y 470 (cap_under's): rows y 382..437 and rows y 486..613: 0 px differ from asis.
+ K4  lips_line_rest.py on the rung's seat stills: R1 no less than 0.51, R2 no more than 20, both tiers.
+ K5  upper_lip_red_row.py on the same stills beside asis: U1 to U4 by their own bars.
+ K6  box_dark and box_red on the close stills, the tools of record with the ways' names replaced: no greater than 28 and 0; 60 and 36.
+ K7  the six rows of note 4 (world.vince.mouthbox, crease-seam, left-balance, mouth-inside, mouth-switch, world.skin.grade) as tests on the export
+     with the rung's line, each by its own limits and its own timeout. ORDER, said before any number: K7 is run LAST, with its disk cost said
+     first, and first at rung asis (how the six rows stand on the export as it is); then on a rung only if that rung reads inside K1 to K6, lines
+     11 and 12 and B4816 on both tiers. On a rung that already reads outside one of those, K7's six tests are NOT run and the mail says so by
+     name. On film the tests read the export's own film head (another blob than the placed one); said beside every such number.
+ Line 9 (row A, a side of the band over 90 degrees at the laugh) is read from the head's mesh alone; no rung changes a head file (the blob of
+     the head given is printed at each draw). It is quoted from the table as it stands and not run again.
+ B4816 by b4816's own code, limits as the row has them, at rest and f11, both tiers; rung asis read first (it must give W2's s00 numbers).
+A RUNG READS INSIDE EVERY BAR only if K1 (the control), K2, K3, K4, K5 (U1 to U4 all MET), K6, B4816 and then K7 hold on both tiers.
+
+FORECAST, RECKONED BY HAND before any draw, from part_fall's two points (cap 0 and cap 0.42) on a straight line; whether the line is straight
+is UNKNOWN. The band's cap adds to the cap in the band: (1 - 0.42) x (1 - K) = 1 - d gives d 0.507, 0.565, 0.623 for k15, k25, k35.
+ R1 (points 0.212 and 0.434 film; 0.244 and 0.467 rough): film 0.480 / 0.511 / 0.541; rough 0.512 / 0.543 / 0.574 (k15 / k25 / k35).
+    So forecast: film R1 NOT MET at k15, MET by 0.001 at k25, MET at k35; rough R1 MET on all three.
+ R2 (points 5 and 12 film; 14 and 18 rough): film 13 / 14 / 15; rough 19 / 19 / 20. Forecast: MET on film; rough at its bar by k35.
+ U1, U2, U3: cap 0 and cap 0.42 read the same (25, 0.0, 11 with none on both tiers): forecast the same on every rung: NOT MET.
+ U4: forecast as it stands (film middle 1.5, greatest 9; rough 1.0, 10): NOT MET; the band ends over the lower lip.
+ K1 0 px; K2 texts one and the same but Vince's, 0 px outside; K3 0 px.
+ K6: box_dark 28 and 0 on every rung (forecast MET). box_red: at cap 0 the count fell (60 to 35, 36 to 20), so more cap is forecast to raise it
+    over 60 and 36 on every rung: forecast NOT MET, by how many px UNKNOWN.
+ B4816: mouthRedPx as it stands (film 7 and 6, rough 4 and 3: its box holds none of the band); lidMaxRG as it stands; lipsRG up by no more than
+    0.03 at k35 (under its limit on both tiers); faceRedPx up by no more than 30 (under 500). Forecast: all eight MET on every rung.
+ SO THE FORECAST IS: no rung reads inside every bar, because line 11 (U1 to U3) is forecast to stay as it stands and K6's box_red to rise; line
+ 12 is forecast inside its bars from k25 on film and from k15 on rough.
