@@ -860,3 +860,48 @@ these three it was not counted: UNKNOWN.
 I call the tool neither wrong nor right, and the row is judged by the tool as it stands and stays NOT MET by name. This is a
 finding on paper. UNKNOWN: frames 833 and 1500; what a tracked hand does; the standing tree's own four zeros on ad2d9f1e's stills
 (the as-it-stands stills here are the two draws', whose left cuffs are moved).
+
+## 37. B6110 (3), the known answer: how the copies are made, the amounts, the tolerance and the forecast. Written 02:05 MT, before any copy is made or read
+
+On scratch words and in /tmp alone, outside the standing tree; no draw, no build; no bar called on it; the tool's file untouched
+(the reads are lay_parts.py's copy of its lay, which gave the tool's fed prints 5 of 5 to the digit and the as-it-stands 2 of 5,
+3 off by 0.1). Tool known.py, pushed with these words.
+
+The still: ONE kept as-it-stands still, film, the second draw (ofr9a2_film/as_it_stands.png), its RIGHT cuff with the standing
+line: the right cuff's px there are the standing tree's, and it is the cuff where the tool reads +1.7. Its standing zero lies
++2.015 px between the lines, 0.015 above the grid's line at +2.000 and 0.485 under the next.
+
+Two kinds of amount put in, alone and together, 22 copies:
+- v, in levels of 255 (the tool's steps): every px on the cuff's side of the hem's edge, from the standing zero between the lines
+  to 30 px in, is changed by v, the three channels alike; a part of a level is put in by rounding each px up or down by lot (seed
+  1987 + the copy's number). The hem is not moved. KNOWN ANSWER for the hem's last 3 px: v steps. Seven: -0.5, -0.8 (inside the
+  bar's 1 step), -1.2, -2.0, -3.0 (outside), +0.8 (inside), +2.0 (outside).
+- d, in px: the whole still is moved by d along the mean of the hem line's normals, plus = outward; the hand line stays where it
+  is, as it stays between an as-it-stands still and a fed one. KNOWN ANSWER for the hem's last 3 px: 0.0 steps, the hem's px
+  keep their values. Eight by a cubic spline with the same rounding by lot: -0.60, -0.30, -0.10, -0.03, +0.03, +0.10, +0.30,
+  +0.60 px. If the slides stay, -0.03, -0.10, -0.30 carry the zero over the line at +2.000, -0.60 over two lines, +0.60 over
+  the line at +2.500; +0.03, +0.10, +0.30 over none. Two by a WHOLE px up and down the picture, with no px value changed at all.
+- both: d -0.03 and +0.03 with v -0.5 and -2.0 (four): inside and outside the bar, crossing and not.
+- one copy moved +0.30 px and back again (the hem not moved, the px resampled twice): KNOWN ANSWER 0.0.
+
+What cannot be done, said now: a move by a part of a px cannot be put into a still without changing px values everywhere in it
+(the resampling); only the whole-px moves leave every value as it was. And a change by a part of a level cannot be put into
+whole-numbered px except by lot. So each copy has a CONTROL: the as-it-stands lay moved column by column by the amount put in,
+read on the copy. TOLERANCE, stated now: the control must give the known answer within 0.2 steps; a copy whose control does not
+is named as holding no known answer and its row is not used. A read GIVES THE KNOWN ANSWER when it lies within 0.3 steps of it.
+
+Forecast, each number within 0.4 steps unless said; where I take the slides to stay as they are I say so, and that they stay is
+UNKNOWN (sections 33 and 36: the slides and the zero trade):
+- controls: all 22 within 0.2 of the known answer.
+- v alone: by the tool, the kept lay and the one rule all three within 0.3 of v at -0.5, -0.8, -1.2 and +0.8, the zero not
+  crossing. At -2.0, -3.0 and +2.0 whether the zero crosses is UNKNOWN (it stands 0.015 px from its line and v changes the
+  edge's own fall); if it crosses the tool reads about v + 1.9; the kept lay and the one rule within 0.3 of v.
+- d alone, by the tool, if the slides stay (about 4 steps for each px the lay stands inward of the hem): d -0.60: +1.6; -0.30:
+  +0.8; -0.10: +1.6; -0.03: +1.9; +0.03: +0.1; +0.10: +0.4; +0.30: +1.2; +0.60: +0.4. So by the tool I forecast 5 of the 8
+  pure moves outside 0.3 of the known 0.0, and 4 of them over the bar's 1 step with nothing in the hem changed.
+- d alone, by the kept lay (it does not follow a hem that moved): -2.4, -1.2, -0.4, -0.1, +0.1, +0.4, +1.2, +2.4.
+- d alone, by the one rule: within 0.4 of 0.0 on all eight.
+- the two whole-px moves (about 0.95 px along the normals): by the tool one of the two near +1.8 and the other near +0.2; by the
+  kept lay both over 3 steps off; by the one rule within 0.4 of 0.0.
+- both: by the tool v + 1.9 at d -0.03 and v + 0.1 at d +0.03; the kept lay within 0.3 of v; the one rule within 0.4 of v.
+- there and back: all three within 0.2 of 0.0.
