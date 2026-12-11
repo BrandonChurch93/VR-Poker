@@ -1861,3 +1861,23 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   the values are not in his pushed tree.
 - Not mailed yet: N2, N3, Q2 missed; the 4.79 to 5.27 numbers; the
   fit's rest-lip closing as the cause of 1.000 and 0.200.
+
+### 3:11 PM MT, Dec 11 (holding; by-file reads only; nothing built)
+
+- SEEK THE RECORDS FIRST. upper_lip_by_parts.json (the first
+  builder's record and tool) already held the join's film's upper
+  lip at the laugh's peak: 1.26 to 5.28 mm higher than ecafd11e's;
+  the join's rough within 0.09. My four reads repeat it; not found
+  by me (one page item 39, wrong word 36).
+- Wrong word 37 (item 40): px of it are on paper too. B5893 (my
+  own, Dec 10) lines 104 to 113: laugh box, join's film 2,321 px
+  of upper teeth, standing film 1,508, same turn. Cause not parted.
+- Forecast cells of the B6512 paper: 47, 15 not held, 1 not judged
+  (N2, N3, Q2, R2, T1 since the 2:56 PM mail).
+- Names read: of 75 records shapes.test.mjs names, 47 hold
+  ecafd11e, 11 its fit 2da45963, 2 the join's film db9ba1f1
+  (reader records_a_test_file_opens_by_which_fitted_film_they_
+  name.py, 8047bcf54). No row run.
+- His 7 records naming db9ba1f1: all 7 opened; 2 are of the upper
+  lip (upper_lip_by_parts.json, upper_row_under_the_lip.json).
+- His 24 corner records' bodies: NOT READ beyond 170 chars.
