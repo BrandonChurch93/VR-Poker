@@ -1,0 +1,38 @@
+tick 71: 71 near-class px read; the piece holds the middle at 58; on 8 triangles of the piece:
+   triangle 22329: 18 px (frame left 0, right 18); next the page draws behind it: skin front 14, skin back 4; 0.10 to 5.63 mm behind, middle 4.66
+   triangle 22330: 10 px (frame left 0, right 10); next the page draws behind it: skin back 6, skin front 4; 0.18 to 1.38 mm behind, middle 0.78
+   triangle 22268: 9 px (frame left 9, right 0); next the page draws behind it: skin front 9; 3.13 to 3.65 mm behind, middle 3.38
+   triangle 22272: 9 px (frame left 9, right 0); next the page draws behind it: skin back 9; 0.00 to 0.88 mm behind, middle 0.53
+   triangle 22273: 9 px (frame left 9, right 0); next the page draws behind it: skin back 9; 1.26 to 5.55 mm behind, middle 2.46
+   triangle 22263: 1 px (frame left 1, right 0); next the page draws behind it: skin back 1; 0.06 to 0.06 mm behind, middle 0.06
+   triangle 22270: 1 px (frame left 1, right 0); next the page draws behind it: skin back 1; 0.64 to 0.64 mm behind, middle 0.64
+   triangle 22271: 1 px (frame left 1, right 0); next the page draws behind it: skin back 1; 0.11 to 0.11 mm behind, middle 0.11
+tick 100: 78 near-class px read; the piece holds the middle at 66; on 9 triangles of the piece:
+   triangle 22329: 22 px (frame left 0, right 22); next the page draws behind it: skin front 12, skin back 10; 0.26 to 6.70 mm behind, middle 1.49
+   triangle 22330: 16 px (frame left 0, right 16); next the page draws behind it: skin back 13, skin front 3; 0.25 to 1.73 mm behind, middle 1.46
+   triangle 22268: 12 px (frame left 12, right 0); next the page draws behind it: skin front 9, piece front 3; 0.03 to 5.52 mm behind, middle 4.55
+   triangle 22272: 7 px (frame left 7, right 0); next the page draws behind it: skin back 7; 0.01 to 2.75 mm behind, middle 0.72
+   triangle 22328: 3 px (frame left 0, right 3); next the page draws behind it: skin front 2, skin back 1; 0.49 to 6.21 mm behind, middle 5.20
+   triangle 22270: 2 px (frame left 2, right 0); next the page draws behind it: piece front 1, skin front 1; 0.25 to 4.32 mm behind, middle 2.29
+   triangle 22273: 2 px (frame left 2, right 0); next the page draws behind it: skin back 2; 4.06 to 4.48 mm behind, middle 4.27
+   triangle 22205: 1 px (frame left 0, right 1); next the page draws behind it: skin front 1; 0.09 to 0.09 mm behind, middle 0.09
+   triangle 22265: 1 px (frame left 1, right 0); next the page draws behind it: skin back 1; 1.16 to 1.16 mm behind, middle 1.16
+the head mesh the tool reads: head_1, 22333 triangles, 12499 points; the piece (no skin point) has 1337 triangles, numbers 20996 to 22332
+the 11 triangles named above stand on 20 points: rows 12177 12200 12201 12202 12224 12418 12452 12453 12455 12456 12457 12458 12490 12491 12492 12493 12494 12495 12497 12498; their parts: [5]
+   triangle 22205: rows [12453, 12452, 12177], parts [5, 5, 5]
+   triangle 22263: rows [12418, 12498, 12200], parts [5, 5, 5]
+   triangle 22265: rows [12497, 12201, 12200], parts [5, 5, 5]
+   triangle 22268: rows [12495, 12494, 12201], parts [5, 5, 5]
+   triangle 22270: rows [12493, 12202, 12201], parts [5, 5, 5]
+   triangle 22271: rows [12493, 12492, 12202], parts [5, 5, 5]
+   triangle 22272: rows [12492, 12491, 12202], parts [5, 5, 5]
+   triangle 22273: rows [12491, 12490, 12202], parts [5, 5, 5]
+   triangle 22328: rows [12458, 12457, 12224], parts [5, 5, 5]
+   triangle 22329: rows [12457, 12456, 12224], parts [5, 5, 5]
+   triangle 22330: rows [12456, 12455, 12224], parts [5, 5, 5]
+the two film files, first primitive of head: old base 1b847a62 12499 points, 22333 triangles, 67 shapes; wt1 f616c3b4 12499 points, 22333 triangles, 67 shapes
+triangles the same in both files: True; the same as the kept record's: True; parts the same: True
+points that differ at rest: 0 (largest 0.0000 in the file's own unit)
+points whose shapes differ: 0 (largest 0.0000)
+of the 20 rows of the named triangles, differing between the two files: 0
+of the piece's 768 points (part not 0), differing at rest: 0; of the skin's 11731: 0
