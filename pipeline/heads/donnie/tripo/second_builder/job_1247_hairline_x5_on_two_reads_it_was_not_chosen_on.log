@@ -1,0 +1,5 @@
+start 6:17:39 AM free 2711 MB rough 0ede6f9a his 0e612e02 record 6c061e9f
+exit 0 6:21:44 AM free 2711 MB
+SUMMARY x5 [21736, 5151, 20431, 4829] over standing at [] ; bars red [] ; bar 1 {'over3mm': 0, 'over2mm': 742, 'greatestMm': 2.95}
+SUMMARY x2 [21726, 5148, 20426, 4827] over standing at [] ; bars red [] ; bar 1 {'over3mm': 0, 'over2mm': 742, 'greatestMm': 2.99}
+SUMMARY all_0p5_QH6 [21917, 5206, 20624, 4879] over standing at [] ; bars red [] ; bar 1 {'over3mm': 0, 'over2mm': 737, 'greatestMm': 2.81}

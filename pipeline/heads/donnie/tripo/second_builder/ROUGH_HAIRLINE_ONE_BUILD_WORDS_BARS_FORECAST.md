@@ -557,3 +557,19 @@ chosen on: the seat's record o2S.film.open with its camera's fovDeg alone set to
 print "bars red" by them for cells over 3 mm: those are not the hairline's bars and are not read as such. No file, no build.
 Forecast: x5 reads not over standing on each of the four (18.6; 37.2; each mirrored). x2 the same. QH6: no forecast.
 If x5 reads over standing on one, I say it first: the rule then meets the line on its own four reads alone.
+
+## 6:22 AM MT, Dec 11: job 1247 read (245 s; disk 2,711 MB before and after): the forecast held, and the check tells little
+SAID FIRST: QH6 (all at 0.5), which MISSED the line at 13.3, also reads NOT over standing on these two reads. So these two
+reads do not tell QH6 from x5; holding on them is weak witness for x5. The two records are copies with fovDeg alone changed;
+no still was drawn at them. They are not the line's and are in no bar.
+MEASURED (qh4/hairline_x5_on_two_reads_it_was_not_chosen_on.job_1247.json), seat px over 1 mm either way in the hairline box,
+reads 18.6; 37.2; 18.6 mirrored; 37.2 mirrored:
+- standing: 22,217; 5,271; 20,684; 4,905
+- x5: 21,736; 5,151; 20,431; 4,829 (under by 481; 120; 253; 76, my subtraction)
+- x2: 21,726; 5,148; 20,426; 4,827 (under by 491; 123; 258; 78, my subtraction)
+- QH6: 21,917; 5,206; 20,624; 4,879 (under by 300; 65; 60; 26, my subtraction)
+Bar 1 by count as in job 1245: x5 0 over 3 mm, 742 over 2 mm, 2.95 mm.
+STATED, not counted: the line's miss by QH6 lies at 13.3 alone of the six fovs read (26.3 and these two do not show it); 13.3
+is the one read where part of the box is out of the picture (26,305 px at 13.3 is less than the square of the fovs asks beside
+10,917 at 26.3). No other seat stands in a record on this machine (o1S and o2S hold the same place and aim).
+x5 stays a count; no build without the lead's word (B6186 (5)).
