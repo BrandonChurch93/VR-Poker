@@ -4347,5 +4347,24 @@ differ at all. So the moves the counts of 6:13 and 6:21 PM stood on lie within 0
 MEASURED (the scratch writer WITHOUT --out, record `qh4/hairline_qh5_writer_without_out.json`): rows named 36; rows whose
 bytes would differ 36; bytes that would differ 298; the moves differ from the record by at most 0.0 mm; the accessor's
 min and max stay. NO file written; the standing rough reads 0ede6f9a after it.
-Job 1172 (words above, 6:22 PM): the five bars on this record by job 1170's tool unchanged (--times 1: the record whole
+Job 1172 (words above, 6:23 PM): the five bars on this record by job 1170's tool unchanged (--times 1: the record whole
 in float64 and the same places rounded to float32 again must agree), then the px toward his and from his by part.
+
+## 6:29 PM MT, Dec 10: job 1172 read (271 s): QH5 on its own float32 record: the numbers of 6:21 PM, each one
+
+MEASURED by count in memory on the standing rough 0ede6f9a against his file 0e612e02, on `qh4/hairline_qh5_float32.json`
+(records `qh4/hairline_qh5_five_bars.json`, `qh4/hairline_qh5_px_toward_his_by_part.json`, from commit a35f2adbf, 0 files
+differing). The record whole in float64 and the same places rounded to float32 again agree in every number.
+- bar 1: his seen points over 3 mm 0; over 2 mm 714; greatest 2.81 mm. Met.
+- bar 2: turned over 0; newly against normals 0; area 0: 0; places split 0. Met.
+- bar 3: outside the box 0; greatest move 1.419 mm; moves over 1.5 mm 0. Met.
+- bar 4: 538; 1,092 (26.3); 2,149; 3,179 (13.3) against 554; 1,187; 2,209; 3,366. Met.
+- bar 5: mirrored 482; 1,197; 1,905; 3,287 against 482; 1,281; 1,921; 3,488. Met; the first AT its bar, room 0.
+- px toward his / from his above the brows: over 0.25 mm 1,258 / 1,144; 1,564 / 2,569; mirrored 1,186 / 1,135;
+  1,545 / 2,700; over 1 mm 84 / 57; 171 / 29; mirrored 89 / 53; 154 / 46. Temples: 814 / 141; 3,404 / 546; 855 / 109;
+  3,481 / 465.
+These are the numbers mailed at 6:21 PM, each one; the rounding found at 6:23 PM changed none of them. QH5's forecast
+stands on its own float32 record. The steps' job for QH5 is written and NOT RUN
+(`job_hairline_qh5_steps_1_and_2_the_write_and_the_five_bars_NOT_RUN_WITHOUT_THE_LEADS_WORD.sh`; without its argument it
+exits 2 and writes nothing: tried, exit 2, no file in /dev/shm/t).
+A count, not a measurement of a file. No head file written; nothing built; the ONE build unspent; no bar moved.

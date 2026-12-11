@@ -198,3 +198,11 @@ STATED: if the ONE build is given to the hairline, QH5 is the rule I would write
 the brows; the steps are those written for QH4 (the write, the file's own five bars, the fit, the gates and rows on both
 drawers beside the standing, the stills, the sheet by lot). The ONE build stays unspent; nothing is built without the
 lead's word.
+
+## Added 6:29 PM MT, Dec 10: QH5's forecast stands on its own float32 record (job 1172)
+
+MEASURED: `qh4/hairline_qh5_float32.json` holds QH5's 36 places as a float32 file would hold them: 29 keep QH4's place bit
+for bit; the 7 are shortened from the float32 values; greatest move 1.419 mm, mean 0.622 mm. Counted again on it, every
+number of the table above stands (job 1172). The scratch writer WITHOUT --out says: rows 36, bytes that would differ 298,
+the accessor's min and max stay; no file written. The job for steps 1 and 2 of QH5 is written and NOT RUN; it stops
+without the lead's word. (The counts of 6:13 and 6:21 PM stood on moves within 0.0000075 mm of these: NOT_MET.md, 6:23 PM.)
