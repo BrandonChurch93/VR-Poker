@@ -1,0 +1,53 @@
+thing-starts with the cloth in a thing: 460; PAST 246; NOT DECIDED 214
+  ashtray: PAST 78, NOT DECIDED 42
+  dice.0: PAST 107, NOT DECIDED 3
+  dice.1: PAST 30, NOT DECIDED 0
+  glass.You: PAST 11, NOT DECIDED 129
+  roll.You.0: PAST 13, NOT DECIDED 37
+  whiskey_bottle: PAST 7, NOT DECIDED 3
+UNIT dice 2 right, glass.You: X 12 to 22 ticks before the hold; Lmin + 3 = 12; PAST 1, NOT DECIDED 9
+UNIT dice 2 left, dice.0: X 7 to 16 ticks before the hold; Lmin + 3 = 16; PAST 10, NOT DECIDED 0
+UNIT dice 3 right, ashtray: X 11 to 20 ticks before the hold; Lmin + 3 = 17; PAST 7, NOT DECIDED 3
+UNIT dice 3 left, roll.You.0: X 12 to 21 ticks before the hold; Lmin + 3 = 14; PAST 1, NOT DECIDED 9
+UNIT dice 3 left, ashtray: X 10 to 19 ticks before the hold; Lmin + 3 = 14; PAST 4, NOT DECIDED 6
+UNIT dice 5 right, glass.You: X 15 to 25 ticks before the hold; Lmin + 3 = 15; PAST 1, NOT DECIDED 9
+UNIT dice 5 left, dice.0: X 9 to 18 ticks before the hold; Lmin + 3 = 19; PAST 10, NOT DECIDED 0
+UNIT dice 6 right, ashtray: X 12 to 20 ticks before the hold; Lmin + 3 = 20; PAST 10, NOT DECIDED 0
+UNIT dice 6 left, roll.You.0: X 12 to 22 ticks before the hold; Lmin + 3 = 17; PAST 6, NOT DECIDED 4
+UNIT dice 6 left, ashtray: X 11 to 20 ticks before the hold; Lmin + 3 = 17; PAST 7, NOT DECIDED 3
+UNIT dice 7 right, ashtray: X 11 to 20 ticks before the hold; Lmin + 3 = 16; PAST 7, NOT DECIDED 3
+UNIT dice 7 left, ashtray: X 7 to 16 ticks before the hold; Lmin + 3 = 12; PAST 6, NOT DECIDED 4
+UNIT dice 8 right, glass.You: X 14 to 24 ticks before the hold; Lmin + 3 = 13; PAST 0, NOT DECIDED 10
+UNIT dice 8 right, whiskey_bottle: X 8 to 17 ticks before the hold; Lmin + 3 = 13; PAST 7, NOT DECIDED 3
+UNIT dice 8 left, dice.1: X 8 to 17 ticks before the hold; Lmin + 3 = 17; PAST 10, NOT DECIDED 0
+UNIT dice 9 right, glass.You: X 15 to 24 ticks before the hold; Lmin + 3 = 14; PAST 0, NOT DECIDED 10
+UNIT dice 9 left, dice.0: X 9 to 18 ticks before the hold; Lmin + 3 = 18; PAST 10, NOT DECIDED 0
+UNIT dice 9 left, dice.1: X 9 to 18 ticks before the hold; Lmin + 3 = 18; PAST 10, NOT DECIDED 0
+UNIT dice 10 right, glass.You: X 15 to 26 ticks before the hold; Lmin + 3 = 16; PAST 1, NOT DECIDED 9
+UNIT dice 10 left, dice.0: X 9 to 18 ticks before the hold; Lmin + 3 = 20; PAST 10, NOT DECIDED 0
+UNIT dice 12 right, glass.You: X 13 to 23 ticks before the hold; Lmin + 3 = 13; PAST 1, NOT DECIDED 9
+UNIT dice 13 right, glass.You: X 14 to 25 ticks before the hold; Lmin + 3 = 14; PAST 1, NOT DECIDED 9
+UNIT dice 13 left, dice.0: X 8 to 17 ticks before the hold; Lmin + 3 = 17; PAST 10, NOT DECIDED 0
+UNIT darts 5 right, glass.You: X 14 to 24 ticks before the hold; Lmin + 3 = 14; PAST 1, NOT DECIDED 9
+UNIT darts 5 left, dice.0: X 9 to 18 ticks before the hold; Lmin + 3 = 17; PAST 9, NOT DECIDED 1
+UNIT darts 6 right, glass.You: X 14 to 24 ticks before the hold; Lmin + 3 = 14; PAST 1, NOT DECIDED 9
+UNIT darts 6 left, dice.0: X 9 to 18 ticks before the hold; Lmin + 3 = 17; PAST 9, NOT DECIDED 1
+UNIT darts 7 right, glass.You: X 14 to 24 ticks before the hold; Lmin + 3 = 14; PAST 1, NOT DECIDED 9
+UNIT darts 7 left, dice.0: X 9 to 18 ticks before the hold; Lmin + 3 = 17; PAST 9, NOT DECIDED 1
+UNIT darts 7 left, dice.1: X 8 to 17 ticks before the hold; Lmin + 3 = 17; PAST 10, NOT DECIDED 0
+UNIT darts 8 right, ashtray: X 12 to 21 ticks before the hold; Lmin + 3 = 19; PAST 9, NOT DECIDED 1
+UNIT darts 8 left, roll.You.0: X 11 to 21 ticks before the hold; Lmin + 3 = 15; PAST 4, NOT DECIDED 6
+UNIT darts 8 left, ashtray: X 10 to 19 ticks before the hold; Lmin + 3 = 15; PAST 6, NOT DECIDED 4
+UNIT quarters 2 right, glass.You: X 13 to 22 ticks before the hold; Lmin + 3 = 12; PAST 0, NOT DECIDED 10
+UNIT quarters 2 left, dice.0: X 7 to 15 ticks before the hold; Lmin + 3 = 16; PAST 10, NOT DECIDED 0
+UNIT quarters 6 right, glass.You: X 13 to 23 ticks before the hold; Lmin + 3 = 13; PAST 1, NOT DECIDED 9
+UNIT quarters 6 left, dice.0: X 8 to 16 ticks before the hold; Lmin + 3 = 16; PAST 10, NOT DECIDED 0
+UNIT quarters 7 right, ashtray: X 11 to 20 ticks before the hold; Lmin + 3 = 17; PAST 7, NOT DECIDED 3
+UNIT quarters 7 left, roll.You.0: X 11 to 21 ticks before the hold; Lmin + 3 = 13; PAST 1, NOT DECIDED 9
+UNIT quarters 7 left, ashtray: X 9 to 19 ticks before the hold; Lmin + 3 = 13; PAST 4, NOT DECIDED 6
+UNIT quarters 8 right, glass.You: X 15 to 25 ticks before the hold; Lmin + 3 = 16; PAST 1, NOT DECIDED 9
+UNIT quarters 8 left, dice.0: X 7 to 16 ticks before the hold; Lmin + 3 = 19; PAST 10, NOT DECIDED 0
+UNIT quarters 13 right, glass.You: X 12 to 21 ticks before the hold; Lmin + 3 = 12; PAST 1, NOT DECIDED 9
+UNIT quarters 17 right, ashtray: X 10 to 20 ticks before the hold; Lmin + 3 = 17; PAST 7, NOT DECIDED 3
+UNIT quarters 17 left, roll.You.0: X 11 to 21 ticks before the hold; Lmin + 3 = 13; PAST 1, NOT DECIDED 9
+UNIT quarters 17 left, ashtray: X 9 to 19 ticks before the hold; Lmin + 3 = 13; PAST 4, NOT DECIDED 6

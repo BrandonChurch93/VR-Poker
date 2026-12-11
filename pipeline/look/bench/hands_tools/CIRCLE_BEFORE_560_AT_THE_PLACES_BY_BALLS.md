@@ -60,3 +60,22 @@ the circle allows. That is a sum on balls. The cloth read does not confirm or de
 
 `sleeve_line/circle_places.py`, `circle_places.txt` (one line a unit); `circle_sets.py` (the counts above);
 `circle_check.txt`, `places.check.json` (the check on the port); `first_in.py`.
+
+## Added at 4:57 PM MT: a bracket on miss 3, by file, by sum and by print (`sleeve_line/bracket.py`, `.txt`)
+
+Not a read. It sets the print's ticks before the hold against the sum's ticks before the reach ends.
+
+- BY FILE (`src/hands/sources/scripted.ts`): the take is a look (0.1 to 0.2 s), one reach, a pause of
+  `holdBeforeGrabSeconds` (0.05 to 0.2 s: 3 to 12 ticks), then the phase that closes and holds; a phase's
+  `holds` is set on its first tick (line 760). So the reach ends 4 ticks or more before the hold. That the take
+  has one reach and none from over is BY RECORD at place 1 (from over in 0 of 110 takes) and, for the other
+  places, BY FILE alone (`fromOver` asks the thing's kind and the grip, not its place).
+- BY SUM the wrist is last under 560 mm L ticks before the reach ends, L from Lmin to Lmax for the unit; its
+  first tick at or past 560 mm is then Lmin + 3 ticks or more before the hold.
+- So a start whose first tick with the cloth in a thing is X ticks before the hold (BY PRINT) with
+  X <= Lmin + 3 has that tick at or after the wrist passed 560 mm: PAST. Otherwise NOT DECIDED: the file gives
+  no firm most for the ticks from the reach's end to the hold as the tool sees it.
+- Of 460 thing-starts with the cloth in a thing: PAST 246, NOT DECIDED 214. By thing: dice.1 30 and 0; dice.0
+  107 and 3; the ashtray 78 and 42; his roll 13 and 37; the bottle 7 and 3; glass.You 11 and 129.
+- For glass.You, the thing of the NOT MET list's (a), the bracket decides 11 of 140 starts. The line in the
+  tool's print (the wrist's distance at the first tick inside) would decide all; it waits on the lead's word.
