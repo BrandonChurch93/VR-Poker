@@ -1,0 +1,36 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/dark_px_points_colour_by_draw_on_a_head_not_fitted.py",
+ "firstLine": "A READ OF A HEAD FILE NOT FITTED: no step of the join's fit ran (no neck step, no mouth's piece).",
+ "which": "band",
+ "pxFrom": "band_over_the_tooth_tops.py",
+ "still": {
+  "file": "rough.laugh.png",
+  "sha256": "0197e8581e696ecb1e84ad8f7bc75a10babf93d27ac487145965b232eac06a98"
+ },
+ "head": {
+  "file": "w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "tier": "rough"
+ },
+ "trianglesThatOwnTexels": 7241,
+ "box": "700,515,885,615",
+ "pxInAll": 94,
+ "byKind": {
+  "the head's draw, a row that owns no texels (lining)": {
+   "px": 78,
+   "meanLumInTheStill": 0.5,
+   "pxWithAPointsColour": 78,
+   "meanOfThePointsColour": 0.014,
+   "pxWithItUnder0p1": 78,
+   "pxWithIt0p9OrOver": 0
+  },
+  "the head's draw, a row that owns texels (skin)": {
+   "px": 16,
+   "meanLumInTheStill": 6.4,
+   "pxWithAPointsColour": 16,
+   "meanOfThePointsColour": 0.202,
+   "pxWithItUnder0p1": 13,
+   "pxWithIt0p9OrOver": 3
+  }
+ }
+}

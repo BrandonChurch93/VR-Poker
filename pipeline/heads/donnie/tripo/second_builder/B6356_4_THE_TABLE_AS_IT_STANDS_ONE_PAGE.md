@@ -70,6 +70,14 @@ points to a block at its foot. Nothing is built.
     run stopped and made no number. Two more forecast lines missed
     on the band's ss read: skin 5 (I wrote 10 to 20), draw mouth 1
     (I wrote 0).
+17. Added 1:33 PM MT: three reads on the same px. (a) A miss in my
+    design: his trace names only front sides on the head's draw,
+    so my read of "which side shows" could say nothing of sides.
+    (b) Forecast missed: the colour picture at the lining's px is
+    not dark (Lum 142 to 159; I wrote under 10); film's skin 55
+    to 57 (I wrote over 60). (c) Forecast missed on rough's skin:
+    35 of its 51 dark px stand on points whose own colour reads
+    under 0.1 (I wrote 0.9 or over).
 
 ## The 169 rows red by value on the standing folder
 
@@ -274,6 +282,13 @@ moved (B6402 (4)); the classes above stand as they were.
   13, skin 3; rough's line 141: lining 117, mouth 13, skin 11;
   rough's band 74: lining 68, skin 5, mouth 1. Both drawers added:
   the line's 341 dark px, lining 251; the band's 168, lining 146.
+- What makes the lining's px near black there (1:33 PM MT, by file,
+  NOT FITTED): the colour picture at their place reads Lum 142 to
+  159; the head file's own points' colour (COLOR_0) reads 0.014
+  to 0.031: under 0.1 at 248 of the line's 251 lining px and 146
+  of the band's 146. Whether the page's material multiplies by it
+  is STATED of the format, not measured on the page. No points'
+  colour is changed; nothing is offered as a trial.
 - Eyes' discs' hue 2 (rough): the file before commit 08250668e
   reads 0.3 deg from F3's, the file at it 60.5 (read 2).
 

@@ -2000,3 +2000,36 @@ the three points of the triangle drawn at each px. File and
 traces only; nothing is built or repainted.
 Forecast, not sure: the lining's px read a points' colour under
 0.1 (over nine in ten of them), the skin's px 0.9 or over.
+
+RUN (1:33 PM MT), six prints, HEAD FILES NOT FITTED. MEASURED by file:
+the mean of the three points' own colour (COLOR_0, 0 to 1) of the
+triangle drawn at each dark px:
+
+| Read | Lining px | Mean | Under 0.1 | Skin px | Mean | Under 0.1 | 0.9 or over |
+|---|---|---|---|---|---|---|---|
+| Film's line, gl | 14 | 0.016 | 14 | 6 | 1.000 | 0 | 6 |
+| Film's line, ss | 13 | 0.016 | 13 | 3 | 1.000 | 0 | 3 |
+| Rough's line, gl | 107 | 0.024 | 106 | 19 | 0.380 | 12 | 7 |
+| Rough's line, ss | 117 | 0.031 | 115 | 11 | 0.464 | 6 | 5 |
+| Rough's band, gl | 78 | 0.014 | 78 | 16 | 0.202 | 13 | 3 |
+| Rough's band, ss | 68 | 0.014 | 68 | 5 | 0.214 | 4 | 1 |
+
+Added by tool: the line's lining px under 0.1: 248 of 251; the
+band's 146 of 146. Rough's skin px under 0.1: the line's 18 of 30,
+the band's 17 of 21. Film's skin px 0.9 or over: 9 of 9.
+Forecast held on the lining (over nine in ten under 0.1) and on
+film's skin. MISSED on rough's skin: I wrote 0.9 or over; 35 of
+its 51 px stand on triangles whose points read under 0.1.
+What it says: at the dark line and the band, on the head files as
+they stand, the lining is drawn where the colour picture is not
+dark (142 to 159) and the head file's own points' colour is near
+0 (0.014 to 0.031). The near black there is the head file's
+points' colour, if the page's material multiplies by it (STATED
+of the glTF format and of three's loader; NOT measured on the
+page). The points' colour is the head file's own (fit.py carries
+it as C; first builder's), not Brandon's paint and not the mouth's
+piece's.
+Not done and not offered as a trial: any change of a points'
+colour. B5784 (no film byte), "build nothing in the mouth" and
+B6385 stand. The three rows stay red; their notes name no owner.
+Records: b6437/points_colour.{line,band}.{film,rough}.{gl,ss}.not_fitted.json.
