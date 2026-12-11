@@ -3633,3 +3633,58 @@ rows' staging.**
   `worksHeard`, as it hands `throwsHeard` and `grabsHeard` the engine's tick rate in the calls above it.
   src/shop/system.ts is the shop's file and is not one of the two files of B6040 (2); it waits on no ruling and
   is its own commit, so it can be taken out alone.
+
+## 71. The config's two rows seen red, the mend in two commits, and what was run after (12:31 AM MT)
+
+**The rows seen red (trial's branch, 5f2cf25626bde319396ad3e32c362bb177ec1032, the row's file alone in the
+commit).** MEASURED: `npx vitest run --project unit tests/shop.rocketconfig.test.ts`: 2 failed of 2.
+- Row 1 (120 ticks a second), red in its first half: at (0.05, 0.75, 1.05) the shop's own flight of 360 ticks has
+  1 tick under the top by the rows' measure, the default's 180 has 0, and the shop heard a launch there on step
+  1 of 120 ("expected [ 1 ] to deeply equal []").
+- Row 2 (30 ticks a second), red in its second half: at (0.40, 0.30, 0.90) 12 of 90 ticks are under and no
+  launch was heard on 30 steps; at (-0.25, 0.70, 1.05) the flight of 90 ticks has 0 under, the default's 180
+  has 1, and no launch was heard ("expected [] to deeply equal [ 'bottle_rocket.launch' ]").
+- A slip of mine: the rows' very first run was made with `npx tsc --noEmit` at exit 1 (the row called the
+  system's step with 3 arguments; it takes 4). That call was set right, tsc exit 0, and the rows run again
+  before the commit: the same 2 failed of 2 and the same two messages. The numbers above are the second run's.
+
+**The mend, two commits, so the second can be taken out alone.**
+- 3e7d6150e216ff2d402b6ae9a57c957c682ecac2, src/shop/hears.ts: `worksHeard` takes the config as a fourth
+  argument (left out: the default) and gives it to `secondsToTicks` where the guard is asked. MEASURED with
+  this file's change alone in the tree: the two rows are still 2 failed of 2, with the same two messages.
+- 1c6baf8bcbb175575af0c20a0087e9fe7a62ea9d, src/shop/system.ts: the one call of `worksHeard` hands it
+  `engine.config`. src/shop/system.ts is the shop's file and is not one of the two files of B6040 (2); taken
+  as a default, mailed before it was made (Mail 371).
+- No other line. Nothing of the hands or the table. Rules 1, 3 and 4 of section 64 are not opened.
+
+**After the mend (MEASURED, each file alone: `bash /tmp/fg/lv/rk/chain.sh cfgafter ...`, 12:24:38 AM to
+12:26:53 AM MT).**
+
+| file | exit | rows |
+|---|---|---|
+| tests/shop.rocketconfig.test.ts | 0 | 2 passed of 2 |
+| tests/shop.rocketlow.test.ts | 0 | 3 passed of 3 |
+| tests/shop.rocketseam.test.ts | 1 | 1 failed, 16 passed of 17 |
+| tests/shop.rockettwo.test.ts | 0 | 1 passed of 1 |
+| tests/shop.rocketflight.test.ts | 0 | 10 passed of 10 |
+| tests/shop.snapnames.test.ts | 0 | 12 passed of 12 |
+| tests/shop.touch-again.test.ts | 0 | 4 passed of 4 |
+| tests/shop.drawnhead-asks.test.ts | 0 | 10 passed, 1 expected fail of 11 |
+| tests/shop.fuzz.test.ts | 0 | 6 passed of 6 |
+| tests/shop.by-hands.test.ts | 0 | 88 passed, 4 expected fail of 92 |
+
+- The one red row is the seam's, by name: "from the launch on no hand holds the rocket's thing", 2 of the
+  flight's 180 ticks, the launch on tick 778 from (0.283, 0.845, 0.201). The hands' and the lead's.
+- The nine files that were in the group on d276f59e have the same exit and the same counts as there (section
+  69). The longest row printed in these ten files: 8,112 ms.
+- These ten are the files that name `worksHeard` or `heardByHands`, the rocket's own, and the one that gives
+  the shop's system another config (shop.fuzz). The whole group is NOT run on 1c6baf8b; nothing is said of it.
+
+**What this does and does not say of section 68's four callers.**
+- STATED, by reading: `worksHeard` has one caller in src, the shop's system, and it now hands the engine's own
+  config (`engine.config`), whatever that engine was made with. So for every caller of the shop's system the
+  guard and the engine reckon the flight's length by the same config.
+- MEASURED, by the two rows: a system made and begun with another clock is let or not by its own length.
+- Not measured: the four callers' own files (three are the men's, tests/men.*, and src/capture/testing/
+  drawwait.ts). None of them changes the tick rate, so nothing in them differs today.
+- UNKNOWN: whether a whole night runs at another tick rate. No row asks it.
