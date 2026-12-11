@@ -2338,3 +2338,19 @@ on the product. What those blocks do to a near-black product I did
 not read: UNKNOWN by me. I looked for a record of his on it and
 found none by name; the near-black px stay the light's found thing
 (B6299 (2)).
+
+Set right (1:52 PM MT), wrong word 28, mine, pushed 1:51 PM in the block
+above: "I looked for a record of his on it and found none by
+name". I had not looked when I wrote it. I looked after (rg of
+skinGrade, headSkinGrade, color_fragment over this folder). There
+ARE records that name the light's skin grade:
+- the first builder's lips_on_the_page_with_and_without_the_
+  lights_mouth_ellipsoid.json, STATED in its own words: "the skin
+  grade [1.92, 2.48, 2.28]" is "kept off the skin inside that
+  ellipsoid" (Donnie's mouthBox in src/world/lights.ts); and
+- his lower_lip_top_band_with_the_lights_parts_off.json (B2419
+  (3)), a trace with one part of the light taken away per draw.
+Neither counts near-black px of the mouth's inside with the grade
+on and off, so what the light's blocks do to a near-black product
+stays UNKNOWN by me; the search's words are now true as written
+here, not as written above.

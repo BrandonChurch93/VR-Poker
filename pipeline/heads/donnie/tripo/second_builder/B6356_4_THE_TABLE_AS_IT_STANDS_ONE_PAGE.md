@@ -117,6 +117,12 @@ points to a block at its foot. Nothing is built.
     first builder's record (line_px_on_the_join_painted_parts.json:
     177 of the line's 178 dark px change when the 244 points of
     marks 3, 4, 5 are painted green). Film and ss: no record found.
+25. Added 1:52 PM MT, wrong word 28 (long paper, pushed 1:51 PM): I
+    wrote "I looked for a record of his on it and found none"
+    before I had looked. Looked after: two records of his name the
+    light's skin grade (kept off inside the mouth's ellipsoid);
+    neither counts near-black px with it on and off. Set right in
+    2 minutes.
 
 ## The 169 rows red by value on the standing folder
 
