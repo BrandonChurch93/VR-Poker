@@ -34,7 +34,7 @@ MY FORECAST (pushed first, 272d3847da975ffd7555437a9ce2574e4d9a4e72) AGAINST WHA
  3. "Half or more of the steps over 2.0 hold a collection": WRONG in A (0 of 1). In B there was nothing to count. "Fewer than 6 steps over 2.0 in each": HELD (1 and 0).
  4. "No worst over 5 ms": HELD (the highest 2.893).
 
-WHAT THE TWO PROBES TOGETHER SHOW, and no more: two steps over 2.0 ms seen in 64,800 probed steps of seed 2 and 1987 (first probe: 1 of 21,600, tick 4,868, 2.730 ms, a scavenge of 1.646 ms inside; this copy: 1 of 43,200, tick 5,456, 2.893 ms, no collection inside). Both fell in seed 2's third run, at depth 3. Neither tick is one of the red reading's three (6,064, 6,504, 4,048). The two slow steps do not share a cause by these counts.
+WHAT THE TWO PROBES TOGETHER SHOW, and no more: two steps over 2.0 ms seen in the 64,800 steps probed with the wrappers left on, and 0 in the 43,200 steps with the step put back (first probe: 1 of 21,600, tick 4,868, 2.730 ms, a scavenge of 1.646 ms inside; this copy: 1 of 43,200, tick 5,456, 2.893 ms, no collection inside). Both fell in seed 2's third run, at depth 3. Neither tick is one of the red reading's three (6,064, 6,504, 4,048). The two slow steps do not share a cause by these counts.
 UNKNOWN: the cause of the red reading of 3:01:53 PM Dec 10; whether the wrappers left on bear on it (one reading each: 1 of 6 against 0 of 6); what stood inside tick 5,456 (the copy keeps no count of the step's work there).
 NOT READ: how many steps under 2.0 hold a collection; the longest single scavenge; a second reading of A or of B.
 
