@@ -1,0 +1,23 @@
+c126 words and forecast, the second mouth's builder, on B6585 (1). Pushed before the draw. The clock is in the push's line.
+WHAT: one film page draw on bcbbbe7c with the base film (sha 1b847a62), in a scratch copy of my page test alone (c126.build.py).
+One trace still more: the stored normal, the lamp L5 man-fill-donnie at strength 0 on the page, put back after. One process.
+The lamps' file is not opened and stands in no commit of mine. Nothing of it is offered. The lamp stays the light's owner's.
+The row's 480 s is kept. The disk floor is kept (the chain starts at 3,250 MB or over and stops under 3,050).
+FORECAST, both ways as worded in Mail 493:
+WAY A. The 7 px of the +x end stay as they are (each within 3 Lum of the first still): L5 does not reach them, my cone read
+  stands, and the fall on turned lies in the shader's terms that read the normal or in shadow.
+WAY B. They fall: L5 does reach them, my cone read is off by 0.4 degrees or more, and the fall at the +x end on turned is
+  L5's light lost by the turn.
+K1. I forecast WAY B: 5 or more of the 7 px fall by 8 Lum or more. My reasons are after the fact (the order on 7 px; by hand,
+  the whole L5 taken off gives 41 and 43 Lum at 256,533 and 258,532 where the page read 42 and 43 on turned). My sum says WAY A.
+  Between the two (some fall 3 to 8): neither way; I say so.
+K2. The low end's 19 px: the mean falls by 3 Lum or more (my sum lets a share of 0.03 of L5 through there; about 4 Lum).
+K3. Row 1 by the rule on the still with L5 off: 33 dark px or more, in 15 columns or more.
+K4. The lamp: exactly one light named man-fill-donnie; strength before 1.88; right after the still 0; put back, stands as it was.
+K5. The tool's own check: this draw's first block against c124's first block: 0 px differ.
+K6. The run: 8 failed, 8 passed; red by place 1, 5, 7, 8, 9, 12, 13, 15; place 1 red by its own count (33 dark px in 15
+  columns), NOT by time-out: one still is about 61 s where c124's four cost 245 s. I do not know place 1's own time; if it
+  times out, it is a miss of mine.
+K7. The draw takes 650 to 720 s. Disk lowest 3,150 MB or over.
+READ: c126r.py <page_c126.film.log> <page_c124.film.log> <page_c115.film.log> <limit>, pushed before its run.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
