@@ -1,0 +1,9 @@
+Line 4, the far dots, rough: the 13 dots and the 7 px beside them, the margins. Written at 8:57:52 PM MT Dec 10, before any number of it.
+No make, no draw, no bar moved. Nothing carried, placed or named. No road is named. A PRINT, NO BAR, for the lead's ruling on paper.
+THE READ: t2_dots22.py = t2_dots19.py with its px list, one label and one line's end changed; the old base's own file 695d329a, samples y
+ turned over. For each of the 20 px that dots17 says the turned read draws (13 dots; 7 more: tick 71: 445,362 446,356 447,355 451,350;
+ tick 100: 442,353; tick 125: 691,360 691,361), at each sample: the hidden triangle, by how many mm it stands BEFORE the skin by the
+ turned read, and by how many mm BEHIND the skin it stands truly. The mm are along the eye's line (the far frame's, about 1.2 m away),
+ not head-file mm across the piece; I say so here so no one reads them as B5639's depths.
+WHAT IT IS FOR: the lead's paper. A small margin by the turned read would mean a hair's move could end the dot; a large one would not.
+ I name no road from it. No count of this print is a bar.
