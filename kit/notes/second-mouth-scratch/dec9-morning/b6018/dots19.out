@@ -1,0 +1,85 @@
+Line 4, the far dots, rough: the one px where the turned read's list and the still's differ, 661,384 at tick 71. Three prints, no bar.
+Written at 8:57:16 PM MT Dec 10. Disk 3234 MB. No make, no draw, no bar moved. Nothing carried, placed or named. No road is named.
+Words and tool before each run: 42466ae2 (dots19), 3b9ddfde (dots20), 7b4aa915 (dots21). The old base's own file 695d329a, y turned over.
+RED FIRST
+1. Line 4 stays NOT MET: the dots are drawn, 6, 1, 4, 2 against 0. These prints take none away.
+2. What the px is, is LIKELY and not shown: I do not run the GL's 32-bit sums. Case (a) of dots21.words.txt, as written before the run.
+3. MEASURED (python3 t2_dots19.py): at 661,384 three samples have the skin's front nearest and the piece 38 mm behind. At sample
+   .625 .125 the piece's triangle 11775 (part 5) is nearest in BOTH reads, 160.4 mm before the one all-skin triangle that covers it
+   (6983, a back, the head's far side). So on my grid the skin's front does not cover that sample.
+4. MEASURED (python3 t2_dots20.py): the skin's front triangle 6452 stands OUTSIDE that sample by 0.0055 px on my grid and INSIDE by
+   0.0043 px unrounded. The skin's back triangle 3989 has the same two numbers: the edge they share is a fold's outline.
+5. MEASURED (python3 t2_dots21.py): corner 6463 of that edge stands at x 10586.5001 sixteenths: 0.0001 of a sixteenth from the half
+   where the rounding turns. Rounded the other way, the rule covers the sample with 6452, and the piece is not seen there.
+   A 32-bit place near 10,576 sixteenths has a last figure near 0.001 of a sixteenth: ten times that 0.0001. No other corner of the
+   three triangles turns the rule's answer by one step.
+6. So the 1 px rests on one corner whose x lies on the rounding's turn to one part in ten thousand of a sixteenth: my 64-bit sums round
+   it down, and a 32-bit sum may round it up. It is my trust line "32-bit against 64-bit" met in one px. LIKELY, not shown.
+7. 451,367 at tick 100 (in the true read's list alone): the piece is nearest truly at ONE sample (.875 .625, head 11817), and by the
+   turned read the skin's back 3777 stands 0.605 mm before it: the turned read does not draw it, and the still does not show it.
+   One more px that goes with the turned read and against the true one.
+UNKNOWN: a card's GL; which browser of build 1255 the run launches; the GL's own sums.
+THE PRINTS: dots19.raw, then dots20.raw, then dots21.raw
+tick 71, px 661,384 (foretold, not shown by the still):
+   sample 0.375 0.875: covering 3 all-skin, 1 of the piece or teeth; nearest truly head 3998 (part 0 0 0); nearest by the turned read head 3998 (part 0 0 0); best piece head 11775 (part 5 5 5) stands 38.842 mm behind the best skin by the turned read
+   sample 0.875 0.625: covering 3 all-skin, 1 of the piece or teeth; nearest truly head 3998 (part 0 0 0); nearest by the turned read head 3998 (part 0 0 0); best piece head 11775 (part 5 5 5) stands 38.922 mm behind the best skin by the turned read
+   sample 0.125 0.375: covering 3 all-skin, 1 of the piece or teeth; nearest truly head 6451 (part 0 0 0); nearest by the turned read head 6451 (part 0 0 0); best piece head 11775 (part 5 5 5) stands 38.204 mm behind the best skin by the turned read
+   sample 0.625 0.125: covering 1 all-skin, 1 of the piece or teeth; nearest truly head 11775 (part 5 5 5); nearest by the turned read head 11775 (part 5 5 5); best piece head 11775 (part 5 5 5) stands 160.437 mm before the best skin by the turned read
+   IN ONE LINE: the piece or the teeth nearest by the turned read at 1 of 4 samples; samples no all-skin triangle covers 0; samples where a second skin triangle stands before a piece that is before another skin 3
+tick 100, px 451,367 (foretold, not shown by the still):
+   sample 0.375 0.875: covering 3 all-skin, 2 of the piece or teeth; nearest truly head 3772 (part 0 0 0, its back); nearest by the turned read head 3772 (part 0 0 0, its back); best piece head 11816 (part 5 5 5) stands 0.153 mm behind the best skin by the turned read
+   sample 0.875 0.625: covering 3 all-skin, 2 of the piece or teeth; nearest truly head 11817 (part 5 5 5); nearest by the turned read head 3777 (part 0 0 0, its back); best piece head 11817 (part 5 5 5) stands 0.605 mm behind the best skin by the turned read
+   sample 0.125 0.375: covering 3 all-skin, 2 of the piece or teeth; nearest truly head 3772 (part 0 0 0, its back); nearest by the turned read head 3772 (part 0 0 0, its back); best piece head 11817 (part 5 5 5) stands 0.318 mm behind the best skin by the turned read
+   sample 0.625 0.125: covering 3 all-skin, 2 of the piece or teeth; nearest truly head 3777 (part 0 0 0, its back); nearest by the turned read head 3777 (part 0 0 0, its back); best piece head 11817 (part 5 5 5) stands 0.642 mm behind the best skin by the turned read
+   IN ONE LINE: the piece or the teeth nearest by the turned read at 0 of 4 samples; samples no all-skin triangle covers 0; samples where a second skin triangle stands before a piece that is before another skin 4
+== IN ALL, no bar
+foretold, not shown by the still: 2 px; the piece nearest by the turned read at one sample or more at 1 px (661,384); a sample no all-skin triangle covers at 0 px
+tick 71, px 661,384, sample 0.625 0.125 (y turned over): the 8 triangles of the head nearest to covering it
+   head 11775 (part 5 5 5; no skin; front): inside by +2.2526 px on the grid, +2.2541 px unrounded; the rule covers it: yes; its plane there stands 1181.4 mm from the eye
+   head  6983 (part 0 0 0; all skin; back): inside by +2.2238 px on the grid, +2.2017 px unrounded; the rule covers it: yes; its plane there stands 1341.9 mm from the eye
+   head 10094 (part 6 6 6; no skin; back): inside by +0.9975 px on the grid, +1.0129 px unrounded; the rule covers it: yes; its plane there stands 1402.5 mm from the eye
+   head  3989 (part 0 0 0; all skin; back): inside by -0.0055 px on the grid, +0.0043 px unrounded; the rule covers it: no; its plane there stands 1143.5 mm from the eye
+   head  6452 (part 0 0 0; all skin; front): inside by -0.0055 px on the grid, +0.0043 px unrounded; the rule covers it: no; its plane there stands 1143.6 mm from the eye
+   head  6451 (part 0 0 0; all skin; front): inside by -0.0269 px on the grid, -0.0137 px unrounded; the rule covers it: no; its plane there stands 1143.5 mm from the eye
+   head  6457 (part 0 0 0; all skin; back): inside by -0.0651 px on the grid, -0.0418 px unrounded; the rule covers it: no; its plane there stands 1141.4 mm from the eye
+   head  6450 (part 0 0 0; all skin; front): inside by -0.0765 px on the grid, -0.0569 px unrounded; the rule covers it: no; its plane there stands 1143.5 mm from the eye
+tick 71, px 661,384, sample 0.375 0.875 (y turned over): the 8 triangles of the head nearest to covering it
+   head 11775 (part 5 5 5; no skin; front): inside by +2.8417 px on the grid, +2.8432 px unrounded; the rule covers it: yes; its plane there stands 1181.5 mm from the eye
+   head  6983 (part 0 0 0; all skin; back): inside by +1.9645 px on the grid, +1.9420 px unrounded; the rule covers it: yes; its plane there stands 1341.9 mm from the eye
+   head 10094 (part 6 6 6; no skin; back): inside by +0.4901 px on the grid, +0.5054 px unrounded; the rule covers it: yes; its plane there stands 1402.1 mm from the eye
+   head  3998 (part 0 0 0; all skin; front): inside by +0.3509 px on the grid, +0.3600 px unrounded; the rule covers it: yes; its plane there stands 1142.5 mm from the eye
+   head  1231 (part 0 0 0; all skin; back): inside by +0.3161 px on the grid, +0.3342 px unrounded; the rule covers it: yes; its plane there stands 1144.5 mm from the eye
+   head  1228 (part 0 0 0; all skin; back): inside by -0.3161 px on the grid, -0.3342 px unrounded; the rule covers it: no; its plane there stands 1144.6 mm from the eye
+   head  6458 (part 0 0 0; all skin; front): inside by -0.3509 px on the grid, -0.3600 px unrounded; the rule covers it: no; its plane there stands 1141.5 mm from the eye
+   head 10004 (part 6 6 6; no skin; back): inside by -0.4901 px on the grid, -0.5054 px unrounded; the rule covers it: no; its plane there stands 1401.8 mm from the eye
+tick 71, px 661,384, sample 0.875 0.625 (y turned over): the 8 triangles of the head nearest to covering it
+   head 11775 (part 5 5 5; no skin; front): inside by +2.8107 px on the grid, +2.8122 px unrounded; the rule covers it: yes; its plane there stands 1181.4 mm from the eye
+   head  6983 (part 0 0 0; all skin; back): inside by +1.7207 px on the grid, +1.6985 px unrounded; the rule covers it: yes; its plane there stands 1341.8 mm from the eye
+   head 10094 (part 6 6 6; no skin; back): inside by +1.0469 px on the grid, +1.0575 px unrounded; the rule covers it: yes; its plane there stands 1402.7 mm from the eye
+   head  1231 (part 0 0 0; all skin; back): inside by +0.4568 px on the grid, +0.4756 px unrounded; the rule covers it: yes; its plane there stands 1144.5 mm from the eye
+   head  3998 (part 0 0 0; all skin; front): inside by +0.2489 px on the grid, +0.2586 px unrounded; the rule covers it: yes; its plane there stands 1142.7 mm from the eye
+   head  6458 (part 0 0 0; all skin; front): inside by -0.2489 px on the grid, -0.2586 px unrounded; the rule covers it: no; its plane there stands 1142.0 mm from the eye
+   head  6456 (part 0 0 0; all skin; front): inside by -0.3855 px on the grid, -0.4043 px unrounded; the rule covers it: no; its plane there stands 1140.1 mm from the eye
+   head  6451 (part 0 0 0; all skin; front): inside by -0.4062 px on the grid, -0.4212 px unrounded; the rule covers it: no; its plane there stands 1142.9 mm from the eye
+tick 71, px 661,384, sample 0.125 0.375 (y turned over): the 8 triangles of the head nearest to covering it
+   head  6983 (part 0 0 0; all skin; back): inside by +2.4676 px on the grid, +2.4452 px unrounded; the rule covers it: yes; its plane there stands 1341.9 mm from the eye
+   head 11775 (part 5 5 5; no skin; front): inside by +2.2835 px on the grid, +2.2850 px unrounded; the rule covers it: yes; its plane there stands 1181.5 mm from the eye
+   head 10094 (part 6 6 6; no skin; back): inside by +0.4407 px on the grid, +0.4561 px unrounded; the rule covers it: yes; its plane there stands 1402.0 mm from the eye
+   head  6451 (part 0 0 0; all skin; front): inside by +0.0269 px on the grid, +0.0150 px unrounded; the rule covers it: yes; its plane there stands 1143.2 mm from the eye
+   head  3989 (part 0 0 0; all skin; back): inside by +0.0198 px on the grid, +0.0058 px unrounded; the rule covers it: yes; its plane there stands 1143.7 mm from the eye
+   head  1231 (part 0 0 0; all skin; back): inside by -0.0035 px on the grid, +0.0068 px unrounded; the rule covers it: no; its plane there stands 1144.0 mm from the eye
+   head  3991 (part 0 0 0; all skin; front): inside by -0.0035 px on the grid, +0.0058 px unrounded; the rule covers it: no; its plane there stands 1144.0 mm from the eye
+   head  6450 (part 0 0 0; all skin; front): inside by -0.0099 px on the grid, -0.0299 px unrounded; the rule covers it: no; its plane there stands 1143.1 mm from the eye
+head 6452 (corners 6463 6375 6429): the rule covers the sample as I round: no
+   corner 6463: x 10586.5001, y 5368.9899 sixteenths; from the rounding's turn (the half): x 0.0001, y 0.4899 of a sixteenth; one step over turns the rule's answer: x
+   corner 6375: x 10426.9254, y 5314.2200 sixteenths; from the rounding's turn (the half): x 0.4254, y 0.2800 of a sixteenth; one step over turns the rule's answer: neither way
+   corner 6429: x 10561.1577, y 5359.3745 sixteenths; from the rounding's turn (the half): x 0.3423, y 0.1255 of a sixteenth; one step over turns the rule's answer: neither way
+head 6451 (corners 2777 6463 6429): the rule covers the sample as I round: no
+   corner 2777: x 10755.1979, y 5411.5511 sixteenths; from the rounding's turn (the half): x 0.3021, y 0.0511 of a sixteenth; one step over turns the rule's answer: neither way
+   corner 6463: x 10586.5001, y 5368.9899 sixteenths; from the rounding's turn (the half): x 0.0001, y 0.4899 of a sixteenth; one step over turns the rule's answer: neither way
+   corner 6429: x 10561.1577, y 5359.3745 sixteenths; from the rounding's turn (the half): x 0.3423, y 0.1255 of a sixteenth; one step over turns the rule's answer: neither way
+head 3989 (corners 6375 6463 6456): the rule covers the sample as I round: no
+   corner 6375: x 10426.9254, y 5314.2200 sixteenths; from the rounding's turn (the half): x 0.4254, y 0.2800 of a sixteenth; one step over turns the rule's answer: neither way
+   corner 6463: x 10586.5001, y 5368.9899 sixteenths; from the rounding's turn (the half): x 0.0001, y 0.4899 of a sixteenth; one step over turns the rule's answer: x
+   corner 6456: x 10594.5454, y 5370.0819 sixteenths; from the rounding's turn (the half): x 0.0454, y 0.4181 of a sixteenth; one step over turns the rule's answer: neither way
+32-bit carries about 7 figures: a place near 661 px times 16 is near 10,576 sixteenths, so its last figure is about 0.001 of a sixteenth; near 384 px, 6,144 sixteenths, about 0.0005.
