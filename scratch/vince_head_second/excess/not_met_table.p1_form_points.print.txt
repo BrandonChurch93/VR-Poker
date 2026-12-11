@@ -1,0 +1,126 @@
+p1_form_points.print -- the read of p1_form_points_words.txt by p1_form_points_read.py (words and tool pushed before the run). By /root/vince_head_second. Started 2:06:28 AM MT, Dec 11 | root free 1666 MB, /dev/shm 3835 MB, memory 6997 MB | under ulimit -v 3000000, python3 -B, one process, nothing beside it. No make, no draw, no test. No line of this print is cut.
+p1_form_points_read.py | carried (1): /tmp/vh/excess/way2_forecast.py blob 256c11b2f5d1aaf2954c8cb30c8a3fbfa006f08a, up to its line 'def wf(face):' (44 of its 88 lines), arguments: film /tmp/vh/excess/own_peak_fold_eased.py /tmp/vh/excess/jaw050_rows_faces.py /tmp/vh/excess/line10_seat_faces.py /tmp/vh/excess/line10_rim_more.py /tmp/vh/excess/line10_rim_sum.py /tmp/vh/excess/line10_rims.py /tmp/vh/lower4/drawB/weights.jsonl /tmp/vh/game/src/faces/names.ts /tmp/vh/excess/line8_by_shape.py 58 | it printed 3 lines, here whole:
+   | film (public/assets/men/vince-head.film.glb)
+   |   carried own_peak_fold_eased.py, its own line for fold 2: fold 2   | 1 | fold   0 of 134 over, highest  0.45 mm | line 10 front 0.074 0.095 IN BAND     | seat 0.114 0.139 AT OR UNDER | toothpick -2.50 mm |   71 (  0) | 0.86 mm | 0.28 mm
+   |   THE FORM found again: rounds 1; places that move 71 (not fold 0), points 98; greatest drop 0.86 mm; greatest step 0.28 mm; each of mouthStretchLeft and mouthStretchRight would carry up to 0.96 mm more down
+== F1. the line 'THE FORM found again' against Dec 10's kept line in /tmp/vh/excess/way2.film.out (blob 62815e50da0fd820682b644356aa40e616aa53ae): one and the same, character for character: True | this part took 46.9 s
+== carried (2): /tmp/vh/u2/p1_film_stick_read.py blob 940d881c67e38d040b4cd7ed2af14d3a4c791804, up to its line that opens the still (87 of its 106 lines); it printed 47 lines, of which these again, whole:
+   | p1_film_stick_read.py | the placed film public/assets/men/vince-head.film.glb blob 4bcaaff2541e780a61e9c549424e8c0e0a355568 | the still /tmp/vh/lower4/drawB/vince_film_seat_laugh.png blob bf04a420136d664ebe59742a5616e1659a8327db | its weights.jsonl blob e0dbde19915f3bcefc962f119bc4e2980394be3b | the pose record /tmp/vh/pw/laugh.film.json blob 18b0ea1c21e54e2501fba5889d5bf20a709dd084
+   | == the two loads laid together: points 28273 and 28273, one for one the same: True | triangles 50600 and 50600, the same: True | shade_sum.py's list begins with the head's triangles: True (then 1472 of the balls)
+   | == the still's own row against this projection: its px of 5 points (5798, 5810, 5886, 5887, 5888) against mine: the greatest difference 0.004 px | its toothpickMm [25.46, -114.92, 31.73] against the pose record's local place [25.46, -114.92, 31.73] mm: the greatest difference 0.005 mm
+   | == the stick laid: node toothpick of the placed film, 60 points, 116 triangles, by the pose record's toothpick.world; in the still its box is x 644.39..669.03, y 370.47..385.54 px; 1.0748 to 1.1124 m before the camera | the list now: 52188 triangles (head 50600, balls 1472, stick 116)
+   | == Q3. fold points within 36 mm of the middle that have a rim edge over them: 134 | over 0.5 mm over the rim at the weights line's pose (4 decimals): 27, the highest 1.31 mm | at the pose record's pose: 27, the highest 1.31 mm | the same points: True | the two poses apart on the fold's points by at most 0.0000 mm
+   |    the box read: x 608..659, y 363..387; triangles that reach it 9804 of 52188
+== the two carried loads: the rest points one for one the same (28273 and 28273): True | the fold's points the same: True
+== F2. points the form moves: 98 | of them fold points: 98 | the points over 0.5 mm over the rim at the pose record's pose: 27, of them among the moved: 27 (not among them: none) | drops: greatest 0.86 mm, least 0.024 mm, their sum 20.65 mm
+   the greatest drop 0.86 mm is 0.40 px at this still's scale at the lips (0.460 px a mm); the drop's length in the view is at most this (its direction in the view: NOT READ)
+== F4. triangles of the head holding a moved point: 192 of 50600 | by kind: a fold triangle holding a point over the rim 69; another fold triangle 123 | of the 69 fold triangles holding a point over the rim, holding a moved point: 69
+   the box widened: the stick tool's x 608..659, y 363..387; now x 603..664, y 359..388 (1860 px); triangles that reach it 13590 of 52188
+== the 64, without the stick (13508 triangles tested, 30.4 s): places whose NEAREST surface is a triangle holding a moved point: 854, in 63 px (13.34 px in sum; the greatest in one px 37 of 64) | by the kind of triangle: a fold triangle holding a point over the rim 527; another fold triangle 327
+   F3. the control, places whose nearest surface is a fold triangle holding a point over the rim: 527, in 41 px | px with a place of the moved and a place of the control: 41 | px with a place of the moved and none of the control: 22 | px of the control with no place of the moved: 0
+== the 64, with the stick (13590 triangles tested, 31.6 s): places whose NEAREST surface is a triangle holding a moved point: 785, in 58 px (12.27 px in sum; the greatest in one px 37 of 64) | by the kind of triangle: a fold triangle holding a point over the rim 460; another fold triangle 325
+   F3. the control, places whose nearest surface is a fold triangle holding a point over the rim: 460, in 36 px | px with a place of the moved and a place of the control: 36 | px with a place of the moved and none of the control: 22 | px of the control with no place of the moved: 0
+== the 98 moved points, each (greatest drop first): drop mm | mm over the rim, or '-' where the point has no rim edge over it | the px its place falls in (floor) | of that px's 64 places: nearest on a triangle holding a moved point, without the stick and with | of the control, without the stick
+   point 6011: drop 0.861 mm | 1.31 | px 625,378 | 37, 37 | 37
+   point 6010: drop 0.590 mm | 1.04 | px 625,378 | 37, 37 | 37
+   point 27839: drop 0.590 mm | 1.04 | px 625,378 | 37, 37 | 37
+   point 6012: drop 0.589 mm | 1.04 | px 625,378 | 37, 37 | 37
+   point 5883: drop 0.574 mm | 0.57 | px 627,378 | 29, 29 | 29
+   point 5884: drop 0.574 mm | 0.70 | px 627,378 | 29, 29 | 29
+   point 5983: drop 0.574 mm | 0.65 | px 622,377 | 9, 9 | 9
+   point 5984: drop 0.574 mm | 0.65 | px 622,377 | 9, 9 | 9
+   point 27815: drop 0.574 mm | 0.57 | px 627,378 | 29, 29 | 29
+   point 27835: drop 0.574 mm | 0.65 | px 622,377 | 9, 9 | 9
+   point 6468: drop 0.467 mm | 0.92 | px 646,374 | 10, 10 | 10
+   point 27906: drop 0.467 mm | 0.92 | px 646,374 | 10, 10 | 10
+   point 6378: drop 0.431 mm | 0.88 | px 648,373 | 31, 0 | 31
+   point 5886: drop 0.393 mm | 0.77 | px 627,378 | 29, 29 | 29
+   point 5985: drop 0.393 mm | 0.18 | px 622,377 | 9, 9 | 9
+   point 6013: drop 0.393 mm | 0.77 | px 625,378 | 37, 37 | 37
+   point 6384: drop 0.311 mm | 0.22 | px 648,373 | 31, 0 | 31
+   point 6454: drop 0.311 mm | 0.56 | px 645,375 | 26, 26 | 26
+   point 6467: drop 0.311 mm | 0.50 | px 646,374 | 10, 10 | 10
+   point 6469: drop 0.311 mm | 0.67 | px 647,374 | 30, 19 | 30
+   point 27904: drop 0.311 mm | 0.56 | px 645,375 | 26, 26 | 26
+   point 27907: drop 0.311 mm | 0.67 | px 647,374 | 30, 19 | 30
+   point 6370: drop 0.287 mm | - | px 650,371 | 21, 21 | 6
+   point 6371: drop 0.287 mm | - | px 650,371 | 21, 21 | 6
+   point 6379: drop 0.287 mm | 0.58 | px 648,373 | 31, 0 | 31
+   point 27889: drop 0.287 mm | 0.58 | px 648,373 | 31, 0 | 31
+   point 5939: drop 0.287 mm | -0.80 | px 630,378 | 31, 31 | 8
+   point 5940: drop 0.287 mm | -0.78 | px 630,378 | 31, 31 | 8
+   point 5948: drop 0.287 mm | -0.05 | px 620,376 | 33, 33 | 33
+   point 5949: drop 0.287 mm | 0.31 | px 620,376 | 33, 33 | 33
+   point 5950: drop 0.287 mm | 0.72 | px 620,376 | 33, 33 | 33
+   point 27826: drop 0.287 mm | -0.80 | px 630,378 | 31, 31 | 8
+   point 27831: drop 0.287 mm | 0.72 | px 620,376 | 33, 33 | 33
+   point 5887: drop 0.277 mm | 0.73 | px 627,378 | 29, 29 | 29
+   point 5941: drop 0.216 mm | -0.62 | px 630,378 | 31, 31 | 8
+   point 27827: drop 0.216 mm | -0.62 | px 630,378 | 31, 31 | 8
+   point 5986: drop 0.211 mm | -0.36 | px 622,377 | 9, 9 | 9
+   point 6014: drop 0.211 mm | 0.41 | px 625,378 | 37, 37 | 37
+   point 5947: drop 0.196 mm | -0.91 | px 620,376 | 33, 33 | 33
+   point 5888: drop 0.185 mm | 0.12 | px 627,378 | 29, 29 | 29
+   point 5942: drop 0.185 mm | -0.33 | px 630,378 | 31, 31 | 8
+   point 27816: drop 0.185 mm | 0.12 | px 627,378 | 29, 29 | 29
+   point 27828: drop 0.185 mm | -0.33 | px 630,378 | 31, 31 | 8
+   point 5963: drop 0.181 mm | -0.05 | px 619,375 | 18, 18 | 18
+   point 5964: drop 0.181 mm | 0.44 | px 618,375 | 19, 19 | 18
+   point 27833: drop 0.181 mm | 0.44 | px 618,375 | 19, 19 | 18
+   point 6376: drop 0.156 mm | - | px 651,371 | 6, 6 | 0
+   point 6383: drop 0.156 mm | -0.70 | px 649,373 | 6, 0 | 6
+   point 6453: drop 0.156 mm | 0.41 | px 645,375 | 26, 26 | 26
+   point 6466: drop 0.156 mm | -0.28 | px 647,374 | 30, 19 | 30
+   point 6487: drop 0.156 mm | 0.15 | px 643,376 | 5, 5 | 4
+   point 27908: drop 0.156 mm | 0.15 | px 643,376 | 5, 5 | 4
+   point 6361: drop 0.144 mm | - | px 652,369 | 18, 18 | 0
+   point 6362: drop 0.144 mm | - | px 652,369 | 18, 18 | 0
+   point 6364: drop 0.144 mm | - | px 650,371 | 21, 21 | 6
+   point 6368: drop 0.144 mm | - | px 653,369 | 0, 0 | 0
+   point 27887: drop 0.144 mm | - | px 650,371 | 21, 21 | 6
+   point 5519: drop 0.108 mm | -1.21 | px 633,378 | 14, 14 | 0
+   point 5538: drop 0.108 mm | -1.17 | px 633,378 | 14, 14 | 0
+   point 27754: drop 0.108 mm | -1.21 | px 633,378 | 14, 14 | 0
+   point 27757: drop 0.108 mm | -1.17 | px 633,378 | 14, 14 | 0
+   point 5965: drop 0.107 mm | 0.56 | px 618,375 | 19, 19 | 18
+   point 27834: drop 0.107 mm | 0.56 | px 618,375 | 19, 19 | 18
+   point 5946: drop 0.105 mm | -2.46 | px 620,377 | 0, 0 | 0
+   point 5987: drop 0.105 mm | -2.39 | px 622,378 | 0, 0 | 0
+   point 6015: drop 0.105 mm | -0.04 | px 625,378 | 37, 37 | 37
+   point 27262: drop 0.105 mm | -2.46 | px 620,377 | 0, 0 | 0
+   point 27830: drop 0.105 mm | -2.46 | px 620,377 | 0, 0 | 0
+   point 5550: drop 0.092 mm | -0.12 | px 627,378 | 29, 29 | 29
+   point 27761: drop 0.092 mm | -0.12 | px 627,378 | 29, 29 | 29
+   point 5873: drop 0.091 mm | 0.18 | px 616,374 | 10, 10 | 1
+   point 5878: drop 0.091 mm | - | px 616,374 | 10, 10 | 1
+   point 5879: drop 0.091 mm | -0.44 | px 616,374 | 10, 10 | 1
+   point 5962: drop 0.091 mm | -0.88 | px 618,375 | 19, 19 | 18
+   point 6515: drop 0.072 mm | 0.52 | px 641,377 | 9, 9 | 2
+   point 5874: drop 0.071 mm | - | px 616,374 | 10, 10 | 1
+   point 27814: drop 0.071 mm | - | px 616,374 | 10, 10 | 1
+   point 5961: drop 0.065 mm | -1.63 | px 618,376 | 0, 0 | 0
+   point 6388: drop 0.048 mm | 0.18 | px 638,378 | 8, 8 | 0
+   point 6389: drop 0.048 mm | 0.20 | px 638,378 | 8, 8 | 0
+   point 6488: drop 0.048 mm | -0.07 | px 643,376 | 5, 5 | 4
+   point 6514: drop 0.048 mm | 0.47 | px 641,378 | 14, 14 | 1
+   point 6516: drop 0.048 mm | 0.33 | px 641,378 | 14, 14 | 1
+   point 27890: drop 0.048 mm | 0.18 | px 638,378 | 8, 8 | 0
+   point 27912: drop 0.048 mm | 0.47 | px 641,378 | 14, 14 | 1
+   point 6353: drop 0.044 mm | - | px 652,369 | 18, 18 | 0
+   point 27885: drop 0.044 mm | - | px 652,369 | 18, 18 | 0
+   point 6452: drop 0.037 mm | 0.15 | px 645,375 | 26, 26 | 26
+   point 5859: drop 0.036 mm | - | px 614,372 | 10, 10 | 0
+   point 5865: drop 0.036 mm | - | px 614,372 | 10, 10 | 0
+   point 5866: drop 0.036 mm | - | px 614,372 | 10, 10 | 0
+   point 27812: drop 0.036 mm | - | px 614,372 | 10, 10 | 0
+   point 6391: drop 0.024 mm | 0.17 | px 638,378 | 8, 8 | 0
+   point 6444: drop 0.024 mm | -0.99 | px 636,378 | 8, 8 | 0
+   point 6445: drop 0.024 mm | -1.02 | px 636,378 | 8, 8 | 0
+   point 6489: drop 0.024 mm | -0.60 | px 643,377 | 3, 3 | 0
+   point 6517: drop 0.024 mm | 0.13 | px 641,378 | 14, 14 | 1
+   point 27899: drop 0.024 mm | -0.99 | px 636,378 | 8, 8 | 0
+== F6. of the 98 moved points: in a px that holds a place of the control without the stick (one of its px): 71 | in a px that holds a place of the moved: 92 | the points fall in 28 px
+F1 to F6 against the forecast of p1_form_points_words.txt: the lines above give each.
+NOT READ: how the surface stands WITH the form (the points are laid as placed; nothing is moved); the body and the room; the stick's visible flag; other poses; the close camera; the drawer's own 16 places. No word on how the still reads to the eye. No bar; P1 stays as it reads; no make is named here.
+ended; 126.4 s; peak memory 401 MB
+exit 0 | ended 2:08:35 AM MT | root free after the run 1666 MB, /dev/shm 3835 MB | clone status lines 0
