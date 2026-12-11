@@ -1,0 +1,24 @@
+build T2a exit 0
+BUILT T2a 12:25:58 PM MT head 6c4b78473303cad4475bb300fefeed8426a9af13 status 0 stamp {  "commit": "6c4b78473303cad4475bb300fefeed8426a9af13",  "changes": "",  "index": "284d17919a9e7a0bb1f8190a6a2e95a64e094cd4c0afbf0b24aeda0bc5c0d88e",
+BEGIN R1 12:26:08 PM MT disk 1548 MB head 6c4b78473303cad4475bb300fefeed8426a9af13 status 0
+END R1 exit 0 12:26:50 PM MT
+BEGIN R2 12:27:00 PM MT disk 1547 MB head 6c4b78473303cad4475bb300fefeed8426a9af13 status 0
+END R2 exit 0 12:27:41 PM MT
+build TIP exit 0
+BUILT TIP 12:28:12 PM MT head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 status 0 stamp {  "commit": "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5",  "changes": "",  "index": "2ae10cca45f9e0000f42ebfe971408ee10b2b335e0716df0fd54cfdaf2df612a",
+BEGIN S1 12:28:22 PM MT disk 1546 MB head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 status 0
+END S1 exit 0 12:29:03 PM MT
+BEGIN S2 12:29:13 PM MT disk 1545 MB head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 status 0
+END S2 exit 0 12:29:53 PM MT
+ROUGH DONE 12:29:53 PM MT
+BEGIN G1 12:30:03 PM MT disk 1544 MB head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 status 0
+END G1 exit 0 12:33:39 PM MT
+BEGIN G2 12:33:49 PM MT disk 1540 MB head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 status 0
+END G2 exit 0 12:37:23 PM MT
+build T2b exit 0
+BUILT T2b 12:37:54 PM MT head 6c4b78473303cad4475bb300fefeed8426a9af13 status 0 stamp {  "commit": "6c4b78473303cad4475bb300fefeed8426a9af13",  "changes": "",  "index": "284d17919a9e7a0bb1f8190a6a2e95a64e094cd4c0afbf0b24aeda0bc5c0d88e",
+BEGIN F1 12:38:04 PM MT disk 1537 MB head 6c4b78473303cad4475bb300fefeed8426a9af13 status 0
+END F1 exit 0 12:41:36 PM MT
+BEGIN F2 12:41:46 PM MT disk 1534 MB head 6c4b78473303cad4475bb300fefeed8426a9af13 status 0
+END F2 exit 0 12:45:20 PM MT
+TIP BACK 12:45:20 PM MT head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 status 0 index 2ae10cca45f9e000 disk 1808 MB

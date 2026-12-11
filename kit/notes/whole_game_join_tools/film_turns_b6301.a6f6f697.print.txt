@@ -754,3 +754,43 @@ WHAT IT SAYS: with the ask moved, turn 2 no longer holds the page's thread (5.0 
 FORECASTS: L1 HELD (4,979.5, 5,222.6). L2 HELD (145.1 and 94.1, both under 150; asked before the press; no call of 50 ms). L3 HELD (card asked
   6.63 to 7.66 s; next turn's start 11.59 to 12.57 s, before and after alike). L5's tsc HELD. No red I did not forecast so far.
 FILM: running (the tip twice, then T2 twice, 3 turns each).
+
+==== B6414 (2): THE FILM READS; (5) ON PAPER, written 12:45:25 PM MT Dec 11 (clock read in its own step; disk 1,808 MB, floor 1,500) ====
+A MISS OF MINE, FIRST: I wrote "NOT BEGUN: the press to the first caption on film on the tip, about 50 turns, about 50 minutes a read". Wrong. On the
+  tip the first caption's card is asked on turn 3, about 129 s after the press, inside the 3-turn reads below. I took the turn count of the
+  one-sample scratch for the tip's; on the tip the world goes on by the clock through the long turns. So it IS read, on the tip, off 0743e0b4 alone.
+FILM, MEASURED on my machine (the same drawer), each built plain, reader a8.mjs plain, 3 turns after the press, one process at a time.
+Outputs b6301/out_G1, G2, F1, F2.txt.
+                                                        BEFORE, the tip   G1 | G2        AFTER, T2   F1 | F2
+  turn 2 on the page's thread                                    25.6 | 34.6 ms              19.5 | 21.0 ms
+  turn 1 on the page's thread                                   474.5 | 407.0 ms            427.6 | 408.0 ms
+  the turn the first caption's card is asked on                turn 3 | turn 3             turn 4 | turn 3
+  the press -> the first caption's card asked                  129.29 | 128.40 s           126.74 | 126.68 s
+  the press -> the end of that turn's callbacks                129.56 | 128.61 s           126.98 | 126.93 s
+  the press -> the next turn's start                           129.57 | 128.61 s           126.98 | 126.93 s
+  that turn on the page's thread                                330.8 | 225.3 ms     (turn 4 not ended in the read) | 262.1 ms
+  turns 1, 2, 3 begin, s after the press             67.29, 67.77, 129.23 | 66.57, 66.99, 128.38    65.91, 66.34, 126.71 | 66.27, 66.68, 126.66
+  drawer calls of 50 ms or over after the press                     0 | 0                       0 | 1 (useProgram 106.5 ms, turn 1)
+  first asks of programs before | after the press                 102 | 1                     102 | 1 (a MeshPhysicalMaterial, on the caption's turn)
+  programs first built after the press 0 in all four; no hook error; status 0 at each build. The rough batch does not exist on film.
+WHAT IT SAYS FOR FILM: no hold on turn 2 before or after (19.5 to 34.6 ms). The first caption comes about 2 s sooner in the two reads after
+  (126.7 against 128.4 and 129.3 s); the trial's code does not run on film, so I do not lay that to the trial: two reads a side, cause UNKNOWN.
+  NOT FORECAST, seen once: in F2 one useProgram call of 106.5 ms on turn 1; not in G1, G2 or F1. Cause UNKNOWN.
+FORECAST L4: "the same within the two reads' own spread": turn 2 before 25.6, 34.6 (9.0 apart), after 19.5, 21.0: the after reads lie 4.6 to 6.1 ms
+  under the lower before read, so not inside the before reads' spread: MISSED by that much; no cause I can name, since the code does not run.
+THE TIP BACK, 12:45:20 PM MT: head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, status 0, dist index sha256 2ae10cca45f9e000..., stamp lobbyStill false,
+  0 browser, disk 1,808 MB. No row run yet on T2 (the unit files that name the batch follow). T2 stays scratch: not named, not offered, not laid.
+(5) ON PAPER: WHAT READ, ON WHICH MACHINE, WOULD TURN THE UNKNOWN OF A GRAPHICS CARD INTO A NUMBER. Nothing made for it.
+  THE READ: the two readers as they stand, outside the repo, the tip built plain, nothing changed: a8.mjs plain (turn 2 on the page's thread, the
+    press to the first caption, the gaps between turns) and a7.mjs "turns" (the wait at the first waiting call of turns 2 and 3), rough and film,
+    two reads each. Each print already carries the drawer's own name, so a read names its machine by itself. About 15 minutes of a machine.
+  WHICH MACHINE: one whose browser draws with a card. The file tests/page.b3635-reload.test.ts (lines 59 to 72, its head) tells of such a read
+    made before for the reload rows: "a cloud machine with a Tesla T4 card: one job", a launcher outside the repo named by VRPOKER_BROWSER putting
+    --use-angle=vulkan --enable-gpu in place of the software flags; film 0.25 to 0.40 s, rough 0.08 to 0.14 s there (STATED by that file; not mine).
+    The same way would carry my readers; whether they take the launcher by that name I have not read: UNKNOWN until tried.
+    For the headset's own number the machine is the headset: its browser, with the same hooks put in over its remote debugging. Not a card in a
+    cloud: a T4's number is not the headset's.
+  IN THIS SANDBOX: nothing can give it. MEASURED 12:30 PM: no /dev/dri, no nvidia-smi, lspci shows no display device, 4 processors of a Xeon; the
+    drawer names itself "SwiftShader" in every read. A cloud job with a card is a paid call (rule 4): not mine to start without the lead's word.
+THIRD READER, his mail of 12:31:45 PM (STATED by him): turns 21, 22 on the tip: headset 8 of 8; B4478, B4561 green; rough reload green 4.58, 4.63 s;
+  film reload red by name 62.11, 61.77 s. Rough reload 28 readings = 24 green, 4 red. No red off the list. Nothing asked.
