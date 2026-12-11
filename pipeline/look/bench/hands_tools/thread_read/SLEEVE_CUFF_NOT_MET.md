@@ -39,3 +39,25 @@ Forecast: of the tests/hands.*.test.ts files, 1 to 3 name the wave or a number t
 kind, 4 to 8 files, missed: 2 did); the hem's edge tests (cuff-hem-edge, cuff-stitch) are my marks. Whether the wave is in the
 page's code (src/hands) or in the model's builder alone (build_hands.py): my mark is the builder alone, so the tests read it
 through the built .glb files. UNKNOWN until read.
+
+## The read by file, 01:44 MT (STATED by the files; no test run, no file edited, nothing built)
+
+Line 10, the seam rings' wave (pipeline/blender/hands/build_hands.py lines 2082 to 2083: for the region "seam" the ring's place
+along the arm gains sin(4 th + 1.1) x 1.0 mm + cos(7 th) x 0.5 mm):
+- Of the 16 hands test files of the sleeve and the cuff, 0 name the wave or its numbers. My forecast of 1 to 3: MISSED.
+- "seam" stands in no file of src/hands: the wave is in the model's builder alone, as I marked. Taking it out is a build of the
+  two tiers' .glb files, not a change of the page's code; it needs the lead's word (B5712 (2)).
+- 8 of the 16 read the mesh's corners (cuff-button, cuff, sleeve-end, sleeve-folds, cuff-hem, forearm, one-watch, upper-arm).
+  Which of them would move with the wave out: UNKNOWN without the build. The lip has a wave of its own (lines 2076 to 2078, 1.1
+  and 0.45 mm), and tests/hands.cuff.test.ts holds the lip's place round the arm within 5 mm; that row names the lip, not the seam.
+
+Line 9, the twin rows' place, the road "laid nearer the hem by file": it is CLOSED by standing rows, and the page's line 9 is
+mended here. tests/hands.cuff-stitch.test.ts holds the rows on the cuff's sheet: the near twin 0.735 to 0.77 of the cuff's length,
+the far twin 0.88 to 0.887 (H5's bar, B2565 (5)), the twins 0.138 to 0.142 apart. The script lays them at 0.745 and 0.885, 0.140
+apart (build_hands.py line 727). The room left is 0.005 one way and 0.002 the other of the cuff's length: by the twins' 14 to 15
+px in the seat's still that is under 1 px, 0.003 W, against the 0.022 W and more the copies' range wants. No limit of a standing
+row is touched (B6038 (4)), so this road is shut.
+STATED from the same file, not measured: on the sheet ours' far twin stands 0.115 of the cuff's length short of the hem's end and
+H5's 0.121 to 0.131, so by the cuff's own length the rows already stand where the copy's do; they stand further in only by W from
+the SEEN edge. So line 9 has no road of its own: it hangs on line 5, how far off edge on the hem's ring is seen (23.9 and 24.2
+degrees against the 1.2 to 5.5 the copies want by sums).
