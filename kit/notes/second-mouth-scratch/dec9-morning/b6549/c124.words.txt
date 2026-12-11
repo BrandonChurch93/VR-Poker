@@ -1,0 +1,22 @@
+c124 words and forecast, written before the draw. B6549 (2): one film draw, two probes, in a scratch copy of my page test alone.
+WHAT IS DRAWN. The film page test of bcbbbe7c on the base film 1b847a62, the take, tick and eye of c120. The copy goes to /tmp/lay and is taken away after. No file changes on disk in the tree. No head file, no test of the branch, no fit key, no paint, no value.
+PROBE TWO (my W2). The capture owner's src/capture/gamescene.ts is served to the page with one line added after the line that makes the camera. His file is not changed on disk. The probe reads the page's own camera as it stands, calls nothing on it, and prints its two matrices. It also makes the eye from setCamera's arguments, as c120 did, and prints both and the px between them on my 24 points. c120r.py then scores the lay through the page's own matrices.
+PROBE ONE. A trace, not a mend. After the first still the head draw's normal is written anew three times, one still each, then put back to the letter, then one still more. Five stills are compared: first, moved1, rest1, turned, back.
+  moved1 is the lead's words: the normal made from the moved skin, points at one place sharing one normal.
+  rest1 is the same rule on the rest skin. It is moved1's control: c123 showed the rule alone turns the stored normal at the lip's edge (28.6 degrees at row 1's px in its first run).
+  turned is the stored normal turned by the turn from rest1 to moved1. With no move it is the stored normal, so the first still is its control.
+  rest1 and turned are mine, added to the lead's one arm. They cost two stills in the same page run. They are read by no row.
+THE RECOUNT. Row 1 is counted anew by the test's own rule (lines 508 to 522: DARK 70, LIT 90) on each still's block, with the outline of my kept c115 log. The tool's own check: on the first still it must give 33 px in 15 columns. If it does not, I lean on no count of it.
+FORECAST
+F1. The rows: 8 failed, 8 passed, red by place 1, 5, 7, 8, 9, 12, 13, 15, the base's. No time-out. The run takes 620 to 720 s (c120 took 612 s; four stills more). Lowest disk 3,100 MB or over.
+F2. Probe two: the served line runs 1 time and names 1 camera. The page's camera stands under 0.001 mm from the eye used. matrixWorld, the page's against the made: largest difference under 0.0001. projectionMatrix: the near and far numbers may differ; the other numbers under 0.0001.
+F3. The 24 points through the page's own eye against the made eye: under 0.05 px on 24 of 24.
+F4. The lay through the page's own matrices (c120r.py): within 1 px on 24 of 24.
+F5. The tool's check holds: first still 33 px in 15 columns. back: 0 px of the whole still differ from the first, and the normal's numbers stand as they were.
+F6. turned, by end, of row 1's 33 px (low end box x 132 to 142: 24 px; high end box x 256 to 263: 9 px): low end 12 to 19 rise to Lum 70 or over; the 5 px of box x 132 stay dark. High end 2 to 4 rise. In all 14 to 23 of 33.
+F7. Row 1 does not turn: by the test's rule 10 to 19 dark px stand on turned, against the bar of 0.
+F8. rest1, the control: fewer than 8 of the 33 px cross Lum 70.
+F9. moved1, the lead's arm: 14 to 23 of the 33 rise to 70 or over, as turned. Row 1 does not turn on it.
+If F5's check misses I lean on no line of F6 to F9. A red row not in F1 is mailed at once.
+RISK said before: the four stills more may push a row over its own time. No time-out is lengthened.
+A MISS of Mail 489 found while writing this: I called W1 UNKNOWN. c120's own probe had already walked the root for a camera and found none.
