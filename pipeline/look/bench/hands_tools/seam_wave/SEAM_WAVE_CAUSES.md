@@ -282,3 +282,37 @@ What this is and is not: BY SUM, on a build whose corners were never placed in a
 -0.004 W is about what the corners give when weighed as the tool weighs, so the zero's wander need not be the whole of it. It is
 four numbers again, with one ring chosen and one row; it is not a cause until read (a) places the build's corners and the
 zeros' repeat is read. Nothing is called by it.
+
+## 9. Added 04:19 MT: the tool's own zero by stretch on the two held stills (B6158 (3)); MEASURED on stills, the rings BY SUM
+
+zero_print.py, t_zero_print.txt; forecast ZERO_PRINT_FORECAST.md pushed first. The old tool, each stretch as the (SW2) read cut
+it; control: every stretch's print equals the held print of that read (24 of 24). The standing tree's rings are the seen places
+of its corners; the build's rings are placed by arithmetic (the local map misses a neighbour by up to 0.5 px), so the build's
+lines carry that. + = the ring lies to the sleeve's side of the zero; medians over the stretch's 1 px columns.
+
+| still | the lip's ring from the zero, 12 stretches | the foot's ring from the zero | between the three stretches of a cuff (rough right, rough left, film right, film left) |
+|---|---|---|---|
+| standing | -1.7 to -2.8 px | +1.1 to +2.3 px | 0.2, 0.9, 0.5, 1.2 px = 0.001, 0.004, 0.002, 0.005 W |
+| build | -1.8 to -2.9 px | +1.0 to +1.8 px | 0.6, 0.4, 0.4, 0.6 px = 0.003, 0.002, 0.002, 0.003 W |
+
+On the two stretches of each pair the bar reads (rough right, film right: first less middle; rough left, film left: last less
+middle), the zero's place against the foot's ring differs by: standing -0.1, +0.5, +0.5, -0.1 px; build -0.1, +0.1, -0.2, +0.1 px.
+The bar is 0.45 px.
+
+The repeat: the same still read twice differs 0.0 px on all 24 stretches (the tool draws no lot; this repeat tells nothing of
+a second draw of one tree, and I hold no second draw). One stretch across the two stills (build less standing): 0.8 px at most,
+0.3 px the median of sizes; the two stills differ by the build itself.
+
+Against the forecast: (P1), (P2), (P4), (P6), (P7) as forecast. (P3) MISSED on one cuff (rough right 0.2 px, under my 0.5) and
+(P5) MISSED on two (0.4 px, under my 0.5): the zero wanders LESS than I forecast.
+
+What it changes:
+1. On every one of the 24 stretches the zero lies on the step's face, between the lip's ring and the foot's ring, 1.0 to 2.3 px
+   short of the foot. Section 7's line 1 holds for the stretches too.
+2. Section 7's line 2 does NOT carry to the stretches. The whole line's lay wandered 1.5 to 3.4 px against the cloth; the
+   stretches' own zeros wander 0.2 to 1.2 px, and on the bar's pairs 0.1 to 0.5 px. So my word of 4:09 AM MT, "3 to 8 times the
+   bar", was true of the whole line's lay and is not true of what (SW2) reads: there it is up to 1.1 times the bar standing and
+   up to 0.4 times on the build.
+3. With section 8: the build's read of -0.002 to -0.004 W is not the zero's wander (0.2 px = 0.001 W at most on its pairs). BY
+   SUM it is in the corners as seen (-0.003 to -0.006 W by columns). That stays a sum until read (a) places the build's corners.
+What stays UNKNOWN: a second draw of one tree (none held); the build's rings by a still.
