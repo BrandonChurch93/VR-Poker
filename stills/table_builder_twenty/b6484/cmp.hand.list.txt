@@ -1,0 +1,6 @@
+stamps before 1342, after 1342; only before 0, only after 0
+before: began on first less one, not by name: 0 things in 0 moves
+after: began on first less one, not by name: 0 things
+the others, 1342: differ in kind, seat, action, variant, start, written tick or cut tick: 0
+of the 0, after: written with an action begun before first (taken after the wait): 0
+of the 0, after: cut within 8 ticks of first: 0

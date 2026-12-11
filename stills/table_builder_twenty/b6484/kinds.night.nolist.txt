@@ -1,0 +1,25 @@
+stamps 42074 before, 42074 after; changed in any field 46; changed in the action's name 46
+     1 things: kind ante, Sal's, before "idle", after "ante"
+     1 things: kind ante, Sal's, before "puff his cigar", after "ante"
+     1 things: kind ante, Sal's, before "sip", after "top up"
+     1 things: kind call, Sal's, before "idle", after "call"
+    15 things: kind deal, Sal's, before "idle", after "deal the draw"
+     1 things: kind deal, Sal's, before "lean back", after "deal the draw"
+     3 things: kind deal, Sal's, before "lean in", after "deal the draw"
+     1 things: kind deal, Sal's, before "puff his cigar", after "deal the draw"
+     3 things: kind deal, Sal's, before "square the deck", after "deal the draw"
+    19 things: kind top_up, Sal's, before "sip", after "top up"
+   in 13 moves (seed, man, first tick: things by kind):
+      seed 5, Sal, first 90121: 1 deal; before "puff his cigar" begun 90120 cut 90124; after "deal the draw" begun 90124 written 90124 cut 90204
+      seed 6, Sal, first 54945: 3 deal; before "idle" begun 54944 cut 54948; after "deal the draw" begun 54948 written 54948 cut 55028
+      seed 10, Sal, first 47665: 1 ante; before "puff his cigar" begun 47664 cut 47668; after "ante" begun 47668 written 47668 cut 47720
+      seed 14, Sal, first 11505: 3 deal; before "idle" begun 11504 cut 11508; after "deal the draw" begun 11508 written 11508 cut 11588
+      seed 15, Sal, first 25881: 1 ante, 19 top_up; before "sip" begun 25880 cut 25884; after "top up" begun 25884 written 25884 cut 25908
+      seed 15, Sal, first 103893: 3 deal; before "idle" begun 103892 cut 103896; after "deal the draw" begun 103896 written 103896 cut 103976
+      seed 16, Sal, first 31441: 1 ante; before "idle" begun 31440 cut 31444; after "ante" begun 31444 written 31444 cut 31496
+      seed 17, Sal, first 40169: 3 deal; before "square the deck" begun 40168 cut 40172; after "deal the draw" begun 40172 written 40172 cut 40252
+      seed 17, Sal, first 121233: 1 call; before "idle" begun 121232 cut 121236; after "call" begun 121236 written 121236 cut 121288
+      seed 19, Sal, first 50933: 3 deal; before "lean in" begun 50932 cut 50936; after "deal the draw" begun 50936 written 50936 cut 51016
+      seed 19, Sal, first 89457: 1 deal; before "lean back" begun 89456 cut 89460; after "deal the draw" begun 89460 written 89460 cut 89540
+      seed 21, Sal, first 6549: 3 deal; before "idle" begun 6548 cut 6552; after "deal the draw" begun 6552 written 6552 cut 6632
+      seed 24, Sal, first 58185: 3 deal; before "idle" begun 58184 cut 58188; after "deal the draw" begun 58188 written 58188 cut 58268

@@ -1,0 +1,4 @@
+stamps 1481 before, 1481 after; changed in any field 3; changed in the action's name 3
+     3 things: kind deal, Sal's, before "puff his cigar", after "deal the draw"
+   in 1 moves (seed, man, first tick: things by kind):
+      seed 21, Sal, first 7353: 3 deal; before "puff his cigar" begun 7352 cut 7356; after "deal the draw" begun 7356 written 7356 cut 7436

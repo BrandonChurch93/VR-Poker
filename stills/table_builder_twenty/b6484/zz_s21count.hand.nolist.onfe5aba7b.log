@@ -1,0 +1,137 @@
+commit fe5aba7bfb35c168a4a0bf6d336a1036f55a5bb9, a probe, preset hand.whole, the sound's list not read; START 2:27:01 PM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, hand.whole > seed 1
+ZZC hand.whole seed 1, to tick 8705: stamps written 95; by name (a gather, a pot) 42; at once by line 432 53 (action began on first less one 0, on first or later 53), then cut 53; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, hand.whole > seed 2
+ZZC hand.whole seed 2, to tick 8705: stamps written 41; by name (a gather, a pot) 0; at once by line 432 41 (action began on first less one 0, on first or later 41), then cut 41; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, hand.whole > seed 3
+ZZC hand.whole seed 3, to tick 8705: stamps written 45; by name (a gather, a pot) 0; at once by line 432 45 (action began on first less one 0, on first or later 45), then cut 45; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, hand.whole > seed 4
+ZZC hand.whole seed 4, to tick 8705: stamps written 101; by name (a gather, a pot) 46; at once by line 432 55 (action began on first less one 0, on first or later 55), then cut 54; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, hand.whole > seed 5
+ZZC hand.whole seed 5, to tick 8705: stamps written 45; by name (a gather, a pot) 0; at once by line 432 45 (action began on first less one 0, on first or later 45), then cut 45; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, hand.whole > seed 6
+ZZC hand.whole seed 6, to tick 8705: stamps written 105; by name (a gather, a pot) 36; at once by line 432 69 (action began on first less one 0, on first or later 69), then cut 49; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, hand.whole > seed 7
+ZZC hand.whole seed 7, to tick 8705: stamps written 38; by name (a gather, a pot) 0; at once by line 432 38 (action began on first less one 0, on first or later 38), then cut 38; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, hand.whole > seed 8
+ZZC hand.whole seed 8, to tick 8705: stamps written 93; by name (a gather, a pot) 40; at once by line 432 53 (action began on first less one 0, on first or later 53), then cut 53; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, hand.whole > seed 9
+ZZC hand.whole seed 9, to tick 8705: stamps written 49; by name (a gather, a pot) 0; at once by line 432 49 (action began on first less one 0, on first or later 49), then cut 49; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, hand.whole > seed 10
+ZZC hand.whole seed 10, to tick 8705: stamps written 49; by name (a gather, a pot) 0; at once by line 432 49 (action began on first less one 0, on first or later 49), then cut 49; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, hand.whole > seed 11
+ZZC hand.whole seed 11, to tick 8705: stamps written 90; by name (a gather, a pot) 29; at once by line 432 61 (action began on first less one 0, on first or later 61), then cut 61; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, hand.whole > seed 12
+ZZC hand.whole seed 12, to tick 8705: stamps written 53; by name (a gather, a pot) 0; at once by line 432 53 (action began on first less one 0, on first or later 53), then cut 53; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, hand.whole > seed 13
+ZZC hand.whole seed 13, to tick 8705: stamps written 46; by name (a gather, a pot) 0; at once by line 432 46 (action began on first less one 0, on first or later 46), then cut 46; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, hand.whole > seed 14
+ZZC hand.whole seed 14, to tick 8705: stamps written 53; by name (a gather, a pot) 0; at once by line 432 53 (action began on first less one 0, on first or later 53), then cut 47; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, hand.whole > seed 15
+ZZC hand.whole seed 15, to tick 8705: stamps written 84; by name (a gather, a pot) 36; at once by line 432 48 (action began on first less one 0, on first or later 48), then cut 48; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, hand.whole > seed 16
+ZZC hand.whole seed 16, to tick 8705: stamps written 106; by name (a gather, a pot) 49; at once by line 432 57 (action began on first less one 0, on first or later 57), then cut 55; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, hand.whole > seed 17
+ZZC hand.whole seed 17, to tick 8705: stamps written 47; by name (a gather, a pot) 0; at once by line 432 47 (action began on first less one 0, on first or later 47), then cut 43; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, hand.whole > seed 18
+ZZC hand.whole seed 18, to tick 8705: stamps written 45; by name (a gather, a pot) 0; at once by line 432 45 (action began on first less one 0, on first or later 45), then cut 45; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, hand.whole > seed 19
+ZZC hand.whole seed 19, to tick 8705: stamps written 41; by name (a gather, a pot) 0; at once by line 432 41 (action began on first less one 0, on first or later 41), then cut 41; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, hand.whole > seed 20
+ZZC hand.whole seed 20, to tick 8705: stamps written 53; by name (a gather, a pot) 0; at once by line 432 53 (action began on first less one 0, on first or later 53), then cut 53; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, hand.whole > seed 21
+ZZC hand.whole seed 21, to tick 8705: stamps written 52; by name (a gather, a pot) 0; at once by line 432 52 (action began on first less one 0, on first or later 52), then cut 52; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, hand.whole > seed 22
+ZZC hand.whole seed 22, to tick 8705: stamps written 51; by name (a gather, a pot) 0; at once by line 432 51 (action began on first less one 0, on first or later 51), then cut 51; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, hand.whole > seed 23
+ZZC hand.whole seed 23, to tick 8705: stamps written 56; by name (a gather, a pot) 0; at once by line 432 56 (action began on first less one 0, on first or later 56), then cut 52; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, hand.whole > seed 24
+ZZC hand.whole seed 24, to tick 8705: stamps written 43; by name (a gather, a pot) 0; at once by line 432 43 (action began on first less one 0, on first or later 43), then cut 43; after a wait 0
+
+stdout | tests/zz_s21count.test.ts > ZZ stamps, hand.whole > the sum
+ZZS hand.whole | ante | Donnie | "ante" | at once, began on first or later | things 29 | moves 29 | things then cut 28 | moves then cut 28 | things cut within 8 ticks of first 0
+ZZS hand.whole | ante | Sal | "ante" | at once, began on first or later | things 28 | moves 28 | things then cut 28 | moves then cut 28 | things cut within 8 ticks of first 0
+ZZS hand.whole | ante | Vince | "ante" | at once, began on first or later | things 29 | moves 29 | things then cut 27 | moves then cut 27 | things cut within 8 ticks of first 0
+ZZS hand.whole | bet | Donnie | "push a bet" | at once, began on first or later | things 47 | moves 31 | things then cut 47 | moves then cut 31 | things cut within 8 ticks of first 0
+ZZS hand.whole | bet | Sal | "push a bet" | at once, began on first or later | things 1 | moves 1 | things then cut 1 | moves then cut 1 | things cut within 8 ticks of first 0
+ZZS hand.whole | bet | Vince | "push a bet" | at once, began on first or later | things 5 | moves 4 | things then cut 5 | moves then cut 4 | things cut within 8 ticks of first 0
+ZZS hand.whole | call | Donnie | "call" | at once, began on first or later | things 23 | moves 19 | things then cut 23 | moves then cut 19 | things cut within 8 ticks of first 0
+ZZS hand.whole | call | Sal | "call" | at once, began on first or later | things 29 | moves 20 | things then cut 29 | moves then cut 20 | things cut within 8 ticks of first 0
+ZZS hand.whole | call | Vince | "call" | at once, began on first or later | things 40 | moves 26 | things then cut 40 | moves then cut 26 | things cut within 8 ticks of first 0
+ZZS hand.whole | deal | Sal | "deal the draw" | at once, began on first or later | things 142 | moves 54 | things then cut 142 | moves then cut 54 | things cut within 8 ticks of first 0
+ZZS hand.whole | deal | Sal | "deal" | at once, began on first or later | things 500 | moves 25 | things then cut 480 | moves then cut 24 | things cut within 8 ticks of first 0
+ZZS hand.whole | deal | Sal | "dealer draws" | at once, began on first or later | things 51 | moves 21 | things then cut 51 | moves then cut 21 | things cut within 8 ticks of first 0
+ZZS hand.whole | discard | Donnie | "ask for cards" | at once, began on first or later | things 56 | moves 23 | things then cut 56 | moves then cut 23 | things cut within 8 ticks of first 0
+ZZS hand.whole | discard | Sal | "dealer draws" | at once, began on first or later | things 51 | moves 21 | things then cut 51 | moves then cut 21 | things cut within 8 ticks of first 0
+ZZS hand.whole | discard | Vince | "ask for cards" | at once, began on first or later | things 45 | moves 15 | things then cut 45 | moves then cut 15 | things cut within 8 ticks of first 0
+ZZS hand.whole | fold | Donnie | "fold" | at once, began on first or later | things 10 | moves 2 | things then cut 10 | moves then cut 2 | things cut within 8 ticks of first 0
+ZZS hand.whole | fold | Sal | "fold" | at once, began on first or later | things 20 | moves 4 | things then cut 20 | moves then cut 4 | things cut within 8 ticks of first 0
+ZZS hand.whole | fold | Vince | "fold" | at once, began on first or later | things 45 | moves 9 | things then cut 45 | moves then cut 9 | things cut within 8 ticks of first 0
+ZZS hand.whole | gather | Sal | "gather the cards" | by name | things 162 | moves 6 | things then cut 135 | moves then cut 5 | things cut within 8 ticks of first 0
+ZZS hand.whole | pot | Donnie | "pull in the pot" | by name | things 9 | moves 1 | things then cut 9 | moves then cut 1 | things cut within 8 ticks of first 0
+ZZS hand.whole | pot | Sal | "pull in the pot" | by name | things 93 | moves 5 | things then cut 64 | moves then cut 4 | things cut within 8 ticks of first 0
+ZZS hand.whole | pot | Vince | "pull in the pot" | by name | things 14 | moves 1 | things then cut 14 | moves then cut 1 | things cut within 8 ticks of first 0
+ZZS hand.whole | raise | Donnie | "raise" | at once, began on first or later | things 10 | moves 3 | things then cut 10 | moves then cut 3 | things cut within 8 ticks of first 0
+ZZS hand.whole | raise | Sal | "raise" | at once, began on first or later | things 28 | moves 10 | things then cut 28 | moves then cut 10 | things cut within 8 ticks of first 0
+ZZS hand.whole | raise | Vince | "raise" | at once, began on first or later | things 14 | moves 3 | things then cut 0 | moves then cut 0 | things cut within 8 ticks of first 0
+ZZS hand.whole ALL: seeds 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24; stamps 1481
+
+ ✓ |unit| tests/zz_s21count.test.ts (25 tests) 117121ms
+     ✓ seed 1  4426ms
+     ✓ seed 2  6630ms
+     ✓ seed 3  4987ms
+     ✓ seed 4  3389ms
+     ✓ seed 5  6366ms
+     ✓ seed 6  2883ms
+     ✓ seed 7  4246ms
+     ✓ seed 8  3569ms
+     ✓ seed 9  5457ms
+     ✓ seed 10  5545ms
+     ✓ seed 11  3163ms
+     ✓ seed 12  5602ms
+     ✓ seed 13  5420ms
+     ✓ seed 14  5409ms
+     ✓ seed 15  5178ms
+     ✓ seed 16  2445ms
+     ✓ seed 17  5703ms
+     ✓ seed 18  5660ms
+     ✓ seed 19  5498ms
+     ✓ seed 20  5530ms
+     ✓ seed 21  3587ms
+     ✓ seed 22  5614ms
+     ✓ seed 23  5636ms
+     ✓ seed 24  5169ms
+
+ Test Files  1 passed (1)
+      Tests  25 passed (25)
+   Start at  21:27:02
+   Duration  119.66s (transform 1.79s, setup 0ms, import 2.30s, tests 117.12s, environment 0ms)
+
+EXIT 0 END 2:29:02 PM
+after: status 0

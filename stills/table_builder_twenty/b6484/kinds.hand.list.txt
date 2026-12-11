@@ -1,0 +1,2 @@
+stamps 1342 before, 1342 after; changed in any field 0; changed in the action's name 0
+   in 0 moves (seed, man, first tick: things by kind):

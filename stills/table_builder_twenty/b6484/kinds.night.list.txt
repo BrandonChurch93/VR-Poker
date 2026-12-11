@@ -1,0 +1,9 @@
+stamps 42074 before, 42074 after; changed in any field 12; changed in the action's name 12
+     1 things: kind ante, Sal's, before "puff his cigar", after "ante"
+     6 things: kind deal, Sal's, before "puff his cigar", after "deal the draw"
+     5 things: kind fold, Sal's, before "idle", after "fold"
+   in 4 moves (seed, man, first tick: things by kind):
+      seed 4, Sal, first 51641: 3 deal; before "puff his cigar" begun 51640 cut 51644; after "deal the draw" begun 51644 written 51644 cut 51724
+      seed 10, Sal, first 10745: 1 ante; before "puff his cigar" begun 10744 cut 10748; after "ante" begun 10748 written 10748 cut 10800
+      seed 10, Sal, first 23637: 5 fold; before "idle" begun 23636 cut 23640; after "fold" begun 23640 written 23640 cut 23688
+      seed 16, Sal, first 132245: 3 deal; before "puff his cigar" begun 132244 cut 132248; after "deal the draw" begun 132248 written 132248 cut 132328

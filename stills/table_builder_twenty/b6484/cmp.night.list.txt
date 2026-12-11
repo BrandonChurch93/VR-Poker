@@ -1,0 +1,9 @@
+stamps before 42074, after 42074; only before 0, only after 0
+before: began on first less one, not by name: 12 things in 4 moves
+after: began on first less one, not by name: 0 things
+the others, 42062: differ in kind, seat, action, variant, start, written tick or cut tick: 0
+   turned: 1 things: a ante, before "puff his cigar", after "ante" begun on first plus 3, written on first plus 3, later cut
+   turned: 6 things: a deal, before "puff his cigar", after "deal the draw" begun on first plus 3, written on first plus 3, later cut
+   turned: 5 things: a fold, before "idle", after "fold" begun on first plus 3, written on first plus 3, later cut
+of the 12, after: written with an action begun before first (taken after the wait): 0
+of the 12, after: cut within 8 ticks of first: 0
