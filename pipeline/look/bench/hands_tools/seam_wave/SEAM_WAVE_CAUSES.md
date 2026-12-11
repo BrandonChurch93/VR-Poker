@@ -379,7 +379,7 @@ One new fall over 0.02 on carried lines: rough left last, last 3 px, by the old 
 What it says:
 1. The same still, read on two lines, gives numbers up to 0.066 apart. Median size of that difference: rim 0.017 by the old
    tool and 0.030 by the one rule; last 3 px 0.016 and 0.012. On the right cuffs the two lines lie 1.4 px apart at most (0.7 px
-   at most on 14 of 16 points) and the numbers still differ by up to 0.066. So the read by stretches hangs on where the line is
+   at most on 15 of 16 points in y; mended 04:44 MT, I had written 14; the points differ by up to 1.1 px in x as well) and the numbers still differ by up to 0.066. So the read by stretches hangs on where the line is
    laid by more than the 0.02 I allowed and more than every fall read. The one rule does not mend that: it is the worse on the rim.
 2. Of the six falls, two (film left middle and rough right middle, by the one rule) turn to rises on carried lines: they were
    the line. Film left first reads lower on both lines by both tools, all four numbers, -0.019 to -0.035: that one stretch
