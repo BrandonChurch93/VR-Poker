@@ -22,7 +22,11 @@
 // LOST (B5482 (1): "the dealer takes them, they rest at the dealer's money, the dealer's"): on the tick
 // keys_lost is shown the keys become the dealer's where they lie (so no hand of the player's takes them:
 // src/hands/system.ts, a man's own thing), and the free place at the dealer's money is found and kept on them
-// (`takeX`, `takeZ`). They do not move then. While the dealer does "take the keys" (`stepKeysTaken`, each tick
+// (`takeX`, `takeZ`). They do not move then. WHERE (the lead's B6019, Dec 10, 2026): that search asked for the
+// place nearest the MIDDLE of his money for the keys' own outline, so they landed 8.1 and 8.4 mm from a stack
+// of his (MEASURED, seeds 3 and 7) and a hand at them stood in his stacks. It now asks for the place nearest a
+// point of its own before the dealer (`takenPoint`), the one place of his reach where the keys stood 60 mm
+// clear of all money on every one of 184 asks through four nights (kit/notes/table-keysplace.b6019.md). While the dealer does "take the keys" (`stepKeysTaken`, each tick
 // of that action), their way to that place begins two of the table's ticks before its grab mark, stamped as
 // his move (handsteps.ts, kind "keys": the stamp is written by the move's own action, `NAMED`), so the world's
 // place first leaves the middle on the grab mark's tick. With steps of his scene's giver the reader (onmove.ts)
@@ -38,7 +42,7 @@ import { marksOf } from "../sal/puppet/api";
 import { startPath } from "./cards";
 import { hyp2 } from "./hyp";
 import { qLying, yawOf } from "./kinds";
-import { REST_CLEAR_M, SEATS, placeOf } from "./layout";
+import { REST_CLEAR_M, SEATS } from "./layout";
 import { freePotPlace, potOf } from "./money";
 import { freePlaceNear } from "./queries";
 
@@ -48,6 +52,15 @@ export const STAKE_NEARER_DEALER_M = 0.07;
 const LEAVES_AFTER_TICKS = 2;
 /** Lying off the place the stake laid them at by more than this, a hand has had them. In metres: half their own breadth. */
 const AS_STAKED_M = 0.045;
+
+/** The taken keys are sent to the free place nearest the point this far before the dealer's seat's middle and this far to his right, in metres (B6019). */
+export const KEYS_TAKEN_BEFORE_M = 0.399;
+export const KEYS_TAKEN_RIGHT_M = 0.075;
+/** That point on the felt. His right, seen from above, for a man who faces f: (-f.z, f.x). */
+export const takenPoint = (dealer: ManName): [number, number] => {
+  const s = SEATS[dealer];
+  return [s.at[0] + s.facing[0] * KEYS_TAKEN_BEFORE_M - s.facing[1] * KEYS_TAKEN_RIGHT_M, s.at[1] + s.facing[1] * KEYS_TAKEN_BEFORE_M + s.facing[0] * KEYS_TAKEN_RIGHT_M];
+};
 
 const keysIn = (things: ThingsSlice): Thing | undefined => {
   const all = things.list;
@@ -87,12 +100,12 @@ export const keysWon = (things: ThingsSlice, tick: number, clock: ClockNumbers):
   startPath(t, to, qLying(Number(t.data.homeYaw ?? 0)), tick, clock, { slideOnly: true });
 };
 
-/** keys_lost is shown: the keys are the dealer's where they lie, and their place at his money is found. */
+/** keys_lost is shown: the keys are the dealer's where they lie, and their place before him, by his money, is found. */
 export const keysLost = (things: ThingsSlice, dealer: ManName): void => {
   const t = keysIn(things);
   if (!t || !liesAsStaked(t)) return;
   // Found while they are nobody's: the search reads a lying thing against every man's piles but its owner's.
-  const to = freePlaceNear(things, t.id, placeOf(`money.${dealer}`).at, REST_CLEAR_M);
+  const to = freePlaceNear(things, t.id, takenPoint(dealer), REST_CLEAR_M);
   if (!to) return;
   t.data.takeX = to[0];
   t.data.takeZ = to[1];
