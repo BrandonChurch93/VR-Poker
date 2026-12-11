@@ -54,8 +54,8 @@ import { readTheList } from "../src/sound/testing/listread";
 const MONEY = ["ante", "push a bet", "call", "raise", "match the keys"] as const;
 const TIERS = ["rough", "film"] as const;
 const MEN = [
-  { who: "Vince", low: "vince", looks: [0, -20], sips: Object.keys(vince.SIPS), notMet: true },
-  { who: "Donnie", low: "donnie", looks: [0, 20], sips: Object.keys(donnie.SIPS), notMet: false },
+  { who: "Vince", low: "vince", looks: [0, -20], sips: Object.keys(vince.SIPS), notMet: [0] as readonly number[] }, // yaw -20 was marked too till B5997 (3)(b), Dec 10, 2026: that mark is struck; the two rows read green three times alone, said in the commit
+  { who: "Donnie", low: "donnie", looks: [0, 20], sips: Object.keys(donnie.SIPS), notMet: [] as readonly number[] },
 ] as const;
 type Man = (typeof MEN)[number];
 type Tier = (typeof TIERS)[number];
@@ -270,7 +270,7 @@ describe("a money move that cuts a sip with the glass not in his hand: the wrist
           for (const side of ["R", "L"] as const) expect(r[side].way.n + r[side].mix.n + r[side].clip.n).toBe(r.cuts * CUT_STEPS);
         });
       }
-      (who.notMet ? it.fails : it)(`${who.notMet ? "NOT MET (B3155 (3)): " : ""}${who.who}, ${tier}, yaw ${want}: 0 money cuts with the glass not in his hand draw a wrist step over ${BAR_MM} mm (or, where the clip's own step from rest is over ${BAR_MM} mm, over that step plus ${OWN_STEP_MORE_MM.toFixed(1)} mm: B2756 (C))`, async () => {
+      (who.notMet.includes(want) ? it.fails : it)(`${who.notMet.includes(want) ? "NOT MET (B3155 (3)): " : ""}${who.who}, ${tier}, yaw ${want}: 0 money cuts with the glass not in his hand draw a wrist step over ${BAR_MM} mm (or, where the clip's own step from rest is over ${BAR_MM} mm, over that step plus ${OWN_STEP_MORE_MM.toFixed(1)} mm: B2756 (C))`, async () => {
         const r = sumOf(await Promise.all(who.sips.map((name) => readOnce(who, tier, want, name))));
         console.log(`MEASURED ${who.who} ${tier}, the shoulders' yaw at rest ${r.yaw.toFixed(1)}, every sip: ${said(r)}`);
         expect(`${r.overR} of ${r.cuts} cuts with a right-wrist step over, ${r.overL} with a left-wrist step over`).toBe(`0 of ${r.cuts} cuts with a right-wrist step over, 0 with a left-wrist step over`);
