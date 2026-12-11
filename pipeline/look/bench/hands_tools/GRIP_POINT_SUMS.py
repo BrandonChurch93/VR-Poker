@@ -110,3 +110,12 @@ for side in ('right','left'):
     fl=np.array([out[side][0]*-0.003,-0.028-0.55*0.01215,-0.068]); w,bs=balls(side,out[side][0],places['quarters'],OPEN,fl)
     print(side,'fist quarters: line to bottle middle mm',round(seg((0.2 if side=='right' else -0.2,0.9),(w[0],w[2]),B),1))
 d=G-out['right'][1]; print('pinch: grip over thing mm',round(float(d[1]*math.cos(p)-d[2]*math.sin(p))*1000,1),'back',round(float(-d[2]*math.cos(p)-d[1]*math.sin(p))*1000,1))
+print('--- closed hands, quarters')
+def lst(side,k,curls,thing_local=None):
+    w,bs=balls(side,out[side][0],places[k],curls,thing_local)
+    res=sorted([(float(np.hypot(c[0]-B[0],c[2]-B[1])*1000-46.0-r),n) for n,c,r in bs]); return [(round(a,1),n) for a,n in res[:2]]
+print('left pinch shut (thumb 0.48, index 0.69, rest 0.9)', lst('left','quarters',[0.48,0.69,0.9,0.9,0.9]))
+print('left pinch, halfway', lst('left','quarters',[0.265,0.385,0.5,0.5,0.5]))
+fl=lambda side: np.array([out[side][0]*-0.003,-0.028-0.55*0.01215,-0.068])
+print('right whole hand, fist curls', lst('right','quarters',[0.6,0.9,0.9,0.9,0.9],fl('right')))
+print('right whole hand, halfway', lst('right','quarters',[0.325,0.49,0.5,0.5,0.5],fl('right')))

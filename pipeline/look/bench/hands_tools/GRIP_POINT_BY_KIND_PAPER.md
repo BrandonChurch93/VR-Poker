@@ -87,3 +87,13 @@ open hand's balls at the grasp's pose against the bottle's outline, as the shop'
   782 mm (right) and 900 mm (left) from the quarters, past the arm's 560 mm.
 - Who picks the hand for a bought thing: not read. A tracked hand: UNKNOWN by name.
 - No picture judged.
+
+## THE TWO CLEAR WAYS WITH THE HAND SHUT, BY THE SAME SHEET, 09:13 MT
+- The left hand's pinch on the quarters: halfway shut the least ball is +35.1 mm (thumb's tip); shut (thumb
+  0.48, index 0.69, the three others 0.9) +45.7 (the index's knuckle). Open it was +14.8.
+- The right hand's whole hand on the quarters: halfway and at the fist's curls (poses.ts 25) the least ball
+  stays the wrist, +13.9 mm, the next +29.2 (the little finger's knuckle).
+- So by sum neither way puts a ball in the bottle's outline open, halfway or shut, at the grasp's place.
+  The way there is not summed. Whether the fist's fingers hold the roll is not summed.
+- The dart start at -0.1 mm against the glass: the sheet cannot reckon it; I hold neither that start's seed
+  nor the glass's and the dart's places on it. UNKNOWN which ball.
