@@ -1339,3 +1339,10 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   1272 chain 4 rough, 1273 chain 9, 1274 chain 5 rough, 1275 chain 6 rough, 1276 chain 7 lids rough. Next free job number 1281.
 - After each: /dev/shm/k/rec.sh TAG "" ...; the whole-names reader; kinds_a_chain_read_between_two_reads_by_kind.py; commit; push;
   queue the next. Stop and mail at once on a red not forecast.
+
+## 9:51 AM MT, Dec 11: heartbeat while job 1271 runs (chain 8 points,stills,read on x5; NECK STEP LEFT OUT); disk 2694 MB
+- Queued 9:37:27 AM from tip 93f2b3113; forecast about 1,180 s. Mailed the lead at 9:38 AM (B6313 (2) to (5)).
+- When it ends: rec.sh 8; the whole-names reader; the 19 names forecast (F3) are the scratch film's end state's
+  (rhf6.rows.after6nj: red by value now and not there, by whole names); any other new red by value: stop and mail at once.
+- Drafted off the tree for when the chains are whole: B6299 (2), which light I hold the near-black px to be (by file and
+  my arithmetic, no run): the ground side of world.light.lamp-bounce and world.light.fill where no spot reaches.
