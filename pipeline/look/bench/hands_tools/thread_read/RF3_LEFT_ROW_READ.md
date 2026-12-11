@@ -60,3 +60,54 @@ The run must fall from 9 px to 8: by 1 part in 9 (0.11) on the left's first row,
 - (d) The row's own rule: by the twins' own distance none of ours' eight rows reads outside the copies' (RF3_UNIT_READ.md). Ruled
   already (B6072 (6)): W stands. Said for the record alone.
 None of (a) to (d) is a number I can set and stay inside the rulings as they stand; which, if any, is the lead's to rule.
+
+## 5. The read of section 3, 00:14 MT (MEASURED; twins_mm.py, prints t_twins_mm_rough.txt and t_twins_mm_film.txt; no picture opened, no draw)
+
+What the dump is (STATED by its tool's first line, dump.mjs: "the cuff's corners as the page holds them at rest"; it writes the
+geometry's own corners, not the posed ones). So what follows is the mesh as the page loads it, before any frame's pose.
+Control: at u 0.330, 0.366, 0.402 and 0.545 the hem to the first row and to the second read 9.77, 9.74, 9.69, 9.90 and 17.67, 17.54,
+17.38, 17.80 mm on the left and 8.73, 8.44, 7.60, 9.10 and 15.86, 15.28, 14.44, 15.94 on the right: t_proj_rough.txt's own numbers,
+to the digit.
+
+| | corners on the hem's ring | twins apart, mm: least, median, greatest | corners at 7.4 mm or more | where | rings below the hem apart there, mm | girth at the hem, mm |
+|---|---|---|---|---|---|---|
+| rough, left | 29 | 6.78, 6.92, 7.90 | 9 | u 0.295 to 0.580: 7.42 to 7.90, median 7.76 | 8.13 to 8.70 (elsewhere 7.44 to 7.90) | 250.6 |
+| rough, right | 29 | 6.84, 6.84, 7.14 | 0 | the same u's: 6.84 to 7.14, median 6.84 | 7.50 to 7.82 at every u | 244.1 |
+| film, left | 57 | 6.76, 6.88, 7.75 | 15 | film's own u 0.375 to 0.625 | up to 8.55 | 252.3 |
+| film, right | 57 | 6.81, 6.81, 7.11 | 0 | | 7.50 to 7.81 | 245.2 |
+
+Film's u is its own sheet's; I did not match it to rough's u, so that film's long part is the same place on the cuff is UNKNOWN by
+this read (its count, 15 of 57, is 0.26 of the ring against rough's 9 of 29, 0.31). Film's rows lie between other rings than
+rough's (film has rings at v 0.1718 and 0.1435 besides), so its mm are laid on shorter chords.
+
+Against the forecast:
+- Right cuff 6.8 to 7.2 mm at every u: held on both tiers (6.84 to 7.14; 6.81 to 7.11).
+- Left cuff 7.6 to 7.9 over at least half of the ring: MISSED. It is 9 of 29 corners on rough and 15 of 57 on film, a third of the
+  ring or less, and that part reads 7.42 to 7.90 (rough), not 7.6 to 7.9. The rest reads 6.78 to 7.22 where I said 6.8 to 7.0.
+- Girth alike within 3 in 100: held, thinly (2.7 on rough, 2.9 on film; the left the greater).
+- Film as rough within 0.1 mm: held on the medians (0.04, 0.03), MISSED on the left's greatest (7.75 against 7.90).
+- The sum of section 1 (1.12 to 1.15 times) stands: over u 0.295 to 0.580 the medians are 7.76 against 6.84 mm, 1.13 times.
+
+What the camera sees at frame 400 (t_proj_rough.txt, rough): the left cuff's hem from u 0.223 to 0.580, 11 corners, x 928 to 1116;
+9 of those 11 lie in the long part, and the 4 that face the camera most (0.69 to 0.83, u 0.295 to 0.402) all do. The right cuff is
+seen from u 0.259 to 0.688, where its twins stand 6.84 to 7.14 mm apart.
+
+## 6. What sets the 9 px, after the read
+
+The left cuff's MAKE, in the mesh as loaded: over about a third of its ring (rough's u 0.295 to 0.580) every ring below the hem
+stands 8.1 to 8.7 mm from the next where the right cuff's stand 7.50 to 7.82 at every u, so the sheet's rows, twins and dark alike,
+lie 1.13 times as long along the sleeve there; and that third is the part the camera sees at frame 400. It is not the pose of that
+frame (px per mm alike on the two cuffs) and not the dark on the sheet (the same on both). The row's rule turns it into a red
+because it counts along the sleeve in a unit taken across, in whole px. Rough's weave line beside the row adds its own.
+UNKNOWN still: why the left mesh is longer there (the builder's script, the rest pose laid into the mesh, or the left arm's own
+shape): the script's file is the next read, on paper. A tracked hand: UNKNOWN. Frames 833 and 1500 on the left: UNKNOWN (the tool
+finds no left cuff there).
+
+## 7. The least change again, with the read's sizes (arithmetic; nothing drawn, nothing offered)
+
+- (a) The left cuff's rings as far apart as the right's over rough's u 0.295 to 0.580: 8.1 to 8.7 mm down to 7.5 to 7.8, so the
+  twins from a median of 7.76 mm to 6.84: 0.9 mm less between the rows, 0.12 of it. Forecast: twins 18 px to 15.9, the run 9 px
+  to 7.9 by the same share, so 8 whole px on both tiers, with 0.1 px to spare by arithmetic: a margin under one px, said so. It
+  would also shorten the left cuff's seen cloth by about 0.12 between each pair of rings there, which every left row along the
+  sleeve reads ((RF1) to (RF4), the band, the creases). It is the mesh, perhaps the rest pose (B3142, B5865): the lead's to rule.
+- (b), (c), (d) as in section 4, unchanged by this read.
