@@ -1,16 +1,18 @@
 #!/bin/bash
-# B6050 (4): one read, no build: the steps over the band's pace by name and tick, Vince's two cut rows, on the tip.
-cd /home/user/workspace/VR-Poker
-B=out/work/men/b6036; D=$B/p.done.txt
+# B6106 (4): reads the files named on the command line, one process at a time, on the P1 trial's tree. Prints alone.
+# usage: p.sh <tag> <file> [<file> ...]   (file: the name without tests/ and .test.ts)
+B=out/work/men/b6036; TAG=$1; shift
 t() { TZ=America/Boise date '+%-I:%M:%S %p'; }
 free() { df -m / | tail -1 | awk '{print $4}'; }
-echo "BEGIN $(t) on $(git rev-parse HEAD), git status $(git status --short | wc -l) lines" >> $D
-[ -f $B/d/done ] || { echo "STOP the whole read is not ended" >> $D; touch $B/p.stopped; exit 6; }
-[ "$(git status --short | wc -l)" != 0 ] && { echo "STOP tree not clean" >> $D; touch $B/p.stopped; exit 4; }
-fr=$(free); echo "DISK before: $fr MB $(t)" >> $D
-[ "$fr" -lt 1800 ] && { echo "STOP under the floor" >> $D; touch $B/p.stopped; exit 3; }
-python3 $B/p.copy.py >> $D 2>&1 || { echo "STOP the copy did not lay" >> $D; rm -f tests/zz_b6050_over.test.ts; touch $B/p.stopped; exit 7; }
-(echo "TREE $(git rev-parse --short=8 HEAD) with what git status shows: $(git status --short | tr '\n' ';') a scratch copy of tests/men.pacestep.test.ts that prints each step over; Vince's two cut rows alone"; echo "START $(t)"; NO_COLOR=1 npx vitest run --project unit tests/zz_b6050_over.test.ts -t "Vince, cutting sip.[12]: the read is made"; echo "EXIT $? END $(t)") > $B/p.over.raw.txt 2>&1
-rm -f tests/zz_b6050_over.test.ts
-echo "END $(t): $(rg '^ +Tests ' $B/p.over.raw.txt | tr -s ' '); $(rg -o '^EXIT [0-9]+' $B/p.over.raw.txt); git status $(git status --short | wc -l) lines; disk $(free) MB" >> $D
-touch $B/p.done
+D=$B/p/$TAG.done.txt; rm -f $B/p/$TAG.done $B/p/$TAG.stopped; : > $D
+echo "BEGIN $(t) on $(git rev-parse HEAD), branch $(git rev-parse --abbrev-ref HEAD), git status $(git status --short | wc -l) lines; disk $(free) MB" >> $D
+echo $(free) > $B/p/$TAG.low
+( while [ ! -f $B/p/$TAG.done ] && [ ! -f $B/p/$TAG.stopped ]; do f=$(free); [ "$f" -lt "$(cat $B/p/$TAG.low)" ] && echo $f > $B/p/$TAG.low; if [ "$f" -lt 1800 ]; then echo "UNDER THE FLOOR $f MB $(t): stopped" >> $D; touch $B/p/$TAG.stopped; pkill -f "vitest run --project unit"; fi; sleep 1; done ) &
+for f in "$@"; do
+  [ -f $B/p/$TAG.stopped ] && break
+  s=$(date +%s)
+  NO_COLOR=1 timeout 900 npx vitest run --project unit tests/$f.test.ts > $B/p/$f.raw.txt 2>&1; e=$?
+  echo "$f | EXIT $e | $(grep -a '^ *Tests ' $B/p/$f.raw.txt | sed 's/^ *//') | $(( $(date +%s) - s )) s | disk $(free) MB | $(t)" >> $D
+done
+echo "END $(t); disk $(free) MB; lowest sampled $(cat $B/p/$TAG.low) MB; git status $(git status --short | wc -l) lines" >> $D
+touch $B/p/$TAG.done
