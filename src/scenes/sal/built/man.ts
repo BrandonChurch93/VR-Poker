@@ -463,6 +463,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const keysHandR = root.getObjectByName("hand_R") ?? null;
   const keysCupR = root.getObjectByName("middle_1_R") ?? null;
   const _kClipHold = new THREE.Vector3();
+  // B6429 (2), scratch: his two collars and a place to keep their turns over the keys' measure of his shoulders.
+  const keysCollars = [root.getObjectByName("shoulder_L") ?? null, root.getObjectByName("shoulder_R") ?? null];
+  const _kCollarQ = [new THREE.Quaternion(), new THREE.Quaternion()];
   const _kSh = new THREE.Vector3();
   root.updateMatrixWorld(true);
   // How the bone `head` stands at rest, seen from the man's own axes: his look "before any look is added" is read against it.
@@ -1991,7 +1994,17 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         const keysMove = keysMoveOf(worldThings, s, keysTick);
         if (keysMove) {
           body.holds.R.getWorldPosition(restHoldV);
-          const keysPlan = keysPlanAt(keysMove, keysTick, serveRig.measureRestShoulders(), [restHoldV.x, restHoldV.y, restHoldV.z], serveRig.palmReachM);
+          // B6429 (2), scratch: the measure puts both collars back to their rest turn (./serve.ts `measureRestShoulders`)
+          // and nothing after it puts them back where no plan follows. Their posed turns are kept and put back, so
+          // the measure leaves his body as it was posed.
+          for (let i = 0; i < 2; i++) if (keysCollars[i]) _kCollarQ[i]!.copy(keysCollars[i]!.quaternion);
+          const keysShoulders = serveRig.measureRestShoulders();
+          for (let i = 0; i < 2; i++) {
+            if (!keysCollars[i]) continue;
+            keysCollars[i]!.quaternion.copy(_kCollarQ[i]!);
+            keysCollars[i]!.updateMatrixWorld(true);
+          }
+          const keysPlan = keysPlanAt(keysMove, keysTick, keysShoulders, [restHoldV.x, restHoldV.y, restHoldV.z], serveRig.palmReachM);
           if (keysPlan) {
             servePlan = keysPlan;
             isKeysPlan = true;
