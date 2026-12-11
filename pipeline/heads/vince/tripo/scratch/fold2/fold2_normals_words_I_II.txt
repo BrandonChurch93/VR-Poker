@@ -1,0 +1,29 @@
+fold2_normals_words_I_II.txt -- words and forecast for the two reads opened by the lead's B6215 (2) (6:30 AM MT, Dec 11, 2026), written
+by /root/vince_head_second BEFORE either tool is pushed or run. Reads in memory, one at a time, no file on root, no make, no draw.
+No bar is reworded. The closed make "under-lip normals" stays closed whatever read I gives (B6215 (2)). Nothing is placed, named,
+offered or laid. Each run under ulimit -v 3000000, python3 -B, one process; root 1,640 MB or over before each or it is not run.
+
+READ I, THE BYTE READ (tool fold2_made_bytes_read.py).
+  What is read: the closed make's film /tmp/vh/normals/made/vince-head.film.glb against the placed film
+  public/assets/men/vince-head.film.glb of the tree at 85a2bb58, both opened for reading alone: bytes, blobs, how many bytes differ,
+  how many of them lie in the first 12 bytes of the NORMAL rows of the make's own 25 points (the list is read from the text of
+  /tmp/vh/normals/under_lip_normals_make.py, its WANT line for film), how many anywhere else, whether the JSON part is equal.
+  FORECAST I: both 9,989,532 B; the placed film's blob is 4bcaaff2541e780a61e9c549424e8c0e0a355568; 229 bytes differ, all of them
+  in the NORMAL rows of the 25 points, 0 anywhere else; the JSON part equal. Cost: under 5 s, under 200 MB, root moves by 0 MB.
+
+READ II, LINE 8's 81 POINTS ONE BY ONE (tool fold2_line8_points_read.py II).
+  What is read: line 8's row B by its port (line8_by_shape.py, carried as in read C), each of the band's 81 points: its angle on the
+  placed tip, on the trial as made and on read C's form (the 21 at the tip's place, the other 77 as the trial, the 6 points of
+  fold2_three_reads_C_list.txt raised; the same list file, checked again point for point); the difference C less tip; its distance
+  at rest from the nearest of the 6; which of the 6 it shares a triangle with. Read C's own lines are printed again by the same
+  code. Nothing new is moved: the form is read C's.
+  FORECAST II, as written in my Report 325 before B6215, with its two phrases made exact here before any number is read:
+   (a) the point that reads the greatest in C's form (77.4665 again) lies within one triangle of 5880 or 6009: its place is the
+       place of 5880 or of 6009, or it is a corner of a triangle that holds 5880 or 6009 (points of one place taken as one);
+   (b) no more than 6 of the 81 points change by over 1 degree (C's form against the placed tip, either way, over 1.0).
+  Beside: the tip reads (81, 16.7, 60, 25, 66.4) and C's form (81, 16.5, 61, 26, 77.5) again. Of the two I hold (b) the less sure.
+  If (a) or (b) falls outside, I stop there and mail (B6215 (3)); read III is then not run.
+  Cost forecast: 65 to 80 s, peak memory under 450 MB, root moves by no more than 2 MB, no file but the print in /dev/shm.
+
+READ III (B6215 (3)) has words of its own, pushed after read II's print is read and before it runs.
+NOT READ by I or II: a still, the seat, other ticks, the rough head, the head's tests, how any of it reads to the eye.
