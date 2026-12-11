@@ -1,0 +1,7 @@
+c112q.words.txt -- words and forecast before the run of c112q.sh. Written 12:12:10 PM MT Dec 11 (clock read). Three reads at rest, the NEXT of my Mail 475. No draw, no fetch, no line changed. lights.ts is read from my /tmp copy only; no line of it is touched.
+WHAT I HAD READ BEFORE THESE WORDS: the outs of c112w, c112x, c112z, c112y, c112y2. Of my page test I know that it prints the lamps under the root with "casts shadow" on his top lamp (c112's line). Not read: its import lines; the light file's shadow lines; the key's history.
+FORECAST:
+Q1. My page test draws through Donnie's loader (it imports src/scenes/donnie/built/load or a builder that calls it).
+Q2. My page test or what it imports turns the renderer's shadow map on. If no line of the test names it, the paper says the page's shadow pass is not shown by the test's own lines.
+Q3. The light file's copy sets castShadow on each man's top lamp with a map size and a bias of its own.
+Q4. The key normalsUp changed in 4 commits or fewer up to bcbbbe7c, the last of them before Dec 9 (before row 7 was written in its present form). If so, no kept log of the page differs from the base in the turn alone, and row 7's forecast is not writable from kept logs.
