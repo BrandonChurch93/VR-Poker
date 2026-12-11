@@ -1,0 +1,9 @@
+c94, words before the run. Written 1:51:06 AM MT Dec 11, 2026 (clock read). Before the make of B6100 (5). File reads only: no draw, no light, no bar, nothing made.
+WHY. My forecast for the rough make leans on the rough reckoner t2_row10k.py (b6015, print l7r.out). It is cut from t2_row13k.py and finds its facing the
+  same way, so by c92c.trial.out it kept the far sides too.
+THE ONE THING CHANGED (B2983): the facing kept is found from the upper teeth's own triangles nearest the eye in world metres, and used for every draw.
+  Same file (wr2's rough 89529eaa), same record, same steps as l7r.out.
+WHAT IT PRINTS: the tool's whole print again, to lay beside /tmp/l28/row10k.out line by line.
+FORECAST (a guess): the facing comes out the other way from the first tool's. The outline's ends and row 13's takings stay as they were (an outline is
+  the same for both sides); the check still fails; the tip's width by eighths moves by 0.25 px or less. If row 13's "holds to 1.14" moves, I say so
+  in the make's words and forecast by the new number.
