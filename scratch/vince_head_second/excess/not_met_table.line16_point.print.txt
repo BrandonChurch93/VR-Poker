@@ -1,0 +1,25 @@
+line16_point.print -- the read of line16_point_words.txt by line16_point_read.py (scratch 07285879, both pushed before the run). By /root/vince_head_second. Started 1:09:55 AM MT, Dec 11 | root free 1670 MB, /dev/shm 3835 MB, memory 7036 MB | under ulimit -v 3000000, python3 -B, one process. No make, no draw, no test. No line is cut.
+line16_point_read.py | public/assets/men/vince-head.film.glb blob 4bcaaff2541e780a61e9c549424e8c0e0a355568, 9989532 B | json 43244 B, bin from byte 43272 (0-based), 9946260 B
+== (1) the bytes at the 1-based places 1008985, 1008986, 1008987: 157, 52, 44
+T1 (157, 52, 44): HELD
+== (2) accessors that hold the place 1008985: 1
+   accessor 14: VEC4 of componentType 5121, normalized True, count 28273, stride 4 | point (index) 5830, byte 0 of its 4 | used as: mesh 3 (head) primitive 0 COLOR_0, nodes [(3, 'head')]
+T2 (COLOR_0 of the head's skin mesh; the index not 5830): attribute COLOR_0, mesh head, index 5830: WRONG
+== (3) the point 5830: place in the file's axes, thousandths: -5.57, -105.89, +55.99 | its colour whole: (157, 52, 44, 255) | points of the mesh 28273, triangles 50600
+   points that share its place (itself counted): 1: [5830] | their colours: [(157, 52, 44, 255)]
+== (4) triangles that hold it or a twin: 6 | the other points of those triangles: 6 | of them at (13, 4, 4): 5 | each: index, colour, mm from the point
+      5529 | (13, 4, 4, 255) | 3.85 mm | (13, 4, 4)
+      5530 | (13, 4, 4, 255) | 3.99 mm | (13, 4, 4)
+      5801 | (13, 4, 4, 255) | 3.01 mm | (13, 4, 4)
+      5816 | (13, 4, 4, 255) | 3.12 mm | (13, 4, 4)
+      5831 | (13, 4, 4, 255) | 0.52 mm | (13, 4, 4)
+      27805 | (157, 52, 44, 255) | 0.49 mm
+T3 (one or more of them holds (13, 4, 4)): 5: HELD
+== (5) points of the mesh at exactly (13, 4, 4) in the three colour bytes: 393
+T4 (422): 393: WRONG
+   the nearest such point: index 5831 at 0.52 mm | this point from the mean of those points: 15.16 mm (x -4.54, y +1.50, z +14.38) | the dark points' own reach about their mean: greatest 48.43 mm
+   colours of the mesh's points within 3.0 mm of it (colour: count): (10, 2, 2): 2; (13, 4, 4): 6; (20, 20, 20): 1; (157, 52, 44): 3; (255, 255, 255): 3
+NOT READ: why lip_shade.py shades this point and the placed film does not; the rough. No bar. Line 16 stays as it reads.
+ended; 0.1 s; peak memory 46 MB
+exit 0 | 1:09:55 AM MT | root free 1670 MB
+0
