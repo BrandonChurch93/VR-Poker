@@ -41,3 +41,20 @@ FORECAST: the call from his rest is itself a going-over (mix 0.20 to 0.80 on its
 cut's drawn step 1 ends 3 to 8 mm from where the uncut sip's step 42 ends; the uncut step 42 ends within 0.5 mm
 of his rest. WHERE MOST LIKELY WRONG: the second; I only know the two steps differ by 3.1 mm in length.
 Cost 5 to 15 s, a 23 KB copy under tests/ for that long, removed; 0 MB.
+
+## The where-read as read (added 7:04 AM MT). MEASURED 7:03:35 to 7:03:40 AM MT, 4 s, 1 passed; disk 1,877 MB
+
+Forecast 1 RIGHT (mix 0.20 to 0.80). Forecast 2 RIGHT (3.41 mm). Forecast 3 WRONG: the uncut step 42 ends 7.15 mm
+from the rest I read at tick 4000, not within 0.5; the same 7.0 mm (in height) stands between every later pose
+and its from-rest twin, so it is not the gap: places are compared on the floor's plane, steps by their length.
+The cut's drawn step 1 (sip.2 step 42) ends 3.41 mm from where the uncut step 42 ends, behind the way the call
+goes; the cut's steps 2, 3, 4 are then 1.24, 1.27 and 0.80 mm longer than the call's own from his rest.
+
+## A second where-read, its words before it
+
+WHAT: the same row, with the whole of what the men's drawn layer says of each of those steps (arm, ahead, from,
+mix, over) printed beside it (copy4.py, one line changed). No build, no drawing.
+FORECAST: the cut's step 1 carries `arm` (his left arm is the call's from the cut) or a going-over the sip did
+not carry uncut; steps 2 to 4 of the cut are a going-over with one share for every bone or `ahead` L.
+WHERE MOST LIKELY WRONG: that it is `arm`; the right wrist moving 3.41 mm under a left arm would need a bone
+both arms hang on. Cost 5 s, the 23 KB copy for that long, removed; 0 MB.
