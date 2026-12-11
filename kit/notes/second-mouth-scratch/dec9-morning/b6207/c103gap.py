@@ -42,10 +42,18 @@ g = (boxRows - shared) / boxRows
 print('ONE CHANGE (iii), the box\'s rows under the band alone (%d of %d): row 8 inside with the box at %.1f to %.1f: those rows down by %.1f to %.1f; row 7 stays %.3f'
       % (boxRows - shared, boxRows, band / (C8 + W8), band / (C8 - W8), (box - band / (C8 - W8)) / g, (box - band / (C8 + W8)) / g, r7))
 
-# the ends: heights in px from c103rows.out (the outline's columns at the cut of 127) and the log's taper line
-L6, R6, M3, L8, R8 = 15.45, 16.55, 20.55, 14.64, 16.45
+# the ends: heights in px from the log's own lines of rows 5, 9 and 12 (put right: the first run took my reader's sixths and third, not the rows' own bands)
+L6, R6, M3 = num(r"film ends' height on [^:]+: left ([\d.]+) px, right ([\d.]+) px, middle ([\d.]+) px", 3)
+L8, R8, M8 = num(r"film outer 8 in 100 on [^:]+: the outermost \d+ columns ([\d.]+) and ([\d.]+) px against the middle's ([\d.]+) px", 3)
+p5 = num(r"the end bands stand ([\d.]+) \(left\) and ([\d.]+) \(right\)", 2); p9 = num(r"the outermost 8 in 100 stand ([\d.]+) \(left\) and ([\d.]+) \(right\)", 2)
+p12 = num(r"the end tenths stand ([\d.]+) \(left\) and ([\d.]+) \(right\)", 2)
+assert M8 == M3
 tl, tr, tm = num(r"film taper on [^:]+: the row as lit on x \d+ to \d+, a tenth \d+ columns: left ([\d.]+) px, right ([\d.]+) px, middle ([\d.]+) px", 3)
-print('THE ENDS, heights in px: sixths %.2f %.2f, middle third %.2f; outer 8 in 100 %.2f %.2f; tenths as lit %.1f %.1f, middle tenth %.1f' % (L6, R6, M3, L8, R8, tl, tr, tm))
+worst = max(abs(L6 / M3 - p5[0]), abs(R6 / M3 - p5[1]), abs(L8 / M3 - p9[0]), abs(R8 / M3 - p9[1]), abs(tl / tm - p12[0]), abs(tr / tm - p12[1]))
+print('CHECK: the six ratios from the log\'s printed heights against the log\'s own printed ratios: the worst differs by %.4f (the heights are printed to 0.1 px)' % worst)
+if worst > 0.004:
+    raise SystemExit('the check fails: nothing below is said')
+print('THE ENDS, heights in px: end bands %.2f %.2f, middle %.2f; outer 8 in 100 %.2f %.2f; tenths as lit %.1f %.1f, middle tenth %.1f' % (L6, R6, M3, L8, R8, tl, tr, tm))
 print('row 5 (at or under 0.61, 0.76): %.3f %.3f; outside by %.3f and %.3f; the left sixth %.2f px too tall, the right %.2f, the middle held'
       % (L6 / M3, R6 / M3, L6 / M3 - 0.61, R6 / M3 - 0.76, L6 - 0.61 * M3, R6 - 0.76 * M3))
 print('row 9 (0.39 and 0.64 within 0.06): %.3f %.3f; outside by %.3f and %.3f; left %.2f to %.2f px too tall, right %.2f to %.2f, the middle held'
