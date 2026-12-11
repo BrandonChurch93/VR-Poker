@@ -2527,3 +2527,56 @@ frames bar. Why the line stopped on Dec 8 and whether it was named: UNKNOWN.
 src to the shop, which B5980 does not give. What it would cost, STATED: the merge commit with the two places
 above, the two floor rows given a night that still serves the rocket to the floor (a row's premise, seen
 failing first), the one NOT MET row left red by name; the shop's group once and rule 4's three files.
+
+## 50. The shop's branches on origin against 9a228d22 and the joiner's tip (5:38 PM MT)
+
+A read, 5:36 to 5:38 PM MT, after section 48's find. No merge, nothing committed but these notes, nothing named,
+none of these branches pushed to.
+
+**How (MEASURED).** `git ls-remote origin 'refs/heads/agent/shop-*'` prints 24 branches. 23 tips were in the
+clone already; agent/shop-unit was fetched at depth 1 (free disk 6,098 MB before, 6,042 MB after). For each tip:
+`git merge-base --is-ancestor <tip> 9a228d22`, the same against the joiner's 3d532969 and against my local
+merge fcab55c7; where it is no ancestor, `git log 9a228d22..<tip>` and the files of src/shop and tests/shop.*
+that 9a228d22 does not hold. The clone is shallow: "no ancestor" of a tip is as the clone tells it.
+
+**In 9a228d22 (11), each tip an ancestor:** shop-darts-apart, shop-flare-bykind, shop-glow-mask,
+shop-lens-hand, shop-level-edge, shop-nomoney-pins, shop-print-picture, shop-slot-paper, shop-table-wait,
+shop-wait-out, shop-wrist-look.
+
+**Not in 9a228d22, in the joiner's tip (1):** agent/shop-flare-wall cdef09248 (Dec 9, 3:50 PM MT by its stamp),
+4 commits, the last "fix(shop): the struck flare no longer washes the far wall": src/shop/flare3d.ts `glareM`
+3.2 to 1.6 and `hazeShade` 0.25, with tests/shop.flarewall.browser.test.ts. 9a228d22 alone has `glareM: 3.2`;
+3d532969 and fcab55c7 have 1.6. So any picture or count of the struck flare taken on 9a228d22 by itself is of
+the wider glare; on the merge it is the joined one.
+
+**On neither line (11), by what each tip's own commits say:**
+
+| Branch, tip, stamp | Its own commits past 9a228d22 | Files 9a228d22 does not hold |
+|---|---|---|
+| shop-rocket-flight 51a3cc41a, Dec 8 5:00 PM | 20; sections 48 and 49 | src/shop/rocket.ts, tests/shop.rocketflight.test.ts, tests/shop.rocketseam.test.ts |
+| shop-darts-three c9288e7ca, Dec 9 12:40 AM | 1: "TEST (shop, RED): the three darts as the readers read them: three red tails, 0 px of one against the next (the lead's B4730 (2), B4744 (3))" | tests/shop.dartsthree.browser.test.ts |
+| shop-print-rest 0e1db94ac, Dec 9 10:38 AM | 1: "TEST: each print the camera makes lies at rest outside the player's glass" | tests/shop.printrest.test.ts |
+| shop-wire-next21 5a50af9fc, Dec 8 4:58 PM | 2: "Row, red: the shop's draws on rough with its things out together, from the seat and at the bound (B4147 (2b))" and a merge of the flare's line whose other side (b0a49a2be) is in 9a228d22 | tests/shop.alldraws.browser.test.ts (and 2 lines of vite.config.ts) |
+| shop-kept-walls e6d6064e8, Dec 8 5:40 PM | 3 past shop-wire-next21: "TRIAL: the resting glasses' see-through walls are one shape in the frame (B4070 (5), B4194 (2))" and two commits of its rows | tests/shop.onewalls.browser.test.ts, tests/shop.onewalls.test.ts |
+| shop-kept-stash-walls e3f8d73d0, Dec 8 10:27 PM | a stash kept over shop-kept-walls ("walls layers WIP 5") | the same |
+| shop-kept-stash-darts 297b49499, Dec 8 11:46 PM | a stash kept ("darts trial (i)+(ii)") | none |
+| shop-kept-stash-leveledge 9b0e3d3f0, Dec 9 2:06 AM | a stash kept ("level edge TRIAL (B4642)") | none |
+| shop-level-edge-trial 2745ebba9, Dec 9 2:45 AM | 1: "TRIAL, NOT FOR THE LINE BEFORE THE LEAD'S WORD: the hanging smoke's sheets fall to nothing at the table's top (B4642)" | none |
+| shop-kept-wait-underway fd7c41a3a, Dec 9 7:46 AM | 3, each headed "TRIAL, NOT FOR THE LINE" (B5075 (2)) | none |
+| shop-kept-wristlook-m156 4fa515e7c, Dec 8 7:50 PM | 1: "shop: a bare wrist's look at a man's head as drawn opens by his eyes of the layout alone" | none: `byStandIn` is in src/shop/hears.ts on 4 lines and tests/shop.drawnhead-asks.test.ts is there at 9a228d22 and at 3d532969, so its matter came in by another commit (STATED) |
+
+**Not told (1):** agent/shop-unit 4297459e5 (Dec 7, 4:28 AM MT, "shop notes: B2437, today's line stays for now
+..."), read at depth 1: no file of its src/shop is missing from 9a228d22 (35 files against 45). Whether every
+commit of it is in: UNKNOWN at that depth.
+
+**One row of them run, as a read (MEASURED).** tests/shop.printrest.test.ts of 0e1db94ac, written into the
+tree at 9a228d22 detached, run alone (`npx vitest run --project unit tests/shop.printrest.test.ts`), then taken
+out again, tree clean: 1 passed of 1, 3.39 s. Its print: 6 prints kept, the least gap from a print's outline to
+the player's glass 106.9 mm; and, of the print made.2, "0.0 mm to the nearest thing on the table that is not a
+print, whiskey_bottle". The row asks of the glass alone. The two browser rows (darts-three, alldraws) and the
+walls' rows were not run.
+
+**What it comes to.** Of the shop's pushed work that is on neither line: one piece of src that the card asks for
+(the rocket), two red rows written and left (the three darts; the shop's draws with its things out together), one
+green row left off (the prints at rest), and trials their own commits name as not for the line. Why each was
+left: UNKNOWN to me; the rulings named in their messages are not in what I carry.
