@@ -241,3 +241,14 @@ in no bar) was counted for QH4, QH5 and QH6 (job 1234; ROUGH_HAIRLINE_ONE_BUILD_
 forecast (each of the four sums not more than standing) is MISSED: standing 10,917; 26,305; mirrored 10,197; 25,302; QH5 10,776;
 26,491; 10,184; 25,784; QH6 10,756; 26,414; 10,164; 25,695; QH4 over standing in all four. The five bars still read met by
 count for the three. No line is worded for the hairline; nothing is built; the choice stays the lead's.
+
+Added 4:44 AM MT, Dec 11 (item 5, the film's ears): the blind sheet of a4ed93f6 beside the standing film went out as m524 and
+both readers (x2, z2) have ended. Both answered "do A and B differ" with yes on all 11 real pairs and no on the one picture
+twice, by counting px (their counts are the stills' own: 137, 135, 138, 137 px at 26.3; 516, 504, 503, 496 at 13.3); the ear's
+outermost px, topmost px and middle width read the same in both cells but for 1 px twice. My forecast of Q1 is MISSED on the
+four rows at 26.3 (I forecast no; no) and held on 8 rows; Q2 to Q4 held on 12. STATED: my Q1 asked whether the cells differ,
+which a count answers; whether the difference is seen at 1x stays UNKNOWN (B3311 not answered by this sheet). The closing line
+I worded does not read. Nothing is named or placed; a4ed93f6 stays on scratch; the film ears stay NOT MET by name
+(rhf6/EAR_SHEET_FORECAST_BEFORE_IT_GOES.md, last section; key and record on sheets/donnie_head_second at 906212a0a).
+The sheet's left column was px of F3 from a /tmp copy, against B5986 (2): my miss; its png is out of that branch's tip
+(4507860cc), no history changed. The 8 older sheets in that tip carry F3 px too; what is done with them is the lead's.

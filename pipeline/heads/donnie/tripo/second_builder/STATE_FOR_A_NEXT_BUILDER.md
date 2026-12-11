@@ -1102,3 +1102,18 @@ State at 12:29 PM MT, Dec 9:
   rhf6/ear_sheet_answers_beside_key_and_forecast.py (173297b22; no key in it) with --key /dev/shm/k/ear.sheet.KEY.json,
   mail the lead (forecast held or missed by pair; nothing named, nothing placed), and only then commit key and record
   beside the sheet on sheets/donnie_head_second.
+
+## 4:45 AM MT, Dec 11: m524 is READ by both readers; key and record are on the sheets branch; the sheet's png is out of its tip
+
+- Both readers ended (clerk, 4:41 and 4:42 AM MT). Answers beside key and forecast: rhf6/EAR_SHEET_FORECAST_BEFORE_IT_GOES.md,
+  last section. Q1 forecast missed on the four 26.3 rows; held on 8; Q2 to Q4 held on 12. Both readers COUNTED px, so the
+  sheet does not say what is seen at 1x (UNKNOWN). Nothing named, nothing placed; a4ed93f6 stays on scratch (B6151 (2)).
+- sheets/donnie_head_second: 906212a0a244b7e4defae39333f2c251aaaa5771 (key, record, answers); then
+  4507860ccaf3d890fbd39f319b01bcd51b6f3310 (the png out of the tip, B6164 (4)). No history changed. Never force that branch.
+- B5986 (2), as the lead restated it in B6164 (3): NO copy of an approved picture in ANY commit; beside a sheet the left
+  picture goes to the clerk as a RECIPE (the picture's name and the box), never as px. The sheet tools here still paste
+  /tmp/ap/F3.png at left: do not push a sheet made so. The 8 older sheets in that branch's tip carry F3 px too (MEASURED by
+  px_of_a_tmp_copy_of_f3_in_pushed_pictures.py, a09086cf5); what is done with them is the lead's to say.
+- A next sheet on what is SEEN at 1x must not ask "do A and B differ" (a count answers yes for any px). Word it with the lead.
+- The rough hairline: the count over 1 mm either way is read for QH4, QH5, QH6 (job 1234; b3116fb4f); my forecast missed
+  (over standing at 13.3, seat and mirrored). No line is worded for the hairline. The choice of QH5 or QH6 stays the lead's.
