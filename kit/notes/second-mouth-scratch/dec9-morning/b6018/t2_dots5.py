@@ -22,7 +22,7 @@ COL = pal[part]; TEETHCOL = {'teeth_upper': np.array([255., 0, 0]), 'teeth_lower
 img = None
 try:
     from PIL import Image
-    node = glbio.node_of(g, 'head'); nd = node if isinstance(node, dict) else g['nodes'][node]; pr = g['meshes'][nd['mesh']]['primitives'][0]
+    nd = glbio.node_of(g, 'head')[1]; pr = g['meshes'][nd['mesh']]['primitives'][0]
     tex = g['materials'][pr['material']]['pbrMetallicRoughness']['baseColorTexture']['index']; im = g['textures'][tex]['source']
     img = np.asarray(Image.open(io.BytesIO(bytes(glbio.image_bytes(g, b, im)))).convert('RGB')).astype(int); print('the shipped head\'s colour picture: %d x %d texels' % (img.shape[1], img.shape[0]))
 except Exception as e: print('the shipped head\'s colour picture was not opened (%s): the texel print is left out' % str(e)[:120])
