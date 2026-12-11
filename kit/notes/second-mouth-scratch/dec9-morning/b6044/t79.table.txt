@@ -36,6 +36,7 @@ Words and kept files alone; nothing made, nothing drawn. MEASURED and STATED nam
 10 The holds' lips row. THE MEN'S BUILDER'S record lips.measured.json. STATED (B4113).
 11 tests/faces.donnie-laugh-mouth throws at load. THE FACES' OWNER'S. STATED from my read of the file; my words for him at cb8a8eb3.
 12 Mouth-tone, 0 of 4 by the old tool. MINE (paint_tone.py). MEASURED: 4 of 4 on bcbbbe7c. No trial is wanted: a carrying, the lead's.
+   PUT RIGHT at 1:49:26 AM MT Dec 11 (b6100/carry.page.txt, B): the 0 of 4 stands on the trial 8261cbba alone (list line 217); the tip reads 4 of 4 (rows.tip.out) and bcbbbe7c 4 of 4. No carrying stands in this line. My fault. The line stays NOT MET by name.
 13 pipeline.mouth.bytes, 2 rows. MINE (the test's line 72 and the record bytes.json). MEASURED. Barred: no standing test touched (B6079 (5)); B5905.
 14 scene.men.holds, ui.portraits, join.portraits, men.headdrawn's head.json. THE MEN'S BUILDER'S; portraits.json's owner UNKNOWN to me by name.
 15 piece_before_skin.py's fault. MINE. MEASURED; the mend stands on scratch (e0c48f1b, both counts printed). Whether the new count takes the old one's place is the lead's (B6035 (6)).
