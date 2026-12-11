@@ -4378,3 +4378,26 @@ from it in the box; the px from his by way and by point (which moved points stil
 all four seat reads). QH4's numbers to set beside: outline 0 / 0; px over 0.25 mm 3,519; 8,701; 3,468; 8,905; px over
 5 mm 74; 312; 51; 166; in the box toward / from 1,596 / 1,358; 3,076 / 3,789; 1,526 / 1,378; 2,866 / 3,812.
 They name no bar and word no rule. No file written; nothing built; the ONE build unspent; no bar moved.
+
+## 6:40 PM MT, Dec 10: job 1173 read (497 s): QH5's four reads by depth from the seat, beside QH4's
+
+MEASURED by the tools' prints (counts in memory on the standing rough 0ede6f9a with QH5's float32 record 596298bf; not a
+file; each record says 0 files differing from commit 1bea006cc). Seat reads in order: 26.3; 13.3; 26.3 mirrored; 13.3
+mirrored. QH4's number in brackets.
+
+- Outline: px that came 0, went 0, in each of the four reads (QH4 the same).
+- Px whose depth changes by over 0.25 mm: 3,357; 8,083; 3,285; 8,191 (3,519; 8,701; 3,468; 8,905).
+- Px that change by over 5 mm: 71; 298; 48; 158 (74; 312; 51; 166). Lone px over 5 mm behind their four neighbours,
+  standing against with the moves: 0/0; 3/4; 0/0; 3/3 (QH4 the same).
+- In the box, over 0.25 mm, toward his / from his: 1,625 / 1,167; 3,217 / 3,030; 1,527 / 1,194; 2,925 / 3,039
+  (1,596 / 1,358; 3,076 / 3,789; 1,526 / 1,378; 2,866 / 3,812).
+- In the box, over 1 mm, toward / from: 197 / 60; 635 / 51; 250 / 67; 824 / 168 (287 / 313; 1,110 / 1,035; 348 / 300;
+  1,273 / 1,103).
+- Moved points that take more px from his than toward, by read: 15; 8; 15; 11 (16; 10; 17; 13). In all four reads: 4
+  points, 2550, 2578, 3894, 4222 (QH4 7: these and 3905, 4124, 4179).
+
+What stays over in QH5 by these counts: in the box at 13.3 mirrored the px from his (3,039) are still more than those
+toward (2,925); above the brows at 13.3 from his is still over toward (job 1172: 2,569 against 1,564; mirrored 2,700
+against 1,545); 4 points still take more px from his in all four reads. Why those points' px go from his: UNKNOWN.
+What a reader sees at 1x: UNKNOWN. No rule worded from this read; no file written; nothing built; the ONE build unspent;
+no bar moved.
