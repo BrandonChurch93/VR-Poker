@@ -1410,3 +1410,19 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
 - B6356 (2): the corner skin's smallest change stays on paper by
   name and is not made.
 - Queue empty; next free job number 1288. Lists unchanged.
+
+## 11:33 AM MT, Dec 11: my sixth wrong word, and the paper's foot
+
+- The forecast on the trial's paper read each lower-lid row as one
+  bar. Each of the 24 rows holds both; the message prints the first
+  that fails. Corrected at the paper's foot (bafa825fe): 11 of 22
+  forecast to turn, not 14; under 8 stays a miss. NOT BUILT.
+- lower_lid_rows_which_bar_fails.py (f76bf8851; record in b6356/):
+  step and columns 17, columns alone 5, step alone 0, neither 2.
+- eyelook_rows_under_the_balls_by_file.py (23c988ee0; record in
+  b6356/): the eight shapes already move the points under the balls
+  by millimetres.
+- The roughs 90406a6d and 205d9630 stand in git's history at
+  3304148b5 and 6b59d6648 (for the two unread nc1 rows). Not run.
+- LESSON: a row's message shows its FIRST failing line. Read the
+  row's body in shapes.test.mjs before counting rows by message.

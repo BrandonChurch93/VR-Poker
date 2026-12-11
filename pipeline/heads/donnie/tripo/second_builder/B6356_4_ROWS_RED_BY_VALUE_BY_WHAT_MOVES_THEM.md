@@ -237,3 +237,16 @@ columns 17, columns alone 5, step alone 0, neither 2. Red by look:
 the three looks of one shape at 0.9, 11; the three mixes, 11.
 Furthest from his painted line 3.0 mm (film, held, eyeball_R), 20
 of 49 columns. The scratch line's count holds.
+
+### Unread 4 and 5: where the two older roughs stand (11:33 AM MT)
+
+Looked for now, by git's history, with no checkout and no change:
+MEASURED by sha256sum of `git show COMMIT:public/assets/men/
+donnie-head.rough.glb`: the rough 90406a6d is the file at commit
+3304148b5; the rough 205d9630 is the file at 6b59d6648; the rough
+fa1c1f2c (the folder's records' own) is the file at 86a104daa.
+Neither stands among the roughs of /dev/shm/t or /tmp/tripo. So
+`glb_rows_diff.py` and `pictures_px_differ.py` on copies drawn
+from those two commits into /dev/shm would read rows 4 and 5. Not
+run: an x5 read needs its forecast first and the lead's rule of
+B6272 (1), and the two rows are unread on the standing folder too.
