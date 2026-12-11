@@ -1,0 +1,30 @@
+rows59.paper.txt -- rows 5 and 9 on paper (B6328 (4), my list). Written 10:56:13 AM MT Dec 11 (clock read).
+A read at rest of draw c111's log (the base film, laugh's peak; the outline's columns at each cut). No draw, no make, no bar moved. By B6312 (6) nothing is opened on rows 5, 9 and 12 left; by B5393 no mend of the ends. A paper only.
+Command: python3 c111row59.py page_c111.film.log (tool and words pushed in 5950ead3 before the run; out: c111row59.out).
+
+MISSES FIRST
+- Forecast E5 missed by 1 px in three numbers: the sixths' tops run to y 537 (I wrote 536), their lower edge to y 553 (552), and the least gap to the middle's lowest edge is 5 px (6). Its sense held: the ends are short at the lower edge.
+- Held: E1 (the reader's rows stand within 0.004 of the page's own), E2, E3, E4.
+
+MEASURED
+- Row 5 (a sixth of 22 columns at each end over the middle third; bars 0.61 and 0.76 at most): left 15.5 px, right 16.5 px, middle 20.5 px: 0.756 and 0.805 by the page. RED on both ends.
+- Row 5 asks a left sixth of 12.53 px at most: 2.92 px a column off, 65 px over its 22 columns. A right sixth of 15.61 px at most: 0.93 px a column off, 21 px.
+- Row 9 (the outermost 11 columns; the copy 0.39 and 0.64 within 0.06): left 14.6 px, right 16.5 px: 0.712 and 0.805. RED on both ends.
+- Row 9 asks a left of 6.78 to 9.25 px: 5.39 to 7.86 px a column off, 60 to 87 px over its 11 columns. A right of 11.92 to 14.38 px: 2.07 to 4.54 px a column off, 23 to 50 px.
+- Both rows stay RED at every cut of 140 to 194: row 5 0.755 to 0.767 and 0.803 to 0.810; row 9 0.712 to 0.720 and 0.802 to 0.812.
+- The shape: the two sixths' tops stand at y 534 to 537 and their lower edge at y 545 to 553. The middle third's tops stand at y 537 to 538 and its lower edge at y 553 to 558. The ends are short at the lower edge by 5 to 13 px; their tops stand 0 to 4 px higher than the middle's.
+- The left's columns: box x 132 is 11 px; 133 to 142 are 15 px each; 143 to 145 are 17 px; 146 to 153 are 16 px.
+
+WHAT IT SAYS
+1. Both rows are red on both ends by the height of the row's ends, at any cut of the outline. No cut and no lamp turns them.
+2. The left asks the more: the copy's left stands at 0.39 of its middle, mine at 0.712.
+3. With the middle as it is, row 9 asks 60 to 87 px off the left's 11 columns (now 161 px) and 23 to 50 px off the right's (now 181 px).
+
+WHOSE
+- The ends' shape is my piece's (the upper row's ends) and what the lip leaves open of it. B5393 shuts every mend of the ends. I name no number and ask no draw.
+
+UNKNOWN
+- How much of the copy's short ends is the lip over the teeth and how much the teeth's own shape.
+- What height any number of my file would give at the ends. No forecast, so no number.
+
+FAR DOTS, by name: film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
