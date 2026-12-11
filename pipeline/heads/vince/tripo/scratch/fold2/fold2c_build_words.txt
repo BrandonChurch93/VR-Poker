@@ -1,0 +1,65 @@
+fold2c_build_words.txt -- Vince's head, FILM: WORDS AND FORECAST for ONE scratch build of form C, ordered by the lead's B6296 (4)
+to (7) (8:57 AM MT, Dec 11, 2026). By /root/vince_head_second, clock read 9:05:57 AM MT. Pushed BEFORE any tool of the build
+exists. The list of its points is pushed already (fold2_formC_points_list.txt, B6167 (2)). Nothing is placed, named, offered or
+laid; agent/head-vince stays at 85a2bb58; no bar is moved or reworded: H1, H2 and P1 stand as fold2_trial_words.txt worded them.
+Root free at 9:03:46 AM: 1,674 MB. No step starts under 1,640 MB of root; I stop there and say so.
+
+THE RULES OF THE BUILD: all under /dev/shm/fold2c; every python through fold2_capped.sh; one process at a time; each tool pushed
+before it runs; each print pushed before the next step reads it; the film file is NOT committed (B6120 (4)); no pin file written.
+
+THE STEPS, in this order
+ 1. THE FILE. fold2c_make.py: fold2_make.py with these changes and no other: it reads the pushed list; the 77 take the carried
+    sum's own drop (it stops unless each reads, to 3 places, as the list has it and the 77 with the 21 are the sum's 98); the 21
+    are not moved; the six take the list's rise (4 places) UP; each of mouthStretchLeft and mouthStretchRight takes (mm / 0.90)
+    in y, float32, in rows the file already names. It writes /dev/shm/fold2c/vince-head.film.glb or prints NOT MADE and why.
+ 2. THE SUMS' READ of the written file (fold2c_file_read.py): P1's rim row, line 10, the toothpick by the carried sum with the
+    file's own rows; H1's two boxes at the close camera; lower-teeth px in the seat's box; line 8's row B by its port; the six
+    rim points' places on the seat's and the close screen (for the cut). Each set beside what read C printed in memory.
+ 3. THE HEAD'S TESTS, as fold2_headtest.sh laid and ran them for the trial, the made file in the trial file's stead.
+ 4. ROW 996 by rest_teeth_sum.sh's own lines, its python part run through the guard.
+ 5. LINE 16 by line16_point.py over a folder under /dev/shm holding the made film and the placed rough.
+ 6. THE DRAWS, one at a time, scratch emptied before each, by fold2_sheet_draw2.sh's own drawer line, its python part taken out.
+
+FORECAST, written before any of it is read
+ (a) the file: MADE; 9,989,532 B, +0 B, spare 10,468 B; bytes that differ lie in the y of 83 points' rows in the two shapes alone;
+     stored least and greatest of both shapes kept; shape_pins.py's pins(): 2 shapes not the same (the two stretch shapes).
+     50 to 70 s, under 400 MB, root 0 to 1 MB.
+ (b) the sum on the file: fold 0 of 134 over, highest 0.48 mm (margin 0.02 mm; a margin, not room); line 10 front 0.074 0.095,
+     seat 0.114 0.139; toothpick -2.59. The list's rises are rounded to 4 places and the rows are float32, so I forecast the 13
+     heights within 0.0002 mm of read C's, and no cell of the row read otherwise than read C's print.
+ (c) H1 on the file: box 1 1 px, box 2 3 px, at the bars' own numbers, no margin. A red here is a red I do NOT forecast.
+ (d) line 8's row B on the file: (81, 16.5, 61, 26, 77.5), as read C and read II measured in memory: NOT MET by name and
+     further off than the placed film's (81, 16.7, 60, 25, 66.4). (Paper XII said UNKNOWN; my miss; fold2_forms_paper_note2.txt.)
+ (e) the seat's box (x 606..655, y 368..394): lower teeth at the middle 1 px, as the placed film (the trial read 2).
+ (f) the head's tests: the same rows fail as with the trial's file, or fewer; rows that fail with form C and passed with the trial
+     would be a red I do not forecast. The trial read 14 failed | 32 passed | 5 expected fail of 51; faces 5 expected fail | 8 skipped.
+ (g) row 996: 0 | 0 | 0 | 0 (no rest row is written; the carrier weighs 0.0000 at rest, restj and cards by read IV).
+ (h) line 16: unchanged from the placed film: one point, 5830 (no colour is written; the rule reads rest places and jawOpen).
+ (i) cost: sums' read 60 to 90 s; tests about 50 s; row 996 5 to 15 s; each draw 260 to 270 s with memory's low near 4,200 MB
+     (MEASURED 2:53 and 2:59 AM: 266 s and 263 s, lows 4,260 and 4,213 MB); root 0 to 10 MB over the whole build.
+
+THE DRAWS AND WHAT I EXPECT THE PICTURES TO SHOW
+ Base at the laugh: NOT drawn again. The six stills of 2:53 AM today (fold2_sheet_draw2.sh tip; the placed film, blob 4bcaaff2)
+ stand in /dev/shm/fold2_sheet/tip; read at 9:04 AM: each file's sha256 is the pushed print's, the drawer's blob and the export's
+ lights.ts blob are those of that print. If the lead wants the base drawn again, one word; it costs one draw more.
+ Draw 1: form C at the laugh, the same drawer line (line C6.21, ticks 18, 60, 70; close and seat; 1280 x 720).
+ Draw 2 and 3, only if root and the clock hold: form C at rest, then the placed film at rest (w5_draw.sh's own line, --faces rest).
+ The picture for the lead (one PNG, pushed, no approved picture in it): the seat's still at tick 60, base and form C, each at
+ drawn size, and under each a cut of the seat's still at four times (px repeated, nothing smoothed) holding the six rim points
+ 5880, 5938, 6009, 6455, 6456, 6470; their px places are read in step 2 and printed, and the cut is fixed from them before draw 1.
+ The close camera's stills come out of the same drawer line; they are kept under /dev/shm and go into no picture without a word.
+ What I expect, in px, no word on how it reads to the eye:
+  - At the seat 1 px is 2.175 mm at the lips. The six points rise 0.08 to 0.83 mm, that is 0.04 to 0.38 px; the 77 drop at most
+    0.59 mm, 0.27 px. So no edge moves by a whole px. I expect the two seat stills to differ in under 400 px, every one of them
+    inside x 590..670, y 355..405 of the still (the lower-teeth reach widened by 16 px), each by a small step of colour, and 0 px
+    outside that box. Whether the drawer draws one film twice the same px for px is UNKNOWN (not read today); if it does not, px
+    outside the box differ and I say so with their count.
+  - In the cut at four times: the lower lip's upper edge over the middle teeth up to 1 px higher in a few columns near the six
+    points, or the same; lower-teeth px in the box the same count or within 2. The trial's own seat read (2 px against 1) is the
+    size of thing to look for.
+  - At rest: the made file's points are the placed film's with no weight on the two shapes; I expect the two rest stills to be
+    the same px for px inside the mouth's box, and wholly the same if the drawer repeats itself.
+ A picture that shows a step, a notch or a light part at the rim that the base does not show is a red; I mail it at once.
+
+NOT READ by this build: the rough head; other faces of the page that weigh the stretch shapes; ticks other than 18, 60, 70; the
+drawer's own 16 places a px; how any of it reads to the eye. Form A stays on paper. Nothing is freed on root.
