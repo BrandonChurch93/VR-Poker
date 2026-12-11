@@ -723,3 +723,33 @@ reading the row's name. The other worst values' units, checked now
 against the rows' names: 646 triangles, 8 pieces, 1,177 px, 35 px,
 6 px (B3406 (2)) stand. The table's line above is left as first
 written; the one page carries the corrected unit.
+
+### Unread 4 and 5: the row's body read, and a forecast before a scratch read (12:03 PM MT)
+
+Read in shapes.test.mjs (lines 2135 to 2196, row B2529 (1)). The
+first cell is a chain of two readings: 205d9630 against 90406a6d
+(a record that stands), then "this folder's rough against sha256
+205d9630: the shapes jawOpen and viseme_aa of the draw head differ
+at 42 points each and nothing else does". The second cell: "17 px
+of the normal picture differ, in one row of it, and no px of
+another picture", this folder's rough against 90406a6d.
+
+So the first cell is written for one step of the rough (to
+fa1c1f2c). A rough made later differs from 205d9630 in more than
+those two shapes, and a true reading of it would be RED BY VALUE,
+not passed. My line 4 above ("what would read it") did not say so:
+a miss in that line.
+
+FORECAST, written before the read. Read-only, on /dev/shm, with the
+first builder's two tools unchanged; no record is put in the
+folder and no row is run. The older roughs come out of git history
+(3304148b5 and 6b59d6648) as copies.
+- Cell 1, the standing rough 0ede6f9a against 205d9630: more than
+  jawOpen and viseme_aa differ, and base rows differ too (the ears'
+  and other steps since). Red by value if read. The x5 scratch
+  rough the same.
+- Cell 2, the standing rough against 90406a6d: 17 px of the normal
+  picture and no other picture, IF no picture changed since
+  fa1c1f2c; I do not know that, so the forecast is 17 px with that
+  doubt said. The x5 scratch rough: the same count as the standing
+  rough (x5 moves points alone).
