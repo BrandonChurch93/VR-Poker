@@ -1,0 +1,196 @@
+line16_cams.print -- the read of line16_cams_words.txt by line16_cams_read.py (words, note0 and tool pushed before the run), three runs one after the other. By /root/vince_head_second. Started 2:11:37 AM MT, Dec 11 | root free 1665 MB, /dev/shm 3835 MB, memory 6995 MB | under ulimit -v 3000000, python3 -B, one process at a time. No make, no draw, no test. No line of this print is cut but each pose record's word 'what' (its first 330 characters).
+######## RUN with the camera 0,1.25,0.898,-0.859,1.23,0,70
+line16_cams_read.py | the placed film public/assets/men/vince-head.film.glb blob 4bcaaff2541e780a61e9c549424e8c0e0a355568 | shade_sum.py blob e5be74ae838e075e1392561bb60b58b4c50c02d3 | no still | point 5830 | camera 0,1.25,0.898,-0.859,1.23,0,70, 1280 x 720
+   pattern A (x right, y down, from the px's middle): [(-0.125, -0.375), (0.375, -0.125), (-0.375, 0.125), (0.125, 0.375)] | pattern B: [(-0.125, 0.375), (0.375, 0.125), (-0.375, -0.125), (0.125, -0.375)] | the 64: the middles of an 8 x 8 grid a px | the drawer's own 16 places: UNKNOWN
+===== (d) the line D2.r04, a record of Dec 9: /tmp/vh/pw/d2r04.film.json blob 7b422a0badbf5543c3de5b38a603e6c94c3b273a | what (its first 330 characters): what the page lays on Vince's head at the line D2.r04 laid as a cue from tick 1,200, read 22 ticks on, the voice's own sound file, the look at -0.15,1.26,0, preset night.first, seed 1988: every shape's weight that is not 0 and the head's place in the room, read from the page's own scene by pipeline/heads/vince/tripo/page_weights | tier film | its points 28273 | its camera 0,1.25,0.898,-0.859,1.23,0,20 | balls given: True
+   shapes laid: eyeBlinkLeft 0.0356, eyeBlinkRight 0.0356, eyeLookDownLeft 0.1059, eyeLookDownRight 0.1059, eyeLookInLeft 0.1217, eyeLookInRight 0.2077, vince_toothpickBite 1.0000
+   the head's points 28273, triangles 50600 (shade_sum.py's list: 52072, begins with the head's: True) | the head material's doubleSided in the file: absent | 1 px is 2.198 mm at the lips (0.455 px a mm)
+   point 5830 in the view: px 695.98, 367.01 (x right, y down, px's corner 0,0), 1.1156 m before the camera | its triangles: 6
+   no still at this pose: no check of the camera and the pose
+      triangle 36950 [5830, 27805, 5801]: area 0.041 px with nothing before it | faces the camera: False | kind: skin behind the lips, its own paint
+      triangle 36951 [5830, 5801, 5816]: area 0.137 px with nothing before it | faces the camera: False | kind: skin behind the lips, its own paint
+      triangle 37001 [27805, 5830, 5529]: area 0.018 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 37123 [5831, 5830, 5816]: area 0.010 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 37159 [5830, 5831, 5530]: area 0.052 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 37160 [5830, 5530, 5529]: area 0.114 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      in all 0.373 px; of triangles that face the camera 0.194 px
+   the box read: x 691..701, y 364..371 (88 px); triangles that reach it 2734 of 52072; places a px 73
+   the middle (1 place a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 0, in 0 px | covered but something nearer: 0 places: none
+   A (4 places a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 1, in 1 px | covered but something nearer: 1 places: skin behind the lips, its own paint 1
+   B (4 places a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 2, in 1 px | covered but something nearer: 2 places: skin behind the lips, its own paint 2
+   the 64 (64 places a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 23, in 3 px | covered but something nearer: 23 places: skin behind the lips, its own paint 23
+   the greatest share of point 5830 in one px by the 64 (its own weight in its triangles, summed, / 64): 0.0000 | summed over all px: 0.0000 px
+   the px that hold at least one such place: 0
+===== (g) restj, the rest's still with the shapes its record holds: /tmp/vh/pw/restj.film.json blob f8e5db5547df99a5d35b06dc82ca8a2f535dbb99 | what (its first 330 characters): what the page lays on Vince's head at the rest's still (tick 1,260, idle, no line): every shape's weight that is not 0 and the head's place in the room, read from the page's own scene by pipeline/heads/vince/tripo/page_weights.mjs | tier film | its points 28273 | its camera 0,1.25,0.898,-0.859,1.23,0,70 | balls given: True
+   shapes laid: eyeBlinkLeft 0.0418, eyeBlinkRight 0.0418, eyeLookDownLeft 0.0700, eyeLookDownRight 0.0700, eyeLookInLeft 0.1364, eyeLookInRight 0.0344, mouthFrownLeft 0.2500, mouthFrownRight 0.3000, mouthPressLeft 0.3000, mouthPressRight 0.3000, vince_toothpickBite 0.5000
+   the head's points 28273, triangles 50600 (shade_sum.py's list: 52072, begins with the head's: True) | the head material's doubleSided in the file: absent | 1 px is 2.108 mm at the lips (0.474 px a mm)
+   point 5830 in the view: px 640.83, 366.02 (x right, y down, px's corner 0,0), 1.0699 m before the camera | its triangles: 6
+   no still at this pose: no check of the camera and the pose
+      triangle 36950 [5830, 27805, 5801]: area 0.018 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 36951 [5830, 5801, 5816]: area 0.142 px with nothing before it | faces the camera: False | kind: skin behind the lips, its own paint
+      triangle 37001 [27805, 5830, 5529]: area 0.016 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 37123 [5831, 5830, 5816]: area 0.055 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 37159 [5830, 5831, 5530]: area 0.060 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 37160 [5830, 5530, 5529]: area 0.168 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      in all 0.459 px; of triangles that face the camera 0.317 px
+   the box read: x 636..646, y 363..370 (88 px); triangles that reach it 1210 of 52072; places a px 73
+   the middle (1 place a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 0, in 0 px | covered but something nearer: 0 places: none
+   A (4 places a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 2, in 2 px | covered but something nearer: 2 places: showing skin, its own paint 1; skin behind the lips, its own paint 1
+   B (4 places a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 1, in 1 px | covered but something nearer: 1 places: skin behind the lips, its own paint 1
+   the 64 (64 places a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 24, in 4 px | covered but something nearer: 24 places: showing skin, its own paint 7; skin behind the lips, its own paint 17
+   the greatest share of point 5830 in one px by the 64 (its own weight in its triangles, summed, / 64): 0.0000 | summed over all px: 0.0000 px
+   the px that hold at least one such place: 0
+===== (h) restb of /tmp/vh/pw, a rest record of Dec 9: /tmp/vh/pw/restb.film.json blob 03e49b7a26488ca73866d58e938cc072d0580e3f | what (its first 330 characters): what the page lays on Vince's head at the rest's still (tick 1,260, idle, no line): every shape's weight that is not 0 and the head's place in the room, read from the page's own scene by pipeline/heads/vince/tripo/page_weights.mjs | tier film | its points 28273 | its camera 0,1.25,0.898,-0.859,1.23,0,70 | balls given: True
+   shapes laid: eyeBlinkLeft 0.0418, eyeBlinkRight 0.0418, eyeLookDownLeft 0.0700, eyeLookDownRight 0.0700, eyeLookInLeft 0.1364, eyeLookInRight 0.0344
+   the head's points 28273, triangles 50600 (shade_sum.py's list: 52072, begins with the head's: True) | the head material's doubleSided in the file: absent | 1 px is 2.106 mm at the lips (0.475 px a mm)
+   point 5830 in the view: px 640.85, 365.74 (x right, y down, px's corner 0,0), 1.0694 m before the camera | its triangles: 6
+   no still at this pose: no check of the camera and the pose
+      triangle 36950 [5830, 27805, 5801]: area 0.010 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 36951 [5830, 5801, 5816]: area 0.149 px with nothing before it | faces the camera: False | kind: skin behind the lips, its own paint
+      triangle 37001 [27805, 5830, 5529]: area 0.009 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 37123 [5831, 5830, 5816]: area 0.034 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 37159 [5830, 5831, 5530]: area 0.041 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 37160 [5830, 5530, 5529]: area 0.149 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      in all 0.391 px; of triangles that face the camera 0.242 px
+   the box read: x 636..646, y 362..370 (99 px); triangles that reach it 1269 of 52072; places a px 73
+   the middle (1 place a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 0, in 0 px | covered but something nearer: 0 places: none
+   A (4 places a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 2, in 2 px | covered but something nearer: 2 places: skin behind the lips, its own paint 2
+   B (4 places a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 3, in 3 px | covered but something nearer: 3 places: skin behind the lips, its own paint 3
+   the 64 (64 places a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 21, in 5 px | covered but something nearer: 21 places: skin behind the lips, its own paint 21
+   the greatest share of point 5830 in one px by the 64 (its own weight in its triangles, summed, / 64): 0.0000 | summed over all px: 0.0000 px
+   the px that hold at least one such place: 0
+NOT READ: the rough (line 16's point is of the film). Whether the toothpick, the body or anything of the room stands before these px. The drawer's own 16 places. No word on how any still reads to the eye. No bar; line 16 stays as it reads.
+ended; 1.6 s; peak memory 525 MB
+exit 0
+######## RUN with the camera 0,1.25,0.898,-0.859,1.23,0,20
+line16_cams_read.py | the placed film public/assets/men/vince-head.film.glb blob 4bcaaff2541e780a61e9c549424e8c0e0a355568 | shade_sum.py blob e5be74ae838e075e1392561bb60b58b4c50c02d3 | no still | point 5830 | camera 0,1.25,0.898,-0.859,1.23,0,20, 1280 x 720
+   pattern A (x right, y down, from the px's middle): [(-0.125, -0.375), (0.375, -0.125), (-0.375, 0.125), (0.125, 0.375)] | pattern B: [(-0.125, 0.375), (0.375, 0.125), (-0.375, -0.125), (0.125, -0.375)] | the 64: the middles of an 8 x 8 grid a px | the drawer's own 16 places: UNKNOWN
+===== (d) the line D2.r04, a record of Dec 9: /tmp/vh/pw/d2r04.film.json blob 7b422a0badbf5543c3de5b38a603e6c94c3b273a | what (its first 330 characters): what the page lays on Vince's head at the line D2.r04 laid as a cue from tick 1,200, read 22 ticks on, the voice's own sound file, the look at -0.15,1.26,0, preset night.first, seed 1988: every shape's weight that is not 0 and the head's place in the room, read from the page's own scene by pipeline/heads/vince/tripo/page_weights | tier film | its points 28273 | its camera 0,1.25,0.898,-0.859,1.23,0,20 | balls given: True
+   shapes laid: eyeBlinkLeft 0.0356, eyeBlinkRight 0.0356, eyeLookDownLeft 0.1059, eyeLookDownRight 0.1059, eyeLookInLeft 0.1217, eyeLookInRight 0.2077, vince_toothpickBite 1.0000
+   the head's points 28273, triangles 50600 (shade_sum.py's list: 52072, begins with the head's: True) | the head material's doubleSided in the file: absent | 1 px is 0.553 mm at the lips (1.807 px a mm)
+   point 5830 in the view: px 862.30, 387.85 (x right, y down, px's corner 0,0), 1.1156 m before the camera | its triangles: 6
+   no still at this pose: no check of the camera and the pose
+      triangle 36950 [5830, 27805, 5801]: area 0.652 px with nothing before it | faces the camera: False | kind: skin behind the lips, its own paint
+      triangle 36951 [5830, 5801, 5816]: area 2.167 px with nothing before it | faces the camera: False | kind: skin behind the lips, its own paint
+      triangle 37001 [27805, 5830, 5529]: area 0.277 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 37123 [5831, 5830, 5816]: area 0.155 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 37159 [5830, 5831, 5530]: area 0.826 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 37160 [5830, 5530, 5529]: area 1.803 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      in all 5.881 px; of triangles that face the camera 3.061 px
+   the box read: x 854..870, y 384..393 (170 px); triangles that reach it 512 of 52072; places a px 73
+   the middle (1 place a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 5, in 5 px | covered but something nearer: 5 places: skin behind the lips, its own paint 5
+   A (4 places a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 20, in 13 px | covered but something nearer: 20 places: skin behind the lips, its own paint 20
+   B (4 places a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 24, in 13 px | covered but something nearer: 24 places: skin behind the lips, its own paint 24
+   the 64 (64 places a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 356, in 19 px | covered but something nearer: 356 places: skin behind the lips, its own paint 356
+   the greatest share of point 5830 in one px by the 64 (its own weight in its triangles, summed, / 64): 0.0000 | summed over all px: 0.0000 px
+   the px that hold at least one such place: 0
+===== (g) restj, the rest's still with the shapes its record holds: /tmp/vh/pw/restj.film.json blob f8e5db5547df99a5d35b06dc82ca8a2f535dbb99 | what (its first 330 characters): what the page lays on Vince's head at the rest's still (tick 1,260, idle, no line): every shape's weight that is not 0 and the head's place in the room, read from the page's own scene by pipeline/heads/vince/tripo/page_weights.mjs | tier film | its points 28273 | its camera 0,1.25,0.898,-0.859,1.23,0,70 | balls given: True
+   shapes laid: eyeBlinkLeft 0.0418, eyeBlinkRight 0.0418, eyeLookDownLeft 0.0700, eyeLookDownRight 0.0700, eyeLookInLeft 0.1364, eyeLookInRight 0.0344, mouthFrownLeft 0.2500, mouthFrownRight 0.3000, mouthPressLeft 0.3000, mouthPressRight 0.3000, vince_toothpickBite 0.5000
+   the head's points 28273, triangles 50600 (shade_sum.py's list: 52072, begins with the head's: True) | the head material's doubleSided in the file: absent | 1 px is 0.531 mm at the lips (1.884 px a mm)
+   point 5830 in the view: px 643.29, 383.92 (x right, y down, px's corner 0,0), 1.0699 m before the camera | its triangles: 6
+   no still at this pose: no check of the camera and the pose
+      triangle 36950 [5830, 27805, 5801]: area 0.288 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 36951 [5830, 5801, 5816]: area 2.241 px with nothing before it | faces the camera: False | kind: skin behind the lips, its own paint
+      triangle 37001 [27805, 5830, 5529]: area 0.252 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 37123 [5831, 5830, 5816]: area 0.872 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 37159 [5830, 5831, 5530]: area 0.943 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 37160 [5830, 5530, 5529]: area 2.649 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      in all 7.246 px; of triangles that face the camera 5.005 px
+   the box read: x 634..654, y 380..389 (210 px); triangles that reach it 420 of 52072; places a px 73
+   the middle (1 place a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 5, in 5 px | covered but something nearer: 5 places: showing skin, its own paint 2; skin behind the lips, its own paint 3
+   A (4 places a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 25, in 17 px | covered but something nearer: 25 places: showing skin, its own paint 6; skin behind the lips, its own paint 19
+   B (4 places a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 25, in 18 px | covered but something nearer: 25 places: showing skin, its own paint 7; skin behind the lips, its own paint 18
+   the 64 (64 places a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 407, in 22 px | covered but something nearer: 407 places: showing skin, its own paint 99; skin behind the lips, FLAT paint, a corner OFF the line 5; skin behind the lips, its own paint 303
+   the greatest share of point 5830 in one px by the 64 (its own weight in its triangles, summed, / 64): 0.0000 | summed over all px: 0.0000 px
+   the px that hold at least one such place: 0
+===== (h) restb of /tmp/vh/pw, a rest record of Dec 9: /tmp/vh/pw/restb.film.json blob 03e49b7a26488ca73866d58e938cc072d0580e3f | what (its first 330 characters): what the page lays on Vince's head at the rest's still (tick 1,260, idle, no line): every shape's weight that is not 0 and the head's place in the room, read from the page's own scene by pipeline/heads/vince/tripo/page_weights.mjs | tier film | its points 28273 | its camera 0,1.25,0.898,-0.859,1.23,0,70 | balls given: True
+   shapes laid: eyeBlinkLeft 0.0418, eyeBlinkRight 0.0418, eyeLookDownLeft 0.0700, eyeLookDownRight 0.0700, eyeLookInLeft 0.1364, eyeLookInRight 0.0344
+   the head's points 28273, triangles 50600 (shade_sum.py's list: 52072, begins with the head's: True) | the head material's doubleSided in the file: absent | 1 px is 0.530 mm at the lips (1.886 px a mm)
+   point 5830 in the view: px 643.39, 382.81 (x right, y down, px's corner 0,0), 1.0694 m before the camera | its triangles: 6
+   no still at this pose: no check of the camera and the pose
+      triangle 36950 [5830, 27805, 5801]: area 0.158 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 36951 [5830, 5801, 5816]: area 2.348 px with nothing before it | faces the camera: False | kind: skin behind the lips, its own paint
+      triangle 37001 [27805, 5830, 5529]: area 0.136 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 37123 [5831, 5830, 5816]: area 0.534 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 37159 [5830, 5831, 5530]: area 0.648 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 37160 [5830, 5530, 5529]: area 2.346 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      in all 6.171 px; of triangles that face the camera 3.823 px
+   the box read: x 634..654, y 379..388 (210 px); triangles that reach it 366 of 52072; places a px 73
+   the middle (1 place a px): places whose NEAREST surface is a triangle of 5830: 1, in 1 px | places such a triangle covers with no depth tested: 6, in 6 px | covered but something nearer: 5 places: skin behind the lips, its own paint 5
+   A (4 places a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 22, in 15 px | covered but something nearer: 22 places: skin behind the lips, its own paint 22
+   B (4 places a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 22, in 16 px | covered but something nearer: 22 places: skin behind the lips, its own paint 22
+   the 64 (64 places a px): places whose NEAREST surface is a triangle of 5830: 6, in 1 px | places such a triangle covers with no depth tested: 356, in 22 px | covered but something nearer: 350 places: skin behind the lips, its own paint 350
+   the greatest share of point 5830 in one px by the 64 (its own weight in its triangles, summed, / 64): 0.0029 | summed over all px: 0.0029 px
+   the px that hold at least one such place: 1. Each: x, y | places under the middle, A, B, the 64 | the share of 5830 by the 64 | no still is read at this pose
+   px 650,384 | 1, 0, 0, 6 | 0.0029
+NOT READ: the rough (line 16's point is of the film). Whether the toothpick, the body or anything of the room stands before these px. The drawer's own 16 places. No word on how any still reads to the eye. No bar; line 16 stays as it reads.
+ended; 1.1 s; peak memory 525 MB
+exit 0
+######## RUN with the camera 0,1.25,0.898,-0.827,1.26,0,13.3
+line16_cams_read.py | the placed film public/assets/men/vince-head.film.glb blob 4bcaaff2541e780a61e9c549424e8c0e0a355568 | shade_sum.py blob e5be74ae838e075e1392561bb60b58b4c50c02d3 | no still | point 5830 | camera 0,1.25,0.898,-0.827,1.26,0,13.3, 1280 x 720
+   pattern A (x right, y down, from the px's middle): [(-0.125, -0.375), (0.375, -0.125), (-0.375, 0.125), (0.125, 0.375)] | pattern B: [(-0.125, 0.375), (0.375, 0.125), (-0.375, -0.125), (0.125, -0.375)] | the 64: the middles of an 8 x 8 grid a px | the drawer's own 16 places: UNKNOWN
+===== (d) the line D2.r04, a record of Dec 9: /tmp/vh/pw/d2r04.film.json blob 7b422a0badbf5543c3de5b38a603e6c94c3b273a | what (its first 330 characters): what the page lays on Vince's head at the line D2.r04 laid as a cue from tick 1,200, read 22 ticks on, the voice's own sound file, the look at -0.15,1.26,0, preset night.first, seed 1988: every shape's weight that is not 0 and the head's place in the room, read from the page's own scene by pipeline/heads/vince/tripo/page_weights | tier film | its points 28273 | its camera 0,1.25,0.898,-0.859,1.23,0,20 | balls given: True
+   shapes laid: eyeBlinkLeft 0.0356, eyeBlinkRight 0.0356, eyeLookDownLeft 0.1059, eyeLookDownRight 0.1059, eyeLookInLeft 0.1217, eyeLookInRight 0.2077, vince_toothpickBite 1.0000
+   the head's points 28273, triangles 50600 (shade_sum.py's list: 52072, begins with the head's: True) | the head material's doubleSided in the file: absent | 1 px is 0.366 mm at the lips (2.730 px a mm)
+   point 5830 in the view: px 917.32, 476.98 (x right, y down, px's corner 0,0), 1.1170 m before the camera | its triangles: 6
+   no still at this pose: no check of the camera and the pose
+      triangle 36950 [5830, 27805, 5801]: area 1.486 px with nothing before it | faces the camera: False | kind: skin behind the lips, its own paint
+      triangle 36951 [5830, 5801, 5816]: area 4.939 px with nothing before it | faces the camera: False | kind: skin behind the lips, its own paint
+      triangle 37001 [27805, 5830, 5529]: area 0.631 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 37123 [5831, 5830, 5816]: area 0.354 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 37159 [5830, 5831, 5530]: area 1.881 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 37160 [5830, 5530, 5529]: area 4.109 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      in all 13.401 px; of triangles that face the camera 6.976 px
+   the box read: x 907..928, y 473..483 (242 px); triangles that reach it 362 of 52072; places a px 73
+   the middle (1 place a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 15, in 15 px | covered but something nearer: 15 places: skin behind the lips, its own paint 15
+   A (4 places a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 51, in 21 px | covered but something nearer: 51 places: skin behind the lips, its own paint 51
+   B (4 places a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 49, in 20 px | covered but something nearer: 49 places: skin behind the lips, its own paint 49
+   the 64 (64 places a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 805, in 28 px | covered but something nearer: 805 places: skin behind the lips, its own paint 805
+   the greatest share of point 5830 in one px by the 64 (its own weight in its triangles, summed, / 64): 0.0000 | summed over all px: 0.0000 px
+   the px that hold at least one such place: 0
+===== (g) restj, the rest's still with the shapes its record holds: /tmp/vh/pw/restj.film.json blob f8e5db5547df99a5d35b06dc82ca8a2f535dbb99 | what (its first 330 characters): what the page lays on Vince's head at the rest's still (tick 1,260, idle, no line): every shape's weight that is not 0 and the head's place in the room, read from the page's own scene by pipeline/heads/vince/tripo/page_weights.mjs | tier film | its points 28273 | its camera 0,1.25,0.898,-0.859,1.23,0,70 | balls given: True
+   shapes laid: eyeBlinkLeft 0.0418, eyeBlinkRight 0.0418, eyeLookDownLeft 0.0700, eyeLookDownRight 0.0700, eyeLookInLeft 0.1364, eyeLookInRight 0.0344, mouthFrownLeft 0.2500, mouthFrownRight 0.3000, mouthPressLeft 0.3000, mouthPressRight 0.3000, vince_toothpickBite 0.5000
+   the head's points 28273, triangles 50600 (shade_sum.py's list: 52072, begins with the head's: True) | the head material's doubleSided in the file: absent | 1 px is 0.351 mm at the lips (2.851 px a mm)
+   point 5830 in the view: px 586.47, 471.23 (x right, y down, px's corner 0,0), 1.0691 m before the camera | its triangles: 6
+   no still at this pose: no check of the camera and the pose
+      triangle 36950 [5830, 27805, 5801]: area 0.661 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 36951 [5830, 5801, 5816]: area 5.138 px with nothing before it | faces the camera: False | kind: skin behind the lips, its own paint
+      triangle 37001 [27805, 5830, 5529]: area 0.578 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 37123 [5831, 5830, 5816]: area 1.999 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 37159 [5830, 5831, 5530]: area 2.162 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 37160 [5830, 5530, 5529]: area 6.071 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      in all 16.610 px; of triangles that face the camera 11.472 px
+   the box read: x 574..601, y 468..478 (308 px); triangles that reach it 343 of 52072; places a px 73
+   the middle (1 place a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 16, in 16 px | covered but something nearer: 16 places: showing skin, its own paint 4; skin behind the lips, FLAT paint, a corner OFF the line 1; skin behind the lips, its own paint 11
+   A (4 places a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 62, in 30 px | covered but something nearer: 62 places: showing skin, its own paint 17; skin behind the lips, its own paint 45
+   B (4 places a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 53, in 28 px | covered but something nearer: 53 places: showing skin, its own paint 13; skin behind the lips, its own paint 40
+   the 64 (64 places a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 933, in 34 px | covered but something nearer: 933 places: showing skin, its own paint 230; skin behind the lips, FLAT paint, a corner OFF the line 7; skin behind the lips, its own paint 696
+   the greatest share of point 5830 in one px by the 64 (its own weight in its triangles, summed, / 64): 0.0000 | summed over all px: 0.0000 px
+   the px that hold at least one such place: 0
+===== (h) restb of /tmp/vh/pw, a rest record of Dec 9: /tmp/vh/pw/restb.film.json blob 03e49b7a26488ca73866d58e938cc072d0580e3f | what (its first 330 characters): what the page lays on Vince's head at the rest's still (tick 1,260, idle, no line): every shape's weight that is not 0 and the head's place in the room, read from the page's own scene by pipeline/heads/vince/tripo/page_weights.mjs | tier film | its points 28273 | its camera 0,1.25,0.898,-0.859,1.23,0,70 | balls given: True
+   shapes laid: eyeBlinkLeft 0.0418, eyeBlinkRight 0.0418, eyeLookDownLeft 0.0700, eyeLookDownRight 0.0700, eyeLookInLeft 0.1364, eyeLookInRight 0.0344
+   the head's points 28273, triangles 50600 (shade_sum.py's list: 52072, begins with the head's: True) | the head material's doubleSided in the file: absent | 1 px is 0.350 mm at the lips (2.854 px a mm)
+   point 5830 in the view: px 586.62, 469.54 (x right, y down, px's corner 0,0), 1.0686 m before the camera | its triangles: 6
+   no still at this pose: no check of the camera and the pose
+      triangle 36950 [5830, 27805, 5801]: area 0.362 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 36951 [5830, 5801, 5816]: area 5.384 px with nothing before it | faces the camera: False | kind: skin behind the lips, its own paint
+      triangle 37001 [27805, 5830, 5529]: area 0.312 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 37123 [5831, 5830, 5816]: area 1.225 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 37159 [5830, 5831, 5530]: area 1.486 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      triangle 37160 [5830, 5530, 5529]: area 5.377 px with nothing before it | faces the camera: True | kind: skin behind the lips, its own paint
+      in all 14.146 px; of triangles that face the camera 8.762 px
+   the box read: x 575..601, y 466..476 (297 px); triangles that reach it 292 of 52072; places a px 73
+   the middle (1 place a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 14, in 14 px | covered but something nearer: 14 places: skin behind the lips, its own paint 14
+   A (4 places a px): places whose NEAREST surface is a triangle of 5830: 0, in 0 px | places such a triangle covers with no depth tested: 53, in 29 px | covered but something nearer: 53 places: skin behind the lips, its own paint 53
+   B (4 places a px): places whose NEAREST surface is a triangle of 5830: 1, in 1 px | places such a triangle covers with no depth tested: 49, in 27 px | covered but something nearer: 48 places: skin behind the lips, its own paint 48
+   the 64 (64 places a px): places whose NEAREST surface is a triangle of 5830: 15, in 4 px | places such a triangle covers with no depth tested: 820, in 35 px | covered but something nearer: 805 places: skin behind the lips, its own paint 805
+   the greatest share of point 5830 in one px by the 64 (its own weight in its triangles, summed, / 64): 0.0041 | summed over all px: 0.0080 px
+   the px that hold at least one such place: 4. Each: x, y | places under the middle, A, B, the 64 | the share of 5830 by the 64 | no still is read at this pose
+   px 596,471 | 0, 0, 0, 1 | 0.0008
+   px 597,471 | 0, 0, 1, 6 | 0.0018
+   px 596,472 | 0, 0, 0, 4 | 0.0041
+   px 597,472 | 0, 0, 0, 4 | 0.0013
+NOT READ: the rough (line 16's point is of the film). Whether the toothpick, the body or anything of the room stands before these px. The drawer's own 16 places. No word on how any still reads to the eye. No bar; line 16 stays as it reads.
+ended; 1.1 s; peak memory 526 MB
+exit 0
+ended 2:11:41 AM MT | root free after the runs 1665 MB, /dev/shm 3835 MB | clone status lines 0
