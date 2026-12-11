@@ -1,0 +1,36 @@
+the clone: HEAD 0743e0b4; its own rough head b59581fc60e6c303 (not changed; the make is handed by route); the make 3397200 B, sha256 11352250144f610e124edf80d7d467fa0c7c9a3961e04367e500fef89bc7a5b3
+8:43:12 AM before the ONE draw more (preset asked: hand.before-draw): root 777 MB, /dev/shm 2605 MB, load 0.08, memory 5420 MB
+the draw: exit 0, 24 s
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+asked: preset hand.before-draw, tier rough, seed 1987, 1080 x 1080, eye 0,1.25,0.898, aim 0,1.2,-0.859, fov 13.313 degrees; head 3397200 B sha256 11352250144f610e124edf80d7d467fa0c7c9a3961e04367e500fef89bc7a5b3
+the page: address ?mode=capture&tier=rough&w=1080&h=1080&preset=hand.before-draw&seed=1987
+the page's info(): preset hand.before-draw, seed 1987, mode capture, page game-stand-ins, tier rough, game {"startTick":4416,"tick":4476,"autoplay":false,"over":false,"standInSystems":["moves"]}, take null, format {"width":1080,"height":1080}, captions true
+the page's world: preset hand.before-draw, seed 1987, mode capture, tick 4476
+the world's game: {"started":true,"view":"{28 keys}","pending":"{2 keys}","happenings":[],"happeningsBefore":35,"waitingSince":4415,"stepNumber":10,"over":false}
+the world's room: {"lamp":"{13 keys}","fan":"{5 keys}","beads":"{4 keys}","neon":"{5 keys}","radio":"{2 keys}","radioQueue":"{5 keys}","marks":[],"handsWas":"{2 keys}","soundLastAt":"{1 keys}"}
+the men before the draw's hand: {"Donnie":{"action":"idle","lineId":null,"lookAt":"cards","actionSince":4392},"Vince":{"action":"idle","lineId":null,"lookAt":"Donnie","actionSince":4396},"Sal":{"action":"idle","lineId":null,"lookAt":"Donnie","actionSince":4408}}
+the page's own notes (warnings and errors, 0): []
+asks: the head file 1 (/assets/men/sal-head.rough.glb), voice json 38
+after the still: {"infoPreset":"hand.before-draw","worldPreset":"hand.before-draw","tick":1260,"action":"laugh","actionSince":1200,"ticksIntoTheLaugh":60,"lineId":"F1.03","format":{"width":1080,"height":1080},"tier":"rough","sceneTier":"rough","assets":"rough"}
+/dev/shm/mi/b6281/draw/sal_rough_seat6_laugh.png: 1361640 B, sha256 ddee4741992f71d0d2a7a6383a6ec5a390075ec73b8d103eedafb39af1896b8f
+Sal's head at the plain still: {"mesh":"head","headMeshesUnderTheMount":1,"skinned":false,"shapes":70,"points":6525,"indexCount":35127,"attributes":["_part","position","normal","uv","color"],"material":"MeshStandardMaterial","children":["cigar","eyeball_L","eyeball_R","mouth"],"weightsNotZero":25,"weights":{"eyeBlinkLeft":0.0892,"eyeLookDownLeft":0.0477,"eyeLookInLeft":0.0481,"eyeBlinkRight":0.0892,"eyeLookDownRight":0.0477,"eyeLookInRight":0.0974,"jawOpen":0.22,"mouthSmileLeft":0.78,"mouthSmileRight":0.78,"mouthFrownLeft":0.4,"mouthFrownRight":0.4,"mouthShrugLower":0.6,"mouthLowerDownLeft":0.22,"mouthLowerDownRight":0.25,"mouthUpperUpLeft":0.5,"mouthUpperUpRight":0.5,"browInnerUp":0.12,"browOuterUpLeft":0.52,"browOuterUpRight":0.11,"cheekSquintLeft":0.6,"cheekSquintRight":0.6,"noseSneerLeft":0.14,"noseSneerRight":0.14,"sal_cigarClench":1,"sal_laughUpperLip":1}}
+the paint: {"partsFrom":"the page's own attribute _part","pointsOfPart2":154,"trianglesOfTheHead":11709,"trianglesPainted":230,"material":"a MeshBasicMaterial of the page's own three, colour 0x00ff00, no light, not tone mapped","polygonOffset":"-1, -1 (so the flat mesh wins over the row's own equal depth)","drawnAfterTheHead":true,"headMaterial":"MeshStandardMaterial","headSide":0}
+/dev/shm/mi/b6281/draw/sal_rough_seat6_laugh.lowerrow_flat.png: 1361719 B, sha256 fd2f4d94089bb6441fd80fd98a2d7bc701cccdd46af22d77d66c22e8891df878
+Sal's weights at the painted still: {"eyeBlinkLeft":0.0892,"eyeLookDownLeft":0.0477,"eyeLookInLeft":0.0481,"eyeBlinkRight":0.0892,"eyeLookDownRight":0.0477,"eyeLookInRight":0.0974,"jawOpen":0.22,"mouthSmileLeft":0.78,"mouthSmileRight":0.78,"mouthFrownLeft":0.4,"mouthFrownRight":0.4,"mouthShrugLower":0.6,"mouthLowerDownLeft":0.22,"mouthLowerDownRight":0.25,"mouthUpperUpLeft":0.5,"mouthUpperUpRight":0.5,"browInnerUp":0.12,"browOuterUpLeft":0.52,"browOuterUpRight":0.11,"cheekSquintLeft":0.6,"cheekSquintRight":0.6,"noseSneerLeft":0.14,"noseSneerRight":0.14,"sal_cigarClench":1,"sal_laughUpperLip":1}; the same as at the plain still: true
+after the painted still: {"infoPreset":"hand.before-draw","tick":1260,"action":"laugh","ticksIntoTheLaugh":60,"lineId":"F1.03"}
+the print: /dev/shm/mi/b6281/draw/sal_rough_seat6_laugh.preset.json
+files: 140 .;300 ..;2 exit;4108 log.txt;1361719 sal_rough_seat6_laugh.lowerrow_flat.png;1361640 sal_rough_seat6_laugh.png;10759 sal_rough_seat6_laugh.preset.json;
+the clone after: status [?? pipeline/mouth/proofb29.mjs ]; its rough head b59581fc60e6c303
+8:43:36 AM after the draw: root 777 MB, /dev/shm 2603 MB
+stills 1080 x 1080; px that differ at all 4; by more than 8 in a channel 4
+of those that differ at all: in the mouth's box (x 330 to 700, y 510 to 630) 0, outside it 4
+green px in the painted still (G over R and B by 40 or more): 0; of them in the box 0; green px in the plain still: 0
+the differing px: x 515 to 527, y 630 to 634; columns holding one or more 4; the tallest column 1 px at x 515; the median of the columns that hold any 1.0 px
+the painted still's colours on those px, the six most common: (201, 173, 85) x 1; (204, 173, 86) x 1; (219, 180, 101) x 1; (219, 180, 102) x 1
+the plain still's luminance on those px: least 140, median 161, greatest 166 of 255
+written: /dev/shm/mi/b6281/draw/lowerrow_flat.mouth_3x_nearest.png (1110 x 360, the box at 3 times, nearest)
+the plain still against the still of 8:28 AM: px that differ 0, by more than 8 0
+8:43:36 AM the end of stage draw: root 777 MB, /dev/shm 2603 MB
+exit 0
