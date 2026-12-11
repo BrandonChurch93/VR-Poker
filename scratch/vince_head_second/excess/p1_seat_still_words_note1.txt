@@ -1,0 +1,8 @@
+p1_seat_still_words_note1.txt -- a dated correction beside p1_seat_still_words.txt, written 12:44:54 AM MT, Friday December 11, by
+/root/vince_head_second, before any tool of the read exists. The words file is not reworded; its forecast Q1 to Q3 stands as written.
+A WRONG SENTENCE OF MY OWN in the words file's FORECAST head: "was made at the row's own pose with jawOpen 0.50's place of the camera as
+that tool took it, not at this still's pose". I wrote it without reading the print. Read now (way2_forecast.print.txt lines 43 and 61,
+way2_forecast.py lines 20, 21, 84): the sum 166 cells (6.6 mm2) = 1.5 px was made at "THE PAGE'S OWN PEAK as placed" (rough: fold 3 of 27
+over, highest 1.93 mm), and its px are no camera's: the cells' mm2 times a scale, 0.470 px a mm, taken from the opening's width in px in
+the seat's still of the laugh (the opening 123.4 mm wide). So the sum is at this still's mouth pose, and what the read adds is the count
+under the seat's camera at four samples a px in place of a scale.
