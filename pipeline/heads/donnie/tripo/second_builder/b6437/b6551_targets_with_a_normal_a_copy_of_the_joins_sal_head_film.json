@@ -1,0 +1,53 @@
+{
+ "tool": "shape_normal_rows_over_5_degrees_by_group_and_targets_that_carry_a_normal.py",
+ "head": {
+  "file": "join.sal-head.film.copy.glb",
+  "sha256": "a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351",
+  "bytes": 5451236,
+  "underTenMillion": 4548764
+ },
+ "draws": [
+  {
+   "mesh": "cigar",
+   "primitive": 0,
+   "targets": 0,
+   "targetsThatCarryANormal": 0
+  },
+  {
+   "mesh": "cigar",
+   "primitive": 1,
+   "targets": 0,
+   "targetsThatCarryANormal": 0
+  },
+  {
+   "mesh": "cigar",
+   "primitive": 2,
+   "targets": 0,
+   "targetsThatCarryANormal": 0
+  },
+  {
+   "mesh": "cigar",
+   "primitive": 3,
+   "targets": 0,
+   "targetsThatCarryANormal": 0
+  },
+  {
+   "mesh": "eyeball_L",
+   "primitive": 0,
+   "targets": 0,
+   "targetsThatCarryANormal": 0
+  },
+  {
+   "mesh": "eyeball_R",
+   "primitive": 0,
+   "targets": 0,
+   "targetsThatCarryANormal": 0
+  },
+  {
+   "mesh": "head",
+   "primitive": 0,
+   "targets": 70,
+   "targetsThatCarryANormal": 70
+  }
+ ]
+}

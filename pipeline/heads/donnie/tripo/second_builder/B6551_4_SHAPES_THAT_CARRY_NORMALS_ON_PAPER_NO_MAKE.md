@@ -744,3 +744,33 @@ targets, targets that carry a NORMAL; no make):
 - W1: Sal's film: a NORMAL in 4 shapes of the head's draw, the
   row's four; in none of any other draw.
 - W2: Sal's rough: 0. Vince's film and rough: 0 and 0.
+
+## READ by file: the join's other men's heads (4:03 PM MT)
+
+MEASURED by file on copies in /dev/shm of the join's own files at
+0743e0b4e (its tree clean under public/assets/men), my reader
+af1c8c244 unchanged, its ALWAYS part. Not in his records (the
+files are not his nor mine). No make, no draw.
+| file (join's own) | sha256 | bytes | draws | targets | carry a NORMAL |
+|---|---|---|---|---|---|
+| sal-head.film.glb | a461f884 | 5,451,236 | 7 | 70 | 70 |
+| sal-head.rough.glb | b59581fc | 3,397,200 | 5 | 70 | 0 |
+| vince-head.film.glb | 29570caa | 9,989,532 | 4 | 68 | 0 |
+| vince-head.rough.glb | cf2fda54 | 3,539,896 | 4 | 68 | 0 |
+- W1 FELL: Sal's film carries a NORMAL in all 70 shapes of its
+  head's draw, not in 4.
+- W2 HELD.
+So, by file: one man's film head on the join carries shape
+normals today, under a row of the join's own (B3384 (2), B3400).
+STATED by that row's own comment (its builder's, not read by
+me): under his eye, px under 75 at D2.10 775 of 3,000 before, 242
+with the normals, "0 px moved at rest".
+By file, the join's tree: only Donnie's fit names teethNodes
+(pipeline/mouth/fit/donnie.json line 195); teeth_nodes.py line 40
+stops on "a head whose shapes carry more than POSITION". Sal's
+fit names another tool (fit_mouth_first.py, STATED by the join's
+bytes.json). So the stop on Donnie's road is the teeth step
+alone; it is its owner's.
+Forecasts in all: 101 cells, 39 not held, 2 not judged.
+Records: b6437/b6551_targets_with_a_normal_a_copy_of_the_joins_
+{sal,vince}_head_{film,rough}.json.
