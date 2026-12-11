@@ -1,0 +1,81 @@
+// B6301 (4), beside row G (the B4561 row of tests/page.b3635-reload.test.ts): a reader OUTSIDE the repo. The row's own
+// launch, server, address, init script (ported to plain JS, types dropped) and steps; the one change: it watches 96 turns
+// after the press where the row watches 6, and prints the turn on which each program is first built. No file of the repo is changed.
+import { launch } from "/home/user/workspace/VR-Poker/tools/lib/browser.mjs";
+import { serve, stampLine } from "./common.mjs";
+const tier = process.argv[2]; const WATCH = Number(process.argv[3] || 96);
+const out = (s) => console.log(s);
+const { server, baseUrl } = await serve();
+const init = () => {
+  const state = { frames: 0, press: -1, framesAtPress: 0, links: [], ticks: [] };
+  window.__b4561 = state;
+  const hash = (t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return `${t.length}.${(h >>> 0).toString(16)}`; };
+  const sourceOf = new WeakMap(); const isVertex = new WeakMap(); const pairOf = new WeakMap(); const recOf = new WeakMap();
+  for (const C of [window.WebGL2RenderingContext, window.WebGLRenderingContext]) {
+    if (!C) continue;
+    const p = C.prototype;
+    const createShader = p.createShader;
+    p.createShader = function (...a) { const sh = createShader.apply(this, a); if (sh) isVertex.set(sh, a[0] === 0x8b31); return sh; };
+    const shaderSource = p.shaderSource;
+    p.shaderSource = function (...a) { if (a[0]) sourceOf.set(a[0], String(a[1])); return shaderSource.apply(this, a); };
+    const attachShader = p.attachShader;
+    p.attachShader = function (...a) {
+      if (a[0] && a[1]) { const pair = pairOf.get(a[0]) ?? { v: "", f: "" }; if (isVertex.get(a[1])) pair.v = sourceOf.get(a[1]) ?? ""; else pair.f = sourceOf.get(a[1]) ?? ""; pairOf.set(a[0], pair); }
+      return attachShader.apply(this, a);
+    };
+    const linkProgram = p.linkProgram;
+    p.linkProgram = function (...a) {
+      const o = linkProgram.apply(this, a);
+      if (a[0]) {
+        const pair = pairOf.get(a[0]) ?? { v: "", f: "" };
+        const def = (k) => (new RegExp(`#define ${k} (\\S+)`).exec(pair.f) ?? new RegExp(`#define ${k} (\\S+)`).exec(pair.v) ?? [])[1] ?? "(none)";
+        const marks = ["USE_MAP", "USE_COLOR", "USE_COLOR_ALPHA", "USE_ALPHATEST", "USE_SKINNING", "USE_INSTANCING", "USE_SHADOWMAP", "OPAQUE", "DOUBLE_SIDED", "FLIP_SIDED"]
+          .filter((k) => new RegExp(`^\\s*#define ${k}\\b`, "m").test(pair.f) || new RegExp(`^\\s*#define ${k}\\b`, "m").test(pair.v)).join(" ");
+        const rec = { name: def("SHADER_NAME"), kind: def("SHADER_TYPE"), marks, key: `${hash(pair.v)}/${hash(pair.f)}`, at: performance.now(), frame: state.frames, after: state.press >= 0, stood: 0 };
+        state.links.push(rec); recOf.set(a[0], rec);
+      }
+      return o;
+    };
+  }
+  const tick = () => { state.frames++; state.ticks.push(performance.now()); window.requestAnimationFrame(tick); };
+  window.requestAnimationFrame(tick);
+};
+const launched = await launch({ width: 1280, height: 720, frameLimit: true });
+const browser = launched.browser; await launched.page.close();
+let rc = 0; const T = {};
+try {
+  out(stampLine());
+  const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  await context.addInitScript(init);
+  const page = await context.newPage();
+  T.addr = Date.now();
+  await page.goto(`${baseUrl}/?tier=${tier}&seed=7&sw=0`, { waitUntil: "commit", timeout: 120_000 });
+  await page.waitForFunction(() => { const b = document.querySelector("#sit"); return !!b && !b.disabled && b.getAttribute("aria-busy") !== "true"; }, null, { timeout: 180_000, polling: 100 });
+  T.sit = Date.now();
+  await page.evaluate(() => { const s = window.__b4561; s.framesAtPress = s.frames; s.press = performance.now(); document.querySelector("#sit").click(); });
+  await page.waitForFunction(() => window.vrPoker.seated(), null, { timeout: 60_000 });
+  T.seated = Date.now();
+  await page.waitForFunction((n) => { const s = window.__b4561; return s.frames - s.framesAtPress >= n; }, WATCH, { timeout: 900_000, polling: 250 });
+  T.end = Date.now();
+  const got = await page.evaluate(() => {
+    const s = window.__b4561;
+    const before = new Set(s.links.filter((l) => !l.after).map((l) => l.key));
+    const after = s.links.filter((l) => l.after);
+    const tell = (l) => ({ name: l.name, kind: l.kind, marks: l.marks, turn: l.frame - s.framesAtPress, s: (l.at - s.press) / 1000 });
+    const seen = new Set(before); const first = []; const again = [];
+    for (const l of after) { if (seen.has(l.key)) again.push(tell(l)); else { first.push(tell(l)); seen.add(l.key); } }
+    const tk = s.ticks.slice(s.framesAtPress).map((t) => (t - s.press) / 1000);
+    return { before: s.links.length - after.length, framesBefore: s.framesAtPress, framesAfter: s.frames - s.framesAtPress, first, again, ticks: tk, renderer: String(window.vrPoker.info().renderer ?? "unknown") };
+  });
+  const sec = (a, b) => ((b - a) / 1000).toFixed(2);
+  out(`G-PRINT ${tier}: Sit offered ${sec(T.addr, T.sit)} s after the address; press to seated ${sec(T.sit, T.seated)} s; ${WATCH} turns after the press took ${sec(T.sit, T.end)} s; drawn by: ${got.renderer}`);
+  out(`G-PRINT ${tier}: ${got.before} programs linked before the press (${got.framesBefore} turns given), ${got.framesAfter} turns given after it when read; first built after the press (two sources no link before had): ${got.first.length}; linked again from sources linked before: ${got.again.length}`);
+  for (const l of got.first) out(`   FIRST BUILT on turn ${l.turn} after the press, ${l.s.toFixed(2)} s after it: ${l.name} ${l.kind}${l.marks ? " [" + l.marks + "]" : ""}`);
+  const byTurn = {}; for (const l of got.again) byTurn[l.turn] = (byTurn[l.turn] || 0) + 1;
+  out(`   linked again, by turn after the press (turn:count): ${Object.entries(byTurn).map(([k, v]) => `${k}:${v}`).join(" ") || "none"}`);
+  out(`   the turns' own times, s after the press (turn 1, 6, 16, 17, 32, 48, 64, 80, 96): ${[1, 6, 16, 17, 32, 48, 64, 80, 96].map((n) => (got.ticks[n - 1] ?? NaN).toFixed(2)).join(", ")}`);
+  await Promise.race([context.close(), new Promise((r) => setTimeout(r, 20000))]);
+} catch (e) { rc = 1; out(`READER ERROR: ${String(e && e.stack || e).slice(0, 1500)}`); out(`times so far: ${JSON.stringify(T)}`); }
+await Promise.race([browser.close(), new Promise((r) => setTimeout(r, 8000))]);
+await new Promise((r) => server.close(() => r()));
+process.exit(rc);

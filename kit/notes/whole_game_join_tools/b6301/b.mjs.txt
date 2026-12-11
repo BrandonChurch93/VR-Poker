@@ -1,0 +1,67 @@
+// B6301 (4), beside row B (tests/page.b4797-uploads.test.ts, film): a reader OUTSIDE the repo. The row's own launch, server,
+// address and steps, and the row's own watcher (watchSends) taken from the test file's text as it stands on this commit
+// (its types dropped by esbuild's transform, nothing else changed). The one change: 48 turns are given one at a time where
+// the row gives 3 (up to 9). No file of the repo is changed.
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { launch } from "/home/user/workspace/VR-Poker/tools/lib/browser.mjs";
+import { serve, stampLine, ROOT } from "./common.mjs";
+const require = createRequire(ROOT + "/package.json");
+const esbuild = require("esbuild");
+const tier = process.argv[2] || "film"; const TURNS = Number(process.argv[3] || 48);
+const out = (s) => console.log(s);
+const src = readFileSync(ROOT + "/tests/page.b4797-uploads.test.ts", "utf8");
+const a = src.indexOf("const watchSends = (): void => {"); const b = src.indexOf("\n};\n", a);
+if (a < 0 || b < 0) { out("READER ERROR: watchSends not found"); process.exit(1); }
+const js = (await esbuild.transform(src.slice(a, b + 4), { loader: "ts" })).code;
+out(`watchSends: ${src.slice(a, b + 4).split("\n").length - 1} lines of the test file, ${js.length} characters as plain JS`);
+const { server, baseUrl } = await serve();
+const launched = await launch({ width: 1280, height: 720, frameLimit: true });
+const browser = launched.browser; await launched.page.close();
+let rc = 0; const T = {};
+const waitForDrawer = (page) => page.evaluate(() => { const S = window.__b4797; S.hold = true; const a = performance.now(); for (const gl of S.drew) gl.getError(); return (performance.now() - a) / 1000; });
+try {
+  out(stampLine());
+  const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  await context.addInitScript(js + "\nwatchSends();");
+  const page = await context.newPage();
+  T.addr = Date.now();
+  await page.goto(`${baseUrl}/?tier=${tier}&seed=7&sw=0`, { waitUntil: "commit", timeout: 120_000 });
+  await page.waitForFunction(() => { const b = document.querySelector("#sit"); return !!b && !b.disabled && b.getAttribute("aria-busy") !== "true"; }, null, { timeout: 180_000, polling: 100 });
+  T.sit = Date.now();
+  await page.evaluate(() => document.querySelector("#sit").click());
+  await page.waitForFunction(() => window.vrPoker.seated(), null, { timeout: 60_000 });
+  T.seated = Date.now();
+  await new Promise((r) => setTimeout(r, 2000));
+  const machine = await page.evaluate(() => String(window.vrPoker.info().renderer ?? "unknown"));
+  const waits = [await waitForDrawer(page)];
+  const frames = [];
+  for (let given = 1; given <= TURNS; given++) {
+    const frame = await page.evaluate(() => new Promise((done) => {
+      const S = window.__b4797;
+      S.calls = []; S.draws = 0; S.fenceAsks = 0; S.fenceLast = "not asked";
+      const givenBefore = S.given;
+      S.rec = true; S.hold = false;
+      for (const cb of S.queue.splice(0)) window.requestAnimationFrame(cb);
+      window.requestAnimationFrame(() => {
+        S.hold = true; S.rec = false;
+        const by = new Map();
+        for (const c of S.calls) { const one = by.get(c.key) ?? { n: 0, bytes: 0, kind: c.kind }; one.n++; one.bytes += c.bytes; by.set(c.key, one); }
+        const sorted = [...by.entries()].sort((a, b) => b[1].n - a[1].n || b[1].bytes - a[1].bytes);
+        done({ draws: S.draws, calls: S.calls.length, loads: by.size, bytes: S.calls.reduce((a, c) => a + c.bytes, 0), most: sorted.length ? sorted[0][1].n : 0,
+          top: sorted.slice(0, 3).map((e) => `${e[0]}: ${e[1].n} calls, ${e[1].bytes} B`), ran: S.given - givenBefore - 1, seated: window.vrPoker.seated(), lost: [...S.drew].filter((gl) => gl.isContextLost()).length });
+      });
+    }));
+    frame.nth = given;
+    frames.push(frame);
+    waits.push(await waitForDrawer(page));
+    out(`B-PRINT turn ${given} after the seat: ${frame.calls} calls for ${frame.loads} loads, ${frame.bytes} B, most for one load ${frame.most}, ${frame.draws} draw calls; callbacks run ${frame.ran}; seated ${frame.seated}; context lost ${frame.lost}; the drawer waited ${waits[waits.length - 1].toFixed(2)} s after it${frame.top.length ? "; most sent: " + frame.top.join(" | ") : ""}`);
+  }
+  T.end = Date.now();
+  const withLoads = frames.filter((f) => f.loads > 0);
+  out(`B-PRINT ${tier}, ${TURNS} turns given one at a time after the seat was taken (Sit offered ${((T.sit - T.addr) / 1000).toFixed(2)} s after the address; seated ${((T.seated - T.sit) / 1000).toFixed(2)} s after the press; then 2 s; the ${TURNS} turns took ${((T.end - T.seated) / 1000).toFixed(2)} s): turns with a load ${withLoads.length} (${withLoads.map((f) => f.nth).join(", ") || "none"}); loads in all ${frames.reduce((a, f) => a + f.loads, 0)}, calls that send data ${frames.reduce((a, f) => a + f.calls, 0)}, bytes ${frames.reduce((a, f) => a + f.bytes, 0)}; the most calls for one load in a turn ${Math.max(...frames.map((f) => f.most))}; turns that drew ${frames.filter((f) => f.draws > 0).length}, draw calls by turn: ${frames.map((f) => f.draws).join(" ")}; drawn by: ${machine}`);
+  await Promise.race([context.close(), new Promise((r) => setTimeout(r, 20000))]);
+} catch (e) { rc = 1; out(`READER ERROR: ${String(e && e.stack || e).slice(0, 1500)}`); out(`times so far: ${JSON.stringify(T)}`); }
+await Promise.race([browser.close(), new Promise((r) => setTimeout(r, 8000))]);
+await new Promise((r) => server.close(() => r()));
+process.exit(rc);
