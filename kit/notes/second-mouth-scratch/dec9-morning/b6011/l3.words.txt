@@ -1,0 +1,10 @@
+l3.words.txt: NOT MET line 3, the far dots on film. A read by files, by B6011 (5c). Words alone, written 7:17:15 PM MT, Dec 10, before the read. No build, no make, no draw, no trial.
+THE BASE: the film base carried on scratch, wt1 at 56ac3ceb, film f616c3b4. Its far draw is kept (far_wt1.film.log, drawn 3:40 PM MT) and is read as it lies.
+THE BARS, as they stand in my file tests/world.donnie.fardots.test.ts and in wf2's pushed words (b5970); none new, none moved:
+ 3a. Near class: 0 px at ticks 40, 71, 100, 125 (today 0, 71, 78, 0). A road's own bar beside it, wf2's (c): 0 lines of holes in the 70 poses by 55 eyes.
+ 3b. The slit at tick 125: no more than 8 px (today 22).
+ 3c. Clause (b): 0 px at ticks 40 and 100 (today 9 and 2).
+THE READ: (1) wt1's kept far log read beside the old base's numbers, row by row. (2) The roads on each part in one list, each with its cost and what shuts it, from the kept prints
+(b5970/wf2.out, b5976/sew.all.out, b5952/slitin4.out, b5960/class.all.out, three.all.out, c27.out); a number from a print is STATED from my own print by its name, not read again.
+NOT IN THIS READ: nothing is reckoned on the knob edgeBack.film (B5194 shuts its trials; I leave its reckoning to the lead's word) and nothing of the head's file is touched (B5684).
+If no road reads all of 3a, 3b and 3c met, one line says so.
