@@ -403,6 +403,14 @@ describe("the bottle rocket's axis turns no more than 10 degrees in a tick as it
 // through the table's top. The measure is that of the row "never under the table's top" (B3834 (2)): the table's
 // top is the table's own word (groundAt), the rocket's solid is the rod, and no point of it that is over the felt or
 // the rail may be under that top, from the launch to the flight's end.
+//
+// THE NIGHT, CHANGED Dec 10, 2026 (the lead's B6008 (4)). Since the table's lists of places the flare alone no
+// longer sends the rocket by the floor: the rocket has eight places (src/scenes/table/serve-places.json) and with
+// the flare alone the first is clear, so this row and the one below stopped on their own first line ("expected
+// 'table' to be 'floor'", seen on the merge 37dcd6a3). The night now buys three darts first (tick 40) and the
+// rocket after them (tick 100): with the flare and the darts on the felt the table's choice looks at all eight
+// places and takes the floor (MEASURED: the rocket sleeps on the floor from tick 774, at 0.352, 0.020, 0.860). The
+// press is on tick 900. The rows' names, measures and bars are as they were.
 describe("the bottle rocket launched from the floor never goes under the table's top", () => {
   type Q4 = readonly [number, number, number, number];
   const turned = (q: Q4, v: Vec3): Vec3 => {
@@ -413,9 +421,9 @@ describe("the bottle rocket launched from the floor never goes under the table's
     return [v[0] + 2 * (w * cx + y * cz - z * cy), v[1] + 2 * (w * cy + z * cx - x * cz), v[2] + 2 * (w * cz + x * cy - y * cx)];
   };
   it("in a night that has the flare on the felt, a rocket bought, served to the floor and the launch pressed there: from the press to a flight's length after it no point of the rocket's solid that is over the felt or the rail is under that top", () => {
-    /** The press of the launch: well after Sal has served the rocket (tick 412 of this take, MEASURED). */
-    const PRESS = 700;
-    const take = makeWorldTake({ preset: "shop.flare", ticks: 960, script: [{ tick: 40, presses: ["shop.buy:bottle_rocket"] }, { tick: PRESS, presses: [usePress({ item: "bottle_rocket", kind: "launch" })] }] });
+    /** The press of the launch: well after Sal has served the rocket (it sleeps on the floor from tick 774 of this take, MEASURED). */
+    const PRESS = 900;
+    const take = makeWorldTake({ preset: "shop.flare", ticks: PRESS + 260, script: [{ tick: 40, presses: ["shop.buy:darts"] }, { tick: 100, presses: ["shop.buy:bottle_rocket"] }, { tick: PRESS, presses: [usePress({ item: "bottle_rocket", kind: "launch" })] }] });
     const lay = worldAt(take, PRESS - 1).things.list.find((x: Thing) => x.kind === "bottle_rocket" && x.where !== "away");
     expect(lay, "the rocket is in the room before the press").toBeTruthy();
     // Since the guard (B4028 (1)) the press is not taken there; the row reads the rocket as it is drawn either way:
@@ -457,13 +465,13 @@ describe("the bottle rocket launched from the floor never goes under the table's
 
 // A ROCKET THAT DOES NOT LIE ON THE FELT IS NOT LAUNCHED BY A PRESS (the lead's B4028 (1), Dec 8, 2026: "a press is
 // not taken unless the rocket lies on the felt. It is a guard, with a second row beside the red one (a press on a
-// rocket not on the felt raises no launch and no sound)"). The night is that of the row above: the flare has the
-// felt place, Sal serves the rocket to the floor by the seat, and the launch is pressed there.
+// rocket not on the felt raises no launch and no sound)"). The night is that of the row above: the flare and three
+// darts have the felt, Sal serves the rocket to the floor by the seat, and the launch is pressed there.
 describe("a launch pressed on a bottle rocket that does not lie on the felt (B4028 (1))", () => {
   it("in a night that has the flare on the felt, a rocket bought and served to the floor: the press raises no launch and no sound, and the rocket stays where it lay", () => {
-    const PRESS = 700;
-    const TICKS = 960;
-    const take = makeWorldTake({ preset: "shop.flare", ticks: TICKS, script: [{ tick: 40, presses: ["shop.buy:bottle_rocket"] }, { tick: PRESS, presses: [usePress({ item: "bottle_rocket", kind: "launch" })] }] });
+    const PRESS = 900;
+    const TICKS = PRESS + 260;
+    const take = makeWorldTake({ preset: "shop.flare", ticks: TICKS, script: [{ tick: 40, presses: ["shop.buy:darts"] }, { tick: 100, presses: ["shop.buy:bottle_rocket"] }, { tick: PRESS, presses: [usePress({ item: "bottle_rocket", kind: "launch" })] }] });
     const rocketOf = (t: number): Thing | undefined => worldAt(take, t).things.list.find((x: Thing) => x.kind === "bottle_rocket" && x.where !== "away");
     const lay = rocketOf(PRESS - 1);
     expect(lay, "the rocket is in the room before the press").toBeTruthy();
