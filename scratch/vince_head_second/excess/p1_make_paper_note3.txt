@@ -1,0 +1,8 @@
+p1_make_paper_note3.txt -- a dated note beside p1_make_paper_note1.txt and note2 (not reworded), written 1:46:23 AM MT, Friday
+December 11, by /root/vince_head_second, after a read in a command before this one (1:46:13 AM MT).
+
+Note1 said the row's expect "was NOT read". READ NOW (MEASURED, tests/faces.head.vince.test.ts in the clone at 85a2bb58, grep -n):
+ line 1146: expect(moved, "shapes the mend does not name that move a point otherwise than on the pair of <pairBefore's first 8>")
+ .toEqual([]);   (the message is a template in the file; the words in <> are mine for its ${...}).
+So the forecast of note1 stands on the row's own expect: a film whose mouthStretchLeft and mouthStretchRight move points otherwise
+than the pin's pair makes "moved" hold two names, and line 1146 reads red, while theMendNames is empty. FORECAST; nothing run.
