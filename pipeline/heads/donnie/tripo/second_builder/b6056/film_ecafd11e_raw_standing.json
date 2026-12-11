@@ -1,0 +1,1820 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/skin_on_the_seats_line_at_named_triangles.py",
+ "toolSha256": "6b52662d83fe08b8eb5e41a24b5b8a9de4abc226b9d021b0b5cf55a7fd8738d0",
+ "file": {
+  "name": "w7.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+  "bytes": 9909776
+ },
+ "given": {
+  "name": "given_by_the_second_mouth_far_frame_ticks_71_and_100.json",
+  "sha256": "567b45206420e4838fa436e7eba03221c7944410cd69674c70240e36708acfaa"
+ },
+ "rowsOf": {
+  "name": "fs1e.n.film.glb",
+  "sha256": "1b847a62d9b9b9ce50b893218debac781aaa76a0521e8597c22513367f866e17",
+  "rowsNotFoundByTheirPoints": []
+ },
+ "headDraw": {
+  "points": 15756,
+  "triangles": 26531,
+  "skinTrianglesAllPointsUnder": 8527,
+  "skinTriangles": 14844,
+  "material": {
+   "name": "donnie_clay_face",
+   "doubleSided": false
+  }
+ },
+ "boxPx": [
+  420.0,
+  330.0,
+  740.0,
+  420.0
+ ],
+ "ticks": {
+  "rest": {
+   "shapesOfTheTickNotInTheFile": [],
+   "named": [
+    {
+     "row": 9867,
+     "rowInThisFile": 9868,
+     "points": [
+      1705,
+      1760,
+      1610
+     ],
+     "pxOfMiddle": [
+      478.7,
+      390.3
+     ],
+     "dotWithTheWayToTheEye": 0.499,
+     "facesTheEye": true,
+     "turnedFromRestDeg": 0.0,
+     "takenOutAlone": {},
+     "eachShapeAloneOnRestAtTheTicksWeight": {}
+    },
+    {
+     "row": 10160,
+     "rowInThisFile": 10190,
+     "points": [
+      1469,
+      1611,
+      1470
+     ],
+     "pxOfMiddle": [
+      470.8,
+      393.3
+     ],
+     "dotWithTheWayToTheEye": 0.6,
+     "facesTheEye": true,
+     "turnedFromRestDeg": 0.0,
+     "takenOutAlone": {},
+     "eachShapeAloneOnRestAtTheTicksWeight": {}
+    },
+    {
+     "row": 10161,
+     "rowInThisFile": 10191,
+     "points": [
+      1469,
+      1470,
+      1414
+     ],
+     "pxOfMiddle": [
+      470.2,
+      396.0
+     ],
+     "dotWithTheWayToTheEye": 0.617,
+     "facesTheEye": true,
+     "turnedFromRestDeg": 0.0,
+     "takenOutAlone": {},
+     "eachShapeAloneOnRestAtTheTicksWeight": {}
+    },
+    {
+     "row": 10167,
+     "rowInThisFile": 10197,
+     "points": [
+      1333,
+      1414,
+      1470
+     ],
+     "pxOfMiddle": [
+      466.6,
+      395.0
+     ],
+     "dotWithTheWayToTheEye": 0.85,
+     "facesTheEye": true,
+     "turnedFromRestDeg": 0.0,
+     "takenOutAlone": {},
+     "eachShapeAloneOnRestAtTheTicksWeight": {}
+    },
+    {
+     "row": 10222,
+     "rowInThisFile": 10253,
+     "points": [
+      1705,
+      1610,
+      1559
+     ],
+     "pxOfMiddle": [
+      479.8,
+      391.4
+     ],
+     "dotWithTheWayToTheEye": 0.566,
+     "facesTheEye": true,
+     "turnedFromRestDeg": 0.0,
+     "takenOutAlone": {},
+     "eachShapeAloneOnRestAtTheTicksWeight": {}
+    },
+    {
+     "row": 10298,
+     "rowInThisFile": 10330,
+     "points": [
+      2221,
+      2269,
+      2342
+     ],
+     "pxOfMiddle": [
+      677.9,
+      388.3
+     ],
+     "dotWithTheWayToTheEye": 0.433,
+     "facesTheEye": true,
+     "turnedFromRestDeg": 0.0,
+     "takenOutAlone": {},
+     "eachShapeAloneOnRestAtTheTicksWeight": {}
+    },
+    {
+     "row": 10324,
+     "rowInThisFile": 10356,
+     "points": [
+      8514,
+      8512,
+      8511
+     ],
+     "pxOfMiddle": [
+      676.7,
+      388.8
+     ],
+     "dotWithTheWayToTheEye": -0.025,
+     "facesTheEye": false,
+     "turnedFromRestDeg": 0.0,
+     "takenOutAlone": {},
+     "eachShapeAloneOnRestAtTheTicksWeight": {}
+    },
+    {
+     "row": 10727,
+     "rowInThisFile": 10786,
+     "points": [
+      1978,
+      1977,
+      1834
+     ],
+     "pxOfMiddle": [
+      672.8,
+      391.1
+     ],
+     "dotWithTheWayToTheEye": 0.951,
+     "facesTheEye": true,
+     "turnedFromRestDeg": 0.0,
+     "takenOutAlone": {},
+     "eachShapeAloneOnRestAtTheTicksWeight": {}
+    },
+    {
+     "row": 10728,
+     "rowInThisFile": 10787,
+     "points": [
+      1978,
+      1834,
+      1900
+     ],
+     "pxOfMiddle": [
+      674.7,
+      390.9
+     ],
+     "dotWithTheWayToTheEye": 0.73,
+     "facesTheEye": true,
+     "turnedFromRestDeg": 0.0,
+     "takenOutAlone": {},
+     "eachShapeAloneOnRestAtTheTicksWeight": {}
+    },
+    {
+     "row": 10729,
+     "rowInThisFile": 10788,
+     "points": [
+      1978,
+      2157,
+      2105
+     ],
+     "pxOfMiddle": [
+      672.7,
+      389.7
+     ],
+     "dotWithTheWayToTheEye": 0.455,
+     "facesTheEye": true,
+     "turnedFromRestDeg": 0.0,
+     "takenOutAlone": {},
+     "eachShapeAloneOnRestAtTheTicksWeight": {}
+    }
+   ],
+   "places": [
+    {
+     "px": [
+      450.9,
+      367.1
+     ],
+     "pair": [
+      9867,
+      10167
+     ],
+     "ofTick": "71",
+     "crossed": [
+      {
+       "rowInThisFile": 1225,
+       "rowNamed": null,
+       "mmBehindTheFirst": 0.0,
+       "facesTheEye": true,
+       "skin": true
+      },
+      {
+       "rowInThisFile": 22206,
+       "rowNamed": null,
+       "mmBehindTheFirst": 20.87,
+       "facesTheEye": false,
+       "skin": false
+      },
+      {
+       "rowInThisFile": 22519,
+       "rowNamed": null,
+       "mmBehindTheFirst": 31.47,
+       "facesTheEye": true,
+       "skin": false
+      },
+      {
+       "rowInThisFile": 15431,
+       "rowNamed": null,
+       "mmBehindTheFirst": 178.83,
+       "facesTheEye": false,
+       "skin": true
+      }
+     ]
+    },
+    {
+     "px": [
+      454.9,
+      370.1
+     ],
+     "pair": [
+      10222,
+      10160
+     ],
+     "ofTick": "71",
+     "crossed": [
+      {
+       "rowInThisFile": 251,
+       "rowNamed": null,
+       "mmBehindTheFirst": 0.0,
+       "facesTheEye": true,
+       "skin": true
+      },
+      {
+       "rowInThisFile": 21424,
+       "rowNamed": null,
+       "mmBehindTheFirst": 17.13,
+       "facesTheEye": false,
+       "skin": false
+      },
+      {
+       "rowInThisFile": 22036,
+       "rowNamed": null,
+       "mmBehindTheFirst": 32.11,
+       "facesTheEye": true,
+       "skin": false
+      },
+      {
+       "rowInThisFile": 15431,
+       "rowNamed": null,
+       "mmBehindTheFirst": 180.61,
+       "facesTheEye": false,
+       "skin": true
+      }
+     ]
+    },
+    {
+     "px": [
+      451.4,
+      366.2
+     ],
+     "pair": [
+      10222,
+      10161
+     ],
+     "ofTick": "100",
+     "crossed": [
+      {
+       "rowInThisFile": 848,
+       "rowNamed": null,
+       "mmBehindTheFirst": 0.0,
+       "facesTheEye": true,
+       "skin": true
+      },
+      {
+       "rowInThisFile": 21427,
+       "rowNamed": null,
+       "mmBehindTheFirst": 20.16,
+       "facesTheEye": false,
+       "skin": false
+      },
+      {
+       "rowInThisFile": 22519,
+       "rowNamed": null,
+       "mmBehindTheFirst": 31.52,
+       "facesTheEye": true,
+       "skin": false
+      },
+      {
+       "rowInThisFile": 15431,
+       "rowNamed": null,
+       "mmBehindTheFirst": 179.21,
+       "facesTheEye": false,
+       "skin": true
+      }
+     ]
+    },
+    {
+     "px": [
+      705.9,
+      357.9
+     ],
+     "pair": [
+      10324,
+      10298
+     ],
+     "ofTick": "100",
+     "crossed": [
+      {
+       "rowInThisFile": 5358,
+       "rowNamed": null,
+       "mmBehindTheFirst": 0.0,
+       "facesTheEye": true,
+       "skin": true
+      },
+      {
+       "rowInThisFile": 15773,
+       "rowNamed": null,
+       "mmBehindTheFirst": 186.08,
+       "facesTheEye": false,
+       "skin": true
+      }
+     ]
+    },
+    {
+     "px": [
+      704.6,
+      366.7
+     ],
+     "pair": [
+      10727,
+      10728
+     ],
+     "ofTick": "71",
+     "crossed": [
+      {
+       "rowInThisFile": 5355,
+       "rowNamed": null,
+       "mmBehindTheFirst": 0.0,
+       "facesTheEye": true,
+       "skin": true
+      },
+      {
+       "rowInThisFile": 15773,
+       "rowNamed": null,
+       "mmBehindTheFirst": 186.51,
+       "facesTheEye": false,
+       "skin": true
+      }
+     ]
+    }
+   ],
+   "aroundTheMouth": {
+    "skinTrianglesInTheBox": 1319,
+    "frameLeftOfPx640": {
+     "skinTrianglesBackToTheEye": 85,
+     "theirPxArea": 20624.7,
+     "ofThemFirstOnTheEyesLineThroughTheirMiddle": 0,
+     "thosePxArea": 0.0,
+     "mmToTheNextFacingSkinBehindThose": null
+    },
+    "frameRightOfPx640": {
+     "skinTrianglesBackToTheEye": 39,
+     "theirPxArea": 8331.5,
+     "ofThemFirstOnTheEyesLineThroughTheirMiddle": 0,
+     "thosePxArea": 0.0,
+     "mmToTheNextFacingSkinBehindThose": null
+    }
+   }
+  },
+  "71": {
+   "shapesOfTheTickNotInTheFile": [],
+   "named": [
+    {
+     "row": 9867,
+     "rowInThisFile": 9868,
+     "points": [
+      1705,
+      1760,
+      1610
+     ],
+     "pxOfMiddle": [
+      452.1,
+      365.3
+     ],
+     "dotWithTheWayToTheEye": -0.689,
+     "facesTheEye": false,
+     "turnedFromRestDeg": 84.0,
+     "takenOutAlone": {
+      "jawOpen": {
+       "dot": -0.687,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 2.238
+      },
+      "mouthSmileRight": {
+       "dot": -0.62,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 10.788
+      },
+      "cheekSquintRight": {
+       "dot": -0.677,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 0.899
+      },
+      "viseme_E": {
+       "dot": -0.398,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 4.238
+      },
+      "viseme_I": {
+       "dot": -0.362,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 5.32
+      }
+     },
+     "eachShapeAloneOnRestAtTheTicksWeight": {
+      "jawOpen": 0.543,
+      "mouthSmileRight": 0.308,
+      "cheekSquintRight": 0.278,
+      "viseme_E": -0.054,
+      "viseme_I": -0.193
+     },
+     "twoTakenOutTogetherThatGiveRestsFacingBack": {
+      "viseme_E + viseme_I": 0.145
+     }
+    },
+    {
+     "row": 10160,
+     "rowInThisFile": 10190,
+     "points": [
+      1469,
+      1611,
+      1470
+     ],
+     "pxOfMiddle": [
+      455.0,
+      367.8
+     ],
+     "dotWithTheWayToTheEye": 0.712,
+     "facesTheEye": true,
+     "turnedFromRestDeg": 10.4,
+     "takenOutAlone": {
+      "jawOpen": {
+       "dot": 0.728,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 2.357
+      },
+      "mouthSmileRight": {
+       "dot": 0.775,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 10.413
+      },
+      "cheekSquintRight": {
+       "dot": 0.692,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 1.25
+      },
+      "viseme_E": {
+       "dot": 0.617,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 3.809
+      },
+      "viseme_I": {
+       "dot": 0.599,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 5.086
+      }
+     },
+     "eachShapeAloneOnRestAtTheTicksWeight": {
+      "jawOpen": 0.584,
+      "mouthSmileRight": 0.505,
+      "cheekSquintRight": 0.62,
+      "viseme_E": 0.674,
+      "viseme_I": 0.694
+     }
+    },
+    {
+     "row": 10161,
+     "rowInThisFile": 10191,
+     "points": [
+      1469,
+      1470,
+      1414
+     ],
+     "pxOfMiddle": [
+      455.0,
+      373.2
+     ],
+     "dotWithTheWayToTheEye": 0.791,
+     "facesTheEye": true,
+     "turnedFromRestDeg": 14.8,
+     "takenOutAlone": {
+      "jawOpen": {
+       "dot": 0.808,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 2.424
+      },
+      "mouthSmileRight": {
+       "dot": 0.832,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 10.212
+      },
+      "cheekSquintRight": {
+       "dot": 0.77,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 1.25
+      },
+      "viseme_E": {
+       "dot": 0.691,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 3.809
+      },
+      "viseme_I": {
+       "dot": 0.662,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 4.867
+      }
+     },
+     "eachShapeAloneOnRestAtTheTicksWeight": {
+      "jawOpen": 0.6,
+      "mouthSmileRight": 0.548,
+      "cheekSquintRight": 0.644,
+      "viseme_E": 0.712,
+      "viseme_I": 0.74
+     }
+    },
+    {
+     "row": 10167,
+     "rowInThisFile": 10197,
+     "points": [
+      1333,
+      1414,
+      1470
+     ],
+     "pxOfMiddle": [
+      450.2,
+      371.2
+     ],
+     "dotWithTheWayToTheEye": 0.995,
+     "facesTheEye": true,
+     "turnedFromRestDeg": 27.2,
+     "takenOutAlone": {
+      "eyeSquintRight": {
+       "dot": 0.995,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 0.004
+      },
+      "jawOpen": {
+       "dot": 0.995,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 2.424
+      },
+      "mouthSmileRight": {
+       "dot": 0.995,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 10.212
+      },
+      "cheekSquintRight": {
+       "dot": 0.991,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 1.327
+      },
+      "viseme_E": {
+       "dot": 0.97,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 3.616
+      },
+      "viseme_I": {
+       "dot": 0.951,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 4.581
+      }
+     },
+     "eachShapeAloneOnRestAtTheTicksWeight": {
+      "eyeSquintRight": 0.85,
+      "jawOpen": 0.842,
+      "mouthSmileRight": 0.83,
+      "cheekSquintRight": 0.883,
+      "viseme_E": 0.94,
+      "viseme_I": 0.96
+     }
+    },
+    {
+     "row": 10222,
+     "rowInThisFile": 10253,
+     "points": [
+      1705,
+      1610,
+      1559
+     ],
+     "pxOfMiddle": [
+      453.6,
+      370.5
+     ],
+     "dotWithTheWayToTheEye": -0.692,
+     "facesTheEye": false,
+     "turnedFromRestDeg": 77.8,
+     "takenOutAlone": {
+      "jawOpen": {
+       "dot": -0.688,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 2.279
+      },
+      "mouthSmileRight": {
+       "dot": -0.619,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 10.565
+      },
+      "cheekSquintRight": {
+       "dot": -0.682,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 0.857
+      },
+      "viseme_E": {
+       "dot": -0.465,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 4.483
+      },
+      "viseme_I": {
+       "dot": -0.449,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 5.32
+      }
+     },
+     "eachShapeAloneOnRestAtTheTicksWeight": {
+      "jawOpen": 0.567,
+      "mouthSmileRight": 0.284,
+      "cheekSquintRight": 0.449,
+      "viseme_E": -0.159,
+      "viseme_I": -0.231
+     },
+     "twoTakenOutTogetherThatGiveRestsFacingBack": {
+      "viseme_E + viseme_I": 0.142
+     }
+    },
+    {
+     "row": 10298,
+     "rowInThisFile": 10330,
+     "points": [
+      2221,
+      2269,
+      2342
+     ],
+     "pxOfMiddle": [
+      704.7,
+      362.0
+     ],
+     "dotWithTheWayToTheEye": -0.927,
+     "facesTheEye": false,
+     "turnedFromRestDeg": 122.4,
+     "takenOutAlone": {
+      "jawOpen": {
+       "dot": -0.919,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 2.259
+      },
+      "mouthSmileLeft": {
+       "dot": -0.96,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 11.174
+      },
+      "cheekSquintLeft": {
+       "dot": -0.969,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 1.067
+      },
+      "viseme_E": {
+       "dot": -0.788,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 4.125
+      },
+      "viseme_I": {
+       "dot": -0.976,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 5.431
+      }
+     },
+     "eachShapeAloneOnRestAtTheTicksWeight": {
+      "jawOpen": 0.427,
+      "mouthSmileLeft": 0.624,
+      "cheekSquintLeft": 0.465,
+      "viseme_E": -0.855,
+      "viseme_I": -0.947
+     },
+     "twoTakenOutTogetherThatGiveRestsFacingBack": {
+      "viseme_E + viseme_I": 0.701
+     }
+    },
+    {
+     "row": 10324,
+     "rowInThisFile": 10356,
+     "points": [
+      8514,
+      8512,
+      8511
+     ],
+     "pxOfMiddle": [
+      705.6,
+      361.8
+     ],
+     "dotWithTheWayToTheEye": 0.714,
+     "facesTheEye": true,
+     "turnedFromRestDeg": 68.1,
+     "takenOutAlone": {
+      "jawOpen": {
+       "dot": 0.694,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 2.324
+      },
+      "mouthSmileLeft": {
+       "dot": 0.718,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 11.31
+      },
+      "cheekSquintLeft": {
+       "dot": 0.739,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 0.97
+      },
+      "viseme_E": {
+       "dot": 0.715,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 4.054
+      },
+      "viseme_I": {
+       "dot": 0.506,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 5.234
+      }
+     },
+     "eachShapeAloneOnRestAtTheTicksWeight": {
+      "jawOpen": 0.032,
+      "mouthSmileLeft": -0.101,
+      "cheekSquintLeft": 0.4,
+      "viseme_E": 0.207,
+      "viseme_I": 0.657
+     },
+     "twoTakenOutTogetherThatGiveRestsFacingBack": {}
+    },
+    {
+     "row": 10727,
+     "rowInThisFile": 10786,
+     "points": [
+      1978,
+      1977,
+      1834
+     ],
+     "pxOfMiddle": [
+      703.9,
+      368.9
+     ],
+     "dotWithTheWayToTheEye": 0.701,
+     "facesTheEye": true,
+     "turnedFromRestDeg": 29.4,
+     "takenOutAlone": {
+      "jawOpen": {
+       "dot": 0.705,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 2.452
+      },
+      "mouthSmileLeft": {
+       "dot": 0.846,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 10.689
+      },
+      "cheekSquintLeft": {
+       "dot": 0.731,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 0.788
+      },
+      "viseme_E": {
+       "dot": 0.792,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 4.462
+      },
+      "viseme_I": {
+       "dot": 0.847,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 5.678
+      }
+     },
+     "eachShapeAloneOnRestAtTheTicksWeight": {
+      "jawOpen": 0.957,
+      "mouthSmileLeft": 0.903,
+      "cheekSquintLeft": 0.951,
+      "viseme_E": 0.937,
+      "viseme_I": 0.899
+     }
+    },
+    {
+     "row": 10728,
+     "rowInThisFile": 10787,
+     "points": [
+      1978,
+      1834,
+      1900
+     ],
+     "pxOfMiddle": [
+      705.0,
+      366.4
+     ],
+     "dotWithTheWayToTheEye": -0.592,
+     "facesTheEye": false,
+     "turnedFromRestDeg": 82.9,
+     "takenOutAlone": {
+      "jawOpen": {
+       "dot": -0.591,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 2.452
+      },
+      "mouthSmileLeft": {
+       "dot": -0.51,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 10.689
+      },
+      "cheekSquintLeft": {
+       "dot": -0.58,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 0.863
+      },
+      "viseme_E": {
+       "dot": -0.365,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 4.462
+      },
+      "viseme_I": {
+       "dot": -0.236,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 5.678
+      }
+     },
+     "eachShapeAloneOnRestAtTheTicksWeight": {
+      "jawOpen": 0.704,
+      "mouthSmileLeft": 0.404,
+      "cheekSquintLeft": 0.626,
+      "viseme_E": 0.171,
+      "viseme_I": -0.132
+     },
+     "twoTakenOutTogetherThatGiveRestsFacingBack": {
+      "mouthSmileLeft + viseme_I": 0.059,
+      "viseme_E + viseme_I": 0.27
+     }
+    },
+    {
+     "row": 10729,
+     "rowInThisFile": 10788,
+     "points": [
+      1978,
+      2157,
+      2105
+     ],
+     "pxOfMiddle": [
+      707.6,
+      364.7
+     ],
+     "dotWithTheWayToTheEye": -0.571,
+     "facesTheEye": false,
+     "turnedFromRestDeg": 64.5,
+     "takenOutAlone": {
+      "jawOpen": {
+       "dot": -0.539,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 2.478
+      },
+      "mouthSmileLeft": {
+       "dot": -0.617,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 10.956
+      },
+      "cheekSquintLeft": {
+       "dot": -0.542,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 0.788
+      },
+      "viseme_E": {
+       "dot": -0.333,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 4.712
+      },
+      "viseme_I": {
+       "dot": -0.218,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 5.678
+      }
+     },
+     "eachShapeAloneOnRestAtTheTicksWeight": {
+      "jawOpen": 0.542,
+      "mouthSmileLeft": 0.519,
+      "cheekSquintLeft": 0.087,
+      "viseme_E": -0.083,
+      "viseme_I": -0.363
+     },
+     "twoTakenOutTogetherThatGiveRestsFacingBack": {
+      "viseme_E + viseme_I": 0.315
+     }
+    }
+   ],
+   "places": [
+    {
+     "px": [
+      450.9,
+      367.1
+     ],
+     "pair": [
+      9867,
+      10167
+     ],
+     "ofTick": "71",
+     "crossed": [
+      {
+       "rowInThisFile": 9868,
+       "rowNamed": 9867,
+       "mmBehindTheFirst": 0.0,
+       "facesTheEye": false,
+       "skin": true
+      },
+      {
+       "rowInThisFile": 21105,
+       "rowNamed": null,
+       "mmBehindTheFirst": 2.62,
+       "facesTheEye": true,
+       "skin": false
+      },
+      {
+       "rowInThisFile": 21931,
+       "rowNamed": null,
+       "mmBehindTheFirst": 3.5,
+       "facesTheEye": false,
+       "skin": false
+      },
+      {
+       "rowInThisFile": 10197,
+       "rowNamed": 10167,
+       "mmBehindTheFirst": 5.65,
+       "facesTheEye": true,
+       "skin": true
+      },
+      {
+       "rowInThisFile": 22036,
+       "rowNamed": null,
+       "mmBehindTheFirst": 18.62,
+       "facesTheEye": true,
+       "skin": false
+      },
+      {
+       "rowInThisFile": 15431,
+       "rowNamed": null,
+       "mmBehindTheFirst": 165.81,
+       "facesTheEye": false,
+       "skin": true
+      }
+     ]
+    },
+    {
+     "px": [
+      454.9,
+      370.1
+     ],
+     "pair": [
+      10222,
+      10160
+     ],
+     "ofTick": "71",
+     "crossed": [
+      {
+       "rowInThisFile": 10253,
+       "rowNamed": 10222,
+       "mmBehindTheFirst": 0.0,
+       "facesTheEye": false,
+       "skin": true
+      },
+      {
+       "rowInThisFile": 21092,
+       "rowNamed": null,
+       "mmBehindTheFirst": 0.93,
+       "facesTheEye": true,
+       "skin": false
+      },
+      {
+       "rowInThisFile": 21090,
+       "rowNamed": null,
+       "mmBehindTheFirst": 1.26,
+       "facesTheEye": false,
+       "skin": false
+      },
+      {
+       "rowInThisFile": 10190,
+       "rowNamed": 10160,
+       "mmBehindTheFirst": 3.65,
+       "facesTheEye": true,
+       "skin": true
+      },
+      {
+       "rowInThisFile": 22036,
+       "rowNamed": null,
+       "mmBehindTheFirst": 17.32,
+       "facesTheEye": true,
+       "skin": false
+      },
+      {
+       "rowInThisFile": 15431,
+       "rowNamed": null,
+       "mmBehindTheFirst": 165.73,
+       "facesTheEye": false,
+       "skin": true
+      }
+     ]
+    },
+    {
+     "px": [
+      704.6,
+      366.7
+     ],
+     "pair": [
+      10727,
+      10728
+     ],
+     "ofTick": "71",
+     "crossed": [
+      {
+       "rowInThisFile": 20214,
+       "rowNamed": null,
+       "mmBehindTheFirst": 0.0,
+       "facesTheEye": true,
+       "skin": false
+      },
+      {
+       "rowInThisFile": 10787,
+       "rowNamed": 10728,
+       "mmBehindTheFirst": 2.38,
+       "facesTheEye": false,
+       "skin": true
+      },
+      {
+       "rowInThisFile": 10457,
+       "rowNamed": null,
+       "mmBehindTheFirst": 5.06,
+       "facesTheEye": true,
+       "skin": true
+      },
+      {
+       "rowInThisFile": 23331,
+       "rowNamed": null,
+       "mmBehindTheFirst": 11.35,
+       "facesTheEye": false,
+       "skin": false
+      },
+      {
+       "rowInThisFile": 24907,
+       "rowNamed": null,
+       "mmBehindTheFirst": 20.46,
+       "facesTheEye": true,
+       "skin": false
+      },
+      {
+       "rowInThisFile": 15773,
+       "rowNamed": null,
+       "mmBehindTheFirst": 175.03,
+       "facesTheEye": false,
+       "skin": true
+      }
+     ]
+    }
+   ],
+   "aroundTheMouth": {
+    "skinTrianglesInTheBox": 1122,
+    "frameLeftOfPx640": {
+     "skinTrianglesBackToTheEye": 135,
+     "theirPxArea": 20844.1,
+     "ofThemFirstOnTheEyesLineThroughTheirMiddle": 4,
+     "thosePxArea": 23.5,
+     "mmToTheNextFacingSkinBehindThose": {
+      "fewest": 0.38,
+      "most": 5.14,
+      "howMany": 4
+     }
+    },
+    "frameRightOfPx640": {
+     "skinTrianglesBackToTheEye": 65,
+     "theirPxArea": 8440.0,
+     "ofThemFirstOnTheEyesLineThroughTheirMiddle": 0,
+     "thosePxArea": 0.0,
+     "mmToTheNextFacingSkinBehindThose": null
+    }
+   }
+  },
+  "100": {
+   "shapesOfTheTickNotInTheFile": [],
+   "named": [
+    {
+     "row": 9867,
+     "rowInThisFile": 9868,
+     "points": [
+      1705,
+      1760,
+      1610
+     ],
+     "pxOfMiddle": [
+      448.3,
+      364.2
+     ],
+     "dotWithTheWayToTheEye": -0.601,
+     "facesTheEye": false,
+     "turnedFromRestDeg": 68.5,
+     "takenOutAlone": {
+      "jawOpen": {
+       "dot": -0.598,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 3.63
+      },
+      "mouthSmileRight": {
+       "dot": -0.549,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 10.788
+      },
+      "cheekSquintRight": {
+       "dot": -0.57,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 0.899
+      },
+      "viseme_SS": {
+       "dot": 0.113,
+       "facingChanges": true,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 9.511
+      },
+      "viseme_I": {
+       "dot": -0.592,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 0.231
+      }
+     },
+     "eachShapeAloneOnRestAtTheTicksWeight": {
+      "jawOpen": 0.561,
+      "mouthSmileRight": 0.308,
+      "cheekSquintRight": 0.278,
+      "viseme_SS": -0.495,
+      "viseme_I": 0.456
+     },
+     "twoTakenOutTogetherThatGiveRestsFacingBack": {
+      "jawOpen + viseme_SS": 0.124,
+      "mouthSmileRight + viseme_SS": 0.279,
+      "cheekSquintRight + viseme_SS": 0.271,
+      "viseme_SS + viseme_I": 0.141
+     }
+    },
+    {
+     "row": 10160,
+     "rowInThisFile": 10190,
+     "points": [
+      1469,
+      1611,
+      1470
+     ],
+     "pxOfMiddle": [
+      450.8,
+      363.6
+     ],
+     "dotWithTheWayToTheEye": 0.721,
+     "facesTheEye": true,
+     "turnedFromRestDeg": 12.6,
+     "takenOutAlone": {
+      "jawOpen": {
+       "dot": 0.749,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 3.825
+      },
+      "mouthSmileRight": {
+       "dot": 0.788,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 10.413
+      },
+      "cheekSquintRight": {
+       "dot": 0.702,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 1.25
+      },
+      "viseme_SS": {
+       "dot": 0.5,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 9.447
+      },
+      "viseme_I": {
+       "dot": 0.715,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 0.221
+      }
+     },
+     "eachShapeAloneOnRestAtTheTicksWeight": {
+      "jawOpen": 0.575,
+      "mouthSmileRight": 0.505,
+      "cheekSquintRight": 0.62,
+      "viseme_SS": 0.791,
+      "viseme_I": 0.604
+     }
+    },
+    {
+     "row": 10161,
+     "rowInThisFile": 10191,
+     "points": [
+      1469,
+      1470,
+      1414
+     ],
+     "pxOfMiddle": [
+      450.9,
+      368.4
+     ],
+     "dotWithTheWayToTheEye": 0.806,
+     "facesTheEye": true,
+     "turnedFromRestDeg": 16.7,
+     "takenOutAlone": {
+      "jawOpen": {
+       "dot": 0.833,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 3.932
+      },
+      "mouthSmileRight": {
+       "dot": 0.846,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 10.212
+      },
+      "cheekSquintRight": {
+       "dot": 0.785,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 1.25
+      },
+      "viseme_SS": {
+       "dot": 0.552,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 8.965
+      },
+      "viseme_I": {
+       "dot": 0.8,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 0.212
+      }
+     },
+     "eachShapeAloneOnRestAtTheTicksWeight": {
+      "jawOpen": 0.591,
+      "mouthSmileRight": 0.548,
+      "cheekSquintRight": 0.644,
+      "viseme_SS": 0.848,
+      "viseme_I": 0.622
+     }
+    },
+    {
+     "row": 10167,
+     "rowInThisFile": 10197,
+     "points": [
+      1333,
+      1414,
+      1470
+     ],
+     "pxOfMiddle": [
+      446.5,
+      366.9
+     ],
+     "dotWithTheWayToTheEye": 0.998,
+     "facesTheEye": true,
+     "turnedFromRestDeg": 30.6,
+     "takenOutAlone": {
+      "eyeSquintRight": {
+       "dot": 0.998,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 0.004
+      },
+      "jawOpen": {
+       "dot": 0.996,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 3.932
+      },
+      "mouthSmileRight": {
+       "dot": 0.999,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 10.212
+      },
+      "cheekSquintRight": {
+       "dot": 0.997,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 1.327
+      },
+      "viseme_SS": {
+       "dot": 0.861,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 8.538
+      },
+      "viseme_I": {
+       "dot": 0.998,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 0.199
+      }
+     },
+     "eachShapeAloneOnRestAtTheTicksWeight": {
+      "eyeSquintRight": 0.85,
+      "jawOpen": 0.836,
+      "mouthSmileRight": 0.83,
+      "cheekSquintRight": 0.883,
+      "viseme_SS": 0.996,
+      "viseme_I": 0.856
+     }
+    },
+    {
+     "row": 10222,
+     "rowInThisFile": 10253,
+     "points": [
+      1705,
+      1610,
+      1559
+     ],
+     "pxOfMiddle": [
+      450.4,
+      367.9
+     ],
+     "dotWithTheWayToTheEye": -0.616,
+     "facesTheEye": false,
+     "turnedFromRestDeg": 72.8,
+     "takenOutAlone": {
+      "jawOpen": {
+       "dot": -0.612,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 3.697
+      },
+      "mouthSmileRight": {
+       "dot": -0.528,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 10.565
+      },
+      "cheekSquintRight": {
+       "dot": -0.597,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 0.857
+      },
+      "viseme_SS": {
+       "dot": 0.099,
+       "facingChanges": true,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 9.511
+      },
+      "viseme_I": {
+       "dot": -0.609,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 0.231
+      }
+     },
+     "eachShapeAloneOnRestAtTheTicksWeight": {
+      "jawOpen": 0.568,
+      "mouthSmileRight": 0.284,
+      "cheekSquintRight": 0.449,
+      "viseme_SS": -0.486,
+      "viseme_I": 0.533
+     },
+     "twoTakenOutTogetherThatGiveRestsFacingBack": {
+      "jawOpen + viseme_SS": 0.109,
+      "mouthSmileRight + viseme_SS": 0.409,
+      "cheekSquintRight + viseme_SS": 0.237,
+      "viseme_SS + viseme_I": 0.138
+     }
+    },
+    {
+     "row": 10298,
+     "rowInThisFile": 10330,
+     "points": [
+      2221,
+      2269,
+      2342
+     ],
+     "pxOfMiddle": [
+      706.1,
+      358.6
+     ],
+     "dotWithTheWayToTheEye": -0.501,
+     "facesTheEye": false,
+     "turnedFromRestDeg": 117.4,
+     "takenOutAlone": {
+      "jawOpen": {
+       "dot": -0.486,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 3.666
+      },
+      "mouthSmileLeft": {
+       "dot": -0.652,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 11.174
+      },
+      "cheekSquintLeft": {
+       "dot": -0.561,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 1.067
+      },
+      "viseme_SS": {
+       "dot": 0.661,
+       "facingChanges": true,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 9.744
+      },
+      "viseme_I": {
+       "dot": -0.502,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 0.236
+      }
+     },
+     "eachShapeAloneOnRestAtTheTicksWeight": {
+      "jawOpen": 0.423,
+      "mouthSmileLeft": 0.624,
+      "cheekSquintLeft": 0.465,
+      "viseme_SS": -0.681,
+      "viseme_I": 0.404
+     },
+     "twoTakenOutTogetherThatGiveRestsFacingBack": {
+      "jawOpen + viseme_SS": 0.716,
+      "mouthSmileLeft + viseme_SS": 0.4,
+      "cheekSquintLeft + viseme_SS": 0.577,
+      "viseme_SS + viseme_I": 0.683
+     }
+    },
+    {
+     "row": 10324,
+     "rowInThisFile": 10356,
+     "points": [
+      8514,
+      8512,
+      8511
+     ],
+     "pxOfMiddle": [
+      708.2,
+      359.8
+     ],
+     "dotWithTheWayToTheEye": 0.65,
+     "facesTheEye": true,
+     "turnedFromRestDeg": 59.5,
+     "takenOutAlone": {
+      "jawOpen": {
+       "dot": 0.614,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 3.771
+      },
+      "mouthSmileLeft": {
+       "dot": 0.711,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 11.31
+      },
+      "cheekSquintLeft": {
+       "dot": 0.662,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 0.97
+      },
+      "viseme_SS": {
+       "dot": 0.044,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 9.343
+      },
+      "viseme_I": {
+       "dot": 0.658,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 0.228
+      }
+     },
+     "eachShapeAloneOnRestAtTheTicksWeight": {
+      "jawOpen": 0.032,
+      "mouthSmileLeft": -0.101,
+      "cheekSquintLeft": 0.4,
+      "viseme_SS": 0.702,
+      "viseme_I": -0.07
+     },
+     "twoTakenOutTogetherThatGiveRestsFacingBack": {
+      "cheekSquintLeft + viseme_SS": -0.138
+     }
+    },
+    {
+     "row": 10727,
+     "rowInThisFile": 10786,
+     "points": [
+      1978,
+      1977,
+      1834
+     ],
+     "pxOfMiddle": [
+      707.0,
+      367.5
+     ],
+     "dotWithTheWayToTheEye": 0.657,
+     "facesTheEye": true,
+     "turnedFromRestDeg": 36.5,
+     "takenOutAlone": {
+      "jawOpen": {
+       "dot": 0.668,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 3.978
+      },
+      "mouthSmileLeft": {
+       "dot": 0.771,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 10.689
+      },
+      "cheekSquintLeft": {
+       "dot": 0.694,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 0.788
+      },
+      "viseme_SS": {
+       "dot": 0.893,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 10.066
+      },
+      "viseme_I": {
+       "dot": 0.665,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 0.247
+      }
+     },
+     "eachShapeAloneOnRestAtTheTicksWeight": {
+      "jawOpen": 0.959,
+      "mouthSmileLeft": 0.903,
+      "cheekSquintLeft": 0.951,
+      "viseme_SS": 0.811,
+      "viseme_I": 0.952
+     }
+    },
+    {
+     "row": 10728,
+     "rowInThisFile": 10787,
+     "points": [
+      1978,
+      1834,
+      1900
+     ],
+     "pxOfMiddle": [
+      708.6,
+      365.2
+     ],
+     "dotWithTheWayToTheEye": -0.559,
+     "facesTheEye": false,
+     "turnedFromRestDeg": 80.6,
+     "takenOutAlone": {
+      "jawOpen": {
+       "dot": -0.565,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 3.978
+      },
+      "mouthSmileLeft": {
+       "dot": -0.497,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 10.689
+      },
+      "cheekSquintLeft": {
+       "dot": -0.542,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 0.863
+      },
+      "viseme_SS": {
+       "dot": 0.224,
+       "facingChanges": true,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 10.066
+      },
+      "viseme_I": {
+       "dot": -0.552,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 0.247
+      }
+     },
+     "eachShapeAloneOnRestAtTheTicksWeight": {
+      "jawOpen": 0.689,
+      "mouthSmileLeft": 0.404,
+      "cheekSquintLeft": 0.626,
+      "viseme_SS": -0.469,
+      "viseme_I": 0.696
+     },
+     "twoTakenOutTogetherThatGiveRestsFacingBack": {
+      "jawOpen + viseme_SS": 0.242,
+      "mouthSmileLeft + viseme_SS": 0.546,
+      "cheekSquintLeft + viseme_SS": 0.336,
+      "viseme_SS + viseme_I": 0.262
+     }
+    },
+    {
+     "row": 10729,
+     "rowInThisFile": 10788,
+     "points": [
+      1978,
+      2157,
+      2105
+     ],
+     "pxOfMiddle": [
+      710.8,
+      365.3
+     ],
+     "dotWithTheWayToTheEye": -0.487,
+     "facesTheEye": false,
+     "turnedFromRestDeg": 57.2,
+     "takenOutAlone": {
+      "jawOpen": {
+       "dot": -0.453,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 4.02
+      },
+      "mouthSmileLeft": {
+       "dot": -0.539,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 10.956
+      },
+      "cheekSquintLeft": {
+       "dot": -0.463,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 0.788
+      },
+      "viseme_SS": {
+       "dot": 0.269,
+       "facingChanges": true,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 10.066
+      },
+      "viseme_I": {
+       "dot": -0.481,
+       "facingChanges": false,
+       "mostMoveOfItsPointsAtTheTicksWeightMm": 0.247
+      }
+     },
+     "eachShapeAloneOnRestAtTheTicksWeight": {
+      "jawOpen": 0.593,
+      "mouthSmileLeft": 0.519,
+      "cheekSquintLeft": 0.087,
+      "viseme_SS": -0.486,
+      "viseme_I": 0.346
+     },
+     "twoTakenOutTogetherThatGiveRestsFacingBack": {
+      "jawOpen + viseme_SS": 0.264,
+      "mouthSmileLeft + viseme_SS": 0.088,
+      "cheekSquintLeft + viseme_SS": 0.503,
+      "viseme_SS + viseme_I": 0.32
+     }
+    }
+   ],
+   "places": [
+    {
+     "px": [
+      451.4,
+      366.2
+     ],
+     "pair": [
+      10222,
+      10161
+     ],
+     "ofTick": "100",
+     "crossed": [
+      {
+       "rowInThisFile": 19409,
+       "rowNamed": null,
+       "mmBehindTheFirst": 0.0,
+       "facesTheEye": true,
+       "skin": false
+      },
+      {
+       "rowInThisFile": 10253,
+       "rowNamed": 10222,
+       "mmBehindTheFirst": 3.05,
+       "facesTheEye": false,
+       "skin": true
+      },
+      {
+       "rowInThisFile": 21934,
+       "rowNamed": null,
+       "mmBehindTheFirst": 5.09,
+       "facesTheEye": false,
+       "skin": false
+      },
+      {
+       "rowInThisFile": 10190,
+       "rowNamed": 10160,
+       "mmBehindTheFirst": 6.84,
+       "facesTheEye": true,
+       "skin": true
+      },
+      {
+       "rowInThisFile": 22036,
+       "rowNamed": null,
+       "mmBehindTheFirst": 20.23,
+       "facesTheEye": true,
+       "skin": false
+      },
+      {
+       "rowInThisFile": 15431,
+       "rowNamed": null,
+       "mmBehindTheFirst": 167.77,
+       "facesTheEye": false,
+       "skin": true
+      }
+     ]
+    },
+    {
+     "px": [
+      705.9,
+      357.9
+     ],
+     "pair": [
+      10324,
+      10298
+     ],
+     "ofTick": "100",
+     "crossed": [
+      {
+       "rowInThisFile": 20030,
+       "rowNamed": null,
+       "mmBehindTheFirst": 0.0,
+       "facesTheEye": false,
+       "skin": false
+      },
+      {
+       "rowInThisFile": 19893,
+       "rowNamed": null,
+       "mmBehindTheFirst": 0.01,
+       "facesTheEye": true,
+       "skin": false
+      },
+      {
+       "rowInThisFile": 10698,
+       "rowNamed": null,
+       "mmBehindTheFirst": 1.29,
+       "facesTheEye": true,
+       "skin": true
+      },
+      {
+       "rowInThisFile": 10358,
+       "rowNamed": null,
+       "mmBehindTheFirst": 1.77,
+       "facesTheEye": true,
+       "skin": true
+      },
+      {
+       "rowInThisFile": 10330,
+       "rowNamed": 10298,
+       "mmBehindTheFirst": 2.21,
+       "facesTheEye": false,
+       "skin": true
+      },
+      {
+       "rowInThisFile": 23335,
+       "rowNamed": null,
+       "mmBehindTheFirst": 9.25,
+       "facesTheEye": false,
+       "skin": false
+      },
+      {
+       "rowInThisFile": 24904,
+       "rowNamed": null,
+       "mmBehindTheFirst": 19.48,
+       "facesTheEye": true,
+       "skin": false
+      },
+      {
+       "rowInThisFile": 15773,
+       "rowNamed": null,
+       "mmBehindTheFirst": 174.65,
+       "facesTheEye": false,
+       "skin": true
+      }
+     ]
+    }
+   ],
+   "aroundTheMouth": {
+    "skinTrianglesInTheBox": 1088,
+    "frameLeftOfPx640": {
+     "skinTrianglesBackToTheEye": 134,
+     "theirPxArea": 20812.6,
+     "ofThemFirstOnTheEyesLineThroughTheirMiddle": 0,
+     "thosePxArea": 0.0,
+     "mmToTheNextFacingSkinBehindThose": null
+    },
+    "frameRightOfPx640": {
+     "skinTrianglesBackToTheEye": 62,
+     "theirPxArea": 8440.9,
+     "ofThemFirstOnTheEyesLineThroughTheirMiddle": 0,
+     "thosePxArea": 0.0,
+     "mmToTheNextFacingSkinBehindThose": null
+    }
+   }
+  }
+ }
+}

@@ -5233,3 +5233,100 @@ copy's scratch. It draws and reads nothing into the folder: the suite's rows sta
 passed, 117 red by value, 143 with no reading of this file; red by value now and not by value there 0). My job file's
 one line printed row names where a count was meant; job 1211 is the same file with the count (a new file).
 Next: chain 3 on the film (the mouth on the page: pf, page, comp, rows, eyes, chinband, px; then the boxes).
+
+## B6056: the lip's rim at the mouth's ends, far frame, ticks 71, 100
+
+Asked by the lead (10:50 PM MT, Dec 10) for the second mouth: a
+read by files, no build, no browser. Tool (committed before any
+number was mailed): skin_on_the_seats_line_at_named_triangles.py.
+Reports: b6056/. GIVEN and taken as STATED by the second mouth
+(mail of 10:54 PM): the far frame's eye, aim, 13.3 degrees, 1280 by
+720, the head node's matrixWorld, the weights at ticks 71 and 100
+of E3.04, the rows (b6056/given_by_the_second_mouth_...json).
+All below MEASURED by the tool's prints unless marked.
+- WHICH FILE. 1b847a62 is a fitted film (fs1e) of the second
+  mouth. Its head draw (12,499 points, 22,333 triangles, 67
+  shapes) holds the same rest points, index and 67 shapes as
+  c2ba657f, the fs1 fit of my standing film ecafd11e (0 differ;
+  ad hoc by me). Against ecafd11e's own points under 8527: 200
+  differ, 1.00 mm at the most (the fit's). The film I name today
+  is ecafd11e; 1b847a62 is made from it.
+- THE READ ON 1b847a62. By winding, to the far frame's eye:
+  tick 71: rows 9867, 10222 (frame's left), 10298, 10728, 10729
+  (right) stand back to the eye; dots -0.689, -0.692, -0.927,
+  -0.592, -0.51; turned from rest by 84.0, 77.8, 122.4, 82.9,
+  61.8 degrees. Tick 100: the same five; -0.601, -0.616, -0.501,
+  -0.559, -0.456. At rest: 10324 (-0.025) and 10729 (-0.57).
+  On the eye's line at his px:
+  tick 71, px 450.9, 367.1: 9867 back, first on the line; rows of
+  the mouth's piece behind (22271 facing at 1.55 mm); 10167
+  facing 5.65 mm behind (his 5.66).
+  tick 71, px 454.9, 370.1: piece row 22272 first; 10222 back
+  0.27 mm behind it; 10160 facing at 3.92 (3.65 between, my sum;
+  his 3.67).
+  tick 71, px 704.6, 366.7: piece rows first; 10727 facing at
+  0.78, 10728 back at 1.47 (0.69 between, my sum; his 0.70).
+  tick 100, px 451.4, 366.2: 10222 back, first; piece row 22270
+  facing at 2.14; 10160 facing at 3.79 (he names 10161, 4.04; it
+  is not on my line at that px).
+  tick 100, px 705.9, 357.9: 10644 and 10326 facing, 10298 back
+  0.91 mm behind the first (he names 10324 before it, 0.55).
+- HOW MUCH, in a px box 420,330 to 740,420: skin triangles back
+  to the eye AND first on the eye's line through their middle:
+  rest 0 (left), 1 (right; 1.0 px of area; 0.26 mm);
+  tick 71: 3 (left; 25.6 px of area; the next facing skin 0.06
+  to 5.14 mm behind), 0 (right);
+  tick 100: 3 (left; 32.2; 0.4 to 2.03 mm), 1 (right; 1.2; 0.48).
+  The head's material in the file is not double sided, so by the
+  second mouth's read of three's loader (STATED by him) such a
+  triangle is not drawn and what lies behind shows. UNKNOWN by a
+  draw: none was made.
+- WHERE. The five rows hold points 0 to 2 edges from the skin's
+  open edge, the rim the mouth's piece is sewn to (598 points on
+  that edge; ad hoc by me).
+- WHICH SHAPES (rows 9867, 10222, 10298, 10728). Tick 71: no one
+  shape taken out alone changes a facing; viseme_E and viseme_I
+  taken out together give rest's facing back on all four (dots
+  0.145, 0.142, 0.701, 0.27). Tick 100: viseme_SS taken out alone
+  does (0.113, 0.099, 0.661, 0.224). Laid alone on rest at the
+  tick's weight: viseme_I (0.3608) turns all four back (-0.193,
+  -0.231, -0.947, -0.132); viseme_SS (0.8353) all four (-0.495,
+  -0.486, -0.681, -0.469); the smile alone (0.4667) none (0.308,
+  0.284, 0.624, 0.404); jawOpen alone none; cheekSquint alone
+  none. The speech shapes turn them; the laugh's alone do not.
+- WHOSE. The file's, so mine to answer for. The same four dots,
+  figure for figure, on raw ecafd11e and on c79d6710, the film
+  before my first landed step (u2); the same five rows back on
+  trial films c10, m0, m15 and e5d84f06 (ad hoc, no report kept).
+  So no step since the handover makes it: not u2, v2, w7, not
+  the mover 3e1e7bad7. The fit moves 2 of the named points (2105
+  by 0.966 mm, 1977 by 0.926 mm; ad hoc); the rest read on the
+  right (10729 back, 0.26 mm) is on the fitted file alone.
+  Brandon's file holds 0 shapes; the 67 are the build's.
+  UNKNOWN: which line of the build shaped the rim so, and why.
+- MEANT? STATED: no word, row or bar of mine or of the handover
+  asks for it or names it. I do not call it meant.
+- A MEND, ON PAPER ONLY (nothing built, no bar written): it would
+  touch the rows of viseme_E, viseme_I and viseme_SS (UNKNOWN
+  for the other speech shapes: not read) at the rim's points at
+  both ends (1559, 1610, 1705, 1760; 1834, 1900, 1978, 2105,
+  2157, 2221, 2269, 2342 and their neighbours). No rest point.
+  COST: film bytes change (B5784), so a new film: both fits
+  again, the 28 record names (75 rows) drawn again, the gate,
+  the by-value chains, a sheet by lot with two readers; the far
+  rows and the speech rows (the widest speech, the lower lip, the
+  corner) read again. t40a showed one lever at this corner
+  bearing on two rows at once. The rough: UNKNOWN, not read.
+
+## The by-value read of the scratch film: after chain 3a (11:03 PM)
+
+MEASURED (job 1211, chain 3a, 812 s; suite_rows.py beside the
+standing folder; counts by my own lines on the rows' JSON): 362
+rows; 105 passed; 131 not passed by value; 126 for no reading of
+this file (143 after chain 2). Red now and not red on the standing
+folder 83; red there and not now 0; red by value now and not by
+value there 0; by value there and not by value now 38.
+MY SLIP: job 1211's file is job 1210's with another first line; it
+prints the two lists of names, not their counts, and commit
+c8412dc79's message says it prints a count. It does not. Job
+1212's file (a new file) prints the counts; 1211's stays as run.
