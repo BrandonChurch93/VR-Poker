@@ -6710,3 +6710,10 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Heartbeat. By the clock read at 10:19:17 AM MT Dec 11 (MEASURED in its own step): agent/whole-game-upper 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 at origin, my tree at it with
   status 0, disk 1,906 MB, 0 vitest runs, the chain alive and idle. Mail (1830) on B6322 (3) sent 10:04:53 AM MT. The tip is held; nothing laid. Scratch a6f6f697 and
   scratch trial 5a50d7fc stay scratch, offered to no one.
+
+### 11:05:35 AM MT Dec 11 (clock read in its own step): B6340 answered, mail (1833) sent 11:05 AM
+- B6340 (the lead, 10:44 AM): no to a trial that moves the map's laying; one read that parts the rest of the plate's turn from outside; then the paper. Words and forecast pushed first (effa2e3e), film results (75413ce8), rough + paper (6e4a41c3). All in `kit/notes/whole_game_join_tools/film_turns_b6301.a6f6f697.print.txt`.
+- MEASURED on scratch 5a50d7fc (film twice): 2D canvas work on the plate's turn 0 calls; card asked to set 69.9 and 48.9 ms; the round face (drawRound) 45.6 and 29.3 ms; baked backing's copy 6.9 and 8.3 ms. Rough once: a 5,029.4 ms turn after the press, 4,934.6 ms in getProgramParameter, not forecast; no row run.
+- My misses: F3 (backing forecast as largest), F2 in read two, F4 in read one, F6 (rough under 30 ms).
+- Third reader, STATED by him: turns 13 to 16 on tip 0743e0b4: headset 8 of 8 each turn; B4478, B4561 green; rough reload green (4.87, 4.78, 4.78, 4.86 s); film reload red by name (62.92, 63.12, 64.47, 61.63 s). Rough reload 22 readings = 18 green, 4 red (turns 1, 6, 9, 10). No red off the list. None called MET.
+- The tip back 11:03:07 AM MT: head 0743e0b4, status 0, lobbyStill false; disk 1,889 MB. I hold the tip and lay nothing.
