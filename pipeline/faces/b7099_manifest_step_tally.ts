@@ -90,6 +90,9 @@ const trialLaughCapAt = (
   if (laughSoundActive || actionLaugh) {
     let winSince = actionLaugh ? wm.actionSince : tick;
     let winUntil = actionLaugh ? wm.actionUntil : tick;
+    if (actionLaugh && wm.before?.action === "laugh" && typeof wm.before.since === "number" && wm.before.since < winSince) {
+      winSince = wm.before.since;
+    }
     if (laughSoundActive) {
       for (let i = w.sound.events.length - 1; i >= 0; i--) {
         const e = w.sound.events[i]!;
