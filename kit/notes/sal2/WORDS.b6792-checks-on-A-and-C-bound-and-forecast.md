@@ -39,3 +39,14 @@ K7. Cost: about 6,100 s a trial (the third trial's files summed to 6,099 s; the 
     12,200 s both, one after the other: A ends about 12:12 AM, C about 1:55 AM. Root before 1696; low about 1,668 (the third trial's run fell 28 MB
     from its start); nothing under 1,640.
 K8. tests/scene.sal.serve.test.ts was ended from outside once on the third trial (exit 143 after 3 s; who sent it UNKNOWN). Whether it is again: UNKNOWN.
+
+## ADDED 10:33 PM MT (B6795 (2), which crossed the start)
+
+- MISS: the run started at 10:27:25 PM on the bound above (no start under 1,640 MB). B6795 (sent 10:28 PM) rules 1,650. The runner is not edited
+  while it runs. From 10:32:10 PM a watcher (/dev/shm/b6792/watch1650.sh) reads root every second and at the first read under 1,650 lays the
+  runner's own stop mark, so no further file starts. Stricter than ruled: any read under 1,650, not only one before a start. Between 10:27:25 and
+  10:32:10 PM root's low was 1,681 (MEASURED: the runner's low file), so no file started under 1,650.
+- Root as the run began: 1,696 MB. Root at 10:32 PM: 1,681.
+- Files that open a page: the 19 browser files of BROWSER_TESTS, each alone, one page at a time, after the 86 unit files of each trial; on the third
+  trial their seconds summed to 2819 s. The 86 unit files open no page. By name they are the files ending .browser.test.ts in the list plus those
+  named in browser.txt (prints/b6681).

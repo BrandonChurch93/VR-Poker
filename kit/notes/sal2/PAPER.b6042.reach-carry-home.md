@@ -5574,6 +5574,62 @@ through +72. How either reads is the lead's to say.
   rough and no more than that. Row (i) green on nights 3 and 7 alone. Found, not mended: the +16 steps (the lift's most), D (the look's own at +88),
   the paler head. The lead calls nothing MET.
 
+### 65.7 B6792 (2), B6795 (1), (3), (4): one counting rule, the head's own turn apart, the part's end by the print (by file, no run, no page; written 10:33 PM MT)
+
+Two lines the lead asked for (B6795 (4)):
+- What the reader's own "(step ...)" column measures is UNKNOWN, and it is not my count: every count of mine is by the difference of the fall column.
+- Where the carry is paid past +88 is NOT READ: the reader ends at +88, with 2.09 deg (night 14) and 1.75 deg (night 16) still owed on C.
+
+One rule for the three trials (MEASURED: python3 /dev/shm/b6765/count8.py, prints/b6792/count.b6795.txt): a whole step is counted when the difference of
+the two printed falls is over 2.00, an exact decimal sum with no tolerance. The float is in no file: the prints hold two decimals.
+
+| build | counted before (my two rules) | one rule: printed difference over 2.00 | of them inside the reach (+4 to +84) | of them the head's own turn (+88) | steps printing a difference of 1.99, 2.00 or 2.01 (undecided on the float) |
+|---|---|---|---|---|---|
+| third ff957454 | 31 | 31 | 26 | 5 | 0 (of them printing 2.01: 0, 2.00: 0, 1.99: 0) |
+| A 55460d3f | 12 | 12 | 7 | 5 | 57 (of them printing 2.01: 0, 2.00: 57, 1.99: 0) |
+| C 33cc73f1 | 10 | 10 | 5 | 5 | 61 (of them printing 2.01: 0, 2.00: 61, 1.99: 0) |
+
+So by the print the counts stand at 31, 12 and 10 under one rule. On the float with no rounding they are UNKNOWN: 57 steps of A and 61 of C print a
+difference of exactly 2.00 (the held steps), and the print cannot say on which side of 2.0 each lies; A's count on the float lies between 12 and 69,
+C's between 10 and 71. The third trial has no step printing 1.99, 2.00 or 2.01, so its 31 does not move. A read with all digits: NOT DONE (a unit
+read, one process; it cannot run beside the checks).
+
+The head's own turn after the reach in a column of its own (B6792 (2); MEASURED: python3 /dev/shm/b6765/table7.py, prints/b6792/table.b6792.txt):
+
+| night | the reach (+4 to +84), steps over 2.0: third / A / C | A: which | C: which | the head's own turn after the reach (+88), over 2.0: third / A / C | that step: third / A / C | all: third / A / C |
+|---|---|---|---|---|---|---|
+| 14 | 4 / 1 / 0 | -6.41 at +84 | none | 0 / 0 / 0 | +0.32 / +0.32 / -2.00 | 4 / 1 / 0 |
+| 27 | 0 / 0 / 0 | none | none | 0 / 0 / 0 | +0.00 / +0.00 / +0.00 | 0 / 0 / 0 |
+| 11 | 0 / 0 / 0 | none | none | 0 / 0 / 0 | +0.00 / +0.00 / +0.00 | 0 / 0 / 0 |
+| 16 | 6 / 1 / 0 | -4.91 at +84 | none | 0 / 0 / 0 | -0.84 / -0.84 / -2.00 | 6 / 1 / 0 |
+| 26 | 0 / 0 / 0 | none | none | 0 / 0 / 0 | +0.00 / +0.00 / +0.00 | 0 / 0 / 0 |
+| 21 | 3 / 1 / 1 | +5.78 at +16 | +5.78 at +16 | 1 / 1 / 1 | -3.58 / -3.58 / -3.58 | 4 / 2 / 2 |
+| 28 | 3 / 1 / 1 | +6.95 at +16 | +6.95 at +16 | 0 / 0 / 0 | +0.00 / +0.00 / +0.00 | 3 / 1 / 1 |
+| 13 | 0 / 0 / 0 | none | none | 0 / 0 / 0 | +0.00 / +0.00 / +0.00 | 0 / 0 / 0 |
+| 29 | 3 / 1 / 1 | +6.83 at +16 | +6.83 at +16 | 1 / 1 / 1 | -3.64 / -3.64 / -3.64 | 4 / 2 / 2 |
+| 12 | 4 / 1 / 1 | +5.99 at +16 | +5.99 at +16 | 1 / 1 / 1 | -3.58 / -3.58 / -3.58 | 5 / 2 / 2 |
+| 7 | 0 / 0 / 0 | none | none | 1 / 1 / 1 | -3.58 / -3.58 / -3.58 | 1 / 1 / 1 |
+| 3 | 3 / 1 / 1 | +6.86 at +16 | +6.86 at +16 | 1 / 1 / 1 | -3.58 / -3.58 / -3.58 | 4 / 2 / 2 |
+| all | 26 / 7 / 5 | | | 5 / 5 / 5 | | 31 / 12 / 10 |
+
+The reach's count without the head's own turn: third 26, A 7, C 5. A's seven: the five at +16 (the lift's most runs out) and the two at +84 (the
+part's end on nights 14 and 16). C's five: the five at +16.
+
+The part's end by the unit print (B6795 (3); fall / the reader's own step column / the face's pitch); +92 is NOT READ, the reader ends at +88:
+
+- night 14, third ff957454: +76: 6.42 / -0.00 / -3.58 | +80: 6.42 / -0.00 / -3.58 | +84: 6.42 / -0.00 / -3.58 | +88: 6.74 / 0.27 / -3.26
+- night 14, A 55460d3f: +76: 14.83 / -1.82 / 4.83 | +80: 12.83 / -1.79 / 2.83 | +84: 6.42 / -5.68 / -3.58 | +88: 6.74 / 0.27 / -3.26
+- night 14, C 33cc73f1: +76: 14.83 / -1.82 / 4.83 | +80: 12.83 / -1.79 / 2.83 | +84: 10.83 / -1.77 / 0.83 | +88: 8.83 / -1.76 / -1.17
+- night 16, third ff957454: +76: 8.27 / 1.94 / -1.73 | +80: 8.89 / 0.62 / -1.11 | +84: 6.77 / -2.12 / -3.23 | +88: 5.93 / -0.84 / -4.07
+- night 16, A 55460d3f: +76: 13.68 / -2.00 / 3.68 | +80: 11.68 / -2.00 / 1.68 | +84: 6.77 / -4.91 / -3.23 | +88: 5.93 / -0.84 / -4.07
+- night 16, C 33cc73f1: +76: 13.68 / -2.00 / 3.68 | +80: 11.68 / -2.00 / 1.68 | +84: 9.68 / -2.00 / -0.32 | +88: 7.68 / -2.00 / -2.32
+
+Root's 15 MB (B6795; one df, one du, names and MB only, 10:32 PM, nothing deleted): root 25,189 MB, 23,237 used, 1,681 free (a run of mine going).
+/tmp/k 2,960; /tmp/x.plumb.idx 3; /tmp/playwright_chromiumdev_profile-9N5MFt 7, -LM8d50 3, -b8Ziyy 7 (dated 4:27 PM, 4:56 PM, 1:16 PM MT; the three
+playwright-artifacts folders 0); vr 6,996 of which .git 5,163, node_modules 358, references 309, public 230, kit 42, tests 15, src 11. /dev/shm is
+not root (tmpfs, 265 used). Which of these grew by the 15 MB: UNKNOWN; tonight's pushes laid about 5 MB of new objects in .git (RECKONED: two strips
+of 2.2 and 2.0 MB and the prints).
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
