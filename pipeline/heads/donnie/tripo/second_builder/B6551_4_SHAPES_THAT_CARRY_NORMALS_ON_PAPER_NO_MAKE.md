@@ -3709,3 +3709,17 @@ takes signed-byte rows UNKNOWN; speech's 41 are over either
 way (165,638 B; 31,655 B). The file holds 15 visemes; 14 are
 among speech's 41 by this record. A sum on paper; nothing
 made; it calls nothing MET.
+
+## The check of this paper's lines 3521 to 3711: FORECAST (6:16 PM MT)
+
+The tool of 700532846, not changed, run ONCE, on lines 3521 to
+3711 against: the b6635, b6632 and b6609 json records with every
+file named "_check_of_" left out; my record b6437/b6551_shape_
+normal_rows_in_the_lips_box_and_its_ends_the_speechs_41_
+film.json; and his record shape_normals_at_the_laugh_and_the_
+blink.json. Forecast:
+- VK24: 55 to 80 in 100 of the numbers read are found in a
+  record.
+- VK25: of those found in none, listed by the tool by line and
+  read by eye, none stands as a count where a record holds
+  another number.
