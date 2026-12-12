@@ -3486,3 +3486,45 @@ no draw; TIER film; both NOT FITTED. Forecast:
   degrees: 0 to 40.
 - WS4: outside the box none differs by over a hundredth of a
   degree.
+
+## The widest speech face on the scratch: the read (6:08 PM MT). WS2, WS3, WS4 held
+
+His reader not changed, my reader of 942c80bc8 not changed;
+forecast at 11a78ad00 before the runs. Records: his reader's
+b6437/b6635_his_reader_shape_normals_at_the_widest_speech_
+face_on_{film_ecafd11e, scratch_film_13409779}.json; mine
+b6437/b6635_off_by_point_film_ecafd11e_against_scratch_
+13409779_at_the_widest_speech_face.json. Read against his
+record shape_normals_at_the_laugh_and_the_blink.json, by a
+line of my own, NOT a committed reader: the read again on
+ecafd11e equals his on all 16 cells (WS1, no forecast). TIER
+film; both NOT FITTED; the scratch a scratch file. Not a draw.
+| where | points moved | over 10 deg, ecafd11e | scratch | leave | enter | further off by over 1 / 5 / 10 / 20 deg | nearer by over 1 / 5 / 10 / 20 deg | largest, ecafd11e | scratch |
+|---|---|---|---|---|---|---|---|---|---|
+| the lips' box | 799 | 690 | 514 | 183 | 7 | 74 / 47 / 26 / 6 | 634 / 540 / 311 / 94 | 166.2 | 169.0 |
+| the minus-x end | 182 | 173 | 139 | 35 | 1 | 12 / 6 / 2 / 1 | 149 / 124 / 73 / 33 | 84.9 | 82.1 |
+| the plus-x end | 165 | 159 | 151 | 11 | 3 | 33 / 26 / 20 / 5 | 121 / 107 / 80 / 32 | 166.2 | 158.4 |
+| the box, in no end | 452 | 358 | 224 | 137 | 3 | 29 / 15 / 4 / 0 | 364 / 309 / 158 / 29 | 159.0 | 169.0 |
+| outside the box | 6,210 | 1,864 | 1,864 | 0 | 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 165.4 | 165.4 |
+- WS2 held: 514 of 799 on the scratch (690 on ecafd11e; 176
+  fewer).
+- WS3 held: 26 points of the box further off by over 10
+  degrees; 20 of them in the plus-x end.
+- WS4 held: outside the box all 6,210 within a hundredth.
+So with jawOpen's rows alone under a viseme that carries none,
+514 of 799 points of the box stay over 10 degrees off at the
+widest speech face, and the largest in the box rises 166.2 to
+169.0. This calls nothing MET; nothing said of how it looks;
+the other visemes are NOT READ: UNKNOWN.
+Forecasts in all: 289 cells, 71 not held, 2 not judged.
+
+## The check of this paper's lines 3355 on: FORECAST (6:08 PM MT)
+
+The tool of 700532846, not changed, on the lines from 3355 to
+this section's head against the b6635, b6632 and b6609 json
+records. Forecast:
+- VK19: 70 to 90 in 100 of the numbers read are found in a
+  record.
+- VK20: of those found in none, listed by the tool by line and
+  read by eye, none stands as a count where a record holds
+  another number.
