@@ -4214,3 +4214,29 @@ rows, leaves more than with the jaw at 0.749. Each viseme
 alone at 1 with its own rows left 0 (read at 6:21 PM). I name
 no cause beyond these counts. Nothing MET; nothing made.
 Forecasts in all: 318 cells, 72 not held, 4 not judged.
+
+## What weights Donnie's line files hold for the visemes and the jaw: FORECAST (6:34 PM MT)
+
+Why: the jaw's 0.749 beside each viseme was MY CHOICE for 13
+of the 14, and his widestSpeech names it for viseme_aa. Sought
+first by content: my record b5893/speech.j3.json (Dec 10, my
+tool widest_speech_frame_of_donnies_lines.py, the join's tree)
+holds: 170 line files of Donnie; the greatest jawOpen byte
+173 (0.6784 of the file; 0.4206 after the page's scale 0.62,
+DONNIE_SPEECH_JAW_SCALE of src/faces/face.ts), at D2.78 frame
+21, a frame with no viseme. No record of mine or his holds the
+visemes' weights frame by frame. src/faces/HANDOVER.md line
+169, STATED by the lead from the head's builder for Sal's 294
+files: jawOpen never passes 0.64 while eight visemes reach 1.
+A new reader of mine, committed with this forecast, not yet
+run: viseme_and_jaw_weights_in_donnies_line_files.py, on the
+join's tree 0743e0b4e (/tmp/w/j3, read only). It reads files'
+frames, not what the page draws. Forecast:
+- YL1: the greatest jawOpen byte is 173 (my record's).
+- YL2: 8 or more of the 14 speaking visemes reach byte 255 in
+  some frame.
+- YL3: at 10 or more of the 14, the greatest jawOpen byte in
+  frames where that viseme stands at byte 128 or over is 128
+  or under.
+- YL4: of the frames that carry any viseme, over 5 in 100
+  carry two or more visemes each at byte 51 or over.
