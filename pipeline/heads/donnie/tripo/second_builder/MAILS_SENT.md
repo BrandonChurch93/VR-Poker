@@ -806,3 +806,5 @@ Rough 0ede6f9a, over 0.75 (1,938,298 of 12,775,721): 6.223, 9.324, 6.71, 6.385. 
 So scaled reads least where a row stands over 0.75, most under it; this sits with NZ. None picked.
 Why: NOT READ. Nothing MET. Item 209.
 Next: forecast, one start: two rows, upper knot at weight 1. Mail 7:55 AM.
+
+SENT 7:29 AM MT Dec 12 (the words above, 146 by wc -w).
