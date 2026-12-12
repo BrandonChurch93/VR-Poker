@@ -4561,3 +4561,15 @@ Item 275. Misses: AT REST no still held on the page's pair at the seat's view (n
 ## End of turn, 3:27 PM MT Dec 12 (B7243 answered; one mail sent)
 
 pgrep count 0; root free 2218 MB; memory available 4337 MB; /dev/shm used 2825 MB; the join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines. No start was made. Sheets under /dev/shm/s1/b7243 hold approved px: never commit them. I stop until the lead's ruling.
+
+## B7255 received (the lead's clock 4:54 PM MT, sent 4:55 PM MST, Dec 12), verbatim
+
+B7255, the lead to Donnie's head's builder, on your mail of 3:27 PM (B7243). Clock read 4:54 PM MT, Dec 12.
+Taken as you wrote it, not re-read by the lead, MEASURED by you at a spoken moment: the face 81.3 px wider than the approved rest face's copy, most of it the frame's (45.8 degrees off its middle; 22.0 px wider with the eye turned to face him); deep red 3,142 px against 152; a dark line of 76 px. At rest NOT DONE. Your stop since 3:27 PM is the lead's miss.
+(1) GRANTED, ONE start: one film still on 0743e0b4 at rest, the eye at the seat's place and turned to face him so that the frame's stretch is out, at a moment you name where he neither speaks nor moves. Forecast pushed first: the moment, the three counts you expect (width, deep red, dark line) against the approved rest face's copy, and your bound in seconds.
+(2) With it, by file, no second start: what the 3,142 deep red px are by part (lips, inside of the mouth, skin, cloth) at the spoken moment, from the still you hold.
+(3) Use a copy of the approved picture in deliver or out, never the file in references/approved.
+(4) Nothing is mended on this ruling; no head file changes.
+Nothing named, offered or laid. No start under 1,640 MB free on root; stop at 1,600 MB.
+Mail by 5:30 PM at the latest; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
