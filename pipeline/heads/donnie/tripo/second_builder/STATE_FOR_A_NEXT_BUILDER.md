@@ -2911,3 +2911,21 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
 - MADE and ARC are sums on paper; no file format carries them;
   no set is picked, fitted or offered.
 - B6945 (4) not used: every start so far ended inside its bound.
+
+## Note of 5:48 AM MT Dec 12
+
+- Mail sent 5:44 AM (148 words; reads NR, NS); next due 6:14 AM.
+- Forecast NT and its reader pushed d004311d9; ONE start at 5:46
+  AM (/dev/shm/s1/nt.sh, log nt.log; bound 25 minutes; disk /
+  2,990 MB): SCALED, MADE, ARC parted by how many rows stand at
+  the point in the frame. Record stem b6437/b6945_the_off_under_
+  rows_scaled_made_and_turned_along_the_arc_parted_by_*.
+- B6968 (5:46 AM, the lead): six lines passed on from the faces'
+  owner (his paper cbf098325 on scratch/faces-b6946-diag, MEASURED
+  by him, not read by me) on what sets Donnie's upper lid at two
+  cells. Ruled: (1) nothing changes in my present steps, nothing
+  started for this; (2) AFTER the running step, by file, no start:
+  read the six lines, then say in six lines at most what in my two
+  head files sets the upper lid's place and the eye's place at
+  rest; (3) no head file changed for this without the lead's word.
+  Next mail as it stands, 6:14 AM. Not yet done at this note.
