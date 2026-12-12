@@ -1,0 +1,67 @@
+capped: root 2180 MB, /dev/shm 3454 MB, memory 6671 MB free, 12:03:55 PM
+piece_sum.py | the bound 30 s | root free at the start: 2179 MB (no run under 1,640 MB), /dev/shm 3453 MB
+   the rough file: public/assets/men/vince-head.rough.glb | 3539896 B | sha256 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f | the head 12646 triangles, of them upper teeth 818 in 16 pieces by shared points; the pieces' triangles, the largest first: 88,88,78,76,70,68,52,52,42,38,32,32,26,26,26,24
+   the film file: public/assets/men/vince-head.film.glb | 9989532 B | sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843 | the head 50600 triangles, of them upper teeth 2462 in 16 pieces by shared points; the pieces' triangles, the largest first: 226,220,220,216,212,204,184,182,136,130,108,108,86,82,76,72
+######## (a) WHICH OF THE ROUGH'S PIECES ANSWERS THE FILM'S PIECE 12, at rest
+   the film's piece 12: 86 triangles, 45 points | box least (9.194, -110.937, 36.505), greatest (26.061, -75.236, 49.973) | middle (17.628, -93.087, 43.239) | size (16.867, 35.701, 13.468) mm
+   the rough's piece 0: 88 triangles, 46 points | box least (25.442, -105.622, -9.143), greatest (43.925, -76.910, 12.309) | size (18.484, 28.712, 21.451) mm | its box's middle from the film's piece's 45.049 mm | from the film's piece's 45 points to its surface: mean 35.304, median 36.113, greatest 41.070 mm
+   the rough's piece 1: 88 triangles, 46 points | box least (-45.746, -105.923, -10.308), greatest (-28.348, -77.983, 11.661) | size (17.398, 27.940, 21.969) mm | its box's middle from the film's piece's 69.298 mm | from the film's piece's 45 points to its surface: mean 56.702, median 56.377, greatest 65.687 mm
+   the rough's piece 2: 78 triangles, 41 points | box least (33.659, -102.417, -41.990), greatest (49.158, -77.392, -21.106) | size (15.499, 25.025, 20.884) mm | its box's middle from the film's piece's 78.542 mm | from the film's piece's 45 points to its surface: mean 69.091, median 68.579, greatest 76.049 mm
+   the rough's piece 3: 76 triangles, 40 points | box least (-51.293, -103.491, -43.084), greatest (-36.228, -78.720, -22.919) | size (15.065, 24.771, 20.165) mm | its box's middle from the film's piece's 97.903 mm | from the film's piece's 45 points to its surface: mean 86.732, median 86.896, greatest 94.689 mm
+   the rough's piece 4: 70 triangles, 37 points | box least (-48.204, -105.268, -26.414), greatest (-31.708, -77.949, -6.742) | size (16.497, 27.320, 19.672) mm | its box's middle from the film's piece's 83.043 mm | from the film's piece's 45 points to its surface: mean 70.383, median 69.999, greatest 78.493 mm
+   the rough's piece 5: 68 triangles, 36 points | box least (28.981, -104.281, -24.837), greatest (45.850, -76.892, -5.956) | size (16.869, 27.389, 18.882) mm | its box's middle from the film's piece's 61.935 mm | from the film's piece's 45 points to its surface: mean 52.850, median 52.658, greatest 59.489 mm
+   the rough's piece 6: 52 triangles, 28 points | box least (19.765, -107.004, 19.938), greatest (38.466, -76.347, 32.405) | size (18.701, 30.657, 12.467) mm | its box's middle from the film's piece's 20.622 mm | from the film's piece's 45 points to its surface: mean 17.344, median 17.420, greatest 22.471 mm
+   the rough's piece 7: 52 triangles, 28 points | box least (-40.672, -106.756, 20.194), greatest (-21.976, -77.240, 32.517) | size (18.696, 29.516, 12.324) mm | its box's middle from the film's piece's 51.793 mm | from the film's piece's 45 points to its surface: mean 42.566, median 42.386, greatest 51.902 mm
+   the rough's piece 8: 42 triangles, 23 points | box least (-43.611, -106.722, 9.974), greatest (-27.886, -78.896, 22.095) | size (15.725, 27.826, 12.122) mm | its box's middle from the film's piece's 59.910 mm | from the film's piece's 45 points to its surface: mean 51.081, median 51.422, greatest 59.742 mm
+   the rough's piece 9: 38 triangles, 21 points | box least (24.636, -106.429, 10.064), greatest (41.697, -77.944, 22.007) | size (17.061, 28.485, 11.943) mm | its box's middle from the film's piece's 31.342 mm | from the film's piece's 45 points to its surface: mean 27.040, median 27.377, greatest 32.002 mm
+   the rough's piece 10: 32 triangles, 18 points | box least (15.997, -107.950, 29.306), greatest (31.858, -76.179, 41.670) | size (15.860, 31.771, 12.364) mm | its box's middle from the film's piece's 10.041 mm | from the film's piece's 45 points to its surface: mean 7.210, median 7.592, greatest 12.074 mm
+   the rough's piece 11: 32 triangles, 18 points | box least (-34.344, -107.693, 29.016), greatest (-18.768, -76.768, 41.776) | size (15.576, 30.925, 12.759) mm | its box's middle from the film's piece's 44.883 mm | from the film's piece's 45 points to its surface: mean 36.591, median 36.693, greatest 46.828 mm
+   the rough's piece 12: 26 triangles, 15 points | box least (8.956, -109.639, 36.585), greatest (23.394, -75.227, 48.237) | size (14.438, 34.412, 11.652) mm | its box's middle from the film's piece's 1.796 mm | from the film's piece's 45 points to its surface: mean 1.243, median 0.639, greatest 4.732 mm
+   the rough's piece 13: 26 triangles, 15 points | box least (-1.453, -110.813, 35.261), greatest (11.704, -75.814, 51.574) | size (13.157, 34.999, 16.314) mm | its box's middle from the film's piece's 12.506 mm | from the film's piece's 45 points to its surface: mean 7.757, median 7.972, greatest 14.551 mm
+   the rough's piece 14: 26 triangles, 15 points | box least (-14.385, -110.667, 35.267), greatest (-0.946, -75.748, 51.613) | size (13.439, 34.919, 16.346) mm | its box's middle from the film's piece's 25.295 mm | from the film's piece's 45 points to its surface: mean 18.180, median 16.740, greatest 27.872 mm
+   the rough's piece 15: 24 triangles, 14 points | box least (-25.888, -109.170, 36.755), greatest (-11.400, -75.774, 48.225) | size (14.488, 33.396, 11.471) mm | its box's middle from the film's piece's 36.285 mm | from the film's piece's 45 points to its surface: mean 28.539, median 27.770, greatest 39.194 mm
+   THE ANSWERER (the least mean distance): the rough's piece 12 | the nearest box middle: the rough's piece 12
+   0.6 s
+######## (b) MOVE OR SHAPE: the rough's piece 12 against the film's piece 12, at rest
+   the boxes: the rough's piece size (14.438, 34.412, 11.652) mm, the film's (16.867, 35.701, 13.468) mm | rough minus film: least (-0.239, 1.298, 0.080), greatest (-2.668, 0.009, -1.737), middle (-1.453, 0.653, -0.829), size (-2.429, -1.289, -1.816) mm
+   as the files hold them: from the film's piece's 45 points to the rough's piece: mean 1.243, median 0.639, greatest 4.732 mm | the mean of the lines (-0.499, 0.048, -0.805) mm
+   as the files hold them: from the rough's piece's 15 points to the film's piece: mean 0.849, median 0.500, greatest 2.271 mm | the mean of the lines (0.306, 0.294, 0.542) mm
+   as the files hold them: from the film's piece's 14 points in its lowest 8 mm to the rough's piece: mean 2.544, median 2.577, greatest 4.732 mm | the mean of the lines (-1.204, 0.506, -2.034) mm
+   THE BEST MOVE of the rough's piece onto the film's (a move only, no turn, 10 rounds): (0.716, 0.416, 0.793) mm, 1.147 mm long | the last round's own step would be 0.0104 mm
+   after the best move: from the film's piece's points to the rough's piece: mean 0.935, median 0.545, greatest 4.094 mm
+   after the best move: from the rough's piece's points to the film's piece: mean 0.537, median 0.490, greatest 1.184 mm
+   after the best move: from the film's piece's points in its lowest 8 mm to the rough's piece: mean 1.779, median 1.667, greatest 4.094 mm
+   BY THE RULE (a move if the mean from the film's piece's points falls under half): before 1.243 mm, after 0.935 mm, the share 0.75 : SHAPE (not a move alone)
+   beyond the rule, no forecast: of the rough's 68 shapes, those that step a point of its piece 12 (15 points): mouthRight 4 points, the largest 2.1142 mm; mouthRollLower 3 points, the largest 3.2982 mm; mouthRollUpper 8 points, the largest 7.9534 mm
+   0.7 s
+######## (c) THE COUNTS of OPEN of 13, own00 to own10, each tier's head with its own toothpick
+   the rough head and toothpick, at the file's ring (its piece 12, the other tier's piece 12):
+      as it is: 0,0,0,5,9,13,13,13,13,13,13 (sum 92)
+      (i) all its upper teeth from the other tier: 0,0,3,0,4,8,10,13,13,13,13 (sum 77)
+      (ii) THE ONE PIECE from the other tier: 0,0,3,0,4,8,10,13,13,13,13 (sum 77)
+      (iii) the one piece out, nothing in: 0,0,8,13,13,13,13,13,13,13,13 (sum 112)
+      (iv) nothing out, the other tier's one piece in beside: 0,0,0,0,4,8,10,13,13,13,13 (sum 74)
+   the rough head and toothpick, at 1.05 mm (its piece 12, the other tier's piece 12):
+      as it is: 0,0,0,3,10,13,13,13,13,13,13 (sum 91)
+      (i) all its upper teeth from the other tier: 0,0,0,0,3,8,13,13,13,13,13 (sum 76)
+      (ii) THE ONE PIECE from the other tier: 0,0,0,0,3,8,13,13,13,13,13 (sum 76)
+      (iii) the one piece out, nothing in: 0,0,8,13,13,13,13,13,13,13,13 (sum 112)
+      (iv) nothing out, the other tier's one piece in beside: 0,0,0,0,3,8,13,13,13,13,13 (sum 76)
+   the film head and toothpick, at the file's ring (its piece 12, the other tier's piece 12):
+      as it is: 0,0,0,0,0,3,6,9,13,13,13 (sum 57)
+      (i) all its upper teeth from the other tier: 0,0,0,1,5,9,13,13,13,13,13 (sum 80)
+      (ii) THE ONE PIECE from the other tier: 0,0,0,1,5,9,13,13,13,13,13 (sum 80)
+      (iii) the one piece out, nothing in: 0,0,3,10,13,13,13,13,13,13,13 (sum 104)
+      (iv) nothing out, the other tier's one piece in beside: 0,0,0,0,0,3,6,9,13,13,13 (sum 57)
+   the film head and toothpick, at 1.05 mm (its piece 12, the other tier's piece 12):
+      as it is: 0,0,0,0,0,0,5,12,13,13,13 (sum 56)
+      (i) all its upper teeth from the other tier: 0,0,0,0,5,11,13,13,13,13,13 (sum 81)
+      (ii) THE ONE PIECE from the other tier: 0,0,0,0,5,11,13,13,13,13,13 (sum 81)
+      (iii) the one piece out, nothing in: 0,0,0,13,13,13,13,13,13,13,13 (sum 104)
+      (iv) nothing out, the other tier's one piece in beside: 0,0,0,0,0,0,5,12,13,13,13 (sum 56)
+N1 (control): the film's piece 12: 86 triangles, box least (9.194, -110.937, 36.505) (86 and (9.194, -110.937, 36.505)) | own 44 of 44 cells | (i) 44 of 44 cells : HELD
+N2 (the answerer is also the rough piece with the nearest box middle): the answerer 12, the nearest middle 12 : HELD
+N3 (SHAPE: after the best move the mean does NOT fall under half of the mean before): before 1.243 mm, after 0.935 mm, the share 0.75 : HELD
+N4 (the rough head, (ii) the one piece alone: OPEN summed 73 to 81 at the file's ring and 72 to 80 at 1.05 mm): 77 and 76 : HELD
+N5 (the bound 30 s; 3 to 12 s expected): 2.9 s : HELD | root free at the end: 2179 MB
+capped: exit 0
