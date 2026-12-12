@@ -27,3 +27,17 @@ the track's point, not a finger. The sum says where the clip puts the hold, not 
 5. Each run under 60 s (Headset: UNKNOWN).
 
 A miss on any line is said first in the mail.
+
+## A second road, forecast before its run (written 5:09 PM, after the sum was read)
+
+The sum's track came from my own call of the bake. A second road for the same place: the giver the scene
+itself registered, asked on the night of seed 10 as drawn (the B6588 probe with 6 lines added, sha256
+dfbc81bb...), for its `holdAt` on its own let-go tick and its own touch tick, and
+for the move's `to`. Read-only, on 0743e0b4, under five minutes (B6353 (2)).
+
+6. The giver's `holdAt` on its let-go tick, 28,896, is the sum's step 24 place, (−234.3, 835.6, −321.7),
+   within 0.1 mm, for 19 of 19 stacks.
+7. Its `holdAt` on its touch tick, 28,878, lies between the track's steps 15 and 16, within 1 mm of
+   (−174.3, 918.1, −449.8).
+8. A guess: the move's `to` is the world's rest place of the stack within 0.1 mm for 19 of 19.
+9. The run under 110 s (Headset: UNKNOWN).
