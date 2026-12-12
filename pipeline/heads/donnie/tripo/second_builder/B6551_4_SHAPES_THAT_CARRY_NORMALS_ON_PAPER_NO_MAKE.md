@@ -5109,3 +5109,43 @@ half weight. The other 61 not opened. So: not in the two opened.
   named point over 10 degrees off.
 - TS6: with its own row at weight half, no shape leaves a named point
   further off than rows none does by over 10 degrees.
+
+### The TS read, run 7:30 PM MT Dec 11 (2 s, one process); written 7:31 PM MT
+
+A SUM IN MEMORY; no head file made; one shape at a time, no face of a
+file; it calls nothing MET. TIER film, NOT FITTED. Reader as
+committed at 876edf9a6, not changed, run once. Record:
+`b6437/b6672_turn_of_the_surface_at_the_named_points_of_the_lips_corners_shape_by_shape_and_the_half_weight_sum_film_ecafd11e.json`.
+Head read back ecafd11e after. The named points: 38 (the two records'
+20 and 20 together), in the box -39.5, -94.1, 13.3 to 39.4, -89.6,
+17.6 mm. His records: as the TS forecast says (two opened; neither
+holds a turn by shape).
+
+- TS1 FELL: 47 of the 67 shapes move a named point by 0.05 mm or
+  more (forecast 25 to 45). The 20 that move none: the 14 eye
+  shapes, the 5 brow shapes, viseme_sil.
+- TS2 FELL: by the greatest turn of the surface at a named point at
+  weight 1 the first three are viseme_SS 176.6, viseme_aa 174.2,
+  mouthClose 174.1 degrees; jawOpen is 45th of the 47 (66.9).
+- TS3 FELL in its second half: 39 shapes turn a named point over 90
+  degrees at weight 1; ALL 47 turn one over 45 degrees (forecast
+  under 10). The least of the 47 greatest turns: 58.6 (mouthShrug
+  Upper). At weight half: 37 shapes turn a named point over 90
+  degrees; the least greatest turn 43.8.
+- TS4 HELD: with its own row at weight 1 the greatest off over the
+  shapes is 5.0 degrees.
+- TS5 HELD: with its own row at weight half, all 47 shapes leave a
+  named point over 10 degrees off.
+- TS6 FELL: with its own row at weight half, 19 shapes leave a named
+  point further off than rows none does by over 10 degrees; the most
+  points so by one shape 14 of 38 (viseme_aa).
+
+What this bears on, said as a limit and not as a cause: at these 38
+points the MOVED SURFACE'S normal, which his arithmetic and mine take
+as the wanted one, turns over 45 degrees under every single shape
+that moves them, and over 90 under 39. Every off-by-point count of
+mine and of his reader that takes these points in leans on that. Why
+the surface's normal turns so far there (triangles that fold or are
+near area 0 at the corners?) is UNKNOWN: not read.
+
+Forecast tally after TS: 370 cells, 87 not held, 4 not judged.

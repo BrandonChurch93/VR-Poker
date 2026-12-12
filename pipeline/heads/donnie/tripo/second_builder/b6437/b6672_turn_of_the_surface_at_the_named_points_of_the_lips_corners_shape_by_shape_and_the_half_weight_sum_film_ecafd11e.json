@@ -1,0 +1,1384 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/turn_of_the_surface_at_named_points_shape_by_shape_and_the_half_weight_sum.py",
+ "firstLine": "A SUM IN MEMORY; no head file made; one shape at a time, no face of a file; it calls nothing MET",
+ "head": {
+  "file": "donnie-head.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+ },
+ "pointsFrom": [
+  "b6635_where_the_further_off_points_lie_film_ecafd11e_against_scratch_13409779_over_every_frame_of_donnies_line_files_join_0743e0b4e.json",
+  "b6672_where_the_further_off_points_lie_by_sum_rows_none_against_rows_all_over_every_frame_of_donnies_line_files_film_ecafd11e_join_0743e0b4e.json"
+ ],
+ "namedPoints": 38,
+ "namedPointsBoxMm": [
+  [
+   -39.5,
+   -94.1,
+   13.3
+  ],
+  [
+   39.4,
+   -89.6,
+   17.6
+  ]
+ ],
+ "shapesOfTheFile": 67,
+ "shapesThatMoveANamedPoint": 47,
+ "shapesThatTurnANamedPointOver45AtWeight1": 47,
+ "shapesThatTurnANamedPointOver90AtWeight1": 39,
+ "shapesWhoseRowLeavesANamedPointOver10OffAtWeightHalf": 47,
+ "shapesWhoseRowLeavesANamedPointFurtherOffAtWeightHalfByOver10": 19,
+ "byGreatestTurnAtWeight1": [
+  "viseme_SS",
+  "viseme_aa",
+  "mouthClose",
+  "jawForward",
+  "mouthPucker",
+  "mouthRollUpper",
+  "mouthShrugLower",
+  "viseme_kk",
+  "viseme_I",
+  "mouthRollLower",
+  "mouthLeft",
+  "viseme_E",
+  "mouthDimpleLeft",
+  "mouthRight",
+  "mouthFunnel",
+  "viseme_U",
+  "tongueOut",
+  "viseme_TH",
+  "cheekPuff",
+  "mouthStretchLeft",
+  "viseme_PP",
+  "mouthDimpleRight",
+  "mouthFrownLeft",
+  "mouthFrownRight",
+  "viseme_DD",
+  "viseme_nn",
+  "mouthSmileRight",
+  "jawRight",
+  "viseme_O",
+  "mouthSmileLeft",
+  "mouthStretchRight",
+  "cheekSquintLeft",
+  "jawLeft",
+  "viseme_CH",
+  "noseSneerRight",
+  "cheekSquintRight",
+  "viseme_FF",
+  "viseme_RR",
+  "mouthPressLeft",
+  "noseSneerLeft",
+  "mouthUpperUpLeft",
+  "mouthLowerDownRight",
+  "mouthPressRight",
+  "mouthUpperUpRight",
+  "jawOpen",
+  "mouthLowerDownLeft",
+  "mouthShrugUpper"
+ ],
+ "shapes": [
+  {
+   "shape": "eyeBlinkLeft",
+   "namedPointsItMoves": 0
+  },
+  {
+   "shape": "eyeLookDownLeft",
+   "namedPointsItMoves": 0
+  },
+  {
+   "shape": "eyeLookInLeft",
+   "namedPointsItMoves": 0
+  },
+  {
+   "shape": "eyeLookOutLeft",
+   "namedPointsItMoves": 0
+  },
+  {
+   "shape": "eyeLookUpLeft",
+   "namedPointsItMoves": 0
+  },
+  {
+   "shape": "eyeSquintLeft",
+   "namedPointsItMoves": 0
+  },
+  {
+   "shape": "eyeWideLeft",
+   "namedPointsItMoves": 0
+  },
+  {
+   "shape": "eyeBlinkRight",
+   "namedPointsItMoves": 0
+  },
+  {
+   "shape": "eyeLookDownRight",
+   "namedPointsItMoves": 0
+  },
+  {
+   "shape": "eyeLookInRight",
+   "namedPointsItMoves": 0
+  },
+  {
+   "shape": "eyeLookOutRight",
+   "namedPointsItMoves": 0
+  },
+  {
+   "shape": "eyeLookUpRight",
+   "namedPointsItMoves": 0
+  },
+  {
+   "shape": "eyeSquintRight",
+   "namedPointsItMoves": 0
+  },
+  {
+   "shape": "eyeWideRight",
+   "namedPointsItMoves": 0
+  },
+  {
+   "shape": "jawForward",
+   "namedPointsItMoves": 38,
+   "namedPointsGivenARow": 38,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 171.8,
+    "median": 35.7,
+    "pointsOver45": 14,
+    "pointsOver90": 10
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 93.3,
+    "median": 23.3
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 144.6,
+    "atWeightHalfGreatest": 93.3,
+    "atWeightHalfPointsOver10": 36
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 62.0,
+    "atWeightHalfPointsOver10": 14,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 1
+   }
+  },
+  {
+   "shape": "jawLeft",
+   "namedPointsItMoves": 38,
+   "namedPointsGivenARow": 38,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 119.3,
+    "median": 64.3,
+    "pointsOver45": 26,
+    "pointsOver90": 8
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 119.4,
+    "median": 46.6
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 115.4,
+    "atWeightHalfGreatest": 116.0,
+    "atWeightHalfPointsOver10": 35
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 58.6,
+    "atWeightHalfPointsOver10": 25,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 0
+   }
+  },
+  {
+   "shape": "jawRight",
+   "namedPointsItMoves": 38,
+   "namedPointsGivenARow": 38,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 127.8,
+    "median": 46.8,
+    "pointsOver45": 19,
+    "pointsOver90": 8
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 115.4,
+    "median": 32.7
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 126.6,
+    "atWeightHalfGreatest": 114.9,
+    "atWeightHalfPointsOver10": 35
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 69.7,
+    "atWeightHalfPointsOver10": 26,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 0
+   }
+  },
+  {
+   "shape": "jawOpen",
+   "namedPointsItMoves": 38,
+   "namedPointsGivenARow": 36,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 66.9,
+    "median": 25.7,
+    "pointsOver45": 8,
+    "pointsOver90": 0
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 67.4,
+    "median": 16.2
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 66.7,
+    "atWeightHalfGreatest": 67.0,
+    "atWeightHalfPointsOver10": 26
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 4.9,
+    "atWeightHalfGreatest": 33.7,
+    "atWeightHalfPointsOver10": 5,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 0
+   }
+  },
+  {
+   "shape": "mouthClose",
+   "namedPointsItMoves": 38,
+   "namedPointsGivenARow": 38,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 174.1,
+    "median": 78.7,
+    "pointsOver45": 36,
+    "pointsOver90": 17
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 175.0,
+    "median": 79.3
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 174.1,
+    "atWeightHalfGreatest": 175.0,
+    "atWeightHalfPointsOver10": 38
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 87.9,
+    "atWeightHalfPointsOver10": 38,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 2
+   }
+  },
+  {
+   "shape": "mouthFunnel",
+   "namedPointsItMoves": 38,
+   "namedPointsGivenARow": 38,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 153.8,
+    "median": 44.5,
+    "pointsOver45": 17,
+    "pointsOver90": 9
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 98.5,
+    "median": 33.6
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 153.8,
+    "atWeightHalfGreatest": 98.3,
+    "atWeightHalfPointsOver10": 38
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 48.8,
+    "atWeightHalfPointsOver10": 20,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 0
+   }
+  },
+  {
+   "shape": "mouthPucker",
+   "namedPointsItMoves": 38,
+   "namedPointsGivenARow": 38,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 171.7,
+    "median": 39.5,
+    "pointsOver45": 11,
+    "pointsOver90": 9
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 158.0,
+    "median": 32.8
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 171.7,
+    "atWeightHalfGreatest": 158.0,
+    "atWeightHalfPointsOver10": 38
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 149.6,
+    "atWeightHalfPointsOver10": 30,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 1
+   }
+  },
+  {
+   "shape": "mouthLeft",
+   "namedPointsItMoves": 38,
+   "namedPointsGivenARow": 38,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 162.1,
+    "median": 71.4,
+    "pointsOver45": 33,
+    "pointsOver90": 9
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 120.9,
+    "median": 60.4
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 162.1,
+    "atWeightHalfGreatest": 114.3,
+    "atWeightHalfPointsOver10": 37
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 75.2,
+    "atWeightHalfPointsOver10": 33,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 1
+   }
+  },
+  {
+   "shape": "mouthRight",
+   "namedPointsItMoves": 38,
+   "namedPointsGivenARow": 38,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 156.0,
+    "median": 81.4,
+    "pointsOver45": 35,
+    "pointsOver90": 11
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 117.6,
+    "median": 63.0
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 156.0,
+    "atWeightHalfGreatest": 106.3,
+    "atWeightHalfPointsOver10": 38
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 69.8,
+    "atWeightHalfPointsOver10": 36,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 2
+   }
+  },
+  {
+   "shape": "mouthSmileLeft",
+   "namedPointsItMoves": 24,
+   "namedPointsGivenARow": 24,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 123.4,
+    "median": 74.0,
+    "pointsOver45": 14,
+    "pointsOver90": 8
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 118.1,
+    "median": 38.5
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 123.4,
+    "atWeightHalfGreatest": 117.1,
+    "atWeightHalfPointsOver10": 22
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 61.3,
+    "atWeightHalfPointsOver10": 13,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 0
+   }
+  },
+  {
+   "shape": "mouthSmileRight",
+   "namedPointsItMoves": 14,
+   "namedPointsGivenARow": 14,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 132.0,
+    "median": 73.1,
+    "pointsOver45": 12,
+    "pointsOver90": 5
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 74.8,
+    "median": 52.7
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 117.8,
+    "atWeightHalfGreatest": 74.8,
+    "atWeightHalfPointsOver10": 13
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 48.8,
+    "atWeightHalfPointsOver10": 11,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 0
+   }
+  },
+  {
+   "shape": "mouthFrownLeft",
+   "namedPointsItMoves": 24,
+   "namedPointsGivenARow": 24,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 135.1,
+    "median": 70.8,
+    "pointsOver45": 20,
+    "pointsOver90": 4
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 127.2,
+    "median": 70.6
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 115.3,
+    "atWeightHalfGreatest": 127.2,
+    "atWeightHalfPointsOver10": 24
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 76.8,
+    "atWeightHalfPointsOver10": 21,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 2
+   }
+  },
+  {
+   "shape": "mouthFrownRight",
+   "namedPointsItMoves": 14,
+   "namedPointsGivenARow": 14,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 134.3,
+    "median": 76.9,
+    "pointsOver45": 11,
+    "pointsOver90": 6
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 115.7,
+    "median": 79.0
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 134.3,
+    "atWeightHalfGreatest": 115.3,
+    "atWeightHalfPointsOver10": 14
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 62.8,
+    "atWeightHalfPointsOver10": 13,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 1
+   }
+  },
+  {
+   "shape": "mouthDimpleLeft",
+   "namedPointsItMoves": 24,
+   "namedPointsGivenARow": 24,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 158.7,
+    "median": 96.0,
+    "pointsOver45": 21,
+    "pointsOver90": 13
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 153.5,
+    "median": 105.4
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 151.8,
+    "atWeightHalfGreatest": 153.5,
+    "atWeightHalfPointsOver10": 23
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 102.3,
+    "atWeightHalfPointsOver10": 22,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 4
+   }
+  },
+  {
+   "shape": "mouthDimpleRight",
+   "namedPointsItMoves": 14,
+   "namedPointsGivenARow": 14,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 144.0,
+    "median": 72.1,
+    "pointsOver45": 13,
+    "pointsOver90": 1
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 127.3,
+    "median": 96.7
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 144.0,
+    "atWeightHalfGreatest": 127.3,
+    "atWeightHalfPointsOver10": 14
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 87.3,
+    "atWeightHalfPointsOver10": 13,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 0
+   }
+  },
+  {
+   "shape": "mouthStretchLeft",
+   "namedPointsItMoves": 24,
+   "namedPointsGivenARow": 24,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 148.9,
+    "median": 91.3,
+    "pointsOver45": 22,
+    "pointsOver90": 14
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 154.1,
+    "median": 82.3
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 143.3,
+    "atWeightHalfGreatest": 154.1,
+    "atWeightHalfPointsOver10": 23
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 89.2,
+    "atWeightHalfPointsOver10": 19,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 0
+   }
+  },
+  {
+   "shape": "mouthStretchRight",
+   "namedPointsItMoves": 14,
+   "namedPointsGivenARow": 14,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 120.4,
+    "median": 86.0,
+    "pointsOver45": 14,
+    "pointsOver90": 2
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 114.2,
+    "median": 92.6
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 116.3,
+    "atWeightHalfGreatest": 112.3,
+    "atWeightHalfPointsOver10": 14
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 67.5,
+    "atWeightHalfPointsOver10": 13,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 0
+   }
+  },
+  {
+   "shape": "mouthRollLower",
+   "namedPointsItMoves": 38,
+   "namedPointsGivenARow": 24,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 165.0,
+    "median": 19.7,
+    "pointsOver45": 15,
+    "pointsOver90": 9
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 164.4,
+    "median": 8.7
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 165.0,
+    "atWeightHalfGreatest": 164.4,
+    "atWeightHalfPointsOver10": 19
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 4.3,
+    "atWeightHalfGreatest": 81.9,
+    "atWeightHalfPointsOver10": 5,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 0
+   }
+  },
+  {
+   "shape": "mouthRollUpper",
+   "namedPointsItMoves": 38,
+   "namedPointsGivenARow": 33,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 170.0,
+    "median": 67.8,
+    "pointsOver45": 23,
+    "pointsOver90": 15
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 116.6,
+    "median": 52.9
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 132.1,
+    "atWeightHalfGreatest": 113.7,
+    "atWeightHalfPointsOver10": 29
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 4.1,
+    "atWeightHalfGreatest": 70.2,
+    "atWeightHalfPointsOver10": 22,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 1
+   }
+  },
+  {
+   "shape": "mouthShrugLower",
+   "namedPointsItMoves": 38,
+   "namedPointsGivenARow": 38,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 169.8,
+    "median": 91.5,
+    "pointsOver45": 34,
+    "pointsOver90": 19
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 154.4,
+    "median": 83.1
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 169.8,
+    "atWeightHalfGreatest": 154.4,
+    "atWeightHalfPointsOver10": 36
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 70.0,
+    "atWeightHalfPointsOver10": 35,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 3
+   }
+  },
+  {
+   "shape": "mouthShrugUpper",
+   "namedPointsItMoves": 38,
+   "namedPointsGivenARow": 28,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 58.6,
+    "median": 14.9,
+    "pointsOver45": 10,
+    "pointsOver90": 0
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 43.8,
+    "median": 8.6
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 55.4,
+    "atWeightHalfGreatest": 41.3,
+    "atWeightHalfPointsOver10": 17
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 4.9,
+    "atWeightHalfGreatest": 13.7,
+    "atWeightHalfPointsOver10": 13,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 0
+   }
+  },
+  {
+   "shape": "mouthPressLeft",
+   "namedPointsItMoves": 24,
+   "namedPointsGivenARow": 24,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 99.1,
+    "median": 58.4,
+    "pointsOver45": 16,
+    "pointsOver90": 3
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 93.1,
+    "median": 41.4
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 96.4,
+    "atWeightHalfGreatest": 90.8,
+    "atWeightHalfPointsOver10": 21
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 42.9,
+    "atWeightHalfPointsOver10": 12,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 0
+   }
+  },
+  {
+   "shape": "mouthPressRight",
+   "namedPointsItMoves": 14,
+   "namedPointsGivenARow": 14,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 80.4,
+    "median": 68.4,
+    "pointsOver45": 12,
+    "pointsOver90": 0
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 76.8,
+    "median": 59.0
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 78.6,
+    "atWeightHalfGreatest": 72.7,
+    "atWeightHalfPointsOver10": 11
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 35.6,
+    "atWeightHalfPointsOver10": 11,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 1
+   }
+  },
+  {
+   "shape": "mouthLowerDownLeft",
+   "namedPointsItMoves": 24,
+   "namedPointsGivenARow": 20,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 64.2,
+    "median": 18.6,
+    "pointsOver45": 5,
+    "pointsOver90": 0
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 68.2,
+    "median": 10.2
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 64.0,
+    "atWeightHalfGreatest": 67.7,
+    "atWeightHalfPointsOver10": 12
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 4.1,
+    "atWeightHalfGreatest": 36.0,
+    "atWeightHalfPointsOver10": 5,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 0
+   }
+  },
+  {
+   "shape": "mouthLowerDownRight",
+   "namedPointsItMoves": 14,
+   "namedPointsGivenARow": 12,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 81.6,
+    "median": 58.0,
+    "pointsOver45": 8,
+    "pointsOver90": 0
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 69.2,
+    "median": 42.8
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 81.6,
+    "atWeightHalfGreatest": 69.2,
+    "atWeightHalfPointsOver10": 10
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 4.1,
+    "atWeightHalfGreatest": 28.5,
+    "atWeightHalfPointsOver10": 7,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 0
+   }
+  },
+  {
+   "shape": "mouthUpperUpLeft",
+   "namedPointsItMoves": 24,
+   "namedPointsGivenARow": 24,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 85.8,
+    "median": 43.9,
+    "pointsOver45": 11,
+    "pointsOver90": 0
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 88.0,
+    "median": 30.9
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 82.9,
+    "atWeightHalfGreatest": 85.2,
+    "atWeightHalfPointsOver10": 24
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 46.2,
+    "atWeightHalfPointsOver10": 13,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 0
+   }
+  },
+  {
+   "shape": "mouthUpperUpRight",
+   "namedPointsItMoves": 14,
+   "namedPointsGivenARow": 14,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 77.5,
+    "median": 67.5,
+    "pointsOver45": 12,
+    "pointsOver90": 0
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 79.7,
+    "median": 64.9
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 74.1,
+    "atWeightHalfGreatest": 79.5,
+    "atWeightHalfPointsOver10": 14
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 43.4,
+    "atWeightHalfPointsOver10": 11,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 0
+   }
+  },
+  {
+   "shape": "browDownLeft",
+   "namedPointsItMoves": 0
+  },
+  {
+   "shape": "browDownRight",
+   "namedPointsItMoves": 0
+  },
+  {
+   "shape": "browInnerUp",
+   "namedPointsItMoves": 0
+  },
+  {
+   "shape": "browOuterUpLeft",
+   "namedPointsItMoves": 0
+  },
+  {
+   "shape": "browOuterUpRight",
+   "namedPointsItMoves": 0
+  },
+  {
+   "shape": "cheekPuff",
+   "namedPointsItMoves": 38,
+   "namedPointsGivenARow": 38,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 150.2,
+    "median": 46.3,
+    "pointsOver45": 22,
+    "pointsOver90": 9
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 131.9,
+    "median": 37.9
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 150.2,
+    "atWeightHalfGreatest": 131.9,
+    "atWeightHalfPointsOver10": 38
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 63.8,
+    "atWeightHalfPointsOver10": 34,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 0
+   }
+  },
+  {
+   "shape": "cheekSquintLeft",
+   "namedPointsItMoves": 24,
+   "namedPointsGivenARow": 24,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 120.4,
+    "median": 38.0,
+    "pointsOver45": 12,
+    "pointsOver90": 3
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 99.5,
+    "median": 21.5
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 116.0,
+    "atWeightHalfGreatest": 97.2,
+    "atWeightHalfPointsOver10": 13
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 43.8,
+    "atWeightHalfPointsOver10": 8,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 0
+   }
+  },
+  {
+   "shape": "cheekSquintRight",
+   "namedPointsItMoves": 14,
+   "namedPointsGivenARow": 13,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 107.9,
+    "median": 73.9,
+    "pointsOver45": 9,
+    "pointsOver90": 7
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 95.5,
+    "median": 49.0
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 107.9,
+    "atWeightHalfGreatest": 95.5,
+    "atWeightHalfPointsOver10": 9
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 1.8,
+    "atWeightHalfGreatest": 42.5,
+    "atWeightHalfPointsOver10": 7,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 0
+   }
+  },
+  {
+   "shape": "noseSneerLeft",
+   "namedPointsItMoves": 24,
+   "namedPointsGivenARow": 24,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 87.2,
+    "median": 55.2,
+    "pointsOver45": 19,
+    "pointsOver90": 0
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 86.3,
+    "median": 50.4
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 87.2,
+    "atWeightHalfGreatest": 83.4,
+    "atWeightHalfPointsOver10": 24
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 45.6,
+    "atWeightHalfPointsOver10": 24,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 0
+   }
+  },
+  {
+   "shape": "noseSneerRight",
+   "namedPointsItMoves": 14,
+   "namedPointsGivenARow": 14,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 114.8,
+    "median": 67.5,
+    "pointsOver45": 14,
+    "pointsOver90": 1
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 85.3,
+    "median": 65.6
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 114.8,
+    "atWeightHalfGreatest": 85.3,
+    "atWeightHalfPointsOver10": 14
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 40.1,
+    "atWeightHalfPointsOver10": 12,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 0
+   }
+  },
+  {
+   "shape": "tongueOut",
+   "namedPointsItMoves": 38,
+   "namedPointsGivenARow": 37,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 152.9,
+    "median": 66.2,
+    "pointsOver45": 26,
+    "pointsOver90": 8
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 136.0,
+    "median": 63.5
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 115.5,
+    "atWeightHalfGreatest": 130.6,
+    "atWeightHalfPointsOver10": 33
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 4.7,
+    "atWeightHalfGreatest": 89.1,
+    "atWeightHalfPointsOver10": 28,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 0
+   }
+  },
+  {
+   "shape": "viseme_sil",
+   "namedPointsItMoves": 0
+  },
+  {
+   "shape": "viseme_PP",
+   "namedPointsItMoves": 38,
+   "namedPointsGivenARow": 38,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 148.9,
+    "median": 76.1,
+    "pointsOver45": 29,
+    "pointsOver90": 9
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 104.5,
+    "median": 51.6
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 148.9,
+    "atWeightHalfGreatest": 101.8,
+    "atWeightHalfPointsOver10": 32
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 74.2,
+    "atWeightHalfPointsOver10": 24,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 1
+   }
+  },
+  {
+   "shape": "viseme_FF",
+   "namedPointsItMoves": 38,
+   "namedPointsGivenARow": 38,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 102.4,
+    "median": 55.4,
+    "pointsOver45": 21,
+    "pointsOver90": 6
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 97.1,
+    "median": 46.1
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 99.1,
+    "atWeightHalfGreatest": 94.5,
+    "atWeightHalfPointsOver10": 29
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 46.1,
+    "atWeightHalfPointsOver10": 21,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 0
+   }
+  },
+  {
+   "shape": "viseme_TH",
+   "namedPointsItMoves": 38,
+   "namedPointsGivenARow": 37,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 151.0,
+    "median": 70.4,
+    "pointsOver45": 26,
+    "pointsOver90": 8
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 144.5,
+    "median": 60.5
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 114.5,
+    "atWeightHalfGreatest": 130.8,
+    "atWeightHalfPointsOver10": 35
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 3.7,
+    "atWeightHalfGreatest": 92.2,
+    "atWeightHalfPointsOver10": 26,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 1
+   }
+  },
+  {
+   "shape": "viseme_DD",
+   "namedPointsItMoves": 38,
+   "namedPointsGivenARow": 34,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 133.9,
+    "median": 51.2,
+    "pointsOver45": 20,
+    "pointsOver90": 8
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 133.5,
+    "median": 31.0
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 133.9,
+    "atWeightHalfGreatest": 133.5,
+    "atWeightHalfPointsOver10": 27
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 4.0,
+    "atWeightHalfGreatest": 101.7,
+    "atWeightHalfPointsOver10": 16,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 0
+   }
+  },
+  {
+   "shape": "viseme_kk",
+   "namedPointsItMoves": 38,
+   "namedPointsGivenARow": 37,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 167.0,
+    "median": 69.9,
+    "pointsOver45": 26,
+    "pointsOver90": 10
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 141.1,
+    "median": 64.8
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 121.3,
+    "atWeightHalfGreatest": 141.1,
+    "atWeightHalfPointsOver10": 34
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 5.0,
+    "atWeightHalfGreatest": 84.5,
+    "atWeightHalfPointsOver10": 28,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 0
+   }
+  },
+  {
+   "shape": "viseme_CH",
+   "namedPointsItMoves": 38,
+   "namedPointsGivenARow": 38,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 116.1,
+    "median": 39.8,
+    "pointsOver45": 14,
+    "pointsOver90": 7
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 94.0,
+    "median": 27.2
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 116.1,
+    "atWeightHalfGreatest": 87.1,
+    "atWeightHalfPointsOver10": 36
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 47.3,
+    "atWeightHalfPointsOver10": 17,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 1
+   }
+  },
+  {
+   "shape": "viseme_SS",
+   "namedPointsItMoves": 38,
+   "namedPointsGivenARow": 38,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 176.6,
+    "median": 84.7,
+    "pointsOver45": 33,
+    "pointsOver90": 7
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 119.5,
+    "median": 92.2
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 124.5,
+    "atWeightHalfGreatest": 117.3,
+    "atWeightHalfPointsOver10": 36
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 78.7,
+    "atWeightHalfPointsOver10": 32,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 2
+   }
+  },
+  {
+   "shape": "viseme_nn",
+   "namedPointsItMoves": 38,
+   "namedPointsGivenARow": 34,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 133.4,
+    "median": 50.4,
+    "pointsOver45": 20,
+    "pointsOver90": 9
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 138.7,
+    "median": 30.9
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 133.4,
+    "atWeightHalfGreatest": 137.5,
+    "atWeightHalfPointsOver10": 26
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 3.8,
+    "atWeightHalfGreatest": 83.4,
+    "atWeightHalfPointsOver10": 16,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 0
+   }
+  },
+  {
+   "shape": "viseme_RR",
+   "namedPointsItMoves": 38,
+   "namedPointsGivenARow": 38,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 102.2,
+    "median": 37.6,
+    "pointsOver45": 18,
+    "pointsOver90": 4
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 95.1,
+    "median": 25.0
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 90.4,
+    "atWeightHalfGreatest": 89.6,
+    "atWeightHalfPointsOver10": 33
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 47.5,
+    "atWeightHalfPointsOver10": 19,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 0
+   }
+  },
+  {
+   "shape": "viseme_aa",
+   "namedPointsItMoves": 38,
+   "namedPointsGivenARow": 38,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 174.2,
+    "median": 95.1,
+    "pointsOver45": 31,
+    "pointsOver90": 19
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 165.5,
+    "median": 28.2
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 174.2,
+    "atWeightHalfGreatest": 165.5,
+    "atWeightHalfPointsOver10": 29
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 140.5,
+    "atWeightHalfPointsOver10": 29,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 14
+   }
+  },
+  {
+   "shape": "viseme_E",
+   "namedPointsItMoves": 38,
+   "namedPointsGivenARow": 38,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 162.1,
+    "median": 81.1,
+    "pointsOver45": 36,
+    "pointsOver90": 10
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 148.5,
+    "median": 76.4
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 162.1,
+    "atWeightHalfGreatest": 148.5,
+    "atWeightHalfPointsOver10": 37
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 87.1,
+    "atWeightHalfPointsOver10": 35,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 0
+   }
+  },
+  {
+   "shape": "viseme_I",
+   "namedPointsItMoves": 38,
+   "namedPointsGivenARow": 38,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 165.1,
+    "median": 79.4,
+    "pointsOver45": 35,
+    "pointsOver90": 11
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 166.9,
+    "median": 86.7
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 145.4,
+    "atWeightHalfGreatest": 166.9,
+    "atWeightHalfPointsOver10": 38
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 107.5,
+    "atWeightHalfPointsOver10": 35,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 3
+   }
+  },
+  {
+   "shape": "viseme_O",
+   "namedPointsItMoves": 38,
+   "namedPointsGivenARow": 38,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 126.3,
+    "median": 54.6,
+    "pointsOver45": 24,
+    "pointsOver90": 3
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 108.1,
+    "median": 38.6
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 115.5,
+    "atWeightHalfGreatest": 106.3,
+    "atWeightHalfPointsOver10": 36
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 131.0,
+    "atWeightHalfPointsOver10": 27,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 1
+   }
+  },
+  {
+   "shape": "viseme_U",
+   "namedPointsItMoves": 38,
+   "namedPointsGivenARow": 38,
+   "surfaceTurnAtWeight1Deg": {
+    "greatest": 153.2,
+    "median": 45.6,
+    "pointsOver45": 24,
+    "pointsOver90": 9
+   },
+   "surfaceTurnAtWeightHalfDeg": {
+    "greatest": 108.4,
+    "median": 36.5
+   },
+   "offRowsNoneDeg": {
+    "atWeight1Greatest": 153.2,
+    "atWeightHalfGreatest": 99.7,
+    "atWeightHalfPointsOver10": 37
+   },
+   "offWithItsRowDeg": {
+    "atWeight1Greatest": 0.0,
+    "atWeightHalfGreatest": 61.4,
+    "atWeightHalfPointsOver10": 26,
+    "atWeightHalfPointsFurtherOffThanRowsNoneByOver10": 1
+   }
+  }
+ ]
+}
