@@ -2336,3 +2336,6 @@ k on line 850 + k):
 6. WHAT ROW 1 WOULD READ ELSEWHERE IS NOT READ: Vince's pads on his top up (his wrist by sum is 60.9 mm or
    more over the felt on all 26 steps, his drawn steps 0 to 5 outside the edge); any other tick of a night;
    the left hand; Sal; and the seconds the count costs on a whole night.
+
+- Set right (41.1, first line): the words "which I hold in no print" stand in paper 39.5 (commit 6217f572, the
+  5:00 AM mail), not in a 5:02 AM paper. The rest of that line stands.
