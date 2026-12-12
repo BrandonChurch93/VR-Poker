@@ -9719,3 +9719,28 @@ them. Read against his records: none holds these (rg by content at
 read NG, 0 files). Why: NOT READ. No cause supposed. Nothing MET; no
 set picked or offered.
 - Tally: 621 cells, 135 not held, 5 not judged.
+
+### Forecast NM, written 3:42 AM MT Dec 12, before the run
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), rough 0ede6f9a, TIER rough, NOT FITTED; reader
+903bcd404 unchanged; run script /dev/shm/s1/nm.sh. NO head file
+made, no draw. One set: a row on every shape (57). The same
+count of twos as read NL. No plan of a mend.
+
+- NM1 (a CHECK against read NH's record): further off 318,406,
+  stay 121,668.
+- NM2 (a CHECK against read MY's record): stay and not, added:
+  jawOpen with mouthSmileRight 115,202; jawOpen with
+  mouthFrownRight 99,908; mouthFrownRight with noseSneerRight
+  53,005.
+- NM3 (a GUESS): of mouthFrownRight with noseSneerRight's
+  53,005, over half stay.
+- NM4 (a GUESS): of jawOpen with mouthSmileRight's 115,202,
+  under half stay.
+- NM5 (a CHECK by count against read NK's record: of the
+  121,668 that stay, jawOpen's row stands at 112,161 and
+  mouthFrownRight's at 53,252, so the two together at 43,745 at
+  the least, over noseSneerRight's 36,777): the two that stands
+  at the most point-frames that stay holds jawOpen.
+No cause supposed.
