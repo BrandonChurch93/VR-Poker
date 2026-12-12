@@ -1,0 +1,50 @@
+rough eye (0, 1200, 898) mm: sees 0 of 68
+rough eye (680, 1200, 900) mm: sees 1 of 68 | first seen point (597.4, 715.3, -33.4) r 598.3
+      at 0.00 of the line: r 1128, line at y 1200.0, skins at []
+      at 0.10 of the line: r 1050, line at y 1151.5, skins at []
+      at 0.25 of the line: r 938, line at y 1078.8, skins at []
+      at 0.50 of the line: r 772, line at y 957.6, skins at []
+      at 0.90 of the line: r 609, line at y 763.7, skins at []
+rough eye (670, 1100, 860) mm: sees 1 of 68 | first seen point (597.4, 715.3, -33.4) r 598.3
+      at 0.00 of the line: r 1090, line at y 1100.0, skins at []
+      at 0.10 of the line: r 1016, line at y 1061.5, skins at []
+      at 0.25 of the line: r 911, line at y 1003.8, skins at []
+      at 0.50 of the line: r 757, line at y 907.6, skins at []
+      at 0.90 of the line: r 607, line at y 753.7, skins at []
+rough eye (660, 1100, 860) mm: sees 0 of 68
+rough eye (0, 740, 580) mm: sees 47 of 68 | first seen point (542.6, 686.7, -62.8) r 546.2
+      at 0.00 of the line: r 580, line at y 740.0, skins at [748.7, 701.2, 701.1, 653.1]
+      at 0.10 of the line: r 519, line at y 734.7, skins at [741.5, 738.8, 727.1, 616.0]
+      at 0.25 of the line: r 441, line at y 726.7, skins at [740.0, 616.0]
+      at 0.50 of the line: r 375, line at y 713.3, skins at [740.0, 616.0, 36.8, 6.8]
+      at 0.90 of the line: r 488, line at y 692.0, skins at [739.6, 616.0]
+rough eye (0, 700, 560) mm: sees 48 of 68 | first seen point (542.6, 686.7, -62.8) r 546.2
+      at 0.00 of the line: r 560, line at y 700.0, skins at [751.3, 704.1, 646.0]
+      at 0.10 of the line: r 501, line at y 698.7, skins at [739.3, 616.0]
+      at 0.25 of the line: r 426, line at y 696.7, skins at [740.0, 616.0]
+      at 0.50 of the line: r 368, line at y 693.3, skins at [740.0, 616.0, 39.2, 8.0]
+      at 0.90 of the line: r 488, line at y 688.0, skins at [739.6, 616.0]
+rough eye (400, 900, 400) mm: sees 0 of 68
+rough eye (-400, 900, 400) mm: sees 0 of 68
+rough eye (400, 900, 1100) mm: sees 0 of 68
+rough eye (400, 1400, 400) mm: sees 0 of 68
+film eye (0, 1200, 898) mm: sees 0 of 68
+film eye (680, 1200, 900) mm: sees 0 of 68
+film eye (670, 1100, 860) mm: sees 0 of 68
+film eye (660, 1100, 860) mm: sees 0 of 68
+film eye (0, 740, 580) mm: sees 47 of 68 | first seen point (542.6, 686.7, -62.8) r 546.2
+      at 0.00 of the line: r 580, line at y 740.0, skins at [749.2, 701.1, 653.1]
+      at 0.10 of the line: r 519, line at y 734.7, skins at [741.6, 738.9, 727.2, 616.0]
+      at 0.25 of the line: r 441, line at y 726.7, skins at [740.0, 616.0]
+      at 0.50 of the line: r 375, line at y 713.3, skins at [740.0, 616.0, 35.9, 2.5]
+      at 0.90 of the line: r 488, line at y 692.0, skins at [740.0, 616.0]
+film eye (0, 700, 560) mm: sees 48 of 68 | first seen point (542.6, 686.7, -62.8) r 546.2
+      at 0.00 of the line: r 560, line at y 700.0, skins at [751.5, 704.1, 646.0]
+      at 0.10 of the line: r 501, line at y 698.7, skins at [740.0, 616.0]
+      at 0.25 of the line: r 426, line at y 696.7, skins at [740.0, 616.0]
+      at 0.50 of the line: r 368, line at y 693.3, skins at [740.0, 616.0, 38.9, 4.9]
+      at 0.90 of the line: r 488, line at y 688.0, skins at [740.0, 616.0]
+film eye (400, 900, 400) mm: sees 0 of 68
+film eye (-400, 900, 400) mm: sees 0 of 68
+film eye (400, 900, 1100) mm: sees 0 of 68
+film eye (400, 1400, 400) mm: sees 0 of 68

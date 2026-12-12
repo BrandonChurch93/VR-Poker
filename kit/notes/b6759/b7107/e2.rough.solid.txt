@@ -1,0 +1,15 @@
+rough: faces 5552, points 68 (unique of 192), eyes 585 (x -0.050..0.150, y 0.680..0.800, z 0.480..0.640, step 0.050); eyes that see a point: 137
+the seat itself sees 0
+of them in the open: 64; between the table's own skins: 73
+  open: eye (0, 700, 560) mm, 603.5 mm from the seat's eye, sees 48 points
+  open: eye (-50, 700, 560) mm, 605.6 mm from the seat's eye, sees 48 points
+  open: eye (50, 700, 560) mm, 605.6 mm from the seat's eye, sees 48 points
+  open: eye (0, 710, 540) mm, 606.8 mm from the seat's eye, sees 48 points
+  open: eye (-50, 710, 540) mm, 608.9 mm from the seat's eye, sees 48 points
+  open: eye (50, 710, 540) mm, 608.9 mm from the seat's eye, sees 48 points
+  between skins: eye (0, 740, 580) mm, 559.2 mm from the seat's eye, sees 47 points
+  between skins: eye (-50, 740, 580) mm, 561.4 mm from the seat's eye, sees 47 points
+  between skins: eye (50, 740, 580) mm, 561.4 mm from the seat's eye, sees 48 points
+  between skins: eye (100, 740, 580) mm, 568.1 mm from the seat's eye, sees 30 points
+  between skins: eye (0, 740, 560) mm, 570.8 mm from the seat's eye, sees 11 points
+  between skins: eye (-50, 740, 560) mm, 573.0 mm from the seat's eye, sees 8 points

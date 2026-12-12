@@ -3260,3 +3260,49 @@ A read on the joined line calls no bar MET. Nothing named, offered or laid; no s
 STOPPED there, by B7029: no second start. BY SUM from the print: 42 s to open the page and 79 to 90 s to draw
 (today's two) is 121 to 132 s, over the bound of 114 and over 120.
 The take stays under /dev/shm/b7107. No picture exists; nothing went to the stills branch.
+
+### 45.25 (B7107 (2) and (3)): BY SUM and on paper. No start
+(2) FROM WHICH EYE PLACES (BY SUM; tick 38,876 of seed 1987 on 0743e0b4; no start).
+THE POINTS: the 192 listed on line 316 of n.0743e0b4.s1987.Donnie.txt (68 places, the rest are the rings' closing
+repeats), r 546.2 to 598.3 mm, y 677.9 to 721.9 mm. THE TOP'S SKIN: every face of table.felt, table.rail,
+table.rail.tape and table.table of the built table's two files (5,552 faces rough, 17,912 film). A place is SEEN
+from an eye when the straight line to it meets no face before it (0.1 mm short of it).
+THE BOX I TAKE: around the seat's eye (0, 1,200, 898) mm (draw.ts line 50), x -400 to 400, y 900 to 1,400, z 400 to
+1,100: a lean of 400 mm to either side, 300 down, 200 up, 498 toward the table, 202 back. WHY: my choice for a
+torso's lean with the hips in the chair; the repo holds a head box of the MEN (puppet/api headBox) and none of
+the player (grep), so this box is STATED by me, not the repo's.
+IN THE BOX: NONE. rough, 2,805 eyes on a 50 mm grid: 0 eyes see a place. film, 432 eyes on a 100 mm grid: 0. The
+seat's own eye: 0 of 68, both files. So forecast (e) of 45.23 stands by this sum too (still no picture).
+OUTSIDE THE BOX, the nearest eyes that see a place:
+  a. nearest of all: (0, 740, 580) mm, 559.2 mm from the seat's eye (460 down, 318 toward the table), sees 47 of
+     the 68 places, both files. That eye is itself inside the table: at the player's own rim, under the rail's
+     shell (skins on its plumb line at 748.7 and 701.2 mm). The line runs on under the felt (740.0) and over the
+     table's lowest skin (616.0): on the plumb lines read along it (r 368 to 501) those two skins and none between.
+     Grid there 50 x 10 x 20 mm, so 559.2 is the nearest READ, not a least.
+  b. nearest in the open: rough (670, 1,100, 860) mm, 678.5 mm from the seat's eye (10 x 50 x 20 mm grid; 660 at
+     the same y and z sees 0); film (700, 1,100, 800) mm, 713.9 mm (50 x 100 x 100 mm grid). Each sees 1 place, on
+     the index's ring at (597.4, 715.3, -33.4) mm, r 598.3: at the rail's outer face under its widest line.
+     That is 670 to 700 mm sideways toward Donnie's side; no chair or man is in the sum.
+  c. lower than the top (rough only, 100 mm grid, y 300 to 600): the nearest (500, 600, 900) mm, 781.0 mm, 1 place.
+NOT IN THE SUM: Donnie's own hand, arm and body (they may cover the place seen in b), the other men, the chairs,
+the things on the table; the eye is a point, no near plane. NOT READ: film under y 900; any eye over y 1,500.
+SECOND ROAD (eyes_road2.py: signed volumes, no shared cut code; both files): seat 0 and 0; (680, 1,200, 900) 1 on
+rough and 0 on film; (670, 1,100, 860) 1 and 0; (660, 1,100, 860) 0 and 0; (0, 740, 580) 47 and 47; (0, 700, 560) 48
+and 48; four corners of the box 0 and 0. The same as the first road on each. The "open / between skins" word in
+eyes2.py's print is by an odd-count rule that these open shells break ((100, 700, 500) read "open"); I do not
+use it; the eye's place in a. is read off the plumb lines of the second road.
+Prints: eyes.rough.box.txt, eyes.film.box.txt, eyes.rough.wide.txt, e2.rough.open.txt, e2.rough.solid.txt,
+e2.rough.low.txt, e2.film.open.txt, eyes_road2.txt under kit/notes/b6759/b7107/, with the three scripts.
+That sum calls no bar MET. Found, not mended.
+
+(3) NOTE FOR THE MEN'S BUILDER (to pass as STATED; the table builder's sums on 0743e0b4, seed 1987, ticks 38,872
+to 38,883; I changed no clip):
+1. In donnie.action.top-up-his-money.1 the steps that put pad points under the top inside the 600 mm edge are
+   steps 1, 2 and 3: wrist 626.2 / 651.8 / 677.6 mm from the middle and +48.3 / +11.0 / -26.3 mm against the felt's
+   top (740.0); nearest pad point 515.6 / 546.2 / 579.3 mm from the middle; deepest 23.4 / 74.1 / 124.8 mm under.
+2. For 0 points on the 12 ticks EITHER the hand is out past the edge before it goes down: further out by 84.4 /
+   53.8 / 20.7 mm on steps 1 / 2 / 3 (step 0 has the wrist at 613.4 and step 1 moves it 12.8; 84.4 more in that
+   one step is about 97 mm against 60, so it wants spreading over step 0 and before; from step 4, wrist 703.5,
+   all points are outside already),
+3. OR the hand stays up: higher by 23.4 / 74.1 / 124.8 mm on steps 1 / 2 / 3, and then step 4 on must change
+   too, since the step into tick 38,884 would be 164 mm or more against 60.

@@ -1,0 +1,2 @@
+rough: faces 5552, points 68 (unique of 192), eyes 2805 (x -0.400..0.400, y 0.900..1.400, z 0.400..1.100, step 0.050); eyes that see a point: 0
+the seat itself sees 0
