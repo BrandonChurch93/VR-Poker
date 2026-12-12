@@ -9779,3 +9779,31 @@ them. Read against his records: none holds these (rg by content at
 read NG, 0 files). Why: NOT READ. No cause supposed. Nothing MET; no
 set picked or offered.
 - Tally: 626 cells, 135 not held, 5 not judged.
+
+### Forecast NN, written 3:47 AM MT Dec 12, before the run
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), NOT FITTED; a new reader of mine, where_in_
+the_lips_box_the_further_off_point_frames_that_stay_lie_and_
+those_that_do_not_by_sum_over_every_frame.py, committed with
+this forecast before it runs; run script /dev/shm/s1/nn.sh. NO
+head file made, no draw. Two runs, one after the other, a row
+on every shape: film ecafd11e (67), rough 0ede6f9a (57). The
+further-off point-frames that stay and those that do not,
+counted by cell of the lips' box (10 mm by 10 mm, by the
+point's place at rest; nine columns by x, four rows by y). No
+plan of a mend.
+
+- NN1 (a CHECK against read NG's and read NH's records): film
+  351,693, stay 139,854; rough 318,406, stay 121,668.
+- NN2 (a GUESS): film: over half of the 139,854 that stay lie
+  outside the middle three columns (x under -15 or over 15).
+- NN3 (a GUESS): film: the cell with the most that stay has x
+  under -15 (the side where read MU's record places the
+  mouthFrownRight and noseSneerRight points).
+- NN4 (a GUESS): film: a smaller share of those that do not
+  stay lies outside the middle three columns than of those
+  that stay.
+- NN5 (a GUESS): rough: over half of the 121,668 that stay lie
+  outside the middle three columns.
+No cause supposed.
