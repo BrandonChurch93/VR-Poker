@@ -24,3 +24,17 @@ No start under 1,640 MB of root; a start is killed at 1,600 MB. 10 s before each
 Sum of forecasts 1,813 s and 40 s of waits before the browsers: about 31 minutes, 9 starts. Sum of bounds 2,812 s.
 Start 9 is one script; inside it siplooks runs beside the other commands, as on every link before (2 processes at most).
 NOT in this list: tests/engine.headset.test.ts (ruled to the owner by the lead, B6986), the nights, the unit whole, the browser whole.
+
+# B7018 (1): forecast and bounds BEFORE the first start (clock read 7:20:58 AM MT, Dec 12; root free 1,747 MB; /dev/shm free 3,573 MB)
+
+Z133 = 07307998cb2eca1b0b812caa47e09c7a6c1c002a, on the unread line since 7:09 AM, NOT LAID. The script: kit/notes/whole_game_join_tools/b6986/seq32.sh.
+Three starts, one at a time, the cheapest first, in the standing tree checked out at Z133, with Z133's own dist of 6:34 AM (stamp 07307998, changes "") put in place of the tip's; no build; both put back at the end.
+No start under 1,640 MB of root; a start is killed at 1,600 MB. 10 s before the draws and before the browser. A start that ends by its bound alone stops the list.
+
+| # | start | command | forecast s | bound s | forecast taken from | outcome forecast |
+| - | - | - | - | - | - | - |
+| 1 | the placer alone | `npx vitest run --project nights tests/ui.placer-budget.test.ts` | 13 | 60 | 12.88, 11.29 s on 0743e0b4 | 2 rows; seed 2 red by turns on my list (1 red in 10 readings on 0743e0b4), seed 1987 green |
+| 2 | the draws on rough | `VRPOKER_AGENT=whole_game_joiner node pipeline/look/bench/whole_game_join1/drawlines.mjs --tier rough` | 61 | 120 | 61 s on 0743e0b4 | exit 1; the print with the bytes of 0743e0b4's (F1 to F3 stand: table 25 of 20, Sal's head 5 of 4, Donnie's head 5 of 4) |
+| 3 | the headset file alone | `npx vitest run --project browser tests/engine.headset.test.ts` | 395 | 600 | 393.6 s on 0743e0b4 (mine), 383.46 s earlier | 8 rows; rows A and B red by turns on my list; the owner STATES 8 of 8 on this tree |
+
+Sum of forecasts 469 s and 20 s of waits: about 8 minutes. Sum of bounds 780 s.
