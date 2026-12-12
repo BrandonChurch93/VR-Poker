@@ -1,0 +1,27 @@
+b6934.words2.txt -- the second mouth's builder, words and forecast BEFORE the start of c198, for the paper of B6934 (2).
+B6934 (2): a paper: the draw in parts of 320 s or less, bound 400 s, or why it cannot be parted; the watcher change in lines;
+what each of the two reads in /tmp/wtJ starts and writes. No draw, no change to the watcher and no npx read is run.
+
+WHY A TOOL FOR A PAPER: whether the draw can be parted hangs on the form of my laid test and on what last night's logs say
+of each row's seconds. Those are read by file, so the tool goes first.
+THE TOOL: c198.sh <print limit>. One start: timeout 60 bash c198.sh 80 > c198.out (cwd /tmp/l99). One process at a time.
+ A. my own laid test as kept at /tmp/l99/c165lay (sha256 ff1c142afa0f): its rows, their timeouts, what it takes from the
+    environment, where the browser is launched, by which function, who calls it, and lines that keep one read for many rows.
+ B. my own two logs of last night's draws: each row's line with its ms.
+ Read only. No line changed. Nothing of the game's run. No browser. Nothing deleted. Prints: c198.out, c198.full.txt.
+ BEFORE this tool I read by hand my own chain tools c165_chain.sh, /tmp/don/cap.sh and /tmp/don/onec.sh (51 lines) and my own
+ papers b6845 to b6934 for the words "npx" and "watcher". AFTER it I may read by hand my own print c198.full.txt. Named here.
+ What the hand read of the chain showed, to be said in the mail: both draws of last night did not end by themselves;
+ the watcher ended them at the 800 s wall (line 21 of c165_chain.sh), and the cap wrote 818 and 822 s.
+
+FORECAST
+ The page's read is one function that launches the browser once and is kept for all rows: 3 in 4.
+ The first row (the probe) begins that read and runs to its own timeout of 480 s; the second row waits on the same read: 2 in 3.
+ If so the draw cannot be had in parts of 320 s with no change to my test: the read is one piece of about 600 s. 2 in 3.
+ The test takes from the environment the film's path and no figure that would shorten the read: 2 in 3.
+ Cost: 1 to 3 s.
+ If the start ends by its bound alone with no reading, it may go once more at 90 s (B6934 (4)); I say so in the mail.
+
+GATES: no start under 1,640 MB of free memory, stop at 1,600 MB; disk floor 3,000 MB on root. Both as my paper has them.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+ 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
