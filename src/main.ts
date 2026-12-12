@@ -292,6 +292,8 @@ const start = async (): Promise<Api> => {
     throw new Error("no-webgl2");
   }
   probe.getExtension("WEBGL_lose_context")?.loseContext();
+  // B6920 (1) scratch trial: let mountPage(page) mount the Sit down button and still before 3D prefetches start.
+  if (mode === "live") await new Promise<void>((r) => setTimeout(r, 0));
   // B2599 (2): Start pre-baked pictures and the tier's 11 .glb fetches in parallel beside sound.prepare();
   // buildGameScene() awaits them in the exact same deterministic system order.
   if (isGamePreset(preset)) {
