@@ -1,0 +1,279 @@
+commit 37c5b7135897a51398f4d6672874de3ca6be3b16 changes 0 (); / free 1860 MB; START 2:15:13 AM; available 7446 MB
+COMMAND NO_COLOR=1 timeout 44 npx vitest run tests/table.turnshort.test.ts
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/table.turnshort.test.ts > a thing on a man's hand's way turns the shorter way round (B5233, 4) > night.first, seed 2, 70000 ticks, the made-up giver at the three seats: (a) no way of a stack or a card that asks no whole turn is drawn off the shorter arc between its two turns; (b) every way ends at toYaw; (c) a way that asks whole turns is drawn as the line draws it
+MEASURED night.first, seed 2, 70000 ticks:
+stack: 366 ways by a man's hand, 366 that ask no whole turn (366 drawn going, 0 a half turn apart); (a) by the world's numbers 69 turn more than a half turn where the shorter way ends the same; AS DRAWN 0 are off the shorter arc on one tick or more (none)
+stack: (b) 366 ways with an end read: the drawn turn at the end is toYaw to 0.0000 degrees at the most
+  END stack stack.Vince.14 Vince ante tick 3394: place -15.29 749.00 9.50 mm, turn -136.13 degrees
+  END stack stack.Vince.12 Vince ante tick 8529: place -15.29 749.00 9.50 mm, turn -136.13 degrees
+  END stack stack.Vince.13 Vince bet tick 10230: place -35.27 767.00 -7.21 mm, turn -81.02 degrees
+  END stack stack.Donnie.13 Donnie call tick 10586: place -9.11 773.00 -46.74 mm, turn -150.59 degrees
+  END stack stack.Donnie.8 Donnie bet tick 12484: place -61.44 785.00 27.60 mm, turn -134.34 degrees
+  END stack stack.Vince.8 Vince call tick 12886: place -38.53 785.00 -70.68 mm, turn -168.21 degrees
+  END stack stack.Vince.7 Vince call tick 13659: place -17.42 809.00 -91.86 mm, turn -94.51 degrees
+  END stack stack.Donnie.4 Sal pot tick 14750: place -322.32 755.00 295.53 mm, turn -178.83 degrees
+  END stack stack.Donnie.7 Sal pot tick 14750: place -319.04 755.00 297.36 mm, turn 179.05 degrees
+  END stack stack.Donnie.12 Sal pot tick 14750: place -267.99 761.00 340.55 mm, turn -165.92 degrees
+  END stack stack.Donnie.14 Sal pot tick 14750: place -271.78 761.00 342.32 mm, turn -167.02 degrees
+  END stack stack.You.6 Sal pot tick 14750: place -271.76 761.00 341.44 mm, turn -166.14 degrees
+  END stack stack.You.8 Sal pot tick 14750: place -272.92 761.00 345.66 mm, turn -163.85 degrees
+  END stack stack.You.10 Sal pot tick 14750: place -272.04 761.00 343.34 mm, turn -164.31 degrees
+  END stack stack.You.12 Sal pot tick 14750: place -273.20 761.00 344.27 mm, turn -164.84 degrees
+  END stack stack.You.13 Sal pot tick 14750: place -321.58 755.00 296.12 mm, turn -179.72 degrees
+  END stack stack.Vince.4 Sal pot tick 14750: place -316.27 755.00 295.88 mm, turn -179.11 degrees
+  END stack stack.Vince.9 Sal pot tick 14750: place -321.43 755.00 297.05 mm, turn -178.97 degrees
+  END stack stack.Vince.13 Sal pot tick 14750: place -320.64 755.00 295.00 mm, turn 179.16 degrees
+  END stack stack.Vince.14 Sal pot tick 14750: place -273.17 761.00 344.73 mm, turn -162.90 degrees
+  END stack stack.Sal.12 Sal pot tick 14750: place -317.84 755.00 295.72 mm, turn -177.81 degrees
+  END stack stack.Sal.13 Sal pot tick 14750: place -267.60 761.00 343.23 mm, turn -165.64 degrees
+  END stack stack.Sal.14 Sal pot tick 14750: place -322.92 755.00 295.32 mm, turn -177.95 degrees
+  END stack stack.Vince.5 Vince ante tick 15105: place -15.29 749.00 9.50 mm, turn -136.13 degrees
+  END stack stack.You.12 Donnie pot tick 20955: place 388.83 743.00 72.41 mm, turn 104.82 degrees
+  END stack stack.Vince.5 Donnie pot tick 20955: place 345.53 755.00 9.56 mm, turn 89.94 degrees
+  END stack stack.Sal.9 Donnie pot tick 20955: place 339.14 755.00 10.82 mm, turn 88.48 degrees
+  END stack stack.Vince.2 Vince ante tick 21392: place -15.29 749.00 9.50 mm, turn -136.13 degrees
+  END stack stack.Vince.3 Vince ante tick 26584: place -15.29 749.00 9.50 mm, turn -136.13 degrees
+  END stack stack.Donnie.3 Donnie call tick 29869: place -38.53 785.00 -70.68 mm, turn -168.21 degrees
+  END stack stack.Donnie.3 Vince pot tick 31004: place -395.21 749.00 24.32 mm, turn 90.58 degrees
+  END stack stack.Donnie.10 Vince pot tick 31004: place -397.32 755.00 23.53 mm, turn 91.17 degrees
+  END stack stack.Vince.3 Vince pot tick 31004: place -391.27 743.00 23.88 mm, turn 90.89 degrees
+  END stack stack.Vince.5 Vince pot tick 31004: place -350.27 785.00 91.86 mm, turn 107.22 degrees
+  END stack stack.Vince.16 Vince pot tick 31004: place -350.91 761.00 87.06 mm, turn 103.51 degrees
+  END stack stack.Donnie.5 Vince ante tick 31349: place -15.29 749.00 9.50 mm, turn -136.13 degrees
+  END stack stack.Sal.11 Vince call tick 33900: place -9.11 767.00 -46.74 mm, turn -150.59 degrees
+  END stack stack.Vince.3 Vince bet tick 35350: place -61.44 779.00 27.60 mm, turn -134.34 degrees
+  END stack stack.Donnie.5 Vince pot tick 36537: place -351.21 803.00 85.58 mm, turn 104.92 degrees
+  END stack stack.Vince.3 Vince pot tick 36537: place -353.17 791.00 88.73 mm, turn 107.10 degrees
+  END stack stack.Sal.6 Vince pot tick 36537: place -347.60 797.00 87.23 mm, turn 104.36 degrees
+  END stack stack.Sal.11 Vince pot tick 36537: place -395.21 803.00 24.32 mm, turn 90.58 degrees
+  END stack stack.Vince.2 Vince ante tick 36878: place -15.29 749.00 9.50 mm, turn -136.13 degrees
+  END stack stack.You.12 Donnie bet tick 37889: place -35.27 767.00 -7.21 mm, turn -81.02 degrees
+  END stack stack.Sal.12 Vince call tick 40023: place -61.44 785.00 27.60 mm, turn -134.34 degrees
+  END stack stack.Donnie.5 Vince ante tick 41012: place -15.29 749.00 9.50 mm, turn -136.13 degrees
+  END stack stack.Donnie.16 Donnie bet tick 43666: place -9.11 767.00 -46.74 mm, turn -150.59 degrees
+  END stack stack.Donnie.20 Donnie call tick 44193: place -61.44 779.00 27.60 mm, turn -134.34 degrees
+  END stack stack.Donnie.5 Donnie pot tick 45030: place 385.08 821.00 71.66 mm, turn 105.15 degrees
+  END stack stack.Donnie.16 Donnie pot tick 45030: place 384.80 815.00 70.27 mm, turn 104.16 degrees
+  END stack stack.Donnie.20 Donnie pot tick 45030: place 386.24 797.00 67.44 mm, turn 102.86 degrees
+  END stack stack.You.14 Vince ante tick 45371: place -15.29 749.00 9.50 mm, turn -136.13 degrees
+  END stack stack.Vince.8 Donnie bet tick 47852: place -9.11 767.00 -46.74 mm, turn -150.59 degrees
+  END stack stack.You.14 Vince pot tick 48715: place -350.62 821.00 89.77 mm, turn 106.86 degrees
+  END stack stack.Vince.8 Vince pot tick 48715: place -349.17 821.00 90.41 mm, turn 105.82 degrees
+  END stack stack.Sal.13 Vince ante tick 49060: place -15.29 749.00 9.50 mm, turn -136.13 degrees
+  END stack stack.Donnie.9 Donnie bet tick 50132: place -35.27 767.00 -7.21 mm, turn -81.02 degrees
+  END stack stack.Donnie.1 Sal raise tick 53293: place -38.53 785.00 -70.68 mm, turn -168.21 degrees
+  END stack stack.Donnie.1 Sal pot tick 54613: place -229.98 761.00 -258.15 mm, turn 15.03 degrees
+  END stack stack.Donnie.18 Vince ante tick 54954: place -15.29 749.00 9.50 mm, turn -136.13 degrees
+  END stack stack.You.4 Donnie pot tick 58776: place 387.31 809.00 73.07 mm, turn 103.10 degrees
+  END stack stack.Vince.7 Donnie pot tick 58776: place 339.03 815.00 10.58 mm, turn 88.59 degrees
+  END stack stack.Donnie.18 Donnie pot tick 58776: place 346.37 797.00 10.91 mm, turn 90.56 degrees
+  END stack stack.Donnie.19 Vince ante tick 59121: place -15.29 749.00 9.50 mm, turn -136.13 degrees
+  END stack stack.Sal.13 Sal call tick 63922: place -38.53 785.00 -70.68 mm, turn -168.21 degrees
+  END stack stack.You.12 Donnie pot tick 65380: place 385.86 821.00 72.64 mm, turn 105.63 degrees
+  END stack stack.Sal.13 Donnie pot tick 65380: place 339.03 821.00 10.58 mm, turn 88.59 degrees
+  END stack stack.Donnie.19 Donnie pot tick 65380: place 389.14 833.00 66.26 mm, turn 106.03 degrees
+  END stack stack.You.18 Donnie pot tick 65380: place 385.31 815.00 68.39 mm, turn 103.98 degrees
+stack: (c) 0 ways that ask whole turns and are drawn going (0 ticks): 0 are not drawn by the line's rule on every tick, the largest miss 0.0000 degrees
+card: 819 ways by a man's hand, 482 that ask no whole turn (482 drawn going, 30 a half turn apart); (a) by the world's numbers 32 turn more than a half turn where the shorter way ends the same; AS DRAWN 0 are off the shorter arc on one tick or more (none)
+card: (b) 819 ways with an end read: the drawn turn at the end is toYaw to 0.0000 degrees at the most
+  END card card.37 Sal discard tick 6336: place 165.00 741.65 -240.00 mm, turn -30.00 degrees
+  END card card.51 Sal discard tick 6336: place 145.00 741.35 -200.00 mm, turn -17.00 degrees
+  END card card.18 Sal fold tick 13793: place 145.00 742.85 -200.00 mm, turn -17.00 degrees
+  END card card.24 Sal fold tick 13793: place 165.00 743.75 -240.00 mm, turn -30.00 degrees
+  END card card.37 Sal fold tick 13793: place 165.00 742.55 -240.00 mm, turn -30.00 degrees
+  END card card.43 Sal fold tick 13793: place 145.00 743.45 -200.00 mm, turn -17.00 degrees
+  END card card.6 Sal discard tick 19382: place 145.00 743.15 -200.00 mm, turn -17.00 degrees
+  END card card.27 Sal fold tick 19974: place 165.00 743.45 -240.00 mm, turn -30.00 degrees
+  END card card.33 Sal fold tick 19974: place 145.00 743.75 -200.00 mm, turn -17.00 degrees
+  END card card.50 Sal fold tick 19974: place 165.00 744.05 -240.00 mm, turn -30.00 degrees
+  END card card.9 Sal discard tick 24783: place 165.00 742.55 -240.00 mm, turn -30.00 degrees
+  END card card.32 Sal discard tick 24783: place 145.00 743.15 -200.00 mm, turn -17.00 degrees
+  END card card.10 Sal discard tick 29108: place 145.00 743.15 -200.00 mm, turn -17.00 degrees
+  END card card.40 Sal discard tick 29108: place 165.00 742.85 -240.00 mm, turn -30.00 degrees
+  END card card.28 Sal fold tick 29741: place 165.00 743.45 -240.00 mm, turn -30.00 degrees
+  END card card.38 Sal fold tick 29741: place 145.00 743.75 -200.00 mm, turn -17.00 degrees
+  END card card.39 Sal fold tick 29741: place 165.00 744.05 -240.00 mm, turn -30.00 degrees
+  END card card.1 Sal discard tick 43452: place 145.00 742.55 -200.00 mm, turn -17.00 degrees
+  END card card.45 Sal discard tick 43452: place 165.00 742.85 -240.00 mm, turn -30.00 degrees
+  END card card.2 Sal fold tick 44060: place 165.00 743.45 -240.00 mm, turn -30.00 degrees
+  END card card.36 Sal fold tick 44060: place 145.00 744.35 -200.00 mm, turn -17.00 degrees
+  END card card.51 Sal fold tick 44060: place 145.00 743.15 -200.00 mm, turn -17.00 degrees
+  END card card.26 Sal discard tick 47571: place 145.00 743.15 -200.00 mm, turn -17.00 degrees
+  END card card.34 Sal discard tick 47571: place 165.00 743.45 -240.00 mm, turn -30.00 degrees
+  END card card.23 Sal fold tick 48118: place 145.00 743.75 -200.00 mm, turn -17.00 degrees
+  END card card.36 Sal fold tick 48118: place 145.00 744.95 -200.00 mm, turn -17.00 degrees
+  END card card.42 Sal fold tick 48118: place 165.00 744.05 -240.00 mm, turn -30.00 degrees
+  END card card.4 Sal fold tick 56807: place 145.00 741.05 -200.00 mm, turn -17.00 degrees
+  END card card.33 Sal fold tick 56807: place 165.00 741.35 -240.00 mm, turn -30.00 degrees
+  END card card.43 Sal fold tick 56807: place 145.00 741.95 -200.00 mm, turn -17.00 degrees
+  END card card.18 Sal discard tick 63266: place 165.00 742.25 -240.00 mm, turn -30.00 degrees
+  END card card.31 Sal discard tick 63266: place 145.00 742.55 -200.00 mm, turn -17.00 degrees
+card: (c) 337 ways that ask whole turns and are drawn going (2803 ticks): 0 are not drawn by the line's rule on every tick, the largest miss 0.0000 degrees
+
+stdout | tests/table.turnshort.test.ts > a thing on a man's hand's way turns the shorter way round (B5233, 4) > night.first, seed 1987, 70000 ticks, the made-up giver at the three seats: (a) no way of a stack or a card that asks no whole turn is drawn off the shorter arc between its two turns; (b) every way ends at toYaw; (c) a way that asks whole turns is drawn as the line draws it
+MEASURED night.first, seed 1987, 70000 ticks:
+stack: 491 ways by a man's hand, 491 that ask no whole turn (491 drawn going, 0 a half turn apart); (a) by the world's numbers 113 turn more than a half turn where the shorter way ends the same; AS DRAWN 0 are off the shorter arc on one tick or more (none)
+stack: (b) 491 ways with an end read: the drawn turn at the end is toYaw to 0.0000 degrees at the most
+  END stack stack.Vince.14 Vince ante tick 3394: place -15.29 749.00 9.50 mm, turn -136.13 degrees
+  END stack stack.Donnie.12 Donnie call tick 5340: place -9.11 773.00 -46.74 mm, turn -150.59 degrees
+  END stack stack.Vince.13 Vince ante tick 8578: place -15.29 749.00 9.50 mm, turn -136.13 degrees
+  END stack stack.Donnie.6 Donnie bet tick 10929: place -9.11 773.00 -46.74 mm, turn -150.59 degrees
+  END stack stack.Donnie.6 Donnie pot tick 11799: place 390.01 767.00 66.55 mm, turn 103.08 degrees
+  END stack stack.Vince.13 Donnie pot tick 11799: place 384.52 779.00 71.67 mm, turn 105.31 degrees
+  END stack stack.Vince.10 Vince ante tick 12144: place -15.29 749.00 9.50 mm, turn -136.13 degrees
+  END stack stack.Vince.11 Vince bet tick 14844: place -35.27 767.00 -7.21 mm, turn -81.02 degrees
+  END stack stack.Donnie.14 Donnie raise tick 15110: place -9.11 773.00 -46.74 mm, turn -150.59 degrees
+  END stack stack.Vince.8 Vince call tick 15590: place -61.44 785.00 27.60 mm, turn -134.34 degrees
+  END stack stack.Donnie.7 Donnie raise tick 17180: place 83.74 809.00 -41.60 mm, turn -84.79 degrees
+  END stack stack.Vince.3 Vince call tick 17760: place -17.42 809.00 -91.86 mm, turn -94.51 degrees
+  END stack stack.Donnie.14 Vince pot tick 18556: place -391.12 755.00 24.81 mm, turn 92.12 degrees
+  END stack stack.You.6 Vince pot tick 18556: place -347.82 755.00 91.42 mm, turn 104.72 degrees
+  END stack stack.Vince.3 Vince pot tick 18556: place -349.17 749.00 90.41 mm, turn 105.82 degrees
+  END stack stack.Vince.8 Vince pot tick 18556: place -393.64 761.00 22.63 mm, turn 88.99 degrees
+  END stack stack.Vince.10 Vince pot tick 18556: place -398.53 779.00 25.00 mm, turn 89.72 degrees
+  END stack stack.Vince.11 Vince pot tick 18556: place -349.95 761.00 84.87 mm, turn 105.39 degrees
+  END stack stack.Donnie.11 Vince ante tick 18897: place -15.29 749.00 9.50 mm, turn -136.13 degrees
+  END stack stack.Donnie.13 Vince ante tick 23346: place -15.29 749.00 9.50 mm, turn -136.13 degrees
+  END stack stack.You.13 Vince bet tick 26368: place -9.11 767.00 -46.74 mm, turn -150.59 degrees
+  END stack stack.Donnie.0 Sal pot tick 28088: place -322.32 749.00 295.53 mm, turn -178.83 degrees
+  END stack stack.Donnie.3 Sal pot tick 28088: place -320.21 749.00 296.32 mm, turn -179.42 degrees
+  END stack stack.Donnie.5 Sal pot tick 28088: place -273.79 749.00 347.03 mm, turn -162.97 degrees
+  END stack stack.You.1 Sal pot tick 28088: place -267.60 749.00 343.23 mm, turn -165.64 degrees
+  END stack stack.You.9 Sal pot tick 28088: place -320.64 749.00 295.00 mm, turn 179.16 degrees
+  END stack stack.Vince.12 Sal pot tick 28088: place -317.84 749.00 295.72 mm, turn -177.81 degrees
+  END stack stack.You.18 Sal pot tick 28088: place -317.16 749.00 301.22 mm, turn 179.45 degrees
+  END stack stack.You.19 Sal pot tick 28088: place -270.91 749.00 343.06 mm, turn -166.49 degrees
+  END stack stack.Sal.14 Vince ante tick 28439: place -15.29 749.00 9.50 mm, turn -136.13 degrees
+  END stack stack.Sal.14 Donnie pot tick 30542: place 343.96 755.00 6.36 mm, turn 89.05 degrees
+  END stack stack.Donnie.15 Donnie pot tick 30542: place 384.52 755.00 71.67 mm, turn 105.31 degrees
+  END stack stack.Vince.13 Vince ante tick 30883: place -15.29 749.00 9.50 mm, turn -136.13 degrees
+  END stack stack.Donnie.18 Donnie bet tick 35482: place -38.53 785.00 -70.68 mm, turn -168.21 degrees
+  END stack stack.Vince.7 Vince raise tick 35974: place 83.74 803.00 -41.60 mm, turn -84.79 degrees
+  END stack stack.Donnie.1 Sal pot tick 37693: place -322.32 755.00 295.53 mm, turn -178.83 degrees
+  END stack stack.Donnie.3 Sal pot tick 37693: place -270.91 755.00 343.06 mm, turn -166.49 degrees
+  END stack stack.Donnie.8 Sal pot tick 37693: place -273.17 755.00 344.73 mm, turn -162.90 degrees
+  END stack stack.Donnie.14 Sal pot tick 37693: place -271.21 755.00 341.58 mm, turn -165.08 degrees
+  END stack stack.You.0 Sal pot tick 37693: place -321.58 755.00 296.12 mm, turn -179.72 degrees
+  END stack stack.You.1 Sal pot tick 37693: place -268.13 755.00 342.48 mm, turn -164.79 degrees
+  END stack stack.You.6 Sal pot tick 37693: place -318.16 755.00 301.17 mm, turn 178.51 degrees
+  END stack stack.You.10 Sal pot tick 37693: place -322.80 755.00 301.19 mm, turn 178.92 degrees
+  END stack stack.You.13 Sal pot tick 37693: place -321.55 755.00 295.98 mm, turn 178.53 degrees
+  END stack stack.Vince.6 Sal pot tick 37693: place -272.04 755.00 343.34 mm, turn -164.31 degrees
+  END stack stack.Vince.12 Sal pot tick 37693: place -316.04 755.00 297.47 mm, turn -177.75 degrees
+  END stack stack.Vince.14 Sal pot tick 37693: place -321.43 755.00 297.05 mm, turn -178.97 degrees
+  END stack stack.Sal.13 Sal pot tick 37693: place -316.27 755.00 295.88 mm, turn -179.11 degrees
+  END stack stack.Sal.14 Sal pot tick 37693: place -270.27 755.00 347.86 mm, turn -162.78 degrees
+  END stack stack.You.15 Sal pot tick 37693: place -272.92 755.00 345.66 mm, turn -163.85 degrees
+  END stack stack.You.18 Sal pot tick 37693: place -319.30 755.00 301.86 mm, turn -179.34 degrees
+  END stack stack.Donnie.16 Sal pot tick 37693: place -273.79 755.00 347.03 mm, turn -162.97 degrees
+  END stack stack.Donnie.19 Sal pot tick 37693: place -322.92 755.00 295.32 mm, turn -177.95 degrees
+  END stack stack.Vince.4 Vince ante tick 38077: place -15.29 749.00 9.50 mm, turn -136.13 degrees
+  END stack stack.Donnie.35 Donnie bet tick 40492: place -9.11 773.00 -46.74 mm, turn -150.59 degrees
+  END stack stack.Vince.4 Donnie pot tick 41067: place 339.03 791.00 10.58 mm, turn 88.59 degrees
+  END stack stack.Donnie.35 Donnie pot tick 41067: place 389.14 791.00 66.26 mm, turn 106.03 degrees
+  END stack stack.You.3 Vince ante tick 41408: place -15.29 749.00 9.50 mm, turn -136.13 degrees
+  END stack stack.Donnie.38 Donnie bet tick 44654: place -61.44 785.00 27.60 mm, turn -134.34 degrees
+  END stack stack.Donnie.4 Donnie pot tick 47610: place 385.08 821.00 71.66 mm, turn 105.15 degrees
+  END stack stack.You.3 Donnie pot tick 47610: place 389.03 809.00 70.75 mm, turn 103.30 degrees
+  END stack stack.Vince.10 Donnie pot tick 47610: place 386.84 797.00 67.76 mm, turn 104.40 degrees
+  END stack stack.Donnie.38 Donnie pot tick 47610: place 386.24 791.00 67.44 mm, turn 102.86 degrees
+  END stack stack.Vince.5 Vince ante tick 47955: place -15.29 749.00 9.50 mm, turn -136.13 degrees
+  END stack stack.Sal.5 Sal call tick 51573: place -38.53 785.00 -70.68 mm, turn -168.21 degrees
+  END stack stack.Donnie.1 Sal pot tick 52579: place -322.32 809.00 295.53 mm, turn -178.83 degrees
+  END stack stack.You.9 Sal pot tick 52579: place -319.33 809.00 301.24 mm, turn -179.10 degrees
+  END stack stack.You.10 Sal pot tick 52579: place -269.33 815.00 347.41 mm, turn -165.54 degrees
+  END stack stack.You.13 Sal pot tick 52579: place -323.14 809.00 295.48 mm, turn 178.34 degrees
+  END stack stack.Vince.9 Sal pot tick 52579: place -322.83 809.00 296.08 mm, turn -178.80 degrees
+  END stack stack.Vince.12 Sal pot tick 52579: place -318.64 809.00 294.63 mm, turn 178.99 degrees
+  END stack stack.Sal.6 Sal pot tick 52579: place -321.15 809.00 299.62 mm, turn 179.44 degrees
+  END stack stack.Sal.7 Sal pot tick 52579: place -270.62 815.00 345.77 mm, turn -163.14 degrees
+  END stack stack.Sal.8 Sal pot tick 52579: place -319.36 809.00 296.28 mm, turn -179.58 degrees
+  END stack stack.Sal.12 Sal pot tick 52579: place -266.49 815.00 340.09 mm, turn -165.68 degrees
+  END stack stack.Donnie.15 Sal pot tick 52579: place -317.31 809.00 299.69 mm, turn 178.04 degrees
+  END stack stack.Donnie.18 Sal pot tick 52579: place -273.91 815.00 344.85 mm, turn -163.43 degrees
+  END stack stack.You.14 Vince ante tick 52956: place -15.29 749.00 9.50 mm, turn -136.13 degrees
+  END stack stack.Vince.8 Vince call tick 54457: place -9.11 767.00 -46.74 mm, turn -150.59 degrees
+  END stack stack.Vince.13 Donnie bet tick 55736: place -61.44 779.00 27.60 mm, turn -134.34 degrees
+  END stack stack.Donnie.12 Donnie call tick 56621: place -17.42 803.00 -91.86 mm, turn -94.51 degrees
+  END stack stack.Donnie.6 Donnie pot tick 57727: place 345.23 839.00 8.10 mm, turn 89.50 degrees
+  END stack stack.Donnie.12 Donnie pot tick 57727: place 340.95 821.00 5.79 mm, turn 89.28 degrees
+  END stack stack.You.4 Donnie pot tick 57727: place 391.40 845.00 68.61 mm, turn 102.02 degrees
+  END stack stack.You.14 Donnie pot tick 57727: place 339.91 833.00 8.95 mm, turn 91.38 degrees
+  END stack stack.Vince.8 Donnie pot tick 57727: place 342.55 839.00 7.08 mm, turn 88.31 degrees
+  END stack stack.Vince.9 Donnie pot tick 57727: place 388.82 815.00 67.85 mm, turn 103.60 degrees
+  END stack stack.Vince.13 Donnie pot tick 57727: place 341.34 839.00 5.85 mm, turn 87.83 degrees
+  END stack stack.Sal.17 Donnie pot tick 57727: place 388.81 827.00 69.10 mm, turn 104.69 degrees
+  END stack stack.Sal.35 Sal call tick 61917: place -38.53 785.00 -70.68 mm, turn -168.21 degrees
+  END stack stack.You.4 Sal pot tick 63121: place -319.33 833.00 301.24 mm, turn -179.10 degrees
+  END stack stack.You.14 Sal pot tick 63121: place -267.00 827.00 342.01 mm, turn -166.13 degrees
+  END stack stack.Sal.6 Sal pot tick 63121: place -319.36 833.00 296.28 mm, turn -179.58 degrees
+  END stack stack.Sal.12 Sal pot tick 63121: place -269.95 827.00 340.87 mm, turn -164.61 degrees
+  END stack stack.Donnie.18 Sal pot tick 63121: place -317.31 833.00 299.69 mm, turn 178.04 degrees
+  END stack stack.Donnie.39 Sal pot tick 63121: place -273.91 827.00 344.85 mm, turn -163.43 degrees
+  END stack stack.Vince.15 Sal pot tick 63121: place -318.64 833.00 294.63 mm, turn 178.99 degrees
+  END stack stack.Vince.17 Sal pot tick 63121: place -322.83 833.00 296.08 mm, turn -178.80 degrees
+  END stack stack.Sal.20 Sal pot tick 63121: place -266.49 827.00 340.09 mm, turn -165.68 degrees
+  END stack stack.Sal.35 Sal pot tick 63121: place -317.47 833.00 300.56 mm, turn 179.94 degrees
+  END stack stack.Vince.20 Vince ante tick 63498: place -15.29 749.00 9.50 mm, turn -136.13 degrees
+  END stack stack.Donnie.4 Sal pot tick 68222: place -266.33 863.00 346.36 mm, turn -166.11 degrees
+  END stack stack.You.2 Sal pot tick 68222: place -267.00 863.00 342.01 mm, turn -166.13 degrees
+  END stack stack.Sal.8 Sal pot tick 68222: place -271.65 863.00 344.78 mm, turn -165.42 degrees
+  END stack stack.Sal.9 Sal pot tick 68222: place -318.64 869.00 294.63 mm, turn 178.99 degrees
+  END stack stack.Vince.19 Sal pot tick 68222: place -269.33 863.00 347.41 mm, turn -165.54 degrees
+  END stack stack.Sal.20 Sal pot tick 68222: place -317.31 869.00 299.69 mm, turn 178.04 degrees
+  END stack stack.Sal.27 Sal pot tick 68222: place -273.91 863.00 344.85 mm, turn -163.43 degrees
+  END stack stack.Sal.33 Sal pot tick 68222: place -317.47 869.00 300.56 mm, turn 179.94 degrees
+  END stack stack.Sal.34 Sal pot tick 68222: place -269.17 863.00 346.41 mm, turn -164.18 degrees
+  END stack stack.Sal.39 Sal pot tick 68222: place -270.62 863.00 345.77 mm, turn -163.14 degrees
+  END stack stack.Vince.20 Sal pot tick 68222: place -323.14 869.00 295.48 mm, turn 178.34 degrees
+  END stack stack.Vince.39 Vince ante tick 68567: place -15.29 749.00 9.50 mm, turn -136.13 degrees
+stack: (c) 0 ways that ask whole turns and are drawn going (0 ticks): 0 are not drawn by the line's rule on every tick, the largest miss 0.0000 degrees
+card: 893 ways by a man's hand, 510 that ask no whole turn (510 drawn going, 40 a half turn apart); (a) by the world's numbers 32 turn more than a half turn where the shorter way ends the same; AS DRAWN 0 are off the shorter arc on one tick or more (none)
+card: (b) 893 ways with an end read: the drawn turn at the end is toYaw to 0.0000 degrees at the most
+  END card card.8 Sal discard tick 6333: place 145.00 741.35 -200.00 mm, turn -17.00 degrees
+  END card card.44 Sal discard tick 6333: place 165.00 741.65 -240.00 mm, turn -30.00 degrees
+  END card card.25 Sal discard tick 10715: place 145.00 743.15 -200.00 mm, turn -17.00 degrees
+  END card card.47 Sal discard tick 10715: place 165.00 743.45 -240.00 mm, turn -30.00 degrees
+  END card card.13 Sal fold tick 15741: place 165.00 741.05 -240.00 mm, turn -30.00 degrees
+  END card card.32 Sal fold tick 15741: place 165.00 740.15 -240.00 mm, turn -30.00 degrees
+  END card card.36 Sal fold tick 15741: place 145.00 740.75 -200.00 mm, turn -17.00 degrees
+  END card card.3 Sal discard tick 21877: place 165.00 743.15 -240.00 mm, turn -30.00 degrees
+  END card card.24 Sal discard tick 21877: place 145.00 743.75 -200.00 mm, turn -17.00 degrees
+  END card card.4 Sal fold tick 24829: place 165.00 740.15 -240.00 mm, turn -30.00 degrees
+  END card card.35 Sal fold tick 24829: place 165.00 741.05 -240.00 mm, turn -30.00 degrees
+  END card card.40 Sal fold tick 24829: place 145.00 740.75 -200.00 mm, turn -17.00 degrees
+  END card card.11 Sal fold tick 30226: place 145.00 742.85 -200.00 mm, turn -17.00 degrees
+  END card card.21 Sal fold tick 30226: place 145.00 742.55 -200.00 mm, turn -17.00 degrees
+  END card card.42 Sal fold tick 30226: place 165.00 743.15 -240.00 mm, turn -30.00 degrees
+  END card card.47 Sal fold tick 30226: place 165.00 742.25 -240.00 mm, turn -30.00 degrees
+  END card card.23 Sal discard tick 35219: place 145.00 741.95 -200.00 mm, turn -17.00 degrees
+  END card card.33 Sal discard tick 35219: place 165.00 742.25 -240.00 mm, turn -30.00 degrees
+  END card card.12 Sal fold tick 36145: place 145.00 743.45 -200.00 mm, turn -17.00 degrees
+  END card card.26 Sal fold tick 36145: place 145.00 742.55 -200.00 mm, turn -17.00 degrees
+  END card card.31 Sal fold tick 36145: place 165.00 742.85 -240.00 mm, turn -30.00 degrees
+  END card card.0 Sal fold tick 39793: place 145.00 741.65 -200.00 mm, turn -17.00 degrees
+  END card card.17 Sal fold tick 39793: place 145.00 742.85 -200.00 mm, turn -17.00 degrees
+  END card card.31 Sal fold tick 39793: place 165.00 741.95 -240.00 mm, turn -30.00 degrees
+  END card card.14 Sal discard tick 50651: place 145.00 742.85 -200.00 mm, turn -17.00 degrees
+  END card card.29 Sal discard tick 50651: place 165.00 742.55 -240.00 mm, turn -30.00 degrees
+  END card card.4 Sal discard tick 55522: place 145.00 741.35 -200.00 mm, turn -17.00 degrees
+  END card card.18 Sal discard tick 55522: place 165.00 741.65 -240.00 mm, turn -30.00 degrees
+  END card card.26 Sal discard tick 61183: place 165.00 742.55 -240.00 mm, turn -30.00 degrees
+  END card card.30 Sal discard tick 61183: place 145.00 742.85 -200.00 mm, turn -17.00 degrees
+  END card card.4 Sal discard tick 66061: place 165.00 743.15 -240.00 mm, turn -30.00 degrees
+  END card card.21 Sal discard tick 66061: place 145.00 742.85 -200.00 mm, turn -17.00 degrees
+card: (c) 383 ways that ask whole turns and are drawn going (3158 ticks): 0 are not drawn by the line's rule on every tick, the largest miss 0.0000 degrees
+
+ ✓ |unit| tests/table.turnshort.test.ts (2 tests) 31827ms
+     ✓ night.first, seed 2, 70000 ticks, the made-up giver at the three seats: (a) no way of a stack or a card that asks no whole turn is drawn off the shorter arc between its two turns; (b) every way ends at toYaw; (c) a way that asks whole turns is drawn as the line draws it  15867ms
+     ✓ night.first, seed 1987, 70000 ticks, the made-up giver at the three seats: (a) no way of a stack or a card that asks no whole turn is drawn off the shorter arc between its two turns; (b) every way ends at toYaw; (c) a way that asks whole turns is drawn as the line draws it  15958ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  09:15:14
+   Duration  34.10s (transform 1.66s, setup 0ms, import 2.11s, tests 31.83s, environment 0ms)
+
+exit 0 seconds 36; / free 1860 MB; END 2:15:49 AM; least available 6988 MB

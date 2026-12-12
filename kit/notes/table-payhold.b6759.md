@@ -1241,3 +1241,33 @@ If a line falls it is said as fallen with its number; no cause beyond the print.
   print; the list stops and I mail. By B6892 (3) a start ended by its bound alone, with no reading, may go once
   more at 1.5 times the bound.
 - Scratch: nothing offered, named or laid; no bar called MET by any of it; no test, bar, pin or limit changed.
+
+### 31.6 What (d) gave on 37c5b713 (MEASURED; prints kit/notes/b6759/d.37c5b713.*.out.txt, runner d.sh.txt)
+- Ten starts, each its own, one process at a time, 2:13:34 to 2:30:47 AM, each on
+  37c5b7135897a51398f4d6672874de3ca6be3b16 (the rows with 0 changes, the reads with the one untracked probe);
+  the list did not stop (stop 0); the tree is clean after it. Root 1,860 MB at each end line.
+  | start | forecast | MEASURED | seconds (forecast; bound) |
+  | tests/table.touchlate | 6 of 6 | 6 passed of 6, exit 0 | 99 (100; 125) |
+  | tests/table.turnshort | 2 of 2 | 2 passed of 2, exit 0 | 36 (35; 44) |
+  | tests/table.twonights | 2 of 2 | 2 passed of 2, exit 0 | 195 (196; 245) |
+  | tests/table.loosesteps | 1 of 1, 0 over 60 mm by the table | 1 passed of 1, exit 0; over 60 mm by the table 0 | 198 (196; 245) |
+  | read, seed 2 Donnie | exit 0 | exit 0 | 65 (67; 84) |
+  | read, seed 3 Vince | exit 0 | exit 0 | 44 (42; 53) |
+  | read, seed 3 Donnie | exit 0 | exit 0 | 119 (119; 149) |
+  | read, seed 1987 Donnie | exit 0 | exit 0 | 54 (54; 68) |
+  | read, seed 1987 Vince, the ante | exit 0 | exit 0 | 95 (92; 115) |
+  | read, seed 1987 Vince, the call | exit 0 | exit 0 | 127 (133; 166) |
+  By sum 528 s and 504 s, 1,032 s (forecast 1,034). No start was ended by its bound. No forecast line fell.
+- The six reads: the wrist's largest step in each span 52.1, 57.8, 55.5, 52.3, 55.7, 57.8 mm; 0 over 60 mm, six
+  of six. The ticks of hold, action and push unchanged.
+- What was NOT forecast, now read: each of the six prints on 37c5b713 is the same as its print on 058b0574 in
+  every tick line of the probe (`diff` of the lines that begin "ZZW" and a tick: 0 lines of 523, 211, 683, 683,
+  202 and 279). So by the probe the wrist's numbers and each stack's world place are those of 058b0574 to the
+  letter. The probe prints a stack's world place, not its drawn place; the drawn place is NOT READ here.
+- "HELD MORE" lines: 0 in the six probe prints, 0 in touchlate, turnshort and twonights; 2 in loosesteps (the
+  whole night of seed 2 as drawn): stack.Donnie.20 and stack.Donnie.21 since 47,408, each "more 0 (the slice's
+  late 3, the giver's 3)". No line with more not 0 in any of the ten prints.
+- This calls no bar MET. Scratch: nothing offered, named or laid.
+- NOT READ on 37c5b713: tests/table.payhold (which touch it prints for Vince's ante of seed 1987; one start,
+  28 s, bound 35); tests/table.handsteps and tests/table.touchtick; the type check; any row of tests/men.*;
+  a stack's drawn place; a whole night of seed 3 or of seed 1987 as drawn.
