@@ -788,6 +788,39 @@ points to a block at its foot. Nothing is built.
     an older line of mine says no record of his holds or reads
     a frame, read it so. No number of a read is touched.
 
+99. Added 7:19 PM MT: WHERE the further-off points lie, every frame
+    of Donnie's 170 line files, film ecafd11e (A) against the
+    scratch 13409779 (B), tallies by point (my reader where_
+    the_further_off_points_lie_on_two_files_over_every_frame_
+    of_donnies_line_files.py; record b6437/b6635_where_the_
+    further_off_points_lie_film_ecafd11e_against_scratch_
+    13409779_over_every_frame_of_donnies_line_files_join_
+    0743e0b4e.json; none of his found reads the shaded normal
+    at a frame). The box holds 849 skin points, 363 of them in
+    the two ends (x -40..-20 and 20..40, y -100..-78 mm). Of
+    147,399 point-frames further off on B by over 10 degrees,
+    141,934 lie in the ends (96.3 in 100); half are held by 20
+    points; 205 points in all. The 20 points with the most lie
+    at 6 places, |x| 35.5 to 38.4, y -91.5 to -89.9 mm (the
+    lips' corners). Over 90 degrees off: A 381,772 point-
+    frames, B 366,488; 99.5 in 100 of each in the ends. The
+    other way, further off on A than on B by over 10 degrees:
+    669,247 point-frames over 501 points. WL1 to WL5 held.
+    Forecasts 359 cells, 81 not held, 4 not judged. Not a
+    draw; nothing made, fitted, offered or called MET.
+100. Added 7:19 PM MT (B6672): the 466 rows with a stored normal of
+    length 0 are known since Dec 10 (my reader points_with_a_
+    normal_of_length_0_by_files.py, 67b4c2fd7; record ..._
+    standing_film.json): the lids' edges, used by linings'
+    triangles only (1,109 of the 7,856 that own no texels),
+    by no skin triangle. My off-by-point reads leave them out
+    (his shape_normals.py line 31, copied; and none stands in
+    the lips' box). The second mouth's builder's 12,499 rows
+    and 22,333 triangles are the join's own film head's
+    (db9ba1f1, by a line of my own), not ecafd11e's or
+    13409779's (15,756 and 26,531). What the page draws at
+    those rows: UNKNOWN.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

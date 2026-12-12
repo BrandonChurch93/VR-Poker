@@ -4946,3 +4946,75 @@ holding the phrase; rg finds it in the one page's items 96 and 97,
 the ES read, the NOT MET list and the 7:05 PM mail, not in the state
 note. Both set right above. Wrong word 59 is set right in place in
 those papers by this commit; the mail's words stand as sent.
+
+### The WL read, run 7:10 to 7:17 PM MT Dec 11 (6 min 38 s, one process); written 7:18 PM MT
+
+Two files, his arithmetic copied, tallies by point; no head file
+made or changed; it calls nothing MET. TIER film, NOT FITTED. Reader
+as committed at 461053ec3, not changed, run once. Record:
+`b6437/b6635_where_the_further_off_points_lie_film_ecafd11e_against_scratch_13409779_over_every_frame_of_donnies_line_files_join_0743e0b4e.json`.
+Both heads read back the same after (ecafd11e, 13409779). A =
+ecafd11e as it stands; B = the scratch. The lips' box holds 849 skin
+points; 799 are moved in some frame; the two ends hold 363 of the 849
+(42.8 in 100). A point-frame is one point in one frame.
+Read against his records: none found reads the shaded normal at a
+frame of a line file or keeps a tally by point (the search of the WL
+forecast above).
+
+- WL1 HELD: 29,126 frames move the box; point-frames over 10
+  degrees off: A 7,959,024, B 6,543,011: the every-frame record's.
+- WL2 HELD: point-frames further off on B by over 10 degrees:
+  147,399; in the two ends 141,934 (96.3 in 100).
+- WL3 HELD: point-frames over 90 degrees off: A 381,772, in the
+  ends 379,877 (99.5 in 100); B 366,488, in the ends 364,631 (99.5).
+- WL4 HELD: half of the further-off point-frames are held by 20
+  points.
+- WL5 HELD: 205 points read further off on B by over 10 degrees in
+  some frame (161 of them in the ends).
+
+Beside the forecast, same record: the 20 points with the most such
+frames all lie in the ends, at 6 places, |x| 35.5 to 38.4 mm, y
+-91.5 to -89.9 mm (the lips' corners), 10 on each side; the most at
+one point 4,833 frames. The other way, further off on A (ecafd11e)
+than on B by over 10 degrees: 669,247 point-frames over 501 points,
+74.2 in 100 in the ends. Over 90 degrees off in some frame: 137
+points on A, 137 on B; half of those point-frames held by 16 points
+on each.
+
+Forecast tally after WL: 359 cells, 81 not held, 4 not judged.
+
+### B6672: the 466 rows with a stored normal of length 0 (by file; no draw)
+
+- Known to me since Dec 10: my committed reader
+  points_with_a_normal_of_length_0_by_files.py (67b4c2fd7), record
+  points_with_a_normal_of_length_0_by_files_standing_film.json: on
+  ecafd11e's draw "head" 466 of 15,756 points; 1,109 of 26,531
+  triangles use one; box -61.4, -5.6, -8.9 to 59.5, 3.7, -2.3 mm.
+  Set down in NOT_MET.md ("the lids' edges"), the state note and in
+  this paper at 5:57 PM today.
+- Which part: the lids' edges, both eyes. No skin triangle (the
+  first 18,675, those that own texels, by donnie-head.film.json)
+  uses one; all 1,109 triangles are among the 7,856 that own no
+  texels (the linings). By a line of my own today, NOT a committed
+  reader: the scratch 13409779 holds the same 466 and 1,109; none of
+  the 466 lies in the lips' box; 31 shapes move one or more of them
+  by 0.05 mm or more (eyeBlink, eyeLook, eyeSquint, eyeWide among
+  them; the rest of the 31 not listed here).
+- My off-by-point reads LEAVE THEM OUT, twice over: his
+  shape_normals.py line 31 (copied in mine) takes skin points only
+  and drops a point whose stored normal is under 1e-6 long; and my
+  reads are of the lips' box, where none of them stands.
+- Not the same by file: the second mouth's builder's counts as the
+  lead passed them are 12,499 rows and 22,333 triangles; my files'
+  draw "head" reads 15,756 points and 26,531 triangles on ecafd11e
+  and on 13409779 both. Read after (7:19 PM MT), by a line of my own,
+  NOT a committed reader, on the join's tree 0743e0b4e:
+  public/assets/men/donnie-head.film.glb (sha256 db9ba1f1,
+  7,731,296 B) reads on its draw "head" 12,499 rows, 22,333
+  triangles, 466 normals of length 0: his three numbers. So his
+  base is the join's own film head, not ecafd11e; and 13409779 as
+  it stands on my branch (15,756 rows) is not row for row a head of
+  12,499 rows. By what step he came from the one to the other is
+  UNKNOWN to me; I have not read his file. The join's rough
+  (6d6ee6fb) reads 6,785 rows, 11,840 triangles, 248 of length 0.
+- What the page draws at those rows: UNKNOWN (no draw of mine).

@@ -5875,3 +5875,11 @@ in full: B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md.
   records of his DO read frames of line files (px of a draw;
   the faces files' jaw); none found reads the shaded normal at
   a frame of a line file. Wrong words through 61.
+- 7:19 PM MT Dec 11: on the scratch 13409779 against ecafd11e, over
+  every frame of Donnie's line files, 147,399 point-frames in
+  the lips' box read further off by over 10 degrees, 141,934 of
+  them in the two ends, half held by 20 points at the lips'
+  corners (my reader; his arithmetic copied; not a draw). The
+  466 rows of normal length 0 (the lids' edges): not mended;
+  what the page draws there UNKNOWN. Forecasts: 359 cells, 81
+  not held, 4 not judged.

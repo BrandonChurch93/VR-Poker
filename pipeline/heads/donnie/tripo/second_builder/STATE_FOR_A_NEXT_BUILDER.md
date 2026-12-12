@@ -2308,3 +2308,13 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   written unread. One page items through 98. The WL read
   (where the further-off points lie) is running; forecast WL1
   to WL5 in the (4) paper.
+- 7:19 PM MT Dec 11: the WL read ran (6 min 38 s): where the
+  further-off points lie, by point, ecafd11e against the
+  scratch 13409779 (record b6437/b6635_where_the_further_off_
+  points_lie_...json): 96.3 in 100 of the further-off
+  point-frames lie in the two ends; half are held by 20
+  points at the lips' corners. WL1 to WL5 held. Forecasts 359
+  cells, 81 not held, 4 not judged. B6672 came 7:16 PM: the
+  466 rows of normal length 0 (answer in the (4) paper's end
+  and the one page's item 100). One page items through 100.
+  Next mail 7:31 PM.
