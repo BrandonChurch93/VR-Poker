@@ -1,0 +1,16 @@
+K7071 a SAME AS READ (i): committed alone 22, scratch alone 150, in both 3826 of which not the same to 0.001 mm 0
+K7071 c THE 22: their move against the rule's turn of 26 deg made from where they rest now: apart 16.10 to 16.10 mm; made from 36 mm higher (y 1045.00 mm): apart 0.00 to 0.00 mm; cream points at their level in the file 182, of them moved 22; cream points at 1,045.0 mm 202
+K7071 a E the committed file: active 1520, over 1.5x 0, worst 1.070x (sal_body[6429-6430] rest 4.11 mm, full 4.40 mm)
+K7071 a E the scratch copy (the trial: 150 carried, the 22 still): active 1619, over 1.5x 17, worst 3.976x (sal_body[4804-4805] rest 3.00 mm, full 11.93 mm)
+K7071 a E the scratch copy with the 150 put back to rest (what the script of record alone bakes: the 22 still): active 1520, over 1.5x 0, worst 1.070x (sal_body[6429-6430] rest 4.11 mm, full 4.40 mm)
+K7071 a E the scratch copy with the 22 given the committed file's move (the carry alone on the file of record): active 1619, over 1.5x 17, worst 3.976x (sal_body[4804-4805] rest 3.00 mm, full 11.93 mm)
+K7071 a WHO the scratch copy: edges over 1.5x 17: with an end among the 22: 0; with an end among the 150: 17; with both kinds: 0; with neither: 0
+K7071 a WHO the scratch copy, by the two ends: one of the 150 / one of the 150: 11; one of the 150 / still: 6
+K7071 a WHO the scratch copy, the five worst: 3.976x [4804-4805] one of the 150 / one of the 150; 3.976x [4807-4810] one of the 150 / one of the 150; 3.837x [4987-4988] one of the 150 / one of the 150; 3.837x [4990-4993] one of the 150 / one of the 150; 2.814x [4808-4809] one of the 150 / one of the 150
+K7071 a WHO the 150 put back: edges over 1.5x 0: with an end among the 22: 0; with an end among the 150: 0; with both kinds: 0; with neither: 0
+K7071 a WHO the 150 put back, by the two ends: 
+K7071 a WHO the 150 put back, the five worst: 1.070x [7477-7478] turned in both files / turned in both files; 1.070x [6429-6430] turned in both files / turned in both files; 1.062x [6427-6428] turned in both files / turned in both files; 1.062x [7479-7480] turned in both files / turned in both files; 1.061x [6447-6448] turned in both files / turned in both files
+K7071 a WHO the 22 given their move: edges over 1.5x 17: with an end among the 22: 0; with an end among the 150: 17; with both kinds: 0; with neither: 0
+K7071 a WHO the 22 given their move, by the two ends: one of the 150 / one of the 150: 11; one of the 150 / still: 6
+K7071 a WHO the 22 given their move, the five worst: 3.976x [4804-4805] one of the 150 / one of the 150; 3.976x [4807-4810] one of the 150 / one of the 150; 3.837x [4987-4988] one of the 150 / one of the 150; 3.837x [4990-4993] one of the 150 / one of the 150; 2.814x [4808-4809] one of the 150 / one of the 150
+K7071 a SECONDS 0.1

@@ -1,0 +1,7 @@
+[film] wingDeg=26 knot=(26deg,-18mm,-17mm) chest=(-16mm,-16mm) | verts={LW:2202,RW:2197,chest:848,knot:1344} | 6702452 -> 6798440 B
+[rough] THE TRIAL: vest points carried 150 (whole 99), most 55.47 mm; turned wing points +x 821, -x 842
+[rough] wingDeg=26 knot=(26deg,-18mm,-17mm) chest=(-16mm,-16mm) | verts={LW:821,RW:842,chest:317,knot:1846} | 4391100 -> 4447196 B
+committed: 0b7ed72fffc0728c e173dd0daae5b451 
+scratch:   a0ab8a08f48b403e b0761dd0c941d71c 
+6798440 sal-body.film.glb
+4447196 sal-body.rough.glb

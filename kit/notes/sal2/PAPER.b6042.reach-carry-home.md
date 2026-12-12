@@ -6324,6 +6324,50 @@ WHAT FOLLOWS: every number of mine for "the tip at -x" on rough (96.87 mm; under
 
 Named on paper only, not made: (a) a python read of the 17 edges over 1.5x on a fresh scratch bake against the 22 and the 150 (needs a scratch bake: a start); (b) a read of the wing's own point at -x (7,255) against the vest at the five weights (a unit read: a start); (c) by file, what in the cap's making gave the 22 points their move.
 
+## 82. B7071: WHAT MOVED THE 22; THE WING'S OWN POINT AT -x AGAINST THE VEST; THE 17 EDGES ARE THE CARRY'S (written 10:08 AM MT, Dec 12; root 2180 MB)
+
+Said first at bff76519 (with (c) by file). One at a time; no page; the two rows of record not run.
+
+### 82.1 (c) What in the cap's making moved the 22: nothing; the yield's bake did, before the cap went down
+- By file: scripts/lower-sal-shirt-cap.mts writes the height at rest of 182 cream points and "nothing else in the file"; the made depth is 36 mm (rough.cap.json); 1,045 - 36 = 1,009.0 mm, the 22's height. The yield was baked Dec 7, 01:36 and 03:35; the cap went down after (Dec 7 21:30, 23:00; Dec 9 15:00); no bake of the yield stands after it in the rough body's log.
+- MEASURED (the line of (a)'s read, bash /dev/shm/b7071/e.sh): the 22's moves are the rule's turn of 26 deg made from 36 mm higher (y 1,045.00 mm) to 0.00 mm, every one; from where they rest now they are 16.10 mm apart from it. Cream points at their level 182, of them moved 22.
+- So: the 22 are cap points the bake of Dec 7 turned with the left wing while they stood at 1,045 mm; the cap's making took their rest down 36 mm and left the move. Today's script finds them over 25 mm from the film's wing and leaves them still. RECKONED no longer; the dates are by file and the turn is MEASURED.
+- MEASURED beside it: the edges' measure counts 1,520 active edges with the 22 moved and 1,520 with them still: no edge it counts has an end among the 22. Whether the 22 are drawn at all: NOT READ.
+
+### 82.2 (b) ONE unit read: the wing's own point at -x (MEASURED: bash /dev/shm/b7071/w.sh)
+Exit 0, 32 s inside 120; root 2,180 before, lowest 2,175, 2,180 after; 48 lines, prints/b7071/wing-points.b7071.txt; the reader out of tests/ after. Tree at rest, the committed files.
+| rough, under the vest, mm (both pose groups the same) | weight 0 | 0.25 | 0.5 | 0.75 | 1 |
+|---|---|---|---|---|---|
+| the wing's own point at +x, point 6,204 (move 67.18 mm) | not | not | 6.73 | 14.62 | 23.17 |
+| the wing's own point at -x, point 7,255 (move 67.18 mm) | not | not | 5.50 | 13.37 | 23.35 |
+| the corner moved most at -x, point 1,599 (move 96.87 mm), the stray triangle's | not | not | 15.06 | 32.42 | 49.37 |
+- Film, the wing's own points 5,522 and 7,719 (67.88 mm): under the vest at weight 0.5 alone, 8.68 mm (+x) and 7.59 mm (-x); not under at 0, 0.25, 0.75 or 1.
+- Every C line and every count of corners as B7040's print (diff: none).
+So on rough the wing's point goes under the vest from weight 0.5 up on both sides alike, 23.17 and 23.35 mm at the full weight.
+
+### 82.3 (a) ONE scratch bake and ONE python read of the edges
+The bake (MEASURED: bash /dev/shm/b7071/b.sh): exit 0, 2 s inside 120; root 2,180 to 2,169; the print as B7054's (150 carried, 99 whole, the most 55.47 mm); the same bytes as that bake (sha rough a0ab8a08f48b403e, film b0761dd0c941d71c). The read (MEASURED: bash /dev/shm/b7071/e.sh): exit 0, 1 s inside 120; root 2,169, lowest 2,169; 16 lines, prints/b7071/edges.b7071.txt.
+| sal_body, rough, the edges' measure in python | active | over 1.5x | worst |
+|---|---|---|---|
+| the committed file (the row's own print: 1,520; 1.070x) | 1,520 | 0 | 1.070x |
+| the trial's copy: 150 carried, the 22 still (my reader's print: 1,619; 17; 3.976x) | 1,619 | 17 | 3.976x, edge 4804-4805 |
+| the copy with the 150 put back to rest: the script of record alone | 1,520 | 0 | 1.070x |
+| the copy with the 22 given the file's move: the carry alone | 1,619 | 17 | 3.976x, edge 4804-4805 |
+- The python measure gives the row's print on the committed file and my reader's on the copy, so it is the row's measure.
+- All 17 edges over 1.5x have an end among the 150 carried; none has an end among the 22. By the two ends: carried and carried 11; carried and still 6. The five worst (3.976x twice, 3.837x twice, 2.814x) all join two carried points.
+- So the 17 are the carry's, every one; the rebake's leaving the 22 still makes none. My word of 9:18, taken back to RECKONED at 9:41, is MEASURED now. A run of the script of record alone would read 0 over, 1.070x, by this measure; the row itself not run.
+
+### 82.4 The trial's copies removed, by name
+/tmp/b7071/out/sal-body.rough.glb (4,447,196 bytes), /tmp/b7071/out/sal-body.film.glb (6,798,440 bytes), and the folders left empty, /tmp/b7071/out and /tmp/b7071. Root 2,169 to 2,180 MB. The tree at rest on ff16c96a, status 0; the committed files' sha as they were.
+
+### 82.5 Forecast against result
+- (c): the 22's moves the turn from 36 mm higher to 0.01 mm: hit (0.00). Cream at their level 182, moved 22: hit. Cream left at 1,045.0 mm, 5: MISS, 202 by my colour gate (0.02 wide), which is not the cap's own rule; no count of the cap's is claimed from it.
+- (b): seconds 25 to 45: hit, 32. Root's low 2 to 6 MB under: hit, 5. The points and moves: hit, all (6,204; 7,255; 1,599; 5,522; 7,719). +x and the stray corner as section 79: hit. Point 7,255: not, not, then within 5 mm of +x: hit (1.23, 1.25, 0.18 mm apart). Film not under at 0.75 or 1: hit. C lines and counts: hit.
+- (a): bake 1 to 5 s: hit, 2. Root 11 MB: hit. The same bytes: hit. Read 1 to 5 s: hit, 1. As read (i): hit. The measure on both files: hit. The 150 put back: 0 over: hit. The carry alone: 17, 3.976x, the same edge, all with an end among the 150, none among the 22: hit.
+
+### 82.6 What stands on paper for the vote (81.5), with these two reads
+Line 1 stands: the one triangle of point 1,599 to "none" takes the stray corner out and nothing else from -x. It changes neither number that matters here: the wing's own point is under the vest by 23.35 mm at the full weight with or without it. Line 2 gains its answer: the 22 are the bake's own of Dec 7, left behind by the cap; the script of record does not make them. Line 3 stands. Nothing granted, no script changed.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -6603,3 +6647,5 @@ ADDED Dec 12 (section 79, B7040): the collar's weight held at 0, 0.25, 0.5, 0.75
 ADDED Dec 12 (section 80, B7054): root made (90 scripts and notes pushed, then 380 trial bakes and raw arrays of /tmp/k/slab and gap removed: root 1,669 to 2,180 MB). The shape's first scratch trial (vest points beside each wing carried with the wing's plate, rough alone; one bake under /tmp, one read): the edges' own measure reads 3.976x on the rough copy (17 edges over 1.5x), the -x tip stays 49.37 mm under the vest, the +x tip 7.18 mm; the jaw's clearances the same; the rows of record not run and standing. The trial as baked does not do what was meant. Nothing committed of the two files, nothing named.
 
 ADDED Dec 12 (section 81, B7062): two reads by file. (i) Today's script does not bake the same rough points the committed file carries: 22 light points on +x at y 1,009.0 mm move in the file alone (not the rule's turn; the file was last written by the cap's making, Dec 9); all 3,826 others are the same to 0.001 mm; so the trial's rough copy differed by 22 left still as well as 150 carried, and whether its 17 edges over 1.5x are the carry's or the rebake's is NOT READ. (ii) The corner I named the tip at -x (point 1,599, 96.87 mm) is a corner of one stray triangle, 92.38 mm from the film's wing; the wing's own point at -x (7,255) moves 67.18 mm as +x; every number of mine for the tip at -x under the vest was the stray corner's. The trial's two copies removed by name; root 2,180 MB.
+
+ADDED Dec 12 (section 82, B7071): (c) the 22 points are cap points the yield's bake of Dec 7 turned with the left wing at 1,045 mm; the cap's making took their rest 36 mm down and left the move (their moves are the rule's turn from 36 mm higher to 0.00 mm). (b) The wing's own point at -x on rough (7,255) goes under the vest 5.50, 13.37, 23.35 mm at weights 0.5, 0.75, 1, as +x (6.73, 14.62, 23.17). (a) All 17 edges over 1.5x on the trial's copy are the carry's (11 between two carried points, 6 between a carried and a still one); none touches the 22; the script of record alone would read 0 over, 1.070x. The copies removed by name; root 2,180 MB.
