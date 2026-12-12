@@ -2245,6 +2245,38 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   supposed. Nothing MET; no set picked or offered.
 - Tally: 583 cells, 130 not held, 5 not judged.
 
+182. Added 2:23 AM MT Dec 12: read NC by sum, NO head file made, NO
+  frame read (new reader one_face_rows_of_weight_1_scaled_
+  beside_rows_made_at_the_face_s_bytes_by_sum_no_file_made.py,
+  f69f56ec1; six records b6437/b6898_one_face_rows_of_weight_1_
+  scaled_beside_rows_made_at_the_bytes_{film,rough}_frownright_
+  136_nosesneerright_84_{two,frown,nosesneer}.json).
+  NOT FITTED, NO frame read, faces of my own making; mean off
+  degrees in the lips' box (points off over 30 degrees): no rows
+  / rows of weight 1 scaled by the weight / rows made at the
+  face's own weights and added, at the same points / the same at
+  every point.
+  Film ecafd11e, mouthFrownRight at 136 with noseSneerRight at
+  84 (620 points): 6.42 (14) / 8.73 (58) / 9.05 (48) / 8.56
+  (48). mouthFrownRight alone: 10.46 (53) / 3.67 (28) / 0.46 (0)
+  / 0.00 (0). noseSneerRight alone: 8.83 (45) / 4.30 (25) / 0.22
+  (0) / 0.00 (0).
+  Rough 0ede6f9a, the two together (364 points): 7.60 (17) /
+  10.65 (45) / 11.86 (40) / 11.37 (40). mouthFrownRight alone:
+  10.68 (29) / 3.74 (9) / 0.52 (0) / 0.00 (0). noseSneerRight
+  alone: 13.01 (34) / 7.66 (23) / 0.28 (0) / 0.00 (0).
+  So on both tiers, with the scaling of a row taken out (rows
+  made at the bytes), each shape alone reads under 1 degree off,
+  and the two added still read further off than no rows: by
+  this read the further off of this two stands with the adding
+  of the two rows, not with the scaling of a row nor with the
+  floor of 5 degrees. Why two added rows do not give the normal
+  wanted under both: NOT READ. The sums of rows made at the
+  bytes are sums no file format carries; no plan of a mend.
+  NC1 to NC4 HELD. Read against his records: none holds these.
+  No cause supposed. Nothing MET; no set picked or offered.
+- Tally: 587 cells, 130 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

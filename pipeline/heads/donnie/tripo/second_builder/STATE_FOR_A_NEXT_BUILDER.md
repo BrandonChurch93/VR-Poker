@@ -2716,3 +2716,13 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   read nearer with its row; together they read further off with
   rows than with none. Why: NOT READ. Tally 583 cells, 130 not
   held, 5 not judged.
+
+## Note of 2:23 AM MT Dec 12
+
+- Read NC (item 182; new reader one_face_rows_of_weight_1_
+  scaled_beside_rows_made_at_the_face_s_bytes_by_sum_no_file_
+  made.py, f69f56ec1; not to change; /dev/shm/s1/nc.sh;
+  seconds): for mouthFrownRight with noseSneerRight the further
+  off stands with the adding of the two rows, not with the
+  scaling of a row. Why past that: NOT READ. Tally 587 cells,
+  130 not held, 5 not judged.

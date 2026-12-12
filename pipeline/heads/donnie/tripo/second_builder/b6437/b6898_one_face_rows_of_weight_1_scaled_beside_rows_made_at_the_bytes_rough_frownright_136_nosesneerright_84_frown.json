@@ -1,0 +1,36 @@
+{
+ "tool": "one_face_rows_of_weight_1_scaled_beside_rows_made_at_the_face_s_bytes_by_sum_no_file_made.py",
+ "firstLine": "A SUM IN MEMORY; no head file made; no frame read; it calls nothing MET",
+ "head": "donnie-head.rough.glb",
+ "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "bytes": {
+  "mouthFrownRight": 136
+ },
+ "pointsOfTheBoxTheFaceMoves": 374,
+ "noRows": {
+  "meanOffDeg": 10.68,
+  "offOver10Deg": 85,
+  "offOver30Deg": 29
+ },
+ "rowsOfWeight1Scaled": {
+  "meanOffDeg": 3.74,
+  "offOver10Deg": 25,
+  "offOver30Deg": 9
+ },
+ "rowsMadeAtTheFacesWeightsAtTheSamePoints": {
+  "meanOffDeg": 0.52,
+  "offOver10Deg": 0,
+  "offOver30Deg": 0
+ },
+ "rowsMadeAtTheFacesWeightsAtEveryPoint": {
+  "meanOffDeg": 0.0,
+  "offOver10Deg": 0,
+  "offOver30Deg": 0
+ }
+}
