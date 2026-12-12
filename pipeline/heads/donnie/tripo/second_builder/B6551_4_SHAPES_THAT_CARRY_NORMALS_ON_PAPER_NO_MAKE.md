@@ -12647,3 +12647,61 @@ Read against his records: none holds these (sought before the
 forecast). Why: NOT READ. No cause supposed. Nothing MET; no set
 picked or offered.
 - Tally: 784 cells, 181 not held, 5 not judged.
+
+### By file, written 8:43 AM MT Dec 12: reads OL and OM by rows standing
+
+BY FILE, NO START, NO FORECAST (the four records of reads OL and
+OM were opened and the numbers seen before any forecast could be
+written; no cell is counted). What the records hold by HOW MANY
+ROWS STAND AT THE POINT IN THE FRAME (rows of any shape of the
+frame; key byRowsStandingAtThePointInTheFrame), rows fitted to
+the join's laugh at both 1, NOT FITTED, by sum:
+Sound and cue files, film ecafd11e (1,588,931 moved
+point-frames); rows standing: point-frames (in 100); mean off
+SCALED / by size / evenly:
+- 0: 62,119 (3.9); 1.907 each.
+- 1: 448,453 (28.2); 1.878 / 2.333 / 2.139.
+- 2: 680,619 (42.8); 3.297 / 4.336 / 3.86.
+- 3: 336,387 (21.2); 5.783 / 6.573 / 6.0.
+- 4: 52,881 (3.3); 4.189 / 4.169 / 4.545.
+- 5: 7,137 (0.4); 10.465 / 10.579 / 10.668.
+- 6: 1,119; 3.423 / 3.355 / 3.378. 7 or more: 216; 7.246 /
+  6.951 / 7.003.
+Sound and cue files, rough 0ede6f9a (883,213):
+- 1: 208,325 (23.6); 2.026 / 2.564 / 2.266.
+- 2: 352,481 (39.9); 3.706 / 5.891 / 5.151.
+- 3: 241,363 (27.3); 6.559 / 8.791 / 8.04.
+- 4: 43,545 (4.9); 7.863 / 6.48 / 6.614.
+- 5: 4,047 (0.5); 10.372 / 10.124 / 10.234.
+Lines, film (22,957,527):
+- 1: 3,168,940 (13.8); 1.525 / 1.576 / 1.565.
+- 2: 5,204,596 (22.7); 3.079 / 3.194 / 3.173.
+- 3: 5,951,487 (25.9); 4.315 / 4.436 / 4.414.
+- 4: 3,983,268 (17.4); 5.399 / 5.407 / 5.378.
+- 5: 2,571,143 (11.2); 9.312 / 9.246 / 9.188.
+- 6: 1,020,266 (4.4); 9.894 / 9.734 / 9.724.
+- 7 or more: 484,959 (2.1); 11.205 / 10.976 / 10.966.
+Lines, rough (12,775,721):
+- 1: 1,514,369 (11.9); 1.3 / 1.357 / 1.336.
+- 2: 2,526,742 (19.8); 3.058 / 3.208 / 3.154.
+- 3: 3,338,828 (26.1); 4.86 / 5.052 / 4.971.
+- 4: 2,192,686 (17.2); 6.169 / 5.981 / 5.929.
+- 5: 1,814,698 (14.2); 9.95 / 9.208 / 9.238.
+- 6: 747,251 (5.8); 11.604 / 10.949 / 10.941.
+- 7 or more: 449,135 (3.5); 13.025 / 12.469 / 12.489.
+So by file: (1) where 1, 2 or 3 rows stand at the point the
+rows that carry the join's face's remainder read OVER SCALED, on
+both heads, both kinds of files, both ways; where 5 or more
+stand on the lines they read under SCALED, both heads, both
+ways. (2) The sound and cue files' moved point-frames lie at 1
+to 3 rows for 92.2 in 100 on film and 90.8 on rough; the lines'
+for 62.4 and 57.8. (3) On the lines, under every set read, the
+mean off grows with the rows standing from one row up: 1.3 to
+1.6 at one row, 11 to 13 at 7 or more. On the sound and cue
+files it does not grow at every step.
+I say what the records hold; I do not say this is why. Sums of
+no file; no plan of a mend; no weight, row, way, face or set is
+picked or offered.
+Read against his records: none holds these. Why: NOT READ. No
+cause supposed. Nothing MET; no set picked or offered.
+- Tally: 784 cells, 181 not held, 5 not judged.
