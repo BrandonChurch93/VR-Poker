@@ -2872,3 +2872,34 @@ FORECAST:
     122 and 53 of 450 without the chest's turn).
 A line that falls is a stop and a mail; no second start, but a start that ends by its bound alone may go once more
 at 1.5 times the bound (B6892). A read on scratch calls no bar MET.
+
+### 45.12 (B7041 (1)): READING. The one cast on 8e8ca908, Vince's ante of seed 3, FILM. All six lines HELD
+One start, 8:38:43 to 8:39:28 AM MT, 45.57 s by its own line (bound 65), exit 0, 1 passed; commit
+8e8ca908036448ffc1877808f837329d4234992b, 1 change (the one probe, taken out after; 0 after). / 1,851 MB before,
+1,850 after. Print b7041.c.s3.Vince.film.out.txt (1,161 lines), rows b7041.row.film.txt. MEASURED, all of it.
+(a) HELD: 45.57 s, exit 0, 1 passed.
+(b) HELD: "top up" since 28,624, "ante" since 28,648 (cut), clip vince.action.push-a-bet.2, steps 0 to 25 on
+    28,648 to 28,751, "idle" since 28,752: the same action, clip and step as my rough print of 37c5b713 on every
+    tick both hold. His stack.Vince.20: touch 28,668, let go 28,716.
+(c) HELD: 450 pad points (90 a finger).
+(d) HELD: the wrist's longest step 57.8 mm, tick 28,736 (step 22, on the way home); 0 ticks over 60.0 mm.
+(e) HELD: on the way home, steps 21 to 25, 28,732 to 28,751 (20 ticks), pad points are under the rail's drawn face
+    on 8 ticks: 2 of 450 on 28,740 to 28,743 (step 23; 1.6 mm at the deepest) and 2 on 28,744 to 28,747 (step 24;
+    0.8 mm); 0 on steps 21, 22 and 25. All four points are the thumb's, 532.5 to 564.9 mm out, 748.9 to 751.8 mm
+    high, the face over them 750.5 to 751.9 mm. This is his "8 of 20 ticks to 1.6 mm" to the number.
+    Beside, by the table's 752.0 mm top inside its 600 mm edge (my other count): 4 points (3.1 mm), 2 (1.1 mm) and
+    1 (0.2 mm) on steps 23, 24, 25, 12 ticks. The wrist there 616.2, 649.5, 661.9 mm out and 65.3 to 67.5 mm over
+    the felt's top. The lowest pad point on those ticks is the ring finger's, 748.4 mm high at 441.9 mm out, over
+    the felt and 8.4 mm above its top.
+(f) HELD: from 28,648 to the touch at 28,668 and on to 28,731, 0 pad points under the rail's drawn face and 0
+    under the table's top, on 84 of 84 ticks. In his top up: 7 of 450 under the table's top on step 1 (5.5 mm; 0
+    under the rail's face), 122 on step 2 (15.2 mm; 118 under the rail's face, 15.1 mm), 48 on step 3 (12.8 mm;
+    14, 6.6 mm); 12 ticks, 28,628 to 28,639. (My sum of 6:46 AM had 122 and 53 for steps 2 and 3.)
+SECOND ROAD (b7041.road2.py.txt): the film table's file read straight, mesh table.rail alone (3,225 points, 6,144
+faces, 700.0 to 752.0 mm high), the highest face on each listed point's plumb line: way home 8 ticks of 20, 2 and
+2 points, 1.6 and 0.8 mm; 28,648 to 28,731 0 of 84 ticks; top up 118 (15.1 mm) and 14 (6.6 mm). The same counts
+and depths as the reader's, which takes the rail or its tape from the kept arrays.
+NOT DONE, by name: the same ticks on film on 8ccf9448, 37c5b713 or 0743e0b4 (his paper says the way home is "on
+the lift as here"; that is STATED by him, NOT READ by me); the same ticks rough on 8e8ca908; any other ante, night
+or seed of Vince's on film; Donnie on film by my probe; the hand's other parts beside the pads.
+A read on scratch calls no bar MET. Nothing built, offered, laid or mended.
