@@ -5077,3 +5077,35 @@ than on B by over 10 degrees: 5,686,954 point-frames over 785 points
 some frame (A 792); 92.6 in 100 of B's point-frames in the ends.
 
 Forecast tally after WS: 364 cells, 83 not held, 4 not judged.
+
+### Forecast TS1 to TS6, written 7:30 PM MT Dec 11, before the run
+
+The read: at the named points (the 20 with the most further-off
+frames in the WL record and the 20 in the WS record, taken together;
+the lips' corners), ONE SHAPE AT A TIME of film ecafd11e: how far the
+surface turns at weight 1 and at half, and what a row made at weight
+1 (as my by-sum readers make it) leaves when half of it is laid. A
+SUM IN MEMORY, no head file made, no face of a file. New reader of
+mine, not tried:
+`turn_of_the_surface_at_named_points_shape_by_shape_and_the_half_weight_sum.py`.
+TIER film, NOT FITTED. Not a draw. Calls nothing MET.
+Read against his records before writing (rg "corner" by content in
+T/*.json outside second_builder: 63 files; opened by name the two
+that speak of shapes' normals): shape_normals_at_the_laugh_and_the_
+blink.json holds the largest turn of the surface at two FACES, not by
+shape; shape_normal_rows_count.json (3079a09c4, Dec 7) counts rows by
+shape near the lips on older files (film e5d84f06), no turn and no
+half weight. The other 61 not opened. So: not in the two opened.
+
+- TS1: 25 to 45 of the 67 shapes move a named point by 0.05 mm or
+  more.
+- TS2: jawOpen is among the three shapes with the greatest turn of
+  the surface at a named point at weight 1.
+- TS3: one shape or more turns a named point over 90 degrees at
+  weight 1; under 10 shapes turn one over 45 degrees.
+- TS4: with its own row at weight 1, every shape's greatest off at
+  the named points it moves is under 6 degrees.
+- TS5: with its own row at weight half, 3 shapes or more leave a
+  named point over 10 degrees off.
+- TS6: with its own row at weight half, no shape leaves a named point
+  further off than rows none does by over 10 degrees.
