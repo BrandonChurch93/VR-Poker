@@ -10800,3 +10800,95 @@ row or set is picked or offered.
 - NY6 (a GUESS): rough: mean off under TWO ROWS is under one row
   at 1's 4.918.
 No cause supposed.
+
+### Read NY, written 7:11 AM MT Dec 12 (run 7:00 to 7:10 AM by its log)
+
+By sum over every frame of the join's 170 line files (tip
+0743e0b4e; 29,607 frames), NOT FITTED, NO head file made, NO draw
+(reader 6081c8a95, a new file of mine; two records b6437/b6945_
+the_off_under_two_rows_a_shape_knotted_at_0.5_and_2_times_its_
+mean_standing_weight_beside_one_row_fitted_at_0.5_1_and_2_times_
+and_rows_scaled_a_row_on_every_shape_{film_ecafd11e,
+rough_0ede6f9a}_join_0743e0b4e.json).
+ONE start, inside its bound of 25 minutes (10 by its log); disk /
+at its start 2,984 MB. Heads read back: ecafd11e 0ede6f9a
+13409779.
+TWO ROWS: for each shape with mean standing weight m, a = 0.5 m,
+b = 2 m (held to 1 for browDownLeft, viseme_FF and viseme_PP,
+both tiers), Da and Db its row made at a and at b; the frame's
+add at weight w is min(w, a) Da / a + max(w - a, 0) (Db - Da) /
+(b - a). 40 of 67 and 40 of 57 shapes stand in some frame and
+carry knots (viseme_aa 0.1719 and 0.6876; jawOpen 0.0356 and
+0.1424).
+Film ecafd11e, TIER film, a row on every shape (67): moved
+point-frames 22,957,527. One row at 0.5 / 1 / 2, then TWO ROWS
+(SCALED in brackets). Further off: 197,175 / 217,985 / 271,756;
+TWO ROWS 234,386 (351,693). Mean off: 4.627 / 4.112 / 3.808; TWO
+ROWS 3.54 (4.723; no rows 12.33). Off over 10 degrees: 1,914,590
+/ 1,680,175 / 1,522,572; TWO ROWS 1,364,135 (1,998,153). Off over
+20 degrees: 1,063,749 / 929,579 / 895,417; TWO ROWS 792,787
+(1,123,518). Nearer by over 10 degrees: 5,703,792 / 6,091,237 /
+6,284,644; TWO ROWS 6,416,270 (5,686,954).
+TWO ROWS by rows standing 0 / 1 / 2 / 3 / 4 / 5 / 6 / 7 or more:
+further off 0 / 44 / 5,780 / 35,132 / 44,068 / 81,422 / 45,515 /
+22,425; mean off 1.61 / 0.925 / 1.539 / 2.941 / 4.243 / 8.201 /
+8.554 / 10.72.
+Rough 0ede6f9a, TIER rough, a row on every shape (57): moved
+point-frames 12,775,721. Further off: 110,682 / 174,884 /
+277,909; TWO ROWS 188,061 (318,406). Mean off: 5.365 / 4.918 /
+4.739; TWO ROWS 4.132 (5.665; no rows 14.258). Off over 10
+degrees: 1,513,285 / 1,374,928 / 1,301,813; TWO ROWS 1,120,832
+(1,659,502). Off over 20 degrees: 797,024 / 723,912 / 684,250;
+TWO ROWS 567,343 (833,112). Nearer by over 10 degrees: 3,789,556
+/ 3,976,009 / 3,994,951; TWO ROWS 4,155,727 (3,571,292).
+TWO ROWS by rows standing: further off 0 / 46 / 4,766 / 25,660 /
+36,049 / 58,012 / 42,228 / 21,300; mean off 1.79 / 0.787 / 1.688
+/ 3.364 / 4.707 / 7.7 / 9.532 / 9.653.
+NY1 HELD (the eighteen cells of read NX's records, the same).
+NY2 FELL (234,386 is not under 217,985). NY3 HELD (3.54 is under
+4.112). NY4 HELD (1,364,135 is under 1,522,572). NY5 FELL
+(188,061 is not under 174,884). NY6 HELD (4.132 is under 4.918).
+So on both tiers TWO ROWS read the least of the sums here by the
+mean off and by the counts over 10 and over 20 degrees, and the
+most nearer by over 10; by the count further off they lie
+between one row at 1 and one row at 2 on film (217,985; 234,386;
+271,756) and on rough (174,884; 188,061; 277,909), over one row
+at 0.5 on both. Where one row stands, TWO ROWS read 44 and 46
+further off (one row at 1: read NU's MEANW). I had guessed TWO
+ROWS under one row at 1 by the count further off; on neither
+tier.
+Sums in memory; no file holds them; nothing here is a fit, a
+draw or a px; no plan of a mend; no weight, row or set is picked
+or offered.
+Read against his records: none holds these (rg at read NS for the
+keys furtherOff outside my folder: 0 files). Why: NOT READ. No
+cause supposed. Nothing MET; no set picked or offered.
+- Tally: 694 cells, 154 not held, 5 not judged.
+
+### B7011 (the lead, 7:06 AM MT Dec 12) (2), written 7:11 AM MT, by file, no start
+
+By file, no start. B7011 crossed my mail of 7:01 AM: its (1), the
+four by point-frames over 10 degrees, is read NX (item 205), run
+6:48 to 6:57 AM, forecast 0eb8841dc pushed first; read NY (item
+206) ran after it under B6945 (2), forecast 6081c8a95 pushed
+first. Guard: B7011's hashes and counts are those of my 6:46 AM
+mail; none differs from my paper.
+(2), three lines:
+- The one bar my paper holds on the shaded normal (NOT_MET.md,
+  row B2266 (5), film, the lips' band at the laugh's peak, his
+  reader, the head's file) rests on the mean off (5 degrees or
+  less) and on the share off over 20 degrees (5 in 100 or
+  fewer). No bar of my paper rests on the count further off than
+  under no rows; that count is mine.
+- By those two alone, over every frame (read NW, read NX), a pick
+  between the four would be 2 times the mean: mean off film 3.808,
+  rough 4.739; over 20 degrees film 895,417 of 22,957,527 (3.9 in
+  100), rough 684,250 of 12,775,721 (5.36 in 100; the bar names
+  the film alone). The four in order 0.25 / 0.5 / 1 / 2: film
+  4.94 / 4.63 / 4.05 / 3.9 in 100; rough 6.75 / 6.24 / 5.67 /
+  5.36.
+- The bar's own face (his laugh's peak, 799 points, his reader)
+  was NOT READ under any of the four; the sums are of no file.
+  No pick is made.
+Why: NOT READ. No cause supposed. Nothing MET; no set picked or
+offered.

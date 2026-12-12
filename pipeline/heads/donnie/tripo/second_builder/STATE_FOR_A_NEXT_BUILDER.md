@@ -3066,3 +3066,24 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   b6437/b6945_the_off_under_two_rows_a_shape_knotted_*.
 - Next: read NY in the B6551 paper, item 206 in the table, mail
   by 7:26 AM.
+
+## Note of 7:11 AM MT Dec 12
+
+- Read NY (item 206; /dev/shm/s1/ny.sh; 10 minutes inside a
+  bound of 25; reader 6081c8a95): TWO ROWS a shape, knotted at
+  0.5 and 2 times its mean standing weight. Film: further off
+  234,386 (one row at 0.5 / 1 / 2: 197,175 / 217,985 / 271,756);
+  mean off 3.54 (4.627 / 4.112 / 3.808); over 10 degrees
+  1,364,135; over 20 792,787. Rough: 188,061 (110,682 / 174,884
+  / 277,909); 4.132 (5.365 / 4.918 / 4.739); 1,120,832; 567,343.
+  NY2, NY5 fell. Tally 694 cells, 154 not held, 5 not judged.
+- B7011 (the lead, 7:06 AM; crossed my 7:01 AM mail): (1) is read
+  NX, done; (2) answered by file in item 207: my paper's one bar
+  on the shaded normal (row B2266 (5)) rests on the mean off and
+  the share over 20 degrees, none on the count further off; by
+  those alone the four would go to 2 times the mean; the bar's
+  own face NOT READ under the four; no pick made. Next mail by
+  7:30 AM. No head file is made or changed without the lead's
+  word.
+- Sums in memory; no weight, row or set is picked or offered.
+- No start is running.
