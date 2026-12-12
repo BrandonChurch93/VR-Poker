@@ -15,7 +15,8 @@ cards of his fan through each other. I named where a fall would
 be ("a kept card now begins to stand up low on its way") and
 wrote no number for it. That is the kind that came up most.
 
-SET RIGHT in this paper against its first push (2b102bda): the
+SET RIGHT in this paper against its first push (2b102bda) and
+its second (1e986e45, a line of 92 letters): the
 start's own readings were 7,157 MB available and 9,404 MB free
 on / (I had written my readings of a second before), and the
 files of ways are 45, not 46.
@@ -26,7 +27,8 @@ THE START
  bash /tmp/b7132.sh 2     (runner b7132.sh.txt; probe zz_tipnot,
  sha256 81733c8f..., unchanged, taken out again)
  START 11:53:45 AM, available 7,157 MB (the available column),
- 9,404 MB free on / (the print's own; 9,400 after). END 11:54:34 AM, 49 s by the wall (bound
+ 9,404 MB free on / (the print's own; 9,400 after).
+ END 11:54:34 AM, 49 s by the wall (bound
  108 s). EXIT 0, 1 passed (1). Least available 6,593 MB.
  Print b7132.1.tipnot.seed2.58f784af.raw.txt and 45 files of
  ways (kept on my disk, not pushed, as before).
