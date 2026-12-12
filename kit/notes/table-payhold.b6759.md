@@ -220,3 +220,68 @@ Px of the box that differ between the rows by more than 8 of 255: 7.5, 5.5, 6.4 
 Looked at by me, 8 of the 17 columns (38,892, 38,904, 38,912, 38,924, 38,932, 38,940, 38,948, 38,956): from
 the seat the bottle is drawn between the camera and part of his piles in each. How it looks: UNKNOWN.
 Not drawn: Sal's two. Not read: the drawn (as against the world's) place of a stack in px.
+
+## 13. B6797 (1): the men's three test files on 993a2475, by git alone (0 MB)
+
+`git ls-tree 993a2475`: tests/men.reach.test.ts cf416d5d285d279751d7e843905ce0e7023e7555, tests/men.reach.helpers.ts
+b3ac35fd44da9772ef402301e95e1bf4d536cb0b, tests/men.moneyhand.test.ts 7748247419d8033cc54522907c0271be11b0daa8:
+the three the lead names for the men's tree c080ba3b. The same three on 0743e0b4 and on dbe7ea21.
+The men's eight body and head files the rows read (public/assets/men, rough and film) on 993a2475, by blob:
+donnie-body film 2784b3f5 rough 1d932e15, donnie-head film 402b8286 rough f233a81f, vince-body film e6fdb2a6
+rough 7f999dd3, vince-head film 4bcaaff2 rough b8de1b3f. Whether they are the ones of c080ba3b: UNKNOWN to me
+(I fetch nothing of his).
+
+## 14. B6797 (2): my forecast for the men's seven on 993a2475, written before any start
+
+The starts, one process at a time, on 993a2475 with changes 0 (no start before the lead's word):
+(a) tests/men.reach.test.ts -t "rough: three whole nights|rough: the first tick|rough: on every push"
+(b) the same with film
+(c) tests/men.moneyhand.test.ts -t "unlaid, rough, seed 2"
+Cost: (a) 200 s at the most (his 135), (b) 210 s at the most (his 140), (c) 60 s at the most (his 31); no
+limit of a row is near (900 s, 300 s) and none is lengthened. Disk: 0 to 10 MB on / (the prints); / is
+1,867 MB now; no start under 1,640.
+
+What the trial changes for these rows, BY FILE (tests/men.reach.helpers.ts, src/scenes/men/reach.ts; no run):
+- a held payment's stacks carry his own paying action from the stamp's tick (8 ticks after the action began
+  on Donnie's call of seed 1987). Today they carry "top up", so the rows count them as stacks with no steps
+  or sent alone, and their way in as a way with another action than his (no bar on it). On the trial they
+  come under the rows' bars: a touch seen, the pad and the hold within 30 mm, no step over 60 mm, the body on
+  the touch's step, and the way in's wrist step.
+- the reach has two forms for a push clip: with a stack on its move (`lateOn`) and with none, come into from
+  his top up (`afterTopUp`; reach.ts 762 to 764). On the trial the stamp appears inside the clip, so the form
+  changes on that tick. What the wrist does on that tick: NOT READ by a run.
+- the first tick's read counts a push only when a stack of his carries the action's own first tick on the
+  tick after it (helpers 266). A held payment's stacks carry no stamp then, on the trial as today (today
+  they carry the top-up's). So the counts stay.
+
+FORECAST, each row:
+1. rough, three whole nights: RED, at the wrist of a held payment's way in (the longest wrist step of the
+   way in over 60 mm and over its even step by more than 2 mm) or at the body not on the touch's step. More
+   likely than not; if it is GREEN this forecast FELL.
+2. and 3. rough, the first tick's two rows: RED by following if row 1 throws before the read is kept (the
+   bars of lines 105 to 128 come before the keeping at line 160); if row 1 is green, GREEN with Vince 0, 0, 0
+   of 27, 52, 49 and Donnie 0, 0, 0 of 39, 73, 62.
+4. to 6. film: as rough, row for row.
+7. unlaid, rough, seed 2: GREEN: pushes that cut a sip 0 and 0; stacks drawn away before the hand 0 and 0
+   (Donnie's call of seed 2, two stacks, comes under it on the trial: the risk is there).
+The lines the men's builder asks set beside his (his today: Vince 205 stacks on a push, 201 seen at the
+touch, 3 alone, 1 no steps; Donnie 268, 258, 4, 6; wrist 57.1 and 54.5 mm):
+- stacks on a push: Vince 205, Donnie 268 (the same);
+- no steps: Vince 0 or 1, Donnie 0 to 2; sent alone: Vince 0 to 3, Donnie 0 to 4 (by my tool on seeds 2 and
+  1987, 9 stacks of the two men leave these two counts, Vince 3 and Donnie 6; seed 3 NOT READ);
+- touch not seen: 0 and 0;
+- the wrist's longest step through push clips: Donnie over 60.0 mm, Vince 57.1 mm or more;
+- the two first tick lines: as in 2 and 3.
+
+## 15. A count of section 10 set right (BY FILE; no run)
+
+Section 10 said 16 test files name the pot's things. That count's pattern also matched `spotOf(`. By the
+stricter pattern (`potOf(` as a word, `=== "pot"`, `!== "pot"`, `spot: "pot"`): 11 files, and one of them
+(tests/game.sim.test.ts) reads the game's stage, not the world's pot: 10. Of the 10, by how each makes its
+world: 5 make a world with no man's body in it or no night (cards, layout, letfall, namedplace, potfree,
+slideback are of that kind: 6 by name; the hold cannot act: `toppingUp` needs a body); tests/hands.bet
+(seed 2, the page's systems, the player's own stacks in the pot); tests/table.dynamics (lines 374 to 560 on
+a made-up world, no body; line 828 a night of seed 2); tests/table.handsteps (ran GREEN on the trial, 16 of
+16); tests/table.tier-and-engine (seed 1987, three hands, the whole set: it reads the world's pot's worth as
+a finite number not under nought, tick by tick, and the same night twice: BY FILE the hold keeps both).
+Not run on the trial: all but tests/table.handsteps.
