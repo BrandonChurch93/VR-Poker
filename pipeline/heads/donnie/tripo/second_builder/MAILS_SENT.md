@@ -227,7 +227,7 @@ Tip 24bfd6f65, then this. Next: other visemes by sum. Mail 6:44 PM.
 
 The words just above were NOT SENT either (they named 53 as if it were 52's matter). The words sent:
 
-## Mail to /root, 6:19 PM MT Dec 11, 148 words, written before sending
+## Mail to /root, 6:19 PM MT Dec 11, 148 words, SENT (clock read 6:20 PM MT when sent)
 
 ```
 6:19 PM MT. Forecasts: 72 of 299 fell, 3 not judged. Disk 3,083 MB.
