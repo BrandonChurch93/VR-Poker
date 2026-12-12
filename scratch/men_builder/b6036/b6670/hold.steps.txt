@@ -1,0 +1,54 @@
+Vince: the hold in the room on every clip step from the pocket pose (step 6) to the last (step 25); metres, x y z; the felt is at y 0.740, the table's point at -0.499 0.940 0.000. On whole steps a step is drawn on tick 4 x step after his action's start.
+  step tick | wrist joint (hand_R) x y z | the five pads' mean x y z | wrist over the felt mm | wrist travel from the step before mm | pads' travel mm
+   6  24 | -0.72893 0.89000 -0.06151 | -0.72972 0.83299 -0.18285 |  +150.0 |  23.3 |  29.0 pocket
+   7  28 | -0.72893 0.89000 -0.06151 | -0.72972 0.83299 -0.18285 |  +150.0 |   0.0 |   0.0
+   8  32 | -0.72893 0.89000 -0.06151 | -0.72972 0.83299 -0.18285 |  +150.0 |   0.0 |   0.0
+   9  36 | -0.72893 0.89000 -0.06151 | -0.72972 0.83299 -0.18285 |  +150.0 |   0.0 |   0.0
+  10  40 | -0.68898 0.87667 -0.03476 | -0.65788 0.79933 -0.13976 |  +136.7 |  49.9 |  90.3
+  11  44 | -0.64904 0.86333 -0.00801 | -0.58568 0.77233 -0.08335 |  +123.3 |  49.9 |  95.5
+  12  48 | -0.60909 0.85000 +0.01874 | -0.52288 0.75604 -0.02265 |  +110.0 |  49.9 |  88.8
+  13  52 | -0.56686 0.83675 +0.02508 | -0.48064 0.74279 -0.01631 |   +96.8 |  44.7 |  44.7
+  14  56 | -0.52462 0.82350 +0.03141 | -0.43841 0.72954 -0.00997 |   +83.5 |  44.7 |  44.7
+  15  60 | -0.48564 0.81168 +0.03916 | -0.39943 0.71772 -0.00223 |   +71.7 |  41.5 |  41.5
+  16  64 | -0.48016 0.81388 +0.05913 | -0.39395 0.71992 +0.01774 |   +73.9 |  20.8 |  20.8 grab (let go)
+  17  68 | -0.48016 0.81388 +0.05913 | -0.39395 0.71992 +0.01774 |   +73.9 |   0.0 |   0.0
+  18  72 | -0.48016 0.81388 +0.05913 | -0.39395 0.71992 +0.01774 |   +73.9 |   0.0 |   0.0
+  19  76 | -0.48016 0.81388 +0.05913 | -0.39395 0.71992 +0.01774 |   +73.9 |   0.0 |   0.0
+  20  80 | -0.47835 0.80657 +0.06535 | -0.38565 0.71389 +0.02156 |   +66.6 |   9.8 |  11.0
+  21  84 | -0.49843 0.80090 +0.08747 | -0.39215 0.71299 +0.03896 |   +60.9 |  30.4 |  18.6
+  22  88 | -0.53729 0.80350 +0.11639 | -0.41730 0.72361 +0.06347 |   +63.5 |  48.5 |  36.7
+  23  92 | -0.57615 0.80610 +0.14531 | -0.44315 0.73753 +0.08848 |   +66.1 |  48.5 |  38.6
+  24  96 | -0.61501 0.80870 +0.17423 | -0.47059 0.75453 +0.11421 |   +68.7 |  48.5 |  41.3
+  25 100 | -0.63444 0.81000 +0.18869 | -0.48516 0.76405 +0.12740 |   +70.0 |  24.3 |  21.8
+Vince wrist: the way along the clip's own steps: start to pocket 255.9 mm (longest step 46.5), pocket to grab 301.4 mm (longest 49.9), grab to the last step 210.0 mm (longest 48.5); start to grab 557.3 mm: at 60 mm a step at the least 10 steps, 40 ticks on whole steps; pocket to grab alone 6 steps, 24 ticks
+Vince pads: the way along the clip's own steps: start to pocket 371.9 mm (longest step 71.8), pocket to grab 426.4 mm (longest 95.5), grab to the last step 167.9 mm (longest 41.3); start to grab 798.2 mm: at 60 mm a step at the least 14 steps, 56 ticks on whole steps; pocket to grab alone 8 steps, 32 ticks
+Vince: a point between the wrist and the pads' mean keeps every step from pocket to grab at 60 mm or under up to 0.222 of the way (29.8 mm from the wrist at the pocket pose, where the pads' mean is 134.1 mm from the wrist)
+Vince: the let go on whole steps is on tick 64 after his action's start (1.067 s); the clip's last step on tick 100, its whole length 104 ticks
+
+Donnie: the hold in the room on every clip step from the pocket pose (step 6) to the last (step 20); metres, x y z; the felt is at y 0.740, the table's point at 0.497 0.940 0.000. On whole steps a step is drawn on tick 4 x step after his action's start.
+  step tick | wrist joint (hand_R) x y z | the five pads' mean x y z | wrist over the felt mm | wrist travel from the step before mm | pads' travel mm
+   6  24 | +0.71004 0.62500 -0.21648 | +0.69092 0.53815 -0.11635 |  -115.0 |  23.0 |  30.1 pocket
+   7  28 | +0.68793 0.63593 -0.20286 | +0.66263 0.55263 -0.10109 |  -104.1 |  28.2 |  35.3
+   8  32 | +0.64370 0.65779 -0.17563 | +0.60776 0.58115 -0.07184 |   -82.2 |  56.4 |  68.4
+   9  36 | +0.59947 0.67964 -0.14839 | +0.55485 0.60801 -0.04440 |   -60.4 |  56.4 |  65.4
+  10  40 | +0.55524 0.70150 -0.12116 | +0.50324 0.63212 -0.01908 |   -38.5 |  56.4 |  62.3
+  11  44 | +0.51101 0.72336 -0.09392 | +0.45233 0.65249 +0.00339 |   -16.6 |  56.4 |  59.3
+  12  48 | +0.46678 0.74521 -0.06669 | +0.40196 0.66721 +0.02077 |    +5.2 |  56.3 |  55.3
+  13  52 | +0.43933 0.77709 -0.04574 | +0.36951 0.69346 +0.03216 |   +37.1 |  47.0 |  43.3
+  14  56 | +0.43461 0.79654 -0.03884 | +0.36227 0.71506 +0.03903 |   +56.5 |  21.2 |  23.8 grab (let go)
+  15  60 | +0.43548 0.79009 -0.04386 | +0.36350 0.70806 +0.03441 |   +50.1 |   8.2 |   8.5
+  16  64 | +0.45886 0.78820 -0.06255 | +0.38799 0.71916 +0.02920 |   +48.2 |  30.0 |  27.4
+  17  68 | +0.49781 0.79500 -0.08704 | +0.43022 0.73972 +0.01648 |   +55.0 |  46.5 |  48.7
+  18  72 | +0.53676 0.80180 -0.11152 | +0.47274 0.75593 -0.00093 |   +61.8 |  46.5 |  48.7
+  19  76 | +0.57571 0.80860 -0.13600 | +0.51490 0.76929 -0.02095 |   +68.6 |  46.5 |  48.5
+  20  80 | +0.59518 0.81200 -0.14824 | +0.53573 0.77497 -0.03171 |   +72.0 |  23.2 |  24.1
+Donnie wrist: the way along the clip's own steps: start to pocket 229.8 mm (longest step 46.0), pocket to grab 378.1 mm (longest 56.4), grab to the last step 201.0 mm (longest 46.5); start to grab 607.9 mm: at 60 mm a step at the least 11 steps, 44 ticks on whole steps; pocket to grab alone 7 steps, 28 ticks
+Donnie pads: the way along the clip's own steps: start to pocket 295.7 mm (longest step 60.3), pocket to grab 413.0 mm (longest 68.4), grab to the last step 205.9 mm (longest 48.7); start to grab 708.7 mm: at 60 mm a step at the least 12 steps, 48 ticks on whole steps; pocket to grab alone 7 steps, 28 ticks
+Donnie: a point between the wrist and the pads' mean keeps every step from pocket to grab at 60 mm or under up to 0.304 of the way (40.7 mm from the wrist at the pocket pose, where the pads' mean is 133.9 mm from the wrist)
+Donnie: the let go on whole steps is on tick 56 after his action's start (0.933 s); the clip's last step on tick 80, its whole length 84 ticks
+
+(e) a top up in a run with a call, a bet or an ante of 0.9 s: own 0.9 s gives 0.450 s, 27 ticks, 24 on whole steps; own 1.2 s gives 0.514 s, 31 ticks, 28 on whole steps; own 1.5 s gives 0.563 s, 34 ticks, 32 on whole steps; own 2.0 s gives 0.621 s, 37 ticks, 36 on whole steps; own 3.0 s gives 0.692 s, 42 ticks, 40 on whole steps; own 5.0 s gives 0.763 s, 46 ticks, 44 on whole steps; own 10.0 s gives 0.826 s, 50 ticks, 48 on whole steps; own 100.0 s gives 0.892 s, 54 ticks, 52 on whole steps; the limit is the last one's own 0.9 s, 54 ticks, 52 on whole steps
+(e) a top up in a run with a raise of 0.95 s: own 0.9 s gives 0.462 s, 28 ticks, 28 on whole steps; own 1.2 s gives 0.530 s, 32 ticks, 32 on whole steps; own 1.5 s gives 0.582 s, 35 ticks, 32 on whole steps; own 2.0 s gives 0.644 s, 39 ticks, 36 on whole steps; own 3.0 s gives 0.722 s, 43 ticks, 40 on whole steps; own 5.0 s gives 0.798 s, 48 ticks, 48 on whole steps; own 10.0 s gives 0.868 s, 52 ticks, 52 on whole steps; own 100.0 s gives 0.941 s, 56 ticks, 56 on whole steps; the limit is the last one's own 0.95 s, 57 ticks, 56 on whole steps
+
+Vince, the file's own pose, pads or wrist under the table's top where they stand over it (15 steps): step 1: ring pad's lowest point 8.9 mm under the rail's top | step 2: little pad's lowest point 12.0 mm under the rail's top | step 12: thumb pad's lowest point 7.8 mm under the rail's top | step 13: thumb pad's lowest point 21.0 mm under the rail's top | step 14: middle pad's lowest point 27.6 mm under the felt's top | step 15: middle pad's lowest point 39.5 mm under the felt's top | step 16: middle pad's lowest point 37.3 mm under the felt's top | step 17: middle pad's lowest point 37.3 mm under the felt's top | step 18: middle pad's lowest point 37.3 mm under the felt's top | step 19: middle pad's lowest point 37.3 mm under the felt's top | step 20: middle pad's lowest point 41.1 mm under the felt's top | step 21: ring pad's lowest point 38.6 mm under the felt's top | step 22: ring pad's lowest point 30.7 mm under the felt's top | step 23: thumb pad's lowest point 19.0 mm under the rail's top | step 24: thumb pad's lowest point 3.4 mm under the rail's top
+Donnie, the file's own pose, pads or wrist under the table's top where they stand over it (13 steps): step 1: pinky pad's lowest point 18.4 mm under the rail's top | step 2: pinky pad's lowest point 69.2 mm under the rail's top | step 3: pinky pad's lowest point 120.0 mm under the rail's top | step 8: pinky pad's lowest point 196.1 mm under the rail's top | step 9: pinky pad's lowest point 166.3 mm under the rail's top | step 10: pinky pad's lowest point 126.7 mm under the felt's top; the wrist joint 50.5 mm under the rail's top | step 11: pinky pad's lowest point 102.3 mm under the felt's top; the wrist joint 28.6 mm under the rail's top | step 12: ring pad's lowest point 85.2 mm under the felt's top | step 13: ring pad's lowest point 57.1 mm under the felt's top | step 14: ring pad's lowest point 34.0 mm under the felt's top | step 15: ring pad's lowest point 41.7 mm under the felt's top | step 16: ring pad's lowest point 30.6 mm under the felt's top | step 17: pinky pad's lowest point 11.0 mm under the felt's top
