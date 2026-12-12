@@ -2372,6 +2372,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       const H = Math.hypot(A, B), ph = Math.atan2(A, B), off = w.x * bx;
       const fallOf = (p: number): number => Math.asin(Math.max(-1, Math.min(1, H * Math.sin(p + ph) - off)));
       const look = face.head.pitch;
+      // B6897 (2), scratch trial: the hold a hair under the step. The fall read from the bones parts from fallOf by up to 0.00015 deg, so a
+      // step held at the constant itself lands on either side of it; 0.0015 deg under keeps every held step under it.
+      const step = KEYS_HEAD_FALL_STEP_RAD - (0.0015 * Math.PI) / 180;
       if (keysStep !== keysFall.at) {
         keysFall.beforeAt = keysStep === keysFall.at + k ? keysFall.at : NaN;
         keysFall.before = keysFall.fall;
@@ -2379,7 +2382,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       }
       if (keysFall.beforeAt === keysStep - k) {
         const fall = fallOf(face.head.pitch);
-        const held = Math.max(keysFall.before - KEYS_HEAD_FALL_STEP_RAD, Math.min(keysFall.before + KEYS_HEAD_FALL_STEP_RAD, fall));
+        const held = Math.max(keysFall.before - step, Math.min(keysFall.before + step, fall));
         if (held !== fall) {
           const pitch = Math.asin(Math.max(-1, Math.min(1, (Math.sin(held) + off) / H))) - ph;
           face = { ...face, head: { ...face.head, pitch: Math.max(pitch, -KEYS_HEAD_LIFT_MOST_RAD) } };
@@ -2387,7 +2390,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       }
       // B6765 C, the carry: past the plan the hold goes on until the look's own fall is within the step of the fall laid before; then it is paid
       // and the kept step is let go.
-      const paid = keysCarry && (keysFall.beforeAt !== keysStep - k || Math.abs(fallOf(look) - keysFall.before) <= KEYS_HEAD_FALL_STEP_RAD);
+      const paid = keysCarry && (keysFall.beforeAt !== keysStep - k || Math.abs(fallOf(look) - keysFall.before) <= step);
       if (paid) keysFall.at = keysFall.beforeAt = NaN;
       else if (keysStep !== keysFall.at) {
         keysFall.at = keysStep;
