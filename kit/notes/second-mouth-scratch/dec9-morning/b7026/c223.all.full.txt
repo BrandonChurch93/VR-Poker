@@ -1,0 +1,89 @@
+c223 tripo/(second_builder/)?corner_pit_at[^/]*\.json$: the ref origin/agent/head-donnie-second at a362668c as my clone holds it. Order of a line: file, still, side.
+files that match 9
+corner_pit_at_the_hold_fitted.json (blob 6de73073b4; dark is Lum under 40.0)
+   film_hold_gl pictureRight: head 2da45963, jawOpen 0; corner px [873.1, 525.4], column 873, box [867, 524, 877, 530]; dark of the piece 8 (gums 2 hollow 6); hollow px of the box 10, of them not dark 4
+      WORDING ONE 0 (-); WORDING TWO 0 (-), the outermost dark hollow px in column 871
+   film_hold_gl pictureLeft: head 2da45963, jawOpen 0; corner px [721.5, 526.9], column 722, box [718, 526, 728, 532]; dark of the piece 0 (-); hollow px of the box 2, of them not dark 2
+      WORDING ONE 0 (-); WORDING TWO none to count from, no dark hollow px in the box
+   film_hold_ss pictureRight: head 2da45963, jawOpen 0; corner px [873.1, 525.4], column 873, box [867, 524, 877, 530]; dark of the piece 8 (gums 2 hollow 6); hollow px of the box 10, of them not dark 4
+      WORDING ONE 0 (-); WORDING TWO 0 (-), the outermost dark hollow px in column 871
+   film_hold_ss pictureLeft: head 2da45963, jawOpen 0; corner px [721.5, 526.9], column 722, box [718, 526, 728, 532]; dark of the piece 0 (-); hollow px of the box 2, of them not dark 2
+      WORDING ONE 0 (-); WORDING TWO none to count from, no dark hollow px in the box
+   rough_hold_gl pictureRight: head 6d6ee6fb, jawOpen 0; corner px [871.7, 514.9], column 872, box [866, 514, 876, 520]; dark of the piece 0 (-); hollow px of the box 0, of them not dark 0
+      WORDING ONE 0 (-); WORDING TWO none to count from, no dark hollow px in the box
+   rough_hold_gl pictureLeft: head 6d6ee6fb, jawOpen 0; corner px [725.1, 525.4], column 725, box [722, 524, 732, 530]; dark of the piece 0 (-); hollow px of the box 1, of them not dark 1
+      WORDING ONE 0 (-); WORDING TWO none to count from, no dark hollow px in the box
+   rough_hold_ss pictureRight: head 6d6ee6fb, jawOpen 0; corner px [871.7, 514.9], column 872, box [866, 514, 876, 520]; dark of the piece 0 (-); hollow px of the box 0, of them not dark 0
+      WORDING ONE 0 (-); WORDING TWO none to count from, no dark hollow px in the box
+   rough_hold_ss pictureLeft: head 6d6ee6fb, jawOpen 0; corner px [725.1, 525.4], column 725, box [722, 524, 732, 530]; dark of the piece 0 (-); hollow px of the box 1, of them not dark 1
+      WORDING ONE 0 (-); WORDING TWO none to count from, no dark hollow px in the box
+second_builder/corner_pit_at_the_carried_hold_fitted.json (blob 20e6e587a6; dark is Lum under 40.0)
+   film_hold_gl pictureRight: head 2da45963, jawOpen 0.6; corner px [873.8, 538.0], column 874, box [868, 537, 878, 543]; dark of the piece 34 (hollow 34); hollow px of the box 34, of them not dark 0
+      WORDING ONE 0 (-); WORDING TWO 0 (-), the outermost dark hollow px in column 873
+   film_hold_gl pictureLeft: head 2da45963, jawOpen 0.6; corner px [728.4, 538.8], column 728, box [725, 538, 735, 544]; dark of the piece 34 (hollow 34); hollow px of the box 38, of them not dark 4
+      WORDING ONE 1 (hollow 1) at 727,540; WORDING TWO 0 (-), the outermost dark hollow px in column 727
+   film_hold_ss pictureRight: head 2da45963, jawOpen 0.6; corner px [873.8, 538.0], column 874, box [868, 537, 878, 543]; dark of the piece 34 (hollow 34); hollow px of the box 34, of them not dark 0
+      WORDING ONE 0 (-); WORDING TWO 0 (-), the outermost dark hollow px in column 873
+   film_hold_ss pictureLeft: head 2da45963, jawOpen 0.6; corner px [728.4, 538.8], column 728, box [725, 538, 735, 544]; dark of the piece 35 (hollow 35); hollow px of the box 38, of them not dark 3
+      WORDING ONE 1 (hollow 1) at 727,540; WORDING TWO 0 (-), the outermost dark hollow px in column 727
+   rough_hold_gl pictureRight: head 6d6ee6fb, jawOpen 0.6; corner px [872.5, 528.6], column 872, box [867, 528, 877, 534]; dark of the piece 0 (-); hollow px of the box 0, of them not dark 0
+      WORDING ONE 0 (-); WORDING TWO none to count from, no dark hollow px in the box
+   rough_hold_gl pictureLeft: head 6d6ee6fb, jawOpen 0.6; corner px [729.3, 543.2], column 729, box [726, 542, 736, 548]; dark of the piece 21 (hollow 21); hollow px of the box 26, of them not dark 5
+      WORDING ONE 0 (-); WORDING TWO 0 (-), the outermost dark hollow px in column 731
+   rough_hold_ss pictureRight: head 6d6ee6fb, jawOpen 0.6; corner px [872.5, 528.6], column 872, box [867, 528, 877, 534]; dark of the piece 0 (-); hollow px of the box 0, of them not dark 0
+      WORDING ONE 0 (-); WORDING TWO none to count from, no dark hollow px in the box
+   rough_hold_ss pictureLeft: head 6d6ee6fb, jawOpen 0.6; corner px [729.3, 543.2], column 729, box [726, 542, 736, 548]; dark of the piece 21 (hollow 21); hollow px of the box 26, of them not dark 5
+      WORDING ONE 0 (-); WORDING TWO 0 (-), the outermost dark hollow px in column 731
+second_builder/corner_pit_at_the_carried_hold_fitted_gl.json (blob 95cbac2c16; dark is Lum under 40.0)
+   film_carried_hold_gl pictureRight: head 2da45963, jawOpen 0.6; corner px [873.8, 538.0], column 874, box [868, 537, 878, 543]; dark of the piece 34 (hollow 34); hollow px of the box 34, of them not dark 0
+      WORDING ONE 0 (-); WORDING TWO 0 (-), the outermost dark hollow px in column 873
+   film_carried_hold_gl pictureLeft: head 2da45963, jawOpen 0.6; corner px [728.4, 538.8], column 728, box [725, 538, 735, 544]; dark of the piece 34 (hollow 34); hollow px of the box 38, of them not dark 4
+      WORDING ONE 1 (hollow 1) at 727,540; WORDING TWO 0 (-), the outermost dark hollow px in column 727
+   rough_carried_hold_gl pictureRight: head 6d6ee6fb, jawOpen 0.6; corner px [872.5, 528.6], column 872, box [867, 528, 877, 534]; dark of the piece 0 (-); hollow px of the box 0, of them not dark 0
+      WORDING ONE 0 (-); WORDING TWO none to count from, no dark hollow px in the box
+   rough_carried_hold_gl pictureLeft: head 6d6ee6fb, jawOpen 0.6; corner px [729.3, 543.2], column 729, box [726, 542, 736, 548]; dark of the piece 21 (hollow 21); hollow px of the box 26, of them not dark 5
+      WORDING ONE 0 (-); WORDING TWO 0 (-), the outermost dark hollow px in column 731
+second_builder/corner_pit_at_the_carried_hold_fitted_ss.json (blob 09b9cb1774; dark is Lum under 40.0)
+   film_carried_hold_ss pictureRight: head 2da45963, jawOpen 0.6; corner px [873.8, 538.0], column 874, box [868, 537, 878, 543]; dark of the piece 34 (hollow 34); hollow px of the box 34, of them not dark 0
+      WORDING ONE 0 (-); WORDING TWO 0 (-), the outermost dark hollow px in column 873
+   film_carried_hold_ss pictureLeft: head 2da45963, jawOpen 0.6; corner px [728.4, 538.8], column 728, box [725, 538, 735, 544]; dark of the piece 35 (hollow 35); hollow px of the box 38, of them not dark 3
+      WORDING ONE 1 (hollow 1) at 727,540; WORDING TWO 0 (-), the outermost dark hollow px in column 727
+   rough_carried_hold_ss pictureRight: head 6d6ee6fb, jawOpen 0.6; corner px [872.5, 528.6], column 872, box [867, 528, 877, 534]; dark of the piece 0 (-); hollow px of the box 0, of them not dark 0
+      WORDING ONE 0 (-); WORDING TWO none to count from, no dark hollow px in the box
+   rough_carried_hold_ss pictureLeft: head 6d6ee6fb, jawOpen 0.6; corner px [729.3, 543.2], column 729, box [726, 542, 736, 548]; dark of the piece 21 (hollow 21); hollow px of the box 26, of them not dark 5
+      WORDING ONE 0 (-); WORDING TWO 0 (-), the outermost dark hollow px in column 731
+second_builder/corner_pit_at_the_hold_px_by_part_film_fitted_2da45963_gl.json (blob 29050be861; dark is Lum under 40.0)
+second_builder/corner_pit_at_the_hold_px_by_part_rough_fitted_6d6ee6fb_gl.json (blob 5a9ac4cd5e; dark is Lum under 40.0)
+second_builder/corner_pit_at_the_hold_second_mouths_p2_film_e170f7a5.json (blob 925bd69173; dark is Lum under 40.0)
+   film_hold_gl pictureRight: head e170f7a5, jawOpen 0; corner px [873.1, 525.4], column 873, box [867, 524, 877, 530]; dark of the piece 7 (gums 2 hollow 5); hollow px of the box 8, of them not dark 3
+      WORDING ONE 0 (-); WORDING TWO 0 (-), the outermost dark hollow px in column 871
+   film_hold_gl pictureLeft: head e170f7a5, jawOpen 0; corner px [723.6, 528.1], column 724, box [721, 527, 731, 533]; dark of the piece 0 (-); hollow px of the box 1, of them not dark 1
+      WORDING ONE 0 (-); WORDING TWO none to count from, no dark hollow px in the box
+   film_hold_ss pictureRight: head e170f7a5, jawOpen 0; corner px [873.1, 525.4], column 873, box [867, 524, 877, 530]; dark of the piece 7 (gums 2 hollow 5); hollow px of the box 8, of them not dark 3
+      WORDING ONE 0 (-); WORDING TWO 0 (-), the outermost dark hollow px in column 871
+   film_hold_ss pictureLeft: head e170f7a5, jawOpen 0; corner px [723.6, 528.1], column 724, box [721, 527, 731, 533]; dark of the piece 0 (-); hollow px of the box 1, of them not dark 1
+      WORDING ONE 0 (-); WORDING TWO none to count from, no dark hollow px in the box
+second_builder/corner_pit_at_the_hold_with_a_jaw_fitted.json (blob 2fc3d8972a; dark is Lum under 40.0)
+   k30_film_hold_gl pictureRight: head 2da45963, jawOpen 0.3; corner px [873.3, 530.8], column 873, box [867, 530, 877, 536]; dark of the piece 32 (hollow 32); hollow px of the box 36, of them not dark 4
+      WORDING ONE 0 (-); WORDING TWO 0 (-), the outermost dark hollow px in column 872
+   k30_film_hold_gl pictureLeft: head 2da45963, jawOpen 0.3; corner px [725.1, 532.0], column 725, box [722, 531, 732, 537]; dark of the piece 28 (hollow 28); hollow px of the box 36, of them not dark 8
+      WORDING ONE 1 (hollow 1) at 724,533; WORDING TWO 0 (-), the outermost dark hollow px in column 724
+   k30_rough_hold_gl pictureRight: head 6d6ee6fb, jawOpen 0.3; corner px [872.1, 520.8], column 872, box [866, 520, 876, 526]; dark of the piece 0 (-); hollow px of the box 0, of them not dark 0
+      WORDING ONE 0 (-); WORDING TWO none to count from, no dark hollow px in the box
+   k30_rough_hold_gl pictureLeft: head 6d6ee6fb, jawOpen 0.3; corner px [727.1, 533.9], column 727, box [724, 533, 734, 539]; dark of the piece 19 (hollow 19); hollow px of the box 30, of them not dark 11
+      WORDING ONE 0 (-); WORDING TWO 0 (-), the outermost dark hollow px in column 729
+   k45_film_hold_gl pictureRight: head 2da45963, jawOpen 0.45; corner px [873.6, 534.4], column 874, box [868, 533, 878, 539]; dark of the piece 29 (hollow 29); hollow px of the box 33, of them not dark 4
+      WORDING ONE 0 (-); WORDING TWO 0 (-), the outermost dark hollow px in column 873
+   k45_film_hold_gl pictureLeft: head 2da45963, jawOpen 0.45; corner px [726.7, 535.4], column 727, box [724, 534, 734, 540]; dark of the piece 38 (hollow 38); hollow px of the box 39, of them not dark 1
+      WORDING ONE 2 (hollow 2) at 726,536 726,537; WORDING TWO 0 (-), the outermost dark hollow px in column 726
+second_builder/corner_pit_at_the_pages_closed_smile_fitted_film_gl.json (blob 4799847d9d; dark is Lum under 40.0)
+   film_pages_closed_smile_gl pictureRight: head 2da45963, jawOpen 0; corner px [872.7, 525.0], column 873, box [867, 524, 877, 530]; dark of the piece 6 (gums 2 hollow 4); hollow px of the box 6, of them not dark 2
+      WORDING ONE 0 (-); WORDING TWO 0 (-), the outermost dark hollow px in column 871
+   film_pages_closed_smile_gl pictureLeft: head 2da45963, jawOpen 0; corner px [721.7, 526.6], column 722, box [719, 526, 729, 532]; dark of the piece 0 (-); hollow px of the box 2, of them not dark 2
+      WORDING ONE 0 (-); WORDING TWO none to count from, no dark hollow px in the box
+sides read 36. WORDING ONE over 0 on 6: corner_pit_at_the_carried_hold_fitted.json film_hold_gl pictureLeft: 1; corner_pit_at_the_carried_hold_fitted.json film_hold_ss pictureLeft: 1; corner_pit_at_the_carried_hold_fitted_gl.json film_carried_hold_gl pictureLeft: 1; corner_pit_at_the_carried_hold_fitted_ss.json film_carried_hold_ss pictureLeft: 1; corner_pit_at_the_hold_with_a_jaw_fitted.json k30_film_hold_gl pictureLeft: 1; corner_pit_at_the_hold_with_a_jaw_fitted.json k45_film_hold_gl pictureLeft: 2
+WORDING TWO over 0 on 0: none
+These are HIS results at HIS camera on the head files of their day, in his box alone. None is a reading of my row. It meets nothing.
+Read only. No fetch. Nothing started. Nothing deleted.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.

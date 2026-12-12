@@ -1,0 +1,52 @@
+b7026a paper, clock read 8:08:48 AM MT Dec 12
+Mail 553, the second mouth's builder to the lead, on B7026 (1) and (2): by file. No start, no fetch, no test changed. No stop arose. I call nothing MET.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. These reads change no list.
+MY MISS, the worst: Mail 552 put first that the other builder's check "was read at a hold with NO jaw". That is not so at the tip my clone holds. I took it from the words of one of his result files and did not read his test. His test at a362668c reads the hold WITH the jaw. B7026 repeats my words; by the guard my paper of today stands against them.
+FORECAST THAT FELL: "his file does not say by column". His results keep the box's dark px one by one.
+FORECAST THAT FELL: "wording two reads over 0 on a side where gums stand in his box". It reads 0 on every side he keeps.
+MISS: no mail of mine between 7:23 AM and your ruling of 8:03 AM, 40 minutes; rule 7 asks one each 30. I took no next item in that time.
+
+MEASURED, words and tools pushed first (0ca96b8e, 4216be9b), 8:03 to 8:08 AM, each rc 0: python3 -B c222.py (grep over the whole tree of his branch as my clone holds it, 5,043 files read, 0 NOT HELD; lines 2930 to 2976 and 3194 to 3216 of his test; the shape of one result file); python3 -B c223.py 70 all (the two wordings on his 36 kept sides); bash c216.sh 30 970 992 (my own note).
+
+(1) WHERE HIS LIMIT STANDS
+ File: pipeline/heads/donnie/tripo/shapes.test.mjs (blob a54bc8bb71, 3,259 lines) at a362668c.
+ Place: line 2972, "expect(r.darkPxOfTheMouthsPiece).toBe(0)", in the block at line 2948, "Donnie's mouth corners at the laugh's hold show no dark px of the mouth's piece (B4220 (5))".
+ THE LIMIT IS 0. My note's "Bar 0, as his row's" (line 984 of my kept test) stands as written. I changed no test.
+ What my note does not carry, set right here ON PAPER alone:
+  a. His header (lines 2939 to 2941) calls the 0 "THE SECOND BUILDER'S OFFER, written before any trial, for the lead to take or to set otherwise".
+  b. A second limit stands on the same check, line 2973, named there "B4245, THE LEAD'S BAR": at the picture's right corner the px of the hollow or the gums in the box, dark or not, against 0. My row does not carry it.
+  c. His check reads the hold WITH the jaw: line 2965 asks the still's face to equal CARRIED_HOLD, and line 2949 reads corner_pit_at_the_carried_hold_fitted.json. His header at line 2740 says a test commit of its own moved it there (B4412, B4435).
+  d. His header at line 3196: "once the laugh's hold carries a jaw the pit's row at the hold (B4220 (5)) reads the open mouth". He then wrote a second check with the same limit at the page's closed smile, with no jaw (line 3204, film, one drawer).
+ By the result file his check reads, on the head files of that day (fitted 2da45963 and 6d6ee6fb): film 34 and 34 (35 at the left on the second drawer), rough 0 and 21. Against his 0 those are over on three corners of four. Whether his check is red at his tip I did not run and may not: UNKNOWN. I mail neither owner.
+
+(2) A KEPT RED CASE FOR EACH WORDING
+ WORDING ONE (dark px of the piece outward of the corner point's column):
+  Mine, on the whole patch: the standing film's left corner, 4 (hollow px, columns 760 and 761, rows 542 to 544). In my box: none; 0, 0, 0, 0.
+  His, in his box, at his camera, film fitted 2da45963, picture left: at the hold with the jaw 0.60 it gives 1 (the px at 727, 540; the corner's column is 728), on both drawers; at jaw 0.45 it gives 2; at jaw 0.30 it gives 1. Each is a hollow px. Picture right and both rough corners: 0. With no jaw: 0 on all sides.
+  So I hold a red case in a box for wording one, his, count 1. It is not a reading of my page.
+ WORDING TWO (dark px of the piece outward of the hollow's own outermost column):
+  I HOLD NONE. It gives 0 on my four corners and 0 on his 36 sides. Where gums stand dark in his box (with no jaw, picture right, 2 px) they stand inward of the outermost dark hollow px (column 871).
+  One limit of this read: his files keep the dark px alone, so a hollow px that is not dark has no column there.
+  ON PAPER, the ONE start that could show it, NOT GRANTED and not asked here: my page-reading tool once, by column, at the hold, on the trial (6a754a5a) and the copy (561730da). It needs each file laid in the run tree for the read, which waits on your word as well. FORECAST: wording two 0 on all corners of both, so it makes no red case; wording one in my box UNKNOWN. BOUND: wall 800 s, cap 1,200 s; the start of 6:44 AM took 241 s; no start under 1,640 MB of memory or 3,250 MB of disk.
+  SAID PLAINLY: I forecast no kept file of mine makes wording two red. A case would need a made file whose gums or teeth end outward of its hollow, and a make is not mine to do.
+
+Line 24 of my chain stands as it stood (-t "rough, the hold", chain 584c93763383). My page tool did not start. No src line; nothing placed, offered, laid or deleted. No wording is chosen by me.
+
+UNKNOWN
+Whether his branch has moved since a362668c. Whether his check is red at his tip. What the approved picture holds at the corners; that read is yours. Since when either tier has the hold's red. The trial and the copy by column; they wait by your word.
+Which file and line of the second head builder made the numbers of the NORMAL steps. The rest of Mail 528's list stands.
+
+NOT DONE
+The maker's line. hfShadow's size. No far-dot count of the trial's or the copy's own. Road W stays on paper.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. B7026 is at its end and my page tool does not start a second time without your word. I start nothing and wait on your word. Mail at your word, or 30 minutes after this one at the latest.

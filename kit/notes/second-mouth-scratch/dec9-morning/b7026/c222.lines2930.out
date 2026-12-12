@@ -1,0 +1,51 @@
+c222 lines pipeline/heads/donnie/tripo/shapes.test.mjs 2930 2976: the ref origin/agent/head-donnie-second at a362668c as my clone holds it
+pipeline/heads/donnie/tripo/shapes.test.mjs: blob a54bc8bb71, 3259 lines; lines 2930 to 2976:
+   2930: 
+   2931: /**
+   2932:  * B4220 (5) and B4217, row first: blind readers of sheets m302 and m306 (film) at the laugh's hold between its bursts, 26.3 handed
+   2933:  * to setCamera, from the seat: the picture-right corner of the mouth is a dark pit with one light px (cell x 287 to 296, y 84 to 89 =
+   2934:  * still x 867 to 876, y 524 to 529), alike in every lot (STATED by the readers, as the lead gives it). second_builder/corner_pit.py
+   2935:  * names the 60 px beside each corner (the box goes with the corner's px, the corner as lip_edge_bow.py finds it on the fitted file)
+   2936:  * by trace_box.py's trace: on the film head ecafd11e as the join's fit lays the mouth in it, 8 of the box's px at picture right are
+   2937:  * dark (Lum under 40) and drawn by the fitted mouth's piece (6 its hollow, 2 its gums), seen where the loop in which the lips' skin
+   2938:  * ends stands open 2.5 px; at picture left 0, and 0 at both corners of rough 0ede6f9a (corner_pit_at_the_hold_fitted.json, 159740f1c).
+   2939:  * THE BAR IS THE SECOND BUILDER'S OFFER, written before any trial, for the lead to take or to set otherwise: no px of the box at
+   2940:  * either corner is both dark and drawn by the mouth's piece. The row stands on both tiers and both drawers and must be of the fitted
+   2941:  * file of this very head file; a drawer with no reading is red by absence. It does not say whose the mend is (the head's skin by the
+   2942:  * corner, or the join's fit that lays the loop and the piece: 66 of the film loop's 81 points are the fit's own) and not how the
+   2943:  * corner looks. B4245, THE LEAD'S BAR, written beside it before any trial: at the picture-right corner, beyond the teeth's end, the
+   2944:  * px of the mouth's hollow or gums (_PART 5 or 4, dark or not) against 0: on film ecafd11e the box holds 12 (10 hollow, 2 gums), on
+   2945:  * rough 0ede6f9a 0. The lead's order of mends: the second mouth draws his piece's corner back first; if that leaves it, the gap of
+   2946:  * the head's lips is the second builder's.
+   2947:  */
+   2948: describe("Donnie's mouth corners at the laugh's hold show no dark px of the mouth's piece (B4220 (5))", () => {
+   2949:   const file = `${DIR}/second_builder/corner_pit_at_the_carried_hold_fitted.json`;
+   2950:   const doc = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
+   2951:   for (const tier of ["film", "rough"]) {
+   2952:     for (const d of ["gl", "ss"]) {
+   2953:       for (const side of ["pictureRight", "pictureLeft"]) {
+   2954:         it(`${tier}, the laugh's hold, 26.3 handed to setCamera, drawer ${d}, the corner at ${side === "pictureRight" ? "picture right" : "picture left"}: none of the 60 px beside the corner is dark and drawn by the mouth's piece, read on this head file's fitted file`, () => {
+   2955:           expect(doc, `no ${file}`).toBeTruthy();
+   2956:           const rec = `${DIR}/fitted_by_the_joins_fit_${tier}.json`;
+   2957:           expect(existsSync(rec), `no ${rec}`).toBe(true);
+   2958:           const f = JSON.parse(readFileSync(rec, "utf8"));
+   2959:           const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+   2960:           expect(f.raw.sha256, `the fitted file is made from this folder's ${tier} head`).toBe(own);
+   2961:           const s = doc.stills?.[`${tier}_hold_${d}`];
+   2962:           expect(s && s.head?.sha256 === f.fitted.sha256 && s.headFileRead?.sha256 === f.fitted.sha256, `no reading of the fitted file ${f.fitted.sha256.slice(0, 8)} on drawer ${d} in ${file}`).toBeTruthy();
+   2963:           expect(s.drawerAsked).toBe(d);
+   2964:           expect(s.camera.fovDeg).toBe(26.3);
+   2965:           expect(s.face.shapes).toEqual(CARRIED_HOLD);
+   2966:           expect(s.pageCheckout.filesThatDifferFromTheCommit).toBe(0);
+   2967:           expect(doc.checkout.filesThatDifferFromTheCommit).toBe(0);
+   2968:           expect(doc.darkIsLumUnder).toBe(40);
+   2969:           const r = s.reading[side];
+   2970:           expect(r.pxOfTheBox).toBe(60);
+   2971:           console.log(`donnie tripo head, ${tier} fitted ${s.head.sha256.slice(0, 8)}, drawer ${d}, the laugh's hold, ${side}: corner at ${JSON.stringify(r.cornerPx)}, dark px ${r.darkPx} (${JSON.stringify(r.darkPxByKind)}), of the mouth's piece ${r.darkPxOfTheMouthsPiece}; the loop's widest opening ${r.loopsWidestOpen
+   2972:           expect(r.darkPxOfTheMouthsPiece).toBe(0);
+   2973:           if (side === "pictureRight") expect((r.pxByKind["the mouth's piece 5"] ?? 0) + (r.pxByKind["the mouth's piece 4"] ?? 0), "B4245: px of the mouth's hollow or gums beside the picture-right corner").toBe(0);
+   2974:         });
+   2975:       }
+   2976:     }
+Read only. No fetch. Nothing started. Nothing deleted. It meets nothing.
+(2 lines left out of 52; limit 50)

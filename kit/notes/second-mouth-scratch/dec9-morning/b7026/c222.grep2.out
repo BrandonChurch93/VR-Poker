@@ -1,0 +1,25 @@
+c222 grep tripo/shapes\.test\.mjs$ CARRIED_HOLD *=|const HOLD *=|B4383|B4412|the hold with no jaw : the ref origin/agent/head-donnie-second at a362668c as my clone holds it
+paths in the tree 7804; that match the path rule 1; of them held by my clone 1, NOT HELD 0
+read 1 files; left unread for size over 3000000 bytes: 0
+pipeline/heads/donnie/tripo/shapes.test.mjs (blob a54bc8bb71): 16 lines match
+   2740: * B4412 / B4435, a TEST commit of its own: the lead carried the laugh's hold with a jaw by B4383 (1) (jawOpen 0.60, mouthUpperUp
+   2744: * the hold with no jaw move to that hold here: the saw-tooth's (B3843 (1)), the bow's (B4096 (1)), the pit's (B4220 (5)), the
+   2750: const CARRIED_HOLD = { ...CARRIED_HOLDS_MOUTH, browOuterUpLeft: 0.34, browOuterUpRight: 0.38, browInnerUp: 0.36 };
+   2763: * when the hold's weights move it; on the hold with no jaw it is the same box and the same 18 px.
+   3001: * B4383 (1), 7:00 PM MT, Dec 8: two blind readers of sheet m331 (m2, vq7) put the three lots in the order jaw 0.60, 0.45, 0.30 on
+   3006: * `carried_by_B4383_jaw_0.60_lift_0.22` of the same file on the same bars, so that the carried hold's numbers stand in the gate
+   3035: it(`${tier}, the hold the lead carried (B4383 (1): jawOpen 0.60, mouthUpperUp 0.22), by points at face x 0: open under the upper teeth's foot by 2.0 mm or more and by no more than 0.75 of the peak's opening, the upper lip's foot no more than 0.6 mm higher over the teeth's foot than at the peak, read
+   3037: const NAME = "carried_by_B4383_jaw_0.60_lift_0.22";
+   3045: console.log(`donnie tripo head, ${tier} fitted ${h.sha256.slice(0, 8)}, the hold carried by B4383 (1) (jawOpen 0.60, mouthUpperUp 0.22): opening under the upper teeth ${l.openingUnderTheUpperTeethMm} mm (bar: 2.0 or more, ${(p.openingUnderTheUpperTeethMm * 0.75).toFixed(2)} or less); the peak's ${p.
+   3125: * B4383 (1), 7:00 PM MT, Dec 8: the lead carries a jaw of 0.60 at the hold. By points the corner then opens by the jaw (1.78, 3.27,
+   3130: * of the hold with no jaw stand as they are until the join's tip carries the jaw; they are then of a hold the page no longer lays.
+   3145: expect(doc.faces.theHoldCarriedByB4383, `no face theHoldCarriedByB4383 in ${file}`).toEqual(CARRIED_HOLDS_MOUTH);
+   3146: const o = t.faces.theHoldCarriedByB4383[side].openMmAtMmInsideTheCorner;
+   3148: console.log(`donnie tripo head, film fitted ${t.sha256.slice(0, 8)}, the laugh's hold, ${side}: the skin's edge stands open ${JSON.stringify(at)} mm at 0.5, 1, 1.5, 2 mm inside the corner (bar: each no more than 0.6); widest within 8 mm ${t.faces.theHoldCarriedByB4383[side].widestOpenMmWithin8Mm}`);
+   3196: * B4383 (1) / B4412, rows first: once the laugh's hold carries a jaw the pit's row at the hold (B4220 (5)) reads the open mouth.
+   3204: describe("Donnie's mouth corners at the page's closed smile show no dark px of the mouth's piece (B4383 (1), B4220 (5)'s bar)", () => {
+files with a match 1; lines that match 16
+Read only. No fetch. Nothing started. Nothing deleted. It meets nothing.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+(0 lines left out of 24; limit 30)

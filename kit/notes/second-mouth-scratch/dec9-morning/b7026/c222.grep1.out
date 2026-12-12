@@ -1,0 +1,31 @@
+c222 grep \.(ts|py|mjs|js|sh|md|txt|json)$ darkPxOfTheMouthsPiece|corner_pit|cornerPit|B4220 : the ref origin/agent/head-donnie-second at a362668c as my clone holds it
+paths in the tree 7804; that match the path rule 5043; of them held by my clone 5043, NOT HELD 0
+read 5043 files; left unread for size over 3000000 bytes: 0
+pipeline/heads/donnie/tripo/corner_pit_at_the_hold_fitted.json (blob 6de73073b4): 10 lines match
+   2: "tool": "pipeline/heads/donnie/tripo/second_builder/corner_pit.py",
+   4: "says": "B4220 (5), B4245: the px beside the mouth's two corners at the laugh's hold between its bursts, 26.3 handed to setCamera, from the seat, gl and ss, on the pair as it stands (film ecafd11e, rough 0ede6f9a), each as the join's fit lays the mouth in it",
+   104: "darkPxOfTheMouthsPiece": 8,
+   272: "darkPxOfTheMouthsPiece": 0,
+   438: "darkPxOfTheMouthsPiece": 8,
+   606: "darkPxOfTheMouthsPiece": 0,
+   768: "darkPxOfTheMouthsPiece": 0,
+   1298: "darkPxOfTheMouthsPiece": 0,
+   1469: "darkPxOfTheMouthsPiece": 0,
+   1999: "darkPxOfTheMouthsPiece": 0,
+pipeline/heads/donnie/tripo/lip_edge_bow_at_sound_f132_frame_23_fitted.json (blob f7b2ff30c1): 1 lines match
+   4: "says": "B4220 (2) and (4): the upper lip's lower edge at the mouth's middle against the line between the mouth's corners at sound F1.32 frame 23, 26.3 handed to setCamera, from the seat, on the pair as it stands (film ecafd11e, rough 0ede6f9a), each as the join's fit lays the mouth in it, on both d
+pipeline/heads/donnie/tripo/second_builder/corner_pit.py (blob 663ac73d48): 7 lines match
+   2: """corner_pit.py: a READER (B4220 (5), B4217). The px beside each of the mouth's two corners on one still, named by the triangle the
+   6: python3 -B second_builder/corner_pit.py --still NAME=S.png:FITTED.glb:TRACE_RIGHT.json:TRACE_LEFT.json [--still ...] [--dark 40] [--says "..."] --out r.json
+   8: WHY: blind readers of sheets m302, m303, m306 and m307 (the lead's B4217 and B4220 (5)): at the laugh's hold the picture-right corner
+   19: another draw by its name), "nothing" (no triangle of the head file). THE ROW'S NUMBER: darkPxOfTheMouthsPiece. Beside it: the loop's
+   30: doc = dict(tool='pipeline/heads/donnie/tripo/second_builder/corner_pit.py', toolSha256=sha(os.path.abspath(__file__)), says=o.says, darkIsLumUnder=o.dark,
+   65: darkPx=sum(dark.values()), darkPxByKind={k: v for k, v in dark.items() if v}, darkPxOfTheMouthsPiece=sum(v for k, v in dark.items() if k.startswith("the mouth's piece")), darkPxOfTheHeadsSkin=dark.get("the head's skin", 0), theDarkPx=cells,
+   67: print('%s %s: corner px %s box %s dark px %d by kind %s; of the mouth\'s piece %d; the loop\'s widest opening %s px' % (name, side, e[side]['cornerPx'], e[side]['box'], e[side]['darkPx'], e[side]['darkPxByKind'], e[side]['darkPxOfTheMouthsPiece'], e[side]['loopsWidestOpeningPx']))
+pipeline/heads/donnie/tripo/second_builder/corner_pit_at_the_carried_hold_fitted.json (blob 20e6e587a6): 10 lines match
+   2: "tool": "pipeline/heads/donnie/tripo/second_builder/corner_pit.py",
+   4: "says": "B4412 / B4435: the pit's rows (B4220 (5)) read at the hold the lead carried by B4383 (1) (jawOpen 0.60, mouthUpperUp 0.22; the faces' owner's commit 2d2347943 carries those weights), llvmpipe and swiftshader, the pair as it stands (film ecafd11e fitted 2da45963, rough 0ede6f9a fitted 6d6ee6
+   107: "darkPxOfTheMouthsPiece": 34,
+   477: "darkPxOfTheMouthsPiece": 34,
+   919: "darkPxOfTheMouthsPiece": 34,
+(127 lines left out of 157; limit 30)

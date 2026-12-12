@@ -1,0 +1,31 @@
+c216: the test of the three kept lays, sha256: c213clay ff1c142afa0f, 1 file; c213blay ff1c142afa0f, 1 file; c213tlay ff1c142afa0f, 1 file; 
+WHAT THE DRAWS KEPT: files in the three lays that are a picture (png, jpg, webp, raw, bin): 0; lines of the three logs that begin [mouthhold]: 9; of them lines that give px by column (the words 'by co
+LINES 970 TO 992 of the test, each folded at 180 letters:
+970:   }
+971: });
+972: 
+973: // (13) THE HOLD (B4443, lead, Dec 8, 2026, 7:35 PM MT: "The faces' owner set Donnie's hold (jawOpen 0.60, the upper lip's lift 0.22
+974: //     on both sides) ... So from now your rows are read at the hold as well as at the peak. ... then the mend as a TRIAL with its
+975: //     row red first."). A page of its own (the peak's rows draw for most of their 480 s), from the seat's eye, the face Donnie's
+976: //     second draws the hold with (his job line k60F: jawOpen 0.6, mouthUpperUp 0.22 both sides, mouthSmile 0.75, cheekSquint 0.5,
+977: //     mouthLowerDown 0.4, the brows as at the peak). Two pictures: as lit, and the parts' picture of (8).
+978: //     THE CORNERS as his corner_pit.py finds them (pipeline/heads/donnie/tripo/second_builder, branch agent/head-donnie-second): of
+979: //     the head draw's points, the skin's (_PART 0) that share their rest place with a point of the mouth's piece are the loop where
+980: //     the lips' skin ends; its point of greatest rest x is the picture's right corner, of least x the left one; each put where the
+981: //     still stands it (the shapes at the weights set, the draw's place in the room, the eye, the aim and the angle handed to
+982: //     setCamera). THE BOX at the right corner, from its px rounded (cx, cy): x from cx - 6 to cx + 3, y from cy - 1 to cy + 4 (60 px);
+983: //     at the left corner the same box mirrored (x from cx - 3 to cx + 6). THE PIT ROW: px of a box under Lum 40 (0.2126 R + 0.7152 G
+984: //     + 0.0722 B) that the parts' picture gives to the mouth's piece (hollow, gums, tongue or a tooth). Bar 0, as his row's.
+985: //     THE LINE ABOVE THE TOOTH TOPS as his line_above_the_tooth_tops.py reads it: in each column of the mouth's box (20 px beside
+986: //     each corner, 25 px over the higher corner to 75 px under it) the tooth's top is the first px of the first run of 6 px at Lum
+987: //     90 or more with green over red 0.70 or more that has a lip's px above it in the box (Lum 60 or more, green over red under
+988: //     0.70); the line's px are those of the 4 px right above the top under Lum 40. THE LINE ROW: the line's px that the parts'
+989: //     picture gives to the mouth's piece. Bar 0 (the copy's line: 0 px). The line's px on his skin are printed with no bar.
+990: const LAUGH_HOLD: Record<string, number> = { jawOpen: 0.6, mouthSmileLeft: 0.75, mouthSmileRight: 0.75, cheekSquintLeft: 0.5, cheekSquintRight: 0.5, mouthLowerDownLeft: 0.4, m
+outhLowerDownRight: 0.4, mouthUpperUpLeft: 0.22, mouthUpperUpRight: 0.22, browOuterUpLeft: 0.34, browOuterUpRight: 0.38, browInnerUp: 0.36 };
+991: const HOLD_DARK = 40;
+992: const HOLD_PIT_BAR = 0;
+Read only. No line changed. Nothing started. Nothing deleted. It meets nothing. SECONDS: 0
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+(0 lines left out of 30; limit 30)

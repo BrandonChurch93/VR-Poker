@@ -1,0 +1,29 @@
+c222 lines pipeline/heads/donnie/tripo/shapes.test.mjs 3194 3216: the ref origin/agent/head-donnie-second at a362668c as my clone holds it
+pipeline/heads/donnie/tripo/shapes.test.mjs: blob a54bc8bb71, 3259 lines; lines 3194 to 3216:
+   3194: 
+   3195: /**
+   3196:  * B4383 (1) / B4412, rows first: once the laugh's hold carries a jaw the pit's row at the hold (B4220 (5)) reads the open mouth.
+   3197:  * The face of the page that still lays the smile with no jaw is Donnie's closed smile (SMILE_MIX_BY_MAN.Donnie in
+   3198:  * src/faces/live.ts on 01cede1a, STATED: mouthSmile 0.74, cheekSquint 0.48). The pit's own bar on that face, film, from the seat,
+   3199:  * 26.3 handed to setCamera: none of the 60 px beside each corner (corner_pit.py's box, which goes with the corner) is dark (Lum
+   3200:  * under 40) and drawn by the mouth's piece. One drawer (gl) until the swiftshader still is drawn; the reading must be of this very
+   3201:  * head file's fitted file. It does not say how the corner looks. (A slip to set right: commit 359420b84's message says rough's
+   3202:  * mouthSmile lifts the lip's middle 0.25 mm more than film's; by its own numbers it is 0.70 mm: 5.55 against 4.85.)
+   3203:  */
+   3204: describe("Donnie's mouth corners at the page's closed smile show no dark px of the mouth's piece (B4383 (1), B4220 (5)'s bar)", () => {
+   3205:   const file = `${DIR}/second_builder/corner_pit_at_the_pages_closed_smile_fitted_film_gl.json`;
+   3206:   const doc = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
+   3207:   for (const side of ["pictureRight", "pictureLeft"]) {
+   3208:     it(`film, the page's closed smile of Donnie (mouthSmile 0.74, cheekSquint 0.48, no jaw), 26.3 handed to setCamera, drawer gl, the corner at ${side === "pictureRight" ? "picture right" : "picture left"}: none of the 60 px beside the corner is dark and drawn by the mouth's piece, read on this head file's fitted file`
+   3209:       expect(doc, `no ${file}`).toBeTruthy();
+   3210:       const rec = `${DIR}/fitted_by_the_joins_fit_film.json`;
+   3211:       expect(existsSync(rec), `no ${rec}`).toBe(true);
+   3212:       const f = JSON.parse(readFileSync(rec, "utf8"));
+   3213:       const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.film.glb`)).digest("hex");
+   3214:       expect(f.raw.sha256, "the fitted file is made from this folder's film head").toBe(own);
+   3215:       const s = doc.stills?.film_pages_closed_smile_gl;
+   3216:       expect(s && s.head?.sha256 === f.fitted.sha256 && s.headFileRead?.sha256 === f.fitted.sha256, `no reading of the fitted file ${f.fitted.sha256.slice(0, 8)} in ${file}`).toBeTruthy();
+Read only. No fetch. Nothing started. Nothing deleted. It meets nothing.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+(0 lines left out of 28; limit 30)
