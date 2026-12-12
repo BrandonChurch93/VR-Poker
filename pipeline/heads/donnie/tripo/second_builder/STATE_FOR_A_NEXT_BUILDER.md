@@ -4299,3 +4299,12 @@ and you say which in your next mail."
 - No start under 1,640 MB free; stop at 1,600. Nothing MET,
   nothing offered or laid. Mail by 12:45 PM. Guard as before.
 - Free on / 2895 MB.
+
+## The list written, 12:20 PM MT Dec 12 (B7148 (2); item 254)
+
+Item 254 (both papers): ten open things on Donnie's head, worst
+first from the seat BY MY HOLDING, not a measure; each with found
+or mended, what it would take, whose file. My pick: (2), the sum
+over the 9 sound records by laughSoundAt (a read alone). Next:
+mail the list; then forecast item 255, pushed before the ONE
+start B7148 (3) grants (bound 120 s).

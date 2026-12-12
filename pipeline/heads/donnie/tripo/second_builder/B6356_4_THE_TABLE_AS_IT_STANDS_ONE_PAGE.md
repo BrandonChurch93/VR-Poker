@@ -6056,6 +6056,77 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
     proposal stays dropped. Not said by it: motion, the film
     tier, the temper (no start), any tick but this one.
 - Tally: 816 cells, 185 not held, 5 not judged.
+254. Added 12:20 PM MT Dec 12: B7148 (2), my list of what is open on
+  Donnie's head, worst first from the seat, and my pick.
+  B7148 (2): my own list of what is open on Donnie's head, worst
+  first by what is seen from the seat; and my pick. BY FILE, NO
+  START, NO FORECAST; no cell is counted. Every number is copied
+  from the paper named, read in this step; none is read anew.
+  THE ORDER IS MY HOLDING, NOT A MEASURE: of the ten, I have
+  looked from the seat's own view (fov 70) at the laugh alone
+  (items 245, 249, 252: three moments, rough tier) and saw no
+  harm there; the others were read at 26.3 or 13.3 degrees or
+  by count. First what stands on the face the page draws in a
+  laugh, then the eye, then outline parts, then rows closed.
+  - (1) THE SHADED NORMAL AT THE LAUGH (items 218, 233, 234).
+    FOUND, NOT MENDED. His reader at the join's face: 28.0 film,
+    32.77 rough, against the limit of 5; shapes that carry a
+    normal: film 67 and 0, rough 57 and 0. The bar's record
+    reads the OLDER face. From the seat: no harm seen in three
+    laugh stills, but whether any of them stood at the whole
+    face (jaw 1, hold 1) is NOT READ. A mend makes a head file
+    (first a make, NOT GRANTED, then ONE start of his reader,
+    under a minute, item 235 (b)). The head files and the bar's
+    record: the first builder's; the join's face: the faces'
+    owner's.
+  - (2) THE RECORD'S WAY ON 9 ROWS (items 227, 230). FOUND, NOT
+    MEASURED. On 9 of his 19 sound and cue rows (1,821 of 2,551
+    frames) the page lays the record's way, not the files'
+    frames; at which ticks, and for how many, the whole face
+    stands is NOT READ. ONE start: a sum over the 9 records by
+    laughSoundAt, in memory; seconds NOT KNOWN (no page is
+    opened). No head file, no src line. A tool of mine; the
+    text read is the faces' owner's.
+  - (3) THE FOUR ROUGH LIDS ROWS (NOT_MET_ONE_PAGE item 6).
+    FOUND, NOT MENDED. The eye at the picture's left shows on
+    rough 1.163, 1.180, 1.155, 1.147 of film's ball px; bar 0.9
+    to 1.1. The ONE trial is spent (e1). A mend moves the film's
+    lower lid: film bytes; a build, starts and seconds NOT
+    KNOWN. The head files.
+  - (4) ROUGH HAIRLINE (item 4; WHERE_EACH_RED line 4). FOUND;
+    rules QH5 and QH6 worded, five bars met BY COUNT, NOT built;
+    the ONE build unspent. It makes a file: the lead's choice
+    of QH5, QH6 or neither. Seconds NOT KNOWN.
+  - (5) ROUGH BROWS (item 1). 3,913 of his points over 3 mm.
+    CLOSED NOT MET on paper; no build; not reopened without the
+    lead's word.
+  - (6) ROUGH EARS (item 3). CLOSED, NOT MET by name: 251 and 59
+    of his points stay over 3 mm. No further rule worded.
+  - (7) ROW 1, the upper lip's height in the laugh (item 7):
+    0.874, 0.857, 0.831 against 0.9. u1 CLOSED, not placed.
+  - (8) THE LIP'S RIM BACK TO THE SEAT (item 12): far frame,
+    ticks 71 and 100 of E3.04. FOUND, NOT MENDED, no bar. A
+    mend would be new film bytes.
+  - (9) FILM ALONE, not on the rough tier: film brows (item 2:
+    709 points; b3, b4 closed red); film ears (item 5: a4ed93f6
+    on scratch, unplaced). The lead's.
+  - (10) NOT SEEN FROM THE SEAT BY MEASURE (item 10): triangles
+    of area 0 and normals of length 0 (rough 248 of 6,677; film
+    466 of 15,756): 0 px at fov 70. Read no further.
+  Beside the ten, NOT READ and no fault named: which head file
+  the page drew for Donnie in my four stills (the page names
+  Sal alone); the packed road; motion; the film tier.
+  Others' rows (items 8, 9, 11; the 169 rows' table): not mine;
+  not listed.
+  MY PICK: (2). It is a read alone (a sum; no head file, no src
+  line, no page), so by B7148 (3) it goes without waiting:
+  forecast first, ONE start, bound 120 s. It says for how many
+  ticks the limit's face of (1) stands at all, and what jaw and
+  hold stood at my stills' ticks, so (1) is ranked by a number
+  before any make is asked for.
+  Nothing here is offered, fitted or laid; no set is picked.
+  Why: NOT READ. Nothing MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
