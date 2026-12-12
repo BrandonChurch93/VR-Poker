@@ -1,0 +1,23 @@
+B6765 step 4, the second strip: night 14, rough, the seat's eye, first tick 29472, whole steps +40 to +72 kept, every tick drawn in order to +72.
+Upper row: third trial ff957454 (dir s3b). Lower row: C 33cc73f1 (dir s5). One page at a time.
+MEASURED (PIL ImageChops.difference of the two builds' whole stills, 1280 x 960; px over 8 = pixels whose grey difference is over 8 of 255; box = the bounds of any difference):
+age +40: mean abs diff 0.000 of 255, px over 8: 0, box None
+age +44: mean abs diff 0.000 of 255, px over 8: 0, box None
+age +48: mean abs diff 0.000 of 255, px over 8: 0, box None
+age +52: mean abs diff 0.751 of 255, px over 8: 22050, box (572, 84, 918, 538)
+age +56: mean abs diff 0.917 of 255, px over 8: 25344, box (571, 76, 911, 536)
+age +60: mean abs diff 0.962 of 255, px over 8: 25839, box (571, 72, 904, 534)
+age +64: mean abs diff 1.021 of 255, px over 8: 27390, box (570, 71, 890, 522)
+age +68: mean abs diff 0.976 of 255, px over 8: 26144, box (571, 69, 886, 518)
+age +72: mean abs diff 0.893 of 255, px over 8: 24356, box (572, 72, 884, 519)
+Unit print over each cell (fall / pitch / lean), third then C:
+lean 25.00 deg the head's fall 30.00 (step -0.00), the face's pitch -6.58  | lean 25.00 deg the head's fall 30.00 (step -0.00), the face's pitch -6.58  |  age +40
+lean 25.00 deg the head's fall 30.00 (step -0.00), the face's pitch -6.20  | lean 25.00 deg the head's fall 30.00 (step -0.00), the face's pitch -6.20  |  age +44
+lean 17.87 deg the head's fall 28.83 (step -1.14), the face's pitch 0.14  | lean 17.87 deg the head's fall 28.83 (step -1.14), the face's pitch 0.14  |  age +48
+lean 10.60 deg the head's fall 20.24 (step -8.24), the face's pitch -0.84  | lean 10.60 deg the head's fall 26.83 (step -1.92), the face's pitch 5.76  |  age +52
+lean 8.02 deg the head's fall 15.27 (step -4.70), the face's pitch -2.96  | lean 8.02 deg the head's fall 24.83 (step -1.90), the face's pitch 6.60  |  age +56
+lean 6.02 deg the head's fall 11.79 (step -3.27), the face's pitch -4.28  | lean 6.02 deg the head's fall 22.83 (step -1.88), the face's pitch 6.76  |  age +60
+lean 1.05 deg the head's fall 7.41 (step -4.10), the face's pitch -3.64  | lean 1.05 deg the head's fall 20.83 (step -1.87), the face's pitch 9.78  |  age +64
+lean 0.00 deg the head's fall 6.42 (step -0.92), the face's pitch -3.58  | lean 0.00 deg the head's fall 18.83 (step -1.87), the face's pitch 8.83  |  age +68
+lean 0.00 deg the head's fall 6.42 (step -0.00), the face's pitch -3.58  | lean 0.00 deg the head's fall 16.83 (step -1.85), the face's pitch 6.83  |  age +72
+The cells do not reach +84 and +88, where C alone differs from A: over +40 to +72 C's numbers are A's.

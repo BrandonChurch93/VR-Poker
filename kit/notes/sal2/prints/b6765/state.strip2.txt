@@ -1,0 +1,7 @@
+B6765-d START on ff957454686567ddbf83111f9e5aa52ea206f56a | status 1 disk 1709 10:05:24 PM
+B6765-d rough night 14 EXIT 0, 393 s, disk before 1709 low 1692 | status 1 disk 1698 10:11:57 PM
+B6765-d DONE tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1699 10:11:59 PM
+B6765-d START on 33cc73f1a9c0d7918f735df1f2befe63fb8d3c5b | status 1 disk 1698 10:12:00 PM
+B6765-d rough night 14 EXIT 0, 389 s, disk before 1698 low 1692 | status 1 disk 1698 10:18:30 PM
+B6765-d DONE tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1699 10:18:31 PM
+B6765 strip2 rows DONE 10:18:31 PM
