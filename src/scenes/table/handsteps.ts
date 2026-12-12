@@ -439,6 +439,19 @@ export const stampMen = (list: readonly Thing[], men: Readonly<Partial<Record<Ma
   }
 };
 
+/**
+ * His action written on a stamp at once, on the stamp's own tick: for a move the table held until that action
+ * of his had begun (index.ts, `payWaiting`; the lead's B6759), so `stampMen` has nothing to wait for.
+ */
+export const stampActionNow = (t: Thing, man: Readonly<ManState>, tick: number) => {
+  if (!t.data || typeof t.data.mvSeat !== "string") return;
+  t.data.mvAction = man.action;
+  t.data.mvVariant = man.variant;
+  t.data.mvSince = man.actionSince;
+  t.data.mvKnown = tick;
+  t.data.mvCut = null;
+};
+
 /** A stamped thing whose man's action is not written yet (`stampMen` waits for him to begin it): where it lay, or null. */
 export const waitingForHisAction = (t: Readonly<Thing>): Vec3 | null => {
   const d = t.data;

@@ -181,6 +181,20 @@ export interface ThingsSlice {
    * (Added by the engine's owner, Dec 2, 2026.)
    */
   waitingDeal: WaitingDeal | null;
+  /**
+   * A man's payments the game has said on the tick of his top-up and the table has not pushed yet: each is
+   * held until his paying action has begun (the table's `payWaiting`; a trial on scratch, the lead's B6759,
+   * Dec 11, 2026). Kept here, as `waitingDeal` is, so that a take is made twice the same. Absent or empty
+   * when none waits. (Written on scratch by the table's builder; this file is the engine's owner's.)
+   */
+  waitingPay?: WaitingPay[];
+}
+/** See ThingsSlice.waitingPay: the man, how many stacks, the kind of the payment, and the tick the table was told. */
+export interface WaitingPay {
+  seat: ManName;
+  stacks: number;
+  kind: "ante" | "bet" | "call" | "raise";
+  since: number;
 }
 /** See ThingsSlice.waitingDeal. */
 export interface WaitingDeal {
