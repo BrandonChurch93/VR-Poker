@@ -1,0 +1,47 @@
+most_make_words.txt -- THE WORDS, THE FORECAST AND THE BOUND of ONE MAKE ON SCRATCH (the lead's B6980 (1)): the read that holds the
+most together, made as a pair of files beside the placed pair. Clock read 6:09:18 AM MT, Dec 12, 2026, before writing. By
+/root/vince_head_second. Written and pushed before the tool's file (most_make.py) exists. Nothing is started by this file.
+Nothing is placed, offered or laid; no file of record is changed; rows 665 and 719 stay as worded and NOT MET; nothing here is
+called MET and nothing a cure.
+
+THE READ MADE: rows_cut12.py's read "18 inner cut 5.0 & lay left +3, up +0.75" with the outer end cut 12 mm (held at every read of
+that sum), at the pair B = (s 4.50, g -1.50).
+WHY B AND NOT A (the order names no pair; my choice, said here before the make): rows_cut12.print.txt, lines 28 and 79 (A, film and
+rough) and lines 51 and 102 (B): at both pairs rows 585, P2, 596 and row 540's twelve parts print as holding on both files and
+rows 719 and 665 print red. At A film's row 585 prints +0.500, the window's end: a margin. At B it prints +0.488. So B is the pair
+at which none of the four is a margin. The lead is asked in one line whether A is wanted as well or instead.
+
+WHAT THE TOOL WRITES: two files and no other, /dev/shm/join1/most/vince-head.film.most.glb and vince-head.rough.most.glb. Each is
+the standing file of the clone (public/assets/men/vince-head.film.glb, vince-head.rough.glb; READ, never written) with only:
+ (a) the node "toothpick": its rest place moved by 4.50 mm along the lay's unit of that file and by the lay (left +3, up +0.75,
+     front 0) mm. The lay's unit and the ride's unit of each file are READ from rows_cut12.print.txt (its two lines "THE LAY'S
+     UNIT", the first film's, the second rough's), three decimals as printed, made unit length again.
+ (b) the stick's rideM, the entry jawOpen: its first three numbers moved by -1.50 mm along the ride's unit of that file (so the
+     stick is carried by jawOpen times -1.50 mm more, as the sums' g).
+ (c) the stick's own 60 points (five rings of twelve): rings 0 and 1 (the inner end's ring and its chamfer) moved 5.0 mm outward
+     along the stick's own line; rings 2, 3 and 4 (the even part's end, the shoulder, the outer end) moved 12.0 mm inward. The
+     radius, the inner end's ring and the form of both ends stay. The normals are not written (no side changes its slope).
+ (d) the min and max of the stick's POSITION, as the points now stand.
+The new numbers of (a) and (b) are written to 6 decimals of a metre (0.001 mm). Nothing of the head is written: no point, shape,
+colour, triangle, picture; no other node.
+
+LIMITS, said before: the units are the print's three decimals, so the made stick may stand up to 0.005 mm from the sums' stick.
+The sums count the stick at its full radius to its outer end; the file's stick keeps its point. The rows of the test are NOT run
+on the made pair: that 585, P2, 596 and 540 hold and 719 and 665 are red is what the sum printed of the read, not a reading of
+the made files. The made pair is NOT committed by this tool (a film file; the lead is asked in one line); it lies in
+/dev/shm/join1/most with its bytes, sha256 and git blob in the pushed print, and the tool pushed makes it again.
+
+THE FORECAST (written before the tool exists; not reworded after):
+ Q1 each standing file reads as the tool needs: JSON written compact, the stick 60 points in five rings of twelve, rideM holding
+    jawOpen, two unit lines in the print. If one does not: STOP, no file written.
+ Q2 the made film file: within 200 B of the standing 9,989,532 B and under 10,000,000 B. The made rough within 200 B of
+    3,539,896 B. The bytes are printed against the limit; this is a scratch file and no film of record.
+ Q3 in the binary part the bytes that differ from the standing file all lie in the stick's POSITION (720 B); none elsewhere.
+ Q4 the JSON, read as numbers and names, equals the standing file's but for the three places of (a), (b), (d).
+ Q5 read back as the sums read a stick (rows_cut12.py's stick(), its text copied), at each of 15 poses (the 11 tenths of the
+    laugh's rise, FACES.rest, scowl, sideEye, smile) on both files: the made stick's inner end and outer end stand within
+    0.005 mm of the standing stick's moved by the read's numbers; its length 50.00 mm, radius 3.00 mm, inner end's ring 1.80 mm,
+    each within 0.005 mm.
+ Q6 under 20 s, peak of memory under 400 MB, 0 MB of root (within 1 MB), under 25 MB of /dev/shm.
+THE BOUND: the tool ends itself at 60 s by its own alarm. ONE start through the guard; no start under 1,640 MB on root, stop at
+1,600 MB. If Q1 to Q5 are not all HELD the pair is not drawn and the lead is mailed the numbers.
