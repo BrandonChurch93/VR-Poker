@@ -1,0 +1,53 @@
+B7082 (2): FORECAST, WRITTEN AND PUSHED BEFORE ANY START
+The table's second builder, 10:31 AM MT, Dec 12, 2026 (clock read).
+Every number here is a FORECAST, mine, NOT CAST by the first
+table. Headset: UNKNOWN against every number.
+
+THE TRIAL, MY WORDING: a card Donnie gave up is never drawn more
+upright than the cards he keeps of the fan it left. Its turn is
+its own rule's (rideWayPose) at the LESSER of its own share and
+the share of his kept cards that are on their way down (0 once
+they lie in his row; its own alone where he keeps none or holds
+them in his hand). Its place is not touched.
+WHY, from B7082 (1) by file and one way's print (S 31218, seed
+3, the top): the place and the turn of a given-up card both go
+by its own share (draw.ts:1853; onmove.ts drawnOnMove; cards.ts
+rideOn), the kept cards' by theirs (draw.ts fanWayPose), and
+the two shares do not run alike; on that way the kept are flat
+by S+4 and the given are flat only at S+7, lying 20 to 30 mm
+over them. In 348 of the top's 452 crossings on seed 3, and 39
+of (a2)'s 104, the given-up card is more upright than flat.
+Scratch (a4): 0ec9a052cfa8781588d80ef19f9977a3d106770c, branch
+twentyone/scratch-a4-b7082-on-a2r90, on (a2) at 90 mm 0e336246
+(not on the closed a3). draw.ts only, 12 lines in, 1 out. NOT
+OFFERED. Type check before any start: node_modules/.bin/tsc
+--noEmit, exit 0, 4 s (and exit 1 on a planted error, which was
+taken out again; exit 0 after).
+NOT COUNTED BY THIS PROBE: the turn of a given-up card in a tick
+(the probe's "most turn" is of his cards only): UNKNOWN.
+
+WHAT: TWO starts granted (B7082 (3)), one at a time:
+bash /tmp/b7082.2.sh 2   then   bash /tmp/b7082.2.sh 3
+Bound 75 s each. STOP at the first red; STOP after the first
+start if its kept-with-given-up crossings are not fewer than
+(a2)'s 47.
+
+FORECAST, seed 2 | seed 3 ((a2) at 90 mm beside it)
+ Wall 44 to 56 s | 64 to 74 s; exit 0, 1 passed. Least on the
+  available column 6,400 to 6,750 MB. Ways 45 | 63, the same.
+ Joints and palm through a card of his fan on its way: 0 | 0.
+ Two of his fan on their way: 0 | 0.
+ Kept with given up ((a2) 47 | 104): 18 to 46 | 50 to 103.
+  Deepest 5 to 14 | 8 to 25 mm. Every one with a card that was
+  his; never his 0.
+ A part of his hand through a card not his ((a2) 252 | 378):
+  180 to 300 | 280 to 440. LOOSE: the place is not touched, the
+  turn is.
+ Two not his ((a2) 25 | 39): 10 to 30 | 15 to 45.
+ One his and not on its way, in a rim crossing ((a2) 0 | 0; a3
+  17 | 12): 0 to 6 | 0 to 6.
+ Thumb 0. Most turn of a card of his 25.339 | 25.212, as (a2).
+
+A fallen forecast on the first start is written and pushed
+before the second. No bar is set; nothing is called MET or NOT
+MET; no test of record is run, written or changed.
