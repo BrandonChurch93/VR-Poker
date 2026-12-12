@@ -1,0 +1,33 @@
+ring105_words.txt -- the words, the dated forecast and the bound of the read the lead's B7050 (2) grants: "your sums of row 665 once
+more on the two rough files with the ring set to 1.05 mm. A dated forecast for the three cells is pushed before it runs."
+Written Dec 12 after the clock read 9:10:34 AM MT by Vince's head's second builder. Pushed before the tool's file is written.
+
+THE TOOL: ring105_sum.py, a python read through the guard (bash /dev/shm/fold2_sheet/fold2_capped.sh), no draw, no make, no file
+written but its print. It reads two files: the placed rough (public/assets/men/vince-head.rough.glb) and the scratch rough
+(/dev/shm/join1/most/vince-head.rough.most.glb), by mouth_read.load as rows_cut12.py does. For each file and each tenth 0.0 to 1.0
+of the faces' own laugh (the 16 weights of rows_cut12.py line 25 to 26) it does as row 665 of tests/faces.head.vince.test.ts does,
+with rows_cut12.py's own lines for the posed points, the stick (its ride, the faces' own offset and turn, its middle line, its
+inner end) and the lines to the eye (-0.033391, -0.098559, 1.145566): the end's middle and 12 places on a circle about it, square
+to the middle line, at the row's own angles; a place is OPEN when its line to the eye meets no triangle of the head.
+It does this twice: with the circle's radius as the row takes it from the file (the control), and with the radius set to 1.05 mm,
+all else as the row (the middle line and the end are the file's, untapered). It prints both counts for all 22 cells and, for the
+three cells, which of the 13 places are open at each radius.
+
+WHAT IT IS NOT: it does not taper the stick's points as the page does (so it says nothing of the middle line, (d) of
+mostpx_cause_paper.txt), it keeps the row's angles (nothing of (b)), and the row's eye (nothing of (c)). It says what (a), the ring's
+radius, does alone.
+
+THE FORECAST, dated Dec 12, 9:10:34 AM MT clock read before it was written. A line that falls is said as fallen in the next mail.
+ G1  The control (the file's ring; I expect 1.80 mm read on both files): placed 0,0,0,5,9,13,13,13,13,13,13 and scratch
+     10,13,13,13,13,13,13,13,13,13,13, the same as rows_through.print.txt line 122 and rows_cut12.print.txt line 102: 22 of 22.
+ G2  At 1.05 mm the 19 cells that read 0 or 13 at the file's ring read the same: 19 of 19.
+ G3  The three cells at 1.05 mm. A smaller circle draws each place toward the end's middle, so I expect each count to move toward
+     what the middle is (hid or open) and not away:
+       placed own03: 0 to 5 (my one number: 3)    placed own04: 9 to 13 (my one number: 10)    scratch own00: 10 to 13 (my one number: 13)
+     The page's read was 3, 10, 13. If the sum gives 3, 10, 13 the ring alone, at the row's angles and the row's eye, gives the page's
+     counts in the three cells; that would not yet say (b), (c), (d) are nothing, only that they need not be called on. If it gives
+     other numbers inside the ranges, the ring moves the cells the page's way but not all the way. A count outside a range: G3 fell.
+ G4  The bound: the tool's own alarm at 60 s; I expect under 20 s. Root's free MB printed first; no run under 1,640 MB; nothing is
+     written to root.
+
+WHAT STAYS: rows 665 and 719 NOT MET as worded; no row reworded; nothing placed, offered or laid; no head file changed.
