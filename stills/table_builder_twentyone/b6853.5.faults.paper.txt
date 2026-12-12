@@ -83,7 +83,8 @@ hand in a plain night. No look of mine is in it.
   git log): by file it is as it was.
  ONE READ WOULD COST: tests/table.throwman.test.ts alone on 0743e0b4,
   FORECAST 49 s, bound 61 s (MEASURED Dec 9: 49.10 s on 26d2d379
-  with a trial's 2 changes laid in, b5070.throwman.t1.txt). That reads the row's bars and not the
+  with a trial's 2 changes laid in, b5070.throwman.t1.txt). That
+  reads the row's bars and not the
   wrist's steps; the steps want the probe of b5183.1 beside it, whose
   seconds are in no print I have read: UNKNOWN.
  Nothing is sent to the hands' owner (B6760).
