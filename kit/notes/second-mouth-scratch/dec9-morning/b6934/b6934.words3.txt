@@ -1,0 +1,28 @@
+b6934.words3.txt -- the second mouth's builder, words and forecast BEFORE the start of c199, for the paper of B6934 (2).
+WHAT c198 READ (pushed 457865c1, one start, under 1 s; prints c198.out, c198.full.txt):
+ My kept laid test has 17 rows, each with its own timeout of 480,000 ms. The browser is launched in two functions only:
+ readTier (line 316, launch at 322) and readHold (line 1000, launch at 1004). readTier is called at one line, 825:
+ "if (!reads.has(tier)) reads.set(tier, readTier(tier));" so one read is begun by the first row that asks and kept for all.
+ From the environment the test takes the eye and the two film paths, no figure. No beforeAll.
+ Both logs: 14 rows with a mark, one "timed out" line, and no end lines of vitest's own.
+ MISSES of c198, to be said in the mail: its print cut each row's line before its ms; its search for a kept read found 0
+ though line 825 keeps one. AFTER c198 I read by hand, with no pushed tool: the ms at the ends of the rows' lines in my two
+ logs, the times of three files of my log, and lines 820 to 828 of my kept laid test. The last is a file of the game's
+ tree in copy; that hand read is a miss.
+
+THE TOOL: c199.sh <print limit>. One start: timeout 60 bash c199.sh 70 > c199.out (cwd /tmp/l99). One process at a time.
+ A. the seconds of last night's two draws: the 'before' line, the log's own last-written time, the wall's line, the rows' ms.
+ B. the steps of readTier in my kept laid test: launches, pages, addresses, stills, loops, and its await lines in order.
+ Read only. No line changed. Nothing of the game's run. No browser. Nothing deleted. Prints: c199.out, c199.full.txt.
+
+FORECAST
+ The rows' ms sum to about 616 and 599 s; the log's last write stands about 620 s after 'before'; so the first row began
+ within 20 s of 'before', and about 180 s before the wall passed with no line written: 3 in 4 (seen in part by my hand read).
+ readTier launches one browser and takes its stills in one go, with no file written between them that a second start
+ could take up: 2 in 3. If so the read is one piece and cannot be parted with no change to my test.
+ Cost: 1 to 3 s.
+ If the start ends by its bound alone with no reading, it may go once more at 90 s (B6934 (4)); I say so in the mail.
+
+GATES: no start under 1,640 MB of free memory, stop at 1,600 MB; disk floor 3,000 MB on root. Both as my paper has them.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+ 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.

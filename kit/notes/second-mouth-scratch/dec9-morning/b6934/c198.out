@@ -1,0 +1,81 @@
+A. MY LAID TEST AS KEPT: sha256 ff1c142afa0f, 1185 lines
+   its describe / it / test lines: 17; of them with film in the line: 0
+      822: describe(`the page's own counts on Donnie's upper teeth at his laugh's peak, close ${EYE === "front" ? "from his face's front (the seat's eye turned about the aim onto hi
+      829: it(`${tier}: no dark px stands between his lip's edge and the tops of his upper teeth (the copy of F3: ${DARK_OVER_TOPS_BAR}; reader ka7 on sheet m110 counts 199 to 510)`
+      840: it(tier === "rough"
+      849: it(`${tier}: the end bands of his upper row are no lighter against its middle third than the copy's (${END_LIGHT_LEFT_BAR} at the picture's left, ${END_LIGHT_RIGHT_BAR} a
+      858: it(`${tier}: the lower edge of his upper row runs level for no more px than the copy's (${LEVEL_RUN_BAR} px; reader mo2 on sheet m122 counts 37 px in every column of the 
+      869: it(`${tier}: the end bands of his upper row stand no taller against its middle third than the copy's (${END_TALL_LEFT_BAR} at the picture's left, ${END_TALL_RIGHT_BAR} at
+      878: it(`${tier}: over the last ${END_FALL_PX} px into each corner the light of his upper row falls as far as the copy's (the outermost ${END_FALL_COLUMNS} columns over the ${
+      908: it(`${tier}: his upper row as lit stands at the copy's light, no lighter and not far darker (a mean Lum of ${ROW_LUM_FLOOR} to ${ROW_LUM_BAR} over the row's outline; read
+      917: it(`${tier}: the outermost 8 in 100 of his upper row's columns at each end stand within ${OUTER_TALL_WITHIN} of the copy's height against its middle third (${OUTER_TALL_L
+      926: it(`${tier}: the lower edge of his upper row has ${LOW_POINTS_FLOOR} to ${LOW_POINTS_CEILING} low points, a tooth's tip between two notches each (the copy 7 by this rule,
+      934: it(`${tier}: inside his upper row (the outermost 8 in 100 of its columns at each end left out) its lower edge has no step of ${STEP_PX} px or more and no low point of ${P
+      943: it(`${tier}: his upper row as lit thins toward its ends as the copy's does: the mean height of a tenth of its columns at each end over the middle tenth stands within ${TA
+      953: it(`${tier}: the dark between each end of his upper row and his mouth's corner, as a share of the mouth's width, stands within ${CORNER_WITHIN} of the copy's ${CORNER_LEF
+      963: it(`${tier}: no px the outline of his upper row takes stands outside his head's draws (a px the same in the outline picture and in that picture with his upper teeth black
+      1163: describe("the page's own counts on Donnie's mouth at his laugh's hold, close from the seat's eye (jawOpen 0.6, the upper lip's lift 0.22; 1600 x 900 at 26.3 degrees; B44
+      1170: it(`${tier}, the hold: no px under Lum ${HOLD_DARK} of the mouth's piece stands in the box at either corner of his mouth (10 x 6 px from the lip loop's corner point; bar
+      1177: it(`${tier}, the hold: the line above the tops of his upper teeth holds no px of the mouth's piece (the 4 px right above each tooth's top under Lum ${HOLD_DARK}; bar ${H
+   lines that end a row with a timeout figure (}, 480_000); and the like): 17
+      839: }, 480_000);
+      848: }, 480_000);
+      857: }, 480_000);
+      868: }, 480_000);
+      877: }, 480_000);
+      886: }, 480_000);
+      898: }, 480_000);
+      906: }, 480_000);
+      916: }, 480_000);
+      925: }, 480_000);
+      933: }, 480_000);
+      942: }, 480_000);
+      952: }, 480_000);
+      962: }, 480_000);
+      969: }, 480_000);
+      1176: }, 480_000);
+      1183: }, 480_000);
+   lines with process.env: 3
+      268: const EYE: "front" | "seat" = process.env.DONNIE_MOUTHPAGE_EYE === "seat" ? "seat" : "front";
+      339: const trial = tier === "rough" ? process.env.DONNIE_MOUTHPAGE_ROUGH : process.env.DONNIE_MOUTHPAGE_FILM;
+      1020: const trial = tier === "rough" ? process.env.DONNIE_MOUTHPAGE_ROUGH : process.env.DONNIE_MOUTHPAGE_FILM;
+   lines with beforeAll, afterAll, beforeEach: 0
+   THE BROWSER'S LAUNCH: lines with .launch( : 2
+      line 322 stands in: 316: async function readTier(tier: "rough" | "film"): Promise<{ read: Read; seat: Read | null; head: string }> {
+         lines that call readTier( : 2
+            line 316: async function readTier(tier: "rough" | "film"): Promise<{ read: Read; seat: Read | null; head: string }> {   [in 316: async function readTier(tier: "rough" | "film"): Promise<{ 
+            line 825: if (!reads.has(tier)) reads.set(tier, readTier(tier));   [in 822: describe(`the page's own counts on Donnie's upper teeth at his laugh's peak, close ${]
+         lines of readTier from its start that close a browser or a page: 782 1158 
+      line 1004 stands in: 1000: async function readHold(tier: "rough" | "film"): Promise<{ hold: Hold; head: string }> {
+         lines that call readHold( : 2
+            line 1000: async function readHold(tier: "rough" | "film"): Promise<{ hold: Hold; head: string }> {   [in 1000: async function readHold(tier: "rough" | "film"): Promise<{ hold: Hold; head:
+            line 1166: if (!holds.has(tier)) holds.set(tier, readHold(tier));   [in 1163: describe("the page's own counts on Donnie's mouth at his laugh's hold, close from th]
+         lines of readHold from its start that close a browser or a page: 1158 
+   lines that keep one read for many rows (a kept promise or a kept result: '??=', 'let .*Promise', 'cached', 'memo'): 0
+B. LAST NIGHT'S TWO LOGS (my own)
+   page_c165b.film.log: 102 lines; lines of a row with its ms: 14; with 'timed out': 1; with Duration: 0; with 'Test Files': 0
+      18: ×  browser  the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the se
+      42: ✓  browser  the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the s
+      83: ✓  browser  the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the s
+      84: ✓  browser  the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the s
+      85: ×  browser  the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the se
+      87: ✓  browser  the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the s
+      88: ×  browser  the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the se
+      90: ×  browser  the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the se
+      92: ×  browser  the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the se
+      94: ✓  browser  the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the s
+      95: ✓  browser  the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the s
+      96: ×  browser  the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the se
+      98: ×  browser  the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the se
+      100: ✓  browser  the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the 
+      the log's last line:  ↓  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's mouth at his laugh's hold, close from the seat's eye (jawOpen 
+   page_c165t.film.log: 101 lines; lines of a row with its ms: 14; with 'timed out': 1; with Duration: 0; with 'Test Files': 0
+      18: ×  browser  the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the se
+      45: ✓  browser  the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the s
+      83: ✓  browser  the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the s
+      84: ✓  browser  the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the s
+      85: ×  browser  the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the se
+      87: ✓  browser  the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the s
+      88: ✓  browser  the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the s
+      89: ×  browser  the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the se
+(10 lines left out of 90; limit 80)
