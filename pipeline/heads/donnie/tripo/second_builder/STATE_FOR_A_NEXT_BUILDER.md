@@ -2955,3 +2955,13 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   film}.glb; my paper and trees hold public/assets/men/donnie-
   head.{film,rough}.glb (join: db9ba1f1, 6d6ee6fb; mine ecafd11e,
   0ede6f9a). No head file changed. Mail due 6:14 AM.
+
+## Note of 6:05 AM MT Dec 12
+
+- Mail sent 6:02 AM (149 words; read NT and B6968 (2)'s six
+  lines); next due 6:30 AM.
+- Forecast NU and its reader pushed be1cc1ef2; ONE start at 6:04
+  AM (/dev/shm/s1/nu.sh, log nu.log; bound 25 minutes; disk /
+  2,989 MB): rows fitted at each shape's mean standing weight
+  (MEANW) beside SCALED and MADE, parted as read NT. Record stem
+  b6437/b6945_the_off_under_rows_fitted_at_each_shape_s_mean_*.
