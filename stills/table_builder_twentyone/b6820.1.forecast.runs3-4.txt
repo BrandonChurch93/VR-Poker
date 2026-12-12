@@ -1,0 +1,50 @@
+B6820/B6829: RUNS 3 AND 4, THE TOP FORM ON 0743e0b4. ONE FORECAST,
+PUSHED BEFORE RUN 3. Written 11:14:47 PM MT, Dec 11 2026, by the table's
+second builder. MINE, NOT CAST by the first table. Headset: UNKNOWN.
+The lead's word for these two runs: B6829, 11:12 PM.
+
+RUNS 1 AND 2 AS THEY CAME (MEASURED, /tmp/b6820.sh cc4f98b737d8996b080f
+fc5bff54e4b0f813a65c zz_waysw2 1; cc4f98b7, the probe as named)
+ run 1, seed 2: EXIT 0, 208.56 s by vitest, 210 s by the wall
+   (forecast 210 s, bound 262 s); least available 6,646 MB.
+ run 2, seed 1987: EXIT 0, 362.53 s by vitest, 364 s by the wall
+   (forecast 370 s, bound 462 s); least available 6,650 MB.
+ Both out prints are the base's (e3fcb0cf, b6653) TO THE BYTE: 118
+ lines and 175 lines, 0 lines differ (diff of the two files). So every
+ forecast of mine for runs 1 and 2 held, the weak ones too:
+   seed 2: 71,492 ticks; holds Sal 55, Vince 19, Donnie 24; ticks
+   asked 734, 300, 369; W over 0.01 mm on 1 tick (0.576 mm, tick
+   28412); LINE over on 12 ticks, the farthest 4.936 mm.
+   seed 1987: 122,309 ticks; holds 85, 38, 43; ticks asked 1,136,
+   615, 699; W over on 2 ticks (0.151 mm, tick 116024); LINE over on
+   24 ticks, the farthest 16.780 mm.
+
+THE FORECAST FOR RUNS 3 AND 4
+   /tmp/b6820.sh 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 zz_waysw2top 3
+ (the top form, sha256 8e3525becda6f17a5e6dd53ec54a3a337f30aeb58c4ceb2d
+ 6203e1122e43a7c3, pushed in 03e201d1; bounds 262 s and 462 s).
+ Seconds: 210 s and 364 s. MB: least available 6,600.
+ What it will read: the same night, holds and ticks asked as runs 1
+ and 2 to the count. The poses the print names W and LINE are both
+ the top's own pose there, so on each seed its W line and its LINE
+ line say the same, and both say what the LINE of runs 1 and 2 says:
+   seed 2: Sal over 0.01 mm on 12 of 734 ticks, the farthest 4.936 mm
+   at tick 53848; the holds of 28399 (0.576 mm), 53836 (4.936 mm) and
+   57225 (3.088 mm); Vince and Donnie 0.000 mm.
+   seed 1987: Sal over 0.01 mm on 24 of 1,136 ticks, the farthest
+   16.780 mm; the holds of 50045 (3.088 mm), 56479 (16.780 mm) and
+   116008 (0.151 mm); Vince and Donnie 0.000 mm.
+ DO I HOLD THAT IT MUST EQUAL THE LINE OF RUNS 1 AND 2 TICK FOR TICK?
+ YES, by file: the top form's lines are the top's holdLThen, and they
+ are sliceThen's with lookBefore off, to the letter; the trial moves no
+ tick of the game; and no drawer names lookBefore (git grep on
+ cc4f98b7: world.ts, sal/puppet/system.ts, table/draw.ts and no other
+ file of src). If one hold differs, I am wrong about one of those
+ three, and I say which.
+ THE LIMIT OF THE PRINT: the probe prints by HOLD and by man, not by
+ tick: for each hold the farthest mm, the tick of the farthest and how
+ many of its ticks are over 0.01 mm. So "tick for tick" is read as:
+ every hold's farthest (to 0.001 mm) and count over 0.01 mm, and each
+ man's totals. A tick that differed inside a hold without moving that
+ hold's farthest or its count would not show. I add nothing to the
+ probe for that tonight: it is the form the lead named.
