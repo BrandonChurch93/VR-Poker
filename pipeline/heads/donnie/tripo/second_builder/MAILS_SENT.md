@@ -576,7 +576,7 @@ Next: rough, the other reads. Mail 2:40 AM.
 
 SENT 2:17 AM MT Dec 12 (the words above, 149 by wc -w).
 
-## Mail of 2:42 AM MT Dec 12 (146 words; NOT YET SENT)
+## Mail of 2:42 AM MT Dec 12 (146 words)
 
 Clock 2:42 AM MT. Disk / 3003 MB. Tip 350f0ecc5. By sum; no head file made; nothing fitted, drawn, offered.
 MISSES FIRST: 132 of 596 forecasts fallen, 5 not judged. New: ND2, ND3.
@@ -585,3 +585,5 @@ mouthFrownRight 136 with noseSneerRight 84: no rows 6.42 / 7.60; rows scaled 8.7
 jawOpen with viseme_aa, film: 11.66; scaled 5.22; made at bytes 0.79. Here it stands with the scaling: viseme_aa alone, scaled, at bytes 51, 153, 255: 3.61, 5.83, 0.45.
 Why past that: NOT READ. Nothing MET. Items 180-185.
 Next, running: every frame's further off parted so. Mail 3:07 AM.
+
+SENT 2:42 AM MT Dec 12 (the words above, 146 by wc -w); marked at 2:42 AM.
