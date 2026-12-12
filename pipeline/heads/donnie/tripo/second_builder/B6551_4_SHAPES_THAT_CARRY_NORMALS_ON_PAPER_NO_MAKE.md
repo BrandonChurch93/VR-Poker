@@ -5456,3 +5456,39 @@ record of the FILM's corner triangles by height or area. What my AR
 and LO reads add is the film tier's count by file (46 points under
 0.05 mm; 25 of the 38 named) and the every-frame counts without
 them. Wrong words through 62.
+
+### B6704, and forecast HB, written 7:58 PM MT before the run
+
+B6704 (the lead, 7:57 PM): the two counts of B6685 (6) were written
+from memory. MEASURED at 7:57 PM by a line of my own, NOT a
+committed reader (glbio's count of the head draw's POSITION rows):
+T/donnie-head.film.glb (ecafd11e) 15,756 rows, 26,531 triangles;
+the scratch 13409779 the same; the join's public/assets/men/donnie-
+head.film.glb (db9ba1f1, tree /tmp/w/j3) 12,499 rows, 22,333
+triangles. Both counts of the lead's agree with my prints (records
+points_with_a_normal_of_length_0_by_files_standing_film.json and
+b6437/b6503_two_fitted_films_the_joins_own_db9ba1f1_and_2da45963
+.json). The step between them stays UNKNOWN and is not chased.
+
+Forecast HB (reader NOT TRIED): further_off_point_frames_by_the_
+least_height_of_the_triangles_round_the_place_over_every_frame_of_
+donnies_line_files.py, film ecafd11e against scratch 13409779, join
+0743e0b4e, bands under 0.05, 0.05 to 0.2, 0.2 to 0.5, 0.5 to 1, 1 mm
+and over. Out: b6437/b6704_further_off_point_frames_by_the_least_
+height_of_the_triangles_round_the_place_film_ecafd11e_against_
+scratch_13409779_over_every_frame_of_donnies_line_files_join_
+0743e0b4e.json.
+
+- HB1 (a CHECK against the WL record): all bands, whole box:
+  point-frames moved 22,957,527; over 10 on A 7,959,024, on B
+  6,543,011; further off on B 147,399, on A 669,247; over 90 on A
+  381,772, on B 366,488. The ends together: further off on B
+  141,934.
+- HB2 (a CHECK against the LO record): 46 points in the band under
+  0.05 mm; 849 in all.
+- HB3 (a GUESS; I suppose no cause): the band under 0.05 mm holds
+  over half of the further-off-on-B point-frames of the whole box.
+- HB4 (a GUESS): the bands of 0.5 mm and over hold under a tenth of
+  them.
+- HB5 (a GUESS): the band under 0.05 mm holds over half of the
+  over-90-on-A point-frames.
