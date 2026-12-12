@@ -1,0 +1,25 @@
+b6965.c213c.words.txt -- the second mouth's builder, words, forecast and wall of the first draw of Road H. Pushed first.
+THE WORD: B6965 (1) (2), 5:46 AM: Road H granted as my paper of Mail 545 wrote it. Three draws, one at a time.
+THE CHANGE: one word in line 24 of my chain c165_chain.sh: -t "film, the hold" where -t "film" stood. The chain as it
+ stood is kept beside it as c165_chain.before_b6965.sh; the diff is c165_chain.b6965.diff. No gate moved. No test changed.
+THIS DRAW: the control. Label c213c. Film: the copy /tmp/t6881/s6650.noSmileLeft.film.glb, 561730da.
+ The start: detached, nothing beside it:
+  bash c213.sh 60 c213c /tmp/t6881/s6650.noSmileLeft.film.glb 561730da /tmp/l99/c208c.npmlogs.after.txt "38 27 13"
+ The lay: /tmp/lay made, my kept test ff1c142afa0f copied in (1 file), moved after the draw to c213clay/laid.after.
+ The run tree: checked out at bcbbbe7c by my under-tool for the draw and put back at 4afd7ee6 by it.
+THE WALL AND THE GATES, none moved: start at memory 1,640 MB or over and disk 3,250 MB or over; stops at disk under
+ 3,050 MB, memory under 1,600 MB and the wall of 800 s; the cap of 1,200 s in cap.sh.
+THE STOPS OF B6965 (3) AND B6954 (5): if the control does not give 38 and 27 px and the 13 px of the line again; if a
+ name of npm's logs is gone; if the run tree does not come back to 4afd7ee6 with 0 status lines: I stop and mail, and
+ no further draw goes.
+
+FORECAST
+ It ends by itself near 225 s: 1 in 2. Between 150 and 500 s: 9 in 10.
+ 2 rows with a mark, 29 skipped. Row 15 a cross, row 16 a tick.
+ The control holds, 38 and 27 and 13 again: 4 in 5.
+ npm's logs: 16 before, 18 after, none gone; the 2 new are vitest and one vite, each with logs-max 1000: 3 in 4.
+ Lowest memory about 4,250 MB. Lowest disk about 3,467 MB or over. Highest /dev/shm 1 MB.
+While it runs I read by hand its own files alone: c213c.prog, page_c213c.film.log (its size and last line), c213c.rc.
+After it: c213.c213c.out and c213.c213c.full.txt by hand.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+ 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
