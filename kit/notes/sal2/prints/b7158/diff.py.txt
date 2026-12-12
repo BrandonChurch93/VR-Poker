@@ -1,0 +1,39 @@
+# B7158 (1)(2): the px that differ between the two kept stills (committed, the 10 mm copy), how many and where; one cut of the collar at three times with the differing px marked. Reads two PNGs and two pose.json; writes copies under /dev/shm/b7158/M.
+import json, os, numpy as np
+from PIL import Image, ImageDraw
+D = '/dev/shm/b7158'; M = D + '/M'; os.makedirs(M, exist_ok=True)
+a = np.asarray(Image.open(D + '/A/S.committed.rough.png').convert('RGB')).astype(int); b = np.asarray(Image.open(D + '/B/S.copy10.rough.png').convert('RGB')).astype(int)
+ja = json.load(open(D + '/A/pose.json')); jb = json.load(open(D + '/B/pose.json'))
+out = lambda s: print('K7158 PAIR ' + s, flush=True)
+assert a.shape == b.shape; H, W = a.shape[:2]; d = np.abs(a - b).max(axis=2)
+any_ = d > 0; big = d > 8; big24 = d > 24
+out('stills %dx%d; px with any channel differing %d of %d; by more than 8: %d; by more than 24: %d; the greatest difference in a channel %d' % (W, H, any_.sum(), W * H, big.sum(), big24.sum(), d.max()))
+pa = {p['i']: p['px'] for p in ja['pts']}; pb = {p['i']: p['px'] for p in jb['pts']}
+out('px of the wing points: committed 6204 (%.1f, %.1f), 7255 (%.1f, %.1f); copy 6204 (%.1f, %.1f), 7255 (%.1f, %.1f); px of the moved points on the copy: 4997 (%.1f, %.1f), 5001 (%.1f, %.1f); on committed 4997 (%.1f, %.1f), 5001 (%.1f, %.1f)' % (*pa[6204], *pa[7255], *pb[6204], *pb[7255], *pb[4997], *pb[5001], *pa[4997], *pa[5001]))
+if any_.sum():
+    ys, xs = np.nonzero(any_); x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max(); cx = (pa[6204][0] + pa[7255][0]) / 2
+    out('the box of every differing px: x %d to %d, y %d to %d (%d by %d px); left of the mid line between the wing points (x %.1f) %d, right %d' % (x0, x1, y0, y1, x1 - x0 + 1, y1 - y0 + 1, cx, (xs < cx).sum(), (xs >= cx).sum()))
+    if big.sum():
+        yb, xb = np.nonzero(big); out('the box of the px differing by more than 8: x %d to %d, y %d to %d (%d by %d px); left %d, right %d' % (xb.min(), xb.max(), yb.min(), yb.max(), xb.max() - xb.min() + 1, yb.max() - yb.min() + 1, (xb < cx).sum(), (xb >= cx).sum()))
+        for nm, i in (('6204', 6204), ('7255', 7255)):
+            r = np.hypot(xb - pa[i][0], yb - pa[i][1]); out('px differing by more than 8 within 10 / 20 / 40 px of point %s (committed px): %d / %d / %d; the nearest %.1f px away' % (nm, (r <= 10).sum(), (r <= 20).sum(), (r <= 40).sum(), r.min()))
+        # rows of the picture: how the differing px are spread, by bands of 20 px
+        bands = {}; 
+        for y in yb: bands[int(y) // 20 * 20] = bands.get(int(y) // 20 * 20, 0) + 1
+        out('px differing by more than 8, by bands of 20 px down the picture (y from: count): %s' % ', '.join('%d: %d' % (k, bands[k]) for k in sorted(bands)))
+    # the cut: a box about the two wing points and the differing px near them, at three times
+    ex0 = int(min(pa[6204][0], pa[7255][0], x0)) - 12; ex1 = int(max(pa[6204][0], pa[7255][0], x1)) + 12; ey0 = int(min(pa[6204][1], pa[7255][1], y0)) - 12; ey1 = int(max(pa[6204][1], pa[7255][1], y1)) + 12
+    ex0, ey0, ex1, ey1 = max(ex0, 0), max(ey0, 0), min(ex1, W), min(ey1, H)
+    if (ex1 - ex0) > 260 or (ey1 - ey0) > 220:  # keep the cut to the collar: centre on the wing points
+        mx, my = cx, (pa[6204][1] + pa[7255][1]) / 2; ex0, ex1, ey0, ey1 = int(mx - 130), int(mx + 130), int(my - 110), int(my + 110)
+        ex0, ey0, ex1, ey1 = max(ex0, 0), max(ey0, 0), min(ex1, W), min(ey1, H)
+    cw, ch = ex1 - ex0, ey1 - ey0; K = 3
+    def up(arr): return Image.fromarray(arr[ey0:ey1, ex0:ex1].astype(np.uint8)).resize((cw * K, ch * K), Image.NEAREST)
+    mk = b.copy(); mk[any_] = (255, 0, 255); mk[big] = (255, 255, 0)
+    pad = 6; lab = 16; sheet = Image.new('RGB', (3 * cw * K + 4 * pad, ch * K + lab + 2 * pad), (24, 24, 24)); dr = ImageDraw.Draw(sheet)
+    for n, (im, t) in enumerate(((up(a), 'committed'), (up(b), '10 mm copy'), (up(mk), 'copy; differing px: magenta any, yellow over 8'))):
+        x = pad + n * (cw * K + pad); sheet.paste(im, (x, lab + pad)); dr.text((x + 2, 3), t, fill=(235, 235, 235))
+    sheet.save(M + '/cut.collar.x3.pair.png')
+    inbox = any_[ey0:ey1, ex0:ex1].sum(); inbig = big[ey0:ey1, ex0:ex1].sum()
+    out('the cut: x %d to %d, y %d to %d of the still (%d by %d px), three times: %d by %d px a panel, sheet %dx%d; differing px inside the cut: any %d of %d, over 8: %d of %d' % (ex0, ex1, ey0, ey1, cw, ch, cw * K, ch * K, sheet.size[0], sheet.size[1], inbox, any_.sum(), inbig, big.sum()))
+Image.fromarray(a.astype(np.uint8)).save(M + '/S.committed.rough.png'); Image.fromarray(b.astype(np.uint8)).save(M + '/S.copy10.rough.png')

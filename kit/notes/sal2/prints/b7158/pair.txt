@@ -1,0 +1,8 @@
+K7158 PAIR stills 1280x960; px with any channel differing 4868 of 1228800; by more than 8: 2175; by more than 24: 1772; the greatest difference in a channel 156
+K7158 PAIR px of the wing points: committed 6204 (653.3, 496.4), 7255 (625.6, 496.4); copy 6204 (653.3, 496.4), 7255 (625.6, 496.4); px of the moved points on the copy: 4997 (616.7, 481.7), 5001 (605.2, 465.0); on committed 4997 (615.6, 486.8), 5001 (604.8, 466.4)
+K7158 PAIR the box of every differing px: x 586 to 694, y 446 to 545 (109 by 100 px); left of the mid line between the wing points (x 639.4) 2551, right 2317
+K7158 PAIR the box of the px differing by more than 8: x 586 to 693, y 446 to 541 (108 by 96 px); left 1362, right 813
+K7158 PAIR px differing by more than 8 within 10 / 20 / 40 px of point 6204 (committed px): 63 / 235 / 1181; the nearest 2.7 px away
+K7158 PAIR px differing by more than 8 within 10 / 20 / 40 px of point 7255 (committed px): 98 / 491 / 1712; the nearest 3.6 px away
+K7158 PAIR px differing by more than 8, by bands of 20 px down the picture (y from: count): 440: 23, 460: 361, 480: 715, 500: 778, 520: 297, 540: 1
+K7158 PAIR the cut: x 574 to 706, y 434 to 557 of the still (132 by 123 px), three times: 396 by 369 px a panel, sheet 1212x397; differing px inside the cut: any 4868 of 4868, over 8: 2175 of 2175

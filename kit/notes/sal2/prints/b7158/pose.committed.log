@@ -1,0 +1,8 @@
+K7158 POSE committed rough ready 6.1 s; api patched 1; man.ts given the play 1; the tree's committed body file, nothing served in its place
+K7158 POSE committed night 26, tick 0 (after the stills 0): Sal was "idle" variant 0; set to "look at his cards", played sal.action.look-at-his-cards.1 step 0 by the row's own play; 3 stills in 23.2 s, the last kept; eye 0,1200,900 fov 70; picture 1280x960
+K7158 POSE committed head mount's pitch down: before the pose 11.6 deg; at the pose 30.0 and 30.0 deg; the page's own collar weight: before 0.0000; at the pose 1.0000 and 1.0000; px differing between the two stills of the pose on this page: 0
+K7158 POSE committed the body on the page against the 10 mm copy's rest places (mm apart): point 4681: 34.000; point 4997: 34.000; point 6204: 0.000 (sal_body, 7601 points)
+K7158 POSE committed point 6204: world 30.4, 887.8, -638.2 mm; px 653.3, 496.4; colour at the px 66,20,27; mean of 5x5 px 77,24,33
+K7158 POSE committed point 7255: world -33.0, 887.8, -638.0 mm; px 625.6, 496.4; colour at the px 61,17,24; mean of 5x5 px 70,21,28
+K7158 POSE committed point 4997: world -54.7, 915.8, -608.1 mm; px 615.6, 486.8; colour at the px 208,150,115; mean of 5x5 px 175,128,107
+K7158 POSE committed point 5001: world -78.9, 960.5, -618.3 mm; px 604.8, 466.4; colour at the px 238,187,147; mean of 5x5 px 195,146,125

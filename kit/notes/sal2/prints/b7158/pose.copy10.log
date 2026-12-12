@@ -1,0 +1,8 @@
+K7158 POSE copy10 rough ready 6.0 s; api patched 1; man.ts given the play 1; the copy served 1 time(s), 4391260 bytes
+K7158 POSE copy10 night 26, tick 0 (after the stills 0): Sal was "idle" variant 0; set to "look at his cards", played sal.action.look-at-his-cards.1 step 0 by the row's own play; 3 stills in 23.7 s, the last kept; eye 0,1200,900 fov 70; picture 1280x960
+K7158 POSE copy10 head mount's pitch down: before the pose 11.6 deg; at the pose 30.0 and 30.0 deg; the page's own collar weight: before 0.0000; at the pose 1.0000 and 1.0000; px differing between the two stills of the pose on this page: 0
+K7158 POSE copy10 the body on the page against the 10 mm copy's rest places (mm apart): point 4681: 0.000; point 4997: 0.000; point 6204: 0.000 (sal_body, 7601 points)
+K7158 POSE copy10 point 6204: world 30.4, 887.8, -638.2 mm; px 653.3, 496.4; colour at the px 66,20,27; mean of 5x5 px 77,24,33
+K7158 POSE copy10 point 7255: world -33.0, 887.8, -638.0 mm; px 625.6, 496.4; colour at the px 61,17,24; mean of 5x5 px 70,21,28
+K7158 POSE copy10 point 4997: world -53.2, 921.5, -641.6 mm; px 616.7, 481.7; colour at the px 241,192,154; mean of 5x5 px 237,188,152
+K7158 POSE copy10 point 5001: world -78.5, 962.2, -628.1 mm; px 605.2, 465.0; colour at the px 212,155,124; mean of 5x5 px 174,124,109

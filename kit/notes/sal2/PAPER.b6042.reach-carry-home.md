@@ -6646,6 +6646,42 @@ KEPT under /tmp, in no commit: /tmp/b7105/sal-body.rough.glb; /tmp/b7110/men/; /
 NOT DONE: a page; a still; a film copy; a bake; the read of an arm, sleeve, glass or card before a corner.
 Lists as they stand: unchanged. B1 NOT MET by its letter on nights 14 and 27. Row E MET by print on rough and no more than that. Row (i) green on nights 3 and 7 alone. Found, not mended: the 34 corners; the rest edge at 9.278x.
 
+## 91. B7158: the pair of stills at the first pose of record (committed, the 10 mm copy); which test files pin rough's sum; what the reader needs for film; my holding (Dec 12, written 12:41 PM MT)
+
+Root 2136 MB free (MEASURED: df -m /). Forecasts pushed first: 7f46f908 (the pair), 90bc6847 (the pale px count). Two page starts, one at a time. No make, no bake, no build; nothing named, offered, laid, joined or mended; the committed file and the body's build untouched; no file of the tree written; the tree at ff16c96a, status 0.
+
+MISSES AND SLIPS FIRST
+- Px differing between the pair: 4,868; I awaited 200 to 3,000. Pale px on the copy over committed: 869 more; I awaited 1,000 to 2,500 more.
+- How the page holds the pose is mine and was said in the forecast before the starts, not ruled: the page's copy of src/scenes/sal/built/man.ts was given the row's own "play" in the browser alone by the page's route (one line as served: "const play = o.play;"), and Sal's part of the page's world was set as the row sets it. If the lead rules that out, the two stills are dropped by name.
+- Whether the page's pose is the row's to the mm beyond clip, step, pitch and weight: NOT READ.
+- No red. No stop.
+
+(1) THE PAIR (MEASURED: bash /dev/shm/b7158/p.sh A committed; bash /dev/shm/b7158/p.sh B copy10 /tmp/b7135/men/sal-body.rough.glb; 33 s and 32 s of bound 300, exit 0 each, root 2,136 low 2,134 each; python3 /dev/shm/b7158/diff.py; python3 /dev/shm/b7158/pale.py)
+- Both pages: night 26, tick 0, rough, from the seat ("eyes", eye 0,1200,900, fov 70), 1280x960; Sal was idle; pose sal.action.look-at-his-cards.1 step 0; the head mount's pitch 30.0 deg (11.6 before the pose); the page's own collar weight 1.0000; px differing between the two stills of the pose on the one page: 0.
+- Page A: the tree's committed body file (34.000 mm from the copy at points 4681 and 4997). Page B: the copy served 1 time, 4,391,260 bytes, 0.000 mm at three points.
+- Px differing: any channel 4,868 of 1,228,800; by more than 8: 2,175; by more than 24: 1,772; the greatest 156. Every one in the box x 586 to 694, y 446 to 545 (109 by 100 px). Over 8: left of the wing points' mid line (x 639.4) 1,362, right 813; by bands of 20 px down from y 440: 23, 361, 715, 778, 297, 1; within 10 / 20 / 40 px of point 6,204: 63 / 235 / 1,181; of 7,255: 98 / 491 / 1,712.
+- The wing's own points, the same px on both stills: 6,204 at (653.3, 496.4), colour 66,20,27; 7,255 at (625.6, 496.4), colour 61,17,24. No hand before them here.
+- Pale px (r 200, g 150, b 110 or more; the skin's light side passes it too) in the cut of 16,236 px: committed 831 (left 405, right 426), the copy 1,700 (left 995, right 705); pale on the copy and not on committed 926; pale on committed and not on the copy 57. Pale px at y 494 and below: committed 4, the copy 319. The box of the pale px: committed x 603 to 675, y 446 to 494; the copy x 589 to 693, y 446 to 509.
+- READ BY EYE, mine, not measured: on the committed still two small pale wedges stand beside the tie's knot, the vest is dark below them, and two marks of a few px stand on the vest out from the wedges. On the copy a pale patch stands at each side of the tie where the committed still is dark, and the tie's striped part runs wider and further down. I say nothing of the look.
+
+(2) MAILED 12:40 PM, copies only (under /dev/shm/b7158/M, in no commit): S.committed.rough.png and S.copy10.rough.png (seat's eye, rough, 1280x960); cut.collar.x3.pair.png (x 574 to 706, y 434 to 557 at three times, three panels: committed, the copy, the copy with differing px marked; sheet 1212x397).
+
+(3) BY FILE, no start (MEASURED: rg and sed over the tree at ff16c96a)
+- tests/scene.sal.collar.test.ts 200-210: PINS rough's sum: sha256 of public/assets/men/sal-body.rough.glb must equal from.sha256 of src/scenes/sal/built/rough.cloth.json; the mend it names is npm run sal:roughcloth.
+- tests/scene.sal.collar-cap.test.ts 64-79: PINS the rough body, the cap's depth aside: body.sha256CapAsItStood of src/scenes/sal/built/rough.cap.json against the body at builtPaths("rough"); the mend it names is npm run sal:cap.
+- tests/world.sal.bodymask.test.ts 22-36, 84-89: does not pin rough; it pins 12 film inputs to the Film Lab record, among them public/assets/men/sal-body.film.glb and src/scenes/sal/built/man.ts.
+- tests/scene.sal.joined.test.ts 69-80, 156 and tests/scene.sal.engine-integration.test.ts 501: sums over bone numbers, no file's sum.
+- The reader for film: the tier's branch as in B7105's reader: wings' corners from sal_shirt (no UV filter), the vest from sal_waistcoat (its own mesh, y 0.75 and over), the film head; hands and head mount as now (every skinned mesh outside the head mount by heaviest bone; every mesh under it). About 15 lines. The committed film file can be read so at once (bound 120 s; B7105's film read took about 25 s). A film copy cannot: no rule says which points of sal_waistcoat are set back; NOT DONE.
+
+(4) MY HOLDING after the pair, three lines, nothing of it measured beyond what is named
+- Seen at the seat's size: yes; the change stands in a box of 109 by 100 px of the 1280x960 still, 2,175 px by more than 8.
+- What the copy does there, by the count and by my eye: it does not take px away, it adds them: the corners it brings out from under the vest are drawn, so pale px rise 831 to 1,700 and stand where the committed still has the dark vest (319 against 4 at y 494 and below). "Under the vest" on the committed file is cloth not drawn at this pose, not a mark I can point to in its still beyond the two small ones named.
+- Drop or bake: I would drop the copy and bake nothing, on this pair; the count under the vest is then no fault by itself and the wing rows stand as found. If the lead reads the pair otherwise, the trial is as section 90 (2) describes, and both pinned files (rough.cloth.json, rough.cap.json) go red until their commands run.
+
+KEPT under /tmp, in no commit, nothing new: /tmp/b7105/sal-body.rough.glb; /tmp/b7110/men/; /tmp/b7120/men/sal-body.rough.glb; /tmp/b7126/men/; /tmp/b7135/men/. Under /dev/shm/b7158 (not root): the two stills and the cut.
+NOT DONE: a film read; a film copy; a bake; a still at weight 0.5 or 0.75 (the page does not draw them at a pose of record).
+Lists as they stand: unchanged by me. B1 NOT MET by its letter on nights 14 and 27. Row E MET by print on rough and no more than that. Row (i) green on nights 3 and 7 alone. Found, not mended: the 34 corners; the rest edge at 9.278x. The drawn look of the wing's point against the vest: a still at weight 1 with no hand before the points is now kept (committed; colour at the two px 66,20,27 and 61,17,24); whether that closes the UNKNOWN is the lead's to say.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -6943,3 +6979,5 @@ ADDED Dec 12 (section 88, B7126): a second still of the new copy was sought at t
 ADDED Dec 12 (section 89, B7135): ONE make of a scratch copy with the place of point 5001 held to 10 mm and the other 19 of the 22 at 34 mm (/tmp/b7135/men, sha256 5e65a668..., in no commit): drawn corners under at weights 0 to 1: 11, 12, 16, 14, 19 of 364 (python, nearest eye, RECKONED); rest edges over 1.5 times against the committed rest 0 (most 1.335x); the two rows of record on it 4 of 4 green (rough edges 1.070x; jaw to collar 10.62 and 8.62 mm). Whether the wing's corners under the vest show from the seat: UNKNOWN. Lists as they stand: unchanged.
 
 ADDED Dec 12 (section 90, B7146): ONE unit read from the seat's eye (0, 1.20, 0.90) over the 27 poses of record on rough: drawn wing corners under the vest with no head or hand triangle before them at weights 0.5, 0.75, 1, first pose: committed 83, 73, 40 (of 87, 79, 47 under); the 10 mm scratch copy 13, 8, 12 (of 17, 14, 19); some on every pose on both. The wing's own points have nothing before them and are both under at weight 1 on 21 of the 27 poses on both. How it reads drawn: UNKNOWN. Lists as they stand: unchanged.
+
+ADDED Dec 12 (section 91, B7158): a pair of rough stills from the seat at the first pose of record (pitch 30.0 deg, the page's own weight 1.0000), the committed file and the 10 mm scratch copy: 4,868 px differ (2,175 by more than 8), all in a box of 109 by 100 px at the collar; pale px in the cut 831 against 1,700. The page held the pose by the row's own play given to the page's copy of man.ts in the browser alone (said first, not ruled). tests/scene.sal.collar.test.ts and tests/scene.sal.collar-cap.test.ts pin the rough body's sum. My holding: drop the copy, no bake. Lists as they stand: unchanged by me.

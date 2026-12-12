@@ -1,0 +1,10 @@
+# B7158: over the two stills already drawn, in the cut (x 574-706, y 434-557): px of a pale colour (r >= 200, g >= 150, b >= 110), by side of the wing points' mid line (x 639.4); and where a px is pale on the one still and not on the other.
+import numpy as np
+from PIL import Image
+D = '/dev/shm/b7158/M/'; a = np.asarray(Image.open(D + 'S.committed.rough.png').convert('RGB')).astype(int)[434:557, 574:706]; b = np.asarray(Image.open(D + 'S.copy10.rough.png').convert('RGB')).astype(int)[434:557, 574:706]
+pale = lambda x: (x[..., 0] >= 200) & (x[..., 1] >= 150) & (x[..., 2] >= 110)
+pa, pb = pale(a), pale(b); mid = int(round(639.4 - 574)); n = a.shape[0] * a.shape[1]
+print('K7158 PALE the cut %d px; pale px: committed %d (left %d, right %d); the copy %d (left %d, right %d); pale on the copy and not on committed %d (left %d, right %d); pale on committed and not on the copy %d' % (n, pa.sum(), pa[:, :mid].sum(), pa[:, mid:].sum(), pb.sum(), pb[:, :mid].sum(), pb[:, mid:].sum(), (pb & ~pa).sum(), (pb & ~pa)[:, :mid].sum(), (pb & ~pa)[:, mid:].sum(), (pa & ~pb).sum()))
+for nm, m in (('committed', pa), ('the copy', pb)):
+    lo = m[60:, :]  # the rows below y 494 of the still: below the chin's shadow line by eye; said as a row count only
+    ys, xs = np.nonzero(m); print('K7158 PALE %s: the box of its pale px x %d to %d, y %d to %d of the still; pale px in rows y 494 and below: %d' % (nm, xs.min() + 574, xs.max() + 574, ys.min() + 434, ys.max() + 434, lo.sum()))

@@ -1,0 +1,3 @@
+K7158 PALE the cut 16236 px; pale px: committed 831 (left 405, right 426); the copy 1700 (left 995, right 705); pale on the copy and not on committed 926 (left 621, right 305); pale on committed and not on the copy 57
+K7158 PALE committed: the box of its pale px x 603 to 675, y 446 to 494 of the still; pale px in rows y 494 and below: 4
+K7158 PALE the copy: the box of its pale px x 589 to 693, y 446 to 509 of the still; pale px in rows y 494 and below: 319
