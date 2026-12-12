@@ -1,0 +1,77 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/shape_normals.py",
+ "head": "donnie-head.film.b6609.scratch.glb",
+ "headSha256": "1340977927953863af6c07aabf8b14e294773a14664aee0ca2357195c26ecbe6",
+ "points": 15756,
+ "skinPoints": 10898,
+ "skinTriangles": 18675,
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "shapesInTheFile": 67,
+ "shapesThatCarryANormal": 67,
+ "faces": {
+  "A9.36 frame 35 whole (viseme_PP at 128 or over)": {
+   "shapes": {
+    "eyeSquintLeft": 0.1294,
+    "eyeSquintRight": 0.1647,
+    "jawOpen": 0.1945,
+    "mouthLeft": 0.0549,
+    "mouthSmileLeft": 0.0627,
+    "mouthSmileRight": 0.0627,
+    "mouthFrownLeft": 0.0706,
+    "mouthFrownRight": 0.0706,
+    "browDownRight": 0.1804,
+    "browInnerUp": 0.0392,
+    "browOuterUpLeft": 0.2275,
+    "browOuterUpRight": 0.0471,
+    "cheekSquintLeft": 0.0549,
+    "cheekSquintRight": 0.0549,
+    "viseme_PP": 0.7843,
+    "viseme_U": 0.2157
+   },
+   "shapesOfTheFaceThatCarryANormalInTheFile": {
+    "eyeSquintLeft": true,
+    "eyeSquintRight": true,
+    "jawOpen": true,
+    "mouthLeft": true,
+    "mouthSmileLeft": true,
+    "mouthSmileRight": true,
+    "mouthFrownLeft": true,
+    "mouthFrownRight": true,
+    "browDownRight": true,
+    "browInnerUp": true,
+    "browOuterUpLeft": true,
+    "browOuterUpRight": true,
+    "cheekSquintLeft": true,
+    "cheekSquintRight": true,
+    "viseme_PP": true,
+    "viseme_U": true
+   },
+   "largestTurnOfTheSurfaceDeg": 162.4,
+   "allOfTheHead": {
+    "pointsTheFaceMoves": 9430,
+    "offOver5Deg": 2531,
+    "offOver10Deg": 1038,
+    "offOver20Deg": 292,
+    "offOver30Deg": 132,
+    "largestOffDeg": 160.9,
+    "meanOffDeg": 4.49,
+    "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 4997.7
+   },
+   "inTheBox": {
+    "pointsTheFaceMoves": 799,
+    "offOver5Deg": 548,
+    "offOver10Deg": 230,
+    "offOver20Deg": 104,
+    "offOver30Deg": 55,
+    "largestOffDeg": 160.9,
+    "meanOffDeg": 11.54,
+    "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 630.8
+   }
+  }
+ }
+}

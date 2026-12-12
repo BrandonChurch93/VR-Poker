@@ -1,0 +1,67 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/shape_normals.py",
+ "head": "donnie-head.film.b6609.scratch.glb",
+ "headSha256": "1340977927953863af6c07aabf8b14e294773a14664aee0ca2357195c26ecbe6",
+ "points": 15756,
+ "skinPoints": 10898,
+ "skinTriangles": 18675,
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "shapesInTheFile": 67,
+ "shapesThatCarryANormal": 67,
+ "faces": {
+  "A11.04 frame 145 whole (viseme_RR at 128 or over)": {
+   "shapes": {
+    "eyeSquintLeft": 0.0431,
+    "eyeSquintRight": 0.0431,
+    "jawOpen": 0.2115,
+    "mouthSmileLeft": 0.1686,
+    "mouthSmileRight": 0.1686,
+    "browInnerUp": 0.1059,
+    "browOuterUpLeft": 0.1255,
+    "browOuterUpRight": 0.1255,
+    "cheekSquintLeft": 0.1451,
+    "cheekSquintRight": 0.1451,
+    "viseme_RR": 1.0
+   },
+   "shapesOfTheFaceThatCarryANormalInTheFile": {
+    "eyeSquintLeft": true,
+    "eyeSquintRight": true,
+    "jawOpen": true,
+    "mouthSmileLeft": true,
+    "mouthSmileRight": true,
+    "browInnerUp": true,
+    "browOuterUpLeft": true,
+    "browOuterUpRight": true,
+    "cheekSquintLeft": true,
+    "cheekSquintRight": true,
+    "viseme_RR": true
+   },
+   "largestTurnOfTheSurfaceDeg": 166.5,
+   "allOfTheHead": {
+    "pointsTheFaceMoves": 9519,
+    "offOver5Deg": 3333,
+    "offOver10Deg": 1851,
+    "offOver20Deg": 742,
+    "offOver30Deg": 337,
+    "largestOffDeg": 166.5,
+    "meanOffDeg": 6.51,
+    "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 13251.1
+   },
+   "inTheBox": {
+    "pointsTheFaceMoves": 799,
+    "offOver5Deg": 709,
+    "offOver10Deg": 535,
+    "offOver20Deg": 225,
+    "offOver30Deg": 103,
+    "largestOffDeg": 118.2,
+    "meanOffDeg": 17.92,
+    "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 2905.8
+   }
+  }
+ }
+}

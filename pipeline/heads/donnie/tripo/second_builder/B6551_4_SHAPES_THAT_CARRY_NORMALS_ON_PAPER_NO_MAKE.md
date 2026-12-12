@@ -4505,3 +4505,64 @@ nothing made. Forecast, the lips' box of 799:
   off on the scratch by over 10 degrees.
 - FR4: on ecafd11e, over 150 points over 10 degrees off at all
   14 frames.
+
+## Fourteen whole frames: the read (6:41 PM MT). FR3 FELL, A RED NOT FORECAST; FR1, FR2, FR4 held
+
+Reader shapes_of_the_frames_named_in_my_weights_record.py,
+committed at 8b78d2b60 with the forecast before its first run,
+run once on the join's tree 0743e0b4e (/tmp/w/j3, read only):
+record b6437/b6635_shapes_of_the_14_frames_named_in_my_
+weights_record_join_0743e0b4e.json (35 shape names in the 14
+frames, each a shape of the film, by a line of my own). Then
+his reader, not changed, and my reader of 942c80bc8, not
+changed; both files read back after (ecafd11e, 13409779).
+Records, 14 of each: b6437/b6635_his_reader_shape_normals_at_
+the_whole_frame_for_viseme_*_on_{film_ecafd11e,scratch_film_
+13409779}.json and b6437/b6635_off_by_point_film_ecafd11e_
+against_scratch_13409779_at_the_whole_frame_for_viseme_*.json.
+Read against his records: the reader is his; no record of his
+holds a whole frame of a file. The table is laid from the
+records by a line of my own, NOT a committed reader. The
+files' frames, not what the page draws; TIER film; NOT FITTED;
+not a draw; a read on the scratch film calls nothing MET and
+places nothing. Lips' box of 799:
+| the frame for | file and frame | shapes in it | the viseme's weight | jawOpen after the scale | over 10 deg off, ecafd11e | over 10 deg off, scratch | further off on the scratch by over 10 deg | by over 20 deg | largest, ecafd11e | largest, scratch |
+|---|---|---|---|---|---|---|---|---|---|---|
+| viseme_PP | A9.36 frame 35 | 16 | 0.7843 | 0.1945 | 302 | 230 | 2 | 0 | 162.4 | 160.9 |
+| viseme_FF | A11.04 frame 109 | 14 | 0.6902 | 0.158 | 365 | 294 | 3 | 0 | 121.8 | 113.4 |
+| viseme_TH | C6.19 frame 17 | 13 | 0.8471 | 0.2115 | 550 | 523 | 2 | 0 | 131.1 | 131.8 |
+| viseme_DD | A10.41 frame 170 | 8 | 0.7725 | 0.2115 | 314 | 217 | 0 | 0 | 126.7 | 118.8 |
+| viseme_kk | A9.05 frame 24 | 13 | 0.851 | 0.2115 | 384 | 290 | 21 | 0 | 139.2 | 143.1 |
+| viseme_CH | E1.10 frame 32 | 15 | 0.6 | 0.2504 | 595 | 426 | 83 | 49 | 86.5 | 132.0 |
+| viseme_SS | A13.08 frame 13 | 14 | 0.7176 | 0.2115 | 495 | 342 | 3 | 0 | 164.9 | 160.7 |
+| viseme_nn | A11.04 frame 77 | 14 | 0.8275 | 0.2115 | 231 | 96 | 19 | 0 | 135.9 | 147.8 |
+| viseme_RR | A11.04 frame 145 | 11 | 1.0 | 0.2115 | 589 | 535 | 21 | 0 | 119.7 | 118.2 |
+| viseme_aa | A10.22 frame 63 | 14 | 0.502 | 0.1045 | 483 | 440 | 26 | 0 | 156.8 | 156.8 |
+| viseme_E | A6.23 frame 14 | 14 | 0.5216 | 0.1507 | 387 | 305 | 4 | 0 | 141.8 | 140.4 |
+| viseme_I | A5.15 frame 16 | 14 | 0.5059 | 0.1848 | 461 | 368 | 2 | 0 | 128.4 | 120.4 |
+| viseme_O | G3.07 frame 187 | 12 | 0.5451 | 0.0973 | 560 | 473 | 80 | 41 | 91.6 | 141.5 |
+| viseme_U | A5.13 frame 9 | 13 | 0.5176 | 0.1726 | 543 | 501 | 5 | 0 | 123.1 | 125.7 |
+- FR1 held: his reader ran on all 14 frames.
+- FR2 held: the scratch reads fewer over 10 degrees off at all
+  14 frames.
+- FR3 FELL, A RED I DID NOT FORECAST: under 15 points further
+  off on the scratch by over 10 degrees at 8 of the 14 only
+  (forecast 12 or more). At the frame for viseme_CH (E1.10
+  frame 32) 83 points read further off by over 10 degrees (49
+  by over 20) and the box's largest off rises from 86.5 to
+  132.0; at the frame for viseme_O (G3.07 frame 187) 80 (41 by
+  over 20), 91.6 to 141.5. The others over 15: viseme_aa 26,
+  kk 21, RR 21, nn 19.
+- FR4 held: ecafd11e reads over 150 over 10 degrees off at all
+  14 frames (231 to 595).
+Where, at the two (from the same records): viseme_CH's frame:
+40 of the 83 in the minus-x end, 23 in the plus-x end, 20 in
+neither; the point of the scratch's largest off is 1903 (rest
+-36.4, -91.54, 16.88 mm), 41.2 on ecafd11e, 132.0 on the
+scratch. viseme_O's frame: 40, 21 and 19; point 2401 (36.79,
+-91.08, 16.72 mm), 32.1 to 141.5. Both frames hold the
+smile's pair (0.5216; 0.4667) and the cheekSquint pair
+(0.6039; 0.4078) beside the viseme; the scratch carries rows
+on those and none on a viseme. I name no cause beyond that.
+Outside the box the two files read the same count at each.
+Forecasts in all: 335 cells, 75 not held, 4 not judged.
