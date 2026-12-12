@@ -4060,3 +4060,24 @@ and you say which in your next mail."
 - No head file made; nothing fitted, drawn or offered;
   nothing MET; none picked. Tally 816 cells, 185 not held, 5
   not judged.
+
+## B7106 written down, 11:02 AM MT Dec 12 (the lead's clock 11:02:09 AM)
+
+- Taken as written: the four mails; the misses as said.
+- (1) GRANTED, my FIRST: write the tool; push the forecast
+  FIRST (how many of the 11 rows I expect to fall under an
+  add; the largest sum I expect for each of the five shapes
+  named; what the start runs, its seconds, its disk); then
+  ONE start: the count over played nights at his 11 rows. I
+  name its bound in the forecast and it stops at that bound.
+  No head file made, nothing drawn.
+- (2) With the result, on paper, four lines at most: the ONE
+  change that would keep an add from summing past the laugh's
+  own face (where, whose file, what it risks for the three
+  moods), and which ONE still would show the worst case. Not
+  started.
+- (3) SECOND and THIRD stay on paper; B7063 (4) (d) not
+  granted.
+- No start under 1,640 MB free on root; stop at 1,600. Mail
+  by 11:25 AM. Free on / now 2946 MB.
+- Guard: read against my paper; nothing differs.
