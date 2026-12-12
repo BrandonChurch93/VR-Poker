@@ -1,0 +1,174 @@
+B7066: THE SAME PROBE AND SPLIT ON ONE OTHER NIGHT (SEED 3), DONNIE
+The table's second builder, 9:43 AM MT, Dec 12, 2026 (clock read).
+Every number: MEASURED by me (command beside it), NOT CAST by the
+first table. Headset: UNKNOWN against every number. Nothing is
+called MET or NOT MET; no bar is set; faults FOUND, NOT MENDED;
+no file of record changed; scratch not offered, not laid.
+
+MISSES AND FALLEN FORECASTS FIRST (forecast b7066.1.forecast.txt)
+ F1 Time: 69 s and 68 s by the wall; I wrote 40 to 65. FELL on
+    both, the worse side. (The second forecast, 64 to 74 s,
+    written after the first start, held.) Bound 75 s; no start
+    ended by its bound; the 112 s second go was not used.
+ F2 Ways of his fan: 63 (32 up, 31 down); I wrote 30 to 60. FELL.
+    MY MISS: paper 51492545 left this out; added and pushed as
+    822083c0 before the second start.
+ F3 The top, joints and palm a way: 10 to 72; I wrote 25 to 75 on
+    every way. FELL: 5 ways under 25 (S 10037 11, 14117 10, 25898
+    14, 50035 22, 84581 24), all ways down of 2 cards.
+ F4 The top, his on its way with one not his: 452 on 16 ways; I
+    wrote 120 to 400 on 5 to 14. FELL, both, the worse side.
+ F5 (a2) the same: 104; I wrote 15 to 100. FELL, the worse side.
+ F6 (a2) split in 100: over 41, through 59; I wrote over 8 to 38
+    and through 62 to 92. FELL, both.
+ HELD: exit 0 and 1 passed twice; available column at the least
+    6,659 and 6,622 MB; the same 63 ways on both trees; (a2)
+    joints and palm 0; two of his fan 0 | 0; all on ways down;
+    (a2) fewer; was his, every one; given up 0 to 5 ticks before;
+    never his 0; middle 817.0 to 879.9 mm high; the top's split
+    10 / 70 / 20 in 100; (a2) under 0; thumb 0; most turn 25.212.
+ A READER'S WORD THAT IS WRONG ON THIS NIGHT: b7043.3.airtable
+    prints "N lines in the 45 prints"; the prints are 63 a tree.
+    The word is fixed in the reader; its counts are of 63 files.
+
+(1) THE TWO STARTS (the count the lead wrote: TWO; used: TWO)
+ Night: night.first, seed 3, capture, the list read. Named and
+ pushed before any start (b237c0b2).
+ bash /tmp/b7066.1.sh top    9:37:03 to 9:38:12 AM, 69 s, exit 0
+ bash /tmp/b7066.1.sh a290   9:38:58 to 9:40:06 AM, 68 s, exit 0
+ Available column: 7,172 before, least 6,659, 7,168 after | 7,165
+ before, least 6,622, 7,170 after (MB). Free on /: 9,530 > 9,525
+ | 9,525 > 9,520 MB. One process at a time, nothing beside it.
+ The probe: zz_tipnot sha256 42a06b97...a93ef8 on both, printed
+ by the runner. There is no older print of seed 3, so no check of
+ a new print against an old one; the sha256 stands in its place.
+ After each: changes 0, zz 0, running 0; home 7a5b884d.
+ Pass A to tick 101,814 (the night over); pass B to 97,052;
+ ticks drawn 5,292; ways 63 on both, the same (diff of the ZZM
+ WAY lines of the two ways prints: 0 lines).
+
+ THE TOP 0743e0b4 | (a2) AT 90 mm 0e336246, 63 ways, seed 3
+ (python3 b7066.2.table.py.txt <top stem> <a2 stem>: the reader
+ of B7020 with the three row names' counts taken from the files)
+ Joints through a card of his fan on its way    2,495 | 0
+ The palm through one                             421 | 0
+ Ways with either                           63 of 63 | 0 of 63
+ Rim, two of his fan both on their way (FF)         0 | 0
+ Ticks with any rim through a card                 85 | 36
+   on ways                                         16 | 16
+ His on its way with one not his (FN)             452 | 104
+   on ticks / ways                           75 / 16 | 22 / 13
+   deepest                                28.502 mm | 24.243 mm
+   all on ways down; on the 32 ways up              0 | 0
+ Two not his (NN), the same on both                39 | 39
+ FN on both trees 13; on the top alone 439; on (a2) alone 91
+ Ways where (a2) is deeper than the top: S 43481 (15.5 against
+ 12.7 mm) and S 71825 (24.2 against 14.4 mm).
+ A part of his hand through a card not his: 378 | 378, the same
+ pairs and depths (not touched by the trial).
+ Thumb 0 | 0. Most turn of a card of his in a tick 25.212 |
+ 25.212 degrees (python3 b7005.3.count.py.txt "top=..." "a290=
+ ...").
+
+ WHAT B7066 (1) ASKS (python3 b7049.2.split.py.txt <top stem>
+ <a2 stem>)
+ Every FN crossing is with a card that WAS HIS: 452 of 452 | 104
+ of 104, given up 0 to 5 ticks before the crossing. Never his: 0
+ | 0. With no O line: 0 | 0. The cards in them: 40 (way, card)
+ pairs on 16 ways | 30 on 13 ways. Of the 42 near cards not his
+ with an O line a tree, the give-up tick is S on 36 and S-1 on 6.
+ So on the two nights I have run (seeds 2 and 3), on both trees,
+ every such crossing is with a card he gave up as the way began.
+ Other nights: UNKNOWN. The other two men: UNKNOWN (not run).
+ All 16 ways with a crossing are ways down of 2, 3 or 4 of his
+ five (12, 2 and 2 ways); the 47 ways of all five have none.
+ The other card's middle: 817.0 to 879.9 | 822.1 to 879.9 mm
+ high; 50.4 to 200.4 | 54.8 to 192.2 mm from his left hold.
+
+ THE SPLIT AT 10 mm (d = his card's middle off the other card's
+ plane; a print, no bar)            the top | (a2)
+ OVER                                    44 | 43
+ THROUGH ITS MIDDLE                     318 | 61
+ UNDER                                   90 | 0
+ The other card more upright than flat  348 | 39
+ By plain height, his higher by over 10  11 | 64
+   within 10 mm                         130 | 36
+   lower by over 10                     311 | 4
+ By the world's word (python3 b7043.3.airtable.py.txt):
+ 'air' 205 (64 ticks, 16 ways, 28.502 mm) | 44 (20, 11, 24.243)
+ 'table' 247 (59 ticks, 14 ways, 17.962 mm) | 60 (13, 10, 12.059)
+
+ BESIDE SEED 2 (B7020, B7049; 45 ways)      seed 2 | seed 3
+ The top, joints + palm on its way           2,092 | 2,916
+ (a2), the same                                  0 | 0
+ The top, FN                                   245 | 452
+ (a2), FN                                       47 | 104
+ (a2)'s FN in 100 of the top's                  19 | 23
+ (a2)'s FN on (a2) alone                  41 of 47 | 91 of 104
+ Ways with (a2) deeper than the top              1 | 2
+ Was his, every crossing                       yes | yes
+
+(2) BY FILE, NO START: WHAT DRAWS A GIVEN-UP CARD AT HIS HAND
+ Read at the top 0743e0b4 (git show into /tmp; no file changed).
+ The line that draws it: src/scenes/table/draw.ts:1853, in the
+ loop of :1843 to :1855 ("riders": every card not away whose
+ wayFromOf names him). It sets the card's drawn pose to
+ rideWayPose(base, fanCardPose(fanAt(then), i, n), hand, share):
+ the path's place moved by the share that is left of what his
+ built hand, as it stood on the tick the card left it (:1851,
+ holdLThen, :1810), is away from the world's hand. In (a2) the
+ same lines are :1899 to :1911, not changed by the trial: (a2)
+ bows only the cards that are still his (its "movers").
+ What feeds it, src/scenes/table/cards.ts at the top:
+  :1363 to :1383 layFanOnItsWay writes fanUp (12 where it has
+    none), fanDx/Dy/Dz, fanI, fanN, fanSeat (:1380), fanAt on
+    each card of his fan;
+  :475 to :487 discard: seat "" at :481 (the world gives it up),
+    the path at :485, rideOn at :486;
+  :1156 to :1172 rideOn stretches what is left of the way to
+    max(12, far / 20 mm) ticks, less than the path's length;
+  :1224 to :1233 stepFanWays: one tick less a tick, the rest
+    added to the world's place; :1125 wayFromOf; :1145
+    rideWayPose.
+ What calls them on one tick, src/scenes/table/index.ts:
+  :140 layFanOnItsWay then :141 matchHand, whose :67 discards
+    the cards he no longer holds, the n-th 6 n ticks later
+    (cards_swapped). A fold (:96, :99) and a gather (:127) give
+    up all of a hand.
+ So by file a card he gives up at a swap is drawn from his hand
+ for 12 ticks or more after the world's seat is "" (or to 2
+ ticks before its path's end, where that is sooner), beside the
+ cards he keeps, which go down the way in the same ticks.
+ MY READING, not a measure: the 16 ways are swaps (2 to 4 of
+ five kept). The probe prints no event's name, so that the event
+ was cards_swapped on each of them is NOT MEASURED.
+ NOT READ: the body of drawnOnMove (onmove.ts:119 on; its head
+ :105 to :119 only), which gives the base and the share when the
+ card is on a man's move; holdLThen's and fanAt's bodies;
+ startPath and stepPaths (where 'air' or 'table' is written);
+ anything under src/scenes/men or src/core.
+
+(3) ON PAPER, NOT GRANTED (four lines)
+ 1 Counted as: a crossing INSIDE HIS FAN AS IT COMES APART, its
+   own column beside FF (kept with given up), on the way's own
+   ticks; not as a card of another's. Both are drawn from one
+   hand of one tick, whatever the world's seat says.
+ 2 Why it is not FF: the two go to two places (his row, the
+   discards), so they must part; what is counted is how.
+ 3 For the 90 mm tree: it stands on scratch as it is. It takes
+   joints and palm to 0 on 108 of 108 ways and these crossings
+   to 19 and 23 in 100, but 132 of its 151 are its own, and on 3
+   ways it is deeper: it bows the kept cards and not the given.
+ 4 I would propose ONE further scratch trial, forecast first:
+   the given-up cards of the same tick ride the same bow by
+   their share (draw.ts:1899 to :1911 of (a2)), counted by this
+   probe on both nights. No src line until the lead's word.
+
+PRINTS (branch stills/table_builder_twentyone, path
+stills/table_builder_twentyone/)
+ b7066.1.forecast.txt, b7066.1.sh.txt, b7066.1.first.start.txt
+ b7066.1.tipnot.seed3.<0743e0b4|0e336246>.raw.txt, .ways.out.txt
+ and 63 way files a tree (.donnie.<up|down>.S<tick>.out.txt)
+ b7066.2.table.py.txt, b7066.2.table.out.txt (way for way)
+ b7066.2.count.out.txt, b7066.2.split.out.txt,
+ b7066.2.airtable.out.txt

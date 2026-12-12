@@ -1,0 +1,36 @@
+the top 0743e0b4: 452 crossings of one of his fan on its way with one not his; N lines in the 45 prints: 285
+   the card not his is 'air': 205 crossings on 64 ticks of 16 ways, deepest 28.502 mm
+   the card not his is 'table': 247 crossings on 59 ticks of 14 ways, deepest 17.962 mm
+   way S 5695: air 28
+   way S 10037: air 12, table 8
+   way S 14117: air 6, table 11
+   way S 19871: air 7, table 11
+   way S 25898: air 10, table 24
+   way S 31218: air 12, table 20
+   way S 38315: air 20, table 10
+   way S 43481: air 16
+   way S 50035: air 14, table 27
+   way S 55690: air 11, table 22
+   way S 62039: air 15, table 17
+   way S 66530: air 13, table 21
+   way S 71825: air 7, table 17
+   way S 78490: air 14, table 18
+   way S 84581: air 7, table 25
+   way S 94554: air 13, table 16
+(a2) at 90 mm 0e336246: 104 crossings of one of his fan on its way with one not his; N lines in the 45 prints: 286
+   the card not his is 'air': 44 crossings on 20 ticks of 11 ways, deepest 24.243 mm
+   the card not his is 'table': 60 crossings on 13 ticks of 10 ways, deepest 12.059 mm
+   way S 5695: air 1
+   way S 25898: table 3
+   way S 31218: air 3, table 9
+   way S 38315: air 1, table 5
+   way S 43481: air 13
+   way S 50035: air 1, table 7
+   way S 55690: air 2, table 4
+   way S 62039: table 4
+   way S 66530: air 3, table 9
+   way S 71825: air 6
+   way S 78490: air 5, table 7
+   way S 84581: air 6, table 4
+   way S 94554: air 3, table 8
+MEASURED by the second table's builder from the probe's prints. NOT CAST by the first table. Headset: UNKNOWN.
