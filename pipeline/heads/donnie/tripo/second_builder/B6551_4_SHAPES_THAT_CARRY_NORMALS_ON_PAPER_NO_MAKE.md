@@ -4867,3 +4867,8 @@ Not read against his records: no record of his holds a sum or a frame.
   B 1,998,153; B over A 0.251.
 
 Forecast tally after ES: 354 cells, 81 not held, 4 not judged.
+
+Wrong word 58 (7:06 PM MT): "7:07 PM" stood in the one page's item
+97, the state note and the NOT MET list for lines written at
+7:06 PM; the time was written without the clock read first. Set
+right in the three. No number of a read is touched.

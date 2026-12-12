@@ -750,7 +750,7 @@ points to a block at its foot. Nothing is built.
     Forecasts 349 cells, 80 not held, 4 not judged. Not a
     draw; nothing made, fitted, offered or called MET.
 
-97. Added 7:07 PM MT: EVERY frame of Donnie's 170 line files
+97. Added 7:06 PM MT: EVERY frame of Donnie's 170 line files
     again (the join's tree 0743e0b4e; 29,126 frames move the
     lips' box), film ecafd11e, BY SUM IN MEMORY, no head file
     made: rows none (A, the file as it stands) against a row
