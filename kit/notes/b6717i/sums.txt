@@ -1,0 +1,5 @@
+handsteps: new [ Tests 16 passed (16)] sum ba08fa8d5e9c2004 lines 15 | old [ Tests 16 passed (16)] sum ba08fa8d5e9c2004 lines 15 | differing lines 0
+touchtick: new [ Tests 5 passed (5)] sum 8b31124e200599fa lines 16 | old [ Tests 5 passed (5)] sum 8b31124e200599fa lines 16 | differing lines 0
+touchlate: new [ Tests 6 passed (6)] sum 5dd1d74541285a6c lines 53 | old [ Tests 6 passed (6)] sum 5dd1d74541285a6c lines 53 | differing lines 0
+turnshort: new [ Tests 2 passed (2)] sum 98f9ac1023148575 lines 262 | old [ Tests 2 passed (2)] sum 98f9ac1023148575 lines 262 | differing lines 0
+twonights: new [ Tests 2 passed (2)] sum c280b450e46abf3a lines 10 | old [ Tests 2 passed (2)] sum c280b450e46abf3a lines 10 | differing lines 0

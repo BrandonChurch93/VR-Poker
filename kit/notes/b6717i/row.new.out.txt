@@ -1,0 +1,15 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/table.inhand.test.ts > a thing that begins in the hand: the word inHand (handsteps.ts) > with the word the stack is at the hold from the touch to the let go, goes on from it and lands; without it the reader reads as before
+MEASURED the word inHand, a made-up top-up: the hold 243.2 mm from where the world made the stack at the touch; its own largest step 47.8 mm; from the touch to the let go the stack is 0.0 mm off the hold at the most
+MEASURED the word inHand, a made-up top-up: first step after the let go 40.0 mm; it lands 69 ticks after the move's first tick (5 after the let go); largest step from the touch to the tick after the landing 47.8 mm
+
+ ✓  unit  tests/table.inhand.test.ts (1 test) 10ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  03:26:25
+   Duration  266ms (transform 64ms, setup 0ms, import 84ms, tests 10ms, environment 0ms)
+
+exit 0
