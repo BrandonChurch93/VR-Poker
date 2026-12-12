@@ -1,0 +1,40 @@
+line3_stick_words.txt -- THE READ THE FIRST LINE OF join1_next_three_paper.txt NEEDS (the lead's B6835 (2), "carry on by file").
+Written 11:41 PM MT, Dec 11, 2026 (clock read 11:40:05 PM before writing), by /root/vince_head_second, BEFORE the tool exists.
+A READ BY FILE: no make, no draw, no test run, no bar made, moved or reworded. Nothing is offered, placed or laid.
+
+WHAT IS READ ALREADY, as text (MEASURED tonight by file):
+ - row 540 of tests/faces.head.vince.test.ts takes the stick's length outside the lips as a share of the mouth's width as the seat
+   sees it, from the place on the stick's middle line nearest a lip's showing skin to the stick's outer end; the middle line is the
+   longest spread of the toothpick's own points; give or take 0.06.
+ - the row lays the stick at the faces' own pose (OWN_POSE.Vince of src/faces/names.ts) where that file has one. My clone at
+   85a2bb58 has none (grep counts 0 in src). The export /tmp/vh/game has one.
+ - a kept log, /tmp/vh/rest0/rest0.85a2bb58.log (blob ee83c0af2cbc74f81254405976f15e9dc5497474; a run of Dec 10 in /tmp/vh/game of a
+   copy of the row whose rest cell is the page's rest), prints for film and rough, four cells each: the mouth's width in mm as the
+   seat sees it, the share, F2's share; and the pose it read: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z.
+
+THE TOOL (line3_stick.py, to be pushed before its one start; limit 60 s; standing film and rough files; it writes its print alone):
+ (1) the toothpick's mesh on each file: rows, triangles, the node's place, shapes of its own (count); its middle line (longest
+     spread), length, greatest radius; where its rows stand along the line (the places, a row count each); the rows within 0.5 mm
+     of the outer end.
+ (2) the line turned 9.5 degrees about z (the kept log's pose, STATED by that log): its slope seen from the head's front, and the
+     share of its length that lies across the picture from the front.
+ (3) from the kept log's eight cells (parsed, not typed): the mm ACROSS THE PICTURE by which each cell stands outside its bar, and
+     the mm it bears before it leaves the bar on the other side; both divided by (2)'s share to give mm ALONG THE STICK; the least
+     and the greatest drawing back of the outer end that leaves all eight inside.
+
+CONTROL: the slope of (2) on film within 3.0 degrees of the kept log's slope at the laugh (the seat stands 1.6 degrees off the front
+there; shapes move the stick without turning it by the row's own words). If it does not hold, (3) is printed and marked NOT TO BE USED.
+
+FORECAST (written before the tool; not to be reworded):
+ S1 the control holds.
+ S2 the share across the picture lies between 0.80 and 0.97 on both files.
+ S3 the least drawing back that brings all eight cells inside lies between 5.5 and 7.5 mm along the stick, and it is the rough's
+    rest cell that sets it.
+ S4 the greatest lies between 7.5 and 10.5 mm, set by the film's scowl cell; so a length exists that serves all eight.
+ S5 so the 4.0 mm of my paper's forecast (a) does NOT bring the page's rest cell inside on rough: the paper's (a) was summed on
+    the table's rest cell (F2's rest face), not the page's rest. That is a miss of the paper, said here and in my mail; the paper
+    is not reworded.
+ S6 the toothpick's rows stand on no more than 8 places along its line on each file; no forecast on shapes of its own.
+ S7 one process, under 10 s, peak under 300 MB, root 0 MB.
+WHAT THE READ CANNOT SAY: the row itself is not run; the nearest place to the lips is taken from the log's numbers, not found
+again; the game's pose today (the export is of an earlier hour) is UNKNOWN; how a shorter stick reads to the eye is not said.
