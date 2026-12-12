@@ -1,0 +1,109 @@
+
+=== RUN A tests/scene.sal.b707-sip-look.test.ts on ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 (HEAD), changes 0, zz 0
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/scene.sal.b707-sip-look.test.ts
+BOUND stopped at 176 s
+df -m /: /dev/root          25189 14258     10660  58% /
+START 8:54:52 PM; available 7184 MB (the available column of free -m), disk 10660 MB (the available column of df -m /)
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 1987 ticks 0..22500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=1987 ticks 0..22500 (endTick=22500, over=false): maxHeadRad=0.2219 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=86 boundary=6 cut=16) cum(hold=86 boundary=6 cut=16)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 1987 ticks 22500..45000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=1987 ticks 22500..45000 (endTick=45000, over=false): maxHeadRad=0.1742 maxHoldMm=0.000 maxHoldDeg=0.000 maxMouthMm=0.000 part(hold=0 boundary=0 cut=0) cum(hold=86 boundary=6 cut=16)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 1987 ticks 45000..67500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=1987 ticks 45000..67500 (endTick=67500, over=false): maxHeadRad=0.1820 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=75 boundary=5 cut=16) cum(hold=161 boundary=11 cut=32)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 1987 ticks 67500..90000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=1987 ticks 67500..90000 (endTick=90000, over=false): maxHeadRad=0.1797 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=31 boundary=4 cut=13) cum(hold=192 boundary=15 cut=45)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 1987 ticks 90000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=1987 ticks 90000..end (endTick=122312, over=true): maxHeadRad=0.1679 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=41 boundary=4 cut=5) cum(hold=233 boundary=19 cut=50)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 2 ticks 0..22500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=2 ticks 0..22500 (endTick=22500, over=false): maxHeadRad=0.1800 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=30 boundary=3 cut=10) cum(hold=30 boundary=3 cut=10)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 2 ticks 22500..45000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=2 ticks 22500..45000 (endTick=45000, over=false): maxHeadRad=0.1679 maxHoldMm=0.000 maxHoldDeg=0.000 maxMouthMm=0.000 part(hold=0 boundary=0 cut=0) cum(hold=30 boundary=3 cut=10)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 2 ticks 45000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=2 ticks 45000..end (endTick=71492, over=true): maxHeadRad=0.1800 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=80 boundary=6 cut=24) cum(hold=110 boundary=9 cut=34)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 3 ticks 0..22500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=3 ticks 0..22500 (endTick=22500, over=false): maxHeadRad=0.1585 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=25 boundary=2 cut=12) cum(hold=25 boundary=2 cut=12)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 3 ticks 22500..45000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=3 ticks 22500..45000 (endTick=45000, over=false): maxHeadRad=0.1800 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=36 boundary=6 cut=3) cum(hold=61 boundary=8 cut=15)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 3 ticks 45000..67500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=3 ticks 45000..67500 (endTick=67500, over=false): maxHeadRad=0.1331 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=25 boundary=2 cut=12) cum(hold=86 boundary=10 cut=27)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 3 ticks 67500..90000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=3 ticks 67500..90000 (endTick=90000, over=false): maxHeadRad=0.1831 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=78 boundary=6 cut=10) cum(hold=164 boundary=16 cut=37)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 3 ticks 90000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=3 ticks 90000..end (endTick=101816, over=true): maxHeadRad=0.0722 maxHoldMm=0.000 maxHoldDeg=0.000 maxMouthMm=0.000 part(hold=0 boundary=0 cut=0) cum(hold=164 boundary=16 cut=37)
+
+ ❯ |unit| tests/scene.sal.b707-sip-look.test.ts (16 tests | 1 failed) 81598ms
+     ✓ eases look out over grab-6..grab, holds nil on grab..back, eases in over back..back+6, and keeps eyes on target 237ms
+     ✓ seed 1987 ticks 0..22500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  6878ms
+     ✓ seed 1987 ticks 22500..45000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  5692ms
+     ✓ seed 1987 ticks 45000..67500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  6517ms
+     ✓ seed 1987 ticks 67500..90000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  6886ms
+     ✓ seed 1987 ticks 90000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  10397ms
+     ✓ seed 2 ticks 0..22500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  5117ms
+     ✓ seed 2 ticks 22500..45000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  5578ms
+     ✓ seed 2 ticks 45000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  6974ms
+     ✓ seed 3 ticks 0..22500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  5070ms
+     ✓ seed 3 ticks 22500..45000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  5391ms
+     ✓ seed 3 ticks 45000..67500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  5936ms
+     ✓ seed 3 ticks 67500..90000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  6215ms
+     ✓ seed 3 ticks 90000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  3262ms
+     × the longest list of befores in the three nights is under the most it may hold (16) 6ms
+     ✓ the rule keeps 16 starts that fall inside each other's mix, and keeps the newest 16 where a 17th would have to be kept 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > the longest list of befores in the three nights is under the most it may hold (16)
+AssertionError: seed 3: the longest list, Donnie at tick 52120: expected 16 to be less than 16
+ ❯ tests/scene.sal.b707-sip-look.test.ts:387:105
+    385|       expect(longest!.over, `seed ${seed}: walked to its end`).toBe(tr…
+    386|       expect(longest!.most, `seed ${seed}: a list was read`).toBeGreat…
+    387|       expect(longest!.most, `seed ${seed}: the longest list, ${longest…
+       |                                                                                                         ^
+    388|       said.push(`seed ${seed} ${longest!.most} starts (${longest!.man}…
+    389|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 passed (16)
+   Start at  03:54:53
+   Duration  84.53s (transform 2.30s, setup 0ms, import 2.75s, tests 81.60s, environment 0ms)
+
+EXIT 1 of tests/scene.sal.b707-sip-look.test.ts
+END 8:56:19 PM, 87 s by the wall; available at the least 6615 MB, now 7192 MB (the available column of free -m), read each second; disk 10660 MB
+
+=== RUN B tests/men.lookstand.test.ts on ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 (HEAD), changes 0, zz 0
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/men.lookstand.test.ts
+BOUND stopped at 32 s
+df -m /: /dev/root          25189 14258     10660  58% /
+START 8:56:19 PM; available 7192 MB (the available column of free -m), disk 10660 MB (the available column of df -m /)
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.lookstand.test.ts > the men: a new look and the stand-in's own from-point (lookFromStand) > seed 2: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives
+MEASURED seed 2: last tick 67059; 2080 new looks, 304 begun under 0.6 s after the look before; of those, first step turning the drawn head over 0.5 rad: 27 (by the old rule 27); the largest such first step 1.0996 rad (Sal at tick 51464, 16 ticks after the look before began); looks whose lookFromStand is not the old slice's headPointNow: 0
+
+STOPPED BY THE TIME BOUND at 32 s (bound 32 s)
+EXIT 143 of tests/men.lookstand.test.ts
+END 8:56:53 PM, 34 s by the wall; available at the least 6721 MB, now 7181 MB (the available column of free -m), read each second; disk 10648 MB
+
+B DID NOT REPORT ITS 3 TESTS (or was stopped): C is NOT RUN (B6737 (3))
+
+Headset: UNKNOWN
+after: HEAD 7a5b884dd1eeaa767d390ed864043ad6140d20a9 (twentyone/local-fan-fourth), changes 0, zz 0, running 0
+TWO DONE

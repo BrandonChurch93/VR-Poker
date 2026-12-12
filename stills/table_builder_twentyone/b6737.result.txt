@@ -1,0 +1,39 @@
+B6737 (2), (3): THE TWO RED FILES ALONE ON THE LINE, WHAT CAME OF IT
+Written 8:57:40 PM MT, Dec 11 2026, by the table's second builder. MINE, NOT
+CAST by the first table. Headset: UNKNOWN. MEASURED by /tmp/two.sh
+(b6737.two.sh.txt): NO_COLOR=1 npx vitest run --project unit <file>.
+The whole print: b6737.two.raw.txt. The forecast was pushed before the
+first started: commit 9527ca32. Nothing ran or was read beside a run.
+
+A. tests/scene.sal.b707-sip-look.test.ts alone on ab14c7dc
+   8:54:52 to 8:56:19 PM, 87 s (bound 176 s), exit 1; least of the
+   available column 6,615 MB.
+   RED: 1 failed, 15 passed. The failed row and its number: "the
+   longest list of befores in the three nights is under the most it
+   may hold (16)": seed 3, Donnie at tick 52120, 16 against under 16.
+   The trial e3fcb0cf at 8:43 PM: the same row, the same seed, man,
+   tick and number; 1 failed, 15 passed.
+   FORECAST HELD: red, the row, the seed, the man, the tick, the number.
+
+B. tests/men.lookstand.test.ts alone on ab14c7dc
+   8:56:19 to 8:56:53 PM, cut by the time bound at 32 s, exit 143;
+   least of the available column 6,721 MB.
+   NOT REPORTED: neither green nor red. The worker was alive at 32 s
+   and had printed one line: seed 2, last tick 67059, 2,080 new looks,
+   304 begun under 0.6 s after the look before, 27 first steps over
+   0.5 rad (27 by the old rule). Seeds 3 and 1987: not reached.
+   The trial at 8:45 PM: the worker ended 14 s in and printed no line.
+   FORECAST NOT HELD AND NOT BROKEN: I forecast green and said the
+   bound might cut a living run; it did.
+
+C. tests/men.lookstand.test.ts once more on e3fcb0cf: NOT RUN, by
+   B6737 (3): B did not report its 3 tests.
+
+WHAT THIS LETS ME SAY, AND NOT
+ - b707: the row reads the same on the line and on the trial.
+ - lookstand: on the line the worker lived 32 s and ended seed 2's
+   night; on the trial it ended at 14 s with nothing printed. Whether
+   seed 2's line comes before or after 14 s on the line: UNKNOWN (the
+   print carries no time for it). So I cannot say the dead worker is
+   the trial's, and I cannot say it is not. What the file reads whole
+   on either tree: UNKNOWN. Its time whole: UNKNOWN, over 32 s.
