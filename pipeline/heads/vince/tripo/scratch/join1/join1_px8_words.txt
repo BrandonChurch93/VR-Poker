@@ -1,0 +1,27 @@
+join1_px8_words.txt -- THE WORDS AND THE FORECAST of the read of the FIVE STILLS left unread by the one draw at the laugh (the lead's
+B6825 (1), 11:07 PM MT Dec 11). By /root/vince_head_second after the clock read 11:07:22 PM MT (root 2,192 MB, /dev/shm 3,716 MB, memory
+6,943 MB free, read in that command). Written before the tool exists. NO DRAW. No bar is set; nothing is called MET.
+
+1. THE READ: close at ticks 18, 60, 70 and seat at ticks 18 and 70 of the laugh C6.21: the made file's stills (/dev/shm/join1/M_laugh,
+ the draw of print ff0e189a) against the fourth draw's own five (/dev/shm/join1/S_film, kept). Each still by its bytes and sha256; px
+ that differ (any channel, any amount), the greatest difference in levels, each px with its place and its two colours (whole up to
+ 300 px a still, said in the print's own text if cut). On the seat's stills INSIDE and OUTSIDE the mouth's box (x 599..663, y 355..382,
+ both ends in: join1_px2.py's box of tick 60, used there for ticks 18 and 70 as well). On the close stills NO box of the mouth was
+ written before any read, so none is used: all px that differ and the box they lie in.
+ THE TOOL: join1_px7.py reads one still by name and takes no word; the tool of this read is join1_px8.py, the same reading (the same
+ lines for the colours, the difference and the box) over the five names. Through the guard, under 60 s, root 0 MB.
+
+2. CONTROLS FIRST; if one does not hold the made file's stills are not read: (a) each of the fourth draw's five has the bytes and the
+ sha256 its print (join1_draw.film_standing.print.txt) names; (b) the first trial file's five (/dev/shm/join1/T_film) against the
+ fourth draw's by this reading give what join1_px2.print.txt (0c84c8d9) gives: close 5 px (18 levels), 10 px (22 levels), 7 px
+ (13 levels) at ticks 18, 60, 70; seat at tick 18 inside 1 (4 levels), outside 39 (18 levels); seat at tick 70 inside 1 (2 levels),
+ outside 48 (16 levels); (c) a still against itself: 0 px.
+
+3. THE FORECAST, as it stands in 5f926e19, not reworded: (D2) seat, OUTSIDE the box 0 to 5 px at each tick, the greatest difference
+ there under 10 levels; (D3) seat, INSIDE 0 to 2 px at each tick; (D4) close, 0 to 10 px at each tick; (D5) no still is byte for byte
+ the fourth draw's; a still of the same bytes holds D2 to D4 with 0.
+ ALREADY READ before this forecast is applied (the draw's print ff0e189a gives the five's bytes): the made seat still at tick 18 has
+ the fourth draw's count of bytes (1,254,831 B); the made close stills at ticks 60 and 70 have the first trial file's counts of bytes
+ (997,698 B and 994,072 B). So D5 may fall at seat tick 18. I add no forecast to those of 5f926e19.
+
+4. WHAT IT DOES NOT SHOW: any other tick, camera or seat; the rough tier; the tests; the gate. No word on how a still reads to the eye.
