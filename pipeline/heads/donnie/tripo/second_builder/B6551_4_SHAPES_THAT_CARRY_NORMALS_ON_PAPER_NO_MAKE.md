@@ -2384,3 +2384,36 @@ paper; nothing in his records bears on it.
   225; 229); 4 the forecast's own bounds (250 twice; 500; 680).
   None is a count that a record holds as another number.
 Forecasts in all: 231 cells, 64 not held, 2 not judged.
+
+## The teeth step and the scratch file, by file alone (5:26 PM MT); nothing run, nothing proposed
+
+The join's pipeline/mouth/teeth_nodes.py is the second mouth's
+builder's work (last commit 3022cca13, Dec 7); its mend is its
+owner's; I change no line of it. What my own records hold that
+bears on that mend, for the lead:
+- My teeth_nodes_carrying_normals.py (613047165, Dec 9; a TRIAL
+  tool of mine, landed nowhere; z2 was drawn through it)
+  changes two lines of his file IN MEMORY: his line 40's assert
+  (3 lines for 1) and the line that writes the head's shapes
+  after the teeth are out (5 lines for 1). STATED from that
+  file's own words.
+- Both old lines stand exactly once in the join's file at
+  0743e0b4e (its sha256 e976f1db), counted by a line of my own,
+  NOT a committed reader. So that tool would still take the
+  join's file. NOT RUN on the scratch file: B6609 (3) gave one
+  make, read by file.
+- Read of his pipeline/mouth/glbio.py lines 153 to 167 (add_
+  shape; his, in his records): each shape is written as an
+  accessor of its own; a shape with no row that is not 0 gets
+  one row at point 0. So past such a teeth step the scratch
+  file's one shared empty row would become 58 accessors of one
+  row each.
+- Bytes past a fit and such a step, BY SUM ALONE, NOT MEASURED,
+  no file made: 2,568 rows on kept points (3,143 less 575; the
+  rows-kept record of 4:53 PM) x 14 B = 35,952; 58 x 14 = 812;
+  words 67 x (152 + 2 x 52) = 17,152; in all 53,916 B. On the
+  scratch fitted film 2da45963 (7,733,064 B) that sums to
+  7,786,980 B, under 10,000,000 by 2,213,020. This stands in
+  place of the 7,780,508 of the block of 5:21 PM, which carried
+  the scratch file's 47,444 B whole.
+Not in his records, but for his add_shape, which is his.
