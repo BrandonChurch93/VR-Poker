@@ -60,3 +60,10 @@ A correction to the paper above (B7018 (1), row 1): "1 red in 10 readings" was w
 Start 1 (the placer) by seq33.sh, MEASURED: 7:31:51 to 7:32:03 AM, 12.09 s, exit 1: seed 2 RED, least 4.311 ms against 2.0 (on my list, red by turns); seed 1987 green, 1.003 ms. Log: seq33.07307998.log.txt.
 seq33.sh stopped the list on that exit (a miss of mine: a red on the list is no stop). Starts 2 to 5 are begun by seq34.sh: seq33.sh without the placer's line; the same commands, forecasts and bounds as in the table above
 (234 s bound 351; 628 s bound 942; 931 s bound 1,397; 2,080 s bound 3,120; sum 3,873 s, about 65 minutes, end about 8:38 AM MT). In seq34.sh a start that does not exit 0 stops the list: no row of these 29 files was red on 0743e0b4, so a red there is off the list.
+
+## B7030 (1): ONE reading of the placer alone on Z133 07307998 (written 8:13:32 AM MT Dec 12, before the start; root 1,728 MB free)
+- Script: seq35.sh (sha256 aa36bd199cbe39e3d635b00f5dfdf7b74189d429138fab37f821ed20dbab1f31). Begun only after seq34.sh has ended and the tip is back, with 0 chrome and 0 vitest, root at or over 1,640 MB (killed at 1,600).
+- It moves the tip's dist out, checks out Z133, puts Z133's dist in, then waits 125 s with nothing of mine running and no push of mine, then ONE start: `npx vitest run --project nights tests/ui.placer-budget` (1 file, 2 rows).
+- Forecast of the start: 13 s (MEASURED before on Z133: 14.12 s at 7:21 AM, 12.09 s at 7:31 AM). Bound 60 s, as pushed before for this start in seq33.sh.
+- Forecast of the whole script: about 150 s (125 s wait, 13 s start, about 12 s of moves and checkouts).
+- It calls nothing MET either way (B7030 (2)). Green: it stands beside the red of start 1 as two readings of one check. Red: stop and mail at once. Then the tip and its dist go back.

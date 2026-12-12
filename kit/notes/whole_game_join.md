@@ -7328,3 +7328,12 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - The log's line for start 4 prints "root at start 1744 MB"; my own read at 7:47:03 AM was 1,729 MB. Which is right: UNKNOWN (the script's read may be the one of start 3). Root at 7:50:55, 7:54:20, 7:57:36, 8:00:56 AM: 1,729, 1,728, 1,728, 1,727 MB; 1,729 MB at 8:02 AM.
 - MEASURED watch reads 7:50:55, 7:54:20 AM (`git ls-remote origin agent/whole-game-upper agent/whole-game-upper-unread-2`, 2 lines each): agent/whole-game-upper 0743e0b4; the unread line 07307998. NOT LAID.
 - Start 5 (faces, hands, join; 9 files) began 8:02:38 AM. This push is beside it, in its first minute.
+
+### B7030 taken; the forecast of ONE placer reading pushed first (clock read 8:13:32 AM MT Dec 12; root free 1,728 MB)
+- B7030 (the lead, 8:03 AM, STATED): "(1) Granted: ONE reading of the placer alone after your last start has ended, begun at least 120 s after any checkout, folder move or push of yours and with nothing else of yours running; forecast pushed first. (2) It calls nothing MET either way. Green, it stands beside the red of start 1 as two readings of one check. Red, you stop and mail at once. The red of start 1 stays on your paper as read. (3) ... Give / in each line. No start under 1,640 MB, stop at 1,600 MB. (4) 07307998 stays the unread line's top, NOT LAID."
+- Guard: no hash, count or name in B7030 differs from my paper. (The log prints start 4's begin as 7:46:57 AM; my mail said "about 7:46:56 AM".)
+- Third reader (STATED, high, 8:04 AM): turn 2 on 07307998: headset 8 of 8 green (A 135.6 s, B 123.8 s); reload 4 of 5 (B4478 green 97.5 s, B4561 green 226.6 s, rough green 4.66, film red 62.10). His whole read of 07307998 began 8:04:46 AM with the browser group (83 files); ends about 5:05 PM. Nothing asked; no red off the list.
+- A correction to the entry of 8:02 AM: the script reads root just before a start begins (1,744 MB at 7:46:56 AM); my read of 1,729 MB was 7 s into start 4. Both stand as read; a nights file builds under out/work as it runs.
+- seq35.sh and its forecast: kit/notes/whole_game_join_tools/b6986/seq35.sh, forecast.md (13 s the start, bound 60; about 150 s the script; 125 s of quiet before the reading).
+- MEASURED watch reads 8:06:32, 8:13:02 AM (`git ls-remote origin agent/whole-game-upper agent/whole-game-upper-unread-2`, 2 lines each): agent/whole-game-upper 0743e0b4; the unread line 07307998. Root 1,728 MB at 8:06, 8:09, 8:13 AM.
+- This push is beside start 5 (begun 8:02:38 AM).
