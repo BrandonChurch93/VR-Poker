@@ -1921,7 +1921,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
           const rideHand = fanCardPose(fanAt(then), from.i, from.n);
           const rideShare = onMove ? (onMove.way ?? 0) : wayShareOf(t);
           const ride = rideWayPose(rideBase, rideHand, from.hand, rideShare, rowCardPose(name, 0, open).q, open);
-          const evenShare = (keptDown || keptLie) && from.at !== null ? Math.max(0, 1 - (frame.tick - from.at + 1) / FAN_WAY_TICKS) : rideShare;
+          const evenShare = (keptDown || keptLie) && from.at !== null ? Math.max(0, 1 - (frame.tick - from.at) / FAN_WAY_TICKS) : rideShare;
           salPropPoses.set(t.id, evenShare < rideShare ? { p: ride.p, q: rideWayPose(rideBase, rideHand, from.hand, evenShare, rowCardPose(name, 0, open).q, open).q } : ride);
         }
       }
