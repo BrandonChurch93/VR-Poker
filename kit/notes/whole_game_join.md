@@ -7005,3 +7005,8 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - STATED by the third reader (mail of 9:25 PM, turns 57, 58): rough reload 64 readings = 58 green, 6 red (turns 1, 6, 9, 10, 24, 25), prints 4.74 and 4.75 s;
   film reload red by name (62.73, 62.81 s); headset A, B, B4478, B4561 64 of 64 green; its own miss (one status command beside turn 58's headset file).
   No red off the list; nothing asked; no answer owed.
+
+### Heartbeat, holding (clock read 9:53:31 PM MT Dec 11; root free 1,776 MB)
+- No word from the lead since B6700. Nothing laid, nothing joined, no load run since 7:20 PM.
+- MEASURED 9:53:31 PM: line's tip on GitHub 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (`git ls-remote origin agent/whole-game-upper`); chain pid 26565 alive, idle;
+  `pgrep -fc 'vitest run'` 0.
