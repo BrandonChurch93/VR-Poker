@@ -11,7 +11,8 @@
 # does for a file with steps: objectNormal += step * weight, then normalize);
 # (c) at row 1's skin px: the page's Lum base (c124 "first") > trial (c140 "p3 block first"); the sum alone, with WRAP, with
 # FELT at its most, with both, base's stored normal > trial's own normal; the score at both ends, as c156 scored.
-import struct, json
+import sys, re, struct, json
+import numpy as np
 TRIAL, LOG140 = sys.argv[7], sys.argv[8]
 SRC6 = open('/tmp/l99/c156.py').read().split('\n')
 a6 = [k for k, s in enumerate(SRC6) if s.startswith('import sys')][0]; b6 = [k for k, s in enumerate(SRC6) if s.startswith('res = []')][0]
