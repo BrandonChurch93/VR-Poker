@@ -1,0 +1,50 @@
+capped: root 2190 MB, /dev/shm 3703 MB, memory 6919 MB free, 2:49:22 AM
+rows_turn.py ride | the bound 30 s | root free at the start: 2189 MB (no run under 1,640 MB), /dev/shm 3702 MB
+######## (0) THE FILES: film public/assets/men/vince-head.film.glb blob 4bcaaff2541e780a61e9c549424e8c0e0a355568 | rough public/assets/men/vince-head.rough.glb blob b8de1b3f95d5de4ba7b3567688b892013957f8fc | presets pipeline/heads/vince/presets.json blob 743de1d9656cd1f633bac61201ce3d2aa567c49f | the kept log /tmp/vh/rest0/rest0.85a2bb58.log blob ee83c0af2cbc74f81254405976f15e9dc5497474
+   the kept log's lines read: row 585: 2 of 2 | row 596: 2 of 2 | row 665: 2 of 2 | row 719: 8 of 8 | row 540's cells: 8 of 8 (film laugh, film rest, film scowl, film sideEye, rough laugh, rough rest, rough scowl, rough sideEye)
+######## film, public/assets/men/vince-head.film.glb: rows 28273, triangles 50600 | skin triangles 27395 | the stick 67.00 mm long, radius 3.00 mm | the ride's jawOpen as the file carries it: (0.65, -44.57, -22.88) mm a whole weight
+   THE UNIT of the ride's lift (row 585's own at g = 0, from the nearest skin of the lower jaw's kind to the middle line): (-0.104, 0.632, 0.768) (x his left, y up, z front)
+   THE CONTROLS at step 0: row 585 HOLDS | row 596 HOLDS | row 665 HOLDS | row 540 HOLDS | row p2 HOLDS
+      (row 540's laugh cell at step 0: the mouth 132.66 mm wide, thickness 0.0478, length outside the lips 0.3770, slope 30.44 degrees; the log 132.66, 0.048, 0.377, 30.4)
+   g 0.0 | 585 red: -1.94 at 11.5 | P2 red: -2.56 at 11.0 | 596 red: 4 show | 665 red: open 0,0,0,0,0,3,6,9,13,13,13 | 540 laugh thick 0.0478 in, outside 0.3770 OUT, slope 30.4 in
+   g 0.5 | 585 red: -1.69 at 11.5 | P2 red: -2.39 at 10.5 | 596 red: 4 show | 665 red: open 0,0,0,0,0,3,5,9,13,13,13 | 540 laugh thick 0.0478 in, outside 0.3770 OUT, slope 30.4 in
+   g 1.0 | 585 red: -1.44 at 11.5 | P2 red: -2.23 at 10.5 | 596 red: 4 show | 665 red: open 0,0,0,0,0,3,5,8,12,13,13 | 540 laugh thick 0.0478 in, outside 0.3803 OUT, slope 30.4 in
+   g 1.5 | 585 red: -1.19 at 11.5 | P2 red: -2.06 at 10.5 | 596 red: 4 show | 665 red: open 0,0,0,0,0,3,5,8,12,13,13 | 540 laugh thick 0.0479 in, outside 0.3804 OUT, slope 30.4 in
+   g 2.0 | 585 red: -0.95 at 11.0 | P2 red: -1.89 at 10.5 | 596 red: 4 show | 665 red: open 0,0,0,0,0,3,5,8,12,13,13 | 540 laugh thick 0.0479 in, outside 0.3804 OUT, slope 30.4 in
+   g 2.5 | 585 red: -0.71 at 11.0 | P2 red: -1.72 at 10.5 | 596 red: 4 show | 665 red: open 0,0,0,0,0,3,5,8,10,13,13 | 540 laugh thick 0.0479 in, outside 0.3804 OUT, slope 30.4 in
+   g 3.0 | 585 red: -0.46 at 11.0 | P2 red: -1.55 at 10.5 | 596 red: 4 show | 665 red: open 0,0,0,0,0,3,5,8,10,13,13 | 540 laugh thick 0.0479 in, outside 0.3805 OUT, slope 30.4 in
+   g 3.5 | 585 holds: -0.21 at 11.0 | P2 red: -1.38 at 10.5 | 596 red: 4 show | 665 red: open 0,0,0,0,0,2,5,8,10,13,13 | 540 laugh thick 0.0479 in, outside 0.3805 OUT, slope 30.4 in
+   g 4.0 | 585 holds: +0.03 at 11.0 | P2 red: -1.20 at 10.5 | 596 red: 4 show | 665 red: open 0,0,0,0,0,2,5,8,10,13,13 | 540 laugh thick 0.0479 in, outside 0.3805 OUT, slope 30.4 in
+   g 4.5 | 585 holds: +0.28 at 11.0 | P2 red: -1.03 at 10.5 | 596 red: 4 show | 665 red: open 0,0,0,0,0,1,5,8,10,13,13 | 540 laugh thick 0.0479 in, outside 0.3806 OUT, slope 30.4 in
+   g 5.0 | 585 red: +0.53 at 11.0 | P2 red: -0.85 at 10.5 | 596 red: 4 show | 665 red: open 0,0,0,0,0,1,5,8,10,13,13 | 540 laugh thick 0.0479 in, outside 0.3806 OUT, slope 30.4 in
+   g 5.5 | 585 red: +0.77 at 11.0 | P2 red: -0.67 at 10.5 | 596 red: 4 show | 665 red: open 0,0,0,0,0,1,4,7,9,13,13 | 540 laugh thick 0.0479 in, outside 0.3806 OUT, slope 30.4 in
+   g 6.0 | 585 red: +1.02 at 11.0 | P2 red: -0.50 at 10.5 | 596 red: 4 show | 665 red: open 0,0,0,0,0,0,4,6,8,13,13 | 540 laugh thick 0.0479 in, outside 0.3807 OUT, slope 30.4 in
+######## rough, public/assets/men/vince-head.rough.glb: rows 7439, triangles 12646 | skin triangles 6795 | the stick 67.00 mm long, radius 3.00 mm | the ride's jawOpen as the file carries it: (0.84, -46.22, -24.97) mm a whole weight
+   THE UNIT of the ride's lift (row 585's own at g = 0, from the nearest skin of the lower jaw's kind to the middle line): (-0.156, 0.730, 0.665) (x his left, y up, z front)
+   THE CONTROLS at step 0: row 585 HOLDS | row 596 HOLDS | row 665 HOLDS | row 540 HOLDS | row p2 HOLDS
+      (row 540's laugh cell at step 0: the mouth 131.16 mm wide, thickness 0.0482, length outside the lips 0.3861, slope 30.53 degrees; the log 131.16, 0.048, 0.386, 30.5)
+   g 0.0 | 585 red: -2.46 at 10.0 | P2 red: -2.92 at 9.0 | 596 red: 2 show | 665 red: open 0,0,0,5,9,13,13,13,13,13,13 | 540 laugh thick 0.0482 in, outside 0.3861 OUT, slope 30.5 in
+   g 0.5 | 585 red: -2.21 at 10.0 | P2 red: -2.95 at 8.5 | 596 red: 2 show | 665 red: open 0,0,0,5,8,13,13,13,13,13,13 | 540 laugh thick 0.0482 in, outside 0.3861 OUT, slope 30.5 in
+   g 1.0 | 585 red: -1.96 at 10.0 | P2 red: -2.95 at 8.5 | 596 red: 2 show | 665 red: open 0,0,0,5,8,13,13,13,13,13,13 | 540 laugh thick 0.0482 in, outside 0.3861 OUT, slope 30.5 in
+   g 1.5 | 585 red: -1.71 at 10.0 | P2 red: -2.78 at 8.5 | 596 red: 1 show | 665 red: open 0,0,0,4,8,13,13,13,13,13,13 | 540 laugh thick 0.0482 in, outside 0.3862 OUT, slope 30.5 in
+   g 2.0 | 585 red: -1.46 at 10.0 | P2 red: -2.60 at 8.5 | 596 red: 1 show | 665 red: open 0,0,0,4,8,13,13,13,13,13,13 | 540 laugh thick 0.0482 in, outside 0.3862 OUT, slope 30.5 in
+   g 2.5 | 585 red: -1.21 at 10.0 | P2 red: -2.43 at 8.5 | 596 red: 1 show | 665 red: open 0,0,0,4,8,13,13,13,13,13,13 | 540 laugh thick 0.0482 in, outside 0.3862 OUT, slope 30.5 in
+   g 3.0 | 585 red: -0.96 at 10.0 | P2 red: -2.25 at 8.5 | 596 red: 1 show | 665 red: open 0,0,0,4,8,13,13,13,13,13,13 | 540 laugh thick 0.0482 in, outside 0.3862 OUT, slope 30.5 in
+   g 3.5 | 585 red: -0.71 at 10.0 | P2 red: -2.07 at 8.5 | 596 red: 1 show | 665 red: open 0,0,0,4,8,12,13,13,13,13,13 | 540 laugh thick 0.0482 in, outside 0.3862 OUT, slope 30.5 in
+   g 4.0 | 585 red: -0.46 at 10.0 | P2 red: -1.90 at 8.5 | 596 red: 3 show | 665 red: open 0,0,0,4,8,12,13,13,13,13,13 | 540 laugh thick 0.0482 in, outside 0.3863 OUT, slope 30.5 in
+   g 4.5 | 585 holds: -0.21 at 10.0 | P2 red: -1.72 at 8.5 | 596 red: 3 show | 665 red: open 0,0,0,3,8,11,13,13,13,13,13 | 540 laugh thick 0.0482 in, outside 0.3863 OUT, slope 30.5 in
+   g 5.0 | 585 holds: +0.04 at 10.0 | P2 red: -1.54 at 8.5 | 596 red: 3 show | 665 red: open 0,0,0,3,8,11,13,13,13,13,13 | 540 laugh thick 0.0482 in, outside 0.3863 OUT, slope 30.5 in
+   g 5.5 | 585 holds: +0.29 at 10.0 | P2 red: -1.37 at 8.5 | 596 red: 3 show | 665 red: open 0,0,0,3,7,10,13,13,13,13,13 | 540 laugh thick 0.0482 in, outside 0.3863 OUT, slope 30.5 in
+   g 6.0 | 585 red: +0.54 at 10.0 | P2 red: -1.19 at 8.5 | 596 red: 3 show | 665 red: open 0,0,0,3,7,10,13,13,13,13,13 | 540 laugh thick 0.0482 in, outside 0.3864 OUT, slope 30.5 in
+######## WHAT THE STEPS SAY (g in mm a whole weight of jawOpen; a row whose control fell is NOT SUMMED):
+   film: row 585 holds at 3.5, 4.0, 4.5 | row P2 (scratch) holds at NO step | row 596 holds at NO step | row 665 holds at NO step
+      row 540, film: parts outside their give at step 0: 1 of 3 | a part inside at step 0 that goes outside: none | a part outside at step 0 that comes inside: none
+   rough: row 585 holds at 4.5, 5.0, 5.5 | row P2 (scratch) holds at NO step | row 596 holds at NO step | row 665 holds at NO step
+      row 540, rough: parts outside their give at step 0: 1 of 3 | a part inside at step 0 that goes outside: none | a part outside at step 0 that comes inside: none
+   ONE STEP FOR BOTH FILES, row 585: holds at 4.5
+   ONE STEP FOR BOTH FILES, row P2 (scratch): holds at NO step
+   ONE STEP FOR BOTH FILES, row 596: holds at NO step
+   ONE STEP FOR BOTH FILES, row 665: holds at NO step
+######## THE FORECAST OF SUM B (rows_turn_words.txt, not reworded): B1 the controls hold: HELD | B2 row 585 holds on film at g = 3.5, 4.0 and 4.5 and at no other step, on rough at 4.5, 5.0 and 5.5 and at no other step: HELD | B3 P2 red at every step on both files: HELD | B4 rows 596 and 665 red at every step on both files: HELD | B5 row 540's laugh cell: no part inside at g = 0 outside at any step, and its length outside the lips outside at every step: HELD | B6 under 20 s, peak under 800 MB, 0 MB of root (21.0 s, 148 MB, root 2189 MB against 2189 at the start): FELL
+######## ended in 21.0 s (the bound stood at 30 s) | the tool's peak of memory (ru_maxrss): 148 MB | root free 2189 MB, /dev/shm 3702 MB | nothing was written but this print
+capped: exit 0
