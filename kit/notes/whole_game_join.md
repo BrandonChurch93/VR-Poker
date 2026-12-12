@@ -7429,3 +7429,10 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - MEASURED watch reads 11:17:51, 11:21:11, 11:24:31, 11:27:26 AM (`git ls-remote origin agent/whole-game-upper agent/whole-game-upper-unread-2`, 2 lines each): agent/whole-game-upper 0743e0b4; the unread line 07307998. NOT LAID.
 - A gap in my watch said: five watch cells begun after 11:11 AM were ended from outside before they read (my session was stopped and taken up again at 11:17 AM); no watch read between 11:10:35 and 11:17:51 AM. The run was not touched: 4 vitest processes alive, seq36.sh alive, chain alive at 11:17 AM. No mail in since 11:09 AM.
 - This push is beside the unit whole.
+
+### Heartbeat: the unit whole on Z133 07307998 runs (clock read 11:44:18 AM MT Dec 12; root free 1,712 MB)
+- MEASURED (a grep of /dev/shm/b6986/unit_whole.log, 1 file): 78 files of 728 printed (begun 9:16:00 AM); files with failed rows 7; failed rows 13. Last three printed: tests/hands.betpile-men.test.ts (1 test) 34094ms;tests/table.resilience.test.ts (8 tests) 32158ms;tests/hands.reach.test.ts (1 test) 33454ms;
+- The script's own last line: 11:36:52 AM MT root 1713 MB files printed 66 load 1.14 1.25 1.21
+- MEASURED watch reads 11:31:05, 11:34:21, 11:37:36, 11:40:52, 11:44:08 AM (`git ls-remote origin agent/whole-game-upper agent/whole-game-upper-unread-2`, 2 lines each): agent/whole-game-upper 0743e0b4; the unread line 07307998. NOT LAID.
+- Third reader (STATED, low, 11:35 AM): his nights on 07307998, each alone: 8 of 30 files ended, 0 failed rows in the nights; a miss of his said (his session cut about 11:30 AM, one status read beside the file in hand). Nothing asked; no red off the list.
+- This push is beside the unit whole.
