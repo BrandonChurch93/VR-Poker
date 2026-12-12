@@ -1090,6 +1090,32 @@ export const makeReach = (
     }
     return short;
   };
+  /**
+   * (The lift L-b, a scratch trial, B6914 (2)) How far the lowest point of the right hand's pads is under `clearM`
+   * over the felt's top inside the rail, metres (0: none is), as he is posed now. The pads, the felt and the rail
+   * as tests/men.reach.helpers.ts reads them.
+   */
+  const padsUnderFelt = (): number => {
+    man.root.updateMatrixWorld(true);
+    const seen = new Set<THREE.Skeleton>();
+    let short = 0;
+    for (const q of padsOfHand) {
+      if (!seen.has(q.mesh.skeleton)) {
+        q.mesh.skeleton.update();
+        seen.add(q.mesh.skeleton);
+      }
+      q.mesh.getVertexPosition(q.i, padAt).applyMatrix4(q.mesh.matrixWorld);
+      if (Math.hypot(padAt.x, padAt.z) < TABLE.feltRadius + REACH.railM) short = Math.max(short, TABLE.feltY + REACH.clearM - padAt.y);
+    }
+    return short;
+  };
+  /** (The lift L-b) On the way in, the arm solved: where a pad as drawn is under the felt, the wrist is raised by that much and the arm solved once more. Gives the arm's shortfall. */
+  const liftedIn = (shortM: number): number => {
+    const under = padsUnderFelt();
+    if (under <= 1e-5) return shortM;
+    wrist.y += under;
+    return solveArm(upper, fore, hand, wrist, t0);
+  };
   const pushAfterTopUp = (track: Track, now: Readonly<NowLike>, entered?: () => CameIn | null, poseBefore?: (d: CameIn["before"]) => void): Reached | null => {
     const after = afterTopUp(track, entered);
     if (!after || !poseBefore || now.step < after.came.step) return null;
@@ -1212,7 +1238,7 @@ export const makeReach = (
       t0.copy(qNow.copy(cameTurn).slerp(t0, along));
       // Over the table the wrist's joint is kept over the felt's top.
       if (Math.hypot(wrist.x, wrist.z) < TABLE.feltRadius + REACH.railM) wrist.y = Math.max(wrist.y, TABLE.feltY + REACH.wristOverM);
-      return { share: along, shortM: solveArm(upper, fore, hand, wrist, t0), late, from: [cameWrist.x, cameWrist.y, cameWrist.z] };
+      return { share: along, shortM: liftedIn(solveArm(upper, fore, hand, wrist, t0)), late, from: [cameWrist.x, cameWrist.y, cameWrist.z] };
     }
     wantAt(track, step, tops, wheres, g0, t0);
     man.root.updateMatrixWorld(true);
@@ -1231,7 +1257,8 @@ export const makeReach = (
       if (way && goOnAt(way, step - track.pairs[on.last]![1], gOn)) wrist.add(gOn);
     }
     const shortM = solveArm(upper, fore, hand, wrist, t0);
-    return { share: shares.abs, shortM, late };
+    // (The lift L-b) Before the first touch alone; from the touch on the step's own pose keeps the pads up (`floorAt`).
+    return { share: shares.abs, shortM: step < track.pairs[0]![0] ? liftedIn(shortM) : shortM, late };
   };
 
   /**
