@@ -1508,3 +1508,47 @@ AGAINST THE SPANS OF THE 14:           this press     span of the 14            
 NONE OF THE THREE MOVED BY MORE THAN ITS SPREAD. Forecast: X1 MET, X2 MET, X3 MISSED by 59.6 ms (Y1), X4 MET.
 THE LIMIT: one press. The profiler was not seen to make any of the three stands in one press, and no more. Software drawing, this machine.
 The tip back 4:47:26 PM MT: head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, status 0, index 2ae10cca45f9e000, 3,913 of 3,913 files, root 1,779 MB.
+
+==== B6597: W1 THE 23 PROFILE FILES ON ROOT; (4)(b) ONE LOAD WITH NOBODY PRESSING, WORDS AND FORECAST BEFORE THE RUN. Written 5:07:14 PM MT Dec 11 ====
+B6597 (5:02 PM), STATED by the lead: (1852) taken as stated. (2) W1: list the 23 files with sizes in the print, remove those no print cites, write no more
+  to root. (3) The lead's reading, no bar: nothing is first built after the press; two programs are linked again on turn 1 and the first long wait sits on
+  that; in the lobby the redraw callbacks stop for 7,663 ms after the long turn and an early press lands in that gap. (4)(a) the two programs linked again,
+  by record and by file; (b) one more load with nobody pressing, 30 s, read only, on the tip. (5) Nothing pressed on the engine's owner's trial before the
+  lead names its tip; T2 stays scratch; nothing laid. Mail by 5:40 PM.
+W1, THE 23 FILES a8/a9 WROTE TO ROOT (/tmp/b6301/, bytes, MEASURED by ls at 5:06 PM): each is the reader's own 200 us CPU profile of one press.
+      3205107  /tmp/b6301/a8_F1.profile.json
+      3197824  /tmp/b6301/a8_F2.profile.json
+      3745480  /tmp/b6301/a8_G1.profile.json
+      3712295  /tmp/b6301/a8_G2.profile.json
+       782985  /tmp/b6301/a8_P1.profile.json
+       808889  /tmp/b6301/a8_P2.profile.json
+       337113  /tmp/b6301/a8_P3.profile.json
+       776136  /tmp/b6301/a8_R1.profile.json
+       670789  /tmp/b6301/a8_R2.profile.json
+       691205  /tmp/b6301/a8_S1.profile.json
+       734742  /tmp/b6301/a8_S2.profile.json
+       727338  /tmp/b6301/a8_T2_1.profile.json
+       738863  /tmp/b6301/a8_T2_2.profile.json
+       716827  /tmp/b6301/a8_T2_3.profile.json
+       767228  /tmp/b6301/a8_T2_4.profile.json
+       797342  /tmp/b6301/a8_T2_5.profile.json
+       722802  /tmp/b6301/a8_T2_6.profile.json
+       823769  /tmp/b6301/a8_TIP_1.profile.json
+       759623  /tmp/b6301/a8_TIP_2.profile.json
+       621779  /tmp/b6301/a8_TIP_3.profile.json
+       629187  /tmp/b6301/a8_TIP_4.profile.json
+       725534  /tmp/b6301/a8_TIP_5.profile.json
+       759806  /tmp/b6301/a8_TIP_6.profile.json
+  In all 27,452,663 bytes (26.2 MB). Before this section the prints cite two of them by name (a8_P2, a8_P3, in W1 of 4:45 PM). The fifteen of the presses
+  TIP 1 to 6, T2 1 to 6, P1, P2, P3 are read once more for (4)(a) below and are cited there. The eight no print cites (F1, F2, G1, G2, R1, R2, S1, S2;
+  19,273,378 bytes) are removed after this commit. a11.mjs and a12.mjs start no profiler and write no profile. From here no reader of mine writes a profile
+  to root.
+(4)(b) THE LINES (committed with these words): a12.mjs = a11.mjs (no profiler) and ONE block: when Sit down is offered the reader waits 30,000 ms, reads its
+  own record of the redraw callbacks (each turn's start and end, the reader's own tick each frame, the links with their times), writes it to
+  /dev/shm/b6547/a12_L1.lobby.json and ends. NOBODY PRESSES. Diff b6301/q24/a12_against_a11.diff.txt. seq24.sh.txt: the tip built plain; one browser;
+  no load under 1,720 MB free, killed at 1,600; the tip's dist back after.
+FORECAST (the one reading so far, P3: long turn ends 8,144 ms after the address; callbacks on 2 turns in 149 ms; none for 7,663 ms; again at 15,955 ms):
+  Z1  The lobby's long turn ends 7,970 to 10,041 ms after the address (the span of 16 loads). Trust 8 in 10.
+  Z2  Redraw callbacks then stop within 300 ms and none comes for 6,500 to 9,000 ms. Trust 7 in 10.
+  Z3  They come again 14.5 to 18.5 s after the address, and from then to the read the turns start a median 16 to 17.5 ms apart. Trust 7 in 10.
+THE LIMIT: the reader reads the page's callbacks, not the drawer's process. Two readings are two readings. Software drawing, this machine.

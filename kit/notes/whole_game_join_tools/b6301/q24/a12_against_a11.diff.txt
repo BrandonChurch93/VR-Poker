@@ -1,0 +1,11 @@
+163a164,173
+>   { // B6597 (4)(b): NOBODY PRESSES. The lobby stands 30 s after Sit down is offered; the reader's own record of the redraw callbacks is read; the reader ends.
+>     T.sit = Date.now(); await new Promise((r) => setTimeout(r, 30000)); T.read = Date.now();
+>     const lobby = await page.evaluate(() => { const s = window.__b4561; return { cb0: s.cb0, cb1: s.cb1, frames: s.frames, ticks: s.ticks, press: s.press, now: performance.now(), links: s.links.map(
+>     const { writeFileSync } = await import("node:fs"); writeFileSync(`/dev/shm/b6547/a12_${process.argv[4] || "L"}.lobby.json`, JSON.stringify({ lobby, T }));
+>     out(`L-PRINT ${tier}: nobody pressed; Sit down offered ${((T.sit - T.addr) / 1000).toFixed(2)} s after the address; read ${((T.read - T.addr) / 1000).toFixed(2)} s after it; turns ${lobby.frames
+>     await Promise.race([context.close(), new Promise((r) => setTimeout(r, 20000))]);
+>     await Promise.race([browser.close(), new Promise((r) => setTimeout(r, 8000))]);
+>     await new Promise((r) => server.close(() => r()));
+>     process.exit(0);
+>   }
