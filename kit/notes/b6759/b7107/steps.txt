@@ -1,0 +1,19 @@
+b7008.c.8ccf9448.s3.Donnie.txt: 8 ticks, steps {5: 4, 6: 4}; top ups 1: 85920 to 85927 highest step 6
+b7024.c.8ccf9448.s2.Donnie.txt: 24 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4}; top ups 1: 47384 to 47407 highest step 5
+b7029.c.0743e0b4.s2.Donnie.txt: 24 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4}; top ups 1: 47384 to 47407 highest step 5
+b7029.c.8e8ca908.s2.Donnie.txt: 24 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4}; top ups 1: 47384 to 47407 highest step 5
+d.37c5b713.s1987.Donnie.out.txt: 24 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4}; top ups 1: 38868 to 38891 highest step 5
+d.37c5b713.s2.Donnie.out.txt: 24 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4}; top ups 1: 47384 to 47407 highest step 5
+d.37c5b713.s3.Donnie.out.txt: 28 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4, 6: 4}; top ups 1: 85900 to 85927 highest step 6
+f.37c5b713.s1987.Donnie.txt: 24 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4}; top ups 1: 38868 to 38891 highest step 5
+g.37c5b713.s1987.Donnie.txt: 24 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4}; top ups 1: 38868 to 38891 highest step 5
+h.37c5b713.s1987.Donnie.txt: 24 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4}; top ups 1: 38868 to 38891 highest step 5
+j.0743e0b4.s1987.Donnie.txt: 24 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4}; top ups 1: 38868 to 38891 highest step 5
+m.0743e0b4.s1987.Donnie.txt: 24 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4}; top ups 1: 38868 to 38891 highest step 5
+n.0743e0b4.s1987.Donnie.txt: 24 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4}; top ups 1: 38868 to 38891 highest step 5
+r2.058b0574.s1987.Donnie.out.txt: 24 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4}; top ups 1: 38868 to 38891 highest step 5
+r2.058b0574.s2.Donnie.out.txt: 24 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4}; top ups 1: 47384 to 47407 highest step 5
+r2.058b0574.s3.Donnie.out.txt: 28 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4, 6: 4}; top ups 1: 85900 to 85927 highest step 6
+wristread.2.out.txt: 4 ticks, steps {5: 4}; top ups 1: 47404 to 47407 highest step 5
+wristread.3.Donnie.out.txt: 28 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4, 6: 4}; top ups 1: 85900 to 85927 highest step 6
+files 18; ticks by step over all (a tick counted once a file): {0: 64, 1: 64, 2: 64, 3: 64, 4: 64, 5: 72, 6: 16}; at step 10: 0, at step 11: 0

@@ -3379,3 +3379,24 @@ FORECAST, written before the grep:
     drawn on any night as the code stands. 6 in 10 (I have not read that line for Donnie today).
 IF (b) falls (a drawn step 10 or 11 exists): I say its commit, seed, tick and the wrist's place from the print,
 stop and mail. No start either way. A read by file calls no bar MET; nothing is taken off the list.
+
+### 45.29 (B7115 (3)): READING BY FILE, no start. No drawn tick at steps 10 or 11; forecast (a) FELL on a count
+1. the prints (MEASURED by steps.py over kit/notes/b6759): 18 files hold the words, not 3 to 12. Forecast (a)
+   FELL (my own files, miscounted before the grep). I stop this line here and mail.
+2. the steps drawn (BY FILE): three top ups of Donnie's are in them: seed 1987, ticks 38,868 to 38,891 (24 ticks,
+   steps 0 to 5; on 0743e0b4, 37c5b713 and 058b0574); seed 2, ticks 47,384 to 47,407 (24 ticks, steps 0 to 5; on
+   0743e0b4, 8ccf9448, 8e8ca908, 37c5b713 and 058b0574); seed 3, ticks 85,900 to 85,927 (28 ticks, steps 0 to 6; on
+   37c5b713 and 058b0574; its last 8 ticks on 8ccf9448). Four ticks a step on each. Ticks at step 10: 0. At step
+   11: 0. Forecast (b) HELD.
+3. the source on 0743e0b4 (BY FILE, read only): the clip has 21 steps (donnie/built/seconds.json line 36). The
+   action "top up" has 0.9 s of its own (sal/puppet/actions.ts lines 384 to 386: low(manMove) * 0.9, manMove
+   [1, 3.5] in game/gaps.ts line 27), which is 54 ticks and would reach step 13. The game says man_tops_up at one
+   place only, inside its mover of stacks to the middle (game/game.ts line 1208), so a top up comes on the tick
+   of a payment, and "the run is squeezed to fit, each action by its share" (actions.ts line 80). BY SUM: beside
+   a call, an ante or a pushed bet (0.9 s) his share is 27 of 54 ticks; beside a raise (0.95 s) 27.7 of 57.
+   The prints read 24, 24 and 28. Steps 10 and 11 want 44 ticks. Forecast (c) HELD as to the 24 or 28; my word
+   "lasts" was loose: the length is the squeeze's, not a number written for the top up. NOT READ: the lines
+   that do the squeeze; a run of a top up with more than one other action; any night but these three.
+SO: no drawn case of steps 10 and 11 is found in my prints, and by the sums above none is expected while a top up
+is squeezed beside a payment. The line of the list stays as it is: found by sum, not mended, no drawn case named.
+A read by file calls no bar MET. Nothing is taken off the list.
