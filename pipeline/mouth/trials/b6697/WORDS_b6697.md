@@ -68,3 +68,34 @@ of its own, one or two stills a cell. That form is taken here; the halving is NO
 
 It is said fallen with its number. If frame 0 says the run cannot end by 400 s the drawer stops itself. No second
 run without the lead's word.
+
+## Changed at 8:07 PM MT on the lead's B6706 (1), read at 8:05 PM after the form above was pushed and before any page was opened
+
+The lead's word: R4 by halves, as Report 418 says, inside the 400 s stop; where B6697 (3) asks a colour of its own
+for each triangle, 418 stands over it. So the PAIRS above are NOT used. Run so far under this paper: the near sets'
+sum alone (by sum, no page; near.json sha256 0154410dcc1c6159). No page has been opened.
+
+The form now. At each camera (c2, c3, c4): the plain still; TEN stills, the halves: in half b every whole triangle
+of the camera's painted parts (c2 the lining; c3 the lining, the lower teeth and the upper teeth together; c4 the
+lower teeth) whose number holds bit b is painted in b6374's own green; a triangle's number is its place in its
+part's own list as the page holds it, from 1 (804 or 818 a part by b6374's print; ten halves tell 1,023 apart). It
+rests on no lay. A px is read by whether its bytes differ from the plain's at all: R1 MEASURED that no other px
+within the 7 x 7 moves, and b6374 that the paint moves these px. The ten yes-or-no give the number. Then one still
+more with the triangles so named alone in green, set beside b6374's painted bytes. 36 stills in all. The hook's
+reads are in half 0 of each camera. The near sets' sum is kept only to say, of a named triangle, what the lay holds
+of it.
+
+"Names no one triangle", said by its numbers and nothing further tried (B6697 (3), which holds): the px unmoved in
+all ten; or the px taking more than one value where it moves (more than one triangle shows there); or a number no
+triangle of the part holds.
+
+The forecast as it now stands (a forecast, not a bar):
+- (n1) At 5 or more of the six px the ten halves name one triangle: the px moves in some halves and holds one value
+  wherever it moves, and that value is b6374's painted px.
+- (n2) At 4 or more of those named, the still of that triangle alone puts b6374's painted bytes at the px.
+- (n3), (n4), (n5), (n6) as written above, word for word; for (n3) and (n4) the lay's numbers are the near set's,
+  and a named triangle outside the near set is said so.
+- (n7) Frame 0 between 8 and 20 s. The run between 330 and 375 s (Report 418's guess, now for 36 stills).
+- Which triangle at each px: as written above (9462, 8765, 8772, 11358, 12459, 11663); 4 or more of the six.
+- Which rows it would close: as written above.
+If the clock passes 388 s after a still the drawer stops itself and the rest is said NOT DRAWN.

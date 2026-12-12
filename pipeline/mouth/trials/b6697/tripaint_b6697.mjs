@@ -2,9 +2,10 @@
 // tripaint_b6697.mjs (B6697 (3) with B6696 (4); WORDS_b6697.md pushed first). eyeread_b6676.mjs's own lines 2 to the cameras' check stand below as they
 // stood, but for: a flag --near added; zlib imported; the note in frame 0's line; and, after the head's bytes are read, a reader of png, the rule that
 // reads a px and a --selftest that tries both by file on b6374's stills and opens no page. From the cameras on it is new: ONE page, rough, no make,
-// nothing copied into a tree. At frame 46, at c2, c3 and c4 in turn: the plain still; two stills in which each triangle of the cells' near sets
-// (--near, by sum) is painted with b6374's own paint in the first and the second colour of its pair; then one still with the triangles so named
-// alone in green. In the first still of the pairs the head's onAfterRender (put back after each still) and the paint's read the state, the bound
+// nothing copied into a tree. At frame 46, at c2, c3 and c4 in turn: the plain still; TEN stills (the halves, B6706 (1)): in half b, with b6374's own
+// green paint, every triangle of the camera's painted parts whose number in its part's own list (from the page, the head's order) holds bit b; then
+// one still with the triangles so named alone in green. The pairs of colours of the first push are NOT used (the rule klass stays for --selftest
+// alone); --near gives the cells and, for a named triangle, the lay's numbers. In half 0 the head's onAfterRender (put back after each still) and the paint's read the state, the bound
 // program's matrices, weights and sources, and count the calls in order. It sets no light, no layer, no camera of its own, no material of the
 // page's; the paints are taken off the head at the end. The run stops by the clock at 400 s. Writes in --out alone (shared memory).
 // eyeread_b6676.mjs (B6676 (1), size (E3) of EYE_b6667.md; WORDS_b6676.md pushed first). depthbits_b6660.mjs with the lines of the eye's read added.
@@ -137,6 +138,11 @@ try {
     return { triangles: all.length, rowsNotTheFiles: bad, rowsNotOfThePart: badPart, indexCount: idx.count, childrenOfTheHeadBefore: head.children.length }; }, all);
   console.log(`[${el()} s] the near sets' triangles against the page's own index: ${JSON.stringify(rec.indexCheck)}`);
   if (rec.indexCheck.error || rec.indexCheck.rowsNotTheFiles || rec.indexCheck.rowsNotOfThePart) throw new Error(`the page's triangles are not the file's: ${JSON.stringify(rec.indexCheck)}; nothing is painted`);
+  rec.lists = await page.evaluate(() => { const { head } = window.__b6537, g = head.geometry, idx = g.index, key = Object.keys(g.attributes).find((k) => /^_?part$/i.test(k)), pa = g.attributes[key], tris = { 1: [], 2: [], 5: [] }, rows = {};
+    for (let t = 0; 3 * t + 2 < idx.count; t++) { const a = idx.getX(3 * t), b = idx.getX(3 * t + 1), c = idx.getX(3 * t + 2), p = Math.round(pa.getX(a)); if (p === Math.round(pa.getX(b)) && p === Math.round(pa.getX(c)) && tris[p]) { tris[p].push(t); rows[t] = [a, b, c]; } }
+    return { tris, rows }; });   // each part's whole triangles in the head's own order, as b6374 listed them
+  console.log(`[${el()} s] the parts' own lists from the page: upper teeth ${rec.lists.tris[1].length}, lower teeth ${rec.lists.tris[2].length}, lining ${rec.lists.tris[5].length} whole triangles`);
+  const BITS = 10; for (const p of [1, 2, 5]) if (rec.lists.tris[p].length + 1 >= 2 ** BITS || !rec.lists.tris[p].length) throw new Error(`part ${p} holds ${rec.lists.tris[p].length} triangles: ${BITS} halves do not tell them apart; nothing is painted`);
   const shot = (C, groups, hook) => page.evaluate(async ({ eye, aim, fov, groups, hook }) => { const k = window.__b6537, head = k.head, g = head.geometry, P = k.paint || (k.paint = []), hm = Array.isArray(head.material) ? head.material[0] : head.material;
     if (!k.Basic) { let Basic = null; k.root.traverse((o) => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; for (const m of ms) if (m && m.isMeshBasicMaterial && !Basic) Basic = m.constructor; }); k.Basic = Basic; }
     if (!k.Basic) return { error: "the page's scene holds no MeshBasicMaterial to take the class from" };
@@ -175,12 +181,14 @@ try {
       R.stills[name] = { file: `${OUT}/${C.key}.${name}.png`, sha256: sha256(png), seconds: Number(((Date.now() - ts) / 1000).toFixed(2)), order: got.seq, theHookIsBack: got.theHookIsBack, paintsMade: got.paintsMade, painted: groups.map((G) => ({ colour: G.name, triangles: G.rows.length / 3 })) };
       if ((Date.now() - t0) / 1000 > LIMIT - 12) throw new Error(`the clock passed ${LIMIT - 12} s after the still ${C.key} ${name}; the rest is not drawn`);
       return { got, im }; };
-    const mk = (s) => { const by = {}; for (const q of N.cells) for (const k of q.cands) { const c = k.code[s]; if (c) (by[c] = by[c] || []).push(...k.rows); } return Object.keys(by).map(Number).sort((a, b) => a - b).map((c) => ({ color: COL[c], name: NAMES[c], rows: by[c] })); };
+    const PARTS = [...new Set(N.cells.map((q) => q.part))], num = {}; for (const p of PARTS) rec.lists.tris[p].forEach((t, k) => { num[t] = k + 1; });   // a triangle's number: its place in its part's list, from 1
+    const mk = (b) => { const rows = []; let n = 0; for (const p of PARTS) for (const t of rec.lists.tris[p]) if ((num[t] >> b) & 1) { rows.push(...rec.lists.rows[t]); n += 1; } return [{ color: 0x00ff00, name: "green", rows }]; };
     const plain = await take("plain", [], false), oldPlain = decode(readFileSync(old.plain));
     console.log(`[${el()} s] ${C.key}: the plain still ${R.stills.plain.seconds} s; sha256 ${R.stills.plain.sha256.slice(0, 16)} (b6374's plain ${old.plainSha256.slice(0, 16)}: ${old.plainSha256 === R.stills.plain.sha256 ? "the same" : "NOT the same"}); the calls in order ${JSON.stringify(plain.got.seq)}; the hook back ${plain.got.theHookIsBack}`);
-    const s1 = await take("pair1", mk(0), true), s2 = await take("pair2", mk(1), false);
-    for (const [nm, s] of [["pair1", s1], ["pair2", s2]]) { R.stills[nm].pxThatDifferFromThePlain = s.im.differ(plain.im);
-      console.log(`[${el()} s] ${C.key}: the still ${nm} ${R.stills[nm].seconds} s; painted ${JSON.stringify(R.stills[nm].painted)}; px that differ from the plain ${R.stills[nm].pxThatDifferFromThePlain}; the calls in order ${JSON.stringify(s.got.seq)}; the hook back ${s.got.theHookIsBack}`); }
+    const halves = [];
+    for (let b = 0; b < BITS; b++) { const s = await take(`half${b}`, mk(b), b === 0); halves.push(s); R.stills[`half${b}`].pxThatDifferFromThePlain = s.im.differ(plain.im);
+      console.log(`[${el()} s] ${C.key}: half ${b} (the triangles of ${JSON.stringify(PARTS)} whose number holds bit ${b}) ${R.stills[`half${b}`].seconds} s; painted ${JSON.stringify(R.stills[`half${b}`].painted)}; px that differ from the plain ${R.stills[`half${b}`].pxThatDifferFromThePlain}; calls ${JSON.stringify(s.got.seq)}; the hook back ${s.got.theHookIsBack}; at the cells ${JSON.stringify(N.cells.map((q) => s.im.px(q.x, q.y)))}`); }
+    const s1 = halves[0];
     const hd = s1.got.reads.head ?? null, pt = s1.got.reads.paint ?? null, seq = s1.got.seq, firstPaint = seq.findIndex((x) => x !== "head");
     if (hd && pt) { const src = { headVertex: hd.sources?.vertex ?? "", headFragment: hd.sources?.fragment ?? "", paintVertex: pt.sources?.vertex ?? "", paintFragment: pt.sources?.fragment ?? "" };
       if (!kept) { for (const [n, s] of Object.entries(src)) writeFileSync(`${OUT}/${n}.glsl`, s); kept = true; }
@@ -197,13 +205,15 @@ try {
       for (const [n, s] of Object.entries(H.sources)) console.log(`[${el()} s] THE PROGRAM ${C.key} ${n}: ${s.bytes} bytes, sha256 ${s.sha256}; gl_Position ${JSON.stringify(s.glPositionLines)}; transformed written ${JSON.stringify(s.transformedWritten)}; mvPosition written ${JSON.stringify(s.mvPositionWritten)}; discard ${s.discard}, gl_FragDepth ${s.glFragDepth}; defines ${JSON.stringify(s.defines)}`);
     } else { R.hook = { error: `the hook held nothing: head ${Boolean(hd)}, paint ${Boolean(pt)}`, order: seq }; console.log(`[${el()} s] THE HOOK ${C.key}: ${R.hook.error}; the calls in order ${JSON.stringify(seq)}`); }
     const named = [];
-    for (const q of N.cells) { const p0 = plain.im.px(q.x, q.y), a = s1.im.px(q.x, q.y), b = s2.im.px(q.x, q.y), d1 = a.map((v, i) => v - p0[i]), d2 = b.map((v, i) => v - p0[i]), k1 = klass(d1), k2 = klass(d2);
-      const hit = k1.k === null || k2.k === null ? [] : q.cands.filter((k) => k.code[0] === k1.k && k.code[1] === k2.k);
-      const why = hit.length === 1 ? null : k1.k === null || k2.k === null ? "a px not told by the rule" : k1.k === 0 && k2.k === 0 ? "the px holds the plain's bytes in both stills: no triangle of the painted near set shows there" : "a pair no triangle of the cell's set holds";
-      const cell = { n: q.n, x: q.x, y: q.y, part: q.partName, painted: q.painted, leftUnpainted: q.leftUnpainted, plain: p0, thePlainIsB6374sAtThePx: JSON.stringify(oldPlain.px(q.x, q.y)) === JSON.stringify(p0), pair1: a, pair2: b, less1: d1, less2: d2, gaps1: [k1.g12, k1.g23], gaps2: [k2.g12, k2.g23], read1: told(k1), read2: told(k2), named: hit.length === 1 ? hit[0] : null, namesNoOneTriangle: why };
-      R.cells.push(cell); if (hit.length === 1) named.push({ q, k: hit[0], cell });
-      console.log(`[${el()} s] CELL ${q.n} ${C.key} px (${q.x}, ${q.y}) ${q.partName}: plain ${JSON.stringify(p0)} (b6374's at the px: ${cell.thePlainIsB6374sAtThePx}); still 1 ${JSON.stringify(a)}, less plain ${JSON.stringify(d1)}, gaps ${k1.g12}, ${k1.g23}: ${told(k1)}; still 2 ${JSON.stringify(b)}, less plain ${JSON.stringify(d2)}, gaps ${k2.g12}, ${k2.g23}: ${told(k2)}; ` +
-        (hit.length === 1 ? `NAMED: triangle ${hit[0].t} rows ${JSON.stringify(hit[0].rows)}, in the lay ${hit[0].distPx} px off, ${hit[0].leastHeightPx} px high, ${hit[0].facing ? "facing" : "facing away"}, corners' depth ${JSON.stringify(hit[0].depthM)} m` : `NAMES NO ONE TRIANGLE: ${why}`)); }
+    for (const q of N.cells) { const p0 = plain.im.px(q.x, q.y), vals = halves.map((s) => s.im.px(q.x, q.y)), moved = vals.map((v) => JSON.stringify(v) !== JSON.stringify(p0)), number = moved.reduce((a, m, b) => a + (m ? 2 ** b : 0), 0);
+      const kinds = [...new Set(vals.filter((v, b) => moved[b]).map((v) => JSON.stringify(v)))], list = rec.lists.tris[q.part], t = number >= 1 && number <= list.length ? list[number - 1] : null, want = decode(readFileSync(old.parts[String(q.part)].file)).px(q.x, q.y);
+      const one = t !== null && kinds.length === 1, lay = t === null ? null : q.cands.find((k) => k.t === t) ?? null;
+      const why = one ? null : number === 0 ? "the px holds the plain's bytes in all ten stills" : kinds.length > 1 ? `where the px moves it takes ${kinds.length} values (${kinds.join(", ")}): more than one triangle shows there` : "a number no triangle of the part holds";
+      const cell = { n: q.n, x: q.x, y: q.y, part: q.partName, plain: p0, thePlainIsB6374sAtThePx: JSON.stringify(oldPlain.px(q.x, q.y)) === JSON.stringify(p0), b6374sPaintedPx: want, pxInTheTenHalves: vals, moved: moved.map((m) => (m ? 1 : 0)), number, valuesWhereItMoves: kinds, theMovedValueIsB6374sPainted: kinds.length === 1 && kinds[0] === JSON.stringify(want),
+        named: one ? { t, rows: rec.lists.rows[t], inTheLaysNearSet: lay } : null, namesNoOneTriangle: why };
+      R.cells.push(cell); if (one) named.push({ q, k: { t, rows: rec.lists.rows[t] }, cell });
+      console.log(`[${el()} s] CELL ${q.n} ${C.key} px (${q.x}, ${q.y}) ${q.partName}: plain ${JSON.stringify(p0)} (b6374's at the px: ${cell.thePlainIsB6374sAtThePx}); moved in the halves ${cell.moved.join("")} (half 0 first): number ${number}; values where it moves ${kinds.join(", ") || "none"} (b6374's painted px ${JSON.stringify(want)}: ${cell.theMovedValueIsB6374sPainted ? "the same" : "NOT the same"}); ` +
+        (one ? `NAMED: triangle ${t} rows ${JSON.stringify(rec.lists.rows[t])}; ${lay ? `in the lay ${lay.distPx} px off, ${lay.leastHeightPx} px high, longest side ${lay.longestSidePx} px, ${lay.facing ? "facing" : "facing away"}, corners' depth ${JSON.stringify(lay.depthM)} m` : "NOT in the lay's near set (8 px, facing or thin; or beyond the 48 nearest)"}` : `NAMES NO ONE TRIANGLE: ${why}`)); }
     if (named.length) { const s3 = await take("alone", [{ color: 0x00ff00, name: "green", rows: named.flatMap((z) => z.k.rows) }], false); R.stills.alone.pxThatDifferFromThePlain = s3.im.differ(plain.im);
       console.log(`[${el()} s] ${C.key}: the still alone ${R.stills.alone.seconds} s; ${named.length} triangle(s) in green; px that differ from the plain ${R.stills.alone.pxThatDifferFromThePlain}; the hook back ${s3.got.theHookIsBack}`);
       for (const z of named) { const want = decode(readFileSync(old.parts[String(z.q.part)].file)).px(z.q.x, z.q.y), got = s3.im.px(z.q.x, z.q.y); let others = 0;

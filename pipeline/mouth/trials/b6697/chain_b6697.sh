@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # chain_b6697.sh near | selftest | draw (B6697 (3) with B6696 (4); WORDS_b6697.md pushed first). One stage a call, each stage's print kept as a file.
 # near: by sum, no page: the near sets and the pairs (r4near_b6697.py) to shared memory. selftest: by file, no page: the drawer's reader of png and
-# its rule on b6374's stills. draw: ONE process: one rough page, frames 0 to 52, twelve stills at frame 46 (c2, c3, c4), on the tip, in the scratch
+# its rule on b6374's stills. draw: ONE process: one rough page, frames 0 to 52, 36 stills at frame 46 (c2, c3, c4), on the tip, in the scratch
 # clone on the tip (chain_b6232.sh tip before, back after); every write in shared memory; nothing is copied into the clone or the root tree.
 # The run is stopped at 400 s (timeout). No start under root 1,640 MB.
 set -u; C=/dev/shm/c79; W=/home/user/workspace/VR-Poker; S=/dev/shm/mi/b6697; O=$S/draw; TIP=0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; T=$W/pipeline/mouth/trials/b6697; D=$T/tripaint_b6697.mjs
