@@ -1234,6 +1234,18 @@ export const makeReach = (
     return { share: shares.abs, shortM, late };
   };
 
+  /**
+   * (Way one, a scratch trial, B6886) The top up he came into the move's action from, as the move says it
+   * (`HandMove.came`, the table's WAY S): null, none. The same sum as `cameOfSlice`, so that the giver counts a
+   * held push as the drawn reach does.
+   */
+  const cameOfMove = (move: Readonly<HandMove>): CameFrom => {
+    const b = move.came;
+    const name = b ? clipOf(b.action, b.variant) : null;
+    if (!b || !name || !topUps.has(name)) return null;
+    const steps = man.clips.get(name)?.steps ?? 1;
+    return { name, step: Math.min(steps - 1, Math.max(0, Math.floor((move.actionSince - k - b.since) / k))), at: 0 };
+  };
   const giver: StepsGiver = (move: Readonly<HandMove>): HandSteps | null => {
     if (move.seat !== seat || !PUSH_KINDS.has(move.kind)) return null;
     const name = clipOf(move.action, move.variant);
@@ -1246,8 +1258,8 @@ export const makeReach = (
     const where = elsewhere(move.from[0], move.from[2]);
     const top = where ? move.from[1] : move.from[1] + REACH.stackM * Math.floor((move.nth - firstOf(pair, move.of)) / 2);
     // Rule (a): the first touch later by the steps the way to the highest stack of the move needs, and all after it with it.
-    // (R2, a scratch trial, B6841) A held push, as far as the move says it: with no top up handed to it; the namer says the rest.
-    const held = heldOf(track, name ?? "", move.actionSince, move.first, topOfMove(move), null);
+    // (R2, a scratch trial, B6841; way one, B6886) A held push, with the top up the move says he came from.
+    const held = heldOf(track, name ?? "", move.actionSince, move.first, topOfMove(move), cameOfMove(move));
     const late = held ? held.late : lateOn(track, topOfMove(move)).late;
     const touch = Math.max(move.first, move.actionSince + (touchStep + late) * k);
     const letGo = Math.max(touch, move.actionSince + (letGoStep + late) * k);
@@ -1293,6 +1305,7 @@ export const makeReach = (
     return { name, step: Math.min(steps - 1, Math.max(0, Math.floor((since - k - b.since) / k))), at: 0 };
   };
   /** (R2) How many steps later than the giver's a held push's touch is where he came into it from a top up; null: his slice no longer says. */
+  const saidMore = new Set<string>();
   const moreOf = (move: Readonly<HandMove>, s: Readonly<ManState>): number | null => {
     const came = cameOfSlice(s, move.actionSince);
     if (came === undefined) return null;
@@ -1302,8 +1315,18 @@ export const makeReach = (
     const top = topOfMove(move);
     const full = heldOf(track, name, move.actionSince, move.first, top, came);
     if (!full) return 0;
-    const own = heldOf(track, name, move.actionSince, move.first, top, null);
-    return Math.max(0, full.late - (own ? own.late : lateOn(track, top).late));
+    // (Way one) Against the giver's own count: 0 where the slice and the move say the same top up.
+    const own = heldOf(track, name, move.actionSince, move.first, top, cameOfMove(move));
+    const ownLate = own ? own.late : lateOn(track, top).late;
+    const more = Math.max(0, full.late - ownLate);
+    // A SCRATCH LINE OF THIS TRIAL (B6886: "print how often more is not 0"), once a held stack; it goes before anything is offered.
+    const said = `${move.thing}|${move.first}|${move.actionSince}`;
+    if (!saidMore.has(said)) {
+      if (saidMore.size > 4096) saidMore.clear();
+      saidMore.add(said);
+      console.log(`HELD MORE ${seat} ${move.thing} since ${move.actionSince}: more ${more} (the slice's late ${full.late}, the giver's ${ownLate})`);
+    }
+    return more;
   };
 
   const namer: TouchNamer = (move, _tick, world) => {
