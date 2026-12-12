@@ -3039,3 +3039,18 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   over_10_and_over_20_degrees_*.
 - Next: read NX in the B6551 paper, item 205 in the table, mail
   by 7:12 AM.
+
+## Note of 6:58 AM MT Dec 12
+
+- Read NX (item 205; /dev/shm/s1/nx.sh; 9 minutes inside a bound
+  of 25; reader 0eb8841dc): read NW's sums by three more counts.
+  Off over 10 degrees at 0.25 / 0.5 / 1 / 2: film 2,060,279 /
+  1,914,590 / 1,680,175 / 1,522,572 (SCALED 1,998,153); rough
+  1,607,197 / 1,513,285 / 1,374,928 / 1,301,813 (1,659,502). Off
+  over 20: film 1,134,550 / 1,063,749 / 929,579 / 895,417
+  (1,123,518); rough 862,254 / 797,024 / 723,912 / 684,250
+  (833,112). They run with the mean off, against the count
+  further off. NX6 fell. Tally 688 cells, 152 not held, 5 not
+  judged.
+- Sums in memory; no weight, row or set is picked or offered.
+- No start is running. Mail due 7:12 AM.

@@ -10704,3 +10704,58 @@ plan of a mend; no weight or set is picked or offered.
 - NX6 (a GUESS): rough: off over 10 degrees at 0.25 is over
   SCALED's 1,659,502.
 No cause supposed.
+
+### Read NX, written 6:58 AM MT Dec 12 (run 6:48 to 6:57 AM by its log)
+
+By sum over every frame of the join's 170 line files (tip
+0743e0b4e; 29,607 frames), NOT FITTED, NO head file made, NO draw
+(reader 0eb8841dc, a new file of mine; two records b6437/b6945_
+point_frames_off_over_10_and_over_20_degrees_and_nearer_by_over_
+10_under_rows_fitted_at_0.25_0.5_1_and_2_times_the_mean_standing_
+weight_beside_rows_scaled_a_row_on_every_shape_{film_ecafd11e,
+rough_0ede6f9a}_join_0743e0b4e.json).
+ONE start, inside its bound of 25 minutes (9 by its log); disk /
+at its start 2,985 MB. Heads read back: ecafd11e 0ede6f9a
+13409779.
+The sums are read NW's (no rows, SCALED, FITTED AT 0.25, 0.5, 1,
+2 times each shape's mean standing weight); three counts more.
+Film ecafd11e, TIER film, a row on every shape (67): moved
+point-frames 22,957,527. Off over 10 degrees: no rows 7,959,024;
+SCALED 1,998,153; at 0.25 2,060,279; at 0.5 1,914,590; at 1
+1,680,175; at 2 1,522,572. Off over 20 degrees: no rows
+3,343,811; SCALED 1,123,518; at 0.25 1,134,550; at 0.5 1,063,749;
+at 1 929,579; at 2 895,417. Nearer than under no rows by over 10
+degrees: SCALED 5,686,954; at 0.25 5,457,142; at 0.5 5,703,792;
+at 1 6,091,237; at 2 6,284,644. Further off, as read NW: SCALED
+351,693; 181,838 / 197,175 / 217,985 / 271,756.
+Rough 0ede6f9a, TIER rough, a row on every shape (57): moved
+point-frames 12,775,721. Off over 10 degrees: no rows 5,268,502;
+SCALED 1,659,502; at 0.25 1,607,197; at 0.5 1,513,285; at 1
+1,374,928; at 2 1,301,813. Off over 20 degrees: no rows
+2,384,492; SCALED 833,112; at 0.25 862,254; at 0.5 797,024; at 1
+723,912; at 2 684,250. Nearer by over 10 degrees: SCALED
+3,571,292; at 0.25 3,637,013; at 0.5 3,789,556; at 1 3,976,009;
+at 2 3,994,951. Further off, as read NW: SCALED 318,406; 97,445 /
+110,682 / 174,884 / 277,909.
+(Read NS's records hold, off over 10 degrees under rows MADE at
+the frame's weight: film 1,260,162, rough 1,038,387; under all
+four here.)
+NX1 HELD (7,959,024, 1,998,153 and the four further off; 5,268,502,
+1,659,502 and the four). NX2 HELD (1,680,175 is under 1,998,153).
+NX3 HELD (1,522,572 is under 1,680,175). NX4 HELD (2,060,279 is
+over 1,998,153). NX5 HELD (1,301,813 is under 1,374,928). NX6
+FELL (rough at 0.25, 1,607,197, is not over SCALED's 1,659,502).
+So on both tiers the counts over 10 and over 20 degrees fall as
+the weight a row is fitted at rises, and the count nearer by
+over 10 rises: they run with the mean off and against the count
+further off. At 0.25 the film is over SCALED by both counts
+(2,060,279 over 1,998,153; 1,134,550 over 1,123,518); the rough
+is under SCALED over 10 degrees (1,607,197 under 1,659,502) and
+over it over 20 (862,254 over 833,112). None of the four is
+least by every count.
+Sums in memory; no file holds them; nothing here is a fit, a
+draw or a px; no plan of a mend; no weight is picked or offered.
+Read against his records: none holds these (rg at read NS for the
+keys furtherOff outside my folder: 0 files). Why: NOT READ. No
+cause supposed. Nothing MET; no set picked or offered.
+- Tally: 688 cells, 152 not held, 5 not judged.
