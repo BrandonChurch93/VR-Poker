@@ -27,8 +27,10 @@ echo "   the two lines before the flag and the line after:"; ctx $B $(( n - 2 ))
 e=$(awk -v a="$dl" 'NR>a && /^ +\](\.[a-zA-Z]+\(.*\))?;$/{print NR; exit}' $B); echo "   the list ends at line $e: $(sed -n "${e}p" $B | sed 's/^ *//' | cut -c1-100); lines of it with options or a '?': $(ctx $B $dl $e | grep -cE 'options|\? ')"
 ctx $B $dl $e | grep -E 'options|\? ' | head -6 | cut -c1-185 | sed 's/^/      /'
 { echo "== the list $name, lines $dl to $e"; ctx $B $dl $e; } >> $X
-echo "WHO CALLS $name( : $(grep -cE "(^|[^A-Za-z_\$0-9.])$name\(" $B) line(s) of coreBundle.js"
-for u in $(grep -nE "(^|[^A-Za-z_\$0-9.])$name\(" $B | cut -d: -f1 | head -6); do
+echo "WHO CALLS $name( : $(grep -cE "(^|[^A-Za-z_\$0-9])$name\(" $B) line(s) of coreBundle.js"
+echo "   every line that names $name (init_$name and the path's .ts left out): $(grep -n "$name" $B | grep -v "init_$name" | grep -vc "$name\.ts")"
+grep -n "$name" $B | grep -v "init_$name" | grep -v "$name\.ts" | head -6 | sed 's/: */: /' | cut -c1-170 | sed 's/^/      /'
+for u in $(grep -nE "(^|[^A-Za-z_\$0-9])$name\(" $B | cut -d: -f1 | head -6); do
   m=$(meth $B $u); ml=${m%%:*}; mn=$(echo "$m" | sed -E 's/^[0-9]+: (static )?(async )?(function )?([A-Za-z_$0-9]+)\(.*/\4/')
   echo "   line $u: $(sed -n "${u}p" $B | sed 's/^ *//' | cut -c1-130)"
   echo "      in the function that begins at line $m"

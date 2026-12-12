@@ -1,0 +1,25 @@
+b6923.words4.txt -- the second mouth's builder, words and forecast BEFORE the THIRD start of B6923 (2). Pushed with its tool first.
+WHY A THIRD START: c196 (pushed bc248f1a, one start, 1 s) said "WHO CALLS chromiumSwitches( : 0 lines". That is a fault of my
+ tool, not a reading: its search left out a call that has a dot before the name, as in a spread "...chromiumSwitches(options)".
+ Two changes to c196.sh: that dot is no longer left out (two places, the same search); and two lines added that list every
+ line naming the list, so that a call of another spelling still shows. Nothing else changed. Its first
+ print is kept as c196.first.out and c196.first.full.txt.
+ What c196 did read, and stands: the flag is line 36591 of coreBundle.js in the list "chromiumSwitches = (options) => [" that
+ begins at line 36577 and ends at 36631; between the list's start and the flag no line is other than a plain switch or a
+ comment; my kept test (sha256 ff1c142afa0f) launches twice, lines 322 and 1004, by chromium.launch with four args and
+ no ignoreDefaultArgs, no channel, no executablePath; the test does not stand in /tmp/wtJ/tests now.
+
+THE TOOL: c196.sh <print limit>, as changed. One start: timeout 60 bash c196.sh 50 > c196.out (cwd /tmp/l99). One process.
+ No browser started. Nothing of the library's run. No line of the library or of my test changed. Nothing deleted.
+ Prints: c196.out, c196.full.txt, c196.ctx.txt. AFTER the start I read by hand my own print c196.ctx.txt. Named here.
+
+FORECAST
+ The list is called at 1 to 3 lines: 4 in 5. One of them stands in the function that builds a Chromium launch's default args: 3 in 4.
+ That function is passed over only when ignoreAllDefaultArgs is set: 3 in 4. My test sets none (read by c196).
+ So by file the browser gets the flag: 3 in 4.
+ Cost: 1 to 10 s.
+ If the start ends by its bound alone with no reading, it may go once more at 90 s (B6923 (4)); I say so in the mail.
+
+GATES: no start under 1,640 MB of free memory, stop at 1,600 MB; disk floor 3,000 MB on root. Both as my paper has them.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+ 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.

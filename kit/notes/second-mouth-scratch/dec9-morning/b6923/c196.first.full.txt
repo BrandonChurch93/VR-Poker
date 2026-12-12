@@ -1,0 +1,274 @@
+THE LIBRARY: playwright-core 1.65.2; coreBundle.js 78764 lines, sha256 874451b4
+THE FLAG: line 36591: "--disable-dev-shm-usage",. The list it stands in begins at line 36577: chromiumSwitches = (options) => [
+   lines from the list's start to the flag: 14; of them not a plain quoted switch and not a comment: 0
+   the two lines before the flag and the line after:
+      36589:       "--no-default-browser-check",
+      36590:       "--disable-default-apps",
+      36591:       "--disable-dev-shm-usage",
+      36592:       "--disable-edgeupdater",
+   the list ends at line 36631: ].filter(Boolean);; lines of it with options or a '?': 2
+      36577:     chromiumSwitches = (options) => [
+      36627:       options?.android ? "" : "--disable-sync",
+WHO CALLS chromiumSwitches( : 0 line(s) of coreBundle.js
+ignoreAllDefaultArgs IN THE LAUNCH (lines of coreBundle.js outside the validator):
+   line 41553: if (persistent && !options.ignoreAllDefaultArgs)
+      in: 41522: async _innerLaunch(progress2, options, persistent, protocolLogger, maybeUserDataDir) {
+   line 41565: ignoreAllDefaultArgs,
+      in: 41562: async _prepareToLaunch(options, isPersistent, userDataDir) {
+   line 41586: if (ignoreAllDefaultArgs)
+      in: 41562: async _prepareToLaunch(options, isPersistent, userDataDir) {
+   line 58697: ignoreAllDefaultArgs: allowUnsafe ? options.ignoreAllDefaultArgs : void 0,
+      in: 58692: function filterLaunchOptions(options, isExtension, unsafe) {
+   line 58966: ignoreAllDefaultArgs: false,
+      in: 58959: async close() {
+   line 59073: ignoreAllDefaultArgs: !!options.ignoreDefaultArgs && !Array.isArray(options.ignoreDefaultArgs),
+      in: 59060: async launchServer(options = {}) {
+   line 65413: ignoreAllDefaultArgs: !!options.ignoreDefaultArgs && !Array.isArray(options.ignoreDefaultArgs),
+      in: 65405: async launch(options = {}) {
+   line 65438: ignoreAllDefaultArgs: !!options.ignoreDefaultArgs && !Array.isArray(options.ignoreDefaultArgs),
+      in: 65426: async launchPersistentContext(userDataDir, options = {}) {
+MY LAID TEST as kept (c165lay/laid.after; sha256 ff1c142afa0f, 1185 lines). It stands in /tmp/wtJ/tests now: no
+   lines with ignoreDefaultArgs or ignoreAllDefaultArgs: 0; with channel: 0; with executablePath: 0; with dev-shm: 0; with launchPersistent: 0
+      322:  const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
+      1004:  const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
+THE SHARED-MEMORY DISK NOW: 3979 MB, 1 MB used, 3979 MB free; files on it: 1
+No browser started. Nothing of the library's run. No line changed. Nothing deleted. SECONDS: 1
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+THE LINES AROUND EACH PLACE (c196.ctx.txt, 236 lines) follow in c196.full.txt:
+== the list chromiumSwitches, lines 36577 to 36631
+36577:     chromiumSwitches = (options) => [
+36578:       "--disable-field-trial-config",
+36579:       // https://source.chromium.org/chromium/chromium/src/+/main:testing/variations/README.md
+36580:       "--disable-background-networking",
+36581:       "--disable-background-timer-throttling",
+36582:       "--disable-backgrounding-occluded-windows",
+36583:       "--disable-back-forward-cache",
+36584:       // Avoids surprises like main request not being intercepted during page.goBack().
+36585:       "--disable-breakpad",
+36586:       "--disable-component-extensions-with-background-pages",
+36587:       "--disable-component-update",
+36588:       // Avoids unneeded network activity after startup.
+36589:       "--no-default-browser-check",
+36590:       "--disable-default-apps",
+36591:       "--disable-dev-shm-usage",
+36592:       "--disable-edgeupdater",
+36593:       // Disables Edge-specific updater on mac.
+36594:       "--disable-extensions",
+36595:       "--disable-features=" + disabledFeatures.join(","),
+36596:       "--enable-features=" + enabledFeatures().join(","),
+36597:       "--allow-pre-commit-input",
+36598:       "--disable-hang-monitor",
+36599:       "--disable-ipc-flooding-protection",
+36600:       "--disable-popup-blocking",
+36601:       "--disable-prompt-on-repost",
+36602:       "--disable-renderer-backgrounding",
+36603:       "--disable-updater-scheduler",
+36604:       // Prevents Edge-specific updater from being launched when Edge is launched on mac.
+36605:       "--force-color-profile=srgb",
+36606:       "--metrics-recording-only",
+36607:       "--no-first-run",
+36608:       "--password-store=basic",
+36609:       "--use-mock-keychain",
+36610:       // See https://chromium-review.googlesource.com/c/chromium/src/+/2436773
+36611:       "--no-service-autorun",
+36612:       // https://chromium-review.googlesource.com/c/chromium/src/+/4853540
+36613:       "--disable-search-engine-choice-screen",
+36614:       // https://issues.chromium.org/41491762
+36615:       "--unsafely-disable-devtools-self-xss-warnings",
+36616:       // See https://issues.chromium.org/issues/40277080
+36617:       "--enable-unsafe-swiftshader",
+36618:       // Edge can potentially restart on Windows (msRelaunchNoCompatLayer) which looses its file descriptors (stdout/stderr) and CDP (3/4). Disable until fixed upstream.
+36619:       "--edge-skip-compat-layer-relaunch",
+36620:       // Chrome for Testing enables the stack sampling profiler, which crashes the browser on Windows
+36621:       // when it unwinds the main thread. See https://github.com/microsoft/playwright/issues/43327
+36622:       "--disable-stack-profiler",
+36623:       // This disables Chrome for Testing infobar that is visible in the persistent context.
+36624:       // The switch is ignored everywhere else, including Chromium/Chrome/Edge.
+36625:       "--disable-infobars",
+36626:       // Prevents the "three dots" menu crash in IdentityManager::HasPrimaryAccount for ephemeral contexts.
+36627:       options?.android ? "" : "--disable-sync",
+36628:       // Prevents relaunching as non-admin when started from an elevated process on Windows.
+36629:       // See https://issues.chromium.org/u/1/issues/435410220
+36630:       "--do-not-de-elevate"
+36631:     ].filter(Boolean);
+== ignoreAllDefaultArgs at line 41553, lines 41545 to 41563
+41545:             originalLaunchOptions: options,
+41546:             userDataDir: persistent ? userDataDir : void 0
+41547:           };
+41548:           if (persistent)
+41549:             validateBrowserContextOptions(persistent, browserOptions);
+41550:           copyTestHooks(options, browserOptions);
+41551:           const browser = await progress2.race(this.connectToTransport(transport, browserOptions, browserLogsCollector));
+41552:           browser._userDataDirForTest = userDataDir;
+41553:           if (persistent && !options.ignoreAllDefaultArgs)
+41554:             await browser._defaultContext.loadDefaultContext(progress2);
+41555:           return browser;
+41556:         } catch (error) {
+41557:           await progress2.race(browserProcess.close().catch(() => {
+41558:           }));
+41559:           throw error;
+41560:         }
+41561:       }
+41562:       async _prepareToLaunch(options, isPersistent, userDataDir) {
+41563:         const {
+== ignoreAllDefaultArgs at line 41565, lines 41557 to 41575
+41557:           await progress2.race(browserProcess.close().catch(() => {
+41558:           }));
+41559:           throw error;
+41560:         }
+41561:       }
+41562:       async _prepareToLaunch(options, isPersistent, userDataDir) {
+41563:         const {
+41564:           ignoreDefaultArgs,
+41565:           ignoreAllDefaultArgs,
+41566:           args = []
+41567:         } = options;
+41568:         const tempDirectories = [];
+41569:         let artifactsDir;
+41570:         if (options.artifactsDir) {
+41571:           artifactsDir = options.artifactsDir;
+41572:         } else {
+41573:           artifactsDir = await import_fs24.default.promises.mkdtemp(import_path24.default.join(import_os10.default.tmpdir(), "playwright-artifacts-"));
+41574:           tempDirectories.push(artifactsDir);
+41575:         }
+== ignoreAllDefaultArgs at line 41586, lines 41578 to 41596
+41578:           if (!await existsAsync(userDataDir))
+41579:             await import_fs24.default.promises.mkdir(userDataDir, { recursive: true, mode: 448 });
+41580:         } else {
+41581:           userDataDir = await import_fs24.default.promises.mkdtemp(import_path24.default.join(import_os10.default.tmpdir(), `playwright_${this._name}dev_profile-`));
+41582:           tempDirectories.push(userDataDir);
+41583:         }
+41584:         await this.prepareUserDataDir(options, userDataDir);
+41585:         const browserArguments = [];
+41586:         if (ignoreAllDefaultArgs)
+41587:           browserArguments.push(...args);
+41588:         else if (ignoreDefaultArgs)
+41589:           browserArguments.push(...(await this.defaultArgs(options, isPersistent, userDataDir)).filter((arg2) => ignoreDefaultArgs.indexOf(arg2) === -1));
+41590:         else
+41591:           browserArguments.push(...await this.defaultArgs(options, isPersistent, userDataDir));
+41592:         let executable;
+41593:         const customExecutablePath = await this.resolveExecutablePath(options);
+41594:         if (customExecutablePath) {
+41595:           executable = customExecutablePath;
+41596:         } else {
+== ignoreAllDefaultArgs at line 58697, lines 58689 to 58707
+58689:     delete copy[key];
+58690:   return JSON.stringify(copy);
+58691: }
+58692: function filterLaunchOptions(options, isExtension, unsafe) {
+58693:   const allowUnsafe = isExtension || unsafe;
+58694:   return {
+58695:     channel: options.channel,
+58696:     args: allowUnsafe ? options.args : void 0,
+58697:     ignoreAllDefaultArgs: allowUnsafe ? options.ignoreAllDefaultArgs : void 0,
+58698:     ignoreDefaultArgs: allowUnsafe ? options.ignoreDefaultArgs : void 0,
+58699:     timeout: options.timeout,
+58700:     headless: options.headless,
+58701:     proxy: options.proxy,
+58702:     chromiumSandbox: allowUnsafe ? options.chromiumSandbox : void 0,
+58703:     firefoxUserPrefs: isUnderTest() || allowUnsafe ? options.firefoxUserPrefs : void 0,
+58704:     slowMo: options.slowMo,
+58705:     executablePath: isUnderTest() || allowUnsafe ? options.executablePath : void 0,
+58706:     downloadsPath: isUnderTest() || isExtension ? options.downloadsPath : void 0,
+58707:     artifactsDir: isUnderTest() || isExtension ? options.artifactsDir : void 0
+== ignoreAllDefaultArgs at line 58966, lines 58958 to 58976
+58958:       }
+58959:       async close() {
+58960:         await this._wsServer.close();
+58961:         for (const browser of this._playwright.allBrowsers())
+58962:           await browser.close(nullProgress, { reason: "Server closed" });
+58963:       }
+58964:     };
+58965:     defaultLaunchOptions = {
+58966:       ignoreAllDefaultArgs: false,
+58967:       handleSIGINT: false,
+58968:       handleSIGTERM: false,
+58969:       handleSIGHUP: false,
+58970:       headless: true
+58971:     };
+58972:     optionsThatAllowBrowserReuse = [
+58973:       "headless",
+58974:       "timeout",
+58975:       "tracesDir",
+58976:       "artifactsDir"
+== ignoreAllDefaultArgs at line 59073, lines 59065 to 59083
+59065:             throw new ValidationError(`${path67}: channels are not expected in launchServer`);
+59066:           },
+59067:           binary: "buffer",
+59068:           isUnderTest
+59069:         };
+59070:         let launchOptions = {
+59071:           ...options,
+59072:           ignoreDefaultArgs: Array.isArray(options.ignoreDefaultArgs) ? options.ignoreDefaultArgs : void 0,
+59073:           ignoreAllDefaultArgs: !!options.ignoreDefaultArgs && !Array.isArray(options.ignoreDefaultArgs),
+59074:           env: options.env ? envObjectToArray(options.env) : void 0,
+59075:           timeout: options.timeout ?? DEFAULT_PLAYWRIGHT_LAUNCH_TIMEOUT
+59076:         };
+59077:         let browser;
+59078:         try {
+59079:           const controller = new ProgressController(metadata);
+59080:           browser = await controller.run(async (progress2) => {
+59081:             if (options._userDataDir !== void 0) {
+59082:               const validator = scheme["BrowserTypeLaunchPersistentContextParams"];
+59083:               launchOptions = validator({ ...launchOptions, userDataDir: options._userDataDir }, "", validatorContext);
+== ignoreAllDefaultArgs at line 65413, lines 65405 to 65423
+65405:       async launch(options = {}) {
+65406:         assert(!options.userDataDir, "userDataDir option is not supported in `browserType.launch`. Use `browserType.launchPersistentContext` instead");
+65407:         assert(!options.port, "Cannot specify a port without launching as a server.");
+65408:         const logger = options.logger || this._playwright._defaultLaunchOptions?.logger;
+65409:         options = { ...this._playwright._defaultLaunchOptions, ...options };
+65410:         const launchOptions = {
+65411:           ...options,
+65412:           ignoreDefaultArgs: Array.isArray(options.ignoreDefaultArgs) ? options.ignoreDefaultArgs : void 0,
+65413:           ignoreAllDefaultArgs: !!options.ignoreDefaultArgs && !Array.isArray(options.ignoreDefaultArgs),
+65414:           env: options.env ? envObjectToArray2(options.env) : void 0
+65415:         };
+65416:         const browser = Browser2.from((await this._channel.launch(launchOptions, new TimeoutSettings().launchTimeout(options))).browser);
+65417:         browser._connectToBrowserType(this, options, logger);
+65418:         return browser;
+65419:       }
+65420:       async launchServer(options = {}) {
+65421:         if (!this._serverLauncher)
+65422:           throw new Error("Launching server is not supported");
+65423:         options = { ...this._playwright._defaultLaunchOptions, ...options };
+== ignoreAllDefaultArgs at line 65438, lines 65430 to 65448
+65430:           ...options
+65431:         });
+65432:         await this._instrumentation.runBeforeCreateBrowserContext(options);
+65433:         const logger = options.logger || this._playwright._defaultLaunchOptions?.logger;
+65434:         const contextParams = await prepareBrowserContextParams(options);
+65435:         const persistentParams = {
+65436:           ...contextParams,
+65437:           ignoreDefaultArgs: Array.isArray(options.ignoreDefaultArgs) ? options.ignoreDefaultArgs : void 0,
+65438:           ignoreAllDefaultArgs: !!options.ignoreDefaultArgs && !Array.isArray(options.ignoreDefaultArgs),
+65439:           env: options.env ? envObjectToArray2(options.env) : void 0,
+65440:           channel: options.channel,
+65441:           userDataDir: import_path43.default.isAbsolute(userDataDir) || !userDataDir ? userDataDir : import_path43.default.resolve(userDataDir)
+65442:         };
+65443:         const result2 = await this._channel.launchPersistentContext(persistentParams, new TimeoutSettings().launchTimeout(options));
+65444:         const browser = Browser2.from(result2.browser);
+65445:         browser._connectToBrowserType(this, options, logger);
+65446:         const context = BrowserContext2.from(result2.context);
+65447:         await context._initializeHarFromOptions(options.recordHar);
+65448:         await this._instrumentation.runAfterCreateBrowserContext(context);
+== my test, lines 322 to 330
+322:   const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
+323:   try {
+324:     for (let i = 0; i < 60; i++) {
+325:       try { await fetch(`http://127.0.0.1:${port}/`); break; } catch { await new Promise((r) => setTimeout(r, 300)); }
+326:     }
+327:     const ctx = await browser.newContext({ viewport: { width: W, height: H } });
+328:     const page = await ctx.newPage();
+329:     try {
+330:       // the page's own src/world/lights.ts is served with one line added that names the scene's root on window
+== my test, lines 1004 to 1012
+1004:   const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
+1005:   try {
+1006:     for (let i = 0; i < 60; i++) {
+1007:       try { await fetch(`http://127.0.0.1:${port}/`); break; } catch { await new Promise((r) => setTimeout(r, 300)); }
+1008:     }
+1009:     const ctx = await browser.newContext({ viewport: { width: W, height: H } });
+1010:     const page = await ctx.newPage();
+1011:     try {
+1012:       await page.route("**/src/world/lights.ts*", async (route: { fetch: () => Promise<{ text: () => Promise<string> }>; fulfill: (opts: unknown) => Promise<void> }) => {

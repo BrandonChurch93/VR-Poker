@@ -1,0 +1,51 @@
+THE LIBRARY: playwright-core 1.65.2; coreBundle.js 78764 lines, sha256 874451b4
+THE FLAG: line 36591: "--disable-dev-shm-usage",. The list it stands in begins at line 36577: chromiumSwitches = (options) => [
+   lines from the list's start to the flag: 14; of them not a plain quoted switch and not a comment: 0
+   the two lines before the flag and the line after:
+      36589:       "--no-default-browser-check",
+      36590:       "--disable-default-apps",
+      36591:       "--disable-dev-shm-usage",
+      36592:       "--disable-edgeupdater",
+   the list ends at line 36631: ].filter(Boolean);; lines of it with options or a '?': 2
+      36577:     chromiumSwitches = (options) => [
+      36627:       options?.android ? "" : "--disable-sync",
+WHO CALLS chromiumSwitches( : 0 line(s) of coreBundle.js
+ignoreAllDefaultArgs IN THE LAUNCH (lines of coreBundle.js outside the validator):
+   line 41553: if (persistent && !options.ignoreAllDefaultArgs)
+      in: 41522: async _innerLaunch(progress2, options, persistent, protocolLogger, maybeUserDataDir) {
+   line 41565: ignoreAllDefaultArgs,
+      in: 41562: async _prepareToLaunch(options, isPersistent, userDataDir) {
+   line 41586: if (ignoreAllDefaultArgs)
+      in: 41562: async _prepareToLaunch(options, isPersistent, userDataDir) {
+   line 58697: ignoreAllDefaultArgs: allowUnsafe ? options.ignoreAllDefaultArgs : void 0,
+      in: 58692: function filterLaunchOptions(options, isExtension, unsafe) {
+   line 58966: ignoreAllDefaultArgs: false,
+      in: 58959: async close() {
+   line 59073: ignoreAllDefaultArgs: !!options.ignoreDefaultArgs && !Array.isArray(options.ignoreDefaultArgs),
+      in: 59060: async launchServer(options = {}) {
+   line 65413: ignoreAllDefaultArgs: !!options.ignoreDefaultArgs && !Array.isArray(options.ignoreDefaultArgs),
+      in: 65405: async launch(options = {}) {
+   line 65438: ignoreAllDefaultArgs: !!options.ignoreDefaultArgs && !Array.isArray(options.ignoreDefaultArgs),
+      in: 65426: async launchPersistentContext(userDataDir, options = {}) {
+MY LAID TEST as kept (c165lay/laid.after; sha256 ff1c142afa0f, 1185 lines). It stands in /tmp/wtJ/tests now: no
+   lines with ignoreDefaultArgs or ignoreAllDefaultArgs: 0; with channel: 0; with executablePath: 0; with dev-shm: 0; with launchPersistent: 0
+      322:  const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
+      1004:  const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
+THE SHARED-MEMORY DISK NOW: 3979 MB, 1 MB used, 3979 MB free; files on it: 1
+No browser started. Nothing of the library's run. No line changed. Nothing deleted. SECONDS: 1
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+THE LINES AROUND EACH PLACE (c196.ctx.txt, 236 lines) follow in c196.full.txt:
+== the list chromiumSwitches, lines 36577 to 36631
+36577:     chromiumSwitches = (options) => [
+36578:       "--disable-field-trial-config",
+36579:       // https://source.chromium.org/chromium/chromium/src/+/main:testing/variations/README.md
+36580:       "--disable-background-networking",
+36581:       "--disable-background-timer-throttling",
+36582:       "--disable-backgrounding-occluded-windows",
+36583:       "--disable-back-forward-cache",
+36584:       // Avoids surprises like main request not being intercepted during page.goBack().
+36585:       "--disable-breakpad",
+36586:       "--disable-component-extensions-with-background-pages",
+36587:       "--disable-component-update",
+(224 lines left out of 274; limit 50)
