@@ -3965,3 +3965,20 @@ and you say which in your next mail."
 - Memory before (`free -m`): free 757 MB, available 3,274 MB,
   used 4,682 MB of 7,957. Root free 2,949 MB.
 - So by B7092 (1) it is to be stopped, by `kill 9412`.
+
+## The page server STOPPED (B7092 (1)), written 10:43 AM MT Dec 12
+
+- At 10:42 AM, checked again in the same step (0 sockets on
+  :4433 but its LISTEN; the same command line), `kill 9412`
+  was sent (TERM) and the pid was gone within 2 seconds. By
+  `ss -ltnp` no listener stands on 4433; `pgrep -af
+  "vite|esbuild"` shows nothing.
+- Memory (`free -m`), before and after: free 757 to 996 MB;
+  available 3,274 to 3,525 MB; used 4,682 to 4,432 MB of
+  7,957. Root free 2,949 MB before and after.
+- A stop, not a start (B7092 (1)). The folder's still tools
+  that name port 4433 (light_parts_still.mjs, ring_still.mjs,
+  second_builder/ring_still_mouth_box_off.mjs) will find no
+  server there; none is to be run without a ruling.
+- By `pgrep -af "vite|vitest|playwright|chrom|blender|node "`
+  now: NOTHING is running.
