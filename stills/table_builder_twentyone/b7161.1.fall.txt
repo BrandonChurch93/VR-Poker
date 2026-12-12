@@ -8,10 +8,14 @@ THE START. bash /tmp/b7161.sh 2 (the probe zz_tipnot, seed 2,
 on (a4) 0ec9a052cfa8781588d80ef19f9977a3d106770c; forecast,
 probe, runner and reader pushed first, aac3e611).
  EXIT 1. Tests 1 failed (1). 12:42:12 PM to 12:42:18 PM, 6 s by
- the wall (bound 135 s, not met). Available 7,173 MB before,
+ the wall (bound 135 s, not met). Available 7,166 MB before,
  6,639 MB at the least, 7,156 MB after (the available column).
- / 9,362 MB free before, 9,350 MB after. After it: 0 changes,
- no probe left in tests, nothing running.
+ / 9,350 MB free before and after. After it: 0 changes, no
+ probe left in tests, nothing running.
+ (Set right at once: the first push of this paper, 06f6aba6,
+ had 7,173 MB and 9,362 MB, my own readings before the start
+ and not the print's START line. MY MISS, the same as on
+ B7132.)
  Print: b7161.1.tipnot.seed2.0ec9a052.raw.txt
 
 THE FIRST STEP THAT FAILS, by the print and by file
@@ -22,7 +26,8 @@ THE FIRST STEP THAT FAILS, by the print and by file
  cap, 200000). My new lines named a second constant CAP (240,
  line 331) inside the same block, so the old name could not be
  read above it. Pass A never stepped: no tick of the night was
- run, nothing was drawn, no way file was written.
+ run, nothing was drawn, no file of a way was written (the
+ ways.out.txt holds the FAILED lines alone).
  It is a fault of the probe I wrote, not of the trial and not
  of any file of record.
 
