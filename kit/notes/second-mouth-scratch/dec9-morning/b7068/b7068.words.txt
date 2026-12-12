@@ -1,0 +1,25 @@
+b7068.words.txt -- the second mouth's builder, WORDS, FORECAST AND BOUND before the make and the one start of B7068. Written before either runs.
+The clock at the push stands in the push's own commit; no time is written here from memory.
+
+WHAT GOES, in this order, one process at a time:
+ 1. c228.py (B7068 (2), the ONE make, by file, no page): python3 -B c228.py /tmp/l11/s6650.film.glb /tmp/t7068/s6650.smileLeftSkinOnly.film.glb mouthSmileLeft 5 40
+    The trial 6a754a5a opened for reading only. A new file under /tmp, placed nowhere.
+    FORECAST: 445 rows, 65 on _PART 5 and 380 on _PART 0; at most 780 bytes differ, all within the 65 rows; the new file 7,797,240 B; the 380 kept byte for byte; under 1 s. Its sha256: UNKNOWN before the make.
+ 2. c229gen.sh 40 (no page): makes c229.end.mjs, c229.gen.mjs and c229.sh from my tools of 8:39 AM (one file read in place of two; wall 300 s in place of 800 s; one guard added). node --check, bash -n and a dry load. Its makes are pushed before the start.
+ 3. c229.sh 40 c229p /tmp/l99/c224p.npmlogs.after.txt (B7068 (3), the ONE page start): the film tier, the second copy alone, handed to the page by the tool's route. Nothing laid in the run tree.
+    BOUND: 300 s, the lead's. GATES, my paper's: no start under 1,640 MB memory or 3,250 MB disk; stop under 1,600 MB or 3,050 MB.
+    If it ends by its bound or by a gate, I start nothing again and mail.
+    FORECAST of the start: about 213 s, rc 0; lowest disk about 3,460 MB; lowest memory about 4,300 MB; npm's logs 28 before, 30 after, 0 gone; the run tree back at 4afd7ee6 with 0 status lines; processes left 0.
+ 4. c230.py 40 c229p (B7068 (4), by file): the read of the answer against my kept answers of 8:39 AM.
+
+FORECAST OF THE READ (4):
+ a. The 7 px the trial lifted: all 7 under Lum 40 on the second copy, each at the first copy's very Lum (10 to 34).
+ b. The check's number: 38 at the right, 27 at the left (the first copy's).
+ c. The left patch's px that differ from the first copy: 570, all skin (the trial's skin px). Against the trial: 2 hollow px, and the 1 px of an upper tooth UNKNOWN.
+ d. The 2 hollow px of the left patch: back at the first copy's Lum.
+ e. The 1 px of an upper tooth: UNKNOWN. A px on an edge between skin and hollow may give neither answer: NOT READ before the start.
+ f. The right patch: 1,856 skin px differ from the first copy; the 29 hollow px back at the first copy's; the second limit's count 38; wording one in the box 0.
+ g. The control: px the same on trial and first copy are the same on the second copy. If not, the two starts do not draw alike and a to f are read with that said first.
+
+WHAT THIS IS NOT: no wording chosen, no limit moved, nothing laid, nothing offered, no test changed, no src line, no mail to either owner. The hold's first check stays red on both tiers by name. Nothing is called MET.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
