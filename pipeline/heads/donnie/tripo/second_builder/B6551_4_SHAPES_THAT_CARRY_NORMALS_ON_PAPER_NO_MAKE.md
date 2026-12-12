@@ -13019,3 +13019,96 @@ picked or offered.
 - OP7 (a GUESS): rough: in the class of jawOpen alone the rows
   shared by size read a mean off over SCALED's.
 No cause supposed.
+
+### Read OP, written 8:52 AM MT Dec 12 (run 8:50 to 8:51 AM by its log)
+
+By sum over EVERY FRAME of his 16 sound and 3 cue files (2,551
+frames), NOT FITTED, NO head file made, NO draw (reader
+6af40eeea, a new file of mine; two records b6437/b6945_the_off_
+over_his_sound_and_cue_frames_by_which_shapes_of_the_joins_
+laugh_stand_in_the_frame_under_rows_that_share_out_its_
+remainder_at_hold_1_jaw_1_two_ways_beside_rows_scaled_a_row_on_
+every_shape_{film_ecafd11e,rough_0ede6f9a}_join_0743e0b4e.json).
+ONE start, inside its bound of 10 minutes (8:50 to 8:51 AM by
+its log); disk / at its start 2,962 MB. Heads read back:
+ecafd11e 0ede6f9a 13409779. Its log of errors is empty. The
+frames are read as the files write them; what the page lays on
+such a frame (the live laugh, adds of rest, eases) is not laid.
+The rows that share a remainder are fitted to THE JOIN'S LAUGH
+AT HOLD 1, JAW 1. The frames fall in 8 classes by the shapes of
+that face that stand in them. Of 26 shapes that stand in any of
+these frames: browInnerUp 1,894 frames; the outer brows 1,826;
+mouthSmile's pair and cheekSquint's pair 1,753 each; jawOpen
+981; mouthLowerDown and mouthUpperUp in none.
+Film ecafd11e, TIER film, the lips' box; frames; moved
+point-frames (in 100 of all); mean off no rows; SCALED; by size;
+evenly; then point-frames over 20 degrees SCALED; by size;
+evenly:
+- brows, squint, smile AND jawOpen: 909; 726,291 (45.7); 14.792;
+  3.782; 4.323; 3.907; over 20: 13,375; 15,485; 7,758.
+- brows, squint, smile, NO jawOpen: 844; 674,356 (42.4); 12.264;
+  2.956; 4.107; 3.688; over 20: 9,238; 16,648; 10,043.
+- no shape of the face: 603 (114 move the box); 84,205 (5.3);
+  4.7; 4.286; 4.286; 4.286; over 20: 3,513 each (no rows 2,837).
+- browInnerUp alone: 59; 46,925 (3.0); 5.713; 4.538 under each.
+- jawOpen alone: 54; 42,703 (2.7); 3.377; 2.042; 2.161; 2.19;
+  over 20: 821; 821; 818.
+- the three brows and jawOpen: 9; 7,191; 3.712; 1.399; 1.696;
+  1.751.
+- browInnerUp and jawOpen: 9; 7,190; 8.77; 5.535; 5.534; 5.545.
+- the three brows: 64; 70 moved point-frames; 0.071 under each.
+Rough 0ede6f9a, TIER rough, the lips' box:
+- brows, squint, smile AND jawOpen: 909; 403,596 (45.7); 15.677;
+  5.291; 6.285; 5.664; over 20: 19,576; 23,125; 19,690.
+- brows, squint, smile, NO jawOpen: 844; 374,736 (42.4); 13.435;
+  3.438; 5.989; 5.328; over 20: 5,516; 16,456; 14,431.
+- no shape of the face: 603 (114 move the box); 47,039 (5.3);
+  3.315; 3.49 under each; over 20: 1,614 each (no rows 147).
+- browInnerUp alone: 59; 26,037; 3.732; 2.714 under each.
+- jawOpen alone: 54; 23,805; 4.143; 2.81; 2.898; 2.892; over
+  20: 564; 614; 603.
+- browInnerUp and jawOpen: 9; 3,996; 8.049; 5.451; 5.303; 5.351.
+- the three brows and jawOpen: 9; 3,993; 6.263; 3.104; 3.439;
+  3.381.
+- the three brows: 64 (7 move the box); 11; 0.064 under each.
+Totals as read OL: film 2,062 frames that move the box,
+1,588,931 moved point-frames, 12.531; 3.431; 4.171; 3.804. Rough
+2,005; 883,213; 13.327; 4.257; 5.796; 5.232.
+OP1 HELD (19 files; 2,551; 2,062; 1,588,931; 12.531; 3.431;
+4.171; 3.804; 2,005; 883,213; 13.327; 4.257; 5.796; 5.232; the
+classes sum to 2,551 and to those totals). OP2 HELD (84,205 and
+47,039 moved point-frames; 4.286 and 3,513 under each; 3.49 and
+1,614). OP3 HELD (none). OP4 FELL (the class of the most moved
+point-frames is brows, squint, smile and jawOpen, 726,291;
+jawOpen alone holds 42,703). OP5 HELD (2.161 over 2.042). OP6
+FELL (of the four such classes, in browInnerUp alone the rows
+shared read the same as SCALED, 4.538, not over; the other three
+read over: 4.323 over 3.782; 4.107 over 2.956; 2.161 over 2.042).
+OP7 HELD (2.898 over 2.81).
+Read against his records: none of his holds frames of sound or
+cue under any rows; nothing here was read against them.
+So by sum alone: (1) WHERE THE ROWS FITTED TO THE JOIN'S FACE
+READ OVER SCALED ON SOUND AND CUE: in two classes, the frames
+where the brows, the squint and the smile stand, with jawOpen
+(909 frames) and without it (844); mouthLowerDown and
+mouthUpperUp stand in none. By the records' means, of the sum by
+which the rows shared by size read over SCALED, 66.0 in 100 lies
+in the 844 frames WITHOUT jawOpen on film and 33.4 in the 909
+with it (rough 70.3 and 29.5); evenly 83.3 and 15.3 (rough 82.2
+and 17.5). Without jawOpen: film 2.956 SCALED against 4.107 and
+3.688; rough 3.438 against 5.989 and 5.328. (2) Where no shape
+of the face stands the sets read the same, as they must. (3)
+With read OO (item 224) and item 222 this lies one way: the rows
+carry the remainder of a face with five parts, and read worse
+where some of those parts are missing. A reading of where; I do
+not say it is the cause; no cause was tried. (4) In the class of
+no shape of the face SCALED reads more point-frames over 20
+degrees than no rows do (film 3,513 against 2,837; rough 1,614
+against 147); which shapes stand there was not read.
+Sums of no file: no head holds these rows; the limit of 5 is MET
+by nothing here; nothing here is a fit of a head, a draw or a
+px; no plan of a mend; no weight, row, way, face or set is
+picked or offered.
+Why: NOT READ as a cause; items 222, 224 and 225 are readings of
+where. No cause supposed. Nothing MET; no set picked or offered.
+- Tally: 803 cells, 184 not held, 5 not judged.

@@ -3493,3 +3493,17 @@ and you say which in your next mail."
   796 fallen, 5 not judged; new miss OO2. Named next: forecast,
   one start: the sound and cue frames by which shapes stand at
   the point. Next mail promised 9:14 AM. No start is running.
+
+## Note of 8:52 AM MT Dec 12
+
+- Read OP written (item 225): a NEW reader (6af40eeea; sound and
+  cue frames by which shapes of the join's face stand in them;
+  run script /dev/shm/s1/op.sh). The rows fitted to the join's
+  face read over SCALED in two classes: brows, squint, smile
+  with jawOpen (909 frames) and without it (844; film 2.956
+  SCALED against 4.107 by size, 3.688 evenly; about two thirds
+  of the sum over SCALED by size lies there). mouthLowerDown and
+  mouthUpperUp stand in no sound or cue frame. OP4, OP6 fell.
+  Tally 803 cells, 184 not held, 5 not judged. Item 225 NOT YET
+  MAILED at this note; mail promised 9:14 AM. No start is
+  running. Next item 226; next read OQ.
