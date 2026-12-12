@@ -1,0 +1,35 @@
+capped: root 2183 MB, /dev/shm 3459 MB, memory 6667 MB free, 9:11:50 AM
+ring105_sum.py | the bound 60 s | root free at the start: 2182 MB (no run under 1,640 MB), /dev/shm 3458 MB
+######## rough placed: public/assets/men/vince-head.rough.glb | 3539896 B | sha256 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f | the head 7439 points, 12646 triangles | the stick 60 points | rideM names 63
+   own00 | the stick 67.00 mm long, the file's ring 1.800 mm, the end at (13.38, -105.24, 49.31) mm | OPEN of 13 at the file's ring:  0 | at 1.05 mm:  0
+   own01 | the stick 67.00 mm long, the file's ring 1.800 mm, the end at (14.44, -106.41, 47.63) mm | OPEN of 13 at the file's ring:  0 | at 1.05 mm:  0
+   own02 | the stick 67.00 mm long, the file's ring 1.800 mm, the end at (15.50, -107.57, 45.94) mm | OPEN of 13 at the file's ring:  0 | at 1.05 mm:  0
+   own03 | the stick 67.00 mm long, the file's ring 1.800 mm, the end at (16.57, -108.73, 44.26) mm | OPEN of 13 at the file's ring:  5 | at 1.05 mm:  3   <- one of the three cells
+   own04 | the stick 67.00 mm long, the file's ring 1.800 mm, the end at (17.63, -109.89, 42.57) mm | OPEN of 13 at the file's ring:  9 | at 1.05 mm: 10   <- one of the three cells
+   own05 | the stick 67.00 mm long, the file's ring 1.800 mm, the end at (18.69, -111.05, 40.89) mm | OPEN of 13 at the file's ring: 13 | at 1.05 mm: 13
+   own06 | the stick 67.00 mm long, the file's ring 1.800 mm, the end at (19.75, -112.22, 39.20) mm | OPEN of 13 at the file's ring: 13 | at 1.05 mm: 13
+   own07 | the stick 67.00 mm long, the file's ring 1.800 mm, the end at (20.81, -113.38, 37.51) mm | OPEN of 13 at the file's ring: 13 | at 1.05 mm: 13
+   own08 | the stick 67.00 mm long, the file's ring 1.800 mm, the end at (21.88, -114.54, 35.83) mm | OPEN of 13 at the file's ring: 13 | at 1.05 mm: 13
+   own09 | the stick 67.00 mm long, the file's ring 1.800 mm, the end at (22.94, -115.70, 34.14) mm | OPEN of 13 at the file's ring: 13 | at 1.05 mm: 13
+   own10 | the stick 67.00 mm long, the file's ring 1.800 mm, the end at (24.00, -116.86, 32.46) mm | OPEN of 13 at the file's ring: 13 | at 1.05 mm: 13
+######## rough scratch: /dev/shm/join1/most/vince-head.rough.most.glb | 3539896 B | sha256 3bbebfc7b6198c36aa54b3927cda41b946f6edcadfb6d3eaf4c084a81606ed28 | the head 7439 points, 12646 triangles | the stick 60 points | rideM names 63
+   own00 | the stick 50.00 mm long, the file's ring 1.800 mm, the end at (22.44, -104.94, 55.62) mm | OPEN of 13 at the file's ring: 10 | at 1.05 mm: 13   <- one of the three cells
+   own01 | the stick 50.00 mm long, the file's ring 1.800 mm, the end at (23.51, -106.14, 53.90) mm | OPEN of 13 at the file's ring: 13 | at 1.05 mm: 13
+   own02 | the stick 50.00 mm long, the file's ring 1.800 mm, the end at (24.58, -107.34, 52.17) mm | OPEN of 13 at the file's ring: 13 | at 1.05 mm: 13
+   own03 | the stick 50.00 mm long, the file's ring 1.800 mm, the end at (25.65, -108.54, 50.45) mm | OPEN of 13 at the file's ring: 13 | at 1.05 mm: 13
+   own04 | the stick 50.00 mm long, the file's ring 1.800 mm, the end at (26.72, -109.75, 48.73) mm | OPEN of 13 at the file's ring: 13 | at 1.05 mm: 13
+   own05 | the stick 50.00 mm long, the file's ring 1.800 mm, the end at (27.79, -110.95, 47.01) mm | OPEN of 13 at the file's ring: 13 | at 1.05 mm: 13
+   own06 | the stick 50.00 mm long, the file's ring 1.800 mm, the end at (28.86, -112.15, 45.29) mm | OPEN of 13 at the file's ring: 13 | at 1.05 mm: 13
+   own07 | the stick 50.00 mm long, the file's ring 1.800 mm, the end at (29.93, -113.35, 43.57) mm | OPEN of 13 at the file's ring: 13 | at 1.05 mm: 13
+   own08 | the stick 50.00 mm long, the file's ring 1.800 mm, the end at (31.00, -114.55, 41.84) mm | OPEN of 13 at the file's ring: 13 | at 1.05 mm: 13
+   own09 | the stick 50.00 mm long, the file's ring 1.800 mm, the end at (32.07, -115.75, 40.12) mm | OPEN of 13 at the file's ring: 13 | at 1.05 mm: 13
+   own10 | the stick 50.00 mm long, the file's ring 1.800 mm, the end at (33.14, -116.96, 38.40) mm | OPEN of 13 at the file's ring: 13 | at 1.05 mm: 13
+######## the three cells: which of the 13 are OPEN (1) or hid (0); the first is the end's middle, then the 12 at the row's angles 0, 30, ... 330 degrees
+   placed own03 | the file's ring 1.800 mm: 0011111000000 = 5 | 1.05 mm: 0001110000000 = 3 | the page's read 3 | my range 0 to 5, my one number 3
+   placed own04 | the file's ring 1.800 mm: 1111111110000 = 9 | 1.05 mm: 1111111110001 = 10 | the page's read 10 | my range 9 to 13, my one number 10
+   scratch own00 | the file's ring 1.800 mm: 1111111100011 = 10 | 1.05 mm: 1111111111111 = 13 | the page's read 13 | my range 10 to 13, my one number 13
+G1 (the control: the file's ring gives my earlier sums, 22 of 22): placed 0,0,0,5,9,13,13,13,13,13,13 | scratch 10,13,13,13,13,13,13,13,13,13,13 | as the earlier sums 22 of 22 | the file's ring 1.800 to 1.800 mm : HELD
+G2 (at 1.05 mm the 19 cells that read 0 or 13 at the file's ring read the same): at 1.05 mm placed 0,0,0,3,10,13,13,13,13,13,13 | scratch 13,13,13,13,13,13,13,13,13,13,13 | the same 19 of 19 : HELD
+G3 (the three cells at 1.05 mm): placed own03 3 (the file's ring 5, the page 3); placed own04 10 (the file's ring 9, the page 10); scratch own00 13 (the file's ring 10, the page 13) | inside my range 3 of 3 | as my one number 3 of 3 | as the page's read 3 of 3 : HELD
+G4 (the bound 60 s; under 20 s expected): 1.6 s : HELD | root free at the end: 2182 MB
+capped: exit 0
