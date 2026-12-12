@@ -4791,3 +4791,25 @@ by over 10 degrees. As ecafd11e stands, a point of the box
 reads over 90 degrees off in 86.3 in 100 of the frames.
 Whether any of this shows in a draw is UNKNOWN: none was run.
 Forecasts in all: 349 cells, 80 not held, 4 not judged.
+
+## Where the points over 90 degrees lie at the worst frame: A READ WITH NO FORECAST, by a line of my own (6:56 PM MT)
+
+By a line of my own, NOT a committed reader; no record; his
+arithmetic copied as in my readers; no forecast was written.
+Not read against his records (none holds a frame). E4.06 frame
+29 (the first of the every-frame record's worst: 108 points
+further off on the scratch by over 10 degrees). The frame:
+viseme_O 0.992, the mouthSmile pair 0.467, the cheekSquint
+pair 0.408, the brows 0.71 to 0.741, jawOpen 0.002 after the
+scale. The points of the lips' box over 90 degrees off:
+- on ecafd11e 8: points 2106, 2157, 7688, 8464, 8547, 8548,
+  8549, 8550; rest places x 28.6 to 37.4 mm either side, y
+  -91.8 to -90.1, z 16.3 to 20.7. At each the SURFACE itself
+  turns from rest by 96.9 to 158.4 degrees under the frame
+  (the triangles' own normals, rest against the frame).
+- on the scratch 33, all 33 in the two ends; x 28.6 to 37.4
+  either side, y -91.8 to -90.1, z 15.4 to 20.7.
+So at this frame the points past 90 degrees stand at the
+lips' two corners, where the surface folds over under the
+frame. That is the corner matter (B6356 (2): its skin change
+stays on paper). I name no cause beyond the counts and places.
