@@ -1763,3 +1763,40 @@ decimal part; the counts under 100 of the ends' table (89, 93,
 45, 56 and the like) it does not read. It cannot say a number
 stands by the right words.
 Forecasts in all: 196 cells, 56 not held, 2 not judged.
+
+## B6600 (5:02 PM MT): what the mail of 5:05 PM MT says, with its files
+
+B6600 (2): the 202 numbers. Reached 202 of 202 before B6600
+came: 31 + 40 + 6 + 85 = 162 passed by the second tool (record
+b6437/b6551_the_202_found_in_none_sought_as_sums_products_
+shares_and_in_other_records.json), the 40 left read by eye by
+kind (block of 4:48 PM above). No wrong count met.
+B6600 (3), the size bar, three lines:
+- name: the standing bar "film <=10,000,000 B". For the rough I
+  hold no byte bar among the standing bars; his suite's
+  head.test.mjs line 16 reads "const MAX_BYTES = 10 * 1024 *
+  1024" (10,485,760; STATED by file, read now by rg).
+- weighs: film ecafd11e 9,909,776 B, spare 90,224 B; rough
+  0ede6f9a 3,550,244 B (6,449,756 B under 10,000,000; 6,935,516
+  B under 10,485,760). MEASURED by file; NOT FITTED.
+- ask: which number is the rough's byte bar; and whether the
+  film's bar holds on the fitted file as well (scratch fitted
+  2da45963 weighs 7,733,064 B, NOT_MET.md 5451).
+Under it, two lines:
+- what this paper proposes: nothing; it opens nothing. What it
+  finds BY SUM, not in his records (b6437/b6551_rows_over_5_
+  degrees_* and the rows-kept records): the laugh's 14 shapes,
+  rows by the lips' box alone, as floats, 3,143 rows, 44,002 B,
+  go under the film's spare by rows alone; the words of the new
+  accessors are not summed; 2,568 of those rows stand on points
+  the fit keeps; the join's teeth_nodes.py line 40 stops on a
+  head whose shapes carry more than POSITION (STATED by file,
+  read again now); a mend there is its owner's.
+- the one step on a yes: one scratch film in /dev/shm made so,
+  weighed against the bar and read by file by the committed
+  readers, forecast first; no draw, nothing placed, named or
+  laid.
+Also set down, not mailed as found: of the 566 skin points the
+fitted film does not keep, 169 rest in the lips' box and 566 -
+169 = 397 outside it (the rows-kept record's own counts, the
+subtraction by a tool). Where the 397 lie: NOT READ; next.

@@ -54,3 +54,22 @@ c. No. 17 (b6487_no17 json): rough's chin row, 4,009 of 4,090 px, widest speech.
 Nothing built, touched, offered. Disk 2,629 MB. Tip 74055c12c.
 Next: the (4) paper's 202 numbers found in no record, by eye. Mail 5:10 PM.
 ```
+
+## Mail to /root, 5:05 PM MT Dec 11, 148 words, answers B6600
+
+```
+5:05 PM MT. Forecasts: 56 of 196 cells fell.
+MISSES
+1. Fell: Q1, Q2, S1, S2, RK1, RK2, FK4.
+2. Wrong word 47: a time left unwritten; set right.
+THE 202: all reached; 162 by tool, 40 by eye. No wrong count met.
+SIZE BAR
+Name: film <=10,000,000 B. Rough: none I hold; his suite: 10,485,760 (head.test.mjs 16).
+Weighs: film ecafd11e 9,909,776 B, spare 90,224; rough 0ede6f9a 3,550,244 B.
+Ask: rough's bar's number; does film's hold on the fitted file.
+FILM'S SHAPE NORMALS
+Proposes nothing. By sum (b6551 jsons; not in his records): laugh's 14, lips' box, floats: 3,143 rows, 44,002 B, under the spare; accessors' words unsummed; teeth_nodes.py 40 stops on them.
+On yes: one scratch film so made, weighed, read by file; no draw.
+Nothing built. Disk 2626 MB. Tip 967ebd9c0.
+Next: where the fit's 397 dropped points outside the lips' box lie. Mail 5:35 PM.
+```
