@@ -8645,3 +8645,22 @@ in each 1,000 moved):
   the rows at the point. Why: NOT READ; no cause supposed. Nothing
   MET.
 - Tally: 551 cells, 125 not held, 5 not judged.
+
+### Forecast MS, written 1:28 AM MT Dec 12, before the run
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), film ecafd11e, TIER film, NOT FITTED; a new
+reader of mine, shapes_whose_rows_stand_together_at_the_further_
+off_point_frames_by_sum_over_every_frame.py, committed with this
+forecast before it runs; run script /dev/shm/s1/ms.sh. NO head
+file made, no draw. One set: a row on every shape. Per shape and
+per two shapes: the moved point-frames where they stand with a
+row at the point, and the further off of those.
+
+- MS1 (a CHECK against read MP's record): the further-off
+  point-frames sum to 351,693.
+- MS2 (a GUESS): jawOpen is the shape that stands with a row at
+  the most further-off point-frames.
+- MS3 (a GUESS): the two shapes that stand together with rows at
+  the most further-off point-frames are jawOpen and a viseme.
+No cause supposed.
