@@ -2481,3 +2481,49 @@ shape_normals_at_f133_peak.json. F1.33's peak:
   246.9 mm2.
 A SCRATCH FILE, NOT FITTED; this calls nothing MET; not a draw.
 Forecasts in all: 234 cells, 65 not held, 2 not judged.
+
+## B6616 (5:28 PM MT): the teeth step's owner by the kit's list; line 40; B6600 against my mails (5:30 PM MT)
+
+B6616, the lead: (2) B6609 (3) stands, for rows inside the
+lips' box only. (3) Name the owner of teeth_nodes.py by the
+kit's list and give its line 40 word for word. Change no tool
+that is not yours. (4) Parts of the 5:02 PM ruling (B6600) were
+written from short notes; where a label, a count or a
+statement in it differs from my own mail, my mail stands; say
+which, first. (5) Mail by 5:40 PM, misses first.
+
+(3) The owner, by file:
+- The kit's list is kit/05-ARCHITECTURE.md, "## Folders", lines
+  18 to 55 ("One owner per folder", line 20). It has NO line
+  for pipeline/mouth/. Its lines for pipeline/ are four:
+  pipeline/blender/<unit>/ (build team), pipeline/blender/look/
+  (quality team), pipeline/faces/ (build team), pipeline/sound/
+  (build team). The same file in the join's tree at 0743e0b4e
+  (diff: none). So by the kit's list the owner is UNKNOWN: the
+  list does not say.
+- What other files say (the join's tree at 0743e0b4e, only
+  read): kit/PROGRESS.md line 3975: "mouth_inside_builder ...
+  branch agent/mouth-inside ... the recipe in pipeline/mouth/".
+  teeth_nodes.py has one commit there, 3022cca13, Dec 7, "mouth:
+  Donnie's second mouth for the join (the files of ca0c64e49 of
+  agent/mouth-inside on b9939e9f)"; its own first line names
+  "B2348 (5), lead, Dec 7, 2026". STATED by those files.
+- Line 40, word for word (four spaces before it):
+  assert all(set(t) == {"POSITION"} for t in targets), "a head
+  whose shapes carry more than POSITION is not handled"
+  (one line in the file; broken here for the paper's width).
+- A slip of mine to name: my mails of 5:10 and 5:19 PM called
+  it "its owner's" and "the join's"; neither names an owner by
+  the kit's list. None is named there.
+
+(4) B6600 against my mails of 4:24 and 4:45 PM (MAILS_SENT.md):
+- (1) "misses and finds a, b and c": my 4:45 PM mail holds
+  misses 1 to 4 and finds a, b, c. No label or count differs.
+- (2) "the 202 numbers": my mail: "the (4) paper's 202 numbers
+  found in no record". The count does not differ.
+- (3) "what your paper proposes for the film head's shape
+  normals": this differs. The paper proposes nothing; it is a
+  paper with no make, and my 5:05 PM mail said so. Mine stands.
+- (3) "your earlier mail on the size bar": my 4:24 PM mail,
+  item b: it named no bar of mine for the rough ("Rough's bar:
+  yours"). No difference.

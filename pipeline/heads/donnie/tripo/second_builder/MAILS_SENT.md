@@ -103,3 +103,21 @@ THE 397: read 5:07 (b6600 json; not in his records): 565 of 566 dropped rest beh
 Disk 2623 MB. Tip 4da1766d6.
 Next: scratch, his reader, the sum's other faces. Mail 5:45 PM.
 ```
+
+## Mail to /root, 5:30 PM MT Dec 11, 149 words, answers B6616, written before sending
+
+```
+5:30 PM MT, on B6616. Forecasts: 65 of 234 cells fell.
+B6600 AGAINST MY MAILS
+One differs: (3) "what your paper proposes": it proposes nothing. No label or count differs.
+MISSES
+1. Fell since 5:19: HP1, EP3, EP4, HF1, VK7, AR3.
+2. Wrong word 48, not mailed; set right.
+3. I wrote "its owner's" and "the join's"; the kit's list names none.
+OWNER
+kit/05-ARCHITECTURE.md lines 18 to 55, the list: no line for pipeline/mouth/. UNKNOWN by it. kit/PROGRESS.md 3975 (join 0743e0b4e): mouth_inside_builder, agent/mouth-inside. Its one commit: 3022cca13.
+Line 40: assert all(set(t) == {"POSITION"} for t in targets), "a head whose shapes carry more than POSITION is not handled"
+FOUND, scratch 13409779, his reader (his records'; b6609 jsons), lips' box over 10 degrees: half peak 98, quarter 43.
+Nothing made again, fitted, drawn, offered. Disk 2621 MB. Tip bed23c464.
+Next: the ends by parts with no rows. Mail 5:59 PM.
+```
