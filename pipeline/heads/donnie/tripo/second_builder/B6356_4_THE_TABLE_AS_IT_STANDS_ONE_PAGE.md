@@ -2716,6 +2716,52 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   weight 1; forecast NP pushed first; one start at a time.
   (3) Nothing placed, offered or laid. (4) Not used so far.
 
+196. Added 5:02 AM MT Dec 12: read NP (run 4:48 to 5:00 AM by its
+  log; forecast d664b047d pushed first).
+  By sum over every frame of the join's 170 line files (tip
+  0743e0b4e; 29,607 frames), NOT FITTED, NO head file made, NO draw
+  (reader d664b047d, a new file of mine; two records b6437/b6945_
+  further_off_point_frames_that_stay_and_those_that_do_not_by_the_
+  greatest_turn_at_weight_1_of_a_row_standing_there_a_row_on_every_
+  shape_{film_ecafd11e,rough_0ede6f9a}_join_0743e0b4e.json). ONE
+  start, inside its bound of 20 minutes (12 by its log); disk / at
+  its start 2,994 MB. Heads read back: ecafd11e 0ede6f9a 13409779.
+  By the greatest turn at weight 1 among the rows standing at the
+  point in the frame (degrees): moved point-frames / further off
+  that stay / further off that do not / further off in each 1,000
+  moved.
+  Film ecafd11e, TIER film, a row on every shape (67): no row
+  stands: 572,868 / 0 / 0 / 0. Under 15: 5,561,838 / 0 / 0 / 0. 15
+  to 30: 8,817,669 / 167 / 1,096 / 0.14. 30 to 45: 3,370,456 / 1,160
+  / 9,260 / 3.09. 45 to 60: 1,584,906 / 7,618 / 25,775 / 21.07. 60
+  to 90: 1,505,077 / 36,254 / 49,235 / 56.80. 90 and over: 1,544,713
+  / 94,655 / 126,473 / 143.15. So 350,430 of the 351,693 further off
+  (99.6 in 100) lie where the greatest turn is 30 or more, and
+  221,128 (62.9 in 100) where it is 90 or more. At 45 or more:
+  340,010 further off of 4,634,696 moved (73.36 in 1,000), 40.7 in
+  100 of them stay; under 30: 1,263 of 14,379,507 (0.09 in 1,000);
+  under 45 with a row standing: 11,683, of which 11.4 in 100 stay.
+  Rough 0ede6f9a, TIER rough, a row on every shape (57): no row
+  stands: 192,012 / 0 / 0 / 0. Under 15: 1,871,918 / 0 / 0 / 0. 15
+  to 30: 4,917,385 / 484 / 2,628 / 0.63. 30 to 45: 2,280,560 / 1,228
+  / 6,845 / 3.54. 45 to 60: 832,894 / 2,527 / 16,031 / 22.28. 60 to
+  90: 1,246,840 / 33,111 / 60,080 / 74.74. 90 and over: 1,434,112 /
+  84,318 / 111,154 / 136.30. At 45 or more: 307,221 further off of
+  3,513,846 moved (87.43 in 1,000), 39.0 in 100 of them stay; under
+  30: 3,112 of 6,789,303 (0.46 in 1,000); under 45 with a row
+  standing: 11,185, of which 15.3 in 100 stay.
+  Shapes whose row turns a point of the box over 90 degrees at
+  weight 1: film 44 of the 47 with a row there (the greatest:
+  mouthClose 175.11); rough 34 of 38 (mouthUpperUpRight 169.50).
+  NP1 HELD (351,693, 139,854; 318,406, 121,668). NP2 HELD (350,430
+  of 351,693). NP3 HELD (73.36 against 0.09). NP4 FELL (40.7 in 100
+  stay at 45 or more against 11.4 under 45; I guessed the smaller
+  share at the greater turn). NP5 HELD (87.43 against 0.46).
+  Read against his records: none holds these (rg by content for the
+  record's words: my own three files of this read alone). Why: NOT
+  READ. No cause supposed. Nothing MET; no set picked or offered.
+- Tally: 641 cells, 137 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

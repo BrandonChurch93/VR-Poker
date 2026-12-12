@@ -2852,3 +2852,19 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
 - Next: the mail for (1); then forecast NP (the further-off
   point-frames by how far the rows there turn at weight 1),
   pushed before its one start.
+
+## Note of 5:02 AM MT Dec 12
+
+- Mail for B6945 (1) sent 4:46 AM (145 words); next due 5:12 AM.
+- Read NP (item 196; /dev/shm/s1/np.sh; 12 minutes inside a
+  bound of 20; reader d664b047d): the further-off point-frames
+  by the greatest turn at weight 1 of a row standing there.
+  Film: 350,430 of 351,693 lie where it is 30 degrees or more,
+  221,128 where it is 90 or more; rough: 307,221 of 318,406
+  at 45 or more. NP4 fell. Tally 641 cells, 137 not held, 5
+  not judged.
+- How this start was sent off: (set -m; timeout 1200 SCRIPT
+  >log 2>err; echo "bound-or-end $?" >>log) & ; the tool's
+  warning that it stopped background work did not stop it.
+- Owed in the next mail: reads NN and NO (items 193, 194; the
+  4:22 AM mail that was never sent) beside NP.

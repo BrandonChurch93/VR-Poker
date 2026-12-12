@@ -1,0 +1,395 @@
+{
+ "tool": "further_off_point_frames_that_stay_and_those_that_do_not_by_the_greatest_turn_at_weight_1_of_a_row_standing_there_by_sum_over_every_frame.py",
+ "firstLine": "A SUM IN MEMORY; no head file made; it calls nothing MET",
+ "root": "/tmp/w/j3",
+ "head": "donnie-head.film.glb",
+ "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "jawScale": 0.62,
+ "lineFilesRead": 170,
+ "framesRead": 29607,
+ "curvesNamedThatAreNoShapeOfTheFile": [],
+ "rows": [
+  "eyeBlinkLeft",
+  "eyeLookDownLeft",
+  "eyeLookInLeft",
+  "eyeLookOutLeft",
+  "eyeLookUpLeft",
+  "eyeSquintLeft",
+  "eyeWideLeft",
+  "eyeBlinkRight",
+  "eyeLookDownRight",
+  "eyeLookInRight",
+  "eyeLookOutRight",
+  "eyeLookUpRight",
+  "eyeSquintRight",
+  "eyeWideRight",
+  "jawForward",
+  "jawLeft",
+  "jawRight",
+  "jawOpen",
+  "mouthClose",
+  "mouthFunnel",
+  "mouthPucker",
+  "mouthLeft",
+  "mouthRight",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "mouthFrownLeft",
+  "mouthFrownRight",
+  "mouthDimpleLeft",
+  "mouthDimpleRight",
+  "mouthStretchLeft",
+  "mouthStretchRight",
+  "mouthRollLower",
+  "mouthRollUpper",
+  "mouthShrugLower",
+  "mouthShrugUpper",
+  "mouthPressLeft",
+  "mouthPressRight",
+  "mouthLowerDownLeft",
+  "mouthLowerDownRight",
+  "mouthUpperUpLeft",
+  "mouthUpperUpRight",
+  "browDownLeft",
+  "browDownRight",
+  "browInnerUp",
+  "browOuterUpLeft",
+  "browOuterUpRight",
+  "cheekPuff",
+  "cheekSquintLeft",
+  "cheekSquintRight",
+  "noseSneerLeft",
+  "noseSneerRight",
+  "tongueOut",
+  "viseme_sil",
+  "viseme_PP",
+  "viseme_FF",
+  "viseme_TH",
+  "viseme_DD",
+  "viseme_kk",
+  "viseme_CH",
+  "viseme_SS",
+  "viseme_nn",
+  "viseme_RR",
+  "viseme_aa",
+  "viseme_E",
+  "viseme_I",
+  "viseme_O",
+  "viseme_U"
+ ],
+ "rowsNamed": 67,
+ "framesThatMoveTheBox": 29126,
+ "differentFacesRead": 24373,
+ "movedPointFrames": 22957527,
+ "furtherOffUnderRowsOfWeight1Scaled": 351693,
+ "ofThoseStillFurtherOffUnderRowsMadeAtTheFramesWeights": 139854,
+ "ofThoseNotFurtherOffUnderRowsMadeAtTheFramesWeights": 211839,
+ "furtherOffUnderRowsMadeAtTheFramesWeights": 231370,
+ "meanOffNoRows": 12.33,
+ "meanOffRowsOfWeight1Scaled": 4.723,
+ "meanOffRowsMadeAtTheFramesWeights": 3.445,
+ "skinPointsOfTheBox": 849,
+ "byTheGreatestTurnAtWeight1OfARowStandingThere": [
+  {
+   "greatestTurnAtWeight1Degrees": "no row stands",
+   "movedPointFrames": 572868,
+   "furtherOffThatStay": 0,
+   "furtherOffThatDoNotStay": 0,
+   "furtherOffInEach1000Moved": 0.0,
+   "thoseThatStayInEach100FurtherOff": null
+  },
+  {
+   "greatestTurnAtWeight1Degrees": "under 15",
+   "movedPointFrames": 5561838,
+   "furtherOffThatStay": 0,
+   "furtherOffThatDoNotStay": 0,
+   "furtherOffInEach1000Moved": 0.0,
+   "thoseThatStayInEach100FurtherOff": null
+  },
+  {
+   "greatestTurnAtWeight1Degrees": "15 to 30",
+   "movedPointFrames": 8817669,
+   "furtherOffThatStay": 167,
+   "furtherOffThatDoNotStay": 1096,
+   "furtherOffInEach1000Moved": 0.14,
+   "thoseThatStayInEach100FurtherOff": 13.2
+  },
+  {
+   "greatestTurnAtWeight1Degrees": "30 to 45",
+   "movedPointFrames": 3370456,
+   "furtherOffThatStay": 1160,
+   "furtherOffThatDoNotStay": 9260,
+   "furtherOffInEach1000Moved": 3.09,
+   "thoseThatStayInEach100FurtherOff": 11.1
+  },
+  {
+   "greatestTurnAtWeight1Degrees": "45 to 60",
+   "movedPointFrames": 1584906,
+   "furtherOffThatStay": 7618,
+   "furtherOffThatDoNotStay": 25775,
+   "furtherOffInEach1000Moved": 21.07,
+   "thoseThatStayInEach100FurtherOff": 22.8
+  },
+  {
+   "greatestTurnAtWeight1Degrees": "60 to 90",
+   "movedPointFrames": 1505077,
+   "furtherOffThatStay": 36254,
+   "furtherOffThatDoNotStay": 49235,
+   "furtherOffInEach1000Moved": 56.8,
+   "thoseThatStayInEach100FurtherOff": 42.4
+  },
+  {
+   "greatestTurnAtWeight1Degrees": "90 and over",
+   "movedPointFrames": 1544713,
+   "furtherOffThatStay": 94655,
+   "furtherOffThatDoNotStay": 126473,
+   "furtherOffInEach1000Moved": 143.15,
+   "thoseThatStayInEach100FurtherOff": 42.8
+  }
+ ],
+ "eachShapesRowInTheBox": {
+  "cheekPuff": {
+   "pointsOfTheBoxWithItsRow": 754,
+   "greatestTurnAtWeight1": 168.09,
+   "pointsWhereItTurnsOver45": 151
+  },
+  "cheekSquintLeft": {
+   "pointsOfTheBoxWithItsRow": 98,
+   "greatestTurnAtWeight1": 116.01,
+   "pointsWhereItTurnsOver45": 12
+  },
+  "cheekSquintRight": {
+   "pointsOfTheBoxWithItsRow": 116,
+   "greatestTurnAtWeight1": 107.93,
+   "pointsWhereItTurnsOver45": 12
+  },
+  "jawForward": {
+   "pointsOfTheBoxWithItsRow": 583,
+   "greatestTurnAtWeight1": 174.2,
+   "pointsWhereItTurnsOver45": 80
+  },
+  "jawLeft": {
+   "pointsOfTheBoxWithItsRow": 523,
+   "greatestTurnAtWeight1": 144.77,
+   "pointsWhereItTurnsOver45": 59
+  },
+  "jawOpen": {
+   "pointsOfTheBoxWithItsRow": 733,
+   "greatestTurnAtWeight1": 103.14,
+   "pointsWhereItTurnsOver45": 42
+  },
+  "jawRight": {
+   "pointsOfTheBoxWithItsRow": 516,
+   "greatestTurnAtWeight1": 133.21,
+   "pointsWhereItTurnsOver45": 68
+  },
+  "mouthClose": {
+   "pointsOfTheBoxWithItsRow": 718,
+   "greatestTurnAtWeight1": 175.11,
+   "pointsWhereItTurnsOver45": 363
+  },
+  "mouthDimpleLeft": {
+   "pointsOfTheBoxWithItsRow": 332,
+   "greatestTurnAtWeight1": 157.39,
+   "pointsWhereItTurnsOver45": 48
+  },
+  "mouthDimpleRight": {
+   "pointsOfTheBoxWithItsRow": 346,
+   "greatestTurnAtWeight1": 148.21,
+   "pointsWhereItTurnsOver45": 53
+  },
+  "mouthFrownLeft": {
+   "pointsOfTheBoxWithItsRow": 300,
+   "greatestTurnAtWeight1": 131.1,
+   "pointsWhereItTurnsOver45": 46
+  },
+  "mouthFrownRight": {
+   "pointsOfTheBoxWithItsRow": 318,
+   "greatestTurnAtWeight1": 153.3,
+   "pointsWhereItTurnsOver45": 63
+  },
+  "mouthFunnel": {
+   "pointsOfTheBoxWithItsRow": 755,
+   "greatestTurnAtWeight1": 173.31,
+   "pointsWhereItTurnsOver45": 120
+  },
+  "mouthLeft": {
+   "pointsOfTheBoxWithItsRow": 728,
+   "greatestTurnAtWeight1": 162.07,
+   "pointsWhereItTurnsOver45": 162
+  },
+  "mouthLowerDownLeft": {
+   "pointsOfTheBoxWithItsRow": 270,
+   "greatestTurnAtWeight1": 69.43,
+   "pointsWhereItTurnsOver45": 21
+  },
+  "mouthLowerDownRight": {
+   "pointsOfTheBoxWithItsRow": 293,
+   "greatestTurnAtWeight1": 81.58,
+   "pointsWhereItTurnsOver45": 26
+  },
+  "mouthPressLeft": {
+   "pointsOfTheBoxWithItsRow": 224,
+   "greatestTurnAtWeight1": 133.06,
+   "pointsWhereItTurnsOver45": 20
+  },
+  "mouthPressRight": {
+   "pointsOfTheBoxWithItsRow": 242,
+   "greatestTurnAtWeight1": 147.07,
+   "pointsWhereItTurnsOver45": 28
+  },
+  "mouthPucker": {
+   "pointsOfTheBoxWithItsRow": 725,
+   "greatestTurnAtWeight1": 171.72,
+   "pointsWhereItTurnsOver45": 93
+  },
+  "mouthRight": {
+   "pointsOfTheBoxWithItsRow": 753,
+   "greatestTurnAtWeight1": 156.01,
+   "pointsWhereItTurnsOver45": 210
+  },
+  "mouthRollLower": {
+   "pointsOfTheBoxWithItsRow": 246,
+   "greatestTurnAtWeight1": 165.02,
+   "pointsWhereItTurnsOver45": 15
+  },
+  "mouthRollUpper": {
+   "pointsOfTheBoxWithItsRow": 425,
+   "greatestTurnAtWeight1": 132.14,
+   "pointsWhereItTurnsOver45": 45
+  },
+  "mouthShrugLower": {
+   "pointsOfTheBoxWithItsRow": 523,
+   "greatestTurnAtWeight1": 169.76,
+   "pointsWhereItTurnsOver45": 122
+  },
+  "mouthShrugUpper": {
+   "pointsOfTheBoxWithItsRow": 340,
+   "greatestTurnAtWeight1": 81.79,
+   "pointsWhereItTurnsOver45": 16
+  },
+  "mouthSmileLeft": {
+   "pointsOfTheBoxWithItsRow": 466,
+   "greatestTurnAtWeight1": 123.37,
+   "pointsWhereItTurnsOver45": 22
+  },
+  "mouthSmileRight": {
+   "pointsOfTheBoxWithItsRow": 485,
+   "greatestTurnAtWeight1": 117.81,
+   "pointsWhereItTurnsOver45": 44
+  },
+  "mouthStretchLeft": {
+   "pointsOfTheBoxWithItsRow": 245,
+   "greatestTurnAtWeight1": 154.65,
+   "pointsWhereItTurnsOver45": 45
+  },
+  "mouthStretchRight": {
+   "pointsOfTheBoxWithItsRow": 237,
+   "greatestTurnAtWeight1": 160.99,
+   "pointsWhereItTurnsOver45": 70
+  },
+  "mouthUpperUpLeft": {
+   "pointsOfTheBoxWithItsRow": 337,
+   "greatestTurnAtWeight1": 116.43,
+   "pointsWhereItTurnsOver45": 37
+  },
+  "mouthUpperUpRight": {
+   "pointsOfTheBoxWithItsRow": 345,
+   "greatestTurnAtWeight1": 95.11,
+   "pointsWhereItTurnsOver45": 33
+  },
+  "noseSneerLeft": {
+   "pointsOfTheBoxWithItsRow": 378,
+   "greatestTurnAtWeight1": 165.81,
+   "pointsWhereItTurnsOver45": 78
+  },
+  "noseSneerRight": {
+   "pointsOfTheBoxWithItsRow": 404,
+   "greatestTurnAtWeight1": 133.61,
+   "pointsWhereItTurnsOver45": 82
+  },
+  "tongueOut": {
+   "pointsOfTheBoxWithItsRow": 558,
+   "greatestTurnAtWeight1": 132.71,
+   "pointsWhereItTurnsOver45": 62
+  },
+  "viseme_CH": {
+   "pointsOfTheBoxWithItsRow": 735,
+   "greatestTurnAtWeight1": 158.79,
+   "pointsWhereItTurnsOver45": 69
+  },
+  "viseme_DD": {
+   "pointsOfTheBoxWithItsRow": 418,
+   "greatestTurnAtWeight1": 133.87,
+   "pointsWhereItTurnsOver45": 30
+  },
+  "viseme_E": {
+   "pointsOfTheBoxWithItsRow": 687,
+   "greatestTurnAtWeight1": 162.1,
+   "pointsWhereItTurnsOver45": 102
+  },
+  "viseme_FF": {
+   "pointsOfTheBoxWithItsRow": 461,
+   "greatestTurnAtWeight1": 99.08,
+   "pointsWhereItTurnsOver45": 34
+  },
+  "viseme_I": {
+   "pointsOfTheBoxWithItsRow": 726,
+   "greatestTurnAtWeight1": 145.36,
+   "pointsWhereItTurnsOver45": 105
+  },
+  "viseme_O": {
+   "pointsOfTheBoxWithItsRow": 750,
+   "greatestTurnAtWeight1": 160.26,
+   "pointsWhereItTurnsOver45": 109
+  },
+  "viseme_PP": {
+   "pointsOfTheBoxWithItsRow": 511,
+   "greatestTurnAtWeight1": 158.47,
+   "pointsWhereItTurnsOver45": 62
+  },
+  "viseme_RR": {
+   "pointsOfTheBoxWithItsRow": 697,
+   "greatestTurnAtWeight1": 150.92,
+   "pointsWhereItTurnsOver45": 50
+  },
+  "viseme_SS": {
+   "pointsOfTheBoxWithItsRow": 692,
+   "greatestTurnAtWeight1": 145.43,
+   "pointsWhereItTurnsOver45": 82
+  },
+  "viseme_TH": {
+   "pointsOfTheBoxWithItsRow": 570,
+   "greatestTurnAtWeight1": 152.44,
+   "pointsWhereItTurnsOver45": 72
+  },
+  "viseme_U": {
+   "pointsOfTheBoxWithItsRow": 746,
+   "greatestTurnAtWeight1": 168.14,
+   "pointsWhereItTurnsOver45": 106
+  },
+  "viseme_aa": {
+   "pointsOfTheBoxWithItsRow": 686,
+   "greatestTurnAtWeight1": 174.22,
+   "pointsWhereItTurnsOver45": 101
+  },
+  "viseme_kk": {
+   "pointsOfTheBoxWithItsRow": 484,
+   "greatestTurnAtWeight1": 131.9,
+   "pointsWhereItTurnsOver45": 64
+  },
+  "viseme_nn": {
+   "pointsOfTheBoxWithItsRow": 270,
+   "greatestTurnAtWeight1": 133.39,
+   "pointsWhereItTurnsOver45": 27
+  }
+ },
+ "rowsMadeInMemory": 6165,
+ "notApplied": "beat floor, caps, eases and the adds of rest that the page lays on a spoken frame"
+}
