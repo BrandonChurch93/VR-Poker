@@ -3472,3 +3472,17 @@ and you say which in your next mail."
   cells held. Tally 790 cells, 181 not held, 5 not judged. Items
   222, 223 NOT YET MAILED at this note. No start is running.
   Next item 224; next read OO.
+
+## Note of 8:48 AM MT Dec 12
+
+- Read OO written (item 224): a NEW reader (7fda84765, faces
+  named on the command line; run script /dev/shm/s1/oo.sh). Rows
+  fitted to the join's face, read where each part of it stands
+  alone: over SCALED at every part, both heads (film by size:
+  jaw 0.6 3.89 against 2.28; smile 5.83 against 1.94; jawOpen 1
+  alone 5.03 against 0.27). At the OLDER face (jawOpen 0.5) they
+  read 4.57 / 4.51 on film (3.9 / 2.9 in 100 over 20), rough
+  4.49 / 5.1. OO2 fell (the brows move 1 point of film's box).
+  Tally 796 cells, 182 not held, 5 not judged. Items 222 to 224
+  NOT YET MAILED at this note. No start is running. Next item
+  225; next read OP.

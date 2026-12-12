@@ -1,0 +1,558 @@
+{
+ "tool": "the_off_at_faces_named_on_the_command_line_under_rows_scaled_rows_made_and_rows_that_share_out_one_named_face_s_remainder_two_ways_by_sum_no_file_made.py",
+ "firstLine": "A SUM IN MEMORY; no head file made; it calls nothing MET",
+ "root": "/tmp/w/j3",
+ "head": "donnie-head.film.glb",
+ "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "faceTheRowsAreFittedTo": "the_joins_laugh_hold_1_jaw_1",
+ "shapesOfThatFace": {
+  "jawOpen": 0.6,
+  "mouthSmileLeft": 1.0,
+  "mouthSmileRight": 1.0,
+  "cheekSquintLeft": 0.75,
+  "cheekSquintRight": 0.75,
+  "mouthLowerDownLeft": 1.0,
+  "mouthLowerDownRight": 1.0,
+  "mouthUpperUpLeft": 0.25,
+  "mouthUpperUpRight": 0.25,
+  "browOuterUpLeft": 0.34,
+  "browOuterUpRight": 0.38,
+  "browInnerUp": 0.36
+ },
+ "shapesOfThatFaceWithARow": [
+  "jawOpen",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "cheekSquintLeft",
+  "cheekSquintRight",
+  "mouthLowerDownLeft",
+  "mouthLowerDownRight",
+  "mouthUpperUpLeft",
+  "mouthUpperUpRight",
+  "browOuterUpLeft",
+  "browOuterUpRight",
+  "browInnerUp"
+ ],
+ "rowsNamed": 67,
+ "noFrameOfAnyFileRead": true,
+ "pointsOfTheBoxWhereTheRemainderIsShared": 798,
+ "atTheFaceTheRowsAreFittedTo": {
+  "noRows": {
+   "pointsTheFaceMoves": 799,
+   "meanOffDeg": 28.0,
+   "offOver10Deg": 715,
+   "offOver20Deg": 501,
+   "offOver20In100": 62.7,
+   "largestOffDeg": 110.6
+  },
+  "scaled": {
+   "pointsTheFaceMoves": 799,
+   "meanOffDeg": 13.73,
+   "offOver10Deg": 342,
+   "offOver20Deg": 140,
+   "offOver20In100": 17.5,
+   "largestOffDeg": 119.2
+  },
+  "remainderShared": {
+   "pointsTheFaceMoves": 799,
+   "meanOffDeg": 0.01,
+   "offOver10Deg": 0,
+   "offOver20Deg": 0,
+   "offOver20In100": 0.0,
+   "largestOffDeg": 4.3
+  }
+ },
+ "facesGiven": {
+  "jawOpen 0.6 alone": {
+   "jawOpen": 0.6
+  },
+  "mouthSmile pair at 1 alone": {
+   "mouthSmileLeft": 1.0,
+   "mouthSmileRight": 1.0
+  },
+  "cheekSquint pair at 0.75 alone": {
+   "cheekSquintLeft": 0.75,
+   "cheekSquintRight": 0.75
+  },
+  "mouthLowerDown pair at 1 alone": {
+   "mouthLowerDownLeft": 1.0,
+   "mouthLowerDownRight": 1.0
+  },
+  "mouthUpperUp pair at 0.25 alone": {
+   "mouthUpperUpLeft": 0.25,
+   "mouthUpperUpRight": 0.25
+  },
+  "the three brows alone": {
+   "browOuterUpLeft": 0.34,
+   "browOuterUpRight": 0.38,
+   "browInnerUp": 0.36
+  },
+  "jawOpen 1 alone": {
+   "jawOpen": 1.0
+  },
+  "his widest speech as his record states it": {
+   "viseme_aa": 1.0,
+   "jawOpen": 0.749
+  },
+  "the older face of jawOpen 0.5": {
+   "jawOpen": 0.5,
+   "mouthSmileLeft": 1.0,
+   "mouthSmileRight": 1.0,
+   "cheekSquintLeft": 0.75,
+   "cheekSquintRight": 0.75,
+   "mouthLowerDownLeft": 1.0,
+   "mouthLowerDownRight": 1.0,
+   "browOuterUpLeft": 0.34,
+   "browOuterUpRight": 0.38,
+   "browInnerUp": 0.36
+  }
+ },
+ "shapesGivenThatAreNoShapeOfTheFile": [],
+ "atEachNamedFace": {
+  "jawOpen 0.6 alone": {
+   "weights": {
+    "jawOpen": 0.6
+   },
+   "noRows": {
+    "pointsTheFaceMoves": 799,
+    "meanOffDeg": 11.88,
+    "offOver10Deg": 372,
+    "offOver20Deg": 96,
+    "offOver20In100": 12.0,
+    "largestOffDeg": 73.4
+   },
+   "scaled": {
+    "pointsTheFaceMoves": 799,
+    "meanOffDeg": 2.28,
+    "offOver10Deg": 24,
+    "offOver20Deg": 8,
+    "offOver20In100": 1.0,
+    "largestOffDeg": 37.0
+   },
+   "made": {
+    "pointsTheFaceMoves": 799,
+    "meanOffDeg": 0.16,
+    "offOver10Deg": 0,
+    "offOver20Deg": 0,
+    "offOver20In100": 0.0,
+    "largestOffDeg": 3.3
+   },
+   "remainderShared": {
+    "byTheSizeOfEachRowsPart": {
+     "pointsTheFaceMoves": 799,
+     "meanOffDeg": 3.89,
+     "offOver10Deg": 74,
+     "offOver20Deg": 12,
+     "offOver20In100": 1.5,
+     "largestOffDeg": 40.5
+    },
+    "evenly": {
+     "pointsTheFaceMoves": 799,
+     "meanOffDeg": 4.04,
+     "offOver10Deg": 54,
+     "offOver20Deg": 10,
+     "offOver20In100": 1.3,
+     "largestOffDeg": 42.8
+    }
+   }
+  },
+  "mouthSmile pair at 1 alone": {
+   "weights": {
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0
+   },
+   "noRows": {
+    "pointsTheFaceMoves": 799,
+    "meanOffDeg": 21.1,
+    "offOver10Deg": 591,
+    "offOver20Deg": 301,
+    "offOver20In100": 37.7,
+    "largestOffDeg": 123.4
+   },
+   "scaled": {
+    "pointsTheFaceMoves": 799,
+    "meanOffDeg": 1.94,
+    "offOver10Deg": 11,
+    "offOver20Deg": 0,
+    "offOver20In100": 0.0,
+    "largestOffDeg": 16.2
+   },
+   "made": {
+    "pointsTheFaceMoves": 799,
+    "meanOffDeg": 1.94,
+    "offOver10Deg": 11,
+    "offOver20Deg": 0,
+    "offOver20In100": 0.0,
+    "largestOffDeg": 16.2
+   },
+   "remainderShared": {
+    "byTheSizeOfEachRowsPart": {
+     "pointsTheFaceMoves": 799,
+     "meanOffDeg": 5.83,
+     "offOver10Deg": 100,
+     "offOver20Deg": 25,
+     "offOver20In100": 3.1,
+     "largestOffDeg": 82.7
+    },
+    "evenly": {
+     "pointsTheFaceMoves": 799,
+     "meanOffDeg": 4.14,
+     "offOver10Deg": 43,
+     "offOver20Deg": 3,
+     "offOver20In100": 0.4,
+     "largestOffDeg": 39.8
+    }
+   }
+  },
+  "cheekSquint pair at 0.75 alone": {
+   "weights": {
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75
+   },
+   "noRows": {
+    "pointsTheFaceMoves": 799,
+    "meanOffDeg": 5.08,
+    "offOver10Deg": 60,
+    "offOver20Deg": 32,
+    "offOver20In100": 4.0,
+    "largestOffDeg": 110.0
+   },
+   "scaled": {
+    "pointsTheFaceMoves": 799,
+    "meanOffDeg": 1.53,
+    "offOver10Deg": 16,
+    "offOver20Deg": 0,
+    "offOver20In100": 0.0,
+    "largestOffDeg": 16.8
+   },
+   "made": {
+    "pointsTheFaceMoves": 799,
+    "meanOffDeg": 1.1,
+    "offOver10Deg": 0,
+    "offOver20Deg": 0,
+    "offOver20In100": 0.0,
+    "largestOffDeg": 6.7
+   },
+   "remainderShared": {
+    "byTheSizeOfEachRowsPart": {
+     "pointsTheFaceMoves": 799,
+     "meanOffDeg": 2.42,
+     "offOver10Deg": 21,
+     "offOver20Deg": 15,
+     "offOver20In100": 1.9,
+     "largestOffDeg": 54.1
+    },
+    "evenly": {
+     "pointsTheFaceMoves": 799,
+     "meanOffDeg": 2.59,
+     "offOver10Deg": 21,
+     "offOver20Deg": 15,
+     "offOver20In100": 1.9,
+     "largestOffDeg": 47.7
+    }
+   }
+  },
+  "mouthLowerDown pair at 1 alone": {
+   "weights": {
+    "mouthLowerDownLeft": 1.0,
+    "mouthLowerDownRight": 1.0
+   },
+   "noRows": {
+    "pointsTheFaceMoves": 754,
+    "meanOffDeg": 12.25,
+    "offOver10Deg": 284,
+    "offOver20Deg": 104,
+    "offOver20In100": 13.8,
+    "largestOffDeg": 81.6
+   },
+   "scaled": {
+    "pointsTheFaceMoves": 754,
+    "meanOffDeg": 1.6,
+    "offOver10Deg": 0,
+    "offOver20Deg": 0,
+    "offOver20In100": 0.0,
+    "largestOffDeg": 8.5
+   },
+   "made": {
+    "pointsTheFaceMoves": 754,
+    "meanOffDeg": 1.6,
+    "offOver10Deg": 0,
+    "offOver20Deg": 0,
+    "offOver20In100": 0.0,
+    "largestOffDeg": 8.5
+   },
+   "remainderShared": {
+    "byTheSizeOfEachRowsPart": {
+     "pointsTheFaceMoves": 754,
+     "meanOffDeg": 4.13,
+     "offOver10Deg": 57,
+     "offOver20Deg": 14,
+     "offOver20In100": 1.9,
+     "largestOffDeg": 32.3
+    },
+    "evenly": {
+     "pointsTheFaceMoves": 754,
+     "meanOffDeg": 3.78,
+     "offOver10Deg": 21,
+     "offOver20Deg": 7,
+     "offOver20In100": 0.9,
+     "largestOffDeg": 29.9
+    }
+   }
+  },
+  "mouthUpperUp pair at 0.25 alone": {
+   "weights": {
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25
+   },
+   "noRows": {
+    "pointsTheFaceMoves": 784,
+    "meanOffDeg": 6.75,
+    "offOver10Deg": 134,
+    "offOver20Deg": 59,
+    "offOver20In100": 7.5,
+    "largestOffDeg": 83.8
+   },
+   "scaled": {
+    "pointsTheFaceMoves": 784,
+    "meanOffDeg": 3.22,
+    "offOver10Deg": 54,
+    "offOver20Deg": 26,
+    "offOver20In100": 3.3,
+    "largestOffDeg": 68.6
+   },
+   "made": {
+    "pointsTheFaceMoves": 784,
+    "meanOffDeg": 0.36,
+    "offOver10Deg": 0,
+    "offOver20Deg": 0,
+    "offOver20In100": 0.0,
+    "largestOffDeg": 4.0
+   },
+   "remainderShared": {
+    "byTheSizeOfEachRowsPart": {
+     "pointsTheFaceMoves": 784,
+     "meanOffDeg": 3.69,
+     "offOver10Deg": 68,
+     "offOver20Deg": 29,
+     "offOver20In100": 3.7,
+     "largestOffDeg": 70.5
+    },
+    "evenly": {
+     "pointsTheFaceMoves": 784,
+     "meanOffDeg": 4.69,
+     "offOver10Deg": 76,
+     "offOver20Deg": 33,
+     "offOver20In100": 4.2,
+     "largestOffDeg": 78.5
+    }
+   }
+  },
+  "the three brows alone": {
+   "weights": {
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "noRows": {
+    "pointsTheFaceMoves": 1,
+    "meanOffDeg": 0.05,
+    "offOver10Deg": 0,
+    "offOver20Deg": 0,
+    "offOver20In100": 0.0,
+    "largestOffDeg": 0.1
+   },
+   "scaled": {
+    "pointsTheFaceMoves": 1,
+    "meanOffDeg": 0.05,
+    "offOver10Deg": 0,
+    "offOver20Deg": 0,
+    "offOver20In100": 0.0,
+    "largestOffDeg": 0.1
+   },
+   "made": {
+    "pointsTheFaceMoves": 1,
+    "meanOffDeg": 0.05,
+    "offOver10Deg": 0,
+    "offOver20Deg": 0,
+    "offOver20In100": 0.0,
+    "largestOffDeg": 0.1
+   },
+   "remainderShared": {
+    "byTheSizeOfEachRowsPart": {
+     "pointsTheFaceMoves": 1,
+     "meanOffDeg": 0.05,
+     "offOver10Deg": 0,
+     "offOver20Deg": 0,
+     "offOver20In100": 0.0,
+     "largestOffDeg": 0.1
+    },
+    "evenly": {
+     "pointsTheFaceMoves": 1,
+     "meanOffDeg": 0.05,
+     "offOver10Deg": 0,
+     "offOver20Deg": 0,
+     "offOver20In100": 0.0,
+     "largestOffDeg": 0.1
+    }
+   }
+  },
+  "jawOpen 1 alone": {
+   "weights": {
+    "jawOpen": 1.0
+   },
+   "noRows": {
+    "pointsTheFaceMoves": 799,
+    "meanOffDeg": 18.72,
+    "offOver10Deg": 607,
+    "offOver20Deg": 262,
+    "offOver20In100": 32.8,
+    "largestOffDeg": 103.1
+   },
+   "scaled": {
+    "pointsTheFaceMoves": 799,
+    "meanOffDeg": 0.27,
+    "offOver10Deg": 0,
+    "offOver20Deg": 0,
+    "offOver20In100": 0.0,
+    "largestOffDeg": 5.0
+   },
+   "made": {
+    "pointsTheFaceMoves": 799,
+    "meanOffDeg": 0.27,
+    "offOver10Deg": 0,
+    "offOver20Deg": 0,
+    "offOver20In100": 0.0,
+    "largestOffDeg": 5.0
+   },
+   "remainderShared": {
+    "byTheSizeOfEachRowsPart": {
+     "pointsTheFaceMoves": 799,
+     "meanOffDeg": 5.03,
+     "offOver10Deg": 102,
+     "offOver20Deg": 17,
+     "offOver20In100": 2.1,
+     "largestOffDeg": 48.2
+    },
+    "evenly": {
+     "pointsTheFaceMoves": 799,
+     "meanOffDeg": 4.99,
+     "offOver10Deg": 72,
+     "offOver20Deg": 18,
+     "offOver20In100": 2.3,
+     "largestOffDeg": 42.8
+    }
+   }
+  },
+  "his widest speech as his record states it": {
+   "weights": {
+    "viseme_aa": 1.0,
+    "jawOpen": 0.749
+   },
+   "noRows": {
+    "pointsTheFaceMoves": 799,
+    "meanOffDeg": 31.89,
+    "offOver10Deg": 690,
+    "offOver20Deg": 488,
+    "offOver20In100": 61.1,
+    "largestOffDeg": 166.2
+   },
+   "scaled": {
+    "pointsTheFaceMoves": 799,
+    "meanOffDeg": 10.57,
+    "offOver10Deg": 227,
+    "offOver20Deg": 96,
+    "offOver20In100": 12.0,
+    "largestOffDeg": 159.4
+   },
+   "made": {
+    "pointsTheFaceMoves": 799,
+    "meanOffDeg": 11.2,
+    "offOver10Deg": 240,
+    "offOver20Deg": 104,
+    "offOver20In100": 13.0,
+    "largestOffDeg": 155.7
+   },
+   "remainderShared": {
+    "byTheSizeOfEachRowsPart": {
+     "pointsTheFaceMoves": 799,
+     "meanOffDeg": 10.65,
+     "offOver10Deg": 214,
+     "offOver20Deg": 84,
+     "offOver20In100": 10.5,
+     "largestOffDeg": 168.9
+    },
+    "evenly": {
+     "pointsTheFaceMoves": 799,
+     "meanOffDeg": 10.74,
+     "offOver10Deg": 218,
+     "offOver20Deg": 78,
+     "offOver20In100": 9.8,
+     "largestOffDeg": 167.9
+    }
+   }
+  },
+  "the older face of jawOpen 0.5": {
+   "weights": {
+    "jawOpen": 0.5,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1.0,
+    "mouthLowerDownRight": 1.0,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "noRows": {
+    "pointsTheFaceMoves": 799,
+    "meanOffDeg": 27.62,
+    "offOver10Deg": 717,
+    "offOver20Deg": 451,
+    "offOver20In100": 56.4,
+    "largestOffDeg": 137.7
+   },
+   "scaled": {
+    "pointsTheFaceMoves": 799,
+    "meanOffDeg": 11.52,
+    "offOver10Deg": 294,
+    "offOver20Deg": 110,
+    "offOver20In100": 13.8,
+    "largestOffDeg": 96.6
+   },
+   "made": {
+    "pointsTheFaceMoves": 799,
+    "meanOffDeg": 11.39,
+    "offOver10Deg": 304,
+    "offOver20Deg": 103,
+    "offOver20In100": 12.9,
+    "largestOffDeg": 101.2
+   },
+   "remainderShared": {
+    "byTheSizeOfEachRowsPart": {
+     "pointsTheFaceMoves": 799,
+     "meanOffDeg": 4.57,
+     "offOver10Deg": 68,
+     "offOver20Deg": 31,
+     "offOver20In100": 3.9,
+     "largestOffDeg": 133.2
+    },
+    "evenly": {
+     "pointsTheFaceMoves": 799,
+     "meanOffDeg": 4.51,
+     "offOver10Deg": 62,
+     "offOver20Deg": 23,
+     "offOver20In100": 2.9,
+     "largestOffDeg": 138.2
+    }
+   }
+  }
+ }
+}

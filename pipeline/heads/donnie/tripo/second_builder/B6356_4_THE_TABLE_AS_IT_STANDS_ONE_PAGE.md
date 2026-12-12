@@ -4546,6 +4546,97 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   forecast). Why: NOT READ. No cause supposed. Nothing MET; no set
   picked or offered.
 - Tally: 790 cells, 181 not held, 5 not judged.
+224. Added 8:48 AM MT Dec 12: read OO (run 8:47 AM by its log;
+  forecast 7fda84765 pushed first).
+  By sum at 9 FACES NAMED ON THE COMMAND LINE, NOT FITTED, NO head
+  file made, NO draw (reader 7fda84765, a new file of mine; two
+  records b6437/b6945_the_off_at_9_named_faces_each_part_of_the_
+  joins_laugh_alone_and_three_others_under_rows_scaled_rows_made_
+  and_rows_that_share_out_the_remainder_of_the_joins_laugh_at_
+  hold_1_jaw_1_two_ways_a_row_on_every_shape_{film_ecafd11e,rough_
+  0ede6f9a}_join_0743e0b4e.json). ONE start, inside its bound of
+  10 minutes (under 1 by its log); disk / at its start 2,964 MB.
+  Heads read back: ecafd11e 0ede6f9a 13409779. Its log of errors
+  is empty. No frame of any file was read.
+  The rows that share a remainder are fitted to THE JOIN'S LAUGH
+  AT HOLD 1, JAW 1, the face the limit of 5 is read at (B7045
+  (1)).
+  Film ecafd11e, TIER film, the lips' box; points the face moves;
+  mean off (in 100 over 20 degrees): no rows; SCALED; MADE; shared
+  by size; shared evenly:
+  - jawOpen 0.6 alone: 799; 11.88 (12.0); 2.28 (1.0); 0.16 (0.0);
+    3.89 (1.5); 4.04 (1.3).
+  - mouthSmile pair at 1 alone: 799; 21.1 (37.7); 1.94 (0.0); 1.94
+    (0.0); 5.83 (3.1); 4.14 (0.4).
+  - cheekSquint pair at 0.75 alone: 799; 5.08 (4.0); 1.53 (0.0);
+    1.1 (0.0); 2.42 (1.9); 2.59 (1.9).
+  - mouthLowerDown pair at 1 alone: 754; 12.25 (13.8); 1.6 (0.0);
+    1.6 (0.0); 4.13 (1.9); 3.78 (0.9).
+  - mouthUpperUp pair at 0.25 alone: 784; 6.75 (7.5); 3.22 (3.3);
+    0.36 (0.0); 3.69 (3.7); 4.69 (4.2).
+  - the three brows alone: 1 point; 0.05 under every set.
+  - jawOpen 1 alone: 799; 18.72 (32.8); 0.27 (0.0); 0.27 (0.0);
+    5.03 (2.1); 4.99 (2.3).
+  - his widest speech as his record states it (viseme_aa 1,
+    jawOpen 0.749): 799; 31.89 (61.1); 10.57 (12.0); 11.2 (13.0);
+    10.65 (10.5); 10.74 (9.8).
+  - the older face of jawOpen 0.5, no mouthUpperUp: 799; 27.62
+    (56.4); 11.52 (13.8); 11.39 (12.9); 4.57 (3.9); 4.51 (2.9).
+    Points over 20 degrees: 451; 110; 103; 31; 23.
+  Rough 0ede6f9a, TIER rough, the lips' box:
+  - jawOpen 0.6 alone: 444; 18.89 (30.9); 4.91 (5.2); 0.04 (0.0);
+    7.63 (9.2); 7.14 (8.8).
+  - mouthSmile pair at 1 alone: 444; 23.51 (43.5); 3.91 (1.6);
+    3.91 (1.6); 9.41 (9.9); 7.25 (5.9).
+  - cheekSquint pair at 0.75 alone: 444; 4.38 (3.6); 1.57 (0.9);
+    1.11 (0.0); 2.38 (1.6); 2.84 (1.8).
+  - mouthLowerDown pair at 1 alone: 402; 11.53 (17.9); 2.21 (0.2);
+    2.21 (0.2); 4.89 (3.5); 4.87 (2.2).
+  - mouthUpperUp pair at 0.25 alone: 437; 8.38 (9.8); 5.23 (7.1);
+    0.58 (0.2); 7.14 (8.9); 8.55 (9.6).
+  - the three brows alone: no skin point of the box moves.
+  - jawOpen 1 alone: 444; 27.77 (56.5); 0.07 (0.0); 0.07 (0.0);
+    8.72 (9.9); 6.7 (5.6).
+  - his widest speech: 444; 44.78 (78.4); 15.2 (21.4); 16.87
+    (23.9); 15.08 (21.4); 15.14 (21.4).
+  - the older face of jawOpen 0.5: 444; 28.45 (62.2); 16.5 (24.1);
+    16.36 (21.6); 4.49 (2.7); 5.1 (4.3).
+  At the face the rows are fitted to: film 799; 28.0; 13.73; 0.01.
+  Rough 444; 32.77; 19.98; 0.02.
+  OO1 HELD (799; 28.0; 13.73; 0.01; 444; 32.77; 19.98; 0.02). OO2
+  FELL (on film the brows move 1 skin point of the box; on rough
+  none). OO3 HELD (3.89 over 2.28; 5.83 over 1.94; 2.42 over 1.53;
+  4.13 over 1.6; 3.69 over 3.22). OO4 HELD (1.94). OO5 HELD (4.57).
+  OO6 HELD (7.63 over 4.91; 9.41 over 3.91; 2.38 over 1.57; 4.89
+  over 2.21; 7.14 over 5.23).
+  Read against his records: the no-rows cells at his widest speech
+  (film 799; 31.89; 488 over 20; rough 444; 44.78; 348) and at the
+  older face (film 27.62; 451; rough 28.45; 276) equal his record
+  shape_normals_at_the_laugh_and_the_blink.json to the digit. No
+  record of his holds the rest.
+  So by sum alone: (1) WHERE A PART OF THE FACE STANDS ALONE the
+  rows that carry the join's face's remainder read over SCALED at
+  every part on both heads: by size 1.1 to 3.0 times SCALED's mean
+  on film (5.83 against 1.94 at the smile's pair), and at jawOpen
+  1 alone 5.03 against 0.27 (rough 8.72 against 0.07). This is a
+  reading of where they read worse; with item 222 (they read over
+  SCALED where 1 to 3 rows stand) it lies one way. I do not say it
+  is the cause. (2) At his widest speech the three sets read
+  alike (film 10.57; 10.65; 10.74) and all far over 5; of the
+  laugh's shapes jawOpen alone stands in that face. (3) AT THE
+  OLDER FACE
+  (jawOpen 0.5) the rows fitted to the join's face read 4.57 by
+  size and 4.51 evenly on film, with 3.9 and 2.9 in 100 over 20
+  degrees; rough 4.49 and 5.1. Read OI's rows, fitted to the older
+  face, read 5.35 at the join's on film. (4) MADE reads at or
+  under SCALED at every part alone and is no set a file can hold.
+  Sums of no file: no head holds these rows; the limit of 5 is MET
+  by nothing here; nothing here is a fit of a head, a draw or a
+  px; no plan of a mend; no weight, row, way, face or set is
+  picked or offered.
+  Why: NOT READ as a cause; items 222 and 224 are readings of
+  where. No cause supposed. Nothing MET; no set picked or offered.
+- Tally: 796 cells, 182 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
