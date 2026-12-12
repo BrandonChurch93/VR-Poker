@@ -1,0 +1,55 @@
+B6922 (2): FORECAST, PUSHED BEFORE THE TYPE CHECK AND THE READ
+The table's second builder, 3:22 AM MT, Dec 12, 2026.
+A forecast is no reading. Numbers named from earlier prints are
+MEASURED by me then, NOT CAST by the first table unless said.
+Headset: UNKNOWN against every number.
+
+THE TRIAL (b): commit 225b1c44dcecf02c18dc79965bd4aee6ba0b0785 on
+my scratch branch twentyone/scratch-b-b6922-on-0743, one commit on
+the top 0743e0b4: src/scenes/table/draw.ts alone, 9 lines in, 2
+out (b6922.2.b.diff.txt). For Donnie alone a card on its way is
+drawn at 9/8 of the world's share, 1 at the most, turned by
+qWayTurn over eight steps. It is the one of the two forms of
+b6922.1.paper.txt with the smaller largest step by my sum.
+NOT OFFERED, NOT LAID, named for no join. No test of record is
+run, written or changed; no bar is set.
+
+TWO STARTS, each its own, one process at a time, by
+/tmp/b6922.2.sh (b6922.2.sh.txt), each ended from outside at 75 s
+or under 1,600 MB available (the available column of memory); no
+start under 1,640 MB available or 2,000 MB free on /.
+ 1. npm run typecheck (tsc --noEmit) on 225b1c44.
+    Forecast: exit 0; 10 s by the wall (6 s MEASURED at 2:59 AM);
+    1,700 MB taken at the most (1,536 MB MEASURED).
+ 2. Only if 1 ends 0: the probe of B6906 (3) again, unchanged
+    (/home/user/probes/zz_tipparts.test.ts, sha256 dc960a6f...35c1),
+    ZZ_SEED=2 ZZ_MEN=Vince,Donnie, the same four ways.
+    Forecast: exit 0; 15 s by the wall (11 s MEASURED at 3:00 AM);
+    700 MB taken at the most (522 MB MEASURED).
+ By (5) a start ended by its bound alone with no reading may go
+ once more at 112 s; it is said in the next mail if used.
+
+WHAT THE READ IS FORECAST TO SAY
+ VINCE: both prints the same as B6906 (3)'s, line for line.
+ DONNIE, first and second joints, pairs through a card, by the tick
+ (the top read 22, 6, 5, 5 down and 5, 6, 6, 22 up):
+  way down  5965 (8/9, drawn in hand)   5: index1 1 at 2.818 mm and
+                                        4 with card.8 going out
+            5966 (7/9, drawn at 0.875)  12 to 22
+            5967 (6/9, drawn at 0.750)  4 to 8
+            5968 (6/9, the way stood)   4 to 8
+            5969 (5/9, drawn at 0.625)  0 to 5
+            5970 on                     0
+            the way                     35 to 40 (top 38; H 8)
+  way up    4705 (5/9, drawn at 0.625)  0 to 5
+            4706 (6/9, drawn at 0.750)  4 to 8
+            4707 (7/9, drawn at 0.875)  18 to 22
+            4708 (7/9, the way stood)   18 to 22
+            4709 (8/9, drawn in hand)   1: index1 at 2.818 mm
+            the way                     51 to 56 (top 39; H 4)
+  The deepest: 14 to 17 mm (top 16.229 mm).
+ THE STEP (the C lines of card.31): 55.05 mm on a going tick, the
+ largest; 53.27 mm on the going ticks from 5969; on 5968 about 11
+ mm, with his hand; no step over 60 mm.
+ The turn is not printed by this probe: UNKNOWN by the read.
+ If the forecast fails it is said first in the mail.

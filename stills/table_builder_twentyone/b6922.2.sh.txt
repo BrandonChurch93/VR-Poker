@@ -1,0 +1,49 @@
+#!/bin/bash
+# /tmp/b6922.2.sh   The lead's B6922 (2). One process, nothing beside it; git only before and after.
+# No start under 1,640 MB available or under 2,000 MB free on /; a run is stopped under 1,600 MB available and
+# at its bound (1.25 times the forecast seconds, to the second below); a run cut is NOT REPORTED, not run again.
+cd /home/user/workspace/VR-Poker || exit 9
+P=/home/user/prints
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+av() { free -m | awk 'NR==2{print $7}'; }
+dk() { df -m / | tail -1 | awk '{print $4}'; }
+bounded() { # <tag> <raw> <limit s> <command ...>
+  local TAG=$1 RAW=$2 LIMIT=$3; shift 3
+  local A0=$(av) D0=$(dk) T0 LEAST WHY="" PID X A E
+  { echo "HEAD $(git rev-parse HEAD) changes $(git status --short | wc -l) zz $(ls tests | grep -c '^zz_')"; echo "COMMAND $*"; echo "BOUNDS stopped after $LIMIT s; stopped under 1600 MB available; not started under 1640 MB available or 2000 MB free on /"; echo "START $(now) available $A0 MB (the available column), disk $D0 MB free on /"; } > $RAW
+  if [ "$A0" -lt 1640 ] || [ "$D0" -lt 2000 ]; then echo "NOT STARTED: under a floor" >> $RAW; echo "$TAG NOT STARTED (floor)"; return 3; fi
+  T0=$(date +%s); LEAST=$A0
+  setsid env "$@" >> $RAW 2>&1 &
+  PID=$!
+  while kill -0 $PID 2>/dev/null; do
+    A=$(av); [ "$A" -lt "$LEAST" ] && LEAST=$A
+    E=$(( $(date +%s) - T0 ))
+    if [ "$A" -lt 1600 ]; then WHY="STOPPED BY THE MEMORY BOUND at $E s: $A MB available"; fi
+    if [ "$E" -ge "$LIMIT" ]; then WHY="STOPPED BY THE TIME BOUND at $E s (bound $LIMIT s): NOT REPORTED"; fi
+    if [ -n "$WHY" ]; then kill -TERM -- -$PID 2>/dev/null; sleep 2; kill -KILL -- -$PID 2>/dev/null; break; fi
+    sleep 1
+  done
+  wait $PID; X=$?
+  { [ -n "$WHY" ] && echo "$WHY"; echo "EXIT $X"; echo "END $(now), $(( $(date +%s) - T0 )) s by the wall; available at the least $LEAST MB, now $(av) MB (the available column), read each second; disk $(dk) MB free on /"; echo "Headset: UNKNOWN"; } >> $RAW
+  echo "$TAG: ${WHY:+$WHY; }EXIT $X; $(grep -E '^END' $RAW | cut -c1-90) | $(grep -E 'Duration' $RAW | sed 's/^ *//' | cut -c1-40) | $(grep -E 'Tests ' $RAW | sed 's/^ *//')"
+  return $X
+}
+probe() { # <tag> <probe> <raw> <limit> [VAR=value ...]
+  local TAG=$1 Q=$2 RAW=$3 LIMIT=$4; shift 4
+  cp /home/user/probes/$Q.test.ts tests/$Q.test.ts
+  bounded "$TAG" $RAW $LIMIT "$@" NO_COLOR=1 npx vitest run --project unit tests/$Q.test.ts; local X=$?
+  rm -f tests/$Q.test.ts
+  echo "PROBE /home/user/probes/$Q.test.ts sha256 $(sha256sum /home/user/probes/$Q.test.ts | cut -c1-64); after: changes $(git status --short | wc -l), zz $(ls tests | grep -c '^zz_'), running $(pgrep -fc vitest)" >> $RAW
+  return $X
+}
+[ "$(git status --short | wc -l)" = 0 ] || { echo "NOT STARTED: the tree has changes"; exit 7; }
+H=225b1c44dcecf02c18dc79965bd4aee6ba0b0785   # scratch trial (b) on the top 0743e0b4 (twentyone/scratch-b-b6922-on-0743)
+S=$(echo $H | cut -c1-8)
+git checkout -q --detach $H || exit 8; echo "TREE $(git rev-parse HEAD) at $(now)"
+bounded "type check on $S" $P/b6922.2.typecheck.$S.raw.txt 75 NO_COLOR=1 npm run typecheck; X=$?
+if [ "$X" = 0 ]; then
+  probe "tipparts, seed 2, Vince and Donnie, on $S" zz_tipparts $P/b6922.2.tipparts.seed2.$S.raw.txt 75 ZZ_SEED=2 ZZ_MEN=Vince,Donnie ZZ_OUT=$P/b6922.2.tipparts.seed2.$S
+else echo "THE READ IS NOT STARTED: the type check ended $X"; fi
+git checkout -q twentyone/local-fan-fourth
+echo "HOME $(git rev-parse HEAD) on $(git rev-parse --abbrev-ref HEAD) at $(now), changes $(git status --short | wc -l), zz $(ls tests | grep -c '^zz_'), running $(pgrep -fc vitest)"
+echo ALL DONE
