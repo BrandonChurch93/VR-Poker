@@ -6874,3 +6874,6 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
   W1: 23 listed, 8 removed (16,733,578 bytes), 15 left and cited; root 1,793 MB free after. Miss M1: 19,273,378 written for 16,733,578 in the first section.
   Print: kit/notes/whole_game_join_tools/film_turns_b6301.a6f6f697.print.txt; record b6301/q24/q24.record.json. Tip held at
   0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; nothing laid; T2 stays scratch.
+- Mail (1853) sent to the lead 5:12 PM MT on B6597 (free MB first, misses M1 to M4 first). No answer yet.
+- MEASURED 5:25:32 PM: root 1,792 MB free; agent/whole-game-upper at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (git ls-remote); chain pid 26565 alive, idle;
+  0 test runs of mine. Tip held; nothing laid; T2 stays scratch. I press nothing on the engine owner's trial before the lead names its tip.
