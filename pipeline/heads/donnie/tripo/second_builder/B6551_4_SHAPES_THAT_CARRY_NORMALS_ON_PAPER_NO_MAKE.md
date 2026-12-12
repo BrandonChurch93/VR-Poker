@@ -11990,3 +11990,61 @@ Read against his records: none holds these (rg at read NS for
 the keys furtherOff outside my folder: 0 files). Why: NOT READ.
 No cause supposed. Nothing MET; no set picked or offered.
 - Tally: 754 cells, 174 not held, 5 not judged.
+
+### Forecast OI, written 8:20 AM MT Dec 12, before the run (B6945 (2))
+
+By sum on paper at 8 FACES OF THE JOIN'S LIVE LAUGH for Donnie,
+NOT FITTED; a new reader of mine, the_off_at_faces_of_a_hold_
+mix_and_a_pulse_mix_under_rows_scaled_rows_made_and_rows_that_
+share_out_one_named_face_s_remainder_two_ways_by_sum_no_file_
+made.py, committed with this forecast before it runs; it was
+parsed, never run; no head file and no frame was read. Run
+script /dev/shm/s1/oi.sh (it stops before any run if a record's
+name is over 255 bytes; the names are 221 and 222 by wc -c,
+taken before this was written). NO head file made, no draw. ONE
+start: two runs, one after the other, a row on every shape,
+--grid 0,0.5,1: film ecafd11e (67), rough 0ede6f9a (57). Its
+bound: 10 minutes for the whole start (read OG took under 1); by
+B6945 (4), if it ends by the bound alone it may go once more at
+15 minutes. Disk / at the start is printed first.
+WHAT I READ BY FILE BEFORE THIS (the join's tree /tmp/w/j3, tip
+0743e0b4e, src/faces/live.ts, read only): LAUGH_MIX_BY_MAN.Donnie
+(lines 892 to 931): hold: jawOpen 0.60, mouthSmile 0.75,
+cheekSquint 0.50, mouthLowerDown 0.40, mouthUpperUp 0.22,
+browOuterUpLeft 0.34, browOuterUpRight 0.38, browInnerUp 0.36;
+pulse: mouthSmile 0.25, cheekSquint 0.25, mouthLowerDown 0.60,
+mouthUpperUp 0.03. Lines 1120 to 1138: on a sound laugh the hold
+mix less its jawOpen is added times ls.hold, the hold's jawOpen
+times ls.jaw, and the pulse mix times ls.jaw. So with both at 1
+the join's laugh is jawOpen 0.60, mouthUpperUp 0.25, mouthSmile
+1, cheekSquint 0.75, mouthLowerDown 1 and the brows. THE FACE OF
+MY READS NZ TO OH (and of my record b6635, the first builder's
+reader run with --shapes; his chin_read.py, corner_edges.py and
+neck_probe.mjs name the same) is jawOpen 0.5 and NO mouthUpperUp.
+I say the two differ; I do not say which the row B2266 (5) means;
+its standing 27.62 was read at jawOpen 0.5. What values ls.hold
+and ls.jaw take, and what else the page lays, I have not read.
+Read: the 8 faces of hold h and jaw-and-pulse j, each of 0, 0.5,
+1, not both nought, by those lines. At each, at the skin points
+of the lips' box that it moves: the off under no rows, SCALED,
+MADE, and the rows that carry the remainder of the face of
+jawOpen 0.5 (read OF's rows, by size and evenly; mouthUpperUp's
+rows are SCALED's in every set). Sums in memory; no file holds
+them; no plan of a mend; no weight, row, way, face or set is
+picked or offered.
+
+- OI1 (a CHECK against read OF's records): at the face the rows
+  are fitted to: film 799 points, mean off no rows 27.62, SCALED
+  11.52, shared 0.05; rough 444; 28.45, 16.5, 0.02.
+- OI2 (a GUESS): film: at hold 1, jaw and pulse 1 (the join's
+  laugh at both 1) the rows shared by size read a mean off under
+  SCALED's there, and over 2 degrees.
+- OI3 (a GUESS): film: at hold 1, jaw and pulse 0 the rows
+  shared by size read a mean off over SCALED's there.
+- OI4 (a GUESS): film: at hold 0, jaw and pulse 1 the rows
+  shared by size read a mean off over SCALED's there.
+- OI5 (a GUESS): film: at one or more of the 8 faces the rows
+  shared by size read a mean off over 5 degrees.
+- OI6 (a GUESS): rough: at hold 1, jaw and pulse 1 the rows
+  shared by size read a mean off under SCALED's there.
+No cause supposed.

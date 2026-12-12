@@ -3303,3 +3303,19 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   OH6 fell. Tally 754 cells, 174 not held, 5 not judged.
 - Sums in memory; no weight, row, way or set is picked or
   offered. No start is running. This read is not yet mailed.
+
+## Note of 8:20 AM MT Dec 12 (forecast OI)
+
+- Mail of 8:17 AM sent (read OH, item 216; it qualifies the 8:14
+  AM mail). Next mail 8:43 AM.
+- READ BY FILE, to be said in the next mail: the join's live.ts
+  (tip 0743e0b4e, lines 892 to 931, 1120 to 1138) makes Donnie's
+  laugh at hold 1 and jaw 1 jawOpen 0.60 with mouthUpperUp 0.25;
+  the face of my reads NZ to OH and of record b6635 (the first
+  builder's tools' laugh's peak) is jawOpen 0.5 with no
+  mouthUpperUp. Which the row B2266 (5) means is not mine to say.
+- Forecast OI pushed before its run: 8 faces of that hold and
+  pulse under SCALED, MADE and read OF's rows; a new reader; run
+  script /dev/shm/s1/oi.sh, log /dev/shm/s1/oi.log; bound 10
+  minutes. If this note is the last, read oi.log for
+  "bound-or-end".
