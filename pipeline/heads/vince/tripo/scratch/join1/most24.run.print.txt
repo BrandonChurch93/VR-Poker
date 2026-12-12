@@ -1,0 +1,101 @@
+most24.sh rest, smile and the laugh C6.21 at tick 60, close and seat, the placed pair and the scratch pair, film and rough | BEFORE 6:25:05 AM MT | root free 2184 MB (no run under 1,640); shm free 3615 MB; mem avail 6839 MB
+the export: lights.ts blob 100e9233f64047534d45888269ca2980d3b27735 | the drawer /tmp/vh/tip/pipeline/mouth/proofb29f.mjs blob 69a3582efd3c94b9b932d7c455bc31551d200eb3 | this wrapper blob 5fa19e8f2b4e8222987c1682058b4a44e23dfb6b | clone HEAD 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7
+   film placed: /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb | 9989532 B | sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843
+   film scratch: /dev/shm/join1/most/vince-head.film.most.glb | 9989532 B | sha256 e859af482acbf10aefa91131cc83e5556122f949470139fbadda73bb9f313b54
+   rough placed: /home/user/workspace/VR-Poker/public/assets/men/vince-head.rough.glb | 3539896 B | sha256 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f
+   rough scratch: /dev/shm/join1/most/vince-head.rough.most.glb | 3539896 B | sha256 3bbebfc7b6198c36aa54b3927cda41b946f6edcadfb6d3eaf4c084a81606ed28
+   the leaving of the stopped start, named in the words: /tmp/vh/tip/out/work/site/p5279.FEKamm: 5 MB, deleted now with the scratch
+   the scratch is emptied; root free 2189 MB; the start: 6:25:05 AM MT
+RUN 1 film placed: exit 0 in 266 s (124 would be the stop at 900 s) | root free before it 2189 MB | memory's low while it ran: 4244 MB | stills: 6 | the log's lines without WARN: 7 (all follow, each cut at 220 letters)
+fatal: not a git repository (or any of the parent directories): .git
+/dev/shm/join1/most24/film_placed/vince_film_close_rest.png
+/dev/shm/join1/most24/film_placed/vince_film_close_smile_t60.png
+/dev/shm/join1/most24/film_placed/vince_film_close_laugh_t60.png
+/dev/shm/join1/most24/film_placed/vince_film_seat_rest.png
+/dev/shm/join1/most24/film_placed/vince_film_seat_smile_t60.png
+/dev/shm/join1/most24/film_placed/vince_film_seat_laugh_t60.png
+   vince_film_close_laugh_t60.png 997773 B sha256 fe9682a68b4712b21f597a1f4c00917a500184200c0e7574e3eee4437205274b | written 6:27:17 AM
+   vince_film_close_rest.png 1026970 B sha256 8dfda98f085f1e3072be2a068427786e92203ba31e40e1e368d4c920e844f57b | written 6:26:10 AM
+   vince_film_close_smile_t60.png 1015223 B sha256 3a92098d37aa361f873b173212b3b24696e721ebe3347bcb2e2ed5ad1d36127c | written 6:26:43 AM
+   vince_film_seat_laugh_t60.png 1248767 B sha256 8f8dee5e792bb0d8990081ddb22cd04f707fa6236e0a2cc6c89a286163a182c4 | written 6:29:30 AM
+   vince_film_seat_rest.png 1246685 B sha256 ad6abb69943d5bd237df30e0c6b1f9e7bcdf0066106eaf09dcb98d7484a8fadd | written 6:28:04 AM
+   vince_film_seat_smile_t60.png 1248543 B sha256 1e94761e906c2cfe1477753af84b2b859f04eba5b42f80f9c5ece33ee0cab950 | written 6:28:47 AM
+RUN 2 film scratch: exit 0 in 262 s (124 would be the stop at 900 s) | root free before it 2189 MB | memory's low while it ran: 4091 MB | stills: 6 | the log's lines without WARN: 7 (all follow, each cut at 220 letters)
+fatal: not a git repository (or any of the parent directories): .git
+/dev/shm/join1/most24/film_scratch/vince_film_close_rest.png
+/dev/shm/join1/most24/film_scratch/vince_film_close_smile_t60.png
+/dev/shm/join1/most24/film_scratch/vince_film_close_laugh_t60.png
+/dev/shm/join1/most24/film_scratch/vince_film_seat_rest.png
+/dev/shm/join1/most24/film_scratch/vince_film_seat_smile_t60.png
+/dev/shm/join1/most24/film_scratch/vince_film_seat_laugh_t60.png
+   vince_film_close_laugh_t60.png 996005 B sha256 2f1f41965497693ce9831ae38022e544a76e19efda81ccbeb95de44219b476ab | written 6:31:41 AM
+   vince_film_close_rest.png 1025398 B sha256 e0768707a936a239b045032aaf8c01183d3bd54acb5f74dce6a59bdaad212eb5 | written 6:30:34 AM
+   vince_film_close_smile_t60.png 1013791 B sha256 2c0c782e8583b3c2cc0f4068f695dc983670492953e6dc9985d66939711e566a | written 6:31:08 AM
+   vince_film_seat_laugh_t60.png 1248667 B sha256 c783acd0b3198bc84f25ad4e4e520f3424e553eb6564e93da6fbe194579fae4c | written 6:33:53 AM
+   vince_film_seat_rest.png 1246555 B sha256 25ca228d80a40f1f4a02f6a25e7eee6c2e6e199ea60dc75921cdb7299a6e047f | written 6:32:28 AM
+   vince_film_seat_smile_t60.png 1248551 B sha256 53ec98e8702787e5f8f346e12036324ebbf6e38e11fd188131a11dbbcd9ca4a4 | written 6:33:10 AM
+RUN 3 rough placed: exit 0 in 34 s (124 would be the stop at 900 s) | root free before it 2189 MB | memory's low while it ran: 5404 MB | stills: 6 | the log's lines without WARN: 7 (all follow, each cut at 220 letters)
+fatal: not a git repository (or any of the parent directories): .git
+/dev/shm/join1/most24/rough_placed/vince_rough_close_rest.png
+/dev/shm/join1/most24/rough_placed/vince_rough_close_smile_t60.png
+/dev/shm/join1/most24/rough_placed/vince_rough_close_laugh_t60.png
+/dev/shm/join1/most24/rough_placed/vince_rough_seat_rest.png
+/dev/shm/join1/most24/rough_placed/vince_rough_seat_smile_t60.png
+/dev/shm/join1/most24/rough_placed/vince_rough_seat_laugh_t60.png
+   vince_rough_close_laugh_t60.png 968583 B sha256 9d17824b5f42d369b6c5b1fe97bd9d9e904d2bfef2c57c36409058167e390d2b | written 6:34:17 AM
+   vince_rough_close_rest.png 981869 B sha256 1a11fbe763cdf5f7bd5f20e915e0bffa4417318eab77bac10cd16e461a4afc5b | written 6:34:12 AM
+   vince_rough_close_smile_t60.png 966746 B sha256 c7b13dd7f6ab421fce0e51367d80261928b96ffbfb5411d2e33459b4c2fdc676 | written 6:34:15 AM
+   vince_rough_seat_laugh_t60.png 1297961 B sha256 937691b185f05258a2c272e6c7c58ddf364254775e44f7cb658a9c86a1d1d0d6 | written 6:34:26 AM
+   vince_rough_seat_rest.png 1296585 B sha256 eccc71cf5d305415115694f23c095c4817e0eab0beb7d06738bc38ad7d6fd5a2 | written 6:34:21 AM
+   vince_rough_seat_smile_t60.png 1297559 B sha256 27191e3af0dbc9178ec566cc0f2e924538a4124c770f642772c09d7d27641757 | written 6:34:24 AM
+RUN 4 rough scratch: exit 0 in 34 s (124 would be the stop at 900 s) | root free before it 2189 MB | memory's low while it ran: 5506 MB | stills: 6 | the log's lines without WARN: 7 (all follow, each cut at 220 letters)
+fatal: not a git repository (or any of the parent directories): .git
+/dev/shm/join1/most24/rough_scratch/vince_rough_close_rest.png
+/dev/shm/join1/most24/rough_scratch/vince_rough_close_smile_t60.png
+/dev/shm/join1/most24/rough_scratch/vince_rough_close_laugh_t60.png
+/dev/shm/join1/most24/rough_scratch/vince_rough_seat_rest.png
+/dev/shm/join1/most24/rough_scratch/vince_rough_seat_smile_t60.png
+/dev/shm/join1/most24/rough_scratch/vince_rough_seat_laugh_t60.png
+   vince_rough_close_laugh_t60.png 967044 B sha256 3fc7b0ac14eccfe8750dc563a39cf647efe63226df11672fdac340e02a9e1cd2 | written 6:34:51 AM
+   vince_rough_close_rest.png 980707 B sha256 56648ee978982dd34810ed40d7c8aae69aa9f46e7452d63d216a115b99f6aecc | written 6:34:46 AM
+   vince_rough_close_smile_t60.png 965485 B sha256 971978fc9712dbf2dd40ec8c4c98140b38efef85e3598c19b287ed6bb89884f8 | written 6:34:49 AM
+   vince_rough_seat_laugh_t60.png 1297906 B sha256 39835b23d23f901161c8f3c14aa9586ad403dd51d3290659ab8b62147f7d79d3 | written 6:35:00 AM
+   vince_rough_seat_rest.png 1296532 B sha256 42a85ffe5cce19b8816415f8560e9bf478b6a5f72f3fb63b9f6a31f4749f89c9 | written 6:34:55 AM
+   vince_rough_seat_smile_t60.png 1297580 B sha256 12cf4a1e106aa7d5c41a7d75a27d832ec186355d864775001295311d9db68bff | written 6:34:57 AM
+THE START: 4 run(s) in 596 s | stills in all: 24 | their bytes together: 27177485 | memory's low: 4091 MB
+E1 (four runs exit 0, 6 stills each, 24 in all): HELD
+   E2 vince_film_close_laugh_t60.png: this draw 997773 B sha256 fe9682a68b4712b21f597a1f4c00917a500184200c0e7574e3eee4437205274b | the fourth draw's 997773 B sha256 fe9682a68b4712b21f597a1f4c00917a500184200c0e7574e3eee4437205274b | THE SAME BYTES: YES
+   E2 vince_film_seat_laugh_t60.png: this draw 1248767 B sha256 8f8dee5e792bb0d8990081ddb22cd04f707fa6236e0a2cc6c89a286163a182c4 | the fourth draw's 1248767 B sha256 8f8dee5e792bb0d8990081ddb22cd04f707fa6236e0a2cc6c89a286163a182c4 | THE SAME BYTES: YES
+E2 (the placed film file's two stills of the laugh the same bytes as the fourth draw's): HELD
+   E3 film weights.jsonl: the ticks, the action, the line and the weights laid are the same on the placed and the scratch file, every line (20 and 20 words read; lines of the files 6 and 6): YES
+   E3 film ticks.jsonl: the ticks, the action, the line and the weights laid are the same on the placed and the scratch file, every line (12 and 12 words read; lines of the files 4 and 4): YES
+   E3 rough weights.jsonl: the ticks, the action, the line and the weights laid are the same on the placed and the scratch file, every line (20 and 20 words read; lines of the files 6 and 6): YES
+   E3 rough ticks.jsonl: the ticks, the action, the line and the weights laid are the same on the placed and the scratch file, every line (12 and 12 words read; lines of the files 4 and 4): YES
+E3 (on each tier the scratch run has the placed run's ticks, action, line and weights, still for still): HELD
+   stick: "cell":"film_placed/vince_film_close_rest.png" "toothpickMm":[14.68,-102.57,47.01] 
+   stick: "cell":"film_placed/vince_film_close_smile_t60.png" "toothpickMm":[17.73,-101.16,44.63] 
+   stick: "cell":"film_placed/vince_film_close_laugh_t60.png" "jawOpen":0.36 "toothpickMm":[25.46,-114.92,31.73] 
+   stick: "cell":"film_placed/vince_film_seat_rest.png" "toothpickMm":[14.68,-102.57,47.01] 
+   stick: "cell":"film_placed/vince_film_seat_smile_t60.png" "toothpickMm":[17.73,-101.16,44.63] 
+   stick: "cell":"film_placed/vince_film_seat_laugh_t60.png" "jawOpen":0.36 "toothpickMm":[25.46,-114.92,31.73] 
+   stick: "cell":"film_scratch/vince_film_close_rest.png" "toothpickMm":[19.76,-100.42,50.75] 
+   stick: "cell":"film_scratch/vince_film_close_smile_t60.png" "toothpickMm":[22.81,-99.01,48.37] 
+   stick: "cell":"film_scratch/vince_film_close_laugh_t60.png" "jawOpen":0.36 "toothpickMm":[30.59,-113.11,35.06] 
+   stick: "cell":"film_scratch/vince_film_seat_rest.png" "toothpickMm":[19.76,-100.42,50.75] 
+   stick: "cell":"film_scratch/vince_film_seat_smile_t60.png" "toothpickMm":[22.81,-99.01,48.37] 
+   stick: "cell":"film_scratch/vince_film_seat_laugh_t60.png" "jawOpen":0.36 "toothpickMm":[30.59,-113.11,35.06] 
+   stick: "cell":"rough_placed/vince_rough_close_rest.png" "toothpickMm":[13.99,-103.44,48.4] 
+   stick: "cell":"rough_placed/vince_rough_close_smile_t60.png" "toothpickMm":[17.08,-102.09,46.3] 
+   stick: "cell":"rough_placed/vince_rough_close_laugh_t60.png" "jawOpen":0.36 "toothpickMm":[24.01,-116.88,32.47] 
+   stick: "cell":"rough_placed/vince_rough_seat_rest.png" "toothpickMm":[13.99,-103.44,48.4] 
+   stick: "cell":"rough_placed/vince_rough_seat_smile_t60.png" "toothpickMm":[17.08,-102.09,46.3] 
+   stick: "cell":"rough_placed/vince_rough_seat_laugh_t60.png" "jawOpen":0.36 "toothpickMm":[24.01,-116.88,32.47] 
+   stick: "cell":"rough_scratch/vince_rough_close_rest.png" "toothpickMm":[19.64,-101.1,51.67] 
+   stick: "cell":"rough_scratch/vince_rough_close_smile_t60.png" "toothpickMm":[22.73,-99.75,49.57] 
+   stick: "cell":"rough_scratch/vince_rough_close_laugh_t60.png" "jawOpen":0.36 "toothpickMm":[29.74,-114.93,35.39] 
+   stick: "cell":"rough_scratch/vince_rough_seat_rest.png" "toothpickMm":[19.64,-101.1,51.67] 
+   stick: "cell":"rough_scratch/vince_rough_seat_smile_t60.png" "toothpickMm":[22.73,-99.75,49.57] 
+   stick: "cell":"rough_scratch/vince_rough_seat_laugh_t60.png" "jawOpen":0.36 "toothpickMm":[29.74,-114.93,35.39] 
+E4 (memory's low 3,000 MB or more; root after not more than 20 MB under before; /dev/shm takes under 100 MB): low 4091 MB; root 2184 to 2189 MB; /dev/shm 3615 to 3589 MB : HELD
+E5 (after): clone HEAD 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7 (as before), status lines 0 | lights.ts 100e9233f64047534d45888269ca2980d3b27735 (the same blob) | the drawer 69a3582efd3c94b9b932d7c455bc31551d200eb3 (the same blob) | the four given files' sha256 as before: YES | browsers left: 0 | what is left under /tmp/vh/tip/out/work/site: 0 : HELD
+AFTER 6:35:02 AM MT: root free 2189 MB; shm free 3589 MB; mem avail 6795 MB
