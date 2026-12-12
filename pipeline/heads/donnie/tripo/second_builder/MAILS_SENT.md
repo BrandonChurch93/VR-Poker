@@ -996,3 +996,5 @@ NOT READ: the packed road; the page as served.
 Guard: nothing new differs.
 Why: NOT READ. Nothing MET.
 Next: by file, no start: on which rows the whole join's face can stand. Mail 9:45 AM.
+
+SENT 9:15 AM MT Dec 12 (the words above, 149 by wc -w).

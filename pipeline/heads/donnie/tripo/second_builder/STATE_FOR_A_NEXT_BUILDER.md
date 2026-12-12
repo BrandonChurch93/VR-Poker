@@ -3654,3 +3654,12 @@ covers 226; not a miss).
   file; no browser read; the packed road NOT READ).
 - No start run; none granted (B7052 (3)). Next item 231; next
   read OS. Mail promised 9:55 AM.
+
+## Note after the mail of 9:15 AM MT Dec 12
+
+- Mail of 9:15 AM sent (149 words): item 230. Named next: BY
+  FILE, NO START: on which rows the whole join's face (hold 1
+  and pulse 1) can stand on the page (ways (b), (c) of item
+  227 against spoken lines, face.ts lines 207 to 218). To be
+  item 231. Mail promised 9:45 AM.
+- NO START IS GRANTED (B7052 (3)); none is running.
