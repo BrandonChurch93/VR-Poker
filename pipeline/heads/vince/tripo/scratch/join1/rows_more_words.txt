@@ -1,0 +1,34 @@
+rows_more_words.txt -- THE WORDS, THE FORECAST AND THE BOUND of ONE SUM BY FILE MORE, granted by the lead's B6939 (2): at the two
+pairs where rows 719 and 585 turn together, (s 4.00, g -0.75) and (s 4.50, g -1.50), what my list left NOT SUMMED, in the lead's
+order: A TURN OF THE STICK, A SHORTER STICK, ANOTHER UNIT OF LAY. Clock read 4:28:43 AM MT, Dec 12, 2026, before writing. By
+/root/vince_head_second. Written and pushed before the tool (rows_more.py) exists. No make, no draw, no test run, no head file
+changed; one process; nothing is written but the print. It is called no cure; no row is called MET by a sum.
+WHAT IS SUMMED: the same files, units, rows and poses by their source as rows_pair3_words.txt says them. At each of the two pairs
+one read as the pair stands (the base) and 21 reads with ONE thing varied, 44 reads in all, and s = 0, g = 0 for the controls:
+ THE TURN (8 a pair): the whole stick turned about its own place K on its middle line, K the place nearest a lip in FACES.rest at
+   the pair (printed), the same K for every pose. "yaw" about the up axis and "tilt" about the level axis square to the stick, each
+   by -4, -2, +2, +4 degrees; tilt over 0 lifts the outer end. The tool prints where each turn carries the outer end, in mm.
+ THE SHORTER STICK (7 a pair): the outer end cut by 4, 8, 12, 16 mm; the inner end cut by 2, 4, 6 mm. The radius and the inner
+   end's ring are left as they are (how a make would end a cut stick is UNKNOWN; this is the sum's own reading of "shorter").
+ ANOTHER UNIT OF LAY (6 a pair): the whole stick moved 1.0 mm more along his left, up and front, each way (+ and -).
+At every read: row 719 (four faces), row 585, P2, row 596, row 665, and row 540's four cells (laugh, rest, scowl, sideEye; three
+parts each). The cut of the triangles is widened to 45 mm for the turns; the base reads are the control that it changes nothing.
+CONTROLS, bars written here before any number: at s = 0, g = 0 the controls of rows_turn_words.txt; at the base of each pair rows
+585 and P2 within 0.006 mm of the pushed rows_pair3.print.txt and at the same places, and row 719's four faces within 0.006 mm of
+the same print. A row whose control falls prints NOT SUMMED.
+BOUND: forecast 100 s, bound 135 s (sized from rows_pair3.py: 46 pair reads and 5 reads of row 719 in 74.9 s; here 45 of each);
+the tool ends itself at its bound. (B6939 (5): once more at 1.5 times the bound, 200 s, if a start ends by its bound alone, with
+no reading.)
+THE FORECAST (by text; not reworded after):
+ U1 the controls hold.
+ U2 row 665 is red at every one of the 44 reads on both files.
+ U3 the outer end cut: rows 719 and 585 hold on both files at all 8 reads of it, as at the base. Row 540's lengths outside the
+    lips are all four inside their give on film at the cut of 8 mm and on rough at the cut of 12 mm. (Film at 12 and 16 mm, rough
+    at 16 mm: no forecast.)
+ U4 the lay: at none of its 12 reads do rows 719 and 585 both hold on both files.
+ U5 the tilt under 0 (-2 and -4 degrees): the scowl's slope leaves its give on both files at both pairs. The tilt over 0: no
+    slope leaves its give.
+ U6 no read of the 44 has rows 719, 585, 596, 665, P2 and all twelve parts of row 540's four cells holding together on both files.
+ (The turn's effect on rows 719 and 585, the inner end cut, row 596 and P2: no forecast.)
+ U7 the sum ends under 110 s, peak under 800 MB, 0 MB of root.
+No stick is made; no bar, pin or row is moved or reworded; nothing is placed, offered or laid.
