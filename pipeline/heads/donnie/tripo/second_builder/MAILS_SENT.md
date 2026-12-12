@@ -923,3 +923,17 @@ Why: NOT READ. Nothing MET. Items 219 to 221.
 Next: forecast, one start. Mail 9:05 AM.
 
 SENT 8:42 AM MT Dec 12 (the words above, 149 by wc -w).
+
+## Mail of 8:48 AM MT Dec 12 (148 words)
+
+Clock 8:48 AM MT. Disk / 2963 MB. Tip 9b68d703e. By sum; no head file made; nothing fitted, drawn, offered.
+MISSES FIRST: 182 of 796 forecasts fallen, 5 not judged. New: OO2 (brows move 1 point of film's box).
+Rows fitted to the join's face, NOT FITTED, film mean off scaled against shared by size; files b6437/b6945_*_the_joins_laugh_*:
+Item 222, by file: they read over scaled where 1-3 rows stand at a point.
+Item 223, the face at 0.25, 0.5, 0.75: 3.58, 6.02, 9.38 against 3.84, 4.41, 3.02.
+Item 224, each part alone: jawOpen 0.6 2.28, 3.89; smile 1.94, 5.83; squint 1.53, 2.42; lowerDown 1.6, 4.13; upperUp 3.22, 3.69.
+Older face (jawOpen 0.5): 11.52, 4.57.
+His widest speech: 10.57, 10.65.
+Guard: none differs. None picked.
+Why: NOT READ as a cause; 222, 224 say where. Nothing MET.
+Next: forecast, one start: sound, cue by shapes standing. Mail 9:14 AM.
