@@ -4257,3 +4257,18 @@ and you say which in your next mail."
 - No start under 1,640 MB free; stop at 1,600. Nothing MET,
   nothing offered or laid. Mail by 12:30 PM. Guard as before.
 - Free on / 2920 MB.
+
+## The grin's pair done, 12:06 PM MT Dec 12 (B7136; items 251 to 253)
+
+- ONE start spent (12:03 PM, 63.2 s, exit 0): two pages side
+  by side, the grin's mix emptied in page OFF's memory only.
+- Moment: seed 2, tick 21644, F1.33 since 21483, grin, laugh.
+- Four stills: stills_grin_pair.s2.t21644.rough.{seat,
+  sixteen}.{on,off}.png; sums and maps beside them.
+- Px over 8: seat 5,726 (box x 1544 to 1869, y 200 to 492);
+  16 degrees 59,924 (box x 174 to 1004, y 17 to 1046).
+- MY HOLDING (item 253): at the seat the grin on the laugh
+  cannot be told; no harm seen to mouth or eyes; at 16 it
+  can be told (eye narrower, cheek's fold higher).
+- Forecast (item 251) missed four. No start is granted now.
+- Free on / 2908 MB. Next item 254; next mail files m13, m14.

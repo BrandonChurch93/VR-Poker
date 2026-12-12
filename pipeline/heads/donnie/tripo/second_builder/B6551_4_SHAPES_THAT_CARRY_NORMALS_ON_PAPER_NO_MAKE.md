@@ -14505,3 +14505,83 @@ start yet. Free on / 2920 MB (floor 1,640).
   that tick (the made-up player's look is not read).
 Nothing MET; no set picked or offered. No head file made.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### MEASURED, written 12:06 PM MT Dec 12: item 252, B7136 (2), the grin's pair
+
+B7136 (2): THE GRIN'S PAIR, MEASURED. ONE start, 12:03:45 to
+12:04:49 PM, 63.2 s, exit 0; by pgrep nothing left running;
+the join's tree unchanged. Free on / 2,919 MB before, 2,909
+after; now 2908. No head file made; no src line changed.
+- THE MOMENT, as named: seed 2, tick 21644: he says F1.33
+  (begun tick 21483), holds donnie_grins, temper 0, in the
+  action laugh (21604 to 21712). The two pages' slices the
+  same value for value; no page warnings.
+- THE HOLD HELD by my tool alone: page OFF read back the
+  grin's mix empty and the other three as they stood. Read
+  after the stills from live.ts's addsAt: ON, cheekSquint
+  0.25 and mouthSmile 0.35 a side; OFF, 0 and 0.
+- FOUR STILLS, 1920x1080, rough (stills_grin_pair.s2.t21644
+  .rough. ...): seat.on 7e34a9ec, seat.off 7ee849d6;
+  sixteen.on 9c941d49, sixteen.off 83d239d4; the record
+  beside them.
+- AT THE SEAT (the page's own view "eyes", 70 degrees), px
+  that differ over 8 of 255: 5,726 of 2,073,600 (0.28 in
+  100); THE BOX x 1544 to 1869, y 200 to 492 (326 by 293),
+  on his face at the frame's right edge. By any amount
+  41,011, box x 1544 to 1869, y 200 to 508: outside it NOT
+  ONE px differs (Sal, Vince, the room, the table).
+- AT MY 16 DEGREES, px over 8: 59,924 (2.89 in 100); THE BOX
+  x 174 to 1004, y 17 to 1046 (831 by 1030). By any amount
+  396,131.
+- BY SUMS OF DARK AND BRIGHT PX, on beside off. At 16: the
+  near eye's dark px 1,028 and 1,137 (109 fewer with the
+  grin); the moustache 1.3 px higher with the grin, its
+  upper edge 2.6 px; the near brow 1.0 px lower; the teeth's
+  bright px 2,001 and 1,991. At the seat: the eye's dark px
+  84 and 91; the moustache 0.3 px; the brow 0.3 px; the
+  teeth 168 and 167.
+- LOOKED AT, each whole at 1430x804, no crop: the four
+  stills and two maps I made by sums (px over 8 yellow, over
+  24 red; kept beside them, ...px_differ.map.png).
+  AT THE SEAT: his head stands at the frame's right edge,
+  about a fifth of the frame's width; one still after the
+  other I CANNOT tell on from off.
+  AT 16: I CAN: with the grin the near eye is narrower and
+  the cheek's fold stands higher under it; the mouth's
+  corner a little higher. The mouth is else the same: the
+  teeth in a whole row, the lips unbroken. The eye is still
+  open in both; no lid or cheek seen broken or crossing.
+  The map's red lies under the eye, on the cheek, at the
+  moustache and the mouth's corner; thin lines at the
+  brow's, the ear's and the jaw's edges.
+- THE FORECAST (item 251): HIT: the hold; the same night;
+  the action laugh; the row's start (21483); the adds read;
+  the 16 pair drawn; px over 8 at 16 (20,000 to 90,000);
+  the seat's box in the right half; no px on Sal, Vince or
+  the room; by eye, told at 16 and not at the seat. MISSED,
+  four: seconds 95, took 63.2; the box at 16 (x 450 to 1400
+  forecast: it begins at x 174; he stands left in my
+  frame); the seat's px over 8, 4,000 at most, were 5,726;
+  the seat's box, 260 by 260 at most, is 326 by 293.
+- NOT KNOWN: why thin lines differ at his ear's and jaw's
+  edges; no cause supposed. One tick; rough tier; stills,
+  not motion; film not drawn.
+Nothing MET; no set picked or offered.
+- Tally: 816 cells, 185 not held, 5 not judged.
+
+### My holding, written 12:06 PM MT Dec 12: item 253, B7136 (3)
+
+B7136 (3): MY HOLDING, three lines; nothing is decided by
+it.
+- (1) NO: at the seat's size I cannot tell the grin on the
+  laugh from the plain laugh (one still after the other;
+  5,726 px over 8 in a box 326 by 293; the moustache moves
+  0.3 px).
+- (2) NO HARM seen to the laugh's mouth or eyes, at the
+  seat or at 16 degrees: at 16 the grin narrows the near
+  eye (dark px 1,028 beside 1,137) and lifts the cheek's
+  fold; the eye stays open, the teeth's row whole.
+- (3) So the sum 0.996 breaks nothing I can see; my dropped
+  proposal stays dropped. Not said by it: motion, the film
+  tier, the temper (no start), any tick but this one.
+- Tally: 816 cells, 185 not held, 5 not judged.

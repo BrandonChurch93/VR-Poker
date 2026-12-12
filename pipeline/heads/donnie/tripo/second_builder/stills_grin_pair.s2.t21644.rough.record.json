@@ -1,0 +1,274 @@
+{
+ "what": "B7136 (2): a twin pair of stills, the grin's add on and off, where the grin stands on a laugh",
+ "tree": "/tmp/w/j3",
+ "seed": 2,
+ "wantTick": 21644,
+ "row": "F1.33",
+ "tell": "donnie_grins",
+ "tier": "rough",
+ "width": 1920,
+ "height": 1080,
+ "wallSeconds": 110,
+ "seatDrawn": true,
+ "sixteenDrawn": true,
+ "pages": {
+  "on": {
+   "off": false,
+   "readySeconds": 11.715,
+   "hold": {
+    "ok": true,
+    "why": null,
+    "mainSpec": "/config/showcase.json?import",
+    "same": true,
+    "before": {
+     "sal_puffs_faster": {
+      "cheekSquintLeft": 0.15,
+      "cheekSquintRight": 0.15,
+      "eyeSquintLeft": 0.12,
+      "eyeSquintRight": 0.12
+     },
+     "vince_toothpick_stops": {
+      "mouthPressLeft": 0.25,
+      "mouthPressRight": 0.25,
+      "eyeSquintLeft": 0.15,
+      "eyeSquintRight": 0.15
+     },
+     "donnie_grins": {
+      "mouthSmileLeft": 0.35,
+      "mouthSmileRight": 0.35,
+      "cheekSquintLeft": 0.25,
+      "cheekSquintRight": 0.25
+     },
+     "donnie_goes_quiet": {
+      "mouthPressLeft": 0.3,
+      "mouthPressRight": 0.3,
+      "browInnerUp": 0.2
+     }
+    },
+    "back": {
+     "sal_puffs_faster": {
+      "cheekSquintLeft": 0.15,
+      "cheekSquintRight": 0.15,
+      "eyeSquintLeft": 0.12,
+      "eyeSquintRight": 0.12
+     },
+     "vince_toothpick_stops": {
+      "mouthPressLeft": 0.25,
+      "mouthPressRight": 0.25,
+      "eyeSquintLeft": 0.15,
+      "eyeSquintRight": 0.15
+     },
+     "donnie_grins": {
+      "mouthSmileLeft": 0.35,
+      "mouthSmileRight": 0.35,
+      "cheekSquintLeft": 0.25,
+      "cheekSquintRight": 0.25
+     },
+     "donnie_goes_quiet": {
+      "mouthPressLeft": 0.3,
+      "mouthPressRight": 0.3,
+      "browInnerUp": 0.2
+     }
+    }
+   },
+   "autoplaySet": true,
+   "steppedSeconds": 16.009,
+   "atTick": {
+    "tick": 21644,
+    "seed": 2,
+    "autoplay": true,
+    "over": false,
+    "lineId": "F1.33",
+    "lineSince": 21483,
+    "tells": [
+     "donnie_grins"
+    ],
+    "temper": 0,
+    "action": "laugh",
+    "actionSince": 21604,
+    "actionUntil": 21712,
+    "head": [
+     1.0002,
+     1.2805,
+     0.0005
+    ],
+    "eye": [
+     0,
+     1.2,
+     0.9
+    ]
+   },
+   "seat": {
+    "file": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder/stills_grin_pair.s2.t21644.rough.seat.on.png",
+    "bytes": 3332114,
+    "drawSeconds": 38.318,
+    "tickAfter": 21644
+   },
+   "sixteen": {
+    "file": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder/stills_grin_pair.s2.t21644.rough.sixteen.on.png",
+    "bytes": 2214399,
+    "drawSeconds": 8.677999999999997,
+    "tickAfter": 21644
+   },
+   "addsRead": {
+    "tick": 21644,
+    "tells": [
+     "donnie_grins"
+    ],
+    "asThePageHolds": {
+     "cheekSquintLeft": 0.25,
+     "cheekSquintRight": 0.25,
+     "mouthSmileLeft": 0.35,
+     "mouthSmileRight": 0.35,
+     "mouthPressLeft": 0,
+     "browInnerUp": 0
+    },
+    "asItStood": {
+     "cheekSquintLeft": 0.25,
+     "cheekSquintRight": 0.25,
+     "mouthSmileLeft": 0.35,
+     "mouthSmileRight": 0.35,
+     "mouthPressLeft": 0,
+     "browInnerUp": 0
+    }
+   },
+   "pageLines": []
+  },
+  "off": {
+   "off": true,
+   "readySeconds": 11.595,
+   "hold": {
+    "ok": true,
+    "why": null,
+    "mainSpec": "/config/showcase.json?import",
+    "same": true,
+    "before": {
+     "sal_puffs_faster": {
+      "cheekSquintLeft": 0.15,
+      "cheekSquintRight": 0.15,
+      "eyeSquintLeft": 0.12,
+      "eyeSquintRight": 0.12
+     },
+     "vince_toothpick_stops": {
+      "mouthPressLeft": 0.25,
+      "mouthPressRight": 0.25,
+      "eyeSquintLeft": 0.15,
+      "eyeSquintRight": 0.15
+     },
+     "donnie_grins": {
+      "mouthSmileLeft": 0.35,
+      "mouthSmileRight": 0.35,
+      "cheekSquintLeft": 0.25,
+      "cheekSquintRight": 0.25
+     },
+     "donnie_goes_quiet": {
+      "mouthPressLeft": 0.3,
+      "mouthPressRight": 0.3,
+      "browInnerUp": 0.2
+     }
+    },
+    "back": {
+     "sal_puffs_faster": {
+      "cheekSquintLeft": 0.15,
+      "cheekSquintRight": 0.15,
+      "eyeSquintLeft": 0.12,
+      "eyeSquintRight": 0.12
+     },
+     "vince_toothpick_stops": {
+      "mouthPressLeft": 0.25,
+      "mouthPressRight": 0.25,
+      "eyeSquintLeft": 0.15,
+      "eyeSquintRight": 0.15
+     },
+     "donnie_grins": {},
+     "donnie_goes_quiet": {
+      "mouthPressLeft": 0.3,
+      "mouthPressRight": 0.3,
+      "browInnerUp": 0.2
+     }
+    }
+   },
+   "autoplaySet": true,
+   "steppedSeconds": 16.102,
+   "atTick": {
+    "tick": 21644,
+    "seed": 2,
+    "autoplay": true,
+    "over": false,
+    "lineId": "F1.33",
+    "lineSince": 21483,
+    "tells": [
+     "donnie_grins"
+    ],
+    "temper": 0,
+    "action": "laugh",
+    "actionSince": 21604,
+    "actionUntil": 21712,
+    "head": [
+     1.0002,
+     1.2805,
+     0.0005
+    ],
+    "eye": [
+     0,
+     1.2,
+     0.9
+    ]
+   },
+   "seat": {
+    "file": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder/stills_grin_pair.s2.t21644.rough.seat.off.png",
+    "bytes": 3332385,
+    "drawSeconds": 37.36,
+    "tickAfter": 21644
+   },
+   "sixteen": {
+    "file": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder/stills_grin_pair.s2.t21644.rough.sixteen.off.png",
+    "bytes": 2214847,
+    "drawSeconds": 8.484000000000002,
+    "tickAfter": 21644
+   },
+   "addsRead": {
+    "tick": 21644,
+    "tells": [
+     "donnie_grins"
+    ],
+    "asThePageHolds": {
+     "cheekSquintLeft": 0,
+     "cheekSquintRight": 0,
+     "mouthSmileLeft": 0,
+     "mouthSmileRight": 0,
+     "mouthPressLeft": 0,
+     "browInnerUp": 0
+    },
+    "asItStood": {
+     "cheekSquintLeft": 0.25,
+     "cheekSquintRight": 0.25,
+     "mouthSmileLeft": 0.35,
+     "mouthSmileRight": 0.35,
+     "mouthPressLeft": 0,
+     "browInnerUp": 0
+    }
+   },
+   "pageLines": []
+  }
+ },
+ "sameNight": true,
+ "differBetweenPages": [],
+ "asNamed": true,
+ "seatSeconds": 54.435,
+ "sixteenCamera": {
+  "place": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aim": [
+   1.0002,
+   1.2405,
+   0.0005
+  ],
+  "fovDegrees": 16
+ },
+ "sixteenSeconds": 63.207,
+ "seconds": 63.226
+}
