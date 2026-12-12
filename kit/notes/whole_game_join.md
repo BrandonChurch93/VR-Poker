@@ -7019,3 +7019,14 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
   film reload red by name (62.73, 62.33 s); headset A, B, B4478, B4561 66 of 66 green. No red off the list; nothing asked; no answer owed.
 - A mail of the third reader at 10:00 PM reached me: it answers a ruling B6775 of the lead to it from its own records by about 10:15 PM. B6775 was not
   sent to me; what it asks is UNKNOWN to me. Nothing for me to do on it.
+
+### The third reader's answer to B6775 set beside my named list (clock read 10:14:11 PM MT Dec 11; root free 1,775 MB)
+- STATED by the third reader (high mail, his clock 10:11:41 PM, from his kept prints, no run): on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, unit each file
+  alone 728 files, 8 red files (24 rows), 1 file stopped (tests/scene.sal.mouth-drawn, green alone after), 2 setup falls green alone; browser whole 83 files,
+  7 red files (9 rows); nights 30 files all passed. B6775 itself was not sent to me; what it asks is UNKNOWN to me.
+- MEASURED by file read, no run (`grep -c` of each of his 17 file names in kit/notes/whole_game_join_tools/red_rows.0743e0b4.print.txt, 1 file; each found;
+  rows 1 to 33 read by eye, lines 12 to 50): his 24 unit rows are my rows 1 to 5, 10, 11, 13, 14 to 23, 24, 25, 30 to 33; his 9 browser rows are my rows
+  6, 7, 8, 9, 12, 26, 27, 28, 29. 33 rows, every one on the list; none off the list. The stopped file and the two setup falls (forehead row, donnie rough)
+  stand in the print as not reds (lines 275 to 279 and the setup faults). The rough reload row stays red by turns, not inside the 33.
+- The print's commit f648a3192cb1eeef00d90940f6c6110ceb3b63c6 is on agent/whole-game (an ancestor of this branch's head; `git merge-base --is-ancestor`).
+- Nothing laid, nothing joined, no load run. Tip held.
