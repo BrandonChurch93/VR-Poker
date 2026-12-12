@@ -1,0 +1,23 @@
+T3 seed 1987: PUSH lines 244 in this print, 244 in P's; byte for byte the same: True; differing lines 0
+T3 seed 2: PUSH lines 132 in this print, 132 in P's; byte for byte the same: True; differing lines 0
+T3 seed 1: PUSH lines 194 in this print, 194 in P's; byte for byte the same: True; differing lines 0
+B6614T seed 1987: the game says a top up on 5 ticks (Donnie 38867, Sal 63131, Vince 68311, Sal 81752, Vince 93678); stacks of a top up at Vince's or Donnie's seat 53
+B6614T seed 2: the game says a top up on 1 ticks (Donnie 47383); stacks of a top up at Vince's or Donnie's seat 18
+B6614T seed 1: the game says a top up on 2 ticks (Vince 28097, Donnie 33399); stacks of a top up at Vince's or Donnie's seat 32
+TOPUP seed 1 Donnie first 33400: 16 stacks (nth 4 to 19); stamps: {'"top up" since 33400 written 33400': 16}; written top up 16; the giver's steps on 16; alone on 0; no answer on every tick on 0; {'touch +24, let go +56': 16}; cut after the start by {28: 16} ticks; ticks ridden {5: 16}; ridden to the let go on 0; hold from the stack at the touch 437.6 to 437.6 mm; longest drawn step 38.8 mm; lands after first by [40] to [40]; no action written ticks [1]; held [0]
+TOPUP seed 1 Vince first 28098: 16 stacks (nth 4 to 19); stamps: {'"top up" since 28100 written 28100': 16}; written top up 16; the giver's steps on 16; alone on 0; no answer on every tick on 0; {'touch +24, let go +64': 16}; cut after the start by {28: 16} ticks; ticks ridden {5: 16}; ridden to the let go on 0; hold from the stack at the touch 243.2 to 243.2 mm; longest drawn step 42.1 mm; lands after first by [42] to [42]; no action written ticks [3]; held [0]
+TOPUP seed 2 Donnie first 47384: 18 stacks (nth 2 to 19); stamps: {'"top up" since 47384 written 47384': 18}; written top up 18; the giver's steps on 18; alone on 0; no answer on every tick on 0; {'touch +24, let go +56': 18}; cut after the start by {24: 18} ticks; ticks ridden {1: 18}; ridden to the let go on 0; hold from the stack at the touch 437.6 to 437.6 mm; longest drawn step 40.2 mm; lands after first by [36] to [36]; no action written ticks [1]; held [0]
+TOPUP seed 1987 Donnie first 38868: 16 stacks (nth 4 to 19); stamps: {'"top up" since 38868 written 38868': 16}; written top up 16; the giver's steps on 16; alone on 0; no answer on every tick on 0; {'touch +24, let go +56': 16}; cut after the start by {24: 16} ticks; ticks ridden {1: 16}; ridden to the let go on 0; hold from the stack at the touch 437.6 to 437.6 mm; longest drawn step 38.9 mm; lands after first by [36] to [36]; no action written ticks [1]; held [0]
+TOPUP seed 1987 Vince first 68312: 19 stacks (nth 1 to 19); stamps: {'"top up" since 68312 written 68312': 19}; written top up 19; the giver's steps on 19; alone on 0; no answer on every tick on 0; {'touch +24, let go +64': 19}; cut after the start by {24: 19} ticks; ticks ridden {1: 19}; ridden to the let go on 0; hold from the stack at the touch 243.2 to 243.2 mm; longest drawn step 42.2 mm; lands after first by [36] to [36]; no action written ticks [1]; held [0]
+TOPUP seed 1987 Vince first 93679: 18 stacks (nth 2 to 19); stamps: {'"top up" since 93680 written 93680': 18}; written top up 18; the giver's steps on 18; alone on 0; no answer on every tick on 0; {'touch +24, let go +64': 18}; cut after the start by {24: 18} ticks; ticks ridden {1: 18}; ridden to the let go on 0; hold from the stack at the touch 243.2 to 243.2 mm; longest drawn step 42.3 mm; lands after first by [37] to [37]; no action written ticks [2]; held [0]
+T4: top-up stacks read 103; written "top up" 103; of those given the giver's steps 103; given steps in all 103
+T5: hold from the stack at the touch on 103 answered stacks: 243.2 to 437.6 mm; within 30 mm on 0
+T6: stacks with a drawn step over 60 mm: 0 []
+T7: answered stacks ridden to the let go (no cut before it): 0 of 103
+✓ |unit| tests/zz_b6651_t.test.ts (3 tests) 434736ms
+✓ seed 1987, the whole night  185031ms
+✓ seed 2, the whole night  102468ms
+✓ seed 1, the whole night  147234ms
+Test Files  1 passed (1)
+Tests  3 passed (3)
+Duration  438.05s (transform 2.44s, setup 0ms, import 3.13s, tests 434.74s, environment 0ms)
