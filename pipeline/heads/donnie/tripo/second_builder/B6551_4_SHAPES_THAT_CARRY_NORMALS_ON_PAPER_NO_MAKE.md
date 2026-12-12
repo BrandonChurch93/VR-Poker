@@ -7056,3 +7056,37 @@ sum_film_ecafd11e.json.
   alone holds a point further off in the box.
 - LA2 (a GUESS): at weight 0.5 the 67 shapes alone hold under 50
   further-off points together.
+
+### Read LA, run 11:08 PM MT, written 11:09 PM MT
+
+MEASURED by my new reader by sum (0da06965a, committed before the
+run) on film ecafd11e, TIER film, NOT FITTED; record b6437/b6776_
+each_shape_alone_at_weights_1_0_5_0_25_with_its_own_row_by_sum_
+film_ecafd11e.json. Heads read back: ecafd11e, 0ede6f9a, scratch
+13409779. NO head file made; no draw. Read against his records in
+this: none holds a shape alone at a part weight with a row.
+
+Each of the 67 shapes ALONE with its own row, lips' box, summed
+over the shapes:
+
+| weight | points moved | over 10, no rows | over 10, its own row | further off | shapes with a point further off |
+|---|---|---|---|---|---|
+| 1 | 33,371 | 16,162 | 0 | 0 | 0 |
+| 0.5 | 33,045 | 9,333 | 2,689 | 229 | 32 |
+| 0.25 | 32,446 | 4,160 | 2,264 | 159 | 30 |
+
+- LA1 HELD (a CHECK): at weight 1 no shape alone holds a point
+  further off (and none over 10).
+- LA2 FELL (a GUESS): at weight 0.5 the 67 shapes alone hold 229
+  further-off points together, not under 50.
+- By a line of my own on that record, NOT a committed reader: the
+  shapes that hold the most at 0.5: mouthClose 23, mouthShrugLower
+  23, viseme_U 18, mouthRight 17, viseme_aa 16, mouthPucker 14,
+  mouthFunnel 13, viseme_CH 12. The scratch's nine, each alone:
+  0 further-off points together at 0.5 and 3 at 0.25.
+- So on paper: each of the scratch's nine shapes alone holds next
+  to none at these weights; the scratch's 147,399 further-off
+  point-frames come in frames where they stand with other shapes
+  or at other weights. Which of the two: NOT READ. No cause
+  supposed.
+- Tally: 469 cells, 111 not held, 4 not judged.

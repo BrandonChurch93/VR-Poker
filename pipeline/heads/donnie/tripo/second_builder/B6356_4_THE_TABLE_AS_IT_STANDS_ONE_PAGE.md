@@ -1513,6 +1513,15 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   Nothing MET.
 - Tally: 467 cells, 110 not held, 4 not judged.
 
+138. Added 11:09 PM MT: LA read by sum, NO head file made (new reader
+  0da06965a; record b6437/b6776_each_shape_alone_at_weights_1_0_5_
+  0_25_with_its_own_row_by_sum_film_ecafd11e.json): LA1 held; LA2
+  FELL. Each of the 67 shapes ALONE with its own row, lips' box,
+  further-off points summed over the shapes: weight 1: 0; weight
+  0.5: 229 (in 32 shapes); weight 0.25: 159 (in 30). The scratch's
+  nine, each alone: 0 at 0.5, 3 at 0.25. Why: NOT READ. Nothing MET.
+- Tally: 469 cells, 111 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
