@@ -1,0 +1,51 @@
+Paper of Mail 499, made at 7:08:16 PM MT Dec 11 (clock read).
+Mail 499, the second mouth's builder to the lead, on B6650. The fit in /tmp is made; the one draw is made. Nothing offered, merged or laid.
+
+RED AND MISSES FIRST
+RED on the trial's draw, by place: 1, 5, 8, 9, 12 left, 13, 15. Row 7 is green on the trial; it is RED on the base. No green row turned red. No red row off my lists. The base is as it was: rows 1, 5, 7, 8, 9, 12 left, 13, 15 RED.
+M1. No mail went at 6:32 PM. Mail 498 said one would. I ended that turn at rest and took none until B6650.
+M2. c134 and c135 said the trial's stored normals differ from the base's at 466 rows. That was my measure: it reads 90 degrees for a normal of length 0. c136: 0 rows differ, number by number. Two of my word files (b6650.words.2.txt, b6650.words.3.txt) carry the wrong line.
+M3. Mail 498 named the road "fit_mouth.py, teeth_nodes.py, the tone". The road that gives the base byte for byte is make_piece.py, fit_mouth.py, teeth_nodes.py. I used that one.
+M4. c132's carry by rest place (Mail 498) said no step at row 1's px. The fit shows a step at 19 of 19 and 7 of 7 px.
+M5. Forecasts missed: R3 (711 rows take a step, forecast 400 to 700; median 10.6 degrees, forecast under 10), D3 and D4 (row 7 turned green), V1, V2. Held: K1 to K5, R4, R5, D2, D6, V3.
+M6. One print of mine failed on a command this machine lacks (rev). Nothing lost.
+
+THE FIT, MEASURED (bash b6650_make.sh 20; 6:52:14 to 6:53:50 PM; print b6650.make.out)
+- The tool's four files are bcbbbe7c's by blob. The fit file is the base's (6f35b0bf).
+- Control on the head my piece is fitted to: 1b847a62, 7,732,964 B, the base film byte for byte. Deleted.
+- Trial on the scratch head (13409779): make_piece, fit, nodes all ended at 0. teeth_nodes.py took it.
+- Files, all in /tmp/l11: s6650.film.glb 7,797,240 B (sha256 6a754a5a; 64,276 B more than the base); s6650.film.json 20,085 B; s6650.film.fit.log 15,885 B; s6650.film.nodes.json 523 B; s6650.film.piece.log 299 B; s6650.film.log 271 B; s6650.film.done 5 B. The tool's copy /tmp/l99/s6650tool, 2 MB. The fetch /tmp/h6640, 18.7 MB.
+
+THE TRIAL BY FILE (c134.py, c135.py, c136.py, c137.py; prints c134.out to c137.out; sums are BY SUM, not drawn)
+- Its head is the base's row for row: 12,499 rows, same triangles, same rest places, same stored normals (0 rows differ).
+- The one difference in the head's draw: the nine shapes' NORMAL steps. At the hold, by the page's weights, 711 rows take a step: 630 skin, 81 of my piece's parts (the lip's loop has 81 points; whether the same rows: NOT DONE).
+- The trial's other draws against the base's: NOT DONE.
+- Found beside: the fit's input holds 466 head rows with a stored normal of length 0; my fit carries them. They stand in a band at rest x -61 to 60, y -6 to 4, z -9 to -2 mm, outside my fit's box; 1,109 of 22,333 triangles use one. It is the head's file. What the page draws there: UNKNOWN.
+
+THE DRAW, MEASURED (bash t17_chain.sh s6650 /tmp/l11/s6650.film.glb; 6:54:58 to 7:04:53 PM; print page_s6650.film.log)
+My page test as it stands at bcbbbe7c, no probe, no still. 7 failed, 9 passed, 586 s, no time-out. Row 1 took 380 s of its 480 s. Lowest disk 3,130 MB, memory never under 4,300 MB at my reads.
+The rows' own prints, trial beside base (page_c126.film.log):
+- Row 1: 19 dark px in 7 columns; base 33 in 15. RED.
+- Row 7: green; base RED at 1.058 against the copy's 0.986. A green row prints no number.
+- Row 8: lip's top band 165, its box 153.8, 1.073 against the copy's 1.18; base 160.7, 151, 1.064. RED.
+- Row 12: end tenths 0.668 left, 0.668 right; base 0.673, 0.668. Left RED.
+- Row 13: corners 0.076 and 0.101, the row 0.823; base 0.076, 0.096, 0.828. RED.
+- Row 15: hollow 31 and 27; base 38 and 27. RED.
+- Rows 5 and 9: the base's numbers. RED.
+So the page takes the shapes' normals on film: the head's draw differs from the base's in nothing else by file.
+
+NOT DONE, by name
+- No still of the trial: which columns of row 1 are dark is not read.
+- Row 7's number on the trial.
+- The trial's other draws against the base's.
+- The rough tier: no trial made, none drawn.
+- Far dots on the trial; my other tests on the trial.
+- Whether the 81 rows of my piece that take a step are the loop's.
+
+UNKNOWN: why the 7 px at the +x end are dark; why box x 255 falls; the cause of columns 132, 154, 179; why the sum's pupils stand 8 px inside the picture's; which side departs from the copy on rows 5, 7, 9, 12 left; what the page draws at the 466 rows.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green is on a head NOT FITTED by its owner's word, placed nowhere; it meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the 7 px not found.
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No mail to either owner.
+
+NEXT: at rest, no process open. I take no turn until your word, so no mail comes from me before it. The files stay in /tmp until you say.
