@@ -1,0 +1,43 @@
+join1_shadow_words.txt -- THE WORDS AND THE FORECAST of the ONE page run granted by the lead's B6878 (2): two draws with the seat's
+top light's shadow taken out, on a copy of the export. Clock read 1:09:55 AM MT, Dec 12, 2026, before writing. By
+/root/vince_head_second. Written and pushed before the drawer's file (join1_shadow.sh) and the reading tool (join1_shadow_px.py)
+exist. Nothing is started by this file. The paper it follows: join1_three_run_paper.txt (commit 2a279b0f).
+THE TERMS (B6878 (2)), as this run keeps them:
+ - the copy of the export /tmp/vh/tip lies in /dev/shm/tipcopy (cp -a; its node_modules is a link to /tmp/vh/game/node_modules and
+   is copied as a link). The export itself and the clone are not written.
+ - config/look.json of the export and of the clone are not touched: sha256 of each is printed before the copy and after the draws.
+ - the one key lightGroups.lamp.men.top.shadow is taken out of the COPY's config/look.json alone; the lines taken out are printed
+   whole, and one check says that the copy's file reads as the export's with that key deleted and nothing else changed.
+ - the approved check (status of references/approved and the 15 lines) is read before the start. The copies of approved pictures the
+   page needs are laid as before (from /tmp/vh/game, under /dev/shm/vh_appr_t11, one link in the COPY) and deleted after the draws.
+ - one process at a time; no start under 1,640 MB free on root; scratch emptied and free memory and disk printed before each draw.
+ - each draw is ended from outside at 367 s (1.25 times 294 s, the longest of the three draws of Dec 11 at the laugh: 268, 269 and
+   294 s; under the 370 s of the order). The drawer's command is join1_draw7.sh's letter for letter but for that stop, the head and
+   the out folder. First the standing film file (the clone's public/assets/men/vince-head.film.glb, by --head as in the fourth
+   draw), then the made file (the seven left, /dev/shm/join1/pair/). Stills to /dev/shm/join1/S_off and /dev/shm/join1/M_off.
+ - if the drawer does not run from the copy (exit not 0, or stopped at 367 s, or not six stills), STOP at that line: nothing is
+   changed to make it run, the second draw is not started if the first fell, and the lead is mailed.
+ - the copy is deleted after the stills are read, with the MB of /dev/shm before and after printed. No third draw.
+THE FORECAST (written before any of it is run; not reworded after):
+ N1 the copy takes 380 to 440 MB of /dev/shm by df (the export reads 407 MB by du) and 0 MB of root (within 1 MB).
+ N2 the copy's look.json parses, holds no lightGroups.lamp.men.top.shadow, and equals the export's with that key deleted; the
+    export's and the clone's look.json read the same sha256 before and after.
+ N3 the drawer runs from the copy: both draws exit 0 with six stills each. NEVER TRIED before this run.
+ N4 each draw takes 260 to 300 s. Memory's low while a draw runs: not under 2,900 MB free (a start near 6,900 MB, less the copy in
+    /dev/shm, less up to 3,300 MB taken by a draw).
+ N5 the draws take 0 MB of root (within 1 MB) and under 10 MB of /dev/shm each. NOT KNOWN: whether the page's server writes a cache
+    through the copy's node_modules link into /tmp/vh/game/node_modules, which lies on root; the tool counts the files newer than
+    its start under /tmp/vh/game/node_modules/.vite and prints root's free before and after each draw.
+ N6 the change is seen by the page: each of the standing file's three seat stills with the shadow out is NOT byte for byte the
+    fourth draw's (/dev/shm/join1/S_film, shadow on). If one is byte for byte the same, the run says nothing of the top light's
+    shadow at that tick and the print says so.
+ N7 THE QUESTION (no bar): with the top light's shadow out, the seat's stills of the two files differ in 0 px at ticks 60 and 70
+    (so px 612,374 and 603,369 draw one colour on both), and in 0 or 1 px at tick 18 (px 605,368, where the standing list has the
+    joining triangle 37954 in sight at 1 of 16 places). The close stills differ in 0 to 10 px each (shadow on: 3, 9 and 7 px).
+ N8 the reading tool ends under 10 s with a peak under 400 MB and writes nothing.
+WHAT EACH OUTCOME WOULD SAY (from the paper, unchanged): if the three px draw the same on both files with the top light's shadow
+out, the top light's shadow is the cause there. If they still differ, it is not: what is left is the lamp's shadow or the page's own
+sample places. Neither outcome moves a bar, a pin or a row; nothing is made, placed, offered or laid.
+A MISS OF MINE, said here: join1_page_cost_paper.txt (6c42480c) says of the fourth draw's print "its low not printed" and
+join1_three_run_paper.txt (2a279b0f) says a draw takes 2,430 MB of memory at the most. The fourth draw's print does print its low:
+3,607 MB free from 6,905 MB before, so 3,298 MB taken. N4 above is written with that number.
