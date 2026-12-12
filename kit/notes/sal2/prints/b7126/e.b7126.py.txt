@@ -1,0 +1,24 @@
+# B7126 (3): the rest edge at 9.278x on the new copy: which edge, beside which place set back, and whether a smaller set-back of that one place would clear it. In memory; no make; writes nothing.
+import sys, os, time, json, numpy as np
+sys.argv = ['x', 'read']
+exec(open('/dev/shm/b7120/t/s.b7120.py').read().split("if _M == 'find':")[0].replace('K7120 ', 'K7126 '))
+T0 = time.time(); mvj = json.load(open(MJ)); S = sorted(mvj['points']); F = mvj['floor_mm'] / 1000.0; NP = moved_to(set(S), F)
+e = np.unique(np.sort(np.concatenate([tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [2, 0]]]), axis=1), axis=0)
+def ratios(X):
+    la = np.linalg.norm(P[e[:, 0]] - P[e[:, 1]], axis=1); lb = np.linalg.norm(X[e[:, 0]] - X[e[:, 1]], axis=1); ok = (la > 1e-9) & (lb > 1e-9); r = np.ones(len(e)); r[ok] = np.maximum(lb[ok] / la[ok], la[ok] / lb[ok]); return r, la, lb
+r, la, lb = ratios(NP); k = int(np.argmax(r)); i, j = int(e[k, 0]), int(e[k, 1]); mn = 1000 * np.linalg.norm(NP - P, axis=1); mo = 1000 * m0
+fc = [int(f) for f in np.flatnonzero((tri == i).any(axis=1) & (tri == j).any(axis=1))]; top = np.argsort(-r)[:4]
+out('EDGE the worst rest edge of the new copy: points %d and %d; at %s and %s mm (committed rest); %s mm at the committed rest, %s mm on the new copy, %.3fx; point %d set back %s mm (old copy %s; one of the 22: %s), point %d set back %s mm (old copy %s; one of the 22: %s); on %d triangle(s), a vest face by the gate: %s; the next three edges: %s' % (i, j, mm(P[i]), mm(P[j]), f2(1000 * la[k]), f2(1000 * lb[k]), r[k], i, f2(mn[i]), f2(mo[i]), i in S, j, f2(mn[j]), f2(mo[j]), j in S, len(fc), [bool(VG[f]) for f in fc], ', '.join('%.3fx' % r[q] for q in top[1:])))
+back = i if mn[i] > mn[j] else j; oth = j if back == i else i
+grp = [q for q in S if np.linalg.norm(P[q] - P[back]) <= 1e-5]
+out('EDGE the place set back: point %d and the %d point(s) of the 22 on the same rest place (%s); its neighbour %d stands %s mm set back; other edges over 1.5 times: %d' % (back, len(grp) - 1, ' '.join(map(str, grp)), oth, f2(mn[oth]), int((r > 1.5).sum()) - 1))
+tab = []; best = None
+for fmm in range(34, -1, -1):
+    X = NP.copy()
+    for q in grp: X[q] = P[q] + nrm[side[q]] * max(m0[q], fmm / 1000.0)
+    rr, _, _ = ratios(X); U = under(X); nw = set(U) - B47
+    tab.append('%d:%.2fx/%d/%d/%d' % (fmm, rr[k], int((rr > 1.5).sum()), len(U), len(nw)))
+    if best is None and (rr > 1.5).sum() == 0: best = (fmm, len(U), len(nw), rr.max())
+out('EDGE that one place held to a lesser floor (floor mm: that edge / edges over 1.5 times / drawn corners under at weight 1 / of them not of the 47): %s' % ' '.join(tab))
+out('EDGE the greatest floor of that one place with no rest edge over 1.5 times: %s' % ('%d mm (it stood %s mm on the old copy): corners under at weight 1: %d, not of the 47: %d; most %.3fx' % (best[0], f2(mo[back]), best[1], best[2], best[3]) if best else 'none down to 0 mm'))
+out('SECONDS %.1f' % (time.time() - T0))

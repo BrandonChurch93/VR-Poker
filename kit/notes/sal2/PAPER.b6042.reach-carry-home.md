@@ -6551,6 +6551,37 @@ NOT DONE by name: a second still; the rows of record on the new copy; a second m
 KEPT under /tmp, in no commit: /tmp/b7105/sal-body.rough.glb (4.4 MB); /tmp/b7110/men/ (11 MB); /tmp/b7120/men/sal-body.rough.glb (4.4 MB).
 Guard: no hash, count or name in B7120 differs from my paper.
 
+## 88. B7126: a second still sought (none found within the cap); the two rows of record on the new copy; the rest edge at 9.278x (Dec 12, written 11:52 AM MT)
+
+Root 2148 MB free (MEASURED: df -m /). Forecast pushed first: 7279b4b8 (WORDS.b7126-second-still-rows-edge.md). Nothing made, baked, built, named, offered, laid, joined or mended; the committed file and the body's build untouched; the three files kept under /tmp untouched.
+
+MISSES AND SLIPS FIRST
+- (1) no such tick within the cap (I gave it 5 in 10). The play ran 153.9 s against the cap of 150 s (the last still ended 3.9 s past it): my slip of the loop's test, said here.
+- (1) the page's weight does not follow a step alone (0.0000 after the step to tick 350, 1.0000 after a still there), so the way fell to its second branch: a still every 5 ticks. Ticks between were not tried. The hand-bone pre-test was never used (passed over: 0).
+- (1) the print keeps the first 12 tries only (ticks 355 to 410); of the other 19 (415 to 505) the count alone is kept: none read weight 1. My script's miss.
+- (1) root's low 6 MB under its start, forecast 2.
+- (3) forecast missed on four of five lines: the place stood 2.86 mm set back on the old copy (I said 0); its neighbour stands 3.47 mm set back (I said still); it clears at 10 mm (I said 6 mm or less); the count does not rise (I said above 19). Met: the rest edge is 3.00 mm (I said 3 to 6).
+
+(1) ONE rough page, bound 300 s, 163 s in all, exit 0, root before 2,158, low 2,152 (MEASURED: bash /dev/shm/b7126/d2.sh; prints draw.log, draw.json)
+- The copy served 1 time, 4,391,260 bytes; the body on the page against the copy's rest places 0.000 mm at points 4681, 4997, 6204. Night 26, eye 0,1200,900, fov 70, 1280x960.
+- 33 stills drawn, 31 tried for a keep (ticks 355 to 505 by 5). The page's own weight read 1.0000 at 4 of the 31: ticks 355, 360, 365, 370 (action "sip"); 0.2200 at 375; 0.0000 at 380 to 410; under 0.9999 at each of 415 to 505.
+- Colour at the px of point 6,204 / point 7,255 at the four ticks of weight 1: 355: 255,175,144 / 244,155,123; 360: 240,147,115 / 203,109,82; 365: 195,117,110 / 201,124,114; 370: 180,108,104 / 133,96,55. Each is a skin colour by the rule said first (red 120 or more, red over green and over blue by 30 or more).
+- RESULT: NO SUCH TICK within the cap; nothing kept, no still file written. Not started again. What stands before the px at those ticks (hand, chin or other): NOT READ. The drawn look of the wing's point against the vest stays UNKNOWN.
+
+(2) The two rows of record on the new copy, as they stand, one start each, FACES_BODY_DIR=/tmp/b7126/men (rough aad58c49..., film e173dd0d... the committed one), FACES_HEAD_DIR=public/assets/men (MEASURED: bash /dev/shm/b7126/u.sh <file> <bound> <tag>; prints r1.txt, r2.txt)
+- tests/scene.sal.collar-yield-edges.test.ts: 2 of 2 green, 3 s (bound 61), root before 2,158 low 2,145. Rough: 1,520 active edges, worst 6429-6430 4.11 to 4.40 mm, 1.070x. Film 1.011x.
+- tests/scene.sal.pitch30-clearance.test.ts: 2 of 2 green, 44 s (bound 101), root before 2,148 low 2,143. Rough look-cards: jaw to collar 10.62, jaw to tie 30.91, cigar to chest 62.69 mm; laugh: 8.62, 20.84, 89.11 mm. Film (the committed file): 6.94 / 4.44 mm jaw to collar.
+- Each number equals the 28 mm copy's and the forecast. Neither row reads the 22 moved points' rest edge: the edges row measures weight 1 against the file's own rest.
+
+(3) The rest edge at 9.278x (python, in memory, no make; 2 s; MEASURED: bash /dev/shm/b7126/e.sh read; print read.txt; counts by nearest eye RECKONED)
+- Which: the edge between points 4998 and 5001, at (-77.4, 989.2, 210.1) and (-77.6, 990.5, 212.8) mm, on 1 triangle, a vest face by the gate: 3.00 mm at the committed rest, 27.83 mm on the new copy. The next edges: 1.327x, 1.314x, 1.314x.
+- Beside which place: point 5001's (points 4870, 4996, 5001 on one rest place, of the 22), set back 34.00 mm (2.86 on the 28 mm copy); its neighbour 4998 is not of the 22 and stands 3.47 mm set back.
+- A smaller set-back of that one place clears it: held to 10 mm the edge reads 1.34x, no rest edge over 1.5 times (most 1.335x), corners under at weight 1: 19, not of the 47: 0. By the mm: 34 to 11 mm: 9.28x to 1.66x (over); 10, 9, 8 mm: 1.34x, 1.02x, 1.37x (clear; count 19, 20, 20); 7, 6, 5 mm: 2.02x, 2.37x, 1.73x (over, the edge shorter than its rest); 4 mm and under: 1.14x to 1.19x (clear; count 22). At 33 to 21 mm the count is 20 with 1 not of the 47. No make of it.
+
+KEPT under /tmp, in no commit: /tmp/b7105/sal-body.rough.glb; /tmp/b7110/men/; /tmp/b7120/men/sal-body.rough.glb (the three, as they were); NEW /tmp/b7126/men/ (11 MB: a copy of the new copy as rough, a copy of the committed film).
+NOT DONE: a second page; a make of the 10 mm set-back; a crop (no still kept).
+Lists as they stand: unchanged. B1 NOT MET by its letter on nights 14 and 27. Row E MET by print on rough and no more than that. Row (i) green on nights 3 and 7 alone. Found, not mended: the 34 corners; the rest edge at 9.278x.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -6842,3 +6873,5 @@ ADDED Dec 12 (section 85, B7105): the reader's own count of rough's wing corners
 ADDED Dec 12 (section 86, B7110): the two rows of record on the collar run on the scratch copy of rough (28 mm): both green, 4 of 4, 42 s; neither looks at the vest's neck against the wing. In play the collar's weight is 0 at rest and 1 through the look at his cards (man.ts 2747 to 2770). The rise of drawn corners under at weight 1 on the copy (81 against 47) is 34 corners near the wings' points, under by 4.56 mm at most, before each a half-moved, tilted face of the run-out (python, nearest eye, RECKONED). How it reads drawn: UNKNOWN. Lists as they stand: unchanged.
 
 ADDED Dec 12 (section 87, B7120): for the six half-moved faces no floor of 28 mm or under brings the 34 corners out; 22 points held to at least 34 mm do (python, nearest eye, RECKONED): drawn corners under at weight 1: 19 of 364 on the new scratch copy (/tmp/b7120/men, in no commit); the wing's own points stay under at weight 1 (2.39 and 2.20 mm); one rest edge 9.278x against the committed rest. ONE still drawn of that copy from the seat at the page's own weight 1 (tick 350, a sip): a hand stands before both wing points, so the drawn look of the wing's point against the vest stays UNKNOWN. Lists as they stand: unchanged.
+
+ADDED Dec 12 (section 88, B7126): a second still of the new copy was sought at the page's own weight 1 with no skin colour at the two wing px: none found within the cap of 150 s (weight 1 at ticks 355 to 370 alone of 31 tried to tick 505; skin colour at both px at each), nothing kept, not started again; the drawn look of the wing's point against the vest stays UNKNOWN. The two rows of record on the new copy: 4 of 4 green (rough edges 1.070x; jaw to collar 10.62 and 8.62 mm). The rest edge at 9.278x is 4998-5001 (3.00 to 27.83 mm), beside the place of point 5001 set back 34 mm; that one place held to 10 mm reads 1.34x with the count at 19 (python, RECKONED), no make. Lists as they stand: unchanged.

@@ -1,0 +1,19 @@
+#!/bin/bash
+# B7126 (2): ONE unit start of ONE row of record, as it stands, with FACES_BODY_DIR=/tmp/b7126/men (the new copy of B7120 as rough, the committed film beside it).   u.sh <test file> <bound s> <tag>
+T=$1; BND=$2; TAG=$3
+cd /home/user/workspace/vr; S=/tmp/k/b6013/state; O=/dev/shm/b7126/f; mkdir -p $O
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+disk() { df -m / | tail -1 | awk '{print $4}'; }
+st() { echo "$* | status $(git status --short | wc -l) disk $(disk) $(now)" >> $S; }
+[ -z "$(git status --short)" ] && [ "$(git rev-parse HEAD)" = ff16c96a485b0334fda4c5d30cebbd7f64983f07 ] || { st "B7126-$TAG TREE NOT AT REST, no start"; echo NOSTART > $O/$TAG.done; exit 1; }
+[ "$(pgrep -fc 'vitest|chrome|chromium|vite')" = 0 ] || { st "B7126-$TAG ANOTHER PROCESS RUNS, stopped"; echo NOSTART > $O/$TAG.done; exit 1; }
+d=$(disk); [ "$d" -lt 1640 ] && { st "B7126-$TAG NO START: root $d under 1,640"; echo NOSTART > $O/$TAG.done; exit 1; }
+L=$O/$TAG.low; echo $d > $L; ( while :; do x=$(disk); [ "$x" -lt "$(cat $L)" ] && echo $x > $L; [ "$x" -lt 1600 ] && pkill -f vitest; sleep 1; done ) & W=$!
+mkdir -p /tmp/b7126/men; [ -e /tmp/b7126/men/sal-body.rough.glb ] || cp /tmp/b7120/men/sal-body.rough.glb /tmp/b7126/men/sal-body.rough.glb; [ -e /tmp/b7126/men/sal-body.film.glb ] || cp public/assets/men/sal-body.film.glb /tmp/b7126/men/sal-body.film.glb
+sha256sum /tmp/b7126/men/*.glb | cut -c1-16,65- > $O/$TAG.sums.txt
+t0=$(date +%s)
+FACES_BODY_DIR=/tmp/b7126/men FACES_HEAD_DIR=public/assets/men timeout $BND npx vitest run $T --project unit > $O/$TAG.log 2>&1; e=$?
+sed 's/\x1b\[[0-9;]*m//g' $O/$TAG.log > $O/$TAG.txt
+kill $W 2>/dev/null
+st "B7126-$TAG $T on the new copy (FACES_BODY_DIR=/tmp/b7126/men) on $(git rev-parse --short=8 HEAD) EXIT $e, $(( $(date +%s) - t0 )) s, bound $BND, disk before $d low $(cat $L)"
+echo "DONE exit $e" > $O/$TAG.done

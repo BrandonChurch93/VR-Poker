@@ -1,0 +1,17 @@
+K7126 DRAW rough ready 6.3 s; patched 1; the copy served 1 time(s), 4391260 bytes
+K7126 DRAW night 26: autoplay true; played and drawn in 153.9 s (cap 150 s); last tick 505; ticks stepped past 350: 155; of them with the page's own weight at 1.0000: 4; passed over for a hand bone within 45 px before a point: 0; stills drawn 33, of them tried for a keep 31; eye 0,1200,900 fov 70; picture 1280x960
+K7126 DRAW the weight after a step alone to tick 350: 0.0000; after a still there: 1.0000; at tick 0 0.0000; the weight follows a step alone: false; hand bones found 26 (hand_L, index_1_L, index_2_L, index_3_L, middle_1_L, middle_2_L)
+K7126 DRAW the body on the page against the copy's rest places (mm apart): point 4681: 0.000; point 4997: 0.000; point 6204: 0.000; the copy served 1 time(s); meshes carrying the weight 1 (sal_body, 7601 points)
+K7126 DRAW not kept: tick 355 action "sip" weight after 1.0000 nearest hand bone -1 px: colour at point 6204 255,175,144; at point 7255 244,155,123
+K7126 DRAW not kept: tick 360 action "sip" weight after 1.0000 nearest hand bone -1 px: colour at point 6204 240,147,115; at point 7255 203,109,82
+K7126 DRAW not kept: tick 365 action "sip" weight after 1.0000 nearest hand bone -1 px: colour at point 6204 195,117,110; at point 7255 201,124,114
+K7126 DRAW not kept: tick 370 action "sip" weight after 1.0000 nearest hand bone -1 px: colour at point 6204 180,108,104; at point 7255 133,96,55
+K7126 DRAW not kept: tick 375 action "sip" weight after 0.2200 nearest hand bone -1 px: colour at point 6204 203,143,99; at point 7255 70,34,36
+K7126 DRAW not kept: tick 380 action "sip" weight after 0.0000 nearest hand bone -1 px: colour at point 6204 192,132,89; at point 7255 188,128,85
+K7126 DRAW not kept: tick 385 action "sip" weight after 0.0000 nearest hand bone -1 px: colour at point 6204 191,130,87; at point 7255 167,109,69
+K7126 DRAW not kept: tick 390 action "sip" weight after 0.0000 nearest hand bone -1 px: colour at point 6204 191,130,87; at point 7255 167,109,69
+K7126 DRAW not kept: tick 395 action "sip" weight after 0.0000 nearest hand bone -1 px: colour at point 6204 198,138,94; at point 7255 177,117,76
+K7126 DRAW not kept: tick 400 action "sip" weight after 0.0000 nearest hand bone -1 px: colour at point 6204 180,121,79; at point 7255 203,143,99
+K7126 DRAW not kept: tick 405 action "sip" weight after 0.0000 nearest hand bone -1 px: colour at point 6204 200,140,96; at point 7255 164,106,67
+K7126 DRAW not kept: tick 410 action "sip" weight after 0.0000 nearest hand bone -1 px: colour at point 6204 203,143,99; at point 7255 170,111,71
+K7126 DRAW NO SUCH TICK within the cap: nothing kept

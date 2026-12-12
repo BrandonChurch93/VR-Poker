@@ -1,0 +1,16 @@
+
+ RUN  v4.1.12 /home/user/workspace/vr
+
+stdout | tests/scene.sal.collar-yield-edges.test.ts > B1911 (3): Sal collarYield edge-length ratio stays <= 1.5x at full weight on both tiers > rough: no collar/tie-top edge exceeds 1.5x rest length at collarYield = 1.0
+MEASURED B1911(3) rough collarYield edges: targets=1 activeEdges=1520 worst=sal_body[6429-6430] rest=4.11mm full=4.40mm ratio=1.070x (disp=14.14/16.43mm)
+
+stdout | tests/scene.sal.collar-yield-edges.test.ts > B1911 (3): Sal collarYield edge-length ratio stays <= 1.5x at full weight on both tiers > film: no collar/tie-top edge exceeds 1.5x rest length at collarYield = 1.0
+MEASURED B1911(3) film collarYield edges: targets=2 activeEdges=14175 worst=sal_tie[521-577] rest=9.03mm full=9.13mm ratio=1.011x (disp=22.02/17.18mm)
+
+ ✓  unit  tests/scene.sal.collar-yield-edges.test.ts (2 tests) 258ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  18:49:54
+   Duration  1.39s (transform 726ms, setup 0ms, import 947ms, tests 258ms, environment 0ms)
+
