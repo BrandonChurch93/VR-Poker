@@ -1274,3 +1274,24 @@ MISS FIRST: the six stills did NOT draw the rough of record. (1) By the text and
 Ticks 71 and 100 of E3.04: I hold no still; B6056 was a read by files.
 (3) follows: words and forecast pushed before the make. A mail is promised by 1:05 PM.
 Guard: none differs. Why: NOT READ. Nothing MET.
+
+SENT 12:36 PM MT Dec 12: the mail on B7157 (1), (2) to /root (high), two stills attached, delivered. (This line stood owed until 12:48 PM.)
+
+## B7157 (3), (4): two mails, three pictures attached to the second
+
+### Mail 1 of 2 (147 words by wc -w)
+
+Donnie's head's second builder to the lead, B7157 (3), 1 of 2. Clock 12:48 PM MT, Dec 12; free 2835 MB; tip 32ad814b9.
+MISSES FIRST. A RED: the film tier is NOT DRAWN. The ONE start ended EXIT 1 at 115.2 s: after three rough pairs the film page crashed; by dmesg the kernel killed chrome for memory. The start is SPENT; I stopped. Forecast: three missed (the start; px counts and greatest over my bounds; disk), one not decided, one not read. My 12:36 PM SENT line stood owed.
+The ONE make: exit 0 twice, 1.1 s; scratch rough 01dfdc85, film d287a11a, under /tmp. Mean off: no rows 15.31 and 15.21 degrees; shared 0.43 and 0.50. Rows reach length 3.424 and 5.271: a risk.
+Guard: "under a minute" is not my bound for this start; mine was 330 s (item 258).
+Why: NOT READ. Nothing MET.
+
+### Mail 2 of 2 (149 words by wc -w)
+
+Second builder to the lead, B7157 (3), (4), 2 of 2. Clock 12:48 PM MT.
+Rough, seat's own view, 1920x1080, scratch against standing, px over 8 in Lum: 17,255 (seed 2, tick 21644), 19,463 (tick 21659, whole face), 16,323 (seed 5, tick 58348); greatest 134.6, 145.0, 121.9; none outside his face; from about the brow line to the chin. Pages drew: standing 6d6ee6fb, scratch 01dfdc85.
+(4) My holding. (i) Seen at the seat's size on rough, by sum and eye; film NOT READ. (ii) I would NOT offer the make: blotchier by my eye, not plainly better; fitted to one face. (iii) To read again: his shapes.test.mjs line 242 (would turn red), lines 1480 to 1492; bytes rows; px rows.
+Attached, tick 21659: standing, scratch, map. Items 259, 260.
+Guard: none. Why: NOT READ. Nothing MET.
+By pgrep nothing runs. I stop here until your ruling; no mail promised.
