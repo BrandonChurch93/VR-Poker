@@ -1,0 +1,27 @@
+B7117 (2): words, forecast and bound, pushed before the start. Written after the read by file (1) of 11:35:27 AM.
+
+WHAT THE READ SHOWED (c238): my page tool holds the scene's root and THREE, no renderer. The page sets renderer.shadowMap.enabled in src/capture/api.ts line 179.
+ lights.ts sets castShadow again as it runs (lines 1052 and 1074), so a castShadow set false by my tool would not hold.
+ What my tool reaches with no src line: each light's shadow.intensity, and receiveShadow on the draws of his head.
+
+THE ONE PAGE START: bash /tmp/l99/c239.sh 40 c239p /tmp/l99/c236p.npmlogs.after.txt
+ c239.sh is c236.sh through c239.sed. Its page tool c239.gen.mjs is c229.gen.mjs through c239.gen.sed: three places change.
+  After line 78: every light of the scene that has a shadow gets shadow.intensity 0; every draw under donnie_head_mount gets receiveShadow false.
+  After line 115 (the picture): both are read back and kept in the answer under the key c239.
+  Line 260: the answer carries that key.
+ The film tier, the standing film alone (1b847a62d9b9, handed to the page; the tree's own head has the same bytes). No src line. No line of lights.ts touched.
+ The made tool is not loaded dry and not checked by node before the start: no such run is in the grant. If it does not parse, the start ends at once with no page; I say so.
+ BOUND: 300 s by the tool's own watcher. Gates of my paper: start 1,640 MB memory and 3,250 MB disk; stop 1,600 and 3,050. npm_config_logs_max=1000.
+ The run tree goes to bcbbbe7c and back to 4afd7ee6 by checkout alone. It does not go a second time.
+ The tool names its answer c239p.second.json; it is the standing film's with shadows off.
+
+FORECAST, both counts and whether the check turns:
+ If the dark is shadow: left 27 to under 10; right 38 to 15 or fewer (the px by the rim keep the skin's normal and may stay dark).
+ If it is tone or the light's own strength: both stay, right 38 and left 27, the px at their very Lum.
+ Which of the two: UNKNOWN. Whether the check turns: I forecast it does not turn; its limit is 0 and I expect dark px to stand at the right either way.
+ The control: the read-back must show shadow.intensity 0 on the lights and receiveShadow false on his head's draws after the picture. If it does not, the switch did not hold and the counts say nothing.
+ If no px of either patch differs from the standing film's kept answer though the read-back holds: no shadow of a light's map falls in the patches; what a shader's own term does is then still UNKNOWN.
+ The start: about 215 s; rc 0; lowest disk about 3,450 MB; npm's logs 30 to 31; the run tree back at 4afd7ee6 with 0 status lines.
+
+STANDING: the hold's first check RED on both tiers by name, found, not mended; rows 7 and 8; nothing MET; no src line; no change at my fit tool; nothing named, offered, laid, joined or deleted; no limit moved; no test changed; the trial stays where it is.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
