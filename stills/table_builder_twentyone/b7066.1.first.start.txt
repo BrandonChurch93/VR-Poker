@@ -1,0 +1,17 @@
+B7066 (1): THE FIRST START ON SEED 3, AND A FALLEN FORECAST,
+WRITTEN AND PUSHED BEFORE THE SECOND START
+The table's second builder, 9:38 AM MT, Dec 12, 2026 (clock read).
+MEASURED by me; NOT CAST by the first table. Headset: UNKNOWN.
+
+ The top 0743e0b4, seed 3: bash /tmp/b7066.1.sh top, 9:37:03 to
+ 9:38:12 AM, 69 s by the wall, bound 75 s, exit 0, 1 passed;
+ available column at the least 6,659 MB (forecast 6,400 to
+ 6,700). Home 7a5b884d, 0 changes.
+ FELL, the worse side: the time. I wrote 40 to 65 s; it is 69 s,
+ 6 s inside the bound. The night of seed 3 is longer: ways found 63,
+ ticks drawn 5292, the night stepped to tick 101814
+ (seed 2: 45 ways, 3,780 ticks drawn, tick 71,492).
+ For the second start I now write 64 to 74 s. It may end by its
+ bound of 75 s alone; if it does, with no reading, it goes once
+ more at 112 s as the forecast at b237c0b2 says.
+ No count is made before the second start.
