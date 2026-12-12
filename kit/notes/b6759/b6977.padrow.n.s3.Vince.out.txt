@@ -1,0 +1,26 @@
+tick | his action | drawn clip step | hand_R flat / over 740 | listed (under 752, inside 602) of all | ROW 1 count, deepest mm | ROW 2 rough count, deepest under the topmost skin | ROW 2 film | lowest listed point: y, flat, finger
+28600 | idle.0 | vince.action.idle-at-the-table.1 0 | 657.3 / +73.5 | 0 of 229 | 0, 0.0 | 0, 0.0 | 0, 0.0 | -
+28624 | top up.0 | vince.action.top-up-his-money.1 0 | 656.9 / +73.0 | 0 of 229 | 0, 0.0 | 0, 0.0 | 0, 0.0 | -
+28628 | top up.0 | vince.action.top-up-his-money.1 1 | 661.0 / +85.4 | 65 of 229 | 6, 3.7 | 0, 0.0 | 0, 0.0 | 742.6 504.8 ring
+28632 | top up.0 | vince.action.top-up-his-money.1 2 | 670.9 / +99.4 | 77 of 229 | 77, 15.0 | 75, 14.6 | 75, 14.8 | 737.0 542.7 little
+28636 | top up.0 | vince.action.top-up-his-money.1 3 | 685.9 / +114.5 | 38 of 229 | 26, 12.3 | 6, 6.6 | 6, 7.4 | 739.7 585.8 little
+28640 | top up.0 | vince.action.top-up-his-money.1 4 | 705.3 / +130.4 | 0 of 229 | 0, 0.0 | 0, 0.0 | 0, 0.0 | -
+28644 | top up.0 | vince.action.top-up-his-money.1 5 | 723.1 / +143.3 | 0 of 229 | 0, 0.0 | 0, 0.0 | 0, 0.0 | -
+28648 | ante.1 cut | vince.action.push-a-bet.2 0 | 673.2 / +136.8 | 0 of 229 | 0, 0.0 | 0, 0.0 | 0, 0.0 | -
+28652 | ante.1 cut | vince.action.push-a-bet.2 1 | 624.7 / +137.1 | 0 of 229 | 0, 0.0 | 0, 0.0 | 0, 0.0 | -
+28656 | ante.1 cut | vince.action.push-a-bet.2 2 | 576.8 / +124.2 | 6 of 229 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 749.7 489.8 middle
+28660 | ante.1 cut | vince.action.push-a-bet.2 3 | 529.8 / +118.1 | 45 of 229 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 742.6 421.4 middle
+28664 | ante.1 cut | vince.action.push-a-bet.2 4 | 483.8 / +112.1 | 66 of 229 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 741.0 360.5 middle
+28668 | ante.1 cut | vince.action.push-a-bet.2 5 | 483.8 / +112.1 | 66 of 229 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 741.0 360.5 middle
+28672 | ante.1 cut | vince.action.push-a-bet.2 6 | 479.7 / +113.9 | 60 of 229 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 741.0 358.3 middle
+28676 | ante.1 cut | vince.action.push-a-bet.2 7 | 471.9 / +117.7 | 35 of 229 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 741.0 354.7 middle
+28680 | ante.1 cut | vince.action.push-a-bet.2 8 | 465.8 / +140.6 | 0 of 229 | 0, 0.0 | 0, 0.0 | 0, 0.0 | -
+28684 | ante.1 cut | vince.action.push-a-bet.2 9 | 463.5 / +153.0 | 0 of 229 | 0, 0.0 | 0, 0.0 | 0, 0.0 | -
+28688 | ante.1 cut | vince.action.push-a-bet.2 10 | 463.5 / +153.0 | 0 of 229 | 0, 0.0 | 0, 0.0 | 0, 0.0 | -
+28692 | ante.1 cut | vince.action.push-a-bet.2 11 | 463.5 / +153.0 | 0 of 229 | 0, 0.0 | 0, 0.0 | 0, 0.0 | -
+28696 | ante.1 cut | vince.action.push-a-bet.2 12 | 462.6 / +144.5 | 0 of 229 | 0, 0.0 | 0, 0.0 | 0, 0.0 | -
+28700 | ante.1 cut | vince.action.push-a-bet.2 13 | 460.9 / +127.6 | 0 of 229 | 0, 0.0 | 0, 0.0 | 0, 0.0 | -
+(a line is printed when the action, the drawn step or a count changes; ticks read 101, 28600 to 28700)
+ACTION ante: 53 ticks (28648 to 28700); ROW 1 over 0 on 0 ticks, the most 0 points, deepest 0.0 mm; ROW 2 rough over 0 on 0 ticks, the most 0; ROW 2 film over 0 on 0 ticks, the most 0; listed points the most 66
+ACTION idle: 24 ticks (28600 to 28623); ROW 1 over 0 on 0 ticks, the most 0 points, deepest 0.0 mm; ROW 2 rough over 0 on 0 ticks, the most 0; ROW 2 film over 0 on 0 ticks, the most 0; listed points the most 0
+ACTION top up: 24 ticks (28624 to 28647); ROW 1 over 0 on 12 ticks, the most 77 points, deepest 15.0 mm; ROW 2 rough over 0 on 8 ticks, the most 75; ROW 2 film over 0 on 8 ticks, the most 75; listed points the most 77

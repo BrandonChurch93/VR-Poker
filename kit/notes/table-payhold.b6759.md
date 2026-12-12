@@ -2365,3 +2365,36 @@ k on line 850 + k):
   from 752.0 to 752.8 mm over the rail (under the rail's tape skin) is in no count.
 - A line that reads otherwise is said first with both numbers, and I stop there and mail. Nothing is called
   MET; nothing is mended, named, offered or laid; no test of record is changed.
+
+### 42.2 (B6977 (2)): Vince's pad points on his drawn top up. READ. One start, MEASURED
+Start 6:05:13 AM on 0743e0b4 (the probe the one untracked file, taken out after; status 0 lines after), seed 3,
+ticks 28,600 to 28,700, exit 0, 44.21 s (forecast 44, bound 55), / 1,854 MB before and after.
+FALLEN FIRST, with both numbers:
+- (b) FELL. Forecast: ROW 1 reads 0 on every tick of his top up. Read: over 0 on 12 of its 24 ticks:
+  6 of 229 points on ticks 28,628 to 28,631 (drawn step 1; 3.7 mm under at the deepest), 77 on 28,632 to
+  28,635 (step 2; 15.0 mm), 26 on 28,636 to 28,639 (step 3; 12.3 mm). All are in the rail's ring (517 to 600
+  mm from the middle line) under 752.0 mm; under the felt's 740.0 mm there: 0, 16 and 2 points (3.0 and 0.3 mm).
+- (c) FELL. Forecast: ROW 2 reads 0. Read: 0 on step 1; 75 (film 75) on step 2, 14.6 (14.8) mm under the
+  topmost skin at the deepest, each with one skin of the rail over it and two of the table's under it; 6 (6)
+  on step 3, 6.6 (7.4) mm. So 8 of the 24 ticks.
+HELD: (a) his "top up" is since tick 28,624, 24 ticks to 28,647, drawn steps 0 to 5 of
+vince.action.top-up-his-money.1, 4 ticks a step, then "ante.1 cut" (push-a-bet.2). (d) ROW 1 and ROW 2 read 0
+on the 24 idle ticks before and the 53 ticks of his ante after. (e) exit 0 inside the bound, / the same.
+MORE, as printed:
+- His drawn wrist on those steps: 661.0, 670.9 and 685.9 mm out, 85.4, 99.4 and 114.5 mm OVER the felt's top.
+  So the wrist is up and outside the edge while pad points are in the rail. The wrist's sum of 41.2 said
+  nothing of the pads and says nothing still.
+- Step 1's 6 points are under the plain shapes' 752.0 mm and over the built rail's skin (0 between skins).
+- Steps 0, 4 and 5: 0 points listed (none under 752 mm and inside 602 mm).
+- No stack is in his hand on the 12 ticks (the print's first held line is after 28,647), so by the files this
+  is no red of the men's row as it stands.
+SECOND ROAD: (1) the probe's own line ZZU gives 16 and 2 points under 740.0 mm inside 600 mm on ticks 28,632
+and 28,636, 3.0 and 0.3 mm, equal to the reader's. (2) ROW 2 by the other reader, by part
+(b6977.padskin2.v.py.txt): 0; 75 "R|TT", 14.6 (14.8) mm; 6, 6.6 (7.4) mm: equal.
+A FAULT OF MY TOOL, said: the reader of 5:13 AM (b6961.padskin2.py.txt) keeps only the table's triangles with
+x over 0.3 m, Donnie's side. Run as it was on Vince's print it read no skin at all. It was right for Donnie
+and is wrong for any other seat; the copy b6977.padskin2.v.py.txt takes x under -0.3 m. padrow.py takes all.
+NOT READ: the same on seed 1987 (his ante 68,312 and his call 93,679 or 93,680); on 37c5b713; steps 6 to 25
+(not drawn); the left hand; points from 752.0 to 752.8 mm (not listed by the probe).
+Prints: kit/notes/b6759/n.0743e0b4.s3.Vince.txt (whole), b6977.padrow.n.s3.Vince.out.txt,
+b6977.padskin2.v.out.txt. Nothing is called MET. Found, not mended; nothing named, offered or laid.

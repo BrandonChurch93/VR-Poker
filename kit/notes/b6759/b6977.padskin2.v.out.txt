@@ -1,0 +1,8 @@
+== table.rough.glb
+ZZY 28628 near 65 | by what is over|under each point: |FT 40, |FTT 19, |PRTT 4, |RFTT 2 | of them under 740 and inside 600:  | deepest under the topmost skin by kind: 
+ZZY 28632 near 77 | by what is over|under each point: R|TT 75, |RTT 2 | of them under 740 and inside 600: R|TT 16 | deepest under the topmost skin by kind: R|TT 14.6
+ZZY 28636 near 38 | by what is over|under each point: | 15, |RR 14, R|RTT 4, |RRTT 3, R|RTTTT 2 | of them under 740 and inside 600: R|RTTTT 2 | deepest under the topmost skin by kind: R|RTT 4.2, R|RTTTT 6.6
+== table.film.glb
+ZZY 28628 near 65 | by what is over|under each point: |FT 40, |FTT 19, |PRTT 4, |RFTT 2 | of them under 740 and inside 600:  | deepest under the topmost skin by kind: 
+ZZY 28632 near 77 | by what is over|under each point: R|TT 75, |RTT 2 | of them under 740 and inside 600: R|TT 16 | deepest under the topmost skin by kind: R|TT 14.8
+ZZY 28636 near 38 | by what is over|under each point: | 15, |RR 14, R|RTT 6, |RRTT 3 | of them under 740 and inside 600: R|RTT 2 | deepest under the topmost skin by kind: R|RTT 7.4
