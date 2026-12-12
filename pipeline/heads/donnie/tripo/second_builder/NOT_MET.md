@@ -5815,3 +5815,9 @@ in full: B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md.
   the widest speech face on ecafd11e; I wrote it held neither).
   My lines' checks counted their own records among the records.
   Forecasts: 291 cells, 71 not held, 3 not judged.
+- 6:16 PM MT Dec 11: on paper at the widest speech face, rows in
+  viseme_aa too still leave 227 of 799 points of the lips' box
+  over 10 degrees off (a sum; no file; calls nothing MET). The
+  14 visemes' rows in the box as floats (118,062 B) do not fit
+  in the 42,780 B the scratch leaves under the bar. A miss of
+  order a third time (six sums written before their print).

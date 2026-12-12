@@ -2214,3 +2214,15 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   shape_normals_at_the_laugh_and_the_blink.json (laughPeak,
   blink, widestSpeech, both tiers). Forecasts 291 cells, 71
   not held, 3 not judged. Next mail 6:24 PM.
+- 6:16 PM MT Dec 11: on paper, no file made: at the widest speech
+  face rows in viseme_aa as well as jawOpen leave 227 of 799
+  points of the lips' box over 10 degrees off (690 with none,
+  514 with jawOpen's alone; one page item 90). Speech's rows by
+  shape in the lips' box are already in b6437/b6551_shape_
+  normal_rows_in_the_lips_box_and_its_ends_the_speechs_41_
+  film.json: the 14 visemes 8,433 rows; the scratch stands
+  42,780 B under the 10,000,000 B bar. Whether any shape
+  beyond the scratch's 9 gets rows is the lead's to rule;
+  nothing made. Print a sum by one command, write it by the
+  next (broken three times today). Forecasts 297 cells, 71 not
+  held, 3 not judged.
