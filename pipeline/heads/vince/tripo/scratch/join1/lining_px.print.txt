@@ -1,0 +1,87 @@
+capped: root 2180 MB, /dev/shm 3409 MB, memory 6618 MB free, 1:06:10 PM
+lining_px.py | the bound 240 s | root free at the start: 2179 MB (no run under 1,640 MB), /dev/shm 3408 MB
+TIER rough | the placed file public/assets/men/vince-head.rough.glb | sha256 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f | the head: 7439 points, 12646 triangles (list's length 37938, sum 133686030) | triangles with a point of part 5: 868; with a point of parts 1 to 5: 3192
+  VIEW close
+    the page's head mesh is the file's by its points' count, its triangle list's length and sum (7439 37938 133686030): YES
+    the points' places of the placed and the lining57 runs against the lining29 run's, every mesh: greatest difference 0.0000 px (agree to 0.01 px: YES)
+    the map's meshes: head (code 1 to 3, side 0, 12646 triangles: 4253 nearest at a px when laid, 5681 dropped for their back or no area, 0 dropped for a point outside the depth's range); eyeball_L (code 11, side 0, 408 triangles: 67 nearest at a px when laid, 46 dropped for their back or no area, 0 dropped for a point outside the depth's range); eyeball_R (code 12, side 0, 408 triangles: 71 nearest at a px when laid, 38 dropped for their back or no area, 0 dropped for a point outside the depth's range); toothpick (code 13, side 0, 116 triangles: 49 nearest at a px when laid, 61 dropped for their back or no area, 0 dropped for a point outside the depth's range)
+    the map: px that show part 5: 2414 | px of the mouth's opening: 17947 | px the head wins: 366334 | px another mesh under vince_head wins: 5112 | px where nothing under vince_head stands: 550154
+    the px that show part 5 lie in x 360 to 696, y 431 to 543
+    still /dev/shm/join1/lining_stills/rough_placed/vince_rough_close_laugh_t60.png | 968583 B | sha256 9d17824b5f42d369b6c5b1fe97bd9d9e904d2bfef2c57c36409058167e390d2b | 1280 x 720
+    still /dev/shm/join1/lining_stills/rough_lining29/vince_rough_close_laugh_t60.png | 968830 B | sha256 22b259c5d01be1780f948f92ae58c7b70da783cf6e6bb0e0a6c9cac9f87bb6f0 | 1280 x 720
+    still /dev/shm/join1/lining_stills/rough_lining57/vince_rough_close_laugh_t60.png | 969112 B | sha256 456c18596b433f3ff33d80390fa01fc3685f9d264441534533ad0a8a7574e557 | 1280 x 720
+    placed (10, 2, 2 (placed)): the mouth's opening 17947 px; dark px of it at under 16: 2587, under 32: 3550, under 48: 11177; its mean of the sum: 86.32
+    lining29 (29, 7, 7): the mouth's opening 17947 px; dark px of it at under 16: 2582, under 32: 3547, under 48: 11171; its mean of the sum: 86.71
+      px that change against the placed still: 2544 in all | by their distance from part 5: 0 px (shows part 5): 2407 px, greatest step of a channel 23; 1 px: 133 px, greatest step of a channel 6; 2 px: 2 px, greatest step of a channel 4; 3 to 5 px: 1 px, greatest step of a channel 2; 6 px or more: 1 px, greatest step of a channel 2
+      the px that change at 3 px or more lie in x 380 to 670, y 481 to 489; what wins at their middles by the map: nothing under vince_head 0, the head with no point of parts 1 to 5 2, the head with a point of parts 1 to 4 0, another mesh under vince_head 0
+      B1 (px that change at 3 px or more from every px that shows part 5: 2; asked 0): NOT MET | B2 (dark px of the opening at under 32: 3547 against 3550 of the step before; asked not over it): MET
+    lining57 (57, 14, 14): the mouth's opening 17947 px; dark px of it at under 16: 2339, under 32: 3545, under 48: 11165; its mean of the sum: 87.31
+      px that change against the placed still: 2570 in all | by their distance from part 5: 0 px (shows part 5): 2413 px, greatest step of a channel 50; 1 px: 152 px, greatest step of a channel 13; 2 px: 3 px, greatest step of a channel 10; 3 to 5 px: 1 px, greatest step of a channel 3; 6 px or more: 1 px, greatest step of a channel 5
+      the px that change at 3 px or more lie in x 380 to 670, y 481 to 489; what wins at their middles by the map: nothing under vince_head 0, the head with no point of parts 1 to 5 2, the head with a point of parts 1 to 4 0, another mesh under vince_head 0
+      B1 (px that change at 3 px or more from every px that shows part 5: 2; asked 0): NOT MET | B2 (dark px of the opening at under 32: 3545 against 3547 of the step before; asked not over it): MET
+  VIEW seat
+    the page's head mesh is the file's by its points' count, its triangle list's length and sum (7439 37938 133686030): YES
+    the points' places of the placed and the lining57 runs against the lining29 run's, every mesh: greatest difference 0.0000 px (agree to 0.01 px: YES)
+    the map's meshes: head (code 1 to 3, side 0, 12646 triangles: 3846 nearest at a px when laid, 5681 dropped for their back or no area, 0 dropped for a point outside the depth's range); eyeball_L (code 11, side 0, 408 triangles: 28 nearest at a px when laid, 46 dropped for their back or no area, 0 dropped for a point outside the depth's range); eyeball_R (code 12, side 0, 408 triangles: 30 nearest at a px when laid, 38 dropped for their back or no area, 0 dropped for a point outside the depth's range); toothpick (code 13, side 0, 116 triangles: 27 nearest at a px when laid, 61 dropped for their back or no area, 0 dropped for a point outside the depth's range)
+    the map: px that show part 5: 67 | px of the mouth's opening: 495 | px the head wins: 13981 | px another mesh under vince_head wins: 141 | px where nothing under vince_head stands: 907478
+    the px that show part 5 lie in x 604 to 658, y 359 to 369
+    still /dev/shm/join1/lining_stills/rough_placed/vince_rough_seat_laugh_t60.png | 1297961 B | sha256 937691b185f05258a2c272e6c7c58ddf364254775e44f7cb658a9c86a1d1d0d6 | 1280 x 720
+    still /dev/shm/join1/lining_stills/rough_lining29/vince_rough_seat_laugh_t60.png | 1298000 B | sha256 5455e864c785b33d4317abd2a1bc48ff454807d2f7408544f45729295412aedf | 1280 x 720
+    still /dev/shm/join1/lining_stills/rough_lining57/vince_rough_seat_laugh_t60.png | 1298046 B | sha256 da609bea0fe3ac5bd7fd1f999ed2cbb2312ff2ea79045ff746b30d98d92bcb97 | 1280 x 720
+    placed (10, 2, 2 (placed)): the mouth's opening 495 px; dark px of it at under 16: 55, under 32: 79, under 48: 264; its mean of the sum: 91.32
+    lining29 (29, 7, 7): the mouth's opening 495 px; dark px of it at under 16: 54, under 32: 79, under 48: 263; its mean of the sum: 91.65
+      px that change against the placed still: 90 in all | by their distance from part 5: 0 px (shows part 5): 67 px, greatest step of a channel 16; 1 px: 18 px, greatest step of a channel 9; 2 px: 1 px, greatest step of a channel 2; 3 to 5 px: 1 px, greatest step of a channel 1; 6 px or more: 3 px, greatest step of a channel 1
+      the px that change at 3 px or more lie in x 632 to 658, y 356 to 365; what wins at their middles by the map: nothing under vince_head 0, the head with no point of parts 1 to 5 4, the head with a point of parts 1 to 4 0, another mesh under vince_head 0
+      B1 (px that change at 3 px or more from every px that shows part 5: 4; asked 0): NOT MET | B2 (dark px of the opening at under 32: 79 against 79 of the step before; asked not over it): MET
+    lining57 (57, 14, 14): the mouth's opening 495 px; dark px of it at under 16: 50, under 32: 79, under 48: 263; its mean of the sum: 92.15
+      px that change against the placed still: 93 in all | by their distance from part 5: 0 px (shows part 5): 67 px, greatest step of a channel 35; 1 px: 21 px, greatest step of a channel 20; 2 px: 1 px, greatest step of a channel 4; 3 to 5 px: 1 px, greatest step of a channel 1; 6 px or more: 3 px, greatest step of a channel 2
+      the px that change at 3 px or more lie in x 632 to 658, y 356 to 365; what wins at their middles by the map: nothing under vince_head 0, the head with no point of parts 1 to 5 4, the head with a point of parts 1 to 4 0, another mesh under vince_head 0
+      B1 (px that change at 3 px or more from every px that shows part 5: 4; asked 0): NOT MET | B2 (dark px of the opening at under 32: 79 against 79 of the step before; asked not over it): MET
+TIER film | the placed file public/assets/men/vince-head.film.glb | sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843 | the head: 28273 points, 50600 triangles (list's length 151800, sum 2035117772) | triangles with a point of part 5: 4164; with a point of parts 1 to 5: 11663
+  VIEW close
+    the page's head mesh is the file's by its points' count, its triangle list's length and sum (28273 151800 2035117772): YES
+    the points' places of the placed and the lining57 runs against the lining29 run's, every mesh: greatest difference 0.0000 px (agree to 0.01 px: YES)
+    the map's meshes: head (code 1 to 3, side 0, 50600 triangles: 15412 nearest at a px when laid, 23980 dropped for their back or no area, 0 dropped for a point outside the depth's range); eyeball_L (code 11, side 0, 736 triangles: 144 nearest at a px when laid, 62 dropped for their back or no area, 0 dropped for a point outside the depth's range); eyeball_R (code 12, side 0, 736 triangles: 136 nearest at a px when laid, 62 dropped for their back or no area, 0 dropped for a point outside the depth's range); toothpick (code 13, side 0, 116 triangles: 48 nearest at a px when laid, 61 dropped for their back or no area, 0 dropped for a point outside the depth's range)
+    the map: px that show part 5: 1902 | px of the mouth's opening: 17436 | px the head wins: 366986 | px another mesh under vince_head wins: 5154 | px where nothing under vince_head stands: 549460
+    the px that show part 5 lie in x 364 to 695, y 431 to 522
+    still /dev/shm/join1/lining_stills/film_placed/vince_film_close_laugh_t60.png | 997773 B | sha256 fe9682a68b4712b21f597a1f4c00917a500184200c0e7574e3eee4437205274b | 1280 x 720
+    still /dev/shm/join1/lining_stills/film_lining29/vince_film_close_laugh_t60.png | 997862 B | sha256 f72ae1f2303e622c8beef648c8371ce49fa41c776fec44fdb80986a39935ffc9 | 1280 x 720
+    still /dev/shm/join1/lining_stills/film_lining57/vince_film_close_laugh_t60.png | 997985 B | sha256 c3290493b3a60125a22ac199269aa791b8fc8c10e266370cd9c09845b5750a43 | 1280 x 720
+    placed (10, 2, 2 (placed)): the mouth's opening 17436 px; dark px of it at under 16: 2256, under 32: 9984, under 48: 10964; its mean of the sum: 84.56
+    lining29 (29, 7, 7): the mouth's opening 17436 px; dark px of it at under 16: 2248, under 32: 9978, under 48: 10962; its mean of the sum: 84.77
+      px that change against the placed still: 2006 in all | by their distance from part 5: 0 px (shows part 5): 1896 px, greatest step of a channel 14; 1 px: 108 px, greatest step of a channel 6; 2 px: 1 px, greatest step of a channel 1; 3 to 5 px: 1 px, greatest step of a channel 1; 6 px or more: 0 px, greatest step of a channel 0
+      the px that change at 3 px or more lie in x 395 to 395, y 503 to 503; what wins at their middles by the map: nothing under vince_head 0, the head with no point of parts 1 to 5 1, the head with a point of parts 1 to 4 0, another mesh under vince_head 0
+      B1 (px that change at 3 px or more from every px that shows part 5: 1; asked 0): NOT MET | B2 (dark px of the opening at under 32: 9978 against 9984 of the step before; asked not over it): MET
+    lining57 (57, 14, 14): the mouth's opening 17436 px; dark px of it at under 16: 2225, under 32: 9970, under 48: 10960; its mean of the sum: 85.15
+      px that change against the placed still: 2059 in all | by their distance from part 5: 0 px (shows part 5): 1901 px, greatest step of a channel 30; 1 px: 155 px, greatest step of a channel 16; 2 px: 2 px, greatest step of a channel 2; 3 to 5 px: 1 px, greatest step of a channel 1; 6 px or more: 0 px, greatest step of a channel 0
+      the px that change at 3 px or more lie in x 395 to 395, y 503 to 503; what wins at their middles by the map: nothing under vince_head 0, the head with no point of parts 1 to 5 1, the head with a point of parts 1 to 4 0, another mesh under vince_head 0
+      B1 (px that change at 3 px or more from every px that shows part 5: 1; asked 0): NOT MET | B2 (dark px of the opening at under 32: 9970 against 9978 of the step before; asked not over it): MET
+  VIEW seat
+    the page's head mesh is the file's by its points' count, its triangle list's length and sum (28273 151800 2035117772): YES
+    the points' places of the placed and the lining57 runs against the lining29 run's, every mesh: greatest difference 0.0000 px (agree to 0.01 px: YES)
+    the map's meshes: head (code 1 to 3, side 0, 50600 triangles: 8581 nearest at a px when laid, 23980 dropped for their back or no area, 0 dropped for a point outside the depth's range); eyeball_L (code 11, side 0, 736 triangles: 37 nearest at a px when laid, 62 dropped for their back or no area, 0 dropped for a point outside the depth's range); eyeball_R (code 12, side 0, 736 triangles: 32 nearest at a px when laid, 62 dropped for their back or no area, 0 dropped for a point outside the depth's range); toothpick (code 13, side 0, 116 triangles: 29 nearest at a px when laid, 61 dropped for their back or no area, 0 dropped for a point outside the depth's range)
+    the map: px that show part 5: 50 | px of the mouth's opening: 480 | px the head wins: 14068 | px another mesh under vince_head wins: 147 | px where nothing under vince_head stands: 907385
+    the px that show part 5 lie in x 604 to 658, y 360 to 369
+    still /dev/shm/join1/lining_stills/film_placed/vince_film_seat_laugh_t60.png | 1248767 B | sha256 8f8dee5e792bb0d8990081ddb22cd04f707fa6236e0a2cc6c89a286163a182c4 | 1280 x 720
+    still /dev/shm/join1/lining_stills/film_lining29/vince_film_seat_laugh_t60.png | 1248765 B | sha256 2f5478a7093af12a72bef43db9b66e6a72e2012b67a82ce3f514144f921088e0 | 1280 x 720
+    still /dev/shm/join1/lining_stills/film_lining57/vince_film_seat_laugh_t60.png | 1248659 B | sha256 fdcdc8ae4331d256d274d5ddd3c1d5b5bb9a5f8cd416b46542add2a7716bd426 | 1280 x 720
+    placed (10, 2, 2 (placed)): the mouth's opening 480 px; dark px of it at under 16: 47, under 32: 242, under 48: 274; its mean of the sum: 89.51
+    lining29 (29, 7, 7): the mouth's opening 480 px; dark px of it at under 16: 42, under 32: 241, under 48: 274; its mean of the sum: 89.72
+      px that change against the placed still: 68 in all | by their distance from part 5: 0 px (shows part 5): 50 px, greatest step of a channel 14; 1 px: 16 px, greatest step of a channel 3; 2 px: 0 px, greatest step of a channel 0; 3 to 5 px: 0 px, greatest step of a channel 0; 6 px or more: 2 px, greatest step of a channel 1
+      the px that change at 3 px or more lie in x 609 to 611, y 372 to 373; what wins at their middles by the map: nothing under vince_head 0, the head with no point of parts 1 to 5 2, the head with a point of parts 1 to 4 0, another mesh under vince_head 0
+      B1 (px that change at 3 px or more from every px that shows part 5: 2; asked 0): NOT MET | B2 (dark px of the opening at under 32: 241 against 242 of the step before; asked not over it): MET
+    lining57 (57, 14, 14): the mouth's opening 480 px; dark px of it at under 16: 42, under 32: 241, under 48: 272; its mean of the sum: 90.05
+      px that change against the placed still: 75 in all | by their distance from part 5: 0 px (shows part 5): 50 px, greatest step of a channel 30; 1 px: 21 px, greatest step of a channel 8; 2 px: 0 px, greatest step of a channel 0; 3 to 5 px: 0 px, greatest step of a channel 0; 6 px or more: 4 px, greatest step of a channel 2
+      the px that change at 3 px or more lie in x 609 to 611, y 372 to 374; what wins at their middles by the map: nothing under vince_head 0, the head with no point of parts 1 to 5 4, the head with a point of parts 1 to 4 0, another mesh under vince_head 0
+      B1 (px that change at 3 px or more from every px that shows part 5: 4; asked 0): NOT MET | B2 (dark px of the opening at under 32: 241 against 241 of the step before; asked not over it): MET
+THE EIGHT CELLS:
+  rough close lining29 (29, 7, 7): B1 2 px: NOT MET | B2 3547 against 3550: MET
+  rough close lining57 (57, 14, 14): B1 2 px: NOT MET | B2 3545 against 3547: MET
+  rough seat lining29 (29, 7, 7): B1 4 px: NOT MET | B2 79 against 79: MET
+  rough seat lining57 (57, 14, 14): B1 4 px: NOT MET | B2 79 against 79: MET
+  film close lining29 (29, 7, 7): B1 1 px: NOT MET | B2 9978 against 9984: MET
+  film close lining57 (57, 14, 14): B1 1 px: NOT MET | B2 9970 against 9978: MET
+  film seat lining29 (29, 7, 7): B1 2 px: NOT MET | B2 241 against 242: MET
+  film seat lining57 (57, 14, 14): B1 4 px: NOT MET | B2 241 against 241: MET
+ended in 3.9 s. No file was written; nothing was made or drawn. Nothing is said here on how a still reads to the eye.
+capped: exit 0
