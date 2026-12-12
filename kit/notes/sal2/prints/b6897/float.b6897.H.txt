@@ -1,0 +1,48 @@
+C: nights read 12; steps over 2.0 on the float, ages +4 to +88: 56; without the +88 steps: 49
+C: held steps (within 0.0005 of 2.0): 61; the least 1.999975 (night 29 +12); the most 2.000012 (night 29 +24); over 2.0: 46
+H: nights read 12; steps over 2.0 on the float, ages +4 to +88: 10; without the +88 steps: 5
+H, the steps over 2.0 by name: night 21 +5.781808 at +16; night 21 -3.581491 at +88; night 28 +6.951885 at +16; night 29 +6.828679 at +16; night 29 -3.636038 at +88; night 12 +5.987447 at +16; night 12 -3.581491 at +88; night 7 -3.581491 at +88; night 3 +6.860346 at +16; night 3 -3.581491 at +88
+H: held steps (within 0.0005 of 1.9985): 61; the least 1.998475 (night 29 +12); the most 1.998512 (night 29 +24); over 2.0: 0
+
+H, steps between 1.9990 and 2.0 or between 1.5 and 1.998 (near the hold, not held): none
+
+The steps at +16 and +88, H beside C (less the whole step before, 6 places):
++16: night 21 H +5.781808 C +5.780308; night 28 H +6.951885 C +6.950385; night 29 H +6.828679 C +6.827179; night 12 H +5.987447 C +5.985947; night 3 H +6.860346 C +6.858846
++88: night 21 H -3.581491 C -3.581491; night 14 H -1.998500 C -2.000000; night 16 H -1.998500 C -2.000000; night 29 H -3.636038 C -3.636038; night 12 H -3.581491 C -3.581491; night 7 H -3.581491 C -3.581491; night 3 H -3.581491 C -3.581491
+
+The part's end and after it, nights 14 and 16 (the fall, 6 places / less the step before / the look's own pitch / plan):
+night 14, C: +80: 12.832082 / -2.000000 / 2.832128 / stands | +84: 10.832081 / -2.000000 / 0.832128 / none | +88: 8.832081 / -2.000000 / -1.167872 / none | +92: 9.423606 / +0.591525 / -0.576347 / none | +96: 7.954799 / -1.468808 / -2.045155 / none | +100: 5.868162 / -2.086637 / -4.131792 / none
+night 14, H: +80: 12.844082 / -1.998500 / 2.844128 / stands | +84: 10.845581 / -1.998500 / 0.845628 / none | +88: 8.847081 / -1.998500 / -1.152872 / none | +92: 9.423606 / +0.576525 / -0.576347 / none | +96: 7.954799 / -1.468808 / -2.045155 / none | +100: 5.868162 / -2.086637 / -4.131792 / none
+night 16, C: +80: 11.680258 / -2.000000 / 1.680299 / stands | +84: 9.680258 / -2.000000 / -0.319701 / none | +88: 7.680258 / -2.000000 / -2.319701 / none | +92: 6.325648 / -1.354610 / -3.674311 / none | +96: 6.325648 / +0.000000 / -3.674311 / none | +100: 6.325648 / +0.000000 / -3.674311 / none
+night 16, H: +80: 11.693758 / -1.998500 / 1.693799 / stands | +84: 9.695258 / -1.998500 / -0.304701 / none | +88: 7.696758 / -1.998500 / -2.303201 / none | +92: 6.325648 / -1.371110 / -3.674311 / none | +96: 6.325648 / +0.000000 / -3.674311 / none | +100: 6.325648 / +0.000000 / -3.674311 / none
+
+Past +88, steps over 2.0 on the float, C: night 21 -5.07 at +92; night 21 -5.28 at +96; night 21 -4.26 at +100; night 14 -2.09 at +100; night 29 -5.21 at +92; night 29 -5.52 at +96; night 29 -4.50 at +100; night 12 -5.07 at +92; night 12 -5.28 at +96; night 12 -4.26 at +100; night 7 -5.07 at +92; night 3 -5.07 at +92
+Past +88, steps over 2.0 on the float, H: night 21 -5.07 at +92; night 21 -5.28 at +96; night 21 -4.26 at +100; night 14 -2.09 at +100; night 29 -5.21 at +92; night 29 -5.52 at +96; night 29 -4.50 at +100; night 12 -5.07 at +92; night 12 -5.28 at +96; night 12 -4.26 at +100; night 7 -5.07 at +92; night 3 -5.07 at +92
+
+The fall at the touch (+28) and at the let-go (+56), H / C, 6 places: night 21 +28 20.995382 / 20.999882, +56 29.999946 / 29.999946; night 14 +28 29.999946 / 29.999946, +56 24.835081 / 24.832081; night 16 +28 29.999946 / 29.999946, +56 23.684758 / 23.680258; night 27 +28 29.999946 / 29.999946, +56 29.999870 / 29.999870; night 11 +28 29.999946 / 29.999946, +56 29.999944 / 29.999944; night 26 +28 29.999946 / 29.999946, +56 29.999946 / 29.999946; night 28 +28 20.995380 / 20.999880, +56 29.999946 / 29.999946; night 13 +28 29.999946 / 29.999946, +56 29.999946 / 29.999946; night 29 +28 20.995380 / 20.999880, +56 29.999946 / 29.999946; night 12 +28 20.995398 / 20.999898, +56 29.999946 / 29.999946; night 7 +28 29.999946 / 29.999946, +56 29.999946 / 29.999946; night 3 +28 20.995380 / 20.999880, +56 29.999946 / 29.999946
+
+S lines, H beside C's all-digit print, ages 0 to +100, by night: lines the same to the letter / not; and over all nights the widest parting by column:
+night 21: 21 the same, 5 not (the first at +32); F lines' fall the same to all digits on 18 of 26
+night 14: 16 the same, 10 not (the first at +56); F lines' fall the same to all digits on 16 of 26
+night 16: 17 the same, 9 not (the first at +60); F lines' fall the same to all digits on 15 of 26
+night 27: 26 the same, 0 not; F lines' fall the same to all digits on 26 of 26
+night 11: 26 the same, 0 not; F lines' fall the same to all digits on 26 of 26
+night 26: 26 the same, 0 not; F lines' fall the same to all digits on 26 of 26
+night 28: 20 the same, 6 not (the first at +28); F lines' fall the same to all digits on 18 of 26
+night 13: 26 the same, 0 not; F lines' fall the same to all digits on 26 of 26
+night 29: 19 the same, 7 not (the first at +16); F lines' fall the same to all digits on 18 of 26
+night 12: 21 the same, 5 not (the first at +32); F lines' fall the same to all digits on 18 of 26
+night 7: 26 the same, 0 not; F lines' fall the same to all digits on 26 of 26
+night 3: 20 the same, 6 not (the first at +28); F lines' fall the same to all digits on 18 of 26
+  lean: the same on every line
+  spine_1 turns: the same on every line
+  the chest turns: the same on every line
+  the trunk under the neck pitches: the same on every line
+  the head's fall: widest parting 0.02 (night 16 +88)
+  the face's pitch: widest parting 0.02 (night 14 +84)
+  the head bone moves: the same on every line
+  the hold's step: the same on every line
+  the hold from the plan's place: the same on every line
+  the place from the rest shoulder: the same on every line
+  (step) column: widest parting 0.02 (night 14 +92)
+The fall with all digits, H less C, the widest: 0.016500 deg (night 16 +88)
