@@ -1,0 +1,7 @@
+B6994 (1), words before any start. Clock read 6:36:56 AM MT Dec 12 (TZ=America/Boise date).
+STEP A, by file, no draw: c216.sh (unchanged since push bb5120ab) reads lines 1000 to 1059 and 1099 to 1185 of my test in the kept lay c213blay (ff1c142afa0f), so that my page-reading tool repeats the hold's read as the test makes it. Two starts, one after the other. I also read my own chain c165_chain.sh and my prints.
+Forecast A: each start ends in under 2 s, rc 0; the test's sha is ff1c142afa0f; nothing changed.
+STEP B comes with its own words, forecast, bound, lowest disk and lowest memory, pushed before its one start.
+It meets nothing. No line of the test changed. Nothing placed, offered, laid or deleted.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
