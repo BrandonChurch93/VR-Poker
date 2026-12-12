@@ -1,0 +1,67 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/area_over_10_off_by_points_of_each_triangle_in_the_box.py",
+ "head": "donnie-head.film.glb",
+ "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+ "hisRecord": "b6609_his_reader_shape_normals_at_f133_peak_on_film_ecafd11e.json",
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "skinTriangles": 18675,
+ "pointsInTheBox": 2509,
+ "faces": {
+  "F1.33's peak": {
+   "shapes": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1.0,
+    "mouthLowerDownRight": 1.0,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36,
+    "eyeBlinkLeft": 0.067,
+    "eyeBlinkRight": 0.067
+   },
+   "byPointsInTheBox": {
+    "0OfItsPointsInTheBox": {
+     "triangles": 17260,
+     "trianglesOver10Deg": 5558,
+     "mm2Over10DegUnrounded": 38263.25589059263,
+     "mm2Over10Deg": 38263.3
+    },
+    "1OfItsPointsInTheBox": {
+     "triangles": 113,
+     "trianglesOver10Deg": 73,
+     "mm2Over10DegUnrounded": 504.6617612536113,
+     "mm2Over10Deg": 504.7
+    },
+    "2OfItsPointsInTheBox": {
+     "triangles": 109,
+     "trianglesOver10Deg": 78,
+     "mm2Over10DegUnrounded": 513.2655953890627,
+     "mm2Over10Deg": 513.3
+    },
+    "3OfItsPointsInTheBox": {
+     "triangles": 1193,
+     "trianglesOver10Deg": 1070,
+     "mm2Over10DegUnrounded": 5663.200612876201,
+     "mm2Over10Deg": 5663.2
+    }
+   },
+   "sumOfTheFourClassesMm2": 44944.4,
+   "hisAllOfTheHeadMm2": 44944.4,
+   "sumLessHisAllMm2": -0.02,
+   "class3Mm2": 5663.2,
+   "hisInTheBoxMm2": 5663.2,
+   "class3LessHisBoxMm2": 0.0,
+   "classes1And2Mm2": 1017.9
+  }
+ }
+}

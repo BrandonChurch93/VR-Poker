@@ -2961,3 +2961,37 @@ records at F1.33's peak. Not a draw; no make. Forecast:
 - AT3: classes 1 and 2 together read 246.9 mm2 less on the
   scratch than on ecafd11e, within 0.2.
 - AT4: class 1 alone loses less than class 2 alone.
+
+## The 246.9 mm2 by triangle: the read (5:51 PM MT). AT1 to AT4 held
+
+My reader at 14f4b87fb, forecast in the same commit before the
+run; records b6437/b6632_area_over_10_off_by_points_in_the_box_
+at_f133_peak_on_film_ecafd11e.json and ..._on_scratch_film_
+13409779.json. Read against his records: his reader's two
+records at F1.33's peak are what it sets its sums beside. TIER
+film; ecafd11e NOT FITTED; the scratch NOT FITTED, a scratch
+file. 18,675 skin triangles: 17,260 with no point in the box,
+113 with one, 109 with two, 1,193 with all three.
+| points of the triangle in the box | triangles over 10 deg, ecafd11e | scratch | mm2 over 10 deg, ecafd11e | scratch | lost |
+|---|---|---|---|---|---|
+| 0 | 5,558 | 5,558 | 38,263.3 | 38,263.3 | 0.0 |
+| 1 | 73 | 67 | 504.7 | 466.6 | 38.1 |
+| 2 | 78 | 40 | 513.3 | 304.4 | 208.8 |
+| 3 | 1,070 | 493 | 5,663.2 | 1,461.0 | 4,202.2 |
+- AT1 held: the four classes' sum reads 44,944.4 and 40,495.3,
+  his allOfTheHead (unrounded less his: -0.02, -0.04); class 3
+  reads 5,663.2 and 1,461.0, his inTheBox.
+- AT2 held: class 0 the same on both: 5,558 triangles, 38,263.3
+  mm2.
+- AT3 held: classes 1 and 2 together 1,017.9 against 771.0:
+  246.9 mm2 less.
+- AT4 held: class 1 lost 38.1, class 2 lost 208.8.
+So AR3's 246.9 mm2 is the 222 triangles that have one or two
+points in the box, and no triangle with no point in the box
+changes. Both runs print numpy's warning "invalid value
+encountered in divide" at the line that sets the shaded normal
+to length 1 (the line is his, copied); whether his reader prints
+it too I did not look: UNKNOWN.
+Not a draw; no px read; nothing said of how it looks; this
+calls nothing MET.
+Forecasts in all: 261 cells, 68 not held, 2 not judged.
