@@ -781,3 +781,14 @@ Why: NOT READ. Nothing MET. Items 206, 207.
 Next: forecast, one start: the bar's own face, by sum. Mail 7:38 AM.
 
 SENT 7:12 AM MT Dec 12 (the words above, 147 by wc -w).
+
+## Mail of 7:16 AM MT Dec 12 (149 words)
+
+Clock 7:16 AM MT. Disk / 2982 MB. Tip 27087b8c0. By sum; no head file made; nothing fitted, drawn, offered. NZ inside bound.
+MISSES FIRST: 155 of 702 forecasts fallen, 5 not judged. New: NZ8.
+Beside my 7:12 line for B7011 (2), which was every frame: the bar's own face, NOT FITTED, files b6437/b6945_the_off_at_his_laughs_peak_*; no rows as his record b6635:
+Film ecafd11e, 799 points, mean off (in 100 over 20): no rows 27.62 (56.4); scaled 11.52 (13.8); made 11.39 (12.9); fitted at 0.25, 0.5, 1, 2: 13.77 (22.2), 13.53 (21.5), 13.02 (18.6), 12.26 (16.5); two rows 12.23 (16.1).
+So there every fitted row reads over scaled; none under the bar (5; 5 in 100). No pick made.
+Rough 0ede6f9a, 444 points: scaled 16.5; fitted 15.17, 15.09, 15.28, 15.58.
+Why: NOT READ. Nothing MET. Item 208.
+Next: forecast, one start: every frame by the greatest weight standing. Mail 7:40 AM.
