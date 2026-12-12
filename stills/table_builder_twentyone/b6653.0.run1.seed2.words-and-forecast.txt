@@ -1,0 +1,38 @@
+B6653, RUN 1 OF 2: THE WAYS WITH A LINE BEGUN INSIDE, SEED 2. WORDS AND
+FORECAST, PUSHED BEFORE THE RUN.
+Written 6:51:45 PM MT, Dec 11 2026, by the table's second builder. MINE, NOT CAST.
+Headset: UNKNOWN. No file on the line is changed; the trial stays a trial.
+
+WHAT IS RUN
+ The probe zz_waysw2 (sha256 1b2cdf16db6b4e62399ade94515230506127914c7b80cf067113f72387fb63dc;
+ beside this paper as b6653.zz_waysw2.test.ts.txt), untracked in the tree
+ of the scratch e3fcb0cf and taken out again, by /tmp/probe2.sh (beside
+ this paper as b6653.probe2.sh.txt): one process, stopped at 400 s (twice
+ the 200 s I named), stopped at once if the available column falls under
+ 1,600 MB, not started under 1,640 MB; disk floor 2,000 MB.
+   /tmp/probe2.sh zz_waysw2 <raw print> 400 ZZ_SEED=2 ZZ_OUT=<out print>
+ It is the open measure's probe zz_waysw (a193b2cf) with this added: each
+ man's line (lineId, lineSince) is kept with his drawn hold. Every tick
+ asked is classed by his line then against his line on the tick the card
+ left: SAME; BEGUN (not the same and he has a line now); OTHER (not the
+ same and he has none now: a line ended). And a third pose, WL: W's slice
+ with the kept lineId and lineSince laid back and nothing else. WL is an
+ addition of mine to what was asked; it costs no further run.
+ BEFORE IT, a trial of the tool and not a measure: the same line with
+ ZZ_STOP=6700 (the night's first 6,700 ticks, about 20 s), to see the
+ probe run; its print is pushed with the rest.
+
+FORECAST (before the run)
+ 1. CONTROL: W and LINE come as in my 5:34 PM print to the last digit:
+    Sal 55 holds, 734 ticks asked, W 0.576 mm at tick 28412 on 1 tick;
+    Vince 19 holds, 300 ticks, 0.000 mm; Donnie 24 holds, 369 ticks,
+    0.000 mm; LINE farthest 4.936 mm at tick 53848, over on 12 ticks.
+ 2. Holds with a line of his BEGUN inside: Sal 1 at the least (28399).
+    The count is UNKNOWN. My guess, weak: Sal 1 to 6, Vince 0 to 3,
+    Donnie 0 to 3.
+ 3. W by class: SAME 0.000 mm; OTHER 0.000 mm; BEGUN over 0.01 mm on 1
+    tick, 0.576 mm. Weak where there are more BEGUN ticks than that one:
+    whether a line begun moves his hold on every such tick is UNKNOWN.
+ 4. WL: 0.000 mm on every tick asked, all three men.
+ Run time about 200 s (196.49 s the open measure, a third pose added):
+ UNKNOWN.

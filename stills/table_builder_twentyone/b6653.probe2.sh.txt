@@ -1,0 +1,38 @@
+#!/bin/bash
+# /tmp/probe2.sh <probe name in /home/user/probes> <out txt> <stop after s> [VAR=value ...]
+# One untracked probe on the checkout as it stands; taken out again. B6653: the run is stopped at <stop after s>
+# seconds, and at once if the available column falls under 1,600 MB; not started under 1,640 MB.
+cd /home/user/workspace/VR-Poker || exit 9
+P=$1; OUT=$2; LIMIT=$3; shift 3
+av() { free -m | awk 'NR==2{print $7}'; }
+A0=$(av)
+{
+echo "HEAD $(git rev-parse HEAD) changes $(git status --short | wc -l) (before the probe is copied in)"
+echo "PROBE /home/user/probes/$P.test.ts sha256 $(sha256sum /home/user/probes/$P.test.ts | cut -c1-64)"
+echo "COMMAND $* NO_COLOR=1 npx vitest run --project unit tests/$P.test.ts   (by /tmp/probe2.sh $P $OUT $LIMIT $*)"
+echo "BOUNDS stopped after $LIMIT s; stopped under 1600 MB available; not started under 1640 MB available"
+echo "START $(TZ=America/Boise date '+%-I:%M:%S %p') available $A0 MB (the available column), disk $(df -m / | tail -1 | awk '{print $4}') MB"
+} > $OUT
+if [ "$A0" -lt 1640 ]; then echo "NOT STARTED: $A0 MB available is under 1640" >> $OUT; echo PROBE DONE >> $OUT; exit 3; fi
+cp /home/user/probes/$P.test.ts tests/$P.test.ts
+T0=$(date +%s); LEAST=$A0; WHY=""
+setsid env "$@" NO_COLOR=1 npx vitest run --project unit tests/$P.test.ts >> $OUT 2>&1 &
+PID=$!
+while kill -0 $PID 2>/dev/null; do
+  A=$(av); [ "$A" -lt "$LEAST" ] && LEAST=$A
+  E=$(( $(date +%s) - T0 ))
+  if [ "$A" -lt 1600 ]; then WHY="STOPPED BY THE MEMORY BOUND at $E s: $A MB available"; fi
+  if [ "$E" -ge "$LIMIT" ]; then WHY="STOPPED BY THE TIME BOUND at $E s (bound $LIMIT s)"; fi
+  if [ -n "$WHY" ]; then kill -TERM -- -$PID 2>/dev/null; sleep 2; kill -KILL -- -$PID 2>/dev/null; break; fi
+  sleep 1
+done
+wait $PID; X=$?
+{
+[ -n "$WHY" ] && echo "$WHY"
+echo "EXIT $X"
+echo "END $(TZ=America/Boise date '+%-I:%M:%S %p'), $(( $(date +%s) - T0 )) s by the wall; available at the least $LEAST MB, now $(av) MB (the available column), read each second; disk $(df -m / | tail -1 | awk '{print $4}') MB"
+echo "Headset: UNKNOWN"
+} >> $OUT
+rm -f tests/$P.test.ts
+echo "after: changes $(git status --short | wc -l), zz $(ls tests | grep -c '^zz_'), running $(pgrep -fc vitest)" >> $OUT
+echo PROBE DONE >> $OUT
