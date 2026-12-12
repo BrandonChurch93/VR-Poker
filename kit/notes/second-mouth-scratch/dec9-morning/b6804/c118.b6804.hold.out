@@ -1,0 +1,7 @@
+bcbbbe7c:tests/world.donnie.mouthpage.test.ts: 1128 lines; 3 match the regex; 3 lines to print; limit 8
+* 716:       }, { front, stray: STRAY_WITHIN, eye: [...SEAT_EYE], aim: [...AIM], fov: FOV, shapes: LAUGH_PEAK, box: { ...BOX }, dark: DARK, lit: LIT, share: SLIT_SHARE, ends: SLIT_ENDS, fallColumns: END_FALL_COLUMNS, fallPx: END_FALL_PX,
+   ..
+* 932: const LAUGH_HOLD: Record<string, number> = { jawOpen: 0.6, mouthSmileLeft: 0.75, mouthSmileRight: 0.75, cheekSquintLeft: 0.5, cheekSquintRight: 0.5, mouthLowerDownLeft: 0.4, mouthLowerDownRight: 0.4, mouthUpperUpLeft: 0.22, mouthU
+   ..
+*1094:       }, { eye: [...SEAT_EYE], aim: [...AIM], fov: FOV, shapes: LAUGH_HOLD, dark: HOLD_DARK, W, H });
+lines left out: 0

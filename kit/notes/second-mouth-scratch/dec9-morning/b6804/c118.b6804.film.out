@@ -1,0 +1,15 @@
+bcbbbe7c:tests/world.donnie.mouthpage.test.ts: 1128 lines; 9 match the regex; 9 lines to print; limit 8
+* 125: //     DONNIE_MOUTHPAGE_EYE=seat reads this whole file from the seat's eye as it was read up to 769825d7, by hand.
+   ..
+* 149: // A trial head can be laid under the page without touching the tree: DONNIE_MOUTHPAGE_ROUGH=/path/head.glb and
+* 150: // DONNIE_MOUTHPAGE_FILM=/path/head.glb (the page is then served that file as his head of that tier; the row says so).
+   ..
+* 267: /** (10), B3429 (2), B3495 (2): the eye the rows are read from: his face's front, or with DONNIE_MOUTHPAGE_EYE=seat the seat's eye, a run by hand. */
+* 268: const EYE: "front" | "seat" = process.env.DONNIE_MOUTHPAGE_EYE === "seat" ? "seat" : "front";
+   ..
+* 339:       const trial = tier === "rough" ? process.env.DONNIE_MOUTHPAGE_ROUGH : process.env.DONNIE_MOUTHPAGE_FILM;
+   ..
+* 765: describe(`the page's own counts on Donnie's upper teeth at his laugh's peak, close ${EYE === "front" ? "from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the s
+   ..
+* 774:       console.log(`[mouthpage] ${tier} eye: ${EYE === "front" ? `his face's front, ${r.eye.join(", ")}: the seat's eye turned ${r.turnDegrees} degrees about the aim onto his head's forward line, his look left on the seat's eye` : 
+lines left out: 1
