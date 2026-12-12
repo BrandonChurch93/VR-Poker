@@ -1,0 +1,132 @@
+B7082: BY FILE, THE TRIAL (a4) OF MY WORDING, TWO STARTS
+The table's second builder, 10:36 AM MT, Dec 12, 2026 (clock read).
+MEASURED by me (commands below) unless marked. NOT CAST by the
+first table. Headset: UNKNOWN against every number. Donnie alone;
+the other two men stay UNKNOWN by name.
+
+MISSES AND WHAT FELL, FIRST
+ a. SIX forecasts of mine fell, all on the LOW side (b7082.2.
+    forecast.txt, pushed before any start): kept-with-given-up
+    18 to 46 | 50 to 103, MEASURED 0 | 0; their deepest 5 to 14 |
+    8 to 25 mm, MEASURED 0.000 | 0.000; two not his 10 to 30 |
+    15 to 45, MEASURED 0 | 0. I had the size of it wrong.
+ b. A COST I DID NOT FORECAST (wrote UNKNOWN, counted after): a
+    given-up card's thin axis turns by up to 25.2 degrees in a
+    tick on the trial, 13.3 | 13.4 on (a2) and on the top; over
+    20 degrees on 87 of 290 | 126 of 358 (tick, card) pairs, 0
+    on (a2) and the top. It turns in the kept cards' steps: on
+    way S 50965 (seed 2, card.2) 3 ticks of about 25 degrees,
+    one tick still, then flat at S+4, 859.6 mm high, and it
+    lies flat in the air from there down (803.9 mm at S+11);
+    (a2) has it flat at S+8 at 837.7 mm.
+ c. NOT MEASURED: the turn on the tick the card leaves his fan
+    (no line of the tick before); any crossing outside ticks
+    S-7 to S+13 of a way; the other two men; a headset. No test
+    of record was run on (a4): whether one goes red is UNKNOWN.
+ d. My split reader fell over on a tree with no crossing (min()
+    of nothing); set right in b7082.3.split.py.txt before its
+    print, the b7072.6 one is left as it was.
+ e. GUARD: B7082 says "the joined top"; my paper's name is the
+    top 0743e0b4 and I read it so. "0 to 7 steps" is the closed
+    a3's range on seed 2; the top's is 0 to 5, (a2)'s 0 to 6 |
+    0 to 5. No hash or count differs.
+
+(1) BY FILE, NO START: ONE PARAGRAPH
+For the 0 to 7 ticks after Donnie gives a card up, its place and
+its turn are both set in the riders' loop of carryFan (draw.ts
+:1843 to :1855 on the top, :1899 to :1911 on the 90 mm tree; the
+lines are the same). The base is drawnOnMove(world, t, tick)
+(onmove.ts :119 to :142, body read): onMoveOf gives the place on
+the card's path or by the hand's steps (it waits where it lay
+while his action is not written at a seat with a giver; else it
+stands, rides, goes or has landed), and to that it adds what is
+left of the ride, wayLeftOf(t), by way/whole, where whole is
+wayShareOf(t) and way is 0 once a hand's part is past "stands",
+else the lesser of whole and a share that runs evenly to nothing
+at the hand's touch; a move with no hand keeps the world's
+share. draw.ts then calls rideWayPose (cards.ts :1145) with that
+share: place = base + share x (his built hand of that tick less
+the path's start), turn = qWayTurn (cards.ts :992) of the same
+share. The share itself is the given card's OWN: rideOn (cards.
+ts :1156 to :1172) sets its length, stepFanWays (:1224 to :1233)
+takes one step off it EVERY tick, while a kept card stands still
+on the tick his body steps and goes faster on the others. So the
+given card comes down at another pace than the kept cards of the
+fan it left, 20 to 30 mm over them, and stays upright about 3
+ticks longer (way S 31218, seed 3, the top: kept flat by S+4,
+given flat at S+7). The top and the 90 mm tree do not differ in
+any of these lines: (a2) adds only the kept cards' bow (one fan
+moved by its middle, ball 90 mm) and leaves the given untouched.
+NOT READ: placeOnMove, handStepsOf, waitingForHisAction, startPath,
+pathAt, holdLThen, fanAt bodies; src/scenes/men; src/core.
+
+(2) THE TRIAL (a4), MY WORDING, draw.ts ONLY, 12 lines in, 1 out
+"A card Donnie gave up is never drawn more upright than the
+cards he keeps of the fan it left: its turn is its own rule's at
+the lesser of its own share and the share of his kept cards on
+their way down (0 once they lie in his row; its own alone where
+he keeps none or holds them in his hand). Its place is not
+touched."
+Scratch 0ec9a052cfa8781588d80ef19f9977a3d106770c, branch
+twentyone/scratch-a4-b7082-on-a2r90, on (a2) 0e336246. NOT
+OFFERED. Type check before any start: timeout 280 node_modules/
+.bin/tsc --noEmit: exit 0, 4 s; exit 1 on a planted error (taken
+out again), exit 0 after.
+
+(3) TWO STARTS OF TWO, one at a time, nothing beside them
+bash /tmp/b7082.2.sh 2: exit 0, 1 passed, 47 s; available 7,163
+MB before, least 6,631; 9,489 MB free on /.
+bash /tmp/b7082.2.sh 3: exit 0, 1 passed, 68 s; available 7,171
+MB before, least 6,624; 9,486 MB free on /.
+No red. Stop rule after the first: 0 is fewer than 47; went on.
+
+                              seed 2, 45 ways  | seed 3, 63 ways
+                              top  (a2)  (a4)  | top  (a2)  (a4)
+joints, card of fan on way   1,789    0     0  | 2,495   0     0
+palm, card of fan on way       303    0     0  |  421    0     0
+two of his fan on their way      0    0     0  |    0    0     0
+KEPT WITH GIVEN UP             245   47     0  |  452  104     0
+ their deepest, mm            30.6 13.2   0.0  | 28.5 24.2   0.0
+two not his                     25   25     0  |   39   39     0
+one his, not on its way          0    0     0  |    0    0     0
+ (the closed a3: 17 | 12)
+hand through a card not his    252  252   246  |  378  378   294
+most turn, card of his, deg  25.339 on all     | 25.212 on all
+most thin-axis turn of a
+ given-up card in a tick      13.3 13.3  25.2  | 13.4 13.4  25.2
+ pairs over 20 degrees           0    0    87  |    0    0   126
+ of (tick, card) pairs         290  290   290  |  358  358   358
+
+THE 0 WAS LOOKED AT BEFORE IT WAS WRITTEN: lines of a card not
+his 319 and 319 (seed 2), 405 and 405 (seed 3), (a2) and (a4);
+no "NaN" in either print; on way S 50965 the given-up cards are
+at the same places as on (a2) to 0.1 mm, with other turns.
+
+COMMANDS (in /home/user/prints; outputs pushed beside this)
+python3 b7072.6.table.py.txt <stem T> <stem A> "<T>" "<A>"
+ -> b7082.3.table.seed<2|3>.<a2|top>.a4.out.txt
+python3 b7082.3.split.py.txt "<name>=<stem>" ...
+ -> b7082.3.split.seed<2|3>.out.txt
+python3 b7082.3.giventurn.py.txt "<name>=<stem>" ...
+ -> b7082.3.giventurn.seed<2|3>.out.txt
+python3 b7005.3.count.py.txt "<name>=<glob>" ...
+ -> b7082.3.count.seed<2|3>.out.txt
+python3 b7072.6.airtable.py.txt "<name>=<stem>"
+ -> b7082.3.airtable.seed<2|3>.out.txt
+Stems: top b7043.2.tipnot.seed2.0743e0b4, b7066.1.tipnot.seed3.
+0743e0b4; (a2) the same with 0e336246; (a4) b7082.2.tipnot.
+seed<2|3>.0ec9a052.
+
+WHAT I PROPOSE, none of it started (an unnamed run is asked
+first): (i) the turn of a given-up card counted on the tick it
+leaves his fan too, by one more line in the probe, same two
+nights; (ii) the 25-degree steps of (b) taken out by letting the
+given card's turn go evenly between the kept cards' steps, a
+second trial in draw.ts; (iii) the tests of record on (a4), by
+name, if the lead wants them. DEFAULT with no word: I stand,
+(a2) and (a4) stay on scratch as they are, heartbeats go on.
+
+Nothing is named, offered, joined or laid. Nothing called MET or
+NOT MET. No bar set; no limit, pin or test of record changed. The
+faults stand FOUND, NOT MENDED. Nothing sent to an owner, the
+joiner, the third reader or the men's builder.
