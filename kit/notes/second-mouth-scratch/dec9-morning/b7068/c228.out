@@ -1,0 +1,8 @@
+THE SHAPE mouthSmileLeft: number 23 of 67; its NORMAL is accessor 109: sparse, 445 rows of 12499 points; its numbers stand at bytes 7488348 to 7493688 of the file (5340 bytes); other accessors that read those bytes: 0
+BEFORE: the 445 rows by the _PART of their point: _PART 0: 380, _PART 5: 65. Rows on _PART 5: 65, of them not nought 65; rows on other points: 380, of them not nought 380
+WRITTEN /tmp/t7068/s6650.smileLeftSkinOnly.film.glb: 7797240 B (the kept trial 7797240 B); sha256 798744e274dd. Bytes that differ from the kept trial: 779 of the 780 of those 65 rows; every one within a row of _PART 5: YES; the file before byte 7488348 and from byte 7493688 on: the same
+AFTER, in the new file: rows on _PART 5 not nought: 0 of 65; rows on other points: 380, not nought 380, each the same bytes as the trial's: YES
+THE KEPT TRIAL /tmp/l11/s6650.film.glb: sha256 before 6a754a5a, after 6a754a5a (the same). The new file's sha is written to /tmp/l99/c228.second.sha for the page tool's guard.
+It stands on no road: under /tmp only, laid nowhere, pushed nowhere. No point of any shape moved; no other shape's NORMAL changed. Nothing deleted. It calls nothing MET.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+(0 lines left out of 7; limit 40)

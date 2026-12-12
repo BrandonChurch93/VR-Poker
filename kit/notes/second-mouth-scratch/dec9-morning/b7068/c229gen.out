@@ -1,0 +1,25 @@
+c229gen at 10:08:08 AM: c218.gen.mjs dbdfa08c5e4b (as c218gen.sh wrote it: dbdfa08c5e4b); c224.sh 1295d68b71a0 (the runner of 8:39 AM: 1295d68b71a0); c224.end.mjs 4dd64013e995
+c229.end.mjs: 20 lines (c224.end.mjs 22); lines with C229_FILE 1; lines with c224, C224, _TRIAL or _COPY left 1; lines that differ from c224.end.mjs 7
+6:  const list = [["second", process.env.C229_FILE]];
+node --check rc 0
+the made tool: 300 lines, sha256 182aace7dd6c; its first 280 lines the same as c218.gen.mjs's: yes
+c229.sh: bash -n rc 0; 81 lines (c224.sh 80); sha256 9d5c5cf5ef87
+lines of c229.sh that differ from c224.sh or are new: 18. Those without the bare change of name (c224 to c229):
+> # c229.sh: made from c224.sh by c229.sed (B7068 (3)). THE ONE START: the film tier read ONCE, the second copy alone (of mouthSmileLeft's stored NORMAL the 65 rows on the hollow's points nought, the 380 on the skin kept), handed to the pag
+> #   1,600 MB memory or past the wall of 300 s it ends the read from outside (my paper's stops and wall).
+> TR=/tmp/l11/s6650.film.glb; CP=/tmp/t6881/s6650.noSmileLeft.film.glb; SC=/tmp/t7068/s6650.smileLeftSkinOnly.film.glb
+> echo "c229, the one start of B7068 (3), my tool that reads the page at the hold on the film tier, the second copy alone, handed to the page, label $N. BEFORE at $(CK): memory $(MF) MB free; /tmp $(DF) MB free; root $(df -m / | awk 'NR==2{
+> [ -s $SC ] && [ "$(sha256sum $SC | cut -c1-12)" = "$(cat $D/c228.second.sha 2>/dev/null)" ] || F="$F; the second copy is not as c228.py wrote it"
+>      if [ $(( $(date +%s) - T0 )) -gt 300 ]; then echo "PAST THE WALL BOUND of 300 s at $(CK)" > $D/$N.wall; KILL; break; fi
+>   env -u DONNIE_MOUTHPAGE_FILM -u DONNIE_MOUTHPAGE_ROUGH npm_config_logs_max=1000 C229_OUT=$D/$N C229_FILE=$SC node $G >> $LG 2>&1; RC=$?
+>  echo "THE FILES KEPT: $(for t in second; do [ -s $D/$N.$t.json ] && echo -n "$N.$t.json $(wc -c < $D/$N.$t.json) bytes; " || echo -n "$N.$t.json NOT THERE; "; done)"
+> echo "THE FILES AFTER: trial $(sha256sum $TR | cut -c1-12), copy $(sha256sum $CP | cut -c1-12), the second copy $(sha256sum $SC | cut -c1-12)"
+c224 or C224 left in c229.sh: 1 lines; C229_FILE lines 1; lines with 800 left 1; lines with 300 3; the gates 1640 1, 3250 1, 3050 1, 1600 1; guard of the second copy 1
+the run tree: HEAD 4afd7ee6, status lines 0
+[c229] dry: the tool loaded; readHold is a function; no vite, no browser, no page
+the dry load's rc 0 (the run tree stands at 4afd7ee6 for it)
+after: the run tree HEAD 4afd7ee6, status lines 0; processes of the draw's kind 0
+No vite, no browser, no page. Nothing deleted. It meets nothing.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+(0 lines left out of 24; limit 40)
