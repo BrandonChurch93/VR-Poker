@@ -1,0 +1,8 @@
+rough ready 6.6 s; patched 1
+E error lines after the page is ready: 0
+T stepped to 29480 at 10.0 s; autoplay true
+E error lines after the step, before any draw: 0
+T A, the head's normal map off, drawn at 24.1 s: off on head|clay_head.002; page at 29480; the hold's px 553.2,578.1
+E error lines after draw A: 0
+T B, the spot alone out, drawn at 29.5 s: SpotLight "world.light.lamp" was 4.10736, held at 0; "world.light.lamp-bounce" left at 1.176
+E error lines after draw B: 0

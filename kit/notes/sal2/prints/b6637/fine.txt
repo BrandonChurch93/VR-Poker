@@ -1,0 +1,10 @@
+F crown band y 310 to 390, 114 points, as it stands: fine relief mean 4.32, most 27.2
+F crown band y 310 to 390, 114 points, the head's normal map off: fine relief mean 4.13, most 25.1
+F crown band y 310 to 390, 114 points, the spot alone out: fine relief mean 3.62, most 23.5
+F crown band y 310 to 390, 114 points, spot and bounce out (B6622): fine relief mean 5.15, most 23.5
+F crown band y 310 to 390, 114 points, flat part colours (B6622): fine relief mean 2.62, most 27.9
+F brow band y 400 to 470, 115 points, as it stands: fine relief mean 10.76, most 32.1
+F brow band y 400 to 470, 115 points, the head's normal map off: fine relief mean 9.01, most 31.9
+F brow band y 400 to 470, 115 points, the spot alone out: fine relief mean 7.12, most 28.4
+F brow band y 400 to 470, 115 points, spot and bounce out (B6622): fine relief mean 7.08, most 25.1
+F brow band y 400 to 470, 115 points, flat part colours (B6622): fine relief mean 4.37, most 22.9

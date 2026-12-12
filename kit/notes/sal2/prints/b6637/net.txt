@@ -1,0 +1,11 @@
+C3 crown band y 310 to 390, 114 points, as it stands: mean 167.7, spread 52.7, most 218, over 200: 41, over 230: 0; mean step to the next point 16.5
+C3 crown band y 310 to 390, 114 points, the head's normal map off: mean 168.2, spread 52.1, most 220, over 200: 41, over 230: 0; mean step to the next point 16.6
+C3 crown band y 310 to 390, 114 points, the spot alone out: mean 138.0, spread 42.0, most 180, over 200: 0, over 230: 0; mean step to the next point 14.9
+C3 crown band y 310 to 390, 114 points, spot and bounce out (B6622): mean 80.6, spread 57.9, most 168, over 200: 0, over 230: 0; mean step to the next point 16.5
+C3 crown band y 310 to 390, 114 points, flat part colours (B6622): mean 168.6, spread 36.8, most 184, over 200: 0, over 230: 0; mean step to the next point 11.4
+C3 brow band y 400 to 470, 115 points, as it stands: mean 168.9, spread 49.1, most 229, over 200: 40, over 230: 0; mean step to the next point 27.8
+C3 brow band y 400 to 470, 115 points, the head's normal map off: mean 169.6, spread 49.0, most 226, over 200: 42, over 230: 0; mean step to the next point 25.1
+C3 brow band y 400 to 470, 115 points, the spot alone out: mean 139.0, spread 36.6, most 181, over 200: 0, over 230: 0; mean step to the next point 18.3
+C3 brow band y 400 to 470, 115 points, spot and bounce out (B6622): mean 116.9, spread 38.1, most 165, over 200: 0, over 230: 0; mean step to the next point 19.7
+C3 brow band y 400 to 470, 115 points, flat part colours (B6622): mean 163.3, spread 26.3, most 194, over 200: 0, over 230: 0; mean step to the next point 10.3
+/dev/shm/b6637/p/print.b6637-6.net.n14.png (1624, 376)

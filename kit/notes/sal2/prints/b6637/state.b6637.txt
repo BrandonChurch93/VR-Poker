@@ -1,0 +1,6 @@
+B6637-d START on d13ae142f0b325be609ca707d06838cde1f95a18 | status 1 disk 1556 6:10:30 PM
+B6637-d rough night 14 EXIT 0, 35 s, disk before 1556 low 1554 | status 1 disk 1556 6:11:06 PM
+B6637-d DONE tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1556 6:11:07 PM
+B6637-l night 14 (rough, stepped true) on d13ae142 EXIT 0, 14 s, lines 8, disk before 1556 low 1542 | status 0 disk 1556 6:11:31 PM
+B6637-l night 27 (rough, stepped true) on d13ae142 EXIT 0, 12 s, lines 8, disk before 1556 low 1542 | status 0 disk 1556 6:11:43 PM
+B6637-l DONE, tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1556 6:11:44 PM
