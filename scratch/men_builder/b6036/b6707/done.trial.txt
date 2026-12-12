@@ -1,0 +1,8 @@
+BEGIN 8:22:46 PM on 0c1b8ec24e98913da91a460f0a340b52c4d1dd66, branch scratch/men_builder-b6707-wait, git status 0 lines; disk 1800 MB
+tests/men.squeeze.test.ts: free before 1800 MB; 8:22:46 PM to 8:22:48 PM, 2 s; EXIT 0; Tests  3 passed (3); disk 1800 MB
+tests/scene.vince.body.test.ts: free before 1800 MB; 8:22:48 PM to 8:22:50 PM, 2 s; EXIT 0; Tests  8 passed | 2 skipped (10); disk 1800 MB
+tests/scene.sal.b720-hand-rule.test.ts: free before 1800 MB; 8:22:50 PM to 8:23:36 PM, 46 s; EXIT 0; Tests  5 passed (5); disk 1800 MB
+tests/scene.sal.ended-pace.test.ts: free before 1800 MB; 8:23:36 PM to 8:23:40 PM, 4 s; EXIT 0; Tests  5 passed (5); disk 1800 MB
+tests/men.rowseconds.test.ts: free before 1800 MB; 8:23:40 PM to 8:23:56 PM, 16 s; EXIT 0; Tests  6 passed (6); disk 1800 MB
+tests/men.rowswhole.test.ts: free before 1800 MB; 8:23:56 PM to 8:26:30 PM, 154 s; EXIT 0; Tests  3 passed (3); disk 1800 MB
+END 8:26:30 PM; git status 0 lines; lowest sampled 1800 MB

@@ -1,0 +1,68 @@
+NIGHT seed 1987: ends on tick 122309, 244 pushes (trial)
+NIGHT seed 2: ends on tick 71492, 132 pushes (trial)
+NIGHT seed 1: ends on tick 101286, 194 pushes (trial)
+NIGHT seed 1987: ends on tick 122309, 244 pushes (the 7:08 PM print)
+NIGHT seed 2: ends on tick 71492, 132 pushes (the 7:08 PM print)
+NIGHT seed 1: ends on tick 101286, 194 pushes (the 7:08 PM print)
+PUSH happenings (seat, kind, stacks, the game's tick): 570 here, 570 in the 7:08 PM print; the same True; differing 0
+PUSH lines whole: differing 0 of 570
+TRIAL TOPUP seed 1 Donnie since 33400: 16 stacks, action [('top up', 16)], until +84; touch +24, let go +56, cut +56 (no cut on 0), lands +72 to 73; ticks: no answer 1, alone 0, stands 23, rides 33, goes 15 to 16 from +57; hold at the touch 437.6 to 437.6 mm from the stack; longest drawn step 56.4 mm (on +44); ride touch to let go on 16 of 16
+TRIAL TOPUP seed 1 Vince since 28100: 16 stacks, action [('top up', 16)], until +104; touch +24, let go +64, cut +64 (no cut on 0), lands +70 to 73; ticks: no answer 3, alone 0, stands 23, rides 41, goes 5 to 8 from +65; hold at the touch 243.2 to 243.2 mm from the stack; longest drawn step 49.9 mm (on +44); ride touch to let go on 16 of 16
+TRIAL TOPUP seed 1987 Donnie since 38868: 16 stacks, action [('top up', 16)], until +84; touch +24, let go +56, cut +56 (no cut on 0), lands +72 to 73; ticks: no answer 1, alone 0, stands 23, rides 33, goes 15 to 16 from +57; hold at the touch 437.6 to 437.6 mm from the stack; longest drawn step 56.4 mm (on +44); ride touch to let go on 16 of 16
+TRIAL TOPUP seed 1987 Vince since 68312: 19 stacks, action [('top up', 19)], until +104; touch +24, let go +64, cut +64 (no cut on 0), lands +70 to 73; ticks: no answer 1, alone 0, stands 23, rides 41, goes 5 to 8 from +65; hold at the touch 243.2 to 243.2 mm from the stack; longest drawn step 49.9 mm (on +44); ride touch to let go on 19 of 19
+TRIAL TOPUP seed 1987 Vince since 93680: 18 stacks, action [('top up', 18)], until +104; touch +24, let go +64, cut +64 (no cut on 0), lands +70 to 73; ticks: no answer 2, alone 0, stands 23, rides 41, goes 5 to 8 from +65; hold at the touch 243.2 to 243.2 mm from the stack; longest drawn step 49.9 mm (on +44); ride touch to let go on 18 of 18
+TRIAL TOPUP seed 2 Donnie since 47384: 18 stacks, action [('top up', 18)], until +84; touch +24, let go +56, cut +56 (no cut on 0), lands +72 to 73; ticks: no answer 1, alone 0, stands 23, rides 33, goes 15 to 16 from +57; hold at the touch 437.6 to 437.6 mm from the stack; longest drawn step 56.4 mm (on +44); ride touch to let go on 18 of 18
+TRIAL TOPUP in all: 103 stacks; ride from the touch to the let go on 103
+TODAY TOPUP seed 1 Donnie since 33400: 16 stacks, action [('top up', 16)], until +84; touch +24, let go +56, cut +28 (no cut on 0), lands +40; ticks: no answer 1, alone 0, stands 23, rides 5, goes 11 from +29; hold at the touch 437.6 to 437.6 mm from the stack; longest drawn step 38.8 mm (on +29); ride touch to let go on 0 of 16
+TODAY TOPUP seed 1 Vince since 28100: 16 stacks, action [('top up', 16)], until +104; touch +24, let go +64, cut +28 (no cut on 0), lands +40; ticks: no answer 3, alone 0, stands 23, rides 5, goes 11 from +29; hold at the touch 243.2 to 243.2 mm from the stack; longest drawn step 42.1 mm (on +29); ride touch to let go on 0 of 16
+TODAY TOPUP seed 1987 Donnie since 38868: 16 stacks, action [('top up', 16)], until +84; touch +24, let go +56, cut +24 (no cut on 0), lands +36; ticks: no answer 1, alone 0, stands 23, rides 1, goes 11 from +25; hold at the touch 437.6 to 437.6 mm from the stack; longest drawn step 38.9 mm (on +25); ride touch to let go on 0 of 16
+TODAY TOPUP seed 1987 Vince since 68312: 19 stacks, action [('top up', 19)], until +104; touch +24, let go +64, cut +24 (no cut on 0), lands +36; ticks: no answer 1, alone 0, stands 23, rides 1, goes 11 from +25; hold at the touch 243.2 to 243.2 mm from the stack; longest drawn step 42.2 mm (on +25); ride touch to let go on 0 of 19
+TODAY TOPUP seed 1987 Vince since 93680: 18 stacks, action [('top up', 18)], until +104; touch +24, let go +64, cut +24 (no cut on 0), lands +36; ticks: no answer 2, alone 0, stands 23, rides 1, goes 11 from +25; hold at the touch 243.2 to 243.2 mm from the stack; longest drawn step 42.3 mm (on +25); ride touch to let go on 0 of 18
+TODAY TOPUP seed 2 Donnie since 47384: 18 stacks, action [('top up', 18)], until +84; touch +24, let go +56, cut +24 (no cut on 0), lands +36; ticks: no answer 1, alone 0, stands 23, rides 1, goes 11 from +25; hold at the touch 437.6 to 437.6 mm from the stack; longest drawn step 40.2 mm (on +25); ride touch to let go on 0 of 18
+TODAY TOPUP in all: 103 stacks; ride from the touch to the let go on 0
+B6651T seed 1987 ACT Donnie "top up" variant 0 since 38868, its end as first read 38952 (84 ticks); he does "call" since 38924: the top up lasted 56 ticks
+B6651T seed 1987 ACT Vince "top up" variant 0 since 68312, its end as first read 68416 (104 ticks); he does "ante" since 68376: the top up lasted 64 ticks
+B6651T seed 1987 ACT Vince "top up" variant 0 since 93680, its end as first read 93784 (104 ticks); he does "call" since 93744: the top up lasted 64 ticks
+B6651T seed 2 ACT Donnie "top up" variant 0 since 47384, its end as first read 47468 (84 ticks); he does "call" since 47440: the top up lasted 56 ticks
+B6651T seed 1 ACT Vince "top up" variant 0 since 28100, its end as first read 28204 (104 ticks); he does "raise" since 28164: the top up lasted 64 ticks
+B6651T seed 1 ACT Donnie "top up" variant 0 since 33400, its end as first read 33484 (84 ticks); he does "raise" since 33456: the top up lasted 56 ticks
+B6707W seed 1987 RUN Donnie top up at game tick 38867: "top up" since 38868, busy until 38924, drawn until 38952; then "call" variant 0 since 38924, busy until 38948, drawn until 39008; the run 80 ticks; the game's next step on tick 39141 (number 193, {"actor":"Sal","what":"call_for_cards"}); the next happening line_said  on 38879
+B6707W seed 1987 ACTS Donnie after 38867: top up.0 38868 busy 38924 drawn 38952 | call.0 38924 busy 38948 drawn 39008 | idle.0 39008 busy null drawn 39024 | fix his hair.1 39256 busy null drawn 39340
+B6707W seed 1987 RUN Vince top up at game tick 68311: "top up" since 68312, busy until 68376, drawn until 68416; then "ante" variant 1 since 68376, busy until 68400, drawn until 68480; the run 88 ticks; the game's next step on tick 68433 (number 359, {"actor":"You","what":"ante"}); the next happening line_said  on 68323
+B6707W seed 1987 ACTS Vince after 68311: top up.0 68312 busy 68376 drawn 68416 | ante.1 68376 busy 68400 drawn 68480 | idle.0 68480 busy null drawn 68496
+B6707W seed 1987 RUN Vince top up at game tick 93678: "top up" since 93680, busy until 93744, drawn until 93784; then "call" variant 0 since 93744, busy until 93768, drawn until 93832; the run 88 ticks; the game's next step on tick 93886 (number 499, {"actor":"Sal","what":"call_for_cards"}); the next happening move:fold Sal on 93885
+B6707W seed 1987 ACTS Vince after 93678: top up.0 93680 busy 93744 drawn 93784 | call.0 93744 busy 93768 drawn 93832 | idle.0 93832 busy null drawn 93848
+B6707W seed 1987 END: the night ends on tick 122309; steps 662; happenings 1739; Vince's and Donnie's actions 1149; top ups in all 5
+B6707W seed 2 RUN Donnie top up at game tick 47383: "top up" since 47384, busy until 47440, drawn until 47468; then "call" variant 2 since 47440, busy until 47464, drawn until 47532; the run 80 ticks; the game's next step on tick 47704 (number 249, {"actor":"Donnie","what":"show"}); the next happening line_said  on 47395
+B6707W seed 2 ACTS Donnie after 47383: top up.0 47384 busy 47440 drawn 47468 | call.2 47440 busy 47464 drawn 47532 | idle.0 47532 busy null drawn 47548
+B6707W seed 2 END: the night ends on tick 71492; steps 375; happenings 1007; Vince's and Donnie's actions 637; top ups in all 1
+B6707W seed 1 RUN Vince top up at game tick 28097: "top up" since 28100, busy until 28164, drawn until 28204; then "raise" variant 2 since 28164, busy until 28192, drawn until 28276; the run 92 ticks; the game's next step on tick 28302 (number 122, {"actor":"Donnie","what":"turn"}); the next happening line_said  on 28109
+B6707W seed 1 ACTS Vince after 28097: top up.0 28100 busy 28164 drawn 28204 | raise.2 28164 busy 28192 drawn 28276 | lean back.0 28276 busy null drawn 28372 | idle.0 28372 busy null drawn 28388
+B6707W seed 1 RUN Donnie top up at game tick 33399: "top up" since 33400, busy until 33456, drawn until 33484; then "raise" variant 1 since 33456, busy until 33484, drawn until 33548; the run 84 ticks; the game's next step on tick 33631 (number 152, {"actor":"Donnie","what":"turn"}); the next happening line_said  on 33411
+B6707W seed 1 ACTS Donnie after 33399: top up.0 33400 busy 33456 drawn 33484 | raise.1 33456 busy 33484 drawn 33548 | idle.0 33548 busy null drawn 33564
+B6707W seed 1 END: the night ends on tick 101286; steps 527; happenings 1414; Vince's and Donnie's actions 945; top ups in all 2
+B6707W seed 1987 STEPS after 38867: 38868 n192 {"actor":"You","what":"turn"} | 39141 n193 {"actor":"Sal","what":"call_for_cards"}
+B6707W seed 1987 HAPS after 38867: 38867 man_tops_up Donnie | 38867 move:call Donnie | 38867 turn_started You | 38879 line_said  | 39140 move:call You | 39140 betting_round_ended  | 39187 line_said
+B6707W seed 1987 STEPS after 68311: 68312 n358 {"actor":"Sal","what":"ante"} | 68433 n359 {"actor":"You","what":"ante"} | 68719 n360 {"actor":"Sal","what":"shuffle"}
+B6707W seed 1987 HAPS after 68311: 68311 man_tops_up Vince | 68311 ante_paid Vince | 68323 line_said  | 68432 ante_paid Sal | 68641 line_said  | 68718 ante_paid You
+B6707W seed 1987 STEPS after 93678: 93679 n498 {"actor":"Sal","what":"turn"} | 93886 n499 {"actor":"Sal","what":"call_for_cards"} | 93976 n500 {"actor":"Donnie","what":"show"}
+B6707W seed 1987 HAPS after 93678: 93678 man_tops_up Vince | 93678 move:call Vince | 93678 turn_started Sal | 93885 move:fold Sal | 93885 betting_round_ended  | 93897 line_said  | 93975 showdown_started  | 93987 line_said
+B6707W seed 2 STEPS after 47383: 47384 n248 {"actor":"Sal","what":"call_for_cards"} | 47704 n249 {"actor":"Donnie","what":"show"}
+B6707W seed 2 HAPS after 47383: 47383 man_tops_up Donnie | 47383 move:call Donnie | 47383 betting_round_ended  | 47395 line_said  | 47658 line_said  | 47703 showdown_started  | 47748 line_said
+B6707W seed 1 STEPS after 28097: 28098 n121 {"actor":"Sal","what":"turn"} | 28302 n122 {"actor":"Donnie","what":"turn"} | 28489 n123 {"actor":"You","what":"turn"}
+B6707W seed 1 HAPS after 28097: 28097 man_tops_up Vince | 28097 move:raise Vince | 28097 turn_started Sal | 28109 line_said  | 28301 move:call Sal | 28301 turn_started Donnie | 28313 line_said  | 28488 move:fold Donnie | 28488 tell_stops Donnie | 28488 turn_started You | 28500 line_said
+B6707W seed 1 STEPS after 33399: 33400 n151 {"actor":"You","what":"turn"} | 33631 n152 {"actor":"Donnie","what":"turn"}
+B6707W seed 1 HAPS after 33399: 33399 man_tops_up Donnie | 33399 move:raise Donnie | 33399 turn_started You | 33411 line_said  | 33630 move:raise You | 33630 turn_started Donnie | 33674 line_said  | 33764 line_said
+PAY seed 1 Donnie top up 33399: 4 stack(s) kind raise, stamped "undefined" since NaN; first 33400; the world's way starts 33400 to 33409, ends 33430 to 33441, off on 33431 to 33442 (spot [('pot', 4)]); ticks with no steps 31 to 42, with steps 0, alone 0; touch -1, let go -1, cut -1, lands -1
+PAY seed 1 Vince top up 28097: 4 stack(s) kind raise, stamped "undefined" since NaN; first 28098; the world's way starts 28098 to 28107, ends 28130 to 28138, off on 28131 to 28139 (spot [('pot', 4)]); ticks with no steps 3, with steps 30 to 38, alone 30 to 38; touch 9007199254740991, let go 9007199254740991, cut 28100, lands 28119 to 28125
+PAY seed 1987 Donnie top up 38867: 4 stack(s) kind call, stamped "undefined" since NaN; first 38868; the world's way starts 38868 to 38877, ends 38898 to 38908, off on 38899 to 38909 (spot [('pot', 4)]); ticks with no steps 31 to 41, with steps 0, alone 0; touch -1, let go -1, cut -1, lands -1
+PAY seed 1987 Vince top up 68311: 1 stack(s) kind ante, stamped "undefined" since NaN; first 68312; the world's way starts 68312, ends 68343, off on 68344 (spot [('pot', 1)]); ticks with no steps 32, with steps 0, alone 0; touch -1, let go -1, cut -1, lands -1
+PAY seed 1987 Vince top up 93678: 2 stack(s) kind call, stamped "undefined" since NaN; first 93679; the world's way starts 93679 to 93682, ends 93712, off on 93713 (spot [('pot', 2)]); ticks with no steps 2, with steps 32, alone 32; touch 9007199254740991, let go 9007199254740991, cut 93680, lands 93699 to 93703
+PAY seed 2 Donnie top up 47383: 2 stack(s) kind call, stamped "undefined" since NaN; first 47384; the world's way starts 47384 to 47387, ends 47417, off on 47418 (spot [('pot', 2)]); ticks with no steps 34, with steps 0, alone 0; touch -1, let go -1, cut -1, lands -1
+✓ |unit| tests/zz_b6707_w.test.ts (3 tests) 429320ms
+✓ seed 1987, the whole night  182925ms
+✓ seed 2, the whole night  100869ms
+✓ seed 1, the whole night  145524ms
+Test Files  1 passed (1)
+Tests  3 passed (3)
+Duration  432.15s (transform 2.05s, setup 0ms, import 2.64s, tests 429.32s, environment 0ms)

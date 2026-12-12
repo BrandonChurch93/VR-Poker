@@ -1,0 +1,3 @@
+BEGIN 8:14:16 PM on 0c1b8ec24e98913da91a460f0a340b52c4d1dd66, branch scratch/men_builder-b6707-wait, git status 0 lines; disk 1800 MB
+tsc prints nothing with the copy 8:14:22 PM
+END w on 0c1b8ec2: 8:14:22 PM to 8:21:35 PM, 433 s; EXIT 0; Tests  3 passed (3); git status 0 lines; zz files 0; disk 1800 MB, lowest sampled 1800
