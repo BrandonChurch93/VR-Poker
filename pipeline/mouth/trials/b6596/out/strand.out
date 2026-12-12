@@ -1,0 +1,97 @@
+the tip's src/faces/strand-tile.ts, lines 1 to 80 (cut at 220), and who calls it
+     1	// Donnie's rough hair strand tile (kind T15s8, B2196 (4), B2200 (3), B2207 (1)).
+     2	// Lines from pipeline/look/bench/donnie_hair/tools/game_three_views.mjs (--strandTile)
+     3	// and donnie.T15s8.tile.handover.txt.
+     4	import * as THREE from "three";
+     5	import tileData from "./strand-tile.json";
+     6	
+     7	export const STRAND_TILE_KEY = "|strandTile|bend";
+     8	
+     9	const VERT_COMMON =
+    10	  "attribute float _flow; attribute vec3 _flowg; varying float vStrandFlow; varying vec3 vStrandG; varying vec3 vStrandP;";
+    11	const VERT_BEGIN = "vStrandFlow = _flow - dot(_flowg, position); vStrandG = _flowg; vStrandP = position;";
+    12	const FRAG_COMMON =
+    13	  "varying float vStrandFlow; varying vec3 vStrandG; varying vec3 vStrandP; uniform sampler2D uStrandTile; uniform float uStrandTileM; uniform float uStrandSlope;";
+    14	const FRAG_NORMAL = `{
+    15	  vec3 sp_ = -vViewPosition; vec3 dpx_ = dFdx(sp_); vec3 dpy_ = dFdy(sp_); vec3 r1_ = cross(dpy_, normal); vec3 r2_ = cross(normal, dpx_); float det_ = dot(dpx_, r1_);
+    16	  float c_ = vStrandFlow + dot(vStrandG, vStrandP);
+    17	  if (abs(det_) > 1e-14) {
+    18	    vec3 gc_ = (dFdx(c_) * r1_ + dFdy(c_) * r2_) / det_;
+    19	    float s_ = (texture2D(uStrandTile, vec2(c_ / uStrandTileM, 0.5)).r * 2.0 - 1.0) * uStrandSlope;
+    20	    normal = normalize(normal - s_ * gc_);
+    21	  }
+    22	}`;
+    23	
+    24	let cachedTexture: THREE.DataTexture | null = null;
+    25	
+    26	/** Builds a 256x4 RGBA8 DataTexture from tl18.tile.json (shared across draws on the page). */
+    27	export const makeStrandTileTexture = (): THREE.DataTexture => {
+    28	  const width = tileData.slopes.length;
+    29	  const height = 4;
+    30	  const data = new Uint8Array(width * height * 4);
+    31	  for (let y = 0; y < height; y++) {
+    32	    for (let x = 0; x < width; x++) {
+    33	      const v = Math.round((tileData.slopes[x]! * 0.5 + 0.5) * 255);
+    34	      const i = (y * width + x) * 4;
+    35	      data[i] = v;
+    36	      data[i + 1] = v;
+    37	      data[i + 2] = v;
+    38	      data[i + 3] = 255;
+    39	    }
+    40	  }
+    41	  const tex = new THREE.DataTexture(data, width, height, THREE.RGBAFormat);
+    42	  tex.wrapS = THREE.RepeatWrapping;
+    43	  tex.wrapT = THREE.RepeatWrapping;
+    44	  tex.magFilter = THREE.LinearFilter;
+    45	  tex.minFilter = THREE.LinearMipmapLinearFilter;
+    46	  tex.generateMipmaps = true;
+    47	  tex.colorSpace = THREE.NoColorSpace;
+    48	  tex.needsUpdate = true;
+    49	  return tex;
+    50	};
+    51	
+    52	const sharedStrandTileTexture = (): THREE.DataTexture => {
+    53	  if (!cachedTexture) cachedTexture = makeStrandTileTexture();
+    54	  return cachedTexture;
+    55	};
+    56	
+    57	const patchMaterial = (mat: THREE.Material): boolean => {
+    58	  if (mat.userData.__strandTileApplied) return false;
+    59	  mat.userData.__strandTileApplied = true;
+    60	  const prevCompile = mat.onBeforeCompile;
+    61	  const prevKey = mat.customProgramCacheKey ? mat.customProgramCacheKey.bind(mat) : () => "";
+    62	  mat.customProgramCacheKey = () => `${prevKey()}${STRAND_TILE_KEY}`;
+    63	  mat.onBeforeCompile = (shader, renderer) => {
+    64	    prevCompile.call(mat, shader, renderer);
+    65	    shader.uniforms.uStrandTile = { value: sharedStrandTileTexture() };
+    66	    shader.uniforms.uStrandTileM = { value: tileData.tileM };
+    67	    shader.uniforms.uStrandSlope = { value: tileData.maxSlope };
+    68	    shader.vertexShader = shader.vertexShader
+    69	      .replace("#include <common>", `#include <common>\n${VERT_COMMON}`)
+    70	      .replace("#include <begin_vertex>", `#include <begin_vertex>\n${VERT_BEGIN}`);
+    71	    shader.fragmentShader = shader.fragmentShader
+    72	      .replace("#include <common>", `#include <common>\n${FRAG_COMMON}`)
+    73	      .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n${FRAG_NORMAL}`);
+    74	  };
+    75	  mat.needsUpdate = true;
+    76	  return true;
+    77	};
+    78	
+    79	/**
+    80	 * Applies the T15s8 strand tile shader to every material on a mesh under `root` whose geometry
+== callers
+src/faces/head.ts:9:import { applyStrandTile } from "./strand-tile";
+src/faces/head.ts:78:  applyStrandTile(root);
+src/faces/strand-tile.ts:2:// Lines from pipeline/look/bench/donnie_hair/tools/game_three_views.mjs (--strandTile)
+src/faces/strand-tile.ts:5:import tileData from "./strand-tile.json";
+src/faces/strand-tile.ts:7:export const STRAND_TILE_KEY = "|strandTile|bend";
+src/faces/strand-tile.ts:13:  "varying float vStrandFlow; varying vec3 vStrandG; varying vec3 vStrandP; uniform sampler2D uStrandTile; uniform float uStrandTileM; uniform float uStrandSlope;";
+src/faces/strand-tile.ts:19:    float s_ = (texture2D(uStrandTile, vec2(c_ / uStrandTileM, 0.5)).r * 2.0 - 1.0) * uStrandSlope;
+src/faces/strand-tile.ts:27:export const makeStrandTileTexture = (): THREE.DataTexture => {
+src/faces/strand-tile.ts:52:const sharedStrandTileTexture = (): THREE.DataTexture => {
+src/faces/strand-tile.ts:53:  if (!cachedTexture) cachedTexture = makeStrandTileTexture();
+src/faces/strand-tile.ts:58:  if (mat.userData.__strandTileApplied) return false;
+src/faces/strand-tile.ts:59:  mat.userData.__strandTileApplied = true;
+src/faces/strand-tile.ts:65:    shader.uniforms.uStrandTile = { value: sharedStrandTileTexture() };
+src/faces/strand-tile.ts:66:    shader.uniforms.uStrandTileM = { value: tileData.tileM };
+src/faces/strand-tile.ts:83:export const applyStrandTile = (root: THREE.Object3D): number => {

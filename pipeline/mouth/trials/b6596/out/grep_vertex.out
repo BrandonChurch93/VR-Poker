@@ -1,0 +1,164 @@
+git grep on the tip 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, src: who sets onBeforeCompile, and which lines touch the vertex stage (lines cut at 230)
+== onBeforeCompile
+src/core/instances.ts:49:  copy.onBeforeCompile = (shader) => {
+src/faces/strand-tile.ts:60:  const prevCompile = mat.onBeforeCompile;
+src/faces/strand-tile.ts:63:  mat.onBeforeCompile = (shader, renderer) => {
+src/hands/clay-pose.ts:232:type Compiled = { onBeforeCompile: (shader: Program, renderer: unknown) => void; customProgramCacheKey: () => string; userData: Record<string, unknown>; needsUpdate: boolean };
+src/hands/clay-pose.ts:253:      const before = m.onBeforeCompile;
+src/hands/clay-pose.ts:255:      m.onBeforeCompile = (shader, renderer) => {
+src/scenes/room/dartboard.ts:237:  const baseCompile = material.onBeforeCompile;
+src/scenes/room/dartboard.ts:238:  material.onBeforeCompile = (shader, renderer) => {
+src/scenes/room/fan.ts:592:  const baseCompile = material.onBeforeCompile;
+src/scenes/room/fan.ts:593:  material.onBeforeCompile = (shader, renderer) => {
+src/scenes/room/fan.ts:724:  const baseCompile = material.onBeforeCompile;
+src/scenes/room/fan.ts:725:  material.onBeforeCompile = (shader, renderer) => {
+src/scenes/room/fan.ts:903:  const baseCompile = material.onBeforeCompile;
+src/scenes/room/fan.ts:904:  material.onBeforeCompile = (shader, renderer) => {
+src/scenes/room/lamp.ts:213:  const baseCompile = material.onBeforeCompile;
+src/scenes/room/lamp.ts:214:  material.onBeforeCompile = (shader, renderer) => {
+src/scenes/room/lamp.ts:316:  material.onBeforeCompile = (shader) => {
+src/scenes/room/surfaces.ts:85:  const baseCompile = material.onBeforeCompile;
+src/scenes/room/surfaces.ts:86:  material.onBeforeCompile = (shader, renderer) => {
+src/scenes/room/surfaces.ts:1057:  const baseCompile = material.onBeforeCompile;
+src/scenes/room/surfaces.ts:1058:  material.onBeforeCompile = (shader, renderer) => {
+src/scenes/room/surfaces.ts:1307:  const baseCompile = material.onBeforeCompile;
+src/scenes/room/surfaces.ts:1308:  material.onBeforeCompile = (shader, renderer) => {
+src/scenes/room/surfaces.ts:1540:  const baseCompile = material.onBeforeCompile;
+src/scenes/room/surfaces.ts:1541:  material.onBeforeCompile = (shader, renderer) => {
+src/scenes/room/surfaces.ts:1667:  const baseCompile = material.onBeforeCompile;
+src/scenes/room/surfaces.ts:1668:  material.onBeforeCompile = (shader, renderer) => {
+src/scenes/room/surfaces.ts:2107:  const baseCompile = material.onBeforeCompile;
+src/scenes/room/surfaces.ts:2108:  material.onBeforeCompile = (shader, renderer) => {
+src/scenes/room/surfaces.ts:2324:  const baseCompile = material.onBeforeCompile;
+src/scenes/room/surfaces.ts:2325:  material.onBeforeCompile = (shader, renderer) => {
+src/scenes/room/surfaces.ts:2404:  const baseCompile = material.onBeforeCompile;
+src/scenes/room/surfaces.ts:2405:  material.onBeforeCompile = (shader, renderer) => {
+src/scenes/room/surfaces.ts:2500:  const baseCompile = material.onBeforeCompile;
+src/scenes/room/surfaces.ts:2501:  material.onBeforeCompile = (shader, renderer) => {
+src/scenes/room/surfaces.ts:2597:  material.onBeforeCompile = (shader) => {
+src/scenes/room/surfaces.ts:2655:  const baseCompile = material.onBeforeCompile;
+src/scenes/room/surfaces.ts:2656:  material.onBeforeCompile = (shader, renderer) => {
+src/scenes/room/surfaces.ts:2781:  const baseCompile = material.onBeforeCompile;
+src/scenes/room/surfaces.ts:2782:  material.onBeforeCompile = (shader, renderer) => {
+src/scenes/room/surfaces.ts:3291:  const baseCompile = material.onBeforeCompile;
+src/scenes/room/surfaces.ts:3292:  material.onBeforeCompile = (shader, renderer) => {
+src/scenes/room/surfaces.ts:3705:  const baseCompile = material.onBeforeCompile;
+src/scenes/room/surfaces.ts:3706:  material.onBeforeCompile = (shader, renderer) => {
+src/scenes/room/surfaces.ts:3761:  const baseCompile = material.onBeforeCompile;
+src/scenes/room/surfaces.ts:3762:  material.onBeforeCompile = (shader, renderer) => {
+src/scenes/table/card-atlas.ts:280:  const baseCompile = copy.onBeforeCompile;
+src/scenes/table/card-atlas.ts:282:  copy.onBeforeCompile = (shader, renderer) => {
+src/scenes/table/draw.ts:369:  copy.onBeforeCompile = (shader) => {
+src/scenes/table/draw.ts:546:  m.onBeforeCompile = (shader) => {
+src/scenes/table/draw.ts:652:  mat.onBeforeCompile = (shader) => {
+src/scenes/table/draw.ts:791:  mat.onBeforeCompile = (shader) => {
+src/scenes/table/draw.ts:951:  const before = mat.onBeforeCompile;
+src/scenes/table/draw.ts:954:  mat.onBeforeCompile = (shader, renderer) => {
+src/shop/draw3d.ts:2076:    cardFaceMat.onBeforeCompile = (shader) => {
+src/shop/roughthing.ts:738:  // The labels reach the shader in onBeforeCompile (below), where a walk of the scene's materials does not find them.
+src/shop/roughthing.ts:760:  material.onBeforeCompile = (shader): void => {
+src/world/lights.ts:632:    const prevCompile = mat.onBeforeCompile;
+src/world/lights.ts:646:    mat.onBeforeCompile = (shader, renderer) => {
+src/world/lights.ts:1170:          const prevCompile = mat.onBeforeCompile;
+src/world/lights.ts:1174:          mat.onBeforeCompile = (shader, renderer) => {
+src/world/lights.ts:1361:          const prevCompile = mat.onBeforeCompile;
+src/world/lights.ts:1365:          mat.onBeforeCompile = (shader, renderer) => {
+src/world/lights.ts:1553:          const prevC = mat.onBeforeCompile;
+src/world/lights.ts:1556:          mat.onBeforeCompile = (shader, renderer) => {
+src/world/lights.ts:1614:          const prevCompile = mat.onBeforeCompile;
+src/world/lights.ts:1618:          mat.onBeforeCompile = (shader, renderer) => {
+src/world/lights.ts:1704:          const prevCompile = mat.onBeforeCompile;
+src/world/lights.ts:1707:          mat.onBeforeCompile = (shader, renderer) => {
+src/world/lights.ts:1744:          const prevCompile = mat.onBeforeCompile;
+src/world/lights.ts:1747:          mat.onBeforeCompile = (shader, renderer) => {
+src/world/lights.ts:1777:          const prevCompile = mat.onBeforeCompile;
+src/world/lights.ts:1780:          mat.onBeforeCompile = (shader, renderer) => {
+src/world/materials.ts:293:  material.onBeforeCompile = (shader) => {
+src/world/materials.ts:323:  material.onBeforeCompile = (shader) => {
+src/world/smoke.ts:152:  material.onBeforeCompile = (shader) => {
+== vertex stage words
+src/core/instances.ts:28:const PROJECTED_ONE = "vec4 mvPosition = vec4( transformed, 1.0 );\nmvPosition = placeForEyeA * mvPosition;\ngl_Position = projectionMatrix * mvPosition;";
+src/core/instances.ts:29:const NORMAL = "vec3 transformedNormal = normalForView * objectNormal;\n#ifdef FLIP_SIDED\n\ttransformedNormal = - transformedNormal;\n#endif";
+src/core/instances.ts:30:const PROJECTED = "vec4 mvPosition = vec4( transformed, 1.0 );\nmvPosition = ( placeEye > 0.5 ? placeForEyeB : placeForEyeA ) * mvPosition;\ngl_Position = projectionMatrix * mvPosition;";
+src/core/instances.ts:50:    const read = shader.vertexShader.includes("void main() {") && shader.vertexShader.includes("#include <project_vertex>") && (!normals || shader.vertexShader.includes("#include <defaultnormal_vertex>"));
+src/core/instances.ts:53:    shader.vertexShader = shader.vertexShader.replace("void main() {", normals ? DECLARED_ONE : DECLARED).replace("#include <project_vertex>", normals ? PROJECTED_ONE : PROJECTED);
+src/core/instances.ts:54:    if (normals) shader.vertexShader = shader.vertexShader.replace("#include <defaultnormal_vertex>", NORMAL);
+src/core/sampler.ts:62:  gl_Position = vec4(position.xy, 0.0, 1.0);
+src/faces/names.ts:147:// B3851 (2) / B3855 (1): Seat camera ([0, 1.25, 0.898], world up [0, 1, 0]) transformed into
+src/faces/strand-tile.ts:68:    shader.vertexShader = shader.vertexShader
+src/faces/strand-tile.ts:70:      .replace("#include <begin_vertex>", `#include <begin_vertex>\n${VERT_BEGIN}`);
+src/hands/clay-pose.ts:262:        shader.vertexShader = shader.vertexShader.replace(MAIN, `${SLEEVE_THIN_GLSL.vertexHead}\n${MAIN}\n\t${SLEEVE_THIN_GLSL.vertexBody}`);
+src/scenes/phase0/scene.ts:55:  gl_Position = projectionMatrix * viewMatrix * w;
+src/scenes/room/fan.ts:597:      shader.vertexShader = shader.vertexShader
+src/scenes/room/fan.ts:599:        .replace("#include <begin_vertex>", `#include <begin_vertex>\nvTasselPart = aTasselPart;`);
+src/scenes/room/fan.ts:728:    shader.vertexShader = shader.vertexShader
+src/scenes/room/fan.ts:740:        "#include <begin_vertex>",
+src/scenes/room/fan.ts:741:        `#include <begin_vertex>
+src/scenes/room/fan.ts:744:vFromHubV = mat3(modelViewMatrix) * transformed;
+src/scenes/room/fan.ts:747:  float rB = length(transformed.xz);
+src/scenes/room/fan.ts:754:    vec2 rotXZ = vec2(transformed.x * cA - transformed.z * sA, transformed.x * sA + transformed.z * cA);
+src/scenes/room/fan.ts:755:    transformed.xz = rotXZ;
+src/scenes/room/fan.ts:907:    shader.vertexShader = shader.vertexShader
+src/scenes/room/fan.ts:909:      .replace("#include <begin_vertex>", `#include <begin_vertex>\nvTasselPart = aTasselPart;`);
+src/scenes/room/lamp.ts:318:    shader.vertexShader = shader.vertexShader
+src/scenes/room/lamp.ts:320:      .replace("#include <begin_vertex>", "#include <begin_vertex>\n  vInsidePos = transformed;");
+src/scenes/room/shapes.ts:216:  #include <begin_vertex>
+src/scenes/room/shapes.ts:217:  #include <project_vertex>
+src/scenes/room/shapes.ts:219:  vNormal = transformedNormal;
+src/scenes/room/shapes.ts:261:  #include <begin_vertex>
+src/scenes/room/shapes.ts:262:  #include <project_vertex>
+src/scenes/room/surfaces.ts:2112:      shader.vertexShader = shader.vertexShader
+src/scenes/room/surfaces.ts:2114:        .replace("#include <begin_vertex>", `#include <begin_vertex>\nvPhoneCradle = aPhoneCradle;`);
+src/scenes/room/surfaces.ts:2599:    shader.vertexShader = shader.vertexShader
+src/scenes/room/surfaces.ts:2607:        "#include <project_vertex>",
+src/scenes/room/surfaces.ts:2608:        `#include <project_vertex>
+src/scenes/room/surfaces.ts:2785:    shader.vertexShader = shader.vertexShader
+src/scenes/room/surfaces.ts:2796:        "  wAt = transformed;",
+src/scenes/room/surfaces.ts:2799:    float t = clamp((transformed.y - uHandleTop) / max(uBaseCordLen, 0.001), 0.0, 1.0);
+src/scenes/room/surfaces.ts:2802:    transformed = startPos + span * t + vec3(transformed.x, 0.0, transformed.z);
+src/scenes/room/surfaces.ts:2804:    float dy = transformed.y - (uHandleTop + uBaseCordLen);
+src/scenes/room/surfaces.ts:2805:    transformed = uCordTarget + vec3(transformed.x, dy, transformed.z);
+src/scenes/room/surfaces.ts:2807:  wAt = transformed;`,
+src/scenes/sal/built/sip.ts:232:  /** Bind-matrix-transformed vertex positions: [x0, y0, z0, ...]. */
+src/scenes/table/card-atlas.ts:284:    shader.vertexShader = shader.vertexShader
+src/scenes/table/draw.ts:373:    shader.vertexShader = shader.vertexShader
+src/scenes/table/draw.ts:383:        "#include <begin_vertex>",
+src/scenes/table/draw.ts:384:        `#include <begin_vertex>\nvec4 hcWorldPos = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\n  hcWorldPos = instanceMatrix * hcWorldPos;\n#endif\nhcWorldPos = modelMatrix * hcWorldPos;\nvCardWor
+src/scenes/table/draw.ts:813:        transformed.y = wY;
+src/scenes/table/draw.ts:814:        transformed.xz *= wWide;
+src/scenes/table/draw.ts:828:        vWhiskeyFar = ( ( wSet * vec4( 0.0, transformed.y, 0.0, 1.0 ) ).z - ( wSet * vec4( transformed, 1.0 ) ).z ) / max( length( wSet[ 0 ].xyz ) * wWide, 0.00001 );`;
+src/scenes/table/draw.ts:836:    const read = shader.vertexShader.includes("#include <begin_vertex>") && shader.vertexShader.includes("#include <beginnormal_vertex>");
+src/scenes/table/draw.ts:838:    shader.vertexShader = shader.vertexShader
+src/scenes/table/draw.ts:841:      .replace("#include <begin_vertex>", `#include <begin_vertex>${fitted}`);
+src/scenes/table/draw.ts:962:    vertex = put(vertex, "#include <shadowmap_vertex>", `if ( ${ONE_DRAW_ATTR} < 0.5 ) transformedNormal = - transformedNormal;\n\t#include <shadowmap_vertex>`);
+src/scenes/table/draw.ts:963:    shader.vertexShader = vertex;
+src/shop/pieces3d.ts:101:	gl_Position = projectionMatrix * mvPosition;
+src/shop/roughthing.ts:763:    shader.vertexShader = shader.vertexShader
+src/shop/roughthing.ts:771:      .replace("#include <begin_vertex>", chunk.begin_vertex.replace(/vec3\( position \)/g, "vec3( ownPosition )"))
+src/shop/roughthing.ts:772:      .replace("#include <project_vertex>", chunk.project_vertex.replace(/modelViewMatrix/g, "stillModelView"))
+src/shop/roughthing.ts:778:    shader.vertexShader = shader.vertexShader
+src/world/lights.ts:1184:              vs = injectBlockOnce(vs, "#include <begin_vertex>", "world.lights:handFillV", "vHandPart = _part;");
+src/world/lights.ts:1189:                "vHandWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;",
+src/world/lights.ts:1191:              shader.vertexShader = vs;
+src/world/lights.ts:1238:                "vHandWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;",
+src/world/lights.ts:1240:              shader.vertexShader = vs;
+src/world/lights.ts:1276:                  "vHandWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;",
+src/world/lights.ts:1278:                shader.vertexShader = vsS;
+src/world/lights.ts:1388:              `{\n  vHeadRestPos = position;\n  vec4 hfWp = vec4(transformed, 1.0);\n  #ifdef USE_INSTANCING\n    hfWp = instanceMatrix * hfWp;\n  #endif\n  hfWp = modelMatrix * hfWp;\n  vHeadFeltWorldPos 
+src/world/lights.ts:1390:            shader.vertexShader = vs;
+src/world/lights.ts:1567:              "vSalJWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvSalJWorldNormal = normalize(mat3(modelMatrix) * objectNormal);",
+src/world/lights.ts:1569:            shader.vertexShader = vs;
+src/world/lights.ts:1629:              "{\n  vec4 bsWp = vec4(transformed, 1.0);\n  #ifdef USE_INSTANCING\n    bsWp = instanceMatrix * bsWp;\n  #endif\n  vBodySkinWorldPos = (modelMatrix * bsWp).xyz;\n  vBodySkinWorldNY = normaliz
+src/world/lights.ts:1631:            shader.vertexShader = vs;
+src/world/lights.ts:1711:            vs = injectBlockOnce(vs, "#include <worldpos_vertex>", "world.lights:donnieHairV", "vDonnieHairLocalPos = transformed;");
+src/world/lights.ts:1712:            shader.vertexShader = vs;
+src/world/lights.ts:1792:              "{\n  vec4 hcWp = vec4(transformed, 1.0);\n  vec3 hcWn = objectNormal;\n  #ifdef USE_INSTANCING\n    hcWp = instanceMatrix * hcWp;\n    hcWn = mat3(instanceMatrix) * hcWn;\n  #endif\n  vHeldC
+src/world/lights.ts:1794:            shader.vertexShader = vs;
+src/world/materials.ts:95:  wAt = (modelMatrix * vec4(transformed, 1.0)).xyz;
+src/world/materials.ts:98:  wAt = transformed;
+src/world/materials.ts:102:  wRoom = (modelMatrix * vec4(transformed, 1.0)).xyz;
+src/world/materials.ts:295:    shader.vertexShader = shader.vertexShader.replace("#include <common>", `#include <common>\n${PARS_VERTEX}`).replace("#include <begin_vertex>", `#include <begin_vertex>\n${AT_VERTEX}`);
+src/world/materials.ts:325:    shader.vertexShader = shader.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 wAt;").replace("#include <begin_vertex>", "#include <begin_vertex>\n  wAt = transformed;");
+src/world/smoke.ts:59:  gl_Position = projectionMatrix * viewMatrix * room;
+src/world/smoke.ts:117:  gl_Position = projectionMatrix * viewMatrix * vec4(room, 1.0);
+src/world/smoke.ts:154:    shader.vertexShader = vertex;

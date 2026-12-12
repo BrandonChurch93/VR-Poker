@@ -1,0 +1,93 @@
+git grep on the tip 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, src, the words side / alphaTest / transparent / depthWrite / alphaToCoverage / DoubleSide (lines cut at 260)
+src/core/sampler.ts:131:      depthWrite: false,
+src/core/sampler.ts:151:      depthWrite: false,
+src/faces/viewer.page.ts:70:      m = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false, side: THREE.DoubleSide });
+src/faces/viewer.page.ts:74:      m = new THREE.MeshBasicMaterial({ color: own ? 0xffffff : 0x000000, toneMapped: false, side: THREE.DoubleSide });
+src/scenes/donnie/built/props.ts:200:    depthWrite: false,
+src/scenes/donnie/built/props.ts:356:    depthWrite: false,
+src/scenes/men/mix.ts:32:    const its = d.arm.side === "L" ? aheadL : aheadR;
+src/scenes/phase0/scene.ts:349:  lampParts.add(new THREE.LatheGeometry([new THREE.Vector2(0.03, 0), new THREE.Vector2(0.08, -0.03), new THREE.Vector2(0.24, -0.14), new THREE.Vector2(0.3, -0.2), new THREE.Vector2(0.305, -0.21)], seg(96)), new THREE.MeshStandard
+src/scenes/phase0/scene.ts:395:    new THREE.ShaderMaterial({ uniforms: smokeUniforms, vertexShader: smokeVertex, fragmentShader: smokeFragment, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendEquation: THREE.
+src/scenes/room/build.ts:69:      material.transparent = true;
+src/scenes/room/build.ts:71:      material.depthWrite = false;
+src/scenes/room/build.ts:149:  const shade = shape(new THREE.CylinderGeometry(0.07, lamp.shadeAcross / 2, lamp.shadeHigh, 24, 1, true), 0x2f6b4a, [bulbRest[0], bulbRest[1] + 0.5, bulbRest[2]], { side: THREE.DoubleSide });
+src/scenes/room/build.ts:205:    const mesh = shape(geometry, 0xcfc8b8, [0, y, 0], { side: THREE.DoubleSide, opacity: 0.07 });
+src/scenes/room/dartboard.ts:228:  material.side = THREE.DoubleSide;
+src/scenes/room/fan.ts:581:  material.side = THREE.DoubleSide;
+src/scenes/room/fan.ts:701:  material.side = THREE.DoubleSide;
+src/scenes/room/fan.ts:703:    material.transparent = true;
+src/scenes/room/fan.ts:704:    material.depthWrite = true;
+src/scenes/room/fan.ts:892:  material.side = THREE.DoubleSide;
+src/scenes/room/lamp.ts:201:  material.side = THREE.FrontSide;
+src/scenes/room/shapes.ts:312:  const plain = new THREE.ShaderMaterial({ name: "room.stand-in.plain", uniforms, vertexShader: VERTEX, fragmentShader: FRAGMENT, side: THREE.DoubleSide });
+src/scenes/room/shapes.ts:370:      material.side = THREE.DoubleSide;
+src/scenes/room/surfaces.ts:21:  material.side = THREE.DoubleSide;
+src/scenes/room/surfaces.ts:1017:  material.side = THREE.DoubleSide;
+src/scenes/room/surfaces.ts:1287:  material.side = THREE.DoubleSide;
+src/scenes/room/surfaces.ts:1524:  material.side = THREE.DoubleSide;
+src/scenes/room/surfaces.ts:1656:  material.side = THREE.DoubleSide;
+src/scenes/room/surfaces.ts:2085:  material.side = THREE.DoubleSide;
+src/scenes/room/surfaces.ts:2311:  material.side = THREE.DoubleSide;
+src/scenes/room/surfaces.ts:2387:  material.side = THREE.DoubleSide;
+src/scenes/room/surfaces.ts:2480:  material.side = THREE.DoubleSide;
+src/scenes/room/surfaces.ts:2645:  material.side = THREE.DoubleSide;
+src/scenes/room/surfaces.ts:2765:  material.side = THREE.DoubleSide;
+src/scenes/room/surfaces.ts:3280:  material.side = THREE.FrontSide;
+src/scenes/room/surfaces.ts:3281:  material.transparent = true;
+src/scenes/room/surfaces.ts:3282:  material.depthWrite = true;
+src/scenes/room/surfaces.ts:3691:  material.side = THREE.DoubleSide;
+src/scenes/room/surfaces.ts:3744:  material.side = THREE.DoubleSide;
+src/scenes/sal/built/cap.ts:347:        drawn.push({ name: m.name, mesh: new THREE.Mesh(cut, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })), level, height });
+src/scenes/sal/built/man.ts:2338:      const offSide = servePlan.side === "L" ? "R" : "L";
+src/scenes/sal/built/serve.ts:319:      if (way.side === -1) return "R";
+src/scenes/sal/built/serve.ts:320:      if (way.side === 1) return "L";
+src/scenes/sal/built/serve.ts:2255:        const sgn = plan.side === "L" ? 1 : -1;
+src/scenes/sal/built/serve.ts:2282:          const sgn = plan.side === "L" ? 1 : -1;
+src/scenes/sal/built/serve.ts:2385:                chain.name === "ring" && plan.side === "R"
+src/scenes/sal/built/serve.ts:2579:        const sgn = plan.side === "L" ? 1 : -1;
+src/scenes/table/draw.ts:568:  m.shadowSide = THREE.DoubleSide;
+src/scenes/table/draw.ts:595:    mat.side = THREE.FrontSide;
+src/scenes/table/draw.ts:596:    mat.shadowSide = THREE.DoubleSide;
+src/scenes/table/draw.ts:900:export const drawnTwice = (m: THREE.Material): boolean => m.visible && m.transparent && m.side === THREE.DoubleSide && !m.forceSinglePass;
+src/scenes/table/draw.ts:986:      mat.transparent = true;
+src/scenes/table/draw.ts:987:      mat.depthWrite = false;
+src/scenes/table/draw.ts:988:      mat.side = THREE.DoubleSide;
+src/scenes/table/draw.ts:992:      mat.transparent = true;
+src/scenes/table/draw.ts:993:      mat.depthWrite = true;
+src/scenes/table/draw.ts:1211:    const rail = new THREE.Mesh(new THREE.CylinderGeometry(TABLE.radius, TABLE.radius, TABLE.railRise, 64, 1, true), plain(COLOUR.rail, { side: THREE.DoubleSide }));
+src/scenes/table/draw.ts:1223:    const lineMaterial = plain(COLOUR.line, { side: THREE.DoubleSide });
+src/scenes/table/farcast.ts:31:// (the table's opaque materials say shadowSide DoubleSide: outerSideOnly in draw.ts; a shape whose material says
+src/scenes/table/farcast.ts:81:    if (!one || one.transparent || one.alphaTest > 0 || one.shadowSide !== THREE.DoubleSide || !one.visible) return false;
+src/scenes/table/farcast.ts:124:  material.shadowSide = THREE.DoubleSide;
+src/scenes/table/index.ts:399:        const told = world.hands.more?.knocks.find((k) => k.side === side);
+src/scenes/vince/puppet/props.ts:219:    depthWrite: false,
+src/scenes/vince/puppet/props.ts:257:    depthWrite: !rough,
+src/shop/flare3d.ts:146:  const glareMaterial = new THREE.SpriteMaterial({ map: soft, color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, fog: false });
+src/shop/pieces3d.ts:220:    depthWrite: false,
+src/shop/props3d.ts:787:    side: THREE.DoubleSide,
+src/shop/roughthing.ts:205:  if (s.transparent || s.opacity !== 1 || s.side !== THREE.FrontSide || s.alphaTest !== 0) return false;
+src/shop/roughthing.ts:206:  if (s.flatShading || s.wireframe || !s.depthTest || !s.depthWrite || !s.visible || s.envMapIntensity !== 1) return false;
+src/shop/roughthing.ts:365:/** The side of a shape the lamp's shadow pass draws (three's WebGLShadowMap: the back of a FrontSide material, the front of a BackSide one, both of a DoubleSide one, or the material's own `shadowSide`). */
+src/shop/roughthing.ts:366:const shadowSideOf = (m: THREE.Material): THREE.Side => m.shadowSide ?? (m.side === THREE.FrontSide ? THREE.BackSide : m.side === THREE.BackSide ? THREE.FrontSide : THREE.DoubleSide);
+src/shop/roughthing.ts:371: * stand in for (more than one material on a shape, a cut-out by `alphaTest` or an alpha picture, moving corners,
+src/shop/roughthing.ts:389:    else if (!mat.visible || mat.alphaTest > 0 || mat.alphaMap || mat.displacementMap || mat.wireframe === true) ok = false;
+src/shop/roughthing.ts:401:    places += (n - (n % 3)) * (shadowSideOf(m.material as THREE.Material) === THREE.DoubleSide ? 2 : 1);
+src/shop/roughthing.ts:422:    const asIs = side === THREE.DoubleSide || (side === THREE.BackSide) !== mirrored;
+src/shop/roughthing.ts:423:    const turned = side === THREE.DoubleSide || !asIs;
+src/shop/roughthing.ts:458:  const material = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, depthTest: false });
+src/shop/roughthing.ts:701:  if (mat.transparent || mat.side !== THREE.FrontSide || mat.opacity !== 1 || mat.alphaTest > 0) return null;
+src/shop/touch.ts:192:  f.side = side;
+src/shop/touch.ts:227:  f.side = side;
+src/shop/touch.ts:312:          if (plateTapped?.side === side) plateTapped = null;
+src/shop/touch.ts:328:        if (plateTapped && plateTapped.side === side) {
+src/ui/roughbatch.ts:263:      depthWrite: false,
+src/ui/roughbatch.ts:640:      alphaTest: 0.05,
+src/ui/roughbatch.ts:689:      alphaTest: 0.05,
+src/ui/watch3d.ts:153:    alphaTest: 0.08,
+src/ui/words3d.ts:181:          depthWrite: !overAll,
+src/ui/words3d.ts:185:      : new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, depthTest: !overAll, toneMapped: false, side: THREE.FrontSide });
+src/ui/words3d.ts:230:        depthWrite: false,
+src/ui/words3d.ts:251:    hm.transparent = false;
+src/ui/words3d.ts:252:    hm.alphaTest = 0.5;
+src/world/bench/men.mjs:97:    const sides = b.side === 0 ? [0] : front ? [1, -1] : [seen];
+src/world/smoke.ts:148:  const material = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide });

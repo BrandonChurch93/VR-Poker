@@ -1,0 +1,6 @@
+5:10:52 PM before the scratch clone to the tip: root 2009 MB, /dev/shm 2394 MB, load 0.03, memory 5245 MB
+the clone: HEAD 0743e0b4; status [?? pipeline/mouth/proofb29.mjs ]
+   rough head 3397200 B, sha256 b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54; film head 5451236 B, sha256 a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351
+   files on disk under public/audio: 1, 3722206 B; the list's blob 48219cb8 (the tip's 48219cb8)
+5:10:53 PM the end of stage tip: root 2009 MB, /dev/shm 2394 MB
+exit 0

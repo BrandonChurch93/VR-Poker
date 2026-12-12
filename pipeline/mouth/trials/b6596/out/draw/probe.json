@@ -1,0 +1,830 @@
+{
+ "cameras": [],
+ "draws": [
+  {
+   "name": "head",
+   "under": "vince_head",
+   "points": 7439,
+   "bones": 0,
+   "relative": true,
+   "shapes": 68,
+   "visible": true,
+   "weights": {
+    "eyeBlinkLeft": 0.137432157,
+    "eyeLookOutLeft": 0.703125,
+    "eyeLookUpLeft": 0.15586586,
+    "eyeSquintLeft": 0.567428571,
+    "eyeBlinkRight": 0.137432157,
+    "eyeLookInRight": 0.63,
+    "eyeLookUpRight": 0.15586586,
+    "eyeSquintRight": 0.567428571,
+    "jawOpen": 0.355371429,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "mouthStretchLeft": 0.45,
+    "mouthStretchRight": 0.45,
+    "mouthLowerDownLeft": 0.197428571,
+    "mouthLowerDownRight": 0.197428571,
+    "mouthUpperUpLeft": 0.1382,
+    "mouthUpperUpRight": 0.1382,
+    "browInnerUp": 0.9,
+    "cheekSquintLeft": 0.497685714,
+    "cheekSquintRight": 0.497685714,
+    "noseSneerLeft": 0.11,
+    "noseSneerRight": 0.11
+   },
+   "matrixWorld": [
+    0.603270953,
+    -0.00357333235,
+    -0.797528267,
+    0,
+    0.0242153787,
+    0.999610863,
+    0.0138383731,
+    0,
+    0.797168456,
+    -0.0276607378,
+    0.603122832,
+    0,
+    -0.760600399,
+    1.33210779,
+    0.0717005595,
+    1
+   ]
+  },
+  {
+   "name": "eyeball_L",
+   "under": "head",
+   "points": 241,
+   "bones": 0,
+   "relative": false,
+   "shapes": 0,
+   "visible": true,
+   "weights": {},
+   "matrixWorld": [
+    0.150916851,
+    -0.0068829336,
+    -0.988522495,
+    0,
+    -0.273539477,
+    0.960639647,
+    -0.0484498191,
+    0,
+    0.949947385,
+    0.27771182,
+    0.143093951,
+    0,
+    -0.728386311,
+    1.33048935,
+    0.0361276626,
+    1
+   ]
+  },
+  {
+   "name": "eyeball_R",
+   "under": "head",
+   "points": 241,
+   "bones": 0,
+   "relative": false,
+   "shapes": 0,
+   "visible": true,
+   "weights": {},
+   "matrixWorld": [
+    0.399097588,
+    0.0232220899,
+    -0.916614331,
+    0,
+    -0.250272939,
+    0.964477591,
+    -0.0845351724,
+    0,
+    0.882090894,
+    0.263141546,
+    0.390732594,
+    0,
+    -0.791498811,
+    1.32954143,
+    0.114594404,
+    1
+   ]
+  },
+  {
+   "name": "toothpick",
+   "under": "head",
+   "points": 60,
+   "bones": 0,
+   "relative": false,
+   "shapes": 0,
+   "visible": true,
+   "weights": {},
+   "matrixWorld": [
+    0.598994145,
+    0.161459053,
+    -0.784306656,
+    0,
+    -0.0756851472,
+    0.986491571,
+    0.145278719,
+    0,
+    0.797168456,
+    -0.0276607378,
+    0.603122832,
+    0,
+    -0.723061236,
+    1.21455226,
+    0.0706138072,
+    1
+   ]
+  },
+  {
+   "name": "b6596_skinA_white",
+   "under": "vince_head",
+   "points": 7439,
+   "bones": 0,
+   "relative": true,
+   "shapes": 68,
+   "visible": false,
+   "weights": {
+    "eyeBlinkLeft": 0.137432157,
+    "eyeLookOutLeft": 0.703125,
+    "eyeLookUpLeft": 0.15586586,
+    "eyeSquintLeft": 0.567428571,
+    "eyeBlinkRight": 0.137432157,
+    "eyeLookInRight": 0.63,
+    "eyeLookUpRight": 0.15586586,
+    "eyeSquintRight": 0.567428571,
+    "jawOpen": 0.355371429,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "mouthStretchLeft": 0.45,
+    "mouthStretchRight": 0.45,
+    "mouthLowerDownLeft": 0.197428571,
+    "mouthLowerDownRight": 0.197428571,
+    "mouthUpperUpLeft": 0.1382,
+    "mouthUpperUpRight": 0.1382,
+    "browInnerUp": 0.9,
+    "cheekSquintLeft": 0.497685714,
+    "cheekSquintRight": 0.497685714,
+    "noseSneerLeft": 0.11,
+    "noseSneerRight": 0.11
+   },
+   "matrixWorld": [
+    0.603270953,
+    -0.00357333235,
+    -0.797528267,
+    0,
+    0.0242153787,
+    0.999610863,
+    0.0138383731,
+    0,
+    0.797168456,
+    -0.0276607378,
+    0.603122832,
+    0,
+    -0.760600399,
+    1.33210779,
+    0.0717005595,
+    1
+   ]
+  },
+  {
+   "name": "b6596_skinB_white",
+   "under": "vince_head",
+   "points": 7439,
+   "bones": 0,
+   "relative": true,
+   "shapes": 68,
+   "visible": false,
+   "weights": {
+    "eyeBlinkLeft": 0.137432157,
+    "eyeLookOutLeft": 0.703125,
+    "eyeLookUpLeft": 0.15586586,
+    "eyeSquintLeft": 0.567428571,
+    "eyeBlinkRight": 0.137432157,
+    "eyeLookInRight": 0.63,
+    "eyeLookUpRight": 0.15586586,
+    "eyeSquintRight": 0.567428571,
+    "jawOpen": 0.355371429,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "mouthStretchLeft": 0.45,
+    "mouthStretchRight": 0.45,
+    "mouthLowerDownLeft": 0.197428571,
+    "mouthLowerDownRight": 0.197428571,
+    "mouthUpperUpLeft": 0.1382,
+    "mouthUpperUpRight": 0.1382,
+    "browInnerUp": 0.9,
+    "cheekSquintLeft": 0.497685714,
+    "cheekSquintRight": 0.497685714,
+    "noseSneerLeft": 0.11,
+    "noseSneerRight": 0.11
+   },
+   "matrixWorld": [
+    0.603270953,
+    -0.00357333235,
+    -0.797528267,
+    0,
+    0.0242153787,
+    0.999610863,
+    0.0138383731,
+    0,
+    0.797168456,
+    -0.0276607378,
+    0.603122832,
+    0,
+    -0.760600399,
+    1.33210779,
+    0.0717005595,
+    1
+   ]
+  }
+ ],
+ "points": [
+  {
+   "row": 1916,
+   "room": [
+    -0.780273462,
+    1.24165469,
+    0.12363115
+   ],
+   "px": [
+    510.2828,
+    527.9155
+   ],
+   "depth": 0.9108623
+  },
+  {
+   "row": 1706,
+   "room": [
+    -0.786532339,
+    1.2417224,
+    0.122179565
+   ],
+   "px": [
+    507.2961,
+    527.9879
+   ],
+   "depth": 0.9112337
+  },
+  {
+   "row": 1704,
+   "room": [
+    -0.80656823,
+    1.2414039,
+    0.119104337
+   ],
+   "px": [
+    497.2702,
+    528.5479
+   ],
+   "depth": 0.9122975
+  },
+  {
+   "row": 1778,
+   "room": [
+    -0.749724093,
+    1.20833224,
+    0.114808338
+   ],
+   "px": [
+    531.3952,
+    551.0222
+   ],
+   "depth": 0.9100647
+  },
+  {
+   "row": 1788,
+   "room": [
+    -0.75558383,
+    1.21034469,
+    0.116013105
+   ],
+   "px": [
+    527.5039,
+    549.6256
+   ],
+   "depth": 0.9102448
+  },
+  {
+   "row": 1779,
+   "room": [
+    -0.740903353,
+    1.20743827,
+    0.11346083
+   ],
+   "px": [
+    537.1048,
+    551.6317
+   ],
+   "depth": 0.9097636
+  },
+  {
+   "row": 1712,
+   "room": [
+    -0.804400869,
+    1.24208236,
+    0.122513631
+   ],
+   "px": [
+    497.1113,
+    527.9809
+   ],
+   "depth": 0.9119799
+  },
+  {
+   "row": 1716,
+   "room": [
+    -0.778856929,
+    1.2411045,
+    0.128255723
+   ],
+   "px": [
+    509.2532,
+    528.1771
+   ],
+   "depth": 0.9104814
+  },
+  {
+   "row": 68,
+   "room": [
+    -0.798746412,
+    1.24607184,
+    0.125811816
+   ],
+   "px": [
+    498.9536,
+    525.0806
+   ],
+   "depth": 0.9115234
+  },
+  {
+   "row": 6782,
+   "room": [
+    -0.808560964,
+    1.24523566,
+    0.122521643
+   ],
+   "px": [
+    494.7952,
+    525.8801
+   ],
+   "depth": 0.9121618
+  },
+  {
+   "row": 1757,
+   "room": [
+    -0.761615083,
+    1.20554909,
+    0.121525047
+   ],
+   "px": [
+    521.8478,
+    552.9759
+   ],
+   "depth": 0.9101208
+  },
+  {
+   "row": 1785,
+   "room": [
+    -0.752090773,
+    1.19875719,
+    0.117521596
+   ],
+   "px": [
+    528.9611,
+    557.7363
+   ],
+   "depth": 0.9099636
+  },
+  {
+   "row": 1784,
+   "room": [
+    -0.749147161,
+    1.20067807,
+    0.119208954
+   ],
+   "px": [
+    530.0377,
+    556.3868
+   ],
+   "depth": 0.9097175
+  },
+  {
+   "row": 0,
+   "room": [
+    -0.717706044,
+    1.23134556,
+    0.106833961
+   ],
+   "px": [
+    553.4403,
+    534.6855
+   ],
+   "depth": 0.9092299
+  },
+  {
+   "row": 1062,
+   "room": [
+    -0.700612522,
+    1.33652085,
+    0.0493168119
+   ],
+   "px": [
+    583.8596,
+    463.8159
+   ],
+   "depth": 0.9126
+  },
+  {
+   "row": 2125,
+   "room": [
+    -0.756840063,
+    1.40996152,
+    -0.0572344896
+   ],
+   "px": [
+    585.7364,
+    427.6489
+   ],
+   "depth": 0.921179
+  },
+  {
+   "row": 3187,
+   "room": [
+    -0.72513193,
+    1.35400339,
+    0.0195251052
+   ],
+   "px": [
+    579.3611,
+    455.369
+   ],
+   "depth": 0.9155212
+  },
+  {
+   "row": 4250,
+   "room": [
+    -0.760025159,
+    1.40060843,
+    -0.0788485105
+   ],
+   "px": [
+    590.4495,
+    435.3174
+   ],
+   "depth": 0.9224154
+  },
+  {
+   "row": 5312,
+   "room": [
+    -0.75403676,
+    1.20069836,
+    0.032536246
+   ],
+   "px": [
+    558.6762,
+    556.4043
+   ],
+   "depth": 0.9156118
+  },
+  {
+   "row": 6375,
+   "room": [
+    -0.797374016,
+    1.36188717,
+    -0.10874526
+   ],
+   "px": [
+    579.7438,
+    462.0867
+   ],
+   "depth": 0.9250661
+  },
+  {
+   "row": 7438,
+   "room": [
+    -0.724183291,
+    1.46767244,
+    0.0628096202
+   ],
+   "px": [
+    565.2813,
+    375.0992
+   ],
+   "depth": 0.9129255
+  },
+  {
+   "row": 531,
+   "room": [
+    -0.750185452,
+    1.35513794,
+    0.116167516
+   ],
+   "px": [
+    530.6295,
+    448.3229
+   ],
+   "depth": 0.9102555
+  },
+  {
+   "row": 1593,
+   "room": [
+    -0.717425718,
+    1.27187802,
+    0.136079558
+   ],
+   "px": [
+    542.527,
+    504.8665
+   ],
+   "depth": 0.9071725
+  },
+  {
+   "row": 2124,
+   "room": [
+    -0.747980251,
+    1.41795712,
+    -0.0379712741
+   ],
+   "px": [
+    584.6932,
+    420.4621
+   ],
+   "depth": 0.9198305
+  }
+ ],
+ "hooks": {
+  "vrPoker": [
+   "contextHold",
+   "ready",
+   "drawn",
+   "info",
+   "setFormat",
+   "setTier",
+   "setDiagnostic",
+   "setCaptions",
+   "redraw",
+   "loadTake",
+   "frame",
+   "still",
+   "png",
+   "setCamera",
+   "step",
+   "reset",
+   "state",
+   "events",
+   "hands",
+   "press",
+   "mouse",
+   "mouseAt",
+   "headset",
+   "sit",
+   "stand",
+   "seated",
+   "setAutoplay",
+   "makeTake",
+   "measure",
+   "stats"
+  ],
+  "vrPokerWorld": [
+   "cost",
+   "names",
+   "make",
+   "bench",
+   "lights"
+  ],
+  "window": [
+   "__THREE__",
+   "vrPokerWorld",
+   "__vrPokerBaked",
+   "vrPoker",
+   "vrPokerShop"
+  ]
+ },
+ "made": {
+  "how": "MADE from setCamera's arguments with the page's own matrix class (lookAt, up 0 1 0; makePerspective, aspect 1, near 0.05, far 100)",
+  "eye": [
+   -0.1471,
+   1.2,
+   1.0355
+  ],
+  "aim": [
+   -0.7625,
+   1.225,
+   0.072
+  ],
+  "fov": 70,
+  "size": 1080,
+  "projectionMatrix": [
+   1.42814801,
+   0,
+   0,
+   0,
+   0,
+   1.42814801,
+   0,
+   0,
+   0,
+   0,
+   -1.0010005,
+   -1,
+   0,
+   0,
+   -0.100050025,
+   0
+  ],
+  "matrixWorld": [
+   0.842763497,
+   0,
+   -0.538284023,
+   0,
+   0.0117679736,
+   0.999760998,
+   0.0184245085,
+   0,
+   0.538155371,
+   -0.0218620154,
+   0.842562074,
+   0,
+   -0.1471,
+   1.2,
+   1.0355,
+   1
+  ]
+ },
+ "material": {
+  "isArray": false,
+  "count": 1,
+  "type": "MeshStandardMaterial",
+  "name": "clay_head",
+  "side": 0,
+  "depthWrite": true,
+  "depthTest": true,
+  "depthFunc": 3,
+  "alphaTest": 0,
+  "transparent": false,
+  "opacity": 1,
+  "alphaToCoverage": false,
+  "alphaHash": false,
+  "blending": 1,
+  "colorWrite": true,
+  "polygonOffset": false,
+  "polygonOffsetFactor": 0,
+  "polygonOffsetUnits": 0,
+  "vertexColors": true,
+  "flatShading": false,
+  "visible": true,
+  "wireframe": false,
+  "displacementMap": false,
+  "displacementScale": 1,
+  "alphaMap": false,
+  "map": true,
+  "defines": {
+   "STANDARD": ""
+  },
+  "onBeforeCompile": {
+   "length": 13006,
+   "head": "(e,t)=>{j?.(e,t),e.uniforms.uHeadFeltLamp=g,h&&(e.uniforms.uSalRimColor=_),n===`sal`&&(e.uniforms.uSalBrowBandStrength=v),n===`donnie`&&(e.uniforms.uDonnieLowerLidGain=y),C>0&&(e.uniforms.uHeadWrapSca"
+  },
+  "cacheKey": "(e,t)=>{j?.(e,t),e.uniforms.uHeadFeltLamp=g,h&&(e.uniforms.uSalRimColor=_),n===`sal`&&(e.uniforms.uSalBrowBandStrength=v),n===`donnie`&&(e.uniforms.uDonnieLowerLidGain=y),C>0&&(e.uniforms.uHeadWrapScale=R),T&&(e.uniforms.uDonnieHairGain=z);let p=[`varying vec3 vHeadFeltWorldPos;`,`varying vec3 vHead",
+  "userData": []
+ },
+ "order": {
+  "headRenderOrder": 0,
+  "drawsOfTheHead": 1,
+  "groups": [],
+  "drawRange": {
+   "start": 0,
+   "count": "Infinity"
+  },
+  "indexCount": 37938,
+  "trianglesAKindByNumberInTheOneDraw": {
+   "0": {
+    "triangles": 6795,
+    "least": 0,
+    "greatest": 10321
+   },
+   "1": {
+    "triangles": 818,
+    "least": 11828,
+    "greatest": 12645
+   },
+   "2": {
+    "triangles": 818,
+    "least": 11010,
+    "greatest": 11827
+   },
+   "3": {
+    "triangles": 62,
+    "least": 10368,
+    "greatest": 11008
+   },
+   "4": {
+    "triangles": 525,
+    "least": 10322,
+    "greatest": 11009
+   },
+   "5": {
+    "triangles": 804,
+    "least": 8687,
+    "greatest": 10014
+   },
+   "6": {
+    "triangles": 2314,
+    "least": 1650,
+    "greatest": 7256
+   },
+   "7": {
+    "triangles": 59,
+    "least": 439,
+    "greatest": 3690
+   },
+   "-2": {
+    "triangles": 451,
+    "least": 411,
+    "greatest": 11005
+   }
+  },
+  "layersMask": 1,
+  "frustumCulled": true,
+  "customDepthMaterial": false,
+  "onBeforeRender": {
+   "length": 18,
+   "head": "onBeforeRender(){}"
+  },
+  "meshesUnderTheMount": [
+   {
+    "name": "head",
+    "renderOrder": 0,
+    "visible": true,
+    "material": "MeshStandardMaterial",
+    "side": 0,
+    "transparent": false,
+    "depthWrite": true,
+    "depthTest": true,
+    "alphaTest": 0
+   },
+   {
+    "name": "eyeball_L",
+    "renderOrder": 0,
+    "visible": true,
+    "material": "MeshPhysicalMaterial",
+    "side": 0,
+    "transparent": false,
+    "depthWrite": true,
+    "depthTest": true,
+    "alphaTest": 0
+   },
+   {
+    "name": "eyeball_R",
+    "renderOrder": 0,
+    "visible": true,
+    "material": "MeshPhysicalMaterial",
+    "side": 0,
+    "transparent": false,
+    "depthWrite": true,
+    "depthTest": true,
+    "alphaTest": 0
+   },
+   {
+    "name": "toothpick",
+    "renderOrder": 0,
+    "visible": true,
+    "material": "MeshStandardMaterial",
+    "side": 0,
+    "transparent": false,
+    "depthWrite": true,
+    "depthTest": true,
+    "alphaTest": 0
+   },
+   {
+    "name": "b6596_skinA_white",
+    "renderOrder": 0,
+    "visible": false,
+    "material": "MeshBasicMaterial",
+    "side": 0,
+    "transparent": false,
+    "depthWrite": true,
+    "depthTest": true,
+    "alphaTest": 0
+   },
+   {
+    "name": "b6596_skinB_white",
+    "renderOrder": 0,
+    "visible": false,
+    "material": "MeshBasicMaterial",
+    "side": 2,
+    "transparent": false,
+    "depthWrite": true,
+    "depthTest": true,
+    "alphaTest": 0
+   }
+  ]
+ },
+ "captions": {
+  "elementsNamedCaptionOrSubtitle": [],
+  "count": 0,
+  "canvases": 1,
+  "stateTalk": "{\"started\":[],\"speaking\":[{\"lineId\":\"C6.21\",\"speaker\":\"Vince\",\"what\":\"line\",\"startTick\":0,\"endTick\":235,\"cutTick\":null,\"momentId\":null}],\"coming\":[],\"said\":1,\"memory\":{\"nightsPlayed\":0,\"lastNightBust\":false,\"heard\":[]}}"
+ }
+}

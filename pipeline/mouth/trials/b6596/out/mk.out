@@ -1,0 +1,2 @@
+mk_b6596.py | the drawer written, 27147 B, sha256 4f66cced5363325370de0764f3b3bec8db6ddfab6ab760c254eace78be5671f5 ; the sets: {"glbSha256": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f", "rows": 7439, "triangles": 12646, "seeds": {"1535": [1712, 1716, 68], "3985": [68, 6782, 1712], "1559": [1757, 1785, 1784]}, "skinTriangles": 6795, "probeRows": [1916, 1706, 1704, 1778, 1788, 1779, 1712, 1716, 68, 6782, 1757, 1785, 1784, 0, 1062, 2125, 3187, 4250, 5312, 6375, 7438, 531, 1593, 2124]}
+exit 0

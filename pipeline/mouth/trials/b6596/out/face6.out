@@ -1,0 +1,48 @@
+face6_b6596.py | the head: 7,439 rows, 12,646 triangles (6,795 wholly skin, 451 mixed), 22 shapes with a weight, the instant frame 46 tick 92; the head's matrix keeps the winding (its determinant 1.000000 is over 0)
+face6_b6596.py | the file's own material entry of the head's one draw (for (3)): {"name": "clay_head", "pbrMetallicRoughness": {"baseColorTexture": {"index": 0}, "metallicFactor": 0, "roughnessFactor": 1, "metallicRoughnessTexture": {"index": 2, "texCoord": 1}}, "normalTexture": {"index": 1}}
+face6_b6596.py |    so by the file: doubleSided not written (the format reads that as false: one side); alphaMode not written (the format reads that as OPAQUE); alphaCutoff not written
+face6_b6596.py | CELL 1: c2_seat_r20 px (504, 545). The eye [0.1471, 1.2, 0.7645] is MADE from setCamera's arguments, not read from the page; every line below rests on it.
+face6_b6596.py |   the front triangle: triangle 3990 (skin), rows [1755, 1744, 6795]: faces the eye, its flat lies 67.8 degrees off full-on (90 is edge-on), 6.96 px2 in the view
+face6_b6596.py |   the nearest edge, rows 1755 and 1744 (0.401 px from the px's middle): triangles across it by row 1, by place alone 0; an open side: no
+face6_b6596.py |     across: triangle 3989 (skin), rows [1755, 1750, 1744]: faces the eye, its flat lies 77.8 degrees off full-on (90 is edge-on), 2.31 px2 in the view
+face6_b6596.py |   -> the triangle across faces the eye and the edge is not an open side: by its nearest edge this px does NOT lie on the skin's own outline in the lay.
+face6_b6596.py |   ADDED, the nearest edge of the skin's own outline in the lay (not tested for being hidden by nearer skin): rows 2193 and 2232 of triangle 1775, 3.269 px from the px's middle; the skin triangle across faces away
+face6_b6596.py |      from the px's square the nearest outline edge is 2.611 px (0 means one crosses the px); outline edges nearer than 1.21 px to the square: 0; 3.269 px is NOT nearer than the 1.21 px miss at the 95th in c3 and nearer than c3's greatest miss 5.39 px (B6510 (1))
+face6_b6596.py | CELL 2: c3_seat_l20 px (497, 527). The eye [-0.1471, 1.2, 1.0355] is MADE from setCamera's arguments, not read from the page; every line below rests on it.
+face6_b6596.py |   the front triangle: triangle 1535 (skin), rows [1712, 1716, 68]: faces the eye, its flat lies 52.8 degrees off full-on (90 is edge-on), 17.79 px2 in the view
+face6_b6596.py |   the nearest edge, rows 68 and 1712 (0.070 px from the px's middle): triangles across it by row 1, by place alone 0; an open side: no
+face6_b6596.py |     across: triangle 3985 (skin), rows [68, 6782, 1712]: faces the eye, its flat lies 54.2 degrees off full-on (90 is edge-on), 5.29 px2 in the view
+face6_b6596.py |   -> the triangle across faces the eye and the edge is not an open side: by its nearest edge this px does NOT lie on the skin's own outline in the lay.
+face6_b6596.py |   ADDED, the nearest edge of the skin's own outline in the lay (not tested for being hidden by nearer skin): rows 1710 and 1712 of triangle 1527, 0.475 px from the px's middle; the skin triangle across faces away
+face6_b6596.py |      from the px's square the nearest outline edge is 0.000 px (0 means one crosses the px); outline edges nearer than 1.21 px to the square: 7; 0.475 px is nearer than the 1.21 px miss at the 95th in c3 and nearer than c3's greatest miss 5.39 px (B6510 (1))
+face6_b6596.py | CELL 3: c3_seat_l20 px (502, 562). The eye [-0.1471, 1.2, 1.0355] is MADE from setCamera's arguments, not read from the page; every line below rests on it.
+face6_b6596.py |   the front triangle: triangle 2556 (skin), rows [166, 122, 120]: faces the eye, its flat lies 41.9 degrees off full-on (90 is edge-on), 9.67 px2 in the view
+face6_b6596.py |   the nearest edge, rows 122 and 120 (0.426 px from the px's middle): triangles across it by row 1, by place alone 0; an open side: no
+face6_b6596.py |     across: triangle 2496 (skin), rows [117, 120, 122]: faces the eye, its flat lies 40.5 degrees off full-on (90 is edge-on), 17.72 px2 in the view
+face6_b6596.py |   -> the triangle across faces the eye and the edge is not an open side: by its nearest edge this px does NOT lie on the skin's own outline in the lay.
+face6_b6596.py |   ADDED, the nearest edge of the skin's own outline in the lay (not tested for being hidden by nearer skin): rows 679 and 311 of triangle 2697, 16.425 px from the px's middle; the skin triangle across faces away
+face6_b6596.py |      from the px's square the nearest outline edge is 15.728 px (0 means one crosses the px); outline edges nearer than 1.21 px to the square: 0; 16.425 px is NOT nearer than the 1.21 px miss at the 95th in c3 and NOT nearer than c3's greatest miss 5.39 px (B6510 (1))
+face6_b6596.py | CELL 4: c3_seat_l20 px (528, 556). The eye [-0.1471, 1.2, 1.0355] is MADE from setCamera's arguments, not read from the page; every line below rests on it.
+face6_b6596.py |   the front triangle: triangle 1559 (skin), rows [1757, 1785, 1784]: faces the eye, its flat lies 51.1 degrees off full-on (90 is edge-on), 7.36 px2 in the view
+face6_b6596.py |   the nearest edge, rows 1784 and 1757 (0.696 px from the px's middle): triangles across it by row 1, by place alone 0; an open side: no
+face6_b6596.py |     across: triangle 4011 (skin), rows [1761, 1757, 1784]: faces the eye, its flat lies 29.3 degrees off full-on (90 is edge-on), 22.02 px2 in the view
+face6_b6596.py |   -> the triangle across faces the eye and the edge is not an open side: by its nearest edge this px does NOT lie on the skin's own outline in the lay.
+face6_b6596.py |   ADDED, the nearest edge of the skin's own outline in the lay (not tested for being hidden by nearer skin): rows 1779 and 7348 of triangle 8612, 7.534 px from the px's middle; the skin triangle across faces away
+face6_b6596.py |      from the px's square the nearest outline edge is 6.893 px (0 means one crosses the px); outline edges nearer than 1.21 px to the square: 0; 7.534 px is NOT nearer than the 1.21 px miss at the 95th in c3 and NOT nearer than c3's greatest miss 5.39 px (B6510 (1))
+face6_b6596.py | CELL 5: c3_seat_l20 px (529, 526). The eye [-0.1471, 1.2, 1.0355] is MADE from setCamera's arguments, not read from the page; every line below rests on it.
+face6_b6596.py |   the front triangle: triangle 2554 (skin), rows [59, 49, 75]: faces the eye, its flat lies 16.4 degrees off full-on (90 is edge-on), 49.92 px2 in the view
+face6_b6596.py |   the nearest edge, rows 49 and 75 (0.747 px from the px's middle): triangles across it by row 1, by place alone 0; an open side: no
+face6_b6596.py |     across: triangle 2560 (skin), rows [50, 75, 49]: faces the eye, its flat lies 29.1 degrees off full-on (90 is edge-on), 58.55 px2 in the view
+face6_b6596.py |   -> the triangle across faces the eye and the edge is not an open side: by its nearest edge this px does NOT lie on the skin's own outline in the lay.
+face6_b6596.py |   ADDED, the nearest edge of the skin's own outline in the lay (not tested for being hidden by nearer skin): rows 1733 and 1728 of triangle 8615, 5.752 px from the px's middle; the skin triangle across faces away
+face6_b6596.py |      from the px's square the nearest outline edge is 5.154 px (0 means one crosses the px); outline edges nearer than 1.21 px to the square: 0; 5.752 px is NOT nearer than the 1.21 px miss at the 95th in c3 and NOT nearer than c3's greatest miss 5.39 px (B6510 (1))
+face6_b6596.py | CELL 6: c4_draws_seat px (540, 566). The eye [0.0, 1.25, 0.898] is MADE from setCamera's arguments, not read from the page; every line below rests on it.
+face6_b6596.py |   the front triangle: triangle 1566 (skin), rows [1695, 1769, 1790]: faces the eye, its flat lies 64.7 degrees off full-on (90 is edge-on), 10.49 px2 in the view
+face6_b6596.py |   the nearest edge, rows 1790 and 1695 (0.169 px from the px's middle): triangles across it by row 1, by place alone 0; an open side: no
+face6_b6596.py |     across: triangle 4040 (skin), rows [1790, 184, 1695]: faces the eye, its flat lies 34.4 degrees off full-on (90 is edge-on), 13.89 px2 in the view
+face6_b6596.py |   -> the triangle across faces the eye and the edge is not an open side: by its nearest edge this px does NOT lie on the skin's own outline in the lay.
+face6_b6596.py |   ADDED, the nearest edge of the skin's own outline in the lay (not tested for being hidden by nearer skin): rows 1776 and 1689 of triangle 1570, 10.310 px from the px's middle; the skin triangle across faces away
+face6_b6596.py |      from the px's square the nearest outline edge is 9.788 px (0 means one crosses the px); outline edges nearer than 1.21 px to the square: 0; 10.310 px is NOT nearer than the 1.21 px miss at the 95th in c3 and NOT nearer than c3's greatest miss 5.39 px (B6510 (1))
+face6_b6596.py | THE COUNT, of the six nearest edges: the triangle across faces the eye 6, faces away 0, an open side 0
+face6_b6596.py | THE COUNT, added, of six cells: an edge of the skin's own outline nearer the px's middle than 1.21 px: 1; nearer than 5.39 px: 2; one crossing the px's square: 1
+exit 0

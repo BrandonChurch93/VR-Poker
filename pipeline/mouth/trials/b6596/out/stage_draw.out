@@ -1,0 +1,6 @@
+5:10:58 PM before the ONE trace draw of B6596 (1): root 2009 MB, /dev/shm 2394 MB, load 0.03, memory 5239 MB; the browser /home/user/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell (Google Chrome for Testing 159.0.8154.6 ); the drawer sha256 4f66cced53633253
+the draw: exit 0, 243 s
+files: 8, png 4, 4 MB
+the clone after: status [?? pipeline/mouth/proofb29.mjs ]
+5:15:02 PM after the draw: root 2009 MB, /dev/shm 2391 MB; processes of the shell left: 0
+exit 0
