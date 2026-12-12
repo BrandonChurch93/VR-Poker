@@ -1,0 +1,5 @@
+B6647-l standing night 16 (rough) on d13ae142 EXIT 0, 40 s, lines 28, disk before 1712 low 1698 | status 0 disk 1712 9:21:47 PM
+B6647-l standing night 21 (rough) on d13ae142 EXIT 0, 15 s, lines 28, disk before 1712 low 1698 | status 0 disk 1712 9:22:03 PM
+B6647-l standing night 28 (rough) on d13ae142 EXIT 0, 13 s, lines 28, disk before 1712 low 1698 | status 0 disk 1712 9:22:16 PM
+B6647-l standing night 29 (rough) on d13ae142 EXIT 0, 16 s, lines 28, disk before 1712 low 1698 | status 0 disk 1712 9:22:32 PM
+B6647-l standing DONE, tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1712 9:22:32 PM
