@@ -2671,3 +2671,15 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   lie_by_sum_over_every_frame.py, c63d709e3; not to change; run
   script /dev/shm/s1/mu.sh, about 7 minutes). Tally 560 cells,
   128 not held, 5 not judged. Wrong words through 68.
+
+## Note of 2:05 AM MT Dec 12
+
+- Reads MV (item 174; two shapes each at 1, no frame read; reader
+  two_shapes_each_at_1_rows_summed_beside_the_normal_wanted_
+  under_both_by_sum_no_file_made.py, 817b287ef; seconds) and MW
+  (item 175; groups of shapes and their bytes; reader further_
+  off_point_frames_where_named_groups_of_shapes_all_stand_with_
+  rows_and_the_bytes_they_stand_at_by_sum_over_every_frame.py,
+  d42cf58ed; about 7 minutes; /dev/shm/s1/mw.sh). Not to change.
+- Tally 566 cells, 129 not held, 5 not judged. Wrong words
+  through 68. Next mail due about 2:15 AM.

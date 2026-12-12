@@ -8895,3 +8895,34 @@ jawOpen + viseme_aa.
   of mouthFrownRight is over its mean byte where all three
   stand.
 No cause supposed.
+
+### Read MW, written 2:05 AM MT Dec 12 (run 1:58 to 2:04 AM by its log)
+
+By sum, NO head file made (reader further_off_point_frames_where_
+named_groups_of_shapes_all_stand_with_rows_and_the_bytes_they_
+stand_at_by_sum_over_every_frame.py, d42cf58ed; record b6437/
+b6884_further_off_point_frames_where_five_groups_of_shapes_all_
+stand_with_rows_and_their_bytes_a_row_on_every_shape_film_
+ecafd11e_join_0743e0b4e.json). Heads read back: ecafd11e
+0ede6f9a 13409779.
+
+Film ecafd11e NOT FITTED, a row on every shape. Per group:
+moved point-frames where all stand with a row / further off of
+those / different points that hold any further off / mean byte
+(0 to 255) of each shape where all stand; at the further off.
+mouthFrownRight + noseSneerRight + mouthPressRight: 262,795 /
+68,121 / 94 / 130.3, 79.8, 15.4; 135.7, 83.5, 17.0.
+mouthFrownLeft + noseSneerLeft + mouthPressLeft: 214,590 /
+49,803 / 80 / 130.3, 79.8, 15.4; 136.2, 83.7, 16.7.
+mouthFrownRight + noseSneerRight: 424,048 / 79,049 / 126 /
+130.0, 79.6; 136.3, 84.0.
+jawOpen with the Right three: 229,476 / 53,816 / 82 / 31.4,
+130.4, 79.9, 13.9; 29.3, 136.1, 84.0, 15.1.
+jawOpen + viseme_aa: 4,054,415 / 100,590 / 205 / 25.6, 87.7;
+25.5, 102.6.
+So of the 79,049 further off under mouthFrownRight +
+noseSneerRight, 68,121 lie where mouthPressRight stands with a
+row too. MW1, MW2, MW3 HELD. Read against his records: none
+holds a count of further-off point-frames. Why: NOT READ. No
+cause supposed. Nothing MET; no set picked or offered.
+- Tally: 566 cells, 129 not held, 5 not judged.
