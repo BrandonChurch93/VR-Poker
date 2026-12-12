@@ -1,0 +1,47 @@
+joining_mend_paper.txt -- by /root/vince_head_second; written after the clock read 6:52:17 PM MT, Friday December 11, on the lead's
+B6648 (5). ON PAPER ALONE: no make, no draw, no tool, no run; no head file, pin, test or bar changed; nothing offered, placed or laid.
+ONE PAGE. Every number is read from pushed prints: lining_weld.film.print.txt (7a62bbc8), lining_weld.rough.print.txt (99e69c0f),
+line89_move.film.print.txt (d8cc044c). What is not on those prints is said UNKNOWN or NOT COUNTED.
+
+WHAT IS IN HAND (MEASURED on those prints)
+ The joining triangles (a hidden skin row and a row of mouth_interior in one triangle): film 87, rough 64. Their corners: film 130
+ hidden skin and 131 mouth_interior, all parked; rough 96 and 96, all parked. Corners that are skin in the pictures: 0 on both tiers.
+ FIRST by seven places a triangle, from the cameras' one eye point. Poses read: tripo.json's poses.laugh and the first mouth's T92,
+ each in the worlds L and T; and, for the three triangles at row 27960 alone, the page's laugh still's weights and the kept rest.
+   film: tripo's laugh 0 and 0; T92 2 and 2 (whole triangles 0.614 and 0.566 px2 in sum at the seat); the page's laugh still: 1
+   (rows 28006, 27959, 27960; 0.367 px2). Of the 2 at T92, 1 faces the eye.
+   rough: 7 and 6 at tripo's laugh, 9 and 7 at T92 (whole triangles 10.052, 10.031, 8.467, 7.805 px2 in sum at the seat; the
+   greatest one 5.078). Facing the eye: 5 of 7, 3 of 6, 7 of 9, 5 of 7.
+ The head's material in both files carries no doubleSided word. Whether the page draws a face turned from the eye: UNKNOWN (not read).
+ At REST the 87 and the 64 are NOT READ (but for the three at row 27960: 0 FIRST). The eyeballs, the stick, the body, the room: in no sum.
+
+WAY 1, THE LEAST: the joining triangles written in the index list as triangles of no area. Each of the 87 film and 64 rough
+ triangles keeps its place in the list and names one of its rows twice. No point, normal, move, picture or word of the file is
+ touched; the list's length and the triangle count (50,600 and 12,646) stay; every other triangle keeps its number.
+ Bytes: 0 added on either tier; film stays 9,989,532 B, spare 10,468 B.
+ What it opens: the strip between the hidden skin and the lining is no longer closed. Where a joining triangle was FIRST, what stood
+ next behind it shows: on the prints the nearest behind were mouth_interior, teeth_upper, gums, triangles of more than one part, and
+ seen skin at 5 places (rough, T92, world L). What stands behind once all 87 or 64 are out: NOT COUNTED.
+ What it changes: the two files' blobs, so any pin of them; a row of a triangle that no other triangle holds is left on no triangle:
+ how many, NOT COUNTED. Whether a standing test forbids a triangle of no area: none found by rg on the words degenerate, no area,
+ zero area in tests/*.ts; none was run.
+ Cost: one tool (the index bytes rewritten in place, as texel 11 laid its picture in place), under 10 s and under 500 MB a tier, root
+ 0 MB; then the pair's own tests, one draw a tier and a blind sheet before any placing (rule (i)); pins only with the lead's word.
+ Forecast: joining triangles FIRST: 0 at every pose and world, both tiers, by construction (a triangle of no area has no place).
+ Px at the seat that could change: film under 1 px2 at T92 and at the page's laugh still, 0 at tripo's laugh; rough 8 to 10 px2 in
+ each of the four cells read; at REST UNKNOWN on both tiers. How those px read after: no forecast.
+
+WAY 2: the joining triangles cut out of the index list. The same in the picture as way 1, by construction. But the list grows shorter
+ (87 and 64 triangles), so the triangle count changes and every triangle after the first one cut takes a new number: triangles named
+ by number in tests, prints and rulings (4022 and 4023 among them) would bear other numbers. Bytes: none added; how many fall,
+ NOT COUNTED (the index's width was not read). Forecast as way 1; cost as way 1 and every numbered record beside.
+
+WAY 3: the lining's parked rows of the joining triangles drawn back behind the skin in every pose. No skin point moves, but points
+ of the lining move, at rest and in each shape's list that holds them; the list of points must be pushed first (B6167 (2)) and the
+ lining's fit is the first mouth's ground. How many rows, in how many lists, how far: NOT COUNTED. No forecast that it leaves none
+ FIRST in every pose; I do not name it as the least.
+
+WHAT NONE OF THE THREE DOES: move or change a skin point in the pictures (0 corners); change a bar; mend the 2,768 and 2,258 opened
+pairs or the near pairs, which stay mesh faults found, not mended, with no bar.
+A FOURTH THING NOT NAMED AS A WAY: turning the joining triangles' faces. It trades one pose for another (a triangle turned from the
+eye at T92 faces it elsewhere), so it gives no "none FIRST in every pose".
