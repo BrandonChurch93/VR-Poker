@@ -2081,7 +2081,7 @@ b6950.wristin.out.txt). All python over files of 0743e0b4 and over my own prints
   lines 1211 to 1215, the rail's wall and top ring from 517 to 600 mm at the felt's top plus 12 mm. By that
   shape every point under the felt's top and inside 600 mm is inside the drum.
 - In a browser the table is the built file public/models/table/table.{rough,film}.glb (draw.ts lines 1012 to
-  1020, 1188 to 1189; laid at the world's own place, no turn or shift). Read by python (rough sha256 44ed2d23...,
+  1020, 1185 to 1186; laid at the world's own place, no turn or shift). Read by python (rough sha256 44ed2d23...,
   film c0df122f...; 8 meshes each). Its parts about the middle line: table.felt r 0 to 520.0, y 738.8 to 740.0;
   table.rail r 516.0 to 600.0, y 700.0 to 752.0; table.table r 1.0 to 593.0, y 0 to 732.0 (a top on a
   middle post: under 616 mm its outer skin is at r 104 to 158 mm); table.rail.tape on the far side (x -593 to
@@ -2158,3 +2158,5 @@ OFFERED, not begun (each needs the lead's word): (p) one start of the pad probe 
 pad point under 752 mm and inside 602 mm (its place), about 57 s on 0743e0b4, then by python the count between
 the built table's skins; (q) the same start on a night where Donnie's top up plays to its end, if I can name
 one by file.
+
+- Set right in 39.5 (i): the lines of draw.ts where the built file is laid are 1185 to 1186; I first wrote 1188 to 1189 from a count by eye.
