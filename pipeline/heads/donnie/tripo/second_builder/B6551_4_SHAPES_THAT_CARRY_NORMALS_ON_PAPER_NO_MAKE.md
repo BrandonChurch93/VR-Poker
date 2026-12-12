@@ -13112,3 +13112,63 @@ picked or offered.
 Why: NOT READ as a cause; items 222, 224 and 225 are readings of
 where. No cause supposed. Nothing MET; no set picked or offered.
 - Tally: 803 cells, 184 not held, 5 not judged.
+
+### Forecast OQ, written 8:53 AM MT Dec 12, before the run (B6945 (2); B7045 (3))
+
+By sum on paper over EVERY FRAME of his 170 line files (29,607
+frames), NOT FITTED; read OP's reader (6af40eeea), unchanged
+(git diff against its commit: 0 lines), given --kinds line and
+--jawscale 0.62 (DONNIE_SPEECH_JAW_SCALE of src/faces/face.ts at
+the join, line 19; the scale read OM's reader lays). By their
+text the two readers then read the same frames the same way;
+OQ1 checks it. Run script /dev/shm/s1/oq.sh (read OP's script
+with those two arguments and the records' names changed;
+shell-parsed, never run; it stops before any run if a record's
+name is over 255 bytes; the names are 228 and 229 by wc -c,
+taken before this was written). NO head file made, no draw. ONE
+start: two runs, one after the other, a row on every shape: film
+ecafd11e (67), rough 0ede6f9a (57). Its bound: 25 minutes for
+the whole start (read OM took 9 by its log); by B6945 (4), if it
+ends by the bound alone it may go once more at 37.5 minutes.
+Disk / at the start is printed first.
+The rows that share a remainder are fitted to THE JOIN'S LAUGH
+AT HOLD 1, JAW 1, as in read OM.
+Sought before this was written: his two records by shape_
+normals.py hold no frames; no record of his holds rows that
+share a remainder. My own paper: read OM (item 221) holds the
+totals over these frames; its records say mouthLowerDown's pair
+and mouthUpperUp's pair stand in no line frame; item 222 holds
+these frames by how many rows stand at the point; read OP (item
+225) holds the sound and cue frames by these classes.
+Why this read: read OP said in which sound and cue frames the
+rows fitted to the join's face read over SCALED; this reads the
+same on the lines, where they read near SCALED over all (film
+4.77 against 4.723). A reading of where, not a cause. Sums in
+memory; no file holds them; no plan of a mend; no weight, row,
+way, face or set is picked or offered.
+
+- OQ1 (a CHECK against read OM's records): film 170 files,
+  29,607 frames, 29,126 that move the box, 22,957,527 moved
+  point-frames; mean off no rows 12.33, SCALED 4.723, by size
+  4.77, evenly 4.746; over 20 degrees 1,123,518; 1,110,148;
+  1,105,153. Rough 28,996; 12,775,721; 14.258; 5.665; 5.556;
+  5.517; 833,112; 798,271; 793,899. The classes' frames sum to
+  29,607 and their moved point-frames to those totals.
+- OQ2 (a GUESS that it is there; then by the reader's making): a
+  class noShapeOfTheFace holds moved point-frames on film and on
+  rough, and in it SCALED and the shared rows read the same mean
+  off and the same count over 20 degrees.
+- OQ3 (a CHECK against read OM's records): no class names
+  mouthLowerDown or mouthUpperUp.
+- OQ4 (a GUESS): film: the class of the most moved point-frames
+  names jawOpen.
+- OQ5 (a GUESS): film: a class of jawOpen alone of the face's
+  shapes holds moved point-frames, and in it the rows shared by
+  size read a mean off over SCALED's.
+- OQ6 (a GUESS): film: a class that names mouthSmile's pair and
+  not jawOpen holds 10,000 or more moved point-frames, and in
+  every such class the rows shared by size read a mean off over
+  SCALED's.
+- OQ7 (a GUESS): rough: in the class of jawOpen alone the rows
+  shared by size read a mean off over SCALED's.
+No cause supposed.
