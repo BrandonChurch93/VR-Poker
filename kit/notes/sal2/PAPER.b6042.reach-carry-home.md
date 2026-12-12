@@ -5578,6 +5578,7 @@ through +72. How either reads is the lead's to say.
 
 Two lines the lead asked for (B6795 (4)):
 - What the reader's own "(step ...)" column measures is UNKNOWN, and it is not my count: every count of mine is by the difference of the fall column.
+  (SET RIGHT in section 66.4, Dec 12: read by file since; it is the x part of the head bone's turn into the whole step. It is still not my count.)
 - Where the carry is paid past +88 is NOT READ: the reader ends at +88, with 2.09 deg (night 14) and 1.75 deg (night 16) still owed on C.
 
 One rule for the three trials (MEASURED: python3 /dev/shm/b6765/count8.py, prints/b6792/count.b6795.txt): a whole step is counted when the difference of
@@ -5629,6 +5630,89 @@ Root's 15 MB (B6795; one df, one du, names and MB only, 10:32 PM, nothing delete
 playwright-artifacts folders 0); vr 6,996 of which .git 5,163, node_modules 358, references 309, public 230, kit 42, tests 15, src 11. /dev/shm is
 not root (tmpfs, 265 used). Which of these grew by the 15 MB: UNKNOWN; tonight's pushes laid about 5 MB of new objects in .git (RECKONED: two strips
 of 2.2 and 2.0 MB and the prints).
+
+## 66. B6792, B6795, B6818: THE SCENE AND WORLD CHECKS ON A (55460d3f) AND ON C (33cc73f1); THE COUNT ON THE FLOAT BY AN ALL-DIGIT READ; THE PART'S END TO +100 (written 1:54 AM MT, Dec 12)
+
+Ruled by the lead: the checks on both trials, one process, bound and forecast pushed first (B6792 (1)); one counting rule on the float (B6795 (1));
+the part's end as numbers (B6795 (3)); the all-digit read after the checks (B6818). Nothing is offered. The lead calls nothing MET.
+
+### 66.0 Misses first
+
+1. On the float with no rounding A and C count more steps over 2.0 deg than the third trial, not fewer: 54 and 56 against 31. My 12 and 10 (mails of
+   10:06 PM and 12:06 AM, sections 65.2, 65.3) rest on the print's two decimals and on a tolerance of 0.005 I gave A and C alone.
+2. Forecast G2 FELL ("over 2.0 by more than 0.000001 deg: A 12, C 10"; read 35 and 33). Forecast G3 FELL in its size ("none by more than 0.000001";
+   the most is 0.000012). Forecast G4 FELL on night 14 (the carry is paid at +92, not +96: the look's own rose 2.69 there).
+3. The hold is "to 2.0 deg" give or take 0.000025: the fall my code solves and the fall read from the bones part by up to 0.00015 deg (night 21, +16:
+   14.99985 where the code lays 15.0). Which term of the sum makes it: NOT READ.
+4. The checks started at 10:27:25 PM on the bound I had pushed (1,640 MB), before B6795's 1,650 reached me; a watcher for 1,650 ran from 10:32:10 to
+   10:42:19 PM and laid no mark; B6809 took the 1,650 back. Root's low in that time 1,681.
+5. Section 65.7 says "what the reader's own step column measures is UNKNOWN". Read by file since (66.4): it is known, and it is still not my count.
+6. Cost forecasts: the checks about 6,100 s a trial, read 5,872 s each; their low about 1,668, read 1,678; the all-digit read 600 to 900 s, read 486 s.
+
+### 66.1 The checks (MEASURED: BUILD=<hash> TAG=<A or C> bash /dev/shm/b6262/b6792.t.sh; each file alone: timeout 2400 npx vitest run <file> --reporter=verbose; keysend.ts of 7ed25e2f laid in the working tree alone and put back; forecast 3271cb64 pushed first)
+
+| | A, 55460d3f | C, 33cc73f1 | the third trial ff957454 (section 62.4) |
+|---|---|---|---|
+| clock | 10:27:25 PM to 12:05:22 AM | 12:05:24 to 1:43:22 AM | 7:37:01 to 9:18:46 PM, serve again 9:19 PM |
+| files read | 105 of 105 (86 unit, 19 browser) | 105 of 105 | 105 (serve by its second run) |
+| exit 0 / exit not 0 | 97 / 8 | 97 / 8 | 97 / 8 |
+| rows passed / failed / expected fail | 473 / 34 / 12 | 473 / 34 / 12 | the same rows and marks, file by file |
+| files whose rows or marks differ from the third trial's print | 0 | 0 | |
+| the 34 red rows' own lines beside the third's | 33 to the letter, 1 not | 33 to the letter, 1 not | |
+| ended from outside / stops | 0 / 0 | 0 / 0 | 1 (serve, exit 143) / 0 |
+| seconds summed | 5,872 | 5,872 (the longest file 520 s; A's 525 s) | 6,099 |
+| root before / low / after | 1,696 / 1,678 / 1,696 | 1,696 / 1,678 / 1,696 | 1,714 / 1,686 / 1,702 |
+
+The eight red files on both, each with the third trial's count: scene.sal.idle-sipcut (4 failed, 2 passed), scene.sal.keys-part (22 failed, 6 passed),
+scene.sal.lip-rim (1 failed, 5 passed), scene.sal.rough-lid-dots-and-crease (2 failed, 1 passed), scene.sal.b2701-iris-lower-arc.browser (2 failed of
+2), scene.sal.lid-rim.browser (1 failed of 1), scene.sal.lower-lip-step.browser (1 failed of 1), world.sal.bodymask (1 failed, 3 passed). The one red
+line that differs is world.sal.bodymask's: it holds the tree's sha256 of man.ts (bf91d2fd on A, d3562a3e on C, 0f137857 on the third).
+Row (i) of keys-part is green on nights 3 and 7 alone, film and rough, on both (it is held for no other night).
+Forecast K1 to K5 held on both; no line fell. Each file's count by name: prints/b6792/lists.b6792.A.txt, lists.b6792.C.txt, A.rows.txt, C.rows.txt.
+WHAT THE RUNS SAY AND DO NOT SAY: A and C read the 105 files as the third trial does, row for row. No file of the 105 bars the head's fall, the 2.0 deg
+a whole step or the carry. How the standing build d13ae142 and a2d474ec read the 105 files stays UNKNOWN (not run).
+
+### 66.2 The count on the float (MEASURED: bash /dev/shm/b6792/f.run.sh, 1:43:39 to 1:51:55 AM, 26 runs, exit 0 on all, 486 s, root 1,696 before, low 1,682; python3 /dev/shm/b6792/float.py; forecast 8fa6f451 pushed first)
+
+The reader zz.b6818.f is zz.b6647.l with rows kept to +100 and one more printed line a whole step holding the fall as the float prints it. Every "S
+age" line of ages 0 to +88 is the same to the letter as the print pushed before: 276 of 276 on A, 276 of 276 on C, 46 of 46 on the third (nights 14, 16).
+
+| rule, ages +4 to +88, twelve nights | third ff957454 | A 55460d3f | C 33cc73f1 |
+|---|---|---|---|
+| by the print: the two printed falls' difference over 2.00 | 31 | 12 | 10 |
+| on the float, no rounding: over 2.0 | 31 | 54 | 56 |
+| the same without the head's own turn at +88 (5 / 5 / 5) | 26 | 49 | 51 |
+| on the float: over 2.000001 | 31 | 35 | 33 |
+| on the float: over 2.0001 | 31 | 12 | 10 |
+| held steps (printing 2.00): over / not over 2.0 | none | 42 / 15 | 46 / 15 |
+| held steps: the most over, the most under | | +0.000012, -0.000025 | +0.000012, -0.000025 |
+
+The third trial's 31 is by the print on ten nights (it has no step printing 1.99 to 2.01) and by the float on nights 14 and 16 (10 of 10).
+The hold lays the fall at 2.0 from the whole step before, not under it; the float then falls on either side. Nothing is mended.
+
+### 66.3 The part's end to +100 (the fall; in brackets the step from the whole step before)
+
+- Night 14, the third and A alike from +84: +84 6.42, +88 6.74 (+0.31), +92 9.42 (+2.69), +96 7.95 (-1.47), +100 5.87 (-2.09). A: +80 12.83, +84 6.42 (-6.41).
+- Night 14, C: +80 12.83, +84 10.83 (-2.00), +88 8.83 (-2.00), +92 9.42 (+0.59), +96 7.95 (-1.47), +100 5.87 (-2.09). The carry is paid at +92.
+- Night 16, the third and A alike from +84: +84 6.77, +88 5.93 (-0.84), +92 6.33 (+0.39), +96 6.33, +100 6.33. A: +80 11.68, +84 6.77 (-4.91).
+- Night 16, C: +80 11.68, +84 9.68 (-2.00), +88 7.68 (-2.00), +92 6.33 (-1.35), +96 6.33, +100 6.33. The carry is paid at +92.
+- Past +88 the look's own turn goes on (A and C; no plan stands, nothing of mine is laid but C's carry). Steps over 2.0 at +92, +96, +100: nights 21 and
+  12: -5.07, -5.28, -4.26; night 29: -5.21, -5.52, -4.50; nights 7 and 3: -5.07 at +92; night 14: +2.69 at +92 (on C +0.59), -2.09 at +100. A 13 such
+  steps, C 12; in no count of 66.2. They are the faces' side (D): found, not mended; the lead carries D to the faces' owner.
+
+### 66.4 The reader's own step column, set right (by file, no run: /dev/shm/b6380/t/zz.b6647.l.test.ts, the lines of pitchOf, fall and "S age")
+
+The column "(step ...)" is pitchOf(a.qH, b.qH): the x part of the head bone's turn, in the man's frame, from the tick before the whole step to the
+whole step. The fall column is the angle of the head's forward axis under level at the whole step. They part where the head also yaws or rolls. Every
+count of mine is by the fall column's difference; the step column is not my count.
+
+### 66.5 NOT DONE, by name, and what stands
+
+- The third trial with all digits on its ten other nights: NOT READ (its count cannot move by the print). A strip of the part's end: NOT DRAWN (ruled:
+  numbers, not a strip). The 105 files on d13ae142 and on a2d474ec: NOT RUN.
+- A hold a hair under 2.0: on paper only; nothing built, nothing mended.
+- A (55460d3f) and C (33cc73f1): on scratch, not offered, named for no join. B1 stays on the NOT MET list in those words. Row E MET by print on rough
+  and no more than that. Row (i) green on nights 3 and 7 alone. The lead calls nothing MET.
 
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
@@ -5877,3 +5961,5 @@ ADDED Dec 11 (section 63, B6695 (5)): the standing build d13ae142 read by unit o
 ADDED Dec 11 (section 64, B6758): nights 12, 7, 3 read by unit on the third trial ff957454 and on the standing build d13ae142: every forecast line held but one (the most lift on night 12 is 20.00 deg, the look's own, on both builds). The trial keeps 31 whole steps over 2.0 deg on the twelve nights: 20 where the lean moves the trunk under the neck, 11 where the face's pitch moves alone, none made by the share. A proposal on paper (the fall's change held to 2.0 a step on the face's pitch, man.ts alone) is RECKONED to leave 12 and to cost 0.0 mm at the hold and 9.00 deg of the look at the touch on five nights; nothing built. 14326588 and f2b398c5 are ancestors of 0743e0b4 and not of main's top edb18c7e nor of e3fcb0cf. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
 
 ADDED Dec 11 (section 65, B6765): the fourth trial A (55460d3f, the fall's change held to 2.0 deg a whole step on the face's pitch; man.ts and keys.ts alone) keeps 12 whole steps over 2.0 deg on the twelve nights where the third trial keeps 31, the same 12 as forecast; C on top of it (33cc73f1, the hold carried past the part's end) keeps 10 by the reader, which ends at +88 with 2.09 and 1.75 deg still owed on nights 14 and 16. The hold, the lean and the trunk read the same as the third trial on all 276 whole steps; the head bone's step differs by 0.60 mm at most. The fall at the touch reads 21.00 for 30.00 on five nights. Two strips on rough are pushed; how they read is the lead's to say. tests/scene.sal.* and tests/world.sal.* NOT RUN on either. Both on scratch, not offered, named for no join. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
+
+ADDED Dec 12 (section 66, B6792, B6795, B6818): the 105 scene and world files read on A (55460d3f) and on C (33cc73f1) as on the third trial, row for row: 97 files exit 0 and the same eight red, 473 rows passed, 34 failed, 12 expected fail on each; no file of the 105 bars the head's fall. By an all-digit unit read the steps over 2.0 deg on the float are 54 on A and 56 on C against the third trial's 31: the hold lays the fall at 2.0, not under it, and 42 and 46 of the held steps land over by 0.000012 deg at most; over 2.0001 the counts are 12 and 10. The carry on C is paid at +92 on nights 14 and 16. Past +88 the look's own turn goes on in steps of up to 5.52 deg (the faces' side, found, not mended). A and C on scratch, not offered, named for no join. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
