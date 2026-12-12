@@ -1795,3 +1795,30 @@ FORECAST for the second load:
   G3  Inside that process the work through the gap lies on threads that are not its main thread (worker threads of the software drawer). Trust 6 in 10.
   G4  The page's process (renderer) is under 0.7 of a core through the gap. Trust 7 in 10.
   G5  R1 again: 0 asks inside the gap; the gap 6,500 to 9,000 ms. Trust 8 in 10.
+
+==== B6654: THE SECOND LOAD READ (R1 again, R2 with the kinds). Clock read 6:58:04 PM MT Dec 11 ====
+THE LOAD R2: from the lines' commit 2939af319d333f30abc5eefec3d2c97b28dc1eae, on the tip 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 built plain (exit 0),
+  status 0; begun 6:56:45 PM, ended 6:57:28 PM MT, exit 0; the tip's dist back at 6:57:29 PM (index 2ae10cca45f9e000, 3,913 of 3,913 files, status 0).
+  Root free 1,787 MB before, 1,785 MB while the build stood, 1,787 MB after. 0 profiles; r2's lines went to /dev/shm (1,247,848 bytes).
+A SLIP in the section above, mine: "over 1,4xx turns" should read 1,441 callback turns kept (R1 load).
+MEASURED (p24.py; b6301/q27/p24_R2.out.txt), one load, 4 cores, software drawing:
+  long turn 2,879.7 to 8,180.6 ms (5,300.9 ms); 2 callbacks after it; NO CALLBACK for 7,307.5 ms, from 8,315.5 to 15,623.0 ms; visibility "visible".
+  R1 again: the last ask at 8,315.6 ms (+0.1 ms from the start of the last callback before the gap); asks inside the gap 0; that ask stood 7,307.4 ms.
+     After the gap 2,770 asks over 1,385 callback turns; ask to next callback: median 16.7 ms, most 47.2 ms.          G5 MET.
+  R2: 15 Chrome processes: browser 1, crashpad 2, zygote 2, gpu-process 1, renderer 6, utility 3 (Network, Storage, Audio).
+     mean cores at work    before the long turn | the long turn | THE GAP | 1 s after the callbacks | from then to the read
+     gpu-process  18195            0.46         |     2.09      |  2.08   |         0.01            |   0.01
+     renderer     18287            1.50         |     0.12      |  0.53   |         0.01            |   0.02
+     browser      18156            0.10         |     0.01      |  0.00   |         0.00            |   0.00
+     all Chrome                    2.07         |     2.22      |  2.61   |         0.02            |   0.03
+     The drawer's process is BUSY through the whole gap (2.08 cores).                                                 G1 MET. G2 (F2) MET.
+     It falls at the callbacks' return: by 200 ms, the last five before 1.00, 1.59, 1.87, 2.98, 1.57 cores; the first 200 ms after 0.00.   G2 (F3) MET.
+     Its threads through the gap: main ("chrome") 0.61; four threads "Thread<00>" to "Thread<03>" 0.35 or 0.36 each (1.42 together); pool 0.05.
+       Through the long turn: pool ("ThreadPoolForeg") 0.82; main 0.71; the four "Thread<..>" 0.13 or 0.14 each.     G3 MET (1.47 of 2.08 off the main thread).
+     The page's process: 0.53 through the gap on the mean (G4 MET), but not evenly: 2.02, 2.64, 2.57 cores in the half seconds from 8.5 to 10.0 s
+       (its pool threads 0.44 on the gap's mean, its main thread 0.08), then 0.00 from 10.0 s to 15.5 s, while the drawer worked at 1.26 to 3.87.
+  The first load, read again with this one beside it: process 16630 (2.08, 2.09, 0.07) has the same shape as the gpu-process here. By shape, not by name.
+WHAT THIS SAYS AND DOES NOT: through the 7.3 s with no callback the page has ONE ask standing and makes no other; the drawer's process works at 2 cores
+  the whole time and stops in the same 200 ms the callbacks come again. That fits a backlog in the drawer. It does not say WHAT the drawer is doing:
+  UNKNOWN. What the page's pool threads do from 8.5 to 10.0 s: UNKNOWN. Two loads; software drawing; no headset.
+R2 SAYS BUSY, so R3 (the browser's own trace, to /dev/shm) is in bounds by B6654. Its words and forecast come first, in the next section.
