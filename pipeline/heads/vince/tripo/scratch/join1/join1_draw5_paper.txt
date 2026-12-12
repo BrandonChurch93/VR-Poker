@@ -1,0 +1,34 @@
+join1_draw5_paper.txt -- ON PAPER, the words and the forecast of ONE DRAW of the second trial film file of "join 1" (the seven left),
+if the lead rules one. By /root/vince_head_second; written after the clock read 9:35:06 PM MT, Friday December 11 (root free 2,193 MB,
+/dev/shm 3,725 MB, memory 6,935 MB free, read in the same command). NO DRAW IS MADE BY THIS PAPER and no tool exists for it. No bar
+is set here and nothing is called MET. Nothing is offered, placed or laid. It would be the fifth draw of this trial.
+
+1. WHAT THE DRAW WOULD BE (words)
+ The fourth draw's own command word for word (join1_draw2.sh: the export /tmp/vh/tip, the drawer pipeline/mouth/proofb29f.mjs, the
+ laugh C6.21 at ticks 18, 60, 70, close and seat, 1280 x 720, six stills, the drawer stopped at 900 s), with ONE change: --head is the
+ made file /dev/shm/join1/pair/<its sha256>.vince-head.film.seven.glb (blob 44e38c72 by the make's print be61e97f; its sha256 read
+ from its bytes must be its name). Stills to a folder of their own in /dev/shm/join1. Compared with the FOURTH draw's stills
+ (/dev/shm/join1/S_film, the standing film head, drawn 7:39 PM today by the same command): by bytes, and px by px by the reading of
+ join1_px2.py (the mouth's box of tick 60, x 599..663, y 355..382, inside and outside).
+ It needs a tool of its own: join1_draw2.sh names the trial file by "*.vince-head.film.glb" and does not find the seven's name; it
+ is not edited. Words and forecast before the tool, the tool before the draw. The copies' link is laid before and lifted after
+ (texel11_appr.sh begin, end), as for the third and fourth draws. ONE draw, nothing beside it, the scratch emptied first.
+
+2. ITS COST, by the two film draws of today (their prints): 269 s and 294 s; memory's low 3,607 MB (read beside the fourth draw);
+ root 2,196 MB before and after both; /dev/shm 6 and 7 MB a draw, the stills' folder 7 MB.
+ Forecast: under 400 s; memory's low over 3,000 MB; root 0 MB; /dev/shm under 12 MB.
+
+3. FORECAST OF THE STILLS (written before any tool; the first trial file's numbers are the third draw against the fourth, 0c84c8d9)
+ (D1) six stills; the ticks, the action, the line and the weights laid are the fourth draw's own: YES.
+ (D2) at the seat, px that differ from the fourth draw OUTSIDE the mouth's box: 0 to 5 at each tick (the first trial file: 39, 25,
+      48 at ticks 18, 60, 70, greatest 18, 9, 16 levels). The greatest difference there: under 10 levels.
+ (D3) at the seat INSIDE the box: 0 to 2 px at each tick (the first trial file: 1, 1, 1).
+ (D4) the close stills: 0 to 10 px at each tick (the first trial file: 5, 10, 7).
+ (D5) no still is byte for byte the fourth draw's (some px inside the mouth move as on the first trial file). If a still is the
+      same bytes, D2 to D4 hold with 0 for it.
+ WHY 0 TO 5 AND NOT 0: the third sum and the make's reading reach 66 points a joining triangle, nine poses, backs alone, the top
+ light alone; the drawer's own shadow map is 512 px and is read through its own filter; the nearest back face steps back on some
+ rays (NOT COUNTED yet; join1_step.py is pushed and not run); the lamp's rays are UNKNOWN.
+
+4. WHAT A DRAW WOULD NOT SHOW: any tick but 18, 60, 70; any seat but seat 1 and the close camera; the rough tier; the tests; the gate;
+ a blind sheet. The list of what stands before any placing (join1_bars_paper.txt, part 2) stands for this file after a draw as before.
