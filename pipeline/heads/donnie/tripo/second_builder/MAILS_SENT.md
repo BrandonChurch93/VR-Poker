@@ -566,7 +566,7 @@ SENT 1:52 AM MT Dec 12 (the words above, 149 by wc -w).
 
 ## Mail of 2:16 AM MT Dec 12 (149 words; NOT YET SENT)
 
-Clock 2:16 AM MT. Disk / 3009 MB. Tip a95c7e456. By sum; no head file made; nothing fitted, drawn, offered. B6898: nothing differs.
+Clock 2:16 AM MT. Disk / 3007 MB. Tip a95c7e456. By sum; no head file made; nothing fitted, drawn, offered. B6898: nothing differs.
 MISSES FIRST: 130 of 575 forecasts fallen, 5 not judged. New: MU2, MV2, MY3.
 THE LINE: 169-170: a read by file ran (items 174, 176; seconds, no draw): two rows at weight 1 summed turn 45.29 where 26.88 wanted; past that NOT READ. 171-172: (a), (b), at rest, could be read by file, a GUESS of 15 minutes each, no draw; (c), (d) need the later moment's face, not held.
 Film ecafd11e NOT FITTED, read against his records (none holds these), b6437/b6884_*: of 79,049 further off under mouthFrownRight+noseSneerRight, 68,121 hold mouthPressRight's row too. One face at their mean bytes: mean off, no rows 6.44; all three rows 8.85.
