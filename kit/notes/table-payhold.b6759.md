@@ -1890,3 +1890,33 @@ WHAT WOULD TELL MORE, on paper only (no start asked here):
   (his tests/table.fansteps start under B6940 is his). The rule's words are his; I took them from his files
   and wrote the code myself: a fault in the RULE would be in both. Nothing is called MET; nothing is named,
   offered or laid.
+
+### 38.5 What the print of 38.2 holds about the 11.4 mm (no run; sums on j.0743e0b4.s1987.Donnie.txt and a read of files)
+- By the print (MEASURED in the start of 38.2; the sums are mine), Donnie's right wrist and his lowest pad point
+  by the whole steps of his "top up" on the joined line (flat: from the table's middle; up: over the felt's top,
+  740.0 mm):
+    tick    drawn step   wrist flat   wrist up   lowest pad up   pad points counted under
+    38,868  0            613.4        +67.0      +13.6 (pinky)   0
+    38,872  1            626.2        +48.3      -11.4 (pinky)   44
+    38,876  2            651.8        +11.0      -62.1 (pinky)   0
+    38,880  3            677.6        -26.3      -112.8 (pinky)  0
+    38,884  4            703.5        -63.5      -162.6 (pinky)  0
+    38,888  5            729.4        -100.7     -211.3 (ring)   0
+  So his hand goes out and DOWN past the table's rim from step 1 on: 211.3 mm under the felt's top by step 5.
+  The 11.4 mm of step 1 is the one step of that way on which pad points are both under the felt's top and
+  nearer the middle than 529 mm.
+- BY FILE (0743e0b4): the count's ring is TABLE.feltRadius + TABLE.railRise = 0.517 + 0.012 = 0.529 m (my
+  probe, and tests/men.reach.helpers.ts line 218). The table's outer radius is 0.600 m (config/showcase.json
+  line 623, tableDiameterM 1.2). A pad point under the felt's top between 529 and 600 mm from the middle is
+  inside the table's outer edge and is NOT counted by that ring.
+- BY FILE: the men's own row (tests/men.reach.test.ts line 118, "pads under the felt while the hand has a
+  stack") counts only where the hand has a stack (helpers line 334 is under `if (held)`). These 4 ticks are
+  before any touch (his call begins 38,892; the touch is 38,928 on 37c5b713). So my count is WIDER than his
+  row: the 11.4 mm is not, by the files, a red of his row. NOT READ by a run of his row.
+- What this does NOT say: where the 44 points are flat (over the felt, under 517 mm, or in the rail's band,
+  517 to 529 mm); whether on steps 2 to 5 pad points or the hand's other parts are between 529 and 600 mm
+  under the top, that is inside the table's body; whether the drawn table has a solid there; why the clip
+  goes that way (no cause named). The same of Vince's top up: NOT READ.
+- A read that would say it (NOT STARTED; it needs the lead's word): the probe of 37.3 with one line more a
+  tick: of the pad points under the felt's top, the count and the least flat distance, and the count inside
+  600 mm; Donnie's span on 0743e0b4, one start, about 57 s.
