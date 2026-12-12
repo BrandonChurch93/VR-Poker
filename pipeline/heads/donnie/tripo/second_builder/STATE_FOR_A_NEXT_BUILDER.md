@@ -2079,3 +2079,12 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   ends hold 231 of the 342 left at F1.33's peak. HP1 fell. One
   page item 81. Forecasts 219 cells, 60 not held, 2 not judged.
   Next mail due 5:45 PM.
+- 5:25 PM MT Dec 11: scratch film 13409779 read by his reader by
+  parts of the peak at the two ends and at half and a quarter
+  of the peak (records b6437/b6609_*parts_of_f133* and b6609_
+  his_reader_shape_normals_f133_peak_times_*). The pair with
+  the jaw leaves most at the ends; the rows read worse than
+  none at no bar part-way. EP3, EP4, HF1, VK7 fell; wrong word
+  48 set right. One page item 82. Forecasts 229 cells, 64 not
+  held, 2 not judged. Nothing made again, fitted, drawn or
+  offered. Next mail due 5:45 PM.

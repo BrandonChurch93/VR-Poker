@@ -486,6 +486,16 @@ points to a block at its foot. Nothing is built.
     F1.33's peak the two ends' boxes hold 231 of the 342 left
     (of 347 points); the rest of the box 111 of 452. HP1 fell.
     Forecasts 219 cells, 60 not held, 2 not judged.
+82. Added 5:25 PM MT: more reads of the scratch film 13409779 (NOT
+    FITTED, no draw, offered to no one) by his reader (read
+    against his records: the reader is his), over 10 degrees
+    off. The two ends by parts of F1.33's peak, -x of 182 and
+    +x of 165: the smile's pair alone 6 and 1; with jawOpen 0.6:
+    67 and 70; with mouthLowerDown: 47 and 35; with cheekSquint:
+    35 and 22; all: 115 and 116. The lips' box on the way up,
+    of 799: a quarter 43, half 98, the peak 342 (with no rows
+    179, 517, 715). EP3, EP4, HF1, VK7 fell. Wrong word 48 set
+    right. Forecasts 229 cells, 64 not held, 2 not judged.
 
 ## The 169 rows red by value on the standing folder
 

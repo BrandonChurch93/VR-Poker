@@ -2331,3 +2331,31 @@ Forecast, points of the box over 10 degrees off:
   under ecafd11e's over 5, over 10, over 20 and over 30 degrees
   alike (8 pairs; where both are 0 it counts as held).
 - HF4: at a quarter, the scratch file under 60.
+
+## The peak at half and at a quarter: the read (5:25 PM MT). HF1 FELL; HF2, HF3, HF4 held
+
+His reader not changed; forecast at 3a67caef5 before the read;
+film ecafd11e and the scratch file 13409779 (NOT FITTED, not
+made again) both read again after by hash: unchanged. No draw.
+Read against his records in this: the reader is his. Records
+b6437/b6609_his_reader_shape_normals_f133_peak_times_{0_5,
+0_25}_on_{film_ecafd11e,scratch_film_13409779}.json (4). The
+lips' box, of 799 points:
+| weights | file | over 5 | over 10 | over 20 | over 30 | mean |
+|---|---|---|---|---|---|---|
+| half | ecafd11e, no rows | 711 | 517 | 151 | 67 | 15.28 |
+| half | the scratch file | 242 | 98 | 43 | 22 | 6.02 |
+| a quarter | ecafd11e, no rows | 522 | 179 | 44 | 23 | 8.56 |
+| a quarter | the scratch file | 106 | 43 | 17 | 15 | 3.58 |
+- HF1 FELL: at half the scratch file reads 98; I forecast 100
+  to 250.
+- HF2 held: at half ecafd11e reads 517.
+- HF3 held: in all 8 pairs the scratch file's count is under
+  ecafd11e's. By this sum the rows read worse than none at no
+  bar part-way.
+- HF4 held: at a quarter the scratch file reads 43.
+By file, by his reader's sum, the counts over 10 degrees on the
+way up: a quarter 43, half 98, the peak 342 on the scratch
+file; 179, 517, 715 with no rows. Not a draw; no px read;
+nothing said of how it looks; nothing proposed.
+Forecasts in all: 229 cells, 64 not held, 2 not judged.
