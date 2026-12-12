@@ -3106,3 +3106,14 @@ paper; nothing in his records bears on it.
   bytes by du. None stands as a count where a record holds
   another number.
 Forecasts in all: 267 cells, 68 not held, 2 not judged.
+
+## An UNKNOWN of mine read: does his reader print numpy's warning too: FORECAST (5:56 PM MT)
+
+At the 246.9 read I left UNKNOWN whether his reader prints the
+warning "invalid value encountered in divide" that my copy of
+his arithmetic prints. His reader shape_normals.py, not changed,
+on ecafd11e at F1.33's peak, with no --report (it writes
+nothing); its stderr kept under /dev/shm/s1/. Forecast:
+- HW1: his reader prints the same warning, at its own line that
+  sets the shaded normal to length 1, and its numbers on stdout
+  are those of the record (715 of 799 in the box).
