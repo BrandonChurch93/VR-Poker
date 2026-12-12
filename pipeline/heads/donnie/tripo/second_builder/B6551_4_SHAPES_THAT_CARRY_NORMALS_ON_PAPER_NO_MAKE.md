@@ -3956,3 +3956,17 @@ Forecasts in all: 305 cells, 72 not held, 3 not judged.
 A miss of order, a fourth time: "6 of the 14" just above was
 counted by eye from a print and written; a tool counted it in
 the same command after: 6 (PP, FF, DD, nn, aa, O), the same.
+
+## The check of this paper's lines 3712 to 3958: FORECAST (6:26 PM MT)
+
+The tool of 700532846, not changed, run ONCE, on lines 3712 to
+3958 against: the b6635, b6632 and b6609 json records with every
+file named "_check_of_" left out; my record b6437/b6551_shape_
+normal_rows_in_the_lips_box_and_its_ends_the_speechs_41_
+film.json; and his record shape_normals_at_the_laugh_and_the_
+blink.json. Forecast:
+- VK26: 60 to 85 in 100 of the numbers read are found in a
+  record.
+- VK27: of those found in none, listed by the tool by line and
+  read by eye, none stands as a count where a record holds
+  another number.
