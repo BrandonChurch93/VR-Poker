@@ -1,0 +1,19 @@
+line3_rings_words.txt -- A SECOND READ BY FILE FOR THE FIRST LINE (the lead's B6835 (2), "carry on by file"). Clock read 11:42:54 PM
+MT, Dec 11, 2026, before writing. By /root/vince_head_second, BEFORE the tool exists. No make, no draw, no test run, no pin file
+written, no bar made, moved or reworded. Nothing is offered, placed or laid.
+WHY: read as text tonight, pipeline/heads/vince/tripo/pick_width_row.json holds a bar on the stick: its width at the middle of its
+length 3.82 mm, within 0.4 mm, the width at a place being twice the ring's radius, straight between two rings. A shorter stick has
+its middle elsewhere; the read says whether a drawing back of the outer end of 7.00 to 9.28 mm (line3_stick.print.txt) would leave
+that bar met, by sum, with no file made.
+THE TOOL (line3_rings.py, pushed before its one start; limit 60 s; the standing film and rough files; it writes its print alone):
+the five rings of the toothpick, each its place along the line and its radius (the least, the mean, the greatest of its 12 rows);
+the width at the middle of the length now; and, for a drawing back of 7.00, 8.00 and 9.28 mm of the two rings nearest the outer end
+together (0.0 and 4.0 mm; the other three left), whether the rings keep their order, the new length, and the width at the new middle.
+CONTROL: the width at the middle now within 0.4 mm of 3.82 on both files (the row is green on the standing pair by my papers; if
+the sum does not read it so, the sum is not the row's and the rest is marked NOT TO BE USED).
+FORECAST (not to be reworded): R1 the control holds, the width now between 3.77 and 3.87 mm on both files. R2 the five radii are
+the same on film and rough to 0.01 mm. R3 the rings keep their order at all three lengths. R4 at 7.00 mm the width at the new
+middle lies between 4.00 and 4.12 mm (inside the bar). R5 at 9.28 mm it lies between 4.08 and 4.22 mm: inside, by a margin of
+under 0.15 mm, which I would mail as a margin. R6 one process, under 10 s, peak under 300 MB, root 0 MB.
+WHAT IT CANNOT SAY: the row itself is not run; other pins that read the stick (pick_hold.json and the rows of the head's test that
+take places as shares of the stick's length) are not summed here.
