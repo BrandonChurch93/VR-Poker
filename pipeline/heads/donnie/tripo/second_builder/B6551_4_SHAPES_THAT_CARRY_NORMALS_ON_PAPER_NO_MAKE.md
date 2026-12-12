@@ -1877,3 +1877,26 @@ Limits: "behind" is by z against the foremost kept point within
 be seen through an open mouth. Nothing made, fitted, named,
 offered or laid.
 Forecasts in all: 201 cells, 58 not held, 2 not judged.
+
+## The accessors' words I called unsummed: a bound from two records (5:09 PM MT)
+
+My 5:05 PM mail says of the laugh's 14 by the lips' box as
+floats (3,143 rows, 44,002 B): "accessors' words unsummed". A
+bound, BY SUM from records, the arithmetic by a line of my own,
+NOT a committed reader, so not a number of record and not
+mailed as one:
+- the spare after the rows alone: 90,224 - 44,002 = 46,222 B.
+- Sal's film a461f884 (b6437/b6551_shape_normal_json_words_
+  length_a_copy_of_the_joins_sal_head_film.json): 70 targets
+  with a sparse float NORMAL, their JSON words 21,535
+  characters, 307.6 a target. At that rate 67 targets, every
+  one sparse: 20,612 characters; 46,222 - 20,612 = 25,610 B
+  left.
+- my z2 (the smile's pair as floats, not landed; this paper's
+  line 215): +48,388 B for 3,338 rows; 48,388 - 3,338 x 14 =
+  1,656 B beyond the rows for the whole draw.
+So by these two records the words are far under the 46,222 B
+left. It is a bound by sum, not a weight: the weight is read
+only on a file, and none is made. What the fit and the teeth
+step do to such a file stands above: fit_mouth.py carries
+floats; teeth_nodes.py line 40 stops.
