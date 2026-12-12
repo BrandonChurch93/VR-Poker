@@ -1,0 +1,128 @@
+B7114 (1) TO (4): RESULT
+The table's second builder, 11:47 AM MT, Dec 12, 2026 (clock read).
+MEASURED by me unless marked; NOT CAST by the first table.
+Headset: UNKNOWN against every number.
+
+MY MISSES FIRST
+ 1. Heartbeat late. d76a9f81 was at 11:10:10 AM; the next,
+    53c19927, at 11:34:29 AM: 24 min 19 s, 4 min 19 s over the
+    first builder's 20 minutes. My turn ended at 11:13 AM and I
+    make no beat between turns. I had written "the next by
+    11:30"; I could not keep that and should not have written
+    it. I promise no beat time past the end of a turn.
+ 2. My 11:13 mail, its (3), was wrong: I wrote that my last run
+    of tests/table.fansteps.test.ts was on 75d3ae2f (EXIT 1) and
+    that I had not run it on (a2) at 90 mm. I had: print
+    b6970.3.fansteps.0e336246.raw.txt, 6:06:49 to 6:11:42 AM,
+    293 s, EXIT 0, 6 passed (6). Set right in the forecast paper
+    before the start (10347f05).
+ 3. I sent the first builder his heartbeat mail in the same
+    step as the second start began (11:41:56 AM). A mail is no
+    read, grep or git, but it was beside a start; said so.
+
+GUARD. B7114's "13a0411fb" is my 13a0411f (13a0411fb5459ec6...,
+the same commit, nine letters where I write eight). "9,437 MB
+free" is my reading on / after the (a6) start. No hash, count
+or name differs.
+
+(1) tests/table.fansteps.test.ts alone on (a4) 0ec9a052, ONE
+ start: EXIT 0, 6 passed (6), 289 s by the wall (bound 362 s),
+ 11:36:06 to 11:40:55 AM; least available 6,648 MB; 9,421 MB
+ free on / before, 9,433 after. No forecast fell. Paper
+ b7114.1.result.txt, print b7114.1.fansteps.0ec9a052.raw.txt.
+ ONE LINE OF ITS PRINT MOVED against (a2) at 90 mm: the most
+ turn in a tick of a card that left a hand with its way still
+ on it, 17.1 -> 29.2 degrees (tick 12149, card.15, Donnie, "ask
+ for cards"). The file's limit is 30 (its line 125): green by
+ 0.8 degrees on the one night it reads (seed 2). Other seeds:
+ NOT READ.
+
+(2) tests/table.loosesteps.test.ts alone on (a4), ONE start:
+ EXIT 0, 1 passed (1), 201 s by the wall (bound 300 s),
+ 11:41:57 to 11:45:18 AM; least available 6,668 MB; 9,413 MB
+ free on / before, 9,425 after. Print b7114.2.loosesteps.
+ 0ec9a052.raw.txt. The table's steps over 60 mm 0.
+ FORECAST (10347f05): EXIT 0, 1 passed HELD; 196 to 220 s HELD
+ (201); least available 6,300 to 6,750 MB HELD; steps over 60
+ mm 0 HELD. No forecast fell.
+
+(3) No red. Nothing to name.
+
+(4) ON PAPER, NO START
+ WHERE THE 25-DEGREE STEPS COME FROM, by file, on (a4):
+ a. src/scenes/table/cards.ts line 992, qWayTurn: the swing of
+    a card's face between row and hand is kept for the hand end
+    of the way and laid over k moving ticks, k the least whole
+    number with swing / k at or under WAY_TURN_DEGREES (line
+    985: 26). Donnie's swing is about 100.6 degrees (my
+    arithmetic from the four steps my probe read on the way at
+    tick 50965: 25.2, 25.1, 0, 25.2; NOT read off the source).
+    So k = 4 and a KEPT card turns 25.2 degrees a moving tick.
+    That has been so on every tree: "most turn of a card of
+    his 25.339 | 25.212" on top, (a2), (a4), (a5), (a6).
+ b. cards.ts line 1206, stepFanWays: a kept card's way goes a
+    ninth on 3 ticks of 4 and stands on the tick his body steps
+    (WAY_TURN_STEPS 9, line 1016).
+ c. A given-up card's own way (rideOn, line 1156) goes a
+    twelfth or less on EVERY tick: its own turn was 13.3 at the
+    most on top and (a2).
+ d. draw.ts lines 1904 to 1920, the (a4) lines: the given-up
+    card is turned at the lesser of its own share and the kept
+    cards' share. The kept share falls faster, so from the tick
+    it leaves the given-up card takes the kept cards' steps:
+    25.1 to 25.2 on the thin axis by my probe; 29.2 as the
+    whole turn by the fan steps file (with the turn about its
+    own normal and its path's own turn beside it).
+ So the 25 degrees are not new with (a4): they are the kept
+ cards' own steps, which (a4) gives to the given-up card too.
+
+ WHY NO CHANGE TO THE GIVEN-UP CARD ALONE DOES IT (arithmetic
+ and two trials): both start from the same fan. If the given-up
+ card is never the more upright, it must fall at least as far
+ as the kept cards on each of their moving ticks: 25.2. A tick
+ ahead: (a5), leaving tick 37.7, crossings 24 | 33 and 36 | 23.
+ A tick behind: (a6), 24 crossings on seed 2.
+
+ THE SMALLEST CHANGE, AS A FORECAST. NOT STARTED, NOT WRITTEN.
+ Make the kept cards' steps smaller and leave (a4)'s line as it
+ is, so both go alike: a smaller most-turn for Donnie's ways.
+  cards.ts: fanWayPose (line 1026) and rideWayPose (line 1145)
+   each take one more argument, the most degrees a tick, and
+   hand it to qWayTurn, which takes it already (default 26).
+  draw.ts: Donnie's number handed in at line 1956 (his kept
+   cards) and lines 1919 and 1920 (the given-up card).
+  About 6 lines in the table's two own files; Sal and Vince
+  untouched. It is NOT in draw.ts alone, and it changes the
+  turn of Donnie's kept cards on every way up and down, which
+  tests of record read.
+ The steps it would give, by arithmetic on a swing of 100.6
+ (thin axis, a moving tick):
+   most 26 (now)  k 4   25.2      most 14.5      k 7   14.4
+   most 21        k 5   20.1      most 13        k 8   12.6
+   most 17        k 6   16.8      most 12.5      k 9   11.2
+  11.2 is the floor: 9 moving ticks is the whole way. At most
+  13 a turn about the normal over 39 degrees makes it k 9.
+  For the given-up card to step no more than on top (13.3): k 8.
+ FORECAST for it, each line mine and LESS SURE than (1), (2):
+  kept with given up 0 | 0 holds (same rule, same share);
+  the fan steps file's 29.2 falls to about 23 to 25 at k 5 and
+   13 to 17 at k 8 or 9;
+  the given-up card's leaving tick: about the step in the list.
+ NOT READ, and where I would look for a red first:
+  - the swing is kept for the hand end on purpose (cards.ts
+    lines 986 to 991). At k 9 a kept card begins to stand up as
+    it leaves the row. The fan steps file's "no face is shown"
+    (Donnie's least on a way 98.1 against 90) may fall.
+  - a card standing up low on its way against the cards lying
+    in his row, his hand ("hand through a card not his" 246 |
+    294 now) and joints through a card of his fan (0 now).
+  - other seeds; the men's hold; the headset.
+ NOT THE DEFAULT: the one number for all three men (cards.ts
+ line 985). By arithmetic Sal's half turn about the card's own
+ normal (to 178 degrees, cards.ts lines 950 to 953) fits at 26
+ (k 5), at 23 only with k 9, and not at 21.
+
+STANDING. Nothing named, offered, joined or laid. Nothing called
+MET or NOT MET by me. No bar set. No test of record written or
+changed; no limit lengthened. Faults FOUND, NOT MENDED. Scratch
+not offered. Home tree clean, nothing open.
