@@ -2,7 +2,7 @@
 # ra_b6788.py (B6788 (1), R-a), by sum, no page, no draw, no make; WORDS_RA_b6788.md pushed first. For each of the four triangles of cells 1 to 4
 # (9462, 8765, 8772, 11358), at the px's middle and the four sample places: the skin's depth by the lay, the triangle's own plane carried to that
 # place, how many mm the plane stands before (+) or behind (-) the skin, and how far the place is from the triangle's own outline on the page.
-# The lay is r2_b6696.py's, its lines 5 to 9, 11 to 27 and 30 to 41 below as they stood (the rough head's file, the page's printed weights and
+# The lay is r2_b6696.py's, its lines 5 to 9, 11 to 29 and 32 to 44 below as they stood (the first push took 11 to 27 and 30 to 41, short by five lines, and the tool stopped at a name not set before any number: mended) (the rough head's file, the page's printed weights and
 # matrixWorld at frame 46 from b6537's probe, an eye MADE from setCamera's arguments). The four sample places are r2's own (MADE, not read from
 # the page). A's measured mm before the skin are as WHY_b6777.md has them from RESULT_A_b6724.md.
 import json, struct, math, numpy as np
@@ -27,8 +27,8 @@ for k, tg in enumerate(p["targets"]):
     w = float(d["weights"].get(names[k], 0.0))
     if w != 0: MOVE += acc(tg["POSITION"], 3).astype(float) * w; used += 1
 part = np.rint(acc(p["attributes"]["_PART"], 1).ravel()).astype(int)
-
-def say(s): print("r2_b6696.py | " + s)
+tp = np.where((part[TR[:, 0]] == part[TR[:, 1]]) & (part[TR[:, 1]] == part[TR[:, 2]]), part[TR[:, 0]], -2); KIND = np.array([PN.get(int(k), "mixed") for k in tp]); SKIN = tp == 0
+V = (R0 + MOVE) @ M[:3, :3].T + M[:3, 3]; A, B, C = V[TR[:, 0]], V[TR[:, 1]], V[TR[:, 2]]; NRM = np.cross(B - A, C - A); det = float(np.linalg.det(M[:3, :3])); sgn = 1.0 if det > 0 else -1.0
 NEAR = 0.05; RAD = 8.0; TOUCH = 0.71
 PARTOF = {(504, 545): 5, (497, 527): 5, (502, 562): 5, (528, 556): 2, (529, 526): 1, (540, 566): 2}
 SUB = [("the px's middle", .5, .5), ("place a", .375, .125), ("place b", .875, .375), ("place c", .125, .625), ("place d", .625, .875)]
@@ -39,6 +39,9 @@ def hits(eye, d):
     pv = np.cross(d, E2); det = (E1 * pv).sum(1); ok = np.abs(det) > 1e-18; inv = np.where(ok, 1 / np.where(ok, det, 1), 0)
     tv = eye - A; uu = (tv * pv).sum(1) * inv; qv = np.cross(tv, E1); vv = (qv @ d) * inv; s = (E2 * qv).sum(1) * inv
     return ok & (uu >= 0) & (vv >= 0) & (uu + vv <= 1) & (s > NEAR), s
+def proj(eye, f, r, u, X): v = X - eye; z = v @ f; return np.stack([W / 2 * (1 + (v @ r) / (z * T70)), W / 2 * (1 - (v @ u) / (z * T70))], 1), z
+def segd(p, a, b): ab = b - a; t = np.clip(((p - a) * ab).sum(1) / np.maximum((ab * ab).sum(1), 1e-30), 0, 1); return np.linalg.norm(a + ab * t[:, None] - p, axis=1)
+cr = lambda a, b: a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0]
 
 # ---- R-a's own lines ----
 def say(s): print("ra_b6788.py | " + s)
