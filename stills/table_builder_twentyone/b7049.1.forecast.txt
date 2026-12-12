@@ -1,0 +1,42 @@
+B7049 (1): FORECAST, WRITTEN AND PUSHED BEFORE ANY START
+The table's second builder, 9:13 AM MT, Dec 12, 2026 (clock read).
+Every number here is a FORECAST, mine, NOT CAST by the first
+table. Headset: UNKNOWN against every number.
+
+WHAT: TWO starts, one a tree, one at a time, nothing beside one:
+the top 0743e0b4 first, then (a2) at 90 mm 0e336246. The probe
+zz_tipnot as pushed at f128e639 (sha256 42a06b97...a93ef8):
+zz_tipways and 16 added lines. Seed 2, rough, Donnie, every way
+of his fan in the night. bash /tmp/b7043.2.sh <top|a290>, the
+runner as pushed beside this paper (its head line now says
+GRANTED; nothing else changed).
+
+FORECAST
+ Each start: 46 to 60 s by the wall, bound 75 s (the probe's own
+  limit 120 s); exit 0, 1 passed; 45 ways, 3,780 ticks drawn, 45
+  files. Available column at the least 6,400 to 6,700 MB. Prints
+  0.2 to 0.6 MB more a tree than the 3.5 MB of 7:36 AM.
+ THE CHECK, before any count: a way's new print less its ZZP O
+  lines is its old print (7:34 and 7:36 AM) line for line, on
+  all 45 ways of both trees. If not, I say which and count
+  nothing.
+ THE SPLIT (LOOSE; d = his card's middle from the other card's
+  middle plane along that card's thin axis, signed toward the
+  world's up; OVER d over +10 mm, UNDER d under -10 mm, THROUGH
+  ITS MIDDLE within 10 mm; my choice for a print, no bar):
+  the top's 245: over 150 to 245, through 0 to 60, under 0 to 40;
+  (a2)'s 47: over 35 to 47, through 0 to 8, under 0 to 6.
+ THE CARDS NOT HIS in those crossings (LOOSE): every one of them
+  was his earlier in the night by its seat history, and 70 to
+  100 in 100 of the crossings are with a card that was his at
+  most 60 ticks before the crossing (a card he has just given
+  up); 0 to 30 in 100 with a card that never was his in its last
+  three changes.
+ A card "on the table" in a crossing: its middle 735 to 760 mm
+  high. A card "in the air": 745 to 950 mm high.
+
+If a start ends at its bound, or red at the probe's own limit, I
+mail and take no second. A fallen forecast is written and pushed
+before the second start. No bar is set; nothing is called MET or
+NOT MET; no test of record is run, written or changed; scratch
+stays not offered, not laid.

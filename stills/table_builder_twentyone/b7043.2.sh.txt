@@ -1,5 +1,5 @@
 #!/bin/bash
-# /tmp/b7043.2.sh <top|a290>   PREPARED ONLY, NOT GRANTED: for the read of B7043 (2) line 4 if the lead writes the starts: one start of the probe zz_tipnot a tree (zz_tipways and 16 added lines), every way of Donnie's fan in the night. One process, nothing beside it; git only before and after.
+# /tmp/b7043.2.sh <top|a290>   GRANTED BY B7049 (1), TWO starts, the top first: the read of B7043 (2) line 4: one start of the probe zz_tipnot a tree (zz_tipways and 16 added lines), every way of Donnie's fan in the night. One process, nothing beside it; git only before and after.
 # No start under 1,640 MB available or under 2,000 MB free on /; a run is stopped under 1,600 MB available and
 # at its bound (1.25 times the forecast seconds, to the second below); a run cut is NOT REPORTED, not run again.
 cd /home/user/workspace/VR-Poker || exit 9
