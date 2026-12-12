@@ -680,3 +680,5 @@ Film ecafd11e, of 221,128: viseme_aa 40,408; mouthFrownRight 33,579; viseme_I 24
 Rough 0ede6f9a, of 195,472: viseme_aa 27,591; viseme_I 27,369; mouthFrownRight 20,523. 146,873 at 128 or under.
 Why: NOT READ. Nothing MET. Item 197.
 Next, running: each row left out where it turns 90 or more. Mail 5:53 AM.
+
+SENT 5:26 AM MT Dec 12 (the words above, 149 by wc -w).
