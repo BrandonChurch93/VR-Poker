@@ -56,6 +56,9 @@ hand in a plain night. No look of mine is in it.
      there at all. STATED from reading; the drawer takes the lesser
      of this and the card's own fanUpOf, which I have not read
      through. The read's ticks 31050 to 31070 hold both.
+     STRUCK 1:05:56 AM MT, MY MISS: MEASURED since (b6877.1.result.txt):
+     tick 31057 is the same on the top and on ab14c7dc; tick 31056
+     alone differs. What the readers saw on 31057 lies on 31057.
   WHOSE: the table's (a, b) or Sal's (d): UNKNOWN until read.
  ONE READ WOULD COST: one probe, untracked, on 0743e0b4 with 0
   changes, rough, seed 2, drawn on ticks 31050 to 31070: on each tick

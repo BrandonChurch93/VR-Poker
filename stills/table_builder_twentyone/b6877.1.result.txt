@@ -1,0 +1,89 @@
+B6877: THE READ'S END. Read 1 with read 2 inside, on the top and on
+the readers' tree. Written 1:05:56 AM MT, Dec 12 2026, by the table's
+second builder. Every number MEASURED by me in the two runs named,
+NOT CAST by the first table, unless marked. Headset: UNKNOWN against
+every second and mm. No src line changed; nothing placed, offered or
+laid; no bar set. No picture: these are mm in the world as drawn,
+not the readers' px.
+
+THE TWO RUNS (the probe zz_tipcard, sha256 75cdaf43..., the same file)
+ /tmp/b6877.sh top  on 0743e0b4: exit 0, 1 passed; 14 s by the wall
+  (vitest 12.56 s); least available 6,653 MB; 1:03:52 to 1:04:06 AM.
+ /tmp/b6877.sh old  on ab14c7dc: exit 0, 1 passed; 13 s by the wall
+  (vitest 11.74 s); least available 6,664 MB; 1:04:23 to 1:04:36 AM.
+ Forecast 20 s each, bound 25 s. One start each. The second was
+ started because fault 2 reads on the top (B6877).
+ Prints: b6877.tipcard.seed2.<tree>.out.txt (257 lines each) and
+ .raw.txt. Rough, seed 2, ticks 31050 to 31070, 52 cards drawn.
+ The probe found Sal's skin: 31 points of the last joint of his
+ second finger (middle_3_L), 29 of his first (index_3_L).
+
+THE TWO TREES SET SIDE BY SIDE: 18 of 257 lines differ (diff), all of
+ tick 31056 or of a sum over it. From tick 31057 on, every card, every
+ finger and every rim reads the same on both trees.
+ MY MISS: item 1 g of my faults paper said that on the top what the
+ readers saw on 31057 would lie on 31058. It does not: tick 31057 is
+ the same on both trees. What differs is 31056 alone: on ab14c7dc his
+ cards step 59.1 to 60.5 mm on it; on the top they go with the hand,
+ 26.535 mm, and step 47.0 to 48.7 mm on 31057.
+
+FAULT 1, A CARD WHERE THE TIP OF SAL'S SECOND FINGER IS
+ BY THE RULE WRITTEN BEFORE THE RUN (skin of the last joint of the
+ second finger on both sides of a card's solid, feet inside):
+  ON THE TOP 0743e0b4: NO. 0 of 21 ticks.
+  ON ab14c7dc: YES on 1 tick, 31056: card.39, 3 skin points before
+   it by 1.413 mm at the most and 25 behind it by 16.372 mm.
+ MY MISS: THE RULE WAS TOO NARROW, and I say what it left out. On tick
+ 31057, the readers' tick, ON BOTH TREES ALIKE:
+  the joint of his second finger is 3.108 mm BEFORE card.39's middle
+   plane (toward the seat's eye), its foot inside the outline;
+  all 31 skin points of that finger's last joint are BEHIND card.39,
+   by 21.549 mm at the most (20 of them behind card.10 too, 23.879).
+  So card.39's plane passes between the joint and the skin beyond
+  it: the card cuts the finger at its last joint and the end of the
+  finger is behind the card. My rule read only the skin beyond the
+  joint and so says NO there. Whether this is what the readers saw
+  as "card px where the tip is": STATED as likely by me, not shown;
+  no picture is made.
+ HIS FIRST FINGER (index_3_L), named apart, ON BOTH TREES ALIKE, by
+ the rule itself:
+  31057: through card.38: 19 points before it (17.224 mm), 7 behind
+   (1.300 mm).
+  31058: through card.38: 8 before (15.087), 4 behind (7.929); and
+   through card.40: 2 before (9.005), 15 behind (12.427).
+ Which finger the readers call the second: UNKNOWN (their word).
+ HOW IT COMES ABOUT (MEASURED, the top): on 31055 and 31056 the skin
+  of his first finger's last joint is BEFORE card.39, by 38.687 and
+  33.366 mm at the most, none of it behind (the fingers are on the
+  seat's side of the fan). On 31057 the five cards are 47.0 to 48.7
+  mm on toward the row. On 31058 the last joints of his second,
+  third and fourth fingers are wholly behind a card (31 of 31, 28 of
+  28, 27 of 27 skin points) and 15 of 29 of his first. So the cards
+  go THROUGH where the fingers are. The hand stands (hold step 0.000
+  mm) on 31057 to 31059.
+
+FAULT 2, A CARD'S RIM THROUGH A CARD (the readers' pale strip, maybe)
+ ON THE TOP 0743e0b4: YES, on 6 of 21 ticks, 31057 to 31062.
+ ON ab14c7dc: YES, on 7 of 21 ticks, 31056 to 31062.
+ Ordered pairs of his five cards (of 20) and the deepest, mm (the
+ lesser of the two sides), the same on both trees from 31057:
+  31056   top 0          ab14c7dc 4, 1.083 (card.40 through card.38)
+  31057   8 pairs,  1.896  card.38 through card.5
+  31058   8 pairs,  4.863  card.38 through card.40
+  31059   8 pairs,  7.495  card.38 through card.40
+  31060   8 pairs,  7.495  card.38 through card.40
+  31061  10 pairs,  9.389  card.38 through card.40
+  31062  12 pairs, 11.471  card.40 through card.38
+  31063 to 31070: 0.
+ The five cards are on their way from hand to row and turn as they
+ go; while they turn they stand through one another.
+ That the readers' pale strip of 61 and 95 px is such a rim: STATED
+ as likely by me, not shown. At their tick 31057 the deepest is
+ 1.896 mm.
+
+WHAT IS NOT READ
+ Any other "deal the draw" of the night, any other seed, the film
+ tier, the other two men's hands, any picture, any px.
+ Whether the hand should let the cards go another way: no bar says.
+ The other reads of my faults paper and the condition's read stay
+ on paper (B6877).
