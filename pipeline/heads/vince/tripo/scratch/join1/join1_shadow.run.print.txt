@@ -1,0 +1,96 @@
+======== join1_shadow.sh begin (join1_shadow.begin.print.txt, whole) ========
+join1_shadow.sh begin | 1:18:51 AM MT | root free 2191 MB (no start under 1,640); shm free 3716 MB; mem avail 6922 MB
+   the approved check: status [] | lines OK: 15 (15 wanted)
+   config/look.json before the copy: the export's sha256 e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50 | the clone's sha256 918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be | the copy's (no copy)
+   the copy: cp -a /tmp/vh/tip /dev/shm/tipcopy exit 0 | the export 407 MB by du, the copy 406 MB | root free 2191 -> 2191 MB, shm free 3716 -> 3310 MB | the copy's node_modules is a link: YES, to /tmp/vh/game/node_modules; it leads to a folder: YES
+   the lines taken out of the COPY's config/look.json (53 to 62 of 900), whole, each with its number:
+      53:           "shadow": {
+      54:             "mapPx": 512,
+      55:             "bias": -0.0008,
+      56:             "normalBias": 0.024,
+      57:             "radius": 2.0,
+      58:             "nearM": 0.4,
+      59:             "farM": 1.65,
+      60:             "intensity": 0.55,
+      61:             "note": "B588 (1): dedicated 512 shadow map on men.<who>.top for film tier only (rough stays unshadowed at +0 draws); intensity 0.55 keeps brow/nose/fringe shade clear without closing Sal's eye sockets into dark bands."
+      62:           }
+   the key's last line ends with no comma: the comma at the end of line 52 is taken out too; that line before:           "strength": 6.2,
+      and after:           "strength": 6.2
+   diff of the export's look.json and the copy's, whole (14 lines):
+      52,62c52
+      <           "strength": 6.2,
+      <           "shadow": {
+      <             "mapPx": 512,
+      <             "bias": -0.0008,
+      <             "normalBias": 0.024,
+      <             "radius": 2.0,
+      <             "nearM": 0.4,
+      <             "farM": 1.65,
+      <             "intensity": 0.55,
+      <             "note": "B588 (1): dedicated 512 shadow map on men.<who>.top for film tier only (rough stays unshadowed at +0 draws); intensity 0.55 keeps brow/nose/fringe shade clear without closing Sal's eye sockets into dark bands."
+      <           }
+      ---
+      >           "strength": 6.2
+   NODE: the export holds lightGroups.lamp.men.top.shadow = {"mapPx":512,"bias":-0.0008,"normalBias":0.024,"radius":2,"nearM":0.4,"farM":1.65,"intensity":0.55,"note":"B588 (1): dedicated 512 shadow map on men.<who>.top for film tier only (rough stays unshadowed at +0 draws); intensity 0.55 keeps brow/nose/fringe shade clear without closing Sal's eye sockets into dark bands."} | the copy holds that key: NO | the copy reads as the export with that key deleted and nothing else changed: YES
+   config/look.json after the key is out: the export's sha256 e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50 | the clone's sha256 918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be | the copy's c034f9d41105d92328e1d29f04f566c7f32b0b794c8c54baea518fbaa2606700
+   copies of approved pictures under /dev/shm/vh_appr_t11 (deleted at end): 14 for 14 names of the copy's config (14 copied); the link /dev/shm/tipcopy/references/approved -> /dev/shm/vh_appr_t11/references/approved | the export's own link there: NO
+begin ended 1:18:56 AM MT: root free 2191 MB; shm free 3237 MB; mem avail 6450 MB
+======== join1_shadow.sh standing (join1_shadow.standing.print.txt, whole) ========
+join1_shadow.sh draw standing | BEFORE 1:19:07 AM MT | root free 2191 MB (no draw under 1,640); shm free 3237 MB; mem avail 6445 MB
+head given: /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb | 9989532 B | blob 4bcaaff2541e780a61e9c549424e8c0e0a355568 | the standing head in the clone: blob 4bcaaff2541e780a61e9c549424e8c0e0a355568
+   the copy: lights.ts 100e9233f64047534d45888269ca2980d3b27735 (the export's 100e9233f64047534d45888269ca2980d3b27735), the drawer 69a3582efd3c94b9b932d7c455bc31551d200eb3 (the export's 69a3582efd3c94b9b932d7c455bc31551d200eb3)
+   config/look.json before the draw: the export's sha256 e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50 | the clone's sha256 918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be | the copy's c034f9d41105d92328e1d29f04f566c7f32b0b794c8c54baea518fbaa2606700
+   the drawer's command of join1_draw7.sh (blob f3a0cd1d4af676e33d84613ea729e844304953db), 269 letters, and this draw's are the same letter for letter: YES
+   the command: node pipeline/mouth/proofb29f.mjs --man Vince --tiers film --cams 'close=0,1.25,0.898,-0.827,1.26,0,13.3;seat=0,1.25,0.898,-0.859,1.23,0,70' --views close,seat --faces laugh --line C6.21 --ticks 18,60,70 --head "$HEADF" --preset hand.before-draw --w 1280 --h 720 --out
+draw exit 0 in 249 s (124 would be the stop from outside at 367 s); memory's low while it ran: 4028 MB; the log's lines without WARN: 8 (all of them follow, each cut at 220 letters)
+fatal: not a git repository (or any parent up to mount point /dev)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+/dev/shm/join1/S_off/vince_film_close_laugh_t18.png
+/dev/shm/join1/S_off/vince_film_close_laugh_t60.png
+/dev/shm/join1/S_off/vince_film_close_laugh_t70.png
+/dev/shm/join1/S_off/vince_film_seat_laugh_t18.png
+/dev/shm/join1/S_off/vince_film_seat_laugh_t60.png
+/dev/shm/join1/S_off/vince_film_seat_laugh_t70.png
+   stills in /dev/shm/join1/S_off: 6
+   vince_film_close_laugh_t18.png 1005574 B sha256 a5cac26c0d07fe20e9d267dc4f27da8a0c27346e5a961c74328312d79c875387
+   vince_film_close_laugh_t60.png 1003409 B sha256 ab4590a7fa71ec3e5a75af77e1558ecc487c378c4bfc9d52671910be4860fffe
+   vince_film_close_laugh_t70.png 999865 B sha256 c86cb2dfaa387b89f5f055e372739d0a5655777e6dca06144fc1ab2e1ec53c86
+   vince_film_seat_laugh_t18.png 1257269 B sha256 2a3805f5e7b80142c9c9314be205ea45614be3b754418279aad1075ed98eb4f3
+   vince_film_seat_laugh_t60.png 1252020 B sha256 1163c3333218e13fe9d4839a8a3bbd180a93e8fbc38823a6f978b284b145cb41
+   vince_film_seat_laugh_t70.png 1254493 B sha256 2c4bfbf0e115d7f80b2897e404449d4082675386661f1d809236f68c32a1c15e
+   files newer than this draw's start: under /tmp/vh/game/node_modules/.vite 0 (that folder is there: YES) | in the copy 1 | in the export 0
+   config/look.json after the draw: the export's sha256 e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50 | the clone's sha256 918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be | the copy's c034f9d41105d92328e1d29f04f566c7f32b0b794c8c54baea518fbaa2606700
+   clone HEAD 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7, status lines 0 | browsers left: 0
+AFTER 1:23:16 AM MT: root free 2191 MB; shm free 3230 MB; mem avail 6447 MB
+======== join1_shadow.sh made (join1_shadow.made.print.txt, whole) ========
+join1_shadow.sh draw made | BEFORE 1:23:24 AM MT | root free 2191 MB (no draw under 1,640); shm free 3230 MB; mem avail 6439 MB
+head given: /dev/shm/join1/pair/578e6037997cba5d145247d93102f5b1e9e637d2765417de5fd7631f5744eb76.vince-head.film.seven.glb | 9989532 B | blob 44e38c721d687be691453671d3bbab118797135d | the standing head in the clone: blob 4bcaaff2541e780a61e9c549424e8c0e0a355568
+   the copy: lights.ts 100e9233f64047534d45888269ca2980d3b27735 (the export's 100e9233f64047534d45888269ca2980d3b27735), the drawer 69a3582efd3c94b9b932d7c455bc31551d200eb3 (the export's 69a3582efd3c94b9b932d7c455bc31551d200eb3)
+   config/look.json before the draw: the export's sha256 e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50 | the clone's sha256 918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be | the copy's c034f9d41105d92328e1d29f04f566c7f32b0b794c8c54baea518fbaa2606700
+   the drawer's command of join1_draw7.sh (blob f3a0cd1d4af676e33d84613ea729e844304953db), 269 letters, and this draw's are the same letter for letter: YES
+   the command: node pipeline/mouth/proofb29f.mjs --man Vince --tiers film --cams 'close=0,1.25,0.898,-0.827,1.26,0,13.3;seat=0,1.25,0.898,-0.859,1.23,0,70' --views close,seat --faces laugh --line C6.21 --ticks 18,60,70 --head "$HEADF" --preset hand.before-draw --w 1280 --h 720 --out
+draw exit 0 in 245 s (124 would be the stop from outside at 367 s); memory's low while it ran: 3830 MB; the log's lines without WARN: 8 (all of them follow, each cut at 220 letters)
+fatal: not a git repository (or any parent up to mount point /dev)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+/dev/shm/join1/M_off/vince_film_close_laugh_t18.png
+/dev/shm/join1/M_off/vince_film_close_laugh_t60.png
+/dev/shm/join1/M_off/vince_film_close_laugh_t70.png
+/dev/shm/join1/M_off/vince_film_seat_laugh_t18.png
+/dev/shm/join1/M_off/vince_film_seat_laugh_t60.png
+/dev/shm/join1/M_off/vince_film_seat_laugh_t70.png
+   stills in /dev/shm/join1/M_off: 6
+   vince_film_close_laugh_t18.png 1005707 B sha256 d219bf933627dffcc80fff85df256548428f91906cabfc61c625d86c6e598e14
+   vince_film_close_laugh_t60.png 1003463 B sha256 f1afb40adb3cfc516e2f22f0f145adebf6d63589e22dbfa46c2cda0d0102e117
+   vince_film_close_laugh_t70.png 999829 B sha256 22d07c09f92dc2e2ec85fbec61074fcd0a7ae4c73de343b99a08ed477d7f85aa
+   vince_film_seat_laugh_t18.png 1257365 B sha256 4d4103d9be97a31f908ee8e164d8b1461ac7aa8ce035b11617c0145867d26541
+   vince_film_seat_laugh_t60.png 1252001 B sha256 3ca7b948d55ad5b27b3d707ebb866f29b1e1fb8f6906820aa3542a46c9ea56d2
+   vince_film_seat_laugh_t70.png 1254492 B sha256 659b04473b22304335569017fa0307414022ac83b460a92dd6c929aebe00e788
+   files newer than this draw's start: under /tmp/vh/game/node_modules/.vite 0 (that folder is there: YES) | in the copy 1 | in the export 0
+   config/look.json after the draw: the export's sha256 e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50 | the clone's sha256 918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be | the copy's c034f9d41105d92328e1d29f04f566c7f32b0b794c8c54baea518fbaa2606700
+   clone HEAD 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7, status lines 0 | browsers left: 0
+AFTER 1:27:29 AM MT: root free 2191 MB; shm free 3224 MB; mem avail 6426 MB
+======== join1_shadow.sh end (join1_shadow.end.print.txt, whole) ========
+   config/look.json after the draws: the export's sha256 e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50 | the clone's sha256 918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be | the copy's c034f9d41105d92328e1d29f04f566c7f32b0b794c8c54baea518fbaa2606700
+the link in the copy: NO | files left under /dev/shm/vh_appr_t11: 0 | the export's own link: NO | 1:27:37 AM MT: root free 2191 MB; shm free 3297 MB; mem avail 6506 MB
+======== join1_shadow.sh drop (join1_shadow.drop.print.txt, whole) ========
+the copy /dev/shm/tipcopy (406 MB by du) deleted: shm free 3297 MB before, 3703 MB after | root free 2191 MB before, 2191 MB after | mem avail 6498 -> 6911 MB | the copy there: NO | the export there: YES | 1:28:09 AM MT
