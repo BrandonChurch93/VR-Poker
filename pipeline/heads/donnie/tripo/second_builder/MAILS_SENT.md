@@ -424,3 +424,4 @@ Every frame, 29,126 (b6437/b6776_by_sum_every_frame...json): the nine 147,399; f
 E1.08 frame 19 (b6437/b6776_e1_08_frame_19...json): 40 points further off, 24 on triangles under 0.05 mm.
 Why: NOT READ. Nothing MET. One page items 128 to 133.
 Next: by file, which shapes stand where the frown pair's rows read more. Mail 11:08 PM.
+SENT 10:41 PM MT Dec 11 (the words above, 144 by wc -w).
