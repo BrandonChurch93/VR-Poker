@@ -1,0 +1,32 @@
+bcbbbe7c:src/world/lights.ts: 1817 lines; 4 match the regex; 318 lines to print; limit 30
+ 1500:             fs = injectBlockOnce(
+ 1501:               fs,
+ 1502:               "#include <lights_fragment_end>",
+ 1503:               "world.lights:headSkinLight",
+ 1504:               `{\n  vec3 hfN = normalize(vHeadFeltWorldNormal);\n  vec3 hfToFelt = normalize(vec3(0.0, 0.72, 0.0) - vHeadFeltWorldPos);\n  float hfFelt = ${skinSpec.feltFloor && skinSpec.feltFloor > 0 ? `mix(${skinSpec.feltFloor.t
+ 1505:             );
+ 1506:             if (wrapBase > 0 && !fs.includes("/* world.lights:headSkinWrap */")) {
+ 1507:               fs = fs.replace(
+ 1508:                 "#include <lights_physical_pars_fragment>",
+ 1509:                 THREE.ShaderChunk.lights_physical_pars_fragment.replace(
+ 1510:                   "reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseContribution );",
+ 1511:                   "/* world.lights:headSkinWrap */\n\tfloat hw = HEAD_WRAP_W * uHeadWrapScale;\n\tfloat dotNLWrap = clamp( ( dot( geometryNormal, directLight.direction ) + hw ) / ( ( 1.0 + hw ) * ( 1.0 + hw ) ), 0.0, 1.0 );\n\tref
+ 1512:                 ),
+ 1513:               );
+ 1514:             }
+ 1515:             shader.fragmentShader = fs;
+ 1516:           };
+ 1517:           mat.needsUpdate = true;
+ 1518:         }
+ 1519:       });
+ 1520:       if (headFeltTaggedCount > 0 && group.userData.headFeltTagMs === undefined && typeof performance !== "undefined") {
+ 1521:         group.userData.headFeltTagMs = Number((performance.now() - t0).toFixed(3));
+ 1522:       }
+ 1523:     }
+ 1524:     headFeltScanCalls++;
+ 1525:     if (now.lamp > 0) {
+ 1526:       const fs = Math.min(1, now.lamp);
+*1527:       uHeadFeltLamp.value.set(lampColour.r * fs, lampColour.g * fs, lampColour.b * fs);
+ 1528:       uHeadWrapScale.value = !DONNIE_WRAP_OFF ? fs : 0;
+ 1529:       uDonnieLowerLidGain.value = fs;
+lines left out: 288

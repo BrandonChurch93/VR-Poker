@@ -1,0 +1,25 @@
+bcbbbe7c:src/world/lights.ts: 1817 lines; 12 match the regex; 12 lines to print; limit 20
+* 844:   const uHeadFeltLamp = { value: new THREE.Vector3(0, 0, 0) };
+   ..
+*1367:             shader.uniforms.uHeadFeltLamp = uHeadFeltLamp;
+   ..
+*1400:                 ? `\n  {\n    float sbY = smoothstep(-0.012, -0.004, vHeadRestPos.y) * (1.0 - smoothstep(0.022, 0.032, vHeadRestPos.y));\n    float sbZ = smoothstep(0.005, 0.028, vHeadRestPos.z);\n    float sbX = 1.0 - smoothstep(
+   ..
+*1405:                 ? `\n  {\n    float vbY = smoothstep(0.008, 0.018, vHeadRestPos.y) * (1.0 - smoothstep(0.036, 0.048, vHeadRestPos.y));\n    float vbZ = smoothstep(-0.005, 0.018, vHeadRestPos.z);\n    float vbX = 1.0 - smoothstep(0
+   ..
+*1410:                 ? `\n  {\n    float dbY = smoothstep(0.008, 0.018, vHeadRestPos.y) * (1.0 - smoothstep(0.036, 0.048, vHeadRestPos.y));\n    float dbZ = smoothstep(-0.005, 0.018, vHeadRestPos.z);\n    float dbX = 1.0 - smoothstep(0
+   ..
+*1430:               "uniform vec3 uHeadFeltLamp;",
+   ..
+*1498:                 ? `\n  {\n    float ulAx = abs(vHeadRestPos.x);\n    float ulCorner = smoothstep(0.024, 0.038, ulAx);\n    float ulX = smoothstep(0.068, 0.042, ulAx);\n    float ulYLo = mix(-0.092, -0.105, ulCorner);\n    float ul
+   ..
+*1504:               `{\n  vec3 hfN = normalize(vHeadFeltWorldNormal);\n  vec3 hfToFelt = normalize(vec3(0.0, 0.72, 0.0) - vHeadFeltWorldPos);\n  float hfFelt = ${skinSpec.feltFloor && skinSpec.feltFloor > 0 ? `mix(${skinSpec.feltFloor.t
+   ..
+*1527:       uHeadFeltLamp.value.set(lampColour.r * fs, lampColour.g * fs, lampColour.b * fs);
+   ..
+*1531:       uHeadFeltLamp.value.set(0, 0, 0);
+   ..
+*1558:             shader.uniforms.uSalJacketLamp = uHeadFeltLamp;
+   ..
+*1620:             shader.uniforms.uBodySkinLamp = uHeadFeltLamp;
+lines left out: 0

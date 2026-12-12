@@ -1,0 +1,12 @@
+1504.0:               `{
+1504.1:   vec3 hfN = normalize(vHeadFeltWorldNormal);
+1504.2:   vec3 hfToFelt = normalize(vec3(0.0, 0.72, 0.0) - vHeadFeltWorldPos);
+1504.3:   float hfFelt = ${skinSpec.feltFloor && skinSpec.feltFloor > 0 ? `mix(${skinSpec.feltFloor.toFixed(3)}, 1.0, smoothstep(${skinSpec.feltLo.toFixed(3)}, ${skinSpec.feltHi.toFixed(3)}, dot(hfN, hfToFelt)))` : `smoothstep(${skinSpec.feltLo.toFixed(3)}, ${skinSpec.feltHi.toFixed(3)}, dot(hfN, hfToFelt))`};
+1504.4:   float hfDownCap = 1.0 - ${skinSpec.downCap.toFixed(3)} * ${manKey === "donnie" ? "smoothstep(-0.02, -0.85, hfN.y)" : "smoothstep(-0.10, -0.70, hfN.y)"};
+1504.5:   float hfPitchCap = 1.0 - ${skinSpec.pitchFade.toFixed(3)} * vHeadFeltBackPitch * smoothstep(-0.02, -0.42, vHeadFeltObjNormalY);
+1504.6:   float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));
+1504.7:   float hfShadow = smoothstep(${skinSpec.shadowHi.toFixed(3)}, ${skinSpec.shadowLo.toFixed(3)}, hfDirectY);
+1504.8:   vec3 hfMouthD = (vHeadRestPos - vec3(${mcx.toFixed(4)}, ${mcy.toFixed(4)}, ${mcz.toFixed(4)})) / vec3(${mrx.toFixed(4)}, ${mry.toFixed(4)}, ${mrz.toFixed(4)});
+1504.9:   float hfMouthOut = smoothstep(0.75, 1.15, length(hfMouthD));
+1504.10:   reflectedLight.indirectDiffuse += diffuseColor.rgb * (uHeadFeltLamp * ${headFeltExpr}) * (hfShadow * hfFelt * hfDownCap * hfPitchCap * hfMouthOut);${crownSnippet}${rimSnippet}${salBrowSnippet}${vinceBrowSnippet}${donnieBrowSnippet}${donnieLowerLidSnippet}${donnieForeheadKneeSnippet}${donnieLipKneeSnippet}${donnieHairSnippet}${vinceMouthSnippet}${salUpperLipSnippet}
+1504.11: }`,

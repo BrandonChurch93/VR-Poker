@@ -1,0 +1,68 @@
+bcbbbe7c:src/world/lights.ts: 1817 lines; 55 match the regex; 55 lines to print; limit 40
+* 632:     const prevCompile = mat.onBeforeCompile;
+   ..
+* 646:     mat.onBeforeCompile = (shader, renderer) => {
+   ..
+* 806:  * B3284 (2): Agreed glTF extras field (`extras.mouthInside` -> `userData.mouthInside`)
+   ..
+* 812:   Boolean(head.userData?.mouthInside || head.parent?.userData?.mouthInside);
+   ..
+* 841:   const headFeltSeen = new WeakSet<THREE.Material>();
+* 842:   let headFeltTaggedCount = 0;
+* 843:   let headFeltScanCalls = 0;
+* 844:   const uHeadFeltLamp = { value: new THREE.Vector3(0, 0, 0) };
+   ..
+*1170:           const prevCompile = mat.onBeforeCompile;
+   ..
+*1174:           mat.onBeforeCompile = (shader, renderer) => {
+   ..
+*1329:     if (headFeltTaggedCount < 3 && (headFeltScanCalls < 4 || headFeltScanCalls % 30 === 0)) {
+   ..
+*1340:           if (!mat || headFeltSeen.has(mat) || !skinSpec) continue;
+*1341:           headFeltSeen.add(mat);
+*1342:           headFeltTaggedCount++;
+   ..
+*1349:           // where the mouth builder's piece carries its own shade (`userData.mouthInside`).
+   ..
+*1357:           const headFeltStrength =
+   ..
+*1361:           const prevCompile = mat.onBeforeCompile;
+   ..
+*1365:           mat.onBeforeCompile = (shader, renderer) => {
+   ..
+*1367:             shader.uniforms.uHeadFeltLamp = uHeadFeltLamp;
+   ..
+*1374:               "varying vec3 vHeadFeltWorldPos;",
+*1375:               "varying vec3 vHeadFeltWorldNormal;",
+*1376:               "varying float vHeadFeltBackPitch;",
+*1377:               "varying float vHeadFeltObjNormalY;",
+   ..
+*1388:               `{\n  vHeadRestPos = position;\n  vec4 hfWp = vec4(transformed, 1.0);\n  #ifdef USE_INSTANCING\n    hfWp = instanceMatrix * hfWp;\n  #endif\n  hfWp = modelMatrix * hfWp;\n  vHeadFeltWorldPos = hfWp.xyz;\n  vHeadFeltW
+   ..
+*1396:               ? `\n  {\n    float srDir = smoothstep(0.42, 0.85, dot(hfN, normalize(vec3(0.95, 0.04, 0.22))));\n    float srFres = pow(1.0 - clamp(abs(normal.z), 0.0, 1.0), 3.5);\n    float srUp = smoothstep(-0.45, 0.10, hfN.y);\n
+   ..
+*1400:                 ? `\n  {\n    float sbY = smoothstep(-0.012, -0.004, vHeadRestPos.y) * (1.0 - smoothstep(0.022, 0.032, vHeadRestPos.y));\n    float sbZ = smoothstep(0.005, 0.028, vHeadRestPos.z);\n    float sbX = 1.0 - smoothstep(
+   ..
+*1405:                 ? `\n  {\n    float vbY = smoothstep(0.008, 0.018, vHeadRestPos.y) * (1.0 - smoothstep(0.036, 0.048, vHeadRestPos.y));\n    float vbZ = smoothstep(-0.005, 0.018, vHeadRestPos.z);\n    float vbX = 1.0 - smoothstep(0
+   ..
+*1410:                 ? `\n  {\n    float dbY = smoothstep(0.008, 0.018, vHeadRestPos.y) * (1.0 - smoothstep(0.036, 0.048, vHeadRestPos.y));\n    float dbZ = smoothstep(-0.005, 0.018, vHeadRestPos.z);\n    float dbX = 1.0 - smoothstep(0
+   ..
+*1430:               "uniform vec3 uHeadFeltLamp;",
+   ..
+*1437:               "varying vec3 vHeadFeltWorldPos;",
+*1438:               "varying vec3 vHeadFeltWorldNormal;",
+*1439:               "varying float vHeadFeltBackPitch;",
+*1440:               "varying float vHeadFeltObjNormalY;",
+   ..
+*1489:             const headFeltExpr =
+   ..
+*1491:                 ? `mix(0.806, ${headFeltStrength.toFixed(3)}, smoothstep(-0.045, -0.005, vHeadRestPos.y))`
+*1492:                 : headFeltStrength.toFixed(3);
+   ..
+*1498:                 ? `\n  {\n    float ulAx = abs(vHeadRestPos.x);\n    float ulCorner = smoothstep(0.024, 0.038, ulAx);\n    float ulX = smoothstep(0.068, 0.042, ulAx);\n    float ulYLo = mix(-0.092, -0.105, ulCorner);\n    float ul
+   ..
+*1504:               `{\n  vec3 hfN = normalize(vHeadFeltWorldNormal);\n  vec3 hfToFelt = normalize(vec3(0.0, 0.72, 0.0) - vHeadFeltWorldPos);\n  float hfFelt = ${skinSpec.feltFloor && skinSpec.feltFloor > 0 ? `mix(${skinSpec.feltFloor.t
+   ..
+*1520:       if (headFeltTaggedCount > 0 && group.userData.headFeltTagMs === undefined && typeof performance !== "undefined") {
+*1521:         group.userData.headFeltTagMs = Number((performance.now() - t0).toFixed(3));
+lines left out: 15

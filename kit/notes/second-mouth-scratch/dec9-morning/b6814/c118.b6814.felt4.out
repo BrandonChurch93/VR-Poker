@@ -1,0 +1,18 @@
+bcbbbe7c:src/world/lights.ts: 1817 lines; 18 match the regex; 18 lines to print; limit 10
+* 633:     const prevKey = mat.customProgramCacheKey;
+   ..
+* 664:     mat.customProgramCacheKey = () => `${prevKey ? prevKey.call(mat) : ""}${keySuffix}`;
+   ..
+* 728:   lamp: THREE.SpotLight;
+   ..
+* 816:   const lampColour = new THREE.Color(g.lamp.colour);
+   ..
+*1171:           const prevKey = mat.customProgramCacheKey?.bind(mat);
+*1172:           mat.customProgramCacheKey = () =>
+   ..
+*1362:           const prevKey = mat.customProgramCacheKey?.bind(mat);
+*1363:           mat.customProgramCacheKey = () =>
+   ..
+*1554:           const prevK = mat.customProgramCacheKey?.bind(mat);
+*1555:           mat.customProgramCacheKey = () => `${prevK ? prevK() : ""}|salJacketBounceV1:0.48`;
+lines left out: 8

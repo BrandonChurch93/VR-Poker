@@ -1,0 +1,47 @@
+B6814 words 2, written after (a) read YES and before anything of the draw. The second mouth's builder. Dec 11.
+The clock of this file's push is the push line's own; none is written here.
+
+(a) READ YES, by file (c118.py, c157.py on bcbbbe7c:src/world/lights.ts; prints c118.b6814.felt*.out, c157.b6814.*.txt):
+ line 844: const uHeadFeltLamp = { value: new THREE.Vector3(0, 0, 0) }: inside the module, not on the page's hook.
+ line 1367: shader.uniforms.uHeadFeltLamp = uHeadFeltLamp, inside the skin's onBeforeCompile.
+ lines 1362 to 1365: the patch chains the material's earlier onBeforeCompile and customProgramCacheKey.
+ line 1527: each update writes it by uHeadFeltLamp.value.set(lamp colour * fs); line 1531 by .set(0, 0, 0).
+ So a probe in the page reaches it only by a wrapper of the same kind on the drawn material, which makes the page compile
+ the skin's program anew; the wrapper then holds the one holder. To keep nought through the still the probe must hold
+ .set of that one Vector3. Both are done in the page, on drawn things; no line of the tree.
+ The lamp is named in 12 lines of lights.ts. In the skin's patch: line 1504 (the felt light); lines 1400, 1405, 1410 (three
+ bands whose rest-y factor is 0 below y -12 mm by the lines' own numbers as far as my print shows them; the px stand at
+ y -87 to -89 mm); line 1498 (Sal's alone: manKey === "sal"). Lines 1558 and 1620 are not read whole. So at the px nought
+ is the felt light alone, by file, as far as read. On other parts of the still nought takes more than the felt light.
+
+(b) THE DISK NUMBERS. By my kept files: t17_chain.sh's head says "the two disk numbers of B6188 (3)": starts only at
+ 3,250 MB free or over; under 3,050 MB the watcher ends the draw. Mail 442 says "your stop of 3,050". Mail 447 calls the
+ pair "the runner's own gates ... stricter than yours". I cannot settle from these whether 3,250 was your number or mine.
+ So I lower neither. What the two guard: B6005's 3,000 MB. 3,250 is a START gate; the number held THROUGH the dip is 3,050.
+ Mail 518's "over my floor of 3,250" was loose wording of mine: a miss.
+ c140's draw tonight: lowest 3,130 MB (c140.lowest). Root now 3,260: start gate met by 10 MB; the dip stays over 3,050.
+
+(c) THE DRAW, as lines 1 to 6 of b6804.paper.txt, with these said before it:
+ - THE FORECAST is lines 7 to 10 of b6804.paper.txt as pushed in 83d1c945, not changed:
+   +x end, 7 px mean Lum: base as it stands 52 to 56; base at nought 35 to 47; trial as it stands 41 to 45; trial at nought 41 to 45.
+   low end, 19 px: base as it stands 56 to 60; at nought 40 to 52; trial as it stands 126 to 132; at nought 105 to 122.
+   For FELT: base at nought within 5 Lum of 43.3 at the +x end while the trial does not move. Against: base at nought within 3 Lum of 53.6.
+   Odds: as-it-stands cells three in four each; at-nought cells one in two each.
+ - ADDED by me, a control and not a cell: one still more per run after the programs are compiled anew with the felt as it
+   stands ("p4 block control"), and one after all is put back ("p4 still back"). If the control block is not the first
+   still's block, the nought block is read against the control and I say so. Forecast: control = first, 2 in 3.
+ - New forecast: the holder is reached in both runs, 2 in 3. If not, the run prints "p4 no nought still" and the cells
+   at nought stay empty; no second way is tried.
+ - Each draw under c165_chain.sh: wall bound 800 s (ended from outside), disk start 3,250 / stop 3,050, memory start
+   1,640 / stop 1,600, root read before each start. One draw at a time; the base film first, then the trial film.
+ - THE RUN TREE: /tmp/wtJ, by /tmp/don/onec.sh as it stands: checkout of bcbbbe7c, my copy laid over
+   tests/world.donnie.mouthpage.test.ts from /tmp/lay, the run, then the tree put back at 4afd7ee6. The put-back takes out
+   what the run itself laid: the laid copy (git checkout -- .), and the folders pipeline/mouth and
+   pipeline/look/bench/hands_tools that the checkout and the archive of bcbbbe7c laid. Every byte it takes out stands in
+   commit bcbbbe7c or in c165lay/mp.ts, pushed before the run. git diff --stat 4afd7ee6 bcbbbe7c -- references/approved
+   prints nothing, so the checkout does not touch the tree's copy of the approved pictures.
+ - /tmp/lay is MOVED after the second draw to /tmp/l99/c165lay/laid.after, not deleted.
+ - In no branch of record: the copy is pushed to my scratch tools branch only, as a paper of the run.
+What the draw cannot say: why the trial's normals turn from the felt's point; what should change. It meets nothing.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's; the trial's own not shown by a draw.
