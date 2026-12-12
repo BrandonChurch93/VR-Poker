@@ -550,3 +550,24 @@ process, root read first, no start under 1,640 MB. No file laid but its print (k
 - Every OVER line within 130 ticks after a top-up of that man (weak; seed 3's top-ups are from an older print).
 - Seconds: 140 (bound 220). Least available: 6,500 MB or more. Root: 1,867 MB before and after, within 5.
 If it is ended from outside at 220 s, or a forecast line falls, I stop and mail.
+
+### 22.1 What the run gave (MEASURED; kit/notes/b6759/wrists60.out.txt, 10 lines)
+
+Commit 993a2475a6cac9b76fc90ac0adf4c8357927b463, changes 0, one process, START 11:08:13 PM, END 11:11:54 PM.
+THE RUN WAS ENDED FROM OUTSIDE at 220 s by its own bound (exit 124). Vitest wrote no row's verdict and no
+count of passed and failed.
+- FORECAST FALLEN: seconds. I said 140; at 220 only the row of seed 2 had printed. My 140 was the time of
+  the men's seven (134 and 137 s), not a sum of this file's ticks: a miss of mine.
+- FORECAST FALLEN: root. 1,867 MB before, 1,853 MB at the end: the ended run left its own folder in /tmp
+  (/tmp/hDt9tEXLZcHGTgoFa3uVA, 252 files, 14 MB, written 11:08 PM). I took that folder out; 1,867 MB again.
+- NOT READ: 3 failed and 3 passed of 6; every line of seeds 1987 and 3; the count of OVER lines; every OVER
+  line within 130 ticks after a top-up.
+- HELD, seed 2 (its print is whole): last tick 71,492; one OVER line, "Donnie R 195.2 mm, seed 2 tick 47421,
+  call, a cut: donnie.action.call.3 step 3 -> donnie.action.call.3 step 3"; no OVER line of Vince; the
+  longest steps Vince L 58.6 mm (tick 8,192), Vince R 57.8 mm (tick 34,068), Donnie L 58.5 mm (tick 38,360).
+  With an OVER line the row's expect at line 148 fails BY FILE; its verdict was not written.
+- HELD: least available 6,975 MB.
+Time by sum: the OVER line of seed 2 was not in the print at 11:09:41 PM and was at my next read, so seed
+2's 71,492 ticks took about 90 s from the start, about 1.3 ms a tick. Seed 1987 is 122,309 ticks (today's):
+about 155 s more, so its row would end about 245 s after the start. Seed 3 ended at 102,170 on an older
+print: about 130 s more. The whole file about 375 s by this sum. Each row's own limit in the file is 600 s.

@@ -1,0 +1,10 @@
+commit 993a2475a6cac9b76fc90ac0adf4c8357927b463 changes 0; / free 1867 MB; START 11:08:13 PM; available 7442 MB
+COMMAND NO_COLOR=1 npx vitest run tests/men.wrists60.test.ts
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/men.wrists60.test.ts > Vince's and Donnie's wrists go no further than 60 mm in one tick of a whole night (B2092 (2)) > the night of seed 2 read with the list, rough files: no tick over the bar
+MEASURED seed 2, list read (THE LIST READ (772 items, from public/audio/manifest.json on): last tick 71492; the longest step of Vince L 58.6 mm (seed 2 tick 8192, show his cards: vince.action.show-his-cards.1 step 0 -> vince.action.show-his-cards.1 step 1); Vince R 57.8 mm (seed 2 tick 34068, ante: vince.action.push-a-bet.2 step 20 -> vince.action.push-a-bet.2 step 21); Donnie L 58.5 mm (seed 2 tick 38360, fold: donnie.action.fold.3 step 11 -> donnie.action.fold.3 step 12); Donnie R 195.2 mm (seed 2 tick 47421, call, a cut: donnie.action.call.3 step 3 -> donnie.action.call.3 step 3)
+OVER Donnie R 195.2 mm, seed 2 tick 47421, call, a cut: donnie.action.call.3 step 3 -> donnie.action.call.3 step 3
+
+exit 124 seconds 220; / free 1853 MB; END 11:11:54 PM; least available 6975 MB
