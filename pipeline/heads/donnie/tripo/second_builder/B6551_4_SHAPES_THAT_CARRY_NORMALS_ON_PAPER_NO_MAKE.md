@@ -9392,3 +9392,28 @@ NF1, NF2, NF3 HELD. Read against his records: none holds
 these. Why: NOT READ. No cause supposed. Nothing MET; no set
 picked or offered.
 - Tally: 596 cells, 132 not held, 5 not judged.
+
+### Forecast NG, written 2:34 AM MT Dec 12, before the run
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), film ecafd11e, TIER film, NOT FITTED; a new
+reader of mine, further_off_point_frames_that_stay_further_off_
+when_rows_are_made_at_the_frame_s_weights_by_sum_over_every_
+frame.py, committed with this forecast before it runs; run
+script /dev/shm/s1/ng.sh. NO head file made, no draw. Two sets,
+one after the other: a row on every shape; rows on the 13. Of
+the further-off point-frames under rows of weight 1 scaled: how
+many stay further off when each row is made at the frame's own
+weight and the rows are added (the adding), and how many do not
+(the scaling). The second sum is one no file format carries; no
+plan of a mend.
+
+- NG1 (a CHECK against read MP's record): further off under
+  rows of weight 1 scaled: every shape 351,693; the 13 385,130.
+- NG2 (a GUESS): every shape: over half of the 351,693 stay
+  further off under rows made at the frame's weights.
+- NG3 (a GUESS): every shape: the mean off under rows made at
+  the frame's weights is under the mean off under rows of
+  weight 1 scaled.
+- NG4 (a GUESS): the 13: fewer than half of the 385,130 stay.
+No cause supposed.
