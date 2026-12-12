@@ -1673,6 +1673,18 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   MET.
 - Tally: 503 cells, 120 not held, 4 not judged.
 
+152. Added 11:59 PM MT: (a) WRONG WORD 67 (pushed, not mailed): the LR
+  block of the B6551 paper gave its run's start as 11:55 PM; the
+  run's log says 11:54 PM. No number touched. (b) LO, my sum set
+  beside HIS reader at his laugh's peak, NO head file made (older
+  reader 45b5fd76c unchanged; record b6437/b6776_by_sum_his_laughs_
+  peak_film_ecafd11e_rows_on_the_scratchs_nine.json): LO1, LO2
+  held. My sum on ecafd11e with rows on the scratch's nine: mean
+  11.52, 110 of 799 over 20; his reader on the scratch 13409779:
+  11.52, 110. With no rows both read 27.62 and 451. One face only.
+  Nothing MET.
+- Tally: 505 cells, 120 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

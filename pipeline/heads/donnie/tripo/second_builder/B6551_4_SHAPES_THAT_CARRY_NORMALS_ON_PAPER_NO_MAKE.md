@@ -7741,3 +7741,29 @@ holds 27.62 and 451 of 799, his reader on ecafd11e 27.62 and 451.
   with the nine's rows reads a mean within 0.5 of 11.52.
 - LO2 (the same CHECK): points over 20 within 10 of 110.
 No cause supposed. NO head file made; no draw.
+
+### Read LO, run 11:58 PM MT, written 11:59 PM MT
+
+MEASURED by my older reader by sum (45b5fd76c, not changed) on
+film ecafd11e, TIER film, NOT FITTED; record b6437/b6776_by_sum_
+his_laughs_peak_film_ecafd11e_rows_on_the_scratchs_nine.json.
+Heads read back: ecafd11e, 0ede6f9a, scratch 13409779. NO head
+file made; no draw. Read against his records: his reader's two
+records are named below.
+
+At his laugh's peak, lips' box, 799 skin points moved:
+
+| | mean off | over 20 | record |
+|---|---|---|---|
+| his reader on ecafd11e | 27.62 | 451 | row B2266 (5) |
+| my sum on ecafd11e, no rows | 27.62 | 451 | b6437/b6551_shaded_normal_by_sum_his_peak_no_rows.json |
+| his reader on the scratch 13409779 | 11.52 | 110 | b6437/b6609_scratch_film_13409779_his_reader_shape_normals_at_his_laughs_peak.json |
+| my sum on ecafd11e, rows on the nine | 11.52 | 110 | this read |
+
+- LO1 HELD: 11.52 against 11.52.
+- LO2 HELD: 110 against 110.
+- So at this one face my sum in memory and his reader on a real
+  file with those rows read the same mean and the same count, with
+  rows and with none. It is one face; the sums over every frame
+  are still sums, of files NOT FITTED, and call nothing MET.
+- Tally: 505 cells, 120 not held, 4 not judged.
