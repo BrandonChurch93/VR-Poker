@@ -1,0 +1,27 @@
+B7102 (the lead, clock read 11:02:09 AM MT Dec 12 by the lead; mine at the taking 11:02:12 AM): words, forecast and bound, pushed before the make and before the start.
+
+WHAT IS GRANTED AND WHAT I DO, one process at a time:
+ 1. THE ONE MAKE by file: python3 -B /tmp/l99/c235.py /tmp/s113/base.film.glb /tmp/t7102/base.rimNormal.film.glb 40
+    The standing film (1b847a62) is opened for reading only. A new file under /tmp, placed nowhere.
+    A rim copy is a piece point (a _PART other than 0) that stands byte for byte at the rest POSITION of a skin point.
+    The make prints FIRST how many rim copies stand unturned: they bear the very bytes of their skin point's base NORMAL.
+    Then each rim copy on the hollow (_PART 5) takes the base NORMAL of the nearest hollow point that is no rim copy.
+    A rim copy on another _PART, if there is one, is left as it stands and counted; that is less than "each rim copy" and I say so.
+    No number of mine is in it. No shape changes; no point moves.
+ 2. THE ONE PAGE START: bash /tmp/l99/c236.sh 40 c236p /tmp/l99/c229p.npmlogs.after.txt (made from c229.sh by c236.sed).
+    The film tier, the third copy alone, handed to the page by the unchanged tool c229.gen.mjs (182aace7dd6c).
+    That unchanged tool names its answer c236p.second.json; it is the third copy's.
+    BOUND: 300 s by the tool's own watcher, as at 10:08 AM. Gates of my paper: start 1,640 MB memory and 3,250 MB disk; stop 1,600 and 3,050.
+    npm_config_logs_max=1000. The run tree goes to bcbbbe7c and back to 4afd7ee6 by checkout alone. It does not go a second time.
+ 3. The read by file of its answer beside the standing film's kept answer of 6:44 AM (c218p.film.json); its tool is pushed before it runs.
+
+FORECAST OF THE MAKE: rim copies 75, all on _PART 5; unturned: all 75 (by my tool's line 1299); if fewer, I say how many.
+ The new file 7,797,xxx B, the standing film's own size; bytes that differ at most 900 (75 times 12), all within the normals of rim copies; under 1 s; 8 MB.
+FORECAST OF THE START: about 212 s; rc 0; lowest disk about 3,450 MB; npm's logs 29 to 30; the run tree back at 4afd7ee6 with 0 status lines.
+FORECAST OF THE READ, both ways, as Mail 560 wrote it:
+ If the rim's normals are the cause: the check's number falls, right 38 to under 10 and left 27 to under 10.
+ If both stay at 38 and 27 (or near): normals are ruled out and the dark is shadow or tone.
+ Which of the two: UNKNOWN. Skin px that differ from the standing film: forecast 0 (no skin point changes).
+
+STANDING: the hold's first check RED on both tiers by name, found, not mended; rows 7 and 8; nothing MET; no src line; nothing named, offered, laid or deleted; no limit moved; no test changed; no line of lights.ts touched; the trial stays where it is.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
