@@ -1,0 +1,21 @@
+step  0 flat  613.3 height  807.2 | rough: hits none | above the wrist 0 | not between || film: hits none | above the wrist 0 | not between
+step  1 flat  626.1 height  788.5 | rough: hits none | above the wrist 0 | not between || film: hits none | above the wrist 0 | not between
+step  2 flat  651.8 height  751.1 | rough: hits none | above the wrist 0 | not between || film: hits none | above the wrist 0 | not between
+step  3 flat  677.6 height  713.7 | rough: hits none | above the wrist 0 | not between || film: hits none | above the wrist 0 | not between
+step  4 flat  703.5 height  676.3 | rough: hits none | above the wrist 0 | not between || film: hits none | above the wrist 0 | not between
+step  5 flat  729.4 height  638.9 | rough: hits none | above the wrist 0 | not between || film: hits none | above the wrist 0 | not between
+step  6 flat  742.4 height  620.2 | rough: hits none | above the wrist 0 | not between || film: hits none | above the wrist 0 | not between
+step  7 flat  717.3 height  631.1 | rough: hits none | above the wrist 0 | not between || film: hits none | above the wrist 0 | not between
+step  8 flat  667.2 height  653.0 | rough: hits none | above the wrist 0 | not between || film: hits none | above the wrist 0 | not between
+step  9 flat  617.5 height  674.9 | rough: hits none | above the wrist 0 | not between || film: hits none | above the wrist 0 | not between
+step 10 flat  568.1 height  696.7 | rough: hits 751.4 702.3 649.0 | above the wrist 2 | BETWEEN the topmost and the lowest skin || film: hits 751.5 702.3 648.9 | above the wrist 2 | BETWEEN the topmost and the lowest skin
+step 11 flat  519.3 height  718.6 | rough: hits 742.5 738.8 726.6 616.0 | above the wrist 3 | BETWEEN the topmost and the lowest skin || film: hits 742.7 738.8 726.7 616.0 | above the wrist 3 | BETWEEN the topmost and the lowest skin
+step 12 flat  471.1 height  740.4 | rough: hits 740.0 616.0 | above the wrist 0 | not between || film: hits 740.0 616.0 | above the wrist 0 | not between
+step 13 flat  441.1 height  772.3 | rough: hits 740.0 616.0 | above the wrist 0 | not between || film: hits 740.0 616.0 | above the wrist 0 | not between
+step 14 flat  435.7 height  791.8 | rough: hits 740.0 616.0 | above the wrist 0 | not between || film: hits 740.0 616.0 | above the wrist 0 | not between
+step 15 flat  437.1 height  785.3 | rough: hits 740.0 616.0 | above the wrist 0 | not between || film: hits 740.0 616.0 | above the wrist 0 | not between
+step 16 flat  462.6 height  783.4 | rough: hits 740.0 616.0 | above the wrist 0 | not between || film: hits 740.0 616.0 | above the wrist 0 | not between
+step 17 flat  505.0 height  790.2 | rough: hits 739.2 616.0 | above the wrist 0 | not between || film: hits 739.7 616.0 | above the wrist 0 | not between
+step 18 flat  548.0 height  797.0 | rough: hits 751.7 710.7 640.1 | above the wrist 0 | not between || film: hits 751.8 710.8 640.0 | above the wrist 0 | not between
+step 19 flat  591.4 height  803.8 | rough: hits 742.3 709.0 693.0 688.5 | above the wrist 0 | not between || film: hits 743.7 708.6 694.7 687.6 | above the wrist 0 | not between
+step 20 flat  613.3 height  807.2 | rough: hits none | above the wrist 0 | not between || film: hits none | above the wrist 0 | not between

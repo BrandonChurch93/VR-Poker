@@ -1,0 +1,39 @@
+# glbread.py <file.glb>: B6950 (3). Reads a GLB by file (no game run): the nodes' world matrices, each mesh's
+# world points and triangles. Prints, per mesh node, its name, counts and its box in mm, and the flat radius
+# range about the world's middle line (x, z = 0). Saves the triangles to <file>.npz for the second reader.
+import sys, json, struct, numpy as np
+p = sys.argv[1]; b = open(p, 'rb').read()
+magic, ver, total = struct.unpack('<4sII', b[:12]); assert magic == b'glTF'
+o = 12; chunks = []
+while o < total:
+    n, t = struct.unpack('<II', b[o:o+8]); chunks.append((t, b[o+8:o+8+n])); o += 8 + n
+J = json.loads(chunks[0][1]); BIN = chunks[1][1] if len(chunks) > 1 else b''
+print('extensionsUsed', J.get('extensionsUsed'), 'required', J.get('extensionsRequired'), 'scenes', len(J['scenes']), 'nodes', len(J['nodes']), 'meshes', len(J['meshes']))
+CT = {5120: 'i1', 5121: 'u1', 5122: '<i2', 5123: '<u2', 5125: '<u4', 5126: '<f4'}; NC = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}
+def acc(i):
+    a = J['accessors'][i]; bv = J['bufferViews'][a['bufferView']]; dt = np.dtype(CT[a['componentType']]); nc = NC[a['type']]
+    off = bv.get('byteOffset', 0) + a.get('byteOffset', 0); stride = bv.get('byteStride') or dt.itemsize * nc
+    if stride == dt.itemsize * nc: arr = np.frombuffer(BIN, dt, a['count'] * nc, off).reshape(a['count'], nc)
+    else: arr = np.stack([np.frombuffer(BIN, dt, nc, off + k * stride) for k in range(a['count'])])
+    arr = arr.astype(np.float64) if a['componentType'] == 5126 else arr
+    if a.get('normalized'): arr = arr / np.iinfo(dt).max
+    return arr
+def local(n):
+    if 'matrix' in n: return np.array(n['matrix'], float).reshape(4, 4).T
+    T = np.eye(4); t = n.get('translation', [0, 0, 0]); q = n.get('rotation', [0, 0, 0, 1]); s = n.get('scale', [1, 1, 1])
+    x, y, z, w = q; R = np.array([[1-2*(y*y+z*z), 2*(x*y-z*w), 2*(x*z+y*w)], [2*(x*y+z*w), 1-2*(x*x+z*z), 2*(y*z-x*w)], [2*(x*z-y*w), 2*(y*z+x*w), 1-2*(x*x+y*y)]])
+    T[:3, :3] = R * np.array(s); T[:3, 3] = t; return T
+tris = []; names = []
+def walk(i, M, path):
+    n = J['nodes'][i]; W = M @ local(n); nm = n.get('name', '?')
+    if 'mesh' in n:
+        for pr in J['meshes'][n['mesh']]['primitives']:
+            if pr.get('mode', 4) != 4: print('  not triangles', nm, pr.get('mode')); continue
+            P = acc(pr['attributes']['POSITION'])[:, :3].astype(float); P = (W[:3, :3] @ P.T).T + W[:3, 3]
+            I = acc(pr['indices']).astype(np.int64).reshape(-1, 3) if 'indices' in pr else np.arange(len(P)).reshape(-1, 3)
+            r = np.hypot(P[:, 0], P[:, 2]) * 1000
+            print('MESH %-34s pts %6d tris %6d | x %8.1f %8.1f y %8.1f %8.1f z %8.1f %8.1f mm | flat r %7.1f to %7.1f | mat %s' % (nm[:34], len(P), len(I), P[:,0].min()*1000, P[:,0].max()*1000, P[:,1].min()*1000, P[:,1].max()*1000, P[:,2].min()*1000, P[:,2].max()*1000, r.min(), r.max(), J['materials'][pr['material']].get('name') if 'material' in pr else None))
+            tris.append(P[I]); names.extend([nm] * len(I))
+    for c in n.get('children', []): walk(c, W, path + '/' + nm)
+for r in J['scenes'][J.get('scene', 0)]['nodes']: walk(r, np.eye(4), '')
+T = np.concatenate(tris); np.savez(p + '.npz', T=T, names=np.array(names)); print('triangles in all', len(T))

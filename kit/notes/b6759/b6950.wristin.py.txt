@@ -1,0 +1,24 @@
+# wristin.py: B6950 (3). By file. The reckoned wrist of each clip step (fk.py's table, read from its print) against the built
+# table's skins on the plumb line through it (table.rough.glb and table.film.glb): the heights hit, and whether the wrist's
+# height lies between the topmost and the lowest of them.
+import sys, re, numpy as np
+ALL = ['table.felt', 'table.rail', 'table.rail.tape', 'table.table']
+def plumb(T, x, z):
+    A, B, C = T[:, 0], T[:, 1], T[:, 2]
+    d = (B[:, 2] - C[:, 2]) * (A[:, 0] - C[:, 0]) + (C[:, 0] - B[:, 0]) * (A[:, 2] - C[:, 2])
+    with np.errstate(divide='ignore', invalid='ignore'):
+        l1 = ((B[:, 2] - C[:, 2]) * (x - C[:, 0]) + (C[:, 0] - B[:, 0]) * (z - C[:, 2])) / d
+        l2 = ((C[:, 2] - A[:, 2]) * (x - C[:, 0]) + (A[:, 0] - C[:, 0]) * (z - C[:, 2])) / d
+        l3 = 1 - l1 - l2; ok = (np.abs(d) > 1e-14) & (l1 >= 0) & (l2 >= 0) & (l3 >= 0)
+    return np.sort(l1[ok] * A[ok, 1] + l2[ok] * B[ok, 1] + l3[ok] * C[ok, 1])[::-1] * 1000
+Ts = {}
+for f in ('rough', 'film'):
+    D = np.load('table.%s.glb.npz' % f); Ts[f] = D['T'][np.isin(D['names'], ALL)]
+for l in open('fk.out.txt'):
+    m = re.match(r'\s*(\d+)\s+(\d+) \|\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+) \|\s+([\d.]+) \|', l)
+    if not m: continue
+    k = int(m.group(1)); x, y, z = (float(m.group(i)) for i in (3, 4, 5)); out = []
+    for f in ('rough', 'film'):
+        h = plumb(Ts[f], x / 1000, z / 1000); above = int((h > y).sum())
+        out.append('%s: hits %s | above the wrist %d | %s' % (f, ' '.join('%.1f' % v for v in h) or 'none', above, 'BETWEEN the topmost and the lowest skin' if len(h) and h[-1] < y < h[0] else 'not between'))
+    print('step %2d flat %6.1f height %6.1f | %s' % (k, float(m.group(6)), y, ' || '.join(out)))

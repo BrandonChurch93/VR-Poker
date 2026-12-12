@@ -1,0 +1,36 @@
+# fk.py: B6950 (3). By file. Donnie's right wrist through the 21 steps of donnie.action.top-up-his-money.1, reckoned from
+# src/scenes/donnie/built/arms.json alone (the chain's places and each step's turns), in his body's own frame (root at 0, y up).
+import json, numpy as np, re
+a = json.load(open('/home/user/wt/src/scenes/donnie/built/arms.json')); ch = a['chain']; S = a['turns']['donnie.action.top-up-his-money.1']
+def qm(p, q): x1, y1, z1, w1 = p; x2, y2, z2, w2 = q; return np.array([w1*x2+x1*w2+y1*z2-z1*y2, w1*y2-x1*z2+y1*w2+z1*x2, w1*z2+x1*y2-y1*x2+z1*w2, w1*w2-x1*x2-y1*y2-z1*z2])
+def rot(q, v): x, y, z, w = q; u = np.array([x, y, z]); return v + 2 * np.cross(u, np.cross(u, v) + w * v)
+def wrist(step):
+    q = [np.array(step[4*i:4*i+4], float) for i in range(11)]; q = [x / np.linalg.norm(x) for x in q]; W = []; P = []
+    for i in range(11):
+        p = ch['parent'][i]
+        if p < 0: W.append(q[i]); P.append(np.array(ch['at'][i], float))
+        else: P.append(P[p] + rot(W[p], np.array(ch['at'][i], float))); W.append(qm(W[p], q[i]))
+    h = ch['hands'][1]; return (P[h['parent']] + rot(W[h['parent']], np.array(h['at'], float))) * 1000, P, W
+H = {}
+for l in open('/dev/shm/b6950/hand.txt'):
+    m = re.match(r'(\d+) (.*) since (\d+) step (\d+) hand ([-\d.]+) ([-\d.]+) ([-\d.]+)', l)
+    if m and m.group(2).startswith('top up'): H.setdefault(int(m.group(4)), (int(m.group(1)), np.array([float(m.group(5)), float(m.group(6)), float(m.group(7))])))
+w = [wrist(s)[0] for s in S]
+# the body's place by the print: the turn about the plumb line and the shift that lay steps 0.. of the reckoned wrist on the drawn hand_R
+ks = sorted(H); A = np.array([w[k] for k in ks]); B = np.array([H[k][1] for k in ks])
+best = None
+for th in np.radians(np.arange(-180, 180, 0.05)):
+    c, s = np.cos(th), np.sin(th); R = np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]]); Q = A @ R.T; t = (B - Q).mean(0); e = np.abs(Q + t - B).max()
+    if best is None or e < best[0]: best = (e, th, t, R)
+e, th, t, R = best
+print('FIT the body: turned %.2f deg about the plumb line, root at %.1f %.1f %.1f mm; the reckoned wrist lies on the drawn hand_R of steps %s within %.2f mm at the worst' % (np.degrees(th), t[0], t[1], t[2], ks, e))
+print('step line | wrist in the world mm | flat from the middle line | over the felt top 740 | step mm | drawn hand_R of the print (tick)')
+prev = None
+for k, v in enumerate(w):
+    g = R @ v + t; st = '' if prev is None else '%.1f' % np.linalg.norm(g - prev); prev = g
+    print('%2d  %4d | %7.1f %7.1f %7.1f | %6.1f | %+7.1f | %5s | %s' % (k, 1201 + k, g[0], g[1], g[2], np.hypot(g[0], g[2]), g[1] - 740, st, ('%.1f %.1f %.1f (%d)' % (H[k][1][0], H[k][1][1], H[k][1][2], H[k][0])) if k in H else '-'))
+print('each bone of the chain: the angle (deg) of its own turn from step 0 to steps 1..8 and to the step where the wrist is lowest')
+low = int(np.argmin([x[1] for x in w]))
+def ang(p, q): p = np.array(p, float); q = np.array(q, float); d = abs(np.dot(p, q) / np.linalg.norm(p) / np.linalg.norm(q)); return np.degrees(2 * np.arccos(min(1, d)))
+for i, b in enumerate(ch['bones']):
+    print('%-12s numbers %2d to %2d of a line | %s | lowest step %d: %.1f' % (b, 4*i+1, 4*i+4, ' '.join('%5.1f' % ang(S[0][4*i:4*i+4], S[k][4*i:4*i+4]) for k in range(1, 9)), low, ang(S[0][4*i:4*i+4], S[low][4*i:4*i+4])))

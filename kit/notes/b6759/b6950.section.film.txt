@@ -1,0 +1,98 @@
+/dev/shm/b6950/section.py:29: RuntimeWarning: invalid value encountered in add
+  ok = (np.abs(det) > 1e-14) & (u >= 0) & (v >= 0) & (u + v <= 1) & (tt > 0) & (tt < 0.9)
+/dev/shm/b6950/section.py:21: RuntimeWarning: invalid value encountered in subtract
+  l3 = 1 - l1 - l2; ok = (np.abs(d) > 1e-14) & (l1 >= 0) & (l2 >= 0) & (l3 >= 0)
+CLOSED? table.felt       tris  6016 edges by count of triangles on them: {1: 128, 2: 8960}
+CLOSED? table.rail       tris  6144 edges by count of triangles on them: {1: 256, 2: 9088}
+CLOSED? table.rail.tape  tris  1024 edges by count of triangles on them: {1: 192, 2: 1440}
+CLOSED? table.table      tris  4728 edges by count of triangles on them: {1: 384, 2: 6900}
+OUTER SKIN: flat radius mm of the first thing met coming in toward the middle line, by height; angles = atan2(z, x)
+SKIN table                  y   50.0 | all round: hit on  76 of 120 angles, r 103.6 to 343.2 | angles -40 to 15: hit on 25 of 56, r 97.8 to 336.3
+SKIN table                  y  200.0 | all round: hit on 120 of 120 angles, r 115.1 to 115.3 | angles -40 to 15: hit on 56 of 56, r 115.1 to 115.3
+SKIN table                  y  400.0 | all round: hit on 120 of 120 angles, r 119.6 to 119.8 | angles -40 to 15: hit on 56 of 56, r 119.6 to 119.9
+SKIN table                  y  550.0 | all round: hit on 120 of 120 angles, r 104.8 to 105.0 | angles -40 to 15: hit on 56 of 56, r 104.8 to 105.0
+SKIN table                  y  600.0 | all round: hit on 120 of 120 angles, r 157.7 to 157.9 | angles -40 to 15: hit on 56 of 56, r 157.7 to 158.0
+SKIN table                  y  620.0 | all round: hit on 120 of 120 angles, r 546.6 to 546.8 | angles -40 to 15: hit on 56 of 56, r 546.6 to 546.8
+SKIN table                  y  640.0 | all round: hit on 120 of 120 angles, r 547.8 to 548.0 | angles -40 to 15: hit on 56 of 56, r 547.8 to 548.0
+SKIN table                  y  660.0 | all round: hit on 120 of 120 angles, r 587.5 to 587.6 | angles -40 to 15: hit on 56 of 56, r 587.5 to 587.6
+SKIN table                  y  680.0 | all round: hit on 120 of 120 angles, r 587.0 to 587.2 | angles -40 to 15: hit on 56 of 56, r 587.0 to 587.2
+SKIN table                  y  690.0 | all round: hit on 120 of 120 angles, r 592.8 to 593.0 | angles -40 to 15: hit on 56 of 56, r 592.8 to 593.0
+SKIN table                  y  699.0 | all round: hit on 120 of 120 angles, r 590.1 to 590.3 | angles -40 to 15: hit on 56 of 56, r 590.1 to 590.3
+SKIN table                  y  701.0 | all round: hit on 120 of 120 angles, r 580.5 to 580.7 | angles -40 to 15: hit on 56 of 56, r 580.5 to 580.7
+SKIN table                  y  710.0 | all round: hit on 120 of 120 angles, r 549.3 to 549.4 | angles -40 to 15: hit on 56 of 56, r 549.3 to 549.4
+SKIN table                  y  720.0 | all round: hit on 120 of 120 angles, r 531.4 to 531.5 | angles -40 to 15: hit on 56 of 56, r 531.4 to 531.5
+SKIN table                  y  730.0 | all round: hit on 120 of 120 angles, r 513.4 to 513.6 | angles -40 to 15: hit on 56 of 56, r 513.4 to 513.6
+SKIN table                  y  731.0 | all round: hit on 120 of 120 angles, r 511.6 to 511.8 | angles -40 to 15: hit on 56 of 56, r 511.6 to 511.8
+SKIN table                  y  733.0 | all round: hit on   0 of 120 angles, r - | angles -40 to 15: hit on  0 of 56, r -
+SKIN table                  y  740.0 | all round: hit on   0 of 120 angles, r - | angles -40 to 15: hit on  0 of 56, r -
+SKIN table                  y  745.0 | all round: hit on   0 of 120 angles, r - | angles -40 to 15: hit on  0 of 56, r -
+SKIN table                  y  750.0 | all round: hit on   0 of 120 angles, r - | angles -40 to 15: hit on  0 of 56, r -
+SKIN table                  y  751.5 | all round: hit on   0 of 120 angles, r - | angles -40 to 15: hit on  0 of 56, r -
+SKIN table                  y  753.0 | all round: hit on   0 of 120 angles, r - | angles -40 to 15: hit on  0 of 56, r -
+SKIN rail                   y   50.0 | all round: hit on   0 of 120 angles, r - | angles -40 to 15: hit on  0 of 56, r -
+SKIN rail                   y  200.0 | all round: hit on   0 of 120 angles, r - | angles -40 to 15: hit on  0 of 56, r -
+SKIN rail                   y  400.0 | all round: hit on   0 of 120 angles, r - | angles -40 to 15: hit on  0 of 56, r -
+SKIN rail                   y  550.0 | all round: hit on   0 of 120 angles, r - | angles -40 to 15: hit on  0 of 56, r -
+SKIN rail                   y  600.0 | all round: hit on   0 of 120 angles, r - | angles -40 to 15: hit on  0 of 56, r -
+SKIN rail                   y  620.0 | all round: hit on   0 of 120 angles, r - | angles -40 to 15: hit on  0 of 56, r -
+SKIN rail                   y  640.0 | all round: hit on   0 of 120 angles, r - | angles -40 to 15: hit on  0 of 56, r -
+SKIN rail                   y  660.0 | all round: hit on   0 of 120 angles, r - | angles -40 to 15: hit on  0 of 56, r -
+SKIN rail                   y  680.0 | all round: hit on   0 of 120 angles, r - | angles -40 to 15: hit on  0 of 56, r -
+SKIN rail                   y  690.0 | all round: hit on   0 of 120 angles, r - | angles -40 to 15: hit on  0 of 56, r -
+SKIN rail                   y  699.0 | all round: hit on   0 of 120 angles, r - | angles -40 to 15: hit on  0 of 56, r -
+SKIN rail                   y  701.0 | all round: hit on 120 of 120 angles, r 579.2 to 579.6 | angles -40 to 15: hit on 56 of 56, r 579.2 to 579.5
+SKIN rail                   y  710.0 | all round: hit on 120 of 120 angles, r 592.8 to 593.2 | angles -40 to 15: hit on 56 of 56, r 592.8 to 593.2
+SKIN rail                   y  720.0 | all round: hit on 120 of 120 angles, r 598.5 to 599.2 | angles -40 to 15: hit on 56 of 56, r 598.6 to 599.2
+SKIN rail                   y  730.0 | all round: hit on 120 of 120 angles, r 599.2 to 600.0 | angles -40 to 15: hit on 56 of 56, r 599.5 to 600.0
+SKIN rail                   y  731.0 | all round: hit on 120 of 120 angles, r 599.2 to 600.0 | angles -40 to 15: hit on 56 of 56, r 599.4 to 600.0
+SKIN rail                   y  733.0 | all round: hit on 120 of 120 angles, r 598.9 to 600.0 | angles -40 to 15: hit on 56 of 56, r 599.4 to 600.0
+SKIN rail                   y  740.0 | all round: hit on 120 of 120 angles, r 594.2 to 596.5 | angles -40 to 15: hit on 56 of 56, r 595.0 to 596.5
+SKIN rail                   y  745.0 | all round: hit on 120 of 120 angles, r 588.3 to 591.3 | angles -40 to 15: hit on 56 of 56, r 589.5 to 591.3
+SKIN rail                   y  750.0 | all round: hit on 120 of 120 angles, r 574.1 to 580.8 | angles -40 to 15: hit on 56 of 56, r 577.8 to 580.7
+SKIN rail                   y  751.5 | all round: hit on 118 of 120 angles, r 561.7 to 572.6 | angles -40 to 15: hit on 56 of 56, r 565.1 to 572.3
+SKIN rail                   y  753.0 | all round: hit on   0 of 120 angles, r - | angles -40 to 15: hit on  0 of 56, r -
+SKIN felt+rail+rail.tape+table y   50.0 | all round: hit on  76 of 120 angles, r 103.6 to 343.2 | angles -40 to 15: hit on 25 of 56, r 97.8 to 336.3
+SKIN felt+rail+rail.tape+table y  200.0 | all round: hit on 120 of 120 angles, r 115.1 to 115.3 | angles -40 to 15: hit on 56 of 56, r 115.1 to 115.3
+SKIN felt+rail+rail.tape+table y  400.0 | all round: hit on 120 of 120 angles, r 119.6 to 119.8 | angles -40 to 15: hit on 56 of 56, r 119.6 to 119.9
+SKIN felt+rail+rail.tape+table y  550.0 | all round: hit on 120 of 120 angles, r 104.8 to 105.0 | angles -40 to 15: hit on 56 of 56, r 104.8 to 105.0
+SKIN felt+rail+rail.tape+table y  600.0 | all round: hit on 120 of 120 angles, r 157.7 to 157.9 | angles -40 to 15: hit on 56 of 56, r 157.7 to 158.0
+SKIN felt+rail+rail.tape+table y  620.0 | all round: hit on 120 of 120 angles, r 546.6 to 546.8 | angles -40 to 15: hit on 56 of 56, r 546.6 to 546.8
+SKIN felt+rail+rail.tape+table y  640.0 | all round: hit on 120 of 120 angles, r 547.8 to 548.0 | angles -40 to 15: hit on 56 of 56, r 547.8 to 548.0
+SKIN felt+rail+rail.tape+table y  660.0 | all round: hit on 120 of 120 angles, r 587.5 to 587.6 | angles -40 to 15: hit on 56 of 56, r 587.5 to 587.6
+SKIN felt+rail+rail.tape+table y  680.0 | all round: hit on 120 of 120 angles, r 587.0 to 587.2 | angles -40 to 15: hit on 56 of 56, r 587.0 to 587.2
+SKIN felt+rail+rail.tape+table y  690.0 | all round: hit on 120 of 120 angles, r 592.8 to 593.0 | angles -40 to 15: hit on 56 of 56, r 592.8 to 593.0
+SKIN felt+rail+rail.tape+table y  699.0 | all round: hit on 120 of 120 angles, r 590.1 to 590.3 | angles -40 to 15: hit on 56 of 56, r 590.1 to 590.3
+SKIN felt+rail+rail.tape+table y  701.0 | all round: hit on 120 of 120 angles, r 580.5 to 582.8 | angles -40 to 15: hit on 56 of 56, r 580.5 to 580.7
+SKIN felt+rail+rail.tape+table y  710.0 | all round: hit on 120 of 120 angles, r 592.8 to 595.2 | angles -40 to 15: hit on 56 of 56, r 592.8 to 593.2
+SKIN felt+rail+rail.tape+table y  720.0 | all round: hit on 120 of 120 angles, r 598.5 to 600.4 | angles -40 to 15: hit on 56 of 56, r 598.6 to 599.2
+SKIN felt+rail+rail.tape+table y  730.0 | all round: hit on 120 of 120 angles, r 599.2 to 601.4 | angles -40 to 15: hit on 56 of 56, r 599.5 to 600.0
+SKIN felt+rail+rail.tape+table y  731.0 | all round: hit on 120 of 120 angles, r 599.2 to 601.4 | angles -40 to 15: hit on 56 of 56, r 599.4 to 600.0
+SKIN felt+rail+rail.tape+table y  733.0 | all round: hit on 120 of 120 angles, r 598.9 to 601.5 | angles -40 to 15: hit on 56 of 56, r 599.4 to 600.0
+SKIN felt+rail+rail.tape+table y  740.0 | all round: hit on 120 of 120 angles, r 594.2 to 597.8 | angles -40 to 15: hit on 56 of 56, r 595.0 to 596.5
+SKIN felt+rail+rail.tape+table y  745.0 | all round: hit on 120 of 120 angles, r 588.3 to 592.6 | angles -40 to 15: hit on 56 of 56, r 589.5 to 591.3
+SKIN felt+rail+rail.tape+table y  750.0 | all round: hit on 120 of 120 angles, r 574.1 to 583.5 | angles -40 to 15: hit on 56 of 56, r 577.8 to 580.7
+SKIN felt+rail+rail.tape+table y  751.5 | all round: hit on 118 of 120 angles, r 561.7 to 579.4 | angles -40 to 15: hit on 56 of 56, r 565.1 to 572.3
+SKIN felt+rail+rail.tape+table y  753.0 | all round: hit on   0 of 120 angles, r - | angles -40 to 15: hit on  0 of 56, r -
+PLUMB: heights mm hit going down at a flat radius, angle -14.3 deg (Donnie hand_R at tick 38,872: 606.7, -155.1) and all round
+PLUMB r  300.0 | at -14.3: 740.0 616.0 | all round (72 angles): hits a ray {2: 60, 4: 12}; topmost 740.0 to 740.0; lowest 19.0 to 616.0
+PLUMB r  500.0 | at -14.3: 740.0 616.0 | all round (72 angles): hits a ray {2: 72}; topmost 740.0 to 740.0; lowest 616.0 to 616.0
+PLUMB r  510.0 | at -14.3: 739.4 732.0 616.0 | all round (72 angles): hits a ray {3: 72}; topmost 739.4 to 739.4; lowest 616.0 to 616.0
+PLUMB r  515.0 | at -14.3: 739.1 729.2 616.0 | all round (72 angles): hits a ray {3: 72}; topmost 739.1 to 739.1; lowest 616.0 to 616.0
+PLUMB r  517.0 | at -14.3: 739.8 739.0 728.1 616.0 | all round (72 angles): hits a ray {4: 70, 5: 2}; topmost 739.2 to 742.2; lowest 616.0 to 616.0
+PLUMB r  520.0 | at -14.3: 743.3 726.4 616.0 | all round (72 angles): hits a ray {3: 69, 4: 3}; topmost 743.2 to 745.4; lowest 616.0 to 616.0
+PLUMB r  525.0 | at -14.3: 747.6 723.6 616.0 | all round (72 angles): hits a ray {3: 67, 4: 4, 5: 1}; topmost 747.5 to 749.1; lowest 616.0 to 616.0
+PLUMB r  529.0 | at -14.3: 749.8 721.4 616.0 | all round (72 angles): hits a ray {3: 67, 4: 4, 5: 1}; topmost 749.5 to 751.2; lowest 616.0 to 616.0
+PLUMB r  535.0 | at -14.3: 751.0 718.0 616.0 | all round (72 angles): hits a ray {3: 66, 4: 5, 5: 1}; topmost 750.6 to 752.4; lowest 616.0 to 616.0
+PLUMB r  545.0 | at -14.3: 751.7 712.5 618.5 | all round (72 angles): hits a ray {3: 66, 4: 5, 5: 1}; topmost 751.3 to 752.8; lowest 618.5 to 618.6
+PLUMB r  555.0 | at -14.3: 751.8 706.9 643.5 | all round (72 angles): hits a ray {3: 66, 4: 5, 5: 1}; topmost 751.3 to 752.8; lowest 643.5 to 643.6
+PLUMB r  565.0 | at -14.3: 751.6 702.7 647.8 | all round (72 angles): hits a ray {3: 66, 4: 5, 5: 1}; topmost 751.0 to 752.8; lowest 647.8 to 647.8
+PLUMB r  575.0 | at -14.3: 750.5 701.6 651.4 | all round (72 angles): hits a ray {3: 66, 4: 5, 5: 1}; topmost 749.9 to 752.0; lowest 651.4 to 651.4
+PLUMB r  585.0 | at -14.3: 747.9 703.8 700.5 654.9 | all round (72 angles): hits a ray {4: 66, 5: 3, 6: 2, 7: 1}; topmost 747.2 to 749.4; lowest 654.9 to 655.0
+PLUMB r  590.0 | at -14.3: 744.7 707.4 699.8 685.0 | all round (72 angles): hits a ray {4: 66, 6: 5, 7: 1}; topmost 743.9 to 747.3; lowest 684.9 to 685.2
+PLUMB r  592.5 | at -14.3: 742.9 709.5 691.5 689.2 | all round (72 angles): hits a ray {4: 66, 6: 5, 7: 1}; topmost 741.9 to 745.2; lowest 689.2 to 689.4
+PLUMB r  594.0 | at -14.3: 741.3 711.2 | all round (72 angles): hits a ray {2: 66, 4: 5, 5: 1}; topmost 740.2 to 743.9; lowest 708.6 to 711.3
+PLUMB r  597.0 | at -14.3: 738.0 715.3 | all round (72 angles): hits a ray {2: 66, 4: 5, 5: 1}; topmost 736.8 to 741.3; lowest 712.4 to 715.6
+PLUMB r  599.5 | at -14.3: 733.1 724.1 | all round (72 angles): hits a ray {0: 4, 2: 62, 4: 5, 5: 1}; topmost 729.3 to 737.1; lowest 716.7 to 728.1
+PLUMB r  600.5 | at -14.3: none | all round (72 angles): hits a ray {0: 66, 2: 5, 3: 1}; topmost 732.7 to 735.4; lowest 720.6 to 723.7
+PLUMB r  602.0 | at -14.3: none | all round (72 angles): hits a ray {0: 72}; topmost -; lowest -
+PLUMB r  610.0 | at -14.3: none | all round (72 angles): hits a ray {0: 72}; topmost -; lowest -

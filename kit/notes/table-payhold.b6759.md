@@ -2069,3 +2069,92 @@ WHAT WOULD TELL MORE, on paper only (no start asked here):
   lines and 2 of Vince's are on the way; the others are in his hand.
 - This calls no bar MET. Nothing is named, offered or laid. The pairs in his hand stay found, not mended.
 - NOT DONE: Sal by my tool; seeds 1 and 3 by my tool; the rims; the turn; any test of record on the trial.
+
+### 39.5 (3): BY FILE, no start. The built table between 529 and 600 mm, the clip's lines, and the 37c5b713 print
+Tools and prints in kit/notes/b6759/: b6950.glbread.py.txt, b6950.section.py.txt (prints b6950.section.rough.txt,
+b6950.section.film.txt), b6950.fk.py.txt (print b6950.fk.out.txt), b6950.wristin.py.txt (print
+b6950.wristin.out.txt). All python over files of 0743e0b4 and over my own prints; no game run, no start.
+
+(i) THE TABLE AS DRAWN.
+- Where there is no browser (every test, my probes too) the table is plain shapes: src/scenes/table/draw.ts
+  lines 1197 to 1199 on 0743e0b4, a drum of radius TABLE.radius (0.600 m) from the floor to the felt's top;
+  lines 1211 to 1215, the rail's wall and top ring from 517 to 600 mm at the felt's top plus 12 mm. By that
+  shape every point under the felt's top and inside 600 mm is inside the drum.
+- In a browser the table is the built file public/models/table/table.{rough,film}.glb (draw.ts lines 1012 to
+  1020, 1188 to 1189; laid at the world's own place, no turn or shift). Read by python (rough sha256 44ed2d23...,
+  film c0df122f...; 8 meshes each). Its parts about the middle line: table.felt r 0 to 520.0, y 738.8 to 740.0;
+  table.rail r 516.0 to 600.0, y 700.0 to 752.0; table.table r 1.0 to 593.0, y 0 to 732.0 (a top on a
+  middle post: under 616 mm its outer skin is at r 104 to 158 mm); table.rail.tape on the far side (x -593 to
+  -338), not at Donnie's hand.
+- It is NOT a drum to the floor. Its outer skin by height, the same all round to 0.9 mm (rough; film within
+  0.6 mm): y 620 and 640: r 546 to 548; y 660 and 680: r 587; y 690: r 593; y 699: r 590; and the rail over
+  it, y 701: r 578 to 579; y 710: r 592 to 593; y 720 to 733: r 598 to 600; y 740: r 593 to 596; y 750:
+  r 572 to 578.
+- On a plumb line at the angle of his hand (hand_R 606.7, -155.1 at tick 38,872; -14.3 degrees), the heights
+  of the skins met going down (rough; film within 1.9 mm):
+    r 517: 740.4, 738.9, 727.8, 616.0      r 529: 749.0, 721.1, 616.0        r 545: 751.6, 712.1, 619.0
+    r 565: 751.5, 702.6, 648.0              r 585: 747.7, 704.5, 700.5, 655.2  r 590: 743.4, 708.0, 697.6, 686.1
+    r 594: 740.0, 712.9                     r 597: 736.1, 717.5                r 599.5: none (film 733.1, 724.1)
+    r 602: none.
+- So YES: between 529 and 600 mm the built table has skins under the felt's top: the rail's top over it
+  (743.4 to 751.6 mm from r 529 to 590, 11.6 mm over the felt at the most), and under that the table's own
+  top and under side down to 616.0 mm at r 529, 648.0 at r 565, 655.2 at r 585, 686.1 at r 590; from 594 to
+  597 the rail alone, down to 712.9 and 717.5; none at 602.
+- What I do not say: the meshes are not closed (edges on one triangle only: rail 128, table 208, felt 64 in
+  rough), so "inside the solid" is said only as "between the topmost and the lowest skin on the plumb line".
+  Between the rail's under side and the table's own top there is a gap of 4.0 mm at r 585 and 10.4 mm at
+  r 590 on that line.
+- His pad points against it, BY SUM from the 4:47 AM print (per-tick sums; the points one by one are NOT in
+  the print): tick 38,872 (step 1): 76 points under 740, flat 515.6 to 536.7, 11.4 mm under at the most; the
+  skins there run from 742.9 or more (r 520 and out, all round) down to 616.0; the 32 points past 529 mm are
+  so between the topmost and lowest skin; of the other 44 I cannot say how many are past 520. Ticks 38,876 and
+  38,880 (steps 2, 3): 192 and 127 points inside 600, flat from 546.2 and 579.3, to 62.1 and 112.8 mm under
+  (677.9 and 627.2 mm); the lowest skin there is at 619.0 (r 545) to 686.1 (r 590), so some of them may be
+  under the table's under side or in the gap; the count between the skins is NOT READ.
+- NOT READ: the pads against the rail's top (up to 752.0 mm): my count is of points under the felt's top
+  740.0 only, and the rail stands up to 12 mm over that from 517 to 600 mm.
+
+(ii) THE CLIP'S LINES.
+- The clip is src/scenes/donnie/built/arms.json, "donnie.action.top-up-his-money.1", lines 1201 to 1221 (21
+  steps, a line a step; 44 numbers a line, 4 a bone of the chain). The wrist reckoned from that file alone
+  (the chain's places, each step's turns) and laid on the print's drawn hand_R of steps 0 to 5 by one turn
+  about the plumb line and one shift (-90.20 degrees, root at 854.5, -4.8, -0.6 mm): the worst of the six is
+  0.38 mm. So on ticks 38,868 to 38,891 the wrist is drawn as the file poses it.
+- The wrist by step (flat from the middle line mm / over the felt's top mm):
+    0: 613.3 / +67.2    1: 626.1 / +48.5    2: 651.8 / +11.1    3: 677.6 / -26.3    4: 703.5 / -63.7
+    5: 729.4 / -101.1   6: 742.4 / -119.8   7: 717.3 / -108.9   8: 667.2 / -87.0    9: 617.5 / -65.1
+   10: 568.1 / -43.3   11: 519.3 / -21.4   12: 471.1 / +0.4    13: 441.1 / +32.3   14: 435.7 / +51.8
+   15: 437.1 / +45.3   16: 462.6 / +43.4   17: 505.0 / +50.2   18: 548.0 / +57.0   19: 591.4 / +63.8
+   20: 613.3 / +67.2
+- The lines that take his hand down past the rim: 1202 to 1207 (steps 1 to 6): the wrist goes out and down
+  23.0, 46.0, 46.0, 46.0, 46.0 and 23.0 mm a step, 187 mm down in all, outside the 600 mm edge the whole
+  way (613 to 742 mm). The bones that do it, by the angle of each one's own turn from step 0 to step 6:
+  forearm_R 29.4 degrees (numbers 41 to 44 of a line), upper_arm_R 18.6 (37 to 40), shoulder_R 4.4 (33 to
+  36), spine_2 and chest 3.0, spine_1 2.6. His pads hang inward of the wrist, which is how they are inside
+  600 mm (and 529 mm on step 1) while the wrist is outside.
+- FOUND BY SUM, not as drawn: the clip's way back, lines 1209 to 1213 (steps 8 to 12), brings the wrist in
+  under the felt's top: step 10 at flat 568.1 mm, 43.3 mm under (696.7 mm; the skins on its plumb line 751.4,
+  702.3, 649.0: BETWEEN the topmost and the lowest); step 11 at flat 519.3 mm, 21.4 mm under (718.6 mm;
+  skins 742.5, 738.8, 726.6, 616.0: BETWEEN). Rough and film alike. On seed 1987 his top up is left at step 5
+  or 6 for the call, so these two steps are not drawn there; a night on which his top up is played to its end
+  is NOT READ.
+- By the file src/scenes/men/reach.ts lines 797 to 808 and 817 to 820 the men's reach already knows this
+  place by name ("Donnie's pocket", "under the rail's top") for the push that comes after a top up, and lifts
+  that push's way over the edge. No line there or in the print lifts the top up's own steps: the print's hand_R
+  is the file's within 0.38 mm.
+- No cause is named beyond that. The clip is made from the body's file by src/scenes/men/clipsteps.tool.ts;
+  not mine. Nothing is mended.
+
+(iii) THE SAME SUMS ON THE 37c5b713 PRINT.
+- The 37c5b713 print (3:53 AM, the older probe) has no flat-distance line. What it has, beside the 0743e0b4
+  print of 4:47 AM, tick by tick: the wrist's line (action, clip, step, hand_R) and the pad line (lowest pad,
+  count under the felt inside the rail, deepest). Both are the same on the first 49 of 121 ticks, 38,855 to
+  38,903; the first tick that differs is 38,904.
+- So BY SUM the flat sums of 39.2 stand on 37c5b713 for ticks 38,872 to 38,883 (the same wrist, the same pad
+  numbers, the same clip steps). The flat distances themselves are NOT READ on 37c5b713; a start of 57 s
+  would read them.
+
+OFFERED, not begun (each needs the lead's word): (p) one start of the pad probe with a line a tick more, each
+pad point under 752 mm and inside 602 mm (its place), about 57 s on 0743e0b4, then by python the count between
+the built table's skins; (q) the same start on a night where Donnie's top up plays to its end, if I can name
+one by file.
