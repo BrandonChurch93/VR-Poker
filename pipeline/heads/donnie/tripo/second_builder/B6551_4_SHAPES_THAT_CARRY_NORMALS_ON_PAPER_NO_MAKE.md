@@ -2109,3 +2109,12 @@ line 40 stops on it (by file, not run), so as the join's tools
 stand it reaches no fitted file. On the points the fit keeps
 the sum's count is 268 of 630 (the read of 4:58 PM).
 Forecasts in all: 209 cells, 59 not held, 2 not judged.
+
+## The scratch file at the mouth's two ends, by his reader: FORECAST (5:17 PM MT)
+
+His reader shape_normals.py, not changed, on the scratch file
+13409779 at F1.33's peak with the two end boxes. No draw; the
+scratch file is not made again. Forecast:
+- EB1: -x end: 115 of 182 points over 10 degrees off (the sum's
+  number with rows; 175 with none).
+- EB2: +x end: 116 of 165 (149 with none).
