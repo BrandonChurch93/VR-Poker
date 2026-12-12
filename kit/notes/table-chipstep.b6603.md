@@ -28,10 +28,13 @@ the track's point, not a finger. The sum says where the clip puts the hold, not 
 
 A miss on any line is said first in the mail.
 
-## A second road, forecast before its run (written 5:09 PM, after the sum was read)
+## A second road, forecast before its run (written after the sum was read)
+
+Set right: this heading first said "written 5:09 PM". That was a guessed time, not a clock read. The
+forecast was pushed (fcd4a71b) before the run began at 5:07:06 PM by the clock.
 
 The sum's track came from my own call of the bake. A second road for the same place: the giver the scene
-itself registered, asked on the night of seed 10 as drawn (the B6588 probe with 6 lines added, sha256
+itself registered, asked on the night of seed 10 as drawn (the B6588 probe with 5 lines added, sha256
 dfbc81bb...), for its `holdAt` on its own let-go tick and its own touch tick, and
 for the move's `to`. Read-only, on 0743e0b4, under five minutes (B6353 (2)).
 
