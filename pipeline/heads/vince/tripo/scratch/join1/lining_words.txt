@@ -1,0 +1,14 @@
+lining_words.txt -- RULE, FORECAST AND BOUND of a read-only reader, written before the reader's file exists. Dec 12, after the clock read 12:36:36 PM MT, by Vince's head's second builder. ASKED of the lead in Report 436 in one line; NOT GRANTED yet: no tool is written or run before the lead's word.
+
+WHAT IT WOULD READ: the two placed files only, opened for reading: public/assets/men/vince-head.rough.glb and public/assets/men/vince-head.film.glb. It writes no file but its own print outside the tree; it makes nothing, draws nothing and changes no file. The film file, 9,989,532 B (spare 10,468 B), is not touched.
+
+RULE, fixed here before any number is read:
+ R1. For each file: its bytes and sha256, and the head's points and triangles, as read.
+ R2. A point's part is the part number the file itself holds for it, read the same way as my pushed kinds_sum.py reads it; a triangle belongs to a part when its three points do, else it is mixed.
+ R3. For each part: its points, its triangles, and every distinct COLOR_0 value its points hold, as stored (8 bits a channel, 0 to 255), each with its count of points. Where a part holds more than twelve distinct values the print gives the twelve with most points and says in its own text how many it left out.
+ R4. For the value 10, 2, 2 alone: on each file, the count of points holding it, by part.
+ R5. The reader says HELD or NOT HELD for each forecast line below and nothing on how anything reads to the eye.
+
+FORECAST, one line: on both files every point of part 5 holds 10, 2, 2 and no point of another part holds it; the rough's part 5 has 419 points (STATED by the first mouth's builder) and 804 triangles (MEASURED, my kinds_sum print), the film's 4,016 triangles (MEASURED, the same print).
+
+BOUND: 20 s. A start that ends by its bound alone goes once more at 30 s and is said in my next mail. No start under 1,640 MB free on root; stop at 1,600 MB. Through the guard only.
