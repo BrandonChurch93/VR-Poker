@@ -1,0 +1,50 @@
+join1_bars_paper_note1.txt -- a dated note beside join1_bars_paper.txt (b209fda6), which is not reworded. By /root/vince_head_second;
+written after the clock read 8:26:46 PM MT, Friday December 11 (root free 2,196 MB, /dev/shm 3,735 MB, memory 6,933 MB free, read in
+the same command). ON PAPER ALONE, on the lead's B6721 (4): no make, no run, no draw. Every number is copied from a pushed print.
+
+5. THE LEAST CHANGE TO THE TRIAL THAT KEEPS A BACK FACE ON THOSE 90 RAYS
+ (a) WHICH JOINING TRIANGLES WOULD HAVE TO KEEP AREA. By sum 2 (3dc6b81d), at the pose of tick 60: the four triangles 37998, 37999,
+     38004, 38006 of the film list (areas 4.05, 4.71, 2.12, 1.83 mm2). A film trial file that writes 83 of the 87 as triangles of no
+     area and leaves those four as they stand keeps, by construction, every back face the standing head has on those 90 rays.
+     Whether three of the four would do: NOT COUNTED. The print says a ray holds 1 of them on 80 rays and 2 on 10; it does not say
+     which two, so the four is the count I can stand on.
+     The rough trial file needs no triangle kept for this: on rough the shapes "head" and the eyeballs are in no shadow pass
+     (src/faces/headcast.ts) and the top lights cast on film alone (src/world/lights.ts lines 1068, 1074); the rough pair moved 0 px
+     outside the mouth's box (af2fcc17).
+ (b) WHAT ELSE COULD CAST THERE, each named and none proposed as the least:
+     - a new triangle of the head across the same strip: it adds bytes to the film file (spare 10,468 B, said first) and rows or
+       index entries the pins and the tests have not seen; how many bytes, NOT COUNTED.
+     - the four turned about (two rows changed places): then they turn their FACE to the top light and three's rule draws backs
+       alone, so they would cast no more. It does not serve.
+     - the head's material told to cast with both sides, or the lining's rows drawn back (way 3 of joining_mend_paper.txt): the first
+       is the page's code and not mine and moves every shadow of the head; the second moves points of the first mouth's ground.
+       Neither is a least change.
+ (c) WHAT IT WOULD COST THE TRIAL'S OWN AIM (no joining triangle first before the eye at the seat). On film, by the make's print
+     (22be3e16), a joining triangle stood NEAREST the eye on 0.00 px2 in all six cells of the standing file; FIRST BY THE WORD on
+     0.25, 0.06 and 0.19 px2 in cells (3), (4), (5), 0 in the others. So on film the whole aim is at most a quarter of a px2 in any
+     cell read, and the four kept triangles could give back at most that. Whether any of the four is among those FIRST BY THE WORD:
+     UNKNOWN; their numbers are on no pushed print but sum 2's. Their rows lie at the seat in x 610.6..618.0, y 362.1..365.1.
+     On rough the aim loses nothing: all 64 stay rewritten (2.00 px2 NEAREST and 3.44 FIRST BY THE WORD in cell (5), 5d9f9084).
+ (d) WHAT THE FOUR DO NOT COVER, UNKNOWN by name: ticks 18 and 70 of the laugh (39 and 48 px lighter on the trial; the head's world
+     at those ticks is in no file I hold; other joining triangles may be the only back faces there); every other pose; the lamp's
+     rays; whether the jacket's surface stands on those rays. "Four" is the count for one pose and one light.
+
+6. THE ONE SUM OR DRAW THAT WOULD SHOW IT (not run; each waits for the lead's word). It replaces the run named in part 4 of the paper;
+   the six poses of part 4 stay in it.
+ THE SUM (no draw, no make): the rays of sum 2 on the standing film head's list, backs alone, at the three ticks of the draws
+   (18, 60, 70) and at the six poses of join1_make.py. For ticks 18 and 70 the head's world is not in a file; it would be fitted from
+   the page's own read of four rows (1689, 1767, 1776, 1870) at the close and the seat camera in the fourth draw's weights.jsonl
+   (16 numbers for 6 unknowns a tick; the weights of the tick laid first). CONTROL: the same fit at tick 60 must give the file's
+   own world there (the four rows within 0.05 px, the 90 rays and the four triangles of sum 2 again); the fit's leftover in px is
+   printed a tick, and a tick whose leftover is over 0.5 px is said NOT FITTED and not summed.
+   Printed: a pose, the joining triangles that are the only back faces on some ray, by number; the list over all poses; and for
+   that list, on the samples of the make's six cells, how many px2 FIRST BY THE WORD at the seat lie on them.
+   COST: one process through the guard, under 60 s; memory under 600 MB, read by the tool's own peak; root 0 MB; /dev/shm under 1 MB.
+   FORECAST: the control holds; ticks 18 and 70 fitted with a leftover under 0.2 px; at ticks 18 and 70 the only back faces are
+   2 to 6 joining triangles each, at least two of the four among them; over all nine poses the list holds 4 to 14 of the 87; at
+   REST 0 to 6; px2 FIRST BY THE WORD on the list: 0 to 0.25 in any cell.
+   If the list is over 20 of the 87, I say that the least change is no longer small and name no file.
+ THE DRAW THAT WOULD SHOW IT ON THE PAGE (after the sum, and only with a make first, which this paper does not ask): one film draw
+   of a trial file that leaves the sum's list as it stands, by the same command, about 300 s under the 900 s stop, against draw 4;
+   root 0 MB, /dev/shm about 17 MB (the file and six stills). Forecast: at the seat, ticks 18, 60, 70, outside the mouth's box
+   0 px each; inside 0 to 2 px each; close 0 to 10 px each.
