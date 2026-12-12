@@ -2129,3 +2129,13 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   Wrong word 50: the fetch brought 678 new names and moved 22, not
   679 and 23. Disk / 1,610 MB, under the floor; the mend waits on
   the lead's word. Forecasts 252 cells, 67 not held, 2 not judged.
+- 5:49 PM MT Dec 11: disk / 2,092 MB, over the floor again: I removed
+  my own scratch tree /tmp/w/jq (git worktree remove; clean; its
+  commit 0c9c5c51d is held by origin's names). To bring it back:
+  git worktree add --detach /tmp/w/jq 0c9c5c51d, then link the
+  repo's node_modules into it. /tmp/w/j2 is NOT to be removed (its
+  commit 3ee7ed375 was never pushed). The 1 GB pack of my 5:35 PM
+  fetch and its 678 new and 22 moved names stand; removal is the
+  lead's to rule. The check of the (4) paper's lines 2644 to 2868:
+  VK13 fell, VK14 held. Forecasts 257 cells, 68 not held, 2 not
+  judged. NEVER fetch in any tree here.

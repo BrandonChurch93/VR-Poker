@@ -2914,3 +2914,23 @@ removed: /tmp/w/j2 (its commit 3ee7ed375 was never pushed).
 - WJ2: the worktree list has no jq; 0c9c5c51d still reads as a
   commit; no name of git's is moved or removed.
 - WJ3: my tree clean, tip as before; /tmp/w/j3 at 0743e0b4e.
+
+## The disk over the floor again: the read (5:49 PM MT). WJ1 to WJ3 held
+
+Forecast at f63c11b8f before the step. By lines of my own, NOT
+a committed reader (df, git worktree list, git for-each-ref).
+- WJ1 held: / free reads 2,092 MB, 92 over the floor of 2,000.
+- WJ2 held: the worktree list has no jq; 0c9c5c51d reads as a
+  commit and 351 of origin's names hold it; git's names read
+  1,105 before and 1,105 after, the list's sha256 the same
+  (d0f09e432e4f).
+- WJ3 held: my tree clean, tip f63c11b8f; /tmp/w/j3 at
+  0743e0b4e; the repo's node_modules 82 entries before and
+  after (the tree's link was a link).
+The pack of 1,043,375,429 B, the 678 new names and the 22
+moved stand as they were; their removal is no longer needed
+for the floor and is the lead's to rule. The gate scripts that
+name /tmp/w/jq (trials closed) need the tree brought back
+first: git worktree add --detach /tmp/w/jq 0c9c5c51d, then
+ln -s the repo's node_modules into it.
+Forecasts in all: 257 cells, 68 not held, 2 not judged.

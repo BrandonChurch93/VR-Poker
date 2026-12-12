@@ -540,6 +540,16 @@ points to a block at its foot. Nothing is built.
     to ecafd11e. Forecasts 252 cells, 67 not held, 2 not
     judged.
 
+86. Added 5:49 PM MT: disk / is over the floor again, 2,092 MB, by
+    removing a scratch tree of my own (/tmp/w/jq, the join's
+    older tip 0c9c5c51d, clean, its commit held by origin's
+    names; brought back by git worktree add --detach). The
+    pack my fetch wrote and the names it brought stand as they
+    were; their removal is the lead's to rule and is no longer
+    needed for the floor. Item 85's "no gate and no browser
+    run" is lifted by the number; none is planned (B6402).
+    Forecasts 257 cells, 68 not held, 2 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
