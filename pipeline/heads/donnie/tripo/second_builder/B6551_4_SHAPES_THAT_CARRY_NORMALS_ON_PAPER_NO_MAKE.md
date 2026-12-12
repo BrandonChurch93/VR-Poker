@@ -3086,3 +3086,23 @@ not json, so the tool does not read them). Forecast:
 - VK16: of those found in none, listed by the tool by line and
   read by eye, none stands as a count where a record holds
   another number.
+
+## The check of lines 2869 to 3077: the read (5:55 PM MT). VK15, VK16 held
+
+Tool of 700532846, not changed; forecast at 71c7de2ab before the
+run; record b6437/b6635_check_of_the_4_papers_lines_2869_to_
+3077_against_the_records_they_name.json. A check of my own
+paper; nothing in his records bears on it.
+- VK15 held: 112 numbers read, 80 found in a record (71.4 in
+  100), 32 in none.
+- VK16 held: the 32, listed by the tool by line and read by
+  eye: 8 said again from the check before; 3 of the forecasts'
+  tally (254, 257, 265); 10 of the disk (1609 twice; 481 twice;
+  2,000 twice; 2,092 twice; 3,089; 3,090), by df and du; 5 of
+  git's names (351; 1,105 four times), by lines of my own; 4 of
+  the areas (208.8 twice and 4,202.2, each a subtraction by a
+  tool of unrounded values the records hold; 222, the sum of
+  113 and 109 by a tool); 1 the walk's 172 lines; 1 .git's
+  bytes by du. None stands as a count where a record holds
+  another number.
+Forecasts in all: 267 cells, 68 not held, 2 not judged.
