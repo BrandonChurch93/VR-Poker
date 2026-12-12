@@ -2506,3 +2506,24 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   would take them away. Why: NOT READ.
 - Forecasts 465 cells, 109 not held, 4 not judged. Next mail about
   11:06 PM. No ruling has come since B6776 but the guard B6809.
+- 11:10 PM MT Dec 11: the 11:05 PM mail went (144 words). After it, by
+  sum on paper, NO head file made: reads LQ, LA (one page items 137,
+  138) and wrong word 66 (item 139; "NOT READ" where my own SX
+  record held the read). New readers of mine, not to change:
+  further_off_point_frames_on_low_triangles_by_sum_for_two_sets_of_
+  rows_over_every_frame.py (a17b06345, needs --under);
+  each_shape_alone_at_named_weights_with_its_own_row_by_sum_no_
+  file_made.py (0da06965a). Forecasts 469 cells, 111 not held (new:
+  LQ2, LA2), 4 not judged. Wrong words through 66.
+- What the reads by sum say together, by file, no cause supposed:
+  each shape alone at weight 1 with its own row: 0 points further
+  off; the scratch's five standing shapes alone at the line files'
+  weights: 125 point-frames; every shape of the frame laid: the
+  nine 147,399, the nine and the frown pair 334,404, a row on every
+  shape 351,693 (points over 10 summed 1,998,153 against 7,959,024
+  with no rows). With the nine 94,814 sit on the 46 points of low
+  triangles; with every shape 111,431 do and 240,262 sit elsewhere.
+- A long run goes detached as (set -m; SCRIPT >out 2>err &) with
+  the command in a script file; wait on it by a loop on the out
+  file's "exit" line, never by pgrep -f (it matches its own shell).
+- Next mail 11:31 PM. No ruling since B6776 but the guard B6809.
