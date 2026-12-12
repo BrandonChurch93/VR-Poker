@@ -1,0 +1,31 @@
+B7037 (3) and (4), the second mouth's builder. Words and forecast before the ONE start. Clock read 8:35:54 AM MT Dec 12; root 3,610 MB free, memory 7,194 MB to hand.
+
+THE ONE START, granted by B7037 (3): my page-reading tool once, by column, at the hold, on the trial 6a754a5a and the copy 561730da.
+HOW, and where it differs from the ruling's words: the ruling says "each file laid in the run tree for the read alone and taken out after".
+ MY MISS in Mail 553: I wrote that the read needs each file laid in the run tree. It does not. By lines 50 to 53 of my made tool the head
+ is handed to the page by a route: DONNIE_MOUTHPAGE_FILM names the file where it is kept and the page gets its bytes in place of the tree's
+ film head. So NOTHING IS LAID in the run tree and nothing is taken out; the two kept files are read where they stand. I go this way since
+ the same ruling says "nothing placed, offered or laid", and I say so first in the mail.
+THE TOOLS, each pushed before its run:
+ c224gen.sh (maker, no page, not a start): c224.gen.mjs = the first 280 lines of c218.gen.mjs (readHold as it stands) + c224.end.mjs
+   (the film tier read twice, the trial then the copy); c224.sh = c218.sh through c224.sed (the same guards, two added: the two files' sha256).
+   A dry load after the make.
+ c224.sh <limit> <label> <npm names file> (the ONE start, label c224p, names c218p.npmlogs.after.txt, 26 names): checkout of the draw's
+   tree bcbbbe7c in /tmp/wtJ, node c224.gen.mjs with npm_config_logs_max=1000, the run tree put back at 4afd7ee6 by checkout alone.
+   No vitest, no test laid, no line of a test changed. It writes c224p.trial.json and c224p.copy.json to my tool folder.
+ c225.py <limit> <label> (by file, after): the row's number, the two wordings, the second limit's count (4), hollow px by column.
+BOUND: wall 800 s (the watcher ends it from outside), cap 1,200 s; no start under 1,640 MB of memory or 3,250 MB of disk; stop under
+ 1,600 MB or 3,050 MB. One process at a time.
+
+FORECAST, written before the start:
+ Seconds: about 430 (the film read of 6:44 AM took 210 s; here two).
+ The row's number (dark px of the piece in my box), right then left: trial 31 and 27, copy 38 and 27 (as the draws of earlier gave).
+ WORDING TWO: 0 on all four corners of both files, on all rows and on the box's rows.
+ WORDING ONE in my box: 0, 0 on the trial; 0, 0 on the copy.
+ WORDING ONE on the whole patch: copy 0 and 4 (as the standing film's); trial right 0, trial left UNKNOWN.
+ (4) px of the hollow or the gums in my box at the picture's right, dark or not: trial 31, copy 38.
+ It moves no limit and no list.
+
+RED by name, unchanged: the hold's first check on both tiers, found, not mended, since when UNKNOWN; rows 7 and 8; closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET (B7037 (1)).
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
