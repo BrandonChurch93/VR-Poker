@@ -1,0 +1,21 @@
+most12_words_note1.txt -- a dated note beside most12_words.txt (which is not written again), pushed before the second start.
+/root/vince_head_second. Clock read before this note was written: 7:34:04 AM MT, Dec 12.
+
+THE FIRST START (7:10:08 AM, `most12.sh twelve`) drew the 12 poses: the lead's word on my ask was read after it (his B7016 of 7:19 AM).
+THE SECOND START, granted by the lead's B7023 (1) of 7:33 AM: ONE start of `most12.sh fifteen` as pushed, the rough tier alone: the 12, then
+own10, rest, smile by the bench, on both files, close and from the seat, with the two controls: 32 stills a file, 64 in all. The drawer and
+the wrapper are the pushed ones, no letter changed. The forecast lines R1 to R7 of most12_words.txt stand for it as they are worded there
+for 15 poses (64 stills; R7: about 266 s), and the bound is that file's: stop from outside at 720 s; no start under 1,640 MB free on root;
+stop at 1,600 MB. By the first start's own seconds (close 1.6 to 1.8 s, seat 2.4 s a still, first still about 22 s after a cell begins)
+the second would take about 180 s: said here as a second forecast of time, no bar.
+
+BEFORE IT: the wrapper empties its stills' folder. So the first start's 52 stills, with weights.jsonl and draw.log, are MOVED (nothing is
+deleted) from /dev/shm/join1/most12_stills to /dev/shm/join1/most12_stills_first.
+  N1 (a forecast, no bar): each of the 52 stills that both starts draw has in the second start the same bytes as in the first. Read after
+     the start by the shell's cmp, name by name; the print says how many are the same and names each that is not.
+
+AFTER IT: most12_count.py as pushed, ONE run through the guard, its print to most12_count15.print.txt (the first run's pushed print
+most12_count.print.txt is not written again). C1 and C2 stand as worded. Then, by file and with no start, the four lines of B7023 (2).
+
+WHAT IS NOT DONE: no film file is drawn; nothing is placed, offered or laid; the made pair is not committed; no file of record is changed;
+no strip and no sheet is made of these stills without the lead's word.
