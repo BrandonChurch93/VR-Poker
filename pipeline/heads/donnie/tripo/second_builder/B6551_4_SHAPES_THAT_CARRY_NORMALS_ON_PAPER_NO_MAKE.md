@@ -3197,3 +3197,31 @@ WITH the logs (no --no-reflogs), read-only. Forecast:
   the fetch; 22 or 44 lines; none is of a name's own tip or of
   a tree.
 Forecasts in all: 271 cells, 68 not held, 2 not judged.
+
+## The control: the read (6:00 PM MT). FS4 FELL on its count, held on its kind
+
+Forecast at 798d5d99b before the run. By lines of my own, NOT a
+committed reader (git fsck --connectivity-only --no-dangling,
+its words in /dev/shm/s1/fsck_with_logs.log, sorted by a tool).
+It spoke: exit 2, 210 lines.
+- FS4 FELL on the count: 210 lines; I forecast 22 or 44. Held on
+  the kind: all 210 read "invalid reflog entry", each names one
+  of the 22 names and that name's value after the fetch; none
+  is of a name's own tip or of a tree.
+  Why 210: 15 names, 14 lines each; 14 is 2 entries (the
+  fetch's line and my set-back's line) said once for each of
+  the 7 trees that share this .git. That it is said per tree I
+  did not know.
+- Why 15 and not 22: for 7 of the 22 the value after the fetch
+  still reads as a commit and the walk has no word on it: those
+  commits were in this clone before the fetch, from other packs
+  (origin/agent/b3565-eye-knee-lost-context-guard 6c136c6fd,
+  head-vince 85a2bb585, men-headdrawn-on-sal2 649e98150, mouth-
+  inside 9fb3d6fd1, mouth-second-pair-fs1 d7e813f84, page-brand
+  9c4444f98, pipeline-sound 1e9e07c90). The 7 names stand set
+  back all the same, as B6635 (2)(b) said; by ls-remote alone
+  their true values are read when one is needed.
+So the walk speaks where the hole is known (the logs' lines),
+and with the logs left out it has no word: nothing that a name
+or a tree holds is missing. The logs' lines stay as they are.
+Forecasts in all: 272 cells, 69 not held, 2 not judged.
