@@ -1471,3 +1471,5 @@ Not mine, clean, on origin: /tmp/w/mi 504. NOT without loss: /tmp/rr 757, keep_h
 Guard: nothing of B7219 differs from my paper but root, 1 MB under yours.
 Why: NOT READ. Nothing MET. Nothing changed, placed, offered or laid.
 No start made. By pgrep nothing runs. I stop here until your ruling; no mail promised.
+
+SENT 2:47 PM MT Dec 12: the ONE mail on B7219 (high priority, delivered; two pictures attached).
