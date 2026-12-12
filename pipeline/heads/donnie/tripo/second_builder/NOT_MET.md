@@ -5931,3 +5931,25 @@ in full: B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md.
 - 8:43 PM MT Dec 11: one table of the every-frame reads; no row of it
   is a head. Meets nothing. Forecasts: 410 cells, 101 not held, 4
   not judged.
+
+## The shape-normal row beside the scratch (B6776; written 10:12 PM MT, Dec 11)
+
+- The row "Donnie's skin is shaded by the moved surface's normal
+  under a face (B2266 (5)), film: in the lips' band at the laugh's
+  peak" stays red by name: film ecafd11e mean 27.62, 451 of 799
+  over 20 (bar: mean 5 or less, 5 in 100 or fewer over 20).
+- MEASURED by his reader shape_normals.py (not changed) on the
+  scratch 13409779, NOT FITTED, of no record, offered to no one:
+  mean 11.52, 110 of 799 over 20 (b6437/b6609_scratch_film_
+  13409779_his_reader_shape_normals_at_his_laughs_peak.json). By
+  parts of the band (b6437/b6776_*): his right end 14.18, the
+  middle 9.09, his left end 11.65. Lower in each part, over the bar
+  in each part.
+- His test reads the HEAD's file (shapes.test.mjs lines 1480 to
+  1492): a fit of the scratch alone moves no part of the row.
+- Over every frame of Donnie's line files the scratch reads 15 or
+  more points further off by over 10 degrees in 4,494 frames of
+  29,126, none of them with the smile's byte at 0 (b6437/b6635_off_
+  by_point_film_ecafd11e_against_scratch_13409779...json; b6437/
+  b6729_frames_by_the_smiles_weight...json). Why: NOT READ.
+- Nothing is MET; nothing is built on the head (B6402 (2)).
