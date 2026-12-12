@@ -1451,6 +1451,16 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   READ. Nothing mended. Nothing MET.
 - Tally: 455 cells, 108 not held, 4 not judged.
 
+132. Added 10:32 PM MT: LW read by sum over the 2,768 frames with the
+  smile on and no viseme, NO head file made (new reader 54d864e91;
+  record b6437/b6776_by_sum_frames_with_the_smile_on_and_no_viseme_
+  the_nine_against_the_nine_and_the_frown_pair...json): LW1, LW2,
+  LW3 held. Further-off point-frames: the nine 6,038 (as the
+  scratch read); the nine and the frown pair 3,935; under both
+  3,554. Frames of 15 or more: 230 and 138. The frames with a
+  viseme are NOT READ so. Why: NOT READ. Nothing MET.
+- Tally: 458 cells, 108 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

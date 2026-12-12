@@ -6804,3 +6804,36 @@ nine_against_the_nine_and_the_frown_pair_film_ecafd11e_join_
   further-off point-frames is under 6,038.
 - LW3 (a GUESS): with the frown pair given rows too the frames of
   15 or more are under 230.
+
+### Read LW, run 10:31 PM MT, written 10:32 PM MT
+
+MEASURED by my new reader by sum (54d864e91, committed before the
+run) on film ecafd11e, TIER film, NOT FITTED, over join 0743e0b4e's
+line files; record b6437/b6776_by_sum_frames_with_the_smile_on_and_
+no_viseme_the_nine_against_the_nine_and_the_frown_pair_film_
+ecafd11e_join_0743e0b4e.json. Heads read back: ecafd11e, 0ede6f9a,
+scratch 13409779. NO head file made; no draw. Read against his
+records in this: the sum copies his shape_normals.py's lines; none
+of his records names these frames.
+
+The 2,768 frames with the smile on and no viseme (904 different
+faces), lips' box, summed over the frames:
+
+| rows given in memory | points over 10 | further off than with no rows by over 10 | frames of 15 or more further off | frames of 1 or more | most in a frame |
+|---|---|---|---|---|---|
+| none | 358,272 | - | - | - | - |
+| the nine of the scratch | 108,516 | 6,038 | 230 | 282 | 40 |
+| the nine and the frown pair | 105,764 | 3,935 | 138 | 262 | 33 |
+
+- LW1 HELD (a CHECK): 2,768 frames; 6,038; 230: the sum with the
+  nine reads as the scratch read.
+- LW2 HELD (a GUESS): 3,935, under 6,038.
+- LW3 HELD (a GUESS): 138, under 230.
+- Further off under both sets: 3,554 point-frames.
+- By frame, the second set against the first: fewer further off in
+  213 frames, the same in 2,542, more in 13. Its count over 10 is
+  under the first's in 654 frames and over it in 79.
+- It is a sum on paper over the frames with no viseme alone; the
+  frames with a viseme (140,870 further-off point-frames) are NOT
+  READ with the frown pair given rows. Why: NOT READ.
+- Tally: 458 cells, 108 not held, 4 not judged.
