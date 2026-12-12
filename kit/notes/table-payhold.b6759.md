@@ -1767,3 +1767,23 @@ WHAT WOULD TELL MORE, on paper only (no start asked here):
   one start, about 55 s. It would say whether Donnie's top up puts pads under the felt there too. Over ten
   seconds: the lead's word.
 - The stack as a box (its radius and height by the table's file) against the pad points: about 6 probe lines.
+
+## 38. B6941 (4:25 AM, Dec 12)
+### 38.1 (1): the pad read of Donnie's span on the joined line 0743e0b4, FORECAST pushed before the start
+- The probe of 37.3 unchanged (kit/notes/b6759/zz_padread.test.ts.txt, sha256 ede809a9...9ba309). BY FILE on
+  0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 every name it imports is there (drawnOnMove, stepsOnMove, TABLE,
+  registerReach, joinDonnie, seatDonnie, reachDonnie; the men's `PAD` pattern is the same line 354). Runner
+  kit/notes/b6759/j.sh.txt: h.sh with the commit's name changed. Untracked in tests/ for the start, taken out
+  after. No line of src, no test of record.
+- One start on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, seed 1987, Donnie, ticks 38,860 to 38,980. Forecast
+  exit 0, 55 s, bound 68 s (8 in 10: the probe has not been run on this commit). Root 0 MB.
+- Forecast of the reading:
+  (a) pads found: 242 points on 5 fingers, as on 37c5b713 (9 in 10);
+  (b) on ticks 38,872 to 38,875 his action is "top up.0 since 38868" and the drawn clip
+      top-up-his-money.1, step 1, as on 37c5b713 (8 in 10);
+  (c) on those 4 ticks 44 pad points are under the felt's top inside the rail, 11.4 mm deep at the most, as on
+      37c5b713 (7 in 10). That is: the 11.4 mm is on the joined line too.
+- NOT forecast: anything from his call on (38,892): the joined line has no field and no held push of the
+  trial's kind, so its stacks, touch and pads there may differ; I read them and say them, and call nothing by it.
+- If (a), (b) or (c) reads otherwise: said first with its number; the line stops; I mail. A start that ends by
+  its bound alone goes once more at 102 s and I say so. Nothing is called MET.
