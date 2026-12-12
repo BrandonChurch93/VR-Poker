@@ -2777,3 +2777,24 @@ UNKNOWN; they are other builders' branches. ca0c64e49, whose
 files the join's 3022cca13 names, is an ancestor of the old
 3b8ee27fc and not of 9fb3d6fd1.
 Forecasts in all: 245 cells, 67 not held, 2 not judged.
+
+## The paint and all else of the scratch file against ecafd11e, by his reader glb_rows_diff.py: FORECAST (5:41 PM MT)
+
+A thing I wrote and had not read: WHAT_THIS_IS.md on the
+scratch branch (7fd82c7c9) says "the paint" is the same, "read
+back by the writer". The writer's read-back (its record's
+readBack) covers every accessor the file had, the points, the
+rest normals and the shapes' POSITION and NORMAL; it does NOT
+read the pictures inside the file or the materials' numbers.
+So that word was not backed. Read now by his reader glb_rows_
+diff.py (first committed 2b964535c, Dec 7, before 2c1ff4ebe:
+in his records; not changed), ecafd11e against the scratch
+copy under /dev/shm/s1/ (hash 13409779). Read-only. Forecast:
+- GD1: it runs to its end on a file whose shapes carry a
+  NORMAL.
+- GD2: every picture's sha256 and bytes equal; the materials'
+  numbers equal; the nodes' turns and places equal.
+- GD3: every point row, the indices and every shape's POSITION
+  equal on every mesh; the one thing that differs is the
+  shapes' NORMAL on the draw head, rows only the scratch file
+  has.
