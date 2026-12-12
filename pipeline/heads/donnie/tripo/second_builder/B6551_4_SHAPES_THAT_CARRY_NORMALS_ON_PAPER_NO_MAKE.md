@@ -6138,3 +6138,26 @@ Records, row by row:
 - the scratch less jawOpen's row, by arithmetic, no file made: `b6437/b6729_shapes_that_stand_in_the_frames_of_more_with_jawopens_row_left_out_of_the_scratchs_sum_film_ecafd11e_against_scratch_13409779_join_0743e0b4e.json`
 - the scratch less the cheekSquint rows, by arithmetic, no file made: `b6437/b6729_shapes_in_the_frames_of_more_with_the_cheeksquint_rows_left_out_of_the_scratchs_sum_film_ecafd11e_against_scratch_13409779_join_0743e0b4e.json`
 - the scratch less the smile rows, by arithmetic, no file made: `b6437/b6729_shapes_in_the_frames_of_more_with_the_smile_rows_left_out_of_the_scratchs_sum_film_ecafd11e_against_scratch_13409779_join_0743e0b4e.json`
+
+### Forecasts FA and FB, written 9:28 PM MT before the two runs
+
+Reader 72cf6a1fd (unchanged), film ecafd11e against scratch
+13409779, arithmetic alone, no file made. FA, the smile rows alone
+standing: --leave-rows-out jawOpen,cheekSquintLeft,cheekSquintRight.
+FB, the cheekSquint rows alone standing: --leave-rows-out
+jawOpen,mouthSmileLeft,mouthSmileRight. (The mouthLowerDown and
+mouthUpperUp rows stand in both; my records read them on in 0
+frames.) Outs: b6437/b6729_shapes_in_the_frames_of_more_with_the_
+smile_rows_alone_standing...json and ..._with_the_cheeksquint_rows_
+alone_standing...json.
+
+- FA1 (a CHECK against my record b6635_off_by_point_film_ecafd11e_
+  against_scratch_13409779...json): sum over 10 on ecafd11e
+  7,959,024 in both runs.
+- FA2 (a GUESS from the FJ and FC reads): smile rows alone: frames
+  with 15 or more further off stand from 2,389 to 4,774.
+- FB1 (a GUESS from the FS read): cheekSquint rows alone: frames
+  with 15 or more further off stand under 277.
+- FB2 (a GUESS): the sum over 10 on the scratch's side with the
+  smile rows alone stands under that with the cheekSquint rows
+  alone.
