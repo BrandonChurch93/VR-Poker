@@ -5284,3 +5284,34 @@ mine; his corner_black_on_the_page_26_3.json reads black px at three
 corner triangles of the ROUGH at the widest speech, a draw of his).
 
 Forecast tally after AR: 379 cells, 92 not held, 4 not judged.
+
+### B6685 (4): forecast SH1 to SH5, written 7:37 PM MT Dec 11, before the run
+
+B6685 came 7:35 PM. (4) asks, for each end box: which shapes carry
+the further-off places, the five worst by degrees, and whether the
+standing head ecafd11e reads the same shapes off at the same places.
+The read: every frame of Donnie's 170 line files (the join's tree
+0743e0b4e), film ecafd11e (A) against the scratch 13409779 (B), his
+arithmetic copied, by end box and by shape; for each of B's rows the
+count again with that one row left out of the sum. New reader of
+mine, NOT TRIED (no run of any kind before this forecast):
+`further_off_places_in_each_end_box_by_shape_over_every_frame_of_donnies_line_files.py`.
+The ends: x -40..-20 (his right) and x 20..40 (his left), y -100..-78
+mm. TIER film, NOT FITTED. By file; no draw, no make. Calls nothing
+MET. His records: all were first committed before the scratch was
+made (before 2c1ff4ebe), so none reads it; none found reads the
+shaded normal at a frame of a line file (the WL forecast's search).
+
+Checks against my own records (the kind that has held):
+- SH1: the two ends together: further-off point-frames 141,934; over
+  10 degrees off on A 4,874,186, on B 4,185,353 (the WL record's
+  "inTheEnds").
+Guesses (the kind that falls most; see the tally's note to come):
+- SH2: in each end, over half of the further-off point-frames were
+  over 10 degrees off on ecafd11e already.
+- SH3: in each end, jawOpen's row carries more further-off
+  point-frames than any other one row.
+- SH4: for none of the nine rows does leaving it out make the
+  further-off count rise, in either end.
+- SH5: the five worst by degrees in each end all stand at points
+  among the 38 named.
