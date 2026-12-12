@@ -1,0 +1,73 @@
+1:23:43 PM root 1965 MB, /dev/shm 1805 MB
+the tip's sal-head.rough.glb: 3397200 B, sha256 b59581fc60e6c303
+the tip's sal-head.film.glb: 5451236 B, sha256 a461f884fc73ff3e
+== weight 0.80
+film level: width share 0.293 (bar 0.50 to 0.70), greatest share 0.180 (bar 0.25 to 0.40), median share 0.106; strip 41 of 140 columns
+film seat: width share 0.314 (bar 0.50 to 0.70), greatest share 0.201 (bar 0.25 to 0.40), median share 0.134; strip 44 of 140 columns
+rough level: width share 0.266 (bar 0.50 to 0.70), greatest share 0.080 (bar 0.25 to 0.40), median share 0.069; strip 34 of 128 columns
+rough seat: width share 0.320 (bar 0.50 to 0.70), greatest share 0.099 (bar 0.25 to 0.40), median share 0.092; strip 41 of 128 columns
+weight 0.80: exit 0, 1.1 s; json sha256 6e9a7a8efb6786a6
+   rough level: row weight 0.8; greatest 0.78 mm of 9.75 mm = 0.08 (OUT of the bar); width 0.266 (OUT of the bar); to 0.25: +1.66 mm
+   rough seat: row weight 0.8; greatest 0.95 mm of 9.55 mm = 0.099 (OUT of the bar); width 0.32 (OUT of the bar); to 0.25: +1.44 mm
+   film level: row weight 0.8; greatest 1.96 mm of 10.88 mm = 0.18 (OUT of the bar); width 0.293 (OUT of the bar); to 0.25: +0.76 mm
+   film seat: row weight 0.8; greatest 2.13 mm of 10.58 mm = 0.201 (OUT of the bar); width 0.314 (OUT of the bar); to 0.25: +0.52 mm
+== weight 0.7960
+film level: width share 0.286 (bar 0.50 to 0.70), greatest share 0.178 (bar 0.25 to 0.40), median share 0.121; strip 40 of 140 columns
+film seat: width share 0.307 (bar 0.50 to 0.70), greatest share 0.200 (bar 0.25 to 0.40), median share 0.131; strip 43 of 140 columns
+rough level: width share 0.234 (bar 0.50 to 0.70), greatest share 0.078 (bar 0.25 to 0.40), median share 0.077; strip 30 of 128 columns
+rough seat: width share 0.312 (bar 0.50 to 0.70), greatest share 0.096 (bar 0.25 to 0.40), median share 0.089; strip 40 of 128 columns
+weight 0.7960: exit 0, 1.2 s; json sha256 bc4222090c1c8453
+   rough level: row weight 0.796; greatest 0.76 mm of 9.75 mm = 0.078 (OUT of the bar); width 0.234 (OUT of the bar); to 0.25: +1.68 mm
+   rough seat: row weight 0.796; greatest 0.92 mm of 9.55 mm = 0.096 (OUT of the bar); width 0.312 (OUT of the bar); to 0.25: +1.47 mm
+   film level: row weight 0.796; greatest 1.94 mm of 10.88 mm = 0.178 (OUT of the bar); width 0.286 (OUT of the bar); to 0.25: +0.78 mm
+   film seat: row weight 0.796; greatest 2.12 mm of 10.58 mm = 0.2 (OUT of the bar); width 0.307 (OUT of the bar); to 0.25: +0.52 mm
+== weight 1.1
+film level: width share 0.568 (bar 0.50 to 0.70), greatest share 0.302 (bar 0.25 to 0.40), median share 0.262; strip 79 of 139 columns
+film seat: width share 0.607 (bar 0.50 to 0.70), greatest share 0.327 (bar 0.25 to 0.40), median share 0.278; strip 85 of 140 columns
+rough level: width share 0.661 (bar 0.50 to 0.70), greatest share 0.270 (bar 0.25 to 0.40), median share 0.253; strip 84 of 127 columns
+rough seat: width share 0.664 (bar 0.50 to 0.70), greatest share 0.286 (bar 0.25 to 0.40), median share 0.278; strip 87 of 131 columns
+weight 1.1: exit 0, 1.2 s; json sha256 f5a985e6145148cd
+   rough level: row weight 1.1; greatest 2.63 mm of 9.75 mm = 0.27 (in the bar); width 0.661 (in the bar); to 0.25: -0.19 mm
+   rough seat: row weight 1.1; greatest 2.8 mm of 9.78 mm = 0.286 (in the bar); width 0.664 (in the bar); to 0.25: -0.35 mm
+   film level: row weight 1.1; greatest 3.29 mm of 10.88 mm = 0.302 (in the bar); width 0.568 (in the bar); to 0.25: -0.57 mm
+   film seat: row weight 1.1; greatest 3.46 mm of 10.58 mm = 0.327 (in the bar); width 0.607 (in the bar); to 0.25: -0.81 mm
+== weight 1.2
+film level: width share 0.633 (bar 0.50 to 0.70), greatest share 0.343 (bar 0.25 to 0.40), median share 0.266; strip 88 of 139 columns
+film seat: width share 0.636 (bar 0.50 to 0.70), greatest share 0.370 (bar 0.25 to 0.40), median share 0.286; strip 89 of 140 columns
+rough level: width share 0.693 (bar 0.50 to 0.70), greatest share 0.333 (bar 0.25 to 0.40), median share 0.336; strip 88 of 127 columns
+rough seat: width share 0.674 (bar 0.50 to 0.70), greatest share 0.343 (bar 0.25 to 0.40), median share 0.366; strip 89 of 132 columns
+weight 1.2: exit 0, 1.2 s; json sha256 fd7b79626d33965c
+   rough level: row weight 1.2; greatest 3.25 mm of 9.75 mm = 0.333 (in the bar); width 0.693 (in the bar); to 0.25: -0.81 mm
+   rough seat: row weight 1.2; greatest 3.42 mm of 9.98 mm = 0.343 (in the bar); width 0.674 (in the bar); to 0.25: -0.92 mm
+   film level: row weight 1.2; greatest 3.73 mm of 10.88 mm = 0.343 (in the bar); width 0.633 (in the bar); to 0.25: -1.01 mm
+   film seat: row weight 1.2; greatest 3.91 mm of 10.58 mm = 0.37 (in the bar); width 0.636 (in the bar); to 0.25: -1.27 mm
+== weight 1.3
+film level: width share 0.647 (bar 0.50 to 0.70), greatest share 0.383 (bar 0.25 to 0.40), median share 0.317; strip 90 of 139 columns
+film seat: width share 0.650 (bar 0.50 to 0.70), greatest share 0.411 (bar 0.25 to 0.40), median share 0.356; strip 91 of 140 columns
+rough level: width share 0.701 (bar 0.50 to 0.70), greatest share 0.397 (bar 0.25 to 0.40), median share 0.423; strip 89 of 127 columns
+rough seat: width share 0.684 (bar 0.50 to 0.70), greatest share 0.396 (bar 0.25 to 0.40), median share 0.450; strip 91 of 133 columns
+weight 1.3: exit 0, 1.2 s; json sha256 7fe476d68963b323
+   rough level: row weight 1.3; greatest 3.87 mm of 9.75 mm = 0.397 (in the bar); width 0.701 (OUT of the bar); to 0.25: -1.43 mm
+   rough seat: row weight 1.3; greatest 4.04 mm of 10.19 mm = 0.396 (in the bar); width 0.684 (in the bar); to 0.25: -1.49 mm
+   film level: row weight 1.3; greatest 4.17 mm of 10.88 mm = 0.383 (in the bar); width 0.647 (in the bar); to 0.25: -1.45 mm
+   film seat: row weight 1.3; greatest 4.35 mm of 10.58 mm = 0.411 (OUT of the bar); width 0.65 (in the bar); to 0.25: -1.7 mm
+== weight 1.4
+film level: width share 0.655 (bar 0.50 to 0.70), greatest share 0.425 (bar 0.25 to 0.40), median share 0.387; strip 91 of 139 columns
+film seat: width share 0.662 (bar 0.50 to 0.70), greatest share 0.453 (bar 0.25 to 0.40), median share 0.425; strip 92 of 139 columns
+rough level: width share 0.711 (bar 0.50 to 0.70), greatest share 0.456 (bar 0.25 to 0.40), median share 0.507; strip 91 of 128 columns
+rough seat: width share 0.701 (bar 0.50 to 0.70), greatest share 0.447 (bar 0.25 to 0.40), median share 0.537; strip 94 of 134 columns
+weight 1.4: exit 0, 1.3 s; json sha256 bae33a1dd032c17b
+   rough level: row weight 1.4; greatest 4.49 mm of 9.84 mm = 0.456 (OUT of the bar); width 0.711 (OUT of the bar); to 0.25: -2.03 mm
+   rough seat: row weight 1.4; greatest 4.65 mm of 10.4 mm = 0.447 (OUT of the bar); width 0.701 (OUT of the bar); to 0.25: -2.05 mm
+   film level: row weight 1.4; greatest 4.62 mm of 10.88 mm = 0.425 (OUT of the bar); width 0.655 (in the bar); to 0.25: -1.9 mm
+   film seat: row weight 1.4; greatest 4.79 mm of 10.58 mm = 0.453 (OUT of the bar); width 0.662 (in the bar); to 0.25: -2.15 mm
+== weight 1.5
+film level: width share 0.669 (bar 0.50 to 0.70), greatest share 0.465 (bar 0.25 to 0.40), median share 0.451; strip 93 of 139 columns
+film seat: width share 0.676 (bar 0.50 to 0.70), greatest share 0.494 (bar 0.25 to 0.40), median share 0.492; strip 94 of 139 columns
+rough level: width share 0.738 (bar 0.50 to 0.70), greatest share 0.507 (bar 0.25 to 0.40), median share 0.592; strip 96 of 130 columns
+rough seat: width share 0.741 (bar 0.50 to 0.70), greatest share 0.498 (bar 0.25 to 0.40), median share 0.622; strip 100 of 135 columns
+weight 1.5: exit 0, 1.2 s; json sha256 01f5d4364bc5e659
+   rough level: row weight 1.5; greatest 5.1 mm of 10.06 mm = 0.507 (OUT of the bar); width 0.738 (OUT of the bar); to 0.25: -2.58 mm
+   rough seat: row weight 1.5; greatest 5.27 mm of 10.58 mm = 0.498 (OUT of the bar); width 0.741 (OUT of the bar); to 0.25: -2.62 mm
+   film level: row weight 1.5; greatest 5.06 mm of 10.88 mm = 0.465 (OUT of the bar); width 0.669 (in the bar); to 0.25: -2.34 mm
+   film seat: row weight 1.5; greatest 5.23 mm of 10.58 mm = 0.494 (OUT of the bar); width 0.676 (in the bar); to 0.25: -2.59 mm

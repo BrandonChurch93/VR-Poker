@@ -1,0 +1,14 @@
+1:23:34 PM root 1965 MB, /dev/shm 1814 MB
+copied: 49 py files of the tip's pipeline/mouth; lowstrip.py sha256 503f6ab63d1cea43, lowtops.py 8391e1a9aef28a4b
+the tip's sal-head.rough.glb: 3397200 B, sha256 b59581fc60e6c303
+the tip's sal-head.film.glb: 5451236 B, sha256 a461f884fc73ff3e
+== weight 1.0
+film level: width share 0.514 (bar 0.50 to 0.70), greatest share 0.261 (bar 0.25 to 0.40), median share 0.203; strip 72 of 140 columns
+film seat: width share 0.543 (bar 0.50 to 0.70), greatest share 0.285 (bar 0.25 to 0.40), median share 0.235; strip 76 of 140 columns
+rough level: width share 0.575 (bar 0.50 to 0.70), greatest share 0.207 (bar 0.25 to 0.40), median share 0.200; strip 73 of 127 columns
+rough seat: width share 0.569 (bar 0.50 to 0.70), greatest share 0.226 (bar 0.25 to 0.40), median share 0.227; strip 74 of 130 columns
+weight 1.0: exit 0, 1.4 s; json sha256 c5739621ad4735cf
+   rough level: row weight 1.0; greatest 2.02 mm of 9.75 mm = 0.207 (OUT of the bar); width 0.575 (in the bar); to 0.25: +0.42 mm
+   rough seat: row weight 1.0; greatest 2.18 mm of 9.64 mm = 0.226 (OUT of the bar); width 0.569 (in the bar); to 0.25: +0.23 mm
+   film level: row weight 1.0; greatest 2.84 mm of 10.88 mm = 0.261 (in the bar); width 0.514 (in the bar); to 0.25: -0.12 mm
+   film seat: row weight 1.0; greatest 3.02 mm of 10.58 mm = 0.285 (in the bar); width 0.543 (in the bar); to 0.25: -0.38 mm
