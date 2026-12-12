@@ -1,0 +1,53 @@
+f2b_words.txt -- the rule, the forecast and the bound of the ONE more by-file read granted by the lead's B7256 (1). Written after
+4:56 PM MT, Dec 12 (clock read 4:56:06 PM), before any tool of it exists, before any mark is made and before any count. No start, no
+make, no draw of the page. The film file, 9,989,532 B (spare 10,468 B), is not concerned and is not read. Nothing is placed.
+
+THE RULE FOR THE BOX IS THE LEAD'S, word for word (B7256 (1)): "on each picture the box runs from mouth corner to mouth corner and
+from the upper lip's lower edge to the lower lip's upper edge at the mouth's middle. Mark the four places by hand on each picture and
+push the marks before any count. Then count, as shares of the box's px, those under luma 12 and those under luma 32, on four pictures:
+the approved picture's copy, rough, film, and film with the head casting nothing."
+
+THE FOUR PICTURES.
+ F2     a copy of "VR Poker - R4 F2 - 2400x1792.png", made by cp to /dev/shm/join1/f2b/F2.png, read there, deleted after with every
+        crop of it; its laughing face's mouth, inside the file of record's box (tripo.json arcProof.f2.mouthBoxPx) for the looking only.
+ rough  my held still /dev/shm/join1/lining_stills/rough_placed/vince_rough_seat_laugh_t60.png (rough as placed, from the seat).
+ film   my held still /dev/shm/join1/gt3_stills/film_placed/vince_film_seat_laugh_t60.png (film as placed, run 1 of B7242's start).
+ nocast my held still /dev/shm/join1/gt3_stills/film_nocast/vince_film_seat_laugh_t60.png (run 2: the head casting nothing).
+ The three stills' pose by its source: the game's own face code, action laugh, line C6.21, tick 60, preset hand.before-draw, the seat,
+ 1280 by 720.
+
+HOW THE MARKS ARE MADE. Tool 1 (f2b_crop.py, pushed before its run) writes, into /dev/shm/join1/f2b/ only, one enlarged crop of each
+picture about the mouth with the picture's own px numbers on a ruler at its edges and thin lines at every tenth px (F2) or every
+fifth px (stills). I look at each crop and write four numbers a picture, in the picture's own px: xL (the mouth's corner at the
+picture's left), xR (the corner at its right), yU (the upper lip's lower edge at the mouth's middle), yD (the lower lip's upper edge
+at the mouth's middle); "the mouth's middle" is the column midway between xL and xR. The box is columns xL to xR and rows yU to yD,
+both ends in. The marks go into f2b_marks.txt and are pushed BEFORE tool 2 is written. They are marks by my eye on enlarged crops, no
+measure; a mark is not moved after any count is read. The crops are not committed (the F2 crop holds approved px); they are deleted
+after the count (the stills' crops may be kept; the F2 crops are deleted).
+
+THE COUNT. Tool 2 (f2b_count.py, pushed before its run) reads f2b_marks.txt and the four pictures. Luma is the stills' own: 0.2126 R +
+0.7152 G + 0.0722 B on the bytes. For each picture: the box's px; px under luma 12 and under luma 32 in it; each as a share of 100.
+For F2 a second row, "brought to the seat's size" (B7242's word): F2's box made smaller, bytes averaged as they are (PIL BOX), so that
+its width in px is film's box's width, its height made smaller by the same factor; the same shares on it. It prints counts only, no
+px of F2. Whose luma the first mouth's builder's "Lum 12" is, is UNKNOWN to me; mine is the formula above.
+
+THE LINE FOR "NEARER", written before any number, for each of the two shares apart: the tier (rough or film as placed) whose share
+lies fewer points of 100 from F2's is the nearer. F2's row at the seat's size decides; where F2's row at the sheet's size puts the
+other tier nearer, the line reads "NOT TOLD". Equal to a tenth of a point: "NOT TOLD". The nocast row is printed beside and is no tier.
+It tells of two shares in a box marked by my eye, on one pose from the seat against a painted sheet seen from the front under its own
+light. It is no bar; nothing is called MET, a fault or a cure by it.
+
+FORECAST (B7256 (2)), a guess, with what it stands on (my earlier prints gt3_px.print.txt 0248ea59 and f2_px.print.txt b2266c0e; no
+box of this rule has been counted by anyone I know of but the first mouth's builder, whose number the lead carried to me as STATED):
+ H1 under luma 32: FILM nearer F2 than rough. (I guess F2 at 15 to 40 of 100, film at 15 to 35, rough at 4 to 14.)
+ H2 under luma 12: ROUGH nearer F2 than film, by a small margin; F2's share the greatest of the three. (I guess F2 at 4 to 14 of 100,
+    rough at 2 to 6, film at 1.5 to 5.) This guess points the other way from the STATED 2.01 times of B7256 (3) if "the plain mouth"
+    is a tier of the game; I leave my guess as it came before I looked.
+ H3 nocast: under 32 lower than rough's share; under 12 at or under film's.
+ H4 each tool ends inside 30 s; root's free MB not more than 5 MB under before.
+ A forecast line that falls is said first in the mail. No second count with other marks.
+CONTROLS: C1 the copy is 2400 by 1792 px and the three stills 1280 by 720, their bytes and sha256 printed; C2 f2b_marks.txt's blob at
+the count is the pushed blob (printed by the tool, compared by me with the push's line); C3 after: 0 files under /dev/shm/join1/f2b
+that hold F2's px, and no file of this read named F2 under /dev/shm; the two old copies under /tmp/vh/game/references (B7256 (4)) are
+not read by any tool of this read; C4 approved status prints nothing and 15 lines OK before every commit; clone status 0 lines.
+BOUND: 30 s each tool, its own alarm; no run with root or memory under 1,640 MB; stop at 1,600 MB.
