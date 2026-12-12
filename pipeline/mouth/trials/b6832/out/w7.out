@@ -1,0 +1,46 @@
+w7_b6832.py | PX (504, 545) at c2, frame 46, its part: lining
+w7_b6832.py |   plain /dev/shm/mi/b6803/draw2/f46_c2_seat_r20.png (sha f9b7afe88e933da6), painted /dev/shm/mi/b6803/draw2/f46_c2_seat_r20.part5.png (sha 1225769fa710b52d), 1080 x 1080; parts' stills on hand for this cell: [1, 2, 3, 4, 5]
+w7_b6832.py |     (503, 544) plain (123, 86, 71) painted (123, 86, 71) rule no | (504, 544) plain (117, 82, 67) painted (117, 82, 67) rule no | (505, 544) plain (121, 84, 69) painted (121, 84, 69) rule no
+w7_b6832.py |     (503, 545) plain (129, 91, 75) painted (129, 91, 75) rule no | (504, 545) plain (103, 70, 57) painted (117, 164, 70) rule yes | (505, 545) plain (120, 82, 67) painted (120, 82, 67) rule no
+w7_b6832.py |     (503, 546) plain (133, 97, 80) painted (133, 97, 80) rule no | (504, 546) plain (129, 91, 76) painted (129, 91, 76) rule no | (505, 546) plain (124, 87, 72) painted (124, 87, 72) rule no
+w7_b6832.py |   the px itself passes the rule: yes (painted G over R and B by 47; plain by -33)
+w7_b6832.py |   of its 8 neighbours: pass the rule in the part's own still 0; pass it in any of the 5 parts' stills 0; differ at all from the plain in the part's own still 0; in any part's still 0
+w7_b6832.py |   at the px, painted minus plain (r, g, b): (14, 94, 13); a quarter of flat green over the plain, in the still's own bytes (STATED: not in linear light), would be (77, 116, 43); the painted px minus that: (40, 48, 27)
+w7_b6832.py |   the plain still: the px (103, 70, 57), luma 78.4; its 8 neighbours' mean (124.5, 87.5, 72.1), least (117, 82, 67), greatest (133, 97, 80), luma 90.8 to 105.8; the px minus the mean (-21.5, -17.5, -15.1); the px's luma lies OUTSIDE its neighbours' span
+w7_b6832.py | PX (497, 527) at c3, frame 46, its part: lining
+w7_b6832.py |   plain /dev/shm/mi/b6803/draw2/f46_c3_seat_l20.png (sha f36f01080fceefe5), painted /dev/shm/mi/b6803/draw2/f46_c3_seat_l20.part5.png (sha ff3081679ac53bb7), 1080 x 1080; parts' stills on hand for this cell: [1, 2, 3, 4, 5]
+w7_b6832.py |     (496, 526) plain (110, 78, 64) painted (110, 78, 64) rule no | (497, 526) plain (109, 77, 64) painted (109, 77, 64) rule no | (498, 526) plain (108, 75, 62) painted (108, 75, 62) rule no
+w7_b6832.py |     (496, 527) plain (89, 55, 46) painted (89, 55, 46) rule no | (497, 527) plain (70, 41, 33) painted (85, 156, 45) rule yes | (498, 527) plain (89, 55, 45) painted (89, 55, 45) rule no
+w7_b6832.py |     (496, 528) plain (69, 34, 29) painted (69, 34, 29) rule no | (497, 528) plain (74, 34, 28) painted (74, 34, 28) rule no | (498, 528) plain (78, 41, 34) painted (78, 41, 34) rule no
+w7_b6832.py |   the px itself passes the rule: yes (painted G over R and B by 71; plain by -29)
+w7_b6832.py |   of its 8 neighbours: pass the rule in the part's own still 0; pass it in any of the 5 parts' stills 0; differ at all from the plain in the part's own still 0; in any part's still 0
+w7_b6832.py |   at the px, painted minus plain (r, g, b): (15, 115, 12); a quarter of flat green over the plain, in the still's own bytes (STATED: not in linear light), would be (52, 94, 25); the painted px minus that: (33, 62, 20)
+w7_b6832.py |   the plain still: the px (70, 41, 33), luma 48.8; its 8 neighbours' mean (90.8, 56.1, 46.5), least (69, 34, 28), greatest (110, 78, 64), luma 43.9 to 86.0; the px minus the mean (-20.8, -15.1, -13.5); the px's luma lies inside its neighbours' span
+w7_b6832.py | PX (502, 562) at c3, frame 46, its part: lining
+w7_b6832.py |   plain /dev/shm/mi/b6803/draw2/f46_c3_seat_l20.png (sha f36f01080fceefe5), painted /dev/shm/mi/b6803/draw2/f46_c3_seat_l20.part5.png (sha ff3081679ac53bb7), 1080 x 1080; parts' stills on hand for this cell: [1, 2, 3, 4, 5]
+w7_b6832.py |     (501, 561) plain (133, 97, 83) painted (133, 97, 83) rule no | (502, 561) plain (133, 97, 82) painted (133, 97, 82) rule no | (503, 561) plain (132, 95, 81) painted (132, 95, 81) rule no
+w7_b6832.py |     (501, 562) plain (133, 98, 83) painted (133, 98, 83) rule no | (502, 562) plain (113, 80, 67) painted (125, 167, 80) rule yes | (503, 562) plain (133, 97, 82) painted (133, 97, 82) rule no
+w7_b6832.py |     (501, 563) plain (132, 97, 83) painted (132, 97, 83) rule no | (502, 563) plain (133, 97, 83) painted (133, 97, 83) rule no | (503, 563) plain (133, 97, 83) painted (133, 97, 83) rule no
+w7_b6832.py |   the px itself passes the rule: yes (painted G over R and B by 42; plain by -33)
+w7_b6832.py |   of its 8 neighbours: pass the rule in the part's own still 0; pass it in any of the 5 parts' stills 0; differ at all from the plain in the part's own still 0; in any part's still 0
+w7_b6832.py |   at the px, painted minus plain (r, g, b): (12, 87, 13); a quarter of flat green over the plain, in the still's own bytes (STATED: not in linear light), would be (85, 124, 50); the painted px minus that: (40, 43, 30)
+w7_b6832.py |   the plain still: the px (113, 80, 67), luma 88.4; its 8 neighbours' mean (132.8, 96.9, 82.5), least (132, 95, 81), greatest (133, 98, 83), luma 104.5 to 106.8; the px minus the mean (-19.8, -16.9, -15.5); the px's luma lies OUTSIDE its neighbours' span
+w7_b6832.py | PX (528, 556) at c3, frame 46, its part: lower teeth
+w7_b6832.py |   plain /dev/shm/mi/b6803/draw2/f46_c3_seat_l20.png (sha f36f01080fceefe5), painted /dev/shm/mi/b6803/draw2/f46_c3_seat_l20.part2.png (sha 8119b3159697bce3), 1080 x 1080; parts' stills on hand for this cell: [1, 2, 3, 4, 5]
+w7_b6832.py |     (527, 555) plain (137, 94, 78) painted (137, 94, 78) rule no | (528, 555) plain (143, 99, 83) painted (143, 99, 83) rule no | (529, 555) plain (146, 101, 85) painted (146, 101, 85) rule no
+w7_b6832.py |     (527, 556) plain (119, 81, 67) painted (119, 81, 67) rule no | (528, 556) plain (177, 135, 104) painted (122, 165, 72) rule yes | (529, 556) plain (139, 95, 79) painted (139, 95, 79) rule no
+w7_b6832.py |     (527, 557) plain (117, 80, 67) painted (117, 80, 67) rule no | (528, 557) plain (114, 77, 63) painted (114, 77, 63) rule no | (529, 557) plain (121, 82, 68) painted (121, 82, 68) rule no
+w7_b6832.py |   the px itself passes the rule: yes (painted G over R and B by 43; plain by -42)
+w7_b6832.py |   of its 8 neighbours: pass the rule in the part's own still 0; pass it in any of the 5 parts' stills 0; differ at all from the plain in the part's own still 0; in any part's still 0
+w7_b6832.py |   at the px, painted minus plain (r, g, b): (-55, 30, -32); a quarter of flat green over the plain, in the still's own bytes (STATED: not in linear light), would be (133, 165, 78); the painted px minus that: (-11, 0, -6)
+w7_b6832.py |   the plain still: the px (177, 135, 104), luma 144.0; its 8 neighbours' mean (129.5, 88.6, 73.8), least (114, 77, 63), greatest (146, 101, 85), luma 86.5 to 112.6; the px minus the mean (47.5, 46.4, 30.2); the px's luma lies OUTSIDE its neighbours' span
+w7_b6832.py | PX (472, 535) at c1, frame 20, its part: lining
+w7_b6832.py |   plain /dev/shm/mi/b6777/drawc/f20_c1_seat.png (sha 956c76b810ee62ef), painted /dev/shm/mi/b6777/drawc/f20_c1_seat.part5.png (sha 910bb71c0dc113c9), 1080 x 1080; parts' stills on hand for this cell: [1, 2, 3, 4, 5]
+w7_b6832.py |     (471, 534) plain (157, 112, 96) painted (157, 112, 96) rule no | (472, 534) plain (184, 135, 118) painted (184, 135, 118) rule no | (473, 534) plain (196, 142, 126) painted (196, 142, 126) rule no
+w7_b6832.py |     (471, 535) plain (132, 94, 78) painted (132, 94, 78) rule no | (472, 535) plain (109, 73, 61) painted (122, 165, 73) rule yes | (473, 535) plain (147, 101, 86) painted (147, 101, 86) rule no
+w7_b6832.py |     (471, 536) plain (131, 94, 78) painted (131, 94, 78) rule no | (472, 536) plain (125, 88, 73) painted (125, 88, 73) rule no | (473, 536) plain (125, 87, 72) painted (125, 87, 72) rule no
+w7_b6832.py |   the px itself passes the rule: yes (painted G over R and B by 43; plain by -36)
+w7_b6832.py |   of its 8 neighbours: pass the rule in the part's own still 0; pass it in any of the 5 parts' stills 0; differ at all from the plain in the part's own still 0; in any part's still 0
+w7_b6832.py |   at the px, painted minus plain (r, g, b): (13, 92, 12); a quarter of flat green over the plain, in the still's own bytes (STATED: not in linear light), would be (82, 118, 46); the painted px minus that: (40, 47, 27)
+w7_b6832.py |   the plain still: the px (109, 73, 61), luma 82.4; its 8 neighbours' mean (149.6, 106.6, 90.9), least (125, 87, 72), greatest (196, 142, 126), luma 96.7 to 156.3; the px minus the mean (-40.6, -33.6, -29.9); the px's luma lies OUTSIDE its neighbours' span
+w7_b6832.py | OF 5 PX READ (of 5): the px passes the rule at 5; with no neighbour passing the rule in the part's own still 5; in any part's still 5; with no neighbour differing at all in the part's own still 5; in any part's still 5; neighbours differing in the part's own still, by px: [0, 0, 0, 0, 0]
