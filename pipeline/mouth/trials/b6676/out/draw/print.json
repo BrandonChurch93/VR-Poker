@@ -1,0 +1,2453 @@
+{
+ "asked": {
+  "preset": "night.first",
+  "line": "C6.21",
+  "lastFrameAsked": 52,
+  "want": {
+   "f": 46,
+   "tick": 92,
+   "jaw": 0.35537
+  },
+  "man": "Vince",
+  "tier": "rough",
+  "seed": 1987,
+  "width": 1080,
+  "height": 1080,
+  "seatEye": [
+   0,
+   1.2,
+   0.9
+  ],
+  "headGiven": {
+   "file": "/dev/shm/mi/b6374/draw/vince_tip.rough.glb",
+   "bytes": 3539896,
+   "sha256": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f"
+  },
+  "setsGlbSha256": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f"
+ },
+ "cells": [
+  {
+   "key": "c2_seat_r20",
+   "eye": [
+    0.1471,
+    1.2,
+    0.7645
+   ],
+   "fovDegrees": 70,
+   "plain": "/dev/shm/mi/b6676/draw/c2_seat_r20.png",
+   "plainSha256": "f9b7afe88e933da690d44972d8d78ef520b58a17f6894342d32e1be7282a4bee",
+   "b6374sPlainSha256": "f9b7afe88e933da690d44972d8d78ef520b58a17f6894342d32e1be7282a4bee",
+   "theSameBytesAsB6374sPlain": true
+  },
+  {
+   "key": "c3_seat_l20",
+   "eye": [
+    -0.1471,
+    1.2,
+    1.0355
+   ],
+   "fovDegrees": 70,
+   "plain": "/dev/shm/mi/b6676/draw/c3_seat_l20.png",
+   "plainSha256": "f36f01080fceefe5af195debb90a0900b9cbecc124afbbbb48a9050306e35e00",
+   "b6374sPlainSha256": "f36f01080fceefe5af195debb90a0900b9cbecc124afbbbb48a9050306e35e00",
+   "theSameBytesAsB6374sPlain": true
+  },
+  {
+   "key": "c4_draws_seat",
+   "eye": [
+    0,
+    1.25,
+    0.898
+   ],
+   "fovDegrees": 70,
+   "plain": "/dev/shm/mi/b6676/draw/c4_draws_seat.png",
+   "plainSha256": "243a0a376039c7e7ff3ee815854e9141b3e7c136eecc84d2d3567bbd5aa1b326",
+   "b6374sPlainSha256": "243a0a376039c7e7ff3ee815854e9141b3e7c136eecc84d2d3567bbd5aa1b326",
+   "theSameBytesAsB6374sPlain": true
+  }
+ ],
+ "take": {
+  "sha256": "ee5c6f57bbf8f00fa08c20e53fdb219e0cd4fd1ae274a7d3113cce7dd3bc7c40",
+  "ticks": 1200,
+  "loaded": {
+   "preset": "night.first",
+   "seed": 1987,
+   "ticks": 1200,
+   "frames": 601
+  }
+ },
+ "head": {
+  "mesh": "head",
+  "headMeshesUnderTheMount": 1,
+  "skinned": false,
+  "shapes": 68,
+  "points": 7439,
+  "holdsJawOpen": true,
+  "material": "MeshStandardMaterial"
+ },
+ "firstFrame": {
+  "seconds": 13.913,
+  "endIfEveryFrameTookAsLong": 746.6,
+  "limit": 400
+ },
+ "scan": [
+  {
+   "f": 0,
+   "tick": 0,
+   "action": "idle",
+   "variant": 0,
+   "lineId": null,
+   "jaw": 0
+  },
+  {
+   "f": 1,
+   "tick": 2,
+   "action": "idle",
+   "variant": 0,
+   "lineId": null,
+   "jaw": 0
+  },
+  {
+   "f": 2,
+   "tick": 4,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0
+  },
+  {
+   "f": 3,
+   "tick": 6,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.21928
+  },
+  {
+   "f": 4,
+   "tick": 8,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.25528
+  },
+  {
+   "f": 5,
+   "tick": 10,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.26511
+  },
+  {
+   "f": 6,
+   "tick": 12,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.29346
+  },
+  {
+   "f": 7,
+   "tick": 14,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.34033
+  },
+  {
+   "f": 8,
+   "tick": 16,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.35016
+  },
+  {
+   "f": 9,
+   "tick": 18,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.27553
+  },
+  {
+   "f": 10,
+   "tick": 20,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.22577
+  },
+  {
+   "f": 11,
+   "tick": 22,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.23503
+  },
+  {
+   "f": 12,
+   "tick": 24,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.22461
+  },
+  {
+   "f": 13,
+   "tick": 26,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.31776
+  },
+  {
+   "f": 14,
+   "tick": 28,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.34554
+  },
+  {
+   "f": 15,
+   "tick": 30,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.35421
+  },
+  {
+   "f": 16,
+   "tick": 32,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.30966
+  },
+  {
+   "f": 17,
+   "tick": 34,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.19858
+  },
+  {
+   "f": 18,
+   "tick": 36,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.21015
+  },
+  {
+   "f": 19,
+   "tick": 38,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.20552
+  },
+  {
+   "f": 20,
+   "tick": 40,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.198
+  },
+  {
+   "f": 21,
+   "tick": 42,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.30388
+  },
+  {
+   "f": 22,
+   "tick": 44,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.34033
+  },
+  {
+   "f": 23,
+   "tick": 46,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.35364
+  },
+  {
+   "f": 24,
+   "tick": 48,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.29087
+  },
+  {
+   "f": 25,
+   "tick": 50,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.02964
+  },
+  {
+   "f": 26,
+   "tick": 52,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0
+  },
+  {
+   "f": 27,
+   "tick": 54,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0
+  },
+  {
+   "f": 28,
+   "tick": 56,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0
+  },
+  {
+   "f": 29,
+   "tick": 58,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0
+  },
+  {
+   "f": 30,
+   "tick": 60,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0
+  },
+  {
+   "f": 31,
+   "tick": 62,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.28808
+  },
+  {
+   "f": 32,
+   "tick": 64,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.29867
+  },
+  {
+   "f": 33,
+   "tick": 66,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.20379
+  },
+  {
+   "f": 34,
+   "tick": 68,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.22172
+  },
+  {
+   "f": 35,
+   "tick": 70,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.28016
+  },
+  {
+   "f": 36,
+   "tick": 72,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.29289
+  },
+  {
+   "f": 37,
+   "tick": 74,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.29462
+  },
+  {
+   "f": 38,
+   "tick": 76,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.30677
+  },
+  {
+   "f": 39,
+   "tick": 78,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.35306
+  },
+  {
+   "f": 40,
+   "tick": 80,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.35248
+  },
+  {
+   "f": 41,
+   "tick": 82,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.24544
+  },
+  {
+   "f": 42,
+   "tick": 84,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.24949
+  },
+  {
+   "f": 43,
+   "tick": 86,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.24313
+  },
+  {
+   "f": 44,
+   "tick": 88,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.21246
+  },
+  {
+   "f": 45,
+   "tick": 90,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.33859
+  },
+  {
+   "f": 46,
+   "tick": 92,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.35537
+  },
+  {
+   "f": 47,
+   "tick": 94,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.32876
+  },
+  {
+   "f": 48,
+   "tick": 96,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.198
+  },
+  {
+   "f": 49,
+   "tick": 98,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.198
+  },
+  {
+   "f": 50,
+   "tick": 100,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.198
+  },
+  {
+   "f": 51,
+   "tick": 102,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.21651
+  },
+  {
+   "f": 52,
+   "tick": 104,
+   "action": "idle",
+   "variant": 0,
+   "lineId": "C6.21",
+   "jaw": 0.25759
+  }
+ ],
+ "instantRule": "the action \"laugh\" (50 frames)",
+ "instant": {
+  "f": 46,
+  "tick": 92,
+  "action": "laugh",
+  "variant": 1,
+  "lineId": "C6.21",
+  "jaw": 0.35537
+ },
+ "jawOfThePool": {
+  "least": 0,
+  "greatest": 0.35537,
+  "framesAtTheGreatest": 1,
+  "firstFrameOfThePool": 2,
+  "lastFrameOfThePool": 51
+ },
+ "frame": {
+  "index": 46,
+  "tick": 92
+ },
+ "setup": {
+  "aim": [
+   -0.7625,
+   1.225,
+   0.072
+  ],
+  "rowsOfParts1And2": 882
+ },
+ "depth": {
+  "c2_seat_r20": {
+   "drawsOfTheHeadInTheStill": 1,
+   "theHookIsBack": true,
+   "context": {
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "WebKit WebGL",
+    "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "attributes": {
+     "depth": true,
+     "stencil": false,
+     "antialias": false,
+     "alpha": false
+    },
+    "drawingBuffer": [
+     1080,
+     1080
+    ]
+   },
+   "draws": [
+    {
+     "n": 1,
+     "glErrorBefore": 0,
+     "eye": {
+      "matrixWorld": [
+       0.605750635,
+       -3.46944695e-18,
+       -0.795654553,
+       0,
+       0.0173954169,
+       0.999760975,
+       0.0132435425,
+       0,
+       0.795464372,
+       -0.0218630269,
+       0.605605846,
+       0,
+       0.1471,
+       1.2,
+       0.7645,
+       1
+      ],
+      "matrixWorldInverse": [
+       0.605750635,
+       0.0173954169,
+       0.795464372,
+       0,
+       3.46944695e-18,
+       0.999760975,
+       -0.0218630269,
+       0,
+       -0.795654553,
+       0.0132435425,
+       0.605605846,
+       0,
+       0.519171987,
+       -1.21239672,
+       -0.553762846,
+       1
+      ],
+      "projectionMatrix": [
+       1.42814801,
+       0,
+       0,
+       0,
+       0,
+       1.42814801,
+       0,
+       0,
+       0,
+       0,
+       -1.00166806,
+       -1,
+       0,
+       0,
+       -0.100083403,
+       0
+      ],
+      "position": [
+       0.1471,
+       1.2,
+       0.7645
+      ],
+      "up": [
+       0,
+       1,
+       0
+      ],
+      "fov": 70,
+      "aspect": 1,
+      "near": 0.05,
+      "far": 60,
+      "zoom": 1,
+      "view": null,
+      "filmOffset": 0,
+      "underAParent": null,
+      "headMatrixWorld": [
+       0.603270953,
+       -0.00357333235,
+       -0.797528267,
+       0,
+       0.0242153787,
+       0.999610863,
+       0.0138383731,
+       0,
+       0.797168456,
+       -0.0276607378,
+       0.603122832,
+       0,
+       -0.760600399,
+       1.33210779,
+       0.0717005595,
+       1
+      ],
+      "headModelViewMatrix": [
+       0.99998876,
+       -0.00364042795,
+       -0.00302910698,
+       0,
+       0.00365791643,
+       0.999976437,
+       0.00578855145,
+       0,
+       0.0030078716,
+       -0.00579956574,
+       0.999978566,
+       0,
+       0.00138893594,
+       0.107111266,
+       -1.144495,
+       1
+      ],
+      "pixelRatio": 1
+     },
+     "bound": {
+      "aFramebufferIsBoundForDrawing": true,
+      "theReadOneIsTheSame": true
+     },
+     "ofTheBoundFramebuffer": {
+      "DEPTH_BITS": 24,
+      "STENCIL_BITS": 0,
+      "SAMPLES": 4,
+      "SAMPLE_BUFFERS": 1,
+      "viewport": [
+       0,
+       0,
+       1080,
+       1080
+      ]
+     },
+     "depthState": {
+      "test": true,
+      "func": "LEQUAL (515)",
+      "write": true,
+      "range": [
+       0,
+       1
+      ],
+      "clearValue": 1,
+      "polygonOffsetFill": false,
+      "polygonOffsetFactor": -1,
+      "polygonOffsetUnits": -1,
+      "alphaToCoverage": false,
+      "cullFace": true,
+      "cullFaceMode": "BACK (1029)",
+      "frontFace": "CCW (2305)"
+     },
+     "attachments": {
+      "depth": {
+       "kind": "RENDERBUFFER (36161)",
+       "depthSize": 24,
+       "componentType": "UNSIGNED_NORMALIZED (35863)",
+       "renderbuffer": {
+        "internalFormat": "DEPTH_COMPONENT24 (33190)",
+        "depthSize": 24,
+        "stencilSize": 0,
+        "samples": 4,
+        "width": 1080,
+        "height": 1080
+       },
+       "theRenderbufferBindingPutBack": true
+      },
+      "stencil": {
+       "kind": "NONE (0)"
+      },
+      "colour0": {
+       "kind": "RENDERBUFFER (36161)",
+       "redSize": 16,
+       "componentType": "FLOAT (5126)",
+       "renderbuffer": {
+        "internalFormat": "RGBA16F (34842)",
+        "depthSize": 0,
+        "stencilSize": 0,
+        "samples": 4,
+        "width": 1080,
+        "height": 1080
+       },
+       "theRenderbufferBindingPutBack": true
+      }
+     },
+     "target": {
+      "width": 1080,
+      "height": 1080,
+      "samples": 4,
+      "depthBuffer": true,
+      "stencilBuffer": false,
+      "depthTexture": false,
+      "textureType": 1016,
+      "textureFormat": 1023
+     },
+     "threeHolds": {
+      "keys": [
+       "__webglFramebuffer",
+       "__webglMultisampledFramebuffer",
+       "__webglColorRenderbuffer",
+       "__webglDepthRenderbuffer",
+       "__webglDepthbuffer"
+      ],
+      "theBoundIsItsMultisampledFramebuffer": true,
+      "theBoundIsItsPlainFramebuffer": false,
+      "theDepthAttachmentIsItsDepthRenderbuffer": true
+     },
+     "camera": {
+      "type": "PerspectiveCamera",
+      "near": 0.05,
+      "far": 60,
+      "projection10": -1.00166806,
+      "projection14": -0.100083403,
+      "reversedDepth": false
+     },
+     "renderer": {
+      "logarithmicDepthBuffer": false,
+      "reversedDepthBuffer": false,
+      "maxSamples": 4
+     },
+     "glErrorAfter": 0
+    }
+   ]
+  },
+  "c3_seat_l20": {
+   "drawsOfTheHeadInTheStill": 1,
+   "theHookIsBack": true,
+   "context": {
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "WebKit WebGL",
+    "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "attributes": {
+     "depth": true,
+     "stencil": false,
+     "antialias": false,
+     "alpha": false
+    },
+    "drawingBuffer": [
+     1080,
+     1080
+    ]
+   },
+   "draws": [
+    {
+     "n": 1,
+     "glErrorBefore": 0,
+     "eye": {
+      "matrixWorld": [
+       0.842763497,
+       -8.67361738e-19,
+       -0.538284023,
+       0,
+       0.0117679736,
+       0.999760998,
+       0.0184245085,
+       0,
+       0.538155371,
+       -0.0218620154,
+       0.842562074,
+       0,
+       -0.1471,
+       1.2,
+       1.0355,
+       1
+      ],
+      "matrixWorldInverse": [
+       0.842763497,
+       0.0117679736,
+       0.538155371,
+       0,
+       5.20417043e-18,
+       0.999760998,
+       -0.0218620154,
+       0,
+       -0.538284023,
+       0.0184245085,
+       0.842562074,
+       0,
+       0.681363616,
+       -1.21706071,
+       -0.767075954,
+       1
+      ],
+      "projectionMatrix": [
+       1.42814801,
+       0,
+       0,
+       0,
+       0,
+       1.42814801,
+       0,
+       0,
+       0,
+       0,
+       -1.00166806,
+       -1,
+       0,
+       0,
+       -0.100083403,
+       0
+      ],
+      "position": [
+       -0.1471,
+       1.2,
+       1.0355
+      ],
+      "up": [
+       0,
+       1,
+       0
+      ],
+      "fov": 70,
+      "aspect": 1,
+      "near": 0.05,
+      "far": 60,
+      "zoom": 1,
+      "view": null,
+      "filmOffset": 0,
+      "underAParent": null,
+      "headMatrixWorld": [
+       0.603270953,
+       -0.00357333235,
+       -0.797528267,
+       0,
+       0.0242153787,
+       0.999610863,
+       0.0138383731,
+       0,
+       0.797168456,
+       -0.0276607378,
+       0.603122832,
+       0,
+       -0.760600399,
+       1.33210779,
+       0.0717005595,
+       1
+      ],
+      "headModelViewMatrix": [
+       0.937711461,
+       -0.011167268,
+       -0.347235446,
+       0,
+       0.012958862,
+       0.999911884,
+       0.00283781639,
+       0,
+       0.347173091,
+       -0.00716082772,
+       0.93777363,
+       0,
+       0.00176209875,
+       0.107099027,
+       -1.14510753,
+       1
+      ],
+      "pixelRatio": 1
+     },
+     "bound": {
+      "aFramebufferIsBoundForDrawing": true,
+      "theReadOneIsTheSame": true
+     },
+     "ofTheBoundFramebuffer": {
+      "DEPTH_BITS": 24,
+      "STENCIL_BITS": 0,
+      "SAMPLES": 4,
+      "SAMPLE_BUFFERS": 1,
+      "viewport": [
+       0,
+       0,
+       1080,
+       1080
+      ]
+     },
+     "depthState": {
+      "test": true,
+      "func": "LEQUAL (515)",
+      "write": true,
+      "range": [
+       0,
+       1
+      ],
+      "clearValue": 1,
+      "polygonOffsetFill": false,
+      "polygonOffsetFactor": -1,
+      "polygonOffsetUnits": -1,
+      "alphaToCoverage": false,
+      "cullFace": true,
+      "cullFaceMode": "BACK (1029)",
+      "frontFace": "CCW (2305)"
+     },
+     "attachments": {
+      "depth": {
+       "kind": "RENDERBUFFER (36161)",
+       "depthSize": 24,
+       "componentType": "UNSIGNED_NORMALIZED (35863)",
+       "renderbuffer": {
+        "internalFormat": "DEPTH_COMPONENT24 (33190)",
+        "depthSize": 24,
+        "stencilSize": 0,
+        "samples": 4,
+        "width": 1080,
+        "height": 1080
+       },
+       "theRenderbufferBindingPutBack": true
+      },
+      "stencil": {
+       "kind": "NONE (0)"
+      },
+      "colour0": {
+       "kind": "RENDERBUFFER (36161)",
+       "redSize": 16,
+       "componentType": "FLOAT (5126)",
+       "renderbuffer": {
+        "internalFormat": "RGBA16F (34842)",
+        "depthSize": 0,
+        "stencilSize": 0,
+        "samples": 4,
+        "width": 1080,
+        "height": 1080
+       },
+       "theRenderbufferBindingPutBack": true
+      }
+     },
+     "target": {
+      "width": 1080,
+      "height": 1080,
+      "samples": 4,
+      "depthBuffer": true,
+      "stencilBuffer": false,
+      "depthTexture": false,
+      "textureType": 1016,
+      "textureFormat": 1023
+     },
+     "threeHolds": {
+      "keys": [
+       "__webglFramebuffer",
+       "__webglMultisampledFramebuffer",
+       "__webglColorRenderbuffer",
+       "__webglDepthRenderbuffer",
+       "__webglDepthbuffer"
+      ],
+      "theBoundIsItsMultisampledFramebuffer": true,
+      "theBoundIsItsPlainFramebuffer": false,
+      "theDepthAttachmentIsItsDepthRenderbuffer": true
+     },
+     "camera": {
+      "type": "PerspectiveCamera",
+      "near": 0.05,
+      "far": 60,
+      "projection10": -1.00166806,
+      "projection14": -0.100083403,
+      "reversedDepth": false
+     },
+     "renderer": {
+      "logarithmicDepthBuffer": false,
+      "reversedDepthBuffer": false,
+      "maxSamples": 4
+     },
+     "glErrorAfter": 0
+    }
+   ]
+  },
+  "c4_draws_seat": {
+   "drawsOfTheHeadInTheStill": 1,
+   "theHookIsBack": true,
+   "context": {
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "WebKit WebGL",
+    "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "attributes": {
+     "depth": true,
+     "stencil": false,
+     "antialias": false,
+     "alpha": false
+    },
+    "drawingBuffer": [
+     1080,
+     1080
+    ]
+   },
+   "draws": [
+    {
+     "n": 1,
+     "glErrorBefore": 0,
+     "eye": {
+      "matrixWorld": [
+       0.734786392,
+       0,
+       -0.678298576,
+       0,
+       -0.0150811549,
+       0.999752799,
+       -0.0163370937,
+       0,
+       0.6781309,
+       0.0222338,
+       0.734604752,
+       0,
+       0,
+       1.25,
+       0.898,
+       1
+      ],
+      "matrixWorldInverse": [
+       0.734786392,
+       -0.0150811549,
+       0.6781309,
+       0,
+       0,
+       0.999752799,
+       0.0222338,
+       0,
+       -0.678298576,
+       -0.0163370937,
+       0.734604752,
+       0,
+       0.609112121,
+       -1.23502029,
+       -0.687467317,
+       1
+      ],
+      "projectionMatrix": [
+       1.42814801,
+       0,
+       0,
+       0,
+       0,
+       1.42814801,
+       0,
+       0,
+       0,
+       0,
+       -1.00166806,
+       -1,
+       0,
+       0,
+       -0.100083403,
+       0
+      ],
+      "position": [
+       0,
+       1.25,
+       0.898
+      ],
+      "up": [
+       0,
+       1,
+       0
+      ],
+      "fov": 70,
+      "aspect": 1,
+      "near": 0.05,
+      "far": 60,
+      "zoom": 1,
+      "view": null,
+      "filmOffset": 0,
+      "underAParent": null,
+      "headMatrixWorld": [
+       0.603270953,
+       -0.00357333235,
+       -0.797528267,
+       0,
+       0.0242153787,
+       0.999610863,
+       0.0138383731,
+       0,
+       0.797168456,
+       -0.0276607378,
+       0.603122832,
+       0,
+       -0.760600399,
+       1.33210779,
+       0.0717005595,
+       1
+      ],
+      "headModelViewMatrix": [
+       0.984237575,
+       0.000358822304,
+       -0.176850829,
+       0,
+       0.00840658193,
+       0.998772483,
+       0.0488120792,
+       0,
+       0.176651176,
+       -0.0495293952,
+       0.983026457,
+       0,
+       0.00159891131,
+       0.107057556,
+       -1.12096456,
+       1
+      ],
+      "pixelRatio": 1
+     },
+     "bound": {
+      "aFramebufferIsBoundForDrawing": true,
+      "theReadOneIsTheSame": true
+     },
+     "ofTheBoundFramebuffer": {
+      "DEPTH_BITS": 24,
+      "STENCIL_BITS": 0,
+      "SAMPLES": 4,
+      "SAMPLE_BUFFERS": 1,
+      "viewport": [
+       0,
+       0,
+       1080,
+       1080
+      ]
+     },
+     "depthState": {
+      "test": true,
+      "func": "LEQUAL (515)",
+      "write": true,
+      "range": [
+       0,
+       1
+      ],
+      "clearValue": 1,
+      "polygonOffsetFill": false,
+      "polygonOffsetFactor": -1,
+      "polygonOffsetUnits": -1,
+      "alphaToCoverage": false,
+      "cullFace": true,
+      "cullFaceMode": "BACK (1029)",
+      "frontFace": "CCW (2305)"
+     },
+     "attachments": {
+      "depth": {
+       "kind": "RENDERBUFFER (36161)",
+       "depthSize": 24,
+       "componentType": "UNSIGNED_NORMALIZED (35863)",
+       "renderbuffer": {
+        "internalFormat": "DEPTH_COMPONENT24 (33190)",
+        "depthSize": 24,
+        "stencilSize": 0,
+        "samples": 4,
+        "width": 1080,
+        "height": 1080
+       },
+       "theRenderbufferBindingPutBack": true
+      },
+      "stencil": {
+       "kind": "NONE (0)"
+      },
+      "colour0": {
+       "kind": "RENDERBUFFER (36161)",
+       "redSize": 16,
+       "componentType": "FLOAT (5126)",
+       "renderbuffer": {
+        "internalFormat": "RGBA16F (34842)",
+        "depthSize": 0,
+        "stencilSize": 0,
+        "samples": 4,
+        "width": 1080,
+        "height": 1080
+       },
+       "theRenderbufferBindingPutBack": true
+      }
+     },
+     "target": {
+      "width": 1080,
+      "height": 1080,
+      "samples": 4,
+      "depthBuffer": true,
+      "stencilBuffer": false,
+      "depthTexture": false,
+      "textureType": 1016,
+      "textureFormat": 1023
+     },
+     "threeHolds": {
+      "keys": [
+       "__webglFramebuffer",
+       "__webglMultisampledFramebuffer",
+       "__webglColorRenderbuffer",
+       "__webglDepthRenderbuffer",
+       "__webglDepthbuffer"
+      ],
+      "theBoundIsItsMultisampledFramebuffer": true,
+      "theBoundIsItsPlainFramebuffer": false,
+      "theDepthAttachmentIsItsDepthRenderbuffer": true
+     },
+     "camera": {
+      "type": "PerspectiveCamera",
+      "near": 0.05,
+      "far": 60,
+      "projection10": -1.00166806,
+      "projection14": -0.100083403,
+      "reversedDepth": false
+     },
+     "renderer": {
+      "logarithmicDepthBuffer": false,
+      "reversedDepthBuffer": false,
+      "maxSamples": 4
+     },
+     "glErrorAfter": 0
+    }
+   ]
+  }
+ },
+ "eyeRead": {
+  "c2_seat_r20": {
+   "made": {
+    "how": "MADE from setCamera's arguments with the page's own matrix class (lookAt, up 0 1 0; makePerspective, aspect 1, near 0.05, far 100)",
+    "matrixWorld": [
+     0.6057506353957597,
+     0,
+     -0.7956545530050296,
+     0,
+     0.017395416924149486,
+     0.9997609754602312,
+     0.013243542458194283,
+     0,
+     0.7954643720416826,
+     -0.021863026936062194,
+     0.6056058461289195,
+     0,
+     0.1471,
+     1.2,
+     0.7645,
+     1
+    ],
+    "projectionMatrix": [
+     1.4281480067421146,
+     0,
+     0,
+     0,
+     0,
+     1.4281480067421146,
+     0,
+     0,
+     0,
+     0,
+     -1.001000500250125,
+     -1,
+     0,
+     0,
+     -0.10005002501250625,
+     0
+    ]
+   },
+   "positionApart": [
+    0,
+    0,
+    0
+   ],
+   "matrixWorldGreatestApart": 1.1102230246251565e-16,
+   "projectionGreatestApartBut10And14": 0,
+   "modelViewGreatestApartFromInverseTimesHead": 0,
+   "rows": 24,
+   "pxGreatestApart": 2.2737367544323206e-13,
+   "pxGreatestApartRow": 1062,
+   "pxMeanApart": 7.815970093361102e-14,
+   "points": [
+    {
+     "row": 1916,
+     "read": [
+      504.5126,
+      528.3467
+     ],
+     "made": [
+      504.5126,
+      528.3467
+     ],
+     "apart": 5.684e-14
+    },
+    {
+     "row": 1706,
+     "read": [
+      502.901,
+      528.4482
+     ],
+     "made": [
+      502.901,
+      528.4482
+     ],
+     "apart": 0
+    },
+    {
+     "row": 1704,
+     "read": [
+      496.9788,
+      529.1013
+     ],
+     "made": [
+      496.9788,
+      529.1013
+     ],
+     "apart": 5.684e-14
+    },
+    {
+     "row": 1778,
+     "read": [
+      521.6633,
+      551.0589
+     ],
+     "made": [
+      521.6633,
+      551.0589
+     ],
+     "apart": 1.137e-13
+    },
+    {
+     "row": 1788,
+     "read": [
+      518.5997,
+      549.6824
+     ],
+     "made": [
+      518.5997,
+      549.6824
+     ],
+     "apart": 0
+    },
+    {
+     "row": 1779,
+     "read": [
+      526.0541,
+      551.6525
+     ],
+     "made": [
+      526.0541,
+      551.6525
+     ],
+     "apart": 1.137e-13
+    },
+    {
+     "row": 1712,
+     "read": [
+      495.8957,
+      528.5534
+     ],
+     "made": [
+      495.8957,
+      528.5534
+     ],
+     "apart": 5.684e-14
+    },
+    {
+     "row": 1716,
+     "read": [
+      502.4501,
+      528.6247
+     ],
+     "made": [
+      502.4501,
+      528.6247
+     ],
+     "apart": 5.684e-14
+    },
+    {
+     "row": 68,
+     "read": [
+      496.1896,
+      525.6953
+     ],
+     "made": [
+      496.1896,
+      525.6953
+     ],
+     "apart": 1.137e-13
+    },
+    {
+     "row": 6782,
+     "read": [
+      494.3308,
+      526.5213
+     ],
+     "made": [
+      494.3308,
+      526.5213
+     ],
+     "apart": 0
+    },
+    {
+     "row": 1757,
+     "read": [
+      513.0523,
+      553.0167
+     ],
+     "made": [
+      513.0523,
+      553.0167
+     ],
+     "apart": 1.137e-13
+    },
+    {
+     "row": 1785,
+     "read": [
+      519.1613,
+      557.7308
+     ],
+     "made": [
+      519.1613,
+      557.7308
+     ],
+     "apart": 1.137e-13
+    },
+    {
+     "row": 1784,
+     "read": [
+      519.4064,
+      556.3909
+     ],
+     "made": [
+      519.4064,
+      556.3909
+     ],
+     "apart": 1.137e-13
+    },
+    {
+     "row": 0,
+     "read": [
+      539.5872,
+      534.6184
+     ],
+     "made": [
+      539.5872,
+      534.6184
+     ],
+     "apart": 1.137e-13
+    },
+    {
+     "row": 1062,
+     "read": [
+      578.5704,
+      462.0275
+     ],
+     "made": [
+      578.5704,
+      462.0275
+     ],
+     "apart": 2.274e-13
+    },
+    {
+     "row": 2125,
+     "read": [
+      607.0959,
+      424.2501
+     ],
+     "made": [
+      607.0959,
+      424.2501
+     ],
+     "apart": 1.137e-13
+    },
+    {
+     "row": 3187,
+     "read": [
+      583.2407,
+      453.4164
+     ],
+     "made": [
+      583.2407,
+      453.4164
+     ],
+     "apart": 1.137e-13
+    },
+    {
+     "row": 4250,
+     "read": [
+      615.7803,
+      431.7373
+     ],
+     "made": [
+      615.7803,
+      431.7373
+     ],
+     "apart": 5.684e-14
+    },
+    {
+     "row": 5312,
+     "read": [
+      564.2811,
+      556.4004
+     ],
+     "made": [
+      564.2811,
+      556.4004
+     ],
+     "apart": 0
+    },
+    {
+     "row": 6375,
+     "read": [
+      613.7065,
+      459.5839
+     ],
+     "made": [
+      613.7065,
+      459.5839
+     ],
+     "apart": 0
+    },
+    {
+     "row": 7438,
+     "read": [
+      560.9446,
+      373.1448
+     ],
+     "made": [
+      560.9446,
+      373.1448
+     ],
+     "apart": 1.137e-13
+    },
+    {
+     "row": 531,
+     "read": [
+      520.7631,
+      449.0322
+     ],
+     "made": [
+      520.7631,
+      449.0322
+     ],
+     "apart": 1.137e-13
+    },
+    {
+     "row": 1593,
+     "read": [
+      522.9292,
+      505.039
+     ],
+     "made": [
+      522.9292,
+      505.039
+     ],
+     "apart": 0
+    },
+    {
+     "row": 2124,
+     "read": [
+      601.7437,
+      417.078
+     ],
+     "made": [
+      601.7437,
+      417.078
+     ],
+     "apart": 1.137e-13
+    }
+   ]
+  },
+  "c3_seat_l20": {
+   "made": {
+    "how": "MADE from setCamera's arguments with the page's own matrix class (lookAt, up 0 1 0; makePerspective, aspect 1, near 0.05, far 100)",
+    "matrixWorld": [
+     0.8427634965055035,
+     0,
+     -0.5382840225734165,
+     0,
+     0.011767973597698985,
+     0.9997609975799777,
+     0.018424508549533595,
+     0,
+     0.538155371389362,
+     -0.02186201541230764,
+     0.8425620739903321,
+     0,
+     -0.1471,
+     1.2,
+     1.0355,
+     1
+    ],
+    "projectionMatrix": [
+     1.4281480067421146,
+     0,
+     0,
+     0,
+     0,
+     1.4281480067421146,
+     0,
+     0,
+     0,
+     0,
+     -1.001000500250125,
+     -1,
+     0,
+     0,
+     -0.10005002501250625,
+     0
+    ]
+   },
+   "positionApart": [
+    0,
+    0,
+    0
+   ],
+   "matrixWorldGreatestApart": 2.220446049250313e-16,
+   "projectionGreatestApartBut10And14": 0,
+   "modelViewGreatestApartFromInverseTimesHead": 0,
+   "rows": 24,
+   "pxGreatestApart": 3.8131724593878115e-13,
+   "pxGreatestApartRow": 6375,
+   "pxMeanApart": 1.994512455888108e-13,
+   "points": [
+    {
+     "row": 1916,
+     "read": [
+      510.2828,
+      527.9155
+     ],
+     "made": [
+      510.2828,
+      527.9155
+     ],
+     "apart": 1.608e-13
+    },
+    {
+     "row": 1706,
+     "read": [
+      507.2961,
+      527.9879
+     ],
+     "made": [
+      507.2961,
+      527.9879
+     ],
+     "apart": 1.608e-13
+    },
+    {
+     "row": 1704,
+     "read": [
+      497.2702,
+      528.5479
+     ],
+     "made": [
+      497.2702,
+      528.5479
+     ],
+     "apart": 1.608e-13
+    },
+    {
+     "row": 1778,
+     "read": [
+      531.3952,
+      551.0222
+     ],
+     "made": [
+      531.3952,
+      551.0222
+     ],
+     "apart": 2.542e-13
+    },
+    {
+     "row": 1788,
+     "read": [
+      527.5039,
+      549.6256
+     ],
+     "made": [
+      527.5039,
+      549.6256
+     ],
+     "apart": 2.542e-13
+    },
+    {
+     "row": 1779,
+     "read": [
+      537.1048,
+      551.6317
+     ],
+     "made": [
+      537.1048,
+      551.6317
+     ],
+     "apart": 1.608e-13
+    },
+    {
+     "row": 1712,
+     "read": [
+      497.1113,
+      527.9809
+     ],
+     "made": [
+      497.1113,
+      527.9809
+     ],
+     "apart": 2.344e-13
+    },
+    {
+     "row": 1716,
+     "read": [
+      509.2532,
+      528.1771
+     ],
+     "made": [
+      509.2532,
+      528.1771
+     ],
+     "apart": 1.608e-13
+    },
+    {
+     "row": 68,
+     "read": [
+      498.9536,
+      525.0806
+     ],
+     "made": [
+      498.9536,
+      525.0806
+     ],
+     "apart": 2.542e-13
+    },
+    {
+     "row": 6782,
+     "read": [
+      494.7952,
+      525.8801
+     ],
+     "made": [
+      494.7952,
+      525.8801
+     ],
+     "apart": 1.608e-13
+    },
+    {
+     "row": 1757,
+     "read": [
+      521.8478,
+      552.9759
+     ],
+     "made": [
+      521.8478,
+      552.9759
+     ],
+     "apart": 1.608e-13
+    },
+    {
+     "row": 1785,
+     "read": [
+      528.9611,
+      557.7363
+     ],
+     "made": [
+      528.9611,
+      557.7363
+     ],
+     "apart": 2.542e-13
+    },
+    {
+     "row": 1784,
+     "read": [
+      530.0377,
+      556.3868
+     ],
+     "made": [
+      530.0377,
+      556.3868
+     ],
+     "apart": 2.542e-13
+    },
+    {
+     "row": 0,
+     "read": [
+      553.4403,
+      534.6855
+     ],
+     "made": [
+      553.4403,
+      534.6855
+     ],
+     "apart": 1.137e-13
+    },
+    {
+     "row": 1062,
+     "read": [
+      583.8596,
+      463.8159
+     ],
+     "made": [
+      583.8596,
+      463.8159
+     ],
+     "apart": 1.137e-13
+    },
+    {
+     "row": 2125,
+     "read": [
+      585.7364,
+      427.6489
+     ],
+     "made": [
+      585.7364,
+      427.6489
+     ],
+     "apart": 2.542e-13
+    },
+    {
+     "row": 3187,
+     "read": [
+      579.3611,
+      455.369
+     ],
+     "made": [
+      579.3611,
+      455.369
+     ],
+     "apart": 2.05e-13
+    },
+    {
+     "row": 4250,
+     "read": [
+      590.4495,
+      435.3174
+     ],
+     "made": [
+      590.4495,
+      435.3174
+     ],
+     "apart": 1.608e-13
+    },
+    {
+     "row": 5312,
+     "read": [
+      558.6762,
+      556.4043
+     ],
+     "made": [
+      558.6762,
+      556.4043
+     ],
+     "apart": 1.608e-13
+    },
+    {
+     "row": 6375,
+     "read": [
+      579.7438,
+      462.0867
+     ],
+     "made": [
+      579.7438,
+      462.0867
+     ],
+     "apart": 3.813e-13
+    },
+    {
+     "row": 7438,
+     "read": [
+      565.2813,
+      375.0992
+     ],
+     "made": [
+      565.2813,
+      375.0992
+     ],
+     "apart": 1.608e-13
+    },
+    {
+     "row": 531,
+     "read": [
+      530.6295,
+      448.3229
+     ],
+     "made": [
+      530.6295,
+      448.3229
+     ],
+     "apart": 1.608e-13
+    },
+    {
+     "row": 1593,
+     "read": [
+      542.527,
+      504.8665
+     ],
+     "made": [
+      542.527,
+      504.8665
+     ],
+     "apart": 2.842e-13
+    },
+    {
+     "row": 2124,
+     "read": [
+      584.6932,
+      420.4621
+     ],
+     "made": [
+      584.6932,
+      420.4621
+     ],
+     "apart": 1.608e-13
+    }
+   ]
+  },
+  "c4_draws_seat": {
+   "made": {
+    "how": "MADE from setCamera's arguments with the page's own matrix class (lookAt, up 0 1 0; makePerspective, aspect 1, near 0.05, far 100)",
+    "matrixWorld": [
+     0.7347863918987246,
+     0,
+     -0.6782985760566312,
+     0,
+     -0.015081154872348198,
+     0.9997527985147543,
+     -0.016337093671553594,
+     0,
+     0.6781308996411902,
+     0.02223379998823567,
+     0.7346047516113091,
+     0,
+     0,
+     1.25,
+     0.898,
+     1
+    ],
+    "projectionMatrix": [
+     1.4281480067421146,
+     0,
+     0,
+     0,
+     0,
+     1.4281480067421146,
+     0,
+     0,
+     0,
+     0,
+     -1.001000500250125,
+     -1,
+     0,
+     0,
+     -0.10005002501250625,
+     0
+    ]
+   },
+   "positionApart": [
+    0,
+    0,
+    0
+   ],
+   "matrixWorldGreatestApart": 1.1102230246251565e-16,
+   "projectionGreatestApartBut10And14": 0,
+   "modelViewGreatestApartFromInverseTimesHead": 0,
+   "rows": 24,
+   "pxGreatestApart": 3.595093471822542e-13,
+   "pxGreatestApartRow": 2125,
+   "pxMeanApart": 2.1473815957502052e-13,
+   "points": [
+    {
+     "row": 1916,
+     "read": [
+      506.2346,
+      528.7111
+     ],
+     "made": [
+      506.2346,
+      528.7111
+     ],
+     "apart": 3.458e-13
+    },
+    {
+     "row": 1706,
+     "read": [
+      503.8711,
+      528.6355
+     ],
+     "made": [
+      503.8711,
+      528.6355
+     ],
+     "apart": 1.271e-13
+    },
+    {
+     "row": 1704,
+     "read": [
+      495.6766,
+      528.7731
+     ],
+     "made": [
+      495.6766,
+      528.7731
+     ],
+     "apart": 2.344e-13
+    },
+    {
+     "row": 1778,
+     "read": [
+      526.0294,
+      552.482
+     ],
+     "made": [
+      526.0294,
+      552.482
+     ],
+     "apart": 2.542e-13
+    },
+    {
+     "row": 1788,
+     "read": [
+      522.4364,
+      550.9719
+     ],
+     "made": [
+      522.4364,
+      550.9719
+     ],
+     "apart": 2.274e-13
+    },
+    {
+     "row": 1779,
+     "read": [
+      531.2474,
+      553.2572
+     ],
+     "made": [
+      531.2474,
+      553.2572
+     ],
+     "apart": 3.411e-13
+    },
+    {
+     "row": 1712,
+     "read": [
+      495.0203,
+      528.325
+     ],
+     "made": [
+      495.0203,
+      528.325
+     ],
+     "apart": 2.542e-13
+    },
+    {
+     "row": 1716,
+     "read": [
+      504.6227,
+      529.1224
+     ],
+     "made": [
+      504.6227,
+      529.1224
+     ],
+     "apart": 1.608e-13
+    },
+    {
+     "row": 68,
+     "read": [
+      496.0965,
+      525.5814
+     ],
+     "made": [
+      496.0965,
+      525.5814
+     ],
+     "apart": 1.608e-13
+    },
+    {
+     "row": 6782,
+     "read": [
+      493.0186,
+      526.1361
+     ],
+     "made": [
+      493.0186,
+      526.1361
+     ],
+     "apart": 1.608e-13
+    },
+    {
+     "row": 1757,
+     "read": [
+      516.6467,
+      554.3686
+     ],
+     "made": [
+      516.6467,
+      554.3686
+     ],
+     "apart": 1.137e-13
+    },
+    {
+     "row": 1785,
+     "read": [
+      523.4818,
+      559.2974
+     ],
+     "made": [
+      523.4818,
+      559.2974
+     ],
+     "apart": 2.542e-13
+    },
+    {
+     "row": 1784,
+     "read": [
+      524.1581,
+      558.0375
+     ],
+     "made": [
+      524.1581,
+      558.0375
+     ],
+     "apart": 1.608e-13
+    },
+    {
+     "row": 0,
+     "read": [
+      546.7036,
+      536.3188
+     ],
+     "made": [
+      546.7036,
+      536.3188
+     ],
+     "apart": 2.274e-13
+    },
+    {
+     "row": 1062,
+     "read": [
+      582.7995,
+      461.9886
+     ],
+     "made": [
+      582.7995,
+      461.9886
+     ],
+     "apart": 1.705e-13
+    },
+    {
+     "row": 2125,
+     "read": [
+      598.4533,
+      420.9894
+     ],
+     "made": [
+      598.4533,
+      420.9894
+     ],
+     "apart": 3.595e-13
+    },
+    {
+     "row": 3187,
+     "read": [
+      582.8508,
+      452.1489
+     ],
+     "made": [
+      582.8508,
+      452.1489
+     ],
+     "apart": 1.608e-13
+    },
+    {
+     "row": 4250,
+     "read": [
+      605.313,
+      428.3682
+     ],
+     "made": [
+      605.313,
+      428.3682
+     ],
+     "apart": 2.542e-13
+    },
+    {
+     "row": 5312,
+     "read": [
+      562.1559,
+      555.971
+     ],
+     "made": [
+      562.1559,
+      555.971
+     ],
+     "apart": 1.608e-13
+    },
+    {
+     "row": 6375,
+     "read": [
+      598.5278,
+      455.3041
+     ],
+     "made": [
+      598.5278,
+      455.3041
+     ],
+     "apart": 2.842e-13
+    },
+    {
+     "row": 7438,
+     "read": [
+      564.1141,
+      370.1735
+     ],
+     "made": [
+      564.1141,
+      370.1735
+     ],
+     "apart": 1.608e-13
+    },
+    {
+     "row": 531,
+     "read": [
+      525.0786,
+      447.8045
+     ],
+     "made": [
+      525.0786,
+      447.8045
+     ],
+     "apart": 2.05e-13
+    },
+    {
+     "row": 1593,
+     "read": [
+      532.3708,
+      506.7106
+     ],
+     "made": [
+      532.3708,
+      506.7106
+     ],
+     "apart": 1.705e-13
+    },
+    {
+     "row": 2124,
+     "read": [
+      595.2064,
+      414.0718
+     ],
+     "made": [
+      595.2064,
+      414.0718
+     ],
+     "apart": 2.05e-13
+    }
+   ]
+  }
+ },
+ "headAsks": [
+  "/assets/men/vince-head.rough.glb"
+ ],
+ "sound": [
+  {
+   "path": "/audio/opus/voice/B2.r01.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/D1.r01.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/D1.r03.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/D2.r02.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  },
+  {
+   "path": "/audio/opus/voice/D2.106.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.01.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  },
+  {
+   "path": "/audio/opus/voice/F1.02.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  },
+  {
+   "path": "/audio/opus/voice/F1.03.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.04.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.05.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  },
+  {
+   "path": "/audio/opus/voice/F1.06.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  },
+  {
+   "path": "/audio/opus/voice/F1.08.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  },
+  {
+   "path": "/audio/opus/voice/F1.16.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  },
+  {
+   "path": "/audio/opus/voice/G5.r01.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/C6.21.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/C8.r01.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/D2.r01.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/D2.r04.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.18.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.19.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.20.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.22.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.23.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.24.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.25.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.26.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.27.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.29.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/G5.r02.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/B6.r01.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/C10.r01.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/D1.r02.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.31.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.32.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.33.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.34.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.35.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.45.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  }
+ ],
+ "notes": [],
+ "seconds": 239
+}
