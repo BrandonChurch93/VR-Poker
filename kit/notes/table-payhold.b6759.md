@@ -88,3 +88,16 @@ that payment: up to 120 ticks against 32 to 43 today. Not run; no night with tha
 Step 5 (the strip): not drawn. Step 7: the scratch commit is not named to the men's builder by me.
 The one line to the owner of src/core/world.ts: the owner's address is UNKNOWN to me; the line is in my
 mail to the lead. m by a read of its own; Sal's two rows' cause; Vince's ante's let go; seed 1.
+
+## 6. Sal's two rows: why they go alone early (BY FILE and BY SUM; no run)
+
+BY FILE: a stamped thing whose man's `actionSince` is no longer the stamp's is cut on that tick
+(src/scenes/table/handsteps.ts, `stampMen`, the last line of its loop); a cut before the let go makes the
+thing go alone from where it was (`placeOnMove`). The trial changes neither line.
+BY SUM on the trial's rows: Sal's ante began 16 ticks before the stamp and the stack goes alone from tick 9
+after it: his "ante" was replaced 25 ticks after it began. His call: the same, 16 and 9, 25 ticks. On the
+standing top his ante with no top-up beside it keeps its action 52 ticks or more (let go 55 after the stamp,
+begun 3 after it). So beside a top-up Sal's paying action is replaced after 25 ticks, 5 after its touch.
+Which action replaces it, and where that is said (Sal's files or the men's queue): NOT READ; it needs one
+read of a night's span of about 17 s, over the ten seconds a read may take without a word.
+Vince and Donnie: the four payments ride to their let go (rode 25, 25, 33, 25 ticks): no cut on the six read.
