@@ -7357,3 +7357,9 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Papers: kit/notes/whole_game_join_tools/b6986/ rows3.07307998.print.txt (44 lines), rows3.07307998.record.json (commit 07307998, changes "", 6 START lines), seq34.07307998.log.txt, seq35.07307998.log.txt, placer_start1_0731.07307998.log.txt, placer_alone_0838.07307998.log.txt.
 - MEASURED 8:40 AM (`git ls-remote origin agent/whole-game-upper agent/whole-game-upper-unread-2`, 2 lines): agent/whole-game-upper 0743e0b4; the unread line 07307998. NOT LAID.
 - Not read by me on Z133: the unit whole (1 start, about 14,850 s; waits for the lead's word, B7018 (3)); the browser whole (the third reader's, running). HOLD.
+
+### Heartbeat: HOLD; (1872) sent (clock read 8:56:58 AM MT Dec 12; root free 1,743 MB)
+- (1872) to the lead at 8:40 AM: the papers at d2e8fa9cce8c0f155627f8fccbf43bb8a7cbead8; the third reader's 9 red rows ON THE LIST; I hold.
+- Nothing of mine runs (0 vitest at 8:44, 8:47, 8:50, 8:54 AM); the standing tree at the tip 0743e0b4 with its dist; chain alive, idle.
+- MEASURED watch reads 8:44:13, 8:47:29, 8:50:45, 8:54:01, 8:57 AM (`git ls-remote origin agent/whole-game-upper agent/whole-game-upper-unread-2`, 2 lines each): agent/whole-game-upper 0743e0b4; the unread line 07307998. NOT LAID. Root 1,743 MB each.
+- No mail in since 8:34 AM. The unit whole on Z133 waits for the lead's word (B7018 (3)).
