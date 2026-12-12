@@ -2248,3 +2248,26 @@ one by file.
 4. Steps 6 to 9 (lines 1207 to 1210): the wrist 742.4, 717.3, 667.2 and 617.5 mm out, 119.8 to 65.1 mm under the felt's top, outside 600 mm; the pads there are NOT READ (not drawn on the night read).
 5. BY SUM, with no drawn case: steps 10 and 11 (lines 1211, 1212) put the wrist itself between the built skins, 568.1 mm out and 43.3 mm under the felt's top, then 519.3 mm out and 21.4 mm under; step 12 (line 1213) 471.1 mm out, 0.4 mm over; the grab's step 14 (line 1215) 435.7 mm out, 51.8 mm over.
 6. Why 10 and 11 are not drawn: his top up is ordered only with the payment that needed it (src/game/game.ts lines 1201 to 1209) and the run is squeezed (src/scenes/sal/puppet/system.ts lines 734 to 739), so it is 24 ticks, steps 0 to 5, before the payment cuts it. Nothing is mended; no cause is named beyond these files.
+
+### 41.1 (B6966 (2)): Vince's top-up clip by the same sum, by python and by file, no start. FORECAST pushed first
+- Set right first: at 5:02 AM I wrote that no print of mine holds Vince's seat. That was wrong. Two prints of
+  mine hold his drawn wrist through 24 ticks of his top up: /dev/shm/b6759/h.s1987.VinceAnte.out.txt (3:54 AM)
+  and h.s1987.VinceCall.out.txt (3:56 AM), both on the men's scratch 37c5b713, seed 1987, ticks 68,305 to
+  68,425 and 93,670 to 93,790. I have read of them so far only the count of top-up lines (24 each) and the
+  idle wrist's line. They are of 37c5b713, not of 0743e0b4; the sum below is said with that.
+- The road: the wrist of each of the 26 steps reckoned from src/scenes/vince/built/arms.json alone
+  ("vince.action.top-up-his-money.1", from line 849), laid on the print's drawn hand_R of the drawn steps by
+  one turn about the plumb line and one shift; second road for the body's place: src/scenes/vince/built/man.ts
+  lines 730 to 732 (root at his seat, turned to the table). Then each step's wrist on the plumb line of the
+  built table's skins (table.rough.glb, table.film.glb), as b6950.wristin.py did for Donnie.
+- FORECAST:
+  (a) the reckoned wrist lies on the drawn hand_R of the drawn steps within 1.0 mm at the worst (8 in 10);
+  (b) the drawn steps before the payment cuts the run are 0 to 5, 24 ticks, in both prints (9 in 10);
+  (c) the fitted body stands within 10 mm of his seat by the file and within 1 degree of its turn (7 in 10);
+  (d) on one or more of the 26 steps the wrist is under the felt's top 740.0 mm (7 in 10);
+  (e) on one or more of the 26 steps the wrist is between the topmost and lowest skin of the built table
+      (5 in 10); on the drawn steps 0 to 5, none (7 in 10);
+  (f) the pad line of the two prints (the older probe: points under the felt's top inside 529 mm) reads 0 on
+      every tick of his top up (6 in 10).
+- No start. A line that reads otherwise is said first with both numbers. Nothing is called MET; nothing is
+  mended, named, offered or laid.
