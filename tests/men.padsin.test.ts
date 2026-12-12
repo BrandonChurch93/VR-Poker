@@ -1,0 +1,55 @@
+// THE PADS ON THE WAY IN: A SCRATCH COUNT (the lead's B6914 (1), Dec 12, 2026). Not a test of record and no bar: it
+// stands on a scratch branch over the scratch trial of way one (37c5b713) and prints, for the three whole nights of
+// the page (night.first, seeds 2, 1987, 3) on both tiers, how many of Vince's and Donnie's pushes have a point of a
+// pad under the felt's top inside the rail BEFORE the first touch, where tests/men.reach.helpers.ts counts nothing.
+// The pads, the rail and the felt are the helper's own (tests/men.padsin.helpers.ts is its copy with the count added).
+// Nothing is offered.
+import { describe, expect, it } from "vitest";
+import { MEN, measureNight, seatMen, type PadsPart, type PadsWay, type Tier } from "./men.padsin.helpers";
+
+const PARTS: readonly PadsPart[] = ["in", "held", "after", "gone", "other"];
+const mm = (x: number): string => (x * 1000).toFixed(1);
+
+describe("a scratch count (B6914 (1)): the pads against the felt on the ways in of the three whole nights", () => {
+  for (const tier of ["rough", "film"] as Tier[]) {
+    it(`${tier}: counted and printed, no bar`, async () => {
+      const seated = await seatMen(tier);
+      try {
+        const ways: PadsWay[] = [];
+        const ends: string[] = [];
+        for (const seed of [2, 1987, 3]) {
+          const night = await measureNight(seated, "night.first", seed);
+          ends.push(`seed ${seed} ${night.over ? "over" : "not over"} at tick ${night.endTick}`);
+          ways.push(...(night.padsWays ?? []));
+        }
+        console.log(`PADS IN, ${tier}, three whole nights: ${ends.join("; ")}`);
+        for (const who of MEN) {
+          const mine = ways.filter((x) => x.man === who);
+          const heldPays = mine.filter((x) => x.heldPay);
+          const plain = mine.filter((x) => !x.heldPay);
+          const dips = (list: readonly PadsWay[]): number => list.filter((x) => x.under.in > 0).length;
+          const sum = (list: readonly PadsWay[], f: (x: PadsWay) => number): number => list.reduce((a, x) => a + f(x), 0);
+          const most = (list: readonly PadsWay[], f: (x: PadsWay) => number): number => list.reduce((a, x) => Math.max(a, f(x)), 0);
+          console.log(`PADS IN ${tier} ${who}: pushes drawn ${mine.length} (held payments ${heldPays.length}, plain ${plain.length}); with a pad under the felt before the first touch: ${dips(mine)} (held ${dips(heldPays)} of ${heldPays.length}, plain ${dips(plain)} of ${plain.length})`);
+          for (const part of PARTS) console.log(`PADS IN ${tier} ${who} part ${part}: ticks under ${sum(mine, (x) => x.under[part])} of ${sum(mine, (x) => x.ticks[part])} (held payments ${sum(heldPays, (x) => x.under[part])} of ${sum(heldPays, (x) => x.ticks[part])}, plain ${sum(plain, (x) => x.under[part])} of ${sum(plain, (x) => x.ticks[part])}); deepest ${mm(most(mine, (x) => x.mostM[part]))} mm (held payments ${mm(most(heldPays, (x) => x.mostM[part]))}, plain ${mm(most(plain, (x) => x.mostM[part]))})`);
+          const byClip = new Map<string, { n: number; dip: number; ticks: number; most: number }>();
+          for (const x of mine) {
+            const row = byClip.get(x.clip) ?? { n: 0, dip: 0, ticks: 0, most: 0 };
+            row.n++;
+            if (x.under.in > 0) row.dip++;
+            row.ticks += x.under.in;
+            row.most = Math.max(row.most, x.mostM.in);
+            byClip.set(x.clip, row);
+          }
+          console.log(`PADS IN ${tier} ${who} by clip, before the first touch (pushes with a dip of pushes, ticks under, deepest): ${[...byClip.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([clip, r]) => `${clip.replace(/^.*\.action\./, "")} ${r.dip} of ${r.n}, ${r.ticks} ticks, ${mm(r.most)} mm`).join("; ")}`);
+          for (const x of heldPays) console.log(`PADS IN ${tier} ${who} HELD PAYMENT seed ${x.seed} since ${x.since} "${x.action}" ${x.clip.replace(/^.*\.action\./, "")}, touch ${x.touchAt}, let go ${x.letGoAt}: before the touch ${x.under.in} of ${x.ticks.in} ticks under${x.under.in > 0 ? ` (${x.inFirst} to ${x.inLast})` : ""}, deepest ${mm(x.mostM.in)} mm; held ${x.under.held} of ${x.ticks.held}; after ${x.under.after} of ${x.ticks.after}; gone ${x.under.gone} of ${x.ticks.gone}; other ${x.under.other} of ${x.ticks.other}`);
+          const deep = plain.filter((x) => x.under.in > 0).sort((a, b) => b.mostM.in - a.mostM.in).slice(0, 8);
+          for (const x of deep) console.log(`PADS IN ${tier} ${who} PLAIN, one of the 8 deepest: seed ${x.seed} since ${x.since} "${x.action}" ${x.clip.replace(/^.*\.action\./, "")}, touch ${x.touchAt}: before the touch ${x.under.in} of ${x.ticks.in} ticks under (${x.inFirst} to ${x.inLast}), deepest ${mm(x.mostM.in)} mm`);
+        }
+        expect(ways.length, "pushes counted").toBeGreaterThan(0);
+      } finally {
+        seated.leave();
+      }
+    }, 600_000);
+  }
+});
