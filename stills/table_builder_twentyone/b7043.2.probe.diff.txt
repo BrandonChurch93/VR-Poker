@@ -1,0 +1,19 @@
+329a330
+>       const seatHist = new Map<string, [number, string][]>();
+332a334,340
+>         // B7043 (2): every card's seat and where, each change kept with its tick, from the night's first tick.
+>         for (const t of world.things.list as any[]) {
+>           if (!t || t.kind !== "card") continue;
+>           const now = `${String(t.data?.seat ?? "-")}|${String(t.where)}`;
+>           const hl = seatHist.get(String(t.id)) ?? [];
+>           if (!hl.length || hl[hl.length - 1]![1] !== now) { hl.push([T, now]); seatHist.set(String(t.id), hl); }
+>         }
+366a375,382
+>           // B7043 (2): a near card that is not his: its place and thin axis as drawn, and its last three changes of seat or where.
+>           for (const c of near) {
+>             const t = thing(c.id);
+>             if (t?.data?.seat === w.man) continue;
+>             const ax = new THREE.Vector3().setFromMatrixColumn(c.M, 1).normalize();
+>             const hl = (seatHist.get(String(c.id)) ?? []).slice(-3).map(([k, v]) => `${k} ${v}`).join(" > ");
+>             L.push(`ZZP O ${T} ${c.id} seat ${String(t?.data?.seat ?? "-")} where ${String(t?.where)} heldBy ${String(t?.heldBy)} at ${c.p.toArray().map((x) => f1(x * 1000)).join(" ")} axis ${ax.toArray().map((x) => f3(x)).join(" ")} toHold ${f1(c.p.distanceTo(hold) * 1000)}; changes: ${hl || "none"}`);
+>           }

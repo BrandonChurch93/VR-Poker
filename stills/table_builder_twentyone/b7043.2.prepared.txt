@@ -1,0 +1,30 @@
+B7043 (2): THE CHANGED PROBE, PREPARED ON PAPER; NOTHING STARTED
+The table's second builder, 8:42 AM MT, Dec 12, 2026 (clock read).
+Not granted: the lead writes the count of starts. This is so a
+go costs no wait. Headset: UNKNOWN.
+
+ b7043.2.zz_tipnot.test.ts.txt: zz_tipways as pushed at 784392cc
+  (sha256 15414d6a...6b92c5) and 16 added lines, none taken out
+  or changed (b7043.2.probe.diff.txt: 16 lines in, 0 out);
+  sha256 42a06b9708b482153b54c9eff3625fbca98624d19e34d78c864e02
+  3165a93ef8. Outside the tree; never committed to it.
+ What the 16 lines add: (i) from the night's first tick, each
+  change of a card's seat or where, kept with its tick; (ii) in
+  a way's file, on each read tick, for each near card whose seat
+  is not his, one line ZZP O: tick, card, seat, where, heldBy,
+  its middle as drawn (mm), its thin axis as drawn, mm from his
+  hold, and its last three changes.
+ No reading line is changed and the head line is not changed, so
+  the check is sharper than my line 3 of 8:41 AM had it: the new
+  print of a way less its ZZP O lines is the old print of that
+  way, line for line, on both trees; if not, I say which and
+  count nothing.
+ MEASURED: the file parses (node_modules/.bin/esbuild
+  zz_tipnot.test.ts --loader:.ts=ts, outside the tree, no test
+  run, nothing drawn). UNKNOWN: whether it runs; it has not run.
+ b7043.2.sh.txt: the runner (bash /tmp/b7043.2.sh <top|a290>),
+  b7005.3.sh with the probe's name, the prints' names and the
+  bound 75 s.
+ Forecast of time, MB and the split: lines 4 and 6 of
+  b7043.result.txt at 2a20bd55. A forecast paper of its own is
+  pushed before any start, if one is granted.
