@@ -10759,3 +10759,44 @@ Read against his records: none holds these (rg at read NS for the
 keys furtherOff outside my folder: 0 files). Why: NOT READ. No
 cause supposed. Nothing MET; no set picked or offered.
 - Tally: 688 cells, 152 not held, 5 not judged.
+
+### Forecast NY, written 7:00 AM MT Dec 12, before the run (B6945 (2))
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), NOT FITTED; a new reader of mine, the_off_under_
+two_rows_a_shape_knotted_at_named_times_its_mean_standing_weight_
+beside_one_row_fitted_at_named_times_and_rows_scaled_by_sum_over_
+every_frame.py, committed with this forecast before it runs; it
+was parsed, never run; no head file and no frame was read. Run
+script /dev/shm/s1/ny.sh. NO head file made, no draw. ONE start:
+two runs, one after the other, a row on every shape, --times
+0.5,1,2 --knots 0.5,2: film ecafd11e (67), rough 0ede6f9a (57).
+Its bound: 25 minutes for the whole start (read NX took 9); by
+B6945 (4), if it ends by the bound alone it may go once more at
+37.5 minutes. Disk / at the start is printed first.
+Read: beside read NX's sums (no rows, SCALED, one row FITTED AT
+0.5, 1, 2 times each shape's mean standing weight m), one sum
+more, TWO ROWS: for each shape, a = 0.5 m and b = 2 m (held to
+1), Da and Db its row made at a and at b; the frame's add at
+weight w is min(w, a) Da / a + max(w - a, 0) (Db - Da) / (b - a):
+a straight line from none to the made row at a, then a straight
+line through the made rows at a and at b, carried on past b.
+Sums in memory; no file holds them; no plan of a mend; no weight,
+row or set is picked or offered.
+
+- NY1 (a CHECK against read NX's records): film: at 0.5 / 1 / 2
+  further off 197,175 / 217,985 / 271,756; off over 10 degrees
+  1,914,590 / 1,680,175 / 1,522,572; mean off 4.627 / 4.112 /
+  3.808. Rough: 110,682 / 174,884 / 277,909; 1,513,285 /
+  1,374,928 / 1,301,813; 5.365 / 4.918 / 4.739.
+- NY2 (a GUESS): film: further off under TWO ROWS is under one
+  row at 1's 217,985.
+- NY3 (a GUESS): film: mean off under TWO ROWS is under one row
+  at 1's 4.112.
+- NY4 (a GUESS): film: off over 10 degrees under TWO ROWS is
+  under one row at 2's 1,522,572.
+- NY5 (a GUESS): rough: further off under TWO ROWS is under one
+  row at 1's 174,884.
+- NY6 (a GUESS): rough: mean off under TWO ROWS is under one row
+  at 1's 4.918.
+No cause supposed.
