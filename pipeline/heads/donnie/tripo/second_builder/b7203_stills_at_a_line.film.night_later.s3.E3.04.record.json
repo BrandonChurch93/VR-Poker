@@ -1,0 +1,111 @@
+{
+ "what": "B7203 (5): stills of ONE tier at the seat's own view at ticks of a named line, the page as it stands",
+ "tree": "/tmp/w/j3",
+ "tier": "film",
+ "size": [
+  1920,
+  1080
+ ],
+ "preset": "night.later",
+ "seed": 3,
+ "line": "E3.04",
+ "lineSince": 12,
+ "ticksAfter": [
+  71,
+  100
+ ],
+ "wall": 330,
+ "gauges": [
+  {
+   "at": "start",
+   "s": 0,
+   "memAvailableMB": 4368,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "ready",
+   "s": 14,
+   "memAvailableMB": 2741,
+   "rootFreeMB": 1678
+  },
+  {
+   "at": "tick 83 drawn",
+   "s": 145.7,
+   "memAvailableMB": 1804,
+   "rootFreeMB": 1674
+  },
+  {
+   "at": "tick 112 drawn",
+   "s": 251.6,
+   "memAvailableMB": 1766,
+   "rootFreeMB": 1674
+  }
+ ],
+ "least": {
+  "memAvailableMB": 1694,
+  "rootFreeMB": 1674,
+  "memAt": 37.2,
+  "reads": 251
+ },
+ "headAnswers": [
+  {
+   "url": "/assets/men/donnie-head.film.glb",
+   "status": 200,
+   "bytes": 7731296,
+   "sha256": "db9ba1f1"
+  }
+ ],
+ "stills": [
+  {
+   "tick": 83,
+   "after": 71,
+   "steppedSeconds": 14,
+   "night": {
+    "tick": 83,
+    "seed": 3,
+    "over": false,
+    "lineId": "E3.04",
+    "lineSince": 12,
+    "tells": [],
+    "temper": 0,
+    "action": "idle",
+    "actionSince": 0
+   },
+   "asNamed": true,
+   "file": {
+    "file": "/dev/shm/s1/b7203/stills_at_a_line.film.night.later.s3.E3.04.t71.png",
+    "bytes": 3276324,
+    "sha256": "efd0c78c",
+    "tickAfter": 83
+   },
+   "drawnSeconds": 145.7
+  },
+  {
+   "tick": 112,
+   "after": 100,
+   "steppedSeconds": 145.7,
+   "night": {
+    "tick": 112,
+    "seed": 3,
+    "over": false,
+    "lineId": "E3.04",
+    "lineSince": 12,
+    "tells": [],
+    "temper": 0,
+    "action": "idle",
+    "actionSince": 0
+   },
+   "asNamed": true,
+   "file": {
+    "file": "/dev/shm/s1/b7203/stills_at_a_line.film.night.later.s3.E3.04.t100.png",
+    "bytes": 3282582,
+    "sha256": "0a09f52b",
+    "tickAfter": 112
+   },
+   "drawnSeconds": 251.6
+  }
+ ],
+ "readySeconds": 14,
+ "seconds": 252.4,
+ "stopRule": null
+}

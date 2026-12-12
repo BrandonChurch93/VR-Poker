@@ -4483,3 +4483,7 @@ Walk 1 (2:12 PM, exit 0, 44.6 s, record b7203_walk_donnies_lines.s2_s5.record.js
 ## B7203 (5): E3.04 found by the second walk; the film start's forecast pushed, 2:16 PM MT Dec 12 (B7203 (5); item 269)
 
 Walk 2 (2:14 PM, exit 0, 84.1 s, record b7203_walk_donnies_lines.s3_s1987.record.json): E3.04 begins at tick 12 of preset night.later on seeds 3 and 1987 (his first line); not in night.first of either. The line's ticks 71 and 100 are the night's ticks 83 and 112 (face.ts line 229). Film start: stills_at_a_line.tool.mjs (2779a0f3), night.later seed 3, ticks 83 and 112; forecast X1 to X4 in item 269.
+
+## B7203 (5): the film start of item (8) done; by eye not seen; my list is read through, 2:22 PM MT Dec 12 (B7203 (5); item 270)
+
+Film start (2:17 to 2:21 PM, exit 0, 252.4 s; stills_at_a_line.tool.mjs 2779a0f3; record b7203_stills_at_a_line.film.night_later.s3.E3.04.record.json): night.later seed 3, ticks 83 and 112 (E3.04 since 12), film db9ba1f1; least memory available 1,694 MB (4,368 at the start: a film start with TWO stills takes about 2,675 MB). Stills under /dev/shm/s1/b7203 (efd0c78c, 0a09f52b; NOT committed; on the memory disk). X1 to X4 HELD. Holding: the lip's rim is NOT SEEN at the seat's size by eye; the row stands; no mend. Nothing of my list (item 254) is left to read.

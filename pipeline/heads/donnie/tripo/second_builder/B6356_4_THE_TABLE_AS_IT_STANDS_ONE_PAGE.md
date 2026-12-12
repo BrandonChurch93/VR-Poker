@@ -7026,6 +7026,52 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   rough still of this moment is held or asked. No mend.
   Why: NOT READ. Nothing MET. Headset: UNKNOWN.
 - Tally: 816 cells, 185 not held, 5 not judged.
+270. Added 2:22 PM MT Dec 12: B7203 (5): the film start of item (8), once: two stills at
+  E3.04's ticks 71 and 100, the seat's view; by eye not seen.
+  B7203 (5): THE FILM START OF ITEM (8), ONCE: two stills at
+  the seat's own view at E3.04's ticks 71 and 100; by eye NO
+  mark at the ends of his mouth. No mend. Nothing placed.
+  Free on / 1681 MB; memory's available column 4365 MB;
+  /dev/shm 2806 MB used of 3,979. By pgrep (0 lines)
+  nothing runs. The forecast was pushed first (6196c94ee).
+  MEASURED (stills_at_a_line.tool.mjs 2779a0f3; ONE film
+  start, 2:17:00 PM to 2:21:13 PM; exit 0; 252.4 s; record
+  b7203_stills_at_a_line.film.night_later.s3.E3.04.record
+  .json): preset night.later, seed 3, film, 1920x1080.
+  - The page drew the join's film db9ba1f1 (7,731,296 B).
+  - Ready at 14 s. At the night's tick 83 the page names
+    E3.04 since 12 (action idle); still drawn at 145.7 s,
+    sha256 efd0c78c. At tick 112: E3.04 since 12; drawn at
+    251.6 s, sha256 0a09f52b.
+  - Memory available: 4,368 MB at the start, 2,741 at ready,
+    the least 1,694 MB at 37.2 s (251 reads, one a
+    second); no stop. Root's least 1,674 MB.
+  THE STILLS (on the memory disk, 3.3 MB each; NOT committed):
+  /dev/shm/s1/b7203/stills_at_a_line.film.night.later.s3
+  .E3.04.t71.png and the same name ending .t100.png; their
+  1430x804 copies view.film.t71.png and view.film.t100.png in
+  the same folder.
+  THE FORECAST: X1 HELD (exit 0, 252.4 s of 330; two stills;
+  E3.04 since 12 at tick 83). X2 HELD (db9ba1f1). X3 HELD
+  (least 1,694 MB; 94 MB over the stop). X4 HELD: looking at
+  each still whole at 1430x804 I see NO mark at the two ends
+  of his mouth: the lips, the teeth's band and the moustache
+  stand clean to my eye, and I cannot tell tick 71's mouth
+  from tick 100's at that size.
+  MY HOLDING: the lip's rim back to the seat is NOT SEEN at
+  the seat's size at this moment, by eye alone. No measure
+  was taken: I hold no still without the fault to sum
+  against. The row of item 12 STANDS as found (on film
+  1b847a62 at the far frame; on the join's db9ba1f1 the rows
+  NOT READ). No mend asked.
+  SEEN BESIDE IT, no finding claimed: the page lays the
+  line's card ("Pal! Saved your seat.") over the table in
+  the still; whose that is: NOT READ; not the head's.
+  MY LIST (item 254) NOW: (1), (3), (4), (5), (6), (7), (10)
+  closed; (2) run; (8) read here: not seen; (9) the lead's
+  (B7203 (6): neither). Nothing of my list is left to read.
+  Why: NOT READ. Nothing MET. Headset: UNKNOWN.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
