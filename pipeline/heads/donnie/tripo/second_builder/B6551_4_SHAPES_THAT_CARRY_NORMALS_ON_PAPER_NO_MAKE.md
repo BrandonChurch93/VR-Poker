@@ -5217,3 +5217,31 @@ parts. Why is UNKNOWN; the area of the triangles round those places
 is not yet read.
 
 Forecast tally after FW: 375 cells, 92 not held, 4 not judged.
+
+### Forecast AR1 to AR4, written 7:34 PM MT Dec 11, before the run
+
+The read: at the 38 named points, AT REST ALONE, the area and the
+least height of the skin triangles round each place (a triangle of
+small height turns its normal far when a corner moves by about that
+height). New reader of mine, not tried:
+`area_and_least_height_of_the_triangles_round_the_place_at_named_points_at_rest.py`.
+Film ecafd11e, NOT FITTED. No shape laid. Calls nothing MET.
+Read against his records before writing: rg "area 0|sliver|mm2" by
+content in T/*.json outside second_builder finds 32 files; by name
+they are of lids, the upper lip's inner face, turned px and the
+corner's black px on the page (corner_black_on_the_page_26_3.json,
+opened: px on three corner triangles of the ROUGH at a draw, with
+their mm2 under a face); none by its name holds triangles' heights
+at rest at the film's corners. 31 of the 32 not opened. My own
+record of Dec 10 (points_with_a_normal_of_length_0_by_files_
+standing_film.json) counts 170 triangles of area 0 at rest with no
+corner of normal 0 on the film; where they lie is not in it.
+
+- AR1: at 10 or more of the 38 the least height of a skin triangle
+  round the place is under 0.05 mm.
+- AR2: the median least height at the 38 is under a fifth of the
+  median over all the box's skin points.
+- AR3: 5 or more of the 38 have a skin triangle under 0.001 mm2
+  round the place.
+- AR4: at 10 or more of the 38 the least height is under the move a
+  hundredth of some one shape gives the point.
