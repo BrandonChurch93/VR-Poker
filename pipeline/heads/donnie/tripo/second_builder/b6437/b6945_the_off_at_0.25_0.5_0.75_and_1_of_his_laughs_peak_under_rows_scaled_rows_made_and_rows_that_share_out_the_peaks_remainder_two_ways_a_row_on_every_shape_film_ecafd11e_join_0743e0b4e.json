@@ -1,0 +1,226 @@
+{
+ "tool": "the_off_at_named_parts_of_one_named_face_under_rows_scaled_rows_made_and_rows_that_share_out_the_whole_face_s_remainder_two_ways_by_sum_no_file_made.py",
+ "firstLine": "A SUM IN MEMORY; no head file made; it calls nothing MET",
+ "root": "/tmp/w/j3",
+ "head": "donnie-head.film.glb",
+ "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "face": "his_laughs_peak",
+ "shapesOfTheFace": {
+  "jawOpen": 0.5,
+  "mouthSmileLeft": 1.0,
+  "mouthSmileRight": 1.0,
+  "cheekSquintLeft": 0.75,
+  "cheekSquintRight": 0.75,
+  "mouthLowerDownLeft": 1.0,
+  "mouthLowerDownRight": 1.0,
+  "browOuterUpLeft": 0.34,
+  "browOuterUpRight": 0.38,
+  "browInnerUp": 0.36
+ },
+ "shapesOfTheFaceWithARow": [
+  "jawOpen",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "cheekSquintLeft",
+  "cheekSquintRight",
+  "mouthLowerDownLeft",
+  "mouthLowerDownRight",
+  "browOuterUpLeft",
+  "browOuterUpRight",
+  "browInnerUp"
+ ],
+ "rowsNamed": 67,
+ "jawScaleAppliedToTheFace": false,
+ "noFrameOfALineRead": true,
+ "pointsOfTheBoxWhereTheRemainderIsShared": 790,
+ "partsOfTheFace": [
+  0.25,
+  0.5,
+  0.75,
+  1.0
+ ],
+ "atEachPartOfTheFace": {
+  "0.25": {
+   "noRows": {
+    "pointsTheFaceMoves": 799,
+    "meanOffDeg": 7.97,
+    "offOver10Deg": 151,
+    "offOver20Deg": 36,
+    "offOver20In100": 4.5,
+    "largestOffDeg": 75.6
+   },
+   "scaled": {
+    "pointsTheFaceMoves": 799,
+    "meanOffDeg": 3.45,
+    "offOver10Deg": 37,
+    "offOver20Deg": 19,
+    "offOver20In100": 2.4,
+    "largestOffDeg": 64.2
+   },
+   "made": {
+    "pointsTheFaceMoves": 799,
+    "meanOffDeg": 2.29,
+    "offOver10Deg": 17,
+    "offOver20Deg": 15,
+    "offOver20In100": 1.9,
+    "largestOffDeg": 109.0
+   },
+   "remainderShared": {
+    "byTheSizeOfEachRowsPart": {
+     "pointsTheFaceMoves": 799,
+     "meanOffDeg": 3.46,
+     "offOver10Deg": 37,
+     "offOver20Deg": 15,
+     "offOver20In100": 1.9,
+     "largestOffDeg": 57.1
+    },
+    "evenly": {
+     "pointsTheFaceMoves": 799,
+     "meanOffDeg": 3.46,
+     "offOver10Deg": 37,
+     "offOver20Deg": 15,
+     "offOver20In100": 1.9,
+     "largestOffDeg": 57.1
+    }
+   }
+  },
+  "0.5": {
+   "noRows": {
+    "pointsTheFaceMoves": 799,
+    "meanOffDeg": 14.75,
+    "offOver10Deg": 484,
+    "offOver20Deg": 138,
+    "offOver20In100": 17.3,
+    "largestOffDeg": 109.2
+   },
+   "scaled": {
+    "pointsTheFaceMoves": 799,
+    "meanOffDeg": 5.36,
+    "offOver10Deg": 72,
+    "offOver20Deg": 32,
+    "offOver20In100": 4.0,
+    "largestOffDeg": 79.3
+   },
+   "made": {
+    "pointsTheFaceMoves": 799,
+    "meanOffDeg": 4.54,
+    "offOver10Deg": 44,
+    "offOver20Deg": 20,
+    "offOver20In100": 2.5,
+    "largestOffDeg": 114.4
+   },
+   "remainderShared": {
+    "byTheSizeOfEachRowsPart": {
+     "pointsTheFaceMoves": 799,
+     "meanOffDeg": 4.25,
+     "offOver10Deg": 57,
+     "offOver20Deg": 22,
+     "offOver20In100": 2.8,
+     "largestOffDeg": 48.3
+    },
+    "evenly": {
+     "pointsTheFaceMoves": 799,
+     "meanOffDeg": 4.25,
+     "offOver10Deg": 57,
+     "offOver20Deg": 22,
+     "offOver20In100": 2.8,
+     "largestOffDeg": 48.3
+    }
+   }
+  },
+  "0.75": {
+   "noRows": {
+    "pointsTheFaceMoves": 799,
+    "meanOffDeg": 21.2,
+    "offOver10Deg": 653,
+    "offOver20Deg": 317,
+    "offOver20In100": 39.7,
+    "largestOffDeg": 118.9
+   },
+   "scaled": {
+    "pointsTheFaceMoves": 799,
+    "meanOffDeg": 7.98,
+    "offOver10Deg": 144,
+    "offOver20Deg": 54,
+    "offOver20In100": 6.8,
+    "largestOffDeg": 86.0
+   },
+   "made": {
+    "pointsTheFaceMoves": 799,
+    "meanOffDeg": 7.38,
+    "offOver10Deg": 134,
+    "offOver20Deg": 44,
+    "offOver20In100": 5.5,
+    "largestOffDeg": 104.1
+   },
+   "remainderShared": {
+    "byTheSizeOfEachRowsPart": {
+     "pointsTheFaceMoves": 799,
+     "meanOffDeg": 2.9,
+     "offOver10Deg": 33,
+     "offOver20Deg": 11,
+     "offOver20In100": 1.4,
+     "largestOffDeg": 51.1
+    },
+    "evenly": {
+     "pointsTheFaceMoves": 799,
+     "meanOffDeg": 2.9,
+     "offOver10Deg": 33,
+     "offOver20Deg": 11,
+     "offOver20In100": 1.4,
+     "largestOffDeg": 51.1
+    }
+   }
+  },
+  "1": {
+   "noRows": {
+    "pointsTheFaceMoves": 799,
+    "meanOffDeg": 27.62,
+    "offOver10Deg": 717,
+    "offOver20Deg": 451,
+    "offOver20In100": 56.4,
+    "largestOffDeg": 137.7
+   },
+   "scaled": {
+    "pointsTheFaceMoves": 799,
+    "meanOffDeg": 11.52,
+    "offOver10Deg": 294,
+    "offOver20Deg": 110,
+    "offOver20In100": 13.8,
+    "largestOffDeg": 96.6
+   },
+   "made": {
+    "pointsTheFaceMoves": 799,
+    "meanOffDeg": 11.39,
+    "offOver10Deg": 304,
+    "offOver20Deg": 103,
+    "offOver20In100": 12.9,
+    "largestOffDeg": 101.2
+   },
+   "remainderShared": {
+    "byTheSizeOfEachRowsPart": {
+     "pointsTheFaceMoves": 799,
+     "meanOffDeg": 0.05,
+     "offOver10Deg": 0,
+     "offOver20Deg": 0,
+     "offOver20In100": 0.0,
+     "largestOffDeg": 8.1
+    },
+    "evenly": {
+     "pointsTheFaceMoves": 799,
+     "meanOffDeg": 0.05,
+     "offOver10Deg": 0,
+     "offOver20Deg": 0,
+     "offOver20In100": 0.0,
+     "largestOffDeg": 8.1
+    }
+   }
+  }
+ }
+}

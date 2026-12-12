@@ -3263,3 +3263,21 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   /dev/shm/s1/og.sh, log /dev/shm/s1/og.log; bound 10 minutes.
   If this note is the last, read og.log for "bound-or-end".
 - Read OF (item 214) is not yet mailed; mail due 8:27 AM.
+
+## Note of 8:14 AM MT Dec 12
+
+- Read OG (item 215; /dev/shm/s1/og.sh; under 1 minute inside a
+  bound of 10; reader 366f6a53a): his laugh's peak at 0.25, 0.5,
+  0.75, 1 of its weights. Mean off SCALED / MADE / rows that
+  carry the peak's remainder: film 3.45 / 2.29 / 3.46; 5.36 /
+  4.54 / 4.25; 7.98 / 7.38 / 2.9; 11.52 / 11.39 / 0.05. Rough
+  4.07 / 2.75 / 3.66; 7.74 / 6.45 / 4.65; 11.81 / 10.82 / 3.32;
+  16.5 / 16.36 / 0.02. The two ways of sharing read the same at
+  parts of the face (not seen by me before the run). No cell
+  fell. Tally 748 cells, 169 not held, 5 not judged.
+- Not read under those rows: any face that is no frame of a line
+  and no part of the peak (Donnie's 16 sound and 3 cue files of
+  the join's public/faces; the page's live laugh, src/faces/
+  live.ts, whose faces I have not read).
+- Sums in memory; no weight, row, way or set is picked or
+  offered. No start is running. Mail due 8:27 AM.

@@ -3892,6 +3892,78 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   READ. No cause supposed. Nothing MET; no set picked or offered.
 - Tally: 742 cells, 169 not held, 5 not judged.
 
+215. Added 8:14 AM MT Dec 12: read OG (run 8:13 AM by its log;
+  forecast 366f6a53a pushed first).
+  By sum at PARTS OF ONE face, his laugh's peak (the face of the
+  row B2266 (5); weights as forecast NZ names them), NOT FITTED, NO
+  head file made, NO draw (reader 366f6a53a, a new file of mine;
+  two records b6437/b6945_the_off_at_0.25_0.5_0.75_and_1_of_his_
+  laughs_peak_under_rows_scaled_rows_made_and_rows_that_share_out_
+  the_peaks_remainder_two_ways_a_row_on_every_shape_{film_
+  ecafd11e,rough_0ede6f9a}_join_0743e0b4e.json).
+  ONE start, inside its bound of 10 minutes (under 1 by its log);
+  disk / at its start 2,974 MB. Heads read back: ecafd11e 0ede6f9a
+  13409779. No frame of a line was read.
+  A THING I DID NOT SEE BEFORE THE RUN: at a part of the face
+  itself the two ways of sharing give one sum (the shares differ
+  only where the weights stand in other ratios than the face's),
+  so "by size" and "evenly" read the same in every cell here; one
+  column is said. The faces at 0.25, 0.5 and 0.75 are of my own
+  making for the sum; I have not read that the page's laugh passes
+  through them.
+  Film ecafd11e, TIER film, the lips' box, 799 points at each part:
+  mean off; points over 20 degrees (in 100); greatest off:
+  - part 0.25: no rows 7.97; 36 (4.5); 75.6. SCALED 3.45; 19
+    (2.4); 64.2. MADE 2.29; 15 (1.9); 109.0. Shared 3.46; 15
+    (1.9); 57.1.
+  - part 0.5: no rows 14.75; 138 (17.3); 109.2. SCALED 5.36; 32
+    (4.0); 79.3. MADE 4.54; 20 (2.5); 114.4. Shared 4.25; 22
+    (2.8); 48.3.
+  - part 0.75: no rows 21.2; 317 (39.7); 118.9. SCALED 7.98; 54
+    (6.8); 86.0. MADE 7.38; 44 (5.5); 104.1. Shared 2.9; 11
+    (1.4); 51.1.
+  - part 1: no rows 27.62; 451 (56.4); 137.7. SCALED 11.52; 110
+    (13.8); 96.6. MADE 11.39; 103 (12.9); 101.2. Shared 0.05; 0
+    (0.0); 8.1.
+  Rough 0ede6f9a, TIER rough, the lips' box, 444 points at each
+  part:
+  - part 0.25: no rows 8.55; 29 (6.5); 45.1. SCALED 4.07; 15
+    (3.4); 32.2. MADE 2.75; 9 (2.0); 63.7. Shared 3.66; 12 (2.7);
+    37.5.
+  - part 0.5: no rows 15.81; 108 (24.3); 81.2. SCALED 7.74; 44
+    (9.9); 63.4. MADE 6.45; 28 (6.3); 87.0. Shared 4.65; 13
+    (2.9); 64.8.
+  - part 0.75: no rows 22.18; 215 (48.4); 108.2. SCALED 11.81; 81
+    (18.2); 82.3. MADE 10.82; 62 (14.0); 94.1. Shared 3.32; 6
+    (1.4); 51.7.
+  - part 1: no rows 28.45; 276 (62.2); 116.9. SCALED 16.5; 107
+    (24.1); 126.8. MADE 16.36; 96 (21.6); 122.4. Shared 0.02; 0
+    (0.0); 5.3.
+  OG1 HELD (799; 27.62; 11.52; 11.39; 0.05; 0.05; 444; 28.45;
+  16.5; 16.36; 0.02; 0.02). OG2 HELD (2.9 under 7.98). OG3 HELD
+  (3.46 over 3.45, by 0.01). OG4 HELD (2.29 under 3.45; 4.54 under
+  5.36). OG5 HELD (3.46, 4.25, 2.9, 0.05). OG6 HELD (3.32 under
+  11.81).
+  So by sum alone, on the way to the peak the rows that carry the
+  peak's remainder read at each of the four parts a mean off under
+  5 degrees and under 5 in 100 over 20 degrees, on film and on
+  rough (film most at part 0.5: 4.25, 2.8 in 100; rough 4.65,
+  2.9); SCALED reads over 5 from part 0.5 on (film 5.36, 7.98,
+  11.52). At part 0.25 they read as SCALED on film (3.46, 3.45)
+  and MADE reads least (2.29). What this is NOT: the bar's row is
+  his reader on the HEAD's file at the peak alone; these are sums
+  of no file and turn no part of that row; the rows are fitted to
+  ONE face, and no face that is no frame of a line and no part of
+  this face has been read under them; MADE is no set of rows a
+  file can hold (its rows change with the weight).
+  Sums in memory; no file holds them; nothing here is a fit of a
+  head, a draw or a px; no plan of a mend; no weight, row, way or
+  set is picked or offered.
+  Read against his records: none holds these (the whole's no-rows
+  cells at part 1 are his reader's, record b6635, film). Why: NOT
+  READ. No cause supposed. Nothing MET; no set picked or offered.
+- Tally: 748 cells, 169 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
