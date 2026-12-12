@@ -1,0 +1,5 @@
+K7237 DIFF tick 1010 standing against mended: px differing 251; inside the cut 251, outside 0; box x 601..676 y 462..501; differing by 8 or more of 255: 233 (inside 233)
+K7237 DIFF tick 1010 copy against mended: px differing 61; inside the cut 61, outside 0; box x 616..662 y 462..482; differing by 8 or more of 255: 57 (inside 57)
+K7237 DIFF tick 1090 standing against mended: px differing 272; inside the cut 272, outside 0; box x 602..676 y 451..496; differing by 8 or more of 255: 253 (inside 253)
+K7237 DIFF tick 1090 copy against mended: px differing 86; inside the cut 86, outside 0; box x 616..662 y 451..477; differing by 8 or more of 255: 81 (inside 81)
+K7237 DIFF film lit tick 1090 against B7190's: px differing 0; inside the cut 0, outside 0; box none; differing by 8 or more of 255: 0 (inside 0)

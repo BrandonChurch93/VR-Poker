@@ -1,0 +1,35 @@
+K7237 MK the 22 points that go still: 22; in a triangle of the page's list: 0
+K7237 MK rough flat still, x 560..719 y 420..569, px by part: {'head': 3252, 'eye': 40, 'cigar': 12037, 'sal_jacket': 7591, 'sal_body': 24, 'other': 1056} ; px farther than 60 from every flat colour: 19755
+K7237 MK tick 1010 copy against mended: 61 px differ; within 2 px of the 18 under either travel 58 (95 %); within 2 px of the 42 22; of the 60 58 (95 %); of neither 3
+   by what draws first there: under copy {"wing's own": 24, 'the 42': 6, 'the 18': 9, 'other tan': 15, 'tie': 7}; under mended {"wing's own": 32, 'the 42': 1, 'the 18': 22, 'other tan': 1, 'tie': 5}
+   a joined group of 28 px: x 633..645 y 462..470; first there under copy: {"wing's own": 7, 'the 42': 6, 'other tan': 12, 'tie': 3}; under mended: {"wing's own": 7, 'the 42': 1, 'the 18': 17, 'other tan': 1, 'tie': 2}
+   a joined group of 12 px: x 616..620 y 474..480; first there under copy: {"wing's own": 8, 'the 18': 4}; under mended: {"wing's own": 12}
+   a joined group of 11 px: x 659..662 y 475..480; first there under copy: {"wing's own": 6, 'the 18': 5}; under mended: {"wing's own": 11}
+   a joined group of 6 px: x 626..627 y 478..482; first there under copy: {"wing's own": 2, 'other tan': 1, 'tie': 3}; under mended: {"wing's own": 1, 'the 18': 2, 'tie': 3}
+K7237 MK tick 1010 standing against mended: 251 px differ; within 2 px of the 18 under either travel 83 (33 %); within 2 px of the 42 210; of the 60 242 (96 %); of neither 9
+   by what draws first there: under standing {"wing's own": 50, 'the 42': 63, 'the 18': 10, 'other tan': 91, 'tie': 10, 'other': 27}; under mended {"wing's own": 96, 'the 42': 59, 'the 18': 22, 'other tan': 15, 'tie': 7, 'other': 52}
+   a joined group of 30 px: x 633..645 y 462..470; first there under standing: {"wing's own": 7, 'other tan': 18, 'tie': 5}; under mended: {"wing's own": 7, 'the 42': 2, 'the 18': 17, 'other tan': 1, 'tie': 3}
+   a joined group of 38 px: x 611..621 y 474..487; first there under standing: {"wing's own": 12, 'the 42': 19, 'the 18': 5, 'other': 2}; under mended: {"wing's own": 36, 'other': 2}
+   a joined group of 37 px: x 658..666 y 475..487; first there under standing: {"wing's own": 12, 'the 42': 19, 'the 18': 5, 'other': 1}; under mended: {"wing's own": 36, 'other': 1}
+   a joined group of 49 px: x 621..627 y 478..501; first there under standing: {"wing's own": 12, 'other tan': 33, 'tie': 3, 'other': 1}; under mended: {"wing's own": 10, 'the 42': 27, 'the 18': 2, 'other tan': 6, 'tie': 3, 'other': 1}
+   a joined group of 50 px: x 650..657 y 478..501; first there under standing: {"wing's own": 7, 'other tan': 40, 'tie': 2, 'other': 1}; under mended: {"wing's own": 7, 'the 42': 30, 'the 18': 3, 'other tan': 8, 'tie': 1, 'other': 1}
+   a joined group of 26 px: x 602..610 y 489..498; first there under standing: {'the 42': 13, 'other': 13}; under mended: {'other': 26}
+   a joined group of 18 px: x 669..675 y 492..498; first there under standing: {'the 42': 11, 'other': 7}; under mended: {'other': 18}
+K7237 MK tick 1090 copy against mended: 86 px differ; within 2 px of the 18 under either travel 84 (98 %); within 2 px of the 42 46; of the 60 84 (98 %); of neither 2
+   by what draws first there: under copy {"wing's own": 32, 'the 42': 17, 'the 18': 9, 'other tan': 23, 'tie': 5}; under mended {"wing's own": 38, 'the 42': 6, 'the 18': 33, 'other tan': 6, 'tie': 3}
+   a joined group of 50 px: x 633..644 y 451..464; first there under copy: {"wing's own": 14, 'the 42': 16, 'other tan': 19, 'tie': 1}; under mended: {"wing's own": 12, 'the 42': 5, 'the 18': 27, 'other tan': 5, 'tie': 1}
+   a joined group of 12 px: x 616..620 y 469..475; first there under copy: {"wing's own": 7, 'the 18': 5}; under mended: {"wing's own": 12}
+   a joined group of 11 px: x 659..662 y 470..475; first there under copy: {"wing's own": 7, 'the 18': 4}; under mended: {"wing's own": 11}
+   a joined group of 6 px: x 625..627 y 472..476; first there under copy: {"wing's own": 3, 'other tan': 1, 'tie': 2}; under mended: {"wing's own": 2, 'the 18': 2, 'tie': 2}
+   a joined group of 6 px: x 651..652 y 473..477; first there under copy: {'the 42': 1, 'other tan': 3, 'tie': 2}; under mended: {'the 42': 1, 'the 18': 4, 'other tan': 1}
+K7237 MK tick 1090 standing against mended: 272 px differ; within 2 px of the 18 under either travel 104 (38 %); within 2 px of the 42 237; of the 60 268 (99 %); of neither 4
+   by what draws first there: under standing {"wing's own": 58, 'the 42': 67, 'the 18': 10, 'other tan': 105, 'tie': 8, 'other': 24}; under mended {"wing's own": 101, 'the 42': 65, 'the 18': 33, 'other tan': 18, 'tie': 4, 'other': 51}
+   a joined group of 52 px: x 633..644 y 451..464; first there under standing: {"wing's own": 16, 'other tan': 33, 'tie': 3}; under mended: {"wing's own": 12, 'the 42': 6, 'the 18': 27, 'other tan': 6, 'tie': 1}
+   a joined group of 39 px: x 611..621 y 469..482; first there under standing: {"wing's own": 12, 'the 42': 19, 'the 18': 6, 'other': 2}; under mended: {"wing's own": 37, 'other': 2}
+   a joined group of 35 px: x 659..666 y 470..482; first there under standing: {"wing's own": 9, 'the 42': 21, 'the 18': 4, 'other': 1}; under mended: {"wing's own": 34, 'other': 1}
+   a joined group of 48 px: x 620..627 y 472..495; first there under standing: {"wing's own": 12, 'other tan': 33, 'tie': 2, 'other': 1}; under mended: {"wing's own": 9, 'the 42': 30, 'the 18': 2, 'other tan': 4, 'tie': 2, 'other': 1}
+   a joined group of 49 px: x 650..657 y 472..496; first there under standing: {"wing's own": 7, 'other tan': 39, 'tie': 3}; under mended: {"wing's own": 7, 'the 42': 29, 'the 18': 4, 'other tan': 8, 'tie': 1}
+   a joined group of 26 px: x 602..610 y 484..493; first there under standing: {'the 42': 16, 'other': 10}; under mended: {'other': 26}
+   a joined group of 20 px: x 669..675 y 485..493; first there under standing: {'the 42': 10, 'other': 10}; under mended: {'other': 20}
+K7237 MK picture /dev/shm/b7223/f/eye.t1010.png (72, 540, 3)
+K7237 MK picture /dev/shm/b7223/f/eye.t1090.png (72, 630, 3)

@@ -1,0 +1,1 @@
+scene.sal.collar-cap exit 1, 13 s of 240, root before 2132 low 2118, memory low 6236: Tests  1 failed | 3 passed (4); tree back at ff16c96a485b0334fda4c5d30cebbd7f64983f07, status 0

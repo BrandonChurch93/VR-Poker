@@ -1,0 +1,46 @@
+
+ RUN  v4.1.12 /home/user/workspace/vr
+
+stdout | tests/scene.sal.collar-cap.test.ts > B2779 (3) & B2819 (3): the made cap of Sal's shirt's top beside the jaw > rough: of the rays through the box beside the jaw, 0 at most land first on a level face of the shirt's top, at rest and at ticks 58 and 124
+B2819 (3) rough tick 0: box moved 0,0 px with the jaw; 2952 rays; on a level face of the shirt's top 0 (none); first surfaces: sal_jacket 1075, cigar 779, head 630, sal_body 287, cigar_3 181
+B2819 (3) rough tick 58: box moved -7,-32 px with the jaw; 2952 rays; on a level face of the shirt's top 0 (none); first surfaces: sal_body 1459, head 763, sal_jacket 730
+B2819 (3) rough tick 124: box moved -29,5 px with the jaw; 2952 rays; on a level face of the shirt's top 0 (none); first surfaces: head 1913, sal_jacket 530, sal_body 509
+
+stdout | tests/scene.sal.collar-cap.test.ts > B2779 (3) & B2819 (3): the made cap of Sal's shirt's top beside the jaw > film: of the rays through the box beside the jaw, 0 at most land first on a level face of the shirt's top, at rest and at ticks 58 and 124
+B2819 (3) film tick 0: box moved 0,0 px with the jaw; 2952 rays; on a level face of the shirt's top 0 (none); first surfaces: sal_jacket 1211, head 741, cigar_1 571, cigar_4 206, cigar_3 181, sal_waistcoat 32, sal_shirt 10
+B2819 (3) film tick 58: box moved -7,-33 px with the jaw; 2952 rays; on a level face of the shirt's top 0 (none); first surfaces: sal_jacket 1775, head 799, sal_waistcoat 309, sal_shirt 69
+B2819 (3) film tick 124: box moved -32,5 px with the jaw; 2952 rays; on a level face of the shirt's top 0 (none); first surfaces: head 2275, sal_shirt 656, sal_jacket 21
+
+stdout | tests/scene.sal.collar-cap.test.ts > B2779 (3) & B2819 (3): the made cap of Sal's shirt's top beside the jaw > rough: the cap lies at the depth made for the rough head and the rough body of the tree (rough.cap.json)
+B2909 (1) rough: made depth 36 mm for the head b59581fc60e6 (blob f7e0655d); the tree's head b59581fc60e6; the body's cap lies 36 mm down; rays at the made depth at ticks 0, 58, 124: 0, 0, 0; deepest allowed 40 mm
+
+ ❯  unit  tests/scene.sal.collar-cap.test.ts (4 tests | 1 failed) 6134ms
+     ✓ rough: of the rays through the box beside the jaw, 0 at most land first on a level face of the shirt's top, at rest and at ticks 58 and 124 3ms
+     ✓ film: of the rays through the box beside the jaw, 0 at most land first on a level face of the shirt's top, at rest and at ticks 58 and 124 1ms
+     × rough: the cap lies at the depth made for the rough head and the rough body of the tree (rough.cap.json) 99ms
+     ✓ the least depth: the first whole mm with every tick within the bar and no point through the jacket; none when no step is 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/scene.sal.collar-cap.test.ts > B2779 (3) & B2819 (3): the made cap of Sal's shirt's top beside the jaw > rough: the cap lies at the depth made for the rough head and the rough body of the tree (rough.cap.json)
+AssertionError: the rough body the depth was found for is the tree's, the cap's depth aside (npm run sal:cap): expected 'a2dfe7346ea05560e8d6ee82f7f33d3688b2b…' to be '875c1ce12c400344cd3e7371571845b07d5a5…' // Object.is equality
+
+Expected: "875c1ce12c400344cd3e7371571845b07d5a59a5ca5217fa87290e17d90f2069"
+Received: "a2dfe7346ea05560e8d6ee82f7f33d3688b2b4e254a161215d0c436329a928e3"
+
+ ❯ tests/scene.sal.collar-cap.test.ts:79:139
+     77|     );
+     78|     expect(made.head.sha256, "the rough head the depth was found for i…
+     79|     expect(made.body.sha256CapAsItStood, "the rough body the depth was…
+       |                                                                                                                                           ^
+     80|     expect(inFile, "the body's cap lies at the made depth (npx tsx scr…
+     81|     expect(made.bar.raysMost, "the made file's bar is the row's").toBe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  22:05:05
+   Duration  10.37s (transform 2.94s, setup 0ms, import 4.03s, tests 6.13s, environment 0ms)
+

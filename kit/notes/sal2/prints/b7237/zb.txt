@@ -1,0 +1,5 @@
+K7237 ZB the page's triangle list: 2646 triangles; the file's 2646; the same list: True; draw range [0, None], groups 0; points 7601
+K7237 ZB triangles by kind: wing's own 156, the 42 103, the 18 32; tan by corner colour 677; tie by corner colour 171
+K7237 ZB tick 1010: px a point moves from the committed travel to the mended: the 42's points 3.3 to 16.4 px (mean 13.9); the 18's 1.3 to 10.5 (mean 4.8); the wing's own 0.00 at most; every other point 5.34 at most (the 22 that go still among them)
+K7237 ZB tick 1090: px a point moves from the committed travel to the mended: the 42's points 3.2 to 15.7 px (mean 13.4); the 18's 1.4 to 10.1 (mean 4.7); the wing's own 0.00 at most; every other point 5.15 at most (the 22 that go still among them)
+K7237 ZB written /dev/shm/b7223/f/own.npz ['1010.copy', '1010.mended', '1010.standing', '1090.copy', '1090.mended', '1090.standing']

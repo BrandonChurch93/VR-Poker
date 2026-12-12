@@ -1,0 +1,11 @@
+K7237 FILM the cut by part (flat still, as drawn after the page's own grade; nearest of the ten): {'sal_jacket': 3461, 'sal_waistcoat': 7346, 'head': 1982, 'sal_shirt': 1449, 'sal_tie': 1235, 'sal_body(skin)': 197, 'cigar': 102, 'sal_other': 91, 'edge px (mixed, farther than 40 of 255 from every part)': 373} ; px farther than 40 of 255 from every part's colour (edges): 373
+K7237 FILM pale px in the cut at tick 1090: 1860; by part: {'sal_waistcoat': 35, 'head': 337, 'sal_shirt': 1408, 'edge px (mixed, farther than 40 of 255 from every part)': 80}; of them at an edge px (farther than 40): 80
+K7237 FILM pale px in the cut at tick 1010 (B7190's still): 1563
+K7237 FILM pale px joined to the picture's right wing at tick 1090: 714; by part: {'sal_waistcoat': 17, 'sal_shirt': 664, 'edge px (mixed, farther than 40 of 255 from every part)': 33}; edge px 33
+   px standing over its smoothed upper edge by more than 1 px (B7210's second rule): 15; by part: {'sal_shirt': 8, 'edge px (mixed, farther than 40 of 255 from every part)': 7}
+K7237 FILM pale px joined to the picture's left wing at tick 1090: 816; by part: {'sal_waistcoat': 18, 'head': 7, 'sal_shirt': 744, 'edge px (mixed, farther than 40 of 255 from every part)': 47}; edge px 47
+   px standing over its smoothed upper edge by more than 1 px (B7210's second rule): 3; by part: {'sal_waistcoat': 1, 'edge px (mixed, farther than 40 of 255 from every part)': 2}
+K7237 FILM pale px joined to neither wing: 330; by part: {'head': 330}
+K7237 FILM px pale at 1090 and not pale at 1010, picture's left (columns 0..64): 419; by part: {'sal_waistcoat': 4, 'head': 31, 'sal_shirt': 345, 'edge px (mixed, farther than 40 of 255 from every part)': 39}
+K7237 FILM px pale at 1090 and not pale at 1010, picture's right (columns 65..131): 331; by part: {'sal_waistcoat': 3, 'head': 27, 'sal_shirt': 274, 'edge px (mixed, farther than 40 of 255 from every part)': 27}
+K7237 FILM px pale at 1010 and not at 1090: 453; by part at 1090: {'sal_waistcoat': 242, 'head': 79, 'sal_shirt': 31, 'sal_tie': 80, 'edge px (mixed, farther than 40 of 255 from every part)': 21}
