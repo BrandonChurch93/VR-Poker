@@ -1,0 +1,32 @@
+{
+ "commit": "07307998cb2eca1b0b812caa47e09c7a6c1c002a",
+ "changes": "",
+ "dist_stamp": {
+  "commit": "07307998cb2eca1b0b812caa47e09c7a6c1c002a",
+  "changes": "",
+  "index": "20930ce12761110fbe392fa4b29fc5f854871fb874e33cc7de5814bb7e5066c8",
+  "lobbyStill": true,
+  "made": "Dec 12, 2026, 6:34 AM MT"
+ },
+ "script": {
+  "seq36.sh": "9f11ea8fea42befc284f31ca9ddcb0f7f8eccb70e83ce2967f5dd5adf4e3b9b3"
+ },
+ "forecast_commit": "005de3542e030a9ee948f0fa275ccd78ba0040b3",
+ "start": [
+  "BEGIN 9:16:00 AM MT root 1742 MB tip dist files 3913 index 2ae10cca45f9e000",
+  "START unit_whole exit 1 begun 9:16:02 AM MT ended 1:25:13 PM MT secs 14951.16 bound 22275 root at start 1740 MB head 07307998 status 0 chrome after 0",
+  "TIP BACK 1:25:15 PM MT head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 status 0 index 2ae10cca45f9e000 files 3913 of 3913 root 1733 MB chrome 0 stopped 1",
+  "END 1:25:15 PM MT"
+ ],
+ "vitest": {
+  "files": 728,
+  "rows": 6329,
+  "failed": 25,
+  "pending": 27,
+  "json_passed_with_expected_fail": 6277
+ },
+ "machine": "4 cores, SwiftShader, headless Chrome, no headset",
+ "print": "unit_whole.07307998.print.txt",
+ "print_sha256": "edad5b18f86b2cd1f2f4a50df041f7932d829adc67980854fdde5811297c6999",
+ "json_gz_sha256": "a8a74b6bc77e7ab35d728cb675e21c220c07982f8b863aa1b27c2de591bd2864"
+}

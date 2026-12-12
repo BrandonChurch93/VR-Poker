@@ -1,0 +1,89 @@
+MY UNIT WHOLE ON Z133 07307998cb2eca1b0b812caa47e09c7a6c1c002a (B7046 (1)), ONE start. MEASURED by me, my machine (4 cores, no headset). Written after a clock read of 1:26:40 PM MT, Dec 12, 2026.
+Z133 is on the unread line, NOT LAID. No bar moved, no mark touched, no row called MET, nothing mended, nothing laid.
+
+DISK FIRST: root 1,742 MB before the script, 1,740 MB at the start; least read 1,663 MB (12:56 to 1:23 PM; my forecast low was about 1,668); 1,733 MB after the tip was put back. Never under 1,640.
+
+THE RUN: `npx vitest run --project unit --no-file-parallelism --maxWorkers=1 --reporter=default --reporter=json --outputFile=/dev/shm/b6986/unit_whole.json` (1 command, 728 files), the standing tree detached at Z133 with Z133's dist (stamp 07307998, changes ""), status 0 before and after. Begun 9:16:02 AM, ended 1:25:13 PM MT; 14,951.16 s by the script; vitest's Duration 14948.41s (transform 25.02s, import 530.18s, tests 14293.13s). Forecast 14,850 s, bound 22,275 s, pushed first at 005de3542e030a9ee948f0fa275ccd78ba0040b3. Exit 1.
+
+RED FIRST. vitest's own lines: Test Files 9 failed | 716 passed | 3 skipped (728); Tests 25 failed | 6221 passed | 56 expected fail | 27 skipped (6329).
+SET AGAINST MY UNIT WHOLE ON 0743e0b4 (unit_whole_second.0743e0b4.json.gz; 2 JSON files; rows keyed by file and full name): rows 6329 against 6329; only in one: 0 and 0; rows whose state differs: 0; failed rows 25 against 25, the same by full name: 25.
+THE 25 FAILED ROWS: the 24 unit rows of the named list (red_rows.0743e0b4.print.txt) and tests/tools.media's clip row (its disk ask; not among the 33; the clip itself NOT READ here). OFF THE FORECAST: NONE.
+
+ 1. tests/faces.head.vince.test.ts :: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's
+      AssertionError: expected { …(11) } to deeply equal { …(11) }
+      (same first line as on 0743e0b4)
+ 2. tests/faces.head.vince.test.ts :: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's ey
+      AssertionError: expected { '0.0': +0, '0.1': +0, …(9) } to deeply equal { '0.0': +0, '0.1': +0, …(9) }
+      (same first line as on 0743e0b4)
+ 3. tests/faces.head.vince.test.ts :: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through 
+      AssertionError: expected { rest: { upper: true, …(2) }, …(3) } to deeply equal { rest: { upper: true, …(2) }, …(3) }
+      (same first line as on 0743e0b4)
+ 4. tests/faces.head.vince.test.ts :: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+      AssertionError: expected -0.0019411381716997356 to be greater than or equal to -0.0003
+      (same first line as on 0743e0b4)
+ 5. tests/faces.head.vince.test.ts :: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat se
+      AssertionError: expected { laugh: { eye: true, …(4) }, …(3) } to deeply equal { laugh: { eye: true, …(4) }, …(3) }
+      (same first line as on 0743e0b4)
+ 6. tests/faces.head.vince.test.ts :: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead
+      AssertionError: expected { …(11) } to deeply equal { …(11) }
+      (same first line as on 0743e0b4)
+ 7. tests/faces.head.vince.test.ts :: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's 
+      AssertionError: expected { '0.0': +0, '0.1': +0, …(9) } to deeply equal { '0.0': +0, '0.1': +0, …(9) }
+      (same first line as on 0743e0b4)
+ 8. tests/faces.head.vince.test.ts :: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes throug
+      AssertionError: expected { rest: { upper: true, …(2) }, …(3) } to deeply equal { rest: { upper: true, …(2) }, …(3) }
+      (same first line as on 0743e0b4)
+ 9. tests/faces.head.vince.test.ts :: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+      AssertionError: expected -0.002463274823649165 to be greater than or equal to -0.0003
+      (same first line as on 0743e0b4)
+10. tests/faces.head.vince.test.ts :: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat 
+      AssertionError: expected { laugh: { eye: true, …(4) }, …(3) } to deeply equal { laugh: { eye: true, …(4) }, …(3) }
+      (same first line as on 0743e0b4)
+11. tests/head.sal-b4038-laugh-lower-row.test.ts :: B4038: Sal's lower teeth's strip at the laugh's peak against the copy's bars (laugh_strip.py's record, no draw) rough, level: the strip's width over the upper row's within 0.50 to 0.70 and its greatest height over the upper teeth'
+      AssertionError: rough level: greatest height share: expected 0.207 to be greater than or equal to 0.25
+      (same first line as on 0743e0b4)
+12. tests/head.sal-b4038-laugh-lower-row.test.ts :: B4038: Sal's lower teeth's strip at the laugh's peak against the copy's bars (laugh_strip.py's record, no draw) rough, seat: the strip's width over the upper row's within 0.50 to 0.70 and its greatest height over the upper teeth's
+      AssertionError: rough seat: greatest height share: expected 0.226 to be greater than or equal to 0.25
+      (same first line as on 0743e0b4)
+13. tests/men.pacestep.test.ts :: the pace of the shoulders' turn, step by step (the man as the page draws him, rough; the lead's B3281 (3), B3287 (3)) Vince, cutting sip.1: the read is made, and its count is the one the row below says (64 of 549 drawn steps of th
+      AssertionError: expected '79 of 549' to be '64 of 549' // Object.is equality
+      (same first line as on 0743e0b4)
+14. tests/men.pacestep.test.ts :: the pace of the shoulders' turn, step by step (the man as the page draws him, rough; the lead's B3281 (3), B3287 (3)) Vince, cutting sip.2: the read is made, and its count is the one the row below says (63 of 550 drawn steps of th
+      AssertionError: expected '78 of 550' to be '63 of 550' // Object.is equality
+      (same first line as on 0743e0b4)
+15. tests/pipeline.mouth.bytes.test.ts :: the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it sal film: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file's
+      AssertionError: sal's landed film file is what his fit builds: expected '120129b402d5b89f1dbf34081126acfec8a47…' to be 'a461f884fc73ff3e70d25a894b15b998620e3…' // Object.is equality
+      (same first line as on 0743e0b4)
+16. tests/pipeline.mouth.bytes.test.ts :: the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it sal rough: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file's
+      AssertionError: sal's landed rough file is what his fit builds: expected 'e9947cac015a56b8273123eb0056f75b7e12d…' to be 'b59581fc60e6c303bd4b9fd8b76795bac9d6b…' // Object.is equality
+      (same first line as on 0743e0b4)
+17. tests/scene.donnie.mouth-inside.test.ts :: what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) film: his lower row is no more than 0.58 as tall as his upper row in the middle third
+      AssertionError: his lower row stands 12 px rows tall against his upper row's 19 (0.63): expected 0.631578947368421 to be less than or equal to 0.58
+      (same first line as on 0743e0b4)
+18. tests/scene.sal.idle-sipcut.test.ts :: B5498 (1): an idle that cuts a sip on its first steps, the sip begun out of an idle under 9 steps old, the glass standing on the felt row 1, his left hold: where the idle cuts a sip on its first steps and the sip began out of an i
+      AssertionError: cuts with a step of hold L over the bar: "shuffle" variant 1, the idle 1 steps, sip variant 1 cut on its step 3, hold L 104.5 mm (the plain cut's own 0.8 mm) in the idle's step 5; "shuffle" variant 1, the
+      (same first line as on 0743e0b4)
+19. tests/scene.sal.idle-sipcut.test.ts :: B5498 (1): an idle that cuts a sip on its first steps, the sip begun out of an idle under 9 steps old, the glass standing on the felt row 1, his left wrist: where the idle cuts a sip on its first steps and the sip began out of an 
+      AssertionError: cuts with a step of hand_L over the bar: "shuffle" variant 1, the idle 1 steps, sip variant 1 cut on its step 3, hand_L 102.9 mm (the plain cut's own 0.8 mm) in the idle's step 5; "shuffle" variant 1, the
+      (same first line as on 0743e0b4)
+20. tests/scene.sal.idle-sipcut.test.ts :: B5498 (1): an idle that cuts a sip on its first steps, the sip begun out of an idle under 9 steps old, the glass standing on the felt row 1, his right hold: where the idle cuts a sip on its first steps and the sip began out of an 
+      AssertionError: cuts with a step of hold R over the bar: "pull in the pot" variant 2, the idle 3 steps, sip variant 0 cut on its step 3, hold R 76.8 mm (the plain cut's own 9.8 mm) in the idle's step 1; "pull in the pot"
+      (same first line as on 0743e0b4)
+21. tests/scene.sal.idle-sipcut.test.ts :: B5498 (1): an idle that cuts a sip on its first steps, the sip begun out of an idle under 9 steps old, the glass standing on the felt row 1, his right wrist: where the idle cuts a sip on its first steps and the sip began out of an
+      AssertionError: cuts with a step of hand_R over the bar: "pull in the pot" variant 2, the idle 3 steps, sip variant 0 cut on its step 3, hand_R 78.8 mm (the plain cut's own 8.8 mm) in the idle's step 1; "pull in the pot"
+      (same first line as on 0743e0b4)
+22. tests/scene.sal.lip-rim.test.ts :: B1705 (3)(a): Sal lower lip jawOpen continuity (no square step; F1 laughing lip curve bar <= 3.0 mm per edge) film: no two edge-joined lower-lip vertices part by more than 3.0 mm at jawOpen 1 (baseline e8ca5442 had 334 of 767 with
+      AssertionError: expected 3.19 to be less than or equal to 3
+      (same first line as on 0743e0b4)
+23. tests/scene.sal.rough-lid-dots-and-crease.test.ts :: B2474 (3)(a)-(c): Sal rough outer upper-lid dots, lid-meet crease, and seat-distance openings B2474 (3)(a): rough outer upper-lid albedo has 0 dark dot dips (> 6 lum below 5x5 median) and smooth normals (p95 <= 30)
+      AssertionError: rough R outer upper lid dark dot px (dip > 6 lum): expected 1 to be +0 // Object.is equality
+      (same first line as on 0743e0b4)
+24. tests/scene.sal.rough-lid-dots-and-crease.test.ts :: B2474 (3)(a)-(c): Sal rough outer upper-lid dots, lid-meet crease, and seat-distance openings B2474 (3)(b): rough upper-lid meeting rim carries a dark lash-line crease (p10 <= 98 lum, contrast >= 28 lum, min >= 45 lum)
+      AssertionError: rough R rim p10 lum: expected 129.6586 to be less than or equal to 98
+      (same first line as on 0743e0b4)
+25. tests/tools.media.test.ts :: clip draws a short clip in two runs: the first stops after one chunk, the second uses it again; H.264 in MP4 with AAC, every frame there, the frames deleted
+      AssertionError: Clip failed: Only 1.7 GB of disk is free; work.freeDiskGb asks for 5.: expected 1 to be +0 // Object.is equality
+      (on 0743e0b4: AssertionError: Clip failed: Only 1.2 GB of disk is free; work.freeDiskGb asks for 5.: expected 1 to be +0 // Object.is equality)
+
+BY FILE: tests/faces.head.vince.test.ts 10; tests/head.sal-b4038-laugh-lower-row.test.ts 2; tests/men.pacestep.test.ts 2; tests/pipeline.mouth.bytes.test.ts 2; tests/scene.donnie.mouth-inside.test.ts 1; tests/scene.sal.idle-sipcut.test.ts 4; tests/scene.sal.lip-rim.test.ts 1; tests/scene.sal.rough-lid-dots-and-crease.test.ts 2; tests/tools.media.test.ts 1
+SKIPPED FILES (3): tests/look.clay.test.ts; tests/look.lip.test.ts; tests/look.winding.test.ts
