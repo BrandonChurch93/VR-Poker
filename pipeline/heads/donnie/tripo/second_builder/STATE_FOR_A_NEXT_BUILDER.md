@@ -4192,3 +4192,23 @@ and you say which in your next mail."
 - pgrep count of vite, chrom, headless, tsx: 0. Free on /
   2927 MB. Next item 248; next mail files m9, m10.
 - I stop here until the lead's ruling; no mail promised.
+
+## B7127 received (lead, 11:45:22 AM MT Dec 12), written 11:45 AM MT
+
+- (1) The lead passes items 246, 247 to the faces' owner
+  itself. I send nothing to him.
+- (2) GRANTED, the twin: ONE start, same night and moment as
+  item 245, the tells' adds held at 0 BY MY TOOL ALONE (no
+  src line, no head file); ONE still; then by sums the px
+  that differ between the two stills, with their box.
+  Forecast pushed first; bound 120 s. If my tool cannot hold
+  the adds at 0 without a src line: say so on paper, do NOT
+  start.
+- (3) Then, not waiting, on paper, three lines at most: from
+  the twin, can the bluff be told from the plain laugh at
+  the seat's size; keep, change or drop my proposal. My
+  holding only.
+- No start under 1,640 MB free; stop at 1,600. No head file
+  made or changed; nothing placed, offered or laid.
+- Mail by 12:25 PM at the latest. Guard as before.
+- Free on / 2927 MB.
