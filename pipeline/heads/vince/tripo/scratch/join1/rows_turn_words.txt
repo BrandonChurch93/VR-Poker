@@ -1,0 +1,39 @@
+rows_turn_words.txt -- THE WORDS, THE FORECASTS AND THE BOUNDS of TWO SUMS BY FILE granted by the lead's B6911 (1). Clock read
+2:43:40 AM MT, Dec 12, 2026, before writing. By /root/vince_head_second. Written and pushed before the tool (rows_turn.py, one file
+with the word "lay" or "ride") exists. No make, no draw, no test run; one process at a time; nothing is written but the prints.
+Both sums read the standing film and rough files, the stick as row540_rest.py lays it (node's place, ride, OWN_POSE.Vince as read at
+0743e0b4), the seat's eye of row540_rest.py, and the rows as their text has them. Poses by source: FACES.rest, scowl, sideEye, smile
+of presets.json; the row's own shapes of row 585 (jawOpen 0.50); the faces' own laugh (hold + pulse of LAUGH_MIX_BY_MAN.Vince as read
+under B6896 (1)) for rows 596 and 665 (times k/10), row 540's laugh cell and P2.
+SUM A, "lay": the whole stick moved by s along ONE unit a file, s = 0.0 to 2.0 mm by 0.1 mm (21 steps). The unit: for each of row
+719's four faces the unit from the nearest skin past the lips to the middle line at s = 0; the four summed and made a unit again;
+printed. At each step: row 719 (four faces, three parts each); row 585; row 596; row 665; row 540's four cells (laugh on the faces'
+own laugh, rest on FACES.rest, scowl, sideEye; three parts each: thickness within 0.015, length outside the lips within 0.06, slope
+within 5 degrees of F2's).
+SUM B, "ride": the stick's ride for jawOpen (rideM.jawOpen of the file) lifted by g along ONE unit a file, g = 0.0 to 6.0 mm a
+whole weight by 0.5 (13 steps). The unit: row 585's own at g = 0 (from the nearest skin of the lower jaw's kind to the middle line);
+printed. At each step: row 585; row 596; row 665; row 540's laugh cell (three parts); P2 (my scratch row: at the faces' own laugh
+at its peak the stick -0.30 to +0.50 mm clear of the lower jaw's skin).
+CONTROLS at s = 0 and at g = 0, bars written here before any number: row 585 and row 719 (scowl, sideEye, smile) within 0.01 mm of
+the kept log and the same places; row 719 at FACES.rest past the lips within 0.01 mm of my table (film -0.69, rough -0.71); rows 596
+and 665 as C2 and C3 of rows2_own_words.txt; P2 within 0.01 mm of my table (film -2.56 at 11.0, rough -2.92 at 9.0 mm); row 540's
+cells laugh, scowl, sideEye against the kept log: the mouth's width within 0.05 mm, the thickness within 0.001, the length within
+0.002, the slope within 0.15 degrees. A row whose control falls prints NOT SUMMED at every step.
+BOUNDS: sum A forecast 60 s, bound 90 s. Sum B forecast 20 s, bound 30 s. Each ends itself at its bound. (B6911 (4): a start that
+ends by its bound alone may go once more at 1.5 times the bound: 135 s and 45 s.)
+THE FORECAST OF SUM A (by text; not reworded after):
+ A1 the controls hold.
+ A2 row 719 holds on film from a first step of 1.3, 1.4 or 1.5 mm and at every step after to 2.0 mm; on rough from a first step of
+    0.7, 0.8 or 0.9 mm and at every step after to 2.0 mm.
+ A3 row 585 stays red at every step on both files; on film at s = 2.0 mm it reads between -0.64 and -0.04 mm clear.
+ A4 rows 596 and 665 stay red at every step on both files.
+ A5 row 540: no part that is inside its give at s = 0 lies outside it at any step, on either file.
+ A6 the sum ends under 60 s, peak under 800 MB, 0 MB of root.
+THE FORECAST OF SUM B (by text; not reworded after):
+ B1 the controls hold.
+ B2 row 585 holds on film at g = 3.5, 4.0 and 4.5 and at no other step; on rough at g = 4.5, 5.0 and 5.5 and at no other step.
+ B3 P2 stays red at every step on both files.
+ B4 rows 596 and 665 stay red at every step on both files.
+ B5 row 540's laugh cell: no part inside its give at g = 0 lies outside it at any step; its length outside the lips stays outside.
+ B6 the sum ends under 20 s, peak under 800 MB, 0 MB of root.
+No stick is made; no row is called MET by a sum; no bar, pin or row is moved or reworded; nothing is placed, offered or laid.
