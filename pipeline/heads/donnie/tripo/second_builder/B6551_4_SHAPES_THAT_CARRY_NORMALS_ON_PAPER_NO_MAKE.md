@@ -14657,3 +14657,41 @@ before any make is asked for.
 Nothing here is offered, fitted or laid; no set is picked.
 Why: NOT READ. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### My forecast, written 12:23 PM MT Dec 12: item 255, B7148 (3)
+
+B7148 (3): FORECAST, pushed before the ONE start. My pick,
+item 254 (2): a sum over the 9 sound records' ticks by the
+join's own laughSoundAt. A READ ALONE: no page, no server, no
+browser, no head file, no src line; one report written in my
+folder. Tool sound_laugh_ticks_over_the_9_records.tool.ts
+(sha256 042fa0d0, first 8), parsed once by the join's esbuild
+(exit 0; not node --check, the file is ts); not yet run. Run
+by the join's tsx under timeout 120. Free on / 2894 MB.
+BY FILE, read in this step (the join's tree, read only):
+laugh-sound.ts line 104 gives the jaw 0.55 + 0.45 times the
+level, so the jaw is 1 only where the level is the record's
+own peak; lines 119 to 121 give hold 1 inside a burst after
+0.08 s. The 9 records' bytes are the same in opus and mp3
+(sha256 by command, 9 pairs). config/showcase.json line 640:
+tickHz 60. My stills stood in F1.33 at tick 21 (seed 5,
+58348 less 58327) and tick 161 (seed 2, 21644 less 21483).
+THE FORECAST (by head, from the text; none by command):
+- SA1: ONE start, exit 0, under 10 seconds; all 9 records
+  read, none a breath.
+- SA2: the jaw is exactly 1 at 0 to 3 ticks of each record,
+  and at 1 or more in at least 6 of the 9.
+- SA3: the jaw is 0.9 or more at under 25 in 100 of each
+  record's ticks.
+- SA4: the hold is 0.999 or more at over half the ticks in
+  at least 7 of the 9.
+- SA5: F1.33 at tick 21: jaw 0.55 or more, hold 0.9 or more;
+  at tick 161 the same; at neither the jaw 0.99 or more.
+- SA6: free on / after within 1 MB of before.
+NOT READ BY THIS SUM, said before it runs: the row's end tick
+on the page; which ticks the face is stepped at (faces.stepHz;
+the config's note says poses change on steps); the tells, the
+temper and rest laid on top; what a player sees.
+Nothing fitted, offered or laid; no set picked.
+Why: NOT READ. Nothing MET.
+- Tally: 816 cells, 185 not held, 5 not judged.

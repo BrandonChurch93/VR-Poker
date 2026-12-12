@@ -4308,3 +4308,12 @@ or mended, what it would take, whose file. My pick: (2), the sum
 over the 9 sound records by laughSoundAt (a read alone). Next:
 mail the list; then forecast item 255, pushed before the ONE
 start B7148 (3) grants (bound 120 s).
+
+## Forecast pushed before the ONE start, 12:23 PM MT Dec 12 (B7148 (3); item 255)
+
+Item 255 (both papers): forecast SA1 to SA6 for the sum over the 9
+sound records by laughSoundAt (tool sound_laugh_ticks_over_the_9_
+records.tool.ts, 042fa0d0; parsed by esbuild, not yet run). Next:
+check disk and pgrep; ONE start by the join's tsx under timeout
+120; then item 256 (what it read, forecast held or missed), the
+mail, and the end-of-turn note.
