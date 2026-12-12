@@ -7747,3 +7747,25 @@ CTRL: THE CONTROL MET: the range of the rise as why20's print at 13 of 13 places
 ```
 
 No mend; no place named; neither owner mailed; no file of the hands' opened.
+
+## 177. The dice's 17 and the darts' 13, which flat things lie under a thing's own middle: words and forecasts before the run (5:03 PM MT)
+
+A default of mine, named to the lead in Mail 465 ("say no and I stop"), on my own word by his B6562 (2): it opens the two NOT READs of section 176. Wider than the mail's words by one thing, said here before the run: the ten seeds, not seed 1 alone (seven darts in ten starts may leave seed 1 without one, and the control can then be up175's printed range).
+
+My notes searched first by word ("low top", "gy > y"): nothing; no read of mine asks which flat things lie under a thing's own middle.
+
+BY FILE, STATED (things.ts at 1c6baf8b, read by `git show`, pileUnderAt, lines 628 to 667): asked of a thing where it IS, the rule passes by a flat thing whose middle is higher than the thing's own middle (`if (gy > y) continue`); asked of a place a thing is not at yet (pileAt), it passes by none for height. So pileAt may say 42.0 mm where the thing as it lies is held by a lower stack alone, or by none.
+
+THE TOOL: /tmp/fg/lv/cfg/lay177.mts (scratch, not in the tree, 88 lines, sha256 fdf83cfdb04cb5a4722327ea4af16a289b8ad4075884c4de1a20066e274b6c64), up175.mts's starts and its lines of the set, kept; parsed (esbuild, exit 0) and NOT RUN before this push. `npx tsx /tmp/fg/lv/cfg/lay177.mts` on 1c6baf8b checked out detached, once, read only. It calls five things of the table's things.ts as they stand (footprintHolds, groundAt, halfOf, isFlat, pileAt) and changes no file. No file of the hands' opened. No take is asked.
+
+WORDS. The dice's 17 and the darts' 13, seeds 1987 and 1 to 9. For each thing of the order, at the set (before any tick) and at the asking (2 s on), one line: its middle and underside over the ground the table names, asleep or not, pileAt at its place, and every flat thing on the table, in no hand, whose footprint holds its middle, with that thing's underside and top and the word "low" where its middle lies at or under the order's thing's own middle. Counted per place: the things whose underside at the asking equals the highest low top (0 with none) within 0.05 mm; for the things over 1 mm higher, how many low flat things held the middle at the set; for the things not over 1 mm higher with pileAt over 0 at the set, how many had no low flat thing at the set. THE CONTROL: for each place the range of the rise of the thing that rose most reads as up175's own print, 2 of 2.
+
+LIMITS, said before the run. A set thing; 2 s; the middle, not the outline. "Low" is my reading of the file's line by the things' middles as they lie (p[1]); what the ranking card raises a thing by (data.up) is not taken off, and two middles at the very same height are counted low (the file orders those by the list). Asking between the set and the first tick adds to the table's tallies; the control guards the rise alone.
+
+FORECASTS, each with its ground.
+- H0. The control met, 2 of 2. Ground: the same starts and lines as up175. Medium to high.
+- H1. At the asking every thing of both orders has its underside equal to the highest low top (0 with none): 50 of 50. Ground: the file's line above; none measured. Medium.
+- H2. At the dice's 17, the 10 risen dice: at the set exactly one low flat thing holds the middle, its top 6.0 mm. Ground: the rise printed 6.0 mm in all ten and a stack 6 mm thick by file. Medium.
+- H3. At the darts' 13, the 7 darts not risen with pileAt over 0 at the set: no low flat thing holds the middle at the set, 7 of 7. Ground: the file's line; I do not know a lying dart's half height. Low to medium.
+
+A forecast that falls is said as fallen, first in the mail. No mend; no place named; neither owner mailed.
