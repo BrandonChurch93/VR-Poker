@@ -3002,3 +3002,12 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   offered; whether such a row is to be made is the lead's to rule.
 - No start is running. Mail due 6:55 AM.
 - B6945 (4) not used: every start so far ended inside its bound.
+
+## Note of 6:36 AM MT Dec 12
+
+- Mail sent 6:34 AM (146 words; read NV); next due 7:00 AM.
+- Forecast NW and its reader pushed e653efc26; ONE start at 6:35
+  AM (/dev/shm/s1/nw.sh, log nw.log; two runs; bound 25 minutes;
+  disk / 2,986 MB): rows fitted at 0.25, 0.5, 1 and 2 times each
+  shape's mean standing weight, beside SCALED. Record stem
+  b6437/b6945_the_off_under_rows_fitted_at_0.25_0.5_1_and_2_*.
