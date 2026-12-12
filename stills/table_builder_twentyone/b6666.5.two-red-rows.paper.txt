@@ -1,0 +1,107 @@
+B6666 (5): THE TWO RED ROWS AND THE TRIAL. ON PAPER ALONE, NO RUN.
+Written 8:08:12 PM MT, Dec 11 2026, by the table's second builder. MINE, NOT CAST
+by the first table. Headset: UNKNOWN against every mm and every second.
+Nothing was built or run for this paper. It is read from four things:
+ the two test files as they stand on ab14c7dc (git show; the same blobs on
+   the trial e3fcb0cf: loosesteps 88d0288c, fansteps f12a92d4);
+ my prints of 5:03 and 5:12 PM (commit a184213a): the four rows on the line
+   ab14c7dc and on the trial e3fcb0cf, and their compare;
+ my prints of the open measure, seed 2 (4075e401) and seed 1987 (44dc6a33).
+STATED means read from a file's words; MEASURED means my run, named.
+
+1. tests/table.loosesteps.test.ts (one test, the night of seed 2, rough)
+ WHAT THE BAR ASKS, in the order the test asks it (STATED, lines 224-235):
+  a. the night is played to its end; things drawn on paths over 10,000;
+     cards that rode from a hand onto a path over 100;
+  b. the table's largest step under 100 mm (LARGEST_UNDER_M 0.1);
+  c. the table's steps over 60 mm, every thing but a man's glass in his
+     hand: 0 (TABLE_OVER_MOST 0; STEP_MOST_M 0.06);
+  d. the steps over 60 mm of a man's glass in his hand: 16 or fewer
+     (GLASS_OVER_MOST 16, called in the file a holding line and not the
+     bar; what is asked is 0).
+ WHAT THE LINE READS TODAY (MEASURED, my run of 5:03 to 5:12 PM on
+ ab14c7dc, /tmp/rows.sh, print b6589.c.before.line.ab14c7dc.raw.txt):
+  a. 71,492 ticks; 89,933 steps on a path; 2,429 of a card from a hand.
+  b. 60.5 mm at tick 31056, card.39, Sal doing "deal the draw". Under 100.
+  c. 2 (2 card, Sal doing "deal the draw"). RED: 2 against 0. The larger
+     of the two is the 60.5 mm of b, over the 60 by 0.5 mm. The other
+     one's tick, card and length are not in the print: UNKNOWN.
+  d. 0 by the MEASURED line. The test stops at c, so d is not asked by
+     the test on this print.
+ THE TRIAL (MEASURED, my run of 4:53 to 5:03 PM on e3fcb0cf, print
+ b6589.c.fourrows.w.e3fcb0cf.raw.txt): red at c, 2 against 0; its three
+ MEASURED lines are the same to the byte as the line's.
+
+2. tests/table.fansteps.test.ts (six tests; the first is the red one)
+ WHAT THE FIRST TEST ASKS, in order (STATED, lines 425-462):
+  a. the night played to its end; cards drawn on a way over 1,000;
+  b. the table's largest step of a man's card under 80 mm
+     (TABLE_LARGEST_UNDER_M 0.08);
+  c. the table's steps over 60 mm: 0 (TABLE_OVER_MOST 0);
+  d. after c, and so NOT REACHED on either print: standing cards over
+     150 mm from the hold 0; ticks a way stood over 1,000; a way went on
+     while his hold stepped over 5 mm 0; the world's own steps over 60 mm
+     0; the least face angle 60 degrees or more, and by man 90 or more
+     with 0 steps under; by man 0 steps of a card turned over 30 degrees
+     (on a way; on a tick the way went on; after leaving on a path), with
+     over 300 ride steps, over 1,000 turn steps, over 100 face steps read.
+ WHAT THE LINE READS TODAY (MEASURED, the same run as 1):
+  a. 71,492 ticks; 622,900 steps of the men's cards; 10,091 on a way.
+  b. 60.5 mm at tick 31056, card.39, Sal doing "deal the draw". Under 80.
+  c. 2 (Sal 2, Vince 0, Donnie 0; by action: Sal: deal the draw 2). RED:
+     2 against 0. With the hold's own step over 60 mm: 0.
+  d. Of these the one MEASURED line that was printed gives two: standing
+     cards over 150 mm from the hold 0; the least face angle 92.0 degrees
+     (tick 50488, card.43, Vince doing "call"). Every other number of d
+     is printed after c fails and so is not in the print: UNKNOWN on the
+     line today, each of them.
+  The other five tests: green (5 passed).
+ THE TRIAL (MEASURED, the same run as 1): 1 failed, 5 passed; red at c, 2
+ against 0; its ten MEASURED lines the same to the byte as the line's.
+
+3. WHAT MY PRINTS LET ME SAY OF THE TRIAL AGAINST EACH ROW
+ I CAN SAY, MEASURED:
+  - Both rows are red on the line and on the trial at the same place by
+    the same numbers (2 steps over 60 mm, the largest 60.5 mm at tick
+    31056). The trial does not mend them and does not move them.
+  - The open measure of seed 2 has the hold of that tick: Sal's hold of
+    31056, asked on 12 ticks to 31068, a way down, 5 cards, no look begun
+    inside: road W 0.000 mm and the line's own way 0.000 mm on all 12.
+    So on the way that begins at the tick of the 60.5 mm, the trial and
+    the line pose his hold alike and both at the drawn one.
+ I CANNOT SAY:
+  - Why the two steps are over 60 mm. No print of mine names a cause.
+  - Whether card.39 is one of the five cards of the hold of 31056: the
+    open measure's line for that hold names no card.
+  - Whether any number of 2.d changes under the trial: the test stops at
+    c on both, so those numbers were printed on neither.
+  - Anything from the seed 1987 print against either row: both rows are
+    asked on seed 2 alone.
+  - That the trial cannot move a step of these rows on some other night:
+    road W changes where a card on a way from Sal's hold is drawn by up to
+    4.936 mm (seed 2, tick 53848) and 16.780 mm (seed 1987, tick 56481)
+    against the line. On seed 2 the two rows' printed numbers did not
+    move. No other night was read by these rows.
+
+4. THE LEAST THING STILL NEEDED BEFORE THE TRIAL COULD BE OFFERED
+ Not forecast; named only. In the order I would need them:
+  a. The first table's cast. Nothing of the trial is cast: he cast my
+     roads print of 4:12 PM and nothing since. The lead's rule: pushed
+     only what the first table builder has checked.
+  b. The lead's word on the two red rows. They are red on the line by the
+     same numbers, so by my prints they are not the trial's; but whether
+     an offer may go from the table while two of its rows are red by name
+     is a ruling and not a measure. If they must be green first, that is
+     a mend of the 60.5 mm, its cause UNKNOWN, and it is not road W.
+  c. The owners' yes, carried by the lead: the field in src/core/world.ts
+     and the row owed in src/core/CONTRACT.md (the core's owner; the row
+     is not mine to write), and the writer in
+     src/scenes/sal/puppet/system.ts (Sal's unit). 22 and 19 lines.
+  d. One run of the whole suite on the trial beside the same on the line.
+     NOT RUN. On the trial I ran typecheck, slice-keys, cutalone, six
+     mouth rows and the four table rows; every other row is UNKNOWN on it.
+ Known and left as they are, each said in my mails: one look back only
+ (two or more looks begun inside a way: 0 ways on the two nights, no other
+ night read); a line begun inside a way is not set back (0.576 mm on 1
+ tick of seed 2, 0.151 mm on 2 ticks of seed 1987, the same on the line);
+ the take's version left at 1 by the lead's B6589.
