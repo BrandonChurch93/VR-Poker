@@ -2957,3 +2957,39 @@ NOT DONE, by name: the rough men on 6f4e741c by my probe; any other top up, nigh
 Donnie on it; his row tests/men.heldpush and any test of record on it; the arm and the hand's other parts beside
 the pads in the risen top up; what is seen from a seat.
 A read on scratch calls no bar MET. Nothing built, offered, laid or mended; nothing changed in his trial.
+
+### 45.15 (B7059 (3)): what is seen from the seat, on film: THE COST ON PAPER. NOT STARTED: it is over three starts of 120 s
+THE WAY (the tools of my strip of B6785, commit 38177ca4 on stills/table_builder_twenty): (1) one vitest start of
+tests/zz_paytake.test.ts writes a take of one state for each tick asked, the head at the seat's eye (0, 1,200, 898
+mm) turned to the felt's middle; (2) a draw start of still-file.see.mjs opens ONE page on the commit checked out
+(the page tool makes a built copy of the site under out/work/site for the start and takes it out after) and draws
+each take as the seat's still.
+WHAT A FILM STILL COSTS, MEASURED in my old logs on this machine (same page tool, same software renderer):
+- seat size 2,720 x 1,530, film, 16 samples: 193.54, 176.41, 174.70, 175.76, 178.51, 175.65, 175.29, 175.33 s a
+  still (see.draw.49025ee7.film.main.log), the page opened in 7.0 s;
+- 1,280 x 720, film: 76.08 s a still, 84.0 s the whole start of one still (see.draw.ca3f3eb8.film.one.log);
+- rough, seat size: 12.6 to 19.9 s a still. A take start: 12 s (B6785).
+THREE PICTURES ARE ASKED (the top up on 8e8ca908, the top up on 6f4e741c, the way home on 6f4e741c), each on film.
+WAY 1, as asked, seat size: 4 starts: the takes about 15 s (bound 19); three draws about 195 s each (bound 244), or
+  two draws (8e8ca908 one still about 195 s; 6f4e741c two stills about 375 s). About 600 s in all. OVER the cap.
+WAY 2, 1,280 x 720: 4 starts: the takes about 15 s; three draws about 91 s each (bound 114). About 290 s in all,
+  each start under 120 s, but FOUR starts, not three.
+WAY 3, 1,280 x 720: 3 starts: the takes; one draw of two stills on 6f4e741c about 167 s (bound 209); one draw on
+  8e8ca908 about 91 s. Three starts, ONE over 120 s.
+No way I know draws three film stills inside three starts of 120 s each. So nothing is started.
+BY SUM, from the camera of my old seat still (fov 70, 16:9) and my probe's wrist places (film):
+- the wrist is in the picture: the top up's step 2 at px (542, 703) on 8e8ca908 and (535, 685) on 6f4e741c of
+  2,720 x 1,530; the way home's step 23 at px (579, 790); 1,106 to 1,111 mm and 1,018 mm from the eye;
+- at seat size 100 mm at the hand is 98 to 107 px, so the top up's rise of 16.2 mm is about 16 px and the way
+  home's 1.6 mm about 1.7 px; at 1,280 x 720 they are about 7.6 px and 0.8 px. The cut at three times the size
+  would be a box of the still made three times as wide and as high (the filter named in the record).
+WHAT I WOULD SAY WITH THE PICTURES, by file:
+- the take holds ONE state; whether the page poses his hand on one state as it does in the night's run is NOT
+  READ. I would have the draw tool's hook, which only reads, print the drawn place of the bones named hand_R, to
+  set beside my probe's (855.6 mm high on 6f4e741c, 839.4 on 8e8ca908, step 2);
+- with WAY 3 the takes are written once: the two commits differ in reach.ts inside makeReach and in one test
+  file, and the take's probe joins no man, so by the files the takes are the same on both.
+DISK: the pictures and takes would lie under /dev/shm/b7059 (a seat still is about 6.5 MB as PNG; /dev/shm has
+3,900 MB); the site's copy under out/work/site lies on / for the length of a start; its size is UNKNOWN to me.
+Beside (MEASURED, du): my old draws lie on / under /home/user/see (4,191 MB, of it 2,824 MB under hand/),
+/home/user/pay (225 MB) and /home/user/strip (362 MB). I take nothing out without a word.
