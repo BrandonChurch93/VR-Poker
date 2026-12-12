@@ -1,0 +1,20 @@
+B6814 words, written before any run. The second mouth's builder. Dec 11.
+The clock of this file's push is the push line's own; none is written here.
+
+GUARD, said first: B6814 (c) names "the standing floors (no start under 1,640 MB, stop at 1,600 MB)" beside root's disk.
+In my paper those two numbers are MEMORY floors (free -m). The standing DISK floor in my paper is 3,000 MB on / (B6005).
+My paper stands: I lower no disk floor of mine under 3,000 MB, and the memory floors stay 1,640 and 1,600.
+
+(a) BY FILE, no line touched: c118.py (pushed, not changed) on bcbbbe7c:src/world/lights.ts and on the row, for where the
+head skin's felt lamp value lives (the uniform uHeadFeltLamp and what feeds it each frame) and what the page's hook
+(__THREE_REF, __WORLD_ROOT) lets a probe touch.
+FORECAST, one in two: YES, a probe can reach it: either the uniform's holder hangs on the drawn skin's material (userData or
+a field the patch sets), or the value is fed each frame from a lamp or a number that hangs on an object under the root.
+If the value lives only inside the module (a const the page's hook does not show), the read is NO and I say what a reach needs.
+
+(b) My floor of 3,250 MB on / : I read my own kept mails for where it came in, and say whether a ruling set it.
+
+(c) ONLY IF (a) reads YES, and only as B6814 lays it out: the forecast of lines 7 to 10 of b6804.paper.txt stands as pushed
+(83d1c945) and is pushed again by name before the first draw. Nothing of the draw starts before that push.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's; the trial's own not shown by a draw.
