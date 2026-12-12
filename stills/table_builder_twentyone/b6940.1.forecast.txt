@@ -1,0 +1,56 @@
+B6940 (1): FORECAST, PUSHED BEFORE THE ONE START
+The table's second builder, 4:29 AM MT, Dec 12, 2026 (clock read).
+A forecast is no reading. Numbers named from earlier prints are
+MEASURED by me then, NOT CAST by the first table. Headset: UNKNOWN.
+
+THE START: one start of the test of record tests/table.fansteps.
+test.ts, unchanged, on scratch trial (a), commit 3bb48983e99a15f6be
+28fe35f3eae66bbf65a757 (twentyone/scratch-a-b6929-on-0743). A READ:
+no test of record is written or changed, no bar is set, nothing is
+offered or laid. bash /tmp/b6940.1.sh (b6940.1.sh.txt):
+ NO_COLOR=1 npx vitest run --project unit --reporter=verbose
+  tests/table.fansteps.test.ts
+ SECONDS: 290 s by the wall (six starts of this file alone took
+ 280.65 to 312.68 s). BOUND: 362 s, 1.25 times the forecast. If it
+ ends by its bound alone with no reading it goes once more at 543 s
+ (B6940 (5)). Stopped under 1,600 MB on the available column; not
+ started under 1,640 MB available or 2,000 MB free on /.
+
+WHAT THE FILE HOLDS (its six tests; its first reads the whole night
+of seed 2, 71,492 ticks, every card of the three men)
+ My nearest earlier reading is on a97378a6 (Dec 11, 12:41 PM, print
+ b6398.4d.fansteps.parent.a97378a6.raw.txt), 6 passed: steps over
+ 60 mm by the table 0, the largest 55.7 mm (Sal); a standing card
+ on its way from the hold Donnie 85.2 mm at the most (bar 250); the
+ least face angle Donnie 97.0 degrees at an end, 101.0 on a way
+ (bars 60 and 90); turn over 30 degrees 0, the most 26.0. I have no
+ print of this file on the top 0743e0b4 itself: UNKNOWN there.
+
+FORECAST
+ Test 1 (the whole night): RED is forecast, at its line 433, "the
+  table's steps over 60 mm" (the bar 0): on the two ways I read,
+  (a)'s going tick was 59.720 mm at the most, 0.280 mm under; over
+  the night Donnie's hand stands at other places (his 85.2 mm
+  above against 70.8 mm at an end), and a way a few mm longer than
+  537 mm goes over 60 mm a tick. Forecast: Donnie 1 to 400 steps
+  over 60 mm of about 2,600 on a way, the largest 60 to 66 mm, none
+  of 80 mm or more (line 432 holds); Sal 0 and Vince 0, their
+  largest as before (55.7 mm, Sal). If line 433 is red the test
+  stops there: its later lines (the standing card, the face, the
+  turn) are then NOT PRINTED and stay UNKNOWN from this start; only
+  its first line's "least face angle of a card not face up" is
+  printed before. That least: 92.0 degrees (Vince's, as before), or
+  lower if Donnie's falls under it on the bowed way: UNKNOWN.
+  If line 433 holds after all (0 over): the standing card on its
+  way Donnie 125 to 160 mm (bar 250, holds); Donnie's least face
+  angle on a way 90 to 101 degrees, UNKNOWN which side of 90; the
+  turn 0 over 30 degrees, the most 26.0.
+ Test 2 (the drawer keeps nothing; tick 4702 is Donnie's): passes,
+  the largest difference 0: (a) reads his bones after he is posed
+  for the tick, as the hold is read.
+ Test 3 (a card that has left a hand): passes, as before.
+ Tests 4, 5 and 6 (the show's turn): pass, as before; (a) does not
+  touch a card that lies in a row.
+ In all: 1 failed, 5 passed, exit 1; or 6 passed, exit 0.
+ Sal's and Vince's numbers in the first line: as on a97378a6 or as
+ the top has them; none changed by (a).
