@@ -7042,3 +7042,15 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
   name (63.01, 60.41 s); headset A, B, B4478, B4561 68 of 68 green. No red off the list; no answer owed.
 - MEASURED 10:30:09 PM: line's tip on GitHub 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (`git ls-remote origin agent/whole-game-upper`); chain pid 26565 alive, idle;
   `pgrep -fc 'vitest run'` 0. Nothing laid, nothing joined, no load run since 7:20 PM.
+
+### B6809 received; main read; heartbeat, holding (clock read 10:44:09 PM MT Dec 11; root free 1,774 MB)
+- STATED by the lead (B6809, low, 10:38 PM): a guard of his own, nothing asked; where a hash, count, name or mail time in a ruling of his since 10:19 PM
+  differs from my paper, my paper stands and I say which in my next mail. Read against my paper: B6800 differs from it nowhere (33 rows on the list; the two
+  table files green on 0743e0b4 by my measure of Dec 10, 212.87 s and 291.27 s; tip 0743e0b4). The trial cc4f98b7 he names is not in my paper: not read by me.
+- MEASURED 10:33:44 PM (`git ls-remote origin main agent/whole-game-upper agent/whole-game-upper-unread-2`, 3 lines): main edb18c7ea60db3d4035d7b333b06f73ca11fc998;
+  both line tops 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5. My notes carried main as abded0ce81c5511d2931374ce226a886f4d2b64d (STATED). MEASURED by GitHub's
+  compare of the two (no fetch): main is 20 commits ahead, 0 behind; 2 files differ, kit/CLOCK.json and kit/PROGRESS.md (the lead's own). No game file moved.
+- STATED by the third reader (three high mails 10:32 to 10:43 PM, copies of his answers to the lead's B6799 and B6808, from kept prints, no run): the six red
+  rough reload readings on the tip printed 5.248, 5.067, 5.073, 5.022, 5.377, 5.085 s; the 62 green between 3.99 and 4.97 s; tests/men.reach 10 of 10 and
+  tests/men.moneyhand 15 of 15 passed, each alone; tests/scene.sal.b707-sip-look 16 of 16. No red off the list; nothing asked of me; no answer owed.
+- MEASURED 10:44:03 PM: both line tops unchanged; chain pid 26565 alive, idle; `pgrep -fc 'vitest run'` 0. Nothing laid, nothing joined, no load run since 7:20 PM.
