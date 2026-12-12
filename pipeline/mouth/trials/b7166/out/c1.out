@@ -1,0 +1,45 @@
+==== c1_seat | the seat's eye (0, 1.20, 0.90), 70 degrees | plain 9da0ca59754e210a | the opening 941 px, x 497..579, y 529..553; px of parts 1 to 5 in all 941
+   px that pass in each part's still, parts 1 to 5: [490, 0, 19, 308, 155] (sum 972) | px by the first part that passes: [490, 0, 19, 288, 144] (sum 941)
+   px that pass in two or more stills: 31; in three or more: 0; by pair (parts, px): [((1, 4), 19), ((1, 5), 2), ((3, 4), 1), ((4, 5), 9)]
+   the lining: passes 155, by the first part 144, between 11; those go to (part, px): {1: 2, 4: 9}
+   under luma 12 in the plain: of the lining's px that pass 131 of 155; of the lining's px by the first part 128 of 144; of the px between 3 of 11
+==== c2_seat_r20 | the seat's eye 0.20 m to the right, 70 degrees | plain f9b7afe88e933da6 | the opening 908 px, x 498..581, y 529..548; px of parts 1 to 5 in all 917
+   px that pass in each part's still, parts 1 to 5: [455, 0, 8, 321, 153] (sum 937) | px by the first part that passes: [455, 0, 8, 302, 152] (sum 917)
+   px that pass in two or more stills: 20; in three or more: 0; by pair (parts, px): [((1, 4), 19), ((1, 5), 1)]
+   the lining: passes 153, by the first part 152, between 1; those go to (part, px): {1: 1}
+   under luma 12 in the plain: of the lining's px that pass 127 of 153; of the lining's px by the first part 127 of 152; of the px between 0 of 1
+==== c3_seat_l20 | the seat's eye 0.20 m to the left, 70 degrees | plain f36f01080fceefe5 | the opening 880 px, x 499..575, y 529..552; px of parts 1 to 5 in all 892
+   px that pass in each part's still, parts 1 to 5: [500, 1, 9, 254, 159] (sum 923) | px by the first part that passes: [500, 1, 9, 234, 148] (sum 892)
+   px that pass in two or more stills: 31; in three or more: 0; by pair (parts, px): [((1, 4), 20), ((1, 5), 6), ((4, 5), 5)]
+   the lining: passes 159, by the first part 148, between 11; those go to (part, px): {1: 6, 4: 5}
+   under luma 12 in the plain: of the lining's px that pass 140 of 159; of the lining's px by the first part 140 of 148; of the px between 0 of 11
+==== c4_draws_seat | the draws' eye (0, 1.25, 0.898), 70 degrees | plain 243a0a376039c7e7 | the opening 851 px, x 497..579, y 529..555; px of parts 1 to 5 in all 854
+   px that pass in each part's still, parts 1 to 5: [468, 1, 31, 248, 136] (sum 884) | px by the first part that passes: [468, 1, 31, 226, 128] (sum 854)
+   px that pass in two or more stills: 30; in three or more: 0; by pair (parts, px): [((1, 4), 22), ((1, 5), 2), ((4, 5), 6)]
+   the lining: passes 136, by the first part 128, between 8; those go to (part, px): {1: 2, 4: 6}
+   under luma 12 in the plain: of the lining's px that pass 118 of 136; of the lining's px by the first part 118 of 128; of the px between 0 of 8
+==== c1: each px that passes in the lining's still and goes to a lower part
+   (501, 530) plain [24, 2, 1] luma 8.5 | goes to part 4 | in part 4's still [124, 210, 63] (G over R and B by 86) | in the lining's still [22, 146, 0] (by 124) | of its eight: the lining's 4, part 4's 1, of no part 1
+   (501, 531) plain [24, 2, 1] luma 8.5 | goes to part 4 | in part 4's still [124, 210, 63] (G over R and B by 86) | in the lining's still [22, 146, 0] (by 124) | of its eight: the lining's 3, part 4's 2, of no part 0
+   (565, 540) plain [132, 99, 65] luma 105.0 | goes to part 1 | in part 1's still [71, 191, 32] (G over R and B by 120) | in the lining's still [162, 202, 95] (by 40) | of its eight: the lining's 3, part 1's 5, of no part 0
+   (566, 540) plain [126, 94, 61] luma 99.8 | goes to part 1 | in part 1's still [72, 191, 33] (G over R and B by 119) | in the lining's still [158, 201, 92] (by 43) | of its eight: the lining's 4, part 1's 4, of no part 0
+   (515, 541) plain [31, 3, 2] luma 11.3 | goes to part 4 | in part 4's still [124, 210, 63] (G over R and B by 86) | in the lining's still [36, 147, 3] (by 111) | of its eight: the lining's 0, part 4's 8, of no part 0
+   (515, 542) plain [35, 4, 3] luma 13.2 | goes to part 4 | in part 4's still [124, 210, 63] (G over R and B by 86) | in the lining's still [44, 147, 5] (by 103) | of its eight: the lining's 0, part 4's 8, of no part 0
+   (563, 542) plain [35, 6, 4] luma 14.4 | goes to part 4 | in part 4's still [71, 191, 32] (G over R and B by 120) | in the lining's still [97, 192, 41] (by 95) | of its eight: the lining's 4, part 4's 4, of no part 0
+   (515, 543) plain [36, 4, 3] luma 13.5 | goes to part 4 | in part 4's still [124, 210, 63] (G over R and B by 86) | in the lining's still [46, 147, 5] (by 101) | of its eight: the lining's 0, part 4's 6, of no part 2
+   (563, 543) plain [39, 7, 5] luma 16.3 | goes to part 4 | in part 4's still [71, 191, 32] (G over R and B by 120) | in the lining's still [100, 192, 42] (by 92) | of its eight: the lining's 3, part 4's 5, of no part 0
+   (556, 545) plain [50, 10, 7] luma 21.6 | goes to part 4 | in part 4's still [124, 210, 63] (G over R and B by 86) | in the lining's still [65, 148, 14] (by 83) | of its eight: the lining's 0, part 4's 7, of no part 1
+   (564, 545) plain [41, 7, 5] luma 16.9 | goes to part 4 | in part 4's still [71, 191, 33] (G over R and B by 120) | in the lining's still [101, 192, 42] (by 91) | of its eight: the lining's 4, part 4's 4, of no part 0
+(J1) HELD | forecast: c1 passes 490, 0, 19, 308, 155; the lining by the first part 144; px that pass in two or more stills 31 | came: passes [490, 0, 19, 308, 155]; by the first part [490, 0, 19, 288, 144]; in two or more 31, in three or more 0; px of parts 1 to 5 in all 941
+(J2) HELD | forecast: c1: 11 px pass in the lining's still and go to a lower part; each to part 1 or part 4, none to part 3 | came: 11 px; they go to (part, px) {1: 2, 4: 9}
+(J3) HELD | forecast: c2, c3, c4: the lining passes 153, 159, 136; by the first part 152, 148, 128; between 1, 11, 8 | came: [('c2_seat_r20', 153, 152, 1, {1: 1}), ('c3_seat_l20', 159, 148, 11, {1: 6, 4: 5}), ('c4_draws_seat', 136, 128, 8, {1: 2, 4: 6})]
+(J4) FELL | forecast: c1: each of the 11 has among its eight a px of the lining's and a px of the part it went to: 11 of 11 | came: 7 of 11
+(J5) HELD | forecast: c1: of the lining's 155 px 128 to 133 lie under luma 12 (128 of the 144; 0 to 5 of the 11) | came: 131 of 155; 128 of 144; 3 of 11
+==== the lift still: plain 9da0ca59754e210a (its px are b6374's c1 plain's: True), lift d5905d1d7876fc28; px that differ 198; px of the plain that differ at all in the lining's painted still: 180
+   the px that differ, by the first part that passes (part, px; 0 is no part): {0: 29, 1: 17, 4: 9, 5: 143} | that pass in the lining's still: 154, that do not: 44 | of the px between (J2): 11 of 11
+   the px that differ and differ at all in the lining's painted still: 179 of 198; those that do not, by the first part: {0: 13, 1: 6}
+   the px that differ and do not pass in the lining's still, by the first part: {0: 29, 1: 15}; of them, G over R and B in the lining's painted still (least, middle, greatest): [-50, -8, 35]; their greatest channel change in the lift still (least, middle, greatest): [1, 6, 54]
+   the lining's px that pass and do not differ in the lift still: [(498, 531, [0, 0, 0])]
+   the px that differ outside the opening's box grown 4 px (place, plain, lift, the lining's painted still, differs there, first part): [(499, 518, [148, 107, 89], [154, 108, 91], [156, 176, 101], True, 0)]
+(J6) HELD | forecast: the 198: by the first part 143 part 5, 29 no part, 17 part 1, 9 part 4; all 11 of (J2) among them; by the lining's still alone 154 the lining's, 44 not | came: 198 px; by the first part {0: 29, 1: 17, 4: 9, 5: 143}; of the 11 11; pass in the lining's still 154, do not 44
+(J7) FELL | forecast: of the 198, 190 or more differ at all in the lining's painted still; the 1 px outside the box grown 4 px is one of those | came: 179 of 198; outside the box 1: [(499, 518, True)]
