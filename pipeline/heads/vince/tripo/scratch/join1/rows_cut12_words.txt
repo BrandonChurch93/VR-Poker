@@ -1,0 +1,50 @@
+rows_cut12_words.txt -- THE WORDS, THE FORECAST AND THE BOUND of ONE SUM BY FILE MORE, ordered by the lead's B6952 (2): at the two
+pairs (s 4.00, g -0.75) and (s 4.50, g -1.50), WITH THE OUTER END CUT 12 mm HELD at every read, the reads from my NOT SUMMED list
+(join1_turn_paper_note2.txt) that I judge likeliest to turn row 596 on film, P2 on rough and row 665, two changed together among
+them, and a thinner stick at two radii. Clock read 4:54:10 AM MT, Dec 12, 2026, before writing. By /root/vince_head_second.
+Written and pushed before the tool (rows_cut12.py) exists. No make, no draw, no test run, no head file changed; one process;
+nothing is written but the print. It is called no cure; no row is called MET by a sum. How any of it reads at the seat: UNKNOWN.
+WHAT IS SUMMED: the same files, units, rows and poses by their source as rows_more_words.txt says them. 22 reads a pair, 44 in
+all, and s = 0, g = 0 as the files stand for the controls. Every read of the 44 has the outer end cut by 12 mm (radius and the
+inner end's ring left as they are, as in rows_more.py). Where a read changes more than one thing they are laid on in this order:
+the lay, then the turn about the stick's place K (the place nearest a lip in FACES.rest at the pair as it stands, printed), then
+the inner end's cut, then the outer end's cut, then the radius. "lay" is the whole stick moved, in mm, along his left, up, front.
+"tilt" is the turn about the level axis square to the stick; under 0 it lowers the outer end and lifts the inner end.
+ THE READS (the same 22 at each pair):
+  1  the outer end cut 12 mm alone (the base)
+  THE THINNER STICK: the radius 2.75 mm and 2.50 mm in place of 3.00 mm; the inner end's ring's radius in the same share
+  2  radius 2.75 mm            3  radius 2.50 mm
+  FOR ROW 596 ON FILM, the inner end cut between the steps of 4 and 6 mm:
+  4  inner end cut 4.5 mm      5  inner end cut 5.0 mm      6  inner end cut 5.5 mm
+  FOR ROW 665, what hid the end longest in rows_more.print.txt, carried further:
+  7  tilt -6 degrees           8  tilt -8 degrees           9  lay up +2            10  lay up +3
+  FOR P2 ON ROUGH beside row 585 on film, lays off the plane of the lay's and the ride's units:
+  11 lay up +1, front -1       12 lay up +2, front -2       13 lay up +3, front -3
+  14 lay left +3, up +0.75     15 lay left +1, up +2, front -2
+  TWO CHANGED TOGETHER:
+  16 tilt -4 and lay up +1                     17 tilt -4 and inner end cut 5.0 mm
+  18 inner end cut 5.0 mm and lay left +3, up +0.75     19 tilt -4 and lay left +3, up +0.75
+  20 radius 2.75 mm and inner end cut 5.0 mm   21 radius 2.50 mm and lay left +3
+  22 radius 2.75 mm and lay left +3, up +0.4
+At every read: row 719 (four faces), row 585, P2, row 596, row 665, and row 540's four cells (laugh, rest, scowl, sideEye; three
+parts each). The radius of a read enters rows 719, 585 and P2 and the cells' thickness; the inner ring's radius enters row 665.
+CONTROLS, bars written here before any number: at s = 0, g = 0 the controls of rows_turn_words.txt; at read 1 of each pair rows
+585 and P2 within 0.006 mm of the pushed rows_pair3.print.txt and at the same places, row 719's four faces within 0.006 mm of the
+same print, and the four cells' lengths outside the lips within 0.0002 of the "outer end cut 12 mm" lines of the pushed
+rows_more.print.txt. If a control falls the tool prints NOT SUMMED and the forecast is not read.
+BOUND: forecast 100 s, bound 135 s (sized from rows_more.py: 44 reads and the controls in 92.5 s; here the same count); the tool
+ends itself at its bound. (B6952 (4): once more at 1.5 times the bound, 200 s, if a start ends by its bound alone, with no
+reading; said in the next mail if used.) No start under 1,640 MB free on root.
+THE FORECAST, written before the tool exists (each line prints HELD or FELL; none is reworded after):
+ W1 the controls hold.
+ W2 row 665 is red on both files at every one of the 44 reads.
+ W3 the thinner stick alone: rough's P2 holds at radius 2.50 mm at both pairs and is red at 2.75 mm at both; film's row 585 is
+    red at both radii at both pairs.
+ W4 the inner end's cut alone (reads 4, 5, 6): at none of the 6 reads do film's row 596 and row 719 on both files hold together.
+ W5 tilt -6 and -8 alone: the laugh's slope leaves its give on both files at both pairs.
+ W6 lay up +2 and +3 alone: film's row 585 is red at all 4 reads.
+ W7 read 14 (lay left +3, up +0.75) at (s 4.00, g -0.75): rows 585 and P2 hold on both files. (At the other pair, and what it
+    does to rows 719, 596 and 540: no forecast.)
+ W8 no read of the 44 has rows 719, 585, 596, 665, P2 and all twelve parts of row 540's cells holding together on both files.
+ W9 the sum ends under 110 s, peak under 800 MB, 0 MB of root.
+ (Reads 11 to 13, 15 to 22 beyond W2 and W8: no forecast.)
