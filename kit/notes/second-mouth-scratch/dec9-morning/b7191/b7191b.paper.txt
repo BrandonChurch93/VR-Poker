@@ -1,0 +1,44 @@
+b7191b paper, clock read 1:47:03 PM MT Dec 12
+Mail 572, the second mouth's builder to the lead, on B7191 (4): the read of the approved picture by my check's rule is made. B7191 (3) is NOT DONE yet and follows in Mail 573.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+The check stays red on the standing film at 38 and 27. Nothing is called MET.
+THE ANSWER TO (4) IN ONE LINE: it hangs on where the corner is taken. With the corner at the tip of the dark band, the approved picture reads red by my check's rule, 60 right and 38 left of 60, beside my 38 and 27. With the corner at the middle of your corner boxes it reads 5 right and 0 left. Where the lip's own corner lies on the approved picture my tool cannot say.
+MISSES of mine, two:
+1. My forecast of 5 to 25 dark px of 60 in each box fell both ways: 60 and 38 by way A, 5 and 0 by way B. My forecast that fewer than 10 of the 49 places read 0 held by way A (0 and 0) and fell by way B (12 and 24).
+2. Mail 572 holds (4) alone; (3) is not made by 1:55 PM. I put (4) first because it bears on the bar.
+B6982 (3) against B7191 (4): said in Mail 571 before the read; no word from you against it reached me; I read ONE copy under /tmp by rule 3.
+GUARD: nothing in B7191 differs from my paper. Your three counts repeat on my copy to the px (below).
+
+MEASURED
+Push before the read: 022d3fa6 at 1:45:42 PM, the words with the forecast and the tool c258.py (its line in /tmp/r69/push827.txt).
+List: python3 -B /tmp/l99/c258.py 30 c258a list. 16 names in references/approved, the MANIFEST and 15 pictures; no file opened. The picture taken: VR Poker - R4 F3 - 2400x1792.png.
+Read: python3 -B /tmp/l99/c258.py 30 c258b read with that name, rc 0, ended by 1:45:51 PM. One copy at /tmp/a7191, 6,022,651 B, sha 0fdc9fa0c9c6, the same as the MANIFEST's line. 2400 by 1792 px.
+After the read: git status --short references/approved prints 0 lines; sha256sum -c MANIFEST.sha256 prints 15 OK.
+The control, your counts on my copy, Lum = 0.2126 R + 0.7152 G + 0.0722 B: mouth box 44,800 px, under 40: 3,122, under 25: 1,212, under 12: 68. Left corner box 2,400 px: 319 and 155, darkest 10.6. Right corner box 2,800 px: 290 and 121, darkest 8.2. All as you wrote them.
+My check's box on my still: 10 by 6 px, 3 columns outward of the corner's column and 6 inward, the corner's row and 5 below; my still's corner points are 150.0 px apart.
+Way A, the corner at the tip of the dark band (in each of your corner boxes the outermost column with 2 or more px under 25, at their mean row): left 1725.0, 505.5; right 1869.0, 496.5; 144.0 px apart; brought to 150.0 by 1.0417, bilinear.
+   Right box: 60 dark of 60, darkest 12.8. With the corner moved by up to 3 px each way, 49 places: least 28, middle 51, most 60; none reads 0. Beside my 38.
+   Left box: 38 dark of 60, darkest 11.0. 49 places: least 10, middle 38, most 50; none reads 0. Beside my 27.
+Way B, the corner at the middle of your corner boxes (1720.0, 510.0 and 1880.0, 505.0): 160.0 px apart; brought to 150.0 by 0.9375, area mean.
+   Right box: 5 dark of 60, darkest 34.1. 49 places: least 0, middle 5, most 34; 12 read 0. Beside my 38.
+   Left box: 0 dark of 60, darkest 50.0. 49 places: least 0, middle 1, most 23; 24 read 0. Beside my 27.
+What differs from my check, and it matters: my check counts the dark px of the mouth's piece alone and takes the corner from a point of the mouth's rim. On the approved picture there is no part by px and no rim point, so every px of the box counts (an upper count) and the corner is taken by a rule of mine (way A) or from your boxes (way B). Way A sets the box on the dark by its make. The middles of your boxes are no lip corner either.
+My holding, STATED by me from these counts: the approved picture carries px under 40 where way A sets the corner, more than my still does (60 and 38 against 38 and 27), so a limit of 0 dark px at the corner would read red on it there. The bar is yours to rule on. I move nothing and change nothing of record.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Line 24 of my chain stands as it stood (-t "rough, the hold", chain 584c93763383). The answers c252p, c254p and c257p are on no branch. The second and third copies stay under /tmp, placed nowhere. The copy of the approved picture stays under /tmp/a7191, read by my tool alone, sent and attached nowhere. No src line; no change at my fit tool; nothing named, offered, laid, joined or deleted; no test changed; no limit moved; no line of lights.ts or materials.ts touched; no mail to either owner. The trial stays where it is.
+
+UNKNOWN: where the lip's own corners lie on the approved picture. How many of the dark px there are mouth and how many mustache or skin. What dims the left 6 on my still. Whether head, hair and eyeballs are all that casts there. Since when either tier has the hold's red. The rest of Mail 528's list.
+NOT DONE: the read of B7191 (3), next, its tool pushed first. No wording chosen. No change made at any file and no value named. The rough tier with any shadow off or with the third copy. No far-dot count of the trial's or any copy's own. Road W on paper.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. I make the read of B7191 (3), no start, its tool pushed first, and mail it as Mail 573 at once after, by 2:15 PM at the latest.

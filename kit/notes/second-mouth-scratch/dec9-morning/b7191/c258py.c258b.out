@@ -1,0 +1,25 @@
+/tmp/l99/c258.py:46: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  w, h = img.size; d = list(img.getdata())
+c258.py: label c258b, mode read. B7191 (4), no start. It is a read and calls nothing MET. The bar is the lead's to rule on; no limit is moved by it.
+THE COPY: /tmp/a7191/VR Poker - R4 F3 - 2400x1792.png written, 6022651 B.
+THE COPY'S sha256 0fdc9fa0c9c6; the MANIFEST's line for that name 0fdc9fa0c9c6; the same: True
+THE PICTURE: 2400 by 1792 px (the lead names 2400 by 1792).
+THE LEAD'S COUNT REPEATED on the copy at its own size (x from, to one short of; the lead's numbers in brackets):
+   the mouth box x 1660 to 1940, y 440 to 600: 44800 px [44,800]; under 40: 3122 [3,122]; under 25: 1212 [1,212]; under 12: 68 [68]
+   the picture's left corner x 1700 to 1740, y 480 to 540: 2400 px [2,400]; under 40: 319 [319]; under 25: 155 [155]; darkest 10.6 [10.6]
+   the picture's right corner x 1860 to 1900, y 470 to 540: 2800 px [2,800]; under 40: 290 [290]; under 25: 121 [121]; darkest 8.2 [8.2]
+THE CORNERS, two ways. Way A, my rule: in each of the lead's corner boxes the outermost column that holds 2 or more px under 25, at the mean row of those px: left 1725.0, 505.5 (2 px), right 1869.0, 496.5 (2 px). Way B: the middles of the lead's two corner boxes: left 1720.0, 510.0; right 1880.0, 505.0.
+MY STILL: corner points at px 762.1, 545.9 and 912.1, 540.5, 150.0 px apart. The check's boxes: right x 906 to 915, y 540 to 545; left x 759 to 768, y 545 to 550: 10 by 6 px, 3 columns outward of the corner's column and 6 inward, the corner's row and 5 below. On my still the check counts the dark px of the mouth's piece alone: 38 right, 27 left. On the approved picture there is no part by px, so every px of the box i
+WAY A: mouth width on the approved picture 144.0 px; brought to 150.0 by the factor 1.0417 (bilinear); the cut x 1560 to 2040, y 380 to 660 becomes 500 by 292 px.
+   the right corner at 321.9, 121.4 of the brought cut: dark px in the box 60 of 60 (darkest 12.8); with the corner moved by up to 3 px each way (49 places): least 28, middle 51, most 60; places that read 0: 0 of 49. Beside my still's 38.
+      the same box at the picture's own size (10 by 6 px from x 1863, y 496): under 40 60 of 60, that is 60.0 of 60.
+   the left corner at 171.9, 130.7 of the brought cut: dark px in the box 38 of 60 (darkest 11.0); with the corner moved by up to 3 px each way (49 places): least 10, middle 38, most 50; places that read 0: 0 of 49. Beside my still's 27.
+      the same box at the picture's own size (10 by 6 px from x 1722, y 505): under 40 38 of 60, that is 38.0 of 60.
+WAY B: mouth width on the approved picture 160.0 px; brought to 150.0 by the factor 0.9375 (area mean); the cut x 1560 to 2040, y 380 to 660 becomes 450 by 262 px.
+   the right corner at 300.0, 117.2 of the brought cut: dark px in the box 5 of 60 (darkest 34.1); with the corner moved by up to 3 px each way (49 places): least 0, middle 5, most 34; places that read 0: 12 of 49. Beside my still's 38.
+      the same box at the picture's own size (11 by 6 px from x 1874, y 505): under 40 5 of 66, that is 4.5 of 60.
+   the left corner at 150.0, 121.9 of the brought cut: dark px in the box 0 of 60 (darkest 50.0); with the corner moved by up to 3 px each way (49 places): least 0, middle 1, most 23; places that read 0: 24 of 49. Beside my still's 27.
+      the same box at the picture's own size (11 by 6 px from x 1717, y 510): under 40 1 of 66, that is 0.9 of 60.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read only. One copy under /tmp/a7191; the folder references/approved opened for reading alone; no picture written, drawn, sent or attached. Nothing deleted. No test, no bar, no list changes. It calls nothing MET.
+(0 lines left out of 22; limit 30)
