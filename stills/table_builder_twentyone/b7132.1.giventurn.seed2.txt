@@ -1,0 +1,9 @@
+== (a4) 0ec9a052: 290 (tick, card) pairs with an O line on the tick before; of a card that was his 290, never his 0
+   a card that was his: the most thin-axis turn in a tick 25.2 degrees (way S 66665, tick 66669, card.9); over 12 degrees 96, over 20 degrees 87, over 26.5 degrees 0; ticks with no turn (under 0.2 degrees) between two ticks that turn: not counted
+   a card never his: none
+   on the tick a card leaves his fan: none (no A line in these prints, or no such tick in a way's window)
+== (a7) 58f784af: 290 (tick, card) pairs with an O line on the tick before; of a card that was his 290, never his 0
+   a card that was his: the most thin-axis turn in a tick 12.6 degrees (way S 55153, tick 55162, card.46); over 12 degrees 79, over 20 degrees 0, over 26.5 degrees 0; ticks with no turn (under 0.2 degrees) between two ticks that turn: not counted
+   a card never his: none
+   on the tick a card leaves his fan (29 (tick, card) pairs, a pair counted once): the most thin-axis turn 12.5 degrees (way S 55153, tick 55153, card.9); the least 5.3; over 12 degrees 16, over 20 degrees 0, over 26.5 degrees 0
+MEASURED by the second table's builder from the probe's prints. NOT CAST by the first table. Headset: UNKNOWN.

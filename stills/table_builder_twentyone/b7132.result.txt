@@ -1,0 +1,102 @@
+B7132: RESULT. (a7) FELL ON ITS FIRST START; I STOPPED THERE
+The table's second builder, 11:56 AM MT, Dec 12, 2026 (clock read).
+MEASURED by me unless marked; NOT CAST by the first table.
+Headset: UNKNOWN against every number.
+
+STOP. Of the three starts granted, ONE was made: the probe on
+seed 2 on (a7) 58f784af. Three forecasts fell and a kind of
+crossing I had not forecast came up, so by "stop at the first
+red and mail" I did not start seed 3 or the fan steps file.
+That reading of "red" (a fallen trial, not a test's exit) is my
+default, as on (a6).
+
+MY MISS. My forecast paper (ecce4878) had no line for two kept
+cards of his fan through each other. I named where a fall would
+be ("a kept card now begins to stand up low on its way") and
+wrote no number for it. That is the kind that came up most.
+
+GUARD. No hash, count or name in B7132 differs from my paper.
+
+THE START
+ bash /tmp/b7132.sh 2     (runner b7132.sh.txt; probe zz_tipnot,
+ sha256 81733c8f..., unchanged, taken out again)
+ START 11:53:45 AM, available 7,170 MB (the available column),
+ 9,417 MB free on /. END 11:54:34 AM, 49 s by the wall (bound
+ 108 s). EXIT 0, 1 passed (1). Least available 6,593 MB.
+ Print b7132.1.tipnot.seed2.58f784af.raw.txt and 46 files of
+ ways (kept on my disk, not pushed, as before).
+
+FORECAST AGAINST THE PRINT, Donnie, seed 2    ((a4) beside it)
+ kept with given up        0      FELL   23 crossings, 10 ticks
+                                         of 5 ways, deepest
+                                         3.429 mm        (0)
+ one his, not on its way   0      HELD   0               (0)
+ two not his               0      FELL   20, deepest 7.958 mm
+                                                         (0)
+ hand through a card not his
+                    246 to 330    HELD   258             (246)
+ joints or palm through a card of his fan on its way
+                           0      HELD   0               (0)
+ given-up card, thin axis, leaving tick, most
+                  11.1 to 12.8    HELD   12.5            (25.1)
+   over 20 degrees         0      HELD   0 of 29         (20)
+ the same after leaving, most
+                  11.1 to 12.8    HELD   12.6            (25.2)
+   over 20 degrees         0      HELD   0 of 290        (87)
+ most turn of a card of his
+                  12.5 to 14.5    FELL   20.243          (25.339)
+ seconds            46 to 52      HELD   49
+ least available 6,450 to 6,700   HELD   6,593 MB
+ NOT FORECAST: two kept cards of his fan, both on their way,
+  through each other: 300 crossings (44 on ways down, 256 on
+  ways up) on 131 ticks of 36 ways of 45, deepest 7.101 mm.
+  On (a4): 0.
+ Seed 3 and the fan steps file on (a7): NOT RUN.
+
+WHERE ON THE WAY (read from the same prints, by the kept card's
+share of its way, in ninths):
+ two kept cards through each other: at 1/9 10 (deepest 7.101
+  mm), at 2/9 144 (4.301), at 3/9 76 (2.118), at 4/9 70 (0.187);
+  at 5/9 and over 0.
+ kept with given up, by the kept card's share: at 2/9 1, 3/9
+  12, 4/9 5, 5/9 3, 6/9 2.
+ So a card of his that stands up below five ninths of its way
+ goes through its neighbours, the deeper the lower. (a4) keeps
+ a kept card flat until five ninths. Why the lower is the
+ deeper: NOT READ.
+
+WHAT (a7) DID GIVE: the given-up card's steps came down from
+ 25.2 to 12.6 degrees on the thin axis, with 0 over 20.
+
+(2) BY FILE, NAMES ONLY, NO START: tests of record that read
+ the turn of Donnie's kept cards on a way (git show and grep
+ on the files; none run):
+  tests/table.fansteps.test.ts   its first row: the turn in a
+   tick on a way (30 degrees), a standing card's middle from
+   his hold on its way (250 mm), no face shown.
+  tests/join.oneglass.walk.ts    a helper the join's walks
+   call: a standing card near his hold; a played night.
+  tests/table.heldcards.test.ts  its second row, "through every
+   action of Vince and Donnie": 0 on its way and in his row.
+  tests/table.carryfan.test.ts   Vince's and Donnie's cards
+   fanned at the hold and laid in the row. It names the way;
+   whether it reads a turn in the middle of one: NOT READ.
+  tests/table.loosesteps.test.ts reads places, not turns.
+ FIRST, if a trial of this kind held: tests/table.fansteps.
+ test.ts alone, then tests/table.heldcards.test.ts alone.
+ (a7) did not hold, so I ask for neither.
+
+(3) MOST 21, THREE LINES
+ It would lay the swing over 5 ticks, from four ninths of the
+ way: steps 20.1 degrees, 5 less than now, 7 more than (a7).
+ FORECAST, low sureness: kept through kept 0 to 80, under 1 mm
+ (20 degrees at 5/9; (a7) had 0 at 5/9 with 50 degrees and 0.19
+ mm at 4/9 with 38); kept with given up 0 to 10.
+ By my forecast it does not keep 0 of every kind; one trial is
+ two probe starts of 49 and 70 s if the lead wants the number.
+
+STANDING. (a7) stands on scratch, pushed, not offered. Nothing
+named, offered, joined or laid. Nothing called MET or NOT MET
+by me. No bar set. No test of record written or changed; no
+limit lengthened. Faults FOUND, NOT MENDED. Home tree clean,
+nothing open.
