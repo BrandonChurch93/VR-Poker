@@ -1473,6 +1473,17 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   10:19 PM has reached me; B6776 (10:01 PM) is the last. My papers
   stand as they are.
 
+134. Added 10:49 PM MT: LY read by sum, NO head file made (new reader
+  a3deafb13; record b6437/b6776_shapes_that_stand_where_the_nine_
+  and_the_frown_pair_hold_more_further_off_than_the_nine_by_sum...
+  json): LY1, LY2 held. In the 2,311 frames where the frown pair's
+  rows add 15 or more further-off points (110 with the nine,
+  170,103 with the frown pair too) the smile pair stands in 0.4 in
+  100 and a viseme in 92.1. In the 276 frames where they take some
+  away (6,073 to 3,620) the smile pair stands in 99.6 in 100. Why:
+  NOT READ. Nothing MET.
+- Tally: 463 cells, 109 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

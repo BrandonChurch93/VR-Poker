@@ -6907,3 +6907,35 @@ more_further_off_than_the_nine_by_sum_film_ecafd11e_join_
   set holds fewer.
 - LY2 (a GUESS): a viseme stands in over 90 in 100 of the frames
   where the second set holds more by 15 or more.
+
+### Read LY, run 10:41 to 10:48 PM MT, written 10:49 PM MT
+
+MEASURED by my new reader by sum (a3deafb13, committed before the
+run) on film ecafd11e, TIER film, NOT FITTED, over join 0743e0b4e's
+line files; record b6437/b6776_shapes_that_stand_where_the_nine_
+and_the_frown_pair_hold_more_further_off_than_the_nine_by_sum_film_
+ecafd11e_join_0743e0b4e.json. Heads read back: ecafd11e, 0ede6f9a,
+scratch 13409779. NO head file made; no draw. Read against his
+records in this: none names these frames.
+
+- LY1 HELD (a CHECK): 29,126; 147,399 and 334,404; 276.
+- LY2 HELD (a GUESS): a viseme stands in 2,128 of the 2,311 frames
+  where the second set holds more by 15 or more, 92.1 in 100.
+
+| frames | count | further-off, the nine | the nine and the frown pair | a viseme on, in 100 | smile pair on, in 100 | frown pair on, in 100 |
+|---|---|---|---|---|---|---|
+| second set holds more by 15 or more | 2,311 | 110 | 170,103 | 92.1 | 0.4 | 100.0 |
+| second set holds fewer | 276 | 6,073 | 3,620 | 22.5 | 99.6 | 100.0 |
+| every frame that moves the box | 29,126 | 147,399 | 334,404 | 81.9 | 50.3 | 31.0 |
+
+- By a line of my own on that record, NOT a committed reader: the
+  shapes whose share of the 2,311 stands furthest over their share
+  of every frame, in 100: mouthFrown pair 100.0 against 31.0;
+  browDownLeft 70.9 against 6.7; mouthPress pair 70.1 against 5.8;
+  noseSneer pair 66.5 against 5.4. cheekSquintRight stands in 0.4
+  against 50.3.
+- So on paper: where the frown pair's rows add further-off points,
+  the smile pair is off in 99.6 in 100 of the frames and the nine
+  alone held 110 there; where they take some away, the smile pair
+  is on in 99.6 in 100. Why: NOT READ. No cause supposed.
+- Tally: 463 cells, 109 not held, 4 not judged.
