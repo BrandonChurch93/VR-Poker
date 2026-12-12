@@ -1,0 +1,12 @@
+B6647-l trial3 night 14 (rough) on ff957454 EXIT 0, 13 s, lines 28, disk before 1714 low 1700 | status 0 disk 1714 7:33:26 PM
+B6647-l trial3 night 27 (rough) on ff957454 EXIT 0, 12 s, lines 28, disk before 1714 low 1700 | status 0 disk 1714 7:33:38 PM
+B6647-l trial3 DONE, tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1714 7:33:39 PM
+B6647-l trial3b night 11 (rough) on ff957454 EXIT 0, 14 s, lines 28, disk before 1714 low 1700 | status 0 disk 1715 7:34:04 PM
+B6647-l trial3b night 16 (rough) on ff957454 EXIT 0, 37 s, lines 28, disk before 1715 low 1700 | status 0 disk 1715 7:34:42 PM
+B6647-l trial3b night 26 (rough) on ff957454 EXIT 0, 11 s, lines 28, disk before 1715 low 1700 | status 0 disk 1714 7:34:53 PM
+B6647-l trial3b night 21 (rough) on ff957454 EXIT 0, 14 s, lines 28, disk before 1714 low 1700 | status 0 disk 1714 7:35:08 PM
+B6647-l trial3b night 28 (rough) on ff957454 EXIT 0, 13 s, lines 28, disk before 1714 low 1700 | status 0 disk 1714 7:35:21 PM
+B6647-l trial3b night 13 (rough) on ff957454 EXIT 0, 18 s, lines 28, disk before 1714 low 1700 | status 0 disk 1714 7:35:39 PM
+B6647-l trial3b night 29 (rough) on ff957454 EXIT 0, 16 s, lines 28, disk before 1714 low 1700 | status 0 disk 1714 7:35:55 PM
+B6647-l trial3b DONE, tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1714 7:35:55 PM
+B6681-t START on ff957454686567ddbf83111f9e5aa52ea206f56a + keysend.ts of 7ed25e2f, 105 files | status 1 disk 1714 7:37:01 PM
