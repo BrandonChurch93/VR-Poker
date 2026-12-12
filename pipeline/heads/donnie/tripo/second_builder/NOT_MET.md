@@ -5995,5 +5995,5 @@ Read against his records by content: none holds these reads.
 - Why, in each: NOT READ; no cause supposed. The row B2266 (5)
   stays red by name. Whether the normals road opens beyond the one
   scratch is the lead's to rule (B6609 (3), B6616 (2)); no file is
-  made for it without his word. Forecasts: 500 cells, 119 not held,
+  made for it without the lead's word. Forecasts: 500 cells, 119 not held,
   4 not judged.

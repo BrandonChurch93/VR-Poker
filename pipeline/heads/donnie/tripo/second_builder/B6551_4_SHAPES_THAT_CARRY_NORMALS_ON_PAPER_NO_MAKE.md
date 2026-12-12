@@ -7669,3 +7669,19 @@ or more skin points of it. Frames of those whose own mean off is:
   is 13.22), so which shapes stand in all 3,297 is NOT READ.
 - Why: NOT READ; no cause supposed. Nothing MET.
 - Tally: 500 cells, 119 not held, 4 not judged.
+
+### Forecast LR, written 11:54 PM MT, before the run
+
+The LP read on the rough again with --top 3400, so its list
+reaches below 10 degrees, then my reader of a record (8a4c01bd3)
+on it, with the same seven line files and the same two pairs as
+read LM. Readers not changed. Rough 0ede6f9a, NOT FITTED; NO head
+file made, no rough scratch, no draw.
+
+- LR1 (a CHECK against my LP record): 3,297 frames over 10 under
+  every-shape rows by the record's own count.
+- LR2 (a GUESS): over half of the listed frames over 10 hold the
+  frown pair with the noseSneer pair.
+- LR3 (a GUESS): of those that hold neither pair, over 9 in 10
+  hold a viseme.
+No cause supposed.
