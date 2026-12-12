@@ -1,0 +1,46 @@
+lining_weld_words.txt -- THE WORDS AND THE FORECAST of the read the lead orders in B6595 (4) (a) and (b) (his stamp 5:02 PM MT Dec 11, STATED by
+him), written and pushed before the tool lining_weld.py exists. By file and by sum, on the placed pair at 85a2bb58 (film blob 4bcaaff2,
+rough blob b8de1b3f as read in seam_open2's prints). NO MAKE, NO MEND: no file is written, no point, triangle, move, colour or mark is
+changed; no draw; no bar is set here and none is moved. Nothing is offered, laid or named; no owner is mailed.
+
+WHAT IS READ
+(a) THE JOINING TRIANGLES: the triangles of the head's mesh that hold a hidden skin row (a skin row at the parked picture place, as in
+    seam_open2.py) and a row of the part mouth_interior (seam_open2's print: film 87, rough 64).
+    - where: the least and greatest x, y, z at rest in mm of their corners, and how far each stands from the nearest row of
+      extras.skinBehindTheLips.
+    - which material draws them: how many primitives the head's mesh has, the material number and name of the primitive that holds
+      them, its doubleSided and alphaMode words as the file has them.
+    - whether any comes in front of the lips' skin: at the pose LAUGH (tripo.json fit.openingShape.poses.laugh) and at T92 (the first
+      mouth's builder's file, /dev/shm/lip11/mb/tick92.pose.json), in the worlds L (the laugh still's) and T (the kept rest's, turned to
+      the eye), both as near19.py has them. The seat's camera and the close camera of near19.py stand at ONE eye point (0, 1.25, 0.898);
+      so what lies in front is one answer for both, and only the px differ. Seven places on each triangle (the middle, three midway
+      from the middle to a corner, three at a side's middle drawn a tenth toward the middle); from the eye a ray to each. A place is
+        FIRST if no triangle of the head is met more than 0.5 mm nearer the eye;
+        IN FRONT OF SEEN SKIN if it is FIRST and the ray meets, behind it, a skin triangle with a row in the pictures;
+        CLOSE TO SEEN SKIN if a skin triangle with a row in the pictures is met within 0.5 mm of it, before or behind.
+      Printed: how many triangles have a place of each kind, the nearest thing in front of the others by part, the facing of each
+      (front or back toward the eye), and for the FIRST ones the px they span at the seat and at the close camera (1280 x 720).
+    The eyeballs, the stick, the body and the room are NOT in any sum. Whether the page draws a back-facing triangle of that material
+    is said from the file's doubleSided word alone; the page's own material is NOT READ here.
+(b) THE WELD ON PAPER: the pairs at one place at rest (line 831's rule, to 0.000001 m), skin with skin, of which a triangle holds both
+    rows, whose two stored moves differ in some list by more than 0.01 mm (seam_open2: film 14, rough 1). Rows joined by
+    such pairs make a group; each row of a group is given, in each list, the mean of the group's stored moves. Printed, with no file
+    written: the groups and their rows; the lists (shapes) in which a move would change; the largest change of one row's move in one
+    list in mm; entries added (a row not in a list whose mean is not 0) and entries that could be left out, at 14 B each; whether any
+    new move would leave the stored least and greatest of its list (B6120 (3)); how far each row would stand, at LAUGH and T92, from
+    where it stands today, in mm and in px at the seat and the close camera; and whether a row at the same place outside the group
+    would then part from it.
+    THE STANDING CHECKS THAT READ THOSE ROWS are read by rg and by eye, file and line, outside this tool; NOT READ where not read.
+
+THE FORECAST (written before the tool exists; each part HELD or FELL after the print is read, none reworded)
+ H1  every joining triangle, on both tiers, stands within 15 mm of a row of extras.skinBehindTheLips.
+ H2  the head's mesh has one primitive, and so one material draws them.
+ H3  IN FRONT OF SEEN SKIN: 0 triangles on both tiers, at both poses, in both worlds.
+ H4  FIRST: at least 1 triangle on the film tier at LAUGH in the world L.
+ H5  the groups: film 10 (two of three rows, eight of two), rough 1 (of two rows).
+ H6  the largest change of one row's move in one list: film between 3.5 and 3.7 mm; rough between 0.3 and 4 mm.
+ H7  entries added: film no more than 20 (280 B), rough no more than 5 (70 B).
+ H8  no new move leaves the stored least and greatest of its list, on either tier.
+ H9  the greatest memory held under 700 MB a run; each run under 30 s; root's free disk unchanged to 1 MB (the tool writes no file;
+     the prints go to /dev/shm).
+DISK FORECAST: root 0 MB (no file on root); /dev/shm under 1 MB for two prints. No run under 1,640 MB of root.
