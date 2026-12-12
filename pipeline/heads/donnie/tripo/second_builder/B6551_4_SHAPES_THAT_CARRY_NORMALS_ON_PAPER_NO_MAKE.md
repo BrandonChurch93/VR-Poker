@@ -11503,3 +11503,44 @@ Read against his records: none holds these (the whole's no-rows
 cells are his reader's, record b6635, film). Why: NOT READ. No
 cause supposed. Nothing MET; no set picked or offered.
 - Tally: 730 cells, 164 not held, 5 not judged.
+
+### Forecast OE, written 7:58 AM MT Dec 12, before the run (B6945 (2))
+
+By sum on paper at ONE face, his laugh's peak (the face of the
+row B2266 (5); weights as forecast NZ names them), NOT FITTED; a
+new reader of mine, the_off_at_one_named_face_with_each_shape_s_
+row_left_out_in_turn_under_rows_scaled_and_rows_made_by_sum_no_
+file_made.py, committed with this forecast before it runs; it
+was parsed, never run; no head file and no frame was read. Run
+script /dev/shm/s1/oe.sh (it stops before any run if a record's
+name is over 255 bytes; the names are 157 and 158 by wc -c). NO
+head file made, no draw. ONE start: two runs, one after the
+other, a row on every shape, --times 1 --knots 0.5,2: film
+ecafd11e (67), rough 0ede6f9a (57). Its bound: 10 minutes for
+the whole start (read OD took under 1); by B6945 (4), if it ends
+by the bound alone it may go once more at 15 minutes. Disk / at
+the start is printed first.
+Read: the face is not changed (what is wanted is the same); for
+each shape of the face that has a row, and for each Left and
+Right pair, the off with that row (those rows) LEFT OUT of the
+sum and every other row standing, under SCALED and MADE: over
+all the points the face moves, and at the points where a row
+left out stands. Sums in memory; no file holds them; no plan of
+a mend; no weight, row or set is picked or offered.
+
+- OE1 (a CHECK against read OD's records): film: 799 points,
+  mean off SCALED 11.52, MADE 11.39, with every row; and with
+  the row of each brow left out the same 11.52 and 11.39 (the
+  brows' rows stand at 0 points). Rough: 444; 16.5, 16.36.
+- OE2 (a GUESS): film: with both cheekSquints' rows left out the
+  mean off under SCALED over the 799 is over 11.52.
+- OE3 (a GUESS): film: of the single shapes, the one whose row
+  left out gives the greatest mean off under SCALED over the 799
+  is jawOpen.
+- OE4 (a GUESS): film: no single shape's row left out gives a
+  mean off under SCALED below 11.52.
+- OE5 (a GUESS): film: of the single shapes, the same one is the
+  greatest under MADE as under SCALED.
+- OE6 (a GUESS): rough: with both mouthLowerDowns' rows left out
+  the mean off under SCALED over the 444 is over 16.5.
+No cause supposed.

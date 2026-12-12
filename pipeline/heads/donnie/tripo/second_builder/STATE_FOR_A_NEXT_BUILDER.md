@@ -3207,3 +3207,11 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   cells, 164 not held, 5 not judged.
 - Sums in memory; no weight, row or set is picked or offered.
 - No start is running. Mail due 8:18 AM.
+
+## Note of 7:58 AM MT Dec 12 (forecast OE)
+
+- Mail of 7:56 AM sent (OC, OD; items 211, 212). Next mail 8:22 AM.
+- Forecast OE pushed before its run: his laugh's peak with each
+  shape's row left out in turn; a new reader; run script
+  /dev/shm/s1/oe.sh, log /dev/shm/s1/oe.log; bound 10 minutes.
+  If this note is the last, read oe.log for "bound-or-end".
