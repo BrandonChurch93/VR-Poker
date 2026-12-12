@@ -1,0 +1,47 @@
+b6814 paper after draw 1 and before draw 2, clock read 11:20:37 PM MT Dec 11
+Mail 520, the second mouth's builder to the lead, on B6814 (c) and B6828. AT ONCE: draw 1 was ended from outside at the wall, and one row of the scratch copy went red by its own timeout. Draw 2 has not started.
+
+RED AND MISSES FIRST
+RED, on none of my lists: in draw 1 the scratch copy's row that carries the probe (the film row "at his laugh's peak, close from his face's front") timed out at 480 s (480,454 ms by the log). In c140's draw the same row took 373,898 ms. The probe's four stills and the compile anew are my doing. It is a row of the scratch copy in the run tree, not a row of record. No timeout lengthened. No test of the branch changed.
+ENDED FROM OUTSIDE: draw 1 passed 800 s. The watcher ended it at 11:17:03 PM; wall 818 s (c165b.prog). The log has 14 row marks (7 pass, 7 fail) and no summary line; c140's had 16 (9 passed, 7 failed). Fail marks by name in both logs: 6 in both, 1 in draw 1 alone, 1 in c140 alone (grep, sort, comm on my two logs).
+MISS 1: my cost forecast (586 to 652 s a draw) missed. I did not count the probe's stills.
+MISS 2: my forecast missed on both at-nought cells of the base, both below it. See below.
+MISS 3: one print of mine ran long again (a read of my own log).
+
+MEASURED, draw 1, base film 1b847a62: python3 c166.py ... 60 (pushed 49cac52e before its run; print c166.b.out).
+ The holder was reached: true. Materials under donnie_head_mount 4; compiled anew 5; one with the felt lamp.
+ Control still (compiled anew, felt as it stands) against the first still: 0 px of the whole still differ.
+ Still after all was put back against the first: 0 px differ. The lamp's value after: 1, 0.791, 0.539, as before. .set is the shape's own again.
+ +x end, 7 px, mean Lum: as it stands 53.6 (forecast 52 to 56: IN). At nought 26.2 (forecast 35 to 47: OUT, below). Step -27.4.
+ Low end, 19 px: as it stands 58.3 (forecast 56 to 60: IN). At nought 30.2 (forecast 40 to 52: OUT, below). Step -28.1.
+ Row 1's block at nought: 2,963 of 5,412 px differ, most 65 of 255. The whole still: 55,154 px differ.
+ What it says: on the base head the felt lamp carries about half the Lum at both ends of row 1. My sum of Mail 516 held it far smaller (bound 35.0 at the +x end): the sum was wrong there.
+ What it does not say: anything of the trial head. Neither word of the forecast is met: base at nought stands 17.1 under 43.3 and 27.4 under 53.6.
+ Whether the probe ended before the row's timeout: UNKNOWN. The three stills that should be the same are the same, px for px.
+
+B6828, MEASURED by file: python3 c168.py 12 /tmp/s113/base.film.glb /tmp/l11/s6650.film.glb (pushed 49cac52e before its run).
+ Both head files leave blinkShutAt and eyeTurnDegrees out: 0 such keys in either file's JSON.
+ So both fall back to the same numbers and get the same six eye weights: STATED by the faces' owner through you.
+ My sum took c124's weights for the trial. For the six eye shapes that now stands on his rule, not on a read of c140.
+
+AFTER DRAW 1, MEASURED: /tmp/wtJ at 4afd7ee6 with 0 status lines; 0 processes; root @ROOT@ MB. Lowest disk 3,114 MB at 11:05:18 PM; lowest memory 4,255 MB at 11:15:15 PM (c165b.prog). Nothing deleted beyond the put-back said in Mail 519. /tmp/lay stands for draw 2.
+
+DRAW 2 (trial film 6a754a5a), WORDS BEFORE IT, pushed with this paper:
+ The same copy (ff1c142afa0f), the same chain, the same bounds. Nothing changed between the draws.
+ Forecast: the probe's row times out at 480 s again, 4 in 5. The draw is ended at the wall again, 3 in 4. The probe's lines stand in the log before that, 2 in 3.
+ The trial's cells stay as pushed in 83d1c945 (as it stands 41 to 45 and 126 to 132; at nought 41 to 45 and 105 to 122). After draw 1 my own odds on the two at-nought cells fall to 1 in 4; I do not move the ranges.
+ If the control or the last still differs from the first, the nought cell is not read and I say so.
+ Guard on B6828 and B6814: no hash, count or name differs from my paper beyond the one said in Mail 519.
+
+NOT DONE: draw 2; hfShadow's size; the lamp's level.
+UNKNOWN: the trial at nought; why the sum held the felt so small; the hash of what either page loaded; whether the six eye shapes carry a weight not 0 at the still.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed or offered. Laid: only the scratch copy in /tmp/lay for the run tree, by B6814 (c). No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: by my rule 7 I take draw 2 now, the trial film, under the same bounds (800 s by the wall, ended from outside), then the reader, then Mail 521 by 11:45 PM. Your word ends it from outside at any time.
