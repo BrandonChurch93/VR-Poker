@@ -1613,6 +1613,19 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   box's two ends). Why: NOT READ. Nothing MET.
 - Tally: 488 cells, 116 not held, 4 not judged.
 
+147. Added 11:46 PM MT: LK, the LE read with a long list, NO head file
+  made (reader c1d64f84b unchanged; record b6437/b6776_the_1300_
+  frames_with_the_greatest_mean_off_by_sum_the_nine_against_a_row_
+  on_every_shape_film_ecafd11e_join_0743e0b4e.json): LK1, LK2, LK3
+  held. Of the frames whose mean off under every-shape rows is over
+  10 degrees (1,260 by the record; 1,259 by my line on its listed
+  means): 1036 lie in the seven line files that hold mouthFrown
+  at 156 or 104 in every frame; 1,027 hold the frown pair and the
+  noseSneer pair together; 124 hold neither. The counts by line
+  file and by shape are by a line of my own, NOT a committed
+  reader. Film NOT FITTED. Why: NOT READ. Nothing MET.
+- Tally: 491 cells, 116 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

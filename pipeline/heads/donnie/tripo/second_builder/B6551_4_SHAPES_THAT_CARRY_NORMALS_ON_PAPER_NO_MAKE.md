@@ -7500,3 +7500,31 @@ of my own on the record, NOT a committed reader.
 - LK3 (a GUESS): over 1,000 of the 1,260 hold the noseSneer pair
   with the frown pair.
 No cause supposed.
+
+### Read LK, run 11:38 to 11:46 PM MT, written 11:46 PM MT
+
+MEASURED by the LE reader (c1d64f84b, not changed) with --top
+1300 on film ecafd11e, TIER film, NOT FITTED, join 0743e0b4e;
+record b6437/b6776_the_1300_frames_with_the_greatest_mean_off_by_
+sum_the_nine_against_a_row_on_every_shape_film_ecafd11e_join_
+0743e0b4e.json (635,910 B). Heads read back: ecafd11e, 0ede6f9a,
+scratch 13409779. NO head file made; no draw. Read against his
+records: none holds a mean off frame by frame.
+
+- LK1 HELD: the record's own count is 1,260 frames over 10 under
+  every-shape rows. (By my line on the listed means, which are
+  kept to two places, 1,259 read over 10; one sits at 10.00.)
+- LK2 HELD, by a line of my own on the record, NOT a committed
+  reader: of those 1,259, 864 lie in the five line files that hold
+  mouthFrown at 156 and 172 in H2.06 and H1.13 (104): 1036 in the
+  seven; 223 lie in 47 other line files (most: C8.01 33, H1.17 26,
+  A9.33 19, E4.06 18, G3.07 15).
+- LK3 HELD, by the same line: 1,027 of the 1,259 hold the frown
+  pair and the noseSneer pair together; 106 the frown pair with no
+  noseSneer; 2 the noseSneer pair with no frown; 124 neither.
+- By the same line: in 346 of the 1,259 the mean under every-shape
+  rows is over the frame's mean with no rows. By line file, the
+  mean of its frames' means under every-shape rows is over 10 in 5
+  of the 170 files and over 5 in 46; the least is D1.124, 1.97.
+- Why: NOT READ; no cause supposed. Nothing MET.
+- Tally: 491 cells, 116 not held, 4 not judged.
