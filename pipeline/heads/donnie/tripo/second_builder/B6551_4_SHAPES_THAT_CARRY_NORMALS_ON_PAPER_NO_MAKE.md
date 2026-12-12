@@ -6890,3 +6890,20 @@ summed over the frames:
   3,935) and raise it over every frame (147,399 to 334,404). Why:
   NOT READ. No cause supposed. Nothing is offered by this.
 - Tally: 461 cells, 109 not held, 4 not judged.
+
+### Forecast LY, written 10:41 PM MT before one run by sum
+
+A NEW reader of mine, shapes_that_stand_where_the_second_set_of_
+rows_holds_more_further_off_by_sum_over_every_frame.py: the LX
+reader with the shapes of the frames told. Film ecafd11e, TIER
+film, NOT FITTED, join 0743e0b4e's line files; first set the nine,
+second the nine and the frown pair. NO head file made. Out: b6437/
+b6776_shapes_that_stand_where_the_nine_and_the_frown_pair_hold_
+more_further_off_than_the_nine_by_sum_film_ecafd11e_join_
+0743e0b4e.json.
+
+- LY1 (a CHECK against the LX record): 29,126 frames; 147,399 and
+  334,404 further-off point-frames; 276 frames where the second
+  set holds fewer.
+- LY2 (a GUESS): a viseme stands in over 90 in 100 of the frames
+  where the second set holds more by 15 or more.
