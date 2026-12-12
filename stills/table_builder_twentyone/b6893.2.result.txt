@@ -1,0 +1,96 @@
+B6893 (2): VINCE'S AND DONNIE'S FINGER ENDS AND CARDS ON A WAY
+The table's second builder, 2:23 AM MT, Dec 12, 2026.
+MEASURED by me, NOT CAST by the first table. Headset: UNKNOWN.
+No src line changed; nothing placed, offered or laid; no bar set.
+Both faults of Sal's stand FOUND, NOT MENDED (B6883 (3)).
+
+THE START (one process, one start; forecast d260f320 before it)
+ bash /tmp/b6893.sh on 0743e0b4, rough, seed 2, the list read.
+ 2:21:14 AM to 2:21:26 AM, exit 0, 12 s by the wall (vitest's own
+ 9.15 s; 1 test passed). Forecast 60 s, bound 75 s: my forecast was
+ five times too long, the four ways lie early in the night.
+ Memory available 7,179 MB at the start, 6,654 MB at the least,
+ 7,175 MB at the end (available column, read each second): 525 MB
+ taken at the most; forecast 700 MB. Free on /: 10,386 MB at the
+ start and at the end by the runner; 10,399 MB before and after it.
+ The probe was taken out; home again at 7a5b884d, 0 changes, 0 zz.
+
+THE WAYS FOUND (pass A went to tick 6,458; 4 of 4)
+ Donnie UP    S 4699 (card.8 share 0.000 to 0.111), read 4692-4712
+ Vince  UP    S 5009 (card.12 the same),            read 5002-5022
+ Donnie DOWN  S 5965 (card.31 share 1.000 to 0.889), read 5958-5978
+              he plays "ask for cards" from 5964
+ Vince  DOWN  S 6458 (card.12 the same),            read 6451-6471
+              he plays "ask for cards" from 6460
+ Pass B drew 336 ticks. On his way down each man has FOUR cards on
+ the way. The fifth (card.35 Vince's, card.8 Donnie's) is from S on
+ named with no seat, in the air, near his hand: I take it for the
+ card he gives up; that is STATED by me, no file of the game read
+ for it. The fifth line of his cards then names a card with share
+ 0.000 far off (card.38 at 581.2 mm, card.14 at 745.5 mm).
+ Skin: 7 skinned meshes, 3 skeletons, 3 with a middle_3_L. Vince's
+ middle_3_L is 83.4 mm from his left hold; skin points of the last
+ joints: thumb 46, index 46, middle 46, ring 46, little 45.
+ Donnie's is 75.9 mm; thumb 63, index 56, middle 59, ring 58,
+ pinky 56. Five joints found for each.
+
+THE READINGS, each over its 21 ticks (set out in the forecast)
+              FAULT 1        FAULT 1        FAULT 2
+              first rule     second rule    rim through a card
+ Vince down   NO, 0 of 21    NO, 0 lines    YES, 3 of 21 ticks
+ Vince up     NO, 0 of 21    NO, 0 lines    NO, 0 of 21
+ Donnie down  NO, 0 of 21    NO, 0 lines    NO, 0 of 21
+ Donnie up    NO, 0 of 21    NO, 0 lines    NO, 0 of 21
+ "Any finger through a card" (skin of a last joint on both sides
+ of a card's solid): 0 in all four.
+ Vince's 3 ticks, pairs of 20 and the deepest (the lesser side):
+  6458  1 pair   0.021 mm  card.12 through card.35
+  6459  1 pair   0.239 mm  card.12 through card.35
+  6460  2 pairs  0.925 mm  card.35 through card.22
+                 0.713 mm  card.25 through card.35
+ EVERY pair has card.35, the card with no seat; among the four
+ cards on the way: 0 pairs. Whether a rim of the four through the
+ card going out counts as fault 2 is the lead's to say.
+ Sal's on 0743e0b4 (B6877) were 6 of 21 ticks, 8 to 12 pairs,
+ 11.471 mm, among the five on the way.
+
+WHAT STANDS BESIDE THE "NO" OF FAULT 1 (it is a narrow NO)
+ a. With the fan in the hand (share 1.000: Vince 6451 to 6457 and
+    5019 to 5022, Donnie 5958 to 5964 and 4710 to 4712; 21 ticks,
+    105 finger lines) NOT ONE skin point of a last joint of either
+    man has its foot inside a card's outline. Their finger ENDS do
+    not lie over their cards as the fan stands. Sal's do: by the
+    same reader over B6877's print of 0743e0b4, 14 of his 35 lines
+    on 31050 to 31056 have skin over a card.
+ b. On the way, skin of a last joint is over a card on few lines,
+    and always wholly on one side of it:
+    Vince down  4 of 105 lines (little finger, 6461 to 6464), all
+                points BEFORE the card; joint 30.913 mm before
+    Vince up    4 of 105 (little, 5013 to 5016); joint 30.405 mm
+    Donnie down 15 of 105 (all five fingers, 5965 to 5968), all
+                points BEHIND; joints 19.300 to 100.855 mm behind
+    Donnie up   15 of 105 (4706 to 4709); 18.130 to 100.161 mm
+    No finger changes side of a card from one line to the next.
+    Whether a card passes a finger BETWEEN two ticks: not read.
+ c. The read is of the LAST joint of each finger only, as B6877's
+    was. The first and second joints, the palm and the ball of
+    the thumb were NOT READ: whether a card goes through those of
+    Vince's or Donnie's hand is UNKNOWN.
+ d. The largest step of a card of his: Vince 41.313 mm (down) and
+    41.275 (up); Donnie 48.937 (down) and 49.122 (up). By file,
+    tests/table.fansteps.test.ts on 0743e0b4 lets 0 steps of the
+    table's be over 60 mm (lines 123, 433) and none be 80 mm or
+    more (117, 432); that test was not run by this.
+
+WHAT IS NOT READ
+ Any later way of the night; a way a man makes by a step of his
+ own while the world's share stands at 1; any other seed; the film
+ tier; ab14c7dc; any picture, any px. Every other read of my
+ faults paper and the condition's read stay on paper (B6893 (4)).
+
+THE PRINTS (beside this)
+ b6893.tipmen.seed2.0743e0b4.ways.out.txt, .raw.txt, and
+ .vince.down.out.txt, .vince.up.out.txt, .donnie.down.out.txt,
+ .donnie.up.out.txt; the readers over them, no run of the game:
+ b6893.rule2.py.txt, b6893.sides.py.txt, b6893.inhand.py.txt, each
+ with its .out.txt and its command in its head.

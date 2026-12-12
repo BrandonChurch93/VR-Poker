@@ -1,0 +1,64 @@
+== b6893.tipmen.seed2.0743e0b4.vince.down.out.txt
+  thumb: lines 21; with skin over a card 0 (ticks -)
+     point-and-card pairs before 0, behind 0; cards with both 0; the farthest point of a line, at the least: before None, behind None mm
+     joint over a card on 0 lines, plane None to None mm
+  index: lines 21; with skin over a card 0 (ticks -)
+     point-and-card pairs before 0, behind 0; cards with both 0; the farthest point of a line, at the least: before None, behind None mm
+     joint over a card on 0 lines, plane None to None mm
+  middle: lines 21; with skin over a card 0 (ticks -)
+     point-and-card pairs before 0, behind 0; cards with both 0; the farthest point of a line, at the least: before None, behind None mm
+     joint over a card on 0 lines, plane None to None mm
+  ring: lines 21; with skin over a card 0 (ticks -)
+     point-and-card pairs before 0, behind 0; cards with both 0; the farthest point of a line, at the least: before None, behind None mm
+     joint over a card on 0 lines, plane None to None mm
+  little: lines 21; with skin over a card 4 (ticks 6461 6462 6463 6464)
+     point-and-card pairs before 19, behind 0; cards with both 0; the farthest point of a line, at the least: before 16.137, behind None mm
+     joint over a card on 1 lines, plane 30.913 to 30.913 mm
+== b6893.tipmen.seed2.0743e0b4.vince.up.out.txt
+  thumb: lines 21; with skin over a card 0 (ticks -)
+     point-and-card pairs before 0, behind 0; cards with both 0; the farthest point of a line, at the least: before None, behind None mm
+     joint over a card on 0 lines, plane None to None mm
+  index: lines 21; with skin over a card 0 (ticks -)
+     point-and-card pairs before 0, behind 0; cards with both 0; the farthest point of a line, at the least: before None, behind None mm
+     joint over a card on 0 lines, plane None to None mm
+  middle: lines 21; with skin over a card 0 (ticks -)
+     point-and-card pairs before 0, behind 0; cards with both 0; the farthest point of a line, at the least: before None, behind None mm
+     joint over a card on 0 lines, plane None to None mm
+  ring: lines 21; with skin over a card 0 (ticks -)
+     point-and-card pairs before 0, behind 0; cards with both 0; the farthest point of a line, at the least: before None, behind None mm
+     joint over a card on 0 lines, plane None to None mm
+  little: lines 21; with skin over a card 4 (ticks 5013 5014 5015 5016)
+     point-and-card pairs before 33, behind 0; cards with both 0; the farthest point of a line, at the least: before 15.756, behind None mm
+     joint over a card on 1 lines, plane 30.405 to 30.405 mm
+== b6893.tipmen.seed2.0743e0b4.donnie.down.out.txt
+  thumb: lines 21; with skin over a card 2 (ticks 5965 5966)
+     point-and-card pairs before 0, behind 250; cards with both 0; the farthest point of a line, at the least: before None, behind 95.551 mm
+     joint over a card on 2 lines, plane -100.855 to -92.622 mm
+  index: lines 21; with skin over a card 3 (ticks 5966 5967 5968)
+     point-and-card pairs before 0, behind 112; cards with both 0; the farthest point of a line, at the least: before None, behind 41.201 mm
+     joint over a card on 1 lines, plane -54.285 to -54.285 mm
+  middle: lines 21; with skin over a card 3 (ticks 5966 5967 5968)
+     point-and-card pairs before 0, behind 691; cards with both 0; the farthest point of a line, at the least: before None, behind 39.77 mm
+     joint over a card on 3 lines, plane -23.436 to -19.3 mm
+  ring: lines 21; with skin over a card 3 (ticks 5966 5967 5968)
+     point-and-card pairs before 0, behind 765; cards with both 0; the farthest point of a line, at the least: before None, behind 40.004 mm
+     joint over a card on 3 lines, plane -22.823 to -19.754 mm
+  pinky: lines 21; with skin over a card 4 (ticks 5965 5966 5967 5968)
+     point-and-card pairs before 0, behind 172; cards with both 0; the farthest point of a line, at the least: before None, behind 27.77 mm
+     joint over a card on 1 lines, plane -20.632 to -20.632 mm
+== b6893.tipmen.seed2.0743e0b4.donnie.up.out.txt
+  thumb: lines 21; with skin over a card 3 (ticks 4707 4708 4709)
+     point-and-card pairs before 0, behind 364; cards with both 0; the farthest point of a line, at the least: before None, behind 94.782 mm
+     joint over a card on 3 lines, plane -100.161 to -92.486 mm
+  index: lines 21; with skin over a card 3 (ticks 4706 4707 4708)
+     point-and-card pairs before 0, behind 29; cards with both 0; the farthest point of a line, at the least: before None, behind 34.15 mm
+     joint over a card on 2 lines, plane -53.59 to -53.516 mm
+  middle: lines 21; with skin over a card 3 (ticks 4706 4707 4708)
+     point-and-card pairs before 0, behind 598; cards with both 0; the farthest point of a line, at the least: before None, behind 38.745 mm
+     joint over a card on 3 lines, plane -22.741 to -18.13 mm
+  ring: lines 21; with skin over a card 3 (ticks 4706 4707 4708)
+     point-and-card pairs before 0, behind 856; cards with both 0; the farthest point of a line, at the least: before None, behind 39.236 mm
+     joint over a card on 3 lines, plane -21.189 to -18.986 mm
+  pinky: lines 21; with skin over a card 3 (ticks 4706 4707 4708)
+     point-and-card pairs before 0, behind 337; cards with both 0; the farthest point of a line, at the least: before None, behind 37.793 mm
+     joint over a card on 2 lines, plane -19.938 to -19.863 mm

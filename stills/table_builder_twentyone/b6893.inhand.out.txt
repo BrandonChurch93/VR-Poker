@@ -1,0 +1,15 @@
+b6893.tipmen.seed2.0743e0b4.vince.down.out.txt
+  ticks at share 1.000: 7, 6451 to 6457; finger lines there 35, with skin over a card 0
+  the largest step of a card of his within 400 mm of his hold: 41.313 mm
+b6893.tipmen.seed2.0743e0b4.vince.up.out.txt
+  ticks at share 1.000: 4, 5019 to 5022; finger lines there 20, with skin over a card 0
+  the largest step of a card of his within 400 mm of his hold: 41.275 mm
+b6893.tipmen.seed2.0743e0b4.donnie.down.out.txt
+  ticks at share 1.000: 7, 5958 to 5964; finger lines there 35, with skin over a card 0
+  the largest step of a card of his within 400 mm of his hold: 48.937 mm
+b6893.tipmen.seed2.0743e0b4.donnie.up.out.txt
+  ticks at share 1.000: 3, 4710 to 4712; finger lines there 15, with skin over a card 0
+  the largest step of a card of his within 400 mm of his hold: 49.122 mm
+b6877.tipcard.seed2.0743e0b4.out.txt
+  ticks at share 1.000: 7, 31050 to 31056; finger lines there 35, with skin over a card 14
+  the largest step of a card of his within 400 mm of his hold: 48.708 mm

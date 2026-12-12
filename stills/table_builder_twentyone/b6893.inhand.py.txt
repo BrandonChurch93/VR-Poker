@@ -1,0 +1,31 @@
+# B6893 (2): over a print of zz_tipmen: the ticks on which every card
+# of the man's within 400 mm of his left hold has the world's share
+# 1.000 (his fan stands in his hand), how many finger lines on those
+# ticks have skin of a last joint over a card, and the largest step
+# of such a card in the print. No run of the game. Run as:
+#   python3 b6893.inhand.py.txt <print> [<print> ...]
+import re, sys
+for name in sys.argv[1:]:
+    up = {}
+    sk = {}
+    st = {}
+    for l in open(name):
+        m = re.match(r'ZZP C (\d+) (card\.\d+) spot (\w+) up ([\d.]+) .*'
+                     r' toHold ([\d.]+) step ([\d.]+|none)', l)
+        if m and float(m.group(5)) < 400:
+            T = int(m.group(1))
+            up.setdefault(T, set()).add(float(m.group(4)))
+            if m.group(6) != 'none':
+                st.setdefault(T, []).append(float(m.group(6)))
+        m = re.match(r'ZZP F (\d+) (\w+) joint', l)
+        if m:
+            T = int(m.group(1))
+            sk[T] = sk.get(T, 0) + (1 if ':in ' in l else 0)
+    inhand = [T for T in sorted(up) if up[T] == {1.0}]
+    print(name)
+    print(f'  ticks at share 1.000: {len(inhand)}, {inhand[0]} to '
+          f'{inhand[-1]}; finger lines there '
+          f'{5 * len(inhand)}, with skin over a card '
+          f'{sum(sk[T] for T in inhand)}')
+    print(f'  the largest step of a card of his within 400 mm of his '
+          f'hold: {max(max(v) for v in st.values()):.3f} mm')

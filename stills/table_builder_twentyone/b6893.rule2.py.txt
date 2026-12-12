@@ -1,0 +1,42 @@
+# B6893 (2): the second rule of fault 1 (b6877.1.result.txt, dated
+# 1:46 AM Dec 12), read over prints of zz_tipcard or zz_tipmen.
+# The same reading as b6883.rule2.py.txt, with the prints named on
+# the command line, and a count of what was read. No run of the game.
+# Run in /home/user/prints as:
+#   python3 b6893.rule2.py.txt <print> [<print> ...]
+import re, sys
+for name in sys.argv[1:]:
+    hits = 0
+    flines = 0
+    ticks = set()
+    withcard = 0
+    skinin = 0
+    print('==', name)
+    for l in open(name):
+        m0 = re.match(r"ZZP F (\d+) (\w+) joint ", l)
+        if not m0:
+            continue
+        flines += 1
+        ticks.add(m0.group(1))
+        if ':in ' in l:
+            skinin += 1
+        m = re.match(r"ZZP F (\d+) (\w+) joint .*?nearest card with its"
+                     r" foot inside: (card\.\d+) plane (-?[\d.]+);"
+                     r" skin (\d+), .*?; (.*)", l)
+        if not m:
+            continue
+        withcard += 1
+        T, f, c, d, n, rest = m.groups()
+        d = float(d)
+        mm = re.search(re.escape(c) + r":in (\d+) front (\d+) "
+                       r"\(\+([\d.]+)\) back (\d+) \(-([\d.]+)\)", rest)
+        if not mm:
+            continue
+        nin, fr, mf, bk, mb = mm.groups()
+        if (d > 0.5 and int(bk) > 0) or (d < -0.5 and int(fr) > 0):
+            hits += 1
+            print(T, f, c, 'joint', d, 'in', nin, 'front', fr, mf,
+                  'back', bk, mb)
+    print(f'   finger lines {flines} on {len(ticks)} ticks; with a '
+          f'card under the joint {withcard}; with skin over a card '
+          f'{skinin}; lines by the second rule {hits}')

@@ -1,0 +1,264 @@
+ZZP HEAD seed 2, the list read; Vince, his first way down of the night: the world's share of card.12 goes 1.000 to 0.889 on tick 6458; drawn from tick 6388 to 6471, read from 6451; mm; the seat's eye 0 1.2 0.898 m; a card's box 63.500 x 1.000 x 89.000 mm, thin axis 1; cards within 300 mm of Vince's left hold are read
+ZZP SKIN 7 skinned meshes, 3 skeletons, 3 of them with a middle_3_L; Vince's is the one whose middle_3_L is 83.4 mm from his left hold; skin points of the last joint: thumb 46, index 46, middle 46, ring 46, little 45; joints found: thumb index middle ring little
+ZZP T 6451 Vince doing idle.0 since 5468; hold L -524.0 871.8 -93.1 step 0.000; cards drawn 52, near 5
+ZZP N 6451 near: card.12(Vince|man|null) card.17(Vince|man|null) card.22(Vince|man|null) card.25(Vince|man|null) card.35(Vince|man|null)
+ZZP C 6451 card.12 spot fan up 1.000 at -596.2 876.1 -140.7 toHold 86.6 step 0.000 toEye 1240.7
+ZZP C 6451 card.17 spot fan up 1.000 at -608.9 851.8 -89.1 toHold 87.3 step 0.000 toEye 1210.9
+ZZP C 6451 card.22 spot fan up 1.000 at -603.3 869.0 -129.6 toHold 87.3 step 0.000 toEye 1236.7
+ZZP C 6451 card.25 spot fan up 1.000 at -607.9 862.5 -116.9 toHold 87.7 step 0.000 toEye 1230.3
+ZZP C 6451 card.35 spot fan up 1.000 at -609.8 856.7 -103.2 toHold 87.7 step 0.000 toEye 1221.6
+ZZP F 6451 thumb joint -575.2 931.4 -21.4; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6451 index joint -478.3 936.2 -29.1; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6451 middle joint -471.4 897.0 -33.6; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6451 ring joint -456.9 871.3 -52.8; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6451 little joint -444.7 847.1 -75.9; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 6451 rims through a card: 0 of 20 ordered pairs
+ZZP T 6452 Vince doing idle.0 since 5468; hold L -524.0 871.4 -93.1 step 0.346; cards drawn 52, near 5
+ZZP C 6452 card.12 spot fan up 1.000 at -596.2 875.7 -140.7 toHold 86.6 step 0.346 toEye 1240.8
+ZZP C 6452 card.17 spot fan up 1.000 at -608.9 851.5 -89.1 toHold 87.3 step 0.346 toEye 1211.0
+ZZP C 6452 card.22 spot fan up 1.000 at -603.3 868.7 -129.6 toHold 87.3 step 0.346 toEye 1236.8
+ZZP C 6452 card.25 spot fan up 1.000 at -607.9 862.1 -116.9 toHold 87.7 step 0.346 toEye 1230.4
+ZZP C 6452 card.35 spot fan up 1.000 at -609.8 856.3 -103.2 toHold 87.7 step 0.346 toEye 1221.7
+ZZP F 6452 thumb joint -575.2 931.1 -21.4; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6452 index joint -478.3 935.8 -29.1; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6452 middle joint -471.4 896.6 -33.6; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6452 ring joint -456.9 870.9 -52.8; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6452 little joint -444.7 846.7 -75.9; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 6452 rims through a card: 0 of 20 ordered pairs
+ZZP T 6453 Vince doing idle.0 since 5468; hold L -524.0 871.4 -93.1 step 0.000; cards drawn 52, near 5
+ZZP C 6453 card.12 spot fan up 1.000 at -596.2 875.7 -140.7 toHold 86.6 step 0.000 toEye 1240.8
+ZZP C 6453 card.17 spot fan up 1.000 at -608.9 851.5 -89.1 toHold 87.3 step 0.000 toEye 1211.0
+ZZP C 6453 card.22 spot fan up 1.000 at -603.3 868.7 -129.6 toHold 87.3 step 0.000 toEye 1236.8
+ZZP C 6453 card.25 spot fan up 1.000 at -607.9 862.1 -116.9 toHold 87.7 step 0.000 toEye 1230.4
+ZZP C 6453 card.35 spot fan up 1.000 at -609.8 856.3 -103.2 toHold 87.7 step 0.000 toEye 1221.7
+ZZP F 6453 thumb joint -575.2 931.1 -21.4; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6453 index joint -478.3 935.8 -29.1; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6453 middle joint -471.4 896.6 -33.6; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6453 ring joint -456.9 870.9 -52.8; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6453 little joint -444.7 846.7 -75.9; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 6453 rims through a card: 0 of 20 ordered pairs
+ZZP T 6454 Vince doing idle.0 since 5468; hold L -524.0 871.4 -93.1 step 0.000; cards drawn 52, near 5
+ZZP C 6454 card.12 spot fan up 1.000 at -596.2 875.7 -140.7 toHold 86.6 step 0.000 toEye 1240.8
+ZZP C 6454 card.17 spot fan up 1.000 at -608.9 851.5 -89.1 toHold 87.3 step 0.000 toEye 1211.0
+ZZP C 6454 card.22 spot fan up 1.000 at -603.3 868.7 -129.6 toHold 87.3 step 0.000 toEye 1236.8
+ZZP C 6454 card.25 spot fan up 1.000 at -607.9 862.1 -116.9 toHold 87.7 step 0.000 toEye 1230.4
+ZZP C 6454 card.35 spot fan up 1.000 at -609.8 856.3 -103.2 toHold 87.7 step 0.000 toEye 1221.7
+ZZP F 6454 thumb joint -575.2 931.1 -21.4; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6454 index joint -478.3 935.8 -29.1; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6454 middle joint -471.4 896.6 -33.6; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6454 ring joint -456.9 870.9 -52.8; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6454 little joint -444.7 846.7 -75.9; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 6454 rims through a card: 0 of 20 ordered pairs
+ZZP T 6455 Vince doing idle.0 since 5468; hold L -524.0 871.4 -93.1 step 0.000; cards drawn 52, near 5
+ZZP C 6455 card.12 spot fan up 1.000 at -596.2 875.7 -140.7 toHold 86.6 step 0.000 toEye 1240.8
+ZZP C 6455 card.17 spot fan up 1.000 at -608.9 851.5 -89.1 toHold 87.3 step 0.000 toEye 1211.0
+ZZP C 6455 card.22 spot fan up 1.000 at -603.3 868.7 -129.6 toHold 87.3 step 0.000 toEye 1236.8
+ZZP C 6455 card.25 spot fan up 1.000 at -607.9 862.1 -116.9 toHold 87.7 step 0.000 toEye 1230.4
+ZZP C 6455 card.35 spot fan up 1.000 at -609.8 856.3 -103.2 toHold 87.7 step 0.000 toEye 1221.7
+ZZP F 6455 thumb joint -575.2 931.1 -21.4; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6455 index joint -478.3 935.8 -29.1; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6455 middle joint -471.4 896.6 -33.6; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6455 ring joint -456.9 870.9 -52.8; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6455 little joint -444.7 846.7 -75.9; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 6455 rims through a card: 0 of 20 ordered pairs
+ZZP T 6456 Vince doing idle.0 since 5468; hold L -524.0 871.1 -93.1 step 0.360; cards drawn 52, near 5
+ZZP C 6456 card.12 spot fan up 1.000 at -596.2 875.4 -140.7 toHold 86.6 step 0.360 toEye 1240.9
+ZZP C 6456 card.17 spot fan up 1.000 at -608.9 851.1 -89.1 toHold 87.3 step 0.360 toEye 1211.1
+ZZP C 6456 card.22 spot fan up 1.000 at -603.3 868.3 -129.6 toHold 87.3 step 0.360 toEye 1236.9
+ZZP C 6456 card.25 spot fan up 1.000 at -607.9 861.8 -116.9 toHold 87.7 step 0.360 toEye 1230.5
+ZZP C 6456 card.35 spot fan up 1.000 at -609.8 856.0 -103.2 toHold 87.7 step 0.360 toEye 1221.8
+ZZP F 6456 thumb joint -575.2 930.7 -21.4; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6456 index joint -478.3 935.4 -29.1; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6456 middle joint -471.4 896.3 -33.6; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6456 ring joint -456.9 870.6 -52.8; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6456 little joint -444.7 846.4 -75.9; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 6456 rims through a card: 0 of 20 ordered pairs
+ZZP T 6457 Vince doing idle.0 since 5468; hold L -524.0 871.1 -93.1 step 0.000; cards drawn 52, near 5
+ZZP C 6457 card.12 spot fan up 1.000 at -596.2 875.4 -140.7 toHold 86.6 step 0.000 toEye 1240.9
+ZZP C 6457 card.17 spot fan up 1.000 at -608.9 851.1 -89.1 toHold 87.3 step 0.000 toEye 1211.1
+ZZP C 6457 card.22 spot fan up 1.000 at -603.3 868.3 -129.6 toHold 87.3 step 0.000 toEye 1236.9
+ZZP C 6457 card.25 spot fan up 1.000 at -607.9 861.8 -116.9 toHold 87.7 step 0.000 toEye 1230.5
+ZZP C 6457 card.35 spot fan up 1.000 at -609.8 856.0 -103.2 toHold 87.7 step 0.000 toEye 1221.8
+ZZP F 6457 thumb joint -575.2 930.7 -21.4; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6457 index joint -478.3 935.4 -29.1; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6457 middle joint -471.4 896.3 -33.6; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6457 ring joint -456.9 870.6 -52.8; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6457 little joint -444.7 846.4 -75.9; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 6457 rims through a card: 0 of 20 ordered pairs
+ZZP T 6458 Vince doing idle.0 since 5468; hold L -524.0 871.1 -93.1 step 0.000; cards drawn 52, near 5
+ZZP N 6458 near: card.12(Vince|table|null) card.17(Vince|table|null) card.22(Vince|table|null) card.25(Vince|table|null) card.35(|air|null)
+ZZP C 6458 card.12 spot row up 0.889 at -558.8 860.4 -132.4 toHold 53.6 step 41.112 toEye 1220.4
+ZZP C 6458 card.17 spot row up 0.889 at -570.1 838.8 -96.3 toHold 56.4 step 41.313 toEye 1201.7
+ZZP C 6458 card.22 spot row up 0.889 at -565.2 854.1 -125.0 toHold 54.7 step 40.981 toEye 1218.8
+ZZP C 6458 card.25 spot row up 0.889 at -569.3 848.3 -116.1 toHold 55.7 step 40.960 toEye 1215.0
+ZZP C 6458 card.38 spot row up 0.000 at -27.0 745.9 -367.0 toHold 581.2 step 0.000 toEye 1344.3
+ZZP F 6458 thumb joint -575.2 930.7 -21.4; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6458 index joint -478.3 935.4 -29.1; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6458 middle joint -471.4 896.3 -33.6; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6458 ring joint -456.9 870.6 -52.8; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6458 little joint -444.7 846.4 -75.9; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 6458 rims through a card: 1 of 20 ordered pairs: card.12>card.35 front 1 (+0.021) back 8 (-1.186)
+ZZP T 6459 Vince doing idle.0 since 5468; hold L -524.0 871.1 -93.1 step 0.000; cards drawn 52, near 5
+ZZP N 6459 near: card.12(Vince|air|null) card.17(Vince|air|null) card.22(Vince|air|null) card.25(Vince|air|null) card.35(|air|null)
+ZZP C 6459 card.12 spot row up 0.778 at -521.5 845.3 -124.1 toHold 40.4 step 41.112 toEye 1201.0
+ZZP C 6459 card.17 spot row up 0.778 at -531.4 826.4 -103.5 toHold 46.4 step 41.313 toEye 1193.7
+ZZP C 6459 card.22 spot row up 0.778 at -527.0 839.9 -120.3 toHold 41.6 step 40.981 toEye 1201.9
+ZZP C 6459 card.25 spot row up 0.778 at -530.6 834.8 -115.4 toHold 43.1 step 40.960 toEye 1200.8
+ZZP C 6459 card.38 spot row up 0.000 at -27.0 745.9 -367.0 toHold 581.2 step 0.000 toEye 1344.3
+ZZP F 6459 thumb joint -575.2 930.7 -21.4; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6459 index joint -478.3 935.4 -29.1; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6459 middle joint -471.4 896.3 -33.6; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6459 ring joint -456.9 870.6 -52.8; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6459 little joint -444.7 846.4 -75.9; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 6459 rims through a card: 1 of 20 ordered pairs: card.12>card.35 front 1 (+0.239) back 10 (-2.754)
+ZZP T 6460 Vince doing ask for cards.0 since 6460; hold L -524.0 870.7 -93.1 step 0.370; cards drawn 52, near 5
+ZZP C 6460 card.12 spot row up 0.778 at -521.5 845.0 -124.1 toHold 40.3 step 0.288 toEye 1201.1
+ZZP C 6460 card.17 spot row up 0.778 at -531.4 826.2 -103.5 toHold 46.3 step 0.288 toEye 1193.8
+ZZP C 6460 card.22 spot row up 0.778 at -527.0 839.6 -120.3 toHold 41.5 step 0.288 toEye 1202.0
+ZZP C 6460 card.25 spot row up 0.778 at -530.6 834.5 -115.4 toHold 43.1 step 0.288 toEye 1200.9
+ZZP C 6460 card.38 spot row up 0.000 at -27.0 745.9 -367.0 toHold 581.1 step 0.000 toEye 1344.3
+ZZP F 6460 thumb joint -575.2 930.4 -21.4; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6460 index joint -478.3 935.1 -29.1; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6460 middle joint -471.4 895.9 -33.6; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6460 ring joint -456.9 870.2 -52.8; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6460 little joint -444.7 846.0 -75.9; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 6460 rims through a card: 2 of 20 ordered pairs: card.25>card.35 front 3 (+0.713) back 17 (-3.307) | card.35>card.22 front 16 (+3.164) back 4 (-0.925)
+ZZP T 6461 Vince doing ask for cards.0 since 6460; hold L -524.0 870.7 -93.1 step 0.000; cards drawn 52, near 5
+ZZP C 6461 card.12 spot row up 0.667 at -484.1 830.1 -115.8 toHold 61.3 step 41.097 toEye 1182.8
+ZZP C 6461 card.17 spot row up 0.667 at -492.6 813.9 -110.7 toHold 67.3 step 41.301 toEye 1187.1
+ZZP C 6461 card.22 spot row up 0.667 at -488.9 825.4 -115.7 toHold 61.7 step 40.967 toEye 1186.2
+ZZP C 6461 card.25 spot row up 0.667 at -491.9 821.0 -114.6 toHold 63.0 step 40.946 toEye 1187.9
+ZZP C 6461 card.38 spot row up 0.000 at -27.0 745.9 -367.0 toHold 581.1 step 0.000 toEye 1344.3
+ZZP F 6461 thumb joint -575.2 930.4 -21.4; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6461 index joint -478.3 935.1 -29.1; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6461 middle joint -471.4 895.9 -33.6; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6461 ring joint -456.9 870.2 -52.8; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6461 little joint -444.7 846.0 -75.9; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; card.12:in 6 front 6 (+16.137) back 0 (-0.000) | card.22:in 3 front 3 (+20.835) back 0 (-0.000) | card.25:in 4 front 4 (+25.204) back 0 (-0.000)
+ZZP R 6461 rims through a card: 0 of 20 ordered pairs
+ZZP T 6462 Vince doing ask for cards.0 since 6460; hold L -524.0 870.7 -93.1 step 0.000; cards drawn 52, near 5
+ZZP C 6462 card.12 spot row up 0.556 at -446.8 815.1 -107.5 toHold 96.3 step 41.097 toEye 1165.7
+ZZP C 6462 card.17 spot row up 0.556 at -453.8 801.6 -117.9 toHold 101.6 step 41.301 toEye 1181.9
+ZZP C 6462 card.22 spot row up 0.556 at -450.7 811.2 -111.1 toHold 96.1 step 40.967 toEye 1171.6
+ZZP C 6462 card.25 spot row up 0.556 at -453.3 807.5 -113.8 toHold 97.1 step 40.946 toEye 1176.2
+ZZP C 6462 card.38 spot row up 0.000 at -27.0 745.9 -367.0 toHold 581.1 step 0.000 toEye 1344.3
+ZZP F 6462 thumb joint -575.2 930.4 -21.4; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6462 index joint -478.3 935.1 -29.1; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6462 middle joint -471.4 895.9 -33.6; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6462 ring joint -456.9 870.2 -52.8; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6462 little joint -444.7 846.0 -75.9; joint's nearest card with its foot inside: card.12 plane 30.913; skin 45, of them behind a card's solid with the foot inside 0; card.12:in 2 front 2 (+20.810) back 0 (-0.000) | card.22:in 2 front 2 (+24.725) back 0 (-0.000)
+ZZP R 6462 rims through a card: 0 of 20 ordered pairs
+ZZP T 6463 Vince doing ask for cards.0 since 6460; hold L -524.0 870.7 -93.1 step 0.000; cards drawn 52, near 5
+ZZP C 6463 card.12 spot row up 0.444 at -409.4 800.1 -99.2 toHold 134.8 step 41.097 toEye 1149.8
+ZZP C 6463 card.17 spot row up 0.444 at -415.1 789.3 -125.2 toHold 139.8 step 41.301 toEye 1178.0
+ZZP C 6463 card.22 spot row up 0.444 at -412.6 797.0 -106.5 toHold 134.3 step 40.967 toEye 1158.3
+ZZP C 6463 card.25 spot row up 0.444 at -414.6 794.0 -113.1 toHold 135.1 step 40.946 toEye 1165.8
+ZZP C 6463 card.38 spot row up 0.000 at -27.0 745.9 -367.0 toHold 581.1 step 0.000 toEye 1344.3
+ZZP F 6463 thumb joint -575.2 930.4 -21.4; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6463 index joint -478.3 935.1 -29.1; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6463 middle joint -471.4 895.9 -33.6; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6463 ring joint -456.9 870.2 -52.8; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6463 little joint -444.7 846.0 -75.9; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; card.12:in 1 front 1 (+35.795) back 0 (-0.000)
+ZZP R 6463 rims through a card: 0 of 20 ordered pairs
+ZZP T 6464 Vince doing ask for cards.0 since 6460; hold L -524.0 870.3 -93.1 step 0.379; cards drawn 52, near 5
+ZZP C 6464 card.12 spot row up 0.444 at -409.4 799.9 -99.2 toHold 134.6 step 0.168 toEye 1149.8
+ZZP C 6464 card.17 spot row up 0.444 at -415.1 789.1 -125.1 toHold 139.6 step 0.169 toEye 1178.1
+ZZP C 6464 card.22 spot row up 0.444 at -412.6 796.8 -106.5 toHold 134.2 step 0.169 toEye 1158.4
+ZZP C 6464 card.25 spot row up 0.444 at -414.6 793.9 -113.1 toHold 135.0 step 0.169 toEye 1165.8
+ZZP C 6464 card.38 spot row up 0.000 at -27.0 745.9 -367.0 toHold 581.0 step 0.000 toEye 1344.3
+ZZP F 6464 thumb joint -575.2 930.0 -21.4; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6464 index joint -478.3 934.7 -29.1; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6464 middle joint -471.4 895.5 -33.6; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6464 ring joint -456.9 869.8 -52.8; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6464 little joint -444.7 845.6 -75.9; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; card.12:in 1 front 1 (+35.585) back 0 (-0.000)
+ZZP R 6464 rims through a card: 0 of 20 ordered pairs
+ZZP T 6465 Vince doing ask for cards.0 since 6460; hold L -524.0 870.3 -93.1 step 0.000; cards drawn 52, near 5
+ZZP C 6465 card.12 spot row up 0.333 at -372.1 785.0 -90.9 toHold 174.3 step 41.081 toEye 1135.2
+ZZP C 6465 card.17 spot row up 0.333 at -376.3 776.9 -132.4 toHold 179.2 step 41.288 toEye 1175.7
+ZZP C 6465 card.22 spot row up 0.333 at -374.4 782.6 -101.9 toHold 173.6 step 40.952 toEye 1146.4
+ZZP C 6465 card.25 spot row up 0.333 at -376.0 780.4 -112.3 toHold 174.3 step 40.932 toEye 1156.8
+ZZP C 6465 card.38 spot row up 0.000 at -27.0 745.9 -367.0 toHold 581.0 step 0.000 toEye 1344.3
+ZZP F 6465 thumb joint -575.2 930.0 -21.4; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6465 index joint -478.3 934.7 -29.1; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6465 middle joint -471.4 895.5 -33.6; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6465 ring joint -456.9 869.8 -52.8; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6465 little joint -444.7 845.6 -75.9; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 6465 rims through a card: 0 of 20 ordered pairs
+ZZP T 6466 Vince doing ask for cards.0 since 6460; hold L -524.0 870.3 -93.1 step 0.000; cards drawn 52, near 5
+ZZP C 6466 card.12 spot row up 0.222 at -334.7 770.0 -82.6 toHold 214.5 step 41.081 toEye 1121.8
+ZZP C 6466 card.17 spot row up 0.222 at -337.5 764.6 -139.6 toHold 219.3 step 41.288 toEye 1174.7
+ZZP C 6466 card.22 spot row up 0.222 at -336.3 768.5 -97.2 toHold 213.6 step 40.952 toEye 1135.7
+ZZP C 6466 card.25 spot row up 0.222 at -337.3 767.0 -111.5 toHold 214.2 step 40.932 toEye 1149.1
+ZZP C 6466 card.38 spot row up 0.000 at -27.0 745.9 -367.0 toHold 581.0 step 0.000 toEye 1344.3
+ZZP F 6466 thumb joint -575.2 930.0 -21.4; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6466 index joint -478.3 934.7 -29.1; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6466 middle joint -471.4 895.5 -33.6; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6466 ring joint -456.9 869.8 -52.8; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6466 little joint -444.7 845.6 -75.9; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 6466 rims through a card: 0 of 20 ordered pairs
+ZZP T 6467 Vince doing ask for cards.0 since 6460; hold L -524.0 870.3 -93.1 step 0.000; cards drawn 52, near 4
+ZZP N 6467 near: card.12(Vince|air|null) card.17(Vince|air|null) card.22(Vince|air|null) card.25(Vince|air|null)
+ZZP C 6467 card.12 spot row up 0.111 at -297.4 755.1 -74.3 toHold 255.0 step 41.081 toEye 1109.8
+ZZP C 6467 card.17 spot row up 0.111 at -298.8 752.4 -146.8 toHold 259.9 step 41.288 toEye 1175.2
+ZZP C 6467 card.22 spot row up 0.111 at -298.1 754.3 -92.6 toHold 253.9 step 40.952 toEye 1126.4
+ZZP C 6467 card.25 spot row up 0.111 at -298.7 753.6 -110.8 toHold 254.4 step 40.932 toEye 1142.8
+ZZP C 6467 card.38 spot row up 0.000 at -27.0 745.9 -367.0 toHold 581.0 step 0.000 toEye 1344.3
+ZZP F 6467 thumb joint -575.2 930.0 -21.4; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6467 index joint -478.3 934.7 -29.1; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6467 middle joint -471.4 895.5 -33.6; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6467 ring joint -456.9 869.8 -52.8; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6467 little joint -444.7 845.6 -75.9; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 6467 rims through a card: 0 of 12 ordered pairs
+ZZP T 6468 Vince doing ask for cards.0 since 6460; hold L -524.0 870.0 -93.1 step 0.381; cards drawn 52, near 4
+ZZP C 6468 card.12 spot row up 0.111 at -297.4 755.1 -74.3 toHold 254.8 step 0.042 toEye 1109.9
+ZZP C 6468 card.17 spot row up 0.111 at -298.8 752.4 -146.8 toHold 259.7 step 0.042 toEye 1175.3
+ZZP C 6468 card.22 spot row up 0.111 at -298.1 754.3 -92.6 toHold 253.8 step 0.042 toEye 1126.5
+ZZP C 6468 card.25 spot row up 0.111 at -298.7 753.5 -110.8 toHold 254.3 step 0.042 toEye 1142.9
+ZZP C 6468 card.38 spot row up 0.000 at -27.0 745.9 -367.0 toHold 580.9 step 0.000 toEye 1344.3
+ZZP F 6468 thumb joint -575.2 929.6 -21.4; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6468 index joint -478.3 934.3 -29.1; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6468 middle joint -471.4 895.1 -33.5; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6468 ring joint -456.9 869.4 -52.8; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6468 little joint -444.7 845.2 -75.9; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 6468 rims through a card: 0 of 12 ordered pairs
+ZZP T 6469 Vince doing ask for cards.0 since 6460; hold L -524.0 870.0 -93.1 step 0.000; cards drawn 52, near 3
+ZZP N 6469 near: card.12(Vince|table|null) card.22(Vince|table|null) card.25(Vince|table|null)
+ZZP C 6469 card.12 spot row up 0.000 at -260.0 740.2 -66.0 toHold 295.5 step 41.065 toEye 1099.3
+ZZP C 6469 card.17 spot row up 0.000 at -260.0 740.2 -154.0 toHold 300.4 step 41.275 toEye 1177.2
+ZZP C 6469 card.22 spot row up 0.000 at -260.0 740.2 -88.0 toHold 294.3 step 40.937 toEye 1118.6
+ZZP C 6469 card.25 spot row up 0.000 at -260.0 740.2 -110.0 toHold 294.7 step 40.918 toEye 1138.0
+ZZP C 6469 card.38 spot row up 0.000 at -27.0 745.9 -367.0 toHold 580.9 step 0.000 toEye 1344.3
+ZZP F 6469 thumb joint -575.2 929.6 -21.4; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6469 index joint -478.3 934.3 -29.1; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6469 middle joint -471.4 895.1 -33.5; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6469 ring joint -456.9 869.4 -52.8; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6469 little joint -444.7 845.2 -75.9; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 6469 rims through a card: 0 of 6 ordered pairs
+ZZP T 6470 Vince doing ask for cards.0 since 6460; hold L -524.0 870.0 -93.1 step 0.000; cards drawn 52, near 3
+ZZP C 6470 card.12 spot row up 0.000 at -260.0 740.5 -66.0 toHold 295.3 step 0.300 toEye 1099.1
+ZZP C 6470 card.17 spot row up 0.000 at -260.0 740.1 -154.0 toHold 300.4 step 0.000 toEye 1177.2
+ZZP C 6470 card.22 spot row up 0.000 at -260.0 740.8 -88.0 toHold 294.0 step 0.600 toEye 1118.3
+ZZP C 6470 card.25 spot row up 0.000 at -260.0 741.1 -110.0 toHold 294.3 step 0.900 toEye 1137.7
+ZZP C 6470 card.38 spot row up 0.000 at -27.0 745.9 -367.0 toHold 580.9 step 0.000 toEye 1344.3
+ZZP F 6470 thumb joint -575.2 929.6 -21.4; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6470 index joint -478.3 934.3 -29.1; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6470 middle joint -471.4 895.1 -33.5; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6470 ring joint -456.9 869.4 -52.8; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6470 little joint -444.7 845.2 -75.9; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 6470 rims through a card: 0 of 6 ordered pairs
+ZZP T 6471 Vince doing ask for cards.0 since 6460; hold L -524.0 870.0 -93.1 step 0.000; cards drawn 52, near 3
+ZZP C 6471 card.12 spot row up 0.000 at -260.0 740.1 -66.0 toHold 295.5 step 0.300 toEye 1099.3
+ZZP C 6471 card.17 spot row up 0.000 at -260.0 740.1 -154.0 toHold 300.4 step 0.000 toEye 1177.2
+ZZP C 6471 card.22 spot row up 0.000 at -260.0 740.8 -88.0 toHold 294.0 step 0.000 toEye 1118.3
+ZZP C 6471 card.25 spot row up 0.000 at -260.0 741.1 -110.0 toHold 294.3 step 0.000 toEye 1137.7
+ZZP C 6471 card.38 spot row up 0.000 at -27.0 745.9 -367.0 toHold 580.9 step 0.000 toEye 1344.3
+ZZP F 6471 thumb joint -575.2 929.6 -21.4; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6471 index joint -478.3 934.3 -29.1; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6471 middle joint -471.4 895.1 -33.5; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6471 ring joint -456.9 869.4 -52.8; joint's nearest card with its foot inside: none; skin 46, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 6471 little joint -444.7 845.2 -75.9; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 6471 rims through a card: 0 of 6 ordered pairs
+ZZP SUM 1 the second finger (middle_3_L) stands through a card on 0 tick-and-card pairs of ticks 6451 to 6471: none
+ZZP SUM 1 the deepest: 0.000 mm at tick 0 (none)
+ZZP SUM 1 any finger through a card: 0: none
+ZZP SUM 2 a card's rim stands through a card on 3 of 21 ticks (tick:pairs): 6458:1 6459:1 6460:2
+ZZP SUM 2 the deepest: 0.925 mm at tick 6460 (the rim of card.35 through card.22: 16 of 64 points before it by 3.164 mm at the most, 4 behind it by 0.925 mm)

@@ -1,0 +1,13 @@
+== b6893.tipmen.seed2.0743e0b4.vince.down.out.txt
+   finger lines 105 on 21 ticks; with a card under the joint 1; with skin over a card 4; lines by the second rule 0
+== b6893.tipmen.seed2.0743e0b4.vince.up.out.txt
+   finger lines 105 on 21 ticks; with a card under the joint 1; with skin over a card 4; lines by the second rule 0
+== b6893.tipmen.seed2.0743e0b4.donnie.down.out.txt
+   finger lines 105 on 21 ticks; with a card under the joint 10; with skin over a card 15; lines by the second rule 0
+== b6893.tipmen.seed2.0743e0b4.donnie.up.out.txt
+   finger lines 105 on 21 ticks; with a card under the joint 13; with skin over a card 15; lines by the second rule 0
+== b6877.tipcard.seed2.0743e0b4.out.txt
+31057 index card.38 joint 22.572 in 26 front 19 17.224 back 7 1.300
+31057 middle card.39 joint 3.108 in 31 front 0 0.000 back 31 21.549
+31058 index card.40 joint 8.708 in 17 front 2 9.005 back 15 12.427
+   finger lines 105 on 21 ticks; with a card under the joint 27; with skin over a card 26; lines by the second rule 3

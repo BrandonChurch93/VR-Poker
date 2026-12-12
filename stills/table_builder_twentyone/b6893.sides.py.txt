@@ -1,0 +1,52 @@
+# B6893 (2): over the prints of zz_tipmen, for each finger: on how
+# many lines skin of its last joint has its foot inside a card, how
+# many of those points are before the card's solid (toward the
+# seat's eye) and how many behind it, and the joint's own side.
+# No run of the game. Run in /home/user/prints as:
+#   python3 b6893.sides.py.txt <print> [<print> ...]
+import re, sys
+for name in sys.argv[1:]:
+    print('==', name)
+    per = {}
+    for l in open(name):
+        m = re.match(r"ZZP F (\d+) (\w+) joint .*?foot inside: (\S+?)"
+                     r"(?: plane (-?[\d.]+))?; skin (\d+), .*?; (.*)", l)
+        if not m:
+            continue
+        T, f, c, d, n, rest = m.groups()
+        p = per.setdefault(f, dict(lines=0, skinlines=0, front=0, back=0,
+                                   both=0, ticks=[], jl=0, jmin=None,
+                                   jmax=None, leastmaxF=None,
+                                   leastmaxB=None))
+        p['lines'] += 1
+        if d is not None:
+            d = float(d)
+            p['jl'] += 1
+            p['jmin'] = d if p['jmin'] is None else min(p['jmin'], d)
+            p['jmax'] = d if p['jmax'] is None else max(p['jmax'], d)
+        parts = re.findall(r"(card\.\d+):in (\d+) front (\d+) "
+                           r"\(\+([\d.]+)\) back (\d+) \(-([\d.]+)\)", rest)
+        if parts:
+            p['skinlines'] += 1
+            p['ticks'].append(T)
+        for c2, nin, fr, mf, bk, mb in parts:
+            fr, bk, mf, mb = int(fr), int(bk), float(mf), float(mb)
+            p['front'] += fr
+            p['back'] += bk
+            if fr and bk:
+                p['both'] += 1
+            if fr:
+                v = p['leastmaxF']
+                p['leastmaxF'] = mf if v is None else min(v, mf)
+            if bk:
+                v = p['leastmaxB']
+                p['leastmaxB'] = mb if v is None else min(v, mb)
+    for f, p in per.items():
+        print(f"  {f}: lines {p['lines']}; with skin over a card "
+              f"{p['skinlines']} (ticks {' '.join(p['ticks']) or '-'})")
+        print(f"     point-and-card pairs before {p['front']}, behind "
+              f"{p['back']}; cards with both {p['both']}; the farthest "
+              f"point of a line, at the least: before "
+              f"{p['leastmaxF']}, behind {p['leastmaxB']} mm")
+        print(f"     joint over a card on {p['jl']} lines, plane "
+              f"{p['jmin']} to {p['jmax']} mm")
