@@ -1,0 +1,23 @@
+rows_pair2_words.txt -- THE WORDS, THE FORECAST AND THE BOUND of ONE SUM BY FILE MORE, granted by the lead's B6924 (1) and (2): the
+lay past 2 mm, to 5 mm by 0.5 mm along the same unit, with the ride at once. Clock read 3:20:00 AM MT, Dec 12, 2026, before
+writing. By /root/vince_head_second. Written and pushed before the tool (rows_pair2.py) exists. No make, no draw, no test run, no
+head file changed; one process; nothing is written but the print. The range 0 to 2 mm was read first, as ordered
+(rows_pair.print.txt, commit 71832a3d). B6924 (1): what lies past 2 mm is a reading of what a lay would do and is called no cure.
+WHAT IS SUMMED: as rows_pair_words.txt says it (the same files, units, rows, poses by their source, the same meaning of TURNS
+TOGETHER and of THE COST), at the 35 pairs of s = 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0 mm with g = 0.0, 0.5, 1.0, 1.5, 2.0 mm a whole
+weight, and at s = 0, g = 0 for the controls. Row 719 and row 540's rest, scowl and sideEye cells once an s.
+CONTROLS, bars written here before any number: at s = 0, g = 0 the controls of rows_turn_words.txt for rows 585, 596, 665, 719, P2
+and row 540's cells; at s = 2.0 row 719's clearance past the lips within 0.006 mm of the pushed rows_turn_lay.print.txt; at
+(s 2.0, g 0.0) row 585 within 0.006 mm of the same print and at the same place; at (s 2.0, g 2.0) rows 585 and P2 within 0.006 mm
+of the pushed rows_pair.print.txt and at the same places. A row whose control falls prints NOT SUMMED.
+BOUND: forecast 65 s, bound 90 s; the tool ends itself at its bound. (B6924 (4): once more at 1.5 times the bound, 135 s, if a
+start ends by its bound alone.)
+THE FORECAST (by text; not reworded after):
+ X1 the controls hold.
+ X2 row 719 is red at every s of the seven on both files; no pair turns rows 719 and 585 together.
+ X3 row 585 holds on both files at (s 3.0, g 0.5) or at (s 3.5, g 0.0) or at both, and at no pair with s of 4.0 or more.
+ X4 row 665 is red at every pair on both files. (Row 596 and P2: no forecast.)
+ X5 row 540, lengths outside the lips: the laugh's is outside at every pair; film sideEye's is outside at every s; film scowl's is
+    inside to s = 3.5 and outside at s = 5.0; rough scowl's is outside from s = 3.0 on. No thickness and no slope changes side.
+ X6 the sum ends under 65 s, peak under 800 MB, 0 MB of root.
+No stick is made; no row is called MET by a sum; no bar, pin or row is moved or reworded; nothing is placed, offered or laid.
