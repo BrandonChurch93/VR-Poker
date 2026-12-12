@@ -23,8 +23,10 @@ print("tool %s; says: %s; dark is Lum under %s" % (d.get("tool"), str(d.get("say
 for name, s in (d.get("stills") or {}).items():
     hd = s.get("headFileRead") or {}; face = s.get("face") or {}
     print("STILL %s: head file %s %s; face shapes: %s" % (name, hd.get("file"), str(hd.get("sha256"))[:8], json.dumps(face.get("shapes"))[:260]))
+    sides = s if "pictureRight" in s else next((v for v in s.values() if isinstance(v, dict) and "pictureRight" in v), {})
+    if not sides: print("   no side found; the keys of the still: %s" % " ".join(s.keys()))
     for side in ("pictureRight", "pictureLeft"):
-        e = s.get(side)
+        e = sides.get(side)
         if not e: continue
         op = e.get("loopsOpeningByColumn") or []
         print("   %s: corner point %s at px %s; box %s; px by kind %s; dark px %s by kind %s; of the mouths piece %s; of the heads skin %s; the loops widest opening %s px" % (
