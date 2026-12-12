@@ -1,0 +1,7 @@
+px20_b6803.py | the cell f20_c1_seat: frame 20, jawOpen in the scan 0.198; its eye [0, 1.2, 0.9] equals b6374's c1 eye: True; the drawer's aim equals b6374's: True
+px20_b6803.py | frame 20's weights not 0 as printed: 22; names of them met among the file's 68 shapes: 22; shapes moved 22 (the probe's at frame 46: 22); jawOpen 0.198 (the probe's 0.355371429); the matrixWorld is the probe's, of frame 46 (ASSUMED for frame 20)
+px20_b6803.py | THE CHECK of the lay at frame 20, c1, in the box x 440 to 590, y 505 to 565: px whose middle's nearest face is upper teeth by the lay 373; px painted upper teeth 416 (in the whole still 416); in both 136; overlap 0.208 against the words' line 0.8: DOES NOT HOLD; the middle of the lay's (535.96, 537.04), of the paint's (509.58, 535.80): apart -26.39 px across, -1.24 px down
+px20_b6803.py | THE PX (472, 535) in the stills: plain colour [109, 73, 61]; passes the paint's rule in the still of: ['lining']; in the plain still: False
+px20_b6803.py |   by the lay, the nearest face at each of the px's 64 places: skin 64
+px20_b6803.py |   the lining's own face: nearest to the eye at 0 of 64 places; under 0 places; hidden at 0
+px20_b6803.py | VERDICT: the lay's check does not hold: NO VERDICT; the px is NOT READ by this lay
