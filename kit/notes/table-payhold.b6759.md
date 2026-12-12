@@ -4158,3 +4158,17 @@ For card.6, let go by the giver on 7,416 with no cut: 59.6 mm on 7,415, 66.0 mm 
 So in this one case the two cut cards leave from within 48.6 mm of his drawn L hold, as near as card.6 is at its
 own let go; his action on that tick is "idle". One case, rough, the list not read; with the list read NOT READ.
 The seat's px NOT READ. A read on scratch calls no bar MET. Nothing named, offered or laid.
+
+### 45.55 (after 45.54): TOOLS MADE READY, NOT STARTED, for the print 45.52 names (if the lead gives the word)
+kit/notes/b7207/tools (the commit before this one): zz_listmen.test.ts.txt, sha256 bd34c442... (my probe zz_s21men of
+Dec 11, sha256 f52b9f29..., with four changes: the night's preset read from ZZ_PRESET; the printed ticks from ZZ_WIN
+as a list of spans; with ZZ_TO said it ends there with a ZZE line and no row's asserts, so a whole print exits 0;
+the Dec 11 probe exited 1 by the row's asserts) and p3.sh, sha256 510d2654... (the gates of t3.sh: the named commit
+with the one probe, no run alive, root's free and memory's available each at or over 1,640 MB; a bound by timeout).
+NOT RUN: neither file has been started, type-checked or run in any part; that the probe runs at all is UNKNOWN.
+BY SUM, seconds, for a forecast when one is owed: my Dec 11 whole-night rough runs drew seed 10's 100,208 ticks in
+294.9 s and seed 4's 133,336 in 410.1 s (2.94 and 3.08 ms a tick, every thing as drawn, the list read); so seed 10
+to tick 23,720 about 70 s and about 75 s with the scene's load, bound 93 s; seed 4 to 51,790 about 160 s and
+about 165 s, bound 206 s. (45.52 said about 60 and 130 s, from the take's seconds; these are from the same kind
+of run and stand in their place.)
+No start without the lead's word; a forecast pushed first. Nothing named, offered or laid.
