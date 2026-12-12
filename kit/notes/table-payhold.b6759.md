@@ -2386,8 +2386,12 @@ MORE, as printed:
   nothing of the pads and says nothing still.
 - Step 1's 6 points are under the plain shapes' 752.0 mm and over the built rail's skin (0 between skins).
 - Steps 0, 4 and 5: 0 points listed (none under 752 mm and inside 602 mm).
-- No stack is in his hand on the 12 ticks (the print's first held line is after 28,647), so by the files this
-  is no red of the men's row as it stands.
+- On the 12 ticks a stack of his is on a move, stack.Vince.20, his ante, drawn "goes", "alone true", with no
+  touch or let-go tick set (the print's ZZD and ZZH lines from tick 28,623; it is at the stand-in point, hidden,
+  on 28,623 and 28,624 and lands by 28,647). By the helper's lines 290 to 293 a hand has a stack only between a
+  stated touch and let-go of a move of the "hand" kind, so by the files this is no red of the men's row as it
+  stands. The men's row was not run. (My first writing of this line, "the print's first held line is after
+  28,647", was wrong and is struck here before any mail.)
 SECOND ROAD: (1) the probe's own line ZZU gives 16 and 2 points under 740.0 mm inside 600 mm on ticks 28,632
 and 28,636, 3.0 and 0.3 mm, equal to the reader's. (2) ROW 2 by the other reader, by part
 (b6977.padskin2.v.py.txt): 0; 75 "R|TT", 14.6 (14.8) mm; 6, 6.6 (7.4) mm: equal.
