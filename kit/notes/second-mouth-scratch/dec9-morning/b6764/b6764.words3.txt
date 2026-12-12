@@ -1,0 +1,25 @@
+B6764 WORDS 3, before ruling 4's read. Clock read 9:48:50 PM MT Dec 11. Root 3,255 MB, /tmp 3,255 MB, memory 7,070 MB (df -m, free -m).
+
+MEASURED so far (c152.sh; prints pushed with these words):
+ Ruling 1, once: 10 work files of c150.sh deleted, 0 listed and not deleted, the folder /tmp/r69/c150w stands empty. df 3,193 to 3,244.
+ Ruling 2, once: 1,005 files of /tmp/tsc9 deleted (15.3 MB by size), 0 listed and not deleted; each hashed again just before its rm.
+   297 files, 6.8 MB, are left: their bytes are not in both trees. The link node_modules stands. No tool of mine holds the text tsc9.
+   df in the tool 3,242 before, 3,255 after.
+ Root now 3,255 MB: over the 3,250 floor by 5 MB. T1, T2, T3, T5, T6 held. T4 (3,256 to 3,266) MISSED by 1 MB at the low end.
+ Over the floor changes nothing by itself: no draw, no make, no watcher without your word.
+
+RULING 4, once: python3 c153.py 30 /tmp/s113/base.film.glb /tmp/l11/eb1.film.glb 6 1.0 /tmp/l11/s6650.film.glb
+ By file. Control first: eb1 against the base, 6 rows, each 1.000 mm, or it stops. Under 1 minute. It writes nothing.
+ What it prints: in the head's draw, the rows where the trial's NORMAL step is not 0, for each of the nine shapes and taken together,
+ by part number (the _PART store) and by side of x (+x over 0.5 mm, -x under -0.5 mm, middle the rest; x as stored, node moves not applied),
+ with the x reach on each side and the largest step on each side. The Left/Right pairs side by side.
+ ALIKE is said before the run: taken together, the rows on +x and on -x differ by under 10 in 100 of the larger, and the x reach on the
+ two sides by under 2.0 mm.
+ FORECAST T7: control HELD. Nineteen in twenty.
+ FORECAST T8: the sum over shapes is 3,015 rows (Mail 510's count). Nine in ten.
+ FORECAST T9: ALIKE YES. Two in three (yours and mine).
+ FORECAST T10: all such rows are of part 0 (the skin). One in two. I do not know it; the parts 3, 4, 5 are 768 rows of 12,499.
+ It meets nothing. It turns no line of the NOT MET list.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2.
+ These are the base's. No draw is run; no count is counted anew.
