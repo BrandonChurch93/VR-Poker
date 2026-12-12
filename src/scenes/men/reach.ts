@@ -971,6 +971,10 @@ export const makeReach = (
   const hW = new THREE.Vector3();
   const hEnd = new THREE.Vector3();
   const hEdge = new THREE.Vector3();
+  // (The corner moved, a scratch trial, B7000 (3)) STARTING NUMBERS of the trial, by the sum of PAPER.B7000.1.
+  const hGate = new THREE.Vector3();
+  const CORNER_IN_M = 0.05;
+  const CORNER_OVER_M = 0.132;
   const hT = new THREE.Quaternion();
   /** Where the form with no stacks has the wrist after `gone` of the `steps` of its way in from `o` (as `pushAfterTopUp` goes). True: the way's corner (`edgeAt`) is still ahead of it. */
   const onWayIn = (track: Track, o: THREE.Vector3, gone: number, steps: number, out: THREE.Vector3): boolean => {
@@ -1116,24 +1120,6 @@ export const makeReach = (
     wrist.y += under;
     return solveArm(upper, fore, hand, wrist, t0);
   };
-  /**
-   * (W, a scratch trial, B6947 (4)) A held payment's way in, the arm solved: the pads as drawn are lifted where they
-   * are under `padOverM` over the table's top under them (the felt, and the rail's ring), as the form with no stacks
-   * before it does (`pushAfterTopUp`). Gives the arm's shortfall.
-   */
-  const liftedOver = (shortM: number): number => {
-    for (let pass = 0; pass < 2; pass++) {
-      const short = padsShort();
-      if (short <= 1e-5) break;
-      wrist.y += short;
-      shortM = solveArm(upper, fore, hand, wrist, t0);
-    }
-    return shortM;
-  };
-  // (The spread, a scratch trial, B6967 (3)) The first touch's wrist and turn kept, and the arm's three bones as they were.
-  const spreadW = new THREE.Vector3();
-  const spreadT = new THREE.Quaternion();
-  const keptArm = [new THREE.Quaternion(), new THREE.Quaternion(), new THREE.Quaternion()] as const;
   const pushAfterTopUp = (track: Track, now: Readonly<NowLike>, entered?: () => CameIn | null, poseBefore?: (d: CameIn["before"]) => void): Reached | null => {
     const after = afterTopUp(track, entered);
     if (!after || !poseBefore || now.step < after.came.step) return null;
@@ -1251,50 +1237,20 @@ export const makeReach = (
       // was as the steps drawn are of the steps there are: the same length on every step.
       wristAtFirst(track, tops, wheres, wrist, t0);
       const along = (now.step - came.step + 1) / (first - came.step + 1);
-      // (The spread) A held payment before its touch: half of what the pads need on the step before and on the
-      // step after (W's own lift there, the hand as it is posed now) is laid on this step, so a rise or a fall
-      // of the wrist goes over two steps and not one. The arm's bones are put back after each.
-      let spread = 0;
-      // (The probe of B6981 (2), a scratch print: no number of the solve is changed by it.) What the pads need on the
-      // step before, the step after and, where a probe listens, this step, each seen from this tick's pose.
-      const probe = (globalThis as { __menProbe?: (row: Record<string, number>) => void }).__menProbe;
-      const needs = [0, 0, 0];
-      if (held && now.step < first) {
-        spreadW.copy(wrist);
-        spreadT.copy(t0);
-        keptArm[0].copy(upper.quaternion);
-        keptArm[1].copy(fore.quaternion);
-        keptArm[2].copy(hand.quaternion);
-        for (const [j, k] of [now.step - 1, now.step + 1, now.step].entries()) {
-          if (j === 2 && !probe) continue;
-          if (k < came.step || k >= first) continue;
-          const at = (k - came.step + 1) / (first - came.step + 1);
-          alongBy(cameWrist, ahead, hEdge, spreadW, at, wrist);
-          t0.copy(qNow.copy(cameTurn).slerp(spreadT, at));
-          if (Math.hypot(wrist.x, wrist.z) < TABLE.feltRadius + REACH.railM) wrist.y = Math.max(wrist.y, TABLE.feltY + REACH.wristOverM);
-          const y0 = wrist.y;
-          liftedOver(solveArm(upper, fore, hand, wrist, t0));
-          needs[j] = wrist.y - y0;
-          if (j < 2) spread = Math.max(spread, (wrist.y - y0) / 2);
-          upper.quaternion.copy(keptArm[0]);
-          fore.quaternion.copy(keptArm[1]);
-          hand.quaternion.copy(keptArm[2]);
-        }
-        wrist.copy(spreadW);
-        t0.copy(spreadT);
+      // (The corner moved, a scratch trial, B7000 (3)) A held payment's way with its corner still ahead goes in
+      // while it rises: the corner stands CORNER_IN_M nearer the first touch (level) and CORNER_OVER_M over the
+      // felt's top, so the pads are over the rail's top when they come over it.
+      let corner = hEdge;
+      if (held && ahead) {
+        const gx = wrist.x - hEdge.x, gz = wrist.z - hEdge.z, gl = Math.hypot(gx, gz);
+        if (gl > CORNER_IN_M) corner = hGate.set(hEdge.x + (gx / gl) * CORNER_IN_M, TABLE.feltY + CORNER_OVER_M, hEdge.z + (gz / gl) * CORNER_IN_M);
       }
-      if (held) alongBy(cameWrist, ahead, hEdge, wrist, along, wrist);
+      if (held) alongBy(cameWrist, ahead, corner, wrist, along, wrist);
       else wrist.lerpVectors(cameWrist, wrist, along);
       t0.copy(qNow.copy(cameTurn).slerp(t0, along));
       // Over the table the wrist's joint is kept over the felt's top.
       if (Math.hypot(wrist.x, wrist.z) < TABLE.feltRadius + REACH.railM) wrist.y = Math.max(wrist.y, TABLE.feltY + REACH.wristOverM);
-      const aimY = wrist.y;
-      wrist.y += spread;
-      // (W) A held payment before its touch: over the rail's ring as well; else the lift L-b as it was.
-      const solved = solveArm(upper, fore, hand, wrist, t0);
-      const shortM = held && now.step < first ? liftedOver(solved) : liftedIn(solved);
-      if (probe && held && now.step < first) probe({ step: now.step, cameStep: came.step, first, along, aimY, outM: Math.hypot(wrist.x, wrist.z), needBefore: needs[0]!, needAfter: needs[1]!, needNow: needs[2]!, spread, own: wrist.y - aimY - spread, wristY: wrist.y, solved, shortM });
-      return { share: along, shortM, late, from: [cameWrist.x, cameWrist.y, cameWrist.z] };
+      return { share: along, shortM: liftedIn(solveArm(upper, fore, hand, wrist, t0)), late, from: [cameWrist.x, cameWrist.y, cameWrist.z] };
     }
     wantAt(track, step, tops, wheres, g0, t0);
     man.root.updateMatrixWorld(true);
