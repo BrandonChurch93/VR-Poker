@@ -12799,3 +12799,67 @@ Read against his records: none holds these (sought before the
 forecast). Why: NOT READ. No cause supposed. Nothing MET; no set
 picked or offered.
 - Tally: 790 cells, 181 not held, 5 not judged.
+
+### Forecast OO, written 8:46 AM MT Dec 12, before the run (B6945 (2); B7045 (3))
+
+By sum on paper at 9 FACES NAMED ON THE COMMAND LINE, NOT
+FITTED; a new reader of mine, the_off_at_faces_named_on_the_
+command_line_under_rows_scaled_rows_made_and_rows_that_share_
+out_one_named_face_s_remainder_two_ways_by_sum_no_file_made.py
+(153 bytes of name by wc -c), committed with this forecast
+before it runs: read OI's reader with its loop over a grid of
+two mixes put out for a loop over faces given by name; a face
+that moves no skin point of the box is said so. It was parsed
+(ast) and its names read and never set were sought (none but
+__file__); never run; no head file and no frame was read. Run
+script /dev/shm/s1/oo.sh (shell-parsed, never run; it stops
+before any run if a record's name is over 255 bytes; the names
+are 247 and 248 by wc -c, taken before this was written). NO
+head file made, no draw. ONE start: two runs, one after the
+other, a row on every shape: film ecafd11e (67), rough 0ede6f9a
+(57). Its bound: 10 minutes for the whole start; by B6945 (4),
+if it ends by the bound alone it may go once more at 15 minutes.
+Disk / at the start is printed first.
+The rows that share a remainder are fitted to THE JOIN'S LAUGH
+AT HOLD 1, JAW 1. The 9 faces read: each part of that face
+ALONE at its weight there (jawOpen 0.6; the mouthSmile pair at
+1; the cheekSquint pair at 0.75; the mouthLowerDown pair at 1;
+the mouthUpperUp pair at 0.25; the three brows); jawOpen 1
+alone; his widest speech as his record shape_normals_at_the_
+laugh_and_the_blink.json states it (viseme_aa 1, jawOpen 0.749);
+and the older face of jawOpen 0.5 and no mouthUpperUp.
+Sought before this was written: his record holds, by his reader
+on the heads of record, no rows; his trial record normals_in_
+shapes_trial_rough_sha256_9bc81f9f_not_landed.json holds, on an
+OLDER rough (70f50376) with a row in every shape over 5 degrees,
+single parts alone (smileAlone box mean 3.18; jawAlone at 0.5
+6.63; lowerDownAlone 2.2; cheekSquintAlone at 0.75 1.62;
+browsOfTheLaugh: no point of the box moves); no record of his
+holds rows that share a remainder. My own paper (item 222, by
+file) holds that these rows read over SCALED where 1 to 3 rows
+stand at the point.
+Why this read: B7045 (3) says "Why: NOT READ stands until you
+read it". This reads what the rows that carry the join's face's
+remainder do where a part of that face stands alone. It is a
+reading, not a cause. Sums in memory; no file holds them; no
+plan of a mend; no weight, row, way, face or set is picked or
+offered.
+
+- OO1 (a CHECK against read OK's records): at the face the rows
+  are fitted to: film 799 points, mean off no rows 28.0, SCALED
+  13.73, shared 0.01. Rough 444; 32.77; 19.98; 0.02.
+- OO2 (a GUESS, by his trial record on the older rough): the
+  three brows alone move no skin point of the box, film and
+  rough.
+- OO3 (a GUESS): film: at each of the five parts alone that move
+  the box (jawOpen 0.6; mouthSmile; cheekSquint; mouthLowerDown;
+  mouthUpperUp) the rows shared by size read a mean off over
+  SCALED's there.
+- OO4 (a GUESS): film: at the mouthSmile pair at 1 alone SCALED
+  reads a mean off under 4.
+- OO5 (a GUESS): film: at the older face of jawOpen 0.5 the rows
+  shared by size read a mean off under SCALED's 11.52 and over
+  2.
+- OO6 (a GUESS): rough: at each of the five parts alone the rows
+  shared by size read a mean off over SCALED's there.
+No cause supposed.
