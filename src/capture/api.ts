@@ -617,6 +617,7 @@ export const createStage = (o: StageOptions) => {
             livePass?.abort();
             livePass = null;
             try {
+              if (gameScene) renderer.compile(gameScene.scene, gameScene.camera);
               draw(currentTick(), view === "eyes" ? null : view, Boolean(o.syncLiveFrames));
               firstDrawn = true;
               passGate.armFromLobby(performance.now() - drawStart);
