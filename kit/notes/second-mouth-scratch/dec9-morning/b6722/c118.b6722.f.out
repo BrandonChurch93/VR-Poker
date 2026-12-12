@@ -1,0 +1,7 @@
+bcbbbe7c:pipeline/mouth/flesh.py: 425 lines; 3 match the regex; 3 lines to print; limit 20
+* 124: def make_room(newP, newF, new_part, new_shapes, names, fit, report):
+   ..
+* 251: def keep_in_head(newP, newF, new_part, new_shapes, names, fit, report, n_loop):
+   ..
+* 332: def tuck_seen_outside(newP, newF, new_part, new_shapes, names, fit, report, n_loop):
+lines left out: 0

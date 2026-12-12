@@ -1,0 +1,30 @@
+/tmp/l99/base.fit.donnie.json: 358 lines; 2 match the regex; 28 lines to print; limit 30
+  331:    {
+  332:     "rings": [1],
+  333:     "turnFrom": 0.7,
+  334:     "turnTo": 0.8,
+  335:     "mm": 2.5
+  336:    }
+  337:   ]
+  338:  },
+  339:  "wallsInNote": "B3788 (1), B3859 (2), Dec 8, 2026: on rough the hollow's ring 1 at the bottom (turns 0.714 and 0.786, two points) stood up to 0.84 mm before the skin of his chin in the far frame (triangle 11741 of the head's draw
+* 340:  "edgeBack": {
+  341:   "film": [
+  342:    {
+  343:     "turnFrom": 0.495,
+  344:     "turnTo": 0.52,
+  345:     "mm": 2.0
+  346:    }
+  347:   ]
+  348:  },
+* 349:  "edgeBackNote": "B3954 (2), Dec 8, 2026: on film the piece's band from the lips' edge to ring 1 stood before the skin at his right corner in the far frame with his lips nearly shut (triangle 22268 at tick 125 of E3.04, skin 0.7 t
+  350:  "teethEndsShade": {
+  351:   "rough": {"left": [[16.0, 1.0], [19.0, 0.85], [27.0, 0.6]], "right": [[14.0, 1.0], [18.0, 0.7], [24.0, 0.7], [26.5, 0.3]]},
+  352:   "film": {"left": [[11.0, 1.0], [17.5, 0.83], [26.7, 0.53]], "right": [[11.0, 1.0], [17.7, 0.66], [26.5, 0.45]]}
+  353:  },
+  354:  "oldInsideColourOff": {
+  355:   "under": 0.05
+  356:  }
+  357: }
+  358: 
+lines left out: 0

@@ -1,0 +1,27 @@
+/tmp/l11/bk1.film.json: 1369 lines; 1 match the regex; 25 lines to print; limit 30
+ 1087:     49,
+ 1088:     14,
+ 1089:     4.12
+ 1090:    ]
+ 1091:   },
+ 1092:   "pairsLeftOutOfOrderForTheNecksSake": {
+ 1093:    "laugh": 16,
+ 1094:    "jawOpen1": 21,
+ 1095:    "aa": 16,
+ 1096:    "aaWidest": 47
+ 1097:   }
+ 1098:  },
+*1099:  "edgeBack": [
+ 1100:   {
+ 1101:    "turnFrom": 0.495,
+ 1102:    "turnTo": 0.52,
+ 1103:    "mm": 2.0,
+ 1104:    "points": [
+ 1105:     14101,
+ 1106:     14102,
+ 1107:     14103,
+ 1108:     14104,
+ 1109:     14105,
+ 1110:     14106
+ 1111:    ]
+lines left out: 0

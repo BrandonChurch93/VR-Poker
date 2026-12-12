@@ -1,0 +1,26 @@
+b6722 words. B6722 (the lead, clock 8:25 PM MT Dec 11) (3): find what makes the 2.000 mm, by file and by sum; the words first; then at most one make.
+
+BY FILE (c118.py on bcbbbe7c's files, which the tool's copy holds byte for byte by b6650.make.out; c127.py on the fit and the reports; prints beside this file)
+The six rows are the last six of the piece's copies of the lip loop's points. Lines that write a rest place for those copies:
+ fit_mouth.py 205, 445, 499: Q = P[loop_rows]. The head's own loop points, read.
+ fit_mouth.py 862: Qc = a copy of Q. 868: a closed crack's tip is set to the middle of two loop points. 885: a group is set to its mean.
+ fit_mouth.py 1059: newP = the head's rows, then the piece's rows X, then Qc. So the copies are the file's last rows.
+ fit_mouth.py 1181: newP[n_old + n_new + sel, 2] -= mm x 0.001. 1182: the same on Qc. This is `edgeBack`: the copies between two turns go `mm` straight back (the head's -z) at rest; their steps in every shape are kept.
+ The fit's copy, lines 340 to 348: "edgeBack": {"film": [{"turnFrom": 0.495, "turnTo": 0.52, "mm": 2.0}]}. Line 345 is "mm": 2.0.
+Lines that write places and do NOT reach the copies: fit_mouth.py 293, 1105, 1165, 1222 (the piece's own rows, n_old to n_old + n_new); 936 to 938 (the first ring's rows; rings.backMm, shown not to make it by the make bk1). Line 1201 (edgeBackIn) writes steps, not rest places.
+flesh.py: keep_in_head, make_room, tuck_seen_outside are handed newP; by my regex no line of flesh.py writes into a row of it.
+teeth_nodes.py: takes the teeth's rows out to two draws; 6 lines with POSITION read, none changes a place. make_piece.py and glbio.py: not read for this. UNKNOWN whether a line of them does; make_piece.py makes the piece's own points, not the copies.
+Of the fit's 358 lines I read 168 to 177 and 331 to 358. The rest not read for this.
+
+BY SUM (prints I hold)
+ The trial's report, edgeBack: turnFrom 0.495, turnTo 0.52, mm 2.0, points 14101 to 14106: six points.
+ The trial's nodes report: the head had 14,107 points before the teeth left, 12,499 after; the teeth draws took 804 and 804. 14,101 - 1,608 = 12,493; 14,106 - 1,608 = 12,498.
+ c142.py on the trial: rows 12,493 to 12,498 stand 0.000, 0.000, -2.000 mm from their input rows, with the input rows' steps.
+ The make bk1 (rings.backMm 1.0): its report says the same edgeBack block, mm 2.0, the same six points; the six rows stood 2.000 mm off.
+ So the report does name the six rows the edge-back moved. It does not name the input rows they copy.
+
+FORECAST
+N1. The one line is the fit's line 345, edgeBack.film's "mm": 2.0, laid on by fit_mouth.py line 1181. I hold this at nine in ten.
+N2. If that one line alone is changed to 1.0 and the make run: the six rows stand 0.000, 0.000, -1.000 mm from their input rows; the 75 others as before; the report's edgeBack says mm 1.0 and the same six points; the file's bytes differ from the trial's; its size is the trial's, 7,797,240 B; 40 to 70 s; 8 to 10 MB.
+
+THE MAKE: NOT RUN. My page of 4:20 AM Dec 11 (lines18.page.txt, D 3a) holds this knob under an older bar: "B5194 (no trial on edgeBack.film)". B6722 (3) was written before the line had a name. I take it as not lifting B5194 until the lead says so. The make is 49 s and 8 MB when he does.

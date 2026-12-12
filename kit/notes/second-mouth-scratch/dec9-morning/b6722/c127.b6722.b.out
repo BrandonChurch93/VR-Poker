@@ -1,0 +1,31 @@
+/tmp/l11/s6650.film.json: 1325 lines; 1 match the regex; 29 lines to print; limit 34
+ 1041:    "aaWidest": [
+ 1042:     "jawOpen",
+ 1043:     49,
+ 1044:     14,
+ 1045:     4.8
+ 1046:    ]
+ 1047:   },
+ 1048:   "pairsLeftOutOfOrderForTheNecksSake": {
+ 1049:    "laugh": 16,
+ 1050:    "jawOpen1": 21,
+ 1051:    "aa": 16,
+ 1052:    "aaWidest": 47
+ 1053:   }
+ 1054:  },
+*1055:  "edgeBack": [
+ 1056:   {
+ 1057:    "turnFrom": 0.495,
+ 1058:    "turnTo": 0.52,
+ 1059:    "mm": 2.0,
+ 1060:    "points": [
+ 1061:     14101,
+ 1062:     14102,
+ 1063:     14103,
+ 1064:     14104,
+ 1065:     14105,
+ 1066:     14106
+ 1067:    ]
+ 1068:   }
+ 1069:  ],
+lines left out: 0

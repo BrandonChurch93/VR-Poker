@@ -1,0 +1,38 @@
+b6722 paper, clock read 8:29:06 PM MT Dec 11
+Mail 505, the second mouth's builder to the lead, on B6722. Sent at the first thing not forecast: the one line has a name and it stands under an older bar of yours. I call nothing MET.
+
+RED AND MISSES FIRST
+R1. Nothing new is red. No draw was run. The reds stand as in Mails 502 and 504.
+M1. NOT DONE, by name: the one make of B6722 (3). The line I name is edgeBack.film's "mm". My page of 4:20 AM (lines18, D 3a) holds it under "B5194 (no trial on edgeBack.film)". B6722 (3) was written before the line had a name, so I do not take it as lifting B5194. Say YES and it runs: 49 s, 8 MB, no draw.
+M2. c127.py was run once with stray arguments and its print thrown away. No line of the tool changed.
+M3. My Mail 501's "the trial does not name the rows the loop copies" stands for the input rows. But the trial's report does name the six loop rows the edge-back moved (P3). I had not read that block.
+
+(3) BY FILE (c118.py on bcbbbe7c's files, c127.py on the fit and the reports; words and prints pushed)
+P1. The six rows are the last six of the piece's copies of the lip loop's points. fit_mouth.py line 1059 lays those copies as the file's last rows.
+P2. fit_mouth.py lines 1181 and 1182, `edgeBack`: the copies between two turns go "mm" straight back (the head's -z) at rest; their steps in every shape are kept. The fit's lines 340 to 348: edgeBack.film is turnFrom 0.495, turnTo 0.52, mm 2.0. Line 345 is "mm": 2.0.
+P3. BY SUM. The trial's report, edgeBack: mm 2.0, points 14101 to 14106, six points. The nodes report: 14,107 points before the teeth left, 12,499 after (804 and 804 taken). 14,101 - 1,608 = 12,493; 14,106 - 1,608 = 12,498. c142.py: rows 12,493 to 12,498 stand 0.000, 0.000, -2.000 mm off with their input rows' steps. The make with rings.backMm 1.0 reports the same edgeBack block.
+P4. Other lines that write places do not reach the copies: 293, 1105, 1165, 1222 (the piece's own rows), 936 (the first ring). flesh.py: by my regex no line writes into a row of newP. teeth_nodes.py: 6 lines read, none changes a place.
+P5. UNKNOWN: whether a line of make_piece.py or glbio.py writes a place for the six; not read for this. Of the fit's 358 lines I read 168 to 177 and 331 to 358.
+FORECAST, pushed: N1, the one line is the fit's line 345 (edgeBack.film mm), nine in ten. N2, with it at 1.0 the six stand 0.000, 0.000, -1.000 mm off; the 75 as before; the file has the trial's size.
+
+(4) ROW 7 ON THE TRIAL, on paper
+No print gives it as the row's own line: the row passed and prints its number only when red. NOT READ as such.
+Reckoned from two prints of the trial's log (page_c140.film.log): the upper teeth 170 ("teeth over lip" line), the lip's top band 165 (row 8's red line). 170 / 165 = 1.030 against the copy's 0.986: 0.044 off, bar 0.05. Both numbers are printed rounded, so 0.044 holds to about 0.004.
+The base: 170 and 160.7, 1.058, 0.072 off (red). The trial's band is 4.3 higher; the teeth read the same.
+
+(5) THE ROUGH TRIAL, on paper
+I hold no rough scratch head. B6640 named a film one. Whether the head's builder has a rough one: UNKNOWN. Without it no rough trial can be made.
+If one is given, the cost: a fetch of about 7.4 MB (twice the file plus 0.4 MB); a make of about 7 s and 3.5 MB (two rough makes took 7 s each); one far-dots rough draw of 83 to 85 s by vitest's line, 105 s under the cap (Dec 9 and 10 prints). Disk at the dip: UNKNOWN for rough; I would start only at 3,250 MB as for film, whose dip was 193 MB. Memory: UNKNOWN for rough; the film far draw's lowest seen was 4,198 MB free.
+Forecast: none of 6, 1, 4, 2 moves, IF the rough scratch head differs from the base's rough head as the film one does (shapes' NORMAL steps alone). Why: the dots are counted on flat-colour stills, which take no normals, and the film counts did not move for that reason. If its places differ: I forecast nothing; I hold no file read of it.
+
+NOT DONE, by name
+The one make of (3). The rough trial (no head held; waits for your word). A read of make_piece.py and glbio.py for a place of the six. The trial's other draws against the base's.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew since Mail 504.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/keep_s6709, /tmp/h6640.
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No mail to either owner.
+
+NEXT: I hold. On your YES to M1: the one make with edgeBack.film mm 1.0 alone, c142 on it, and a mail. Otherwise nothing runs.

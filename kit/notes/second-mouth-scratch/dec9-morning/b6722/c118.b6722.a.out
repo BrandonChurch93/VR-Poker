@@ -1,0 +1,76 @@
+bcbbbe7c:pipeline/mouth/fit_mouth.py: 1659 lines; 44 match the regex; 44 lines to print; limit 40
+* 126:     G = sp.coo_matrix((np.ones(len(wf) * 3), (np.concatenate([wf[:, 0], wf[:, 1], wf[:, 2]]), np.concatenate([wf[:, 1], wf[:, 2], wf[:, 0]]))), shape=(n, n))
+   ..
+* 140:     removed = np.concatenate([F[mouth], rest[hangs]])
+   ..
+* 143:     e = np.concatenate([mainF[:, [0, 1]], mainF[:, [1, 2]], mainF[:, [2, 0]]]); we = w[e]
+   ..
+* 180:         seg = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(Q[p], axis=0), axis=1))])
+   ..
+* 186:         order = p1[:-1] + p2[:-1]        # runs with rising turn
+   ..
+* 190:         order = p2[::-1][:-1] + p1[::-1][:-1]
+   ..
+* 443:     report["lipLoop"] = {"points": len(loop_rows), "closed": bool(closed), **info}
+   ..
+* 447:     report["lipLoop"]["boxMm"] = [[round(float(x) * 1000, 1) for x in Q.min(0)], [round(float(x) * 1000, 1) for x in Q.max(0)]]
+   ..
+* 463:             E = np.unique(np.sort(np.concatenate([kept[:, [0, 1]], kept[:, [1, 2]], kept[:, [2, 0]]]).astype(np.int64), axis=1), axis=0)
+   ..
+* 862:     Qc = np.array(Q, dtype=float); Dc = [np.array(shapes[i][loop_rows], dtype=float) for i in range(len(names))]
+   ..
+* 890:     report["lipLoop"]["closedCracks"] = {"tips": tips, "headRows": [int(loop_rows[k]) for k in tips],
+   ..
+* 893:     ring1 = np.nonzero(ring == 1)[0]
+   ..
+* 896:     order = np.argsort(turn); t_sorted = turn[order]
+   ..
+*1041:     Xall = np.concatenate([X, Qc])
+   ..
+*1058:     newF = np.concatenate([remap[kept], PF + n_old, band + n_old])
+*1059:     newP = np.concatenate([P[used_rows], X, Qc]).astype(P.dtype)
+*1060:     new_part = np.concatenate([part[used_rows], pp, np.full(L, 5)])
+   ..
+*1066:     new_shapes = [np.concatenate([shapes[i][used_rows], dX[i], Dc[i]]) for i in range(len(names))]
+   ..
+*1168:     # edgeBack (Dec 7, 2026, B2179 (2); off unless a fit names it, and a fit without it is left byte for byte as it was).
+   ..
+*1172:     # skin triangle 10888, 6 px). `edgeBack` [{turnFrom, turnTo, mm}] moves the piece's copies of the loop's points
+   ..
+*1175:     eb = fit.get("edgeBack")
+   ..
+*1184:         report["edgeBack"] = said
+*1185:     # edgeBackIn (Dec 8, 2026, the lead's B4148 (3); off unless a fit names it, and a fit without it is left byte for byte
+*1186:     # as it was). edgeBack moves the piece's copies of the loop's points at rest, so the band begins behind the lip's edge in
+   ..
+*1189:     # `edgeBackIn` [{turnFrom, turnTo, shapes: {"<shape>": mm}}] leaves the copies at rest where the lip's edge is and
+   ..
+*1192:     ebi = fit.get("edgeBackIn")
+   ..
+*1204:         report["edgeBackIn"] = said
+   ..
+*1243:     pn = vertex_normals(np.concatenate([X, Qc]), np.concatenate([PF, band]))
+   ..
+*1299:     newN = np.concatenate([A["NORMAL"][used_rows], pn[:n_new], loopN])
+   ..
+*1313:     pc = np.concatenate([piece["col"].astype(float), np.tile(np.array(fit.get("lipEdgeColour", [0.22, 0.045, 0.04])), (L, 1))]) * gain / texel
+   ..
+*1339:     pp_all = np.concatenate([pp, np.full(L, 5)]); tooth = np.isin(pp_all, (1, 2))
+   ..
+*1347:         nall = np.concatenate([pn_own[:n_new], pn_own[n_new:n_new + L]])
+   ..
+*1360:         own5 = np.concatenate([pp == 5, np.zeros(L, bool)])
+   ..
+*1366:         pc[np.concatenate([pp == 5, np.zeros(L, bool)])] *= np.array(ht, float)
+   ..
+*1432:             zp = np.concatenate([piece["v"].astype(float)[:, 2], np.zeros(L)])
+*1433:             pt = np.concatenate([pp, np.zeros(L, int)])
+   ..
+*1437:                 xp = np.concatenate([piece["v"].astype(float)[:, 0], np.zeros(L)])
+   ..
+*1452:         yp = np.concatenate([piece["v"].astype(float)[:, 1], np.zeros(L)])
+   ..
+*1466:         xp = np.concatenate([piece["v"].astype(float)[:, 0], np.zeros(L)]); up_ = tooth & (pp_all == 1); said = {}
+   ..
+*1482:         zp = np.concatenate([piece["v"].astype(float)[:, 2], np.zeros(L)])
+lines left out: 4

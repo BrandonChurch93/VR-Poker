@@ -1,0 +1,12 @@
+bcbbbe7c:pipeline/mouth/teeth_nodes.py: 119 lines; 6 match the regex; 6 lines to print; limit 12
+*  40:     assert all("POSITION" in t and set(t) <= {"POSITION", "NORMAL"} for t in targets), "a head whose shapes carry more than POSITION and NORMAL is not handled"
+*  41:     shapes = [glbio.acc(g, b, t["POSITION"]).astype(np.float32) for t in targets]
+   ..
+*  44:     # of 0, so that every shape of the draw carries the same two), and the two teeth draws carry POSITION alone, as before:
+   ..
+*  46:     # whose shapes carry POSITION alone takes no line of this and is written byte for byte as before.
+   ..
+*  75:             if key == "POSITION":
+   ..
+*  81:             p["targets"] = [{"POSITION": rw.add_shape(shapes[i][rows_])} for i in shape_ids]
+lines left out: 0

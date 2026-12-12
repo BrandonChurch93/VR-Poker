@@ -1,0 +1,45 @@
+bcbbbe7c:pipeline/mouth/fit_mouth.py: 1659 lines; 24 match the regex; 24 lines to print; limit 30
+* 275:     rows = [n_old + np.nonzero(ring == r)[0] for r in range(1, nr + 1)]
+   ..
+* 430:         rows = np.array(fit["oldInsideRows"], int); lining[rows] = True
+   ..
+* 509:         rows = np.nonzero(np.abs(d).max(1) > 1e-7)[0]
+   ..
+*1068:         new_shapes = keep_in_head(newP, newF, new_part, new_shapes, names, fit, report, L)
+   ..
+*1070:         new_shapes = make_room(newP, newF, new_part, new_shapes, names, fit, report)
+   ..
+*1072:         new_shapes = tuck_seen_outside(newP, newF, new_part, new_shapes, names, fit, report, L)
+   ..
+*1075:         X = newP[n_old:n_old + n_new].astype(float)          # the piece's points as they stand now (normals, colour)
+   ..
+*1098:         rows_h = n_old + np.nonzero(pp == 5)[0]
+   ..
+*1142:         X = newP[n_old:n_old + n_new].astype(float)
+   ..
+*1153:         np.savez(os.environ["MOUTH_RINGS_OUT"], n_old=n_old, ring=ring, pturn=pturn, part=pp, loop=n_old + n_new + np.arange(L), loop_turn=turn)
+   ..
+*1157:         Xn = newP[n_old:n_old + n_new].astype(float)
+   ..
+*1165:         newP[n_old:n_old + n_new] = Xn.astype(newP.dtype)
+*1166:         X = newP[n_old:n_old + n_new].astype(float)
+   ..
+*1181:             newP[n_old + n_new + sel, 2] -= float(w_["mm"]) * 0.001
+   ..
+*1183:             said.append({"turnFrom": w_["turnFrom"], "turnTo": w_["turnTo"], "mm": w_["mm"], "points": [int(n_old + n_new + r) for r in sel]})
+   ..
+*1201:                 new_shapes[i_][n_old + n_new + sel, 2] -= float(mm_) * 0.001
+*1202:             said.append({"turnFrom": w_["turnFrom"], "turnTo": w_["turnTo"], "shapes": w_["shapes"], "points": [int(n_old + n_new + r) for r in sel],
+*1203:                          "xMm": [round(float(v) * 1000, 1) for v in newP[n_old + n_new + sel, 0]]})
+   ..
+*1214:         Xn = newP[n_old:n_old + n_new].astype(float); said = []
+   ..
+*1222:         newP[n_old:n_old + n_new] = Xn.astype(newP.dtype)
+*1223:         X = newP[n_old:n_old + n_new].astype(float)
+   ..
+*1625:         st = odd_along(Pp, soft, Pp[hard], (0, 0, 1))
+   ..
+*1633:                     one[mk] = odd_along(Pp, soft, Pp[sub[mk]], (0.05 * sg, 0.07, 1)); two[mk] = odd_along(Pp, soft, Pp[sub[mk]], (-0.05 * sg, -0.07, 1))
+   ..
+*1646:                     steep = {"pointsBySteepRays": int(_flesh.flesh_mask(Pp, soft, Pp[hard]).sum())}
+lines left out: 0

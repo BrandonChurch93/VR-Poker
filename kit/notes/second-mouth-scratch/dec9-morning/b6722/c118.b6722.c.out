@@ -1,0 +1,26 @@
+bcbbbe7c:pipeline/mouth/fit_mouth.py: 1659 lines; 13 match the regex; 13 lines to print; limit 40
+* 205:     Q = P[loop_rows].astype(float); centre = Q.mean(0)
+   ..
+* 293:         newP[rows[r], 2] = Z[r].astype(newP.dtype)
+   ..
+* 445:     Q = P[loop_rows]
+   ..
+* 499:         Q = P[loop_rows]
+   ..
+* 862:     Qc = np.array(Q, dtype=float); Dc = [np.array(shapes[i][loop_rows], dtype=float) for i in range(len(names))]
+   ..
+* 868:             tips.append(k); Qc[k] = 0.5 * (Q[a_].astype(float) + Q[b_].astype(float))
+   ..
+* 885:                 Qc[grp] = Qc[grp].mean(0)
+   ..
+*1059:     newP = np.concatenate([P[used_rows], X, Qc]).astype(P.dtype)
+   ..
+*1105:         newP[rows_h[moved_rest], 2] = (R0[moved_rest, 2] * 0.001).astype(newP.dtype)
+   ..
+*1165:         newP[n_old:n_old + n_new] = Xn.astype(newP.dtype)
+   ..
+*1181:             newP[n_old + n_new + sel, 2] -= float(w_["mm"]) * 0.001
+*1182:             Qc[sel, 2] -= float(w_["mm"]) * 0.001
+   ..
+*1222:         newP[n_old:n_old + n_new] = Xn.astype(newP.dtype)
+lines left out: 0
