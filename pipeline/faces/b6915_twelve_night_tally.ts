@@ -7,6 +7,8 @@ import type { Seat } from "../../src/faces/types";
 
 const TAG = process.argv[2] || "before";
 const OUT = process.argv[3] || `/tmp/b6915_tally_${TAG}.json`;
+const START_IDX = Number(process.argv[4] ?? 0);
+const COUNT = Number(process.argv[5] ?? 12);
 
 const DEG = 180 / Math.PI;
 const SAL_SEAT: Seat = { eyes: [0, 1.29, -0.9], forward: [0, 0, 1], up: [0, 1, 0] };
@@ -45,7 +47,10 @@ const under112Samples: Array<{ night: string; since: number; until: number; dur:
 
 const perNight: Array<Record<string, unknown>> = [];
 
-for (const { preset, seed } of NIGHTS) {
+const SLICE = NIGHTS.slice(START_IDX, START_IDX + COUNT);
+
+for (const { preset, seed } of SLICE) {
+  const nt0 = Date.now();
   const played = startNight({ preset, seed, mode: "capture", autoplay: true });
   let prevPitch: number | null = null;
   let nightSteps = 0;
@@ -141,9 +146,11 @@ for (const { preset, seed } of NIGHTS) {
     played.engine.step(1);
   }
 
-  perNight.push({
+  const nightSec = Number(((Date.now() - nt0) / 1000).toFixed(2));
+  const row = {
     night: `${preset}:${seed}`,
     ticks: played.engine.world.tick,
+    elapsed_s: nightSec,
     steps: nightSteps,
     allGt2: nightGt2,
     laughEndOrCutGt2: nightLaughGt2,
@@ -151,13 +158,19 @@ for (const { preset, seed } of NIGHTS) {
     uncutEndGt2: nightUncutGt2,
     laughs: nightLaughs,
     laughsUnder112: nightUnder112,
-  });
+  };
+  perNight.push(row);
+  console.log(
+    `NIGHT ${TAG} ${row.night} ticks=${row.ticks} elapsed=${row.elapsed_s}s steps=${row.steps} allGt2=${row.allGt2} laughEndOrCutGt2=${row.laughEndOrCutGt2} (cut=${row.cutTailGt2} uncut=${row.uncutEndGt2}) laughs=${row.laughs} under112=${row.laughsUnder112}`,
+  );
 }
 
 const out = {
   tag: TAG,
+  startIdx: START_IDX,
+  count: SLICE.length,
   elapsed_s: Number(((Date.now() - t0) / 1000).toFixed(2)),
-  nights: NIGHTS.length,
+  nights: SLICE.length,
   totalSteps,
   allGt2,
   laughEndOrCutGt2,
