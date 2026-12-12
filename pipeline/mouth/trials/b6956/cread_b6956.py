@@ -48,6 +48,8 @@ d = c["depthRead"]["out"]["depth"]["bySample"]; e = k["depthRead"]["out"]["depth
 row("K9", four == [1.129952, 1.131229, 1.128937, 1.108955], "the stored depth at the four samples: 1.129952, 1.131229, 1.128937, 1.108955 m", f"{four}; every px of every sample as b6921's print: {allsame}")
 wa = c["withRead"]["arrays"]; me(f"also: the with still's arrays here against b6921's by sha256: {sum(1 for n, v in wa.items() if v['kept'] and v['sha256'] == B[n]['sha256'])} of {sum(1 for v in wa.values() if v['kept'])} kept; the gpu still's bytes the plain's: {c['gpuRead']['theSameBytesAsThePlain']}; the still after the plain's bytes: {c['back']['theSameBytesAsThePlain']}")
 sys.stdout.flush()
+# The names this reader needs past the lay's lines are kept here under names of its own (mended after the first run fell: the lay's lines took A and ix).
+C56 = dict(g=g, ixsha=ix["sha256"], csha=A["corners"]["sha256"], row=row, me=me)
 # ---- the lay: sread_b6921.py's own lines, on this run's print ----
 SP = os.path.join(HERE, "..", "b6921", "sread_b6921.py"); SS = open(SP, encoding="utf-8").read()
 a0 = SS.index("import hashlib, os, re, base64"); a1 = SS.index("# ---- the 8 neighbours"); assert 0 < a0 < a1
@@ -56,9 +58,10 @@ PART = PART.replace(old, 'print("  [b6921\'s reader\'s line on this print; its H
 me(f"the lay: sread_b6921.py, {len(PART.splitlines())} of its {len(SS.splitlines())} lines by content (sha256 of the file begins {hashlib.sha256(SS.encode()).hexdigest()[:16]}), run on this run's print:")
 exec(compile(PART, SP, "exec"), globals())
 sys.stdout.flush()
+g = C56["g"]; row = C56["row"]; me = C56["me"]
 # ---- the GPU's own corners and face list, by file ----
 CF = json.load(open(g["arraysFile"])); rawi = base64.b64decode(CF["index"]["base64"]); rawc = base64.b64decode(CF["corners"]["base64"])
-okf = (hashlib.sha256(rawi).hexdigest() == ix["sha256"], hashlib.sha256(rawc).hexdigest() == A["corners"]["sha256"])
+okf = (hashlib.sha256(rawi).hexdigest() == C56["ixsha"], hashlib.sha256(rawc).hexdigest() == C56["csha"])
 GI = np.frombuffer(rawi, "<u2").astype(np.int64).reshape(-1, 3); GC = np.frombuffer(rawc, "<f4").astype(float).reshape(-1, 4)
 me(f"the corner arrays file {g['arraysFile']}: the face list {len(rawi)} bytes, sha256 the print's: {okf[0]}; the corners {len(rawc)} bytes, sha256 the print's: {okf[1]}; faces {len(GI)}, corners {len(GC)}; w over 0 by this reader's count: {int((GC[:, 3] > 0).sum())}; "
    f"the GPU's face list against the with still's index array: other {int((GI != TRP).sum()) if TRP is not None and TRP.shape == GI.shape else 'not set'}; against the GLB's: other {int((GI != TR).sum()) if TR.shape == GI.shape else 'not set'}")
