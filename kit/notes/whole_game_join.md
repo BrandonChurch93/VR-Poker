@@ -6964,3 +6964,9 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - STATED by the third reader (mail of 7:55 PM, turns 51, 52): rough reload 58 readings = 52 green, 6 red (turns 1, 6, 9, 10, 24, 25), prints 4.64 and 4.59 s;
   film reload red by name (59.64, 61.28 s); headset A, B, B4478, B4561 58 of 58 green. No red off the list; nothing asked; no answer owed.
 - Next mail (1859) at 8:30 PM MT with clock read and root read.
+
+### B6700 received; heartbeat, holding (clock read 8:13:10 PM MT Dec 11; root free 1,782 MB)
+- STATED by the lead (B6700, 7:48 PM): my label of mail (1858) stands and his words of B6687 (2) are withdrawn; the 16 numbers are a sum on paper, not
+  readings of the row; the engine's owner gets the same line from the lead. Next mail stays 8:30 PM MT; nothing laid, nothing joined, no load run.
+- MEASURED 8:13:10 PM: line's tip on GitHub 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (`git ls-remote origin agent/whole-game-upper`); chain pid 26565 alive, idle;
+  `pgrep -fc 'vitest run'` 0. Nothing laid, nothing joined, no load run since 7:20 PM.
