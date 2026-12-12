@@ -1,0 +1,20 @@
+idle step 0 by the files: wrist -634.4 810.0 188.7; the prints' idle hand_R -630.9 806.0 184.3 (68,305) and -634.4 806.2 188.7 (93,670)
+h.s1987.VinceAnte: step | drawn hand_R less the clip's wrist alone, mm | drawn less the clip with the going-over laid on (x y z | length)
+  0 | 18.3 | +3.5 -4.0 -4.4 | 6.9
+  1 | 15.0 | +3.0 -4.0 -4.8 | 6.9
+  2 | 11.8 | +2.3 -3.8 -5.0 | 6.7
+  3 | 8.5 | +1.3 -3.8 -5.1 | 6.5
+  4 | 6.1 | +0.0 -3.6 -4.9 | 6.1
+  5 | 5.9 | -1.4 -3.4 -4.6 | 5.9
+h.s1987.VinceCall: step | drawn hand_R less the clip's wrist alone, mm | drawn less the clip with the going-over laid on (x y z | length)
+  0 | 19.8 | +0.0 -3.3 -0.0 | 3.3
+  1 | 15.5 | -0.1 -3.1 +0.0 | 3.1
+  2 | 11.2 | -0.0 -2.7 -0.0 | 2.7
+  3 | 6.8 | +0.0 -2.5 -0.0 | 2.5
+  4 | 2.2 | +0.0 -2.2 -0.0 | 2.2
+  5 | 1.8 | -0.0 -1.8 -0.0 | 1.8
+the breath by sum (vince/built/man.ts lines 664 to 671; character.ts line 19: 0.004 m, 4.4 s; 60 ticks a second), mm, against the height left over in over.py:
+ante: step 0 tick 68312: breath -4.0, left -4.0; step 1 tick 68316: breath -4.0, left -4.0; step 2 tick 68320: breath -3.9, left -3.8; step 3 tick 68324: breath -3.8, left -3.8; step 4 tick 68328: breath -3.6, left -3.6; step 5 tick 68332: breath -3.5, left -3.4
+call: step 0 tick 93680: breath -3.3, left -3.3; step 1 tick 93684: breath -3.0, left -3.1; step 2 tick 93688: breath -2.8, left -2.7; step 3 tick 93692: breath -2.5, left -2.5; step 4 tick 93696: breath -2.2, left -2.2; step 5 tick 93700: breath -1.8, left -1.8
+Vince: wrist of idle step 0 to wrist of top-up step 0, by the files: 23.3 mm
+Donnie: the same: 0.0 mm

@@ -2402,3 +2402,25 @@ NOT READ: the same on seed 1987 (his ante 68,312 and his call 93,679 or 93,680);
 (not drawn); the left hand; points from 752.0 to 752.8 mm (not listed by the probe).
 Prints: kit/notes/b6759/n.0743e0b4.s3.Vince.txt (whole), b6977.padrow.n.s3.Vince.out.txt,
 b6977.padskin2.v.out.txt. Nothing is called MET. Found, not mended; nothing named, offered or laid.
+
+### 42.3 (B6977 (3)): what makes Vince's drawn hand differ from his clip's file on steps 0 to 5. By file and by sum, no start. Six lines
+1. FOUND, the greater part: THE GOING-OVER from the pose he was in. src/scenes/men/mix.ts lines 14 and 64 to
+   93 (`makePoser` lays on every bone what is left of the gap between the old pose and the new clip's first
+   step), called at src/scenes/vince/built/man.ts lines 263 and 275; the shares at src/scenes/men/drawn.ts
+   lines 8 to 13 and 540 (1/5, 2/5, 3/5, 4/5 of the new clip on four steps, the fifth step whole).
+2. BY SUM (b6977.over.py.txt: the clip's turns with that gap from idle step 0 laid on by those shares, the body
+   at his seat by the files): the drawn hand less the sum is 3.3, 3.1, 2.7, 2.5, 2.2, 1.8 mm on steps 0 to 5 of
+   his call (it was 19.8 to 1.8 mm less the clip alone) and 6.9, 6.9, 6.7, 6.5, 6.1, 5.9 mm on his ante (18.3
+   to 5.9 mm). By the files his idle step 0 and his top-up step 0 stand 23.3 mm apart at the wrist; Donnie's
+   0.0 mm, which is why Donnie's lay on his clip within 0.38 mm.
+3. FOUND, the height left: THE BREATH. man.ts lines 664 to 671 (`riseOnTop(chest, breathM)`; 0.004 m and 4.4 s,
+   src/scenes/vince/character.ts line 19). BY SUM it is -4.0 to -3.5 mm on the ante's six steps and -3.3 to
+   -1.8 mm on the call's, equal to the height left over on all 12 within 0.1 mm.
+4. With both, the call's drawn hand is the sum within 0.1 mm on each axis on all six steps.
+5. NOT FOUND by sum: 4.8 to 5.7 mm flat left on the ante's six steps (and on his idle before it). The code
+   turns the chest, which carries both arms, by the look's share at man.ts line 659
+   (`yawOnTop(chest, face.shoulders.yaw)`). I point to the line; I did not sum it and name it no cause.
+6. NOT READ: whether the reach's arm solve (man.ts lines 678 to 695) or its `drawnOf` (line 274) acts in a
+   top up; the same sum on seed 3's top up, where the pads were read; why the pads are in the rail on steps 1
+   to 3 (the sum is of the wrist; the file of the arms holds no finger).
+Tools: kit/notes/b6759/b6977.over.py.txt, b6977.over.out.txt. Nothing is called MET; no line of theirs changed.

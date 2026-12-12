@@ -1,0 +1,40 @@
+# over.py: B6977 (3). By file and by sum, no start. Vince's right wrist on steps 0 to 5 of his top up with the going-over of
+# src/scenes/men/mix.ts lines 64 to 93 laid on the clip's turns (the gap from the pose he was in, idle step 0, fading by the plain
+# shares of src/scenes/men/drawn.ts line 540: 1/5, 2/5, 3/5, 4/5, then 1), the body at his seat by the files; against the prints'
+# drawn hand_R. The look's turn of the chest (man.ts line 659) and the breath (lines 670, 671) are NOT in this sum.
+import json, re, numpy as np
+a = json.load(open('/home/user/wt/src/scenes/vince/built/arms.json')); ch = a['chain']; NB = len(ch['bones'])
+def qm(p, q): x1, y1, z1, w1 = p; x2, y2, z2, w2 = q; return np.array([w1*x2+x1*w2+y1*z2-z1*y2, w1*y2-x1*z2+y1*w2+z1*x2, w1*z2+x1*y2-y1*x2+z1*w2, w1*w2-x1*x2-y1*y2-z1*z2])
+def inv(q): return np.array([-q[0], -q[1], -q[2], q[3]])
+def slerp(p, q, t):
+    d = float(np.dot(p, q))
+    if d < 0: q = -q; d = -d
+    if d > 0.9999999: r = p + t * (q - p); return r / np.linalg.norm(r)
+    th = np.arccos(d); return (np.sin((1 - t) * th) * p + np.sin(t * th) * q) / np.sin(th)
+def rot(q, v): x, y, z, w = q; u = np.array([x, y, z]); return v + 2 * np.cross(u, np.cross(u, v) + w * v)
+def qs(step): q = [np.array(step[4*i:4*i+4], float) for i in range(NB)]; return [x / np.linalg.norm(x) for x in q]
+def wrist(q):
+    W = []; P = []
+    for i in range(NB):
+        p = ch['parent'][i]
+        if p < 0: W.append(q[i]); P.append(np.array(ch['at'][i], float))
+        else: P.append(P[p] + rot(W[p], np.array(ch['at'][i], float))); W.append(qm(W[p], q[i]))
+    h = ch['hands'][1]; return (P[h['parent']] + rot(W[h['parent']], np.array(h['at'], float))) * 1000
+PPM = 674 / 1.2; sx, sz = (308.0 - 790.5) / PPM * 1000, (799.5 - 800.5) / PPM * 1000; th = np.arctan2(-sx, -sz); c, s = np.cos(th), np.sin(th); R = np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+world = lambda v: R @ v + np.array([sx, 0, sz])
+T = [qs(x) for x in a['turns']['vince.action.top-up-his-money.1']]; idle = qs(a['turns']['vince.action.idle-at-the-table.1'][0]); I = np.array([0, 0, 0, 1.0])
+mixes = [1/5, 2/5, 3/5, 4/5, 1, 1]
+def over(k):
+    left = 1 - mixes[k]
+    if k == 0: return [slerp(T[0][i], idle[i], left) for i in range(NB)]
+    return [qm(slerp(I, qm(idle[i], inv(T[0][i])), left), T[k][i]) for i in range(NB)]
+print('idle step 0 by the files: wrist %s; the prints\' idle hand_R -630.9 806.0 184.3 (68,305) and -634.4 806.2 188.7 (93,670)' % ' '.join('%.1f' % x for x in world(wrist(idle))))
+for pf in ('h.s1987.VinceAnte', 'h.s1987.VinceCall'):
+    seen = {}
+    for l in open('/dev/shm/b6759/%s.out.txt' % pf):
+        m = re.match(r'ZZW (\d+) \w+ (.*?) since (\d+).*\| drawn (\S+) step (\d+) \| hand_R ([-\d.]+) ([-\d.]+) ([-\d.]+)', l)
+        if m and m.group(4) == 'vince.action.top-up-his-money.1': seen.setdefault(int(m.group(5)), np.array([float(m.group(6)), float(m.group(7)), float(m.group(8))]))
+    print(pf + ': step | drawn hand_R less the clip\'s wrist alone, mm | drawn less the clip with the going-over laid on (x y z | length)')
+    for k in range(6):
+        p = world(wrist(T[k])); g = world(wrist(over(k))); d0 = seen[k] - p; d1 = seen[k] - g
+        print('  %d | %.1f | %+.1f %+.1f %+.1f | %.1f' % (k, np.linalg.norm(d0), d1[0], d1[1], d1[2], np.linalg.norm(d1)))
