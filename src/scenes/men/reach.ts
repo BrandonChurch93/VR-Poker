@@ -1131,8 +1131,15 @@ export const makeReach = (
    * the hand's turn as posed. Null: no point is under and nothing is moved, the drawing is the clip's own.
    */
   const RISES = seat === "Vince";
-  const risenInTopUp = (name: string): Reached | null => {
-    if (!RISES || !topUps.has(name)) return null;
+  const risenInTopUp = (name: string): Reached | null => (RISES && topUps.has(name) ? risenAsPosed() : null);
+  /**
+   * THE WAY HOME'S RISE (a scratch trial, the lead's B7075 (4), Dec 12, 2026). Vince alone. After a push clip's last
+   * let go, once the reach's share is 0, nothing of the reach moved his wrist and the clip's own pose was drawn
+   * (film, seed 3's ante: a pad point under the rail's drawn face on 8 of 20 ticks). The same rise as in his top up,
+   * on the clip's steps after its last let go alone. `step`: the clip's step drawn.
+   */
+  const risenHome = (track: Track, step: number): Reached | null => (RISES && step > track.pairs[track.pairs.length - 1]![1] ? risenAsPosed() : null);
+  const risenAsPosed = (): Reached | null => {
     let shortM = 0;
     let risen = false;
     for (let pass = 0; pass < 2; pass++) {
@@ -1228,7 +1235,7 @@ export const makeReach = (
           return { share: 0, shortM: solveArm(upper, fore, hand, wrist.copy(cameWrist), t0.copy(cameTurn)), late: 0, from: [cameWrist.x, cameWrist.y, cameWrist.z] };
         }
       }
-      return null;
+      return risenHome(track, now.step);
     };
     if (!on) return bare();
     // (R2, a scratch trial, B6841: `heldOf`) A held push is the form with no stacks up to its step `hs`.
@@ -1247,7 +1254,7 @@ export const makeReach = (
     // (`came.before`) and from the clip's step 0; `came.step` is there the walk's length on the action's clock.
     const came = held && held.alpha ? (came0 ? { ...came0, step: held.hs } : null) : came0 && joinedLate(s) ? { ...came0, step: 0 } : came0;
     const paced = came !== null && now.step >= came.step && first > came.step;
-    if (shares.abs <= 0 && !paced) return null;
+    if (shares.abs <= 0 && !paced) return risenHome(track, step);
     if (paced && came) {
       // Where the wrist was: the pose of the step before the action's first, with what this drawing laid on
       // its own pose (the shoulders' turn and the breath move the hand and are not in a pose). The bones are
