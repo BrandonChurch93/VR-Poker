@@ -1,0 +1,90 @@
+B6962 (4) BY B6970 (4): THE STILLS OF (a2) AT 90 mm AND THE TWO
+SHEETS OF THREE ROWS
+The table's second builder, 6:20 AM MT, Dec 12, 2026 (clock read).
+MEASURED by me where said so, with the command. NOT CAST by the
+first table. Headset: UNKNOWN against every mm and second. A
+scratch trial: not named, not offered, not laid; no test of record
+written or changed; no bar set. Nothing is called MET. A line
+about a look is marked STATED from my own look.
+
+1. THE THREE STARTS ON 0e336246 (MEASURED; forecast and bounds
+   pushed before at e67db6c1; one at a time, nothing beside)
+ bash /tmp/b6970.4.sh a290 take   6:13:45 to 6:13:52 AM, 7 s
+   (forecast 6 s, bound 13 s), exit 0, 1 passed; available column
+   7,188 MB before, 6,777 MB at the least, 7,169 MB after.
+   The 20 takes are byte for byte the top's (MEASURED: cmp of each
+   first.t<tick>.0743e0b4.take.json with its 0e336246 file, 20 of
+   20).
+ bash /tmp/b6970.4.sh a290 down   6:13:59 to 6:16:21 AM, 142 s
+   (forecast 136 s, bound 168 s), exit 0; available column
+   7,194 MB before, 5,555 MB at the least, 7,167 MB after.
+ bash /tmp/b6970.4.sh a290 up     6:16:29 to 6:18:51 AM, 142 s
+   (forecast 136 s, bound 168 s), exit 0; available column
+   7,178 MB before, 5,580 MB at the least, 7,176 MB after.
+ Free on /: 10,007 MB before the first, 9,878 MB after the last.
+ Each ten stills 2720 x 1530, rough tier, the seat's still.
+ FALLEN FORECASTS, small: the pages took 142 s each where I wrote
+ 136 s; the takes 7 s where I wrote 6 s. Inside their bounds.
+
+2. FROM THE DRAWS' PRINTS (MEASURED: python3 b6970.4.spread.py.txt;
+   its print is b6970.4.spread.out.txt)
+ the largest step of a card of his on the ten ticks, mm:
+                     top       (a)      (a2) 90 mm
+  way down          48.94     58.59      57.40
+  way up            49.11     59.70      57.37
+  (the reader's sum for (a2) at 90 mm said 57.403 and 57.365)
+ the widest pair of his MOVING cards on each tick, mm:
+  way down, ticks 5965 to 5974
+   top   43.9 30.5 20.5 20.3 20.0 29.7 43.1 42.8 57.5 72.6
+   (a)   84.9 105.7 97.9 93.0 68.3 45.5 32.9 26.1 42.6 64.5
+   (a2)  43.9 30.4 20.5 20.3 20.0 29.6 43.1 42.8 57.5 72.6
+  way up, ticks 4701 to 4710
+   top   57.7 43.2 29.8 29.8 20.2 20.5 30.4 30.4 43.9 58.5
+   (a)   41.5 37.3 53.3 52.9 77.4 104.3 111.4 110.9 87.6 58.5
+   (a2)  57.7 43.2 29.8 29.8 20.2 20.5 30.5 30.4 43.9 58.5
+  (a2)'s widest pair over the top's on the same tick: +0.01 mm at
+  the most on either way. STOP S3 (wider than the top's on the
+  same tick by more than 1.0 mm) IS NOT READ.
+ a card under (a2) from its own place on the top on the same
+  tick: up to 81.0 mm on the way down (card.40, tick 5966), up to
+  82.5 mm on the way up (card.31, tick 4707); 0.0 mm at tick 4710,
+  where the cards are in his hand. ((a): up to 103.5 mm.)
+ NOT READ on (a2) at 90 mm: a joint or the palm through a card,
+  a card's rim through a card. No probe of that was asked; UNKNOWN.
+
+3. THE TWO SHEETS (MEASURED: python3 strip6970.py <draws> <prints>
+   0743e0b4 3bb48983 0e336246 <prefix>; its print, with every
+   cell's file, box and place, is b6970.4.sheet.print.txt)
+ b6970.4.sheet.top.a.a2r90.down.1x.png   7532 x 1332
+ b6970.4.sheet.top.a.a2r90.up.1x.png     7132 x 1359
+ Three rows of ten cells: THE TOP ABOVE, (a) IN THE MIDDLE, (a2)
+ AT 90 mm BELOW; left to right the way's ten ticks (down 5965 to
+ 5974, up 4701 to 4710). No pixel scaled. No label, word or mark
+ in a picture.
+ The box, one for all thirty cells of a way, reckoned and not
+ chosen by eye: way down (1487, 470, 2227, 898), 740 x 428 px; way
+ up (1528, 463, 2228, 900), 700 x 437 px. To the pixel the boxes
+ of the 4:54 AM sheets (MEASURED: the lines "THE BOX" of
+ b6940.2.sheet.print.txt and of b6970.4.sheet.print.txt are the
+ same for both ways). FALLEN FORECAST: I wrote at 6:12 AM that the
+ box would not be the 4:54 AM box; it is. So the top two rows of
+ each sheet are the cells of the 4:54 AM sheet.
+ card.14 lies still on the way down and is left out of the box's
+ reckoning on all three trees.
+
+4. THE LOOK (STATED from my own look at the two sheets, cut in
+   thirds; no number)
+ Top row: one small fan that lies across his fingers close to
+  the hand on its way.
+ Middle row, (a): the cards part round the hand, as said at
+  4:54 AM.
+ Bottom row, (a2) at 90 mm: the cards go as ONE fan of the top's
+  own shape; it stands clear above his fingers on the middle
+  ticks of each way, higher in the picture and nearer his sleeve
+  than the top's, and comes to the top's place at each end. On the
+  first cells of the way down it stands over his knuckles, apart
+  from the hand it has just left.
+ In every cell of all three rows a bottle and a glass stand before
+  part of the way.
+ Whether the bottom row reads as a hand carrying a fan is for the
+ lead's eye; I call it nothing.

@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+# B6962 (4) by B6970 (4): from the draws' own prints (no start), THREE trees: on each tick drawn, how far apart the middles of Donnie's
+# moving cards are AS DRAWN (the largest distance between two of them, mm), the top beside trial (a); and each
+# card's place under (a) from its place on the top on the same tick (mm).
+import re, sys, itertools, math
+P = "/home/user/prints"
+def read(way, tree):
+    rows = []
+    for l in open(f"{P}/b6940.2.draw.{way}.{tree}.raw.txt"):
+        m = re.match(r"^  CARD (card\.\d+) tick (\d+) .*drawn at \(([-\d.]+), ([-\d.]+), ([-\d.]+)\) mm; step from the take before ([\d.]+|none) mm", l)
+        if m: rows.append((m.group(1), int(m.group(2)), tuple(float(m.group(k)) for k in (3, 4, 5)), m.group(6)))
+    moves = {c for c, t, p, s in rows if s != "none" and float(s) > 0}
+    out = {}
+    for c, t, p, s in rows:
+        if c in moves: out.setdefault(t, {})[c] = p
+    return out
+for way in ("down", "up"):
+    top, a, a2 = read(way, "0743e0b4"), read(way, "3bb48983"), read(way, "0e336246")
+    print(f"way {way}: tick; moving cards; widest pair of them, mm: the top | (a) | (a2) at 90 mm; (a2)'s over the top's; a card under (a2) from itself on the top, the most (mm)")
+    mt = ma = m2 = mo = md = 0
+    for t in sorted(top):
+        w = [max(math.dist(p, q) for p, q in itertools.combinations(x[t].values(), 2)) for x in (top, a, a2)]
+        c, off = max(((c, math.dist(top[t][c], a2[t][c])) for c in top[t]), key=lambda x: x[1])
+        mt, ma, m2, mo, md = max(mt, w[0]), max(ma, w[1]), max(m2, w[2]), max(mo, off), max(md, w[2] - w[0])
+        print(f" {t}; {len(top[t])}/{len(a[t])}/{len(a2[t])}; {w[0]:.1f} | {w[1]:.1f} | {w[2]:.1f}; {w[2] - w[0]:+.2f}; {off:.1f} ({c})")
+    print(f"way {way}: the most over the ten ticks: the top {mt:.1f} mm, (a) {ma:.1f} mm, (a2) at 90 mm {m2:.1f} mm; (a2)'s widest pair over the top's on the same tick, the most {md:+.2f} mm; a card under (a2) from itself on the top {mo:.1f} mm")
+# every card of his in the prints (moving or not): the largest step printed, by tree
+for tree in ("0743e0b4", "3bb48983", "0e336246"):
+    for way in ("down", "up"):
+        best = (0, "")
+        for l in open(f"{P}/b6940.2.draw.{way}.{tree}.raw.txt"):
+            m = re.match(r"^  CARD (card\.\d+) tick (\d+) .*step from the take before ([\d.]+) mm", l)
+            if m and float(m.group(3)) > best[0]: best = (float(m.group(3)), f"{m.group(1)} tick {m.group(2)}")
+        print(f"largest step printed, {tree}, way {way}: {best[0]:.2f} mm ({best[1]})")
+print("MEASURED by the second table's builder from the draws' prints; NOT CAST. Headset: UNKNOWN.")
