@@ -769,7 +769,8 @@
       "extras": {
         "Sal": [
           "sal_cigarClench",
-          "sal_laughUpperLip"
+          "sal_laughUpperLip",
+          "sal_laughLowerRow"
         ],
         "Vince": [
           "vince_toothpickBite"

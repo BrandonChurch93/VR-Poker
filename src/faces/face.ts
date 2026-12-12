@@ -142,7 +142,10 @@ export const faceAt = (input: FaceInput): Face => {
           if (kJaw > 0) {
             beatFloorJaw = kJaw * 0.35 * (nb.jawOpen ?? 0);
             v.jawOpen = Math.max(v.jawOpen ?? 0, beatFloorJaw);
-            if (man === "Sal") v.sal_laughUpperLip = Math.max(v.sal_laughUpperLip ?? 0, kJaw);
+            if (man === "Sal") {
+              v.sal_laughUpperLip = Math.max(v.sal_laughUpperLip ?? 0, kJaw);
+              v.sal_laughLowerRow = Math.max(v.sal_laughLowerRow ?? 0, 0.8 * kJaw);
+            }
           }
           // B1667 (2): Sal high-arc laugh brows (browInnerUp 0.90, browOuterUp L/R 0.65, eased out with kSmile).
           const innerFloor = man === "Sal" ? 0.90 : (nb.browInnerUp ?? 0);
