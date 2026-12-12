@@ -785,6 +785,8 @@ export const makeReach = (
     man.root.updateMatrixWorld(true);
     hand.getWorldPosition(cameWrist);
     hand.getWorldQuaternion(cameTurn);
+    // (The top up's rise, the lead's B7042 (1)) He came from a step of his top up: the wrist was drawn risen there (`risenInTopUp`), so the way begins from the risen wrist.
+    if (RISES && topUps.has(came.before.name)) cameWrist.y += padsShort();
     for (let i = 0; i < man.bones.length; i++) {
       const o = man.bones[i]!;
       o.position.copy(keepP[i]!);
@@ -944,6 +946,32 @@ export const makeReach = (
     }
     return short;
   };
+  /**
+   * THE TOP UP'S RISE (the lead's B7042 (1), Dec 12, 2026). Vince alone. His top-up clip has no
+   * track, so nothing of the reach moved his wrist in it, and on its way to the pocket points of the right hand's
+   * pads were drawn under the rail's top (the first table's builder's reading). Here: as he is posed now, where a
+   * pad point is under the table's top and `padOverM` (`padsShort`: the felt's level inside the felt's ring, the
+   * rail's top over the rail, nothing beyond the edge), the wrist is raised by that much and the arm solved with
+   * the hand's turn as posed. Null: no point is under and nothing is moved, the drawing is the clip's own.
+   */
+  const RISES = seat === "Vince";
+  const risenInTopUp = (name: string): Reached | null => (RISES && topUps.has(name) ? risenAsPosed() : null);
+  const risenAsPosed = (): Reached | null => {
+    let shortM = 0;
+    let risen = false;
+    for (let pass = 0; pass < 2; pass++) {
+      const short = padsShort();
+      if (short <= 1e-5) break;
+      if (!risen) {
+        hand.getWorldPosition(wrist);
+        hand.getWorldQuaternion(t0);
+        risen = true;
+      }
+      wrist.y += short;
+      shortM = solveArm(upper, fore, hand, wrist, t0);
+    }
+    return risen ? { share: 0, shortM, late: 0 } : null;
+  };
   const pushAfterTopUp = (track: Track, now: Readonly<NowLike>, entered?: () => CameIn | null, poseBefore?: (d: CameIn["before"]) => void): Reached | null => {
     const after = afterTopUp(track, entered);
     if (!after || !poseBefore || now.step < after.came.step) return null;
@@ -977,7 +1005,7 @@ export const makeReach = (
   const apply = (world: ThingsOf, s0: Readonly<ManState>, now: Readonly<NowLike>, entered0?: (of?: Readonly<ManState>) => CameIn | null, poseBefore?: (d: CameIn["before"]) => void): Reached | null => {
     if (now.as !== "PLAYS") return null;
     const track = tracks.get(now.name);
-    if (!track) return null;
+    if (!track) return risenInTopUp(now.name);
     // (his rest begun while the push's clip, joined late, is still drawn: the push's own slice, `pushOf`)
     const s = pushOf(s0, now);
     const entered = entered0 && s !== s0 ? () => entered0(s) : entered0;
