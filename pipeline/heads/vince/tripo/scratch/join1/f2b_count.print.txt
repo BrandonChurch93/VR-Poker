@@ -1,0 +1,33 @@
+capped: root 2178 MB, /dev/shm 3365 MB, memory 6579 MB free, 4:59:13 PM
+f2b_count.py | the bound 30 s | at the start root free 2177 MB, memory available 6579 MB (no run with either under 1,640 MB), /dev/shm 3364 MB
+the marks: /dev/shm/join1/f2b_marks.txt | 2168 B | git blob d983a663970f47f6391400cbdf7dd94b8598de2d (C2: to be compared with the push's line by me)
+F2: /dev/shm/join1/f2b/F2.png | 5576583 B | sha256 3fb0dfb9e2d3dc1defa93af45a5feadb40d270a36db7d2cba0a33229b8c0a3a5 | 2400 by 1792 px | C1 (2400 by 1792): HELD
+   the marks: xL 1708, xR 1885, yU 547, yD 594 | the box 178 columns by 48 rows | the slack 4 row(s)
+   AS MARKED:             8544 px | under luma 12: 522 (6.1 of 100) | under luma 32: 2106 (24.6 of 100)
+   taller by the slack:   9968 px | under luma 12: 559 (5.6 of 100) | under luma 32: 2188 (22.0 of 100)
+   shorter by the slack:  7120 px | under luma 12: 468 (6.6 of 100) | under luma 32: 2001 (28.1 of 100)
+rough: /dev/shm/join1/lining_stills/rough_placed/vince_rough_seat_laugh_t60.png | 1297961 B | sha256 937691b185f05258a2c272e6c7c58ddf364254775e44f7cb658a9c86a1d1d0d6 | 1280 by 720 px | C1 (1280 by 720): HELD
+   the marks: xL 603, xR 658, yU 366, yD 377 | the box 56 columns by 12 rows | the slack 1 row(s)
+   AS MARKED:             672 px | under luma 12: 12 (1.8 of 100) | under luma 32: 41 (6.1 of 100)
+   taller by the slack:   784 px | under luma 12: 19 (2.4 of 100) | under luma 32: 48 (6.1 of 100)
+   shorter by the slack:  560 px | under luma 12: 6 (1.1 of 100) | under luma 32: 35 (6.2 of 100)
+film: /dev/shm/join1/gt3_stills/film_placed/vince_film_seat_laugh_t60.png | 1248767 B | sha256 8f8dee5e792bb0d8990081ddb22cd04f707fa6236e0a2cc6c89a286163a182c4 | 1280 by 720 px | C1 (1280 by 720): HELD
+   the marks: xL 604, xR 658, yU 366, yD 377 | the box 55 columns by 12 rows | the slack 1 row(s)
+   AS MARKED:             660 px | under luma 12: 9 (1.4 of 100) | under luma 32: 209 (31.7 of 100)
+   taller by the slack:   770 px | under luma 12: 14 (1.8 of 100) | under luma 32: 214 (27.8 of 100)
+   shorter by the slack:  550 px | under luma 12: 4 (0.7 of 100) | under luma 32: 199 (36.2 of 100)
+nocast: /dev/shm/join1/gt3_stills/film_nocast/vince_film_seat_laugh_t60.png | 1250698 B | sha256 5f9569cc361d465c390fac53f9cebd7e365a70654d76750302968a211da963e3 | 1280 by 720 px | C1 (1280 by 720): HELD
+   the marks: xL 604, xR 658, yU 366, yD 377 | the box 55 columns by 12 rows | the slack 1 row(s)
+   AS MARKED:             660 px | under luma 12: 8 (1.2 of 100) | under luma 32: 34 (5.2 of 100)
+   taller by the slack:   770 px | under luma 12: 13 (1.7 of 100) | under luma 32: 39 (5.1 of 100)
+   shorter by the slack:  550 px | under luma 12: 3 (0.5 of 100) | under luma 32: 28 (5.1 of 100)
+F2 BROUGHT TO THE SEAT'S SIZE: its box's width made film's box's width, 55 px (the factor 0.3090), bytes averaged (PIL BOX):
+   AS MARKED:             the box 55 by 15 px: 825 px | under luma 12: 39 (4.7 of 100) | under luma 32: 193 (23.4 of 100)
+   taller by the slack:   the box 55 by 17 px: 935 px | under luma 12: 37 (4.0 of 100) | under luma 32: 191 (20.4 of 100)
+   shorter by the slack:  the box 55 by 12 px: 660 px | under luma 12: 31 (4.7 of 100) | under luma 32: 165 (25.0 of 100)
+THE LINE FOR NEARER, as written before (F2's row at the seat's size decides; the sheet's size must not put the other tier nearer):
+   under luma 12, shares of 100: F2 at the seat's size 4.7 | F2 at the sheet's size 6.1 | rough 1.8 | film 1.4 | nocast 1.2 | by the seat's size: rough; by the sheet's size: rough | THE LINE: rough nearer F2 | over all 27 mixes of the slack rows (F2 at the seat's size, rough, film): NOT TOLD, film, rough
+      film's share over F2's: 0.29 times at the seat's size, 0.22 times at the sheet's size | rough's over F2's: 0.38 times and 0.29 times
+   under luma 32, shares of 100: F2 at the seat's size 23.4 | F2 at the sheet's size 24.6 | rough 6.1 | film 31.7 | nocast 5.2 | by the seat's size: film; by the sheet's size: film | THE LINE: film nearer F2 | over all 27 mixes of the slack rows (F2 at the seat's size, rough, film): film, rough
+ended in 0.4 s. No file was written; nothing was made or drawn; no px of the copy is printed.
+capped: exit 0
