@@ -6501,3 +6501,19 @@ is his.
 - No part reads a mean of 5 or less: the least is the middle's
   9.09. Why: NOT READ.
 - Tally: 439 cells, 106 not held, 4 not judged.
+
+### The LINE of B6776, as it stands at 10:10 PM MT
+
+- On my records NO line of NOT_MET.md is shown to turn by a fit of
+  the scratch.
+- The nearest is the shape-normal row B2266 (5), film, the lips'
+  band at his laugh's peak: it reads the HEAD's file (his test,
+  lines 1480 to 1492), so a fit alone moves no part of it; and by
+  his reader the scratch NOT FITTED reads mean 11.52 and 110 of 799
+  over 20 against the bar's 5 and 5 in 100.
+- NOT_MET.md (B5546 (3), Dec 9) lists other rows the shape normals
+  "could bear on": that was a STATED forecast, never read. One of
+  them, B3843 (1), counts px of the skin's front with the mouth's
+  piece close behind (NOT_MET.md, "u1 14; s1 10. Bar 0"): a count
+  by depth; whether a normal bears on it: NOT READ. A px row is
+  read by a draw on a fitted file; none is asked.

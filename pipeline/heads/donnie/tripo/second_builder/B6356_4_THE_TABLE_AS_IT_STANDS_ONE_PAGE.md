@@ -1397,6 +1397,12 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   MET.
 - Tally: 439 cells, 106 not held, 4 not judged.
 
+126. Added 10:10 PM MT: the LINE of B6776 as it stands: on my records
+  NO line of NOT_MET.md is shown to turn by a fit of the scratch.
+  The nearest, row B2266 (5), reads the HEAD's file and reads 11.52
+  on the scratch NOT FITTED (bar 5). The Dec 9 list of rows the
+  shape normals "could bear on" was a STATED forecast, never read.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
