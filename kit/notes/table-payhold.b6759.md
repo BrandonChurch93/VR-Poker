@@ -399,7 +399,8 @@ he has. So no man tops up in the first hand of a night. (The keys' 5 stacks are 
 
 Read: the 152 files under tests/ that name `night.first`, for the ones that play nights of seeds 2, 1987 or
 3 to the end. A held payment was MEASURED today on seed 2 (stamp tick 47,420), on seed 1987 (five top-ups
-from 38,868) and, by the men's row's own print, on seed 3 (Vince's "ante" at tick 28,656).
+from 38,868). On seed 3 the men's row's print holds a wrist step of 116.4 mm in Vince's "ante" at tick
+28,656; whether a held payment is there is NOT READ (seed 3 on the trial by my tool is not done).
 (A) tests/men.wrists60.test.ts: whole nights of seeds 2, 1987 and 3, rough, the list read; the bones hand_L
     and hand_R of Vince and Donnie on EVERY tick; its bar is 60 mm a tick (WRIST_PACE_M, line 45; `expect(over)
     .toEqual([])`, line 148). The trial's print of tests/men.reach reads the same men's wrist "in a tick
