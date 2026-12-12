@@ -709,3 +709,5 @@ B6968 (2), by file, no start, item 201:
 6. Guard: no public/assets/heads in my trees; public/assets/men/donnie-head.*: join db9ba1f1, 6d6ee6fb; mine ecafd11e, 0ede6f9a.
 Why: NOT READ. Nothing MET.
 Next: forecast, one start. Mail 6:30 AM.
+
+SENT 6:02 AM MT Dec 12 (the words above, 149 by wc -w).
