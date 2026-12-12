@@ -8045,3 +8045,28 @@ pair alone, second set all three shapes.
 - MF2 (a GUESS): rows on the smile pair alone read a lower mean
   off than no rows.
 No cause supposed.
+
+### Read MF, run 12:06 AM MT Dec 12, written 12:06 AM MT
+
+MEASURED by my point-beside-point reader by sum (168672869, not
+changed) on rough 0ede6f9a, TIER rough, NOT FITTED; record b6437/
+b6776_by_sum_rough_0ede6f9a_the_smile_pair_at_92_beside_viseme_
+aa_at_116_rows_on_the_smile_pair_against_rows_on_all_three.json.
+Heads read back: ecafd11e, 0ede6f9a, scratch 13409779. NO head
+file made, no rough scratch; nothing fitted, drawn or offered.
+Read against his records: none holds this face.
+
+The smile pair at 92 with viseme_aa at 116, lips' box, 444 points
+moved:
+
+| rows | mean off | over 10 | over 20 | further off than with no rows |
+|---|---|---|---|---|
+| none | 20.27 | 279 | 156 | - |
+| on the smile pair alone | 18.89 | 245 | 135 | 21 |
+| on all three | 10.68 | 126 | 78 | 17 |
+
+- MF1 HELD: 10.68 with rows on all three, 20.27 with none.
+- MF2 HELD: 18.89 with rows on the smile pair alone.
+- With rows on all three the mean stays over 10. Why: NOT READ;
+  no cause supposed. Nothing MET.
+- Tally: 519 cells, 121 not held, 4 not judged.
