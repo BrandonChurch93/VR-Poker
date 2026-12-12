@@ -14161,3 +14161,46 @@ join's changed. By file: src/faces/live.ts lines 1097 to
   browInnerUp 0.56 over 0.36 (MEASURED) and mouthPress 0.30
   (by the file's rule; measured at tick 58332).
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### Forecast, written 11:38 AM MT Dec 12: item 244, B7119 (2), before the one start
+
+B7119 (2): THE FORECAST, pushed BEFORE the one start. The
+tool is written: still_bluffing_laugh.tool.mjs in this
+folder (sha256 3f5d88ad, first 8). NOT YET RUN. (I parsed it
+once with node --check: a parse of my own file, nothing
+run; I say it.)
+- (1) WHAT THE START RUNS: node on my tool. In that one
+  process: vite's page server of the join's tree /tmp/w/j3
+  (0743e0b4e), on a free port of 127.0.0.1, closed at the
+  end (as the join's tools/donnie-lid-probe.mjs opens it);
+  the tree's pinned browser by the tree's own launch,
+  drawing in software. The page AS IT STANDS: no file of
+  the join's changed, nothing patched. Mode capture, tier
+  ROUGH (the tier a player's headset runs, by the config's
+  words), 1920x1080, preset night.first, seed 5, the made-up
+  player on from tick 0, stepped to tick 58348. The camera:
+  from the player's eyes to Donnie's head, 16 degrees. ONE
+  still, and a record beside it.
+- (2) THE BOUND: a wall of 270 seconds inside the tool: it
+  is read between steps, and from 230 seconds on NO still
+  is drawn (a red, said). A timeout of 300 seconds outside
+  it. No second start.
+- (3) SECONDS: I expect 120. DISK: one picture under 3 MB
+  and a record under 6 kB in this folder; vite's cache in
+  the shared node_modules/.vite (it stands, 8 MB), under 20
+  MB more. Free on / now 2940 MB (no start under 1,640).
+- (4) THE NIGHT: I expect the page's night to be the count's
+  at that tick: row F1.33 begun at tick 58327, the tell
+  donnie_goes_quiet, the action laugh. Where it is not, the
+  tool steps on to the first bluffing laugh of his up to
+  tick 100000 and says so; where none, no still.
+- (5) WHAT I EXPECT IT TO SHOW (guesses): at the CHEEK, the
+  laugh's own lift and no more (no grin stands; beside
+  0.996 over 0.746 this row shows the lower figure or
+  less); at the MOUTH, open in the laugh with the lips a
+  little thinner, the press of 0.30 hard to tell on an open
+  mouth; at the INNER BROW, raised above the outer (0.56
+  beside 0.34 and 0.38): a worried slant over a laughing
+  mouth, the thing most seen.
+Nothing fitted or offered; nothing MET; no set picked.
+- Tally: 816 cells, 185 not held, 5 not judged.

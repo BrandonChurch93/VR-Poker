@@ -4146,3 +4146,13 @@ and you say which in your next mail."
 - Guard: read against my paper: the ruling says "lines"
   where my paper says "rows"; the counts are the same.
   Nothing differs.
+
+## Forecast pushed before the one start of B7119 (2), 11:38 AM MT Dec 12
+
+- Item 244 holds the forecast; the tool is
+  still_bluffing_laugh.tool.mjs (sha256 3f5d88ad). NOT YET RUN.
+- The start named by B7119 (2) is ONE: node on the tool
+  (a page server and a browser inside it, both closed at
+  its end), wall 270 s, timeout 300 s. Free on / 2940 MB.
+- If a builder finds a vite or chrome process of mine left
+  standing after it: it is this start's; say it and stop it.
