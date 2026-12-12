@@ -1,0 +1,41 @@
+join1_rest_words.txt -- THE WORDS AND THE FORECAST of one sum, pushed before its tool exists. By /root/vince_head_second, written after
+the clock read 9:53:22 PM MT, Friday December 11 (root free 2,193 MB, /dev/shm 3,725 MB, memory 6,942 MB free, the same command).
+The lead's B6771 (2): the sum of join1_rest_paper.txt (2b44ffd2), section 3, may run once, one process through the guard, under
+60 s, controls first. No bar is set here; nothing is called MET. No make, no draw, no test, no src line. Nothing offered, placed, laid.
+
+THE TOOL (join1_rest.py, to be pushed and checked before it runs): a reading tool alone. It reads the standing film head (twice) and
+the second trial film file (the seven left) found in /dev/shm/join1/pair/ as one file. The step tool's rays and nine poses, copied
+(join1_step.py, fad028d1), each pose named by its source. It writes nothing but its print and ends itself at 60 s by its own alarm.
+
+CONTROLS, FIRST; if one falls the tool stops there and prints no number after it:
+ (0) the files: the made file is one file, the sha256 of its bytes is its name, its points are the standing file's, 80 triangles
+     with a row named twice, every other triangle the standing list's own; 87 joining triangles by the rule of join1_make.py.
+ (i) the standing list at tick 60: 90 rays, the triangles 37998, 37999, 38004, 38006.
+ (ii) the fit at tick 60 begun away from the file's world: leftover no more than 0.05 px, the same four, 85 to 95 rays.
+ (iii) said, not a stop: every pose's standing numbers repeat the third sum's print.
+ (iv) the standing file against itself: 0 rays further back, 0 nearer, 0 on one read alone, 0.00 mm, at all nine poses.
+ (v) the made file against the standing one repeats the step print (090a3eea): further back 21 rays at (6) REST and 0 rays at each
+     of the other eight; nearer 0 rays at all nine.
+
+WHAT IS THEN PRINTED, a pose, for the rays that step (the nearest back face of "head" further back on the made file):
+ (a) the joining triangle that stood nearest on the standing list, by number, with its rays; whether each is one of the 80;
+ (b) the triangle that stands nearest on the made list, by number, with its rays, and its part by its three rows (a row of skin whose
+     picture place is the parked one is said "hidden skin");
+ (c) faces of "head" on the made list, of ANY FACING, that the ray crosses between the two back faces (more than 0.001 mm from each):
+     rays with one or more; the faces by part and by facing to the light; how far behind the standing nearest they lie, mm;
+ (d) the same for each other mesh of the file, at the file's own place under the head's world (eyeball_L, eyeball_R, toothpick, read
+     from the file's own table by the loader's reader). The game may turn the eyes and move the toothpick: NOT READ. A mesh the tool
+     cannot read is said NOT READ. A pose whose world is fitted has no matrix; there the other meshes are said NOT READ.
+ (e) where the points of (c) and (d) fall in the seat camera's picture: the box of their px. This is a projection of the points
+     alone; whether the eye at the seat gets them (nothing nearer) is NOT SUMMED and stays for a draw.
+ THE SECOND LIST: the joining triangles of (a) over the nine poses; which of them are among 37954, 39195, 40019 (the three FIRST BY
+ THE WORD at the seat on the standing file, the third sum's print 8579cd84).
+
+FORECAST, written before the tool exists (the paper's, 2b44ffd2, said again, and one line more):
+ R1. Controls (0), (i), (ii), (iv), (v) hold; (iii) YES in all nine.
+ R2. THE SECOND LIST holds 1 to 6 triangles, each one of the 80.
+ R3. At REST the nearest back face on the made list is of hidden skin or of mouth_interior (by its rows) on all 21 rays.
+ R4. Rays at REST with a face of "head" between the two: 0 to 21. I do not forecast the eyeballs or the toothpick.
+ R5. None of 37954, 39195, 40019 is in THE SECOND LIST.
+ R6. One process, under 40 s, peak of memory under 600 MB, root 0 MB, /dev/shm under 1 MB (the print).
+ If R2, R3 or R5 falls I say it as fallen and reword nothing.
