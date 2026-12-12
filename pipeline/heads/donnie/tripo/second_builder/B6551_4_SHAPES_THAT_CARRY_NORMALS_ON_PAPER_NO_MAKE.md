@@ -6939,3 +6939,20 @@ records in this: none names these frames.
   alone held 110 there; where they take some away, the smile pair
   is on in 99.6 in 100. Why: NOT READ. No cause supposed.
 - Tally: 463 cells, 109 not held, 4 not judged.
+
+### Forecast LZ, written 10:50 PM MT before one run by sum
+
+My reader every_frame_that_moves_the_box_by_sum_for_two_sets_of_
+rows_point_beside_point.py (d5e955378, not changed) on film
+ecafd11e, TIER film, NOT FITTED, join 0743e0b4e's line files; first
+set the nine, second set EVERY shape the file names (67). NO head
+file made. Out: b6437/b6776_by_sum_every_frame_the_nine_against_a_
+row_on_every_shape_film_ecafd11e_join_0743e0b4e.json.
+
+- LZ1 (a CHECK against my record b6437/b6635_off_by_point_by_sum_
+  rows_none_against_rows_all...json): with a row on every shape
+  the points over 10 summed read 1,998,153; 6,241 frames of 15 or
+  more further off; 20,827 frames of 1 or more; the most in a
+  frame 165.
+- LZ2 (a GUESS): with a row on every shape the further-off
+  point-frames read between 250,000 and 500,000.
