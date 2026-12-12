@@ -20,7 +20,7 @@ SCR = sys.argv[7]
 SRC5 = open('/tmp/l99/c125.py').read().split('\n')
 a5 = [k for k, s in enumerate(SRC5) if s.startswith('import sys, re')][0]; b5 = [k for k, s in enumerate(SRC5) if s.startswith('# (2) the sum')][0]
 exec('\n'.join(SRC5[a5:b5]))
-a6 = [k for k, s in enumerate(SRC5) if s.startswith('def row1(nm):')][0]; b6 = [k for k, s in enumerate(SRC5) if s.startswith("out('G4")][0]
+a6 = [k for k, s in enumerate(SRC5) if s.startswith('run = {}')][0]; b6 = [k for k, s in enumerate(SRC5) if s.startswith("out('G4")][0]
 exec('\n'.join(SRC5[a6:b6]))
 # ---- the scratch head
 raw = open(SCR, 'rb').read(); jl = struct.unpack('<I', raw[12:16])[0]; J2 = json.loads(raw[20:20 + jl]); BIN2 = raw[20 + jl + 8:]
