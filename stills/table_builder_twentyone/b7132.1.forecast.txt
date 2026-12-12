@@ -1,0 +1,76 @@
+B7132 (1): TRIAL (a7) AND ITS FORECAST, PUSHED BEFORE ANY START
+The table's second builder, 11:53 AM MT, Dec 12, 2026 (clock read).
+Every number under FORECAST is mine, a forecast. Others are
+MEASURED by me, on the tree named. NOT CAST by the first table.
+Headset: UNKNOWN against every number.
+
+THE TRIAL. (a7) 58f784af56e2b3ad3486b7f07344dff474599bf5, branch
+twentyone/scratch-a7-b7132-on-a4, on (a4) 0ec9a052, pushed, no
+force, not offered. cards.ts 4 lines in, 4 out: fanWayPose and
+rideWayPose take the most degrees a tick and hand it to
+qWayTurn; left out it is 26 as before. draw.ts 7 in, 3 out:
+for Donnie alone that number is 13, for his kept cards (line
+1960) and a card he gave up (lines 1923, 1924). Sal and Vince
+untouched. npx tsc --noEmit -p . : EXIT 0, 5 s (run by me once
+before the commit; it is not one of the three starts).
+
+THE THREE STARTS, one at a time, nothing beside one:
+ bash /tmp/b7132.sh 2          probe, seed 2, bound 108 s
+ bash /tmp/b7132.sh 3          probe, seed 3, bound 130 s
+ bash /tmp/b7132.sh fansteps   the fan steps file, bound 349 s
+Each bound is my earlier seconds (48, 70, 289) plus 60, by the
+lead's word. Stop at the first red and mail. Runner:
+b7132.sh.txt. Probe: zz_tipnot, sha256 81733c8f..., unchanged.
+
+FORECAST, THE PROBE, Donnie, seed 2 | seed 3    ((a4) beside it)
+ kept with given up              0 | 0           (0 | 0)
+ one his, not on its way         0 | 0           (0 | 0)
+ two not his                     0 | 0           (0 | 0)
+ hand through a card not his     246 to 330 | 294 to 400
+                                                 (246 | 294)
+ joints or palm through a card of his fan on its way
+                                 0 | 0           (0 | 0)
+ given-up card, thin-axis turn, leaving tick, the most
+                                 11.1 to 12.8    (25.1)
+   over 20 degrees               0 | 0           (20 | 36)
+ the same after leaving, most    11.1 to 12.8    (25.2)
+   over 20 degrees               0 | 0           (87 | 126)
+ most turn of a card of his      12.5 to 14.5 | the same
+                                                 (25.339 | 25.212)
+ seconds by the wall             46 to 52 | 66 to 73
+ least on the available column   6,450 to 6,700 MB
+ LESS SURE: the three 0 | 0 of the top lines and the joints'
+ 0 | 0. A kept card now begins to stand up from a ninth of its
+ way, low and far from his hand, where on (a4) it lay flat till
+ five ninths. If one falls it is there. The hand line may go
+ either way; I say up.
+
+FORECAST, THE FAN STEPS FILE ON (a7)
+ EXIT 0, 6 passed (6); 280 to 310 s; least available 6,450 to
+ 6,750 MB.
+ Steps over 60 mm 0, the largest 57.9 mm at tick 61703, card.30
+  (no place is touched).
+ A STANDING CARD ON ITS WAY, the farthest from his hold, Donnie
+  (the file's bar ON_WAY_M 250 mm, its line 129; check at its
+  line 435): 184.5 mm at tick 42098, card.13, where the swing is
+  laid over 8 ticks; 231.6 mm (tick 42099, card.13) if a way of
+  his lays it over 9. On (a2) at 90 mm and (a4): 124.7 mm.
+  Basis: the file calls a card standing from 25.8 degrees off
+  lying; the probe's print on (a4) gives the same middles (124.7
+  at tick 42094, card.19, as the file) and the trial moves no
+  place. THIS IS THE ROW I WOULD SEE RED FIRST: 18 mm under the
+  bar at the worst of my two.
+ No face shown: under 90 degrees at 0 steps for each man;
+  Donnie's least on a way 95 to 110 (98.1). LESS SURE.
+ A card's turn on a way, over 30: 0, 0, 0; the most 26.0, tick
+  15026, card.40, Vince (untouched).
+ A card that left a hand with its way still on it: over 30 at
+  0 of 873, 0 of 818, 0 of 738; the most 13.0 to 18.0 (29.2 on
+  (a4), 17.1 on (a2) at 90 mm).
+ The other five rows as before: largest difference of a
+  matrix's number 0.
+
+A fallen forecast is written before any further start. No bar
+set; nothing called MET or NOT MET by me; no test of record
+written or changed; no limit lengthened; nothing offered,
+joined or laid.
