@@ -6977,3 +6977,8 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
   since 7:20 PM.
 - STATED by the third reader (mail of 8:25 PM, turns 53, 54): rough reload 60 readings = 54 green, 6 red (turns 1, 6, 9, 10, 24, 25), prints 4.57 and 4.76 s;
   film reload red by name (61.59, 63.22 s); headset A, B, B4478, B4561 60 of 60 green. No red off the list; nothing asked; no answer owed.
+
+### Heartbeat, holding (clock read 8:46:29 PM MT Dec 11; root free 1,780 MB)
+- Mail (1859) went at 8:30 PM (clock read, root read, tip held). No word from the lead since B6700.
+- MEASURED 8:46:29 PM: line's tip on GitHub 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (`git ls-remote origin agent/whole-game-upper`); chain pid 26565 alive, idle;
+  `pgrep -fc 'vitest run'` 0. Nothing laid, nothing joined, no load run since 7:20 PM.
