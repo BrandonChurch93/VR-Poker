@@ -5629,3 +5629,40 @@ film_ecafd11e_against_scratch_13409779_join_0743e0b4e.json.
   on full triangles.
 - SW3 (a GUESS): with the cheekSquint pair laid too (run 2) that
   sum is larger than in run 1.
+
+### The SW read (8:19 PM MT)
+
+MEASURED, records `b6437/b6704_the_smile_pair_alone_at_every_weight_the_line_files_hold_film_ecafd11e_against_scratch_13409779_join_0743e0b4e.json`
+and `b6437/b6704_the_smile_pair_and_the_cheeksquint_pair_alone_at_every_weight_the_line_files_hold_film_ecafd11e_against_scratch_13409779_join_0743e0b4e.json`
+(reader e2b2a050f, each run once, 3 s and 7 s; film ecafd11e = A
+against scratch 13409779 = B, both NOT FITTED, TIER film; 170 line
+files, 29,607 frames). Read against his records: none names the
+scratch.
+
+- The files hold the smile pair at 176 different sets of bytes (17
+  of them with the two sides unequal; greatest byte 173; both at 0
+  in 14,956 frames; at 119 and 119 in 1,838), and the smile and
+  cheekSquint pairs at 418.
+- SW1 FELL: the files do hold 119 and 119, but there, the pair
+  alone, the trial's own on full triangles is 0 (over 10 off: 178
+  points on ecafd11e, 11 on the scratch; greatest on the scratch
+  19.3).
+- SW2 FELL: summed over the frames, the smile pair alone gives the
+  trial's own on full triangles 0, and further off on the scratch
+  0; further off on ecafd11e 252,791. Over all the box's skin
+  points: the trial's own 414, further off on the scratch 12,798,
+  on ecafd11e 511,899.
+- SW3 FELL: with the cheekSquint pair laid too the sum on full
+  triangles is 0 again (not larger); over all the box's points the
+  trial's own 0, further off on the scratch 33, on ecafd11e
+  858,916.
+- WRONG WORD 64 (mine, found 8:19 PM MT): in the OW read and in
+  NOT_MET I wrote that the trial's own on full triangles is carried
+  by the near side's smile row "laid at part weight". That reads as
+  a cause, and it was not read. Read now: the smile pair alone, at
+  every weight the files hold, puts NO point of a full triangle
+  further off on the scratch; nor does it with the cheekSquint pair.
+  What stands is the count alone: in whole frames 15,464, and with
+  the near smile row left out of those frames 187 and 545. Which
+  other shapes of the frame it takes is NOT READ yet.
+- Tally: 401 cells, 100 not held, 4 not judged. Wrong words 64.

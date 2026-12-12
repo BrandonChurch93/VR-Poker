@@ -2368,3 +2368,9 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   (7a3c05206; not to change; its key shapesOfBThatCarryARow names
   all 67 shapes: wrong word 63). Forecasts 398 cells, 97 not held,
   4 not judged. Wrong words through 63.
+- 8:19 PM MT Dec 11: SW read in the (4) paper and one page item 108;
+  reader named_shapes_alone_at_every_weight_donnies_line_files_
+  hold_for_them_off_by_point_on_two_files.py (e2b2a050f; --root --a
+  --b --json --shapes S1,S2.. --out; not to change). All three SW
+  cells fell. Wrong word 64. Forecasts 401 cells, 100 not held, 4
+  not judged. Next mail 8:44 PM.

@@ -5912,3 +5912,7 @@ in full: B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md.
   point-frames further off where ecafd11e was at 10 or under; the
   near side smile row at part weight carries them. Meets nothing.
   Forecasts: 398 cells, 97 not held, 4 not judged.
+- 8:19 PM MT Dec 11: correction to the line above: "at part weight"
+  was not read. The smile pair alone at every weight the files hold
+  puts no point of a full triangle further off on the scratch.
+  Forecasts: 401 cells, 100 not held, 4 not judged.

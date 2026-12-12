@@ -1,0 +1,5506 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/named_shapes_alone_at_every_weight_donnies_line_files_hold_for_them_off_by_point_on_two_files.py",
+ "root": "/tmp/w/j3",
+ "a": {
+  "file": "donnie-head.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+ },
+ "b": {
+  "file": "donnie-head.film.b6609.scratch.glb",
+  "sha256": "1340977927953863af6c07aabf8b14e294773a14664aee0ca2357195c26ecbe6"
+ },
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "fromHeightMm": 0.5,
+ "jawScale": 0.62,
+ "shapesLaidAlone": [
+  "mouthSmileLeft",
+  "mouthSmileRight"
+ ],
+ "lineFilesRead": 170,
+ "framesRead": 29607,
+ "differentSetsOfBytes": 176,
+ "skinPointsOfTheBox": 849,
+ "pointsOfFullTriangles": 744,
+ "summedOverTheFramesThatHoldEachSet": {
+  "allSkinPointsOfTheBox": {
+   "pointsMoved": 11700088,
+   "over10OnA": 1216880,
+   "over10OnB": 447826,
+   "furtherOffOnB": 12798,
+   "theTrialsOwn": 414,
+   "furtherOffOnA": 511899
+  },
+  "pointsOfFullTriangles": {
+   "pointsMoved": 10161733,
+   "over10OnA": 502838,
+   "over10OnB": 34379,
+   "furtherOffOnB": 0,
+   "theTrialsOwn": 0,
+   "furtherOffOnA": 252791
+  }
+ },
+ "sets": [
+  {
+   "bytes": {
+    "mouthSmileLeft": 0,
+    "mouthSmileRight": 0
+   },
+   "weights": {
+    "mouthSmileLeft": 0.0,
+    "mouthSmileRight": 0.0
+   },
+   "framesThatHoldIt": 14956,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 0,
+    "over10OnA": 0,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 0.0,
+    "greatestOffOnBDeg": 0.0
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 0,
+    "over10OnA": 0,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 0.0,
+    "greatestOffOnBDeg": 0.0
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1
+   },
+   "weights": {
+    "mouthSmileLeft": 0.004,
+    "mouthSmileRight": 0.004
+   },
+   "framesThatHoldIt": 19,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 522,
+    "over10OnA": 5,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 26.1,
+    "greatestOffOnBDeg": 25.9
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 417,
+    "over10OnA": 0,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 0.4,
+    "greatestOffOnBDeg": 0.2
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 2,
+    "mouthSmileRight": 2
+   },
+   "weights": {
+    "mouthSmileLeft": 0.008,
+    "mouthSmileRight": 0.008
+   },
+   "framesThatHoldIt": 19,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 757,
+    "over10OnA": 5,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 42.2,
+    "greatestOffOnBDeg": 41.7
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 652,
+    "over10OnA": 0,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 1.1,
+    "greatestOffOnBDeg": 0.5
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 3,
+    "mouthSmileRight": 3
+   },
+   "weights": {
+    "mouthSmileLeft": 0.012,
+    "mouthSmileRight": 0.012
+   },
+   "framesThatHoldIt": 19,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 5,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 51.5,
+    "greatestOffOnBDeg": 50.9
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 0,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 1.6,
+    "greatestOffOnBDeg": 0.7
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 4,
+    "mouthSmileRight": 4
+   },
+   "weights": {
+    "mouthSmileLeft": 0.016,
+    "mouthSmileRight": 0.016
+   },
+   "framesThatHoldIt": 6,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 5,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 57.4,
+    "greatestOffOnBDeg": 56.6
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 0,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 2.1,
+    "greatestOffOnBDeg": 0.9
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 5,
+    "mouthSmileRight": 5
+   },
+   "weights": {
+    "mouthSmileLeft": 0.02,
+    "mouthSmileRight": 0.02
+   },
+   "framesThatHoldIt": 12,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 5,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 61.4,
+    "greatestOffOnBDeg": 60.3
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 0,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 2.7,
+    "greatestOffOnBDeg": 1.2
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 6,
+    "mouthSmileRight": 6
+   },
+   "weights": {
+    "mouthSmileLeft": 0.024,
+    "mouthSmileRight": 0.024
+   },
+   "framesThatHoldIt": 8,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 5,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 64.2,
+    "greatestOffOnBDeg": 62.9
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 0,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 3.2,
+    "greatestOffOnBDeg": 1.4
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 7,
+    "mouthSmileRight": 7
+   },
+   "weights": {
+    "mouthSmileLeft": 0.027,
+    "mouthSmileRight": 0.027
+   },
+   "framesThatHoldIt": 11,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 5,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 66.2,
+    "greatestOffOnBDeg": 64.7
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 0,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 3.8,
+    "greatestOffOnBDeg": 1.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 8,
+    "mouthSmileRight": 8
+   },
+   "weights": {
+    "mouthSmileLeft": 0.031,
+    "mouthSmileRight": 0.031
+   },
+   "framesThatHoldIt": 6,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 5,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 67.9,
+    "greatestOffOnBDeg": 66.3
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 0,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 4.3,
+    "greatestOffOnBDeg": 1.8
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 9,
+    "mouthSmileRight": 9
+   },
+   "weights": {
+    "mouthSmileLeft": 0.035,
+    "mouthSmileRight": 0.035
+   },
+   "framesThatHoldIt": 15,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 5,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 70.3,
+    "greatestOffOnBDeg": 68.4
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 0,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 4.9,
+    "greatestOffOnBDeg": 2.0
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 10,
+    "mouthSmileRight": 10
+   },
+   "weights": {
+    "mouthSmileLeft": 0.039,
+    "mouthSmileRight": 0.039
+   },
+   "framesThatHoldIt": 5,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 5,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 72.2,
+    "greatestOffOnBDeg": 70.1
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 0,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 5.4,
+    "greatestOffOnBDeg": 2.2
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 11,
+    "mouthSmileRight": 11
+   },
+   "weights": {
+    "mouthSmileLeft": 0.043,
+    "mouthSmileRight": 0.043
+   },
+   "framesThatHoldIt": 11,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 5,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 73.8,
+    "greatestOffOnBDeg": 71.5
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 0,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 5.9,
+    "greatestOffOnBDeg": 2.4
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 12,
+    "mouthSmileRight": 12
+   },
+   "weights": {
+    "mouthSmileLeft": 0.047,
+    "mouthSmileRight": 0.047
+   },
+   "framesThatHoldIt": 10,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 8,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 75.2,
+    "greatestOffOnBDeg": 72.7
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 0,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 6.5,
+    "greatestOffOnBDeg": 2.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 13,
+    "mouthSmileRight": 13
+   },
+   "weights": {
+    "mouthSmileLeft": 0.051,
+    "mouthSmileRight": 0.051
+   },
+   "framesThatHoldIt": 3,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 12,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 76.3,
+    "greatestOffOnBDeg": 73.6
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 0,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 7.0,
+    "greatestOffOnBDeg": 2.8
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 14,
+    "mouthSmileRight": 14
+   },
+   "weights": {
+    "mouthSmileLeft": 0.055,
+    "mouthSmileRight": 0.055
+   },
+   "framesThatHoldIt": 15,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 12,
+    "over10OnB": 12,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 77.3,
+    "greatestOffOnBDeg": 74.4
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 0,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 7.6,
+    "greatestOffOnBDeg": 3.0
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 15,
+    "mouthSmileRight": 15
+   },
+   "weights": {
+    "mouthSmileLeft": 0.059,
+    "mouthSmileRight": 0.059
+   },
+   "framesThatHoldIt": 2,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 15,
+    "over10OnB": 12,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 78.2,
+    "greatestOffOnBDeg": 75.1
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 0,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 8.1,
+    "greatestOffOnBDeg": 3.2
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 16,
+    "mouthSmileRight": 16
+   },
+   "weights": {
+    "mouthSmileLeft": 0.063,
+    "mouthSmileRight": 0.063
+   },
+   "framesThatHoldIt": 1436,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 17,
+    "over10OnB": 12,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 79.0,
+    "greatestOffOnBDeg": 75.6
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 0,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 8.7,
+    "greatestOffOnBDeg": 3.3
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 17,
+    "mouthSmileRight": 17
+   },
+   "weights": {
+    "mouthSmileLeft": 0.067,
+    "mouthSmileRight": 0.067
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 17,
+    "over10OnB": 12,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 79.7,
+    "greatestOffOnBDeg": 76.1
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 0,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 9.2,
+    "greatestOffOnBDeg": 3.5
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 18,
+    "mouthSmileRight": 18
+   },
+   "weights": {
+    "mouthSmileLeft": 0.071,
+    "mouthSmileRight": 0.071
+   },
+   "framesThatHoldIt": 8,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 17,
+    "over10OnB": 12,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 80.3,
+    "greatestOffOnBDeg": 76.5
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 0,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 9.8,
+    "greatestOffOnBDeg": 3.7
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 19,
+    "mouthSmileRight": 19
+   },
+   "weights": {
+    "mouthSmileLeft": 0.075,
+    "mouthSmileRight": 0.075
+   },
+   "framesThatHoldIt": 11,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 18,
+    "over10OnB": 12,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 80.9,
+    "greatestOffOnBDeg": 76.8
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 1,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 10.3,
+    "greatestOffOnBDeg": 3.9
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 21,
+    "mouthSmileRight": 21
+   },
+   "weights": {
+    "mouthSmileLeft": 0.082,
+    "mouthSmileRight": 0.082
+   },
+   "framesThatHoldIt": 15,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 22,
+    "over10OnB": 12,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 81.8,
+    "greatestOffOnBDeg": 77.3
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 1,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 11.4,
+    "greatestOffOnBDeg": 4.2
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 22,
+    "mouthSmileRight": 22
+   },
+   "weights": {
+    "mouthSmileLeft": 0.086,
+    "mouthSmileRight": 0.086
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 22,
+    "over10OnB": 14,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 82.3,
+    "greatestOffOnBDeg": 77.4
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 1,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 12.0,
+    "greatestOffOnBDeg": 4.4
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 23,
+    "mouthSmileRight": 23
+   },
+   "weights": {
+    "mouthSmileLeft": 0.09,
+    "mouthSmileRight": 0.09
+   },
+   "framesThatHoldIt": 6,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 24,
+    "over10OnB": 17,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 82.6,
+    "greatestOffOnBDeg": 77.6
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 1,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 12.5,
+    "greatestOffOnBDeg": 4.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 24,
+    "mouthSmileRight": 24
+   },
+   "weights": {
+    "mouthSmileLeft": 0.094,
+    "mouthSmileRight": 0.094
+   },
+   "framesThatHoldIt": 1973,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 25,
+    "over10OnB": 17,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 83.0,
+    "greatestOffOnBDeg": 77.7
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 1,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 13.1,
+    "greatestOffOnBDeg": 4.8
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 25,
+    "mouthSmileRight": 25
+   },
+   "weights": {
+    "mouthSmileLeft": 0.098,
+    "mouthSmileRight": 0.098
+   },
+   "framesThatHoldIt": 16,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 25,
+    "over10OnB": 17,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 83.3,
+    "greatestOffOnBDeg": 77.8
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 1,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 13.6,
+    "greatestOffOnBDeg": 4.9
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 26,
+    "mouthSmileRight": 26
+   },
+   "weights": {
+    "mouthSmileLeft": 0.102,
+    "mouthSmileRight": 0.102
+   },
+   "framesThatHoldIt": 3,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 28,
+    "over10OnB": 17,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 83.6,
+    "greatestOffOnBDeg": 77.8
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 1,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 14.1,
+    "greatestOffOnBDeg": 5.1
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 27,
+    "mouthSmileRight": 27
+   },
+   "weights": {
+    "mouthSmileLeft": 0.106,
+    "mouthSmileRight": 0.106
+   },
+   "framesThatHoldIt": 19,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 28,
+    "over10OnB": 17,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 83.9,
+    "greatestOffOnBDeg": 77.8
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 1,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 14.7,
+    "greatestOffOnBDeg": 5.3
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 28,
+    "mouthSmileRight": 28
+   },
+   "weights": {
+    "mouthSmileLeft": 0.11,
+    "mouthSmileRight": 0.11
+   },
+   "framesThatHoldIt": 2,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 29,
+    "over10OnB": 17,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 84.2,
+    "greatestOffOnBDeg": 77.8
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 1,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 0,
+    "greatestOffOnADeg": 15.2,
+    "greatestOffOnBDeg": 5.5
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 29,
+    "mouthSmileRight": 29
+   },
+   "weights": {
+    "mouthSmileLeft": 0.114,
+    "mouthSmileRight": 0.114
+   },
+   "framesThatHoldIt": 442,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 29,
+    "over10OnB": 17,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 1,
+    "greatestOffOnADeg": 84.4,
+    "greatestOffOnBDeg": 77.8
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 1,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 1,
+    "greatestOffOnADeg": 15.8,
+    "greatestOffOnBDeg": 5.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 30,
+    "mouthSmileRight": 30
+   },
+   "weights": {
+    "mouthSmileLeft": 0.118,
+    "mouthSmileRight": 0.118
+   },
+   "framesThatHoldIt": 4,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 34,
+    "over10OnB": 17,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 1,
+    "greatestOffOnADeg": 84.6,
+    "greatestOffOnBDeg": 77.8
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 1,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 1,
+    "greatestOffOnADeg": 16.3,
+    "greatestOffOnBDeg": 5.8
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 31,
+    "mouthSmileRight": 31
+   },
+   "weights": {
+    "mouthSmileLeft": 0.122,
+    "mouthSmileRight": 0.122
+   },
+   "framesThatHoldIt": 12,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 35,
+    "over10OnB": 17,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 1,
+    "greatestOffOnADeg": 84.8,
+    "greatestOffOnBDeg": 77.7
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 2,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 1,
+    "greatestOffOnADeg": 16.9,
+    "greatestOffOnBDeg": 5.9
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 32,
+    "mouthSmileRight": 32
+   },
+   "weights": {
+    "mouthSmileLeft": 0.125,
+    "mouthSmileRight": 0.125
+   },
+   "framesThatHoldIt": 9,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 38,
+    "over10OnB": 17,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 1,
+    "greatestOffOnADeg": 85.0,
+    "greatestOffOnBDeg": 77.7
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 2,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 1,
+    "greatestOffOnADeg": 17.4,
+    "greatestOffOnBDeg": 6.1
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 33,
+    "mouthSmileRight": 33
+   },
+   "weights": {
+    "mouthSmileLeft": 0.129,
+    "mouthSmileRight": 0.129
+   },
+   "framesThatHoldIt": 6,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 39,
+    "over10OnB": 21,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 1,
+    "greatestOffOnADeg": 85.2,
+    "greatestOffOnBDeg": 77.6
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 2,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 1,
+    "greatestOffOnADeg": 17.9,
+    "greatestOffOnBDeg": 6.2
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 34,
+    "mouthSmileRight": 34
+   },
+   "weights": {
+    "mouthSmileLeft": 0.133,
+    "mouthSmileRight": 0.133
+   },
+   "framesThatHoldIt": 15,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 42,
+    "over10OnB": 21,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 1,
+    "greatestOffOnADeg": 85.4,
+    "greatestOffOnBDeg": 77.5
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 4,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 1,
+    "greatestOffOnADeg": 18.5,
+    "greatestOffOnBDeg": 6.4
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 35,
+    "mouthSmileRight": 35
+   },
+   "weights": {
+    "mouthSmileLeft": 0.137,
+    "mouthSmileRight": 0.137
+   },
+   "framesThatHoldIt": 10,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 42,
+    "over10OnB": 21,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 1,
+    "greatestOffOnADeg": 85.6,
+    "greatestOffOnBDeg": 77.4
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 4,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 1,
+    "greatestOffOnADeg": 19.0,
+    "greatestOffOnBDeg": 6.5
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 36,
+    "mouthSmileRight": 36
+   },
+   "weights": {
+    "mouthSmileLeft": 0.141,
+    "mouthSmileRight": 0.141
+   },
+   "framesThatHoldIt": 14,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 42,
+    "over10OnB": 22,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 1,
+    "greatestOffOnADeg": 85.7,
+    "greatestOffOnBDeg": 77.3
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 4,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 1,
+    "greatestOffOnADeg": 19.5,
+    "greatestOffOnBDeg": 6.7
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 37,
+    "mouthSmileRight": 37
+   },
+   "weights": {
+    "mouthSmileLeft": 0.145,
+    "mouthSmileRight": 0.145
+   },
+   "framesThatHoldIt": 2295,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 42,
+    "over10OnB": 22,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 1,
+    "greatestOffOnADeg": 85.9,
+    "greatestOffOnBDeg": 77.2
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 4,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 1,
+    "greatestOffOnADeg": 20.0,
+    "greatestOffOnBDeg": 6.8
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 38,
+    "mouthSmileRight": 38
+   },
+   "weights": {
+    "mouthSmileLeft": 0.149,
+    "mouthSmileRight": 0.149
+   },
+   "framesThatHoldIt": 15,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 45,
+    "over10OnB": 23,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 1,
+    "greatestOffOnADeg": 86.0,
+    "greatestOffOnBDeg": 77.0
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 4,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 1,
+    "greatestOffOnADeg": 20.6,
+    "greatestOffOnBDeg": 7.0
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 39,
+    "mouthSmileRight": 39
+   },
+   "weights": {
+    "mouthSmileLeft": 0.153,
+    "mouthSmileRight": 0.153
+   },
+   "framesThatHoldIt": 7,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 45,
+    "over10OnB": 24,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 1,
+    "greatestOffOnADeg": 86.2,
+    "greatestOffOnBDeg": 76.9
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 4,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 1,
+    "greatestOffOnADeg": 21.1,
+    "greatestOffOnBDeg": 7.1
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 40,
+    "mouthSmileRight": 40
+   },
+   "weights": {
+    "mouthSmileLeft": 0.157,
+    "mouthSmileRight": 0.157
+   },
+   "framesThatHoldIt": 15,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 45,
+    "over10OnB": 24,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 1,
+    "greatestOffOnADeg": 86.3,
+    "greatestOffOnBDeg": 76.7
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 4,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 1,
+    "greatestOffOnADeg": 21.6,
+    "greatestOffOnBDeg": 7.2
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 41,
+    "mouthSmileRight": 41
+   },
+   "weights": {
+    "mouthSmileLeft": 0.161,
+    "mouthSmileRight": 0.161
+   },
+   "framesThatHoldIt": 18,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 46,
+    "over10OnB": 24,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 3,
+    "greatestOffOnADeg": 86.4,
+    "greatestOffOnBDeg": 76.6
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 5,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 3,
+    "greatestOffOnADeg": 22.1,
+    "greatestOffOnBDeg": 7.4
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 42,
+    "mouthSmileRight": 42
+   },
+   "weights": {
+    "mouthSmileLeft": 0.165,
+    "mouthSmileRight": 0.165
+   },
+   "framesThatHoldIt": 17,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 46,
+    "over10OnB": 25,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 8,
+    "greatestOffOnADeg": 86.6,
+    "greatestOffOnBDeg": 76.4
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 5,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 3,
+    "greatestOffOnADeg": 22.7,
+    "greatestOffOnBDeg": 7.5
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 43,
+    "mouthSmileRight": 43
+   },
+   "weights": {
+    "mouthSmileLeft": 0.169,
+    "mouthSmileRight": 0.169
+   },
+   "framesThatHoldIt": 3671,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 46,
+    "over10OnB": 27,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 9,
+    "greatestOffOnADeg": 86.7,
+    "greatestOffOnBDeg": 76.2
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 5,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 4,
+    "greatestOffOnADeg": 23.2,
+    "greatestOffOnBDeg": 7.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 44,
+    "mouthSmileRight": 44
+   },
+   "weights": {
+    "mouthSmileLeft": 0.173,
+    "mouthSmileRight": 0.173
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 50,
+    "over10OnB": 28,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 11,
+    "greatestOffOnADeg": 86.8,
+    "greatestOffOnBDeg": 76.0
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 8,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 4,
+    "greatestOffOnADeg": 23.7,
+    "greatestOffOnBDeg": 7.7
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 45,
+    "mouthSmileRight": 45
+   },
+   "weights": {
+    "mouthSmileLeft": 0.176,
+    "mouthSmileRight": 0.176
+   },
+   "framesThatHoldIt": 4,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 51,
+    "over10OnB": 29,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 13,
+    "greatestOffOnADeg": 86.9,
+    "greatestOffOnBDeg": 75.8
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 8,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 4,
+    "greatestOffOnADeg": 24.2,
+    "greatestOffOnBDeg": 7.8
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 46,
+    "mouthSmileRight": 46
+   },
+   "weights": {
+    "mouthSmileLeft": 0.18,
+    "mouthSmileRight": 0.18
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 51,
+    "over10OnB": 29,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 16,
+    "greatestOffOnADeg": 87.0,
+    "greatestOffOnBDeg": 75.6
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 8,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 4,
+    "greatestOffOnADeg": 24.7,
+    "greatestOffOnBDeg": 8.0
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 47,
+    "mouthSmileRight": 47
+   },
+   "weights": {
+    "mouthSmileLeft": 0.184,
+    "mouthSmileRight": 0.184
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 54,
+    "over10OnB": 29,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 18,
+    "greatestOffOnADeg": 87.1,
+    "greatestOffOnBDeg": 75.4
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 8,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 4,
+    "greatestOffOnADeg": 25.2,
+    "greatestOffOnBDeg": 8.2
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 50,
+    "mouthSmileRight": 50
+   },
+   "weights": {
+    "mouthSmileLeft": 0.196,
+    "mouthSmileRight": 0.196
+   },
+   "framesThatHoldIt": 3,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 56,
+    "over10OnB": 32,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 23,
+    "greatestOffOnADeg": 87.4,
+    "greatestOffOnBDeg": 74.7
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 8,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 4,
+    "greatestOffOnADeg": 26.7,
+    "greatestOffOnBDeg": 8.7
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 51,
+    "mouthSmileRight": 51
+   },
+   "weights": {
+    "mouthSmileLeft": 0.2,
+    "mouthSmileRight": 0.2
+   },
+   "framesThatHoldIt": 3,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 57,
+    "over10OnB": 32,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 23,
+    "greatestOffOnADeg": 87.4,
+    "greatestOffOnBDeg": 74.5
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 8,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 4,
+    "greatestOffOnADeg": 27.2,
+    "greatestOffOnBDeg": 8.8
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 52,
+    "mouthSmileRight": 52
+   },
+   "weights": {
+    "mouthSmileLeft": 0.204,
+    "mouthSmileRight": 0.204
+   },
+   "framesThatHoldIt": 5,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 57,
+    "over10OnB": 32,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 25,
+    "greatestOffOnADeg": 87.5,
+    "greatestOffOnBDeg": 74.3
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 8,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 4,
+    "greatestOffOnADeg": 27.7,
+    "greatestOffOnBDeg": 9.0
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 53,
+    "mouthSmileRight": 53
+   },
+   "weights": {
+    "mouthSmileLeft": 0.208,
+    "mouthSmileRight": 0.208
+   },
+   "framesThatHoldIt": 28,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 60,
+    "over10OnB": 32,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 26,
+    "greatestOffOnADeg": 87.6,
+    "greatestOffOnBDeg": 74.0
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 9,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 4,
+    "greatestOffOnADeg": 28.2,
+    "greatestOffOnBDeg": 9.2
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 54,
+    "mouthSmileRight": 54
+   },
+   "weights": {
+    "mouthSmileLeft": 0.212,
+    "mouthSmileRight": 0.212
+   },
+   "framesThatHoldIt": 4,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 60,
+    "over10OnB": 32,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 26,
+    "greatestOffOnADeg": 87.7,
+    "greatestOffOnBDeg": 73.8
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 9,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 4,
+    "greatestOffOnADeg": 28.7,
+    "greatestOffOnBDeg": 9.4
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 55,
+    "mouthSmileRight": 55
+   },
+   "weights": {
+    "mouthSmileLeft": 0.216,
+    "mouthSmileRight": 0.216
+   },
+   "framesThatHoldIt": 122,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 61,
+    "over10OnB": 32,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 3,
+    "furtherOffOnA": 28,
+    "greatestOffOnADeg": 87.8,
+    "greatestOffOnBDeg": 73.5
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 9,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 4,
+    "greatestOffOnADeg": 29.2,
+    "greatestOffOnBDeg": 9.5
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 56,
+    "mouthSmileRight": 56
+   },
+   "weights": {
+    "mouthSmileLeft": 0.22,
+    "mouthSmileRight": 0.22
+   },
+   "framesThatHoldIt": 2,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 61,
+    "over10OnB": 34,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 3,
+    "furtherOffOnA": 30,
+    "greatestOffOnADeg": 87.8,
+    "greatestOffOnBDeg": 73.3
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 9,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 4,
+    "greatestOffOnADeg": 29.7,
+    "greatestOffOnBDeg": 9.7
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 57,
+    "mouthSmileRight": 57
+   },
+   "weights": {
+    "mouthSmileLeft": 0.224,
+    "mouthSmileRight": 0.224
+   },
+   "framesThatHoldIt": 4,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 63,
+    "over10OnB": 34,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 3,
+    "furtherOffOnA": 30,
+    "greatestOffOnADeg": 87.9,
+    "greatestOffOnBDeg": 73.0
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 10,
+    "over10OnB": 0,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 4,
+    "greatestOffOnADeg": 30.1,
+    "greatestOffOnBDeg": 9.9
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 58,
+    "mouthSmileRight": 58
+   },
+   "weights": {
+    "mouthSmileLeft": 0.227,
+    "mouthSmileRight": 0.227
+   },
+   "framesThatHoldIt": 3,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 64,
+    "over10OnB": 35,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 3,
+    "furtherOffOnA": 30,
+    "greatestOffOnADeg": 88.0,
+    "greatestOffOnBDeg": 72.7
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 11,
+    "over10OnB": 1,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 4,
+    "greatestOffOnADeg": 30.6,
+    "greatestOffOnBDeg": 10.1
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 59,
+    "mouthSmileRight": 59
+   },
+   "weights": {
+    "mouthSmileLeft": 0.231,
+    "mouthSmileRight": 0.231
+   },
+   "framesThatHoldIt": 4,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 68,
+    "over10OnB": 38,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 3,
+    "furtherOffOnA": 31,
+    "greatestOffOnADeg": 88.0,
+    "greatestOffOnBDeg": 72.5
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 13,
+    "over10OnB": 3,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 4,
+    "greatestOffOnADeg": 31.1,
+    "greatestOffOnBDeg": 10.2
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 60,
+    "mouthSmileRight": 60
+   },
+   "weights": {
+    "mouthSmileLeft": 0.235,
+    "mouthSmileRight": 0.235
+   },
+   "framesThatHoldIt": 3,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 71,
+    "over10OnB": 38,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 3,
+    "furtherOffOnA": 32,
+    "greatestOffOnADeg": 88.1,
+    "greatestOffOnBDeg": 72.2
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 14,
+    "over10OnB": 3,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 4,
+    "greatestOffOnADeg": 31.6,
+    "greatestOffOnBDeg": 10.4
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 61,
+    "mouthSmileRight": 61
+   },
+   "weights": {
+    "mouthSmileLeft": 0.239,
+    "mouthSmileRight": 0.239
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 76,
+    "over10OnB": 39,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 32,
+    "greatestOffOnADeg": 88.1,
+    "greatestOffOnBDeg": 71.9
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 16,
+    "over10OnB": 4,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 4,
+    "greatestOffOnADeg": 32.0,
+    "greatestOffOnBDeg": 10.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 62,
+    "mouthSmileRight": 62
+   },
+   "weights": {
+    "mouthSmileLeft": 0.243,
+    "mouthSmileRight": 0.243
+   },
+   "framesThatHoldIt": 3,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 77,
+    "over10OnB": 40,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 34,
+    "greatestOffOnADeg": 88.2,
+    "greatestOffOnBDeg": 71.6
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 17,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 4,
+    "greatestOffOnADeg": 32.5,
+    "greatestOffOnBDeg": 10.7
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 63,
+    "mouthSmileRight": 63
+   },
+   "weights": {
+    "mouthSmileLeft": 0.247,
+    "mouthSmileRight": 0.247
+   },
+   "framesThatHoldIt": 2,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 80,
+    "over10OnB": 42,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 38,
+    "greatestOffOnADeg": 88.3,
+    "greatestOffOnBDeg": 71.3
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 18,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 4,
+    "greatestOffOnADeg": 32.9,
+    "greatestOffOnBDeg": 10.9
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 64,
+    "mouthSmileRight": 64
+   },
+   "weights": {
+    "mouthSmileLeft": 0.251,
+    "mouthSmileRight": 0.251
+   },
+   "framesThatHoldIt": 240,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 81,
+    "over10OnB": 42,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 40,
+    "greatestOffOnADeg": 88.3,
+    "greatestOffOnBDeg": 71.2
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 19,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 6,
+    "greatestOffOnADeg": 33.4,
+    "greatestOffOnBDeg": 11.1
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 65,
+    "mouthSmileRight": 65
+   },
+   "weights": {
+    "mouthSmileLeft": 0.255,
+    "mouthSmileRight": 0.255
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 83,
+    "over10OnB": 42,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 41,
+    "greatestOffOnADeg": 88.4,
+    "greatestOffOnBDeg": 71.8
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 20,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 6,
+    "greatestOffOnADeg": 33.8,
+    "greatestOffOnBDeg": 11.2
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 66,
+    "mouthSmileRight": 66
+   },
+   "weights": {
+    "mouthSmileLeft": 0.259,
+    "mouthSmileRight": 0.259
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 83,
+    "over10OnB": 42,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 41,
+    "greatestOffOnADeg": 88.4,
+    "greatestOffOnBDeg": 72.5
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 20,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 6,
+    "greatestOffOnADeg": 34.3,
+    "greatestOffOnBDeg": 11.4
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 67,
+    "mouthSmileRight": 67
+   },
+   "weights": {
+    "mouthSmileLeft": 0.263,
+    "mouthSmileRight": 0.263
+   },
+   "framesThatHoldIt": 5,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 88,
+    "over10OnB": 42,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 41,
+    "greatestOffOnADeg": 89.4,
+    "greatestOffOnBDeg": 73.1
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 22,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 6,
+    "greatestOffOnADeg": 34.7,
+    "greatestOffOnBDeg": 11.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 69,
+    "mouthSmileRight": 69
+   },
+   "weights": {
+    "mouthSmileLeft": 0.271,
+    "mouthSmileRight": 0.271
+   },
+   "framesThatHoldIt": 40,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 92,
+    "over10OnB": 44,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 45,
+    "greatestOffOnADeg": 91.3,
+    "greatestOffOnBDeg": 74.2
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 24,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 9,
+    "greatestOffOnADeg": 35.6,
+    "greatestOffOnBDeg": 11.9
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 70,
+    "mouthSmileRight": 70
+   },
+   "weights": {
+    "mouthSmileLeft": 0.275,
+    "mouthSmileRight": 0.275
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 96,
+    "over10OnB": 44,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 46,
+    "greatestOffOnADeg": 92.2,
+    "greatestOffOnBDeg": 74.7
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 25,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 10,
+    "greatestOffOnADeg": 36.1,
+    "greatestOffOnBDeg": 12.1
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 71,
+    "mouthSmileRight": 71
+   },
+   "weights": {
+    "mouthSmileLeft": 0.278,
+    "mouthSmileRight": 0.278
+   },
+   "framesThatHoldIt": 6,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 100,
+    "over10OnB": 44,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 46,
+    "greatestOffOnADeg": 93.1,
+    "greatestOffOnBDeg": 75.1
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 27,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 10,
+    "greatestOffOnADeg": 36.5,
+    "greatestOffOnBDeg": 12.2
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 72,
+    "mouthSmileRight": 72
+   },
+   "weights": {
+    "mouthSmileLeft": 0.282,
+    "mouthSmileRight": 0.282
+   },
+   "framesThatHoldIt": 3,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 105,
+    "over10OnB": 44,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 47,
+    "greatestOffOnADeg": 93.9,
+    "greatestOffOnBDeg": 75.5
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 31,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 10,
+    "greatestOffOnADeg": 36.9,
+    "greatestOffOnBDeg": 12.4
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 73,
+    "mouthSmileRight": 73
+   },
+   "weights": {
+    "mouthSmileLeft": 0.286,
+    "mouthSmileRight": 0.286
+   },
+   "framesThatHoldIt": 5,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 108,
+    "over10OnB": 44,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 48,
+    "greatestOffOnADeg": 94.8,
+    "greatestOffOnBDeg": 75.9
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 34,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 10,
+    "greatestOffOnADeg": 37.3,
+    "greatestOffOnBDeg": 12.5
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 74,
+    "mouthSmileRight": 74
+   },
+   "weights": {
+    "mouthSmileLeft": 0.29,
+    "mouthSmileRight": 0.29
+   },
+   "framesThatHoldIt": 8,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 112,
+    "over10OnB": 44,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 48,
+    "greatestOffOnADeg": 95.6,
+    "greatestOffOnBDeg": 76.3
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 37,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 10,
+    "greatestOffOnADeg": 37.8,
+    "greatestOffOnBDeg": 12.7
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 75,
+    "mouthSmileRight": 75
+   },
+   "weights": {
+    "mouthSmileLeft": 0.294,
+    "mouthSmileRight": 0.294
+   },
+   "framesThatHoldIt": 3,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 113,
+    "over10OnB": 44,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 49,
+    "greatestOffOnADeg": 96.4,
+    "greatestOffOnBDeg": 76.6
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 38,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 10,
+    "greatestOffOnADeg": 38.2,
+    "greatestOffOnBDeg": 12.9
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 76,
+    "mouthSmileRight": 76
+   },
+   "weights": {
+    "mouthSmileLeft": 0.298,
+    "mouthSmileRight": 0.298
+   },
+   "framesThatHoldIt": 4,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 114,
+    "over10OnB": 46,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 50,
+    "greatestOffOnADeg": 97.1,
+    "greatestOffOnBDeg": 76.9
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 39,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 10,
+    "greatestOffOnADeg": 38.6,
+    "greatestOffOnBDeg": 13.0
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 77,
+    "mouthSmileRight": 77
+   },
+   "weights": {
+    "mouthSmileLeft": 0.302,
+    "mouthSmileRight": 0.302
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 114,
+    "over10OnB": 46,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 50,
+    "greatestOffOnADeg": 97.9,
+    "greatestOffOnBDeg": 77.1
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 39,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 10,
+    "greatestOffOnADeg": 39.0,
+    "greatestOffOnBDeg": 13.2
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 78,
+    "mouthSmileRight": 78
+   },
+   "weights": {
+    "mouthSmileLeft": 0.306,
+    "mouthSmileRight": 0.306
+   },
+   "framesThatHoldIt": 4,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 114,
+    "over10OnB": 47,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 52,
+    "greatestOffOnADeg": 98.6,
+    "greatestOffOnBDeg": 77.3
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 39,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 11,
+    "greatestOffOnADeg": 39.4,
+    "greatestOffOnBDeg": 13.3
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 79,
+    "mouthSmileRight": 79
+   },
+   "weights": {
+    "mouthSmileLeft": 0.31,
+    "mouthSmileRight": 0.31
+   },
+   "framesThatHoldIt": 4,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 116,
+    "over10OnB": 47,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 53,
+    "greatestOffOnADeg": 99.3,
+    "greatestOffOnBDeg": 77.5
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 41,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 12,
+    "greatestOffOnADeg": 39.8,
+    "greatestOffOnBDeg": 13.5
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 80,
+    "mouthSmileRight": 80
+   },
+   "weights": {
+    "mouthSmileLeft": 0.314,
+    "mouthSmileRight": 0.314
+   },
+   "framesThatHoldIt": 1644,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 117,
+    "over10OnB": 47,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 53,
+    "greatestOffOnADeg": 99.9,
+    "greatestOffOnBDeg": 77.7
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 42,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 12,
+    "greatestOffOnADeg": 40.2,
+    "greatestOffOnBDeg": 13.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 81,
+    "mouthSmileRight": 80
+   },
+   "weights": {
+    "mouthSmileLeft": 0.318,
+    "mouthSmileRight": 0.314
+   },
+   "framesThatHoldIt": 2,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 118,
+    "over10OnB": 47,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 54,
+    "greatestOffOnADeg": 100.6,
+    "greatestOffOnBDeg": 77.8
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 43,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 12,
+    "greatestOffOnADeg": 40.5,
+    "greatestOffOnBDeg": 13.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 81,
+    "mouthSmileRight": 81
+   },
+   "weights": {
+    "mouthSmileLeft": 0.318,
+    "mouthSmileRight": 0.318
+   },
+   "framesThatHoldIt": 6,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 118,
+    "over10OnB": 47,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 55,
+    "greatestOffOnADeg": 100.6,
+    "greatestOffOnBDeg": 77.8
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 43,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 13,
+    "greatestOffOnADeg": 40.6,
+    "greatestOffOnBDeg": 13.8
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 82,
+    "mouthSmileRight": 82
+   },
+   "weights": {
+    "mouthSmileLeft": 0.322,
+    "mouthSmileRight": 0.322
+   },
+   "framesThatHoldIt": 9,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 119,
+    "over10OnB": 47,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 58,
+    "greatestOffOnADeg": 101.2,
+    "greatestOffOnBDeg": 77.9
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 44,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 13,
+    "greatestOffOnADeg": 41.0,
+    "greatestOffOnBDeg": 14.0
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 83,
+    "mouthSmileRight": 83
+   },
+   "weights": {
+    "mouthSmileLeft": 0.325,
+    "mouthSmileRight": 0.325
+   },
+   "framesThatHoldIt": 3,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 125,
+    "over10OnB": 47,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 60,
+    "greatestOffOnADeg": 101.8,
+    "greatestOffOnBDeg": 78.0
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 49,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 14,
+    "greatestOffOnADeg": 41.4,
+    "greatestOffOnBDeg": 14.1
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 84,
+    "mouthSmileRight": 80
+   },
+   "weights": {
+    "mouthSmileLeft": 0.329,
+    "mouthSmileRight": 0.314
+   },
+   "framesThatHoldIt": 2,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 121,
+    "over10OnB": 47,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 59,
+    "greatestOffOnADeg": 102.4,
+    "greatestOffOnBDeg": 78.0
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 45,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 13,
+    "greatestOffOnADeg": 41.5,
+    "greatestOffOnBDeg": 13.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 84,
+    "mouthSmileRight": 84
+   },
+   "weights": {
+    "mouthSmileLeft": 0.329,
+    "mouthSmileRight": 0.329
+   },
+   "framesThatHoldIt": 4,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 126,
+    "over10OnB": 47,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 62,
+    "greatestOffOnADeg": 102.4,
+    "greatestOffOnBDeg": 78.0
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 50,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 14,
+    "greatestOffOnADeg": 41.8,
+    "greatestOffOnBDeg": 14.3
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 85,
+    "mouthSmileRight": 85
+   },
+   "weights": {
+    "mouthSmileLeft": 0.333,
+    "mouthSmileRight": 0.333
+   },
+   "framesThatHoldIt": 15,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 127,
+    "over10OnB": 47,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 66,
+    "greatestOffOnADeg": 103.0,
+    "greatestOffOnBDeg": 78.1
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 51,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 14,
+    "greatestOffOnADeg": 42.2,
+    "greatestOffOnBDeg": 14.5
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 86,
+    "mouthSmileRight": 80
+   },
+   "weights": {
+    "mouthSmileLeft": 0.337,
+    "mouthSmileRight": 0.314
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 124,
+    "over10OnB": 47,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 64,
+    "greatestOffOnADeg": 103.5,
+    "greatestOffOnBDeg": 78.1
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 48,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 14,
+    "greatestOffOnADeg": 42.1,
+    "greatestOffOnBDeg": 13.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 86,
+    "mouthSmileRight": 86
+   },
+   "weights": {
+    "mouthSmileLeft": 0.337,
+    "mouthSmileRight": 0.337
+   },
+   "framesThatHoldIt": 6,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 132,
+    "over10OnB": 47,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 66,
+    "greatestOffOnADeg": 103.5,
+    "greatestOffOnBDeg": 78.1
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 56,
+    "over10OnB": 5,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 14,
+    "greatestOffOnADeg": 42.6,
+    "greatestOffOnBDeg": 14.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 87,
+    "mouthSmileRight": 87
+   },
+   "weights": {
+    "mouthSmileLeft": 0.341,
+    "mouthSmileRight": 0.341
+   },
+   "framesThatHoldIt": 3,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 135,
+    "over10OnB": 48,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 66,
+    "greatestOffOnADeg": 104.1,
+    "greatestOffOnBDeg": 78.0
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 56,
+    "over10OnB": 6,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 14,
+    "greatestOffOnADeg": 42.9,
+    "greatestOffOnBDeg": 14.8
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 88,
+    "mouthSmileRight": 88
+   },
+   "weights": {
+    "mouthSmileLeft": 0.345,
+    "mouthSmileRight": 0.345
+   },
+   "framesThatHoldIt": 3,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 140,
+    "over10OnB": 49,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 68,
+    "greatestOffOnADeg": 104.6,
+    "greatestOffOnBDeg": 78.0
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 59,
+    "over10OnB": 7,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 16,
+    "greatestOffOnADeg": 43.3,
+    "greatestOffOnBDeg": 14.9
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 89,
+    "mouthSmileRight": 80
+   },
+   "weights": {
+    "mouthSmileLeft": 0.349,
+    "mouthSmileRight": 0.314
+   },
+   "framesThatHoldIt": 2,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 131,
+    "over10OnB": 48,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 64,
+    "greatestOffOnADeg": 105.1,
+    "greatestOffOnBDeg": 77.9
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 51,
+    "over10OnB": 6,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 14,
+    "greatestOffOnADeg": 43.0,
+    "greatestOffOnBDeg": 13.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 89,
+    "mouthSmileRight": 89
+   },
+   "weights": {
+    "mouthSmileLeft": 0.349,
+    "mouthSmileRight": 0.349
+   },
+   "framesThatHoldIt": 8,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 142,
+    "over10OnB": 49,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 68,
+    "greatestOffOnADeg": 105.1,
+    "greatestOffOnBDeg": 77.9
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 61,
+    "over10OnB": 7,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 16,
+    "greatestOffOnADeg": 43.7,
+    "greatestOffOnBDeg": 15.1
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 90,
+    "mouthSmileRight": 90
+   },
+   "weights": {
+    "mouthSmileLeft": 0.353,
+    "mouthSmileRight": 0.353
+   },
+   "framesThatHoldIt": 3,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 149,
+    "over10OnB": 49,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 69,
+    "greatestOffOnADeg": 105.6,
+    "greatestOffOnBDeg": 77.8
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 67,
+    "over10OnB": 7,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 17,
+    "greatestOffOnADeg": 44.1,
+    "greatestOffOnBDeg": 15.3
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 91,
+    "mouthSmileRight": 91
+   },
+   "weights": {
+    "mouthSmileLeft": 0.357,
+    "mouthSmileRight": 0.357
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 152,
+    "over10OnB": 49,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 72,
+    "greatestOffOnADeg": 106.1,
+    "greatestOffOnBDeg": 77.7
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 69,
+    "over10OnB": 7,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 20,
+    "greatestOffOnADeg": 44.4,
+    "greatestOffOnBDeg": 15.4
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 92,
+    "mouthSmileRight": 92
+   },
+   "weights": {
+    "mouthSmileLeft": 0.361,
+    "mouthSmileRight": 0.361
+   },
+   "framesThatHoldIt": 4,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 160,
+    "over10OnB": 50,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 73,
+    "greatestOffOnADeg": 106.5,
+    "greatestOffOnBDeg": 77.5
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 77,
+    "over10OnB": 8,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 21,
+    "greatestOffOnADeg": 44.8,
+    "greatestOffOnBDeg": 15.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 93,
+    "mouthSmileRight": 80
+   },
+   "weights": {
+    "mouthSmileLeft": 0.365,
+    "mouthSmileRight": 0.314
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 144,
+    "over10OnB": 51,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 68,
+    "greatestOffOnADeg": 107.0,
+    "greatestOffOnBDeg": 77.3
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 63,
+    "over10OnB": 7,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 15,
+    "greatestOffOnADeg": 44.2,
+    "greatestOffOnBDeg": 13.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 93,
+    "mouthSmileRight": 93
+   },
+   "weights": {
+    "mouthSmileLeft": 0.365,
+    "mouthSmileRight": 0.365
+   },
+   "framesThatHoldIt": 14,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 160,
+    "over10OnB": 54,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 82,
+    "greatestOffOnADeg": 107.0,
+    "greatestOffOnBDeg": 77.3
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 77,
+    "over10OnB": 10,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 27,
+    "greatestOffOnADeg": 45.1,
+    "greatestOffOnBDeg": 15.7
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 94,
+    "mouthSmileRight": 94
+   },
+   "weights": {
+    "mouthSmileLeft": 0.369,
+    "mouthSmileRight": 0.369
+   },
+   "framesThatHoldIt": 6,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 161,
+    "over10OnB": 55,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 83,
+    "greatestOffOnADeg": 107.4,
+    "greatestOffOnBDeg": 77.2
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 78,
+    "over10OnB": 10,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 27,
+    "greatestOffOnADeg": 45.5,
+    "greatestOffOnBDeg": 15.9
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 95,
+    "mouthSmileRight": 95
+   },
+   "weights": {
+    "mouthSmileLeft": 0.373,
+    "mouthSmileRight": 0.373
+   },
+   "framesThatHoldIt": 5,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 171,
+    "over10OnB": 55,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 84,
+    "greatestOffOnADeg": 107.9,
+    "greatestOffOnBDeg": 76.9
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 83,
+    "over10OnB": 10,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 28,
+    "greatestOffOnADeg": 45.9,
+    "greatestOffOnBDeg": 16.0
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 96,
+    "mouthSmileRight": 80
+   },
+   "weights": {
+    "mouthSmileLeft": 0.376,
+    "mouthSmileRight": 0.314
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 153,
+    "over10OnB": 52,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 72,
+    "greatestOffOnADeg": 108.3,
+    "greatestOffOnBDeg": 76.7
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 72,
+    "over10OnB": 7,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 18,
+    "greatestOffOnADeg": 45.0,
+    "greatestOffOnBDeg": 13.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 96,
+    "mouthSmileRight": 96
+   },
+   "weights": {
+    "mouthSmileLeft": 0.376,
+    "mouthSmileRight": 0.376
+   },
+   "framesThatHoldIt": 7,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 176,
+    "over10OnB": 55,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 88,
+    "greatestOffOnADeg": 108.3,
+    "greatestOffOnBDeg": 76.7
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 88,
+    "over10OnB": 10,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 31,
+    "greatestOffOnADeg": 46.2,
+    "greatestOffOnBDeg": 16.2
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 97,
+    "mouthSmileRight": 80
+   },
+   "weights": {
+    "mouthSmileLeft": 0.38,
+    "mouthSmileRight": 0.314
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 155,
+    "over10OnB": 52,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 72,
+    "greatestOffOnADeg": 108.7,
+    "greatestOffOnBDeg": 76.5
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 74,
+    "over10OnB": 7,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 18,
+    "greatestOffOnADeg": 45.3,
+    "greatestOffOnBDeg": 13.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 97,
+    "mouthSmileRight": 97
+   },
+   "weights": {
+    "mouthSmileLeft": 0.38,
+    "mouthSmileRight": 0.38
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 178,
+    "over10OnB": 55,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 91,
+    "greatestOffOnADeg": 108.7,
+    "greatestOffOnBDeg": 76.5
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 90,
+    "over10OnB": 10,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 32,
+    "greatestOffOnADeg": 46.5,
+    "greatestOffOnBDeg": 16.3
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 98,
+    "mouthSmileRight": 98
+   },
+   "weights": {
+    "mouthSmileLeft": 0.384,
+    "mouthSmileRight": 0.384
+   },
+   "framesThatHoldIt": 6,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 179,
+    "over10OnB": 55,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 92,
+    "greatestOffOnADeg": 109.1,
+    "greatestOffOnBDeg": 76.2
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 91,
+    "over10OnB": 10,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 33,
+    "greatestOffOnADeg": 46.9,
+    "greatestOffOnBDeg": 16.5
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 99,
+    "mouthSmileRight": 99
+   },
+   "weights": {
+    "mouthSmileLeft": 0.388,
+    "mouthSmileRight": 0.388
+   },
+   "framesThatHoldIt": 2,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 182,
+    "over10OnB": 55,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 92,
+    "greatestOffOnADeg": 109.5,
+    "greatestOffOnBDeg": 75.9
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 94,
+    "over10OnB": 10,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 33,
+    "greatestOffOnADeg": 47.2,
+    "greatestOffOnBDeg": 16.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 100,
+    "mouthSmileRight": 100
+   },
+   "weights": {
+    "mouthSmileLeft": 0.392,
+    "mouthSmileRight": 0.392
+   },
+   "framesThatHoldIt": 3,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 185,
+    "over10OnB": 55,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 97,
+    "greatestOffOnADeg": 109.8,
+    "greatestOffOnBDeg": 75.6
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 97,
+    "over10OnB": 10,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 36,
+    "greatestOffOnADeg": 47.6,
+    "greatestOffOnBDeg": 16.8
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 101,
+    "mouthSmileRight": 80
+   },
+   "weights": {
+    "mouthSmileLeft": 0.396,
+    "mouthSmileRight": 0.314
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 160,
+    "over10OnB": 52,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 78,
+    "greatestOffOnADeg": 110.2,
+    "greatestOffOnBDeg": 75.2
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 79,
+    "over10OnB": 7,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 22,
+    "greatestOffOnADeg": 46.4,
+    "greatestOffOnBDeg": 13.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 101,
+    "mouthSmileRight": 101
+   },
+   "weights": {
+    "mouthSmileLeft": 0.396,
+    "mouthSmileRight": 0.396
+   },
+   "framesThatHoldIt": 15,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 189,
+    "over10OnB": 55,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 100,
+    "greatestOffOnADeg": 110.2,
+    "greatestOffOnBDeg": 75.2
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 101,
+    "over10OnB": 10,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 38,
+    "greatestOffOnADeg": 47.9,
+    "greatestOffOnBDeg": 16.9
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 102,
+    "mouthSmileRight": 80
+   },
+   "weights": {
+    "mouthSmileLeft": 0.4,
+    "mouthSmileRight": 0.314
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 163,
+    "over10OnB": 52,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 80,
+    "greatestOffOnADeg": 110.6,
+    "greatestOffOnBDeg": 74.9
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 82,
+    "over10OnB": 7,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 24,
+    "greatestOffOnADeg": 46.7,
+    "greatestOffOnBDeg": 13.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 102,
+    "mouthSmileRight": 102
+   },
+   "weights": {
+    "mouthSmileLeft": 0.4,
+    "mouthSmileRight": 0.4
+   },
+   "framesThatHoldIt": 6,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 194,
+    "over10OnB": 55,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 104,
+    "greatestOffOnADeg": 110.6,
+    "greatestOffOnBDeg": 74.9
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 106,
+    "over10OnB": 10,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 42,
+    "greatestOffOnADeg": 48.2,
+    "greatestOffOnBDeg": 17.1
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 103,
+    "mouthSmileRight": 103
+   },
+   "weights": {
+    "mouthSmileLeft": 0.404,
+    "mouthSmileRight": 0.404
+   },
+   "framesThatHoldIt": 3,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 200,
+    "over10OnB": 55,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 107,
+    "greatestOffOnADeg": 110.9,
+    "greatestOffOnBDeg": 74.5
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 110,
+    "over10OnB": 10,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 43,
+    "greatestOffOnADeg": 48.5,
+    "greatestOffOnBDeg": 17.2
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 104,
+    "mouthSmileRight": 80
+   },
+   "weights": {
+    "mouthSmileLeft": 0.408,
+    "mouthSmileRight": 0.314
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 174,
+    "over10OnB": 52,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 83,
+    "greatestOffOnADeg": 111.2,
+    "greatestOffOnBDeg": 74.1
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 91,
+    "over10OnB": 7,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 25,
+    "greatestOffOnADeg": 47.2,
+    "greatestOffOnBDeg": 13.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 104,
+    "mouthSmileRight": 104
+   },
+   "weights": {
+    "mouthSmileLeft": 0.408,
+    "mouthSmileRight": 0.408
+   },
+   "framesThatHoldIt": 4,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 212,
+    "over10OnB": 55,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 109,
+    "greatestOffOnADeg": 111.2,
+    "greatestOffOnBDeg": 74.1
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 118,
+    "over10OnB": 10,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 45,
+    "greatestOffOnADeg": 48.9,
+    "greatestOffOnBDeg": 17.4
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 105,
+    "mouthSmileRight": 105
+   },
+   "weights": {
+    "mouthSmileLeft": 0.412,
+    "mouthSmileRight": 0.412
+   },
+   "framesThatHoldIt": 3,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 216,
+    "over10OnB": 55,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 113,
+    "greatestOffOnADeg": 111.6,
+    "greatestOffOnBDeg": 73.7
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 122,
+    "over10OnB": 10,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 46,
+    "greatestOffOnADeg": 49.2,
+    "greatestOffOnBDeg": 17.5
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 106,
+    "mouthSmileRight": 106
+   },
+   "weights": {
+    "mouthSmileLeft": 0.416,
+    "mouthSmileRight": 0.416
+   },
+   "framesThatHoldIt": 7,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 217,
+    "over10OnB": 55,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 115,
+    "greatestOffOnADeg": 111.9,
+    "greatestOffOnBDeg": 73.3
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 123,
+    "over10OnB": 10,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 48,
+    "greatestOffOnADeg": 49.5,
+    "greatestOffOnBDeg": 17.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 107,
+    "mouthSmileRight": 107
+   },
+   "weights": {
+    "mouthSmileLeft": 0.42,
+    "mouthSmileRight": 0.42
+   },
+   "framesThatHoldIt": 4,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 223,
+    "over10OnB": 56,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 118,
+    "greatestOffOnADeg": 112.2,
+    "greatestOffOnBDeg": 72.9
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 126,
+    "over10OnB": 10,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 51,
+    "greatestOffOnADeg": 49.8,
+    "greatestOffOnBDeg": 17.8
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 108,
+    "mouthSmileRight": 80
+   },
+   "weights": {
+    "mouthSmileLeft": 0.424,
+    "mouthSmileRight": 0.314
+   },
+   "framesThatHoldIt": 2,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 178,
+    "over10OnB": 52,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 93,
+    "greatestOffOnADeg": 112.5,
+    "greatestOffOnBDeg": 72.4
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 94,
+    "over10OnB": 7,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 32,
+    "greatestOffOnADeg": 48.3,
+    "greatestOffOnBDeg": 13.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 108,
+    "mouthSmileRight": 108
+   },
+   "weights": {
+    "mouthSmileLeft": 0.424,
+    "mouthSmileRight": 0.424
+   },
+   "framesThatHoldIt": 3,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 229,
+    "over10OnB": 56,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 123,
+    "greatestOffOnADeg": 112.5,
+    "greatestOffOnBDeg": 72.4
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 131,
+    "over10OnB": 10,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 56,
+    "greatestOffOnADeg": 50.1,
+    "greatestOffOnBDeg": 17.9
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 109,
+    "mouthSmileRight": 109
+   },
+   "weights": {
+    "mouthSmileLeft": 0.427,
+    "mouthSmileRight": 0.427
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 235,
+    "over10OnB": 57,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 125,
+    "greatestOffOnADeg": 112.8,
+    "greatestOffOnBDeg": 72.0
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 137,
+    "over10OnB": 10,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 58,
+    "greatestOffOnADeg": 50.4,
+    "greatestOffOnBDeg": 18.0
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 110,
+    "mouthSmileRight": 110
+   },
+   "weights": {
+    "mouthSmileLeft": 0.431,
+    "mouthSmileRight": 0.431
+   },
+   "framesThatHoldIt": 7,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 239,
+    "over10OnB": 60,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 135,
+    "greatestOffOnADeg": 113.1,
+    "greatestOffOnBDeg": 71.5
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 139,
+    "over10OnB": 10,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 68,
+    "greatestOffOnADeg": 50.7,
+    "greatestOffOnBDeg": 18.2
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 111,
+    "mouthSmileRight": 80
+   },
+   "weights": {
+    "mouthSmileLeft": 0.435,
+    "mouthSmileRight": 0.314
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 187,
+    "over10OnB": 53,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 97,
+    "greatestOffOnADeg": 113.3,
+    "greatestOffOnBDeg": 71.0
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 103,
+    "over10OnB": 7,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 36,
+    "greatestOffOnADeg": 49.1,
+    "greatestOffOnBDeg": 13.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 111,
+    "mouthSmileRight": 111
+   },
+   "weights": {
+    "mouthSmileLeft": 0.435,
+    "mouthSmileRight": 0.435
+   },
+   "framesThatHoldIt": 6,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 242,
+    "over10OnB": 60,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 138,
+    "greatestOffOnADeg": 113.3,
+    "greatestOffOnBDeg": 71.0
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 142,
+    "over10OnB": 10,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 71,
+    "greatestOffOnADeg": 51.0,
+    "greatestOffOnBDeg": 18.3
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 112,
+    "mouthSmileRight": 112
+   },
+   "weights": {
+    "mouthSmileLeft": 0.439,
+    "mouthSmileRight": 0.439
+   },
+   "framesThatHoldIt": 3,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 251,
+    "over10OnB": 60,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 139,
+    "greatestOffOnADeg": 113.6,
+    "greatestOffOnBDeg": 70.5
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 149,
+    "over10OnB": 10,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 72,
+    "greatestOffOnADeg": 51.3,
+    "greatestOffOnBDeg": 18.4
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 113,
+    "mouthSmileRight": 80
+   },
+   "weights": {
+    "mouthSmileLeft": 0.443,
+    "mouthSmileRight": 0.314
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 190,
+    "over10OnB": 53,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 100,
+    "greatestOffOnADeg": 113.9,
+    "greatestOffOnBDeg": 70.0
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 104,
+    "over10OnB": 7,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 39,
+    "greatestOffOnADeg": 49.6,
+    "greatestOffOnBDeg": 13.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 113,
+    "mouthSmileRight": 113
+   },
+   "weights": {
+    "mouthSmileLeft": 0.443,
+    "mouthSmileRight": 0.443
+   },
+   "framesThatHoldIt": 3,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 253,
+    "over10OnB": 61,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 142,
+    "greatestOffOnADeg": 113.9,
+    "greatestOffOnBDeg": 70.0
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 151,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 75,
+    "greatestOffOnADeg": 51.6,
+    "greatestOffOnBDeg": 18.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 114,
+    "mouthSmileRight": 80
+   },
+   "weights": {
+    "mouthSmileLeft": 0.447,
+    "mouthSmileRight": 0.314
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 193,
+    "over10OnB": 53,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 103,
+    "greatestOffOnADeg": 114.1,
+    "greatestOffOnBDeg": 69.5
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 107,
+    "over10OnB": 7,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 42,
+    "greatestOffOnADeg": 49.8,
+    "greatestOffOnBDeg": 13.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 114,
+    "mouthSmileRight": 114
+   },
+   "weights": {
+    "mouthSmileLeft": 0.447,
+    "mouthSmileRight": 0.447
+   },
+   "framesThatHoldIt": 8,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 259,
+    "over10OnB": 61,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 146,
+    "greatestOffOnADeg": 114.1,
+    "greatestOffOnBDeg": 69.5
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 157,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 78,
+    "greatestOffOnADeg": 51.9,
+    "greatestOffOnBDeg": 18.7
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 115,
+    "mouthSmileRight": 115
+   },
+   "weights": {
+    "mouthSmileLeft": 0.451,
+    "mouthSmileRight": 0.451
+   },
+   "framesThatHoldIt": 3,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 261,
+    "over10OnB": 61,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 150,
+    "greatestOffOnADeg": 114.4,
+    "greatestOffOnBDeg": 68.9
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 159,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 82,
+    "greatestOffOnADeg": 52.2,
+    "greatestOffOnBDeg": 18.8
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 116,
+    "mouthSmileRight": 80
+   },
+   "weights": {
+    "mouthSmileLeft": 0.455,
+    "mouthSmileRight": 0.314
+   },
+   "framesThatHoldIt": 2,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 194,
+    "over10OnB": 53,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 104,
+    "greatestOffOnADeg": 114.6,
+    "greatestOffOnBDeg": 68.4
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 108,
+    "over10OnB": 7,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 43,
+    "greatestOffOnADeg": 50.3,
+    "greatestOffOnBDeg": 13.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 116,
+    "mouthSmileRight": 116
+   },
+   "weights": {
+    "mouthSmileLeft": 0.455,
+    "mouthSmileRight": 0.455
+   },
+   "framesThatHoldIt": 31,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 269,
+    "over10OnB": 61,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 152,
+    "greatestOffOnADeg": 114.6,
+    "greatestOffOnBDeg": 68.4
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 167,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 84,
+    "greatestOffOnADeg": 52.5,
+    "greatestOffOnBDeg": 18.9
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 117,
+    "mouthSmileRight": 80
+   },
+   "weights": {
+    "mouthSmileLeft": 0.459,
+    "mouthSmileRight": 0.314
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 197,
+    "over10OnB": 53,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 105,
+    "greatestOffOnADeg": 114.9,
+    "greatestOffOnBDeg": 67.8
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 111,
+    "over10OnB": 7,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 44,
+    "greatestOffOnADeg": 50.6,
+    "greatestOffOnBDeg": 13.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 117,
+    "mouthSmileRight": 117
+   },
+   "weights": {
+    "mouthSmileLeft": 0.459,
+    "mouthSmileRight": 0.459
+   },
+   "framesThatHoldIt": 8,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 274,
+    "over10OnB": 61,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 154,
+    "greatestOffOnADeg": 114.9,
+    "greatestOffOnBDeg": 67.8
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 172,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 86,
+    "greatestOffOnADeg": 52.8,
+    "greatestOffOnBDeg": 19.1
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 118,
+    "mouthSmileRight": 80
+   },
+   "weights": {
+    "mouthSmileLeft": 0.463,
+    "mouthSmileRight": 0.314
+   },
+   "framesThatHoldIt": 31,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 199,
+    "over10OnB": 53,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 107,
+    "greatestOffOnADeg": 115.1,
+    "greatestOffOnBDeg": 67.2
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 113,
+    "over10OnB": 7,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 46,
+    "greatestOffOnADeg": 50.8,
+    "greatestOffOnBDeg": 13.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 118,
+    "mouthSmileRight": 118
+   },
+   "weights": {
+    "mouthSmileLeft": 0.463,
+    "mouthSmileRight": 0.463
+   },
+   "framesThatHoldIt": 5,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 275,
+    "over10OnB": 61,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 159,
+    "greatestOffOnADeg": 115.1,
+    "greatestOffOnBDeg": 67.2
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 173,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 90,
+    "greatestOffOnADeg": 53.1,
+    "greatestOffOnBDeg": 19.2
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 119,
+    "mouthSmileRight": 119
+   },
+   "weights": {
+    "mouthSmileLeft": 0.467,
+    "mouthSmileRight": 0.467
+   },
+   "framesThatHoldIt": 1838,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 280,
+    "over10OnB": 61,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 165,
+    "greatestOffOnADeg": 115.3,
+    "greatestOffOnBDeg": 66.6
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 178,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 96,
+    "greatestOffOnADeg": 53.4,
+    "greatestOffOnBDeg": 19.3
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 120,
+    "mouthSmileRight": 120
+   },
+   "weights": {
+    "mouthSmileLeft": 0.471,
+    "mouthSmileRight": 0.471
+   },
+   "framesThatHoldIt": 9,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 281,
+    "over10OnB": 61,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 171,
+    "greatestOffOnADeg": 115.6,
+    "greatestOffOnBDeg": 66.0
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 179,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 100,
+    "greatestOffOnADeg": 53.6,
+    "greatestOffOnBDeg": 19.4
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 121,
+    "mouthSmileRight": 121
+   },
+   "weights": {
+    "mouthSmileLeft": 0.475,
+    "mouthSmileRight": 0.475
+   },
+   "framesThatHoldIt": 6,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 287,
+    "over10OnB": 61,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 173,
+    "greatestOffOnADeg": 115.8,
+    "greatestOffOnBDeg": 65.4
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 185,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 102,
+    "greatestOffOnADeg": 53.9,
+    "greatestOffOnBDeg": 19.5
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 122,
+    "mouthSmileRight": 122
+   },
+   "weights": {
+    "mouthSmileLeft": 0.478,
+    "mouthSmileRight": 0.478
+   },
+   "framesThatHoldIt": 18,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 288,
+    "over10OnB": 61,
+    "furtherOffOnB": 3,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 177,
+    "greatestOffOnADeg": 116.0,
+    "greatestOffOnBDeg": 64.8
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 186,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 104,
+    "greatestOffOnADeg": 54.2,
+    "greatestOffOnBDeg": 19.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 123,
+    "mouthSmileRight": 123
+   },
+   "weights": {
+    "mouthSmileLeft": 0.482,
+    "mouthSmileRight": 0.482
+   },
+   "framesThatHoldIt": 9,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 292,
+    "over10OnB": 61,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 188,
+    "greatestOffOnADeg": 116.2,
+    "greatestOffOnBDeg": 64.2
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 190,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 112,
+    "greatestOffOnADeg": 54.5,
+    "greatestOffOnBDeg": 19.7
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 124,
+    "mouthSmileRight": 124
+   },
+   "weights": {
+    "mouthSmileLeft": 0.486,
+    "mouthSmileRight": 0.486
+   },
+   "framesThatHoldIt": 8,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 293,
+    "over10OnB": 61,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 191,
+    "greatestOffOnADeg": 116.4,
+    "greatestOffOnBDeg": 63.6
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 190,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 113,
+    "greatestOffOnADeg": 54.7,
+    "greatestOffOnBDeg": 19.9
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 125,
+    "mouthSmileRight": 125
+   },
+   "weights": {
+    "mouthSmileLeft": 0.49,
+    "mouthSmileRight": 0.49
+   },
+   "framesThatHoldIt": 9,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 294,
+    "over10OnB": 61,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 197,
+    "greatestOffOnADeg": 116.6,
+    "greatestOffOnBDeg": 62.9
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 191,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 119,
+    "greatestOffOnADeg": 55.0,
+    "greatestOffOnBDeg": 20.0
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 126,
+    "mouthSmileRight": 126
+   },
+   "weights": {
+    "mouthSmileLeft": 0.494,
+    "mouthSmileRight": 0.494
+   },
+   "framesThatHoldIt": 4,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 295,
+    "over10OnB": 61,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 202,
+    "greatestOffOnADeg": 116.8,
+    "greatestOffOnBDeg": 62.3
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 192,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 124,
+    "greatestOffOnADeg": 55.2,
+    "greatestOffOnBDeg": 20.1
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 127,
+    "mouthSmileRight": 127
+   },
+   "weights": {
+    "mouthSmileLeft": 0.498,
+    "mouthSmileRight": 0.498
+   },
+   "framesThatHoldIt": 7,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 301,
+    "over10OnB": 61,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 203,
+    "greatestOffOnADeg": 117.0,
+    "greatestOffOnBDeg": 61.7
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 198,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 124,
+    "greatestOffOnADeg": 55.5,
+    "greatestOffOnBDeg": 20.2
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 128,
+    "mouthSmileRight": 128
+   },
+   "weights": {
+    "mouthSmileLeft": 0.502,
+    "mouthSmileRight": 0.502
+   },
+   "framesThatHoldIt": 6,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 308,
+    "over10OnB": 61,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 206,
+    "greatestOffOnADeg": 117.2,
+    "greatestOffOnBDeg": 61.0
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 205,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 126,
+    "greatestOffOnADeg": 55.8,
+    "greatestOffOnBDeg": 20.3
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 129,
+    "mouthSmileRight": 129
+   },
+   "weights": {
+    "mouthSmileLeft": 0.506,
+    "mouthSmileRight": 0.506
+   },
+   "framesThatHoldIt": 8,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 312,
+    "over10OnB": 61,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 209,
+    "greatestOffOnADeg": 117.4,
+    "greatestOffOnBDeg": 60.3
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 209,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 126,
+    "greatestOffOnADeg": 56.0,
+    "greatestOffOnBDeg": 20.3
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 130,
+    "mouthSmileRight": 130
+   },
+   "weights": {
+    "mouthSmileLeft": 0.51,
+    "mouthSmileRight": 0.51
+   },
+   "framesThatHoldIt": 9,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 317,
+    "over10OnB": 61,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 212,
+    "greatestOffOnADeg": 117.5,
+    "greatestOffOnBDeg": 59.7
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 214,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 129,
+    "greatestOffOnADeg": 56.3,
+    "greatestOffOnBDeg": 20.4
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 131,
+    "mouthSmileRight": 131
+   },
+   "weights": {
+    "mouthSmileLeft": 0.514,
+    "mouthSmileRight": 0.514
+   },
+   "framesThatHoldIt": 4,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 323,
+    "over10OnB": 61,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 215,
+    "greatestOffOnADeg": 117.7,
+    "greatestOffOnBDeg": 59.0
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 219,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 132,
+    "greatestOffOnADeg": 56.5,
+    "greatestOffOnBDeg": 20.5
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 132,
+    "mouthSmileRight": 132
+   },
+   "weights": {
+    "mouthSmileLeft": 0.518,
+    "mouthSmileRight": 0.518
+   },
+   "framesThatHoldIt": 4,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 327,
+    "over10OnB": 61,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 217,
+    "greatestOffOnADeg": 117.9,
+    "greatestOffOnBDeg": 58.3
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 223,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 133,
+    "greatestOffOnADeg": 56.8,
+    "greatestOffOnBDeg": 20.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 133,
+    "mouthSmileRight": 133
+   },
+   "weights": {
+    "mouthSmileLeft": 0.522,
+    "mouthSmileRight": 0.522
+   },
+   "framesThatHoldIt": 4,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 329,
+    "over10OnB": 61,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 222,
+    "greatestOffOnADeg": 118.0,
+    "greatestOffOnBDeg": 57.7
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 225,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 138,
+    "greatestOffOnADeg": 57.0,
+    "greatestOffOnBDeg": 20.7
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 134,
+    "mouthSmileRight": 134
+   },
+   "weights": {
+    "mouthSmileLeft": 0.525,
+    "mouthSmileRight": 0.525
+   },
+   "framesThatHoldIt": 5,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 331,
+    "over10OnB": 61,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 225,
+    "greatestOffOnADeg": 118.2,
+    "greatestOffOnBDeg": 57.0
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 227,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 141,
+    "greatestOffOnADeg": 57.3,
+    "greatestOffOnBDeg": 20.8
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 135,
+    "mouthSmileRight": 135
+   },
+   "weights": {
+    "mouthSmileLeft": 0.529,
+    "mouthSmileRight": 0.529
+   },
+   "framesThatHoldIt": 3,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 340,
+    "over10OnB": 61,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 235,
+    "greatestOffOnADeg": 118.4,
+    "greatestOffOnBDeg": 56.3
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 236,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 147,
+    "greatestOffOnADeg": 57.5,
+    "greatestOffOnBDeg": 20.9
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 136,
+    "mouthSmileRight": 136
+   },
+   "weights": {
+    "mouthSmileLeft": 0.533,
+    "mouthSmileRight": 0.533
+   },
+   "framesThatHoldIt": 4,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 346,
+    "over10OnB": 61,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 241,
+    "greatestOffOnADeg": 118.5,
+    "greatestOffOnBDeg": 55.6
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 242,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 153,
+    "greatestOffOnADeg": 57.7,
+    "greatestOffOnBDeg": 20.9
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 139,
+    "mouthSmileRight": 139
+   },
+   "weights": {
+    "mouthSmileLeft": 0.545,
+    "mouthSmileRight": 0.545
+   },
+   "framesThatHoldIt": 2,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 354,
+    "over10OnB": 61,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 252,
+    "greatestOffOnADeg": 118.9,
+    "greatestOffOnBDeg": 53.6
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 250,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 162,
+    "greatestOffOnADeg": 58.4,
+    "greatestOffOnBDeg": 21.2
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 140,
+    "mouthSmileRight": 140
+   },
+   "weights": {
+    "mouthSmileLeft": 0.549,
+    "mouthSmileRight": 0.549
+   },
+   "framesThatHoldIt": 2,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 359,
+    "over10OnB": 61,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 254,
+    "greatestOffOnADeg": 119.1,
+    "greatestOffOnBDeg": 52.9
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 255,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 163,
+    "greatestOffOnADeg": 58.7,
+    "greatestOffOnBDeg": 21.2
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 141,
+    "mouthSmileRight": 141
+   },
+   "weights": {
+    "mouthSmileLeft": 0.553,
+    "mouthSmileRight": 0.553
+   },
+   "framesThatHoldIt": 2,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 361,
+    "over10OnB": 60,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 256,
+    "greatestOffOnADeg": 119.2,
+    "greatestOffOnBDeg": 52.2
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 257,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 165,
+    "greatestOffOnADeg": 58.9,
+    "greatestOffOnBDeg": 21.3
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 142,
+    "mouthSmileRight": 142
+   },
+   "weights": {
+    "mouthSmileLeft": 0.557,
+    "mouthSmileRight": 0.557
+   },
+   "framesThatHoldIt": 3,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 364,
+    "over10OnB": 61,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 259,
+    "greatestOffOnADeg": 119.4,
+    "greatestOffOnBDeg": 51.5
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 260,
+    "over10OnB": 12,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 168,
+    "greatestOffOnADeg": 59.1,
+    "greatestOffOnBDeg": 21.3
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 143,
+    "mouthSmileRight": 143
+   },
+   "weights": {
+    "mouthSmileLeft": 0.561,
+    "mouthSmileRight": 0.561
+   },
+   "framesThatHoldIt": 3,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 367,
+    "over10OnB": 59,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 264,
+    "greatestOffOnADeg": 119.5,
+    "greatestOffOnBDeg": 50.8
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 263,
+    "over10OnB": 12,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 173,
+    "greatestOffOnADeg": 59.3,
+    "greatestOffOnBDeg": 21.4
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 144,
+    "mouthSmileRight": 144
+   },
+   "weights": {
+    "mouthSmileLeft": 0.565,
+    "mouthSmileRight": 0.565
+   },
+   "framesThatHoldIt": 3,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 370,
+    "over10OnB": 58,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 269,
+    "greatestOffOnADeg": 119.6,
+    "greatestOffOnBDeg": 50.1
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 266,
+    "over10OnB": 12,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 178,
+    "greatestOffOnADeg": 59.6,
+    "greatestOffOnBDeg": 21.4
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 146,
+    "mouthSmileRight": 146
+   },
+   "weights": {
+    "mouthSmileLeft": 0.573,
+    "mouthSmileRight": 0.573
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 375,
+    "over10OnB": 56,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 279,
+    "greatestOffOnADeg": 119.9,
+    "greatestOffOnBDeg": 48.7
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 271,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 185,
+    "greatestOffOnADeg": 60.0,
+    "greatestOffOnBDeg": 21.5
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 147,
+    "mouthSmileRight": 147
+   },
+   "weights": {
+    "mouthSmileLeft": 0.576,
+    "mouthSmileRight": 0.576
+   },
+   "framesThatHoldIt": 3,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 379,
+    "over10OnB": 56,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 283,
+    "greatestOffOnADeg": 120.0,
+    "greatestOffOnBDeg": 48.1
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 275,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 189,
+    "greatestOffOnADeg": 60.2,
+    "greatestOffOnBDeg": 21.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 148,
+    "mouthSmileRight": 148
+   },
+   "weights": {
+    "mouthSmileLeft": 0.58,
+    "mouthSmileRight": 0.58
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 381,
+    "over10OnB": 56,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 285,
+    "greatestOffOnADeg": 120.1,
+    "greatestOffOnBDeg": 47.4
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 277,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 189,
+    "greatestOffOnADeg": 60.4,
+    "greatestOffOnBDeg": 21.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 149,
+    "mouthSmileRight": 149
+   },
+   "weights": {
+    "mouthSmileLeft": 0.584,
+    "mouthSmileRight": 0.584
+   },
+   "framesThatHoldIt": 3,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 386,
+    "over10OnB": 55,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 289,
+    "greatestOffOnADeg": 120.2,
+    "greatestOffOnBDeg": 46.7
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 282,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 193,
+    "greatestOffOnADeg": 60.6,
+    "greatestOffOnBDeg": 21.7
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 150,
+    "mouthSmileRight": 150
+   },
+   "weights": {
+    "mouthSmileLeft": 0.588,
+    "mouthSmileRight": 0.588
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 391,
+    "over10OnB": 55,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 293,
+    "greatestOffOnADeg": 120.3,
+    "greatestOffOnBDeg": 46.0
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 287,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 197,
+    "greatestOffOnADeg": 60.8,
+    "greatestOffOnBDeg": 21.7
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 152,
+    "mouthSmileRight": 152
+   },
+   "weights": {
+    "mouthSmileLeft": 0.596,
+    "mouthSmileRight": 0.596
+   },
+   "framesThatHoldIt": 3,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 398,
+    "over10OnB": 55,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 299,
+    "greatestOffOnADeg": 120.5,
+    "greatestOffOnBDeg": 44.7
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 294,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 202,
+    "greatestOffOnADeg": 61.2,
+    "greatestOffOnBDeg": 21.7
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 153,
+    "mouthSmileRight": 153
+   },
+   "weights": {
+    "mouthSmileLeft": 0.6,
+    "mouthSmileRight": 0.6
+   },
+   "framesThatHoldIt": 2,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 402,
+    "over10OnB": 55,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 301,
+    "greatestOffOnADeg": 120.6,
+    "greatestOffOnBDeg": 44.0
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 298,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 204,
+    "greatestOffOnADeg": 61.4,
+    "greatestOffOnBDeg": 21.8
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 154,
+    "mouthSmileRight": 154
+   },
+   "weights": {
+    "mouthSmileLeft": 0.604,
+    "mouthSmileRight": 0.604
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 406,
+    "over10OnB": 55,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 303,
+    "greatestOffOnADeg": 120.7,
+    "greatestOffOnBDeg": 43.4
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 302,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 206,
+    "greatestOffOnADeg": 61.6,
+    "greatestOffOnBDeg": 21.8
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 155,
+    "mouthSmileRight": 155
+   },
+   "weights": {
+    "mouthSmileLeft": 0.608,
+    "mouthSmileRight": 0.608
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 409,
+    "over10OnB": 55,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 305,
+    "greatestOffOnADeg": 120.8,
+    "greatestOffOnBDeg": 42.7
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 305,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 208,
+    "greatestOffOnADeg": 61.8,
+    "greatestOffOnBDeg": 21.8
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 156,
+    "mouthSmileRight": 156
+   },
+   "weights": {
+    "mouthSmileLeft": 0.612,
+    "mouthSmileRight": 0.612
+   },
+   "framesThatHoldIt": 3,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 414,
+    "over10OnB": 55,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 309,
+    "greatestOffOnADeg": 120.9,
+    "greatestOffOnBDeg": 42.1
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 310,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 212,
+    "greatestOffOnADeg": 62.0,
+    "greatestOffOnBDeg": 21.8
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 157,
+    "mouthSmileRight": 157
+   },
+   "weights": {
+    "mouthSmileLeft": 0.616,
+    "mouthSmileRight": 0.616
+   },
+   "framesThatHoldIt": 2,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 417,
+    "over10OnB": 55,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 314,
+    "greatestOffOnADeg": 121.0,
+    "greatestOffOnBDeg": 41.4
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 313,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 217,
+    "greatestOffOnADeg": 62.2,
+    "greatestOffOnBDeg": 21.8
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 158,
+    "mouthSmileRight": 158
+   },
+   "weights": {
+    "mouthSmileLeft": 0.62,
+    "mouthSmileRight": 0.62
+   },
+   "framesThatHoldIt": 3,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 422,
+    "over10OnB": 53,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 314,
+    "greatestOffOnADeg": 121.1,
+    "greatestOffOnBDeg": 40.8
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 317,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 217,
+    "greatestOffOnADeg": 62.4,
+    "greatestOffOnBDeg": 21.8
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 159,
+    "mouthSmileRight": 159
+   },
+   "weights": {
+    "mouthSmileLeft": 0.624,
+    "mouthSmileRight": 0.624
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 424,
+    "over10OnB": 53,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 316,
+    "greatestOffOnADeg": 121.2,
+    "greatestOffOnBDeg": 40.1
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 319,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 219,
+    "greatestOffOnADeg": 62.6,
+    "greatestOffOnBDeg": 21.8
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 160,
+    "mouthSmileRight": 160
+   },
+   "weights": {
+    "mouthSmileLeft": 0.627,
+    "mouthSmileRight": 0.627
+   },
+   "framesThatHoldIt": 3,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 428,
+    "over10OnB": 53,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 316,
+    "greatestOffOnADeg": 121.3,
+    "greatestOffOnBDeg": 39.5
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 323,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 219,
+    "greatestOffOnADeg": 62.8,
+    "greatestOffOnBDeg": 21.8
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 162,
+    "mouthSmileRight": 162
+   },
+   "weights": {
+    "mouthSmileLeft": 0.635,
+    "mouthSmileRight": 0.635
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 434,
+    "over10OnB": 50,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 324,
+    "greatestOffOnADeg": 121.5,
+    "greatestOffOnBDeg": 38.2
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 329,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 227,
+    "greatestOffOnADeg": 63.2,
+    "greatestOffOnBDeg": 21.8
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 163,
+    "mouthSmileRight": 163
+   },
+   "weights": {
+    "mouthSmileLeft": 0.639,
+    "mouthSmileRight": 0.639
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 437,
+    "over10OnB": 50,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 326,
+    "greatestOffOnADeg": 121.5,
+    "greatestOffOnBDeg": 37.6
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 332,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 229,
+    "greatestOffOnADeg": 63.4,
+    "greatestOffOnBDeg": 21.8
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 165,
+    "mouthSmileRight": 165
+   },
+   "weights": {
+    "mouthSmileLeft": 0.647,
+    "mouthSmileRight": 0.647
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 442,
+    "over10OnB": 50,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 330,
+    "greatestOffOnADeg": 121.7,
+    "greatestOffOnBDeg": 36.4
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 337,
+    "over10OnB": 11,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 233,
+    "greatestOffOnADeg": 63.7,
+    "greatestOffOnBDeg": 21.7
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 169,
+    "mouthSmileRight": 169
+   },
+   "weights": {
+    "mouthSmileLeft": 0.663,
+    "mouthSmileRight": 0.663
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 448,
+    "over10OnB": 48,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 346,
+    "greatestOffOnADeg": 122.0,
+    "greatestOffOnBDeg": 35.1
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 343,
+    "over10OnB": 12,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 249,
+    "greatestOffOnADeg": 64.4,
+    "greatestOffOnBDeg": 21.6
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 170,
+    "mouthSmileRight": 170
+   },
+   "weights": {
+    "mouthSmileLeft": 0.667,
+    "mouthSmileRight": 0.667
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 449,
+    "over10OnB": 48,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 352,
+    "greatestOffOnADeg": 122.0,
+    "greatestOffOnBDeg": 36.8
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 344,
+    "over10OnB": 12,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 255,
+    "greatestOffOnADeg": 64.6,
+    "greatestOffOnBDeg": 21.5
+   }
+  },
+  {
+   "bytes": {
+    "mouthSmileLeft": 173,
+    "mouthSmileRight": 173
+   },
+   "weights": {
+    "mouthSmileLeft": 0.678,
+    "mouthSmileRight": 0.678
+   },
+   "framesThatHoldIt": 1,
+   "allSkinPointsOfTheBox": {
+    "pointsMoved": 799,
+    "over10OnA": 453,
+    "over10OnB": 46,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 361,
+    "greatestOffOnADeg": 123.5,
+    "greatestOffOnBDeg": 41.7
+   },
+   "pointsOfFullTriangles": {
+    "pointsMoved": 694,
+    "over10OnA": 348,
+    "over10OnB": 12,
+    "furtherOffOnB": 0,
+    "theTrialsOwn": 0,
+    "furtherOffOnA": 262,
+    "greatestOffOnADeg": 65.1,
+    "greatestOffOnBDeg": 21.4
+   }
+  }
+ ],
+ "notLaid": "every other shape of the frame; beat floor, caps, eases and the adds of rest that the page lays on a spoken frame"
+}
