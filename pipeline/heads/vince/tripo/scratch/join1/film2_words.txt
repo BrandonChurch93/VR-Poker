@@ -1,0 +1,34 @@
+film2_words.txt -- the words, the size against the cap, the dated forecast and the bound of the ONE run the lead's B7074 (3) grants:
+"the same sums of row 665 on the two film files, both rings, the row's eye, no draw, python through the guard, ONE run. First size
+it by file as you say and say the size against the cap before the run; forecast pushed first; 60 s at most."
+Written Dec 12 after the clock read 10:05:35 AM MT by Vince's head's second builder. Pushed before the tool's file is written.
+
+WHAT IS MADE: film2_sum.py on the scratch branch (path pipeline/heads/vince/tripo/scratch/join1/). It is eye2_sum.py's lines for
+the posed points, the stick, the 13 places at the row's angles and the lines to the eye, with the two film files in place of the
+two rough files and the row's eye alone: in each of the 22 cells (two files, own00 to own10) the count at the file's ring and at
+1.05 mm. Each file is opened for reading only; no draw, no make, no file written; it prints. One run through the guard, cwd the
+clone. The film file is 9,989,532 B (spare 10,468 B); no byte is added to it and it is not opened for writing.
+ placed film  public/assets/men/vince-head.film.glb          sha256 read 10:05 AM: 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843
+ made film    /dev/shm/join1/most/vince-head.film.most.glb   sha256 read 10:05 AM: e859af482acbf10aefa91131cc83e5556122f949470139fbadda73bb9f313b54
+
+THE SIZE AGAINST THE CAP (a SUM from the files' own JSON headers, read 9:40 AM and 10:05 AM; the guard's cap is 3,000,000 kB of
+address space): each file 9,989,532 B read whole; the head 28,273 points, 50,600 triangles, 68 targets, each target sparse in the
+file and laid out whole by the reader: 68 x 28,273 x 3 x 8 B = 46 MB as float64 for one file at a time; the posed points under 1 MB;
+each line to the eye works on arrays of 50,600 x 3 x 8 B = 1.2 MB, about ten of them: 12 MB. Together under 100 MB of data beside
+the interpreter and numpy, where the same guard ran the rough's sums (eye2_sum.py) with no word of memory. I read that as far under
+the cap: it fits. If the run ends on the cap all the same, that is said as it is and there is no second run.
+
+THE FORECAST, dated Dec 12, 10:05:35 AM MT clock read before it was written. The rough's counts stand in eye2_sum.print.txt
+(062a6289): at the file's ring placed 0,0,0,5,9,13,13,13,13,13,13 | scratch 10 then 13 ten times; at 1.05 mm placed
+0,0,0,3,10,13,13,13,13,13,13 | scratch 13 eleven times. A line that falls is said as fallen; there is one run.
+ F1  The two files' sha256 as written above; the head 28,273 points and 50,600 triangles in both.
+ F2  The stick as the rough's: placed 67.00 mm long, made 50.00 mm long (each within 0.01); the file's ring 1.800 mm (within 0.001)
+     in all 22 cells.
+ F3  The 19 cells that read 0 or 13 on the rough at both rings read the same on the film at both rings: 38 of 38.
+ F4  The three cells on the film: placed own03 within 2 of 5 at the file's ring and within 2 of 3 at 1.05 mm; placed own04 within
+     2 of 9 and within 2 of 10; made own00 within 2 of 10 and within 2 of 13. My one numbers: the rough's own (5, 3, 9, 10, 10, 13).
+     My least sure line: the film's lips are a finer surface than the rough's and I have no number for how they differ at the edge.
+ F5  The bound 60 s by the tool's own alarm; 6 to 15 s expected; root's dip 0 to 1 MB. No run under 1,640 MB free on /.
+
+WHAT STAYS: no file of record changes; nothing placed, offered or laid; the made pair not committed; no row reworded; rows 665 and
+719 NOT MET as worded; the film px read not made.
