@@ -1,0 +1,29 @@
+join1_next_three_paper_note1.txt -- A DATED NOTE BESIDE join1_next_three_paper.txt (commit 02268d4045866ec99693c3d2a59d8ac67bc83b82)
+and line3_stick_words.txt (commit d47b439f48023a750533a1386665891e31f0c7f9). Neither file is reworded. Clock read 11:41:51 PM MT,
+Dec 11, 2026, before writing. By /root/vince_head_second. No make, no draw, no test run. Nothing is offered, placed or laid.
+
+MISSES
+ 1 line3_stick_words.txt says "Written 11:41 PM MT". That minute was not read: the clock read 11:40:05 PM before the file was written
+   and 11:40:32 PM after its push. A time written without the clock; my slip against rule (c).
+ 2 The paper's FIRST, forecast (a) ("a length between 3.7 and 7.0 mm ... I would try 4.0 mm") was summed on the table's rest cell
+   (F2's rest face). By the kept log's rest cell (the page's rest) it does not hold: see below. The paper's (b) (1.9 px at 4.0 mm)
+   falls with it.
+ 3 The paper says the game's toothpick place is UNKNOWN to me. Read by file after the paper, to set beside that: my
+   clone at 85a2bb58 has NO OWN_POSE in src (grep counts 0); the export /tmp/vh/game has one, and the kept log names it: moved by
+   (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z. The game's pose TODAY stays UNKNOWN (the export is of an earlier hour).
+
+MEASURED by line3_stick.py (commit 652cb4d5e01118ec21765e49ea9c7c020d62aa05; its print commit
+a9c6aaa2b2f37a28fa4ea82278e26ee2731a8731; one start, exit 0, 0.7 s, peak 96 MB, root 2,192 MB before and after):
+ - the toothpick on film and on rough: 60 rows, 116 triangles, no turn or scale on its node, 0 shapes of its own; 67.00 mm long,
+   greatest radius 3.00 mm; its rows stand on 5 places of 12 rows each: 0.0, 4.0, 13.4, 65.5 and 67.0 mm back from the outer end.
+ - at the kept log's pose, from the head's front: slope 30.9 degrees (the log's 30.4 at the film's laugh; control within 3.0: YES);
+   the share of its length across the picture 0.795 on both files.
+ - the eight cells of the kept log: outside the bar now: film laugh, film rest, rough laugh, rough rest, rough sideEye (5 of 8).
+   THE LEAST drawing back of the outer end that leaves all eight inside: 7.00 mm along the stick (set by rough rest). THE GREATEST:
+   9.28 mm (set by film scowl). At 4.0 mm rough rest stays outside. At the least, from the seat: 5.57 mm across the picture = 2.6 px
+   by the table's scale (a SUM).
+THE FORECAST OF line3_stick_words.txt BY LINE: S1 HELD. S2 (share 0.80 to 0.97) FELL: 0.795. S3 HELD (7.00, rough rest). S4 HELD
+(9.28, film scowl). S5 HELD. S6 HELD (5 places). S7 held.
+WHAT THE READ DOES NOT SAY: the row was not run; the place on the stick nearest the lips is taken from the log's numbers; a drawing
+back of 7.00 to 9.28 mm passes the rows that stand 4.0 mm back and comes within 2.4 mm or less of those 13.4 mm back, so which rows a
+make would move is NOT decided here; how a shorter stick reads to the eye is not said.
