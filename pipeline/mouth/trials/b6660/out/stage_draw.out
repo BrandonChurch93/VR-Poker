@@ -1,0 +1,7 @@
+7:05:53 PM before the ONE page run of B6660 (2): root 2007 MB, /dev/shm 2387 MB, load 0.00, memory 5220 MB; the browser /home/user/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell (Google Chrome for Testing 159.0.8154.6 ); the drawer sha256 fbaeffb0b3e52012
+the tip's page lib by its path gives: args formatOf freeDiskGb freePort now openPage pngOf record seconds writeRecord
+the run: exit 0 (124: stopped by the clock at 600 s), 238 s
+files: 4, png 1, 2 MB
+the clone after: status [?? pipeline/mouth/proofb29.mjs ]; the root tree after: status []
+7:09:52 PM after the run: root 2008 MB, /dev/shm 2386 MB; processes of the shell left: 0
+exit 0

@@ -1,0 +1,811 @@
+{
+ "asked": {
+  "preset": "night.first",
+  "line": "C6.21",
+  "lastFrameAsked": 52,
+  "want": {
+   "f": 46,
+   "tick": 92,
+   "jaw": 0.35537
+  },
+  "man": "Vince",
+  "tier": "rough",
+  "seed": 1987,
+  "width": 1080,
+  "height": 1080,
+  "seatEye": [
+   0,
+   1.2,
+   0.9
+  ],
+  "headGiven": {
+   "file": "/dev/shm/mi/b6374/draw/vince_tip.rough.glb",
+   "bytes": 3539896,
+   "sha256": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f"
+  },
+  "setsGlbSha256": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f"
+ },
+ "cells": [
+  {
+   "key": "c3_seat_l20",
+   "eye": [
+    -0.1471,
+    1.2,
+    1.0355
+   ],
+   "fovDegrees": 70,
+   "plain": "/dev/shm/mi/b6660/draw/c3_seat_l20.png",
+   "plainSha256": "f36f01080fceefe5af195debb90a0900b9cbecc124afbbbb48a9050306e35e00",
+   "theSameBytesAsB6631sPlain": true
+  }
+ ],
+ "take": {
+  "sha256": "ee5c6f57bbf8f00fa08c20e53fdb219e0cd4fd1ae274a7d3113cce7dd3bc7c40",
+  "ticks": 1200,
+  "loaded": {
+   "preset": "night.first",
+   "seed": 1987,
+   "ticks": 1200,
+   "frames": 601
+  }
+ },
+ "head": {
+  "mesh": "head",
+  "headMeshesUnderTheMount": 1,
+  "skinned": false,
+  "shapes": 68,
+  "points": 7439,
+  "holdsJawOpen": true,
+  "material": "MeshStandardMaterial"
+ },
+ "firstFrame": {
+  "seconds": 13.863,
+  "endIfEveryFrameTookAsLong": 745.9,
+  "limit": 600
+ },
+ "scan": [
+  {
+   "f": 0,
+   "tick": 0,
+   "action": "idle",
+   "variant": 0,
+   "lineId": null,
+   "jaw": 0
+  },
+  {
+   "f": 1,
+   "tick": 2,
+   "action": "idle",
+   "variant": 0,
+   "lineId": null,
+   "jaw": 0
+  },
+  {
+   "f": 2,
+   "tick": 4,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0
+  },
+  {
+   "f": 3,
+   "tick": 6,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.21928
+  },
+  {
+   "f": 4,
+   "tick": 8,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.25528
+  },
+  {
+   "f": 5,
+   "tick": 10,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.26511
+  },
+  {
+   "f": 6,
+   "tick": 12,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.29346
+  },
+  {
+   "f": 7,
+   "tick": 14,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.34033
+  },
+  {
+   "f": 8,
+   "tick": 16,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.35016
+  },
+  {
+   "f": 9,
+   "tick": 18,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.27553
+  },
+  {
+   "f": 10,
+   "tick": 20,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.22577
+  },
+  {
+   "f": 11,
+   "tick": 22,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.23503
+  },
+  {
+   "f": 12,
+   "tick": 24,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.22461
+  },
+  {
+   "f": 13,
+   "tick": 26,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.31776
+  },
+  {
+   "f": 14,
+   "tick": 28,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.34554
+  },
+  {
+   "f": 15,
+   "tick": 30,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.35421
+  },
+  {
+   "f": 16,
+   "tick": 32,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.30966
+  },
+  {
+   "f": 17,
+   "tick": 34,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.19858
+  },
+  {
+   "f": 18,
+   "tick": 36,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.21015
+  },
+  {
+   "f": 19,
+   "tick": 38,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.20552
+  },
+  {
+   "f": 20,
+   "tick": 40,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.198
+  },
+  {
+   "f": 21,
+   "tick": 42,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.30388
+  },
+  {
+   "f": 22,
+   "tick": 44,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.34033
+  },
+  {
+   "f": 23,
+   "tick": 46,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.35364
+  },
+  {
+   "f": 24,
+   "tick": 48,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.29087
+  },
+  {
+   "f": 25,
+   "tick": 50,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.02964
+  },
+  {
+   "f": 26,
+   "tick": 52,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0
+  },
+  {
+   "f": 27,
+   "tick": 54,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0
+  },
+  {
+   "f": 28,
+   "tick": 56,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0
+  },
+  {
+   "f": 29,
+   "tick": 58,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0
+  },
+  {
+   "f": 30,
+   "tick": 60,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0
+  },
+  {
+   "f": 31,
+   "tick": 62,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.28808
+  },
+  {
+   "f": 32,
+   "tick": 64,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.29867
+  },
+  {
+   "f": 33,
+   "tick": 66,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.20379
+  },
+  {
+   "f": 34,
+   "tick": 68,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.22172
+  },
+  {
+   "f": 35,
+   "tick": 70,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.28016
+  },
+  {
+   "f": 36,
+   "tick": 72,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.29289
+  },
+  {
+   "f": 37,
+   "tick": 74,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.29462
+  },
+  {
+   "f": 38,
+   "tick": 76,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.30677
+  },
+  {
+   "f": 39,
+   "tick": 78,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.35306
+  },
+  {
+   "f": 40,
+   "tick": 80,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.35248
+  },
+  {
+   "f": 41,
+   "tick": 82,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.24544
+  },
+  {
+   "f": 42,
+   "tick": 84,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.24949
+  },
+  {
+   "f": 43,
+   "tick": 86,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.24313
+  },
+  {
+   "f": 44,
+   "tick": 88,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.21246
+  },
+  {
+   "f": 45,
+   "tick": 90,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.33859
+  },
+  {
+   "f": 46,
+   "tick": 92,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.35537
+  },
+  {
+   "f": 47,
+   "tick": 94,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.32876
+  },
+  {
+   "f": 48,
+   "tick": 96,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.198
+  },
+  {
+   "f": 49,
+   "tick": 98,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.198
+  },
+  {
+   "f": 50,
+   "tick": 100,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.198
+  },
+  {
+   "f": 51,
+   "tick": 102,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.21651
+  },
+  {
+   "f": 52,
+   "tick": 104,
+   "action": "idle",
+   "variant": 0,
+   "lineId": "C6.21",
+   "jaw": 0.25759
+  }
+ ],
+ "instantRule": "the action \"laugh\" (50 frames)",
+ "instant": {
+  "f": 46,
+  "tick": 92,
+  "action": "laugh",
+  "variant": 1,
+  "lineId": "C6.21",
+  "jaw": 0.35537
+ },
+ "jawOfThePool": {
+  "least": 0,
+  "greatest": 0.35537,
+  "framesAtTheGreatest": 1,
+  "firstFrameOfThePool": 2,
+  "lastFrameOfThePool": 51
+ },
+ "frame": {
+  "index": 46,
+  "tick": 92
+ },
+ "setup": {
+  "aim": [
+   -0.7625,
+   1.225,
+   0.072
+  ],
+  "rowsOfParts1And2": 882
+ },
+ "eye": [
+  -0.1471,
+  1.2,
+  1.0355
+ ],
+ "depth": {
+  "drawsOfTheHeadInTheStill": 1,
+  "theHookIsBack": true,
+  "context": {
+   "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+   "renderer": "WebKit WebGL",
+   "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "attributes": {
+    "depth": true,
+    "stencil": false,
+    "antialias": false,
+    "alpha": false
+   },
+   "drawingBuffer": [
+    1080,
+    1080
+   ]
+  },
+  "draws": [
+   {
+    "n": 1,
+    "glErrorBefore": 0,
+    "bound": {
+     "aFramebufferIsBoundForDrawing": true,
+     "theReadOneIsTheSame": true
+    },
+    "ofTheBoundFramebuffer": {
+     "DEPTH_BITS": 24,
+     "STENCIL_BITS": 0,
+     "SAMPLES": 4,
+     "SAMPLE_BUFFERS": 1,
+     "viewport": [
+      0,
+      0,
+      1080,
+      1080
+     ]
+    },
+    "depthState": {
+     "test": true,
+     "func": "LEQUAL (515)",
+     "write": true,
+     "range": [
+      0,
+      1
+     ],
+     "clearValue": 1,
+     "polygonOffsetFill": false,
+     "polygonOffsetFactor": -1,
+     "polygonOffsetUnits": -1,
+     "alphaToCoverage": false,
+     "cullFace": true,
+     "cullFaceMode": "BACK (1029)",
+     "frontFace": "CCW (2305)"
+    },
+    "attachments": {
+     "depth": {
+      "kind": "RENDERBUFFER (36161)",
+      "depthSize": 24,
+      "componentType": "UNSIGNED_NORMALIZED (35863)",
+      "renderbuffer": {
+       "internalFormat": "DEPTH_COMPONENT24 (33190)",
+       "depthSize": 24,
+       "stencilSize": 0,
+       "samples": 4,
+       "width": 1080,
+       "height": 1080
+      },
+      "theRenderbufferBindingPutBack": true
+     },
+     "stencil": {
+      "kind": "NONE (0)"
+     },
+     "colour0": {
+      "kind": "RENDERBUFFER (36161)",
+      "redSize": 16,
+      "componentType": "FLOAT (5126)",
+      "renderbuffer": {
+       "internalFormat": "RGBA16F (34842)",
+       "depthSize": 0,
+       "stencilSize": 0,
+       "samples": 4,
+       "width": 1080,
+       "height": 1080
+      },
+      "theRenderbufferBindingPutBack": true
+     }
+    },
+    "target": {
+     "width": 1080,
+     "height": 1080,
+     "samples": 4,
+     "depthBuffer": true,
+     "stencilBuffer": false,
+     "depthTexture": false,
+     "textureType": 1016,
+     "textureFormat": 1023
+    },
+    "threeHolds": {
+     "keys": [
+      "__webglFramebuffer",
+      "__webglMultisampledFramebuffer",
+      "__webglColorRenderbuffer",
+      "__webglDepthRenderbuffer",
+      "__webglDepthbuffer"
+     ],
+     "theBoundIsItsMultisampledFramebuffer": true,
+     "theBoundIsItsPlainFramebuffer": false,
+     "theDepthAttachmentIsItsDepthRenderbuffer": true
+    },
+    "camera": {
+     "type": "PerspectiveCamera",
+     "near": 0.05,
+     "far": 60,
+     "projection10": -1.00166806,
+     "projection14": -0.100083403,
+     "reversedDepth": false
+    },
+    "renderer": {
+     "logarithmicDepthBuffer": false,
+     "reversedDepthBuffer": false,
+     "maxSamples": 4
+    },
+    "glErrorAfter": 0
+   }
+  ]
+ },
+ "headAsks": [
+  "/assets/men/vince-head.rough.glb"
+ ],
+ "sound": [
+  {
+   "path": "/audio/opus/voice/B2.r01.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/D1.r01.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/D1.r03.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/D2.r02.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  },
+  {
+   "path": "/audio/opus/voice/D2.106.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.01.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  },
+  {
+   "path": "/audio/opus/voice/F1.02.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  },
+  {
+   "path": "/audio/opus/voice/F1.04.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.03.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.05.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  },
+  {
+   "path": "/audio/opus/voice/F1.06.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  },
+  {
+   "path": "/audio/opus/voice/F1.08.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  },
+  {
+   "path": "/audio/opus/voice/F1.16.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  },
+  {
+   "path": "/audio/opus/voice/G5.r01.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/C6.21.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/C8.r01.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/D2.r01.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/D2.r04.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.18.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.19.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.20.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.22.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.23.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.24.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.25.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.26.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.27.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.29.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/G5.r02.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/B6.r01.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/C10.r01.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/D1.r02.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.31.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.32.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.33.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.34.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.35.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.45.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  }
+ ],
+ "notes": [],
+ "seconds": 237
+}

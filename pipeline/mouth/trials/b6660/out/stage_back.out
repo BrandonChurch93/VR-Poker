@@ -1,0 +1,5 @@
+the clone: HEAD d3a519d4; status [?? pipeline/mouth/proofb29.mjs ]
+   rough head 3397200 B, sha256 b59581fc60e6c303bd4b9fd8b76795bac9d6bf40f496bfe723a383b9d8a00a54; film head 5451236 B, sha256 a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351
+   files on disk under public/audio: 1, 3722206 B; the list's blob 48219cb8 (the tip's 48219cb8)
+7:10:00 PM the end of stage back: root 2008 MB, /dev/shm 2386 MB
+exit 0
