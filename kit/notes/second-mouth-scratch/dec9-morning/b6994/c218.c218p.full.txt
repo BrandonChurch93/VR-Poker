@@ -1,0 +1,22 @@
+c218, the one start of B6994 (1), my tool that reads the page at the hold, label c218p. BEFORE at 6:44:35 AM: memory 7174 MB free; /tmp 3611 MB free; root 3611 MB free; /dev/shm 1 MB in use
+   the checks: process 0, label unused, the made tool dbdfa08c5e4b, no lay standing, run tree 4afd7ee6 with 0 status lines, my chain 584c93763383, npm's 24 logs as named, the two start gates:  all hold
+THE READ STARTS at 6:44:38 AM on tree bcbbbe7cec31e2bd19432646fd0917d77837c39b donnie film 1b847a62d9b9 rough 695d329a6621
+THE READ ENDED at 6:48:36 AM: rc 0, 241 s; status lines of the run tree at the draw's tree: 0
+the run tree put back by checkout: rc 0
+ENDED FROM OUTSIDE: (none, if nothing stands before this bracket)
+NPM'S LOGS: 24 names before, 26 after. NAMES GONE: 0 
+   new 2: 13_44_38 exec -- vite --port 33329 --strictPort --b, logs-max 1000; 13_45_07 exec -- vite --port 40691 --strictPort --b, logs-max 1000; 
+THE RUN TREE: HEAD 4afd7ee6; status lines 0
+PROCESSES LEFT of the draw's kind: 0
+THE WATCHER: lowest free disk 3467 MB at 6:46:38 AM; lowest free memory 4527 MB at 6:45:37 AM; highest use of /dev/shm 1 MB used at 6:44:35 AM; reads 224
+THE FILES KEPT: c218p.rough.json 62052 bytes; c218p.film.json 64348 bytes; 
+THE TOOL'S LINES (3 lines in the log; those that begin [c218], each cut at 700 letters):
+   [c218] rough, the tree's own head: read in 27784 ms; loop points 37; shapes set 17; the picture's right: point 2850 at px 909.9, 531.1, box x 904 to 913, y 530 to 535; skin 60; dark px of th
+   e mouth's piece 0 | the picture's left: point 2808 at px 759, 547, box x 756 to 765, y 546 to 551; hollow 18, skin 42; dark px of the mouth's piece 18
+   [c218] film, the tree's own head: read in 209605 ms; loop points 80; shapes set 17; the picture's right: point 2342 at px 912.1, 540.5, box x 906 to 915, y 540 to 545; hollow 38, skin 22; da
+   rk px of the mouth's piece 38 | the picture's left: point 1705 at px 762.1, 545.9, box x 759 to 768, y 545 to 550; hollow 27, skin 33; dark px of the mouth's piece 27
+   other lines of the log, the first 4: 
+AFTER at 6:48:39 AM: memory 7156 MB free; /tmp 3611 MB free; root 3611 MB free; /dev/shm 1 MB in use
+It is a read and calls nothing MET.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.

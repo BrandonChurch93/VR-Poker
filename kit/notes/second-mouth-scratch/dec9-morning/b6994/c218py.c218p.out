@@ -1,0 +1,60 @@
+c218.py: the hold by column from the files of label c218p. Parts: hollow 1, gums 2, lower teeth 3, tongue 4, upper teeth 6, skin 7. Dark is Lum under 40.
+Columns run left to right in the picture. Mark: B a column of the box, P the corner point's column (in the box), . outside the box.
+== film, the tree's own head; read in 209600 ms; loop points 80 ==
+film, the picture's right: point 2342 at px 912.1, 540.5 (column 912, row 541); box x 906 to 915, y 540 to 545. THE BOX AGAIN from the patch: hollow 38, skin 22, dark of the piece 38; the test's own: 
+   column         900 901 902 903 904 905 906 907 908 909 910 911 912 913 914 915 916 917 918 919 920 921
+   mark             .   .   .   .   .   .   B   B   B   B   B   B   P   B   B   B   .   .   .   .   .   .
+   hollow           6   6   6   6   6   6   6   6   6   6   6   6   2   0   0   0   0   0   0   0   0   0
+   skin             0   0   0   0   0   0   0   0   0   0   0   0   4   6   6   6   6   6   6   6   6   6
+   rest of piece    0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+   dark of piece    6   6   6   6   6   6   6   6   6   6   6   6   2   0   0   0   0   0   0   0   0   0
+   dark of skin     0   0   0   0   0   0   0   0   0   0   0   0   1   1   0   0   0   0   0   0   0   1
+   on the box's rows 540 to 545, outward is to the right: the opening's dark (dark px of the piece) ends at column 912, 0 columns: at the point; the hollow ends at column 912, 0 columns: at the point;
+   on any row of the patch (x 867 to 957, y 511 to 571) the hollow ends at column 912, rows 542 to 543 (2 px there), column 912, 0 columns: at the point; A SUM THAT CHANGES NOTHING, the box set from p
+   on any row of the patch (x 867 to 957, y 511 to 571) the piece ends at column 912, rows 542 to 543 (2 px there), column 912, 0 columns: at the point; A SUM THAT CHANGES NOTHING, the box set from px
+   the loop at the hold, 80 points: the picked point 2342 stands at px 912.1, 540.5; the loop's outermost point on the screen is point 2222 at px 913.7, 543.1 (1.6 px outward of the picked one, 2.6 px
+   A SUM THAT CHANGES NOTHING, the box set from the loop's outermost point at the hold: x 908 to 917, y 542 to 547: hollow 23, skin 37, rest of the piece 0, dark of the piece 23, dark of skin 1
+film, the picture's left: point 1705 at px 762.1, 545.9 (column 762, row 546); box x 759 to 768, y 545 to 550. THE BOX AGAIN from the patch: hollow 27, skin 33, dark of the piece 27; the test's own: d
+   column         753 754 755 756 757 758 759 760 761 762 763 764 765 766 767 768 769 770 771 772 773 774
+   mark             .   .   .   .   .   .   B   B   B   P   B   B   B   B   B   B   .   .   .   .   .   .
+   hollow           0   0   0   0   0   0   0   0   0   1   2   3   4   5   6   6   6   6   6   6   1   1
+   skin             6   6   6   6   6   6   6   6   6   5   4   3   2   1   0   0   0   0   0   0   3   1
+   rest of piece    0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   2   4
+   dark of piece    0   0   0   0   0   0   0   0   0   1   2   3   4   5   6   6   6   6   6   6   1   1
+   dark of skin     0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   1   0
+   on the box's rows 545 to 550, outward is to the left: the opening's dark (dark px of the piece) ends at column 762, 0 columns: at the point; the hollow ends at column 762, 0 columns: at the point; 
+   on any row of the patch (x 717 to 807, y 516 to 576) the hollow ends at column 760, rows 543 to 543 (1 px there), column 760, 2 outward of the point; A SUM THAT CHANGES NOTHING, the box set from px
+   on any row of the patch (x 717 to 807, y 516 to 576) the piece ends at column 760, rows 543 to 543 (1 px there), column 760, 2 outward of the point; A SUM THAT CHANGES NOTHING, the box set from px 
+   the loop at the hold, 80 points: the picked point 1705 stands at px 762.1, 545.9; the loop's outermost point on the screen is point 2343 at px 761.7, 541.7 (0.4 px outward of the picked one, 4.2 px
+   A SUM THAT CHANGES NOTHING, the box set from the loop's outermost point at the hold: x 759 to 768, y 541 to 546: hollow 45, skin 15, rest of the piece 0, dark of the piece 45, dark of skin 2
+== rough, the tree's own head; read in 27783 ms; loop points 37 ==
+rough, the picture's right: point 2850 at px 909.9, 531.1 (column 910, row 531); box x 904 to 913, y 530 to 535. THE BOX AGAIN from the patch: hollow 0, skin 60, dark of the piece 0; the test's own: d
+   column         898 899 900 901 902 903 904 905 906 907 908 909 910 911 912 913 914 915 916 917 918 919
+   mark             .   .   .   .   .   .   B   B   B   B   B   B   P   B   B   B   .   .   .   .   .   .
+   hollow           0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+   skin             6   6   6   6   6   6   6   6   6   6   6   6   6   6   6   6   6   6   6   6   6   6
+   rest of piece    0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+   dark of piece    0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+   dark of skin     0   0   0   0   0   0   0   0   0   0   0   1   1   2   2   2   3   3   4   4   5   5
+   on the box's rows 530 to 535, outward is to the right: the opening's dark (dark px of the piece) ends at none; the hollow ends at none; the piece ends at column 891, 19 inward of the point
+   on any row of the patch (x 865 to 955, y 501 to 561) the hollow ends at column 907, rows 539 to 540 (2 px there), column 907, 3 inward of the point; A SUM THAT CHANGES NOTHING, the box set from px 
+   on any row of the patch (x 865 to 955, y 501 to 561) the piece ends at column 907, rows 539 to 540 (2 px there), column 907, 3 inward of the point; A SUM THAT CHANGES NOTHING, the box set from px 9
+   the loop at the hold, 37 points: the picked point 2850 stands at px 909.9, 531.1; the loop's outermost point on the screen is point 2795 at px 911.6, 539.5 (1.7 px outward of the picked one, 8.3 px
+   A SUM THAT CHANGES NOTHING, the box set from the loop's outermost point at the hold: x 906 to 915, y 538 to 543: hollow 6, skin 54, rest of the piece 0, dark of the piece 0, dark of skin 1
+rough, the picture's left: point 2808 at px 759, 547 (column 759, row 547); box x 756 to 765, y 546 to 551. THE BOX AGAIN from the patch: hollow 18, skin 42, dark of the piece 18; the test's own: dark
+   column         750 751 752 753 754 755 756 757 758 759 760 761 762 763 764 765 766 767 768 769 770 771
+   mark             .   .   .   .   .   .   B   B   B   P   B   B   B   B   B   B   .   .   .   .   .   .
+   hollow           0   0   0   0   0   0   0   0   0   0   0   0   2   4   6   6   6   6   6   6   6   6
+   skin             6   6   6   6   6   6   6   6   6   6   6   6   4   2   0   0   0   0   0   0   0   0
+   rest of piece    0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+   dark of piece    0   0   0   0   0   0   0   0   0   0   0   0   2   4   6   6   6   6   6   6   6   6
+   dark of skin     1   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+   on the box's rows 546 to 551, outward is to the left: the opening's dark (dark px of the piece) ends at column 762, 3 inward of the point; the hollow ends at column 762, 3 inward of the point; the 
+   on any row of the patch (x 714 to 804, y 517 to 577) the hollow ends at column 761, rows 541 to 544 (4 px there), column 761, 2 inward of the point; A SUM THAT CHANGES NOTHING, the box set from px 
+   on any row of the patch (x 714 to 804, y 517 to 577) the piece ends at column 761, rows 541 to 544 (4 px there), column 761, 2 inward of the point; A SUM THAT CHANGES NOTHING, the box set from px 7
+   the loop at the hold, 37 points: the picked point 2808 stands at px 759.0, 547.0; the loop's outermost point on the screen is point 2808 at px 759.0, 547.0 (-0.0 px outward of the picked one, 0.0 p
+   A SUM THAT CHANGES NOTHING, the box set from the loop's outermost point at the hold: x 756 to 765, y 546 to 551: hollow 18, skin 42, rest of the piece 0, dark of the piece 18, dark of skin 0
+Read only. Nothing started. Nothing deleted. It names no value for any file and calls nothing MET.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+(0 lines left out of 59; limit 70)

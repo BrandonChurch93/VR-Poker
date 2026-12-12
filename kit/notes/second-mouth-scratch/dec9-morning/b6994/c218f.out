@@ -1,0 +1,27 @@
+c218f: the test of the kept lay c213blay, sha256 ff1c142afa0f, 1185 lines
+THE LINES, each cut at 400 letters:
+151:import { describe, expect, it } from "vitest";
+152:import { spawn } from "node:child_process";
+153:import { createRequire } from "node:module";
+154:import fs from "node:fs";
+155:import path from "node:path";
+157:import { freePort } from "../tools/lib/page.mjs";
+159:const ROOT = path.resolve(import.meta.dirname, "..");
+163:const W = 1600;
+164:const H = 900;
+165:const SEAT_EYE = [0, 1.25, 0.898] as const;
+166:const AIM = [0.827, 1.26, 0] as const;
+167:const FOV = 26.3;
+790:const PART_NAMES = ["none of his head's draws", "hollow", "gums", "lower teeth", "tongue", "another draw of his head", "upper teeth", "skin"];
+791:const partsSaid = (by: number[]): string => by.map((n, i) => (n ? `${PART_NAMES[i]} ${n}` : "")).filter(Boolean).join(", ") || "none";
+990:const LAUGH_HOLD: Record<string, number> = { jawOpen: 0.6, mouthSmileLeft: 0.75, mouthSmileRight: 0.75, cheekSquintLeft: 0.5, cheekSquintRight: 0.5, mouthLowerDownLeft: 0.4, mouthLowerDownRight: 0.4, mouthUpperUpLeft: 0.22, mouthUpperUpRight: 0.22, browOuterUpLeft: 0.34, browOuterUpRight: 0.38, browInnerUp: 0.36 };
+991:const HOLD_DARK = 40;
+992:const HOLD_PIT_BAR = 0;
+993:const HOLD_LINE_BAR = 0;
+995:const PIECE_INDEX = [1, 2, 3, 4, 6];
+997:interface Pit { side: string; point: number; at: [number, number]; box: [number, number, number, number]; by: number[]; darkBy: number[]; darkPiece: number; leastLum: number; lumOfDarkPiece: number }
+998:interface Hold { loopPoints: number; shapesSet: number; pits: Pit[]; line: { box: [number, number, number, number]; columns: number; columnsWithALine: number; px: number; by: number[] } }
+Read only. No line changed. Nothing started. Nothing deleted. It meets nothing.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+(0 lines left out of 26; limit 40)
