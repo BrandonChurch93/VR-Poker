@@ -6355,3 +6355,39 @@ scratch_13409779_join_0743e0b4e.json.
 - SF3 (a GUESS from the NV read): on the points of full triangles
   the further-off point-frames stand over 0 (the smile pair alone:
   0).
+
+### Read SF, run 10:02 PM MT, written 10:02 PM MT
+
+MEASURED by reader e2b2a050f (unchanged), film ecafd11e against
+scratch 13409779, NOT FITTED, the smile pair and the mouthFrown pair
+alone at the 440 sets of weights the line files hold for them;
+record b6437/b6729_the_smile_pair_and_the_mouthfrown_pair_alone_at_
+every_weight_the_line_files_hold_film_ecafd11e_against_scratch_
+13409779_join_0743e0b4e.json. Heads read back: ecafd11e, 0ede6f9a,
+scratch 13409779. No draw; nothing made.
+
+- SF1 HELD (a CHECK): 29,607 frames read; 849 skin points of the
+  box; 744 on full triangles.
+- SF2 FELL (a GUESS): over all skin points of the box the further-
+  off point-frames stand at 17,073, not over 20,000 (the smile pair
+  alone: 12,798). The trial's own 838 (414).
+- SF3 HELD (a GUESS): on the points of full triangles further-off
+  point-frames 47 (the smile pair alone: 0); the trial's own 39.
+- So these four shapes alone hold 17,073 where the files' own 2,768
+  frames with the smile on and no viseme hold 6,038 (the two counts
+  are not of the same frames: this read takes in the frames where a
+  viseme stands too, laid without it). Why: NOT READ.
+- Read against his records by content (rg of "13409779" and "b6609"
+  under pipeline/heads/donnie outside second_builder, 9:01 PM: 0
+  files): none names the scratch.
+- Tally: 437 cells, 106 not held, 4 not judged.
+
+### B6776's one question, answered 10:02 PM MT
+
+The 2,768 are the frames that move the box where mouthSmileLeft or
+mouthSmileRight stands (byte over 0) and NO viseme stands: cells
+"smile 1-64, viseme 0" 1,819, "smile 65-128, viseme 0" 869 and
+"smile 129-192, viseme 0" 80 of record b6437/b6729_frames_by_the_
+smiles_weight_and_the_visemes_weight...json (summed by a line of my
+own, NOT a committed reader). MISS of mine: the 9:53 PM mail said
+"those 2,768 frames" and had not named the count before.
