@@ -335,3 +335,5 @@ Found, read against his records (none names the scratch):
 b6437/b6704_further_off_point_frames_by_the_least_height...json: 46 points on triangles under 0.05 mm hold 94,814 of 147,399 further-off point-frames.
 b6437/b6704_the_trials_own...json: on triangles 0.5 mm and over, the trial's own 15,464; mouthSmileRight's row carries 11,087 of his right's 11,274, mouthSmileLeft's 3,500 of 4,045.
 Next: the smile rows by weight, by file. Mail 8:44 PM.
+
+SENT 8:18 PM MT Dec 11 (the words above, 145 by wc -w).

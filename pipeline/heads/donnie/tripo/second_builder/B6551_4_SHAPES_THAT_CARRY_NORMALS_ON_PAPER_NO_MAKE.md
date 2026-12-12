@@ -5607,3 +5607,25 @@ carries 0. The reader is not changed; the key is to be read as
   TS record read that 19 shapes' own row at half weight leaves a
   named point further off by over 10.
 - Tally: 398 cells, 97 not held, 4 not judged. Wrong words 63.
+
+### Forecast SW, written 8:18 PM MT before the runs (reader NOT TRIED)
+
+Reader named_shapes_alone_at_every_weight_donnies_line_files_hold_
+for_them_off_by_point_on_two_files.py: no weight of my choosing; it
+lays the named shapes ALONE at every different set of bytes the 170
+line files hold for them. Film ecafd11e against scratch 13409779,
+join 0743e0b4e. Run 1: the smile pair. Run 2: the smile pair and
+the cheekSquint pair. Out: b6437/b6704_the_smile_pair_alone_at_
+every_weight_the_line_files_hold_film_ecafd11e_against_scratch_
+13409779_join_0743e0b4e.json and b6437/b6704_the_smile_pair_and_
+the_cheeksquint_pair_alone_at_every_weight_the_line_files_hold_
+film_ecafd11e_against_scratch_13409779_join_0743e0b4e.json.
+
+- SW1 (a GUESS from the OW read's five worst): the files hold the
+  smile pair at bytes 119 and 119 (0.467), and there, the pair
+  alone, the trial's own on full triangles is not 0.
+- SW2 (a GUESS): summed over the frames, the smile pair alone gives
+  over half of the OW read's 15,464 (over 7,732) as the trial's own
+  on full triangles.
+- SW3 (a GUESS): with the cheekSquint pair laid too (run 2) that
+  sum is larger than in run 1.
