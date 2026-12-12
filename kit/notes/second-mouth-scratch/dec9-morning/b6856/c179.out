@@ -1,0 +1,32 @@
+CONTROL: HELD
+CONTROLS at the 26 listed px: the same triangle as c160's front() at 26; G made stands from the page's G by at most 0.000 (mean 0.000) in thousandths of the world's unit
+CONTROLS, the dots with G made: +x end (7 px) base 0.582, trial stored 0.582, trial own 0.118, under the edge 0, 0, 6 (c172: 0.582, 0.582, 0.118; 0, 0, 6); low end (19 px) base 0.862, trial own 0.856 (c172: 0.862, 0.856)
+BLOCK, 5412 px (screen x 774..905, y 518..558): in front by depth: head 3124, teeth_upper 2288, teeth_lower 0, none of the three 0
+HEAD PX 3124: the dot under the low edge 0.20: base 0, trial stored 0, trial own 412. Mean dot: base 0.601, trial stored 0.601, trial own 0.496. Mean hfFelt: base 0.725, trial own 0.542
+UNDER THE EDGE by the trial's own and not by the base: 412 px (mean dot base 0.438, own 0.061). Under by the base and not by the trial's own: 0. Under by both: 0
+SHAPE jawOpen (weight 0.600): its step taken out, 0 of the 412 px stand over the edge again (mean dot 0.015); its step alone takes 0 px under that the base has over (mean dot over the head px 0.610)
+SHAPE mouthSmileLeft (weight 1.000): its step taken out, 412 of the 412 px stand over the edge again (mean dot 0.382); its step alone takes 329 px under that the base has over (mean dot over the head px 0.527)
+SHAPE mouthSmileRight (weight 1.000): its step taken out, 0 of the 412 px stand over the edge again (mean dot 0.051); its step alone takes 0 px under that the base has over (mean dot over the head px 0.607)
+SHAPE mouthLowerDownLeft (weight 1.000): its step taken out, 84 of the 412 px stand over the edge again (mean dot 0.146); its step alone takes 7 px under that the base has over (mean dot over the head px 0.588)
+SHAPE mouthLowerDownRight (weight 1.000): its step taken out, 0 of the 412 px stand over the edge again (mean dot 0.061); its step alone takes 0 px under that the base has over (mean dot over the head px 0.586)
+SHAPE mouthUpperUpLeft (weight 0.250): its step taken out, 52 of the 412 px stand over the edge again (mean dot 0.101); its step alone takes 4 px under that the base has over (mean dot over the head px 0.592)
+SHAPE mouthUpperUpRight (weight 0.250): its step taken out, 1 of the 412 px stand over the edge again (mean dot 0.060); its step alone takes 0 px under that the base has over (mean dot over the head px 0.594)
+SHAPE cheekSquintLeft (weight 0.750): its step taken out, 7 of the 412 px stand over the edge again (mean dot 0.065); its step alone takes 2 px under that the base has over (mean dot over the head px 0.600)
+SHAPE cheekSquintRight (weight 0.750): its step taken out, 0 of the 412 px stand over the edge again (mean dot 0.061); its step alone takes 0 px under that the base has over (mean dot over the head px 0.601)
+BAND box x 132..153: head px 574; under the edge base 0, trial stored 0, trial own 0; mean dot base 0.728, own 0.726; mean hfFelt base 0.726, own 0.726
+BAND box x 154..175: head px 532; under the edge base 0, trial stored 0, trial own 0; mean dot base 0.751, own 0.735; mean hfFelt base 0.818, own 0.818
+BAND box x 176..197: head px 470; under the edge base 0, trial stored 0, trial own 0; mean dot base 0.650, own 0.519; mean hfFelt base 0.887, own 0.680
+BAND box x 198..219: head px 468; under the edge base 0, trial stored 0, trial own 0; mean dot base 0.627, own 0.556; mean hfFelt base 0.938, own 0.831
+BAND box x 220..241: head px 529; under the edge base 0, trial stored 0, trial own 59; mean dot base 0.460, own 0.306; mean hfFelt base 0.620, own 0.199
+BAND box x 242..263: head px 551; under the edge base 0, trial stored 0, trial own 353; mean dot base 0.394, own 0.138; mean hfFelt base 0.417, own 0.050
+ROWS screen y 518..524: head px 924; under the edge base 0, trial own 159; mean dot base 0.656, own 0.520
+ROWS screen y 525..531: head px 924; under the edge base 0, trial own 161; mean dot base 0.681, own 0.535
+ROWS screen y 532..538: head px 630; under the edge base 0, trial own 92; mean dot base 0.699, own 0.594
+ROWS screen y 539..545: head px 7; under the edge base 0, trial own 0; mean dot base 0.314, own 0.314
+ROWS screen y 546..552: head px 90; under the edge base 0, trial own 0; mean dot base 0.311, own 0.311
+ROWS screen y 553..558: head px 549; under the edge base 0, trial own 0; mean dot base 0.310, own 0.310
+NOT READ: whether the page draws another thing in front of the head at a px; which px the page counts as skin. A sum on files, not a draw. It meets nothing.
+SECONDS by the tool's own count: 2.4
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+(0 lines left out of 31; limit 60)

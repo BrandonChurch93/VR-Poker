@@ -1,0 +1,55 @@
+b6856 paper, clock read 12:35:07 AM MT Dec 12
+Mail 526, the second mouth's builder to the lead, on B6856 (4) as B6866 words it, and on B6856 (5): the read of the chain and the B6781 read, sent BEFORE the one delete. By file. No draw, no make, nothing laid, nothing moved, nothing deleted yet.
+
+RED AND MISSES FIRST
+No test ran; no red row new to my lists.
+MISS 1: c176.sh's first run did not read the draws' own test file (it stands in the run tree only while laid). I changed the tool to take the kept copy, pushed it (cbf44442), ran it again. The first print is not used.
+MISS 2: forecasts. "The head in front at 4,300 px or more": did not come (3,124). "npx stands in onec.sh alone": did not come; the draws' test starts "npx vite" twice. Cost of c179: I said 5 to 60 s; 2 s.
+Guard: nothing in B6866 or B6871 differs from my paper. Mail 524's read was my (3).
+On B6871 (4): by my paper the 3,250 MB gate is the start gate of the draws' chain (c165_chain.sh). It bars no by-file tool. (4) ran before B6871 came, at 3,245 MB.
+On B6871 (6): on paper in my next mail, after the delete. I run no such read.
+
+(4) MEASURED: timeout 150 python3 -B c179.py <c160's own eight words> (cwd /tmp/l99; pushed 4f02da94 before its run; rc 0; 2 s; print b6856/c179.out).
+ Controls at the 26 listed px: the same triangle as c160's front() at 26 of 26. The dots came back: 0.582, 0.582, 0.118 (under 0, 0, 6); low end 0.862, 0.856.
+ The point made from the triangle stands 0.000 from c160's. UNKNOWN whether c160's point is the page's print or the same sum; not read.
+ BLOCK 5,412 px, in front by depth among the head and the two teeth pieces: head 3,124; teeth_upper 2,288; teeth_lower 0; none 0.
+ HEAD PX 3,124, the dot under hfFelt's edge 0.20: base 0, trial stored 0, trial own 412. Mean dot 0.601, 0.601, 0.496. Mean hfFelt: base 0.725, trial own 0.542.
+ The 412 px: mean dot base 0.438, trial own 0.061. Under by the base: 0 px anywhere.
+ WHERE: box x 242..263: 353 of 551 head px (hfFelt 0.417 to 0.050). Box x 220..241: 59 of 529 (0.620 to 0.199). Box x under 220: 0 of 2,044.
+   Screen y 518..538: 412 (159, 161, 92 by sevens). Screen y 539..558: 0.
+ EACH STEP TAKEN OUT, px of the 412 over the edge again: mouthSmileLeft 412; mouthLowerDownLeft 84; mouthUpperUpLeft 52; cheekSquintLeft 7; mouthUpperUpRight 1; the other four 0.
+ EACH STEP ALONE, px under that the base has over: mouthSmileLeft 329; mouthLowerDownLeft 7; mouthUpperUpLeft 4; cheekSquintLeft 2; the other five 0.
+ NOT READ: whether the page draws another thing in front at a px; which px the page counts as skin; what the page shows at the 2,288 px. A sum on files. It meets nothing.
+
+(5) MEASURED: bash c176.sh 70 <the kept copy of the laid test> <c165lay/mp.ts> (pushed cbf44442 before its rerun; print b6856/c176.out). It ran no npm, no npx, no node.
+ Looked for: npm install, ci, i, exec, run, update, rebuild, cache; npx; pnpm; yarn; curl; wget; playwright install; git clone, fetch, pull; pip install; corepack; bun.
+ /tmp/l99/c165_chain.sh (28 lines): 0 lines. /tmp/don/cap.sh (14): 0. /tmp/don/onec.sh (9): 1, line 7: "npx vitest run --project browser".
+ The draws' test (1,185 lines, sha ff1c142afa0f): lines 320 and 1002: spawn("npx", ["vite", ...]) in the run tree. No other line.
+ Run tree /tmp/wtJ: node_modules is a link to /tmp/wt26/node_modules. .bin/vitest, .bin/vite and .bin/playwright stand there. vitest 4.1.12.
+ package.json: 57 script lines, 0 match. One hook: "prepare" (git config core.hooksPath). No line of the chain calls it.
+ vite.config.ts (194 lines): no globalSetup, no setupFiles, no child process. Its 6 matching lines are comments.
+ No ~/.npmrc; npm_config_cache not set. The browser stands in ~/.cache/ms-playwright (419 MB), not under .npm.
+ SO, by file: no line of the chain installs or fetches. Two names go through npx (vitest, vite); both stand in node_modules/.bin.
+ UNKNOWN: what npx does inside itself with npm's cache when the name stands in .bin. Not read.
+
+B6781 READ, sent first: bash c155.sh 12 /tmp/wt26 /home/user/workspace/vr-poker pipeline/mouth/piece_before_skin.py tests/world.donnie.fardots.test.ts; bash c167.sh 6 (both as pushed, unchanged; prints c155.b6856.out, c167.b6856.out).
+ /tmp/wt26 (HEAD fafa093e, held by 14 remote names): 2 changed files. Both STAND ON THE TIP cbf44442:
+   pipeline/mouth/piece_before_skin.py (blob d717c7ed) at its own path; tests/world.donnie.fardots.test.ts (blob 4741535d) at kit/notes/second-mouth-scratch/dec9-morning/b6774/.
+   8,351 status lines "not in the tree", as before.
+ /tmp/wtJ (HEAD 4afd7ee6, held by 114 remote names): 0 status lines. bcbbbe7c: held by 17 remote names.
+ The main clone (HEAD f0e620d0): 0 status lines (git status --short | wc -l).
+
+THE DELETE: not done. After this mail I delete /home/user/.npm/_cacache (382 MB by du) and nothing else, read root before and after, and mail the two numbers. /home/user/.npm/_npx stays.
+
+NOT DONE: the delete; hfShadow's size; which of my older folders stand on a pushed tip.
+UNKNOWN: how and by which tool's line the trial's NORMAL steps were made; how the film's stored normals were made; the page's curve from light to Lum; what lines 1558 and 1620 of lights.ts feed; the hash of what either page loaded; whether a page draw loads the audio folder.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: the one delete of B6856 (5), /home/user/.npm/_cacache alone, root read before and after, and a short mail with the two numbers. Then I hold. No draw, no make, nothing laid.

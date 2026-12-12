@@ -1,0 +1,52 @@
+PATTERN for an install or a fetch: npm +(install|ci|i|exec|run|update|rebuild|cache)|npx|pnpm|yarn|curl|wget|playwright +install|git +(clone|fetch|pull)|pip3? +install|corepack|(^|[^a-z])bunx? 
+FILE /tmp/l99/c165_chain.sh: 28 lines, sha256 b152ec7e7d92; lines that match: 0
+   scripts it names: /tmp/don/cap.sh /tmp/lay/tests/world.donnie.mouthpage.test.ts c165_chain.sh onec.sh t17_chain.sh 
+FILE /tmp/don/cap.sh: 14 lines, sha256 6729a7cd884c; lines that match: 0
+   scripts it names: /tmp/don/onec.sh cap.sh onec.sh 
+FILE /tmp/don/onec.sh: 9 lines, sha256 3e9c4a039c94; lines that match: 1
+   7:env $ENVV npx vitest run --project browser "$@" --reporter=verbose 2>&1 | sed -u -E 's/\x1b\[[0-9;]*m//g' >> $L
+   scripts it names: oneb.sh onec.sh 
+RUN TREE /tmp/wtJ: HEAD 4afd7ee6; node_modules is /tmp/wt26/node_modules
+   node_modules/.bin/vitest: there, to /tmp/wt26/node_modules/vitest/vitest.mjs
+   node_modules/.bin/playwright: there, to /tmp/wt26/node_modules/playwright/cli.js
+   node_modules/.bin/vite: there, to /tmp/wt26/node_modules/vite/bin/vite.js
+   node_modules/vitest/package.json: "version":"4.1.12"
+PACKAGE.JSON of the run tree: script lines 57; lines that match the pattern: 0; pre or post hooks: 1
+   3:    "prepare": "git config core.hooksPath tools/hooks 2>/dev/null || true",
+CONFIG vite.config.ts: 194 lines; lines with globalSetup or setupFiles: 0; with a child process: 0; that match the pattern: 6
+   27://   npx vitest run --project unit tests/world.       runs the world's unit files WITHOUT the four
+   28://   npx vitest run --project browser tests/world.    runs the four and tests/world.sal.bodymask, one at a time
+   69://   npx vitest run --project unit tests/men.cuts.test.ts      runs the file, in `unit`, as before
+   70://   npx vitest run tests/scene.sal.                           runs Sal's files, each once, in `unit`
+   71://   npx vitest run --project nights                           runs the 28, one at a time
+   72://   npx vitest run --project unit                             runs the unit files WITHOUT the 28
+TEST FILES under tests/ with a child process: 45 of 586; of those, files that match the pattern: 8
+   tests/hands.buycard.test.ts:285:              hand.curl,
+   tests/hands.buycard.test.ts:293:                jointsOf(side, hand.wrist, hand.pinch, hand.curl),
+   tests/livesound.deal.test.ts:154:describe("the deal: the table of the proof (npm run sound:dealtable)", () => {
+   tests/livesound.deal.test.ts:396:  it("the script that measures the marks (npm run sound:dealmark) gives the same numbers and faults none", async () => {
+   tests/livesound.listcheck.test.ts:2:// `npm run sound:listcheck` runs the page's own reading of the sound list (readManifest, the
+   tests/livesound.listread.test.ts:5:// and that the night `npm run sound:nightguard` makes is the page's by default (seed 2 ends in tick 71,388)
+   tests/men.pacedmix.test.ts:297:      expect(readFileSync(armsFile(man), "utf8") === now, `${man}: src/scenes/${man}/built/arms.json against npx tsx src/scenes/me
+   tests/scene.sal.serve.test.ts:44:    left: { tracked: false, wrist: { p: [-0.2, 0.9, 0.6], q: [0, 0, 0, 1] }, pinch: 0, curl: [0, 0, 0, 0, 0], joints: null },
+   tests/scene.sal.serve.test.ts:45:    right: { tracked: false, wrist: { p: [0.2, 0.9, 0.6], q: [0, 0, 0, 1] }, pinch: 0, curl: [0, 0, 0, 0, 0], joints: null },
+   tests/scene.sal.serve.test.ts:818:                // wrap or pinch: fingers must curl closed relative to bind pose.
+   tests/sound.shoprisk.test.ts:78:    for (const word of ["fetch(", "curl", "HTTPS_PROXY", "child_process", "api.mjs"]) expect(text.includes(word), word).toBe(fals
+   tests/table.built.test.ts:78:  it("have no stand-in call left in the table's source (what `npm run parts` reads)", () => {
+THE DRAWS' LAID TEST /tmp/l99/c165lay/laid.after/tests/world.donnie.mouthpage.test.ts: 1185 lines, sha256 ff1c142afa0f; with a child process: 3; that match the pattern: 2; import lines from outside th
+   152:import { spawn } from "node:child_process";
+   320:  const srv = spawn("npx", ["vite", "--port", String(port), "--strictPort", "--bypass-lock"], { cwd: ROOT, stdio: "ignore", detached: true });
+   1002:  const srv = spawn("npx", ["vite", "--port", String(port), "--strictPort", "--bypass-lock"], { cwd: ROOT, stdio: "ignore", detached: true });
+   imports: from "node:child_process" from "node:fs" from "node:module" from "node:path" from "vitest" 
+
+THE DRAWS' LAID TEST /tmp/l99/c165lay/mp.ts: 1185 lines, sha256 ff1c142afa0f; with a child process: 3; that match the pattern: 2; import lines from outside the tree (node: or a bare name): 5
+   152:import { spawn } from "node:child_process";
+   320:  const srv = spawn("npx", ["vite", "--port", String(port), "--strictPort", "--bypass-lock"], { cwd: ROOT, stdio: "ignore", detached: true });
+   1002:  const srv = spawn("npx", ["vite", "--port", String(port), "--strictPort", "--bypass-lock"], { cwd: ROOT, stdio: "ignore", detached: true });
+   imports: from "node:child_process" from "node:fs" from "node:module" from "node:path" from "vitest" 
+
+NPM'S CACHE: ~/.npmrc not there; npm_config_cache in my shell: not set; /home/user/.npm/_cacache 382 MB; /home/user/.npm/_npx 93 MB
+THE BROWSER: /home/user/.cache/ms-playwright 419 MB, folders 3 (not under .npm)
+ROOT free 3245 MB; memory free 7161 MB
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's
+(0 lines left out of 51; limit 70)
