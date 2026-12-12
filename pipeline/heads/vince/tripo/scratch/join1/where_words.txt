@@ -1,0 +1,34 @@
+where_words.txt -- THE RULE, THE SIZE, THE FORECAST AND THE BOUND of ONE run by sums (the lead's B7125 (2)): where on the upper
+teeth the two tiers' form differs at the row's lines, on the placed pair. Written Dec 12 after the clock read 11:47:24 AM MT by
+Vince's head's second builder, and pushed before the tool's file (where_sum.py) is written. Nothing is started by this file.
+Nothing drawn, nothing made, no file written by the tool but its print. The film file is 9,989,532 B (spare 10,468 B); the two
+placed files are opened for reading only.
+
+THE RULE, written before the run. The lines are teeth_sum.py's (c): 13 places of the inner end, 11 tenths of the laugh's rise,
+the row's eye, the file's ring and 1.05 mm, each tier's toothpick: four sets of 143. A line is "the film's alone" when it meets
+the film's upper teeth (all-teeth_upper triangles, as the face poses them) and not the rough's.
+ (a) For every such line: the film's triangle of the first meeting and the MET PLACE on it. Printed per set: the box of the met
+     places (x, y, z, mm, the file's frame; y up, z front, the toothpick on +x).
+ (b) BY TOOTH ALONG THE ARCH, two ways, since the file names no tooth: (i) by PIECE: the film's upper teeth's triangles are
+     joined into pieces by shared points (a piece may be one tooth, several, or all; the print says how many pieces each tier
+     has and their sizes); for each piece met: its triangles, its box's middle, the lines that meet it. (ii) by ANGLE: the angle
+     of the met place about the middle of the film's upper teeth's box, in the x-z plane, 0 degrees straight to the front (+z),
+     growing toward +x, in bins of 10 degrees; lines per bin.
+ (c) HOW FAR THE ROUGH'S SURFACE STANDS: from each met place the nearest place on the rough's upper teeth (on a triangle, as
+     teeth_sum.py's (b) reads it, the rough as the face poses it at that tenth): the distance (mean, median, greatest, mm) and
+     the line from the met place to it by x, y, z (mean). Per set, per piece and per bin.
+A limit said before: pieces are by shared points; where the file doubles a point on a seam, one tooth may read as two pieces.
+
+THE SIZE against the guard's cap of 3,000,000 kB (a SUM, not measured): the two files' arrays as in teeth_sum.py; under 150 MB.
+Root 0 MB (within 1 MB); /dev/shm the print alone, under 1 MB.
+
+THE FORECAST (written before the tool exists; not reworded after). One run. By the lead's B7125 (2) a fallen line stops what
+builds on it and not his (3) or (4).
+ W1 the control: the lines "the film's alone" number as teeth_sum.print.txt's: 25 and 21 with the rough's toothpick (the file's
+    ring, 1.05 mm), 27 and 29 with the film's.
+ W2 every met place lies on the toothpick's side: its x between +5 and +35 mm.
+ W3 at the met places the rough's surface stands further off than the surfaces do over all: the mean distance is 1.0 mm or more
+    in each of the four sets (over all it read 0.549 mm from the film's points).
+ W4 the rough's nearest place lies toward -x of the met place: the mean x of the line from the met place to it is negative in
+    each of the four sets.
+ W5 the bound 30 s; 2 to 10 s expected.
