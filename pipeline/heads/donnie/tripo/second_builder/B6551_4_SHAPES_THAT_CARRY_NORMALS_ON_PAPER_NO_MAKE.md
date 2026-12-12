@@ -3388,3 +3388,24 @@ paper; nothing in his records bears on it.
   number wrong; the rule (add with a tool, never by hand) was
   not kept.
 Forecasts in all: 283 cells, 70 not held, 2 not judged.
+
+## Point by point at three other faces: FORECAST (6:05 PM MT)
+
+Speech holds jawOpen at part weights; the rows are straight
+lines in the weight. His reader's records on the scratch hold
+three other faces (jawOpen alone at 0.6: 24 of 799 over 10
+degrees in the box; the smile's pair alone at 1: 11; his
+laugh's peak: 294); on ecafd11e those three have no record of
+his reader yet. First his reader shape_normals.py, not changed,
+on ecafd11e at the three faces (shapes and names taken from the
+scratch's records; --report into b6437/), then my reader of
+942c80bc8, not changed, beside each pair. Read-only; not a
+draw; TIER film; both NOT FITTED. Forecast:
+- JF1: his reader on ecafd11e, over 10 degrees in the box of
+  799: jawOpen alone at 0.6: 150 to 500; the smile's pair alone
+  at 1: 300 to 700; his laugh's peak: 650 to 730.
+- JF2: my reader, points of the box further off on the scratch
+  by over 10 degrees: jawOpen alone at 0.6: 0 to 5; the smile's
+  pair alone: 0 to 5; his laugh's peak: 20 to 60.
+- JF3: outside the box, at each of the three, none differs by
+  over a hundredth of a degree.
