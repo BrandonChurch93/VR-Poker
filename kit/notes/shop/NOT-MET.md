@@ -899,3 +899,17 @@ Nothing here is mended, named, offered or laid; no mend is opened (the lead's B6
   each line waits on the hands' builder's read or word, on a read of set things (ended by the lead's B6598 (3)),
   or on a longer read no one has asked.
 - FOUND, NOT MENDED, and RED BY NAME: as under mail 464, unchanged.
+
+## Brought up to mail 469 (written 5:38 PM MT, Dec 11, 2026, by the clock)
+
+- THE THREE GLASSES' LINE ("share 11 against 10"): searched by word over the 113 tips held, the branches'
+  names, the commit messages, my notes and main's PROGRESS as at 962190e2 (section 182). ORIGIN STILL UNKNOWN;
+  the words first stand in f9a298cf6 with no source beside them. One search over every commit was stopped
+  without an end.
+- THE TAKES NEVER HELD BY 3 s, the bottle rocket's and the flare's, both hands, by record (section 183): 27
+  starts (7 as the game served, 20 set). The thing over 1 mm from where it lay before the hold tick in 27 of 27.
+  HOW FAR THE HAND STOOD FROM THE THING AT 3 s: NOT ON PRINT in 27 of 27. Where the thing lay at 3 s: NOT ON
+  PRINT. What moved the thing: NOT READ (the hands' builder's cloth read).
+- THE LEAD'S READING OF THE TABLE (B6620 (2)): no word differs from the print; pushed and tipped are counted on
+  the tick before the hold tick, not at 3 s.
+- FOUND, NOT MENDED, and RED BY NAME: as under mail 464, unchanged.
