@@ -1,0 +1,3 @@
+K7210 AFTER tick 1010: stills (960, 1280) and (960, 1280); px differing in all 206 (over 8 in a channel: 184); inside the cut 206; outside it 0; they lie in x 601..676, y 462..501
+K7210 AFTER tick 1090: stills (960, 1280) and (960, 1280); px differing in all 219 (over 8 in a channel: 198); inside the cut 219; outside it 0; they lie in x 602..676, y 451..496
+K7210 AFTER pair 804x750: left the standing file, right the copy; above tick 1010, below tick 1090; the cut x 574..706, y 434..557, each px thrice; nothing drawn into it

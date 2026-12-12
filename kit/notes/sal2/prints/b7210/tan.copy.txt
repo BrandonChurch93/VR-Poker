@@ -1,0 +1,2 @@
+K7210 TAN rough.copy.t1010: tan px on the vest 29 (left of column 65: 7, right: 22; they lie in x 582..705, y 435..502); tan px on the wing 28 (15, 13); pale px 1609
+K7210 TAN rough.copy.t1090: tan px on the vest 29 (left of column 65: 7, right: 22; they lie in x 585..705, y 442..497); tan px on the wing 34 (17, 17); pale px 1967

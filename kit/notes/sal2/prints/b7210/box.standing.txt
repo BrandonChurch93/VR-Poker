@@ -1,0 +1,4 @@
+K7210 BOX rough.standing.t1010: mark px on the vest: picture's right field (x 664..682, y 483..503) 11 of 343; picture's left field (x 597..615, y 483..503) 16 of 343; both 27
+K7210 BOX rough.standing.t1090: mark px on the vest: picture's right field (x 664..682, y 478..498) 16 of 343; picture's left field (x 596..614, y 478..498) 20 of 343; both 36
+K7210 BOX film.t1010: mark px on the vest: picture's right field (x 663..681, y 484..504) 0 of 343; picture's left field (x 598..616, y 484..504) 0 of 343; both 0
+K7210 BOX film.t1090: mark px on the vest: picture's right field (x 664..682, y 479..499) 0 of 343; picture's left field (x 597..615, y 479..499) 0 of 343; both 0

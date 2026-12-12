@@ -1,0 +1,26 @@
+# B7210 (3), second rule: px of each wing standing over its own smoothed upper edge by more than 1 px.
+import json, numpy as np
+from PIL import Image
+def wing(pale, seed):
+    h, w = pale.shape; y, x = seed
+    if not pale[y, x]:
+        ys, xs = np.nonzero(pale[y - 6:y + 7, x - 6:x + 7]); assert len(ys), 'no pale px by the seed'
+        k = np.argmin((ys - 6) ** 2 + (xs - 6) ** 2); y, x = y - 6 + ys[k], x - 6 + xs[k]
+    m = np.zeros_like(pale); st = [(y, x)]; m[y, x] = True
+    while st:
+        cy, cx = st.pop()
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            ny, nx = cy + dy, cx + dx
+            if 0 <= ny < h and 0 <= nx < w and pale[ny, nx] and not m[ny, nx]: m[ny, nx] = True; st.append((ny, nx))
+    return m
+def read(f, pts, tag):
+    a = np.asarray(Image.open(f).convert('RGB')).astype(int); r, g, b = a[:, :, 0], a[:, :, 1], a[:, :, 2]
+    pale = ((r >= 200) & (g >= 150) & (b >= 110))[434:557, 574:706]; o = []
+    for (x, y), s in zip(pts, (1, -1)):
+        m = wing(pale, (int(round(y)) - 15 - 434, int(round(x)) + 8 * s - 574)); cols = np.flatnonzero(m.any(axis=0)); top = np.array([np.argmax(m[:, c]) for c in cols])
+        sm = np.array([np.median(top[max(0, i - 7):i + 8]) for i in range(len(top))]); over = np.maximum(0, np.floor(sm - top - 1)).astype(int)
+        o.append((int(over.sum()), int((over > 0).sum()), int(over.max()) if len(over) else 0, int(m.sum()), len(cols)))
+    print('K7210 PATCH2 %s: px standing over the smoothed upper edge by more than 1 px: the picture\'s right wing %d (in %d of %d columns, the tallest %d px; the wing %d pale px); the picture\'s left wing %d (in %d of %d columns, the tallest %d px; the wing %d pale px)' % (tag, o[0][0], o[0][1], o[0][4], o[0][2], o[0][3], o[1][0], o[1][1], o[1][4], o[1][2], o[1][3]))
+F = {k['tick']: k for k in json.load(open('/dev/shm/b7190/R/film.json'))['kept']}; R = {k['tick']: k for k in json.load(open('/dev/shm/b7180/R/mid.json'))['kept']}
+for t in (1010, 1090): read('/dev/shm/b7190/R/S.t%d.film.png' % t, [p['px'] for p in F[t]['pts']], 'film.t%d' % t)
+read('/dev/shm/b7180/R/S.mid2.t1010.rough.png', [p['px'] for p in R[1010]['pts']], 'rough.t1010'); read('/dev/shm/b7180/R/S.mid3.t1090.rough.png', [p['px'] for p in R[1090]['pts']], 'rough.t1090')

@@ -1,0 +1,19 @@
+#!/bin/bash
+# B7210 (2): ONE rough page start with the throwaway copy served, stills at ticks 1010 and 1090; bound 150 s.   mc.sh
+
+cd /home/user/workspace/vr; S=/tmp/k/b6013/state; O=/dev/shm/b7210/R; mkdir -p $O
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+disk() { df -m / | tail -1 | awk '{print $4}'; }
+st() { echo "$* | status $(git status --short | wc -l) disk $(disk) $(now)" >> $S; }
+[ -z "$(git status --short)" ] && [ "$(git rev-parse HEAD)" = ff16c96a485b0334fda4c5d30cebbd7f64983f07 ] || { st "B7210-c TREE NOT AT REST, no start"; echo NOSTART > $O/done; exit 1; }
+[ "$(pgrep -fc 'vitest|chrome|chromium|vite')" = 0 ] || { st "B7210-c ANOTHER PROCESS RUNS, stopped"; echo NOSTART > $O/done; exit 1; }
+mem() { free -m | awk 'NR==2{print $7}'; }
+[ "$(mem)" -lt 1640 ] && { st "B7210-c NOT DRAWN: memory under 1640"; echo NOSTART > $O/done; exit 1; }
+[ "$(disk)" -lt 1640 ] && { st "B7210-c NOT DRAWN: disk under 1640"; echo NOSTART > $O/done; exit 1; }
+st "B7210-c START on $(git rev-parse HEAD)"
+b=$(disk); L=$O/low; echo $b > $L; mem > $O/mlow; t0=$(date +%s)
+( while :; do d=$(disk); [ "$d" -lt "$(cat $L)" ] && echo $d > $L; [ "$d" -lt 1600 ] && pkill -f midc.mjs; [ "$(mem)" -lt 1600 ] && pkill -f midc.mjs; mm=$(mem); [ "$mm" -lt "$(cat $O/mlow)" ] && echo $mm > $O/mlow; sleep 1; done ) & W=$!
+SEED=26 COPY=/dev/shm/b7210/men/sal-body.rough.glb timeout 150 node /dev/shm/b7210/midc.mjs $O > $O/copy.log 2>&1; e=$?; kill $W 2>/dev/null
+pkill -f "vite --port 4196" 2>/dev/null
+st "B7210-c rough night 26 with the throwaway copy, stills at ticks 1010 and 1090 EXIT $e, $(( $(date +%s) - t0 )) s, disk before $b low $(cat $L), memory low $(cat $O/mlow)"
+echo "DONE exit $e" > $O/done

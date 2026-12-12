@@ -1,0 +1,22 @@
+# B7210 (2): the tan px in the collar cut (x 574..706, y 434..557): on the vest, and on the wing. Rule set on the standing stills.
+# tan: r 140 or more, g 80 to 149, r minus b 50 or more, and not pale (pale: r 200, g 150, b 110 or more).
+# on the vest: of the 9x9 px about it, 60 in 100 or more are dark (r under 125 and g under 80).   on the wing: 60 in 100 or more are pale.
+import sys, numpy as np
+from PIL import Image
+def read(f, mask=None):
+    a = np.asarray(Image.open(f).convert('RGB')).astype(int); r, g, b = a[:, :, 0], a[:, :, 1], a[:, :, 2]
+    pale = (r >= 200) & (g >= 150) & (b >= 110); tan = (r >= 140) & (g >= 80) & (g <= 149) & (r - b >= 50) & ~pale; dark = (r < 125) & (g < 80)
+    def frac(m):
+        c = np.cumsum(np.cumsum(np.pad(m.astype(int), ((5, 4), (5, 4))), axis=0), axis=1)
+        return (c[9:, 9:] - c[:-9, 9:] - c[9:, :-9] + c[:-9, :-9]) / 81.0
+    onv = tan & (frac(dark) >= 0.6); onw = tan & (frac(pale) >= 0.6)
+    cut = (slice(434, 557), slice(574, 706))
+    v = onv[cut]; w = onw[cut]; p = pale[cut]
+    if mask: Image.fromarray((np.stack([v * 255, w * 255, p * 90], axis=2)).astype(np.uint8)).resize((396, 369), Image.NEAREST).save(mask)
+    ys, xs = np.nonzero(v)
+    return {'vest': int(v.sum()), 'vestL': int(v[:, :65].sum()), 'vestR': int(v[:, 65:].sum()), 'wing': int(w.sum()), 'wingL': int(w[:, :65].sum()), 'wingR': int(w[:, 65:].sum()), 'pale': int(p.sum()),
+            'box': ('x %d..%d, y %d..%d' % (xs.min() + 574, xs.max() + 574, ys.min() + 434, ys.max() + 434)) if len(xs) else 'none'}
+if __name__ == '__main__':
+    for nm, f in [a.split('=') for a in sys.argv[1:]]:
+        d = read(f, '/dev/shm/b7210/f/mask.%s.png' % nm)
+        print('K7210 TAN %s: tan px on the vest %d (left of column 65: %d, right: %d; they lie in %s); tan px on the wing %d (%d, %d); pale px %d' % (nm, d['vest'], d['vestL'], d['vestR'], d['box'], d['wing'], d['wingL'], d['wingR'], d['pale']))

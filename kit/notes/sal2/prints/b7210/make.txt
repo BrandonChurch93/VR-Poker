@@ -1,0 +1,9 @@
+K7210 MAKE side +x, the left wing: pieces 21 (3656 3665 3666 3667 3668 3669 3670 3671 3672 3673 3674 3675 3676 3677 3678 3679 3680 3681 3682 3683 3685), triangles 50, points 92
+K7210 MAKE side -x, the right wing: pieces 21 (4497 4506 4507 4508 4509 4510 4511 4512 4513 4514 4515 4516 4517 4518 4519 4520 4521 4522 4523 4524 4525), triangles 53, points 96
+K7210 MAKE wrote /dev/shm/b7210/men/sal-body.rough.glb: 4391260 bytes (committed 4391100), sha256 e55e798aa9d9d3450cd7c55852dba349f0dbfbb454d5a498d256f6b09266178a; committed sha256 0b7ed72fffc0728cd92891320435d749d93b72670f752c3facb3ee686acd3a55; the travel accessor holds min and max: True
+K7210 MAKE the binary part: same length True; bytes differing 2169; every differing byte lies in the travel values of a named point: True
+K7210 MAKE the JSON part: accessors differing [6282] (the travel accessor is 6282); all else the same: True
+K7210 MAKE by mesh: rest points the same True; corners the same True; colours the same True; uv the same True; points whose travel differs 188, all of them named True, all named among them True; their travel on the copy is the wing's own turn of 26 deg on 188 of 188
+K7210 MAKE other mesh sal_jacket: untouched by the bytes above: True
+K7210 MAKE for the record: pieces of the wing's tan (0.700, 0.452, 0.310) with triangles that the tie-colour gate sent with the knot, in the whole mesh: 60 (135 triangles); named and changed here: 42 (103 triangles); left with the knot: 18
+K7210 MAKE seconds 0.4

@@ -1,0 +1,33 @@
+K7210 rough sal_body: 7601 points, 2646 triangles, 4194 points in no triangle; index-joined pieces 4547 (of one triangle: 34; of one point alone: 4194)
+K7210 travel by point: left wing 821, right wing 842, chest 317, knot 1718, knot, blended by height 128, other 22, none 3753
+K7210 film sal_shirt: 8557 points, welded pieces 9; left wing 2202, right wing 2197, chest 848, static 3310 points
+K7210 pieces put to the vote 1988; my vote's class against the class the baked travel shows: the same on 1966, differing on 22
+K7210   differs: piece 785, 1 points, my vote [0, 0, 0, 1] -> none, travel ['other']
+K7210   differs: piece 788, 1 points, my vote [0, 0, 0, 1] -> none, travel ['other']
+K7210   differs: piece 792, 1 points, my vote [0, 0, 0, 1] -> none, travel ['other']
+K7210   differs: piece 799, 1 points, my vote [0, 0, 0, 1] -> none, travel ['other']
+K7210   differs: piece 800, 1 points, my vote [0, 0, 0, 1] -> none, travel ['other']
+K7210   differs: piece 806, 1 points, my vote [0, 0, 0, 1] -> none, travel ['other']
+K7210   differs: piece 831, 1 points, my vote [0, 0, 0, 1] -> none, travel ['other']
+K7210   differs: piece 832, 1 points, my vote [0, 0, 0, 1] -> none, travel ['other']
+K7210   differs: piece 833, 1 points, my vote [0, 0, 0, 1] -> none, travel ['other']
+K7210   differs: piece 834, 1 points, my vote [0, 0, 0, 1] -> none, travel ['other']
+K7210   differs: piece 835, 1 points, my vote [0, 0, 0, 1] -> none, travel ['other']
+K7210   differs: piece 838, 1 points, my vote [0, 0, 0, 1] -> none, travel ['other']
+K7210 pieces with no vote whose travel is not none: 1477 (['knot', 'knot, blended by height', 'none'], ['knot', 'knot, blended by height'], ['knot'], ['knot, blended by height'])
+K7210 +x point 6204 at rest (76.0, 943.2, 248.4) mm: its own piece 3534: 75 points, 80 triangles, travel ['left wing'], voted left wing, vote (left, right, chest, static) [75, 0, 0, 0]
+K7210 +x point 6204: other pieces with a point within 45 mm at rest: 111: dark, travel knot/knot, blended by height/none: 2; dark, travel none: 6; light, travel chest: 1; light, travel knot: 82; light, travel knot, blended by height: 16; light, travel knot/knot, blended by height: 2; light, travel left wing: 2
+K7210 +x point 6204: light pieces by it whose travel is not the wing's: 22 with triangles (87 triangles in all), 79 of points in no triangle (79 points; they draw nothing)
+K7210   GROUP 10 pieces, 18 triangles, 38 points; colour 0.700, 0.452, 0.310; travel knot; tie-coloured by the gate of lines 428 to 441: goes with the knot, no vote; nearest to the point 11.9 to 36.1 mm; y 951.8 to 985.6 mm, x 52.0 to 88.2 mm; had they been put to the vote, summed (left, right, chest, static) [38, 0, 0, 0], and 10 of the 10 pieces would have gone to this wing; pieces: 3665(2t) 3666(2t) 3667(2t) 3668(2t) 3679(2t) 3680(2t) 3681(2t) 3682(2t) 3683(1t) 3685(1t)
+K7210   GROUP 9 pieces, 18 triangles, 36 points; colour 0.700, 0.452, 0.310; travel knot, blended by height; tie-coloured by the gate of lines 428 to 441: goes with the knot, no vote; nearest to the point 0.0 to 9.4 mm; y 939.5 to 954.5 mm, x 69.6 to 82.8 mm; had they been put to the vote, summed (left, right, chest, static) [36, 0, 0, 0], and 9 of the 9 pieces would have gone to this wing; pieces: 3670(2t) 3671(2t) 3672(2t) 3673(2t) 3674(2t) 3675(2t) 3676(2t) 3677(2t) 3678(2t)
+K7210   GROUP 2 pieces, 14 triangles, 18 points; colour 0.700, 0.452, 0.310; travel knot/knot, blended by height; tie-coloured by the gate of lines 428 to 441: goes with the knot, no vote; nearest to the point 9.5 to 9.5 mm; y 949.0 to 1042.8 mm, x 3.0 to 70.6 mm; had they been put to the vote, summed (left, right, chest, static) [18, 0, 0, 0], and 2 of the 2 pieces would have gone to this wing; pieces: 3656(12t) 3669(2t)
+K7210   GROUP 1 pieces, 37 triangles, 39 points; colour 0.700, 0.452, 0.310; travel chest; voted chest; nearest to the point 29.2 to 29.2 mm; y 951.2 to 1047.9 mm, x -220.5 to 220.5 mm; had they been put to the vote, summed (left, right, chest, static) [0, 0, 39, 0], and 0 of the 1 pieces would have gone to this wing; pieces: 2694(37t)
+K7210 -x point 7255 at rest (-76.0, 943.2, 248.4) mm: its own piece 4373: 77 points, 76 triangles, travel ['right wing'], voted right wing, vote (left, right, chest, static) [0, 77, 0, 0]
+K7210 -x point 7255: other pieces with a point within 45 mm at rest: 108: dark, travel knot/knot, blended by height/none: 1; dark, travel none: 6; light, travel chest: 1; light, travel knot: 80; light, travel knot, blended by height: 16; light, travel knot/knot, blended by height: 2; light, travel right wing: 2
+K7210 -x point 7255: light pieces by it whose travel is not the wing's: 22 with triangles (90 triangles in all), 77 of points in no triangle (77 points; they draw nothing)
+K7210   GROUP 10 pieces, 20 triangles, 40 points; colour 0.700, 0.452, 0.310; travel knot; tie-coloured by the gate of lines 428 to 441: goes with the knot, no vote; nearest to the point 11.9 to 36.1 mm; y 951.8 to 985.6 mm, x -88.2 to -52.0 mm; had they been put to the vote, summed (left, right, chest, static) [0, 40, 0, 0], and 10 of the 10 pieces would have gone to this wing; pieces: 4506(2t) 4507(2t) 4508(2t) 4509(2t) 4520(2t) 4521(2t) 4522(2t) 4523(2t) 4524(2t) 4525(2t)
+K7210   GROUP 9 pieces, 18 triangles, 36 points; colour 0.700, 0.452, 0.310; travel knot, blended by height; tie-coloured by the gate of lines 428 to 441: goes with the knot, no vote; nearest to the point 0.0 to 9.4 mm; y 939.5 to 954.5 mm, x -82.8 to -69.6 mm; had they been put to the vote, summed (left, right, chest, static) [0, 36, 0, 0], and 9 of the 9 pieces would have gone to this wing; pieces: 4511(2t) 4512(2t) 4513(2t) 4514(2t) 4515(2t) 4516(2t) 4517(2t) 4518(2t) 4519(2t)
+K7210   GROUP 2 pieces, 15 triangles, 20 points; colour 0.700, 0.452, 0.310; travel knot/knot, blended by height; tie-coloured by the gate of lines 428 to 441: goes with the knot, no vote; nearest to the point 5.4 to 9.5 mm; y 945.2 to 1042.1 mm, x -71.9 to -3.0 mm; had they been put to the vote, summed (left, right, chest, static) [0, 20, 0, 0], and 2 of the 2 pieces would have gone to this wing; pieces: 4497(13t) 4510(2t)
+K7210   GROUP 1 pieces, 37 triangles, 39 points; colour 0.700, 0.452, 0.310; travel chest; voted chest; nearest to the point 35.8 to 35.8 mm; y 951.2 to 1047.9 mm, x -220.5 to 220.5 mm; had they been put to the vote, summed (left, right, chest, static) [0, 0, 39, 0], and 0 of the 1 pieces would have gone to this wing; pieces: 2694(37t)
+K7210 film sal_waistcoat by the file: 2288 points, 3256 triangles
+K7210 seconds 3.2

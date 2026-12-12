@@ -1,0 +1,131 @@
+# B7210 (1): by file: the index-joined pieces of rough's sal_body by the wing's own points 6204 and 7255, the class their baked travel shows,
+# and the vote of scripts/add-sal-collar-yield.mts lines 476 to 490 made again against the film shirt's shells. Reads only.
+import sys, json, struct, time, numpy as np
+sys.argv = [sys.argv[0], 'lib']
+exec(open('/dev/shm/b7062/t/r.b7062.py').read().split("\nif MODE == 'i':")[0].replace('K7062 ', 'K7210 '))
+def comps(n, idx, pos=None):
+    par = list(range(n))
+    def find(a):
+        while par[a] != a:
+            par[a] = par[par[a]]; a = par[a]
+        return a
+    def un(a, b):
+        ra, rb = find(a), find(b)
+        if ra != rb: par[ra] = rb
+    if pos is not None:
+        seen = {}
+        key = np.floor(pos * 1e4 + 0.5).astype(np.int64)
+        for i in range(n):
+            k = (int(key[i, 0]), int(key[i, 1]), int(key[i, 2]))
+            if k in seen: un(seen[k], i)
+            else: seen[k] = i
+    t = idx.reshape(-1, 3)
+    for a, b, c in t:
+        un(int(a), int(b)); un(int(b), int(c))
+    root = np.array([find(i) for i in range(n)])
+    return root
+def knot(p):
+    o = np.array([0, 0.956, 0.220]); u = np.array([1.0, 0, 0]); a = -26 * np.pi / 180; r = p - o; c, s = np.cos(a), np.sin(a)
+    q = o + r * c + np.cross(u, r) * s + np.outer(r @ u, u) * (1 - c)
+    return q + np.array([0, -0.018, -0.017])
+R = mesh(COM + 'sal-body.rough.glb', 'sal_body'); P = R['pos'].astype(np.float32).astype(np.float64); D = R['d']; col = R['col']; idx = R['idx']; n = len(P); tri = idx.reshape(-1, 3)
+root = comps(n, idx); ids, inv = np.unique(root, return_inverse=True); nc = len(ids)
+refs = np.bincount(idx, minlength=n)
+out('rough sal_body: %d points, %d triangles, %d points in no triangle; index-joined pieces %d (of one triangle: %d; of one point alone: %d)' % (n, len(tri), int((refs == 0).sum()), nc, int(sum(1 for k in range(nc) if (inv == k).sum() == 3)), int(sum(1 for k in range(nc) if (inv == k).sum() == 1))))
+# the class the travel shows, per point
+TOL = 2e-5
+dLW = turn(P, 1) - P; dRW = turn(P, -1) - P; dCH = np.tile(np.array([0, -0.016, -0.016]), (n, 1)); dKN = knot(P) - P
+lab = np.full(n, 'other', dtype=object)
+lab[np.abs(D).max(axis=1) == 0] = 'none'
+for nm, d in (('left wing', dLW), ('right wing', dRW), ('chest', dCH), ('knot', dKN)):
+    lab[(np.abs(D - d).max(axis=1) <= TOL) & (lab == 'other')] = nm
+yy = P[:, 1]; tb = np.clip((yy - 0.895) / 0.061, 0, 1); wb = tb * tb * (3 - 2 * tb)
+lab[(np.abs(D - dKN * wb[:, None]).max(axis=1) <= TOL) & (lab == 'other') & (yy > 0.895) & (yy < 0.956)] = 'knot, blended by height'
+out('travel by point: ' + ', '.join('%s %d' % (k, int((lab == k).sum())) for k in ('left wing', 'right wing', 'chest', 'knot', 'knot, blended by height', 'other', 'none')))
+# the film shirt's shells
+F = mesh(COM + 'sal-body.film.glb', 'sal_shirt'); FP = F['pos'].astype(np.float32).astype(np.float64); fn = len(FP)
+froot = comps(fn, F['idx'], FP); fids, finv = np.unique(froot, return_inverse=True)
+cl = {'LW': [], 'RW': [], 'CH': [], 'ST': []}; cnt = {'LW': 0, 'RW': 0, 'CH': 0, 'ST': 0}
+for k in range(len(fids)):
+    v = np.flatnonzero(finv == k); p = FP[v]; m = len(v)
+    if m > 1500 and p[:, 0].min() > 0: c = 'LW'
+    elif m > 1500 and p[:, 0].max() < 0: c = 'RW'
+    elif 700 <= m <= 1000 and p[:, 1].min() < 0.90 and p[:, 2].max() > 0.20: c = 'CH'
+    else: c = 'ST'
+    cl[c].append(p); cnt[c] += m
+cl = {k: (np.concatenate(v) if v else np.zeros((0, 3))) for k, v in cl.items()}
+out('film sal_shirt: %d points, welded pieces %d; left wing %d, right wing %d, chest %d, static %d points' % (fn, len(fids), cnt['LW'], cnt['RW'], cnt['CH'], cnt['ST']))
+def md2(p, cloud):
+    if len(cloud) == 0: return np.full(len(p), np.inf)
+    return ((p[:, None, :] - cloud[None, :, :]) ** 2).sum(axis=2).min(axis=1)
+def tiecol(c):
+    r, g, b = c[:, 0], c[:, 1], c[:, 2]
+    return ((r > g + 0.06) & ((r < 0.65) | (r - g > 0.2))) | ((r > 0.85) & (g > 0.85) & (b > 0.85))
+info = []
+for k in range(nc):
+    v = np.flatnonzero(inv == k); p = P[v]; c = col[v]; mn = p.min(axis=0); mx = p.max(axis=0)
+    e = {'k': k, 'v': v, 'n': len(v), 'tri': int((inv[tri[:, 0]] == k).sum()), 'lab': sorted(set(lab[v])), 'col': c.mean(axis=0)}
+    if mx[1] < 0.80 or mx[2] < 0.06 or mn[0] > 0.34 or mx[0] < -0.34: e['gate'] = 'outside the zone (line 425): no vote'
+    elif tiecol(c).sum() >= len(v) * 0.5 and mn[0] >= -0.09 and mx[0] <= 0.09 and mn[2] >= 0.16 and mx[1] >= 0.90: e['gate'] = 'tie-coloured by the gate of lines 428 to 441: goes with the knot, no vote'
+    elif ((c[:, 0] >= 0.30) & (c[:, 1] >= 0.22)).sum() < len(v) * 0.5: e['gate'] = 'under half shirt-coloured (line 471): no vote'
+    if True:
+        d = np.stack([md2(p, cl['LW']), md2(p, cl['RW']), md2(p, cl['CH']), md2(p, cl['ST'])], axis=1); m = d.min(axis=1)
+        e['hv'] = [int(((m <= 0.025 ** 2) & (m == d[:, 0])).sum()), int(((m <= 0.025 ** 2) & (m != d[:, 0]) & (m == d[:, 1])).sum()), int(((m <= 0.025 ** 2) & (m != d[:, 0]) & (m != d[:, 1]) & (m == d[:, 2])).sum())]; e['hv'].append(len(v) - sum(e['hv'])); e['hnear'] = np.sqrt(d.min(axis=0)) * 1000
+    if 'gate' not in e:
+        d = np.stack([md2(p, cl['LW']), md2(p, cl['RW']), md2(p, cl['CH']), md2(p, cl['ST'])], axis=1); m = d.min(axis=1)
+        vt = [0, 0, 0, 0]
+        for i in range(len(v)):
+            if m[i] > 0.025 ** 2: vt[3] += 1
+            elif m[i] == d[i, 0]: vt[0] += 1
+            elif m[i] == d[i, 1]: vt[1] += 1
+            elif m[i] == d[i, 2]: vt[2] += 1
+            else: vt[3] += 1
+        best = max(vt); e['vote'] = vt; e['far'] = int((m > 0.025 ** 2).sum()); e['near'] = np.sqrt(d.min(axis=0)) * 1000
+        if best == vt[3]:
+            e['cls'] = 'chest' if (mn[2] >= 0.16 and mn[1] >= 0.88 and mx[1] <= 1.055 and mn[0] >= -0.24 and mx[0] <= 0.24) else 'none'
+            e['gate'] = 'voted static' + (' and caught as chest by lines 494 to 503' if e['cls'] == 'chest' else '')
+        elif best == vt[0]: e['cls'] = 'left wing'; e['gate'] = 'voted left wing'
+        elif best == vt[1]: e['cls'] = 'right wing'; e['gate'] = 'voted right wing'
+        else: e['cls'] = 'chest'; e['gate'] = 'voted chest'
+    info.append(e)
+voted = [e for e in info if 'vote' in e]
+diff = [e for e in voted if e['lab'] != [e['cls']]]
+out('pieces put to the vote %d; my vote\'s class against the class the baked travel shows: the same on %d, differing on %d' % (len(voted), len(voted) - len(diff), len(diff)))
+for e in diff[:12]: out('  differs: piece %d, %d points, my vote %s -> %s, travel %s' % (e['k'], e['n'], e['vote'], e['cls'], e['lab']))
+nov = [e for e in info if 'vote' not in e and e['lab'] != ['none']]
+out('pieces with no vote whose travel is not none: %d (%s)' % (len(nov), ', '.join(sorted(set(str(e['lab']) for e in nov)))[:200]))
+json.dump({'pieces': [{'k': e['k'], 'v': e['v'].tolist(), 'tri': e['tri'], 'lab': e['lab'], 'gate': e['gate'], 'vote': e.get('vote'), 'cls': e.get('cls'), 'hv': e.get('hv'), 'col': [float(x) for x in e['col']]} for e in info]}, open('/dev/shm/b7210/f/pieces.json', 'w'))
+for nm, pt, side in (('+x point 6204', 6204, 1), ('-x point 7255', 7255, -1)):
+    own = inv[pt]; eo = info[own]
+    out('%s at rest %s mm: its own piece %d: %d points, %d triangles, travel %s, %s, vote (left, right, chest, static) %s' % (nm, mm(P[pt]), own, eo['n'], eo['tri'], eo['lab'], eo['gate'], eo.get('vote')))
+    near = []
+    for e in info:
+        if e['k'] == own: continue
+        dd = np.linalg.norm(P[e['v']] - P[pt], axis=1).min()
+        if dd <= 0.045: near.append((dd, e))
+    near.sort(key=lambda x: x[0])
+    kinds = {}
+    for dd, e in near:
+        light = e['col'][0] >= 0.30 and e['col'][1] >= 0.22
+        key = ('light' if light else 'dark') + ', travel ' + '/'.join(e['lab'])
+        kinds[key] = kinds.get(key, 0) + 1
+    out('%s: other pieces with a point within 45 mm at rest: %d: %s' % (nm, len(near), '; '.join('%s: %d' % kv for kv in sorted(kinds.items()))))
+    wn = 'left wing' if side == 1 else 'right wing'
+    ap = [(dd, e) for dd, e in near if e['lab'] != [wn] and e['col'][0] >= 0.30 and e['col'][1] >= 0.22]
+    wt = [(dd, e) for dd, e in ap if e['tri'] >= 1]; lone = [(dd, e) for dd, e in ap if e['tri'] == 0]
+    out('%s: light pieces by it whose travel is not the wing\'s: %d with triangles (%d triangles in all), %d of points in no triangle (%d points; they draw nothing)' % (nm, len(wt), sum(e['tri'] for _, e in wt), len(lone), sum(e['n'] for _, e in lone)))
+    grp = {}
+    for dd, e in wt:
+        key = (e['gate'], '/'.join(e['lab']), '%.3f, %.3f, %.3f' % tuple(e['col']))
+        grp.setdefault(key, []).append((dd, e))
+    for key, L in sorted(grp.items(), key=lambda x: -len(x[1])):
+        hv = np.array([e['hv'] for _, e in L]).sum(axis=0)
+        won = sum(1 for _, e in L if max(e['hv']) == e['hv'][0 if side == 1 else 1] )
+        out('  GROUP %d pieces, %d triangles, %d points; colour %s; travel %s; %s; nearest to the point %.1f to %.1f mm; y %.1f to %.1f mm, x %.1f to %.1f mm; had they been put to the vote, summed (left, right, chest, static) %s, and %d of the %d pieces would have gone to this wing; pieces: %s' % (
+            len(L), sum(e['tri'] for _, e in L), sum(e['n'] for _, e in L), key[2], key[1], key[0], 1000 * min(d for d, _ in L), 1000 * max(d for d, _ in L),
+            1000 * min(P[e['v']][:, 1].min() for _, e in L), 1000 * max(P[e['v']][:, 1].max() for _, e in L), 1000 * min(P[e['v']][:, 0].min() for _, e in L), 1000 * max(P[e['v']][:, 0].max() for _, e in L),
+            hv.tolist(), won, len(L), ' '.join('%d(%dt)' % (e['k'], e['tri']) for _, e in sorted(L, key=lambda x: x[1]['k']))))
+W = mesh  # the vest on film: its own counts
+j, bn, size = glb(COM + 'sal-body.film.glb'); ms = [m for m in j['meshes'] if m.get('name') == 'sal_waistcoat'][0]; pr = ms['primitives'][0]
+out('film sal_waistcoat by the file: %d points, %d triangles' % (j['accessors'][pr['attributes']['POSITION']]['count'], j['accessors'][pr['indices']]['count'] // 3))
+out('seconds %.1f' % (time.time() - T0))

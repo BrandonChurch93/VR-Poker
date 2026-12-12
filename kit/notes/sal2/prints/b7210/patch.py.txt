@@ -1,0 +1,17 @@
+# B7210 (3): the pale patches standing in the skin at the collar's upper edge, film stills at ticks 1010 and 1090.
+# a patch px: pale (r 200, g 150, b 110 or more) in the cut, with a skin px (not pale, r over 150, r minus b over 60) within 3 px above it AND a skin px within 3 px below it or within 3 px beside it in its row.
+import numpy as np
+from PIL import Image
+def read(f, tag):
+    a = np.asarray(Image.open(f).convert('RGB')).astype(int); r, g, b = a[:, :, 0], a[:, :, 1], a[:, :, 2]
+    pale = (r >= 200) & (g >= 150) & (b >= 110); skin = ~pale & (r > 150) & (r - b > 60)
+    sh = lambda m, dy, dx: np.roll(np.roll(m, dy, axis=0), dx, axis=1)
+    up = np.zeros_like(skin); dn = np.zeros_like(skin); sd = np.zeros_like(skin)
+    for k in (1, 2, 3): up |= sh(skin, k, 0); dn |= sh(skin, -k, 0); sd |= sh(skin, 0, k) | sh(skin, 0, -k)
+    m = (pale & up & (dn | sd))[434:557, 574:706]; below = (pale & up & dn)[434:557, 574:706]
+    ys, xs = np.nonzero(m)
+    # the pale px over the first skin row of each column: how far the pale stands up over the lowest skin px of the chin, by column
+    Image.fromarray((np.stack([m * 255, pale[434:557, 574:706] * 120, skin[434:557, 574:706] * 120], axis=2)).astype(np.uint8)).resize((396, 369), Image.NEAREST).save('/dev/shm/b7210/f/patch.%s.png' % tag)
+    print('K7210 PATCH %s: patch px %d (left of column 65: %d, right: %d); of them with skin both above and below within 3 px: %d (%d, %d); they lie in %s; pale px in the cut %d' % (tag, int(m.sum()), int(m[:, :65].sum()), int(m[:, 65:].sum()), int(below.sum()), int(below[:, :65].sum()), int(below[:, 65:].sum()), ('x %d..%d, y %d..%d' % (xs.min() + 574, xs.max() + 574, ys.min() + 434, ys.max() + 434)) if len(xs) else 'none', int(pale[434:557, 574:706].sum())))
+for t in (1010, 1090): read('/dev/shm/b7190/R/S.t%d.film.png' % t, 'film.t%d' % t)
+read('/dev/shm/b7180/R/S.mid2.t1010.rough.png', 'rough.t1010'); read('/dev/shm/b7180/R/S.mid3.t1090.rough.png', 'rough.t1090')

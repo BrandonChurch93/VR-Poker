@@ -1,0 +1,4 @@
+K7210 PATCH film.t1010: patch px 162 (left of column 65: 89, right: 73); of them with skin both above and below within 3 px: 42 (24, 18); they lie in x 594..682, y 434..497; pale px in the cut 1563
+K7210 PATCH film.t1090: patch px 209 (left of column 65: 120, right: 89); of them with skin both above and below within 3 px: 61 (38, 23); they lie in x 594..680, y 434..493; pale px in the cut 1860
+K7210 PATCH rough.t1010: patch px 156 (left of column 65: 74, right: 82); of them with skin both above and below within 3 px: 39 (19, 20); they lie in x 597..680, y 434..488; pale px in the cut 1630
+K7210 PATCH rough.t1090: patch px 136 (left of column 65: 60, right: 76); of them with skin both above and below within 3 px: 18 (5, 13); they lie in x 597..680, y 434..483; pale px in the cut 1987

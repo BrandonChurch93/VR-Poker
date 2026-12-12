@@ -1,0 +1,14 @@
+# B7210 (2), (4): the copy's stills against the standing ones; the unmarked pair.
+import numpy as np
+from PIL import Image
+S = {1010: '/dev/shm/b7180/R/S.mid2.t1010.rough.png', 1090: '/dev/shm/b7180/R/S.mid3.t1090.rough.png'}; C = {t: '/dev/shm/b7210/R/S.t%d.rough.copy.png' % t for t in (1010, 1090)}
+pair = Image.new('RGB', (396 * 2 + 12, 369 * 2 + 12), (128, 128, 128))
+for r, t in enumerate((1010, 1090)):
+    a = np.asarray(Image.open(S[t]).convert('RGB')).astype(int); b = np.asarray(Image.open(C[t]).convert('RGB')).astype(int)
+    d = np.abs(a - b).max(axis=2); ins = np.zeros(d.shape, bool); ins[434:557, 574:706] = True
+    ys, xs = np.nonzero(d > 0)
+    print('K7210 AFTER tick %d: stills %s and %s; px differing in all %d (over 8 in a channel: %d); inside the cut %d; outside it %d; they lie in %s' % (t, a.shape[:2], b.shape[:2], int((d > 0).sum()), int((d > 8).sum()), int(((d > 0) & ins).sum()), int(((d > 0) & ~ins).sum()), ('x %d..%d, y %d..%d' % (xs.min(), xs.max(), ys.min(), ys.max())) if len(xs) else 'none'))
+    for c, f in enumerate((S[t], C[t])):
+        im = Image.open(f).convert('RGB').crop((574, 434, 706, 557)); pair.paste(im.resize((396, 369), Image.NEAREST), (c * 408, r * 381))
+    Image.open(C[t]).save('/dev/shm/b7210/M/S.t%d.rough.copy.png' % t)
+pair.save('/dev/shm/b7210/M/pair.rough.standing-beside-copy.x3.png'); print('K7210 AFTER pair %dx%d: left the standing file, right the copy; above tick 1010, below tick 1090; the cut x 574..706, y 434..557, each px thrice; nothing drawn into it' % pair.size)

@@ -1,0 +1,4 @@
+K7210 TAN rough.standing.t1010: tan px on the vest 49 (left of column 65: 18, right: 31; they lie in x 582..705, y 435..502); tan px on the wing 25 (11, 14); pale px 1630
+K7210 TAN rough.standing.t1090: tan px on the vest 49 (left of column 65: 18, right: 31; they lie in x 585..705, y 442..497); tan px on the wing 23 (11, 12); pale px 1987
+K7210 TAN film.t1010: tan px on the vest 10 (left of column 65: 3, right: 7; they lie in x 620..705, y 434..502); tan px on the wing 24 (10, 14); pale px 1563
+K7210 TAN film.t1090: tan px on the vest 5 (left of column 65: 2, right: 3; they lie in x 621..657, y 496..497); tan px on the wing 29 (13, 16); pale px 1860

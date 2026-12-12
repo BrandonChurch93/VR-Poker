@@ -1,0 +1,8 @@
+K7210 COPY rough ready 7.9 s; api patched 1; the copy /dev/shm/b7210/men/sal-body.rough.glb served 1 time(s), 4391260 bytes; all else the tree's committed files
+K7210 COPY night 26: autoplay true; tick 0; the weight at tick 0 after the pose alone 0.0000; meshes with the yield: sal_body; the points are read on sal_body (7601 points); the vest's mesh: NOT FOUND
+K7210 COPY KEPT S.t1010.rough.copy.png: tick 1010, Sal "idle" since 548; 1010 ticks stepped in all, each posed with no picture; stepping 2.6 s, the still 14.6 s; the page's own weight after the pose alone 0.7724, after the still 0.7724; the greatest weight met 1.0000; pitch 20.3 and 20.3 deg; nearest hand bone before a point 48 px; eye 0,1200,900 fov 70; vest triangles NOT READ
+K7210 COPY KEPT S.t1010.rough.copy.png point 6204: world 40.5, 878.4, -627.6 mm; px 657.8, 501.4; by the way to the eye: NOT READ
+K7210 COPY KEPT S.t1010.rough.copy.png point 7255: world -43.1, 878.4, -627.5 mm; px 621.1, 501.4; by the way to the eye: NOT READ
+K7210 COPY KEPT S.t1090.rough.copy.png: tick 1090, Sal "idle" since 548; 1090 ticks stepped in all, each posed with no picture; stepping 0.3 s, the still 4.5 s; the page's own weight after the pose alone 0.7399, after the still 0.7399; the greatest weight met 1.0000; pitch 20.0 and 20.0 deg; nearest hand bone before a point 48 px; eye 0,1200,900 fov 70; vest triangles NOT READ
+K7210 COPY KEPT S.t1090.rough.copy.png point 6204: world 41.9, 890.5, -626.1 mm; px 658.5, 496.3; by the way to the eye: NOT READ
+K7210 COPY KEPT S.t1090.rough.copy.png point 7255: world -44.5, 890.5, -625.9 mm; px 620.4, 496.3; by the way to the eye: NOT READ

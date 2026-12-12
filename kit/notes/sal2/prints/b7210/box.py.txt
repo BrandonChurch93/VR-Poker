@@ -1,0 +1,22 @@
+# B7210 (2): the mark px on the vest in a field about each wing point: o = 6 to 24 px out from the point's px (away from the tie), u = px above it, from 2 px below
+# the point up to 18 px above it, and under the wing's outer edge by 6 px or more (u under 1.84 x o - 6; the edge rises 1.84 px a px out, by the cuts).
+# a mark px: r 120 or more and r minus b 45 or more (the vest there reads r 74 to 95, r minus b about 30).
+import sys, json, numpy as np
+from PIL import Image
+def boxes(f, pts):
+    a = np.asarray(Image.open(f).convert('RGB')).astype(int); o = []
+    for (x, y), s in zip(pts, (1, -1)):
+        x = int(round(x)); y = int(round(y)); 
+        n = 0; t = 0
+        for oo in range(6, 25):
+            for u in range(-2, 19):
+                if u >= 1.84 * oo - 6: continue
+                px = a[y - u, x + s * oo]; t += 1; n += int(px[0] >= 120 and px[0] - px[2] >= 45)
+        o.append((n, t, x + s * 6 if s > 0 else x - 24, x + 24 if s > 0 else x - 6, y - 18, y + 2))
+    return o
+if __name__ == '__main__':
+    for arg in sys.argv[1:]:
+        nm, f, js, key = arg.split('=')
+        k = [k for k in json.load(open(js))['kept'] if str(k['tick']) == key][0]
+        o = boxes(f, [p['px'] for p in k['pts']])
+        print('K7210 BOX %s: mark px on the vest: picture\'s right field (x %d..%d, y %d..%d) %d of %d; picture\'s left field (x %d..%d, y %d..%d) %d of %d; both %d' % (nm, o[0][2], o[0][3], o[0][4], o[0][5], o[0][0], o[0][1], o[1][2], o[1][3], o[1][4], o[1][5], o[1][0], o[1][1], o[0][0] + o[1][0]))

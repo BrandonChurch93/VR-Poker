@@ -1,0 +1,60 @@
+# B7210 (2): ONE throwaway copy of the rough body under /dev/shm: the pieces named by rd.py (the tan pieces by the wing's points that the tie-colour gate
+# sent with the knot) given the wing's own travel; nothing else changed. Then both files read and laid against each other. The committed file is read only.
+import sys, os, re, json, struct, hashlib, time, numpy as np
+sys.argv = [sys.argv[0], 'lib']
+exec(open('/dev/shm/b7062/t/r.b7062.py').read().split("\nif MODE == 'i':")[0].replace('K7062 ', 'K7210 MAKE '))
+SRC = COM + 'sal-body.rough.glb'; DST = '/dev/shm/b7210/men/sal-body.rough.glb'
+PJ = {p['k']: p for p in json.load(open('/dev/shm/b7210/f/pieces.json'))['pieces']}
+side = 0; named = {1: [], -1: []}
+for l in open('/dev/shm/b7210/f/rd.txt'):
+    if '+x point 6204 at rest' in l: side = 1
+    if '-x point 7255 at rest' in l: side = -1
+    if ' GROUP ' in l and 'tie-coloured by the gate' in l:
+        named[side] += [int(x) for x in re.findall(r'(\d+)\(\d+t\)', l.split('pieces: ')[1])]
+a = mesh(SRC, 'sal_body'); P = a['pos']; D = a['d']; n = len(P)
+b = bytearray(open(SRC, 'rb').read()); jl = struct.unpack_from('<I', b, 12)[0]; j = json.loads(bytes(b[20:20 + jl])); bo = 20 + jl + 8
+ms = [m_ for m_ in j['meshes'] if m_.get('name') == 'sal_body'][0]; pr = ms['primitives'][0]; ti = ms['extras']['targetNames'].index('collarYield'); ai = pr['targets'][ti]['POSITION']; ac = j['accessors'][ai]; sp = ac['sparse']
+assert ac['componentType'] == 5126 and 'bufferView' not in ac and sp['indices']['componentType'] == 5123
+vi = j['bufferViews'][sp['indices']['bufferView']]; vv = j['bufferViews'][sp['values']['bufferView']]
+assert not vi.get('byteStride') and not vv.get('byteStride')
+ib = bo + vi.get('byteOffset', 0) + sp['indices'].get('byteOffset', 0); vb = bo + vv.get('byteOffset', 0) + sp['values'].get('byteOffset', 0)
+ii = np.frombuffer(bytes(b[ib:ib + 2 * sp['count']]), dtype='<u2').astype(int); slot = {int(v): k for k, v in enumerate(ii)}
+P32 = P.astype(np.float32).astype(np.float64); changed = []
+for s in (1, -1):
+    pts = sorted(set(i for k in named[s] for i in PJ[k]['v']))
+    nd = turn(P32[pts], s) - P32[pts]
+    for i, d in zip(pts, nd):
+        assert i in slot, ('point not in the travel list', i)
+        struct.pack_into('<3f', b, vb + slot[i] * 12, *[float(x) for x in d]); changed.append(i)
+    out('side %s: pieces %d (%s), triangles %d, points %d' % ('+x, the left wing' if s == 1 else '-x, the right wing', len(named[s]), ' '.join(map(str, sorted(named[s]))), sum(PJ[k]['tri'] for k in named[s]), len(pts)))
+jsame = True
+if 'min' in ac or 'max' in ac:
+    nv = np.frombuffer(bytes(b[vb:vb + 12 * sp['count']]), dtype='<f4').reshape(-1, 3); full = np.zeros((n, 3), np.float32); full[ii] = nv
+    ac['min'] = [float(x) for x in full.min(axis=0)]; ac['max'] = [float(x) for x in full.max(axis=0)]
+    js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * ((4 - len(js) % 4) % 4); jsame = False
+    bl = struct.unpack_from('<I', b, 20 + jl)[0]; bin_ = bytes(b[bo:bo + bl])
+    data = b'glTF' + struct.pack('<II', 2, 12 + 8 + len(js) + 8 + len(bin_)) + struct.pack('<I', len(js)) + b'JSON' + js + struct.pack('<I', len(bin_)) + b'BIN\x00' + bin_
+else:
+    data = bytes(b)
+os.makedirs(os.path.dirname(DST), exist_ok=True); open(DST, 'wb').write(data)
+src = open(SRC, 'rb').read()
+out('wrote %s: %d bytes (committed %d), sha256 %s; committed sha256 %s; the travel accessor holds min and max: %s' % (DST, len(data), len(src), hashlib.sha256(data).hexdigest(), hashlib.sha256(src).hexdigest(), not jsame))
+# both files read and laid against each other
+jc, bc, _ = glb(DST); j0, b0, _ = glb(SRC)
+db = np.flatnonzero(np.frombuffer(bc, dtype=np.uint8) != np.frombuffer(b0, dtype=np.uint8)) if len(bc) == len(b0) else None
+lo = vv.get('byteOffset', 0) + sp['values'].get('byteOffset', 0)
+ok = db is not None and all(((int(x) - lo) // 12) in set(slot[i] for i in changed) and lo <= int(x) < lo + 12 * sp['count'] for x in db)
+out('the binary part: same length %s; bytes differing %s; every differing byte lies in the travel values of a named point: %s' % (db is not None, 'NOT READ' if db is None else len(db), ok))
+jd = [k for k in range(len(j0['accessors'])) if j0['accessors'][k] != jc['accessors'][k]]
+j0c = json.loads(json.dumps(j0)); jcc = json.loads(json.dumps(jc))
+for k in jd: j0c['accessors'][k] = jcc['accessors'][k] = None
+out('the JSON part: accessors differing %s (the travel accessor is %d); all else the same: %s' % (jd, ai, j0c == jcc))
+c = mesh(DST, 'sal_body'); dd = np.flatnonzero(np.abs(c['d'] - a['d']).max(axis=1) > 0)
+wl = [bool(np.abs(c['d'][i] - (turn(P32[[i]], 1 if P32[i, 0] > 0 else -1)[0] - P32[i])).max() <= 2e-5) for i in dd]
+out('by mesh: rest points the same %s; corners the same %s; colours the same %s; uv the same %s; points whose travel differs %d, all of them named %s, all named among them %s; their travel on the copy is the wing\'s own turn of 26 deg on %d of %d' % (
+    bool((c['pos'] == a['pos']).all()), bool((c['idx'] == a['idx']).all()), bool((c['col'] == a['col']).all()), bool((c['uv'] == a['uv']).all()), len(dd), set(dd.tolist()) <= set(changed), set(changed) <= set(dd.tolist()), sum(wl), len(wl)))
+for nm in ('sal_jacket',):
+    m0 = [m_ for m_ in j0['meshes'] if m_['name'] == nm]; out('other mesh %s: untouched by the bytes above: %s' % (nm, ok))
+T = a['idx'].reshape(-1, 3); allt = [p for p in PJ.values() if p['tri'] >= 1 and 'tie-coloured' in p['gate'] and abs(p['col'][0] - 0.700) < 0.01 and abs(p['col'][1] - 0.452) < 0.01]
+out('for the record: pieces of the wing\'s tan (0.700, 0.452, 0.310) with triangles that the tie-colour gate sent with the knot, in the whole mesh: %d (%d triangles); named and changed here: %d (%d triangles); left with the knot: %d' % (len(allt), sum(p['tri'] for p in allt), len(named[1]) + len(named[-1]), sum(PJ[k]['tri'] for k in named[1] + named[-1]), len(allt) - len(named[1]) - len(named[-1])))
+out('seconds %.1f' % (time.time() - T0))

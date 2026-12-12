@@ -6813,6 +6813,54 @@ KEPT under /dev/shm (not root): b7190/R, M, f. Under /tmp nothing new.
 NOT DONE: which pieces of sal_body draw the marks; a px count of the marks; which triangle count of the vest is right.
 Lists as they stand: unchanged by me. The line added in section 93 to found, not mended, reads rightly so: the thin marks on the vest beside the collar at a mid weight on rough (ticks 1010, 1090 of night 26), READ BY EYE, about 12 to 16 px out from the wing's own points; film at the same ticks shows none.
 
+## 95. B7210: the marks on rough's vest are 21 tan pieces a side that the tie-colour gate sent with the knot; on a throwaway copy with them given the wing's turn the mark px go to 0 (Dec 12, written 2:28 PM MT)
+
+Root 2134 MB free, memory available 6762 MB (MEASURED: df -m /, free -m). Forecasts pushed first: 96020354 (the reads by file and by px), 0e103e3e (the copy and the start), 52a59679 (a second patch rule). One make, one page start. Nothing baked into a file of record, named, offered, laid or mended; no file of the men's, the table's or the keys' touched; the tree at ff16c96a, status 0.
+
+MISSES AND SLIPS FIRST
+- My holding of section 94 ("small pieces of rough's one mesh that the vote classed apart from the wing") was wrong in its cause. The vote never saw them: the tie-colour gate of lines 428 to 441 took them first. The ruling's (1) asks the vote's count for and against; there is none; I give what the vote would have counted.
+- Forecast missed: I awaited 2 to 12 pieces by the points classed none or chest; there are 21 a side, classed with the knot.
+- Forecast missed: tan px on the wing on the copy 0 to 30: 28 at tick 1010, 34 at tick 1090.
+- (3): my first patch rule counts the plain edge and the chin's highlight (162 and 209 px on film where I awaited under 30 and 40 to 300); the second missed its forecast too (film: 2 and 13 at tick 1010, 17 and 3 at tick 1090, by side). Neither parts a patch from an edge. A px count of the patches as such: NOT READ.
+- My pale rule (r 200, g 150, b 110) counts the chin's highlight at the top of the cut; every pale count of a whole cut in sections 91 to 94 holds those px too.
+- Section 92's 1,974 triangles for sal_waistcoat is wrong. By the file: 2,288 points, 3,256 triangles; the page's count is right. Where 1,974 came from: NOT READ.
+- The copy is 160 bytes longer than the committed file: its JSON part was written again because the travel accessor's min and max changed; all else in the JSON is the same (read).
+- The mark rule's first form (a square box) counted the wing's own edge (90 px on film); it was dropped and the field under the wing's edge set before the forecast was written. rd.py was run twice (the first print was per piece and too long). Working views by python (masks, a zoom of the patches) were not named one by one in the forecast.
+- No red. No stop.
+
+(1) BY FILE (MEASURED: python3 /dev/shm/b7210/rd.py over the two committed body files, 3.2 s; prints prints/b7210/rd.txt)
+- Rough sal_body: 7,601 points, 2,646 triangles, 4,194 points in no triangle; 4,547 index-joined pieces (4,194 of one point alone). Travel by point: left wing 821, right wing 842, chest 317, knot 1,718, knot blended by height 128, other 22, none 3,753.
+- The vote made again against the film shirt's shells (9 welded pieces: left wing 2,202 points, right wing 2,197, chest 848, static 3,310): 1,988 pieces put to it; its class is the class the baked travel shows on 1,966; the 22 that differ are single points of travel "other" (the 22 cap points of section 83, in no triangle).
+- The wing's own point 6204 is in piece 3534 (75 points, 80 triangles), voted left wing 75 to 0. Point 7255 is in piece 4373 (77 points, 76 triangles), voted right wing 77 to 0.
+- By point 6204 (within 45 mm at rest), light pieces with triangles whose travel is not the wing's: 21 pieces, 50 triangles, 92 points, all of the colour 0.700, 0.452, 0.310: 3656 (12 triangles), 3665 to 3682 (2 each), 3683 and 3685 (1 each). Class given: none by the vote; the tie-colour gate (red over green by more than 0.06, a red of 0.65 or more taken when it stands 0.2 over green, the piece within 90 mm of the middle line and z 160 mm or more) sent them with the knot: 10 pieces whole, 9 blended by height (y 939.5 to 954.5 mm, the nine nearest the point, 0.0 to 9.4 mm from it), 2 partly each. Had they been put to the vote: 92 for the left wing, 0 against; 21 of 21 pieces to the wing.
+- By point 7255: 21 pieces, 53 triangles, 96 points, the same colour: 4497 (13 triangles), 4506 to 4525 (2 each). The same gate, with the knot. Had they been put to the vote: 96 for the right wing, 0 against; 21 of 21.
+- Not of these: piece 2694 (37 triangles, x -220.5 to 220.5 mm: the chest), voted chest 39 to 0; and 156 points of the same tan in no triangle (they draw nothing).
+- In the whole mesh the gate sent 60 such tan pieces with triangles (135 triangles) with the knot; 42 (103 triangles) lie by the two points; 18 lie farther off.
+- The script's own words at lines 430 to 436 (STATED): the gate takes "the collar's wings near the middle line, which then go with the knot as one piece", and is held by a compare of the baked points against an earlier bake's. So the gate does this by its letter, not by a slip of the vote.
+- sal_waistcoat on film, by the file: 2,288 points, 3,256 triangles.
+
+(2) THE COPY AND THE START (MEASURED: python3 /dev/shm/b7210/make.py; bash /dev/shm/b7210/mc.sh, exit 0, 34 s of 150, root 2,134 low 2,132, memory low 4,968 MB; python3 box.py, tan.py, after.py)
+- The copy: /dev/shm/b7210/men/sal-body.rough.glb, sha256 e55e798a..., 4,391,260 bytes (committed 4,391,100, sha256 0b7ed72f...). The travel of the 188 points of the 42 pieces set to the wing's own turn of 26 deg. Both files read before the start: the binary part the same length, 2,169 bytes differ, every one within the travel values of a named point; in the JSON only the travel accessor (6282) differs; rest points, corners, colours and uv the same; points whose travel differs 188, all named.
+- The page: rough, night 26, the seat, the copy served once in the committed body file's place in the browser alone; the weight 0.7724 at tick 1010 and 0.7399 at tick 1090; the points' px as standing's.
+- The mark px on the vest in the field about each wing point: standing 27 at tick 1010 (11 the picture's right, 16 left) and 36 at tick 1090 (16, 20); on the copy 0 and 0. Film at the same ticks 0 and 0.
+- Px differing between the standing still and the copy's: 206 at tick 1010 and 219 at tick 1090, all inside the cut (x 601 to 676, y 451 to 501), 0 outside it.
+- Pale px in the cut: 1,609 and 1,967 on the copy against 1,630 and 1,987. Tan px on the wing: 28 and 34 against 25 and 23.
+- READ BY EYE, mine, not measured: on the copy no mark stands on the vest out from either wing; on each wing a thin line stands by the tie near the wing's tip (as on film) and a short thin mark higher on the wing. I say nothing of the look.
+- The standing stills are B7180's (the same page way, the committed file); they were drawn after two earlier stills on their page, the copy's after none.
+
+(3) THE PATCHES AT TICK 1090 ON FILM (from the two film stills and film.json; no start)
+- What they are: NOT READ. The still holds no depth and the print holds the weight, the pitch and the two points alone. READ BY EYE: at tick 1090 pale stands in spikes above the collar's upper edge at the outer end of each wing and beside the knot, where skin stands at tick 1010.
+- How many px by side: as patches, NOT READ (two rules failed, above). What the stills do give: the pale px joined to each wing: film 592 (the picture's right) and 610 (left) at tick 1010, 714 and 816 at tick 1090; rough 703 and 692, then 846 and 943. So more of the collar is bared at tick 1090 on both tiers, by 122 and 206 px on film and 143 and 251 on rough.
+- On my list or new: not on my lists by name. Its nearest kin is section 79's unit read (jaw to collar at weights under 1, at poses of 29.5 deg and over); tick 1090 stands at 20.0 deg and weight 0.7399, which that read does not cover. NEW, found, not mended.
+
+(4) THE PAIR: /dev/shm/b7210/M/pair.rough.standing-beside-copy.x3.png, 804x750: left the standing file, right the copy; above tick 1010, below tick 1090; the cut at three times; nothing drawn into it. MAILED with this section's mail.
+
+WHAT A MEND WOULD TOUCH (on paper; not started, not asked): the gate's lines in scripts/add-sal-collar-yield.mts and a bake of public/assets/men/sal-body.rough.glb; the rows that pin rough's travel (tests/scene.sal.collar.test.ts, tests/scene.sal.collar-cap.test.ts) would then stand to be read. Film is not touched by it.
+
+KEPT under /dev/shm (not root): b7210/men (the throwaway copy), R, M, f. Under /tmp nothing new.
+NOT DONE: a px count of the patches; whether the collar or the skin is nearer the eye at the patches; the 18 tan pieces farther from the points; where 1,974 came from.
+Lists as they stand: unchanged by me but for found, not mended: (a) the thin marks on rough's vest: by file the 42 tan pieces the tie-colour gate sent with the knot; (b) the pale spikes at the collar's upper edge at tick 1090 on film, READ BY EYE.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -7118,3 +7166,5 @@ ADDED Dec 12 (section 92, B7167): the 10 mm copy is dropped by the lead's ruling
 ADDED Dec 12 (section 93, B7180): one rough page of night 26 with the page's own collar weight read at every tick (45 s): 7 ticks at 0.4 to 0.8; three stills kept (ticks 340, 1010, 1090); with no hand before, the wing's own point is drawn as the vest on three of four readings and on the fourth its px lies on a thin mark that stands on the vest (READ BY EYE). The third trial ff957454 stands on 0743e0b4 already, seven commits over it; its three commits lie wholly in the keys' part and cannot be carried without it. The readers' sheet decides nothing for it since the hair trial is closed. Lists as they stand: unchanged by me but for the thin marks, found, not mended.
 
 ADDED Dec 12 (section 94, B7190): one film page at ticks 1010 and 1090 of night 26 (193 s): the weight as rough's (0.7724, 0.7399); the film wing points 5522 and 7719 within 1 px of rough's; as the vest 1 of 4, pale 0 of 4, under the vest by the way to the eye 1 of 4; no tan mark on the vest on film (READ BY EYE). SET RIGHT: section 93's line that point 7255's px lies on a thin mark is wrong; the marks on rough stand about 12 to 16 px out from the wing's own points.
+
+ADDED Dec 12 (section 95, B7210): by file the marks on rough's vest are 21 tan pieces a side (50 and 53 triangles) by the wing's own points that the script's tie-colour gate (lines 428 to 441) sent with the knot; the vote never saw them and would have given them to the wing 92 to 0 and 96 to 0. On a throwaway copy under /dev/shm with their 188 points given the wing's turn (one rough page, 34 s) the mark px on the vest go from 27 and 36 to 0 and 0 at ticks 1010 and 1090; 206 and 219 px differ, all inside the cut. sal_waistcoat is 3,256 triangles (section 92's 1,974 is wrong). The pale spikes at the collar's upper edge at tick 1090 on film: what they are NOT READ; new on the found list.
