@@ -1,0 +1,20 @@
+TIP_1  samples 89555; ms inside: createShader 0.6
+TIP_2  samples 87330; ms inside: shaderSource 0.5
+TIP_3  samples 70505; ms inside: shaderSource 0.3
+TIP_4  samples 73690; ms inside: 
+TIP_5  samples 74607; ms inside: shaderSource 0.3
+TIP_6  samples 89300; ms inside: shaderSource 0.8
+T2_1   samples 86660; ms inside: shaderSource 0.7
+T2_2   samples 76519; ms inside: shaderSource 2.1
+T2_3   samples 89287; ms inside: 
+T2_4   samples 94715; ms inside: shaderSource 0.3, createProgram 0.3
+T2_5   samples 88955; ms inside: shaderSource 0.3
+T2_6   samples 88654; ms inside: shaderSource 0.6
+P1     samples 90511; ms inside: shaderSource 0.5
+P2     samples 82549; ms inside: shaderSource 0.7
+P3     samples 40673; ms inside: 
+CHAINS, summed over the profiles read (ms; the built file is index-C6eN8f4K.js, line:column):
+      4.5 ms  shaderSource < lie 307:8367 < Aie 337:567 < b 367:11168 < at 4119:28052 < lt 4119:30909 < renderBufferDirect 4119:19536 < b 367:25791 < b 367:25791 < b 367:25791 < Wie.render 367:20966 < render 4119:22399 < render 4162:3114 < he 7218:5175 < _e 7218:6599 < (anonymous) 7218:7953 < Xe 4119:22071 < i 7:50026 < (anonymous) < (anonymous)
+      2.6 ms  shaderSource < lie 307:8367 < Aie 337:567 < b 367:11168 < at 4119:28052 < lt 4119:30909 < renderBufferDirect 4119:19536 < b 367:25791 < b 367:25791 < b 367:25791 < b 367:25791 < b 367:25791 < b 367:25791 < Wie.render 367:20966 < render 4119:22399 < render 4162:3114 < he 7218:5175 < _e 7218:6599 < (anonymous) 7218:7953 < Xe 4119:22071 < i 7:50026 < (anonymous) < (anonymous)
+      0.6 ms  createShader < lie 307:8367 < Aie 337:567 < b 367:11168 < at 4119:28052 < lt 4119:30909 < renderBufferDirect 4119:19536 < b 367:25791 < b 367:25791 < b 367:25791 < b 367:25791 < b 367:25791 < b 367:25791 < Wie.render 367:20966 < render 4119:22399 < render 4162:3114 < he 7218:5175 < _e 7218:6599 < (anonymous) 7218:7953 < Xe 4119:22071 < i 7:50026 < (anonymous) < (anonymous)
+      0.3 ms  createProgram < Aie 337:567 < b 367:11168 < at 4119:28052 < lt 4119:30909 < renderBufferDirect 4119:19536 < b 367:25791 < b 367:25791 < b 367:25791 < Wie.render 367:20966 < render 4119:22399 < render 4162:3114 < he 7218:5175 < _e 7218:6599 < (anonymous) 7218:7953 < Xe 4119:22071 < i 7:50026 < (anonymous) < (anonymous)

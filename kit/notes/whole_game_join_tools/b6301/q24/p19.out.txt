@@ -1,0 +1,8 @@
+L1 (nobody pressed): turns read 1390; LONG TURN (turn 54) begins 2,913.6 ends 8,321.2 ms (5,407.6 ms); callbacks on 2 turn(s) after it, the last begun 8,538.1 ms (216.9 ms after the long turn's end, its own length 0.1 ms)
+   NO CALLBACK for 8,230.2 ms (from the start of turn 56 to the start of turn 57); they COME AGAIN at 16,768.3 ms; from the long turn's end to then 8,447.1 ms
+   after that: 1342 turns to 39,142.5 ms; starts apart median 16.7 ms, least 0.2, most 28.4; over 50 ms: 0; longest turn after 7.0 ms
+   links: 67; first 2,963.9 ms, last 8,312.3 ms; inside the long turn 67; after the long turn's end 0
+   L1: Sit down read as offered 9,125 ms after the reader sent the address (the reader's clock); read 39,141 ms after it; page clock at the read 39,174.3 ms; turns 1399; draw calls on the reader's counter 80; press mark -1
+P3 (pressed after 60 s; read up to the press): turns read 3222; LONG TURN (turn 51) begins 2,900.3 ends 8,143.5 ms (5,243.2 ms); callbacks on 2 turn(s) after it, the last begun 8,292.5 ms (149.0 ms after the long turn's end, its own length 0.1 ms)
+   NO CALLBACK for 7,662.8 ms (from the start of turn 53 to the start of turn 54); they COME AGAIN at 15,955.3 ms; from the long turn's end to then 7,811.8 ms
+   after that: 3175 turns to 68,895.7 ms; starts apart median 16.7 ms, least 0.8, most 74.7; over 50 ms: 1; longest turn after 0.9 ms

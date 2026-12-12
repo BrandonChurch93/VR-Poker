@@ -1552,3 +1552,61 @@ FORECAST (the one reading so far, P3: long turn ends 8,144 ms after the address;
   Z2  Redraw callbacks then stop within 300 ms and none comes for 6,500 to 9,000 ms. Trust 7 in 10.
   Z3  They come again 14.5 to 18.5 s after the address, and from then to the read the turns start a median 16 to 17.5 ms apart. Trust 7 in 10.
 THE LIMIT: the reader reads the page's callbacks, not the drawer's process. Two readings are two readings. Software drawing, this machine.
+
+==== B6597 (2), (4)(a), (4)(b) READ. Written 5:10:29 PM MT Dec 11 ====
+MISS M1 (mine, in the section above): the eight files no print cites are 16,733,578 bytes, not 19,273,378 (ls, 8 files). The total 27,452,663 stands.
+(2) W1: the 23 are listed above with sizes. The 15 press profiles are cited here (b6301/p18.py read them). The eight (a8_F1, F2, G1, G2, R1, R2, S1, S2) are
+  removed with this commit's work (rm; counted before and after in the mail). a11 and a12 wrote none. The one load below wrote no profile (0 new files on root).
+
+(4)(a) THE TWO PROGRAMS LINKED AGAIN ON TURN 1
+BY RECORD (MEASURED, 16 presses: TIP 1 to 6, T2 1 to 6, P1, P2, P3, N1; the readings a9_<tag>.got.json):
+  The same two in all 16, tip and T2 alike, both MeshDepthMaterial, both on turn 1:
+    A  marks USE_SHADOWMAP OPAQUE DOUBLE_SIDED               key 14827.ba703d73/12582.758a4164
+    B  marks USE_SKINNING USE_SHADOWMAP OPAQUE FLIP_SIDED    key 14865.263c45d6/12580.d729897e
+  67 keys were linked before the press, all inside the lobby's long turn (L1 below: 67 of 67 links between 2,963.9 and 8,312.3 ms, 0 after it). Three of
+  the 67 are MeshDepthMaterial: A, B and a third (USE_MAP USE_SKINNING USE_SHADOWMAP OPAQUE DOUBLE_SIDED), which is not linked again.
+  SAME OR NOT: the reader's key is length.hash32 of the WHOLE vertex text / of the WHOLE fragment text as handed to shaderSource (the defines are lines of
+  that text). For A and for B the lengths and both 32-bit hashes after the press equal those before it. That is NOT a byte-for-byte compare: the reader
+  keeps the hashes, not the texts. Byte for byte: UNKNOWN. On turn 1: 4 compileShader, 2 linkProgram (1.4 ms in the call, P2), 4 getProgramParameter (4.9 ms).
+  THE CALL THAT ASKS (the reader's own 200 us profiles of 15 presses, b6301/p18.py -> q24/p18.out.txt; 12 of 15 caught a sample inside shaderSource,
+  createShader or createProgram; none caught linkProgram itself; one chain in all, the built names set beside the source by text, q24/p12_b6597.out.txt):
+    shaderSource/createShader <- lie (three WebGLProgram.js, WebGLShader) <- Aie (new WebGLProgram) <- b 367:11168 (WebGLPrograms.js acquireProgram, line 625:
+    "r===void 0?(r=new Aie(...),l.push(r),u.set(n,r)):++r.usedTimes") <- at (WebGLRenderer.js getProgram, 2169; the ask at 2232) <- lt (setProgram, 2349)
+    <- renderBufferDirect <- b 367:25791 (WebGLShadowMap.js renderObject, walking 3 to 6 deep) <- Wie.render (WebGLShadowMap.js render) <- render
+    (WebGLRenderer.js) <- the page's render (4162:3114; src/core/sampler.ts, as in P2) <- the page's draw loop.
+  So the ask comes from THE SHADOW PASS, when it draws an object with the shadow map's own depth material, and it is a MISS in three's map of programs.
+BY FILE (STATED: read, three 0.185.0 in node_modules, and the tip's source at 0743e0b4):
+  WebGLShadowMap.js 418 getDepthMaterial: one shared MeshDepthMaterial for every object without alpha test, clipping or displacement; its side is set from the
+    object's material each time (PCF: front -> back, back -> front, double -> double). A = objects whose material is double-sided; B = skinned objects whose
+    material is front-sided (drawn flipped). Which objects of the page those are: UNKNOWN by record (the reader keeps no object names).
+  WebGLRenderer.js 2181 to 2233: the key is asked per material; a material keeps its own map of key -> program; on a key it does not hold, acquireProgram.
+  WebGLPrograms.js 625: acquireProgram builds a new program ONLY if no living program has that key. 646: a program dies when its last user lets go.
+  WebGLPrograms.js 401 to 492: the key carries values the depth program's TEXT does not carry (STATED by reading): among them numDirLights, numPointLights,
+    numSpotLights, numHemiLights, numDirLightShadows, numPointLightShadows, numSpotLightShadows, shadowMapType, toneMapping, numClippingPlanes.
+  The page: src/world/lights.ts 1052 "lamp.castShadow = live.lamp > 0" (the lamp is the one spot that casts on the rough tier; 1068: the men's top spots
+    cast on the film tier only). So the count of lights that cast shadows is not fixed by the page: it follows the lamp's strength each frame.
+  WHY THE SAME TEXT IS LINKED TWICE: by file there are two ways only: (i) the key differed in a value the text does not carry, or (ii) the earlier program
+    had died (its last user let go). Which of the two: UNKNOWN. The reader keeps the texts' hashes, not three's key, and does not time deleteProgram; the
+    15 profiles hold 0 samples named deleteProgram or deleteShader, and a call that short can fall between samples.
+  WHAT WOULD SAY IT (not done, no word for it): a read-only reading of renderer.info.programs (each program's cacheKey and usedTimes) in the lobby and on turn 1.
+  THE FIRST LONG WAIT (by record, P2, said before): its 5,111.5 ms lie in getProgramParameter at first use of ANOTHER program, MeshBasicMaterial
+    [USE_MAP USE_COLOR USE_SHADOWMAP], key 17790.2ab11d76/13489.233d507b, linked ONCE, before the press. The wait comes one turn after the two links; that the
+    wait is the drawer working off the two links: the lead's reading, UNKNOWN by my record (the reader reads the page's thread, not the drawer's process).
+
+(4)(b) ONE LOAD WITH NOBODY PRESSING (L1): begun 5:08:24 PM, ended 5:09:07 PM MT, exit 0; root 1,777 MB before, 1,776 at the load's start, 1,777 after;
+  lines' commit 28ee8ca00136026902288b5074770861477ca1d0, zero changes; tip 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, zero changes; the tip's dist back
+  (index 2ae10cca45f9e000, 3,913 of 3,913 files). Reading q24/a12_L1.lobby.json, read by b6301/p19.py -> q24/p19.out.txt; record q24/q24.record.json.
+  Page's clock, ms from the load of the address:                         L1 (nobody pressed)      P3 (read up to its press at 60 s)
+    the long turn begins / ends / lasts                                   2,913.6 / 8,321.2 / 5,407.6    2,900.3 / 8,143.5 / 5,243.2
+    callbacks after it before they stop                                   2 turns, last begun 216.9 ms after   2 turns, last begun 149.0 ms after
+    NO CALLBACK for                                                       8,230.2 ms                     7,662.8 ms
+    they come again at                                                    16,768.3 ms                    15,955.3 ms
+    from then to the read: turns / starts apart median / over 50 ms       1,342 / 16.7 ms / 0            3,175 / 16.7 ms / 1 (74.7 ms)
+    the gap over the long turn's length                                   1.52                           1.46
+  L1 more: Sit down read as offered 9,125 ms after the reader sent the address; read at 39,141 ms; 1,399 turns; 80 draw calls on the reader's counter
+    (the lobby drew once); press mark -1 (nobody pressed); 0 links after the long turn.
+  FORECAST: Z1 MET (8,321.2 in 7,970 to 10,041). Z2 MET (216.9 ms; 8,230.2 ms in 6,500 to 9,000). Z3 MET (16.77 s in 14.5 to 18.5; median 16.7 ms).
+  WHAT IS NOT KNOWN: what holds the callbacks back in the gap. P3's page profile said the page's thread is idle 6,858.2 of 7,663 ms of it. L1 took no profile.
+  THE LIMIT: two readings of the gap, one machine, software drawing. The reader reads the page, not the drawer's process.
+  CHECK of "three of the 67 are MeshDepthMaterial" (5:11 PM): read in 4 of the 16 readings (P2, TIP_1, T2_1, N1): 3 before the press, 2 again, in each.
+  W1 DONE (5:10 PM): ls /tmp/b6301/a8_*.profile.json: 23 files before, 15 after (10,719,085 bytes left; 16,733,578 removed); root 1,777 -> 1,793 MB free.

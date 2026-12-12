@@ -1,0 +1,17 @@
+{
+  "what": "B6597 (4)(b): one load on the tip with nobody pressing, 30 s, read only (a12.mjs, tag L1, rough tier, plain build)",
+  "lines_commit": "28ee8ca00136026902288b5074770861477ca1d0",
+  "lines_changes": "",
+  "tip_commit": "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5",
+  "tip_changes": "",
+  "exit": 0,
+  "begun": "5:08:24 PM MT Dec 11",
+  "ended": "5:09:07 PM MT Dec 11",
+  "root_mb_free_before": 1777,
+  "root_mb_free_at_load_start": 1776,
+  "root_mb_free_after": 1777,
+  "profiles_written": 0,
+  "reading": "kit/notes/whole_game_join_tools/b6301/q24/a12_L1.lobby.json",
+  "read_by": ["b6301/p19.py -> q24/p19.out.txt"],
+  "tip_back": "head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, status 0, index 2ae10cca45f9e000, files 3913 of 3913"
+}

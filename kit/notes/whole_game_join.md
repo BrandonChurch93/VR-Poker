@@ -6864,3 +6864,13 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
   no answer owed.
 - MEASURED 5:01:53 PM: root 1,778 MB free; agent/whole-game-upper at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (git ls-remote); chain pid 26565 alive, idle;
   0 test runs of mine. Tip held; nothing laid; T2 stays scratch. I press nothing on the engine owner's trial before the lead names its tip.
+- STATED by the lead, B6597 (5:02 PM), on mail (1852): taken as stated; (2) W1 list the 23 profile files on root, remove those no print cites, write no
+  more to root; (3) the lead's reading, no bar; (4)(a) the two programs linked again by record and by file, (b) one more load with nobody pressing, 30 s;
+  (5) nothing pressed on the engine owner's trial before the lead names its tip; T2 stays scratch; nothing laid. Mail by 5:40 PM.
+- MEASURED 5:07 to 5:11 PM, B6597: lines and forecast pushed first (28ee8ca00136026902288b5074770861477ca1d0); load L1 (a12, nobody pressing) 5:08:24 to
+  5:09:07 PM, exit 0, root 1,777 MB before and after; long turn 2,913.6 to 8,321.2 ms, no callback for 8,230.2 ms, again at 16,768.3 ms, then 16.7 ms apart
+  (P3: 7,662.8 ms, again at 15,955.3 ms); Z1, Z2, Z3 met. (4)(a): the two linked again are the shadow pass's depth programs (same text by length and
+  32-bit hash, not byte for byte); the ask is WebGLShadowMap render -> getProgram -> acquireProgram, a miss of three's key; why it misses UNKNOWN.
+  W1: 23 listed, 8 removed (16,733,578 bytes), 15 left and cited; root 1,793 MB free after. Miss M1: 19,273,378 written for 16,733,578 in the first section.
+  Print: kit/notes/whole_game_join_tools/film_turns_b6301.a6f6f697.print.txt; record b6301/q24/q24.record.json. Tip held at
+  0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; nothing laid; T2 stays scratch.
