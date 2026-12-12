@@ -7656,3 +7656,94 @@ FORECASTS, each with its ground.
 - G4. No thing of the order that is not over 1 mm higher had pileAt over 0 at the set. Ground: G1 turned round; none of my own. Low to medium.
 
 A forecast that falls is said as fallen, first in the mail. No mend; no place named; neither owner mailed.
+
+## 176. As found: the 13 places where the set thing rose lie over Vince's or Donnie's banded stacks (5:02 PM MT)
+
+AS FOUND. Words and forecasts stood pushed first (section 175, c05e57d3; units run 203 exit 0 before that push). MEASURED: `npx tsx /tmp/fg/lv/cfg/up175.mts` on 1c6baf8b checked out detached, once, read only: exit 0, 13 s, error stream 0 bytes, 67 lines (print /tmp/fg/lv/up175.base.txt, sha256 a7c26a64d51ebbb9e285e64f7097be97250430f7733652d7257fdcc78c95520b); `git status --short` empty after; disk 5,733 MB before; 0 other processes. 130 starts; no take asked.
+
+FELL, first.
+- G2 FELL: of the 160 set things over 1 mm higher at the asking, 150 have the underside equal to pileAt at their place within 0.05 mm; 10 do not, all at the dice's 17 (underside 6.0 mm, pileAt 42.0 mm).
+- G4 FELL: of the 80 set things not over 1 mm higher, 7 had pileAt over 0 at the set, all at the darts' 13.
+MET: G0 (the control, 13 of 13 places), G1 (160 of 160), G3 (MEASURED by `rg` over the print: 26 lines name the highest flat thing; 0 of them hold an id that does not begin "stack.").
+
+WHAT THE PRINT SAYS.
+- The highest flat thing whose footprint holds the risen thing's middle, at the set and at the asking: stack.Vince.13 at the bottle rocket's 5, the dice's 17, the darts' 9, the flare's 6 and 10; stack.Vince.12 or .14 at the dice's 14 and 16, the darts' 13, the quarters' 16; stack.Donnie.13 at the dice's 15 and 19, the darts' 14, the quarters' 10.
+- pileAt at the set for the risen things 42.0 mm, or 42.0 to 48.0 mm at the four places over Vince.12 or .14; the underside at the asking the same, but for the dice's 17.
+
+STATED, my reading: the 13 places lie over Vince's or Donnie's banded stacks, and the set thing is laid on the pile by the table's own rule. The game's firstClear called all 13 not clear (section 162), so by its own rule the game does not serve there. No fault of the shop's is named from this read.
+
+LIMITS. A set thing, not a served one; 2 s; the footprint asked of a thing's middle, not its outline. NOT READ: why the dice at 17 lie 6.0 mm up under a pileAt of 42.0 mm; why 7 darts at 13 with a pile under their middle did not rise (section 177 opens both).
+
+THE PRINT, whole:
+
+```
+U bottle_rocket place 5: 10 starts, 10 things of the order (not flat 10); the rise of the one that rose most 42.0 to 42.0 mm (why20's print: 42.0 to 42.0 mm: the same); every thing's rise 42.0 to 42.0 mm; the ground the table names under them at the asking: felt 10
+U bottle_rocket place 5: things over 1 mm higher at the asking: 10; of them pileAt over 0 at the set, before any tick: 10 (pileAt at the set 42.0 to 42.0 mm); of them at the asking the underside over the ground equal to pileAt at its place within 0.05 mm: 10 (underside 42.0 to 42.0 mm, pileAt 42.0 to 42.0 mm)
+U bottle_rocket place 5: the highest flat thing whose footprint holds the risen thing's middle, at the set: stack.Vince.13 10
+U bottle_rocket place 5: the same at the asking: stack.Vince.13 10
+U bottle_rocket place 5: things not over 1 mm higher at the asking: 0; of them pileAt over 0 at the set: 0
+U dice place 14: 10 starts, 20 things of the order (not flat 20); the rise of the one that rose most 42.0 to 48.0 mm (why20's print: 42.0 to 48.0 mm: the same); every thing's rise 0.0 to 48.0 mm; the ground the table names under them at the asking: felt 20
+U dice place 14: things over 1 mm higher at the asking: 10; of them pileAt over 0 at the set, before any tick: 10 (pileAt at the set 42.0 to 48.0 mm); of them at the asking the underside over the ground equal to pileAt at its place within 0.05 mm: 10 (underside 42.0 to 48.0 mm, pileAt 42.0 to 48.0 mm)
+U dice place 14: the highest flat thing whose footprint holds the risen thing's middle, at the set: stack.Vince.14 7; stack.Vince.12 3
+U dice place 14: the same at the asking: stack.Vince.12 6; stack.Vince.14 4
+U dice place 14: things not over 1 mm higher at the asking: 10; of them pileAt over 0 at the set: 0
+U dice place 15: 10 starts, 20 things of the order (not flat 20); the rise of the one that rose most 42.0 to 42.0 mm (why20's print: 42.0 to 42.0 mm: the same); every thing's rise 42.0 to 42.0 mm; the ground the table names under them at the asking: felt 20
+U dice place 15: things over 1 mm higher at the asking: 20; of them pileAt over 0 at the set, before any tick: 20 (pileAt at the set 42.0 to 42.0 mm); of them at the asking the underside over the ground equal to pileAt at its place within 0.05 mm: 20 (underside 42.0 to 42.0 mm, pileAt 42.0 to 42.0 mm)
+U dice place 15: the highest flat thing whose footprint holds the risen thing's middle, at the set: stack.Donnie.13 20
+U dice place 15: the same at the asking: stack.Donnie.13 20
+U dice place 15: things not over 1 mm higher at the asking: 0; of them pileAt over 0 at the set: 0
+U dice place 16: 10 starts, 20 things of the order (not flat 20); the rise of the one that rose most 42.0 to 48.0 mm (why20's print: 42.0 to 48.0 mm: the same); every thing's rise 0.0 to 48.0 mm; the ground the table names under them at the asking: felt 20
+U dice place 16: things over 1 mm higher at the asking: 10; of them pileAt over 0 at the set, before any tick: 10 (pileAt at the set 42.0 to 48.0 mm); of them at the asking the underside over the ground equal to pileAt at its place within 0.05 mm: 10 (underside 42.0 to 48.0 mm, pileAt 42.0 to 48.0 mm)
+U dice place 16: the highest flat thing whose footprint holds the risen thing's middle, at the set: stack.Vince.14 7; stack.Vince.12 3
+U dice place 16: the same at the asking: stack.Vince.12 6; stack.Vince.14 4
+U dice place 16: things not over 1 mm higher at the asking: 10; of them pileAt over 0 at the set: 0
+U dice place 17: 10 starts, 20 things of the order (not flat 20); the rise of the one that rose most 6.0 to 6.0 mm (why20's print: 6.0 to 6.0 mm: the same); every thing's rise 0.0 to 6.0 mm; the ground the table names under them at the asking: felt 20
+U dice place 17: things over 1 mm higher at the asking: 10; of them pileAt over 0 at the set, before any tick: 10 (pileAt at the set 42.0 to 42.0 mm); of them at the asking the underside over the ground equal to pileAt at its place within 0.05 mm: 0 (underside 6.0 to 6.0 mm, pileAt 42.0 to 42.0 mm)
+U dice place 17: the highest flat thing whose footprint holds the risen thing's middle, at the set: stack.Vince.13 10
+U dice place 17: the same at the asking: stack.Vince.13 10
+U dice place 17: things not over 1 mm higher at the asking: 10; of them pileAt over 0 at the set: 0
+U dice place 19: 10 starts, 20 things of the order (not flat 20); the rise of the one that rose most 42.0 to 42.0 mm (why20's print: 42.0 to 42.0 mm: the same); every thing's rise 0.0 to 42.0 mm; the ground the table names under them at the asking: felt 20
+U dice place 19: things over 1 mm higher at the asking: 10; of them pileAt over 0 at the set, before any tick: 10 (pileAt at the set 42.0 to 42.0 mm); of them at the asking the underside over the ground equal to pileAt at its place within 0.05 mm: 10 (underside 42.0 to 42.0 mm, pileAt 42.0 to 42.0 mm)
+U dice place 19: the highest flat thing whose footprint holds the risen thing's middle, at the set: stack.Donnie.13 10
+U dice place 19: the same at the asking: stack.Donnie.13 10
+U dice place 19: things not over 1 mm higher at the asking: 10; of them pileAt over 0 at the set: 0
+U darts place 9: 10 starts, 30 things of the order (not flat 30); the rise of the one that rose most 42.0 to 42.0 mm (why20's print: 42.0 to 42.0 mm: the same); every thing's rise 0.0 to 42.0 mm; the ground the table names under them at the asking: felt 30
+U darts place 9: things over 1 mm higher at the asking: 20; of them pileAt over 0 at the set, before any tick: 20 (pileAt at the set 42.0 to 42.0 mm); of them at the asking the underside over the ground equal to pileAt at its place within 0.05 mm: 20 (underside 42.0 to 42.0 mm, pileAt 42.0 to 42.0 mm)
+U darts place 9: the highest flat thing whose footprint holds the risen thing's middle, at the set: stack.Vince.13 20
+U darts place 9: the same at the asking: stack.Vince.13 20
+U darts place 9: things not over 1 mm higher at the asking: 10; of them pileAt over 0 at the set: 0
+U darts place 13: 10 starts, 30 things of the order (not flat 30); the rise of the one that rose most 42.0 to 48.0 mm (why20's print: 42.0 to 48.0 mm: the same); every thing's rise 0.0 to 48.0 mm; the ground the table names under them at the asking: felt 30
+U darts place 13: things over 1 mm higher at the asking: 20; of them pileAt over 0 at the set, before any tick: 20 (pileAt at the set 42.0 to 48.0 mm); of them at the asking the underside over the ground equal to pileAt at its place within 0.05 mm: 20 (underside 42.0 to 48.0 mm, pileAt 42.0 to 48.0 mm)
+U darts place 13: the highest flat thing whose footprint holds the risen thing's middle, at the set: stack.Vince.14 14; stack.Vince.12 6
+U darts place 13: the same at the asking: stack.Vince.12 12; stack.Vince.14 8
+U darts place 13: things not over 1 mm higher at the asking: 10; of them pileAt over 0 at the set: 7
+U darts place 14: 10 starts, 30 things of the order (not flat 30); the rise of the one that rose most 42.0 to 42.0 mm (why20's print: 42.0 to 42.0 mm: the same); every thing's rise 0.0 to 42.0 mm; the ground the table names under them at the asking: felt 30
+U darts place 14: things over 1 mm higher at the asking: 10; of them pileAt over 0 at the set, before any tick: 10 (pileAt at the set 42.0 to 42.0 mm); of them at the asking the underside over the ground equal to pileAt at its place within 0.05 mm: 10 (underside 42.0 to 42.0 mm, pileAt 42.0 to 42.0 mm)
+U darts place 14: the highest flat thing whose footprint holds the risen thing's middle, at the set: stack.Donnie.13 10
+U darts place 14: the same at the asking: stack.Donnie.13 10
+U darts place 14: things not over 1 mm higher at the asking: 20; of them pileAt over 0 at the set: 0
+U quarters place 10: 10 starts, 10 things of the order (not flat 10); the rise of the one that rose most 42.0 to 42.0 mm (why20's print: 42.0 to 42.0 mm: the same); every thing's rise 42.0 to 42.0 mm; the ground the table names under them at the asking: felt 10
+U quarters place 10: things over 1 mm higher at the asking: 10; of them pileAt over 0 at the set, before any tick: 10 (pileAt at the set 42.0 to 42.0 mm); of them at the asking the underside over the ground equal to pileAt at its place within 0.05 mm: 10 (underside 42.0 to 42.0 mm, pileAt 42.0 to 42.0 mm)
+U quarters place 10: the highest flat thing whose footprint holds the risen thing's middle, at the set: stack.Donnie.13 10
+U quarters place 10: the same at the asking: stack.Donnie.13 10
+U quarters place 10: things not over 1 mm higher at the asking: 0; of them pileAt over 0 at the set: 0
+U quarters place 16: 10 starts, 10 things of the order (not flat 10); the rise of the one that rose most 42.0 to 48.0 mm (why20's print: 42.0 to 48.0 mm: the same); every thing's rise 42.0 to 48.0 mm; the ground the table names under them at the asking: felt 10
+U quarters place 16: things over 1 mm higher at the asking: 10; of them pileAt over 0 at the set, before any tick: 10 (pileAt at the set 42.0 to 48.0 mm); of them at the asking the underside over the ground equal to pileAt at its place within 0.05 mm: 10 (underside 42.0 to 48.0 mm, pileAt 42.0 to 48.0 mm)
+U quarters place 16: the highest flat thing whose footprint holds the risen thing's middle, at the set: stack.Vince.14 7; stack.Vince.12 3
+U quarters place 16: the same at the asking: stack.Vince.12 6; stack.Vince.14 4
+U quarters place 16: things not over 1 mm higher at the asking: 0; of them pileAt over 0 at the set: 0
+U flare place 6: 10 starts, 10 things of the order (not flat 10); the rise of the one that rose most 42.0 to 42.0 mm (why20's print: 42.0 to 42.0 mm: the same); every thing's rise 42.0 to 42.0 mm; the ground the table names under them at the asking: felt 10
+U flare place 6: things over 1 mm higher at the asking: 10; of them pileAt over 0 at the set, before any tick: 10 (pileAt at the set 42.0 to 42.0 mm); of them at the asking the underside over the ground equal to pileAt at its place within 0.05 mm: 10 (underside 42.0 to 42.0 mm, pileAt 42.0 to 42.0 mm)
+U flare place 6: the highest flat thing whose footprint holds the risen thing's middle, at the set: stack.Vince.13 10
+U flare place 6: the same at the asking: stack.Vince.13 10
+U flare place 6: things not over 1 mm higher at the asking: 0; of them pileAt over 0 at the set: 0
+U flare place 10: 10 starts, 10 things of the order (not flat 10); the rise of the one that rose most 42.0 to 42.0 mm (why20's print: 42.0 to 42.0 mm: the same); every thing's rise 42.0 to 42.0 mm; the ground the table names under them at the asking: felt 10
+U flare place 10: things over 1 mm higher at the asking: 10; of them pileAt over 0 at the set, before any tick: 10 (pileAt at the set 42.0 to 42.0 mm); of them at the asking the underside over the ground equal to pileAt at its place within 0.05 mm: 10 (underside 42.0 to 42.0 mm, pileAt 42.0 to 42.0 mm)
+U flare place 10: the highest flat thing whose footprint holds the risen thing's middle, at the set: stack.Vince.13 10
+U flare place 10: the same at the asking: stack.Vince.13 10
+U flare place 10: things not over 1 mm higher at the asking: 0; of them pileAt over 0 at the set: 0
+SUM: the 13 places: things over 1 mm higher at the asking 160; of them pileAt over 0 at the set 160; of them at the asking the underside equal to pileAt within 0.05 mm 150; things not over 1 mm higher 80, of them pileAt over 0 at the set 7
+CTRL: THE CONTROL MET: the range of the rise as why20's print at 13 of 13 places; 11 s
+```
+
+No mend; no place named; neither owner mailed; no file of the hands' opened.
