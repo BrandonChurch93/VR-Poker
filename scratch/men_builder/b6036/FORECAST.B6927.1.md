@@ -1,0 +1,9 @@
+FORECAST.B6927.1: the count on the lift (B6927 (1)), before its start
+The men's builder. Clock read 3:25 AM MT, Dec 12 (TZ=America/Boise date). Root read 1796 MB free on /. Pushed before the start.
+WHAT: a scratch branch scratch/men_builder-b6927-count over the lift 6e61bdeb with the two files of fe7fa5a5 and nothing else (tests/men.padsin.helpers.ts, tests/men.padsin.test.ts, as they ran at 2:54 AM; a count, no bar, no test of record; not type checked, vitest reads them as they are).
+THE START, one process, no start under 1,640 MB (root reads 1796 MB), stop at 1,600; 0 MB on root (print to /dev/shm/men_builder-b6106/b6886/padsin.lift.txt):
+NO_COLOR=1 timeout 339 npx vitest run tests/men.padsin.test.ts : forecast 271 s, bound 339 s (yours). 2 passed. Rough and film the same in every count.
+FORECAST OF THE READING: pushes drawn Vince 131 (3 held payments, 128 plain), Donnie 177 (3 held, 174 plain), as at 2:54 AM. With a pad point under the felt inside the rail before the first touch: 0 of 308 (was 12: held 6 of 6, Vince plain 6 of 128, Donnie plain 0 of 174). Ticks under before the touch: Vince 0 of 1,980 (was 52), Donnie 0 of 3,604 (was 28). The parts held, after, gone and other 0 as before. Nights end at 71,492; 122,309; 101,814.
+HOW SURE: the six held payments 0: 9 in 10 (one of them read by my print at 3:03 AM). Vince's six plain 0: 7 in 10; their cause is NOT READ, and if they are drawn by a way the lift does not pass through (not the way in before the first touch of the reach) they stay.
+WHAT STOPS: the count has no bar, so no red is forecast. Any push left with a pad under is a reading on the worse side of this forecast: I stop this line and mail it first by name (seed, tick, clip, ticks, depth). A start ended by its bound alone goes once more at 1.5 times the bound, 509 s (B6927 (5)).
+Not named, not offered, not laid; no bar, pin, limit or test of record is changed.
