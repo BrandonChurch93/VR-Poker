@@ -1,0 +1,37 @@
+B7150 (3): A LINE OF THE FORECAST FELL ON SEED 2. WRITTEN
+BEFORE THE NEXT START
+The table's second builder, 12:30 PM MT, Dec 12, 2026 (clock read).
+MEASURED by me; NOT CAST by the first table. Headset: UNKNOWN.
+
+WHAT FELL. b7150.3.forecast.txt, seed 2: "The old lines as on
+b7082.2 ...: 0 ticks with a rim through a card, 0 with the palm
+through a card." The second half is wrong as written, and it is
+MY MISS in the writing, not a change in the trial:
+ the probe's line "SUM 1 the palm (hand_L) stands through a
+ card" is over 0 on 45 of 45 ways of seed 2, in this print AND
+ in b7082.2 alike. The 0 of my papers is the rims (a card's rim
+ through a card), not the palm line.
+What held of that line: the old lines are the same as on
+b7082.2 to the letter. MEASURED: for each of the 45 way files,
+ diff <(grep -v "^ZZP G\|^ZZP A " new) <(grep -v "^ZZP A " old)
+gives no difference in 45 of 45 (b7082.2 was made before the A
+line was in the probe). Rims through a card: 0 ticks on 45 of
+45 ways.
+
+The same wrong words stand in the forecast for seed 3. Set
+right here, before its start:
+ seed 3: the old lines the same as on b7082.2 seed 3 to the
+ letter, by the same diff; rims through a card 0 ticks on every
+ way; the palm line over 0 on every way, as it is there.
+The rest of the forecast for seed 3 stands as written.
+
+WHAT HELD ON SEED 2 (the print's own lines)
+ EXIT 0, 1 passed. 12:28:52 PM to 12:29:41 PM, 49 s by the
+ wall (45 to 56). Available 7,169 MB before, 6,591 MB at the
+ least (6,400 to 6,750), 7,167 MB after. / 9,367 MB free
+ before, 9,364 MB after.
+ The most whole turn of a given-up card: 29.181 degrees at
+ tick 12149, card.15, the way down S 12138, 372.3 mm from his
+ hold (29.15 to 29.25 at that tick and card: HELD). Over 30: 0
+ (HELD). Over 26: 6 (1 to 8: HELD). Path still on at S+13: 29
+ of 29 cards (more than half: HELD).
