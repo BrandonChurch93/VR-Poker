@@ -7308,3 +7308,16 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Misses of mine, said in (1865): the forecast's "1 red in 10 readings" of the placer was written without a count; one watch read (ls-remote) at 7:25 AM ran beside the headset file.
 - (1865) to the lead after a clock read of 7:30:24 AM. Papers: b6986/rows2.07307998.print.txt, rows2.07307998.record.json, seq32.07307998.log.txt, drawlines_rough.07307998.log.txt.
 - NEXT (B7018 (2)): the nights on Z133, seq33.sh, five starts, forecast 3,886 s; forecast in b6986/forecast.md, pushed with this commit before the first start.
+
+### B7018 (2): the nights on Z133 07307998, starts 1 to 3 of 5; (1866), (1867), (1868) (clock read 7:47:03 AM MT Dec 12; root free 1,729 MB)
+- Third reader (STATED, high, 7:34 AM): on the lead's note of 7:33 AM he ended his browser whole on 07307998 at 7:34:16 AM, 5 minutes in ("NOT a reading and is counted nowhere"; in it the film reload row had fallen, 62.178 s); two turns on 07307998 (headset file, reload file) began 7:34:50 AM; then his whole read: browser (about 8:05 to 11:10 AM), nights (to about 12:15 PM), units (to about 4:55 PM). Nothing asked.
+- Start 1 (seq33.sh, pushed first at 723237f6c5d1b411bf1f6b363ef411897a2e256e), MEASURED: `npx vitest run --project nights tests/ui.placer-budget` (1 file), 7:31:51 to 7:32:03 AM, 12.09 s, exit 1, 2 rows, 1 passed, 1 failed:
+  seed 2 RED, least 4.311 ms against 2.0 ("expected 4.311 to be less than or equal to 2"); seed 1987 green, 1.003 ms. ON THE LIST (red by turns, cause UNKNOWN, not called MET). Green alone on Z133 at 7:21 AM (1.288 ms).
+  The reading began 3 s after the checkout and the move of the 277 MB dist and about 20 s after a notes push; whether that moved it: UNKNOWN. Load average after: 0.81, 2.02, 1.50.
+  A miss of mine: seq33.sh stopped the list on any exit not 0; starts 2 to 5 were not begun by it; the tip was put back (head 0743e0b4, status 0, 3,913 files, 0 chrome). (1866) after a clock read of 7:32:17 AM.
+- seq34.sh (seq33.sh without the placer's line) pushed first at 3166c35c574b61da1aea0edc3760abe665c2c947; begun 7:32:56 AM; the standing tree at Z133 with Z133's dist.
+- Start 2, MEASURED: `npx vitest run --project nights tests/shop. tests/table. tests/world.`, 7:32:58 to 7:36:37 AM, 219.50 s (forecast 234), exit 0: 7 files, 121 rows, 121 passed, 0 failed, 0 skipped. (1867) after a clock read of 7:36:43 AM.
+- Start 3, MEASURED: `npx vitest run --project nights tests/men.`, 7:36:37 to 7:46:56 AM, 619.27 s (forecast 628), exit 0: 4 files, 13 rows, 13 passed, 0 failed, 0 skipped. (1868) after a clock read of 7:47:03 AM.
+- Root: 1,749 MB at start 2's begin, 1,744 MB at start 3's, 1,729 to 1,730 MB after; a nights file builds a site under out/work while it runs (out 51 MB at 7:37 AM); what stays: UNKNOWN.
+- MEASURED watch reads 7:40:20, 7:43:41 AM (`git ls-remote origin agent/whole-game-upper agent/whole-game-upper-unread-2`, 2 lines each): agent/whole-game-upper 0743e0b4; the unread line 07307998. NOT LAID.
+- Start 4 (the scenes, 9 files) began about 7:46:56 AM.
