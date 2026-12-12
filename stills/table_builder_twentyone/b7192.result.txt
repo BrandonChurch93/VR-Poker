@@ -1,0 +1,129 @@
+B7192: RESULT. THREE TESTS OF RECORD ON (a8), ALL GREEN; (3), (4)
+The table's second builder, 1:51 PM MT, Dec 12, 2026 (clock read).
+MEASURED by me from the prints' own lines unless marked. NOT
+CAST by the first table. Headset: UNKNOWN against every number.
+(a8) stays on scratch: not named, offered, joined or laid;
+nothing called MET or NOT MET; no bar set; no test of record
+written, changed, reworded or copied; no limit moved.
+
+GUARD AND MISSES FIRST
+ g1. B7192 (1): "a red at carryfan line 117 is expected by your
+     own holding". My paper said the other, before the start
+     (b7192.1.forecast.txt, 3a64e0d8): (a8) has no bow and by
+     file cannot turn line 117 red. It is GREEN by run now.
+     The red at line 117 is (a)'s, (a2)'s and (a4)'s.
+ g2. B7192 (5): "under 1,640 MB free on root; stop at 1,600".
+     My gates stood and are the runner's: 1,640 and 1,600 MB
+     in the AVAILABLE column of memory; 2,000 MB free on /.
+ g3. B7192 writes the thin axis "13.3 on the top": that is
+     seed 2; seed 3 is 13.4 (my 1:17 PM mail).
+ m1. At 1:17 PM I wrote that the card with no seat in the 2 |
+     2 crossings left "is not read from these lines" to be
+     the one he gave up. It IS read from the same way files
+     (the probe's O line, which I did not look at then):
+     card.12 was in Donnie's hand from tick 29991 and lost
+     its seat on 31055, the way's S; card.11 from 36064, lost
+     on 38315, the way's S. So both are cards he gave up on
+     that way.
+ No forecast line fell.
+
+(1) THE THREE STARTS, each alone, one at a time, none retried,
+none cut; on a detached 72216020; runner b7192.sh.txt
+ bash /tmp/b7192.sh carryfan | heldcards | fansteps
+ (NO_COLOR=1 npx vitest run --project unit --reporter=verbose
+ tests/table.<name>.test.ts)
+              carryfan        heldcards       fansteps
+ EXIT         0               0               0
+ Test Files   1 passed (1)    1 passed (1)    1 passed (1)
+ Tests        2 passed (2)    3 passed (3)    6 passed (6)
+ failed       0               0               0
+ from (PM)    1:44:23         1:44:39         1:44:53
+ to (PM)      1:44:33         1:44:46         1:49:41
+ s, the wall  10              7               288
+ bound, s     68              67              362
+ available MB
+  before      7,164           7,169           7,161
+  least       6,711           6,737           6,629
+  after       7,157           7,176           7,166
+ / MB free    9,303 before and after each
+ forecast     HELD every line HELD every line HELD every line
+ No red row: there is none to name. The rows, all passed:
+ carryfan "rough: Vince's and Donnie's cards in the spot fan
+ are drawn fanned at his left ..." and "film: ..." (the two
+ rows that are red at line 117 on (a4));
+ heldcards its three; fansteps its six.
+ Prints: b7192.1.<name>.72216020.raw.txt.
+
+ THE FAN STEPS FILE'S OWN NUMBERS ON (a8), against my prints of
+ the same file on the top (b6951.1) and on (a4) (b7114.1):
+  Against the top, ONE line of the print differs beside the
+  times: "a card that left a hand on a path with its way still
+  on it, its turn in one tick": the most 17.1 degrees (tick
+  50981) on the top, 29.2 degrees at tick 12149 on (a8); over
+  30 degrees Sal 0 of 873, Vince 0 of 818, Donnie 0 of 738 on
+  both. The file's limit is 30: 0.8 under it, on the one night
+  the file reads (seed 2). As on (a4).
+  Every other MEASURED line is the top's to the letter: steps
+  over 60 mm 0 (Sal 0, Vince 0, Donnie 0), the night's largest
+  step, the farthest card from a hold, the least turn to the
+  seat's box.
+
+(3) WHAT LINE 117 WOULD HAVE TO READ FOR (a8) TO PASS IT
+ Nothing new: (a8) passes line 117 as it reads today. By my
+ own prints a card Donnie keeps is drawn on (a8) 0.0 mm from
+ where the top draws it on every line (the prints' places are
+ to 0.1 mm): 4,725 of 4,725 lines on seed 2, 6,615 of 6,615 on
+ seed 3; of them on the way 2,067 | 2,875, the most 0.0 mm
+ (python3 b7161.3.offline.py.txt <top stem> <(a8) stem>;
+ b7192.3.offline.seed<2|3>.out.txt).
+ The 85.5 | 85.9 mm off the straight line are (a4)'s, the
+ bowed way's (b7161.3.words.txt w4); (a8) has no bow. A
+ re-wording of line 117 is asked by the fingers through his
+ kept cards ((i) of b7175.3.paper.txt), not by (a8).
+
+(4) ONE ROUGH PAGE THAT SHOWS THE COST, PROPOSED, NOT STARTED
+ WHERE THE 25.2 IS (python3 b7192.4.bytick.py.txt ... --
+ 12138 50965 66665; b7192.4.bytick.seed2.out.txt; the thin
+ axis's turn from the tick before, degrees):
+  way down S 12138, seed 2, three cards he gives up (card.11,
+  card.15, card.16), each the same:
+              S+1   S+2   S+3   S+4   S+5 to S+8
+   (a8)       25.2  0.0   25.1  25.2  0.0
+   the top    11.9 to 13.3 each tick to S+6 or S+7, a last
+              5.3 or 7.4 on one, then 0
+  So on (a8) they turn on ticks 12139, 12141 and 12142, stand
+  on 12140, and turn no more from 12143, 827 to 842 mm high on
+  12142; on the top they turn evenly to 12144 at the least,
+  12146 at the most. The night's most (25.2, tick 66669) is
+  the same to 0.1 degree.
+ THE PAGE: way S 12138, ticks 12138 to 12144 (7 pictures),
+  seed 2, rough tier, the list read, from the player's seat,
+  on (a8) 72216020: the same ticks, view and tool as my page
+  of 8:08 AM on the top (b7031.result.txt), whose seven stills
+  I still hold (/home/user/stills/b7031, sha256 in
+  b7031.1.sheet.out.txt). So ONE tree is drawn, not two.
+  It is two processes, one at a time, as at 8:08 AM: the takes
+  (the probe zz_donnietake, not changed; 15 to 16 s then,
+  bound 50 s), then the page (still-strip-donnie.mjs, not
+  changed; 98 to 100 s then, bound 140 s). If the lead's ONE
+  start is one process, the takes are a second and I ask it.
+  Forecast: exit 0 each; 7 pictures of 2,720 x 1,530 px; least
+  5,300 to 5,800 MB in the available column while the page
+  draws (5,406 and 5,637 then); about 45 MB on /.
+  Then by file, no start: one sheet, the top's held row above,
+  (a8) below, ticks left to right, the box of the 8:08 AM
+  sheet (1525, 380, 2317, 976), no pixel scaled, no label,
+  word or mark. The ticks of the turn are cells 2, 4 and 5;
+  the tick it stands is cell 3.
+  NOT in this page: tick 12149 (S+11), where card.15 turns
+  29.2 degrees about its own thin axis, flat in the air: the
+  whole turn the fan steps file reads. Seven ticks more (to
+  12151) would hold it: 12 to 13 s a tick by the 6:13 AM page.
+  My default if a longer page is wanted: ticks 12138 to 12151
+  on (a8) AND on the top (the top's 12145 to 12151 are not
+  held), which is more than one start and is the lead's.
+
+NOT HELD: any seed but 2 and 3 by my probe, and but 2 by the
+fan steps file; any man but Donnie (the trial names him); no
+cast by the first table; no look in a headset; no picture of
+(a8). tests/table.loosesteps.test.ts on (a8): NOT RUN.

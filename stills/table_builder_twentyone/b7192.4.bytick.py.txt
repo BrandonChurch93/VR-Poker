@@ -1,0 +1,26 @@
+# B7192 (4): the thin-axis turn in a tick of each card with no seat that was
+# Donnie's, tick by tick, on named ways; from the probe's O lines (as
+# b7082.3.giventurn.py.txt reads them: the thin axis ONLY, to about 0.1 degree).
+# python3 b7192.4.bytick.py.txt "<name>=<stem>" ... -- <S> <S> ...
+import sys, glob, re, math
+O = re.compile(r"^ZZP O (\d+) (\S+) seat (\S*) +where (\S+) heldBy (\S+) at (\S+) (\S+) (\S+) axis (\S+) (\S+) (\S+) toHold \S+; changes: (.*)$")
+i = sys.argv.index("--"); stems = [a.split("=", 1) for a in sys.argv[1:i]]; ways = sys.argv[i + 1:]
+for S in ways:
+    for name, stem in stems:
+        fs = glob.glob(f"{stem}.donnie.*.S{S}.out.txt")
+        if not fs: print(f"S {S} {name}: no way file"); continue
+        ax = {}
+        for l in open(fs[0]):
+            m = O.match(l)
+            if m and "Donnie|" in m.group(12): ax[(int(m.group(1)), m.group(2))] = (tuple(float(m.group(k)) for k in (9, 10, 11)), float(m.group(7)))
+        cards = sorted({c for _, c in ax})
+        for c in cards:
+            out = []
+            for t in sorted(t for t, cc in ax if cc == c):
+                if (t - 1, c) in ax:
+                    a, b = ax[(t, c)][0], ax[(t - 1, c)][0]
+                    d = max(-1.0, min(1.0, sum(x * y for x, y in zip(a, b)) / (math.hypot(*a) * math.hypot(*b))))
+                    out.append(f"S+{t - int(S)} {math.degrees(math.acos(d)):.1f} (y {ax[(t, c)][1]:.0f})")
+            print(f"S {S} {name} {c}: " + "; ".join(out))
+print("Degrees of the thin axis's turn from the tick before; y = the card's height in mm on that tick.")
+print("MEASURED by the second table's builder from the probe's prints. NOT CAST by the first table. Headset: UNKNOWN.")
