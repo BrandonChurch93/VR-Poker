@@ -7321,3 +7321,10 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Root: 1,749 MB at start 2's begin, 1,744 MB at start 3's, 1,729 to 1,730 MB after; a nights file builds a site under out/work while it runs (out 51 MB at 7:37 AM); what stays: UNKNOWN.
 - MEASURED watch reads 7:40:20, 7:43:41 AM (`git ls-remote origin agent/whole-game-upper agent/whole-game-upper-unread-2`, 2 lines each): agent/whole-game-upper 0743e0b4; the unread line 07307998. NOT LAID.
 - Start 4 (the scenes, 9 files) began about 7:46:56 AM.
+
+### B7018 (2): the nights on Z133 07307998, start 4 of 5; (1869) (clock read 8:02:52 AM MT Dec 12; root free 1,729 MB)
+- Third reader (STATED, high, 7:49 AM): his turn 1 on 07307998: headset 8 of 8 green (A 134.6 s, B 122.1 s); reload 4 of 5: B4478 green 98.1 s, B4561 green 224.2 s, rough green 4.08, film red 62.22 (red by name, on the list). Turn 2 began 7:49:42 AM; then the browser group whole. Nothing asked; no red off the list.
+- Start 4, MEASURED: `npx vitest run --project nights tests/scene.`, 7:46:57 to 8:02:38 AM, 941.09 s (forecast 931, bound 1,397), exit 0: 9 files, 63 rows, 63 passed, 0 failed, 0 skipped (read from /dev/shm/b6986/nights4_scene.json, 1 file). (1869) after a clock read of 8:02:45 AM.
+- The log's line for start 4 prints "root at start 1744 MB"; my own read at 7:47:03 AM was 1,729 MB. Which is right: UNKNOWN (the script's read may be the one of start 3). Root at 7:50:55, 7:54:20, 7:57:36, 8:00:56 AM: 1,729, 1,728, 1,728, 1,727 MB; 1,729 MB at 8:02 AM.
+- MEASURED watch reads 7:50:55, 7:54:20 AM (`git ls-remote origin agent/whole-game-upper agent/whole-game-upper-unread-2`, 2 lines each): agent/whole-game-upper 0743e0b4; the unread line 07307998. NOT LAID.
+- Start 5 (faces, hands, join; 9 files) began 8:02:38 AM. This push is beside it, in its first minute.
