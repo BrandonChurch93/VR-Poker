@@ -7884,3 +7884,41 @@ T9S quarters: rows 10; so for both hands 6; for the right hand 6; for the left h
 T9S flare: rows 5; so for both hands 0; for the right hand 0; for the left hand 1
 
 Sent to the lead whole in Mail 466. No mend; no place named; nothing offered; neither owner mailed.
+
+## 181. What is still NOT READ or UNKNOWN, and what would close each (5:19 PM MT)
+
+Nothing was run for this section. All of it is STATED from kit/notes/shop/NOT-MET.md (9c73fed7) and these notes, read top to bottom. Sent to the lead in Mail 467 and corrected in Mail 468.
+
+MY TWO MISSES IN MAIL 467, first.
+- I listed "whether roll.Donnie.0 carries the tipped mark at the asking in 1c6baf8b's 93" as still not read. It is CLOSED: section 145, the script's line "tipped at the asking in 0", the control met in 93. I took it from an older part of the file without searching forward by word (the lead's B6540 (3)).
+- I called "what tips Donnie's things in the left hand's 8" a read of takes as bought. It is a read of a SET thing: the 8 are the flare's starts with the whiskey bottle set by my tool on turn 195 (sections 152, 153). The lead's B6598 (3) ends reads of set things. The read I named as a default for the two is withdrawn, not started.
+
+A LIMIT OF THE LIST. The NOT-MET file's part headed "Open" was written Dec 9 and 10; those lines are given as they stand there, not read against today's trees. Nothing is counted here.
+
+CLOSED BY FILE, no run (STATED): which line of the table's step lays a thing that is not flat on a pile. things.ts at 1c6baf8b, read by `git show`: movePiece (line 1213, "Moves a thing by one piece of path and keeps it out of every solid") holds "Up and down: never lower than the top under its middle" and at line 1383 adds pileUnder for whatever thing it moves, flat or not.
+
+A. TODAY'S STRETCH (the bottle, the places), still NOT READ, with what would close each.
+1. What touches the thing asked for before its hold (which part of the hand, the sleeve's cloth): the hands' builder's cloth read (B6578 (4)).
+2. The take with no hand named: a source that takes such an ask, or the hands' builder's word (by B6578 (3) he states by file that nothing sends the nearer hand to a bought thing).
+3. The 30 cells of section 154: a read of set things. The lead's "NO for now"; B6598 (3).
+4. Why glass.You stands on the quarters' turn 195 (0 against 15): a read of set things. B6598 (3).
+5. stack.Vince.14 over the darts' 13 at the set and not at the asking, seed 1: a read of set things. B6598 (3).
+6. What tips Donnie's things in the left hand's 8 (STATED: the bottle): a read of set things. B6598 (3).
+7. Any turn but 0, 180, 195 for the left hand; the other three things by bearing: reads of set things; the 24 turns are the lead's NO (B6557 (2)).
+8. Anything after 3 s in today's reads: longer reads; none asked.
+9. Whether the scripted source leads the hand another way past a bottle that stayed: the hands' builder's word.
+
+B. FROM THE FILE'S OLDER PART, UNKNOWN there.
+10. Every headset number (the snap's frame on rough, P9's 0.2 ms, the two sums at a man's head, the lens's draw): a headset; not this machine (B5305, B5713 (1)).
+11. The far wall trial of the flare's shapes (the readers, the light's owner's read, the headset): the lead's ruling after both readers.
+12. The far wall's other 1.8 between the light's builder's draw and mine: his word on his draw.
+13. The 11 s more on the flare glow file: the lead's "no hunt" (B5192 (1)).
+14. Whether a pile of prints is wanted; whether the film is to show it; whose place moves: the lead's ruling.
+15. The pale dots by the burning end, which piece draws them: one flat part-colour draw in a browser; not opened.
+16. Three glasses in one line share 11 against 10, where its row is: a search by word, no run.
+17. The lens's hand on a tree with the hands' solve: the hands' builder naming a tree (B5589 (1)).
+18. The picture's px in the held night against a whole draw: one browser run; the picture's branch is not named.
+19. The card's line (B5589 (5)), cause: the first table's builder's read.
+20. Whether the redraw closed the Dec 4 flare pictures' line: stays UNKNOWN by the lead's B6405 (3).
+
+No mend; no place named; nothing offered; neither owner mailed; no file of the hands' opened.
