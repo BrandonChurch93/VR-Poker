@@ -1,0 +1,17 @@
+B6910 words, for point (1), written before any run of c190.py. The second mouth's builder. Dec 12.
+The clock of this file's push is the push line's own; none is written here.
+
+(1) c190.py, by file alone, one start, one process, bound 60 s: c189's sum of the 10 lights at the same 412 px,
+ three ways: the base's stored normals, the trial's own, the copy's own. The copy is /tmp/t6881/s6650.noSmileLeft.film.glb
+ (sha256 561730da; the trial with mouthSmileLeft's stored NORMAL step at nought). The 412 px are picked by the trial, as before.
+ c179's chain is run twice inside the one process, once with the trial and once with the copy.
+ Not in the sum: shadows, the page's WRAP and FELT terms, shine, the curve to Lum. No draw. Nothing made.
+ FORECAST: the controls come back (3,124; 412; 353 and 59; the 7 px own 0.118 with the trial, 0.541 with the copy): 9 in 10.
+ At the 412 px the copy's sum stands between the base's 0.3452 and the trial's 0.4805: 3 in 4; nearer the base's: 3 in 4;
+ within 0.02 of the base's: 1 in 2. hfFelt with the copy over 0.4 at the mean (base 0.556, trial 0.000): 2 in 3.
+ The copy differs from the base at more than 300 of the 412 px (the other eight steps still stand): 1 in 2.
+ Cost 4 to 10 s.
+ B6910 (4) (once more at 90 s after an end by the bound alone) is used only if that happens; said in the mail.
+(2) then paper only: what only a draw can read, in order, and the smallest draw for the first. No draw.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's; the trial's own not shown by a draw.
