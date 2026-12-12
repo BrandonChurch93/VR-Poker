@@ -7889,3 +7889,17 @@ Both pairs laid, by whose rows:
   add 3.05 (to 13.96): the greater part is the frown pair's. Why:
   NOT READ; no cause supposed. Nothing MET.
 - Tally: 511 cells, 121 not held, 4 not judged.
+
+### Forecast MC, written 12:02 AM MT Dec 12, before the run
+
+Read MB's four corners again on the ROUGH, by sum, on paper: rough
+0ede6f9a, TIER rough, NOT FITTED; readers 45b5fd76c and 168672869,
+not changed. NO head file made, no rough scratch, no row of a file
+touched, no draw.
+
+- MC1 (a GUESS): both pairs laid, rows on all four read a greater
+  mean off than no rows.
+- MC2 (a GUESS): both pairs laid, the frown pair's rows alone read
+  the greatest mean of the four (none, noseSneer rows, frown rows,
+  all four).
+No cause supposed.
