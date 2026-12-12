@@ -525,3 +525,13 @@ are stamped first on 47,420 and known on 47,420; the stated touch is 12 ticks af
 which is the stamp's own tick; the longest step is printed for the tick after it. On seed 3 the stamp's
 tick is NOT READ. The world's own `handR` in my takes is the stand-in's hand, not the drawn wrist the row
 reads, and the takes are of seed 1987 only. The jump by its parts: NOT READ.
+
+### 21.8 A second road for the height's sum and for "no settling", from older prints (weak; older code)
+My kept prints /tmp/worldall.494ad847.2.txt (seed 2) and /tmp/worldall.6df82b66.1987.txt (seed 1987), places
+to 0.001 mm, a line where a thing changes. They are of older code, not the trial, and they do not hold toX,
+toZ. Read: every stack of a man who topped up that came to rest on a pile after his top-up's tick (his
+top-up's stacks and winnings alike): 20 landings on seed 2 and 100 on seed 1987.
+- Every landing's height is 743 + 6 k mm, k a whole number (743 to 797 on 115; 881, 911, 959, 977 and 983 on
+  5, winnings on tall piles).
+- After the landing no line of the 120 gives the stack another place while it rests on the pile (0 lines).
+What this does not say: that the place is the said end (not in these prints), or anything of the trial.
