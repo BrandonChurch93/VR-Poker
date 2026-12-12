@@ -137,8 +137,8 @@ not rewritten; where this paper differs from it, this paper is later.
  table.carryfan (9); table.heldcards (7); table.loosesteps (210);
  table.fansteps (292); then the other 25 (1,989 s together, men.headdrawn
  931 s of them). 3,068 s in the 35 runs, 3,093 s from the first start to
- the last end with the heartbeats between; on his machine UNKNOWN. He has his own readings of 0743e0b4 to set them beside; I
- have none.
+ the last end with the heartbeats between; on his machine UNKNOWN. He
+ has his own readings of 0743e0b4 to set them beside; I have none.
  What he cannot see by these files: what the trial is for. The probes
  are not in the commit.
 
