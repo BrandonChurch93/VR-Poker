@@ -1,0 +1,123 @@
+B6820: THE MEASURE ON THE TOP. WORDS AND FORECAST, PUSHED BEFORE A RUN.
+Written 11:03:16 PM MT, Dec 11 2026, by the table's second builder. MINE, NOT
+CAST by the first table. Headset: UNKNOWN against every second here.
+No file on the line is changed; the trial stays a trial; nothing is
+offered or laid. MEASURED = I ran it (the command is given); STATED =
+someone's word; UNKNOWN.
+
+A MISS OF MINE, FIRST
+ At 10:44 PM I asked for my probe zz_waysw2 "on cc4f98b7 and on
+ 0743e0b4". As it is, it cannot read on 0743e0b4: it takes sliceThen
+ from src/scenes/table/draw.ts, and the top has no sliceThen (the trial
+ adds it). MEASURED after the lead's word, 11:01 PM:
+   git grep -n -E 'sliceThen|lookBefore' 0743e0b4 -- src     0 lines
+   git grep -n -E 'sliceThen|lookBefore' cc4f98b7 -- src    10 lines
+ On the top it would stop at its first ask (not a function). I did
+ not look before I asked.
+ So of the four runs given, TWO are as named and go now (runs 1, 2,
+ on cc4f98b7). The two on 0743e0b4 (runs 3, 4) need a TOP FORM of the
+ probe, which the lead has not named. By B6666 (1) I ASK it and do not
+ start it: the same probe with that one import taken out and the top's
+ own lines put in its place, copied from holdLThen of draw.ts at
+ 0743e0b4 (the lines the trial takes out: the action set back alone).
+ Beside this paper: b6820.zz_waysw2top.test.ts.txt (sha256 8e3525be
+ cda6f17a5e6dd53ec54a3a337f30aeb58c4ceb2d6203e1122e43a7c3) and the
+ diff from the named probe, b6820.zz_waysw2.to.top.diff.txt (27 lines
+ of diff: 1 line out, 16 in, and 2 names changed).
+ MY DEFAULT without his word: runs 3 and 4 are NOT run, and the page
+ says what runs 1 and 2 show and what they do not.
+
+WHAT IS RUN
+ Runs 1 and 2: the probe zz_waysw2 as pushed in e435c81a (sha256
+ 1b2cdf16db6b4e62399ade94515230506127914c7b80cf067113f72387fb63dc),
+ untracked in the whole home tree checked out at cc4f98b7 (detached),
+ taken out again after each run; the home tree goes back to
+ twentyone/local-fan-fourth after the last.
+   /tmp/b6820.sh cc4f98b737d8996b080ffc5bff54e4b0f813a65c zz_waysw2 1
+ which runs, one after the other, with a heartbeat between:
+   /tmp/probe2.sh zz_waysw2 <raw> 262 ZZ_SEED=2 ZZ_OUT=<out>
+   /tmp/probe2.sh zz_waysw2 <raw> 462 ZZ_SEED=1987 ZZ_OUT=<out>
+ each of which is
+   ZZ_SEED=<n> ZZ_OUT=<out> NO_COLOR=1 npx vitest run --project unit
+     tests/zz_waysw2.test.ts
+ Runs 3 and 4, ONLY ON THE LEAD'S WORD:
+   /tmp/b6820.sh 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 zz_waysw2top 3
+ Both runners are beside this paper (b6820.sh.txt, b6820.probe2.sh.txt).
+ One process at a time; nothing beside one (no read, grep or git while
+ a run is open; git only between two runs). Not started under 1,640 MB
+ on the available column or under 2,000 MB free on /; stopped under
+ 1,600 MB available.
+
+WHAT THE PROBE READS (as in b6653, unchanged)
+ The whole scene is drawn on every tick of the night. For every hold
+ of a tick gone by that the table's drawer asks for, the man is posed
+ for that tick three ways, and his left hold is set against the hold AS
+ DRAWN on the tick the card left:
+   W     as the trial's sliceThen gives it (the written lookBefore);
+   LINE  the same with lookBefore taken off: the action set back
+         alone. By the diff of draw.ts between 0743e0b4 and cc4f98b7
+         (MEASURED: git diff 0743e0b4 cc4f98b7 -- src/scenes/table/
+         draw.ts) these are the lines of the top's own holdLThen, so
+         LINE is the top's pose BY FILE; runs 3 and 4 would show it by
+         measure;
+   WL    W with the kept lineId and lineSince laid back.
+ On 0743e0b4 (the top form): no lookBefore is written, so all three
+ are the top's own pose, and what is read is how far the top's pose
+ for a tick gone by stands from the hold as drawn.
+
+SECONDS AND MB
+ On e3fcb0cf (MEASURED, b6653): seed 2 200.03 s by vitest, 201 s by the
+ wall; seed 1987 354.29 s, 356 s; least available 6,684 and 6,683 MB.
+ The same night's rows took 210 s against 203 s and 292 s against 285 s
+ on cc4f98b7 against e3fcb0cf (b6760.3.result.txt): 1.03 times.
+   run 1  cc4f98b7  seed 2      210 s   bound 262 s   least 6,500 MB
+   run 2  cc4f98b7  seed 1987   370 s   bound 462 s   least 6,500 MB
+   run 3  0743e0b4  seed 2      210 s   bound 262 s   least 6,500 MB
+   run 4  0743e0b4  seed 1987   370 s   bound 462 s   least 6,500 MB
+ The bound is the lead's: one and a quarter times the forecast, to the
+ second below. A run past it is ended from outside, is NOT REPORTED,
+ is not run again, and I mail.
+
+WHAT EACH WILL READ (forecast)
+ Run 1, cc4f98b7, seed 2.
+  1. The night: 71,492 ticks (MEASURED on cc4f98b7 by table.loosesteps),
+     the scene drawn on each; asks whose drawn hold was not kept: 0.
+  2. Holds asked: Sal 55, Vince 19, Donnie 24, as on e3fcb0cf. WEAK:
+     the top's cards.ts is not the base's (44 lines in, 6 out), and it
+     says when a way stands. The ticks asked (734, 300, 369 on the
+     base) I do not forecast.
+  3. W: over 0.01 mm on 1 tick, Sal's, 0.576 mm at tick 28412 (a line
+     of his begun inside); 0.000 mm on every SAME and OTHER tick;
+     Vince and Donnie 0.000 mm.
+  4. LINE: over 0.01 mm on 12 ticks, all Sal's; the farthest 4.936 mm
+     at tick 53848. So W moves 11 ticks to 0.000 mm, as on the base.
+  5. WL: 0.000 mm on every tick asked.
+  WEAK, 3 to 5, and why: the top's befores carry a new key (span) that
+  its built men's drawers read to pace an action that has ended; the
+  slice set back does not carry it for the action it is set back to.
+  If that moves a hold, W, WL and LINE will ALL be off on the same
+  ticks, and what the trial gains is then LINE less W and no more.
+ Run 2, cc4f98b7, seed 1987.
+  1. The night: 122,309 ticks as on the base. WEAK: not measured on
+     the top by me.
+  2. Holds asked: Sal 85, Vince 38, Donnie 43. WEAK as above.
+  3. W: over 0.01 mm on 2 ticks, Sal's, 0.151 mm at tick 116024 (no
+     look begun inside; a line of his begun inside); 0.000 mm on every
+     SAME and OTHER tick; Vince and Donnie 0.000 mm.
+  4. LINE: over 0.01 mm on 24 ticks, all Sal's; the farthest 16.780 mm
+     (the hold of 56479). So W moves 22 ticks to 0.000 mm.
+  5. WL: over 0.01 mm on 12 ticks, Sal's, all with a line of his
+     begun inside; the farthest 0.542 mm (the base's print, b6653
+     run 2: laying the line back did not serve on that night).
+ Runs 3 and 4, 0743e0b4, the top form, if the word comes.
+  1. The night, the holds and the ticks asked: the same as runs 1 and
+     2 to the count (the trial writes a field and draws; it moves no
+     tick of the game).
+  2. The lines named W and LINE are the same as each other on every
+     tick, and both are run 1's and run 2's LINE to the last digit.
+  3. WL: LINE with the line laid back. Not forecast.
+
+WHAT WOULD MAKE ME WRONG, AND WHAT I DO THEN
+ Any count above that differs is reported as it came, beside its
+ forecast, with FELL against it. No run is repeated. No bar, pin,
+ limit or test of record is touched.

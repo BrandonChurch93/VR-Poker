@@ -1,0 +1,27 @@
+110c110,125
+< import { sliceThen as zzSliceThen } from "../src/scenes/table/draw";
+---
+> // TOP FORM (the lead's B6820, Dec 11, 2026): the top 0743e0b4 has no sliceThen in draw.ts (the trial adds it), so
+> // the import of it is taken out and the top's OWN lines stand here, copied from its holdLThen (draw.ts, 0743e0b4,
+> // the lines the trial takes out): the action set back alone. Nothing else of the probe is changed. On the top the
+> // poses named W and LINE are therefore both the top's own pose (no lookBefore is written there).
+> type ZzStart = { action: string; variant: number; since: number; line?: unknown; lineSince?: unknown };
+> type ZzSlice = { action: string; variant: number; actionSince: number; actionUntil?: number; before?: ZzStart | null; befores?: ZzStart[] };
+> const zzSliceThen = (now: unknown, tick: number): ZzSlice => {
+>   let slice = now as ZzSlice;
+>   for (let n = 0; n < 12 && tick < slice.actionSince; n++) {
+>     const before = slice.befores && slice.befores.length > 0 ? slice.befores[0] : slice.before;
+>     if (!before) break;
+>     const rest = (slice.befores ?? []).slice(1);
+>     slice = { ...slice, action: before.action, variant: before.variant, actionSince: before.since, actionUntil: slice.actionSince, before: rest[0] ?? null, befores: rest };
+>   }
+>   return slice;
+> };
+127c142
+< describe("zz ways w 2", () => {
+---
+> describe("zz ways w 2 top", () => {
+300c315
+<       (await import("node:fs")).writeFileSync(process.env.ZZ_OUT ?? "/tmp/zz_waysw2.txt", lines.join("\n") + "\n");
+---
+>       (await import("node:fs")).writeFileSync(process.env.ZZ_OUT ?? "/tmp/zz_waysw2top.txt", lines.join("\n") + "\n");
