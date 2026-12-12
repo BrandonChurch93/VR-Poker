@@ -1,0 +1,2 @@
+open_paper_note1.txt -- A DATED NOTE beside open_paper.txt (commit 0bc632f30dccfc735403300411ae85dc1248213f), which is not written again. Clock read 1:28:40 PM MT, Dec 12, before writing. By Vince's head's second builder. No run, no make, no draw.
+MISS: the paper's last sentence says "the read of line 3 above". It means the read named under the paper's own number 3 (the opening at the laugh's peak, tier against tier), not line 3 of my NOT MET list, which is row 540 and stands under the paper's number 1. Nothing else of the paper changes.
