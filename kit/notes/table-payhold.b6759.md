@@ -2903,3 +2903,30 @@ NOT DONE, by name: the same ticks on film on 8ccf9448, 37c5b713 or 0743e0b4 (his
 the lift as here"; that is STATED by him, NOT READ by me); the same ticks rough on 8e8ca908; any other ante, night
 or seed of Vince's on film; Donnie on film by my probe; the hand's other parts beside the pads.
 A read on scratch calls no bar MET. Nothing built, offered, laid or mended.
+
+### 45.13 (B7051 (3)): the men's trial read by file, then FORECAST pushed before the start. The same film read once more, on 6f4e741c
+BY FILE: 6f4e741c83df2d6e27dd3dccda3d0767a63099f7, the tip of scratch/men_builder-b7042-rise (ls-remote; that one
+branch fetched by name), one commit over 8e8ca908036448ffc1877808f837329d4234992b: src/scenes/men/reach.ts +29/-1,
+tests/men.heldpush.test.ts +15/-14 (44 in, 15 out). In reach.ts: for Vince alone, in a clip with no track that is
+a top up (risenInTopUp), where a pad point is under the table's top and padOverM (0.001 m; padsShort), the wrist
+is raised by that much and the arm solved, twice at the most; and a way that came from a top-up step begins from
+the wrist raised by padsShort. Nothing in it names the way home. The test file is his scratch row pointed at
+Vince's top up of seed 3; I do not run it.
+COMMAND: ZZ_TIER=film ZZ_SEED=3 ZZ_MAN=Vince ZZ_FROM=28615 ZZ_TO=28800 NO_COLOR=1 timeout 65 npx vitest run tests/zz_padpts4.test.ts
+(the probe and the readers of 45.11, unchanged; commit 6f4e741c, the one probe untracked, taken out after)
+FORECAST:
+(a) exit 0, 1 test passed, about 52 s (bound 65, 1.25 times; the last took 45.57 s); / at or over 1,640 MB
+    before and after (1,843 now).
+(b) the same action, clip and step on every tick as on 8e8ca908: "top up" since 28,624, "ante" since 28,648
+    (cut), vince.action.push-a-bet.2 steps 0 to 25 to 28,751, idle since 28,752; 450 pad points.
+(c) THE TOP UP, 28,624 to 28,647: 0 pad points under the rail's drawn face and 0 under the table's top inside its
+    600 mm edge on 24 of 24 ticks (on 8e8ca908: 118 and 14 on 8 ticks; 7, 122 and 48 on 12).
+(d) the wrist in the top up is higher than on 8e8ca908 by 6.5, 16.2 and 13.8 mm on steps 1, 2, 3 (each within
+    1.0 mm; my sum: the deepest point's depth and 1.0 mm), and the same on steps 0, 4 and 5 (within 0.1 mm); its
+    longest step in the top up 55.3 mm, on tick 28,632 (within 1.2 mm; my sum from the steps' parts as printed).
+(e) THE WAY HOME, 28,732 to 28,751: as on 8e8ca908 to the number: under the rail's drawn face 2 points on 28,740
+    to 28,743 (1.6 mm) and 2 on 28,744 to 28,747 (0.8 mm), 8 of 20 ticks; under the table's top 4, 2 and 1.
+(f) from 28,648 to 28,731, 0 points under on 84 of 84 ticks; the wrist's place on every tick from 28,640 to
+    28,800 the same as on 8e8ca908 within 0.1 mm; the window's longest step 57.8 mm on tick 28,736, 0 over 60.0.
+A line that falls is a stop and a mail; no second start, but a start that ends by its bound alone may go once more
+at 1.5 times the bound (B6892). A read on scratch calls no bar MET. I change nothing in his trial.
