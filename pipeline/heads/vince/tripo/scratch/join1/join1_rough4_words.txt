@@ -1,0 +1,25 @@
+join1_rough4_words.txt -- THE WORDS AND THE FORECAST of one read by file, pushed before its tool exists. By /root/vince_head_second,
+written after the clock read 10:25:03 PM MT, Friday December 11. The lead's B6790 (1), on his B6780: are the triangles 9462, 8765,
+8772 and 11358 of the standing rough head's index among the 64 that the trial's FIRST make wrote with no area. Yes or no for each.
+No bar is set; nothing is called MET. No make, no draw, no test. No file is written but the print. Nothing offered, placed or laid.
+
+THE TOOL (join1_rough4.py, pushed and checked before it runs; one process through the guard; ends itself at 60 s; root 0 MB):
+ it reads the standing rough head (public/assets/men/vince-head.rough.glb, twice) and the first trial rough file found as one file in
+ /dev/shm/join1/pair/ (name ending .vince-head.rough.glb, in no commit), by the loader mouth_read.load.
+ CONTROLS, first, else it stops: the standing file is blob b8de1b3f of 3,539,896 B, as B6780 names it; the trial file's sha256 is
+ its name and its length the standing's; the two reads of the standing file give one list; the lists are of one size and the points
+ the same; triangles whose rows differ between the two files: 64, each a joining triangle by the rule of join1_make.py (a row of
+ hidden skin and a row of mouth_interior), each with a row named twice on the trial file; joining triangles by the rule: 64 (the
+ make's print join1_make.rough.print.txt).
+ THEN, for each of 9462, 8765, 8772, 11358: its three rows on the standing list; its part by its rows (a skin row at the parked
+ picture place is said hidden skin); whether it is a joining triangle by the rule; whether it is one of the 64; whether it stands
+ on the trial list with the same three rows. Also said: how many meshes of the file carry an index, and the count of triangles of
+ "head", so "triangle n of its one index" is read as I read it or said otherwise.
+
+FORECAST, before the tool exists:
+ Q1. The controls hold.
+ Q2. 11358 (said of the lower teeth): NOT among the 64; it stands on the trial list as on the standing one.
+ Q3. 9462, 8765, 8772 (said of the lining): NOT among the 64, each standing as on the standing list. I hold this less firmly than
+     Q2: a lining triangle that names one hidden skin row is a joining triangle by the rule.
+ Q4. One process, under 20 s, peak under 400 MB, root 0 MB.
+ A line that falls is said as fallen and is not reworded.
