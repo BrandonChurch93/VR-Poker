@@ -669,3 +669,14 @@ Why: NOT READ. Nothing MET. Items 193-196.
 Next: which shapes' rows turn 90 or more there. Mail 5:28 AM.
 
 SENT 5:03 AM MT Dec 12 (the words above, 149 by wc -w).
+
+## Mail of 5:26 AM MT Dec 12 (149 words)
+
+Clock 5:26 AM MT. Disk / 2992 MB. Tip 3a7a2c04a. By sum; no head file made; nothing fitted, drawn, offered. NQ inside its bound; NR running.
+MISSES FIRST: 139 of 646 forecasts fallen, 5 not judged. New: NQ2, NQ3.
+NOT FITTED, every frame of the join's line files, a row on every shape, read against his records (none holds these); files b6437/b6945_which_shapes_row_*.
+Where a row standing at a further-off point-frame turns the normal 90 degrees or more at weight 1, the shape whose row turns most:
+Film ecafd11e, of 221,128: viseme_aa 40,408; mouthFrownRight 33,579; viseme_I 24,960; viseme_U 22,122; jawOpen 105. 164,744 lie where it stands at a byte of 128 or under.
+Rough 0ede6f9a, of 195,472: viseme_aa 27,591; viseme_I 27,369; mouthFrownRight 20,523. 146,873 at 128 or under.
+Why: NOT READ. Nothing MET. Item 197.
+Next, running: each row left out where it turns 90 or more. Mail 5:53 AM.
