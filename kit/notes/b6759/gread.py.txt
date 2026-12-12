@@ -1,0 +1,27 @@
+# Reader of the ZZH lines of zz_holdread: per stack, the giver's hold against the drawn stack.
+import sys
+for f in sys.argv[1:]:
+    st={}; none=0
+    for l in open(f):
+        w=l.split()
+        if len(w)<6 or w[0]!='ZZH': continue
+        T=int(w[1]); k=w[2]; part=w[4]
+        if w[6]=='none': none+=1; st.setdefault(k,[]).append(dict(t=T,part=part,touch=None,letgo=None,alone=None,h=None)); continue
+        touch=int(w[w.index('touch')+1]); letgo=int(w[w.index('letGo')+1]); alone=w[w.index('alone')+1]
+        r=dict(t=T,part=part,touch=touch,letgo=letgo,alone=alone,h=None)
+        if 'hold-to-drawn' in w:
+            i=w.index('hold-to-drawn'); r['h']=float(w[i+1]); r['flat']=float(w[w.index('flat')+1]); r['up']=float(w[w.index('up')+1]); r['hw']=float(w[w.index('hold-to-wrist')+1]); r['hf']=float(w[w.index('hold-to-from')+1])
+        st.setdefault(k,[]).append(r)
+    print('==',f.split('/')[-1],'ZZH lines',sum(len(v) for v in st.values()),'stacks',len(st),'lines with no steps',none)
+    for k in sorted(st):
+        r=st[k]; ts=sorted(set((x['touch'],x['letgo'],x['alone']) for x in r))
+        hs=[x for x in r if x['h'] is not None]; rd=[x for x in hs if x['part']=='rides']; oth=[x for x in hs if x['part']!='rides']
+        print('  %s: lines %d; steps said (touch, letGo, alone): %s'%(k,len(r),' '.join(str(t) for t in ts)))
+        if not hs: print('     no hold line'); continue
+        print('     hold lines %d (ticks %d to %d), of them riding %d, other parts %s'%(len(hs),hs[0]['t'],hs[-1]['t'],len(rd),sorted(set(x['part'] for x in oth))))
+        if rd:
+            a=[x['h'] for x in rd]; fl=[x['flat'] for x in rd]; up=[x['up'] for x in rd]; hw=[x['hw'] for x in rd]
+            print('     riding: hold to drawn stack %.1f to %.1f mm (strays %.1f); flat %.1f to %.1f; up %.1f to %.1f; hold to wrist %.1f to %.1f'%(min(a),max(a),max(a)-min(a),min(fl),max(fl),min(up),max(up),min(hw),max(hw)))
+            t0=[x for x in rd if x['t']==x['touch']]
+            if t0: print('     on the touch tick %d: hold to where it lay %.1f mm; hold to drawn %.1f'%(t0[0]['t'],t0[0]['hf'],t0[0]['h']))
+        for x in oth[:3]: print('     not riding %d %s: hold to drawn %.1f'%(x['t'],x['part'],x['h']))

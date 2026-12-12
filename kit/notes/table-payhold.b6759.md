@@ -1517,7 +1517,7 @@ If a line falls it is said as fallen with its number; no cause beyond the print.
 ## 36. B6925 (3:25 AM, Dec 12): the hold against the stack on 37c5b713
 ### 36.1 (1): WORDS AND FORECAST, pushed with the changed probe before the first start
 - The probe: kit/notes/b6759/zz_holdread.test.ts.txt, zz_drawnread with the import of `stepsOnMove` and two
-  lines more (5 lines differ with the 3 of its heading): a line "ZZH" a stamped stack a tick with the steps the
+  lines more (7 lines by diff: the import's two, 3 of its heading, the 2 new; I wrote 5 before I had counted): a line "ZZH" a stamped stack a tick with the steps the
   table has for it (touch, let go, alone or not) and, on a tick from the touch to the let go, the GIVER's hold
   (`steps.holdAt(tick)`), its distance to the drawn stack (whole, flat, up), to the drawn wrist and to where
   the stack lay. Untracked in tests/ for a start, taken out after. No line of src, no test of record. Runner
@@ -1543,3 +1543,33 @@ If a line falls it is said as fallen with its number; no cause beyond the print.
 - If a start reads otherwise than this forecast: said first with its number; that line of work stops; I mail.
   A start that ends by its bound alone goes once more at 1.5 times the bound (B6925 (4)) and I say so.
   Nothing is called MET by any of it. No build.
+
+### 36.2 (1): two of the three starts read, MEASURED on 37c5b713; ONE LINE OF MY FORECAST FELL; the third not started
+- Donnie's call: start 3:26:21 AM, exit 0, 1 passed of 1, 56.1 s (forecast 59, bound 73); ended by itself.
+  Vince's ante: start 3:27:27 AM, exit 0, 1 passed of 1, 101.8 s (forecast 101, bound 126); ended by itself.
+  Commit 37c5b7135897a51398f4d6672874de3ca6be3b16, changes the one untracked probe, status 0 after each. Root
+  1,857 MB before and after each. Prints kit/notes/b6759/g.37c5b713.s1987.Donnie.txt and .Vince.ante.txt;
+  reader gread.py.txt.
+- The steps the table has (stepsOnMove): touch 38,928 and let go 38,952 on Donnie's 4; touch 68,356 and let go
+  68,380 on Vince's 1; alone false on all 5 (forecast: HOLDS).
+- The giver's hold to the drawn stack, on every tick it rides (25 lines a stack):
+  | stack | hold to drawn stack | strays | flat | up (stack's place less the hold) | hold to wrist |
+  |---|---|---|---|---|---|
+  | Donnie.16 | 13.5 mm | 0.0 | 6.9 | -11.6 | 147.2 to 166.5 |
+  | Donnie.17 | 9.6 mm | 0.0 | 6.1 | -7.4 | 129.8 to 134.4 |
+  | Donnie.19 | 2.0 mm | 0.0 | 1.3 | -1.4 | 129.8 to 134.4 |
+  | Donnie.20 | 6.3 mm | 0.0 | 2.9 | -5.6 | 147.2 to 166.5 |
+  | Vince.20 (ante) | 6.1 mm | 0.0 | 6.1 | -0.9 | 155.6 to 173.6 |
+  - One distance a stack, each at or under 30.0 mm (forecast: HOLDS on 5 of 5).
+  - Strays 0.0 mm over the ride on 5 of 5 (forecast 0.1 at the most: HOLDS). So on these two payments the drawn
+    stack rides the giver's hold.
+  - On the touch tick the hold is that same distance from where the stack lay (13.5, 9.6, 2.0, 6.3, 6.1 mm).
+  - FELL: "most of it up and not flat" (I gave it 5 in 10). It is so on Donnie's 4 (up 11.6, 7.4, 1.4, 5.6
+    against flat 6.9, 6.1, 1.3, 2.9) and NOT so on Vince's ante: flat 6.1 mm, up 0.9 mm. No cause named.
+  - The stack's place is under the hold on all 5 (0.9 to 11.6 mm).
+  - Before the touch and after the let go the hold is not asked of the giver (the probe prints so): no number.
+  - "ZZW" and "ZZD" lines: 0 of 1,245 and 0 of 283 differ from the prints of 35.2 and 35.4 (HOLDS).
+- SECOND ROAD (awk on the raw lines, a stack at a time): 25 riding hold lines each; 13.5, 9.6, 2, 6.3 and 6.1
+  from the least to the most. The same.
+- Because a line of the forecast fell, Vince's call (the third start) is NOT STARTED: that line of work stops
+  and I mail (B6917 (5), B6759). Nothing is called MET.
