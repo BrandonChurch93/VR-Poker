@@ -7325,3 +7325,26 @@ points of it. Frames of those 28,933 whose own mean off is:
   that hold the frown at 156 keep a mean over 14. Why: NOT READ;
   no cause supposed. Nothing MET.
 - Tally: 480 cells, 114 not held, 4 not judged.
+
+### Forecast LF, written 11:35 PM MT, before the run
+
+A read by sum on paper, NO head file made, no draw: three faces
+from line file B12.13 frame 100 (the frame of read LE with the
+greatest mean), each with no rows and with a row on every shape
+it holds; film ecafd11e, NOT FITTED. My older reader
+shaded_normal_under_a_face_if_named_shapes_carried_rows_by_sum_
+no_file_made.py (45b5fd76c), not changed. The weights are the
+frame's bytes over 255, jawOpen times the jaw's scale 0.62.
+
+- face A, the frown pair alone: mouthFrownLeft and Right at 156.
+- face B, the frame without jawOpen and without its two visemes:
+  eyeSquint pair 100, mouthFrown pair 156, mouthPress pair 12,
+  browDown pair 231, noseSneer pair 98.
+- face C, the whole frame: face B, jawOpen 61, viseme_I 89,
+  viseme_U 150.
+
+- LF1 (a CHECK against my LE record): face C's mean off in the box
+  reads 19.89 with no rows and 21.60 with rows, to 0.01.
+- LF2 (a GUESS): face A with rows: mean off under 10 degrees.
+- LF3 (a GUESS): face B with rows: mean off under 10 degrees.
+No cause supposed.
