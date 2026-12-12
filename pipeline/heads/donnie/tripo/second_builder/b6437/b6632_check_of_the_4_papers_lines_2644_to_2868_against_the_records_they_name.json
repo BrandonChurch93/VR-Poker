@@ -1,0 +1,154 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/numbers_of_a_papers_lines_sought_in_json_records.py",
+ "paper": "B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md",
+ "fromLine": 2644,
+ "toLine": 2868,
+ "records": 42,
+ "leaves": 598,
+ "least": 100.0,
+ "numbersRead": 89,
+ "foundInARecord": 61,
+ "foundInNone": 28,
+ "notFound": [
+  {
+   "line": 2663,
+   "number": "77.6",
+   "text": "- VK11 FELL: 134 numbers read, 104 found in a record (77.6 in"
+  },
+  {
+   "line": 2667,
+   "number": "35,952",
+   "text": "sum of bytes past a fit (35,952; 812; 17,152; 53,916;"
+  },
+  {
+   "line": 2667,
+   "number": "17,152",
+   "text": "sum of bytes past a fit (35,952; 812; 17,152; 53,916;"
+  },
+  {
+   "line": 2667,
+   "number": "53,916",
+   "text": "sum of bytes past a fit (35,952; 812; 17,152; 53,916;"
+  },
+  {
+   "line": 2668,
+   "number": "7,786,980",
+   "text": "7,786,980; 2,213,020; 7,780,508), each a product or sum by a"
+  },
+  {
+   "line": 2668,
+   "number": "2,213,020",
+   "text": "7,786,980; 2,213,020; 7,780,508), each a product or sum by a"
+  },
+  {
+   "line": 2668,
+   "number": "7,780,508",
+   "text": "7,786,980; 2,213,020; 7,780,508), each a product or sum by a"
+  },
+  {
+   "line": 2669,
+   "number": "2,831.6",
+   "text": "tool; 8 of the areas (25.8; 2,831.6; 4,202.2; 4,449.1; 246.9"
+  },
+  {
+   "line": 2669,
+   "number": "4,202.2",
+   "text": "tool; 8 of the areas (25.8; 2,831.6; 4,202.2; 4,449.1; 246.9"
+  },
+  {
+   "line": 2669,
+   "number": "4,449.1",
+   "text": "tool; 8 of the areas (25.8; 2,831.6; 4,202.2; 4,449.1; 246.9"
+  },
+  {
+   "line": 2675,
+   "number": "243",
+   "text": "Forecasts in all: 243 cells, 66 not held, 2 not judged."
+  },
+  {
+   "line": 2686,
+   "number": "679",
+   "text": "22 (first written 679 and 23, wrong word 50; counted from"
+  },
+  {
+   "line": 2689,
+   "number": "2,612",
+   "text": "- / free fell from 2,612 MB to 1612 MB: 388 MB UNDER the floor of"
+  },
+  {
+   "line": 2689,
+   "number": "1612",
+   "text": "- / free fell from 2,612 MB to 1612 MB: 388 MB UNDER the floor of"
+  },
+  {
+   "line": 2690,
+   "number": "2,000",
+   "text": "2,000 MB for a gate or a browser run."
+  },
+  {
+   "line": 2695,
+   "number": "2,000",
+   "text": "What I do: no gate and no browser run while / is under 2,000"
+  },
+  {
+   "line": 2703,
+   "number": "1,000",
+   "text": "about 1,000 MB. No git gc."
+  },
+  {
+   "line": 2745,
+   "number": "679",
+   "text": "- FT1: 679 new names and 23 moved."
+  },
+  {
+   "line": 2748,
+   "number": "1,044,810,605",
+   "text": "1,044,810,605 or a little over (a .rev)."
+  },
+  {
+   "line": 2756,
+   "number": "679",
+   "text": "- FT1 FELL: 678 new names and 22 moved. I forecast 679 and 23,"
+  },
+  {
+   "line": 2766,
+   "number": "679",
+   "text": "WRONG WORD 50, mine: \"679\" and \"23\" stood in this paper's red"
+  },
+  {
+   "line": 2779,
+   "number": "245",
+   "text": "Forecasts in all: 245 cells, 67 not held, 2 not judged."
+  },
+  {
+   "line": 2831,
+   "number": "248",
+   "text": "Forecasts in all: 248 cells, 67 not held, 2 not judged."
+  },
+  {
+   "line": 2842,
+   "number": "100,000",
+   "text": "- NC3: .git grows by under 100,000 B; disk / stays 1,610 MB or"
+  },
+  {
+   "line": 2842,
+   "number": "1,610",
+   "text": "- NC3: .git grows by under 100,000 B; disk / stays 1,610 MB or"
+  },
+  {
+   "line": 2853,
+   "number": "88,391",
+   "text": "- NC3 held: .git grew 88,391 B (du before and after, by a line"
+  },
+  {
+   "line": 2854,
+   "number": "1,610",
+   "text": "of my own, NOT a committed reader); disk / 1,610 MB."
+  },
+  {
+   "line": 2868,
+   "number": "252",
+   "text": "Forecasts in all: 252 cells, 67 not held, 2 not judged."
+  }
+ ]
+}

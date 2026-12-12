@@ -2877,3 +2877,21 @@ the b6632 records and the b6609 records. Forecast:
 - VK14: of those found in none, sorted by a tool by line and
   read by eye, none is a count that a record holds as another
   number.
+
+## The check of lines 2644 to 2868: the read (5:46 PM MT). VK13 FELL; VK14 held
+
+Tool of 700532846, not changed; forecast at 53c2ba0da before the
+run; record b6437/b6632_check_of_the_4_papers_lines_2644_to_
+2868_against_the_records_they_name.json. A check of my own
+paper; nothing in his records bears on it.
+- VK13 FELL: 89 numbers read, 61 found in a record (68.5 in
+  100), 28 in none; I forecast 25 to 55 in 100.
+- VK14 held: the 28, listed by the tool by line and read by
+  eye: 10 said again from the check before (77.6; six of the
+  sums of bytes; three of the areas); 4 of the forecasts' tally
+  (243, 245, 248, 252); 4 times 679, each time quoted as the
+  wrong word 50 (the record holds 678); 7 of the disk (2,612;
+  1612; 2,000 twice; 1,000; 1,610 twice); 2 forecast's bounds
+  (1,044,810,605; 100,000); 1 of .git's growth by du (88,391).
+  None stands as a count where a record holds another number.
+Forecasts in all: 254 cells, 68 not held, 2 not judged.
