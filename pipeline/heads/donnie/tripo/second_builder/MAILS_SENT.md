@@ -363,3 +363,4 @@ b6729_off_by_point_by_line_file...json: in 0 of 170 line files is the scratch's 
 b6729_shapes_that_stand...json: of 1,846 frames where the scratch reads more, 2 hold 15+ further off; jawOpen on in 67.3 in 100.
 Nothing MET.
 Next: the same read, jawOpen's row left out. Mail 9:32 PM.
+SENT 9:02 PM MT Dec 11 (the words above, 149 by wc -w; the 167 and 155 word drafts before it were not sent).

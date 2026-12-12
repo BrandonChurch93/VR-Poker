@@ -5991,3 +5991,21 @@ scratch 13409779. No draw; nothing made.
   under pipeline/heads/donnie outside second_builder: 0 files): none
   names the scratch. Why these shapes: NOT READ; no cause supposed.
 - Tally: 416 cells, 104 not held, 4 not judged.
+
+### Forecast FJ, written 9:02 PM MT before the run
+
+Reader shapes_that_stand_in_the_frames_where_the_second_file_reads_
+more_over_10_over_every_frame.py (72cf6a1fd, unchanged), film
+ecafd11e against scratch 13409779 with --leave-rows-out jawOpen:
+jawOpen's row left out of the scratch's sum, by arithmetic alone; no
+file made. Out: b6437/b6729_shapes_that_stand_in_the_frames_of_more_
+with_jawopens_row_left_out_of_the_scratchs_sum_film_ecafd11e_against_
+scratch_13409779_join_0743e0b4e.json.
+
+- FJ1 (a CHECK against my every-frame record b6437/b6635_off_by_
+  point_film_ecafd11e_against_scratch_13409779...json): frames that
+  move the box 29,126; sum over 10 on ecafd11e 7,959,024.
+- FJ2 (a GUESS from the OW read): frames with 15 or more further
+  off stand above 4,494.
+- FJ3 (a GUESS): the sum over 10 on the scratch's side stands
+  between 6,543,011 and 7,959,024.
