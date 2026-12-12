@@ -1,0 +1,49 @@
+B6912 (3): FORECAST, PUSHED BEFORE THE TYPE CHECK AND THE READ
+The table's second builder, 2:59 AM MT, Dec 12, 2026.
+A forecast is no reading. Numbers named from earlier prints are
+MEASURED by me then, NOT CAST by the first table unless said.
+Headset: UNKNOWN against every number.
+
+THE TRIAL (H): commit b6f774e2ef692adef6b0959dfd6072d73433d542 on
+my scratch branch twentyone/scratch-h-b6912-on-0743, one commit on
+the top 0743e0b4: src/scenes/table/draw.ts alone, 4 lines in, 1
+out (b6912.3.h.diff.txt). For Donnie alone a card is drawn in his
+hand of this tick while its share of the way is 6/9 or more.
+NOT OFFERED, NOT LAID, named for no join. No test of record is
+run, written or changed; no bar is set.
+
+TWO STARTS, one process at a time, by /tmp/b6912.3.sh
+(b6912.3.sh.txt), each ended from outside at 75 s or under 1,600 MB
+available; no start under 1,640 MB available or 2,000 MB free on /.
+ 1. npm run typecheck (tsc --noEmit) on b6f774e2.
+    Forecast: exit 0; 10 s by the wall (6 s MEASURED at 11:44 PM on
+    another tree); 1,700 MB taken at the most.
+ 2. Only if 1 ends 0: the probe of B6906 (3) again, unchanged
+    (/home/user/probes/zz_tipparts.test.ts, sha256 dc960a6f...35c1),
+    ZZ_SEED=2 ZZ_MEN=Vince,Donnie, the same four ways.
+    Forecast: exit 0; 15 s by the wall (10 s MEASURED at 2:34 AM);
+    700 MB taken at the most (530 MB MEASURED).
+ By (5) a start ended by its bound alone with no reading may go
+ once more at 112 s; it is said in the next mail if used.
+
+WHAT THE READ IS FORECAST TO SAY
+ The probe's own words "in hand" and "on the way" go by the world's
+ share, which H does not change: the ticks H keeps in his hand are
+ still printed under "on the way".
+ VINCE: every line as in B6906 (3) (H does not touch his cards):
+  first and second joints 0 pairs both ways; palm as before.
+ DONNIE, way down (was: through on 5965 to 5968, ring1 16.229 mm
+ the deepest):
+  5965 to 5967: his hand stands as on 5964 and the cards are drawn
+   where they stood on 5964: index1 1 pair a tick 2.818 mm
+   (card.40), middle1 1 pair a tick 12.843 mm (card.8); ring1,
+   ring2, index2 none.
+  5968 (his hand's next step, the cards kept in it): UNKNOWN.
+  5969 on: as before, none.
+ DONNIE, way up (was: through on 4706 to 4709):
+  4706 to 4709: as 4710, index1 0 or 1 pair a tick, 2.8 mm or
+   under; middle1 and the rest none.
+ The step and the turn of the card on the tick it passes 6/9 are
+ not read by this probe's rule; its C lines print the place, from
+ which the step is read: forecast 190 to 200 mm in one tick.
+ If the forecast fails it is said first in the mail.
