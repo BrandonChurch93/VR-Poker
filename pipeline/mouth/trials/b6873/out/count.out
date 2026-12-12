@@ -1,0 +1,14 @@
+count_b6873.py | the print: b6832/out/p/w6read.out, sha 868e2ba738bcad12, 57 lines
+count_b6873.py | px lines read: 5; lines that say what was left out: 18
+count_b6873.py | a part left out, THE PX OWN: lines 5; the px differs from the plain: yes 5, no 0
+count_b6873.py | a part left out, not the px own (another px's): lines 3; the px differs from the plain: yes 0, no 3
+count_b6873.py | a triangle left out alone, THE PX OWN: lines 4; the px differs from the plain: yes 4, no 0
+count_b6873.py | a triangle left out alone, not the px own (another px's): lines 6; the px differs from the plain: yes 0, no 6
+count_b6873.py |   line 24: px (497, 527), whose own triangle is 8765, with triangle 8772 left out alone: differs from the plain: no
+count_b6873.py |   line 25: px (497, 527), whose own triangle is 8765, with triangle 11358 left out alone: differs from the plain: no
+count_b6873.py |   line 29: px (502, 562), whose own triangle is 8772, with triangle 8765 left out alone: differs from the plain: no
+count_b6873.py |   line 31: px (502, 562), whose own triangle is 8772, with triangle 11358 left out alone: differs from the plain: no
+count_b6873.py |   line 35: px (528, 556), whose own triangle is 11358, with triangle 8765 left out alone: differs from the plain: no
+count_b6873.py |   line 36: px (528, 556), whose own triangle is 11358, with triangle 8772 left out alone: differs from the plain: no
+count_b6873.py | THE COUNT: pairs of a px and ANOTHER px's triangle left out alone: 6; of them the px unchanged (the print's word 'no'): 6
+exit 0
