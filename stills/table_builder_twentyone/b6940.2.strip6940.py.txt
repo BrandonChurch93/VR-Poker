@@ -3,7 +3,7 @@
 # MARK IS DRAWN IN ANY PICTURE: a grey ground and the cells alone. What lies where is in this tool's print.
 #   python3 strip6940.py <dir of the draws> <dir of the draws' prints> <top tree8> <a tree8> <out prefix>
 # For each way ONE sheet of two rows of ten cells: THE TOP ABOVE, TRIAL (a) BELOW; left to right the way's ten ticks
-# (S .. S+9). A cell is one BOX of a 2720x1530 rough seat still, the same box in all twenty cells of a way. THE BOX
+# (down 5965 .. 5974, S .. S+9; up 4701 .. 4710, S+2 .. S+11). A cell is one BOX of a 2720x1530 rough seat still, the same box in all twenty cells of a way. THE BOX
 # IS RECKONED, NOT CHOSEN BY EYE: from the draws' own prints, the middles of Donnie's cards as drawn (px) on the ten
 # ticks of both trees; the box is the bounds of those middles and PAD px more on every side, moved in if it would
 # leave the picture. Out: <prefix>.<way>.1x.png (no pixel scaled) and <prefix>.<way>.2x.png (every pixel 2 x 2 of
@@ -11,7 +11,7 @@
 import sys, re, hashlib
 from PIL import Image
 d, pr, top, a, pre = sys.argv[1:6]
-WAYS = {"down": 5965, "up": 4699}; PAD = 90; GAP = 12; GREY = (96, 96, 96); SIZE = (2720, 1530)
+WAYS = {"down": 5965, "up": 4701}; PAD = 90; GAP = 12; GREY = (96, 96, 96); SIZE = (2720, 1530)
 sha = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()
 def pts(way, tree):
     out = {}
@@ -43,7 +43,7 @@ for way, s0 in WAYS.items():
             if s.size != SIZE: sys.exit(f"{src} is {s.size}, not {SIZE}")
             x, y = GAP + j * (W + GAP), GAP + r * (H + GAP)
             im.paste(s.crop(box), (x, y))
-            print(f"way {way} row {r + 1} ({kind} {tree}) cell {j + 1} (tick {s0 + j}, S+{j}): box {box} of {src} ({sha(src)[:16]}..), laid at ({x}, {y})")
+            print(f"way {way} row {r + 1} ({kind} {tree}) cell {j + 1} (tick {s0 + j}): box {box} of {src} ({sha(src)[:16]}..), laid at ({x}, {y})")
     f = f"{pre}.{way}.1x.png"; im.save(f, optimize=True); print(f"OUT {f} {im.size[0]}x{im.size[1]} sha256 {sha(f)}")
     f = f"{pre}.{way}.2x.png"; im.resize((im.size[0] * 2, im.size[1] * 2), Image.NEAREST).save(f, optimize=True); print(f"OUT {f} {im.size[0] * 2}x{im.size[1] * 2} sha256 {sha(f)} (every pixel 2 x 2; a cell laid at (x, y) is at (2x, 2y))")
 print("No label, word or mark is drawn in any of them. Headset: UNKNOWN.")

@@ -1,0 +1,25 @@
+B6940 (2): THE FORECAST AMENDED BEFORE ANY DRAW
+The table's second builder, 4:40 AM MT, Dec 12, 2026 (clock read).
+MEASURED by me, NOT CAST by the first table. Headset: UNKNOWN.
+
+MY MISS: the forecast took a way as ten ticks, S to S+9. The first
+start (takes on the top 0743e0b4, 4:39:34 to 4:39:40 AM, 6 s by
+the wall, EXIT 0, 20 takes; forecast 10 s, bound 13 s) printed his
+cards' data.fanUp: 1.333 at tick 4699, one more each tick, 9.333
+at 4708; the full way is 12. So the way up is drawn on 4699 to
+4710 and the card is in his hand at 4710; my ten ticks left out
+the last two, where the card comes to his fingers. The way down
+goes 10.667 at 5965 to 1.333 at 5974 (0.333 at 5975, in his row
+after).
+
+AMENDED, before any draw:
+ the way up's ten ticks are 4701 to 4710 (S+2 to S+11), not 4699
+ to 4708; the way down's stay 5965 to 5974 (S to S+9; the card is
+ in his hand on 5964 and leaves it on 5965).
+ The take start on the top goes once more with the amended list
+ (ticks 4709 and 4710 are not made yet): a seventh start, forecast
+ 6 s, bound 13 s as pushed. The draws' forecasts and bounds stand.
+ Steps printed by the draws: the first of each ten has none; the
+ top's largest forecast 49.1 mm, (a)'s 59.7 mm (up) and 58.6 mm
+ (down), if those steps fall inside the ticks drawn; UNKNOWN if
+ they fell on 4699 to 4701.
