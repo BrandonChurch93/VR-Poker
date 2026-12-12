@@ -1,0 +1,3125 @@
+{
+ "asked": {
+  "preset": "night.first",
+  "line": "C6.21",
+  "lastFrameAsked": 52,
+  "man": "Vince",
+  "tier": "rough",
+  "seed": 1987,
+  "width": 1080,
+  "height": 1080,
+  "seatEye": [
+   0,
+   1.2,
+   0.9
+  ],
+  "drawsEye": [
+   0,
+   1.25,
+   0.898
+  ],
+  "closeFovDegrees": 13.313,
+  "headGiven": {
+   "file": "/dev/shm/mi/b6374/draw/vince_tip.rough.glb",
+   "bytes": 3539896,
+   "sha256": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f"
+  }
+ },
+ "cells": [
+  {
+   "key": "f46_c1_seat",
+   "frame": 46,
+   "jaw": 0.35537,
+   "cell": "c1_seat",
+   "paintsHoldTheHeadsOwnWeightsArray": true,
+   "view": "seat",
+   "what": "frame 46 (jawOpen 0.35537): the seat's eye (0, 1.20, 0.90), 70 degrees",
+   "eye": [
+    0,
+    1.2,
+    0.9
+   ],
+   "metresToTheAim": 1.1259,
+   "fovDegrees": 70,
+   "plain": "/dev/shm/mi/b6803/draw2/f46_c1_seat.png",
+   "plainSha256": "9da0ca59754e210afed7c0c411daaa2733a1794e05a5880fac7627c6e388ab18",
+   "parts": {
+    "1": {
+     "name": "upper teeth",
+     "file": "/dev/shm/mi/b6803/draw2/f46_c1_seat.part1.png",
+     "sha256": "6edb8306fc69d23c7ebe3b86ac91284efe43bcd5220f58491bdaf4fbb496591d"
+    },
+    "2": {
+     "name": "lower teeth",
+     "file": "/dev/shm/mi/b6803/draw2/f46_c1_seat.part2.png",
+     "sha256": "542f0ddffd06bd5317fdb123458dc3a1f41262a090fbfc363c53866074da77be"
+    },
+    "3": {
+     "name": "tongue",
+     "file": "/dev/shm/mi/b6803/draw2/f46_c1_seat.part3.png",
+     "sha256": "bd776e11fb0314a55105be76417c8a1f2398fdb3312145956e8e45362d886f6b"
+    },
+    "4": {
+     "name": "gums",
+     "file": "/dev/shm/mi/b6803/draw2/f46_c1_seat.part4.png",
+     "sha256": "3aa85a735de24013594911c3d08e895498e3139210f479115928e587a145d799"
+    },
+    "5": {
+     "name": "lining",
+     "file": "/dev/shm/mi/b6803/draw2/f46_c1_seat.part5.png",
+     "sha256": "c454323b58b4142de5c0482500457293cdf2732cfbb86f82e68d0e429503282e"
+    }
+   },
+   "weightsAfterThePlain": {
+    "eyeBlinkLeft": 0.1374,
+    "eyeLookOutLeft": 0.7031,
+    "eyeLookUpLeft": 0.1559,
+    "eyeSquintLeft": 0.5674,
+    "eyeBlinkRight": 0.1374,
+    "eyeLookInRight": 0.63,
+    "eyeLookUpRight": 0.1559,
+    "eyeSquintRight": 0.5674,
+    "jawOpen": 0.3554,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "mouthStretchLeft": 0.45,
+    "mouthStretchRight": 0.45,
+    "mouthLowerDownLeft": 0.1974,
+    "mouthLowerDownRight": 0.1974,
+    "mouthUpperUpLeft": 0.1382,
+    "mouthUpperUpRight": 0.1382,
+    "browInnerUp": 0.9,
+    "cheekSquintLeft": 0.4977,
+    "cheekSquintRight": 0.4977,
+    "noseSneerLeft": 0.11,
+    "noseSneerRight": 0.11
+   },
+   "weightsAfterTheLastPaintTheSame": true
+  },
+  {
+   "key": "f46_c2_seat_r20",
+   "frame": 46,
+   "jaw": 0.35537,
+   "cell": "c2_seat_r20",
+   "paintsHoldTheHeadsOwnWeightsArray": true,
+   "view": "seat",
+   "what": "frame 46 (jawOpen 0.35537): the seat's eye 0.20 m to the right, 70 degrees",
+   "eye": [
+    0.1471,
+    1.2,
+    0.7645
+   ],
+   "metresToTheAim": 1.1435,
+   "fovDegrees": 70,
+   "plain": "/dev/shm/mi/b6803/draw2/f46_c2_seat_r20.png",
+   "plainSha256": "f9b7afe88e933da690d44972d8d78ef520b58a17f6894342d32e1be7282a4bee",
+   "parts": {
+    "1": {
+     "name": "upper teeth",
+     "file": "/dev/shm/mi/b6803/draw2/f46_c2_seat_r20.part1.png",
+     "sha256": "2d75f630867a84d4b4ac53ad99a97f9400b6af89d7a3c634fae6f1cef3b1e446"
+    },
+    "2": {
+     "name": "lower teeth",
+     "file": "/dev/shm/mi/b6803/draw2/f46_c2_seat_r20.part2.png",
+     "sha256": "f9b7afe88e933da690d44972d8d78ef520b58a17f6894342d32e1be7282a4bee"
+    },
+    "3": {
+     "name": "tongue",
+     "file": "/dev/shm/mi/b6803/draw2/f46_c2_seat_r20.part3.png",
+     "sha256": "8da7dcc11b3e8486c089149fabcccb7b2353ed1538848079450775e0f6f7a579"
+    },
+    "4": {
+     "name": "gums",
+     "file": "/dev/shm/mi/b6803/draw2/f46_c2_seat_r20.part4.png",
+     "sha256": "f76bca25037138afb6a0483730a30c1484c249f7e9872f96847c7dd59715b819"
+    },
+    "5": {
+     "name": "lining",
+     "file": "/dev/shm/mi/b6803/draw2/f46_c2_seat_r20.part5.png",
+     "sha256": "1225769fa710b52dcd6bc570769e182aa98c6c102858d688c0eb5ffea802f0d7"
+    }
+   },
+   "weightsAfterThePlain": {
+    "eyeBlinkLeft": 0.1374,
+    "eyeLookOutLeft": 0.7031,
+    "eyeLookUpLeft": 0.1559,
+    "eyeSquintLeft": 0.5674,
+    "eyeBlinkRight": 0.1374,
+    "eyeLookInRight": 0.63,
+    "eyeLookUpRight": 0.1559,
+    "eyeSquintRight": 0.5674,
+    "jawOpen": 0.3554,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "mouthStretchLeft": 0.45,
+    "mouthStretchRight": 0.45,
+    "mouthLowerDownLeft": 0.1974,
+    "mouthLowerDownRight": 0.1974,
+    "mouthUpperUpLeft": 0.1382,
+    "mouthUpperUpRight": 0.1382,
+    "browInnerUp": 0.9,
+    "cheekSquintLeft": 0.4977,
+    "cheekSquintRight": 0.4977,
+    "noseSneerLeft": 0.11,
+    "noseSneerRight": 0.11
+   },
+   "weightsAfterTheLastPaintTheSame": true
+  },
+  {
+   "key": "f46_c3_seat_l20",
+   "frame": 46,
+   "jaw": 0.35537,
+   "cell": "c3_seat_l20",
+   "paintsHoldTheHeadsOwnWeightsArray": true,
+   "view": "seat",
+   "what": "frame 46 (jawOpen 0.35537): the seat's eye 0.20 m to the left, 70 degrees",
+   "eye": [
+    -0.1471,
+    1.2,
+    1.0355
+   ],
+   "metresToTheAim": 1.1435,
+   "fovDegrees": 70,
+   "plain": "/dev/shm/mi/b6803/draw2/f46_c3_seat_l20.png",
+   "plainSha256": "f36f01080fceefe5af195debb90a0900b9cbecc124afbbbb48a9050306e35e00",
+   "parts": {
+    "1": {
+     "name": "upper teeth",
+     "file": "/dev/shm/mi/b6803/draw2/f46_c3_seat_l20.part1.png",
+     "sha256": "2202ca720927965fe956c93ba3e83f7fc7f910b0481c7b9b294b064078d2f3e0"
+    },
+    "2": {
+     "name": "lower teeth",
+     "file": "/dev/shm/mi/b6803/draw2/f46_c3_seat_l20.part2.png",
+     "sha256": "8119b3159697bce30029487f0e92a0a6a760e32692d84a66245979610eb27187"
+    },
+    "3": {
+     "name": "tongue",
+     "file": "/dev/shm/mi/b6803/draw2/f46_c3_seat_l20.part3.png",
+     "sha256": "678664937141f7964c6eaca579cbe81d18cd778efa1704c5e23659f386639ba7"
+    },
+    "4": {
+     "name": "gums",
+     "file": "/dev/shm/mi/b6803/draw2/f46_c3_seat_l20.part4.png",
+     "sha256": "139f1fb10ec106fde65e463484cfc47ba5bb6ba795aa33fa53dfb7dbcfd4f795"
+    },
+    "5": {
+     "name": "lining",
+     "file": "/dev/shm/mi/b6803/draw2/f46_c3_seat_l20.part5.png",
+     "sha256": "ff3081679ac53bb79bbfd7b1f9a728675aa9953d884976689668918e88936c55"
+    }
+   },
+   "weightsAfterThePlain": {
+    "eyeBlinkLeft": 0.1374,
+    "eyeLookOutLeft": 0.7031,
+    "eyeLookUpLeft": 0.1559,
+    "eyeSquintLeft": 0.5674,
+    "eyeBlinkRight": 0.1374,
+    "eyeLookInRight": 0.63,
+    "eyeLookUpRight": 0.1559,
+    "eyeSquintRight": 0.5674,
+    "jawOpen": 0.3554,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "mouthStretchLeft": 0.45,
+    "mouthStretchRight": 0.45,
+    "mouthLowerDownLeft": 0.1974,
+    "mouthLowerDownRight": 0.1974,
+    "mouthUpperUpLeft": 0.1382,
+    "mouthUpperUpRight": 0.1382,
+    "browInnerUp": 0.9,
+    "cheekSquintLeft": 0.4977,
+    "cheekSquintRight": 0.4977,
+    "noseSneerLeft": 0.11,
+    "noseSneerRight": 0.11
+   },
+   "weightsAfterTheLastPaintTheSame": true
+  },
+  {
+   "key": "f46_c4_draws_seat",
+   "frame": 46,
+   "jaw": 0.35537,
+   "cell": "c4_draws_seat",
+   "paintsHoldTheHeadsOwnWeightsArray": true,
+   "view": "seat",
+   "what": "frame 46 (jawOpen 0.35537): the draws' eye (0, 1.25, 0.898), 70 degrees",
+   "eye": [
+    0,
+    1.25,
+    0.898
+   ],
+   "metresToTheAim": 1.1244,
+   "fovDegrees": 70,
+   "plain": "/dev/shm/mi/b6803/draw2/f46_c4_draws_seat.png",
+   "plainSha256": "243a0a376039c7e7ff3ee815854e9141b3e7c136eecc84d2d3567bbd5aa1b326",
+   "parts": {
+    "1": {
+     "name": "upper teeth",
+     "file": "/dev/shm/mi/b6803/draw2/f46_c4_draws_seat.part1.png",
+     "sha256": "52aeb705626a4b2caac3f9f8a6fbec1b1edf9d71fe386551deb1a479b8c324dc"
+    },
+    "2": {
+     "name": "lower teeth",
+     "file": "/dev/shm/mi/b6803/draw2/f46_c4_draws_seat.part2.png",
+     "sha256": "69ba2fb5944833ad8ab093e04f9f43109f7b568dfe31239560dfc7d15db02712"
+    },
+    "3": {
+     "name": "tongue",
+     "file": "/dev/shm/mi/b6803/draw2/f46_c4_draws_seat.part3.png",
+     "sha256": "fd4fbc32f3880a4d9280827751664c71687c45afb6a6432c2566a1c39bd28f04"
+    },
+    "4": {
+     "name": "gums",
+     "file": "/dev/shm/mi/b6803/draw2/f46_c4_draws_seat.part4.png",
+     "sha256": "8143a911040f9062862d07ee46920b840db97073ce9210a5a5fd00cb782268d2"
+    },
+    "5": {
+     "name": "lining",
+     "file": "/dev/shm/mi/b6803/draw2/f46_c4_draws_seat.part5.png",
+     "sha256": "730fac8a2bd2f78edabd4599a2d42c7084f1ec31cc206c07bde47a7555d8105c"
+    }
+   },
+   "weightsAfterThePlain": {
+    "eyeBlinkLeft": 0.1374,
+    "eyeLookOutLeft": 0.7031,
+    "eyeLookUpLeft": 0.1559,
+    "eyeSquintLeft": 0.5674,
+    "eyeBlinkRight": 0.1374,
+    "eyeLookInRight": 0.63,
+    "eyeLookUpRight": 0.1559,
+    "eyeSquintRight": 0.5674,
+    "jawOpen": 0.3554,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "mouthStretchLeft": 0.45,
+    "mouthStretchRight": 0.45,
+    "mouthLowerDownLeft": 0.1974,
+    "mouthLowerDownRight": 0.1974,
+    "mouthUpperUpLeft": 0.1382,
+    "mouthUpperUpRight": 0.1382,
+    "browInnerUp": 0.9,
+    "cheekSquintLeft": 0.4977,
+    "cheekSquintRight": 0.4977,
+    "noseSneerLeft": 0.11,
+    "noseSneerRight": 0.11
+   },
+   "weightsAfterTheLastPaintTheSame": true
+  }
+ ],
+ "take": {
+  "sha256": "ee5c6f57bbf8f00fa08c20e53fdb219e0cd4fd1ae274a7d3113cce7dd3bc7c40",
+  "ticks": 1200,
+  "loaded": {
+   "preset": "night.first",
+   "seed": 1987,
+   "ticks": 1200,
+   "frames": 601
+  }
+ },
+ "head": {
+  "mesh": "head",
+  "headMeshesUnderTheMount": 1,
+  "skinned": false,
+  "shapes": 68,
+  "points": 7439,
+  "holdsJawOpen": true,
+  "material": "MeshStandardMaterial"
+ },
+ "firstFrame": {
+  "seconds": 12.7,
+  "limit": 310
+ },
+ "scan": [
+  {
+   "f": 0,
+   "tick": 0,
+   "action": "idle",
+   "variant": 0,
+   "lineId": null,
+   "jaw": 0
+  },
+  {
+   "f": 1,
+   "tick": 2,
+   "action": "idle",
+   "variant": 0,
+   "lineId": null,
+   "jaw": 0
+  },
+  {
+   "f": 2,
+   "tick": 4,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0
+  },
+  {
+   "f": 3,
+   "tick": 6,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.21928
+  },
+  {
+   "f": 4,
+   "tick": 8,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.25528
+  },
+  {
+   "f": 5,
+   "tick": 10,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.26511
+  },
+  {
+   "f": 6,
+   "tick": 12,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.29346
+  },
+  {
+   "f": 7,
+   "tick": 14,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.34033
+  },
+  {
+   "f": 8,
+   "tick": 16,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.35016
+  },
+  {
+   "f": 9,
+   "tick": 18,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.27553
+  },
+  {
+   "f": 10,
+   "tick": 20,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.22577
+  },
+  {
+   "f": 11,
+   "tick": 22,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.23503
+  },
+  {
+   "f": 12,
+   "tick": 24,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.22461
+  },
+  {
+   "f": 13,
+   "tick": 26,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.31776
+  },
+  {
+   "f": 14,
+   "tick": 28,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.34554
+  },
+  {
+   "f": 15,
+   "tick": 30,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.35421
+  },
+  {
+   "f": 16,
+   "tick": 32,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.30966
+  },
+  {
+   "f": 17,
+   "tick": 34,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.19858
+  },
+  {
+   "f": 18,
+   "tick": 36,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.21015
+  },
+  {
+   "f": 19,
+   "tick": 38,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.20552
+  },
+  {
+   "f": 20,
+   "tick": 40,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.198
+  },
+  {
+   "f": 21,
+   "tick": 42,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.30388
+  },
+  {
+   "f": 22,
+   "tick": 44,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.34033
+  },
+  {
+   "f": 23,
+   "tick": 46,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.35364
+  },
+  {
+   "f": 24,
+   "tick": 48,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.29087
+  },
+  {
+   "f": 25,
+   "tick": 50,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.02964
+  },
+  {
+   "f": 26,
+   "tick": 52,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0
+  },
+  {
+   "f": 27,
+   "tick": 54,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0
+  },
+  {
+   "f": 28,
+   "tick": 56,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0
+  },
+  {
+   "f": 29,
+   "tick": 58,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0
+  },
+  {
+   "f": 30,
+   "tick": 60,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0
+  },
+  {
+   "f": 31,
+   "tick": 62,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.28808
+  },
+  {
+   "f": 32,
+   "tick": 64,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.29867
+  },
+  {
+   "f": 33,
+   "tick": 66,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.20379
+  },
+  {
+   "f": 34,
+   "tick": 68,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.22172
+  },
+  {
+   "f": 35,
+   "tick": 70,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.28016
+  },
+  {
+   "f": 36,
+   "tick": 72,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.29289
+  },
+  {
+   "f": 37,
+   "tick": 74,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.29462
+  },
+  {
+   "f": 38,
+   "tick": 76,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.30677
+  },
+  {
+   "f": 39,
+   "tick": 78,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.35306
+  },
+  {
+   "f": 40,
+   "tick": 80,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.35248
+  },
+  {
+   "f": 41,
+   "tick": 82,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.24544
+  },
+  {
+   "f": 42,
+   "tick": 84,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.24949
+  },
+  {
+   "f": 43,
+   "tick": 86,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.24313
+  },
+  {
+   "f": 44,
+   "tick": 88,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.21246
+  },
+  {
+   "f": 45,
+   "tick": 90,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.33859
+  },
+  {
+   "f": 46,
+   "tick": 92,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.35537
+  },
+  {
+   "f": 47,
+   "tick": 94,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.32876
+  },
+  {
+   "f": 48,
+   "tick": 96,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.198
+  },
+  {
+   "f": 49,
+   "tick": 98,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.198
+  },
+  {
+   "f": 50,
+   "tick": 100,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.198
+  },
+  {
+   "f": 51,
+   "tick": 102,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.21651
+  },
+  {
+   "f": 52,
+   "tick": 104,
+   "action": "idle",
+   "variant": 0,
+   "lineId": "C6.21",
+   "jaw": 0.25759
+  }
+ ],
+ "scanChanges": [
+  {
+   "fromFrame": 0,
+   "tick": 0,
+   "action": "idle",
+   "lineId": null
+  },
+  {
+   "fromFrame": 2,
+   "tick": 4,
+   "action": "laugh",
+   "lineId": "C6.21"
+  },
+  {
+   "fromFrame": 52,
+   "tick": 104,
+   "action": "idle",
+   "lineId": "C6.21"
+  }
+ ],
+ "instantRule": "the action \"laugh\" (50 frames)",
+ "instant": {
+  "f": 46,
+  "tick": 92,
+  "action": "laugh",
+  "variant": 1,
+  "lineId": "C6.21",
+  "jaw": 0.35537
+ },
+ "framesAsked": [
+  46
+ ],
+ "jawOfThePool": {
+  "least": 0,
+  "greatest": 0.35537,
+  "framesAtTheGreatest": 1,
+  "firstFrameOfThePool": 2,
+  "lastFrameOfThePool": 51
+ },
+ "frame": {
+  "index": 46,
+  "tick": 92
+ },
+ "at": {
+  "infoPreset": "night.first",
+  "worldPreset": "night.first",
+  "tier": "rough",
+  "sceneTier": "rough",
+  "assets": "rough",
+  "worldTick": 92,
+  "action": "laugh",
+  "variant": 1,
+  "actionSince": 4,
+  "actionUntil": 104,
+  "lineId": "C6.21",
+  "lastLineId": "C6.21",
+  "speaking": [
+   {
+    "lineId": "C6.21",
+    "speaker": "Vince",
+    "startTick": 0,
+    "endTick": 235
+   }
+  ]
+ },
+ "setup": {
+  "partsFrom": "the page's own attribute _part",
+  "rowsAPart": {
+   "0": 4203,
+   "1": 441,
+   "2": 441,
+   "3": 57,
+   "4": 322,
+   "5": 419,
+   "6": 1496,
+   "7": 60
+  },
+  "trianglesOfTheHead": 12646,
+  "trianglesAPart": {
+   "0": 6795,
+   "1": 818,
+   "2": 818,
+   "3": 62,
+   "4": 525,
+   "5": 804,
+   "6": 2314,
+   "7": 59
+  },
+  "trianglesOfMixedParts": 451,
+  "ofThoseWithARowOfParts1To5": 165,
+  "painted": {
+   "1": 818,
+   "2": 818,
+   "3": 62,
+   "4": 525,
+   "5": 804
+  },
+  "material": "a MeshBasicMaterial of the page's own three, colour 0x00ff00, no light, not tone mapped, no polygon offset, the head's own side",
+  "headSide": 0,
+  "depthTest": true,
+  "middleOfParts1And2AtRestInTheHeadsFrame": [
+   -0.001,
+   -0.1071,
+   0.00164
+  ],
+  "aim": [
+   -0.7625,
+   1.225,
+   0.072
+  ],
+  "headScaleInTheRoom": 1,
+  "headForward": {
+   "vector": [
+    0.7972,
+    -0.0277,
+    0.6031
+   ],
+   "turnDegrees": 52.89,
+   "pitchDegrees": -1.59
+  }
+ },
+ "seatRight": [
+  0.7356,
+  0,
+  -0.6774
+ ],
+ "frames": [
+  {
+   "f": 46,
+   "scan": {
+    "f": 46,
+    "tick": 92,
+    "action": "laugh",
+    "variant": 1,
+    "lineId": "C6.21",
+    "jaw": 0.35537
+   },
+   "given": {
+    "index": 46,
+    "tick": 92
+   },
+   "at": {
+    "infoPreset": "night.first",
+    "worldPreset": "night.first",
+    "tier": "rough",
+    "sceneTier": "rough",
+    "assets": "rough",
+    "worldTick": 92,
+    "action": "laugh",
+    "variant": 1,
+    "actionSince": 4,
+    "actionUntil": 104,
+    "lineId": "C6.21",
+    "lastLineId": "C6.21",
+    "speaking": [
+     {
+      "lineId": "C6.21",
+      "speaker": "Vince",
+      "startTick": 0,
+      "endTick": 235
+     }
+    ]
+   }
+  }
+ ],
+ "hooked": [
+  {
+   "key": "f46_c2_seat_r20",
+   "frame": 46,
+   "cell": "c2_seat_r20",
+   "eye": [
+    0.1471,
+    1.2,
+    0.7645
+   ],
+   "fovDegrees": 70,
+   "file": "/dev/shm/mi/b6803/draw2/f46_c2_seat_r20.read.png",
+   "sha256": "f9b7afe88e933da690d44972d8d78ef520b58a17f6894342d32e1be7282a4bee",
+   "theControlsPlainSha256": "f9b7afe88e933da690d44972d8d78ef520b58a17f6894342d32e1be7282a4bee",
+   "theSameBytesAsTheControlsPlain": true,
+   "read": {
+    "tris": {
+     "8765": [
+      {
+       "row": 2634,
+       "base": [
+        -0.05248480662703514,
+        -0.09588727355003357,
+        -0.0077830092050135136
+       ],
+       "moved": [
+        -0.06122487924792648,
+        -0.08858907199579388,
+        -0.015222073547100548
+       ],
+       "shapesThatMoveIt": 8,
+       "world": [
+        -0.8118153646400185,
+        1.244193020991504,
+        0.11012242261009626
+       ],
+       "view": [
+        -0.06020509258676979,
+        0.018835447982261055,
+        -1.1600440880258216
+       ],
+       "clip": [
+        -0.08598178297351973,
+        0.02689980749196091,
+        1.0618957045196094,
+        1.1600440880258216
+       ],
+       "px": [
+        499.97551878850044,
+        527.478151739578
+       ],
+       "depthMetres": 1.1600440880258216
+      },
+      {
+       "row": 2765,
+       "base": [
+        -0.05153375864028931,
+        -0.10166198015213013,
+        -0.02905198372900486
+       ],
+       "moved": [
+        -0.05759125385282957,
+        -0.09575185098861692,
+        -0.032327809337125125
+       ],
+       "shapesThatMoveIt": 9,
+       "world": [
+        -0.8234329063811181,
+        1.2374932024257368,
+        0.09680852262746292
+       ],
+       "view": [
+        -0.05664916073874184,
+        0.011758815655618635,
+        -1.1772019259220616
+       ],
+       "clip": [
+        -0.08090338599264782,
+        0.016793329140219724,
+        1.0790821626625486,
+        1.1772019259220616
+       ],
+       "px": [
+        502.88841576451665,
+        532.2966506119027
+       ],
+       "depthMetres": 1.1772019259220616
+      },
+      {
+       "row": 2766,
+       "base": [
+        -0.053831152617931366,
+        -0.08669453859329224,
+        -0.013899214565753937
+       ],
+       "moved": [
+        -0.05894323762617215,
+        -0.08258548760101798,
+        -0.016510851290019408
+       ],
+       "shapesThatMoveIt": 8,
+       "world": [
+        -0.8113209104183131,
+        1.2502217646464189,
+        0.10760853748148047
+       ],
+       "view": [
+        -0.057905392479482884,
+        0.024838059112399016,
+        -1.1613049974241536
+       ],
+       "clip": [
+        -0.08269747084919331,
+        0.03547242461271547,
+        1.0631587171863288,
+        1.1613049974241536
+       ],
+       "px": [
+        501.5461619836171,
+        523.5055309902622
+       ],
+       "depthMetres": 1.1613049974241536
+      }
+     ],
+     "8772": [
+      {
+       "row": 2783,
+       "base": [
+        -0.03918313607573509,
+        -0.14098398387432098,
+        -0.028013501316308975
+       ],
+       "moved": [
+        -0.0456687256877452,
+        -0.1417535808576036,
+        -0.04089633075470608
+       ],
+       "shapesThatMoveIt": 8,
+       "world": [
+        -0.8241848957499972,
+        1.1917037820197096,
+        0.08149550940073076
+       ],
+       "view": [
+        -0.04492081008267552,
+        -0.034235539664694864,
+        -1.1860726616733939
+       ],
+       "clip": [
+        -0.06415356538081413,
+        -0.048893417731874576,
+        1.0879676953042083,
+        1.1860726616733939
+       ],
+       "px": [
+        510.79190303841676,
+        562.2603946860742
+       ],
+       "depthMetres": 1.1860726616733939
+      },
+      {
+       "row": 2784,
+       "base": [
+        -0.022965021431446075,
+        -0.14598995447158813,
+        -0.03639187663793564
+       ],
+       "moved": [
+        -0.02666462128152957,
+        -0.15203294290853314,
+        -0.04655403907583364
+       ],
+       "shapesThatMoveIt": 12,
+       "world": [
+        -0.8174793368243101,
+        1.1815170084585647,
+        0.0627846562425778
+       ],
+       "view": [
+        -0.02597153799686389,
+        -0.04455103032198482,
+        -1.191847316807262
+       ],
+       "clip": [
+        -0.03709120022224826,
+        -0.06362546515265013,
+        1.0937519828903433,
+        1.191847316807262
+       ],
+       "px": [
+        523.1947869181191,
+        568.8273092517161
+       ],
+       "depthMetres": 1.191847316807262
+      },
+      {
+       "row": 2706,
+       "base": [
+        -0.03882665932178497,
+        -0.13931015133857727,
+        -0.046845171600580215
+       ],
+       "moved": [
+        -0.04344401834472997,
+        -0.1407906366851003,
+        -0.05429069835670663
+       ],
+       "shapesThatMoveIt": 8,
+       "world": [
+        -0.833497043715159,
+        1.1930288999464285,
+        0.07165611907093507
+       ],
+       "view": [
+        -0.04273289391477603,
+        -0.03320303555358739,
+        -1.1994679070018546
+       ],
+       "clip": [
+        -0.06102889726670962,
+        -0.047418849043643393,
+        1.101385284661574,
+        1.1994679070018546
+       ],
+       "px": [
+        512.5248134346523,
+        561.3479479810107
+       ],
+       "depthMetres": 1.1994679070018546
+      }
+     ],
+     "9462": [
+      {
+       "row": 2697,
+       "base": [
+        -0.04660656303167343,
+        -0.12961669266223907,
+        -0.010085998103022575
+       ],
+       "moved": [
+        -0.05277435759507685,
+        -0.12428663828643871,
+        -0.021903153002198087
+       ],
+       "shapesThatMoveIt": 7,
+       "world": [
+        -0.8129077862684231,
+        1.2086639530241883,
+        0.09885938492069747
+       ],
+       "view": [
+        -0.05190534046405856,
+        -0.01685329331346619,
+        -1.1669572590103527
+       ],
+       "clip": [
+        -0.07412850852301606,
+        -0.024068997252666945,
+        1.0688204070654157,
+        1.1669572590103527
+       ],
+       "px": [
+        505.6976343449152,
+        551.1377331226875
+       ],
+       "depthMetres": 1.1669572590103527
+      },
+      {
+       "row": 2774,
+       "base": [
+        -0.04897009953856468,
+        -0.11114951968193054,
+        -0.02175603248178959
+       ],
+       "moved": [
+        -0.05609090772369257,
+        -0.10411677370118311,
+        -0.0281489833386091
+       ],
+       "shapesThatMoveIt": 8,
+       "world": [
+        -0.8193991226432348,
+        1.2290105841718315,
+        0.09801654262820265
+       ],
+       "view": [
+        -0.05516686029017968,
+        0.003364392769710192,
+        -1.1730761549879922
+       ],
+       "clip": [
+        -0.07878644156164082,
+        0.004804850827959193,
+        1.0749495097085726,
+        1.1730761549879922
+       ],
+       "px": [
+        503.732381514718,
+        537.7881918099985
+       ],
+       "depthMetres": 1.1730761549879922
+      },
+      {
+       "row": 2676,
+       "base": [
+        -0.04652911052107811,
+        -0.12227433174848557,
+        -0.006603776011615992
+       ],
+       "moved": [
+        -0.05411246233191123,
+        -0.1152794660131888,
+        -0.01960658261253234
+       ],
+       "shapesThatMoveIt": 8,
+       "world": [
+        -0.8116661604290246,
+        1.2176088769312357,
+        0.10143631991992706
+       ],
+       "view": [
+        -0.05320357488785421,
+        -0.007854781115524498,
+        -1.164604546103398
+       ],
+       "clip": [
+        -0.07598257942764382,
+        -0.011217789993531915,
+        1.0664637696999006,
+        1.164604546103398
+       ],
+       "px": [
+        504.76864783998116,
+        545.2014279154029
+       ],
+       "depthMetres": 1.164604546103398
+      }
+     ],
+     "11358": [
+      {
+       "row": 5476,
+       "base": [
+        -0.022115617990493774,
+        -0.1157049685716629,
+        0.023636549711227417
+       ],
+       "moved": [
+        -0.02153712954887056,
+        -0.13209959286877088,
+        0.012120309573199067
+       ],
+       "shapesThatMoveIt": 1,
+       "world": [
+        -0.7671300364532334,
+        1.1998013036790642,
+        0.09435902110142365
+       ],
+       "view": [
+        -0.020594704463534983,
+        -0.024977101983342742,
+        -1.1330743722974337
+       ],
+       "clip": [
+        -0.029412286129040417,
+        -0.03567099841170546,
+        1.0348810017758279,
+        1.1330743722974337
+       ],
+       "px": [
+        525.9827078451364,
+        557.0000660267908
+       ],
+       "depthMetres": 1.1330743722974337
+      },
+      {
+       "row": 5477,
+       "base": [
+        -0.027341177687048912,
+        -0.10811594128608704,
+        0.031122557818889618
+       ],
+       "moved": [
+        -0.026802198409568517,
+        -0.125874562834629,
+        0.020533543820892064
+       ],
+       "shapesThatMoveIt": 1,
+       "world": [
+        -0.7634487931471003,
+        1.2058100088952592,
+        0.10371842029681286
+       ],
+       "view": [
+        -0.025811637575001496,
+        -0.018781844632409922,
+        -1.1246093360175984
+       ],
+       "clip": [
+        -0.03686283875348825,
+        -0.026823253974716313,
+        1.0264018453353925,
+        1.1246093360175984
+       ],
+       "px": [
+        522.2996908443127,
+        552.8796344494513
+       ],
+       "depthMetres": 1.1246093360175984
+      },
+      {
+       "row": 5482,
+       "base": [
+        -0.01860063523054123,
+        -0.14019180834293365,
+        0.01910989359021187
+       ],
+       "moved": [
+        -0.01303648850567905,
+        -0.15385679515695996,
+        0.008179309959390334
+       ],
+       "shapesThatMoveIt": 2,
+       "world": [
+        -0.7656703460992853,
+        1.1781312032736881,
+        0.08490152845377413
+       ],
+       "view": [
+        -0.01218559901903591,
+        -0.04674188148608263,
+        -1.1371669794749228
+       ],
+       "clip": [
+        -0.017402838949994802,
+        -0.06675432487572507,
+        1.038980435654197,
+        1.1371669794749228
+       ],
+       "px": [
+        531.7360130898837,
+        571.6992456547904
+       ],
+       "depthMetres": 1.1371669794749228
+      }
+     ]
+    },
+    "drawsOfTheHead": 1,
+    "weightsCount": 68,
+    "dictionary": {
+     "eyeBlinkLeft": 0,
+     "eyeLookDownLeft": 1,
+     "eyeLookInLeft": 2,
+     "eyeLookOutLeft": 3,
+     "eyeLookUpLeft": 4,
+     "eyeSquintLeft": 5,
+     "eyeWideLeft": 6,
+     "eyeBlinkRight": 7,
+     "eyeLookDownRight": 8,
+     "eyeLookInRight": 9,
+     "eyeLookOutRight": 10,
+     "eyeLookUpRight": 11,
+     "eyeSquintRight": 12,
+     "eyeWideRight": 13,
+     "jawForward": 14,
+     "jawLeft": 15,
+     "jawRight": 16,
+     "jawOpen": 17,
+     "mouthClose": 18,
+     "mouthFunnel": 19,
+     "mouthPucker": 20,
+     "mouthLeft": 21,
+     "mouthRight": 22,
+     "mouthSmileLeft": 23,
+     "mouthSmileRight": 24,
+     "mouthFrownLeft": 25,
+     "mouthFrownRight": 26,
+     "mouthDimpleLeft": 27,
+     "mouthDimpleRight": 28,
+     "mouthStretchLeft": 29,
+     "mouthStretchRight": 30,
+     "mouthRollLower": 31,
+     "mouthRollUpper": 32,
+     "mouthShrugLower": 33,
+     "mouthShrugUpper": 34,
+     "mouthPressLeft": 35,
+     "mouthPressRight": 36,
+     "mouthLowerDownLeft": 37,
+     "mouthLowerDownRight": 38,
+     "mouthUpperUpLeft": 39,
+     "mouthUpperUpRight": 40,
+     "browDownLeft": 41,
+     "browDownRight": 42,
+     "browInnerUp": 43,
+     "browOuterUpLeft": 44,
+     "browOuterUpRight": 45,
+     "cheekPuff": 46,
+     "cheekSquintLeft": 47,
+     "cheekSquintRight": 48,
+     "noseSneerLeft": 49,
+     "noseSneerRight": 50,
+     "tongueOut": 51,
+     "viseme_sil": 52,
+     "viseme_PP": 53,
+     "viseme_FF": 54,
+     "viseme_TH": 55,
+     "viseme_DD": 56,
+     "viseme_kk": 57,
+     "viseme_CH": 58,
+     "viseme_SS": 59,
+     "viseme_nn": 60,
+     "viseme_RR": 61,
+     "viseme_aa": 62,
+     "viseme_E": 63,
+     "viseme_I": 64,
+     "viseme_O": 65,
+     "viseme_U": 66,
+     "vince_toothpickBite": 67
+    },
+    "weightsByName": {
+     "eyeBlinkLeft": 0.13743215653881433,
+     "eyeLookDownLeft": 0,
+     "eyeLookInLeft": 0,
+     "eyeLookOutLeft": 0.703125,
+     "eyeLookUpLeft": 0.15586586029193783,
+     "eyeSquintLeft": 0.5674285714285714,
+     "eyeWideLeft": 0,
+     "eyeBlinkRight": 0.13743215653881433,
+     "eyeLookDownRight": 0,
+     "eyeLookInRight": 0.6300000000000001,
+     "eyeLookOutRight": 0,
+     "eyeLookUpRight": 0.15586586029193783,
+     "eyeSquintRight": 0.5674285714285714,
+     "eyeWideRight": 0,
+     "jawForward": 0,
+     "jawLeft": 0,
+     "jawRight": 0,
+     "jawOpen": 0.35537142857142856,
+     "mouthClose": 0,
+     "mouthFunnel": 0,
+     "mouthPucker": 0,
+     "mouthLeft": 0,
+     "mouthRight": 0,
+     "mouthSmileLeft": 1,
+     "mouthSmileRight": 1,
+     "mouthFrownLeft": 0,
+     "mouthFrownRight": 0,
+     "mouthDimpleLeft": 0,
+     "mouthDimpleRight": 0,
+     "mouthStretchLeft": 0.45,
+     "mouthStretchRight": 0.45,
+     "mouthRollLower": 0,
+     "mouthRollUpper": 0,
+     "mouthShrugLower": 0,
+     "mouthShrugUpper": 0,
+     "mouthPressLeft": 0,
+     "mouthPressRight": 0,
+     "mouthLowerDownLeft": 0.19742857142857145,
+     "mouthLowerDownRight": 0.19742857142857145,
+     "mouthUpperUpLeft": 0.13820000000000002,
+     "mouthUpperUpRight": 0.13820000000000002,
+     "browDownLeft": 0,
+     "browDownRight": 0,
+     "browInnerUp": 0.9,
+     "browOuterUpLeft": 0,
+     "browOuterUpRight": 0,
+     "cheekPuff": 0,
+     "cheekSquintLeft": 0.4976857142857143,
+     "cheekSquintRight": 0.4976857142857143,
+     "noseSneerLeft": 0.11,
+     "noseSneerRight": 0.11,
+     "tongueOut": 0,
+     "viseme_sil": 0,
+     "viseme_PP": 0,
+     "viseme_FF": 0,
+     "viseme_TH": 0,
+     "viseme_DD": 0,
+     "viseme_kk": 0,
+     "viseme_CH": 0,
+     "viseme_SS": 0,
+     "viseme_nn": 0,
+     "viseme_RR": 0,
+     "viseme_aa": 0,
+     "viseme_E": 0,
+     "viseme_I": 0,
+     "viseme_O": 0,
+     "viseme_U": 0,
+     "vince_toothpickBite": 0
+    },
+    "programWeights": [
+     0.13743215799331665,
+     0,
+     0,
+     0.703125,
+     0.1558658629655838,
+     0.5674285888671875,
+     0,
+     0.13743215799331665,
+     0,
+     0.6299999952316284,
+     0,
+     0.1558658629655838,
+     0.5674285888671875,
+     0,
+     0,
+     0,
+     0,
+     0.3553714156150818,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0.44999998807907104,
+     0.44999998807907104,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.19742856919765472,
+     0.19742856919765472,
+     0.13819999992847443,
+     0.13819999992847443,
+     0,
+     0,
+     0.8999999761581421,
+     0,
+     0,
+     0,
+     0.4976857006549835,
+     0.4976857006549835,
+     0.10999999940395355,
+     0.10999999940395355,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "programBaseInfluence": 1,
+    "programModelView": [
+     0.9999887347221375,
+     -0.003640427952632308,
+     -0.0030291068833321333,
+     0,
+     0.0036579163279384375,
+     0.9999764561653137,
+     0.005788551643490791,
+     0,
+     0.003007871564477682,
+     -0.005799565929919481,
+     0.9999785423278809,
+     0,
+     0.00138893595431,
+     0.10711126774549484,
+     -1.1444950103759766,
+     1
+    ],
+    "programProjection": [
+     1.4281480312347412,
+     0,
+     0,
+     0,
+     0,
+     1.4281480312347412,
+     0,
+     0,
+     0,
+     0,
+     -1.001668095588684,
+     -1,
+     0,
+     0,
+     -0.10008340328931808,
+     0
+    ],
+    "matrixWorld": [
+     0.6032709530973814,
+     -0.00357333235289075,
+     -0.7975282666219745,
+     0,
+     0.02421537867729274,
+     0.9996108625878,
+     0.013838373138926465,
+     0,
+     0.7971684561302359,
+     -0.027660737822969725,
+     0.6031228318942101,
+     0,
+     -0.7606003985891586,
+     1.3321077890377455,
+     0.071700559528696,
+     1
+    ],
+    "modelViewMatrix": [
+     0.9999887596425274,
+     -0.0036404279520298836,
+     -0.0030291069812528604,
+     0,
+     0.0036579164259496633,
+     0.9999764367517074,
+     0.005788551452794053,
+     0,
+     0.003007871600431755,
+     -0.0057995657429785585,
+     0.9999785657521338,
+     0,
+     0.0013889359359627873,
+     0.10711126635370083,
+     -1.1444949950601717,
+     1
+    ],
+    "cameraWorld": [
+     0.6057506353957598,
+     -3.469446951953614e-18,
+     -0.7956545530050296,
+     0,
+     0.017395416924149486,
+     0.9997609754602312,
+     0.013243542458194285,
+     0,
+     0.7954643720416827,
+     -0.021863026936062194,
+     0.6056058461289195,
+     0,
+     0.1471,
+     1.2,
+     0.7645,
+     1
+    ],
+    "cameraWorldInverse": [
+     0.6057506353957596,
+     0.017395416924149486,
+     0.7954643720416824,
+     0,
+     3.4694469519536134e-18,
+     0.9997609754602312,
+     -0.021863026936062194,
+     0,
+     -0.7956545530050295,
+     0.013243542458194278,
+     0.6056058461289195,
+     0,
+     0.5191719873056287,
+     -1.2123967245911094,
+     -0.5537628461696158,
+     1
+    ],
+    "cameraProjection": [
+     1.4281480067421146,
+     0,
+     0,
+     0,
+     0,
+     1.4281480067421146,
+     0,
+     0,
+     0,
+     0,
+     -1.0016680567139282,
+     -1,
+     0,
+     0,
+     -0.1000834028356964,
+     0
+    ],
+    "relative": true,
+    "geometryIsTheHeads": true,
+    "indexCount": 37938,
+    "shapesInTheGeometry": 68,
+    "viewport": [
+     0,
+     0,
+     1080,
+     1080
+    ],
+    "drawingBuffer": [
+     1080,
+     1080
+    ],
+    "baseInfluenceByTheMesh": 1,
+    "theHookIsBack": true
+   }
+  },
+  {
+   "key": "f46_c3_seat_l20",
+   "frame": 46,
+   "cell": "c3_seat_l20",
+   "eye": [
+    -0.1471,
+    1.2,
+    1.0355
+   ],
+   "fovDegrees": 70,
+   "file": "/dev/shm/mi/b6803/draw2/f46_c3_seat_l20.read.png",
+   "sha256": "f36f01080fceefe5af195debb90a0900b9cbecc124afbbbb48a9050306e35e00",
+   "theControlsPlainSha256": "f36f01080fceefe5af195debb90a0900b9cbecc124afbbbb48a9050306e35e00",
+   "theSameBytesAsTheControlsPlain": true,
+   "read": {
+    "tris": {
+     "8765": [
+      {
+       "row": 2634,
+       "base": [
+        -0.05248480662703514,
+        -0.09588727355003357,
+        -0.0077830092050135136
+       ],
+       "moved": [
+        -0.06122487924792648,
+        -0.08858907199579388,
+        -0.015222073547100548
+       ],
+       "shapesThatMoveIt": 8,
+       "world": [
+        -0.8118153646400185,
+        1.244193020991504,
+        0.11012242261009626
+       ],
+       "view": [
+        -0.062081880128272066,
+        0.019310478805303496,
+        -1.1383743432618831
+       ],
+       "clip": [
+        -0.08866211335999465,
+        0.02757822181503004,
+        1.0401898133924283,
+        1.1383743432618831
+       ],
+       "px": [
+        497.94218176315405,
+        526.9179766144024
+       ],
+       "depthMetres": 1.1383743432618831
+      },
+      {
+       "row": 2765,
+       "base": [
+        -0.05153375864028931,
+        -0.10166198015213013,
+        -0.02905198372900486
+       ],
+       "moved": [
+        -0.05759125385282957,
+        -0.09575185098861692,
+        -0.032327809337125125
+       ],
+       "shapesThatMoveIt": 9,
+       "world": [
+        -0.8234329063811181,
+        1.2374932024257368,
+        0.09680852262746292
+       ],
+       "view": [
+        -0.06470606058800779,
+        0.012230244523850006,
+        -1.155697701397719
+       ],
+       "clip": [
+        -0.09240983145289783,
+        0.01746659933870505,
+        1.0575420678721104,
+        1.155697701397719
+       ],
+       "px": [
+        496.82148634178867,
+        531.8387276954055
+       ],
+       "depthMetres": 1.155697701397719
+      },
+      {
+       "row": 2766,
+       "base": [
+        -0.053831152617931366,
+        -0.08669453859329224,
+        -0.013899214565753937
+       ],
+       "moved": [
+        -0.05894323762617215,
+        -0.08258548760101798,
+        -0.016510851290019408
+       ],
+       "shapesThatMoveIt": 8,
+       "world": [
+        -0.8113209104183131,
+        1.2502217646464189,
+        0.10760853748148047
+       ],
+       "view": [
+        -0.060311987960206974,
+        0.02529728320207668,
+        -1.1403581548210069
+       ],
+       "clip": [
+        -0.086134445388024,
+        0.03612826458103659,
+        1.0421769340617424,
+        1.1403581548210069
+       ],
+       "px": [
+        499.2122875494027,
+        522.8919863542152
+       ],
+       "depthMetres": 1.1403581548210069
+      }
+     ],
+     "8772": [
+      {
+       "row": 2783,
+       "base": [
+        -0.03918313607573509,
+        -0.14098398387432098,
+        -0.028013501316308975
+       ],
+       "moved": [
+        -0.0456687256877452,
+        -0.1417535808576036,
+        -0.04089633075470608
+       ],
+       "shapesThatMoveIt": 8,
+       "world": [
+        -0.8241848957499972,
+        1.1917037820197096,
+        0.08149550940073076
+       ],
+       "view": [
+        -0.05709705942045398,
+        -0.033839216234042346,
+        -1.1680035036845284
+       ],
+       "clip": [
+        -0.08154305160215744,
+        -0.04832740921436298,
+        1.0698683969350447,
+        1.1680035036845284
+       ],
+       "px": [
+        502.30041457387773,
+        562.3430844971202
+       ],
+       "depthMetres": 1.1680035036845284
+      },
+      {
+       "row": 2784,
+       "base": [
+        -0.022965021431446075,
+        -0.14598995447158813,
+        -0.03639187663793564
+       ],
+       "moved": [
+        -0.02666462128152957,
+        -0.15203294290853314,
+        -0.04655403907583364
+       ],
+       "shapesThatMoveIt": 12,
+       "world": [
+        -0.8174793368243101,
+        1.1815170084585647,
+        0.0627846562425778
+       ],
+       "view": [
+        -0.041374105830467106,
+        -0.04428938256524004,
+        -1.1799372229729685
+       ],
+       "clip": [
+        -0.0590883467725189,
+        -0.06325179343038652,
+        1.081822022344066,
+        1.1799372229729685
+       ],
+       "px": [
+        512.9581314701086,
+        568.9472759968953
+       ],
+       "depthMetres": 1.1799372229729685
+      },
+      {
+       "row": 2706,
+       "base": [
+        -0.03882665932178497,
+        -0.13931015133857727,
+        -0.046845171600580215
+       ],
+       "moved": [
+        -0.04344401834472997,
+        -0.1407906366851003,
+        -0.05429069835670663
+       ],
+       "shapesThatMoveIt": 8,
+       "world": [
+        -0.833497043715159,
+        1.1930288999464285,
+        0.07165611907093507
+       ],
+       "view": [
+        -0.059648611193157966,
+        -0.03280528605636024,
+        -1.181334153002763
+       ],
+       "clip": [
+        -0.08518704518044394,
+        -0.04685080389199576,
+        1.0832212825323755,
+        1.181334153002763
+       ],
+       "px": [
+        501.06012487617284,
+        561.4159846622317
+       ],
+       "depthMetres": 1.181334153002763
+      }
+     ],
+     "9462": [
+      {
+       "row": 2697,
+       "base": [
+        -0.04660656303167343,
+        -0.12961669266223907,
+        -0.010085998103022575
+       ],
+       "moved": [
+        -0.05277435759507685,
+        -0.12428663828643871,
+        -0.021903153002198087
+       ],
+       "shapesThatMoveIt": 7,
+       "world": [
+        -0.8129077862684231,
+        1.2086639530241883,
+        0.09885938492069747
+       ],
+       "view": [
+        -0.05693981996563899,
+        -0.01643046915186952,
+        -1.1476753071925556
+       ],
+       "clip": [
+        -0.08131849038818219,
+        -0.023465141769080256,
+        1.0495062918584313,
+        1.1476753071925556
+       ],
+       "px": [
+        501.7383204688477,
+        551.0407329284617
+       ],
+       "depthMetres": 1.1476753071925556
+      },
+      {
+       "row": 2774,
+       "base": [
+        -0.04897009953856468,
+        -0.11114951968193054,
+        -0.02175603248178959
+       ],
+       "moved": [
+        -0.05609090772369257,
+        -0.10411677370118311,
+        -0.0281489833386091
+       ],
+       "shapesThatMoveIt": 8,
+       "world": [
+        -0.8193991226432348,
+        1.2290105841718315,
+        0.09801654262820265
+       ],
+       "view": [
+        -0.06195679276626957,
+        0.003819380271593606,
+        -1.1523236200439053
+       ],
+       "clip": [
+        -0.08848347009328215,
+        0.005454640321866565,
+        1.0541623583592412,
+        1.1523236200439053
+       ],
+       "px": [
+        498.5350217428053,
+        537.4438554217124
+       ],
+       "depthMetres": 1.1523236200439053
+      },
+      {
+       "row": 2676,
+       "base": [
+        -0.04652911052107811,
+        -0.12227433174848557,
+        -0.006603776011615992
+       ],
+       "moved": [
+        -0.05411246233191123,
+        -0.1152794660131888,
+        -0.01960658261253234
+       ],
+       "shapesThatMoveIt": 8,
+       "world": [
+        -0.8116661604290246,
+        1.2176088769312357,
+        0.10143631991992706
+       ],
+       "view": [
+        -0.05728054596917153,
+        -0.0074255929222616646,
+        -1.1450314459446562
+       ],
+       "clip": [
+        -0.08180509755097239,
+        -0.010604845730806351,
+        1.0468580205000266,
+        1.1450314459446562
+       ],
+       "px": [
+        501.4204895123376,
+        545.0012746068393
+       ],
+       "depthMetres": 1.1450314459446562
+      }
+     ],
+     "11358": [
+      {
+       "row": 5476,
+       "base": [
+        -0.022115617990493774,
+        -0.1157049685716629,
+        0.023636549711227417
+       ],
+       "moved": [
+        -0.02153712954887056,
+        -0.13209959286877088,
+        0.012120309573199067
+       ],
+       "shapesThatMoveIt": 1,
+       "world": [
+        -0.7671300364532334,
+        1.1998013036790642,
+        0.09435902110142365
+       ],
+       "view": [
+        -0.015937529529553015,
+        -0.024835205942829397,
+        -1.1266378457360944
+       ],
+       "clip": [
+        -0.02276115103002473,
+        -0.035468349864281726,
+        1.0284337387231437,
+        1.1266378457360944
+       ],
+       "px": [
+        529.0905301976759,
+        557.0000581812503
+       ],
+       "depthMetres": 1.1266378457360944
+      },
+      {
+       "row": 5477,
+       "base": [
+        -0.027341177687048912,
+        -0.10811594128608704,
+        0.031122557818889618
+       ],
+       "moved": [
+        -0.026802198409568517,
+        -0.125874562834629,
+        0.020533543820892064
+       ],
+       "shapesThatMoveIt": 1,
+       "world": [
+        -0.7634487931471003,
+        1.2058100088952592,
+        0.10371842029681286
+       ],
+       "view": [
+        -0.01787312709715329,
+        -0.018612173717195063,
+        -1.1169022524861816
+       ],
+       "clip": [
+        -0.025525470838047952,
+        -0.026580938795350104,
+        1.0186819059515462,
+        1.1169022524861816
+       ],
+       "px": [
+        527.6589430974252,
+        552.8513546440955
+       ],
+       "depthMetres": 1.1169022524861816
+      },
+      {
+       "row": 5482,
+       "base": [
+        -0.01860063523054123,
+        -0.14019180834293365,
+        0.01910989359021187
+       ],
+       "moved": [
+        -0.01303648850567905,
+        -0.15385679515695996,
+        0.008179309959390334
+       ],
+       "shapesThatMoveIt": 2,
+       "world": [
+        -0.7656703460992853,
+        1.1781312032736881,
+        0.08490152845377413
+       ],
+       "view": [
+        -0.009616538597209033,
+        -0.046657199198363974,
+        -1.1333470780824553
+       ],
+       "clip": [
+        -0.013733840429362692,
+        -0.0666333860353133,
+        1.035154162449565,
+        1.1333470780824553
+       ],
+       "px": [
+        533.4563083319509,
+        571.7484636038841
+       ],
+       "depthMetres": 1.1333470780824553
+      }
+     ]
+    },
+    "drawsOfTheHead": 1,
+    "weightsCount": 68,
+    "dictionary": {
+     "eyeBlinkLeft": 0,
+     "eyeLookDownLeft": 1,
+     "eyeLookInLeft": 2,
+     "eyeLookOutLeft": 3,
+     "eyeLookUpLeft": 4,
+     "eyeSquintLeft": 5,
+     "eyeWideLeft": 6,
+     "eyeBlinkRight": 7,
+     "eyeLookDownRight": 8,
+     "eyeLookInRight": 9,
+     "eyeLookOutRight": 10,
+     "eyeLookUpRight": 11,
+     "eyeSquintRight": 12,
+     "eyeWideRight": 13,
+     "jawForward": 14,
+     "jawLeft": 15,
+     "jawRight": 16,
+     "jawOpen": 17,
+     "mouthClose": 18,
+     "mouthFunnel": 19,
+     "mouthPucker": 20,
+     "mouthLeft": 21,
+     "mouthRight": 22,
+     "mouthSmileLeft": 23,
+     "mouthSmileRight": 24,
+     "mouthFrownLeft": 25,
+     "mouthFrownRight": 26,
+     "mouthDimpleLeft": 27,
+     "mouthDimpleRight": 28,
+     "mouthStretchLeft": 29,
+     "mouthStretchRight": 30,
+     "mouthRollLower": 31,
+     "mouthRollUpper": 32,
+     "mouthShrugLower": 33,
+     "mouthShrugUpper": 34,
+     "mouthPressLeft": 35,
+     "mouthPressRight": 36,
+     "mouthLowerDownLeft": 37,
+     "mouthLowerDownRight": 38,
+     "mouthUpperUpLeft": 39,
+     "mouthUpperUpRight": 40,
+     "browDownLeft": 41,
+     "browDownRight": 42,
+     "browInnerUp": 43,
+     "browOuterUpLeft": 44,
+     "browOuterUpRight": 45,
+     "cheekPuff": 46,
+     "cheekSquintLeft": 47,
+     "cheekSquintRight": 48,
+     "noseSneerLeft": 49,
+     "noseSneerRight": 50,
+     "tongueOut": 51,
+     "viseme_sil": 52,
+     "viseme_PP": 53,
+     "viseme_FF": 54,
+     "viseme_TH": 55,
+     "viseme_DD": 56,
+     "viseme_kk": 57,
+     "viseme_CH": 58,
+     "viseme_SS": 59,
+     "viseme_nn": 60,
+     "viseme_RR": 61,
+     "viseme_aa": 62,
+     "viseme_E": 63,
+     "viseme_I": 64,
+     "viseme_O": 65,
+     "viseme_U": 66,
+     "vince_toothpickBite": 67
+    },
+    "weightsByName": {
+     "eyeBlinkLeft": 0.13743215653881433,
+     "eyeLookDownLeft": 0,
+     "eyeLookInLeft": 0,
+     "eyeLookOutLeft": 0.703125,
+     "eyeLookUpLeft": 0.15586586029193783,
+     "eyeSquintLeft": 0.5674285714285714,
+     "eyeWideLeft": 0,
+     "eyeBlinkRight": 0.13743215653881433,
+     "eyeLookDownRight": 0,
+     "eyeLookInRight": 0.6300000000000001,
+     "eyeLookOutRight": 0,
+     "eyeLookUpRight": 0.15586586029193783,
+     "eyeSquintRight": 0.5674285714285714,
+     "eyeWideRight": 0,
+     "jawForward": 0,
+     "jawLeft": 0,
+     "jawRight": 0,
+     "jawOpen": 0.35537142857142856,
+     "mouthClose": 0,
+     "mouthFunnel": 0,
+     "mouthPucker": 0,
+     "mouthLeft": 0,
+     "mouthRight": 0,
+     "mouthSmileLeft": 1,
+     "mouthSmileRight": 1,
+     "mouthFrownLeft": 0,
+     "mouthFrownRight": 0,
+     "mouthDimpleLeft": 0,
+     "mouthDimpleRight": 0,
+     "mouthStretchLeft": 0.45,
+     "mouthStretchRight": 0.45,
+     "mouthRollLower": 0,
+     "mouthRollUpper": 0,
+     "mouthShrugLower": 0,
+     "mouthShrugUpper": 0,
+     "mouthPressLeft": 0,
+     "mouthPressRight": 0,
+     "mouthLowerDownLeft": 0.19742857142857145,
+     "mouthLowerDownRight": 0.19742857142857145,
+     "mouthUpperUpLeft": 0.13820000000000002,
+     "mouthUpperUpRight": 0.13820000000000002,
+     "browDownLeft": 0,
+     "browDownRight": 0,
+     "browInnerUp": 0.9,
+     "browOuterUpLeft": 0,
+     "browOuterUpRight": 0,
+     "cheekPuff": 0,
+     "cheekSquintLeft": 0.4976857142857143,
+     "cheekSquintRight": 0.4976857142857143,
+     "noseSneerLeft": 0.11,
+     "noseSneerRight": 0.11,
+     "tongueOut": 0,
+     "viseme_sil": 0,
+     "viseme_PP": 0,
+     "viseme_FF": 0,
+     "viseme_TH": 0,
+     "viseme_DD": 0,
+     "viseme_kk": 0,
+     "viseme_CH": 0,
+     "viseme_SS": 0,
+     "viseme_nn": 0,
+     "viseme_RR": 0,
+     "viseme_aa": 0,
+     "viseme_E": 0,
+     "viseme_I": 0,
+     "viseme_O": 0,
+     "viseme_U": 0,
+     "vince_toothpickBite": 0
+    },
+    "programWeights": [
+     0.13743215799331665,
+     0,
+     0,
+     0.703125,
+     0.1558658629655838,
+     0.5674285888671875,
+     0,
+     0.13743215799331665,
+     0,
+     0.6299999952316284,
+     0,
+     0.1558658629655838,
+     0.5674285888671875,
+     0,
+     0,
+     0,
+     0,
+     0.3553714156150818,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0.44999998807907104,
+     0.44999998807907104,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.19742856919765472,
+     0.19742856919765472,
+     0.13819999992847443,
+     0.13819999992847443,
+     0,
+     0,
+     0.8999999761581421,
+     0,
+     0,
+     0,
+     0.4976857006549835,
+     0.4976857006549835,
+     0.10999999940395355,
+     0.10999999940395355,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "programBaseInfluence": 1,
+    "programModelView": [
+     0.9377114772796631,
+     -0.011167268268764019,
+     -0.34723544120788574,
+     0,
+     0.012958861887454987,
+     0.999911904335022,
+     0.002837816486135125,
+     0,
+     0.3471730947494507,
+     -0.0071608275175094604,
+     0.9377736449241638,
+     0,
+     0.0017620987491682172,
+     0.1070990264415741,
+     -1.1451075077056885,
+     1
+    ],
+    "programProjection": [
+     1.4281480312347412,
+     0,
+     0,
+     0,
+     0,
+     1.4281480312347412,
+     0,
+     0,
+     0,
+     0,
+     -1.001668095588684,
+     -1,
+     0,
+     0,
+     -0.10008340328931808,
+     0
+    ],
+    "matrixWorld": [
+     0.6032709530973814,
+     -0.00357333235289075,
+     -0.7975282666219745,
+     0,
+     0.02421537867729274,
+     0.9996108625878,
+     0.013838373138926465,
+     0,
+     0.7971684561302359,
+     -0.027660737822969725,
+     0.6031228318942101,
+     0,
+     -0.7606003985891586,
+     1.3321077890377455,
+     0.071700559528696,
+     1
+    ],
+    "modelViewMatrix": [
+     0.9377114612458374,
+     -0.011167268036373452,
+     -0.34723544633141734,
+     0,
+     0.012958862044186784,
+     0.999911884333703,
+     0.002837816393793874,
+     0,
+     0.34717309133432556,
+     -0.007160827722377564,
+     0.9377736301569609,
+     0,
+     0.0017620987483824013,
+     0.10709902743268751,
+     -1.1451075328445226,
+     1
+    ],
+    "cameraWorld": [
+     0.8427634965055034,
+     -8.673617379884035e-19,
+     -0.5382840225734166,
+     0,
+     0.011767973597698985,
+     0.9997609975799776,
+     0.0184245085495336,
+     0,
+     0.5381553713893622,
+     -0.021862015412307645,
+     0.8425620739903321,
+     0,
+     -0.1471,
+     1.2,
+     1.0355,
+     1
+    ],
+    "cameraWorldInverse": [
+     0.8427634965055032,
+     0.011767973597698985,
+     0.538155371389362,
+     0,
+     5.20417042793042e-18,
+     0.9997609975799775,
+     -0.02186201541230764,
+     0,
+     -0.5382840225734166,
+     0.01842450854953359,
+     0.8425620739903319,
+     0,
+     0.6813636157107323,
+     -1.2170607067827937,
+     -0.7670759539908444,
+     1
+    ],
+    "cameraProjection": [
+     1.4281480067421146,
+     0,
+     0,
+     0,
+     0,
+     1.4281480067421146,
+     0,
+     0,
+     0,
+     0,
+     -1.0016680567139282,
+     -1,
+     0,
+     0,
+     -0.1000834028356964,
+     0
+    ],
+    "relative": true,
+    "geometryIsTheHeads": true,
+    "indexCount": 37938,
+    "shapesInTheGeometry": 68,
+    "viewport": [
+     0,
+     0,
+     1080,
+     1080
+    ],
+    "drawingBuffer": [
+     1080,
+     1080
+    ],
+    "baseInfluenceByTheMesh": 1,
+    "theHookIsBack": true
+   }
+  }
+ ],
+ "left": [],
+ "then": {
+  "f": 20,
+  "scan": {
+   "f": 20,
+   "tick": 40,
+   "action": "laugh",
+   "variant": 1,
+   "lineId": "C6.21",
+   "jaw": 0.198
+  },
+  "given": {
+   "index": 20,
+   "tick": 40
+  },
+  "at": {
+   "infoPreset": "night.first",
+   "worldPreset": "night.first",
+   "tier": "rough",
+   "sceneTier": "rough",
+   "assets": "rough",
+   "worldTick": 40,
+   "action": "laugh",
+   "variant": 1,
+   "actionSince": 4,
+   "actionUntil": 104,
+   "lineId": "C6.21",
+   "lastLineId": "C6.21",
+   "speaking": [
+    {
+     "lineId": "C6.21",
+     "speaker": "Vince",
+     "startTick": 0,
+     "endTick": 235
+    }
+   ]
+  },
+  "cell": "c1_seat",
+  "eye": [
+   0,
+   1.2,
+   0.9
+  ],
+  "file": "/dev/shm/mi/b6803/draw2/f20_c1_seat.read.png",
+  "sha256": "956c76b810ee62efce02c33be2f5edfc663a7c06bf1052dec96e13c91eaa4eed",
+  "read": {
+   "tris": {},
+   "drawsOfTheHead": 1,
+   "weightsCount": 68,
+   "dictionary": {
+    "eyeBlinkLeft": 0,
+    "eyeLookDownLeft": 1,
+    "eyeLookInLeft": 2,
+    "eyeLookOutLeft": 3,
+    "eyeLookUpLeft": 4,
+    "eyeSquintLeft": 5,
+    "eyeWideLeft": 6,
+    "eyeBlinkRight": 7,
+    "eyeLookDownRight": 8,
+    "eyeLookInRight": 9,
+    "eyeLookOutRight": 10,
+    "eyeLookUpRight": 11,
+    "eyeSquintRight": 12,
+    "eyeWideRight": 13,
+    "jawForward": 14,
+    "jawLeft": 15,
+    "jawRight": 16,
+    "jawOpen": 17,
+    "mouthClose": 18,
+    "mouthFunnel": 19,
+    "mouthPucker": 20,
+    "mouthLeft": 21,
+    "mouthRight": 22,
+    "mouthSmileLeft": 23,
+    "mouthSmileRight": 24,
+    "mouthFrownLeft": 25,
+    "mouthFrownRight": 26,
+    "mouthDimpleLeft": 27,
+    "mouthDimpleRight": 28,
+    "mouthStretchLeft": 29,
+    "mouthStretchRight": 30,
+    "mouthRollLower": 31,
+    "mouthRollUpper": 32,
+    "mouthShrugLower": 33,
+    "mouthShrugUpper": 34,
+    "mouthPressLeft": 35,
+    "mouthPressRight": 36,
+    "mouthLowerDownLeft": 37,
+    "mouthLowerDownRight": 38,
+    "mouthUpperUpLeft": 39,
+    "mouthUpperUpRight": 40,
+    "browDownLeft": 41,
+    "browDownRight": 42,
+    "browInnerUp": 43,
+    "browOuterUpLeft": 44,
+    "browOuterUpRight": 45,
+    "cheekPuff": 46,
+    "cheekSquintLeft": 47,
+    "cheekSquintRight": 48,
+    "noseSneerLeft": 49,
+    "noseSneerRight": 50,
+    "tongueOut": 51,
+    "viseme_sil": 52,
+    "viseme_PP": 53,
+    "viseme_FF": 54,
+    "viseme_TH": 55,
+    "viseme_DD": 56,
+    "viseme_kk": 57,
+    "viseme_CH": 58,
+    "viseme_SS": 59,
+    "viseme_nn": 60,
+    "viseme_RR": 61,
+    "viseme_aa": 62,
+    "viseme_E": 63,
+    "viseme_I": 64,
+    "viseme_O": 65,
+    "viseme_U": 66,
+    "vince_toothpickBite": 67
+   },
+   "weightsByName": {
+    "eyeBlinkLeft": 0.07396650987796281,
+    "eyeLookDownLeft": 0.12379487625269804,
+    "eyeLookInLeft": 0.35967648754611015,
+    "eyeLookOutLeft": 0,
+    "eyeLookUpLeft": 0,
+    "eyeSquintLeft": 0.48,
+    "eyeWideLeft": 0,
+    "eyeBlinkRight": 0.07396650987796281,
+    "eyeLookDownRight": 0.12379487625269804,
+    "eyeLookInRight": 0,
+    "eyeLookOutRight": 0.18217034362919082,
+    "eyeLookUpRight": 0,
+    "eyeSquintRight": 0.48,
+    "eyeWideRight": 0,
+    "jawForward": 0,
+    "jawLeft": 0,
+    "jawRight": 0,
+    "jawOpen": 0.198,
+    "mouthClose": 0,
+    "mouthFunnel": 0,
+    "mouthPucker": 0,
+    "mouthLeft": 0,
+    "mouthRight": 0,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "mouthFrownLeft": 0,
+    "mouthFrownRight": 0,
+    "mouthDimpleLeft": 0,
+    "mouthDimpleRight": 0,
+    "mouthStretchLeft": 0.45,
+    "mouthStretchRight": 0.45,
+    "mouthRollLower": 0,
+    "mouthRollUpper": 0,
+    "mouthShrugLower": 0,
+    "mouthShrugUpper": 0,
+    "mouthPressLeft": 0,
+    "mouthPressRight": 0,
+    "mouthLowerDownLeft": 0.11000000000000001,
+    "mouthLowerDownRight": 0.11000000000000001,
+    "mouthUpperUpLeft": 0.07700000000000001,
+    "mouthUpperUpRight": 0.07700000000000001,
+    "browDownLeft": 0,
+    "browDownRight": 0,
+    "browInnerUp": 0.9,
+    "browOuterUpLeft": 0,
+    "browOuterUpRight": 0,
+    "cheekPuff": 0,
+    "cheekSquintLeft": 0.41900000000000004,
+    "cheekSquintRight": 0.41900000000000004,
+    "noseSneerLeft": 0.11,
+    "noseSneerRight": 0.11,
+    "tongueOut": 0,
+    "viseme_sil": 0,
+    "viseme_PP": 0,
+    "viseme_FF": 0,
+    "viseme_TH": 0,
+    "viseme_DD": 0,
+    "viseme_kk": 0,
+    "viseme_CH": 0,
+    "viseme_SS": 0,
+    "viseme_nn": 0,
+    "viseme_RR": 0,
+    "viseme_aa": 0,
+    "viseme_E": 0,
+    "viseme_I": 0,
+    "viseme_O": 0,
+    "viseme_U": 0,
+    "vince_toothpickBite": 0
+   },
+   "programWeights": [
+    0.07396651059389114,
+    0.12379487603902817,
+    0.3596764802932739,
+    0,
+    0,
+    0.47999998927116394,
+    0,
+    0.07396651059389114,
+    0.12379487603902817,
+    0,
+    0.1821703463792801,
+    0,
+    0.47999998927116394,
+    0,
+    0,
+    0,
+    0,
+    0.1979999989271164,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0.44999998807907104,
+    0.44999998807907104,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.10999999940395355,
+    0.10999999940395355,
+    0.07699999958276749,
+    0.07699999958276749,
+    0,
+    0,
+    0.8999999761581421,
+    0,
+    0,
+    0,
+    0.4189999997615814,
+    0.4189999997615814,
+    0.10999999940395355,
+    0.10999999940395355,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "programBaseInfluence": 1,
+   "programModelView": [
+    0.9823766350746155,
+    0.036373037844896317,
+    -0.18333867192268372,
+    0,
+    -0.03932064771652222,
+    0.9991487264633179,
+    -0.012466605752706528,
+    0,
+    0.1827290654182434,
+    0.01945589669048786,
+    0.9829707145690918,
+    0,
+    -0.044047027826309204,
+    0.1083846390247345,
+    -1.1475967168807983,
+    1
+   ],
+   "programProjection": [
+    1.4281480312347412,
+    0,
+    0,
+    0,
+    0,
+    1.4281480312347412,
+    0,
+    0,
+    0,
+    0,
+    -1.001668095588684,
+    -1,
+    0,
+    0,
+    -0.10008340328931808,
+    0
+   ],
+   "matrixWorld": [
+    0.5990213840596367,
+    0.040435061884594684,
+    -0.7997113989056621,
+    0,
+    -0.022338368122055516,
+    0.9991792255055423,
+    0.033788082304284,
+    0,
+    0.8004212303010751,
+    -0.002375539404021819,
+    0.599433097363199,
+    0,
+    -0.807975559878903,
+    1.3338400394673782,
+    0.08764047394187183,
+    1
+   ],
+   "modelViewMatrix": [
+    0.9823766435688949,
+    0.03637303694294096,
+    -0.18333866663594128,
+    0,
+    -0.03932064808656632,
+    0.9991487538205213,
+    -0.01246660543069212,
+    0,
+    0.18272906302208997,
+    0.0194558958419886,
+    0.9829706938472987,
+    0,
+    -0.04404702702843699,
+    0.1083846404824409,
+    -1.1475967454733786,
+    1
+   ],
+   "cameraWorld": [
+    0.7356033533668127,
+    8.673617379884035e-19,
+    -0.677412508384293,
+    0,
+    0.015041789011779369,
+    0.9997534436973899,
+    0.01633390334656173,
+    0,
+    0.677245488060884,
+    -0.022204770100356975,
+    0.7354219857238191,
+    0,
+    0,
+    1.2,
+    0.9,
+    1
+   ],
+   "cameraWorldInverse": [
+    0.7356033533668128,
+    0.01504178901177937,
+    0.6772454880608841,
+    0,
+    1.734723475976807e-18,
+    0.9997534436973899,
+    -0.02220477010035698,
+    0,
+    -0.6774125083842931,
+    0.016333903346561734,
+    0.735421985723819,
+    0,
+    0.6096712575458638,
+    -1.2144046454487736,
+    -0.6352340630310087,
+    1
+   ],
+   "cameraProjection": [
+    1.4281480067421146,
+    0,
+    0,
+    0,
+    0,
+    1.4281480067421146,
+    0,
+    0,
+    0,
+    0,
+    -1.0016680567139282,
+    -1,
+    0,
+    0,
+    -0.1000834028356964,
+    0
+   ],
+   "relative": true,
+   "geometryIsTheHeads": true,
+   "indexCount": 37938,
+   "shapesInTheGeometry": 68,
+   "viewport": [
+    0,
+    0,
+    1080,
+    1080
+   ],
+   "drawingBuffer": [
+    1080,
+    1080
+   ],
+   "baseInfluenceByTheMesh": 1,
+   "theHookIsBack": true
+  }
+ },
+ "atTheEnd": {
+  "infoPreset": "night.first",
+  "worldPreset": "night.first",
+  "tier": "rough",
+  "sceneTier": "rough",
+  "assets": "rough",
+  "worldTick": 40,
+  "action": "laugh",
+  "variant": 1,
+  "actionSince": 4,
+  "actionUntil": 104,
+  "lineId": "C6.21",
+  "lastLineId": "C6.21",
+  "speaking": [
+   {
+    "lineId": "C6.21",
+    "speaker": "Vince",
+    "startTick": 0,
+    "endTick": 235
+   }
+  ]
+ },
+ "headAsks": [
+  "/assets/men/vince-head.rough.glb"
+ ],
+ "sound": [
+  {
+   "path": "/audio/opus/voice/B2.r01.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/D1.r01.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/D1.r03.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/D2.r02.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  },
+  {
+   "path": "/audio/opus/voice/D2.106.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.01.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  },
+  {
+   "path": "/audio/opus/voice/F1.02.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  },
+  {
+   "path": "/audio/opus/voice/F1.03.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.04.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.05.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  },
+  {
+   "path": "/audio/opus/voice/F1.06.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  },
+  {
+   "path": "/audio/opus/voice/F1.08.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  },
+  {
+   "path": "/audio/opus/voice/F1.16.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  },
+  {
+   "path": "/audio/opus/voice/G5.r01.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/C6.21.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/C8.r01.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/D2.r01.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/D2.r04.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.18.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.19.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.20.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.22.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.23.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.24.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.25.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.26.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.27.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.29.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/G5.r02.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/B6.r01.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/C10.r01.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/D1.r02.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.31.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.32.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.33.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.34.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.35.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.45.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  }
+ ],
+ "notes": [],
+ "seconds": 314,
+ "checks": {
+  "headAsks": 1,
+  "headSha256": "cf2fda54cd2315dc",
+  "weightsTheSameInEveryCellOfAFrame": true,
+  "paintsHeldTheHeadsOwnWeightsArrayInEveryCell": true,
+  "paintLeftTheWeights": true,
+  "soundAsks": 38,
+  "soundWithTheTipsBytes": 38,
+  "notesThatAreErrors": 0
+ }
+}

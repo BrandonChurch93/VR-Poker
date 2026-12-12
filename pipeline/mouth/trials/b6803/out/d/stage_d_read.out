@@ -1,0 +1,24 @@
+f46_c1_seat | frame 46 (jawOpen 0.35537): the seat's eye (0, 1.20, 0.90), 70 degrees | 1.1259 m to the aim | px a part: upper teeth 490 (differ 496); lower teeth 0 (differ 1); tongue 19 (differ 25); gums 308 (differ 381); lining 155 (differ 180) | px that pass in two parts' stills 31 | groups 1
+      the opening: 941 px, box x 497 to 580, y 529 to 554 | px of parts 1 to 5 apart from it: 0 in 0 groups; by part {}
+      the plain still inside the opening's box grown by 4 px: px of [0, 0, 0] 2; px under luma 12 145; of the px under luma 12, by part: {'no part': 3, 'gums': 14, 'lining': 128}; the px of [0, 0, 0] (up to 20): [(498, 531, 5), (579, 532, 5)]
+f46_c2_seat_r20 | frame 46 (jawOpen 0.35537): the seat's eye 0.20 m to the right, 70 degrees | 1.1435 m to the aim | px a part: upper teeth 455 (differ 458); lower teeth 0 (differ 0); tongue 8 (differ 14); gums 321 (differ 381); lining 153 (differ 179) | px that pass in two parts' stills 20 | groups 6
+      the opening: 908 px, box x 498 to 582, y 529 to 549 | px of parts 1 to 5 apart from it: 9 in 5 groups; by part {'tongue': 8, 'lining': 1}
+         group of 4 px, x 544 to 547, y 553 to 553, parts [3], px from the opening's box: 5; plain colour of its first px (109, 34, 25)
+         group of 2 px, x 550 to 551, y 552 to 552, parts [3], px from the opening's box: 4; plain colour of its first px (107, 33, 24)
+         group of 1 px, x 504 to 504, y 545 to 545, parts [5], px from the opening's box: 0; plain colour of its first px (103, 70, 57)
+         group of 1 px, x 559 to 559, y 549 to 549, parts [3], px from the opening's box: 1; plain colour of its first px (74, 41, 25)
+         group of 1 px, x 557 to 557, y 550 to 550, parts [3], px from the opening's box: 2; plain colour of its first px (78, 21, 15)
+      the plain still inside the opening's box grown by 4 px: px of [0, 0, 0] 10; px under luma 12 140; of the px under luma 12, by part: {'no part': 1, 'gums': 12, 'lining': 127}; the px of [0, 0, 0] (up to 20): [(498, 530, 5), (499, 532, 5), (571, 536, 5), (572, 536, 5), (571, 537, 5), (572, 537, 5), (571, 538, 5), (572, 538, 5), (572, 539, 5), (572, 540, 5)]
+f46_c3_seat_l20 | frame 46 (jawOpen 0.35537): the seat's eye 0.20 m to the left, 70 degrees | 1.1435 m to the aim | px a part: upper teeth 500 (differ 509); lower teeth 1 (differ 2); tongue 9 (differ 12); gums 254 (differ 310); lining 159 (differ 189) | px that pass in two parts' stills 31 | groups 5
+      the opening: 880 px, box x 499 to 576, y 529 to 553 | px of parts 1 to 5 apart from it: 12 in 4 groups; by part {'lower teeth': 1, 'tongue': 9, 'lining': 2}
+         group of 9 px, x 552 to 555, y 551 to 553, parts [3], px from the opening's box: 0; plain colour of its first px (103, 32, 23)
+         group of 1 px, x 497 to 497, y 527 to 527, parts [5], px from the opening's box: 2; plain colour of its first px (70, 41, 33)
+         group of 1 px, x 528 to 528, y 556 to 556, parts [2], px from the opening's box: 4; plain colour of its first px (177, 135, 104)
+         group of 1 px, x 502 to 502, y 562 to 562, parts [5], px from the opening's box: 10; plain colour of its first px (113, 80, 67)
+      the plain still inside the opening's box grown by 4 px: px of [0, 0, 0] 1; px under luma 12 169; of the px under luma 12, by part: {'no part': 1, 'gums': 28, 'lining': 140}; the px of [0, 0, 0] (up to 20): [(573, 541, 5)]
+f46_c4_draws_seat | frame 46 (jawOpen 0.35537): the draws' eye (0, 1.25, 0.898), 70 degrees | 1.1244 m to the aim | px a part: upper teeth 468 (differ 489); lower teeth 1 (differ 3); tongue 31 (differ 41); gums 248 (differ 309); lining 136 (differ 167) | px that pass in two parts' stills 30 | groups 3
+      the opening: 851 px, box x 497 to 580, y 529 to 556 | px of parts 1 to 5 apart from it: 3 in 2 groups; by part {'lower teeth': 1, 'gums': 2}
+         group of 2 px, x 561 to 562, y 551 to 551, parts [4], px from the opening's box: 0; plain colour of its first px (98, 27, 21)
+         group of 1 px, x 540 to 540, y 566 to 566, parts [2], px from the opening's box: 11; plain colour of its first px (157, 119, 90)
+      the plain still inside the opening's box grown by 4 px: px of [0, 0, 0] 1; px under luma 12 123; of the px under luma 12, by part: {'gums': 5, 'lining': 118}; the px of [0, 0, 0] (up to 20): [(497, 530, 5)]
+the picture: /dev/shm/mi/b6803/draw2/sheet.png, 1780 x 1358

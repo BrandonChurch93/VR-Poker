@@ -1,0 +1,16 @@
+10:56:00 PM a look: load 0.08 0.05 0.24 1/238 5678; memory free 4939 MB; root 1982 MB; /dev/shm 2093 MB
+  PID ELAPSED %CPU   RSS COMMAND
+18990  443397  0.0 339476 node /tmp/wt26/node_modules/.bin/vite --port 4607 --strictPort --bypass-lock
+  503  511231  2.2 240956 falcon-sensor-bpf
+  487    8023  0.0 36236 /usr/local/bin/python3 /usr/local/bin/asi-cli-telemetry flush
+  318  518683  0.0 25684 /usr/local/bin/spaced-svc
+18698  443397  0.0 21576 npm exec vite --port 4607 --strictPort --bypass-lock
+ 2329     771  0.0  9996 spaced-fsworker
+  620  511228  0.3  8944 /home/user/.cache/dotslash/5f/ed1399ba7c7ece3b1a6f09493cad207af805be/bin/asi_exec --daemon
+ 5656       2  0.0  6872 sleep 5
+ 5655       2  0.0  6860 sleep 3
+ 5658       2  0.0  6856 sleep 5
+ 5657       2  0.0  6844 sleep 5
+ 5659       0  0.0  6840 sleep 4
+ 5690       0  0.0  6768 head -14
+processes of the shell: 0

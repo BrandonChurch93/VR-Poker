@@ -1,0 +1,30 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+[22 s] frame 0 timed first: 12.70 s (read K: 11.99 s, its whole run 289 s); no still is begun past 310 s
+[121 s] frame 25 of 52: 4.02 s; {"f":25,"tick":50,"action":"laugh","variant":1,"lineId":"C6.21","jaw":0.02964}
+[218 s] frame 50 of 52: 3.87 s; {"f":50,"tick":100,"action":"laugh","variant":1,"lineId":"C6.21","jaw":0.198}
+[226 s] frame 52 of 52: 3.86 s; {"f":52,"tick":104,"action":"idle","variant":0,"lineId":"C6.21","jaw":0.25759}
+[233 s] frame 46 asked: {"index":46,"tick":92}; action laugh, tick 92
+[252 s] frame 46, c1_seat: 6 stills
+[269 s] frame 46, c2_seat_r20: 6 stills
+[286 s] frame 46, c3_seat_l20: 6 stills
+[303 s] frame 46, c4_draws_seat: 6 stills
+[306 s] the read at the head's draw, frame 46, c2_seat_r20: draws of the head 1; the hook back true; error none; weights read 68; triangles read 4; the still's bytes are the control's plain's: true
+[309 s] the read at the head's draw, frame 46, c3_seat_l20: draws of the head 1; the hook back true; error none; weights read 68; triangles read 4; the still's bytes are the control's plain's: true
+[314 s] frame 20 asked: {"index":20,"tick":40}; action laugh, tick 40; the read at the head's draw at c1_seat: draws of the head 1; the hook back true; error none; weights read 68
+== the Vince drawer: 314 s; cells 4; the head given by route {"file":"/dev/shm/mi/b6374/draw/vince_tip.rough.glb","bytes":3539896,"sha256":"cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f"}
+  the take: {"sha256":"ee5c6f57bbf8f00fa08c20e53fdb219e0cd4fd1ae274a7d3113cce7dd3bc7c40","ticks":1200,"loaded":{"preset":"night.first","seed":1987,"ticks":1200,"frames":601}}
+  the head: {"mesh":"head","headMeshesUnderTheMount":1,"skinned":false,"shapes":68,"points":7439,"holdsJawOpen":true,"material":"MeshStandardMaterial"}
+  Vince by frame, a row where his action or line changes (frames 0 to 52): [{"fromFrame":0,"tick":0,"action":"idle","lineId":null},{"fromFrame":2,"tick":4,"action":"laugh","lineId":"C6.21"},{"fromFrame":52,"tick":104,"action":"idle","lineId":"C6.21"}]
+  the instant's rule: the action "laugh" (50 frames); the instant {"f":46,"tick":92,"action":"laugh","variant":1,"lineId":"C6.21","jaw":0.35537}; jawOpen over the rule's frames {"least":0,"greatest":0.35537,"framesAtTheGreatest":1,"firstFrameOfThePool":2,"lastFrameOfThePool":51}
+  frame given {"index":46,"tick":92}; at the frame: {"infoPreset":"night.first","worldPreset":"night.first","tier":"rough","sceneTier":"rough","assets":"rough","worldTick":92,"action":"laugh","variant":1,"actionSince":4,"actionUntil":104,"lineId":"C6.21","lastLineId":"C6.21","speaking":[{"lineId":"C6.21","speaker":"Vince","startTick":0,"endTick":235}]}
+  the frames stilled: [{"f":46,"scan":{"f":46,"tick":92,"action":"laugh","variant":1,"lineId":"C6.21","jaw":0.35537},"given":{"index":46,"tick":92},"at":{"infoPreset":"night.first","worldPreset":"night.first","tier":"rough","sceneTier":"rough","assets":"rough","worldTick":92,"action":"laugh","variant":1,"actionSince":4,"actionUntil":104,"lineId":"C6.21","lastLineId":"C6.21","speaking":[{"lineId":"C6.21","speaker":"Vince","startTick":0,"endTick":235}]}}]
+  at the end: {"infoPreset":"night.first","worldPreset":"night.first","tier":"rough","sceneTier":"rough","assets":"rough","worldTick":40,"action":"laugh","variant":1,"actionSince":4,"actionUntil":104,"lineId":"C6.21","lastLineId":"C6.21","speaking":[{"lineId":"C6.21","speaker":"Vince","startTick":0,"endTick":235}]}
+  the paints and the aim: {"partsFrom":"the page's own attribute _part","rowsAPart":{"0":4203,"1":441,"2":441,"3":57,"4":322,"5":419,"6":1496,"7":60},"trianglesOfTheHead":12646,"trianglesAPart":{"0":6795,"1":818,"2":818,"3":62,"4":525,"5":804,"6":2314,"7":59},"trianglesOfMixedParts":451,"ofThoseWithARowOfParts1To5":165,"painted":{"1":818,"2":818,"3":62,"4":525,"5":804},"material":"a MeshBasicMaterial of the page's own three, colour 0x00ff00, no light, not tone mapped, no polygon offset, the head's own side","headSide":0,"depthTest":true,"middleOfParts1And2AtRestInTheHeadsFrame":[-0.001,-0.1071,0.00164],"aim":[-0.7625,1.225,0.072],"headScaleInTheRoom":1,"headForward":{"vector":[0.7972,-0.0277,0.6031],"turnDegrees":52.89,"pitchDegrees":-1.59}}
+  the weights at the instant (cell 1, after the plain still): {"eyeBlinkLeft":0.1374,"eyeLookOutLeft":0.7031,"eyeLookUpLeft":0.1559,"eyeSquintLeft":0.5674,"eyeBlinkRight":0.1374,"eyeLookInRight":0.63,"eyeLookUpRight":0.1559,"eyeSquintRight":0.5674,"jawOpen":0.3554,"mouthSmileLeft":1,"mouthSmileRight":1,"mouthStretchLeft":0.45,"mouthStretchRight":0.45,"mouthLowerDownLeft":0.1974,"mouthLowerDownRight":0.1974,"mouthUpperUpLeft":0.1382,"mouthUpperUpRight":0.1382,"browInnerUp":0.9,"cheekSquintLeft":0.4977,"cheekSquintRight":0.4977,"noseSneerLeft":0.11,"noseSneerRight":0.11}
+  checks: {"headAsks":1,"headSha256":"cf2fda54cd2315dc","weightsTheSameInEveryCellOfAFrame":true,"paintsHeldTheHeadsOwnWeightsArrayInEveryCell":true,"paintLeftTheWeights":true,"soundAsks":38,"soundWithTheTipsBytes":38,"notesThatAreErrors":0}
+  the eyes: [["f46_c1_seat",[0,1.2,0.9],1.1259],["f46_c2_seat_r20",[0.1471,1.2,0.7645],1.1435],["f46_c3_seat_l20",[-0.1471,1.2,1.0355],1.1435],["f46_c4_draws_seat",[0,1.25,0.898],1.1244]]; the seat's right [0.7356,0,-0.6774]
+  sound asks not answered with the tip's bytes: []; of C6.21: [{"path":"/audio/opus/voice/C6.21.json","answered":"the tip's bytes, from the root clone's file"}]
+  the page's notes (0): []
+the print: /dev/shm/mi/b6803/draw2/print.json
