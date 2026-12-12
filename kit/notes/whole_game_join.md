@@ -7257,3 +7257,18 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
   - Root at each start: 2,034 MB (starts 1 to 5), 1,756 MB (start 6). Status 0 and 0 chrome after each.
 - The reload file whole began about 6:34:51 AM (start 7); after it the context-loss file (8) and the made files (9). This commit is pushed between two starts, or beside a start if none ends in time (said then as a slip).
 - Nothing laid, nothing joined.
+
+### B6986 (2): the nine gate starts on Z133 07307998 ended; the tip put back; (1862), (1863) (clock read 6:53:57 AM MT Dec 12; root free 1,748 MB)
+- (1862) to the lead after a clock read of 6:46:56 AM (the mail due by 6:50): Z133 made on the not-offered branch; 8 of 9 starts; two misses of mine said first (the context-loss forecast 450 s against 84.78 s; the notes push of 6:43 AM and two reads of logs in or beside the first seconds of the context-loss file).
+- MEASURED on Z133 07307998cb2eca1b0b812caa47e09c7a6c1c002a, the last three starts (seq31.sh, the standing tree, one start at a time; my machine, software drawing, no headset):
+  - 7. `npx vitest run --project browser tests/page.b3635-reload.test.ts` (1 file), 6:34:51 to 6:43:23 AM, 511.81 s (forecast 560), exit 1, 5 rows, 4 passed, 1 failed:
+    film RED by name, 61.177 s against 5 (Sit offered 42.09 s after the address); rough green, 4.79 s (Sit offered 8.26 s); B4478 (2) green, 93.9 s; B4561 (2) green, 220.3 s (film 110 programs before the press, rough 67; first built after: 0 and 0); B4837 green.
+    One reading; the rough row, B4478 and B4561 stay red by turns, cause UNKNOWN, none called MET.
+  - 8. `npx vitest run --project browser tests/page.contextlost.test.ts` (1 file), 6:43:33 to 6:44:58 AM, 84.78 s (forecast 450: a miss of mine, taken from earlier hashes), exit 0, 3 of 3 (16.8, 13.9, 32.5 s). One reading.
+  - 9. `sh /tmp/made_h.sh` on Z133, 6:45:08 to 6:53:36 AM, 507.96 s (forecast 494), exit 0: 17 of 17 commands rc 0, siplooks rc 0; status after the commands 1 line, audio/records/PHASE5-GATE.md (its date line alone, put back); approved 0 lines, 15 OK. No made file moves.
+- The tip put back by the script without a build (MEASURED 6:53:38 AM): head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, status 0, index 2ae10cca45f9e000, 3,913 files of 3,913, stamp as before (made Dec 10, 9:46 PM), 0 chrome, 0 vitest; /tmp/RH.sha the tip again.
+  Z133's dist (3,915 files, 278 MB, stamp 07307998 with no changes) kept at /dev/shm/b6986/dist_Z133. Root 1,748 MB (1,758 before the run: 10 MB went to the records and caches of the starts); /dev/shm 3,573 MB free.
+- The whole: 9 starts, 6:29:19 to 6:53:39 AM, 1,460 s by the clock against a forecast of about 1,853 s; no start reached its bound; no start under 1,640 MB.
+- Papers: kit/notes/whole_game_join_tools/b6986/ (6 files beside forecast.md and seq31.sh): rows.07307998.print.txt (43 lines), rows.07307998.record.json (commit 07307998…, changes ""), seq31.07307998.log.txt (15 lines), hostcheck.07307998.log.txt (16 lines), made_h.07307998.log.txt (151 lines).
+- NOT READ by me on Z133: tests/engine.headset.test.ts (the owner's by B6986), the nights, the unit whole, the browser whole. Headset UNKNOWN.
+- No red off the list on Z133 in these starts. Not laid, not joined; both tops 0743e0b4; agent/whole-game-local-not-offered-3 = 07307998.

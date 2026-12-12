@@ -1,0 +1,29 @@
+{
+ "what": "B6986 (2): the join's gates on Z133, 9 starts, one at a time",
+ "commit": "07307998cb2eca1b0b812caa47e09c7a6c1c002a",
+ "changes": "",
+ "parents": [
+  "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5",
+  "a5da067f6ffddb0e0ae8cff9c52a38772e6d29ad"
+ ],
+ "tree": "8a30ecca03149c1a5d13f8ce0495049f1109502e",
+ "dist_stamp": {
+  "commit": "07307998cb2eca1b0b812caa47e09c7a6c1c002a",
+  "changes": "",
+  "index": "20930ce12761110fbe392fa4b29fc5f854871fb874e33cc7de5814bb7e5066c8",
+  "lobbyStill": true,
+  "made": "Dec 12, 2026, 6:34 AM MT"
+ },
+ "script": "kit/notes/whole_game_join_tools/b6986/seq31.sh",
+ "script_sha256": "582a7b6a613bd01b66f9163981b80a84216985018b6faa4ae535d6c698e2c55e",
+ "forecast_commit": "3e6ac3034f9196a885b2b804dac3465c3cb10898",
+ "began": "6:29:19 AM MT, Dec 12, 2026",
+ "ended": "6:53:39 AM MT, Dec 12, 2026",
+ "machine": "4 cores, SwiftShader software drawing, headless Chrome, no headset",
+ "files": [
+  "seq31.07307998.log.txt",
+  "hostcheck.07307998.log.txt",
+  "made_h.07307998.log.txt",
+  "rows.07307998.print.txt"
+ ]
+}

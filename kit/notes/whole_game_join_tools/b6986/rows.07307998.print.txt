@@ -1,0 +1,43 @@
+Rows read on Z133 07307998cb2eca1b0b812caa47e09c7a6c1c002a by seq31.sh (B6986 (2)), my machine, software drawing, no headset. Begun 6:29:19 AM, ended 6:53:39 AM MT, Dec 12.
+three_dealjoin: files 1 rows 5 passed 5 failed 0 pending 0
+  passed 1.7 s | night.first, seed 2: no card flies before deal_done; each waits in the deck until its mark and leaves his hand; the round opens after his deal
+  passed 10.1 s | review.hand: no card flies before deal_done; each waits in the deck until its mark and leaves his hand; the round opens after his deal
+  passed 66.3 s | no man's look at his cards ends after the round opens, in every hand of the three kept nights (B161)
+  passed 1.1 s | the same night twice gives the same deal, tick for tick
+  passed 0.5 s | with no puppet at the dealer's seat (a stand-in man with no body) the cards are dealt on the tick the table is told, from the deck, as before
+three_economy: files 1 rows 12 passed 12 failed 0 pending 0
+  passed 10.7 s | the live session, night 1 of 3: 7 or more hands with mid-hand deferred buys, the 3D prop checks and the teardown, and the memory saved with 1 night pl
+  passed 10.0 s | the live session, night 2 of 3: 7 or more hands with mid-hand deferred buys, the 3D prop checks and the teardown, and the memory saved with 2 nights p
+  passed 9.4 s | the live session, night 3 of 3: 7 or more hands with mid-hand deferred buys, the 3D prop checks and the teardown, and the memory saved with 3 nights p
+  passed 0.0 s | simulates 21+ live hands across 3 nights with mid-hand deferred buys, roll breaks, nightOver teardown, 3D prop checks, and save/reload cycles
+  passed 0.1 s | buys all 18 catalog items with roll-break exact-change accounting down to exact $0 bankroll, mounts all 18 3D props with zero duplicates, and verifies
+  passed 0.2 s | preserves exact bankroll conservation, GPU hygiene, and nightOver input blocking across 3 nights & 24 hands in a persistent shopSystem
+  passed 9.7 s | the first of the two runs, night 1 of 3: 7 or more hands
+  passed 8.7 s | the first of the two runs, night 2 of 3: 7 or more hands
+  passed 9.4 s | plays the first of two independent 3-night, 21+ hand runs of the same event stream
+  passed 9.4 s | the second of the two runs, night 1 of 3: the same night as the first run's, deeply equal
+  passed 8.6 s | the second of the two runs, night 2 of 3: the same night as the first run's, deeply equal
+  passed 9.0 s | achieves bit-exact determinism across two independent 3-night, 21+ hand runs of the same event stream
+three_playthrough: files 1 rows 6 passed 6 failed 0 pending 0
+  passed 19.9 s | drives createEngine/makeSystems through 3 consecutive hands via mouseHands with all poker actions, house card, watch tap, fast chip toss, zero stuck g
+  passed 1.0 s | registers 100% of desktop Space and KeyK knocks regardless of pointer aim (across table, corners, rails) with zero clipping
+  passed 11.3 s | drives createEngine/makeSystems through 2 consecutive hands via WebXR trackedHand (25-joint arrays), including house_card tap, wrist watch tap, zero s
+  passed 2.6 s | stakes the car keys by mouse hands, with either hand: with Sal's offer standing, the keys taken up and laid past the line are stake_keys, once, and th
+  passed 0.3 s | handles clean nightOver via watch.leave hold (KeyL) and resets cleanly on a new night
+  passed 33.9 s | produces bit-exact identical poses, game events, moves, presses, and final table state across two independent 3-hand mouseHands playthroughs
+reload: files 1 rows 5 passed 4 failed 1 pending 0
+  passed 0.1 s | B4837: the dist these rows read was built from the tree they run on (its commit and its uncommitted changes, by the stamp beside dist)
+  failed 170.5 s | film: the reload of a seated page is committed within 5 s (red by name on the builder's machine under software drawing, over 60 s in every read; passe | AssertionError: expected 61.177 to be less than or equal to 5
+  passed 93.9 s | film and rough, no ask of the drawer between the press and the reload: the old page's own beforeunload and pagehide have each ended within 0.25 s of t
+  passed 220.3 s | film and rough: no shader program is first built in the first six frames given after the press (B4561 (2); first built: linked from two sources that n
+  passed 23.1 s | rough: the reload of a seated page is committed within 5 s (at the bar on the builder's machine under software drawing, reads on both sides of 5 s; pa
+contextlost: files 1 rows 3 passed 3 failed 0 pending 0
+  passed 16.8 s | holds the night while the context is lost, and goes on at the restore
+  passed 13.9 s | a loss that lasts the whole time ends the sitting as a session's end does; 'Sit down' then goes on with the same night
+  passed 32.5 s | a loss in the middle of a hand, with money in the pot: the sitting ends, and 'Sit down' goes on with the same hand
+  print: B3635 (4) film: Sit offered 42.09 s after the address; reload of the seated page committed after 61.18 s (bar 5 s); drawn by: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  print: B4478 (2) film: frames given before the press 71, between the press and the reload 0; after the reload was asked: beforeunload began 0.004 s, ended 0.004 s; pagehide began 0.015 s, ended 0.015 s (bar 0.25 s each); committed after 61.14 s (not judged here)
+  print: B4478 (2) rough: frames given before the press 50, between the press and the reload 0; after the reload was asked: beforeunload began 0.008 s, ended 0.008 s; pagehide began 0.019 s, ended 0.019 s (bar 0.25 s each); committed after 5.07 s (not judged here)
+  print: B4561 (2) film: 110 programs linked before the press (69 frames given), 6 frames given after it when read; first built after the press: 0
+  print: B4561 (2) rough: 67 programs linked before the press (63 frames given), 7 frames given after it when read; first built after the press: 0
+  print: B3635 (4) rough: Sit offered 8.26 s after the address; reload of the seated page committed after 4.79 s (bar 5 s); drawn by: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)

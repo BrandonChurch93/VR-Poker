@@ -1,0 +1,151 @@
+tip 07307998cb2eca1b0b812caa47e09c7a6c1c002a status before: 0
+audio files on disk: 3650
+== faces all
+faces: 657 row(s) made by the letters route into public/faces; 3214136 bytes in all, the largest D2.59 at 18263 bytes
+rc 0
+== faces check
+PASS    every row has a performance file and its shapes are shapes of its man (faces.shapes): 657 of 657 rows
+NOT RUN every shape of Sal's files exists on Sal's head: out/work/look/ict_facekit/sal-head.film.glb is not built on this machine
+NOT RUN every shape of Vince's files exists on Vince's head: no head is named for Vince yet (HEADS in pipeline/faces/faces.mjs)
+NOT RUN every shape of Donnie's files exists on Donnie's head: no head is named for Donnie yet (HEADS in pipeline/faces/faces.mjs)
+NOT RUN closures reached: 0 of 0 = null (min 0.98); 0 voiced line(s) on checked timing; 0 on timing that did not pass the check (left out, not final); 598 with no head
+NOT RUN lip-to-teeth sounds reached, by height on the mesh: 0 of 0 = null (min 0.95); on 0 of them the lips were also shut. Read on the mesh by height only: the top of the lower lip stands at or above the edge of the upper teeth. This does not prove the lip touches the teeth. Whether the head's F shape touches the teeth is the head's check
+NOT RUN the jaw follows the loudness: 0 of 0 lines at or over 0.5 = null; lowest null, median null
+NOT RUN nothing past the top of a shape's range: top value null (max 1)
+INFO    which timing the voiced lines stand on: 598 on timing that passed the check; 0 on the service's timing as it came
+PASS    after stepping every closure still has its step: 644 closures in 657 files, each start of the line on the step grid tried (4)
+PASS    the same input gives the same file: 657 rows made again in memory, each the same bytes as its file
+faces check: no FAIL, but not everything could be run (see NOT RUN)
+rc 0
+== sound:played
+
+> vr-poker@0.0.0 sound:played
+> node src/sound/testing/played.mjs
+
+sound:played: src/sound/PLAYED.md written: 89 rows, 21 played today by a line of the code, 68 planned (RULED by the lead), 0 UNKNOWN, 13 writer calls with no id read, 334 files read.
+sound:played: planned rows by unit (each unit counted in every row that names it; 10 rows name more than one): donnie 11, hands 1, room 4, sal 12, shop 1, table 46, vince 11. By phase: Phase 3: 3; Phase 4: 53; Phase 6: 8; sal Phase 3, vince Phase 4, donnie Phase 4: 4. Plan entries 68: RULED 68, PROPOSED 0, UNKNOWN 0; faults 0.
+rc 0
+== portraits
+Rendered sal -> /home/user/workspace/VR-Poker/public/assets/ui/portrait-sal.png (head=a461f884fc73, body=e173dd0daae5, headBox=0.331x0.552x0.396, dist=1.176, headPx=295 (57.6%), topY=44)
+Rendered vince -> /home/user/workspace/VR-Poker/public/assets/ui/portrait-vince.png (head=29570caa9cfa, body=291d4e8f5d6b, headBox=0.269x0.381x0.333, dist=0.913, headPx=298 (58.2%), topY=44)
+Rendered donnie -> /home/user/workspace/VR-Poker/public/assets/ui/portrait-donnie.png (head=db9ba1f1825a, body=5a7e305471ad, headBox=0.259x0.397x0.312, dist=0.902, headPx=299 (58.4%), topY=44)
+Wrote portraits manifest -> /home/user/workspace/VR-Poker/public/assets/ui/portraits.json
+rc 0
+== sal:places
+
+> vr-poker@0.0.0 sal:places
+> tsx src/scenes/sal/built/places.tool.ts
+
+sal:places: wrote /home/user/workspace/VR-Poker/src/scenes/sal/built/places.json
+{"pose":"step 0 of sal.action.idle-at-the-table.1 (the home pose), seated by config seat, the face player's face at tick 0 of an empty table with no turn of the head or the shoulders and no breath","from":{"body":"e173dd0daae5b4510e950cfd788098faef8c12c88d55c11b00e3438412981162","head":"a461f884fc73ff3e70d25a894b15b998620e3c34f47cb883f8167fefc495b351"},"eyes":[-0.0012,1.2689,-0.5884],"mouth":[-0.0065,1.1303,-0.5329],"head":{"centre":[-0.0036,1.2115,-0.7008],"radiusM":0.2986,"halfSize":[0.1643,0.2471,0.2041]},"grip":{"L":[0.2739,0.83,-0.5196],"R":[-0.2329,0.8135,-0.5038]},"cigarTip":[0.1529,1.1577,-0.5402],"mount":[-0.0012,1.2708,-0.599],"forward":[0.002,-0.1736,0.9848],"reach":{"leanDeg":25,"shoulder":{"L":[0.3313,0.9484,-0.6092],"R":[-0.3347,0.9478,-0.6079]},"palmM":0.6577,"fingertipM":0.7369}}
+rc 0
+== men:holds
+
+> vr-poker@0.0.0 men:holds
+> tsx src/scenes/men/holds.tool.ts
+
+unchanged  src/scenes/vince/built/glass.json
+unchanged  src/scenes/donnie/built/glass.json
+unchanged  src/scenes/men/holds.measured.json
+unchanged  src/scenes/men/lips.measured.json
+rc 0
+== holds check
+same  src/scenes/vince/built/glass.json
+same  src/scenes/donnie/built/glass.json
+same  src/scenes/men/holds.measured.json
+same  src/scenes/men/lips.measured.json
+rc 0
+== sal:roughcloth
+
+> vr-poker@0.0.0 sal:roughcloth
+> node tools/sal_rough_cloth.mjs
+
+sal:roughcloth: public/assets/men/sal-body.rough.glb sha256 0b7ed72fffc0: tie 171 of 2646 triangles, mean [0.3254, 0.1096, 0.2176], red 0.2464..0.4067, g/r 0.3237..0.3374, b/r 0.5963..0.6716, same colour elsewhere 0 -> src/scenes/sal/built/rough.cloth.json
+rc 0
+== parts:made
+
+> vr-poker@0.0.0 parts:made
+> node parts/make-parts.mjs --check
+
+parts/PARTS.json is up to date: 1838 parts, 1794 of them stand-ins.
+rc 0
+== sipyaw write
+rc 0
+== sipyaw check
+rc 0
+== headtable write
+wrote /home/user/workspace/VR-Poker/src/scenes/vince/built/head.json
+wrote /home/user/workspace/VR-Poker/src/scenes/donnie/built/head.json
+rc 0
+== headtable check
+rc 0
+== siplooks write (begun first, beside the other commands): rc 0
+portraits.json: only render times differed, put back
+== sal:headsteps
+
+> vr-poker@0.0.0 sal:headsteps
+> tsx src/scenes/sal/built/headsteps.tool.ts
+
+sal:headsteps: wrote /home/user/workspace/VR-Poker/src/scenes/sal/built/headsteps.json: 143 performances, 5190 steps, 613392 bytes; the middle laid from the head's bone stands 0.0 mm at the most from the mount's
+rc 0
+== sal:cap
+
+> vr-poker@0.0.0 sal:cap
+> tsx src/scenes/sal/built/cap.tool.ts && tsx scripts/lower-sal-shirt-cap.mts && node tools/sal_rough_cloth.mjs
+
+sal:capdepth: head public/assets/men/sal-head.rough.glb sha256 b59581fc60e6 blob f7e0655d; body's cap in the file at 36 mm
+sal:capdepth: mm: rays at ticks 0, 58, 124 / points through the jacket
+   0: 0, 0, 139 / 0
+   1: 0, 0, 139 / 0
+   2: 0, 0, 144 / 0
+   3: 0, 0, 144 / 0
+   5: 0, 0, 146 / 0
+   6: 1, 0, 143 / 0
+   7: 2, 0, 141 / 0
+   8: 2, 0, 137 / 0
+   9: 1, 0, 136 / 0
+  10: 1, 0, 132 / 0
+  11: 0, 0, 130 / 0
+  12: 0, 0, 127 / 0
+  13: 0, 0, 122 / 0
+  14: 0, 0, 114 / 0
+  15: 0, 0, 106 / 0
+  16: 0, 0, 97 / 0
+  17: 0, 0, 91 / 0
+  18: 0, 0, 81 / 0
+  19: 0, 0, 74 / 0
+  20: 0, 0, 65 / 0
+  21: 0, 0, 58 / 0
+  22: 0, 0, 50 / 0
+  23: 0, 0, 46 / 0
+  24: 0, 0, 41 / 0
+  25: 0, 0, 35 / 0
+  26: 0, 0, 29 / 0
+  27: 0, 0, 26 / 0
+  28: 0, 0, 22 / 0
+  29: 0, 0, 17 / 0
+  30: 0, 0, 13 / 0
+  31: 0, 0, 10 / 0
+  32: 0, 0, 7 / 0
+  33: 0, 0, 5 / 0
+  34: 0, 0, 2 / 0
+  35: 0, 0, 1 / 0
+  36: 0, 0, 0 / 0
+  37: 0, 0, 0 / 0
+  38: 0, 0, 0 / 0
+  39: 0, 0, 0 / 0
+  40: 0, 0, 0 / 0
+sal:capdepth: never a depth (other points of the shirt lie level there): 4 mm
+sal:capdepth: depth 36 mm; src/scenes/sal/built/rough.cap.json holds it already; nothing to write
+public/assets/men/sal-body.rough.glb: sal_body: the cap's 182 points lie 36 mm down at 1.009 m and its 5 at the back at 1.045 m already; nothing to write
+sal:roughcloth: public/assets/men/sal-body.rough.glb sha256 0b7ed72fffc0: tie 171 of 2646 triangles, mean [0.3254, 0.1096, 0.2176], red 0.2464..0.4067, g/r 0.3237..0.3374, b/r 0.5963..0.6716, same colour elsewhere 0 -> src/scenes/sal/built/rough.cloth.json
+rc 0
+== sound gate
+rc 0
+== played check
+sound:played: src/sound/PLAYED.md is what the tool writes now (89 rows, 21 played today, 68 planned (RULED), 0 UNKNOWN; 334 files read).
+rc 0
+== status
+ M audio/records/PHASE5-GATE.md
+approved status 0, OK 15
+after put back: status 0
