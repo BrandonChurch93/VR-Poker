@@ -5958,3 +5958,36 @@ that_stand_in_the_frames_where_the_scratch_13409779_reads_more_over_
 - FM2 (a GUESS): over half of the 1,846 hold a smile or cheekSquint
   shape on with a viseme on.
 - FM3 (a GUESS): jawOpen stands in over 90 in 100 of the 1,846.
+
+### Read FM, run 8:53 to 9:00 PM MT, written 9:01 PM MT
+
+MEASURED by shapes_that_stand_in_the_frames_where_the_second_file_
+reads_more_over_10_over_every_frame.py (72cf6a1fd), film ecafd11e
+against scratch 13409779, NOT FITTED, no row left out, join
+0743e0b4e; record b6437/b6729_shapes_that_stand_in_the_frames_where_
+the_scratch_13409779_reads_more_over_10_than_film_ecafd11e_join_
+0743e0b4e.json. Heads read back after the run: ecafd11e, 0ede6f9a,
+scratch 13409779. No draw; nothing made.
+
+- FM1 HELD (a CHECK): frames of more 1,846 of 29,126; most over is
+  C7.09 frame 105, 226 against 254.
+- FM2 FELL (a GUESS): a smile or cheekSquint shape on with a viseme
+  on in 634 of the 1,846 (34.3 in 100), not over half. On with no
+  viseme 404; a viseme with none of the four 622; neither 186. (All
+  frames that move the box: 11,883; 2,768; 11,981; 2,494.)
+- FM3 FELL (a GUESS): jawOpen stands in 1,243 of the 1,846 (67.3 in
+  100), not over 90; mean byte there 12.5. (All frames: 25,615 of
+  29,126, 87.9 in 100; mean byte 29.3.)
+- Also in the record: over the 1,846 the scratch's count is over
+  ecafd11e's by 11,405 points summed; in 334 of them by 10 or more;
+  2 of the 1,846 hold 15 or more points further off by over 10.
+- Shapes standing most above their share of all frames (by a line
+  of my own on that record, NOT a committed reader): browDownRight
+  57.3 in 100 of the 1,846 against 20.3 of all; mouthFrownLeft and
+  mouthFrownRight 66.6 against 31.0; mouthLeft 43.0 against 14.4;
+  viseme_PP 26.9 against 10.8. Most below: jawOpen 67.3 against
+  87.9; eyeWide pair 33.9 against 52.2; viseme_aa 6.8 against 21.5.
+- Read against his records by content (rg of "13409779" and "b6609"
+  under pipeline/heads/donnie outside second_builder: 0 files): none
+  names the scratch. Why these shapes: NOT READ; no cause supposed.
+- Tally: 416 cells, 104 not held, 4 not judged.

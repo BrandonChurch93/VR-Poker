@@ -2400,3 +2400,8 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   off_by_point_by_line_file...json). LF2 fell. Forecasts 413 cells,
   102 not held, 4 not judged. One page item 113. B6729 (3): NO rough
   scratch held with the shapes' NORMAL steps alone; none made.
+
+- 9:01 PM MT Dec 11: FM read done (shapes in the 1,846 frames of more;
+  record b6437/b6729_shapes_that_stand_in_the_frames...json). FM2,
+  FM3 fell. Forecasts 416 cells, 104 not held, 4 not judged. One
+  page item 114.

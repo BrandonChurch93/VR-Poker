@@ -1266,6 +1266,19 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   tells these counts by line file. Why: NOT READ. Nothing MET.
 - Tally: 413 cells, 102 not held, 4 not judged.
 
+114. Added 9:01 PM MT: which shapes stand in the 1,846 frames where
+  the scratch reads more points over 10 off than ecafd11e (reader
+  shapes_that_stand_in_the_frames_where_the_second_file_reads_more_
+  over_10_over_every_frame.py 72cf6a1fd; record b6437/b6729_shapes_
+  that_stand_in_the_frames...json; scratch NOT FITTED; no draw, no
+  make). FM1 held; FM2, FM3 FELL: a smile or cheekSquint shape on
+  with a viseme on in 634 (34.3 in 100); jawOpen on in 1,243 (67.3;
+  all frames 87.9). 2 of the 1,846 hold 15 or more further off; the
+  scratch's count is over by 11,405 points summed. Read against his
+  records by content: none names the scratch. Why: NOT READ. Nothing
+  MET.
+- Tally: 416 cells, 104 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
