@@ -7947,3 +7947,70 @@ FORECASTS, each with its ground:
 - K2. The hand then holds nothing in every row that has an M line. Ground: sum165's "the hand then holds nothing in 86 of 86", sum167's "in 79 of 79".
 - K3. One row has no M line: the bottle rocket's place 1, the left hand. Ground: move165 read the right hand; move167's left hand read the flare alone.
 - K4. Both columns for 3 s say NOT ON PRINT in every row. Ground: my read of the line kinds of place66, move165, move167, takemoves, reachend and hold9 at 5:33 PM MT: none prints the hand's or the thing's place at 3 s for these starts.
+
+## 183. As found: the takes never held by 3 s moved before the hold tick in 27 of 27; the hand at 3 s is not on print (5:38 PM MT)
+
+`node /tmp/fg/lv/cfg/nh183.cjs` (the file of section 182, sha256 243f4f50…, by record over prints made on 1c6baf8b; nothing of the game run), once, exit 0, nothing on the error stream, 37 lines, sha256 5fc19538e0fb47c31d7113cd1534531311ae8a7bffe5a626568d88171f6c2803 (/tmp/fg/lv/nh183.txt). MEASURED by record.
+
+NO FORECAST FELL. THE CONTROL MET: the never held lines equal the table's cells in 18 of 18 (27 starts).
+- K1 met: the thing over 1 mm from where it lay before the hold tick in 27 of 27.
+- K2 met: the hand then holds nothing in 26 of the 26 rows with an M line.
+- K3 met: one row with no M line, the bottle rocket's place 1, the left hand, seed 1.
+- K4 met: how far the hand stood from the thing at 3 s, and where the thing lay at 3 s: NOT ON PRINT in 27 of 27.
+
+WHAT THE PRINTS DO AND DO NOT SAY, for the lead's two questions (B6620 (5)):
+- How far the hand stood from the thing at 3 s: NOT ON PRINT. The nearest the prints hold is the wrist's middle on the first tick the thing is over 1 mm from where it lay: 122.3 to 138.2 mm from the thing's middle (113.8 to 131.5 mm flat), 9 to 16 ticks before the hold tick, the hand holding nothing, in 26 rows.
+- Whether the thing had moved over 1 mm before the hand came: by the prints' own measure, before the hold tick the source names, YES in 27 of 27; on the tick before that tick the thing lies 61.3 to 105.5 mm from where it lay. Whether a part of the hand had reached the thing by that first tick is not in the prints (the wrist's middle alone is); what moved the thing is NOT READ here (the hands' builder's cloth read).
+LIMITS: 10 seeds a cell; 20 of the 27 rows are of a thing SET by my tool, 7 as the game served it; nothing after 3 s; the wrist is the world's wrist's middle.
+
+THE PRINT, whole:
+
+```
+K CONTROL: the table's cells of the bottle rocket and the flare 18; never held in them by the table 27; the same count from the C and R lines in 18 of 18; never held lines of the two things read 27, of them at a place not in the table 0
+
+| thing | place | how served | hand | seed | the hold tick the source names | the thing over 1 mm from where it lay before the hold tick | the wrist from the thing on that first tick (flat) | the hand then holds | the thing from where it lay on the tick before the hold tick | where the thing is then | how far the hand stood from the thing at 3 s | where the thing lay at 3 s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| bottle_rocket | 1 | as bought | right | 1 | 38 | yes: first on tick 24, 14 ticks before it | 126.8 mm (117.8 mm) | nothing | 73.4 mm; the bottle not pushed (0.0 mm), not tipped; glass.You not tipped | table, not asleep, no tipped mark | NOT ON PRINT | NOT ON PRINT |
+| bottle_rocket | 1 | as bought | right | 2 | 40 | yes: first on tick 24, 16 ticks before it | 132.7 mm (121.9 mm) | nothing | 66.0 mm; the bottle not pushed (0.0 mm), not tipped; glass.You not tipped | table, asleep, no tipped mark | NOT ON PRINT | NOT ON PRINT |
+| bottle_rocket | 1 | as bought | right | 9 | 40 | yes: first on tick 31, 9 ticks before it | 137.9 mm (117.1 mm) | nothing | 105.5 mm; the bottle PUSHED (5.4 mm), not tipped; glass.You TIPPED | table, not asleep, no tipped mark | NOT ON PRINT | NOT ON PRINT |
+| bottle_rocket | 1 | as bought | left | 1 | 44 | yes (64.2 mm on the tick before it); its first tick NOT ON PRINT | NOT ON PRINT | NOT ON PRINT | 64.2 mm; the bottle not pushed (0.0 mm), not tipped; glass.You not tipped | NOT ON PRINT | NOT ON PRINT | NOT ON PRINT |
+| flare | 1 | as bought | right | 1 | 39 | yes: first on tick 25, 14 ticks before it | 122.3 mm (113.8 mm) | nothing | 61.8 mm; the bottle PUSHED (127.5 mm), not tipped; glass.You not tipped | table, not asleep, no tipped mark | NOT ON PRINT | NOT ON PRINT |
+| flare | 1 | as bought | right | 3 | 42 | yes: first on tick 26, 16 ticks before it | 126.7 mm (116.5 mm) | nothing | 61.3 mm; the bottle PUSHED (109.1 mm), not tipped; glass.You not tipped | table, asleep, no tipped mark | NOT ON PRINT | NOT ON PRINT |
+| flare | 1 | as bought | left | 1 | 47 | yes: first on tick 32, 15 ticks before it | 138.2 mm (131.5 mm) | nothing | 78.0 mm; the bottle not pushed (0.0 mm), not tipped; glass.You not tipped | table, not asleep, no tipped mark | NOT ON PRINT | NOT ON PRINT |
+| bottle_rocket | 2 | set | right | 1987 | 35 | yes: first on tick 24, 11 ticks before it | 135.2 mm (124.9 mm) | nothing | 65.9 mm; the bottle not pushed (0.0 mm), not tipped; glass.You not tipped | table, not asleep, no tipped mark | NOT ON PRINT | NOT ON PRINT |
+| bottle_rocket | 3 | set | right | 1 | 38 | yes: first on tick 24, 14 ticks before it | 126.9 mm (117.9 mm) | nothing | 72.3 mm; the bottle not pushed (0.0 mm), not tipped; glass.You not tipped | table, not asleep, no tipped mark | NOT ON PRINT | NOT ON PRINT |
+| bottle_rocket | 3 | set | right | 2 | 40 | yes: first on tick 24, 16 ticks before it | 132.8 mm (122.0 mm) | nothing | 65.0 mm; the bottle not pushed (0.0 mm), not tipped; glass.You not tipped | table, asleep, no tipped mark | NOT ON PRINT | NOT ON PRINT |
+| bottle_rocket | 3 | set | right | 5 | 33 | yes: first on tick 19, 14 ticks before it | 129.5 mm (119.7 mm) | nothing | 68.4 mm; the bottle not pushed (0.0 mm), not tipped; glass.You not tipped | table, not asleep, no tipped mark | NOT ON PRINT | NOT ON PRINT |
+| bottle_rocket | 4 | set | right | 1 | 39 | yes: first on tick 25, 14 ticks before it | 124.9 mm (116.5 mm) | nothing | 62.3 mm; the bottle not pushed (0.0 mm), not tipped; glass.You not tipped | table, not asleep, no tipped mark | NOT ON PRINT | NOT ON PRINT |
+| bottle_rocket | 4 | set | right | 1987 | 35 | yes: first on tick 24, 11 ticks before it | 136.4 mm (126.1 mm) | nothing | 66.6 mm; the bottle not pushed (0.0 mm), not tipped; glass.You not tipped | table, not asleep, no tipped mark | NOT ON PRINT | NOT ON PRINT |
+| flare | 2 | set | right | 1 | 38 | yes: first on tick 24, 14 ticks before it | 125.7 mm (116.6 mm) | nothing | 71.4 mm; the bottle not pushed (0.0 mm), not tipped; glass.You not tipped | table, not asleep, no tipped mark | NOT ON PRINT | NOT ON PRINT |
+| flare | 2 | set | right | 3 | 41 | yes: first on tick 25, 16 ticks before it | 130.1 mm (119.4 mm) | nothing | 67.5 mm; the bottle not pushed (0.0 mm), not tipped; glass.You not tipped | table, asleep, no tipped mark | NOT ON PRINT | NOT ON PRINT |
+| flare | 2 | set | right | 5 | 33 | yes: first on tick 19, 14 ticks before it | 128.5 mm (118.7 mm) | nothing | 67.4 mm; the bottle not pushed (0.0 mm), not tipped; glass.You not tipped | table, not asleep, no tipped mark | NOT ON PRINT | NOT ON PRINT |
+| flare | 2 | set | right | 7 | 28 | yes: first on tick 19, 9 ticks before it | 127.4 mm (117.2 mm) | nothing | 67.4 mm; the bottle not pushed (0.0 mm), not tipped; glass.You not tipped | table, not asleep, no tipped mark | NOT ON PRINT | NOT ON PRINT |
+| flare | 3 | set | right | 1 | 38 | yes: first on tick 24, 14 ticks before it | 126.7 mm (117.6 mm) | nothing | 73.2 mm; the bottle not pushed (0.0 mm), not tipped; glass.You not tipped | table, not asleep, no tipped mark | NOT ON PRINT | NOT ON PRINT |
+| flare | 3 | set | left | 1 | 44 | yes: first on tick 30, 14 ticks before it | 129.4 mm (123.5 mm) | nothing | 64.0 mm; the bottle not pushed (0.0 mm), not tipped; glass.You not tipped | table, not asleep, no tipped mark | NOT ON PRINT | NOT ON PRINT |
+| flare | 4 | set | right | 1 | 43 | yes: first on tick 28, 15 ticks before it | 130.7 mm (121.7 mm) | nothing | 67.5 mm; the bottle not pushed (0.0 mm), not tipped; glass.You not tipped | table, not asleep, no tipped mark | NOT ON PRINT | NOT ON PRINT |
+| flare | 4 | set | right | 5 | 38 | yes: first on tick 23, 15 ticks before it | 133.3 mm (123.5 mm) | nothing | 63.9 mm; the bottle not pushed (0.0 mm), not tipped; glass.You not tipped | table, not asleep, no tipped mark | NOT ON PRINT | NOT ON PRINT |
+| flare | 4 | set | right | 7 | 33 | yes: first on tick 23, 10 ticks before it | 132.5 mm (122.2 mm) | nothing | 65.7 mm; the bottle not pushed (0.0 mm), not tipped; glass.You not tipped | table, not asleep, no tipped mark | NOT ON PRINT | NOT ON PRINT |
+| flare | 4 | set | left | 1 | 48 | yes: first on tick 33, 15 ticks before it | 135.9 mm (129.4 mm) | nothing | 66.9 mm; the bottle not pushed (0.0 mm), not tipped; glass.You not tipped | table, asleep, no tipped mark | NOT ON PRINT | NOT ON PRINT |
+| flare | 4 | set | left | 5 | 43 | yes: first on tick 28, 15 ticks before it | 135.8 mm (128.6 mm) | nothing | 63.1 mm; the bottle not pushed (0.0 mm), not tipped; glass.You not tipped | table, asleep, no tipped mark | NOT ON PRINT | NOT ON PRINT |
+| flare | 5 | set | right | 1 | 38 | yes: first on tick 24, 14 ticks before it | 126.8 mm (117.7 mm) | nothing | 72.1 mm; the bottle not pushed (0.0 mm), not tipped; glass.You not tipped | table, not asleep, no tipped mark | NOT ON PRINT | NOT ON PRINT |
+| flare | 5 | set | right | 5 | 33 | yes: first on tick 19, 14 ticks before it | 129.4 mm (119.6 mm) | nothing | 68.2 mm; the bottle not pushed (0.0 mm), not tipped; glass.You not tipped | table, not asleep, no tipped mark | NOT ON PRINT | NOT ON PRINT |
+| flare | 5 | set | left | 1 | 44 | yes: first on tick 30, 14 ticks before it | 129.0 mm (123.1 mm) | nothing | 61.9 mm; the bottle not pushed (0.0 mm), not tipped; glass.You not tipped | table, not asleep, no tipped mark | NOT ON PRINT | NOT ON PRINT |
+
+KS rows 27: place 1 as bought 7, places 2 on set 20; the right hand 21, the left 6; bottle_rocket 10, flare 17
+KS with an M line 26 (the hold tick the same as the C or R line in 26; the distance on the tick before the hold tick the same in 26); with no M line 1
+KS the thing over 1 mm from where it lay before the hold tick: yes 27, no 0; of those with an M line: first 9 to 16 ticks before the hold tick, the wrist then 122.3 to 138.2 mm from it (113.8 to 131.5 mm flat), the hand then holding nothing in 26
+KS the thing on the tick before the hold tick: 61.3 to 105.5 mm from where it lay
+KS how far the hand stood from the thing at 3 s: NOT ON PRINT in 27 of 27; where the thing lay at 3 s: NOT ON PRINT in 27 of 27
+```
+
+THE LEAD'S READING OF THE TABLE (B6620 (2)) AGAINST table179.txt, cell by cell, STATED from the print:
+- quarters 1, right hand: 10 / 0 / 10 / 4 / 3 / 7. Pushed 10, tipped 4: as he reads.
+- flare 1, right hand: 8 / 2 / 10 / 3 / 3 / 7. Pushed 10, tipped 3, never held 2: as he reads.
+- bottle_rocket 1, right hand: 7 / 3 / 1 / 0 / 1 / 10. Never held 3: as he reads.
+- dice 1: 10 held in each hand: as he reads.
+- 21 rows of 41; dice 11, darts 4, quarters 6, bottle rocket 0, flare 0: the T9S lines, as he reads.
+No word of his reading differs from the print. ONE LIMIT his words do not carry: pushed and tipped are counted on the tick before the hold tick, not at 3 s (section 178's words). Cells of place 1 his reading does not name, not a difference: the left hand never holds the bottle rocket in 1 of 10 and the flare in 1 of 10; the right hand never holds the darts in 1 of 10, with the bottle pushed in 1 and glass.You tipped in 1; the right hand's bottle rocket has the bottle pushed in 1 and glass.You tipped in 1.
+
+No mend; no place named; nothing offered; neither owner mailed; no file of the hands' opened.
