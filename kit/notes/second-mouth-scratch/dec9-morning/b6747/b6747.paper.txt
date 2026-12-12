@@ -1,0 +1,57 @@
+b6747 paper, clock read 9:15:28 PM MT Dec 11
+Mail 510, the second mouth's builder to the lead, on B6747 (2) to (5). (2) and (3) done by file. (4) done by sum, and by file in part. (5) listed. No draw, no make, no watcher. I call nothing MET.
+
+RED AND MISSES FIRST
+R1. No new red row.
+M1. Take-back. Mail 509's Kept line said "eb1 is on scratch". By c147 the bytes of eb1 stand at no path of the scratch tip's tree. Its report and tools are there; the film is not. It is under /tmp alone.
+M2. Take-back. I have called the base film the repo's file as if any tree held it. The scratch tip's tree does not. bcbbbe7c's tree does, at public/assets/men/donnie-head.film.glb. H3 failed, H4 held.
+M3. c145's first run (9:06 PM) read the count of the teeth draws' shapes and not their steps. Tool changed, pushed again (8dc71e4e, 9:07:28 PM), run again. The numbers below are the second run's.
+M4. Forecast G3 failed. I said bk1's rows with a step off are all among the 46. They are 118, and 90 of them stand at the base's rest place.
+M5. At 9:10 PM I read the remote's heads, the scratch tree's names and sizes, and nine folders' names by hand lines, with no pushed tool. c147.sh, pushed first (497ff6ca, 9:11:44 PM), is the read I report. Item 22 alone is from the hand read and says so.
+M6. c147's last line prints a film's path after "Skipped by name". The folders skipped were wtJ and wt26. No sum is touched. Not run again.
+
+(2) THE TRIAL AGAINST THE BASE, THE WHOLE FILE (python3 -B c145.py 30 /tmp/s113/base.film.glb /tmp/l11/eb1.film.glb 6 1.0 /tmp/l11/s6650.film.glb; words and forecast pushed first, b6e48a52, 9:06:51 PM; print b6747/c145.2.out)
+1. CONTROL first: eb1 032d500d against base 1b847a62: 6 rows, 1.000 mm, triangles the same. HELD.
+2. The base holds 6 draws (eyeball_L, eyeball_R, hair, head, teeth_upper, teeth_lower), 8 nodes, 0 skins, 4 materials, 4 pictures, 0 animations.
+3. Trial 6a754a5a against base: every draw's triangles the same (head 66,999 index numbers; each teeth draw 804 points and 4,356 index numbers). Every store the same: places, rest normals, colours, uv, and the head's part numbers.
+4. Teeth shapes: POSITION steps off in 0 of 2 (upper) and 0 of 19 (lower).
+5. Nodes, scenes, materials, textures, samplers, extension lists, asset: the same. Pictures: the same by bytes.
+6. The head's shapes as in Mail 509: POSITION steps off in 0 of 67; NORMAL steps, 67 stores against 0.
+7. THE SUM: things of the trial that are not the base's, the head's shapes' normals aside: 0. Forecasts D1 to D8 held.
+8. So item 9 of Mail 509 closes as a sum. It is not a draw. I do not call it shown.
+
+(3) THREE'S getVertexPosition, BY ITS CODE (c127.py on /tmp/wtJ/node_modules/three, 0.185.0; prints b6747/c127.b6747.*.out)
+9. One line: yes, it lays on the shapes' steps; and the skin, where a mesh has one. These films hold 0 skins.
+10. src/objects/Mesh.js 176 to 214: it takes the rest place (183); for each shape with influence not 0 it adds influence times the step (202; step less rest at 206); then adds the sum (212). SkinnedMesh.js 213 to 217: the same, then applyBoneTransform.
+11. The built file the package names (build/three.module.js, by three.core.js 23493 to 23503 and 23991 to 23993) holds the same lines. E1 held. Which file the page's bundle took: not read.
+
+(4) bk1's 26 SHAPES AND 28 SMALL ROWS (python3 -B c146.py 30 /tmp/s113/base.film.glb /tmp/l11/eb1.film.glb 6 1.0 /tmp/l11/bk1.film.glb; pushed first, cf6c97d3, 9:09:30 PM; print b6747/c146.out. Then c118.py on bcbbbe7c:pipeline/mouth/fit_mouth.py, lines 914 to 962 and 267 to 330.) bk1 stays on no road.
+12. CONTROL first: HELD, as item 1.
+13. By sum. The 18 rows are all part 5. The 28 small rows: 22 of part 4, 6 of part 5. The draw's parts: part 0, 11,731 rows; part 3, 122; part 4, 324; part 5, 322. What parts 4 and 5 name: not read.
+14. Rows with a step off in any shape: 118 (part 4: 72; part 5: 46). Of them 10 of the 18, 18 of the 28, and 90 at the base's rest place. No loop row.
+15. The 26 shapes by name are in the print. Largest: mouthStretchLeft, 7.605 mm, row 12177 (rest off 1.000 mm): the base's step 10.142, -3.767, -12.499; bk1's 3.391, -3.521, -15.990.
+16. By file. backMm stands in line 936 alone: the rest place a first-ring row is drawn to. Lines 939 to 941 and 947 to 961 lay steps and hold no backMm.
+17. order_rings (267 to 325, called at 1074) puts each deeper ring behind the ring in front: at rest (283, 293), and in each shape by lowering the z step (307 to 311) by what the posed z of the ring in front asks. So a moved first-ring rest place can move z behind it, at rest and in steps. That is a reading of lines, not a run.
+18. It does not say row 12177's x step (10.142 to 3.391). Why: UNKNOWN. Lines 331 on and 962 to 1073 not read.
+
+(5) WHAT I KEEP UNDER /tmp (bash c147.sh 60 /home/user/workspace/vr-poker <scratch tip 497ff6ca> /tmp/r69/c147w wtJ,wt26 <five films>; print b6747/c147.out, all 292 lines b6747/c147.lines.txt; the same against bcbbbe7c, b6747/c147.bcbb.out)
+"On the tip" means: a file of the same bytes stands at a path of the scratch tip's tree. Other branches: not read.
+19. 292 folders read: 2,141 MB by file sizes; 160 MB on the tip; 1,981 MB not. Left out and not hashed: wtJ (1,213 MB by du) and wt26 (815 MB by du), each the repo at a commit with node_modules.
+20. Largest first, MB, then MB on the tip: t2d 128, 2.3. l11 122, 7.6. far 119, 0.5. don 117, 12.0. hd 116, 7.9. l31 95, 0.2. s113 87, 5.2. slit 72, 0.1. pit 66, 15.8. l99 54, 23.2. hold 51, 0. dE 40, 0. share 39, 0. g1 38, 1.6. l18 34, 0.8. sh56 30, 0. chk 28, 0.7. t1d 27, 1.7. l27 27, 0.8. loop 26, 0. l16 23, 0.9. tsc9 22, 15.4. st 22, 0.1. s75 20, 0.2. Then, smaller, the kept ones: h6640 18, 0. l38 11, 10.5. r69 7, 0.5. l17 6, 0.3. l33 3, 0.2. The rest are in the list of 292.
+21. The films by name. Trial 6a754a5a, bk1 0f86f02b, eb1 032d500d, head.scratch.glb 13409779: at no path of the scratch tip's tree, nor of bcbbbe7c's. The base film 1b847a62: in bcbbbe7c's tree (M2), not in the scratch tip's.
+22. Hand read of 9:10 PM, no pushed tool: three remote branches of my clone hold bcbbbe7c (scratch/mouth_builder_second-b5300-read and two more); none holds 7fd82c7c. Whether the remote holds 7fd82c7c: UNKNOWN.
+23. /tmp/lAMYulNGlQLP8CqzkGEGG (14 MB): not known as mine. Left as it is.
+24. Nothing deleted.
+
+NOT DONE, by name: fit_mouth.py lines 331 on and 962 to 1073 (why bk1's x and y steps move). What parts 4 and 5 name. Which three file the page's bundle took. Whether any other branch holds the made films. flesh.py of the tool copy against bcbbbe7c's. The line by line read of make_piece.py and glbio.py. A hash of what a page loaded. The rough trial: not now, by your word.
+
+UNKNOWN: the hash of what either page loaded. Why bk1's x and y steps move (row 12177). What moves the 28 small rows, beyond the reading of item 17. Why bk1 is 36 B larger. B5194's own ground beyond my pages' short form. Whether maskhead.py and join_variants.py give the same bytes twice. Why the +x end px are dark. Why the far draw dips 193 MB.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. By the sum of (2) they would be the base's. Not counted anew.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. The films are under /tmp alone (M1), placed nowhere, named to you only. B5194 stands. bk1 on no road.
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No mail to either owner.
+
+NEXT: I hold; nothing runs. Root is under the floor: no draw, no make, no watcher. The one read I would take next, if you say so, is fit_mouth.py 962 to 1073 by file, for row 12177's x step.

@@ -1,0 +1,11 @@
+/tmp/wtJ/node_modules/three/build/three.core.js: 60023 lines; 5 match the regex; 5 lines to print; limit 12
+*23493: 					_morphA.addScaledVector( _tempA, influence );
+   ..
+*23497: 					_morphA.addScaledVector( _tempA.sub( target ), influence );
+   ..
+*23503: 			target.add( _morphA );
+   ..
+*23991: 		super.getVertexPosition( index, target );
+   ..
+*23993: 		this.applyBoneTransform( index, target );
+lines left out: 0

@@ -1,0 +1,66 @@
+bcbbbe7cec31e2bd19432646fd0917d77837c39b:pipeline/mouth/fit_mouth.py: 1659 lines; 0 match the regex; 64 lines to print; limit 70
+  267: def order_rings(newP, new_shapes, names, fit, rk, report, n_old, ring, neck):
+  268:     """The hollow's rings in order from front to back, column by column (the same place round the mouth), at rest, in
+  269:     every shape at weight 1 and in every face of the fit: a ring stands at least `gapMm` (rest) or `gapInAFaceMm`
+  270:     (a shape, a face) behind the ring in front of it. A ring found in front is pushed back; at rest into its place,
+  271:     in a shape into that shape's step, in a face into the step of the face's leading shape (by its weight). At rest
+  272:     no ring goes behind the line in front of the body's neck (`neck.frontMm` + margin): where the push would cross
+  273:     it the rings behind are spread in the room there is. The first ring and the throat's one point are not moved."""
+  274:     nr = int(ring.max()) - 1                                  # the last id is the throat's single point
+  275:     rows = [n_old + np.nonzero(ring == r)[0] for r in range(1, nr + 1)]
+  276:     m = len(rows[0])
+  277:     gap = float(rk.get("gapMm", 1.5)) * 0.001; gap_f = float(rk.get("gapInAFaceMm", 0.5)) * 0.001
+  278:     out = {"rings": nr, "columns": m, "gapMm": gap * 1000, "gapInAFaceMm": gap_f * 1000}
+  279:     Z = np.stack([newP[r, 2].astype(float) for r in rows])     # ring by column
+  280:     wrong = int((Z[1:] > Z[:-1] - 1e-9).sum())
+  281:     Z0 = Z.copy()
+  282:     for r in range(1, nr):
+  283:         Z[r] = np.minimum(Z[r], Z[r - 1] - gap)
+  284:     no_room = 0; line = np.full(Z.shape, -np.inf)
+  285:     if neck:
+  286:         fr = np.array(neck["frontMm"], float)
+  287:         line = np.stack([(np.interp(np.abs(newP[r, 0].astype(float)) * 1000.0, fr[:, 0], fr[:, 1]) + float(neck.get("marginMm", 3.0))) * 0.001 for r in rows])
+  288:         Z[nr - 1] = np.maximum(Z[nr - 1], np.minimum(line[nr - 1], Z0[nr - 1]))
+  289:         for r in range(nr - 2, 0, -1):
+  290:             Z[r] = np.maximum(Z[r], np.maximum(np.minimum(line[r], Z0[r]), Z[r + 1] + 0.0003))
+  291:         no_room = int((Z[1] > Z[0] - 0.0003).sum())
+  292:     for r in range(1, nr):
+  293:         newP[rows[r], 2] = Z[r].astype(newP.dtype)
+  294:     out["rest"] = {"pairsOutOfOrderBefore": wrong, "pointsMoved": int((np.abs(Z - Z0) > 1e-7).sum()), "farthestMm": round(float(np.abs(Z - Z0).max()) * 1000, 2),
+  295:                    "columnsWithNoRoomBeforeTheNeck": no_room, "pairsOutOfOrderAfter": int((Z[1:] > Z[:-1] - 1e-9).sum())}
+  296:     new_shapes = [np.array(sh, dtype=float) for sh in new_shapes]
+  297:     Zr = np.stack([newP[r, 2].astype(float) for r in rows])
+  298: 
+  299:     shut = bool(rk.get("shutWhereNoRoom", False)); shut_n = [0]
+  300: 
+  301:     def push(ws, lead, lead_w):
+  302:         Zp = Zr.copy()
+  303:         for i, w in ws:
+  304:             Zp += w * np.stack([new_shapes[i][r, 2] for r in rows])
+  305:         before = int((Zp[1:] > Zp[:-1] - 1e-9).sum()); most = 0.0; moved = 0
+  306:         for r in range(1, nr):
+  307:             need = np.maximum(Zp[r] - (Zp[r - 1] - np.minimum(gap_f, Zr[r - 1] - Zr[r])), 0.0)   # never more than the pair has at rest
+  308:             need = np.minimum(need, np.maximum(Zp[r] - line[r], 0.0))   # and never behind the line in front of the body's neck
+  309:             hit = need > 1e-7
+  310:             if hit.any():
+  311:                 new_shapes[lead][rows[r][hit], 2] -= need[hit] / lead_w
+  312:                 Zp[r][hit] -= need[hit]
+  313:                 most = max(most, float(need.max())); moved += int(hit.sum())
+  314:             if shut:
+  315:                 # no room before the neck's line: the ring is laid on the ring in front of it (x, y and z), so that the
+  316:                 # wall there has no depth and no panel of it is turned with its back to the opening
+  317:                 still = Zp[r] > Zp[r - 1] - 1e-9
+  318:                 if still.any():
+  319:                     a = np.stack([newP[rows[r - 1], k].astype(float) + sum(w * new_shapes[i][rows[r - 1], k] for i, w in ws) for k in range(3)], 1)
+  320:                     b = np.stack([newP[rows[r], k].astype(float) + sum(w * new_shapes[i][rows[r], k] for i, w in ws) for k in range(3)], 1)
+  321:                     d = a - b; d[:, 2] -= 0.0001
+  322:                     new_shapes[lead][rows[r][still]] += d[still] / lead_w
+  323:                     Zp[r][still] = a[still, 2] - 0.0001
+  324:                     shut_n[0] += int(still.sum())
+  325:         return before, moved, most
+  326: 
+  327:     def left_wrong(ws):
+  328:         Zp = Zr.copy()
+  329:         for i, w in ws:
+  330:             Zp += w * np.stack([new_shapes[i][r, 2] for r in rows])
+lines left out: 0

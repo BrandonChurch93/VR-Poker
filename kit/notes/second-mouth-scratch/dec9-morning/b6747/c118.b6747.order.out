@@ -1,0 +1,12 @@
+bcbbbe7cec31e2bd19432646fd0917d77837c39b:pipeline/mouth/fit_mouth.py: 1659 lines; 6 match the regex; 6 lines to print; limit 30
+* 267: def order_rings(newP, new_shapes, names, fit, rk, report, n_old, ring, neck):
+   ..
+* 269:     every shape at weight 1 and in every face of the fit: a ring stands at least `gapMm` (rest) or `gapInAFaceMm`
+   ..
+* 277:     gap = float(rk.get("gapMm", 1.5)) * 0.001; gap_f = float(rk.get("gapInAFaceMm", 0.5)) * 0.001
+* 278:     out = {"rings": nr, "columns": m, "gapMm": gap * 1000, "gapInAFaceMm": gap_f * 1000}
+   ..
+* 916:     #   gapMm: the order from front to back, made after the head's own passes (see order_rings below).
+   ..
+*1074:         new_shapes = order_rings(newP, new_shapes, names, fit, rk, report, n_old, ring, neck)
+lines left out: 0

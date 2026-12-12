@@ -1,0 +1,23 @@
+/tmp/wtJ/node_modules/three/src/objects/SkinnedMesh.js: 371 lines; 5 match the regex; 19 lines to print; limit 30
+  123: 		for ( let i = 0; i < positionAttribute.count; i ++ ) {
+  124: 
+* 125: 			this.getVertexPosition( i, _vertex );
+  126: 			this.boundingBox.expandByPoint( _vertex );
+  127: 
+   ..
+  152: 		for ( let i = 0; i < positionAttribute.count; i ++ ) {
+  153: 
+* 154: 			this.getVertexPosition( i, _vertex );
+  155: 			this.boundingSphere.expandByPoint( _vertex );
+  156: 
+   ..
+  211: 	}
+  212: 
+* 213: 	getVertexPosition( index, target ) {
+  214: 
+* 215: 		super.getVertexPosition( index, target );
+  216: 
+* 217: 		this.applyBoneTransform( index, target );
+  218: 
+  219: 		return target;
+lines left out: 0

@@ -1,0 +1,63 @@
+/tmp/wtJ/node_modules/three/src/objects/Mesh.js: 497 lines; 4 match the regex; 100 lines to print; limit 60
+  152: 
+  153: 				for ( let m = 0, ml = morphAttribute.length; m < ml; m ++ ) {
+  154: 
+  155: 					const name = morphAttribute[ m ].name || String( m );
+  156: 
+  157: 					this.morphTargetInfluences.push( 0 );
+  158: 					this.morphTargetDictionary[ name ] = m;
+  159: 
+  160: 				}
+  161: 
+  162: 			}
+  163: 
+  164: 		}
+  165: 
+  166: 	}
+  167: 
+  168: 	/**
+  169: 	 * Returns the local-space position of the vertex at the given index, taking into
+  170: 	 * account the current animation state of both morph targets and skinning.
+  171: 	 *
+  172: 	 * @param {number} index - The vertex index.
+  173: 	 * @param {Vector3} target - The target object that is used to store the method's result.
+  174: 	 * @return {Vector3} The vertex position in local space.
+  175: 	 */
+* 176: 	getVertexPosition( index, target ) {
+  177: 
+  178: 		const geometry = this.geometry;
+  179: 		const position = geometry.attributes.position;
+  180: 		const morphPosition = geometry.morphAttributes.position;
+  181: 		const morphTargetsRelative = geometry.morphTargetsRelative;
+  182: 
+  183: 		target.fromBufferAttribute( position, index );
+  184: 
+  185: 		const morphInfluences = this.morphTargetInfluences;
+  186: 
+  187: 		if ( morphPosition && morphInfluences ) {
+  188: 
+  189: 			_morphA.set( 0, 0, 0 );
+  190: 
+  191: 			for ( let i = 0, il = morphPosition.length; i < il; i ++ ) {
+  192: 
+  193: 				const influence = morphInfluences[ i ];
+  194: 				const morphAttribute = morphPosition[ i ];
+  195: 
+  196: 				if ( influence === 0 ) continue;
+  197: 
+  198: 				_tempA.fromBufferAttribute( morphAttribute, index );
+  199: 
+  200: 				if ( morphTargetsRelative ) {
+   ..
+  418: 
+  419: 		intersect = ray.intersectTriangle( pA, pB, pC, ( material.side === FrontSide ), point );
+  420: 
+  421: 	}
+  422: 
+  423: 	if ( intersect === null ) return null;
+  424: 
+  425: 	_intersectionPointWorld.copy( point );
+  426: 	_intersectionPointWorld.applyMatrix4( object.matrixWorld );
+  427: 
+  428: 	const distance = raycaster.ray.origin.distanceTo( _intersectionPointWorld );
+lines left out: 40

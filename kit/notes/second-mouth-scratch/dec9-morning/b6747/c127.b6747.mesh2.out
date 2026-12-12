@@ -1,0 +1,19 @@
+/tmp/wtJ/node_modules/three/src/objects/Mesh.js: 497 lines; 3 match the regex; 17 lines to print; limit 40
+  199: 
+  200: 				if ( morphTargetsRelative ) {
+  201: 
+* 202: 					_morphA.addScaledVector( _tempA, influence );
+  203: 
+  204: 				} else {
+  205: 
+* 206: 					_morphA.addScaledVector( _tempA.sub( target ), influence );
+  207: 
+  208: 				}
+  209: 
+  210: 			}
+  211: 
+* 212: 			target.add( _morphA );
+  213: 
+  214: 		}
+  215: 
+lines left out: 0
