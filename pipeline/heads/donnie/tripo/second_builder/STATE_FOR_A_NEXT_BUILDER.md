@@ -3319,3 +3319,17 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   script /dev/shm/s1/oi.sh, log /dev/shm/s1/oi.log; bound 10
   minutes. If this note is the last, read oi.log for
   "bound-or-end".
+
+## Note of 8:21 AM MT Dec 12
+
+- Read OI (item 217; /dev/shm/s1/oi.sh; under 1 minute inside a
+  bound of 10; reader b5ad99a7c): 8 faces of the join's live
+  laugh for Donnie (hold and jaw-and-pulse at 0, 0.5, 1). At
+  both 1 (jawOpen 0.60, mouthUpperUp 0.25) mean off no rows /
+  SCALED / MADE / rows fitted to the jawOpen 0.5 face by size:
+  film 28.0 / 13.73 / 13.42 / 5.35; rough 32.77 / 19.98 / 20.55
+  / 5.71. Those rows read under SCALED at 5 of the 8 and over at
+  3 (h 0, j 0.5; h 0.5, j 0; h 1, j 0), film and rough. OI4
+  fell. Tally 760 cells, 175 not held, 5 not judged.
+- Sums in memory; no weight, row, way, face or set is picked or
+  offered. No start is running. This read is not yet mailed.

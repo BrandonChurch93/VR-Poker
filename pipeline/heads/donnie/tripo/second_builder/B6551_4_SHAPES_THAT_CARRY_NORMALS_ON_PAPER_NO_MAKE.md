@@ -12048,3 +12048,87 @@ picked or offered.
 - OI6 (a GUESS): rough: at hold 1, jaw and pulse 1 the rows
   shared by size read a mean off under SCALED's there.
 No cause supposed.
+
+### Read OI, written 8:21 AM MT Dec 12 (run 8:20 AM by its log)
+
+By sum at 8 FACES OF THE JOIN'S LIVE LAUGH for Donnie (hold h
+and jaw-and-pulse j, each of 0, 0.5, 1, not both nought, as I
+read the join's src/faces/live.ts lines 892 to 931 and 1120 to
+1138; forecast OI says the mixes), NOT FITTED, NO head file made,
+NO draw (reader b5ad99a7c, a new file of mine; two records
+b6437/b6945_the_off_at_8_faces_of_the_joins_live_laugh_hold_and_
+pulse_at_0_0.5_and_1_under_rows_scaled_rows_made_and_rows_that_
+share_out_his_laughs_peaks_remainder_two_ways_a_row_on_every_
+shape_{film_ecafd11e,rough_0ede6f9a}_join_0743e0b4e.json).
+ONE start, inside its bound of 10 minutes (under 1 by its log);
+disk / at its start 2,971 MB. Heads read back: ecafd11e 0ede6f9a
+13409779. No frame of any file was read. What values ls.hold and
+ls.jaw take on the page, and what else the page lays, NOT READ.
+The rows that share a remainder are fitted to the face of
+jawOpen 0.5 and no mouthUpperUp (my reads NZ to OH; record
+b6635); the join's laugh at h 1, j 1 is jawOpen 0.60 with
+mouthUpperUp 0.25 and the rest the same.
+Film ecafd11e, TIER film, the lips' box, 799 points at each
+face; mean off (in 100 over 20 degrees): no rows; SCALED; MADE;
+shared by size; shared evenly:
+- h 0, j 0.5: 8.35 (6.0); 3.09 (1.6); 2.72 (1.9); 3.34 (1.0);
+  3.51 (1.0).
+- h 0, j 1: 15.92 (23.8); 6.08 (3.8); 5.63 (2.4); 4.78 (2.4);
+  5.19 (3.3).
+- h 0.5, j 0: 10.56 (10.0); 3.11 (1.5); 2.22 (1.1); 4.14 (2.6);
+  3.98 (2.1).
+- h 0.5, j 0.5: 15.28 (18.9); 6.02 (5.4); 4.91 (2.5); 4.79
+  (3.1); 4.84 (3.3).
+- h 0.5, j 1: 21.69 (41.4); 9.9 (9.3); 8.57 (6.8); 4.7 (2.1);
+  4.97 (4.0).
+- h 1, j 0: 18.56 (28.0); 5.39 (4.8); 5.38 (4.1); 5.72 (4.0);
+  5.53 (4.0).
+- h 1, j 0.5: 22.23 (41.3); 8.92 (10.5); 8.66 (8.4); 5.3 (4.5);
+  5.26 (5.0).
+- h 1, j 1 (the join's laugh at both 1): 28.0 (62.7); 13.73
+  (17.5); 13.42 (17.4); 5.35 (5.1); 5.32 (4.9). Points over 20
+  degrees: 501; 140; 139; 41; 39.
+Rough 0ede6f9a, TIER rough, the lips' box, 444 points at each
+face:
+- h 0, j 0.5: 12.23 (12.8); 4.59 (3.4); 2.35 (1.6); 5.16 (5.0);
+  5.39 (6.3).
+- h 0, j 1: 20.93 (39.0); 6.96 (7.0); 6.85 (6.8); 6.07 (5.0);
+  6.5 (6.1).
+- h 0.5, j 0: 12.97 (12.6); 4.52 (4.1); 2.43 (1.6); 6.74 (7.4);
+  6.35 (6.5).
+- h 0.5, j 0.5: 17.34 (28.6); 8.38 (10.4); 7.47 (8.1); 5.33
+  (3.6); 5.41 (3.6).
+- h 0.5, j 1: 24.8 (52.0); 13.63 (21.8); 12.87 (17.3); 4.56
+  (2.5); 4.71 (2.0).
+- h 1, j 0: 25.79 (37.6); 9.44 (10.1); 8.79 (8.6); 12.52 (12.6);
+  11.74 (10.8).
+- h 1, j 0.5: 28.27 (55.2); 14.16 (17.8); 13.89 (16.9); 7.97
+  (7.0); 7.78 (6.5).
+- h 1, j 1: 32.77 (69.6); 19.98 (28.6); 20.55 (25.9); 5.71
+  (3.2); 5.69 (3.6).
+At the face the rows are fitted to, as read OF: film 799; 27.62;
+11.52; 0.05. Rough 444; 28.45; 16.5; 0.02.
+OI1 HELD (799; 27.62; 11.52; 0.05; 444; 28.45; 16.5; 0.02). OI2
+HELD (5.35 under 13.73 and over 2). OI3 HELD (5.72 over 5.39).
+OI4 FELL (4.78 under 6.08). OI5 HELD (5.72, 5.3, 5.35). OI6 HELD
+(5.71 under 19.98).
+So by sum alone: (1) the join's laugh at both 1 is not the face
+my reads took for the peak: under no rows it reads 28.0 on film
+(27.62 at jawOpen 0.5), under SCALED 13.73 (11.52). (2) Rows
+fitted to the jawOpen 0.5 face read 5.35 there on film, 5.71 on
+rough: far under SCALED, and still over 5. (3) Over the 8 faces
+on film SCALED reads 3.09 to 13.73 and the rows shared by size
+3.34 to 5.72; they read under SCALED at 5 faces (h 0, j 1; h
+0.5, j 0.5; h 0.5, j 1; h 1, j 0.5; h 1, j 1) and over SCALED at
+3 (h 0, j 0.5; h 0.5, j 0; h 1, j 0); on rough the same 5 and 3.
+(4) On rough at h 1, j 0 they read 12.52 against
+SCALED's 9.44. (5) MADE reads at or under SCALED at 15 of the 16
+(not rough h 1, j 1) and is no set of rows a file can hold.
+These are sums of no file; they turn no part of the row B2266
+(5); which face that row means is not mine to say.
+Sums in memory; no file holds them; nothing here is a fit of a
+head, a draw or a px; no plan of a mend; no weight, row, way,
+face or set is picked or offered.
+Read against his records: none holds these. Why: NOT READ. No
+cause supposed. Nothing MET; no set picked or offered.
+- Tally: 760 cells, 175 not held, 5 not judged.
