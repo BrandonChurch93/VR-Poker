@@ -6237,6 +6237,53 @@ Forecast against result:
 - gap, 246 MB, 699 files (Dec 9): in 56 files, 17.8 MB, all 45 of its scripts and notes among them. Not in 643 files, 226.2 MB: 461 pictures 174.1 (d/ 180.6: stills and gap reads of 106 entries); 9 trial bakes 39.9 (out/, half/); .json 9.7. Not to be had again from a pushed commit: nothing by kind; whether each trial's numbers are on paper: NOT READ.
 - Sum not in the clone, the four: 1,637.2 MB; of it scripts, notes and the key that cannot be had again: 0.8 MB (du -ch).
 
+## 80. B7054: ROOT MADE; WHY ROUGH'S TWO SIDES DIFFER; THE SHAPE'S SCRATCH TRIAL, ONE BAKE AND ONE READ (written 9:19 AM MT, Dec 12; root 2170 MB)
+
+### 80.1 (2) Root (MEASURED: du -sm, df -m)
+- (a) pushed first, ea813fb8: 90 scripts, patches and notes of /tmp/k that were on no branch (slab 47, thirteen 34, collar 9), 0.53 MB, under kit/notes/sal2/tmpk/. Held out, my default: /tmp/k/collar/bylot_key.json, the key of Dec 7's sheet (two older rulings keep a key out of every commit; the file is not at risk).
+- (b) then 380 files removed by name (prints/b7054/delete.b7054.list): from /tmp/k/slab 47 trial bakes and 324 raw arrays, from /tmp/k/gap 9 trial bakes. slab 659 to 188 MB; gap 246 to 206 MB; /tmp/k 2,960 to 2,449 MB; root 1,669 to 2,180 MB. Nothing else went.
+
+### 80.2 (3) Why rough's two sides differ, 96.87 mm on -x against 67.18 mm on +x, by file
+1. By scripts/add-sal-collar-yield.mts (the rough part): on rough a wing is no mesh of its own. Each index-joined piece of sal_body of the shirt's colour is given whole to the left wing, the right wing, the yoke or none, by a vote of its corners against the film's wings within 25 mm, and is then turned 26 deg about that side's fold. A piece larger than the film's wing turns whole.
+2. RECKONED from the read: a turn of 26 deg moves a corner 0.45 of its arm from the fold line, so 67.18 mm is an arm of 149 mm and 96.87 mm an arm of 215 mm; film is 67.88 mm, 151 mm, on both sides.
+3. By the bake's own print (today's scratch bake, the same vote): rough turns 821 points on +x and 842 on -x; film 2,202 and 2,197. Which piece the 21 are: NOT READ.
+4. So both: the bake turns a piece on -x that reaches 66 mm further from the fold, and my pick ("the corner the yield moves most") names that far corner the tip. Whether it is the wing's point or a corner of a joined piece: NOT READ. My bench of Dec 7 says the same in its own comment (kit/notes/sal2/tmpk/collar/trial.mts.txt: "a piece is a wing only if it lies within the film wing's own box"): STATED by my own scratch, never joined.
+
+### 80.3 (4) The shape's scratch trial (said first at eb50043d)
+The trial: a scratch copy of the bake's script; on rough alone a dark point of sal_body within 20 mm of where a turned wing's point lies turns whole with that wing's plate, the turn running out from 20 to 50 mm. Copies of the two committed body files under /tmp/b7054/out, not committed; the rule untouched; the tree untouched (status 0 before and after).
+ONE BAKE (MEASURED: bash /dev/shm/b7054/b.sh): exit 0, 2 s; root 2,181 to 2,170. Print: rough 150 vest points carried (99 whole), the most 55.47 mm; rough 4,391,100 to 4,447,196 bytes, film 6,702,452 to 6,798,440 bytes; sha256 rough a0ab8a08f48b403e, film b0761dd0c941d71c.
+ONE READ (MEASURED: bash /dev/shm/b7054/w.sh; FACES_BODY_DIR=/tmp/b7054/out): exit 0, 71 s; root 2,170, lowest 2,165, 2,170 after; 54 lines, prints/b7054/collar-held.trial.b7054.txt.
+
+| at weight 1 | committed (section 79; the edges' row's log) | the trial's copies |
+|---|---|---|
+| rough, edges: worst | 1.070x | 3.976x (sal_body 4804-4805, 3.00 mm at rest, 11.93 mm full) |
+| rough, edges over 1.5x | 0 of 1,520 | 17 of 1,619 |
+| film, edges: worst | 1.011x of 14,175 | 1.011x of 14,175 |
+| rough, tip +x under the vest | 23.17 mm | 7.18 mm |
+| rough, tip -x under the vest | 49.37 mm | 49.37 mm |
+| film, tips under the vest | neither | neither |
+| jaw to collar / jaw to tie, rough look, rough laugh, film look, film laugh | 10.62 / 36.15; 8.62 / 26.57; 6.94 / 23.51; 4.44 / 17.57 | the same to 0.01 mm; so at all five weights (diff of the 20 lines: none) |
+
+Rough, the wings against the vest on the trial's copy, weights 0, 0.25, 0.5, 0.75, 1: corners under the vest 43, 70, 129, 160, 182 of 1,722; tip -x not, not, 15.06, 32.42, 49.37 mm; tip +x not, not, not, 2.12, 7.18 mm; under the lapel 5, 5, 5, 4, 3 corners. Film: every line as section 79 (diff: none).
+The clearance row's own four measures on the copies, at the rule's own weight, all of the row's poses (26 look, 28 laugh), mm, jaw to collar; jaw to tie; cigar to lapel; cigar to chest: rough 10.62; 30.91; 66.64; 62.69 (look) and 8.62; 20.84; 89.14; 90.24 (laugh); film 6.94; 17.45; 66.64; 76.74 and 4.44; 17.57; 89.88; 89.25. All over 0.
+
+WHAT IT SAYS, in numbers: the edges' own measure reads 3.976x on the rough copy, over the row's 1.5x: that row would read red on this copy. The rows of record themselves were not run and stand. The -x tip is not reached at all; the +x tip is still under by 7.18 mm. The trial as baked does not do what line 3 meant.
+RECKONED, why: the worst edge is 3 mm long, between two carried points whose turns differ; where the turn runs out over 30 mm, a point 130 mm from the fold line moves 8 to 9 mm apart from a neighbour 3 mm away. And the -x corner stands 49.37 mm from the nearest face of the vest, more than the 20 mm the carry reaches, so no vest point near it was taken; by 80.2 that corner may be no wing's point at all.
+UNKNOWN: on rough the read's set of wing corners changed (1,685 to 1,722) and its numbers at weight 0 changed (60 to 43 under the vest; deepest 97.92 to 24.85 mm; 0 to 5 under the lapel), which 150 added points alone do not explain. Whether today's script bakes the same rough points as the committed file carries: NOT READ. Only the tips (the same moves, 67.18 and 96.87 mm) and the jaw's numbers lie like against like. Whether the trial brought the vest nearer the cigar on rough: UNKNOWN (no read of the committed files on this tree).
+
+Forecast against result:
+- Bake seconds 10 to 40: MISS, 2. Root 11 MB for the copies: hit.
+- The film copy has the committed file's bytes: MISS (95,988 bytes more; another sha). The script is not idempotent by bytes; by the read its film numbers are the same.
+- Vest points carried 10 to 80: MISS, 150. The most 20 to 70 mm: hit, 55.47.
+- Read seconds 60 to 110: hit, 71. Root's low 4 to 8 MB under: hit, 5.
+- Jaw clearances the same to 0.01 mm at all weights, both tiers: hit.
+- R: the jaw's four on each tier: hit (10.62, 8.62, 30.91, 20.84; 6.94, 4.44, 17.45, 17.57). The cigar's: MISS on both tiers, and a SLIP: I took them from the row's log of another tree (the third's line, where the cigar is lifted 10.5 deg more), and read on the tree at rest.
+- Tip +x not under: MISS, 7.18 mm. Tip -x not under or under 15 mm: MISS, 49.37 mm.
+- Corners under the vest at weight 1 between 60 and 200: 182, but the set is another, so no hit is claimed. At weight 0 still 60: MISS, 43.
+- Film's U lines as section 79: hit.
+- Edges: film as the row prints, under 1.5x: hit (1.011x). Rough "likelier than not over 1.5x": so; "between 1.3x and 2.5x": MISS, 3.976x.
+I stopped there: no strip, no page, nothing named; nothing more changed.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -6512,3 +6559,5 @@ ADDED Dec 12 (section 77, B7015): the tree at rest ff16c96a yields the collar at
 ADDED Dec 12 (section 78, B7027): of the 23 files that differ between the tree at rest and the third, man.ts, wrist.ts, the faces' five files, keys.ts with handsteps.ts and the men's reach.ts can move the man or his things before or at +4; by a python read of the stills the 5,629 px at -1 are the table's money (3,650), the cigar (1,279) and the smoke (700), none on the hands, collar, tie or vest; the 11,190 at +4 add his right arm (5,371). One start named, not granted: a page of 0743e0b4, under which the third is the keys' part alone. The collar's first trial on paper. /tmp/k holds 2,960 MB of my scratch on root; nothing deleted.
 
 ADDED Dec 12 (section 79, B7040): the collar's weight held at 0, 0.25, 0.5, 0.75, 1 at the row of record's poses of 29.5 deg and over (one unit read, 32 s): of the weights under 1 only 0.75 holds jaw to collar and jaw to tie at 0 mm or more (least 0.28 mm, film); on rough both wing tips stand under the vest from 0.5 up (49.37 and 23.17 mm at 1), on film neither at 0.75 or 1; by what was said first the outcome is TO THE SHAPE, with the tiers' split and the count's weakness said beside it; nothing built. The four largest folders of /tmp/k: 1,637.2 MB not in the clone's objects, of it 0.8 MB of scripts and notes that cannot be had again.
+
+ADDED Dec 12 (section 80, B7054): root made (90 scripts and notes pushed, then 380 trial bakes and raw arrays of /tmp/k/slab and gap removed: root 1,669 to 2,180 MB). The shape's first scratch trial (vest points beside each wing carried with the wing's plate, rough alone; one bake under /tmp, one read): the edges' own measure reads 3.976x on the rough copy (17 edges over 1.5x), the -x tip stays 49.37 mm under the vest, the +x tip 7.18 mm; the jaw's clearances the same; the rows of record not run and standing. The trial as baked does not do what was meant. Nothing committed of the two files, nothing named.
