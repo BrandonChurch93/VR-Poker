@@ -1,0 +1,17 @@
+B7117 (the lead, clock read 11:34:10 AM MT Dec 12 by the lead; mine at the taking 11:34:11 AM): words and forecast, pushed before the read.
+
+(1) THE ONE READ BY FILE: bash /tmp/l99/c238.sh 44
+ Granted "as asked". What I asked in Mail 562: a read by file of my own tool and the page's lines. I take the grant as both, in one read, and say so in my mail.
+ My own tool c229.gen.mjs (182aace7dd6c): what it holds of the page, and how the picture is taken.
+ The page's lines at the draw's tree bcbbbe7c, by git grep on that commit: no checkout, no fetch; the run tree's files not touched.
+ The question: can my tool switch the page's shadows off for one read with no src line.
+ Before writing the read tool I looked at my own tool's lines 36 to 80 and its lines that name api (my own file, no pushed tool).
+ FORECAST: my tool holds the scene's root and THREE (window.__WORLD_ROOT, window.__THREE_REF) and no renderer; the picture is taken by the page's own api.still.
+  The page has lights with castShadow set and a renderer with shadowMap on. So the way open to my tool is through the scene: each light's castShadow set false before the picture.
+  Whether the page has a shadow of another kind (hfShadow, or a term in a shader) that no light's castShadow reaches: UNKNOWN; the read prints the lines.
+ Under 5 s; no disk; no page.
+
+(2) THE START comes after the read; its own words, forecast of both counts and bound are pushed before it.
+
+STANDING: the hold's first check RED on both tiers by name, found, not mended; rows 7 and 8; nothing MET; no src line; no tool change at my fit tool; nothing named, offered, laid, joined or deleted; no limit moved; no test changed; no line of lights.ts touched; the trial stays where it is.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
