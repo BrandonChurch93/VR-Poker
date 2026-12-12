@@ -15712,3 +15712,34 @@ of 1b847a62 from its blob 2ece119d, the cuts, the trial).
 No head file, test, record or limit changed; nothing placed,
 offered or laid. Why: NOT READ. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7232 (2): the rough brows at the seat's size: the rule, the bands and the forecast, before the read, written 2:59 PM MT Dec 12: item 272, XX
+B7232 (2): my pick (5) GRANTED as a read by file, no start.
+Written and pushed BEFORE the read.
+THE RULE (brow_edge_px.tool.py 76194eff, parsed once by
+py_compile): in two stills of one moment at the seat's own
+view (rough, film), for each column of a band about a brow,
+going down: the UPPER edge is the first row under 70 in Lum
+after 3 rows of 100 or more; the LOWER edge the first row
+after it of 100 or more that stays so for 3 rows. Printed:
+the film's row less the rough's, each edge, and pooled.
+THE STILLS (held, not committed; sums as their records):
+rough 7e34a9ec (tick 21644), cfb21186 (tick 21659) under
+/tmp/b7157; film 885ea62c, a4428364 under /tmp/b7171; seed
+2, night.first, line F1.33, 1920x1080.
+THE BANDS, set by looking at cuts of 4 times (said as such;
+not judging): tick 21659 the whole brow 1640,1735,255,310
+and the brow at the face's outline 1600,1622,275,310; tick
+21644 the whole brow 1596,1682,250,310 and the outline's
+1560,1576,270,310.
+SEEN BEFORE THE READ (to set the rule's two numbers): Lum of
+four columns at each tick, rows 262 to 307. At column 1610
+of tick 21659 the two tiers' upper edges stand 5 rows apart.
+FORECAST, as item 271 wrote it; R3 and R4 are read on both
+edges of both bands POOLED, at each tick:
+R1 each read under 20 s; R2 root falls by 1 MB at most;
+R3 mean of size under 3 px at both ticks; R4 of size over 4
+px in under 30 of 100 at both ticks; R5 by eye, whole, at
+1430x804 I cannot tell the tiers' brows apart.
+No head file, src line, test or limit is changed.
+- Tally: 816 cells, 185 not held, 5 not judged.

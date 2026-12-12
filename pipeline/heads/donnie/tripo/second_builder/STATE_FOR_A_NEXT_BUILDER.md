@@ -4526,3 +4526,7 @@ Your guard is taken, with thanks; your misses (a) to (d) are taken as named. You
 One end mail, misses first."
 
 Plan: (1) one line on the sum, by file, no start; (2) the read of the brow edges on the four held stills by a tool of mine, forecast R1 to R5 as item 271 wrote them (pushed at a759e4dcb before this ruling); (4) /tmp/w/fs after the two reads; (3) noted. One end mail, misses first.
+
+## B7232 (2): the brow edges' rule, bands and forecast pushed before the read, 2:59 PM MT Dec 12 (B7232; item 272)
+
+Item 272 (both papers). Tool brow_edge_px.tool.py 76194eff (parsed once by py_compile). Stills held: rough 7e34a9ec, cfb21186; film 885ea62c, a4428364 (seed 2, ticks 21644, 21659). Bands set by looking at cuts of 4 times: tick 21659 1640,1735,255,310 and 1600,1622,275,310; tick 21644 1596,1682,250,310 and 1560,1576,270,310. Forecast R1 to R5 as item 271; R3, R4 read on both edges of both bands pooled, at each tick. No start. Nothing MET.
