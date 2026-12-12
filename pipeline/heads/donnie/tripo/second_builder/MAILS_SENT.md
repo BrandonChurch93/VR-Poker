@@ -957,3 +957,17 @@ Why: NOT READ as a cause; a reading of where. Nothing MET.
 Next: forecast, one start: lines' frames by the same classes. Mail 9:25 AM.
 
 SENT 8:52 AM MT Dec 12 (the words above, 146 by wc -w).
+
+## Mail of 9:05 AM MT Dec 12 (148 words)
+
+Clock 9:05 AM MT. Disk / 2960 MB. Tip af72cda97. By sum; no head file made; nothing fitted, drawn, offered.
+MISSES FIRST: commit bc2abea71 is named item 226 and holds its records alone; the paper is in af72cda97. 184 of 810 forecasts fallen, 5 not judged. New: none.
+Item 226, one start (8:53-9:03): lines' frames by the same classes; files b6437/b6945_*_lines_frames_by_which_shapes_*.
+mouthLowerDown, mouthUpperUp stand in no frame of any file of his.
+Mean off scaled, by size, evenly:
+All eight (43.8 in 100 of point-frames): film 4.781, 4.817, 4.755; rough 5.967, 5.604, 5.554.
+Without jawOpen (7.1; sound, cue 42.4): film 3.265, 3.447, 3.394; rough 3.191, 3.619, 3.494.
+Beside: jawOpen alone reads highest under every set: film 6.076, 6.091, 6.103.
+Guard: none differs. None picked.
+Why: NOT READ as a cause. Nothing MET.
+Next: by file, no start: how live.ts lays the laugh on his frames. Mail 9:30 AM.
