@@ -821,6 +821,25 @@ points to a block at its foot. Nothing is built.
     13409779's (15,756 and 26,531). What the page draws at
     those rows: UNKNOWN.
 
+101. Added 7:29 PM MT: the same by point, BY SUM IN MEMORY, no head
+    file made, film ecafd11e: rows none (A) against a row on
+    every shape (B) (my reader where_the_further_off_points_
+    lie_by_sum_rows_none_against_rows_all_over_every_frame_of_
+    donnies_line_files.py; record b6437/b6672_where_the_
+    further_off_points_lie_by_sum_rows_none_against_rows_all_
+    over_every_frame_of_donnies_line_files_film_ecafd11e_join_
+    0743e0b4e.json; none of his found reads the shaded normal
+    at a frame or holds a sum). Of 351,693 point-frames
+    further off on B by over 10 degrees, 331,605 lie in the
+    two ends (94.3 in 100); half are held by 53 points (WS3
+    fell, forecast under 40); 253 points in all. The 20 with
+    the most lie at |x| 35.5 to 39.5, y -94.1 to -89.6 mm (WS4
+    fell at one bound). Over 90 degrees off: A 381,772 point-
+    frames, B 122,574. The other way, further off on A than on
+    B by over 10 degrees: 5,686,954 point-frames over 785
+    points. Forecasts 364 cells, 83 not held, 4 not judged.
+    Not a draw; nothing made, fitted, offered or called MET.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

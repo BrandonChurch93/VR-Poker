@@ -2318,3 +2318,12 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   466 rows of normal length 0 (answer in the (4) paper's end
   and the one page's item 100). One page items through 100.
   Next mail 7:31 PM.
+- 7:29 PM MT Dec 11: the WS read ran (6 min 38 s): by point, by sum
+  in memory, rows none against a row on every shape, film
+  ecafd11e (record b6437/b6672_where_the_further_off_points_
+  lie_by_sum_...json): 94.3 in 100 of the further-off
+  point-frames lie in the two ends; half on 53 points. WS3,
+  WS4 fell. Forecasts 364 cells, 83 not held, 4 not judged.
+  One page items through 101. Mail sent 7:28 PM (B6672
+  answered in it); next mail 7:54 PM. Next step: the lips'
+  corners, shape by shape.

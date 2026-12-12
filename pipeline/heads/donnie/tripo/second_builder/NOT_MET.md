@@ -5883,3 +5883,9 @@ in full: B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md.
   466 rows of normal length 0 (the lids' edges): not mended;
   what the page draws there UNKNOWN. Forecasts: 359 cells, 81
   not held, 4 not judged.
+- 7:29 PM MT Dec 11: by sum in memory (no file made), a row on
+  every shape of film ecafd11e: 351,693 point-frames in the
+  lips' box still read further off by over 10 degrees than the
+  file as it stands, 331,605 of them in the two ends; 122,574
+  point-frames read over 90 degrees off (my reader; not a
+  draw). Forecasts: 364 cells, 83 not held, 4 not judged.

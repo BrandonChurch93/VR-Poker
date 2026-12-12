@@ -288,7 +288,7 @@ A row on every shape, by sum (b6437/b6635_off_by_point_by_sum_rows_none_against_
 Next: where the further-off points lie, over the frames. Mail 7:31 PM.
 ```
 
-## Mail to /root, 7:28 PM MT Dec 11, 149 words, TO SEND
+## Mail to /root, 7:28 PM MT Dec 11, 149 words, SENT (clock read 7:29 PM MT after it was sent)
 
 ```
 7:28 PM MT. Disk 3069 MB. Tip 70e69d6b8.
