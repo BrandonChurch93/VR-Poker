@@ -1332,3 +1332,23 @@ If a line falls it is said as fallen with its number; no cause beyond the print.
 - If a row is red or a start ends by its bound: said as a red with its line and number, the list stops, I
   mail. By B6909 (6) a start ended by its bound alone, with no reading, may go once more at 1.5 times the bound.
 - Scratch: nothing offered, named or laid; no bar called MET; no test, bar, pin or limit changed.
+
+### 34.2 What the four starts gave on 37c5b713 (MEASURED; prints kit/notes/b6759/e.37c5b713.*.out.txt)
+- Each from the clean commit 37c5b7135897a51398f4d6672874de3ca6be3b16 (0 changes), one process at a time,
+  2:42:38 to 2:44:36 AM; the list did not stop; root 1,858 MB at each line.
+  | start | forecast | MEASURED | seconds (forecast; bound) |
+  | tests/table.payhold | 1 of 1 | 1 passed of 1, exit 0 | 27.5 (28; 35) |
+  | the type check | exit 0, 0 lines | exit 0, 0 lines | 6.4 (6; 8) |
+  | tests/table.handsteps | 16 of 16 | 16 passed of 16, exit 0 | 40.8 (40; 50) |
+  | tests/table.touchtick | 5 of 5 | 5 passed of 5, exit 0 | 43.4 (45; 56) |
+  By sum 118.1 s (forecast 119). No start ended by its bound. No forecast line fell.
+- The payhold print's touches, MEASURED beside section 33's sums:
+  | payment | on 993a2475 | on 058b0574 and 6416aa46 | by sum on 37c5b713 | MEASURED on 37c5b713 |
+  | Donnie's call, game's tick 38,868 (4 stacks) | +44 | +44 | +60 | +60 on each of the 4 |
+  | Vince's ante, game's tick 68,312 (1 stack) | +36 | +40 | +44 | +44 |
+  | Vince's call, game's tick 93,679 (2 stacks) | +41 | +41 | +45 | +45 on each of the 2 |
+  | Sal's ante, 63,132, and Sal's call, 81,753 | +44, +47 | +44, +47 | the same | +44, +47 |
+  Last line: 5 payments beside a top-up, 9 stacks read of 9. The three sums held.
+- So MEASURED: with his side the giver's touch for a held payment's stacks is the tick the reach's way in ends
+  by my six reads (38,928; 68,356; 93,724), 16, 4 and 4 ticks later than on 058b0574.
+- This calls no bar MET. Scratch: nothing offered, named or laid.
