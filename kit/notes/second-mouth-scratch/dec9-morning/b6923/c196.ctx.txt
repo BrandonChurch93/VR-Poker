@@ -1,0 +1,488 @@
+== the list chromiumSwitches, lines 36577 to 36631
+36577:     chromiumSwitches = (options) => [
+36578:       "--disable-field-trial-config",
+36579:       // https://source.chromium.org/chromium/chromium/src/+/main:testing/variations/README.md
+36580:       "--disable-background-networking",
+36581:       "--disable-background-timer-throttling",
+36582:       "--disable-backgrounding-occluded-windows",
+36583:       "--disable-back-forward-cache",
+36584:       // Avoids surprises like main request not being intercepted during page.goBack().
+36585:       "--disable-breakpad",
+36586:       "--disable-component-extensions-with-background-pages",
+36587:       "--disable-component-update",
+36588:       // Avoids unneeded network activity after startup.
+36589:       "--no-default-browser-check",
+36590:       "--disable-default-apps",
+36591:       "--disable-dev-shm-usage",
+36592:       "--disable-edgeupdater",
+36593:       // Disables Edge-specific updater on mac.
+36594:       "--disable-extensions",
+36595:       "--disable-features=" + disabledFeatures.join(","),
+36596:       "--enable-features=" + enabledFeatures().join(","),
+36597:       "--allow-pre-commit-input",
+36598:       "--disable-hang-monitor",
+36599:       "--disable-ipc-flooding-protection",
+36600:       "--disable-popup-blocking",
+36601:       "--disable-prompt-on-repost",
+36602:       "--disable-renderer-backgrounding",
+36603:       "--disable-updater-scheduler",
+36604:       // Prevents Edge-specific updater from being launched when Edge is launched on mac.
+36605:       "--force-color-profile=srgb",
+36606:       "--metrics-recording-only",
+36607:       "--no-first-run",
+36608:       "--password-store=basic",
+36609:       "--use-mock-keychain",
+36610:       // See https://chromium-review.googlesource.com/c/chromium/src/+/2436773
+36611:       "--no-service-autorun",
+36612:       // https://chromium-review.googlesource.com/c/chromium/src/+/4853540
+36613:       "--disable-search-engine-choice-screen",
+36614:       // https://issues.chromium.org/41491762
+36615:       "--unsafely-disable-devtools-self-xss-warnings",
+36616:       // See https://issues.chromium.org/issues/40277080
+36617:       "--enable-unsafe-swiftshader",
+36618:       // Edge can potentially restart on Windows (msRelaunchNoCompatLayer) which looses its file descriptors (stdout/stderr) and CDP (3/4). Disable until fixed upstream.
+36619:       "--edge-skip-compat-layer-relaunch",
+36620:       // Chrome for Testing enables the stack sampling profiler, which crashes the browser on Windows
+36621:       // when it unwinds the main thread. See https://github.com/microsoft/playwright/issues/43327
+36622:       "--disable-stack-profiler",
+36623:       // This disables Chrome for Testing infobar that is visible in the persistent context.
+36624:       // The switch is ignored everywhere else, including Chromium/Chrome/Edge.
+36625:       "--disable-infobars",
+36626:       // Prevents the "three dots" menu crash in IdentityManager::HasPrimaryAccount for ephemeral contexts.
+36627:       options?.android ? "" : "--disable-sync",
+36628:       // Prevents relaunching as non-admin when started from an elevated process on Windows.
+36629:       // See https://issues.chromium.org/u/1/issues/435410220
+36630:       "--do-not-de-elevate"
+36631:     ].filter(Boolean);
+== the function _defaultArgs with the call at line 40850, lines 40844 to 40864
+40844:       _defaultArgs(options, socketName) {
+40845:         const chromeArguments = [
+40846:           "_",
+40847:           "--disable-fre",
+40848:           "--no-default-browser-check",
+40849:           `--remote-debugging-socket-name=${socketName}`,
+40850:           ...chromiumSwitches({ android: true }),
+40851:           ...this._innerDefaultArgs(options)
+40852:         ];
+40853:         return chromeArguments;
+40854:       }
+40855:       _innerDefaultArgs(options) {
+40856:         const { args = [], proxy } = options;
+40857:         const chromeArguments = [];
+40858:         if (proxy) {
+40859:           chromeArguments.push(`--proxy-server=${proxy.server}`);
+40860:           const proxyBypassRules = [];
+40861:           if (proxy.bypass)
+40862:             proxyBypassRules.push(...proxy.bypass.split(",").map((t) => t.trim()).map((t) => t.startsWith(".") ? "*" + t : t));
+40863:           if (shouldProxyLoopback(proxy.bypass))
+40864:             proxyBypassRules.push("<-loopback>");
+== a call of _defaultArgs at line 40830, lines 40820 to 40838
+40820:           driver?.close();
+40821:         }
+40822:         await this._backend.close();
+40823:         this._android._deviceClosed(this);
+40824:         this.emit(_AndroidDevice.Events.Close);
+40825:       }
+40826:       async launchBrowser(progress2, pkg = "com.android.chrome", options) {
+40827:         debug3("pw:android")("Force-stopping", pkg);
+40828:         await progress2.race(this._backend.runCommand(`shell:am force-stop ${pkg}`));
+40829:         const socketName = isUnderTest() ? "webview_devtools_remote_playwright_test" : "playwright_" + createGuid() + "_devtools_remote";
+40830:         const commandLine = this._defaultArgs(options, socketName).join(" ");
+40831:         debug3("pw:android")("Starting", pkg, commandLine);
+40832:         await progress2.race(this._backend.runCommand(`shell:echo "${Buffer.from(commandLine).toString("base64")}" | base64 -d > /data/local/tmp/chrome-command-line`));
+40833:         await progress2.race(this._backend.runCommand(`shell:am start -a android.intent.action.VIEW -d about:blank ${pkg}`));
+40834:         const browserContext = await this._connectToBrowser(progress2, socketName, options);
+40835:         try {
+40836:           await progress2.race(this._backend.runCommand(`shell:rm /data/local/tmp/chrome-command-line`));
+40837:           return browserContext;
+40838:         } catch (error) {
+== the function _innerDefaultArgs with the call at line 45178, lines 45169 to 45192
+45169:       _innerDefaultArgs(options) {
+45170:         const { args = [] } = options;
+45171:         const userDataDirArg = args.find((arg2) => arg2.startsWith("--user-data-dir"));
+45172:         if (userDataDirArg)
+45173:           throw this._createUserDataDirArgMisuseError("--user-data-dir");
+45174:         if (args.find((arg2) => arg2.startsWith("--remote-debugging-pipe")))
+45175:           throw new Error("Playwright manages remote debugging connection itself.");
+45176:         if (args.find((arg2) => !arg2.startsWith("-")))
+45177:           throw new Error("Arguments can not specify page to be opened");
+45178:         const chromeArguments = [...chromiumSwitches()];
+45179:         if (options.headless) {
+45180:           chromeArguments.push("--headless");
+45181:           chromeArguments.push(
+45182:             "--hide-scrollbars",
+45183:             "--mute-audio",
+45184:             "--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4"
+45185:           );
+45186:         }
+45187:         if (options.chromiumSandbox !== true)
+45188:           chromeArguments.push("--no-sandbox");
+45189:         const proxy = options.proxyOverride || options.proxy;
+45190:         if (proxy) {
+45191:           const proxyURL = new URL(proxy.server);
+45192:           const isSocks = proxyURL.protocol === "socks5:";
+== a call of _innerDefaultArgs at line 40851, lines 40841 to 40859
+40841:           throw error;
+40842:         }
+40843:       }
+40844:       _defaultArgs(options, socketName) {
+40845:         const chromeArguments = [
+40846:           "_",
+40847:           "--disable-fre",
+40848:           "--no-default-browser-check",
+40849:           `--remote-debugging-socket-name=${socketName}`,
+40850:           ...chromiumSwitches({ android: true }),
+40851:           ...this._innerDefaultArgs(options)
+40852:         ];
+40853:         return chromeArguments;
+40854:       }
+40855:       _innerDefaultArgs(options) {
+40856:         const { args = [], proxy } = options;
+40857:         const chromeArguments = [];
+40858:         if (proxy) {
+40859:           chromeArguments.push(`--proxy-server=${proxy.server}`);
+== a call of _innerDefaultArgs at line 45071, lines 45061 to 45079
+45061:       amendEnvironment(env) {
+45062:         return env;
+45063:       }
+45064:       attemptToGracefullyCloseBrowser(transport) {
+45065:         const message = { method: "Browser.close", id: kBrowserCloseMessageId, params: {} };
+45066:         transport.send(message);
+45067:       }
+45068:       async launchWithSeleniumHub(progress2, hubUrl, options) {
+45069:         if (!hubUrl.endsWith("/"))
+45070:           hubUrl = hubUrl + "/";
+45071:         const args = this._innerDefaultArgs(options);
+45072:         args.push("--remote-debugging-port=0");
+45073:         const isEdge = options.channel && options.channel.startsWith("msedge");
+45074:         let desiredCapabilities = {
+45075:           "browserName": isEdge ? "MicrosoftEdge" : "chrome",
+45076:           [isEdge ? "ms:edgeOptions" : "goog:chromeOptions"]: { args }
+45077:         };
+45078:         if (process.env.SELENIUM_REMOTE_CAPABILITIES) {
+45079:           const remoteCapabilities = parseSeleniumRemoteParams({ name: "capabilities", value: process.env.SELENIUM_REMOTE_CAPABILITIES }, progress2);
+== a call of _innerDefaultArgs at line 45160, lines 45150 to 45168
+45150:           return await this._connectOverCDPInternal(progress2, endpointURL.toString(), {
+45151:             ...options,
+45152:             headers: headersObjectToArray(headers)
+45153:           }, disconnectFromSelenium);
+45154:         } catch (e) {
+45155:           await progress2.race(disconnectFromSelenium());
+45156:           throw e;
+45157:         }
+45158:       }
+45159:       async defaultArgs(options, isPersistent, userDataDir) {
+45160:         const chromeArguments = this._innerDefaultArgs(options);
+45161:         chromeArguments.push(`--user-data-dir=${userDataDir}`);
+45162:         chromeArguments.push("--remote-debugging-pipe");
+45163:         if (isPersistent)
+45164:           chromeArguments.push("about:blank");
+45165:         else
+45166:           chromeArguments.push("--no-startup-window");
+45167:         return chromeArguments;
+45168:       }
+== a call of _innerDefaultArgs at line 45362, lines 45352 to 45370
+45352:       attemptToGracefullyCloseBrowser(transport) {
+45353:         const bidiTransport = transport[kBidiOverCdpWrapper];
+45354:         if (bidiTransport)
+45355:           transport = bidiTransport;
+45356:         transport.send({ method: "browser.close", params: {}, id: kBrowserCloseMessageId2 });
+45357:       }
+45358:       supportsPipeTransport() {
+45359:         return false;
+45360:       }
+45361:       async defaultArgs(options, isPersistent, userDataDir) {
+45362:         const chromeArguments = this._innerDefaultArgs(options);
+45363:         chromeArguments.push(`--user-data-dir=${userDataDir}`);
+45364:         chromeArguments.push("--remote-debugging-port=0");
+45365:         if (isPersistent)
+45366:           chromeArguments.push("about:blank");
+45367:         else
+45368:           chromeArguments.push("--no-startup-window");
+45369:         return chromeArguments;
+45370:       }
+== the function _innerDefaultArgs with the call at line 45383, lines 45374 to 45397
+45374:       _innerDefaultArgs(options) {
+45375:         const { args = [] } = options;
+45376:         const userDataDirArg = args.find((arg2) => arg2.startsWith("--user-data-dir"));
+45377:         if (userDataDirArg)
+45378:           throw this._createUserDataDirArgMisuseError("--user-data-dir");
+45379:         if (args.find((arg2) => arg2.startsWith("--remote-debugging-pipe")))
+45380:           throw new Error("Playwright manages remote debugging connection itself.");
+45381:         if (args.find((arg2) => !arg2.startsWith("-")))
+45382:           throw new Error("Arguments can not specify page to be opened");
+45383:         const chromeArguments = [...chromiumSwitches()];
+45384:         if (options.headless) {
+45385:           chromeArguments.push("--headless");
+45386:           chromeArguments.push(
+45387:             "--hide-scrollbars",
+45388:             "--mute-audio",
+45389:             "--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4"
+45390:           );
+45391:         }
+45392:         if (options.chromiumSandbox !== true)
+45393:           chromeArguments.push("--no-sandbox");
+45394:         const proxy = options.proxyOverride || options.proxy;
+45395:         if (proxy) {
+45396:           const proxyURL = new URL(proxy.server);
+45397:           const isSocks = proxyURL.protocol === "socks5:";
+== a call of _innerDefaultArgs at line 40851, lines 40841 to 40859
+40841:           throw error;
+40842:         }
+40843:       }
+40844:       _defaultArgs(options, socketName) {
+40845:         const chromeArguments = [
+40846:           "_",
+40847:           "--disable-fre",
+40848:           "--no-default-browser-check",
+40849:           `--remote-debugging-socket-name=${socketName}`,
+40850:           ...chromiumSwitches({ android: true }),
+40851:           ...this._innerDefaultArgs(options)
+40852:         ];
+40853:         return chromeArguments;
+40854:       }
+40855:       _innerDefaultArgs(options) {
+40856:         const { args = [], proxy } = options;
+40857:         const chromeArguments = [];
+40858:         if (proxy) {
+40859:           chromeArguments.push(`--proxy-server=${proxy.server}`);
+== a call of _innerDefaultArgs at line 45071, lines 45061 to 45079
+45061:       amendEnvironment(env) {
+45062:         return env;
+45063:       }
+45064:       attemptToGracefullyCloseBrowser(transport) {
+45065:         const message = { method: "Browser.close", id: kBrowserCloseMessageId, params: {} };
+45066:         transport.send(message);
+45067:       }
+45068:       async launchWithSeleniumHub(progress2, hubUrl, options) {
+45069:         if (!hubUrl.endsWith("/"))
+45070:           hubUrl = hubUrl + "/";
+45071:         const args = this._innerDefaultArgs(options);
+45072:         args.push("--remote-debugging-port=0");
+45073:         const isEdge = options.channel && options.channel.startsWith("msedge");
+45074:         let desiredCapabilities = {
+45075:           "browserName": isEdge ? "MicrosoftEdge" : "chrome",
+45076:           [isEdge ? "ms:edgeOptions" : "goog:chromeOptions"]: { args }
+45077:         };
+45078:         if (process.env.SELENIUM_REMOTE_CAPABILITIES) {
+45079:           const remoteCapabilities = parseSeleniumRemoteParams({ name: "capabilities", value: process.env.SELENIUM_REMOTE_CAPABILITIES }, progress2);
+== a call of _innerDefaultArgs at line 45160, lines 45150 to 45168
+45150:           return await this._connectOverCDPInternal(progress2, endpointURL.toString(), {
+45151:             ...options,
+45152:             headers: headersObjectToArray(headers)
+45153:           }, disconnectFromSelenium);
+45154:         } catch (e) {
+45155:           await progress2.race(disconnectFromSelenium());
+45156:           throw e;
+45157:         }
+45158:       }
+45159:       async defaultArgs(options, isPersistent, userDataDir) {
+45160:         const chromeArguments = this._innerDefaultArgs(options);
+45161:         chromeArguments.push(`--user-data-dir=${userDataDir}`);
+45162:         chromeArguments.push("--remote-debugging-pipe");
+45163:         if (isPersistent)
+45164:           chromeArguments.push("about:blank");
+45165:         else
+45166:           chromeArguments.push("--no-startup-window");
+45167:         return chromeArguments;
+45168:       }
+== a call of _innerDefaultArgs at line 45362, lines 45352 to 45370
+45352:       attemptToGracefullyCloseBrowser(transport) {
+45353:         const bidiTransport = transport[kBidiOverCdpWrapper];
+45354:         if (bidiTransport)
+45355:           transport = bidiTransport;
+45356:         transport.send({ method: "browser.close", params: {}, id: kBrowserCloseMessageId2 });
+45357:       }
+45358:       supportsPipeTransport() {
+45359:         return false;
+45360:       }
+45361:       async defaultArgs(options, isPersistent, userDataDir) {
+45362:         const chromeArguments = this._innerDefaultArgs(options);
+45363:         chromeArguments.push(`--user-data-dir=${userDataDir}`);
+45364:         chromeArguments.push("--remote-debugging-port=0");
+45365:         if (isPersistent)
+45366:           chromeArguments.push("about:blank");
+45367:         else
+45368:           chromeArguments.push("--no-startup-window");
+45369:         return chromeArguments;
+45370:       }
+== ignoreAllDefaultArgs at line 41553, lines 41545 to 41563
+41545:             originalLaunchOptions: options,
+41546:             userDataDir: persistent ? userDataDir : void 0
+41547:           };
+41548:           if (persistent)
+41549:             validateBrowserContextOptions(persistent, browserOptions);
+41550:           copyTestHooks(options, browserOptions);
+41551:           const browser = await progress2.race(this.connectToTransport(transport, browserOptions, browserLogsCollector));
+41552:           browser._userDataDirForTest = userDataDir;
+41553:           if (persistent && !options.ignoreAllDefaultArgs)
+41554:             await browser._defaultContext.loadDefaultContext(progress2);
+41555:           return browser;
+41556:         } catch (error) {
+41557:           await progress2.race(browserProcess.close().catch(() => {
+41558:           }));
+41559:           throw error;
+41560:         }
+41561:       }
+41562:       async _prepareToLaunch(options, isPersistent, userDataDir) {
+41563:         const {
+== ignoreAllDefaultArgs at line 41565, lines 41557 to 41575
+41557:           await progress2.race(browserProcess.close().catch(() => {
+41558:           }));
+41559:           throw error;
+41560:         }
+41561:       }
+41562:       async _prepareToLaunch(options, isPersistent, userDataDir) {
+41563:         const {
+41564:           ignoreDefaultArgs,
+41565:           ignoreAllDefaultArgs,
+41566:           args = []
+41567:         } = options;
+41568:         const tempDirectories = [];
+41569:         let artifactsDir;
+41570:         if (options.artifactsDir) {
+41571:           artifactsDir = options.artifactsDir;
+41572:         } else {
+41573:           artifactsDir = await import_fs24.default.promises.mkdtemp(import_path24.default.join(import_os10.default.tmpdir(), "playwright-artifacts-"));
+41574:           tempDirectories.push(artifactsDir);
+41575:         }
+== ignoreAllDefaultArgs at line 41586, lines 41578 to 41596
+41578:           if (!await existsAsync(userDataDir))
+41579:             await import_fs24.default.promises.mkdir(userDataDir, { recursive: true, mode: 448 });
+41580:         } else {
+41581:           userDataDir = await import_fs24.default.promises.mkdtemp(import_path24.default.join(import_os10.default.tmpdir(), `playwright_${this._name}dev_profile-`));
+41582:           tempDirectories.push(userDataDir);
+41583:         }
+41584:         await this.prepareUserDataDir(options, userDataDir);
+41585:         const browserArguments = [];
+41586:         if (ignoreAllDefaultArgs)
+41587:           browserArguments.push(...args);
+41588:         else if (ignoreDefaultArgs)
+41589:           browserArguments.push(...(await this.defaultArgs(options, isPersistent, userDataDir)).filter((arg2) => ignoreDefaultArgs.indexOf(arg2) === -1));
+41590:         else
+41591:           browserArguments.push(...await this.defaultArgs(options, isPersistent, userDataDir));
+41592:         let executable;
+41593:         const customExecutablePath = await this.resolveExecutablePath(options);
+41594:         if (customExecutablePath) {
+41595:           executable = customExecutablePath;
+41596:         } else {
+== ignoreAllDefaultArgs at line 58697, lines 58689 to 58707
+58689:     delete copy[key];
+58690:   return JSON.stringify(copy);
+58691: }
+58692: function filterLaunchOptions(options, isExtension, unsafe) {
+58693:   const allowUnsafe = isExtension || unsafe;
+58694:   return {
+58695:     channel: options.channel,
+58696:     args: allowUnsafe ? options.args : void 0,
+58697:     ignoreAllDefaultArgs: allowUnsafe ? options.ignoreAllDefaultArgs : void 0,
+58698:     ignoreDefaultArgs: allowUnsafe ? options.ignoreDefaultArgs : void 0,
+58699:     timeout: options.timeout,
+58700:     headless: options.headless,
+58701:     proxy: options.proxy,
+58702:     chromiumSandbox: allowUnsafe ? options.chromiumSandbox : void 0,
+58703:     firefoxUserPrefs: isUnderTest() || allowUnsafe ? options.firefoxUserPrefs : void 0,
+58704:     slowMo: options.slowMo,
+58705:     executablePath: isUnderTest() || allowUnsafe ? options.executablePath : void 0,
+58706:     downloadsPath: isUnderTest() || isExtension ? options.downloadsPath : void 0,
+58707:     artifactsDir: isUnderTest() || isExtension ? options.artifactsDir : void 0
+== ignoreAllDefaultArgs at line 58966, lines 58958 to 58976
+58958:       }
+58959:       async close() {
+58960:         await this._wsServer.close();
+58961:         for (const browser of this._playwright.allBrowsers())
+58962:           await browser.close(nullProgress, { reason: "Server closed" });
+58963:       }
+58964:     };
+58965:     defaultLaunchOptions = {
+58966:       ignoreAllDefaultArgs: false,
+58967:       handleSIGINT: false,
+58968:       handleSIGTERM: false,
+58969:       handleSIGHUP: false,
+58970:       headless: true
+58971:     };
+58972:     optionsThatAllowBrowserReuse = [
+58973:       "headless",
+58974:       "timeout",
+58975:       "tracesDir",
+58976:       "artifactsDir"
+== ignoreAllDefaultArgs at line 59073, lines 59065 to 59083
+59065:             throw new ValidationError(`${path67}: channels are not expected in launchServer`);
+59066:           },
+59067:           binary: "buffer",
+59068:           isUnderTest
+59069:         };
+59070:         let launchOptions = {
+59071:           ...options,
+59072:           ignoreDefaultArgs: Array.isArray(options.ignoreDefaultArgs) ? options.ignoreDefaultArgs : void 0,
+59073:           ignoreAllDefaultArgs: !!options.ignoreDefaultArgs && !Array.isArray(options.ignoreDefaultArgs),
+59074:           env: options.env ? envObjectToArray(options.env) : void 0,
+59075:           timeout: options.timeout ?? DEFAULT_PLAYWRIGHT_LAUNCH_TIMEOUT
+59076:         };
+59077:         let browser;
+59078:         try {
+59079:           const controller = new ProgressController(metadata);
+59080:           browser = await controller.run(async (progress2) => {
+59081:             if (options._userDataDir !== void 0) {
+59082:               const validator = scheme["BrowserTypeLaunchPersistentContextParams"];
+59083:               launchOptions = validator({ ...launchOptions, userDataDir: options._userDataDir }, "", validatorContext);
+== ignoreAllDefaultArgs at line 65413, lines 65405 to 65423
+65405:       async launch(options = {}) {
+65406:         assert(!options.userDataDir, "userDataDir option is not supported in `browserType.launch`. Use `browserType.launchPersistentContext` instead");
+65407:         assert(!options.port, "Cannot specify a port without launching as a server.");
+65408:         const logger = options.logger || this._playwright._defaultLaunchOptions?.logger;
+65409:         options = { ...this._playwright._defaultLaunchOptions, ...options };
+65410:         const launchOptions = {
+65411:           ...options,
+65412:           ignoreDefaultArgs: Array.isArray(options.ignoreDefaultArgs) ? options.ignoreDefaultArgs : void 0,
+65413:           ignoreAllDefaultArgs: !!options.ignoreDefaultArgs && !Array.isArray(options.ignoreDefaultArgs),
+65414:           env: options.env ? envObjectToArray2(options.env) : void 0
+65415:         };
+65416:         const browser = Browser2.from((await this._channel.launch(launchOptions, new TimeoutSettings().launchTimeout(options))).browser);
+65417:         browser._connectToBrowserType(this, options, logger);
+65418:         return browser;
+65419:       }
+65420:       async launchServer(options = {}) {
+65421:         if (!this._serverLauncher)
+65422:           throw new Error("Launching server is not supported");
+65423:         options = { ...this._playwright._defaultLaunchOptions, ...options };
+== ignoreAllDefaultArgs at line 65438, lines 65430 to 65448
+65430:           ...options
+65431:         });
+65432:         await this._instrumentation.runBeforeCreateBrowserContext(options);
+65433:         const logger = options.logger || this._playwright._defaultLaunchOptions?.logger;
+65434:         const contextParams = await prepareBrowserContextParams(options);
+65435:         const persistentParams = {
+65436:           ...contextParams,
+65437:           ignoreDefaultArgs: Array.isArray(options.ignoreDefaultArgs) ? options.ignoreDefaultArgs : void 0,
+65438:           ignoreAllDefaultArgs: !!options.ignoreDefaultArgs && !Array.isArray(options.ignoreDefaultArgs),
+65439:           env: options.env ? envObjectToArray2(options.env) : void 0,
+65440:           channel: options.channel,
+65441:           userDataDir: import_path43.default.isAbsolute(userDataDir) || !userDataDir ? userDataDir : import_path43.default.resolve(userDataDir)
+65442:         };
+65443:         const result2 = await this._channel.launchPersistentContext(persistentParams, new TimeoutSettings().launchTimeout(options));
+65444:         const browser = Browser2.from(result2.browser);
+65445:         browser._connectToBrowserType(this, options, logger);
+65446:         const context = BrowserContext2.from(result2.context);
+65447:         await context._initializeHarFromOptions(options.recordHar);
+65448:         await this._instrumentation.runAfterCreateBrowserContext(context);
+== my test, lines 322 to 330
+322:   const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
+323:   try {
+324:     for (let i = 0; i < 60; i++) {
+325:       try { await fetch(`http://127.0.0.1:${port}/`); break; } catch { await new Promise((r) => setTimeout(r, 300)); }
+326:     }
+327:     const ctx = await browser.newContext({ viewport: { width: W, height: H } });
+328:     const page = await ctx.newPage();
+329:     try {
+330:       // the page's own src/world/lights.ts is served with one line added that names the scene's root on window
+== my test, lines 1004 to 1012
+1004:   const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
+1005:   try {
+1006:     for (let i = 0; i < 60; i++) {
+1007:       try { await fetch(`http://127.0.0.1:${port}/`); break; } catch { await new Promise((r) => setTimeout(r, 300)); }
+1008:     }
+1009:     const ctx = await browser.newContext({ viewport: { width: W, height: H } });
+1010:     const page = await ctx.newPage();
+1011:     try {
+1012:       await page.route("**/src/world/lights.ts*", async (route: { fetch: () => Promise<{ text: () => Promise<string> }>; fulfill: (opts: unknown) => Promise<void> }) => {

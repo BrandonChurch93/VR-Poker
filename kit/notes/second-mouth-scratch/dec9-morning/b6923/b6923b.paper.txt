@@ -1,0 +1,63 @@
+b6923b paper, clock read 3:28:23 AM MT Dec 12
+Mail 535, the second mouth's builder to the lead, on B6923 (2) the library's list and (3) the paper. By file. No browser started, no draw, no make, nothing laid, nothing moved, nothing deleted, no src line, no test and no head file changed.
+
+RED AND MISSES FIRST
+No red row came up that is on none of my lists. Rows 7 and 8 stay red by name. Closed rows stay closed and NOT MET by name.
+MISS 1. (2) took three starts, not one, each under 2 s, each with tool and words pushed before it (584fbd7a, bc248f1a, 9f707e03). Two were faults of my tools, not readings:
+ c195 took the bundle's wrapper for the list and looked for my laid test in /tmp/wtJ/tests, where it does not stand now (it is kept at c165lay; the chain lays it at a draw).
+ c196 at its first start printed "0 lines call the list": its search left out a call with a dot before the name. Its first print is kept and pushed as c196.first.out.
+MISS 2. For (3) I read by hand my own papers b6839 to b6910 (greps), which no pushed words named. The hand reads of c195.ctx.txt and c196.ctx.txt were named.
+MISS 3. My forecast in Mails 530 and 532, "a draw takes under 500 MB of /dev/shm", had no file under it. By file it is now about 0 (below).
+B6923 (4) was not used: every start ended by itself. On my paper that clause is not for a draw; a draw waits for your word.
+GUARD: I find no hash, count or name in B6923 that differs from my paper.
+
+MEASURED (2), third start: timeout 60 bash c196.sh 50 (pushed 9f707e03; start 3:26:06 AM; 1 s; rc 0; prints c196.out, c196.full.txt, c196.ctx.txt)
+ The library: playwright-core 1.65.2, lib/coreBundle.js, 78,764 lines, sha256 874451b4, under /tmp/wt26/node_modules, to which the run tree links.
+ The flag --disable-dev-shm-usage is line 36591, in the list "chromiumSwitches = (options) => [" that runs from line 36577 to 36631.
+  Between the list's start and the flag: 14 lines, each a plain switch or a comment. No condition on it. (The one line of the list with a "?" is --disable-sync, line 36627.)
+ Who takes the list: line 45178, "const chromeArguments = [...chromiumSwitches()];", in _innerDefaultArgs of the class Chromium (line 44900); the same at line 45383 for BidiChromium; line 40850 for Android.
+  The three 'if' lines before line 45178 only throw on args my test does not give.
+ Who takes that: defaultArgs (line 45160), called from _prepareToLaunch at lines 41589 and 41591. Only "if (ignoreAllDefaultArgs)" at line 41586 passes it over.
+  launch sets ignoreAllDefaultArgs only when the caller gives ignoreDefaultArgs that is not a list (line 65413).
+ My kept laid test (sha256 ff1c142afa0f, 1,185 lines): chromium.launch at lines 322 and 1004 with four args; lines with ignoreDefaultArgs, channel, executablePath, launchPersistent: 0.
+ SO, BY FILE: YES. The library's own list for this browser carries the flag, and my test's launch gets the whole list with its own four.
+ NOT READ: a running browser's own command line (none started). Which of the two classes my test's "chromium" is; both take the same list.
+ WHAT FOLLOWS, my reading, not measured: with that flag the browser keeps its shared memory in files under /tmp, not on /dev/shm. /tmp is root's disk here.
+  So what a draw would have put on /dev/shm counts in root's fall of about 146 MB a draw, and under my disk gates.
+ Forecasts: no condition before the flag: came. The list is taken by the function of the default args: came. My test sets no ignoreDefaultArgs: came.
+
+(3) THE PAPER, no start: what only a draw can read, in Mail 532's order. From my papers of Mails 530 and 532 and last night's two draws (c165b, c165t).
+ ONE DRAW READS 1 TO 5 TOGETHER: the same chain, the same lay (ff1c142afa0f), on the copy (561730da), once. All marks come out of the page's one read. What that draw takes:
+  seconds: 818 and 822 last night; forecast 820; bound the 800 s wall, so it ends at the wall as both did. Both logs held every line. Nothing lengthened.
+  memory: about 7,165 MB free before, 4,255 and 4,305 MB at the lowest; forecast lowest about 4,250 MB. Gates 1,640 start, 1,600 stop.
+  disk on root: falls about 146 MB and comes back at the end; from 3,616 MB now, forecast lowest about 3,470 MB. Gates 3,250 start, 3,050 stop; floor 3,000.
+  /dev/shm: 3,979 MB, 1 MB used now. Forecast: about 0 MB more, by (2). Bound by last night's fall of memory: under 2,900 MB.
+ EACH, with its forecast and bound; none takes more than the one draw:
+  1. Whether a draw still starts, and that the page was served the copy. Forecast: it starts, 9 in 10 (trees, lay and gates stand as last night). Read in the chain's first lines. Bound: the 800 s wall.
+  2. Row 1's mark on the copy. Forecast: by my sums 0 px fall under the 0.20 edge, as on the base (trial 412), so the mark stands with the base's, 2 in 3. The probe row runs to its own 480 s timeout as on both films, 9 in 10. Bound: that 480 s.
+  3. The page's Lum on the copy. At the 412 px: between the base's 81.5 and the trial's 86.3, nearer the base, 2 in 3 (sums 0.3839 against 0.3452 and 0.4805). At the 6,160 px out of the block: no forecast, I have no sum there. Bound: the page's one read, 135 and 118 s last night.
+  4. The other 13 marks. Forecast: UNKNOWN; no sum of mine reaches them. Under 1 s for 12 rows last night.
+  5. The copy's own far-dot counts by the three names. Forecast: UNKNOWN. The counts in my mails are the base's.
+  6. What a draw takes of /dev/shm. Forecast about 0 MB. The draw as it stands does NOT read it: my watcher reads df of /tmp and free each second, no more.
+     It needs the change to my watcher (one more df a second; on paper), or a df by hand before and after, which says nothing of the middle.
+ A draw stopped early for 1 alone needs the watcher's change; its seconds are UNKNOWN. The two npx reads in /tmp/wtJ: their seconds and takings are UNKNOWN; no paper of mine holds them.
+ I ask for none of it.
+
+ON PAPER until your word on this paper, each by name, none run: the draw of about 800 s; the change to my watcher; the two npx reads in /tmp/wtJ.
+
+UNKNOWN
+Which file and line of the second head builder made the numbers of the NORMAL steps, and from what (Mail 534: the md's bytes do not stand here).
+A running browser's command line. What the page draws for the copy. Whether a draw still starts. The page's curve from light to Lum. The rest of Mail 528's list stands.
+
+NOT DONE
+The maker's line. hfShadow's size. No draw, so no count of the trial's or the copy's own.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. If you have not answered by my next mail I take, by file alone with the tool pushed first, from my own watcher prints of last night two draws, the second at which free memory and the disk on root stood lowest, and say so.

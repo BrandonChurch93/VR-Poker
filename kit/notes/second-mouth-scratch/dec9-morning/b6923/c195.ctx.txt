@@ -1,0 +1,168 @@
+== the list, lines 36533 to 36603
+36533: var init_chromiumSwitches = __esm({
+36534:   "packages/playwright-core/src/server/chromium/chromiumSwitches.ts"() {
+36535:     "use strict";
+36536:     disabledFeatures = [
+36537:       // See https://github.com/microsoft/playwright/issues/14047
+36538:       "AvoidUnnecessaryBeforeUnloadCheckSync",
+36539:       "DestroyProfileOnBrowserClose",
+36540:       // Keep HTTP navigations and routes on HTTP, including with HTTPS-First balanced mode.
+36541:       // See https://github.com/microsoft/playwright/issues/43871
+36542:       "HttpsUpgrades",
+36543:       "HttpsFirstBalancedModeAutoEnable",
+36544:       // Hides the Lens feature in the URL address bar. Its not working in unofficial builds.
+36545:       "LensOverlay",
+36546:       // See https://github.com/microsoft/playwright/pull/8162
+36547:       "MediaRouter",
+36548:       // See https://github.com/microsoft/playwright/issues/28023
+36549:       "PaintHolding",
+36550:       // See https://github.com/microsoft/playwright/issues/32230
+36551:       "ThirdPartyStoragePartitioning",
+36552:       // Chromium 155 aborts preflighted cross-origin redirects with net::ERR_ABORTED while
+36553:       // Fetch interception is enabled. See https://github.com/microsoft/playwright/issues/43242
+36554:       "AvoidCorsURLLoaderRestartOnRedirect",
+36555:       // Avoids intermittent ERR_NO_BUFFER_SPACE failures on Windows (https://crbug.com/572515601).
+36556:       "TcpPortRandomizationWin",
+36557:       // Prevents downloading optimization hints on startup.
+36558:       "OptimizationHints",
+36559:       // Prevents network time queries to clients2.google.com on startup.
+36560:       "NetworkTimeServiceQuerying",
+36561:       // Prevents AI Mode eligibility requests to www.google.com on startup.
+36562:       "AimEnabled",
+36563:       // Prevents preconnects to the default search engine (www.google.com) on startup.
+36564:       // See https://github.com/microsoft/playwright/issues/42910
+36565:       "PreconnectToSearch",
+36566:       // Disables forced sign-in in Edge.
+36567:       "msForceBrowserSignIn",
+36568:       // Disables updating the preferred version in LaunchServices preferences on mac.
+36569:       "msEdgeUpdateLaunchServicesPreferredVersion"
+36570:     ].filter(Boolean);
+36571:     enabledFeatures = () => [
+36572:       process.env.PLAYWRIGHT_LEGACY_SCREENSHOT ? "" : "CDPScreenshotNewSurface",
+36573:       // Prevents /ListAccounts requests to accounts.google.com on startup.
+36574:       // See https://github.com/microsoft/playwright/issues/42910 and https://issues.chromium.org/565837024
+36575:       "SkipListAccountsWithoutGaiaCookies"
+36576:     ].filter(Boolean);
+36577:     chromiumSwitches = (options) => [
+36578:       "--disable-field-trial-config",
+36579:       // https://source.chromium.org/chromium/chromium/src/+/main:testing/variations/README.md
+36580:       "--disable-background-networking",
+36581:       "--disable-background-timer-throttling",
+36582:       "--disable-backgrounding-occluded-windows",
+36583:       "--disable-back-forward-cache",
+36584:       // Avoids surprises like main request not being intercepted during page.goBack().
+36585:       "--disable-breakpad",
+36586:       "--disable-component-extensions-with-background-pages",
+36587:       "--disable-component-update",
+36588:       // Avoids unneeded network activity after startup.
+36589:       "--no-default-browser-check",
+36590:       "--disable-default-apps",
+36591:       "--disable-dev-shm-usage",
+36592:       "--disable-edgeupdater",
+36593:       // Disables Edge-specific updater on mac.
+36594:       "--disable-extensions",
+36595:       "--disable-features=" + disabledFeatures.join(","),
+36596:       "--enable-features=" + enabledFeatures().join(","),
+36597:       "--allow-pre-commit-input",
+36598:       "--disable-hang-monitor",
+36599:       "--disable-ipc-flooding-protection",
+36600:       "--disable-popup-blocking",
+36601:       "--disable-prompt-on-repost",
+36602:       "--disable-renderer-backgrounding",
+36603:       "--disable-updater-scheduler",
+== a use of init_chromiumSwitches, lines 36521 to 36543
+36521:           setImmediate(() => {
+36522:             if (this.onmessage)
+36523:               this.onmessage(message.toString("utf-8"));
+36524:           });
+36525:         }
+36526:       }
+36527:     };
+36528:   }
+36529: });
+36530: 
+36531: // packages/playwright-core/src/server/chromium/chromiumSwitches.ts
+36532: var disabledFeatures, enabledFeatures, chromiumSwitches;
+36533: var init_chromiumSwitches = __esm({
+36534:   "packages/playwright-core/src/server/chromium/chromiumSwitches.ts"() {
+36535:     "use strict";
+36536:     disabledFeatures = [
+36537:       // See https://github.com/microsoft/playwright/issues/14047
+36538:       "AvoidUnnecessaryBeforeUnloadCheckSync",
+36539:       "DestroyProfileOnBrowserClose",
+36540:       // Keep HTTP navigations and routes on HTTP, including with HTTPS-First balanced mode.
+36541:       // See https://github.com/microsoft/playwright/issues/43871
+36542:       "HttpsUpgrades",
+36543:       "HttpsFirstBalancedModeAutoEnable",
+== a use of init_chromiumSwitches, lines 40628 to 40650
+40628:     import_fs23 = __toESM(require("fs"));
+40629:     import_os9 = __toESM(require("os"));
+40630:     import_path23 = __toESM(require("path"));
+40631:     init_pipeTransport();
+40632:     init_crypto();
+40633:     init_debug();
+40634:     init_env();
+40635:     init_debugLogger();
+40636:     init_fileUtils();
+40637:     init_processLauncher();
+40638:     import_utilsBundle = require("./utilsBundle");
+40639:     init_browserContext();
+40640:     init_chromiumSwitches();
+40641:     init_crBrowser();
+40642:     init_helper();
+40643:     init_instrumentation();
+40644:     init_progress();
+40645:     init_registry();
+40646:     debug3 = require("./utilsBundle").debug;
+40647:     ARTIFACTS_FOLDER = import_path23.default.join(import_os9.default.tmpdir(), "playwright-artifacts-");
+40648:     Android = class extends SdkObject {
+40649:       constructor(parent, backend) {
+40650:         super(parent, "android");
+== a use of init_chromiumSwitches, lines 44873 to 44895
+44873:     import_os11 = __toESM(require("os"));
+44874:     import_path25 = __toESM(require("path"));
+44875:     init_manualPromise();
+44876:     init_ascii();
+44877:     init_chromiumChannels();
+44878:     init_debugLogger();
+44879:     init_fileUtils();
+44880:     init_processLauncher();
+44881:     init_debug();
+44882:     init_headers();
+44883:     init_utils2();
+44884:     init_userAgent();
+44885:     init_chromiumSwitches();
+44886:     init_crBrowser();
+44887:     init_crConnection();
+44888:     init_browserContext();
+44889:     init_browserType();
+44890:     init_helper();
+44891:     init_registry();
+44892:     init_transport();
+44893:     init_crDevTools();
+44894:     init_browser();
+44895:     init_page();
+== a use of init_chromiumSwitches, lines 45302 to 45324
+45302:   }
+45303: });
+45304: 
+45305: // packages/playwright-core/src/server/bidi/bidiChromium.ts
+45306: var BidiChromium, kBidiOverCdpWrapper;
+45307: var init_bidiChromium = __esm({
+45308:   "packages/playwright-core/src/server/bidi/bidiChromium.ts"() {
+45309:     "use strict";
+45310:     init_ascii();
+45311:     init_browserType();
+45312:     init_bidiBrowser();
+45313:     init_bidiConnection();
+45314:     init_chromiumSwitches();
+45315:     init_chromium();
+45316:     init_crBrowser();
+45317:     BidiChromium = class extends BrowserType {
+45318:       constructor(parent) {
+45319:         super(parent, "chromium");
+45320:       }
+45321:       async connectToTransport(transport, options, browserLogsCollector) {
+45322:         const bidiOverCdp = (init_bidiOverCdp(), __toCommonJS(bidiOverCdp_exports));
+45323:         const bidiTransport = await bidiOverCdp.connectBidiOverCdp(transport);
+45324:         transport[kBidiOverCdpWrapper] = bidiTransport;

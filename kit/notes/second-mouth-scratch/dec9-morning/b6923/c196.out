@@ -1,0 +1,51 @@
+THE LIBRARY: playwright-core 1.65.2; coreBundle.js 78764 lines, sha256 874451b4
+THE FLAG: line 36591: "--disable-dev-shm-usage",. The list it stands in begins at line 36577: chromiumSwitches = (options) => [
+   lines from the list's start to the flag: 14; of them not a plain quoted switch and not a comment: 0
+   the two lines before the flag and the line after:
+      36589:       "--no-default-browser-check",
+      36590:       "--disable-default-apps",
+      36591:       "--disable-dev-shm-usage",
+      36592:       "--disable-edgeupdater",
+   the list ends at line 36631: ].filter(Boolean);; lines of it with options or a '?': 2
+      36577:     chromiumSwitches = (options) => [
+      36627:       options?.android ? "" : "--disable-sync",
+WHO CALLS chromiumSwitches( : 3 line(s) of coreBundle.js
+   every line that names chromiumSwitches (init_chromiumSwitches and the path's .ts left out): 5
+      36532: var disabledFeatures, enabledFeatures, chromiumSwitches;
+      36577: chromiumSwitches = (options) => [
+      40850: ...chromiumSwitches({ android: true }),
+      45178: const chromeArguments = [...chromiumSwitches()];
+      45383: const chromeArguments = [...chromiumSwitches()];
+   line 40850: ...chromiumSwitches({ android: true }),
+      in the function that begins at line 40844: _defaultArgs(options, socketName) {
+      of the class that begins at line 40648: Android = class extends SdkObject {
+      'if' lines of that function before the call: 0
+      WHO CALLS _defaultArgs( : 1 line(s)
+         line 40830: const commandLine = this._defaultArgs(options, socketName).join(" ");
+            in: 40826: async launchBrowser(progress2, pkg = "com.android.chrome", options) {
+   line 45178: const chromeArguments = [...chromiumSwitches()];
+      in the function that begins at line 45169: _innerDefaultArgs(options) {
+      of the class that begins at line 44900: Chromium = class extends BrowserType {
+      'if' lines of that function before the call: 3
+         45172:         if (userDataDirArg)
+         45174:         if (args.find((arg2) => arg2.startsWith("--remote-debugging-pipe")))
+         45176:         if (args.find((arg2) => !arg2.startsWith("-")))
+      WHO CALLS _innerDefaultArgs( : 4 line(s)
+         line 40851: ...this._innerDefaultArgs(options)
+            in: 40844: _defaultArgs(options, socketName) {
+         line 45071: const args = this._innerDefaultArgs(options);
+            in: 45068: async launchWithSeleniumHub(progress2, hubUrl, options) {
+         line 45160: const chromeArguments = this._innerDefaultArgs(options);
+            in: 45159: async defaultArgs(options, isPersistent, userDataDir) {
+         line 45362: const chromeArguments = this._innerDefaultArgs(options);
+            in: 45361: async defaultArgs(options, isPersistent, userDataDir) {
+   line 45383: const chromeArguments = [...chromiumSwitches()];
+      in the function that begins at line 45374: _innerDefaultArgs(options) {
+      of the class that begins at line 45317: BidiChromium = class extends BrowserType {
+      'if' lines of that function before the call: 3
+         45377:         if (userDataDirArg)
+         45379:         if (args.find((arg2) => arg2.startsWith("--remote-debugging-pipe")))
+         45381:         if (args.find((arg2) => !arg2.startsWith("-")))
+      WHO CALLS _innerDefaultArgs( : 4 line(s)
+         line 40851: ...this._innerDefaultArgs(options)
+(521 lines left out of 571; limit 50)
