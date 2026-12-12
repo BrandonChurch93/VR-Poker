@@ -3826,3 +3826,27 @@ What the page lays under a viseme beside it (the jaw) is not
 read but for viseme_aa. This calls nothing MET; nothing said
 of how it looks; nothing made.
 Forecasts in all: 302 cells, 72 not held, 3 not judged.
+
+## What the visemes' rows would weigh if only the further-off points got one: on paper (6:22 PM MT)
+
+No new run of a reader: sums over the 14 speaking visemes'
+records just above (his reader's, on ecafd11e, each viseme
+alone at 1, the lips' box), by a line of my own, NOT a
+committed reader, printed by one command before this was
+written. A point that a viseme alone leaves over N degrees off
+is a point whose row would be worth N degrees or more.
+| rows only for points of the box a viseme alone leaves | rows, the 14 summed | at 14 B a row (floats) | beside the scratch's spare of 42,780 B |
+|---|---|---|---|
+| turned over 5 degrees (the rule as it stands; my b6551 record) | 8,433 | 118,062 B | 75,282 B over |
+| over 10 degrees off | 5,927 | 82,978 B | 40,198 B over |
+| over 20 degrees off | 3,165 | 44,310 B | 1,530 B over |
+As signed bytes (5 B a row; the size STATED; whether the page
+takes them UNKNOWN) the over-10 rows are 29,635 B and would
+leave 13,145 B. The new accessors' own words are NOT summed in
+any cell; for the scratch they came to 3,442 B (47,444 B added
+in all, 44,002 B of rows, by the two files' bytes). So by
+these records float rows for the visemes in the lips' box do
+not fit under 10,000,000 B beside the scratch's rows at any of
+the three thresholds. A sum on paper; nothing made; it calls
+nothing MET; the bar is not mine to move and I ask nothing of
+it.
