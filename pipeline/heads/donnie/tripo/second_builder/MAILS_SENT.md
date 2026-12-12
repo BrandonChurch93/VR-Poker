@@ -657,3 +657,13 @@ Nothing placed, offered, laid. Nothing MET. Item 195.
 Next: forecast NP pushed, then one start. Mail 5:12 AM.
 
 SENT 4:46 AM MT Dec 12 (the words above, 145 by wc -w).
+
+## Mail of 5:03 AM MT Dec 12 (149 words)
+
+Clock 5:03 AM MT. Disk / 2994 MB. Tip 547353045. By sum; no head file made; nothing fitted, drawn, offered. One start (NP), inside its bound.
+MISSES FIRST: 137 of 641 forecasts fallen, 5 not judged. New: NP4.
+NOT FITTED, every frame of the join's line files, a row on every shape, read against his records (none holds these); files b6437/b6898_where_in_*, b6898_how_many_points_*, b6945_*.
+Film ecafd11e: of 351,693 further-off point-frames, all but 28 at x under -15 or over 15 mm; 253 of 849 points hold them, 53 hold half; 350,430 where a row standing there turns the normal 30 degrees or more at weight 1, 221,128 at 90 or more.
+Rough 0ede6f9a: of 318,406, all but 4,956 so; 218 of 468 points, 42 hold half; 307,221 at 45 or more.
+Why: NOT READ. Nothing MET. Items 193-196.
+Next: which shapes' rows turn 90 or more there. Mail 5:28 AM.
