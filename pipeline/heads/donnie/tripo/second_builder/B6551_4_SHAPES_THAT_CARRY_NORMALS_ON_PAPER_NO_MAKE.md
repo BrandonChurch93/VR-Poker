@@ -4813,3 +4813,30 @@ So at this frame the points past 90 degrees stand at the
 lips' two corners, where the surface folds over under the
 frame. That is the corner matter (B6356 (2): its skin change
 stays on paper). I name no cause beyond the counts and places.
+
+## Every frame, rows none against a row on every shape, by sum, on paper: FORECAST (6:57 PM MT)
+
+The two frames read by sum were two. Sought first by content:
+no record holds a sum over the frames. A new reader of mine,
+committed with this forecast, not yet run and not tried: off_
+by_point_by_sum_rows_none_against_rows_all_over_every_frame_
+of_donnies_line_files.py (my every-frame reader's lines copied
+with one difference, said in its first lines: B is the same
+file with, in memory, a row on every shape, made as my sum of
+45b5fd76c makes it). ON PAPER; film ecafd11e; no file made;
+the join's tree 0743e0b4e (/tmp/w/j3, read only); one process.
+The files' frames, not what the page draws. TIER film; NOT
+FITTED; no draw. Forecast, the lips' box, over the frames that
+move it, A = rows none, B = a row on every shape:
+- ES1: its cells at E1.10 frame 32 and G3.07 frame 187 equal
+  my by-point records by sum there (595, 195, 68, 86.5, 145.0;
+  560, 157, 74, 91.6, 143.0), but for a tenth of a degree in a
+  largest.
+- ES2: B reads fewer points over 10 degrees off than A in over
+  90 in 100 of the frames.
+- ES3: 15 or more points read further off on B by over 10
+  degrees in 10 to 40 in 100 of the frames.
+- ES4: more points read over 90 degrees off on B than on A in
+  20 to 60 in 100 of the frames.
+- ES5: the counts over 10 degrees off summed over the frames:
+  B's is under half of A's.
