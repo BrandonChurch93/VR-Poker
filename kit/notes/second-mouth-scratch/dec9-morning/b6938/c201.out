@@ -1,0 +1,71 @@
+A. LOG page_c165b.film.log (102 lines, 139952 bytes). The film named to the chain, by the watcher's print: 1b847a62. The file I take it to be: /tmp/s113/base.film.glb, sha256 1b847a62d9b9 (the same fi
+   line 1 of the log: tree bcbbbe7cec31e2bd19432646fd0917d77837c39b donnie film 1b847a62d9b9 rough 695d329a6621 sal film a461f884fc73 rough b59581fc60e6
+   lines with '1b847a62d9b9': 1, the first at line 1, the last at line 1
+         1:tree bcbbbe7cec31e2bd19432646fd0917d77837c39b donnie film 1b847a62d9b9 rough 695d329a6621 sal film a461f884fc73 rough b59581fc60e6
+   lines with '1b847a62': 1, the first at line 1, the last at line 1
+         1:tree bcbbbe7cec31e2bd19432646fd0917d77837c39b donnie film 1b847a62d9b9 rough 695d329a6621 sal film a461f884fc73 rough b59581fc60e6
+   lines with 'base.film.glb': 16, the first at line 38, the last at line 81
+         38:Donnie film, the page's still (the trial head /tmp/s113/base.film.glb), laugh's peak, close: upper row 132 columns, x 774 to 905, outline 2379 px (6 meshes dra
+         40:Donnie film, the page's still (the trial head /tmp/s113/base.film.glb), laugh's peak, close: the page's count of the slits: 12 columns of 132 lit under 0.8 of 
+   lines with 'DONNIE_MOUTHPAGE': 1, the first at line 22, the last at line 22
+         22: not drawn in this run (film draws for 274 to 359 s of a row's 480 s; DONNIE_MOUTHPAGE_EYE=seat reads the file from the seat, by hand)
+   lines with 'served': 0
+   lines with 'trial': 16, the first at line 38, the last at line 81
+         38:Donnie film, the page's still (the trial head /tmp/s113/base.film.glb), laugh's peak, close: upper row 132 columns, x 774 to 905, 
+         40:Donnie film, the page's still (the trial head /tmp/s113/base.film.glb), laugh's peak, close: the page's count of the slits: 12 col
+   lines with 'head [0-9a-f]{6}': 0
+   lines with 'sha256': 0
+B. the last row's line is line 100 of 102. THE LINES AFTER IT (2):
+      101:  ↓  browser  tests/world.donnie.mouthpage.test.ts > the pa [...] ox at either corner of his mouth (10 x 6 px from the lip loop's corner point; bar 0, Donnie's second's pit row)
+      102:  ↓  browser  tests/world.donnie.mouthpage.test.ts > the pa [...] iece (the 4 px right above each tooth's top under Lum 40; bar 0; the line's px on his skin printed with no bar)
+   of all lines: rows with a mark 14; skipped rows (down arrow) 15, of them with 'rough:' 13, with 'the hold' 2; lines with Error or error: 0; with 'Test Files' or Duration: 0
+A. LOG page_c165t.film.log (101 lines, 139782 bytes). The film named to the chain, by the watcher's print: 6a754a5a. The file I take it to be: /tmp/l11/s6650.film.glb, sha256 6a754a5a16ac (the same fi
+   line 1 of the log: tree bcbbbe7cec31e2bd19432646fd0917d77837c39b donnie film 1b847a62d9b9 rough 695d329a6621 sal film a461f884fc73 rough b59581fc60e6
+   lines with '6a754a5a16ac': 0
+   lines with '6a754a5a': 0
+   lines with 's6650.film.glb': 16, the first at line 38, the last at line 81
+         38:Donnie film, the page's still (the trial head /tmp/l11/s6650.film.glb), laugh's peak, close: upper row 132 columns, x 774 to 905, outline 2379 px (6 meshes dra
+         40:Donnie film, the page's still (the trial head /tmp/l11/s6650.film.glb), laugh's peak, close: the page's count of the slits: 12 columns of 132 lit under 0.8 of 
+   lines with 'DONNIE_MOUTHPAGE': 1, the first at line 22, the last at line 22
+         22: not drawn in this run (film draws for 274 to 359 s of a row's 480 s; DONNIE_MOUTHPAGE_EYE=seat reads the file from the seat, by hand)
+   lines with 'served': 0
+   lines with 'trial': 16, the first at line 38, the last at line 81
+         38:Donnie film, the page's still (the trial head /tmp/l11/s6650.film.glb), laugh's peak, close: upper row 132 columns, x 774 to 905, 
+         40:Donnie film, the page's still (the trial head /tmp/l11/s6650.film.glb), laugh's peak, close: the page's count of the slits: 12 col
+   lines with 'head [0-9a-f]{6}': 0
+   lines with 'sha256': 0
+B. the last row's line is line 99 of 101. THE LINES AFTER IT (2):
+      100:  ↓  browser  tests/world.donnie.mouthpage.test.ts > the pa [...] ox at either corner of his mouth (10 x 6 px from the lip loop's corner point; bar 0, Donnie's second's pit row)
+      101:  ↓  browser  tests/world.donnie.mouthpage.test.ts > the pa [...] iece (the 4 px right above each tooth's top under Lum 40; bar 0; the line's px on his skin printed with no bar)
+   of all lines: rows with a mark 14; skipped rows (down arrow) 15, of them with 'rough:' 13, with 'the hold' 2; lines with Error or error: 0; with 'Test Files' or Duration: 0
+C. MY LAID TEST AS KEPT (sha256 ff1c142afa0f): the film's path from the environment
+      150: // DONNIE_MOUTHPAGE_FILM=/path/head.glb (the page is then served that file as his head of that tier; the row says so).
+      151: import { describe, expect, it } from "vitest";
+      152: import { spawn } from "node:child_process";
+      153: import { createRequire } from "node:module";
+      154: import fs from "node:fs";
+      155: import path from "node:path";
+      156: // @ts-expect-error plain JavaScript helpers shared with the tools
+      157: import { freePort } from "../tools/lib/page.mjs";
+      158: 
+      159: const ROOT = path.resolve(import.meta.dirname, "..");
+   in readTier (lines 316 to 785): lines with 'head' as a word: 13; with route( or fulfill(: 3; with sha256 or createHash: 0; with console.: 0
+      316: async function readTier(tier: "rough" | "film"): Promise<{ read: Read; seat: Read | null; head: string }> {
+      331: await page.route("**/src/world/lights.ts*", async (route: { fetch: () => Promise<{ text: () => Promise<string> }>; fulfill: (opts: unknown) => Promise<void> }) => {
+      337: return route.fulfill({ response: resp, body });
+      342: await page.route(`**/assets/men/donnie-head.${tier}.glb*`, (route: { fulfill: (opts: unknown) => Promise<void> }) => route.fulfill({ status: 200, contentType: "model/gltf-b
+      548: if (!cols.length) return { teethLip: { teeth: 0, lip: 0, ratio: 0, pageRatio: 0, under: "", wide: 0, first: 0, last: 0, top: 0, crease: 0, box: [0, 0, 0, 0], lowerColumns: 
+      586: return { light: s / Math.max(1, n), tall: n / Math.max(1, to - from) };
+      610: if (!rowLike(sx, sy)) return { rowFirst: 0, rowLast: 0, rowPx: 0, leftGap: 0, rightGap: 0, atCuts: [], tenth: { columns: 0, left: 0, right: 0, middle: 0, endLeft: 0, endR
+      640: return { tenth, rowFirst: rf, rowLast: rl, rowPx, leftGap: gapAt(rf, -1, a.dark), rightGap: gapAt(rl, 1, a.dark), atCuts: a.cornerCuts.map((cut: number): [number, number,
+      671: return { lit: n, paintToo: too, paint: [+(sr / Math.max(1, n)).toFixed(1), +(sg / Math.max(1, n)).toFixed(1), +(sb / Math.max(1, n)).toFixed(1)], inside, insideBlack, by,
+      676: return { light: cc.reduce((q, c) => q + c.light, 0) / Math.max(1, cc.length), tall: cc.reduce((q, c) => q + (c.end - c.top + 1), 0) / Math.max(1, cc.length) };
+      756: return { teeth: +teeth.toFixed(1), lip: +lip.toFixed(1), ratio: +(teeth / Math.max(1, lip)).toFixed(3), colourRatio: +(colourTeeth / Math.max(1, lip)).toFixed(3), colourT
+      759: return {
+      777: return { read, seat, head: trial ? `the trial head ${trial}` : "the tree's own head" };
+   in the whole test: lines with console.: 26; lines of a row that name head: 20
+      819: if (seat) console.log(`[mouthpage] ${tier} beside, from the seat's eye, no bar: ${text(seat)}`);
+      831: console.log(`[mouthpage] ${tier} eye: ${EYE === "front" ? `his face's front, ${r.eye.join(", ")}: the seat's eye turned ${r.turnDegrees} degrees about the aim onto his head's forwa
+      832: for (const s120 of ((r as unknown as { probe120?: string[] }).probe120 ?? [])) console.log(`[mouthpage SCRATCH c120] ${tier} probe ${s120}`); // SCRATCH c129 (the tag stays c120's)
+      833: console.log(`Donnie ${tier}, the page's still (${head}), laugh's peak, close: upper row ${r.columns} columns, x ${r.first} to ${r.last}, outline ${r.outlinePx} px (${r.meshesSwappe
+(7 lines left out of 77; limit 70)

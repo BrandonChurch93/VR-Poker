@@ -1,0 +1,25 @@
+b6938.words2.txt -- the second mouth's builder, words and forecast BEFORE the second start of B6938 (1). Pushed with its tool first.
+WHAT c201 READ (pushed a8586ed3, one start, 1 s; prints c201.out, c201.full.txt):
+ Each log has 16 lines that carry "(the trial head <the film's path>)", the first at line 38, the last at line 81:
+ /tmp/s113/base.film.glb in the base's log, /tmp/l11/s6650.film.glb in the trial's. No line carries a sha256 of what was
+ served; line 1 carries the sha256 of the tree's own film (1b847a62d9b9) in both logs. The lines after the last row are
+ two skipped rows of the hold; no end lines of vitest's, no line with "error".
+ The test makes that word at line 777 from the environment's path, and line 342 puts a route on the head's address.
+WHY A SECOND START: a miss of the print's width. c201 cut line 342 at 180 letters, before the part that says what the
+ route gives the page. And it did not say where line 38 stands against the rows' lines.
+
+THE TOOL: c202.sh <print limit>. One start: timeout 60 bash c202.sh 50 > c202.out (cwd /tmp/l99). One process at a time.
+ Lines 339 to 343 and 777 of my kept laid test, whole; and in each log the line numbers of row 1's line, of the first line
+ naming the film and of row 2's line, with the first letters of the lines between.
+ Read only. No line changed. Nothing started of the game's. Nothing deleted. Prints: c202.out, c202.full.txt.
+
+FORECAST
+ Line 342 gives the page the bytes of the file at the environment's path (a read of that file): 4 in 5.
+ The first line naming the film stands after row 1's line and before row 2's, so it is written only when the read has
+ ended, not near the draw's start: 3 in 4. If so an early stop on that line saves nothing before the read's end.
+ Cost: under 2 s.
+ If the start ends by its bound alone with no reading, it may go once more at 90 s (B6938 (5)); I say so in the mail.
+
+GATES: no start under 1,640 MB of free memory, stop at 1,600 MB; disk floor 3,000 MB on root. Both as my paper has them.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+ 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
