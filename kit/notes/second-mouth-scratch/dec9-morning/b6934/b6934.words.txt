@@ -1,0 +1,25 @@
+b6934.words.txt -- the second mouth's builder, words and forecast BEFORE the start of B6934 (1). Pushed with its tool before the start.
+B6934 (1): by file, read only, the tool named first, bound 60 s: the lowest memory and disk from last night's watcher prints,
+each figure marked read or reckoned.
+
+THE TOOL NAMED: c197.sh <print limit>. One start: timeout 60 bash c197.sh 50 > c197.out (cwd /tmp/l99). One process at a time.
+ It reads my watcher's own prints of last night's two draws under /tmp/l99: c165b.prog and c165t.prog, and the small files
+ of the same labels (.before, .lowest, .lowmem, .reads, .wall, .done, .rc). It reads df -m of root and free -m once, for now.
+ READ = the figure stands so in a print of the watcher's. RECKONED = I make it from read figures and show the sum.
+ Nothing of the game's run. No file changed. Nothing deleted. No draw, no make, no browser.
+ Prints: c197.out, c197.full.txt.
+ BEFORE this tool I looked by hand at my own c165b.prog (three lines) and at the list of the files of both labels, to learn
+ the print's form. My own prints; named here.
+
+FORECAST
+ Lowest free memory, 4,255 and 4,305 MB: both READ in the prints. Came from my paper; I expect them to stand: 9 in 10.
+ Lowest free disk: READ in the prints, but NOT the "about 3,470 MB" of my Mail 535. That figure is RECKONED (now's 3,616 less
+ a fall), and the draws of last night began near 3,259 MB, not 3,616. I expect the base's draw to show a fall of 145 MB
+ (3,259 to 3,114, seen in my hand look) and the trial's within 10 MB of it: 3 in 4.
+ The "820 s": RECKONED from 818 and 822, which are READ.
+ Cost: 1 to 3 s.
+ If the start ends by its bound alone with no reading, it may go once more at 90 s (B6934 (4)); I say so in the mail.
+
+GATES: no start under 1,640 MB of free memory, stop at 1,600 MB; disk floor 3,000 MB on root. Both as my paper has them.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+ 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
