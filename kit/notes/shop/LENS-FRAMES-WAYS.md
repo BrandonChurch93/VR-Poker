@@ -7801,3 +7801,19 @@ L darts place 13 seed 1 bought.1.3 at the asking: its middle 6.0 mm and undersid
 ```
 
 No mend; no place named; neither owner mailed; no file of the hands' opened.
+
+## 179. The table of the clear places for the lead's ruling, by record: words and forecasts before the script is run (5:08 PM MT)
+
+The lead's B6598 (4), 5:02 PM MT: "After it, on paper, no run: one table for the lead's ruling on where bought things are served: each list place the game calls clear, your word for each hand (held, pushed, tipped), with one column left empty for the hands' cloth read, which the lead fills from his paper. No place named by you."
+
+HOW I TAKE "ON PAPER, NO RUN", said before I do it: nothing of the game is run. A script over three prints of mine lays the table, so that no cell is copied by hand: /tmp/fg/lv/cfg/table179.cjs (scratch, not in the tree, 41 lines, sha256 9bf875cf05d20d18e76951605ee9d8ee44ee2b344490d6d58fb4893e447ccbb8), checked by `node --check` (exit 0) and NOT RUN before this push. It reads: why20.base.txt (section 162: the game's firstClear asked of each of the 71 list places alone, 10 seeds); place66.control.txt (place 1 as bought, where the game itself served the thing, each hand, 10 seeds); place66.read.txt (places 2 to the last, the thing set there by my tool, each hand, 10 seeds). All three were read on 1c6baf8b.
+
+WORDS. One row for each list place the game's firstClear calls clear in 10 of 10. In the row: the thing, the place's number in its list, its x and z, turn and side; "as bought" (place 1) or "set" (places 2 on); for the right hand and for the left hand six counts of 10 starts: held by 3 s; never held by 3 s; the whiskey bottle over 1 mm from where it stood, on the tick before the hold tick (pushed); the bottle with the tipped mark then (tipped); glass.You with the tipped mark then; the thing asked for over 1 mm from where it lay then (moved); and one column left empty for the hands' cloth read. Under the table, counted by the script: the rows where a hand held 10 of 10 with the bottle not pushed, not tipped and glass.You not tipped, for both hands, one hand alone, neither, and by thing.
+
+LIMITS, said before. 10 starts a cell (seeds 1987 and 1 to 9), night.later, 1c6baf8b, the hand named in the take, to 3 s. Places 2 on are SET by my tool, not served by the game. The take with no hand named is NOT READ (the scripted source takes none); by the lead's B6578 (3), STATED by the hands' builder by file, nothing sends the nearer hand to a bought thing. Donnie's things, the ball and the hand's own road are not in the table. No place is named by it; the count under it is a count.
+
+FORECASTS, each with its ground.
+- T0. 41 rows, no cell missing. Ground: cross161's print (41 of the 71 clear; the 36 of places 2 on all read). High.
+- T1. Both hands held 10 of 10 with nothing pushed or tipped in 21 rows: the dice 11, the darts 4, the quarters 6, the bottle rocket 0, the flare 0. Ground: cross161's lists for places 2 on (10, 4, 6) and place66's control lines for place 1, read by eye just now (the dice's place 1 so for both hands; the other four not, by the right hand). Medium to high.
+
+A forecast that falls is said as fallen, first in the mail.
