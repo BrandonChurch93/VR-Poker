@@ -1,0 +1,14 @@
+before: disk free 3303 MB, memory free 7150 MB, 5:55:50 PM
+held already: /tmp/wtJ/public/assets/men/donnie-head.film.glb: 9884164 B, sha256 f434dd40
+held already: /tmp/wtJ/pipeline/heads/donnie/tripo/donnie-head.film.glb: no such file
+held already: /home/user/workspace/vr-poker/public/assets/men/donnie-head.film.glb: 7732964 B, sha256 5a0f4a69
+held already: /home/user/workspace/vr-poker/pipeline/heads/donnie/tripo/donnie-head.film.glb: 9909776 B, sha256 ecafd11e
+held already: /tmp/s113/base.film.raw.glb: 7761220 B, sha256 30103c29
+held already: /tmp/s113/ps1.film.glb: 7973956 B, sha256 73a473d8
+fetch of the one commit at depth 1, blobs left out: rc 0; .git 355026 B; FETCH_HEAD 7fd82c7c9f538704fb996e2c9c6a83843e952364; shallow lines 1; err lines 0
+the path's blob: 7908133eafbaee596670dd1d71e5a7d0c58d7e86; siblings in its dir: 2
+the one blob taken: rc 0; file 9957220 B (the lead said 9957220); sha256 13409779 (the lead said 13409779); .git 8693795 B; the whole dir 18651015 B
+bytes and sha256 as the lead said: yes
+packs: 2; objects in them: 298; branches made: 0; files checked out: 0
+after: disk free 3285 MB, 5:55:52 PM
+(lines left out: 0 of 13; limit 20)

@@ -1,0 +1,23 @@
+c132 words, before the run. B6640 (2) (b) and (c). By file and by sum. No draw, no fit, no build.
+
+THE FIRST READ (c131.py; prints c131.out, c131.v1.out, c131.fetch.out), scored
+- F1 HELD: 9,957,220 B, sha256 13409779. The fetch: .git 355,026 B after the commit and its trees, 8,693,795 B after the blob; the whole dir 18,651,015 B; disk 3,303 > 3,285 MB. Inside my forecast.
+- F2 HELD: the head's draw has the same 15,756 rows, 26,531 triangles, the same COLOR_0, NORMAL, POSITION and TEXCOORD_0 by sha, and 0 of 67 shapes differ in POSITION.
+- F3 HELD in part: all 67 shapes carry a NORMAL key; nine have rows not 0 (jawOpen 733, mouthSmile 466 and 485, mouthLowerDown 270 and 293, mouthUpperUp 337 and 345, cheekSquint 98 and 116): 3,143 rows, every one inside my fit's box.
+- F4 HELD: every line of my tools named holds on the scratch head.
+- F5 MISSED: at the hold, in the box, 653 rows turn by over 10 degrees (forecast 100 to 400). 798 rows carry a step; over 20 degrees 344.
+- F6 HELD: the four pictures inside are the same bytes.
+- My misses on that run: the print limit of 40 was too small (46 lines left out), so c131 ran twice with no change; two prints of mine came out far too long.
+- Not read: the other six draws of the two files (eyeballs, hair, gums, the head's own teeth) beyond their names and counts.
+
+WHAT c132 READS
+- The scratch head's normals at the laugh's hold (by the page's own printed weights), carried onto the base film's head rows by rest place, beside the probe's "turned" normals that the c124 still drew.
+- If the two stand close at row 1's px, the c124 turned still is a near forecast of what this head would draw there; if not, it is not. Either way it is BY SUM, not drawn.
+
+FORECAST, each scored after the run
+S1. c125's own check G1 holds again.
+S2. Base rows marked skin with no scratch row at the same rest place: 150 to 450 (my fit moved skin points).
+S3. Over the base rows that take a step: scratch to turned, the median under 10 degrees.
+S4. Row 1's low end, 19 px: a point with a step at every px; the sum says lighter than stored at 15 px or more, for scratch as for turned.
+S5. The +x end's 7 px: a point with a step at 5 px or more; scratch to turned under 15 degrees in the mean.
+S6. The four columns the turned still newly darkened: head skin in front at each dark px; a step at each; the sum says darker than stored for scratch as for turned.
