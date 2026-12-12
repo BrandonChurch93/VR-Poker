@@ -3677,3 +3677,12 @@ covers 226; not a miss).
   43 files; 23 with the floor) takes the file's own frames.
 - A reading of WHERE, not of why. No start run; none granted
   (B7052 (3)). Next item 232; next read OS. Mail due 9:45 AM.
+
+## Note after the mail of 9:19 AM MT Dec 12
+
+- Mail of 9:19 AM sent (146 words): item 231. Named next: BY
+  FILE, NO START: what stands between faceAt and the head's
+  shapes (man.ts line 347 on: `eased`, the breath, and how
+  the face's values reach the head file's shapes). To be item
+  232. Mail promised 9:45 AM.
+- NO START IS GRANTED (B7052 (3)); none is running.

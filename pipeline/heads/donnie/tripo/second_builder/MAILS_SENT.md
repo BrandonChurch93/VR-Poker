@@ -1008,3 +1008,5 @@ NOT READ: ticks at the peak; man.ts after faceAt.
 Where, not why. Guard: nothing new differs.
 Why: NOT READ. Nothing MET.
 Next: by file, no start: what stands between faceAt and the head's shapes. Mail 9:45 AM.
+
+SENT 9:19 AM MT Dec 12 (the words above, 146 by wc -w).
