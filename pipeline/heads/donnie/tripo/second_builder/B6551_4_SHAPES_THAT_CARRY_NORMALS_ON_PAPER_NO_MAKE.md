@@ -3887,3 +3887,24 @@ signed-byte rows; no draw has shown it; the join's fit and the
 teeth step did not carry them. The miss is the third of its
 kind today (the 466; his laugh's peak; this): a record sought
 after writing.
+
+## Each speaking viseme with the jaw at 0.749, the scratch beside ecafd11e: FORECAST (6:24 PM MT)
+
+Sought first: src/faces/HANDOVER.md line 78 says the jaw
+follows the loudness (STATED by the faces' owner); neither it
+nor CONTRACT.md states a jaw weight by viseme, and his record
+states one face (viseme_aa 1, jawOpen 0.749). So the jaw has
+weight under speech, and the scratch carries jawOpen's rows
+and no viseme's. The weight 0.749 under the other 13 visemes
+is MY CHOICE of a weight for this read (the one STATED weight),
+not the page's known lay. His reader shape_normals.py, not
+changed, on both files at each of the 14 speaking visemes at 1
+with jawOpen 0.749 (viseme_aa's pair of records stands
+already); then my reader of 942c80bc8, not changed. Read-only;
+no draw; TIER film; both NOT FITTED. Forecast:
+- VJ1: at every one of the 14 the scratch reads fewer points
+  of the lips' box over 10 degrees off than ecafd11e.
+- VJ2: points of the box further off on the scratch by over 10
+  degrees: 0 to 60 at each; over 0 at 10 or more of the 14.
+- VJ3: outside the box none differs by over a hundredth of a
+  degree at any.
