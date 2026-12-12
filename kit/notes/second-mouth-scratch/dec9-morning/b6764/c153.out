@@ -1,0 +1,22 @@
+CONTROL [/tmp/l11/eb1.film.glb 032d500d] against [/tmp/s113/base.film.glb 1b847a62]: rest places off in 6 rows (said 6), each 1.000 mm (said): HELD
+(1) [/tmp/l11/s6650.film.glb 6a754a5a], the head's draw: 12499 points; rest places the base's: YES; part numbers the base's: YES; x from -126.7 to 127.2 mm; all rows: part 0: 11731, part 3: 122, part 4: 324, part 5: 322; +x 6114, -x 6268, middle 117. Shapes of the base with a NORMAL step not 0: 0 of 67
+(2) [/tmp/l11/s6650.film.glb 6a754a5a] jawOpen: rows not 0: 656; part 0: 580, part 5: 76; +x 327, -x 318, middle 11; x reach +x 44.6, -x 44.8 mm; largest step +x 1.542, -x 1.567, middle 0.635
+(2) [/tmp/l11/s6650.film.glb 6a754a5a] mouthSmileLeft: rows not 0: 445; part 0: 380, part 5: 65; +x 329, -x 107, middle 9; x reach +x 44.6, -x 30.1 mm; largest step +x 1.761, -x 0.300, middle 0.355
+(2) [/tmp/l11/s6650.film.glb 6a754a5a] mouthSmileRight: rows not 0: 444; part 0: 378, part 5: 66; +x 107, -x 328, middle 9; x reach +x 31.4, -x 44.8 mm; largest step +x 0.526, -x 1.713, middle 0.353
+(2) [/tmp/l11/s6650.film.glb 6a754a5a] mouthLowerDownLeft: rows not 0: 294; part 0: 245, part 5: 49; +x 236, -x 48, middle 10; x reach +x 40.9, -x 26.5 mm; largest step +x 1.139, -x 0.384, middle 0.811
+(2) [/tmp/l11/s6650.film.glb 6a754a5a] mouthLowerDownRight: rows not 0: 292; part 0: 243, part 5: 49; +x 52, -x 231, middle 9; x reach +x 27.2, -x 41.1 mm; largest step +x 0.400, -x 1.307, middle 0.896
+(2) [/tmp/l11/s6650.film.glb 6a754a5a] mouthUpperUpLeft: rows not 0: 324; part 0: 279, part 5: 45; +x 230, -x 87, middle 7; x reach +x 44.6, -x 29.5 mm; largest step +x 1.367, -x 0.324, middle 0.247
+(2) [/tmp/l11/s6650.film.glb 6a754a5a] mouthUpperUpRight: rows not 0: 320; part 0: 273, part 5: 47; +x 78, -x 235, middle 7; x reach +x 30.8, -x 44.8 mm; largest step +x 0.340, -x 1.476, middle 0.251
+(2) [/tmp/l11/s6650.film.glb 6a754a5a] cheekSquintLeft: rows not 0: 117; part 0: 93, part 5: 24; +x 115, -x 0, middle 2; x reach +x 44.4, -x 0.0 mm; largest step +x 1.696, -x 0.000, middle 0.103
+(2) [/tmp/l11/s6650.film.glb 6a754a5a] cheekSquintRight: rows not 0: 123; part 0: 97, part 5: 26; +x 0, -x 121, middle 2; x reach +x 0.0, -x 44.8 mm; largest step +x 0.000, -x 1.617, middle 0.103
+(3) [/tmp/l11/s6650.film.glb 6a754a5a], taken together: shapes with a NORMAL step not 0: 9; the sum over shapes: 3015 rows; rows counted once: 711; part 0: 630, part 5: 81; +x 346, -x 351, middle 14; x reach +x 44.6, -x 44.8 mm; loop rows (the last 81) among them: 81
+(3) [/tmp/l11/s6650.film.glb 6a754a5a], taken together, part 0: 630 rows; +x 306, -x 311, middle 13; x reach +x 44.6, -x 44.8 mm
+(3) [/tmp/l11/s6650.film.glb 6a754a5a], taken together, part 5: 81 rows; +x 40, -x 40, middle 1; x reach +x 37.4, -x 36.5 mm
+(4) [/tmp/l11/s6650.film.glb 6a754a5a] the pair cheekSquint: Left has +x 115, -x 0, middle 2; Right has -x 121, +x 0, middle 2
+(4) [/tmp/l11/s6650.film.glb 6a754a5a] the pair mouthLowerDown: Left has +x 236, -x 48, middle 10; Right has -x 231, +x 52, middle 9
+(4) [/tmp/l11/s6650.film.glb 6a754a5a] the pair mouthSmile: Left has +x 329, -x 107, middle 9; Right has -x 328, +x 107, middle 9
+(4) [/tmp/l11/s6650.film.glb 6a754a5a] the pair mouthUpperUp: Left has +x 230, -x 87, middle 7; Right has -x 235, +x 78, middle 7
+(5) [/tmp/l11/s6650.film.glb 6a754a5a] ALIKE by the words (rows differ by under 10 in 100, reach by under 2.0 mm): rows +x 346, -x 351, differ by 1.4 in 100; reach +x 44.6, -x 44.8 mm, differ by 0.2 mm: YES
+This read meets nothing: it is a sum by file, not a draw. It moves no line of the NOT MET list.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's; nothing drawn, nothing counted anew.
+(0 lines left out of 21; limit 30)

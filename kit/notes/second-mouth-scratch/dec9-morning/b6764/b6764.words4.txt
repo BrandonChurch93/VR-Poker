@@ -1,0 +1,20 @@
+B6764 WORDS 4, before ruling 3's read. Clock read 9:49:50 PM MT Dec 11. Root 3,255 MB (df -m /).
+
+MEASURED by ruling 4's read (c153.py, 1 s, print pushed with these words as b6764/c153.out):
+ Control HELD (eb1 against the base: 6 rows, each 1.000 mm). T7 held.
+ The trial's NORMAL steps not 0: the sum over the nine shapes 3,015 rows (T8 held); rows counted once 711 of 12,499.
+ By part: part 0 (skin) 630, part 5 (the hollow) 81; parts 3 and 4 none. All 81 loop rows are among them. T10 (all of part 0) MISSED.
+ By side: +x 346, -x 351, middle 14. x reach +x 44.6 mm, -x 44.8 mm. ALIKE by the words said before: YES (1.4 in 100; 0.2 mm). T9 held.
+ The base carries a NORMAL step in 0 of 67 shapes. It meets nothing.
+
+RULING 3, the read: bash c154.sh 40 /tmp/wt26 /home/user/workspace/vr-poker /tmp/wtJ
+ git with --no-optional-locks, ls, find, stat, du. The tool writes no file and deletes nothing. It opens and hashes no picture:
+ sameness of the copy of the approved pictures is read by git's index ids, by status lines and by size.
+ Its stdout goes to one small print under /tmp/l99 so it can be pushed; nothing is written in /tmp/wt26.
+ FORECAST T11: the 2 changed files are one under tests and one under pipeline (Mail 512), each differing by under 200 lines. Two in three.
+ FORECAST T12: /tmp/wt26/references/approved is there, with as many paths as the main clone's tree and 0 status lines. Three in four.
+ FORECAST T13: out holds prints and pictures of earlier runs of mine, no glb. One in two. I do not know it.
+ Nothing of wt26 is deleted, whatever the read says.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2.
+ These are the base's. No draw is run; no count is counted anew.
