@@ -9574,3 +9574,41 @@ there moves the point. No plan of a mend.
 - NJ5 (a GUESS): the 13: among those that stay, the shape whose
   row stands at the most point-frames is jawOpen.
 No cause supposed.
+
+### Read NJ, written 3:25 AM MT Dec 12 (run 3:09 to 3:25 AM by its log)
+
+By sum over every frame of the join's 170 line files (tip 0743e0b4e;
+29,607 frames, 29,126 move the lips' box, 22,957,527 moved
+point-frames), NO head file made, NO draw (reader fdb794988, a new
+file of mine; two records b6437/b6898_further_off_point_frames_that_st
+ay_parted_by_how_many_rows_stand_and_whether_a_shape_with_no_row_there
+_moves_the_point_{rows_on_the_13,a_row_on_every_shape}_film_ecafd11e_j
+oin_0743e0b4e.json). Heads read back: ecafd11e 0ede6f9a 13409779. Film
+ecafd11e, TIER film, NOT FITTED.
+Rows on the 13: of the 242,573 that stay, 227,932 (94.0 in 100) lie
+where a shape with no row there moves the point and 14,641 where none
+does; 168,575 (69.5 in 100) where 3 or more rows stand. Of the 142,557
+that do not stay: 91,675 (64.3 in 100) and 50,882; 108,472 (76.1 in
+100) where 3 or more rows stand. Among those that stay, rows standing
+at the most point-frames: jawOpen 209,481; mouthFrownRight 91,536;
+mouthFrownLeft 77,773; viseme_aa 57,795. Shapes moving the point with
+no row there: noseSneerRight 80,922; mouthPressRight 80,887;
+noseSneerLeft 68,614; mouthPressLeft 65,135.
+A row on every shape (67): of the 139,854 that stay, 27,354 (19.6 in
+100) lie where a shape with no row there moves the point and 112,500
+where none does; 137,096 (98.0 in 100) where 3 or more rows stand. Of
+the 211,839 that do not stay: 70,418 (33.2 in 100) and 141,421;
+192,762 (91.0 in 100) where 3 or more rows stand. Among those that
+stay, rows standing at the most point-frames: jawOpen 114,292;
+mouthFrownRight 64,071; noseSneerRight 52,069; mouthPressRight 48,288.
+Shapes moving the point with no row there: jawOpen 13,727;
+mouthPressRight 4,621; viseme_nn 3,011; viseme_DD 2,429.
+NJ1 HELD (385,130, 242,573; 351,693, 139,854). NJ2 HELD (stay and not,
+added: the 13: 319,607, 65,523, 277,047; every shape: 97,772, 253,921,
+329,858). NJ3 HELD (94.0 over 83.0). NJ4 HELD (98.0 over 93.8). NJ5
+HELD (jawOpen).
+A shape "with no row there" is one of the frame that is not named in
+the set, or is named and its row is 0 at the point. Read against his
+records: none holds these (rg by content at read NG, 0 files). Why:
+NOT READ. No cause supposed. Nothing MET; no set picked or offered.
+- Tally: 612 cells, 134 not held, 5 not judged.

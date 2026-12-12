@@ -1,0 +1,183 @@
+{
+ "tool": "further_off_point_frames_that_stay_parted_by_how_many_rows_stand_and_whether_a_shape_with_no_row_there_moves_the_point_by_sum_over_every_frame.py",
+ "firstLine": "A SUM IN MEMORY; no head file made; it calls nothing MET",
+ "root": "/tmp/w/j3",
+ "head": "donnie-head.film.glb",
+ "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "jawScale": 0.62,
+ "lineFilesRead": 170,
+ "framesRead": 29607,
+ "curvesNamedThatAreNoShapeOfTheFile": [],
+ "rows": [
+  "jawOpen",
+  "cheekSquintLeft",
+  "cheekSquintRight",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "mouthFrownLeft",
+  "mouthFrownRight",
+  "viseme_aa",
+  "viseme_I",
+  "viseme_DD",
+  "mouthLeft",
+  "viseme_nn",
+  "viseme_PP"
+ ],
+ "rowsNamed": 13,
+ "framesThatMoveTheBox": 29126,
+ "differentFacesRead": 24373,
+ "movedPointFrames": 22957527,
+ "furtherOffUnderRowsOfWeight1Scaled": 385130,
+ "ofThoseStillFurtherOffUnderRowsMadeAtTheFramesWeights": 242573,
+ "ofThoseNotFurtherOffUnderRowsMadeAtTheFramesWeights": 142557,
+ "furtherOffUnderRowsMadeAtTheFramesWeights": 386152,
+ "meanOffNoRows": 12.33,
+ "meanOffRowsOfWeight1Scaled": 7.593,
+ "meanOffRowsMadeAtTheFramesWeights": 6.612,
+ "partedByRowsStanding0123plusThenNoYesAShapeWithNoRowThereMovesThePoint": {
+  "stay": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    10692
+   ],
+   [
+    1185,
+    62121
+   ],
+   [
+    13456,
+    155119
+   ]
+  ],
+  "not": [
+   [
+    0,
+    0
+   ],
+   [
+    707,
+    3903
+   ],
+   [
+    6090,
+    23385
+   ],
+   [
+    44085,
+    64387
+   ]
+  ]
+ },
+ "perShape": {
+  "stay": {
+   "rowStands": {
+    "jawOpen": 209481,
+    "mouthFrownRight": 91536,
+    "mouthFrownLeft": 77773,
+    "viseme_aa": 57795,
+    "viseme_I": 47985,
+    "mouthSmileRight": 47383,
+    "cheekSquintRight": 43000,
+    "mouthSmileLeft": 41755,
+    "cheekSquintLeft": 35814,
+    "viseme_PP": 27331,
+    "viseme_DD": 24606,
+    "viseme_nn": 21280,
+    "mouthLeft": 12276
+   },
+   "movesWithNoRowThere": {
+    "noseSneerRight": 80922,
+    "mouthPressRight": 80887,
+    "noseSneerLeft": 68614,
+    "mouthPressLeft": 65135,
+    "viseme_U": 45601,
+    "viseme_SS": 26632,
+    "viseme_RR": 26031,
+    "viseme_O": 22375,
+    "viseme_kk": 17823,
+    "jawOpen": 16170,
+    "viseme_E": 15420,
+    "viseme_TH": 13030,
+    "viseme_nn": 12009,
+    "viseme_DD": 8799,
+    "eyeSquintLeft": 8408,
+    "viseme_FF": 6202,
+    "cheekSquintLeft": 6015,
+    "eyeSquintRight": 5902,
+    "cheekSquintRight": 5413,
+    "mouthFrownLeft": 5219,
+    "viseme_CH": 3646,
+    "mouthFrownRight": 3240,
+    "viseme_aa": 1588,
+    "viseme_PP": 1294,
+    "mouthSmileRight": 1042,
+    "viseme_I": 536,
+    "mouthSmileLeft": 169,
+    "mouthFunnel": 137,
+    "browInnerUp": 1
+   }
+  },
+  "not": {
+   "rowStands": {
+    "jawOpen": 120508,
+    "viseme_aa": 64097,
+    "mouthSmileLeft": 40873,
+    "viseme_I": 38820,
+    "mouthFrownLeft": 36344,
+    "mouthSmileRight": 33389,
+    "cheekSquintLeft": 32702,
+    "mouthFrownRight": 29339,
+    "viseme_PP": 28937,
+    "cheekSquintRight": 28162,
+    "mouthLeft": 23081,
+    "viseme_DD": 17215,
+    "viseme_nn": 14565
+   },
+   "movesWithNoRowThere": {
+    "jawOpen": 15346,
+    "viseme_U": 14525,
+    "noseSneerLeft": 14254,
+    "mouthPressLeft": 13779,
+    "noseSneerRight": 11643,
+    "viseme_SS": 11632,
+    "mouthPressRight": 10955,
+    "viseme_RR": 9404,
+    "viseme_kk": 7829,
+    "cheekSquintLeft": 7756,
+    "viseme_E": 6620,
+    "viseme_TH": 5913,
+    "cheekSquintRight": 5350,
+    "viseme_nn": 5208,
+    "viseme_O": 4852,
+    "viseme_FF": 4067,
+    "viseme_DD": 3828,
+    "mouthFrownLeft": 3467,
+    "mouthFrownRight": 2490,
+    "viseme_CH": 2388,
+    "viseme_PP": 1782,
+    "viseme_aa": 1012,
+    "viseme_I": 528,
+    "eyeSquintLeft": 416,
+    "eyeSquintRight": 350,
+    "mouthFunnel": 213,
+    "mouthSmileLeft": 191,
+    "mouthSmileRight": 157,
+    "mouthStretchLeft": 48,
+    "mouthStretchRight": 35,
+    "browInnerUp": 3
+   }
+  }
+ },
+ "rowsMadeInMemory": 2169,
+ "notApplied": "beat floor, caps, eases and the adds of rest that the page lays on a spoken frame"
+}

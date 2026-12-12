@@ -2781,3 +2781,12 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
 - Next mail due 3:32 AM. Next read: which shapes stand at the
   13's 242,573 point-frames that stay further off (film); a new
   reader of mine, forecast committed first.
+
+## Note of 3:25 AM MT Dec 12
+
+- Read NJ (item 189; /dev/shm/s1/nj.sh; 16 minutes; reader
+  fdb794988): film; the further-off point-frames that stay,
+  parted. The 13: 227,932 of 242,573 lie where a shape with
+  no row there moves the point. Every shape: 137,096 of
+  139,854 lie where 3 or more rows stand. NJ1 to NJ5 held.
+  Tally 612 cells, 134 not held, 5 not judged. Mail due 3:32.
