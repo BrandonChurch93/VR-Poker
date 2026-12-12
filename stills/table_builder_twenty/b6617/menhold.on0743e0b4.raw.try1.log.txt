@@ -1,0 +1,37 @@
+commit 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, the probe tests/zz_menhold.test.ts untracked beside; START 5:34:09 PM
+
+ RUN  v4.1.12 /home/user/wt
+
+ ❯ |unit| tests/zz_menhold.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/zz_menhold.test.ts [ tests/zz_menhold.test.ts ]
+Error: Transform failed with 1 error:
+
+[PARSE_ERROR] Unexpected token
+     ╭─[ tests/zz_menhold.test.ts:128:10 ]
+     │
+ 128 │ describe("zz men hold", () => {
+     │          ──────┬──────  
+     │                ╰──────── 
+─────╯
+
+  Plugin: vite:oxc
+  File: /home/user/wt/tests/zz_menhold.test.ts
+ ❯ transformWithOxc node_modules/vite/dist/node/chunks/node.js:7061:19
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:7135:26
+ ❯ TransformPluginContext.<anonymous> node_modules/vite/dist/node/chunks/node.js:34638:27
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8581:51
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19126:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  00:34:10
+   Duration  255ms (transform 0ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+
+EXIT 1 END 5:34:11 PM
+after: status 0

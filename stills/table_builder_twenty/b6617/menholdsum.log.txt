@@ -1,0 +1,42 @@
+Vince: hold at steps 15..20: 15: R (-426.7, 769.4, 27.1); 16: R (-421.2, 771.6, 47.1); 17: R (-421.2, 771.6, 47.1); 18: R (-421.2, 771.6, 47.1); 19: R (-421.2, 771.6, 47.1); 20: R (-418.6, 765.6, 52.8)
+   R hold apart, step 16 to 17: 0.0 mm; 16 to 18: 0.0; 16 to 19: 0.0; 15 to 16: 20.9
+   largest way of the R hold between two steps of the clip: 73.0 mm; of the L hold: 0.0 mm
+Donnie: hold at steps 13..18: 13: R (396.9, 737.6, -7.2); 14: R (391.0, 758.5, -0.1); 15: R (392.0, 751.6, -5.4); 16: R (416.2, 756.4, -17.6); 17: R (456.9, 770.1, -36.5); 18: R (497.6, 781.4, -57.7)
+   R hold apart, step 14 to 15: 8.8 mm; 14 to 16: 30.8; 14 to 17: 76.2; 13 to 14: 22.8
+   largest way of the R hold between two steps of the clip: 62.9 mm; of the L hold: 3.6 mm
+seed 4 Donnie: 16 stacks stack.Donnie.24 to stack.Donnie.39, first tick 20864, his action on that tick "top up" since 20864; from-places 1: ['(497.0, 940.0, 0.0)']; stamp from the same: True; landed ticks 20912 to 20972; spot {'pile'}; piles ['0', '1']; y [749.0, 755.0, 761.0, 767.0, 773.0, 779.0, 785.0, 791.0, 797.0]
+   R hold at step 14 (391.0, 758.5, -0.1): to the from-place 210.2 mm; to the 16 to-places (middles) 46.6 (stack.Donnie.27) to 78.2 mm, within 60 mm: 6 of 16; to the stacks as boxes 0.5 (stack.Donnie.26) to 38.9 mm, within 60 mm: 16 of 16; boxes by the grid 0.5 to 38.9, within 60: 16
+      level distance to the middles 46.5 to 73.5 mm; hold over the stack's top face -41.5 to 6.5 mm
+   L hold at step 14 (526.5, 820.4, 153.0): to the from-place 196.4 mm; to the 16 to-places (middles) 162.6 (stack.Donnie.38) to 244.2 mm, within 60 mm: 0 of 16; to the stacks as boxes 97.4 (stack.Donnie.38) to 185.2 mm, within 60 mm: 0 of 16
+      level distance to the middles 159.1 to 238.5 mm; hold over the stack's top face 20.4 to 68.4 mm
+   nearest of any step and either hold to any to-place: 46.6 mm, step 14 R (stack.Donnie.27)
+   nearest of any step and either hold to the from-place: 168.8 mm, step 18 R
+seed 4 Vince: 18 stacks stack.Vince.22 to stack.Vince.39, first tick 23925, his action on that tick "idle" since 23664; from-places 1: ['(-499.0, 940.0, 0.0)']; stamp from the same: True; landed ticks 23965 to 24033; spot {'pile'}; piles ['0', '1']; y [743.0, 749.0, 755.0, 761.0, 767.0, 773.0, 779.0, 785.0, 791.0, 797.0, 803.0]
+   R hold at step 16 (-421.2, 771.6, 47.1): to the from-place 191.4 mm; to the 18 to-places (middles) 31.8 (stack.Vince.29) to 87.5 mm, within 60 mm: 9 of 18; to the stacks as boxes 0.0 (stack.Vince.29) to 38.4 mm, within 60 mm: 18 of 18; boxes by the grid 1.6 to 38.4, within 60: 18
+      level distance to the middles 28.2 to 84.5 mm; hold over the stack's top face -34.4 to 25.6 mm
+   L hold at step 16 (-524.0, 870.0, -93.1): to the from-place 119.1 mm; to the 18 to-places (middles) 186.5 (stack.Vince.37) to 276.9 mm, within 60 mm: 0 of 18; to the stacks as boxes 128.7 (stack.Vince.37) to 211.1 mm, within 60 mm: 0 of 18
+      level distance to the middles 171.6 to 254.1 mm; hold over the stack's top face 64.0 to 124.0 mm
+   nearest of any step and either hold to any to-place: 30.8 mm, step 15 R (stack.Vince.29)
+   nearest of any step and either hold to the from-place: 119.1 mm, step 0 L
+seed 10 Donnie: 16 stacks stack.Donnie.24 to stack.Donnie.39, first tick 22429, his action on that tick "idle" since 22132; from-places 1: ['(497.0, 940.0, 0.0)']; stamp from the same: True; landed ticks 22477 to 22537; spot {'pile'}; piles ['0', '1']; y [743.0, 749.0, 755.0, 761.0, 767.0, 773.0, 779.0, 785.0]
+   R hold at step 14 (391.0, 758.5, -0.1): to the from-place 210.2 mm; to the 16 to-places (middles) 46.4 (stack.Donnie.30) to 76.5 mm, within 60 mm: 8 of 16; to the stacks as boxes 0.0 (stack.Donnie.31) to 29.6 mm, within 60 mm: 16 of 16; boxes by the grid 0.3 to 29.6, within 60: 16
+      level distance to the middles 44.5 to 74.1 mm; hold over the stack's top face -29.5 to 12.5 mm
+   L hold at step 14 (526.5, 820.4, 153.0): to the from-place 196.4 mm; to the 16 to-places (middles) 166.6 (stack.Donnie.35) to 248.1 mm, within 60 mm: 0 of 16; to the stacks as boxes 102.1 (stack.Donnie.39) to 187.2 mm, within 60 mm: 0 of 16
+      level distance to the middles 158.5 to 238.4 mm; hold over the stack's top face 32.4 to 74.4 mm
+   nearest of any step and either hold to any to-place: 46.4 mm, step 14 R (stack.Donnie.30)
+   nearest of any step and either hold to the from-place: 168.8 mm, step 18 R
+seed 20 Vince: 19 stacks stack.Vince.21 to stack.Vince.39, first tick 30736, his action on that tick "top up" since 30736; from-places 1: ['(-499.0, 940.0, 0.0)']; stamp from the same: True; landed ticks 30772 to 30844; spot {'pile'}; piles ['0', '1']; y [743.0, 749.0, 755.0, 761.0, 767.0, 773.0, 779.0, 785.0, 791.0, 797.0]
+   R hold at step 16 (-421.2, 771.6, 47.1): to the from-place 191.4 mm; to the 19 to-places (middles) 34.4 (stack.Vince.30) to 85.3 mm, within 60 mm: 9 of 19; to the stacks as boxes 0.0 (stack.Vince.32) to 33.4 mm, within 60 mm: 19 of 19; boxes by the grid 1.6 to 33.4, within 60: 19
+      level distance to the middles 33.2 to 85.2 mm; hold over the stack's top face -28.4 to 25.6 mm
+   L hold at step 16 (-524.0, 870.0, -93.1): to the from-place 119.1 mm; to the 19 to-places (middles) 191.0 (stack.Vince.38) to 280.4 mm, within 60 mm: 0 of 19; to the stacks as boxes 132.1 (stack.Vince.38) to 215.3 mm, within 60 mm: 0 of 19
+      level distance to the middles 171.6 to 253.8 mm; hold over the stack's top face 70.0 to 124.0 mm
+   nearest of any step and either hold to any to-place: 30.2 mm, step 15 R (stack.Vince.28)
+   nearest of any step and either hold to the from-place: 119.1 mm, step 0 L
+Vince: seeds [4, 20]: 18 names on both; to-places apart 72.1 to 83.1 mm; the same (0.0): 0
+Donnie: seeds [4, 10]: 16 names on both; to-places apart 73.7 to 84.5 mm; the same (0.0): 0
+Sal seed 10: 19 top-up stacks landed on the pile: stack.Sal.21 to stack.Sal.39; first ticks [28842]; piles ['0', '1']
+   pile 0: 9 stacks, middles y 743.0 to 791.0; top stack stack.Sal.38 at (-277.4, 791.0, -323.9), its top face 794.0 mm high; turns about the upright -1.0 to 2.2 deg; q x,z all 0: True
+      Sal's hold at step 24 (-234.3, 835.6, -321.7): over that top face 41.6 mm; to the top face, clamped 41.6 mm, by the grid 41.6 mm; to the top stack as a box 41.6 / 41.6 mm; level distance to its middle 43.2 mm
+   pile 1: 10 stacks, middles y 743.0 to 797.0; top stack stack.Sal.39 at (-232.0, 797.0, -260.7), its top face 800.0 mm high; turns about the upright 12.5 to 16.2 deg; q x,z all 0: True
+      Sal's hold at step 24 (-234.3, 835.6, -321.7): over that top face 35.6 mm; to the top face, clamped 45.3 mm, by the grid 45.3 mm; to the top stack as a box 45.3 / 45.3 mm; level distance to its middle 61.0 mm
+   Sal's hold to the 19 middles 62.1 (stack.Sal.38) to 112.2 mm, within 60: 0; to the 19 stacks as boxes 41.6 (stack.Sal.38) to 94.4 mm, within 60 mm: 7 of 19; by the grid 41.6 to 94.4, within 60: 7

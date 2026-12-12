@@ -1,0 +1,18 @@
+commit 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, the probe tests/zz_menhold.test.ts untracked beside; START 5:34:25 PM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_menhold.test.ts > zz men hold > the men's holds at each step of their top-up clips and their stacks' from- and to-places
+ZZK clip vince.action.top-up-his-money.1: steps 26
+ZZW END seed 20 tick 31200; over false
+
+ ✓ |unit| tests/zz_menhold.test.ts (1 test) 20325ms
+     ✓ the men's holds at each step of their top-up clips and their stacks' from- and to-places  20323ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:34:26
+   Duration  23.25s (transform 2.30s, setup 0ms, import 2.76s, tests 20.32s, environment 0ms)
+
+EXIT 0 END 5:34:49 PM
+after: status 0

@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+# menholdsum.py: B6617 (3). Reads the probe's out file: each man's hold at his grab step against his top-up stacks'
+# from-place and to-places (middles, and the stacks as boxes 134 x 6 x 63 mm), and Sal's hold at step 24 against his pile's top face.
+import re, math, sys
+O = "/dev/shm/b6617/menhold.on0743e0b4.out.txt"
+SIZE = (134.0, 6.0, 63.0)
+num = r"(-?\d+\.\d+|NaN)"
+p3 = r"\(" + num + ", " + num + ", " + num + r"\)"
+holds = {}
+for l in open(O):
+    m = re.match(r"ZZK (\w+) step (\d+): R " + p3 + " L " + p3, l)
+    if m: holds[(m.group(1), int(m.group(2)))] = {"R": tuple(map(float, m.group(3, 4, 5))), "L": tuple(map(float, m.group(6, 7, 8)))}
+stacks = []
+for l in open(O):
+    m = re.match(r"ZZW (stack\.(\w+)\.(\d+)) seed (\d+): first tick (\d+) world " + p3 + " stamp from " + p3 + r" way to \((\S+), (\S+)\) where (\w+) path (\w+) kind (\w+); \w+ \"([^\"]*)\" since (\d+); LANDED tick (\d+) world " + p3 + r" q \((\S+), (\S+), (\S+), (\S+)\) where (\w+) spot (\w+) pile (\S+)", l)
+    if not m: continue
+    g = m.groups()
+    stacks.append(dict(id=g[0], man=g[1], n=int(g[2]), seed=int(g[3]), first=int(g[4]), frm=tuple(map(float, g[5:8])), stamp=tuple(float(x) for x in g[8:11]), kind=g[15], action=g[16], since=int(g[17]), landed=int(g[18]), to=tuple(map(float, g[19:22])), q=tuple(map(float, g[22:26])), where=g[26], spot=g[27], pile=g[28]))
+d = lambda a, b: math.dist(a, b)
+def rot_inv(q, v):  # the vector in the stack's own frame (q is x, y, z, w)
+    x, y, z, w = q; x, y, z = -x, -y, -z
+    vx, vy, vz = v
+    tx, ty, tz = 2 * (y * vz - z * vy), 2 * (z * vx - x * vz), 2 * (x * vy - y * vx)
+    return (vx + w * tx + (y * tz - z * ty), vy + w * ty + (z * tx - x * tz), vz + w * tz + (x * ty - y * tx))
+def box_clamp(h, s, top=False):  # road 1: clamp in the stack's own frame
+    l = rot_inv(s["q"], tuple(h[i] - s["to"][i] for i in range(3)))
+    c = [max(-SIZE[i] / 2, min(SIZE[i] / 2, l[i])) for i in range(3)]
+    if top: c[1] = SIZE[1] / 2
+    return d(l, c)
+def box_grid(h, s, top=False):  # road 2: a grid of points over the top face (or all six faces), turned by the yaw alone
+    x, y, z, w = s["q"]; yaw = 2 * math.atan2(y, w); cy, sy = math.cos(yaw), math.sin(yaw)
+    best = 1e9; N = 200
+    faces = [(None, SIZE[1] / 2, None)] if top else [(None, SIZE[1] / 2, None), (None, -SIZE[1] / 2, None), (SIZE[0] / 2, None, None), (-SIZE[0] / 2, None, None), (None, None, SIZE[2] / 2), (None, None, -SIZE[2] / 2)]
+    for f in faces:
+        for i in range(N + 1):
+            for j in range(N + 1):
+                a, b = i / N - 0.5, j / N - 0.5
+                if f[1] is not None: lx, ly, lz = a * SIZE[0], f[1], b * SIZE[2]
+                elif f[0] is not None: lx, ly, lz = f[0], a * SIZE[1], b * SIZE[2]
+                else: lx, ly, lz = a * SIZE[0], b * SIZE[1], f[2]
+                wx, wz = cy * lx + sy * lz, -sy * lx + cy * lz
+                best = min(best, d(h, (s["to"][0] + wx, s["to"][1] + ly, s["to"][2] + wz)))
+    return best
+f3 = lambda p: "(" + ", ".join("%.1f" % x for x in p) + ")"
+GRAB = {"Vince": 16, "Donnie": 14}
+for man in ("Vince", "Donnie"):
+    st = GRAB[man]
+    print(f"{man}: hold at steps {st-1}..{st+4}: " + "; ".join(f"{k}: R {f3(holds[(man,k)]['R'])}" for k in range(st - 1, st + 5)))
+    print(f"   R hold apart, step {st} to {st+1}: {d(holds[(man,st)]['R'], holds[(man,st+1)]['R']):.1f} mm; {st} to {st+2}: {d(holds[(man,st)]['R'], holds[(man,st+2)]['R']):.1f}; {st} to {st+3}: {d(holds[(man,st)]['R'], holds[(man,st+3)]['R']):.1f}; {st-1} to {st}: {d(holds[(man,st-1)]['R'], holds[(man,st)]['R']):.1f}")
+    print(f"   largest way of the R hold between two steps of the clip: {max(d(holds[(man,k)]['R'], holds[(man,k+1)]['R']) for k in range(max(k for (m,k) in holds if m==man))):.1f} mm; of the L hold: {max(d(holds[(man,k)]['L'], holds[(man,k+1)]['L']) for k in range(max(k for (m,k) in holds if m==man))):.1f} mm")
+tops = {}
+for s in stacks:
+    if s["kind"] == "top_up" and s["man"] in GRAB: tops.setdefault((s["seed"], s["man"], s["first"]), []).append(s)
+for (seed, man, first), ss in sorted(tops.items()):
+    st = GRAB[man]; ss.sort(key=lambda s: s["n"])
+    frm = set(s["frm"] for s in ss)
+    print(f"seed {seed} {man}: {len(ss)} stacks {ss[0]['id']} to {ss[-1]['id']}, first tick {first}, his action on that tick \"{ss[0]['action']}\" since {ss[0]['since']}; from-places {len(frm)}: {[f3(f) for f in frm]}; stamp from the same: {all(s['stamp']==s['frm'] for s in ss)}; landed ticks {ss[0]['landed']} to {ss[-1]['landed']}; spot {set(s['spot'] for s in ss)}; piles {sorted(set(s['pile'] for s in ss))}; y {sorted(set(s['to'][1] for s in ss))}")
+    for side in ("R", "L"):
+        h = holds[(man, st)][side]
+        df = d(h, ss[0]["frm"])
+        dm = [(d(h, s["to"]), s["id"]) for s in ss]
+        db = [(box_clamp(h, s), s["id"]) for s in ss]
+        db2 = [box_grid(h, s) for s in ss] if side == "R" else None
+        print(f"   {side} hold at step {st} {f3(h)}: to the from-place {df:.1f} mm; to the {len(ss)} to-places (middles) {min(dm)[0]:.1f} ({min(dm)[1]}) to {max(dm)[0]:.1f} mm, within 60 mm: {sum(1 for x in dm if x[0] <= 60)} of {len(ss)}; to the stacks as boxes {min(db)[0]:.1f} ({min(db)[1]}) to {max(db)[0]:.1f} mm, within 60 mm: {sum(1 for x in db if x[0] <= 60)} of {len(ss)}" + (f"; boxes by the grid {min(db2):.1f} to {max(db2):.1f}, within 60: {sum(1 for x in db2 if x <= 60)}" if db2 else ""))
+        print(f"      level distance to the middles {min(math.hypot(h[0]-s['to'][0], h[2]-s['to'][2]) for s in ss):.1f} to {max(math.hypot(h[0]-s['to'][0], h[2]-s['to'][2]) for s in ss):.1f} mm; hold over the stack's top face {min(h[1]-s['to'][1]-3 for s in ss):.1f} to {max(h[1]-s['to'][1]-3 for s in ss):.1f} mm")
+    # nearest of any step
+    best = min((d(holds[(man, k)][side], s["to"]), k, side, s["id"]) for (m, k) in holds if m == man for side in ("R", "L") for s in ss)
+    print(f"   nearest of any step and either hold to any to-place: {best[0]:.1f} mm, step {best[1]} {best[2]} ({best[3]})")
+    bf = min((d(holds[(man, k)][side], ss[0]["frm"]), k, side) for (m, k) in holds if m == man for side in ("R", "L"))
+    print(f"   nearest of any step and either hold to the from-place: {bf[0]:.1f} mm, step {bf[1]} {bf[2]}")
+# to-places the same on two nights of one man, by name
+for man in GRAB:
+    by = {}
+    for (seed, m, first), ss in tops.items():
+        if m == man: by[seed] = {s["id"]: s["to"] for s in ss}
+    seeds = sorted(by)
+    if len(seeds) == 2:
+        both = sorted(set(by[seeds[0]]) & set(by[seeds[1]]))
+        far = [d(by[seeds[0]][i], by[seeds[1]][i]) for i in both]
+        print(f"{man}: seeds {seeds}: {len(both)} names on both; to-places apart {min(far):.1f} to {max(far):.1f} mm; the same (0.0): {sum(1 for x in far if x < 0.05)}")
+# Sal
+SAL = (-234.3, 835.6, -321.7)
+sal = sorted([s for s in stacks if s["man"] == "Sal" and s["kind"] == "top_up" and s["seed"] == 10 and s["spot"] == "pile"], key=lambda s: s["n"])
+print(f"Sal seed 10: {len(sal)} top-up stacks landed on the pile: {sal[0]['id']} to {sal[-1]['id']}; first ticks {sorted(set(s['first'] for s in sal))}; piles {sorted(set(s['pile'] for s in sal))}")
+for pile in sorted(set(s["pile"] for s in sal)):
+    col = [s for s in sal if s["pile"] == pile]; top = max(col, key=lambda s: s["to"][1])
+    yaw = [math.degrees(2 * math.atan2(s["q"][1], s["q"][3])) for s in col]
+    print(f"   pile {pile}: {len(col)} stacks, middles y {min(s['to'][1] for s in col):.1f} to {top['to'][1]:.1f}; top stack {top['id']} at {f3(top['to'])}, its top face {top['to'][1]+3:.1f} mm high; turns about the upright {min(yaw):.1f} to {max(yaw):.1f} deg; q x,z all 0: {all(abs(s['q'][0])<1e-9 and abs(s['q'][2])<1e-9 for s in col)}")
+    print(f"      Sal's hold at step 24 {f3(SAL)}: over that top face {SAL[1]-top['to'][1]-3:.1f} mm; to the top face, clamped {box_clamp(SAL, top, True):.1f} mm, by the grid {box_grid(SAL, top, True):.1f} mm; to the top stack as a box {box_clamp(SAL, top):.1f} / {box_grid(SAL, top):.1f} mm; level distance to its middle {math.hypot(SAL[0]-top['to'][0], SAL[2]-top['to'][2]):.1f} mm")
+db = [(box_clamp(SAL, s), s["id"]) for s in sal]; db2 = [box_grid(SAL, s) for s in sal]; dm = [(d(SAL, s["to"]), s["id"]) for s in sal]
+print(f"   Sal's hold to the {len(sal)} middles {min(dm)[0]:.1f} ({min(dm)[1]}) to {max(dm)[0]:.1f} mm, within 60: {sum(1 for x in dm if x[0]<=60)}; to the {len(sal)} stacks as boxes {min(db)[0]:.1f} ({min(db)[1]}) to {max(db)[0]:.1f} mm, within 60 mm: {sum(1 for x in db if x[0]<=60)} of {len(sal)}; by the grid {min(db2):.1f} to {max(db2):.1f}, within 60: {sum(1 for x in db2 if x<=60)}")

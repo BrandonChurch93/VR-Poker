@@ -1,0 +1,11 @@
+#!/bin/bash
+# menhold.sh: the men's holds at each step of their top-up clips and their stacks' from- and to-places, on a detached checkout of 0743e0b4. One process.
+cd /home/user/wt || exit 1
+[ "$(git status --short | wc -l)" = 0 ] || exit 1
+[ "$(df -m /home/user | tail -1 | awk '{print $4}')" -gt 700 ] || exit 1
+git checkout -q --detach 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 || exit 1
+D=/dev/shm/b6617; f=$D/menhold.on0743e0b4.raw.txt
+cp /tmp/b6617/zz_menhold.test.ts tests/zz_menhold.test.ts
+{ echo "commit $(git rev-parse HEAD), the probe tests/zz_menhold.test.ts untracked beside; START $(TZ=America/Denver date '+%-I:%M:%S %p')"; ZZ_NIGHTS="4:24400,10:29100,20:31200" ZZ_PRE="stack.Vince.,stack.Donnie.,stack.Sal." ZZ_OUT=$D/menhold.on0743e0b4.out.txt NO_COLOR=1 npx vitest run --project unit tests/zz_menhold.test.ts 2>&1; echo "EXIT $? END $(TZ=America/Denver date '+%-I:%M:%S %p')"; } > $f 2>&1
+rm tests/zz_menhold.test.ts; echo "after: status $(git status --short | wc -l)" >> $f
+git checkout -q scratch/stamp0743; touch /tmp/b6617/done

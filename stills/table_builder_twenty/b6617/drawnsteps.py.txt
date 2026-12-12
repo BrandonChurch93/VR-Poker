@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+# drawnsteps.py: B6617 (3), second road and found beside. From the 4:51 PM prints (a whole scene drawn, /dev/shm/b6588): the man's
+# action on each tick of his top-up, and his drawn R hold against the posed hold of the clip's step (tick - since) // 4.
+import re, math
+num = r"(-?\d+\.\d+)"; p3 = r"\(" + num + ", " + num + ", " + num + r"\)"
+holds = {}
+for l in open("/dev/shm/b6617/menhold.on0743e0b4.out.txt"):
+    m = re.match(r"ZZK (\w+) step (\d+): R " + p3 + " L " + p3, l)
+    if m: holds[(m.group(1), int(m.group(2)))] = tuple(map(float, m.group(3, 4, 5)))
+for seed, man in ((4, "Donnie"), (4, "Vince"), (10, "Donnie"), (20, "Vince")):
+    rows = {}
+    for l in open(f"/dev/shm/b6588/zz_topupmen.seed{seed}.on0743e0b4.log"):
+        m = re.match(r"ZZH stack\." + man + r"\.\d+ tick (\d+): " + man + r" \"([^\"]*)\"\.(\d+) since (\d+) until (\d+); .*?R hold " + p3, l)
+        if m and int(m.group(1)) not in rows: rows[int(m.group(1))] = (m.group(2), int(m.group(3)), int(m.group(4)), int(m.group(5)), tuple(map(float, m.group(6, 7, 8))))
+    ticks = sorted(rows)
+    runs = []
+    for t in ticks:
+        a = rows[t]
+        if runs and runs[-1][0] == (a[0], a[1], a[2], a[3]): runs[-1][2] = t
+        else: runs.append([(a[0], a[1], a[2], a[3]), t, t])
+    print(f"seed {seed} {man}: ticks printed {ticks[0]} to {ticks[-1]}; his actions: " + "; ".join(f"\"{r[0][0]}\".{r[0][1]} since {r[0][2]} until {r[0][3]}, seen {r[1]} to {r[2]}" for r in runs))
+    tu = [r for r in runs if r[0][0] == "top up"]
+    if not tu: continue
+    since, until, last = tu[0][0][2], tu[0][0][3], tu[0][2]
+    n = max(k for (m, k) in holds if m == man) + 1
+    print(f"   top up written since {since} until {until} ({until - since} ticks, {(until - since) / 4:.1f} steps of 4 ticks against the clip's {n}); last tick he is in it {last}: step {(last - since) // 4} of the clip by (tick - since) // 4")
+    far = []
+    for t in range(since + 1, last + 1):
+        if t in rows:
+            st = min((t - since) // 4, n - 1); far.append((math.dist(rows[t][4], holds[(man, st)]), t, st))
+    if far: print(f"   drawn R hold against the posed hold of that step, over his top-up's ticks: {min(far)[0]:.1f} to {max(far)[0]:.1f} mm (largest at tick {max(far)[1]}, step {max(far)[2]}); on the steps' own ticks (tick - since a whole 4): " + ", ".join(f"step {s} {x:.1f}" for (x, t, s) in far if (t - since) % 4 == 0))
+    g = {"Vince": 16, "Donnie": 14}[man]
+    near = min((math.dist(rows[t][4], holds[(man, g)]), t, rows[t][0]) for t in ticks)
+    print(f"   his drawn R hold nearest the posed grab step {g}: {near[0]:.1f} mm at tick {near[1]}, in \"{near[2]}\"; on tick since + 4 x {g} = {since + 4 * g}: " + (f"{math.dist(rows[since + 4 * g][4], holds[(man, g)]):.1f} mm, in \"{rows[since + 4 * g][0]}\"" if since + 4 * g in rows else "not printed"))

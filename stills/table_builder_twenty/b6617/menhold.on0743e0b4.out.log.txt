@@ -1,0 +1,312 @@
+ZZK clip vince.action.top-up-his-money.1: steps 26
+ZZK Vince step 0: R (-578.4, 787.0, 146.9) L (-524.0, 870.0, -93.1)
+ZZK Vince step 1: R (-599.9, 796.6, 95.9) L (-524.0, 870.0, -93.1)
+ZZK Vince step 2: R (-623.6, 806.9, 44.9) L (-524.0, 870.0, -93.1)
+ZZK Vince step 3: R (-648.8, 818.5, -5.1) L (-524.0, 870.0, -93.1)
+ZZK Vince step 4: R (-674.8, 831.2, -53.5) L (-524.0, 870.0, -93.1)
+ZZK Vince step 5: R (-700.6, 845.0, -100.0) L (-524.0, 870.0, -93.1)
+ZZK Vince step 6: R (-713.2, 852.2, -122.6) L (-524.0, 870.0, -93.1)
+ZZK Vince step 7: R (-713.2, 852.2, -122.6) L (-524.0, 870.0, -93.1)
+ZZK Vince step 8: R (-713.2, 852.2, -122.6) L (-524.0, 870.0, -93.1)
+ZZK Vince step 9: R (-713.2, 852.2, -122.6) L (-524.0, 870.0, -93.1)
+ZZK Vince step 10: R (-655.7, 833.4, -84.0) L (-524.0, 870.0, -93.1)
+ZZK Vince step 11: R (-599.9, 818.5, -39.3) L (-524.0, 870.0, -93.1)
+ZZK Vince step 12: R (-550.2, 807.7, 6.7) L (-524.0, 870.0, -93.1)
+ZZK Vince step 13: R (-507.9, 794.4, 13.0) L (-524.0, 870.0, -93.1)
+ZZK Vince step 14: R (-465.7, 781.2, 19.3) L (-524.0, 870.0, -93.1)
+ZZK Vince step 15: R (-426.7, 769.4, 27.1) L (-524.0, 870.0, -93.1)
+ZZK Vince step 16: R (-421.2, 771.6, 47.1) L (-524.0, 870.0, -93.1)
+ZZK Vince step 17: R (-421.2, 771.6, 47.1) L (-524.0, 870.0, -93.1)
+ZZK Vince step 18: R (-421.2, 771.6, 47.1) L (-524.0, 870.0, -93.1)
+ZZK Vince step 19: R (-421.2, 771.6, 47.1) L (-524.0, 870.0, -93.1)
+ZZK Vince step 20: R (-418.6, 765.6, 52.8) L (-524.0, 870.0, -93.1)
+ZZK Vince step 21: R (-437.0, 762.8, 74.0) L (-524.0, 870.0, -93.1)
+ZZK Vince step 22: R (-474.4, 768.3, 102.0) L (-524.0, 870.0, -93.1)
+ZZK Vince step 23: R (-511.8, 773.9, 130.1) L (-524.0, 870.0, -93.1)
+ZZK Vince step 24: R (-549.5, 779.5, 158.1) L (-524.0, 870.0, -93.1)
+ZZK Vince step 25: R (-568.3, 782.3, 172.2) L (-524.0, 870.0, -93.1)
+ZZK clip donnie.action.top-up-his-money.1: steps 21
+ZZK Donnie step 0: R (558.1, 795.3, -91.7) L (513.0, 819.9, 141.9)
+ZZK Donnie step 1: R (570.8, 774.0, -98.6) L (514.5, 819.8, 142.0)
+ZZK Donnie step 2: R (596.5, 731.0, -112.8) L (517.6, 819.5, 142.0)
+ZZK Donnie step 3: R (623.0, 687.6, -127.4) L (520.7, 819.1, 142.0)
+ZZK Donnie step 4: R (650.4, 644.2, -142.5) L (523.8, 818.8, 142.0)
+ZZK Donnie step 5: R (678.5, 601.2, -158.2) L (526.9, 818.4, 142.0)
+ZZK Donnie step 6: R (692.7, 579.9, -166.3) L (528.5, 818.2, 142.0)
+ZZK Donnie step 7: R (667.4, 593.2, -151.8) L (528.4, 818.4, 142.8)
+ZZK Donnie step 8: R (617.8, 619.5, -123.5) L (528.1, 818.7, 144.4)
+ZZK Donnie step 9: R (569.3, 644.8, -96.2) L (527.8, 819.0, 145.9)
+ZZK Donnie step 10: R (521.5, 668.5, -70.0) L (527.5, 819.3, 147.5)
+ZZK Donnie step 11: R (474.0, 690.0, -45.2) L (527.2, 819.6, 149.1)
+ZZK Donnie step 12: R (426.8, 708.4, -23.2) L (526.9, 819.9, 150.7)
+ZZK Donnie step 13: R (396.9, 737.6, -7.2) L (526.7, 820.2, 152.3)
+ZZK Donnie step 14: R (391.0, 758.5, -0.1) L (526.5, 820.4, 153.0)
+ZZK Donnie step 15: R (392.0, 751.6, -5.4) L (525.2, 820.3, 151.9)
+ZZK Donnie step 16: R (416.2, 756.4, -17.6) L (522.5, 820.2, 149.7)
+ZZK Donnie step 17: R (456.9, 770.1, -36.5) L (519.8, 820.1, 147.5)
+ZZK Donnie step 18: R (497.6, 781.4, -57.7) L (517.0, 820.1, 145.3)
+ZZK Donnie step 19: R (538.1, 791.0, -80.1) L (514.3, 820.0, 143.1)
+ZZK Donnie step 20: R (558.1, 795.3, -91.7) L (513.0, 819.9, 141.9)
+ZZW stack.Donnie.15 seed 4: first tick 20379 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (-9.1, -46.7) where air path true kind bet; Donnie "idle" since 20032; LANDED tick 20411 world (-9.1, 773.0, -46.7) q (0.00000, -0.96725, 0.00000, 0.25382) where table spot pot pile -1
+ZZW stack.Donnie.16 seed 4: first tick 20379 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (46.5, 20.6) where man path true kind bet; Donnie "idle" since 20032; LANDED tick 20413 world (46.5, 773.0, 20.6) q (0.00000, -0.48395, 0.00000, 0.87509) where table spot pot pile -1
+ZZW stack.Donnie.17 seed 4: first tick 20379 world (497.0, 940.0, 0.0) stamp from (NaN, NaN, NaN) way to (346.9, 5.8) where man path true kind undefined; Donnie "idle" since 20032; LANDED tick 20419 world (346.9, 743.0, 5.8) q (0.00000, 0.72010, 0.00000, 0.69388) where table spot pile pile 0
+ZZW stack.Donnie.18 seed 4: first tick 20379 world (497.0, 940.0, 0.0) stamp from (NaN, NaN, NaN) way to (390.1, 72.0) where man path true kind undefined; Donnie "idle" since 20032; LANDED tick 20423 world (390.1, 743.0, 72.0) q (0.00000, 0.79415, 0.00000, 0.60772) where table spot pile pile 1
+ZZW stack.Donnie.19 seed 4: first tick 20379 world (497.0, 940.0, 0.0) stamp from (NaN, NaN, NaN) way to (342.6, 3.7) where man path true kind undefined; Donnie "idle" since 20032; LANDED tick 20427 world (342.6, 749.0, 3.7) q (0.00000, 0.69407, 0.00000, 0.71991) where table spot pile pile 0
+ZZW stack.Vince.15 seed 4: first tick 20527 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-54.0, -1.7) where air path true kind raise; Vince "idle" since 20092; LANDED tick 20558 world (-54.0, 779.0, -1.7) q (0.00000, 0.88543, 0.00000, 0.46478) where table spot pot pile -1
+ZZW stack.Vince.16 seed 4: first tick 20527 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (45.2, -34.6) where man path true kind raise; Vince "idle" since 20092; LANDED tick 20564 world (45.2, 779.0, -34.6) q (0.00000, 0.30020, 0.00000, 0.95388) where table spot pot pile -1
+ZZW stack.Vince.17 seed 4: first tick 20527 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-30.2, -54.5) where man path true kind raise; Vince "idle" since 20092; LANDED tick 20564 world (-30.2, 779.0, -54.5) q (0.00000, -0.25975, 0.00000, 0.96568) where table spot pot pile -1
+ZZW stack.Vince.18 seed 4: first tick 20527 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (64.4, -7.7) where man path true kind raise; Vince "idle" since 20092; LANDED tick 20570 world (64.4, 779.0, -7.7) q (0.00000, 0.79308, 0.00000, 0.60911) where table spot pot pile -1
+ZZW stack.Vince.19 seed 4: first tick 20527 world (-499.0, 940.0, 0.0) stamp from (NaN, NaN, NaN) way to (-351.8, 86.3) where man path true kind undefined; Vince "idle" since 20092; LANDED tick 20575 world (-351.8, 755.0, 86.3) q (0.00000, 0.78249, 0.00000, 0.62267) where table spot pile pile 1
+ZZW stack.Donnie.20 seed 4: first tick 20864 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (-84.4, 2.2) where air path true kind call; Donnie "top up" since 20864; LANDED tick 20899 world (-84.4, 791.0, 2.2) q (0.00000, 0.91151, 0.00000, 0.41128) where table spot pot pile -1
+ZZW stack.Donnie.21 seed 4: first tick 20864 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (23.7, -83.0) where man path true kind call; Donnie "top up" since 20864; LANDED tick 20899 world (23.7, 791.0, -83.0) q (0.00000, 0.59198, 0.00000, 0.80595) where table spot pot pile -1
+ZZW stack.Donnie.22 seed 4: first tick 20864 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (-57.9, -68.9) where man path true kind call; Donnie "top up" since 20864; LANDED tick 20904 world (-57.9, 791.0, -68.9) q (0.00000, 0.14297, 0.00000, 0.98973) where table spot pot pile -1
+ZZW stack.Donnie.23 seed 4: first tick 20864 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (91.7, 2.7) where man path true kind call; Donnie "top up" since 20864; LANDED tick 20904 world (91.7, 791.0, 2.7) q (0.00000, -0.04301, 0.00000, 0.99907) where table spot pot pile -1
+ZZW stack.Donnie.24 seed 4: first tick 20864 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (388.0, 66.9) where man path true kind top_up; Donnie "top up" since 20864; LANDED tick 20912 world (388.0, 749.0, 66.9) q (0.00000, 0.79010, 0.00000, 0.61298) where table spot pile pile 1
+ZZW stack.Donnie.25 seed 4: first tick 20864 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (339.1, 10.8) where man path true kind top_up; Donnie "top up" since 20864; LANDED tick 20916 world (339.1, 755.0, 10.8) q (0.00000, 0.69765, 0.00000, 0.71644) where table spot pile pile 0
+ZZW stack.Donnie.26 seed 4: first tick 20864 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (391.5, 66.1) where man path true kind top_up; Donnie "top up" since 20864; LANDED tick 20920 world (391.5, 755.0, 66.1) q (0.00000, 0.78432, 0.00000, 0.62036) where table spot pile pile 1
+ZZW stack.Donnie.27 seed 4: first tick 20864 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (345.5, 9.6) where man path true kind top_up; Donnie "top up" since 20864; LANDED tick 20924 world (345.5, 761.0, 9.6) q (0.00000, 0.70675, 0.00000, 0.70747) where table spot pile pile 0
+ZZW stack.Donnie.28 seed 4: first tick 20864 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (388.8, 72.4) where man path true kind top_up; Donnie "top up" since 20864; LANDED tick 20928 world (388.8, 761.0, 72.4) q (0.00000, 0.79242, 0.00000, 0.60998) where table spot pile pile 1
+ZZW stack.Donnie.29 seed 4: first tick 20864 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (341.9, 8.6) where man path true kind top_up; Donnie "top up" since 20864; LANDED tick 20932 world (341.9, 767.0, 8.6) q (0.00000, 0.70365, 0.00000, 0.71055) where table spot pile pile 0
+ZZW stack.Donnie.30 seed 4: first tick 20864 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (387.4, 71.8) where man path true kind top_up; Donnie "top up" since 20864; LANDED tick 20936 world (387.4, 767.0, 71.8) q (0.00000, 0.79788, 0.00000, 0.60282) where table spot pile pile 1
+ZZW stack.Donnie.31 seed 4: first tick 20864 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (343.6, 5.3) where man path true kind top_up; Donnie "top up" since 20864; LANDED tick 20940 world (343.6, 773.0, 5.3) q (0.00000, 0.70971, 0.00000, 0.70450) where table spot pile pile 0
+ZZW stack.Donnie.32 seed 4: first tick 20864 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (386.4, 70.8) where man path true kind top_up; Donnie "top up" since 20864; LANDED tick 20944 world (386.4, 773.0, 70.8) q (0.00000, 0.78576, 0.00000, 0.61853) where table spot pile pile 1
+ZZW stack.Donnie.33 seed 4: first tick 20864 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (344.4, 3.6) where man path true kind top_up; Donnie "top up" since 20864; LANDED tick 20948 world (344.4, 779.0, 3.6) q (0.00000, 0.70086, 0.00000, 0.71330) where table spot pile pile 0
+ZZW stack.Donnie.34 seed 4: first tick 20864 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (391.9, 66.0) where man path true kind top_up; Donnie "top up" since 20864; LANDED tick 20952 world (391.9, 779.0, 66.0) q (0.00000, 0.79062, 0.00000, 0.61231) where table spot pile pile 1
+ZZW stack.Donnie.35 seed 4: first tick 20864 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (340.2, 5.1) where man path true kind top_up; Donnie "top up" since 20864; LANDED tick 20956 world (340.2, 785.0, 5.1) q (0.00000, 0.71445, 0.00000, 0.69969) where table spot pile pile 0
+ZZW stack.Donnie.36 seed 4: first tick 20864 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (388.7, 73.4) where man path true kind top_up; Donnie "top up" since 20864; LANDED tick 20960 world (388.7, 785.0, 73.4) q (0.00000, 0.78508, 0.00000, 0.61939) where table spot pile pile 1
+ZZW stack.Donnie.37 seed 4: first tick 20864 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (339.9, 4.5) where man path true kind top_up; Donnie "top up" since 20864; LANDED tick 20964 world (339.9, 791.0, 4.5) q (0.00000, 0.69679, 0.00000, 0.71728) where table spot pile pile 0
+ZZW stack.Donnie.38 seed 4: first tick 20864 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (391.0, 68.0) where man path true kind top_up; Donnie "top up" since 20864; LANDED tick 20968 world (391.0, 791.0, 68.0) q (0.00000, 0.78192, 0.00000, 0.62338) where table spot pile pile 1
+ZZW stack.Donnie.39 seed 4: first tick 20864 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (343.7, 10.2) where man path true kind top_up; Donnie "top up" since 20864; LANDED tick 20972 world (343.7, 797.0, 10.2) q (0.00000, 0.71264, 0.00000, 0.70153) where table spot pile pile 0
+ZZW stack.Vince.20 seed 4: first tick 23925 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-33.2, 29.0) where air path true kind raise; Vince "idle" since 23664; LANDED tick 23956 world (-33.2, 767.0, 29.0) q (0.00000, 0.94809, 0.00000, 0.31799) where table spot pot pile -1
+ZZW stack.Vince.21 seed 4: first tick 23925 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-9.1, -46.7) where man path true kind raise; Vince "idle" since 23664; LANDED tick 23960 world (-9.1, 767.0, -46.7) q (0.00000, -0.96725, 0.00000, 0.25382) where table spot pot pile -1
+ZZW stack.Vince.22 seed 4: first tick 23925 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-353.9, 88.8) where man path true kind top_up; Vince "idle" since 23664; LANDED tick 23965 world (-353.9, 749.0, 88.8) q (0.00000, 0.80164, 0.00000, 0.59781) where table spot pile pile 1
+ZZW stack.Vince.23 seed 4: first tick 23925 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-398.5, 25.0) where man path true kind top_up; Vince "idle" since 23664; LANDED tick 23969 world (-398.5, 743.0, 25.0) q (0.00000, 0.70538, 0.00000, 0.70883) where table spot pile pile 0
+ZZW stack.Vince.24 seed 4: first tick 23925 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-350.0, 84.9) where man path true kind top_up; Vince "idle" since 23664; LANDED tick 23973 world (-350.0, 755.0, 84.9) q (0.00000, 0.79541, 0.00000, 0.60607) where table spot pile pile 1
+ZZW stack.Vince.25 seed 4: first tick 23925 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-398.9, 29.8) where man path true kind top_up; Vince "idle" since 23664; LANDED tick 23977 world (-398.9, 749.0, 29.8) q (0.00000, 0.69765, 0.00000, 0.71644) where table spot pile pile 0
+ZZW stack.Vince.26 seed 4: first tick 23925 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-346.5, 84.1) where man path true kind top_up; Vince "idle" since 23664; LANDED tick 23981 world (-346.5, 761.0, 84.1) q (0.00000, 0.78970, 0.00000, 0.61349) where table spot pile pile 1
+ZZW stack.Vince.27 seed 4: first tick 23925 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-392.5, 28.6) where man path true kind top_up; Vince "idle" since 23664; LANDED tick 23985 world (-392.5, 767.0, 28.6) q (0.00000, 0.70675, 0.00000, 0.70747) where table spot pile pile 0
+ZZW stack.Vince.28 seed 4: first tick 23925 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-349.2, 90.4) where man path true kind top_up; Vince "idle" since 23664; LANDED tick 23989 world (-349.2, 767.0, 90.4) q (0.00000, 0.79771, 0.00000, 0.60304) where table spot pile pile 1
+ZZW stack.Vince.29 seed 4: first tick 23925 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-396.1, 27.6) where man path true kind top_up; Vince "idle" since 23664; LANDED tick 23993 world (-396.1, 773.0, 27.6) q (0.00000, 0.70365, 0.00000, 0.71055) where table spot pile pile 0
+ZZW stack.Vince.30 seed 4: first tick 23925 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-350.6, 89.8) where man path true kind top_up; Vince "idle" since 23664; LANDED tick 23997 world (-350.6, 773.0, 89.8) q (0.00000, 0.80311, 0.00000, 0.59583) where table spot pile pile 1
+ZZW stack.Vince.31 seed 4: first tick 23925 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-394.4, 24.3) where man path true kind top_up; Vince "idle" since 23664; LANDED tick 24001 world (-394.4, 779.0, 24.3) q (0.00000, 0.70971, 0.00000, 0.70450) where table spot pile pile 0
+ZZW stack.Vince.32 seed 4: first tick 23925 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-351.6, 88.8) where man path true kind top_up; Vince "idle" since 23664; LANDED tick 24005 world (-351.6, 779.0, 88.8) q (0.00000, 0.79113, 0.00000, 0.61165) where table spot pile pile 1
+ZZW stack.Vince.33 seed 4: first tick 23925 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-393.6, 22.6) where man path true kind top_up; Vince "idle" since 23664; LANDED tick 24009 world (-393.6, 785.0, 22.6) q (0.00000, 0.70086, 0.00000, 0.71330) where table spot pile pile 0
+ZZW stack.Vince.34 seed 4: first tick 23925 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-346.1, 84.0) where man path true kind top_up; Vince "idle" since 23664; LANDED tick 24013 world (-346.1, 785.0, 84.0) q (0.00000, 0.79593, 0.00000, 0.60538) where table spot pile pile 1
+ZZW stack.Vince.35 seed 4: first tick 23925 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-397.8, 24.1) where man path true kind top_up; Vince "idle" since 23664; LANDED tick 24017 world (-397.8, 791.0, 24.1) q (0.00000, 0.71445, 0.00000, 0.69969) where table spot pile pile 0
+ZZW stack.Vince.36 seed 4: first tick 23925 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-349.3, 91.4) where man path true kind top_up; Vince "idle" since 23664; LANDED tick 24021 world (-349.3, 791.0, 91.4) q (0.00000, 0.79046, 0.00000, 0.61252) where table spot pile pile 1
+ZZW stack.Vince.37 seed 4: first tick 23925 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-398.1, 23.5) where man path true kind top_up; Vince "idle" since 23664; LANDED tick 24025 world (-398.1, 797.0, 23.5) q (0.00000, 0.69679, 0.00000, 0.71728) where table spot pile pile 0
+ZZW stack.Vince.38 seed 4: first tick 23925 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-347.0, 86.0) where man path true kind top_up; Vince "idle" since 23664; LANDED tick 24029 world (-347.0, 797.0, 86.0) q (0.00000, 0.78733, 0.00000, 0.61654) where table spot pile pile 1
+ZZW stack.Vince.39 seed 4: first tick 23925 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-394.3, 29.2) where man path true kind top_up; Vince "idle" since 23664; LANDED tick 24033 world (-394.3, 803.0, 29.2) q (0.00000, 0.71264, 0.00000, 0.70153) where table spot pile pile 0
+ZZE stack.Donnie.15 seed 4 tick 24400: world (-231.8, 881.0, -261.7) q (0.00000, 0.10434, 0.00000, 0.99454) where table spot pile path false
+ZZE stack.Donnie.16 seed 4 tick 24400: world (-278.3, 863.0, -325.5) q (0.00000, 0.01024, 0.00000, 0.99995) where table spot pile path false
+ZZE stack.Donnie.17 seed 4 tick 24400: world (346.9, 743.0, 5.8) q (0.00000, 0.72010, 0.00000, 0.69388) where table spot pile path false
+ZZE stack.Donnie.18 seed 4 tick 24400: world (390.1, 743.0, 72.0) q (0.00000, 0.79415, 0.00000, 0.60772) where table spot pile path false
+ZZE stack.Donnie.19 seed 4 tick 24400: world (342.6, 749.0, 3.7) q (0.00000, 0.69407, 0.00000, 0.71991) where table spot pile path false
+ZZE stack.Vince.15 seed 4 tick 24400: world (-226.9, 869.0, -259.3) q (0.00000, 0.12101, 0.00000, 0.99265) where table spot pile path false
+ZZE stack.Vince.16 seed 4 tick 24400: world (-273.2, 827.0, -319.8) q (0.00000, -0.00483, 0.00000, 0.99999) where table spot pile path false
+ZZE stack.Vince.17 seed 4 tick 24400: world (-230.9, 875.0, -260.9) q (0.00000, 0.10897, 0.00000, 0.99404) where table spot pile path false
+ZZE stack.Vince.18 seed 4 tick 24400: world (-276.6, 857.0, -326.0) q (0.00000, -0.00735, 0.00000, 0.99997) where table spot pile path false
+ZZE stack.Vince.19 seed 4 tick 24400: world (-233.2, 821.0, -259.3) q (0.00000, 0.14002, 0.00000, 0.99015) where table spot pile path false
+ZZE stack.Donnie.20 seed 4 tick 24400: world (-233.5, 833.0, -258.3) q (0.00000, 0.13319, 0.00000, 0.99109) where table spot pile path false
+ZZE stack.Donnie.21 seed 4 tick 24400: world (-275.0, 833.0, -323.6) q (0.00000, -0.00833, 0.00000, 0.99997) where table spot pile path false
+ZZE stack.Donnie.22 seed 4 tick 24400: world (-231.2, 839.0, -262.4) q (0.00000, 0.12114, 0.00000, 0.99264) where table spot pile path false
+ZZE stack.Donnie.23 seed 4 tick 24400: world (-276.2, 839.0, -324.7) q (0.00000, 0.00502, 0.00000, 0.99999) where table spot pile path false
+ZZE stack.Donnie.24 seed 4 tick 24400: world (388.0, 749.0, 66.9) q (0.00000, 0.79010, 0.00000, 0.61298) where table spot pile path false
+ZZE stack.Donnie.25 seed 4 tick 24400: world (339.1, 755.0, 10.8) q (0.00000, 0.69765, 0.00000, 0.71644) where table spot pile path false
+ZZE stack.Donnie.26 seed 4 tick 24400: world (391.5, 755.0, 66.1) q (0.00000, 0.78432, 0.00000, 0.62036) where table spot pile path false
+ZZE stack.Donnie.27 seed 4 tick 24400: world (345.5, 761.0, 9.6) q (0.00000, 0.70675, 0.00000, 0.70747) where table spot pile path false
+ZZE stack.Donnie.28 seed 4 tick 24400: world (388.8, 761.0, 72.4) q (0.00000, 0.79242, 0.00000, 0.60998) where table spot pile path false
+ZZE stack.Donnie.29 seed 4 tick 24400: world (341.9, 767.0, 8.6) q (0.00000, 0.70365, 0.00000, 0.71055) where table spot pile path false
+ZZE stack.Donnie.30 seed 4 tick 24400: world (387.4, 767.0, 71.8) q (0.00000, 0.79788, 0.00000, 0.60282) where table spot pile path false
+ZZE stack.Donnie.31 seed 4 tick 24400: world (343.6, 773.0, 5.3) q (0.00000, 0.70971, 0.00000, 0.70450) where table spot pile path false
+ZZE stack.Donnie.32 seed 4 tick 24400: world (386.4, 773.0, 70.8) q (0.00000, 0.78576, 0.00000, 0.61853) where table spot pile path false
+ZZE stack.Donnie.33 seed 4 tick 24400: world (344.4, 779.0, 3.6) q (0.00000, 0.70086, 0.00000, 0.71330) where table spot pile path false
+ZZE stack.Donnie.34 seed 4 tick 24400: world (391.9, 779.0, 66.0) q (0.00000, 0.79062, 0.00000, 0.61231) where table spot pile path false
+ZZE stack.Donnie.35 seed 4 tick 24400: world (340.2, 785.0, 5.1) q (0.00000, 0.71445, 0.00000, 0.69969) where table spot pile path false
+ZZE stack.Donnie.36 seed 4 tick 24400: world (388.7, 785.0, 73.4) q (0.00000, 0.78508, 0.00000, 0.61939) where table spot pile path false
+ZZE stack.Donnie.37 seed 4 tick 24400: world (-35.3, 761.0, -7.2) q (0.00000, -0.64956, 0.00000, 0.76031) where table spot pot path false
+ZZE stack.Donnie.38 seed 4 tick 24400: world (45.2, 773.0, -34.6) q (0.00000, 0.30020, 0.00000, 0.95388) where table spot pot path false
+ZZE stack.Donnie.39 seed 4 tick 24400: world (0.0, 743.0, 0.0) q (0.00000, 0.67328, 0.00000, 0.73939) where table spot pot path false
+ZZE stack.Vince.20 seed 4 tick 24400: world (-33.2, 767.0, 29.0) q (0.00000, 0.94809, 0.00000, 0.31799) where table spot pot path false
+ZZE stack.Vince.21 seed 4 tick 24400: world (-9.1, 767.0, -46.7) q (0.00000, -0.96725, 0.00000, 0.25382) where table spot pot path false
+ZZE stack.Vince.22 seed 4 tick 24400: world (-353.9, 749.0, 88.8) q (0.00000, 0.80164, 0.00000, 0.59781) where table spot pile path false
+ZZE stack.Vince.23 seed 4 tick 24400: world (-398.5, 743.0, 25.0) q (0.00000, 0.70538, 0.00000, 0.70883) where table spot pile path false
+ZZE stack.Vince.24 seed 4 tick 24400: world (-350.0, 755.0, 84.9) q (0.00000, 0.79541, 0.00000, 0.60607) where table spot pile path false
+ZZE stack.Vince.25 seed 4 tick 24400: world (-398.9, 749.0, 29.8) q (0.00000, 0.69765, 0.00000, 0.71644) where table spot pile path false
+ZZE stack.Vince.26 seed 4 tick 24400: world (-346.5, 761.0, 84.1) q (0.00000, 0.78970, 0.00000, 0.61349) where table spot pile path false
+ZZE stack.Vince.27 seed 4 tick 24400: world (-392.5, 767.0, 28.6) q (0.00000, 0.70675, 0.00000, 0.70747) where table spot pile path false
+ZZE stack.Vince.28 seed 4 tick 24400: world (-349.2, 767.0, 90.4) q (0.00000, 0.79771, 0.00000, 0.60304) where table spot pile path false
+ZZE stack.Vince.29 seed 4 tick 24400: world (-396.1, 773.0, 27.6) q (0.00000, 0.70365, 0.00000, 0.71055) where table spot pile path false
+ZZE stack.Vince.30 seed 4 tick 24400: world (-350.6, 773.0, 89.8) q (0.00000, 0.80311, 0.00000, 0.59583) where table spot pile path false
+ZZE stack.Vince.31 seed 4 tick 24400: world (-394.4, 779.0, 24.3) q (0.00000, 0.70971, 0.00000, 0.70450) where table spot pile path false
+ZZE stack.Vince.32 seed 4 tick 24400: world (-351.6, 779.0, 88.8) q (0.00000, 0.79113, 0.00000, 0.61165) where table spot pile path false
+ZZE stack.Vince.33 seed 4 tick 24400: world (-393.6, 785.0, 22.6) q (0.00000, 0.70086, 0.00000, 0.71330) where table spot pile path false
+ZZE stack.Vince.34 seed 4 tick 24400: world (-346.1, 785.0, 84.0) q (0.00000, 0.79593, 0.00000, 0.60538) where table spot pile path false
+ZZE stack.Vince.35 seed 4 tick 24400: world (-397.8, 791.0, 24.1) q (0.00000, 0.71445, 0.00000, 0.69969) where table spot pile path false
+ZZE stack.Vince.36 seed 4 tick 24400: world (-349.3, 791.0, 91.4) q (0.00000, 0.79046, 0.00000, 0.61252) where table spot pile path false
+ZZE stack.Vince.37 seed 4 tick 24400: world (-398.1, 797.0, 23.5) q (0.00000, 0.69679, 0.00000, 0.71728) where table spot pile path false
+ZZE stack.Vince.38 seed 4 tick 24400: world (-347.0, 797.0, 86.0) q (0.00000, 0.78733, 0.00000, 0.61654) where table spot pile path false
+ZZE stack.Vince.39 seed 4 tick 24400: world (-394.3, 803.0, 29.2) q (0.00000, 0.71264, 0.00000, 0.70153) where table spot pile path false
+ZZW END seed 4 tick 24400; over false
+ZZW stack.Donnie.15 seed 10: first tick 20256 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (-35.3, -7.2) where air path true kind bet; Donnie "push a bet" since 20256; LANDED tick 20289 world (-35.3, 767.0, -7.2) q (0.00000, -0.64956, 0.00000, 0.76031) where table spot pot pile -1
+ZZW stack.Donnie.16 seed 10: first tick 20256 world (497.0, 940.0, 0.0) stamp from (NaN, NaN, NaN) way to (389.2, 67.3) where man path true kind undefined; Donnie "push a bet" since 20256; LANDED tick 20292 world (389.2, 743.0, 67.3) q (0.00000, 0.79579, 0.00000, 0.60557) where table spot pile pile 1
+ZZW stack.Donnie.17 seed 10: first tick 20256 world (497.0, 940.0, 0.0) stamp from (NaN, NaN, NaN) way to (346.9, 5.8) where man path true kind undefined; Donnie "push a bet" since 20256; LANDED tick 20296 world (346.9, 743.0, 5.8) q (0.00000, 0.72010, 0.00000, 0.69388) where table spot pile pile 0
+ZZW stack.Donnie.18 seed 10: first tick 20256 world (497.0, 940.0, 0.0) stamp from (NaN, NaN, NaN) way to (390.1, 72.0) where man path true kind undefined; Donnie "push a bet" since 20256; LANDED tick 20300 world (390.1, 749.0, 72.0) q (0.00000, 0.79415, 0.00000, 0.60772) where table spot pile pile 1
+ZZW stack.Donnie.19 seed 10: first tick 20256 world (497.0, 940.0, 0.0) stamp from (NaN, NaN, NaN) way to (342.6, 3.7) where man path true kind undefined; Donnie "push a bet" since 20256; LANDED tick 20304 world (342.6, 749.0, 3.7) q (0.00000, 0.69407, 0.00000, 0.71991) where table spot pile pile 0
+ZZW stack.Sal.15 seed 10: first tick 21012 world (0.0, 940.0, -499.0) stamp from (0.0, 940.0, -499.0) way to (-9.1, -46.7) where air path true kind raise; Sal "raise" since 21012; LANDED tick 21043 world (-9.1, 773.0, -46.7) q (0.00000, -0.96725, 0.00000, 0.25382) where table spot pot pile -1
+ZZW stack.Sal.16 seed 10: first tick 21012 world (0.0, 940.0, -499.0) stamp from (0.0, 940.0, -499.0) way to (46.5, 20.6) where man path true kind raise; Sal "raise" since 21012; LANDED tick 21048 world (46.5, 773.0, 20.6) q (0.00000, -0.48395, 0.00000, 0.87509) where table spot pot pile -1
+ZZW stack.Sal.17 seed 10: first tick 21012 world (0.0, 940.0, -499.0) stamp from (0.0, 940.0, -499.0) way to (-54.0, -1.7) where man path true kind raise; Sal "raise" since 21012; LANDED tick 21050 world (-54.0, 779.0, -1.7) q (0.00000, 0.88543, 0.00000, 0.46478) where table spot pot pile -1
+ZZW stack.Sal.18 seed 10: first tick 21012 world (0.0, 940.0, -499.0) stamp from (NaN, NaN, NaN) way to (-227.9, -258.0) where man path true kind undefined; Sal "raise" since 21012; LANDED tick 21056 world (-227.9, 749.0, -258.0) q (0.00000, 0.13183, 0.00000, 0.99127) where table spot pile pile 1
+ZZW stack.Sal.19 seed 10: first tick 21012 world (0.0, 940.0, -499.0) stamp from (NaN, NaN, NaN) way to (-276.4, -326.3) where man path true kind undefined; Sal "raise" since 21012; LANDED tick 21060 world (-276.4, 749.0, -326.3) q (0.00000, -0.01827, 0.00000, 0.99983) where table spot pile pile 0
+ZZW stack.Donnie.20 seed 10: first tick 22429 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (-84.4, 2.2) where air path true kind raise; Donnie "idle" since 22132; LANDED tick 22464 world (-84.4, 791.0, 2.2) q (0.00000, 0.91151, 0.00000, 0.41128) where table spot pot pile -1
+ZZW stack.Donnie.21 seed 10: first tick 22429 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (23.7, -83.0) where man path true kind raise; Donnie "idle" since 22132; LANDED tick 22464 world (23.7, 791.0, -83.0) q (0.00000, 0.59198, 0.00000, 0.80595) where table spot pot pile -1
+ZZW stack.Donnie.22 seed 10: first tick 22429 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (-57.9, -68.9) where man path true kind raise; Donnie "idle" since 22132; LANDED tick 22469 world (-57.9, 791.0, -68.9) q (0.00000, 0.14297, 0.00000, 0.98973) where table spot pot pile -1
+ZZW stack.Donnie.23 seed 10: first tick 22429 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (91.7, 2.7) where man path true kind raise; Donnie "idle" since 22132; LANDED tick 22469 world (91.7, 791.0, 2.7) q (0.00000, -0.04301, 0.00000, 0.99907) where table spot pot pile -1
+ZZW stack.Donnie.24 seed 10: first tick 22429 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (342.8, 5.3) where man path true kind top_up; Donnie "idle" since 22132; LANDED tick 22477 world (342.8, 743.0, 5.3) q (0.00000, 0.71065, 0.00000, 0.70354) where table spot pile pile 0
+ZZW stack.Donnie.25 seed 10: first tick 22429 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (384.2, 73.0) where man path true kind top_up; Donnie "idle" since 22132; LANDED tick 22481 world (384.2, 743.0, 73.0) q (0.00000, 0.79878, 0.00000, 0.60162) where table spot pile pile 1
+ZZW stack.Donnie.26 seed 10: first tick 22429 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (345.2, 4.7) where man path true kind top_up; Donnie "idle" since 22132; LANDED tick 22485 world (345.2, 749.0, 4.7) q (0.00000, 0.72051, 0.00000, 0.69345) where table spot pile pile 0
+ZZW stack.Donnie.27 seed 10: first tick 22429 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (390.4, 69.2) where man path true kind top_up; Donnie "idle" since 22132; LANDED tick 22489 world (390.4, 749.0, 69.2) q (0.00000, 0.78457, 0.00000, 0.62004) where table spot pile pile 1
+ZZW stack.Donnie.28 seed 10: first tick 22429 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (340.1, 4.3) where man path true kind top_up; Donnie "idle" since 22132; LANDED tick 22493 world (340.1, 755.0, 4.3) q (0.00000, 0.71966, 0.00000, 0.69432) where table spot pile pile 0
+ZZW stack.Donnie.29 seed 10: first tick 22429 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (391.1, 70.7) where man path true kind top_up; Donnie "idle" since 22132; LANDED tick 22497 world (391.1, 755.0, 70.7) q (0.00000, 0.78748, 0.00000, 0.61634) where table spot pile pile 1
+ZZW stack.Donnie.30 seed 10: first tick 22429 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (345.8, 10.2) where man path true kind top_up; Donnie "idle" since 22132; LANDED tick 22501 world (345.8, 761.0, 10.2) q (0.00000, 0.70368, 0.00000, 0.71052) where table spot pile pile 0
+ZZW stack.Donnie.31 seed 10: first tick 22429 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (387.1, 69.1) where man path true kind top_up; Donnie "idle" since 22132; LANDED tick 22505 world (387.1, 761.0, 69.1) q (0.00000, 0.77995, 0.00000, 0.62584) where table spot pile pile 1
+ZZW stack.Donnie.32 seed 10: first tick 22429 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (342.4, 4.0) where man path true kind top_up; Donnie "idle" since 22132; LANDED tick 22509 world (342.4, 767.0, 4.0) q (0.00000, 0.70189, 0.00000, 0.71229) where table spot pile pile 0
+ZZW stack.Donnie.33 seed 10: first tick 22429 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (384.8, 70.7) where man path true kind top_up; Donnie "idle" since 22132; LANDED tick 22513 world (384.8, 767.0, 70.7) q (0.00000, 0.79915, 0.00000, 0.60114) where table spot pile pile 1
+ZZW stack.Donnie.34 seed 10: first tick 22429 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (346.7, 4.9) where man path true kind top_up; Donnie "idle" since 22132; LANDED tick 22517 world (346.7, 773.0, 4.9) q (0.00000, 0.71261, 0.00000, 0.70157) where table spot pile pile 0
+ZZW stack.Donnie.35 seed 10: first tick 22429 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (387.7, 73.9) where man path true kind top_up; Donnie "idle" since 22132; LANDED tick 22521 world (387.7, 773.0, 73.9) q (0.00000, 0.79977, 0.00000, 0.60031) where table spot pile pile 1
+ZZW stack.Donnie.36 seed 10: first tick 22429 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (347.0, 6.5) where man path true kind top_up; Donnie "idle" since 22132; LANDED tick 22525 world (347.0, 779.0, 6.5) q (0.00000, 0.72085, 0.00000, 0.69309) where table spot pile pile 0
+ZZW stack.Donnie.37 seed 10: first tick 22429 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (385.0, 73.4) where man path true kind top_up; Donnie "idle" since 22132; LANDED tick 22529 world (385.0, 779.0, 73.4) q (0.00000, 0.78276, 0.00000, 0.62232) where table spot pile pile 1
+ZZW stack.Donnie.38 seed 10: first tick 22429 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (341.6, 6.1) where man path true kind top_up; Donnie "idle" since 22132; LANDED tick 22533 world (341.6, 785.0, 6.1) q (0.00000, 0.71345, 0.00000, 0.70070) where table spot pile pile 0
+ZZW stack.Donnie.39 seed 10: first tick 22429 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (386.0, 69.3) where man path true kind top_up; Donnie "idle" since 22132; LANDED tick 22537 world (386.0, 785.0, 69.3) q (0.00000, 0.79169, 0.00000, 0.61092) where table spot pile pile 1
+ZZW stack.Sal.20 seed 10: first tick 28842 world (0.0, 940.0, -499.0) stamp from (0.0, 940.0, -499.0) way to (5.3, -24.9) where air path true kind ante; Sal "idle" since 28724; LANDED tick 28873 world (5.3, 755.0, -24.9) q (0.00000, 0.28570, 0.00000, 0.95832) where table spot pot pile -1
+ZZW stack.Sal.21 seed 10: first tick 28842 world (0.0, 940.0, -499.0) stamp from (0.0, 940.0, -499.0) way to (-233.5, -258.3) where man path true kind top_up; Sal "idle" since 28724; LANDED tick 28878 world (-233.5, 743.0, -258.3) q (0.00000, 0.13319, 0.00000, 0.99109) where table spot pile pile 1
+ZZW stack.Sal.22 seed 10: first tick 28842 world (0.0, 940.0, -499.0) stamp from (0.0, 940.0, -499.0) way to (-275.0, -323.6) where man path true kind top_up; Sal "idle" since 28724; LANDED tick 28882 world (-275.0, 743.0, -323.6) q (0.00000, -0.00833, 0.00000, 0.99997) where table spot pile pile 0
+ZZW stack.Sal.23 seed 10: first tick 28842 world (0.0, 940.0, -499.0) stamp from (0.0, 940.0, -499.0) way to (-231.2, -262.4) where man path true kind top_up; Sal "idle" since 28724; LANDED tick 28886 world (-231.2, 749.0, -262.4) q (0.00000, 0.12114, 0.00000, 0.99264) where table spot pile pile 1
+ZZW stack.Sal.24 seed 10: first tick 28842 world (0.0, 940.0, -499.0) stamp from (0.0, 940.0, -499.0) way to (-276.2, -324.7) where man path true kind top_up; Sal "idle" since 28724; LANDED tick 28890 world (-276.2, 749.0, -324.7) q (0.00000, 0.00502, 0.00000, 0.99999) where table spot pile pile 0
+ZZW stack.Sal.25 seed 10: first tick 28842 world (0.0, 940.0, -499.0) stamp from (0.0, 940.0, -499.0) way to (-233.8, -257.0) where man path true kind top_up; Sal "idle" since 28724; LANDED tick 28894 world (-233.8, 755.0, -257.0) q (0.00000, 0.13941, 0.00000, 0.99023) where table spot pile pile 1
+ZZW stack.Sal.26 seed 10: first tick 28842 world (0.0, 940.0, -499.0) stamp from (0.0, 940.0, -499.0) way to (-273.8, -325.3) where man path true kind top_up; Sal "idle" since 28724; LANDED tick 28898 world (-273.8, 755.0, -325.3) q (0.00000, 0.01913, 0.00000, 0.99982) where table spot pile pile 0
+ZZW stack.Sal.27 seed 10: first tick 28842 world (0.0, 940.0, -499.0) stamp from (0.0, 940.0, -499.0) way to (-227.6, -260.8) where man path true kind top_up; Sal "idle" since 28724; LANDED tick 28902 world (-227.6, 761.0, -260.8) q (0.00000, 0.11634, 0.00000, 0.99321) where table spot pile pile 1
+ZZW stack.Sal.28 seed 10: first tick 28842 world (0.0, 940.0, -499.0) stamp from (0.0, 940.0, -499.0) way to (-278.9, -325.7) where man path true kind top_up; Sal "idle" since 28724; LANDED tick 28906 world (-278.9, 761.0, -325.7) q (0.00000, 0.01792, 0.00000, 0.99984) where table spot pile pile 0
+ZZW stack.Sal.29 seed 10: first tick 28842 world (0.0, 940.0, -499.0) stamp from (0.0, 940.0, -499.0) way to (-226.9, -259.3) where man path true kind top_up; Sal "idle" since 28724; LANDED tick 28910 world (-226.9, 767.0, -259.3) q (0.00000, 0.12101, 0.00000, 0.99265) where table spot pile pile 1
+ZZW stack.Sal.30 seed 10: first tick 28842 world (0.0, 940.0, -499.0) stamp from (0.0, 940.0, -499.0) way to (-273.2, -319.8) where man path true kind top_up; Sal "idle" since 28724; LANDED tick 28914 world (-273.2, 767.0, -319.8) q (0.00000, -0.00483, 0.00000, 0.99999) where table spot pile pile 0
+ZZW stack.Sal.31 seed 10: first tick 28842 world (0.0, 940.0, -499.0) stamp from (0.0, 940.0, -499.0) way to (-230.9, -260.9) where man path true kind top_up; Sal "idle" since 28724; LANDED tick 28918 world (-230.9, 773.0, -260.9) q (0.00000, 0.10897, 0.00000, 0.99404) where table spot pile pile 1
+ZZW stack.Sal.32 seed 10: first tick 28842 world (0.0, 940.0, -499.0) stamp from (0.0, 940.0, -499.0) way to (-276.6, -326.0) where man path true kind top_up; Sal "idle" since 28724; LANDED tick 28922 world (-276.6, 773.0, -326.0) q (0.00000, -0.00735, 0.00000, 0.99997) where table spot pile pile 0
+ZZW stack.Sal.33 seed 10: first tick 28842 world (0.0, 940.0, -499.0) stamp from (0.0, 940.0, -499.0) way to (-233.2, -259.3) where man path true kind top_up; Sal "idle" since 28724; LANDED tick 28926 world (-233.2, 779.0, -259.3) q (0.00000, 0.14002, 0.00000, 0.99015) where table spot pile pile 1
+ZZW stack.Sal.34 seed 10: first tick 28842 world (0.0, 940.0, -499.0) stamp from (0.0, 940.0, -499.0) way to (-272.3, -325.1) where man path true kind top_up; Sal "idle" since 28724; LANDED tick 28930 world (-272.3, 779.0, -325.1) q (0.00000, 0.00781, 0.00000, 0.99997) where table spot pile pile 0
+ZZW stack.Sal.35 seed 10: first tick 28842 world (0.0, 940.0, -499.0) stamp from (0.0, 940.0, -499.0) way to (-230.3, -256.1) where man path true kind top_up; Sal "idle" since 28724; LANDED tick 28934 world (-230.3, 785.0, -256.1) q (0.00000, 0.14104, 0.00000, 0.99000) where table spot pile pile 1
+ZZW stack.Sal.36 seed 10: first tick 28842 world (0.0, 940.0, -499.0) stamp from (0.0, 940.0, -499.0) way to (-272.0, -323.5) where man path true kind top_up; Sal "idle" since 28724; LANDED tick 28938 world (-272.0, 785.0, -323.5) q (0.00000, 0.01963, 0.00000, 0.99981) where table spot pile pile 0
+ZZW stack.Sal.37 seed 10: first tick 28842 world (0.0, 940.0, -499.0) stamp from (0.0, 940.0, -499.0) way to (-233.0, -256.6) where man path true kind top_up; Sal "idle" since 28724; LANDED tick 28942 world (-233.0, 791.0, -256.6) q (0.00000, 0.11345, 0.00000, 0.99354) where table spot pile pile 1
+ZZW stack.Sal.38 seed 10: first tick 28842 world (0.0, 940.0, -499.0) stamp from (0.0, 940.0, -499.0) way to (-277.4, -323.9) where man path true kind top_up; Sal "idle" since 28724; LANDED tick 28946 world (-277.4, 791.0, -323.9) q (0.00000, 0.00902, 0.00000, 0.99996) where table spot pile pile 0
+ZZW stack.Sal.39 seed 10: first tick 28842 world (0.0, 940.0, -499.0) stamp from (0.0, 940.0, -499.0) way to (-232.0, -260.7) where man path true kind top_up; Sal "idle" since 28724; LANDED tick 28950 world (-232.0, 797.0, -260.7) q (0.00000, 0.12782, 0.00000, 0.99180) where table spot pile pile 1
+ZZE stack.Donnie.15 seed 10 tick 29100: world (384.8, 845.0, 70.3) q (0.00000, 0.78888, 0.00000, 0.61454) where table spot pile path false
+ZZE stack.Donnie.16 seed 10 tick 29100: world (341.4, 803.0, 5.1) q (0.00000, 0.70885, 0.00000, 0.70536) where table spot pile path false
+ZZE stack.Donnie.17 seed 10 tick 29100: world (389.9, 815.0, 68.5) q (0.00000, 0.78914, 0.00000, 0.61422) where table spot pile path false
+ZZE stack.Donnie.18 seed 10 tick 29100: world (340.2, 791.0, 10.2) q (0.00000, 0.70038, 0.00000, 0.71377) where table spot pile path false
+ZZE stack.Donnie.19 seed 10 tick 29100: world (386.2, 821.0, 67.4) q (0.00000, 0.78186, 0.00000, 0.62346) where table spot pile path false
+ZZE stack.Sal.15 seed 10 tick 29100: world (386.8, 839.0, 67.8) q (0.00000, 0.79013, 0.00000, 0.61293) where table spot pile path false
+ZZE stack.Sal.16 seed 10 tick 29100: world (345.1, 845.0, 8.1) q (0.00000, 0.70116, 0.00000, 0.71300) where table spot pile path false
+ZZE stack.Sal.17 seed 10 tick 29100: world (387.2, 827.0, 72.1) q (0.00000, 0.79565, 0.00000, 0.60575) where table spot pile path false
+ZZE stack.Sal.18 seed 10 tick 29100: world (-273.9, 779.0, 344.8) q (0.00000, -0.98956, 0.00000, 0.14412) where table spot pile path false
+ZZE stack.Sal.19 seed 10 tick 29100: world (-323.5, 767.0, 297.0) q (0.00000, 1.00000, 0.00000, 0.00244) where table spot pile path false
+ZZE stack.Donnie.20 seed 10 tick 29100: world (341.4, 809.0, 5.0) q (0.00000, 0.69801, 0.00000, 0.71609) where table spot pile path false
+ZZE stack.Donnie.21 seed 10 tick 29100: world (385.1, 797.0, 71.7) q (0.00000, 0.79415, 0.00000, 0.60773) where table spot pile path false
+ZZE stack.Donnie.22 seed 10 tick 29100: world (343.7, 815.0, 10.9) q (0.00000, 0.71118, 0.00000, 0.70301) where table spot pile path false
+ZZE stack.Donnie.23 seed 10 tick 29100: world (385.2, 803.0, 68.1) q (0.00000, 0.77567, 0.00000, 0.63114) where table spot pile path false
+ZZE stack.Donnie.24 seed 10 tick 29100: world (342.8, 743.0, 5.3) q (0.00000, 0.71065, 0.00000, 0.70354) where table spot pile path false
+ZZE stack.Donnie.25 seed 10 tick 29100: world (384.2, 743.0, 73.0) q (0.00000, 0.79878, 0.00000, 0.60162) where table spot pile path false
+ZZE stack.Donnie.26 seed 10 tick 29100: world (345.2, 749.0, 4.7) q (0.00000, 0.72051, 0.00000, 0.69345) where table spot pile path false
+ZZE stack.Donnie.27 seed 10 tick 29100: world (390.4, 749.0, 69.2) q (0.00000, 0.78457, 0.00000, 0.62004) where table spot pile path false
+ZZE stack.Donnie.28 seed 10 tick 29100: world (340.1, 755.0, 4.3) q (0.00000, 0.71966, 0.00000, 0.69432) where table spot pile path false
+ZZE stack.Donnie.29 seed 10 tick 29100: world (391.1, 755.0, 70.7) q (0.00000, 0.78748, 0.00000, 0.61634) where table spot pile path false
+ZZE stack.Donnie.30 seed 10 tick 29100: world (345.8, 761.0, 10.2) q (0.00000, 0.70368, 0.00000, 0.71052) where table spot pile path false
+ZZE stack.Donnie.31 seed 10 tick 29100: world (387.1, 761.0, 69.1) q (0.00000, 0.77995, 0.00000, 0.62584) where table spot pile path false
+ZZE stack.Donnie.32 seed 10 tick 29100: world (342.4, 767.0, 4.0) q (0.00000, 0.70189, 0.00000, 0.71229) where table spot pile path false
+ZZE stack.Donnie.33 seed 10 tick 29100: world (384.8, 767.0, 70.7) q (0.00000, 0.79915, 0.00000, 0.60114) where table spot pile path false
+ZZE stack.Donnie.34 seed 10 tick 29100: world (346.7, 773.0, 4.9) q (0.00000, 0.71261, 0.00000, 0.70157) where table spot pile path false
+ZZE stack.Donnie.35 seed 10 tick 29100: world (387.7, 773.0, 73.9) q (0.00000, 0.79977, 0.00000, 0.60031) where table spot pile path false
+ZZE stack.Donnie.36 seed 10 tick 29100: world (347.0, 779.0, 6.5) q (0.00000, 0.72085, 0.00000, 0.69309) where table spot pile path false
+ZZE stack.Donnie.37 seed 10 tick 29100: world (385.0, 779.0, 73.4) q (0.00000, 0.78276, 0.00000, 0.62232) where table spot pile path false
+ZZE stack.Donnie.38 seed 10 tick 29100: world (341.6, 785.0, 6.1) q (0.00000, 0.71345, 0.00000, 0.70070) where table spot pile path false
+ZZE stack.Donnie.39 seed 10 tick 29100: world (386.0, 785.0, 69.3) q (0.00000, 0.79169, 0.00000, 0.61092) where table spot pile path false
+ZZE stack.Sal.20 seed 10 tick 29100: world (5.3, 755.0, -24.9) q (0.00000, 0.28570, 0.00000, 0.95832) where table spot pot path false
+ZZE stack.Sal.21 seed 10 tick 29100: world (-233.5, 743.0, -258.3) q (0.00000, 0.13319, 0.00000, 0.99109) where table spot pile path false
+ZZE stack.Sal.22 seed 10 tick 29100: world (-275.0, 743.0, -323.6) q (0.00000, -0.00833, 0.00000, 0.99997) where table spot pile path false
+ZZE stack.Sal.23 seed 10 tick 29100: world (-231.2, 749.0, -262.4) q (0.00000, 0.12114, 0.00000, 0.99264) where table spot pile path false
+ZZE stack.Sal.24 seed 10 tick 29100: world (-276.2, 749.0, -324.7) q (0.00000, 0.00502, 0.00000, 0.99999) where table spot pile path false
+ZZE stack.Sal.25 seed 10 tick 29100: world (-233.8, 755.0, -257.0) q (0.00000, 0.13941, 0.00000, 0.99023) where table spot pile path false
+ZZE stack.Sal.26 seed 10 tick 29100: world (-273.8, 755.0, -325.3) q (0.00000, 0.01913, 0.00000, 0.99982) where table spot pile path false
+ZZE stack.Sal.27 seed 10 tick 29100: world (-227.6, 761.0, -260.8) q (0.00000, 0.11634, 0.00000, 0.99321) where table spot pile path false
+ZZE stack.Sal.28 seed 10 tick 29100: world (-278.9, 761.0, -325.7) q (0.00000, 0.01792, 0.00000, 0.99984) where table spot pile path false
+ZZE stack.Sal.29 seed 10 tick 29100: world (-226.9, 767.0, -259.3) q (0.00000, 0.12101, 0.00000, 0.99265) where table spot pile path false
+ZZE stack.Sal.30 seed 10 tick 29100: world (-273.2, 767.0, -319.8) q (0.00000, -0.00483, 0.00000, 0.99999) where table spot pile path false
+ZZE stack.Sal.31 seed 10 tick 29100: world (-230.9, 773.0, -260.9) q (0.00000, 0.10897, 0.00000, 0.99404) where table spot pile path false
+ZZE stack.Sal.32 seed 10 tick 29100: world (-276.6, 773.0, -326.0) q (0.00000, -0.00735, 0.00000, 0.99997) where table spot pile path false
+ZZE stack.Sal.33 seed 10 tick 29100: world (-233.2, 779.0, -259.3) q (0.00000, 0.14002, 0.00000, 0.99015) where table spot pile path false
+ZZE stack.Sal.34 seed 10 tick 29100: world (-272.3, 779.0, -325.1) q (0.00000, 0.00781, 0.00000, 0.99997) where table spot pile path false
+ZZE stack.Sal.35 seed 10 tick 29100: world (-230.3, 785.0, -256.1) q (0.00000, 0.14104, 0.00000, 0.99000) where table spot pile path false
+ZZE stack.Sal.36 seed 10 tick 29100: world (-272.0, 785.0, -323.5) q (0.00000, 0.01963, 0.00000, 0.99981) where table spot pile path false
+ZZE stack.Sal.37 seed 10 tick 29100: world (-233.0, 791.0, -256.6) q (0.00000, 0.11345, 0.00000, 0.99354) where table spot pile path false
+ZZE stack.Sal.38 seed 10 tick 29100: world (-277.4, 791.0, -323.9) q (0.00000, 0.00902, 0.00000, 0.99996) where table spot pile path false
+ZZE stack.Sal.39 seed 10 tick 29100: world (-232.0, 797.0, -260.7) q (0.00000, 0.12782, 0.00000, 0.99180) where table spot pile path false
+ZZW END seed 10 tick 29100; over false
+ZZW stack.Donnie.15 seed 20: first tick 22908 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (-9.1, -46.7) where air path true kind bet; Donnie "push a bet" since 22908; LANDED tick 22940 world (-9.1, 767.0, -46.7) q (0.00000, -0.96725, 0.00000, 0.25382) where table spot pot pile -1
+ZZW stack.Donnie.16 seed 20: first tick 22908 world (497.0, 940.0, 0.0) stamp from (497.0, 940.0, 0.0) way to (46.5, 20.6) where man path true kind bet; Donnie "push a bet" since 22908; LANDED tick 22942 world (46.5, 767.0, 20.6) q (0.00000, -0.48395, 0.00000, 0.87509) where table spot pot pile -1
+ZZW stack.Donnie.17 seed 20: first tick 22908 world (497.0, 940.0, 0.0) stamp from (NaN, NaN, NaN) way to (390.0, 66.5) where man path true kind undefined; Donnie "push a bet" since 22908; LANDED tick 22948 world (390.0, 749.0, 66.5) q (0.00000, 0.78302, 0.00000, 0.62199) where table spot pile pile 1
+ZZW stack.Donnie.18 seed 20: first tick 22908 world (497.0, 940.0, 0.0) stamp from (NaN, NaN, NaN) way to (345.5, 4.6) where man path true kind undefined; Donnie "push a bet" since 22908; LANDED tick 22952 world (345.5, 743.0, 4.6) q (0.00000, 0.71542, 0.00000, 0.69869) where table spot pile pile 0
+ZZW stack.Donnie.19 seed 20: first tick 22908 world (497.0, 940.0, 0.0) stamp from (NaN, NaN, NaN) way to (386.2, 68.3) where man path true kind undefined; Donnie "push a bet" since 22908; LANDED tick 22956 world (386.2, 755.0, 68.3) q (0.00000, 0.77702, 0.00000, 0.62947) where table spot pile pile 1
+ZZW stack.Vince.15 seed 20: first tick 27606 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (45.2, -34.6) where air path true kind raise; Vince "idle" since 27188; LANDED tick 27640 world (45.2, 773.0, -34.6) q (0.00000, 0.30020, 0.00000, 0.95388) where table spot pot pile -1
+ZZW stack.Vince.16 seed 20: first tick 27606 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-30.2, -54.5) where man path true kind raise; Vince "idle" since 27188; LANDED tick 27640 world (-30.2, 773.0, -54.5) q (0.00000, -0.25975, 0.00000, 0.96568) where table spot pot pile -1
+ZZW stack.Vince.17 seed 20: first tick 27606 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (64.4, -7.7) where man path true kind raise; Vince "idle" since 27188; LANDED tick 27646 world (64.4, 773.0, -7.7) q (0.00000, 0.79308, 0.00000, 0.60911) where table spot pot pile -1
+ZZW stack.Vince.18 seed 20: first tick 27606 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-61.4, 27.6) where man path true kind raise; Vince "idle" since 27188; LANDED tick 27646 world (-61.4, 779.0, 27.6) q (0.00000, -0.92167, 0.00000, 0.38798) where table spot pot pile -1
+ZZW stack.Vince.19 seed 20: first tick 27606 world (-499.0, 940.0, 0.0) stamp from (NaN, NaN, NaN) way to (-395.4, 22.7) where man path true kind undefined; Vince "idle" since 27188; LANDED tick 27654 world (-395.4, 749.0, 22.7) q (0.00000, 0.69407, 0.00000, 0.71991) where table spot pile pile 0
+ZZW stack.Vince.20 seed 20: first tick 30736 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-33.2, 29.0) where air path true kind call; Vince "top up" since 30736; LANDED tick 30767 world (-33.2, 773.0, 29.0) q (0.00000, 0.94809, 0.00000, 0.31799) where table spot pot pile -1
+ZZW stack.Vince.21 seed 20: first tick 30736 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-353.5, 89.7) where man path true kind top_up; Vince "top up" since 30736; LANDED tick 30772 world (-353.5, 743.0, 89.7) q (0.00000, 0.80025, 0.00000, 0.59966) where table spot pile pile 1
+ZZW stack.Vince.22 seed 20: first tick 30736 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-394.0, 25.4) where man path true kind top_up; Vince "top up" since 30736; LANDED tick 30776 world (-394.0, 743.0, 25.4) q (0.00000, 0.70120, 0.00000, 0.71297) where table spot pile pile 0
+ZZW stack.Vince.23 seed 20: first tick 30736 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-351.2, 85.6) where man path true kind top_up; Vince "top up" since 30736; LANDED tick 30780 world (-351.2, 749.0, 85.6) q (0.00000, 0.79291, 0.00000, 0.60934) where table spot pile pile 1
+ZZW stack.Vince.24 seed 20: first tick 30736 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-395.2, 24.3) where man path true kind top_up; Vince "top up" since 30736; LANDED tick 30784 world (-395.2, 749.0, 24.3) q (0.00000, 0.71065, 0.00000, 0.70354) where table spot pile pile 0
+ZZW stack.Vince.25 seed 20: first tick 30736 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-353.8, 91.0) where man path true kind top_up; Vince "top up" since 30736; LANDED tick 30788 world (-353.8, 755.0, 91.0) q (0.00000, 0.80400, 0.00000, 0.59463) where table spot pile pile 1
+ZZW stack.Vince.26 seed 20: first tick 30736 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-392.8, 23.7) where man path true kind top_up; Vince "top up" since 30736; LANDED tick 30792 world (-392.8, 755.0, 23.7) q (0.00000, 0.72051, 0.00000, 0.69345) where table spot pile pile 0
+ZZW stack.Vince.27 seed 20: first tick 30736 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-347.6, 87.2) where man path true kind top_up; Vince "top up" since 30736; LANDED tick 30796 world (-347.6, 761.0, 87.2) q (0.00000, 0.78995, 0.00000, 0.61317) where table spot pile pile 1
+ZZW stack.Vince.28 seed 20: first tick 30736 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-397.9, 23.3) where man path true kind top_up; Vince "top up" since 30736; LANDED tick 30800 world (-397.9, 761.0, 23.3) q (0.00000, 0.71966, 0.00000, 0.69432) where table spot pile pile 0
+ZZW stack.Vince.29 seed 20: first tick 30736 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-346.9, 88.7) where man path true kind top_up; Vince "top up" since 30736; LANDED tick 30804 world (-346.9, 767.0, 88.7) q (0.00000, 0.79283, 0.00000, 0.60945) where table spot pile pile 1
+ZZW stack.Vince.30 seed 20: first tick 30736 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-392.2, 29.2) where man path true kind top_up; Vince "top up" since 30736; LANDED tick 30808 world (-392.2, 767.0, 29.2) q (0.00000, 0.70368, 0.00000, 0.71052) where table spot pile pile 0
+ZZW stack.Vince.31 seed 20: first tick 30736 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-350.9, 87.1) where man path true kind top_up; Vince "top up" since 30736; LANDED tick 30812 world (-350.9, 773.0, 87.1) q (0.00000, 0.78538, 0.00000, 0.61901) where table spot pile pile 1
+ZZW stack.Vince.32 seed 20: first tick 30736 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-395.6, 23.0) where man path true kind top_up; Vince "top up" since 30736; LANDED tick 30816 world (-395.6, 773.0, 23.0) q (0.00000, 0.70189, 0.00000, 0.71229) where table spot pile pile 0
+ZZW stack.Vince.33 seed 20: first tick 30736 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-353.2, 88.7) where man path true kind top_up; Vince "top up" since 30736; LANDED tick 30820 world (-353.2, 779.0, 88.7) q (0.00000, 0.80436, 0.00000, 0.59414) where table spot pile pile 1
+ZZW stack.Vince.34 seed 20: first tick 30736 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-391.3, 23.9) where man path true kind top_up; Vince "top up" since 30736; LANDED tick 30824 world (-391.3, 779.0, 23.9) q (0.00000, 0.71261, 0.00000, 0.70157) where table spot pile pile 0
+ZZW stack.Vince.35 seed 20: first tick 30736 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-350.3, 91.9) where man path true kind top_up; Vince "top up" since 30736; LANDED tick 30828 world (-350.3, 785.0, 91.9) q (0.00000, 0.80498, 0.00000, 0.59331) where table spot pile pile 1
+ZZW stack.Vince.36 seed 20: first tick 30736 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-391.0, 25.5) where man path true kind top_up; Vince "top up" since 30736; LANDED tick 30832 world (-391.0, 785.0, 25.5) q (0.00000, 0.72085, 0.00000, 0.69309) where table spot pile pile 0
+ZZW stack.Vince.37 seed 20: first tick 30736 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-353.0, 91.4) where man path true kind top_up; Vince "top up" since 30736; LANDED tick 30836 world (-353.0, 791.0, 91.4) q (0.00000, 0.78817, 0.00000, 0.61546) where table spot pile pile 1
+ZZW stack.Vince.38 seed 20: first tick 30736 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-396.4, 25.1) where man path true kind top_up; Vince "top up" since 30736; LANDED tick 30840 world (-396.4, 791.0, 25.1) q (0.00000, 0.71345, 0.00000, 0.70070) where table spot pile pile 0
+ZZW stack.Vince.39 seed 20: first tick 30736 world (-499.0, 940.0, 0.0) stamp from (-499.0, 940.0, 0.0) way to (-352.0, 87.3) where man path true kind top_up; Vince "top up" since 30736; LANDED tick 30844 world (-352.0, 797.0, 87.3) q (0.00000, 0.79699, 0.00000, 0.60399) where table spot pile pile 1
+ZZE stack.Donnie.15 seed 20 tick 31200: world (345.7, 761.0, 8.7) q (0.00000, 0.69494, 0.00000, 0.71907) where table spot pile path false
+ZZE stack.Donnie.16 seed 20 tick 31200: world (345.7, 773.0, 8.7) q (0.00000, 0.69494, 0.00000, 0.71907) where table spot pile path false
+ZZE stack.Donnie.17 seed 20 tick 31200: world (390.0, 749.0, 66.5) q (0.00000, 0.78302, 0.00000, 0.62199) where table spot pile path false
+ZZE stack.Donnie.18 seed 20 tick 31200: world (345.5, 743.0, 4.6) q (0.00000, 0.71542, 0.00000, 0.69869) where table spot pile path false
+ZZE stack.Donnie.19 seed 20 tick 31200: world (386.2, 755.0, 68.3) q (0.00000, 0.77702, 0.00000, 0.62947) where table spot pile path false
+ZZE stack.Vince.15 seed 20 tick 31200: world (391.1, 773.0, 70.7) q (0.00000, 0.78748, 0.00000, 0.61634) where table spot pile path false
+ZZE stack.Vince.16 seed 20 tick 31200: world (345.8, 797.0, 10.2) q (0.00000, 0.70368, 0.00000, 0.71052) where table spot pile path false
+ZZE stack.Vince.17 seed 20 tick 31200: world (387.1, 791.0, 69.1) q (0.00000, 0.77995, 0.00000, 0.62584) where table spot pile path false
+ZZE stack.Vince.18 seed 20 tick 31200: world (342.4, 767.0, 4.0) q (0.00000, 0.70189, 0.00000, 0.71229) where table spot pile path false
+ZZE stack.Vince.19 seed 20 tick 31200: world (384.8, 779.0, 70.7) q (0.00000, 0.79915, 0.00000, 0.60114) where table spot pile path false
+ZZE stack.Vince.20 seed 20 tick 31200: world (-33.2, 773.0, 29.0) q (0.00000, 0.94809, 0.00000, 0.31799) where table spot pot path false
+ZZE stack.Vince.21 seed 20 tick 31200: world (-353.5, 743.0, 89.7) q (0.00000, 0.80025, 0.00000, 0.59966) where table spot pile path false
+ZZE stack.Vince.22 seed 20 tick 31200: world (-394.0, 743.0, 25.4) q (0.00000, 0.70120, 0.00000, 0.71297) where table spot pile path false
+ZZE stack.Vince.23 seed 20 tick 31200: world (-351.2, 749.0, 85.6) q (0.00000, 0.79291, 0.00000, 0.60934) where table spot pile path false
+ZZE stack.Vince.24 seed 20 tick 31200: world (-395.2, 749.0, 24.3) q (0.00000, 0.71065, 0.00000, 0.70354) where table spot pile path false
+ZZE stack.Vince.25 seed 20 tick 31200: world (-353.8, 755.0, 91.0) q (0.00000, 0.80400, 0.00000, 0.59463) where table spot pile path false
+ZZE stack.Vince.26 seed 20 tick 31200: world (-392.8, 755.0, 23.7) q (0.00000, 0.72051, 0.00000, 0.69345) where table spot pile path false
+ZZE stack.Vince.27 seed 20 tick 31200: world (-347.6, 761.0, 87.2) q (0.00000, 0.78995, 0.00000, 0.61317) where table spot pile path false
+ZZE stack.Vince.28 seed 20 tick 31200: world (-397.9, 761.0, 23.3) q (0.00000, 0.71966, 0.00000, 0.69432) where table spot pile path false
+ZZE stack.Vince.29 seed 20 tick 31200: world (-346.9, 767.0, 88.7) q (0.00000, 0.79283, 0.00000, 0.60945) where table spot pile path false
+ZZE stack.Vince.30 seed 20 tick 31200: world (-392.2, 767.0, 29.2) q (0.00000, 0.70368, 0.00000, 0.71052) where table spot pile path false
+ZZE stack.Vince.31 seed 20 tick 31200: world (-350.9, 773.0, 87.1) q (0.00000, 0.78538, 0.00000, 0.61901) where table spot pile path false
+ZZE stack.Vince.32 seed 20 tick 31200: world (-395.6, 773.0, 23.0) q (0.00000, 0.70189, 0.00000, 0.71229) where table spot pile path false
+ZZE stack.Vince.33 seed 20 tick 31200: world (-353.2, 779.0, 88.7) q (0.00000, 0.80436, 0.00000, 0.59414) where table spot pile path false
+ZZE stack.Vince.34 seed 20 tick 31200: world (-391.3, 779.0, 23.9) q (0.00000, 0.71261, 0.00000, 0.70157) where table spot pile path false
+ZZE stack.Vince.35 seed 20 tick 31200: world (-350.3, 785.0, 91.9) q (0.00000, 0.80498, 0.00000, 0.59331) where table spot pile path false
+ZZE stack.Vince.36 seed 20 tick 31200: world (-391.0, 785.0, 25.5) q (0.00000, 0.72085, 0.00000, 0.69309) where table spot pile path false
+ZZE stack.Vince.37 seed 20 tick 31200: world (-353.0, 791.0, 91.4) q (0.00000, 0.78817, 0.00000, 0.61546) where table spot pile path false
+ZZE stack.Vince.38 seed 20 tick 31200: world (-396.4, 791.0, 25.1) q (0.00000, 0.71345, 0.00000, 0.70070) where table spot pile path false
+ZZE stack.Vince.39 seed 20 tick 31200: world (-352.0, 797.0, 87.3) q (0.00000, 0.79699, 0.00000, 0.60399) where table spot pile path false
+ZZW END seed 20 tick 31200; over false
