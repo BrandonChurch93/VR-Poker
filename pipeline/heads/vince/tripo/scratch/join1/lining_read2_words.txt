@@ -1,0 +1,14 @@
+lining_read2_words.txt -- RULE, FORECAST AND BOUND of the second read-only reader, granted by the lead's B7172 (3), written before the reader's file exists. Dec 12, after the clock read 1:07:49 PM MT, by Vince's head's second builder. It opens the two placed head files for reading only, writes no file, makes nothing, draws nothing; it prints. The film file, 9,989,532 B (spare 10,468 B), is not touched.
+
+RULE, fixed here before its numbers are read:
+ R1. For each file: bytes, sha256, the head's points and triangles.
+ R2. A triangle is MIXED when its three points are not of one part (the file's own _PART). The count of mixed triangles; of them, how many hold a point of part 5; and every mixed triangle counted once under the set of parts its points are of (for instance "0+5").
+ R3. The skin's points (part 0) that hold 13, 4, 4 in COLOR_0's first three channels. BESIDE, two ways, both printed:
+   (a) by the triangle list: for each part, how many of those points share a triangle with a point of that part; for the skin itself the three counts apart: with a white skin point, with a skin point at 157, 52, 44, with another at 13, 4, 4;
+   (b) by place at rest (the file's own POSITION, no shape laid): for each of the parts 1 to 5 the least, the middle and the greatest distance in mm from those points to the nearest point of that part, and how many of them have that part as the nearest of the five.
+   And how many of them the file itself names in extras.skinBehindTheLips, if the head's node or mesh holds that list; if neither holds it the print says so.
+ R4. The same as R3 for the film's skin points at 20, 20, 20, and for the skin points at 157, 52, 44 on both files.
+ R5. HELD or NOT HELD for each forecast line; nothing on how anything reads to the eye. Where a list is cut the print says where.
+
+FORECAST, one line: the mixed triangles that hold a point of part 5 are 64 on the rough and 148 on the film (a SUM of mine from the px print 373a0eda: 868 less 804, and 4,164 less 4,016), and every skin point at 13, 4, 4 shares a triangle with another skin point and none with a point of the hair or the brow.
+BOUND: 20 s; a start that ends by its bound alone goes once more at 30 s and is said in my next mail. Through the guard only. No start under 1,640 MB free on root; stop at 1,600 MB.
