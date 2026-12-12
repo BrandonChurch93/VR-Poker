@@ -1,0 +1,56 @@
+B6893 (1): THE FINGER BONES' NAMES OF THE THREE MEN'S BODIES
+The table's second builder, 2:15 AM MT, Dec 12, 2026.
+MEASURED by me, NOT CAST by the first table. Headset: UNKNOWN.
+No page, no draw, no game. No src line changed; nothing placed,
+offered or laid.
+
+THE STARTS
+ 2:14:16 AM  the command of the forecast: exit 127, the shell found
+             no /usr/bin/time; python not started, no file read.
+             MISS, mine. The command was set right in the forecast
+             and pushed (7086569f) before the next.
+ 2:14:46 AM  the tool, one process: exit 0. 0.21 s by the shell's
+             clock around it, 0.10 s by the tool's own. Forecast 5 s,
+             bound 60 s. Memory available 7,184 MB before, 7,188 MB
+             after (available column); 10,407 MB free on / both
+             times. The process's own memory: UNKNOWN (not measured).
+ The command, whole, is in b6893.0.forecast.txt; the print is
+ b6893.bones.out.txt (133 lines).
+
+THE FILES READ (working tree of my home branch, HEAD 7a5b884d) AND
+THEIR BLOBS AS THE TOOL WORKED THEM OUT
+ public/assets/men/
+ sal-body.rough.glb     198f41cbbd8f67c12c80e01250f1887263e29259
+ sal-body.film.glb      6677ab79ec050b6ec5f2879f6bb0320cc1967659
+ vince-body.rough.glb   7f999dd3f3284f58b2e1ee5c73d00924ab889b53
+ vince-body.film.glb    e6fdb2a63424cd57b013f6b403be5fbf3333b530
+ donnie-body.rough.glb  1d932e15f53e7a9dcc0123b4de949c7e467d1a6e
+ donnie-body.film.glb   2784b3f5be0914a21c031af97dd7e1f6ae1b5555
+ FIVE of the six are the top's blobs (git ls-tree 0743e0b4), as the
+ forecast named them. ONE IS NOT, and the forecast was wrong there:
+ sal-body.rough.glb of my home tree is 198f41cb, which is
+ ab14c7dc's; the top's is b0e8492d and was NOT READ by this tool.
+ The top's rough Sal was read in the drawn scene by B6877's print:
+ "joints found: thumb index middle ring little". I start nothing
+ again for it.
+
+THE NAMES (joints of the one skin of each file, under hand_L and
+under hand_R; 15 under each hand in all six files)
+            thumb   index   middle  ring    the fifth finger
+ Sal        thumb_  index_  middle_ ring_   little_
+ Vince      thumb_  index_  middle_ ring_   little_
+ Donnie     thumb_  index_  middle_ ring_   pinky_
+ Each as <name>1_<side>, <name>2_<side>, <name>3_<side>, with
+ <side> L and R, the same in the rough file and the film file of
+ each man.
+ So: thumb_3_L, index_3_L, middle_3_L, ring_3_L are joints of all
+ three men. The fifth is little_3_L in Sal and in Vince and
+ pinky_3_L in Donnie; Donnie has no little_3_L.
+ Other counts: joints Sal 51, Vince 50, Donnie 51; nodes rough/film
+ Sal 57/65, Vince 57/63, Donnie 58/68; skinned meshes rough/film
+ Sal 2/10, Vince 3/9, Donnie 2/12; one skin in each file.
+
+WHAT FOLLOWS FOR (2)
+ The names are there. The probe of B6877 read Sal's five by the
+ list thumb, index, middle, ring, little; for Donnie the fifth must
+ be read as pinky. Its forecast is pushed before it starts.

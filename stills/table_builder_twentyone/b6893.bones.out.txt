@@ -1,0 +1,133 @@
+BONES FILE public/assets/men/sal-body.rough.glb bytes 4391100 blob 198f41cbbd8f67c12c80e01250f1887263e29259
+BONES   nodes 57 skins 1 joints 51 skinned meshes 2
+BONES   hand_L: 1 joint(s) of that name; joints under it 15:
+BONES     index_1_L index_2_L index_3_L little_1_L little_2_L little_3_L
+BONES     middle_1_L middle_2_L middle_3_L ring_1_L ring_2_L ring_3_L
+BONES     thumb_1_L thumb_2_L thumb_3_L
+BONES   thumb_?_L: joints [1, 2, 3] of [1, 2, 3]; thumb_3_L YES
+BONES   index_?_L: joints [1, 2, 3] of [1, 2, 3]; index_3_L YES
+BONES   middle_?_L: joints [1, 2, 3] of [1, 2, 3]; middle_3_L YES
+BONES   ring_?_L: joints [1, 2, 3] of [1, 2, 3]; ring_3_L YES
+BONES   little_?_L: joints [1, 2, 3] of [1, 2, 3]; little_3_L YES
+BONES   under hand_L and not of those 15 names: 0 
+BONES   hand_R: 1 joint(s) of that name; joints under it 15:
+BONES     index_1_R index_2_R index_3_R little_1_R little_2_R little_3_R
+BONES     middle_1_R middle_2_R middle_3_R ring_1_R ring_2_R ring_3_R
+BONES     thumb_1_R thumb_2_R thumb_3_R
+BONES   thumb_?_R: joints [1, 2, 3] of [1, 2, 3]; thumb_3_R YES
+BONES   index_?_R: joints [1, 2, 3] of [1, 2, 3]; index_3_R YES
+BONES   middle_?_R: joints [1, 2, 3] of [1, 2, 3]; middle_3_R YES
+BONES   ring_?_R: joints [1, 2, 3] of [1, 2, 3]; ring_3_R YES
+BONES   little_?_R: joints [1, 2, 3] of [1, 2, 3]; little_3_R YES
+BONES   under hand_R and not of those 15 names: 0 
+BONES FILE public/assets/men/sal-body.film.glb bytes 6702452 blob 6677ab79ec050b6ec5f2879f6bb0320cc1967659
+BONES   nodes 65 skins 1 joints 51 skinned meshes 10
+BONES   hand_L: 1 joint(s) of that name; joints under it 15:
+BONES     index_1_L index_2_L index_3_L little_1_L little_2_L little_3_L
+BONES     middle_1_L middle_2_L middle_3_L ring_1_L ring_2_L ring_3_L
+BONES     thumb_1_L thumb_2_L thumb_3_L
+BONES   thumb_?_L: joints [1, 2, 3] of [1, 2, 3]; thumb_3_L YES
+BONES   index_?_L: joints [1, 2, 3] of [1, 2, 3]; index_3_L YES
+BONES   middle_?_L: joints [1, 2, 3] of [1, 2, 3]; middle_3_L YES
+BONES   ring_?_L: joints [1, 2, 3] of [1, 2, 3]; ring_3_L YES
+BONES   little_?_L: joints [1, 2, 3] of [1, 2, 3]; little_3_L YES
+BONES   under hand_L and not of those 15 names: 0 
+BONES   hand_R: 1 joint(s) of that name; joints under it 15:
+BONES     index_1_R index_2_R index_3_R little_1_R little_2_R little_3_R
+BONES     middle_1_R middle_2_R middle_3_R ring_1_R ring_2_R ring_3_R
+BONES     thumb_1_R thumb_2_R thumb_3_R
+BONES   thumb_?_R: joints [1, 2, 3] of [1, 2, 3]; thumb_3_R YES
+BONES   index_?_R: joints [1, 2, 3] of [1, 2, 3]; index_3_R YES
+BONES   middle_?_R: joints [1, 2, 3] of [1, 2, 3]; middle_3_R YES
+BONES   ring_?_R: joints [1, 2, 3] of [1, 2, 3]; ring_3_R YES
+BONES   little_?_R: joints [1, 2, 3] of [1, 2, 3]; little_3_R YES
+BONES   under hand_R and not of those 15 names: 0 
+BONES FILE public/assets/men/vince-body.rough.glb bytes 1365800 blob 7f999dd3f3284f58b2e1ee5c73d00924ab889b53
+BONES   nodes 57 skins 1 joints 50 skinned meshes 3
+BONES   hand_L: 1 joint(s) of that name; joints under it 15:
+BONES     index_1_L index_2_L index_3_L little_1_L little_2_L little_3_L
+BONES     middle_1_L middle_2_L middle_3_L ring_1_L ring_2_L ring_3_L
+BONES     thumb_1_L thumb_2_L thumb_3_L
+BONES   thumb_?_L: joints [1, 2, 3] of [1, 2, 3]; thumb_3_L YES
+BONES   index_?_L: joints [1, 2, 3] of [1, 2, 3]; index_3_L YES
+BONES   middle_?_L: joints [1, 2, 3] of [1, 2, 3]; middle_3_L YES
+BONES   ring_?_L: joints [1, 2, 3] of [1, 2, 3]; ring_3_L YES
+BONES   little_?_L: joints [1, 2, 3] of [1, 2, 3]; little_3_L YES
+BONES   under hand_L and not of those 15 names: 0 
+BONES   hand_R: 1 joint(s) of that name; joints under it 15:
+BONES     index_1_R index_2_R index_3_R little_1_R little_2_R little_3_R
+BONES     middle_1_R middle_2_R middle_3_R ring_1_R ring_2_R ring_3_R
+BONES     thumb_1_R thumb_2_R thumb_3_R
+BONES   thumb_?_R: joints [1, 2, 3] of [1, 2, 3]; thumb_3_R YES
+BONES   index_?_R: joints [1, 2, 3] of [1, 2, 3]; index_3_R YES
+BONES   middle_?_R: joints [1, 2, 3] of [1, 2, 3]; middle_3_R YES
+BONES   ring_?_R: joints [1, 2, 3] of [1, 2, 3]; ring_3_R YES
+BONES   little_?_R: joints [1, 2, 3] of [1, 2, 3]; little_3_R YES
+BONES   under hand_R and not of those 15 names: 0 
+BONES FILE public/assets/men/vince-body.film.glb bytes 1949620 blob e6fdb2a63424cd57b013f6b403be5fbf3333b530
+BONES   nodes 63 skins 1 joints 50 skinned meshes 9
+BONES   hand_L: 1 joint(s) of that name; joints under it 15:
+BONES     index_1_L index_2_L index_3_L little_1_L little_2_L little_3_L
+BONES     middle_1_L middle_2_L middle_3_L ring_1_L ring_2_L ring_3_L
+BONES     thumb_1_L thumb_2_L thumb_3_L
+BONES   thumb_?_L: joints [1, 2, 3] of [1, 2, 3]; thumb_3_L YES
+BONES   index_?_L: joints [1, 2, 3] of [1, 2, 3]; index_3_L YES
+BONES   middle_?_L: joints [1, 2, 3] of [1, 2, 3]; middle_3_L YES
+BONES   ring_?_L: joints [1, 2, 3] of [1, 2, 3]; ring_3_L YES
+BONES   little_?_L: joints [1, 2, 3] of [1, 2, 3]; little_3_L YES
+BONES   under hand_L and not of those 15 names: 0 
+BONES   hand_R: 1 joint(s) of that name; joints under it 15:
+BONES     index_1_R index_2_R index_3_R little_1_R little_2_R little_3_R
+BONES     middle_1_R middle_2_R middle_3_R ring_1_R ring_2_R ring_3_R
+BONES     thumb_1_R thumb_2_R thumb_3_R
+BONES   thumb_?_R: joints [1, 2, 3] of [1, 2, 3]; thumb_3_R YES
+BONES   index_?_R: joints [1, 2, 3] of [1, 2, 3]; index_3_R YES
+BONES   middle_?_R: joints [1, 2, 3] of [1, 2, 3]; middle_3_R YES
+BONES   ring_?_R: joints [1, 2, 3] of [1, 2, 3]; ring_3_R YES
+BONES   little_?_R: joints [1, 2, 3] of [1, 2, 3]; little_3_R YES
+BONES   under hand_R and not of those 15 names: 0 
+BONES FILE public/assets/men/donnie-body.rough.glb bytes 1644264 blob 1d932e15f53e7a9dcc0123b4de949c7e467d1a6e
+BONES   nodes 58 skins 1 joints 51 skinned meshes 2
+BONES   hand_L: 1 joint(s) of that name; joints under it 15:
+BONES     index_1_L index_2_L index_3_L middle_1_L middle_2_L middle_3_L
+BONES     pinky_1_L pinky_2_L pinky_3_L ring_1_L ring_2_L ring_3_L thumb_1_L
+BONES     thumb_2_L thumb_3_L
+BONES   thumb_?_L: joints [1, 2, 3] of [1, 2, 3]; thumb_3_L YES
+BONES   index_?_L: joints [1, 2, 3] of [1, 2, 3]; index_3_L YES
+BONES   middle_?_L: joints [1, 2, 3] of [1, 2, 3]; middle_3_L YES
+BONES   ring_?_L: joints [1, 2, 3] of [1, 2, 3]; ring_3_L YES
+BONES   little_?_L: joints [] of [1, 2, 3]; little_3_L NO
+BONES   under hand_L and not of those 15 names: 3 pinky_1_L pinky_2_L pinky_3_L
+BONES   hand_R: 1 joint(s) of that name; joints under it 15:
+BONES     index_1_R index_2_R index_3_R middle_1_R middle_2_R middle_3_R
+BONES     pinky_1_R pinky_2_R pinky_3_R ring_1_R ring_2_R ring_3_R thumb_1_R
+BONES     thumb_2_R thumb_3_R
+BONES   thumb_?_R: joints [1, 2, 3] of [1, 2, 3]; thumb_3_R YES
+BONES   index_?_R: joints [1, 2, 3] of [1, 2, 3]; index_3_R YES
+BONES   middle_?_R: joints [1, 2, 3] of [1, 2, 3]; middle_3_R YES
+BONES   ring_?_R: joints [1, 2, 3] of [1, 2, 3]; ring_3_R YES
+BONES   little_?_R: joints [] of [1, 2, 3]; little_3_R NO
+BONES   under hand_R and not of those 15 names: 3 pinky_1_R pinky_2_R pinky_3_R
+BONES FILE public/assets/men/donnie-body.film.glb bytes 2760148 blob 2784b3f5be0914a21c031af97dd7e1f6ae1b5555
+BONES   nodes 68 skins 1 joints 51 skinned meshes 12
+BONES   hand_L: 1 joint(s) of that name; joints under it 15:
+BONES     index_1_L index_2_L index_3_L middle_1_L middle_2_L middle_3_L
+BONES     pinky_1_L pinky_2_L pinky_3_L ring_1_L ring_2_L ring_3_L thumb_1_L
+BONES     thumb_2_L thumb_3_L
+BONES   thumb_?_L: joints [1, 2, 3] of [1, 2, 3]; thumb_3_L YES
+BONES   index_?_L: joints [1, 2, 3] of [1, 2, 3]; index_3_L YES
+BONES   middle_?_L: joints [1, 2, 3] of [1, 2, 3]; middle_3_L YES
+BONES   ring_?_L: joints [1, 2, 3] of [1, 2, 3]; ring_3_L YES
+BONES   little_?_L: joints [] of [1, 2, 3]; little_3_L NO
+BONES   under hand_L and not of those 15 names: 3 pinky_1_L pinky_2_L pinky_3_L
+BONES   hand_R: 1 joint(s) of that name; joints under it 15:
+BONES     index_1_R index_2_R index_3_R middle_1_R middle_2_R middle_3_R
+BONES     pinky_1_R pinky_2_R pinky_3_R ring_1_R ring_2_R ring_3_R thumb_1_R
+BONES     thumb_2_R thumb_3_R
+BONES   thumb_?_R: joints [1, 2, 3] of [1, 2, 3]; thumb_3_R YES
+BONES   index_?_R: joints [1, 2, 3] of [1, 2, 3]; index_3_R YES
+BONES   middle_?_R: joints [1, 2, 3] of [1, 2, 3]; middle_3_R YES
+BONES   ring_?_R: joints [1, 2, 3] of [1, 2, 3]; ring_3_R YES
+BONES   little_?_R: joints [] of [1, 2, 3]; little_3_R NO
+BONES   under hand_R and not of those 15 names: 3 pinky_1_R pinky_2_R pinky_3_R
+BONES DONE in 0.10 s
