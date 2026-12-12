@@ -9,7 +9,7 @@ import { loadGlb } from "../../core/prefetch";
 import type { Ctx, FrameInfo, Pose, Stage, Thing, World } from "../../core/world";
 import { CRATE, LINE, REACH_LINE, ROOM, SEATS, SEAT_HEIGHT_M, SEAT_NAMES, SIDE_TABLE, TABLE, VIEW_FROM_ABOVE, VIEW_FROM_SEAT } from "./layout";
 import { KINDS, hasKind, kindOf, qTurn } from "./kinds";
-import { fanCardPose, fanUpOf, fanWayPose, fanWayShare, rideWayPose, rowCardPose, salFanHoldAt, salFanUp, showTurnOf, spotOf, wayFromOf, wayShareOf } from "./cards";
+import { FAN_WAY_TICKS, fanCardPose, fanUpOf, fanWayPose, fanWayShare, rideWayPose, rowCardPose, salFanHoldAt, salFanUp, showTurnOf, spotOf, wayFromOf, wayShareOf } from "./cards";
 import { drawnOnMove } from "./onmove";
 import { drawsLiquid, liquidOf, salHoldsGlassAt, salSipGlassPose, salSipGlassRow, tiltOf } from "./glass";
 import { setDrawer } from "./index";
@@ -1901,9 +1901,13 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       // never drawn more upright than the cards he keeps of the fan it left: its turn is its own rule's at the
       // lesser of its own share and the share of his kept cards that are on their way down (0 once they lie in
       // his row; its own alone where he keeps none or holds them in his hand). Its place is not touched.
-      const keptOnWay = name === "Donnie" ? fan.filter((t) => !inFan(t)).map(fanUpOf) : [];
+      // SCRATCH TRIAL (a5) (the lead's B7098 (1)): NOT OFFERED, NOT LAID. In place of (a4)'s share of the kept
+      // cards, which goes in their steps (three ticks in four), the given-up card's turn goes EVENLY: one tick's
+      // part of FAN_WAY_TICKS a tick from the tick it left his hand, the kept cards' mean pace, wherever he keeps
+      // a card of that fan (in his hand, on its way or lying in his row). It may stand up to about one of their
+      // steps more upright than they do: (a4)'s "never" is given up by that much.
+      const keptDown = name === "Donnie" && fan.length > 0;
       const keptLie = name === "Donnie" && !fan.some(inFan) && list.some((t) => t && t.kind === "card" && t.data?.seat === name && spotOf(t) === "row" && !t.data.path);
-      const keptShare = keptOnWay.length > 0 ? Math.max(...keptOnWay) : keptLie ? 0 : 1;
       if (riders.length > 0) {
         nowOf(man);
         const holdL = readHoldLPose(man.body.holds.L as THREE.Object3D);
@@ -1917,7 +1921,8 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
           const rideHand = fanCardPose(fanAt(then), from.i, from.n);
           const rideShare = onMove ? (onMove.way ?? 0) : wayShareOf(t);
           const ride = rideWayPose(rideBase, rideHand, from.hand, rideShare, rowCardPose(name, 0, open).q, open);
-          salPropPoses.set(t.id, keptShare < rideShare ? { p: ride.p, q: rideWayPose(rideBase, rideHand, from.hand, keptShare, rowCardPose(name, 0, open).q, open).q } : ride);
+          const evenShare = (keptDown || keptLie) && from.at !== null ? Math.max(0, 1 - (frame.tick - from.at + 1) / FAN_WAY_TICKS) : rideShare;
+          salPropPoses.set(t.id, evenShare < rideShare ? { p: ride.p, q: rideWayPose(rideBase, rideHand, from.hand, evenShare, rowCardPose(name, 0, open).q, open).q } : ride);
         }
       }
       if (fan.length === 0) return;
