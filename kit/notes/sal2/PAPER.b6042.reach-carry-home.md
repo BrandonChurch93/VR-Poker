@@ -6073,6 +6073,51 @@ THE ONE START the lines point to, named, not made: the all-digit unit read with 
 - Where it could fall: the head's pitch from the chest is not the face's pitch (the neck's own pose adds), so the counts may shift by whole steps on every night; the unit harness may carry the shape on more than one mesh.
 - A page of the third's way home on night 21 stays on paper.
 
+## 76. B7004: THE COLLAR'S WEIGHT BY UNIT READ ON THE THIRD AND THE HAIR TRIAL, TWELVE NIGHTS; WHOSE THE FOUR THINGS ARE; WHERE THE THIRD YIELDS THE COLLAR (written 7:05 AM MT, Dec 12; root 1674 MB)
+
+Granted by the lead (B7004 (1)). Forecast pushed first (16a9eee9, kit/notes/sal2/WORDS.b7004-collar-weight-read.md). The reader: zz.b6818.f with one column more, laid in tests/ for a run and taken out; no file of record, no build, no page. Prints: kit/notes/sal2/prints/b7004/.
+
+### 76.1 The run (MEASURED: bash /dev/shm/b7004/all.sh; the state log's 24 lines)
+24 runs, each EXIT 0, 84 lines each, 11 to 37 s, 439 s in all, one process at a time, 6:55:38 to 7:03:06 AM. Root 1,674 MB before, lowest 1,660, 1,674 after. Tree back on ff16c96a, status 0.
+
+### 76.2 Forecast against result
+| forecast | result | |
+|---|---|---|
+| 24 runs, 12 to 30 s each | 11 to 37 s | MISS at both ends |
+| 380 to 460 s in all | 439 s | hit |
+| root lowest about 1,660, 1,674 after | 1,660; 1,674 | hit |
+| night 14, hair, over 0.5 at +52 to +68 | 0.22, 0.54, 0.61, 0.83, 0.60 | MISS at +52 |
+| night 14, hair, under 0.05 at +48, +84, +88, +92 | 0.00, 0.00, 0.00, 0.01 | hit |
+| night 14, third, under 0.05 at all nine | 0.00 on eight, 0.01 at +92 | hit |
+| night 21, both alike, under 0.05 at +12 to +44 | 0.00 on all nine, both | hit |
+| night 21, both alike, over 0.5 at +52 to +92 | 0.93, 1.00 on nine, 0.75; both the same | hit |
+| twelve nights, third 120 to 140 whole steps over 0.5 | 129 | hit |
+| hair 8 to 10 more | 5 more (134) | MISS |
+| all the more on nights 14 and 16 | night 14 +56 to +68, night 16 +64 | hit |
+| the pitch from the chest is not the face's pitch | the face's pitch is 0.54 to 5.60 deg over it | as named: it is why +52 fell |
+| the shape may sit on more than one mesh | one mesh on every run | did not fall |
+
+### 76.3 What the read measures
+- The mesh's weight and the rule's two parts reckoned again by the rule's own lines differ by 0.0 on every whole step of the 24 runs: the reader reads what the rule laid.
+- The hair trial on night 14, +48 to +92: 0.00, 0.22, 0.54, 0.61, 0.83, 0.60, 0.36, 0.01, 0.00, 0.00, 0.00, 0.01 (the head's pitch from the chest -4.2, +1.4, +2.4, +2.6, +5.3, +4.3, +2.3, +0.3, then under 0). The third: 0.00 throughout (pitch from the chest -4.2 to -8.4). Four cells of nine over 0.5, six over 0.2. Section 75's reckoned 1.00, 1.00, 0.97, 0.83, 0.60 was too high at +52 to +60: the neck's own pose takes 4.4 deg of the face's pitch there.
+- Not reckoned in section 75 and found: on nights 26, 13 and 7 the weight is 1.000 at age -1, before the keys' part begins, on both builds (the head's pitch from the chest +14.5, to the room 30.0). On nights 14, 16, 27, 11 it is 0.57 to 0.60 at age -1 and 0.66 to 0.68 at age 0. On nights 21, 28, 29, 12, 3 it is 0.000 there.
+- The jaw's part leads the pitch's part on 34 whole steps of the 624, all on nights 14 and 16, the weight 0.31 at its most (night 16, +16, both builds). jawOpen's most 0.173.
+- Every tick from +0 to +100, weight over 0.5: third 523 of 1,212, hair 543.
+
+### 76.4 B7004 (2): whose the four things are, by file
+- The lean's steps: the value is src/scenes/sal/built/keys.ts line 122 at ff957454 ("leanRad: need * armWeight"), laid on spine_1 by serve.ts applyLean (line 1261; 2b803ae4, Dec 8, B3765 and B3795), called at man.ts 2089. keys.ts is on no main (MEASURED: git ls-tree origin/main, 0 lines); it is my scratch (a484f8f5 on). The folder src/scenes/<unit>/ is the build team's by kit/05-ARCHITECTURE.md line 29, one agent a unit folder (line 55); the kit names no agent. By ruling: not slowed (B6681), serve.ts untouched.
+- The look's start: src/faces/live.ts (headDelaySeconds and headSeconds, lines 34 and 35; B2177 at line 472). src/faces/ is the quality team's by kit/05-ARCHITECTURE.md line 28; the lead's B6673 calls it the faces' side. Which line of man.ts hands the look its mark at the keys: NOT READ.
+- The lift's most: config/showcase.json line 882, faces.live.headMaxDegrees (up 20, down 28, yaw 60), read at src/faces/live.ts lines 40 and 617 to 651. kit/05-ARCHITECTURE.md line 23 names no owner for config/showcase.json ("every number, id, name and path the kit sets"); the reader of it is the quality team's folder; the lead's B6765 B calls it the faces'. keys.ts line 54 holds my scratch copy of the number.
+- The collar's rule: src/scenes/sal/built/man.ts 2719 on at ff957454 (2757 to 2781 at 443fbe65); the shape in public/assets/men/sal-body.rough.glb and .film.glb, made by scripts/add-sal-collar-yield.mts; all of commit 03ac5763 (B1815, Dec 7). man.ts lies in the build team's folder (kit/05 line 29); the kit's list names no owner for public/assets/ or scripts/. The commit names no agent; which builder wrote B1815 is UNKNOWN by file. Its tests of record: tests/scene.sal.collar-yield-edges.test.ts (B1911) and tests/scene.sal.pitch30-clearance.test.ts.
+
+### 76.5 B7004 (3): the third trial, nights and ages with the collar's weight over 0.5, the worst first (MEASURED, whole steps +4 to +100; every tick in brackets)
+- Nights 26 and 13: 15 whole steps each, +4, +8 and +52 to +100, 1.00 on 14 of them (61 ticks each, from +0); night 7: 14, +4 and +52 to +100 (57 ticks). On these three it stands at 1.000 before the part begins, goes to 0.00 at +12 (night 7 at +8) and comes back at +52.
+- Nights 28, 27, 11, 3: 13 whole steps each, +52 to +100, 0.93 at +52 then 1.00 (49, 53, 53, 49 ticks); nights 29, 21, 12: 11 each, +52 to +92 (44 ticks each).
+- Nights 14 and 16: none from +4 on (most 0.01 and 0.31); over 0.5 on ticks +0 to +3 alone (0.68 and 0.66 at age 0).
+
+### 76.6 What this does not say
+How a yielded collar reads to the eye on the third trial at any of these ages: UNKNOWN; no still of the third at these ages is drawn but night 14's +48 to +92 (weight 0.00 there). The film tier: not read. Whether main yields the collar at these ages: not read (keys.ts is on no main; at age -1 the keys' plan is null on both trials). Nothing offered, laid, joined or mended. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -6340,3 +6385,5 @@ ADDED Dec 12 (section 73, B6975): by python over the 36 stills, no start: px who
 ADDED Dec 12 (section 74, B6983): one strip a night of the whole still's difference box, the px over 8 marked, the third and the hair trial beside it, by python over the 36 stills, no start. The px outside the sheet's cell, BY EYE of the strips alone: on the right the cigar's smoke (two thin lines, one for each build) and at +16 to +28 on night 21 the cigar's end; below, on night 21, the underside of the chin, the throat between the collar's points and from +28 a shade on the collar, the lapel and down to the glass. None lies above the cell or left of it. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
 
 ADDED Dec 12 (section 75, B6993): by the lead's ruling 443fbe65 is closed for the collar, NOT MET, not offered, on scratch untouched; ff957454 stays the trial in hand on scratch, not offered. By file: no line of 443fbe65 touches the collar; the wings go under the vest by the collar's own rule (man.ts 2757 to 2781, B1815's collarYield) when the hold lays the face's pitch at +5.76 to +9.79 on the way home; the same form stands by eye at ages -4 and 0 of night 14 on a build with no hold, and by reckoning on the third's own way home on ten nights (not drawn). The bared neck on the way in comes with the face's pitch at -14 to -20 under the same hold; the mesh NOT READ. Within the 2.0 deg rule the third's steps cannot be evened inside my two files without the head lagging the trunk. One start named, not made: the collar's weight by unit read on twelve nights. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
+
+ADDED Dec 12 (section 76, B7004): the collar's weight read off the body's mesh, 24 runs, 439 s, root's low 1,660. Third 129 whole steps over 0.5 on ten nights, hair 134 (the 5 more: night 14 +56 to +68, night 16 +64). Section 75's reckoned weights on the hair trial's night 14 were too high at +52 to +60 (read 0.22, 0.54, 0.61). On nights 26, 13 and 7 the weight is 1.000 before the keys' part begins. Whose the lean's steps, the look's start, the lift's most and the collar's rule are, by file: 76.4; the kit names teams by folder and no agent. Nothing offered, laid, joined or mended.

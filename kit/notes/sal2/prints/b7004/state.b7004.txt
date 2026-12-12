@@ -1,0 +1,26 @@
+B7004-c T3 night 21 (rough) on ff957454 EXIT 0, 15 s, lines 84, disk before 1674 low 1660 | status 0 disk 1674 6:55:54 AM
+B7004-c T3 night 14 (rough) on ff957454 EXIT 0, 12 s, lines 84, disk before 1674 low 1660 | status 0 disk 1674 6:56:06 AM
+B7004-c T3 night 16 (rough) on ff957454 EXIT 0, 37 s, lines 84, disk before 1674 low 1660 | status 0 disk 1674 6:56:43 AM
+B7004-c T3 night 27 (rough) on ff957454 EXIT 0, 13 s, lines 84, disk before 1674 low 1660 | status 0 disk 1674 6:56:56 AM
+B7004-c T3 night 11 (rough) on ff957454 EXIT 0, 14 s, lines 84, disk before 1674 low 1660 | status 0 disk 1674 6:57:11 AM
+B7004-c T3 night 26 (rough) on ff957454 EXIT 0, 11 s, lines 84, disk before 1674 low 1660 | status 0 disk 1674 6:57:22 AM
+B7004-c T3 night 28 (rough) on ff957454 EXIT 0, 14 s, lines 84, disk before 1674 low 1660 | status 0 disk 1674 6:57:36 AM
+B7004-c T3 night 13 (rough) on ff957454 EXIT 0, 18 s, lines 84, disk before 1674 low 1660 | status 0 disk 1674 6:57:54 AM
+B7004-c T3 night 29 (rough) on ff957454 EXIT 0, 15 s, lines 84, disk before 1674 low 1660 | status 0 disk 1674 6:58:10 AM
+B7004-c T3 night 12 (rough) on ff957454 EXIT 0, 20 s, lines 84, disk before 1674 low 1660 | status 0 disk 1674 6:58:31 AM
+B7004-c T3 night 7 (rough) on ff957454 EXIT 0, 21 s, lines 84, disk before 1674 low 1660 | status 0 disk 1674 6:58:53 AM
+B7004-c T3 night 3 (rough) on ff957454 EXIT 0, 27 s, lines 84, disk before 1674 low 1660 | status 0 disk 1674 6:59:20 AM
+B7004-c T3 DONE, tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1674 6:59:21 AM
+B7004-c H night 21 (rough) on 443fbe65 EXIT 0, 14 s, lines 84, disk before 1674 low 1660 | status 0 disk 1674 6:59:35 AM
+B7004-c H night 14 (rough) on 443fbe65 EXIT 0, 13 s, lines 84, disk before 1674 low 1660 | status 0 disk 1674 6:59:48 AM
+B7004-c H night 16 (rough) on 443fbe65 EXIT 0, 37 s, lines 84, disk before 1674 low 1660 | status 0 disk 1674 7:00:25 AM
+B7004-c H night 27 (rough) on 443fbe65 EXIT 0, 13 s, lines 84, disk before 1674 low 1660 | status 0 disk 1674 7:00:38 AM
+B7004-c H night 11 (rough) on 443fbe65 EXIT 0, 15 s, lines 84, disk before 1674 low 1660 | status 0 disk 1674 7:00:53 AM
+B7004-c H night 26 (rough) on 443fbe65 EXIT 0, 12 s, lines 84, disk before 1674 low 1660 | status 0 disk 1674 7:01:05 AM
+B7004-c H night 28 (rough) on 443fbe65 EXIT 0, 15 s, lines 84, disk before 1674 low 1660 | status 0 disk 1674 7:01:20 AM
+B7004-c H night 13 (rough) on 443fbe65 EXIT 0, 18 s, lines 84, disk before 1674 low 1660 | status 0 disk 1674 7:01:38 AM
+B7004-c H night 29 (rough) on 443fbe65 EXIT 0, 15 s, lines 84, disk before 1674 low 1660 | status 0 disk 1674 7:01:54 AM
+B7004-c H night 12 (rough) on 443fbe65 EXIT 0, 20 s, lines 84, disk before 1674 low 1660 | status 0 disk 1674 7:02:15 AM
+B7004-c H night 7 (rough) on 443fbe65 EXIT 0, 22 s, lines 84, disk before 1674 low 1660 | status 0 disk 1674 7:02:37 AM
+B7004-c H night 3 (rough) on 443fbe65 EXIT 0, 28 s, lines 84, disk before 1674 low 1660 | status 0 disk 1674 7:03:05 AM
+B7004-c H DONE, tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1674 7:03:06 AM

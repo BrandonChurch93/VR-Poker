@@ -1,0 +1,52 @@
+B7004 (1) print: the collar's weight (collarYield) read off the body's mesh, rough, whole steps; third = ff957454 (T3), hair = 443fbe65 (H)
+meshes carrying the shape, every run: [1] | the mesh's weight and the rule's lines reckoned again differ by at most 0.0
+whole steps where the jaw part is over the pitch part and over 0: 34 | jawOpen most 0.173
+the face's pitch less the head's pitch from the chest, all whole steps: least 0.54 most 5.60
+night 14 T3 weight: +48 0.00 +52 0.00 +56 0.00 +60 0.00 +64 0.00 +68 0.00 +72 0.00 +76 0.00 +80 0.00 +84 0.00 +88 0.00 +92 0.01
+night 14 T3 pitch from the chest: +48 -4.2 +52 -5.2 +56 -7.1 +60 -8.4 +64 -8.1 +68 -8.1 +72 -8.1 +76 -8.1 +80 -8.1 +84 -8.1 +88 -7.7 +92 -5.1
+night 14 H weight: +48 0.00 +52 0.22 +56 0.54 +60 0.61 +64 0.83 +68 0.60 +72 0.36 +76 0.01 +80 0.00 +84 0.00 +88 0.00 +92 0.01
+night 14 H pitch from the chest: +48 -4.2 +52 1.4 +56 2.4 +60 2.6 +64 5.3 +68 4.3 +72 2.3 +76 0.3 +80 -1.7 +84 -3.7 +88 -5.6 +92 -5.1
+night 21 T3 weight: +12 0.00 +16 0.00 +20 0.00 +24 0.00 +28 0.00 +32 0.00 +36 0.00 +40 0.00 +44 0.00 +48 0.00 +52 0.93 +56 1.00 +60 1.00 +64 1.00 +68 1.00 +72 1.00 +76 1.00 +80 1.00 +84 1.00 +88 1.00 +92 0.75
+night 21 T3 pitch from the chest: +12 -10.9 +16 -10.6 +20 -10.1 +24 -8.4 +28 -9.4 +32 -10.2 +36 -10.4 +40 -10.5 +44 -10.5 +48 -3.6 +52 3.8 +56 6.5 +60 8.5 +64 13.4 +68 14.5 +72 14.5 +76 14.6 +80 14.6 +84 13.3 +88 9.8 +92 4.9
+night 21 H weight: +12 0.00 +16 0.00 +20 0.00 +24 0.00 +28 0.00 +32 0.00 +36 0.00 +40 0.00 +44 0.00 +48 0.00 +52 0.93 +56 1.00 +60 1.00 +64 1.00 +68 1.00 +72 1.00 +76 1.00 +80 1.00 +84 1.00 +88 1.00 +92 0.75
+night 21 H pitch from the chest: +12 -20.0 +16 -20.5 +20 -19.9 +24 -19.1 +28 -18.3 +32 -17.2 +36 -15.4 +40 -13.5 +44 -11.5 +48 -3.6 +52 3.8 +56 6.5 +60 8.5 +64 13.4 +68 14.5 +72 14.5 +76 14.6 +80 14.6 +84 13.3 +88 9.8 +92 4.9
+whole steps +4..+100 with the weight over 0.5 | every tick +0..+100 over 0.5 (first, last) | most | at age -1
+ night 21 T3: 11 +52..+92 | ticks  44 (52..95) | most 1.000 | age -1 0.000 | age 0 0.000
+ night 21 H : 11 +52..+92 | ticks  44 (52..95) | most 1.000 | age -1 0.000 | age 0 0.000
+ night 14 T3:  0 - | ticks   4 (0..3) | most 0.684 | age -1 0.600 | age 0 0.684
+ night 14 H :  4 +56..+68 | ticks  20 (0..71) | most 0.828 | age -1 0.600 | age 0 0.684
+ night 16 T3:  0 - | ticks   4 (0..3) | most 0.659 | age -1 0.574 | age 0 0.659
+ night 16 H :  1 +64..+64 | ticks   8 (0..67) | most 0.705 | age -1 0.574 | age 0 0.659
+ night 27 T3: 13 +52..+100 | ticks  53 (0..100) | most 1.000 | age -1 0.571 | age 0 0.659
+ night 27 H : 13 +52..+100 | ticks  53 (0..100) | most 1.000 | age -1 0.571 | age 0 0.659
+ night 11 T3: 13 +52..+100 | ticks  53 (0..100) | most 1.000 | age -1 0.599 | age 0 0.684
+ night 11 H : 13 +52..+100 | ticks  53 (0..100) | most 1.000 | age -1 0.599 | age 0 0.684
+ night 26 T3: 15 +4..+100 gaps | ticks  61 (0..100) | most 1.000 | age -1 1.000 | age 0 1.000
+ night 26 H : 15 +4..+100 gaps | ticks  61 (0..100) | most 1.000 | age -1 1.000 | age 0 1.000
+ night 28 T3: 13 +52..+100 | ticks  49 (52..100) | most 1.000 | age -1 0.000 | age 0 0.000
+ night 28 H : 13 +52..+100 | ticks  49 (52..100) | most 1.000 | age -1 0.000 | age 0 0.000
+ night 13 T3: 15 +4..+100 gaps | ticks  61 (0..100) | most 1.000 | age -1 1.000 | age 0 1.000
+ night 13 H : 15 +4..+100 gaps | ticks  61 (0..100) | most 1.000 | age -1 1.000 | age 0 1.000
+ night 29 T3: 11 +52..+92 | ticks  44 (52..95) | most 1.000 | age -1 0.000 | age 0 0.000
+ night 29 H : 11 +52..+92 | ticks  44 (52..95) | most 1.000 | age -1 0.000 | age 0 0.000
+ night 12 T3: 11 +52..+92 | ticks  44 (52..95) | most 1.000 | age -1 0.000 | age 0 0.000
+ night 12 H : 11 +52..+92 | ticks  44 (52..95) | most 1.000 | age -1 0.000 | age 0 0.000
+ night  7 T3: 14 +4..+100 gaps | ticks  57 (0..100) | most 1.000 | age -1 1.000 | age 0 1.000
+ night  7 H : 14 +4..+100 gaps | ticks  57 (0..100) | most 1.000 | age -1 1.000 | age 0 1.000
+ night  3 T3: 13 +52..+100 | ticks  49 (52..100) | most 1.000 | age -1 0.000 | age 0 0.000
+ night  3 H : 13 +52..+100 | ticks  49 (52..100) | most 1.000 | age -1 0.000 | age 0 0.000
+sum of whole steps over 0.5: third 129 hair 134 | hair only: {14: [56, 60, 64, 68], 16: [64]} | third only: {}
+sum of ticks over 0.5, +0..+100: third 523 hair 543 of 1212
+THIRD, by night, worst first (whole steps over 0.5; most weight; ages at weight 0.99 or more):
+ night 26: 15 whole steps +4..+100 | most 1.000 | at 0.99 or more: +4..+100 (14)
+ night 13: 15 whole steps +4..+100 | most 1.000 | at 0.99 or more: +4..+100 (14)
+ night  7: 14 whole steps +4..+100 | most 1.000 | at 0.99 or more: +4..+88 (10)
+ night 28: 13 whole steps +52..+100 | most 1.000 | at 0.99 or more: +56..+100 (12)
+ night 27: 13 whole steps +52..+100 | most 1.000 | at 0.99 or more: +56..+100 (12)
+ night 11: 13 whole steps +52..+100 | most 1.000 | at 0.99 or more: +56..+100 (12)
+ night  3: 13 whole steps +52..+100 | most 1.000 | at 0.99 or more: +56..+88 (9)
+ night 29: 11 whole steps +52..+92 | most 1.000 | at 0.99 or more: +56..+88 (9)
+ night 21: 11 whole steps +52..+92 | most 1.000 | at 0.99 or more: +56..+88 (9)
+ night 12: 11 whole steps +52..+92 | most 1.000 | at 0.99 or more: +56..+88 (9)
+ night 16:  0 whole steps - | most 0.314 | at 0.99 or more: none
+ night 14:  0 whole steps - | most 0.011 | at 0.99 or more: none
