@@ -1,0 +1,43 @@
+c210: the copy's draw c208c, why its rows have a cross, and its lines that name the film against the base's and the trial's.
+E2. THE COPY'S LOG, each FAIL block: the row, then its reason
+   1. film: no dark px stands between his lip's edge and the tops of his upper teeth (the copy of F3: 0; reader ka7 on sheet m110 counts 199 to 510)
+      WHY: Error: Test timed out in 480000ms.
+   2. film: the end bands of his upper row stand no taller against its middle third than the copy's (0.61 at the picture's left, 0.76 at its right; B3197's 
+      WHY: AssertionError: the end bands stand 0.756 (left) and 0.805 (right) of the middle's height: expected { left: false, right: false } to deeply equal { left: true, right: true }
+   3. film: his upper teeth as lit stand over the top band of his lower lip as the copy's do: the mean Lum (0.299 R + 0.587 G + 0.114 B, the readers' weight
+      WHY: AssertionError: the upper teeth stand at 170 and the lip's top band at 163.7: 1.039 against the copy's 0.986: expected 0.052999999999999936 to be less than or equal to 0.050000001
+   4. film: his lower lip's light falls from its top band to its box as the copy's does: the mean Lum (the readers' weights) of the lip's top band over the 
+      WHY: AssertionError: the lip's top band stands at 163.7 and its box at 152.5: 1.073 against the copy's 1.18: expected 0.10699999999999998 to be less than or equal to 0.050000001
+   5. film: the outermost 8 in 100 of his upper row's columns at each end stand within 0.06 of the copy's height against its middle third (0.39 at the pictu
+      WHY: AssertionError: the outermost 8 in 100 stand 0.712 (left) and 0.805 (right) of the middle's height: expected { left: false, right: false } to deeply equal { left: true, right: true }
+   6. film: his upper row as lit thins toward its ends as the copy's does: the mean height of a tenth of its columns at each end over the middle tenth stand
+      WHY: AssertionError: the end tenths stand 0.673 (left) and 0.668 (right) of the middle tenth's height: expected { left: false, right: true } to deeply equal { left: true, right: true }
+   7. film: the dark between each end of his upper row and his mouth's corner, as a share of the mouth's width, stands within 0.04 of the copy's 0.097 at th
+      WHY: AssertionError: the dark at the corners stands 0.076 (left) and 0.101 (right) of the mouth's width, the row 0.823 of it: expected { Object (left, right, ...) } to deeply equal { left: true,
+   8. film, the hold: no px under Lum 40 of the mouth's piece stands in the box at either corner of his mouth (10 x 6 px from the lip loop's corner point; b
+      WHY: AssertionError: dark px of the mouth's piece in the boxes at the picture's right and left corners (hollow 38; hollow 27): expected [ 38, 27 ] to deeply equal [ +0, +0 ]
+C2. LINES THAT NAME THE FILM, the path taken out everywhere: base 16, trial 16, copy 19. Paired by the words before the path.
+    1. [Donnie film, the page's still (] NO ONE LINE TO PAIR WITH (base 3, trial 3). It says: ), laugh's peak, close: upper row 132 columns, x 774 to 905, outline 2379 px (6 meshes drawn with paint al
+    2. [Donnie film, the page's still (] NO ONE LINE TO PAIR WITH (base 3, trial 3). It says: ), laugh's peak, close: the page's count of the slits: 12 columns of 132 lit under 0.8 of the row's median
+    3. [Donnie film, the page's still (] NO ONE LINE TO PAIR WITH (base 3, trial 3). It says: ), laugh's peak, close: the ends of his upper row (22 columns at each end against the middle third): light
+    4. [[mouthpage] film inside on] the same as neither; of 43 numbers 3 differ from the base's, 3 from the trial's. Copy/base/trial at the first 3: 3460/3467/3391; 2673/2674/2670; 209/215/143
+    5. [[mouthpage] film lower edge on] the same as both
+    6. [[mouthpage] film lower edge by column on] the same as both
+    7. [[mouthpage] film ends' height on] the same as both
+    8. [[mouthpage] film fall into the corners on] the same as neither; of 19 numbers 5 differ from the base's, 2 from the trial's. Copy/base/trial at the first 5: 116.7/115.7/116.9; 156.9/157.1/156.9
+    9. [[mouthpage] film teeth over lip on] the same as neither; of 62 numbers 24 differ from the base's, 21 from the trial's. Copy/base/trial at the first 7: 152.5/151/153.8; 184/181/183; 216/215/215
+   10. [[mouthpage] film lip's fall on] the same as neither; of 18 numbers 10 differ from the base's, 10 from the trial's. Copy/base/trial at the first 7: 184/181/183; 216/215/215; 159/160/160; 166/16
+   11. [[mouthpage] film outer 8 in 100 on] the same as both
+   12. [[mouthpage] film notches on] the same as both
+   13. [[mouthpage] film steps and points on] the same as both
+   14. [[mouthpage] film taper on] the same as base; of 18 numbers 0 differ from the base's, 2 from the trial's. Copy/base/trial at the first 2: 13.8/13.8/13.7; 0.673/0.673/0.668
+   15. [[mouthpage] film corners on] the same as neither; of 43 numbers 7 differ from the base's, 2 from the trial's. Copy/base/trial at the first 7: 2219/2220/2218; 16/15/16; 158/157/158; 0.101/0.096
+   16. [[mouthpage] film outline's px outside his head on] the same as both
+   17. [[mouthhold] film,] NO ONE LINE TO PAIR WITH (base 0, trial 0). It says: , the hold, the corner at the picture's right: loop point 2342 at px 912.1, 540.5, box x 906 to 915, y 540 to 545; px by
+   18. [[mouthhold] film,] NO ONE LINE TO PAIR WITH (base 0, trial 0). It says: , the hold, the corner at the picture's left: loop point 1705 at px 762.1, 545.9, box x 759 to 768, y 545 to 550; px by 
+   19. [[mouthhold] film,] NO ONE LINE TO PAIR WITH (base 0, trial 0). It says: , the hold, the line above the tooth tops: box x 742 to 932, y 516 to 616; 153 columns with a tooth's top, 13 with a lin
+   IN ALL: the same as both 7; as the base's alone 1; as the trial's alone 0; as neither 5; with no one line to pair 6
+Read only. No line changed. Nothing started of the game's. Nothing deleted. It meets nothing. SECONDS: 0
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+(0 lines left out of 42; limit 60)

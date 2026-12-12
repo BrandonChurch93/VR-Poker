@@ -1,0 +1,56 @@
+b6954b paper, clock read 5:19:18 AM MT Dec 12
+Mail 543, the second mouth's builder to the lead, on B6954 (4), after Mail 542 of 5:17 AM: the second read of the one draw's log, by file. No draw, no npx, no make, nothing laid, placed, offered or deleted since the draw. It is a read and I call nothing MET.
+
+RED AND MISSES FIRST
+RED, newly read: row 15, the first row of the hold, has its cross on the copy 561730da for a count, not for a timeout. The row asks 0 and 0 dark px of the mouth's piece in the two boxes at his mouth's corners. The log says 38 at the picture's right and 27 at its left.
+MISS 1, the worst: Mail 542 said "No red row came up that is on none of my lists." That line was wrong for row 15. No draw had read the hold before, so the row stood on no red list of mine. I named its cross in Mail 542, two minutes after the draw's end, but under the wrong line. It is the copy's red; the copy stands under /tmp alone and is laid nowhere. Whether the tree's own film has this red is NOT READ.
+Rows 7 and 8 stay red by name. Closed rows stay closed and NOT MET by name.
+MISS 2. A fault in my new reader c210.py: it pairs a line by the words before the film's path. Three of the copy's lines begin with the same words ("the page's still"), so it paired none of the three, though the base and the trial hold three each. Those three lines are not yet set side by side.
+MISS 3. Two forecasts did not come. I said 3 lines would have no pair; 6 have none (3 are the hold's, as forecast; 3 by the fault above). I said most paired lines would differ from the base's and stand nearer the base's. Of 13 paired lines 7 are the same on all three heads, and where the copy differs it stands nearer the trial's in 3 lines of 5.
+MISS 4. After c210 I read 9 lines of its own print by grep, wider than its 200 letters. A read of my own print; my pushed words did not name it.
+
+MEASURED: timeout 90 bash c210.sh 60 (cwd my tool folder; start 5:18:01 AM, under 1 s, rc 0; words, forecast and tool pushed first, 31b8ee5d; prints c210.out, c210.full.txt). It reads my three draw logs: base c165b, trial c165t, copy c208c.
+WHY EACH OF THE COPY'S 8 ROWS HAS ITS CROSS, as the log prints it
+ row 1: timed out in 480,000 ms.
+ row 5: the end bands stand 0.756 (left) and 0.805 (right) of the middle's height; both sides false.
+ row 7: the upper teeth at 170, the lip's top band at 163.7: 1.039 against the picture's 0.986; 0.053 where 0.05 is the bar.
+ row 8: the lip's top band at 163.7, its box at 152.5: 1.073 against the picture's 1.18; 0.107 where 0.05 is the bar.
+ row 9: the outermost 8 in 100 stand 0.712 (left) and 0.805 (right); both sides false.
+ row 12: the end tenths stand 0.673 (left) and 0.668 (right); left false, right true.
+ row 13: the dark at the corners stands 0.076 (left) and 0.101 (right) of the mouth's width, the row 0.823 of it.
+ row 15, the hold: dark px of the mouth's piece in the boxes: 38 and 27, where the row asks 0 and 0.
+THE HOLD'S THREE LINES, the copy alone (the base and the trial have none)
+ corner at the picture's right: loop point 2342 at px 912.1, 540.5; box x 906 to 915, y 540 to 545. By the parts' picture: hollow 38 px, skin 22. Under Lum 40: hollow 38, skin 4.
+ corner at the picture's left: loop point 1705 at px 762.1, 545.9; box x 759 to 768, y 545 to 550. By the parts' picture: hollow 27 px, skin 33. Under Lum 40: hollow 27.
+ the line above the tooth tops: box x 742 to 932, y 516 to 616; 153 columns with a tooth's top, 13 with a line, 13 px; all 13 are skin; of the mouth's piece 0. That is row 16's tick.
+THE 13 LINES THAT PAIR, the path taken out everywhere
+ The same on all three heads, 7: lower edge, lower edge by column, ends' height, outer 8 in 100, notches, steps and points, outline's px outside his head.
+ The same as the base's alone, 1: taper (the trial differs in 2 numbers of 18).
+ The same as the trial's alone: 0.
+ The same as neither, 5. Numbers that differ from the base's and from the trial's, and the first as copy, base, trial:
+  inside: 3 and 3 of 43. 3460, 3467, 3391; 2673, 2674, 2670; 209, 215, 143. Here the copy stands nearer the base. My print gives no names to these three numbers.
+  fall into the corners: 5 and 2 of 19. 116.7, 115.7, 116.9; 0.744, 0.736, 0.745.
+  teeth over lip: 24 and 21 of 62. 152.5, 151, 153.8.
+  the lip's fall: 10 and 10 of 18. The lip's top band 163.7, 160.7, 165.
+  corners: 7 and 2 of 43. 0.101, 0.096, 0.101; 0.823, 0.828, 0.823.
+ So c209's count "the same as neither: 18" of Mail 542's miss 2 is replaced by: 7, 1, 0, 5, and 6 with no pair.
+
+NOT READ: the hold's two rows on the base and on the trial. The three "page's still" lines side by side. The rough tier. A sha256 of the bytes served. Any far-dot count of the copy's.
+ON PAPER until your word: a later wall for the base and the trial, as Mail 542 has it. No second draw without your word.
+
+UNKNOWN
+Whether the base or the trial holds dark px in the hold's corner boxes. Why the copy's corners hold them. Why row 2 was faster on the copy. What the three numbers of the "inside" line count.
+Which file and line of the second head builder made the numbers of the NORMAL steps. The rest of Mail 528's list stands.
+
+NOT DONE
+The three "page's still" lines paired in their order: next, by file, tool pushed first. The names of the "inside" line's numbers. The maker's line. hfShadow's size. No far-dot count of the trial's or the copy's own.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. No second draw without your word. By file alone, with the tool pushed first, I take next from the three logs: the three lines of the still paired in their order, and the names of the numbers in the line on the inside. Mail at its end, or 30 minutes after this one at the latest.
