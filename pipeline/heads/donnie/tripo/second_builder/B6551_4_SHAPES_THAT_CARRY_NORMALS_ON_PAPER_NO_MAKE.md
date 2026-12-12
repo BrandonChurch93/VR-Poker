@@ -9447,3 +9447,25 @@ carries; this is no plan of a mend. Read against his records:
 none holds these (rg by content, 0 files). Why: NOT READ. No
 cause supposed. Nothing MET; no set picked or offered.
 - Tally: 600 cells, 134 not held, 5 not judged.
+
+### Forecast NH, written 2:50 AM MT Dec 12, before the run
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), rough 0ede6f9a, TIER rough, NOT FITTED; reader
+350f0ecc5 unchanged; run script /dev/shm/s1/nh.sh. NO head file
+made, no draw. Two sets, one after the other: a row on every
+shape (57); rows on the 51 left when the mouthFrown, noseSneer
+and mouthPress pairs are taken out. The same parting as read
+NG. The second sum is one no file format carries; no plan of a
+mend.
+
+- NH1 (a CHECK against read MY's record and read NB's record):
+  further off under rows of weight 1 scaled: every shape
+  318,406; the 51: 240,414.
+- NH2 (a GUESS): every shape: under half of the 318,406 stay
+  further off under rows made at the frame's weights.
+- NH3 (a GUESS): every shape: the mean off under rows made at
+  the frame's weights is under the mean off under rows of
+  weight 1 scaled.
+- NH4 (a GUESS): the 51: under half of the 240,414 stay.
+No cause supposed.
