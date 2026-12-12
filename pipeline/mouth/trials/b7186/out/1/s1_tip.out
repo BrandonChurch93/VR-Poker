@@ -1,0 +1,5 @@
+1:24:51 PM before the scratch clone to the tip: root 1965 MB, /dev/shm 1805 MB, load 0.79, memory 4629 MB, chrome-headless-shell 0
+the clone: HEAD 0743e0b4; status [?? pipeline/mouth/proofb29.mjs ]
+   sal-head.rough.glb 3397200 B, sha256 b59581fc60e6c303
+   sal-head.film.glb 5451236 B, sha256 a461f884fc73ff3e
+   the record: 2765 B, sha256 c5739621ad4735cf; the test: 4154 B, sha256 ed7b5f2a5042c414

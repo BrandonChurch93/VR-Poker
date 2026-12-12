@@ -1,0 +1,21 @@
+the clone: HEAD 0743e0b4; status [?? pipeline/mouth/proofb29.mjs ]
+   sal-head.rough.glb 3397200 B, sha256 b59581fc60e6c303
+   sal-head.film.glb 5451236 B, sha256 a461f884fc73ff3e
+   the record: 2765 B, sha256 c5739621ad4735cf; the test: 4154 B, sha256 ed7b5f2a5042c414
+1:24:57 PM before the ONE start of head.sal-b4038-laugh-lower-row: root 1965 MB, /dev/shm 1804 MB, load 0.74, memory 4628 MB, chrome-headless-shell 0
+head.sal-b4038-laugh-lower-row: exit 1, 1 s (bound 120 s)
+   files 2 suites; rows 7: passed 5, failed 2, other 0
+   passed: B4038: Sal's lower teeth's strip at the laugh's peak against the copy's bars (laugh_strip.py's record, no draw) the bars in the record are B4002's: width 0.50 to 0.70, greatest height 0.25 to 0.40
+   passed: B4038: Sal's lower teeth's strip at the laugh's peak against the copy's bars (laugh_strip.py's record, no draw) film: the record speaks of the pair that stands (sha256 of sal-head.film.glb)
+   passed: B4038: Sal's lower teeth's strip at the laugh's peak against the copy's bars (laugh_strip.py's record, no draw) film, level: the strip's width over the upper row's within 0.50 to 0.70 and its greatest height over the upp
+   passed: B4038: Sal's lower teeth's strip at the laugh's peak against the copy's bars (laugh_strip.py's record, no draw) film, seat: the strip's width over the upper row's within 0.50 to 0.70 and its greatest height over the uppe
+   passed: B4038: Sal's lower teeth's strip at the laugh's peak against the copy's bars (laugh_strip.py's record, no draw) rough: the record speaks of the pair that stands (sha256 of sal-head.rough.glb)
+   failed: B4038: Sal's lower teeth's strip at the laugh's peak against the copy's bars (laugh_strip.py's record, no draw) rough, level: the strip's width over the upper row's within 0.50 to 0.70 and its greatest height over the up
+      AssertionError: rough level: greatest height share: expected 0.207 to be greater than or equal to 0.25
+   failed: B4038: Sal's lower teeth's strip at the laugh's peak against the copy's bars (laugh_strip.py's record, no draw) rough, seat: the strip's width over the upper row's within 0.50 to 0.70 and its greatest height over the upp
+      AssertionError: rough seat: greatest height share: expected 0.226 to be greater than or equal to 0.25
+JSON report written to /dev/shm/mi/b7186/test/head.sal-b4038-laugh-lower-row.json
+the clone: HEAD 0743e0b4; status [?? pipeline/mouth/proofb29.mjs ]
+   sal-head.rough.glb 3397200 B, sha256 b59581fc60e6c303
+   sal-head.film.glb 5451236 B, sha256 a461f884fc73ff3e
+   the record: 2765 B, sha256 c5739621ad4735cf; the test: 4154 B, sha256 ed7b5f2a5042c414
