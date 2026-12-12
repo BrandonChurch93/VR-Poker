@@ -973,3 +973,14 @@ Why: NOT READ as a cause. Nothing MET.
 Next: by file, no start: how live.ts lays the laugh on his frames. Mail 9:30 AM.
 
 SENT 9:05 AM MT Dec 12 (the words above, 148 by wc -w).
+
+## Mail of 9:11 AM MT Dec 12 (149 words)
+
+Clock 9:11 AM MT. Disk / 2958 MB. Tip faec36f68. By sum; no head file made; nothing fitted, drawn, offered.
+MISSES FIRST: I ran ONE start not named (read OR, 9:08-9:09); B7052 (3) grants none; none since. 185 of 816 fallen, 5 not judged. New: OR4.
+Item 227, by file: live.ts lays the laugh three ways; while a laugh sound is active face.ts lays no frame of the file; 9 of his 19 sound, cue files have one. So OL, OP read files, not the page.
+Item 228 (OR), film, 7 faces: scaled 2.34-11.19; by size 2.21-4.58.
+Item 229, B7052 (2): a pick needs his reader on a head file holding the rows; none is. Reads of where cannot: the bar reads one face.
+Guard: 13.73, 19.98 are SCALED; 0.01, 0.02 the rows fitted; both sums.
+Why: NOT READ. Nothing MET.
+Next: by file, no start. Mail 9:55 AM.
