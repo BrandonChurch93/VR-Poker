@@ -1,0 +1,40 @@
+#!/bin/bash
+# /dev/shm/b6759/d.sh: B6885 (d) with B6892 (2). On the men's builder's scratch commit 37c5b713 (his side on my
+# 6416aa46): four rows from the clean commit, then the six reads with the one untracked probe
+# (tests/zz_wristread.test.ts, unchanged). Each its own start, one process at a time. df before each start; no
+# start under 1,640 MB; a run alive is refused; the list stops at the first exit that is not 0.
+cd /home/user/wt
+R=37c5b7135897a51398f4d6672874de3ca6be3b16
+rm -f /dev/shm/b6759/d.done
+stop=0
+while read -r tag kind a b c d bound; do
+  out=/dev/shm/b6759/d.$tag.out.txt; rm -f /dev/shm/b6759/d.$tag.avail.txt
+  if [ "$kind" = read ] && [ ! -e tests/zz_wristread.test.ts ]; then cp /dev/shm/b6759/zz_wristread.test.ts tests/zz_wristread.test.ts; fi
+  want=""; [ "$kind" = read ] && want="?? tests/zz_wristread.test.ts"
+  free=$(df -m / | tail -1 | awk '{print $4}')
+  echo "commit $(git rev-parse HEAD) changes $(git status --short | wc -l) ($(git status --short | tr '\n' ' ')); / free $free MB; START $(TZ=America/Denver date '+%-I:%M:%S %p'); available $(free -m | awk '/Mem/{print $7}') MB" > $out
+  if [ "$kind" = row ]; then cmd=(env NO_COLOR=1 timeout $bound npx vitest run $a); echo "COMMAND NO_COLOR=1 timeout $bound npx vitest run $a" >> $out
+  else cmd=(env ZZ_SEED=$a ZZ_MAN=$b ZZ_FROM=$c ZZ_TO=$d NO_COLOR=1 timeout $bound npx vitest run tests/zz_wristread.test.ts); echo "COMMAND ZZ_SEED=$a ZZ_MAN=$b ZZ_FROM=$c ZZ_TO=$d NO_COLOR=1 timeout $bound npx vitest run tests/zz_wristread.test.ts" >> $out; fi
+  if [ "$(git rev-parse HEAD)" != $R ] || [ "$(git status --short)" != "$want" ]; then echo "NOT STARTED not 37c5b713 as it should be" >> $out; stop=1; break; fi
+  if [ "$(pgrep -f "[v]itest|[s]till-file|[c]hrome|[t]sc --noEmit" | wc -l)" != 0 ]; then echo "NOT STARTED a run is alive" >> $out; stop=1; break; fi
+  if [ "$free" -lt 1640 ]; then echo "NOT STARTED under 1640" >> $out; stop=1; break; fi
+  s=$(date +%s)
+  ( while sleep 5; do echo "$(free -m | awk '/Mem/{print $7}')" >> /dev/shm/b6759/d.$tag.avail.txt; done ) & w=$!
+  "${cmd[@]}" >> $out 2>&1; x=$?
+  kill $w 2>/dev/null
+  echo "exit $x seconds $(( $(date +%s) - s )); / free $(df -m / | tail -1 | awk '{print $4}') MB; END $(TZ=America/Denver date '+%-I:%M:%S %p'); least available $(sort -n /dev/shm/b6759/d.$tag.avail.txt 2>/dev/null | head -1) MB" >> $out
+  if [ "$x" != 0 ]; then stop=1; break; fi
+done <<LIST
+touchlate row tests/table.touchlate.test.ts - - - 125
+turnshort row tests/table.turnshort.test.ts - - - 44
+twonights row tests/table.twonights.test.ts - - - 245
+loosesteps row tests/table.loosesteps.test.ts - - - 245
+s2.Donnie read 2 Donnie 47380 47500 84
+s3.Vince read 3 Vince 28615 28740 53
+s3.Donnie read 3 Donnie 85890 86010 149
+s1987.Donnie read 1987 Donnie 38860 38980 68
+s1987.Vince.ante read 1987 Vince 68305 68425 115
+s1987.Vince.call read 1987 Vince 93670 93790 166
+LIST
+rm -f tests/zz_wristread.test.ts
+echo "stop $stop; status $(git status --short | wc -l)" > /dev/shm/b6759/d.done

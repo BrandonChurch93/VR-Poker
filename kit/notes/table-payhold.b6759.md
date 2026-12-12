@@ -1198,3 +1198,46 @@ If a line falls it is said as fallen with its number; no cause beyond the print.
   letter as on 6416aa46 (9 in 10).
 - If it prints "+36": the field's commit moves it; said so, and that line of work stops there with a mail.
 - No mend by it. No bar is called MET by it.
+
+### 31.4 What the one read gave (MEASURED; print kit/notes/b6759/part.058b0574.payhold.out.txt)
+- From the clean commit 058b0574233592fdd9d547264c005c074ea80431 (0 changes), 2:11:34 to 2:12:03 AM:
+  1 passed of 1, exit 0, 29 s (forecast 28 s; bound 35). Root 1,860 MB before and after.
+- Vince's ante of seed 1987 (the game's tick 68,312, Vince.20) prints "touch +40" on 058b0574 alone. So
+  058b0574 moves the number from +36 to +40, and the field's commit 6416aa46 does not: the six MEASURED lines
+  of the print on 058b0574 and on 6416aa46 are the same letter for letter (`diff`: 0 lines); against the kept
+  print on 993a2475, 4 lines of `diff` (that one line each way). The forecast held. No mend by it.
+
+### 31.5 B6885 (d) with B6892 (2): FORECAST, pushed before the first start
+- His commit came by his own mail at 2:11 AM (granted by B6892 (2)):
+  37c5b7135897a51398f4d6672874de3ca6be3b16, branch scratch/men_builder-b6886-came. MEASURED by one fetch of that
+  hash and `git show --stat`: one commit on my 6416aa4694c4d0ee4a007d6cf2189c22ec07f8cc, src/scenes/men/reach.ts
+  alone, 27 lines in, 4 out. BY FILE: his giver hands `cameOfMove(move)` (from `move.came`) to `heldOf` where it
+  handed null; his namer's `more` is counted against that; one scratch line prints "HELD MORE ..." once a held
+  stack.
+- The starts, each its own, one process at a time, on 37c5b713 (runner kit/notes/b6759/d.sh.txt; the list stops
+  at the first exit that is not 0; no start under 1,640 MB on /). A bound is 1.25 times the seconds forecast.
+  | start | forecast | seconds | bound | odds |
+  | tests/table.touchlate | 6 of 6 green | 100 | 125 | 6 in 10 |
+  | tests/table.turnshort | 2 of 2 green | 35 | 44 | 8 in 10 |
+  | tests/table.twonights | 2 of 2 green | 196 | 245 | 7 in 10 |
+  | tests/table.loosesteps | 1 of 1 green, 0 steps over 60 mm by the table | 196 | 245 | 7 in 10 |
+  | read, seed 2 Donnie 47,380 to 47,500 | exit 0 | 67 | 84 | 9 in 10 |
+  | read, seed 3 Vince 28,615 to 28,740 | exit 0 | 42 | 53 | 9 in 10 |
+  | read, seed 3 Donnie 85,890 to 86,010 | exit 0 | 119 | 149 | 9 in 10 |
+  | read, seed 1987 Donnie 38,860 to 38,980 | exit 0 | 54 | 68 | 9 in 10 |
+  | read, seed 1987 Vince 68,305 to 68,425 | exit 0 | 92 | 115 | 9 in 10 |
+  | read, seed 1987 Vince 93,670 to 93,790 | exit 0 | 133 | 166 | 9 in 10 |
+  By sum 527 s and 507 s, 1,034 s. Root 0 MB.
+- Forecast of the six reads' numbers: the wrist's largest step in each span at or under 60 mm, six of six
+  (7 in 10). The ticks of hold, action's first tick and push unchanged from 058b0574 (9 in 10). "HELD MORE"
+  lines, where printed in the spans: more 0 on each (8 in 10).
+- NOT forecast (I do not know which way it falls): whether the wrist's numbers are the same to 0.1 mm as on
+  058b0574 (first draw with the stamp 0.0, 48.1, 0.0, 0.0, 0.0, 47.8 mm; largest 52.1, 57.8, 55.5, 52.3, 55.7,
+  57.8 mm), and on which tick each stack's way in ends (on 058b0574: 47,444, 28,668, 85,964, 38,928, 68,356,
+  93,724). Both are read and printed.
+- The risk said in section 30 stands: with one touch for giver and reach the shortening by `arriveBy`
+  (onmove.ts 97 to 99) may not apply and a stack's slide be whole; touchlate is the row I hold weakest.
+- If a line falls or a start is ended by its bound: said as a red with its line and number, no cause beyond the
+  print; the list stops and I mail. By B6892 (3) a start ended by its bound alone, with no reading, may go once
+  more at 1.5 times the bound.
+- Scratch: nothing offered, named or laid; no bar called MET by any of it; no test, bar, pin or limit changed.
