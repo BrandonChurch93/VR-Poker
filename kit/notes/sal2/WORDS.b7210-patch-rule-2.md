@@ -1,0 +1,6 @@
+# B7210 (3): the first patch rule failed; a second, said before it is run (written 2:27 PM MT, Dec 12). No start.
+
+- The first rule (patch.py: a pale px with skin within 3 px above and below or beside) counts the plain edge of the collar and the chin's own highlight: 162 px at tick 1010 and 209 at tick 1090 on film, where I awaited under 30 and 40 to 300. It does not part a patch from an edge. MISSED; the rule is dropped. It also shows that my pale rule (r 200, g 150, b 110) counts the chin's highlight at the top of the cut: my pale counts of the cuts hold those px too.
+- The second rule (python3 /dev/shm/b7210/patch2.py, film stills at ticks 1010 and 1090, and the two standing rough stills beside them): for each wing, the pale px joined to the wing (joined by side, from a seed 15 px above and 8 px out from the wing point's px); per column the wing's topmost pale row; that edge smoothed by the middle value of 15 columns; a patch px is a px of the wing standing over the smoothed edge by more than 1 px. Counted by side.
+- I await on film: 0 to 12 at tick 1010 by side; 15 to 120 at tick 1090 by side. On rough I forecast nothing.
+- What they are: the still holds no depth and the print (film.json) holds the weight, the pitch and the two points alone. I await NOT READ for whether the collar or the skin is the nearer.
