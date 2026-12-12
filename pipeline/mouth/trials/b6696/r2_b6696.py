@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # r2_b6696.py (B6696 (3), R2), by sum, no draw, no make; WORDS_b6696.md pushed first. The thin triangles of the painted part about each of the six
-# cells, on gap6_b6649.py's own lay (its lines 8 to 31 stand below as they were): the rough head's file, the page's printed weights and
+# cells, on gap6_b6649.py's own lay (its lines 8 to 32 stand below as they were; the first push took 8 to 31, one line short, and the reader stopped at a name not set: mended before any number was read): the rough head's file, the page's printed weights and
 # matrixWorld at frame 46 (b6537's probe) and an eye MADE from setCamera's arguments.
 import json, struct, math, numpy as np
 GLB = "/dev/shm/mi/b6374/draw/vince_tip.rough.glb"; W = 1080; MISS = 1.21; GREAT = 5.39
@@ -26,6 +26,7 @@ for k, tg in enumerate(p["targets"]):
     if w != 0: MOVE += acc(tg["POSITION"], 3).astype(float) * w; used += 1
 part = np.rint(acc(p["attributes"]["_PART"], 1).ravel()).astype(int)
 tp = np.where((part[TR[:, 0]] == part[TR[:, 1]]) & (part[TR[:, 1]] == part[TR[:, 2]]), part[TR[:, 0]], -2); KIND = np.array([PN.get(int(k), "mixed") for k in tp]); SKIN = tp == 0
+V = (R0 + MOVE) @ M[:3, :3].T + M[:3, 3]; A, B, C = V[TR[:, 0]], V[TR[:, 1]], V[TR[:, 2]]; NRM = np.cross(B - A, C - A); det = float(np.linalg.det(M[:3, :3])); sgn = 1.0 if det > 0 else -1.0
 
 def say(s): print("r2_b6696.py | " + s)
 NEAR = 0.05; RAD = 8.0; TOUCH = 0.71

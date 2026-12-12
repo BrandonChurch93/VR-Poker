@@ -26,7 +26,7 @@ share of paint is under one half.
 
 ## R2 (r2_b6696.py): by sum, the thin triangles of the painted part about each cell
 
-By sum on gap6_b6649.py's own lay (its lines 8 to 31 stand as they were). For each cell, of the whole triangles of
+By sum on gap6_b6649.py's own lay (its lines 8 to 32 stand as they were; first written 8 to 31, one line short: mended after the reader stopped at a name not set, before any number of R2 was read; the forecast (r2) stands as first pushed). For each cell, of the whole triangles of
 the cell's painted part: how many have their outline within 8 px of the px's middle, how many of those face the eye,
 and how many are thin: least height (twice the area over the longest side, in px of the lay) under 1, 0.5, 0.25 and
 0.1 px. The same within 0.71 px (touching the px). For the nearest thin ones: the place, the sides, the depth, the
