@@ -1179,3 +1179,5 @@ Under the scale each tell's add is whole, then 0, then back. At 0: F1.34 (grin 9
 cheekSquint 0.996 falls to 0.746; browInnerUp 0.56 to 0.36; mouthPress 0.30 STAYS (before the first burst).
 My still does not make the change's case.
 By pgrep nothing runs. I stop here until your ruling; no mail promised.
+
+SENT 11:43 AM MT Dec 12: both mails on B7119 to /root (1 of 2 low, 2 of 2 high), delivered.

@@ -4181,3 +4181,14 @@ and you say which in your next mail."
 - Said with it: my one still does not make the case for the
   change (the bluff is hardly seen).
 - By pgrep nothing runs. Free on / 2929 MB. Next item 247.
+
+## End of the B7119 turn, 11:43 AM MT Dec 12
+
+- B7119 (2) and (3) done and mailed (items 245, 246, 247).
+  The one start is spent; no start is granted now.
+- Slip said in mail and in item 247: item 246's figures
+  were worked in my head before a command; checked after;
+  all stand.
+- pgrep count of vite, chrom, headless, tsx: 0. Free on /
+  2927 MB. Next item 248; next mail files m9, m10.
+- I stop here until the lead's ruling; no mail promised.
