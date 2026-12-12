@@ -5666,3 +5666,22 @@ scratch.
   the near smile row left out of those frames 187 and 545. Which
   other shapes of the frame it takes is NOT READ yet.
 - Tally: 401 cells, 100 not held, 4 not judged. Wrong words 64.
+
+### Forecast SX, written 8:20 PM MT before the runs
+
+The SW reader (e2b2a050f, not changed), two more runs. Run 3: the
+five shapes that carry a row that is not all zeros and are on in
+the files (jawOpen, the smile pair, the cheekSquint pair), alone.
+Run 4: those five and the 14 visemes the files hold (viseme_PP,
+FF, TH, DD, kk, CH, SS, nn, RR, aa, E, I, O, U), alone. Out:
+b6437/b6704_the_five_row_shapes_alone_at_every_weight_the_line_
+files_hold_film_ecafd11e_against_scratch_13409779_join_0743e0b4e
+.json and b6437/b6704_the_five_row_shapes_and_the_visemes_alone_at_
+every_weight_the_line_files_hold_film_ecafd11e_against_scratch_
+13409779_join_0743e0b4e.json.
+
+- SX1 (a GUESS, after SW's 0): the five alone give under a tenth of
+  the OW read's 15,464 (under 1,546) as the trial's own on full
+  triangles, summed over the frames.
+- SX2 (a GUESS): the five and the visemes give over half of it
+  (over 7,732).
