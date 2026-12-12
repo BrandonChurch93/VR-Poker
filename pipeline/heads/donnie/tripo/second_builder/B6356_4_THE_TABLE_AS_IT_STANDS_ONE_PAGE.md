@@ -860,6 +860,59 @@ points to a block at its foot. Nothing is built.
     Forecasts 379 cells, 92 not held, 4 not judged. Nothing
     made, fitted, offered or called MET.
 
+103. Added 7:46 PM MT: the further-off places in each end box, by shape
+(B6685 (4)); and B6685 (5), by a line of my own, NOT a committed
+reader: of 39 fallen cells paired with their forecast, 28 are
+bounds on a count or share not yet read.
+
+MEASURED, record `b6437/b6685_further_off_places_in_each_end_box_by_shape_film_ecafd11e_against_scratch_13409779_over_every_frame_of_donnies_line_files_join_0743e0b4e.json`
+(reader 80f5bf549, run once, 6 m 35 s; film ecafd11e = A against
+scratch 13409779 = B, both NOT FITTED, TIER film; 170 line files,
+29,607 frames read; FURTHER OFF = B's off over A's by more than 10
+degrees at a skin point of an end box). Read against his records:
+none names the scratch or points 1903, 2401; one of his names E1.10
+(neck_px_in_the_mouth_on_the_join.json), as px of a draw.
+
+- SH1 HELD: the two ends together 141,934 further-off point-frames;
+  over 10 on A 4,874,186, on B 4,185,353 (as the WL record).
+- SH2 HELD: over 10 off on ecafd11e already: his right 69,821 of
+  86,640 (80.6 in 100), his left 47,950 of 55,294 (86.7); over 90
+  already 14,367 and 8,324. At 10 or under on ecafd11e: 16,819 and
+  7,344 (24,163 together): these are the trial's own share.
+- SH3 FELL: jawOpen's row carries none. Leaving a row out of the
+  frames its shape is on: his right 86,577 further-off there; with
+  mouthSmileRight's row out 7,603 (it carries 78,974); with
+  cheekSquintRight's out 51,152 (35,425); jawOpen's out 85,061 from
+  81,781 (its row takes 3,280 away). His left 54,948; with
+  mouthSmileLeft's out 8,615 (46,333); cheekSquintLeft's out 31,823
+  (23,125); jawOpen's out 57,642 from 53,414 (takes 4,228 away).
+  The far side's smile row takes 1,176 and 790 away. The four
+  LowerDown and UpperUp shapes are on in 0 frames.
+- SH4 FELL: leaving out jawOpen's row, or the far side's smile row,
+  makes the count rise in each end.
+- SH5 HELD: the five worst in each end stand among the 38 named.
+  His right: point 1903 (x -36.4, y -91.5 mm) in E1.10 frames 16 to
+  20: ecafd11e 17.0 to 25.8 off, scratch 127.5 to 134.9. His left:
+  point 2401 (x 36.8, y -91.1) in D2.01 frame 124, A9.33 27, C5.02
+  8, A6.54 23, G3.08 71: ecafd11e 7.9 to 39.5, scratch 127.3 to
+  159.1. In all ten the smile pair is on at 0.467 to 0.624 and the
+  cheekSquint pair at 0.408 to 0.773. By the AR record both points
+  stand on a triangle under 0.001 mm2 (0.0009, 0.0007).
+- Each shape alone at weight 1, at the points further off in some
+  frame (94 his right, 67 his left): on the scratch no shape that
+  carries a row leaves one over 10 (greatest 5.0); on ecafd11e the
+  near side's smile leaves 93 of 94 and 67 of 67 over 10 (greatest
+  117.8, 123.4), jawOpen 63 and 58, the near cheekSquint 44 and 29.
+  The 38 shapes with no row read the same on both files; 34 of them
+  leave some such point over 10 in each end.
+- So, by file: ecafd11e reads the same shapes off at the same
+  places, and four in five of the further-off point-frames were
+  over 10 off before the trial; the further-off count comes in
+  frames where the smile and cheekSquint rows are on together, not
+  from any one row alone. Why the rows together read further off is
+  NOT READ; I suppose no cause.
+- Tally: 384 cells, 94 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

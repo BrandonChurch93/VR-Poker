@@ -5896,3 +5896,7 @@ in full: B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md.
   degrees (my readers; rest alone and sums in memory; not a
   draw). Not mended; what the page draws there UNKNOWN.
   Forecasts: 379 cells, 92 not held, 4 not judged.
+- 7:46 PM MT Dec 11: scratch 13409779 (NOT FITTED) reads further off
+  than ecafd11e at 141,934 point-frames in the two end boxes; 24,163
+  of them where ecafd11e was at 10 or under. Meets nothing.
+  Forecasts: 384 cells, 94 not held, 4 not judged.
