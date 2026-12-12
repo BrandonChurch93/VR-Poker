@@ -1,0 +1,16 @@
+b7191c.words.txt: the words and the forecast for the read of B7191 (3), pushed before the read. No start, no page.
+The second mouth's builder, Dec 12. No clock stands in this file; the push line bears the time.
+
+THE READ: python3 -B /tmp/l99/c259.py 40 > /tmp/l99/c259py.out. It reads the kept standing film, the third copy (both read only) and my kept answer c245p.second.json.
+The camera is not in the file. In its stead the tool fits a straight map to the 80 loop points (their place in the file with the hold's shapes set, against their px in the answer) and prints its misfit in px. That misfit is the read's error. If it is over 1 px at the corner points, the faces named under single px are not to be trusted and I say so.
+For each dark hollow px of the two boxes on c245p (13 right, 6 left) and for the other hollow px of the boxes: the hollow face under the px's middle, its three points, which of them are rim copies, the normals they bear in both files, and the normal mixed at the px.
+
+FORECAST, as in Mail 570 (i):
+1. The control holds: the answer's loop points bear the file's point numbers. The map's misfit is under 1 px in the mean.
+2. Right: the 13 dark px lie on faces with a rim copy among their points (10 or more of the 13); the other 25 mostly on faces with none.
+3. Left: the 6 dark px lie on faces with no rim copy (5 or 6 of the 6), and at least one of the hollow's odd-normal points (no rim copy, another normal than 0.000, 0.447, 0.894) is among their points.
+4. Under 30 s.
+WHAT WOULD MAKE IT FALL: left px on faces with a rim copy would say the third copy's normals do reach them and something else holds them dark; no odd normal at left leaves the cause of the left 6 UNKNOWN.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+It is a read and calls nothing MET.
