@@ -3641,3 +3641,35 @@ Forecast:
 - SW3: rows in both, in the box: 100 to 400 over 10 degrees.
 - SW4: rows in both, all of the head: under 1,500 of 7,009
   over 10 degrees (2,554 with none).
+
+## The sum at the widest speech face: the read (6:13 PM MT). SW2, SW3, SW4 held
+
+A SUM IN MEMORY on film ecafd11e, NOT FITTED; no head file made
+(ecafd11e read back after); no draw; it calls nothing MET and
+says nothing of a px. Reader of 45b5fd76c, not changed;
+forecast at c20575a5b before the runs. Records b6437/b6635_
+shaded_normal_by_sum_at_the_widest_speech_face_film_ecafd11e_
+rows_{none, jawopen, viseme_aa_jawopen}.json. Read against his
+record shape_normals_at_the_laugh_and_the_blink.json: the
+first row equals his widestSpeech on the cells below (690,
+488, 312, 31.89; 7,009, 2,554, 1,316, 881, 13.13), read by
+eye beside the print above.
+| rows given (in memory) | rows | box of 799: off over 10 / 20 / 30 deg; mean; largest | all of the head, 7,009 moved: over 10 / 20 / 30; mean |
+|---|---|---|---|
+| none, as the file stands | 0 | 690 / 488 / 312; 31.89; 166.2 | 2,554 / 1,316 / 881; 13.13 |
+| jawOpen alone | 3,211 | 514 / 296 / 166; 22.8; 169.0 | 1,315 / 760 / 428; 8.29 |
+| viseme_aa and jawOpen | 5,676 | 227 / 96 / 47; 10.57; 159.4 | 605 / 245 / 113; 4.55 |
+- SW1 (no forecast): 690, his record's number.
+- SW2 held: 514 with jawOpen's rows alone, the same count his
+  reader gives on the scratch file itself.
+- SW3 held: 227 of 799 with rows in both (463 fewer than with
+  none; 287 fewer than with jawOpen's alone).
+- SW4 held: 605 of 7,009 on all the head (1,949 fewer than
+  with none).
+So on paper a viseme's own rows are what its face needs: the
+laugh's rows alone leave 514, with viseme_aa's too 227. Each
+shape that carries rows costs bytes; the film's 10,000,000 B
+bar (B6609 (2)) leaves the scratch 42,780 B, by the scratch's
+9,957,220 B. Whether any shape beyond the scratch's 9 gets
+rows is the lead's to rule; nothing made.
+Forecasts in all: 297 cells, 71 not held, 3 not judged.
