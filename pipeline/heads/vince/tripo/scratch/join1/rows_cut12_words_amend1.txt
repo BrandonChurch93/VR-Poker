@@ -1,0 +1,46 @@
+rows_cut12_words_amend1.txt -- AN AMENDMENT beside rows_cut12_words.txt (that file is not reworded after its push). Clock read
+5:03:38 AM MT, Dec 12, 2026, before writing. By /root/vince_head_second.
+WHY: the lead's B6955 (1) (sent 4:59 AM) grants that sum (2) may carry AN INNER END LENGTHENED, AN INNER END DRAWN DEEPER IN and A
+SMALLER RADIUS OF THE INNER END, each alone and in pairs with the others on my list, said in words and forecast pushed before the
+start. The one start of rows_cut12.py had been made and had ended by then (its print is pushed; it carries none of the three). So
+these reads are a SECOND TOOL, rows_end.py, with these words; whether it may be started is asked of the lead in one line, and it
+is NOT started before his word. No make, no draw, no test run, no head file changed; one process; nothing is written but the
+print. It is called no cure; no row is called MET by a sum. How any of it reads at the seat: UNKNOWN.
+WHAT IS SUMMED: the same files, units, rows, poses and two pairs as rows_cut12_words.txt, the outer end cut 12 mm at every read.
+20 reads a pair, 40 in all, and s = 0, g = 0 as the files stand for the controls. Where a read changes more than one thing they
+are laid on in this order: the lay, then the tilt about the stick's place K, then the slide, then the inner end's lengthening, then
+the outer end's cut, then the stick's radius, then the inner ring's radius.
+ "lengthened by x": the inner end carried x mm further in along the stick's own line, the stick x mm longer, the rest where it is.
+ "drawn in by x": the whole stick slid x mm along its own line toward its inner end (both ends move; the length is kept).
+ "ring r": the radius of the inner end's ring (1.80 mm as the files stand) set to r mm; it enters row 665 alone.
+ THE READS (the same 20 at each pair):
+  1  the outer end cut 12 mm alone (the base)
+  2  lengthened by 2     3  lengthened by 4     4  lengthened by 6
+  5  drawn in by 2       6  drawn in by 4
+  7  ring 1.20           8  ring 0.60
+  PAIRS AMONG THE THREE:
+  9  lengthened by 4 and ring 0.60     10  lengthened by 6 and ring 0.60     11  drawn in by 4 and ring 0.60
+  PAIRS WITH THE OTHERS ON MY LIST:
+  12 lengthened by 4 and tilt -4                      13 lengthened by 4 and lay up +3, front -3
+  14 ring 0.60 and lay up +3, front -3                15 lengthened by 4 and ring 0.60 and lay up +3, front -3
+  16 lengthened by 4 and lay left +3, up +0.75        17 lengthened by 4 and the stick's radius 2.50 mm (ring in the same share)
+  18 drawn in by 4 and tilt -4                        19 lengthened by 2 and lay up +1
+  20 ring 0.60 and tilt -4 and lay up +1
+At every read: row 719 (four faces), row 585, P2, row 596, row 665, and row 540's four cells (three parts each).
+CONTROLS, bars written here before any number: those of rows_cut12_words.txt, word for word (s = 0, g = 0; read 1 of each pair
+against rows_pair3.print.txt within 0.006 mm and against rows_more.print.txt's lengths within 0.0002). If a control falls the
+tool prints NOT SUMMED and the forecast is not read.
+BOUND: forecast 90 s, bound 135 s (sized from rows_cut12.py: 44 reads and the controls in 92.4 s; here 40 reads); the tool ends
+itself at its bound. (Once more at 1.5 times the bound, 200 s, if a start ends by its bound alone with no reading; said in the
+next mail if used.) No start under 1,640 MB free on root.
+THE FORECAST, written before the tool exists (each line prints HELD or FELL; none is reworded after):
+ Y1 the controls hold.
+ Y2 the smaller ring alone (reads 7, 8): row 665 is red on both files at both pairs.
+ Y3 lengthened alone (reads 2, 3, 4): film's row 596 is red at all 6 reads, and rough's row 665 is red at all 6.
+ Y4 the ring's radius changes nothing printed of rows 719, 585, 596, P2 and 540 (reads 7 and 8 against read 1).
+ Y5 no read of the 40 has rows 719, 585, 596, 665, P2 and all twelve parts of row 540's cells holding together on both files.
+ Y6 the sum ends under 100 s, peak under 800 MB, 0 MB of root.
+ (Whether any read turns row 665 on film, or on both files, and what the lengthening and the slide do to rows 719, 585 and P2:
+ no forecast.)
+ALSO PRINTED, for B6955 (3): for the read of the 40 that hides the inner end longest on each file (the fewest places open summed
+over the 11 tenths; the first such read if two are level), which of rows 719, 585, 596, 665, P2 and 540's parts are red there.
