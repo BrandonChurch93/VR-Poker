@@ -55,3 +55,8 @@ No start under 1,640 MB of root; a start is killed at 1,600 MB. A start that doe
 
 Sum: 30 files, 215 rows, forecast 3,886 s (about 65 minutes), end about 8:37 AM MT. Sum of bounds 5,870 s.
 A correction to the paper above (B7018 (1), row 1): "1 red in 10 readings" was written without a count; the number of readings of the placer on 0743e0b4 is UNKNOWN as written there; the one red (2.613 ms, 3:02 PM Dec 10) is on my paper.
+
+# B7018 (2), the list goes on (clock read 7:32:17 AM MT, Dec 12; root free 1,751 MB)
+Start 1 (the placer) by seq33.sh, MEASURED: 7:31:51 to 7:32:03 AM, 12.09 s, exit 1: seed 2 RED, least 4.311 ms against 2.0 (on my list, red by turns); seed 1987 green, 1.003 ms. Log: seq33.07307998.log.txt.
+seq33.sh stopped the list on that exit (a miss of mine: a red on the list is no stop). Starts 2 to 5 are begun by seq34.sh: seq33.sh without the placer's line; the same commands, forecasts and bounds as in the table above
+(234 s bound 351; 628 s bound 942; 931 s bound 1,397; 2,080 s bound 3,120; sum 3,873 s, about 65 minutes, end about 8:38 AM MT). In seq34.sh a start that does not exit 0 stops the list: no row of these 29 files was red on 0743e0b4, so a red there is off the list.
