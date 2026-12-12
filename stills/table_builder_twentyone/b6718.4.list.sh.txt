@@ -1,0 +1,79 @@
+#!/bin/bash
+# /tmp/list.sh <out txt> <whole bound s> <list file>: the lead's B6718 (4). Each line of the list is
+# "<project> <test file>". One process, one file at a time, nothing beside it. Before each file: df -m / and the
+# available column of free -m; no file starts under 1,640 MB available or under 2,000 MB of disk; a file is
+# stopped if the available column falls under 1,600 MB; the whole is stopped at <whole bound s> by the wall and
+# what was not reached is named. No file is run twice. Between two files, when 15 minutes have gone by since the
+# last, one heartbeat (an empty commit on agent/blender-table-beat by commit-tree; nothing runs beside it).
+cd /home/user/workspace/VR-Poker || exit 9
+OUT=$1; LIMIT=$2; LIST=$3
+export GIT_AUTHOR_NAME="Brandon Church" GIT_COMMITTER_NAME="Brandon Church" GIT_AUTHOR_EMAIL="200545962+BrandonChurch93@users.noreply.github.com" GIT_COMMITTER_EMAIL="200545962+BrandonChurch93@users.noreply.github.com"
+av() { free -m | awk 'NR==2{print $7}'; }
+dk() { df -m / | tail -1 | awk '{print $4}'; }
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+T0=$(date +%s); BEAT0=$T0; STOPPED=""; N=0; SUM=/tmp/list.sum; : > $SUM
+{
+echo "HEAD $(git rev-parse HEAD) ($(git rev-parse --abbrev-ref HEAD)) changes $(git status --short | wc -l) zz $(ls tests | grep -c '^zz_')"
+echo "BOUNDS the whole stopped at $LIMIT s by the wall; a file stopped under 1600 MB available; none started under 1640 MB available or under 2000 MB of disk; no file run twice"
+echo "df -m / at the start: $(df -m / | tail -1)"
+echo "START OF THE WHOLE $(now) available $(av) MB (the available column of free -m), disk $(dk) MB (the available column of df -m /)"
+} > $OUT
+while read -r PROJ F; do
+  [ -z "$F" ] && continue
+  N=$((N+1))
+  E=$(( $(date +%s) - T0 ))
+  if [ -n "$STOPPED" ] || [ "$E" -ge "$LIMIT" ]; then
+    [ -z "$STOPPED" ] && STOPPED="THE WHOLE STOPPED BY THE TIME BOUND at $E s (bound $LIMIT s), between files"
+    echo "$N NOT REACHED $F" >> $SUM; continue
+  fi
+  if [ $(( $(date +%s) - BEAT0 )) -ge 900 ]; then
+    TIP=$(git ls-remote origin refs/heads/agent/blender-table-beat | cut -f1)
+    git cat-file -e $TIP 2>/dev/null || git fetch -q origin agent/blender-table-beat
+    NOW=$(now)
+    C=$(printf 'Table: heartbeat of the second builder, %s MT\n\nAn empty commit: the tree is that of 3ae6afa1, nothing is changed.\nBetween two files of a run; nothing was open when it was made.\n\nCo-authored-by: Perplexity <noreply@perplexity.ai>\n' "$NOW" | git commit-tree 2c889cc536882b7c408c62bd856d043dd1d8be32 -p $TIP)
+    git push -q origin $C:refs/heads/agent/blender-table-beat && { echo; echo "HEARTBEAT $C at $NOW on $TIP (between two files)"; } >> $OUT
+    BEAT0=$(date +%s)
+  fi
+  A0=$(av); D0=$(dk)
+  {
+  echo
+  echo "=== FILE $N $F"
+  echo "COMMAND NO_COLOR=1 npx vitest run --project $PROJ $F"
+  echo "START $(now) at $E s of the whole; available $A0 MB (the available column of free -m), disk $D0 MB (the available column of df -m /)"
+  } >> $OUT
+  if [ "$A0" -lt 1640 ] || [ "$D0" -lt 2000 ]; then
+    echo "NOT STARTED: under the floor" >> $OUT; echo "$N NOT STARTED (floor: $A0 MB available, $D0 MB disk) $F" >> $SUM; continue
+  fi
+  F0=$(date +%s); LEAST=$A0; WHY=""
+  setsid env NO_COLOR=1 npx vitest run --project $PROJ $F >> $OUT 2>&1 &
+  PID=$!
+  while kill -0 $PID 2>/dev/null; do
+    A=$(av); [ "$A" -lt "$LEAST" ] && LEAST=$A
+    E=$(( $(date +%s) - T0 ))
+    if [ "$A" -lt 1600 ]; then WHY="STOPPED BY THE MEMORY BOUND: $A MB available"; fi
+    if [ "$E" -ge "$LIMIT" ]; then WHY="STOPPED BY THE TIME BOUND at $E s of the whole (bound $LIMIT s)"; STOPPED="THE WHOLE STOPPED BY THE TIME BOUND at $E s (bound $LIMIT s), inside file $N $F"; fi
+    if [ -n "$WHY" ]; then kill -TERM -- -$PID 2>/dev/null; sleep 2; kill -KILL -- -$PID 2>/dev/null; break; fi
+    sleep 1
+  done
+  wait $PID; X=$?
+  S=$(( $(date +%s) - F0 ))
+  {
+  [ -n "$WHY" ] && echo "$WHY"
+  echo "EXIT $X of $F"
+  echo "END $(now), $S s by the wall; available at the least $LEAST MB, now $(av) MB (the available column of free -m), read each second; disk $(dk) MB"
+  } >> $OUT
+  if [ -n "$WHY" ]; then echo "$N STOPPED ($WHY) after $S s $F" >> $SUM
+  elif [ "$X" = 0 ]; then echo "$N GREEN exit 0 in $S s, least available $LEAST MB $F" >> $SUM
+  else echo "$N RED exit $X in $S s, least available $LEAST MB $F" >> $SUM; fi
+done < $LIST
+{
+echo
+[ -n "$STOPPED" ] && echo "$STOPPED"
+echo "END OF THE WHOLE $(now), $(( $(date +%s) - T0 )) s by the wall; available $(av) MB (the available column of free -m), disk $(dk) MB"
+echo "df -m / at the end: $(df -m / | tail -1)"
+echo "SUMMARY (one line a file, in the order run)"
+cat $SUM
+echo "Headset: UNKNOWN"
+echo "after: changes $(git status --short | wc -l), zz $(ls tests | grep -c '^zz_'), running $(pgrep -fc vitest)"
+echo LIST DONE
+} >> $OUT

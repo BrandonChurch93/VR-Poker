@@ -1,0 +1,115 @@
+B6718 (4): THE FILES THAT READ WHAT THE TRIAL CHANGES, AND WHAT I EXPECT
+Written 8:22:44 PM MT, Dec 11 2026, by the table's second builder, BEFORE the
+run. MINE, NOT CAST by the first table. Headset: UNKNOWN. Nothing is run
+yet. The trial: e3fcb0cf (scratch, not offered, not laid) on ab14c7dc.
+
+HOW THE LIST WAS MADE (by file alone, on the tree of e3fcb0cf; each is
+git grep -l -E '<words>' e3fcb0cf -- 'tests/*.test.ts')
+No test names the new field: 'lookBefore' gives 0 test files. So:
+ F, the field (a man's slice read whole):
+    '(JSON\.stringify|structuredClone|Object\.(keys|entries))
+     \(([a-zA-Z.]*)\.men(\)|\.|\[)'  gives 6 files; one of them
+    (pipeline.mouth.bytes) reads a record's "men" and not the world's:
+    left out by reading it. scene.sal.slice-keys is added by its title.
+    '"(lookSince|lookUntil|lookVariant|lookFrom...|lookPoint|lookAt)"'
+    (a slice written out by hand, keys in quotes) gives 8: men.lookstand,
+    the six scene.donnie.mouth-*, scene.sal.collar.browser.
+ W, the writer (the man's system made by name): 'makeManSystem' gives
+    11 files (two are in F already).
+ R, the reader (the table's drawer where it poses a hold of a tick
+    gone by): a file that imports the table AND a built man
+    ('from "\.\./src/scenes/table(/draw|/index)?"' with
+    'scenes/(sal|vince|donnie)/built': 27 files) AND plays a night
+    ('startNight|playMenNight|playNight': 7 of the 27), with
+    table.carryfan and table.heldcards (cards of a man's hold laid by
+    hand), and three rows on what a draw of the table costs
+    (table.steady-alloc, table.onedraw, table.perf-and-culling).
+
+THE LIST, IN THE ORDER RUN (one process, one file at a time)
+Forecast of each: GREEN, but where another word is written.
+ F  1 tests/men.test.ts
+    2 tests/scene.sal.head-slice.test.ts
+    3 tests/men.headdrawn.test.ts
+    4 tests/scene.sal.engine-integration.test.ts        (F and W)
+    5 tests/scene.sal.b707-sip-look.test.ts             (F and R)
+    6 tests/men.lookstand.test.ts
+ W  7 tests/scene.sal.befores-keep.test.ts
+    8 tests/men.limit.test.ts
+    9 tests/men.tells.test.ts
+   10 tests/scene.sal.lifecycle.test.ts
+   11 tests/scene.sal.audio-and-perf.test.ts
+   12 tests/scene.sal.vr-and-resilience.test.ts
+   13 tests/scene.sal.loading.test.ts
+   14 tests/scene.vince.loading.test.ts
+   15 tests/scene.sal.serve.test.ts                     (W and R)
+ R 16 tests/table.steady-alloc.test.ts
+   17 tests/table.onedraw.test.ts
+   18 tests/table.perf-and-culling.test.ts
+   19 tests/shop.cap.test.ts
+   20 tests/scene.sal.idle-start.test.ts
+   21 tests/table.serve.promises.test.ts
+ Already printed on e3fcb0cf by me today, all green there; run last:
+   22 tests/scene.sal.slice-keys.test.ts                (F)
+   23 tests/table.cutalone.test.ts                      (R, the trial's own)
+   24 tests/table.carryfan.test.ts                      (R)
+   25 tests/table.heldcards.test.ts                     (R)
+   26 tests/scene.donnie.mouth-neck.test.ts             (F)
+   27 tests/scene.donnie.mouth-reach.test.ts            (F)
+   28 tests/scene.donnie.mouth-rim.test.ts              (F)
+   29 tests/scene.donnie.mouth-rows.test.ts             (F)
+   30 tests/scene.donnie.mouth-tongue-width.test.ts     (F)
+ Last, the one file that opens a page (the project "browser"):
+   31 tests/scene.sal.collar.browser.test.ts            (F)
+
+ON THE LIST BY THE RULE AND NOT RUN AGAIN (my default; "no rerun of a
+red file"): the three seen red on e3fcb0cf by me today, each red on the
+line ab14c7dc alike, by the same numbers:
+    tests/table.loosesteps.test.ts          RED as on the line (2 against
+                                            0 steps over 60 mm, 60.5 mm)
+    tests/table.fansteps.test.ts            RED as on the line (the same;
+                                            1 failed, 5 passed)
+    tests/scene.donnie.mouth-inside.test.ts RED as on the line (9 of 10;
+                                            0.63 against 0.58)
+ Their prints: stills/table_builder_twentyone, commit a184213a.
+
+WHAT I CAN AND CANNOT FORECAST
+ - Why green: the field is new and null in a man who has not looked; the
+   writer writes it and none of the nine it copies; the reader moves a
+   pose only on a tick before a look began. A whole-slice text gets
+   longer, the same on both sides of every compare I read (men.test
+   holds a night's digest against the same night played again, not
+   against a pinned text).
+ - The one I hold least sure, said before: the rows on cost (11, 16, 17,
+   18). The writer makes one small record where a look begins; the
+   reader's key is a longer text. Forecast green all the same.
+ - What files 1 to 21 read on the LINE today is UNKNOWN to me: I have
+   not run them there. So a red among them is a red not forecast whether
+   or not the line has it too. At the first one I mail the lead and go
+   on down the list; I rerun nothing. The same file on the line would be
+   an unnamed run and is asked first.
+ - Times: files 22 to 25 and the two red table rows took 8 min 22 s
+   together on e3fcb0cf (MEASURED, 4:54:41 to 5:03:03 PM, the print's
+   own lines; the two red ones are not run now). Every other file's
+   time: UNKNOWN. I forecast none. What 1,800 s does not reach is named.
+
+LEFT OUT BY THE RULE, NAMED SO THAT IT IS NOT HIDDEN
+ - 53 files that name a look's fields ('lookSince|lookUntil|lookFrom...
+   |lookVariant': 68 files, 15 of them above). They read the nine fields
+   the writer writes as before; the trial adds a tenth and changes none.
+ - 17 of the 27 files that import the table and a built man but play no
+   night by those three names (two of them are the red table rows
+   above). Whether a card leaves a man's hold in them: UNKNOWN, not read.
+ - Every file that reaches the three changed files only through other
+   files. The whole suite is not asked (B6718 (4)).
+
+BOUNDS (B6718 (4), B6653)
+ df -m / first and before each file. Read on the available column of
+ free -m: no file starts under 1,640 MB, a file is stopped under
+ 1,600 MB. Disk: no file starts under 2,000 MB (the standing floor).
+ The whole is stopped at 1,800 s by the wall. No file is run twice.
+ A heartbeat (an empty commit on agent/blender-table-beat) is made
+ between two files when 15 minutes have gone since the last; nothing
+ runs beside it.
+ Runner: b6718.4.list.sh.txt; the list: b6718.4.list.txt (beside this).
+ Command of each: NO_COLOR=1 npx vitest run --project unit <file>
+ (file 31: --project browser).
