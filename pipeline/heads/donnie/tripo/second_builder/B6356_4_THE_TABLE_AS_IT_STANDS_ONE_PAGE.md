@@ -5792,6 +5792,26 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
     run; no test was read for a tell held inside a laugh.
   No cause supposed. Nothing MET; no set picked or offered.
 - Tally: 816 cells, 185 not held, 5 not judged.
+247. Added 11:43 AM MT Dec 12: item 246's figures checked by a
+  command after they were written; all stand.
+  A SLIP OF MINE, said: item 246 (3) and (4) went to paper
+  with figures I had worked in my head (the five "end"
+  shares, the "whole again" times, 0.35 s and 0.08 s into
+  F1.33) before a command gave them: against my own rule of
+  this turn. CHECKED AFTER, by a command on the five records
+  and the files; ALL STAND, none changed:
+  - end shares 0.122, 0.141, 0.839, 0.183, 0.514 (written 12,
+    14, 84, 18, 51 in 100); at 0 for 1.96, 7.48, 5.90, 1.71,
+    5.18 s; whole again 2.61, 8.35, 6.62, 2.47, 5.95 s.
+  - config/showcase.json line 640: tickHz 60, so ticks 58332
+    and 58348 lie 0.083 s and 0.35 s into the row begun at
+    tick 58327.
+  - laugh-sound.ts lines 26 to 29: smoothstep is u*u*(3-2u).
+  - live.ts lines 1109 to 1119: the row is held to its end
+    tick and 0.55 s more, so the tail does play past the
+    row's seconds; line 1204 is the envelope's weight.
+  Still a forecast by file; NOT RUN.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
