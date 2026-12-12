@@ -9851,3 +9851,30 @@ Read against his records: none holds these (rg by content at read NG,
 0 files). Why: NOT READ. No cause supposed. Nothing MET; no set picked
 or offered.
 - Tally: 631 cells, 135 not held, 5 not judged.
+
+### Forecast NO, written 4:01 AM MT Dec 12, before the run
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), NOT FITTED; a new reader of mine, how_many_
+points_hold_the_further_off_point_frames_that_stay_and_those_
+that_do_not_by_sum_over_every_frame.py, committed with this
+forecast before it runs; run script /dev/shm/s1/no.sh. NO head
+file made, no draw. Two runs, one after the other, a row on
+every shape: film ecafd11e (67), rough 0ede6f9a (57). For each
+skin point of the lips' box: its further-off point-frames that
+stay and those that do not; how many points hold half of each
+count. No plan of a mend.
+
+- NO1 (a CHECK against read NG's and read NH's records): film
+  351,693, stay 139,854; rough 318,406, stay 121,668.
+- NO2 (a GUESS): film: the point with the most further-off
+  point-frames is one of the seven points read MU's record
+  names first for its six twos: 2089, 2156, 2108, 2223, 1986,
+  2268, 2389.
+- NO3 (a GUESS): film: under 150 points hold half of the
+  351,693.
+- NO4 (a GUESS): film: under 100 points hold half of the
+  139,854 that stay.
+- NO5 (a GUESS): rough: under 100 points hold half of the
+  318,406.
+No cause supposed.
