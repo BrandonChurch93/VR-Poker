@@ -6610,6 +6610,42 @@ KEPT under /tmp, in no commit: /tmp/b7105/sal-body.rough.glb; /tmp/b7110/men/; /
 NOT DONE: a page; a still; the unit read of (3); a film copy; a bake.
 Lists as they stand: unchanged. B1 NOT MET by its letter on nights 14 and 27. Row E MET by print on rough and no more than that. Row (i) green on nights 3 and 7 alone. Found, not mended: the 34 corners; the rest edge at 9.278x (both stand on the committed file and the earlier copies as found; the 10 mm copy is scratch).
 
+## 90. B7146: from the seat's eye, the wing's corners under the vest with no head or hand triangle before them, on the committed rough file and on the 10 mm copy (Dec 12, written 12:21 PM MT)
+
+Root 2136 MB free (MEASURED: df -m /). Forecast pushed first: 7289a216 (WORDS.b7146-seat-eye-read.md). ONE unit start: the scratch reader laid in tests/, run, taken out; the tree at ff16c96a, status 0, before and after. No page, no still, no make, no bake; nothing named, offered, laid, joined or mended; the committed file and the body's build untouched.
+
+MISSES AND SLIPS FIRST
+- My holding of 12:04 PM (section 89 (3), "unlikely at full weight") does not stand on the poses of record: at weight 1 the seat's eye meets 30 to 43 corners under the vest on the committed file. It rested on the sip's hand; in these poses no hand triangle stands before a corner at the first pose.
+- Not read by this reader: an arm, a sleeve, a glass or a card before a corner; the sip of the page is not among these poses. The counts are of straight ways in the posed world, not of a drawn picture.
+- No forecast line missed. No red. No stop.
+
+THE READ (MEASURED: bash /dev/shm/b7146/s.sh; 8 s of bound 120, 2 of 2, exit 0, root before 2,136 low 2,132; print l.txt, 174 lines)
+- The reader's check: committed, first pose (look-at-his-cards.1 step 0, 30.0 deg): under the vest 87, 79, 47 of 364 at weights 0.5, 0.75, 1: the same as B7105's.
+- Poses of record at 29.5 deg and over: 27 (look at his cards 24, laugh 3). Head mount meshes: head, cigar, cigar_3, eyeball_L, eyeball_R, 13,295 triangles. Hand: 752 triangles of sal_body with a corner whose heaviest bone is a hand's or finger's.
+
+| file | weight | under the vest, first pose | of them head before | hand before | NEITHER (the count asked), first pose | NEITHER, least to most over the 27 poses | under, least to most |
+|---|---|---|---|---|---|---|---|
+| committed | 0.5 | 87 | 4 | 0 | 83 | 62 to 86 | 86 to 88 |
+| committed | 0.75 | 79 | 6 | 0 | 73 | 60 to 79 | 79 to 81 |
+| committed | 1 | 47 | 7 | 0 | 40 | 30 to 43 | 30 to 53 |
+| 10 mm copy | 0.5 | 17 | 4 | 0 | 13 | 6 to 16 | 16 to 18 |
+| 10 mm copy | 0.75 | 14 | 6 | 0 | 8 | 6 to 14 | 14 to 17 |
+| 10 mm copy | 1 | 19 | 7 | 0 | 12 | 10 to 14 | 12 to 22 |
+
+- On each file, at each weight, each of the 27 poses has some (27 of 27).
+- Of all 364 drawn wing corners, under or not, at the first pose: a head triangle before 266, 269, 270; a hand triangle before 0; neither 98, 95, 94 (the same on both files). Over the poses neither: 76 to 109. A hand triangle stands before one corner or more on 30 of the 162 lines.
+- The wing's own points 6,204 and 7,255: no head or hand triangle before either on any line. Committed: both under at 0.5 and 0.75 on 54 of 54 lines. The 10 mm copy: neither under at 0.5 and 0.75 on 54 of 54 lines. At weight 1, the same on both files: both under on 21 of the 27 poses, one on 2, neither on 4.
+- The python's count by the nearest eye (16, 14, 19) against this reader's at the first pose (17, 14, 19): 1 apart at 0.5.
+
+(2) MY HOLDING, three lines, nothing of it measured beyond what is named
+- The seat's eye meets some on the committed file, so by this read I would not drop the copy: the count met falls 83 to 13, 73 to 8, 40 to 12 at the first pose. Whether that mends anything seen: UNKNOWN, no still of it is kept; and the wing's own two points stay under at weight 1 with nothing before them.
+- A bake would take: files: a scratch copy of scripts/add-sal-collar-yield.mts (543 lines) given one step more that sets the vest's neck points of rough's sal_body back at rest (the 76 points of the copy), writing a /tmp copy of sal-body.rough.glb; the rest shape itself is the body's build's (pipeline/blender/sal, not mine), so whether the step lies in my script or theirs is the lead's to say. Film has sal_waistcoat as its own mesh: no rule for it is written or read (NOT DONE; committed film read 158, 421, 661, 391, 134 of 4,381 under).
+- Seconds: the script's own seconds NOT READ this session (UNKNOWN); the python make is 1 s. To read again: the two collar rows (46 s), then tsc and every file of tests/scene.sal.* and tests/world.sal.* (106 files; 30 of them read the body file by rg -l), among them the five that hold a sum and a body path (scene.sal.collar, scene.sal.collar-cap, scene.sal.joined, scene.sal.engine-integration, world.sal.bodymask: whether they pin rough's sum NOT READ), and npm run sal:roughcloth for rough.cloth.json. No bake without the lead's word.
+
+KEPT under /tmp, in no commit: /tmp/b7105/sal-body.rough.glb; /tmp/b7110/men/; /tmp/b7120/men/sal-body.rough.glb; /tmp/b7126/men/; /tmp/b7135/men/. Nothing new.
+NOT DONE: a page; a still; a film copy; a bake; the read of an arm, sleeve, glass or card before a corner.
+Lists as they stand: unchanged. B1 NOT MET by its letter on nights 14 and 27. Row E MET by print on rough and no more than that. Row (i) green on nights 3 and 7 alone. Found, not mended: the 34 corners; the rest edge at 9.278x.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -6905,3 +6941,5 @@ ADDED Dec 12 (section 87, B7120): for the six half-moved faces no floor of 28 mm
 ADDED Dec 12 (section 88, B7126): a second still of the new copy was sought at the page's own weight 1 with no skin colour at the two wing px: none found within the cap of 150 s (weight 1 at ticks 355 to 370 alone of 31 tried to tick 505; skin colour at both px at each), nothing kept, not started again; the drawn look of the wing's point against the vest stays UNKNOWN. The two rows of record on the new copy: 4 of 4 green (rough edges 1.070x; jaw to collar 10.62 and 8.62 mm). The rest edge at 9.278x is 4998-5001 (3.00 to 27.83 mm), beside the place of point 5001 set back 34 mm; that one place held to 10 mm reads 1.34x with the count at 19 (python, RECKONED), no make. Lists as they stand: unchanged.
 
 ADDED Dec 12 (section 89, B7135): ONE make of a scratch copy with the place of point 5001 held to 10 mm and the other 19 of the 22 at 34 mm (/tmp/b7135/men, sha256 5e65a668..., in no commit): drawn corners under at weights 0 to 1: 11, 12, 16, 14, 19 of 364 (python, nearest eye, RECKONED); rest edges over 1.5 times against the committed rest 0 (most 1.335x); the two rows of record on it 4 of 4 green (rough edges 1.070x; jaw to collar 10.62 and 8.62 mm). Whether the wing's corners under the vest show from the seat: UNKNOWN. Lists as they stand: unchanged.
+
+ADDED Dec 12 (section 90, B7146): ONE unit read from the seat's eye (0, 1.20, 0.90) over the 27 poses of record on rough: drawn wing corners under the vest with no head or hand triangle before them at weights 0.5, 0.75, 1, first pose: committed 83, 73, 40 (of 87, 79, 47 under); the 10 mm scratch copy 13, 8, 12 (of 17, 14, 19); some on every pose on both. The wing's own points have nothing before them and are both under at weight 1 on 21 of the 27 poses on both. How it reads drawn: UNKNOWN. Lists as they stand: unchanged.
