@@ -7848,3 +7848,44 @@ rows on all four (rows on the frown pair alone stands in read LJ:
 - MB3 (a GUESS): both pairs laid, rows on the noseSneer pair alone:
   mean off under 10.91.
 No cause supposed.
+
+### Read MB (B6849's add), run 12:01 AM MT Dec 12, written 12:02 AM MT
+
+MEASURED by my readers by sum (45b5fd76c and 168672869, not
+changed) on film ecafd11e, TIER film, NOT FITTED; records b6437/
+b6776_by_sum_the_nosesneer_pair_at_98_alone_rows_none.json and
+b6437/b6776_by_sum_the_frown_pair_at_156_beside_the_nosesneer_
+pair_at_98_points_further_off_rows_on_the_nosesneer_pair_against_
+rows_on_all_four.json; with the records of reads LF, LH and LJ.
+Heads read back: ecafd11e, 0ede6f9a, scratch 13409779. NO head
+file made; nothing fitted, drawn or offered. Read against his
+records: none holds these faces.
+
+The four corners, lips' box, mean off in degrees:
+
+| face | no rows | with a row on each shape laid |
+|---|---|---|
+| the frown pair alone at 156 (798 points) | 15.41 | 4.72 |
+| the noseSneer pair alone at 98 (799) | 14.24 | 6.12 |
+| both pairs laid (798) | 10.91 | 13.96 |
+
+Both pairs laid, by whose rows:
+
+| rows | mean off | over 10 | over 20 | further off than with no rows |
+|---|---|---|---|---|
+| none | 10.91 | 268 | 86 | - |
+| on the noseSneer pair alone | 11.20 | 272 | 116 | 80 |
+| on the frown pair alone (read LJ) | 16.29 | 362 | 178 | 145 |
+| on all four | 13.96 | 222 | 150 | 124 |
+
+- MB1 HELD: both laid reads 10.91 and 13.96 again.
+- MB2 HELD: the noseSneer pair alone reads 14.24 with no rows,
+  over its 6.12 with rows.
+- MB3 FELL: both laid with rows on the noseSneer pair alone reads
+  11.20, not under 10.91.
+- THE ONE LINE B6849 asks: by sum, neither pair's rows alone
+  lower the 10.91; the frown pair's rows alone add 5.38 (to 16.29),
+  the noseSneer pair's alone add 0.29 (to 11.20), the two together
+  add 3.05 (to 13.96): the greater part is the frown pair's. Why:
+  NOT READ; no cause supposed. Nothing MET.
+- Tally: 511 cells, 121 not held, 4 not judged.

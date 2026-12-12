@@ -1697,6 +1697,21 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   hold under its byte bar. Nothing MET.
 - Tally: 508 cells, 120 not held, 4 not judged.
 
+154. Added 12:02 AM MT Dec 12: B6849 (12:01 AM) read against my paper: no
+  hash, count or name differs. Its add, read MB by sum, NO head
+  file made (readers 45b5fd76c, 168672869 unchanged; records b6437/
+  b6776_by_sum_the_nosesneer_pair_at_98_alone_rows_none.json and
+  b6437/b6776_by_sum_the_frown_pair_at_156_beside_the_nosesneer_
+  pair_at_98_points_further_off_rows_on_the_nosesneer_pair_against_
+  rows_on_all_four.json): MB1, MB2 held; MB3 FELL. Film ecafd11e
+  NOT FITTED, lips' box, mean off in degrees, no rows / rows: the
+  frown pair alone at 156: 15.41 / 4.72; the noseSneer pair alone
+  at 98: 14.24 / 6.12; both laid: 10.91 / 13.96. Both laid, rows on
+  the noseSneer pair alone 11.20 (adds 0.29); on the frown pair
+  alone 16.29 (adds 5.38); on all four 13.96 (adds 3.05). Why:
+  NOT READ. Nothing MET.
+- Tally: 511 cells, 121 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
