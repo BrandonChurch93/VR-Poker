@@ -1,0 +1,48 @@
+B6912 (1): FORECAST, PUSHED BEFORE THE START
+The table's second builder, 2:47 AM MT, Dec 12, 2026.
+Headset: UNKNOWN.
+
+WHAT IS READ
+ Sal's LEFT hand on 0743e0b4, rough, seed 2, the list read: the
+ first and second joint of each finger (thumb, index, middle,
+ ring, little: <finger>_1_L, <finger>_2_L) and the palm (hand_L),
+ by the rule of B6906 (3), unchanged. The palm line will be
+ written as UNKNOWN whatever it reads (B6912 (1)).
+ Which ways (my choice; the ruling says "Sal's ways"):
+  his first way up and his first way down of the night, found by
+  pass A as Vince's and Donnie's were; where they lie is UNKNOWN
+  until read;
+  and the way down of B6877, S 31057 (ticks 31050 to 31070), named
+  to the probe by ZZ_ALSO, because his two faults were found there
+  and the lines can be set beside that print.
+ 21 ticks each. If pass A finds a way of his later than tick
+ 31,100 it is not read (ZZ_CAP), and I say so.
+
+THE CHANGE TO THE PROBE: SMALL (18 lines differ from zz_tipparts)
+ /home/user/probes/zz_tipparts2.test.ts: Sal among the men (his
+ built man taken as zz_tipcard took it), ZZ_ALSO, a way's tick in
+ its print's name. sha256 7c1a73d9... (whole in the runner's
+ print). Syntax read by esbuild, exit 0.
+
+SECONDS, BOUND, MEMORY
+ Forecast 25 s by the wall. B6877's start went once to tick
+ 31,070 and drew 84 ticks in 14 s (MEASURED 1:04 AM); this goes
+ there twice (pass A may stop early) and draws up to 252 ticks.
+ Bound 75 s, the lead's (B6912 (1)); ended there from outside.
+ By B6912 (5) a start ended by its bound alone, with no reading,
+ may go once more at 112 s; I would say so.
+ Memory: 700 MB taken at the most (530 MB in B6906 (3)).
+ Floors, mine: no start under 1,640 MB available (the available
+ column) or 2,000 MB free on /; stopped under 1,600 MB available.
+ One process, one start, nothing beside it.
+
+THE COMMAND
+ bash /tmp/b6912.sh
+ inside: ZZ_SEED=2 ZZ_MEN=Sal ZZ_ALSO=Sal:down:31057 ZZ_CAP=31100
+  ZZ_OUT=/home/user/prints/b6912.tipparts.seed2.0743e0b4
+  NO_COLOR=1 npx vitest run --project unit
+  tests/zz_tipparts2.test.ts
+ (one line), on 0743e0b4 detached, then home to 7a5b884d.
+ Prints: b6912.tipparts.seed2.0743e0b4.sal.{down,up,down31057}
+ .out.txt, .ways.out.txt, .raw.txt.
+No src line changed; the probe is untracked and taken out again.
