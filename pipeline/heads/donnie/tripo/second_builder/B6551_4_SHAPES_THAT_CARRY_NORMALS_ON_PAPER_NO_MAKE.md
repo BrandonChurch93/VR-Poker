@@ -8439,3 +8439,39 @@ his records: none holds these.
   on the 11 they add 151,459 and take 31,751 (read MN). Why: NOT
   READ; no cause supposed. Nothing MET; no set offered.
 - Tally: 541 cells, 124 not held, 5 not judged.
+
+### B6879 (arrived 12:57 AM MT Dec 12) and forecast MP, written 1:00 AM MT, before the run
+
+B6879 takes the 12:39 AM mail; carry on, by sum or count only; in
+the 1:05 AM mail say in one sentence what the miss ML3 is, and in
+one line which read would say why the further-off point-frames
+rise while the frames with a mean over 10 fall. Its guard, read
+against MAILS_SENT.md's 12:39 AM block: its counts agree. One
+wording differs: "Film ecafd11e is NOT FITTED by any of the three
+sets". In my papers NOT FITTED names the head file's state (no
+fit run on it); the three sets are sums in memory. My paper
+stands; said in the 1:05 AM mail.
+
+ML3 in one sentence: I guessed the 13 would hold fewer further-off
+point-frames than every shape's 351,693; they hold 385,130.
+
+The read named for why: the further-off point-frames split by how
+many shapes with a row move that point in that frame. A new
+reader of mine, further_off_point_frames_by_how_many_shapes_with_
+a_row_move_the_point_by_sum_over_every_frame.py, committed with
+this forecast before it runs; run script /dev/shm/s1/mp.sh; film
+ecafd11e, TIER film, NOT FITTED; the join's 170 line files (tip
+0743e0b4e). NO head file made, no draw. Sets: the scratch's nine,
+read MK's 13, a row on every shape.
+
+- MP1 (a CHECK against read ML's record and my earlier record):
+  the further-off point-frames sum to 147,399 / 385,130 / 351,693.
+- MP2 (a GUESS): under every shape's rows more than half of the
+  further-off point-frames lie at points where two or more shapes
+  with a row there stand in the frame.
+- MP3 (a GUESS): under the nine more than half of the further-off
+  point-frames lie at points that a shape with no row there also
+  moves.
+- MP4 (a GUESS): under each of the three sets the point-frames
+  nearer by over 10 degrees are more than the further off.
+No cause supposed.
