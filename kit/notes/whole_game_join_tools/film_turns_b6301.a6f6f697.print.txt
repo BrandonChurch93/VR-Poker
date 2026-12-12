@@ -1610,3 +1610,27 @@ BY FILE (STATED: read, three 0.185.0 in node_modules, and the tip's source at 07
   THE LIMIT: two readings of the gap, one machine, software drawing. The reader reads the page, not the drawer's process.
   CHECK of "three of the 67 are MeshDepthMaterial" (5:11 PM): read in 4 of the 16 readings (P2, TIP_1, T2_1, N1): 3 before the press, 2 again, in each.
   W1 DONE (5:10 PM): ls /tmp/b6301/a8_*.profile.json: 23 files before, 15 after (10,719,085 bytes left; 16,733,578 removed); root 1,777 -> 1,793 MB free.
+
+==== B6619 (4): ONE READ-ONLY PRESS FOR THREE'S OWN KEYS AND THE LIGHTS; WORDS AND FORECAST BEFORE THE RUN. Written 5:31:36 PM MT Dec 11 ====
+B6619 (5:28 PM), STATED by the lead: the four misses taken; (2), (3) taken as labelled; the lead takes back as a finding that the first long wait is the
+  drawer working off the two links; (4) YES to the one read-only reading: each program's cacheKey and usedTimes, in the lobby and on turn 1; in the same
+  reading, if it costs no second load, the count of lights and of lights that cast shadows on the turn before the press and on turn 1; forecast first, one
+  process, root before and after, no profile to root, stop under 1,500 MB; (5) on paper only: what record could tell the drawer's backlog from another cause
+  for the 8 s with no callback, and its cost; (6) the line in lights.ts is not mine; (7) where B6597 differs from my mail, my mail stands, say which first;
+  (8) mail about 6:00 PM. B6629 (5:31 PM), STATED: the engine's owner's trial scratch/engine-lobby-warm, tip e705dfa18, named for a cast after this reading:
+  one load with nobody pressing and one press, by my reader; say the build's cost on root first.
+THE LINES (committed with these words): a13.mjs = a11.mjs (no profiler) and page hooks that only read (diff b6301/q25/a13_against_a11.diff.txt):
+  three's own program objects are caught as three puts them into its maps (an object with a string cacheKey and a number usedTimes); each scene is caught as
+  three keys its render state by it. At the press (before the click: the lobby, the turn before the press) and at the end of the callbacks of turns 0 to 6:
+  for each program its id, name, usedTimes, living or not, and the reader's text key; for each scene the lights walked as three walks them (a light under a
+  hidden parent is not counted; layers are not read): how many of each kind, how many with castShadow, how many with strength over 0. The keys themselves are
+  read once at the end. Written to /dev/shm/b6547/a13_K1.keys.json. No value is written into any object of the page. seq25.sh.txt: as seq23 (my floors
+  kept: no press under 1,720 MB free, killed at 1,600; over the lead's 1,500).
+WHAT THE HOOKS COST: every Map.set and WeakMap.set of the page passes one more test; the walk and the list are made 8 times. The TIMES of this press are not
+  for comparing with the 16.
+FORECAST:
+  K1  67 programs caught before the press, all living. Trust 7 in 10.
+  K2  On turn 1 two more programs named MeshDepthMaterial, with three keys that differ from the keys of the two earlier ones of the same text; the two
+      earlier ones still living. That is way (i), the key differed. Trust 7 in 10. (By file the shared depth material is never let go; STATED.)
+  K3  The fields that differ are among the counts of lights and of lights that cast shadows, and the walk of the scene shows a different count of
+      lights that cast shadows at the press and at the end of turn 1. Trust 6 in 10.

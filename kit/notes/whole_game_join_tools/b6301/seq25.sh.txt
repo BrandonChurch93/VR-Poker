@@ -1,0 +1,24 @@
+#!/bin/bash
+# B6619 (4): one press on the tip, read only: a13.mjs (a11.mjs and: three own programs with cacheKey and usedTimes, the lights of each scene, at the press and at the end of turns 0 to 6). No profiler, no profile; the reading goes to /dev/shm.
+# One browser. No press under 1,720 MB of root; killed at 1,600.
+cd /home/user/workspace/VR-Poker
+L=/tmp/b6301/seq25.log; S=/dev/shm/b6467; P=/dev/shm/b6547; K=/home/user/workspace/VR-Poker-hb/kit/notes/whole_game_join_tools/b6301
+TIP=0743e0b4e5e8990add0835022de9bcdd1b7c9ec5
+now() { TZ=America/Boise date '+%-I:%M:%S %p MT'; }
+free_mb() { df -m / | tail -1 | awk '{print $4}'; }
+[ "$(git rev-parse HEAD)" = "$TIP" ] || { echo "NOT BEGUN: head is not the tip" >> $L; exit 1; }
+[ "$(git status --short | wc -l)" = "0" ] || { echo "NOT BEGUN: status not 0" >> $L; exit 1; }
+f=$(free_mb); [ "$f" -lt 1720 ] && { echo "NOT BEGUN (root $f MB under 1,720) $(now)" >> $L; exit 1; }
+echo "START $(now) root $f MB a13 $(sha256sum $K/a13.mjs | cut -c1-16) notes head $(git -C /home/user/workspace/VR-Poker-hb rev-parse HEAD) notes status $(git -C /home/user/workspace/VR-Poker-hb status --short | wc -l)" >> $L
+n0=$(find dist -type f | wc -l); mkdir -p $S $P
+cp dist.stamp.json $S/stamp_KEEP.json && mv dist $S/dist_KEEP
+npm run build > /tmp/b6301/build21_TIP.log 2>&1; echo "build TIP plain exit $? $(now) head $(git rev-parse HEAD) status $(git status --short | wc -l) stamp $(tr -d '\n' < dist.stamp.json | cut -c1-190)" >> $L
+f=$(free_mb)
+if [ "$f" -ge 1720 ]; then sleep 10; b=$(now)
+  node $K/a13.mjs rough 12 K1 plain > /tmp/b6301/out_q25_K1.txt 2>&1 & pid=$!
+  while kill -0 $pid 2>/dev/null; do if [ "$(free_mb)" -lt 1600 ]; then kill $pid; echo "KILLED (root under 1,600) $(now)" >> $L; fi; sleep 2; done
+  wait $pid; x=$?
+  echo "PRESS K1 TIP exit $x begun $b ended $(now) head $(git rev-parse HEAD | cut -c1-8) status $(git status --short | wc -l) root at start $f MB" >> $L
+else echo "NOT BEGUN press (root $f MB under 1,720) $(now)" >> $L; fi
+rm -rf dist; mv $S/dist_KEEP dist && cp $S/stamp_KEEP.json dist.stamp.json && rm -f $S/stamp_KEEP.json
+echo "TIP BACK $(now) head $(git rev-parse HEAD) status $(git status --short | wc -l) index $(sha256sum dist/index.html | cut -c1-16) files $(find dist -type f | wc -l) of $n0 root $(free_mb) MB" >> $L

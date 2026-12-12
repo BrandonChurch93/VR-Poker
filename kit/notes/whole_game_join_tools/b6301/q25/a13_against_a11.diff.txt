@@ -1,0 +1,32 @@
+19c19
+<   window.requestAnimationFrame = (cb) => raf0((ts) => { const t0 = performance.now(); if (state.cb0[state.frames] === undefined) state.cb0[state.frames] = t0; try { return cb(ts); } finally { const t1 = performance.now
+---
+>   window.requestAnimationFrame = (cb) => raf0((ts) => { const t0 = performance.now(); if (state.cb0[state.frames] === undefined) state.cb0[state.frames] = t0; try { return cb(ts); } finally { const t1 = performance.now
+20a21,33
+>   // --- B6619 (4), read only: three's own program objects are caught as they are put into three's maps (an object with a string cacheKey and a number
+>   // usedTimes), each scene as three keys its render state by it; nothing of the page is changed, no value is written into any of its objects.
+>   state.progs13 = []; state.scenes13 = []; state.snaps13 = {};
+>   try {
+>     const seenP = new WeakSet(), seenS = new WeakSet();
+>     const ms13 = Map.prototype.set; Map.prototype.set = function (k, v) { try { if (v !== null && typeof v === "object" && typeof v.cacheKey === "string" && typeof v.usedTimes === "number" && !seenP.has(v)) { seenP.add
+>     const ws13 = WeakMap.prototype.set; WeakMap.prototype.set = function (k, v) { try { if (k !== null && typeof k === "object" && k.isScene === true && !seenS.has(k)) { seenS.add(k); if (state.scenes13.length < 12) st
+>     const walk = (o, c, vis) => { if (!o) return; const v = vis && o.visible !== false; if (o.isLight === true) { const k = o.isSpotLight ? "spot" : o.isPointLight ? "point" : o.isDirectionalLight ? "dir" : o.isHemisph
+>     state.snap13 = (at) => { const turn = state.frames - state.framesAtPress; if (at === "turn-end" && (state.press < 0 || turn > 6)) return;
+>       const progs = state.progs13.map((e) => { const p = e.p; const rec = p.program && state.recOf ? state.recOf.get(p.program) : null; return { id: p.id, name: p.name, used: p.usedTimes, alive: p.program !== undefined
+>       const lights = state.scenes13.map((sc) => { const c = { all: 0, cast: 0, lit: 0, hidden: 0, list: [], children: sc.children ? sc.children.length : -1 }; walk(sc, c, true); return c; });
+>       state.snaps13[at === "turn-end" ? "turn" + turn : at] = { t: performance.now(), frame: state.frames, turn, progs, lights }; };
+>   } catch (e) { state.err13 = "hooks: " + String(e).slice(0, 200); }
+44c57
+<         state.links.push(rec); recOf.set(a[0], rec);
+---
+>         state.links.push(rec); recOf.set(a[0], rec); state.recOf = recOf;
+165c178
+<   await page.evaluate(() => { const s = window.__b4561; s.framesAtPress = s.frames; s.press = performance.now(); document.querySelector("#sit").click(); });
+---
+>   await page.evaluate(() => { const s = window.__b4561; try { s.snap13("press"); } catch (e) { s.err13 = "press snap: " + String(e).slice(0, 200); } s.framesAtPress = s.frames; s.press = performance.now(); document.que
+172a186,190
+>   { // B6619 (4): three's own programs (cacheKey, usedTimes, living or not) and the lights of each scene, as kept by the page hooks below; to /dev/shm, not to root
+>     const k13 = await page.evaluate(() => { const s = window.__b4561; return { keys: s.progs13.map((e) => e.p.cacheKey), made: s.progs13.map((e) => ({ at: e.at, frame: e.frame })), snaps: s.snaps13, scenes: s.scenes13.
+>     const { writeFileSync } = await import("node:fs"); writeFileSync(`/dev/shm/b6547/a13_${process.argv[4] || "K"}.keys.json`, JSON.stringify(k13));
+>     out(`K-PRINT ${tier}: three programs caught ${k13.keys.length}; scenes caught ${k13.scenes}; snapshots ${Object.keys(k13.snaps).join(" ")}; hook error ${k13.err}`);
+>   }
