@@ -3342,3 +3342,27 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
 - Readers of this line since 7:55 AM (all new files, by sum):
   OD 68c35a4e3, OE c1580802a, OF 33b53df28, OG 366f6a53a, OH
   8a8cc43aa, OI b5ad99a7c; run scripts /dev/shm/s1/o{d..i}.sh.
+
+## Note of 8:26 AM MT Dec 12
+
+- Read OJ written (item 218): HIS reader shape_normals.py on the
+  heads of record at the join's laugh (film 799; 28.0; 501 over
+  20; rough 444; 32.77; 309) and rough at the 0.5 face (444;
+  28.45; 276). Six cells, all held. Tally 766 cells, 175 not
+  held, 5 not judged. NOT YET MAILED at this note.
+- TWO MISSES OF MINE to say first in the next mail: (1) forecast
+  OJ said his reader had not been run on rough: WRONG; his record
+  shape_normals_at_the_laugh_and_the_blink.json holds film and
+  rough at laughPeak (jawOpen 0.5). (2) the 8:21 AM mail gave the
+  two faces as new; my paper of Dec 9 ("The sum (3:44 PM MT)" in
+  the B6551 paper) already holds "F1.33's peak (14 shapes)" =
+  the join's face in the box (28.00; 501; rows in all 14: 13.73).
+- BY FILE: his record says its laughPeak is the faces' owner's
+  at fcd7ef3a6 (live.ts, pulse jawOpen 0.50, mouthUpperUp 0.0);
+  the join's live.ts went to jawOpen 0.60, mouthUpperUp 0.25 at
+  a62fce9cb (2:20 AM MT Dec 7, B2312 (5b)) and the hold took them
+  at 2d2347943 (7:26 PM MT Dec 8). Which the row B2266 (5) means
+  is the lead's to say.
+- LESSON: before a forecast says "his records hold none", seek
+  his records (rg for the reader's name in json outside my
+  folder) AND my own older paper (rg the face's weights).

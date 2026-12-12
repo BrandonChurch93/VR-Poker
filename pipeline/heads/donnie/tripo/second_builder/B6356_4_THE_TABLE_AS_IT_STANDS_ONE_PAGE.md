@@ -4110,6 +4110,107 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   Read against his records: none holds these. Why: NOT READ. No
   cause supposed. Nothing MET; no set picked or offered.
 - Tally: 760 cells, 175 not held, 5 not judged.
+218. Added 8:26 AM MT Dec 12: read OJ (run 8:23 AM by its log;
+  forecast eb760770e pushed first).
+  By HIS READER (the first builder's shape_normals.py at
+  2138a2829, the reader the row B2266 (5) names, not changed by
+  me, run with --shapes as my record b6635 was) on the HEADS'
+  files of record, NOT FITTED, NO head file made, NO draw. No
+  reader of mine. Three records b6437/b6945_his_reader_shape_
+  normals_at_{the_joins_laugh_hold_1_jaw_1_on_film_ecafd11e,
+  his_tools_laughs_peak_on_rough_0ede6f9a,the_joins_laugh_hold_1_
+  jaw_1_on_rough_0ede6f9a}.json. ONE start, inside its bound of 10
+  minutes (under 1 by its log); disk / at its start 2,970 MB.
+  Heads read back: ecafd11e 0ede6f9a 13409779. Its log of errors
+  holds one warning, three times (line 47, invalid value in a
+  divide), and nothing else; what points that touches NOT READ.
+  The join's laugh at hold 1, jaw 1, as forecast OI says I read it
+  by file: jawOpen 0.6, mouthSmile 1, cheekSquint 0.75,
+  mouthLowerDown 1, mouthUpperUp 0.25, the three brows. The face
+  of my reads NZ to OH: jawOpen 0.5, no mouthUpperUp. What values
+  ls.hold and ls.jaw take on the page: NOT READ.
+  His reader, in the lips' box (points the face moves; mean off;
+  over 5, 10, 20, 30 degrees; largest):
+  - film ecafd11e, TIER film, the join's laugh: 799; 28.0; 772,
+    715, 501, 244; 110.6. (The face of my reads, record b6635:
+    799; 27.62; 768, 717, 451, 239; 137.7.)
+  - rough 0ede6f9a, TIER rough, the face of my reads: 444; 28.45;
+    428, 396, 276, 177; 116.9.
+  - rough, the join's laugh: 444; 32.77; 428, 404, 309, 191;
+    161.7.
+  His reader, all of the head (points; mean off; over 20):
+  - film, the join's laugh: 9,650; 14.4; 2,376. (Record b6635:
+    9,637; 13.31; 2,117.)
+  - rough, the face of my reads: 3,691; 12.66; 781.
+  - rough, the join's laugh: 3,694; 14.07; 898.
+  Shapes in the file and shapes that carry a NORMAL: film 67 and
+  0; rough 57 and 0; of the faces' shapes (12, 10, 12) none.
+  OJ1 HELD (799; 28.0; 501). OJ2 HELD (444; 28.45). OJ3 HELD (444;
+  32.77; 309). OJ4 HELD (none of 12, 10, 12). OJ5 HELD (14.4 over
+  13.31). OJ6 HELD (244 over 239).
+  So by his reader alone: (1) his reader says what my reader said
+  in reads OF and OI at these three: same points, same mean, same
+  count over 20. (2) On the heads of record the row B2266 (5)'s
+  reading is 27.62 and 451 of 799 at the face of my reads and
+  28.0 and 501 of 799 at the join's laugh at both 1; the bar is 5
+  or less and 5 in 100 or fewer (39.95 of 799); neither is near
+  it. (3) Rough reads further off than film in the box by mean at
+  both faces; the bar is on film alone.
+  This turns no part of the row B2266 (5); which face that row
+  means is not mine to say. No file but the three reports was
+  written; nothing here is a fit of a head, a draw or a px; no
+  plan of a mend; no weight, row, way, face or set is picked or
+  offered.
+  A MISS OF MINE, said first in the next mail: forecast OJ says
+  the bar's own reader "has not been run at that face, nor on
+  rough at either". WRONG by file. His record shape_normals_at_
+  the_laugh_and_the_blink.json (pipeline/heads/donnie/tripo; last
+  commit e9598e124, 4:59 PM MT Dec 8) holds, by his reader, film
+  ecafd11e AND rough 0ede6f9a at "laughPeak" (jawOpen 0.5,
+  mouthUpperUp 0.0): rough in the box 444; 28.45; over 20 at 276,
+  over 30 at 177: OJ2's numbers to the digit. Sought after the
+  run, not before; it should have been sought before.
+  A SECOND, of the mail of 8:21 AM: it gave the two faces as new
+  BY FILE. My own paper of Dec 9 (this file, "The sum (3:44 PM
+  MT)") already holds both on film: "his laugh's peak (jaw 0.5)"
+  717 / 451 / 239; 27.62, and "F1.33's peak (14 shapes)" (jawOpen
+  0.6, mouthUpperUp 0.25, the rest the same, with eyeBlink 0.067
+  and the eyeLooks) 715 / 501 / 244; 28.00; rows in all 14: 13.73,
+  140 over 20. Read OI's and OJ's box numbers at the join's laugh
+  equal those. So the join's face was not new to my paper.
+  BY FILE, read after the run (read only; no fetch):
+  - His record's own words: "laughPeak is the faces' owner's as he
+    has it at fcd7ef3a6e753480792e5d6d3a81901d64cf926b (STATED by
+    him 1:29 AM MT Dec 7; read from that commit's
+    src/faces/live.ts, hold plus pulse)".
+  - fcd7ef3a6 (1:07 AM MT Dec 7; an ancestor of the join's tip
+    0743e0b4e) src/faces/live.ts lines 817 to 850: Donnie's hold
+    has no jawOpen and no mouthUpperUp; pulse jawOpen 0.50,
+    mouthUpperUp 0.0; its comment: "B819 (2) / B2266 (1): peak
+    matches Donnie head builder's Preset A (jawOpen 0.5,
+    mouthSmile 1.0, cheekSquint 0.75, mouthLowerDown 1.0,
+    mouthUpperUp 0.0)".
+  - The join's tip, lines 892 to 895, its comment: "B819 (2) /
+    B2266 (1) / B2307 (4) / B2312 (5)(b) / B4383 (1) / B4405 (b):
+    peak matches m23 middle cell (jawOpen 0.60, mouthUpperUp 0.25,
+    mouthSmile 1.0, cheekSquint 0.75, mouthLowerDown 1.0)"; pulse
+    jawOpen 0.0.
+  - By git log -S on that file in the join's tree: the peak went
+    to jawOpen 0.60 and mouthUpperUp 0.25 at a62fce9cb (2:20 AM MT
+    Dec 7, "B2312 (5b)"); the hold took jawOpen 0.60 and
+    mouthUpperUp 0.22 at 2d2347943 (7:26 PM MT Dec 8, "B4383 (1) /
+    B4405 (b)").
+  So by file: the row B2266 (5)'s standing reading (27.62) is at
+  the face the faces' owner had at fcd7ef3a6; the join's tip lays
+  another, since a62fce9cb. I still do not say which the row
+  means; that is the lead's.
+  Read against his records: OJ2 equals his record to the digit
+  (rough at laughPeak); his record holds film at laughPeak (27.62;
+  451) as b6635 does; no record of his that I found (rg for
+  shape_normals.py in json outside my folder: 2 files) holds the
+  join's face on either head. Why: NOT READ. No cause supposed.
+  Nothing MET; no set picked or offered.
+- Tally: 766 cells, 175 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
