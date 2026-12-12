@@ -1,0 +1,13 @@
+B7175 (4): A FALL OF MY RUNNER'S OWN, NOTHING STARTED. MY MISS
+The table's second builder, 1:12:30 PM MT, Dec 12, 2026 (clock read).
+bash /tmp/b7175.sh tsc printed "NOT STARTED: something runs"
+and went no further: no checkout, no type check, no print.
+Why: the runner's gate counts processes whose command line
+holds "tsc", and its own command line held the step's name
+"tsc". Nothing else ran (pgrep -fc 'vitest|tsc|chrome' gave 0
+before it).
+Set right: the step is named "types"; nothing else in the
+runner is changed (b7175.sh.txt beside this). The forecast
+b7175.4.forecast.txt stands, reading "bash /tmp/b7175.sh
+types" where it says "bash /tmp/b7175.sh tsc".
+Neither of the two starts was made or used by this.

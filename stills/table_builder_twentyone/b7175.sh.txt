@@ -1,5 +1,5 @@
 #!/bin/bash
-# /tmp/b7175.sh <tsc|2|3> [bound s]   UNDER B7175 (4): the scratch trial (a8) 72216020 ((a4)'s 12 lines on the top, no bow). tsc: the type check alone (bound 280 s), not a start of the two. 2, 3: at the most TWO starts, one at a time: the probe zz_tipnot as it was run for B7170 (sha256 b6f0a9ad...), every way of Donnie's fan in the night, seed 2 (bound 135 s) then seed 3 (bound 165 s). No retry.
+# /tmp/b7175.sh <types|2|3> [bound s]   UNDER B7175 (4): the scratch trial (a8) 72216020 ((a4)'s 12 lines on the top, no bow). types: the type check alone (bound 280 s), not a start of the two. 2, 3: at the most TWO starts, one at a time: the probe zz_tipnot as it was run for B7170 (sha256 b6f0a9ad...), every way of Donnie's fan in the night, seed 2 (bound 135 s) then seed 3 (bound 165 s). No retry.
 # No start under 1,640 MB available or under 2,000 MB free on /; a run is stopped under 1,600 MB available and
 # at its bound; a run cut is NOT REPORTED.
 cd /home/user/workspace/VR-Poker || exit 9
@@ -40,10 +40,10 @@ probe() { # <tag> <probe> <raw> <limit> [VAR=value ...]
 [ "$(pgrep -fc 'still-file|still-strip|flat-file|chrome|vitest|tsc')" = 0 ] || { echo "NOT STARTED: something runs"; exit 6; }
 H=72216020e0bc411bb94adf5055831f0e3708d7e1   # scratch trial (a8) (twentyone/scratch-a8-b7175-on-0743)
 case "$1" in
-  tsc) N=tsc; B=${2:-280} ;;
+  types) N=tsc; B=${2:-280} ;;
   2) N=2; B=${2:-135} ;;
   3) N=3; B=${2:-165} ;;
-  *) echo "say tsc, 2 or 3"; exit 6 ;;
+  *) echo "say types, 2 or 3"; exit 6 ;;
 esac
 S=$(echo $H | cut -c1-8)
 git checkout -q --detach $H || exit 8; echo "TREE $(git rev-parse HEAD) at $(now)"
