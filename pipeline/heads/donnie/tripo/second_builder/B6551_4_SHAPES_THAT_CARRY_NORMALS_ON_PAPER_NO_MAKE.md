@@ -11125,3 +11125,48 @@ Read against his records: none holds these (rg at read NS for the
 keys furtherOff outside my folder: 0 files). Why: NOT READ. No
 cause supposed. Nothing MET; no set picked or offered.
 - Tally: 709 cells, 157 not held, 5 not judged.
+
+### Forecast OB, written 7:29 AM MT Dec 12, before the run (B6945 (2))
+
+By sum on paper, NOT FITTED, by two readers of mine, neither
+changed: read OA's (c83db6036; every frame of the join's 170
+line files, tip 0743e0b4e, parted by the greatest weight of a
+row standing at the point) and read NZ's (a5232df93; the one
+face, his laugh's peak, weights as forecast NZ names them), each
+with --knots 0.5,99 in place of 0.5,2: TWO ROWS then stand
+knotted at 0.5 times the shape's mean standing weight and at
+weight 1 (99 times the mean is held to 1 for every shape; the
+records' lists "held to 1" will name every shape with a mean).
+Run script /dev/shm/s1/ob.sh. NO head file made, no draw. ONE
+start: four runs, one after the other, a row on every shape:
+every frame --times 1,2, film ecafd11e (67) then rough 0ede6f9a
+(57); the face --times 0.25,0.5,1,2, film then rough. Its bound:
+25 minutes for the whole start (read OA took 10, read NZ under
+1); by B6945 (4), if it ends by the bound alone it may go once
+more at 37.5 minutes. Disk / at the start is printed first.
+Read: whether TWO ROWS with the upper knot at weight 1 read as
+SCALED where a row stands over 0.75 and at his laugh's peak, and
+what they read under it. Sums in memory; no file holds them; no
+plan of a mend; no weight, row or set is picked or offered.
+
+- OB1 (a CHECK against read OA's and read NZ's records): every
+  frame, film: further off SCALED 351,693, one row at 1 217,985;
+  mean off 4.723, 4.112; in the part over 0.75 SCALED's mean off
+  4.936. Rough: 318,406, 174,884; 5.665, 4.918; 6.223. The face:
+  film SCALED 11.52, MADE 11.39; rough 16.5, 16.36.
+- OB2 (a GUESS): every frame, film: the mean off under TWO ROWS
+  knotted at 1 lies between 3.54 (TWO ROWS knotted at 2 times
+  the mean, read NY) and 4.112 (one row at 1).
+- OB3 (a GUESS): every frame, film, the part over 0.75: the mean
+  off under TWO ROWS knotted at 1 is under SCALED's 4.936.
+- OB4 (a GUESS): the face, film: the mean off under TWO ROWS
+  knotted at 1 is under SCALED's 11.52.
+- OB5 (a GUESS): the face, film: it is not under MADE's 11.39.
+- OB6 (a GUESS): every frame, film: further off under TWO ROWS
+  knotted at 1 is under 234,386 (TWO ROWS knotted at 2 times the
+  mean).
+- OB7 (a GUESS): every frame, rough, the part over 0.75: the
+  mean off under TWO ROWS knotted at 1 is under SCALED's 6.223.
+- OB8 (a GUESS): the face, film: TWO ROWS knotted at 1 read a
+  mean over 5 and over 5 in 100 over 20 degrees.
+No cause supposed.
