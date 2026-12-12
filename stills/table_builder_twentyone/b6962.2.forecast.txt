@@ -1,0 +1,83 @@
+B6962 (2): (a2) ON PAPER FIRST: FORECAST AND STOPS, PUSHED BEFORE
+THE TRIAL IS BUILT
+The table's second builder, 5:17 AM MT, Dec 12, 2026 (clock read).
+A forecast is no reading. NOT CAST. Headset: UNKNOWN. A scratch
+trial: not named, not offered, not laid; no test of record written
+or changed; no bar set.
+
+THE FORM (a2): src/scenes/table/draw.ts alone, on the top 0743e0b4.
+Donnie only. On a tick, his cards that stand on a way with the
+same share are one fan: its middle (the mean of their rows, of
+their hand places, of their places on the top's straight way)
+goes (a)'s bowed way round the ball of 100 mm about the middle of
+his eight first and second finger joints; each card stands at its
+own place on the top's straight way, moved by what the middle is
+moved. The turn is the top's. Where the form does not hold (no
+joint found, the middle's hand place outside the ball, its row
+inside it) the cards stand on the top's straight way.
+
+GUARD, SAID HERE TOO: B6962 names "the top's 58.5 mm" as the
+parting's stop. 58.5 mm is the top's widest pair on the way UP
+(tick 4710). On the way DOWN the top itself has 72.6 mm (tick
+5974, b6940.2.spread.out.txt). My paper stands: the stop is a
+pair wider than the top's ON THE SAME TICK by more than 1.0 mm.
+
+THE STOPS (a stop that reads ends the trial: put aside, mailed)
+ S1 a step over the file's 60 mm (its first test red at its line
+    433), or one of 80 mm or more (line 432);
+ S2 a face angle under the file's 90 degrees;
+ S3 a parting wider than the top's on the same tick by more than
+    1.0 mm (read from the draws' prints of the stills, after a
+    start that holds);
+ S4 any other row of the file red: a standing card past 250 mm on
+    its way or 150 mm at an end, a turn over 30 degrees, the
+    drawer keeping something, a card that left a hand moved.
+
+THE ONE START: tests/table.fansteps.test.ts, unchanged, on (a2):
+ NO_COLOR=1 npx vitest run --project unit --reporter=verbose
+  tests/table.fansteps.test.ts     (bash /tmp/b6962.3.sh <hash>)
+ forecast 290 s, bound 362 s; once more at 543 s only if it ends
+ by its bound alone with no reading. Available column read before,
+ at the least and after; no start under 1,640 MB available or
+ 2,000 MB free on /; stopped under 1,600 MB.
+ NOT RUN: a type check of (a2). B6962 does not name one and an
+ unnamed run is asked first (B6666 (1)); so whether (a2) passes
+ the type check is UNKNOWN. I ask for it; I go on without it.
+
+FORECAST FOR THE FILE'S 16 MEASURED LINES (against my print on the
+top, b6951.1.fansteps.0743e0b4.raw.txt)
+ I FORECAST STOP S1. By my sum (b6940.3.a2.sum, pushed c618ece1)
+ (a2)'s largest step on his first way up is 61.055 mm (card.31,
+ tick 4699); the same sum said 0.814 mm too much for (a) there.
+ So: line 1, steps over 60 mm by the table: Donnie 1 to 300, Sal
+ 0, Vince 0; the largest 60.0 to 61.2 mm, Donnie's; none of 80 mm.
+ The file's first test red at line 433, 1 failed and 5 passed,
+ exit 1, and then its lines 2 to 7 are NOT PRINTED. I may be wrong
+ on the better side, as I was for (a) (forecast red, read 59.8).
+ If line 433 holds after all (0 over, the largest 59.0 to 60.0):
+  line 1: counts as the top (71,492 ticks, 622,900 steps, 10,091
+   on a way); the least face angle 92.0, Vince, tick 50488.
+  line 2: standing card on its way Sal 197.5, Vince 99.6, Donnie
+   110 to 135 mm (the top 84.5, (a) 126.0); at an end 81.1, 87.7,
+   70.8 mm.
+  line 5: Sal 96.2, Vince 92.0, Donnie at an end 97.0; Donnie on
+   a way 97.0 to 101.0 degrees (the top 101.0, (a) 97.6); under
+   90 at 0 steps.
+  lines 3, 4, 6 and 7: the top's, letter for letter (the ways'
+   ticks, the world's own places, the turn 26.0 degrees Vince,
+   17.1 for a card that left a hand).
+ Lines 8 to 16 (the other five tests; printed in either case): the
+  top's, letter for letter; the drawer keeps nothing: 0 at ticks
+  4702, 4731, 5011, 5972, 6604, 17920.
+ In all: 13 of 16 lines the top's letter for letter if the first
+ test holds; lines 1, 2 and 5 differ in Donnie's parts.
+
+FORECAST FOR THE PARTING (read later from the stills' draws)
+ The widest pair of his moving cards on each of the twenty ticks:
+ the top's on the same tick to within 0.5 mm (way up 20.2 to 58.5
+ mm, way down 20.0 to 72.6 mm). A card from its own place on the
+ top: up to 96 mm.
+
+NOT THIS TRIAL, the sum only: with a ball of 90 mm the largest
+steps reckon 57.181 (down) and 58.351 mm (up); with 80 mm
+54.543 (down) and 55.678 mm (up). The ball stays 100 mm here, as (a) had it.
