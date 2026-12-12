@@ -1,0 +1,52 @@
+B6877: THE FORECAST, PUSHED BEFORE THE START. Read 1 with read 2 inside.
+Written 1:03:23 AM MT, Dec 12 2026, by the table's second builder. Nothing
+is run yet. Every number MINE, NOT CAST by the first table. Headset:
+UNKNOWN against every second and mm.
+STATE (MEASURED now): HEAD 7a5b884d, 0 changes, 0 zz, 0 running;
+ available column 7177 MB (free -m | awk 'NR==2{print $7}'); disk 10424 MB
+ free on / (df -m / | tail -1 | awk '{print $4}').
+
+THE RUN, ONE START: /tmp/b6877.sh top  (the file is beside this print)
+ On 0743e0b4, detached, 0 changes, the probe tests/zz_tipcard.test.ts
+ laid in untracked and taken out after:
+ ZZ_SEED=2 ZZ_FIRST=31050 ZZ_LAST=31070 ZZ_OUT=<print> NO_COLOR=1
+ npx vitest run --project unit tests/zz_tipcard.test.ts
+ FORECAST 20 s. BOUND 25 s; stopped under 1,600 MB on the available
+ column; not started under 1,640 MB there or under 2,000 MB on /. A
+ run cut by a bound is NOT REPORTED and not run again.
+ The probe's sha256 75cdaf4390d2b512c03e3dc8ef77ac77ef003ed9a163855699c
+ 727c30c3c89d0; it is NOT RUN BEFORE: only its syntax is checked (npx
+ esbuild <file> --loader:.ts=ts --format=esm, exit 0). If it fails of
+ itself, that is the one start gone, and I say so.
+
+WHAT IT READS (rough, the night of seed 2, the whole scene drawn from
+ tick 30987, read on ticks 31050 to 31070; from what is drawn):
+ READ 1. For each finger of Sal's left hand: the bone <finger>_3_L
+  (the joint; man.ts 484 calls these the tips) and the skin of its
+  last joint (the vertices that bone holds by half or more), against
+  every card drawn within 300 mm of his left hold, his own or not:
+  mm from the card's middle plane, + toward the seat's eye (0, 1.2,
+  0.898); whether the foot is inside the card's outline.
+ READ 2. For each two of those cards, 64 points round one's rim
+  against the other's solid.
+ WIDER THAN MY PAPER SAID, and said here first: the skin beside the
+  bone, and every card near the hand beside his five (he may hold
+  the deck in that hand: handsteps.ts line 209, STATED from reading).
+
+WHAT "READS ON THE TOP" WILL MEAN, WRITTEN BEFORE THE RUN
+ FAULT 1 READS: YES if on any tick of 31050 to 31070 skin of the last
+  joint of his SECOND finger lies on both sides of a card's solid
+  with the feet inside its outline (the finger stands through the
+  card). The number: the lesser of the two depths, mm, and the tick.
+  The other four fingers are printed beside and named apart.
+  If the probe finds no skin for that joint: UNKNOWN, not NO.
+ FAULT 2 READS: YES if on any tick the rim of one card has points on
+  both sides of another card's solid with their feet inside its
+  outline. The number: the lesser depth, mm, the tick, the two cards.
+  A NO says only that no rim stands through a card; what the readers'
+  pale strip is would stay UNKNOWN.
+ These are not the readers' px. No picture is made; no bar is set.
+
+THEN, BY B6877: if 1 or 2 reads YES on the top, /tmp/b6877.sh old (the
+ same probe on ab14c7dc, one start, 20 s, bound 25 s). If neither, it
+ is not started and I say so. Nothing else is run.

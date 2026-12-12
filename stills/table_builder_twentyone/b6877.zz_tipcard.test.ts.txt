@@ -1,0 +1,388 @@
+import { writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { clockNumbers, config } from "../src/core/config";
+import { markStandIn } from "../src/core/parts";
+import { createRandom } from "../src/core/random";
+import type { Ctx, FrameInfo, Stage, World } from "../src/core/world";
+import { builtDonnie, builtDonnieState } from "../src/scenes/donnie/built";
+import { joinDonnie } from "../src/scenes/donnie/built/man";
+import { DONNIE } from "../src/scenes/donnie/character";
+import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
+import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
+import { SAL } from "../src/scenes/sal/character";
+import { system as tableSystem } from "../src/scenes/table";
+import { readTheList } from "../src/sound/testing/listread";
+import { fanUpOf, spotOf } from "../src/scenes/table/cards";
+import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
+import { joinVince } from "../src/scenes/vince/built/man";
+import { VINCE } from "../src/scenes/vince/character";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+const bodyFile = (man: string): string => join(repo, "public", "assets", "men", `${man}-body.rough.glb`);
+
+/** The three built men and the table of the rough tier, built into one root as the page builds them. */
+const sceneOf = async () => {
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+  const root = new THREE.Group();
+  const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "rough", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+  stage.scene.add(root);
+  const noStandIn = (): never => {
+    throw new Error("a stand-in was asked for: the built files did not load");
+  };
+  const sal = await builtSal({ standIn: noStandIn, load: () => joinSalFromDisk("rough") })(SAL, stage, ctx);
+  const vince = await builtVince({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("vince"));
+      return joinVince({ config, body: body.scene, animations: body.animations, tier: "rough" });
+    },
+  })(VINCE, stage, ctx);
+  const donnie = await builtDonnie({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("donnie"));
+      return joinDonnie({ config, body: body.scene, animations: body.animations });
+    },
+  })(DONNIE, stage, ctx);
+  expect([builtSalState().drawn, builtVinceState().drawn, builtDonnieState().drawn], "the three men are built").toEqual(["built", "built", "built"]);
+  await tableSystem.build!(stage, ctx);
+  let every: THREE.InstancedMesh | null = null;
+  root.traverse((o) => {
+    if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === "every card") every = o as THREE.InstancedMesh;
+  });
+  expect(every, "the table's one mesh of cards").not.toBeNull();
+  const cards = every! as THREE.InstancedMesh;
+  return {
+    cards,
+    scene3: stage.scene as THREE.Scene,
+    root,
+    draw(world: World, seed: number) {
+      const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed, tier: "rough", diagnostic: "none", captions: false };
+      sal.draw(world, f);
+      vince.draw(world, f);
+      donnie.draw(world, f);
+      tableSystem.draw!(world, f);
+    },
+    dispose() {
+      sal.dispose?.();
+      vince.dispose?.();
+      donnie.dispose?.();
+    },
+  };
+};
+
+// PROBE, never committed (taken out again): A FINGER'S END AGAINST A CARD, AND A CARD'S RIM THROUGH A CARD (the
+// lead's B6877: read 1 with read 2 inside it). The night of ZZ_SEED stepped with nothing drawn to 64 ticks before
+// ZZ_FIRST, then the whole scene drawn at every tick to ZZ_LAST. On every tick from ZZ_FIRST, read from what is
+// drawn (the cards' one mesh; Sal's built body's bones and skin), no src line named beyond the scene's own:
+//  READ 1. For each finger of Sal's left hand: the bone <finger>_3_L (its joint) and the skin of its last joint
+//   (the vertices that bone holds by half or more), against every card drawn within NEAR_M of his left hold:
+//   distance from the card's middle plane, + on the side of the seat's eye; whether the foot is in the outline.
+//   A finger STANDS THROUGH a card when skin of its last joint lies on both sides of the card's solid with the
+//   feet inside its outline.
+//  READ 2. For each two of those cards: 64 points round one's rim against the other's solid. A rim STANDS
+//   THROUGH when points of it lie on both sides of the other's solid with their feet inside its outline.
+const NEAR_M = 0.3;
+const EYE = new THREE.Vector3(0, 1.2, 0.898);
+const FINGERS = ["thumb", "index", "middle", "ring", "little"] as const;
+
+describe("zz tip card", () => {
+  it("a finger's end against a card, a card's rim through a card", async () => {
+    const lines: string[] = [];
+    const out = process.env.ZZ_OUT ?? "/tmp/zz_tipcard.txt";
+    const SEEDN = Number(process.env.ZZ_SEED ?? 2);
+    const first = Number(process.env.ZZ_FIRST ?? 31050);
+    const last = Number(process.env.ZZ_LAST ?? 31070);
+    const read = await readTheList();
+    const scene = await sceneOf();
+    try {
+      const f1 = (n: number) => n.toFixed(1);
+      const f3 = (n: number) => n.toFixed(3);
+      const sal = builtSalState().man as any;
+      const holdO = sal.body.holds.L as THREE.Object3D;
+      const v = new THREE.Vector3();
+      const holdL = (): THREE.Vector3 => {
+        holdO.updateWorldMatrix(true, false);
+        return holdO.getWorldPosition(new THREE.Vector3());
+      };
+      // The cards' one mesh: its shape's box in its own frame.
+      const cm = scene.cards;
+      cm.geometry.computeBoundingBox();
+      const bb = cm.geometry.boundingBox!;
+      const size = bb.getSize(new THREE.Vector3()).toArray();
+      const mid = bb.getCenter(new THREE.Vector3()).toArray();
+      const thin = size.indexOf(Math.min(...size));
+      const ax = [0, 1, 2].filter((i) => i !== thin);
+      const half = size[thin]! / 2;
+      type Card = { id: string; M: THREE.Matrix4; inv: THREE.Matrix4; p: THREE.Vector3; eyeSign: number; scale: number };
+      const drawnCards = (): Card[] => {
+        const o: Card[] = [];
+        const rows = cm.userData.rows as string[];
+        cm.updateWorldMatrix(true, false);
+        for (let r = 0; r < cm.count; r++) {
+          const m = new THREE.Matrix4();
+          cm.getMatrixAt(r, m);
+          const M = new THREE.Matrix4().multiplyMatrices(cm.matrixWorld, m);
+          if (!(Math.abs(M.determinant()) > 1e-12)) continue;
+          const inv = M.clone().invert();
+          const p = new THREE.Vector3(mid[0], mid[1], mid[2]).applyMatrix4(M);
+          const e = EYE.clone().applyMatrix4(inv).toArray();
+          const col = new THREE.Vector3().setFromMatrixColumn(M, thin).length();
+          o.push({ id: String(rows[r]), M, inv, p, eyeSign: e[thin]! - mid[thin]! >= 0 ? 1 : -1, scale: col });
+        }
+        return o;
+      };
+      /** A point against a card: mm from its middle plane (+ toward the seat's eye), and whether its foot is in the outline. */
+      const against = (c: Card, w: THREE.Vector3): { d: number; inside: boolean } => {
+        const l = v.copy(w).applyMatrix4(c.inv).toArray();
+        const inside = ax.every((i) => l[i]! >= bb.min.getComponent(i) && l[i]! <= bb.max.getComponent(i));
+        return { d: (l[thin]! - mid[thin]!) * c.scale * c.eyeSign * 1000, inside };
+      };
+      const halfMm = (c: Card) => half * c.scale * 1000;
+      const rimOf = (c: Card): THREE.Vector3[] => {
+        const o: THREE.Vector3[] = [];
+        const lo = [bb.min.getComponent(ax[0]!), bb.min.getComponent(ax[1]!)];
+        const hi = [bb.max.getComponent(ax[0]!), bb.max.getComponent(ax[1]!)];
+        const put = (a: number, b: number) => {
+          const l = [0, 0, 0];
+          l[thin] = mid[thin]!;
+          l[ax[0]!] = a;
+          l[ax[1]!] = b;
+          o.push(new THREE.Vector3(l[0], l[1], l[2]).applyMatrix4(c.M));
+        };
+        for (let k = 0; k < 16; k++) {
+          const s = k / 16;
+          put(lo[0]! + (hi[0]! - lo[0]!) * s, lo[1]!);
+          put(hi[0]!, lo[1]! + (hi[1]! - lo[1]!) * s);
+          put(hi[0]! - (hi[0]! - lo[0]!) * s, hi[1]!);
+          put(lo[0]!, hi[1]! - (hi[1]! - lo[1]!) * s);
+        }
+        return o;
+      };
+      // Sal's skin: every skinned mesh in the scene and under his own top; his is the one whose middle_3_L is nearest his hold.
+      const skinned = new Set<THREE.SkinnedMesh>();
+      const take = (o: THREE.Object3D) => {
+        if ((o as THREE.SkinnedMesh).isSkinnedMesh) skinned.add(o as THREE.SkinnedMesh);
+      };
+      scene.scene3.traverse(take);
+      let top: THREE.Object3D = holdO;
+      while (top.parent) top = top.parent;
+      top.traverse(take);
+      type Skin = { mesh: THREE.SkinnedMesh; i: number };
+      let salSkel: THREE.Skeleton | null = null;
+      let skelNote = "not chosen";
+      const tips = new Map<string, THREE.Object3D>();
+      let chosen = false;
+      const skins = new Map<string, Skin[]>();
+      const choose = () => {
+        const hold = holdL();
+        let best = Infinity;
+        const seen = new Set<THREE.Skeleton>();
+        for (const m of skinned) {
+          const sk = m.skeleton;
+          if (!sk || seen.has(sk)) continue;
+          seen.add(sk);
+          const b = sk.bones.find((x) => x.name === "middle_3_L");
+          if (!b) continue;
+          b.updateWorldMatrix(true, false);
+          const d = b.getWorldPosition(new THREE.Vector3()).distanceTo(hold);
+          if (d < best) {
+            best = d;
+            salSkel = sk;
+          }
+        }
+        skelNote = `${skinned.size} skinned meshes, ${seen.size} skeletons; Sal's is the one whose middle_3_L is ${f1(best * 1000)} mm from his left hold`;
+        // The joints: of every object of that name in the scene, the one nearest his left hold.
+        for (const f of FINGERS) {
+          let near: THREE.Object3D | null = null;
+          let nd = Infinity;
+          const see = (o: THREE.Object3D) => {
+            if (o.name !== `${f}_3_L`) return;
+            o.updateWorldMatrix(true, false);
+            const d = o.getWorldPosition(new THREE.Vector3()).distanceTo(hold);
+            if (d < nd) {
+              nd = d;
+              near = o;
+            }
+          };
+          scene.scene3.traverse(see);
+          top.traverse(see);
+          if (near) tips.set(f, near);
+        }
+        if (!salSkel) return;
+        const sk = salSkel as THREE.Skeleton;
+        for (const f of FINGERS) {
+          const bi = sk.bones.findIndex((x) => x.name === `${f}_3_L`);
+          if (bi < 0) continue;
+          const list: Skin[] = [];
+          for (const m of skinned) {
+            if (m.skeleton !== sk) continue;
+            const si = m.geometry.attributes.skinIndex as THREE.BufferAttribute | undefined;
+            const sw = m.geometry.attributes.skinWeight as THREE.BufferAttribute | undefined;
+            if (!si || !sw) continue;
+            for (let i = 0; i < si.count; i++) {
+              let w = 0;
+              let all = 0;
+              for (let k = 0; k < 4; k++) {
+                const wk = sw.getComponent(i, k);
+                all += wk;
+                if (si.getComponent(i, k) === bi) w += wk;
+              }
+              if (all > 0 && w / all >= 0.5) list.push({ mesh: m, i });
+            }
+          }
+          skins.set(f, list);
+        }
+      };
+      const base = new THREE.Vector3();
+      const tmp = new THREE.Vector3();
+      const mm = new THREE.Matrix4();
+      const skinAt = (s: Skin): THREE.Vector3 => {
+        const g = s.mesh.geometry;
+        const sk = s.mesh.skeleton;
+        const si = g.attributes.skinIndex as THREE.BufferAttribute;
+        const sw = g.attributes.skinWeight as THREE.BufferAttribute;
+        base.fromBufferAttribute(g.attributes.position as THREE.BufferAttribute, s.i).applyMatrix4(s.mesh.bindMatrix);
+        const o = new THREE.Vector3();
+        let all = 0;
+        for (let k = 0; k < 4; k++) {
+          const w = sw.getComponent(s.i, k);
+          if (!w) continue;
+          const bi = si.getComponent(s.i, k);
+          mm.multiplyMatrices(sk.bones[bi]!.matrixWorld, sk.boneInverses[bi]!);
+          o.addScaledVector(tmp.copy(base).applyMatrix4(mm), w);
+          all += w;
+        }
+        if (all > 0) o.multiplyScalar(1 / all);
+        if (s.mesh.bindMode === "detached") o.applyMatrix4(s.mesh.bindMatrixInverse).applyMatrix4(s.mesh.matrixWorld);
+        return o;
+      };
+
+      const night = startNight({ preset: "night.first", seed: SEEDN, mode: "capture", autoplay: true });
+      const world = night.engine.world as World;
+      const thing = (id: string): any => (world.things.list as any[]).find((t) => t && t.id === id);
+      while (world.tick < first - 64) night.engine.step(1);
+      lines.push(`ZZP HEAD seed ${SEEDN}, ${read.timed}; drawn from tick ${first - 63} to ${last}, read from ${first}; mm; the seat's eye ${EYE.toArray().join(" ")} m; a card's box ${size.map((s) => f3(s * 1000)).join(" x ")} mm, thin axis ${thin}; cards within ${NEAR_M * 1000} mm of Sal's left hold are read`);
+      const before = new Map<string, THREE.Vector3>();
+      let holdBefore: THREE.Vector3 | null = null;
+      let nearBefore = "";
+      const sum1: string[] = [];
+      const sum1any: string[] = [];
+      const sum2: string[] = [];
+      let most1 = { mm: 0, at: 0, what: "none" };
+      let most2 = { mm: 0, at: 0, what: "none" };
+      while (world.tick < last) {
+        night.engine.step(1);
+        const T = world.tick;
+        scene.draw(world, SEEDN);
+        if (T < first - 1) continue;
+        const hold = holdL();
+        const all = drawnCards();
+        const near = all.filter((c) => c.p.distanceTo(hold) <= NEAR_M);
+        if (T < first) {
+          for (const c of all) before.set(c.id, c.p.clone());
+          holdBefore = hold;
+          continue;
+        }
+        if (!chosen) {
+          chosen = true;
+          try {
+            choose();
+          } catch (e) {
+            skelNote = `SKIN NOT READ: ${String(e)}`;
+          }
+          lines.push(`ZZP SKIN ${skelNote}; skin points of the last joint: ${FINGERS.map((f) => `${f} ${skins.get(f)?.length ?? 0}`).join(", ")}; joints found: ${[...tips.keys()].join(" ")}`);
+        }
+        if (salSkel) for (const b of (salSkel as THREE.Skeleton).bones) b.updateWorldMatrix(true, false);
+        for (const o of tips.values()) o.updateWorldMatrix(true, false);
+        const s = (world.men as any).Sal;
+        lines.push(`ZZP T ${T} Sal doing ${s.action}.${s.variant} since ${s.actionSince}; hold L ${hold.toArray().map((x) => f1(x * 1000)).join(" ")} step ${holdBefore ? f3(hold.distanceTo(holdBefore) * 1000) : "none"}; cards drawn ${all.length}, near ${near.length}`);
+        const nearNote = near.map((c) => { const t = thing(c.id); return `${c.id}(${String(t?.data?.seat ?? "-")}|${String(t?.where)}|${String(t?.heldBy)})`; }).sort().join(" ");
+        if (nearNote !== nearBefore) lines.push(`ZZP N ${T} near: ${nearNote}`);
+        nearBefore = nearNote;
+        for (const c of near) {
+          const t = thing(c.id);
+          if (t?.data?.seat !== "Sal") continue;
+          const b = before.get(c.id);
+          lines.push(`ZZP C ${T} ${c.id} spot ${String(spotOf(t))} up ${f3(fanUpOf(t))} at ${c.p.toArray().map((x) => f1(x * 1000)).join(" ")} toHold ${f1(c.p.distanceTo(hold) * 1000)} step ${b ? f3(c.p.distanceTo(b) * 1000) : "none"} toEye ${f1(c.p.distanceTo(EYE) * 1000)}`);
+        }
+        // READ 1
+        for (const f of FINGERS) {
+          const bone = tips.get(f);
+          if (!bone) continue;
+          const joint = bone.getWorldPosition(new THREE.Vector3());
+          const pts = (skins.get(f) ?? []).map(skinAt);
+          const hidden = new Set<number>();
+          const parts: string[] = [];
+          let nearest = { id: "none", d: Infinity, inside: false };
+          for (const c of near) {
+            const j = against(c, joint);
+            if (Math.abs(j.d) < Math.abs(nearest.d) && j.inside) nearest = { id: c.id, d: j.d, inside: j.inside };
+            const h = halfMm(c);
+            let nIn = 0, front = 0, back = 0, maxF = 0, maxB = 0;
+            pts.forEach((p, k) => {
+              const a = against(c, p);
+              if (!a.inside) return;
+              nIn += 1;
+              if (a.d > h) { front += 1; maxF = Math.max(maxF, a.d - h); }
+              if (a.d < -h) { back += 1; maxB = Math.max(maxB, -a.d - h); hidden.add(k); }
+            });
+            if (nIn === 0) continue;
+            const through = front > 0 && back > 0;
+            parts.push(`${c.id}:in ${nIn} front ${front} (+${f3(maxF)}) back ${back} (-${f3(maxB)})${through ? " THROUGH" : ""}`);
+            if (through) {
+              const depth = Math.min(maxF, maxB);
+              sum1any.push(`${T} ${f} ${c.id} ${f3(depth)}`);
+              if (f === "middle") {
+                sum1.push(`${T} ${c.id} ${f3(depth)}`);
+                if (depth > most1.mm) most1 = { mm: depth, at: T, what: `${c.id}: ${front} points before it by ${f3(maxF)} mm at the most, ${back} behind it by ${f3(maxB)} mm` };
+              }
+            }
+          }
+          lines.push(`ZZP F ${T} ${f} joint ${joint.toArray().map((x) => f1(x * 1000)).join(" ")}; joint's nearest card with its foot inside: ${nearest.id}${nearest.id === "none" ? "" : ` plane ${f3(nearest.d)}`}; skin ${pts.length}, of them behind a card's solid with the foot inside ${hidden.size}; ${parts.join(" | ") || "no skin point over a card"}`);
+        }
+        // READ 2
+        const crossing: string[] = [];
+        for (const a of near) {
+          const rim = rimOf(a);
+          for (const b of near) {
+            if (a === b) continue;
+            const h = halfMm(b);
+            let front = 0, back = 0, maxF = 0, maxB = 0;
+            for (const p of rim) {
+              const r = against(b, p);
+              if (!r.inside) continue;
+              if (r.d > h) { front += 1; maxF = Math.max(maxF, r.d - h); }
+              if (r.d < -h) { back += 1; maxB = Math.max(maxB, -r.d - h); }
+            }
+            if (front > 0 && back > 0) {
+              const depth = Math.min(maxF, maxB);
+              crossing.push(`${a.id}>${b.id} front ${front} (+${f3(maxF)}) back ${back} (-${f3(maxB)})`);
+              if (depth > most2.mm) most2 = { mm: depth, at: T, what: `the rim of ${a.id} through ${b.id}: ${front} of 64 points before it by ${f3(maxF)} mm at the most, ${back} behind it by ${f3(maxB)} mm` };
+            }
+          }
+        }
+        lines.push(`ZZP R ${T} rims through a card: ${crossing.length} of ${near.length * (near.length - 1)} ordered pairs${crossing.length ? ": " + crossing.join(" | ") : ""}`);
+        if (crossing.length) sum2.push(`${T}:${crossing.length}`);
+        for (const c of all) before.set(c.id, c.p.clone());
+        holdBefore = hold;
+      }
+      lines.push(`ZZP SUM 1 the second finger (middle_3_L) stands through a card on ${sum1.length} tick-and-card pairs of ticks ${first} to ${last}: ${sum1.join("; ") || "none"}`);
+      lines.push(`ZZP SUM 1 the deepest: ${f3(most1.mm)} mm at tick ${most1.at} (${most1.what})`);
+      lines.push(`ZZP SUM 1 any finger through a card: ${sum1any.length}: ${sum1any.join("; ") || "none"}`);
+      lines.push(`ZZP SUM 2 a card's rim stands through a card on ${sum2.length} of ${last - first + 1} ticks (tick:pairs): ${sum2.join(" ") || "none"}`);
+      lines.push(`ZZP SUM 2 the deepest: ${f3(most2.mm)} mm at tick ${most2.at} (${most2.what})`);
+    } catch (e) {
+      lines.push(`ZZP FAILED: ${String((e as Error)?.stack ?? e)}`);
+      throw e;
+    } finally {
+      for (const l of lines) console.log(l);
+      writeFileSync(out, lines.join("\n") + "\n");
+      scene.dispose();
+    }
+  }, 120000);
+});
