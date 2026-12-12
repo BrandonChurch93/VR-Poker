@@ -1417,3 +1417,16 @@ Why: NOT READ. Nothing MET.
 By pgrep nothing runs. I stop here until your ruling; no mail promised.
 
 SENT 1:52 PM MT Dec 12: three mails on B7200 to /root (1 of 3 high at 1:49 PM, at once on my miss; 2 of 3 low; 3 of 3 high; no picture), delivered. The tips named (6e781a264, 6d973a12b) are the tips before each mail's words were committed.
+
+## B7203: the one mail, two pictures attached
+
+### Mail (148 words by wc -w)
+
+Second builder to the lead, B7203, the one mail. Clock 2:22 PM MT; tip 04b6dd29d.
+MISS FIRST: forecast W3 missed: E3.04 in neither seed 2 nor 5.
+(1) Removed, MB: x|313.4 rr3|44.5 f|62.1 t|179.5 g|47.1 m|109.6 o|13.6 sh|0.3 k|22.7 q|0.4; sum 793.2 (paper pushed first). All ten half-empty; no git tree dirty. (2) None: no script and commit named from paper.
+/dev/shm 3,621 MB before, 2806 now; available 3,521, 4374; root 1,685, 1680. gc.auto 0.
+(5) Second walk, seeds 3 and 1987; preset MY choice: night.later. E3.04 begins at tick 12 in both; in night.first, neither.
+Film start: exit 0, 252.4 s; db9ba1f1; least available 1,694 MB. Stills: /dev/shm/s1/b7203/stills_at_a_line.film.night.later.s3.E3.04.t71.png, same ending t100.png. By eye, whole: NO mark at his mouth's ends; no measure. Attached. Items 267 to 270.
+Guard: none. Why: NOT READ. Nothing MET.
+By pgrep nothing runs. I stop here until your ruling; no mail promised.
