@@ -1,0 +1,44 @@
+The nights on Z133 07307998cb2eca1b0b812caa47e09c7a6c1c002a (B7018 (2), five starts) and the ONE placer reading after them (B7030 (1)). MEASURED, my machine. Read from 6 JSON files of the json reporter.
+
+== nights1_placer: files 1, rows 2, passed 1, failed 1, pending 0
+  failed  tests/ui.placer-budget.test.ts  rows 2 passed 1 failed 1  0.0 s
+     FAILED: B1677 (4) / B1961 (4) ui.step 2.0 ms bar on night.first seeds 2 and 1987 (3 runs, min of worsts + control) ui.step least of 3 worsts stays <= 2.0 ms on night.first seed 2
+       AssertionError: expected 4.311 to be less than or equal to 2
+== nights2_shop_table_world: files 7, rows 121, passed 121, failed 0, pending 0
+  passed  tests/shop.takeoff-night.test.ts  rows 12 passed 12 failed 0  45.9 s
+  passed  tests/shop.takeoff-table.test.ts  rows 18 passed 18 failed 0  73.9 s
+  passed  tests/table.bought.spread.test.ts  rows 79 passed 79 failed 0  8.6 s
+  passed  tests/table.firstcall.test.ts  rows 4 passed 4 failed 0  5.2 s
+  passed  tests/table.refusedkeys.test.ts  rows 3 passed 3 failed 0  2.2 s
+  passed  tests/world.hand.skin.seat.test.ts  rows 3 passed 3 failed 0  21.5 s
+  passed  tests/world.sal.bodymask.whole.test.ts  rows 2 passed 2 failed 0  46.7 s
+== nights3_men: files 4, rows 13, passed 13, failed 0, pending 0
+  passed  tests/men.cuts.test.ts  rows 5 passed 5 failed 0  170.2 s
+  passed  tests/men.headturn.test.ts  rows 2 passed 2 failed 0  200.5 s
+  passed  tests/men.lookstand.test.ts  rows 3 passed 3 failed 0  90.3 s
+  passed  tests/men.rowswhole.test.ts  rows 3 passed 3 failed 0  150.4 s
+== nights4_scene: files 9, rows 63, passed 63, failed 0, pending 0
+  passed  tests/scene.sal.b707-sip-look.test.ts  rows 16 passed 16 failed 0  413.7 s
+  passed  tests/scene.sal.b720-hand-rule.test.ts  rows 5 passed 5 failed 0  42.6 s
+  passed  tests/scene.sal.b798-holdsteps.test.ts  rows 4 passed 4 failed 0  25.8 s
+  passed  tests/scene.sal.b931-gather.test.ts  rows 6 passed 6 failed 0  35.3 s
+  passed  tests/scene.sal.draw-cost.test.ts  rows 5 passed 5 failed 0  262.5 s
+  passed  tests/scene.sal.handsteps.test.ts  rows 10 passed 10 failed 0  73.0 s
+  passed  tests/scene.sal.serve.test.ts  rows 10 passed 10 failed 0  43.0 s
+  passed  tests/scene.sal.sip-glass.test.ts  rows 5 passed 5 failed 0  16.5 s
+  passed  tests/scene.sal.sync-fan.test.ts  rows 2 passed 2 failed 0  13.6 s
+== nights5_faces_hands_join: files 9, rows 16, passed 16, failed 0, pending 0
+  passed  tests/faces.eased-step.test.ts  rows 4 passed 4 failed 0  0.5 s
+  passed  tests/hands.mouse-press.test.ts  rows 5 passed 5 failed 0  41.4 s
+  passed  tests/hands.stroke-calls.test.ts  rows 1 passed 1 failed 0  57.2 s
+  passed  tests/join.oneglass.film.2.test.ts  rows 1 passed 1 failed 0  217.9 s
+  passed  tests/join.oneglass.film.5.test.ts  rows 1 passed 1 failed 0  305.5 s
+  passed  tests/join.oneglass.film.9.test.ts  rows 1 passed 1 failed 0  449.5 s
+  passed  tests/join.oneglass.rough.2.test.ts  rows 1 passed 1 failed 0  207.5 s
+  passed  tests/join.oneglass.rough.5.test.ts  rows 1 passed 1 failed 0  281.6 s
+  passed  tests/join.oneglass.rough.9.test.ts  rows 1 passed 1 failed 0  425.7 s
+== nights6_placer_alone: files 1, rows 2, passed 2, failed 0, pending 0
+  passed  tests/ui.placer-budget.test.ts  rows 2 passed 2 failed 0  0.0 s
+
+SUM of the five starts: files 30, rows 215, passed 214, failed 1 (the placer seed 2 row of start 1: on the list, red by turns, none MET).
+The ONE reading after (nights6_placer_alone, 8:38:59 to 8:39:13 AM MT Dec 12): 2 of 2; seed 2 least 1.55 ms, seed 1987 least 1.011 ms, against 2.0.

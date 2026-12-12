@@ -1,0 +1,8 @@
+BEGIN 7:32:56 AM MT root 1750 MB tip dist files 3913 index 2ae10cca45f9e000
+ON 07307998cb2eca1b0b812caa47e09c7a6c1c002a status 0 dist files 3915 index 20930ce12761110f stamp {  "commit": "07307998cb2eca1b0b812caa47e09c7a6c1c002a",  "changes": "",  "index": "20930ce12761110fbe392fa4b29fc5f854871fb874e33cc7de5814bb7e5066c8", root 1749 MB 7:32:57 AM MT
+START nights2_shop_table_world exit 0 begun 7:32:58 AM MT ended 7:36:37 AM MT secs 219.4990 bound 351 root at start 1749 MB head 07307998 status 0 chrome after 0
+START nights3_men exit 0 begun 7:36:37 AM MT ended 7:46:56 AM MT secs 619.2698 bound 942 root at start 1744 MB head 07307998 status 0 chrome after 0
+START nights4_scene exit 0 begun 7:46:57 AM MT ended 8:02:38 AM MT secs 941.0905 bound 1397 root at start 1744 MB head 07307998 status 0 chrome after 0
+START nights5_faces_hands_join exit 0 begun 8:02:38 AM MT ended 8:35:55 AM MT secs 1996.562 bound 3120 root at start 1744 MB head 07307998 status 0 chrome after 0
+TIP BACK 8:35:57 AM MT head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 status 0 index 2ae10cca45f9e000 files 3913 of 3913 root 1744 MB chrome 0 stopped 0
+END 8:35:57 AM MT

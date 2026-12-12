@@ -1,0 +1,105 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/ui.placer-budget.test.ts > B1677 (4) / B1961 (4) ui.step 2.0 ms bar on night.first seeds 2 and 1987 (3 runs, min of worsts + control) > ui.step least of 3 worsts stays <= 2.0 ms on night.first seed 2
+MEASURED B1961(4) control loop (no game): {
+  ticks: 7200,
+  runs: 3,
+  worstsMs: [ 0.012, 0.018, 0.024 ],
+  leastWorstMs: 0.012,
+  sink: 77749200
+}
+MEASURED B1961(4) ui.step night.first s2 (3 runs): {
+  seed: 2,
+  barMs: 2,
+  worstsMs: [ 8.478, 1.55, 2.249 ],
+  leastWorstMs: 1.55,
+  runs: [
+    {
+      run: 0,
+      ticks: 7200,
+      p50Ms: 0.009,
+      p95Ms: 0.024,
+      p99Ms: 0.29,
+      peakMs: 8.478,
+      peakTick: 3227,
+      over2ms: 1
+    },
+    {
+      run: 1,
+      ticks: 7200,
+      p50Ms: 0.009,
+      p95Ms: 0.018,
+      p99Ms: 0.225,
+      peakMs: 1.55,
+      peakTick: 5382,
+      over2ms: 0
+    },
+    {
+      run: 2,
+      ticks: 7200,
+      p50Ms: 0.009,
+      p95Ms: 0.017,
+      p99Ms: 0.177,
+      peakMs: 2.249,
+      peakTick: 4310,
+      over2ms: 1
+    }
+  ]
+}
+
+stdout | tests/ui.placer-budget.test.ts > B1677 (4) / B1961 (4) ui.step 2.0 ms bar on night.first seeds 2 and 1987 (3 runs, min of worsts + control) > ui.step least of 3 worsts stays <= 2.0 ms on night.first seed 1987
+MEASURED B1961(4) control loop (no game): {
+  ticks: 7200,
+  runs: 3,
+  worstsMs: [ 0.012, 0.018, 0.024 ],
+  leastWorstMs: 0.012,
+  sink: 77749200
+}
+MEASURED B1961(4) ui.step night.first s1987 (3 runs): {
+  seed: 1987,
+  barMs: 2,
+  worstsMs: [ 1.508, 1.011, 2.272 ],
+  leastWorstMs: 1.011,
+  runs: [
+    {
+      run: 0,
+      ticks: 7200,
+      p50Ms: 0.008,
+      p95Ms: 0.019,
+      p99Ms: 0.216,
+      peakMs: 1.508,
+      peakTick: 1298,
+      over2ms: 0
+    },
+    {
+      run: 1,
+      ticks: 7200,
+      p50Ms: 0.005,
+      p95Ms: 0.011,
+      p99Ms: 0.207,
+      peakMs: 1.011,
+      peakTick: 5610,
+      over2ms: 0
+    },
+    {
+      run: 2,
+      ticks: 7200,
+      p50Ms: 0.006,
+      p95Ms: 0.014,
+      p99Ms: 0.185,
+      peakMs: 2.272,
+      peakTick: 4613,
+      over2ms: 1
+    }
+  ]
+}
+
+ ✓  nights  tests/ui.placer-budget.test.ts (2 tests) 8520ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  15:39:01
+   Duration  11.15s (transform 1.91s, setup 0ms, import 2.43s, tests 8.52s, environment 0ms)
+
+JSON report written to /dev/shm/b6986/nights6_placer_alone.json

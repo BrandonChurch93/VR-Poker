@@ -1,0 +1,32 @@
+{
+ "commit": "07307998cb2eca1b0b812caa47e09c7a6c1c002a",
+ "changes": "",
+ "dist_stamp": {
+  "commit": "07307998cb2eca1b0b812caa47e09c7a6c1c002a",
+  "changes": "",
+  "index": "20930ce12761110fbe392fa4b29fc5f854871fb874e33cc7de5814bb7e5066c8",
+  "lobbyStill": true,
+  "made": "Dec 12, 2026, 6:34 AM MT"
+ },
+ "scripts": {
+  "seq33.sh": "f835ef2d8cab6851e923f87b8b0683aae0108f3eab6ea98a9b3ff333e3e8ce1d",
+  "seq34.sh": "913327d99ea42de30da63cd88b4fe06ae11c294fef148c30a135ca7cfd3db740",
+  "seq35.sh": "aa36bd199cbe39e3d635b00f5dfdf7b74189d429138fab37f821ed20dbab1f31"
+ },
+ "forecast_commits": [
+  "723237f6c5d1b411bf1f6b363ef411897a2e256e",
+  "3166c35c574b61da1aea0edc3760abe665c2c947",
+  "36ea1d9033189fe3f8fdf9d991bc9eacf359affe"
+ ],
+ "starts": [
+  "START nights1_placer exit 1 begun 7:31:51 AM MT ended 7:32:03 AM MT secs 12.09427 bound 60 root at start 1749 MB head 07307998 status 0 chrome after 0",
+  "START nights2_shop_table_world exit 0 begun 7:32:58 AM MT ended 7:36:37 AM MT secs 219.4990 bound 351 root at start 1749 MB head 07307998 status 0 chrome after 0",
+  "START nights3_men exit 0 begun 7:36:37 AM MT ended 7:46:56 AM MT secs 619.2698 bound 942 root at start 1744 MB head 07307998 status 0 chrome after 0",
+  "START nights4_scene exit 0 begun 7:46:57 AM MT ended 8:02:38 AM MT secs 941.0905 bound 1397 root at start 1744 MB head 07307998 status 0 chrome after 0",
+  "START nights5_faces_hands_join exit 0 begun 8:02:38 AM MT ended 8:35:55 AM MT secs 1996.562 bound 3120 root at start 1744 MB head 07307998 status 0 chrome after 0",
+  "START nights6_placer_alone exit 0 begun 8:38:59 AM MT ended 8:39:13 AM MT secs 14.08530 bound 60 root at start 1742 MB head 07307998 status 0 chrome after 0"
+ ],
+ "machine": "4 cores, SwiftShader, headless Chrome, no headset",
+ "print": "rows3.07307998.print.txt",
+ "print_sha256": "6074e517a1d15b7f01bbef8ae7d0d32536535ddfdf5e802d3a6c26e75b32789e"
+}
