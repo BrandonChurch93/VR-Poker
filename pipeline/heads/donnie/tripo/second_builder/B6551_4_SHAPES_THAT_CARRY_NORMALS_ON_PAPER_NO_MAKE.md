@@ -3908,3 +3908,51 @@ no draw; TIER film; both NOT FITTED. Forecast:
   degrees: 0 to 60 at each; over 0 at 10 or more of the 14.
 - VJ3: outside the box none differs by over a hundredth of a
   degree at any.
+
+## Each speaking viseme with the jaw at 0.749: the read (6:25 PM MT). VJ1, VJ2, VJ3 held
+
+His reader not changed, my reader of 942c80bc8 not changed;
+forecast at e567858db before the runs; both files read back
+after (ecafd11e, 13409779). Records, 13 of each: b6437/b6635_
+his_reader_shape_normals_at_viseme_*_with_jawopen_0_749_on_
+{film_ecafd11e, scratch_film_13409779}.json and b6437/b6635_
+off_by_point_film_ecafd11e_against_scratch_13409779_at_viseme_
+*_with_jawopen_0_749.json; viseme_aa's row is the widest
+speech face's records above. Read against his records: the
+reader is his; his record holds viseme_aa's face alone of
+these (equal, as above). The jaw's 0.749 under the other 13 is
+MY CHOICE of a weight, not the page's known lay. The table is
+laid from the records by a line of my own, NOT a committed
+reader. TIER film; both NOT FITTED; the scratch a scratch
+file; not a draw; no px read.
+| viseme at 1, jawOpen 0.749 | lips' box of 799: over 10 deg off, ecafd11e | scratch | further off on the scratch by over 1 / 10 / 20 deg | nearer by over 10 deg | largest in the box, ecafd11e | scratch | outside the box within a hundredth |
+|---|---|---|---|---|---|---|---|
+| viseme_PP | 589 | 290 | 116 / 25 / 10 | 247 | 126.3 | 128.6 | 6,179 of 6,179 |
+| viseme_FF | 507 | 214 | 142 / 34 / 11 | 209 | 96.6 | 111.4 | 6,182 of 6,182 |
+| viseme_TH | 630 | 354 | 59 / 6 / 2 | 318 | 151.5 | 151.5 | 6,178 of 6,178 |
+| viseme_DD | 538 | 186 | 48 / 4 / 2 | 316 | 122.1 | 139.0 | 6,180 of 6,180 |
+| viseme_kk | 625 | 299 | 50 / 6 / 2 | 351 | 134.7 | 133.9 | 6,189 of 6,189 |
+| viseme_CH | 693 | 605 | 146 / 24 / 7 | 229 | 114.8 | 113.5 | 6,180 of 6,180 |
+| viseme_SS | 643 | 408 | 160 / 45 / 15 | 225 | 142.3 | 132.0 | 6,250 of 6,250 |
+| viseme_nn | 537 | 100 | 22 / 4 / 0 | 377 | 121.2 | 132.2 | 6,178 of 6,178 |
+| viseme_RR | 664 | 506 | 105 / 16 / 4 | 269 | 108.0 | 97.2 | 6,180 of 6,180 |
+| viseme_aa | 690 | 514 | 74 / 26 / 6 | 311 | 166.2 | 169.0 | 6,210 of 6,210 |
+| viseme_E | 668 | 489 | 114 / 29 / 4 | 247 | 149.0 | 143.6 | 6,264 of 6,264 |
+| viseme_I | 673 | 490 | 154 / 46 / 19 | 215 | 163.5 | 160.2 | 6,335 of 6,335 |
+| viseme_O | 718 | 608 | 104 / 14 / 3 | 266 | 124.3 | 128.7 | 6,185 of 6,185 |
+| viseme_U | 683 | 651 | 154 / 35 / 6 | 220 | 165.8 | 165.8 | 6,185 of 6,185 |
+- VJ1 held: fewer on the scratch at all 14.
+- VJ2 held: further off by over 10 degrees: 4 to 46 points at
+  each (viseme_I the most, 46; viseme_DD and viseme_nn the
+  least, 4); over 0 at all 14.
+- VJ3 held: outside the box none differs at any.
+So with the jaw at that weight the scratch's jawOpen rows take
+points of the box out of "over 10" under every speaking viseme
+and put 4 to 46 further off by over 10 degrees; at 6 of the 14
+the largest in the box reads higher on the scratch (PP, FF,
+DD, nn, aa, O, by the cells above). This calls nothing MET;
+nothing said of how it looks.
+Forecasts in all: 305 cells, 72 not held, 3 not judged.
+A miss of order, a fourth time: "6 of the 14" just above was
+counted by eye from a print and written; a tool counted it in
+the same command after: 6 (PP, FF, DD, nn, aa, O), the same.

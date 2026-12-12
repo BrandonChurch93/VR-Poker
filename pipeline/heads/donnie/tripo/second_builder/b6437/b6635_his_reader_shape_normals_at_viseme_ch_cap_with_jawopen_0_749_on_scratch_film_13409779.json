@@ -1,0 +1,49 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/shape_normals.py",
+ "head": "donnie-head.film.b6609.scratch.glb",
+ "headSha256": "1340977927953863af6c07aabf8b14e294773a14664aee0ca2357195c26ecbe6",
+ "points": 15756,
+ "skinPoints": 10898,
+ "skinTriangles": 18675,
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "shapesInTheFile": 67,
+ "shapesThatCarryANormal": 67,
+ "faces": {
+  "viseme_CH 1 with jawOpen 0.749": {
+   "shapes": {
+    "viseme_CH": 1,
+    "jawOpen": 0.749
+   },
+   "shapesOfTheFaceThatCarryANormalInTheFile": {
+    "viseme_CH": true,
+    "jawOpen": true
+   },
+   "largestTurnOfTheSurfaceDeg": 146.9,
+   "allOfTheHead": {
+    "pointsTheFaceMoves": 6979,
+    "offOver5Deg": 3178,
+    "offOver10Deg": 2133,
+    "offOver20Deg": 1051,
+    "offOver30Deg": 520,
+    "largestOffDeg": 146.8,
+    "meanOffDeg": 9.95,
+    "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 33323.4
+   },
+   "inTheBox": {
+    "pointsTheFaceMoves": 799,
+    "offOver5Deg": 737,
+    "offOver10Deg": 605,
+    "offOver20Deg": 293,
+    "offOver30Deg": 120,
+    "largestOffDeg": 113.5,
+    "meanOffDeg": 20.5,
+    "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 4210.3
+   }
+  }
+ }
+}
