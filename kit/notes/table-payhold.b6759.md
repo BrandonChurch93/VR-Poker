@@ -1573,3 +1573,59 @@ If a line falls it is said as fallen with its number; no cause beyond the print.
   from the least to the most. The same.
 - Because a line of the forecast fell, Vince's call (the third start) is NOT STARTED: that line of work stops
   and I mail (B6917 (5), B6759). Nothing is called MET.
+
+### 36.3 (2): THE PAPER, no start
+A. WHAT THE READ OF 36.2 SAYS (5 stacks, Donnie's call and Vince's ante of seed 1987, scratch 37c5b713):
+- While it rides, the drawn stack is one distance from the giver's hold, 2.0 to 13.5 mm, to the print's 0.1 mm,
+  on all 25 riding ticks of each. On these two payments the drawn stack rides the giver's hold.
+- On the touch tick the giver's hold is 2.0 to 13.5 mm from where the stack lay; the file's own limit is 30 mm.
+- The stack's place is under the hold on all 5 (0.9 to 11.6 mm), and flat 1.3 to 6.9 mm from it.
+- The giver's hold is 129.8 to 173.6 mm from the drawn wrist bone on the riding ticks.
+B. WHAT IT DOES NOT SAY:
+- Nothing of Vince's call (2 stacks): its start was not made (a line of my forecast fell on the start before).
+- Not where a finger or a pad of the DRAWN hand is. The hold is the giver's answer from the move alone (by the
+  men's file: it "reads no world and keeps nothing"); it is a sum of the clip's poses, not a point of the drawn
+  skin. Whether a drawn pad is at the hold on a tick is NOT READ by me.
+- Nothing before the touch or after the let go: the hold is not asked of the giver there.
+- Not whether the namer (`withNamedTouch`) named a touch, a let go or a hold of its own on these two: a namer
+  that names the giver's own and one that names none read alike here.
+- Not the 49 to 63 ticks a stack is drawn off its world place (35.6): that is the world's side.
+- Nothing of seeds 2 and 3, of 058b0574, or of a push that is not held.
+- No bar is MET by it.
+C. BY FILE on 37c5b713: THE LINES THAT MAKE THE FIRST STEP OFF THE PILE COME 4 TICKS AFTER THE TOUCH
+- src/scenes/men/reach.ts line 372: `k` is the clock's ticks a second over the puppet's steps a second, 60
+  over 15: 4 ticks a step.
+- reach.ts line 1264: the touch is `move.actionSince + (touchStep + late) * k` (or the move's first tick if
+  later): a whole step of his clip.
+- reach.ts lines 1286 to 1288: `holdAt(tick)` takes the step `floor((tick - move.actionSince) / k)`; its own
+  words: "On whole steps, as his body is drawn: between two steps the hand stands, and so does what it holds."
+  So the hold is the same on the touch tick and the 3 ticks after it.
+- src/scenes/table/handsteps.ts line 291: `inHold` is where the stack lay less `holdAt(touch)`; line 307: a
+  riding stack is drawn at `holdAt(tick)` plus `inHold`. On the touch and the 3 ticks after it that is where
+  it lay, to the bit; on touch + 4 the hold is the next step's and the stack takes its first step.
+- MEASURED to match: first tick off the pile is touch + 4 on 7 of 7 stacks (35.6); of the riding steps over
+  0.05 mm in the three prints of 35, 0 of 46 are on a tick that is not a multiple of 4 (24, 6 and 16 by awk).
+- By the same file, lines 11 to 14 of its heading: on the step before the let go the hand "stands 51 mm short"
+  of the let-go pose, "its last step with the stack is a shove". MEASURED: the largest drawn step of each of
+  the 7 is on its let-go tick, 50.7 to 55.7 mm.
+D. WHAT A READ OF A FINGER OR PAD POINT AT THE STACK WOULD TAKE (on paper; not started)
+- The points: by the men's file (reach.ts line 354 and lines 383 to 398) a pad is the skin points whose most
+  weight is on the last bone of a finger of the right hand, `(thumb|index|middle|ring|little|pinky)_3_R`. His
+  own helper reads them as drawn (tests/men.reach.helpers.ts lines 200 to 215 gather them; lines 278 to 288
+  bring the skeleton up to the drawing and read each point with `getVertexPosition`), and his rows keep
+  `padTouch` and `padMost` (the nearest pad point to the drawn stack at the touch, and the most over the ride)
+  and `padsUnder` (a pad point under the felt's top between a touch and its let go). Those rows are his, a test
+  of record; NOT READ by me on 37c5b713.
+- In my probe: about 14 lines more, no line of src, no test of record: gather the pad points by that same
+  pattern for ZZ_MAN (said in the probe's own lines, since `PAD` is not exported); on each tick of the span,
+  after the draw, read them; print for each stamped stack the nearest pad point to its drawn place (whole,
+  flat, up, which finger), the nearest pad point to the giver's hold, and the lowest pad point against the
+  felt's top (`TABLE.feltY`).
+- What it would say: on each tick a stack is stamped in the span, to its let go and after, how far the nearest drawn pad is
+  from the stack and from the hold, and whether a pad is under the felt.
+- What it would not say: whether skin and stack cut each other as bodies (the stack is read as its place, a
+  point; its box is not read); a finger that is not a pad; the tracked hand; anything of the look.
+- Cost: the same three starts on 37c5b713, one at a time; 59, 101 and 133 s by today's seconds, and more by
+  the skin read, which I have not timed: I would forecast 65, 108 and 140 s (bounds 81, 135, 175 s). Root 0 MB.
+  Each over ten seconds: not mine to start without the lead's word.
+- Nothing is asked of the men's builder for it; nothing of his is fetched but 37c5b713, already here.
