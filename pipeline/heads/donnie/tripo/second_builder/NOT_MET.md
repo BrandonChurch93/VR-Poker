@@ -5920,3 +5920,7 @@ in full: B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md.
   ecafd11e where a viseme stands in the frame beside its rows
   (141,452 of 147,399 point-frames); no viseme carries a row on it.
   Meets nothing. Forecasts: 403 cells, 100 not held, 4 not judged.
+- 8:29 PM MT Dec 11: smile on with a viseme on: 140,910 of the 141,452
+  further-off point-frames of the scratch 13409779; either alone
+  nearly none. Meets nothing. Forecasts: 406 cells, 101 not held,
+  4 not judged.

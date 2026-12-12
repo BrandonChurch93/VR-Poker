@@ -2378,3 +2378,7 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   (two more runs of the SW reader). The larger record is kept as
   .json.gz (the 32 MB json itself at /dev/shm/s1, not in the repo).
   Forecasts 403 cells, 100 not held, 4 not judged. Next mail 8:44.
+- 8:29 PM MT Dec 11: SV read in the (4) paper and one page item 110;
+  reader by_viseme_from_a_record_of_named_shapes_alone_at_every_
+  weight.py (d5bf618e5; --record R.json[.gz] --out; not to change).
+  Forecasts 406 cells, 101 not held, 4 not judged.

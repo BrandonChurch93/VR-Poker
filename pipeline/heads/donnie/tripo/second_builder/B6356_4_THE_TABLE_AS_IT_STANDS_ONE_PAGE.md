@@ -1147,6 +1147,41 @@ records):
   is NOT READ. I suppose no cause and offer nothing.
 - Tally: 403 cells, 100 not held, 4 not judged.
 
+110. Added 8:29 PM MT: the further-off places by viseme and by whether
+the smile is on (the SV read).
+
+MEASURED, record `b6437/b6704_by_viseme_from_the_record_of_the_five_row_shapes_and_the_visemes_film_ecafd11e_against_scratch_13409779_join_0743e0b4e.json`
+(reader d5bf618e5, run once; it lays nothing: it sums the SX read's
+larger record, film ecafd11e against scratch 13409779, both NOT
+FITTED, TIER film, the five row shapes and the 14 visemes laid
+alone). SMILE ON = the smile or the cheekSquint holds a byte over
+0. Read against his records: none names the scratch.
+
+| the set holds | frames | further off on scratch, all box points | the trial's own, full triangles |
+|---|---|---|---|
+| smile on, a viseme on | 11,883 | 140,910 | 15,179 |
+| smile on, no viseme | 2,768 | 114 | 17 |
+| smile off, a viseme on | 11,992 | 428 | 105 |
+| smile off, no viseme | 2,964 | 0 | 0 |
+| all | 29,607 | 141,452 | 15,301 |
+
+- SV1 HELD: the four cells sum to the SX record's numbers.
+- SV2 HELD: smile on with a viseme on holds 15,179 of the 15,301
+  (99.2 in 100), and 140,910 of the 141,452 over all points.
+- SV3 FELL: where it is the only viseme and the smile is on,
+  viseme_PP holds most of the trial's own on full triangles (2,210
+  in 581 frames); viseme_aa 254 in 505. By 1,000 frames: O 5,177,
+  CH 4,914, PP 3,804, RR 2,956, U 1,402, FF 1,368, SS 1,011, E 709,
+  aa 503, I 457, kk 84, TH 35, DD 34, nn 0. Over all points every
+  one of the 14 holds further-off point-frames there (544 to
+  4,276).
+- A viseme alone with the smile off: 0 further off for 10 of the 14;
+  TH 10, SS 99, E 2, I 23 (jawOpen may stand in those sets).
+- By file, then: neither the scratch's rows alone nor a viseme
+  alone puts points further off; the two together do. Why is NOT
+  READ; I suppose no cause and offer nothing.
+- Tally: 406 cells, 101 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

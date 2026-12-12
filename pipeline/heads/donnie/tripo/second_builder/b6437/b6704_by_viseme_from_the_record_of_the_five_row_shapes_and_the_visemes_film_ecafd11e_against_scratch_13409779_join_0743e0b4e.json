@@ -1,0 +1,497 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/by_viseme_from_a_record_of_named_shapes_alone_at_every_weight.py",
+ "record": "second_builder/b6437/b6704_the_five_row_shapes_and_the_visemes_alone_at_every_weight_the_line_files_hold_film_ecafd11e_against_scratch_13409779_join_0743e0b4e.json.gz",
+ "a": {
+  "file": "donnie-head.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+ },
+ "b": {
+  "file": "donnie-head.film.b6609.scratch.glb",
+  "sha256": "1340977927953863af6c07aabf8b14e294773a14664aee0ca2357195c26ecbe6"
+ },
+ "shapesOfTheRecord": [
+  "jawOpen",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "cheekSquintLeft",
+  "cheekSquintRight",
+  "viseme_PP",
+  "viseme_FF",
+  "viseme_TH",
+  "viseme_DD",
+  "viseme_kk",
+  "viseme_CH",
+  "viseme_SS",
+  "viseme_nn",
+  "viseme_RR",
+  "viseme_aa",
+  "viseme_E",
+  "viseme_I",
+  "viseme_O",
+  "viseme_U"
+ ],
+ "visemes": [
+  "viseme_PP",
+  "viseme_FF",
+  "viseme_TH",
+  "viseme_DD",
+  "viseme_kk",
+  "viseme_CH",
+  "viseme_SS",
+  "viseme_nn",
+  "viseme_RR",
+  "viseme_aa",
+  "viseme_E",
+  "viseme_I",
+  "viseme_O",
+  "viseme_U"
+ ],
+ "smileShapes": [
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "cheekSquintLeft",
+  "cheekSquintRight"
+ ],
+ "allSets": {
+  "sets": 22915,
+  "frames": 29607,
+  "furtherOffOnBAllPoints": 141452,
+  "theTrialsOwnAllPoints": 25762,
+  "furtherOffOnBFullTriangles": 28617,
+  "theTrialsOwnFullTriangles": 15301
+ },
+ "theFourCells": {
+  "smileOnAVisemeOn": {
+   "sets": 11118,
+   "frames": 11883,
+   "furtherOffOnBAllPoints": 140910,
+   "theTrialsOwnAllPoints": 25640,
+   "furtherOffOnBFullTriangles": 28490,
+   "theTrialsOwnFullTriangles": 15179
+  },
+  "smileOnNoViseme": {
+   "sets": 769,
+   "frames": 2768,
+   "furtherOffOnBAllPoints": 114,
+   "theTrialsOwnAllPoints": 17,
+   "furtherOffOnBFullTriangles": 21,
+   "theTrialsOwnFullTriangles": 17
+  },
+  "smileOffAVisemeOn": {
+   "sets": 10919,
+   "frames": 11992,
+   "furtherOffOnBAllPoints": 428,
+   "theTrialsOwnAllPoints": 105,
+   "furtherOffOnBFullTriangles": 106,
+   "theTrialsOwnFullTriangles": 105
+  },
+  "smileOffNoViseme": {
+   "sets": 109,
+   "frames": 2964,
+   "furtherOffOnBAllPoints": 0,
+   "theTrialsOwnAllPoints": 0,
+   "furtherOffOnBFullTriangles": 0,
+   "theTrialsOwnFullTriangles": 0
+  }
+ },
+ "bySetsNumberOfVisemes": {
+  "noViseme": {
+   "sets": 878,
+   "frames": 5732,
+   "furtherOffOnBAllPoints": 114,
+   "theTrialsOwnAllPoints": 17,
+   "furtherOffOnBFullTriangles": 21,
+   "theTrialsOwnFullTriangles": 17
+  },
+  "oneViseme": {
+   "sets": 6708,
+   "frames": 8503,
+   "furtherOffOnBAllPoints": 36600,
+   "theTrialsOwnAllPoints": 8201,
+   "furtherOffOnBFullTriangles": 8784,
+   "theTrialsOwnFullTriangles": 5007
+  },
+  "twoVisemes": {
+   "sets": 15123,
+   "frames": 15166,
+   "furtherOffOnBAllPoints": 103900,
+   "theTrialsOwnAllPoints": 17296,
+   "furtherOffOnBFullTriangles": 19540,
+   "theTrialsOwnFullTriangles": 10099
+  },
+  "threeOrMore": {
+   "sets": 206,
+   "frames": 206,
+   "furtherOffOnBAllPoints": 838,
+   "theTrialsOwnAllPoints": 248,
+   "furtherOffOnBFullTriangles": 272,
+   "theTrialsOwnFullTriangles": 178
+  }
+ },
+ "byViseme": {
+  "viseme_PP": {
+   "whereItIsOn": {
+    "sets": 2177,
+    "frames": 3151,
+    "furtherOffOnBAllPoints": 12217,
+    "theTrialsOwnAllPoints": 4877,
+    "furtherOffOnBFullTriangles": 7748,
+    "theTrialsOwnFullTriangles": 4426
+   },
+   "whereItIsTheOnlyVisemeSmileOn": {
+    "sets": 97,
+    "frames": 581,
+    "furtherOffOnBAllPoints": 3722,
+    "theTrialsOwnAllPoints": 2282,
+    "furtherOffOnBFullTriangles": 3576,
+    "theTrialsOwnFullTriangles": 2210
+   },
+   "whereItIsTheOnlyVisemeSmileOff": {
+    "sets": 59,
+    "frames": 545,
+    "furtherOffOnBAllPoints": 0,
+    "theTrialsOwnAllPoints": 0,
+    "furtherOffOnBFullTriangles": 0,
+    "theTrialsOwnFullTriangles": 0
+   }
+  },
+  "viseme_FF": {
+   "whereItIsOn": {
+    "sets": 823,
+    "frames": 1143,
+    "furtherOffOnBAllPoints": 3498,
+    "theTrialsOwnAllPoints": 1155,
+    "furtherOffOnBFullTriangles": 1310,
+    "theTrialsOwnFullTriangles": 893
+   },
+   "whereItIsTheOnlyVisemeSmileOn": {
+    "sets": 93,
+    "frames": 277,
+    "furtherOffOnBAllPoints": 544,
+    "theTrialsOwnAllPoints": 421,
+    "furtherOffOnBFullTriangles": 482,
+    "theTrialsOwnFullTriangles": 379
+   },
+   "whereItIsTheOnlyVisemeSmileOff": {
+    "sets": 60,
+    "frames": 195,
+    "furtherOffOnBAllPoints": 0,
+    "theTrialsOwnAllPoints": 0,
+    "furtherOffOnBFullTriangles": 0,
+    "theTrialsOwnFullTriangles": 0
+   }
+  },
+  "viseme_TH": {
+   "whereItIsOn": {
+    "sets": 1268,
+    "frames": 1282,
+    "furtherOffOnBAllPoints": 10158,
+    "theTrialsOwnAllPoints": 898,
+    "furtherOffOnBFullTriangles": 392,
+    "theTrialsOwnFullTriangles": 237
+   },
+   "whereItIsTheOnlyVisemeSmileOn": {
+    "sets": 170,
+    "frames": 171,
+    "furtherOffOnBAllPoints": 2387,
+    "theTrialsOwnAllPoints": 217,
+    "furtherOffOnBFullTriangles": 10,
+    "theTrialsOwnFullTriangles": 6
+   },
+   "whereItIsTheOnlyVisemeSmileOff": {
+    "sets": 139,
+    "frames": 150,
+    "furtherOffOnBAllPoints": 10,
+    "theTrialsOwnAllPoints": 0,
+    "furtherOffOnBFullTriangles": 0,
+    "theTrialsOwnFullTriangles": 0
+   }
+  },
+  "viseme_DD": {
+   "whereItIsOn": {
+    "sets": 4144,
+    "frames": 4274,
+    "furtherOffOnBAllPoints": 24667,
+    "theTrialsOwnAllPoints": 3586,
+    "furtherOffOnBFullTriangles": 2168,
+    "theTrialsOwnFullTriangles": 1248
+   },
+   "whereItIsTheOnlyVisemeSmileOn": {
+    "sets": 458,
+    "frames": 474,
+    "furtherOffOnBAllPoints": 3999,
+    "theTrialsOwnAllPoints": 524,
+    "furtherOffOnBFullTriangles": 16,
+    "theTrialsOwnFullTriangles": 16
+   },
+   "whereItIsTheOnlyVisemeSmileOff": {
+    "sets": 392,
+    "frames": 498,
+    "furtherOffOnBAllPoints": 0,
+    "theTrialsOwnAllPoints": 0,
+    "furtherOffOnBFullTriangles": 0,
+    "theTrialsOwnFullTriangles": 0
+   }
+  },
+  "viseme_kk": {
+   "whereItIsOn": {
+    "sets": 1867,
+    "frames": 1878,
+    "furtherOffOnBAllPoints": 18103,
+    "theTrialsOwnAllPoints": 1965,
+    "furtherOffOnBFullTriangles": 1191,
+    "theTrialsOwnFullTriangles": 612
+   },
+   "whereItIsTheOnlyVisemeSmileOn": {
+    "sets": 151,
+    "frames": 154,
+    "furtherOffOnBAllPoints": 2587,
+    "theTrialsOwnAllPoints": 289,
+    "furtherOffOnBFullTriangles": 29,
+    "theTrialsOwnFullTriangles": 13
+   },
+   "whereItIsTheOnlyVisemeSmileOff": {
+    "sets": 141,
+    "frames": 147,
+    "furtherOffOnBAllPoints": 0,
+    "theTrialsOwnAllPoints": 0,
+    "furtherOffOnBFullTriangles": 0,
+    "theTrialsOwnFullTriangles": 0
+   }
+  },
+  "viseme_CH": {
+   "whereItIsOn": {
+    "sets": 528,
+    "frames": 531,
+    "furtherOffOnBAllPoints": 2223,
+    "theTrialsOwnAllPoints": 535,
+    "furtherOffOnBFullTriangles": 662,
+    "theTrialsOwnFullTriangles": 431
+   },
+   "whereItIsTheOnlyVisemeSmileOn": {
+    "sets": 58,
+    "frames": 58,
+    "furtherOffOnBAllPoints": 1191,
+    "theTrialsOwnAllPoints": 355,
+    "furtherOffOnBFullTriangles": 396,
+    "theTrialsOwnFullTriangles": 285
+   },
+   "whereItIsTheOnlyVisemeSmileOff": {
+    "sets": 89,
+    "frames": 90,
+    "furtherOffOnBAllPoints": 0,
+    "theTrialsOwnAllPoints": 0,
+    "furtherOffOnBFullTriangles": 0,
+    "theTrialsOwnFullTriangles": 0
+   }
+  },
+  "viseme_SS": {
+   "whereItIsOn": {
+    "sets": 2575,
+    "frames": 2619,
+    "furtherOffOnBAllPoints": 9565,
+    "theTrialsOwnAllPoints": 1938,
+    "furtherOffOnBFullTriangles": 3025,
+    "theTrialsOwnFullTriangles": 1482
+   },
+   "whereItIsTheOnlyVisemeSmileOn": {
+    "sets": 353,
+    "frames": 361,
+    "furtherOffOnBAllPoints": 1682,
+    "theTrialsOwnAllPoints": 422,
+    "furtherOffOnBFullTriangles": 759,
+    "theTrialsOwnFullTriangles": 365
+   },
+   "whereItIsTheOnlyVisemeSmileOff": {
+    "sets": 290,
+    "frames": 320,
+    "furtherOffOnBAllPoints": 99,
+    "theTrialsOwnAllPoints": 0,
+    "furtherOffOnBFullTriangles": 0,
+    "theTrialsOwnFullTriangles": 0
+   }
+  },
+  "viseme_nn": {
+   "whereItIsOn": {
+    "sets": 4096,
+    "frames": 4177,
+    "furtherOffOnBAllPoints": 28062,
+    "theTrialsOwnAllPoints": 4293,
+    "furtherOffOnBFullTriangles": 3145,
+    "theTrialsOwnFullTriangles": 1609
+   },
+   "whereItIsTheOnlyVisemeSmileOn": {
+    "sets": 456,
+    "frames": 473,
+    "furtherOffOnBAllPoints": 4276,
+    "theTrialsOwnAllPoints": 484,
+    "furtherOffOnBFullTriangles": 0,
+    "theTrialsOwnFullTriangles": 0
+   },
+   "whereItIsTheOnlyVisemeSmileOff": {
+    "sets": 421,
+    "frames": 477,
+    "furtherOffOnBAllPoints": 0,
+    "theTrialsOwnAllPoints": 0,
+    "furtherOffOnBFullTriangles": 0,
+    "theTrialsOwnFullTriangles": 0
+   }
+  },
+  "viseme_RR": {
+   "whereItIsOn": {
+    "sets": 1893,
+    "frames": 1907,
+    "furtherOffOnBAllPoints": 15523,
+    "theTrialsOwnAllPoints": 3215,
+    "furtherOffOnBFullTriangles": 3007,
+    "theTrialsOwnFullTriangles": 2022
+   },
+   "whereItIsTheOnlyVisemeSmileOn": {
+    "sets": 156,
+    "frames": 158,
+    "furtherOffOnBAllPoints": 3038,
+    "theTrialsOwnAllPoints": 818,
+    "furtherOffOnBFullTriangles": 633,
+    "theTrialsOwnFullTriangles": 467
+   },
+   "whereItIsTheOnlyVisemeSmileOff": {
+    "sets": 170,
+    "frames": 180,
+    "furtherOffOnBAllPoints": 0,
+    "theTrialsOwnAllPoints": 0,
+    "furtherOffOnBFullTriangles": 0,
+    "theTrialsOwnFullTriangles": 0
+   }
+  },
+  "viseme_aa": {
+   "whereItIsOn": {
+    "sets": 6143,
+    "frames": 6253,
+    "furtherOffOnBAllPoints": 41260,
+    "theTrialsOwnAllPoints": 6853,
+    "furtherOffOnBFullTriangles": 7784,
+    "theTrialsOwnFullTriangles": 3098
+   },
+   "whereItIsTheOnlyVisemeSmileOn": {
+    "sets": 485,
+    "frames": 505,
+    "furtherOffOnBAllPoints": 3406,
+    "theTrialsOwnAllPoints": 732,
+    "furtherOffOnBFullTriangles": 832,
+    "theTrialsOwnFullTriangles": 254
+   },
+   "whereItIsTheOnlyVisemeSmileOff": {
+    "sets": 471,
+    "frames": 543,
+    "furtherOffOnBAllPoints": 0,
+    "theTrialsOwnAllPoints": 0,
+    "furtherOffOnBFullTriangles": 0,
+    "theTrialsOwnFullTriangles": 0
+   }
+  },
+  "viseme_E": {
+   "whereItIsOn": {
+    "sets": 1778,
+    "frames": 1801,
+    "furtherOffOnBAllPoints": 12762,
+    "theTrialsOwnAllPoints": 1495,
+    "furtherOffOnBFullTriangles": 1359,
+    "theTrialsOwnFullTriangles": 847
+   },
+   "whereItIsTheOnlyVisemeSmileOn": {
+    "sets": 50,
+    "frames": 55,
+    "furtherOffOnBAllPoints": 931,
+    "theTrialsOwnAllPoints": 67,
+    "furtherOffOnBFullTriangles": 59,
+    "theTrialsOwnFullTriangles": 39
+   },
+   "whereItIsTheOnlyVisemeSmileOff": {
+    "sets": 105,
+    "frames": 118,
+    "furtherOffOnBAllPoints": 2,
+    "theTrialsOwnAllPoints": 0,
+    "furtherOffOnBFullTriangles": 0,
+    "theTrialsOwnFullTriangles": 0
+   }
+  },
+  "viseme_I": {
+   "whereItIsOn": {
+    "sets": 6078,
+    "frames": 6191,
+    "furtherOffOnBAllPoints": 23943,
+    "theTrialsOwnAllPoints": 4472,
+    "furtherOffOnBFullTriangles": 5982,
+    "theTrialsOwnFullTriangles": 3251
+   },
+   "whereItIsTheOnlyVisemeSmileOn": {
+    "sets": 533,
+    "frames": 554,
+    "furtherOffOnBAllPoints": 2200,
+    "theTrialsOwnAllPoints": 342,
+    "furtherOffOnBFullTriangles": 552,
+    "theTrialsOwnFullTriangles": 253
+   },
+   "whereItIsTheOnlyVisemeSmileOff": {
+    "sets": 588,
+    "frames": 661,
+    "furtherOffOnBAllPoints": 23,
+    "theTrialsOwnAllPoints": 19,
+    "furtherOffOnBFullTriangles": 19,
+    "theTrialsOwnFullTriangles": 19
+   }
+  },
+  "viseme_O": {
+   "whereItIsOn": {
+    "sets": 1260,
+    "frames": 1276,
+    "furtherOffOnBAllPoints": 17410,
+    "theTrialsOwnAllPoints": 3753,
+    "furtherOffOnBFullTriangles": 4382,
+    "theTrialsOwnFullTriangles": 2314
+   },
+   "whereItIsTheOnlyVisemeSmileOn": {
+    "sets": 61,
+    "frames": 62,
+    "furtherOffOnBAllPoints": 2613,
+    "theTrialsOwnAllPoints": 622,
+    "furtherOffOnBFullTriangles": 666,
+    "theTrialsOwnFullTriangles": 321
+   },
+   "whereItIsTheOnlyVisemeSmileOff": {
+    "sets": 109,
+    "frames": 120,
+    "furtherOffOnBAllPoints": 0,
+    "theTrialsOwnAllPoints": 0,
+    "furtherOffOnBFullTriangles": 0,
+    "theTrialsOwnFullTriangles": 0
+   }
+  },
+  "viseme_U": {
+   "whereItIsOn": {
+    "sets": 2943,
+    "frames": 2971,
+    "furtherOffOnBAllPoints": 27523,
+    "theTrialsOwnAllPoints": 4502,
+    "furtherOffOnBFullTriangles": 6525,
+    "theTrialsOwnFullTriangles": 3269
+   },
+   "whereItIsTheOnlyVisemeSmileOn": {
+    "sets": 271,
+    "frames": 271,
+    "furtherOffOnBAllPoints": 3890,
+    "theTrialsOwnAllPoints": 607,
+    "furtherOffOnBFullTriangles": 755,
+    "theTrialsOwnFullTriangles": 380
+   },
+   "whereItIsTheOnlyVisemeSmileOff": {
+    "sets": 282,
+    "frames": 305,
+    "furtherOffOnBAllPoints": 0,
+    "theTrialsOwnAllPoints": 0,
+    "furtherOffOnBFullTriangles": 0,
+    "theTrialsOwnFullTriangles": 0
+   }
+  }
+ }
+}
