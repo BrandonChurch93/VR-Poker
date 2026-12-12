@@ -1,0 +1,236 @@
+B6753 (2): THE OFFER'S DRAFT FOR e3fcb0cf. A DRAFT FOR THE LEAD'S RULING.
+NOT AN OFFER. NOT SENT TO THE JOINER, TO AN OWNER OR TO ANYONE BUT THE
+LEAD AND THE FIRST TABLE.
+Written 9:25:01 PM MT, Dec 11 2026, read against its prints and mended
+by 9:27:03 PM, by the table's second builder, on paper
+alone: no run, no build, no line written in any tree. Every number is
+MINE, from a print named beside it, and NOT CAST by the first table but
+where his cast of the sums is named. Every second is this machine's.
+Headset: UNKNOWN. All prints are on the branch
+stills/table_builder_twentyone, under stills/table_builder_twentyone/;
+the eight letters after a print are its commit there.
+
+(a) WHAT THE TRIAL CHANGES, BY FILE AND COUNT OF LINES
+ GitHub branch twentyone/scratch-w-b6589, one commit,
+ e3fcb0cf1f671ac58f877b76461af215d4df9ac7, on the line ab14c7dc.
+ MEASURED now by git diff --numstat ab14c7dc e3fcb0cf (no run):
+   22 added,  0 removed  src/core/world.ts               NOT MINE (core)
+   19 added,  0 removed  src/scenes/sal/puppet/system.ts NOT MINE (Sal's)
+   38 added, 10 removed  src/scenes/table/draw.ts        mine
+  204 added,  0 removed  tests/table.cutalone.test.ts    mine, a new file
+ - world.ts: the type LookBefore (the nine fields of a man's look);
+   ManState.lookBefore, optional, null or left out when none is known;
+   null in stillMan.
+ - system.ts, look(): where a look begins, the nine fields as they
+   stand are written to lookBefore before a line of the new look; not
+   written twice on one tick. One look back and no more.
+ - draw.ts: sliceThen(now, tick), exported; holdLThen reads it. On a
+   tick before the look he is in began, he is posed in the look before.
+   The look posed is added to the key of the kept hold.
+ - tests/table.cutalone.test.ts: a row, a card drawn alone against
+   played to.
+ NOT WRITTEN and owed by its owner if this is ever laid: the field's
+   row in src/core/CONTRACT.md. The take's version stands at 1.
+ The lines whole: b6589.trial.lines-not-the-tables.diff.txt and
+   b6589.trial.lines-the-tables.diff.txt (a184213a).
+
+(b) THE MEASURE IT WAS BUILT FOR, ON THE LINE AND ON THE TRIAL
+ What it is: where the table's drawer asks a man's left hold as it was
+ on a tick gone by, how far the hold it poses stands from the hold as
+ it was DRAWN on that tick. Bar: none is set; I print over 0.01 mm.
+ 1. On every tick of a night on which the drawer itself asks such a
+    hold (every tick drawn). Both ways were posed by one probe on the
+    tree of e3fcb0cf: "the line's way" is the trial's reader with the
+    look before left off, as ab14c7dc poses him. It is NOT a run on
+    the tree of ab14c7dc.
+                       ticks    the line's way          the trial
+                       asked    over 0.01  farthest     over  farthest
+    seed 2    Sal        734       12      4.936 mm       1   0.576 mm
+              Vince      300        0      0.000 mm       0   0.000 mm
+              Donnie     369        0      0.000 mm       0   0.000 mm
+    seed 1987 Sal      1,136       24     16.780 mm       2   0.151 mm
+              Vince      615        0      0.000 mm       0   0.000 mm
+              Donnie     699        0      0.000 mm       0   0.000 mm
+    Prints: seed 2 b6621.ways.seed2.w.e3fcb0cf.out.txt (d1e9bc22), run
+    again in b6653.run1.ways.seed2.w.e3fcb0cf.out.txt (4075e401), its
+    70 lines W, LINE and MAN the same to the byte; seed 1987
+    b6653.run2.ways.seed1987.w.e3fcb0cf.out.txt (44dc6a33). Farthest
+    at: line 53848 and 56481; trial 28412 and 116024.
+    So, on these two nights: the trial moves Sal's hold on 11 ticks of
+    71,492 and on 22 of 122,309, each to 0.000 mm; it moves nothing of
+    Vince's or Donnie's; the 1 and the 2 ticks left are off the same
+    on both ways (a line of his begun inside the way; not set back).
+    The first table's cast of the SUMS (his ceb82fe8, STATED) agrees
+    with my hold counts and largest numbers on both nights and differs
+    on Sal's ticks by looks begun (the last part of this paper); the
+    measure itself, Vince's holds and most of Donnie's he did not cast.
+ 2. At the cuts (the hold of T - 1, posed on the tick T of a cut).
+    On the tree of ab14c7dc, probe zz_roads, no line written: the
+    action set back by befores alone (the first scratch's way) 15.739
+    mm, 7 of 41 cuts over (seed 2), and 24.011 mm, 7 of 62 (seed
+    1987); with the nine fields of T - 1 laid in by the probe 0.000
+    mm, 0 cuts. Prints b6561.3.roads.seed2
+    .line.ab14c7dc.out.txt, b6561.3.roads.seed1987.line.ab14c7dc
+    .out.txt (6937bbcf).
+    On e3fcb0cf, probe zz_roadsw, the reader on the WRITTEN field:
+    0.000 mm at 41 of 41 and 62 of 62 cuts. Prints b6589.a-d.roadsw
+    .seed2.w.e3fcb0cf.out.txt, ...seed1987... (52faa288).
+ 3. The control, tests/table.cutalone: 0.00 mm at ticks 31056, 37280
+    and 50964 on the line (b6561.4.cutalone.line.ab14c7dc.raw.txt,
+    510b880e) and on the trial (b6589.b.rows.w.e3fcb0cf.raw.txt,
+    a184213a).
+ WHAT IT DOES NOT DO: it mends neither red table row (60.5 mm, 2 steps
+ over 60 mm at tick 31056, the same on both; (c) 4). WHAT IS LEFT:
+ one look back only (holds with two or more looks begun inside: 0 on
+ the two nights); a line begun inside the way is not set back; the
+ measure does not tell a turn under 0.08 degrees from none
+ (b6621.wayswhy2.seed2.28399.w.e3fcb0cf.out.txt, 368d52ca). Any night
+ but seeds 2 and 1987: UNKNOWN.
+
+(c) THE LIST AS IT STANDS TONIGHT (31 files, and three beside it)
+ The rule of the list and the forecast: b6718.4.forecast.txt (711c87ae).
+ 1. GREEN ON e3fcb0cf TONIGHT: 21 (seconds by the wall)
+    In b6718.4.run.e3fcb0cf.raw.txt (1ead53ed), 8:22 to 8:52 PM: 17
+      men.test 181; scene.sal.head-slice 60; men.headdrawn 883;
+      scene.sal.engine-integration 111; scene.sal.befores-keep 3;
+      men.limit 3; men.tells 6; scene.sal.lifecycle 18;
+      scene.sal.audio-and-perf 15; scene.sal.vr-and-resilience 8;
+      scene.sal.loading 2; scene.vince.loading 2; scene.sal.serve 48;
+      table.steady-alloc 23; table.onedraw 11;
+      table.perf-and-culling 12; shop.cap 189.
+    In b6746.five.raw.txt (bd0a4550), 9:08 to 9:15 PM: 4
+      men.lookstand 94 (3 of 3; the same file green on ab14c7dc in
+      the same print, 94 s, its three measured lines the same to the
+      byte); scene.sal.idle-start 191 (7 of 7); table.serve.promises
+      6 (140 of 140); scene.sal.collar.browser 116 (8 passed and the
+      file's own 1 expected fail of 9).
+ 2. RED ON e3fcb0cf AND ON ab14c7dc ALIKE: 1
+    scene.sal.b707-sip-look: 1 failed, 15 passed, "the longest list of
+    befores ... under the most it may hold (16)", seed 3, Donnie, tick
+    52120, 16 against under 16. Trial: 1ead53ed, 88 s. Line:
+    b6737.two.raw.txt (b29cc6f5), 87 s. The lead's to carry (B6746).
+ 3. GREEN ON e3fcb0cf EARLIER TODAY, NOT RUN SINCE 8:22 PM: 9
+    In b6589.b.rows.w.e3fcb0cf.raw.txt (a184213a), 4:53 PM:
+      scene.sal.slice-keys 4; table.cutalone 28;
+      scene.donnie.mouth-neck 18, -reach 24, -rim 2, -rows 2,
+      -tongue-width 3.
+    In b6589.c.fourrows.w.e3fcb0cf.raw.txt (a184213a), 4:54 PM:
+      table.carryfan 8; table.heldcards 6 (their measured lines the
+      same to the byte as on the line, b6589.c.fourrows.before-after
+      .cmp.txt, a184213a).
+ 4. BESIDE THE LIST: 3, each RED on e3fcb0cf and on ab14c7dc alike
+      table.loosesteps (203 s) and table.fansteps (285 s; 1 failed, 5
+      passed): 2 steps over 60 mm against 0, the largest 60.5 mm at
+      tick 31056; measured lines the same to the byte. Trial
+      b6589.c.fourrows.w.e3fcb0cf.raw.txt, line b6589.c.before.line
+      .ab14c7dc.raw.txt (both a184213a); the paper
+      b6666.5.two-red-rows.paper.txt (1486eb64).
+      scene.donnie.mouth-inside (3 s): 1 failed, 9 passed, 0.63
+      against 0.58. Trial b6589.b.rows.w.e3fcb0cf.raw.txt, line
+      b6589.c.before.line.ab14c7dc.raw.txt, 4 s, 1 failed, 9 passed
+      (both a184213a).
+ 5. ONCE NOT GREEN ON e3fcb0cf AND GREEN SINCE, said so that it is not
+    hidden: men.lookstand at 8:45 PM, "Worker exited unexpectedly"
+    14 s in, exit 1 in 16 s, 0 of 3 tests reported (1ead53ed); it did
+    not come again at 9:08 PM by the same command. One of one. Cause
+    UNKNOWN. Not called the trial's. scene.sal.idle-start was cut by
+    the bound at 8:52 PM and is green since.
+ Also MEASURED on e3fcb0cf: npm run typecheck, exit 0, 29.0 s
+ (b6589.b.typecheck.w.raw.txt, 52faa288).
+
+(d) WHAT IS NOT RUN ON THE TRIAL, BY COUNT AND BY MY RULE
+ The tree of e3fcb0cf holds 817 test files under tests/ and 2 under
+ pipeline/. Run on the trial in the prints named here: 34 (the 31 and
+ the 3 beside). NOT RUN: 783 under tests/ and the 2 under pipeline/.
+ Of the 783, named by the rule of the list and left out:
+   53 that name a look's nine fields and nothing the trial changes
+      (6 of them have .browser in their names);
+   15 that draw the table with a built man but play no night by name
+      (the forecast said 17: the other 2 are the red table rows, run);
+   1 file is in both, so 67 files by name.
+ The whole suite on the trial: NOT RUN. On the line beside it: NOT RUN
+ by me.
+ What files 1 to 21 of the list read on ab14c7dc today: UNKNOWN but
+ for men.lookstand and scene.sal.b707-sip-look.
+ Every ms bar with and without the trial; the size of a take with the
+ field; a build of the page; any night but seeds 2 and 1987 for the
+ measure; Vince's and Donnie's holds against a cast: NOT MEASURED or
+ NOT CAST.
+ Headset: UNKNOWN. Nothing of the trial has been on a headset, and no
+ second or ms here says anything of one.
+
+(e) EVERY FORECAST OF MINE ON THIS TRIAL THAT FELL, BY NAME
+ 1. B6589 (d) (forecast 3ba7f515): more than 0 holds with two or more
+    looks begun inside on each night. MEASURED 0 on both nights.
+ 2. B6589 (b): scene.donnie.mouth-inside green. RED, and red on the
+    line alike; I had not seen it on the line.
+ 3. B6621, the open measure (13882280), forecast 2: W 0.000 mm on
+    every tick of Sal's. MEASURED 0.576 mm on 1 tick of 734.
+ 4. The same, forecasts 2 and 3: 0.000 degrees. MEASURED Sal 0.03 to
+    0.04, Donnie 0.015 (later found under the measure's own floor).
+ 5. The first why-probe (46c6dbfa), forecast 3: one key laid back
+    takes the 0.576 mm off. No one key does. Forecast 4 fell in part:
+    a drawn hold turns against itself by up to 0.078 degrees.
+ 6. B6653 run 1 (e435c81a), my guess in forecast 2: holds with a line
+    begun inside, Sal 1 to 6, Donnie 0 to 3. MEASURED Sal 22, Donnie 16.
+ 7. B6653 run 2 (4075e401), forecast 3: with the kept lineId and
+    lineSince laid back, 0.000 mm on every tick of seed 1987. MEASURED
+    over 0.01 mm on 12 of Sal's ticks, 0.542 mm at the most.
+ 8. B6718 (4) (711c87ae): scene.sal.b707-sip-look green. RED, the
+    line's own by the lead's B6746 (2).
+ 9. B6718 (4): men.lookstand green. A dead worker; green on the one
+    run since.
+ NEITHER HELD NOR FELL: B6737 (9527ca32), men.lookstand green on
+ ab14c7dc under 32 s: cut by the bound, as I had said it might be.
+ A FINDING OF MINE TAKEN BACK (not a forecast): at 5:41 PM I named
+ lineId and lineSince as the two keys to set back; seed 1987 (item 7)
+ took it away. And my probe's "posed from drawn" on the ways measured
+ nothing (the lead's B6604 (1)).
+
+(f) WHAT A LAYING WOULD ASK OF THE THIRD READER, IN FILES AND SECONDS
+ How I took the word, STATED: the third reader is whoever reads the
+ trial after me and after the first table, to lay it (the joiner, or
+ whom the lead names). If you mean another, this part is to be
+ written again.
+ FILES TO READ: 4, in one commit: 79 lines added in 2 files not mine
+ (22 + 19), 38 added and 10 removed in draw.ts, one new test of 204
+ lines. And 1 file not in the commit: the row in src/core/CONTRACT.md,
+ its owner's to write.
+ SECONDS TO SEE WHAT I SAW, one process at a time, by my prints:
+   npm run typecheck                                       29 s
+   the 21 files green tonight                           1,982 s
+   scene.sal.b707-sip-look (red, the line's)               88 s
+   the 9 green earlier today                               95 s
+   the 3 beside the list (red on both)                    491 s
+   all 34 files and the typecheck                       2,685 s
+   (44 min 45 s; the longest file men.headdrawn, 883 s; the least
+   of the available column in any of them 4,396 MB, the one that
+   opens a page; the others 6,141 MB and over)
+ To tell the reds from the trial he needs the same on the line:
+   scene.sal.b707-sip-look 87 s; scene.donnie.mouth-inside 4 s and
+   the four table rows 507 s (b6589.c.before.line.ab14c7dc.raw.txt,
+   5:03:33 to 5:12:04 PM); men.lookstand 94 s. Together 692 s.
+ To see the measure of (b) he needs probes that are NOT in the commit
+ (untracked files, kept as .txt beside their prints): zz_waysw2,
+ 200.03 s (seed 2) and 354.29 s (seed 1987) by the test's own clock;
+ zz_roadsw, 60.64 s and 125.21 s. Together 740 s.
+ The whole suite on the trial and on the line: its seconds are
+ UNKNOWN to me: no print of mine read for this paper has it whole.
+ WHAT IS STILL BEFORE ANY LAYING, as in my paper of 8:08 PM
+ (1486eb64), unchanged: the first table's check of the trial itself
+ (his cast so far is of the sums of the measure); the lead's word;
+ the owners' yes for world.ts, CONTRACT.md and system.ts, carried by
+ the lead; the reds stay red by name and no bar, pin or limit moves.
+
+ON SAL'S TICKS BY LOOKS BEGUN (as in b6746.result.txt, bd0a4550): my
+539 / 195 and 916 / 220 put each tick under the looks begun by that
+tick; the first table's 504 / 230 and 899 / 237 put a hold's ticks
+under the looks begun by the hold's last tick asked. His reading is
+the one the probe's holds' lines carry. Neither print is changed.
+
+MISSES OF THIS PAPER, FIRST FOUND WHILE WRITING IT
+ - My forecast of 8:22 PM said "17 of the 27 files ... play no night"
+   as left out; 2 of the 17 are the red table rows, which were run.
+   Left out and never run on the trial: 15.
+ - Seconds in (c) 3 and 4 are read from the prints' START and END
+   stamps (whole seconds by the wall), not from the tests' own clocks.
