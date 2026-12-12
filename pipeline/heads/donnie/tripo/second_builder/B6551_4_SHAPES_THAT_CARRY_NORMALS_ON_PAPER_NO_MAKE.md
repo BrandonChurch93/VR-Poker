@@ -5779,3 +5779,23 @@ alone). SMILE ON = the smile or the cheekSquint holds a byte over
   alone puts points further off; the two together do. Why is NOT
   READ; I suppose no cause and offer nothing.
 - Tally: 406 cells, 101 not held, 4 not judged.
+
+### Forecast RO, written 8:30 PM MT before the run (reader NOT TRIED)
+
+Reader off_by_point_on_two_files_over_every_frame_with_named_rows_
+of_the_second_file_left_out.py: by arithmetic alone, NO FILE MADE,
+what the scratch 13409779 would read over every frame with the
+rows of the smile pair and the cheekSquint pair left out of its sum
+(jawOpen's row kept; the LowerDown and UpperUp pairs are on in no
+frame). Film ecafd11e = A. Out: b6437/b6704_off_by_point_with_the_
+smile_and_cheeksquint_rows_left_out_of_the_scratchs_sum_film_
+ecafd11e_against_scratch_13409779_over_every_frame_of_donnies_line_
+files_join_0743e0b4e.json.
+
+- RO1 (a CHECK against my every-frame record b6437/b6635_off_by_
+  point_film_ecafd11e_against_scratch_13409779...json): 29,126
+  frames move the box; the sum of over 10 on A is 7,959,024.
+- RO2 (a GUESS from the SX and SV reads): frames with 15 or more
+  points further off fall from 4,494 to under 100.
+- RO3 (a GUESS): the sum of over 10 on B stands between the
+  scratch's 6,543,011 and ecafd11e's 7,959,024.
