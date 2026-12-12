@@ -1094,3 +1094,26 @@ SENT 9:46 AM MT Dec 12 (the words above, 148 by wc -w; written 9:46 AM).
 Clock 9:47 AM MT. Beside the 9:46 AM mail, not an item. MISS OF MINE: my lines "none is running" were not written from pgrep. Found standing by pgrep: pid 9412, a vite page server on /tmp/w/j2, port 4433, started 10:34 AM MT Dec 8, parent 1; the folder's still tools name that port. Not started this turn; nothing of this turn used it. Left as it stands: not stopped, not used. Yours to say whether it stays.
 
 SENT 9:47 AM MT Dec 12 (the words above, 78 by wc -w; low priority).
+
+## Mail of 10:46 AM MT Dec 12, 1 of 3 on B7092 (140 words)
+
+Clock 10:46 AM MT. Disk / 2948 MB. Tip 2b1e201c6. Mail 1 of 3 on B7092. By file; no start; no head file made; nothing fitted, drawn, offered.
+MISSES FIRST: the 10:15 AM mail. Nothing failed: after the 9:47 AM mail I ended my turn with item 238 not begun and a mail promised. 185 of 816 fallen, 5 not judged.
+(1) STOPPED. Before: pid 9412, parent 1, vite's page server of worktree /tmp/w/j2 (3ee7ed375), listening on 127.0.0.1:4433 only; NO connection to its port (ss: its own LISTEN alone). kill sent 10:42 AM; gone in 2 seconds; no listener stands. Memory free 757 to 996 MB; available 3,274 to 3,525 MB. By pgrep nothing runs.
+Guard: B7063 (4) HAS gone: item 235, mail of 9:40 AM, three of its four lines. Whole in mail 2; B7092 (3) in mail 3.
+
+## Mail of 10:46 AM MT Dec 12, 2 of 3 on B7092 (131 words)
+
+Clock 10:46 AM MT. Mail 2 of 3: B7063 (4), on paper, NOT GRANTED (item 235).
+(a) Which file: his reader shape_normals.py at the join's face (jawOpen 0.6, mouthUpperUp 0.25) writing a report; his record shape_normals_at_the_laugh_and_the_blink.json is his, not mine to change.
+(b) Which rows: the 2 laugh rows of its 4 (film, rough); the blink's 2 are not turned by the join's face.
+(c) On the heads of record: 0 starts. Item 218's two records stand (ONE start, 8:23 AM, under a minute, under 2 kB each): film ecafd11e 28.0, rough 0ede6f9a 32.77.
+(d) On a head holding rows: none is made. A make first (not granted; 9.9 MB film, 3.6 MB rough; /dev/shm 324 MB free), then ONE start, under a minute, 2 records under 2 kB; forecast first.
+
+## Mail of 10:46 AM MT Dec 12, 3 of 3 on B7092 (148 words)
+
+Clock 10:46 AM MT. Mail 3 of 3: B7092 (3), item 239. Worst first; the order is MY HOLDING.
+FIRST, items 236 to 238 (238 new): the night's adds are summed onto the laugh. Strong hand: cheekSquint 1.0 for 0.75. Bluffing: mouthPress 0.3, browInnerUp 0.56. A temper (the player's hands on him): mouthFrown 0.82, browDown 0.85. No read or test lays it. How often: ONE start, a count over played nights at his 11 rows; tool not written.
+SECOND, items 227, 230: on 9 rows the page lays the record's way, never the files. When the whole face stands: ONE start, a sum over the 9 records' ticks.
+THIRD, items 233, 234, 218: the one bar reads the older face; at the page's face his reader reads 28.0, 32.77 (MEASURED). Seen only by ONE start: a still.
+Next, this turn, by file: which brow actions are a player's.
