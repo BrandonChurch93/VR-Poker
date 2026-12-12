@@ -1,0 +1,1557 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/the_trials_own_further_off_point_frames_on_points_of_full_triangles_by_row_over_every_frame_of_donnies_line_files.py",
+ "root": "/tmp/w/j3",
+ "a": {
+  "file": "donnie-head.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+ },
+ "b": {
+  "file": "donnie-head.film.b6609.scratch.glb",
+  "sha256": "1340977927953863af6c07aabf8b14e294773a14664aee0ca2357195c26ecbe6"
+ },
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "endsMm": [
+  "-40,-100,-20,-78",
+  "20,-100,40,-78"
+ ],
+ "fromHeightMm": 0.5,
+ "jawScale": 0.62,
+ "lineFilesRead": 170,
+ "framesRead": 29607,
+ "differentFaces": 24373,
+ "framesThatMoveTheBox": 29126,
+ "curvesNamedThatAreNoShapeOfTheFile": [],
+ "shapesOfBThatCarryARow": [
+  "eyeBlinkLeft",
+  "eyeLookDownLeft",
+  "eyeLookInLeft",
+  "eyeLookOutLeft",
+  "eyeLookUpLeft",
+  "eyeSquintLeft",
+  "eyeWideLeft",
+  "eyeBlinkRight",
+  "eyeLookDownRight",
+  "eyeLookInRight",
+  "eyeLookOutRight",
+  "eyeLookUpRight",
+  "eyeSquintRight",
+  "eyeWideRight",
+  "jawForward",
+  "jawLeft",
+  "jawRight",
+  "jawOpen",
+  "mouthClose",
+  "mouthFunnel",
+  "mouthPucker",
+  "mouthLeft",
+  "mouthRight",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "mouthFrownLeft",
+  "mouthFrownRight",
+  "mouthDimpleLeft",
+  "mouthDimpleRight",
+  "mouthStretchLeft",
+  "mouthStretchRight",
+  "mouthRollLower",
+  "mouthRollUpper",
+  "mouthShrugLower",
+  "mouthShrugUpper",
+  "mouthPressLeft",
+  "mouthPressRight",
+  "mouthLowerDownLeft",
+  "mouthLowerDownRight",
+  "mouthUpperUpLeft",
+  "mouthUpperUpRight",
+  "browDownLeft",
+  "browDownRight",
+  "browInnerUp",
+  "browOuterUpLeft",
+  "browOuterUpRight",
+  "cheekPuff",
+  "cheekSquintLeft",
+  "cheekSquintRight",
+  "noseSneerLeft",
+  "noseSneerRight",
+  "tongueOut",
+  "viseme_sil",
+  "viseme_PP",
+  "viseme_FF",
+  "viseme_TH",
+  "viseme_DD",
+  "viseme_kk",
+  "viseme_CH",
+  "viseme_SS",
+  "viseme_nn",
+  "viseme_RR",
+  "viseme_aa",
+  "viseme_E",
+  "viseme_I",
+  "viseme_O",
+  "viseme_U"
+ ],
+ "skinPointsRead": {
+  "wholeBox": 744,
+  "hisRightHalfXUnder0": 379,
+  "hisLeftHalfXOver0": 365
+ },
+ "totals": {
+  "wholeBox": {
+   "pointFramesMoved": 19930194,
+   "furtherOffOnB": 28928,
+   "theTrialsOwn": 15464,
+   "theTrialsOwnInTheEnds": 12776
+  },
+  "hisRightHalfXUnder0": {
+   "pointFramesMoved": 9993752,
+   "furtherOffOnB": 19516,
+   "theTrialsOwn": 11411,
+   "theTrialsOwnInTheEnds": 9606
+  },
+  "hisLeftHalfXOver0": {
+   "pointFramesMoved": 9936442,
+   "furtherOffOnB": 9412,
+   "theTrialsOwn": 4053,
+   "theTrialsOwnInTheEnds": 3170
+  }
+ },
+ "byShapeThatCarriesARow": {
+  "wholeBox": {
+   "eyeBlinkLeft": {
+    "framesItIsOn": 211,
+    "theTrialsOwnInThoseFrames": 22,
+    "theTrialsOwnThereWithItsRowLeftOut": 22,
+    "carriedByItsRow": 0
+   },
+   "eyeLookDownLeft": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "eyeLookInLeft": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "eyeLookOutLeft": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "eyeLookUpLeft": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "eyeSquintLeft": {
+    "framesItIsOn": 17119,
+    "theTrialsOwnInThoseFrames": 15336,
+    "theTrialsOwnThereWithItsRowLeftOut": 15336,
+    "carriedByItsRow": 0
+   },
+   "eyeWideLeft": {
+    "framesItIsOn": 15204,
+    "theTrialsOwnInThoseFrames": 5245,
+    "theTrialsOwnThereWithItsRowLeftOut": 5245,
+    "carriedByItsRow": 0
+   },
+   "eyeBlinkRight": {
+    "framesItIsOn": 211,
+    "theTrialsOwnInThoseFrames": 22,
+    "theTrialsOwnThereWithItsRowLeftOut": 22,
+    "carriedByItsRow": 0
+   },
+   "eyeLookDownRight": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "eyeLookInRight": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "eyeLookOutRight": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "eyeLookUpRight": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "eyeSquintRight": {
+    "framesItIsOn": 17119,
+    "theTrialsOwnInThoseFrames": 15336,
+    "theTrialsOwnThereWithItsRowLeftOut": 15336,
+    "carriedByItsRow": 0
+   },
+   "eyeWideRight": {
+    "framesItIsOn": 15204,
+    "theTrialsOwnInThoseFrames": 5245,
+    "theTrialsOwnThereWithItsRowLeftOut": 5245,
+    "carriedByItsRow": 0
+   },
+   "jawForward": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "jawLeft": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "jawRight": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "jawOpen": {
+    "framesItIsOn": 25615,
+    "theTrialsOwnInThoseFrames": 12907,
+    "theTrialsOwnThereWithItsRowLeftOut": 13590,
+    "carriedByItsRow": -683
+   },
+   "mouthClose": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthFunnel": {
+    "framesItIsOn": 63,
+    "theTrialsOwnInThoseFrames": 22,
+    "theTrialsOwnThereWithItsRowLeftOut": 22,
+    "carriedByItsRow": 0
+   },
+   "mouthPucker": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthLeft": {
+    "framesItIsOn": 4186,
+    "theTrialsOwnInThoseFrames": 209,
+    "theTrialsOwnThereWithItsRowLeftOut": 209,
+    "carriedByItsRow": 0
+   },
+   "mouthRight": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthSmileLeft": {
+    "framesItIsOn": 14651,
+    "theTrialsOwnInThoseFrames": 15319,
+    "theTrialsOwnThereWithItsRowLeftOut": 11340,
+    "carriedByItsRow": 3979
+   },
+   "mouthSmileRight": {
+    "framesItIsOn": 14651,
+    "theTrialsOwnInThoseFrames": 15319,
+    "theTrialsOwnThereWithItsRowLeftOut": 3953,
+    "carriedByItsRow": 11366
+   },
+   "mouthFrownLeft": {
+    "framesItIsOn": 9016,
+    "theTrialsOwnInThoseFrames": 358,
+    "theTrialsOwnThereWithItsRowLeftOut": 358,
+    "carriedByItsRow": 0
+   },
+   "mouthFrownRight": {
+    "framesItIsOn": 9016,
+    "theTrialsOwnInThoseFrames": 358,
+    "theTrialsOwnThereWithItsRowLeftOut": 358,
+    "carriedByItsRow": 0
+   },
+   "mouthDimpleLeft": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthDimpleRight": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthStretchLeft": {
+    "framesItIsOn": 27,
+    "theTrialsOwnInThoseFrames": 4,
+    "theTrialsOwnThereWithItsRowLeftOut": 4,
+    "carriedByItsRow": 0
+   },
+   "mouthStretchRight": {
+    "framesItIsOn": 27,
+    "theTrialsOwnInThoseFrames": 4,
+    "theTrialsOwnThereWithItsRowLeftOut": 4,
+    "carriedByItsRow": 0
+   },
+   "mouthRollLower": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthRollUpper": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthShrugLower": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthShrugUpper": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthPressLeft": {
+    "framesItIsOn": 1690,
+    "theTrialsOwnInThoseFrames": 204,
+    "theTrialsOwnThereWithItsRowLeftOut": 204,
+    "carriedByItsRow": 0
+   },
+   "mouthPressRight": {
+    "framesItIsOn": 1689,
+    "theTrialsOwnInThoseFrames": 193,
+    "theTrialsOwnThereWithItsRowLeftOut": 193,
+    "carriedByItsRow": 0
+   },
+   "mouthLowerDownLeft": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthLowerDownRight": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthUpperUpLeft": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthUpperUpRight": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "browDownLeft": {
+    "framesItIsOn": 1951,
+    "theTrialsOwnInThoseFrames": 20,
+    "theTrialsOwnThereWithItsRowLeftOut": 20,
+    "carriedByItsRow": 0
+   },
+   "browDownRight": {
+    "framesItIsOn": 5901,
+    "theTrialsOwnInThoseFrames": 230,
+    "theTrialsOwnThereWithItsRowLeftOut": 230,
+    "carriedByItsRow": 0
+   },
+   "browInnerUp": {
+    "framesItIsOn": 23471,
+    "theTrialsOwnInThoseFrames": 15445,
+    "theTrialsOwnThereWithItsRowLeftOut": 15445,
+    "carriedByItsRow": 0
+   },
+   "browOuterUpLeft": {
+    "framesItIsOn": 22183,
+    "theTrialsOwnInThoseFrames": 15388,
+    "theTrialsOwnThereWithItsRowLeftOut": 15388,
+    "carriedByItsRow": 0
+   },
+   "browOuterUpRight": {
+    "framesItIsOn": 21375,
+    "theTrialsOwnInThoseFrames": 15387,
+    "theTrialsOwnThereWithItsRowLeftOut": 15387,
+    "carriedByItsRow": 0
+   },
+   "cheekPuff": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "cheekSquintLeft": {
+    "framesItIsOn": 14651,
+    "theTrialsOwnInThoseFrames": 15319,
+    "theTrialsOwnThereWithItsRowLeftOut": 14176,
+    "carriedByItsRow": 1143
+   },
+   "cheekSquintRight": {
+    "framesItIsOn": 14651,
+    "theTrialsOwnInThoseFrames": 15319,
+    "theTrialsOwnThereWithItsRowLeftOut": 12954,
+    "carriedByItsRow": 2365
+   },
+   "noseSneerLeft": {
+    "framesItIsOn": 1584,
+    "theTrialsOwnInThoseFrames": 161,
+    "theTrialsOwnThereWithItsRowLeftOut": 161,
+    "carriedByItsRow": 0
+   },
+   "noseSneerRight": {
+    "framesItIsOn": 1584,
+    "theTrialsOwnInThoseFrames": 161,
+    "theTrialsOwnThereWithItsRowLeftOut": 161,
+    "carriedByItsRow": 0
+   },
+   "tongueOut": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "viseme_sil": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "viseme_PP": {
+    "framesItIsOn": 3151,
+    "theTrialsOwnInThoseFrames": 4423,
+    "theTrialsOwnThereWithItsRowLeftOut": 4423,
+    "carriedByItsRow": 0
+   },
+   "viseme_FF": {
+    "framesItIsOn": 1142,
+    "theTrialsOwnInThoseFrames": 892,
+    "theTrialsOwnThereWithItsRowLeftOut": 892,
+    "carriedByItsRow": 0
+   },
+   "viseme_TH": {
+    "framesItIsOn": 1282,
+    "theTrialsOwnInThoseFrames": 234,
+    "theTrialsOwnThereWithItsRowLeftOut": 234,
+    "carriedByItsRow": 0
+   },
+   "viseme_DD": {
+    "framesItIsOn": 4267,
+    "theTrialsOwnInThoseFrames": 1247,
+    "theTrialsOwnThereWithItsRowLeftOut": 1247,
+    "carriedByItsRow": 0
+   },
+   "viseme_kk": {
+    "framesItIsOn": 1878,
+    "theTrialsOwnInThoseFrames": 610,
+    "theTrialsOwnThereWithItsRowLeftOut": 610,
+    "carriedByItsRow": 0
+   },
+   "viseme_CH": {
+    "framesItIsOn": 531,
+    "theTrialsOwnInThoseFrames": 399,
+    "theTrialsOwnThereWithItsRowLeftOut": 399,
+    "carriedByItsRow": 0
+   },
+   "viseme_SS": {
+    "framesItIsOn": 2618,
+    "theTrialsOwnInThoseFrames": 1472,
+    "theTrialsOwnThereWithItsRowLeftOut": 1472,
+    "carriedByItsRow": 0
+   },
+   "viseme_nn": {
+    "framesItIsOn": 4174,
+    "theTrialsOwnInThoseFrames": 1609,
+    "theTrialsOwnThereWithItsRowLeftOut": 1609,
+    "carriedByItsRow": 0
+   },
+   "viseme_RR": {
+    "framesItIsOn": 1907,
+    "theTrialsOwnInThoseFrames": 2020,
+    "theTrialsOwnThereWithItsRowLeftOut": 2020,
+    "carriedByItsRow": 0
+   },
+   "viseme_aa": {
+    "framesItIsOn": 6253,
+    "theTrialsOwnInThoseFrames": 3099,
+    "theTrialsOwnThereWithItsRowLeftOut": 3099,
+    "carriedByItsRow": 0
+   },
+   "viseme_E": {
+    "framesItIsOn": 1801,
+    "theTrialsOwnInThoseFrames": 847,
+    "theTrialsOwnThereWithItsRowLeftOut": 847,
+    "carriedByItsRow": 0
+   },
+   "viseme_I": {
+    "framesItIsOn": 6191,
+    "theTrialsOwnInThoseFrames": 3235,
+    "theTrialsOwnThereWithItsRowLeftOut": 3235,
+    "carriedByItsRow": 0
+   },
+   "viseme_O": {
+    "framesItIsOn": 1276,
+    "theTrialsOwnInThoseFrames": 2314,
+    "theTrialsOwnThereWithItsRowLeftOut": 2314,
+    "carriedByItsRow": 0
+   },
+   "viseme_U": {
+    "framesItIsOn": 2971,
+    "theTrialsOwnInThoseFrames": 3269,
+    "theTrialsOwnThereWithItsRowLeftOut": 3269,
+    "carriedByItsRow": 0
+   }
+  },
+  "hisRightHalfXUnder0": {
+   "eyeBlinkLeft": {
+    "framesItIsOn": 211,
+    "theTrialsOwnInThoseFrames": 6,
+    "theTrialsOwnThereWithItsRowLeftOut": 6,
+    "carriedByItsRow": 0
+   },
+   "eyeLookDownLeft": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "eyeLookInLeft": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "eyeLookOutLeft": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "eyeLookUpLeft": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "eyeSquintLeft": {
+    "framesItIsOn": 17119,
+    "theTrialsOwnInThoseFrames": 11290,
+    "theTrialsOwnThereWithItsRowLeftOut": 11290,
+    "carriedByItsRow": 0
+   },
+   "eyeWideLeft": {
+    "framesItIsOn": 15204,
+    "theTrialsOwnInThoseFrames": 3848,
+    "theTrialsOwnThereWithItsRowLeftOut": 3848,
+    "carriedByItsRow": 0
+   },
+   "eyeBlinkRight": {
+    "framesItIsOn": 211,
+    "theTrialsOwnInThoseFrames": 6,
+    "theTrialsOwnThereWithItsRowLeftOut": 6,
+    "carriedByItsRow": 0
+   },
+   "eyeLookDownRight": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "eyeLookInRight": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "eyeLookOutRight": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "eyeLookUpRight": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "eyeSquintRight": {
+    "framesItIsOn": 17119,
+    "theTrialsOwnInThoseFrames": 11290,
+    "theTrialsOwnThereWithItsRowLeftOut": 11290,
+    "carriedByItsRow": 0
+   },
+   "eyeWideRight": {
+    "framesItIsOn": 15204,
+    "theTrialsOwnInThoseFrames": 3848,
+    "theTrialsOwnThereWithItsRowLeftOut": 3848,
+    "carriedByItsRow": 0
+   },
+   "jawForward": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "jawLeft": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "jawRight": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "jawOpen": {
+    "framesItIsOn": 25615,
+    "theTrialsOwnInThoseFrames": 9188,
+    "theTrialsOwnThereWithItsRowLeftOut": 9745,
+    "carriedByItsRow": -557
+   },
+   "mouthClose": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthFunnel": {
+    "framesItIsOn": 63,
+    "theTrialsOwnInThoseFrames": 6,
+    "theTrialsOwnThereWithItsRowLeftOut": 6,
+    "carriedByItsRow": 0
+   },
+   "mouthPucker": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthLeft": {
+    "framesItIsOn": 4186,
+    "theTrialsOwnInThoseFrames": 141,
+    "theTrialsOwnThereWithItsRowLeftOut": 141,
+    "carriedByItsRow": 0
+   },
+   "mouthRight": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthSmileLeft": {
+    "framesItIsOn": 14651,
+    "theTrialsOwnInThoseFrames": 11274,
+    "theTrialsOwnThereWithItsRowLeftOut": 10795,
+    "carriedByItsRow": 479
+   },
+   "mouthSmileRight": {
+    "framesItIsOn": 14651,
+    "theTrialsOwnInThoseFrames": 11274,
+    "theTrialsOwnThereWithItsRowLeftOut": 187,
+    "carriedByItsRow": 11087
+   },
+   "mouthFrownLeft": {
+    "framesItIsOn": 9016,
+    "theTrialsOwnInThoseFrames": 224,
+    "theTrialsOwnThereWithItsRowLeftOut": 224,
+    "carriedByItsRow": 0
+   },
+   "mouthFrownRight": {
+    "framesItIsOn": 9016,
+    "theTrialsOwnInThoseFrames": 224,
+    "theTrialsOwnThereWithItsRowLeftOut": 224,
+    "carriedByItsRow": 0
+   },
+   "mouthDimpleLeft": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthDimpleRight": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthStretchLeft": {
+    "framesItIsOn": 27,
+    "theTrialsOwnInThoseFrames": 4,
+    "theTrialsOwnThereWithItsRowLeftOut": 4,
+    "carriedByItsRow": 0
+   },
+   "mouthStretchRight": {
+    "framesItIsOn": 27,
+    "theTrialsOwnInThoseFrames": 4,
+    "theTrialsOwnThereWithItsRowLeftOut": 4,
+    "carriedByItsRow": 0
+   },
+   "mouthRollLower": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthRollUpper": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthShrugLower": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthShrugUpper": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthPressLeft": {
+    "framesItIsOn": 1690,
+    "theTrialsOwnInThoseFrames": 173,
+    "theTrialsOwnThereWithItsRowLeftOut": 173,
+    "carriedByItsRow": 0
+   },
+   "mouthPressRight": {
+    "framesItIsOn": 1689,
+    "theTrialsOwnInThoseFrames": 165,
+    "theTrialsOwnThereWithItsRowLeftOut": 165,
+    "carriedByItsRow": 0
+   },
+   "mouthLowerDownLeft": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthLowerDownRight": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthUpperUpLeft": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthUpperUpRight": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "browDownLeft": {
+    "framesItIsOn": 1951,
+    "theTrialsOwnInThoseFrames": 20,
+    "theTrialsOwnThereWithItsRowLeftOut": 20,
+    "carriedByItsRow": 0
+   },
+   "browDownRight": {
+    "framesItIsOn": 5901,
+    "theTrialsOwnInThoseFrames": 162,
+    "theTrialsOwnThereWithItsRowLeftOut": 162,
+    "carriedByItsRow": 0
+   },
+   "browInnerUp": {
+    "framesItIsOn": 23471,
+    "theTrialsOwnInThoseFrames": 11393,
+    "theTrialsOwnThereWithItsRowLeftOut": 11393,
+    "carriedByItsRow": 0
+   },
+   "browOuterUpLeft": {
+    "framesItIsOn": 22183,
+    "theTrialsOwnInThoseFrames": 11342,
+    "theTrialsOwnThereWithItsRowLeftOut": 11342,
+    "carriedByItsRow": 0
+   },
+   "browOuterUpRight": {
+    "framesItIsOn": 21375,
+    "theTrialsOwnInThoseFrames": 11342,
+    "theTrialsOwnThereWithItsRowLeftOut": 11342,
+    "carriedByItsRow": 0
+   },
+   "cheekPuff": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "cheekSquintLeft": {
+    "framesItIsOn": 14651,
+    "theTrialsOwnInThoseFrames": 11274,
+    "theTrialsOwnThereWithItsRowLeftOut": 11240,
+    "carriedByItsRow": 34
+   },
+   "cheekSquintRight": {
+    "framesItIsOn": 14651,
+    "theTrialsOwnInThoseFrames": 11274,
+    "theTrialsOwnThereWithItsRowLeftOut": 8909,
+    "carriedByItsRow": 2365
+   },
+   "noseSneerLeft": {
+    "framesItIsOn": 1584,
+    "theTrialsOwnInThoseFrames": 137,
+    "theTrialsOwnThereWithItsRowLeftOut": 137,
+    "carriedByItsRow": 0
+   },
+   "noseSneerRight": {
+    "framesItIsOn": 1584,
+    "theTrialsOwnInThoseFrames": 137,
+    "theTrialsOwnThereWithItsRowLeftOut": 137,
+    "carriedByItsRow": 0
+   },
+   "tongueOut": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "viseme_sil": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "viseme_PP": {
+    "framesItIsOn": 3151,
+    "theTrialsOwnInThoseFrames": 3457,
+    "theTrialsOwnThereWithItsRowLeftOut": 3457,
+    "carriedByItsRow": 0
+   },
+   "viseme_FF": {
+    "framesItIsOn": 1142,
+    "theTrialsOwnInThoseFrames": 742,
+    "theTrialsOwnThereWithItsRowLeftOut": 742,
+    "carriedByItsRow": 0
+   },
+   "viseme_TH": {
+    "framesItIsOn": 1282,
+    "theTrialsOwnInThoseFrames": 154,
+    "theTrialsOwnThereWithItsRowLeftOut": 154,
+    "carriedByItsRow": 0
+   },
+   "viseme_DD": {
+    "framesItIsOn": 4267,
+    "theTrialsOwnInThoseFrames": 835,
+    "theTrialsOwnThereWithItsRowLeftOut": 835,
+    "carriedByItsRow": 0
+   },
+   "viseme_kk": {
+    "framesItIsOn": 1878,
+    "theTrialsOwnInThoseFrames": 412,
+    "theTrialsOwnThereWithItsRowLeftOut": 412,
+    "carriedByItsRow": 0
+   },
+   "viseme_CH": {
+    "framesItIsOn": 531,
+    "theTrialsOwnInThoseFrames": 292,
+    "theTrialsOwnThereWithItsRowLeftOut": 292,
+    "carriedByItsRow": 0
+   },
+   "viseme_SS": {
+    "framesItIsOn": 2618,
+    "theTrialsOwnInThoseFrames": 1143,
+    "theTrialsOwnThereWithItsRowLeftOut": 1143,
+    "carriedByItsRow": 0
+   },
+   "viseme_nn": {
+    "framesItIsOn": 4174,
+    "theTrialsOwnInThoseFrames": 1077,
+    "theTrialsOwnThereWithItsRowLeftOut": 1077,
+    "carriedByItsRow": 0
+   },
+   "viseme_RR": {
+    "framesItIsOn": 1907,
+    "theTrialsOwnInThoseFrames": 1449,
+    "theTrialsOwnThereWithItsRowLeftOut": 1449,
+    "carriedByItsRow": 0
+   },
+   "viseme_aa": {
+    "framesItIsOn": 6253,
+    "theTrialsOwnInThoseFrames": 1953,
+    "theTrialsOwnThereWithItsRowLeftOut": 1953,
+    "carriedByItsRow": 0
+   },
+   "viseme_E": {
+    "framesItIsOn": 1801,
+    "theTrialsOwnInThoseFrames": 581,
+    "theTrialsOwnThereWithItsRowLeftOut": 581,
+    "carriedByItsRow": 0
+   },
+   "viseme_I": {
+    "framesItIsOn": 6191,
+    "theTrialsOwnInThoseFrames": 2317,
+    "theTrialsOwnThereWithItsRowLeftOut": 2317,
+    "carriedByItsRow": 0
+   },
+   "viseme_O": {
+    "framesItIsOn": 1276,
+    "theTrialsOwnInThoseFrames": 1812,
+    "theTrialsOwnThereWithItsRowLeftOut": 1812,
+    "carriedByItsRow": 0
+   },
+   "viseme_U": {
+    "framesItIsOn": 2971,
+    "theTrialsOwnInThoseFrames": 2526,
+    "theTrialsOwnThereWithItsRowLeftOut": 2526,
+    "carriedByItsRow": 0
+   }
+  },
+  "hisLeftHalfXOver0": {
+   "eyeBlinkLeft": {
+    "framesItIsOn": 211,
+    "theTrialsOwnInThoseFrames": 16,
+    "theTrialsOwnThereWithItsRowLeftOut": 16,
+    "carriedByItsRow": 0
+   },
+   "eyeLookDownLeft": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "eyeLookInLeft": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "eyeLookOutLeft": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "eyeLookUpLeft": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "eyeSquintLeft": {
+    "framesItIsOn": 17119,
+    "theTrialsOwnInThoseFrames": 4046,
+    "theTrialsOwnThereWithItsRowLeftOut": 4046,
+    "carriedByItsRow": 0
+   },
+   "eyeWideLeft": {
+    "framesItIsOn": 15204,
+    "theTrialsOwnInThoseFrames": 1397,
+    "theTrialsOwnThereWithItsRowLeftOut": 1397,
+    "carriedByItsRow": 0
+   },
+   "eyeBlinkRight": {
+    "framesItIsOn": 211,
+    "theTrialsOwnInThoseFrames": 16,
+    "theTrialsOwnThereWithItsRowLeftOut": 16,
+    "carriedByItsRow": 0
+   },
+   "eyeLookDownRight": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "eyeLookInRight": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "eyeLookOutRight": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "eyeLookUpRight": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "eyeSquintRight": {
+    "framesItIsOn": 17119,
+    "theTrialsOwnInThoseFrames": 4046,
+    "theTrialsOwnThereWithItsRowLeftOut": 4046,
+    "carriedByItsRow": 0
+   },
+   "eyeWideRight": {
+    "framesItIsOn": 15204,
+    "theTrialsOwnInThoseFrames": 1397,
+    "theTrialsOwnThereWithItsRowLeftOut": 1397,
+    "carriedByItsRow": 0
+   },
+   "jawForward": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "jawLeft": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "jawRight": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "jawOpen": {
+    "framesItIsOn": 25615,
+    "theTrialsOwnInThoseFrames": 3719,
+    "theTrialsOwnThereWithItsRowLeftOut": 3845,
+    "carriedByItsRow": -126
+   },
+   "mouthClose": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthFunnel": {
+    "framesItIsOn": 63,
+    "theTrialsOwnInThoseFrames": 16,
+    "theTrialsOwnThereWithItsRowLeftOut": 16,
+    "carriedByItsRow": 0
+   },
+   "mouthPucker": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthLeft": {
+    "framesItIsOn": 4186,
+    "theTrialsOwnInThoseFrames": 68,
+    "theTrialsOwnThereWithItsRowLeftOut": 68,
+    "carriedByItsRow": 0
+   },
+   "mouthRight": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthSmileLeft": {
+    "framesItIsOn": 14651,
+    "theTrialsOwnInThoseFrames": 4045,
+    "theTrialsOwnThereWithItsRowLeftOut": 545,
+    "carriedByItsRow": 3500
+   },
+   "mouthSmileRight": {
+    "framesItIsOn": 14651,
+    "theTrialsOwnInThoseFrames": 4045,
+    "theTrialsOwnThereWithItsRowLeftOut": 3766,
+    "carriedByItsRow": 279
+   },
+   "mouthFrownLeft": {
+    "framesItIsOn": 9016,
+    "theTrialsOwnInThoseFrames": 134,
+    "theTrialsOwnThereWithItsRowLeftOut": 134,
+    "carriedByItsRow": 0
+   },
+   "mouthFrownRight": {
+    "framesItIsOn": 9016,
+    "theTrialsOwnInThoseFrames": 134,
+    "theTrialsOwnThereWithItsRowLeftOut": 134,
+    "carriedByItsRow": 0
+   },
+   "mouthDimpleLeft": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthDimpleRight": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthStretchLeft": {
+    "framesItIsOn": 27,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthStretchRight": {
+    "framesItIsOn": 27,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthRollLower": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthRollUpper": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthShrugLower": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthShrugUpper": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthPressLeft": {
+    "framesItIsOn": 1690,
+    "theTrialsOwnInThoseFrames": 31,
+    "theTrialsOwnThereWithItsRowLeftOut": 31,
+    "carriedByItsRow": 0
+   },
+   "mouthPressRight": {
+    "framesItIsOn": 1689,
+    "theTrialsOwnInThoseFrames": 28,
+    "theTrialsOwnThereWithItsRowLeftOut": 28,
+    "carriedByItsRow": 0
+   },
+   "mouthLowerDownLeft": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthLowerDownRight": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthUpperUpLeft": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "mouthUpperUpRight": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "browDownLeft": {
+    "framesItIsOn": 1951,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "browDownRight": {
+    "framesItIsOn": 5901,
+    "theTrialsOwnInThoseFrames": 68,
+    "theTrialsOwnThereWithItsRowLeftOut": 68,
+    "carriedByItsRow": 0
+   },
+   "browInnerUp": {
+    "framesItIsOn": 23471,
+    "theTrialsOwnInThoseFrames": 4052,
+    "theTrialsOwnThereWithItsRowLeftOut": 4052,
+    "carriedByItsRow": 0
+   },
+   "browOuterUpLeft": {
+    "framesItIsOn": 22183,
+    "theTrialsOwnInThoseFrames": 4046,
+    "theTrialsOwnThereWithItsRowLeftOut": 4046,
+    "carriedByItsRow": 0
+   },
+   "browOuterUpRight": {
+    "framesItIsOn": 21375,
+    "theTrialsOwnInThoseFrames": 4045,
+    "theTrialsOwnThereWithItsRowLeftOut": 4045,
+    "carriedByItsRow": 0
+   },
+   "cheekPuff": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "cheekSquintLeft": {
+    "framesItIsOn": 14651,
+    "theTrialsOwnInThoseFrames": 4045,
+    "theTrialsOwnThereWithItsRowLeftOut": 2936,
+    "carriedByItsRow": 1109
+   },
+   "cheekSquintRight": {
+    "framesItIsOn": 14651,
+    "theTrialsOwnInThoseFrames": 4045,
+    "theTrialsOwnThereWithItsRowLeftOut": 4045,
+    "carriedByItsRow": 0
+   },
+   "noseSneerLeft": {
+    "framesItIsOn": 1584,
+    "theTrialsOwnInThoseFrames": 24,
+    "theTrialsOwnThereWithItsRowLeftOut": 24,
+    "carriedByItsRow": 0
+   },
+   "noseSneerRight": {
+    "framesItIsOn": 1584,
+    "theTrialsOwnInThoseFrames": 24,
+    "theTrialsOwnThereWithItsRowLeftOut": 24,
+    "carriedByItsRow": 0
+   },
+   "tongueOut": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "viseme_sil": {
+    "framesItIsOn": 0,
+    "theTrialsOwnInThoseFrames": 0,
+    "theTrialsOwnThereWithItsRowLeftOut": 0,
+    "carriedByItsRow": 0
+   },
+   "viseme_PP": {
+    "framesItIsOn": 3151,
+    "theTrialsOwnInThoseFrames": 966,
+    "theTrialsOwnThereWithItsRowLeftOut": 966,
+    "carriedByItsRow": 0
+   },
+   "viseme_FF": {
+    "framesItIsOn": 1142,
+    "theTrialsOwnInThoseFrames": 150,
+    "theTrialsOwnThereWithItsRowLeftOut": 150,
+    "carriedByItsRow": 0
+   },
+   "viseme_TH": {
+    "framesItIsOn": 1282,
+    "theTrialsOwnInThoseFrames": 80,
+    "theTrialsOwnThereWithItsRowLeftOut": 80,
+    "carriedByItsRow": 0
+   },
+   "viseme_DD": {
+    "framesItIsOn": 4267,
+    "theTrialsOwnInThoseFrames": 412,
+    "theTrialsOwnThereWithItsRowLeftOut": 412,
+    "carriedByItsRow": 0
+   },
+   "viseme_kk": {
+    "framesItIsOn": 1878,
+    "theTrialsOwnInThoseFrames": 198,
+    "theTrialsOwnThereWithItsRowLeftOut": 198,
+    "carriedByItsRow": 0
+   },
+   "viseme_CH": {
+    "framesItIsOn": 531,
+    "theTrialsOwnInThoseFrames": 107,
+    "theTrialsOwnThereWithItsRowLeftOut": 107,
+    "carriedByItsRow": 0
+   },
+   "viseme_SS": {
+    "framesItIsOn": 2618,
+    "theTrialsOwnInThoseFrames": 329,
+    "theTrialsOwnThereWithItsRowLeftOut": 329,
+    "carriedByItsRow": 0
+   },
+   "viseme_nn": {
+    "framesItIsOn": 4174,
+    "theTrialsOwnInThoseFrames": 532,
+    "theTrialsOwnThereWithItsRowLeftOut": 532,
+    "carriedByItsRow": 0
+   },
+   "viseme_RR": {
+    "framesItIsOn": 1907,
+    "theTrialsOwnInThoseFrames": 571,
+    "theTrialsOwnThereWithItsRowLeftOut": 571,
+    "carriedByItsRow": 0
+   },
+   "viseme_aa": {
+    "framesItIsOn": 6253,
+    "theTrialsOwnInThoseFrames": 1146,
+    "theTrialsOwnThereWithItsRowLeftOut": 1146,
+    "carriedByItsRow": 0
+   },
+   "viseme_E": {
+    "framesItIsOn": 1801,
+    "theTrialsOwnInThoseFrames": 266,
+    "theTrialsOwnThereWithItsRowLeftOut": 266,
+    "carriedByItsRow": 0
+   },
+   "viseme_I": {
+    "framesItIsOn": 6191,
+    "theTrialsOwnInThoseFrames": 918,
+    "theTrialsOwnThereWithItsRowLeftOut": 918,
+    "carriedByItsRow": 0
+   },
+   "viseme_O": {
+    "framesItIsOn": 1276,
+    "theTrialsOwnInThoseFrames": 502,
+    "theTrialsOwnThereWithItsRowLeftOut": 502,
+    "carriedByItsRow": 0
+   },
+   "viseme_U": {
+    "framesItIsOn": 2971,
+    "theTrialsOwnInThoseFrames": 743,
+    "theTrialsOwnThereWithItsRowLeftOut": 743,
+    "carriedByItsRow": 0
+   }
+  }
+ },
+ "pointsThatHoldAnyOfTheTrialsOwn": 106,
+ "theTenPointsThatHoldMost": [
+  {
+   "point": 2465,
+   "xMm": -34.5,
+   "yMm": -90.0,
+   "zMm": 19.9,
+   "leastHeightMm": 0.6723,
+   "inAnEnd": true,
+   "theTrialsOwnPointFrames": 707
+  },
+  {
+   "point": 2343,
+   "xMm": -35.2,
+   "yMm": -90.4,
+   "zMm": 19.1,
+   "leastHeightMm": 0.6723,
+   "inAnEnd": true,
+   "theTrialsOwnPointFrames": 612
+  },
+  {
+   "point": 3070,
+   "xMm": -22.2,
+   "yMm": -88.8,
+   "zMm": 26.5,
+   "leastHeightMm": 0.5794,
+   "inAnEnd": true,
+   "theTrialsOwnPointFrames": 600
+  },
+  {
+   "point": 2227,
+   "xMm": -36.1,
+   "yMm": -91.0,
+   "zMm": 17.8,
+   "leastHeightMm": 0.6253,
+   "inAnEnd": true,
+   "theTrialsOwnPointFrames": 596
+  },
+  {
+   "point": 2466,
+   "xMm": -33.1,
+   "yMm": -88.6,
+   "zMm": 21.9,
+   "leastHeightMm": 0.7652,
+   "inAnEnd": true,
+   "theTrialsOwnPointFrames": 589
+  },
+  {
+   "point": 1986,
+   "xMm": -38.2,
+   "yMm": -89.9,
+   "zMm": 17.3,
+   "leastHeightMm": 0.7148,
+   "inAnEnd": true,
+   "theTrialsOwnPointFrames": 555
+  },
+  {
+   "point": 2112,
+   "xMm": -37.1,
+   "yMm": -90.4,
+   "zMm": 17.8,
+   "leastHeightMm": 0.6253,
+   "inAnEnd": true,
+   "theTrialsOwnPointFrames": 493
+  },
+  {
+   "point": 2464,
+   "xMm": 36.9,
+   "yMm": -90.6,
+   "zMm": 17.3,
+   "leastHeightMm": 0.7919,
+   "inAnEnd": true,
+   "theTrialsOwnPointFrames": 469
+  },
+  {
+   "point": 2644,
+   "xMm": -33.4,
+   "yMm": -90.5,
+   "zMm": 19.8,
+   "leastHeightMm": 0.9025,
+   "inAnEnd": true,
+   "theTrialsOwnPointFrames": 392
+  },
+  {
+   "point": 2344,
+   "xMm": -35.0,
+   "yMm": -89.5,
+   "zMm": 20.0,
+   "leastHeightMm": 0.6723,
+   "inAnEnd": true,
+   "theTrialsOwnPointFrames": 369
+  }
+ ],
+ "theFiveWorstByDegreesOneFromAFace": [
+  {
+   "furtherByDeg": 41.2,
+   "id": "C5.02",
+   "frame": 119,
+   "point": 2227,
+   "xMm": -36.1,
+   "yMm": -91.0,
+   "offOnADeg": 9.5,
+   "offOnBDeg": 50.7,
+   "shapesOfTheFrame": {
+    "eyeSquintLeft": 0.118,
+    "eyeSquintRight": 0.118,
+    "jawOpen": 0.056,
+    "mouthSmileLeft": 0.467,
+    "mouthSmileRight": 0.467,
+    "browInnerUp": 0.294,
+    "browOuterUpLeft": 0.353,
+    "browOuterUpRight": 0.353,
+    "cheekSquintLeft": 0.408,
+    "cheekSquintRight": 0.408,
+    "viseme_aa": 0.576,
+    "viseme_U": 0.169
+   }
+  },
+  {
+   "furtherByDeg": 41.1,
+   "id": "C5.02",
+   "frame": 120,
+   "point": 2227,
+   "xMm": -36.1,
+   "yMm": -91.0,
+   "offOnADeg": 3.1,
+   "offOnBDeg": 44.3,
+   "shapesOfTheFrame": {
+    "eyeSquintLeft": 0.118,
+    "eyeSquintRight": 0.118,
+    "jawOpen": 0.073,
+    "mouthSmileLeft": 0.467,
+    "mouthSmileRight": 0.467,
+    "browInnerUp": 0.294,
+    "browOuterUpLeft": 0.353,
+    "browOuterUpRight": 0.353,
+    "cheekSquintLeft": 0.408,
+    "cheekSquintRight": 0.408,
+    "viseme_aa": 0.337,
+    "viseme_U": 0.29
+   }
+  },
+  {
+   "furtherByDeg": 40.2,
+   "id": "E4.06",
+   "frame": 89,
+   "point": 2227,
+   "xMm": -36.1,
+   "yMm": -91.0,
+   "offOnADeg": 6.1,
+   "offOnBDeg": 46.3,
+   "shapesOfTheFrame": {
+    "eyeSquintLeft": 0.118,
+    "eyeWideLeft": 0.063,
+    "eyeSquintRight": 0.118,
+    "eyeWideRight": 0.063,
+    "jawOpen": 0.071,
+    "mouthSmileLeft": 0.467,
+    "mouthSmileRight": 0.467,
+    "browInnerUp": 0.416,
+    "browOuterUpLeft": 0.451,
+    "browOuterUpRight": 0.451,
+    "cheekSquintLeft": 0.408,
+    "cheekSquintRight": 0.408,
+    "viseme_RR": 0.298,
+    "viseme_aa": 0.498
+   }
+  },
+  {
+   "furtherByDeg": 39.7,
+   "id": "G3.07",
+   "frame": 203,
+   "point": 2227,
+   "xMm": -36.1,
+   "yMm": -91.0,
+   "offOnADeg": 2.8,
+   "offOnBDeg": 42.5,
+   "shapesOfTheFrame": {
+    "eyeSquintLeft": 0.118,
+    "eyeWideLeft": 0.094,
+    "eyeSquintRight": 0.118,
+    "eyeWideRight": 0.094,
+    "jawOpen": 0.117,
+    "mouthSmileLeft": 0.467,
+    "mouthSmileRight": 0.467,
+    "browInnerUp": 0.482,
+    "browOuterUpLeft": 0.502,
+    "browOuterUpRight": 0.502,
+    "cheekSquintLeft": 0.408,
+    "cheekSquintRight": 0.408,
+    "viseme_aa": 0.275,
+    "viseme_U": 0.325
+   }
+  },
+  {
+   "furtherByDeg": 39.3,
+   "id": "G3.17",
+   "frame": 126,
+   "point": 2343,
+   "xMm": -35.2,
+   "yMm": -90.4,
+   "offOnADeg": 9.4,
+   "offOnBDeg": 48.7,
+   "shapesOfTheFrame": {
+    "eyeSquintLeft": 0.118,
+    "eyeSquintRight": 0.118,
+    "jawOpen": 0.005,
+    "mouthSmileLeft": 0.467,
+    "mouthSmileRight": 0.467,
+    "browInnerUp": 0.294,
+    "browOuterUpLeft": 0.353,
+    "browOuterUpRight": 0.353,
+    "cheekSquintLeft": 0.408,
+    "cheekSquintRight": 0.408,
+    "viseme_PP": 0.816,
+    "viseme_U": 0.024
+   }
+  }
+ ],
+ "notApplied": "beat floor, caps, eases and the adds of rest that the page lays on a spoken frame"
+}

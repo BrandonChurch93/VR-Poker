@@ -5559,3 +5559,51 @@ join_0743e0b4e.json. Fewer cells, and each named for what it is
   trial's own count rises in each half.
 - OW4 (a GUESS): over half of the trial's own stand in the two end
   boxes.
+
+### The OW read (8:17 PM MT)
+
+MEASURED, record `b6437/b6704_the_trials_own_further_off_point_frames_on_points_of_full_triangles_by_row_film_ecafd11e_against_scratch_13409779_over_every_frame_of_donnies_line_files_join_0743e0b4e.json`
+(reader 7a3c05206, run once, 7 m 46 s; film ecafd11e = A against
+scratch 13409779 = B, both NOT FITTED, TIER film; 170 line files,
+29,607 frames; the 744 skin points of the lips' box whose least
+triangle height is 0.5 mm and over). THE TRIAL'S OWN = further off
+on the scratch by over 10 degrees where ecafd11e was at 10 or
+under. Read against his records: none names the scratch.
+
+WRONG WORD 63 (mine, a key in the record): shapesOfBThatCarryARow
+names all 67 shapes, for on the scratch every shape holds a NORMAL
+list and this reader did not ask whether it is all zeros (my SH
+reader asks; 9 are not). No count is wrong by it: a row of zeros
+carries 0. The reader is not changed; the key is to be read as
+"shapes of B with a NORMAL list".
+
+- OW1 HELD: 744 points; further off on the scratch 28,928; the
+  trial's own 15,464 (as the HB record).
+- OW2 HELD: his right half (379 points, the trial's own 11,411): in
+  the 14,651 frames the smile is on, 11,274; with mouthSmileRight's
+  row left out 187 (it carries 11,087, 98.3 in 100); cheekSquint
+  Right's carries 2,365; mouthSmileLeft's 479. His left half (365
+  points, 4,053): 4,045; with mouthSmileLeft's row out 545 (it
+  carries 3,500, 86.5 in 100); cheekSquintLeft's 1,109;
+  mouthSmileRight's 279.
+- OW3 HELD: with jawOpen's row left out the trial's own rises: his
+  right 9,188 to 9,745, his left 3,719 to 3,845.
+- OW4 HELD: 12,776 of the 15,464 stand in the two end boxes (82.6
+  in 100).
+- Rows whose carried count is not 0: jawOpen, the smile pair, the
+  cheekSquint pair; no other.
+- 106 of the 744 points hold any; the ten that hold most hold
+  5,382; nine of the ten on his right at x -38.2 to -22.2, y -91.0
+  to -88.6 mm, least heights 0.5794 to 0.9025 mm.
+- The five worst by degrees (one from a face): points 2227 (x
+  -36.1, y -91.0) and 2343 (x -35.2, y -90.4) in C5.02 frames 119,
+  120, E4.06 89, G3.07 203, G3.17 126: ecafd11e 2.8 to 9.5 off, the
+  scratch 42.5 to 50.7. In all five the smile pair stands at 0.467
+  and the cheekSquint pair at 0.408.
+- By file, then: on full triangles the trial's own further-off
+  places are carried by the near side's SMILE ROW laid at part
+  weight (0.467 in the five worst); alone at weight 1 that row
+  leaves no point over 10 (the SH record). Why is NOT READ here; my
+  TS record read that 19 shapes' own row at half weight leaves a
+  named point further off by over 10.
+- Tally: 398 cells, 97 not held, 4 not judged. Wrong words 63.

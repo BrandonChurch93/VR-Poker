@@ -5908,3 +5908,7 @@ in full: B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md.
   itself puts further off (ecafd11e at 10 or under), 15,464 stand
   on points whose triangles are 0.5 mm high and over. Meets nothing.
   Forecasts: 394 cells, 97 not held, 4 not judged.
+- 8:17 PM MT Dec 11: on full triangles the scratch 13409779 puts 15,464
+  point-frames further off where ecafd11e was at 10 or under; the
+  near side smile row at part weight carries them. Meets nothing.
+  Forecasts: 398 cells, 97 not held, 4 not judged.

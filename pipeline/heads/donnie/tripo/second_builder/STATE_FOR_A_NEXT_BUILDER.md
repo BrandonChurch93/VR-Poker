@@ -2362,3 +2362,9 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   .py (8605c6cb6; --root --a --b --json [--bands] --out; not to
   change). Forecasts 394 cells, 97 not held, 4 not judged. Next
   mail 8:19 PM.
+- 8:17 PM MT Dec 11: OW read in the (4) paper and one page item 107;
+  reader the_trials_own_further_off_point_frames_on_points_of_
+  full_triangles_by_row_over_every_frame_of_donnies_line_files.py
+  (7a3c05206; not to change; its key shapesOfBThatCarryARow names
+  all 67 shapes: wrong word 63). Forecasts 398 cells, 97 not held,
+  4 not judged. Wrong words through 63.
