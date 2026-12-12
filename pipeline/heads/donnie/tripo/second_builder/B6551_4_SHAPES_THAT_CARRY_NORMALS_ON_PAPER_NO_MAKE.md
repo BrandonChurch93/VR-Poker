@@ -1929,3 +1929,16 @@ the kind was made and not landed: z2 (this paper's lines 215 to
 226). Mailed now, sooner than the 25 minutes, as a correction
 of a mail the lead rules from. No number in the 5:05 PM mail
 was wrong.
+
+## The check of this paper's lines 1737 to 1931: FORECAST (5:11 PM MT)
+
+The tool of 700532846, not changed, on lines 1737 to 1931 (the
+blocks since 5:01 PM) against the records they name: the b6600
+record, the sums on kept points, the older sums, the two
+rows-kept records, Sal's words' record, my z2's px record, the
+(4) paper's earlier check records. Forecast:
+- VK3: 60 to 85 in 100 of the numbers read are found in a
+  record (the blocks hold bars, forecasts' ends and
+  subtractions).
+- VK4: of those found in none, read by eye, none is a count
+  that a record holds as another number.
