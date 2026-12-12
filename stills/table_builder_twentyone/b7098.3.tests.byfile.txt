@@ -37,6 +37,7 @@ Of those, naming a discard, a swap, wayFromOf or rideWayPose:
  table.carryfan.test.ts
  table.fansteps.test.ts
  table.loosesteps.test.ts
-Patterns: (1) tableSystem|from "../src/scenes/table"|scenes/table/draw"
+Patterns:
+ (1) tableSystem|from "../src/scenes/table"|scenes/table/draw"
  (2) builtDonnie|joinDonnie|builtVince|joinVince|builtSal\b|joinHeld|seatSal
  (3) startNight  (4) wayFromOf|rideWayPose|discard|cards_swapped
