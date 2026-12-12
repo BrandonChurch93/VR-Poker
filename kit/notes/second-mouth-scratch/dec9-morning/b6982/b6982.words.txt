@@ -1,0 +1,24 @@
+b6982.words.txt -- the second mouth's builder, words and forecast for B6982 (2), by file, no start. Pushed first.
+THE WORD: B6982, 6:21 AM. (2): from the three lays I kept, where the lips' corners stand against the two boxes at the
+ hold; for each box the px of hollow and of skin by column; whether the box lies over the open mouth's corner at that
+ pose; what by file sets the boxes' place. (3): the approved picture stays unopened by me.
+GUARD, my paper against the word: each of the three lays holds one file, my test (ff1c142afa0f), and no picture. The
+ draws kept no still. What the draws kept of the boxes is the three [mouthhold] lines of each log: sums over a box.
+THE TOOL: c216.sh <print limit> <from line> <to line>. Two starts, the tool unchanged between them (cwd /tmp/l99):
+  timeout 60 bash c216.sh 45 1060 1098 > c216.1060.out      (how the corners are found)
+  timeout 60 bash c216.sh 30 1119 1130 > c216.1119.out      (how a box is set from its corner and what it counts)
+ Read only: the test in the three kept lays and my three draw logs of Road H. No draw, no npx. Nothing deleted.
+ Prints: c216.1060.out, c216.1060.full.txt, c216.1119.out, c216.1119.full.txt; the full prints by hand if a line is cut.
+
+FORECAST
+ The logs hold no px by column, and the lays no picture: 9 in 10. So the by-column px cannot be given by file: I say
+ so and give what the files do hold.
+ Line 1123 sets the box from the corner point: 6 px toward the mouth's middle, 3 px outward, 6 rows from the point's
+ row down: 3 in 4.
+ The corner is the end point of the loop where the lips' skin ends, put on the screen from the head's own points with
+ the hold's shapes set: 3 in 4. So the box lies by its rule over the first 6 px of the opening inward of the corner.
+ Cost: under 2 s each.
+ If a start ends by its bound alone with no reading, it may go once more at 90 s; I say so in the mail.
+GATES: no start under 1,640 MB of free memory, stop at 1,600 MB; disk floor 3,000 MB on root. Both as my paper has them.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+ 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
