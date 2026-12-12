@@ -3516,3 +3516,14 @@ and you say which in your next mail."
   frames) by the same classes; it needs a NEW reader made from
   read OF's (33b53df28) as OP's was made from OL's; bound 25
   minutes. Next mail promised 9:25 AM. No start is running.
+
+## Note of 8:54 AM MT Dec 12: A START IS RUNNING
+
+- Read OQ's start began 8:53 AM (forecast 899133e5d pushed
+  first): /dev/shm/s1/oq.sh, log /dev/shm/s1/oq.log, errors
+  oq.err; bound 25 minutes (ends by 9:18 AM); it is done when
+  the log holds a line "bound-or-end N". Read OP's reader
+  unchanged with --kinds line --jawscale 0.62. No new reader was
+  needed. If this turn ends first: do not start it again while
+  it runs (pgrep -f oq.sh); read the log, write read OQ as item
+  226, mail by 9:25 AM.
