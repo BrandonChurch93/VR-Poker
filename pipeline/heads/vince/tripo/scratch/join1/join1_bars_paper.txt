@@ -1,0 +1,57 @@
+join1_bars_paper.txt -- by /root/vince_head_second; written after the clock read 8:21:43 PM MT, Friday December 11 (root free
+2,196 MB, /dev/shm 3,735 MB, memory 6,954 MB free, read in the same command). ON PAPER ALONE, on the lead's B6712 (5): no run, no
+draw, no make, no test; no head file, pin, test or bar changed; nothing offered, placed or laid. Every number is copied from a
+pushed print of this branch, named by its commit. Nothing is called MET by this paper.
+
+1. THE TRIAL'S OWN BARS: NONE. join1_words.txt (1a9dbc18), written before the tool, says of the trial: "It names no bar: every line
+   below is a COUNT." So no line of the trial can read MET or NOT MET; a forecast line reads AS FORECAST or MISSED. No bar is written
+   now, after the numbers.
+
+2. THE TRIAL'S LINES BY NAME, each with what it reads today
+   J1 the two files (sizes; index entries that differ 87 film, 64 rough; no byte elsewhere)   AS FORECAST   prints 22be3e16, 5d9f9084
+   J2 joining triangles with an area over 0 on the trial files: 0; nearest at the seat: 0 in 12 cells   AS FORECAST   same prints
+   J3 px2 NEAREST on the standing files: rough six cells AS FORECAST; film (1), (2), (6) AS FORECAST; film (3), (4), (5) MISSED
+      (forecast 0.05 to 0.6 and 0.02 to 0.4, read 0.00)                                                    same prints
+   J4 what stands nearest behind (rough) and NOTHING OF THE HEAD 0 samples in 12 cells                  AS FORECAST   same prints
+   J5 rows on no triangle: 0 more on both tiers                                                          AS FORECAST   same prints
+   J6 the laugh still more px2 than REST: rough AS FORECAST; film MISSED (0.00 and 0.00)                 same prints
+   J7 cost of the make                                                                                    AS FORECAST   same prints
+   DRAW 1 (rough, standing head): the Dec 9 still byte for byte                                           AS FORECAST   2c6b9f57, 08b3d822
+   DRAW 2 (rough, trial): 11 px differ, all inside the mouth's box, 0 outside, greatest 47 levels         AS FORECAST   a57842ba, af2fcc17
+   DRAW 3 (film, trial): seat tick 60 outside the box 25 px where 0 were forecast; seat ticks 18 and 70: 40 and 49 px where 0 to
+      30 were forecast: MISSED. Inside the box 1 px, close stills 5, 10, 7 px: AS FORECAST.                 3a9b44f5, 2e346cc1
+   DRAW 4 (film, standing head): the 2:53 AM stills byte for byte, six stills (F1); draw 3 against draw 4 outside the box 25, 39,
+      48 px (F2); every px that differs follows the head's file (F3)                                      AS FORECAST   071ee1fd, 0c84c8d9
+   SUM 1 (top light's rays, standing list): R1 AS FORECAST (0.01 px); R2 MISSED in both parts (2.2 and 1.6 of 100 rays where 10 to
+      60 and 2 to 30 were forecast); R3 AS FORECAST (48 rays cross 12 of the 25 px; the blocks beside 0 and 0)   77a8cbc1
+   SUM 2 (the same rays, what casts; the stills' brightness): S1 to S4 AS FORECAST (90 rays; 4 joining triangles 37998, 37999,
+      38004, 38006; the trial LIGHTER on 25 of 25 px outside the box); memory beside it NOT READ          3dc6b81d
+   (e) THE TESTS: by rg no file of tests/ names either blob; the rows of tests/faces.head.vince.test.ts that read the index: NOT RUN.
+
+3. WHAT WOULD STAND BEFORE ANY PLACING OF SUCH A PAIR, none of it the trial's own, each with what it reads for the trial's files today
+   Rule (i), my gate: NOT RUN. Rule (i), a blind sheet: NOT RUN (the lead's B6663: no blind sheet).
+   The pins of the two blobs (pipeline/heads/vince/tripo/shape_pins.points.json lines 79, 85, and 10 other pipeline files): NOT RUN;
+      the trial's files bear other blobs than the pinned ones (MEASURED by blob), so a pin of a blob cannot hold them as it stands.
+   K7 (w5_words.txt: the six rows world.vince.mouthbox, crease-seam, left-balance, mouth-inside, mouth-switch, world.skin.grade as
+      tests on the export): NOT RUN, on the trial's files and on the standing ones. K7 is a bar of the trial W5, not of join 1.
+   K1 to K6 of w5_words.txt are W5's bars on the light's band at rest; they were not written for join 1 and are NOT RUN on it.
+   The lines of the standing NOT MET list: none is read again by the trial; the list stands unchanged as sent.
+   FOUND WITH THE TRIAL, not mended (the lead's B6712 (3)): on film the trial moves 25, 39 and 48 px on the jacket outside the
+      mouth's box on the three seat stills. No bar stood for it before its number; the forecast was 0 and MISSED.
+
+4. THE ONE RUN I WOULD TAKE NEXT (not run; it waits for the lead's word): ONE SUM, no draw, no make, the film tier alone (on rough the
+   head is in no shadow pass by src/faces/headcast.ts). The rays of sum 2 (Vince's top light at its place by file, 66 points on each
+   of the 87 joining triangles, backs alone, the standing film head's list) at each of the SIX poses of join1_make.py, each named by
+   its source: (1) tripo.json's poses.laugh in the world L; (2) the same in the world T; (3) the first mouth's tick92.pose.json in L;
+   (4) the same in T; (5) the page's laugh still's own weights and world; (6) REST, the kept seat rest's own weights and world.
+   Counted a cell: rays whose back faces of "head" are joining triangles alone, and which joining triangles those are, by number;
+   and over the six cells the list of every joining triangle that is the only back face on some ray. Cell (5) is the control: it must
+   repeat sum 2 (90 rays; triangles 37998, 37999, 38004, 38006).
+   WHY THIS ONE: it says, without a draw or a make, how many of the 87 a way-1 file would have to leave as they stand for the top
+   light's shadow of the head to stay as it is in those poses, and whether REST is touched at all.
+   COST: one process through the guard, under 40 s; memory under 600 MB, read this time by the tool's own peak; root 0 MB; /dev/shm
+   under 1 MB (the print). Words and forecast pushed before the tool; the tool pushed before its run.
+   FORECAST: cell (5) repeats sum 2. Over the six cells the joining triangles that are the only back face on some ray: 4 to 14 of
+   the 87. At REST: 0 to 6. Cells (1) to (4): 2 to 10 each.
+   WHAT IT WOULD NOT SAY: ticks 18 and 70 of the page's laugh (the head's world at those ticks is in no file I hold); the lamp's
+   rays; the body, the collar; whether a px moves. A draw would still be needed for that, and none is asked here.
