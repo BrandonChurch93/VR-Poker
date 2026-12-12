@@ -1135,3 +1135,26 @@ tests/men.wrists60 seed 3 139 and seed 1987 161. BY SUM without the six reads: 1
 - Two nights in one process: the stamp is made from the world of its tick, so by form the same on both.
 Odds, mine: with WAY S on both sides tests/men.reach line 108 green: 6 in 10. My rows of 30.4 all green: 8 in
 10. Two nights the same (tests/table.twonights): 9 in 10. His six cases still at or under 60 mm: 7 in 10.
+
+## 31. B6885 (1:43 AM, Dec 12): the table's side of WAY S, a scratch trial on top of 058b0574
+
+### 31.1 FORECAST, pushed before a line is written (mine, NOT MEASURED but where said)
+- Whether my WAY S and the men's builder's "way one" are one way: UNKNOWN to me. His mail of 1:12 AM is not in
+  my view, and I fetch nothing of his. His count is about 16 lines in my file against my 11 (STATED by the
+  lead). What I write is section 30.2's WAY S and no more; if his way wants more on the move than the action
+  before (name, variant, first tick), that is where the two part.
+- The lines: src/scenes/table/handsteps.ts alone. A new optional field on HandMove,
+  `came?: { action: string; variant: number; since: number }`, from three new stamp keys (mvCameAction,
+  mvCameVariant, mvCameSince), written where his own action is written on a stamp (`stampActionNow`, and
+  `stampMen`'s branch for a move with no name of its own), on a push of chips alone (ante, bet, call, raise),
+  from `man.before` of that tick. `moveOf` gives it; `keyOf` holds it; `unstampMove` takes the keys off. About
+  20 lines in with the words over them (11 without), 2 changed. No line of onmove.ts, of a test, or of
+  another builder's file.
+- The branch: local scratch/came0885, remote agent/blender-table-trial-came0885, one commit on
+  058b0574233592fdd9d547264c005c074ea80431. Scratch: not offered, not named, not laid.
+- The starts, each its own, one process at a time, from the clean commit: the type check exit 0 (9 in 10);
+  tests/table.payhold 1 of 1 green, 28 s, bound 35 (9 in 10); tests/table.handsteps 16 of 16 green, 41 s,
+  bound 51 (9 in 10); tests/table.touchtick 5 of 5 green, 45 s, bound 56 (9 in 10). Root 0 MB by the starts;
+  no start under 1,640 MB.
+- What the draw does with it before his side is written: nothing (no giver reads the field yet): 9 in 10.
+If a line falls it is said as fallen with its number; no cause beyond the print.
