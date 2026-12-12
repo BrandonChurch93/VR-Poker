@@ -1,0 +1,62 @@
+# BY SUM over BY FILE: Sal's stamps in my Dec 11 dumps against his giver's let-go, reckoned from the record's keys.
+# No start. Reads: the dump (jsonl), src/scenes/sal/built/record.seated.film.json of 0743e0b4 (the same blob on fe5aba7b).
+import json,sys,collections
+rec=json.load(open('/dev/shm/sal.record.json'))
+perf={p['name']:p for p in rec['actions']['performances'] if 'name' in p}
+names=set(perf)
+PART={'ante':'sal.action.push-a-bet','push a bet':'sal.action.push-a-bet','match the keys':'sal.action.push-a-bet','call':'sal.action.call','raise':'sal.action.raise','fold':'sal.action.fold','deal':'sal.action.deal','deal the draw':'sal.action.deal-the-draw','dealer draws':'sal.action.deal-the-draw'}
+def count(part):
+    n=0
+    while f'{part}.{n+1}' in names: n+=1
+    return n
+def held(p,pred,frm=0):
+    for i in range(frm,len(p['heldNames'])):
+        if pred(p['heldNames'][i]): return i
+    return -1
+def steps(r):
+    part=PART.get(r['action'])
+    if not part or not isinstance(r.get('since'),int): return None
+    n=count(part); clip=f"{part}.{min(n-1,max(0,r['variant']))+1}"; p=perf[clip]; k=4.0
+    if r['kind']=='deal':
+        if not (clip.startswith('sal.action.deal.') or clip.startswith('sal.action.deal-the-draw.')): return None
+        i=held(p,lambda x:x=='deck_pick'); lv=p.get('cardLeaves')
+        if i<0 or not lv: return None
+        pick=p['held'][i]; tot=max(1,r['of']); nth=max(0,min(tot-1,r['nth']))
+        if tot<=len(lv): lg=lv[nth]['step']
+        else:
+            u=nth/(tot-1) if tot>1 else 0; lg=int(u*(lv[-1]['step']-lv[0]['step'])+lv[0]['step']+0.5)
+        ts,ls=pick,max(pick,lg)
+    elif r['kind']=='fold':
+        if not clip.startswith('sal.action.fold.'): return None
+        a=held(p,lambda x:x=='cards_low'); b=held(p,lambda x:x in('fold_toss','fold_shove','fold_lay'))
+        if a<0 or b<0: return None
+        ts,ls=p['held'][a],p['held'][b]
+        if ls<ts: return None
+    elif r['kind'] in('ante','bet','call','raise'):
+        if not any(clip.startswith(x) for x in('sal.action.push-a-bet.','sal.action.call.','sal.action.raise.')): return None
+        gi=held(p,lambda x:x=='chips_grab')
+        if gi<0: return None
+        b=held(p,lambda x:x in('bet_push','bet_push_far','chips_toss','call_set'),gi+1)
+        if b<0: return None
+        ts,ls=p['held'][gi],p['held'][b]
+        if ls<ts: return None
+        if clip=='sal.action.call.2': k=min(4.0,(round(0.9*60)-2)/ls)
+    else: return None
+    touch=max(r['first'],r['since']+int(ts*k)); lg=max(touch,r['since']+int(ls*k))
+    return clip,touch,lg
+if __name__=='__main__':
+    f=sys.argv[1]
+    tot=collections.Counter(); cutb=collections.Counter(); ex={}; nos=collections.Counter(); worst={}
+    for l in open(f):
+        r=json.loads(l)
+        if r['seat']!='Sal' or r['kind'] not in('deal','fold','ante','bet','call','raise'): continue
+        key=(r['kind'],r['action'])
+        s=steps(r)
+        if not s: nos[key]+=1; continue
+        tot[key]+=1
+        if isinstance(r.get('cut'),int) and r['cut']<s[2]:
+            cutb[key]+=1; d=s[2]-r['cut']
+            if key not in worst or d>worst[key][0]: worst[key]=(d,r['seed'],r['id'],r['first'],r['since'],r['cut'],s)
+    print(f)
+    for k in sorted(tot): print(' steps by sum',k,'things',tot[k],'cut before the let-go',cutb[k],'most',worst.get(k))
+    for k in sorted(nos): print(' no steps by sum',k,nos[k])
