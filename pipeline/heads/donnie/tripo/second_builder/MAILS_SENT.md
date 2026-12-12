@@ -467,3 +467,4 @@ Points further off, film, each shape alone with its row (b6437/b6776_each_shape_
 Two shapes together at weight 1 (b6437/b6776_two_shapes_together...json): 17,514, in 913 of 2,211 twos.
 Why: NOT READ. Nothing MET. One page items 137 to 142.
 Next, running: which frames hold the greatest mean off with every-shape rows, by file. Mail 11:52 PM.
+SENT 11:28 PM MT Dec 11 (the words above, 147 by wc -w).

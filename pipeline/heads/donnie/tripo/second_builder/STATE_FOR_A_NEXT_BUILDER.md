@@ -2527,3 +2527,23 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   the command in a script file; wait on it by a loop on the out
   file's "exit" line, never by pgrep -f (it matches its own shell).
 - Next mail 11:31 PM. No ruling since B6776 but the guard B6809.
+- 11:28 PM MT Dec 11: mail sent (147 words; next 11:52 PM). Since the
+  last note, by sum on paper, NO head file made: LB (two shapes
+  together at weight 1, each with its row: 17,514 points further
+  off in 913 of 2,211 twos; each alone 0), LC (mean off over every
+  frame's moved lips'-box points, film ecafd11e: no rows 12.330,
+  the nine 10.879, a row on every shape 4.723), LD (the same on
+  rough 0ede6f9a: 14.258, 12.511, 5.665). One page items 140 to
+  142. Forecasts 477 cells, 114 not held (new LB3, LC3, LD2), 4
+  not judged. New readers of mine, not to change:
+  two_shapes_together_at_one_weight_each_with_its_own_row_by_sum_
+  no_file_made.py (ddf4fac1e); mean_off_and_points_over_20_and_
+  over_5_by_sum_over_every_frame_for_two_sets_of_rows.py
+  (1ed75c8f9); frames_with_the_greatest_mean_off_by_sum_for_two_
+  sets_of_rows_over_every_frame.py (c1d64f84b).
+- Running detached from 11:27 PM: read LE (forecast in the B6551
+  paper), script /dev/shm/s1/le.sh, log /dev/shm/s1/le.log; its
+  record lands in b6437/b6776_frames_with_the_greatest_mean_off_
+  by_sum_...film_ecafd11e_join_0743e0b4e.json and is not yet
+  committed. /dev/shm/s1/rough_shape_names.txt holds the rough's
+  57 shape names, comma-joined.
