@@ -4081,3 +4081,10 @@ and you say which in your next mail."
 - No start under 1,640 MB free on root; stop at 1,600. Mail
   by 11:25 AM. Free on / now 2946 MB.
 - Guard: read against my paper; nothing differs.
+
+## Forecast pushed before the one start, 11:07 AM MT Dec 12
+
+- Item 241 holds the forecast of B7106 (1); the tool is
+  laugh_adds_over_nights.tool.ts (sha256 c24efcc0). NOT YET RUN.
+- The start named by B7106 (1) is ONE: tsx on the tool, seeds
+  1 to 10, wall 240 s, timeout 300 s. Free on / 2946 MB.

@@ -14059,3 +14059,37 @@ Nothing MET; no set picked or offered.
 - Added 10:48 AM MT: item 240 (3) rests on actions.ts line 616
   too (lean in: kind react, 1 second, brow 0.5 at 0.3), read
   after the item was written; the item's words stand.
+
+### Forecast, written 11:07 AM MT Dec 12: item 241, B7106 (1), before the one start
+
+B7106 (1): THE FORECAST, pushed BEFORE the one start. The
+tool is written: laugh_adds_over_nights.tool.ts in this
+folder (sha256 c24efcc0, first 8). NOT YET RUN.
+- (1) WHAT THE START RUNS: the join's own tsx (as its tools
+  run, package.json lines 20 to 28) on my tool, from the
+  join's tree /tmp/w/j3 (0743e0b4e), which it only reads.
+  It plays whole nights as the join's tools do (startNight
+  of src/capture/worldtake.ts: preset night.first, the
+  made-up player, the list read), tick by tick, and at each
+  tick where the line of Donnie's slice is one of his 11
+  rows it reads his tells, temper, action and body's brow
+  and puff, and the join's faceAt twice: as the night hands
+  it, and with the adds taken off (the laugh's own).
+- (2) THE BOUND: seeds 1 to 10; 400,000 ticks a night at
+  most; a wall of 240 seconds read each 2,000 ticks, where
+  it stops and says which nights were whole; a timeout of
+  300 seconds outside it. No second start.
+- (3) SECONDS: I expect 120. DISK: one report under 40 kB
+  in this folder; tsx's own cache in /tmp, under 20 MB. Free
+  on / now 2946 MB (no start under 1,640).
+- (4) HOW MANY ROWS (my guess, not read): 7 of the 11 said
+  at all in the 10 nights; 3 of the 11 under an add at
+  least once (a tell; the body's brow).
+- (5) THE LARGEST SUM I EXPECT, each shape, at his 11 rows:
+  cheekSquint 1.0 (0.25 over the laugh's own); mouthPress
+  0.30; browInnerUp 0.56 (0.20 over); mouthFrown 0.0 and
+  browDown 0.0 (I expect no temper: the made-up player lays
+  no hands on him; NOT READ, a guess).
+No head file made; nothing drawn; nothing fitted or offered.
+Nothing MET; no set picked.
+- Tally: 816 cells, 185 not held, 5 not judged.
