@@ -15253,3 +15253,65 @@ Brandon's copy; whether QH5 or QH6 would be seen; at rest.
 Nothing fitted, offered or laid; no set picked.
 Why: NOT READ. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7184 (3): the rough hairline against the film's at the seat's view, by file, written 1:26 PM MT Dec 12: item 265, XX
+B7184 (3): THE ROUGH HAIRLINE AGAINST THE FILM'S AT THE SEAT'S
+OWN VIEW, BY FILE, on the stills I hold. No start asked or
+spent. The forecast of item 264 was pushed first (03ef9af55).
+Free on / 2813 MB; memory available 3509 MB. By pgrep
+(0 lines) nothing runs. Nothing under /dev/shm deleted.
+MEASURED BY A RULE OF MINE (hairline_edge_px.tool.py,
+79c3eaa7, run once a tick, not changed after the forecast;
+records b7184_hairline_edge.s2.t21659.json and .t21644.json):
+- Tick 21659 (rough cfb21186, film a4428364; band x
+  1625 to 1785, y 160 to 272): columns with a row in
+  both 161 of 161; the rough's rows 221 to 261.
+  Film's row less rough's: the same row in 90 columns,
+  film lower in 41, higher in 30; mean -0.32 px, mean
+  of size 1.49 px; of size over 1: 26, over 2: 20,
+  over 4: 15; the greatest -23 px.
+- Tick 21644 (rough 7e34a9ec, film 885ea62c; band x
+  1580 to 1740, y 160 to 272): columns with a row in
+  both 155 of 161; the rough's rows 222 to 263.
+  Film's row less rough's: the same row in 87 columns,
+  film lower in 43, higher in 25; mean -0.12 px, mean
+  of size 1.44 px; of size over 1: 25, over 2: 18,
+  over 4: 14; the greatest 26 px.
+THE FORECAST: HL1 HELD (161 and 155 columns, 120 asked).
+HL2 HELD (mean of size 1.49 and 1.44 px, under 3; over 4:
+15 and 14 columns, under 30). HL3 HELD: looking whole at
+1430x804 at tick 21659 (rough cfb21186, film a4428364) I can
+NOT tell the rough's hairline from the film's: the fringe's
+points over his forehead stand alike. No miss of forecast.
+WHAT I DO NOT KNOW: why 15 and 14 columns stand over 4 px
+(the greatest 23 and 26): NOT READ. One reading, not
+checked: at the side of a point of the fringe one px
+sideways moves my rule's row by the point's height.
+WHAT THIS IS NOT: not mm against Brandon's copy (the page
+does not draw it); not the first builder's 29 points; not
+at rest; one seat, one moment of one seed, two ticks.
+SEEN BY EYE BESIDE THE HAIRLINE, said for honesty, no new
+finding claimed: whole at 1430x804 the rough's cheek and jaw
+show flat faces where the film's are smooth; that is the
+normals matter of B7157, CLOSED, not the hairline.
+MY HOLDING: the rough hairline's 3.44 mm against the 3 mm
+bar is NOT SEEN at the seat's size by this read: the part
+over the bar is 0.28 px by my arithmetic of item 264 (not a
+measure), and rough and film agree to the row in 90 and 87
+columns. The row STANDS as worded on the first builder's
+paper (on the join's pair NOT READ). No mend asked; the ONE
+build of QH5 or QH6 stays unspent and the lead's choice.
+WHAT IS LEFT OF MY LIST (item 254), and what each takes:
+- (8) the lip's rim back to the seat (E3.04, far frame,
+  ticks 71 and 100; a mend would be new film bytes): no
+  still held; would take ONE film start (about 2,690 MB of
+  memory, 127 s a still) at a moment I would first find by
+  file. Seen at the seat's size or not: NOT READ.
+- (9) film alone (brows, ears): the lead's; a film start of
+  the same cost.
+- (4)'s build: makes a file; the lead's choice; not asked.
+By my own holding nothing left on the list is KNOWN to be
+seen at the seat's size; (8) alone is not yet read.
+Nothing fitted, offered or laid; no set picked.
+Why: NOT READ. Nothing MET.
+- Tally: 816 cells, 185 not held, 5 not judged.

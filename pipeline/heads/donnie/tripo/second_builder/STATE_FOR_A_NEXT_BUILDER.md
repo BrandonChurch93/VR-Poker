@@ -4426,3 +4426,7 @@ Guard: where a hash, count or name in a ruling of the lead's differs from your o
 ## B7184 (2) and (3): /dev/shm listed, my miss, the hairline's forecast pushed before the read, 1:25 PM MT Dec 12 (B7184 (2), (3); item 264)
 
 MISS: /dev/shm is 3,586 MB of 3,663 MY OWN old scratch by this STATE (13 of 19 folders), not 52 MB as mailed at 1:09 PM. Table: b7184_dev_shm_listing.md. NOTHING under /dev/shm is deleted before the lead's word. Of s1, 41 MB can go (b6704 json, bytes zipped in c2713f6f6; scratch film b6609, on the scratch branch). Next item: (4) the rough hairline, by file on held stills with hairline_edge_px.tool.py (79c3eaa7); forecast HL1 to HL3 in item 264; no start asked.
+
+## B7184 (3): the rough hairline read by file at the seat's view; not seen; what is left, 1:26 PM MT Dec 12 (B7184 (3); item 265)
+
+By my rule (hairline_edge_px.tool.py 79c3eaa7) on held stills, seed 2: tick 21659 161 of 161 columns, same row in 90, mean of size 1.49 px, over 4 px 15, greatest -23; tick 21644 155 columns, same 87, mean of size 1.44, over 4 px 14, greatest 26. HL1, HL2, HL3 HELD. Holding: the rough hairline's row is NOT SEEN at the seat's size; it stands as worded; no mend asked. Left: (8) the lip's rim (film; one film start, not asked), (9) film alone (the lead's), (4)'s build (the lead's choice). Why the 15 and 14 columns over 4 px: NOT READ.

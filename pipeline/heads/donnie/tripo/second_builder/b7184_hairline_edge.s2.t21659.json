@@ -1,0 +1,39 @@
+{
+ "tool": "hairline_edge_px.tool.py",
+ "rough": {
+  "still": "stills_normals_trial.rough.s2.t21659.standing.png",
+  "sha256": "cfb21186",
+  "columnsWithARow": 161
+ },
+ "film": {
+  "still": "stills_one_tier.film.s2.t21659.standing.png",
+  "sha256": "a4428364",
+  "columnsWithARow": 161
+ },
+ "band": [
+  1625,
+  1785,
+  160,
+  272
+ ],
+ "columnsWithBoth": 161,
+ "columnsFrom": [
+  1625,
+  1785
+ ],
+ "rowsOfTheRough": [
+  221,
+  261
+ ],
+ "filmLessRoughPx": {
+  "mean": -0.32,
+  "meanOfSize": 1.49,
+  "sizeOver1": 26,
+  "sizeOver2": 20,
+  "sizeOver4": 15,
+  "greatest": -23,
+  "filmUnder": 41,
+  "filmOver": 30,
+  "same": 90
+ }
+}
