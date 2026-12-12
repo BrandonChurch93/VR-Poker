@@ -1,0 +1,40 @@
+B7098 (1): THE FIRST START, WRITTEN BEFORE THE SECOND
+The table's second builder, 10:47 AM MT, Dec 12, 2026 (clock read).
+MEASURED by me from the probe's prints unless marked. NOT CAST by
+the first table. Headset: UNKNOWN against every number.
+Command: bash /tmp/b7098.1.sh 2 (scratch (a5) 20934d6d, seed 2,
+Donnie, 45 ways). Exit 0, 1 passed, 48 s by the wall; least on
+the available column 6,589 MB; before it 7,168 MB available and
+9,472 MB free on /.
+
+FALLEN FORECASTS, THREE, all on the HIGH side:
+ Kept with given up: forecast 0 to 20; MEASURED 24, on 7 ticks
+  of 5 ways, deepest 9.617 mm ((a4) 0; (a2) 47). The 0 is NOT
+  kept on this night. (I wrote that I did not expect it kept.)
+ One his and not on its way, in a rim crossing: forecast 0 to
+  6; MEASURED 36, deepest 24.650 mm ((a4) 0, (a2) 0; the closed
+  a3 17).
+ On the tick the card leaves his fan: forecast the most 15 to
+  32 degrees; MEASURED 37.7 on every one of 29 (tick, card)
+  pairs.
+MY MISS, as I read it from these numbers, NOT YET READ BY FILE:
+37.7 is two of the even line's parts (2 x 18.9). The first tick
+a given-up card is drawn off his fan is one tick AFTER the tick
+my line counts from, so my "+ 1" makes it turn two parts on its
+first tick, beside cards that are still in his hand. All 24
+crossings are 0 to 1 ticks after the card was given up.
+
+FORECASTS THAT HELD: wall 48 s; least 6,589 MB; ways 45; joints
+0 and palm 0 through a card of his fan on its way; two of his
+fan 0; two not his 0 (forecast 0 to 25); a part of his hand
+through a card not his 249 (240 to 300); most turn of a card of
+his 25.339; after the leaving tick the most thin-axis turn of a
+given-up card 18.9 degrees (17.5 to 20.5), pairs over 20 degrees
+0 of 290 (0 to 10).
+
+No red by exit; B7098 sets no stop but the first red. The second
+start goes on as granted, on the same tree, so that both nights
+stand beside each other: bash /tmp/b7098.1.sh 3. My forecast for
+seed 3 as pushed; by this start I expect it to fall the same way
+(the one-his kind over 6, the leaving tick 37.7), and say so
+here before the start. The trial is NOT changed between starts.
