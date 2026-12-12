@@ -1,0 +1,21 @@
+b7247 words, the second mouth's builder, before any read of B7247. Pushed before the reads.
+THE GRANT (B7247 (3)): ONE by-file read on one paper, no start: (a) Donnie's film sha as portraits.json, built/bytes.json and holds.measured.json
+each hold it, and whether the three agree; (b) whether points 14101 to 14106 are the film file's last six. And (4): one line: since which commit
+the hold's first check is red, and whether it is red on 0743e0b4.
+WHAT I DO, by file alone, one process at a time, nothing started, nothing made, nothing deleted, no test, limit or record changed:
+ 1. c266.py (pushed, unchanged): the three records' lines that name Donnie; the report's first lines; the tool's lines 1168 to 1184 beside the film.
+ 2. c273.sh (new, pushed first): reads of the git store alone (cat-file, ls-tree, log, diff of names, merge-base, rev-parse, ls-remote); no fetch,
+    no checkout, no change of any tree. For 0743e0b4: whether my clone holds it, and which files differ from bcbbbe7c.
+ 3. c274.py (new, pushed first): the kept film file /tmp/s113/base.film.glb read as bytes: the head's point count, its last six points, and for
+    each the other point of the head that stands at its x and y; the report's edgeBack entry beside it. The file is not written.
+FORECAST:
+ (a) each of the three records holds a sha for Donnie's film head; the three agree with each other; none is 1b847a62 (0 text files hold it,
+     MEASURED in Mail 578). If Donnie stands on the portraits' list of men without a row, I say so.
+ (b) each of the film file's last six points (12493 to 12498) stands at the x and y of a skin point and 2.0 mm behind it (within 0.01 mm), and no
+     other point of the head does. The report's 14101 to 14106 number rows of the head before the fit (15,756 points). Whether the two sets are
+     the same six: shown only if a file with the before rows stands; else it stays UNKNOWN by number and is shown by the 2.0 mm alone.
+ (4) my clone does not hold 0743e0b4: forecast UNKNOWN whether red there, no start to find out. Since which commit: the red was read on the tree
+     of bcbbbe7c; no earlier tree was drawn by me, so the first red commit stays UNKNOWN unless my own papers name an earlier draw.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the
+stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+RED by name, unchanged: the hold's first check on both tiers; rows 7 and 8; closed rows stay closed and NOT MET by name; wording two closed on paper, NOT MET.
