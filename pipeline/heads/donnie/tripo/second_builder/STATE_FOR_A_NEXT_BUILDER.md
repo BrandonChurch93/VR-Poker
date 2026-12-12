@@ -2965,3 +2965,17 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   2,989 MB): rows fitted at each shape's mean standing weight
   (MEANW) beside SCALED and MADE, parted as read NT. Record stem
   b6437/b6945_the_off_under_rows_fitted_at_each_shape_s_mean_*.
+
+## Note of 6:17 AM MT Dec 12
+
+- Read NU (item 202; /dev/shm/s1/nu.sh; 12 minutes inside a
+  bound of 25; reader be1cc1ef2): MEANW, a row made at each
+  shape's mean standing weight, divided by it, scaled as a file's
+  row is. Further off: film SCALED 351,693, MADE 231,370, MEANW
+  217,985; rough 318,406, 178,685, 174,884. Mean off: film 4.723,
+  3.445, 4.112; rough 5.665, 4.036, 4.918. All seven cells held.
+  Tally 669 cells, 147 not held, 5 not judged.
+- A sum in memory: the mean weights came from the same line
+  files; no file, fit, draw or px; no set picked or offered;
+  whether such a row is to be made is the lead's to rule.
+- No start is running. Mail due 6:30 AM.

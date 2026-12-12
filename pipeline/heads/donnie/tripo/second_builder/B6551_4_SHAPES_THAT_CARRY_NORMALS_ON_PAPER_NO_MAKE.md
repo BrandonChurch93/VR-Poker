@@ -10404,3 +10404,71 @@ set is picked or offered.
 - NU7 (a GUESS): rough: the mean off under MEANW is under
   SCALED's 5.665.
 No cause supposed.
+
+### Read NU, written 6:17 AM MT Dec 12 (run 6:04 to 6:16 AM by its log)
+
+By sum over every frame of the join's 170 line files (tip
+0743e0b4e; 29,607 frames), NOT FITTED, NO head file made, NO draw
+(reader be1cc1ef2, a new file of mine; two records b6437/b6945_
+the_off_under_rows_fitted_at_each_shape_s_mean_standing_weight_
+beside_rows_of_weight_1_scaled_and_rows_made_parted_by_how_many_
+rows_stand_a_row_on_every_shape_{film_ecafd11e,rough_0ede6f9a}_
+join_0743e0b4e.json). ONE start, inside its bound of 25 minutes
+(12 by its log); disk / at its start 2,989 MB. Heads read back:
+ecafd11e 0ede6f9a 13409779.
+MEANW: each shape's row made at the shape's mean standing weight
+m over the line files' frames where it stands, divided by m,
+then taken times the frame's weight as a file's row is. 40 of
+the 67 film rows and 40 of the 57 rough rows stand in some frame
+(27 and 17 stand in none and give no row here). m runs from
+0.0617 (mouthPressRight) to 0.6218 (browDownLeft); viseme_aa
+0.3438, mouthFrownRight 0.2416, viseme_I 0.3052, viseme_U 0.3051,
+jawOpen 0.0712 (the jaw's scale taken in).
+Parts: rows standing at the point in the frame 0 / 1 / 2 / 3 / 4
+/ 5 / 6 / 7 or more.
+Film ecafd11e, TIER film: moved point-frames 22,957,527. Further
+off: SCALED 351,693; MADE 231,370; MEANW 217,985; SCALED and
+MADE 139,854; SCALED and MEANW 114,555. Mean off: no rows 12.33;
+SCALED 4.723; MADE 3.445; MEANW 4.112.
+Further off MEANW by part 0 / 248 / 5,660 / 32,382 / 41,983 /
+74,714 / 40,877 / 22,121 (SCALED 0 / 2,710 / 19,125 / 58,199 /
+69,470 / 110,909 / 63,123 / 28,157; MADE 0 / 26 / 4,586 / 35,783
+/ 43,615 / 81,627 / 44,165 / 21,568).
+Mean off MEANW by part 1.61 / 1.244 / 1.967 / 3.663 / 4.915 /
+9.024 / 8.908 / 11.593 (SCALED 1.61 / 1.525 / 3.079 / 4.315 /
+5.399 / 9.312 / 9.894 / 11.205; MADE 1.61 / 0.796 / 1.295 /
+2.882 / 4.261 / 8.192 / 8.451 / 10.491).
+Rough 0ede6f9a, TIER rough: moved point-frames 12,775,721.
+Further off: SCALED 318,406; MADE 178,685; MEANW 174,884; SCALED
+and MADE 121,668; SCALED and MEANW 89,622. Mean off: no rows
+14.258; SCALED 5.665; MADE 4.036; MEANW 4.918.
+Further off MEANW by part 0 / 178 / 3,728 / 23,610 / 32,616 /
+52,731 / 39,173 / 22,848 (SCALED 0 / 1,352 / 13,538 / 51,253 /
+60,229 / 98,631 / 57,542 / 35,861; MADE 0 / 7 / 3,681 / 22,861 /
+35,063 / 54,772 / 42,490 / 19,811).
+Mean off MEANW by part 1.79 / 1.101 / 2.154 / 4.377 / 5.487 /
+8.697 / 10.552 / 11.277 (SCALED 1.79 / 1.3 / 3.058 / 4.86 / 6.169
+/ 9.95 / 11.604 / 13.025; MADE 1.79 / 0.685 / 1.453 / 3.249 /
+4.66 / 7.565 / 9.821 / 9.742).
+NU1 HELD (351,693, 231,370, 139,854, 12.33, 4.723, 3.445, 1.525,
+0.796; 318,406, 178,685, 121,668, 14.258, 5.665, 4.036, 1.3,
+0.685). NU2 HELD (217,985 under 351,693). NU3 HELD (4.112 under
+4.723). NU4 HELD (4.112 over 3.445). NU5 HELD (1.244 under 1.525).
+NU6 HELD (174,884 under 318,406). NU7 HELD (4.918 under 5.665).
+So on both tiers a row made at the shape's mean standing weight
+and scaled as a file's row is leaves fewer point-frames further
+off than the row of weight 1 scaled does (film 217,985 against
+351,693; rough 174,884 against 318,406) and a smaller mean off
+(4.112 against 4.723; 4.918 against 5.665); its further off in
+all is also under MADE's, while its mean off stays over MADE's.
+It is not better everywhere: on film at 7 rows or more its mean
+off (11.593) is over SCALED's (11.205).
+What this read is not: the mean weights were taken from the same
+170 line files the sum runs over; nothing here is a file, a fit,
+a draw or a px; the beat floor, caps, eases and adds of rest are
+not applied. MADE and MEANW are sums in memory; no plan of a
+mend; whether such a row is to be made is the lead's to rule.
+Read against his records: none holds these (rg at read NS for the
+keys furtherOff outside my folder: 0 files). Why: NOT READ. No
+cause supposed. Nothing MET; no set picked or offered.
+- Tally: 669 cells, 147 not held, 5 not judged.
