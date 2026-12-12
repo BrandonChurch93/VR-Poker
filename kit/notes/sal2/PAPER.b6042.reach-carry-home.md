@@ -6284,6 +6284,46 @@ Forecast against result:
 - Edges: film as the row prints, under 1.5x: hit (1.011x). Rough "likelier than not over 1.5x": so; "between 1.3x and 2.5x": MISS, 3.976x.
 I stopped there: no strip, no page, nothing named; nothing more changed.
 
+## 81. B7062: THE TWO READS BY FILE; THE TRIAL'S COPIES REMOVED; WHAT THE VOTE WOULD HAVE TO GIVE (written 9:41 AM MT, Dec 12; root 2180 MB)
+
+Said first at 4ce92d9f. Two python reads of files on disk, one at a time, no page, no build, no test run (MEASURED: bash /dev/shm/b7062/r.sh i, then bash /dev/shm/b7062/r.sh ii): each exit 0, 1 s inside 120; root 2,169 before, lowest 2,169, 2,169 after. Prints: prints/b7062/read-i.b7062.txt (11 lines), read-ii.b7062.txt (28 lines).
+
+### 81.1 Read (i): does today's script bake the same rough points the committed file carries? NO, by 22 points
+| sal_body, rough | the committed file | the trial's scratch copy |
+|---|---|---|
+| rest points; index entries | 7,601; 7,938 | the same, 0 differ |
+| points with a move | 3,848 | 3,976 |
+| moving in both | 3,826, every one the same to 0.001 mm | |
+| moving in this file alone | 22 | 150 |
+- The 150 are the trial's carried points: all dark, 75 on each side, moves 0.16 to 55.47 mm.
+- The 22 the committed file moves and today's script does not: all light, all on +x, all at one height (y 1,009.0 mm; x 116.4 to 125.0, z 87.1 to 112.6 mm), moves 16.78 to 22.50 mm. By read (ii) their moves are not the rule's turn of 26 deg (up to 12.10 mm apart from it) and they lie up to 51.00 mm from the film's wing.
+- By file (git log of the two paths on the tree's line): the script was last changed Dec 7 (1a7db910); the rough body file was last written Dec 9 by 7fe01508, whose subject says the body was made by "npm run sal:cap" (STATED by that subject). RECKONED and no more: the cap's making gave 22 new points a move the script never gave. What gave it: NOT READ.
+- The reader's own set of wing corners: 1,685 committed, 1,722 scratch; 1,663 in both; the committed alone 22 (those above); the scratch alone 59, all dark (59 of the 150 pass the reader's three gates; which gate holds back the other 91: NOT READ). So my UNKNOWN of 9:18 is answered by count: 22 out, 59 in.
+- Film's sal_shirt: 8,557 points, 0 rest points and 0 moves differ. The bytes differ because the script takes the old target's name out and leaves its bytes in the file (by file: stripExistingCollarYield and appendBin; views 6,347 to 6,351).
+WHAT FOLLOWS, said against my own mail of 9:18: the scratch rough copy differed from the committed file by 22 points left still as well as by 150 carried. Whether any of the 17 edges over 1.5x (the worst sal_body 4804-4805) has an end among the 22 and not among the 150: NOT READ. So "the carry tears the vest" stands as RECKONED only; a part or the whole of the 17 may be the rebake's own. FOUND, NOT MENDED, by name: a run of the script of record on the file of record would leave 22 moved points still.
+
+### 81.2 Read (ii): which piece the corner at -x belongs to: a corner of a joined piece, not the wing's point
+- The corner my pick named the tip at -x is point 1,599 at (-170.4, 922.6, 242.4) mm: move 96.87 mm, arm 215.31 mm, 92.38 mm from the nearest point of the film's right wing, outside that wing's box. Its piece is one triangle of 3 points of the wings' colour, box x -170.4 to -50.2 mm: two corners 5 to 25 mm from the film's wing, this one 92.38 mm. Two of three gave it to the right wing; it turns whole.
+- It is the one corner of the 842 on -x over 25 mm from the film's wing, and the one with an arm over the film wing's 150.88 mm.
+- The wing's own point on -x is point 7,255, 5.07 mm from the film wing's most-moved point: move 67.18 mm, arm 149.31 mm, the same as +x (point 6,204, 67.18 mm, 149.31 mm, 2.00 mm from the film's wing, in a piece of 75 points all within 2.00 mm of it).
+- The two tiers lie in one space; the film's wings are the rule's turn to 0.00 mm; rough's 842 on -x and 821 of 843 on +x are the rule's turn to 0.01 mm (the 22 not: 81.1).
+WHAT FOLLOWS: every number of mine for "the tip at -x" on rough (96.87 mm; under the vest 15.06, 32.42, 49.37 mm in sections 79 and 80) is that stray corner's, not the wing's. Whether the wing's own point at -x (7,255) goes under the vest at any weight: NOT READ. SLIP, mine: the pick.
+
+### 81.3 Forecast against result
+- Seconds 1 to 10 and 2 to 30: 1 and 1 (hit; MISS low on (ii)). Root's low within 2 MB: hit, 0.
+- (i) "likelier than not YES": MISS, NO by 22 points. Rest points and index 0 and 0: hit. Both-moving the same: hit, 0 of 3,826 differ. The scratch copy alone 140 to 150, all dark: hit, 150. The set 1,685 and 1,722: hit. "The 37 more are dark": MISS in the count: 59 dark in, 22 light out. Film 0 and 0, 95,988 bytes: hit.
+- (ii) one space: hit. The rough set the rule's turn to 0.01 mm on both sides: MISS on +x (22 not). Corner at +x 67.18 mm, 149 mm, within 10 mm: hit (2.00). Corner at -x 96.87 mm, 215 mm: hit; 30 to 80 mm from the film's wing: MISS, 92.38; "a corner of a joined piece": so by the bar I set. "Its piece has more points than any on +x, 20 or more over 25 mm": MISS, it has 3 points, 1 over. The rough corner nearest the film's own tip moves 60 to 72 mm: hit, 67.18.
+
+### 81.4 (3) The trial's two copies removed, by name
+/tmp/b7054/out/sal-body.rough.glb (4,447,196 bytes) and /tmp/b7054/out/sal-body.film.glb (6,798,440 bytes), after read (i) had read them; and the two folders left empty, /tmp/b7054/out and /tmp/b7054. Root 2,169 to 2,180 MB (MEASURED: df -m /). The tree at rest on ff16c96a, status 0; the committed files' sha as they were (0b7ed72f, e173dd0d).
+
+### 81.5 (4) On paper, not granted: what the vote would have to give each side for the turn to reach the wing alone
+1. On -x: "none" to the one triangle of point 1,599. A vote that asks every corner of a piece within 25 mm of the film's wing, in place of the larger share, does that and by read (ii) takes nothing else from -x: 839 points turn, the most 67.18 mm, as +x.
+2. On +x: what it gives today, 821 points, none over 25 mm from the film's wing and none past its arm. The 22 points the file moves beside them are not the vote's; they are left still or kept as the file has them by whoever made them, which is not read.
+3. What no vote gives: the vest (dark, never voted) and the 118 and 90 corners that lie 5 to 25 mm from the film's wing, of which it is NOT READ whether they are wing or shirt beside it.
+
+Named on paper only, not made: (a) a python read of the 17 edges over 1.5x on a fresh scratch bake against the 22 and the 150 (needs a scratch bake: a start); (b) a read of the wing's own point at -x (7,255) against the vest at the five weights (a unit read: a start); (c) by file, what in the cap's making gave the 22 points their move.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -6561,3 +6601,5 @@ ADDED Dec 12 (section 78, B7027): of the 23 files that differ between the tree a
 ADDED Dec 12 (section 79, B7040): the collar's weight held at 0, 0.25, 0.5, 0.75, 1 at the row of record's poses of 29.5 deg and over (one unit read, 32 s): of the weights under 1 only 0.75 holds jaw to collar and jaw to tie at 0 mm or more (least 0.28 mm, film); on rough both wing tips stand under the vest from 0.5 up (49.37 and 23.17 mm at 1), on film neither at 0.75 or 1; by what was said first the outcome is TO THE SHAPE, with the tiers' split and the count's weakness said beside it; nothing built. The four largest folders of /tmp/k: 1,637.2 MB not in the clone's objects, of it 0.8 MB of scripts and notes that cannot be had again.
 
 ADDED Dec 12 (section 80, B7054): root made (90 scripts and notes pushed, then 380 trial bakes and raw arrays of /tmp/k/slab and gap removed: root 1,669 to 2,180 MB). The shape's first scratch trial (vest points beside each wing carried with the wing's plate, rough alone; one bake under /tmp, one read): the edges' own measure reads 3.976x on the rough copy (17 edges over 1.5x), the -x tip stays 49.37 mm under the vest, the +x tip 7.18 mm; the jaw's clearances the same; the rows of record not run and standing. The trial as baked does not do what was meant. Nothing committed of the two files, nothing named.
+
+ADDED Dec 12 (section 81, B7062): two reads by file. (i) Today's script does not bake the same rough points the committed file carries: 22 light points on +x at y 1,009.0 mm move in the file alone (not the rule's turn; the file was last written by the cap's making, Dec 9); all 3,826 others are the same to 0.001 mm; so the trial's rough copy differed by 22 left still as well as 150 carried, and whether its 17 edges over 1.5x are the carry's or the rebake's is NOT READ. (ii) The corner I named the tip at -x (point 1,599, 96.87 mm) is a corner of one stray triangle, 92.38 mm from the film's wing; the wing's own point at -x (7,255) moves 67.18 mm as +x; every number of mine for the tip at -x under the vest was the stray corner's. The trial's two copies removed by name; root 2,180 MB.

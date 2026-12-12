@@ -1,0 +1,11 @@
+K7062 i FILES rough committed 4391100 bytes, 6285 views, 6283 accessors, targets ['collarYield']; scratch 4447196 bytes, 6287 views, 6284 accessors, targets ['collarYield']; sal_body prims 1 / 1; POSITION type 5126 / 5126
+K7062 i BASE points 7601 / 7601; rest positions differing 0 (most 0.00 mm); index entries 7938 / 7938, differing 0
+K7062 i MOVED points with a move in the committed file 3848, in the scratch copy 3976; in both 3826, of which the same to 0.001 mm 3826 and not the same 0 (most apart 0.00 mm); in the committed file alone 22; in the scratch copy alone 150
+K7062 i WHO in the committed file alone: 22 points; dark (the vest's colour gate) 0, light 22; +x 22, -x 0; their move from 16.78 to 22.50 mm; box min (116.4, 1009.0, 87.1) max (125.0, 1009.0, 112.6) mm
+K7062 i WHO in the scratch copy alone: 150 points; dark (the vest's colour gate) 150, light 0; +x 75, -x 75; their move from 0.16 to 55.47 mm; box min (-136.8, 863.7, 89.2) max (136.7, 1074.5, 238.0) mm
+K7062 i WHO in both and not the same: 0 points
+K7062 i SET the reader's own set of wing corners (move 0.5 mm or more, sideways move not 0, the shared uv [0.03999999910593033, 0.03999999910593033]): committed 1685, scratch 1722; in both 1663; committed alone 22; scratch alone 59 (dark 59, light 0); of the scratch copy's set, dark 59
+K7062 i TIP +x: committed point 6204 move 67.18 mm; scratch point 6204 move 67.18 mm; the set on this side 843 / 850
+K7062 i TIP -x: committed point 1599 move 96.87 mm; scratch point 1599 move 96.87 mm; the set on this side 842 / 872
+K7062 i FILM sal_shirt points 8557 / 8557; rest positions differing 0; moves differing over 0.001 mm 0; bytes 6702452 / 6798440, views 6347 / 6351
+K7062 i SECONDS 0.2

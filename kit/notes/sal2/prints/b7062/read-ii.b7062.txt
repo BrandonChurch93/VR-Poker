@@ -1,0 +1,28 @@
+K7062 ii SPACE rough sal_body 7601 points, 4547 joined pieces by index; film sal_shirt 8557 points, turned sideways 4381; rough box min (-519.9, 174.3, -145.4) max (519.9, 1098.8, 526.1) mm; film shirt box min (-498.6, 485.5, -159.0) max (498.6, 1099.7, 246.4) mm
+K7062 ii +x FILM wing: 2193 points; box min (3.0, 938.7, 70.0) max (115.9, 1077.6, 246.4) mm; arm from the fold line most 150.88 mm; its most-moved point 5522 at (75.5, 939.5, 244.9) mm moves 67.88 mm; its moves against the rule's turn of 26 deg: most apart 0.00 mm
+K7062 ii +x ROUGH set: 843 corners; their moves against the turn of 26 deg about this side's fold: 821 within 0.01 mm, 22 not (most apart 12.10 mm)
+K7062 ii +x TIP (my pick, the corner moved most): point 6204 at (76.0, 943.2, 248.4) mm, move 67.18 mm, arm 149.31 mm; nearest point of the film's wing of this side 2.00 mm away; inside the film wing's box grown 5 mm: True
+K7062 ii +x TIP'S PIECE: 75 points joined by index, 75 of them in the set; box min (5.0, 943.2, 78.1) max (115.3, 1076.9, 248.4) mm; arm most 149.31 mm; mean colour (0.700, 0.452, 0.310); from the film's wing: within 5 mm 75, 5 to 25 mm 0, over 25 mm 0 (farthest 2.00 mm)
+K7062 ii +x SET against the film's wing: within 5 mm 731, 5 to 25 mm 90, over 25 mm 22 (farthest 51.00 mm); arm over the film wing's most (150.88 mm): 0 corners
+K7062 ii +x PIECES turned on this side: 690; the six largest follow
+K7062 ii +x   piece of 75 points (75 in the set) <- the tip's: box min (5.0, 943.2, 78.1) max (115.3, 1076.9, 248.4) mm; arm most 149.31 mm; over 25 mm from the film's wing 0 (farthest 2.00 mm)
+K7062 ii +x   piece of 13 points (13 in the set): box min (79.9, 1047.5, 81.1) max (103.3, 1072.2, 200.2) mm; arm most 74.03 mm; over 25 mm from the film's wing 0 (farthest 2.00 mm)
+K7062 ii +x   piece of 8 points (8 in the set): box min (5.9, 1038.1, 195.9) max (93.7, 1054.3, 207.6) mm; arm most 74.03 mm; over 25 mm from the film's wing 0 (farthest 2.00 mm)
+K7062 ii +x   piece of 8 points (8 in the set): box min (99.8, 1069.9, 73.6) max (105.2, 1076.0, 83.1) mm; arm most 7.54 mm; over 25 mm from the film's wing 0 (farthest 1.29 mm)
+K7062 ii +x   piece of 7 points (7 in the set): box min (104.5, 1055.6, 71.5) max (106.3, 1066.7, 92.0) mm; arm most 24.14 mm; over 25 mm from the film's wing 0 (farthest 6.02 mm)
+K7062 ii +x   piece of 5 points (5 in the set): box min (107.7, 1055.9, 71.2) max (109.5, 1064.3, 91.7) mm; arm most 25.19 mm; over 25 mm from the film's wing 0 (farthest 6.02 mm)
+K7062 ii +x the rough corner nearest the film wing's most-moved point: point 6204, 5.07 mm from it, move 67.18 mm, arm 149.31 mm; in the tip's piece: True
+K7062 ii -x FILM wing: 2188 points; box min (-115.9, 938.7, 70.0) max (-3.0, 1077.6, 246.4) mm; arm from the fold line most 150.88 mm; its most-moved point 7719 at (-75.5, 939.5, 244.9) mm moves 67.88 mm; its moves against the rule's turn of 26 deg: most apart 0.00 mm
+K7062 ii -x ROUGH set: 842 corners; their moves against the turn of 26 deg about this side's fold: 842 within 0.01 mm, 0 not (most apart 0.00 mm)
+K7062 ii -x TIP (my pick, the corner moved most): point 1599 at (-170.4, 922.6, 242.4) mm, move 96.87 mm, arm 215.31 mm; nearest point of the film's wing of this side 92.38 mm away; inside the film wing's box grown 5 mm: False
+K7062 ii -x TIP'S PIECE: 3 points joined by index, 3 of them in the set; box min (-170.4, 922.6, 181.7) max (-50.2, 1026.5, 242.4) mm; arm most 215.31 mm; mean colour (0.700, 0.452, 0.310); from the film's wing: within 5 mm 0, 5 to 25 mm 2, over 25 mm 1 (farthest 92.38 mm)
+K7062 ii -x SET against the film's wing: within 5 mm 723, 5 to 25 mm 118, over 25 mm 1 (farthest 92.38 mm); arm over the film wing's most (150.88 mm): 1 corners
+K7062 ii -x PIECES turned on this side: 675; the six largest follow
+K7062 ii -x   piece of 77 points (77 in the set): box min (-115.3, 943.2, 82.4) max (-5.0, 1075.8, 248.4) mm; arm most 149.31 mm; over 25 mm from the film's wing 0 (farthest 2.00 mm)
+K7062 ii -x   piece of 17 points (17 in the set): box min (-109.5, 1045.0, 71.2) max (-104.6, 1077.0, 91.7) mm; arm most 33.82 mm; over 25 mm from the film's wing 0 (farthest 16.20 mm)
+K7062 ii -x   piece of 13 points (13 in the set): box min (-103.3, 1047.5, 78.6) max (-79.9, 1072.8, 200.2) mm; arm most 74.03 mm; over 25 mm from the film's wing 0 (farthest 2.00 mm)
+K7062 ii -x   piece of 10 points (10 in the set): box min (-93.7, 1038.1, 195.9) max (-3.8, 1054.5, 207.9) mm; arm most 74.03 mm; over 25 mm from the film's wing 0 (farthest 2.00 mm)
+K7062 ii -x   piece of 6 points (6 in the set): box min (-106.3, 1055.6, 71.5) max (-104.5, 1065.5, 92.0) mm; arm most 24.14 mm; over 25 mm from the film's wing 0 (farthest 6.02 mm)
+K7062 ii -x   piece of 5 points (5 in the set): box min (-105.2, 1070.9, 73.6) max (-100.0, 1076.0, 81.6) mm; arm most 6.70 mm; over 25 mm from the film's wing 0 (farthest 0.75 mm)
+K7062 ii -x the rough corner nearest the film wing's most-moved point: point 7255, 5.07 mm from it, move 67.18 mm, arm 149.31 mm; in the tip's piece: False
+K7062 ii SECONDS 0.4
