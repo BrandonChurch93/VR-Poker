@@ -1,0 +1,17 @@
+lining_make_words.txt -- RULE, BARS, FORECAST AND BOUND of the make of the lead's B7163 (2), written before the tool's file exists. Dec 12, after the clock read 12:49:02 PM MT, by Vince's head's second builder. A TRIAL on scratch, in place: nothing of it is placed, offered or laid; the made copies are not committed; no head file of the tree, no maker and no file of record is changed. The film file, 9,989,532 B (spare 10,468 B), is opened for reading only; its copies keep its length.
+
+WHAT IS MADE: four files under /dev/shm/join1/lining, each a copy of a placed head file in which the first three channels of COLOR_0 of the points of part 5 (mouth_interior, by the file's own _PART) are set to one rung and nothing else is written:
+ vince-head.rough.lining29.glb and vince-head.film.lining29.glb : 29, 7, 7
+ vince-head.rough.lining57.glb and vince-head.film.lining57.glb : 57, 14, 14
+The rungs are the lead's grant (B7163 (2)) of my lining_paper.txt D.2. The fourth channel is not written. Where COLOR_0 lies in each file is taken from the file's own accessor and bufferView, as lining_read.print.txt (5626e069) printed them.
+
+BARS, written before any number is read; each is MET or NOT MET for each of the four copies:
+ M1. The copy's length is the placed file's: 3,539,896 B (rough), 9,989,532 B (film).
+ M2. Read back by bytes, the copy against the placed file: the bytes that differ are 3 for each point of part 5 (rough 419 points: 1,257 bytes; film 2,105 points: 6,315 bytes), every one of them in the first three channels of COLOR_0 of a point of part 5; 0 bytes differ anywhere else.
+ M3. Read back through the files' own reader (mouth_read.load): every point of part 5 holds the rung; the points of every other part hold what the placed file holds; points, triangles, part numbers and the names of the shapes are the placed file's.
+ M4. After the make: the two placed files' sha256 are as before it (rough cf2fda54..., film 29570caa..., as my print 5626e069 names them whole) and the clone's status has 0 lines.
+A bar NOT MET is mailed as numbers, with no mend and no second make, and no draw follows.
+
+FORECAST, one line: all four bars MET on all four copies; the run ends inside 5 s.
+BOUND: 20 s; a start that ends by its bound alone goes once more at 30 s and is said in my next mail. Through the guard only. No start under 1,640 MB free on root; stop at 1,600 MB. /dev/shm takes about 27 MB (SUM: twice 3.5 MB and twice 10.0 MB).
+The print gives each copy's bytes and sha256; the pushed tool makes them again.
