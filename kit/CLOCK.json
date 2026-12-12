@@ -10,19 +10,9 @@
     "buildTeamDone": false,
     "check": "not reached"
   },
-  "lastTickAt": "2026-12-12T01:57:34.866Z",
-  "lastStatusAt": "2026-12-12T01:57:34.866Z",
+  "lastTickAt": "2026-12-12T03:17:36.249Z",
+  "lastStatusAt": "2026-12-12T03:17:36.249Z",
   "log": [
-    {
-      "at": "2026-12-04T04:13:22.602Z",
-      "mt": "Dec 3, 2026, 9:13 PM MT",
-      "what": "status delivered"
-    },
-    {
-      "at": "2026-12-04T04:43:57.744Z",
-      "mt": "Dec 3, 2026, 9:43 PM MT",
-      "what": "status delivered"
-    },
     {
       "at": "2026-12-04T05:12:49.272Z",
       "mt": "Dec 3, 2026, 10:12 PM MT",
@@ -2011,6 +2001,16 @@
     {
       "at": "2026-12-12T01:57:34.866Z",
       "mt": "Dec 11, 2026, 6:57 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-12T03:17:36.249Z",
+      "mt": "Dec 11, 2026, 8:17 PM MT",
+      "what": "tick after 80 minutes with no tick: counted as a restart, no time added"
+    },
+    {
+      "at": "2026-12-12T03:17:36.249Z",
+      "mt": "Dec 11, 2026, 8:17 PM MT",
       "what": "status delivered"
     }
   ],
