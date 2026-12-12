@@ -1,0 +1,10 @@
+commit 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 changes 0; / free 1954 MB; START 11:39:01 AM; tool sha256 756487f9eca7df772c72f34af4568bb2c47dcf333f4aa3cd9a26c17f27a070d1; take sha256 3e42d0e0ea54858a94c004ecd5d0abc34f169c6ca9daf55faf4ae4f53d7e10c4
+COMMAND VRPOKER_AGENT=table_builder_twenty timeout 180 node /dev/shm/b7107/still-file.hand.mjs --takes /dev/shm/b7107/pay.tick38876.0743e0b4.take.json --tier film --format 1280x720 --outdir /dev/shm/b7107 --tag 0743e0b4 --again 0
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+page opened in 29.4 s, tier film, 1280x720, samples 16, renderer ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+HANDS pay.tick38876.0743e0b4.film.png: tick 38876: hand_R under "the game" at (-255.4, 891.1, -539.5) mm; hand_R under "the game" at (-634.4, 814.0, 188.7) mm; hand_R under "the game" at (629.6, 751.0, -168.7) mm
+SEEN pay.tick38876.0743e0b4.film.png: tick 38876:  in no mesh's rows
+DRAWN pay.tick38876.0743e0b4.film.png: take pay.tick38876.0743e0b4.take.json (sha256 3e42d0e0ea54858a, start tick 38876), 1703558 bytes, sha256 34c0c0399a2f69491a71c958ca756c1f3a25cf7fc026389146cfeb78c56052f3, drawn in 82.77 s; renders 16, rows 90; the row : not among the rows
+exit 0 seconds 116.35; / free least 1943 MB, after 1954 MB; out/work/site the most 4816 kB, after 0 kB; END 11:40:58 AM
