@@ -13501,3 +13501,25 @@ offered.
 Why: NOT READ as a cause. No cause supposed. Nothing MET; no set
 picked or offered.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### By file, written 9:11 AM MT Dec 12: B7052 (2), two lines on item 227's paper
+
+B7052 (2), on the paper of item 227: two lines at most. BY FILE,
+NO START, NO FORECAST; no cell is counted.
+- WOULD LET ME PICK: HIS reader (shape_normals.py) on a head
+  FILE that holds a set's rows, at the join's face, against the
+  two numbers of the one bar my paper holds on the shaded normal
+  (NOT_MET.md, row B2266 (5), film: mean 5 or less; 5 in 100 or
+  fewer over 20 degrees). By file it is NOT READ: no file holds
+  any set's rows (film ecafd11e and rough 0ede6f9a hold 0 shapes
+  with a normal), and none is made without the lead's word.
+- WOULD SAY READS OF WHERE CANNOT LEAD TO A PICK: the bar's own
+  text, read at item 124 (his shapes.test.mjs lines 2 and 1480
+  to 1492): it reads the HEAD's file at ONE face. No bar of my
+  paper rests on a frame, a part, a class of frames or a way
+  live.ts lays the laugh; so by the bar as it stands no reading
+  of where turns any part of it, whichever set reads nearer
+  there. Whether a bar off that face is meant: NOT READ; the
+  files do not say.
+No cause supposed. Nothing MET; no set picked or offered.
+- Tally: 816 cells, 185 not held, 5 not judged.
