@@ -1,0 +1,27 @@
+python3 b7161.3.offline.py.txt b7043.2.tipnot.seed2.0743e0b4 b7150.3.tipnot.seed2.0ec9a052
+way files 45; lines of a card of his on both prints 4725 (on one print only: 0; with another share on the trial: 0)
+AT AN END (share 0 or 1): 2658 lines; the most 0.1 mm (up.S53705, card.9, tick 53715); lines over 0.1 mm: 1
+ON THE WAY (share between): 2067 lines; the most 85.5 mm (down.S55153, card.37, tick 55154, share 0.778); the middle 56.0; the least 12.2; lines under 0.1 mm: 0
+  by share (lines: least to most mm): 0.111 (253: 12.2 to 15.5); 0.222 (246: 24.4 to 31.0); 0.333 (285: 35.3 to 46.5); 0.444 (253: 47.2 to 56.0); 0.556 (246: 58.9 to 70.0); 0.667 (285: 69.6 to 84.0); 0.778 (253: 74.5 to 85.5); 0.889 (246: 59.3 to 63.6)
+
+python3 b7161.3.offline.py.txt b7066.1.tipnot.seed3.0743e0b4 b7150.3.tipnot.seed3.0ec9a052
+way files 63; lines of a card of his on both prints 6615 (on one print only: 0; with another share on the trial: 0)
+AT AN END (share 0 or 1): 3740 lines; the most 0.0 mm (up.S95062, card.51, tick 95075); lines over 0.1 mm: 0
+ON THE WAY (share between): 2875 lines; the most 85.9 mm (down.S66530, card.13, tick 66531, share 0.778); the middle 57.7; the least 11.9; lines under 0.1 mm: 0
+  by share (lines: least to most mm): 0.111 (345: 11.9 to 15.6); 0.222 (346: 23.5 to 31.1); 0.333 (401: 34.6 to 46.6); 0.444 (345: 46.1 to 56.4); 0.556 (346: 57.7 to 70.5); 0.667 (401: 68.3 to 84.5); 0.778 (345: 73.3 to 85.9); 0.889 (346: 58.4 to 64.0)
+
+python3 b7161.3.chord.py.txt b7043.2.tipnot.seed2.0743e0b4
+ways-and-cards read 196 (not read, an end outside the 21 ticks: 58); the greatest distance from the straight line through its two drawn ends: the most 16.6 mm (way down.S61693, card.37, tick 61700, share 0.333, the line 346.4 mm long), the middle 0.5, the least 0.1
+  ways down: 76 read; the most 16.6 mm (down.S61693, card.37, tick 61700, share 0.333); the least 0.1; the line 343 to 443 mm long; ticks between the ends 11 to 12
+  ways up: 120 read; the most 1.0 mm (up.S29991, card.32, tick 29991, share 0.111); the least 0.1; the line 342 to 443 mm long; ticks between the ends 11 to 12
+
+python3 b7161.3.chord.py.txt b7150.3.tipnot.seed2.0ec9a052
+ways-and-cards read 196 (not read, an end outside the 21 ticks: 58); the greatest distance from the straight line through its two drawn ends: the most 81.1 mm (way down.S61693, card.30, tick 61696, share 0.667, the line 441.2 mm long), the middle 65.3, the least 56.5
+  ways down: 76 read; the most 81.1 mm (down.S61693, card.30, tick 61696, share 0.667); the least 56.5; the line 343 to 443 mm long; ticks between the ends 11 to 12
+  ways up: 120 read; the most 68.3 mm (up.S49786, card.2, tick 49793, share 0.667); the least 62.3; the line 342 to 443 mm long; ticks between the ends 11 to 12
+
+python3 b7161.3.chord.py.txt b7150.3.tipnot.seed3.0ec9a052
+ways-and-cards read 273 (not read, an end outside the 21 ticks: 84); the greatest distance from the straight line through its two drawn ends: the most 81.6 mm (way down.S73981, card.6, tick 73984, share 0.667, the line 442.0 mm long), the middle 65.4, the least 53.8
+  ways down: 113 read; the most 81.6 mm (down.S73981, card.6, tick 73984, share 0.667); the least 53.8; the line 344 to 443 mm long; ticks between the ends 11 to 12
+  ways up: 160 read; the most 68.4 mm (up.S4641, card.26, tick 4647, share 0.667); the least 62.1; the line 342 to 443 mm long; ticks between the ends 11 to 12
+

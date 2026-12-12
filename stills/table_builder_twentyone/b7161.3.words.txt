@@ -1,0 +1,122 @@
+B7161 (3) AND (4): ON PAPER, NO START. MY PROPOSAL ONLY
+The table's second builder, 12:47 PM MT, Dec 12, 2026 (clock read).
+Nothing here is a test, a bar or a limit; no test of record is
+written, changed, reworded or copied; no number below is a pin
+I set. NOT CAST by the first table. Headset: UNKNOWN.
+COUNTED = counted by me today from prints already made (the
+probe's lines of a card's place as drawn, to 0.1 mm), no start:
+ python3 b7161.3.offline.py.txt <stem on the top> <stem on (a4)>
+ python3 b7161.3.chord.py.txt <stem>
+whole output in b7161.3.counted.out.txt. The prints: the same
+night drawn on the top 0743e0b4 (b7043.2 seed 2, b7066.1 seed
+3) and on (a4) 0ec9a052 (b7150.3, seeds 2 and 3), Donnie.
+On the top a card on its way stands on the straight line at
+the share gone (line 117 is green there), so how far (a4)
+draws a card from where the top draws it on the same tick is
+(a4)'s distance from that point.
+
+THE WAY AS (a4) DRAWS IT, by file (draw.ts on 0ec9a052)
+ Donnie alone. His cards on a way with one share are one fan.
+ The fan's middle leaves its place in his hand straight out
+ from the middle of a ball, to the ball's skin; goes round the
+ ball; leaves it on the tangent to its place in his row. The
+ ball: 90 mm about the middle of the eight first and second
+ joints of the four fingers of his left hand. A share of the
+ way is that share of its length. Each card stands at its own
+ point on the straight line, moved by what the middle is moved,
+ so the fan keeps its shape. Where the form does not hold (a
+ joint not found, the middle's place in his hand outside the
+ ball, its row inside it) the cards stand on the straight line.
+ The turn is the straight way's own.
+
+THE WORDS A CHECK WOULD HAVE, WHAT EACH PINS, AND MY NUMBERS
+ w1. THE TWO ENDS. "With none of the way gone a card lies at
+     its place in his row; with all of it gone it stands at its
+     place in the fan at his left hold." The file holds both
+     now, within 0.01 mm, at its steps off the way; a bowed way
+     leaves them as they are.
+     COUNTED: at share 0 or 1, (a4) from the top: the most 0.1
+     mm in 2,658 lines (seed 2), 0.0 mm in 3,740 (seed 3).
+ w2. THE 12 TICKS. "The share gone is the ticks since he laid
+     the fan down or took it up, and one, over FAN_WAY_TICKS
+     (12)." As lines 103 to 105 of the file now; not touched
+     by a bowed way.
+     COUNTED: every line of a card of his has the same share
+     on (a4) as on the top (4,725 of 4,725; 6,615 of 6,615);
+     ticks between a card's two ends 11 to 12 on both.
+ w3. THE PLACE ON THE STATED WAY AT THE SHARE GONE. "The cards
+     of his that have one share gone stand, each within 0.01
+     mm, at their points on the straight line moved by one and
+     the same step; and that step sets the fan's middle on the
+     way round the ball, at the share gone of the way's
+     length." The check would have to work the ball and the
+     way out for itself from the built man's joints, not take
+     them from the drawer, and to say the straight line where
+     the form does not hold.
+     NOT HELD: no check or probe of mine works the bowed place
+     out apart from the drawer. COUNTED, the form held on
+     every line: 0 of 2,067 and 0 of 2,875 lines on the way
+     are under 0.1 mm from the straight line's point.
+ w4. THE GREATEST DISTANCE FROM THE STRAIGHT LINE. "On its way
+     no card of his stands farther than N mm from its point on
+     the straight line." N is the lead's to set; I set none.
+     COUNTED, a card's distance from its point on the straight
+     line, seed 2 | seed 3: the most 85.5 mm (way down S 55153,
+     card.37, share 0.778) | 85.9 mm (down S 66530, card.13,
+     share 0.778); the middle 56.0 | 57.7; the least 12.2 |
+     11.9. By share, least to most, mm:
+      0.111  12.2 to 15.5 | 11.9 to 15.6
+      0.222  24.4 to 31.0 | 23.5 to 31.1
+      0.333  35.3 to 46.5 | 34.6 to 46.6
+      0.444  47.2 to 56.0 | 46.1 to 56.4
+      0.556  58.9 to 70.0 | 57.7 to 70.5
+      0.667  69.6 to 84.0 | 68.3 to 84.5
+      0.778  74.5 to 85.5 | 73.3 to 85.9
+      0.889  59.3 to 63.6 | 58.4 to 64.0
+     MEASURED by the file itself at its first step that fails
+     (fold.0@8, card.5, share 0.250): 28.424 mm on (a2) at 90
+     mm and on (a4); 31.910 mm on (a).
+     COUNTED another way, a card's greatest distance from the
+     straight line through its own two drawn ends: (a4) 56.5
+     to 81.1 mm (seed 2), 53.8 to 81.6 (seed 3); the top, seed
+     2, 0.1 to 16.6 mm (the middle 0.5): the hand's own move.
+
+WHAT ELSE READS THE STRAIGHT LINE, by file (on 0ec9a052)
+ In tests/table.carryfan.test.ts: the head's lines 9 and 10
+ (words), the comment of lines 109 and 110 (words), line 116
+ (the point) and line 117 (the check). Nothing else in it: its
+ lines 121 to 138 read the two ends (checks at 127 and 136).
+ In the other tests: none found. Looked with
+  git grep -n -E "<words>" 0ec9a052 -- 'tests/table.*'
+  'tests/scene.*' 'tests/join.*' 'tests/hands.table*'
+  'tests/hands.mouse-table*' 'tests/talk-table*'
+  'tests/blender.table*'
+ where <words> is, whole, on one line:
+  fanWayPose|straight (line|way)|on the line between|
+  of its way from|
+  between (its|his) row and (its|his) (hand|fan)|
+  \(1 - (s|share|gone)\)|\* share\)|\* gone\)
+ and with git grep -l -E "FAN_WAY_TICKS|fanFlipTicks|
+ fanWayShare|fanUpOf|data\.fanUp" 0ec9a052 -- tests (ten
+ files). tests/table.heldcards.test.ts reads the share gone
+ (line 184) and the hand's end alone (line 195).
+ tests/table.fansteps.test.ts reads a step's length and a
+ tick's turn, not the line. The Sal files read Sal's cards,
+ which no trial bows. By run on (a4): fansteps, loosesteps
+ and heldcards green (B7114, B7140). A file I did not open
+ may read it under words I did not look for: NOT HELD beyond
+ these two looks.
+ Outside tests the words stand in the body of 15f93118 and in
+ comments of src/scenes/table (not read through by me now).
+
+(4) MY HOLDING, TWO LINES
+ 1. No. Even with such words I would not pass 0ec9a052 on as
+    it stands: the room under the file's 30 is 0.819 and 1.324
+    degrees on two nights of one man, and one more night may
+    turn tests/table.fansteps.test.ts red.
+ 2. Beside line 117 there stand against it: the given-up
+    card's path is not read to its end (my probe fell today);
+    its whole turn is over 26 on 6 and 10 ticks; a kept card
+    stands up to 85.9 mm off the straight line and w3 is held
+    by no check; it bows Donnie alone, by name; no seed but 2
+    and 3, no cast by the first table, no look in a headset.

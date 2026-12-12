@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+# B7161 (3): COUNTED from prints already made, no start. For each way of Donnie's fan and each card of his that
+# goes the whole way in the 21 ticks read (the probe's C lines: place as drawn, 0.1 mm, and the world's share
+# "up"): the straight line through its place on the last tick at one end (share 1 for a way down, 0 for a way
+# up) and its place on the first tick at the other end, and the card's greatest distance from that line between
+# the two. NOT the number of line 117 of tests/table.carryfan.test.ts: that line takes the hand's end from the
+# hand as it is on each tick and the point at the share gone; here the ends are the two drawn places.
+# usage: python3 b7161.3.chord.py.txt <stem>
+import glob, math, re, sys
+stem = sys.argv[1]
+C = re.compile(r'^ZZP C (\d+) (\S+) spot (\S+) up (\S+) at (\S+) (\S+) (\S+) ')
+out = []   # (mm, way, card, tick, share, chord mm, ticks between)
+skipped = 0
+for f in sorted(glob.glob(stem + '.donnie.*.S*.out.txt')):
+    way = f.split('.donnie.')[1].replace('.out.txt', '')
+    down = way.startswith('down')
+    cards = {}
+    for l in open(f):
+        m = C.match(l)
+        if m: cards.setdefault(m.group(2), []).append((int(m.group(1)), float(m.group(4)), tuple(float(m.group(k)) for k in (5, 6, 7))))
+    for card, rows in cards.items():
+        a_share, b_share = (1.0, 0.0) if down else (0.0, 1.0)
+        A = [r for r in rows if r[1] == a_share]
+        B = [r for r in rows if r[1] == b_share]
+        if not A or not B: skipped += 1; continue
+        mid = [r for r in rows if 0 < r[1] < 1]
+        if not mid: skipped += 1; continue
+        a = max(r for r in A if r[0] < mid[0][0]) if any(r[0] < mid[0][0] for r in A) else None
+        b = min(r for r in B if r[0] > mid[-1][0]) if any(r[0] > mid[-1][0] for r in B) else None
+        if not a or not b: skipped += 1; continue
+        ab = [b[2][k] - a[2][k] for k in range(3)]
+        L = math.sqrt(sum(x * x for x in ab))
+        if L < 1: skipped += 1; continue
+        best = (0.0, 0, 0.0)
+        for T, s, p in mid:
+            ap = [p[k] - a[2][k] for k in range(3)]
+            t = sum(ap[k] * ab[k] for k in range(3)) / (L * L)
+            d = math.sqrt(sum((ap[k] - t * ab[k]) ** 2 for k in range(3)))
+            if d > best[0]: best = (d, T, s)
+        out.append((best[0], way, card, best[1], best[2], L, b[0] - a[0]))
+if not out: print(f'{stem}: nothing read; skipped {skipped}'); sys.exit()
+ds = sorted(o[0] for o in out)
+top = max(out)
+print(f'ways-and-cards read {len(out)} (not read, an end outside the 21 ticks: {skipped}); the greatest distance from the straight line through its two drawn ends: '
+      f'the most {top[0]:.1f} mm (way {top[1]}, {top[2]}, tick {top[3]}, share {top[4]:.3f}, the line {top[5]:.1f} mm long), the middle {ds[len(ds) // 2]:.1f}, the least {ds[0]:.1f}')
+for name, sel in (('ways down', [o for o in out if o[1].startswith('down')]), ('ways up', [o for o in out if o[1].startswith('up')])):
+    if sel:
+        t = max(sel); print(f'  {name}: {len(sel)} read; the most {t[0]:.1f} mm ({t[1]}, {t[2]}, tick {t[3]}, share {t[4]:.3f}); the least {min(sel)[0]:.1f}; the line {min(o[5] for o in sel):.0f} to {max(o[5] for o in sel):.0f} mm long; ticks between the ends {min(o[6] for o in sel)} to {max(o[6] for o in sel)}')

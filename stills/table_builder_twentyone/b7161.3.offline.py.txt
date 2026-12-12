@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+# B7161 (3): COUNTED from prints already made, no start. The same night (seed, list) drawn on the top and on a
+# trial: for each of Donnie's cards on each tick read (the probe's C lines: place as drawn, 0.1 mm, and the
+# world's share "up"), how far the trial draws it from where the top draws it. On the top the card on its way
+# stands on the straight line at the share gone (line 117 of tests/table.carryfan.test.ts is green there), so
+# this distance is the trial's distance from that point, to the print's 0.1 mm.
+# usage: python3 b7161.3.offline.py.txt <stem on the top> <stem on the trial>
+import glob, math, re, sys
+top, tri = sys.argv[1], sys.argv[2]
+C = re.compile(r'^ZZP C (\d+) (\S+) spot (\S+) up (\S+) at (\S+) (\S+) (\S+) ')
+def read(f):
+    o = {}
+    for l in open(f):
+        m = C.match(l)
+        if m: o[(int(m.group(1)), m.group(2))] = (float(m.group(4)), tuple(float(m.group(k)) for k in (5, 6, 7)))
+    return o
+way, ends, miss, ups = [], [], 0, 0
+files = sorted(glob.glob(top + '.donnie.*.S*.out.txt'))
+for f in files:
+    g = f.replace(top, tri)
+    name = f.split('.donnie.')[1].replace('.out.txt', '')
+    a, b = read(f), read(g)
+    for k, (up, p) in a.items():
+        if k not in b: miss += 1; continue
+        if b[k][0] != up: ups += 1
+        d = math.dist(p, b[k][1])
+        (way if 0 < up < 1 else ends).append((d, name, k[1], k[0], up))
+print(f'way files {len(files)}; lines of a card of his on both prints {len(way) + len(ends)} (on one print only: {miss}; with another share on the trial: {ups})')
+t = max(ends); print(f'AT AN END (share 0 or 1): {len(ends)} lines; the most {t[0]:.1f} mm ({t[1]}, {t[2]}, tick {t[3]}); lines over 0.1 mm: {sum(1 for e in ends if e[0] > 0.1)}')
+t = max(way); ds = sorted(w[0] for w in way)
+print(f'ON THE WAY (share between): {len(way)} lines; the most {t[0]:.1f} mm ({t[1]}, {t[2]}, tick {t[3]}, share {t[4]:.3f}); the middle {ds[len(ds) // 2]:.1f}; the least {ds[0]:.1f}; lines under 0.1 mm: {sum(1 for d in ds if d < 0.1)}')
+by = {}
+for w in way: by.setdefault(w[4], []).append(w[0])
+print('  by share (lines: least to most mm): ' + '; '.join(f'{s:.3f} ({len(v)}: {min(v):.1f} to {max(v):.1f})' for s, v in sorted(by.items())))
