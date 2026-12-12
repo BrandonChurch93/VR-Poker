@@ -1,0 +1,21 @@
+b7139 words: after the one-light start c243p, the next start under B7139 (3): one casting light by name.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+WHAT c243p GAVE (bash /tmp/l99/c243.sh 40 c243p ...; 12:09:01 PM to 12:12:28 PM, rc 0, 210 s; python3 -B /tmp/l99/c244.py 44 c243p, rc 0):
+ node --check on c243.gen.mjs first, as granted: rc 0, no line printed (12:08:48 PM).
+ 8 lights with a shadow, all under world.lights; 4 cast: world.light.man-top-sal, world.light.man-top-vince, world.light.man-top-donnie (shadow.intensity 0.55 each) and world.light.lamp (1).
+ THE PICK WAS THE LAMP, not Donnie's top light. My forecast of the pick FELL: the lamp stands above his head's mount too (y 1.61 over 1.291) and nearer (0.917 against 1.223).
+ With the lamp's shadow alone at 0: right 38, left 27, each px at its very Lum; 0 of 5,551 px of either patch differ. The read-back held (0 on 1 of 8; the rest as before on 7 of 7).
+ So the lamp's shadow touches no px of either patch.
+THE NEXT START, ONE: the light named world.light.man-top-donnie.
+ c245.gen.mjs is c243.gen.mjs through c245.gen.sed: one line changes, the pick, by name. c245.sh is c243.sh through c245.sed; the wall stays 300 s.
+ It was not loaded dry and not checked by node (the grant named c243.gen.mjs alone for that).
+ The read by file is c244.py as pushed; the answer's key does not change.
+THE COMMAND: bash /tmp/l99/c245.sh 40 c245p /tmp/l99/c243p.npmlogs.after.txt ; then python3 -B /tmp/l99/c244.py 44 c245p
+FORECAST:
+ The pick: light 4, world.light.man-top-donnie, its shadow.intensity was 0.55.
+ It is the light that casts on the hollow: right 38 to 13, left 27 to 6. If it is not: 38 and 27 at their very Lum. If two lights share it: counts between.
+ The check does not turn either way; its limit is 0.
+ The start: about 210 s against the wall of 300 s, rc 0. Lowest free disk about 3,448 MB (stop 3,050). Lowest free memory about 4,400 MB (stop 1,600). npm's logs 33 to 34, none gone.
+ Which draw casts: this read does not tell it.
+IF THE CORNERS STAY at 38 and 27: the next, one at a time, each with its words pushed first: world.light.man-top-sal, then world.light.man-top-vince.
+It is a read and calls nothing MET.
