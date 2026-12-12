@@ -725,3 +725,15 @@ Why: NOT READ. Nothing MET. Item 202.
 Next: forecast, one start. Mail 6:55 AM.
 
 SENT 6:17 AM MT Dec 12 (the words above, 149 by wc -w).
+
+## Mail of 6:34 AM MT Dec 12 (146 words)
+
+Clock 6:34 AM MT. Disk / 2987 MB. Tip fc838bfad. By sum; no head file made; nothing fitted, drawn, offered. NV inside its bound.
+MISSES FIRST: 147 of 675 forecasts fallen, 5 not judged. New: none; NV's six held.
+NOT FITTED; his records hold none; files b6437/b6945_the_off_over_one_half_*.
+NV: the sum over one half of the line files, mean weights from the other half. Further off scaled / made / MEANW:
+Film ecafd11e: half 0 164,351 / 106,916 / 98,049; half 1 187,342 / 124,454 / 120,745. Mean off MEANW 4.086, 4.148; scaled 4.743, 4.704.
+Rough 0ede6f9a: 156,724 / 85,820 / 75,985; 161,682 / 92,865 / 99,292. Mean off 4.907, 4.96; 5.691, 5.638.
+Together 218,794, 175,277 (NU: 217,985, 174,884). A sum in memory; no plan.
+Why: NOT READ. Nothing MET. Item 203.
+Next: forecast, one start: rows fitted at half, at twice the mean. Mail 7:00 AM.
