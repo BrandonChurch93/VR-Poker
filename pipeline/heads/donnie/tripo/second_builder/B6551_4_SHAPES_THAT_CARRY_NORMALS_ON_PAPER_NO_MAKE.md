@@ -8712,3 +8712,21 @@ point-frames (rg "further off|furtherOff" outside second_
 builder: 0 files). Why: NOT READ. No cause supposed. Nothing
 MET; no set picked or offered.
 - Tally: 554 cells, 125 not held, 5 not judged.
+
+### Forecast MT, written 1:37 AM MT Dec 12, before the run
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), film ecafd11e, TIER film, NOT FITTED; my reader
+further_off_point_frames_on_low_triangles_by_sum_for_two_sets_of_
+rows_over_every_frame.py (a17b06345, unchanged); run script
+/dev/shm/s1/mt.sh. NO head file made, no draw. First set: a row
+on every shape (67). Second set: every shape less the mouthFrown,
+noseSneer and mouthPress pairs (61; list /dev/shm/s1/all_less_
+frown_nosesneer_press.txt, made by a line of my own).
+
+- MT1 (a CHECK against read MO's record): first set, point-frames
+  over 10 degrees 1,998,153 and further off 351,693.
+- MT2 (a GUESS): second set, further off under 200,000.
+- MT3 (a GUESS): second set, point-frames over 10 degrees over
+  2,224,316 (read MO's count with the frown pair alone left out).
+No cause supposed. No set is picked or offered by this read.
