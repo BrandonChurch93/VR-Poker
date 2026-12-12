@@ -1,0 +1,9 @@
+capped: root 2197 MB, /dev/shm 3748 MB, memory 6958 MB free, 7:22:01 PM
+join1_px.py rough_standing | root free at the start: 2196 MB (no run under 1,640 MB), /dev/shm 3747 MB
+the fresh standing still in /dev/shm/join1/S_rough: 1 stills | told against the older still of Dec 9 in /tmp/vh/sheetD/placed/laughseat
+   vince_rough_cam_laugh.png (1280 x 720, sha256 424652ffafe0da76e91e82adbf4d4b76df2d42dd7e938adfe212950728c8d112) against sha256 424652ffafe0da76e91e82adbf4d4b76df2d42dd7e938adfe212950728c8d112: px that differ 0 of 921600; the greatest difference 0 levels
+   THE SEAT'S LAUGH STILL vince_rough_cam_laugh.png: px that differ INSIDE the mouth's box (x 600..662, y 356..381, 1638 px): 0 | OUTSIDE the box: 0 | the greatest difference inside 0 levels, outside 0 levels
+      each px that differs: x, y, levels (the greatest of its three channels), in or out of the box; all 0, the greatest first
+      none
+ended | root free 2196 MB, /dev/shm 3747 MB
+capped: exit 0
