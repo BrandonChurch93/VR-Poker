@@ -792,3 +792,5 @@ So there every fitted row reads over scaled; none under the bar (5; 5 in 100). N
 Rough 0ede6f9a, 444 points: scaled 16.5; fitted 15.17, 15.09, 15.28, 15.58.
 Why: NOT READ. Nothing MET. Item 208.
 Next: forecast, one start: every frame by the greatest weight standing. Mail 7:40 AM.
+
+SENT 7:16 AM MT Dec 12 (the words above, 149 by wc -w).
