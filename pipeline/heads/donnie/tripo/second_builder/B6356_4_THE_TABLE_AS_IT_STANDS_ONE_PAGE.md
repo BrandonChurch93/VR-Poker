@@ -1648,6 +1648,18 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   five 16.97; all six 10.15. Why: NOT READ. Nothing MET.
 - Tally: 497 cells, 118 not held, 4 not judged.
 
+150. Added 11:53 PM MT: LP, the LE read on the ROUGH by sum, NO head file
+  made, no rough scratch (reader c1d64f84b unchanged; record b6437/
+  b6776_the_1300_frames_with_the_greatest_mean_off_by_sum_the_nine_
+  against_a_row_on_every_shape_rough_0ede6f9a_join_0743e0b4e.json):
+  LP1, LP3 held; LP2 FELL. Rough 0ede6f9a NOT FITTED, of 28,932
+  frames, those whose mean off is over 10 degrees: no rows 19,394;
+  the nine 16,599; a row on every shape (57) 3,297 (over 5: 24,948;
+  22,856; 13,896). The same five line files hold the greatest
+  means (17.72 to 18.39). Not his reader. Why: NOT READ. Nothing
+  MET.
+- Tally: 500 cells, 119 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

@@ -7634,3 +7634,38 @@ not changed.
   every-shape rows are the film's five (B12.13, C6.23, G3.19,
   C6.19, D2.12).
 No cause supposed.
+
+### Read LP, run 11:50 to 11:52 PM MT, written 11:53 PM MT
+
+MEASURED by the LE reader (c1d64f84b, not changed) on rough
+0ede6f9a, TIER rough, NOT FITTED, join 0743e0b4e, --top 1300;
+record b6437/b6776_the_1300_frames_with_the_greatest_mean_off_by_
+sum_the_nine_against_a_row_on_every_shape_rough_0ede6f9a_join_
+0743e0b4e.json (635,855 B). Heads read back: ecafd11e, 0ede6f9a,
+scratch 13409779. NO head file made; no rough scratch; no row of a
+file touched; no draw. Not his reader; no row of the gate read.
+Read against his records: none holds a mean off frame by frame.
+
+28,996 frames move the box on the rough; 28,932 of them move 100
+or more skin points of it. Frames of those whose own mean off is:
+
+| rows | over 5 degrees | over 10 | over the frame's mean with no rows |
+|---|---|---|---|
+| none | 24,948 | 19,394 | - |
+| the same nine | 22,856 | 16,599 | 804 |
+| a row on every shape (57) | 13,896 | 3,297 | 640 |
+
+- LP1 HELD: 28,996 frames; 5.665 again.
+- LP2 FELL: 3,297 frames hold a mean over 10 under every-shape
+  rows, not fewer than 3,000.
+- LP3 HELD: the five greatest line files are the film's five:
+  B12.13 18.39, C6.19 18.28, C6.23 17.96, D2.12 17.74, G3.19 17.72;
+  then H1.13 11.80, H2.06 11.69; 7 of the 170 files are over 10.
+- The frame with the greatest mean under every-shape rows is
+  B12.13 frame 100 again: no rows 22.48, the nine 21.14, every
+  shape 28.28. Of the 3,297, the record's own counts: 3,104 hold a
+  viseme, 1,175 the smile.
+- The list of 1,300 frames does not reach below 10 here (its least
+  is 13.22), so which shapes stand in all 3,297 is NOT READ.
+- Why: NOT READ; no cause supposed. Nothing MET.
+- Tally: 500 cells, 119 not held, 4 not judged.
