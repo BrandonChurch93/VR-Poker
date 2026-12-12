@@ -1,0 +1,192 @@
+B6760 (4): ADDED TO THE OFFER'S DRAFT (b8ee44f9): THE TRIAL AS LAID ON THE
+TOP, ITS READINGS THERE, AND THE ROW FOR CONTRACT.md AS WORDS ON PAPER.
+STILL A DRAFT FOR THE LEAD'S RULING. NOT AN OFFER. Sent to no one but
+the lead and the first table.
+Written 10:43:27 PM MT, Dec 11 2026, by the table's second builder, on paper:
+no run for it. Every number is MINE from a print named beside it, but
+where it says STATED; NOT CAST by the first table. Headset: UNKNOWN.
+Prints are on stills/table_builder_twentyone, under
+stills/table_builder_twentyone/; the eight letters are a commit there.
+The draft itself (b6753.offer-draft.e3fcb0cf.paper.txt, b8ee44f9) is
+not rewritten; where this paper differs from it, this paper is later.
+
+1. THE NEW COMMIT
+ cc4f98b737d8996b080ffc5bff54e4b0f813a65c, parent
+ 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (the standing top), on GitHub
+ branch twentyone/scratch-w-b6760-on-0743. It is e3fcb0cf laid by git
+ cherry-pick: 0 files conflict, none edited by hand; git merge-tree with
+ no tree gave the same tree 120b2fcd. Print b6760.1.lay-on-0743e0b4
+ .print.txt (bff8d2fe), with the hunks as they land in world.ts and in
+ puppet/system.ts.
+ git diff --numstat 0743e0b4 cc4f98b7, the same counts as on the base:
+   22 added  0 removed  src/core/world.ts               NOT MINE
+   19 added  0 removed  src/scenes/sal/puppet/system.ts NOT MINE
+   38 added 10 removed  src/scenes/table/draw.ts        mine
+  204 added  0 removed  tests/table.cutalone.test.ts    mine, new
+ The lines added and removed are the same in all four files as on the
+ base. The old commit e3fcb0cf stays on twentyone/scratch-w-b6589.
+
+2. WHAT OF THE DRAFT NO LONGER STANDS, PART BY PART
+ (a) stands, with the new commit's name; the counts are the same.
+ (b) stands ONLY AS A READING OF THE BASE (e3fcb0cf on ab14c7dc). Not
+     one line of the measure is read on the top. See 4 below.
+     "It mends neither red table row" no longer says anything: on the
+     top the two rows are green without the trial.
+ (c) is replaced by 3 below: all 34 files and the typecheck are read on
+     cc4f98b7 tonight, once each.
+     (c) 2, scene.sal.b707-sip-look red: the red was my base's age. The
+     row that fell on ab14c7dc ("the longest list of befores ... under
+     the most it may hold (16)") is not in the top's file.
+     (c) 4, table.loosesteps and table.fansteps red: red on my base
+     only. Green on the top without the trial (the joiner's print, 3).
+ (d) the counts are the base's. On cc4f98b7: 5 below.
+ (e) two more forecasts fell: 6 below.
+ (f) the third reader is named by the lead (B6760): the builder who
+     reads the whole suite on the top, file by file. 7 below is for him.
+
+3. THE READINGS ON cc4f98b7 (print b6760.3.result.txt and the run whole,
+   b6760.3.run.cc4f98b7.raw.txt, 538e79d6; forecast bff8d2fe)
+ 35 runs, one process at a time, in my whole home tree at cc4f98b7,
+ 9:47:14 to 10:38:46 PM, 3,093 s: 34 GREEN, 1 RED, none cut, no dead
+ worker.
+ GREEN, 34: npm run typecheck (exit 0); table.cutalone 1 of 1;
+  scene.sal.slice-keys 1; scene.sal.b707-sip-look 16 of 16; men.lookstand
+  3; table.carryfan 2; table.heldcards 3; table.loosesteps 1 of 1;
+  table.fansteps 6 of 6; scene.sal.befores-keep 2; scene.sal.head-slice
+  25; men.limit 6; men.tells 3; table.serve.promises 140;
+  scene.sal.loading 7; scene.vince.loading 4 and the file's own 1
+  skipped; scene.sal.vr-and-resilience 3; table.onedraw 4;
+  table.perf-and-culling 4; scene.sal.audio-and-perf 2;
+  scene.sal.lifecycle 4; table.steady-alloc 22; scene.donnie.mouth-neck
+  6, -reach 8, -rim 2, -rows 4, -tongue-width 4; scene.sal.serve 10;
+  scene.sal.engine-integration 2; scene.sal.collar.browser 8 and the
+  file's own 1 expected fail; men.test 27; shop.cap 40;
+  scene.sal.idle-start 7; men.headdrawn 11 and the file's own 3
+  expected fails.
+ RED, 1: tests/scene.donnie.mouth-inside.test.ts, 1 failed, 9 passed:
+  his lower row 12 px against his upper row's 19, 0.6316 against 0.58.
+  By my run alone: neither the trial's nor the top's. STATED by the
+  lead (B6798): the joiner's print kit/notes/whole_game_join_tools/
+  red_rows.0743e0b4.print.txt on agent/whole-game has it red on
+  0743e0b4 without the trial by the same 12 against 19: the top's own.
+  I have not read that print myself.
+ THE TWO TABLE ROWS. On cc4f98b7: table.loosesteps over 60 mm 0,
+  largest step 58.6 mm at tick 16096, stack.Vince.5; table.fansteps over
+  60 mm 0, the largest 55.8 mm at tick 57091, card.8. STATED by the
+  lead from the same print of the joiner's: on 0743e0b4 WITHOUT the
+  trial loosesteps 1 of 1, largest step 58.6 mm, fansteps 6 of 6; and
+  0743e0b4 is the first table's b263872d (src/scenes/table/cards.ts, 9
+  added 2 removed) merged on 3d532969. MEASURED by me by git: those are
+  the top's two parents, and b263872d is not an ancestor of my base.
+  So the two rows went green by the top's b263872d. They are green
+  with and without the trial and say nothing for it.
+ The typecheck: 2,225 files read on cc4f98b7 against 2,199 on e3fcb0cf
+  (npx tsc --noEmit --listFiles, exit 0, 4.62 s and 4.52 s).
+
+4. WHAT THE TRIAL CHANGES ON THE TOP, BY MEASURE ALONE
+ MEASURED ON THE TOP, of what the trial was built for: NOTHING.
+ - The measure (Sal's left hold posed on a tick gone by, against the
+   hold as drawn on that tick) was read on e3fcb0cf alone: 11 ticks of
+   seed 2 and 22 of seed 1987 moved to 0.000 mm, the farthest 4.936 mm
+   and 16.780 mm. On cc4f98b7: NOT RUN. Whether the top's own way
+   leaves those ticks off, and by how much: UNKNOWN.
+ - Why it may differ on the top, by file and not by measure: the top's
+   b263872d changed when Sal's fan's way stands at a cut; on the cuts
+   the control names, his cards' largest step played is 26.53, 14.29
+   and 5.07 mm on cc4f98b7 against 60.52, 49.08 and 33.73 mm on
+   e3fcb0cf. And the top added the key span to a before, read by the
+   built men's drawers; the trial's sliceThen sets his action back as
+   the line's holdLThen did on my base. Neither is measured by me.
+ - Of the 34 files, none reads differently for the trial: 33 are green
+   and the one red is red on the top without it (STATED). The control
+   table.cutalone is 0.00 mm at its three cuts with the trial on the
+   top, and was 0.00 mm on my base WITHOUT the trial: it says the
+   trial does no harm there and nothing for it.
+ - No test on cc4f98b7 names lookBefore (git grep -l lookBefore
+   cc4f98b7 -- 'tests/*.test.ts': 0 files). A laying as it stands would
+   lay a field with no row of record that goes red without it.
+ So tonight the trial's case on the top is this: it lays without
+ conflict, typechecks, and turns none of the 34 files; what it gains
+ there is NOT MEASURED. What would measure it: my probe zz_waysw2 on
+ cc4f98b7 and on 0743e0b4, seeds 2 and 1987 (on the base 200 s and
+ 354 s a tree). Not asked; not run.
+
+5. NOT RUN ON cc4f98b7
+ The tree holds 840 test files under tests/ and 2 under pipeline/ (git
+ ls-tree). Run: 34. NOT RUN: 806 and the 2. The list's rule (the 53 and
+ the 15 left out) was counted on e3fcb0cf and is NOT counted again on
+ the top, which holds 23 test files more than the base. The whole
+ suite; any probe; any night for the measure; every ms bar; a build of
+ the page; a take's size: NOT RUN. Nothing on 0743e0b4 itself is run by
+ me. Headset: UNKNOWN.
+
+6. FORECASTS OF MINE ON THIS TRIAL THAT FELL, ADDED TO THE DRAFT'S NINE
+ 10. B6760 (2) (bff8d2fe): table.loosesteps red. GREEN.
+ 11. B6760 (2): table.fansteps red (1 failed, 5 passed). GREEN, 6 of 6.
+ And a bound, not a forecast: scene.sal.b707-sip-look's 444 s was set
+ from the old file's 88 s; the top's file took 426 s.
+
+7. FOR THE THIRD READER, IF THE LEAD SENDS HIM: FILES, ORDER, SECONDS
+ To read: one commit, cc4f98b7 on 0743e0b4, four files: 79 lines added
+ in two files that are not mine (22 in world.ts, 19 in puppet/system.ts,
+ look()), 38 added and 10 removed in draw.ts, one new test of 204 lines.
+ To run, in the order I ran them (the runner b6760.sh.txt, bff8d2fe),
+ each alone: npm run typecheck (6 s); table.cutalone (27);
+ scene.sal.slice-keys (4); scene.sal.b707-sip-look (426);
+ men.lookstand (94); scene.donnie.mouth-inside (4, red, the top's);
+ table.carryfan (9); table.heldcards (7); table.loosesteps (210);
+ table.fansteps (292); then the other 25 (1,989 s together, men.headdrawn
+ 931 s of them). 3,068 s in the 35 runs, 3,093 s from the first start to
+ the last end with the heartbeats between; on his machine UNKNOWN. He has his own readings of 0743e0b4 to set them beside; I
+ have none.
+ What he cannot see by these files: what the trial is for. The probes
+ are not in the commit.
+
+8. THE ROW FOR src/core/CONTRACT.md, AS WORDS ON PAPER
+ NOT written into the file, which is not mine; for its owner to take,
+ change or refuse. In the form of the file's sections L and P; it would
+ be a new section after P.
+
+ ## Q. The look a man was in before the look he is in (the date of the
+ laying; the lead's ruling B6589 (3))
+
+ A look can begin while a card that left his hold in the look before
+ is still on its way. The table's drawer asks his left hold as it was
+ on a tick gone by; the slice holds the look he was in then.
+
+ | Field of world.men[man] | What it holds |
+ | lookBefore | Optional in the type (a state made by hand may leave it
+   out), LookBefore | null; null from his first tick (stillMan). The
+   nine fields of his look as they stood before a line of the look he
+   is in was written: lookAt, lookPoint, lookFromPoint, lookFromEyes,
+   lookFromShoulders, lookFromStand, lookSince, lookUntil, lookVariant;
+   each point a copy, not the slice's own array. ONE look back and no
+   more. |
+
+ - Who writes it: look() of src/scenes/sal/puppet/system.ts (the men's
+   system), and no one else, before lookPoint, lookAt and lookSince are
+   written. Not written twice on one tick: a second look begun on the
+   tick of the first keeps the look that stood before the tick.
+ - Who reads it: sliceThen of src/scenes/table/draw.ts alone (for
+   holdLThen): on a tick before lookSince he is posed in it. Nothing of
+   the faces, of the built men's own draw, of the stand-in, of
+   world.game or of world.talk reads it.
+ - A state without it (a take or a world made before it, or stillMan's
+   null): he is posed in the look he is in, as before it was.
+ - It is a key of his slice, so a take made after it carries it. The
+   take's version is left at 1 by the trial; whether it moves is not
+   the table's to say.
+ - What it does not hold: a tick before the look before began (one look
+   back only), and a line of his begun inside the way (MEASURED on the
+   base: off by 0.576 mm on 1 tick of 734, seed 2, and by 0.151 mm on 2
+   of 1,136, seed 1987).
+ - The test: NONE of record names the field. The measure is a probe of
+   the table's second builder, not on the line. (A row of record that
+   goes red without the field is owed before the row above is true.)
+
+9. WHAT IS STILL BEFORE ANY LAYING
+ The measure on the top (4); a row of record for the field (8); the
+ first table's check of the trial itself; the owners' yes for world.ts,
+ CONTRACT.md and puppet/system.ts, carried by the lead; the third
+ reader's reading; the lead's word. The one red stays red by name; no
+ bar, pin, limit or test of record is changed by the trial.
