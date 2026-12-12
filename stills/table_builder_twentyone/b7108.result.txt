@@ -1,0 +1,117 @@
+B7108: THE TRIAL (a6), ONE START, STOPPED; TWO TESTS' LAST RUNS;
+THE 246 | 294
+The table's second builder, 11:13 AM MT, Dec 12, 2026 (clock read).
+MEASURED by me (commands below) unless marked. NOT CAST by the
+first table. Headset: UNKNOWN against every number. Donnie alone;
+the other two men stay UNKNOWN by name.
+
+MISSES AND WHAT FELL, FIRST
+ a. STOP, as B7108 (2) sets it: on the first start (seed 2) kept
+    with given up is NOT 0 on (a6): 24, on 10 ticks of 8 ways,
+    deepest 3.286 mm. The second start was NOT made: ONE start
+    of two used. Seed 3 on (a6): UNKNOWN.
+ b. ONE forecast of mine fell (b7108.2.forecast.txt, pushed
+    before the start): one his and not on its way, forecast 0
+    to 14, MEASURED 25 (deepest 5.186 mm). Written here before
+    any further start; none is asked.
+ c. MY HEARTBEAT WAS LATE: 10:49:15 AM to 11:10:10 AM is 20 min
+    55 s, 55 s over the first table's 20 minutes. I had ended my
+    turn at 10:53 with none due and made none before your mail.
+ d. GUARD: B7108 (2) words (a6) "on (a4) ... one line changed".
+    On my paper the one line is changed against (a5) 20934d6d,
+    on which (a6) sits; against (a4) 0ec9a052 it is 9 lines in,
+    4 out. No hash or count differs.
+
+(2) THE TRIAL (a6): scratch 13a0411fb5459ec671144e3c084f3474714f
+1136, branch twentyone/scratch-a6-b7108-on-a5, pushed, no
+force, NOT OFFERED. draw.ts only. Type check first: timeout 280
+node_modules/.bin/tsc --noEmit, exit 0. Probe: (a5)'s, sha256
+81733c8f...
+bash /tmp/b7108.2.sh 2: exit 0, 1 passed, 48 s; available 7,164
+MB before, least 6,646; 9,445 MB free on / before.
+
+SEED 2, 45 ways               (a2)   (a4)   (a5)   (a6)
+kept with given up              47      0     24     24
+ their deepest, mm            13.2    0.0    9.6    3.3
+one his, not on its way          0      0     36     25
+ its deepest, mm               0.0    0.0   24.7    5.2
+two not his                     25      0      0      0
+hand through a card not his    252    246    249    246
+joints, palm, fan on its way     0      0      0      0
+GIVEN-UP CARD, thin axis, degrees in a tick, at the most:
+ on the leaving tick          13.3   25.1   37.7   18.8
+  pairs over 20, of 29           0     20     29      0
+ after the leaving tick       13.3   25.2   18.9   18.9
+  pairs over 20, of 290          0     87      0      0
+most turn, a card of his    25.339 on all four
+Forecasts that held: kept with given up 24 (6 to 45; I wrote
+that I expected the stop); the leaving tick 18.8 (18.5 to 19.3);
+after it 18.9; 0 pairs over 20; two not his 0; hand through a
+card not his 246; wall; least MB; ways 45.
+AS FOUND: of the four trees (a4) alone has 0 crossings of both
+kinds, with 25-degree steps; (a6) has the least turn in a tick
+after (a2) and the top (18.9 against 13.3), with 24 and 25
+crossings no deeper than 3.3 and 5.2 mm. Neither is called
+anything by me.
+
+(3) BY FILE, NO START: THE TWO TESTS AT THEIR LAST RUN, by
+prints I hold. NEITHER has been run by me on (a2) at 90 mm,
+(a4), (a5) or (a6): UNKNOWN there.
+ tests/table.fansteps.test.ts, last: b6962.3.fansteps.75d3ae2f.
+  raw.txt, on (a2) at 100 mm 75d3ae2f (PUT ASIDE), Dec 12, 5:18:44
+  to 5:23:25 AM MT: 281 s by the wall (vitest 279.27 s), EXIT 1,
+  1 failed | 5 passed (6): the whole-night row, "the table's
+  steps over 60 mm: expected 52 to be less than or equal to 0"
+  (its line 433). Available 7,189 MB at the start, least 6,553;
+  disk 10,020 MB free on / at the start and at the end: 0 MB
+  taken by those two reads.
+  Before it: b6940.1.fansteps.3bb48983.raw.txt, on scratch (a)
+  3bb48983, Dec 12, ended 4:35:12 AM: 301 s by the wall (vitest
+  290.91 s), EXIT 0, 6 passed (6); least available 6,553 MB;
+  disk 10,318 MB free on / at the end. And b6398.4d.fansteps.
+  parent.a97378a6.raw.txt, Dec 11: 288 s by the clock, EXIT 0,
+  6 passed (6); disk NOT READ in that print.
+  So: 281 to 301 s on three prints; my bound then was 362 s.
+ tests/table.loosesteps.test.ts, last: b6528.3.loosesteps.
+  scratch-c2.b504a118.txt, on b504a118, Dec 11, 3:11:14 to
+  3:14:38 PM MT: 204 s by the clock (vitest 203.60 s), EXIT 0,
+  1 passed (1); "free memory before: 4304 MB free" is that
+  print's word (the free column, not the available one); least
+  MB and disk NOT READ in that print. Before it: b6398.4d.
+  loosesteps.parent.a97378a6.raw.txt, Dec 11: 205 s, EXIT 0,
+  1 passed (1); disk NOT READ. Its bound then was 900 s.
+ Both in one start is NOT what these prints are: each was run
+ alone, one process.
+
+(4) THE 246 | 294 ON (a4), THREE LINES, NOT STARTED
+ 1. ONE change: where the fan sits in his closed left hand, so
+    that a card he HOLDS is not through his palm: on (a4) a card
+    in his hand is through the palm on 1,126 | 1,639 pairs,
+    deepest 57.782 mm, and the 246 | 294 are that same card on
+    its first two ticks off the fan, not yet out of that place.
+ 2. It would sit in the left hand's hold (src/scenes/men/holds,
+    fanHoldOf, and the hand's clip), NOT READ by me.
+ 3. It is the men's builder's, not mine: in draw.ts I could only
+    move the given-up card's first two ticks, and the held
+    cards' 1,126 | 1,639 would stand as they are.
+
+WHAT I PROPOSE, none of it started: nothing more in draw.ts on
+the turn without your word; if a test is granted by name, on
+(a4) first: tests/table.fansteps.test.ts alone, bound 362 s as
+before, then tests/table.loosesteps.test.ts alone. DEFAULT with
+no word: I stand; (a2), (a4), (a5) and (a6) stay on scratch as
+they are; heartbeats go on.
+
+Nothing is named, offered, joined or laid. Nothing called MET or
+NOT MET by me. No bar set; no limit, pin or test of record
+changed. The faults stand FOUND, NOT MENDED. Nothing sent to an
+owner, the joiner, the third reader or the men's builder.
+
+COMMANDS (in /home/user/prints; outputs pushed beside this)
+python3 b7072.6.table.py.txt <stem a4> <stem a6> "<T>" "<A>"
+ -> b7108.3.table.seed2.a4.a6.out.txt
+python3 b7098.2.giventurn.py.txt "(a6) 13a0411f=<stem>"
+ -> b7108.3.giventurn.seed2.out.txt
+python3 b7082.3.split.py.txt, b7005.3.count.py.txt
+ -> b7108.3.split.seed2.out.txt, b7108.3.count.seed2.out.txt
+(a6) stem: b7108.2.tipnot.seed2.13a0411f.

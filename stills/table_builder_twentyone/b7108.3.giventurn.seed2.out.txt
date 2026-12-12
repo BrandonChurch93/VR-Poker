@@ -1,0 +1,5 @@
+== (a6) 13a0411f: 290 (tick, card) pairs with an O line on the tick before; of a card that was his 290, never his 0
+   a card that was his: the most thin-axis turn in a tick 18.9 degrees (way S 66665, tick 66668, card.9); over 12 degrees 116, over 20 degrees 0, over 26.5 degrees 0; ticks with no turn (under 0.2 degrees) between two ticks that turn: not counted
+   a card never his: none
+   on the tick a card leaves his fan (29 (tick, card) pairs, a pair counted once): the most thin-axis turn 18.8 degrees (way S 66665, tick 66664, card.9); the least 18.8; over 12 degrees 29, over 20 degrees 0, over 26.5 degrees 0
+MEASURED by the second table's builder from the probe's prints. NOT CAST by the first table. Headset: UNKNOWN.

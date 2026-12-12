@@ -1,0 +1,11 @@
+== (a6) 13a0411f: 24 crossings of one of his fan on its way with a card not his; with no O line: 0
+   OVER: 1 (d +11.0 to +11.0 mm; deepest crossing 0.292 mm; the other card 'air' 1, 'table' 0; the other card lying flatter than 45 degrees 0, more upright 1)
+   THROUGH ITS MIDDLE: 23 (d -4.1 to +9.4 mm; deepest crossing 3.286 mm; the other card 'air' 2, 'table' 21; the other card lying flatter than 45 degrees 2, more upright 21)
+   UNDER: 0
+   how flat the other card lies (its thin axis' y, 1 = flat, 0 = upright): 0.143 to 0.994; flatter than 45 degrees in 2 of 24
+   by plain height, his card's middle less the other's: higher by over 10 mm 22, within 10 mm 2, lower by over 10 mm 0 (+0.7 to +63.6 mm)
+   the other card 'air': 3 crossings; its middle 848.5 to 864.2 mm high, 51.3 to 106.0 mm from his left hold; seats ['(none)']
+   the other card 'table': 21 crossings; its middle 856.7 to 877.2 mm high, 55.3 to 67.8 mm from his left hold; seats ['(none)']
+   seat history, his until: 24 crossings; given up 0 to 4 ticks before the crossing; at most 60 ticks before: 24
+   the cards not his in them: 10 (way, card) pairs on 8 ways
+MEASURED by the second table's builder from the probe's prints. NOT CAST by the first table. Headset: UNKNOWN.
