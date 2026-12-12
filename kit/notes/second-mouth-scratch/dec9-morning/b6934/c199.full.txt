@@ -1,0 +1,28 @@
+A. THE SECONDS OF LAST NIGHT'S TWO DRAWS. READ = stands in a print or is the file's own time; RECKONED = made here.
+   c165b: READ: 'before' line 11:03:42 PM; the log last written 11:14:04 PM (the file's time); the wall's line 11:17:03 PM; the chain's last line 11:17:20 PM
+      READ: the rows' ms as the log has them, in its order: 480454 135415 14 24 23 1 5 1 1 1 1 6 2 1 
+      READ: rows with a mark: 14; rows skipped (a down arrow): 15; lines 'Test timed out in 480000ms': 1; vitest's own end lines (Duration, Test Files): 0
+      RECKONED: the rows' ms sum to 615 s. The log's last write stands 622 s after 'before', so the first row began about 7 s after 'before'.
+      RECKONED: from the log's last write to the wall's line: 179 s with no line written; from the wall's line to the chain's end: 17 s.
+      the log's lines after the last row's line: 2
+   c165t: READ: 'before' line 11:21:09 PM; the log last written 11:31:55 PM (the file's time); the wall's line 11:34:30 PM; the chain's last line 11:34:51 PM
+      READ: the rows' ms as the log has them, in its order: 480343 118274 5 8 41 1 6 1 1 1 1 2 1 6 
+      READ: rows with a mark: 14; rows skipped (a down arrow): 15; lines 'Test timed out in 480000ms': 1; vitest's own end lines (Duration, Test Files): 0
+      RECKONED: the rows' ms sum to 598 s. The log's last write stands 646 s after 'before', so the first row began about 48 s after 'before'.
+      RECKONED: from the log's last write to the wall's line: 155 s with no line written; from the wall's line to the chain's end: 21 s.
+      the log's lines after the last row's line: 2
+B. readTier IN MY LAID TEST AS KEPT (sha256 ff1c142afa0f)
+   readTier runs from line 316 to line 785 (470 lines); readHold begins at line 1000
+   in it: lines with .launch( 1; newPage( 1; .goto( 1; .reload( 0; screenshot( 0; .evaluate( 2; waitForFunction( 1; browser.close( 1
+   lines with 'for (' : 37; with 'timeout' : 2; with writeFileSync or a file written: 0
+   its 'await' and 'for' lines at the function's own depth (two spaces), in order: 2
+      319: const port: number = await freePort();
+      322: const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
+      323: try {
+      781: } finally {
+   lines of it with timeout:
+      344: await page.goto(`http://127.0.0.1:${port}/?mode=capture&preset=hand.before-draw&seed=1987&tier=${tier}&w=${W}&h=${H}`, { waitUntil: "domcontentloaded", ti
+      345: await page.waitForFunction(() => Boolean((window as unknown as { vrPoker?: { ready?: unknown } }).vrPoker?.ready), { timeout: 240_000 });
+Read only. No line changed. Nothing run of the game's. Nothing deleted. SECONDS: 0
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.

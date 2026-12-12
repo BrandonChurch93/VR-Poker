@@ -1,0 +1,25 @@
+b6934.words4.txt -- the second mouth's builder, words and forecast BEFORE the start of c200, for the paper of B6934 (2).
+WHAT c199 READ (pushed 378b278e, one start, under 1 s; prints c199.out, c199.full.txt):
+ The base's draw: the rows' ms sum to 615 s; the log was last written 622 s after the 'before' line; then 179 s with no line
+ written until the wall's line; 17 s more to the chain's end. The trial's draw: 598 s; 646 s; 155 s; 21 s.
+ readTier (lines 316 to 785 of my kept laid test) has one launch, one new page, one goto, two evaluate, no file written.
+ Forecasts: the sums and the silent 180 s: came (179 and 155). One browser and no file written between: came.
+
+THE TOOL: c200.sh <print limit>. One start: timeout 60 bash c200.sh 50 > c200.out (cwd /tmp/l99). One process at a time.
+ For the third part of the paper: what each of the two reads in /tmp/wtJ would start and write. The two reads are
+ "npx vitest --version" and "npx vite --version" (my paper of Mail 528). NEITHER IS RUN. The tool starts no npx, npm, node,
+ vitest, vite or browser. It reads by file: the run tree's links .bin/vitest and .bin/vite and their packages' versions;
+ where npx stands and npm's version; whether npm's exec library names a local bin; the names, sizes and times under
+ /home/user/.npm (where npm writes its logs); npmrc files; and two folders a node start may write.
+ Read only. No line changed. Nothing deleted. Prints: c200.out, c200.full.txt.
+
+FORECAST
+ Both names stand in the run tree's .bin as links into /tmp/wt26/node_modules: 9 in 10.
+ npm's exec library names a local bin, so npx would start the tree's own file and ask the net for nothing: 3 in 4.
+ /home/user/.npm holds _logs and no _cacache now: 9 in 10 (my paper of Mail 528).
+ Cost: 1 to 5 s.
+ If the start ends by its bound alone with no reading, it may go once more at 90 s (B6934 (4)); I say so in the mail.
+
+GATES: no start under 1,640 MB of free memory, stop at 1,600 MB; disk floor 3,000 MB on root. Both as my paper has them.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+ 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
