@@ -7054,3 +7054,10 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
   rough reload readings on the tip printed 5.248, 5.067, 5.073, 5.022, 5.377, 5.085 s; the 62 green between 3.99 and 4.97 s; tests/men.reach 10 of 10 and
   tests/men.moneyhand 15 of 15 passed, each alone; tests/scene.sal.b707-sip-look 16 of 16. No red off the list; nothing asked of me; no answer owed.
 - MEASURED 10:44:03 PM: both line tops unchanged; chain pid 26565 alive, idle; `pgrep -fc 'vitest run'` 0. Nothing laid, nothing joined, no load run since 7:20 PM.
+
+### Heartbeat, holding (clock read 11:00:46 PM MT Dec 11; root free 1,773 MB)
+- No word from the lead since B6809. Nothing laid, nothing joined, no load run since 7:20 PM.
+- MEASURED 11:00:46 PM (`git ls-remote origin agent/whole-game-upper agent/whole-game-upper-unread-2`, 2 lines): both 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5;
+  chain pid 26565 alive, idle; `pgrep -fc 'vitest run'` 0.
+- STATED by the third reader (mail of 10:58 PM, turns 63, 64): rough reload 70 readings = 64 green, 6 red (turns 1, 6, 9, 10, 24, 25), prints 4.82 and 4.60 s;
+  film reload red by name (63.01, 63.04 s); headset A, B, B4478, B4561 70 of 70 green. No red off the list; nothing asked; no answer owed.
