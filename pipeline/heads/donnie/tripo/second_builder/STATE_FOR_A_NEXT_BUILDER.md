@@ -2438,3 +2438,11 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   cheekSquint rows alone 7,889,698 / 345. FB1 fell. Forecasts 429
   cells, 105 not held, 4 not judged. One page item 119. Next mail
   9:53 PM.
+
+- 9:53 PM MT Dec 11: WB read done (frames by the smile's byte and the
+  viseme's byte; record b6437/b6729_frames_by_the_smiles_weight_and_
+  the_visemes_weight...json). Smile byte 0: 0 of 14,475 frames with
+  15 or more further off. Found line (b) added to: smile on with no
+  viseme holds 6,038 further-off point-frames in the files' own
+  frames. Forecasts 432 cells, 105 not held, 4 not judged. One page
+  item 120.

@@ -1329,6 +1329,20 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   calls nothing MET.
 - Tally: 429 cells, 105 not held, 4 not judged.
 
+120. Added 9:52 PM MT: frames told by the smile's byte and the
+  viseme's byte (reader 69188e739; record b6437/b6729_frames_by_the_
+  smiles_weight_and_the_visemes_weight...json; scratch NOT FITTED;
+  no draw, no make). WB1, WB2 held; WB3 held by the letter on ONE
+  frame and tells nothing. Smile byte 0: 0 of 14,475 frames hold 15
+  or more further off. Smile 65-128 with viseme 65 or over: 2,050
+  of 2,571. ADDS to found line (b) of item 112: in the line files'
+  own frames the smile on with NO viseme holds 6,038 further-off
+  point-frames in 2,768 frames (230 with 15 or more); "either alone
+  nearly none" was read on sets of the five row shapes and visemes
+  alone. Read against his records by content: none names the
+  scratch. Why: NOT READ. Nothing MET.
+- Tally: 432 cells, 105 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

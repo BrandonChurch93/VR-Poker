@@ -6254,3 +6254,42 @@ against_scratch_13409779_join_0743e0b4e.json.
 - WB3 (a GUESS): in the cells of smile byte 129 or over with viseme
   byte 129 or over, taken together, over half the frames hold 15 or
   more further off.
+
+### Read WB, run 9:44 to 9:52 PM MT, written 9:52 PM MT
+
+MEASURED by frames_by_the_smiles_weight_and_the_visemes_weight_off_
+by_point_on_two_files_over_every_frame.py (69188e739), film ecafd11e
+against scratch 13409779, NOT FITTED, no row left out, join
+0743e0b4e; record b6437/b6729_frames_by_the_smiles_weight_and_the_
+visemes_weight_film_ecafd11e_against_scratch_13409779_join_0743e0b4e
+.json. Heads read back after the run: ecafd11e, 0ede6f9a, scratch
+13409779. No draw; nothing made.
+
+- WB1 HELD (a CHECK): the cells sum to 29,126 frames and 4,494 with
+  15 or more further off.
+- WB2 HELD (a GUESS): smile byte 0: 14,475 frames, 0 with 15 or
+  more further off.
+- WB3 HELD by the letter on 1 frame of 1: the cells of smile byte
+  129 or over with viseme byte 129 or over hold ONE frame. It tells
+  nothing; the guess supposed more frames there.
+- Frames with 15 or more further off / frames, by the greater smile
+  byte (down) and the greatest viseme byte (across: 0, 1-64,
+  65-128, 129-192, 193-255):
+  smile 0:       0/2,494   0/2,012   0/3,691   0/3,553   0/2,725
+  smile 1-64:    138/1,819 99/1,323  694/2,666 806/2,717 510/2,111
+  smile 65-128:  82/869    103/485   582/833   798/959   670/779
+  smile 129-192: 10/80     1/9       no frame  1/1       no frame
+  smile 193-255: no frame in any cell.
+- By a line of my own on that record, NOT a committed reader:
+  further-off point-frames, all cells 147,399; smile byte 0: 491;
+  smile on with viseme byte 0: 6,038 in 2,768 frames (230 of them
+  with 15 or more); smile on with a viseme on: 140,870.
+- This adds to my found line (b) of B6729 (2): that line's "either
+  alone nearly none" was read on sets of the five row shapes and
+  the visemes alone (SX, SV: 114 with the smile on and no viseme).
+  In the line files' own frames, where other shapes stand too, the
+  smile on with NO viseme holds 6,038 further-off point-frames.
+- Read against his records by content (rg of "13409779" and "b6609"
+  under pipeline/heads/donnie outside second_builder, 9:01 PM: 0
+  files): none names the scratch. Why: NOT READ; no cause supposed.
+- Tally: 432 cells, 105 not held, 4 not judged.
