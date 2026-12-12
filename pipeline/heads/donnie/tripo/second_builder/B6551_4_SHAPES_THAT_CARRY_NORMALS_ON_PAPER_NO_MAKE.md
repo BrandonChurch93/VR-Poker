@@ -3291,3 +3291,18 @@ the reads by parts showed), nor how any px looks. It calls
 nothing MET and mends nothing; the scratch file is as it was
 made.
 Forecasts in all: 277 cells, 69 not held, 2 not judged.
+
+## The same, point by point, at half and at a quarter of the peak: FORECAST (6:03 PM MT)
+
+My reader of 942c80bc8, not changed, beside his reader's four
+records at F1.33's peak times 0.5 and times 0.25 (b6437/b6609_
+his_reader_shape_normals_f133_peak_times_*). Both ends' boxes
+as before. Not a draw. Forecast:
+- PH1: self-check as his: in the box over 10 degrees 517 and 98
+  of 799 at half; 179 and 43 at a quarter.
+- PH2: at half, points of the box further off on the scratch
+  by over 1 degree: 20 to 83; entering "over 10": 0 to 15.
+- PH3: at a quarter: further off by over 1 degree: 5 to 60;
+  entering "over 10": 0 to 8.
+- PH4: outside the box, at both, none differs by over a
+  hundredth of a degree.
