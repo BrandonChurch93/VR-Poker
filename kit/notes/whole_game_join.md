@@ -6904,3 +6904,5 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
   reload whole-file readings 52 = 46 green, 6 red (turns 1, 6, 9, 10, 24, 25); no red off the list. Nothing asked; no answer owed.
 - MEASURED 6:31:01 PM: root 1,788 MB free; agent/whole-game-upper at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (git ls-remote); chain pid 26565 alive, idle;
   0 test runs of mine. No answer yet to mail (1854). Tip held; nothing laid; nothing joined; T2 stays scratch.
+- MEASURED 6:47:43 PM: root 1,788 MB free; agent/whole-game-upper at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (git ls-remote); chain pid 26565 alive, idle;
+  0 test runs of mine. No answer yet to mail (1854). Tip held; nothing laid; nothing joined; T2 stays scratch.
