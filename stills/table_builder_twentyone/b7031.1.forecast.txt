@@ -1,0 +1,50 @@
+B7031 (1): FORECAST, WRITTEN AND PUSHED BEFORE ANY START
+The table's second builder, 8:07 AM MT, Dec 12, 2026 (clock read).
+Every number here is a FORECAST, mine, NOT CAST by the first
+table. Headset: UNKNOWN against every number.
+
+WHAT: stills of two ways down of Donnie's fan in the night (seed
+2, rough, the list read), the top 0743e0b4 and the scratch trial
+(a2) at 90 mm 0e336246, from the player's seat as my other seat
+stills: S 12138 on ticks 12138 to 12144 (7) and S 50965 on ticks
+50965 to 50970 (6). These hold every tick on which the probe of
+7:34 AM and 7:36 AM found a card's rim through a card on these
+two ways on either tree, and so the deepest of each way on each
+tree: 12142 (the top) and 12138 ((a2)); 50968 (the top) and 50970
+((a2)).
+No label, word or mark is drawn in any picture.
+
+HOW MANY STARTS: the lead's word is ONE draw. As at 4:40 AM and
+6:13 AM a tree needs one start for the takes (the probe
+zz_donnietake) and one start of the page for each way (still-
+strip-donnie.mjs; a page draws ticks that follow one another, so
+a way is a page). That is SIX starts, three a tree, one at a
+time, nothing beside one: I go on that reading and say so in the
+mail. Neither probe is changed (sha256 printed in each print).
+Runner: bash /tmp/b7031.1.sh <top|a290> <take|w12138|w50965>,
+pushed beside this paper.
+
+FORECAST
+ Takes, each tree: 12 to 40 s by the wall, bound 50 s; exit 0, 1
+  passed; 13 takes written. (At 6:13 AM: 7 s to tick 5974; the
+  night is now stepped to tick 50970, and the whole night with
+  the probe's reading took 43 s of tests at 7:36 AM.)
+ The page, S 12138, 7 ticks, each tree: 92 to 112 s, bound 140 s.
+ The page, S 50965, 6 ticks, each tree: 80 to 100 s, bound 125 s.
+  (At 6:13 AM: 142 s for ten ticks; the first 22 s, the others
+  12 to 13 s each.) Exit 0; one picture of 2,720 x 1,530 px a
+  tick: 26 pictures in all.
+ Available column at the least while a page draws: 5,000 to
+  6,300 MB. Gates as my paper has them: no start under 1,640 MB
+  on the available column or under 2,000 MB free on /; a start
+  is stopped under 1,600 MB or at its bound.
+ The middles of his cards on their way fall inside the picture on
+  every tick of both trees.
+ Then by file, no start: one sheet a way, the top above, (a2)
+  below, the ticks left to right, one box the same in every cell,
+  reckoned from the draws' own prints and not chosen by eye.
+
+A picture is for the lead's eye. No word on how it reads will be
+in my mail. No bar is set; nothing is called MET; no test of
+record is run, written or changed; scratch stays not offered,
+not laid.
