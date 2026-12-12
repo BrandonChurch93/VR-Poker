@@ -1920,3 +1920,28 @@ WHAT WOULD TELL MORE, on paper only (no start asked here):
 - A read that would say it (NOT STARTED; it needs the lead's word): the probe of 37.3 with one line more a
   tick: of the pad points under the felt's top, the count and the least flat distance, and the count inside
   600 mm; Donnie's span on 0743e0b4, one start, about 57 s.
+
+### 38.6 The same sums on the two prints side by side (no run): j (0743e0b4) and h (37c5b713), Donnie, seed 1987
+- His "top up", steps 0 to 5 (ticks 38,868 to 38,891): the two prints are ONE on the wrist's flat distance, the
+  wrist's height, the lowest pad and the count (the table of 38.5 holds for both).
+- His "call" (begun 38,892, cut on both), by the whole steps; wrist flat mm, wrist over the felt's top mm, the
+  lowest pad point over the felt's top mm, pad points counted under inside the 529 mm ring:
+    tick    step   0743e0b4                        37c5b713
+    38,892  0      729.4  -48.9  -158.8  0         729.4  -48.9  -158.8  0
+    38,896  1      729.4   +2.8  -106.2  0         729.4   +2.8  -106.2  0
+    38,900  2      729.4  +54.5   -53.3  0         729.4  +54.5   -53.3  0
+    38,904  3      723.4  +99.8    -6.6  0         722.7 +100.0    -6.2  0
+    38,908  4      674.1 +117.5   +13.0  0         672.3  +99.6    -4.4  0
+    38,912  5      625.1 +115.3   +13.0  0         622.3  +99.3    -2.5  3
+    38,916  6      576.7 +100.8    +1.0  0         572.8  +98.9    -0.3  3
+    38,920  7      529.0  +97.8    +1.0  0         524.0  +98.6    +2.3  0
+    38,924  8      482.1  +94.8    +1.0  0         475.9  +98.2    +4.7  0
+    38,928  9      436.3  +91.6    +1.0  0         428.8  +97.9    +7.3  0
+    38,932  10     435.9  +90.9    +1.0  0         439.1  +96.7    +6.7  0
+- Read off it, nothing more: on both trees his hand comes back UP from 158.8 mm under the felt's top at the
+  call's step 0 to over it by step 3 or 4, with the wrist 723 to 729 mm from the middle (outside the table's
+  600 mm) on steps 0 to 3. On the joined line the lowest pad is 13.0 mm over on steps 4 and 5 and 1.0 mm over
+  from step 6 on; on 37c5b713 it is 4.4, 2.5 and 0.3 mm UNDER on steps 4, 5 and 6 (on step 4 with 0 points
+  inside the 529 mm ring, so outside it) and over from step 7 on; his touch is step 9 there (38,928), 7.3 mm
+  over. By the files his row counts from the touch on.
+- NOT READ: where flat the pad points under the top are on any of these steps (see the read asked in 38.5).
