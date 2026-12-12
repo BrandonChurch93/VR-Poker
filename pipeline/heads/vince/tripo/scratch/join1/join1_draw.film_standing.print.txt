@@ -1,0 +1,27 @@
+copies of approved pictures under /dev/shm/vh_appr_t11 (deleted at end): 14 for 14 names of the export's config (14 copied); the link /tmp/vh/tip/references/approved -> /dev/shm/vh_appr_t11/references/approved
+join1_draw2.sh film_standing | BEFORE 7:39:05 PM MT: mem avail 6905 MB; root free 2196M; shm free 3668M
+head given: /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb | 9989532 B | blob 4bcaaff2541e780a61e9c549424e8c0e0a355568 | the standing head in the clone: blob 4bcaaff2541e780a61e9c549424e8c0e0a355568 | the tree /tmp/vh/tip: lights.ts 100e9233f64047534d45888269ca2980d3b27735, the drawer pipeline/mouth/proofb29f.mjs 69a3582efd3c94b9b932d7c455bc31551d200eb3
+   the export's light and drawer are those of the standing stills' draw (draw.tip.print.txt): YES
+   the drawer's command of the standing draw (fold2_sheet_draw2.sh, blob 85c9d53b4e8826190c850031ca1bb509e2d7fc30), 269 letters, and this draw's are the same letter for letter: YES
+   the command: node pipeline/mouth/proofb29f.mjs --man Vince --tiers film --cams 'close=0,1.25,0.898,-0.827,1.26,0,13.3;seat=0,1.25,0.898,-0.859,1.23,0,70' --views close,seat --faces laugh --line C6.21 --ticks 18,60,70 --head "$HEADF" --preset hand.before-draw --w 1280 --h 720 --out
+   files of the export written after 2026-12-11 09:53:00 UTC (2:53:00 AM MT): outside node_modules 0; inside node_modules 0 | the export carries no commit's name of its own (no .git): YES
+   memory's low while the drawer ran (MemAvailable read once a second by this shell): 3607 MB
+draw exit 0 in 269 s (124 would be the stop at 900 s); the log's lines without WARN: 7 (all of them follow, each cut at 220 letters)
+fatal: not a git repository (or any of the parent directories): .git
+/dev/shm/join1/S_film/vince_film_close_laugh_t18.png
+/dev/shm/join1/S_film/vince_film_close_laugh_t60.png
+/dev/shm/join1/S_film/vince_film_close_laugh_t70.png
+/dev/shm/join1/S_film/vince_film_seat_laugh_t18.png
+/dev/shm/join1/S_film/vince_film_seat_laugh_t60.png
+/dev/shm/join1/S_film/vince_film_seat_laugh_t70.png
+   vince_film_close_laugh_t18.png 999316 B sha256 a07666ec99d80666592d57df68e2709467fb7ae0b30a8bc627c92bcc2b6be8d1 | the standing still /dev/shm/fold2_sheet/tip/vince_film_close_laugh_t18.png 999316 B sha256 a07666ec99d80666592d57df68e2709467fb7ae0b30a8bc627c92bcc2b6be8d1 | the same bytes: YES
+   vince_film_close_laugh_t60.png 997773 B sha256 fe9682a68b4712b21f597a1f4c00917a500184200c0e7574e3eee4437205274b | the standing still /dev/shm/fold2_sheet/tip/vince_film_close_laugh_t60.png 997773 B sha256 fe9682a68b4712b21f597a1f4c00917a500184200c0e7574e3eee4437205274b | the same bytes: YES
+   vince_film_close_laugh_t70.png 994147 B sha256 a357f6b3a7b08253dea4674bbbffd854091bca2cd7034e346495dc0ffd5d30e8 | the standing still /dev/shm/fold2_sheet/tip/vince_film_close_laugh_t70.png 994147 B sha256 a357f6b3a7b08253dea4674bbbffd854091bca2cd7034e346495dc0ffd5d30e8 | the same bytes: YES
+   vince_film_seat_laugh_t18.png 1254831 B sha256 485b06c4aac149eb0b5388c3c8d17dd469f3d9aa3cdb0bf27698ae5e27ba9ded | the standing still /dev/shm/fold2_sheet/tip/vince_film_seat_laugh_t18.png 1254831 B sha256 485b06c4aac149eb0b5388c3c8d17dd469f3d9aa3cdb0bf27698ae5e27ba9ded | the same bytes: YES
+   vince_film_seat_laugh_t60.png 1248767 B sha256 8f8dee5e792bb0d8990081ddb22cd04f707fa6236e0a2cc6c89a286163a182c4 | the standing still /dev/shm/fold2_sheet/tip/vince_film_seat_laugh_t60.png 1248767 B sha256 8f8dee5e792bb0d8990081ddb22cd04f707fa6236e0a2cc6c89a286163a182c4 | the same bytes: YES
+   vince_film_seat_laugh_t70.png 1252383 B sha256 03889d940af507e81b581fa9117aacf2591b9f039c86a3dc01acb6427f1bc466 | the standing still /dev/shm/fold2_sheet/tip/vince_film_seat_laugh_t70.png 1252383 B sha256 03889d940af507e81b581fa9117aacf2591b9f039c86a3dc01acb6427f1bc466 | the same bytes: YES
+   weights.jsonl: the ticks, the action, the line and the weights laid are the standing draw's own, every still (24 words read): YES
+   ticks.jsonl: the ticks, the action, the line and the weights laid are the standing draw's own, every still (18 words read): YES
+after: the tree's lights.ts 100e9233f64047534d45888269ca2980d3b27735 | clone HEAD 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7, status lines 0 | the standing head in the clone 4bcaaff2541e780a61e9c549424e8c0e0a355568 | browsers left: 0
+AFTER 7:43:34 PM MT: mem avail 6842 MB; root free 2196M; shm free 3661M
+the link there: NO | files left under /dev/shm/vh_appr_t11: 0 | copies of F2 under /dev/shm/texel11: 0
