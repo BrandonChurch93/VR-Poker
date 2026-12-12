@@ -1,0 +1,85 @@
+B6906 (2): IS card.35 THE CARD VINCE GIVES UP, AND FROM WHICH TICK
+The table's second builder, 2:31 AM MT, Dec 12, 2026.
+By file alone, no run. MEASURED by me by reading the files named
+(git show / git grep on 0743e0b4) and my print of B6893 (2);
+NOT CAST by the first table. Headset: UNKNOWN.
+
+THE ANSWER
+ YES by file and print together, with one step that is not read
+ (below, "what is not shown"). card.35 has no seat from tick 6458,
+ the first tick of Vince's way down; on 6451 to 6457 its seat is
+ Vince.
+
+THE FILES (tree 0743e0b4, blobs)
+ src/game/game.ts              0e167c5e
+ src/scenes/table/index.ts     44919804
+ src/scenes/table/cards.ts     f5ad1714
+ src/scenes/table/queries.ts   be2e00ff
+
+BY LINE
+ 1. game.ts 749-754: a man draws: chooseDraw names the places he
+    gives up. 756-763: swap puts a new card in each such place
+    (757) and says "cards_swapped" with the seat and the COUNT
+    (763). The happening does not name the card.
+ 2. index.ts 138-143: on "cards_swapped" with a count over 0 the
+    table lays the man's fan on its way (140, layFanOnItsWay) and
+    then calls matchHand (141), in that order, on one tick.
+ 3. index.ts 55-85, matchHand: of the seat's cards on the table,
+    each one the game no longer names among his is given up
+    (64-69): discard(...) with the move kind "discard" (67). Each
+    card the game names that he has not is dealt to the freed
+    place (75-84, dealCard at 82, 12 ticks or more later).
+ 4. cards.ts 475-487, discard: spot "discards" (480), seat ""
+    (481), owner null (483), and a path to the pile (485).
+ 5. cards.ts 385-393, dealCard: spot "row" (390), seat the man
+    (391) at once, though the card flies later.
+ 6. The seat is set to "" in five places only (git grep): cards.ts
+    64 (squareDeck, every card), 481 (discard), 503 (gatherCards,
+    every card not in the deck), index.ts 81 (a card about to be
+    dealt, given a seat again at once by dealCard), queries.ts 227
+    (the player's own hand takes a card from the deck or pile).
+
+AGAINST THE PRINT (b6893.tipmen.seed2.0743e0b4.vince.down.out.txt)
+ N 6451: card.12 17 22 25 35, all seat Vince, where "man".
+ N 6458: card.12 17 22 25 seat Vince, on the table; card.35 seat
+         "" , in the air. C lines of 6458: his four at spot row,
+         share 0.889; and card.38, seat Vince, spot row, share
+         0.000, 581.2 mm off, step 0.000 (by 5 above: the card
+         dealt to him, not yet flown).
+ Vince is "doing ask for cards.0 since 6460".
+ So on 6458: one fan laid on its way, one card of it without a
+ seat, four kept, one new card named his. Of the five places in 6
+ only 481 leaves ONE card of a man's without a seat while his
+ other four keep theirs and a new one is named his.
+ Donnie the same: card.8 seat "" from 5964, card.14 named his,
+ 745.5 mm off. His four stand at share 1.000 on 5964 (spot row,
+ step 0.073 mm) and go to 0.889 on 5965: one tick later than
+ Vince's against the card given up. Why: NOT READ.
+
+WHAT IS NOT SHOWN
+ a. My probe did not print card.35's spot or move kind on 6458
+    (its C lines are of cards with the man's seat only). That it
+    is "discards" is read from the file, not from the night.
+ b. The game's happening on that tick was not printed. That a
+    "cards_swapped" of Vince's fell on 6458 is drawn from 2 and
+    the print, not read from a list of the night's happenings.
+ c. src/sound/DEALT.md line 54 (another builder's file; made Dec
+    2 on the tree f1e57da3, preset hand.whole, seed 2) lists for
+    its take "cards_swapped 5963 (Donnie); cards_swapped 6770
+    (You); cards_swapped 6908 (Sal)" and NONE of Vince's. STATED
+    by that file. It differs from my reading in two things:
+    Donnie's is one tick before my print's 5964, and Vince's draw
+    is not there. Whether that take is this night, and whether
+    its list leaves out a draw: UNKNOWN. My paper stands on 2 to
+    6 and the print; this line is set beside it, not against it
+    hidden.
+ d. Vince is "doing idle.0" on 6458 and 6459 and "ask for
+    cards.0" from 6460, two ticks after his card loses its seat;
+    Donnie's "ask for cards.1" is since 5964, the tick his card
+    loses its seat. The men's acting is not my file: NOT READ.
+
+WHAT FOLLOWS FOR FAULT 2 (found, not mended, called nothing more)
+ By 2 and 4 the card given up is laid on its way with the fan
+ (140) and then put on its own path to the pile (485) on the same
+ tick. The three ticks with a rim through a card (6458 to 6460)
+ are that card against the four on the way. No src line changed.
