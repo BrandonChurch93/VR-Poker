@@ -1,0 +1,45 @@
+dist stamp: commit 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, changes "", lobbyStill true
+K-PRINT rough: three programs caught 69; scenes caught 2; snapshots press turn1 turn2 turn3 turn4 turn5 turn6; hook error null
+G-PRINT rough: Sit offered 9.20 s after the address; press to seated 0.03 s; 12 turns after the press took 23.07 s; drawn by: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+G-PRINT rough: 67 programs linked before the press (51 turns given), 13 turns given after it when read; first built after the press (two sources no link before had): 0; linked again from sources linked before: 2
+   THE PLATE (the first draw of 6 indices with the 5,622,032 B pixel map bound; its map laid on turn none): NOT SEEN
+   TURNS 46 to 50 (turn: page-thread ms in the page's own callbacks | ms to the next turn's start | world tick | captions): 
+   the world first read at tick 6 or over on turn 3 (tick 8); ui.captions first holds a caption on turn 3 (tick 8)
+   ALL TURNS (turn:thread ms|ms to next|tick|captions): 1:204.7|212.6|0|0 2:4815.6|4823.6|4|0 3:6.7|7.2|8|1 4:0.7|3489.4|12|1 5:15.4|16|13|1 6:0.7|11.5|17|1 7:0.9|3380.7|18|1 8:21.2|21.9|19|1 9:3.7|13.4|23|1 10:0.8|3509.2|25|1 11:20.4|21.3|26|1 12:0|2.7|30|1 13:0.9|null|30|1
+   words the page drew on canvases after the press (fillText), 18 calls; by turn: 1
+      turn 1, 7.67 s: "Buy it again" on a 512x337 canvas
+      turn 1, 7.67 s: "Fun and games" on a 512x337 canvas
+      turn 1, 7.67 s: "Bad ideas" on a 512x337 canvas
+      turn 1, 7.68 s: "$10" on a 512x337 canvas
+      turn 1, 7.68 s: "0" on a 512x337 canvas
+      turn 1, 7.68 s: "$15" on a 512x337 canvas
+      turn 1, 7.68 s: "$2" on a 512x337 canvas
+      turn 1, 7.68 s: "$8" on a 512x337 canvas
+      turn 1, 7.68 s: "$" on a 512x337 canvas
+      turn 1, 7.68 s: "1" on a 512x337 canvas
+   THE WORLD on turn 2: events 6; last [{"tick":0,"action":"play","id":"bed.room_tone","kind":"sound","at":null,"source":"room","gain":0.501187,"take":0,"rate":1,"loop":true,"key":"bed.room_tone","offsetTicks":0,"fadeTicks":30},{"tick":0,"action":"play","id":"bed.fan_motor","kind":"sound","at":[-0.797,1.916,-0.9],"source":"fan","gain":0.707946,"take":0,"rate":1,"loop":true,"key":"bed.fan_motor","offsetTicks":0,"fadeTicks":30},{"tick":0,"action":"play","id":"bed.neon","kind":"sound","at":[1.27,1.83,-2.7700000000000005],"source":"neon","gain":0.424768,"take":0,"rate":1,"loop":true,"key":"bed.neon","offsetTicks":0,"fadeTicks":30},{"tick":0,"action":"play","id":"bed.street","kind":"sound","at":[0,1.2,2.2],"source":"street","gain":0.7; state {"version":1,"tick":4,"seed":7,"mode":"live","preset":"night.first","game":{"started":true,"view":{"tick":0,"seed":7,"nightNumber":1,"nightOver":false,"nightEndReason":null,"handNumber":0,"phase":"early","stage":"none","round":null,"keysHand":false,"potStacks":0,"potDollars":0,"turn":null,"turnStartedTick":null,"toCallStacks":0,"toCallDollars":0,"betStacks":0,"raisesMadeThisRound":0,"raisesLeftThisRound":0,"lastBetOrRaiseBy":null,"betOnPlayerFirstTime":false,"lastMove":null,"showdown":null,"seats":{"Donnie":{"name":"Donnie","isMan":true,"dollars":200,"stacks":20,"inHand":false,"folded":false,"putInThisRoundStacks":0,"putInThisHandStacks":0,"cards":[],"handKind":null,"handName":null,"strength":null,"bluffing":false,"swapped":null,"tellsShowing":[],"plainTellHandsLeft":0,"topUpsTonight":0},"You":{"name":"You","isMan":false,"dollars":200,"stacks":20,"inHand":false,"folded":false,"putInThisR
+   THE TALK on turn 2: tick 4; captions on true; speaking [{"lineId":"E1.01","speaker":"Donnie","what":"line","startTick":0,"endTick":239,"cutTick":null,"momentId":"E1.m01"}]; captions []; refusal null
+B6381 (4) THE WAITS (mode plain): 0 points; finish + getError, then the page's own call where there is one
+   linked again, by turn after the press (turn:count): 1:2
+   the turns' own times, s after the press (turn 1, 6, 16, 17, 32, 48, 64, 80, 96): 7.49, 16.04, NaN, NaN, NaN, NaN, NaN, NaN, NaN
+B6340 (i) THE 2D CANVAS WORK after the press, by turn (name ms, name# calls); turns with none are left out:
+      turn 1: getContext(2d) 0.4, getContext(2d)# 2, fillRect 2.3, fillRect# 170, stroke 0.1, stroke# 28, fill 0.0, fill# 40, strokeText 1.2, strokeText# 13, fillText 0.5, fillText# 18, measureText 0.7, measureText# 19
+   2D canvas work on turn 2 (the turn the card is made on): none; fonts' status/loads open at its start: loaded/0
+   a font's load: 2 calls in all, 0 after the press; before the press: FontFace.load("Shop Typewriter") 5752.6 ms; FontFace.load("Shop Pen") 5751.6 ms; open at the read's end: 0
+B6340 (ii) THE KEPT-CARD MAP, keys that begin "caption|": 1 asked and not held (the card is then made), 1 set; asked and held on 3 turns (first on turn 5)
+   CARD ASKED on turn 2: key "caption|Donnie|f|100|There he is!|222"; the turn's callbacks begin -> the ask 18.7 ms; the ask -> the card set (captionCard + textureOf) 51.6 ms (1551x401, texture false); the set -> the callbacks' end 4745.4 ms; callbacks begin -> end 4815.7 ms; page-thread ms of the turn 4815.6
+      0.2 ms after the ask: new Uint8ClampedArray from a length, 2487804 B, took 11.4 ms
+      11.6 ms after the ask: set() into Uint8ClampedArray, 2487804 B, source length 2487804, took 6.0 ms
+      52.1 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.1 ms
+      52.2 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      52.2 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      52.2 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      52.2 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      52.2 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      52.2 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      52.2 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      52.2 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.1 ms
+      52.3 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      52.3 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      52.3 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+B6340 (iii) NO PROFILE

@@ -1,0 +1,41 @@
+hook error: None; three programs caught 69; scenes caught 2; snapshots: press turn1 turn2 turn3 turn4 turn5 turn6; key parameters named from the file: 48
+press  at 9,204.7 ms (page clock), turn 51: programs caught 67, living 67, dead 0; sum of usedTimes of the living 98; named MeshDepthMaterial 0 (living 0)
+turn1  at 16,904.6 ms (page clock), turn 1: programs caught 69, living 69, dead 0; sum of usedTimes of the living 101; named MeshDepthMaterial 0 (living 0)
+turn2  at 21,732.6 ms (page clock), turn 2: programs caught 69, living 69, dead 0; sum of usedTimes of the living 102; named MeshDepthMaterial 0 (living 0)
+turn3  at 21,741.2 ms (page clock), turn 3: programs caught 69, living 69, dead 0; sum of usedTimes of the living 102; named MeshDepthMaterial 0 (living 0)
+turn4  at 21,742.4 ms (page clock), turn 4: programs caught 69, living 69, dead 0; sum of usedTimes of the living 102; named MeshDepthMaterial 0 (living 0)
+turn5  at 25,246.6 ms (page clock), turn 5: programs caught 69, living 69, dead 0; sum of usedTimes of the living 102; named MeshDepthMaterial 0 (living 0)
+turn6  at 25,247.9 ms (page clock), turn 6: programs caught 69, living 69, dead 0; sum of usedTimes of the living 102; named MeshDepthMaterial 0 (living 0)
+PROGRAMS MADE AFTER THE PRESS: 2
+  three id 67 name  first seen in snapshot turn1; text key 14827.ba703d73/12582.758a4164 marks [USE_SHADOWMAP OPAQUE DOUBLE_SIDED]; three key 254 chars, 53 fields
+    against id 1 (SAME TEXT KEY; marks [USE_SHADOWMAP OPAQUE DOUBLE_SIDED]): at the press living True usedTimes 1; in turn1 living True usedTimes 1; at the last snapshot living True usedTimes 1; this new one usedTimes 1
+      fields that differ: 4 of 53: numPointLights [34] 0 -> 1; numSpotLights [35] 0 -> 7; numHemiLights [37] 0 -> 2; numSpotLightShadows [41] 0 -> 1
+  three id 68 name  first seen in snapshot turn1; text key 14865.263c45d6/12580.d729897e marks [USE_SKINNING USE_SHADOWMAP OPAQUE FLIP_SIDED]; three key 260 chars, 53 fields
+    against id 2 (SAME TEXT KEY; marks [USE_SKINNING USE_SHADOWMAP OPAQUE FLIP_SIDED]): at the press living True usedTimes 1; in turn1 living True usedTimes 1; at the last snapshot living True usedTimes 1; this new one usedTimes 1
+      fields that differ: 4 of 53: numPointLights [34] 0 -> 1; numSpotLights [35] 0 -> 7; numHemiLights [37] 0 -> 2; numSpotLightShadows [41] 0 -> 1
+THE COUNTS IN THE KEYS (the fields num*Lights*, num*Shadows*, shadowMapType), every program by when it was made:
+  numDirLights           programs made before the press {'0': 67}   after {'0': 2}
+  numPointLights         programs made before the press {'0': 4, '1': 63}   after {'1': 2}
+  numSpotLights          programs made before the press {'0': 4, '7': 63}   after {'7': 2}
+  numHemiLights          programs made before the press {'0': 4, '2': 63}   after {'2': 2}
+  numDirLightShadows     programs made before the press {'0': 67}   after {'0': 2}
+  numPointLightShadows   programs made before the press {'0': 67}   after {'0': 2}
+  numSpotLightShadows    programs made before the press {'0': 4, '1': 63}   after {'1': 2}
+  shadowMapType          programs made before the press {'1': 67}   after {'1': 2}
+PROGRAMS KEYED WITH NO LIGHT AT ALL (numPointLights, numSpotLights, numHemiLights all 0), by three id, with the frame each was made on:
+  id 0 made on frame 50 at 2,975.6 ms; shaderID/first field depth; text key 14901.e4717b03/12598.41e40a66 [USE_MAP USE_SKINNING USE_SHADOWMAP OPAQUE DOUBLE_SIDED]; usedTimes 1
+  id 1 made on frame 50 at 2,994.4 ms; shaderID/first field depth; text key 14827.ba703d73/12582.758a4164 [USE_SHADOWMAP OPAQUE DOUBLE_SIDED]; usedTimes 1
+  id 2 made on frame 50 at 3,002.3 ms; shaderID/first field depth; text key 14865.263c45d6/12580.d729897e [USE_SKINNING USE_SHADOWMAP OPAQUE FLIP_SIDED]; usedTimes 1
+  id 59 made on frame 50 at 8,306.2 ms; shaderID/first field 0; text key 1627.7503628b/3118.13e9670d [OPAQUE]; usedTimes 1
+EVERY PROGRAM WHOSE THREE KEY BEGINS 'depth': id 0 frame 50 [USE_MAP USE_SKINNING USE_SHADOWMAP OPAQUE DOUBLE_SIDED] point/spot/hemi/spotShadows 0/0/0/0; id 1 frame 50 [USE_SHADOWMAP OPAQUE DOUBLE_SIDED] point/spot/hemi/spotShadows 0/0/0/0; id 2 frame 50 [USE_SKINNING USE_SHADOWMAP OPAQUE FLIP_SIDED] point/spot/hemi/spotShadows 0/0/0/0; id 67 frame 52 [USE_SHADOWMAP OPAQUE DOUBLE_SIDED] point/spot/hemi/spotShadows 1/7/2/1; id 68 frame 52 [USE_SKINNING USE_SHADOWMAP OPAQUE FLIP_SIDED] point/spot/hemi/spotShadows 1/7/2/1
+frames: the press was on frame 51
+THE LIGHTS OF EACH SCENE (walked as three walks them; a light under a hidden parent is 'hidden'):
+  press  scene 0 (2 children): lights counted 10, with castShadow 1, with strength over 0 10, hidden 0; {'spot': 7, 'spotCast': 1, 'point': 1, 'hemi': 2}
+  turn1  scene 0 (2 children): lights counted 10, with castShadow 1, with strength over 0 10, hidden 0; {'spot': 7, 'spotCast': 1, 'point': 1, 'hemi': 2}
+  turn2  scene 0 (2 children): lights counted 10, with castShadow 1, with strength over 0 10, hidden 0; {'spot': 7, 'spotCast': 1, 'point': 1, 'hemi': 2}
+  turn3  scene 0 (2 children): lights counted 10, with castShadow 1, with strength over 0 10, hidden 0; {'spot': 7, 'spotCast': 1, 'point': 1, 'hemi': 2}
+  turn4  scene 0 (2 children): lights counted 10, with castShadow 1, with strength over 0 10, hidden 0; {'spot': 7, 'spotCast': 1, 'point': 1, 'hemi': 2}
+  turn5  scene 0 (2 children): lights counted 10, with castShadow 1, with strength over 0 10, hidden 0; {'spot': 7, 'spotCast': 1, 'point': 1, 'hemi': 2}
+  turn6  scene 0 (2 children): lights counted 10, with castShadow 1, with strength over 0 10, hidden 0; {'spot': 7, 'spotCast': 1, 'point': 1, 'hemi': 2}
+  LIST press scene 0 (kind, name, strength, castShadow, counted): (spot,world.light.man-top-sal,6.2,no,y) (spot,world.light.man-fill-sal,1.88,no,y) (spot,world.light.man-top-vinc,6.2,no,y) (spot,world.light.man-fill-vin,1.88,no,y) (spot,world.light.man-top-donn,6.2,no,y) (spot,world.light.man-fill-don,1.88,no,y) (spot,world.light.lamp,4.11,cast,y) (point,world.light.neon,11.9,no,y) (hemi,world.light.fill,1.5,no,y) (hemi,world.light.lamp-bounce,1.18,no,y)
+  LIST turn1 scene 0 (kind, name, strength, castShadow, counted): (spot,world.light.man-top-sal,6.2,no,y) (spot,world.light.man-fill-sal,1.88,no,y) (spot,world.light.man-top-vinc,6.2,no,y) (spot,world.light.man-fill-vin,1.88,no,y) (spot,world.light.man-top-donn,6.2,no,y) (spot,world.light.man-fill-don,1.88,no,y) (spot,world.light.lamp,4.11,cast,y) (point,world.light.neon,11.9,no,y) (hemi,world.light.fill,1.5,no,y) (hemi,world.light.lamp-bounce,1.18,no,y)

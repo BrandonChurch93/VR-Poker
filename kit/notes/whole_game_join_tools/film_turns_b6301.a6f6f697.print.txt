@@ -1634,3 +1634,29 @@ FORECAST:
       earlier ones still living. That is way (i), the key differed. Trust 7 in 10. (By file the shared depth material is never let go; STATED.)
   K3  The fields that differ are among the counts of lights and of lights that cast shadows, and the walk of the scene shows a different count of
       lights that cast shadows at the press and at the end of turn 1. Trust 6 in 10.
+
+==== B6619 (4) READ: THREE'S OWN KEYS AND THE LIGHTS (press K1). Written 5:34:14 PM MT Dec 11 ====
+K1: begun 5:32:44 PM, ended 5:33:25 PM MT, exit 0; root 1,791 MB before, 1,790 at the press's start, 1,791 after; no profile; one browser; lines' commit
+  6eaf3a0d8fb2378af4447a01c89ae8e9dd7e3282, zero changes; tip 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, zero changes; the tip's dist back. Reading
+  q25/a13_K1.keys.json (145,414 bytes), read by b6301/p20.py -> q25/p20.out.txt; record q25/q25.record.json. Hook error: none. One press, one machine.
+MEASURED:
+  At the press (the lobby): 67 of three's programs caught, 67 living, 0 dead. At the end of turn 1: 69, all living, 0 dead. Turns 2 to 6: 69, 0 dead.
+  The two made after the press, both first seen at the end of turn 1:
+    three id 67, text key 14827.ba703d73/12582.758a4164 [USE_SHADOWMAP OPAQUE DOUBLE_SIDED]              = the text of three id 1
+    three id 68, text key 14865.263c45d6/12580.d729897e [USE_SKINNING USE_SHADOWMAP OPAQUE FLIP_SIDED]   = the text of three id 2
+  ids 1 and 2 are STILL LIVING on turn 1 and to turn 6, usedTimes 1 each. So it is way (i): THE KEY DIFFERED; no program had died.
+  The fields that differ, the same four for both (4 of 53; names from three's file, STATED; values MEASURED):
+    numPointLights 0 -> 1;  numSpotLights 0 -> 7;  numHemiLights 0 -> 2;  numSpotLightShadows 0 -> 1.
+  Programs keyed with NO light at all: 4 of the 67: three ids 0, 1, 2 (the three whose key begins "depth", the first three made, on the lobby's long
+    turn at 2,975.6, 2,994.4 and 3,002.3 ms) and id 59 (first field 0, marks [OPAQUE]). The other 63 made before the press carry 1 / 7 / 2 / 1.
+  THE LIGHTS OF THE SCENE by the walk, the same at the press and at the end of each of turns 1 to 6: 10 lights counted, 0 hidden: 7 spot, 1 point, 2 hemi;
+    1 with castShadow (world.light.lamp, strength 4.11); all 10 with strength over 0. (A second scene was caught; it holds no light.)
+BY FILE (STATED, three 0.185.0): WebGLRenderer.js render: line 1712 shadowMap.render runs BEFORE line 1727 currentRenderState.setupLights(); getProgram
+  (2175) keys a material with currentRenderState.state.lights as it stands. So on the FIRST draw of a scene the shadow pass keys its depth programs with
+  the light counts still at 0, and on the SECOND draw with the counts the first draw set. The lobby draws the scene once; turn 1 is its second draw.
+  That fits the record: the same two, on turn 1, in 16 of 16 presses, tip and T2 alike.
+UNKNOWN: why the third depth program (id 0, USE_MAP USE_SKINNING ... DOUBLE_SIDED) is not keyed again on turns 1 to 6. Why id 59 carries no light.
+FORECAST: K1 MET (67, all living). K2 MET (two more, keys differ, the earlier two living). K3 MET IN ITS FIRST HALF (the four fields are counts of lights
+  and of lights that cast shadows) and MISSED IN ITS SECOND: the walk shows the SAME lights at the press and on turn 1. So the line src/world/lights.ts
+  1052 that I named at 5:12 PM is not shown as the cause; the scene's lights did not change between the two draws. That pointer of mine was wrong.
+THE LIMIT: one press. The times of this press are not for comparing (the hooks ride every Map.set). The reader does not read the drawer's process.

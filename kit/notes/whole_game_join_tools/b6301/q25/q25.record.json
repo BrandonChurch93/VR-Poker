@@ -1,0 +1,17 @@
+{
+  "what": "B6619 (4): one read-only press on the tip for three's own program keys, usedTimes and the lights of each scene (a13.mjs, tag K1, rough tier, plain build)",
+  "lines_commit": "6eaf3a0d8fb2378af4447a01c89ae8e9dd7e3282",
+  "lines_changes": "",
+  "tip_commit": "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5",
+  "tip_changes": "",
+  "exit": 0,
+  "begun": "5:32:44 PM MT Dec 11",
+  "ended": "5:33:25 PM MT Dec 11",
+  "root_mb_free_before": 1791,
+  "root_mb_free_at_press_start": 1790,
+  "root_mb_free_after": 1791,
+  "profiles_written": 0,
+  "reading": "kit/notes/whole_game_join_tools/b6301/q25/a13_K1.keys.json",
+  "read_by": ["b6301/p20.py K1 -> q25/p20.out.txt"],
+  "tip_back": "head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, status 0, index 2ae10cca45f9e000, files 3913 of 3913"
+}
