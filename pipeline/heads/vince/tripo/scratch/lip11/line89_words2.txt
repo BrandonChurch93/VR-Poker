@@ -1,0 +1,31 @@
+line89_words2.txt -- by /root/vince_head_second; written after the clock read 5:55:27 PM MT, Friday December 11. A SECOND READ BY FILE
+beside line89_words.txt (which stands as pushed), on the lead's B6630 (5), after line89_seat.py's two prints were read and pushed.
+PUSHED BEFORE ITS TOOL EXISTS. No make: no file is written; no point of any file is moved; the move below is IN THE SUM alone.
+It names no bar and moves none. Nothing placed, offered or laid.
+
+THE TOOL: line89_move.py <rough|film>, pushed before its run, one run a tier through the guard, on the placed pair. The loader, the
+band, the poses REST, LAUGH, SPOKEN, the worlds, the cameras, the ray and the word FIRST are line89_seat.py's, copied.
+ROUGH, line 9, "what a move of its one point would cost, on paper": the one point is row 1776 (triangle 4022's corner off the shared
+ side 1689-1767). At the test's still: s = the distance in mm of row 1776 from the plane that holds the shared side and stands
+ square to triangle 4023's face; the two faces meet at under 90 degrees exactly when 1776 lies on the one side of that plane.
+ The LEAST MOVE that brings the side to 90 is |s| mm straight toward that plane. Then, with row 1776's rest place moved IN THE SUM
+ by |s| + 0.1, + 0.5, + 1.0 and + 2.0 mm along that line (every shape's move kept as stored): the angle between 4022 and 4023 at
+ the test's still, REST, LAUGH and SPOKEN; and for |s| + 0.5 mm alone: the four triangles that hold 1776, front or back toward the
+ eye, before and after, at the three poses; the sides one of those four shares with another triangle (by rows): the greatest angle
+ and how many over 90, before and after, at the test's still; the point's own px before and after at the seat and at the close
+ camera at the three poses; line 8's count over 20 degrees on the rough band with the moved point (the stored normals as stored)
+ and what rows 1776 and 1698 read then.
+FILM, line 8: row 27960, which line89_seat.py read as showing at LAUGH by one triangle with 1 FIRST place of 21: the triangles
+ that hold it, their rows, the parts of their corners, hidden or in the pictures, front or back, FIRST places and px2 at the seat
+ and the close camera, at REST and LAUGH.
+
+FORECAST (before the tool exists)
+ (G1) 1776 lies on the folded side: |s| is 0.3 to 4.0 mm.
+ (G2) with |s| + 0.5 mm: the angle at the test's still and at LAUGH 40 to 89.9; at REST under 60; at SPOKEN under 90.
+ (G3) with |s| + 0.5 mm: the point's px moves at the seat at REST by under 1.0 px; at the close camera at REST by 1 to 20 px.
+ (G4) with |s| + 0.5 mm: none of the four triangles is back toward the eye at REST; at LAUGH 4022 reads FRONT.
+ (G5) with |s| + 0.5 mm: sides over 90 among those the four triangles share: 1 before, 0 after.
+ (G6) with |s| + 0.5 mm: line 8 on rough still reads 2 over 20; row 1776 within 15 degrees of its 50.4.
+ (G7) film: the one triangle is of hidden skin or holds a row of mouth_interior, and its px2 at the seat at LAUGH is under 0.5.
+ COST: under 30 s and under 700 MB a tier; root 0 MB. No run is begun under 1,640 MB on root.
+WHAT IT DOES NOT READ: any px of a still; the light; whether a px would differ. A move in the sum is no make and no promise of one.
