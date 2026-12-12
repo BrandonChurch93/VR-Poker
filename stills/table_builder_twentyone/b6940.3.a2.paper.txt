@@ -1,0 +1,48 @@
+PAPER ONLY, UNASKED: A FORM (a2) THAT BOWS THE FAN AS ONE
+The table's second builder, 5:06 AM MT, Dec 12, 2026 (clock read).
+No start, no src line, no trial commit; nothing offered, joined or
+laid; no bar set. Sums by python from my prints of the top
+0743e0b4 (b6906.tipparts, seed 2, rough, Donnie's first way down
+and first way up). MEASURED where a print is named; the sums are
+RECKONED, not read from the game. NOT CAST. Headset: UNKNOWN.
+
+WHY: under (a) each card bows out of the fingers' ball on its own
+side and the fan parts on the way (b6940.2.result.txt: widest pair
+111.4 mm against the top's 58.5 mm; STATED from my own look: cards
+thrown apart round a hand).
+
+THE FORM: the middle of his moving cards (the mean of their rows
+and the mean of their hand places) goes (a)'s way round the ball
+of 100 mm; each card is its own place on the top's straight way,
+moved by what the middle is moved. So the fan keeps the top's
+shape on every tick. The turn stays the top's.
+
+RECKONED (python3 b6940.3.a2.sum.py.txt <down print> <up print>),
+(a2) beside (a) by the same sum (b6929.1.sum.py.txt), and what
+the game read for (a):
+                              (a2) sum   (a) sum   (a) READ
+ largest step, way down        59.812     58.820    58.593 mm
+ largest step, way up          61.055     60.534    59.720 mm
+ widest pair on a way          20.2 to 72.7 (the top's own; (a)
+                               READ 26.1 to 111.4)
+ nearest of his eight first
+ and second joints to a
+ card's middle, on a way       78.5       69        (not read) mm
+ card-ticks under 80 mm        1 of 95    5 of 95
+ pairs expected by my rates    0.63 down  0.41 down  0 and 0 read
+ (b6929.1.rate)                0.84 up    0.80 up    (his own fan)
+
+WHAT IT SAYS, AND DOES NOT
+ By the sum (a2) keeps the fan whole and stands no nearer the
+ joints than (a). Its largest step by the sum is 61.055 mm on the
+ way up (card.31, tick 4699), over the file's 60 mm. The sum said
+ 0.814 mm too much for (a) on that way (60.534 against 59.720
+ read); if it does so again (a2) would read about 60.2 mm: over,
+ by a hair, UNKNOWN until read. Over the whole night (a) left 0.2
+ mm of room; (a2) by this sum leaves none. A ball under 100 mm
+ shortens the way: NOT RECKONED here.
+ A card's middle is not its whole face: through-a-card counts for
+ (a2) are UNKNOWN until a probe reads them.
+ If the lead wants it read: a scratch trial on 0743e0b4 (draw.ts
+ alone), the type check, my probe on the two ways, then the stills,
+ each with forecast first. Not begun.
