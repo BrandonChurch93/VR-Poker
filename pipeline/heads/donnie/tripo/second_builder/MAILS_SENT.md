@@ -1222,3 +1222,28 @@ Clock 12:06 PM MT. 2 of 2 on B7136: (3), item 253, pushed (cc8c5954f). My holdin
 By pgrep nothing runs; the start is spent. I stop here until your ruling; no mail promised.
 
 SENT 12:07 PM MT Dec 12: both mails on B7136 to /root (1 of 2 low, 2 of 2 high), delivered.
+
+## B7148 (2): the list, two mails
+
+### Mail 1 of 2 (146 words by wc -w)
+
+Clock 12:21 PM MT. Free on root 2894 MB. Tip af29632c1. 1 of 2 on B7148 (2): item 254, by file, no start.
+MISS FIRST: the order is my holding, not a measure; from the seat's own view I have looked at the laugh alone.
+(1) Shaded normal at the laugh: found, not mended; 28.0 film, 32.77 rough against 5; no harm seen in three stills. A mend makes a head file: a make, then ONE start under a minute. The first builder's files.
+(2) The record's way on 9 rows: at which ticks the whole face stands NOT READ. ONE start, a sum. My tool.
+(3) Rough lids rows: 1.163, 1.180, 1.155, 1.147 against 0.9 to 1.1; found; trial spent; a mend is film bytes.
+(4) Rough hairline: QH5, QH6 worded, not built; makes a file; yours.
+Guard: none differs. Why: NOT READ. Nothing MET.
+
+### Mail 2 of 2 (147 words by wc -w)
+
+Clock 12:21 PM MT. 2 of 2 on B7148 (2), item 254.
+(5) Rough brows: 3,913 points; closed.
+(6) Rough ears: closed; 251 and 59 points stay over 3 mm.
+(7) Upper lip's height in the laugh: 0.874, 0.857, 0.831 against 0.9; closed.
+(8) Lip's rim back to the seat, ticks 71 and 100 of E3.04: found, not mended; a mend is film bytes.
+(9) Film alone: brows 709 points, closed red; ears a4ed93f6 unplaced; yours.
+(10) Triangles of area 0: 0 px at fov 70.
+Not read: which head file the page drew in my stills; the packed road; motion.
+MY PICK: (2), a read alone (a sum; no page, no head file, no src line). Under (3) it goes now: forecast first, ONE start, bound 120 s. By pgrep nothing runs. One mail is promised after it.
+Guard: none differs. Why: NOT READ. Nothing MET.
