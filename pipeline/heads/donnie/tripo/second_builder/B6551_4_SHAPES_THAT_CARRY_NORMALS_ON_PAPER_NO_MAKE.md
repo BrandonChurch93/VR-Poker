@@ -8751,3 +8751,27 @@ MT1 HELD. MT2 FELL (239,337 is not under 200,000). MT3 FELL
 none holds a count of further-off point-frames. Why: NOT READ.
 No cause supposed. Nothing MET; no set picked or offered.
 - Tally: 557 cells, 127 not held, 5 not judged.
+
+### Forecast MU, written 1:47 AM MT Dec 12, before the run
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), film ecafd11e, TIER film, NOT FITTED; a new
+reader of mine, where_the_further_off_points_of_named_twos_of_
+shapes_lie_by_sum_over_every_frame.py, committed with this
+forecast before it runs; run script /dev/shm/s1/mu.sh. NO head
+file made, no draw. Set: a row on every shape. Six twos: jawOpen
++ viseme_aa; mouthFrownRight + noseSneerRight; mouthPressRight +
+noseSneerRight; mouthFrownRight + mouthPressRight; mouthFrownLeft
++ noseSneerLeft; mouthPressLeft + noseSneerLeft.
+
+- MU1 (a CHECK against read MS's record): moved point-frames
+  where both stand / further off: jawOpen + viseme_aa 4,054,415 /
+  100,590; mouthFrownRight + noseSneerRight 424,048 / 79,049;
+  mouthPressRight + noseSneerRight 282,820 / 68,328.
+- MU2 (a GUESS): mouthFrownRight + noseSneerRight's further off
+  lie on fewer than 100 different points.
+- MU3 (a GUESS): the further off of mouthFrownRight +
+  noseSneerRight and of mouthFrownLeft + noseSneerLeft have mean
+  places on opposite sides of x 0.
+No cause supposed. A place is mm of the file; no part of the face
+is named by this read.
