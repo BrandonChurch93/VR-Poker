@@ -1,0 +1,23 @@
+== stage check
+root free MB 1975, /dev/shm free MB 579, clock 6:57:41 AM
+-- all refs and every worktree's HEAD: rev-list --objects --all --missing=print
+exit 0; objects walked 121240; missing 0; err lines 0
+.git: HEAD b14ea844b (commit); from HEAD missing 0, err lines 0; index ids 16891, missing 0, err 0
+.git/worktrees/wt231: HEAD 231c197cb (commit); from HEAD missing 0, err lines 0; index ids 15001, missing 0, err 0
+.git/worktrees/wt26: HEAD b09bcdfe5 (commit); from HEAD missing 0, err lines 0; index ids 5841, missing 0, err 0
+.git/worktrees/wt31v: HEAD b09bcdfe5 (commit); from HEAD missing 0, err lines 0; index ids 13726, missing 0, err 0
+.git/worktrees/wtL: HEAD f214057cc (commit); from HEAD missing 0, err lines 0; index ids 16330, missing 0, err 0
+.git/worktrees/wtfit: HEAD e07e39699 (commit); from HEAD missing 0, err lines 0; index ids 16356, missing 0, err 0
+.git/worktrees/wtsal: HEAD f29e4959a (commit); from HEAD missing 0, err lines 0; index ids 19885, missing 0, err 0
+.git/worktrees/wtsr1: HEAD 7076a4db7 (commit); from HEAD missing 0, err lines 0; index ids 19016, missing 0, err 0
+-- the pack's objects against what refs and HEADs reach
+reached objects that were in the moved pack and are held nowhere else: 0
+-- fsck --connectivity-only --no-dangling --no-reflogs (refs, HEADs, indexes)
+exit 0; lines 0
+-- beside the lead's check, printed only: ref-log lines that name an object now missing
+exit 0; missing 0; err lines 144
+warning: reflog of 'refs/remotes/origin/agent/b1515-hair-and-sal' references pruned commits
+warning: reflog of 'refs/remotes/origin/agent/b3119-vince-mouth-trial' references pruned commits
+warning: reflog of 'refs/remotes/origin/agent/blender-hands' references pruned commits
+== the check's list (refs, HEADs, indexes): 0 lines
+root free MB 1975, /dev/shm free MB 559, clock 6:58:03 AM
