@@ -1,0 +1,23 @@
+film_sum_paper_note3.txt -- a third dated note beside film_sum_paper.txt (5c237423) and its notes 1 (4af769b3) and 2 (58769a8c);
+none is written again. Written Dec 12 after the clock read 10:44:51 AM MT by Vince's head's second builder. The film file is
+9,989,532 B (spare 10,468 B); it was read only. Every number below was read in the pushed print part5_sum.print.txt (8bfe1447).
+
+Note 2 left NOT READ which part of the head's surface moves the counts. The lead's B7093 (2) granted ONE run by sums; rule and
+forecast part5_words.txt (40ee51a4), tool part5_sum.py (7caa09fb), one run at 10:43:43 AM, exit 0 in 8.6 s.
+
+The split is the test's own (its l.474-496): U the upper showing skin, L the lower showing skin, X the band between, B the skin
+behind the lips, C the inside and the rest. Each tier's head keeps its own toothpick; one part alone is taken from the other tier.
+M(Q) is the sum over the 88 cells of |count with Q alone swapped - own count|; W the same for the whole swap.
+ all 88 cells:      M(U) 9 | M(L) 0 | M(X) 0 | M(B) 4 | M(C) 84 | W 89
+ the placed files:  M(U) 0 | M(L) 0 | M(X) 0 | M(B) 0 | M(C) 84 | W 83
+ the made files:    M(U) 9 | M(L) 0 | M(X) 0 | M(B) 4 | M(C) 0  | W 6
+The controls: 88 of 88 and 88 of 88. My forecast lines Q2 (M(C) = 0) and Q3 (the largest is L or X) FELL; Q1 and Q4 HELD.
+Which parts the hid lines meet, the head as it is: no hid line meets L or X on any of the four files. Placed rough: 51 and 52 hid
+lines (the two rings), meeting C 33 and 34, B 29 and 31, U 3 and 0. Placed film: 86 and 87, meeting C 81 and 83, B 36 and 39, U 7
+and 5. Made rough: 3 and 0 (U 2, B 1). Made film: 7 and 7, all U.
+
+THE RESULT: on the placed pair the tiers' counts part by the inside and the rest (C) alone; on the made pair, at own00 alone, by
+the upper showing skin and the skin behind the lips. Which of C's kinds (teeth, gums, tongue, lining, a mixed triangle): NOT READ.
+
+WHAT STAYS: row 665 NOT MET as worded on all four files; no row reworded; nothing placed, offered or laid; no file of record
+changed; the toothpick's lay and length parked; the film px read not made.
