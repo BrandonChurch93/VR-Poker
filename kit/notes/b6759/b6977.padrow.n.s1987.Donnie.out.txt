@@ -1,0 +1,34 @@
+tick | his action | drawn clip step | hand_R flat / over 740 | listed (under 752, inside 602) of all | ROW 1 count, deepest mm | ROW 2 rough count, deepest under the topmost skin | ROW 2 film | lowest listed point: y, flat, finger
+38860 | idle.0 | donnie.action.idle-at-the-table.1 0 | 613.4 / +67.1 | 0 of 242 | 0, 0.0 | 0, 0.0 | 0, 0.0 | -
+38868 | top up.0 | donnie.action.top-up-his-money.1 0 | 613.4 / +67.0 | 0 of 242 | 0, 0.0 | 0, 0.0 | 0, 0.0 | -
+38872 | top up.0 | donnie.action.top-up-his-money.1 1 | 626.2 / +48.3 | 144 of 242 | 144, 23.4 | 138, 20.1 | 140, 20.7 | 728.6 522.6 pinky
+38876 | top up.0 | donnie.action.top-up-his-money.1 2 | 651.8 / +11.0 | 192 of 242 | 192, 74.1 | 177, 73.9 | 181, 74.0 | 677.9 555.8 pinky
+38880 | top up.0 | donnie.action.top-up-his-money.1 3 | 677.6 / -26.3 | 134 of 242 | 127, 124.8 | 0, 0.0 | 0, 0.0 | 627.2 591.7 pinky
+38884 | top up.0 | donnie.action.top-up-his-money.1 4 | 703.5 / -63.5 | 0 of 242 | 0, 0.0 | 0, 0.0 | 0, 0.0 | -
+38888 | top up.0 | donnie.action.top-up-his-money.1 5 | 729.4 / -100.7 | 0 of 242 | 0, 0.0 | 0, 0.0 | 0, 0.0 | -
+38892 | call.0 cut | donnie.action.call.1 0 | 729.4 / -48.9 | 0 of 242 | 0, 0.0 | 0, 0.0 | 0, 0.0 | -
+38896 | call.0 cut | donnie.action.call.1 1 | 729.4 / +2.8 | 0 of 242 | 0, 0.0 | 0, 0.0 | 0, 0.0 | -
+38900 | call.0 cut | donnie.action.call.1 2 | 729.4 / +54.5 | 0 of 242 | 0, 0.0 | 0, 0.0 | 0, 0.0 | -
+38904 | call.0 cut | donnie.action.call.1 3 | 723.4 / +99.8 | 0 of 242 | 0, 0.0 | 0, 0.0 | 0, 0.0 | -
+38908 | call.0 cut | donnie.action.call.1 4 | 674.1 / +117.5 | 0 of 242 | 0, 0.0 | 0, 0.0 | 0, 0.0 | -
+38912 | call.0 cut | donnie.action.call.1 5 | 625.1 / +115.3 | 0 of 242 | 0, 0.0 | 0, 0.0 | 0, 0.0 | -
+38916 | call.0 cut | donnie.action.call.1 6 | 576.7 / +100.8 | 98 of 242 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 741.0 477.3 ring
+38920 | call.0 cut | donnie.action.call.1 7 | 529.0 / +97.8 | 102 of 242 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 741.0 425.5 ring
+38924 | call.0 cut | donnie.action.call.1 8 | 482.1 / +94.8 | 113 of 242 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 741.0 381.2 ring
+38928 | call.0 cut | donnie.action.call.1 9 | 436.3 / +91.6 | 167 of 242 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 741.0 333.4 ring
+38932 | call.0 cut | donnie.action.call.1 10 | 435.9 / +90.9 | 167 of 242 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 741.0 331.8 ring
+38936 | call.0 cut | donnie.action.call.1 11 | 435.1 / +89.3 | 172 of 242 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 741.0 328.2 ring
+38940 | call.0 cut | donnie.action.call.1 12 | 434.4 / +87.3 | 179 of 242 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 741.0 324.1 ring
+38944 | call.0 cut | donnie.action.call.1 13 | 434.2 / +85.3 | 170 of 242 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 741.0 324.9 ring
+38948 | call.0 cut | donnie.action.call.1 14 | 429.1 / +89.9 | 45 of 242 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 747.4 319.9 ring
+38952 | call.0 cut | donnie.action.call.1 15 | 423.1 / +92.4 | 0 of 242 | 0, 0.0 | 0, 0.0 | 0, 0.0 | -
+38956 | call.0 cut | donnie.action.call.1 16 | 461.3 / +111.2 | 0 of 242 | 0, 0.0 | 0, 0.0 | 0, 0.0 | -
+38960 | call.0 cut | donnie.action.call.1 17 | 499.8 / +130.0 | 0 of 242 | 0, 0.0 | 0, 0.0 | 0, 0.0 | -
+38964 | call.0 cut | donnie.action.call.1 18 | 536.8 / +110.7 | 0 of 242 | 0, 0.0 | 0, 0.0 | 0, 0.0 | -
+38968 | call.0 cut | donnie.action.call.1 19 | 574.7 / +91.3 | 0 of 242 | 0, 0.0 | 0, 0.0 | 0, 0.0 | -
+38972 | call.0 cut | donnie.action.call.1 20 | 613.4 / +72.0 | 0 of 242 | 0, 0.0 | 0, 0.0 | 0, 0.0 | -
+38976 | idle.0 | donnie.action.idle-at-the-table.1 0 | 613.4 / +76.7 | 0 of 242 | 0, 0.0 | 0, 0.0 | 0, 0.0 | -
+(a line is printed when the action, the drawn step or a count changes; ticks read 121, 38860 to 38980)
+ACTION call: 84 ticks (38892 to 38975); ROW 1 over 0 on 0 ticks, the most 0 points, deepest 0.0 mm; ROW 2 rough over 0 on 0 ticks, the most 0; ROW 2 film over 0 on 0 ticks, the most 0; listed points the most 179
+ACTION idle: 13 ticks (38860 to 38980); ROW 1 over 0 on 0 ticks, the most 0 points, deepest 0.0 mm; ROW 2 rough over 0 on 0 ticks, the most 0; ROW 2 film over 0 on 0 ticks, the most 0; listed points the most 0
+ACTION top up: 24 ticks (38868 to 38891); ROW 1 over 0 on 12 ticks, the most 192 points, deepest 124.8 mm; ROW 2 rough over 0 on 8 ticks, the most 177; ROW 2 film over 0 on 8 ticks, the most 181; listed points the most 192

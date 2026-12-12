@@ -2339,3 +2339,29 @@ k on line 850 + k):
 
 - Set right (41.1, first line): the words "which I hold in no print" stand in paper 39.5 (commit 6217f572, the
   5:00 AM mail), not in a 5:02 AM paper. The rest of that line stands.
+
+### 42.1 (B6977 (2)): Vince's pad points on his drawn top up, ONE start on 0743e0b4. FORECAST and bound, pushed first
+- MY WRONG NUMBER FIRST: my 5:52 AM mail said "about 20 s". That was the seconds of another probe (the cast on
+  seed 2). By my own prints this probe plays the night from its first tick: 55.5 s to tick 38,980 of seed
+  1987, 95.8 s to tick 68,425 (Vince's ante of seed 1987), 44 s to tick 28,740 of seed 3. No read of Vince's
+  top up costs 20 s. The lead's "about 20 s" (B6977 (2)) came from my wrong line; my prints stand (the guard).
+- So the one start is the cheapest I hold: seed 3, where Vince's "top up" is since tick 28,624 on 37c5b713 (my
+  print d.s3.Vince, 44 s) and on 28,623 in an older print of older code. Span read: ticks 28,600 to 28,700.
+  Probe tests/zz_padpts.test.ts (sha256 1d5019d3..., as at 5:13 AM, unchanged), runner n.sh, HEAD 0743e0b4
+  detached, the probe the one untracked file, taken out after. Seconds forecast 44; bound 55 (1.25 times).
+  / is at 1,849 MB; no start under 1,640.
+- The reader kit/notes/b6759/b6977.padrow.py.txt counts by the wording of rows 1 and 2 of paper 41.3. Checked
+  by a second road before the start: on my 5:13 AM print of Donnie it gives 144, 192, 127 (row 1) and 138
+  (140), 177 (181), 0 (row 2), the numbers of paper 40.2 from the other reader
+  (b6977.padrow.n.s1987.Donnie.out.txt).
+- FORECAST:
+  (a) on 0743e0b4 his "top up" lies inside the span, 24 ticks, drawn steps 0 to 5 of
+      vince.action.top-up-his-money.1 (8 in 10; its tick on this code is not in a print of mine);
+  (b) ROW 1 reads 0 on every tick of his top up (6 in 10);
+  (c) ROW 2 reads 0 on every tick of his top up, rough and film (7 in 10);
+  (d) on the ticks of the span outside the top up (idle before, his payment after) ROW 1 reads 0 (5 in 10);
+  (e) exit 0 inside the bound; / the same after as before, to 5 MB.
+- A limit of the read, said before: the probe lists only points under 752 mm and inside 602 mm, so a point
+  from 752.0 to 752.8 mm over the rail (under the rail's tape skin) is in no count.
+- A line that reads otherwise is said first with both numbers, and I stop there and mail. Nothing is called
+  MET; nothing is mended, named, offered or laid; no test of record is changed.

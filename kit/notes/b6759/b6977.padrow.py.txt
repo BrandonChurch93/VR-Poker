@@ -1,0 +1,46 @@
+# padrow.py <print> <man>: B6977 (2). Reads a zz_padpts print tick by tick and counts by the wording of rows 1 and 2 of paper 41.3.
+# Row 1: pad points inside the 600 mm edge and under the top there (740.0 mm inside 517 mm, 752.0 mm from 517 to 600 mm).
+# Row 2: pad points between the topmost and the lowest skin of table.rough.glb / table.film.glb on their plumb line.
+# The print lists only points under 752 mm and inside 602 mm (its ZZV lines); a point over 752 mm is in neither row but for the
+# rail's tape (its skin 752.7 to 752.8 mm): a point from 752.0 to 752.8 mm over the rail is not in the print and so NOT COUNTED.
+import sys, re, numpy as np
+NM = {'table.felt': 'F', 'table.rail': 'R', 'table.rail.tape': 'P', 'table.table': 'T'}
+def plumb(T, x, z):
+    A, B, C = T[:, 0], T[:, 1], T[:, 2]
+    d = (B[:, 2] - C[:, 2]) * (A[:, 0] - C[:, 0]) + (C[:, 0] - B[:, 0]) * (A[:, 2] - C[:, 2])
+    with np.errstate(divide='ignore', invalid='ignore'):
+        l1 = ((B[:, 2] - C[:, 2]) * (x - C[:, 0]) + (C[:, 0] - B[:, 0]) * (z - C[:, 2])) / d
+        l2 = ((C[:, 2] - A[:, 2]) * (x - C[:, 0]) + (A[:, 0] - C[:, 0]) * (z - C[:, 2])) / d
+        l3 = 1 - l1 - l2; ok = (np.abs(d) > 1e-14) & (l1 >= 0) & (l2 >= 0) & (l3 >= 0)
+    return (l1[ok] * A[ok, 1] + l2[ok] * B[ok, 1] + l3[ok] * C[ok, 1]) * 1000
+Ts = {}
+for f in ('rough', 'film'):
+    D = np.load('/dev/shm/b6950/table.%s.glb.npz' % f); k = np.isin(D['names'], list(NM)); Ts[f] = D['T'][k]
+act = {}; rows = []
+for l in open(sys.argv[1]):
+    m = re.match(r'ZZW (\d+) %s (.*?) since (\d+)( cut)? \| drawn (\S+) step (\S+) \| hand_R ([-\d.]+) ([-\d.]+) ([-\d.]+)' % sys.argv[2], l)
+    if m: act[int(m.group(1))] = (m.group(2) + (m.group(4) or ''), m.group(5), m.group(6), float(m.group(7)), float(m.group(8)), float(m.group(9)))
+    m = re.match(r'ZZV (\d+) points under 752 and inside 602: (\d+) of (\d+) \|(.*)', l)
+    if not m: continue
+    t = int(m.group(1)); r1 = 0; d1 = 0.0; r2 = {'rough': 0, 'film': 0}; d2 = {'rough': 0.0, 'film': 0.0}; lowp = None
+    for p in m.group(4).split(';'):
+        if not p.strip(): continue
+        fg, x, y, z = p.split(); x, y, z = float(x), float(y), float(z); r = np.hypot(x, z)
+        if lowp is None or y < lowp[0]: lowp = (y, r, fg)
+        top = 740.0 if r < 517 else 752.0
+        if r < 600 and y < top: r1 += 1; d1 = max(d1, top - y)
+        for f in ('rough', 'film'):
+            h = plumb(Ts[f], x / 1000, z / 1000)
+            if len(h) and h.min() < y < h.max(): r2[f] += 1; d2[f] = max(d2[f], h.max() - y)
+    rows.append((t, int(m.group(2)), int(m.group(3)), r1, d1, r2['rough'], d2['rough'], r2['film'], d2['film'], lowp))
+print('tick | his action | drawn clip step | hand_R flat / over 740 | listed (under 752, inside 602) of all | ROW 1 count, deepest mm | ROW 2 rough count, deepest under the topmost skin | ROW 2 film | lowest listed point: y, flat, finger')
+last = None
+for t, n, N, r1, d1, a, da, b, db, lowp in rows:
+    A = act.get(t, ('?', '?', '?', 0, 0, 0)); key = (A[0], A[1], A[2], n, r1, a, b)
+    if key == last: continue
+    last = key
+    print('%d | %s | %s %s | %.1f / %+.1f | %d of %d | %d, %.1f | %d, %.1f | %d, %.1f | %s' % (t, A[0], A[1], A[2], np.hypot(A[3], A[5]), A[4] - 740, n, N, r1, d1, a, da, b, db, '%.1f %.1f %s' % lowp if lowp else '-'))
+print('(a line is printed when the action, the drawn step or a count changes; ticks read %d, %d to %d)' % (len(rows), rows[0][0], rows[-1][0]))
+for name in sorted(set(v[0].split('.')[0] for v in act.values())):
+    tt = [x for x in rows if act.get(x[0], ('?',))[0].split('.')[0] == name]
+    if tt: print('ACTION %s: %d ticks (%d to %d); ROW 1 over 0 on %d ticks, the most %d points, deepest %.1f mm; ROW 2 rough over 0 on %d ticks, the most %d; ROW 2 film over 0 on %d ticks, the most %d; listed points the most %d' % (name, len(tt), tt[0][0], tt[-1][0], sum(1 for x in tt if x[3]), max(x[3] for x in tt), max(x[4] for x in tt), sum(1 for x in tt if x[5]), max(x[5] for x in tt), sum(1 for x in tt if x[7]), max(x[7] for x in tt), max(x[1] for x in tt)))
