@@ -12955,3 +12955,67 @@ picked or offered.
 Why: NOT READ as a cause; items 222 and 224 are readings of
 where. No cause supposed. Nothing MET; no set picked or offered.
 - Tally: 796 cells, 182 not held, 5 not judged.
+
+### Forecast OP, written 8:50 AM MT Dec 12, before the run (B6945 (2); B7045 (3))
+
+By sum on paper over EVERY FRAME of his 16 sound and 3 cue files
+(2,551 frames), NOT FITTED; a new reader of mine, the_off_over_
+every_frame_of_named_kinds_of_files_by_which_shapes_of_one_
+named_face_stand_in_the_frame_under_rows_that_share_out_that_
+face_s_remainder_two_ways_beside_rows_scaled_by_sum_no_file_
+made.py (200 bytes of name by wc -c), committed with this
+forecast before it runs: read OL's reader (8a8cc43aa) with each
+frame put in a class named by the shapes of the join's face
+that stand in it, each class with its own counts; it also writes
+in how many frames each shape of the file stands. It was parsed
+(ast) and its names read and never set were sought (none but
+__file__); never run; no head file and no frame was read for
+this. Run script /dev/shm/s1/op.sh (read OL's script with the
+reader's and the records' names changed; shell-parsed, never
+run; it stops before any run if a record's name is over 255
+bytes; the names are 236 and 237 by wc -c, taken before this was
+written). NO head file made, no draw. ONE start: two runs, one
+after the other, a row on every shape: film ecafd11e (67), rough
+0ede6f9a (57). Its bound: 10 minutes for the whole start; by
+B6945 (4), if it ends by the bound alone it may go once more at
+15 minutes. Disk / at the start is printed first.
+The rows that share a remainder are fitted to THE JOIN'S LAUGH
+AT HOLD 1, JAW 1, as in read OL; the frames are read as the
+files write them, jawOpen times 1.
+Sought before this was written: his two records by shape_
+normals.py hold no frames; no record of his holds rows that
+share a remainder. My own paper: read OL (item 220) holds the
+totals over these frames; its records say mouthLowerDown's pair
+and mouthUpperUp's pair stand in no sound or cue frame; item 222
+holds these frames by how many rows stand at the point; read OO
+(item 224) holds each part of the face alone.
+Why this read: B7045 (2) asked what I expect on the sound and
+cue files; they read over SCALED there (read OL). This reads in
+which frames, by the face's shapes that stand in them. A
+reading of where, not a cause. Sums in memory; no file holds
+them; no plan of a mend; no weight, row, way, face or set is
+picked or offered.
+
+- OP1 (a CHECK against read OL's records): film 19 files, 2,551
+  frames, 2,062 that move the box, 1,588,931 moved point-frames;
+  mean off no rows 12.531, SCALED 3.431, by size 4.171, evenly
+  3.804. Rough 2,005; 883,213; 13.327; 4.257; 5.796; 5.232. The
+  classes' frames sum to 2,551 and their moved point-frames to
+  those totals.
+- OP2 (a GUESS that it is there; then by the reader's making): a
+  class noShapeOfTheFace holds moved point-frames on film and on
+  rough, and in it SCALED and the shared rows read the same mean
+  off and the same count over 20 degrees.
+- OP3 (a CHECK against read OL's records): no class names
+  mouthLowerDown or mouthUpperUp.
+- OP4 (a GUESS): film: of the classes where a shape of the face
+  stands, the one with the most moved point-frames is jawOpen
+  alone of the face's shapes.
+- OP5 (a GUESS): film: in that class of jawOpen alone the rows
+  shared by size read a mean off over SCALED's.
+- OP6 (a GUESS): film: in every class of 10,000 or more moved
+  point-frames where a shape of the face stands, the rows shared
+  by size read a mean off over SCALED's.
+- OP7 (a GUESS): rough: in the class of jawOpen alone the rows
+  shared by size read a mean off over SCALED's.
+No cause supposed.
