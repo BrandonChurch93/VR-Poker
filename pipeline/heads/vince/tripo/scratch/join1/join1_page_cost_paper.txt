@@ -1,0 +1,19 @@
+join1_page_cost_paper.txt -- THE COST OF ONE PAGE RUN, ON PAPER (the lead's B6844 (d)). Clock read 12:07:29 AM MT, Dec 12, 2026, before
+writing. By /root/vince_head_second. No run is made for this paper. Every number is copied from a kept print of a run of Dec 11 on
+this machine (the prints lie in /dev/shm/join1; the first three named are pushed on scratch/vince_head_second-join1).
+MEASURED, the laugh (C6.21), one process, six stills (close and seat at ticks 18, 60, 70), 1280 x 720:
+   join1_draw7.print.txt, 10:52:52 to 10:57:21 PM: exit 0 in 268 s | memory free before 6,874 MB, the low while it ran 4,444 MB (2,430 MB
+   taken at the most), after 6,841 MB | root 2,192 MB before and after | /dev/shm 3,649 MB before, 3,643 MB after (6 MB).
+   join1_draw.film_standing.print.txt, 7:39:05 to 7:43:34 PM: exit 0 in 269 s | memory 6,905 MB before, 6,842 MB after (its low not
+   printed) | root 2,196 MB before and after | /dev/shm 3,668 to 3,661 MB.
+   join1_draw.film.print.txt, 7:22:45 to 7:27:40 PM: exit 0 in 294 s | memory 6,909 before, 6,872 after | root 2,196 both | /dev/shm
+   3,674 to 3,668 MB.
+MEASURED, rest, one process, two stills (close and seat):
+   join1_draw6.print.txt, 10:02:17 to 10:04:11 PM: exit 0 in 114 s | memory free before 6,877 MB, the low 3,587 MB (3,290 MB taken at
+   the most), after 6,856 MB | root 2,193 MB before and after | /dev/shm 3,651 to 3,649 MB (2 MB).
+Each run's own stop stood at 900 s and was not reached.
+FORECAST for one more page run of either kind, by those four: the laugh 260 to 300 s, rest 100 to 130 s; memory's low not under
+3,400 MB free from a start near 6,900 MB; root 0 MB; /dev/shm under 10 MB. Root stands at 2,190 MB by the last read (12:06:54 AM),
+590 MB over my stop of 1,600 MB.
+UNKNOWN: the cost of a face other than the laugh and rest (the scowl and sideEye cells of row 540 were never drawn by me); the cost
+on another export than /tmp/vh/tip.
