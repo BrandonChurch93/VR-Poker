@@ -1,0 +1,43 @@
+way w12138 on 0743e0b4: left out of the box's reckoning, every printed step 0.00 mm: card.13, card.31, card.38
+way w12138 on 0743e0b4: his cards that move: card.34, card.48
+way w12138 on 0e336246: left out of the box's reckoning, every printed step 0.00 mm: card.13, card.31, card.38
+way w12138 on 0e336246: his cards that move: card.34, card.48
+way w12138: the middles of Donnie's moving cards as drawn, 7 ticks, the two trees: x 1774.9 to 2066.8, y 630.3 to 725.7 px of 2720 x 1530
+way w12138: middles that fall outside the picture: 0 of 28
+way w12138: THE BOX (1525, 380, 2317, 976) (792 x 596 px)
+way w12138 row 1 (THE TOP 0743e0b4) cell 1 (tick 12138): box (1525, 380, 2317, 976) of /home/user/stills/b7031/strip.t12138.w12138.0743e0b4.rough.png (7764e3d34955ea21..), laid at (12, 12)
+way w12138 row 1 (THE TOP 0743e0b4) cell 2 (tick 12139): box (1525, 380, 2317, 976) of /home/user/stills/b7031/strip.t12139.w12138.0743e0b4.rough.png (7e7a1479aa828ad0..), laid at (816, 12)
+way w12138 row 1 (THE TOP 0743e0b4) cell 3 (tick 12140): box (1525, 380, 2317, 976) of /home/user/stills/b7031/strip.t12140.w12138.0743e0b4.rough.png (b1307946237f0f73..), laid at (1620, 12)
+way w12138 row 1 (THE TOP 0743e0b4) cell 4 (tick 12141): box (1525, 380, 2317, 976) of /home/user/stills/b7031/strip.t12141.w12138.0743e0b4.rough.png (4548a0f009745f81..), laid at (2424, 12)
+way w12138 row 1 (THE TOP 0743e0b4) cell 5 (tick 12142): box (1525, 380, 2317, 976) of /home/user/stills/b7031/strip.t12142.w12138.0743e0b4.rough.png (6cf90b7796c06a38..), laid at (3228, 12)
+way w12138 row 1 (THE TOP 0743e0b4) cell 6 (tick 12143): box (1525, 380, 2317, 976) of /home/user/stills/b7031/strip.t12143.w12138.0743e0b4.rough.png (b25f1a297058bb6d..), laid at (4032, 12)
+way w12138 row 1 (THE TOP 0743e0b4) cell 7 (tick 12144): box (1525, 380, 2317, 976) of /home/user/stills/b7031/strip.t12144.w12138.0743e0b4.rough.png (839b462246bb1434..), laid at (4836, 12)
+way w12138 row 2 (TRIAL (a2) AT 90 mm 0e336246) cell 1 (tick 12138): box (1525, 380, 2317, 976) of /home/user/stills/b7031/strip.t12138.w12138.0e336246.rough.png (fed227581eab258f..), laid at (12, 620)
+way w12138 row 2 (TRIAL (a2) AT 90 mm 0e336246) cell 2 (tick 12139): box (1525, 380, 2317, 976) of /home/user/stills/b7031/strip.t12139.w12138.0e336246.rough.png (13a2dcacc5c20821..), laid at (816, 620)
+way w12138 row 2 (TRIAL (a2) AT 90 mm 0e336246) cell 3 (tick 12140): box (1525, 380, 2317, 976) of /home/user/stills/b7031/strip.t12140.w12138.0e336246.rough.png (39291f150ba8fbad..), laid at (1620, 620)
+way w12138 row 2 (TRIAL (a2) AT 90 mm 0e336246) cell 4 (tick 12141): box (1525, 380, 2317, 976) of /home/user/stills/b7031/strip.t12141.w12138.0e336246.rough.png (820ff182ddeb9bc7..), laid at (2424, 620)
+way w12138 row 2 (TRIAL (a2) AT 90 mm 0e336246) cell 5 (tick 12142): box (1525, 380, 2317, 976) of /home/user/stills/b7031/strip.t12142.w12138.0e336246.rough.png (f80f7b521613923c..), laid at (3228, 620)
+way w12138 row 2 (TRIAL (a2) AT 90 mm 0e336246) cell 6 (tick 12143): box (1525, 380, 2317, 976) of /home/user/stills/b7031/strip.t12143.w12138.0e336246.rough.png (42e9e4ee53e888b6..), laid at (4032, 620)
+way w12138 row 2 (TRIAL (a2) AT 90 mm 0e336246) cell 7 (tick 12144): box (1525, 380, 2317, 976) of /home/user/stills/b7031/strip.t12144.w12138.0e336246.rough.png (0e3e89b734bba3fb..), laid at (4836, 620)
+OUT /home/user/stills/b7031/b7031.1.sheet.top.a2r90.w12138.1x.png 5640x1228 sha256 d6d2a5570fc404566e366cadc6aa7ff80b025dfc871b93cc590a8b4e0fbec2ee
+way w50965 on 0743e0b4: left out of the box's reckoning, every printed step 0.00 mm: card.16, card.28, card.8
+way w50965 on 0743e0b4: his cards that move: card.12, card.13
+way w50965 on 0e336246: left out of the box's reckoning, every printed step 0.00 mm: card.16, card.28, card.8
+way w50965 on 0e336246: his cards that move: card.12, card.13
+way w50965: the middles of Donnie's moving cards as drawn, 6 ticks, the two trees: x 1778.4 to 2056.4, y 618.3 to 716.5 px of 2720 x 1530
+way w50965: middles that fall outside the picture: 0 of 24
+way w50965: THE BOX (1528, 368, 2306, 967) (778 x 599 px)
+way w50965 row 1 (THE TOP 0743e0b4) cell 1 (tick 50965): box (1528, 368, 2306, 967) of /home/user/stills/b7031/strip.t50965.w50965.0743e0b4.rough.png (e862baca9e1d32f6..), laid at (12, 12)
+way w50965 row 1 (THE TOP 0743e0b4) cell 2 (tick 50966): box (1528, 368, 2306, 967) of /home/user/stills/b7031/strip.t50966.w50965.0743e0b4.rough.png (aea5a70683d4c822..), laid at (802, 12)
+way w50965 row 1 (THE TOP 0743e0b4) cell 3 (tick 50967): box (1528, 368, 2306, 967) of /home/user/stills/b7031/strip.t50967.w50965.0743e0b4.rough.png (6841e51356fba15c..), laid at (1592, 12)
+way w50965 row 1 (THE TOP 0743e0b4) cell 4 (tick 50968): box (1528, 368, 2306, 967) of /home/user/stills/b7031/strip.t50968.w50965.0743e0b4.rough.png (6760e0127b9e0119..), laid at (2382, 12)
+way w50965 row 1 (THE TOP 0743e0b4) cell 5 (tick 50969): box (1528, 368, 2306, 967) of /home/user/stills/b7031/strip.t50969.w50965.0743e0b4.rough.png (ef27b064ce050e7e..), laid at (3172, 12)
+way w50965 row 1 (THE TOP 0743e0b4) cell 6 (tick 50970): box (1528, 368, 2306, 967) of /home/user/stills/b7031/strip.t50970.w50965.0743e0b4.rough.png (3dfee12191a8e909..), laid at (3962, 12)
+way w50965 row 2 (TRIAL (a2) AT 90 mm 0e336246) cell 1 (tick 50965): box (1528, 368, 2306, 967) of /home/user/stills/b7031/strip.t50965.w50965.0e336246.rough.png (fa65a476bf2f5d60..), laid at (12, 623)
+way w50965 row 2 (TRIAL (a2) AT 90 mm 0e336246) cell 2 (tick 50966): box (1528, 368, 2306, 967) of /home/user/stills/b7031/strip.t50966.w50965.0e336246.rough.png (1fe206b7f9e8b4a3..), laid at (802, 623)
+way w50965 row 2 (TRIAL (a2) AT 90 mm 0e336246) cell 3 (tick 50967): box (1528, 368, 2306, 967) of /home/user/stills/b7031/strip.t50967.w50965.0e336246.rough.png (c4ea7d1fcb8b8332..), laid at (1592, 623)
+way w50965 row 2 (TRIAL (a2) AT 90 mm 0e336246) cell 4 (tick 50968): box (1528, 368, 2306, 967) of /home/user/stills/b7031/strip.t50968.w50965.0e336246.rough.png (f5ff45e1d8b262c1..), laid at (2382, 623)
+way w50965 row 2 (TRIAL (a2) AT 90 mm 0e336246) cell 5 (tick 50969): box (1528, 368, 2306, 967) of /home/user/stills/b7031/strip.t50969.w50965.0e336246.rough.png (14ed24bc4f1c8eb7..), laid at (3172, 623)
+way w50965 row 2 (TRIAL (a2) AT 90 mm 0e336246) cell 6 (tick 50970): box (1528, 368, 2306, 967) of /home/user/stills/b7031/strip.t50970.w50965.0e336246.rough.png (3b94a66169679397..), laid at (3962, 623)
+OUT /home/user/stills/b7031/b7031.1.sheet.top.a2r90.w50965.1x.png 4752x1234 sha256 6802f0b47a90aeaa5fe30c6bc7f8815fd0734015fcc7f836038b0488388613ba
+No label, word or mark is drawn in any of them. Headset: UNKNOWN.

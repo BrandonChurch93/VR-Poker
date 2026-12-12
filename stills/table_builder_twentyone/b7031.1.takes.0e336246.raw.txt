@@ -1,0 +1,48 @@
+HEAD 0e336246904e881fc7d75d46e3565d44185d94cc changes 1 zz 1
+COMMAND ZZ_TICKS=12138,12139,12140,12141,12142,12143,12144,50965,50966,50967,50968,50969,50970 ZZ_CUT=12138 ZZ_OUTDIR=/home/user/stills/b7031 ZZ_TAG=0e336246 NO_COLOR=1 npx vitest run --project unit tests/zz_donnietake.test.ts
+BOUNDS stopped after 50 s; stopped under 1600 MB available; not started under 1640 MB available or 2000 MB free on /
+START 8:11:43 AM available 7188 MB (the available column), disk 9663 MB free on /
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_donnietake.test.ts > zz donnie take > writes the takes
+ZZT LINES TIMED: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+ZZT TICK 12138 (+0): Donnie doing "idle".0 since 12032; his cards: card.13 slot 4 spot row fanUp none | card.31 slot 2 spot row fanUp none | card.34 slot 3 spot row fanUp 10.666667 | card.38 slot 0 spot row fanUp none | card.48 slot 1 spot row fanUp 10.666667
+ZZT TAKE /home/user/stills/b7031/first.t12138.0e336246.take.json, 74010 bytes, sha256 5beec1fcc3b79dfc76daf2e6568cc964587258f2cb5eb20ca0395cd26ec4601b; head p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117)
+ZZT TICK 12139 (+1): Donnie doing "idle".0 since 12032; his cards: card.13 slot 4 spot row fanUp none | card.31 slot 2 spot row fanUp none | card.34 slot 3 spot row fanUp 9.333334 | card.38 slot 0 spot row fanUp none | card.48 slot 1 spot row fanUp 9.333334
+ZZT TAKE /home/user/stills/b7031/first.t12139.0e336246.take.json, 73452 bytes, sha256 8006d2fb77c27f74cf701baf3fe822b85b1713c0a53379bf24460d5ddaa84ca7; head p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117)
+ZZT TICK 12140 (+2): Donnie doing "ask for cards".2 since 12140; his cards: card.13 slot 4 spot row fanUp none | card.31 slot 2 spot row fanUp none | card.34 slot 3 spot row fanUp 9.333334 | card.38 slot 0 spot row fanUp none | card.48 slot 1 spot row fanUp 9.333334
+ZZT TAKE /home/user/stills/b7031/first.t12140.0e336246.take.json, 73534 bytes, sha256 cae955306d251e4fe5f390f266232459328af8b9d8fde2365de807ff30f2282b; head p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117)
+ZZT TICK 12141 (+3): Donnie doing "ask for cards".2 since 12140; his cards: card.13 slot 4 spot row fanUp none | card.31 slot 2 spot row fanUp none | card.34 slot 3 spot row fanUp 8.000001 | card.38 slot 0 spot row fanUp none | card.48 slot 1 spot row fanUp 8.000001
+ZZT TAKE /home/user/stills/b7031/first.t12141.0e336246.take.json, 74799 bytes, sha256 a0056e166714c4147cc6df3b8437b56dbffc89c1d707615a73b5f930894cfd85; head p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117)
+ZZT TICK 12142 (+4): Donnie doing "ask for cards".2 since 12140; his cards: card.13 slot 4 spot row fanUp none | card.31 slot 2 spot row fanUp none | card.34 slot 3 spot row fanUp 6.666668 | card.38 slot 0 spot row fanUp none | card.48 slot 1 spot row fanUp 6.666668
+ZZT TAKE /home/user/stills/b7031/first.t12142.0e336246.take.json, 74823 bytes, sha256 2115c05d6629fbb9a2d88de47c0465fa1dbea561432c9be1c6da17ca64b7145d; head p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117)
+ZZT TICK 12143 (+5): Donnie doing "ask for cards".2 since 12140; his cards: card.13 slot 4 spot row fanUp none | card.31 slot 2 spot row fanUp none | card.34 slot 3 spot row fanUp 5.333335 | card.38 slot 0 spot row fanUp none | card.48 slot 1 spot row fanUp 5.333335
+ZZT TAKE /home/user/stills/b7031/first.t12143.0e336246.take.json, 74866 bytes, sha256 6c43b8f5b786a3b30efa9fb44e71c8b649fd1308a6b10362fb468ed4403ba6b7; head p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117)
+ZZT TICK 12144 (+6): Donnie doing "ask for cards".2 since 12140; his cards: card.13 slot 4 spot row fanUp none | card.31 slot 2 spot row fanUp none | card.34 slot 3 spot row fanUp 5.333335 | card.38 slot 0 spot row fanUp none | card.48 slot 1 spot row fanUp 5.333335
+ZZT TAKE /home/user/stills/b7031/first.t12144.0e336246.take.json, 74878 bytes, sha256 da734c0a420a849e5363312bd1d81980a98a2ae40d3af69c6274c33415e5e288; head p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117)
+ZZT TICK 50965 (+38827): Donnie doing "ask for cards".2 since 50964; his cards: card.8 slot 0 spot row fanUp none | card.12 slot 4 spot row fanUp 10.666667 | card.13 slot 3 spot row fanUp 10.666667 | card.16 slot 1 spot row fanUp none | card.28 slot 2 spot row fanUp none
+ZZT TAKE /home/user/stills/b7031/first.t50965.0e336246.take.json, 112081 bytes, sha256 08c300e47e19c300f0421f947484cc0a5e7285c722fc5b90a545ea1e1226284c; head p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117)
+ZZT TICK 50966 (+38828): Donnie doing "ask for cards".2 since 50964; his cards: card.8 slot 0 spot row fanUp none | card.12 slot 4 spot row fanUp 9.333334 | card.13 slot 3 spot row fanUp 9.333334 | card.16 slot 1 spot row fanUp none | card.28 slot 2 spot row fanUp none
+ZZT TAKE /home/user/stills/b7031/first.t50966.0e336246.take.json, 111638 bytes, sha256 2d7c10f22b20d7747e98ed3a1938e3e5dc43fec043226242420e66b41dba4535; head p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117)
+ZZT TICK 50967 (+38829): Donnie doing "ask for cards".2 since 50964; his cards: card.8 slot 0 spot row fanUp none | card.12 slot 4 spot row fanUp 8.000001 | card.13 slot 3 spot row fanUp 8.000001 | card.16 slot 1 spot row fanUp none | card.28 slot 2 spot row fanUp none
+ZZT TAKE /home/user/stills/b7031/first.t50967.0e336246.take.json, 111703 bytes, sha256 a39c875b8a5c5e70a5d20d4023ee47d2281a228d60e728a777ce68b9e66c14fb; head p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117)
+ZZT TICK 50968 (+38830): Donnie doing "ask for cards".2 since 50964; his cards: card.8 slot 0 spot row fanUp none | card.12 slot 4 spot row fanUp 8.000001 | card.13 slot 3 spot row fanUp 8.000001 | card.16 slot 1 spot row fanUp none | card.28 slot 2 spot row fanUp none
+ZZT TAKE /home/user/stills/b7031/first.t50968.0e336246.take.json, 111712 bytes, sha256 fc935a7b4ef5b174d177028c6eef90c997893dde05a41e00e7ada35f3fce675e; head p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117)
+ZZT TICK 50969 (+38831): Donnie doing "ask for cards".2 since 50964; his cards: card.8 slot 0 spot row fanUp none | card.12 slot 4 spot row fanUp 6.666668 | card.13 slot 3 spot row fanUp 6.666668 | card.16 slot 1 spot row fanUp none | card.28 slot 2 spot row fanUp none
+ZZT TAKE /home/user/stills/b7031/first.t50969.0e336246.take.json, 111715 bytes, sha256 260e4673ace7e176fb94e5c306cd5333f01af7fa00065f9ab0d58df64fd25767; head p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117)
+ZZT TICK 50970 (+38832): Donnie doing "ask for cards".2 since 50964; his cards: card.8 slot 0 spot row fanUp none | card.12 slot 4 spot row fanUp 5.333335 | card.13 slot 3 spot row fanUp 5.333335 | card.16 slot 1 spot row fanUp none | card.28 slot 2 spot row fanUp none
+ZZT TAKE /home/user/stills/b7031/first.t50970.0e336246.take.json, 111711 bytes, sha256 1fc51f9d48beca6c6c998ba2c53efcf8c46b67667d1d252c38d0da60e51c15bc; head p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117)
+
+ ✓ |unit| tests/zz_donnietake.test.ts (1 test) 11053ms
+     ✓ writes the takes  11051ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  15:11:44
+   Duration  13.66s (transform 1.92s, setup 0ms, import 2.42s, tests 11.05s, environment 0ms)
+
+EXIT 0
+END 8:11:58 AM, 15 s by the wall; available at the least 6706 MB, now 7187 MB (the available column), read each second; disk 9662 MB free on /
+Headset: UNKNOWN
+PROBE /home/user/probes/zz_donnietake.test.ts sha256 282b5db868c3a2b55d4fa9b802249ff4dee2cd941ae9fc1adee2056c0a230145; after: changes 0, zz 0, running 0

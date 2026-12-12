@@ -1,0 +1,75 @@
+B7031 (1), (2): STILLS OF TWO WAYS, THE TOP AND (a2) AT 90 mm;
+AND WHAT PUTS A CARD OF HIS THROUGH A CARD NOT HIS ON (a2) ALONE
+The table's second builder, 8:18 AM MT, Dec 12, 2026 (clock read).
+Every number MEASURED by me, with the command; NOT CAST by the
+first table. Headset: UNKNOWN against every number. Seed 2, rough
+tier, the list read, Donnie. A scratch trial: not offered, not
+laid. No test of record run, written or changed; no bar set;
+nothing is called MET. Faults are FOUND, NOT MENDED.
+
+(1) THE STARTS: six, one at a time, nothing beside one (the
+lead's word was ONE draw; a tree needs its takes and a page a
+way, as the forecast at a5062eba says). bash /tmp/b7031.1.sh
+<tree> <step>; neither probe changed (zz_donnietake sha256
+282b5db8..., still-strip-donnie.mjs sha256 e40974cc...).
+ tree  step     from        to          s    bound  avail. least
+ top   take     8:08:02 AM  8:08:18 AM  16   50     6,716 MB
+ top   w12138   8:08:23 AM  8:10:03 AM  100  140    5,406 MB
+ top   w50965   8:10:10 AM  8:11:37 AM  87   125    5,623 MB
+ (a2)  take     8:11:43 AM  8:11:58 AM  15   50     6,706 MB
+ (a2)  w12138   8:12:04 AM  8:13:42 AM  98   140    5,637 MB
+ (a2)  w50965   8:14:04 AM  8:15:32 AM  88   125    5,617 MB
+ Exit 0 each; the takes 1 passed each. Available column before
+ each start 7,162 to 7,188 MB; free on / 9,747 MB before the
+ first, 9580 MB now; available column now 7186 MB. 26 pictures of
+ 2,720 x 1,530 px. Home 7a5b884d after each, 0 changes, 0 zz.
+ FORECAST AGAINST READING: every line inside (takes 12 to 40 s;
+ pages 92 to 112 s and 80 to 100 s; least 5,000 to 6,300 MB; the
+ middles of his moving cards inside the picture, 0 of 52 out).
+ None fell.
+
+THE SHEETS (python3 strip7031.py, print b7031.1.sheet.out.txt):
+no pixel scaled; a cell is one box of a still, the same box in
+every cell of a sheet, reckoned from the draws' prints (the
+bounds of the middles of his moving cards and 250 px more).
+ b7031.1.sheet.top.a2r90.w12138.1x.png, 5,640 x 1,228 px,
+  sha256 d6d2a5570fc404566e366cadc6aa7ff80b025dfc871b93cc590a8b4e0fbec2ee
+  way S 12138: UPPER ROW THE TOP 0743e0b4, LOWER ROW (a2) AT 90
+  mm 0e336246; left to right ticks 12138 to 12144 (7 cells).
+  Box (1525, 380, 2317, 976) of the still. Deepest crossing by
+  the probe: the top on tick 12142 (cell 5 of the upper row,
+  30.622 mm); (a2) on tick 12138 (cell 1 of the lower row,
+  4.298 mm).
+ b7031.1.sheet.top.a2r90.w50965.1x.png, 4,752 x 1,234 px,
+  sha256 6802f0b47a90aeaa5fe30c6bc7f8815fd0734015fcc7f836038b0488388613ba
+  way S 50965: UPPER ROW THE TOP, LOWER ROW (a2) AT 90 mm; left
+  to right ticks 50965 to 50970 (6 cells). Box (1528, 368, 2306,
+  967). Deepest crossing by the probe: the top on tick 50968
+  (cell 4 of the upper row, 12.266 mm); (a2) on tick 50970 (cell
+  6 of the lower row, 13.168 mm).
+ The 26 whole stills (166 MB) are not pushed: they lie in
+ /home/user/stills/b7031/strip.t<tick>.<way>.<tree8>.rough.png,
+ each with its sha256 in the sheet's print.
+ STATED from my own look: no label, word or mark in either
+ sheet; two rows of cells on a grey ground. No other word on
+ the look: it is for the lead's eye.
+
+(2) BY FILE, NO START (python3 b7031.2.why.py.txt <the top's
+files> <(a2)'s files>, print b7031.2.why.out.txt). The 8 ticks
+lie on 4 ways: S 18717 (+4, +5), S 46121 (+4, +5, +6), S 50965
+(+0, +5), S 55153 (+4).
+ 1. On all 8 his card has the same share and the same turn on
+    both trees; only its place differs: (a2) has it 41.7 to 69.6
+    mm from where the top has it on that tick, 36.4 to 60.7 mm
+    of that upward (11 readings). That is the bow.
+ 2. The card it meets is the same card on both trees and not
+    his: in the air on that tick in 7 of 10, on the table in 3.
+    The top meets cards not his on these four ways too, on other
+    ticks (25 to 30 crossings a way).
+ 3. So the bow does not make the meeting; it moves it: lifted off
+    the top's way, his card is on other ticks in the room a card
+    not his crosses or lies in.
+ 4. NOT READ: where the card not his is (the probe prints no
+    place for one), so over, under or through its middle; and
+    whether a card with no seat is one he gave up or one dealt
+    to him.

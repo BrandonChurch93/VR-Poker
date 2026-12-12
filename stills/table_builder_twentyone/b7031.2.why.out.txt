@@ -1,0 +1,33 @@
+way S 18717 tick 18721 (S+4): (a2) 1 crossings, deepest 11.078 mm; the top 0
+   his card.0: share 0.556 top, 0.556 (a2); place top (389.8, 801.2, 46.1), (a2) (379.0, 861.7, 77.0) mm; (a2) less top (-10.8, +60.5, +30.9) = 68.8 mm apart; from his hold 142.1 top, 143.0 (a2); turn in the tick 25.210 top, 25.210 (a2) degrees
+   not his card.15: the probe has it 'air' on the top and 'air' on (a2) on this tick (no place printed for a card not his)
+way S 18717 tick 18722 (S+5): (a2) 2 crossings, deepest 10.184 mm; the top 0
+   his card.3: share 0.444 top, 0.444 (a2); place top (359.8, 797.3, 23.6), (a2) (351.2, 845.6, 48.3) mm; (a2) less top (-8.6, +48.3, +24.7) = 54.9 mm apart; from his hold 179.8 top, 175.5 (a2); turn in the tick 2.771 top, 2.771 (a2) degrees
+   not his card.15: the probe has it 'air' on the top and 'air' on (a2) on this tick (no place printed for a card not his)
+way S 46121 tick 46125 (S+4): (a2) 1 crossings, deepest 10.381 mm; the top 0
+   his card.29: share 0.556 top, 0.556 (a2); place top (389.8, 804.2, 46.1), (a2) (377.4, 864.9, 77.9) mm; (a2) less top (-12.4, +60.7, +31.8) = 69.6 mm apart; from his hold 142.4 top, 143.3 (a2); turn in the tick 25.210 top, 25.210 (a2) degrees
+   not his card.10: the probe has it 'air' on the top and 'air' on (a2) on this tick (no place printed for a card not his)
+way S 46121 tick 46126 (S+5): (a2) 2 crossings, deepest 9.432 mm; the top 0
+   his card.28: share 0.444 top, 0.444 (a2); place top (359.8, 799.7, 23.6), (a2) (349.9, 848.2, 49.0) mm; (a2) less top (-9.9, +48.5, +25.4) = 55.6 mm apart; from his hold 180.1 top, 175.8 (a2); turn in the tick 2.771 top, 2.771 (a2) degrees
+   not his card.10: the probe has it 'air' on the top and 'air' on (a2) on this tick (no place printed for a card not his)
+way S 46121 tick 46127 (S+6): (a2) 2 crossings, deepest 0.508 mm; the top 0
+   his card.28: share 0.333 top, 0.333 (a2); place top (333.6, 784.8, -6.0), (a2) (326.2, 821.2, 13.0) mm; (a2) less top (-7.4, +36.4, +19.0) = 41.7 mm apart; from his hold 220.7 top, 212.5 (a2); turn in the tick 2.771 top, 2.771 (a2) degrees
+   not his card.50: the probe has it 'table' on the top and 'table' on (a2) on this tick (no place printed for a card not his)
+way S 50965 tick 50965 (S+0): (a2) 8 crossings, deepest 3.554 mm; the top 0
+   his card.12: share 0.889 top, 0.889 (a2); place top (470.1, 872.1, 130.0), (a2) (495.9, 921.0, 153.3) mm; (a2) less top (+25.8, +48.9, +23.3) = 60.0 mm apart; from his hold 64.8 top, 98.2 (a2); turn in the tick 25.158 top, 25.158 (a2) degrees
+   his card.13: share 0.889 top, 0.889 (a2); place top (472.6, 869.5, 140.4), (a2) (498.4, 918.4, 163.7) mm; (a2) less top (+25.8, +48.9, +23.3) = 60.0 mm apart; from his hold 60.2 top, 97.1 (a2); turn in the tick 25.157 top, 25.157 (a2) degrees
+   not his card.2: the probe has it 'air' on the top and 'air' on (a2) on this tick (no place printed for a card not his)
+   not his card.32: the probe has it 'table' on the top and 'table' on (a2) on this tick (no place printed for a card not his)
+   not his card.47: the probe has it 'table' on the top and 'table' on (a2) on this tick (no place printed for a card not his)
+way S 50965 tick 50970 (S+5): (a2) 4 crossings, deepest 13.168 mm; the top 0
+   his card.12: share 0.444 top, 0.444 (a2); place top (362.5, 807.0, 38.9), (a2) (370.7, 852.8, 46.6) mm; (a2) less top (+8.2, +45.8, +7.7) = 47.2 mm apart; from his hold 182.3 top, 172.1 (a2); turn in the tick 1.042 top, 1.042 (a2) degrees
+   his card.13: share 0.444 top, 0.444 (a2); place top (363.7, 805.7, 33.1), (a2) (371.9, 851.5, 40.8) mm; (a2) less top (+8.2, +45.8, +7.7) = 47.2 mm apart; from his hold 184.7 top, 174.2 (a2); turn in the tick 0.865 top, 0.865 (a2) degrees
+   not his card.2: the probe has it 'air' on the top and 'air' on (a2) on this tick (no place printed for a card not his)
+way S 55153 tick 55157 (S+4): (a2) 2 crossings, deepest 10.009 mm; the top 0
+   his card.37: share 0.556 top, 0.556 (a2); place top (389.8, 800.4, 46.1), (a2) (370.3, 855.4, 83.7) mm; (a2) less top (-19.5, +55.0, +37.6) = 69.4 mm apart; from his hold 142.1 top, 146.6 (a2); turn in the tick 25.210 top, 25.210 (a2) degrees
+   his card.38: share 0.556 top, 0.556 (a2); place top (387.9, 806.2, 50.2), (a2) (368.4, 861.2, 87.8) mm; (a2) less top (-19.5, +55.0, +37.6) = 69.4 mm apart; from his hold 140.8 top, 148.8 (a2); turn in the tick 25.184 top, 25.184 (a2) degrees
+   not his card.9: the probe has it 'air' on the top and 'air' on (a2) on this tick (no place printed for a card not his)
+TICKS with such a crossing on (a2) and none on the top: 8
+his card's two places, (a2) from the top, on those ticks: 41.7 to 69.6 mm apart (11 readings)
+the cards not his in them, by where the probe has them on (a2): {'air': 7, 'table': 3}
+MEASURED by the second table's builder from the probe's prints. NOT CAST by the first table. Headset: UNKNOWN.

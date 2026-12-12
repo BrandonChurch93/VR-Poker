@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+# B7031 (2), by file, no start: the ticks on which (a2) at 90 mm has a card of his fan on its way through a card
+# not his (or the other way round) and the top has none; for each, from the probe's prints of the two trees: his
+# card's share and place on the top and on (a2) (the C lines), how far apart the two places are, the card not his
+# and where the probe's N line last has it (table / air), and the deepest crossing.
+#   python3 b7031.2.why.py.txt <stem of the top's files> <stem of (a2)'s files>
+import re, sys, glob
+def way(path):
+    L = open(path).read().split("\n"); C = {}; R = {}; N = {}; Q = {}
+    S = int(re.search(r"\(S (\d+)\)", next(l for l in L if l.startswith("ZZP HEAD")))[1])
+    for l in L:
+        m = re.match(r"ZZP C (\d+) (\S+) spot (\S+) up (\S+) at (\S+) (\S+) (\S+) toHold (\S+)", l)
+        if m: C[(int(m[1]), m[2])] = (float(m[4]), (float(m[5]), float(m[6]), float(m[7])), float(m[8])); continue
+        m = re.match(r"ZZP Q (\d+) (\S+) up \S+ turn (\S+) degrees", l)
+        if m: Q[(int(m[1]), m[2])] = float(m[3]); continue
+        m = re.match(r"ZZP N (\d+) near: (.*)", l)
+        if m: N[int(m[1])] = dict(re.findall(r"(card\.\d+)\(([^)]*)\)", m[2])); continue
+        m = re.match(r"ZZP R (\d+) rims through a card: \d+ of \d+ ordered pairs: (.*)", l)
+        if m: R[int(m[1])] = [(a, b, min(float(f), float(k))) for a, b, f, k in re.findall(r"(card\.\d+)>(card\.\d+) front \d+ \(\+([\d.]+)\) back \d+ \(-([\d.]+)\)", m[2])]
+    return S, dict(C=C, R=R, N=N, Q=Q)
+A = dict(map(way, glob.glob(sys.argv[1] + ".donnie.*.out.txt"))); B = dict(map(way, glob.glob(sys.argv[2] + ".donnie.*.out.txt")))
+def fn(w, t):
+    on = lambda c: (t, c) in w["C"] and 0 < w["C"][(t, c)][0] < 1
+    his = lambda c: (t, c) in w["C"]
+    return [(a, b, d) for a, b, d in w["R"].get(t, []) if (on(a) and not his(b)) or (on(b) and not his(a))]
+def near(w, t, c):
+    k = max((x for x in w["N"] if x <= t), default=None)
+    return "not near" if k is None or c not in w["N"][k] else w["N"][k][c].split("|")[1]
+n = 0; allgap = []; kinds = {}
+for S in sorted(B):
+    for t in sorted(B[S]["R"]):
+        fa, fb = fn(A[S], t), fn(B[S], t)
+        if not fb or fa: continue
+        n += 1
+        mine = sorted({c for a, b, d in fb for c in (a, b) if (t, c) in B[S]["C"]}); other = sorted({c for a, b, d in fb for c in (a, b) if (t, c) not in B[S]["C"]})
+        print(f"way S {S} tick {t} (S+{t - S}): (a2) {len(fb)} crossings, deepest {max(d for a, b, d in fb):.3f} mm; the top 0")
+        for c in mine:
+            ua, pa, ha = A[S]["C"][(t, c)]; ub, pb, hb = B[S]["C"][(t, c)]
+            g = [pb[i] - pa[i] for i in range(3)]; gl = sum(x * x for x in g) ** 0.5; allgap.append(gl)
+            print(f"   his {c}: share {ua:.3f} top, {ub:.3f} (a2); place top ({pa[0]:.1f}, {pa[1]:.1f}, {pa[2]:.1f}), (a2) ({pb[0]:.1f}, {pb[1]:.1f}, {pb[2]:.1f}) mm; (a2) less top ({g[0]:+.1f}, {g[1]:+.1f}, {g[2]:+.1f}) = {gl:.1f} mm apart; from his hold {ha:.1f} top, {hb:.1f} (a2); turn in the tick {A[S]['Q'].get((t, c), float('nan')):.3f} top, {B[S]['Q'].get((t, c), float('nan')):.3f} (a2) degrees")
+        for c in other:
+            k = (near(A[S], t, c), near(B[S], t, c)); kinds[k[1]] = kinds.get(k[1], 0) + 1
+            print(f"   not his {c}: the probe has it '{k[0]}' on the top and '{k[1]}' on (a2) on this tick (no place printed for a card not his)")
+print(f"TICKS with such a crossing on (a2) and none on the top: {n}")
+print(f"his card's two places, (a2) from the top, on those ticks: {min(allgap):.1f} to {max(allgap):.1f} mm apart ({len(allgap)} readings)")
+print(f"the cards not his in them, by where the probe has them on (a2): {kinds}")
+print("MEASURED by the second table's builder from the probe's prints. NOT CAST by the first table. Headset: UNKNOWN.")

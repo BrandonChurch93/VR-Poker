@@ -1,0 +1,56 @@
+HEAD 0e336246904e881fc7d75d46e3565d44185d94cc changes 0 zz 0
+COMMAND VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-strip-donnie.mjs --takes /home/user/stills/b7031/first.t12138.0e336246.take.json,/home/user/stills/b7031/first.t12139.0e336246.take.json,/home/user/stills/b7031/first.t12140.0e336246.take.json,/home/user/stills/b7031/first.t12141.0e336246.take.json,/home/user/stills/b7031/first.t12142.0e336246.take.json,/home/user/stills/b7031/first.t12143.0e336246.take.json,/home/user/stills/b7031/first.t12144.0e336246.take.json --tier rough --format seatStill --outdir /home/user/stills/b7031 --tag w12138.0e336246
+BOUNDS stopped after 140 s; stopped under 1600 MB available; not started under 1640 MB available or 2000 MB free on /
+START 8:12:04 AM available 7172 MB (the available column), disk 9662 MB free on /
+HEAD 0e336246904e881fc7d75d46e3565d44185d94cc changes 0; tier rough; 2720x1530; 7 takes in this order
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+page loaded in 5.1 s
+TAKE 0 tick 12138: /home/user/stills/b7031/first.t12138.0e336246.take.json sha256 5beec1fcc3b79dfc76daf2e6568cc964587258f2cb5eb20ca0395cd26ec4601b; renders 1; drawn in 20.07 s -> /home/user/stills/b7031/strip.t12138.w12138.0e336246.rough.png 6703503 bytes sha256 fed227581eab258fc5c802b793af385eb12c87538634657c56c7e3464270be43
+  CARD card.13 tick 12138 slot 4 spot row: drawn at (-27.00, 741.05, -367.00) mm; step from the take before none mm; in the picture at (1337.9, 627.3) px
+  CARD card.31 tick 12138 slot 2 spot row: drawn at (-27.00, 745.55, -367.00) mm; step from the take before none mm; in the picture at (1337.9, 623.8) px
+  CARD card.34 tick 12138 slot 3 spot row: drawn at (489.44, 913.77, 173.01) mm; step from the take before none mm; in the picture at (2049.3, 658.3) px
+  CARD card.38 tick 12138 slot 0 spot row: drawn at (-27.00, 747.35, -367.00) mm; step from the take before none mm; in the picture at (1337.9, 622.4) px
+  CARD card.48 tick 12138 slot 1 spot row: drawn at (495.24, 901.37, 190.82) mm; step from the take before none mm; in the picture at (2066.8, 684.2) px
+TAKE 1 tick 12139: /home/user/stills/b7031/first.t12139.0e336246.take.json sha256 8006d2fb77c27f74cf701baf3fe822b85b1713c0a53379bf24460d5ddaa84ca7; renders 1; drawn in 12.72 s -> /home/user/stills/b7031/strip.t12139.w12138.0e336246.rough.png 6708107 bytes sha256 13a2dcacc5c20821e2fa533ca659028c6ba6c01f10e66c81d26c4a3d8c6f9999
+  CARD card.13 tick 12139 slot 4 spot row: drawn at (-27.00, 741.05, -367.00) mm; step from the take before 0.00 mm; in the picture at (1337.9, 627.3) px
+  CARD card.31 tick 12139 slot 2 spot row: drawn at (-27.00, 745.55, -367.00) mm; step from the take before 0.00 mm; in the picture at (1337.9, 623.8) px
+  CARD card.34 tick 12139 slot 3 spot row: drawn at (450.72, 924.78, 145.62) mm; step from the take before 48.68 mm; in the picture at (1979.3, 630.3) px
+  CARD card.38 tick 12139 slot 0 spot row: drawn at (-27.00, 747.35, -367.00) mm; step from the take before 0.00 mm; in the picture at (1337.9, 622.4) px
+  CARD card.48 tick 12139 slot 1 spot row: drawn at (455.80, 913.92, 155.71) mm; step from the take before 54.27 mm; in the picture at (1989.5, 649.3) px
+TAKE 2 tick 12140: /home/user/stills/b7031/first.t12140.0e336246.take.json sha256 cae955306d251e4fe5f390f266232459328af8b9d8fde2365de807ff30f2282b; renders 1; drawn in 11.94 s -> /home/user/stills/b7031/strip.t12140.w12138.0e336246.rough.png 6708100 bytes sha256 39291f150ba8fbad9d3c09195fad5d1249450d5e6e5a3aa2135fa4f655fac582
+  CARD card.13 tick 12140 slot 4 spot row: drawn at (-27.00, 741.05, -367.00) mm; step from the take before 0.00 mm; in the picture at (1337.9, 627.3) px
+  CARD card.31 tick 12140 slot 2 spot row: drawn at (-27.00, 745.55, -367.00) mm; step from the take before 0.00 mm; in the picture at (1337.9, 623.8) px
+  CARD card.34 tick 12140 slot 3 spot row: drawn at (450.81, 924.29, 145.61) mm; step from the take before 0.49 mm; in the picture at (1979.3, 630.9) px
+  CARD card.38 tick 12140 slot 0 spot row: drawn at (-27.00, 747.35, -367.00) mm; step from the take before 0.00 mm; in the picture at (1337.9, 622.4) px
+  CARD card.48 tick 12140 slot 1 spot row: drawn at (455.89, 913.44, 155.70) mm; step from the take before 0.49 mm; in the picture at (1989.4, 649.9) px
+TAKE 3 tick 12141: /home/user/stills/b7031/first.t12141.0e336246.take.json sha256 a0056e166714c4147cc6df3b8437b56dbffc89c1d707615a73b5f930894cfd85; renders 1; drawn in 11.70 s -> /home/user/stills/b7031/strip.t12141.w12138.0e336246.rough.png 6700605 bytes sha256 820ff182ddeb9bc7f7e882097a42b059b50d000d85afea95931b83d076278184
+  CARD card.13 tick 12141 slot 4 spot row: drawn at (-27.00, 741.05, -367.00) mm; step from the take before 0.00 mm; in the picture at (1337.9, 627.3) px
+  CARD card.31 tick 12141 slot 2 spot row: drawn at (-27.00, 745.55, -367.00) mm; step from the take before 0.00 mm; in the picture at (1337.9, 623.8) px
+  CARD card.34 tick 12141 slot 3 spot row: drawn at (418.24, 907.17, 113.54) mm; step from the take before 48.81 mm; in the picture at (1909.4, 637.6) px
+  CARD card.38 tick 12141 slot 0 spot row: drawn at (-27.00, 747.35, -367.00) mm; step from the take before 0.00 mm; in the picture at (1337.9, 622.4) px
+  CARD card.48 tick 12141 slot 1 spot row: drawn at (422.60, 897.86, 115.90) mm; step from the take before 54.18 mm; in the picture at (1913.7, 650.1) px
+TAKE 4 tick 12142: /home/user/stills/b7031/first.t12142.0e336246.take.json sha256 2115c05d6629fbb9a2d88de47c0465fa1dbea561432c9be1c6da17ca64b7145d; renders 1; drawn in 11.88 s -> /home/user/stills/b7031/strip.t12142.w12138.0e336246.rough.png 6697506 bytes sha256 f80f7b521613923cb05ba85cbfd0e1ea058cdc4cb0b042fc23c9eed4422ee00d
+  CARD card.13 tick 12142 slot 4 spot row: drawn at (-27.00, 741.05, -367.00) mm; step from the take before 0.00 mm; in the picture at (1337.9, 627.3) px
+  CARD card.31 tick 12142 slot 2 spot row: drawn at (-27.00, 745.55, -367.00) mm; step from the take before 0.00 mm; in the picture at (1337.9, 623.8) px
+  CARD card.34 tick 12142 slot 3 spot row: drawn at (391.04, 879.33, 82.45) mm; step from the take before 49.82 mm; in the picture at (1849.9, 656.7) px
+  CARD card.38 tick 12142 slot 0 spot row: drawn at (-27.00, 747.35, -367.00) mm; step from the take before 0.00 mm; in the picture at (1337.9, 622.4) px
+  CARD card.48 tick 12142 slot 1 spot row: drawn at (394.66, 871.58, 77.08) mm; step from the take before 54.57 mm; in the picture at (1849.8, 663.3) px
+TAKE 5 tick 12143: /home/user/stills/b7031/first.t12143.0e336246.take.json sha256 6c43b8f5b786a3b30efa9fb44e71c8b649fd1308a6b10362fb468ed4403ba6b7; renders 1; drawn in 11.73 s -> /home/user/stills/b7031/strip.t12143.w12138.0e336246.rough.png 6697037 bytes sha256 42e9e4ee53e888b69a6590af142f9703081556a8532f51b256f75095f08711c4
+  CARD card.13 tick 12143 slot 4 spot row: drawn at (-27.00, 741.05, -367.00) mm; step from the take before 0.00 mm; in the picture at (1337.9, 627.3) px
+  CARD card.31 tick 12143 slot 2 spot row: drawn at (-27.00, 745.55, -367.00) mm; step from the take before 0.00 mm; in the picture at (1337.9, 623.8) px
+  CARD card.34 tick 12143 slot 3 spot row: drawn at (363.83, 851.49, 51.36) mm; step from the take before 49.82 mm; in the picture at (1795.7, 674.2) px
+  CARD card.38 tick 12143 slot 0 spot row: drawn at (-27.00, 747.35, -367.00) mm; step from the take before 0.00 mm; in the picture at (1337.9, 622.4) px
+  CARD card.48 tick 12143 slot 1 spot row: drawn at (366.73, 845.29, 38.26) mm; step from the take before 54.57 mm; in the picture at (1792.3, 675.1) px
+TAKE 6 tick 12144: /home/user/stills/b7031/first.t12144.0e336246.take.json sha256 da734c0a420a849e5363312bd1d81980a98a2ae40d3af69c6274c33415e5e288; renders 1; drawn in 11.68 s -> /home/user/stills/b7031/strip.t12144.w12138.0e336246.rough.png 6700887 bytes sha256 0e3e89b734bba3fba05ed23dc4a7b71c815cd50816ccf13947accc0bb3da169f
+  CARD card.13 tick 12144 slot 4 spot row: drawn at (-27.00, 741.05, -367.00) mm; step from the take before 0.00 mm; in the picture at (1337.9, 627.3) px
+  CARD card.31 tick 12144 slot 2 spot row: drawn at (-27.00, 745.55, -367.00) mm; step from the take before 0.00 mm; in the picture at (1337.9, 623.8) px
+  CARD card.34 tick 12144 slot 3 spot row: drawn at (362.76, 852.35, 51.60) mm; step from the take before 1.40 mm; in the picture at (1794.7, 673.4) px
+  CARD card.38 tick 12144 slot 0 spot row: drawn at (-27.00, 747.35, -367.00) mm; step from the take before 0.00 mm; in the picture at (1337.9, 622.4) px
+  CARD card.48 tick 12144 slot 1 spot row: drawn at (365.53, 846.08, 38.50) mm; step from the take before 1.46 mm; in the picture at (1791.1, 674.3) px
+Headset: UNKNOWN
+EXIT 0
+END 8:13:42 AM, 98 s by the wall; available at the least 5637 MB, now 7179 MB (the available column), read each second; disk 9618 MB free on /
+Headset: UNKNOWN
+PROBE /home/user/probes/still-strip-donnie.mjs sha256 e40974cc5a5d95bf2d255ebda740bf0daac74492ccfbd6d7b0d8cebea0b32438
