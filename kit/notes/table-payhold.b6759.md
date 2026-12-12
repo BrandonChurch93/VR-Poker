@@ -595,3 +595,16 @@ MISS in section 4 of this paper: I wrote "with no hand at it, from stacks at res
 the stand-in point". By file the stamp is not written alone (that is only for a gather and a pot), and the
 stacks are from rest only where enough rest: so on way (a) at 8 ticks neither half holds as I wrote it.
 Not run. No night with that all in is read on the trial.
+
+### 23.1 What is drawn after, BY FILE (read 11:16 PM; sets the MISS line of section 23 right in one half)
+
+The men's reach has a track only for the clips named in PUSH_STEPS (src/scenes/men/reach.ts lines 405 to
+465). Its giver looks the track up by the stamp's action (lines 1053 to 1057): for a push kind whose stamp
+took "top up", "take stacks back" or his idle there is no track and the giver gives null. The table then
+counts the move once in `noSteps` (handsteps.ts lines 219 to 236) and, the action having been written after
+the move's first tick, draws the stack going alone from the tick the action was written (`aloneSteps`,
+handsteps.ts lines 469 to 470; onmove.ts lines 38 to 46), in a slide of 12 ticks or longer.
+So "with no hand at it" of section 4 holds BY FILE, by this road (no steps given), not by `mvAlone`. The
+other half stays as section 23 has it: from stacks at rest only where enough rest.
+If his action then is a push clip's own (he began "push a bet" within the 4 ticks) the giver gives steps as
+for any payment. Not run.
