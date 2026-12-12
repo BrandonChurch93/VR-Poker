@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/user/workspace/VR-Poker/pipeline/mouth/trials/b6788/ra_b6788.py", line 35, in <module>
+    AIM = np.array(r74["setup"]["aim"], float); T70 = math.tan(math.radians(70) / 2); E1 = B - A; E2 = C - A
+                                                                                           ^
+NameError: name 'B' is not defined. Did you mean: 'b'?
