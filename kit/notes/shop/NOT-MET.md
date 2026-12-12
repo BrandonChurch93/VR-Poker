@@ -869,3 +869,20 @@ Nothing here is mended, named, offered or laid; no mend is opened (the lead's B6
   builder's cloth read, not mine); the 30 cells of section 154; why glass.You stands on the quarters' turn 195;
   what tips Donnie's things in the left hand's 8; anything after 3 s.
 - FOUND, NOT MENDED, and RED BY NAME: as under mail 464, unchanged.
+
+## Brought up to mail 466 (written 5:12 PM MT, Dec 11, 2026, by the clock)
+
+- THE LEAD'S B6598 (5:02 PM MT): the withdrawal taken; the 13 places taken as read; "Then no more reads of set
+  things."; one table on paper for his ruling on where bought things are served; "No place named by you."
+- CLOSED: why the dice at 17 lie 6.0 mm up under a pileAt of 42.0 mm, and why 7 darts at 13 did not rise
+  (section 178, 20 starts: a thing that is not flat rests on the flat things under its own middle). The bottle's
+  543.8 mm beside place66's 393.5 mm: not one measure, by the two tools' own words (section 178).
+- THE TABLE (section 180, Mail 466): the 41 list places the game's firstClear calls clear, six counts for each
+  hand, the cloth read's column empty. Counted: both hands held 10 of 10 with nothing pushed or tipped in 21 rows.
+  Places 2 on are set, not served. No place named.
+- STILL NOT READ: which line of the table's step lays a thing that is not flat on a pile (by file only, STATED);
+  stack.Vince.14 over the darts' 13 at the set and not at the asking, seed 1; what touches the thing asked for
+  (the hands' builder's cloth read, not mine); the take with no hand named; the 30 cells of section 154 (the
+  lead's "NO for now"); why glass.You stands on the quarters' turn 195; what tips Donnie's things in the left
+  hand's 8; anything after 3 s.
+- FOUND, NOT MENDED, and RED BY NAME: as under mail 464, unchanged.
