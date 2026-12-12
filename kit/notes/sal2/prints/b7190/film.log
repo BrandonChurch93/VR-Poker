@@ -1,0 +1,8 @@
+K7190 FILM film ready 12.0 s; api patched 1; the tree's committed files, nothing served in their place
+K7190 FILM night 26: autoplay true; tick 0; the weight at tick 0 after the pose alone 0.0000; meshes with the yield: sal_shirt,sal_tie; the points are read on sal_shirt (8557 points); the vest's mesh: sal_waistcoat
+K7190 FILM KEPT S.t1010.film.png: tick 1010, Sal "idle" since 548; 1010 ticks stepped in all, each posed with no picture; stepping 5.3 s, the still 100.3 s; the page's own weight after the pose alone 0.7724, after the still 0.7724; the greatest weight met 1.0000; pitch 20.3 and 20.3 deg; nearest hand bone before a point 49 px; eye 0,1200,900 fov 70; vest triangles 3256
+K7190 FILM KEPT S.t1010.film.png point 5522: world 39.1, 876.7, -632.1 mm; px 657.1, 501.7; by the way to the eye: not under the vest
+K7190 FILM KEPT S.t1010.film.png point 7719: world -41.7, 876.7, -631.9 mm; px 621.7, 501.7; by the way to the eye: not under the vest
+K7190 FILM KEPT S.t1090.film.png: tick 1090, Sal "idle" since 548; 1090 ticks stepped in all, each posed with no picture; stepping 0.3 s, the still 70.0 s; the page's own weight after the pose alone 0.7399, after the still 0.7399; the greatest weight met 1.0000; pitch 20.0 and 20.0 deg; nearest hand bone before a point 48 px; eye 0,1200,900 fov 70; vest triangles 3256
+K7190 FILM KEPT S.t1090.film.png point 5522: world 40.6, 888.7, -630.6 mm; px 657.8, 496.7; by the way to the eye: not under the vest
+K7190 FILM KEPT S.t1090.film.png point 7719: world -43.2, 888.7, -630.4 mm; px 621.0, 496.7; by the way to the eye: UNDER the vest

@@ -1,0 +1,6 @@
+K7190 PX tick 1010 still 1280x960; cut 396x369; pale px in the cut 1563 (left of column 65: 782, right: 781)
+K7190 PX tick 1010 point 5522 at px (657, 502): its own px [178, 121, 95] is neither as the vest nor pale; the vest beside it (5x5 at x 687) [74, 41, 51]; in the 15x15 about it: as the vest 81, pale 29, the rest 115 of 225
+K7190 PX tick 1010 point 7719 at px (622, 502): its own px [95, 40, 35] is neither as the vest nor pale; the vest beside it (5x5 at x 592) [75, 41, 51]; in the 15x15 about it: as the vest 72, pale 28, the rest 125 of 225
+K7190 PX tick 1090 still 1280x960; cut 396x369; pale px in the cut 1860 (left of column 65: 964, right: 896)
+K7190 PX tick 1090 point 5522 at px (658, 497): its own px [87, 49, 60] is AS THE VEST; the vest beside it (5x5 at x 688) [82, 46, 55]; in the 15x15 about it: as the vest 122, pale 29, the rest 74 of 225
+K7190 PX tick 1090 point 7719 at px (621, 497): its own px [199, 142, 106] is neither as the vest nor pale; the vest beside it (5x5 at x 591) [78, 43, 53]; in the 15x15 about it: as the vest 106, pale 27, the rest 92 of 225

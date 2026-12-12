@@ -6781,6 +6781,38 @@ KEPT under /tmp, in no commit, nothing new: /tmp/b7105/sal-body.rough.glb; /tmp/
 NOT DONE: a film page at a mid weight; which mesh lies before the wing's own points at weight 1 on film; whether the joined tip has moved past 0743e0b4.
 Lists as they stand: unchanged by me. B1 NOT MET by its letter on nights 14 and 27. Row E MET by print on rough and no more than that. Row (i) green on nights 3 and 7 alone. Found, not mended: the 34 corners; the rest edge at 9.278x; and now by name: the thin marks on the vest beside the collar at a mid weight on rough (ticks 1010, 1090 of night 26), READ BY EYE, with point 7255's px on one at tick 1010.
 
+## 94. B7190 (4): one film page at ticks 1010 and 1090 of night 26; the marks on the vest are not the wing's own points (Dec 12, written 1:49 PM MT)
+
+Root 2135 MB free (MEASURED: df -m /). Forecast 9a517bba pushed first. One page start. Nothing baked, named, offered, laid or mended; no file of the men's, the table's or the keys' touched; the tree at ff16c96a, status 0.
+
+MISSES AND SLIPS FIRST
+- SLIP in section 93 and in its ADDED line: I wrote that point 7255's px at tick 1010 "lies on one of the thin marks" (and "on a thin mark that stands on the vest"). It does not. With a ring drawn at each point's px on the cuts (python, a working view), both of the wing's own points sit at the wing's lower tip beside the tie, on both tiers; the tan marks on rough stand out on the vest, about 12 to 16 px from the point's px (READ BY EYE). Section 93's words are left as written; this line sets them right.
+- Forecast missed twice: under the vest by the way to the eye on 2 to 4 of 4: 1 of 4. Own px as the vest on 2 to 4 of 4: 1 of 4.
+- GUARD: B7190 names 6204 and 7255 on film; those are the rough mesh's numbers. On film the wing's own points are 5522 and 7719 of sal_shirt (section 92); my paper stood and the page read those.
+- The page counts 3,256 triangles on sal_waistcoat; section 92 says 1,974. Which is right: NOT READ.
+- The ring view was a python read over stills already drawn that my forecast did not name (it named the px read and the cuts). Said here.
+- No red. No stop.
+
+THE PAGE (MEASURED: bash /dev/shm/b7190/mf.sh; exit 0, 193 s of 300, root 2,135 low 2,128; python3 /dev/shm/b7190/pxf.py; prints prints/b7190/)
+- Film, night 26, the committed files, the seat ("eyes", eye 0,1200,900, fov 70), 1280x960; ready 12.0 s; the same one line more in the page's copy of api.ts as B7180's, in the browser alone, in no commit; 1,090 ticks stepped, each posed with no picture; the stills 100.3 s and 70.0 s.
+- The page's own weight 0.7724 at tick 1010 and 0.7399 at tick 1090 after the pose alone and after the still: rough's to four places. Pitch 20.3 and 20.0 deg. Nearest hand bone before a point 49 and 48 px. Meshes with the yield: sal_shirt, sal_tie.
+- Tick 1010: point 5522 at px (657.1, 501.7), colour 178,121,95, the vest beside it 74,41,51: neither as the vest nor pale; by the way to the eye not under the vest. Point 7719 at (621.7, 501.7), 95,40,35, vest 75,41,51: neither; not under.
+- Tick 1090: point 5522 at (657.8, 496.7), 87,49,60, vest 82,46,55: AS THE VEST; not under. Point 7719 at (621.0, 496.7), 199,142,106, vest 78,43,53: neither; UNDER.
+- By count: as the vest 1 of 4, pale as the collar 0 of 4, neither 3 of 4. In the 15x15 px about each point: as the vest 72 to 122, pale 27 to 29, the rest 74 to 125 of 225.
+- Pale px in the cut (x 574 to 706, y 434 to 557): 1,563 at tick 1010 (782 left of column 65, 781 right); 1,860 at tick 1090 (964, 896).
+- The film points fall within 1 px of rough's at both ticks (tick 1010: rough 6204 at 657.8, 501.4 and 7255 at 621.1, 501.4; film 5522 at 657.1, 501.7 and 7719 at 621.7, 501.7).
+- READ BY EYE, mine, not measured: on neither film cut does a tan mark stand out on the vest; the brown line on each wing of rough is not there; a faint thin line runs beside the tie on each wing. I say nothing of the look.
+
+WHAT DIFFERS BY FILE (STATED from a read of the script's lines, not run)
+- public/assets/men/sal-body.rough.glb: one mesh, sal_body (7,601 points), holds shirt, collar, tie and vest; its yield is laid by scripts/add-sal-collar-yield.mts lines 396 to 541, each index-joined piece classed whole by a vote against the film's shells.
+- public/assets/men/sal-body.film.glb: the collar on sal_shirt (8,557 points), the tie on sal_tie, the vest its own mesh sal_waistcoat; the yield laid on the shirt's own shells, lines 290 to 393.
+- At the two points themselves the tiers agree to a px. The marks lie beside them; my holding is that they are small pieces of rough's one mesh that the vote classed apart from the wing. Which pieces: NOT READ.
+
+MAILED 1:48 PM, copies only (under /dev/shm/b7190/M, in no commit): the two film stills, their two cuts at three times (396x369), and the ring view (1066x994: the cut at four times, film above, rough below).
+KEPT under /dev/shm (not root): b7190/R, M, f. Under /tmp nothing new.
+NOT DONE: which pieces of sal_body draw the marks; a px count of the marks; which triangle count of the vest is right.
+Lists as they stand: unchanged by me. The line added in section 93 to found, not mended, reads rightly so: the thin marks on the vest beside the collar at a mid weight on rough (ticks 1010, 1090 of night 26), READ BY EYE, about 12 to 16 px out from the wing's own points; film at the same ticks shows none.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -7084,3 +7116,5 @@ ADDED Dec 12 (section 91, B7158): a pair of rough stills from the seat at the fi
 ADDED Dec 12 (section 92, B7167): the 10 mm copy is dropped by the lead's ruling, nothing baked. One film unit read from the seat's eye: wings' corners under the vest with neither head nor hand before 620 / 347 / 76 of 4,381 at the first pose at weights 0.5 / 0.75 / 1 (rough 83 / 73 / 40 of 364); the wing's own points under at 0.5 on 27 of 27 poses, at 1 on none. One film still at the first pose of record (249 s; pitch 30.0 deg, the page's weight 1.0000); pale px in the cut 875 against rough's 831. What is open on Sal's scene, worst first at the seat, with my pick (the third trial ff957454) and what stands between it and an offer. Lists as they stand: unchanged by me.
 
 ADDED Dec 12 (section 93, B7180): one rough page of night 26 with the page's own collar weight read at every tick (45 s): 7 ticks at 0.4 to 0.8; three stills kept (ticks 340, 1010, 1090); with no hand before, the wing's own point is drawn as the vest on three of four readings and on the fourth its px lies on a thin mark that stands on the vest (READ BY EYE). The third trial ff957454 stands on 0743e0b4 already, seven commits over it; its three commits lie wholly in the keys' part and cannot be carried without it. The readers' sheet decides nothing for it since the hair trial is closed. Lists as they stand: unchanged by me but for the thin marks, found, not mended.
+
+ADDED Dec 12 (section 94, B7190): one film page at ticks 1010 and 1090 of night 26 (193 s): the weight as rough's (0.7724, 0.7399); the film wing points 5522 and 7719 within 1 px of rough's; as the vest 1 of 4, pale 0 of 4, under the vest by the way to the eye 1 of 4; no tan mark on the vest on film (READ BY EYE). SET RIGHT: section 93's line that point 7255's px lies on a thin mark is wrong; the marks on rough stand about 12 to 16 px out from the wing's own points.
