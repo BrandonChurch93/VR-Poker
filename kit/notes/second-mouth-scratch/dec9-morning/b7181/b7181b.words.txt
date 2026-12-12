@@ -1,0 +1,12 @@
+b7181b.words.txt: the words for the start of B7181 (1) after my tool refused it once, pushed before the start.
+The second mouth's builder, Dec 12. No clock stands in this file; the push line bears the time.
+
+WHAT HAPPENED: c255.sh (pushed at 603733ff) refused to start with label c255p: its line 36, carried over from c245.sh, asks that the file handed in bear the standing film's sha 1b847a62d9b9, and the third copy bears e7d3b2f24be6. It printed NOT STARTED. No page opened, no vite, no picture, no answer. A miss of mine: I changed the file handed in and not the check on it.
+THE TOOL NOW: bash /tmp/l99/c257.sh 40 c257p /tmp/l99/c254p.npmlogs.after.txt. c257.sh is c255.sh through c257.sed: line 36 asks e7d3b2f24be6; its name in two lines. Nothing else changes. The page tool is c245.gen.mjs as pushed (d021ca63ed52), unchanged. The label c255p stays used; nothing of it is deleted.
+Reader: python3 -B /tmp/l99/c256.py 44 c257p, as pushed at 603733ff, unchanged.
+I hold this to be the ONE start of B7181 (1), since the first try opened no page; I say so in the mail.
+
+FORECAST, as in b7181.words.txt, unchanged: rc 0, about 210 s; read-back of that light at 0; right 5 or 6 dark (range 5 to 8) against 13 on c245p; left 6; the check stays red; lowest disk about 3,446 MB, lowest memory about 4,370 MB; npm logs 38 to 39 and none gone.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+It is a read and calls nothing MET.
