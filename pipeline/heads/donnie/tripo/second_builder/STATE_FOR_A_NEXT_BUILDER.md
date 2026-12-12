@@ -2790,3 +2790,11 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   no row there moves the point. Every shape: 137,096 of
   139,854 lie where 3 or more rows stand. NJ1 to NJ5 held.
   Tally 612 cells, 134 not held, 5 not judged. Mail due 3:32.
+
+## Note of 3:30 AM MT Dec 12
+
+- Read NK (item 190; /dev/shm/s1/nk.sh; 3 minutes): rough, the
+  same parting; 119,786 of 121,668 that stay lie where 3 or
+  more rows stand; 47,487 where a shape with no row there moves
+  the point. NK1 to NK4 held. Tally 616 cells, 134 not held, 5
+  not judged. Mail due 3:32 AM.

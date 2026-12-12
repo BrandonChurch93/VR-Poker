@@ -9630,3 +9630,29 @@ parting as read NJ. No plan of a mend.
 - NK4 (a GUESS): of the 121,668 that stay, under half lie where
   a shape with no row there moves the point.
 No cause supposed.
+
+### Read NK, written 3:30 AM MT Dec 12 (run 3:26 to 3:29 AM by its log)
+
+By sum over every frame of the join's 170 line files (tip 0743e0b4e;
+29,607 frames, 28,996 move the lips' box, 12,775,721 moved
+point-frames), NO head file made, NO draw (reader fdb794988 unchanged;
+record b6437/b6898_further_off_point_frames_that_stay_parted_by_how_ma
+ny_rows_stand_and_whether_a_shape_with_no_row_there_moves_the_point_a_
+row_on_every_shape_rough_0ede6f9a_join_0743e0b4e.json). Heads read
+back: ecafd11e 0ede6f9a 13409779. Rough 0ede6f9a, TIER rough, NOT
+FITTED.
+A row on every shape (57): of the 121,668 that stay, 47,487 (39.0 in
+100) lie where a shape with no row there moves the point and 74,181
+where none does; 119,786 (98.5 in 100) where 3 or more rows stand. Of
+the 196,738 that do not stay: 98,361 (50.0 in 100) and 98,377; 183,730
+(93.4 in 100) where 3 or more rows stand. Among those that stay, rows
+standing at the most point-frames: jawOpen 112,161; mouthFrownRight
+53,252; mouthSmileRight 37,436; noseSneerRight 36,777. Shapes moving
+the point with no row there: cheekSquintRight 19,885; cheekSquintLeft
+11,831; mouthFrownLeft 10,817; mouthPressLeft 5,616.
+NK1 HELD (318,406; 121,668). NK2 HELD (98.5 over 90). NK3 HELD
+(jawOpen). NK4 HELD (39.0 in 100, under half).
+Read against his records: none holds these (rg by content at read NG,
+0 files). Why: NOT READ. No cause supposed. Nothing MET; no set picked
+or offered.
+- Tally: 616 cells, 134 not held, 5 not judged.
