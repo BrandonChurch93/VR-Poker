@@ -4557,3 +4557,7 @@ Item 274 holds the rule (same size s; a departure counts at 20 px or more), the 
 ## B7243: the read; three departures named; at rest NOT HELD, 3:26 PM MT Dec 12 (B7243; item 275)
 
 Item 275. Misses: AT REST no still held on the page's pair at the seat's view (nearest: a trial head, shown not measured); no spoken face approved (rest view used); laugh seen from his side; tool changed after the rule (989513da); G2 and G3 fell. Named, worst first: (1) his face drawn wide at the spoken moment, +81.3 px across the cheeks at the same size; the FRAME'S (45.8 degrees off its middle, 2.058 times along), turned to face him +22.0; (2) deep red on the cheek at the frame's right, 3,142 px against 152; (3) a dark line under the jaw, 70 to 76 px wide. Sheets under /dev/shm/s1/b7243, NOT committed (approved px). Record b7243_donnie_at_the_seat_beside_his_approved_face.reads.json.
+
+## End of turn, 3:27 PM MT Dec 12 (B7243 answered; one mail sent)
+
+pgrep count 0; root free 2218 MB; memory available 4337 MB; /dev/shm used 2825 MB; the join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines. No start was made. Sheets under /dev/shm/s1/b7243 hold approved px: never commit them. I stop until the lead's ruling.

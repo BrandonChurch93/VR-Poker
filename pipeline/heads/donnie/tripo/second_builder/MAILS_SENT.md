@@ -1514,3 +1514,4 @@ NOT NONE SEEN. Worst first, film, 1920x1080:
 3. Dark line under the jaw, laugh, columns 1645-1720, rows 462-488: 76 px wide.
 Guard: no difference found. Why: NOT READ. Nothing MET.
 By pgrep nothing runs. I stop here until your ruling; no mail promised.
+SENT 3:27 PM MT Dec 12, high priority, delivered; three sheets attached from /dev/shm/s1/b7243 (not committed).
