@@ -5538,3 +5538,24 @@ frame:
 - What this does not say: whether any of it shows on the page (no
   draw); why (I suppose no cause).
 - Tally: 394 cells, 97 not held, 4 not judged.
+
+### Forecast OW, written 8:08 PM MT before the run (reader NOT TRIED)
+
+Reader the_trials_own_further_off_point_frames_on_points_of_full_
+triangles_by_row_over_every_frame_of_donnies_line_files.py, film
+ecafd11e against scratch 13409779, join 0743e0b4e, points of 0.5 mm
+least height and over. Out: b6437/b6704_the_trials_own_further_off_
+point_frames_on_points_of_full_triangles_by_row_film_ecafd11e_
+against_scratch_13409779_over_every_frame_of_donnies_line_files_
+join_0743e0b4e.json. Fewer cells, and each named for what it is
+(B6685 (5)).
+
+- OW1 (a CHECK against the HB record): 744 points read; further
+  off on the scratch 28,928 point-frames; the trial's own 15,464.
+- OW2 (a GUESS from the SH read of the end boxes): in each half the
+  near side's smile row carries more of the trial's own than any
+  other one row.
+- OW3 (a GUESS from the SH read): with jawOpen's row left out the
+  trial's own count rises in each half.
+- OW4 (a GUESS): over half of the trial's own stand in the two end
+  boxes.
