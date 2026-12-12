@@ -9,7 +9,7 @@
 # It is a read. No test, no bar, no list changes. It names no value for any file and calls nothing MET.
 import json, sys, os
 lim = int(sys.argv[1]); label = sys.argv[2]; D = '/tmp/l99'; DARK = 40; PIECE = {1, 2, 3, 4, 6}
-NAMES = {0: 'skin', 1: 'hollow', 2: 'gums', 3: 'lower teeth', 4: 'tongue', 6: 'upper teeth'}
+NAMES = {0: "none of his head's draws", 1: 'hollow', 2: 'gums', 3: 'lower teeth', 4: 'tongue', 5: 'another draw of his head', 6: 'upper teeth', 7: 'skin'}  # B7055 (4): the names as PART_NAMES of my made tool has them; the print of 8:46 AM called the skin "part 7"
 out = []; P = out.append
 P('c225.py: label %s. Dark is Lum under %d. A count of the piece is given as px of the piece / of them dark / of the dark, hollow.' % (label, DARK))
 tot = {}
