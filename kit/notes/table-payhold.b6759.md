@@ -365,3 +365,27 @@ the game's tick is 81,753, not 81,752; his "top up" runs 24 ticks from 81,756, n
 The men's builder's diff d4656fd4 against this print, BY FILE: its two lines act when a new order comes while
 his action is "top up"; in the span Sal's action and queue change on 81,756, 81,780 and 81,804 only, so no
 such order is printed. It would NOT TOUCH the replacing of his call.
+
+## 19. B6801 (3): the three files of section 15 that step a night and were not run on the trial: would they see a held payment (BY FILE and by older prints; no run)
+
+A payment is held only for a man whose slice has a `from` (the men's system is in the world; it is in all
+three: `makeSystems` or `startNight`) and only on a tick on which he tops up. So a file sees one only if its
+night reaches such a tick.
+Where the first such ticks lie: seed 1987: Donnie tops up on tick 38,868, in hand 7 (MEASURED today on the
+trial; the same tick in my older print /tmp/worldall.6df82b66.1987.txt, whose five top-up ticks 38,868,
+63,132, 68,312, 81,753, 93,679 and whose night's end 122,309 are today's). Seed 2: Donnie's held call is
+stamped 47,420, his "call" since 47,408 (MEASURED today); in my older print /tmp/worldall.494ad847.2.txt his
+first top-up is on tick 47,296, in hand 8 (that print's night ends 71,632, today's 71,492: 140 ticks apart,
+so its ticks are near today's, not today's).
+- tests/table.tier-and-engine.test.ts (Pass 15): seed 1987, the whole set, stops after 3 hands or 90,000
+  ticks. By the older print hand 3 ends on tick 20,080 and hand 6 on 32,998, before 38,868. It would NOT see
+  a held payment.
+- tests/table.dynamics.test.ts (the real engine 5-hand night, line 826): seed 2, film and rough, stops after
+  5 hands. By the older print hand 5 ends on tick 33,664; the first top-up is in hand 8, about 13,700 ticks
+  later. It would NOT see one. Its other rows make a world with no night (lines 321, 654, 785).
+- tests/hands.bet.test.ts: seed 2, the player by hands, the first hand only (his turn at tick 3,424 and his
+  next turn of the round). BY SUM no man tops up in the first hand of a night (the first top-up of either
+  night read is in hand 7 or 8). It would NOT see one.
+So none of the three would see a held payment. Not run on the trial: all three. Today's hand-end ticks on
+993a2475: NOT READ by a run (the 1987 print agrees with today in six ticks; the seed 2 print is 140 ticks off
+at the night's end).
