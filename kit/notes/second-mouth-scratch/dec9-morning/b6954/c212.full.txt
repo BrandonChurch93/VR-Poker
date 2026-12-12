@@ -1,0 +1,79 @@
+c212: my kept test, the hold's block and what it leans on. sha ff1c142afa0f, 1185 lines.
+A. HOOK LINES of the whole file (beforeAll, afterAll, beforeEach, afterEach): 0
+B. describe lines of the whole file, and lines with .skip or .only or skipIf or runIf:
+822:describe(`the page's own counts on Donnie's upper teeth at his laugh's peak, close ${EYE === "front" ? "from his face's front (the seat's eye turn
+1163:describe("the page's own counts on Donnie's mouth at his laugh's hold, close from the seat's eye (jawOpen 0.6, the upper lip's lift 0.22; 1600 x 
+C. readHold and what stands right before it, lines 994 to 1034:
+1+993: /** The parts' picture's index (4 for red, 2 for green, 1 for blue) is the mouth's piece at these: hollow, gums, lower teeth, tongue, upper teeth. */
+2+993: const PIECE_INDEX = [1, 2, 3, 4, 6];
+3+993: 
+4+993: interface Pit { side: string; point: number; at: [number, number]; box: [number, number, number, number]; by: number[]; darkBy: number[]; darkPiece: number; leastLum: number; lumOfDarkPiece:
+5+993: interface Hold { loopPoints: number; shapesSet: number; pits: Pit[]; line: { box: [number, number, number, number]; columns: number; columnsWithALine: number; px: number; by: number[] } }
+6+993: 
+7+993: async function readHold(tier: "rough" | "film"): Promise<{ hold: Hold; head: string }> {
+8+993:   const port: number = await freePort();
+9+993:   const srv = spawn("npx", ["vite", "--port", String(port), "--strictPort", "--bypass-lock"], { cwd: ROOT, stdio: "ignore", detached: true });
+10+993:   const stopSrv = () => { try { if (srv.pid) process.kill(-srv.pid); } catch { /* gone */ } };
+11+993:   const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
+12+993:   try {
+13+993:     for (let i = 0; i < 60; i++) {
+14+993:       try { await fetch(`http://127.0.0.1:${port}/`); break; } catch { await new Promise((r) => setTimeout(r, 300)); }
+15+993:     }
+16+993:     const ctx = await browser.newContext({ viewport: { width: W, height: H } });
+17+993:     const page = await ctx.newPage();
+18+993:     try {
+19+993:       await page.route("**/src/world/lights.ts*", async (route: { fetch: () => Promise<{ text: () => Promise<string> }>; fulfill: (opts: unknown) => Promise<void> }) => {
+20+993:         const resp = await route.fetch();
+21+993:         const body = (await resp.text()).replaceAll(
+22+993:           "while (rootObj.parent) rootObj = rootObj.parent;",
+23+993:           "while (rootObj.parent) rootObj = rootObj.parent; window.__WORLD_ROOT = rootObj; window.__THREE_REF = THREE;",
+24+993:         );
+25+993:         return route.fulfill({ response: resp, body });
+26+993:       });
+27+993:       const trial = tier === "rough" ? process.env.DONNIE_MOUTHPAGE_ROUGH : process.env.DONNIE_MOUTHPAGE_FILM;
+28+993:       if (trial) {
+29+993:         const buf = fs.readFileSync(trial);
+30+993:         await page.route(`**/assets/men/donnie-head.${tier}.glb*`, (route: { fulfill: (opts: unknown) => Promise<void> }) => route.fulfill({ status: 200, contentType: "model/gltf-binary", bo
+31+993:       }
+32+993:       await page.goto(`http://127.0.0.1:${port}/?mode=capture&preset=hand.before-draw&seed=1987&tier=${tier}&w=${W}&h=${H}`, { waitUntil: "domcontentloaded", timeout: 120_000 });
+33+993:       await page.waitForFunction(() => Boolean((window as unknown as { vrPoker?: { ready?: unknown } }).vrPoker?.ready), { timeout: 240_000 });
+34+993:       await page.evaluate(() => (window as unknown as { vrPoker: { ready: Promise<unknown> } }).vrPoker.ready);
+35+993:       const hold = await page.evaluate(async (a: { eye: number[]; aim: number[]; fov: number; shapes: Record<string, number>; dark: number; W: number; H: number }): Promise<Hold> => {
+36+993:         /* eslint-disable @typescript-eslint/no-explicit-any */
+37+993:         const win = window as any;
+38+993:         const api = win.vrPoker;
+39+993:         const w = api.state();
+40+993:         w.tick = 1260; w.talk.speaking.length = 0;
+41+993:         const m = w.men.Donnie;
+D. the hold's block, lines 1160 to 1185:
+1+1159:   }
+2+1159: }
+3+1159: 
+4+1159: describe("the page's own counts on Donnie's mouth at his laugh's hold, close from the seat's eye (jawOpen 0.6, the upper lip's lift 0.22; 1600 x 900 at 26.3 degrees; B4443)", () => {
+5+1159:   const holds = new Map<string, Promise<{ hold: Hold; head: string }>>();
+6+1159:   const of = (tier: "rough" | "film"): Promise<{ hold: Hold; head: string }> => {
+7+1159:     if (!holds.has(tier)) holds.set(tier, readHold(tier));
+8+1159:     return holds.get(tier)!;
+9+1159:   };
+10+1159:   for (const tier of ["rough", "film"] as const) {
+11+1159:     it(`${tier}, the hold: no px under Lum ${HOLD_DARK} of the mouth's piece stands in the box at either corner of his mouth (10 x 6 px from the lip loop's corner point; bar ${HOLD_PIT_BAR},
+12+1159:       const { hold: h, head } = await of(tier);
+13+1159:       for (const p of h.pits) console.log(`[mouthhold] ${tier}, ${head}, the hold, the corner at ${p.side}: loop point ${p.point} at px ${p.at.join(", ")}, box x ${p.box[0]} to ${p.box[2]}, 
+14+1159:       expect(h.shapesSet, "the hold's shapes were set on his head").toBeGreaterThan(0);
+15+1159:       expect(h.loopPoints, "the loop where the lips' skin ends").toBeGreaterThanOrEqual(8);
+16+1159:       expect(h.pits.map((p) => p.darkPiece), `dark px of the mouth's piece in the boxes at the picture's right and left corners (${h.pits.map((p) => partsSaid(p.darkBy.map((n, k) => (PIECE_I
+17+1159:     }, 480_000);
+18+1159:     it(`${tier}, the hold: the line above the tops of his upper teeth holds no px of the mouth's piece (the 4 px right above each tooth's top under Lum ${HOLD_DARK}; bar ${HOLD_LINE_BAR}; th
+19+1159:       const { hold: h, head } = await of(tier);
+20+1159:       const ofPiece = h.line.by.reduce((s, n, k) => s + (PIECE_INDEX.includes(k) ? n : 0), 0);
+21+1159:       console.log(`[mouthhold] ${tier}, ${head}, the hold, the line above the tooth tops: box x ${h.line.box[0]} to ${h.line.box[2]}, y ${h.line.box[1]} to ${h.line.box[3]}; ${h.line.columns
+22+1159:       expect(h.line.columns, "the picture holds his upper row at the hold").toBeGreaterThan(60);
+23+1159:       expect(ofPiece, `px of the line that are the mouth's piece (${partsSaid(h.line.by)})`).toBeLessThanOrEqual(HOLD_LINE_BAR);
+24+1159:     }, 480_000);
+25+1159:   }
+26+1159: });
+E. my under-tool onec.sh, the lines that start vitest:
+7:env $ENVV npx vitest run --project browser "$@" --reporter=verbose 2>&1 | sed -u -E 's/\x1b\[[0-9;]*m//g' >> $L
+Read only. No line changed. Nothing started. Nothing deleted. It meets nothing. SECONDS: 0
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.

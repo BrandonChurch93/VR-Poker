@@ -1,0 +1,49 @@
+b6954d paper, clock read 5:24:14 AM MT Dec 12
+Mail 545, the second mouth's builder to the lead, on B6954 (4): the paper on a later wall, with its forecast, and beside it a road that moves no gate. Nothing started but one read by file. No draw, no npx, no make, nothing laid, placed or deleted. I call nothing MET. I start nothing of this paper without your word.
+
+RED AND MISSES FIRST
+RED as Mail 543 has it, no new one: row 15 of the hold on the copy 561730da, 38 and 27 dark px where the row asks 0 and 0. Whether the tree's own film has it is NOT READ.
+No other red row came up that is on none of my lists. Rows 7 and 8 stay red by name. Closed rows stay closed and NOT MET by name.
+MISS 1. Mail 542 reckoned the base's and the trial's draws "near 840 to 870 s". By the rows' own ms that does not stand: about 836 s and 819 s (below).
+MISS 2. Mails 541 and 542 wrote of a later wall as the way to read the hold. I had not read that my chain's line 24 already hands vitest the word "film" to pick rows. A narrower word picks the hold's two rows alone. Your word B6954 (4) on a wall rests on that gap of mine.
+MISS 3. I read 3 lines of my chain and my under-tool onec.sh whole, by hand, after c212. Words 5 named the chain; they did not name that second read of onec.sh.
+
+MEASURED, by hand from my own prints (words pushed first, 3f6b7e72): the chain's wall is line 21, 800 s; the cap is 1,200 s, cap.sh line 6. Last night's draws were ended by the wall after 818 s (base) and 822 s (trial). The copy's ended by itself after 789 s; vitest's own Duration 778.34 s; so about 12 s lie outside the rows.
+MEASURED: timeout 60 bash c212.sh 110 (start 5:22:45 AM, under 1 s, rc 0; words, forecast and tool pushed first, 1b8080f2; prints c212.out, c212.full.txt). It reads my kept test (ff1c142afa0f, 1,185 lines) and onec.sh.
+ The file holds 0 hook lines and 2 blocks: rows 1 to 14 (line 822) and the hold (line 1163).
+ readHold (line 1000) starts its own page server and its own browser, serves the film from the same name of the env, and waits at most 120 s and 240 s. By the file it takes nothing made by rows 1 to 14. Both forecasts of words 6 held.
+ Each row of the hold has its own bound of 480 s (lines 1176 and 1183).
+ The chain's line 24 ends: -t "film". The rows of the hold are named "film, the hold: ...".
+
+ON PAPER, two roads, for your word. Neither is started.
+ROAD H, the hold alone. No gate moved, no test changed.
+ The change: one word in line 24 of my chain, -t "film, the hold" where -t "film" stands. Pushed before the start.
+ The draws, one at a time, nothing beside them: first the copy 561730da as the control; then the base 1b847a62; then the trial 6a754a5a.
+ The control: the copy must give 38 and 27 px and the 13 px of the line again. If it does not, the hold alone does not read as the hold after rows 1 to 14: I stop and mail, and no second or third draw goes.
+ Forecast, each draw: ends by itself near 225 s (the copy's hold took 208 s): 1 in 2. Between 150 and 500 s: 9 in 10. 2 rows with a mark, 29 skipped. Under the wall of 800 s by more than 300 s.
+ Forecast, the base: dark px stand in its corner boxes too: 1 in 2. I have no read to lean on.
+ RECKONED, not read: 2 new logs of npm's a draw (vitest and the hold's one server), none gone with logs-max 1000; lowest memory about 4,250 MB (this draw's lowest fell inside the hold); lowest disk no lower than about 3,467 MB.
+ It would read: rows 15 and 16 on all three heads. It would not read rows 1 to 14 again.
+ROAD W, the later wall, as B6954 (4) asks it on paper. A gate moved.
+ The change: line 21 of my chain, the wall. RECKONED from the rows' ms plus the hold's 208 s and 12 s outside: the base ends near 836 s, the trial near 819 s. If the hold ran to its row's own bound of 480 s, near 1,108 s. The cap of 1,200 s stands over both.
+ Two draws of about 14 minutes. It would read rows 1 to 14 a second time and the hold.
+ Cost in common: each draw makes and moves the lay folder and takes the run tree to bcbbbe7c and back to 4afd7ee6, as B6954 (2) (a) and (b).
+WHAT A WORD WOULD NAME: the road; the films; the change to line 24 or to line 21 (and for the wall, its number); the lay and the run tree as above; labels not used before (c213c, c213b, c213t). The gates of memory and disk stand as they are.
+MY OWN READING, STATED by me, not a ruling: Road H first. It moves no gate and costs about 12 minutes for three heads where Road W costs about 28 for two.
+
+UNKNOWN
+Whether the hold alone reads as the hold after rows 1 to 14; the control is there for that. Whether the base or the trial holds dark px in the corner boxes. Why the copy's corners hold them. Why row 2 was faster on the copy.
+Which file and line of the second head builder made the numbers of the NORMAL steps. The rest of Mail 528's list stands.
+
+NOT DONE
+Either road. The maker's line. hfShadow's size. No far-dot count of the trial's or the copy's own.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. Neither road of this paper starts without your word. Until it comes I take the next item by file alone, with the tool pushed first: what readHold sets and counts at the hold, lines 1034 to 1160 of my kept test, so that the 38 and 27 px can be told by their rule. Mail in 30 minutes at the latest.
