@@ -9137,3 +9137,29 @@ NA1, NA2, NA3 HELD. Read against his records: none holds a
 count of further-off point-frames. Why: NOT READ. No cause
 supposed. Nothing MET; no set picked or offered.
 - Tally: 578 cells, 130 not held, 5 not judged.
+
+### Forecast NB, written 2:18 AM MT Dec 12, before the run
+
+By sum on paper; my readers 45b5fd76c and a17b06345, unchanged;
+run script /dev/shm/s1/nb.sh. NO head file made, no draw.
+First, NO frame read, film ecafd11e and rough 0ede6f9a, NOT
+FITTED: three faces of my own making, mouthFrownRight alone at
+byte 136, noseSneerRight alone at 84, and the two together; rows
+none and rows on all the face's shapes; mean off in the lips'
+box. Then, over every frame of the join's 170 line files, rough:
+a row on every shape (57) against every shape less the
+mouthFrown, noseSneer and mouthPress pairs (51; list /dev/shm/
+s1/rough_less_frown_nosesneer_press.txt, by a line of my own).
+
+- NB1 (a GUESS): film, mouthFrownRight alone at 136 and
+  noseSneerRight alone at 84: each reads a mean off with its row
+  under its mean off with no rows.
+- NB2 (a GUESS): film, the two together: rows on both read a
+  mean off over the mean off with no rows.
+- NB3 (a GUESS): rough reads the same two ways as film in NB1
+  and NB2.
+- NB4 (a CHECK against read MY's record): rough, first set,
+  further off 318,406.
+- NB5 (a GUESS): rough, the set less the six: further off under
+  318,406 and over 200,000.
+No cause supposed.
