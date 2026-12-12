@@ -3975,3 +3975,66 @@ FORECAST:
 (f) disk: / free at the least 1,930 MB or over through each draw.
 A start ended by its bound, or a film draw that does not exit 0, stops me and is mailed at once; no second try.
 A read on scratch calls no bar MET. Nothing named, offered or laid; no src or test of record changed.
+
+### 45.49 (B7207 (2)): READING of the seat read of Sal's deal. All six forecast lines HELD but one word of (d)
+B7220 (2:37 PM): fe5aba7bfb35c168a4a0bf6d336a1036f55a5bb9 stands as the after.
+STARTS (MEASURED): four, one at a time, nothing beside a draw; prints kit/notes/b7207/facts.
+| tree | start | exit | seconds (forecast; bound) | / free MB |
+| 0743e0b4 | take, tick 7,392 | 0, 1 passed | 8.36 (15; 19) | 1,949 |
+| 0743e0b4 | film draw | 0 | 132.34 (125; 156); page open 25.0, draw 104.59 | least 1,938, after 1,949 |
+| fe5aba7b | take, tick 7,392 | 0, 1 passed | 8.64 (15; 19) | 1,949 |
+| fe5aba7b | film draw | 0 | 112.80 (125; 156); page open 30.7, draw 78.89 | least 1,938, after 1,949 |
+Each record names its full commit with changes 0. Takes: sha256 067216f9... (0743e0b4), 2fbc61bb... (fe5aba7b).
+Stills (PNG, on /dev/shm): sha256 1276d613e391a8eca2c24d5ddc6f5717f396bef1e15f5841303230117a40a532 (0743e0b4),
+a26f5fcfd0bc4601c2e64ab8c31cefcadd21a1ec70570f0385b85c7128172bed (fe5aba7b). The camera file is the same on both
+and the same as this morning's, byte for byte.
+(a), (b) HELD. (f) HELD (1,938).
+(c) HELD: the page drew card.6 at (-144.0, 802.6, -215.8) mm on 0743e0b4 and at (41.6, 805.6, -552.2) mm on
+    fe5aba7b, the forecast's numbers to 0.0 mm. The world's own place of card.6 in both takes is the same
+    (-144.0, 802.6, -215.8); its stamp reads "by puff his cigar since 7352 cut 7356" on 0743e0b4 and "by deal the
+    draw since 7356 cut null" on fe5aba7b. Sal's hand_R is drawn at (-48.3, 1023.3, -505.3) mm on both.
+(e) HELD: px differing by over 30 on a channel between the two stills: 1,656 in the whole frame, 1,656 of them in
+    the box and 0 outside it; 978 in the 60 x 60 px around (576, 292) (forecast at least 200); 85 in the 60 x 60
+    around (654, 251). They lie in x 559 to 666, y 247 to 324. Outside the box the two stills are equal px for px
+    (0 px differ at all; 1,946 differ at all in the frame). SECOND ROAD (ImageMagick: difference, the largest
+    channel, threshold 30 of 255): 1,656, 1,656, 978 and 85.
+(d) first half HELD, one word FELL. On 0743e0b4 the px (576, 292) is (158, 80, 70), the card backs' colour, and by
+    my reading of the picture (STATED) two cards are drawn in the air there, between the deck and the money on
+    the felt's far left, with no hand at them; Sal's hands are up at his chest. On fe5aba7b the px (576, 292) is
+    (196, 137, 76): by my reading NOT felt, as I forecast, but the money stack that stands behind where the card
+    was; the deck lies whole on the felt, no card is in the air, and a card's edge is drawn at Sal's hand about
+    px (654, 251). My miss: I did not look what stands behind the card from the seat.
+NOT READ: any other tick, card, seed or eye; the same moment with the list read (it does not arise there by my
+counts of Dec 11); the rough tier from the seat; whether the card at his hand is seen as held (85 px differ there).
+No look is called. A read on scratch calls no bar MET. Nothing named, offered or laid.
+
+### 45.50 (B7207 (3)): FORECAST for the checks of record on fe5aba7b, pushed before the first start
+WHICH ROWS (B7220): on fe5aba7bfb35c168a4a0bf6d336a1036f55a5bb9, clean, each its own start, one process at a time,
+shortest first; runner kit/notes/b7207/tools/k.sh with k1.list, k2.list, k3.list; the list stops at the first exit
+that is not 0. The type check; the 13 files of bar 6 that are in that tree; then the table's group.
+NOT IN THAT TREE, so NOT RUN: tests/table.handsteps.moreseeds (4 rows) and with it the seed 21 row; and
+tests/table.gatherslot. So no check of record on this tree reads the fault of seed 21; my probe and the seat read do.
+SECONDS: forecast = the file's Duration of Dec 11 on 3370f4c6 and 3 s more (the group: Dec 11 on fe5aba7b itself,
+703.05 s, and 7 s more); bound = 1.25 times the forecast, to the second below.
+| start | forecast | seconds | bound |
+| the type check (`npx tsc --noEmit`) | exit 0, 0 lines | 6.4 | 8 |
+| tests/men.followhand | 5 of 5 | 8 | 10 |
+| tests/men.reachlook | 2 of 2 | 16 | 20 |
+| tests/table.turnshort | 2 of 2 | 37 | 46 |
+| tests/scene.sal.b931-gather | 6 of 6 | 41 | 51 |
+| tests/table.handsteps | 16 of 16 | 42 | 52 |
+| tests/table.touchtick | 5 of 5 | 46 | 57 |
+| tests/scene.sal.b720-hand-rule | 5 of 5 | 48 | 60 |
+| tests/scene.sal.handsteps | 10 of 10 | 78 | 97 |
+| tests/table.touchlate | 6 of 6 | 104 | 130 |
+| tests/table.twonights | 2 of 2 | 201 | 251 |
+| tests/men.sip | 5 of 5 | 236 | 295 |
+| tests/men.reach | 10 of 10 | 319 | 398 |
+| tests/men.moneyhand | 15 of 15 | 465 | 581 |
+| the table's group (`npx vitest run --project unit --project nights tests/table.`) | 85 files, 1,046 passed, 1 expected fail, 0 red | 710 | 887 |
+By sum 2,357 s, about 40 minutes. ODDS: the group and the five tests/table.* files green, 9 in 10 (the group was
+green on this very commit on Dec 11). The eight men.* and scene.sal.* files: NOT READ on this tree before; green
+on 3370f4c6 on Dec 11; 8 in 10 each on the rows, 7 in 10 that each ends inside its bound (the two shortest have
+2 s of room).
+A red row, or a start ended by its bound (exit 124), stops the list; said as a red with its line and number and
+mailed at once; no second start. No test line is changed; no bar moves. Scratch: no bar is called MET.
