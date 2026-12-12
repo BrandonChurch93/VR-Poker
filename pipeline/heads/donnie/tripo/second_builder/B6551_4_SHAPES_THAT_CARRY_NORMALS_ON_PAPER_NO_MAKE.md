@@ -2369,3 +2369,18 @@ the b6609 records and the sums' records. Forecast:
 - VK10: of those found in none, sorted by a tool by line and
   read by eye, none is a count that a record holds as another
   number.
+
+## The check of lines 2236 to 2361: the read (5:25 PM MT). VK9, VK10 held
+
+Tool of 700532846, not changed; forecast at 2709702c3 before the
+run; record b6437/b6609_check_of_the_4_papers_lines_2236_to_
+2361_against_the_records_they_name.json. A check of my own
+paper; nothing in his records bears on it.
+- VK9 held: 71 numbers read, 60 found in a record (84.5 in
+  100), 11 in none.
+- VK10 held: the 11, counted by a tool by line and read by eye:
+  1 a share by a tool (58.9); 3 of the bytes' sum said again
+  (7,780,508; 2,219,492; 7,733,064 by wc -c); 3 tallies (221;
+  225; 229); 4 the forecast's own bounds (250 twice; 500; 680).
+  None is a count that a record holds as another number.
+Forecasts in all: 231 cells, 64 not held, 2 not judged.

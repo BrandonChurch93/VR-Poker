@@ -1,0 +1,69 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/numbers_of_a_papers_lines_sought_in_json_records.py",
+ "paper": "B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md",
+ "fromLine": 2236,
+ "toLine": 2361,
+ "records": 53,
+ "leaves": 713,
+ "least": 100.0,
+ "numbersRead": 71,
+ "foundInARecord": 60,
+ "foundInNone": 11,
+ "notFound": [
+  {
+   "line": 2252,
+   "number": "58.9",
+   "text": "- VK7 FELL: 90 numbers read, 53 found in a record (58.9 in"
+  },
+  {
+   "line": 2258,
+   "number": "7,780,508",
+   "text": "66.6; 93.4; 86.5; 7,780,508; 2,219,492); the bar; a weight by"
+  },
+  {
+   "line": 2258,
+   "number": "2,219,492",
+   "text": "66.6; 93.4; 86.5; 7,780,508; 2,219,492); the bar; a weight by"
+  },
+  {
+   "line": 2259,
+   "number": "7,733,064",
+   "text": "wc -c (7,733,064, read again now: so, sha 2da45963); the"
+  },
+  {
+   "line": 2262,
+   "number": "221",
+   "text": "Forecasts in all: 221 cells, 61 not held, 2 not judged."
+  },
+  {
+   "line": 2318,
+   "number": "225",
+   "text": "Forecasts in all: 225 cells, 63 not held, 2 not judged."
+  },
+  {
+   "line": 2328,
+   "number": "250",
+   "text": "- HF1: at half, the scratch file 100 to 250."
+  },
+  {
+   "line": 2329,
+   "number": "500",
+   "text": "- HF2: at half, ecafd11e 500 to 680."
+  },
+  {
+   "line": 2329,
+   "number": "680",
+   "text": "- HF2: at half, ecafd11e 500 to 680."
+  },
+  {
+   "line": 2351,
+   "number": "250",
+   "text": "to 250."
+  },
+  {
+   "line": 2361,
+   "number": "229",
+   "text": "Forecasts in all: 229 cells, 64 not held, 2 not judged."
+  }
+ ]
+}
