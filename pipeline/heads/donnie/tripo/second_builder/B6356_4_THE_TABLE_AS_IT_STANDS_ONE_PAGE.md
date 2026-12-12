@@ -1553,6 +1553,18 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   NOT READ. Nothing MET.
 - Tally: 475 cells, 113 not held, 4 not judged.
 
+142. Added 11:25 PM MT: LD, the LC read on the ROUGH by sum, NO head file
+  made, no rough scratch (reader 1ed75c8f9 unchanged; record
+  b6437/b6776_mean_off_and_point_frames_over_20_and_over_5_by_sum_
+  every_frame_the_nine_against_a_row_on_every_shape_rough_0ede6f9a_
+  join_0743e0b4e.json): LD1 held; LD2 FELL. Rough 0ede6f9a NOT
+  FITTED, 28,996 frames move the box, 12,775,721 moved point-
+  frames: mean off in degrees / over 20 / over 5: no rows 14.258 /
+  2,384,492 / 8,417,561; the nine 12.511 / 2,046,118 / 7,254,270;
+  a row on every shape (57) 5.665 / 833,112 / 2,976,099. Not his
+  reader; no row of the gate read. Why: NOT READ. Nothing MET.
+- Tally: 477 cells, 114 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

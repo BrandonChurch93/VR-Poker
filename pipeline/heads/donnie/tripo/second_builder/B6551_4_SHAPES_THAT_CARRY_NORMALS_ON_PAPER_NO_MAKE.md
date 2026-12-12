@@ -7233,3 +7233,30 @@ rough scratch is made.
 - LD2 (a GUESS): with a row on every shape the mean off is under
   5 degrees.
 No cause supposed.
+
+### Read LD, run 11:22 to 11:25 PM MT, written 11:25 PM MT
+
+MEASURED by the same reader by sum (1ed75c8f9, not changed) on
+rough 0ede6f9a, TIER rough, NOT FITTED, join 0743e0b4e; record
+b6437/b6776_mean_off_and_point_frames_over_20_and_over_5_by_sum_
+every_frame_the_nine_against_a_row_on_every_shape_rough_0ede6f9a_
+join_0743e0b4e.json. Heads read back: ecafd11e, 0ede6f9a, scratch
+13409779. NO head file made; no rough scratch; no row of a file
+touched; no draw. Not his reader; no row of the gate read. Read
+against his records: none holds a mean off over every frame.
+
+170 line files, 29,607 frames, 28,996 move the box on the rough,
+24,373 different faces; no curve of the line files names a shape
+the rough lacks; 12,775,721 moved point-frames. Over those:
+
+| rows | mean off, degrees | point-frames over 20 | over 5 |
+|---|---|---|---|
+| none (0ede6f9a as it stands) | 14.258 | 2,384,492 | 8,417,561 |
+| the same nine shapes | 12.511 | 2,046,118 | 7,254,270 |
+| a row on every shape (57) | 5.665 | 833,112 | 2,976,099 |
+
+- LD1 HELD: the order is no rows, the nine, every shape.
+- LD2 FELL: with a row on every shape the mean off by sum is
+  5.665, not under 5.
+- Why: NOT READ; no cause supposed. It calls nothing MET.
+- Tally: 477 cells, 114 not held, 4 not judged.
