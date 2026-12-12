@@ -47,7 +47,6 @@ const CARDS_FRAME = 1260;
 const browser = await chromium.launch({
   headless: true,
   args: [
-    "--disable-dev-shm-usage",
     "--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl",
     "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--disable-gpu-sandbox",
   ],
