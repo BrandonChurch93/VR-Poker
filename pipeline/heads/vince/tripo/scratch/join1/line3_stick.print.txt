@@ -1,0 +1,25 @@
+capped: root 2192 MB, /dev/shm 3716 MB, memory 6923 MB free, 11:41:30 PM
+line3_stick.py | root free at the start: 2191 MB (no run under 1,640 MB), /dev/shm 3715 MB
+######## (0) THE KEPT LOG /tmp/vh/rest0/rest0.85a2bb58.log (blob ee83c0af2cbc74f81254405976f15e9dc5497474): cells read from it 8 (8 looked for) | the pose it names: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z (STATED by that log; the game's pose today is not read)
+######## (1) FILM: public/assets/men/vince-head.film.glb | 9989532 B | blob 4bcaaff2541e780a61e9c549424e8c0e0a355568 | the toothpick: rows 60, triangles 116 | its node: place (21.40, -104.40, 52.79) mm, a turn of its own: NO, a scale: NO | shapes of its own: 0
+   as the file lays it: the middle line's way (0.606, -0.515, 0.606) | length 67.00 mm | greatest radius 3.00 mm | inner end (21.40, -104.40, 52.79) mm, outer end (62.01, -138.91, 93.40) mm in the head's space | seen from the head's front: slope 40.4 degrees, the share of its length across the picture 0.795
+   at the kept log's pose: the middle line's way (0.683, -0.408, 0.606) | length 67.00 mm | greatest radius 3.00 mm | inner end (13.76, -104.70, 47.89) mm, outer end (59.51, -132.03, 88.50) mm in the head's space | seen from the head's front: slope 30.9 degrees, the share of its length across the picture 0.795
+   where its rows stand along the line, mm back from the outer end (rounded to 0.1 mm), rows at each: 0.0: 12; 4.0: 12; 13.4: 12; 65.5: 12; 67.0: 12 | places: 5 | rows within 0.5 mm of the outer end: 12, within 2.0 mm: 12, within 10.0 mm: 24
+   CONTROL: the slope from the front at the kept log's pose 30.9 degrees against the log's 30.4 at the film's laugh: within 3.0: YES
+######## (1) ROUGH: public/assets/men/vince-head.rough.glb | 3539896 B | blob b8de1b3f95d5de4ba7b3567688b892013957f8fc | the toothpick: rows 60, triangles 116 | its node: place (21.02, -104.95, 54.22) mm, a turn of its own: NO, a scale: NO | shapes of its own: 0
+   as the file lays it: the middle line's way (0.606, -0.515, 0.606) | length 67.00 mm | greatest radius 3.00 mm | inner end (21.02, -104.95, 54.22) mm, outer end (61.63, -139.45, 94.82) mm in the head's space | seen from the head's front: slope 40.4 degrees, the share of its length across the picture 0.795
+   at the kept log's pose: the middle line's way (0.683, -0.408, 0.606) | length 67.00 mm | greatest radius 3.00 mm | inner end (13.38, -105.25, 49.32) mm, outer end (59.12, -132.58, 89.92) mm in the head's space | seen from the head's front: slope 30.9 degrees, the share of its length across the picture 0.795
+   where its rows stand along the line, mm back from the outer end (rounded to 0.1 mm), rows at each: 0.0: 12; 4.0: 12; 13.4: 12; 65.5: 12; 67.0: 12 | places: 5 | rows within 0.5 mm of the outer end: 12, within 2.0 mm: 12, within 10.0 mm: 24
+######## (2) THE EIGHT CELLS of the kept log (its rest cell is the page's rest): the cell | the mouth's width as the seat sees it, mm | the share, F2's | outside the bar by, mm across the picture | bears before the other side, mm across | the same two along the stick
+   film laugh | 132.66 | 0.377, 0.305 (over by +0.072; inside the bar now: NO) | 1.59 | 17.51 | 2.00, 22.02
+   film rest | 94.27 | 0.498, 0.415 (over by +0.083; inside the bar now: NO) | 2.17 | 13.48 | 2.73, 16.95
+   film scowl | 99.76 | 0.482, 0.468 (over by +0.014; inside the bar now: YES) | 0.00 | 7.38 | 0.00, 9.28
+   film sideEye | 99.88 | 0.472, 0.431 (over by +0.041; inside the bar now: YES) | 0.00 | 10.09 | 0.00, 12.68
+   rough laugh | 131.16 | 0.386, 0.305 (over by +0.081; inside the bar now: NO) | 2.75 | 18.49 | 3.46, 23.25
+   rough rest | 89.81 | 0.537, 0.415 (over by +0.122; inside the bar now: NO) | 5.57 | 16.35 | 7.00, 20.55
+   rough scowl | 95.25 | 0.499, 0.468 (over by +0.031; inside the bar now: YES) | 0.00 | 8.67 | 0.00, 10.90
+   rough sideEye | 95.29 | 0.503, 0.431 (over by +0.072; inside the bar now: NO) | 1.14 | 12.58 | 1.44, 15.81
+   THE LEAST drawing back of the outer end that leaves all eight inside: 7.00 mm along the stick (set by rough rest) | THE GREATEST: 9.28 mm (set by film scowl) | a length that serves all eight exists: YES | at 4.0 mm, cells still outside: rough rest
+   from the seat at the least: 5.57 mm across the picture on film, 5.57 on rough (times the table's 0.465 and 0.470 px a mm: 2.6 and 2.6 px)
+######## ended in 0.7 s (the alarm stood at 60 s) | the tool's peak of memory (ru_maxrss): 96 MB | root free 2191 MB, /dev/shm 3715 MB | nothing was written but this print
+capped: exit 0
