@@ -3306,3 +3306,39 @@ as before. Not a draw. Forecast:
   entering "over 10": 0 to 8.
 - PH4: outside the box, at both, none differs by over a
   hundredth of a degree.
+
+## Point by point at half and at a quarter of the peak: the read (6:03 PM MT). PH1 to PH4 held
+
+My reader of 942c80bc8, not changed; forecast at f44c7c4d3 before
+the runs; records b6437/b6635_off_by_point_film_ecafd11e_
+against_scratch_13409779_at_f133_peak_times_0_5.json and
+..._times_0_25.json. Read against his records: the self-check is
+beside his reader's four records. TIER film; both NOT FITTED;
+the scratch a scratch file. Not a draw; no px read.
+| face | where | points moved | over 10 deg, ecafd11e | scratch | leave | enter | further off by over 1 / 5 / 10 / 20 deg | nearer by over 1 / 5 / 10 / 20 deg | largest, ecafd11e | scratch |
+|---|---|---|---|---|---|---|---|---|---|---|
+| half | the lips' box | 799 | 517 | 98 | 429 | 10 | 67 / 24 / 11 / 2 | 693 / 562 / 327 / 65 | 102.7 | 87.3 |
+| half | the minus-x end | 182 | 156 | 48 | 109 | 1 | 20 / 8 / 2 / 0 | 157 / 136 / 100 / 27 | 84.8 | 87.3 |
+| half | the plus-x end | 165 | 124 | 38 | 93 | 7 | 25 / 11 / 6 / 2 | 131 / 108 / 90 / 32 | 102.7 | 76.0 |
+| half | the box, in no end | 452 | 237 | 12 | 227 | 2 | 22 / 5 / 3 / 0 | 405 / 318 / 137 / 6 | 58.0 | 28.8 |
+| half | outside the box | 8,801 | 1,816 | 1,816 | 0 | 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 158.3 | 158.3 |
+| quarter | the lips' box | 799 | 179 | 43 | 138 | 2 | 34 / 2 / 0 / 0 | 686 / 345 / 77 / 11 | 89.2 | 68.9 |
+| quarter | the minus-x end | 182 | 87 | 34 | 55 | 2 | 10 / 1 / 0 / 0 | 155 / 106 / 29 / 0 | 69.7 | 68.9 |
+| quarter | the plus-x end | 165 | 68 | 8 | 60 | 0 | 13 / 1 / 0 / 0 | 138 / 93 / 43 / 10 | 89.2 | 53.1 |
+| quarter | the box, in no end | 452 | 24 | 1 | 23 | 0 | 11 / 0 / 0 / 0 | 393 / 146 / 5 / 1 | 35.1 | 10.4 |
+| quarter | outside the box | 8,664 | 603 | 603 | 0 | 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 129.0 | 129.0 |
+- PH1 held: 517 and 98; 179 and 43: his.
+- PH2 held: at half 67 further off by over 1 degree; 10 enter
+  "over 10".
+- PH3 held: at a quarter 34 further off by over 1 degree; 2
+  enter.
+- PH4 held: outside the box all 8,801 and all 8,664 within a
+  hundredth of a degree.
+So the points the rows leave further off by over 10 degrees
+are 43 at the peak, 11 at half and 0 at a quarter; the
+greatest gain 49.7, 20.6 and 8.1 degrees. Of the points still
+over 10 degrees on the scratch, the two ends hold 231 of 342
+at the peak, 86 of 98 at half, 42 of 43 at a quarter (sums by
+a tool, below). This calls nothing MET; nothing said of how it
+looks.
+Forecasts in all: 281 cells, 69 not held, 2 not judged.
