@@ -3548,3 +3548,14 @@ and you say which in your next mail."
   changed.
 - Item 226 NOT YET MAILED at this note; mail promised 9:25 AM.
   Next item 227; next read OR.
+
+## Note after the mail of 9:05 AM MT Dec 12
+
+- Mail of 9:05 AM sent (148 words): item 226 (read OQ); the slip
+  of commit bc2abea71 said first; 184 of 810 fallen, 5 not
+  judged; new misses none. Named next: BY FILE, NO START: how
+  src/faces/live.ts at the join (0743e0b4e, /tmp/w/j3, read
+  only) lays the live laugh on his frames (where mouthLowerDown
+  and mouthUpperUp come from, since no file of his writes them).
+  It is a reading of text: item 227, no forecast (nothing is
+  run). Next mail promised 9:30 AM. No start is running.

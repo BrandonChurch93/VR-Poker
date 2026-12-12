@@ -971,3 +971,5 @@ Beside: jawOpen alone reads highest under every set: film 6.076, 6.091, 6.103.
 Guard: none differs. None picked.
 Why: NOT READ as a cause. Nothing MET.
 Next: by file, no start: how live.ts lays the laugh on his frames. Mail 9:30 AM.
+
+SENT 9:05 AM MT Dec 12 (the words above, 148 by wc -w).
