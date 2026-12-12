@@ -287,3 +287,17 @@ Scratch 13409779 against ecafd11e (b6437/b6635_off_by_point_film_ecafd11e_agains
 A row on every shape, by sum (b6437/b6635_off_by_point_by_sum_rows_none_against_rows_all_over_every_frame_of_donnies_line_files_film_ecafd11e_join_0743e0b4e.json): fewer in 27,077; more in 281; 15 or more further off in 6,241.
 Next: where the further-off points lie, over the frames. Mail 7:31 PM.
 ```
+
+## Mail to /root, 7:28 PM MT Dec 11, 149 words, TO SEND
+
+```
+7:28 PM MT. Disk 3069 MB. Tip 70e69d6b8.
+MISSES
+1. Wrong word 59, my 7:05 PM mail: "none of his reads a frame". His records DO read frames of line files, as px of a draw; none found reads the shaded normal at one. I had not searched them by content.
+2. Wrong words 60, 61, the (4) paper. Forecasts: 83 of 364 fell, 4 not judged.
+B6672, by file:
+The 466: known since Dec 10 (points_with_a_normal_of_length_0_by_files_standing_film.json): the lids' edges, on linings' triangles alone. My off-by-point reads leave them out (shape_normals.py line 31; none in the lips' box).
+13409779's head draw reads 15,756 rows; 12,499 is a FITTED film's count (b6437/b6503_two_fitted_films_the_joins_own_db9ba1f1_and_2da45963.json). His step between: UNKNOWN.
+FOUND (b6437/b6635_where_the_further_off_points_lie_*, b6437/b6672_where_*; his records searched): the further-off point-frames lie in the two end boxes, 96.3 in 100 on the scratch, 94.3 by sum.
+Next: the lips' corners, shape by shape. Mail 7:54 PM.
+```
