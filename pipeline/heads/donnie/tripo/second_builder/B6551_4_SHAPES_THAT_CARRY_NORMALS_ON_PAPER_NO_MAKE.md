@@ -9656,3 +9656,29 @@ Read against his records: none holds these (rg by content at read NG,
 0 files). Why: NOT READ. No cause supposed. Nothing MET; no set picked
 or offered.
 - Tally: 616 cells, 134 not held, 5 not judged.
+
+### Forecast NL, written 3:33 AM MT Dec 12, before the run
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), film ecafd11e, TIER film, NOT FITTED; a new
+reader of mine, twos_of_rows_that_stand_together_at_the_
+further_off_point_frames_that_stay_and_at_those_that_do_not_by_
+sum_over_every_frame.py, committed with this forecast before it
+runs; run script /dev/shm/s1/nl.sh. NO head file made, no draw.
+One set: a row on every shape (67). For each two of rows that
+stand together at a further-off point-frame: how many of those
+point-frames stay further off under rows made at the frame's
+weights, how many do not. No plan of a mend.
+
+- NL1 (a CHECK against read NG's record): further off 351,693,
+  stay 139,854.
+- NL2 (a CHECK against read MS's record): stay and not, added:
+  jawOpen with viseme_aa 100,590; jawOpen with mouthFrownRight
+  93,619; mouthFrownRight with noseSneerRight 79,049.
+- NL3 (a GUESS): of mouthFrownRight with noseSneerRight's
+  79,049, over half stay.
+- NL4 (a GUESS): of jawOpen with viseme_aa's 100,590, under
+  half stay.
+- NL5 (a GUESS): the two that stands at the most point-frames
+  that stay holds jawOpen.
+No cause supposed.
