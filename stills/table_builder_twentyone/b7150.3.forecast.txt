@@ -1,0 +1,58 @@
+B7150 (3): FORECAST, PUSHED BEFORE ANY START
+The table's second builder, 12:28 PM MT, Dec 12, 2026 (clock read).
+Every number is a forecast, mine. NOT CAST by the first table.
+Headset: UNKNOWN against every number.
+
+WHAT. The probe zz_tipnot with one line of code more and its
+comment line (diff to the probe of B7098: 2 lines in, 0 out;
+zz_tipnot.test.ts.txt here, sha256
+0f44b0d464246b46d1d75a6a30c731b9
+0cfb7ac16b2881da75c125b1dd994765).
+The new line, ZZP G: on every tick read of a way of Donnie's
+fan, for every card drawn that was his, is not his now and is
+on a path (data.path, not "away"), at ANY distance from his
+hold: its whole turn in the tick (degrees between its drawn
+turn on the tick before and now, as the Q line reads a kept
+card), with its fanSeat, where it is and mm from his hold.
+The other lines are as they were.
+On (a4) 0ec9a052cfa8781588d80ef19f9977a3d106770c, scratch, not
+offered. Two starts, one at a time, each forecast first, no
+retry (runner b7150.3.sh.txt; reader b7150.3.given.py.txt):
+ bash /tmp/b7150.3.sh 2     bound 108 s
+ bash /tmp/b7150.3.sh 3     bound 130 s
+ python3 b7150.3.given.py.txt <stem of the way files>
+
+A LIMIT SAID BEFORE THE START. The probe reads ticks S-7 to
+S+13 of each way, as before; the window is not made longer. A
+card whose path is still on at S+13 is read to S+13 and not to
+its path's end. The reader counts those cards. The file of
+record reads such a card only while some of its way is still
+on it (wayFromOf), which I hold ends inside the window; NOT
+sure.
+
+FORECAST, seed 2
+ EXIT 0, 1 passed. 45 to 56 s by the wall. Least available
+ 6,400 to 6,750 MB.
+ The old lines as on b7082.2 (the same tree and seed): 0 ticks
+ with a rim through a card, 0 with the palm through a card.
+ G lines with fanSeat Donnie: the most whole turn 29.15 to
+ 29.25 degrees, at tick 12149, card.15, the way down S 12138,
+ beyond 300 mm of his hold: the file's 29.2 (fansteps on (a4),
+ 11:40 AM). Over 30: 0. Over 26: 1 to 8, NOT sure.
+ Cards whose path is still on at S+13: more than half, NOT
+ sure.
+ If the most is not 29.15 to 29.25 at tick 12149, the forecast
+ has FALLEN and is written before the next start.
+
+FORECAST, seed 3 (written again before its start if seed 2
+teaches otherwise)
+ EXIT 0, 1 passed. 64 to 78 s. Least available 6,400 to 6,750.
+ 0 ticks with a rim through a card, 0 with the palm.
+ G lines with fanSeat Donnie: the most 26 to 33 degrees, NOT
+ sure; over 30: 0 or 1, NOT sure. By rule a given-up card turns
+ at most 26 a tick by the way (cards.ts, WAY_TURN_DEGREES) and
+ the path's own turn comes on top.
+
+A fallen forecast is written before any further start. No bar
+set; nothing called MET or NOT MET by me; no test of record
+written, changed or reworded; no limit moved.

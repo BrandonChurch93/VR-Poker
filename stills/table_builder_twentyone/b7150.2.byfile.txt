@@ -1,0 +1,81 @@
+B7150 (2): BY FILE, NO START. WHAT LINE 117 OF THE CARRY FAN
+FILE GUARDS, AND WHETHER A WAY ROUND HIS HAND CAN MEET IT
+The table's second builder, Dec 12, 2026. Read by file only.
+tests/table.carryfan.test.ts is the same file on the top
+0743e0b4 and on (a4) 0ec9a052 (git diff --quiet between the
+two on that path: no difference).
+
+THE CHECK'S OWN WORDS (lines 103 to 117 of the file)
+ lines 103, 104, a comment:
+  "How much of the way between row and hand is gone at this tick
+  (B785, 4): FAN_WAY_TICKS ticks from the tick he lays his fan
+  down or takes it up in what he plays, that tick the first."
+ lines 109, 110, a comment:
+  "On its way: on the straight line between its place in the row
+  and its place in the hand, at the share of the way that is
+  gone."
+ lines 113 to 116: for each card, row = rowCardPose(who, slot,
+  false); inHand = fanCardPose(hold, i, cards.length); want =
+  row.p + (inHand.p - row.p) * share, on each of three axes.
+ line 117:
+  expect(dist3(drawn(t.id).p, want) * 1000, "<label>: <card> is
+  <share> of its way from row to hand, mm").toBeLessThan(0.01)
+ The file's head (lines 8 to 10):
+  "Within FAN_WAY_TICKS ticks of the tick he lays the fan down
+  or takes it up (`fanFlipTicks`) a card is on its way between
+  the two places (B785, 4): on the straight line between them,
+  at the share of the way that is gone."
+ What it reads is the card's PLACE as drawn (drawn(id).p). It
+ does not read the card's turn on the way.
+
+WHAT BROUGHT IT IN
+ git blame -L117,117 0743e0b4 -- tests/table.carryfan.test.ts
+ and git log -S"of its way from row to hand" both give one
+ commit: 15f93118041b3f8d9a12a223879360a90a9f6729, Dec 5, 2026,
+ 16:16 +0000, Brandon Church. Its title:
+  "table: a man's card goes between his row and his hand over 12
+  ticks, not in one (B785 (4), B818 (3))"
+ Its body, on the code:
+  "carryFan (src/scenes/table/draw.ts) draws a card of a man's
+  fan on the straight line between its place in his row and its
+  place in his hand for FAN_WAY_TICKS = 12 ticks from the tick
+  it is laid down or taken up (Sal's way is about 0.49 m: 41 mm
+  a tick). The card keeps the row's turn until its middle is
+  within 0.13 m of his left hold, then turns to stand."
+ Its body, on this file:
+  "tests/table.carryfan.test.ts: within 12 ticks of the flip a
+  card is held on the line between row and hand at the share
+  gone (0.01 mm); the old bars at every other step. Donnie 11
+  steps on the way, 33 laid, 222 in hand; Vince 148 in hand."
+ The rulings it names, B785 (4) and B818 (3): their own text I
+ did not find as a paper in the tree (looked: docs, and the
+ comment at the way's head in src/scenes/table/cards.ts, which
+ names B528, B753 (2) and B785 (4) and quotes none). What they
+ say beyond the commit's words: UNKNOWN to me.
+
+MY HOLDING ONLY, THREE LINES
+ 1. By its letter line 117 holds each card's place within 0.01
+    mm of one point: on the straight line row to hand, at the
+    share gone. A way that moves a card's place off that line
+    by more than 0.01 mm at any share falls to it. Each of the
+    three trials the file was run on does (MEASURED: (a) 31.9
+    mm, (a2) and (a4) 28.4 mm at share 0.250; (a5), (a6), (a7)
+    not run on it). In that the two are opposed by their
+    letter.
+ 2. A way can meet the letter only if it moves no card's place
+    off that line: a change of the card's TURN alone on the
+    way (line 117 does not read turn), or a move of the two
+    ends themselves (rowCardPose, fanCardPose and his hold: the
+    file reads the ends from the same code, so its line moves
+    with them). Whether any such way clears the crossings is
+    UNKNOWN: none is made, none is run. A move of his hold is
+    not the table's to make.
+ 3. The title of the commit that brought the check in guards
+    "over 12 ticks, not in one". A bowed way of 12 ticks is not
+    opposed to those words; it is opposed to the words "on the
+    straight line" in the file's own comments and to line 117.
+    Which of the two the lead's B785 (4) asks is the lead's to
+    say; I have not its text.
+
+No start by this. No test of record written, changed or
+reworded; no limit moved; nothing offered.

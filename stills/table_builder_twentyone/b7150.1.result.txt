@@ -1,0 +1,54 @@
+B7150 (1): RESULT. THE CARRY FAN FILE ALONE ON THREE TREES
+The table's second builder, 12:27 PM MT, Dec 12, 2026 (clock read).
+MEASURED by me, each from its own print (START, END and EXIT
+lines); NOT CAST by the first table. Headset: UNKNOWN against
+every s and MB. Three starts, one at a time, none retried, none
+cut by a bound (68 s). The forecast (b7150.1.forecast.txt, pushed
+first, b57ca2ed) HELD on all three; nothing fell.
+
+Command, the same on each tree (runner b7150.sh.txt, top|a2|a):
+ NO_COLOR=1 npx vitest run --project unit --reporter=verbose
+ tests/table.carryfan.test.ts
+"available" is the available column of free -m, read each second.
+
+1. THE TOP 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5
+ EXIT 0. Test Files 1 passed (1). Tests 2 passed (2).
+ 12:22:37 PM to 12:22:46 PM, 9 s by the wall. Available 7,169 MB
+ before, 6,717 MB at the least, 7,178 MB after. / 9,376 MB free
+ before and after.
+ Print: b7150.1.carryfan.0743e0b4.raw.txt
+
+2. (a2) AT 90 mm 0e336246904e881fc7d75d46e3565d44185d94cc
+ EXIT 1. Test Files 1 failed (1). Tests 2 failed (2).
+ 12:22:53 PM to 12:23:01 PM, 8 s. Available 7,172 MB before,
+ 6,747 MB at the least, 7,169 MB after. / 9,376 MB free.
+ The check: the file's line 117. The first step that fails, the
+ same in the rough row and the film row:
+  "Donnie fold.0@8: card.5 is 0.250 of its way from row to hand,
+  mm: expected 28.424070361340434 to be less than 0.01"
+ The same number as on (a4) 0ec9a052 (b7140.result.txt) to the
+ last place.
+ Print: b7150.1.carryfan.0e336246.raw.txt
+
+3. (a) 3bb48983e99a15f6be28fe35f3eae66bbf65a757
+ Started because the top was green and (a2) was red.
+ EXIT 1. Test Files 1 failed (1). Tests 2 failed (2).
+ 12:23:09 PM to 12:23:17 PM, 8 s. Available 7,163 MB before,
+ 6,719 MB at the least, 7,182 MB after. / 9,376 MB free.
+ Line 117; the first step, the same in both rows:
+  "Donnie fold.0@8: card.5 is 0.250 of its way from row to hand,
+  mm: expected 31.910169994327212 to be less than 0.01"
+ Print: b7150.1.carryfan.3bb48983.raw.txt
+
+WHERE THE RED IS, BY RUNS
+ Green on the top; red on (a), the first trial that bows a card
+ of Donnie's on a way round his hand; red on (a2) at 90 mm and on
+ (a4), which stand on (a). So the red comes in with (a) and is
+ on every trial from it on. Vitest stops a row at its first step
+ that fails, so how many steps fail is NOT HELD.
+ MY MISS, as named at 12:13 PM: this file was not run on (a),
+ (a2) or (a4) before today 12:11 PM.
+
+FOUND, NOT MENDED. No bar set; nothing called MET or NOT MET by
+me; no test of record written, changed or reworded; no limit
+moved; nothing named, offered, joined or laid.

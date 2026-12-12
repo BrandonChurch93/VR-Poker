@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+# B7150 (3): reads the ZZP G lines of the probe zz_tipnot (a card that was his, is not his now and is on a
+# path, at any distance from his hold: its whole turn in this tick, degrees) from every way file of a stem.
+# usage: python3 b7150.3.given.py.txt <stem>      (files <stem>.donnie.<dir>.S<tick>.out.txt)
+import glob, re, sys
+stem = sys.argv[1]
+G = re.compile(r'^ZZP G (\d+) (\S+) seat (\S+) where (\S+) fanSeat (\S+) toHold (\S+) turn (\S+) degrees')
+files = sorted(glob.glob(stem + '.donnie.*.S*.out.txt'))
+rows = []          # (turn, tick, card, file, fanSeat, where, toHold)
+none = 0
+atLast = 0         # (file, card) pairs with a G line on the window's last tick: the path is still on there
+pairs = {}
+for f in files:
+    S = int(re.search(r'\.S(\d+)\.out\.txt$', f).group(1))
+    for l in open(f):
+        m = G.match(l)
+        if not m: continue
+        T, card, seat, where, fan, toh, turn = m.groups()
+        key = (f, card)
+        pairs.setdefault(key, []).append(int(T))
+        if turn == 'none': none += 1; continue
+        rows.append((float(turn), int(T), card, f.split('.donnie.')[1].replace('.out.txt', ''), fan, where, float(toh), S))
+    for key, ts in pairs.items():
+        if key[0] == f and max(ts) == S + 13: atLast += 1
+print(f'way files {len(files)}; G lines {len(rows) + none} (turn not read: {none}); way-and-card pairs {len(pairs)}')
+for name, sel in (('fanSeat Donnie', [r for r in rows if r[4] == 'Donnie']), ('fanSeat other or none', [r for r in rows if r[4] != 'Donnie'])):
+    if not sel: print(f'{name}: 0 lines'); continue
+    top = max(sel)
+    print(f'{name}: {len(sel)} lines; over 30 degrees {sum(1 for r in sel if r[0] > 30)}; over 26 {sum(1 for r in sel if r[0] > 26)}; over 25.5 {sum(1 for r in sel if r[0] > 25.5)}; '
+          f'the most {top[0]:.3f} at tick {top[1]}, {top[2]}, way {top[3]} (S {top[7]}), where {top[5]}, {top[6]:.1f} mm from his hold')
+    print('  the five most: ' + '; '.join(f'{r[0]:.3f} tick {r[1]} {r[2]} S+{r[1] - r[7]} at {r[6]:.0f} mm' for r in sorted(sel, reverse=True)[:5]))
+    far = [r for r in sel if r[6] > 300]
+    print(f'  of them beyond 300 mm of his hold: {len(far)} lines' + (f'; the most {max(far)[0]:.3f} at tick {max(far)[1]}, {max(far)[2]}' if far else ''))
+print(f'pairs with a G line on the last tick read (S+13), the path still on there: {atLast} of {len(pairs)}')
