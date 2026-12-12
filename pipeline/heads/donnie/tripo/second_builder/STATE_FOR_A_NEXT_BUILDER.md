@@ -2262,3 +2262,14 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   Misses of order six. Wrong words through 57. Forecasts 329
   cells, 73 not held, 4 not judged. One page items through 94.
   Next mail 7:02 PM.
+- 6:45 PM MT, Dec 11: read whole frames, not shapes alone: shapes_
+  of_the_frames_named_in_my_weights_record.py gives 14 frames
+  of Donnie's line files. On them the scratch reads further
+  off by over 10 degrees at up to 83 points of the lips' box
+  (FR3 fell, mailed 6:42 PM), and by sum on paper a row on
+  every shape turns 22 and 31 points by the lips' ends past 90
+  degrees at two frames (off_by_point_by_sum_under_two_sets_
+  of_rows_no_file_made.py). The lines' check finds by chance
+  with 255 records: do not lean on its share. Forecasts 344
+  cells, 78 not held, 4 not judged. One page items through
+  95. Misses of order seven. Next mail 7:06 PM.

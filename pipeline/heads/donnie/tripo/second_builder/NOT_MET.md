@@ -5847,3 +5847,11 @@ in full: B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md.
   fewer; YF2 fell. As ecafd11e stands those 14 faces leave 185
   to 651 of 799 over 10 degrees off. Forecasts: 329 cells, 73
   not held, 4 not judged.
+- 6:45 PM MT, Dec 11 (reads; nothing MET, nothing mended): on 14
+  whole frames of Donnie's line files the scratch film
+  13409779 reads up to 83 points of the lips' box further off
+  than ecafd11e by over 10 degrees (E1.10 frame 32; largest
+  off 86.5 to 132.0); FR3 fell. On paper, by sum, a row on
+  every shape of two frames turns 22 and 31 points of the box
+  past 90 degrees off. Forecasts: 344 cells, 78 not held, 4
+  not judged.

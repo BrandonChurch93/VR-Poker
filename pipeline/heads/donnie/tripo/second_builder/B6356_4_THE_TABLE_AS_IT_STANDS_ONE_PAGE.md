@@ -704,6 +704,30 @@ points to a block at its foot. Nothing is built.
     73 not held, 4 not judged. Nothing made, fitted, offered
     or called MET.
 
+95. Added 6:45 PM MT: whole frames of Donnie's line files (the
+    join's tree 0743e0b4e; the files' frames, not what the
+    page draws), 14, one for each viseme (my reader shapes_of_
+    the_frames_named_in_my_weights_record.py). (a) his reader,
+    the scratch 13409779 against ecafd11e: fewer points of the
+    lips' box over 10 degrees off at all 14; but FR3 FELL, a
+    red not forecast, mailed 6:42 PM: at E1.10 frame 32
+    (viseme_CH's) 83 points read further off on the scratch by
+    over 10 degrees and the largest off rises 86.5 to 132.0;
+    at G3.07 frame 187 (viseme_O's) 80, 91.6 to 141.5; four
+    more frames 19 to 26. (b) by sum ON PAPER on ecafd11e at
+    those two frames: the scratch's five shapes' rows make the
+    scratch's own counts and largests; a row on EVERY shape of
+    the frame leaves 195 and 157 over 10 degrees off (from 595
+    and 560), largest 145.0 and 143.0, with 68 and 74 points
+    further off by over 10 degrees (65 and 72 of them in the
+    two ends) and 22 and 31 points over 90 degrees off (0 and
+    2 with no row): BS3, BS4, BS5 fell. Records b6437/b6635_*_
+    at_the_whole_frame_for_viseme_*.json. No record of his
+    holds a whole frame or a sum. (c) the lines' check: VK30
+    fell (97.4 in 100); with 255 records it finds a number by
+    chance; not leaned on. Forecasts 344 cells, 78 not held, 4
+    not judged. Nothing made, fitted, offered or called MET.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

@@ -4657,3 +4657,58 @@ Forecast, the lips' box of 799, at both frames:
 - BP3: over half of those lie in the two ends.
 - BP4: over 300 points read nearer with all rows by over 10
   degrees.
+
+## The two frames by point, rows none against rows all: the read (6:45 PM MT). BP1 to BP4 held
+
+Reader off_by_point_by_sum_under_two_sets_of_rows_no_file_
+made.py, committed at 436eb2f4b with the forecast before its
+first run; ecafd11e read back after. Records: b6437/b6635_
+off_by_point_by_sum_rows_none_against_rows_all_at_the_whole_
+frame_for_viseme_{ch_cap,o_cap}_film_ecafd11e.json. Not read
+against his records: none holds a sum or a whole frame. The
+table is laid from the records by a line of my own, NOT a
+committed reader. The files' frames, not what the page draws;
+TIER film; NOT FITTED; ON PAPER; no file made; no draw.
+| the lips' box of 799 | E1.10 frame 32 (viseme_CH's) | G3.07 frame 187 (viseme_O's) |
+|---|---|---|
+| points of the box the frame moves | 799 | 799 |
+| over 10 deg off, rows none | 595 | 560 |
+| over 10 deg off, rows all | 195 | 157 |
+| over 20, rows none | 268 | 261 |
+| over 20, rows all | 104 | 89 |
+| over 45, rows none | 29 | 38 |
+| over 45, rows all | 51 | 63 |
+| over 90, rows none | 0 | 2 |
+| over 90, rows all | 22 | 31 |
+| further off with all rows by over 10 deg | 68 | 74 |
+| by over 20 | 51 | 61 |
+| by over 45 | 34 | 33 |
+| nearer with all rows by over 10 deg | 393 | 379 |
+| by over 20 | 122 | 104 |
+| largest off, rows none | 86.5 | 91.6 |
+| largest off, rows all | 145.0 | 143.0 |
+| further by over 10, the minus-x end | 35 | 45 |
+| further by over 10, the plus-x end | 30 | 27 |
+| further by over 10, in neither end | 3 | 2 |
+| outside the box: over 10 deg off, rows none | 2,679 | 2,186 |
+| outside the box: over 10 deg off, rows all | 489 | 513 |
+| outside the box: further off with all rows by over 10 | 92 | 129 |
+- BP1 held: counts and largests equal my sum's records.
+- BP2 held: 68 and 74 points read further off with all rows by
+  over 10 degrees (51 and 61 by over 20; 34 and 33 by over 45).
+- BP3 held: 65 of the 68 and 72 of the 74 lie in the two ends.
+- BP4 held: 393 and 379 read nearer by over 10 degrees.
+MEASURED on paper, and not forecast as such: with a row on
+every shape of the frame, 22 and 31 points of the box read
+over 90 degrees off, where with no row 0 and 2 do. The point
+of the largest: 1611 (rest -38.99, -92.13, 13.85 mm),
+24.6 with no row, 145.0 with all; and 2401 (rest 36.79,
+-91.08, 16.72 mm), 32.1 and 143.0.
+So at these two whole frames a row on every shape, summed as
+the page sums, lowers the count over 10 degrees off in the box
+(595 to 195; 560 to 157) and outside it, and turns 22 and 31
+points by the lips' ends past 90 degrees. I name no cause.
+Whether it shows in a draw is UNKNOWN: no draw was run and
+none is mine to run without the lead's word. Nothing is made,
+fitted or offered; nothing MET.
+Forecasts in all: 344 cells, 78 not held, 4 not judged.
