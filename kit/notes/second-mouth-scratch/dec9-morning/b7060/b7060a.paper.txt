@@ -1,0 +1,45 @@
+b7060a paper, clock read 9:38:07 AM MT Dec 12
+Mail 556, the second mouth's builder to the lead, on B7060 (1) to (3): by file and on paper. No page start. No stop arose. I call nothing MET.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET. This read changes no list.
+FOUND, AND IT IS MINE: the 65 rows on the hollow's points were written by MY OWN making tool, fit_mouth.py, at its line 1580. Not by the head's maker.
+FORECAST THAT FELL IN PART: "the rows that stand where the left patch draws are all on the skin". By the estimate 15 of them are on the piece.
+GUARD: I find no hash, count or name in B7060 that differs from my paper.
+
+MEASURED, words and tool pushed first (36d24a5e), 9:35 to 9:37 AM: python3 -B c227.py 40 c224p, rc 0. It reads the kept trial file, opened for reading only (6a754a5a before and after), my kept answer of 8:39 AM and the trial's record. Read with no pushed tool, mine: the keys of that answer; lines of my kept copy of fit_mouth.py (/tmp/l99/s6650tool, sha256 208ef277b4a2).
+
+(1) WHERE THE 445 ROWS LIE, by the side of the head's middle (x 0 at rest):
+ His left, the picture's right: 333 (skin 293, the piece 40). His right, the picture's left: 112 (skin 87, the piece 25). At the middle: 0.
+ They reach from 44.6 mm at his left to 30.1 mm past the middle at his right. The step is short past the middle: 0.09 to 0.36 in length, against up to 1.76 at his left corner.
+ DO ANY STAND WHERE THE LEFT PATCH DRAWS: YES. Of the loop's 80 skin points, whose px at the hold my answer keeps, 24 stand in the left patch and 15 of them have a row, at px x 768 to 802. For the other points the files keep no px; by an ESTIMATE (px fitted straight from rest x and y on the loop's points) 47 rows stand in the left patch, skin 32 and the piece 15, at px x 768 to 806. The estimate misses the loop by 3 px across and 16 px down, so the count is rough.
+ FIRST READING of why the left differs: this one shape's steps cross the middle and end about 6 px inward of the left corner's column (762). The px that differ at the left stand in columns 764 to 807, nearly the same span.
+
+(2) WHICH FILE AND LINE WROTE THE 65 ROWS: fit_mouth.py, line 1580 of my kept copy, mine. For each shape it writes the head's own step on the head's kept points, nought on the piece's own new points, and on the loop's copies (the piece's rim points, which stand on the loop's skin points) the step of their skin point.
+ The file bears it out: all 65 are points after the draw's last skin point; each shares its rest place with a skin point that has a row; each step is that skin point's step, to the last figure.
+ DOES IT LAY A STEP ON EVERY POINT THE SHAPE MOVES: NO. The shape moves 5,349 skin points and 380 of them have a step, as the head came. It moves 156 points of the hollow and 86 of the gums; of those only the 65 copies have a step. The tool makes no step of its own.
+ The trial's record says of this only: shapesNormalsKept, shapes 67, points with a step 798. Whether line 1580 stands the same on a pushed tip: NOT READ.
+
+(3) ON PAPER, NOT GRANTED: a second copy, the 65 rows on the hollow's points nought, the 380 on the skin kept.
+ COST: one make by file, under 1 s, no page: 780 bytes set to nought in a new file under /tmp of 7,797,240 B (8 MB of disk); the trial opened for reading only. Then ONE page start on the film tier: about 210 s for the second copy alone, about 422 s with the trial beside it. The start of 8:39 AM took disk from 3,610 to 3,465 MB at its lowest and gave it back.
+ FORECAST for the 7 px: all 7 back under Lum 40, at the copy's own Lum (10 to 34); the check's number at the right 38 again. Why I say so: the 110 triangles with a corner among the 65 are of the piece alone, and no triangle of the piece has a skin corner.
+ FORECAST for the left patch: the skin px that differ from the copy stay as on the trial (570); the 2 hollow px go back to the copy's; the 1 px of an upper tooth UNKNOWN. A px on an edge between skin and hollow: NOT READ.
+
+Line 24 of my chain stands as it stood (-t "rough, the hold", chain 584c93763383). My page tool did not start. No src line; nothing placed, offered, laid or deleted; no test changed; no line of lights.ts touched; no mail to either owner. The trial stays where it is.
+
+UNKNOWN
+What the approved picture holds at the corners; that read is yours. Since when either tier has the hold's red. Which light the turned normals take up. Whether a step as long as 1.76 is meant. Whether the other builder's branch has moved since a362668c.
+Which file and line of the second head builder made the 380 steps on the skin. The rest of Mail 528's list stands.
+
+NOT DONE
+The maker's line. hfShadow's size. No far-dot count of the trial's or the copy's own. Road W stays on paper.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. B7060 is at its end; the second copy is on paper alone and my page tool does not start again without your word. I start nothing and wait on your word. Mail at your word, or 30 minutes after this one at the latest.

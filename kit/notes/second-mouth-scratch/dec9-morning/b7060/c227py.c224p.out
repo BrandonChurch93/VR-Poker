@@ -1,0 +1,28 @@
+c227.py: the trial /tmp/l11/s6650.film.glb, sha256 6a754a5a, read only. The head's draw: 12499 points, 22333 triangles. mouthSmileLeft is shape 23: NORMAL rows 445 (not nought 445), POSITION rows not nought 5591.
+A. WHERE THE NORMAL ROWS' POINTS LIE AT REST, by the side of the head's middle (x 0; x over 0 is his left, the picture's right), in mm:
+   _PART 0: 380 rows; x over 0: 293; at 0: 0; x under 0 (his right, the picture's left): 87; x from -30.1 to 44.6; the step's length on the rows under 0: 0.088 to 0.355, mean 0.147
+   _PART 5: 65 rows; x over 0: 40; at 0: 0; x under 0 (his right, the picture's left): 25; x from -29.5 to 37.4; the step's length on the rows under 0: 0.090 to 0.355, mean 0.176
+   all rows: under -30 mm: 2; -30 to -15: 55; -15 to 0: 55; 0 to 15: 82; 15 to 30: 108; over 30: 143
+B. THE PICTURE'S LEFT PATCH (px x 717 to 807, y 516 to 576). The loop's 80 points in my answer: their rest x, y against the file's: greatest difference 0.000005 and 0.000005 m.
+   (i) the loop's skin points whose px at the hold stand in the left patch: 24; of them with a NORMAL row: 15; their px x from 768 to 802; the step's length 0.110 to 0.185
+   (i) the loop's skin points whose px at the hold stand in the right patch: 31; of them with a NORMAL row: 31; their px x from 871 to 914; the step's length 0.202 to 1.761
+   (ii) AN ESTIMATE: px fitted straight from rest x, y on the loop's points; its miss on them: x 3.2 px (greatest 6.3), y 16.3 px (greatest 36.3); 2.19 px to a mm across.
+      rows whose point the estimate puts in the left patch: 47 (skin 32, the piece 15); px x from 768 to 806; the step's length 0.089 to 0.228, mean 0.140
+      rows whose point the estimate puts in the right patch: 143 (skin 114, the piece 29); px x from 867 to 931; the step's length 0.098 to 1.761, mean 0.496
+      the estimate's px x over all rows: from 768 to 932 (the corner columns are 762 and 912)
+C. THE 65 ROWS ON THE PIECE: their points' numbers run 12422 to 12487 (the draw's last skin point is 11730; its last point 12498). Sharing their rest place with a skin point: 65; that skin point has a row too: 65; the step the same as the skin point's: 65 (greatest difference 0.000000).
+   points of the piece that share their rest place with a skin point, in all: 75 of 768; of the piece's other points with a NORMAL row: 0
+D. THE POINTS THE SHAPE MOVES (stored POSITION not nought), by _PART, and those of them with a NORMAL row:
+   _PART 0: moved 5349 of 11731 points; of the moved, with a NORMAL row 380; with a NORMAL row and not moved 0
+   _PART 3: moved 0 of 122 points; of the moved, with a NORMAL row 0; with a NORMAL row and not moved 0
+   _PART 4: moved 86 of 324 points; of the moved, with a NORMAL row 0; with a NORMAL row and not moved 0
+   _PART 5: moved 156 of 322 points; of the moved, with a NORMAL row 65; with a NORMAL row and not moved 0
+E. TRIANGLES with a corner among the 65: 110; all three corners of the piece: 110; with a skin corner: 0. Triangles of the piece in all: 1337; of them with a skin corner: 0
+F. THE TRIAL'S RECORD /tmp/l11/s6650.film.json:
+   shapesNormalsKept: {"shapes": 67, "pointsWithAStep": 798}
+   oneLight: {"toward": [0.0, 0.447, 0.894], "parts": {"5": 1.0, "4": 0.5}, "pointsTurned": 565}
+The trial file after the read: sha256 6a754a5a
+Read only. Nothing started. Nothing deleted. No test, no bar, no list changes. It names no value for any file and calls nothing MET.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+(0 lines left out of 27; limit 40)
