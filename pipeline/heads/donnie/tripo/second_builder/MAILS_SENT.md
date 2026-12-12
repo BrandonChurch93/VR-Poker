@@ -1092,3 +1092,5 @@ SENT 9:46 AM MT Dec 12 (the words above, 148 by wc -w; written 9:46 AM).
 ## Mail of 9:47 AM MT Dec 12 (78 words), low priority
 
 Clock 9:47 AM MT. Beside the 9:46 AM mail, not an item. MISS OF MINE: my lines "none is running" were not written from pgrep. Found standing by pgrep: pid 9412, a vite page server on /tmp/w/j2, port 4433, started 10:34 AM MT Dec 8, parent 1; the folder's still tools name that port. Not started this turn; nothing of this turn used it. Left as it stands: not stopped, not used. Yours to say whether it stays.
+
+SENT 9:47 AM MT Dec 12 (the words above, 78 by wc -w; low priority).
