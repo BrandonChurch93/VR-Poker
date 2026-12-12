@@ -1,0 +1,516 @@
+{
+ "tool": "the_off_parted_by_the_greatest_weight_of_a_row_standing_at_the_point_in_the_frame_under_rows_scaled_one_row_fitted_at_named_times_and_two_rows_a_shape_by_sum_over_every_frame.py",
+ "firstLine": "A SUM IN MEMORY; no head file made; it calls nothing MET",
+ "root": "/tmp/w/j3",
+ "head": "donnie-head.rough.glb",
+ "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "jawScale": 0.62,
+ "lineFilesRead": 170,
+ "framesRead": 29607,
+ "curvesNamedThatAreNoShapeOfTheFile": [],
+ "rows": [
+  "eyeBlinkLeft",
+  "eyeLookDownLeft",
+  "eyeLookInLeft",
+  "eyeLookOutLeft",
+  "eyeLookUpLeft",
+  "eyeSquintLeft",
+  "eyeWideLeft",
+  "eyeBlinkRight",
+  "eyeLookDownRight",
+  "eyeLookInRight",
+  "eyeLookOutRight",
+  "eyeLookUpRight",
+  "eyeSquintRight",
+  "eyeWideRight",
+  "jawOpen",
+  "mouthFunnel",
+  "mouthPucker",
+  "mouthLeft",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "mouthFrownLeft",
+  "mouthFrownRight",
+  "mouthStretchLeft",
+  "mouthStretchRight",
+  "mouthRollLower",
+  "mouthRollUpper",
+  "mouthShrugLower",
+  "mouthShrugUpper",
+  "mouthPressLeft",
+  "mouthPressRight",
+  "mouthLowerDownLeft",
+  "mouthLowerDownRight",
+  "mouthUpperUpLeft",
+  "mouthUpperUpRight",
+  "browDownLeft",
+  "browDownRight",
+  "browInnerUp",
+  "browOuterUpLeft",
+  "browOuterUpRight",
+  "cheekSquintLeft",
+  "cheekSquintRight",
+  "noseSneerLeft",
+  "noseSneerRight",
+  "viseme_PP",
+  "viseme_FF",
+  "viseme_TH",
+  "viseme_DD",
+  "viseme_kk",
+  "viseme_CH",
+  "viseme_SS",
+  "viseme_nn",
+  "viseme_RR",
+  "viseme_aa",
+  "viseme_E",
+  "viseme_I",
+  "viseme_O",
+  "viseme_U"
+ ],
+ "rowsNamed": 57,
+ "framesThatMoveTheBox": 28996,
+ "differentFacesRead": 24373,
+ "skinPointsOfTheBox": 468,
+ "movedPointFrames": 12775721,
+ "times": [
+  1.0,
+  2.0
+ ],
+ "twoRows": {
+  "lowKnotTimesTheMean": 0.5,
+  "highKnotTimesTheMean": 99.0,
+  "how": "min(w, a) * Da / a + max(w - a, 0) * (Db - Da) / (b - a); a = lo * m, b = min(hi * m, 1); Da, Db the row made at a, b",
+  "knots": {
+   "eyeBlinkLeft": [
+    0.1132,
+    1.0
+   ],
+   "eyeSquintLeft": [
+    0.055,
+    1.0
+   ],
+   "eyeWideLeft": [
+    0.1328,
+    1.0
+   ],
+   "eyeBlinkRight": [
+    0.1132,
+    1.0
+   ],
+   "eyeSquintRight": [
+    0.0613,
+    1.0
+   ],
+   "eyeWideRight": [
+    0.1328,
+    1.0
+   ],
+   "jawOpen": [
+    0.0356,
+    1.0
+   ],
+   "mouthFunnel": [
+    0.0427,
+    1.0
+   ],
+   "mouthLeft": [
+    0.0407,
+    1.0
+   ],
+   "mouthSmileLeft": [
+    0.1027,
+    1.0
+   ],
+   "mouthSmileRight": [
+    0.1025,
+    1.0
+   ],
+   "mouthFrownLeft": [
+    0.1208,
+    1.0
+   ],
+   "mouthFrownRight": [
+    0.1208,
+    1.0
+   ],
+   "mouthStretchLeft": [
+    0.0382,
+    1.0
+   ],
+   "mouthStretchRight": [
+    0.0382,
+    1.0
+   ],
+   "mouthPressLeft": [
+    0.0317,
+    1.0
+   ],
+   "mouthPressRight": [
+    0.0308,
+    1.0
+   ],
+   "browDownLeft": [
+    0.3109,
+    1.0
+   ],
+   "browDownRight": [
+    0.1978,
+    1.0
+   ],
+   "browInnerUp": [
+    0.1691,
+    1.0
+   ],
+   "browOuterUpLeft": [
+    0.1509,
+    1.0
+   ],
+   "browOuterUpRight": [
+    0.1306,
+    1.0
+   ],
+   "cheekSquintLeft": [
+    0.0901,
+    1.0
+   ],
+   "cheekSquintRight": [
+    0.0901,
+    1.0
+   ],
+   "noseSneerLeft": [
+    0.1549,
+    1.0
+   ],
+   "noseSneerRight": [
+    0.1545,
+    1.0
+   ],
+   "viseme_PP": [
+    0.283,
+    1.0
+   ],
+   "viseme_FF": [
+    0.27,
+    1.0
+   ],
+   "viseme_TH": [
+    0.1757,
+    1.0
+   ],
+   "viseme_DD": [
+    0.1756,
+    1.0
+   ],
+   "viseme_kk": [
+    0.1738,
+    1.0
+   ],
+   "viseme_CH": [
+    0.1918,
+    1.0
+   ],
+   "viseme_SS": [
+    0.2057,
+    1.0
+   ],
+   "viseme_nn": [
+    0.1989,
+    1.0
+   ],
+   "viseme_RR": [
+    0.1941,
+    1.0
+   ],
+   "viseme_aa": [
+    0.1719,
+    1.0
+   ],
+   "viseme_E": [
+    0.2,
+    1.0
+   ],
+   "viseme_I": [
+    0.1526,
+    1.0
+   ],
+   "viseme_O": [
+    0.1965,
+    1.0
+   ],
+   "viseme_U": [
+    0.1526,
+    1.0
+   ]
+  }
+ },
+ "furtherOffUnderRowsOfWeight1Scaled": 318406,
+ "furtherOffUnderRowsFittedAtTimesTheMeanStandingWeight": {
+  "1": 174884,
+  "2": 277909,
+  "twoRows": 180888
+ },
+ "meanOffNoRows": 14.258,
+ "meanOffScaled": 5.665,
+ "meanOffFittedAtTimes": {
+  "1": 4.918,
+  "2": 4.739,
+  "twoRows": 4.263
+ },
+ "byTheGreatestWeightOfARowStandingAtThePointInTheFrame": {
+  "offOver20NoRows": {
+   "noRowStands": 0,
+   "over0To0.25": 78201,
+   "over0.25To0.5": 674647,
+   "over0.5To0.75": 907278,
+   "over0.75": 724366
+  },
+  "offOver20Scaled": {
+   "noRowStands": 0,
+   "over0To0.25": 49753,
+   "over0.25To0.5": 311051,
+   "over0.5To0.75": 332505,
+   "over0.75": 139803
+  },
+  "offOver20FittedAtTimes": {
+   "1": {
+    "noRowStands": 0,
+    "over0To0.25": 22352,
+    "over0.25To0.5": 177940,
+    "over0.5To0.75": 283494,
+    "over0.75": 240126
+   },
+   "2": {
+    "noRowStands": 0,
+    "over0To0.25": 37915,
+    "over0.25To0.5": 228930,
+    "over0.5To0.75": 264634,
+    "over0.75": 152771
+   },
+   "twoRows": {
+    "noRowStands": 0,
+    "over0To0.25": 15537,
+    "over0.25To0.5": 181738,
+    "over0.5To0.75": 267148,
+    "over0.75": 123041
+   }
+  },
+  "movedPointFrames": {
+   "noRowStands": 192012,
+   "over0To0.25": 3792799,
+   "over0.25To0.5": 4036315,
+   "over0.5To0.75": 2816297,
+   "over0.75": 1938298
+  },
+  "furtherOffScaled": {
+   "noRowStands": 0,
+   "over0To0.25": 9893,
+   "over0.25To0.5": 120656,
+   "over0.5To0.75": 141534,
+   "over0.75": 46323
+  },
+  "furtherOffFittedAtTimes": {
+   "1": {
+    "noRowStands": 0,
+    "over0To0.25": 10076,
+    "over0.25To0.5": 55552,
+    "over0.5To0.75": 71113,
+    "over0.75": 38143
+   },
+   "2": {
+    "noRowStands": 0,
+    "over0To0.25": 20824,
+    "over0.25To0.5": 101050,
+    "over0.5To0.75": 111663,
+    "over0.75": 44372
+   },
+   "twoRows": {
+    "noRowStands": 0,
+    "over0To0.25": 2545,
+    "over0.25To0.5": 47874,
+    "over0.5To0.75": 94582,
+    "over0.75": 35887
+   }
+  },
+  "meanOffNoRows": {
+   "noRowStands": 1.79,
+   "over0To0.25": 4.154,
+   "over0.25To0.5": 14.077,
+   "over0.5To0.75": 21.498,
+   "over0.75": 25.119
+  },
+  "meanOffScaled": {
+   "noRowStands": 1.79,
+   "over0To0.25": 2.343,
+   "over0.25To0.5": 6.353,
+   "over0.5To0.75": 9.032,
+   "over0.75": 6.223
+  },
+  "meanOffFittedAtTimes": {
+   "1": {
+    "noRowStands": 1.79,
+    "over0To0.25": 1.285,
+    "over0.25To0.5": 4.214,
+    "over0.5To0.75": 8.002,
+    "over0.75": 9.324
+   },
+   "2": {
+    "noRowStands": 1.79,
+    "over0To0.25": 1.677,
+    "over0.25To0.5": 4.811,
+    "over0.5To0.75": 7.605,
+    "over0.75": 6.71
+   },
+   "twoRows": {
+    "noRowStands": 1.79,
+    "over0To0.25": 1.331,
+    "over0.25To0.5": 4.39,
+    "over0.5To0.75": 7.268,
+    "over0.75": 5.617
+   }
+  }
+ },
+ "pointFramesOffOver10Degrees": {
+  "noRows": 5268502,
+  "scaled": 1659502,
+  "fittedAtTimes": {
+   "1": 1374928,
+   "2": 1301813,
+   "twoRows": 1204117
+  }
+ },
+ "pointFramesOffOver20Degrees": {
+  "noRows": 2384492,
+  "scaled": 833112,
+  "fittedAtTimes": {
+   "1": 723912,
+   "2": 684250,
+   "twoRows": 587464
+  }
+ },
+ "pointFramesNearerThanUnderNoRowsByOver10Degrees": {
+  "scaled": 3571292,
+  "fittedAtTimes": {
+   "1": 3976009,
+   "2": 3994951,
+   "twoRows": 4058218
+  }
+ },
+ "meanStandingWeightOfEachShape": {
+  "eyeBlinkLeft": 0.2265,
+  "eyeSquintLeft": 0.11,
+  "eyeWideLeft": 0.2656,
+  "eyeBlinkRight": 0.2265,
+  "eyeSquintRight": 0.1226,
+  "eyeWideRight": 0.2656,
+  "jawOpen": 0.0712,
+  "mouthFunnel": 0.0854,
+  "mouthLeft": 0.0815,
+  "mouthSmileLeft": 0.2054,
+  "mouthSmileRight": 0.205,
+  "mouthFrownLeft": 0.2416,
+  "mouthFrownRight": 0.2416,
+  "mouthStretchLeft": 0.0764,
+  "mouthStretchRight": 0.0764,
+  "mouthPressLeft": 0.0635,
+  "mouthPressRight": 0.0617,
+  "browDownLeft": 0.6218,
+  "browDownRight": 0.3956,
+  "browInnerUp": 0.3382,
+  "browOuterUpLeft": 0.3018,
+  "browOuterUpRight": 0.2613,
+  "cheekSquintLeft": 0.1802,
+  "cheekSquintRight": 0.1802,
+  "noseSneerLeft": 0.3098,
+  "noseSneerRight": 0.309,
+  "viseme_PP": 0.566,
+  "viseme_FF": 0.54,
+  "viseme_TH": 0.3514,
+  "viseme_DD": 0.3512,
+  "viseme_kk": 0.3475,
+  "viseme_CH": 0.3835,
+  "viseme_SS": 0.4115,
+  "viseme_nn": 0.3977,
+  "viseme_RR": 0.3883,
+  "viseme_aa": 0.3438,
+  "viseme_E": 0.4001,
+  "viseme_I": 0.3052,
+  "viseme_O": 0.393,
+  "viseme_U": 0.3051
+ },
+ "shapesWhoseWeightWasHeldTo1AtTimes": {
+  "1": [],
+  "2": [
+   "browDownLeft",
+   "viseme_FF",
+   "viseme_PP"
+  ],
+  "twoRows": [
+   "browDownLeft",
+   "browDownRight",
+   "browInnerUp",
+   "browOuterUpLeft",
+   "browOuterUpRight",
+   "cheekSquintLeft",
+   "cheekSquintRight",
+   "eyeBlinkLeft",
+   "eyeBlinkRight",
+   "eyeSquintLeft",
+   "eyeSquintRight",
+   "eyeWideLeft",
+   "eyeWideRight",
+   "jawOpen",
+   "mouthFrownLeft",
+   "mouthFrownRight",
+   "mouthFunnel",
+   "mouthLeft",
+   "mouthPressLeft",
+   "mouthPressRight",
+   "mouthSmileLeft",
+   "mouthSmileRight",
+   "mouthStretchLeft",
+   "mouthStretchRight",
+   "noseSneerLeft",
+   "noseSneerRight",
+   "viseme_CH",
+   "viseme_DD",
+   "viseme_E",
+   "viseme_FF",
+   "viseme_I",
+   "viseme_O",
+   "viseme_PP",
+   "viseme_RR",
+   "viseme_SS",
+   "viseme_TH",
+   "viseme_U",
+   "viseme_aa",
+   "viseme_kk",
+   "viseme_nn"
+  ]
+ },
+ "shapesOfTheRowsThatStandInNoFrame": [
+  "eyeLookDownLeft",
+  "eyeLookInLeft",
+  "eyeLookOutLeft",
+  "eyeLookUpLeft",
+  "eyeLookDownRight",
+  "eyeLookInRight",
+  "eyeLookOutRight",
+  "eyeLookUpRight",
+  "mouthPucker",
+  "mouthRollLower",
+  "mouthRollUpper",
+  "mouthShrugLower",
+  "mouthShrugUpper",
+  "mouthLowerDownLeft",
+  "mouthLowerDownRight",
+  "mouthUpperUpLeft",
+  "mouthUpperUpRight"
+ ],
+ "notApplied": "beat floor, caps, eases and the adds of rest that the page lays on a spoken frame"
+}

@@ -3165,3 +3165,18 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   rough 16.37, 205, 106 (23.9).
 - Next: read OB in the B6551 paper, item 210, mail by 7:55 AM
   with the miss said first.
+
+## Note of 7:51 AM MT Dec 12
+
+- Read OB (item 210; two starts, the first lost its every-frame
+  half to a record's name over 255 bytes, my set-up miss; the
+  second, /dev/shm/s1/ob2.sh, 10 minutes inside a bound of 25):
+  TWO ROWS knotted at 0.5 times the mean and at weight 1. His
+  laugh's peak, film: 11.49, 13.6 in 100 over 20 (SCALED 11.52,
+  13.8; the bar 5, 5 in 100). Every frame, film: further off
+  262,273, mean off 3.791 (knotted at 2 times the mean 234,386,
+  3.54); rough 180,888, 4.263 (188,061, 4.132). Over 0.75, film:
+  4.998 against SCALED's 4.936. OB3, OB6 fell. Tally 717 cells,
+  159 not held, 5 not judged.
+- Sums in memory; no weight, row or set is picked or offered.
+- No start is running. Mail due 7:55 AM (the miss said first).

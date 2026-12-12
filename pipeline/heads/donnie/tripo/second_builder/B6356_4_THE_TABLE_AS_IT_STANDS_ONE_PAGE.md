@@ -3506,6 +3506,88 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   cause supposed. Nothing MET; no set picked or offered.
 - Tally: 709 cells, 157 not held, 5 not judged.
 
+210. Added 7:51 AM MT Dec 12: read OB (two starts, 7:30 to 7:40 and
+  7:40 to 7:50 AM by their logs; forecast 75358afa1 pushed first).
+  A SET-UP MISS OF MINE FIRST: the first start (/dev/shm/s1/ob.sh,
+  7:30 to 7:40 AM, exit 1, inside its bound) lost its two runs
+  over every frame at the writing of the record, "File name too
+  long" (259 and 260 bytes against 255); no number of theirs was
+  printed or written. Said in the B6551 paper and pushed
+  (3fe5962fc) before a second start (/dev/shm/s1/ob2.sh, 7:40 to
+  7:50 AM, exit 0, inside its bound of 25 minutes; the two runs
+  over every frame alone, the record's name shortened; under B6945
+  (2), not B6945 (4)). Forecast OB stood as written; no cell
+  changed. Disk / at the starts 2,980 and 2,979 MB. Heads read
+  back: ecafd11e 0ede6f9a 13409779.
+  By sum, NOT FITTED, NO head file made, NO draw; readers
+  c83db6036 (every frame of the join's 170 line files, tip
+  0743e0b4e; 29,607 frames) and a5232df93 (his laugh's peak), both
+  unchanged, --knots 0.5,99: TWO ROWS knotted at 0.5 times the
+  shape's mean standing weight and at weight 1 (here "KNOT 1";
+  read NY's and OA's TWO ROWS, knotted at 2 times the mean, here
+  "KNOT 2M"). Four records: b6437/b6945_the_off_parted_by_the_
+  greatest_weight_of_a_row_standing_two_rows_knotted_at_0.5_times_
+  the_mean_and_at_weight_1_a_row_on_every_shape_{film_ecafd11e,
+  rough_0ede6f9a}_join_0743e0b4e.json and b6437/b6945_the_off_at_
+  his_laughs_peak_under_rows_scaled_rows_made_one_row_fitted_at_
+  0.25_0.5_1_and_2_times_the_mean_standing_weight_and_two_rows_a_
+  shape_knotted_at_0.5_times_its_mean_and_at_weight_1_a_row_on_
+  every_shape_{film_ecafd11e,rough_0ede6f9a}_join_0743e0b4e.json.
+  Every frame, film ecafd11e, TIER film (67 rows), KNOT 1 (KNOT 2M
+  and SCALED in brackets): further off 262,273 (234,386; 351,693);
+  mean off 3.791 (3.54; 4.723); off over 10 degrees 1,549,800
+  (1,364,135; 1,998,153); over 20 degrees 885,317 (792,787;
+  1,123,518); nearer by over 10: 6,243,077 (6,416,270; 5,686,954).
+  By the greatest weight of a row standing, no row / over 0 to
+  0.25 / to 0.5 / to 0.75 / over 0.75, KNOT 1: mean off 1.61 /
+  1.487 / 4.091 / 6.445 / 4.998 (KNOT 2M 1.61 / 1.348 / 3.592 /
+  5.893 / 5.44; SCALED 1.61 / 2.506 / 5.633 / 7.097 / 4.936); off
+  over 20 degrees 0 / 54,175 / 292,104 / 364,551 / 174,487;
+  further off 0 / 8,847 / 74,394 / 130,887 / 48,145.
+  Every frame, rough 0ede6f9a, TIER rough (57 rows), KNOT 1:
+  further off 180,888 (188,061; 318,406); mean off 4.263 (4.132;
+  5.665); off over 10 degrees 1,204,117 (1,120,832; 1,659,502);
+  over 20 degrees 587,464 (567,343; 833,112); nearer by over 10:
+  4,058,218 (4,155,727; 3,571,292). By the greatest weight, KNOT
+  1: mean off 1.79 / 1.331 / 4.39 / 7.268 / 5.617 (KNOT 2M 1.79 /
+  1.155 / 3.964 / 6.99 / 6.385; SCALED 1.79 / 2.343 / 6.353 /
+  9.032 / 6.223); off over 20 degrees 0 / 15,537 / 181,738 /
+  267,148 / 123,041; further off 0 / 2,545 / 47,874 / 94,582 /
+  35,887.
+  His laugh's peak, KNOT 1, mean off / over 10 / over 20 (in 100)
+  / further off: film, 799 points: 11.49 / 293 / 109 (13.6) / 18
+  (SCALED 11.52 / 294 / 110 (13.8) / 19; MADE 11.39 / 304 / 103
+  (12.9) / 14; KNOT 2M, read NZ, 12.23 / 329 / 129 (16.1) / 11).
+  Rough, 444 points: 16.37 / 205 / 106 (23.9) / 34 (SCALED 16.5 /
+  205 / 107 (24.1) / 34; MADE 16.36 / 216 / 96 (21.6) / 27; KNOT
+  2M 15.73 / 213 / 95 (21.4) / 20). The other sums at the face
+  read as read NZ's, the same.
+  OB1 HELD (the fourteen cells, the same). OB2 HELD (3.791 lies
+  between 3.54 and 4.112). OB3 FELL (4.998 is not under 4.936).
+  OB4 HELD (11.49 is under 11.52). OB5 HELD (11.49 is not under
+  11.39). OB6 FELL (262,273 is not under 234,386). OB7 HELD (5.617
+  is under 6.223). OB8 HELD (11.49 against 5; 13.6 in 100 against
+  5).
+  So with the upper knot at weight 1 TWO ROWS read at his laugh's
+  peak as SCALED to within 0.03 on film (11.49; 11.52) and 0.13 on
+  rough, still over the bar's two parts (5; 5 in 100). Over every
+  frame they read between KNOT 2M and one row at 1 by the mean off
+  on film (3.54; 3.791; 4.112) and under one row at 1 on rough
+  (4.263; 4.918), and by the count further off over KNOT 2M on
+  film (262,273; 234,386) and under it on rough (180,888;
+  188,061). Where a row stands over 0.75, on film SCALED still
+  reads the least mean off (4.936; KNOT 1 4.998; KNOT 2M 5.44); on
+  rough KNOT 1 reads the least (5.617; SCALED 6.223). No sum here
+  is least by every count on both tiers.
+  Sums in memory; no file holds them; nothing here is a fit, a
+  draw or a px; no plan of a mend; no weight, row or set is picked
+  or offered.
+  Read against his records: none holds these (rg at read NS for the
+  keys furtherOff outside my folder: 0 files; the face's no-rows
+  cells are his reader's, record b6635). Why: NOT READ. No cause
+  supposed. Nothing MET; no set picked or offered.
+- Tally: 717 cells, 159 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
