@@ -1,0 +1,141 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/shape_normal_rows_as_floats_for_named_shapes_inside_a_box.py",
+ "toolSha256": "3c4568fa51931811c812d88c4658f38e80875cd559b2ae3e34f9fd9e79779bfc",
+ "firstLine": "A SCRATCH FILE, NOT FITTED, on B6609 (3): it is a head file of record nowhere; it calls nothing MET",
+ "read": {
+  "file": "donnie-head.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+  "bytes": 9909776
+ },
+ "written": {
+  "file": "/dev/shm/s1/donnie-head.film.b6609.scratch.glb",
+  "sha256": "1340977927953863af6c07aabf8b14e294773a14664aee0ca2357195c26ecbe6",
+  "bytes": 9957220
+ },
+ "bytesAdded": 47444,
+ "underTenMillionBytesBy": 42780,
+ "turnOverDeg": 5.0,
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "headsDraw": {
+  "points": 15756,
+  "shapes": 67,
+  "skinTriangles": 18675,
+  "skinPoints": 10898
+ },
+ "json": {
+  "file": "donnie-head.film.json",
+  "sha256": "75fb7bd0c6a7e6fdea5afafcb554bbb83d5c48be4a55d50e0311ad3b7b549d36"
+ },
+ "shapes": [
+  {
+   "shape": "jawOpen",
+   "rowsHeld": 733,
+   "bytesOfItsIndicesAndValues": 10262,
+   "greatestTurnOfARowDeg": 103.2
+  },
+  {
+   "shape": "mouthSmileLeft",
+   "rowsHeld": 466,
+   "bytesOfItsIndicesAndValues": 6524,
+   "greatestTurnOfARowDeg": 123.4
+  },
+  {
+   "shape": "mouthSmileRight",
+   "rowsHeld": 485,
+   "bytesOfItsIndicesAndValues": 6790,
+   "greatestTurnOfARowDeg": 132.0
+  },
+  {
+   "shape": "cheekSquintLeft",
+   "rowsHeld": 98,
+   "bytesOfItsIndicesAndValues": 1372,
+   "greatestTurnOfARowDeg": 120.4
+  },
+  {
+   "shape": "cheekSquintRight",
+   "rowsHeld": 116,
+   "bytesOfItsIndicesAndValues": 1624,
+   "greatestTurnOfARowDeg": 107.9
+  },
+  {
+   "shape": "mouthLowerDownLeft",
+   "rowsHeld": 270,
+   "bytesOfItsIndicesAndValues": 3780,
+   "greatestTurnOfARowDeg": 69.5
+  },
+  {
+   "shape": "mouthLowerDownRight",
+   "rowsHeld": 293,
+   "bytesOfItsIndicesAndValues": 4102,
+   "greatestTurnOfARowDeg": 81.6
+  },
+  {
+   "shape": "mouthUpperUpLeft",
+   "rowsHeld": 337,
+   "bytesOfItsIndicesAndValues": 4718,
+   "greatestTurnOfARowDeg": 116.6
+  },
+  {
+   "shape": "mouthUpperUpRight",
+   "rowsHeld": 345,
+   "bytesOfItsIndicesAndValues": 4830,
+   "greatestTurnOfARowDeg": 96.1
+  },
+  {
+   "shape": "browOuterUpLeft",
+   "rowsHeld": 0,
+   "bytesOfItsIndicesAndValues": 0,
+   "greatestTurnOfARowDeg": null
+  },
+  {
+   "shape": "browOuterUpRight",
+   "rowsHeld": 0,
+   "bytesOfItsIndicesAndValues": 0,
+   "greatestTurnOfARowDeg": null
+  },
+  {
+   "shape": "browInnerUp",
+   "rowsHeld": 0,
+   "bytesOfItsIndicesAndValues": 0,
+   "greatestTurnOfARowDeg": null
+  },
+  {
+   "shape": "eyeBlinkLeft",
+   "rowsHeld": 0,
+   "bytesOfItsIndicesAndValues": 0,
+   "greatestTurnOfARowDeg": null
+  },
+  {
+   "shape": "eyeBlinkRight",
+   "rowsHeld": 0,
+   "bytesOfItsIndicesAndValues": 0,
+   "greatestTurnOfARowDeg": null
+  }
+ ],
+ "rowsInAll": 3143,
+ "bytesOfAllRows": 44002,
+ "shapesPointingAtTheOneEmptyRow": 58,
+ "accessorsAdded": 10,
+ "bufferViewsAdded": 20,
+ "extensionsUsed": [
+  "KHR_materials_clearcoat"
+ ],
+ "extensionsRequired": null,
+ "readBack": {
+  "everyAccessorTheFileHadReadsTheSame": true,
+  "headsPointsEqual": true,
+  "headsRestNormalsEqual": true,
+  "everyShapesPositionEqual": true,
+  "everyShapesNormalReadsAsWritten": true,
+  "shapesWithANormal": 67
+ },
+ "checkout": {
+  "commit": "3aecf84e9a94b1cfeec7470b0e028e8c217bbe83",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

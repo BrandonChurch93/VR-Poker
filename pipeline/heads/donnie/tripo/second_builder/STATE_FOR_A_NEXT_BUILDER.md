@@ -2059,3 +2059,16 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   built. Next mail 5:35 PM. The lead rules on the size bar and
   the film's shape normals from the 5:05 mail; until its word
   nothing is made.
+- 5:16 PM MT Dec 11: B6609 came 5:11 PM: film's 10,000,000 B holds
+  on the fitted file too; rough: quote the kit's words (done:
+  one number for any shipped file, 10 MB as 10,000,000 B; none
+  for the rough alone); YES to ONE scratch film with normals in
+  the laugh's 14 inside the lips' box. MADE ONCE (writer
+  3aecf84e9): /dev/shm/s1/donnie-head.film.b6609.scratch.glb,
+  sha256 13409779, 9,957,220 B, 3,143 rows in 9 shapes; his
+  reader: lips' box 342 of 799 over 10 degrees off. NOT FITTED,
+  no draw, in no commit, offered to no one; "for one draw by
+  the second mouth's builder on the lead's word" (not mine to
+  hand over; I mail him nothing). Do NOT make it again without
+  the lead's word. SF6 fell. One page item 80. Forecasts 209
+  cells, 59 not held, 2 not judged. Mail due by 5:40 PM.

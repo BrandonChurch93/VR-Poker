@@ -1,0 +1,17 @@
+{
+ "tool": "shape_normal_accessors_of_a_file_their_json_words_length.py",
+ "file": "donnie-head.film.b6609.scratch.glb",
+ "sha256": "1340977927953863af6c07aabf8b14e294773a14664aee0ca2357195c26ecbe6",
+ "bytes": 9957220,
+ "jsonChunkBytesAsItStands": 55840,
+ "wholeJsonWrittenAgainChars": 55838,
+ "targetsWithANormal": 67,
+ "normalAccessors": 10,
+ "normalAccessorsChars": 1517,
+ "bufferViewsTheyUse": 20,
+ "ofThemUsedByAnotherAccessorToo": 0,
+ "bufferViewsChars": 1027,
+ "normalWordsInTheTargetsChars": 871,
+ "allThreeChars": 3415,
+ "charsATargetWithANormal": 50.97
+}

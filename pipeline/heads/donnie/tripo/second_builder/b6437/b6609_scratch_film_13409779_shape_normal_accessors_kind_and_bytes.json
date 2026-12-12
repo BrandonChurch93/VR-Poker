@@ -1,0 +1,95 @@
+{
+ "tool": "shape_normal_accessors_of_a_file_their_kind_and_bytes.py",
+ "file": "donnie-head.film.b6609.scratch.glb",
+ "sha256": "1340977927953863af6c07aabf8b14e294773a14664aee0ca2357195c26ecbe6",
+ "bytes": 9957220,
+ "extensionsUsed": [
+  "KHR_materials_clearcoat"
+ ],
+ "extensionsRequired": [],
+ "draws": [
+  {
+   "mesh": "head",
+   "primitive": 0,
+   "targets": 67,
+   "restPoints": 15756,
+   "NORMAL": {
+    "targetsThatCarryIt": 67,
+    "byKind": {
+     "sparse, component 5126, index 5123, no bufferView": {
+      "accessors": 67,
+      "rows": 3201,
+      "bytesByMySum": 44814
+     }
+    },
+    "rows": 3201,
+    "bytesByMySum": 44814
+   },
+   "POSITION": {
+    "targetsThatCarryIt": 67,
+    "byKind": {
+     "sparse, component 5126, index 5123, no bufferView": {
+      "accessors": 66,
+      "rows": 414151,
+      "bytesByMySum": 5798114
+     },
+     "sparse, component 5126, index 5125, no bufferView": {
+      "accessors": 1,
+      "rows": 1,
+      "bytesByMySum": 16
+     }
+    },
+    "rows": 414152,
+    "bytesByMySum": 5798130
+   }
+  },
+  {
+   "mesh": "gums",
+   "primitive": 0,
+   "targets": 18,
+   "restPoints": 658,
+   "NORMAL": {
+    "targetsThatCarryIt": 0,
+    "byKind": {},
+    "rows": 0,
+    "bytesByMySum": 0
+   },
+   "POSITION": {
+    "targetsThatCarryIt": 18,
+    "byKind": {
+     "sparse, component 5126, index 5123, no bufferView": {
+      "accessors": 18,
+      "rows": 7380,
+      "bytesByMySum": 103320
+     }
+    },
+    "rows": 7380,
+    "bytesByMySum": 103320
+   }
+  },
+  {
+   "mesh": "teeth_lower",
+   "primitive": 0,
+   "targets": 18,
+   "restPoints": 460,
+   "NORMAL": {
+    "targetsThatCarryIt": 0,
+    "byKind": {},
+    "rows": 0,
+    "bytesByMySum": 0
+   },
+   "POSITION": {
+    "targetsThatCarryIt": 18,
+    "byKind": {
+     "sparse, component 5126, index 5123, no bufferView": {
+      "accessors": 18,
+      "rows": 8280,
+      "bytesByMySum": 115920
+     }
+    },
+    "rows": 8280,
+    "bytesByMySum": 115920
+   }
+  }
+ ]
+}

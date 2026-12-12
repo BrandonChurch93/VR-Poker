@@ -2044,3 +2044,68 @@ Forecast:
   of 9,650 (4,144 less the box's 715 - 342).
 - SF6: my reader of kinds says 67 targets with a NORMAL, floats,
   sparse, 3,144 rows in all (the empty row among them).
+
+## B6609 (3): the one scratch film, made once, weighed, read by file (5:16 PM MT). SF6 FELL; SF1 to SF5 held
+
+A SCRATCH FILE, NOT FITTED. It is a head file of record
+nowhere, in no commit, placed nowhere, offered to no one; it
+calls nothing MET. No draw, no fit, no teeth step. Made once by
+the writer at 3aecf84e9 from a clean tree (the report's own
+checkout: 0 files differing), one process.
+- where it lies: /dev/shm/s1/donnie-head.film.b6609.scratch.glb
+  (memory of this machine; gone if the machine restarts).
+- its hash: sha256 1340977927953863af6c07aabf8b14e294773a14664a
+  ee0ca2357195c26ecbe6.
+- its weight: 9,957,220 B; 47,444 B over film ecafd11e
+  (9,909,776 B); under 10,000,000 B by 42,780 B. MEASURED by
+  file. Not over the bar: no stop.
+- film ecafd11e and rough 0ede6f9a are not changed (sha256 of
+  the film read again after the run: ecafd11e).
+Records: b6437/b6609_scratch_film_with_float_normal_rows_in_
+the_laughs_14_inside_the_lips_box_written.json (the writer's);
+b6437/b6609_scratch_film_13409779_his_reader_shape_normals_at_
+f133_peak.json (his reader shape_normals.py, not changed);
+b6437/b6609_scratch_film_13409779_shape_normal_accessors_kind_
+and_bytes.json and ..._shape_normal_json_words_length.json (my
+two readers, not changed).
+Against the forecast:
+- SF1 held: 3,143 rows in 9 shapes (jawOpen 733, mouthSmile 466
+  and 485, cheekSquint 98 and 116, mouthLowerDown 270 and 293,
+  mouthUpperUp 337 and 345); the brows' three and the blink's
+  pair hold none in the box and point at the one empty row with
+  the 53 other shapes (58 in all).
+- SF2 held: accessors added 10, bufferViews added 20.
+- SF3 held: bytes added 47,444; the sum said 47,450 (6 apart).
+  Rows 44,002 B; beyond the rows 3,442 B, of which the words
+  3,415 characters by my reader (accessors 1,517, bufferViews
+  1,027, the NORMAL words in the targets 871); the 27 left are
+  the empty row's 14 B and padding.
+- SF4 held: read back by the writer: every accessor the file
+  had reads the same; points, rest normals and every shape's
+  POSITION equal; every NORMAL reads as written; 67 of 67
+  shapes carry a NORMAL. No extension added (extensionsUsed
+  stays KHR_materials_clearcoat; none required).
+- SF5 held: his reader on the scratch file at F1.33's peak: the
+  lips' box 342 of 799 points over 10 degrees off (543 over 5,
+  140 over 20, 83 over 30; mean 13.73); all of the head 3,771
+  of 9,650 (mean 13.35). On ecafd11e the sum's record says 715
+  of 799 and 4,144 of 9,650. This is read against his records
+  in this: the reader is his, first committed before 2c1ff4ebe.
+- SF6 FELL in its count: I forecast 3,144 rows in all. My
+  reader of kinds counts by target: 67 targets with a NORMAL,
+  all sparse floats with unsigned short indices, 3,201 rows =
+  3,143 + 58 targets that point at the one empty row; its sum
+  of bytes (44,814) counts that row 58 times. The file holds
+  the empty row once.
+A thing met, not chased: his reader prints "RuntimeWarning:
+invalid value encountered in divide" (its line 47) on the
+scratch file; it prints the same on ecafd11e (run now to a
+file under /dev/shm that is no record, then removed).
+What this is and is not: a file whose shaded normals, BY HIS
+READER'S SUM, stand nearer the moved surface in the lips' box
+at one face. It is not a draw; no px is read; nothing is said
+of how it looks. It is NOT FITTED: the join's teeth_nodes.py
+line 40 stops on it (by file, not run), so as the join's tools
+stand it reaches no fitted file. On the points the fit keeps
+the sum's count is 268 of 630 (the read of 4:58 PM).
+Forecasts in all: 209 cells, 59 not held, 2 not judged.

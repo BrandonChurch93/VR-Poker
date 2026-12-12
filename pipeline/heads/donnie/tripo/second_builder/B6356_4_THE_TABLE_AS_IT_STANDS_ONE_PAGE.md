@@ -460,6 +460,23 @@ points to a block at its foot. Nothing is built.
     kept to the lips' box change no shaded normal outside it
     (by the sum's reader's code); the accessors' words bounded
     by sum from two records (a line of my own).
+80. Added 5:16 PM MT, on B6609 (3), the lead's YES: ONE SCRATCH film,
+    NOT FITTED, in no commit, placed nowhere, offered to no one,
+    calls nothing MET: /dev/shm/s1/donnie-head.film.b6609.
+    scratch.glb, sha256 13409779, 9,957,220 B (47,444 B over
+    ecafd11e; 42,780 B under 10,000,000). The laugh's 14, rows
+    inside the lips' box: 3,143 float rows in 9 shapes; 67 of 67
+    shapes carry a NORMAL. By his reader shape_normals.py (read
+    against his records: the reader is his) at F1.33's peak: the
+    lips' box 342 of 799 points over 10 degrees off; all of the
+    head 3,771 of 9,650. No draw. The join's teeth_nodes.py line
+    40 stops on such a file (by file, not run; the second
+    mouth's builder's tool, not changed). SF6 fell. The kit's
+    words on bytes: one number for any shipped file, 10 MB,
+    read as 10,000,000 B (kit/14-FACES.md 30, kit/06-ASSETS.md
+    71, config/showcase.json 13, tools/hostcheck.mjs 53); none
+    for the rough alone. Forecasts 209 cells, 59 not held, 2
+    not judged.
 
 ## The 169 rows red by value on the standing folder
 
