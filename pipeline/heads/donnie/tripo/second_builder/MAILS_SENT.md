@@ -1247,3 +1247,5 @@ Clock 12:21 PM MT. 2 of 2 on B7148 (2), item 254.
 Not read: which head file the page drew in my stills; the packed road; motion.
 MY PICK: (2), a read alone (a sum; no page, no head file, no src line). Under (3) it goes now: forecast first, ONE start, bound 120 s. By pgrep nothing runs. One mail is promised after it.
 Guard: none differs. Why: NOT READ. Nothing MET.
+
+SENT 12:21 PM MT Dec 12: both mails on B7148 (2) to /root (1 of 2 low, 2 of 2 high), delivered.
