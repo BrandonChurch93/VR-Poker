@@ -3823,3 +3823,14 @@ my own words of the mails; not copied here.)
   sent; cut to 149 words; the mail that goes says so first.
 - LESSON: wc -w is read BEFORE the words are committed, and
   the commit is made only under 150.
+
+## Note after the mail of 9:40 AM MT Dec 12 (written 9:41 AM)
+
+- Mail of 9:40 AM sent (149 words), answering B7063: the slip
+  of the 179-word mail said first; items 234 and 235. Named
+  next: BY FILE, NO START: whether the tick's adds (temper,
+  tells, listening, puff, brow; item 232) are 0 in his laugh
+  (addsAt in the join's src/faces/live.ts). To be item 236.
+  Mail promised 10:15 AM.
+- A START NEEDS A RULING THAT NAMES IT (B7063 (1)); none does;
+  none is running.

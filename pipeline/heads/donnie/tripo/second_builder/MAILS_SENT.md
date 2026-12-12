@@ -1063,3 +1063,5 @@ Item 234, by file: the join's laugh-shapes test LAYS the whole join's face (face
 Item 235, B7063 (4), not granted: (a) on the heads of record it stands (item 218): 0 starts. (b) On a head holding rows: a make, then ONE start, under a minute, under 4 kB. (c) A whole-face read speaks for 11 of 189 rows.
 Guard: nothing differs. Why: NOT READ. Nothing MET.
 Next: by file, no start: whether the tick's adds are 0 in his laugh. Mail 10:15 AM.
+
+SENT 9:41 AM MT Dec 12 (the words above, 149 by wc -w; written 9:40 AM).
