@@ -1,0 +1,19 @@
+B6765-d START on ff957454686567ddbf83111f9e5aa52ea206f56a | status 1 disk 1711 9:50:39 PM
+B6765-d rough night 21 EXIT 0, 272 s, disk before 1711 low 1705 | status 1 disk 1711 9:55:13 PM
+B6765-d DONE tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1711 9:55:14 PM
+B6765-d START on 55460d3f70028e48b43822c4565420f9e06a2f6e | status 1 disk 1711 9:55:15 PM
+B6765-d rough night 21 EXIT 0, 277 s, disk before 1711 low 1705 | status 1 disk 1711 9:59:52 PM
+B6765-d DONE tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1711 9:59:53 PM
+B6647-l trial5 night 14 (rough) on 33cc73f1 EXIT 0, 14 s, lines 28, disk before 1711 low 1697 | status 0 disk 1711 10:01:03 PM
+B6647-l trial5 night 16 (rough) on 33cc73f1 EXIT 0, 37 s, lines 28, disk before 1711 low 1697 | status 0 disk 1711 10:01:40 PM
+B6647-l trial5 night 21 (rough) on 33cc73f1 EXIT 0, 15 s, lines 28, disk before 1711 low 1697 | status 0 disk 1711 10:01:55 PM
+B6647-l trial5 night 27 (rough) on 33cc73f1 EXIT 0, 13 s, lines 28, disk before 1711 low 1697 | status 0 disk 1711 10:02:08 PM
+B6647-l trial5 night 11 (rough) on 33cc73f1 EXIT 0, 15 s, lines 28, disk before 1711 low 1697 | status 0 disk 1711 10:02:23 PM
+B6647-l trial5 night 26 (rough) on 33cc73f1 EXIT 0, 12 s, lines 28, disk before 1711 low 1697 | status 0 disk 1711 10:02:35 PM
+B6647-l trial5 night 28 (rough) on 33cc73f1 EXIT 0, 14 s, lines 28, disk before 1711 low 1697 | status 0 disk 1711 10:02:50 PM
+B6647-l trial5 night 13 (rough) on 33cc73f1 EXIT 0, 17 s, lines 28, disk before 1711 low 1697 | status 0 disk 1711 10:03:08 PM
+B6647-l trial5 night 29 (rough) on 33cc73f1 EXIT 0, 15 s, lines 28, disk before 1711 low 1697 | status 0 disk 1711 10:03:23 PM
+B6647-l trial5 night 12 (rough) on 33cc73f1 EXIT 0, 22 s, lines 28, disk before 1711 low 1697 | status 0 disk 1711 10:03:45 PM
+B6647-l trial5 night 7 (rough) on 33cc73f1 EXIT 0, 22 s, lines 28, disk before 1711 low 1697 | status 0 disk 1711 10:04:07 PM
+B6647-l trial5 night 3 (rough) on 33cc73f1 EXIT 0, 28 s, lines 28, disk before 1711 low 1697 | status 0 disk 1711 10:04:35 PM
+B6647-l trial5 DONE, tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1711 10:04:36 PM
