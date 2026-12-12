@@ -14,7 +14,7 @@ G(){ GIT_NO_LAZY_FETCH=1 timeout 20 git -C $M "$@" 2>/dev/null; }
 CM=$(G rev-parse -q --verify "$R^{commit}"); echo "c220b $MODE $A $A2: the ref $R at ${CM:0:8} as my clone holds it"
 case $MODE in
  names) echo "names that match ($(G ls-tree -r --name-only $CM $P/ | grep -ciE "$A") of $(G ls-tree -r --name-only $CM $P/ | wc -l)):"; G ls-tree -r --name-only $CM $P/ | grep -iE "$A" | sed "s|^$P/||" ;;
- grep) B=$(G rev-parse -q --verify "$CM:$P/$A"); if [ -n "$B" ] && G cat-file -e $B; then echo "$A: blob ${B:0:10}, $(G cat-file -p $B | wc -l) lines; lines that match ($(G cat-file -p $B | grep -ciE "$A2")):"; G cat-file -p $B | grep -niE "$A2" | cut -c1-330; else echo "$A: NOT HELD"; fi ;;
+ grep) B=$(G rev-parse -q --verify "$CM:$P/$A"); if [ -n "$B" ] && G cat-file -e $B; then echo "$A: blob ${B:0:10}, $(G cat-file -p $B | wc -l) lines; lines that match ($(G cat-file -p $B | grep -ciE "$A2")):"; G cat-file -p $B | grep -niE "$A2" | cut -c1-1200 | fold -w 300; else echo "$A: NOT HELD"; fi ;;
  json) B=$(G rev-parse -q --verify "$CM:$P/$A"); if [ -n "$B" ] && G cat-file -e $B; then echo "$A: blob ${B:0:10}, $(G cat-file -p $B | wc -c) bytes"
    G cat-file -p $B | python3 -B -c '
 import json, sys
