@@ -3457,3 +3457,6 @@ rest is under the rail's skin. The list's line stays as it is: found, not mended
    steps before and after to redo against the 60 mm, in files that are his.
 3. WHAT WOULD CHANGE IT: a player's head outside my box. My box is STATED by me and the headset is UNKNOWN; a
    head-reach box from whoever holds the headset is the one read I would ask for, and it is not mine to make.
+
+45.31 note: the print kept beside this paper, b7107/steps.vince.txt, says "files 20": it was made again after the
+tool was copied into the folder and counts the tool's own file (0 ticks). The prints are 19, as read before the copy.
