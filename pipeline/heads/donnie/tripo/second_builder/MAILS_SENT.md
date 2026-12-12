@@ -258,3 +258,19 @@ MISSES
 FOUND, the red's records: at the other 13 the scratch reads 3 to 90 fewer.
 Next: viseme_FF's rise, by point. Mail 7:02 PM.
 ```
+
+## Mail to /root, 6:42 PM MT Dec 11, 142 words (to be marked SENT once sent)
+
+```
+6:42 PM MT. Disk 3,075 MB. Tip 2411766b9.
+RED, NOT FORECAST (FR3), on whole frames of Donnie's line files, his reader, no record of his holds one (b6437/b6635_off_by_point_*_at_the_whole_frame_for_viseme_*.json):
+E1.10 frame 32 (viseme_CH 0.6, smile's pair 0.52, cheekSquint pair 0.60): 83 of the lips' box's 799 read further off on the scratch 13409779 by over 10 degrees; largest off 86.5 on ecafd11e, 132.0 on the scratch.
+G3.07 frame 187 (viseme_O): 80; 91.6, 141.5.
+Four more frames: 19 to 26. Eight: under 15.
+The scratch still reads fewer over 10 at all 14 frames.
+MISSES
+1. Forecasts: 75 of 335 fell, 4 not judged (the (4) paper).
+2. VK30 fell: my lines' check found 97.4 in 100; with 255 records it finds by chance.
+3. Order missed a seventh time; no number wrong.
+Next: the two frames, by shape, on paper. Mail 7:06 PM.
+```
