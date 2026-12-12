@@ -5866,6 +5866,88 @@ steps. The +92 step of the look's own (+2.69 on the third; +0.58 on the hair tri
 found, not mended. B1 stays on the NOT MET list in those words. Row E MET by print on rough and no more than that. Row (i) green on nights 3 and 7 alone.
 NOT DONE, by name: the 105 files on d13ae142 and on a2d474ec; the third trial's all digits on its ten other nights. No further page without the lead's word.
 
+## 70. B6953: THE THIRD TRIAL'S ALL DIGITS ON ITS TEN OTHER NIGHTS; A SHORT PAPER FOR THE LEAD'S WORD ON THE HAIR TRIAL (443fbe65) AGAINST THE THIRD (ff957454) (written 4:59 AM MT, Dec 12)
+
+By file, with no start. Every number below is MEASURED from prints already on /dev/shm (the all-digit prints /dev/shm/b6792/f/l.T3.seed<n>.txt and l.H.seed<n>.txt, read by python3 over their "F age" and "S age" lines; the checks' rows /dev/shm/b6681/t/rows.txt, /dev/shm/b6792/A, C, H/rows.txt; git diff --stat and git rev-parse), unless it carries another label. "Step" is the change of the head's fall over one whole step (4 ticks), on the float, counted when over 2.0 deg (B6897: the rule is not moved). No word of the look anywhere here. Nothing offered, laid, joined or mended. The lead calls nothing MET.
+
+### 70.1 (1) The third trial on its ten other nights (run 4:51:11 to 4:54:06 AM, prints at b78d3941, prints/b6953/)
+
+- 10 runs, 173 s, root 1,690 MB before and after, low 1,676 MB. Forecast pushed first (4d692003). No forecast line fell.
+- Steps over 2.0 deg, ages +4 to +88: 21 on the ten nights (16 without +88); with nights 14 and 16 from before, 31 on twelve nights (26 without +88).
+- The 230 "S" lines print the same as the two-digit prints had them (STATED: my 4:54 AM mail; not read again for this paper). No step within 0.1 deg of 2.0 on the ten (nearest +1.72, night 21, +20).
+- SLIP of mine, named: the reader's column headed "the look's own pitch" prints shown.face.head.pitch, the face's pitch as shown (on A, C and the hair trial that is after my hold), not the look's own turn before the hold. The fall's column and every count stand; the heading was wrong.
+
+### 70.2 (2a) What the numbers say of the hair trial against the third
+
+Steps over a size, ages +4 to +88, twelve nights (third | hair):
+
+| over | third | hair |
+|---|---|---|
+| 1.0 deg | 46 | 82 |
+| 2.0 deg | 31 | 10 |
+| 5.0 deg | 14 | 5 |
+| 8.0 deg | 6 | 0 |
+
+- Sum of the steps' sizes, +4 to +88, twelve nights: third 199.2 deg, hair 189.6 deg. The hair trial does not take the way out of the head; it lays nearly the same way in more, smaller steps (82 steps over 1.0 deg against 46).
+- Over 2.0 by night (third | hair): 21: 4|2; 14: 4|0; 16: 6|0; 28: 3|1; 29: 4|2; 12: 5|2; 7: 1|1; 3: 4|2; 27, 11, 26, 13: 0|0.
+- Third's largest: +11.41, +11.40, +11.37, +11.36 at +12 (nights 29, 3, 28, 21); -8.60 at +52 (night 14). Hair's largest: +6.95, +6.86, +6.83, +5.99, +5.78, all at +16 (nights 28, 3, 29, 12, 21).
+- Of the third's 31: 22 are gone on the hair trial, 9 stay (four at +16: nights 21, 28, 29, 3; five at +88: nights 21, 29, 12, 7, 3). One is new on the hair trial: night 12 at +16, +5.99 where the third has +1.35 (the third took its large step there at +12, +6.63).
+- What the hold costs, in whole steps: on nights 21, 28, 29, 12, 3 the third's fall is at 30.00 by +28 (the touch); the hair trial's is 21.00 at +28 and reaches 30.00 at +48, twenty ticks after the touch and eight before the let-go (+56). Widest apart 11.00 deg at +24, night 21 (hair 19.00, third 30.00). On the way home, night 14: the hair trial's fall is over the third's from +52 to +88 (26.83 against 20.24 at +52; 13.43 apart at +64; 8.85 against 6.74 at +88), night 16 from +48 to +88 (13.24 apart at +64). Nights 27, 11, 26, 13, 7 read the same on both at all 26 ages.
+- The strip (section 69, night 14): the stills part by 0 px at +48 and +92, by 22,062 to 27,386 px at +52 to +68, 16,732 at +84, 11,385 at +88. That is the same span the numbers name. What it is to the eye is the lead's to say.
+- UNKNOWN: any night between whole steps (the prints are on whole steps only); the film tier on the hair trial (not read, not drawn); any picture of the way in (+12 to +44), where the two part most on five nights: no still of it exists.
+
+### 70.3 (2b) Which steps are whose
+
+On the hair trial, 10 steps over 2.0 remain to +88 and 12 past it. None of the 61 held steps is over 2.0 (1.998475 to 1.998512).
+
+| steps | where | size | side |
+|---|---|---|---|
+| the held steps, 61 | +12 to +88, seven nights (21, 28, 29, 12, 3: eight each, +12 to +44; 14: ten, +52 to +88; 16: eleven, +48 to +88) | 1.9985 | mine: the hold in man.ts lays them |
+| of those, the carry past the plan | nights 14 and 16, +84 and +88 (four of the 61) | -1.9985 each | mine: C's carry, in man.ts |
+| the +16 steps, 5 | nights 28, 3, 29, 12, 21 | +6.95 to +5.78 | between: my hold asks the lift, the face's pitch stands at -20.00 (the lift's most) and the lean goes on. By B6765 B the lean is not slowed and the lift's most is the faces' and stays: found, not mended |
+| the +88 steps, 5 | nights 21, 12, 7, 3 (-3.58), 29 (-3.64) | the same on third and hair | the faces': the look's own turn, plan none; my hold adds nothing there (on those five nights the third and the hair trial read the same at every age from +48 on) |
+| past +88, 12 | +92 to +100, nights 21, 29, 12 (three each), 7, 3 (one each), 14 (one, at +100: -2.09) | -5.52 to -2.09, the same on third and hair | the faces' (B6897 (4): from the lead to the faces' owner as found) |
+
+The +92 step by name:
+- Night 14, third: +2.6880 (fall 6.74 to 9.42). The plan is none there; it is the look's own turn: the faces' side. It is the one step past +88 that the third has and the hair trial has not (third 13 past +88, hair 12).
+- Night 14, hair: +0.5765 (fall 8.85 to 9.42). That is the carry's last paying: my side, and under 2.0. From +92 on the two builds read the same (9.42, 7.95, 5.87).
+- Night 16, hair: -1.3711 at +92 (7.70 to 6.33), the carry's last paying: mine, under 2.0. Third +0.3932.
+- Nights 21, 12, 7, 3: -5.0740 at +92; night 29: -5.2135. The same on both builds, the look's own, with no hold standing: the faces' side, found, not mended.
+- So the hair trial lays no step over 2.0 at +92, and takes away none of the faces' five there. It moves night 14's from the faces' +2.69 to my +0.58 only because my carry is still paying down to the same fall.
+
+### 70.4 (2c) What an offer of the hair trial would have to hold
+
+1. B1 by name: "B1. On the action's first tick on nights 11, 14, 16, 27 the hold's step is 30 mm or less". The hair trial does not touch it. The age-0 line prints the hold's step 6.8 mm (night 11), 32.3 (14), 9.0 (16), 32.8 (27) on the hair trial and the same four on the third. By its letter B1 is NOT MET on nights 14 and 27 on the hair trial as on every build under it. An offer would carry B1 on the NOT MET list in those words; it is not reworded and not closed by me.
+2. The chain. The hair trial is not one commit to lay: it sits on 6a6963ec, then d13ae142 (man.ts 14 in, 1 out), a2d474ec (keys.ts, man.ts; 17 in, 1 out), ff957454 the third (man.ts 8 in, 3 out), 55460d3f A (keys.ts, man.ts; 28 in, 1 out), 33cc73f1 C (man.ts 13 in, 3 out), 443fbe65 (man.ts 5 in, 2 out). Over 6a6963ec: man.ts 71 in, 2 out; keys.ts 7 in. None of the six is offered. Both files are my two; no other builder's file is in it.
+3. keysend.ts of 7ed25e2f is the table owner's. Every count of mine was run with it laid in the working tree alone and put back. An offer's counts hold only with it under them; that is the lead's and the table owner's to say, not mine.
+4. The reds it carries: of 105 scene and world files 97 exit 0 and 8 red; 473 passed, 34 failed, 12 expected fail; 0 rows turned beside the third; 33 of the 34 red lines to the letter (section 68). The 34th is bodymask's, whose film Lab record holds man.ts's sha256 (d2fb1df8): any change of man.ts turns it, and the record is re-made by its owner's tool, not by me without the lead's word.
+5. No row bars the head's fall. The 2.0 deg rule is counted by my reader on scratch, not by a test of record. An offer would need a row first, seen failing (on the third: 31; on d13ae142 UNKNOWN by the all-digit read, not run), then the mend. No such row is written.
+6. What it leaves, said beside it: 10 steps over 2.0 to +88 (five at +16, five at +88) and 12 past +88; the fall at 30.00 twenty ticks after the touch on five nights; row (i) green on nights 3 and 7 alone; row E MET by print on rough and no more than that; the found-not-mended list as it stands.
+7. UNKNOWN that an offer would have to say or read first: the film tier; nights other than the twelve; ages between whole steps; why the code's fall parts from the bones' fall by up to 0.00015 deg (NOT READ; the hair's width, 0.0015 deg, is ten times that); the look, of which I say nothing.
+
+### 70.5 (2d) What the 105 files on d13ae142 and on a2d474ec would take
+
+| run | files | exit 0 | first start to last end | sum of the files' seconds | longest file | root before | root's low |
+|---|---|---|---|---|---|---|---|
+| third (7:37 PM) | 105 | 96, and serve at a second go | 6,103 s | 4,779 s | 551 s | 1,714 | 1,686 |
+| A (10:27 PM) | 105 | 97 | 5,875 s | 4,606 s | 525 s | 1,696 | 1,678 |
+| C (12:05 AM) | 105 | 97 | 5,876 s | 4,616 s | 520 s | 1,696 | 1,678 |
+| hair (2:29 AM) | 105 | 97 | 5,936 s | 4,640 s | 544 s | 1,695 | 1,677 |
+
+- RECKONED from those four: each of the two would take 5,880 to 6,100 s; the two, one after the other, one process, 11,760 to 12,200 s (3 h 16 min to 3 h 23 min). Bound 2,400 s a file, as before; no limit lengthened.
+- Root: at rest 1,690 MB now. The last three runs dipped 18 MB under their start, so RECKONED low 1,672 MB (1,668 to 1,676), over the 1,640 start floor and the 1,600 stop. Root at rest has gone 1,714, 1,696, 1,696, 1,695, 1,690 over the night; which folder grew it is UNKNOWN.
+- /dev/shm: 3,669 MB free; each run's logs took 2 MB. Nothing new on root but the commits.
+- The earlier papers wrote these runs as 5,872, 5,872, 5,933 and 6,144 s by the runner's own stamps; the rows files read 5,875, 5,876, 5,936 and 6,103 s (the third's serve file ran again after, 48 s, ended 9:19:43 PM). Both are written here; the reckoning uses the rows files.
+- What the two runs would tell: how many of the 34 red rows and the 12 expected-fail rows are already there under the third, on the standing trial and the one above it. They read no step and no look.
+- They stay on paper (B6953 (3)). A page from a nearer eye stays on paper.
+
+### 70.6 What is not done, by name
+
+- The 105 files on d13ae142 and on a2d474ec: NOT RUN.
+- The all-digit read on d13ae142 and on a2d474ec: NOT RUN, not asked.
+- Any picture of the way in, any page from a nearer eye, the film tier: NOT DRAWN.
+- B1 stays on the NOT MET list in those words.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -6121,3 +6203,5 @@ ADDED Dec 12 (section 67, B6897): the hold a hair under 2.0 deg (0.0015), a scra
 ADDED Dec 12 (section 68, B6903): the 105 scene and world files read on the hair trial 443fbe65 as on A, on C and on the third trial: 97 exit 0, the same 8 red files, 473 passed, 34 failed, 12 expected fail, 0 files whose row names differ, 5,933 s, root's low 1,677 MB. No file of the 105 bars the head's fall. Scratch, not offered, named for no join. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
 
 ADDED Dec 12 (sections 68.5 and 69, B6943): by file the three browser reds' count lines read on A and on C as on the hair trial (2 failed (2), 1 failed (1), 1 failed (1)); the paper's summaries of A and C did not carry the slip. One strip of the hair trial 443fbe65 beside the third trial, night 14, rough, nine whole steps (+48 to +68, +84 to +92), from the seat and a closer cut of the same stills: two pages, 473 and 470 s, root's low 1,688 MB; the stills part by 22,062 to 27,386 px at +52 to +68, 16,732 at +84, 11,385 at +88, and by 0 px at +48 and +92. A picture for the lead to see, called nothing more. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
+
+ADDED Dec 12 (section 70, B6953): the third trial's all digits on its ten other nights: 21 steps over 2.0 deg to +88 (31 on twelve nights; the hair trial 10). By file, no start: a short paper for the lead's word. The hair trial lays nearly the same way of the head (189.6 deg against 199.2) in more, smaller steps (82 over 1.0 deg against 46; 0 over 8.0 against 6) and holds the fall off 30.00 until twenty ticks after the touch on five nights. Of its 10 steps over 2.0, five at +16 stand where the lift's most meets the lean (found, not mended, B6765 B) and five at +88 are the look's own (the faces'). At +92 on night 14 the third's +2.69 is the look's own; the hair trial's +0.58 is the carry's last paying. An offer would carry B1 NOT MET on nights 14 and 27 (32.3 and 32.8 mm), six scratch commits, the table owner's keysend.ts under every count, 8 red files, and no row of record on the head's fall. The 105 files on d13ae142 and a2d474ec: RECKONED 11,760 to 12,200 s for the two, root's low 1,672 MB; NOT RUN. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
