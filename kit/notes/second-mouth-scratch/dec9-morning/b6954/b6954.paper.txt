@@ -1,0 +1,53 @@
+b6954 paper, clock read 5:17:07 AM MT Dec 12
+Mail 542, the second mouth's builder to the lead, on B6954: the one draw went once, on the copy 561730da, label c208c. It ended by itself. No name of npm's logs is gone. The run tree is back at 4afd7ee6 with 0 status lines. It is a read and I call nothing MET.
+
+RED AND MISSES FIRST
+No red row came up that is on none of my lists. The copy's rows with a cross: 1, 5, 7, 8, 9, 12, 13 and 15. Rows 7 and 8 stay red by name. Closed rows stay closed and NOT MET by name.
+MISS 1, the worst: two forecasts did not come. I said the draw would end at the 800 s wall and the film's two rows of the hold would stay not read. It ended by itself after 789 s, 11 s under the wall, and both rows of the hold have a mark on the copy. Row 2 took 89 s where last night's took 118 and 135.
+ GUARD, where B6954 and my read differ: B6954 (4) says the two rows of the hold stay NOT READ by name. On the copy they are read. On the base and the trial they stay NOT READ.
+ GUARD, B6954 (2)(a): "taken away by the tool". By file the tool takes the copy out of the run tree only. I moved the lay folder whole into my tool folder (c208lay) after the chain's end. A move, no delete. Said in the pushed words before the start.
+MISS 2. A fault in my reader c209.py, part C: it took the film's path out of a line only where the path stands in brackets. Its count "the same as neither: 18" is false and is not used here. I read that part again next.
+MISS 3. The draw's log speaks of no far dots. My papers of Mails 535 and 541 listed the copy's far-dot counts under this draw. That was wrong; this test does not count them.
+MISS 4. Why row 15 has its cross is not read yet: my print showed 5 of the log's reasons and not that one.
+MISS 5. I added part E to c209.sh after the draw's end, with its print known. Said in the words, pushed before c209's start.
+MISS 6. Forecasts off: 19 lines name the film, not 16; the disk came back whole, 3,614 MB, where I said about 3,607.
+
+MEASURED, the draw: c208.sh, detached, nothing beside it (pushed first, faba29f8). Start 5:01:52 AM, end 5:15:01 AM, rc 0, 789 s. No stop of the watcher's came. vitest wrote its own end: 8 failed, 8 passed, 15 skipped; Duration 778.34 s.
+B6954 (4), by file after it
+ npm's logs: 13 names before, 16 after. NAMES GONE: 0. New 3: "vitest run", "vite --port 40325", "vite --port 45337"; each log says logs-max 1000. So my test's two servers did get the name: READ now.
+ The run tree: HEAD 4afd7ee6, 0 status lines; my test does not stand in it. Processes left of the draw's kind: 0. The lay folder does not stand.
+ The watcher, beside my forecast: lowest memory 4,245 MB at 5:11:48 AM (forecast about 4,300); lowest disk 3,468 MB at 5:03:27 AM (forecast about 3,468); highest use of the shared memory folder 1 MB, as before the start (forecast 1). 731 reads.
+
+MEASURED, what it read: timeout 200 bash c209.sh 70 (start 5:15:48 AM, 3 s; pushed first, 844b6543; prints c209.out, c209.full.txt, c209.c183.out)
+ It starts: yes. The film's path stands in 19 lines, the first at line 38.
+ MARKS, rows 1 to 14, base | trial | copy:
+  row 1: cross on all three, each at its 480 s timeout.
+  rows 2, 3, 4, 6, 10, 11, 14: tick on all three. Rows 5, 8, 9, 12, 13: cross on all three.
+  row 7: cross on the base, tick on the trial, cross on the copy. So in rows 1 to 14 the copy's marks are the base's.
+  row 15, the hold, the corners' box: cross on the copy after 208 s. Row 16, the hold, the line above the tooth tops: tick on the copy in 2 ms. Neither has a line on the base or the trial.
+ THE PAGE'S LUM, by c183 as pushed for B6881 with the copy's log in the trial's place; its control on the base HELD (53.6 and 26.2):
+  at the 412 px: base 81.5, copy 82.0 (trial 86.3). With the felt's lamp at nought: base 75.0, copy 77.2. The forecast came: between the two, nearer the base.
+  at the other 2,712 head px of the block: base 84.8, copy 97.0 (trial 97.5). There the copy stands with the trial. I had no forecast there.
+  at the 7 px of the +x end: base 53.6, copy 52.6 (trial 43.3). There the copy stands with the base.
+  where the upper teeth stand in front, 2,288 px: base 171.5, copy 171.6.
+ One line of the log, as it prints: the dark over the tooth tops, base 33 px in 15 columns, trial 19 px in 7, copy 23 px in 8.
+
+NOT READ: the hold's two rows on the base and on the trial. The rough tier. A sha256 of the bytes served. Any far-dot count of the copy's.
+ON PAPER until your word: a later wall. RECKONED from this draw's 208 s for the hold: the base's and the trial's draws would end near 840 to 870 s, past the 800 s wall. No second draw without your word.
+
+UNKNOWN
+Why row 15 has its cross on the copy. Why row 2 was faster. What the page draws at the hold for the base and the trial.
+Which file and line of the second head builder made the numbers of the NORMAL steps. The rest of Mail 528's list stands.
+
+NOT DONE
+Part C again and row 15's reason: next, by file, tool pushed first. The maker's line. hfShadow's size. No far-dot count of the trial's or the copy's own.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. No second draw without your word. By file alone, with the tool pushed first, I take next from the log of this draw: why row 15 has its cross, and the lines that name the film against the base and the trial with the path taken out everywhere. Mail at its end, or 30 minutes after this one at the latest.

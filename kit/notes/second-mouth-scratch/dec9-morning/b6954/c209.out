@@ -1,0 +1,71 @@
+c209: what the draw c208c read. Logs: base page_c165b.film.log, trial page_c165t.film.log, copy page_c208c.film.log (233 lines).
+A. c183.py (sha256 401ab1d87f9a) with the copy's log as its tenth word. IN THESE LINES "trial" MEANS THE COPY'S DRAW.
+   c183 rc 0, 16 lines; its line 1: CONTROL: HELD
+   THE LOGS: a whole block of 132 x 41 px (5,412) stands in: the base's first still YES, the base's nought still YES, the trial's first still YES, the trial's nought still YES
+   CONTROL, the 7 px of the +x end (c166 and c171 had base 53.6 and 26.2, trial 43.3 and 43.1), 7 px: mean Lum as it stands: base 53.6, trial 52.6 (trial less base -1.0; trial under base a
+      t 4 px, over at 3). With the felt's lamp at nought: base 26.2, trial 26.6 (+0.4; under at 3). The lamp's part (stands less nought): base 27.4, trial 26.0
+   THE 412 PX (under the edge by the trial's own steps, not by the base), 412 px: mean Lum as it stands: base 81.5, trial 82.0 (trial less base +0.5; trial under base at 161 px, over at 21
+      7). With the felt's lamp at nought: base 75.0, trial 77.2 (+2.2; under at 87). The lamp's part (stands less nought): base 6.5, trial 4.8
+   THE OTHER HEAD PX of the block, 2712 px: mean Lum as it stands: base 84.8, trial 97.0 (trial less base +12.2; trial under base at 149 px, over at 1862). With the felt's lamp at nought: 
+      base 70.1, trial 86.2 (+16.2; under at 141). The lamp's part (stands less nought): base 14.7, trial 10.7
+   THE PX WHERE teeth_upper stands in front by depth, 2288 px: mean Lum as it stands: base 171.5, trial 171.6 (trial less base +0.1; trial under base at 18 px, over at 32). With the felt's
+       lamp at nought: base 171.4, trial 171.5 (+0.1; under at 15). The lamp's part (stands less nought): base 0.1, trial 0.1
+   last night, the same lines with the TRIAL's log (c183.out): 412 px: base 81.5, trial 86.3 (trial less base +4.7; trial under base at 139 px, over at 249). With the felt's lamp at
+                                                           other head px: base 84.8, trial 97.5 (trial less base +12.7; trial under base at 282 px, over at 1764). With the felt's lamp 
+B. ROWS WITH A MARK: base 14, trial 14, copy 16. Row by row: mark and ms on base | trial | copy, then the row's words after the last ">"
+   row  1: × 480454  | × 480343  | × 480186  marks the same film: no dark px stands between his lip's edge and the tops of his upper teeth (the copy of F3: 
+   row  2: ✓ 135415  | ✓ 118274  | ✓ 88965   marks the same film: the reading with no bar (B3108 (ii), until a reader sees slits on film) of the columns ins
+   row  3: ✓ 14      | ✓ 5       | ✓ 10      marks the same film: the end bands of his upper row are no lighter against its middle third than the copy's (0.
+   row  4: ✓ 24      | ✓ 8       | ✓ 3       marks the same film: the lower edge of his upper row runs level for no more px than the copy's (14 px; reader m
+   row  5: × 23      | × 41      | × 8       marks the same film: the end bands of his upper row stand no taller against its middle third than the copy's (0
+   row  6: ✓ 1       | ✓ 1       | ✓ 1       marks the same film: over the last 20 px into each corner the light of his upper row falls as far as the copy's
+   row  7: × 5       | ✓ 6       | × 2       MARKS DIFFER film: his upper teeth as lit stand over the top band of his lower lip as the copy's do: the mean
+   row  8: × 1       | × 1       | × 2       marks the same film: his lower lip's light falls from its top band to its box as the copy's does: the mean Lum 
+   row  9: × 1       | × 1       | × 2       marks the same film: the outermost 8 in 100 of his upper row's columns at each end stand within 0.06 of the cop
+   row 10: ✓ 1       | ✓ 1       | ✓ 1       marks the same film: the lower edge of his upper row has 6 to 8 low points, a tooth's tip between two notches e
+   row 11: ✓ 1       | ✓ 1       | ✓ 1       marks the same film: inside his upper row (the outermost 8 in 100 of its columns at each end left out) its lowe
+   row 12: × 6       | × 2       | × 2       marks the same film: his upper row as lit thins toward its ends as the copy's does: the mean height of a tenth 
+   row 13: × 2       | × 1       | × 2       marks the same film: the dark between each end of his upper row and his mouth's corner, as a share of the mouth
+   row 14: ✓ 1       | ✓ 6       | ✓ 1       marks the same film: no px the outline of his upper row takes stands outside his head's draws (a px the same in
+   row 15: NO LINE   | NO LINE   | × 208213  MARKS DIFFER film, the hold: no px under Lum 40 of the mouth's piece stands in the box at either corner of hi
+   row 16: NO LINE   | NO LINE   | ✓ 2       MARKS DIFFER film, the hold: the line above the tops of his upper teeth holds no px of the mouth's piece (the
+C. LINES THAT NAME THE FILM SERVED: base 16, trial 16, copy 19. The copy's, each against the line of the same place, the path taken out:
+   the same as both: 1; as the base's alone: 0; as the trial's alone: 0; as neither: 18
+   line  1 of 16 (as neither): parts from the base's at letter 191 of 437.
+      copy: ... drawn with paint alone, 17 shapes set); the dark over the tooth tops 23 px in 8 columns, the tallest run 5 px (px under lum 70 right above the first px of the tooth
+      base: ... drawn with paint alone, 17 shapes set); the dark over the tooth tops 33 px in 15 columns, the tallest run 5 px (px under lum 70 right above the first px of the toot
+      trial: ... drawn with paint alone, 17 shapes set); the dark over the tooth tops 19 px in 7 columns, the tallest run 5 px (px under lum 70 right above the first px of the tooth
+   line  3 of 16 (as neither): parts from the base's at letter 164 of 404.
+      copy: ...ns at each end against the middle third): light, lum of 255, left 148.8, right 125.9, middle 179.6: 0.829 and 0.701 of the middle (bars 0.84 and 0.72, the copy's 133
+      base: ...ns at each end against the middle third): light, lum of 255, left 148.5, right 125.9, middle 179.5: 0.827 and 0.701 of the middle (bars 0.84 and 0.72, the copy's 133
+      trial: ...ns at each end against the middle third): light, lum of 255, left 148.9, right 125.9, middle 179.6: 0.829 and 0.701 of the middle (bars 0.84 and 0.72, the copy's 133
+   line  4 of 16 (as neither): parts from the base's at letter 47 of 780.
+      copy: ...[mouthpage] film inside on the trial head /tmp/t6881/s6650.noSmileLeft.film.glb, no bar (B3304 (1)): 684 px of the box stand at exactly 0, 0, 
+      base: ...[mouthpage] film inside on the trial head /tmp/s113/base.film.glb, no bar (B3304 (1)): 684 px of the box stand at exactly 0, 0, 0 as lit; the 
+      trial: ...[mouthpage] film inside on the trial head /tmp/l11/s6650.film.glb, no bar (B3304 (1)): 684 px of the box stand at exactly 0, 0, 0 as lit; the 
+   line  5 of 16 (as neither): parts from the base's at letter 51 of 157.
+      copy: ...[mouthpage] film lower edge on the trial head /tmp/t6881/s6650.noSmileLeft.film.glb: longest level run 13 px (x 185 to 197, y 115), 6 low points, 
+      base: ...[mouthpage] film lower edge on the trial head /tmp/s113/base.film.glb: longest level run 13 px (x 185 to 197, y 115), 6 low points, 132 columns
+      trial: ...[mouthpage] film lower edge on the trial head /tmp/l11/s6650.film.glb: longest level run 13 px (x 185 to 197, y 115), 6 low points, 132 columns
+   line  6 of 16 (as neither): parts from the base's at letter 61 of 719.
+      copy: ...[mouthpage] film lower edge by column on the trial head /tmp/t6881/s6650.noSmileLeft.film.glb, no bar (B4301 (4): which px make a low point): from x 132, th
+      base: ...[mouthpage] film lower edge by column on the trial head /tmp/s113/base.film.glb, no bar (B4301 (4): which px make a low point): from x 132, the last tooth p
+      trial: ...[mouthpage] film lower edge by column on the trial head /tmp/l11/s6650.film.glb, no bar (B4301 (4): which px make a low point): from x 132, the last tooth p
+   line  7 of 16 (as neither): parts from the base's at letter 53 of 417.
+      copy: ...[mouthpage] film ends' height on the trial head /tmp/t6881/s6650.noSmileLeft.film.glb: left 15.5 px, right 16.5 px, middle 20.5 px: 0.756 and 0.805 
+      base: ...[mouthpage] film ends' height on the trial head /tmp/s113/base.film.glb: left 15.5 px, right 16.5 px, middle 20.5 px: 0.756 and 0.805 of the middle 
+      trial: ...[mouthpage] film ends' height on the trial head /tmp/l11/s6650.film.glb: left 15.5 px, right 16.5 px, middle 20.5 px: 0.756 and 0.805 of the middle 
+   line  8 of 16 (as neither): parts from the base's at letter 62 of 345.
+      copy: ...[mouthpage] film fall into the corners on the trial head /tmp/t6881/s6650.noSmileLeft.film.glb: light, lum of 255, left 116.7 over 156.9, right 101.2 over 16
+      base: ...[mouthpage] film fall into the corners on the trial head /tmp/s113/base.film.glb: light, lum of 255, left 115.7 over 157.1, right 101 over 164.6: 0.736 and 0
+      trial: ...[mouthpage] film fall into the corners on the trial head /tmp/l11/s6650.film.glb: light, lum of 255, left 116.9 over 156.9, right 101.2 over 164.6: 0.745 and
+   line  9 of 16 (as neither): parts from the base's at letter 55 of 1454.
+      copy: ...[mouthpage] film teeth over lip on the trial head /tmp/t6881/s6650.noSmileLeft.film.glb: the upper teeth a mean Lum of 170 over 2379 px, the lower lip
+      base: ...[mouthpage] film teeth over lip on the trial head /tmp/s113/base.film.glb: the upper teeth a mean Lum of 170 over 2379 px, the lower lip 151 in the bo
+      trial: ...[mouthpage] film teeth over lip on the trial head /tmp/l11/s6650.film.glb: the upper teeth a mean Lum of 170 over 2379 px, the lower lip 153.8 in the 
+   line 10 of 16 (as neither): parts from the base's at letter 51 of 389.
+      copy: ...[mouthpage] film lip's fall on the trial head /tmp/t6881/s6650.noSmileLeft.film.glb: the top band x 184 to 216, y 159 to 166 at a mean Lum of 163.
+      base: ...[mouthpage] film lip's fall on the trial head /tmp/s113/base.film.glb: the top band x 181 to 215, y 160 to 167 at a mean Lum of 160.7 over the box
+      trial: ...[mouthpage] film lip's fall on the trial head /tmp/l11/s6650.film.glb: the top band x 183 to 215, y 160 to 167 at a mean Lum of 165 over the box x
+   line 11 of 16 (as neither): parts from the base's at letter 55 of 214.
+(42 lines left out of 112; limit 70)
