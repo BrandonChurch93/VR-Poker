@@ -1645,3 +1645,47 @@ D. WHAT A READ OF A FINGER OR PAD POINT AT THE STACK WOULD TAKE (on paper; not s
 - If it reads otherwise: said first with its number; the line stops; I mail. A start that ends by its bound
   alone goes once more at 249 s (1.5 times the bound) and I say so. Nothing is called MET.
 - sha256 of the probe: 7533fd784e90a05d6d72ed3bbb961bd1d182c1621ff39785ecb60dd6e208d35d; the same as kit/notes/b6759/zz_holdread.test.ts.txt: yes
+
+### 37.2 (1): Vince's call by the hold read, MEASURED on 37c5b713 (print kit/notes/b6759/g.37c5b713.s1987.Vince.call.txt)
+- Start 3:49:58 AM, exit 0, 1 passed of 1, 132.7 s against 133 forecast and the bound 166; ended by itself; the
+  1.5 times bound not used. Changes: the one untracked probe; status 0 after. Root 1,857 MB before and after.
+- Steps the table has: touch 93,724, let go 93,756, alone false, on both (forecast: HOLDS). 33 riding hold lines
+  a stack (HOLDS).
+- Hold to drawn stack on every riding tick: Vince.22 8.9 mm (flat 8.8, the stack's place 0.9 under the hold),
+  hold to wrist 155.6 to 173.6 mm; Vince.40 8.8 mm (flat 6.3, 6.1 under), hold to wrist 169.9 to 201.4 mm. Each
+  at or under 30.0 mm (HOLDS); strays 0.0 mm (HOLDS). On the touch tick the hold is that far from where it lay.
+- "ZZW" and "ZZD": 0 of 437 lines differ from the print of 35.5 (HOLDS).
+- Second road (awk on the raw lines): 33 riding hold lines each, 8.9 to 8.9 and 8.8 to 8.8. The same.
+- SO, ON ALL 7 STACKS of the three held payments of seed 1987: the drawn stack rides the giver's hold, 2.0 to
+  13.5 mm from it, straying 0.0 mm; the hold is 129.8 to 201.4 mm from the drawn wrist bone. Flat against up:
+  up is the larger on Donnie's 4, flat the larger on Vince's 3. Nothing is called MET.
+
+### 37.3 (2): THE PAD READ, WORDS AND FORECAST, pushed with the changed probe before the first start
+- The probe: kit/notes/b6759/zz_padread.test.ts.txt, zz_holdread with 19 lines more by diff (4 of its heading,
+  an import of `TABLE`, 14 of code and a line of words; the lead's word said about 14). It gathers the skin points
+  whose most weight is on the last bone of a finger of ZZ_MAN's right hand, by the men's own pattern
+  (reach.ts line 354), prints how many a finger, and on each tick of the span after the draw reads them as
+  drawn (`skeleton.update`, `getVertexPosition`, as tests/men.reach.helpers.ts lines 281 to 288). A line "ZZP"
+  a stamped stack a tick: the nearest pad point to the drawn stack's place (whole, which finger, flat, up),
+  the nearest to the giver's hold (from the touch to the let go), the lowest pad point against the felt's top,
+  and how many pad points are under the felt's top inside the rail, with the deepest (as his helper's line 334).
+  Untracked in tests/ for a start, taken out after. No line of src, no test of record. Runner h.sh.txt.
+- Three starts on 37c5b7135897a51398f4d6672874de3ca6be3b16, one at a time, seed 1987: Donnie 38,860 to 38,980
+  (forecast 65 s, bound 81 s); Vince 68,305 to 68,425 (108 s, bound 135 s); Vince 93,670 to 93,790 (140 s,
+  bound 175 s). Exit 0 each (8 in 10: the probe's new lines have not been run or type checked). Root 0 MB.
+- FORECAST OF THE READING, each start:
+  (a) pads of 5 fingers are found on the man (6 in 10); how many points I do not know.
+  (b) while a stack rides, the nearest pad point is at or under 30.0 mm from its drawn place on every riding
+      tick of every stack (6 in 10). BY FILE that is the bar of the men's own row (tests/men.reach line 110);
+      I have not read that row on 37c5b713.
+  (c) from the touch to the let go, 0 pad points under the felt's top inside the rail (7 in 10; STATED by the
+      lead's digest of the men's builder: 0 of 4,850 and 0 of 4,769 on his scratch commits over 37c5b713).
+  (d) before the touch, on the ticks a stack of the payment is stamped and stands: a pad point under the felt
+      inside the rail on one tick or more, no deeper than 4.7 mm (6 in 10; STATED by the same digest: all six
+      held payments, never deeper than 4.7 mm).
+  (e) the lines "ZZW", "ZZD" and "ZZH" the same as the prints of 36.2 and 37.2 to the letter (9 in 10).
+- NOT forecast: which finger is nearest; the nearest pad point to the hold; the lowest pad over the felt
+  while it rides; how near a pad is on the ticks before the touch.
+- If a start reads otherwise than (a) to (e): said first with its number; that line stops; I mail. A start that
+  ends by its bound alone goes once more at 1.5 times the bound and I say so. Nothing is called MET. No build.
+- sha256 of the probe: ede809a958fabefcabb2927491ad5ba2986ecfeb0af3d42aba28dd32c99ba309.
