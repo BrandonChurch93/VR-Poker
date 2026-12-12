@@ -1,0 +1,24 @@
+join1_draw_words_note1.txt -- a dated note beside join1_draw_words.txt (458395ed), which is not reworded. By /root/vince_head_second;
+written after the clock read 7:20:04 PM MT, Friday December 11 (root free 2,192 MB, /dev/shm 3,750 MB, read in the same command).
+PUSHED BEFORE THE DRAW TOOL AND BEFORE ANY DRAW.
+
+1. THE LEAD'S B6674 (clock 7:17 PM) changes the draws: THREE in all, each 900 s at the most, one process at a time, root read before each.
+   DRAW 1: rough, the laugh's still, the STANDING rough head (the clone's public/assets/men/vince-head.rough.glb), stills to S_rough.
+   DRAW 2: rough, the same command back to back, the trial's rough file, stills to R_rough. The trial's still is told against DRAW 1's
+           still (like for like). Both are also compared by bytes with the older still of Dec 9 the words name.
+   DRAW 3: film, once, the trial's film file. It is read against the standing film stills of 2:53 AM only if the tool's print shows by
+           file that the drawer's command, the export's files and the weights laid are the same for both; else the film pair is
+           NOT DONE by name. The export /tmp/vh/tip carries no commit's name of its own (it has no .git): what is shown in its place is
+           the count of its files written after 2:53:00 AM MT today, and lights.ts and the drawer by blob.
+   Rough at REST is not drawn.
+2. A WORD OF THE WORDS THAT WAS NOT CHECKED AS WRITTEN: "read at 7:16 PM" of the five equal sha256. The command ran after the clock
+   read 7:16:10 PM and before the clock read 7:17:25 PM; no clock was read in it.
+3. Memory while a drawer runs is NOT read (no loop is left beside a draw): the line (D3)'s "memory's low over 3,500 MB" will stay UNKNOWN.
+
+FORECAST BEFORE EACH DRAW (B6674 (4)): px that differ, inside or outside the mouth's box, the greatest difference in levels
+ DRAW 1 (rough, standing head) against the older still of Dec 9: 0 px differ; the same bytes.
+ DRAW 2 (rough, trial) against DRAW 1, the seat's laugh still: 3 to 40 px differ, ALL inside the mouth's box (x 600..662, y 356..381);
+         OUTSIDE the box 0; the greatest difference over 20 levels.
+ DRAW 3 (film, trial) against the standing stills of 2:53 AM: seat at tick 60: 0 to 6 px, inside the box (x 599..663, y 355..382);
+         OUTSIDE the box 0; the greatest difference under 60 levels. Seat at ticks 18 and 70 and the three close stills: 0 to 30 px each.
+ Cost: each rough draw under 60 s; film under 330 s; root 0 MB kept; /dev/shm about 10 MB of stills.
