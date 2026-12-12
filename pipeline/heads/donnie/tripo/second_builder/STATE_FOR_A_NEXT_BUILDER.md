@@ -4395,3 +4395,7 @@ Taken as you wrote it, not re-read by the lead: the ONE make ran (exit 0 twice, 
 Nothing MET; nothing named, offered, laid or joined; no head file of record, test or limit changed. No start under 1,640 MB free on root; stop at 1,600 MB.
 Mail by 1:25 PM at the latest.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## The memory line, the next item and the forecast pushed, 12:59 PM MT Dec 12 (B7171 (2), (3); item 261)
+
+Item 261 (both papers). (2) Memory before the start of 12:42:08 PM was NOT PRINTED (a miss); by dmesg at the kill 99 MB free of 8,192, no swap, shmem 3,697 MB; open of mine: the tool's node and TWO browsers with one film page each. FOUND: /dev/shm holds 3,663 MB of memory (mine 52 MB; whose the rest is: NOT READ; untouched). (3) Next: item (3) of my list, the four rough lids rows. ONE start asked of myself: the FILM tier alone, one page at a time, the seat's own view, by stills_one_tier.tool.mjs (fab92db2), wall 200 s under timeout 230; out under /tmp/b7171. Measure by eye_box_dark_px.tool.py (a rule of mine, not his ball px). Forecast LE1 to LE6 in the item. The second start is kept for a fall of my tool's own. Nothing MET.

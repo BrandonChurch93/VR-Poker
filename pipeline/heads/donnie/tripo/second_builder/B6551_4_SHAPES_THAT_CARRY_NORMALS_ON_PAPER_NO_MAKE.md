@@ -14990,3 +14990,84 @@ shown): NOT READ one by one.
 Nothing placed, offered or laid; no set picked.
 Why: NOT READ. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### The memory, the next item and my forecast, written 12:59 PM MT Dec 12: item 261, XX
+B7171 (2) and (3): THE MEMORY LINE, THE NEXT ITEM, BY FILE, AND
+THE FORECAST, pushed before a start. No start is spent yet.
+Nothing placed; no head file of record, test or limit changed.
+Free on / 2831 MB. By pgrep nothing runs.
+(2) THE MEMORY, by my prints and dmesg alone:
+- Before the start of 12:42:08 PM: my prints hold the disk
+  alone (2,869 MB); the memory available was NOT PRINTED. A
+  miss of mine. The least in it: not printed by me.
+- By dmesg at the kill: 2,097,054 pages of RAM (8,192 MB), no
+  swap, 25,435 pages free (99 MB); shmem 946,454 pages (3,697
+  MB). Open of mine: the tool's node (101,731 pages, 397 MB),
+  TWO browsers with ONE film page each. Of chrome's parts the
+  largest: two of 267,279 and 254,957 pages (1,044 and 996
+  MB; the first was killed; I read them as the two film
+  pages, not measured) and two of 89,729 and 89,699 pages
+  (350 MB each). (MB are my division of pages by 256.)
+- FOUND now, by df and du: /dev/shm holds 3,663 MB of 3,979,
+  and it is memory. Of it /dev/shm/s1 (mine) holds 52 MB.
+  Whose the rest is (x 1,086 MB, rr3 879, f 611, t 510, g
+  171, m 116, o 91): NOT READ; I touch none of it. Memory
+  available now: 3502 MB of 7,957.
+(3) WHICH IS NEXT, one line: item (3) of my list (item 254),
+THE FOUR ROUGH LIDS ROWS; it is next because (1) is closed,
+(2) is run, and of what is left it alone stands on the face
+the page draws in a laugh, at the eye.
+BY FILE (his lid_edge_at_the_laugh_on_the_page.json, read in
+this step): at his laugh's face, 1280x720, his camera at
+0, 1.25, 0.898 aimed at 0.827, 1.26, 0, the eye at the
+picture's left shows of ball px, rough against film: 214
+against 184 at 26.3 degrees (1.163); 888 against 769 at 13.3
+(1.155); on the software drawer 216 against 183 (1.180) and
+881 against 768 (1.147). The other eye: 251 against 247
+(1.016) and 1,066 against 1,006 (1.060).
+- THEY READ THE PAIR OF RECORD (0ede6f9a, ecafd11e), not the
+  join's fitted pair the page draws (6d6ee6fb, db9ba1f1):
+  on the pair the seat sees these rows are NOT READ.
+- MY ARITHMETIC, not a measure: at 70 degrees and 1080 high
+  from HIS place the px scale by 0.2505: 53.6 against 46.1,
+  a difference of 7.5 px. But the seat's own view stands at
+  eye height 1.2 (config/showcase.json line 626), not his
+  1.25: another place; the 7.5 is a size, not a forecast.
+- ON THE ROUGH STILL I HOLD (cfb21186: seed 2, tick 21659,
+  the whole face, the seat's own view, 1920x1080), by a RULE
+  OF MINE (eye_box_dark_px.tool.py, 1e774be6; NOT his ball
+  px: no counting copy is made): px under 70 in Lum in the
+  box of the eye at the picture's left (x 1602 to 1628, y 312
+  to 332; 567 px): 25; at the right (x 1660 to 1705, y 302 to
+  328; 1,242 px): 79. I looked at one crop of that still at
+  4 times to set the boxes, not to judge.
+THE ONE START ASKED OF MYSELF (the second is kept for a fall
+of my tool's own): the FILM tier alone, ONE page at a time,
+the page as it stands, at the seat's own view, 1920x1080:
+seed 2 ticks 21644 and 21659, seed 5 tick 58348. Tool
+stills_one_tier.tool.mjs (fab92db2), parsed once by node
+--check (exit 0), not yet run. My bound: a wall of 200 s
+under timeout 230. The rough stills of those ticks I hold
+already (7e34a9ec, cfb21186, 799f4a09); the page gives the
+same bytes each time, so no rough start is asked.
+THE FORECAST (by head):
+- LE1: exit 0; 3 film stills; 40 to 150 s; both pages
+  answered with db9ba1f1 (7,731,296 bytes).
+- LE2: memory available just before: 3502 MB (read again at
+  the start and printed); the least read in the start (at the
+  start, at each ready, after each still) 1,200 MB or more.
+- LE3: each moment is the named one (F1.33).
+- LE4: film, tick 21659, px under 70 in Lum: the left box 10
+  to 40; the right box 40 to 130.
+- LE5: looking whole at 1430x804, I will NOT be able to tell
+  rough's eyes from film's at the seat's size.
+- LE6: free on / falls by under 40 MB.
+A RED of the trial's own, at which I stop and mail: the page
+is not answered with db9ba1f1; a moment is not the named one;
+chrome is killed for memory again; the least memory read
+stands under 500 MB.
+WHAT THIS CANNOT SAY: his ball px; whether the rows are MET
+on the join's pair; motion; another moment.
+Nothing fitted, offered or laid; no set picked.
+Why: NOT READ. Nothing MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
