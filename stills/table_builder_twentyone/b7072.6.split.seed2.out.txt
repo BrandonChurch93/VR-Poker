@@ -1,0 +1,31 @@
+== the top 0743e0b4: 245 crossings of one of his fan on its way with a card not his; with no O line: 0
+   OVER: 41 (d +10.4 to +22.8 mm; deepest crossing 13.241 mm; the other card 'air' 8, 'table' 33; the other card lying flatter than 45 degrees 4, more upright 37)
+   THROUGH ITS MIDDLE: 158 (d -9.4 to +9.6 mm; deepest crossing 30.622 mm; the other card 'air' 59, 'table' 99; the other card lying flatter than 45 degrees 19, more upright 139)
+   UNDER: 46 (d -30.5 to -10.5 mm; deepest crossing 23.256 mm; the other card 'air' 22, 'table' 24; the other card lying flatter than 45 degrees 33, more upright 13)
+   how flat the other card lies (its thin axis' y, 1 = flat, 0 = upright): 0.034 to 0.905; flatter than 45 degrees in 56 of 245
+   by plain height, his card's middle less the other's: higher by over 10 mm 6, within 10 mm 76, lower by over 10 mm 163 (-40.0 to +13.4 mm)
+   the other card 'air': 89 crossings; its middle 818.3 to 866.9 mm high, 55.9 to 181.5 mm from his left hold; seats ['(none)']
+   the other card 'table': 156 crossings; its middle 833.1 to 877.2 mm high, 55.5 to 181.7 mm from his left hold; seats ['(none)']
+   seat history, his until: 245 crossings; given up 0 to 5 ticks before the crossing; at most 60 ticks before: 245
+   the cards not his in them: 23 (way, card) pairs on 9 ways
+== (a2) at 90 mm 0e336246: 47 crossings of one of his fan on its way with a card not his; with no O line: 0
+   OVER: 10 (d +12.0 to +26.8 mm; deepest crossing 11.078 mm; the other card 'air' 7, 'table' 3; the other card lying flatter than 45 degrees 10, more upright 0)
+   THROUGH ITS MIDDLE: 37 (d -7.8 to +9.3 mm; deepest crossing 13.168 mm; the other card 'air' 11, 'table' 26; the other card lying flatter than 45 degrees 10, more upright 27)
+   UNDER: 0
+   how flat the other card lies (its thin axis' y, 1 = flat, 0 = upright): 0.023 to 0.992; flatter than 45 degrees in 20 of 47
+   by plain height, his card's middle less the other's: higher by over 10 mm 33, within 10 mm 9, lower by over 10 mm 5 (-12.3 to +63.5 mm)
+   the other card 'air': 18 crossings; its middle 847.7 to 867.1 mm high, 54.8 to 129.5 mm from his left hold; seats ['(none)']
+   the other card 'table': 29 crossings; its middle 825.5 to 877.2 mm high, 55.8 to 191.0 mm from his left hold; seats ['(none)']
+   seat history, his until: 47 crossings; given up 0 to 6 ticks before the crossing; at most 60 ticks before: 47
+   the cards not his in them: 14 (way, card) pairs on 7 ways
+== the trial (a3) 0aee6cdf: 131 crossings of one of his fan on its way with a card not his; with no O line: 0
+   OVER: 25 (d +12.0 to +30.9 mm; deepest crossing 15.170 mm; the other card 'air' 8, 'table' 17; the other card lying flatter than 45 degrees 6, more upright 19)
+   THROUGH ITS MIDDLE: 87 (d -9.9 to +9.6 mm; deepest crossing 30.181 mm; the other card 'air' 40, 'table' 47; the other card lying flatter than 45 degrees 28, more upright 59)
+   UNDER: 19 (d -20.1 to -10.9 mm; deepest crossing 21.965 mm; the other card 'air' 15, 'table' 4; the other card lying flatter than 45 degrees 5, more upright 14)
+   how flat the other card lies (its thin axis' y, 1 = flat, 0 = upright): 0.023 to 0.996; flatter than 45 degrees in 39 of 131
+   by plain height, his card's middle less the other's: higher by over 10 mm 44, within 10 mm 59, lower by over 10 mm 28 (-39.1 to +49.5 mm)
+   the other card 'air': 63 crossings; its middle 821.0 to 918.5 mm high, 87.2 to 223.7 mm from his left hold; seats ['(none)']
+   the other card 'table': 68 crossings; its middle 833.8 to 925.5 mm high, 87.7 to 191.0 mm from his left hold; seats ['(none)']
+   seat history, his until: 131 crossings; given up 0 to 7 ticks before the crossing; at most 60 ticks before: 131
+   the cards not his in them: 21 (way, card) pairs on 10 ways
+MEASURED by the second table's builder from the probe's prints. NOT CAST by the first table. Headset: UNKNOWN.

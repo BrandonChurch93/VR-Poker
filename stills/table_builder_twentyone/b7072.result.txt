@@ -1,0 +1,135 @@
+B7072: THE SCRATCH TRIAL (a3), GIVEN-UP CARDS ON THE BOW, TWO NIGHTS
+The table's second builder, 10:10 AM MT, Dec 12, 2026 (clock read).
+Every number: MEASURED by me (command beside it), NOT CAST by the
+first table. Headset: UNKNOWN against every number. Nothing is
+called MET or NOT MET; no bar is set; faults FOUND, NOT MENDED;
+no test of record run, written or changed; scratch not offered,
+not joined, not laid.
+
+MISSES AND FALLEN FORECASTS FIRST (b7072.5.forecast.txt)
+ F1 Two not his, seed 2: 33; I wrote 25. FELL. Written and
+    pushed (cfd8af2e) before the second start.
+ F2 Two not his, seed 3: 20; I wrote 39, and after F1 39 to 60.
+    FELL both times, the second on the other side.
+ F3 A kind I wrote no forecast for and should have: one card his
+    and NOT on its way on that tick (in his hand or his row),
+    in a rim crossing: 17 | 12 on the trial, 0 | 0 on the top
+    and on (a2). Deepest 6.500 | 6.362 mm.
+ F4 The trial is NOT type-checked (esbuild parse only): UNKNOWN.
+    The body of drawnOnMove, which gives its base: NOT READ.
+ HELD: 48 s and 69 s (44 to 56 | 64 to 74; bound 75 s not
+    reached); least 6,649 | 6,633 MB on the available column;
+    ways 45 | 63, the same as the other trees'; joints and palm
+    on its way 0 | 0; two of his fan 0 | 0; a part of his hand
+    through a card not his 34 | 35 (0 to 120 | 0 to 180); his on
+    its way with a card not his 131 | 326 (30 to 260 | 60 to
+    480; my guess "more than (a2)'s, fewer than the top's" held);
+    deepest 30.181 | 31.343 mm (10 to 35); ways deeper than (a2)
+    8 | 14 (3 to 9 | 5 to 16); was his, every one; thumb 0; most
+    turn 25.339 | 25.212; "other" on seed 3 12 (10 to 50).
+
+B7072 (2) THE READER'S WORD SET RIGHT
+ b7072.6.airtable.py.txt counts the prints from the files (it
+ prints 45 on seed 2 and 63 on seed 3) where b7043.3 printed a
+ fixed 45. The three readers' tree names are now taken from the
+ command (b7072.6.table.py.txt, .split.py.txt, .airtable.py.txt);
+ b7043.3, b7049.2 and b7066.2 stay as pushed, not used again.
+
+B7072 (5) THE TRIAL AND ITS TWO STARTS (granted TWO; used TWO)
+ Scratch (a3): 0aee6cdf7731d0b4169446fdc4da959501483fc0, branch
+ twentyone/scratch-a3-b7072-on-a2r90, on (a2) at 90 mm 0e336246;
+ pushed, no force, NOT OFFERED. src/scenes/table/draw.ts only,
+ 19 lines in, 1 out, in the riders' loop: a card Donnie gave up
+ with some of its way from his hand still on it stands on the
+ bow round the same ball of 90 mm about the same joints' middle
+ by its share, each card by its own ends. The kept cards are as
+ in (a2) (one fan, moved by what their middle is moved).
+ bash /tmp/b7072.5.sh 2   10:06:32 to 10:07:20 AM, 48 s, exit 0
+ bash /tmp/b7072.5.sh 3   10:08:10 to 10:09:19 AM, 69 s, exit 0
+ 1 passed each. Available column 7,167 before, least 6,649,
+ 7,184 after | 7,163, 6,633, 7,179 MB. Free on / 9,502 > 9,499 |
+ 9,498 > 9,494 MB. One process at a time, nothing beside it.
+ Probe zz_tipnot sha256 42a06b97...a93ef8 both times. After
+ each: changes 0, zz 0, running 0; home 7a5b884d.
+
+B7072 (6) BESIDE THE TOP AND (a2), BOTH NIGHTS
+ (python3 b7072.6.table.py.txt <stem T> <stem A> "<name T>"
+ "<name A>", twice a night: (a2) with the trial, the top with
+ the trial; python3 b7072.6.split.py.txt and b7072.6.airtable.py
+ .txt "<name>=<stem>" three times; python3 b7005.3.count.py.txt)
+
+ SEED 2, 45 ways              the top | (a2) 90 mm | trial (a3)
+ Joints through a card of his
+  fan on its way                1,789 |          0 |      0
+ The palm through one             303 |          0 |      0
+ Ways with either                  45 |          0 |      0
+ Two of his fan on their way        0 |          0 |      0
+ His on its way with a card
+  that WAS HIS                    245 |         47 |    131
+  of them never his                 0 |          0 |      0
+  given up, ticks before       0 to 5 |     0 to 6 | 0 to 7
+  on ticks                         38 |         13 |     38
+  on ways                           9 |          7 |     10
+  deepest, mm                  30.622 |     13.168 | 30.181
+  over / through / under  41/158/46 |  10/37/0 | 25/87/19
+ Two not his                       25 |         25 |     33
+ One his and not on its way         0 |          0 |     17
+ A part of his hand through a
+  card not his                    252 |        252 |     34
+ Ways where the trial is deeper than (a2): 8 of the 10 with any
+  (S 5965, 12138, 18717, 26331, 31055, 46121, 60825, 66665);
+  deeper than the top: 2 (S 5965, 31055). (a2) deeper than the
+  top: 1 (S 50965).
+ The trial's 131: on (a2) too 10, its own against (a2) 121; on
+  the top too 56, its own against the top 75.
+
+ SEED 3, 63 ways              the top | (a2) 90 mm | trial (a3)
+ Joints through a card of his
+  fan on its way                2,495 |          0 |      0
+ The palm through one             421 |          0 |      0
+ Ways with either                  63 |          0 |      0
+ Two of his fan on their way        0 |          0 |      0
+ His on its way with a card
+  that WAS HIS                    452 |        104 |    326
+  of them never his                 0 |          0 |      0
+  given up, ticks before       0 to 5 |     0 to 5 | 0 to 6
+  on ticks                         75 |         22 |     68
+  on ways                          16 |         13 |     16
+  deepest, mm                  28.502 |     24.243 | 31.343
+  over / through / under  44/318/90 |  43/61/0 | 70/225/31
+ Two not his                       39 |         39 |     20
+ One his and not on its way         0 |          0 |     12
+ A part of his hand through a
+  card not his                    378 |        378 |     35
+ Ways where the trial is deeper than (a2): 14 of 16 (S 5695,
+  10037, 14117, 19871, 25898, 31218, 38315, 43481, 50035, 55690,
+  62039, 66530, 78490, 84581); deeper than the top: 9 (S 14117,
+  19871, 31218, 43481, 50035, 66530, 71825, 78490, 84581). (a2)
+  deeper than the top: 2 (S 43481, 71825).
+ The trial's 326: on (a2) too 51, its own against (a2) 275; on
+  the top too 132, its own against the top 194.
+
+ IN ONE LINE EACH, as counted: on both nights the trial has more
+ crossings of a kept card with a given-up one than (a2) (131
+ against 47; 326 against 104) and fewer than the top (245; 452);
+ its deepest is the top's size; it is deeper than (a2) on 22 of
+ the 26 ways with any; a part of his hand goes through a
+ given-up card 34 and 35 times against 252 and 378.
+ MY READING, not a measure: with both on a bow by near shares
+ the kept and the given stand as near to one another as on the
+ top's straight ways; (a2) had parted them by bowing one alone.
+
+STANDING AND DEFAULT
+ The trial stays on scratch, not offered. (a2) at 90 mm stands
+ on scratch as it is. I propose nothing further here and start
+ nothing until the lead writes a count of starts.
+
+PRINTS (branch stills/table_builder_twentyone, path
+stills/table_builder_twentyone/)
+ b7072.5.forecast.txt, b7072.5.sh.txt, b7072.5.first.start.txt
+ b7072.5.tipnot.seed<2|3>.0aee6cdf.raw.txt, .ways.out.txt and
+ the 45 and 63 way files (.donnie.<up|down>.S<tick>.out.txt)
+ b7072.6.table.py.txt, b7072.6.split.py.txt, b7072.6.airtable.py
+ .txt; b7072.6.table.seed<2|3>.<a2.a3|top.a3>.out.txt,
+ b7072.6.split.seed<2|3>.out.txt, b7072.6.airtable.seed<2|3>.out
+ .txt, b7072.6.count.seed<2|3>.out.txt

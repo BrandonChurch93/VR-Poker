@@ -1,0 +1,187 @@
+== top: 45 ways (24 up, 21 down)
+   S dir action movers | card ON ITS WAY: joint palm thumb | card NOT HIS: joint palm thumb | card IN HAND: joint palm thumb | card IN ROW: joint palm thumb | rim ticks | most turn
+   4699 up idle 5 | 39 8 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   5965 down ask_for_cards 4 | 34 4 0 | 5 1 0 | 7 34 0 | 0 0 0 | 0 | 25.210
+   6707 up idle 5 | 41 8 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   7922 down idle 5 | 45 7 0 | 0 0 0 | 7 35 0 | 0 0 0 | 0 | 24.212
+   10453 up idle 5 | 40 6 0 | 0 0 0 | 4 20 0 | 0 0 0 | 0 | 25.210
+   12138 down idle 2 | 16 4 0 | 25 6 0 | 7 35 0 | 0 0 0 | 7 | 25.184
+   12962 up idle 5 | 57 10 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   14727 down idle 5 | 40 11 0 | 0 0 0 | 7 35 0 | 0 0 0 | 0 | 24.212
+   17142 up idle 5 | 58 10 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   18717 down ask_for_cards 2 | 24 3 0 | 23 5 0 | 7 35 0 | 0 0 0 | 4 | 25.210
+   20562 up idle 5 | 57 11 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.212
+   21309 down show_his_cards 5 | 39 6 0 | 0 0 0 | 7 35 0 | 0 0 0 | 0 | 24.212
+   24525 up idle 5 | 42 6 0 | 0 0 0 | 4 20 0 | 0 0 0 | 0 | 25.210
+   26331 down idle 3 | 30 5 0 | 11 5 0 | 7 35 0 | 0 0 0 | 5 | 25.184
+   26866 up idle 5 | 57 10 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   29991 up idle 5 | 41 8 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   31055 down idle 2 | 21 3 0 | 19 7 0 | 7 35 0 | 0 0 0 | 7 | 25.184
+   31709 up idle 5 | 42 7 0 | 0 0 0 | 4 20 0 | 0 0 0 | 0 | 25.212
+   32929 down show_his_cards 5 | 39 6 0 | 0 0 0 | 7 35 0 | 0 0 0 | 0 | 24.212
+   34925 up idle 5 | 42 6 0 | 0 0 0 | 4 20 0 | 0 0 0 | 0 | 25.210
+   37281 down ask_for_cards 4 | 38 6 0 | 4 1 0 | 6 34 0 | 0 0 0 | 0 | 25.210
+   37722 up idle 5 | 57 12 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.212
+   40971 up idle 5 | 41 8 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   42093 down ask_for_cards 4 | 38 6 0 | 4 1 0 | 6 34 0 | 0 0 0 | 0 | 25.210
+   42505 up idle 5 | 42 7 0 | 0 0 0 | 4 20 0 | 0 0 0 | 0 | 25.212
+   45163 up idle 5 | 44 8 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   46121 down ask_for_cards 2 | 22 3 0 | 26 5 0 | 7 35 0 | 0 0 0 | 4 | 25.210
+   46751 up drum_the_rail 5 | 41 7 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.212
+   47878 down idle 5 | 48 7 0 | 0 0 0 | 7 35 0 | 0 0 0 | 0 | 24.212
+   49786 up idle 5 | 58 10 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   50965 down ask_for_cards 2 | 10 1 0 | 34 8 0 | 7 35 0 | 0 0 0 | 3 | 25.158
+   51417 up idle 5 | 46 7 0 | 0 0 0 | 4 20 0 | 0 0 0 | 0 | 25.212
+   52082 down idle 5 | 45 7 0 | 0 0 0 | 7 35 0 | 0 0 0 | 0 | 24.236
+   53705 up idle 5 | 42 6 0 | 0 0 0 | 4 20 0 | 0 0 0 | 0 | 25.210
+   55153 down ask_for_cards 2 | 27 4 0 | 20 4 0 | 7 35 0 | 0 0 0 | 4 | 25.210
+   55771 up play_with_his_chain 5 | 39 8 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.339
+   56985 down show_his_cards 5 | 37 6 0 | 0 0 0 | 7 35 0 | 0 0 0 | 0 | 24.212
+   59467 up idle 5 | 41 7 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   60825 down ask_for_cards 2 | 11 2 0 | 17 4 0 | 6 32 0 | 0 0 0 | 4 | 25.166
+   61098 up idle 5 | 55 10 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   61693 down show_his_cards 5 | 39 6 0 | 0 0 0 | 7 35 0 | 0 0 0 | 0 | 24.212
+   64301 up idle 5 | 42 6 0 | 0 0 0 | 4 20 0 | 0 0 0 | 0 | 25.210
+   66665 down ask_for_cards 2 | 23 2 0 | 14 3 0 | 7 32 0 | 0 0 0 | 5 | 25.210
+   67510 up idle 5 | 60 12 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.212
+   69161 down show_his_cards 5 | 39 6 0 | 0 0 0 | 7 35 0 | 0 0 0 | 0 | 24.212
+   SUM all ways (45): ON ITS WAY joint 1789; ON ITS WAY palm 303; NOT HIS joint 202; NOT HIS palm 50; IN HAND joint 224; IN HAND palm 1126; ways with a rim through a card 9 (ticks 43, deepest 30.622 mm)
+   DEEPEST all ways: ON ITS WAY joint 21.653 mm (ring1 card.0 tick 21310, way S 21309); ON ITS WAY palm 39.841 mm (palm card.38 tick 21309, way S 21309); NOT HIS joint 18.439 mm (ring1 card.31 tick 60825, way S 60825); NOT HIS palm 40.592 mm (palm card.51 tick 31055, way S 31055); IN HAND joint 2.818 mm (index1 card.40 tick 4710, way S 4699); IN HAND palm 57.782 mm (palm card.39 tick 4710, way S 4699)
+   WAYS all ways with a joint or the palm through a card ON ITS WAY: 45 of 45
+   SUM ways down (21): ON ITS WAY joint 665; ON ITS WAY palm 105; NOT HIS joint 202; NOT HIS palm 50; IN HAND joint 144; IN HAND palm 726; ways with a rim through a card 9 (ticks 43, deepest 30.622 mm)
+   DEEPEST ways down: ON ITS WAY joint 21.653 mm (ring1 card.0 tick 21310, way S 21309); ON ITS WAY palm 39.841 mm (palm card.38 tick 21309, way S 21309); NOT HIS joint 18.439 mm (ring1 card.31 tick 60825, way S 60825); NOT HIS palm 40.592 mm (palm card.51 tick 31055, way S 31055); IN HAND joint 2.818 mm (index1 card.40 tick 5958, way S 5965); IN HAND palm 57.782 mm (palm card.39 tick 5958, way S 5965)
+   WAYS ways down with a joint or the palm through a card ON ITS WAY: 21 of 21
+   SUM ways up (24): ON ITS WAY joint 1124; ON ITS WAY palm 198; IN HAND joint 80; IN HAND palm 400; ways with a rim through a card 0 (ticks 0, deepest 0.000 mm)
+   DEEPEST ways up: ON ITS WAY joint 16.266 mm (ring1 card.20 tick 42514, way S 42505); ON ITS WAY palm 25.045 mm (palm card.0 tick 17151, way S 17142); IN HAND joint 2.818 mm (index1 card.40 tick 4710, way S 4699); IN HAND palm 57.782 mm (palm card.39 tick 4710, way S 4699)
+   WAYS ways up with a joint or the palm through a card ON ITS WAY: 24 of 24
+   BY ACTION ask for cards (9 ways): ON ITS WAY joint 227, palm 31; NOT HIS joint 147, palm 32; rim ticks 24
+   BY ACTION drum the rail (1 ways): ON ITS WAY joint 41, palm 7; NOT HIS joint 0, palm 0; rim ticks 0
+   BY ACTION idle (29 ways): ON ITS WAY joint 1289, palm 227; NOT HIS joint 55, palm 18; rim ticks 19
+   BY ACTION play with his chain (1 ways): ON ITS WAY joint 39, palm 8; NOT HIS joint 0, palm 0; rim ticks 0
+   BY ACTION show his cards (5 ways): ON ITS WAY joint 193, palm 30; NOT HIS joint 0, palm 0; rim ticks 0
+   the most turn of a card of his in a tick, all ways: 25.339 degrees
+== a290: 45 ways (24 up, 21 down)
+   S dir action movers | card ON ITS WAY: joint palm thumb | card NOT HIS: joint palm thumb | card IN HAND: joint palm thumb | card IN ROW: joint palm thumb | rim ticks | most turn
+   4699 up idle 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   5965 down ask_for_cards 4 | 0 0 0 | 5 1 0 | 7 34 0 | 0 0 0 | 0 | 25.210
+   6707 up idle 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   7922 down idle 5 | 0 0 0 | 0 0 0 | 7 35 0 | 0 0 0 | 0 | 24.212
+   10453 up idle 5 | 0 0 0 | 0 0 0 | 4 20 0 | 0 0 0 | 0 | 25.210
+   12138 down idle 2 | 0 0 0 | 25 6 0 | 7 35 0 | 0 0 0 | 3 | 25.184
+   12962 up idle 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   14727 down idle 5 | 0 0 0 | 0 0 0 | 7 35 0 | 0 0 0 | 0 | 24.212
+   17142 up idle 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   18717 down ask_for_cards 2 | 0 0 0 | 23 5 0 | 7 35 0 | 0 0 0 | 3 | 25.210
+   20562 up idle 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.212
+   21309 down show_his_cards 5 | 0 0 0 | 0 0 0 | 7 35 0 | 0 0 0 | 0 | 24.212
+   24525 up idle 5 | 0 0 0 | 0 0 0 | 4 20 0 | 0 0 0 | 0 | 25.210
+   26331 down idle 3 | 0 0 0 | 11 5 0 | 7 35 0 | 0 0 0 | 1 | 25.184
+   26866 up idle 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   29991 up idle 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   31055 down idle 2 | 0 0 0 | 19 7 0 | 7 35 0 | 0 0 0 | 4 | 25.184
+   31709 up idle 5 | 0 0 0 | 0 0 0 | 4 20 0 | 0 0 0 | 0 | 25.212
+   32929 down show_his_cards 5 | 0 0 0 | 0 0 0 | 7 35 0 | 0 0 0 | 0 | 24.212
+   34925 up idle 5 | 0 0 0 | 0 0 0 | 4 20 0 | 0 0 0 | 0 | 25.210
+   37281 down ask_for_cards 4 | 0 0 0 | 4 1 0 | 6 34 0 | 0 0 0 | 0 | 25.210
+   37722 up idle 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.212
+   40971 up idle 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   42093 down ask_for_cards 4 | 0 0 0 | 4 1 0 | 6 34 0 | 0 0 0 | 0 | 25.210
+   42505 up idle 5 | 0 0 0 | 0 0 0 | 4 20 0 | 0 0 0 | 0 | 25.212
+   45163 up idle 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   46121 down ask_for_cards 2 | 0 0 0 | 26 5 0 | 7 35 0 | 0 0 0 | 4 | 25.210
+   46751 up drum_the_rail 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.212
+   47878 down idle 5 | 0 0 0 | 0 0 0 | 7 35 0 | 0 0 0 | 0 | 24.212
+   49786 up idle 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   50965 down ask_for_cards 2 | 0 0 0 | 34 8 0 | 7 35 0 | 0 0 0 | 3 | 25.158
+   51417 up idle 5 | 0 0 0 | 0 0 0 | 4 20 0 | 0 0 0 | 0 | 25.212
+   52082 down idle 5 | 0 0 0 | 0 0 0 | 7 35 0 | 0 0 0 | 0 | 24.236
+   53705 up idle 5 | 0 0 0 | 0 0 0 | 4 20 0 | 0 0 0 | 0 | 25.210
+   55153 down ask_for_cards 2 | 0 0 0 | 20 4 0 | 7 35 0 | 0 0 0 | 1 | 25.210
+   55771 up play_with_his_chain 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.339
+   56985 down show_his_cards 5 | 0 0 0 | 0 0 0 | 7 35 0 | 0 0 0 | 0 | 24.212
+   59467 up idle 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   60825 down ask_for_cards 2 | 0 0 0 | 17 4 0 | 6 32 0 | 0 0 0 | 0 | 25.166
+   61098 up idle 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   61693 down show_his_cards 5 | 0 0 0 | 0 0 0 | 7 35 0 | 0 0 0 | 0 | 24.212
+   64301 up idle 5 | 0 0 0 | 0 0 0 | 4 20 0 | 0 0 0 | 0 | 25.210
+   66665 down ask_for_cards 2 | 0 0 0 | 14 3 0 | 7 32 0 | 0 0 0 | 5 | 25.210
+   67510 up idle 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.212
+   69161 down show_his_cards 5 | 0 0 0 | 0 0 0 | 7 35 0 | 0 0 0 | 0 | 24.212
+   SUM all ways (45): NOT HIS joint 202; NOT HIS palm 50; IN HAND joint 224; IN HAND palm 1126; ways with a rim through a card 8 (ticks 24, deepest 13.168 mm)
+   DEEPEST all ways: NOT HIS joint 18.439 mm (ring1 card.31 tick 60825, way S 60825); NOT HIS palm 40.592 mm (palm card.51 tick 31055, way S 31055); IN HAND joint 2.818 mm (index1 card.40 tick 4710, way S 4699); IN HAND palm 57.782 mm (palm card.39 tick 4710, way S 4699)
+   WAYS all ways with a joint or the palm through a card ON ITS WAY: 0 of 45
+   SUM ways down (21): NOT HIS joint 202; NOT HIS palm 50; IN HAND joint 144; IN HAND palm 726; ways with a rim through a card 8 (ticks 24, deepest 13.168 mm)
+   DEEPEST ways down: NOT HIS joint 18.439 mm (ring1 card.31 tick 60825, way S 60825); NOT HIS palm 40.592 mm (palm card.51 tick 31055, way S 31055); IN HAND joint 2.818 mm (index1 card.40 tick 5958, way S 5965); IN HAND palm 57.782 mm (palm card.39 tick 5958, way S 5965)
+   WAYS ways down with a joint or the palm through a card ON ITS WAY: 0 of 21
+   SUM ways up (24): IN HAND joint 80; IN HAND palm 400; ways with a rim through a card 0 (ticks 0, deepest 0.000 mm)
+   DEEPEST ways up: IN HAND joint 2.818 mm (index1 card.40 tick 4710, way S 4699); IN HAND palm 57.782 mm (palm card.39 tick 4710, way S 4699)
+   WAYS ways up with a joint or the palm through a card ON ITS WAY: 0 of 24
+   BY ACTION ask for cards (9 ways): ON ITS WAY joint 0, palm 0; NOT HIS joint 147, palm 32; rim ticks 16
+   BY ACTION drum the rail (1 ways): ON ITS WAY joint 0, palm 0; NOT HIS joint 0, palm 0; rim ticks 0
+   BY ACTION idle (29 ways): ON ITS WAY joint 0, palm 0; NOT HIS joint 55, palm 18; rim ticks 8
+   BY ACTION play with his chain (1 ways): ON ITS WAY joint 0, palm 0; NOT HIS joint 0, palm 0; rim ticks 0
+   BY ACTION show his cards (5 ways): ON ITS WAY joint 0, palm 0; NOT HIS joint 0, palm 0; rim ticks 0
+   the most turn of a card of his in a tick, all ways: 25.339 degrees
+== a3: 45 ways (24 up, 21 down)
+   S dir action movers | card ON ITS WAY: joint palm thumb | card NOT HIS: joint palm thumb | card IN HAND: joint palm thumb | card IN ROW: joint palm thumb | rim ticks | most turn
+   4699 up idle 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   5965 down ask_for_cards 4 | 0 0 0 | 0 1 0 | 7 34 0 | 0 0 0 | 2 | 25.210
+   6707 up idle 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   7922 down idle 5 | 0 0 0 | 0 0 0 | 7 35 0 | 0 0 0 | 0 | 24.212
+   10453 up idle 5 | 0 0 0 | 0 0 0 | 4 20 0 | 0 0 0 | 0 | 25.210
+   12138 down idle 2 | 0 0 0 | 0 2 0 | 7 35 0 | 0 0 0 | 6 | 25.184
+   12962 up idle 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   14727 down idle 5 | 0 0 0 | 0 0 0 | 7 35 0 | 0 0 0 | 0 | 24.212
+   17142 up idle 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   18717 down ask_for_cards 2 | 0 0 0 | 4 2 0 | 7 35 0 | 0 0 0 | 5 | 25.210
+   20562 up idle 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.212
+   21309 down show_his_cards 5 | 0 0 0 | 0 0 0 | 7 35 0 | 0 0 0 | 0 | 24.212
+   24525 up idle 5 | 0 0 0 | 0 0 0 | 4 20 0 | 0 0 0 | 0 | 25.210
+   26331 down idle 3 | 0 0 0 | 0 2 0 | 7 35 0 | 0 0 0 | 6 | 25.184
+   26866 up idle 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   29991 up idle 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   31055 down idle 2 | 0 0 0 | 0 3 0 | 7 35 0 | 0 0 0 | 7 | 25.184
+   31709 up idle 5 | 0 0 0 | 0 0 0 | 4 20 0 | 0 0 0 | 0 | 25.212
+   32929 down show_his_cards 5 | 0 0 0 | 0 0 0 | 7 35 0 | 0 0 0 | 0 | 24.212
+   34925 up idle 5 | 0 0 0 | 0 0 0 | 4 20 0 | 0 0 0 | 0 | 25.210
+   37281 down ask_for_cards 4 | 0 0 0 | 0 0 0 | 6 34 0 | 0 0 0 | 0 | 25.210
+   37722 up idle 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.212
+   40971 up idle 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   42093 down ask_for_cards 4 | 0 0 0 | 0 0 0 | 6 34 0 | 0 0 0 | 0 | 25.210
+   42505 up idle 5 | 0 0 0 | 0 0 0 | 4 20 0 | 0 0 0 | 0 | 25.212
+   45163 up idle 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   46121 down ask_for_cards 2 | 0 0 0 | 5 2 0 | 7 35 0 | 0 0 0 | 5 | 25.210
+   46751 up drum_the_rail 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.212
+   47878 down idle 5 | 0 0 0 | 0 0 0 | 7 35 0 | 0 0 0 | 0 | 24.212
+   49786 up idle 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   50965 down ask_for_cards 2 | 0 0 0 | 0 3 0 | 7 35 0 | 0 0 0 | 6 | 25.158
+   51417 up idle 5 | 0 0 0 | 0 0 0 | 4 20 0 | 0 0 0 | 0 | 25.212
+   52082 down idle 5 | 0 0 0 | 0 0 0 | 7 35 0 | 0 0 0 | 0 | 24.236
+   53705 up idle 5 | 0 0 0 | 0 0 0 | 4 20 0 | 0 0 0 | 0 | 25.210
+   55153 down ask_for_cards 2 | 0 0 0 | 3 2 0 | 7 35 0 | 0 0 0 | 5 | 25.210
+   55771 up play_with_his_chain 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.339
+   56985 down show_his_cards 5 | 0 0 0 | 0 0 0 | 7 35 0 | 0 0 0 | 0 | 24.212
+   59467 up idle 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   60825 down ask_for_cards 2 | 0 0 0 | 0 2 0 | 6 32 0 | 0 0 0 | 4 | 25.166
+   61098 up idle 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.210
+   61693 down show_his_cards 5 | 0 0 0 | 0 0 0 | 7 35 0 | 0 0 0 | 0 | 24.212
+   64301 up idle 5 | 0 0 0 | 0 0 0 | 4 20 0 | 0 0 0 | 0 | 25.210
+   66665 down ask_for_cards 2 | 0 0 0 | 0 3 0 | 7 32 0 | 0 0 0 | 6 | 25.210
+   67510 up idle 5 | 0 0 0 | 0 0 0 | 3 15 0 | 0 0 0 | 0 | 25.212
+   69161 down show_his_cards 5 | 0 0 0 | 0 0 0 | 7 35 0 | 0 0 0 | 0 | 24.212
+   SUM all ways (45): NOT HIS joint 12; NOT HIS palm 22; IN HAND joint 224; IN HAND palm 1126; ways with a rim through a card 10 (ticks 52, deepest 30.181 mm)
+   DEEPEST all ways: NOT HIS joint 14.426 mm (middle2 card.50 tick 46128, way S 46121); NOT HIS palm 11.852 mm (palm card.8 tick 5964, way S 5965); IN HAND joint 2.818 mm (index1 card.40 tick 4710, way S 4699); IN HAND palm 57.782 mm (palm card.39 tick 4710, way S 4699)
+   WAYS all ways with a joint or the palm through a card ON ITS WAY: 0 of 45
+   SUM ways down (21): NOT HIS joint 12; NOT HIS palm 22; IN HAND joint 144; IN HAND palm 726; ways with a rim through a card 10 (ticks 52, deepest 30.181 mm)
+   DEEPEST ways down: NOT HIS joint 14.426 mm (middle2 card.50 tick 46128, way S 46121); NOT HIS palm 11.852 mm (palm card.8 tick 5964, way S 5965); IN HAND joint 2.818 mm (index1 card.40 tick 5958, way S 5965); IN HAND palm 57.782 mm (palm card.39 tick 5958, way S 5965)
+   WAYS ways down with a joint or the palm through a card ON ITS WAY: 0 of 21
+   SUM ways up (24): IN HAND joint 80; IN HAND palm 400; ways with a rim through a card 0 (ticks 0, deepest 0.000 mm)
+   DEEPEST ways up: IN HAND joint 2.818 mm (index1 card.40 tick 4710, way S 4699); IN HAND palm 57.782 mm (palm card.39 tick 4710, way S 4699)
+   WAYS ways up with a joint or the palm through a card ON ITS WAY: 0 of 24
+   BY ACTION ask for cards (9 ways): ON ITS WAY joint 0, palm 0; NOT HIS joint 12, palm 15; rim ticks 33
+   BY ACTION drum the rail (1 ways): ON ITS WAY joint 0, palm 0; NOT HIS joint 0, palm 0; rim ticks 0
+   BY ACTION idle (29 ways): ON ITS WAY joint 0, palm 0; NOT HIS joint 0, palm 7; rim ticks 19
+   BY ACTION play with his chain (1 ways): ON ITS WAY joint 0, palm 0; NOT HIS joint 0, palm 0; rim ticks 0
+   BY ACTION show his cards (5 ways): ON ITS WAY joint 0, palm 0; NOT HIS joint 0, palm 0; rim ticks 0
+   the most turn of a card of his in a tick, all ways: 25.339 degrees
+MEASURED by the second table's builder from the probe's prints; NOT CAST. Headset: UNKNOWN.

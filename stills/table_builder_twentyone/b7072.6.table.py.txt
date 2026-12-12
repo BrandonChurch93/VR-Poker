@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+# B7020 (2): ONE TABLE of the two trees, way for way (no start), from the probe's prints, one file a way.
+# For each way of Donnie's fan: the pairs of a part of his left hand and a card OF HIS FAN ON ITS WAY (the card is
+# his on that tick and its share is between 0 and 1) that stand THROUGH: the fingers' first and second joints (J)
+# and the palm (P); and a card's rim through a card: the ticks of 21 with a crossing (the probe's own ZZP SUM 2),
+# and the crossings (ordered pairs on a tick) by kind: FF both cards of his fan on their way; FN one of his fan on
+# its way and one not his on that tick (a card he has given up); NN both not his.
+#   python3 b7072.6.table.py.txt <stem of tree T's files> <stem of tree A's files> <name of T> <name of A>
+#   (b7066.2.table.py.txt with the two trees' names taken from the command, B7072 (2): no fixed word)
+import re, sys, glob
+FJ = re.compile(r"(index|middle|ring|pinky)[12]$")
+def way(path):
+    L = open(path).read().split("\n"); C = {}; act = {}
+    m = re.search(r"way (down|up) of the night.*? on tick (\d+);", next(l for l in L if l.startswith("ZZP HEAD"))); d, S = m[1], int(m[2])
+    for l in L:
+        m = re.match(r"ZZP C (\d+) (\S+) spot (\S+) up (\S+) ", l)
+        if m: C[(int(m[1]), m[2])] = float(m[4]); continue
+        m = re.match(r"ZZP T (\d+) \S+ doing (.+?)\.\d+ since", l)
+        if m: act[int(m[1])] = m[2]
+    onway = lambda t, c: (t, c) in C and 0 < C[(t, c)] < 1
+    his = lambda t, c: (t, c) in C
+    anyl = next(l for l in L if l.startswith("ZZP SUM 1 any part through a card"))
+    J = P = 0; pairs = set()
+    for t, p, c, mm in re.findall(r"(\d+) (\w+) (card\.\d+) ([\d.]+)", anyl.split(":", 2)[2]):
+        if onway(int(t), c):
+            if FJ.match(p): J += 1
+            elif p == "palm": P += 1
+        elif not his(int(t), c): pairs.add((t, p, c, mm))
+    rt = int(re.search(r"through a card on (\d+) of", next(l for l in L if l.startswith("ZZP SUM 2 a card's rim")))[1])
+    k = {"FF": 0, "FN": 0, "NN": 0, "other": 0}; deep = {"FF": 0.0, "FN": 0.0, "NN": 0.0, "other": 0.0}; X = set()
+    for l in L:
+        m = re.match(r"ZZP R (\d+) rims through a card: \d+ of \d+ ordered pairs: (.*)", l)
+        if not m: continue
+        t = int(m[1])
+        for a, b, mf, mb in re.findall(r"(card\.\d+)>(card\.\d+) front \d+ \(\+([\d.]+)\) back \d+ \(-([\d.]+)\)", m[2]):
+            wa, wb, ha, hb = onway(t, a), onway(t, b), his(t, a), his(t, b)
+            key = "FF" if wa and wb else "FN" if (wa and not hb) or (wb and not ha) else "NN" if not ha and not hb else "other"
+            k[key] += 1; deep[key] = max(deep[key], min(float(mf), float(mb))); X.add((t, a, b, key))
+    return dict(S=S, d=d, act=act.get(S, "?"), mv=sum(1 for (t, c), s in C.items() if t == S and 0 < s < 1), J=J, P=P, rt=rt, k=k, deep=deep, X=X, nh=pairs)
+A = {w["S"]: w for w in map(way, glob.glob(sys.argv[1] + ".donnie.*.out.txt"))}
+B = {w["S"]: w for w in map(way, glob.glob(sys.argv[2] + ".donnie.*.out.txt"))}
+ACT = {"idle": "idle", "ask for cards": "ask", "show his cards": "show", "drum the rail": "drum", "play with his chain": "chain"}
+print(f"{sys.argv[3]} (T) AND {sys.argv[4]} (A), WAY FOR WAY")
+print("S = the way's first tick; n = his cards on the way; J, P = fingers' joints")
+print("and the palm through a card of his fan on its way; rim = ticks of 21 with")
+print("a rim through a card; FF, FN, NN = crossings by kind (see the tool's head)")
+print("    S way  act   n |  T: J   P | A: J  P | rim T  A | FF T A | FN T   A | NN T  A")
+row = lambda h, v: f"{h} | {v[0]:>5} {v[1]:>3} | {v[2]:>4} {v[3]:>2} | {v[4]:>5} {v[5]:>2} | {v[6]:>4} {v[7]} | {v[8]:>4} {v[9]:>3} | {v[10]:>4} {v[11]:>2}"
+vals = lambda a, b: [a["J"], a["P"], b["J"], b["P"], a["rt"], b["rt"], a["k"]["FF"], b["k"]["FF"], a["k"]["FN"], b["k"]["FN"], a["k"]["NN"], b["k"]["NN"]]
+for S in sorted(A):
+    a, b = A[S], B[S]
+    print(row(f"{S:>5} {a['d']:<4} {ACT.get(a['act'], a['act']):<5} {a['mv']}", vals(a, b)))
+for lab, sel in (("ALL", lambda w: True), ("DOWN", lambda w: w["d"] == "down"), ("UP", lambda w: w["d"] == "up")):
+    V = [vals(A[S], B[S]) for S in A if sel(A[S])]
+    print(row(f"{lab + " " + str(len(V)):>18}", [sum(v[i] for v in V) for i in range(12)]))
+W = lambda X, g: sum(1 for w in X.values() if g(w))
+print(f"ways with J or P over 0: T {W(A, lambda w: w['J'] + w['P'])} of {len(A)}, A {W(B, lambda w: w['J'] + w['P'])} of {len(B)}")
+print(f"ways with a rim tick: T {W(A, lambda w: w['rt'])}, A {W(B, lambda w: w['rt'])}; ways with FN: T {W(A, lambda w: w['k']['FN'])}, A {W(B, lambda w: w['k']['FN'])}")
+print(f"ways with FN deeper on A than on T: {[S for S in sorted(A) if B[S]['deep']['FN'] > A[S]['deep']['FN']]}")
+print(f"deepest FN a way, T / A: " + "; ".join(f"{S} {A[S]['deep']['FN']:.1f}/{B[S]['deep']['FN']:.1f}" for S in sorted(A) if A[S]['k']['FN'] or B[S]['k']['FN']))
+print(f"J a way on T: least {min(w['J'] for w in A.values())}, most {max(w['J'] for w in A.values())}; P a way on T: least {min(w['P'] for w in A.values())}, most {max(w['P'] for w in A.values())}")
+for key in ("FF", "FN", "NN", "other"):
+    print(f"deepest {key}: T {max(w['deep'][key] for w in A.values()):.3f} mm, A {max(w['deep'][key] for w in B.values()):.3f} mm; of that kind T {sum(w['k']['other'] for w in A.values())}, A {sum(w['k']['other'] for w in B.values())}" if key == "other" else f"deepest {key}: T {max(w['deep'][key] for w in A.values()):.3f} mm, A {max(w['deep'][key] for w in B.values()):.3f} mm")
+XA = set().union(*[w["X"] for w in A.values()]); XB = set().union(*[w["X"] for w in B.values()])
+fn = lambda X: {x for x in X if x[3] == "FN"}
+print(f"FN crossings (tick, rim of, through): on both trees {len(fn(XA) & fn(XB))}; on T alone {len(fn(XA) - fn(XB))};")
+print(f" on A alone {len(fn(XB) - fn(XA))}, on {len({x[0] for x in fn(XB) - fn(XA)})} ticks of {len({S for S in B for x in B[S]['X'] if x in fn(XB) - fn(XA)})} ways")
+print(f"FN ticks: T {len({x[0] for x in fn(XA)})}, A {len({x[0] for x in fn(XB)})}; ticks with FN on A and none on T: {len({x[0] for x in fn(XB)} - {x[0] for x in fn(XA)})}")
+print(f"NN crossings the same on both trees: {({x for x in XA if x[3] == 'NN'} == {x for x in XB if x[3] == 'NN'})}")
+NA = set().union(*[w["nh"] for w in A.values()]); NB = set().union(*[w["nh"] for w in B.values()])
+print(f"a part through a card NOT HIS on that tick: T {len(NA)}, A {len(NB)};")
+print(f" the same pairs (tick, part, card) and depths on both trees: {NA == NB}")
+print("MEASURED by the second table's builder from the probe's prints.")
+print("NOT CAST by the first table. Headset: UNKNOWN.")

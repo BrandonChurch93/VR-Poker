@@ -1,0 +1,88 @@
+THE TOP 0743e0b4 (T) AND THE TRIAL (a3) 0aee6cdf (A), WAY FOR WAY
+S = the way's first tick; n = his cards on the way; J, P = fingers' joints
+and the palm through a card of his fan on its way; rim = ticks of 21 with
+a rim through a card; FF, FN, NN = crossings by kind (see the tool's head)
+    S way  act   n |  T: J   P | A: J  P | rim T  A | FF T A | FN T   A | NN T  A
+ 4641 up   sip   5 |    44   6 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+ 5695 down idle  4 |    40   7 |    0  0 |     4  4 |    0 0 |   28  19 |    0  0
+ 6143 up   idle  5 |    42   9 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+ 6877 down show  5 |    39   6 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+ 8957 up   idle  5 |    42   6 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+10037 down ask   2 |    10   1 |    0  0 |     4  3 |    0 0 |   20   9 |    4  0
+10542 up   sip   5 |    58  11 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+11214 down idle  5 |    48   7 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+13337 up   idle  5 |    42   6 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+14117 down ask   2 |     9   1 |    0  0 |     6  5 |    0 0 |   17  14 |    4  4
+14921 up   idle  5 |    42   6 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+16138 down idle  5 |    48   7 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+18386 up   idle  5 |    58  10 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+19871 down idle  2 |    27   5 |    0  0 |     5  5 |    0 0 |   18  14 |    4  2
+20857 up   idle  5 |    42   5 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+22137 down show  5 |    39   6 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+24555 up   idle  5 |    44   8 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+25898 down idle  2 |    11   3 |    0  0 |     6  4 |    0 0 |   34  18 |    0  0
+26405 up   idle  5 |    42   6 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+27077 down show  5 |    36   6 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+30057 up   idle  5 |    40   6 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+31218 down idle  2 |    24   3 |    0  0 |     7  7 |    0 0 |   32  37 |    6  0
+31778 up   idle  5 |    58  10 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+36065 up   idle  5 |    42   6 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+38315 down idle  3 |    31   5 |    0  0 |     6  5 |    0 0 |   30  24 |    0  0
+38799 up   idle  5 |    41   9 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+40002 down idle  5 |    48   7 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+42589 up   idle  5 |    42   6 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+43481 down ask   4 |    24   4 |    0  0 |     3  5 |    0 0 |   16  27 |    0  0
+44065 up   idle  5 |    43   7 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+46074 down idle  5 |    45   7 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+48659 up   idle  5 |    41   8 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+50035 down idle  2 |    20   2 |    0  0 |     4  5 |    0 0 |   41  27 |    0  0
+50425 up   idle  5 |    42   6 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+51145 down show  5 |    39   6 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+53485 up   idle  5 |    42   6 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+55690 down idle  2 |    25   4 |    0  0 |     5  5 |    0 0 |   33  22 |    0  0
+56713 up   idle  5 |    42   6 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+58063 down idle  5 |    39  11 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+60246 up   idle  5 |    57  10 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+62039 down idle  2 |    25   5 |    0  0 |     5  5 |    0 0 |   32  17 |    0  0
+62478 up   idle  5 |    60  12 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+63373 down show  5 |    39   6 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+65667 up   idle  5 |    44   8 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+66530 down idle  2 |    24   3 |    0  0 |     6  6 |    0 0 |   34  34 |    0  2
+67405 up   idle  5 |    42   6 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+68538 down idle  5 |    48   7 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+70246 up   idle  5 |    57  10 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+71825 down ask   3 |    35   5 |    0  0 |     4  4 |    0 0 |   24  12 |    0  2
+72609 up   idle  5 |    46   7 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+73981 down show  5 |    39   6 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+76022 up   idle  5 |    57  10 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+78490 down idle  2 |    26   6 |    0  0 |     7  4 |    0 0 |   32  21 |    8  4
+79131 up   idle  5 |    41   9 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+81031 down idle  5 |    41  11 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+83177 up   idle  5 |    42   6 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+84581 down ask   2 |    21   3 |    0  0 |     6  6 |    0 0 |   32  15 |    3  2
+85026 up   drum  5 |    58  10 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+87009 down show  5 |    37   6 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+93547 up   idle  5 |    41   8 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+94554 down idle  2 |    26   4 |    0  0 |     7  4 |    0 0 |   29  16 |   10  4
+95062 up   idle  5 |    57  11 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+97039 down idle  5 |    41  11 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+            ALL 63 |  2495 421 |    0  0 |    85 77 |    0 0 |  452 326 |   39 20
+           DOWN 31 |  1004 171 |    0  0 |    85 77 |    0 0 |  452 326 |   39 20
+             UP 32 |  1491 250 |    0  0 |     0  0 |    0 0 |    0   0 |    0  0
+ways with J or P over 0: T 63 of 63, A 0 of 63
+ways with a rim tick: T 16, A 16; ways with FN: T 16, A 16
+ways with FN deeper on A than on T: [14117, 19871, 31218, 43481, 50035, 66530, 71825, 78490, 84581]
+deepest FN a way, T / A: 5695 28.5/10.8; 10037 15.4/8.9; 14117 15.5/18.7; 19871 10.8/31.3; 25898 19.7/17.6; 31218 25.2/27.0; 38315 28.1/11.2; 43481 12.7/20.1; 50035 27.7/28.4; 55690 17.0/15.4; 62039 26.1/17.1; 66530 21.5/26.1; 71825 14.4/17.3; 78490 13.0/14.2; 84581 14.8/19.8; 94554 13.0/12.1
+J a way on T: least 9, most 60; P a way on T: least 1, most 12
+deepest FF: T 0.000 mm, A 0.000 mm
+deepest FN: T 28.502 mm, A 31.343 mm
+deepest NN: T 2.810 mm, A 2.810 mm
+deepest other: T 0.000 mm, A 6.362 mm; of that kind T 0, A 12
+FN crossings (tick, rim of, through): on both trees 132; on T alone 320;
+ on A alone 194, on 57 ticks of 16 ways
+FN ticks: T 75, A 68; ticks with FN on A and none on T: 16
+NN crossings the same on both trees: False
+a part through a card NOT HIS on that tick: T 378, A 35;
+ the same pairs (tick, part, card) and depths on both trees: False
+MEASURED by the second table's builder from the probe's prints.
+NOT CAST by the first table. Headset: UNKNOWN.
