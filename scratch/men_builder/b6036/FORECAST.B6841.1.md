@@ -1,0 +1,14 @@
+FORECAST.B6841.1: the row file alone on 993a2475, before any line of R2 (pushed before its start)
+The men's builder. Clock read 12:12 AM MT, Dec 12 (TZ=America/Boise date). Root read 1,797 MB free on /.
+MEASURED so far: the fetch of 993a2475 by its hash, 12:05:14 to 12:05:15 AM, 1 s, exit 0, root 1,797 MB before and after (a fall of 0 MB; forecast under 1 MB), .git 8,889 MB before and after. Its line is 0743e0b4, d2aba85b, 7cd7a5a3, 993a2475 (6 files, 347 lines added, 8 removed against 0743e0b4). src/scenes/men/reach.ts is the same file on 993a2475 as on c080ba3b (git diff: 0 lines); Vince's and Donnie's ways in head.json are the same numbers there. Branch scratch/men_builder-b6841-r2 made on 993a2475; tree moved there, git status 0 lines, root 1,797 MB.
+Laid and pushed: tests/men.heldpush.test.ts alone (128 lines), commit e9a41626 on scratch/men_builder-b6841-r2. One row: the night of seed 2 as tests/men.wrists60 seats and reads it, to tick 47,640; in ticks 47,380 to 47,640 (1) a held push of Donnie's is there, (2) no wrist of Vince or Donnie over 60 mm in one tick. No src line yet.
+THE START: `NO_COLOR=1 timeout 113 npx vitest run tests/men.heldpush.test.ts`, one process, nothing beside it, print to /dev/shm.
+FORECAST:
+- 1 failed (1): bar 1 holds, bar 2 falls. RED, as the row is written to be without R2.
+- HELD: Donnie's stacks (20 and 21 by the first table's print), "call", since 47,408, stamped 47,420, 12 ticks after.
+- OVER: one line, Donnie R within 1 mm of 195.2 mm on tick 47,421. No other OVER line in the window: 7 in 10.
+- Seconds: 90 (the first table's sum of about 1.3 ms a tick on his root, 47,640 ticks, and the seating); bound 113.
+- Root: 1,797 MB before and after, within 5. If it is ended from outside it may leave its folder in /tmp (the first table MEASURED 14 MB so); then I say what it is and its MB before it goes.
+If the bound ends it, or the red is another red than this one, I stop the order there and say so in the mail.
+A MISS NAMED BEFORE THE BUILD, on PAPER.B6833 section 5: after the touch the body's step is `step - late`, so the clip's last `late` steps are not drawn, as rule (a) has it today with its 0 to 2 steps. With R2's 2 to 5 steps those are steps of the hand's way home (reach.ts lines 886 to 891 say what that was once: 207.3 mm in one tick, Donnie, seed 1987 tick 38,888, 5 steps left out). The form with no stacks mends it by leaving out steps on which nothing is held; with a stack in the hand that is not open. To carry the lateness past the clock's end, as a sip's steps home are carried, needs a line in src/scenes/men/drawn.ts: paper, yours to rule. I build R2 as the paper has it, and the row's window runs to tick 47,640 so that the end of Donnie's call is read. FORECAST: a wrist step over 60 mm at the end of a late push with R2, in this window: 5 in 10.
+GUARD: B6841 against my papers: nothing differs. Nothing is offered.
