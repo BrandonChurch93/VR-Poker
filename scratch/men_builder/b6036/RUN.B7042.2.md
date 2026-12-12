@@ -1,0 +1,19 @@
+RUN.B7042.2 — Vince's rise in his top up, a scratch trial: the type check and the two starts on 6f4e741c83df2d6e27dd3dccda3d0767a63099f7 (B7042 (2))
+Written 8:47 AM MT, Dec 12. Root 1793 MB free; the lowest any run read 1,779 MB. Words, sum and forecast first: FORECAST.B7042.1 at ee24a2c87df07332cce63a24c264c84dad6e9599. Scratch: not named by me, not offered, not laid; I call no bar MET.
+
+MISSES FIRST
+- M1 (better side, a miss of the forecast, kept): the forecast gave the ante's first steps after the top up "as his print" (54.2, 52.1, 53.7, 52.5, 52.5 mm). Read: 54.2, 52.1, 48.1, 46.8, 47.0, 47.1 mm. The first two are his; from the third the steps are shorter. By my reading, not a change of this trial: that ante (since 28,648, stamped 28,655, touch 28,668) is one of Vince's three held payments, his print is on the joined line 0743e0b4 and mine stands on the lift and the two trials under it; 48.1 mm is the longest held step my rail count read for him on 8e8ca908 at 7:42 AM. The steps of that ante on 8e8ca908 tick by tick are not in a print of mine: NOT READ.
+- M2 (0.1 mm, inside the 1.5 mm said): step 4 of the top up 47.4 mm (sum 47.3); the wrist on step 3 127.7 mm over the felt (sum 127.8).
+- No line reads over 60 mm. No reading on the worse side. No red. No start ended by its bound; none repeated.
+
+WHAT WAS RUN, MEASURED, one process at a time
+- The trial: 6f4e741c on scratch/men_builder-b7042-rise, over 8e8ca908, pushed and read back by ls-remote. src/scenes/men/reach.ts +29, -1; tests/men.heldpush.test.ts (my scratch row, not a test of record) +15, -14.
+- TYPE CHECK, npx tsc --noEmit -p ., 8:39:14 to 8:39:20 AM: exit 0, 0 lines.
+- START 1, tests/men.wrists60.test.ts, the whole file, 8:39:46 to 8:46:26 AM, bound 530 s: 398.49 s, 6 passed (6), exit 0, no OVER line. Root 1,793 before, lowest 1,779, 1,793 after. Its three MEASURED lines are my 8:20 AM print's on 8e8ca908 to the letter (diff 0 lines): Vince R 57.8 mm on all three nights, Vince L 58.6, 59.2, 59.1, Donnie's four as they were.
+- START 2, tests/men.heldpush.test.ts pointed at Vince's top up of seed 3, 8:46:35 to 8:47:03 AM, bound 120 s: 25.75 s, 1 passed (1), exit 0. Root 1,793, lowest 1,779, 1,793. Window 28,600 to 28,700, rough files, Vince alone drawn.
+  - The top up from tick 28,624, steps 0 to 5; the rise is laid on steps 1, 2, 3 and on no other (the reach gives a line back on those three alone).
+  - His right wrist's steps on ticks 28,628 to 28,644: 53.7, 56.0, 50.8, 47.4, 44.5 mm (sum 53.7, 56.0, 50.8, 47.3, 44.5); of them up 17.1, 25.2, 12.4, 2.7, 13.0 mm. The wrist 73.0, 90.1, 115.4, 127.7, 130.4, 143.3 mm over the felt on steps 0 to 5 (his print without the rise: 73.0, 85.4, 99.4, 114.5, 130.4, 143.3, STATED): the rise as drawn 4.7, 16.0, 13.2 mm.
+  - LONGEST in the window: Vince R 56.0 mm (tick 28,632, top up step 1 to step 2), 4.0 mm under 60 and 1.0 under my stop of 57.0; Vince L 5.7 mm. No OVER line.
+  - Pad points under the rail's drawn face: 0 of 229 on 33 of 33 ticks (28,620 to 28,652), rough and film (his cast without the rise, STATED: 65, 77, 38 of 229 on steps 1, 2, 3). Pad points under the felt inside the rail 0 of 229 on 33 of 33. The lowest pad point on steps 1, 2, 3: 7.3 mm over the felt at 505 mm out, 13.0 mm at 543 mm, 13.0 mm at 586 mm (the rail's top 12.0 and 1 mm).
+  - The ante cut in on 28,648 over the top up's step 5, where nothing was risen: its first step 54.2 mm, then 52.1, 48.1, 46.8, 47.0, 47.1 mm to the touch on 28,668.
+- WHAT IT IS NOT: one top up of one night read by my own tool; no cast of the first table's builder's; Vince's two top ups of seed 1987, the film files' wrist steps, the rest of the hand beside the pads, tests/men.reach-aftertopup.test.ts, tests/men.reach.test.ts, the rail count and every other row on 6f4e741c: NOT RUN.
