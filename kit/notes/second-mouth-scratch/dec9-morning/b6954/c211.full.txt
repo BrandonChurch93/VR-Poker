@@ -1,0 +1,61 @@
+c211: the copy's draw c208c: the lines of the still paired in their order, and each number that differs, by the words before it.
+/tmp/l99/c211.py:13: DeprecationWarning: 'maxsplit' is passed as positional argument
+  def after(s): return re.split(r'\d', s.split('HEAD', 1)[1], 1)[0].strip(' ),:')[:70]
+S. THE LINES OF THE STILL, paired in their order: base 3, trial 3, copy 3
+   line 1 of the still. The words after the path: copy "laugh's peak, close: upper row"; the same words on the base YES, on the trial YES
+   [still 1] the same as neither; of 22 numbers 3 differ from the base's, 3 from the trial's
+      ...ith paint alone, 17 shapes set); the dark over the tooth tops  >> 23 / 33 / 19
+      ... alone, 17 shapes set); the dark over the tooth tops 23 px in  >> 8 / 15 / 7
+      ... tooth at lum 90 or more; bar 0); above the outline's own top  >> 36 / 46 / 28
+   line 2 of the still. The words after the path: copy "laugh's peak, close: the page's count of the slits"; the same words on the base YES, on the trial YES
+   [still 2] the same as both; of 18 numbers 0 differ from the base's, 0 from the trial's
+   line 3 of the still. The words after the path: copy "laugh's peak, close: the ends of his upper row ("; the same words on the base YES, on the trial YES
+   [still 3] the same as neither; of 16 numbers 3 differ from the base's, 1 from the trial's
+      ...t each end against the middle third): light, lum of 255, left  >> 148.8 / 148.5 / 148.9
+      ...le third): light, lum of 255, left 148.8, right 125.9, middle  >> 179.6 / 179.5 / 179.6
+      ...d): light, lum of 255, left 148.8, right 125.9, middle 179.6:  >> 0.829 / 0.827 / 0.829
+N. THE OTHER PAIRED LINES WHERE THE COPY DIFFERS: each number that differs, the words before it, copy / base / trial
+   [[mouthpage] film inside on] the same as neither; of 43 numbers 3 differ from the base's, 3 from the trial's
+      ...gether with the px straight under the row's middle column) is  >> 3460 / 3467 / 3391
+      ...18; the row on x 132 to 263); the whole dark inside is hollow  >> 2673 / 2674 / 2670
+      ... tongue 516, another draw of his head 57, upper teeth 5, skin  >> 209 / 215 / 143
+   [[mouthpage] film fall into the corners on] the same as neither; of 19 numbers 5 differ from the base's, 2 from the trial's
+      ...] film fall into the corners on HEAD: light, lum of 255, left  >> 116.7 / 115.7 / 116.9
+      ... into the corners on HEAD: light, lum of 255, left 116.7 over  >> 156.9 / 157.1 / 156.9
+      ...ners on HEAD: light, lum of 255, left 116.7 over 156.9, right  >> 101.2 / 101 / 101.2
+      ...t, lum of 255, left 116.7 over 156.9, right 101.2 over 164.6:  >> 0.744 / 0.736 / 0.745
+      ...255, left 116.7 over 156.9, right 101.2 over 164.6: 0.744 and  >> 0.615 / 0.614 / 0.615
+   [[mouthpage] film teeth over lip on] the same as neither; of 62 numbers 24 differ from the base's, 21 from the trial's
+      ...the upper teeth a mean Lum of 170 over 2379 px, the lower lip  >> 152.5 / 151 / 153.8
+      ...ean Lum of 170 over 2379 px, the lower lip 152.5 in the box x  >> 184 / 181 / 183
+      ... of 170 over 2379 px, the lower lip 152.5 in the box x 184 to  >> 216 / 215 / 215
+      ... over 2379 px, the lower lip 152.5 in the box x 184 to 216, y  >> 161 / 161 / 162
+      ...ip 152.5 in the box x 184 to 216, y 161 to 178 (the opening x  >> 119 / 116 / 119
+      ...5 in the box x 184 to 216, y 161 to 178 (the opening x 119 to  >> 282 / 281 / 279
+      ...the box x 184 to 216, y 161 to 178 (the opening x 119 to 282,  >> 164 / 166 / 161
+      ...78 (the opening x 119 to 282, 164 px wide; the lip's top at y  >> 157 / 158 / 158
+      (17 more numbers that differ are left out; limit 8)
+   [[mouthpage] film lip's fall on] the same as neither; of 18 numbers 10 differ from the base's, 10 from the trial's
+      ...[mouthpage] film lip's fall on HEAD: the top band x  >> 184 / 181 / 183
+      ...[mouthpage] film lip's fall on HEAD: the top band x 184 to  >> 216 / 215 / 215
+      ...thpage] film lip's fall on HEAD: the top band x 184 to 216, y  >> 159 / 160 / 160
+      ... film lip's fall on HEAD: the top band x 184 to 216, y 159 to  >> 166 / 167 / 167
+      ...EAD: the top band x 184 to 216, y 159 to 166 at a mean Lum of  >> 163.7 / 160.7 / 165
+      ...84 to 216, y 159 to 166 at a mean Lum of 163.7 over the box x  >> 184 / 181 / 183
+      ...16, y 159 to 166 at a mean Lum of 163.7 over the box x 184 to  >> 216 / 215 / 215
+      ...59 to 166 at a mean Lum of 163.7 over the box x 184 to 216, y  >> 161 / 161 / 162
+      (3 more numbers that differ are left out; limit 8)
+   [[mouthpage] film taper on] the same as the base's alone; of 18 numbers 0 differ from the base's, 2 from the trial's
+      ...EAD: the row as lit on x 133 to 262, a tenth 13 columns: left  >> 13.8 / 13.8 / 13.7
+      ...enth 13 columns: left 13.8 px, right 13.7 px, middle 20.5 px:  >> 0.673 / 0.673 / 0.668
+   [[mouthpage] film corners on] the same as neither; of 43 numbers 7 differ from the base's, 2 from the trial's
+      ...on HEAD: the row as lit (Lum over 100, green over 0.7 of red,  >> 2219 / 2220 / 2218
+      ...2 to 263); the dark (Lum under 70) outward of its ends 12 and  >> 16 / 15 / 16
+      ...(Lum under 70) outward of its ends 12 and 16 px of a mouth of  >> 158 / 157 / 158
+      ...ward of its ends 12 and 16 px of a mouth of 158 px: 0.076 and  >> 0.101 / 0.096 / 0.101
+      ... each within 0.04; the copy 15.5 and 27 px of 160.5); the row  >> 0.823 / 0.828 / 0.823
+      ...s by the dark cut, left and right: 12 and 15 px at 60, 12 and  >> 16 / 15 / 16
+      ...eft and right: 12 and 15 px at 60, 12 and 16 px at 70, 12 and  >> 16 / 15 / 19
+Read only. No line changed. Nothing started of the game's. Nothing deleted. It meets nothing. SECONDS: 0
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
