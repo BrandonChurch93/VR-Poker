@@ -6478,3 +6478,26 @@ his_laughs_peak_x_minus_45_to_minus_20.json, ..._x_minus_20_to_20
   points moved and 110 over 20 degrees.
 - LE2 (a GUESS from the SH read): the two end parts together hold
   over half of the 110.
+
+### Read LE, run 10:09 PM MT, written 10:09 PM MT
+
+MEASURED by HIS reader shape_normals.py (not changed) on the scratch
+13409779, NOT FITTED, at his laugh's peak; records b6437/b6776_
+scratch_film_13409779_his_reader_shape_normals_at_his_laughs_peak_x_
+minus_45_to_minus_20.json, ..._x_minus_20_to_20.json and ..._x_20_
+to_45.json. Heads read back: ecafd11e, 0ede6f9a, scratch 13409779.
+No draw; nothing made. Read against his records in this: the reader
+is his.
+
+| part of the lips' band by x, mm | points moved | over 10 | over 20 | over 30 | mean | largest |
+|---|---|---|---|---|---|---|
+| -45 to -20 (his right end) | 256 | 98 | 42 | 24 | 14.18 | 96.6 |
+| -20 to 20 (the middle) | 294 | 84 | 41 | 15 | 9.09 | 58.7 |
+| 20 to 45 (his left end) | 249 | 112 | 27 | 15 | 11.65 | 89.2 |
+
+- LE1 HELD (a CHECK): the parts sum to 799 moved and 110 over 20.
+- LE2 HELD (a GUESS): the two ends hold 69 of the 110 (62.7 in
+  100, by a line of my own); the middle 41.
+- No part reads a mean of 5 or less: the least is the middle's
+  9.09. Why: NOT READ.
+- Tally: 439 cells, 106 not held, 4 not judged.

@@ -1387,6 +1387,16 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   alone turns no part of that row. STATED from those lines; no test
   run. Nothing MET.
 
+125. Added 10:09 PM MT: where the 110 points over 20 at his laugh's
+  peak lie on the scratch NOT FITTED, by HIS reader shape_normals.py
+  (not changed), the lips' band cut in three by x (records b6437/
+  b6776_scratch_film_13409779_his_reader_shape_normals_at_his_
+  laughs_peak_x_*.json). LE1, LE2 held: his right end 42 of 256
+  (mean 14.18), the middle 41 of 294 (9.09), his left end 27 of 249
+  (11.65). No part reads a mean of 5 or less. Why: NOT READ. Nothing
+  MET.
+- Tally: 439 cells, 106 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

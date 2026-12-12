@@ -2465,3 +2465,9 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   bar 5, 5). Lesson again: rg my OWN records by content before
   "NOT READ". Also: a ls of b6437 printed too much a third time;
   pipe every ls of it through wc or head.
+
+- 10:09 PM MT Dec 11: LE read done (his reader, the laugh's peak on the
+  scratch cut in three by x; records b6437/b6776_*). Forecasts 439
+  cells, 106 not held, 4 not judged. One page items 122 to 125. The
+  10:08 PM draft of the mail was NOT sent (held to the 25 minutes);
+  a fuller one goes at about 10:18 PM.
