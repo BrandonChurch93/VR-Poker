@@ -3859,3 +3859,19 @@ my own words of the mails; not copied here.)
   what calls faceAt). To be item 237. Mail promised 10:15 AM.
 - A START NEEDS A RULING THAT NAMES IT (B7063 (1)); none does;
   none is running.
+
+## Item 237 written, 9:45 AM MT Dec 12 (by file, no start)
+
+- Item 237 is in both papers: by the files Donnie's body.puff
+  and body.brow are his ACTION'S keys (man.ts lines 323 to
+  342; pose.ts). The brow is never under 0 (pose.ts line
+  601): browUpMix only. The action `laugh` holds no brow and
+  no puff key, so under it both are 0; but a laugh row can
+  stand under an action of the game when he is held
+  (system.ts lines 840 to 858), and 8 actions hold a brow key
+  (0.3 to 0.6). `puff his cigar` is not of his business.
+  NOT READ: another road to the puff; on which of his 11 rows
+  he is held.
+- A reading of WHERE, not of why. No start run; none granted
+  (B7063 (1)). Free on / 2950 MB. Next item 238; next read OS.
+  Mail due 10:15 AM.

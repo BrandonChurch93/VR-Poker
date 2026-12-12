@@ -5383,6 +5383,53 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   reading of WHERE, not of why. No cause supposed. Nothing MET;
   no set picked or offered.
 - Tally: 816 cells, 185 not held, 5 not judged.
+237. Added 9:45 AM MT Dec 12: by file, no start: what hands
+  Donnie's puff and brow to the face.
+  What hands Donnie's puff and brow to the face, and under
+  which action of his body a laugh stands. BY FILE, NO START,
+  NO FORECAST; no cell is counted. The join's tree /tmp/w/j3
+  (0743e0b4e) read only: src/scenes/donnie/built/man.ts lines
+  323 to 342; src/scenes/sal/puppet/pose.ts lines 326 to 334,
+  558, 568, 600 to 602, 669 to 694; src/scenes/sal/puppet/
+  actions.ts (the lines with `brow:` and `puff:`; lines 568 to
+  603, 661 to 683); src/scenes/donnie/character.ts lines 20 to
+  28; src/scenes/sal/puppet/system.ts lines 402 to 411, 757 to
+  782, 840 to 858.
+  - (1) THE ROAD: his man.ts hands faceAt body.puff, body.smile
+    and body.brow from faceBodyOf (lines 323, 334 to 337),
+    which reads poseOf at the face's step. There the three are
+    the ACTION'S keys at the tick, each from 0 at the action's
+    start to 0 at its end (pose.ts lines 326 to 334, 558).
+  - (2) THE BROW IS NEVER UNDER 0: pose.ts line 601 keeps it
+    inside 0 to 1, so of live.ts's two brow mixes only
+    browUpMix (browInnerUp, browOuterUp L, R at 0.6) can come
+    by the body; browDownMix cannot.
+  - (3) WHICH ACTIONS HOLD A BROW KEY (8 lines of actions.ts):
+    call for the cards 0.6; read a hand 0.3; offer the keys
+    hand 0.6; nudge 0.5; look at his cards 0.3; ask for cards
+    0.4; show his cards 0.4; lean in 0.5. A PUFF KEY (5 lines):
+    puff his cigar alone, and Donnie's business list
+    (character.ts lines 21 to 28) does not name it.
+  - (4) THE ACTION `laugh` (actions.ts lines 568 to 603) holds
+    NO brow key and NO puff key: under it body.brow and
+    body.puff are 0.
+  - (5) BUT A LAUGH ROW NEED NOT STAND UNDER THAT ACTION:
+    system.ts starts `laugh` with a row said for it (lines 757
+    to 781) or by a row's beats (lines 840 to 858) only when
+    he is NOT held; held by a must, a queue, a wait or an
+    action of the game, the laugh is laid over his rest (the
+    file's own note, lines 846 to 848, names Donnie, D1.r02).
+    Then the action under the laugh can be one of (3)'s.
+  So, by the files: on a laugh row under the action `laugh`
+  the body adds no brow and no puff; under an action of the
+  game it can add up to 0.6 of browUpMix (0.36 on the three
+  brow names, which are names of the join's face). No puff
+  comes to Donnie by his own business. The temper and the
+  tells stay the night's (item 236). NOT READ: whether another
+  road starts `puff his cigar` for him; on which of his 11
+  rows he is held. This is a reading of WHERE, not of why. No
+  cause supposed. Nothing MET; no set picked or offered.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
