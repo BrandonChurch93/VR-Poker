@@ -1,0 +1,60 @@
+vince vince.action.top-up-his-money.1: 26 steps, lines 850 to 875 of arms.json; chain hips spine_1 spine_2 chest shoulder_L upper_arm_L forearm_L shoulder_R upper_arm_R forearm_R
+PRINT h.s1987.VinceAnte.out.txt: clip drawn on 24 ticks, 68312 to 68335; steps drawn [0, 1, 2, 3, 4, 5]; ticks a step [4]; hand_R the same on every tick of a step: True
+PRINT h.s1987.VinceCall.out.txt: clip drawn on 24 ticks, 93680 to 93703; steps drawn [0, 1, 2, 3, 4, 5]; ticks a step [4]; hand_R the same on every tick of a step: True
+FIT the body: turned 86.94 deg about the plumb line, shift -851.2 -6.5 -7.2 mm; the reckoned right wrist lies on the drawn hand_R of the 12 drawn steps of the prints within 11.11 mm at the worst
+RIGHT wrist: step line | in the world mm | flat from the middle line | over the felt top 740 | step mm | drawn hand_R (tick) | the skins on its plumb line
+ 0  850 |  -643.5   810.2   173.3 |  666.4 |   +70.2 |       | -632.4 807.2 180.0 (68312); -635.9 807.9 184.4 (93680) | rough none not between || film none not between
+ 1  851 |  -657.0   823.6   130.8 |  669.9 |   +83.6 |  46.5 | -648.6 820.0 132.2 (68316); -651.7 820.9 137.0 (93684) | rough none not between || film none not between
+ 2  852 |  -670.6   836.9    88.4 |  676.4 |   +96.9 |  46.5 | -666.2 834.4 85.5 (68320); -668.5 835.5 90.5 (93688) | rough none not between || film none not between
+ 3  853 |  -684.2   850.2    45.9 |  685.7 |  +110.2 |  46.5 | -685.1 849.9 40.1 (68324); -686.4 851.2 45.2 (93692) | rough none not between || film none not between
+ 4  854 |  -697.8   863.6     3.5 |  697.8 |  +123.6 |  46.5 | -705.3 866.4 -3.9 (68328); -705.3 867.8 1.0 (93696) | rough none not between || film none not between
+ 5  855 |  -711.4   876.9   -39.0 |  712.5 |  +136.9 |  46.5 | -722.5 879.9 -45.3 (68332); -721.1 881.5 -40.7 (93700) | rough none not between || film none not between
+ 6  856 |  -718.2   883.6   -60.2 |  720.7 |  +143.6 |  23.3 | - | rough none not between || film none not between
+ 7  857 |  -718.2   883.6   -60.2 |  720.7 |  +143.6 |   0.0 | - | rough none not between || film none not between
+ 8  858 |  -718.2   883.6   -60.2 |  720.7 |  +143.6 |   0.0 | - | rough none not between || film none not between
+ 9  859 |  -718.2   883.6   -60.2 |  720.7 |  +143.6 |   0.0 | - | rough none not between || film none not between
+10  860 |  -679.7   870.2   -31.4 |  680.4 |  +130.2 |  49.9 | - | rough none not between || film none not between
+11  861 |  -641.1   856.9    -2.7 |  641.1 |  +116.9 |  49.9 | - | rough none not between || film none not between
+12  862 |  -602.6   843.5    26.1 |  603.2 |  +103.5 |  49.9 | - | rough none not between || film none not between
+13  863 |  -560.8   830.3    34.6 |  561.8 |   +90.3 |  44.7 | - | rough R 751.4 T 703.0 T 646.9 not between || film R 751.8 T 703.0 T 646.7 not between
+14  864 |  -518.9   817.1    43.1 |  520.7 |   +77.1 |  44.7 | - | rough R 744.0 T 725.9 T 616.0 not between || film R 744.1 T 726.0 T 616.0 not between
+15  865 |  -480.4   805.2    52.8 |  483.3 |   +65.2 |  41.5 | - | rough F 739.7 T 616.0 not between || film F 740.0 T 616.0 not between
+16  866 |  -475.9   807.4    73.1 |  481.5 |   +67.4 |  20.8 | - | rough F 739.7 T 616.0 not between || film F 740.0 T 616.0 not between
+17  867 |  -475.9   807.4    73.1 |  481.5 |   +67.4 |   0.0 | - | rough F 739.7 T 616.0 not between || film F 740.0 T 616.0 not between
+18  868 |  -475.9   807.4    73.1 |  481.5 |   +67.4 |   0.0 | - | rough F 739.7 T 616.0 not between || film F 740.0 T 616.0 not between
+19  869 |  -475.9   807.4    73.1 |  481.5 |   +67.4 |   0.0 | - | rough F 739.7 T 616.0 not between || film F 740.0 T 616.0 not between
+20  870 |  -474.4   800.1    79.4 |  481.0 |   +60.1 |   9.8 | - | rough F 739.8 T 616.0 not between || film F 740.0 T 616.0 not between
+21  871 |  -495.6   794.4   100.4 |  505.7 |   +54.4 |  30.4 | - | rough F 739.2 T 616.0 not between || film F 739.7 T 616.0 not between
+22  872 |  -535.9   797.1   127.3 |  550.8 |   +57.1 |  48.5 | - | rough P 752.7 R 752.0 T 708.9 T 641.7 not between || film P 752.8 R 752.0 T 709.2 T 641.5 not between
+23  873 |  -576.2   799.7   154.2 |  596.5 |   +59.7 |  48.5 | - | rough P 739.4 R 739.0 R 716.2 P 712.4 not between || film P 740.6 R 739.8 R 713.8 P 712.5 not between
+24  874 |  -616.5   802.3   181.1 |  642.6 |   +62.3 |  48.5 | - | rough none not between || film none not between
+25  875 |  -636.7   803.5   194.5 |  665.7 |   +63.5 |  24.3 | - | rough none not between || film none not between
+LEFT wrist: step line | in the world mm | flat from the middle line | over the felt top 740 | step mm | drawn hand_R (tick) | the skins on its plumb line
+ 0  850 |  -564.1   853.6  -132.1 |  579.4 |  +113.6 |       | - | rough P 750.9 R 749.1 R 701.3 T 701.1 T 653.1 not between || film P 751.0 R 749.7 T 701.1 R 701.0 T 653.0 not between
+ 1  851 |  -564.1   853.5  -132.1 |  579.4 |  +113.5 |   0.0 | - | rough P 750.9 R 749.1 R 701.3 T 701.1 T 653.1 not between || film P 751.0 R 749.7 T 701.1 R 701.0 T 653.0 not between
+ 2  852 |  -564.1   853.6  -132.1 |  579.4 |  +113.6 |   0.0 | - | rough P 750.9 R 749.1 R 701.3 T 701.1 T 653.1 not between || film P 751.0 R 749.7 T 701.1 R 701.0 T 653.0 not between
+ 3  853 |  -564.1   853.5  -132.1 |  579.4 |  +113.5 |   0.0 | - | rough P 750.9 R 749.1 R 701.3 T 701.1 T 653.1 not between || film P 751.0 R 749.7 T 701.1 R 701.0 T 653.0 not between
+ 4  854 |  -564.1   853.6  -132.1 |  579.4 |  +113.6 |   0.0 | - | rough P 750.9 R 749.1 R 701.3 T 701.1 T 653.1 not between || film P 751.0 R 749.7 T 701.1 R 701.0 T 653.0 not between
+ 5  855 |  -564.1   853.5  -132.1 |  579.4 |  +113.5 |   0.0 | - | rough P 750.9 R 749.1 R 701.3 T 701.1 T 653.1 not between || film P 751.0 R 749.7 T 701.1 R 701.0 T 653.0 not between
+ 6  856 |  -564.1   853.5  -132.1 |  579.4 |  +113.5 |   0.0 | - | rough P 750.9 R 749.1 R 701.3 T 701.1 T 653.1 not between || film P 751.0 R 749.7 T 701.1 R 701.0 T 653.0 not between
+ 7  857 |  -564.1   853.5  -132.1 |  579.4 |  +113.5 |   0.0 | - | rough P 750.9 R 749.1 R 701.3 T 701.1 T 653.1 not between || film P 751.0 R 749.7 T 701.1 R 701.0 T 653.0 not between
+ 8  858 |  -564.1   853.5  -132.1 |  579.4 |  +113.5 |   0.0 | - | rough P 750.9 R 749.1 R 701.3 T 701.1 T 653.1 not between || film P 751.0 R 749.7 T 701.1 R 701.0 T 653.0 not between
+ 9  859 |  -564.1   853.5  -132.1 |  579.4 |  +113.5 |   0.0 | - | rough P 750.9 R 749.1 R 701.3 T 701.1 T 653.1 not between || film P 751.0 R 749.7 T 701.1 R 701.0 T 653.0 not between
+10  860 |  -564.1   853.5  -132.1 |  579.4 |  +113.5 |   0.0 | - | rough P 750.9 R 749.1 R 701.3 T 701.1 T 653.1 not between || film P 751.0 R 749.7 T 701.1 R 701.0 T 653.0 not between
+11  861 |  -564.1   853.6  -132.1 |  579.4 |  +113.6 |   0.0 | - | rough P 750.9 R 749.1 R 701.3 T 701.1 T 653.1 not between || film P 751.0 R 749.7 T 701.1 R 701.0 T 653.0 not between
+12  862 |  -564.1   853.6  -132.1 |  579.4 |  +113.6 |   0.0 | - | rough P 750.9 R 749.1 R 701.3 T 701.1 T 653.1 not between || film P 751.0 R 749.7 T 701.1 R 701.0 T 653.0 not between
+13  863 |  -564.1   853.6  -132.1 |  579.4 |  +113.6 |   0.0 | - | rough P 750.9 R 749.1 R 701.3 T 701.1 T 653.1 not between || film P 751.0 R 749.7 T 701.1 R 701.0 T 653.0 not between
+14  864 |  -564.1   853.6  -132.1 |  579.4 |  +113.6 |   0.0 | - | rough P 750.9 R 749.1 R 701.3 T 701.1 T 653.1 not between || film P 751.0 R 749.7 T 701.1 R 701.0 T 653.0 not between
+15  865 |  -564.1   853.6  -132.1 |  579.4 |  +113.6 |   0.0 | - | rough P 750.9 R 749.1 R 701.3 T 701.1 T 653.1 not between || film P 751.0 R 749.7 T 701.1 R 701.0 T 653.0 not between
+16  866 |  -564.1   853.6  -132.1 |  579.4 |  +113.6 |   0.0 | - | rough P 750.9 R 749.1 R 701.3 T 701.1 T 653.1 not between || film P 751.0 R 749.7 T 701.1 R 701.0 T 653.0 not between
+17  867 |  -564.1   853.6  -132.1 |  579.4 |  +113.6 |   0.0 | - | rough P 750.9 R 749.1 R 701.3 T 701.1 T 653.1 not between || film P 751.0 R 749.7 T 701.1 R 701.0 T 653.0 not between
+18  868 |  -564.1   853.6  -132.1 |  579.4 |  +113.6 |   0.0 | - | rough P 750.9 R 749.1 R 701.3 T 701.1 T 653.1 not between || film P 751.0 R 749.7 T 701.1 R 701.0 T 653.0 not between
+19  869 |  -564.1   853.6  -132.1 |  579.4 |  +113.6 |   0.0 | - | rough P 750.9 R 749.1 R 701.3 T 701.1 T 653.1 not between || film P 751.0 R 749.7 T 701.1 R 701.0 T 653.0 not between
+20  870 |  -564.1   853.6  -132.1 |  579.4 |  +113.6 |   0.0 | - | rough P 750.9 R 749.1 R 701.3 T 701.1 T 653.1 not between || film P 751.0 R 749.7 T 701.1 R 701.0 T 653.0 not between
+21  871 |  -564.1   853.6  -132.1 |  579.4 |  +113.6 |   0.0 | - | rough P 750.9 R 749.1 R 701.3 T 701.1 T 653.1 not between || film P 751.0 R 749.7 T 701.1 R 701.0 T 653.0 not between
+22  872 |  -564.1   853.6  -132.1 |  579.4 |  +113.6 |   0.0 | - | rough P 750.9 R 749.1 R 701.3 T 701.1 T 653.1 not between || film P 751.0 R 749.7 T 701.1 R 701.0 T 653.0 not between
+23  873 |  -564.1   853.6  -132.1 |  579.4 |  +113.6 |   0.0 | - | rough P 750.9 R 749.1 R 701.3 T 701.1 T 653.1 not between || film P 751.0 R 749.7 T 701.1 R 701.0 T 653.0 not between
+24  874 |  -564.1   853.6  -132.1 |  579.4 |  +113.6 |   0.0 | - | rough P 750.9 R 749.1 R 701.3 T 701.1 T 653.1 not between || film P 751.0 R 749.7 T 701.1 R 701.0 T 653.0 not between
+25  875 |  -564.1   853.5  -132.1 |  579.4 |  +113.5 |   0.0 | - | rough P 750.9 R 749.1 R 701.3 T 701.1 T 653.1 not between || film P 751.0 R 749.7 T 701.1 R 701.0 T 653.0 not between
+each bone: the angle (deg) of its own turn from step 0 to the step where the right wrist is lowest (step 21)
+hips (numbers 1 to 4) 0.6; spine_1 (numbers 5 to 8) 1.1; spine_2 (numbers 9 to 12) 1.1; chest (numbers 13 to 16) 0.9; shoulder_L (numbers 17 to 20) 0.0; upper_arm_L (numbers 21 to 24) 2.2; forearm_L (numbers 25 to 28) 6.1; shoulder_R (numbers 29 to 32) 0.0; upper_arm_R (numbers 33 to 36) 40.6; forearm_R (numbers 37 to 40) 64.3

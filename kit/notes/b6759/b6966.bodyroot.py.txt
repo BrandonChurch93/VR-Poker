@@ -1,0 +1,10 @@
+# bodyroot.py <body.glb> : B6966 (2). By file. The nodes from the scene's root down to the bone "hips": each one's own place, turn, scale.
+import sys, json, struct
+b = open(sys.argv[1], 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; J = json.loads(b[20:20+n]); N = J['nodes']
+par = {}
+for i, x in enumerate(N):
+    for c in x.get('children', []): par[c] = i
+h = next(i for i, x in enumerate(N) if x.get('name') == 'hips'); path = [h]
+while path[-1] in par: path.append(par[path[-1]])
+print('scene roots', J['scenes'][J.get('scene', 0)]['nodes'], 'animations', len(J.get('animations', [])))
+for i in reversed(path): x = N[i]; print('node %d %-22s t %s r %s s %s%s' % (i, x.get('name'), x.get('translation'), x.get('rotation'), x.get('scale'), ' matrix ' + str(x.get('matrix')) if 'matrix' in x else ''))

@@ -1,0 +1,22 @@
+# seat2.py: B6966 (2), the second road. By file. Vince's right wrist of every step with the body laid at his seat by the files
+# (src/scenes/vince/built/man.ts lines 730 to 732: root at the seat, turned to the table), against the prints' drawn hand_R, and
+# the fit to each print alone.
+import sys, json, re, numpy as np
+exec(open('/dev/shm/b6966/fk2.py').read().split("w = [wrists(s) for s in S]")[0].replace("man, clip, prints = sys.argv[1], sys.argv[2], sys.argv[3:]", "man, clip, prints = 'vince', 'vince.action.top-up-his-money.1', ['/dev/shm/b6759/h.s1987.VinceAnte.out.txt', '/dev/shm/b6759/h.s1987.VinceCall.out.txt']"))
+PPM, C = float(sys.argv[1]), (float(sys.argv[2]), float(sys.argv[3])); px = (308.0, 799.5); sx, sz = (px[0] - C[0]) / PPM * 1000, (px[1] - C[1]) / PPM * 1000
+fx, fz = -sx, -sz; n = np.hypot(fx, fz); fx, fz = fx / n, fz / n; th = np.arctan2(fx, fz); c, s = np.cos(th), np.sin(th); R = np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+print('seat by the files: %.1f 0.0 %.1f mm, turned %.2f deg' % (sx, sz, np.degrees(th)))
+wr = [R @ wrists(st)[1] + np.array([sx, 0, sz]) for st in S]
+for pf in prints:
+    seen = {}
+    for l in open(pf):
+        m = re.match(r'ZZW (\d+) \w+ (.*?) since (\d+).*\| drawn (\S+) step (\d+) \| hand_R ([-\d.]+) ([-\d.]+) ([-\d.]+)', l)
+        if m and m.group(4) == clip: seen.setdefault(int(m.group(5)), np.array([float(m.group(6)), float(m.group(7)), float(m.group(8))]))
+    print(pf.split('/')[-1] + ': drawn hand_R less the wrist by the files, mm (x y z | length): ' + '; '.join('step %d: %+.1f %+.1f %+.1f | %.1f' % (k, *(v - wr[k]), np.linalg.norm(v - wr[k])) for k, v in sorted(seen.items())))
+    A = np.array([wrists(S[k])[1] for k in sorted(seen)]); B = np.array([seen[k] for k in sorted(seen)]); best = None
+    for t2 in np.radians(np.arange(60, 120, 0.02)):
+        c2, s2 = np.cos(t2), np.sin(t2); R2 = np.array([[c2, 0, s2], [0, 1, 0], [-s2, 0, c2]]); Q = A @ R2.T; t = (B - Q).mean(0); e = np.abs(Q + t - B).max()
+        if best is None or e < best[0]: best = (e, t2, t)
+    print('  fit to this print alone: turned %.2f deg, shift %.1f %.1f %.1f, within %.2f mm at the worst' % (np.degrees(best[1]), *best[2], best[0]))
+print('by the files, the right wrist: step | flat from the middle line | over the felt top 740'); print('; '.join('%d: %.1f / %+.1f' % (k, np.hypot(g[0], g[2]), g[1] - 740) for k, g in enumerate(wr)))
+print('lowest: step %d, %+.1f mm over the felt top at %.1f mm; steps with the wrist inside 600 mm: %s; under 740.0: %s' % (int(np.argmin([g[1] for g in wr])), min(g[1] for g in wr) - 740, np.hypot(*wr[int(np.argmin([g[1] for g in wr]))][[0, 2]]), [k for k, g in enumerate(wr) if np.hypot(g[0], g[2]) < 600], [k for k, g in enumerate(wr) if g[1] < 740]))

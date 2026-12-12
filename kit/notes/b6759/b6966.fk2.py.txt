@@ -1,0 +1,59 @@
+# fk2.py <man> <clip> <print> [<print> ...]: B6966 (2). By file. A man's two wrists through every step of a clip, reckoned
+# from src/scenes/<man>/built/arms.json alone, laid on the prints' drawn hand_R of the steps drawn (one turn about the plumb
+# line, one shift), then each step's wrist on the plumb line of the built table's skins (rough and film).
+import sys, json, re, numpy as np
+man, clip, prints = sys.argv[1], sys.argv[2], sys.argv[3:]
+a = json.load(open('/home/user/wt/src/scenes/%s/built/arms.json' % man)); ch = a['chain']; S = a['turns'][clip]; NB = len(ch['bones'])
+lines = open('/home/user/wt/src/scenes/%s/built/arms.json' % man).read().split('\n'); L0 = next(i for i, l in enumerate(lines, 1) if '"%s"' % clip in l) + 1
+def qm(p, q): x1, y1, z1, w1 = p; x2, y2, z2, w2 = q; return np.array([w1*x2+x1*w2+y1*z2-z1*y2, w1*y2-x1*z2+y1*w2+z1*x2, w1*z2+x1*y2-y1*x2+z1*w2, w1*w2-x1*x2-y1*y2-z1*z2])
+def rot(q, v): x, y, z, w = q; u = np.array([x, y, z]); return v + 2 * np.cross(u, np.cross(u, v) + w * v)
+def wrists(step):
+    q = [np.array(step[4*i:4*i+4], float) for i in range(NB)]; q = [x / np.linalg.norm(x) for x in q]; W = []; P = []
+    for i in range(NB):
+        p = ch['parent'][i]
+        if p < 0: W.append(q[i]); P.append(np.array(ch['at'][i], float))
+        else: P.append(P[p] + rot(W[p], np.array(ch['at'][i], float))); W.append(qm(W[p], q[i]))
+    return [(P[h['parent']] + rot(W[h['parent']], np.array(h['at'], float))) * 1000 for h in ch['hands']]
+w = [wrists(s) for s in S]; wl = [x[0] for x in w]; wr = [x[1] for x in w]
+print('%s %s: %d steps, lines %d to %d of arms.json; chain %s' % (man, clip, len(S), L0, L0 + len(S) - 1, ' '.join(ch['bones'])))
+H = {}; A = []; B = []
+for pf in prints:
+    seen = {}
+    for l in open(pf):
+        m = re.match(r'ZZW (\d+) \w+ (.*?) since (\d+).*\| drawn (\S+) step (\d+) \| hand_R ([-\d.]+) ([-\d.]+) ([-\d.]+)', l)
+        if m and m.group(4) == clip: seen.setdefault(int(m.group(5)), []).append((int(m.group(1)), np.array([float(m.group(6)), float(m.group(7)), float(m.group(8))])))
+    print('PRINT %s: clip drawn on %d ticks, %d to %d; steps drawn %s; ticks a step %s; hand_R the same on every tick of a step: %s' % (pf.split('/')[-1], sum(len(v) for v in seen.values()), min(v[0][0] for v in seen.values()), max(v[-1][0] for v in seen.values()), sorted(seen), sorted(set(len(v) for v in seen.values())), all(np.abs(x[1] - v[0][1]).max() < 0.05 for v in seen.values() for x in v)))
+    for k, v in seen.items(): A.append(wr[k]); B.append(v[0][1]); H.setdefault(k, []).append(v[0])
+A = np.array(A); B = np.array(B); best = None
+for th in np.radians(np.arange(-180, 180, 0.02)):
+    c, s = np.cos(th), np.sin(th); R = np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]]); Q = A @ R.T; t = (B - Q).mean(0); e = np.abs(Q + t - B).max()
+    if best is None or e < best[0]: best = (e, th, t, R)
+e, th, t, R = best
+print('FIT the body: turned %.2f deg about the plumb line, shift %.1f %.1f %.1f mm; the reckoned right wrist lies on the drawn hand_R of the %d drawn steps of the prints within %.2f mm at the worst' % (np.degrees(th), t[0], t[1], t[2], len(A), e))
+ALL = ['table.felt', 'table.rail', 'table.rail.tape', 'table.table']; NM = {'table.felt': 'F', 'table.rail': 'R', 'table.rail.tape': 'P', 'table.table': 'T'}
+def plumb(T, K, x, z):
+    A_, B_, C_ = T[:, 0], T[:, 1], T[:, 2]
+    d = (B_[:, 2] - C_[:, 2]) * (A_[:, 0] - C_[:, 0]) + (C_[:, 0] - B_[:, 0]) * (A_[:, 2] - C_[:, 2])
+    with np.errstate(divide='ignore', invalid='ignore'):
+        l1 = ((B_[:, 2] - C_[:, 2]) * (x - C_[:, 0]) + (C_[:, 0] - B_[:, 0]) * (z - C_[:, 2])) / d
+        l2 = ((C_[:, 2] - A_[:, 2]) * (x - C_[:, 0]) + (A_[:, 0] - C_[:, 0]) * (z - C_[:, 2])) / d
+        l3 = 1 - l1 - l2; ok = (np.abs(d) > 1e-14) & (l1 >= 0) & (l2 >= 0) & (l3 >= 0)
+    y = (l1[ok] * A_[ok, 1] + l2[ok] * B_[ok, 1] + l3[ok] * C_[ok, 1]) * 1000; o = np.argsort(-y); return y[o], K[ok][o]
+Ts = {}
+for f in ('rough', 'film'):
+    D = np.load('/dev/shm/b6950/table.%s.glb.npz' % f); k = np.isin(D['names'], ALL); Ts[f] = (D['T'][k], np.array([NM[n] for n in D['names'][k]]))
+def among(g):
+    out = []
+    for f in ('rough', 'film'):
+        h, k = plumb(*Ts[f], g[0] / 1000, g[2] / 1000)
+        out.append('%s %s %s' % (f, ' '.join('%s %.1f' % (kk, yy) for yy, kk in zip(h, k)) or 'none', 'BETWEEN' if len(h) and h[-1] < g[1] < h[0] else 'not between'))
+    return ' || '.join(out)
+for nm, ws in (('RIGHT wrist', wr), ('LEFT wrist', wl)):
+    print('%s: step line | in the world mm | flat from the middle line | over the felt top 740 | step mm | drawn hand_R (tick) | the skins on its plumb line' % nm); prev = None
+    for k, v in enumerate(ws):
+        g = R @ v + t; st = '' if prev is None else '%.1f' % np.linalg.norm(g - prev); prev = g
+        print('%2d %4d | %7.1f %7.1f %7.1f | %6.1f | %+7.1f | %5s | %s | %s' % (k, L0 + k, g[0], g[1], g[2], np.hypot(g[0], g[2]), g[1] - 740, st, ('; '.join('%.1f %.1f %.1f (%d)' % (x[1][0], x[1][1], x[1][2], x[0]) for x in H[k]) if k in H and nm[0] == 'R' else '-'), among(g)))
+low = int(np.argmin([x[1] for x in wr]))
+def ang(p, q): p = np.array(p, float); q = np.array(q, float); d = abs(np.dot(p, q) / np.linalg.norm(p) / np.linalg.norm(q)); return np.degrees(2 * np.arccos(min(1, d)))
+print('each bone: the angle (deg) of its own turn from step 0 to the step where the right wrist is lowest (step %d)' % low)
+print('; '.join('%s (numbers %d to %d) %.1f' % (b, 4*i+1, 4*i+4, ang(S[0][4*i:4*i+4], S[low][4*i:4*i+4])) for i, b in enumerate(ch['bones'])))

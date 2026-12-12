@@ -2271,3 +2271,68 @@ one by file.
       every tick of his top up (6 in 10).
 - No start. A line that reads otherwise is said first with both numbers. Nothing is called MET; nothing is
   mended, named, offered or laid.
+
+### 41.2 (B6966 (2)): Vince's top-up clip by the same sum. READ. By python and by file, no start
+FALLEN FIRST, with both numbers:
+- (a) FELL. Forecast: the reckoned wrist on the drawn hand_R within 1.0 mm. Read: 11.11 mm at the worst over
+  the two prints together (9.79 mm and 8.77 mm on each alone). With the body laid by the files at his seat the
+  drawn hand_R stands off the clip's wrist by 18.3 and 19.8 mm at step 0, 15.0 and 15.5 at step 1, 11.8 and
+  11.2 at step 2, 8.5 and 6.8 at step 3, 6.1 and 2.2 at step 4, 5.9 and 1.8 at step 5. So Vince's drawn hand
+  on his top up is NOT the clip's file alone on these ticks. No cause is named. (Donnie's lay within 0.38 mm.)
+- (c) FELL. Forecast: the fitted body within 10 mm and 1 degree of his seat. Read: fit turned 86.94 deg at
+  -851.2 -6.5 -7.2 mm; his seat by the files -859.1 0.0 -1.8 mm, turned 89.88 deg: 11.6 mm and 2.94 deg off.
+  The fit is of a hand that is not the clip alone (line (a)), so the fit is set aside and the sums below are
+  given by the files' seat, with the fit's beside them.
+- (d) FELL. Forecast: on one or more steps the wrist under the felt's top. Read: 0 of 26 steps. The lowest is
+  step 21, 60.9 mm OVER the felt's top at 506.1 mm from the middle line (by the fit 54.4 mm over at 505.7).
+- (e) first half (5 in 10): read 0 of 26 steps between the built table's skins, rough and film. Second half
+  HELD: none on the drawn steps 0 to 5.
+- (f) NOT READ, and the forecast's ground was wrong: the two prints hold no pad line on a tick of his top up.
+  That older probe wrote a pad line only for a stack in his hand; the first are at ticks 68,345 and 93,712,
+  after the top up's last ticks 68,335 and 93,703.
+- (b) HELD: in both prints the clip is drawn on 24 ticks (68,312 to 68,335; 93,680 to 93,703), steps 0 to 5,
+  4 ticks a step, the hand_R the same on the 4 ticks of a step; then "ante.2 cut" and "call.2 cut" take him.
+WHAT STANDS, each BY SUM unless said (seat by the files; clip lines 850 to 875 of vince/built/arms.json, step
+k on line 850 + k):
+- The right wrist, flat from the middle line / over the felt's top, mm: step 0: 663.9 / +76.7; 1: 670.0 /
+  +90.0; 2: 679.1 / +103.3; 3: 690.9 / +116.7; 4: 705.3 / +130.0; 5: 722.2 / +143.3; 6 to 9: 731.5 / +150.0;
+  10: 689.9 / +136.7; 11: 649.1 / +123.3; 12: 609.4 / +110.0; 13: 567.4 / +96.7; 14: 525.6 / +83.5;
+  15: 487.2 / +71.7; 16 to 19: 483.8 / +73.9; 20: 482.8 / +66.6; 21: 506.1 / +60.9; 22: 549.8 / +63.5;
+  23: 594.2 / +66.1; 24: 639.2 / +68.7; 25: 661.9 / +70.0.
+- His clip takes the wrist UP and out on steps 0 to 9 (Donnie's takes it down 187.0 mm on steps 0 to 6), and
+  it is inside the 600 mm edge only on steps 13 to 23, 60.9 mm or more over the felt's top. On no step is
+  the wrist under the topmost skin on its plumb line: by the fit's places that skin is 739.2 to 752.8 mm on
+  steps 13 to 23 and the wrist 794.4 mm or more; on the other steps no skin is on its plumb line.
+- The left wrist does not move in the clip (0.1 mm): 579.4 mm out by the fit, 113.6 mm over the felt's top.
+- The bones' own turns from step 0 to step 21: forearm_R 64.3 deg, upper_arm_R 40.6, forearm_L 6.1,
+  upper_arm_L 2.2, spine_1 and spine_2 1.1, chest 0.9, hips 0.6, the shoulders 0.0.
+- Drawn (the prints, 37c5b713, seed 1987): steps 0 to 5 only, said by its lines: hand_R -632.4 807.2 180.0 at step 0 to -722.5 879.9 -45.3 at step 5 (ante), -635.9 807.9 184.4
+  to -721.1 881.5 -40.7 (call): 67.2 to 141.5 mm over the felt's top and outside the 600 mm edge on all six.
+- NOT READ: his pad points on any step (the file of the arms holds no finger; his hand hangs under a wrist
+  that is 60.9 to 150.0 mm over the felt); the same on 0743e0b4 (both prints are of 37c5b713); steps 6 to 25
+  as drawn (not drawn on the nights read).
+- Second road: the body's place two ways (the fit to the drawn wrist; the files' seat and turn, man.ts 730 to
+  732 with picture.ts 20 to 31 and layout.ts 23 to 27). They differ by 11.6 mm and 2.94 deg and both read 0
+  steps under the felt's top and 0 between skins; the lowest wrist differs by 6.5 mm between them.
+- Tools and prints: kit/notes/b6759/b6966.{fk2,seat2,bodyroot}.py.txt, b6966.fk2.vince.out.txt,
+  b6966.seat2.out.txt, h.37c5b713.s1987.Vince{Ante,Call}.topup.txt (the lines read, cut from the 3:54 and
+  3:56 AM prints).
+
+### 41.3 (B6966 (3)): six lines for the lead to pass on. Paper only; no test of record is changed by me
+1. THE ROW'S WORDS: "On every tick of a whole night, rough and film, with or without a stack in his hand, no
+   pad point of a man's right hand stands inside the table's 600 mm edge and under the top there (740.0 mm
+   inside 517 mm, 752.0 mm from 517 to 600 mm). The count is 0."
+2. THE SAME AGAINST THE BUILT TABLE, a second row or a second count: "... no pad point stands between the
+   topmost and the lowest skin of table.rough.glb / table.film.glb on its plumb line. The count is 0."
+3. TODAY ON DONNIE'S TOP UP (seed 1987, 0743e0b4, ticks 38,872 to 38,883, MEASURED): row 1 is RED on all 12
+   ticks, 144, 192 and 127 of 242 points on steps 1, 2 and 3, 23.4, 74.1 and 124.8 mm under at the deepest.
+4. Row 2 is RED on 8 of the 12 ticks: 138 (film 140) and 177 (181) points on steps 1 and 2; it reads 0 on
+   step 3, where 127 points are under the lowest skin. Row 2 alone would pass a hand that is wholly under.
+5. WHY NO ROW IS RED TODAY, BY FILE: the men's row counts pads under the top only while the hand has a stack
+   (tests/men.reach.helpers.ts line 290 and lines 334 to 338, under `if (held)`; the row tests/men.reach.test.ts
+   lines 108 to 118), and only inside 529 mm and under 740.0 mm (line 218); Donnie has none on those 12 ticks.
+   With the `if (held)` alone off it would read 44 points, 11.4 mm, on the first 4 ticks (MEASURED); row 1 is
+   that count with the edge at 600 mm and the rail's top too.
+6. WHAT ROW 1 WOULD READ ELSEWHERE IS NOT READ: Vince's pads on his top up (his wrist by sum is 60.9 mm or
+   more over the felt on all 26 steps, his drawn steps 0 to 5 outside the edge); any other tick of a night;
+   the left hand; Sal; and the seconds the count costs on a whole night.

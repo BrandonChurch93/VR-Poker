@@ -1,0 +1,8 @@
+seat by the files: -859.1 0.0 -1.8 mm, turned 89.88 deg
+h.s1987.VinceAnte.out.txt: drawn hand_R less the wrist by the files, mm (x y z | length): step 0: +9.9 -9.5 +12.2 | 18.3; step 1: +9.5 -10.0 +6.1 | 15.0; step 2: +7.6 -8.9 +1.1 | 11.8; step 3: +4.5 -6.8 -2.6 | 8.5; step 4: +0.0 -3.6 -4.9 | 6.1; step 5: -1.4 -3.4 -4.6 | 5.9
+  fit to this print alone: turned 88.06 deg, shift -851.9 -7.0 -6.2, within 9.79 mm at the worst
+h.s1987.VinceCall.out.txt: drawn hand_R less the wrist by the files, mm (x y z | length): step 0: +6.4 -8.8 +16.6 | 19.8; step 1: +6.4 -9.1 +10.9 | 15.5; step 2: +5.3 -7.8 +6.1 | 11.2; step 3: +3.2 -5.5 +2.5 | 6.8; step 4: +0.0 -2.2 -0.0 | 2.2; step 5: -0.0 -1.8 -0.0 | 1.8
+  fit to this print alone: turned 87.06 deg, shift -852.1 -5.9 -4.5, within 8.77 mm at the worst
+by the files, the right wrist: step | flat from the middle line | over the felt top 740
+0: 663.9 / +76.7; 1: 670.0 / +90.0; 2: 679.1 / +103.3; 3: 690.9 / +116.7; 4: 705.3 / +130.0; 5: 722.2 / +143.3; 6: 731.5 / +150.0; 7: 731.5 / +150.0; 8: 731.5 / +150.0; 9: 731.5 / +150.0; 10: 689.9 / +136.7; 11: 649.1 / +123.3; 12: 609.4 / +110.0; 13: 567.4 / +96.7; 14: 525.6 / +83.5; 15: 487.2 / +71.7; 16: 483.8 / +73.9; 17: 483.8 / +73.9; 18: 483.8 / +73.9; 19: 483.8 / +73.9; 20: 482.8 / +66.6; 21: 506.1 / +60.9; 22: 549.8 / +63.5; 23: 594.2 / +66.1; 24: 639.2 / +68.7; 25: 661.9 / +70.0
+lowest: step 21, +60.9 mm over the felt top at 506.1 mm; steps with the wrist inside 600 mm: [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]; under 740.0: []

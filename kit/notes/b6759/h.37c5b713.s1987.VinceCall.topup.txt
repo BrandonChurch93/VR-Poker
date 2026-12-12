@@ -1,0 +1,38 @@
+commit 37c5b7135897a51398f4d6672874de3ca6be3b16 changes 1 (?? tests/zz_padread.test.ts ); / free 1857 MB; START 3:56:39 AM; available 7448 MB
+COMMAND ZZ_SEED=1987 ZZ_MAN=Vince ZZ_FROM=93670 ZZ_TO=93790 NO_COLOR=1 timeout 175 npx vitest run tests/zz_padread.test.ts
+ZZP PADS 229 points: index 46, little 45, middle 46, ring 46, thumb 46; felt top 740.0
+ZZW 93670 Vince idle.0 since 92840 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -634.4 806.2 188.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93671 Vince idle.0 since 92840 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -634.4 806.2 188.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93672 Vince idle.0 since 92840 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -634.4 806.4 188.7 | step 0.1 parts -0.0 0.1 0.0 | waits none
+ZZW 93673 Vince idle.0 since 92840 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -634.4 806.4 188.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93674 Vince idle.0 since 92840 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -634.4 806.4 188.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93675 Vince idle.0 since 92840 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -634.4 806.4 188.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93676 Vince idle.0 since 92840 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -634.4 806.5 188.7 | step 0.2 parts -0.0 0.2 0.0 | waits none
+ZZW 93677 Vince idle.0 since 92840 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -634.4 806.5 188.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93678 Vince idle.0 since 92840 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -634.4 806.5 188.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93679 Vince idle.0 since 92840 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -634.4 806.5 188.7 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93680 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 0 | hand_R -635.9 807.9 184.4 | step 4.7 parts -1.5 1.4 -4.3 | waits call 2 since 93679
+ZZW 93681 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 0 | hand_R -635.9 807.9 184.4 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93682 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 0 | hand_R -635.9 807.9 184.4 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93683 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 0 | hand_R -635.9 807.9 184.4 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93684 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 1 | hand_R -651.7 820.9 137.0 | step 51.7 parts -15.7 13.0 -47.4 | waits call 2 since 93679
+ZZW 93685 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 1 | hand_R -651.7 820.9 137.0 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93686 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 1 | hand_R -651.7 820.9 137.0 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93687 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 1 | hand_R -651.7 820.9 137.0 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93688 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 2 | hand_R -668.5 835.5 90.5 | step 51.5 parts -16.8 14.5 -46.4 | waits call 2 since 93679
+ZZW 93689 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 2 | hand_R -668.5 835.5 90.5 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93690 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 2 | hand_R -668.5 835.5 90.5 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93691 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 2 | hand_R -668.5 835.5 90.5 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93692 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 3 | hand_R -686.4 851.2 45.2 | step 51.2 parts -17.9 15.7 -45.3 | waits call 2 since 93679
+ZZW 93693 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 3 | hand_R -686.4 851.2 45.2 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93694 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 3 | hand_R -686.4 851.2 45.2 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93695 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 3 | hand_R -686.4 851.2 45.2 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93696 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 4 | hand_R -705.3 867.8 1.0 | step 50.8 parts -18.9 16.6 -44.2 | waits call 2 since 93679
+ZZW 93697 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 4 | hand_R -705.3 867.8 1.0 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93698 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 4 | hand_R -705.3 867.8 1.0 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93699 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 4 | hand_R -705.3 867.8 1.0 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93700 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 5 | hand_R -721.1 881.5 -40.7 | step 46.6 parts -15.7 13.7 -41.7 | waits call 2 since 93679
+ZZW 93701 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 5 | hand_R -721.1 881.5 -40.7 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93702 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 5 | hand_R -721.1 881.5 -40.7 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93703 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 5 | hand_R -721.1 881.5 -40.7 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZP 93712 stack.Vince.22 part stands | pad-to-drawn 116.5 little flat 116.3 up 7.0 | pad-to-hold - | lowest pad little over felt 10.0 | under felt inside the rail 0 deepest -

@@ -1,0 +1,35 @@
+commit 37c5b7135897a51398f4d6672874de3ca6be3b16 changes 1 (?? tests/zz_padread.test.ts ); / free 1857 MB; START 3:54:49 AM; available 7442 MB
+COMMAND ZZ_SEED=1987 ZZ_MAN=Vince ZZ_FROM=68305 ZZ_TO=68425 NO_COLOR=1 timeout 135 npx vitest run tests/zz_padread.test.ts
+ZZP PADS 229 points: index 46, little 45, middle 46, ring 46, thumb 46; felt top 740.0
+ZZW 68305 Vince idle.0 since 68104 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -630.9 806.0 184.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68306 Vince idle.0 since 68104 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -630.9 806.0 184.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68307 Vince idle.0 since 68104 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -630.9 806.0 184.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68308 Vince idle.0 since 68104 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -630.9 806.0 184.3 | step 0.0 parts 0.0 -0.0 -0.0 | waits none
+ZZW 68309 Vince idle.0 since 68104 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -630.9 806.0 184.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68310 Vince idle.0 since 68104 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -630.9 806.0 184.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68311 Vince idle.0 since 68104 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -630.9 806.0 184.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68312 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 0 | hand_R -632.4 807.2 180.0 | step 4.7 parts -1.5 1.2 -4.3 | waits ante 1 since 68312
+ZZW 68313 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 0 | hand_R -632.4 807.2 180.0 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68314 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 0 | hand_R -632.4 807.2 180.0 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68315 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 0 | hand_R -632.4 807.2 180.0 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68316 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 1 | hand_R -648.6 820.0 132.2 | step 52.1 parts -16.2 12.8 -47.8 | waits ante 1 since 68312
+ZZW 68317 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 1 | hand_R -648.6 820.0 132.2 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68318 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 1 | hand_R -648.6 820.0 132.2 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68319 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 1 | hand_R -648.6 820.0 132.2 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68320 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 2 | hand_R -666.2 834.4 85.5 | step 51.9 parts -17.6 14.4 -46.7 | waits ante 1 since 68312
+ZZW 68321 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 2 | hand_R -666.2 834.4 85.5 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68322 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 2 | hand_R -666.2 834.4 85.5 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68323 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 2 | hand_R -666.2 834.4 85.5 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68324 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 3 | hand_R -685.1 849.9 40.1 | step 51.6 parts -18.9 15.6 -45.4 | waits ante 1 since 68312
+ZZW 68325 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 3 | hand_R -685.1 849.9 40.1 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68326 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 3 | hand_R -685.1 849.9 40.1 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68327 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 3 | hand_R -685.1 849.9 40.1 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68328 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 4 | hand_R -705.3 866.4 -3.9 | step 51.1 parts -20.2 16.4 -44.0 | waits ante 1 since 68312
+ZZW 68329 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 4 | hand_R -705.3 866.4 -3.9 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68330 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 4 | hand_R -705.3 866.4 -3.9 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68331 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 4 | hand_R -705.3 866.4 -3.9 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68332 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 5 | hand_R -722.5 879.9 -45.3 | step 46.8 parts -17.2 13.5 -41.4 | waits ante 1 since 68312
+ZZW 68333 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 5 | hand_R -722.5 879.9 -45.3 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68334 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 5 | hand_R -722.5 879.9 -45.3 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68335 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 5 | hand_R -722.5 879.9 -45.3 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZP 68345 stack.Vince.20 part stands | pad-to-drawn 103.6 little flat 102.0 up 18.0 | pad-to-hold - | lowest pad middle over felt 8.5 | under felt inside the rail 0 deepest -
