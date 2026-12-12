@@ -3993,3 +3993,25 @@ records, and no number of these lines stands against it.
   from an older record. None stands as a count where a record
   holds another number.
 Forecasts in all: 307 cells, 72 not held, 3 not judged.
+
+## Each viseme alone at weight 1, the rough 0ede6f9a: FORECAST (6:27 PM MT)
+
+("ten of the shares" in the check just above was counted by eye
+and then by a tool: 10.)
+Sought first by content: no record of his reader holds a viseme
+alone on the rough (his record holds the rough at laughPeak,
+blink and widestSpeech: 414 of 444 points of the lips' box over
+10 degrees off at widestSpeech; his normals_in_shapes_trial_
+rough_sha256_9bc81f9f_not_landed.json is a trial's, not read
+here). The same read as the film's, on the rough of record
+(0ede6f9a, NOT FITTED): his reader, not changed, each of the
+rough's visemes alone at 1; then my sum of 45b5fd76c, not
+changed, with that viseme's rows, ON PAPER, no file made, no
+row touched (B6580 (3)). TIER rough; no draw. Forecast:
+- VR1: viseme_sil moves no point of the lips' box.
+- VR2: his reader: at 10 or more of the 14 speaking visemes
+  the share of the box's moved points that read over 10
+  degrees off is within 15 in 100 of the film's share at that
+  viseme (film: its count over 10 in 100 of its points moved).
+- VR3: by sum with the viseme's own rows, each: under 10 points
+  of the box over 10 degrees off.
