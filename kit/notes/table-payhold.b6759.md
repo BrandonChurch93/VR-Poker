@@ -1352,3 +1352,48 @@ If a line falls it is said as fallen with its number; no cause beyond the print.
 - So MEASURED: with his side the giver's touch for a held payment's stacks is the tick the reach's way in ends
   by my six reads (38,928; 68,356; 93,724), 16, 4 and 4 ticks later than on 058b0574.
 - This calls no bar MET. Scratch: nothing offered, named or laid.
+
+### 34.3 (3): the cast of the second table's count of B6906 (3), Donnie's parts through cards
+- My road: one fetch of his stills hash ba15b8c9195a3472abe3d52cd8adf265e7ddf5e7; the folder listed by name
+  alone (no sizes, no fetch of files); five files read (b6906.3.result.txt, b6906.parts.py.txt,
+  b6906.parts.out.txt, and the two prints b6906.tipparts.seed2.0743e0b4.donnie.down.out.txt and .up.out.txt).
+  My own reader kit/notes/b6759/cast.b6906.py.txt cuts each line at "; " and " | " and reads it by its words;
+  "through" is reckoned from the two counts (points before and points behind both over 0), not from the
+  print's word THROUGH; the two agree on every line (0 differ). Its print cast.b6906.out.txt. No run of the game.
+- MEASURED by my reader (pairs of tick and card; deepest in mm):
+  Donnie's way down (ticks 5,958 to 5,978; in hand 7, on the way 14). On the way: index1 2 (1.999), index2 2
+  (1.999), middle1 7 (9.431), middle2 5 (9.298), ring1 6 (16.229), ring2 7 (7.347), pinky1 5 (4.089), pinky2 4
+  (4.089), every one on ticks 5,965 to 5,968; thumb 0. In hand: index1 7 (2.818), middle1 1 (12.843, tick
+  5,964, card.8). Palm 39 (35 in hand, 4 on the way). All pairs 85.
+  Donnie's way up (ticks 4,692 to 4,712; in hand 3, on the way 18). On the way: middle1 9 (10.674), middle2 6
+  (10.674), ring1 7 (16.093), ring2 7 (6.963), pinky1 6 (3.049), pinky2 4 (3.049), every one on ticks 4,706 to
+  4,709; index 0; thumb 0. In hand: index1 3 (2.818). Palm 23 (15 in hand, 8 on the way). All pairs 65.
+  His numbers (his mail of 2:36 AM and his b6906.parts.out.txt): the same.
+- What the cast does not hold: the two prints themselves (his probe, his start; not run by me); Vince's two
+  prints; the second rule's lines of B6906 (28 and 20); B6906 (2); whether skin points on both sides of a card
+  is a hand through a card as seen.
+
+### 34.4 (4): by file alone, no run: one read of a stack's drawn place on 37c5b713, and its cost
+- BY FILE (37c5b713): the table says where a thing on a man's move is drawn with
+  `drawnOnMove(world, t, tick)` (src/scenes/table/onmove.ts line 127), which gives the place, the turn, the part
+  of the move (`part`) and `hidden`, or null for a thing drawn where the world has it. The table's own draw
+  calls it at draw.ts 1849 and 1960. My probe (tests/zz_wristread.test.ts, 76 lines, untracked) prints a stack's
+  world place `t.p` and never calls it; that is why the six reads are the same on 058b0574 and 37c5b713.
+- The read: the same probe with about 6 lines more: an import of `drawnOnMove`, and on each stamped stack's
+  line of a tick its drawn place in mm, its `part`, `hidden`, its drawn step from the tick before, and the
+  distance from the drawn place to the drawn wrist (bone hand_R, as the probe already reads it). No line of
+  src, no test of record; the probe goes in untracked and comes out after, as before. The changed probe is
+  pushed with its forecast before the start (B3599).
+- Which span: Donnie's call of seed 1987, ticks 38,860 to 38,980 (4 stacks; the giver's touch MEASURED +60
+  on 37c5b713 against +44 on 058b0574, the widest of the three).
+- What it would say, as lines to read: (a) the first tick each stack's drawn place leaves his pile (by sum
+  38,928 on 37c5b713 against 38,912 on 058b0574); (b) the largest drawn step of a stack in the span, against
+  60 mm; (c) the least distance from the drawn wrist to a stack while its part is the ride; (d) whether a
+  stack is hidden on a tick; (e) the tick the drawn place and the world place are the same again.
+- Cost: on 37c5b713 alone one start, 54 s by the probe's kept time on that span (bound 68 s). Set beside the
+  same read on 058b0574: two starts, 108 s by sum (bound 68 s each). All three of seed 1987's held payments
+  on 37c5b713: three starts, 54, 95 and 127 s, 276 s by sum. Root 0 MB by the starts before.
+- What it would not say: the film tier; a whole night; Sal's stacks (his own giver); whether a hand at a
+  stack looks so.
+- Beside it, by file: two rows of the men's builder read `drawnOnMove` for a push's stacks
+  (tests/men.moneyhand line 173, tests/men.reach.helpers line 359); they are his rows and his to run.

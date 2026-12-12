@@ -1,0 +1,26 @@
+== donnie.down.out.txt ticks 5958 to 5978 in hand 7 on the way 14 | lines where the count and the word THROUGH differ: 0
+  thumb1   in hand 0 | on the way 0
+  thumb2   in hand 0 | on the way 0
+  index1   in hand 7 pairs, ticks 5958 to 5964 (7 ticks), deepest 2.818 mm at 5958 card.40 | on the way 2 pairs, ticks 5967 to 5968 (2 ticks), deepest 1.999 mm at 5968 card.31
+  index2   in hand 0 | on the way 2 pairs, ticks 5967 to 5968 (2 ticks), deepest 1.999 mm at 5968 card.31
+  middle1  in hand 1 pairs, ticks 5964 to 5964 (1 ticks), deepest 12.843 mm at 5964 card.8 | on the way 7 pairs, ticks 5965 to 5968 (4 ticks), deepest 9.431 mm at 5965 card.31
+  middle2  in hand 0 | on the way 5 pairs, ticks 5965 to 5968 (4 ticks), deepest 9.298 mm at 5965 card.39
+  ring1    in hand 0 | on the way 6 pairs, ticks 5965 to 5966 (2 ticks), deepest 16.229 mm at 5965 card.32
+  ring2    in hand 0 | on the way 7 pairs, ticks 5965 to 5968 (4 ticks), deepest 7.347 mm at 5965 card.8
+  pinky1   in hand 0 | on the way 5 pairs, ticks 5965 to 5966 (2 ticks), deepest 4.089 mm at 5965 card.8
+  pinky2   in hand 0 | on the way 4 pairs, ticks 5965 to 5966 (2 ticks), deepest 4.089 mm at 5965 card.8
+  palm     in hand 35 pairs, ticks 5958 to 5964 (7 ticks), deepest 57.782 mm at 5958 card.39 | on the way 4 pairs, ticks 5965 to 5966 (2 ticks), deepest 24.787 mm at 5965 card.31
+  all pairs 85 | of them palm 39
+== donnie.up.out.txt ticks 4692 to 4712 in hand 3 on the way 18 | lines where the count and the word THROUGH differ: 0
+  thumb1   in hand 0 | on the way 0
+  thumb2   in hand 0 | on the way 0
+  index1   in hand 3 pairs, ticks 4710 to 4712 (3 ticks), deepest 2.818 mm at 4710 card.40 | on the way 0
+  index2   in hand 0 | on the way 0
+  middle1  in hand 0 | on the way 9 pairs, ticks 4706 to 4709 (4 ticks), deepest 10.674 mm at 4706 card.31
+  middle2  in hand 0 | on the way 6 pairs, ticks 4706 to 4709 (4 ticks), deepest 10.674 mm at 4706 card.31
+  ring1    in hand 0 | on the way 7 pairs, ticks 4707 to 4709 (3 ticks), deepest 16.093 mm at 4709 card.32
+  ring2    in hand 0 | on the way 7 pairs, ticks 4706 to 4709 (4 ticks), deepest 6.963 mm at 4706 card.31
+  pinky1   in hand 0 | on the way 6 pairs, ticks 4707 to 4709 (3 ticks), deepest 3.049 mm at 4707 card.31
+  pinky2   in hand 0 | on the way 4 pairs, ticks 4707 to 4709 (3 ticks), deepest 3.049 mm at 4707 card.31
+  palm     in hand 15 pairs, ticks 4710 to 4712 (3 ticks), deepest 57.782 mm at 4710 card.39 | on the way 8 pairs, ticks 4707 to 4709 (3 ticks), deepest 24.923 mm at 4709 card.31
+  all pairs 65 | of them palm 23
