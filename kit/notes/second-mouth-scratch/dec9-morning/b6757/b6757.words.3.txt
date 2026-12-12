@@ -1,0 +1,16 @@
+B6757 WORDS 3, the second mouth's builder, written before the read of (2). Clock read 9:36:45 PM MT Dec 11 (TZ=America/Boise date).
+
+WHAT CAME OF RUN 2 (c150.delete.out, pushed with these words): deleted 637 files, 5.5 MB by size; listed and not deleted 0. Q1 held, Q3 held.
+ Root (df -m /): 3,187 before, 3,191 after. Q2 missed by 1 MB (I said 3,192 to 3,196). Root is 59 MB under the 3,250 floor, and 48 MB under
+ where it stood before I began (3,239): the tool's work files (51 MB, /tmp/r69/c150w) are the cause. Not deleted; no word covers them.
+ After the run these stand: c118.py, c127.py, run.sh, push_tools.sh, the trial film, the base film (ls, 6 of 6).
+
+(2) THE READ: bash c151.sh 30 /tmp/wt26 /tmp/wtJ > c151.out
+ Reads only; writes no file; git with --no-optional-locks. The status lines of wt26 by kind and by top folder with MB; the links of wtJ
+ that point into wt26; the files of wtJ that name wt26.
+ FORECAST S1: most of the 8,353 lines are "removed" (a sparse tree whose HEAD names files that are not laid down), with 0 MB. One in two.
+ FORECAST S2: the one link of wtJ into wt26 is node_modules; no file of wtJ names wt26. Three in four.
+ What a run opens while it runs is not read by this; that would take a run.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2.
+ These are the base's. No draw is run; no count is counted anew.
