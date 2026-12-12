@@ -2471,3 +2471,11 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   cells, 106 not held, 4 not judged. One page items 122 to 125. The
   10:08 PM draft of the mail was NOT sent (held to the 25 minutes);
   a fuller one goes at about 10:18 PM.
+- 10:13 PM MT Dec 11: LG read done (his reader on film ecafd11e, the same
+  three parts; records b6437/b6776_film_ecafd11e_*). Forecasts 441
+  cells, 106 not held, 4 not judged. One page items through 127.
+  NOT_MET.md holds a block on the shape-normal row beside the
+  scratch. Owed to the lead by B6776: the 2,768 named; the shapes
+  in those frames by file; cost of the cheapest fit; the one line.
+  All four stand in the B6551 paper's last blocks. No fit, no draw,
+  no make without the lead's word (B6616, B6627, B6729).
