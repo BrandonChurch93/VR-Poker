@@ -1,0 +1,96 @@
+== b6912.3.tipparts.seed2.b6f774e2.vince.down.out.txt
+   ticks 6451 to 6471: in hand 7, on the way 14
+   thumb1   in hand    through 0 pairs (over a card on 35 pairs)
+   thumb1   on the way through 0 pairs (over a card on 11 pairs)
+   thumb2   in hand    through 0 pairs (over a card on 7 pairs)
+   thumb2   on the way through 0 pairs (over a card on 2 pairs)
+   index1   in hand    through 0 pairs (over a card on 0 pairs)
+   index1   on the way through 0 pairs (over a card on 15 pairs)
+   index2   in hand    through 0 pairs (over a card on 0 pairs)
+   index2   on the way through 0 pairs (over a card on 0 pairs)
+   middle1  in hand    through 0 pairs (over a card on 0 pairs)
+   middle1  on the way through 0 pairs (over a card on 18 pairs)
+   middle2  in hand    through 0 pairs (over a card on 0 pairs)
+   middle2  on the way through 0 pairs (over a card on 0 pairs)
+   ring1    in hand    through 0 pairs (over a card on 0 pairs)
+   ring1    on the way through 0 pairs (over a card on 21 pairs)
+   ring2    in hand    through 0 pairs (over a card on 0 pairs)
+   ring2    on the way through 0 pairs (over a card on 4 pairs)
+   little1  in hand    through 0 pairs (over a card on 0 pairs)
+   little1  on the way through 0 pairs (over a card on 19 pairs)
+   little2  in hand    through 0 pairs (over a card on 0 pairs)
+   little2  on the way through 0 pairs (over a card on 17 pairs)
+   palm     in hand    THROUGH 7 pairs on 7 ticks (6451 to 6457); deepest 41.425 mm at 6451 card.12 (before 22, behind 2 of 214 points); the lesser side has 2 to 2 points
+   palm     on the way THROUGH 16 pairs on 4 ticks (6458 to 6461); deepest 41.415 mm at 6458 card.12 (before 30, behind 6 of 214 points); the lesser side has 2 to 10 points
+== b6912.3.tipparts.seed2.b6f774e2.vince.up.out.txt
+   ticks 5002 to 5022: in hand 4, on the way 17
+   thumb1   in hand    through 0 pairs (over a card on 20 pairs)
+   thumb1   on the way through 0 pairs (over a card on 8 pairs)
+   thumb2   in hand    through 0 pairs (over a card on 4 pairs)
+   thumb2   on the way through 0 pairs (over a card on 1 pairs)
+   index1   in hand    through 0 pairs (over a card on 0 pairs)
+   index1   on the way through 0 pairs (over a card on 18 pairs)
+   index2   in hand    through 0 pairs (over a card on 0 pairs)
+   index2   on the way through 0 pairs (over a card on 0 pairs)
+   middle1  in hand    through 0 pairs (over a card on 0 pairs)
+   middle1  on the way through 0 pairs (over a card on 20 pairs)
+   middle2  in hand    through 0 pairs (over a card on 0 pairs)
+   middle2  on the way through 0 pairs (over a card on 0 pairs)
+   ring1    in hand    through 0 pairs (over a card on 0 pairs)
+   ring1    on the way through 0 pairs (over a card on 21 pairs)
+   ring2    in hand    through 0 pairs (over a card on 0 pairs)
+   ring2    on the way through 0 pairs (over a card on 7 pairs)
+   little1  in hand    through 0 pairs (over a card on 0 pairs)
+   little1  on the way through 0 pairs (over a card on 20 pairs)
+   little2  in hand    through 0 pairs (over a card on 0 pairs)
+   little2  on the way through 0 pairs (over a card on 20 pairs)
+   palm     in hand    THROUGH 4 pairs on 4 ticks (5019 to 5022); deepest 41.425 mm at 5019 card.12 (before 22, behind 2 of 214 points); the lesser side has 2 to 2 points
+   palm     on the way THROUGH 10 pairs on 2 ticks (5017 to 5018); deepest 41.495 mm at 5018 card.12 (before 30, behind 6 of 214 points); the lesser side has 2 to 10 points
+== b6912.3.tipparts.seed2.b6f774e2.donnie.down.out.txt
+   ticks 5958 to 5978: in hand 7, on the way 14
+   thumb1   in hand    through 0 pairs (over a card on 22 pairs)
+   thumb1   on the way through 0 pairs (over a card on 14 pairs)
+   thumb2   in hand    through 0 pairs (over a card on 0 pairs)
+   thumb2   on the way through 0 pairs (over a card on 2 pairs)
+   index1   in hand    THROUGH 7 pairs on 7 ticks (5958 to 5964); deepest 2.818 mm at 5958 card.40 (before 9, behind 1 of 49 points); the lesser side has 1 to 1 points
+   index1   on the way THROUGH 4 pairs on 4 ticks (5965 to 5968); deepest 2.818 mm at 5965 card.40 (before 9, behind 1 of 49 points); the lesser side has 1 to 1 points
+   index2   in hand    through 0 pairs (over a card on 0 pairs)
+   index2   on the way through 0 pairs (over a card on 3 pairs)
+   middle1  in hand    THROUGH 1 pairs on 1 ticks (5964 to 5964); deepest 12.843 mm at 5964 card.8 (before 18, behind 8 of 49 points); the lesser side has 8 to 8 points
+   middle1  on the way through 0 pairs (over a card on 14 pairs)
+   middle2  in hand    through 0 pairs (over a card on 0 pairs)
+   middle2  on the way through 0 pairs (over a card on 3 pairs)
+   ring1    in hand    through 0 pairs (over a card on 35 pairs)
+   ring1    on the way THROUGH 1 pairs on 1 ticks (5965 to 5965); deepest 7.347 mm at 5965 card.8 (before 6, behind 26 of 49 points); the lesser side has 6 to 6 points
+   ring2    in hand    through 0 pairs (over a card on 0 pairs)
+   ring2    on the way THROUGH 1 pairs on 1 ticks (5965 to 5965); deepest 7.347 mm at 5965 card.8 (before 6, behind 9 of 24 points); the lesser side has 6 to 6 points
+   pinky1   in hand    through 0 pairs (over a card on 35 pairs)
+   pinky1   on the way THROUGH 1 pairs on 1 ticks (5965 to 5965); deepest 4.089 mm at 5965 card.8 (before 2, behind 2 of 45 points); the lesser side has 2 to 2 points
+   pinky2   in hand    through 0 pairs (over a card on 0 pairs)
+   pinky2   on the way THROUGH 1 pairs on 1 ticks (5965 to 5965); deepest 4.089 mm at 5965 card.8 (before 2, behind 5 of 20 points); the lesser side has 2 to 2 points
+   palm     in hand    THROUGH 35 pairs on 7 ticks (5958 to 5964); deepest 57.782 mm at 5958 card.39 (before 19, behind 6 of 82 points); the lesser side has 6 to 17 points
+   palm     on the way THROUGH 16 pairs on 4 ticks (5965 to 5968); deepest 57.782 mm at 5965 card.39 (before 19, behind 6 of 82 points); the lesser side has 6 to 11 points
+== b6912.3.tipparts.seed2.b6f774e2.donnie.up.out.txt
+   ticks 4692 to 4712: in hand 3, on the way 18
+   thumb1   in hand    through 0 pairs (over a card on 9 pairs)
+   thumb1   on the way through 0 pairs (over a card on 12 pairs)
+   thumb2   in hand    through 0 pairs (over a card on 0 pairs)
+   thumb2   on the way through 0 pairs (over a card on 0 pairs)
+   index1   in hand    THROUGH 3 pairs on 3 ticks (4710 to 4712); deepest 2.818 mm at 4710 card.40 (before 9, behind 1 of 49 points); the lesser side has 1 to 1 points
+   index1   on the way THROUGH 4 pairs on 4 ticks (4706 to 4709); deepest 2.818 mm at 4706 card.40 (before 9, behind 1 of 49 points); the lesser side has 1 to 1 points
+   index2   in hand    through 0 pairs (over a card on 0 pairs)
+   index2   on the way through 0 pairs (over a card on 0 pairs)
+   middle1  in hand    through 0 pairs (over a card on 9 pairs)
+   middle1  on the way through 0 pairs (over a card on 12 pairs)
+   middle2  in hand    through 0 pairs (over a card on 0 pairs)
+   middle2  on the way through 0 pairs (over a card on 0 pairs)
+   ring1    in hand    through 0 pairs (over a card on 15 pairs)
+   ring1    on the way through 0 pairs (over a card on 20 pairs)
+   ring2    in hand    through 0 pairs (over a card on 0 pairs)
+   ring2    on the way through 0 pairs (over a card on 0 pairs)
+   pinky1   in hand    through 0 pairs (over a card on 15 pairs)
+   pinky1   on the way through 0 pairs (over a card on 20 pairs)
+   pinky2   in hand    through 0 pairs (over a card on 0 pairs)
+   pinky2   on the way through 0 pairs (over a card on 0 pairs)
+   palm     in hand    THROUGH 15 pairs on 3 ticks (4710 to 4712); deepest 57.782 mm at 4710 card.39 (before 19, behind 6 of 82 points); the lesser side has 6 to 11 points
+   palm     on the way THROUGH 20 pairs on 4 ticks (4706 to 4709); deepest 57.782 mm at 4706 card.39 (before 19, behind 6 of 82 points); the lesser side has 6 to 11 points

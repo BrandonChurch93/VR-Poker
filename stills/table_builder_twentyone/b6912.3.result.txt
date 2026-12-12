@@ -1,0 +1,92 @@
+B6912 (3): THE SCRATCH TRIAL H, READ ONCE AS B6906 (3) WAS
+The table's second builder, 3:01 AM MT, Dec 12, 2026.
+Every number MEASURED by me (the command is named) unless marked;
+NOT CAST by the first table. Headset: UNKNOWN against every number.
+NOT OFFERED, NOT LAID, named for no join. No test of record run,
+written or changed; no bar set. Found, not mended.
+
+THE TRIAL: commit b6f774e2ef692adef6b0959dfd6072d73433d542, branch
+twentyone/scratch-h-b6912-on-0743, one commit on the top 0743e0b4:
+src/scenes/table/draw.ts alone (b6912.3.h.diff.txt). For Donnie
+alone a card is drawn in his hand while its share is 6/9 or more.
+The forecast was pushed first (commit 02523975 of this branch).
+
+THE TWO STARTS (bash /tmp/b6912.3.sh; b6912.3.sh.txt), one at a time
+ 1. NO_COLOR=1 npm run typecheck on b6f774e2: 2:59:55 to 3:00:02 AM,
+    exit 0, 6 s by the wall (forecast 10 s, bound 75 s). Available
+    7,184 MB before, 5,648 MB at the least (forecast 1,700 MB taken,
+    1,536 taken), the available column, read each second.
+ 2. ZZ_SEED=2 ZZ_MEN=Vince,Donnie ZZ_OUT=<prints>/b6912.3.tipparts
+    .seed2.b6f774e2 NO_COLOR=1 npx vitest run --project unit
+    tests/zz_tipparts.test.ts (the probe of B6906 (3) unchanged,
+    sha256 dc960a6f...35c1): 3:00:02 to 3:00:13 AM, exit 0, 11 s by
+    the wall (forecast 15 s, bound 75 s), 1 test passed. Available
+    6,662 MB at the least (forecast 700 MB taken, 522 taken).
+ Free on /: 10,373 MB before, 10,360 MB at the end of each start,
+ 10,373 MB after. Home again on 7a5b884d, 0 changes, 0 zz, nothing
+ running. (5) was not used: neither start ended by its bound.
+
+THE FORECAST AGAINST THE READING, MISSES FIRST
+ MISSED: Donnie down, middle1 forecast 1 pair a tick at 12.843 mm
+  on 5965 to 5967: read 0 pairs. The 12.843 mm of 5964 is with
+  card.8, which is not a card of his from 5964 (the print's N line:
+  card.8, no seat, in the air): it is the card he gives up, drawn
+  by other lines (draw.ts 1843 to 1853), and H does not keep it.
+ MISSED: Donnie down, ring1 and ring2 forecast none: read 1 pair
+  each on 5965 (7.347 mm), and pinky1 and pinky2 1 pair each on
+  5965 (4.089 mm), all four with card.8 going out. The same four
+  pairs with the same depths are in the top's print of 5965.
+ MISSED by 0.584 mm: the card's one step, forecast 190 to 200 mm:
+  card.31 goes 189.416 mm on 5969 (down); 196.368 mm on 4706 (up;
+  card.8 186.007 mm).
+ MET: Vince's two prints are the same as B6906 (3)'s, line for line
+  (diff: 0 lines). Donnie index1 1 pair a tick, 2.818 mm, 1 point
+  of 49 on the lesser side, on 5965 to 5968 and 4706 to 4709.
+  Donnie up: every other first and second joint 0 pairs.
+ WAS UNKNOWN: tick 5968 (his hand's next step, 15.014 mm, the
+  cards in it): index1 1 pair 2.818 mm; no other first or second
+  joint.
+
+DONNIE, FIRST AND SECOND JOINTS, PAIRS THROUGH A CARD ON THE WAY
+(python3 b6906.parts.py.txt over the four prints; b6912.3.parts
+.out.txt against b6906.parts.out.txt; "on the way" is by the
+world's share, which H does not change)
+            top 0743e0b4            H b6f774e2
+ way down   38 pairs, 5965 to 5968  8 pairs: index1 4 (5965 to
+            deepest 16.229 mm       5968, 2.818 mm, card.40) and
+            (ring1, card.32)        ring1, ring2, pinky1, pinky2 1
+                                    each on 5965 with card.8, the
+                                    deepest 7.347 mm
+ way up     39 pairs, 4706 to 4709  4 pairs: index1 4 (4706 to
+            deepest 16.093 mm       4709, 2.818 mm, card.40)
+            (ring1, card.32)
+ In hand (share 9/9), the same on both trees: down index1 7 pairs
+ (5958 to 5964, 2.818 mm) and middle1 1 pair (5964, 12.843 mm,
+ card.8); up index1 3 pairs (4710 to 4712, 2.818 mm).
+ Palm (UNKNOWN as a fault, by the lead's word): on the way down 4
+ pairs on the top, 16 under H (4 cards a tick on 5965 to 5968,
+ deepest 57.782 mm, as in hand); up 8 on the top, 20 under H.
+ All parts, in hand and on the way: down 85 on the top, 67 under H;
+ up 65 on the top, 42 under H.
+ Second rule (python3 b6893.rule2.py.txt; b6912.3.rule2.out.txt):
+ Donnie 25 lines down and 14 up under H, 28 and 20 on the top;
+ Vince 8 and 5 on both.
+
+WHAT H COSTS, READ FROM THE C LINES OF THE SAME PRINTS
+ card.31 down: stands in his hand on 5965 to 5967 (step 0.000),
+ goes 15.014 mm with his hand on 5968, then 189.416 mm on 5969 and
+ 47.354 mm on 5970. Up: 49.092 mm on 4705, 196.368 mm on 4706,
+ then with his hand. On the top the most in these ticks is 48.937.
+ The turn on that tick is not printed by this probe: UNKNOWN; by
+ cards.ts 998 and 973 the whole swing (100.3 degrees STATED).
+ Against tests/table.fansteps.test.ts row at 185 (80 mm, 60 mm, 30
+ degrees): the row was NOT run; by the numbers above it is red if
+ it reads the drawn place.
+
+WHAT THIS SAYS, AND NO MORE
+ With the fan kept in his hand over the four ticks the first and
+ second joints stand through no card of his own but for index1's
+ one point of 49 at 2.818 mm, which is there in hand on the top
+ too. What is left on the way down is with the card he gives up, on
+ one tick. The price is one step of 189 to 196 mm in a tick. H is
+ a reading, not a mend: it is not offered and not laid.
