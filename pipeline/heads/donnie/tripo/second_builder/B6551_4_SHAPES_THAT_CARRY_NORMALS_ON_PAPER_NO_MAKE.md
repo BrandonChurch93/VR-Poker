@@ -2567,3 +2567,49 @@ degrees; each added shape adds few. With rows the pair alone
 leaves 6 and 1, and each added shape adds many. Not a draw; no
 px read; nothing said of how it looks; nothing proposed.
 Forecasts in all: 237 cells, 65 not held, 2 not judged.
+
+## B6627 (5:31 PM MT): the scratch file to a scratch branch of my own: bytes against disk, FORECAST (5:32 PM MT)
+
+B6627, the lead: (1) taken as MEASURED: the scratch film made
+once, NOT FITTED, no draw, 9,957,220 B, sha256 13409779; 3,143
+rows on 9 shapes; 342 of 799. (2) teeth_nodes.py: leave it;
+give line 40 word for word; say in one line why 9 shapes and
+not the laugh's 14. (3) "Push the scratch file to a scratch
+branch of your own, offered to no one, not fitted, and name
+branch and commit to the lead only; say the push's bytes
+against your disk first. The second mouth's builder reads his
+row 1 on it once, by my word, when I pass it. No draw of
+yours." (5) Mail by 5:45 PM, misses first.
+Two words of B6627 (1) and (2) that differ from my mails: "by
+your reader 342 of 799": the reader is HIS (shape_normals.py,
+the first builder's, not changed). "the join's by your word":
+my 5:30 PM mail set that right: the kit's list names no owner
+for pipeline/mouth/.
+Why 9 shapes and not 14, in one line: the brows' three and the
+blink's pair hold no normal row that is not 0 inside the lips'
+box (the writer's record: 0 rows each; the sum's records put
+their rows, 705, 771, 1,246, 395 and 458, all outside it).
+The push's bytes against the disk, FIRST, before it is made:
+- the file: 9,957,220 B; one blob in .git, packed by git's
+  zlib; a note of under 2,000 B beside it.
+- .git now: 8564654802 B (du -sb). / free now: 2620 MB; the floor
+  for a gate or a browser run is 2,000 MB (none is run).
+- no file of the working tree changes: the commit is made with
+  a second index under /dev/shm and git's own commit-tree; the
+  working branch does not move.
+Where it goes: branch agent/head-donnie-second-scratch-film-
+b6609-normals-NOT-FITTED-NOT-TO-LAY (new; mine; as my two
+scratch branches before it are named), one commit on the tip of
+agent/head-donnie-second, adding 2 files under pipeline/heads/
+donnie/tripo/second_builder/scratch_b6609/: donnie-head.film.
+b6609.scratch.glb and WHAT_THIS_IS.md. It is NOT put at the
+page's path public/assets/men/: a merge of the branch then lays
+nothing. Forecast:
+- PB1: the blob read back from the commit hashes to 13409779,
+  9,957,220 B.
+- PB2: .git grows by 5,000,000 to 10,100,000 B; / free falls by
+  under 12 MB.
+- PB3: the commit differs from its parent by exactly those 2
+  files, both added; the working branch's tip and tree do not
+  change (git status prints nothing).
+- PB4: the remote names the branch at that commit.
