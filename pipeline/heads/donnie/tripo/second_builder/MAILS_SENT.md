@@ -737,3 +737,5 @@ Rough 0ede6f9a: 156,724 / 85,820 / 75,985; 161,682 / 92,865 / 99,292. Mean off 4
 Together 218,794, 175,277 (NU: 217,985, 174,884). A sum in memory; no plan.
 Why: NOT READ. Nothing MET. Item 203.
 Next: forecast, one start: rows fitted at half, at twice the mean. Mail 7:00 AM.
+
+SENT 6:34 AM MT Dec 12 (the words above, 146 by wc -w).
