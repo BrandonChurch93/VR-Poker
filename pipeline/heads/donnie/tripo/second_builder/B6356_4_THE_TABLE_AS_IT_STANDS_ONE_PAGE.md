@@ -1600,6 +1600,19 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   pair alone with its rows 6.12). Why: NOT READ. Nothing MET.
 - Tally: 485 cells, 115 not held, 4 not judged.
 
+146. Added 11:38 PM MT: LJ read by sum, point beside point, NO head file
+  made (readers 168672869, c53092c40 unchanged; records b6437/
+  b6776_by_sum_the_frown_pair_at_156_beside_the_nosesneer_pair_at_
+  98_points_further_off_...json and b6437/b6776_the_frown_pair_at_
+  156_beside_the_nosesneer_pair_at_98_points_further_off_that_lie_
+  on_triangles_under_0_05_mm.json): LJ1, LJ3 held; LJ2 FELL. Film
+  ecafd11e NOT FITTED, the frown pair at 156 with the noseSneer
+  pair at 98, 798 points: mean off no rows 10.91; rows on the frown
+  pair alone 16.29 (145 points further off); rows on all four 13.96
+  (124 further off, 101 of them on full triangles, 121 at the
+  box's two ends). Why: NOT READ. Nothing MET.
+- Tally: 488 cells, 116 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

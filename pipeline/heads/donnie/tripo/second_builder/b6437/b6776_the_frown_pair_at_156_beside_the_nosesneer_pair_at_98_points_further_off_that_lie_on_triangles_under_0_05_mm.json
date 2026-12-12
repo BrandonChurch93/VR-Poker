@@ -1,0 +1,41 @@
+{
+ "tool": "points_of_a_point_beside_point_record_that_lie_on_low_triangles.py",
+ "head": "donnie-head.film.glb",
+ "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+ "record": "b6776_by_sum_the_frown_pair_at_156_beside_the_nosesneer_pair_at_98_points_further_off_rows_on_the_frown_pair_against_rows_on_all_four.json",
+ "face": "frown_156_beside_nosesneer_98",
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "underMm": 0.05,
+ "skinPointsOfTheBox": 849,
+ "lowPointsOfTheBox": 46,
+ "furtherOffUnderTheFirst": {
+  "points": 145,
+  "onLowTriangles": 22,
+  "onFullTriangles": 123
+ },
+ "furtherOffUnderTheSecond": {
+  "points": 124,
+  "onLowTriangles": 23,
+  "onFullTriangles": 101
+ },
+ "furtherOffUnderBoth": {
+  "points": 101,
+  "onLowTriangles": 18,
+  "onFullTriangles": 83
+ },
+ "underTheFirstAlone": {
+  "points": 44,
+  "onLowTriangles": 4,
+  "onFullTriangles": 40
+ },
+ "underTheSecondAlone": {
+  "points": 23,
+  "onLowTriangles": 5,
+  "onFullTriangles": 18
+ }
+}

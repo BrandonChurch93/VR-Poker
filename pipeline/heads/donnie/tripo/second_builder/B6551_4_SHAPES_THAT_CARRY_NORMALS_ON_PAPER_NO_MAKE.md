@@ -7444,3 +7444,42 @@ points_of_a_point_beside_point_record_that_lie_on_low_triangles.py
 - LJ3 (a GUESS): over half of the points further off with rows on
   all four lie on full triangles (not on the 46 low ones).
 No cause supposed.
+
+### Read LJ, run 11:37 PM MT, written 11:38 PM MT
+
+MEASURED by my readers by sum (168672869 and c53092c40, not
+changed) on film ecafd11e, TIER film, NOT FITTED; records b6437/
+b6776_by_sum_the_frown_pair_at_156_beside_the_nosesneer_pair_at_
+98_points_further_off_rows_on_the_frown_pair_against_rows_on_all_
+four.json and b6437/b6776_the_frown_pair_at_156_beside_the_
+nosesneer_pair_at_98_points_further_off_that_lie_on_triangles_
+under_0_05_mm.json. Heads read back: ecafd11e, 0ede6f9a, scratch
+13409779. NO head file made; no draw. Read against his records:
+none holds this face.
+
+One face, the frown pair at 156 with the noseSneer pair at 98;
+lips' box, 798 skin points moved:
+
+| rows | mean off | over 10 | over 20 | further off than with no rows | of those on low triangles |
+|---|---|---|---|---|---|
+| none | 10.91 | 268 | 86 | - | - |
+| on the frown pair alone | 16.29 | 362 | 178 | 145 | 22 |
+| on all four shapes | 13.96 | 222 | 150 | 124 | 23 |
+
+101 points are further off under both sets.
+
+- LJ1 HELD: 222 and 268.
+- LJ2 FELL: with rows on the frown pair alone 145 points are
+  further off, more than the 124 with rows on all four.
+- LJ3 HELD: 101 of the 124 lie on full triangles.
+- By a line of my own on the first record, NOT a committed reader:
+  of the 124, by rest place: x under -20 mm 67, x over 20 mm 54,
+  between 3; y from -100 to -90 mm 76, from -90 to -80 mm 48; 97
+  are over 30 degrees off with the rows and 49 over 60; their mean
+  off is 16.51 with no rows and 54.67 with the four rows.
+- So by file: this face's further-off points sit at the two ends
+  of the box, on full triangles for the most part; and a row on
+  the frown pair alone reads further off (mean 16.29) than no rows
+  (10.91) when the noseSneer pair stands beside it. Why: NOT READ;
+  no cause supposed. Nothing MET.
+- Tally: 488 cells, 116 not held, 4 not judged.
