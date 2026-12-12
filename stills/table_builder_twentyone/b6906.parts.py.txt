@@ -1,0 +1,54 @@
+# B6906 (3): over the prints of zz_tipparts, for each part of the
+# hand: on how many tick-and-card pairs its skin stands THROUGH a
+# card (points with the foot inside the card's outline on both sides
+# of the card's solid), on which ticks, the deepest (the lesser of
+# the two sides' farthest points), and the fewest and most points on
+# the lesser side. Ticks are split: "in hand" where every card of
+# the man's within 400 mm of his hold has the world's share 1.000,
+# "on the way" the others. No run of the game. Run as:
+#   python3 b6906.parts.py.txt <print> [<print> ...]
+import re, sys
+for name in sys.argv[1:]:
+    up = {}
+    rows = []
+    order = []
+    for l in open(name):
+        m = re.match(r'ZZP C (\d+) (card\.\d+) spot (\w+) up ([\d.]+) .*'
+                     r' toHold ([\d.]+) ', l)
+        if m and float(m.group(5)) < 400:
+            up.setdefault(int(m.group(1)), set()).add(float(m.group(4)))
+        m = re.match(r'ZZP F (\d+) (\w+) joint .*?; skin (\d+), .*?; (.*)', l)
+        if not m:
+            continue
+        T, part, n, rest = int(m.group(1)), m.group(2), int(m.group(3)), \
+            m.group(4)
+        if part not in order:
+            order.append(part)
+        for c, nin, fr, mf, bk, mb, thr in re.findall(
+                r'(card\.\d+):in (\d+) front (\d+) \(\+([\d.]+)\) back (\d+)'
+                r' \(-([\d.]+)\)( THROUGH)?', rest):
+            rows.append((T, part, c, int(nin), int(fr), float(mf), int(bk),
+                         float(mb), bool(thr), n))
+    inhand = set(T for T in up if up[T] == {1.0})
+    ticks = sorted(up)
+    print('==', name)
+    print(f'   ticks {ticks[0]} to {ticks[-1]}: in hand {len(inhand)}, '
+          f'on the way {len(ticks) - len(inhand)}')
+    for part in order:
+        for label, pick in (('in hand', lambda T: T in inhand),
+                            ('on the way', lambda T: T not in inhand)):
+            r = [x for x in rows if x[1] == part and x[8] and pick(x[0])]
+            over = [x for x in rows if x[1] == part and pick(x[0])]
+            if not r:
+                print(f'   {part:8s} {label:10s} through 0 pairs '
+                      f'(over a card on {len(over)} pairs)')
+                continue
+            tk = sorted(set(x[0] for x in r))
+            deep = max(r, key=lambda x: min(x[5], x[7]))
+            less = [min(x[4], x[6]) for x in r]
+            print(f'   {part:8s} {label:10s} THROUGH {len(r)} pairs on '
+                  f'{len(tk)} ticks ({tk[0]} to {tk[-1]}); deepest '
+                  f'{min(deep[5], deep[7]):.3f} mm at {deep[0]} {deep[2]} '
+                  f'(before {deep[4]}, behind {deep[6]} of {deep[9]} '
+                  f'points); the lesser side has {min(less)} to '
+                  f'{max(less)} points')

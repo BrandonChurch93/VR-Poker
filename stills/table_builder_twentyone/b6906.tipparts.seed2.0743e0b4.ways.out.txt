@@ -1,0 +1,10 @@
+ZZM HEAD seed 2, the list read; men Vince Donnie; pass A, nothing drawn, went to tick 6458 (the night over: false; cap 200000); ways found 4 of 4
+ZZM WAY Donnie up S 4699: card.8 share 0.000 to 0.111; read 4692 to 4712, drawn from 4629
+ZZM WAY Vince up S 5009: card.12 share 0.000 to 0.111; read 5002 to 5022, drawn from 4939
+ZZM WAY Donnie down S 5965: card.31 share 1.000 to 0.889; read 5958 to 5978, drawn from 5895
+ZZM WAY Vince down S 6458: card.12 share 1.000 to 0.889; read 6451 to 6471, drawn from 6388
+ZZM PASS B went to tick 6471; ticks drawn 336
+ZZM FILE Donnie up: 387 lines
+ZZM FILE Vince up: 387 lines
+ZZM FILE Donnie down: 391 lines
+ZZM FILE Vince down: 390 lines

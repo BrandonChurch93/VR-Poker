@@ -1,0 +1,112 @@
+B6906 (3): FIRST AND SECOND JOINTS AND THE PALM ON THE FOUR WAYS
+The table's second builder, 2:35 AM MT, Dec 12, 2026.
+MEASURED by me, NOT CAST by the first table. Headset: UNKNOWN.
+No src line changed; nothing placed, offered or laid; no bar set.
+FOUND, NOT MENDED, and called nothing more until the lead's word.
+
+THE START (one process, one start; forecast e0ebf6e6 before it)
+ bash /tmp/b6906.sh on 0743e0b4, rough, seed 2, the list read.
+ 2:34:04 AM to 2:34:14 AM, exit 0, 10 s by the wall (vitest's own
+ 8.76 s; 1 test passed). Forecast 15 s, bound 75 s.
+ Memory available 7,174 MB at the start, 6,644 MB at the least,
+ 7,187 MB at the end (available column, read each second): 530 MB
+ taken at the most; forecast 700 MB. Free on /: 10,378 MB at the
+ start, 10,377 MB at the end by the runner; 10,390 MB before and
+ after it. The probe was taken out; home at 7a5b884d, 0 changes.
+ The same four ways were found (S 4699, 5009, 5965, 6458); 336
+ ticks drawn; 21 ticks and 231 part lines read on each way.
+ Skin points: Vince thumb1 21, thumb2 21, index1 27, index2 30,
+ middle1 27, middle2 32, ring1 27, ring2 32, little1 27, little2
+ 29, palm 214. Donnie thumb1 43, thumb2 22, index1 49, index2 24,
+ middle1 49, middle2 24, ring1 49, ring2 24, pinky1 45, pinky2
+ 20, palm 82. 11 parts found for each.
+
+THE READING BY THE RULE (skin of one part on both sides of a
+card's solid, feet inside its outline), in tick-and-card pairs.
+"In hand": the ticks on which his cards stand at share 1.000.
+
+ VINCE, way down (7 ticks in hand, 14 on the way) and way up (4, 17)
+  first and second joints of all five fingers: 0 pairs, both ways
+  palm: down 7 in hand, 16 on the way (6458 to 6461);
+        up 4 in hand, 10 on the way (5017, 5018)
+
+ DONNIE, way down (7 in hand, 14 on the way)
+              in hand            on the way (all on 5965 to 5968)
+  thumb1,2    0                  0
+  index1      7, 2.818 mm        2,  1.999 mm
+  index2      0                  2,  1.999 mm
+  middle1     1, 12.843 mm       7,  9.431 mm
+  middle2     0                  5,  9.298 mm
+  ring1       0                  6, 16.229 mm
+  ring2       0                  7,  7.347 mm
+  pinky1      0                  5,  4.089 mm
+  pinky2      0                  4,  4.089 mm
+  palm        35, 57.782 mm      4, 24.787 mm
+ DONNIE, way up (3 in hand, 18 on the way)
+              in hand            on the way (all on 4706 to 4709)
+  thumb1,2    0                  0
+  index1      3, 2.818 mm        0
+  index2      0                  0
+  middle1     0                  9, 10.674 mm
+  middle2     0                  6, 10.674 mm
+  ring1       0                  7, 16.093 mm
+  ring2       0                  7,  6.963 mm
+  pinky1      0                  6,  3.049 mm
+  pinky2      0                  4,  3.049 mm
+  palm        15, 57.782 mm      8, 24.923 mm
+ The mm is the deepest: the lesser of the two sides' farthest
+ points. All pairs: Vince 23 and 14 (palm only); Donnie 85 and 65.
+
+HOW MUCH EACH LINE CARRIES (as the forecast set out before it)
+ a. DONNIE'S FIRST AND SECOND JOINTS ON THE WAY: this is the plain
+    case. On 5965, the first tick of his way down, ring1 stands
+    through all five cards near (card.32: 12 points before, 18
+    behind, of 49; 16.229 mm) and middle1 through four (card.31:
+    13 before, 17 behind; 9.431 mm). It lasts four ticks each way
+    (5965 to 5968; 4706 to 4709) and is 0 on the other ticks of
+    the way. On those same ticks his LAST joints stood wholly
+    behind the cards (B6893 (2)): the cards pass the fingers
+    between the knuckle and the last joint.
+ b. Where a first and a second joint show the same mm (middle 1
+    and 2: 10.674; pinky 1 and 2: 4.089, 3.049) I take it that
+    one skin point held half by each is the farthest of both:
+    STATED, not read.
+ c. DONNIE'S index1 IN HAND, 2.818 mm, 10 ticks: 1 point of 49
+    behind card.40, 9 before. One point; thin. His middle1 in
+    hand, 1 pair, is on 5964 against card.8, the card that has
+    lost its seat on that tick (the like of Vince's card.35).
+ d. THE PALM, both men: as feared in the forecast (b), weak. For
+    Vince 2 of 214 points lie behind card.12 on each of the 11
+    ticks in hand (22 before, on 6451); for Donnie the lesser
+    side has 6 to 17 of 82 points in hand. hand_L
+    holds skin on both faces of the hand. Whether the cards stand
+    in the fork of the hand or through skin is NOT TOLD by this
+    read: UNKNOWN. A picture or a read of which points they are
+    would tell; neither was made.
+ e. VINCE'S fingers: 0 pairs on 42 ticks by this rule; his first
+    joints are over a card on the way (index1 15 and 18 pairs,
+    middle1 18 and 20, ring1 21 and 21, little1 19 and 20), each
+    wholly on one side.
+ f. The thumb, both joints, both men: 0.
+
+THE SECOND RULE (b6893.rule2 over these prints; lines)
+ Vince down 8, up 5: all palm lines. For the palm the joint's own
+ point is the wrist (forecast c): these say little.
+ Donnie down 28: index1 7 (5958-5964), middle1 3, middle2 4,
+ ring1 2, ring2 3, pinky1 1, palm 8. Donnie up 20: index1 3,
+ middle1 3, middle2 4, ring1 3, ring2 2, pinky1 1, palm 4.
+
+FAULT 2 in these prints is as in B6893 (2): Vince down 3 of 21
+ticks, 0.925 mm; the others 0. (The same cards, read again.)
+
+WHAT IS NOT READ
+ Sal's first and second joints and palm (this was asked of Vince
+ and Donnie); the right hands; between two ticks; later ways; a
+ way a man makes by his own step; other seeds; the film tier;
+ ab14c7dc; any picture. No bar is named for any of this.
+
+THE PRINTS (beside this)
+ b6906.tipparts.seed2.0743e0b4.{vince,donnie}.{down,up}.out.txt,
+ .ways.out.txt, .raw.txt; readers over them, no run of the game:
+ b6906.parts.py.txt and .out.txt; b6906.rule2.out.txt (made by
+ b6893.rule2.py.txt).
