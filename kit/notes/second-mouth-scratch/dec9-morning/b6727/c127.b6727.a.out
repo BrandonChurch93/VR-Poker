@@ -1,0 +1,92 @@
+/tmp/l99/s6650tool/make_piece.py: 465 lines; 49 match the regex; 49 lines to print; limit 60
+*  42: def smooth(a, b, x):
+   ..
+*  47: def shade_depth(z):
+   ..
+*  53:     def __init__(self, A, B, z0):
+   ..
+*  60:     def at(self, s):
+   ..
+*  65:         tan = np.array([self.A * math.cos(t), 0.0, -sign * self.B * math.sin(t)]); tan /= np.linalg.norm(tan)
+   ..
+*  67:             tan = np.array([self.A * math.cos(t), 0.0, self.B * math.sin(t)]); tan /= np.linalg.norm(tan)
+   ..
+*  79:     def __init__(self):
+   ..
+*  82:     def add(self, pts, part, cols, jaw, ring=-1, turn=None, tag=0, q=None):
+   ..
+*  93:     def quad_band(self, a, b, n, closed=True, flip=False):
+   ..
+* 103:     def fan(self, ring, n, centre, flip=False):
+   ..
+* 119: def tooth(mesh, arch, s, spec, upper, tier, rng, front):
+   ..
+* 141:             fw *= 0.80  # with few rows the crown's corners are cut harder, so that each edge reads rounded
+   ..
+* 164:                 y += up * 0.9  # the canine keeps its point: its corners sit higher than its middle
+* 165:             lb += (1 - v) * h * math.tan(lean) * 0.5
+   ..
+* 193: def row_runs(teeth):
+   ..
+* 197:         runs.append(s + spec[1] * 0.5); s += spec[1] + GAP
+   ..
+* 202: def gum(mesh, arch, teeth, upper, tier):
+   ..
+* 210:         bounds.append(s + spec[1] + GAP * 0.5); s += spec[1] + GAP
+   ..
+* 214:             stations += [(lo, spec, True), ((lo + hi) / 2, spec, False)]
+   ..
+* 216:             stations += [(lo, spec, True)] if i % 2 == 0 or i == 0 else []
+   ..
+* 218:                 stations += [((lo + hi) / 2, spec, False)]
+   ..
+* 258: def tongue(mesh, tier):
+   ..
+* 271:                 yy -= 0.7 * math.exp(-(x / 3.0) ** 2) * (1 - q)  # the groove down the middle
+   ..
+* 292: def tongue_shapes(v, part, q):
+   ..
+* 301:     def mk(dy, dz, dx_scale=None):
+* 302:         d = z3.copy(); d[:, 1] = dy; d[:, 2] = dz
+   ..
+* 304:             d[:, 0] = v[:, 0] * dx_scale
+* 305:         d[~t] = 0.0   # the tongue's shapes move the tongue only
+   ..
+* 308:     out["tipUp"] = mk(10.5 * tip + 2.0 * mid, 1.5 * tip, -0.12 * tip)
+   ..
+* 310:     out["backDown"] = mk(-3.0 * whole * (1 - 0.5 * q) - 3.5 * mid - 1.5 * back, -6.5 * whole * (1 - q) - 1.0, 0.06 * mid)
+   ..
+* 312:     out["backUp"] = mk(7.0 * back + 2.0 * mid, -1.5 * back)
+   ..
+* 314:     out["between"] = mk(3.4 * tip, 7.5 * tip + 2.5 * mid * 0.5)
+   ..
+* 316:     out["out"] = mk(1.5 * tip, 17.0 * tip + 9.0 * mid + 4.0 * back * 0.5, -0.1 * tip)
+   ..
+* 343: def hollow(mesh, tier):
+   ..
+* 378: def outward(v, f, part):
+   ..
+* 381:     def find(a):
+   ..
+* 383:             parent[a] = parent[parent[a]]; a = parent[a]
+   ..
+* 388:         parent[rb] = ra; parent[rc] = ra
+   ..
+* 397:             f[sel] = f[sel][:, ::-1]
+   ..
+* 401: def build(tier):
+   ..
+* 420:         out["tongue_" + k] = d.astype(np.float32)
+   ..
+* 424: def counts(p):
+   ..
+* 430: def main():
+* 431:     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
+   ..
+* 433:     out = argv[0] if argv else os.path.join(here, "built")
+   ..
+* 438:         p = build(tier); pieces[tier] = p
+* 439:         np.savez(os.path.join(out, f"piece.{tier}.npz"), **p)
+* 440:         record["tiers"][tier] = counts(p)
+* 441:     with open(os.path.join(out, "piece.json"), "w") as fh:
+lines left out: 0

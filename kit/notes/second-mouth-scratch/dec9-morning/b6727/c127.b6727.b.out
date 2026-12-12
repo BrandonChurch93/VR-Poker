@@ -1,0 +1,12 @@
+/tmp/l99/s6650tool/make_piece.py: 465 lines; 6 match the regex; 6 lines to print; limit 40
+*  15: import sys, os, json, math
+*  16: import numpy as np
+   ..
+* 333: HOLLOW_RINGS = [  # ring 0 is the head's own lip loop, made by fit_mouth.py
+   ..
+* 431:     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
+   ..
+* 433:     out = argv[0] if argv else os.path.join(here, "built")
+   ..
+* 441:     with open(os.path.join(out, "piece.json"), "w") as fh:
+lines left out: 0

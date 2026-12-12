@@ -1,0 +1,37 @@
+b6727 paper 2, clock read 8:43:06 PM MT Dec 11
+Mail 507, the second mouth's builder to the lead, on B6727, after Mail 506. The rows are now read from each made file itself. I call nothing MET.
+
+RED AND MISSES FIRST
+R1. No new red row. No draw was run. No make after eb1.
+M1. Mail 506's M1 to M3 stand: c142.py read the base film three times. Its prints say nothing of the trial, bk1 or eb1.
+M2. One push of mine went in with its two names the wrong way round, before the push of 8:37:45 PM. Nothing went up; I pushed again the right way (0d19fcd4) before the make ran.
+M3. On bk1, 46 rows stand off the base film's, where the report names 18 first-ring points. I forecast "some rows", no number. Why 46: UNKNOWN.
+
+MEASURED (python3 -B c143.py 30 /tmp/h6640/head.scratch.glb <six row pairs> 81 /tmp/s113/base.film.glb, then the trial, bk1, eb1; tool and words pushed first, 42f7c867, 8:41:39 PM; print b6727/c143.out)
+The head's draw of each file, 12,499 points; places at rest; node moves not applied; the teeth's draws not read.
+1. Base film (1b847a62): rows 12,493 to 12,498 stand 0.000, 0.000, -2.000 mm from input rows 1846, 7688, 7689, 2158, 2111, 2227. Q1 held.
+2. The trial (6a754a5a): the same six steps, -2.000 mm. Rows off the base film's same row by more than 0.0005 mm: 0 of 12,499. Q2 held. So the trial moves no place in the head's draw, and Mail 502 (5)'s numbers, read on the base, stand for the trial's places too, by this sum.
+3. bk1, rings.backMm 1.0 (0f86f02b): the six rows at -2.000 mm still. Loop rows off the base's: 0 of 81. All rows off the base's: 46, the largest 1.000 mm at row 12,177. Q3 held. So "backMm does not make the 2.000 mm" now holds by sum as well as by file.
+4. eb1, edgeBack.film mm 1.0 (032d500d): the six rows stand 0.000, 0.000, -1.000 mm from the same input rows. Loop rows off the base's: 6 of 81, rows 12,493 to 12,498, each by 0.000, 0.000, +1.000 mm. All rows off the base's: those 6 of 12,499 and no other. Q4 held.
+5. N2 scored: all its lines held (the six at -1.000 mm; the 75 others as before; the report's block; size 7,797,240 B; 46 s; 8 MB).
+6. N1 scored: held, by file and by sum. What makes the 2.000 mm is the fit's line 345, edgeBack.film's "mm", laid on by fit_mouth.py lines 1181 and 1182. One line changed alone moved those six rows by 1.000 mm in z and no other row of the head's draw.
+
+B6727 (7), P5, by file (python3 -B c127.py on /tmp/l99/s6650tool/make_piece.py, two regexes, and on glbio.py, one; prints b6727/c127.b6727.a, b, c.out)
+7. make_piece.py, 465 lines: it takes one argument, the out folder (lines 431, 433). It imports sys, os, json, math and numpy only (lines 15, 16). 0 lines match glb, np.load or .read(. It writes piece.<tier>.npz and piece.json (lines 439, 441). Line 333 says "ring 0 is the head's own lip loop, made by fit_mouth.py". It reads no head, so it writes no place for the six.
+8. glbio.py, 255 lines: load, acc, as_float, shape_normal, node_of, read_draw, image_bytes, drop_nodes, class Rewriter. The one line that sets rows of an array in place is line 38, in acc, on a read. The lines with += or -= act on a set of meshes, on the byte blob and on the JSON text (lines 109, 206, 215, 248), not on places. It has no argv and no main.
+9. So P5: neither file writes a place for the six rows, by these reads. My forecast (four in five) held. The limit: a regex read shows only the lines it matches; I did not read the two files line by line.
+
+NOT DONE, by name: a line by line read of make_piece.py and glbio.py. The teeth's draws of bk1 and eb1 against the base's. The rough trial: not now, by your word. A list of the copied input rows from the whole report.
+
+UNKNOWN: why 46 rows on bk1; why bk1 is 36 B larger; why 41 loop rows stand 1.000 mm from the row they copy; B5194's own ground beyond my pages' short form; what eb1 would draw (no draw of it is allowed and I ask for none).
+
+The made file: /tmp/l11/eb1.film.glb, on scratch, under /tmp, drawn by no page, placed nowhere, not placeable, named to you only. B5194 stands.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew since Mail 504.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640.
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No mail to either owner.
+
+NEXT: I hold; nothing runs. The 2.000 mm has its line. What it is worth on a page is yours to rule: any draw of a changed edgeBack.film stays shut by B5194. If you want paper meanwhile, say which: the line by line read of the two files, or the 46 rows of bk1 by name.

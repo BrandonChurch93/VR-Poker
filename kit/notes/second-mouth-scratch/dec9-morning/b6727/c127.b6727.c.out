@@ -1,0 +1,75 @@
+/tmp/l99/s6650tool/glbio.py: 255 lines; 39 match the regex; 39 lines to print; limit 60
+*   9: def load(path):
+   ..
+*  14:         l, t = struct.unpack("<II", b[off:off + 8]); d = b[off + 8:off + 8 + l]; off += 8 + l
+   ..
+*  22: def acc(g, bin_, i):
+   ..
+*  38:         arr[idx] = val
+   ..
+*  42: def as_float(g, i, arr):
+   ..
+*  49: def shape_normal(g, bin_, i):
+   ..
+*  60: def node_of(g, name):
+   ..
+*  67: def read_draw(g, bin_, node_name):
+   ..
+*  74:          "targets": [acc(g, bin_, t["POSITION"]).astype(np.float64) for t in prim.get("targets", [])],
+   ..
+*  81: def image_bytes(g, bin_, image_index):
+   ..
+*  87: def drop_nodes(g, rw, names):
+   ..
+* 103:     g["nodes"] = [g["nodes"][i] for i in keep]
+   ..
+* 106:             n["children"] = [nmap[c] for c in n["children"] if c in nmap]
+   ..
+* 108:         sc["nodes"] = [nmap[c] for c in sc["nodes"] if c in nmap]
+* 109:     meshes -= {n["mesh"] for n in g["nodes"] if "mesh" in n}
+   ..
+* 114:     g["meshes"] = [g["meshes"][i] for i in keepm]
+   ..
+* 117:             n["mesh"] = mmap[n["mesh"]]
+   ..
+* 120:     g["materials"] = [g["materials"][i] for i in keepmat]
+   ..
+* 124:                 p["material"] = matmap[p["material"]]
+   ..
+* 128: class Rewriter:
+   ..
+* 157:             a["normalized"] = True
+   ..
+* 160:             a["min"] = [float(x) for x in o2.min(0)]; a["max"] = [float(x) for x in o2.max(0)]
+   ..
+* 174:             a["sparse"] = {"count": int(len(nz)), "indices": {"bufferView": self._view(nz.astype(CT[it]).tobytes()), "componentType": it},
+   ..
+* 177:             a["bufferView"] = self._view(delta.tobytes())
+   ..
+* 206:             start = len(blob); blob += self.bin[o:o + bv["byteLength"]]
+* 207:             bv["byteOffset"] = start; bv["buffer"] = 0; views.append(bv)
+   ..
+* 214:                 bv["target"] = target
+* 215:             blob += data; new_map[k] = len(views); views.append(bv)
+   ..
+* 221:                 a["bufferView"] = fix(a["bufferView"])
+   ..
+* 224:                     a["sparse"][k]["bufferView"] = fix(a["sparse"][k]["bufferView"])
+   ..
+* 228:                 p["attributes"] = {k: acc_map[v] for k, v in p["attributes"].items()}
+   ..
+* 230:                     p["indices"] = acc_map[p["indices"]]
+   ..
+* 232:                     p["targets"] = [{k: acc_map[v] for k, v in t.items()} for t in p["targets"]]
+   ..
+* 235:                 s["inverseBindMatrices"] = acc_map[s["inverseBindMatrices"]]
+   ..
+* 238:                 s["input"] = acc_map[s["input"]]; s["output"] = acc_map[s["output"]]
+   ..
+* 241:                 im["bufferView"] = view_map[im["bufferView"]]
+* 242:         g["accessors"] = accs; g["bufferViews"] = views
+   ..
+* 245:         g["buffers"] = [{"byteLength": len(blob)}]
+   ..
+* 248:             js += b" "
+lines left out: 0
