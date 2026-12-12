@@ -1,0 +1,3 @@
+mk_wdraw_b6907.py | wdraw_b6907.mjs written: 461 lines (355 in ddraw_b6889.mjs); lines that stand in the old drawer as they are: 368; sha256 begins 402c54d3fb2aa70c
+mk_wdraw_b6907.py | chain_b6907.sh written: 51 lines; forecast 262 s, bound 327 s; sha256 begins 393fc05e01370e0a
+exit 0
