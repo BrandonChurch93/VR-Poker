@@ -1,0 +1,58 @@
+S lines of ages 0 to +88, the ten nights, beside the prints pushed before: 230 the same to the letter, 0 not
+third trial, the ten nights: steps over 2.0 on the float, ages +4 to +88: 21; without the +88 steps: 16
+  by name: night 21 +11.363440 at +12; night 21 +6.922423 at +16; night 21 +2.775732 at +24; night 21 -3.581491 at +88; night 28 +11.374058 at +12; night 28 +6.926634 at +16; night 28 +3.025410 at +24; night 29 +11.411792 at +12; night 29 +6.765694 at +16; night 29 +3.025410 at +24; night 29 -3.636038 at +88; night 12 +6.634136 at +12; night 12 +5.153700 at +20; night 12 +5.652018 at +24; night 12 +4.194331 at +28; night 12 -3.581491 at +88; night 7 -3.581491 at +88; night 3 +11.404935 at +12; night 3 +6.804218 at +16; night 3 +3.025410 at +24; night 3 -3.581491 at +88
+third trial, the twelve nights: steps over 2.0 on the float, ages +4 to +88: 31; without the +88 steps: 26
+by night (third | hair trial): night 21: 4 | 2; night 14: 4 | 0; night 16: 6 | 0; night 27: 0 | 0; night 11: 0 | 0; night 26: 0 | 0; night 28: 3 | 1; night 13: 0 | 0; night 29: 4 | 2; night 12: 5 | 2; night 7: 1 | 1; night 3: 4 | 2
+the third's step nearest 2.0 on either side, twelve nights: +1.944000 (night 16 +76), 0.056000 from 2.0; steps within 0.1 of 2.0: 1
+the third's largest step, ages +4 to +88: night 29 +11.41 at +12; night 3 +11.40 at +12; night 28 +11.37 at +12; night 21 +11.36 at +12; night 14 -8.60 at +52
+the hair trial's largest step, ages +4 to +88: night 28 +6.95 at +16; night 3 +6.86 at +16; night 29 +6.83 at +16; night 12 +5.99 at +16; night 21 +5.78 at +16
+
+Past +88 on the ten nights, steps over 2.0 on the float (not in the count), third: night 21 -5.07 at +92; night 21 -5.28 at +96; night 21 -4.26 at +100; night 29 -5.21 at +92; night 29 -5.52 at +96; night 29 -4.50 at +100; night 12 -5.07 at +92; night 12 -5.28 at +96; night 12 -4.26 at +100; night 7 -5.07 at +92; night 3 -5.07 at +92
+the same, hair trial: night 21 -5.07 at +92; night 21 -5.28 at +96; night 21 -4.26 at +100; night 29 -5.21 at +92; night 29 -5.52 at +96; night 29 -4.50 at +100; night 12 -5.07 at +92; night 12 -5.28 at +96; night 12 -4.26 at +100; night 7 -5.07 at +92; night 3 -5.07 at +92
+
+The third beside the hair trial, the fall with all digits, by night: ages where the two are the same to all digits / not; the first and the last age apart; the widest parting:
+  night 21: 17 the same, 9 not; apart from +12 to +44; widest 11.00 deg at +24 (hair 19.00, third 30.00)
+  night 14: 16 the same, 10 not; apart from +52 to +88; widest 13.43 deg at +64 (hair 20.84, third 7.41)
+  night 16: 15 the same, 11 not; apart from +48 to +88; widest 13.24 deg at +64 (hair 19.69, third 6.45)
+  night 27: 26 the same, 0 not
+  night 11: 26 the same, 0 not
+  night 26: 26 the same, 0 not
+  night 28: 17 the same, 9 not; apart from +12 to +44; widest 9.95 deg at +24 (hair 19.00, third 28.94)
+  night 13: 26 the same, 0 not
+  night 29: 17 the same, 9 not; apart from +12 to +44; widest 9.95 deg at +24 (hair 19.00, third 28.94)
+  night 12: 18 the same, 8 not; apart from +12 to +44; widest 9.00 deg at +28 (hair 21.00, third 30.00)
+  night 7: 26 the same, 0 not
+  night 3: 17 the same, 9 not; apart from +12 to +44; widest 9.95 deg at +24 (hair 19.00, third 28.94)
+
+Each step over 2.0 on the third, ages +4 to +88, and the hair trial's step at the same age (fall third / fall hair):
+  night 21 +12: third +11.3634 | hair trial +1.9985 | fall 18.5830 / 9.2180 | the look's own pitch -8.4097 / -17.7747 | plan stands
+  night 21 +16: third +6.9224 | hair trial +5.7818 | fall 25.5054 / 14.9999 | the look's own pitch -9.4944 / -20.0000 | plan stands
+  night 21 +24: third +2.7757 | hair trial +1.9985 | fall 29.9999 / 18.9969 | the look's own pitch -5.0000 / -16.0030 | plan stands
+  night 21 +88: third -3.5815 | hair trial -3.5815 | fall 25.1525 / 25.1525 | the look's own pitch 15.1526 / 15.1526 | plan none
+  night 14 +52: third -8.5961 | hair trial -1.9985 | fall 20.2359 / 26.8336 | the look's own pitch -0.8410 / 5.7567 | plan stands
+  night 14 +56: third -4.9618 | hair trial -1.9985 | fall 15.2741 / 24.8351 | the look's own pitch -2.9602 / 6.6008 | plan stands
+  night 14 +60: third -3.4881 | hair trial -1.9985 | fall 11.7860 / 22.8366 | the look's own pitch -4.2833 / 6.7673 | plan stands
+  night 14 +64: third -4.3754 | hair trial -1.9985 | fall 7.4106 / 20.8381 | the look's own pitch -3.6417 / 9.7858 | plan stands
+  night 16 +48: third -8.3669 | hair trial -1.9985 | fall 21.3134 / 27.6818 | the look's own pitch -6.7951 / -0.4262 | plan stands
+  night 16 +52: third -6.4299 | hair trial -1.9985 | fall 14.8835 / 25.6833 | the look's own pitch -5.8719 / 4.9282 | plan stands
+  night 16 +56: third -3.4687 | hair trial -1.9985 | fall 11.4147 / 23.6848 | the look's own pitch -6.6787 / 5.5914 | plan stands
+  night 16 +60: third -2.2940 | hair trial -1.9985 | fall 9.1207 / 21.6863 | the look's own pitch -6.6326 / 5.9329 | plan stands
+  night 16 +64: third -2.6738 | hair trial -1.9985 | fall 6.4469 / 19.6878 | the look's own pitch -3.8417 / 9.3991 | plan stands
+  night 16 +84: third -2.1202 | hair trial -1.9985 | fall 6.7701 / 9.6953 | the look's own pitch -3.2299 / -0.3047 | plan none
+  night 28 +12: third +11.3741 | hair trial +1.9985 | fall 17.4235 / 8.0480 | the look's own pitch -9.6253 / -19.0008 | plan stands
+  night 28 +16: third +6.9266 | hair trial +6.9519 | fall 24.3502 / 14.9998 | the look's own pitch -10.6497 / -20.0000 | plan stands
+  night 28 +24: third +3.0254 | hair trial +1.9985 | fall 28.9432 / 18.9969 | the look's own pitch -6.0566 / -16.0030 | plan stands
+  night 29 +12: third +11.4118 | hair trial +1.9985 | fall 17.5845 / 8.1712 | the look's own pitch -9.6879 / -19.1013 | plan stands
+  night 29 +16: third +6.7657 | hair trial +6.8287 | fall 24.3502 / 14.9998 | the look's own pitch -10.6497 / -20.0000 | plan stands
+  night 29 +24: third +3.0254 | hair trial +1.9985 | fall 28.9432 / 18.9969 | the look's own pitch -6.0566 / -16.0030 | plan stands
+  night 29 +88: third -3.6360 | hair trial -3.6360 | fall 25.0720 / 25.0720 | the look's own pitch 15.0721 / 15.0721 | plan none
+  night 12 +12: third +6.6341 | hair trial +1.9985 | fall 13.6481 / 9.0125 | the look's own pitch -13.6484 / -18.2840 | plan stands
+  night 12 +20: third +5.1537 | hair trial +1.9985 | fall 20.1536 / 16.9984 | the look's own pitch -14.8463 / -18.0015 | plan stands
+  night 12 +24: third +5.6520 | hair trial +1.9985 | fall 25.8056 / 18.9969 | the look's own pitch -9.1943 / -16.0030 | plan stands
+  night 12 +28: third +4.1943 | hair trial +1.9985 | fall 29.9999 / 20.9954 | the look's own pitch -5.0000 / -14.0045 | plan stands
+  night 12 +88: third -3.5815 | hair trial -3.5815 | fall 25.1525 / 25.1525 | the look's own pitch 15.1526 / 15.1526 | plan none
+  night 7 +88: third -3.5815 | hair trial -3.5815 | fall 25.1525 / 25.1525 | the look's own pitch 15.1526 / 15.1526 | plan none
+  night 3 +12: third +11.4049 | hair trial +1.9985 | fall 17.5460 / 8.1395 | the look's own pitch -9.6730 / -19.0795 | plan stands
+  night 3 +16: third +6.8042 | hair trial +6.8603 | fall 24.3502 / 14.9998 | the look's own pitch -10.6497 / -20.0000 | plan stands
+  night 3 +24: third +3.0254 | hair trial +1.9985 | fall 28.9432 / 18.9969 | the look's own pitch -6.0566 / -16.0030 | plan stands
+  night 3 +88: third -3.5815 | hair trial -3.5815 | fall 25.1525 / 25.1525 | the look's own pitch 15.1526 / 15.1526 | plan none

@@ -1,0 +1,12 @@
+B6953 third all digits START root 1690 4:51:11 AM
+B6818-f T3 night 21 (rough) on ff957454 EXIT 0, 15 s, lines 57, disk before 1690 low 1676 | status 0 disk 1690 4:51:26 AM
+B6818-f T3 night 27 (rough) on ff957454 EXIT 0, 13 s, lines 57, disk before 1690 low 1676 | status 0 disk 1690 4:51:39 AM
+B6818-f T3 night 11 (rough) on ff957454 EXIT 0, 15 s, lines 57, disk before 1690 low 1676 | status 0 disk 1690 4:51:54 AM
+B6818-f T3 night 26 (rough) on ff957454 EXIT 0, 11 s, lines 57, disk before 1690 low 1676 | status 0 disk 1690 4:52:05 AM
+B6818-f T3 night 28 (rough) on ff957454 EXIT 0, 14 s, lines 57, disk before 1690 low 1676 | status 0 disk 1690 4:52:19 AM
+B6818-f T3 night 13 (rough) on ff957454 EXIT 0, 18 s, lines 57, disk before 1690 low 1676 | status 0 disk 1690 4:52:37 AM
+B6818-f T3 night 29 (rough) on ff957454 EXIT 0, 16 s, lines 57, disk before 1690 low 1676 | status 0 disk 1690 4:52:55 AM
+B6818-f T3 night 12 (rough) on ff957454 EXIT 0, 21 s, lines 57, disk before 1690 low 1676 | status 0 disk 1690 4:53:16 AM
+B6818-f T3 night 7 (rough) on ff957454 EXIT 0, 21 s, lines 57, disk before 1690 low 1676 | status 0 disk 1690 4:53:37 AM
+B6818-f T3 night 3 (rough) on ff957454 EXIT 0, 29 s, lines 57, disk before 1690 low 1676 | status 0 disk 1690 4:54:06 AM
+B6818-f T3 DONE, tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1690 4:54:06 AM
