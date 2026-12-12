@@ -78,6 +78,15 @@ export interface HandSteps {
    * `STEPS.lateLeastShare` of its own length (the lead's B2813 (2)(c), B2901 (3)). Absent: its own length.
    */
   arriveBy?: number;
+  /**
+   * Said when the thing begins IN the hold (a stack a man brings from his pocket: the world makes it at a
+   * stand-in point by him, not at his hand). From `touch` to `letGo` the thing is then at `holdAt(tick)`
+   * itself: how far off the hold it lay (`move.from`) is not carried into the hold, and the line on the
+   * touch (`STEPS.touchMostM` of `move.from`) is not asked of such an answer. Before `touch` the reader still
+   * says it stands where it lay; whether it is drawn there is the drawer's (onmove.ts, `notOutYet`).
+   * Absent: the thing sits in the hold as it lay at the touch. (The lead's B6717 (4); scratch.)
+   */
+  inHand?: true;
 }
 
 /** A scene's giver: the steps of its man's hand for a move, or null when it has none for it. */
@@ -280,8 +289,11 @@ const goPower = (a: Vec3, b: Vec3, ticks: number, firstStepM: number): number =>
 /** What a thing on a move is doing on a tick. */
 export type MovePart = "stands" | "rides" | "goes" | "landed";
 
-/** How the thing sits in the hold while it rides: where it lay at the touch, measured from the hold at the touch. It does not jump to the hold. */
-const inHold = (move: Readonly<HandMove>, steps: HandSteps): Vec3 => sub(move.from, steps.holdAt(steps.touch));
+/**
+ * How the thing sits in the hold while it rides: where it lay at the touch, measured from the hold at the touch.
+ * It does not jump to the hold. A thing that began in the hold (`inHand`) sits at the hold itself.
+ */
+const inHold = (move: Readonly<HandMove>, steps: HandSteps): Vec3 => (steps.inHand ? [0, 0, 0] : sub(move.from, steps.holdAt(steps.touch)));
 
 /**
  * The reader. Where a thing on a move is on a tick, with the steps of the hand that moves it:
