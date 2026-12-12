@@ -6956,3 +6956,38 @@ row_on_every_shape_film_ecafd11e_join_0743e0b4e.json.
   frame 165.
 - LZ2 (a GUESS): with a row on every shape the further-off
   point-frames read between 250,000 and 500,000.
+
+### Read LZ, run 10:50 to 10:57 PM MT, written 10:57 PM MT
+
+MEASURED by my reader by sum (d5e955378, not changed) on film
+ecafd11e, TIER film, NOT FITTED, over join 0743e0b4e's line files;
+record b6437/b6776_by_sum_every_frame_the_nine_against_a_row_on_
+every_shape_film_ecafd11e_join_0743e0b4e.json. Heads read back:
+ecafd11e, 0ede6f9a, scratch 13409779. NO head file made; no draw.
+Read against his records in this: none names these frames.
+
+- LZ1 HELD (a CHECK): with a row on every shape 1,998,153; 6,241;
+  20,827; 165.
+- LZ2 HELD (a GUESS): 351,693 further-off point-frames, between
+  250,000 and 500,000.
+
+The 29,126 frames that move the lips' box, by sum, summed over the
+frames (rows 2 and 3 from read LX, row 4 from this read):
+
+| rows given in memory | points over 10 | further off than with no rows by over 10 | frames of 15 or more further off | frames of 1 or more | most in a frame |
+|---|---|---|---|---|---|
+| none | 7,959,024 | - | - | - | - |
+| the nine of the scratch | 6,543,011 | 147,399 | 4,494 | 8,519 | 108 |
+| the nine and the frown pair | 6,516,355 | 334,404 | 6,706 | 14,485 | 178 |
+| every shape (67) | 1,998,153 | 351,693 | 6,241 | 20,827 | 165 |
+
+- The nine against every shape: further off under both 38,120
+  point-frames. By frame, every shape against the nine: fewer
+  further off in 5,834 frames, the same in 8,195, more in 15,097;
+  its count over 10 is under the nine's in 24,491 frames and over
+  it in 535.
+- So on paper, by this sum: more rows lower the points over 10 and
+  do not lower the further-off places; no set read here holds fewer
+  of them than the nine. Why: NOT READ. No cause supposed. It says
+  nothing of a px.
+- Tally: 465 cells, 109 not held, 4 not judged.

@@ -1484,6 +1484,16 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   NOT READ. Nothing MET.
 - Tally: 463 cells, 109 not held, 4 not judged.
 
+135. Added 10:57 PM MT: LZ read by sum over every frame, NO head file
+  made (reader d5e955378; record b6437/b6776_by_sum_every_frame_
+  the_nine_against_a_row_on_every_shape...json): LZ1, LZ2 held.
+  Over the 29,126 frames, points over 10 summed and further-off
+  point-frames and frames of 15 or more: no rows 7,959,024; the
+  nine 6,543,011, 147,399, 4,494; the nine and the frown pair
+  6,516,355, 334,404, 6,706; every shape (67) 1,998,153, 351,693,
+  6,241. Why: NOT READ. Nothing MET.
+- Tally: 465 cells, 109 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
