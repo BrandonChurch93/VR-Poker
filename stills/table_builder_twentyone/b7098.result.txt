@@ -84,8 +84,8 @@ both nights), the first joints of the middle and ring fingers
 55 + 47 | 61 + 72 (deepest 14.2 and 18.7 | 14.2 and 16.0), the
 pinky's first 22 | 36, the index's first 9 | 2, the second joints
 of the four 68 | 51; thumb none. The world calls the card
-"table" in 170 | 165 and "air" in 76 | 129. (a2)'s 252 | 378 are on the same count of
-ways and of (way, card) pairs (12 | 16; 29 | 42), all with a
+"table" in 170 | 165 and "air" in 76 | 129. (a2)'s 252 | 378
+are on the same count of ways and of (way, card) pairs (12 | 16; 29 | 42), all with a
 card that was his; (a4) touches the card's turn, not its place.
 Reader b7098.3.nothis.py.txt, outputs b7098.3.nothis.seed<2|3>.
 
