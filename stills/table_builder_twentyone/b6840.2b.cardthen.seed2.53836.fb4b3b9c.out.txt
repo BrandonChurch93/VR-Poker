@@ -1,0 +1,108 @@
+ZZC HEAD seed 2, the list read, the hold of 53836 asked to 53848; drawn from tick 53773 to 53850; mm; Sal's left hold as drawn on 53836: 307.297 836.185 -552.505; cards that ask for it: card.0 card.12 card.4 card.48 card.8
+ZZC T 53834 hold 298.821 836.512 -543.434 fromHoldAt 12.419 step none doing idle.0 since 53696 look glass since 53776
+ZZC C 53834 card.0 330.104 910.530 -538.195 toHoldAt 79.071 step none asked 0
+ZZC C 53834 card.12 316.388 914.915 -534.041 toHoldAt 81.375 step none asked 0
+ZZC C 53834 card.4 301.875 916.523 -530.662 toHoldAt 83.431 step none asked 0
+ZZC C 53834 card.48 287.140 915.299 -528.216 toHoldAt 85.178 step none asked 0
+ZZC C 53834 card.8 272.764 911.299 -526.820 toHoldAt 86.570 step none asked 0
+ZZC T 53835 hold 298.821 836.512 -543.434 fromHoldAt 12.419 step 0.000 doing idle.0 since 53696 look glass since 53776
+ZZC C 53835 card.0 330.104 910.530 -538.195 toHoldAt 79.071 step 0.000 asked 0
+ZZC C 53835 card.12 316.388 914.915 -534.041 toHoldAt 81.375 step 0.000 asked 0
+ZZC C 53835 card.4 301.875 916.523 -530.662 toHoldAt 83.431 step 0.000 asked 0
+ZZC C 53835 card.48 287.140 915.299 -528.216 toHoldAt 85.178 step 0.000 asked 0
+ZZC C 53835 card.8 272.764 911.299 -526.820 toHoldAt 86.570 step 0.000 asked 0
+ZZC T 53836 hold 307.297 836.185 -552.505 fromHoldAt 0.000 step 12.419 doing sip.1 since 53836 look glass since 53776
+ZZC C 53836 card.0 338.580 910.204 -547.266 toHoldAt 80.528 step 12.419 asked 0
+ZZC C 53836 card.12 324.863 914.588 -543.112 toHoldAt 80.894 step 12.419 asked 0
+ZZC C 53836 card.4 310.351 916.196 -539.733 toHoldAt 81.082 step 12.419 asked 0
+ZZC C 53836 card.48 295.616 914.972 -537.287 toHoldAt 81.089 step 12.419 asked 0
+ZZC C 53836 card.8 281.240 910.973 -535.891 toHoldAt 80.921 step 12.419 asked 0
+ZZC T 53837 hold 307.297 836.185 -552.505 fromHoldAt 0.000 step 0.000 doing sip.1 since 53836 look glass since 53776
+ZZC C 53837 card.0 302.515 891.309 -514.792 toHoldAt 66.961 step 52.079 asked 1
+ZZC C 53837 card.12 287.878 895.206 -511.099 toHoldAt 74.666 step 52.615 asked 1
+ZZC C 53837 card.4 272.534 896.636 -508.096 toHoldAt 82.673 step 53.044 asked 1
+ZZC C 53837 card.48 256.992 895.548 -505.921 toHoldAt 90.689 step 53.413 asked 1
+ZZC C 53837 card.8 241.769 891.992 -504.681 toHoldAt 98.466 step 53.780 asked 1
+ZZC T 53838 hold 307.297 836.185 -552.505 fromHoldAt 0.000 step 0.000 doing sip.1 since 53836 look glass since 53776
+ZZC C 53838 card.0 266.451 872.414 -482.318 toHoldAt 88.922 step 52.079 asked 1
+ZZC C 53838 card.12 250.894 875.824 -479.087 toHoldAt 100.711 step 52.615 asked 1
+ZZC C 53838 card.4 234.717 877.075 -476.459 toHoldAt 112.795 step 53.044 asked 1
+ZZC C 53838 card.48 218.368 876.123 -474.556 toHoldAt 124.818 step 53.413 asked 1
+ZZC C 53838 card.8 202.298 873.012 -473.471 toHoldAt 136.482 step 53.780 asked 1
+ZZC T 53839 hold 307.297 836.185 -552.505 fromHoldAt 0.000 step 0.000 doing sip.1 since 53836 look glass since 53776
+ZZC C 53839 card.0 230.386 853.519 -449.844 toHoldAt 129.441 step 52.079 asked 1
+ZZC C 53839 card.12 213.909 856.442 -447.075 toHoldAt 142.293 step 52.615 asked 1
+ZZC C 53839 card.4 196.901 857.514 -444.822 toHoldAt 155.685 step 53.044 asked 1
+ZZC C 53839 card.48 179.744 856.698 -443.191 toHoldAt 169.234 step 53.413 asked 1
+ZZC C 53839 card.8 162.827 854.032 -442.261 toHoldAt 182.603 step 53.780 asked 1
+ZZC T 53840 hold 308.129 834.515 -551.677 fromHoldAt 2.042 step 2.042 doing sip.1 since 53836 look glass since 53776
+ZZC C 53840 card.0 230.941 852.406 -449.291 toHoldAt 129.408 step 1.361 asked 1
+ZZC C 53840 card.12 214.464 855.328 -446.522 toHoldAt 142.186 step 1.361 asked 1
+ZZC C 53840 card.4 197.456 856.401 -444.270 toHoldAt 155.527 step 1.361 asked 1
+ZZC C 53840 card.48 180.299 855.585 -442.639 toHoldAt 169.043 step 1.361 asked 1
+ZZC C 53840 card.8 163.382 852.918 -441.709 toHoldAt 182.394 step 1.361 asked 1
+ZZC T 53841 hold 308.129 834.515 -551.677 fromHoldAt 2.042 step 0.000 doing sip.1 since 53836 look glass since 53776
+ZZC C 53841 card.0 194.784 833.696 -416.910 toHoldAt 176.214 step 52.019 asked 1
+ZZC C 53841 card.12 177.387 836.132 -414.602 toHoldAt 189.457 step 52.556 asked 1
+ZZC C 53841 card.4 159.546 837.026 -412.725 toHoldAt 203.395 step 52.987 asked 1
+ZZC C 53841 card.48 141.582 836.346 -411.366 toHoldAt 217.673 step 53.358 asked 1
+ZZC C 53841 card.8 123.818 834.124 -410.591 toHoldAt 231.967 step 53.729 asked 1
+ZZC T 53842 hold 308.129 834.515 -551.677 fromHoldAt 2.042 step 0.000 doing sip.1 since 53836 look glass since 53776
+ZZC C 53842 card.0 158.628 814.987 -384.528 toHoldAt 225.318 step 52.019 asked 1
+ZZC C 53842 card.12 140.309 816.936 -382.682 toHoldAt 238.946 step 52.556 asked 1
+ZZC C 53842 card.4 121.637 817.650 -381.180 toHoldAt 253.309 step 52.987 asked 1
+ZZC C 53842 card.48 102.866 817.107 -380.093 toHoldAt 268.108 step 53.358 asked 1
+ZZC C 53842 card.8 84.254 815.329 -379.473 toHoldAt 283.060 step 53.729 asked 1
+ZZC T 53843 hold 308.129 834.515 -551.677 fromHoldAt 2.042 step 0.000 doing sip.1 since 53836 look glass since 53776
+ZZC C 53843 card.0 122.471 796.278 -352.146 toHoldAt 275.494 step 52.019 asked 1
+ZZC C 53843 card.12 103.232 797.739 -350.761 toHoldAt 289.519 step 52.556 asked 1
+ZZC C 53843 card.4 83.728 798.275 -349.635 toHoldAt 304.264 step 52.987 asked 1
+ZZC C 53843 card.48 64.149 797.867 -348.819 toHoldAt 319.494 step 53.358 asked 1
+ZZC C 53843 card.8 44.691 796.534 -348.354 toHoldAt 334.980 step 53.729 asked 1
+ZZC T 53844 hold 311.113 835.482 -551.402 fromHoldAt 4.034 step 3.149 doing sip.1 since 53836 look glass since 53776
+ZZC C 53844 card.0 123.465 796.600 -352.054 toHoldAt 274.848 step 1.050 asked 1
+ZZC C 53844 card.12 104.227 798.062 -350.670 toHoldAt 288.840 step 1.050 asked 1
+ZZC C 53844 card.4 84.722 798.598 -349.543 toHoldAt 303.555 step 1.050 asked 1
+ZZC C 53844 card.48 65.144 798.190 -348.728 toHoldAt 318.758 step 1.050 asked 1
+ZZC C 53844 card.8 45.685 796.857 -348.263 toHoldAt 334.219 step 1.050 asked 1
+ZZC T 53845 hold 311.113 835.482 -551.402 fromHoldAt 4.034 step 0.000 doing sip.1 since 53836 look glass since 53776
+ZZC C 53845 card.0 86.977 777.784 -319.703 toHoldAt 325.804 step 52.269 asked 1
+ZZC C 53845 card.12 66.818 778.758 -318.780 toHoldAt 340.229 step 52.811 asked 1
+ZZC C 53845 card.4 46.482 779.115 -318.029 toHoldAt 355.332 step 53.246 asked 1
+ZZC C 53845 card.48 26.096 778.843 -317.485 toHoldAt 370.940 step 53.620 asked 1
+ZZC C 53845 card.8 5.790 777.954 -317.175 toHoldAt 386.881 step 53.994 asked 1
+ZZC T 53846 hold 311.113 835.482 -551.402 fromHoldAt 4.034 step 0.000 doing sip.1 since 53836 look glass since 53776
+ZZC C 53846 card.0 50.488 758.967 -287.351 toHoldAt 377.120 step 52.269 asked 1
+ZZC C 53846 card.12 29.409 759.454 -286.890 toHoldAt 391.996 step 52.811 asked 1
+ZZC C 53846 card.4 8.241 759.633 -286.515 toHoldAt 407.487 step 53.246 asked 1
+ZZC C 53846 card.48 -12.952 759.497 -286.243 toHoldAt 423.481 step 53.620 asked 1
+ZZC C 53846 card.8 -34.105 759.052 -286.088 toHoldAt 439.867 step 53.994 asked 1
+ZZC T 53847 hold 311.113 835.482 -551.402 fromHoldAt 4.034 step 0.000 doing sip.1 since 53836 look glass since 53776
+ZZC C 53847 card.0 14.000 740.150 -255.000 toHoldAt 428.666 step 52.269 asked 1
+ZZC C 53847 card.12 -8.000 740.150 -255.000 toHoldAt 444.009 step 52.811 asked 1
+ZZC C 53847 card.4 -30.000 740.150 -255.000 toHoldAt 459.892 step 53.246 asked 1
+ZZC C 53847 card.48 -52.000 740.150 -255.000 toHoldAt 476.263 step 53.620 asked 1
+ZZC C 53847 card.8 -74.000 740.150 -255.000 toHoldAt 493.071 step 53.994 asked 1
+ZZC T 53848 hold 312.324 843.276 -544.817 fromHoldAt 11.605 step 10.275 doing sip.1 since 53836 look You since 53848
+ZZC C 53848 card.0 14.000 740.150 -255.000 toHoldAt 428.666 step 0.000 asked 1
+ZZC C 53848 card.12 -8.000 740.150 -255.000 toHoldAt 444.009 step 0.000 asked 1
+ZZC C 53848 card.4 -30.000 740.150 -255.000 toHoldAt 459.892 step 0.000 asked 1
+ZZC C 53848 card.48 -52.000 740.150 -255.000 toHoldAt 476.263 step 0.000 asked 1
+ZZC C 53848 card.8 -74.000 740.150 -255.000 toHoldAt 493.071 step 0.000 asked 1
+ZZC T 53849 hold 312.324 843.276 -544.817 fromHoldAt 11.605 step 0.000 doing sip.1 since 53836 look You since 53848
+ZZC C 53849 card.0 14.000 740.750 -255.000 toHoldAt 428.533 step 0.600 asked 0
+ZZC C 53849 card.12 -8.000 741.050 -255.000 toHoldAt 443.815 step 0.900 asked 0
+ZZC C 53849 card.4 -30.000 740.750 -255.000 toHoldAt 459.768 step 0.600 asked 0
+ZZC C 53849 card.48 -52.000 741.050 -255.000 toHoldAt 476.082 step 0.900 asked 0
+ZZC C 53849 card.8 -74.000 740.750 -255.000 toHoldAt 492.955 step 0.600 asked 0
+ZZC T 53850 hold 312.324 843.276 -544.817 fromHoldAt 11.605 step 0.000 doing sip.1 since 53836 look You since 53848
+ZZC C 53850 card.0 14.000 740.150 -255.000 toHoldAt 428.667 step 0.600 asked 0
+ZZC C 53850 card.12 -8.000 741.050 -255.000 toHoldAt 443.815 step 0.000 asked 0
+ZZC C 53850 card.4 -30.000 740.150 -255.000 toHoldAt 459.893 step 0.600 asked 0
+ZZC C 53850 card.48 -52.000 741.050 -255.000 toHoldAt 476.082 step 0.000 asked 0
+ZZC C 53850 card.8 -74.000 740.150 -255.000 toHoldAt 493.071 step 0.600 asked 0
+ZZC MOST card.0: largest step from tick 53837 to 53850: 52.269 mm at tick 53845
+ZZC MOST card.12: largest step from tick 53837 to 53850: 52.811 mm at tick 53845
+ZZC MOST card.4: largest step from tick 53837 to 53850: 53.246 mm at tick 53845
+ZZC MOST card.48: largest step from tick 53837 to 53850: 53.620 mm at tick 53846
+ZZC MOST card.8: largest step from tick 53837 to 53850: 53.994 mm at tick 53845

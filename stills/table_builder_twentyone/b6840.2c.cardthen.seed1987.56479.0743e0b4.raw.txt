@@ -1,0 +1,135 @@
+HEAD 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 changes 1 zz 1
+COMMAND ZZ_SEED=1987 ZZ_AT=56479 ZZ_LAST=56492 ZZ_OUT=/home/user/prints/b6840.2c.cardthen.seed1987.56479.0743e0b4.out.txt NO_COLOR=1 npx vitest run --project unit tests/zz_cardthen.test.ts
+BOUNDS stopped after 25 s; stopped under 1600 MB available; not started under 1640 MB available or 2000 MB free on /
+START 11:46:22 PM available 7177 MB (the available column), disk 10447 MB free on /
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_cardthen.test.ts > zz card then > a card's drawn place through a hold of a tick gone by
+ZZC HEAD seed 1987, the list read, the hold of 56479 asked to 56492; drawn from tick 56416 to 56494; mm; Sal's left hold as drawn on 56479: 253.887 826.061 -503.061; cards that ask for it: card.1 card.2 card.35 card.49 card.9
+ZZC T 56477 hold 253.887 826.061 -503.061 fromHoldAt 0.000 step none doing idle.0 since 56352 look Vince since 56424
+ZZC C 56477 card.1 256.941 906.073 -490.290 toHoldAt 81.082 step none asked 0
+ZZC C 56477 card.2 271.453 904.464 -493.668 toHoldAt 80.894 step none asked 0
+ZZC C 56477 card.35 242.206 904.849 -487.843 toHoldAt 81.089 step none asked 0
+ZZC C 56477 card.49 285.170 900.080 -497.822 toHoldAt 80.528 step none asked 0
+ZZC C 56477 card.9 227.830 900.849 -486.448 toHoldAt 80.921 step none asked 0
+ZZC T 56478 hold 253.887 826.061 -503.061 fromHoldAt 0.000 step 0.000 doing idle.0 since 56352 look Vince since 56424
+ZZC C 56478 card.1 256.941 906.073 -490.290 toHoldAt 81.082 step 0.000 asked 0
+ZZC C 56478 card.2 271.453 904.464 -493.668 toHoldAt 80.894 step 0.000 asked 0
+ZZC C 56478 card.35 242.206 904.849 -487.843 toHoldAt 81.089 step 0.000 asked 0
+ZZC C 56478 card.49 285.170 900.080 -497.822 toHoldAt 80.528 step 0.000 asked 0
+ZZC C 56478 card.9 227.830 900.849 -486.448 toHoldAt 80.921 step 0.000 asked 0
+ZZC T 56479 hold 253.887 826.061 -503.061 fromHoldAt 0.000 step 0.000 doing idle.0 since 56352 look Vince since 56424
+ZZC C 56479 card.1 256.941 906.073 -490.290 toHoldAt 81.082 step 0.000 asked 0
+ZZC C 56479 card.2 271.453 904.464 -493.668 toHoldAt 80.894 step 0.000 asked 0
+ZZC C 56479 card.35 242.206 904.849 -487.843 toHoldAt 81.089 step 0.000 asked 0
+ZZC C 56479 card.49 285.170 900.080 -497.822 toHoldAt 80.528 step 0.000 asked 0
+ZZC C 56479 card.9 227.830 900.849 -486.448 toHoldAt 80.921 step 0.000 asked 0
+ZZC T 56480 hold 238.772 826.888 -495.776 fromHoldAt 16.799 step 16.799 doing show his cards.0 since 56480 look cards since 56480
+ZZC C 56480 card.1 241.826 906.899 -483.004 toHoldAt 84.158 step 16.799 asked 0
+ZZC C 56480 card.2 256.339 905.291 -486.382 toHoldAt 81.003 step 16.799 asked 0
+ZZC C 56480 card.35 227.091 905.675 -480.557 toHoldAt 86.964 step 16.799 asked 0
+ZZC C 56480 card.49 270.055 900.906 -490.536 toHoldAt 77.589 step 16.799 asked 0
+ZZC C 56480 card.9 212.715 901.676 -479.162 toHoldAt 89.352 step 16.799 asked 0
+ZZC T 56481 hold 238.772 826.888 -495.776 fromHoldAt 16.799 step 0.000 doing show his cards.0 since 56480 look cards since 56480
+ZZC C 56481 card.1 211.624 888.372 -457.670 toHoldAt 87.915 step 43.558 asked 1
+ZZC C 56481 card.2 226.968 886.942 -460.673 toHoldAt 78.916 step 43.131 asked 1
+ZZC C 56481 card.35 196.081 887.284 -455.495 toHoldAt 96.707 step 43.909 asked 1
+ZZC C 56481 card.49 241.605 883.045 -464.365 toHoldAt 69.967 step 42.584 asked 1
+ZZC C 56481 card.9 180.858 883.728 -454.255 toHoldAt 105.075 step 44.242 asked 1
+ZZC T 56482 hold 238.772 826.888 -495.776 fromHoldAt 16.799 step 0.000 doing show his cards.0 since 56480 look cards since 56480
+ZZC C 56482 card.1 181.421 869.844 -432.336 toHoldAt 110.319 step 43.558 asked 1
+ZZC C 56482 card.2 197.597 868.593 -434.964 toHoldAt 98.055 step 43.131 asked 1
+ZZC C 56482 card.35 165.071 868.892 -430.433 toHoldAt 122.464 step 43.909 asked 1
+ZZC C 56482 card.49 213.154 865.183 -438.195 toHoldAt 86.008 step 42.584 asked 1
+ZZC C 56482 card.9 149.001 865.781 -429.348 toHoldAt 134.210 step 44.242 asked 1
+ZZC T 56483 hold 238.772 826.888 -495.776 fromHoldAt 16.799 step 0.000 doing show his cards.0 since 56480 look cards since 56480
+ZZC C 56483 card.1 151.218 851.316 -407.003 toHoldAt 142.850 step 43.558 asked 1
+ZZC C 56483 card.2 168.226 850.244 -409.255 toHoldAt 129.315 step 43.131 asked 1
+ZZC C 56483 card.35 134.061 850.500 -405.372 toHoldAt 156.521 step 43.909 asked 1
+ZZC C 56483 card.49 184.703 847.321 -412.024 toHoldAt 116.302 step 42.584 asked 1
+ZZC C 56483 card.9 117.144 847.834 -404.441 toHoldAt 169.996 step 44.242 asked 1
+ZZC T 56484 hold 238.772 827.598 -495.776 fromHoldAt 16.849 step 0.710 doing show his cards.0 since 56480 look cards since 56480
+ZZC C 56484 card.1 151.218 851.790 -407.003 toHoldAt 142.934 step 0.474 asked 1
+ZZC C 56484 card.2 168.226 850.717 -409.255 toHoldAt 129.404 step 0.474 asked 1
+ZZC C 56484 card.35 134.061 850.974 -405.372 toHoldAt 156.596 step 0.474 asked 1
+ZZC C 56484 card.49 184.703 847.795 -412.024 toHoldAt 116.389 step 0.474 asked 1
+ZZC C 56484 card.9 117.144 848.307 -404.441 toHoldAt 170.057 step 0.474 asked 1
+ZZC T 56485 hold 238.772 827.598 -495.776 fromHoldAt 16.849 step 0.000 doing show his cards.0 since 56480 look cards since 56480
+ZZC C 56485 card.1 121.015 833.183 -381.669 toHoldAt 180.116 step 43.592 asked 1
+ZZC C 56485 card.2 138.855 832.290 -383.546 toHoldAt 165.997 step 43.165 asked 1
+ZZC C 56485 card.35 103.051 832.503 -380.310 toHoldAt 194.579 step 43.942 asked 1
+ZZC C 56485 card.49 156.253 829.854 -385.853 toHoldAt 152.593 step 42.617 asked 1
+ZZC C 56485 card.9 85.286 830.281 -379.534 toHoldAt 209.052 step 44.274 asked 1
+ZZC T 56486 hold 238.772 827.598 -495.776 fromHoldAt 16.849 step 0.000 doing show his cards.0 since 56480 look cards since 56480
+ZZC C 56486 card.1 90.812 814.577 -356.335 toHoldAt 219.668 step 43.592 asked 1
+ZZC C 56486 card.2 109.484 813.862 -357.837 toHoldAt 205.162 step 43.165 asked 1
+ZZC C 56486 card.35 72.041 814.033 -355.248 toHoldAt 234.652 step 43.942 asked 1
+ZZC C 56486 card.49 127.802 811.913 -359.683 toHoldAt 191.455 step 42.617 asked 1
+ZZC C 56486 card.9 53.429 812.255 -354.628 toHoldAt 249.813 step 44.274 asked 1
+ZZC T 56487 hold 238.772 827.598 -495.776 fromHoldAt 16.849 step 0.000 doing show his cards.0 since 56480 look cards since 56480
+ZZC C 56487 card.1 60.609 795.970 -331.001 toHoldAt 260.512 step 43.592 asked 1
+ZZC C 56487 card.2 80.113 795.434 -332.128 toHoldAt 245.670 step 43.165 asked 1
+ZZC C 56487 card.35 41.030 795.562 -330.186 toHoldAt 275.906 step 43.942 asked 1
+ZZC C 56487 card.49 99.352 793.972 -333.512 toHoldAt 231.642 step 42.617 asked 1
+ZZC C 56487 card.9 21.572 794.229 -329.721 toHoldAt 291.600 step 44.274 asked 1
+ZZC T 56488 hold 238.772 828.341 -495.776 fromHoldAt 16.933 step 0.742 doing show his cards.0 since 56480 look cards since 56480
+ZZC C 56488 card.1 60.609 796.217 -331.001 toHoldAt 260.484 step 0.247 asked 1
+ZZC C 56488 card.2 80.113 795.681 -332.128 toHoldAt 245.639 step 0.247 asked 1
+ZZC C 56488 card.35 41.030 795.809 -330.186 toHoldAt 275.879 step 0.247 asked 1
+ZZC C 56488 card.49 99.352 794.220 -333.512 toHoldAt 231.607 step 0.247 asked 1
+ZZC C 56488 card.9 21.572 794.476 -329.721 toHoldAt 291.573 step 0.247 asked 1
+ZZC T 56489 hold 238.772 828.341 -495.776 fromHoldAt 16.933 step 0.000 doing show his cards.0 since 56480 look cards since 56480
+ZZC C 56489 card.1 30.406 777.528 -305.668 toHoldAt 302.099 step 43.627 asked 1
+ZZC C 56489 card.2 50.742 777.171 -306.418 toHoldAt 286.926 step 43.200 asked 1
+ZZC C 56489 card.35 10.020 777.256 -305.124 toHoldAt 317.856 step 43.977 asked 1
+ZZC C 56489 card.49 70.901 776.196 -307.341 toHoldAt 272.537 step 42.652 asked 1
+ZZC C 56489 card.9 -10.285 776.367 -304.814 toHoldAt 334.004 step 44.308 asked 1
+ZZC T 56490 hold 238.772 828.341 -495.776 fromHoldAt 16.933 step 0.000 doing show his cards.0 since 56480 look cards since 56480
+ZZC C 56490 card.1 0.203 758.839 -280.334 toHoldAt 344.212 step 43.627 asked 1
+ZZC C 56490 card.2 21.371 758.660 -280.709 toHoldAt 328.705 step 43.200 asked 1
+ZZC C 56490 card.35 -20.990 758.703 -280.062 toHoldAt 360.310 step 43.977 asked 1
+ZZC C 56490 card.49 42.451 758.173 -281.171 toHoldAt 313.926 step 42.652 asked 1
+ZZC C 56490 card.9 -42.143 758.259 -279.907 toHoldAt 376.867 step 44.308 asked 1
+ZZC T 56491 hold 238.772 828.341 -495.776 fromHoldAt 16.933 step 0.000 doing show his cards.0 since 56480 look cards since 56480
+ZZC C 56491 card.1 -30.000 740.150 -255.000 toHoldAt 386.661 step 43.627 asked 1
+ZZC C 56491 card.2 -8.000 740.150 -255.000 toHoldAt 370.810 step 43.200 asked 1
+ZZC C 56491 card.35 -52.000 740.150 -255.000 toHoldAt 403.091 step 43.977 asked 1
+ZZC C 56491 card.49 14.000 740.150 -255.000 toHoldAt 355.613 step 42.652 asked 1
+ZZC C 56491 card.9 -74.000 740.150 -255.000 toHoldAt 420.030 step 44.308 asked 1
+ZZC T 56492 hold 238.772 829.105 -495.776 fromHoldAt 17.053 step 0.765 doing show his cards.0 since 56480 look cards since 56480
+ZZC C 56492 card.1 -30.000 740.150 -255.000 toHoldAt 386.661 step 0.000 asked 1
+ZZC C 56492 card.2 -8.000 740.150 -255.000 toHoldAt 370.810 step 0.000 asked 1
+ZZC C 56492 card.35 -52.000 740.150 -255.000 toHoldAt 403.091 step 0.000 asked 1
+ZZC C 56492 card.49 14.000 740.150 -255.000 toHoldAt 355.613 step 0.000 asked 1
+ZZC C 56492 card.9 -74.000 740.150 -255.000 toHoldAt 420.030 step 0.000 asked 1
+ZZC T 56493 hold 238.772 829.105 -495.776 fromHoldAt 17.053 step 0.000 doing show his cards.0 since 56480 look cards since 56480
+ZZC C 56493 card.1 -30.000 740.750 -255.000 toHoldAt 386.529 step 0.600 asked 0
+ZZC C 56493 card.2 -8.000 741.050 -255.000 toHoldAt 370.602 step 0.900 asked 0
+ZZC C 56493 card.35 -52.000 741.050 -255.000 toHoldAt 402.900 step 0.900 asked 0
+ZZC C 56493 card.49 14.000 741.350 -255.000 toHoldAt 355.326 step 1.200 asked 0
+ZZC C 56493 card.9 -74.000 740.750 -255.000 toHoldAt 419.908 step 0.600 asked 0
+ZZC T 56494 hold 238.772 829.105 -495.776 fromHoldAt 17.053 step 0.000 doing show his cards.0 since 56480 look cards since 56480
+ZZC C 56494 card.1 -30.000 740.150 -255.000 toHoldAt 386.661 step 0.600 asked 0
+ZZC C 56494 card.2 -8.000 741.050 -255.000 toHoldAt 370.602 step 0.000 asked 0
+ZZC C 56494 card.35 -52.000 741.050 -255.000 toHoldAt 402.900 step 0.000 asked 0
+ZZC C 56494 card.49 14.000 741.350 -255.000 toHoldAt 355.326 step 0.000 asked 0
+ZZC C 56494 card.9 -74.000 740.150 -255.000 toHoldAt 420.030 step 0.600 asked 0
+ZZC MOST card.1: largest step from tick 56480 to 56494: 43.627 mm at tick 56490
+ZZC MOST card.2: largest step from tick 56480 to 56494: 43.200 mm at tick 56491
+ZZC MOST card.35: largest step from tick 56480 to 56494: 43.977 mm at tick 56490
+ZZC MOST card.49: largest step from tick 56480 to 56494: 42.652 mm at tick 56491
+ZZC MOST card.9: largest step from tick 56480 to 56494: 44.308 mm at tick 56490
+
+ ✓ |unit| tests/zz_cardthen.test.ts (1 test) 14997ms
+     ✓ a card's drawn place through a hold of a tick gone by  14995ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  06:46:23
+   Duration  17.94s (transform 2.29s, setup 0ms, import 2.77s, tests 15.00s, environment 0ms)
+
+EXIT 0
+END 11:46:42 PM, 20 s by the wall; available at the least 6675 MB, now 7186 MB (the available column), read each second; disk 10447 MB free on /
+Headset: UNKNOWN
+PROBE /home/user/probes/zz_cardthen.test.ts sha256 b7cb98aefe0e4530af8d4f4dbe19a38335fdc255e38baf0769b55a45dce5d7c2; after: changes 0, zz 0, running 0

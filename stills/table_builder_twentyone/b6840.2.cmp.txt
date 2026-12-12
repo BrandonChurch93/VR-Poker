@@ -1,0 +1,81 @@
+B6840 (2): THE TWO TREES' PRINTS OF zz_cardthen SET BESIDE EACH OTHER.
+Made 11:49:15 PM MT, Dec 11 2026. MINE, NOT CAST by the first table.
+Headset: UNKNOWN against every mm and second.
+
+COMMAND  sha256sum b6840.2?.*.out.txt   (first 16 of each sum, lines)
+ 7ce076c27af47725 114 lines
+   b6840.2a.cardthen.seed1987.56479.fb4b3b9c.out.txt
+ 7ce076c27af47725 114 lines
+   b6840.2c.cardthen.seed1987.56479.0743e0b4.out.txt
+ 1d198faa94545b0e 108 lines
+   b6840.2b.cardthen.seed2.53836.fb4b3b9c.out.txt
+ 1d198faa94545b0e 108 lines
+   b6840.2d.cardthen.seed2.53836.0743e0b4.out.txt
+
+COMMAND  cmp <trial's out> <top's out>; diff ... | grep -c '^[<>]'
+ 2a (trial fb4b3b9c) against 2c (top 0743e0b4): THE SAME TO THE BYTE;
+   lines that differ: 0
+ 2b (trial fb4b3b9c) against 2d (top 0743e0b4): THE SAME TO THE BYTE;
+   lines that differ: 0
+
+WHAT THE PRINTS HOLD (the same on both trees), by grep on the out prints.
+"idle.0/56352" is doing idle.0 since tick 56352; "look" likewise.
+ seed 1987, the hold of 56479 asked to 56492:
+   lines of a tick (ZZC T) 18; lines of a card (ZZC C) 90,
+   of them asked 1: 60, asked 0: 30
+   cards: card.1 card.2 card.35 card.49 card.9
+   Sal's left hold as drawn, mm from its place on the hold's tick, by tick:
+     56477 0.000 mm, step none, idle.0/56352 look Vince/56424
+     56478 0.000 mm, step 0.000, idle.0/56352 look Vince/56424
+     56479 0.000 mm, step 0.000, idle.0/56352 look Vince/56424
+     56480 16.799 mm, step 16.799, show his cards.0/56480 look cards/56480
+     56481 16.799 mm, step 0.000, show his cards.0/56480 look cards/56480
+     56482 16.799 mm, step 0.000, show his cards.0/56480 look cards/56480
+     56483 16.799 mm, step 0.000, show his cards.0/56480 look cards/56480
+     56484 16.849 mm, step 0.710, show his cards.0/56480 look cards/56480
+     56485 16.849 mm, step 0.000, show his cards.0/56480 look cards/56480
+     56486 16.849 mm, step 0.000, show his cards.0/56480 look cards/56480
+     56487 16.849 mm, step 0.000, show his cards.0/56480 look cards/56480
+     56488 16.933 mm, step 0.742, show his cards.0/56480 look cards/56480
+     56489 16.933 mm, step 0.000, show his cards.0/56480 look cards/56480
+     56490 16.933 mm, step 0.000, show his cards.0/56480 look cards/56480
+     56491 16.933 mm, step 0.000, show his cards.0/56480 look cards/56480
+     56492 17.053 mm, step 0.765, show his cards.0/56480 look cards/56480
+     56493 17.053 mm, step 0.000, show his cards.0/56480 look cards/56480
+     56494 17.053 mm, step 0.000, show his cards.0/56480 look cards/56480
+   a card's largest step from the tick after the hold's to the last drawn:
+     card.1 43.627 mm at tick 56490
+     card.2 43.200 mm at tick 56491
+     card.35 43.977 mm at tick 56490
+     card.49 42.652 mm at tick 56491
+     card.9 44.308 mm at tick 56490
+ seed 2, the hold of 53836 asked to 53848:
+   lines of a tick (ZZC T) 17; lines of a card (ZZC C) 85,
+   of them asked 1: 60, asked 0: 25
+   cards: card.0 card.12 card.4 card.48 card.8
+   Sal's left hold as drawn, mm from its place on the hold's tick, by tick:
+     53834 12.419 mm, step none, idle.0/53696 look glass/53776
+     53835 12.419 mm, step 0.000, idle.0/53696 look glass/53776
+     53836 0.000 mm, step 12.419, sip.1/53836 look glass/53776
+     53837 0.000 mm, step 0.000, sip.1/53836 look glass/53776
+     53838 0.000 mm, step 0.000, sip.1/53836 look glass/53776
+     53839 0.000 mm, step 0.000, sip.1/53836 look glass/53776
+     53840 2.042 mm, step 2.042, sip.1/53836 look glass/53776
+     53841 2.042 mm, step 0.000, sip.1/53836 look glass/53776
+     53842 2.042 mm, step 0.000, sip.1/53836 look glass/53776
+     53843 2.042 mm, step 0.000, sip.1/53836 look glass/53776
+     53844 4.034 mm, step 3.149, sip.1/53836 look glass/53776
+     53845 4.034 mm, step 0.000, sip.1/53836 look glass/53776
+     53846 4.034 mm, step 0.000, sip.1/53836 look glass/53776
+     53847 4.034 mm, step 0.000, sip.1/53836 look glass/53776
+     53848 11.605 mm, step 10.275, sip.1/53836 look You/53848
+     53849 11.605 mm, step 0.000, sip.1/53836 look You/53848
+     53850 11.605 mm, step 0.000, sip.1/53836 look You/53848
+   a card's largest step from the tick after the hold's to the last drawn:
+     card.0 52.269 mm at tick 53845
+     card.12 52.811 mm at tick 53845
+     card.4 53.246 mm at tick 53845
+     card.48 53.620 mm at tick 53846
+     card.8 53.994 mm at tick 53845
+
+NOT IN THESE PRINTS: a card's turn (the probe prints its place only).
