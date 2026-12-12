@@ -1,0 +1,44 @@
+capped: root 2192 MB, /dev/shm 3760 MB, memory 6976 MB free, 7:14:59 PM
+join1_make.py film | root free at the start: 2191 MB (no run under 1,640 MB), /dev/shm 3759 MB
+the files: the standing head public/assets/men/vince-head.film.glb blob 4bcaaff2541e780a61e9c549424e8c0e0a355568, sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843, 9989532 B, rows 28273, triangles 50600 | tripo.json blob a3e89ff5259f4e2bdc44128e37c7f305d7a7885d | the first mouth's /dev/shm/lip11/mb/tick92.pose.json blob 8351d0abe3c0a4b4e9e7aa2c45038f6771b951dc | the kept seat rest /tmp/vh/joinrest/L_C_film/restb.film.json blob 94f065dc657c2d00650d3c5e9629014ceb29c5b1 | the page's laugh still /tmp/vh/pw/laugh.film.json blob 18b0ea1c21e54e2501fba5889d5bf20a709dd084
+the parked picture place 0.9941, 0.9941 holds 8405 rows (skin 2486) | THE JOINING TRIANGLES by the rule: 87 (the words: 87): YES
+######## (b) THE INDEX: one plain list of whole numbers: YES | 2 B a number, 151800 numbers at byte 1211848 of the file | read from the bytes it is the loader's list of triangles in its order: YES | every joining triangle names three different rows: YES
+   the list rewritten: index entries that differ 87 (one a joining triangle: YES) | bytes of the file that differ 142, all inside the index's own bytes (1211848 to 1515447): YES | length 9989532 B (the standing 9989532 B; bytes added 0)
+   THE TRIAL FILE WRITTEN: /dev/shm/join1/pair/9eba580b50a038393a082cc20a967dcb276722642eedf5c952b959455495e934.vince-head.film.glb | 9989532 B | blob 1e516c1bb1945d852c6514a36a83ac6c68cc3c98 | sha256 9eba580b50a038393a082cc20a967dcb276722642eedf5c952b959455495e934 | the limit 10,000,000 B, spare 10468 B (the standing file's spare 10,468 B)
+   read again by the loader: the same points YES, parts YES, picture places YES, every shape's moves YES, shapes' names YES, the triangles as rewritten YES, the file's words YES
+   on the trial file: triangles that hold a hidden skin row and a row of mouth_interior: 55, of them with three different rows (an area can be over 0): 0 | triangles of the list with a row named twice: 87 (the standing file: 0) | rows on no triangle: 76 (the standing file: 76); the rows that left: 0 (hidden skin 0, mouth_interior 0, other 0)
+######## (c) CELL (1) tripo.json's openingShape.poses.laugh in the world L (the page's laugh still's) (film) | the joining triangles' own drawing at the seat: 327 samples = 20.44 px2 (16 a px), in 103 whole px
+   ON THE STANDING FILE: a joining triangle NEAREST the eye: 0 samples = 0.00 px2, in 0 whole px, at the seat none | FIRST BY THE WORD (none more than 0.5 mm nearer): 0 samples = 0.00 px2, in 0 whole px | triangles of the head tried a ray: 10895 of 50600
+      the joining triangles NEAREST, each with its rows and its px2: none
+   ON THE TRIAL FILE at those samples: a joining triangle nearest the eye: 0 samples | where one stood NEAREST before, nearest now, px2 by part: none | of them NOTHING OF THE HEAD: 0 samples = 0.00 px2, in 0 whole px | how far behind the standing nearest the new nearest stands: middle 0.00 mm, greatest 0.00 mm
+      where one stood FIRST BY THE WORD before, nearest now, px2 by part: none | of them NOTHING OF THE HEAD: 0 samples = 0.00 px2, in 0 whole px
+######## (c) CELL (2) tripo.json's openingShape.poses.laugh in the world T (the kept rest's, turned -2.15 degrees to the eye) (film) | the joining triangles' own drawing at the seat: 327 samples = 20.44 px2 (16 a px), in 96 whole px
+   ON THE STANDING FILE: a joining triangle NEAREST the eye: 0 samples = 0.00 px2, in 0 whole px, at the seat none | FIRST BY THE WORD (none more than 0.5 mm nearer): 0 samples = 0.00 px2, in 0 whole px | triangles of the head tried a ray: 10723 of 50600
+      the joining triangles NEAREST, each with its rows and its px2: none
+   ON THE TRIAL FILE at those samples: a joining triangle nearest the eye: 0 samples | where one stood NEAREST before, nearest now, px2 by part: none | of them NOTHING OF THE HEAD: 0 samples = 0.00 px2, in 0 whole px | how far behind the standing nearest the new nearest stands: middle 0.00 mm, greatest 0.00 mm
+      where one stood FIRST BY THE WORD before, nearest now, px2 by part: none | of them NOTHING OF THE HEAD: 0 samples = 0.00 px2, in 0 whole px
+######## (c) CELL (3) the first mouth's tick92.pose.json in the world L (film) | the joining triangles' own drawing at the seat: 358 samples = 22.38 px2 (16 a px), in 103 whole px
+   ON THE STANDING FILE: a joining triangle NEAREST the eye: 0 samples = 0.00 px2, in 0 whole px, at the seat none | FIRST BY THE WORD (none more than 0.5 mm nearer): 4 samples = 0.25 px2, in 4 whole px | triangles of the head tried a ray: 12536 of 50600
+      the joining triangles NEAREST, each with its rows and its px2: none
+   ON THE TRIAL FILE at those samples: a joining triangle nearest the eye: 0 samples | where one stood NEAREST before, nearest now, px2 by part: none | of them NOTHING OF THE HEAD: 0 samples = 0.00 px2, in 0 whole px | how far behind the standing nearest the new nearest stands: middle 0.00 mm, greatest 0.00 mm
+      where one stood FIRST BY THE WORD before, nearest now, px2 by part: skin in the pictures 0.19; hidden skin 0.06 | of them NOTHING OF THE HEAD: 0 samples = 0.00 px2, in 0 whole px
+######## (c) CELL (4) the first mouth's tick92.pose.json in the world T (film) | the joining triangles' own drawing at the seat: 355 samples = 22.19 px2 (16 a px), in 106 whole px
+   ON THE STANDING FILE: a joining triangle NEAREST the eye: 0 samples = 0.00 px2, in 0 whole px, at the seat none | FIRST BY THE WORD (none more than 0.5 mm nearer): 1 samples = 0.06 px2, in 1 whole px | triangles of the head tried a ray: 12002 of 50600
+      the joining triangles NEAREST, each with its rows and its px2: none
+   ON THE TRIAL FILE at those samples: a joining triangle nearest the eye: 0 samples | where one stood NEAREST before, nearest now, px2 by part: none | of them NOTHING OF THE HEAD: 0 samples = 0.00 px2, in 0 whole px | how far behind the standing nearest the new nearest stands: middle 0.00 mm, greatest 0.00 mm
+      where one stood FIRST BY THE WORD before, nearest now, px2 by part: skin in the pictures 0.06 | of them NOTHING OF THE HEAD: 0 samples = 0.00 px2, in 0 whole px
+######## (c) CELL (5) the page's laugh still's own weights in its own world (film) | the joining triangles' own drawing at the seat: 356 samples = 22.25 px2 (16 a px), in 105 whole px
+   THE MOUTH'S BOX at the seat in this cell (the seat px of the 946 rows of extras.skinBehindTheLips, widened by 2 px, whole px): x 599..663, y 355..382
+   ON THE STANDING FILE: a joining triangle NEAREST the eye: 0 samples = 0.00 px2, in 0 whole px, at the seat none | FIRST BY THE WORD (none more than 0.5 mm nearer): 3 samples = 0.19 px2, in 2 whole px | triangles of the head tried a ray: 12510 of 50600
+      the joining triangles NEAREST, each with its rows and its px2: none
+   ON THE TRIAL FILE at those samples: a joining triangle nearest the eye: 0 samples | where one stood NEAREST before, nearest now, px2 by part: none | of them NOTHING OF THE HEAD: 0 samples = 0.00 px2, in 0 whole px | how far behind the standing nearest the new nearest stands: middle 0.00 mm, greatest 0.00 mm
+      where one stood FIRST BY THE WORD before, nearest now, px2 by part: hidden skin 0.12; skin in the pictures 0.06 | of them NOTHING OF THE HEAD: 0 samples = 0.00 px2, in 0 whole px
+######## (c) CELL (6) REST: the kept seat rest's own weights in its own world (film) | the joining triangles' own drawing at the seat: 412 samples = 25.75 px2 (16 a px), in 88 whole px
+   THE MOUTH'S BOX at the seat in this cell (the seat px of the 946 rows of extras.skinBehindTheLips, widened by 2 px, whole px): x 618..667, y 362..371
+   ON THE STANDING FILE: a joining triangle NEAREST the eye: 0 samples = 0.00 px2, in 0 whole px, at the seat none | FIRST BY THE WORD (none more than 0.5 mm nearer): 0 samples = 0.00 px2, in 0 whole px | triangles of the head tried a ray: 6581 of 50600
+      the joining triangles NEAREST, each with its rows and its px2: none
+   ON THE TRIAL FILE at those samples: a joining triangle nearest the eye: 0 samples | where one stood NEAREST before, nearest now, px2 by part: none | of them NOTHING OF THE HEAD: 0 samples = 0.00 px2, in 0 whole px | how far behind the standing nearest the new nearest stands: middle 0.00 mm, greatest 0.00 mm
+      where one stood FIRST BY THE WORD before, nearest now, px2 by part: none | of them NOTHING OF THE HEAD: 0 samples = 0.00 px2, in 0 whole px
+######## THE CELLS IN ONE LINE (film), px2 at the seat where a joining triangle stood NEAREST | FIRST BY THE WORD: (1) 0.00 | 0.00; (2) 0.00 | 0.00; (3) 0.00 | 0.25; (4) 0.00 | 0.06; (5) 0.00 | 0.19; (6) 0.00 | 0.00
+ended | 2.2 s | the greatest memory held 257 MB | root free 2191 MB, /dev/shm 3749 MB
+capped: exit 0
