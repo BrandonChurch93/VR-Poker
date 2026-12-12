@@ -1,0 +1,17 @@
+B6894 words, for point (1), written before any run of c187.sh. The second mouth's builder. Dec 12.
+The clock of this file's push is the push line's own; none is written here.
+
+(1) c187.sh, by file and by git alone, one start, bound 60 s. Nothing fetched, nothing changed, nothing deleted.
+ (a) Does the scratch head (sha256 13409779, "head.scratch.glb" in the trial's own record) stand on this machine:
+     as a file under /tmp or /home/user/workspace (by name, then by sha256 of every .glb of 1 MB or more, depth 5,
+     node_modules and references/approved left out), or as a blob of commit 7fd82c7c9f53.
+ (b) If it stands: what its file says of NORMAL steps, by c181.py and c173.py as pushed.
+ (c) By git alone: commit 7fd82c7c9f53's title, date, whose it is, the names that hold it.
+ If the head stands only as a blob, one copy is written to /tmp/t6894/ and left there.
+ FORECAST: the commit stands on this machine: 4 in 5. The scratch head stands here as a file: 1 in 2; as a blob of
+ that commit under some name: 1 in 2; one or the other: 2 in 3. If it stands: it carries 67 shapes with a NORMAL
+ step: 4 in 5; 9 of them not 0: 2 in 3. The commit is the head's builder's and is held by a branch that is not mine:
+ 1 in 2. Cost 5 to 30 s.
+(3) after it, on paper only: the smallest draw. No draw. (4) paper only, no run.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's; the trial's own not shown by a draw.
