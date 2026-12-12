@@ -1919,4 +1919,13 @@ switch, and I do not change a reader behind sent numbers.
 Outside the box such a file's shaded normals stay as the file
 stands: over all the head 4,144 of 9,650 points the face moves
 are over 10 degrees off with no rows (the record of 4:57 PM);
-what part of them the 3,143 rows mend outside the box is none.
+the 3,143 rows change no shaded normal outside the box.
+
+### A miss of mine (5:10 PM MT): the 5:05 PM mail left out z2's px
+
+B6600 (3) says the lead rules from that mail alone. My two
+lines on the film's shape normals did not say that a trial of
+the kind was made and not landed: z2 (this paper's lines 215 to
+226). Mailed now, sooner than the 25 minutes, as a correction
+of a mail the lead rules from. No number in the 5:05 PM mail
+was wrong.

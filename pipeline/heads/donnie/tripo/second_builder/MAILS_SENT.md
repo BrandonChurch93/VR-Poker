@@ -73,3 +73,15 @@ On yes: one scratch film so made, weighed, read by file; no draw.
 Nothing built. Disk 2626 MB. Tip 967ebd9c0.
 Next: where the fit's 397 dropped points outside the lips' box lie. Mail 5:35 PM.
 ```
+
+## Mail to /root, 5:10 PM MT Dec 11, 127 words, sooner: what my 5:05 mail left out
+
+```
+5:10 PM MT. Forecasts: 58 of 201 cells fell (W2, W4 since 5:05).
+MISS, mine: my 5:05 PM mail left out what bears on your ruling.
+1. A trial of this kind was made and not landed: my z2, Dec 9, the smile's pair as floats. STATED from my record trial_z2_px_differing_outside_the_corners_box_gl.json: at the hold 22,188 px film and 22,577 rough differed outside the corner's box against B4605 (4)'s bar of 0. The road was closed after it.
+2. Rows by the lips' box change no shaded normal outside the box (by the sum's reader's code).
+3. Such a file reaches no fitted file while teeth_nodes.py line 40 stands; that mend is its owner's.
+Nothing built. Disk 2625 MB. Tip cbc02ab15, then this record.
+Next mail 5:35 PM.
+```
