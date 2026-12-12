@@ -1,0 +1,24 @@
+b6923.words.txt -- the second mouth's builder, words and forecast BEFORE the start of B6923 (1). Pushed with its tool before the start.
+B6923 (1): by file alone, read only, bound 60 s a start: the read of WHAT_THIS_IS.md of the scratch commit 7fd82c7c9f53 and of the
+script it names, if their bytes stand on my machine; which file and line makes the numbers of the NORMAL steps and from what.
+
+THE TOOL: c194.sh <print limit>. One start: timeout 60 bash c194.sh 60 > c194.out (cwd /tmp/l99). One process at a time.
+ It takes the blob ids from my print c188.tree.txt (the list of that commit's tree) and looks for the bytes in the four git
+ folders I know (main clone, /tmp/wtJ, /tmp/wt26, /tmp/h6640) with GIT_NO_LAZY_FETCH=1, and as plain files in their work trees.
+ It reads the CONTENT of the md and of the .py files the md names, no other. Of the other files of second_builder and of the
+ b6609 paths it says only whether their bytes stand here (ids, no content).
+ Nothing fetched. No line of the head's changed. Nothing deleted. No draw, no make, no browser.
+ Prints: c194.out, c194.full.txt, c194.what.txt, c194.script.<name>.txt, c194.here.txt. Copies stay under /tmp/l99/c194files.
+ AFTER the start I read by hand my own prints c194.what.txt and c194.script.<name>.txt, if they come, to say from what the
+ line reckons the numbers. Named here, so that read is not by a tool of its own.
+
+FORECAST
+ The bytes of WHAT_THIS_IS.md stand on this machine: 1 in 4. (/tmp/h6640 holds the commit, and c192 did not find fit.py's blob in it.)
+ If they do: it names at least one .py: 3 in 4; that script's bytes stand here: 1 in 2; it has a line with NORMAL: 3 in 4.
+ Of the 312 .py under second_builder, some have bytes here: 1 in 2 (earlier commits of that folder may be in my main clone).
+ Cost: 2 to 20 s.
+ If the start ends by its bound alone with no reading, it may go once more at 90 s (B6923 (4)); I say so in the mail.
+
+GATES: no start under 1,640 MB of free memory, stop at 1,600 MB; disk floor 3,000 MB on root. Both as my paper has them.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+ 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
