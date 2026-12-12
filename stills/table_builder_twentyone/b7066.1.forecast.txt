@@ -1,0 +1,49 @@
+B7066 (1): FORECAST, WRITTEN AND PUSHED BEFORE ANY START
+The table's second builder, 9:36 AM MT, Dec 12, 2026 (clock read).
+Every number here is a FORECAST, mine, NOT CAST by the first
+table. Headset: UNKNOWN against every number.
+
+THE NIGHT NAMED: night.first, SEED 3, mode capture, the player
+played by the game, the list read (the night of 7:34 AM to 9:16
+AM was seed 2). Why 3: the next number; I have run nothing on it
+and have no print of it, so nothing here is fitted to it.
+
+WHAT: TWO starts, one a tree, one at a time, nothing beside one:
+the top 0743e0b4 first, then (a2) at 90 mm 0e336246. The same
+probe, zz_tipnot sha256 42a06b97...a93ef8, not changed; Donnie;
+rough. bash /tmp/b7066.1.sh <top|a290>, pushed beside this paper
+(the runner of 9:13 AM with the seed and the prints' names
+changed). Bound 75 s each. The same readers by file after.
+
+FORECAST (LOOSE where said: the night is not known to me)
+ Each start: 40 to 65 s by the wall, exit 0, 1 passed. LOOSE: a
+  longer night takes longer. If a start ends by its bound alone
+  with no reading, it goes once more at 112 s (1.5 times the
+  bound, B6940 (5); under the probe's own 120 s) and I say so.
+ Available column at the least: 6,400 to 6,700 MB.
+ Ways of his fan: 30 to 60; the same ways on both trees.
+ THE CHECK: there is no old print of seed 3 to hold a new one
+  against. What stands in its place: the probe is the file that
+  held the check on seed 2 at 9:14 and 9:16 AM, by sha256.
+ Joints and palm through a card of his fan on its way: the top
+  on every way, 25 to 75 a way; (a2) 0 on most ways, 0 to 15 in
+  all.
+ A card's rim through a card, two of his fan both on their way:
+  0 on both trees.
+ One of his fan on its way with one not his: the top 120 to 400
+  crossings on 5 to 14 ways, all on ways down; (a2) 15 to 100,
+  fewer than the top. 0 on the ways up.
+ WHAT B7066 (1) ASKS: every such crossing, on both trees, is
+  with a card that was his by its seat history, given up 0 to 6
+  ticks before; never his: 0. Its middle 800 to 890 mm high.
+ The split (d at 10 mm, a print, no bar), in 100 of a tree's
+  crossings: the top over 8 to 28, through its middle 50 to 78,
+  under 8 to 28; (a2) over 8 to 38, through 62 to 92, under 0
+  to 5.
+ The thumb: 0. The most turn of a card in a tick: 24 to 26
+  degrees, none over 30.
+
+A fallen forecast on the first start is written and pushed
+before the second. No bar is set; nothing is called MET or NOT
+MET; no test of record is run, written or changed; scratch stays
+not offered, not laid.
