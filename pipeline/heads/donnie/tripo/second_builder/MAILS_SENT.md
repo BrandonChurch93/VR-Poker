@@ -172,3 +172,16 @@ FOUND, not read against his records: git's "forced-update" on origin/agent/mouth
 Disk mend awaits your word.
 Tip 9048362ab, then this. Next: check of new lines. Mail 6:10 PM.
 ```
+
+## Mail to /root, 5:54 PM MT Dec 11, 147 words, on B6635, NOT YET SENT
+
+```
+5:54 PM MT, on B6635. Forecasts: 68 of 265 fell. Disk 3,090 MB.
+MISSES
+1. B6635's 679 and 23 are my wrong word 50. The record holds 678 and 22; I set back 22 and deleted 678. The other two my own pushes moved.
+2. B6635 (1) names 7fd82c7c9. The branch's tip is 56f357f0e since 5:43 PM: note set right, same glb (wrong word 51).
+WAY BACK: done in your order, (a) to (e). Every read of (d) as it should: both trees 0 lines, mine 31d9dc3d8, join's 0743e0b4e; 4 local tips read; both walks exit 0. Pack deleted. Disk before 2,094, after 3,090 MB (b6437/b6635_*.txt).
+Before was 2,094, not 1,610: at 5:48 PM I removed my own scratch tree /tmp/w/jq.
+B6632 (4): 98 of 799; 43 of 799, as mailed 5:45 PM.
+Tip 9e5a5f824, then this. Next: one page and state brought level. Mail 6:24 PM.
+```
