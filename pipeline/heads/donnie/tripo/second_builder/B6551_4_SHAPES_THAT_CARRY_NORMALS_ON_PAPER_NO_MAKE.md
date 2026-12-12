@@ -10563,3 +10563,40 @@ Read against his records: none holds these (rg at read NS for the
 keys furtherOff outside my folder: 0 files). Why: NOT READ. No
 cause supposed. Nothing MET; no set picked or offered.
 - Tally: 675 cells, 147 not held, 5 not judged.
+
+### Forecast NW, written 6:35 AM MT Dec 12, before the run (B6945 (2))
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), NOT FITTED; a new reader of mine, the_off_under_
+rows_fitted_at_named_times_each_shape_s_mean_standing_weight_
+beside_rows_of_weight_1_scaled_parted_by_how_many_rows_stand_by_
+sum_over_every_frame.py, committed with this forecast before it
+runs; it was parsed, never run; no head file and no frame was
+read. Run script /dev/shm/s1/nw.sh. NO head file made, no draw.
+ONE start: two runs, one after the other, a row on every shape,
+--times 0.25,0.5,1,2: film ecafd11e (67), rough 0ede6f9a (57).
+Its bound: 25 minutes for the whole start (read NU took 12); by
+B6945 (4), if it ends by the bound alone it may go once more at
+37.5 minutes. Disk / at the start is printed first.
+Read: no rows; SCALED; and four sums FITTED AT t = 0.25, 0.5, 1,
+2: each shape's row made at t times its mean standing weight
+(held to 1 at most), divided by that weight, then taken times
+the frame's weight as a file's row is. At 1 it is read NU's
+MEANW. The mean weights are those of all 170 files, as in read
+NU. Sums in memory; no file holds them; no plan of a mend; no
+set is picked or offered.
+
+- NW1 (a CHECK against read NU's records): film: further off
+  SCALED 351,693; at 1 217,985; mean off no rows 12.33, SCALED
+  4.723, at 1 4.112. Rough: 318,406; 174,884; 14.258, 5.665,
+  4.918.
+- NW2 (a GUESS): film: further off at 2 is over at 1's 217,985
+  and under SCALED's 351,693.
+- NW3 (a GUESS): film: the mean off at 2 is over at 1's 4.112.
+- NW4 (a GUESS): film: of the four, the least mean off is at 1.
+- NW5 (a GUESS): film: further off at 0.25 is over further off
+  at 0.5.
+- NW6 (a GUESS): rough: further off at 2 is over at 1's 174,884
+  and under SCALED's 318,406.
+- NW7 (a GUESS): rough: of the four, the least mean off is at 1.
+No cause supposed.
