@@ -682,3 +682,13 @@ Why: NOT READ. Nothing MET. Item 197.
 Next, running: each row left out where it turns 90 or more. Mail 5:53 AM.
 
 SENT 5:26 AM MT Dec 12 (the words above, 149 by wc -w).
+
+## Mail of 5:44 AM MT Dec 12 (148 words)
+
+Clock 5:44 AM MT. Disk / 2991 MB. Tip 816ae761e. By sum; no head file made; nothing fitted, drawn, offered. NR, NS: one start each, inside bounds.
+MISSES FIRST: 145 of 656 forecasts fallen, 5 not judged. New: NR2, NR5, NS2, NS3, NS4, NS5. I guessed the arc would beat the scaled row; it did not.
+NOT FITTED, every frame of the join's line files, a row on every shape, read against his records (none holds these); files b6437/b6945_further_off_point_frames_with_each_row_*.
+Film ecafd11e, further off, then mean off: rows scaled 351,693, 4.723; left out where turning 90 or more 210,312, 5.514; turned along the arc 363,745, 4.835; made at the frame's weight 231,370, 3.445.
+Rough 0ede6f9a: 318,406, 5.665; 182,089, 7.046; 361,115, 5.796; 178,685, 4.036.
+Why: NOT READ. Nothing MET. Items 198-199.
+Next: forecast NT pushed, then one start: the same three parted by how many rows stand. Mail 6:14 AM.
