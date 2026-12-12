@@ -1,0 +1,16 @@
+B6781 WORDS 4, before item 3's read. Clock read 10:09:29 PM MT Dec 11. Root 3261 MB, memory 7108 MB (df -m /, free -m).
+MEASURED by G's read (python3 c158.py ... 20; 1 s; print pushed with these words as b6781/c158.out): control HELD.
+ At all 7 px of the +x end the front triangle by my lay is skin alone; none holds a row of part 5. G1 held.
+ 4 px hold a row at a shared place (G2 held). A triangle of my loop (part 5) lies under every one of the 7 px, behind the skin:
+ 0.35, 0.40, 0.77, 1.31 mm behind at those 4; 2.27 to 3.17 mm at the other 3. G3 held. The nearest loop row (12445, 12444) stands
+ 0.35 to 1.21 mm from those 4, up to 3.69 mm from the others. G4 held.
+ So G does not say the page draws my loop there: by the lay the skin is in front at each px. It cannot say what the page's depth did
+ at 0.35 mm. I name no change of my fit.
+ITEM 3, the read, once: bash c159.sh 400 /tmp/tsc9 <clone> /tmp/wt26 /tmp/wtJ bcbbbe7c   (stdout to one small print under /tmp/l99)
+ git with --no-optional-locks, find, stat. No file written by the tool, nothing deleted. Each file left under /tmp/tsc9 by name against
+ the scratch tip and, beside it, the main clone's HEAD, bcbbbe7c and the two work trees' HEADs.
+ FORECAST H1: 297 files. Nineteen in twenty.
+ FORECAST H2: most of the 297 (over 250) stand on one of the four other trees: tsc9 was a copy of an older commit. One in two.
+ FORECAST H3: under 20 files stand on no tree read. One in two. I do not know it.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2.
+ These are the base's. No draw is run; no count is counted anew.
