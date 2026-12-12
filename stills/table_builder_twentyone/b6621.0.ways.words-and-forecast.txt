@@ -1,0 +1,44 @@
+B6621 (4): THE OPEN MEASURE OF ROAD W. WORDS AND FORECAST, PUSHED BEFORE
+THE RUN.
+Written 5:30:48 PM MT, Dec 11 2026, by the table's second builder. MINE, NOT CAST.
+Headset: UNKNOWN. No ms bar is asked and none is given.
+
+WHAT IS RUN
+ The probe zz_waysw (sha256 a193b2cfbfcd8e50448a25124c24c913be7ca007056c66dd
+ 49205e7ab2158b47; beside this paper as b6621.zz_waysw.test.ts.txt), untracked
+ in the tree of the scratch e3fcb0cf and taken out again. Seed 2 alone, the
+ list read, one process:
+   /tmp/probe.sh zz_waysw <raw print> ZZ_SEED=2 ZZ_OUT=<out print>
+   (NO_COLOR=1 npx vitest run --project unit tests/zz_waysw.test.ts)
+ Free memory is read on the available column before it; floor 1,500 MB;
+ disk floor 2,000 MB.
+
+WHAT IT MEASURES
+ The whole scene is drawn on every tick of the night (the three men's draws,
+ then the table's), and each man's left hold is read as it then stands: the
+ hold AS DRAWN on that tick. On every tick, for every hold of a tick gone by
+ that the table's drawer asks for (a card that left a hand on a path; a card
+ laid on its way down), the man is posed for that tick two ways by his own
+ built body, on the world of the tick the hold is asked on:
+   W:    his slice as the reader's own sliceThen gives it (action set back
+         and the WRITTEN look before);
+   LINE: the same with lookBefore taken off (as ab14c7dc poses him).
+ Each is set against the hold as drawn on the tick the card left: place in
+ mm, turn in degrees, the largest and where (tick, hold's tick, man, action,
+ cards), for Sal, Vince and Donnie. Nothing is kept between ticks.
+
+FORECAST (before the run)
+ 1. Holds asked: 98 (Sal 55, Vince 19, Donnie 24), as my print of 4:49 PM;
+    with none / one / two or more looks inside 40/15/0, 10/9/0, 18/6/0.
+ 2. W, Sal: 0.000 mm and 0.000 degrees on every tick asked.
+ 3. W, Vince and Donnie: 0.000 mm and 0.000 degrees on every tick asked.
+    This is the weaker forecast: no measure of mine has ever posed their
+    holds against a drawn one. What could fell 2 or 3: a pose that reads
+    something of the world of the later tick that the reader does not set
+    back (a line said, a tell put on or taken off, his cards' word, talk,
+    things), or a body that keeps something from the draw before.
+ 4. LINE: over 0.01 mm at some holds with one look begun inside, for Sal at
+    the least; the farthest under 30 mm (my roads print's 15.739 mm at the
+    cuts of seed 2). At every hold with no look inside: 0.000 mm.
+ 5. Asks whose drawn hold was not kept: 0.
+ 6. No stack way (by file).
