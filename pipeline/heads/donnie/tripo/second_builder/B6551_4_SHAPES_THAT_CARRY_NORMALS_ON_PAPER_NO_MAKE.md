@@ -2732,3 +2732,16 @@ half the peak (1,914 over 10 degrees) and 9,463 at a quarter
 (646); 9,650 is the peak's. The lips' box is 799 at both, as
 written: 98 of 799 and 43 of 799 stand. Stood in a pushed paper
 for under 2 minutes; in no mail. The line now says so.
+
+## What my fetch of 5:35 PM brought, as a record: FORECAST (5:39 PM MT); read-only, nothing removed
+
+So that the count in my 5:38 PM mail stands on a committed
+reader and a record, not on a line of my own. Tool second_
+builder/remote_tracking_names_a_fetch_made_or_moved_from_git_
+logs_read_only.py (new; mine; it reads .git/logs and the pack
+folder's file sizes; it writes one json; it runs no git
+command). Window: 5:34:30 to 5:36:30 PM MT. Forecast:
+- FT1: 679 new names and 23 moved.
+- FT2: pack files in the window: 2 or 3 (a .pack, an .idx,
+  maybe a .rev) of one pack, pack-4511f3de; their bytes in all
+  1,044,810,605 or a little over (a .rev).
