@@ -1,0 +1,59 @@
+b7139a paper, clock read 12:18:13 PM MT Dec 12
+Mail 567, the second mouth's builder to the lead, on B7139: THE LIGHT IS READ. It is world.light.man-top-donnie, Donnie's own top light. With its shadow alone off the corners read right 13 and left 6 (38 and 27 as they stand). The check is still red; its limit is 0. I call nothing MET.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+MISSES, mine: 1. The pick rule of c243.gen.mjs (the casting spot light nearest above his head's mount) took the lamp, not Donnie's top light. I had not read where the lamp stands before I wrote the rule. It cost one start; B7139 (3) covered it.
+FORECAST: c243p: the pick FELL (I forecast Donnie's top light; my words named the wrong cause for a lamp pick). Its other lines held (38 and 27 if not the one; 210 s against about 215).
+ c245p: all held: the pick light 4 at 0.55, right 13, left 6, 207 s against about 210, lowest disk 3,447 MB, npm's logs 33 to 34.
+GUARD: I find no hash, count or name in B7139 that differs from my paper. Two starts were used of the four B7139 gives (the one of (2) and one of (3)).
+
+MEASURED, B7139 (1) (node --check /tmp/l99/c243.gen.mjs, 12:08:48 PM): rc 0, no line printed. The file's sha f6f3011bbc74, as pushed.
+
+MEASURED, THE START OF (2) (bash /tmp/l99/c243.sh 40 c243p /tmp/l99/c241p.npmlogs.after.txt; tools and words pushed first at f0461703; then python3 -B /tmp/l99/c244.py 44 c243p, rc 0):
+ The read 12:09:01 PM to 12:12:28 PM, rc 0, 210 s against the wall of 300 s. Not ended from outside. Lowest free disk 3,448 MB, memory 4,424 MB. npm's logs 32 to 33, none gone.
+ THE LIGHTS, all under world.lights: 8 with a shadow (7 SpotLight, 1 PointLight), 4 cast. His head mount at 0.852, 1.291, 0.01.
+  world.light.man-top-sal, casts, shadow.intensity 0.55, strength 6.2, at 0, 2.51, -0.76.
+  world.light.man-top-vince, casts, 0.55, 6.2, at -0.76, 2.51, 0.
+  world.light.man-top-donnie, casts, 0.55, 6.2, at 0.76, 2.51, 0; 1.223 from the mount.
+  world.light.lamp, casts, 1, strength 4.107, at -0.007, 1.61, -0.027; 0.917 from the mount.
+  Not casting: world.light.man-fill-sal, man-fill-vince, man-fill-donnie (SpotLight) and world.light.neon (PointLight).
+ THE PICK WAS THE LAMP. Read back after the picture: shadow.intensity 0 on 1 of 8 (the lamp), the rest as before on 7 of 7, castShadow as before on 8 of 8.
+ With the lamp's shadow alone off: right 38, left 27, each px at its very Lum. 0 of 5,551 px of either patch differ. The lamp's shadow touches no px of either patch.
+
+MEASURED, THE START OF (3) (bash /tmp/l99/c245.sh 40 c245p /tmp/l99/c243p.npmlogs.after.txt; tools, words and forecast pushed first at 1328c349, 12:13:30 PM; then python3 -B /tmp/l99/c244.py 44 c245p, rc 0):
+ c245.gen.mjs (d021ca63ed52) is c243.gen.mjs with one line changed: the pick by name, world.light.man-top-donnie. It was not loaded dry and not checked by node; the grant named c243.gen.mjs alone for that.
+ The read 12:13:39 PM to 12:17:03 PM, rc 0, 207 s against the wall of 300 s. Not ended from outside. Lowest free disk 3,447 MB (stop 3,050), memory 4,454 MB (stop 1,600). npm's logs 33 to 34, none gone. Processes left 0. The run tree back at 4afd7ee6 with 0 status lines.
+ Files after: the standing film 1b847a62d9b9 (the file handed in), the trial 6a754a5a16ac, the first copy 561730da1fec, the third copy e7d3b2f24be6.
+ THE PICK: light 4, world.light.man-top-donnie; its shadow.intensity was 0.55. Read back after the picture: 0 on 1 of 8 (light 4), the rest as before on 7 of 7, castShadow as before on 8 of 8.
+ RIGHT: the check's number 13 (standing film 38). 25 of the 38 hollow px rose to Lum 41.1 to 44.1. 13 stay dark, Lum 7.5 to 37.0; 2 at their very Lum. By column: 912: 2, 911: 6, 910: 4, 909: 1.
+ LEFT: the check's number 6 (standing film 27). 21 of the 27 rose to Lum 42.6 to 45.6. 6 stay dark, Lum 15.8 to 39.8, at columns 762: 1, 763: 2, 764: 3.
+ Px of the patch that differ from the standing film: right 2,295 of 5,551 (hollow 721, upper teeth 479, skin 1,095); left 2,031. No px changed its part.
+ These are the counts and the Lum ranges of the start with all shadows off (Mail 564), line for line. Whether the two pictures are the same px for px: NOT READ.
+ I stopped there, as B7139 (3) says. The lights of Sal and Vince were not taken.
+
+B7139 (4), ON PAPER, five lines:
+ 1. WHICH LIGHT: world.light.man-top-donnie, the SpotLight at 0.76, 2.51, 0 over his seat, strength 6.2, shadow.intensity 0.55. It alone accounts for 25 of 38 at the right and 21 of 27 at the left. The lamp accounts for none.
+ 2. WHICH DRAW casts it: NOT READ. These reads switch a light, not a draw.
+ 3. THE SMALLEST CHANGE I would ask of the lights' file's holder: that the hollow (part 1 of the draw "head") take no shadow from that light's map; one term by part where the head's shader takes a light's shadow (lights.ts shader lines 1400 to 1504, or materials.ts line 211).
+ 4. ITS FORECAST for both corners: right 13, left 6, as this read gave with the whole of that light's shadow off. Still red; the limit is 0. With the rim's normal changed too at my tool's line 1251: right about 5, left 6. Still red. I propose neither.
+ 5. What holds the 13 and the 6 is no light's shadow map: all shadows off gave the same 13 and 6. I touch no line of lights.ts or materials.ts and mail no owner.
+
+Line 24 of my chain stands as it stood (-t "rough, the hold", chain 584c93763383). The answers c243p.second.json and c245p.second.json are on no branch. The second and third copies stay under /tmp, placed nowhere. No src line; no change at my fit tool; nothing named, offered, laid, joined or deleted; no test changed; no limit moved; no line of lights.ts or materials.ts touched; no mail to either owner. The trial stays where it is.
+
+UNKNOWN
+What the approved picture holds at the corners; that read is yours. Since when either tier has the hold's red. Which draw casts the shadow on the hollow. Whether Sal's and Vince's top lights do the same to their own heads. What holds the 6 px at the left and the 13 at the right. What one more picture costs in the page. What hfShadow does to the hollow. Why a skin px moves when only the hollow's normals change.
+Which file and line of the second head builder made the steps on the skin. The rest of Mail 528's list stands.
+
+NOT DONE
+No wording chosen. No change proposed at any file. The lights of Sal and Vince one by one. The rough tier with any shadow off or with the third copy. One light off and the rim's normal together. The maker's line. hfShadow's size. No far-dot count of the trial's or of any copy's own. Road W stays on paper.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. B7139 is at its end with the light named on paper; the page tool does not start again without a forecast pushed first and your word. I start nothing. Mail at your word, or 30 minutes after this one at the latest.
