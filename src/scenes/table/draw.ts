@@ -1861,7 +1861,21 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
           const rideHand = fanCardPose(fanAt(then), from.i, from.n);
           const rideShare = onMove ? (onMove.way ?? 0) : wayShareOf(t);
           const ride = rideWayPose(rideBase, rideHand, from.hand, rideShare, rowCardPose(name, 0, open).q, open);
-          salPropPoses.set(t.id, keptShare < rideShare ? { p: ride.p, q: rideWayPose(rideBase, rideHand, from.hand, keptShare, rowCardPose(name, 0, open).q, open).q } : ride);
+          // SCRATCH TRIAL (a9) (the lead's B7248 (1), Dec 12, 2026; on (a8)): NOT OFFERED, NOT LAID. The given-up card
+          // goes with the kept cards' share only through its own fold (while its thin axis still turns: down to
+          // `foldEnd`, read off its own rule at the way's nine steps). Under that it goes by its own share alone, so
+          // the spin about its thin axis after the fold is at its own way's pace, as on the top.
+          const rideAt = (share: number) => rideWayPose(rideBase, rideHand, from.hand, share, rowCardPose(name, 0, open).q, open).q;
+          let foldEnd = 0;
+          if (keptShare < rideShare) {
+            const lie = qTurn(rideBase.q, [0, 1, 0]);
+            for (let j = 8; j >= 1 && foldEnd === 0; j -= 1) {
+              const a = qTurn(rideAt(j / 9), [0, 1, 0]);
+              if (a[0] * lie[0] + a[1] * lie[1] + a[2] * lie[2] > 1 - 1e-9) foldEnd = j / 9;
+            }
+          }
+          const drawnShare = Math.min(rideShare, Math.max(keptShare, foldEnd));
+          salPropPoses.set(t.id, drawnShare < rideShare ? { p: ride.p, q: rideAt(drawnShare) } : ride);
         }
       }
       if (fan.length === 0) return;
