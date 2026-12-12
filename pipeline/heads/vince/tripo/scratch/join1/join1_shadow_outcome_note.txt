@@ -1,0 +1,16 @@
+join1_shadow_outcome_note.txt -- A DATED NOTE: the forecast lines N1 to N5 of join1_shadow_words.txt (639203f1, not reworded) against
+what the run printed. Clock read 1:28:58 AM MT, Dec 12, 2026, before writing. By /root/vince_head_second. N6 to N8 are said by the
+reading tool's own print (join1_shadow_px.print.txt, 8f76be94). The run's prints: join1_shadow.run.print.txt (4abdc53d).
+ N1 the copy takes 380 to 440 MB of /dev/shm and 0 MB of root: read 406 MB (/dev/shm 3,716 -> 3,310 MB), root 2,191 -> 2,191 MB: HELD.
+ N2 the copy's look.json parses, holds no lightGroups.lamp.men.top.shadow and equals the export's with that key deleted (node: YES);
+    the export's and the clone's look.json read one sha256 each at every read, before the copy and after the draws: HELD.
+ N3 the drawer runs from the copy, both draws exit 0 with six stills each: HELD.
+ N4 each draw takes 260 to 300 s: read 249 s (standing) and 245 s (made): FELL, both under. Memory's low not under 2,900 MB: read
+    4,028 MB and 3,830 MB: that half held. The stop from outside stood at 367 s and was not reached.
+ N5 0 MB of root and under 10 MB of /dev/shm a draw: root 2,191 MB before and after each; /dev/shm 3,237 -> 3,230 and 3,230 -> 3,224 MB:
+    HELD. Files newer than a draw's start under /tmp/vh/game/node_modules/.vite: 0 and 0; in the export: 0 and 0; in the copy: 1 and 1
+    (by its date the folder out/work/site of the copy; no file of the copy carries a date after the first draw's start).
+ The key in the export's look.json lies on lines 53 to 62 (the comma of line 52 went with it in the copy). join1_three_run_paper.txt
+ (2a279b0f) names "lines 54 to 60" and five values; the key also holds nearM 0.4, farM 1.65 and a note. The paper is not reworded.
+ The copy was deleted at 1:28:09 AM: /dev/shm 3,297 -> 3,703 MB, root 2,191 -> 2,191 MB. The copies of approved pictures and their link
+ were deleted before the read (files left 0). The stills are kept in /dev/shm/join1/S_off and M_off (7 MB each by du). No third draw.
