@@ -1,0 +1,19 @@
+film_sum_paper.txt -- ON PAPER, NOT GRANTED: the size of a read I asked for in Report 424 (the same sums of row 665 on the two film
+files). Written Dec 12 after the clock read 9:40:33 AM MT by Vince's head's second builder. No tool is written and nothing runs
+until the lead's word; if it comes, a dated forecast is pushed before the tool's file.
+
+THE SIZE, MEASURED at 9:40 AM by a few-line node read of each file's own JSON header (no python, no draw):
+ placed film  public/assets/men/vince-head.film.glb                 9,989,532 B | head 28,273 points, 50,600 triangles, 68 targets
+ made film    /dev/shm/join1/most/vince-head.film.most.glb          9,989,532 B | head 28,273 points, 50,600 triangles, 68 targets
+ both: the toothpick 60 points, 116 triangles; two eyeballs of 417 points, 736 triangles each.
+ against the rough (ring105_sum.print.txt): head 7,439 points, 12,646 triangles: 4.0 times the triangles.
+
+THE SUM OF THE COST (a SUM, not a reading): eye2_sum.py took 2.7 s for 1,144 lines to the eye against 12,646 triangles. Two rings
+and one eye on the film: 572 lines against 50,600 triangles, about 2.0 times that work, with the load of 68 targets of 28,273 points
+(about 46 MB as float64): 6 to 15 s expected; bound 60 s by the tool's own alarm. Memory: each line's arrays about 10 MB; far under
+the guard's cap of 3,000,000 kB. Root's dip 0 to 1 MB. No file written.
+
+WHAT IT WOULD READ: at the file's ring and at 1.05 mm, the row's eye, the 22 counts and the 286 flags of each ring on the film
+files, beside the rough's. WHAT IT WOULD NOT READ: any px of the film on the page (not granted); the page's own flags on the film.
+
+WHAT STAYS: nothing placed, offered or laid; no row reworded; no file of record changed; the film file not opened for writing.
