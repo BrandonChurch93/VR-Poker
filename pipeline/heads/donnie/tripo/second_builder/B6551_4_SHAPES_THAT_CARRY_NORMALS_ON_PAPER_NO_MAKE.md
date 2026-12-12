@@ -6705,3 +6705,19 @@ The face: E1.08 frame 19 (bytes in the FR read above). Lips' box,
   over 10 from 111 to 91 on the face of two pairs alone (read LS)
   and left it at 143 on this frame of the line file. Why: NOT READ.
 - Tally: 450 cells, 108 not held, 4 not judged.
+
+### Forecast LU, written 10:27 PM MT before one run by sum
+
+A NEW reader of mine, points_further_off_than_with_no_rows_under_a_
+face_for_two_sets_of_rows_by_sum_no_file_made.py: my by-sum reader's
+lines done three times for one face (no rows, the nine, the nine
+and the frown pair), with point set beside point. Film ecafd11e,
+TIER film, NOT FITTED; E1.08 frame 19; NO head file made. Out:
+b6437/b6776_by_sum_e1_08_frame_19_points_further_off_the_nine_
+against_the_nine_and_the_frown_pair.json.
+
+- LU1 (a CHECK against the LT records): over 10 in the box reads
+  487 with no rows, 143 with the nine, 143 with the frown pair too.
+- LU2 (a CHECK against the FR record): with the nine, 40 points are
+  further off than with no rows by over 10 degrees.
+- LU3 (a GUESS): with the frown pair given rows too, under 40.
