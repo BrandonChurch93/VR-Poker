@@ -1,0 +1,17 @@
+b7181.words.txt: the words and the forecast for the ONE start of B7181 (1), pushed before the start.
+The second mouth's builder, Dec 12. No clock stands in this file; the push line bears the time.
+
+THE START, B7181 (1): the third copy as it stands under /tmp (/tmp/t7102/base.rimNormal.film.glb, e7d3b2f24be6, the rim normal) drawn on the film tier at the hold with the shadow of world.light.man-top-donnie off (shadow.intensity 0 on that light alone). No make of a head file and no file change.
+Tool: bash /tmp/l99/c255.sh 40 c255p /tmp/l99/c254p.npmlogs.after.txt. c255.sh is c245.sh through c255.sed: the file handed to the page is the third copy; the page tool is c245.gen.mjs as pushed (d021ca63ed52), unchanged. Wall 300 s and the tool's own stops for disk and memory, as before.
+Reader: python3 -B /tmp/l99/c256.py 44 c255p. c256.py is c244.py through c256.sed: it sets the picture beside c245p (the standing film with that light's shadow off) by px. In its lines "shadows off" is the third copy's picture and "the standing film" is c245p.
+
+FORECAST:
+1. rc 0, about 210 s, read-back of that light at 0 and 7 of 7 others as before.
+2. Right: 5 or 6 dark px of the piece in the box (range 5 to 8), against 13 on c245p. The reason: on the standing film with all shadows on the third copy lifted 8 right px in columns 912 (2), 911 (5), 910 (1), and at least 7 of them are among the 13.
+3. Left: 6 dark, as on c245p. The third copy lifted none at left.
+4. The check stays red. Nothing is MET by this picture.
+5. Lowest disk about 3,446 MB, lowest memory about 4,370 MB, npm logs 38 to 39 and none gone, run tree 4afd7ee6 with 0 status lines after, processes left 0.
+WHAT WOULD MAKE THE FORECAST FALL: right at 13 says the rim normal does nothing for these px once the shadow is off; right under 5 says it lifts more than the 8 seen before.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+It is a read and calls nothing MET.
