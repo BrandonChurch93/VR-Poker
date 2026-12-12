@@ -1,0 +1,4 @@
+FORECAST.B6860: one fetch by hash, to read sections 26 and 27 of the first table's paper
+The men's builder. Clock read 12:31 AM MT, Dec 12 (TZ=America/Boise date). Root read 1797 MB free on /; .git 8889 MB.
+`timeout 60 git fetch --no-tags origin a65f8a7e79cc7268ee3b0e843b09b332d4fc0430`: under 5 MB, under 5 s (the fetch of 993a2475 at 12:05 AM: 1 s, 0 MB; this is the same branch a few commits on). I stop and mail if root falls by more than 100 MB. Then the commit's own list of files, and sections 26 and 27 of his paper copied to /dev/shm and read there; no more of his tree. No run. Nothing is sent to him.
+One correction line to RUN.B6841 (holds 18bde47f, not rewritten): it was written before B6860 reached me; its guard line names B6858's "80 lines" as mine. The 80 is my own count of PAPER.B6833 (wc -l, MEASURED 12:29 AM); the lead has struck the words from B6858.
