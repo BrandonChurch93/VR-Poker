@@ -1,0 +1,5 @@
+capped: root 2193 MB, /dev/shm 3765 MB, memory 6970 MB free, 5:45:24 PM
+lips_line_rest film row y 365 | R1 share 0.407 against no less than 0.51 NOT MET | free of the stick 0.404 (no bar) | R2 12 at x 643 against no more than 20 MET
+lips_line_rest rough row y 365 | R1 share 0.467 against no less than 0.51 NOT MET | free of the stick 0.463 (no bar) | R2 18 at x 641 against no more than 20 MET
+NOT MET: film R1; rough R1
+capped: exit 1
