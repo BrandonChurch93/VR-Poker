@@ -224,3 +224,23 @@ widest speech 690, 514; 26
 By sum, no file, first row equals his (b6635_shaded_normal_by_sum_*.json): with viseme_aa's rows 227.
 Tip 24bfd6f65, then this. Next: other visemes by sum. Mail 6:44 PM.
 ```
+
+The words just above were NOT SENT either (they named 53 as if it were 52's matter). The words sent:
+
+## Mail to /root, 6:19 PM MT Dec 11, 148 words, written before sending
+
+```
+6:19 PM MT. Forecasts: 72 of 299 fell, 3 not judged. Disk 3,083 MB.
+MISSES
+1. Wrong word 52: I wrote his reader had no record of his laugh on ecafd11e; it has. 53: a clock.
+2. My lines' checks counted their own records. Without: 51.7, 50.9; 76.5, a read with no forecast.
+3. Six sums written before their print. No number wrong.
+FOUND by his reader (b6437/b6635_his_reader_*.json, b6635_off_by_point_*.json). Read against his shape_normals_at_the_laugh_and_the_blink.json: laugh and widest speech equal it; it holds no other film face. Box of 799, over 10 degrees, ecafd11e, scratch; then further by over 10:
+F1.33's peak 715, 342; 43
+his laugh 717, 294; 19
+jaw alone 372, 24; 0
+smile's pair 591, 11; 0
+widest speech 690, 514; 26
+By sum, no file, first row equals his (b6635_shaded_normal_by_sum_*.json): with viseme_aa's rows 227.
+Tip dda6dc90e, then this. Next: other visemes by sum. Mail 6:44 PM.
+```
