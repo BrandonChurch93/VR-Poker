@@ -1130,6 +1130,10 @@ export const makeReach = (
     }
     return shortM;
   };
+  // (The spread, a scratch trial, B6967 (3)) The first touch's wrist and turn kept, and the arm's three bones as they were.
+  const spreadW = new THREE.Vector3();
+  const spreadT = new THREE.Quaternion();
+  const keptArm = [new THREE.Quaternion(), new THREE.Quaternion(), new THREE.Quaternion()] as const;
   const pushAfterTopUp = (track: Track, now: Readonly<NowLike>, entered?: () => CameIn | null, poseBefore?: (d: CameIn["before"]) => void): Reached | null => {
     const after = afterTopUp(track, entered);
     if (!after || !poseBefore || now.step < after.came.step) return null;
@@ -1247,11 +1251,38 @@ export const makeReach = (
       // was as the steps drawn are of the steps there are: the same length on every step.
       wristAtFirst(track, tops, wheres, wrist, t0);
       const along = (now.step - came.step + 1) / (first - came.step + 1);
+      // (The spread) A held payment before its touch: half of what the pads need on the step before and on the
+      // step after (W's own lift there, the hand as it is posed now) is laid on this step, so a rise or a fall
+      // of the wrist goes over two steps and not one. The arm's bones are put back after each.
+      let spread = 0;
+      if (held && now.step < first) {
+        spreadW.copy(wrist);
+        spreadT.copy(t0);
+        keptArm[0].copy(upper.quaternion);
+        keptArm[1].copy(fore.quaternion);
+        keptArm[2].copy(hand.quaternion);
+        for (const k of [now.step - 1, now.step + 1]) {
+          if (k < came.step || k >= first) continue;
+          const at = (k - came.step + 1) / (first - came.step + 1);
+          alongBy(cameWrist, ahead, hEdge, spreadW, at, wrist);
+          t0.copy(qNow.copy(cameTurn).slerp(spreadT, at));
+          if (Math.hypot(wrist.x, wrist.z) < TABLE.feltRadius + REACH.railM) wrist.y = Math.max(wrist.y, TABLE.feltY + REACH.wristOverM);
+          const y0 = wrist.y;
+          liftedOver(solveArm(upper, fore, hand, wrist, t0));
+          spread = Math.max(spread, (wrist.y - y0) / 2);
+          upper.quaternion.copy(keptArm[0]);
+          fore.quaternion.copy(keptArm[1]);
+          hand.quaternion.copy(keptArm[2]);
+        }
+        wrist.copy(spreadW);
+        t0.copy(spreadT);
+      }
       if (held) alongBy(cameWrist, ahead, hEdge, wrist, along, wrist);
       else wrist.lerpVectors(cameWrist, wrist, along);
       t0.copy(qNow.copy(cameTurn).slerp(t0, along));
       // Over the table the wrist's joint is kept over the felt's top.
       if (Math.hypot(wrist.x, wrist.z) < TABLE.feltRadius + REACH.railM) wrist.y = Math.max(wrist.y, TABLE.feltY + REACH.wristOverM);
+      wrist.y += spread;
       // (W) A held payment before its touch: over the rail's ring as well; else the lift L-b as it was.
       const solved = solveArm(upper, fore, hand, wrist, t0);
       return { share: along, shortM: held && now.step < first ? liftedOver(solved) : liftedIn(solved), late, from: [cameWrist.x, cameWrist.y, cameWrist.z] };
