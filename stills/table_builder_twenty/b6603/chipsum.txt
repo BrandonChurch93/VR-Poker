@@ -1,0 +1,32 @@
+tracks of the two runs the same at every step: True ; steps 40
+step 0: R (-232.9, 813.5, -503.8)
+step 16: R (-172.8, 920.4, -450.9)
+step 17: R (-172.8, 920.4, -450.9)
+step 20: R (-172.8, 920.4, -450.9)
+step 21: R (-197.7, 841.8, -372.0)
+step 22: R (-228.3, 833.5, -334.0)
+step 23: R (-238.3, 836.6, -312.9)
+step 24: R (-234.3, 835.6, -321.7)
+step 25: R (-234.3, 835.6, -321.7)
+step 26: R (-234.3, 835.6, -321.7)
+step 28: R (-234.3, 835.6, -321.7)
+step 32: R (-217.5, 797.3, -490.6)
+step 39: R (-232.9, 813.5, -503.8)
+check by the print: step 17 to the drawn hold of 28,860: 52.2 mm; step 21 to that of 28,864: 37.0 mm; step 21 to that of 28,867: 37.0 mm; step 0 to that of 28,845: 0.2 mm
+seed 10: tick 29100; 19 stacks; at rest (moved 0.0): 19; path true: 0; where/spot [('table', 'pile')]; y [743.0, 749.0, 755.0, 761.0, 767.0, 773.0, 779.0, 785.0, 791.0, 797.0]; x -278.9 to -226.9; z -326.0 to -256.1
+   stack.Sal.20: ([5.3, 755.0, -24.9], 'table', 'pot')
+   step 16: hold to the 19 rest places 209.3 (stack.Sal.38) to 268.8 mm; within 60 mm: 0 of 19; level distance 160.4 to 203.4 mm; hold above the stack's foot 123.4 to 177.4 mm
+   step 21: hold to the 19 rest places 105.4 (stack.Sal.36) to 154.8 mm; within 60 mm: 0 of 19; level distance 88.1 to 120.7 mm; hold above the stack's foot 44.8 to 98.8 mm
+   step 22: hold to the 19 rest places 65.7 (stack.Sal.38) to 118.1 mm; within 60 mm: 0 of 19; level distance 44.9 to 77.9 mm; hold above the stack's foot 36.5 to 90.5 mm
+   step 24: hold to the 19 rest places 62.1 (stack.Sal.38) to 112.2 mm; within 60 mm: 0 of 19; level distance 37.7 to 65.7 mm; hold above the stack's foot 38.6 to 92.6 mm
+   step 39: hold to the 19 rest places 186.2 (stack.Sal.34) to 255.4 mm; within 60 mm: 0 of 19; level distance 183.0 to 247.7 mm; hold above the stack's foot 16.5 to 70.5 mm
+   nearest of any step to any stack: 61.1 mm at step 23 (stack.Sal.38)
+seed 15: tick 26140; 19 stacks; at rest (moved 0.0): 19; path true: 0; where/spot [('table', 'pile')]; y [743.0, 749.0, 755.0, 761.0, 767.0, 773.0, 779.0, 785.0, 791.0, 797.0]; x -278.9 to -226.9; z -326.0 to -256.1
+   stack.Sal.20: ([5.3, 755.0, -24.9], 'table', 'pot')
+   step 16: hold to the 19 rest places 209.3 (stack.Sal.38) to 268.8 mm; within 60 mm: 0 of 19; level distance 160.4 to 203.4 mm; hold above the stack's foot 123.4 to 177.4 mm
+   step 21: hold to the 19 rest places 105.4 (stack.Sal.36) to 154.8 mm; within 60 mm: 0 of 19; level distance 88.1 to 120.7 mm; hold above the stack's foot 44.8 to 98.8 mm
+   step 22: hold to the 19 rest places 65.7 (stack.Sal.38) to 118.1 mm; within 60 mm: 0 of 19; level distance 44.9 to 77.9 mm; hold above the stack's foot 36.5 to 90.5 mm
+   step 24: hold to the 19 rest places 62.1 (stack.Sal.38) to 112.2 mm; within 60 mm: 0 of 19; level distance 37.7 to 65.7 mm; hold above the stack's foot 38.6 to 92.6 mm
+   step 39: hold to the 19 rest places 186.2 (stack.Sal.34) to 255.4 mm; within 60 mm: 0 of 19; level distance 183.0 to 247.7 mm; hold above the stack's foot 16.5 to 70.5 mm
+   nearest of any step to any stack: 61.1 mm at step 23 (stack.Sal.38)
+seeds 10 and 15 rest places the same: True

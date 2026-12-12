@@ -1,0 +1,163 @@
+// zz_loose: a reading tool of table_builder_twenty's, never committed to a code branch: tests/table.loosesteps.test.ts of bfa3d3fa as it
+// stands with ONE line changed, its seed read from ZZ_SEED. The row's own bars then speak for another seed; a red row here is a print, no bar.
+// NO LOOSE THING OF THE TABLE GOES FURTHER THAN 60 MM IN A TICK AS IT IS DRAWN, PATHS INCLUDED (the lead's
+// rulings B528, B785 (4) and B850 (2), Dec 5, 2026). One whole night (`night.first`, seed 2, the made-up player
+// playing the player's moves; the sound's list read first as the page reads it, `readTheList`) is stepped tick
+// by tick on the rough tier, the headset's; at every tick the three built men and the table are drawn, and the
+// place every thing of `world.things` is drawn at (its row of its kind's one instanced mesh, or its own
+// object) is read against the place it was drawn at on the tick before. A thing not drawn on either tick (it
+// is away, or hidden in a hand) has no step on that tick.
+// Whose a step over 60 mm is:
+//   - the player's: the thing is in a hand of the player's on either tick (the made-up player's hands here);
+//   - a man's hold's own: a hold of a man (left or right) itself went over 60 mm in the tick and the thing is
+//     drawn within WITH_HOLD_M of it (his hand goes that far with the thing in it: the men's builders');
+//   - the table's: every other. Counted by kind and by what the man who moves it (its stamp's seat, or its
+//     seat) is doing. These are what is held: none of a card, a stack or any other thing but a man's glass, and
+//     of a man's glass GLASS_OVER_MOST or fewer (a holding line: see there).
+// What was there before (MEASURED by the joiner's probe on seeds 2, 5 and 9, which reads the world's place and
+// not the drawn one): a stack that lands on a pile was lifted to its top in one tick (466 steps, to 234 mm:
+// mended in pathAt, the pile is climbed on the way); a card laid down from a man's hand and put on a path on
+// the same tick (a fold, a discard, a gather) was at its path's start at once (577 steps, to 373 mm: mended
+// in cards.ts, what is left of its way from the hand rides on its path: wayLeftOf).
+// No browser and nothing rendered: the scene's own objects are read, as tests/table.fansteps.test.ts reads them.
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
+import { startNight } from "../src/capture/worldtake";
+import { clockNumbers, config } from "../src/core/config";
+import { markStandIn } from "../src/core/parts";
+import { createRandom } from "../src/core/random";
+import type { Ctx, FrameInfo, Stage, World } from "../src/core/world";
+import { builtDonnie, builtDonnieState } from "../src/scenes/donnie/built";
+import { joinDonnie } from "../src/scenes/donnie/built/man";
+import { DONNIE } from "../src/scenes/donnie/character";
+import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
+import { bakeSalHoldTracks } from "../src/scenes/sal/built/handsteps";
+import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
+import { SAL } from "../src/scenes/sal/character";
+import { system as tableSystem } from "../src/scenes/table";
+import { readTheList } from "../src/sound/testing/listread";
+import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
+import { joinVince } from "../src/scenes/vince/built/man";
+import { VINCE } from "../src/scenes/vince/character";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+const bodyFile = (man: string): string => join(repo, "public", "assets", "men", `${man}-body.rough.glb`);
+const MEN = ["Sal", "Vince", "Donnie"] as const;
+type Man = (typeof MEN)[number];
+const SEED = Number(process.env.ZZ_SEED ?? 2);
+const ZZ_IDS = String(process.env.ZZ_ID ?? "").split(",");
+const ZZ_FROM = Number(process.env.ZZ_FROM ?? 0);
+const ZZ_TO = Number(process.env.ZZ_TO ?? Infinity);
+// B6588 (3)(a): windows by man, "Donnie:20854-20964,Vince:23915-24025"; a thing is printed in its own man's window only.
+const ZZ_WINS = String(process.env.ZZ_WIN ?? "").split(",").filter(Boolean).map((w) => ({ m: w.split(":")[0]!, a: Number(w.split(":")[1]!.split("-")[0]), b: Number(w.split(":")[1]!.split("-")[1]) }));
+const inWin = (id: string, tick: number): boolean => (ZZ_WINS.length === 0 ? tick >= ZZ_FROM && tick <= ZZ_TO : ZZ_WINS.some((w) => id.split(".")[1] === w.m && tick >= w.a && tick <= w.b));
+/** B528: no thing goes further than this in a tick, metres. */
+const STEP_MOST_M = 0.06;
+/** The lead's bar for the largest step of all (B785, 4): under this, metres. */
+const LARGEST_UNDER_M = 0.1;
+/** A thing this near a man's hold that itself went over STEP_MOST_M in the tick went with his hand, metres. */
+const WITH_HOLD_M = 0.3;
+
+/** The table's steps over 60 mm in the night of every thing but a man's glass. */
+const TABLE_OVER_MOST = 0;
+/**
+ * A HOLDING LINE, NOT THE BAR (what is asked is 0, as the lead's B832 (3) has it for the fan): the steps over
+ * 60 mm of a man's glass that the table draws in his hand at a sip (draw.ts, carryGlass). MEASURED Dec 5, 2026
+ * on this night, 16: 8 of Donnie's while he sips; 8 of Sal's, of which 6 on the tick his sip is cut by another
+ * action with the glass still up (it is drawn back at its place on the felt at once: the largest, 407.4 mm at
+ * tick 27536, as he calls for the cards). When a glass may be in the hand is the gate's (`mayCarryGlass` of
+ * the holds' builder, ruling B818: it waits for the join's tip); this goes to 0 in the gate's commit or is
+ * said again there with what is left.
+ */
+const GLASS_OVER_MOST = 16;
+/** The three built men and the table of the rough tier, built into one root as the page builds them. */
+const sceneOf = async () => {
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+  const root = new THREE.Group();
+  const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "rough", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+  stage.scene.add(root);
+  const noStandIn = (): never => {
+    throw new Error("a stand-in was asked for: the built files did not load");
+  };
+  const sal = await builtSal({ standIn: noStandIn, load: () => joinSalFromDisk("rough") })(SAL, stage, ctx);
+  const vince = await builtVince({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("vince"));
+      return joinVince({ config, body: body.scene, animations: body.animations, tier: "rough" });
+    },
+  })(VINCE, stage, ctx);
+  const donnie = await builtDonnie({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("donnie"));
+      return joinDonnie({ config, body: body.scene, animations: body.animations });
+    },
+  })(DONNIE, stage, ctx);
+  expect([builtSalState().drawn, builtVinceState().drawn, builtDonnieState().drawn], "the three men are built").toEqual(["built", "built", "built"]);
+  await tableSystem.build!(stage, ctx);
+  let every: THREE.InstancedMesh | null = null;
+  root.traverse((o) => {
+    if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === "every card") every = o as THREE.InstancedMesh;
+  });
+  expect(every, "the table's one mesh of cards").not.toBeNull();
+  return {
+    // The table's own group: its instanced meshes and the objects of the things that have one are its children.
+    root: (every! as THREE.InstancedMesh).parent as THREE.Object3D,
+    draw(world: World, seed: number) {
+      const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed, tier: "rough", diagnostic: "none", captions: false };
+      sal.draw(world, f);
+      vince.draw(world, f);
+      donnie.draw(world, f);
+      tableSystem.draw!(world, f);
+    },
+    dispose() {
+      sal.dispose?.();
+      vince.dispose?.();
+      donnie.dispose?.();
+    },
+  };
+};
+
+// PROBE, never committed (the first table's builder, B6603 (3)): A SUM, nothing drawn. (1) Sal's hold tracks baked by
+// the scene's own bakeSalHoldTracks on the built Sal of the rough tier: his R and L hold at every step of the clip
+// ZZ_CLIP. (2) The night of ZZ_SEED stepped in the world alone to ZZ_TO: the world's place of each thing of ZZ_ID
+// on ZZ_TO and 20 ticks before (at rest or not).
+describe("zz chip step", () => {
+  it("the hold at each step of the clip and the things' rest places", async () => {
+    const scene = await sceneOf();
+    try {
+      const CLIP = process.env.ZZ_CLIP ?? "sal.action.top-up-his-money.1";
+      const tracks = bakeSalHoldTracks(builtSalState().man! as never);
+      const tr = tracks.get(CLIP);
+      const out: string[] = [];
+      const mm = (p: readonly number[]) => `(${p.map((x) => (x * 1000).toFixed(1)).join(", ")})`;
+      out.push(`ZZK clip ${CLIP}: ${tr ? `steps ${tr.steps}, ${tr.R.length} places` : "NO TRACK"}; clips tracked ${tracks.size}`);
+      if (tr) for (let st = 0; st < tr.R.length; st++) out.push(`ZZK step ${st}: R ${mm(tr.R[st]!)} L ${mm(tr.L[st]!)}`);
+      const SEEDN = Number(process.env.ZZ_SEED ?? 10);
+      const TO = Number(process.env.ZZ_TO ?? 0);
+      const IDS = (process.env.ZZ_ID ?? "").split(",").filter(Boolean);
+      const n = startNight({ preset: "night.first", seed: SEEDN, mode: "capture", autoplay: true });
+      const world: World = n.engine.world;
+      const was = new Map<string, readonly number[]>();
+      while (!world.game.over && world.tick < TO) {
+        n.engine.step(1);
+        if (world.tick === TO - 20) for (const t of world.things.list) if (t && IDS.includes(t.id)) was.set(t.id, [...t.p]);
+      }
+      for (const t of world.things.list) {
+        if (!t || !IDS.includes(t.id)) continue;
+        const w = was.get(t.id);
+        const moved = w ? Math.hypot(t.p[0] - w[0]!, t.p[1] - w[1]!, t.p[2] - w[2]!) * 1000 : NaN;
+        out.push(`ZZW ${t.id} seed ${SEEDN} tick ${world.tick}: world ${mm(t.p)}; where ${t.where}, spot ${String(t.data.spot)}, path ${t.data.path === true}, seat ${String(t.data.seat)}, chips ${String(t.data.count ?? t.data.n ?? "?")}; moved in the last 20 ticks ${moved.toFixed(1)} mm`);
+      }
+      out.push(`ZZW END seed ${SEEDN} tick ${world.tick}; Sal "${world.men.Sal.action}" since ${world.men.Sal.actionSince}`);
+      (await import("node:fs")).writeFileSync(process.env.ZZ_OUT ?? "/tmp/zz_chipstep.txt", out.join("\n") + "\n");
+      console.log(out[0]); console.log(out[out.length - 1]);
+    } finally {
+      scene.dispose();
+    }
+  }, 900000);
+});

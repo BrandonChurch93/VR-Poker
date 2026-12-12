@@ -1,0 +1,26 @@
+# chipsum.py: the hold at the clip's steps against the rest places of Sal's top-up stacks, seeds 10 and 15.
+import re, math
+def read(seed):
+    R = {}; W = {}
+    for l in open(f"/dev/shm/b6603/chipstep.seed{seed}.on0743e0b4.out.txt"):
+        m = re.match(r"ZZK step (\d+): R \((.*?)\) L", l)
+        if m: R[int(m[1])] = [float(x) for x in m[2].split(",")]
+        m = re.match(r"ZZW (stack\.Sal\.\d+) seed \d+ tick (\d+): world \((.*?)\); where (\S+), spot (\S+), path (\S+), seat (\S+), chips (\S+); moved in the last 20 ticks (\S+) mm", l)
+        if m: W[m[1]] = dict(p=[float(x) for x in m[3].split(",")], where=m[4], spot=m[5].rstrip(","), path=m[6].rstrip(","), moved=float(m[9]), tick=int(m[2]))
+    return R, W
+R10, W10 = read(10); R15, W15 = read(15)
+print("tracks of the two runs the same at every step:", R10 == R15, "; steps", len(R10))
+for s in (0, 16, 17, 20, 21, 22, 23, 24, 25, 26, 28, 32, 39): print(f"step {s}: R ({R10[s][0]:.1f}, {R10[s][1]:.1f}, {R10[s][2]:.1f})")
+d = math.dist
+print("check by the print: step 17 to the drawn hold of 28,860: %.1f mm; step 21 to that of 28,864: %.1f mm; step 21 to that of 28,867: %.1f mm; step 0 to that of 28,845: %.1f mm" % (d(R10[17], [-191.7, 878.3, -475.2]), d(R10[21], [-210.0, 852.7, -405.1]), d(R10[21], [-209.4, 858.4, -402.9]), d(R10[0], [-232.9, 813.3, -503.9])))
+for seed, W in ((10, W10), (15, W15)):
+    S = [f"stack.Sal.{i}" for i in range(21, 40)]
+    print(f"seed {seed}: tick {W[S[0]]['tick']}; 19 stacks; at rest (moved 0.0): {sum(W[s]['moved'] == 0 for s in S)}; path true: {sum(W[s]['path'] == 'true' for s in S)}; where/spot {sorted({(W[s]['where'], W[s]['spot']) for s in S})}; y {sorted({W[s]['p'][1] for s in S})}; x {min(W[s]['p'][0] for s in S):.1f} to {max(W[s]['p'][0] for s in S):.1f}; z {min(W[s]['p'][2] for s in S):.1f} to {max(W[s]['p'][2] for s in S):.1f}")
+    a = W.get("stack.Sal.20"); print("   stack.Sal.20:", a and (a["p"], a["where"], a["spot"]))
+    for st in (16, 21, 22, 24, 39):
+        ds = sorted((d(R10[st], W[s]["p"]), s) for s in S)
+        hz = sorted((math.hypot(R10[st][0] - W[s]["p"][0], R10[st][2] - W[s]["p"][2]), s) for s in S)
+        up = [R10[st][1] - W[s]["p"][1] for s in S]
+        print(f"   step {st}: hold to the 19 rest places {ds[0][0]:.1f} ({ds[0][1]}) to {ds[-1][0]:.1f} mm; within 60 mm: {sum(x < 60 for x, _ in ds)} of 19; level distance {hz[0][0]:.1f} to {hz[-1][0]:.1f} mm; hold above the stack's foot {min(up):.1f} to {max(up):.1f} mm")
+    best = min(((d(R10[st], W[s]["p"]), st, s) for st in R10 for s in S)); print(f"   nearest of any step to any stack: {best[0]:.1f} mm at step {best[1]} ({best[2]})")
+print("seeds 10 and 15 rest places the same:", all(W10[s]["p"] == W15[s]["p"] for s in W10 if s != "stack.Sal.20"))

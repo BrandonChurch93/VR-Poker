@@ -1,0 +1,62 @@
+ZZK clip sal.action.top-up-his-money.1: steps 39, 40 places; clips tracked 29
+ZZK step 0: R (-232.9, 813.5, -503.8) L (273.9, 830.0, -519.6)
+ZZK step 1: R (-232.3, 812.5, -503.9) L (273.9, 830.0, -519.6)
+ZZK step 2: R (-157.4, 926.4, -487.0) L (273.9, 830.0, -519.6)
+ZZK step 3: R (-109.1, 958.4, -544.6) L (273.9, 830.0, -519.6)
+ZZK step 4: R (-97.1, 974.2, -552.5) L (273.9, 830.0, -519.6)
+ZZK step 5: R (-102.2, 967.8, -550.3) L (273.9, 830.0, -519.6)
+ZZK step 6: R (-102.2, 967.8, -550.3) L (273.9, 830.0, -519.6)
+ZZK step 7: R (-102.2, 967.8, -550.3) L (273.9, 830.0, -519.6)
+ZZK step 8: R (-102.2, 967.8, -550.3) L (273.9, 830.0, -519.6)
+ZZK step 9: R (-102.2, 967.8, -550.3) L (273.9, 830.0, -519.6)
+ZZK step 10: R (-102.2, 967.8, -550.3) L (273.9, 830.0, -519.6)
+ZZK step 11: R (-102.2, 967.8, -550.3) L (273.9, 830.0, -519.6)
+ZZK step 12: R (-102.2, 967.8, -550.3) L (273.9, 830.0, -519.6)
+ZZK step 13: R (-139.8, 961.4, -492.8) L (273.9, 830.0, -519.6)
+ZZK step 14: R (-166.0, 931.6, -457.3) L (273.9, 830.0, -519.6)
+ZZK step 15: R (-177.7, 912.9, -447.2) L (273.9, 830.0, -519.6)
+ZZK step 16: R (-172.8, 920.4, -450.9) L (273.9, 830.0, -519.6)
+ZZK step 17: R (-172.8, 920.4, -450.9) L (273.9, 830.0, -519.6)
+ZZK step 18: R (-172.8, 920.4, -450.9) L (273.9, 830.0, -519.6)
+ZZK step 19: R (-172.8, 920.4, -450.9) L (273.9, 830.0, -519.6)
+ZZK step 20: R (-172.8, 920.4, -450.9) L (273.9, 830.0, -519.6)
+ZZK step 21: R (-197.7, 841.8, -372.0) L (273.9, 830.0, -519.6)
+ZZK step 22: R (-228.3, 833.5, -334.0) L (273.9, 830.0, -519.6)
+ZZK step 23: R (-238.3, 836.6, -312.9) L (273.9, 830.0, -519.6)
+ZZK step 24: R (-234.3, 835.6, -321.7) L (273.9, 830.0, -519.6)
+ZZK step 25: R (-234.3, 835.6, -321.7) L (273.9, 830.0, -519.6)
+ZZK step 26: R (-234.3, 835.6, -321.7) L (273.9, 830.0, -519.6)
+ZZK step 27: R (-234.3, 835.6, -321.7) L (273.9, 830.0, -519.6)
+ZZK step 28: R (-234.3, 835.6, -321.7) L (273.9, 830.0, -519.6)
+ZZK step 29: R (-227.4, 819.6, -412.0) L (273.9, 830.0, -519.6)
+ZZK step 30: R (-220.2, 796.4, -468.4) L (273.9, 830.0, -519.6)
+ZZK step 31: R (-215.1, 795.2, -502.2) L (273.9, 830.0, -519.6)
+ZZK step 32: R (-217.5, 797.3, -490.6) L (273.9, 830.0, -519.6)
+ZZK step 33: R (-218.7, 800.8, -493.2) L (273.9, 830.0, -519.6)
+ZZK step 34: R (-220.9, 804.3, -495.9) L (273.9, 830.0, -519.6)
+ZZK step 35: R (-224.0, 807.1, -498.8) L (273.9, 830.0, -519.6)
+ZZK step 36: R (-227.4, 809.2, -501.4) L (273.9, 830.0, -519.6)
+ZZK step 37: R (-230.4, 810.3, -503.5) L (273.9, 830.0, -519.6)
+ZZK step 38: R (-232.3, 812.5, -503.9) L (273.9, 830.0, -519.6)
+ZZK step 39: R (-232.9, 813.5, -503.8) L (273.9, 830.0, -519.6)
+ZZW stack.Sal.20 seed 15 tick 26140: world (5.3, 755.0, -24.9); where table, spot pot, path false, seat undefined, chips ?; moved in the last 20 ticks 0.0 mm
+ZZW stack.Sal.21 seed 15 tick 26140: world (-233.5, 743.0, -258.3); where table, spot pile, path false, seat undefined, chips ?; moved in the last 20 ticks 0.0 mm
+ZZW stack.Sal.22 seed 15 tick 26140: world (-275.0, 743.0, -323.6); where table, spot pile, path false, seat undefined, chips ?; moved in the last 20 ticks 0.0 mm
+ZZW stack.Sal.23 seed 15 tick 26140: world (-231.2, 749.0, -262.4); where table, spot pile, path false, seat undefined, chips ?; moved in the last 20 ticks 0.0 mm
+ZZW stack.Sal.24 seed 15 tick 26140: world (-276.2, 749.0, -324.7); where table, spot pile, path false, seat undefined, chips ?; moved in the last 20 ticks 0.0 mm
+ZZW stack.Sal.25 seed 15 tick 26140: world (-233.8, 755.0, -257.0); where table, spot pile, path false, seat undefined, chips ?; moved in the last 20 ticks 0.0 mm
+ZZW stack.Sal.26 seed 15 tick 26140: world (-273.8, 755.0, -325.3); where table, spot pile, path false, seat undefined, chips ?; moved in the last 20 ticks 0.0 mm
+ZZW stack.Sal.27 seed 15 tick 26140: world (-227.6, 761.0, -260.8); where table, spot pile, path false, seat undefined, chips ?; moved in the last 20 ticks 0.0 mm
+ZZW stack.Sal.28 seed 15 tick 26140: world (-278.9, 761.0, -325.7); where table, spot pile, path false, seat undefined, chips ?; moved in the last 20 ticks 0.0 mm
+ZZW stack.Sal.29 seed 15 tick 26140: world (-226.9, 767.0, -259.3); where table, spot pile, path false, seat undefined, chips ?; moved in the last 20 ticks 0.0 mm
+ZZW stack.Sal.30 seed 15 tick 26140: world (-273.2, 767.0, -319.8); where table, spot pile, path false, seat undefined, chips ?; moved in the last 20 ticks 0.0 mm
+ZZW stack.Sal.31 seed 15 tick 26140: world (-230.9, 773.0, -260.9); where table, spot pile, path false, seat undefined, chips ?; moved in the last 20 ticks 0.0 mm
+ZZW stack.Sal.32 seed 15 tick 26140: world (-276.6, 773.0, -326.0); where table, spot pile, path false, seat undefined, chips ?; moved in the last 20 ticks 0.0 mm
+ZZW stack.Sal.33 seed 15 tick 26140: world (-233.2, 779.0, -259.3); where table, spot pile, path false, seat undefined, chips ?; moved in the last 20 ticks 0.0 mm
+ZZW stack.Sal.34 seed 15 tick 26140: world (-272.3, 779.0, -325.1); where table, spot pile, path false, seat undefined, chips ?; moved in the last 20 ticks 0.0 mm
+ZZW stack.Sal.35 seed 15 tick 26140: world (-230.3, 785.0, -256.1); where table, spot pile, path false, seat undefined, chips ?; moved in the last 20 ticks 0.0 mm
+ZZW stack.Sal.36 seed 15 tick 26140: world (-272.0, 785.0, -323.5); where table, spot pile, path false, seat undefined, chips ?; moved in the last 20 ticks 0.0 mm
+ZZW stack.Sal.37 seed 15 tick 26140: world (-233.0, 791.0, -256.6); where table, spot pile, path false, seat undefined, chips ?; moved in the last 20 ticks 0.0 mm
+ZZW stack.Sal.38 seed 15 tick 26140: world (-277.4, 791.0, -323.9); where table, spot pile, path false, seat undefined, chips ?; moved in the last 20 ticks 0.0 mm
+ZZW stack.Sal.39 seed 15 tick 26140: world (-232.0, 797.0, -260.7); where table, spot pile, path false, seat undefined, chips ?; moved in the last 20 ticks 0.0 mm
+ZZW END seed 15 tick 26140; Sal "idle" since 25932

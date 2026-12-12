@@ -1,0 +1,12 @@
+#!/bin/bash
+# giver.sh: the scene's own giver asked for its hold on its touch and let-go ticks at Sal's top-up of seed 10, as drawn, on a detached checkout of 0743e0b4.
+cd /home/user/wt || exit 1
+[ "$(git status --short | wc -l)" = 0 ] || exit 1
+[ "$(df -m /home/user | tail -1 | awk '{print $4}')" -gt 700 ] || exit 1
+git checkout -q --detach 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 || exit 1
+f=/dev/shm/b6603/zz_topupgiver.seed10.on0743e0b4.log
+cp /tmp/b6603/zz_topupgiver.test.ts tests/zz_topupgiver.test.ts
+ids=""; for i in $(seq 20 39); do ids="$ids,stack.Sal.$i"; done
+{ echo "commit $(git rev-parse HEAD), a probe, night.first, the sound's list not read; seed 10; START $(TZ=America/Denver date '+%-I:%M:%S %p')"; ZZ_PRESET=night.first ZZ_SEED=10 ZZ_ID=${ids#,} ZZ_WIN=Sal:28832-28900 ZZ_FROM=0 ZZ_TO=28900 NO_COLOR=1 npx vitest run --project unit --project nights tests/zz_topupgiver.test.ts 2>&1; echo "EXIT $? END $(TZ=America/Denver date '+%-I:%M:%S %p')"; } > $f 2>&1
+rm tests/zz_topupgiver.test.ts; echo "after: status $(git status --short | wc -l)" >> $f
+git checkout -q scratch/stamp0743; touch /tmp/b6603/done.giver
