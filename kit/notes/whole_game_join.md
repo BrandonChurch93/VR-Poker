@@ -6956,3 +6956,11 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
   arithmetic on paper from loads with no reload in them (callbacks again, less seated + 2,000 ms), carrying my readers' hooks; the row's own readings are
   the reader's (3.99 to 5.38 s, STATED) and the head's (3.57 to 5.95 s, STATED).
 - Nothing of B6679 is otherwise NOT DONE. Tip 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 held.
+
+### Heartbeat, holding (clock read 7:56:29 PM MT Dec 11; root free 1,782 MB)
+- Mail (1858) went at 7:43 PM: the one label on B6687 (2) (my 16 numbers are an arithmetic on paper, not readings of the row).
+- MEASURED 7:56:29 PM: line's tip on GitHub 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (`git ls-remote origin agent/whole-game-upper`); chain pid 26565 alive, idle;
+  `pgrep -fc 'vitest run'` 0. Nothing laid, nothing joined, no load run since 7:20 PM.
+- STATED by the third reader (mail of 7:55 PM, turns 51, 52): rough reload 58 readings = 52 green, 6 red (turns 1, 6, 9, 10, 24, 25), prints 4.64 and 4.59 s;
+  film reload red by name (59.64, 61.28 s); headset A, B, B4478, B4561 58 of 58 green. No red off the list; nothing asked; no answer owed.
+- Next mail (1859) at 8:30 PM MT with clock read and root read.
