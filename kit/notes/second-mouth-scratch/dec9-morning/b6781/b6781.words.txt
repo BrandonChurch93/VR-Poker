@@ -1,0 +1,11 @@
+B6781 WORDS, the second mouth's builder, written before any run. Clock read 10:03:11 PM MT Dec 11. Root 3261 MB, memory 7110 MB (df -m /, free -m).
+ORDER as picked: F, then G, then (only if both are done before the mail) the 297 files of /tmp/tsc9 by name. All by file, 0 MB,
+ no draw, no make, no trace, no delete. No line of lights.ts touched. No mail to the lights' owner.
+F, step 1, the read: python3 c118.py <clone> bcbbbe7c:src/world/lights.ts with a regex and a line range (tool pushed long ago, not changed).
+ The patch's lines 1384 to 1475 whole into one small print under /tmp/l99; the lamps' set-up by regex. I print little of it to myself.
+F, step 2, the sum: a new tool c156.py, pushed with its own words before its run. It takes c125's sum as it stands (out of c125.py and
+ c123.py, to the letter) and adds the patch's terms one at a time at the +x end's px, on the stored normal and on the other normal.
+ FORECAST F1 (as in Mail 514): a term on hfN or a shadow goes the page's way on 6 or more of the 9 px. One in two. I do not know it.
+ WHAT F CANNOT SAY, said before: the size of a shadow on the page (a sum by file holds no shadow map); what the page loaded.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2.
+ These are the base's. No draw is run; no count is counted anew.
