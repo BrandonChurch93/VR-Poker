@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+# B6997 (2): ONE sheet by lot for the blind readers, from the two sheets of three rows already made (no draw).
+# NO LABEL, NO WORD AND NO MARK IS DRAWN IN THE PICTURE: a grey ground and the rows alone. THIS TOOL HOLDS NO KEY:
+# every order is drawn when it runs, from the system's own chance (secrets.SystemRandom), and is printed to the
+# screen alone. Its print is kept in no file, no paper and no commit; the key goes to the lead alone.
+#   python3 lot6997.py <sheet of the way down> <sheet of the way up> <out png>
+# The sheet, three bands one under the other, a wider grey strip between bands:
+#   band 1: the way down, its three rows (the top, (a), (a2) at 90 mm) in an order drawn by lot;
+#   band 2: the way up, its three rows in an order drawn by lot (a lot of its own);
+#   band 3: one more band of three rows of ONE way, drawn by lot: ONE row shown TWICE and one other row of that
+#           way; which way, which row twice, which other row and the order of the three, each by lot.
+# A row is cut whole from its sheet (ten cells and the grey between them); no pixel scaled, none changed.
+import sys, hashlib, secrets
+from PIL import Image
+R = secrets.SystemRandom()
+GAP = 12; BAND = 72; GREY = (96, 96, 96); NAMES = ("the top", "(a)", "(a2) at 90 mm")
+src = {"down": Image.open(sys.argv[1]).convert("RGB"), "up": Image.open(sys.argv[2]).convert("RGB")}
+def rows(way):
+    im = src[way]; H = (im.size[1] - 4 * GAP) // 3
+    if 3 * H + 4 * GAP != im.size[1]: sys.exit(f"the sheet of the way {way} is not three rows and four strips")
+    return [im.crop((0, GAP + r * (H + GAP), im.size[0], GAP + r * (H + GAP) + H)) for r in range(3)]
+ROWS = {w: rows(w) for w in src}
+o1 = [0, 1, 2]; R.shuffle(o1)
+o2 = [0, 1, 2]; R.shuffle(o2)
+w3 = R.choice(["down", "up"]); twice = R.choice([0, 1, 2]); other = R.choice([r for r in (0, 1, 2) if r != twice])
+o3 = [twice, twice, other]; R.shuffle(o3)
+bands = [("down", o1), ("up", o2), (w3, o3)]
+W = max(src[w].size[0] for w, _ in bands)
+Hs = [3 * ROWS[w][0].size[1] + 4 * GAP for w, _ in bands]
+out = Image.new("RGB", (W, sum(Hs) + 2 * BAND), GREY)
+y = 0
+for b, (w, order) in enumerate(bands):
+    for k, r in enumerate(order):
+        yy = y + GAP + k * (ROWS[w][r].size[1] + GAP)
+        out.paste(ROWS[w][r], (0, yy))
+        print(f"KEY band {b + 1} (way {w}) row {k + 1} from the top of the band: {NAMES[r]}; laid at y {yy}, {ROWS[w][r].size[0]} x {ROWS[w][r].size[1]} px")
+    y += Hs[b] + BAND
+out.save(sys.argv[3], optimize=True)
+print(f"OUT {sys.argv[3]} {out.size[0]}x{out.size[1]} sha256 {hashlib.sha256(open(sys.argv[3], 'rb').read()).hexdigest()}")

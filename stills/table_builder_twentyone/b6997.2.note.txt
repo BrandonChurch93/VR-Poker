@@ -1,0 +1,40 @@
+B6997 (2): ONE SHEET BY LOT FOR THE BLIND READERS
+The table's second builder, 6:45 AM MT, Dec 12, 2026 (clock read).
+THIS PAPER HOLDS NO KEY. The key is in no file, no paper and no
+commit; it goes to the lead alone, by mail.
+
+ b6997.2.sheet.bylot.1x.png   7532 x 4194 px, 8,652,310 bytes
+ sha256 5ae0f6e62aa71b2457402e10e04d1ab79cc39c98f260177cf910f9898
+ 05d7b50   (MEASURED: sha256sum of the file)
+
+HOW MADE (python3 lot6997.py <sheet down> <sheet up> <out>; the
+tool is lot6997.py.txt; run ONCE, the lot not drawn again)
+ No new draw. The rows are cut whole from my two sheets of three
+ rows at 78fa664a; no pixel scaled, none changed.
+ Three bands, one under the other, a wider grey strip between:
+  band 1: the way down, its three rows in an order drawn by lot;
+  band 2: the way up, its three rows in an order drawn by lot, a
+   lot of its own;
+  band 3: one more band of three rows of one way: ONE row shown
+   TWICE and one other row of that way. Which way, which row
+   twice, which other row and the order of the three: each by lot.
+ The lot is the system's own chance (Python's secrets.
+ SystemRandom); the tool holds no key and its print was kept in no
+ file.
+ Left to right in every row the way's ten ticks, as in the sheets.
+ The bands of the way up are 400 px narrower than the way down's;
+ the rest of the width is the grey ground.
+
+READ ON THE FILE (MEASURED, python3 with PIL, no file kept)
+ Each of the nine rows is, cell for cell and pixel for pixel, ten
+ boxes of ten stills of ONE tree: 10 of 10 for that tree, 0 of 10
+ for the other two.
+ Every pixel outside the 90 cells is the grey (96, 96, 96):
+ 3,733,608 pixels, 0 others. NO LABEL, NO WORD AND NO MARK.
+ The file's chunks are IHDR, IDAT and IEND alone: no text in it.
+
+MY READING OF "one more band that shows the same row twice": a
+band of the other bands' own form, three rows, two of them the
+same row. If the lead meant a band of two rows alone, say so and
+it is cut again by a new lot.
+Nothing goes from me to the clerk or to a reader.
