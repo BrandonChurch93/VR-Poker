@@ -2346,3 +2346,9 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   item 103; record b6437/b6685_further_off_places_in_each_end_box_by_shape_film_ecafd11e_against_scratch_13409779_over_every_frame_of_donnies_line_files_join_0743e0b4e.json.
   Forecasts 384 cells, 94 not held, 4 not judged. No head file
   changed, nothing placed or offered. Next mail 7:54 PM.
+- 7:55 PM MT Dec 11: 7:54 PM mail sent at 7:53 (149 words). LO read in
+  the (4) paper and one page item 104; reader off_by_point_on_two_
+  files_over_every_frame_with_the_points_on_low_triangles_left_out
+  .py (bc24d8e71; args as the every-frame reader plus
+  --leave-out-under MM; not to change). Forecasts 389 cells, 96 not
+  held, 4 not judged. Next mail 8:19 PM.

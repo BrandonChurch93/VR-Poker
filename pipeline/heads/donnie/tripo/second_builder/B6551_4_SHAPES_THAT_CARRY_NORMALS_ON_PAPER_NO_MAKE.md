@@ -5403,3 +5403,36 @@ line_files_join_0743e0b4e.json.
   from 25,143 to under 12,000.
 - LO5 (a GUESS): frames where the scratch reads more over 10 than
   ecafd11e fall from 1,846 to under 1,000.
+
+### The LO read (7:55 PM MT)
+
+MEASURED, record `b6437/b6685_off_by_point_with_the_points_on_triangles_under_0_05_mm_left_out_film_ecafd11e_against_scratch_13409779_over_every_frame_of_donnies_line_files_join_0743e0b4e.json`
+(reader bc24d8e71, run once, 7 m 7 s; film ecafd11e = A against
+scratch 13409779 = B, both NOT FITTED, TIER film; 170 line files,
+29,607 frames read). Beside each count, the count with no point
+left out, from my record b6437/b6635_off_by_point_film_ecafd11e_
+against_scratch_13409779_over_every_frame_of_donnies_line_files_
+join_0743e0b4e.json. Read against his records: none names the
+scratch; none reads a triangle's height (as item 102 says).
+
+- LO1 HELD: 46 points left out of 849 skin points of the box.
+- LO2 HELD: 29,126 frames move the box.
+- LO3 HELD: frames with 15 or more points further off on the
+  scratch: 947 (3.3 in 100), from 4,494. With 50 or more: 91 from
+  392; with 80 or more: 0 from 105; the most in a frame 73 from 108
+  (E4.06 frame 29 both times); files with such a frame 27 from 78.
+- LO4 FELL: a point over 90 off on ecafd11e in 15,600 frames (53.6
+  in 100), from 25,143; I forecast under 12,000. On the scratch
+  15,521 from 23,885.
+- LO5 FELL: the scratch reads more over 10 than ecafd11e in 1,886
+  frames, from 1,846: it ROSE by 40. Fewer in 23,153 (79.5 in 100)
+  from 23,268; the same in 4,087 from 4,012.
+- Sums of points over 10 off over the frames: ecafd11e 6,797,372
+  from 7,959,024; scratch 5,431,791 from 6,543,011.
+- What this says and does not: 46 points on triangles under 0.05
+  mm high carry most of the frames with 15 or more further-off
+  points (947 left of 4,494), but not the whole of them, and not
+  the frames where the scratch reads more over 10. It does not say
+  those 46 points are well or ill lit; what the page draws there is
+  UNKNOWN (no draw).
+- Tally: 389 cells, 96 not held, 4 not judged.

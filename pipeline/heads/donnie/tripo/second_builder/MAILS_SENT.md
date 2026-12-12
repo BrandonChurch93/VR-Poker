@@ -323,3 +323,5 @@ His left: mouthSmileLeft's 46,333 of 54,948; cheekSquintLeft's 23,125; jawOpen's
 ecafd11e reads the same shapes off there: 80.6 and 86.7 in 100 over 10 already. Trial's own: 24,163 point-frames.
 (5) Bounds on counts not yet read fall most: 28 of 39 paired, my own line, no committed reader.
 Next: corners with sliver triangles left out, by file; running. Mail 8:19 PM.
+
+SENT 7:53 PM MT Dec 11 (the words above, 149 by wc -w).

@@ -5900,3 +5900,7 @@ in full: B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md.
   than ecafd11e at 141,934 point-frames in the two end boxes; 24,163
   of them where ecafd11e was at 10 or under. Meets nothing.
   Forecasts: 384 cells, 94 not held, 4 not judged.
+- 7:55 PM MT Dec 11: with 46 points on low triangles left out, the
+  scratch 13409779 still reads 15 or more points further off than
+  ecafd11e in 947 frames, and more over 10 in 1,886. Meets nothing.
+  Forecasts: 389 cells, 96 not held, 4 not judged.
