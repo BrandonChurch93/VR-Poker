@@ -6517,3 +6517,17 @@ is his.
   piece close behind (NOT_MET.md, "u1 14; s1 10. Bar 0"): a count
   by depth; whether a normal bears on it: NOT READ. A px row is
   read by a draw on a fitted file; none is asked.
+
+### Forecast LG, written 10:11 PM MT before three runs of HIS reader
+
+His reader shape_normals.py (not changed) on film ecafd11e at his
+laugh's peak, the same three parts by x as read LE. Outs: b6437/
+b6776_film_ecafd11e_his_reader_shape_normals_at_his_laughs_peak_x_
+minus_45_to_minus_20.json, ..._x_minus_20_to_20.json, ..._x_20_to_45
+.json.
+
+- LG1 (a CHECK against my record b6437/b6635_his_reader_shape_
+  normals_at_his_laughs_peak_on_film_ecafd11e.json): the three
+  parts sum to 799 points moved and 451 over 20 degrees.
+- LG2 (a GUESS): in each part ecafd11e's mean stands above the
+  scratch's (14.18, 9.09, 11.65).
