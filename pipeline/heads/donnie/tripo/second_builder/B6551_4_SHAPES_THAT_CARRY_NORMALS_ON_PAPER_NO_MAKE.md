@@ -3038,3 +3038,40 @@ Forecast:
   commits; both rev-list walks exit 0; each of the 427 names'
   tips reads (cat-file -e).
 - WB4: (e) disk after 3,089 MB, within 3.
+
+## B6635 (2), the way back: done in the lead's order (5:53 PM MT). WB1 to WB4 held
+
+Forecast at 31d9dc3d8 before any step. By lines of my own, NOT
+a committed reader (git update-ref --stdin, mv, git status, git
+rev-list, git cat-file, df). In this clone alone; nothing on
+GitHub; no git gc.
+- (a) WB1 held: written under /dev/shm/s1/b6635/ (copies in
+  b6437/b6635_*.txt): the pack's 3 files, 1,043,375,429 and
+  1,435,176 and 204,924 B, in all 1,045,015,529 B; the 678 new
+  names with their values; the 22 moved names each with its
+  value before and after. Before the step all 678 and all 22
+  read the values the record holds; no name of mine is among
+  them.
+- (b) WB2 held: one git update-ref --stdin, each line with the
+  value it must find (start, prepare, commit: ok; exit 0). The
+  22 read their value before; the 678 are gone; git's names
+  1,105 before, 427 after; the other names unchanged (origin/
+  HEAD is a pointer to origin/main and reads with it).
+- (c) the 3 files renamed in place with ".b6635-out-of-reach"
+  at the end; after it origin/main's after-value 962190e2e no
+  longer read, so git did not read the pack.
+- (d) WB3 held, with the pack out of reach: git status 0 lines
+  in my tree (HEAD 31d9dc3d8) and in /tmp/w/j3 (HEAD
+  0743e0b4e); the 4 local tips read as commits (31d9dc3d8,
+  010bfedb6, dbbbfa6ae, main ec6aefb2c); git rev-list --objects
+  agent/head-donnie-second less aa10f1ca5: exit 0, 172 lines;
+  56f357f0e less 6b6aa731c: exit 0, 19 lines; the 427 names'
+  tips all read; the five other trees' HEADs read as commits.
+- (e) WB4 held: the 3 renamed files deleted. Disk / before
+  2,094 MB, after 3,090 MB. .git reads 8,574,474,174 B (du).
+What is left of the fetch, said so that none is surprised: the
+logs of the 22 names each hold the line of the fetch, whose
+after-value no longer reads (a log's line, not a name);
+.git/worktrees/j3/FETCH_HEAD, if git kept it, lists hashes
+that no longer read. I change neither.
+Forecasts in all: 265 cells, 68 not held, 2 not judged.
