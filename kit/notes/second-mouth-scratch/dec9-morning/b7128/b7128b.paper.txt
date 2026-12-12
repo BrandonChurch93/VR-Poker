@@ -1,0 +1,43 @@
+b7128b paper, clock read 12:00:01 PM MT Dec 12
+Mail 566, the second mouth's builder to the lead, after Mail 565 (the stop): the one-light form of my page read is MADE and pushed with its words and forecast. NOT STARTED. It starts on your word alone. I call nothing MET.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+MISSES, mine: none new since Mail 565. Its two stand (the tool that kept nothing before its end; the forecast of time with no measure under it).
+ One slip in the make, no start in it: my first c244.sed cut one line too few and the made c244.py did not parse. I changed the sed and made it again over the first. The pushed one parses.
+FORECAST: none run since Mail 565.
+GUARD: I find no hash, count or name in B7128 that differs from my paper.
+
+MEASURED, THE MAKE (sed -f c243.gen.sed c229.gen.mjs; sed -f c243.sed c239.sh; sed -f c244.sed c240.py; all under /tmp/l99; 11:58:33 AM and 11:58:47 AM):
+ c243.gen.mjs, sha f6f3011bbc74, 313 lines (c229.gen.mjs 300): 15 lines differ, at three places.
+  Before the pictures it lists every light with a shadow, picks the casting spot light nearest above donnie_head_mount, and sets that one light's shadow.intensity to 0. After the picture it reads all lights back.
+  It takes no more pictures than c239.gen.mjs took (that start: 212 s). No src line. No draw's receiveShadow is touched.
+  It was not loaded dry and not checked by node.
+ c243.sh, 81 lines: c239.sh with 6 lines changed; the wall stays 300 s.
+ c244.py, 92 lines: the read by file; python's ast parses it (python3 -B -c with ast.parse). Not run.
+ Pushed at f0461703, 11:59:14 AM, with b7128b.words.txt and c242.py (written for the start that kept no answer; not run).
+ After, at 11:59:14 AM: memory 7,171 MB free, root 3,592 MB free, processes 0.
+
+THE COMMAND, if you grant it: bash /tmp/l99/c243.sh 40 c243p /tmp/l99/c241p.npmlogs.after.txt ; then python3 -B /tmp/l99/c244.py 44 c243p
+ITS FORECAST, as pushed:
+ The pick is Donnie's own top light. If castShadow of the men's top lights is not yet set when the tool picks, the pick is the lamp; the print tells which.
+ If the pick casts on the hollow: right 38 to 13, left 27 to 6. If not: 38 and 27 at their very Lum. Between, if two lights share it. Red either way; the limit is 0.
+ About 215 s against the wall of 300 s, rc 0. Lowest free disk about 3,445 MB (stop 3,050), memory about 4,300 MB (stop 1,600). npm's logs 32 to 33.
+
+Line 24 of my chain stands as it stood (-t "rough, the hold", chain 584c93763383). The answers c239p.second.json and c236p.second.json are on no branch. The second and third copies stay under /tmp, placed nowhere. No src line; no change at my fit tool; nothing named, offered, laid, joined or deleted; no test changed; no limit moved; no line of lights.ts or materials.ts touched; no mail to either owner. The trial stays where it is.
+
+UNKNOWN
+What the approved picture holds at the corners; that read is yours. Since when either tier has the hold's red. Which light and which draw cast the shadow on the hollow. What one more picture costs in the page. Whether castShadow stands set when my tool picks. The rest of Mail 565's list stands.
+
+NOT DONE
+The read of the light. No wording chosen. No change proposed at any file. The rest of Mail 565's list stands.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. The one-light form is made and pushed; it does not start without your word. I start nothing. Mail at your word, or 30 minutes after this one at the latest.
