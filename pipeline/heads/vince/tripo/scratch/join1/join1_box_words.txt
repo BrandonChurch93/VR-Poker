@@ -1,0 +1,26 @@
+join1_box_words.txt -- ONE SUM BY FILE on the lead's B6844 (c): px 382,507 of the close still at tick 70, and the count of px in the
+mouth's box where a joining triangle is nearest the eye, on each list. Clock read 12:05:23 AM MT, Dec 12, 2026, before writing. By
+/root/vince_head_second. No tool of this sum is written yet. No make, no draw, no page run. Nothing is offered, placed or laid.
+THE TOOL (join1_box.py; one start; it ends itself at 120 s; it writes its print alone): join1_light.py's own lines for the files, the
+controls, the poses (tick 60 by /tmp/vh/pw/laugh.film.json; ticks 18 and 70 by the fourth draw's weights with the head's place
+fitted) and the reading of one px at 16 places; then
+ (1) px 382,507 of the close camera at tick 70, as the four px of join1_light.print.txt were read;
+ (2) THE BOX: the seat's camera, x 599..663, y 355..382, both ends in (1,820 px; join1_px2.py's box), 16 places a px (29,120
+     places), at ticks 60, 18 and 70, on the standing list and on the made list: the places and the px where the nearest face toward
+     the eye is a joining triangle (the 87 of join1_make.py's rule); which triangles; and whether the seat's three px that differ
+     (612,374 at tick 60; 605,368 at tick 18; 603,369 at tick 70) are among them.
+     How: every place's ray is first tried on the 87 joining triangles alone; where one is met facing the eye, the ray is tried on the
+     whole list to say whether it is the nearest. A place whose ray meets no joining triangle facing the eye cannot have one nearest.
+"The standing list" is the film file 4bcaaff2; "the made list" the seven-left file 44e38c72. The box is the seat's; the close camera
+has no box in my papers and none is made here.
+FORECAST (written before the tool; not to be reworded):
+ C1 the controls hold (files as before; fit leftover no more than 0.05 px at ticks 60, 18, 70).
+ C2 px 382,507: on the standing list triangle 37954 is nearest the eye at 1 to 8 of the 16 places, on the made list skin at all 16;
+    the top light's ray meets 37954 before the skin point at 4 or more of 16 on the standing list and at 0 on the made.
+ C3 THE BOX, standing list, at each of the three ticks: places with a joining triangle nearest between 0 and 12 of 29,120; px with
+    at least one such place between 0 and 6 of 1,820.
+ C4 THE BOX, made list: no triangle that the make changes is nearest at any place (0); of the seven left, between 0 and 6 places.
+ C5 the seat's three px that differ hold 0 such places on both lists.
+ C6 one process, under 60 s, peak under 1,500 MB, root 0 MB.
+WHAT IT CANNOT SAY: places other than the 16 a px; cameras other than the seat's and the close one; ticks other than 18, 60, 70; what
+the drawer's own depth test does at a px's middle (its sample is one a px, at the middle, which is none of the 16).
