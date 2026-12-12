@@ -8212,3 +8212,40 @@ of frames gave the 13; I picked none, and the read offers none.
 - MK4 (a GUESS): under the 13 more than 5,000 frames hold a mean
   over 10.
 No cause supposed.
+
+### B6857 (arrived 12:24 AM MT Dec 12) and read MK, run 12:18 AM to 12:25 AM MT (the log's own start and end), written 12:26 AM MT
+
+B6857 takes the 12:16 AM mail as written and names the next step
+as I wrote it. Its guard: read against MAILS_SENT.md's 12:16 AM
+block, its counts and names differ in nothing.
+
+MEASURED by my reader by sum (c1d64f84b, not changed) over every
+frame of the join's 170 line files (tip 0743e0b4e), film ecafd11e,
+TIER film, NOT FITTED; record b6437/b6776_frames_with_the_
+greatest_mean_off_by_sum_the_nine_against_the_13_shapes_first_in_
+the_order_of_frames_film_ecafd11e_join_0743e0b4e.json. Heads read
+back: ecafd11e, 0ede6f9a, scratch 13409779. NO head file made;
+nothing fitted, drawn or offered. Read against his records: none
+holds these.
+
+Of 28,933 frames that move 100 points or more of the lips' box;
+the mean is over the 22,957,527 moved point-frames:
+
+| rows | mean off, degrees | frames with mean over 10 | over 5 | frames whose mean is over their own with no rows |
+|---|---|---|---|---|
+| none | 12.330 | 18,289 | 25,560 | - |
+| the scratch's nine | 10.879 | 15,413 | 23,131 | 548 |
+| the 13 first in the order of frames (5,855 rows, 81,970 B as floats) | 7.593 | 8,067 | 17,202 | 1,111 |
+| every shape (reads LC, LE; 22,749 rows, 318,486 B) | 4.723 | 1,260 | 11,492 | not read here |
+
+- MK1 HELD: 15,413. MK2 HELD: 7.593. MK3 HELD: 8,067. MK4 HELD:
+  8,067 is more than 5,000.
+- Under the 13 the line files with the greatest mean of their
+  frames' means: B12.13 18.37, C6.19 17.50, C6.23 17.37, D2.12
+  16.78, G3.19 16.74 (the five of read LE).
+- Under the 13, 1,111 frames read a greater mean than with no
+  rows; under the nine 548. Why: NOT READ; no cause supposed.
+- The 13 are a set the order of frames gave under the film's room,
+  by sum. It is no fit, no file, no offer; the JSON words of new
+  accessors are not summed in its 81,970 B. Nothing MET.
+- Tally: 529 cells, 122 not held, 5 not judged.

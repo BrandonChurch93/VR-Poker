@@ -1781,6 +1781,20 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   Nothing MET.
 - Tally: 525 cells, 122 not held, 5 not judged.
 
+161. Added 12:26 AM MT Dec 12: B6857 (12:24 AM) read against my paper:
+  nothing differs. Read MK by sum over every frame, NO head file
+  made (reader c1d64f84b unchanged; record b6437/b6776_frames_with_
+  the_greatest_mean_off_by_sum_the_nine_against_the_13_shapes_
+  first_in_the_order_of_frames_film_ecafd11e_join_0743e0b4e.json):
+  MK1 to MK4 held. Film ecafd11e NOT FITTED, of 28,933 frames,
+  those with mean off over 10 degrees: no rows 18,289; the nine
+  15,413; the 13 shapes read MJ's order of frames sets first under
+  the 90,224 B room (5,855 rows, 81,970 B as floats) 8,067; every
+  shape 1,260. Mean off 12.330 / 10.879 / 7.593 / 4.723. Frames
+  over their own mean with no rows: the nine 548; the 13 1,111.
+  No fit, no file, no offer. Why: NOT READ. Nothing MET.
+- Tally: 529 cells, 122 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
