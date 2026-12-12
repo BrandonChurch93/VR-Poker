@@ -1,0 +1,20 @@
+B6881 words, for points (1) and (2), written before any run of c183.py or c184.py. The second mouth's builder. Dec 12.
+The clock of this file's push is the push line's own; none is written here.
+
+GUARD ON B6881: nothing in it differs from my paper.
+
+(1) c183.py, by file, one start, bound 60 s: from last night's two logs (page_c165b.film.log, page_c165t.film.log) the mean
+ Lum at the 412 px of c179, trial against base, as it stands and with the felt's lamp at nought; the same for the other
+ head px of the block and for the px where teeth_upper stands in front. It says first whether a whole block stands in each
+ log. Control: the 7 px of the +x end must give back 53.6 and 26.2 (base), 43.3 and 43.1 (trial).
+ FORECAST: a whole block stands in all four stills: 4 in 5. At the 412 px the trial's mean Lum stands under the base's as
+ it stands: 4 in 5; by 5 to 20: 1 in 2. At nought the trial stands over the base there: 2 in 3.
+ At the other head px the trial stands within 3 of the base as it stands: 1 in 2. Cost 2 to 6 s.
+(2) c184.py, by file, one start, bound 60 s: the whole 1600 x 900 screen sorted by depth among the head and the two teeth
+ pieces, then the count of px whose head triangle has a point where mouthSmileLeft's stored NORMAL step is not 0, in the
+ block and out of it. Control: the block must give back 3,124 head px and 2,288 teeth_upper px.
+ FORECAST: control comes back: 4 in 5. In the block 600 to 2,000 px carry it: 1 in 2. More px carry it out of the block
+ than in it: 2 in 3. Cost 5 to 30 s.
+Neither reads whether the page draws another thing in front. Sums on files, not draws. They meet nothing and name no value.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's; the trial's own not shown by a draw.
