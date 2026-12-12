@@ -1,0 +1,29 @@
+Donnie seed 4: given 24 ticks, cut on clip step 6, wrist joint there (710.0, 625.0, -216.5) mm; 16 stacks
+   way alone to the to-places 445.2 to 463.9 mm; go 18 to 19 ticks; first step 46.4 to 48.6 mm
+   landing 42 to 43 ticks after his action's start, 18 to 19 ticks after the given ends (4.50 to 4.75 steps of 4); the world's own landings today 48 to 108 ticks after the start
+   stacks whose way alone would end before the world's own landing: 16 of 16
+   stack.Donnie.26 (445.2 mm): start 742.3 mm from the table's middle, -115.0 mm to the felt; crosses the outer edge 600 at 0.377 of the way, 674.0 mm high (-66.0 to the felt, -78.0 to the rail's top); crosses the felt's edge 517 at 0.612 of the way, 704.5 mm high (-35.5 to the felt, -47.5 to the rail's top)
+   stack.Donnie.39 (463.9 mm): start 742.3 mm from the table's middle, -115.0 mm to the felt; crosses the outer edge 600 at 0.345 of the way, 684.3 mm high (-55.7 to the felt, -67.7 to the rail's top); crosses the felt's edge 517 at 0.549 of the way, 719.5 mm high (-20.5 to the felt, -32.5 to the rail's top)
+Donnie seed 10: given 28 ticks, cut on clip step 7, wrist joint there (687.9, 635.9, -202.9) mm; 16 stacks
+   way alone to the to-places 416.3 to 434.2 mm; go 17 to 18 ticks; first step 46.3 to 48.5 mm
+   landing 45 to 46 ticks after his action's start, 17 to 18 ticks after the given ends (4.25 to 4.50 steps of 4); the world's own landings today 45 to 105 ticks after the start
+   stacks whose way alone would end before the world's own landing: 15 of 16
+   stack.Donnie.26 (416.3 mm): start 717.2 mm from the table's middle, -104.1 mm to the felt; crosses the outer edge 600 at 0.305 of the way, 670.4 mm high (-69.6 to the felt, -81.6 to the rail's top); crosses the felt's edge 517 at 0.524 of the way, 695.2 mm high (-44.8 to the felt, -56.8 to the rail's top)
+   stack.Donnie.37 (434.2 mm): start 717.2 mm from the table's middle, -104.1 mm to the felt; crosses the outer edge 600 at 0.326 of the way, 682.5 mm high (-57.5 to the felt, -69.5 to the rail's top); crosses the felt's edge 517 at 0.571 of the way, 717.6 mm high (-22.4 to the felt, -34.4 to the rail's top)
+Vince seed 4: given 28 ticks, cut on clip step 7, wrist joint there (-728.9, 890.0, -61.5) mm; 18 stacks
+   way alone to the to-places 354.0 to 429.1 mm; go 15 to 18 ticks; first step 45.6 to 48.4 mm
+   landing 43 to 46 ticks after his action's start, 15 to 18 ticks after the given ends (3.75 to 4.50 steps of 4); the world's own landings today 37 to 105 ticks after the start
+   stacks whose way alone would end before the world's own landing: 15 of 18
+   stack.Vince.37 (354.0 mm): start 731.5 mm from the table's middle, +150.0 mm to the felt; crosses the outer edge 600 at 0.392 of the way, 853.6 mm high (+113.6 to the felt, +101.6 to the rail's top); crosses the felt's edge 517 at 0.641 of the way, 830.4 mm high (+90.4 to the felt, +78.4 to the rail's top)
+   stack.Vince.26 (429.1 mm): start 731.5 mm from the table's middle, +150.0 mm to the felt; crosses the outer edge 600 at 0.337 of the way, 846.5 mm high (+106.5 to the felt, +94.5 to the rail's top); crosses the felt's edge 517 at 0.555 of the way, 818.4 mm high (+78.4 to the felt, +66.4 to the rail's top)
+Vince seed 20: given 24 ticks, cut on clip step 6, wrist joint there (-728.9, 890.0, -61.5) mm; 19 stacks
+   way alone to the to-places 357.6 to 430.6 mm; go 15 to 18 ticks; first step 45.5 to 48.3 mm
+   landing 39 to 42 ticks after his action's start, 15 to 18 ticks after the given ends (3.75 to 4.50 steps of 4); the world's own landings today 36 to 108 ticks after the start
+   stacks whose way alone would end before the world's own landing: 17 of 19
+   stack.Vince.38 (357.6 mm): start 731.5 mm from the table's middle, +150.0 mm to the felt; crosses the outer edge 600 at 0.390 of the way, 851.4 mm high (+111.4 to the felt, +99.4 to the rail's top); crosses the felt's edge 517 at 0.637 of the way, 826.9 mm high (+86.9 to the felt, +74.9 to the rail's top)
+   stack.Vince.21 (430.6 mm): start 731.5 mm from the table's middle, +150.0 mm to the felt; crosses the outer edge 600 at 0.344 of the way, 839.5 mm high (+99.5 to the felt, +87.5 to the rail's top); crosses the felt's edge 517 at 0.566 of the way, 806.8 mm high (+66.8 to the felt, +54.8 to the rail's top)
+--- if the given were long enough: from the wrist joint's place at the grab step, on from the let go (least 1 tick)
+Donnie seed 4: wrist at grab step 14 (434.6, 796.5, -38.8); to the to-places 101.2 to 125.4 mm; go 5 to 6 ticks; let go on tick 56; landing 61 to 62 ticks after the start; the world's today 48 to 108; wrist at the pocket to the stand-in point 437.6 mm
+Donnie seed 10: wrist at grab step 14 (434.6, 796.5, -38.8); to the to-places 100.2 to 133.9 mm; go 5 to 6 ticks; let go on tick 56; landing 61 to 62 ticks after the start; the world's today 45 to 105; wrist at the pocket to the stand-in point 437.6 mm
+Vince seed 4: wrist at grab step 16 (-480.2, 813.9, 59.1); to the to-places 91.0 to 145.9 mm; go 4 to 6 ticks; let go on tick 64; landing 68 to 70 ticks after the start; the world's today 37 to 105; wrist at the pocket to the stand-in point 243.2 mm
+Vince seed 20: wrist at grab step 16 (-480.2, 813.9, 59.1); to the to-places 93.3 to 148.3 mm; go 4 to 6 ticks; let go on tick 64; landing 68 to 70 ticks after the start; the world's today 36 to 108; wrist at the pocket to the stand-in point 243.2 mm
