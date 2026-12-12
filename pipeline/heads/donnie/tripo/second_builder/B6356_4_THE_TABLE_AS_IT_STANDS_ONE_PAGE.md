@@ -1502,6 +1502,17 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   further-off places stand; it does not say more rows would take
   them away. Why: NOT READ.
 
+137. Added 11:06 PM MT: LQ read by sum over every frame, NO head file
+  made (new reader a17b06345; record b6437/b6776_further_off_point_
+  frames_on_low_triangles_by_sum_the_nine_against_a_row_on_every_
+  shape...json): LQ1 held; LQ2 FELL. Further-off point-frames on
+  the 46 points of triangles under 0.05 mm and on the other points:
+  the nine 94,814 and 52,585; a row on every shape 111,431 and
+  240,262. Of the ten points that hold most with every shape, 8 lie
+  on full triangles, all ten at the ends of the box. Why: NOT READ.
+  Nothing MET.
+- Tally: 467 cells, 110 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

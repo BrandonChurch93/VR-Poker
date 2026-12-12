@@ -7009,3 +7009,35 @@ a_row_on_every_shape_film_ecafd11e_join_0743e0b4e.json.
   further-off point-frames fall on them.
 - LQ2 (a GUESS): with a row on every shape over half of the 351,693
   fall on the 46 low points.
+
+### Read LQ, run 10:59 to 11:06 PM MT, written 11:06 PM MT
+
+MEASURED by my new reader by sum (a17b06345, committed before the
+run) on film ecafd11e, TIER film, NOT FITTED, over join 0743e0b4e's
+line files; record b6437/b6776_further_off_point_frames_on_low_
+triangles_by_sum_the_nine_against_a_row_on_every_shape_film_
+ecafd11e_join_0743e0b4e.json. Heads read back: ecafd11e, 0ede6f9a,
+scratch 13409779. NO head file made; no draw. Read against his
+records in this: none names these points.
+
+- LQ1 HELD (a CHECK): 46 low points; with the nine 94,814 of the
+  147,399 further-off point-frames fall on them.
+- LQ2 FELL (a GUESS): with a row on every shape 111,431 of the
+  351,693 fall on the 46 low points, not over half.
+
+| rows given in memory | further-off point-frames | on the 46 low points | on the other points | other points that hold any |
+|---|---|---|---|---|
+| the nine of the scratch | 147,399 | 94,814 | 52,585 | 159 |
+| every shape (67) | 351,693 | 111,431 | 240,262 | 207 |
+
+- All 46 low points hold some under each set.
+- The ten points that hold the most with a row on every shape: 8
+  lie on full triangles, 2 on low ones; 8 at rest x 35 to 40 mm
+  (his left end), 2 at x -38 and -36 mm (his right end); y -94.06
+  to -89.58 mm. The first, point 2032 (39.15, -91.41, 14.88 mm):
+  821 frames with the nine, 6,187 with every shape.
+- So on paper: with the nine most of the further-off point-frames
+  sit on the 46 points of low triangles; with a row on every shape
+  most sit on other points, at the ends of the lips' box. Why: NOT
+  READ. No cause supposed. Nothing mended.
+- Tally: 467 cells, 110 not held, 4 not judged.
