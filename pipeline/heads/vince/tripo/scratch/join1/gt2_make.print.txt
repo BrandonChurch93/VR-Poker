@@ -1,0 +1,38 @@
+capped: root 2179 MB, /dev/shm 3396 MB, memory 6597 MB free, 2:28:05 PM
+gt2_make.py | the bound 60 s | at the start root free 2178 MB, memory available 6594 MB (no run with either under 1,640 MB), /dev/shm 3395 MB
+the placed film file: public/assets/men/vince-head.film.glb | 9989532 B | sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843 | header: magic 46546c67, version 2, length 9989532; JSON chunk 43244 B type 4e4f534a; BIN chunk 9946260 B type 004e4942
+the head: 28273 points, 50600 triangles | TEXCOORD_0 is accessor 13 in view 13, two 32 bit floats a point, a point after a point, read by this primitive alone: YES | its first byte in the BIN chunk: 716208
+the pictures the head's material names, each by its unwrapping: baseColorTexture by TEXCOORD_0; metallicRoughnessTexture by TEXCOORD_0; normalTexture by TEXCOORD_0 | an occlusion picture: none named | an emissive picture: none named
+the roughness picture: image 2 "his_roughness" in view 153 | 163173 B | 512 x 512 | mode RGB | the head's roughnessFactor 1.000
+the base colour picture: image 0 in view 151, 365762 B, 2048 x 2048 | the normal picture: image 1 in view 152, 1175677 B, 2048 x 2048
+who else names the roughness picture: no material and no other field of the head's
+points of part 3 (tongue): 230, of part 4 (gums): 1117 | triangles that hold a point of them beside a point of another part: 0
+the places the gums' and tongue's points hold now: 1 | in the roughness picture's texels: x 509.0000, y 509.0000
+who holds those places, part by part (points of the part, of them at those places): 0 skin: 16050, 2486; 1 teeth_upper: 1263, 1263; 2 teeth_lower: 1263, 1263; 3 tongue: 230, 230; 4 gums: 1117, 1117; 5 mouth_interior: 2105, 2046; 6 hair: 6039, 0; 7 brow: 206, 0
+the texel's numbers the gums' and tongue's points read now (nearest texel): [(255, 199, 0)] | roughness read between texels there, least, middle, greatest: 0.780, 0.780, 0.780
+"no difference" below means under 0.000001, the arithmetic's own rounding.
+the 16 texels of the corner (x, y: its numbers | points of the file that read it | triangles with a point outside parts 3 and 4 whose grown box covers it | the greatest difference of the eight channels read at its middle):
+    508, 508: (255, 199, 0) | 8405 | 13320 | 0.000000   509, 508: (255, 199, 0) | 8405 | 13320 | 0.000000   510, 508: (255, 199, 0) | 0 | 0 | 0.000000   511, 508: (255, 199, 0) | 0 | 0 | 0.000000
+    508, 509: (255, 199, 0) | 8405 | 13320 | 0.000000   509, 509: (255, 199, 0) | 8405 | 13320 | 0.000000   510, 509: (255, 199, 0) | 0 | 0 | 0.000000   511, 509: (255, 199, 0) | 0 | 0 | 0.000000
+    508, 510: (255, 199, 0) | 0 | 0 | 0.000000   509, 510: (255, 199, 0) | 0 | 0 | 0.000000   510, 510: (255, 199, 0) | 0 | 0 | 0.000000   511, 510: (255, 199, 0) | 0 | 0 | 0.000000
+    508, 511: (255, 199, 0) | 0 | 0 | 0.000000   509, 511: (255, 199, 0) | 0 | 0 | 0.000000   510, 511: (255, 199, 0) | 0 | 0 | 0.000000   511, 511: (255, 199, 0) | 0 | 0 | 0.000000
+free by rule (a): 12 texels; of them with no difference in the eight channels (the note's narrowing): 12
+X, the texel chosen by rule (a) among 12 free: x 511, y 511 | its middle as stored: u 0.999023438, v 0.999023438
+read between texels at X's middle against the gums' and tongue's places now, the greatest difference in a channel: the base colour 0.000 (at X: 255.00, 255.00, 255.00) | the normal picture 0.000 (at X: 128.00, 127.00, 254.00)
+the eight channels at X's middle against the gums' and tongue's places now, the greatest difference of each: base colour R 0.000000, G 0.000000, B 0.000000 | normal picture R 0.000000, G 0.000000, B 0.000000 | the roughness picture's R 0.000000, its B (metalness) 0.000000
+the roughness picture stored again: 163177 B (placed 163173 B); its view from byte 9758556; 1 views after it move by 4 B; the BIN chunk 9946264 B (placed 9946260 B); the JSON chunk 43244 B (placed 43244 B)
+THE COPY: /dev/shm/join1/gt2/vince-head.film.r95.glb | 9989536 B (the placed file's 9989532 B and 4 B more) | sha256 d6f9b006a5289fbea5d8b9d03e3254a96339466826af184c7d61339365ed2164
+R1 (JSON fields that differ: 3, of them byteOffset or byteLength of a view or the buffer's byteLength: 3 | views but the roughness picture's that hold the placed bytes, the head's TEXCOORD_0 left out of its view: 154 of 154 | by the files' own reader points, triangles, parts and shapes' names as placed: YES | the header's length is the file's: YES): MET
+R2 (points whose TEXCOORD_0 differs: 1347; of parts 3 and 4: 1347 of 1347; of another part: 0 | each of parts 3 and 4 holds X's middle: YES | the files' own reader reads the same: YES): MET
+R3 (pictures but the roughness picture that hold their placed bytes: 3 of 3 | the roughness picture decodes to 512 x 512, mode RGB; texels that differ: 1; the one at X, in G alone, now (255, 95, 0)): MET
+R4 (roughness read between texels at each point, least, middle, greatest: part 4 placed 0.780, 0.780, 0.780, the copy 0.373, 0.373, 0.373 | part 3 placed 0.780, 0.780, 0.780, the copy 0.373, 0.373, 0.373 | every other point of the head as placed to the last digit: YES, the greatest difference 0.000000 over 26926 points): MET
+R6, the note's (c) (the teeth and the lining, read between texels in the copy: base colour 3, normal 3, the roughness picture's R, G and B, to the last digit): 1 teeth_upper: 1263 points, 1263 hold their placed TEXCOORD_0, 1263 read the placed nine numbers; 2 teeth_lower: 1263 points, 1263 hold their placed TEXCOORD_0, 1263 read the placed nine numbers; 5 mouth_interior: 2105 points, 2105 hold their placed TEXCOORD_0, 2105 read the placed nine numbers | of the head's 26926 points outside parts 3 and 4, 26926 read the placed nine numbers: MET
+R7, the note's (b) (the copy's gums' and tongue's points, read between texels at their new place against their placed place, the greatest difference of each channel: base colour R 0.000000, G 0.000000, B 0.000000 | normal picture R 0.000000, G 0.000000, B 0.000000 | the roughness picture's R 0.000000, its B 0.000000 | no difference in the eight | metalness there (factor 1.000 times B/255), least, middle, greatest: 0.000, 0.000, 0.000 | the roughness picture's G there: 95.0000, 95.0000, 95.0000 | the base colour there: 255.00, 255.00, 255.00 | the normal picture there: 128.00, 127.00, 254.00): MET
+R5 (after: the placed film file's sha256 as before: YES; the clone's status lines: 0): MET
+NOT READ by this make: that the page reads the picture's own texel where a triangle's three corners hold one place (by file the sampler's filters are 9729 and 9987).
+THE FORECAST, line by line:
+    the gums', tongue's, teeth's and lining's points hold one place, in the corner patch: NOT HELD
+    R1 to R5 MET: HELD
+    R6 and R7, the note's, MET: HELD
+ended in 1.6 s. ONE file was written, /dev/shm/join1/gt2/vince-head.film.r95.glb; it is not committed; nothing is placed.
+capped: exit 0
