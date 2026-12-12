@@ -401,8 +401,10 @@ export const LAUGH_DOWN_HEAD_PITCH_CAP_BY_MAN: Partial<
   // B3163 (3): Sal laugh peak jawOpen lowered 0.45 -> 0.24 (m125 J24).
   Sal: { capDeg: -2.0, jawRef: 0.24 },
 };
-/** B1959 (3): Ease Sal's laugh head-pitch cap over 16 ticks (4 drawn steps, 0.267 s) so no drawn step exceeds 0.30 rad. */
+/** B1959 (3): Ease Sal's laugh head-pitch cap in over 16 ticks (4 drawn steps, 0.267 s). */
 export const LAUGH_PITCH_CAP_EASE_TICKS = 16;
+/** B6915 (2) scratch trial: Ease Sal's laugh head-pitch cap out over 96 ticks (24 drawn steps, 1.60 s) so no drawn way-out step exceeds 2.0 deg. */
+export const LAUGH_PITCH_CAP_EASE_OUT_TICKS = 96;
 
 export const downHeadPitchCapDeg = (
   man: ManName,
@@ -834,12 +836,19 @@ const smooth01 = (x: number): number => {
   return t * t * (3 - 2 * t);
 };
 
-/** Smooth 0 -> 1 -> 0 envelope for a body laugh action, easing in and out over easeTicks (>= 0.2 s). */
-export const laughEnvelope = (tick: number, since: number, until: number, easeTicks: number): number => {
+/** Smooth 0 -> 1 -> 0 envelope for a body laugh action, easing in over easeTicks and out over easeOutTicks (default easeTicks). */
+export const laughEnvelope = (
+  tick: number,
+  since: number,
+  until: number,
+  easeTicks: number,
+  easeOutTicks = easeTicks,
+): number => {
   if (!Number.isFinite(since) || !Number.isFinite(until) || until <= since) return 0;
   if (tick <= since || tick >= until) return 0;
-  const e = Math.max(1, easeTicks);
-  return Math.min(smooth01((tick - since) / e), smooth01((until - tick) / e));
+  const eIn = Math.max(1, easeTicks);
+  const eOut = Math.max(1, easeOutTicks);
+  return Math.min(smooth01((tick - since) / eIn), smooth01((until - tick) / eOut));
 };
 
 /**

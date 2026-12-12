@@ -5,7 +5,7 @@
 import { clockNumbers, shapeNames } from "../core/config";
 import { faceStep } from "../core/tick";
 import { lineAt, lineMood } from "./line";
-import { HEAD_NUMBERS_STATED, LAUGH_BEAT_SQUINT_BY_MAN, LAUGH_PITCH_CAP_EASE_TICKS, LAUGH_SHAKE_PITCH_LID_BY_MAN, MAX_DOWN_HEAD_PITCH_DEG, accentAt, addsAt, blinkAt, breathAt, downHeadPitchCapDeg, eyeShapes, laughEnvelope, lookAtTick, seatHeadYawBounds } from "./live";
+import { HEAD_NUMBERS_STATED, LAUGH_BEAT_SQUINT_BY_MAN, LAUGH_PITCH_CAP_EASE_OUT_TICKS, LAUGH_PITCH_CAP_EASE_TICKS, LAUGH_SHAKE_PITCH_LID_BY_MAN, MAX_DOWN_HEAD_PITCH_DEG, accentAt, addsAt, blinkAt, breathAt, downHeadPitchCapDeg, eyeShapes, laughEnvelope, lookAtTick, seatHeadYawBounds } from "./live";
 import { isBlink, isEyeLook, isMouthShape } from "./names";
 import { applyLidRule } from "./lids";
 import { lookMarkedAt, valuesAt } from "./performance";
@@ -62,7 +62,7 @@ const laughCapAt = (
     }
     return {
       active: true,
-      ease: winUntil > winSince ? laughEnvelope(tick, winSince, winUntil, LAUGH_PITCH_CAP_EASE_TICKS) : undefined,
+      ease: winUntil > winSince ? laughEnvelope(tick, winSince, winUntil, LAUGH_PITCH_CAP_EASE_TICKS, LAUGH_PITCH_CAP_EASE_OUT_TICKS) : undefined,
     };
   }
   if (
@@ -70,11 +70,12 @@ const laughCapAt = (
     wm.cutOf?.action === "laugh" &&
     typeof wm.actionSince === "number" &&
     tick >= wm.actionSince &&
-    tick < wm.actionSince + LAUGH_PITCH_CAP_EASE_TICKS
+    tick < wm.actionSince + LAUGH_PITCH_CAP_EASE_OUT_TICKS
   ) {
-    const e = Math.max(1, LAUGH_PITCH_CAP_EASE_TICKS);
-    const rampIn = typeof wm.cutOf.since === "number" ? smooth01((wm.actionSince - wm.cutOf.since) / e) : 1;
-    const tail = smooth01(1 - (tick - wm.actionSince) / e);
+    const eIn = Math.max(1, LAUGH_PITCH_CAP_EASE_TICKS);
+    const eOut = Math.max(1, LAUGH_PITCH_CAP_EASE_OUT_TICKS);
+    const rampIn = typeof wm.cutOf.since === "number" ? smooth01((wm.actionSince - wm.cutOf.since) / eIn) : 1;
+    const tail = smooth01(1 - (tick - wm.actionSince) / eOut);
     const ease = rampIn * tail;
     if (ease > 0) return { active: true, ease };
   }
