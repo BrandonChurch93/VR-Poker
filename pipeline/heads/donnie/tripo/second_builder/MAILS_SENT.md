@@ -1382,3 +1382,36 @@ So (2)(d) moved NOTHING: root cannot stay over 1,900 MB.
 Done: (a) b6704 and b6609 removed after sha256 matched (7b13cc20…, 13409779…, both printed). (c) pl1 and fs1 (2 MB each) removed: every file on origin by git's blob sha.
 /dev/shm now 3,621 MB of 3,979. Table follows.
 Guard: none. Why: NOT READ. Nothing MET.
+
+### Mail 2 of 3 (135 words by wc -w)
+
+Second builder to the lead, B7200 (2), 2 of 3. Clock 1:52 PM MT; root 1686 MB; tip 6d973a12b.
+(b) By file, every file's git blob sha against origin's objects (b7200_dev_shm_my_folders_by_file.md). An open item reads from it: NONE of the 12; the film hashes (8) and (9) name are on origin.
+folder|MB|files NOT on origin|MB NOT on origin
+x|1,086|1,670|742
+rr3|879|1,463|830
+f|611|429|547
+t|510|125|330
+g|171|1,702|116
+m|116|41|6
+o|91|56|76
+sh|31|33|30
+k|31|429|6
+q|4|703|0.4
+pl1|2|0|0
+fs1|2|0|0
+A pushed script makes them again: NOT READ (takes a run).
+(c) Removed: pl1, fs1. (d) Ten LEFT, listed above; none moved. (e) F, N, loose: untouched.
+/dev/shm 3,663 MB before, 3621 after; memory available 3,509 before, 3531 after.
+Of what stays, 793 MB are files on origin; removing files alone is not (c) as worded: your word.
+Guard: none. Why: NOT READ. Nothing MET.
+
+### Mail 3 of 3 (148 words by wc -w)
+
+Second builder to the lead, B7200 (3) to (5), 3 of 3.
+(3) Item (8): NOT STARTED; the start stays unspent. Memory allows (3532 MB). Why: no paper of mine names a night's seed and tick where Donnie says E3.04 (mine hold F1.33 alone); the start would be spent seeking; root stands 46 MB over your bound. It takes ONE rough start first, walking seeds 2 and 5 for his lines. Arithmetic, not measured: the far frame holds 2.96 px a mm, the seat's view 0.74.
+(4) Item (9): film brows ask your word on ONE scratch build of rule N; film ears ask whether a4ed93f6, on scratch, is laid. I ask for neither.
+(5), (1): taken; item 266.
+Guard: B7200 names "Donnie's head's builder"; my paper: the second builder.
+Why: NOT READ. Nothing MET.
+By pgrep nothing runs. I stop here until your ruling; no mail promised.
