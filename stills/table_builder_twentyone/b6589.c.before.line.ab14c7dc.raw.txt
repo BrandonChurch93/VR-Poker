@@ -1,0 +1,202 @@
+HEAD ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 (HEAD) changes 0
+
+=== ROW tests/scene.donnie.mouth-inside.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/scene.donnie.mouth-inside.test.ts
+START 5:03:33 PM available 7168 MB (the available column), disk 10731 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/scene.donnie.mouth-inside.test.ts > what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > rough: his tongue holds no less than 0.2 of the opening between his lips in the middle third of his upper row (the copy of F3: 0.27)
+Donnie rough, cell 640x480 at 13.3 degrees from the seat, his head upright in the picture, laugh's peak (jawOpen 0.6): the opening 64 px rows (median of 43 columns): upper teeth 19, between the rows 36 (tongue 23, gum 0, hollow 13, skin 0), lower teeth 9; the tongue's share of the opening 0.359 (bar 0.2); lower over upper 0.47 (bar 0.58)
+
+stdout | tests/scene.donnie.mouth-inside.test.ts > what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > rough: the paint of the first 4 px rows of his upper teeth under his lip is no more than 0.68 of the paint at the row's middle, as light (the copy of F3: 0.54 as light, 0.76 as the picture holds it)
+Donnie rough: the paint of his upper row, px rows from under the lip down over the row's middle, as light (median of the columns): 0.46 0.52 0.59 0.65 0.71 0.77 0.83 0.89; the first 4 rows' mean 0.556 (bar 0.68); as a picture holds it 0.78 (the copy 0.76)
+
+stdout | tests/scene.donnie.mouth-inside.test.ts > what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > rough: no two tooth tops of his lower row one tooth apart stand more than 4 px apart in height (the copy of F3: 3 px)
+Donnie rough: his lower row's tooth tops, 78 columns (x 278 to 355), a tooth 11 px: the largest step between two tops a tooth apart 3 px at x 284 (bar 4); beside, no bar: the columns' height at the 90th part over the middle third's 1.11 (the copy 1.0); every 8th column top/height: 284/2 285/4 286/6 288/9 289/9 290/10 289/10 288/10 287/8 286/6
+
+stdout | tests/scene.donnie.mouth-inside.test.ts > what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > film: his tongue holds no less than 0.2 of the opening between his lips in the middle third of his upper row (the copy of F3: 0.27)
+Donnie film, cell 640x480 at 13.3 degrees from the seat, his head upright in the picture, laugh's peak (jawOpen 0.6): the opening 67 px rows (median of 47 columns): upper teeth 19, between the rows 35 (tongue 21, gum 0, hollow 14, skin 0), lower teeth 12; the tongue's share of the opening 0.313 (bar 0.2); lower over upper 0.63 (bar 0.58)
+
+stdout | tests/scene.donnie.mouth-inside.test.ts > what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > film: the paint of the first 4 px rows of his upper teeth under his lip is no more than 0.68 of the paint at the row's middle, as light (the copy of F3: 0.54 as light, 0.76 as the picture holds it)
+Donnie film: the paint of his upper row, px rows from under the lip down over the row's middle, as light (median of the columns): 0.47 0.5 0.56 0.62 0.68 0.75 0.81 0.87; the first 4 rows' mean 0.530 (bar 0.68); as a picture holds it 0.77 (the copy 0.76)
+
+stdout | tests/scene.donnie.mouth-inside.test.ts > what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > film: no two tooth tops of his lower row one tooth apart stand more than 4 px apart in height (the copy of F3: 3 px)
+Donnie film: his lower row's tooth tops, 88 columns (x 274 to 361), a tooth 11 px: the largest step between two tops a tooth apart 3 px at x 280 (bar 4); beside, no bar: the columns' height at the 90th part over the middle third's 1.00 (the copy 1.0); every 8th column top/height: 286/2 287/6 288/10 289/11 291/12 292/13 291/13 291/12 290/12 288/11 288/6
+
+stdout | tests/scene.donnie.mouth-inside.test.ts > Donnie's lower row of teeth stands level from side to side at his laugh's peak, read from his head's file > rough: the top of his lower row at his left end stands within 1.5 mm of the top at his right end
+Donnie rough: his lower row at his laugh's peak, from the file (62.0 mm wide at rest): the tops of its eight parts from his right to his left -112.9 -112.7 -112.9 -113.6 -113.3 -112.7 -112.1 -112.1 mm; his left end less his right end 0.8 mm (bar 1.5)
+
+stdout | tests/scene.donnie.mouth-inside.test.ts > Donnie's lower row of teeth stands level from side to side at his laugh's peak, read from his head's file > film: the top of his lower row at his left end stands within 1.5 mm of the top at his right end
+Donnie film: his lower row at his laugh's peak, from the file (61.1 mm wide at rest): the tops of its eight parts from his right to his left -112.4 -112.4 -112.7 -113.6 -113.4 -112.2 -112.0 -111.9 mm; his left end less his right end 0.5 mm (bar 1.5)
+
+ ❯ |unit| tests/scene.donnie.mouth-inside.test.ts (10 tests | 1 failed) 1044ms
+     ✓ rough: his tongue holds no less than 0.2 of the opening between his lips in the middle third of his upper row (the copy of F3: 0.27)  748ms
+     ✓ rough: his lower row is no more than 0.58 as tall as his upper row in the middle third of his upper row (the copy of F3: 0.37 by the band, 0.46 by the reader ka7) 0ms
+     ✓ rough: the paint of the first 4 px rows of his upper teeth under his lip is no more than 0.68 of the paint at the row's middle, as light (the copy of F3: 0.54 as light, 0.76 as the picture holds it) 1ms
+     ✓ rough: no two tooth tops of his lower row one tooth apart stand more than 4 px apart in height (the copy of F3: 3 px) 0ms
+     ✓ film: his tongue holds no less than 0.2 of the opening between his lips in the middle third of his upper row (the copy of F3: 0.27) 202ms
+     × film: his lower row is no more than 0.58 as tall as his upper row in the middle third of his upper row (the copy of F3: 0.37 by the band, 0.46 by the reader ka7) 6ms
+     ✓ film: the paint of the first 4 px rows of his upper teeth under his lip is no more than 0.68 of the paint at the row's middle, as light (the copy of F3: 0.54 as light, 0.76 as the picture holds it) 0ms
+     ✓ film: no two tooth tops of his lower row one tooth apart stand more than 4 px apart in height (the copy of F3: 3 px) 0ms
+     ✓ rough: the top of his lower row at his left end stands within 1.5 mm of the top at his right end 31ms
+     ✓ film: the top of his lower row at his left end stands within 1.5 mm of the top at his right end 52ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/scene.donnie.mouth-inside.test.ts > what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > film: his lower row is no more than 0.58 as tall as his upper row in the middle third of his upper row (the copy of F3: 0.37 by the band, 0.46 by the reader ka7)
+AssertionError: his lower row stands 12 px rows tall against his upper row's 19 (0.63): expected 0.631578947368421 to be less than or equal to 0.58
+ ❯ tests/scene.donnie.mouth-inside.test.ts:324:124
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  00:03:34
+   Duration  2.15s (transform 682ms, setup 0ms, import 866ms, tests 1.04s, environment 0ms)
+
+EXIT 1 of tests/scene.donnie.mouth-inside.test.ts
+END 5:03:37 PM
+
+=== ROW tests/table.carryfan.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/table.carryfan.test.ts
+START 5:03:37 PM available 7178 MB (the available column), disk 10731 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/table.carryfan.test.ts > the table carries each man's fan of the game's cards in his left hand > rough: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own
+MEASURED rough Vince: the table's fan drawn at his left hold at 253 steps read, on their way at 1, laid in his row at 7 (vince.action.fold.1, vince.action.fold.2); the farthest card's middle from his left hold 87.8 mm; no mesh of a fan of his own
+MEASURED rough Donnie: the table's fan drawn at his left hold at 222 steps read, on their way at 11, laid in his row at 33 (donnie.action.fold.1, donnie.action.fold.2, donnie.action.fold.3, donnie.action.show-his-cards.1, donnie.action.show-his-cards.2, donnie.action.show-his-cards.3, donnie.action.pull-in-the-pot.1, donnie.action.pull-in-the-pot.2, donnie.action.pull-in-the-pot.3); the farthest card's middle from his left hold 70.8 mm; no mesh of a fan of his own
+
+stdout | tests/table.carryfan.test.ts > the table carries each man's fan of the game's cards in his left hand > film: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own
+MEASURED film Vince: the table's fan drawn at his left hold at 253 steps read, on their way at 1, laid in his row at 7 (vince.action.fold.1, vince.action.fold.2); the farthest card's middle from his left hold 87.8 mm; no mesh of a fan of his own
+MEASURED film Donnie: the table's fan drawn at his left hold at 222 steps read, on their way at 11, laid in his row at 33 (donnie.action.fold.1, donnie.action.fold.2, donnie.action.fold.3, donnie.action.show-his-cards.1, donnie.action.show-his-cards.2, donnie.action.show-his-cards.3, donnie.action.pull-in-the-pot.1, donnie.action.pull-in-the-pot.2, donnie.action.pull-in-the-pot.3); the farthest card's middle from his left hold 70.8 mm; no mesh of a fan of his own
+
+ ✓ |unit| tests/table.carryfan.test.ts (2 tests) 5719ms
+     ✓ rough: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own  2408ms
+     ✓ film: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own  3309ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  00:03:38
+   Duration  7.31s (transform 1.80s, setup 0ms, import 1.43s, tests 5.72s, environment 0ms)
+
+EXIT 0 of tests/table.carryfan.test.ts
+END 5:03:45 PM
+
+=== ROW tests/table.heldcards.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/table.heldcards.test.ts
+START 5:03:45 PM available 7181 MB (the available column), disk 10731 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/table.heldcards.test.ts > B1236 (3): state-gated held-card lighting > through every action of Vince and Donnie: a card reads his seat at the steps it is in his hand, and 0 on its way and in his row
+MEASURED rough Vince: his five cards read seat 2 at 252 steps read in his hand, 0 at 1 on their way and at 7 in his row
+MEASURED rough Donnie: his five cards read seat 3 at 221 steps read in his hand, 0 at 11 on their way and at 33 in his row
+
+ ✓ |unit| tests/table.heldcards.test.ts (3 tests) 2958ms
+     ✓ sets cardHeldSeat strictly for men's held fans and 0 for You's fan, in-flight cards above y=0.85, and deck cards  955ms
+     ✓ through every action of Vince and Donnie: a card reads his seat at the steps it is in his hand, and 0 on its way and in his row  1454ms
+     ✓ a card in the player's hand reads 4: each of his five in his fan and a single card he holds; let go into his row they read 0 again, and no other card reads 4  547ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  00:03:46
+   Duration  5.33s (transform 1.71s, setup 0ms, import 2.20s, tests 2.96s, environment 0ms)
+
+EXIT 0 of tests/table.heldcards.test.ts
+END 5:03:51 PM
+
+=== ROW tests/table.loosesteps.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/table.loosesteps.test.ts
+START 5:03:51 PM available 7180 MB (the available column), disk 10731 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/table.loosesteps.test.ts > no loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2) > rough, the whole night of seed 2, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer
+MEASURED rough, seed 2, the list read (THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.), 71492 ticks, 10567248 steps of drawn things (89933 on a path, 2429 of those a card with some of its way from a hand left): over 60 mm by the table 2 (2 card, Sal doing "deal the draw"), its largest step 60.5 mm at tick 31056, card.39, Sal doing "deal the draw"; with a man's hold that itself went over 60 mm 0; in the player's hands 0
+MEASURED the same night, the ten largest steps over 60 mm of a thing that went with a man's hold: none
+MEASURED the same night, a man's glass drawn in his hand: steps over 60 mm 0
+
+ ❯ |unit| tests/table.loosesteps.test.ts (1 test | 1 failed) 205267ms
+     × rough, the whole night of seed 2, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer 205264ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/table.loosesteps.test.ts > no loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2) > rough, the whole night of seed 2, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer
+AssertionError: the table's steps over 60 mm: 2 card, Sal doing "deal the draw": expected 2 to be less than or equal to 0
+ ❯ tests/table.loosesteps.test.ts:234:74
+    232|       expect(riding, "cards rode from a hand onto a path in this night…
+    233|       expect(largest, `the table's largest step, at ${largestAt}`).toB…
+    234|       expect(table, `the table's steps over 60 mm: ${named.join("; ")}…
+       |                                                                          ^
+    235|       expect(glasses, "the steps over 60 mm of a man's glass in his ha…
+    236|     } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  00:03:52
+   Duration  208.17s (transform 2.31s, setup 0ms, import 2.70s, tests 205.27s, environment 0ms)
+
+EXIT 1 of tests/table.loosesteps.test.ts
+END 5:07:20 PM
+
+=== ROW tests/table.fansteps.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/table.fansteps.test.ts
+START 5:07:20 PM available 7172 MB (the available column), disk 10731 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > rough, the whole night of seed 2: by the table no card of a man steps 80 mm or more in a tick, its steps over 60 mm are 0, a standing card is in the hand, no face is shown, and no card of Sal's or Vince's or Donnie's turns over 30 degrees in a tick on its way
+MEASURED rough, seed 2, the list read (THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.), 71492 ticks, 622900 steps of the men's cards in fan and row, 10091 of them drawn on a way: over 60 mm by the table 2 (Sal 2, Vince 0, Donnie 0), the largest 60.5 mm at tick 31056, card.39, Sal doing "deal the draw"; with the hold's own step over 60 mm 0 (Sal 0, Vince 0, Donnie 0); the largest of all 60.5 mm at tick 31056, card.39, Sal doing "deal the draw"; by action: Sal: deal the draw 2; standing cards over 0.15 m from the hold 0; the least face angle of a card not face up 92.0 degrees at tick 50488, card.43, Vince doing "call"
+
+stdout | tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > the drawer keeps nothing: cards in the middle of a way are drawn at the same places at a tick whether every tick before it was drawn or none
+MEASURED rough, seed 2, tick 4702 (Donnie has a card in the middle of a way): the 52 cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number 0
+MEASURED rough, seed 2, tick 4731 (Sal has a card in the middle of a way): the 52 cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number 0
+MEASURED rough, seed 2, tick 5011 (Vince has a card in the middle of a way): the 52 cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number 0
+
+stdout | tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > a card that has left a hand takes none of the hand's later steps, and is drawn at the same place whether every tick before was drawn or none
+MEASURED rough, seed 2, the first 20000 ticks drawn at every tick: 25 cards that left a fan on a path (Donnie, Sal, Vince), 318 ticks of them read: the drawn hand's offset changed 0.000 mm in a tick at the most (card.20 at tick 17927, out of Vince's fan since tick 17913); the man's left hold itself went 78.8 mm in a tick at the most meanwhile (Sal's left hold at tick 12868, card.4 out of his fan since tick 12859)
+MEASURED rough, seed 2, tick 5972 (card.8, out of the fan of Donnie): the 52 cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number 0
+MEASURED rough, seed 2, tick 6604 (card.10, out of the fan of Sal): the 52 cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number 0
+MEASURED rough, seed 2, tick 17920 (card.1, out of the fan of Vince): the 52 cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number 0
+
+stdout | tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > the show's turn: a man's cards turned face up where they lie in his row turn 30 degrees a tick at the most, over 6 ticks or more, each over its place with its lower edge on the felt
+MEASURED rough, seed 5, the list read: at tick 52364 5 cards of Donnie's (card.22, card.31, card.34, card.42, card.45) are turned face up where they lay in his row; drawn at every tick from tick 52363 to 52378: the most a card turned in one tick 25.7 degrees (card.22 at tick 52365); each turned on 7 to 7 ticks; its middle off its slot's place on the felt 0.00 mm at the most; its lowest corner -0.00 mm from the felt at the lowest; its middle 31.1 mm over the felt at the highest; from the turn's second tick on, the back and not the face to the player's eyes at 0 card-ticks, the face's side 66.7 degrees off the line to the eyes at the most
+
+stdout | tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > the show's turn is to the seat: from its second tick the face, not the back, of every card of Vince's and Donnie's rows is to the player's eyes; Sal's from the fourth
+MEASURED, the show's turn in closed form, every slot of the row: the faces are to the player's eyes from the turn's tick Sal 4, Vince 1, Donnie 1 on (of 7)
+
+ ❯ |unit| tests/table.fansteps.test.ts (6 tests | 1 failed) 279571ms
+     × rough, the whole night of seed 2: by the table no card of a man steps 80 mm or more in a tick, its steps over 60 mm are 0, a standing card is in the hand, no face is shown, and no card of Sal's or Vince's or Donnie's turns over 30 degrees in a tick on its way 192500ms
+     ✓ the drawer keeps nothing: cards in the middle of a way are drawn at the same places at a tick whether every tick before it was drawn or none  10667ms
+     ✓ a card that has left a hand takes none of the hand's later steps, and is drawn at the same place whether every tick before was drawn or none  54285ms
+     ✓ the show's turn: a man's cards turned face up where they lie in his row turn 30 degrees a tick at the most, over 6 ticks or more, each over its place with its lower edge on the felt  22110ms
+     ✓ the show's turn in closed form: from face down to face up about the card's long side in equal steps, the lower edge on the felt 4ms
+     ✓ the show's turn is to the seat: from its second tick the face, not the back, of every card of Vince's and Donnie's rows is to the player's eyes; Sal's from the fourth 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > rough, the whole night of seed 2: by the table no card of a man steps 80 mm or more in a tick, its steps over 60 mm are 0, a standing card is in the hand, no face is shown, and no card of Sal's or Vince's or Donnie's turns over 30 degrees in a tick on its way
+AssertionError: the table's steps over 60 mm: expected 2 to be less than or equal to 0
+ ❯ tests/table.fansteps.test.ts:433:53
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  00:07:22
+   Duration  282.60s (transform 2.42s, setup 0ms, import 2.85s, tests 279.57s, environment 0ms)
+
+EXIT 1 of tests/table.fansteps.test.ts
+END 5:12:04 PM
+Headset: UNKNOWN
+after: changes 0
+ROWS DONE

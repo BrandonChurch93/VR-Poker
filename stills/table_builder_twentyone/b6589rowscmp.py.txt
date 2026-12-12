@@ -1,0 +1,34 @@
+# B6589 (4)(c): the MEASURED lines and the colours of the named rows, the line's print against the scratch's.
+import re, sys
+def rows(path):
+    out = {}; cur = None
+    for l in open(path, errors="replace").read().split("\n"):
+        m = re.match(r"=== ROW (\S+)", l)
+        if m: cur = m.group(1); out[cur] = {"measured": [], "exit": None, "tests": None, "its": []}; continue
+        if cur is None: continue
+        if l.startswith("MEASURED"): out[cur]["measured"].append(l)
+        m = re.match(r"EXIT (\d+) of", l)
+        if m: out[cur]["exit"] = int(m.group(1))
+        m = re.match(r"\s+Tests\s+(.*)", l)
+        if m: out[cur]["tests"] = m.group(1).strip()
+        m = re.match(r"\s+([✓×]) (.*?)\s+\d+ms$", l)
+        if m: out[cur]["its"].append((m.group(1), m.group(2)))
+    return out
+line, w = rows(sys.argv[1]), rows(sys.argv[2])
+print(f"BEFORE (the line): {sys.argv[1]}\nAFTER (the scratch): {sys.argv[2]}\nA time in ms is not compared; its marks ✓ × are. Headset: UNKNOWN.\n")
+for r in sorted(set(line) & set(w)):
+    a, b = line[r], w[r]
+    same = a["measured"] == b["measured"]
+    print(f"ROW {r}: before EXIT {a['exit']} ({a['tests']}), after EXIT {b['exit']} ({b['tests']}); MEASURED lines {len(a['measured'])} before, {len(b['measured'])} after: {'THE SAME TO THE BYTE' if same else 'DIFFER'}; its' marks {'the same' if [(m, n) for m, n in a['its']] == [(m, n) for m, n in b['its']] else 'DIFFER'}")
+    if not same:
+        for i in range(max(len(a["measured"]), len(b["measured"]))):
+            x = a["measured"][i] if i < len(a["measured"]) else "(no line)"
+            y = b["measured"][i] if i < len(b["measured"]) else "(no line)"
+            if x != y: print(f"  line {i + 1} before: {x}\n  line {i + 1} after:  {y}")
+    for m, n in b["its"]:
+        if m == "×": print(f"  red after: {n[:230]}")
+    for m, n in a["its"]:
+        if m == "×": print(f"  red before: {n[:230]}")
+    nums = [l for l in b["measured"] if "over 60 mm" in l or "largest step" in l]
+    for l in nums[:2]: print(f"  after, as printed: {l[:520]}")
+for r in sorted(set(line) ^ set(w)): print(f"ROW {r}: in one print only")

@@ -1,0 +1,272 @@
+HEAD e3fcb0cf1f671ac58f877b76461af215d4df9ac7 (scratch/w-lookbefore-b6589) changes 0
+
+=== ROW tests/scene.sal.slice-keys.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/scene.sal.slice-keys.test.ts
+START 4:53:09 PM available 7170 MB (the available column), disk 10739 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/scene.sal.slice-keys.test.ts > Sal's slice with and without his places written > has the same keys in the same order, and the same text, at each of 20 readings of a night (seed 3, 12,000 ticks)
+MEASURED Sal's slice, seed 3, 12,000 ticks, 20 readings: 19 with the key homing; the order of the keys differs with and without his places in 0; the text differs in 0
+
+ ✓ |unit| tests/scene.sal.slice-keys.test.ts (1 test) 796ms
+     ✓ has the same keys in the same order, and the same text, at each of 20 readings of a night (seed 3, 12,000 ticks)  795ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  23:53:10
+   Duration  2.34s (transform 1.10s, setup 0ms, import 1.36s, tests 796ms, environment 0ms)
+
+EXIT 0 of tests/scene.sal.slice-keys.test.ts
+END 4:53:13 PM
+
+=== ROW tests/table.cutalone.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/table.cutalone.test.ts
+START 4:53:13 PM available 7179 MB (the available column), disk 10739 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/table.cutalone.test.ts > a cut's tick draws the same played to and drawn alone (B6548 3, B6556 4) > rough, the night of seed 2, cuts 31056, 37280 and 50964: every card's place drawn alone is within 0.01 mm of its place played
+MEASURED rough, seed 2, the list read: a card's place drawn alone against played to: tick 31056 (Sal begins "deal the draw.0"; his cards' largest step on it, played, 60.52 mm): 52 cards, the farthest apart 0.00 mm; tick 37280 (Sal begins "deal the draw.0"; his cards' largest step on it, played, 49.08 mm): 52 cards, the farthest apart 0.00 mm; tick 50964 (Sal begins "deal the draw.0"; his cards' largest step on it, played, 33.73 mm): 52 cards, the farthest apart 0.00 mm
+
+ ✓ |unit| tests/table.cutalone.test.ts (1 test) 24577ms
+     ✓ rough, the night of seed 2, cuts 31056, 37280 and 50964: every card's place drawn alone is within 0.01 mm of its place played  24575ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  23:53:14
+   Duration  27.33s (transform 2.24s, setup 0ms, import 2.57s, tests 24.58s, environment 0ms)
+
+EXIT 0 of tests/table.cutalone.test.ts
+END 4:53:41 PM
+
+=== ROW tests/scene.donnie.mouth-inside.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/scene.donnie.mouth-inside.test.ts
+START 4:53:41 PM available 7187 MB (the available column), disk 10739 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/scene.donnie.mouth-inside.test.ts > what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > rough: his tongue holds no less than 0.2 of the opening between his lips in the middle third of his upper row (the copy of F3: 0.27)
+Donnie rough, cell 640x480 at 13.3 degrees from the seat, his head upright in the picture, laugh's peak (jawOpen 0.6): the opening 64 px rows (median of 43 columns): upper teeth 19, between the rows 36 (tongue 23, gum 0, hollow 13, skin 0), lower teeth 9; the tongue's share of the opening 0.359 (bar 0.2); lower over upper 0.47 (bar 0.58)
+
+stdout | tests/scene.donnie.mouth-inside.test.ts > what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > rough: the paint of the first 4 px rows of his upper teeth under his lip is no more than 0.68 of the paint at the row's middle, as light (the copy of F3: 0.54 as light, 0.76 as the picture holds it)
+Donnie rough: the paint of his upper row, px rows from under the lip down over the row's middle, as light (median of the columns): 0.46 0.52 0.59 0.65 0.71 0.77 0.83 0.89; the first 4 rows' mean 0.556 (bar 0.68); as a picture holds it 0.78 (the copy 0.76)
+
+stdout | tests/scene.donnie.mouth-inside.test.ts > what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > rough: no two tooth tops of his lower row one tooth apart stand more than 4 px apart in height (the copy of F3: 3 px)
+Donnie rough: his lower row's tooth tops, 78 columns (x 278 to 355), a tooth 11 px: the largest step between two tops a tooth apart 3 px at x 284 (bar 4); beside, no bar: the columns' height at the 90th part over the middle third's 1.11 (the copy 1.0); every 8th column top/height: 284/2 285/4 286/6 288/9 289/9 290/10 289/10 288/10 287/8 286/6
+
+stdout | tests/scene.donnie.mouth-inside.test.ts > what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > film: his tongue holds no less than 0.2 of the opening between his lips in the middle third of his upper row (the copy of F3: 0.27)
+Donnie film, cell 640x480 at 13.3 degrees from the seat, his head upright in the picture, laugh's peak (jawOpen 0.6): the opening 67 px rows (median of 47 columns): upper teeth 19, between the rows 35 (tongue 21, gum 0, hollow 14, skin 0), lower teeth 12; the tongue's share of the opening 0.313 (bar 0.2); lower over upper 0.63 (bar 0.58)
+
+stdout | tests/scene.donnie.mouth-inside.test.ts > what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > film: the paint of the first 4 px rows of his upper teeth under his lip is no more than 0.68 of the paint at the row's middle, as light (the copy of F3: 0.54 as light, 0.76 as the picture holds it)
+Donnie film: the paint of his upper row, px rows from under the lip down over the row's middle, as light (median of the columns): 0.47 0.5 0.56 0.62 0.68 0.75 0.81 0.87; the first 4 rows' mean 0.530 (bar 0.68); as a picture holds it 0.77 (the copy 0.76)
+
+stdout | tests/scene.donnie.mouth-inside.test.ts > what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > film: no two tooth tops of his lower row one tooth apart stand more than 4 px apart in height (the copy of F3: 3 px)
+Donnie film: his lower row's tooth tops, 88 columns (x 274 to 361), a tooth 11 px: the largest step between two tops a tooth apart 3 px at x 280 (bar 4); beside, no bar: the columns' height at the 90th part over the middle third's 1.00 (the copy 1.0); every 8th column top/height: 286/2 287/6 288/10 289/11 291/12 292/13 291/13 291/12 290/12 288/11 288/6
+
+stdout | tests/scene.donnie.mouth-inside.test.ts > Donnie's lower row of teeth stands level from side to side at his laugh's peak, read from his head's file > rough: the top of his lower row at his left end stands within 1.5 mm of the top at his right end
+Donnie rough: his lower row at his laugh's peak, from the file (62.0 mm wide at rest): the tops of its eight parts from his right to his left -112.9 -112.7 -112.9 -113.6 -113.3 -112.7 -112.1 -112.1 mm; his left end less his right end 0.8 mm (bar 1.5)
+
+stdout | tests/scene.donnie.mouth-inside.test.ts > Donnie's lower row of teeth stands level from side to side at his laugh's peak, read from his head's file > film: the top of his lower row at his left end stands within 1.5 mm of the top at his right end
+Donnie film: his lower row at his laugh's peak, from the file (61.1 mm wide at rest): the tops of its eight parts from his right to his left -112.4 -112.4 -112.7 -113.6 -113.4 -112.2 -112.0 -111.9 mm; his left end less his right end 0.5 mm (bar 1.5)
+
+ ❯ |unit| tests/scene.donnie.mouth-inside.test.ts (10 tests | 1 failed) 1060ms
+     ✓ rough: his tongue holds no less than 0.2 of the opening between his lips in the middle third of his upper row (the copy of F3: 0.27)  751ms
+     ✓ rough: his lower row is no more than 0.58 as tall as his upper row in the middle third of his upper row (the copy of F3: 0.37 by the band, 0.46 by the reader ka7) 0ms
+     ✓ rough: the paint of the first 4 px rows of his upper teeth under his lip is no more than 0.68 of the paint at the row's middle, as light (the copy of F3: 0.54 as light, 0.76 as the picture holds it) 1ms
+     ✓ rough: no two tooth tops of his lower row one tooth apart stand more than 4 px apart in height (the copy of F3: 3 px) 1ms
+     ✓ film: his tongue holds no less than 0.2 of the opening between his lips in the middle third of his upper row (the copy of F3: 0.27) 244ms
+     × film: his lower row is no more than 0.58 as tall as his upper row in the middle third of his upper row (the copy of F3: 0.37 by the band, 0.46 by the reader ka7) 5ms
+     ✓ film: the paint of the first 4 px rows of his upper teeth under his lip is no more than 0.68 of the paint at the row's middle, as light (the copy of F3: 0.54 as light, 0.76 as the picture holds it) 1ms
+     ✓ film: no two tooth tops of his lower row one tooth apart stand more than 4 px apart in height (the copy of F3: 3 px) 1ms
+     ✓ rough: the top of his lower row at his left end stands within 1.5 mm of the top at his right end 16ms
+     ✓ film: the top of his lower row at his left end stands within 1.5 mm of the top at his right end 39ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/scene.donnie.mouth-inside.test.ts > what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > film: his lower row is no more than 0.58 as tall as his upper row in the middle third of his upper row (the copy of F3: 0.37 by the band, 0.46 by the reader ka7)
+AssertionError: his lower row stands 12 px rows tall against his upper row's 19 (0.63): expected 0.631578947368421 to be less than or equal to 0.58
+ ❯ tests/scene.donnie.mouth-inside.test.ts:324:124
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  23:53:42
+   Duration  1.91s (transform 523ms, setup 0ms, import 673ms, tests 1.06s, environment 0ms)
+
+EXIT 1 of tests/scene.donnie.mouth-inside.test.ts
+END 4:53:44 PM
+
+=== ROW tests/scene.donnie.mouth-neck.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/scene.donnie.mouth-neck.test.ts
+START 4:53:44 PM available 7180 MB (the available column), disk 10739 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/scene.donnie.mouth-neck.test.ts > Donnie's neck is not seen in his open mouth from the seat, at the mouths the game draws > rough: the guard (B2312 (2)): no frame of his spoken files and no tick of his laugh drops his chin farther than the widest case counted
+Donnie rough: largest chin drop of a spoken frame 29.30 mm at A6.79.json frame 171 (of 189 files, 32158 frames); of his laugh 29.72 mm at the tick of hold 1 and pulse 1; the widest case counted 29.72 mm (the laugh's peak)
+
+stdout | tests/scene.donnie.mouth-neck.test.ts > Donnie's neck is not seen in his open mouth from the seat, at the mouths the game draws > rough: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head down on his cards as the frame stands it, 0 px of his body stand inside the opening
+Donnie rough, his head as the frame stands it: px of his body apart from the rest of it with no triangle of his head on their line of sight, his outline, not counted (B2557 (3)): none
+
+stdout | tests/scene.donnie.mouth-neck.test.ts > Donnie's neck is not seen in his open mouth from the seat, at the mouths the game draws > rough: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head 30 degrees down, the steepest the game holds, 0 px of his body stand inside the opening
+Donnie rough, his head 30 degrees down: px of his body apart from the rest of it with no triangle of his head on their line of sight, his outline, not counted (B2557 (3)): none
+
+stdout | tests/scene.donnie.mouth-neck.test.ts > Donnie's neck is not seen in his open mouth from the seat, at the mouths the game draws > film: the guard (B2312 (2)): no frame of his spoken files and no tick of his laugh drops his chin farther than the widest case counted
+Donnie film: largest chin drop of a spoken frame 29.31 mm at A6.79.json frame 171 (of 189 files, 32158 frames); of his laugh 29.67 mm at the tick of hold 1 and pulse 1; the widest case counted 29.67 mm (the laugh's peak)
+
+stdout | tests/scene.donnie.mouth-neck.test.ts > Donnie's neck is not seen in his open mouth from the seat, at the mouths the game draws > film: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head down on his cards as the frame stands it, 0 px of his body stand inside the opening
+Donnie film, his head as the frame stands it: px of his body apart from the rest of it with no triangle of his head on their line of sight, his outline, not counted (B2557 (3)): none
+
+stdout | tests/scene.donnie.mouth-neck.test.ts > Donnie's neck is not seen in his open mouth from the seat, at the mouths the game draws > film: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head 30 degrees down, the steepest the game holds, 0 px of his body stand inside the opening
+Donnie film, his head 30 degrees down: px of his body apart from the rest of it with no triangle of his head on their line of sight, his outline, not counted (B2557 (3)): none
+
+ ✓ |unit| tests/scene.donnie.mouth-neck.test.ts (6 tests) 15467ms
+     ✓ rough: the guard (B2312 (2)): no frame of his spoken files and no tick of his laugh drops his chin farther than the widest case counted  2163ms
+     ✓ rough: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head down on his cards as the frame stands it, 0 px of his body stand inside the opening  2630ms
+     ✓ rough: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head 30 degrees down, the steepest the game holds, 0 px of his body stand inside the opening  2490ms
+     ✓ film: the guard (B2312 (2)): no frame of his spoken files and no tick of his laugh drops his chin farther than the widest case counted  1943ms
+     ✓ film: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head down on his cards as the frame stands it, 0 px of his body stand inside the opening  3115ms
+     ✓ film: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head 30 degrees down, the steepest the game holds, 0 px of his body stand inside the opening  3121ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  23:53:45
+   Duration  16.42s (transform 618ms, setup 0ms, import 781ms, tests 15.47s, environment 0ms)
+
+EXIT 0 of tests/scene.donnie.mouth-neck.test.ts
+END 4:54:02 PM
+
+=== ROW tests/scene.donnie.mouth-reach.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/scene.donnie.mouth-reach.test.ts
+START 4:54:02 PM available 7180 MB (the available column), disk 10739 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/scene.donnie.mouth-reach.test.ts > Donnie's upper row across his open mouth at the laugh's peak (B2790 (1)): 0.74 to 0.80 of the opening, 0.09 to 0.17 of it dark at each side > rough, from the seat: the columns that hold upper teeth span 0.74 to 0.80 of the opening's, with 0.09 to 0.17 at each side
+Donnie rough, from the seat: upper row columns 255 to 383, opening 238 to 402 in rows 228 to 253; reach 0.782, dark at the picture's left 0.103, right 0.115; his head leans 2.0 degrees in the picture
+
+stdout | tests/scene.donnie.mouth-reach.test.ts > Donnie's upper row across his open mouth at the laugh's peak (B2790 (1)): 0.74 to 0.80 of the opening, 0.09 to 0.17 of it dark at each side > rough, from the face: the columns that hold upper teeth span 0.74 to 0.80 of the opening's, with 0.09 to 0.17 at each side
+Donnie rough, from the face: upper row columns 254 to 382, opening 237 to 402 in rows 230 to 251; reach 0.777, dark at the picture's left 0.102, right 0.120; his head leans 2.0 degrees in the picture
+
+stdout | tests/scene.donnie.mouth-reach.test.ts > Donnie's upper row across his open mouth at the laugh's peak (B2790 (1)): 0.74 to 0.80 of the opening, 0.09 to 0.17 of it dark at each side > film, from the seat: the columns that hold upper teeth span 0.74 to 0.80 of the opening's, with 0.09 to 0.17 at each side
+Donnie film, from the seat: upper row columns 252 to 388, opening 234 to 407 in rows 228 to 257; reach 0.787, dark at the picture's left 0.103, right 0.109; his head leans 2.0 degrees in the picture
+
+stdout | tests/scene.donnie.mouth-reach.test.ts > Donnie's upper row across his open mouth at the laugh's peak (B2790 (1)): 0.74 to 0.80 of the opening, 0.09 to 0.17 of it dark at each side > film, from the face: the columns that hold upper teeth span 0.74 to 0.80 of the opening's, with 0.09 to 0.17 at each side
+Donnie film, from the face: upper row columns 251 to 388, opening 233 to 407 in rows 228 to 254; reach 0.789, dark at the picture's left 0.103, right 0.109; his head leans 2.0 degrees in the picture
+
+stdout | tests/scene.donnie.mouth-reach.test.ts > Donnie's upper row does not change its width by 3 px or more between neighbouring steps of the laugh's take, from the seat (B2823 (1)) > rough: line F1.33's own levels, steps 14 to 220: the row's width from one step to the next moves less than 3 px
+Donnie rough: the upper row's width over the take's steps 14 to 220: 128 to 129 px; largest change between neighbours 1 px (into step 15); 0 of 206 pairs at 3 px or more; the hold's least 1.00, the pulse 0.55 to 1.00
+
+stdout | tests/scene.donnie.mouth-reach.test.ts > Donnie's upper row does not change its width by 3 px or more between neighbouring steps of the laugh's take, from the seat (B2823 (1)) > film: line F1.33's own levels, steps 14 to 220: the row's width from one step to the next moves less than 3 px
+Donnie film: the upper row's width over the take's steps 14 to 220: 135 to 137 px; largest change between neighbours 2 px (into step 15); 0 of 206 pairs at 3 px or more; the hold's least 1.00, the pulse 0.55 to 1.00
+
+stdout | tests/scene.donnie.mouth-reach.test.ts > No black corner in Donnie's open mouth at the laugh's peak from the seat (B2823 (3)): 0 px at 0,0,0 inside the opening on rough > rough: no px of the cell shows skin that still carries the old inside's near-black colour
+Donnie rough, from the seat: 0 px whose nearest face is skin holding a point coloured under 0.05 (0 of them within 24 px of the mouth's own parts; columns -1 to -1, rows -1 to -1)
+
+stdout | tests/scene.donnie.mouth-reach.test.ts > No black corner in Donnie's open mouth at the laugh's peak from the seat (B2823 (3)): 0 px at 0,0,0 inside the opening on rough > film: no px of the cell shows skin that still carries the old inside's near-black colour
+Donnie film, from the seat: 0 px whose nearest face is skin holding a point coloured under 0.05 (0 of them within 24 px of the mouth's own parts; columns -1 to -1, rows -1 to -1)
+
+ ✓ |unit| tests/scene.donnie.mouth-reach.test.ts (8 tests) 22276ms
+     ✓ rough: line F1.33's own levels, steps 14 to 220: the row's width from one step to the next moves less than 3 px  7704ms
+     ✓ film: line F1.33's own levels, steps 14 to 220: the row's width from one step to the next moves less than 3 px  13761ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  23:54:02
+   Duration  23.09s (transform 486ms, setup 0ms, import 638ms, tests 22.28s, environment 0ms)
+
+EXIT 0 of tests/scene.donnie.mouth-reach.test.ts
+END 4:54:26 PM
+
+=== ROW tests/scene.donnie.mouth-rim.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/scene.donnie.mouth-rim.test.ts
+START 4:54:26 PM available 7182 MB (the available column), disk 10739 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/scene.donnie.mouth-rim.test.ts > the rim over Donnie's upper teeth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > rough: no row of gum or hollow stands right above his upper teeth in the middle third of the row (F3's 0); the lip's inner face is told beside
+Donnie rough, cell 640x480 at 13.3 degrees from the seat, his head upright in the picture, laugh's peak (jawOpen 0.6): the rim over his upper teeth 0 px rows (median of 43 columns): gum and hollow 0 (gum 0, hollow 0); beside, no bar: the lip's inner face 0
+
+stdout | tests/scene.donnie.mouth-rim.test.ts > the rim over Donnie's upper teeth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture) > film: no row of gum or hollow stands right above his upper teeth in the middle third of the row (F3's 0); the lip's inner face is told beside
+Donnie film, cell 640x480 at 13.3 degrees from the seat, his head upright in the picture, laugh's peak (jawOpen 0.6): the rim over his upper teeth 3 px rows (median of 47 columns): gum and hollow 0 (gum 0, hollow 0); beside, no bar: the lip's inner face 3
+
+ ✓ |unit| tests/scene.donnie.mouth-rim.test.ts (2 tests) 458ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  23:54:26
+   Duration  1.23s (transform 456ms, setup 0ms, import 602ms, tests 458ms, environment 0ms)
+
+EXIT 0 of tests/scene.donnie.mouth-rim.test.ts
+END 4:54:28 PM
+
+=== ROW tests/scene.donnie.mouth-rows.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/scene.donnie.mouth-rows.test.ts
+START 4:54:28 PM available 7165 MB (the available column), disk 10739 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/scene.donnie.mouth-rows.test.ts > Donnie's two rows of teeth at his laugh's peak in the close cell (640 x 480 at 13.3 degrees) > rough: with the eye straight on his face, as the copy of F3 holds him, his lower row's centre stands within 3 px of his upper row's; from the seat it is seen no less than 0.52 as wide (F3's 0.77 less a quarter)
+Donnie rough, cell 640x480 at 13.3 degrees from the seat, laugh's peak (jawOpen 0.6, mouthUpperUpLeft 0.25), head -0.2 degrees down: upper row 2326 px, 129 columns (x 255 to 383), tallest 20; lower row 581 px, 78 columns (x 276 to 353), tallest 10; lower over upper 0.605 (bar 0.52); centres apart -4.5 px (bar 3); tongue 1699 px, gums 121 px, hollow 3205 px, skin 125712 px, body 61589 px
+
+stdout | tests/scene.donnie.mouth-rows.test.ts > Donnie's two rows of teeth at his laugh's peak in the close cell (640 x 480 at 13.3 degrees) > rough: with the eye straight on his face, as the copy of F3 holds him, his lower row's centre stands within 3 px of his upper row's; from the seat it is seen no less than 0.52 as wide (F3's 0.77 less a quarter)
+Donnie rough: his face is turned -1.7 degrees from the seat's line and his head leans 2.0 degrees in the seat's picture; from the seat with the picture turned so that his head stands upright: upper row 129 columns (x 255 to 383), lower row 78 columns (x 278 to 355), lower over upper 0.605, centres apart -2.5 px; with the eye straight on his face: upper row 129 columns (x 254 to 382), lower row 63 columns (x 289 to 351), lower over upper 0.488, centres apart 2.0 px
+
+stdout | tests/scene.donnie.mouth-rows.test.ts > Donnie's two rows of teeth at his laugh's peak in the close cell (640 x 480 at 13.3 degrees) > rough: with the eye straight on his face, his lower row's own points, seen or hidden by his lips, stand with their middle within 3 px of his upper row's across his mouth (B2601 (4))
+Donnie rough, the rows' own points with the eye straight on his face: upper row 154 points, x 253.5 to 383.2 px, middle 318.4; lower row 154 points, x 268.0 to 373.9 px, middle 320.9; the lower row's middle stands 2.6 px from the upper row's (bar 3)
+
+stdout | tests/scene.donnie.mouth-rows.test.ts > Donnie's two rows of teeth at his laugh's peak in the close cell (640 x 480 at 13.3 degrees) > film: with the eye straight on his face, as the copy of F3 holds him, his lower row's centre stands within 3 px of his upper row's; from the seat it is seen no less than 0.52 as wide (F3's 0.77 less a quarter)
+Donnie film, cell 640x480 at 13.3 degrees from the seat, laugh's peak (jawOpen 0.6, mouthUpperUpLeft 0.25), head -0.2 degrees down: upper row 2761 px, 137 columns (x 252 to 388), tallest 24; lower row 862 px, 89 columns (x 272 to 360), tallest 13; lower over upper 0.650 (bar 0.52); centres apart -4.0 px (bar 3); tongue 1610 px, gums 90 px, hollow 3476 px, skin 130806 px, body 55537 px
+
+stdout | tests/scene.donnie.mouth-rows.test.ts > Donnie's two rows of teeth at his laugh's peak in the close cell (640 x 480 at 13.3 degrees) > film: with the eye straight on his face, as the copy of F3 holds him, his lower row's centre stands within 3 px of his upper row's; from the seat it is seen no less than 0.52 as wide (F3's 0.77 less a quarter)
+Donnie film: his face is turned -1.7 degrees from the seat's line and his head leans 2.0 degrees in the seat's picture; from the seat with the picture turned so that his head stands upright: upper row 137 columns (x 252 to 388), lower row 88 columns (x 274 to 361), lower over upper 0.642, centres apart -2.5 px; with the eye straight on his face: upper row 138 columns (x 251 to 388), lower row 74 columns (x 282 to 355), lower over upper 0.536, centres apart -1.0 px
+
+stdout | tests/scene.donnie.mouth-rows.test.ts > Donnie's two rows of teeth at his laugh's peak in the close cell (640 x 480 at 13.3 degrees) > film: with the eye straight on his face, his lower row's own points, seen or hidden by his lips, stand with their middle within 3 px of his upper row's across his mouth (B2601 (4))
+Donnie film, the rows' own points with the eye straight on his face: upper row 804 points, x 251.0 to 388.6 px, middle 319.8; lower row 804 points, x 267.4 to 371.9 px, middle 319.7; the lower row's middle stands -0.1 px from the upper row's (bar 3)
+
+ ✓ |unit| tests/scene.donnie.mouth-rows.test.ts (4 tests) 1109ms
+     ✓ rough: with the eye straight on his face, as the copy of F3 holds him, his lower row's centre stands within 3 px of his upper row's; from the seat it is seen no less than 0.52 as wide (F3's 0.77 less a quarter)  424ms
+     ✓ film: with the eye straight on his face, as the copy of F3 holds him, his lower row's centre stands within 3 px of his upper row's; from the seat it is seen no less than 0.52 as wide (F3's 0.77 less a quarter)  444ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  23:54:29
+   Duration  1.89s (transform 423ms, setup 0ms, import 562ms, tests 1.11s, environment 0ms)
+
+EXIT 0 of tests/scene.donnie.mouth-rows.test.ts
+END 4:54:30 PM
+
+=== ROW tests/scene.donnie.mouth-tongue-width.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/scene.donnie.mouth-tongue-width.test.ts
+START 4:54:30 PM available 7183 MB (the available column), disk 10739 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/scene.donnie.mouth-tongue-width.test.ts > No bar set (B2648 (2)): how wide Donnie's tongue is seen at his laugh's peak as a share of his upper row's width, in the close cell (640 x 480 at 13.3 degrees) > rough, from the seat, his head upright: the tongue's columns over the upper row's columns are told (the copy of F3 by a threshold reader: 78 of 86, 0.91)
+Donnie rough, from the seat, his head upright: tongue 89 columns (277 to 365), 21 px rows in the median column, 1693 px; upper row 129 columns (255 to 383); share 0.690
+
+stdout | tests/scene.donnie.mouth-tongue-width.test.ts > No bar set (B2648 (2)): how wide Donnie's tongue is seen at his laugh's peak as a share of his upper row's width, in the close cell (640 x 480 at 13.3 degrees) > rough, from the face: the tongue's columns over the upper row's columns are told (the copy of F3 by a threshold reader: 78 of 86, 0.91)
+Donnie rough, from the face: tongue 88 columns (276 to 363), 19 px rows in the median column, 1503 px; upper row 129 columns (254 to 382); share 0.682
+
+stdout | tests/scene.donnie.mouth-tongue-width.test.ts > No bar set (B2648 (2)): how wide Donnie's tongue is seen at his laugh's peak as a share of his upper row's width, in the close cell (640 x 480 at 13.3 degrees) > film, from the seat, his head upright: the tongue's columns over the upper row's columns are told (the copy of F3 by a threshold reader: 78 of 86, 0.91)
+Donnie film, from the seat, his head upright: tongue 91 columns (275 to 365), 19 px rows in the median column, 1602 px; upper row 137 columns (252 to 388); share 0.664
+
+stdout | tests/scene.donnie.mouth-tongue-width.test.ts > No bar set (B2648 (2)): how wide Donnie's tongue is seen at his laugh's peak as a share of his upper row's width, in the close cell (640 x 480 at 13.3 degrees) > film, from the face: the tongue's columns over the upper row's columns are told (the copy of F3 by a threshold reader: 78 of 86, 0.91)
+Donnie film, from the face: tongue 91 columns (274 to 364), 18 px rows in the median column, 1444 px; upper row 138 columns (251 to 388); share 0.659
+
+ ✓ |unit| tests/scene.donnie.mouth-tongue-width.test.ts (4 tests) 636ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  23:54:31
+   Duration  1.39s (transform 448ms, setup 0ms, import 589ms, tests 636ms, environment 0ms)
+
+EXIT 0 of tests/scene.donnie.mouth-tongue-width.test.ts
+END 4:54:33 PM
+Headset: UNKNOWN
+after: changes 0
+ROWS DONE

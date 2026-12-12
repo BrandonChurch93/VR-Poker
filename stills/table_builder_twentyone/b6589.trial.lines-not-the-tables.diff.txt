@@ -1,0 +1,84 @@
+diff --git a/src/core/world.ts b/src/core/world.ts
+index 8455693e81b1..ed179b0fdfb2 100644
+--- a/src/core/world.ts
++++ b/src/core/world.ts
+@@ -252,6 +252,19 @@ export interface Before {
+   lineSince: number;
+ }
+ 
++/** SCRATCH TRIAL (road W, B6589): the nine fields of a man's look, as `ManState` has them. */
++export interface LookBefore {
++  lookAt: string | null;
++  lookPoint: Vec3;
++  lookFromPoint: Vec3;
++  lookFromEyes: Vec3 | null;
++  lookFromShoulders: Vec3 | null;
++  lookFromStand: Vec3 | null;
++  lookSince: number;
++  lookUntil: number;
++  lookVariant: number;
++}
++
+ export interface ManState {
+   /** The action he is doing ("push a bet", "look at his cards", "idle", ...), its variant and the tick it began. */
+   action: string;
+@@ -395,6 +408,14 @@ export interface ManState {
+   lookSince: number;
+   lookUntil: number;
+   lookVariant: number;
++  /**
++   * SCRATCH TRIAL (road W, the lead's B6589 (3), Dec 11, 2026; not offered, not laid). The look he was in before
++   * the look he is in now: its nine fields as they stood before a line of this look was written (puppet/system.ts,
++   * `look`). Read by the table's drawer alone (draw.ts, `holdLThen`): on a tick before `lookSince` he is posed in
++   * it. One look back and no more. Null (the default of `stillMan`) or left out (a slice of the old kind): no
++   * look before is known and he is posed in the look he is in.
++   */
++  lookBefore?: LookBefore | null;
+   /** The variant used last for each action, so that none comes twice running. */
+   lastVariant: Record<string, number>;
+   /** The tick his next idle business may start. */
+@@ -997,6 +1018,7 @@ const stillMan = (): ManState => ({
+   lookSince: 0,
+   lookUntil: 0,
+   lookVariant: 0,
++  lookBefore: null,
+   lastVariant: {},
+   nextBusinessAt: 0,
+   playerAt: [],
+diff --git a/src/scenes/sal/puppet/system.ts b/src/scenes/sal/puppet/system.ts
+index 057ef3ea5fd4..c109a6baa307 100644
+--- a/src/scenes/sal/puppet/system.ts
++++ b/src/scenes/sal/puppet/system.ts
+@@ -337,6 +337,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
+   const look = (s: ManState, target: string | null, T: number, holdTicks: number, world: World, ctx: Ctx, k: number): void => {
+     const safeHold = Number.isFinite(holdTicks) ? Math.max(0, Math.min(1e9, holdTicks)) : 0;
+     const ahead = aheadOf(ch, ctx.config);
++    // SCRATCH TRIAL (road W, B6589): `lookUntil` as it stands before this call moves it, for `lookBefore` below.
++    const untilWas = s.lookUntil;
+     const rawPoint = lookPointOf(target, ch, s, world, ctx);
+     const point: Vec3 = isFiniteV3(rawPoint) ? rawPoint : ahead;
+     const same = isFiniteV3(s.lookPoint) && s.lookAt === target && point[0] === s.lookPoint[0] && point[1] === s.lookPoint[1] && point[2] === s.lookPoint[2];
+@@ -358,6 +360,23 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
+     // largest turn in one tick has less room than that (tests/faces.look.night.test.ts). `lookFromNow` is plus,
+     // minus, times and one division on doubles, so the numbers are the same on every machine. `lookPoint`
+     // stays as it was.
++    // SCRATCH TRIAL (road W, the lead's B6589 (3), Dec 11, 2026; not offered, not laid). The look he is in, whole,
++    // before a line of the new look is written: the table's drawer poses him in it on a tick before the new
++    // look began (draw.ts, `holdLThen`). Not written twice on one tick: a second look begun on the tick of the
++    // first keeps the look that stood before the tick.
++    const c3 = (v: Vec3 | null): Vec3 | null => (v ? [v[0], v[1], v[2]] : null);
++    if (s.lookSince !== T || !s.lookBefore)
++      s.lookBefore = {
++        lookAt: s.lookAt,
++        lookPoint: c3(s.lookPoint)!,
++        lookFromPoint: c3(s.lookFromPoint)!,
++        lookFromEyes: c3(s.lookFromEyes),
++        lookFromShoulders: c3(s.lookFromShoulders),
++        lookFromStand: c3(s.lookFromStand),
++        lookSince: s.lookSince,
++        lookUntil: untilWas,
++        lookVariant: s.lookVariant,
++      };
+     s.lookFromEyes = isFiniteV3(from.eyes) ? [from.eyes[0], from.eyes[1], from.eyes[2]] : [ahead[0], ahead[1], ahead[2]];
+     s.lookFromPoint = isFiniteV3(from.head) ? [from.head[0], from.head[1], from.head[2]] : [ahead[0], ahead[1], ahead[2]];
+     s.lookFromShoulders = isFiniteV3(from.shoulders) ? [from.shoulders[0], from.shoulders[1], from.shoulders[2]] : [ahead[0], ahead[1], ahead[2]];

@@ -1,0 +1,19 @@
+#!/bin/bash
+# /tmp/rows.sh <out txt> <test file> [...]: the named rows as they stand in the tree, one process after another, nothing beside.
+cd /home/user/workspace/VR-Poker || exit 9
+OUT=$1; shift
+{
+echo "HEAD $(git rev-parse HEAD) ($(git rev-parse --abbrev-ref HEAD)) changes $(git status --short | wc -l)"
+for f in "$@"; do
+  echo
+  echo "=== ROW $f"
+  echo "COMMAND NO_COLOR=1 npx vitest run --project unit $f"
+  echo "START $(TZ=America/Boise date '+%-I:%M:%S %p') available $(free -m | awk 'NR==2{print $7}') MB (the available column), disk $(df -m / | tail -1 | awk '{print $4}') MB"
+  NO_COLOR=1 npx vitest run --project unit $f 2>&1
+  echo "EXIT $? of $f"
+  echo "END $(TZ=America/Boise date '+%-I:%M:%S %p')"
+done
+echo "Headset: UNKNOWN"
+echo "after: changes $(git status --short | wc -l)"
+echo ROWS DONE
+} > $OUT

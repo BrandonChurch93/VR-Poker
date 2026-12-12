@@ -1,0 +1,16 @@
+BEFORE (the line): /home/user/prints/b6589.c.before.line.ab14c7dc.raw.txt
+AFTER (the scratch): /home/user/prints/b6589.c.fourrows.w.e3fcb0cf.raw.txt
+A time in ms is not compared; its marks ✓ × are. Headset: UNKNOWN.
+
+ROW tests/table.carryfan.test.ts: before EXIT 0 (2 passed (2)), after EXIT 0 (2 passed (2)); MEASURED lines 4 before, 4 after: THE SAME TO THE BYTE; its' marks the same
+ROW tests/table.fansteps.test.ts: before EXIT 1 (1 failed | 5 passed (6)), after EXIT 1 (1 failed | 5 passed (6)); MEASURED lines 10 before, 10 after: THE SAME TO THE BYTE; its' marks the same
+  red after: rough, the whole night of seed 2: by the table no card of a man steps 80 mm or more in a tick, its steps over 60 mm are 0, a standing card is in the hand, no face is shown, and no card of Sal's or Vince's or Donnie's turns over 30
+  red before: rough, the whole night of seed 2: by the table no card of a man steps 80 mm or more in a tick, its steps over 60 mm are 0, a standing card is in the hand, no face is shown, and no card of Sal's or Vince's or Donnie's turns over 30
+  after, as printed: MEASURED rough, seed 2, the list read (THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.), 71492 ticks, 622900 steps of the men's cards in fan and row, 10091 of them drawn on a way: over 60 mm by the table 2 (Sal 2, Vince 0, Donnie 0), the largest 60.5 mm at tick 31056, card.39, Sal doing "deal the draw"; with the hold's own step over 60 mm 0 (Sal 0, Vince 0, Don
+ROW tests/table.heldcards.test.ts: before EXIT 0 (3 passed (3)), after EXIT 0 (3 passed (3)); MEASURED lines 2 before, 2 after: THE SAME TO THE BYTE; its' marks the same
+ROW tests/table.loosesteps.test.ts: before EXIT 1 (1 failed (1)), after EXIT 1 (1 failed (1)); MEASURED lines 3 before, 3 after: THE SAME TO THE BYTE; its' marks the same
+  red after: rough, the whole night of seed 2, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer
+  red before: rough, the whole night of seed 2, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer
+  after, as printed: MEASURED rough, seed 2, the list read (THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.), 71492 ticks, 10567248 steps of drawn things (89933 on a path, 2429 of those a card with some of its way from a hand left): over 60 mm by the table 2 (2 card, Sal doing "deal the draw"), its largest step 60.5 mm at tick 31056, card.39, Sal doing "deal the draw"; with a man's
+  after, as printed: MEASURED the same night, the ten largest steps over 60 mm of a thing that went with a man's hold: none
+ROW tests/scene.donnie.mouth-inside.test.ts: in one print only

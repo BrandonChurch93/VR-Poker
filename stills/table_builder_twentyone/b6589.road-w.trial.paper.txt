@@ -1,0 +1,147 @@
+B6589: ROAD W AS A SCRATCH TRIAL. THE PAPER: WHAT WAS BUILT, EVERY LINE
+UNDER ITS OWNER, WHAT WAS MEASURED AGAINST THE FORECAST.
+Written 5:05:01 PM MT, Dec 11 2026, by the table's second builder.
+Every line MINE and NOT CAST by the first table. Headset: UNKNOWN: every ms
+and every second here is this machine's and says nothing of a headset.
+A trial: on its branch, not offered, not laid, named to no one. I have
+mailed no owner.
+
+THE TRIAL
+ GitHub branch twentyone/scratch-w-b6589, commit
+ e3fcb0cf1f671ac58f877b76461af215d4df9ac7, on ab14c7dc (one commit).
+ git diff --numstat ab14c7dc e3fcb0cf:
+   22 added,  0 removed  src/core/world.ts
+   19 added,  0 removed  src/scenes/sal/puppet/system.ts
+   38 added, 10 removed  src/scenes/table/draw.ts
+  204 added,  0 removed  tests/table.cutalone.test.ts
+
+EVERY LINE IN A FILE THAT IS NOT MINE, UNDER ITS OWNER BY THE KIT'S LIST
+(kit/05-ARCHITECTURE.md, "One owner per folder"). The lines themselves
+stand whole in b6589.trial.lines-not-the-tables.diff.txt beside this paper.
+ src/core/  ("renderer, tiers, sampler, seeded random, tick clock", build
+ team): src/core/world.ts, 22 lines, none removed.
+   - the type LookBefore: the nine fields of a man's look as ManState has
+     them (lookAt, lookPoint, lookFromPoint, lookFromEyes,
+     lookFromShoulders, lookFromStand, lookSince, lookUntil, lookVariant).
+   - ManState: lookBefore?: LookBefore | null, after lookVariant, with its
+     words (optional; null or left out: no look before is known).
+   - stillMan: lookBefore: null, after lookVariant.
+   NOT WRITTEN in the trial and owed by this owner if W is ruled: the row
+   of the field in src/core/CONTRACT.md (beside lookFromEyes, lines 202 to
+   208).
+ src/scenes/sal/  ("one folder per unit", build team, Sal's unit; its
+ puppet system is the one the three men run): src/scenes/sal/puppet/
+ system.ts, look(), 19 lines, none removed.
+   - at the top of look(): const untilWas = s.lookUntil, read before the
+     call moves lookUntil (the line "s.lookUntil = ..." runs before look()
+     knows the look is new).
+   - where a look begins, before a line of the new look is written:
+     s.lookBefore = the nine fields as they stand (the five points copied,
+     lookUntil as untilWas). Not written if a look already began on this
+     tick and a lookBefore stands: the look before the tick is kept.
+ src/capture/ (build team): NO LINE. The take's version is left at 1.
+ tests/men.test.ts (the men's): NO LINE. The field is optional, so the
+ whole ManState written by hand at line 349 stands.
+
+MINE (the table's unit, src/scenes/table/ and its tests): the lines stand
+whole in b6589.trial.lines-the-tables.diff.txt.
+ - draw.ts: sliceThen(slice, tick), exported: the action set back by
+   before and befores as holdLThen did it, then, on a tick before
+   lookSince, the nine fields of lookBefore laid on the slice; null or left
+   out: the slice as it is. holdLThen reads it. The look he is posed in is
+   added to the key of the kept hold (lookAt, lookSince, lookUntil,
+   lookVariant), so the kept answer is under the whole of its question.
+ - tests/table.cutalone.test.ts: the control, the same bytes as on my other
+   scratch (sha256 e747bf87...).
+ The reader serves the three men (holdLThen is called by name). MEASURED
+ against a drawn hold for Sal's left hold only.
+
+MISSES, FIRST
+ 1. FORECAST FELL, (d): more than 0 ways with two or more looks begun
+    inside on each night. MEASURED 0 on both nights, three men.
+ 2. The probe's "posed from drawn" on the ways measured nothing (every
+    way's first tick was gone when first seen: 98 of 98, 166 of 166). Its
+    0.000 mm on the WAYS lines is an empty default, struck as a measure by
+    the lead's B6604 (1).
+ 3. FORECAST FELL, (b), one of eight: tests/scene.donnie.mouth-inside. I
+    forecast green without having seen it on the line. It is RED on the
+    scratch AND RED ON THE LINE ab14c7dc, the same row with the same
+    numbers (12 px against 19, 0.63 against a bar of 0.58). Not of W.
+ 4. I wrote the first table "+48 -10" for draw.ts at 4:53 PM, from the
+    stat's bar. numstat: 38 added, 10 removed.
+
+MEASURED AGAINST THE FORECAST (forecast: commit 3ba7f515, before a line)
+ (a) FORECAST 0.000 mm at 41 of 41 and 62 of 62; the nine written equal the
+     nine of the tick before at 24 and 37. MEASURED, the reader's own
+     sliceThen on the WRITTEN field against the hold as DRAWN on T - 1:
+       seed 2:    71,492 ticks, 41 cuts, farthest 0.000 mm, 0 over 0.01 mm;
+                  the nine written are the nine of T - 1 at 24 of 24.
+       seed 1987: 122,309 ticks, 62 cuts, farthest 0.000 mm, 0 over 0.01;
+                  the nine written are the nine of T - 1 at 37 of 37.
+     AS FORECAST. Test time 60.64 s and 125.21 s.
+     Command: /tmp/probe.sh zz_roadsw <out> ZZ_SEED=2 (1987)
+     ZZ_OUT=<out> (NO_COLOR=1 npx vitest run --project unit
+     tests/zz_roadsw.test.ts), probe sha256 53f47b4674aeeb60...
+ (b) FORECAST green, all. MEASURED on the scratch:
+       npm run typecheck                      EXIT 0   (29.0 s)   as forecast
+       tests/scene.sal.slice-keys             green    1 of 1     as forecast
+       tests/table.cutalone (the control)     green    0.00 mm    as forecast
+       scene.donnie.mouth-neck                green    6 of 6     as forecast
+       scene.donnie.mouth-reach               green    8 of 8     as forecast
+       scene.donnie.mouth-rim                 green    2 of 2     as forecast
+       scene.donnie.mouth-rows                green    4 of 4     as forecast
+       scene.donnie.mouth-tongue-width        green    4 of 4     as forecast
+       scene.donnie.mouth-inside              RED      9 of 10    FELL; red
+                                              on the line the same (miss 3)
+     Command: /tmp/rows.sh <out> <files> (each: NO_COLOR=1 npx vitest run
+     --project unit <file>, one after another).
+ (c) NO colour forecast. Before (ab14c7dc) and after (e3fcb0cf), as printed
+     by the rows themselves: see b6589.c.fourrows.before-after.cmp.txt and
+     the lines under "(c) AS MEASURED" at the foot of this paper.
+ (d) FORECAST more than 0 on each night, under 30 mm, 0 stack ways.
+     MEASURED, holds of a tick gone by that the drawer asks, by the looks
+     of the man begun inside the way (none / one / two or more):
+       seed 2:    Sal 40 / 15 / 0   Vince 10 / 9 / 0   Donnie 18 / 6 / 0
+                  (98 holds, 490 card ways; longest way asked 18 ticks)
+       seed 1987: Sal 69 / 16 / 0   Vince 26 / 12 / 0  Donnie 35 / 8 / 0
+                  (166 holds, 830 card ways; longest 27 ticks, Donnie)
+     Looks begun in the night: 824 / 640 / 722 and 1,450 / 1,092 / 1,269.
+     THE COUNT FELL: 0, not more than 0. The mm: no case to measure.
+     Stack ways: by file none (holdLThen's two callers are cards): as
+     forecast, by file and not by a run.
+     So on these two nights one look back was enough at every hold asked.
+     It is not shown for any other night.
+
+WHAT STANDS OPEN (UNKNOWN)
+ - Posed against drawn on the ways themselves (not only at the 103 cuts):
+   not measured (miss 2). To measure it the probe must draw every tick.
+ - Vince's and Donnie's holds posed by the written field against a drawn
+   hold: not measured.
+ - Every ms bar; the size of a night's take with the field; a headset.
+ - Any night but seeds 2 and 1987.
+
+BOTH ROWS RED BY NAME STAY RED BY NAME on the scratch (table.loosesteps and
+table.fansteps, the night of seed 2, 2 steps over 60 mm at cut 31056). No
+bar, pin or title changed; no kept take made again; the mouth's kept slice
+left as it is; nothing sent to an owner, the joiner or Sal's scene's
+builder.
+
+(c) AS MEASURED (added after the line's rows ended, 5:12:04 PM MT)
+ Before: ab14c7dc. After: e3fcb0cf. Each row's own MEASURED lines, compared
+ by b6589rowscmp.py (print b6589.c.fourrows.before-after.cmp.txt):
+   table.carryfan    green before, green after (2 of 2); its 4 MEASURED
+                     lines THE SAME TO THE BYTE.
+   table.heldcards   green before, green after (3 of 3); its 2 MEASURED
+                     lines THE SAME TO THE BYTE.
+   table.loosesteps  RED before, RED after (1 of 1 fails); its 3 MEASURED
+                     lines THE SAME TO THE BYTE: 10,567,248 steps of drawn
+                     things, over 60 mm by the table 2, largest 60.5 mm at
+                     tick 31056, card.39, Sal doing "deal the draw".
+   table.fansteps    RED before, RED after (1 of 6 fails, the same row);
+                     its 10 MEASURED lines THE SAME TO THE BYTE: 622,900
+                     steps of the men's cards, 10,091 on a way, over 60 mm
+                     by the table 2, largest 60.5 mm at tick 31056, card.39.
+ No row moved a printed number. The rows print to a tenth of a mm and to
+ the count; a change under that would not show in them.
+ Row times on this machine: loosesteps 199.5 s after (before: in the
+ print), fansteps 280.1 s after. Headset: UNKNOWN.
