@@ -9086,3 +9086,24 @@ MZ1, MZ2, MZ3 HELD. Read against his records: none holds
 these. Why: NOT READ. No cause supposed. Nothing MET; no set
 picked or offered.
 - Tally: 575 cells, 130 not held, 5 not judged.
+
+### Forecast NA, written 2:13 AM MT Dec 12, before the run
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), rough 0ede6f9a, TIER rough, NOT FITTED; my
+reader d42cf58ed (groups of shapes and their bytes), unchanged;
+run script /dev/shm/s1/na.sh. NO head file made, no draw. Set: a
+row on every shape of rough. Five groups: the Right three
+(mouthFrownRight + noseSneerRight + mouthPressRight); the Left
+three; mouthFrownRight + noseSneerRight; jawOpen with the Right
+three; jawOpen + mouthSmileRight.
+
+- NA1 (a CHECK against read MY's record): moved point-frames
+  where all stand / further off: mouthFrownRight + noseSneerRight
+  275,941 / 53,005; jawOpen + mouthSmileRight 3,753,868 /
+  115,202.
+- NA2 (a GUESS): the Right three hold over 40,000 further-off
+  point-frames.
+- NA3 (a GUESS): at the Right three's further off the mean byte
+  of mouthFrownRight lies between 130 and 140.
+No cause supposed.
