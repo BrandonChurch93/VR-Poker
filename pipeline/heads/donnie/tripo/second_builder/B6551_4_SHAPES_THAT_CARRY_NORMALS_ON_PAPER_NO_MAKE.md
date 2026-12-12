@@ -6093,3 +6093,15 @@ after the runs: ecafd11e, 0ede6f9a, scratch 13409779. No draw.
   under pipeline/heads/donnie outside second_builder, 9:01 PM: 0
   files): none names the scratch. Why: NOT READ; no cause supposed.
 - Tally: 423 cells, 104 not held, 4 not judged.
+
+### Forecast TB2, written 9:27 PM MT before the table tool is run again
+
+Tool one_table_of_my_every_frame_records_copied_by_key.py
+(628cc22ba, unchanged), seven rows, to a NEW pair of files b6437/
+b6729_one_table_of_my_every_frame_records_with_rows_left_out_film_
+ecafd11e.json and .md; the first table is left as it stands.
+
+- TB2 (a CHECK against the FJ, FC and FS reads above): the three new
+  rows read sums 6,992,104, 6,601,230 and 7,468,361 and frames of
+  15 or more 4,774, 2,389 and 277; the four old rows read as in the
+  first table.

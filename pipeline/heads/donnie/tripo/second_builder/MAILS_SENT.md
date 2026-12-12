@@ -376,3 +376,4 @@ cheekSquint rows out (b6437/b6729_shapes_in_the_frames_of_more_with_the_cheeksqu
 Smile rows out (b6437/b6729_shapes_in_the_frames_of_more_with_the_smile...json): 7,468,361; 277.
 Why: NOT READ. Nothing MET.
 Next: these rows in one table from my records, then the papers' state. Mail 9:53 PM.
+SENT 9:27 PM MT Dec 11 (the words above, 122 by wc -w).
