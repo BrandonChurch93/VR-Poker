@@ -8088,3 +8088,35 @@ but the frown pair and the noseSneer pair (63 names). Read LE gave
 - MH3 (a GUESS): line file B12.13's mean under the first set is
   under its 14.55 of read LE.
 No cause supposed.
+
+### Read MH, run 12:07 AM to 12:14 AM MT Dec 12 (the log's own start and end), written 12:15 AM MT
+
+MEASURED by my reader by sum (c1d64f84b, not changed) over every
+frame of the join's 170 line files (tip 0743e0b4e), film ecafd11e,
+TIER film, NOT FITTED; record b6437/b6776_frames_with_the_
+greatest_mean_off_by_sum_every_shape_less_the_frown_pair_against_
+less_the_frown_and_nosesneer_pairs_film_ecafd11e_join_0743e0b4e.
+json. Heads read back: ecafd11e, 0ede6f9a, scratch 13409779. NO
+head file made; nothing fitted, drawn or offered. Read against
+his records: none holds these.
+
+Of 28,933 frames that move 100 points or more of the lips' box;
+the mean is over the 22,957,527 moved point-frames:
+
+| rows | mean off, degrees | frames with mean over 10 | over 5 |
+|---|---|---|---|
+| none | 12.330 | 18,289 | 25,560 |
+| every shape (reads LC, LE) | 4.723 | 1,260 | 11,492 |
+| every shape but the frown pair | 5.021 | 1,536 | 12,542 |
+| every shape but the frown and noseSneer pairs | 4.983 | 1,405 | 12,549 |
+
+- MH1 HELD: 1,536 is more than 1,260.
+- MH2 FELL: 1,405 under the second set, fewer than the first's
+  1,536.
+- MH3 NOT JUDGED: the record holds line files' means under the
+  second set alone (B12.13: 11.78; under every shape 14.55); it
+  holds none under the first.
+- By sum, of the three sets a row on every shape leaves the
+  fewest frames over 10. Why: NOT READ; no cause supposed. Nothing
+  MET.
+- Tally: 522 cells, 122 not held, 5 not judged.

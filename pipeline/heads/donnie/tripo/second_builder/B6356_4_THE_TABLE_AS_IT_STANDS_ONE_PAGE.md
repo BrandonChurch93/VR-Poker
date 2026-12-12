@@ -1754,6 +1754,18 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   Nothing MET.
 - Tally: 519 cells, 121 not held, 4 not judged.
 
+159. Added 12:15 AM MT Dec 12: read MH by sum over every frame, NO head
+  file made (reader c1d64f84b unchanged; record b6437/b6776_frames_
+  with_the_greatest_mean_off_by_sum_every_shape_less_the_frown_
+  pair_against_less_the_frown_and_nosesneer_pairs_film_ecafd11e_
+  join_0743e0b4e.json): MH1 held, MH2 FELL, MH3 not judged. Film
+  ecafd11e NOT FITTED, of 28,933 frames, those with mean off over
+  10 degrees: a row on every shape 1,260 (read LE); every shape but
+  the frown pair 1,536; every shape but the frown and noseSneer
+  pairs 1,405. Mean off 4.723 / 5.021 / 4.983. Why: NOT READ.
+  Nothing MET.
+- Tally: 522 cells, 122 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
