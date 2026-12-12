@@ -1,0 +1,2 @@
+dist stamp: commit e705dfa18c6938ace47528d333440b91c3fb3764, changes "", lobbyStill true
+L-PRINT rough: nobody pressed; Sit down offered 20.32 s after the address; read 50.32 s after it; turns 1857; press mark -1

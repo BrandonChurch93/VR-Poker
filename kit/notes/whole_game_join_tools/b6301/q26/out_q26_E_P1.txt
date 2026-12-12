@@ -1,0 +1,34 @@
+dist stamp: commit e705dfa18c6938ace47528d333440b91c3fb3764, changes "", lobbyStill true
+G-PRINT rough: Sit offered 21.47 s after the address; press to seated 0.12 s; 12 turns after the press took 17.49 s; drawn by: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+G-PRINT rough: 70 programs linked before the press (65 turns given), 14 turns given after it when read; first built after the press (two sources no link before had): 0; linked again from sources linked before: 0
+   THE PLATE (the first draw of 6 indices with the 5,622,032 B pixel map bound; its map laid on turn none): NOT SEEN
+   TURNS 46 to 50 (turn: page-thread ms in the page's own callbacks | ms to the next turn's start | world tick | captions): 
+   the world first read at tick 6 or over on turn 3 (tick 8); ui.captions first holds a caption on turn 3 (tick 8)
+   ALL TURNS (turn:thread ms|ms to next|tick|captions): 1:98.1|105.6|0|0 2:68.6|3474.1|4|0 3:33.6|3485.7|8|1 4:4.4|4.9|12|1 5:0.8|3485.3|16|1 6:21.9|22.4|17|1 7:1.2|4.4|21|1 8:1.2|3392.4|22|1 9:18.5|19.2|23|1 10:0.1|5.3|27|1 11:1.3|3352|27|1 12:16.6|17|28|1 13:0|18.2|32|1 14:0.9|null|32|1
+   words the page drew on canvases after the press (fillText), 0 calls; by turn: 
+   THE WORLD on turn 2: events 6; last [{"tick":0,"action":"play","id":"bed.room_tone","kind":"sound","at":null,"source":"room","gain":0.501187,"take":0,"rate":1,"loop":true,"key":"bed.room_tone","offsetTicks":0,"fadeTicks":30},{"tick":0,"action":"play","id":"bed.fan_motor","kind":"sound","at":[-0.797,1.916,-0.9],"source":"fan","gain":0.707946,"take":0,"rate":1,"loop":true,"key":"bed.fan_motor","offsetTicks":0,"fadeTicks":30},{"tick":0,"action":"play","id":"bed.neon","kind":"sound","at":[1.27,1.83,-2.7700000000000005],"source":"neon","gain":0.424768,"take":0,"rate":1,"loop":true,"key":"bed.neon","offsetTicks":0,"fadeTicks":30},{"tick":0,"action":"play","id":"bed.street","kind":"sound","at":[0,1.2,2.2],"source":"street","gain":0.7; state {"version":1,"tick":4,"seed":7,"mode":"live","preset":"night.first","game":{"started":true,"view":{"tick":0,"seed":7,"nightNumber":1,"nightOver":false,"nightEndReason":null,"handNumber":0,"phase":"early","stage":"none","round":null,"keysHand":false,"potStacks":0,"potDollars":0,"turn":null,"turnStartedTick":null,"toCallStacks":0,"toCallDollars":0,"betStacks":0,"raisesMadeThisRound":0,"raisesLeftThisRound":0,"lastBetOrRaiseBy":null,"betOnPlayerFirstTime":false,"lastMove":null,"showdown":null,"seats":{"Donnie":{"name":"Donnie","isMan":true,"dollars":200,"stacks":20,"inHand":false,"folded":false,"putInThisRoundStacks":0,"putInThisHandStacks":0,"cards":[],"handKind":null,"handName":null,"strength":null,"bluffing":false,"swapped":null,"tellsShowing":[],"plainTellHandsLeft":0,"topUpsTonight":0},"You":{"name":"You","isMan":false,"dollars":200,"stacks":20,"inHand":false,"folded":false,"putInThisR
+   THE TALK on turn 2: tick 4; captions on true; speaking [{"lineId":"E1.01","speaker":"Donnie","what":"line","startTick":0,"endTick":239,"cutTick":null,"momentId":"E1.m01"}]; captions []; refusal null
+B6381 (4) THE WAITS (mode plain): 0 points; finish + getError, then the page's own call where there is one
+   linked again, by turn after the press (turn:count): none
+   the turns' own times, s after the press (turn 1, 6, 16, 17, 32, 48, 64, 80, 96): 0.01, 10.57, NaN, NaN, NaN, NaN, NaN, NaN, NaN
+B6340 (i) THE 2D CANVAS WORK after the press, by turn (name ms, name# calls); turns with none are left out:
+      none on any turn after the press
+   2D canvas work on turn 2 (the turn the card is made on): none; fonts' status/loads open at its start: loaded/0
+   a font's load: 2 calls in all, 0 after the press; before the press: FontFace.load("Shop Typewriter") 5587.0 ms; FontFace.load("Shop Pen") 5585.8 ms; open at the read's end: 0
+B6340 (ii) THE KEPT-CARD MAP, keys that begin "caption|": 1 asked and not held (the card is then made), 1 set; asked and held on 4 turns (first on turn 3)
+   CARD ASKED on turn 2: key "caption|Donnie|f|100|There he is!|222"; the turn's callbacks begin -> the ask 11.8 ms; the ask -> the card set (captionCard + textureOf) 17.9 ms (1551x401, texture false); the set -> the callbacks' end 38.9 ms; callbacks begin -> end 68.6 ms; page-thread ms of the turn 68.6
+      0.1 ms after the ask: new Uint8ClampedArray from a length, 2487804 B, took 0.2 ms
+      0.3 ms after the ask: set() into Uint8ClampedArray, 2487804 B, source length 2487804, took 2.2 ms
+      18.4 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      18.4 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      18.4 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      18.4 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      18.4 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      18.4 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      18.4 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      18.4 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      18.4 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      18.5 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      18.5 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+      18.5 ms after the ask: fill() on Uint8ClampedArray, 4194304 B, took 0.0 ms
+B6340 (iii) NO PROFILE

@@ -1681,3 +1681,66 @@ FORECAST (the owner's counts are STATED by the lead from the owner's own wrap, o
   E4  Nobody pressing: after Sit down is offered no wait between callbacks over 1,000 ms in the 30 s. Trust 6 in 10.
   E5  The press: the later waits between drawn frames (the tip: 3.4 to 4.1 s each) are still there, over 2 s each. Trust 6 in 10.
 THE LIMIT: one load and one press, one machine. Not a headset. Nothing here says the look is unchanged; no picture is read.
+
+==== B6629 (2) READ: THE TRIAL e705dfa1 BY MY READER; B6619 (5) ON PAPER; B6619 (7). Written 5:39:16 PM MT Dec 11 ====
+THE RUN: build of e705dfa18c6938ace47528d333440b91c3fb3764 plain, exit 0, zero changes (its stamp); load E_L1 5:36:30 to 5:37:22 PM, exit 0; press E_P1
+  5:37:32 to 5:38:21 PM, exit 0; root 1,791 MB before, 1,789 with the trial built, 1,791 after (THE BUILD COST 2 MB while it stood; forecast "under 20" met);
+  no profile; one browser at a time; lines' commit 78a61fc9a6e5fef1e574d9781057a11e82be2927, zero changes; the tip back: head
+  0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, status 0, index 2ae10cca45f9e000, 3,913 of 3,913 files. Record q26/q26.record.json.
+MEASURED, THE PRESS (E_P1, reader a11) beside the tip's press by the same reader (N1):              the trial E_P1          the tip N1
+  linkProgram on turns 1..6                                                                         0,0,0,0,0,0             2,0,0,0,0,0
+  compileShader                                                                                     0 on every turn         4 on turn 1
+  texStorage2D + texImage2D                                                                         0 on every turn         1 on turn 2
+  bufferData                                                                                        0 on every turn         4 on turn 2
+  getProgramParameter calls / ms inside, turns 1..6                                                 0 / 0.0                 6 / 4,990.2
+  programs linked again                                                                             0                       2
+  keys linked before the press                                                                      70                      67
+  turn 1 after the press                                                                            0.012 s                 7.149 s
+  waits before turns 2, 3, 4, 5 (ms)                                                                106; 3,474; 3,486; 5    92; 5,106; 11; 3,732
+  waits over 1,000 ms after turn 1, as far as read                                                  5 (3,352 to 3,486)      4 (3,396 to 5,106)
+  turns that sent draw calls, s after the press                                                     0.01 0.12 3.59 10.57 13.99 17.36     7.15 7.24 16.09 19.51 22.98
+  Sit down read as offered, after the address                                                       21,471 ms               8,506 ms
+  turn 1 after the ADDRESS                                                                          21,475.6 ms             15,650.4 ms (the 16: 15,650 to 19,327)
+  the third turn that drew, after the ADDRESS (press + s above)                                     about 25,050 ms         about 24,590 ms
+MEASURED, NOBODY PRESSING (E_L1, reader a12) beside the tip (L1):                                   the trial E_L1          the tip L1
+  the long turn that holds the links                                                                2,715.6 to 8,131.3 (5,415.7 ms; 70 of 70 links)   2,913.6 to 8,321.2 (5,407.6; 67 of 67)
+  then no callback for                                                                              7,294.3 ms (to 15,462.8)   8,230.2 ms (to 16,768.3)
+  then, on the trial only, a further wait with no callback                                          4,760.8 ms (15,495.8 to 20,256.6)   none (longest 28.4 ms)
+  Sit down read as offered, after the address                                                       20,324 ms               9,125 ms
+  AFTER Sit down is offered: turns / longest wait between callbacks / waits over 50 ms              1,799 / 36.0 ms / 0     (offered inside the 8,230.2 ms gap)
+  draw calls on the reader's counter in the lobby                                                   170                     80
+  In the press E_P1 the lobby's second stand lay INSIDE one callback (7,658.0 ms, 8,452.2 to 16,110.2) where in E_L1 it was a wait with no callback
+  (7,294.3 ms); the third wait was 5,200.8 ms (16,167.4 to 21,368.2). Which call held the callback: UNKNOWN (no timed drawer call of 1,000 ms or over kept).
+FORECAST: E1 MET (0 links, 0 pictures given storage). E2 MET IN ITS FIRST HALF (turn 1 at 0.012 s) and MISSED IN ITS SECOND: the longest wait before
+  turns 2 and 3 is 3,474.1 ms, not under 1,000. The 5.1 s wait in getProgramParameter is not there (0 calls); the wait of about 3.4 to 3.5 s that the tip
+  shows before every later drawn turn is there from the third turn on. E3 MET (20,324 and 21,471 ms). E4 MET (36.0 ms). E5 MET (five waits, 3,352 to 3,486 ms).
+WHAT STILL DIFFERS / IS NOT SAID: the trial offers Sit down 11.2 to 13.0 s later than the tip on this machine; from the address the third drawn turn comes
+  at about the same time on both (about 25.05 against 24.59 s). The owner's count "turn 2 at +175.3 ms" (STATED by the lead, his machine) against mine
+  +106 ms for turn 2 and +3,474 ms for turn 3. No picture was read: whether the look is unchanged is UNKNOWN by this cast. One load, one press, software
+  drawing, 4 cores. A headset: UNKNOWN.
+
+B6619 (5), ON PAPER ONLY (no load made for it): WHAT RECORD COULD TELL THE DRAWER'S BACKLOG FROM ANOTHER CAUSE FOR THE 8 s WITH NO CALLBACK
+  What is known: the page's thread is idle 6,858.2 of the 7,663 ms (P3's profile); no link, no draw call of the page in it (L1: 0 links, 80 draws, all before).
+  R1  THE ASK'S TIME. The reader notes when the page ASKS for a redraw (each call of requestAnimationFrame), beside when the callback runs. If the ask
+      stands at the gap's start and the callback comes 8 s later, the wait is the browser's; if the page asks late, the wait is the page's.
+      Cost: 0 MB on root, a few KB in the reading; one load of about 45 s and a 30 s build; one process. It cannot say WHY the browser waits.
+  R2  THE DRAWER'S PROCESS TIME. A shell loop reads /proc/<pid>/stat (the CPU ticks of each Chrome process and of the drawer's threads) every 100 ms
+      through the load and writes it to /dev/shm. If the drawer's process burns CPU through the gap and falls still when the callbacks come again, it is
+      a backlog; if it stands idle through the gap, it is another cause. Cost: 0 MB on root, under 1 MB in /dev/shm; the same one load; one small reader
+      beside the browser (not a render). It says busy or idle, not what with.
+  R3  THE BROWSER'S OWN TRACE (the gpu, viz and scheduler kinds) over the first 20 s, written to /dev/shm: it names the drawer's tasks, the frames the
+      compositor sends and the swaps it waits on. Cost: 0 MB on root; in /dev/shm UNKNOWN until taken (my guess 20 to 100 MB; the 12-turn CPU profiles
+      were 0.6 to 3.7 MB each); one load, about 80 s with the build, and minutes to read. It loads this machine while it runs, so its times shift.
+  R1 and R2 fit in ONE load together (about 80 s with the build, 0 MB on root). R3 only if R2 says "busy" and the lead wants to know what with.
+  NOT a record: a finish or a fence put into the page to time the drawer changes what the page does.
+
+B6619 (7): WHERE B6597 DIFFERS FROM MY MAIL (1852); my mail stands on each:
+  (a) "nothing is first built after the press": my mail: 0 PROGRAMS first linked after the press; on the tip 1 texStorage2D and 4 bufferData on the second
+      drawn turn (T2: none); and the counts are of the reader's timed calls only (W2).
+  (b) "the first long wait sits on that" [the two links]: my record: the wait lies in getProgramParameter at first use of another program, one turn later
+      (the lead took this back in B6619 (2)).
+  (c) "the redraw callbacks stop for 7,663 ms": one reading then (P3); now two on the tip (7,662.8 and 8,230.2 ms).
+  (d) "an early press lands in that gap": not a claim of my mail. By my record: the 14 early presses fell 535 to 878 ms after the long turn's end, 0 callbacks
+      came between each press and its turn 1, and turn 1 came 15,650 to 19,327 ms after the address, where with nobody pressing the callbacks come again at
+      15,955.3 and 16,768.3 ms. The times agree; that it is the same wait is a reading, not MEASURED.
+  The rest of B6597 agrees with my mail: the three stands, the 59.6 ms, the 23 files.

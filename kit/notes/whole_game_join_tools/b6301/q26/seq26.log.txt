@@ -1,0 +1,5 @@
+START 5:35:51 PM MT root 1791 MB a11 f417be97e4e7ad39 notes head 78a61fc9a6e5fef1e574d9781057a11e82be2927 notes status 0
+build TRIAL plain exit 0 5:36:19 PM MT head e705dfa18c6938ace47528d333440b91c3fb3764 status 0 stamp {  "commit": "e705dfa18c6938ace47528d333440b91c3fb3764",  "changes": "",  "index": "61aa87c617f4123cc3c6c29295ed28120a711bb1a7d8ad929e6dd9b0244f03ce",  "lobbyStill": true,  "made": "Dec 11, 
+LOAD E_L1 TRIAL (no press) exit 0 begun 5:36:30 PM MT ended 5:37:22 PM MT head e705dfa1 status 0 root at start 1789 MB
+PRESS E_P1 TRIAL exit 0 begun 5:37:32 PM MT ended 5:38:21 PM MT head e705dfa1 status 0 root at start 1789 MB
+TIP BACK 5:38:22 PM MT head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 status 0 index 2ae10cca45f9e000 files 3913 of 3913 root 1791 MB

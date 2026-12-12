@@ -1,0 +1,19 @@
+{
+  "what": "B6629 (2): the engine owner's trial cast by my reader: one load with nobody pressing (a12.mjs, tag E_L1) and one press (a11.mjs, tag E_P1), rough tier, plain build of the trial's tip",
+  "lines_commit": "78a61fc9a6e5fef1e574d9781057a11e82be2927",
+  "lines_changes": "",
+  "trial_commit": "e705dfa18c6938ace47528d333440b91c3fb3764",
+  "trial_changes": "",
+  "trial_base": "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5",
+  "build_exit": 0,
+  "load_E_L1": {"exit": 0, "begun": "5:36:30 PM MT Dec 11", "ended": "5:37:22 PM MT Dec 11", "root_mb_free_at_start": 1789},
+  "press_E_P1": {"exit": 0, "begun": "5:37:32 PM MT Dec 11", "ended": "5:38:21 PM MT Dec 11", "root_mb_free_at_start": 1789},
+  "root_mb_free_before": 1791,
+  "root_mb_free_with_the_trial_built": 1789,
+  "root_mb_free_after": 1791,
+  "profiles_written": 0,
+  "readings": ["kit/notes/whole_game_join_tools/b6301/q26/a12_E_L1.lobby.json", "kit/notes/whole_game_join_tools/b6301/q26/a9_E_P1.got.json"],
+  "read_by": ["b6301/p19b.py E_L1 -> q26/p19_E_L1.out.txt", "b6301/p21.py E_P1 N1 -> q26/p21.out.txt", "b6301/p15.py E_P1 N1 -> q26/p15_E.out.txt", "q26/p22_E.out.txt (its lines stand at its head)"],
+  "tip_back": "head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, status 0, index 2ae10cca45f9e000, files 3913 of 3913",
+  "not": "not laid, not joined, no picture read, not a headset"
+}

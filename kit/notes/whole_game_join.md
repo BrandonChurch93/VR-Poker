@@ -6877,3 +6877,19 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Mail (1853) sent to the lead 5:12 PM MT on B6597 (free MB first, misses M1 to M4 first). No answer yet.
 - MEASURED 5:25:32 PM: root 1,792 MB free; agent/whole-game-upper at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (git ls-remote); chain pid 26565 alive, idle;
   0 test runs of mine. Tip held; nothing laid; T2 stays scratch. I press nothing on the engine owner's trial before the lead names its tip.
+- Third reader (low, 5:29 PM): turns 41, 42 on the tip: headset 8 of 8 green each, B4478, B4561 and rough reload green, film reload red by name; rough
+  reload whole-file readings 48 = 42 green, 6 red (turns 1, 6, 9, 10, 24, 25); no red off the list. Nothing asked; no answer owed.
+- STATED by the lead, B6619 (5:28 PM): the four misses taken; YES to one read-only reading of three's cacheKey and usedTimes and the lights; (5) on paper
+  only: what record tells the drawer's backlog from another cause; (7) say where B6597 differs from my mail; mail about 6:00 PM. B6629 (5:31 PM): the
+  engine owner's trial scratch/engine-lobby-warm e705dfa18 named for a cast only: one load with nobody pressing and one press by my reader.
+- MEASURED 5:32 to 5:34 PM, B6619 (4), press K1 on the tip (a13, lines 6eaf3a0d8fb2378af4447a01c89ae8e9dd7e3282): 67 programs living at the press, 69 on
+  turn 1, 0 dead; the two new ones have the text of ids 1 and 2, which still live; three's key differs in four fields (numPointLights 0 -> 1,
+  numSpotLights 0 -> 7, numHemiLights 0 -> 2, numSpotLightShadows 0 -> 1); the scene's lights are the same at the press and on turn 1 (10; 1 casts).
+  STATED by file: three's shadow pass runs before the lights are set up, so a scene's first draw keys the depth programs with 0 lights. Root 1,791 MB
+  before and after. My pointer at lights.ts 1052 was wrong (K3 missed in its second half).
+- MEASURED 5:35 to 5:38 PM, B6629 (2), the trial e705dfa18c6938ace47528d333440b91c3fb3764 (lines 78a61fc9a6e5fef1e574d9781057a11e82be2927): build exit
+  0, cost 2 MB on root while it stood; load E_L1 and press E_P1 exit 0; press: 0 links, 0 pictures given storage, 0 getProgramParameter on turns 1 to 6,
+  turn 1 at 0.012 s, then waits of 3,352 to 3,486 ms before the later drawn turns; Sit down offered 20,324 and 21,471 ms after the address (tip 9,125
+  and 8,506). E1, E3, E4, E5 met; E2 missed in its second half. The tip back, status 0, 3,913 files; root 1,791 MB after. Not laid, not joined.
+  Print: kit/notes/whole_game_join_tools/film_turns_b6301.a6f6f697.print.txt; records b6301/q25/q25.record.json, b6301/q26/q26.record.json.
+  Tip held at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; nothing laid; T2 stays scratch.

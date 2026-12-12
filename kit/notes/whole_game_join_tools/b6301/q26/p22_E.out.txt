@@ -1,0 +1,8 @@
+E_L1 (nobody pressed; Sit down offered 20,324 ms): the 3 longest callbacks (ms, begins, ends): 5,415.7 from 2,715.6 to 8,131.3; 26.6 from 15,462.8 to 15,489.4; 1.3 from 42,464.7 to 42,466.0
+   the 3 longest waits between callback starts (ms, from, to): 7,294.3 from 8,168.5 to 15,462.8; 5,452.9 from 2,715.6 to 8,168.5; 4,760.8 from 15,495.8 to 20,256.6
+   links 70: first 2,771.0, last 8,091.2 ms
+E_P1 (up to the press at 21,463.4 ms; Sit down offered 21,471 ms): the 3 longest callbacks (ms, begins, ends): 7,658.0 from 8,452.2 to 16,110.2; 5,328.4 from 2,949.4 to 8,277.8; 0.1 from 2,505.4 to 2,505.5
+   the 3 longest waits between callback starts (ms, from, to): 7,715.2 from 8,452.2 to 16,167.4; 5,373.1 from 2,949.4 to 8,322.5; 5,200.8 from 16,167.4 to 21,368.2
+L1, THE TIP (nobody pressed; Sit down offered 9,125 ms): the 3 longest callbacks (ms, begins, ends): 5,407.6 from 2,913.6 to 8,321.2; 7.0 from 23,470.1 to 23,477.1; 0.7 from 466.3 to 467.0
+   the 3 longest waits between callback starts (ms, from, to): 8,230.2 from 8,538.1 to 16,768.3; 5,474.5 from 2,913.6 to 8,388.1; 398.0 from 1,161.9 to 1,559.9
+   links 67: first 2,963.9, last 8,312.3 ms
