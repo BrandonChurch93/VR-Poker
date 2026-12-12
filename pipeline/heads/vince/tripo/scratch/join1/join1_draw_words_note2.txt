@@ -1,0 +1,24 @@
+join1_draw_words_note2.txt -- a second dated note beside join1_draw_words.txt (458395ed) and its note 1 (c11e7554), neither reworded.
+By /root/vince_head_second; written after the clock read 7:37:43 PM MT, Friday December 11 (root free 2,196 MB, /dev/shm 3,741 MB,
+memory 7,128 MB free, read in the same command). PUSHED BEFORE THE FOURTH DRAW AND BEFORE ITS TOOLS.
+
+1. THE LEAD'S B6686 (4) (clock 7:32 PM) allows a FOURTH draw: the STANDING film head (the clone's public/assets/men/vince-head.film.glb)
+   once more by the same command as draw 3 (the export /tmp/vh/tip, proofb29f.mjs, the laugh C6.21 at ticks 18, 60, 70, close and seat,
+   six stills), stills to /dev/shm/join1/S_film; one process, stopped at 900 s, root read first, scratch emptied, the copies' link laid
+   before and taken away after. By the lead's word memory IS read beside this draw: MemAvailable once a second by the draw's own shell
+   (builtins only, the way of fold2_sheet_draw2.sh), ending with the drawer.
+2. THE TOOLS are new files (join1_draw2.sh, join1_px2.py); the pushed join1_draw.sh and join1_px.py are not reworded.
+3. WHAT IS COUNTED AFTER: (i) draw 4 against the standing stills of 2:53 AM, still by still; (ii) draw 3 (the trial's file) against
+   draw 4, still by still, and on the three seat stills INSIDE and OUTSIDE the mouth's box (x 599..663, y 355..382, the box of tick 60,
+   used for ticks 18 and 70 as well and said so); (iii) on the seat still at tick 60, each px that differs in any of the three pairs,
+   by which pairs it differs: a px that differs between draw 3 and draw 4 and not between draw 4 and the 2:53 AM still FOLLOWS THE
+   FILE; a px that differs between draw 4 and the 2:53 AM still FOLLOWS THE DRAW. One marked PNG: the cut x 587..675, y 343..457 of
+   draw 3's and draw 4's seat still at tick 60 (it holds the box and the place on the jacket), 8 times as large.
+
+FORECAST BEFORE THE FOURTH DRAW (B6686 (4))
+ (F1) draw 4 against the 2:53 AM standing stills, px that differ: close tick 18: 0; close tick 60: 0; close tick 70: 0; seat tick 18: 0;
+      seat tick 60: 0; seat tick 70: 0 (the draw repeats, as the rough draw repeated).
+ (F2) draw 3 against draw 4, px that differ OUTSIDE the mouth's box: seat tick 60: 25; seat tick 18: 20 to 40; seat tick 70: 25 to 49.
+      Inside the box: seat tick 60: 1. In all: seat 40, 26, 49 and close 5, 10, 7 at ticks 18, 60, 70, as against the 2:53 AM stills.
+ (F3) so the 25 px on the jacket at seat tick 60: all 25 FOLLOW THE FILE.
+ (F4) cost: under 330 s; memory's low over 3,500 MB; root 0 MB kept; /dev/shm about 7 MB of stills.
