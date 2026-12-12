@@ -851,3 +851,15 @@ Why: NOT READ. Nothing MET. Item 213.
 Next: OF running since 8:01 AM (bound 25 minutes): every frame under rows carrying that face's remainder. Mail 8:27 AM.
 
 SENT 8:02 AM MT Dec 12 (the words above, 146 by wc -w).
+
+## Mail of 8:14 AM MT Dec 12 (148 words)
+
+Clock 8:14 AM MT. Disk / 2973 MB. Tip 2ea13df8d. By sum; no head file made; nothing fitted, drawn, offered. OF, OG inside bound.
+MISSES FIRST: 169 of 748 forecasts fallen, 5 not judged. New: OF4, OF5, OF6. Unseen before OG: its two ways read alike there.
+NOT FITTED; his records hold none; files b6437/b6945_the_off_over_every_frame_under_rows_that_share_out_*, b6945_the_off_at_0.25_*.
+Rows carrying his laugh's peak's remainder (fitted to that ONE face; 0.05 there by make), beside scaled:
+Lines' frames, mean off: film ecafd11e 4.744, scaled 4.723; over 20 degrees 1,105,362, scaled 1,123,518. Rough 0ede6f9a 5.533, scaled 5.665.
+Peak at 0.25, 0.5, 0.75 of its weights (my faces): film 3.46, 4.25, 2.9; scaled 3.45, 5.36, 7.98. Rough 3.66, 4.65, 3.32; scaled 4.07, 7.74, 11.81.
+No file; bar's row untouched; sound, cue, live-laugh faces unread.
+Why: NOT READ. Nothing MET. Items 214, 215.
+Next: forecast, one start: Donnie's sound, cue frames. Mail 8:40 AM.
