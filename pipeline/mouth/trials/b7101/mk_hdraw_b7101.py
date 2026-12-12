@@ -2,6 +2,8 @@
 # mk_hdraw_b7101.py (B7101 (1), C13; WORDS_C13_b7101.md pushed first): a maker. It writes hdraw_b7101.mjs and chain_b7101.sh beside itself from
 # b7058's pushed drawer and chain, BY CONTENT: every old line is taken from the pushed file; 4 lines of the drawer are changed (old lines 266, 396,
 # 688, 704), three head lines are set in; in the chain the names, the folders and the words. It starts no page and reads no number.
+# Its first run (out/mk_1.out) ended at its own last assert, exit 1, the drawer written and no chain: the assert asked that the chain not name
+# "gdraw_b7058" at all, and the chain's head words name the old maker mk_gdraw_b7058.py. That assert now asks for "gdraw_b7058.mjs". Nothing else changed.
 import hashlib, os
 here = os.path.dirname(os.path.abspath(__file__)); OLD = os.path.join(here, "..", "b7058")
 src = open(os.path.join(OLD, "gdraw_b7058.mjs"), encoding="utf-8").read(); L = src.split("\n")
@@ -31,7 +33,7 @@ ch = rep(ch, "pipeline/mouth/trials/b7058 pipeline/mouth/trials/b7019", "pipelin
 ch = rep(ch, "S=/dev/shm/mi/b7058;", "S=/dev/shm/mi/b7101;", 1); ch = rep(ch, "T=$W/pipeline/mouth/trials/b7058;", "T=$W/pipeline/mouth/trials/b7101;", 1); ch = rep(ch, "D=$T/gdraw_b7058.mjs", "D=$T/hdraw_b7101.mjs", 1)
 ch = rep(ch, "# chain_b7058.sh <ps|check|draw> (B7058 (2), C8; WORDS_C8_b7058.md pushed first;", "# chain_b7101.sh <ps|check|draw> (B7101 (1), C13; WORDS_C13_b7101.md pushed first; chain_b7058.sh by content, written by mk_hdraw_b7101.py: names, folders; face 8765 is left out of the head's list at one colour still and at the depth read's still, where the words below say no list is changed; forecast 270 s;", 1)
 ch = ch.replace("gdraw_b7058.mjs", "hdraw_b7101.mjs").replace("$T/chain_b7058.sh", "$T/chain_b7101.sh").replace("/dev/shm/mi/b7058/stage_d_", "/dev/shm/mi/b7101/stage_d_")
-assert ch.count("\n") == n0 and "/dev/shm/mi/b7058" not in ch and "gdraw_b7058" not in ch and ch.count("$T/chain_b7101.sh") >= 2 and "BOUND=360" in ch
+assert ch.count("\n") == n0 and "/dev/shm/mi/b7058" not in ch and "gdraw_b7058.mjs" not in ch and ch.count("$T/chain_b7101.sh") >= 2 and "BOUND=360" in ch
 open(os.path.join(here, "chain_b7101.sh"), "w", encoding="utf-8").write(ch)
 sha = lambda s: hashlib.sha256(s.encode("utf-8")).hexdigest()[:16]
 print(f"hdraw_b7101.mjs: {out.count(chr(10)) + 1} lines ({len(L)} of gdraw_b7058.mjs, sha256 {sha(src)}; old lines changed {changed}, 3 head lines more), sha256 {sha(out)}")
