@@ -7260,3 +7260,24 @@ the rough lacks; 12,775,721 moved point-frames. Over those:
   5.665, not under 5.
 - Why: NOT READ; no cause supposed. It calls nothing MET.
 - Tally: 477 cells, 114 not held, 4 not judged.
+
+### Forecast LE, written 11:27 PM MT, before the run
+
+A read by sum on paper, NO head file made, no draw: FRAME beside
+frame, the mean off of each frame that moves 100 or more skin
+points of the lips' box, with no rows, the scratch's nine, a row
+on every shape (67); film ecafd11e, NOT FITTED, join 0743e0b4e.
+New reader of mine frames_with_the_greatest_mean_off_by_sum_for_
+two_sets_of_rows_over_every_frame.py, committed with this forecast
+before the run. Not his reader; no row of the gate read. Read
+against his records and mine by content: none holds a mean off
+frame by frame over every frame.
+
+- LE1 (a CHECK against my LC record): 29,126 frames move the box;
+  the mean over all moved point-frames with every-shape rows reads
+  4.723 again.
+- LE2 (a GUESS): the frame with the greatest mean off under
+  every-shape rows holds a viseme.
+- LE3 (a GUESS): under 1,000 frames hold a mean off under
+  every-shape rows that is over their own mean with no rows.
+No cause supposed.
