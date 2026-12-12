@@ -632,3 +632,65 @@ tick, since, known, action, where it lay, the stamped top, the wrist's way to th
   older print of older code his top-up is on tick 47,296).
 - A payment waits ("call 2") on tick 47,404; none waits on tick 47,420.
 - On tick 47,421 the wrist is nearer the stamped top than on tick 47,420 (weak).
+
+### 24.2 Start (1), what it gave (MEASURED; kit/notes/b6759/wristread.2.out.txt, 92 lines; the probe and its
+runner beside it as zz_wristread.test.ts.txt and wristread.sh.txt)
+Commit dbe7ea21 with the one untracked probe, one process, START 11:28:31 PM, END 11:29:35 PM, exit 0, 64 s by
+the wall (60.5 s by the probe's own clock, 0.9 s of it before the first tick), least available 6,973 MB, root
+1,867 MB before and after. Forecast lines: HELD but two, which fell by one tick as I worded them.
+THE LABEL: the probe prints the world's tick after a step, as tests/men.wrists60 does. A stamp whose first
+tick is 47,420 is first in the world on the print labelled 47,421. So "tick 47,421" of the 195.2 mm is the
+first draw on which the stamp is in the world.
+- FELL as worded: I said the two stamped stacks and the end of the wait show on tick 47,420. They show on the
+  print labelled 47,421 (first 47,420, since 47,408, known 47,420); the wait "call 2 since 47384" is printed
+  through 47,420 and is gone on 47,421.
+- FELL as worded: "variant 3". His slice says variant 2; the clip drawn is donnie.action.call.3.
+- Donnie: "top up" since 47,384, drawn at step 5 of donnie.action.top-up-his-money.1 on 47,404 to 47,407;
+  "call" since 47,408, a cut, drawn donnie.action.call.3 steps 0, 1, 2, 3 from 47,408, 47,412, 47,416, 47,420.
+- The payment: held since 47,384; his paying action's first tick 47,408; pushed 47,420 (stack.Donnie.20 nth 0
+  and stack.Donnie.21 nth 1 of 2, from 340.7 743.0 4.5 and 384.5 743.0 71.7 mm; the stamped top 340.7 743.0 4.5).
+- hand_R, mm in the room:
+    47,404 to 47,407   698.6 646.6 -209.7   (step 46.3 on 47,404)
+    47,408 to 47,411   698.6 697.0 -209.7   step 50.4, parts 0.0 +50.4 0.0
+    47,412 to 47,415   698.6 747.4 -209.7   step 50.5, parts 0.0 +50.5 0.0
+    47,416 to 47,419   698.6 798.0 -209.7   step 50.5, parts 0.0 +50.5 0.0
+    47,420             691.3 839.8 -205.0   step 42.7, parts -7.2 +41.8 +4.7
+    47,421 to 47,423   543.2 751.6 -113.4   step 195.2, parts -148.1 -88.1 +91.6
+    47,424             504.4 778.2 -89.4    step 52.9, parts -38.8 +26.6 +24.1
+- THE JUMP BY ITS PARTS: 195.2 mm = 148.1 mm toward the table across x, 88.1 mm down, 91.6 mm across z, on
+  the first draw with the stamp in the world, with the clip's step unchanged (step 3 on both draws).
+- The wrist's way to the stamped top: 419.7 mm on 47,420 (my sum from the two places; the stamp is not in
+  the world yet), 234.6 mm on 47,421, 192.0 mm on 47,424.
+- Before the stamp the wrist goes straight up, 50.4 to 50.5 mm a step, x and z standing, for three steps.
+- Every step of the span but the one is under 60 mm (the most 52.9).
+- The trial's giver's stated touch there (kept print gap.trial.out.txt, lines of stack.Donnie.20 and .21:
+  "first 47420 ... since 47408 ... steps touch 12 letGo 36", counted from the first tick): tick 47,432, which
+  is 24 ticks after his action's start, step 6. MISS of mine in section 21 and the 11:05 PM mail: I wrote
+  "12 ticks after the start"; it is 12 after the stamp and 24 after the start.
+- Two more stacks of his carry an older push stamp in the span (stack.Donnie.16 and .17, "bet", first 46,890,
+  cut 46,988, lying in the pot): not this action's, since 46,892.
+
+### 24.3 The six held payments by my kept prints (no run): hold, his paying action's first tick, push
+From kit/notes/b6759/gap.trial.out.txt (first, since) and the top-up ticks of section 19; seed 2's hold now
+MEASURED by start (1).
+| payment | hold | action's first tick | push | hold to action | action to push |
+|---|---|---|---|---|---|
+| Donnie's call, 1987 | 38,868 | 38,892 | 38,900 | 24 | 8 |
+| Sal's ante, 1987 | 63,132 | 63,156 | 63,172 | 24 | 16 |
+| Vince's ante, 1987 | 68,312 | 68,336 | 68,344 | 24 | 8 |
+| Sal's call, 1987 | 81,753 | 81,780 | 81,796 | 27 | 16 |
+| Vince's call, 1987 | 93,679 | 93,704 | 93,711 | 25 | 7 |
+| Donnie's call, seed 2 | 47,384 | 47,408 | 47,420 | 24 | 12 |
+Seed 3's: NOT READ until start (2). Seed 1's two: NOT READ.
+
+### 24.4 Start (2): the wrist read of seed 3. FORECAST
+Command: `ZZ_SEED=3 ZZ_MAN=Vince ZZ_FROM=28640 ZZ_TO=28660 NO_COLOR=1 timeout 50 npx vitest run
+tests/zz_wristread.test.ts`, the same commit and probe, one process.
+- Seconds: 40 (bound 50, 1.25 times; by start (1)'s 1.26 ms a tick and 4 s around it). Exit 0. Least
+  available 6,500 MB or more. Root within 5 MB.
+- The step of hand_R on the print labelled 28,656: within 1 mm of 116.4 mm. Every other step under 60 mm.
+- Vince's action there: "ante". One stack with an "ante" stamp, nth 0 of 1, first 28,655, first seen on the
+  print labelled 28,656; the wait "ante 1" printed through 28,655 and gone on 28,656.
+- His ante's first tick: 28,647 or 28,648 (weak; 7 or 8 ticks before the push on his two of 1987). The
+  hold: 28,623 or 28,624 (weak; an older print of older code has his top-up on 28,623).
+- On 28,656 the wrist is nearer the stamped top than on 28,655.

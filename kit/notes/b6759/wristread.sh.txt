@@ -1,0 +1,18 @@
+#!/bin/bash
+# /dev/shm/b6759/wristread.sh <seed> <man> <from> <to> <bound s>: one read (B6830), one process, on the tool branch
+# dbe7ea21 with the one untracked probe; df first; no start under 1,640 MB; a run still alive is refused.
+cd /home/user/wt
+seed="$1"; man="$2"; from="$3"; to="$4"; bound="$5"
+free=$(df -m / | tail -1 | awk '{print $4}')
+out=/dev/shm/b6759/wristread.$seed.out.txt; rm -f /dev/shm/b6759/wristread.$seed.done /dev/shm/b6759/wristread.$seed.avail.txt
+echo "commit $(git rev-parse HEAD) changes $(git status --short | wc -l) ($(git status --short | tr '\n' ' ')); / free $free MB; START $(TZ=America/Denver date '+%-I:%M:%S %p'); available $(free -m | awk '/Mem/{print $7}') MB" > $out
+echo "COMMAND ZZ_SEED=$seed ZZ_MAN=$man ZZ_FROM=$from ZZ_TO=$to NO_COLOR=1 timeout $bound npx vitest run tests/zz_wristread.test.ts" >> $out
+if [ "$(git rev-parse HEAD)" != dbe7ea21cfc07acbb5ad6d278e250d4b6297c2bb ] || [ "$(git status --short)" != "?? tests/zz_wristread.test.ts" ]; then echo "NOT STARTED not dbe7ea21 with the one probe" >> $out; touch /dev/shm/b6759/wristread.$seed.done; exit 0; fi
+if [ "$(pgrep -f "[v]itest|[s]till-file|[c]hrome" | wc -l)" != 0 ]; then echo "NOT STARTED a run is alive" >> $out; touch /dev/shm/b6759/wristread.$seed.done; exit 0; fi
+if [ "$free" -lt 1640 ]; then echo "NOT STARTED under 1640" >> $out; touch /dev/shm/b6759/wristread.$seed.done; exit 0; fi
+s=$(date +%s)
+( while sleep 5; do echo "$(free -m | awk '/Mem/{print $7}')" >> /dev/shm/b6759/wristread.$seed.avail.txt; done ) & w=$!
+ZZ_SEED=$seed ZZ_MAN=$man ZZ_FROM=$from ZZ_TO=$to NO_COLOR=1 timeout $bound npx vitest run tests/zz_wristread.test.ts >> $out 2>&1; x=$?
+kill $w 2>/dev/null
+echo "exit $x seconds $(( $(date +%s) - s )); / free $(df -m / | tail -1 | awk '{print $4}') MB; END $(TZ=America/Denver date '+%-I:%M:%S %p'); least available $(sort -n /dev/shm/b6759/wristread.$seed.avail.txt 2>/dev/null | head -1) MB" >> $out
+touch /dev/shm/b6759/wristread.$seed.done
