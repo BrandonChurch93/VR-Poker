@@ -1,0 +1,42 @@
+| build | nights read | S lines of ages 0 to +88 the same to the letter as the print pushed before | steps over 2.0 on the float, no rounding | of them over by more than 0.000001 | of them over by a hair (0.000001 or less) | the largest hair | held steps (printing 2.00) not over |
+|---|---|---|---|---|---|---|---|
+| A | 12 | 276 the same, 0 not | 54 | 35 | 19 | 7.978e-07 | 15 |
+| C | 12 | 276 the same, 0 not | 56 | 33 | 23 | 7.978e-07 | 15 |
+| T3 | 2 | 46 the same, 0 not | 10 | 10 | 0 | 0.000e+00 | 0 |
+
+A, over by more than 0.000001: night 21 +5.78 at +16; night 21 +2.00 at +20; night 21 +2.00 at +24; night 21 +2.00 at +28; night 21 +2.00 at +32; night 21 +2.00 at +36; night 21 -3.58 at +88; night 14 -6.41 at +84; night 16 -4.91 at +84; night 28 +6.95 at +16; night 28 +2.00 at +20; night 28 +2.00 at +24; night 28 +2.00 at +28; night 28 +2.00 at +32; night 28 +2.00 at +36; night 28 +2.00 at +40; night 29 +6.83 at +16; night 29 +2.00 at +20; night 29 +2.00 at +24; night 29 +2.00 at +28; night 29 +2.00 at +32; night 29 +2.00 at +36; night 29 +2.00 at +40; night 29 -3.64 at +88; night 12 +5.99 at +16; night 12 -3.58 at +88; night 7 -3.58 at +88; night 3 +6.86 at +16; night 3 +2.00 at +20; night 3 +2.00 at +24; night 3 +2.00 at +28; night 3 +2.00 at +32; night 3 +2.00 at +36; night 3 +2.00 at +40; night 3 -3.58 at +88
+A, over by a hair: night 21 +40 (7.98e-07); night 21 +44 (7.49e-08); night 14 +56 (3.91e-07); night 14 +72 (5.57e-07); night 14 +76 (5.20e-07); night 14 +80 (4.66e-07); night 16 +68 (1.79e-10); night 16 +72 (2.24e-10); night 16 +76 (2.34e-10); night 16 +80 (2.41e-10); night 28 +44 (7.51e-08); night 12 +20 (2.07e-10); night 12 +24 (2.24e-10); night 12 +28 (2.29e-10); night 12 +32 (2.36e-10); night 12 +36 (2.43e-10); night 12 +40 (2.51e-10); night 12 +44 (2.55e-10); night 3 +44 (7.51e-08)
+C, over by more than 0.000001: night 21 +5.78 at +16; night 21 +2.00 at +20; night 21 +2.00 at +24; night 21 +2.00 at +28; night 21 +2.00 at +32; night 21 +2.00 at +36; night 21 -3.58 at +88; night 28 +6.95 at +16; night 28 +2.00 at +20; night 28 +2.00 at +24; night 28 +2.00 at +28; night 28 +2.00 at +32; night 28 +2.00 at +36; night 28 +2.00 at +40; night 29 +6.83 at +16; night 29 +2.00 at +20; night 29 +2.00 at +24; night 29 +2.00 at +28; night 29 +2.00 at +32; night 29 +2.00 at +36; night 29 +2.00 at +40; night 29 -3.64 at +88; night 12 +5.99 at +16; night 12 -3.58 at +88; night 7 -3.58 at +88; night 3 +6.86 at +16; night 3 +2.00 at +20; night 3 +2.00 at +24; night 3 +2.00 at +28; night 3 +2.00 at +32; night 3 +2.00 at +36; night 3 +2.00 at +40; night 3 -3.58 at +88
+C, over by a hair: night 21 +40 (7.98e-07); night 21 +44 (7.49e-08); night 14 +56 (3.91e-07); night 14 +72 (5.57e-07); night 14 +76 (5.20e-07); night 14 +80 (4.66e-07); night 14 +84 (4.04e-07); night 14 +88 (3.41e-07); night 16 +68 (1.79e-10); night 16 +72 (2.24e-10); night 16 +76 (2.34e-10); night 16 +80 (2.41e-10); night 16 +84 (2.45e-10); night 16 +88 (2.46e-10); night 28 +44 (7.51e-08); night 12 +20 (2.07e-10); night 12 +24 (2.24e-10); night 12 +28 (2.29e-10); night 12 +32 (2.36e-10); night 12 +36 (2.43e-10); night 12 +40 (2.51e-10); night 12 +44 (2.55e-10); night 3 +44 (7.51e-08)
+T3, over by more than 0.000001: night 14 -8.60 at +52; night 14 -4.96 at +56; night 14 -3.49 at +60; night 14 -4.38 at +64; night 16 -8.37 at +48; night 16 -6.43 at +52; night 16 -3.47 at +56; night 16 -2.29 at +60; night 16 -2.67 at +64; night 16 -2.12 at +84
+T3, over by a hair: none
+
+The part's end and after it, nights 14 and 16 (the fall with all digits cut to 6 places / less the step before / the look's own pitch / plan):
+night 14, T3: +80: 6.423606 / -0.000000 / -3.576347 / stands | +84: 6.423606 / -0.000000 / -3.576347 / none | +88: 6.735606 / +0.312000 / -3.264347 / none | +92: 9.423606 / +2.688000 / -0.576347 / none | +96: 7.954799 / -1.468808 / -2.045155 / none | +100: 5.868162 / -2.086637 / -4.131792 / none
+night 14, A: +80: 12.832082 / -2.000000 / 2.832128 / stands | +84: 6.423606 / -6.408476 / -3.576347 / none | +88: 6.735606 / +0.312000 / -3.264347 / none | +92: 9.423606 / +2.688000 / -0.576347 / none | +96: 7.954799 / -1.468808 / -2.045155 / none | +100: 5.868162 / -2.086637 / -4.131792 / none
+night 14, C: +80: 12.832082 / -2.000000 / 2.832128 / stands | +84: 10.832081 / -2.000000 / 0.832128 / none | +88: 8.832081 / -2.000000 / -1.167872 / none | +92: 9.423606 / +0.591525 / -0.576347 / none | +96: 7.954799 / -1.468808 / -2.045155 / none | +100: 5.868162 / -2.086637 / -4.131792 / none
+night 16, T3: +80: 8.890257 / +0.620609 / -1.109702 / stands | +84: 6.770092 / -2.120165 / -3.229867 / none | +88: 5.932438 / -0.837654 / -4.067521 / none | +92: 6.325648 / +0.393210 / -3.674311 / none | +96: 6.325648 / +0.000000 / -3.674311 / none | +100: 6.325648 / +0.000000 / -3.674311 / none
+night 16, A: +80: 11.680258 / -2.000000 / 1.680299 / stands | +84: 6.770092 / -4.910166 / -3.229867 / none | +88: 5.932438 / -0.837654 / -4.067521 / none | +92: 6.325648 / +0.393210 / -3.674311 / none | +96: 6.325648 / +0.000000 / -3.674311 / none | +100: 6.325648 / +0.000000 / -3.674311 / none
+night 16, C: +80: 11.680258 / -2.000000 / 1.680299 / stands | +84: 9.680258 / -2.000000 / -0.319701 / none | +88: 7.680258 / -2.000000 / -2.319701 / none | +92: 6.325648 / -1.354610 / -3.674311 / none | +96: 6.325648 / +0.000000 / -3.674311 / none | +100: 6.325648 / +0.000000 / -3.674311 / none
+
+Ages past +88 on the other nights, steps over 2.0 on the float (not in any count above; the earlier reads ended at +88):
+A: night 21 -5.07 at +92; night 21 -5.28 at +96; night 21 -4.26 at +100; night 14 +2.69 at +92; night 14 -2.09 at +100; night 29 -5.21 at +92; night 29 -5.52 at +96; night 29 -4.50 at +100; night 12 -5.07 at +92; night 12 -5.28 at +96; night 12 -4.26 at +100; night 7 -5.07 at +92; night 3 -5.07 at +92
+C: night 21 -5.07 at +92; night 21 -5.28 at +96; night 21 -4.26 at +100; night 14 -2.09 at +100; night 29 -5.21 at +92; night 29 -5.52 at +96; night 29 -4.50 at +100; night 12 -5.07 at +92; night 12 -5.28 at +96; night 12 -4.26 at +100; night 7 -5.07 at +92; night 3 -5.07 at +92
+
+The held steps (printing 2.00): |difference| less 2.0 on the float, by build and night (least, most; counts over 0, over 1e-6, over 1e-5, over 1e-4, over 1e-3):
+A night 21: 8 held steps, least -2.185e-05 (at +12), most +1.113e-05 (at +28)
+A night 14: 8 held steps, least -2.615e-06 (at +64), most +5.567e-07 (at +72)
+A night 16: 9 held steps, least -7.436e-09 (at +48), most +2.407e-10 (at +80)
+A night 28: 8 held steps, least -2.416e-05 (at +12), most +1.192e-05 (at +24)
+A night 29: 8 held steps, least -2.464e-05 (at +12), most +1.192e-05 (at +24)
+A night 12: 8 held steps, least -1.637e-09 (at +12), most +2.555e-10 (at +44)
+A night 3: 8 held steps, least -2.453e-05 (at +12), most +1.192e-05 (at +24)
+A all nights: 57 held steps; over 0: 42; over 1e-6: 23; over 1e-5: 13; over 1e-4: 0; over 1e-3: 0; the most +0.000012 deg; the least -0.000025 deg
+C night 21: 8 held steps, least -2.185e-05 (at +12), most +1.113e-05 (at +28)
+C night 14: 10 held steps, least -2.615e-06 (at +64), most +5.567e-07 (at +72)
+C night 16: 11 held steps, least -7.436e-09 (at +48), most +2.459e-10 (at +88)
+C night 28: 8 held steps, least -2.416e-05 (at +12), most +1.192e-05 (at +24)
+C night 29: 8 held steps, least -2.464e-05 (at +12), most +1.192e-05 (at +24)
+C night 12: 8 held steps, least -1.637e-09 (at +12), most +2.555e-10 (at +44)
+C night 3: 8 held steps, least -2.453e-05 (at +12), most +1.192e-05 (at +24)
+C all nights: 61 held steps; over 0: 46; over 1e-6: 23; over 1e-5: 13; over 1e-4: 0; over 1e-3: 0; the most +0.000012 deg; the least -0.000025 deg

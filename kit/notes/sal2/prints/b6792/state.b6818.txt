@@ -1,0 +1,30 @@
+B6818-f A night 21 (rough) on 55460d3f EXIT 0, 17 s, lines 57, disk before 1696 low 1682 | status 0 disk 1696 1:43:56 AM
+B6818-f A night 14 (rough) on 55460d3f EXIT 0, 13 s, lines 57, disk before 1696 low 1682 | status 0 disk 1696 1:44:09 AM
+B6818-f A night 16 (rough) on 55460d3f EXIT 0, 37 s, lines 57, disk before 1696 low 1682 | status 0 disk 1696 1:44:47 AM
+B6818-f A night 27 (rough) on 55460d3f EXIT 0, 12 s, lines 57, disk before 1696 low 1682 | status 0 disk 1696 1:44:59 AM
+B6818-f A night 11 (rough) on 55460d3f EXIT 0, 14 s, lines 57, disk before 1696 low 1682 | status 0 disk 1696 1:45:14 AM
+B6818-f A night 26 (rough) on 55460d3f EXIT 0, 11 s, lines 57, disk before 1696 low 1682 | status 0 disk 1696 1:45:25 AM
+B6818-f A night 28 (rough) on 55460d3f EXIT 0, 14 s, lines 57, disk before 1696 low 1682 | status 0 disk 1696 1:45:40 AM
+B6818-f A night 13 (rough) on 55460d3f EXIT 0, 17 s, lines 57, disk before 1696 low 1682 | status 0 disk 1696 1:45:58 AM
+B6818-f A night 29 (rough) on 55460d3f EXIT 0, 15 s, lines 57, disk before 1696 low 1682 | status 0 disk 1696 1:46:14 AM
+B6818-f A night 12 (rough) on 55460d3f EXIT 0, 20 s, lines 57, disk before 1696 low 1682 | status 0 disk 1696 1:46:34 AM
+B6818-f A night 7 (rough) on 55460d3f EXIT 0, 22 s, lines 57, disk before 1696 low 1682 | status 0 disk 1696 1:46:56 AM
+B6818-f A night 3 (rough) on 55460d3f EXIT 0, 28 s, lines 57, disk before 1696 low 1682 | status 0 disk 1696 1:47:25 AM
+B6818-f A DONE, tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1696 1:47:25 AM
+B6818-f C night 21 (rough) on 33cc73f1 EXIT 0, 14 s, lines 57, disk before 1696 low 1682 | status 0 disk 1696 1:47:40 AM
+B6818-f C night 14 (rough) on 33cc73f1 EXIT 0, 12 s, lines 57, disk before 1696 low 1682 | status 0 disk 1696 1:47:52 AM
+B6818-f C night 16 (rough) on 33cc73f1 EXIT 0, 36 s, lines 57, disk before 1696 low 1682 | status 0 disk 1696 1:48:28 AM
+B6818-f C night 27 (rough) on 33cc73f1 EXIT 0, 13 s, lines 57, disk before 1696 low 1682 | status 0 disk 1696 1:48:41 AM
+B6818-f C night 11 (rough) on 33cc73f1 EXIT 0, 15 s, lines 57, disk before 1696 low 1682 | status 0 disk 1696 1:48:56 AM
+B6818-f C night 26 (rough) on 33cc73f1 EXIT 0, 11 s, lines 57, disk before 1696 low 1682 | status 0 disk 1696 1:49:07 AM
+B6818-f C night 28 (rough) on 33cc73f1 EXIT 0, 14 s, lines 57, disk before 1696 low 1682 | status 0 disk 1696 1:49:21 AM
+B6818-f C night 13 (rough) on 33cc73f1 EXIT 0, 18 s, lines 57, disk before 1696 low 1682 | status 0 disk 1696 1:49:39 AM
+B6818-f C night 29 (rough) on 33cc73f1 EXIT 0, 16 s, lines 57, disk before 1696 low 1682 | status 0 disk 1696 1:49:55 AM
+B6818-f C night 12 (rough) on 33cc73f1 EXIT 0, 20 s, lines 57, disk before 1696 low 1682 | status 0 disk 1696 1:50:16 AM
+B6818-f C night 7 (rough) on 33cc73f1 EXIT 0, 21 s, lines 57, disk before 1696 low 1682 | status 0 disk 1696 1:50:37 AM
+B6818-f C night 3 (rough) on 33cc73f1 EXIT 0, 28 s, lines 57, disk before 1696 low 1682 | status 0 disk 1696 1:51:05 AM
+B6818-f C DONE, tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1696 1:51:06 AM
+B6818-f T3 night 14 (rough) on ff957454 EXIT 0, 12 s, lines 57, disk before 1696 low 1682 | status 0 disk 1696 1:51:18 AM
+B6818-f T3 night 16 (rough) on ff957454 EXIT 0, 36 s, lines 57, disk before 1696 low 1682 | status 0 disk 1696 1:51:55 AM
+B6818-f T3 DONE, tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1696 1:51:55 AM
+B6818 read DONE 1:51:55 AM
