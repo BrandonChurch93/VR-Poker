@@ -182,6 +182,28 @@ r = subprocess.run(["git", "-C", C79, "show", f"{TIP}:package.json"], capture_ou
                    env=dict(os.environ, GIT_NO_LAZY_FETCH="1"))
 give("s.three", "; ".join(l.strip().rstrip(",") for l in r.stdout.splitlines() if '"three"' in l) or "not found")
 
+# ---- 6. the head's programs as the page compiled them (b6697's pushed files) ----
+DEFINE, WORD_END, DISCARD = r"\s*#define ", r"\b", r"\bdiscard\b"
+for key, name in (("v", "headVertex.glsl"), ("g", "headFragment.glsl")):
+    raw = open(os.path.join(T, "b6697/out", name), "rb").read()
+    src = raw.decode("utf-8", "replace").splitlines()
+    give(key + ".file", f"{name}: {len(raw):,} bytes, sha256 {hashlib.sha256(raw).hexdigest()[:16]}, {len(src):,} lines")
+    defs = ("USE_SKINNING", "USE_DISPLACEMENTMAP", "USE_MORPHTARGETS", "USE_INSTANCING", "USE_BATCHING",
+            "USE_LOGDEPTHBUF", "USE_LOGARITHMIC_DEPTH_BUFFER", "USE_ALPHATEST", "ALPHA_TO_COVERAGE", "DOUBLE_SIDED", "FLIP_SIDED")
+    ndef = [sum(1 for l in src if re.match(DEFINE + d + WORD_END, l)) for d in defs]
+    give(key + ".defs", f"{name}, lines that are '#define NAME' for: " + ", ".join(f"{d} {n}" for d, n in zip(defs, ndef)))
+    if key == "v":
+        cnt = [l.strip() for l in src if re.match(r"\s*#define MORPHTARGETS_COUNT\b", l)]
+        give("v.count", f"{name}: {'; '.join(cnt) or 'no MORPHTARGETS_COUNT'}")
+        part = [f"{i + 1}: {l.strip()}" for i, l in enumerate(src) if "_part" in l]
+        give("v.part", f"{name}, lines that name _part: {len(part)}: {' ;; '.join(part)}")
+        sets = [f"{i + 1}: {l.strip()}" for i, l in enumerate(src) if re.search(r"\btransformed\s*(\+=|\*=|=)", l)]
+        give("v.sets", f"{name}, lines that set the point's place (transformed): {len(sets)}: {' ;; '.join(sets)}")
+    else:
+        nfd = sum(1 for l in src if "gl_FragDepth" in l)
+        ndis = sum(1 for l in src if re.search(DISCARD, l))
+        give("g.depth", f"{name}, lines that name gl_FragDepth: {nfd}; lines that name discard: {ndis}")
+
 # ---- the paper ----
 bad = 0
 if "--paper" in sys.argv:
