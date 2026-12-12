@@ -1,0 +1,30 @@
+join1_seven_table.txt -- ONE TABLE of what is MEASURED on the second trial film file of "join 1" (the seven left), each line by its
+pushed print. By /root/vince_head_second, written after the clock read 10:06:41 PM MT, Friday December 11. It sets no bar and calls
+nothing MET. The file lies in /dev/shm/join1/pair/, in no commit; it is placed nowhere, offered to no one, laid on nothing.
+
+THE FILE     9,989,532 B (the standing film head's length; bytes added 0; the spare stays 10,468 B). Blob 44e38c72. Against the
+             standing head (blob 4bcaaff2): 80 index entries differ, in 80 joining triangles written with no area; 7 joining
+             triangles left as they stand (37994, 37995, 37998, 37999, 38004, 38006, 38007); 132 bytes differ, all inside the
+             index's own bytes; every other byte is the standing file's.                         print be61e97f (join1_seven)
+THE LIGHT    top light, 5,742 rays over the 87 joining triangles, nine poses each by its source (ticks 60, 18, 70 of the laugh,
+             cells (1) to (5), (6) REST): rays with no back face of "head" left: 0 in all nine.     print be61e97f
+THE AIM      the seat, six cells: a joining triangle NEAREST the eye 0.00 px2 and FIRST BY THE WORD 0.00 px2 in all six on the
+             made file (the standing file: 0.25, 0.06, 0.19 px2 FIRST BY THE WORD in cells (3), (4), (5)).   print be61e97f
+THE STEP     the nearest back face of "head" on those rays, made against standing: 0 rays further back and 0 nearer at eight
+             poses; at (6) REST 21 rays further back, middle 17.91 mm, greatest 18.63 mm, 0 nearer.   print 090a3eea (join1_step)
+AT REST      the 21 rays stood behind joining triangles 38014 (11 rays) and 38015 (10). Between the two back faces 19 rays cross
+             a face of mouth_interior toward the light (triangles 38972, 38984), 7.43 to 8.37 mm behind the standing nearest;
+             eyeballs and toothpick at the file's own place: 0. The 19 points fall in the seat's picture at x 639.2 to 639.7,
+             y 369.1 to 369.3 px.                              prints 5bcec79e (join1_rest), efa054fa (join1_eye)
+THE EYE      from the seat's eye, before each of the 19 points a face of skin toward the eye stands 8.85 to 9.04 mm nearer
+             (triangles 16638, 16653), on both lists; the points' own faces are toward the eye on 0 of 19. Through the px
+             (639, 369), five places: skin, triangle 16638 or 16653, on both lists.                  print efa054fa
+THE DRAW     REST, one process, the made file by --head, 114 s, memory's low 3,587 MB, root 2,193 MB before and after: the seat's
+             still and the close still have the bytes of the standing head's stills of 9:27 AM (THE SAME BYTES: YES, twice, by
+             cmp and by sha256): 0 px differ in both. Light and drawer by blob as at the standing draw.   print 739b946d (join1_draw6)
+
+NOT DRAWN, UNKNOWN BY NAME: any px of a laugh still of this file (the lead withdrew that draw, B6771 (1)); cameras other than the
+seat's two; poses other than the nine; ticks of the laugh other than 18, 60, 70; the lamp's rays; body, collar, jacket; the game's
+own place of the toothpick; the tests' index rows. The rough file is not touched by this make. K7 NOT RUN.
+FORECAST LINES THAT FELL on the way, mine, not reworded: T4 (cell (4), third sum); P4 (tick 70, step); R3 (the part of the made
+nearest back face at REST). The paper's "four" where the list is seven; the paper's F5 resting on a count of another thing.
