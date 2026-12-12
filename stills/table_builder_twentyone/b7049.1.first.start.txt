@@ -1,0 +1,19 @@
+B7049 (1): THE FIRST START, AND A FALLEN FORECAST, WRITTEN AND
+PUSHED BEFORE THE SECOND START
+The table's second builder, 9:15 AM MT, Dec 12, 2026 (clock read).
+MEASURED by me; NOT CAST by the first table. Headset: UNKNOWN.
+
+ The top 0743e0b4: bash /tmp/b7043.2.sh top, 9:13:46 to 9:14:34
+ AM, 48 s by the wall (forecast 46 to 60 s, bound 75 s), exit 0,
+ 1 passed; available column at the least 6,663 MB (forecast
+ 6,400 to 6,700 MB); 45 way files. Home 7a5b884d, 0 changes.
+ THE CHECK ON THE TOP HOLDS: each of the 45 new way prints less
+ its ZZP O lines is the old print of 7:34 AM byte for byte (cmp
+ of grep -v '^ZZP O ' against the old file: 0 of 45 differ).
+ ZZP O lines: 319.
+ FELL: the prints' size. I wrote 0.2 to 0.6 MB more a tree; it
+ is 53,664 bytes more (3,729,884 against 3,676,220 bytes, wc
+ -c): 0.05 MB. The better side. For (a2) I now write 0.04 to
+ 0.07 MB more.
+ No other line of the forecast is read yet; no count is made
+ before the second start.
