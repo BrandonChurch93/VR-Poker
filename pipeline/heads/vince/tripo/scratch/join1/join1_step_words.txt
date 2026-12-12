@@ -1,0 +1,39 @@
+join1_step_words.txt -- the words and the forecast of ONE READING on the second trial film file of "join 1" (the seven left): how far
+the nearest back face steps on the top light's rays. Written before its tool exists. By /root/vince_head_second; written after the
+clock read 9:32:25 PM MT, Friday December 11 (root free 2,193 MB, /dev/shm 3,725 MB, memory 6,937 MB free, read in the same command).
+The lead's B6756 allowed step in the make's own process; that process had run "nostep" at 9:29:53 PM before B6756 reached me, so this
+is a SECOND process, asked of the lead at 9:31 PM, and IT IS NOT RUN WITHOUT HIS WORD. No make: the tool reads the standing film head
+and the made file that lies in /dev/shm/join1/pair/ (found by its name's word "seven"; its sha256 is read from its bytes and must be
+its name; its blob is printed). It writes nothing but its print. No draw, no test, no pin. No bar is set; nothing is called MET by it.
+
+WHAT THE TOOL join1_step.py DOES, in one process (it ends itself at 60 s by its own alarm and prints that)
+ (0) the files: the standing head; the standing head READ A SECOND TIME from the disk (for the control); the made file. The made list
+     must be the standing list less 80 triangles with a row named twice, or the tool stops.
+ (1) the third sum's rays (join1_ray3.py and join1_seven.py, copied: Vince's top light at -0.76, 2.51, 0; backs alone; 66 points on
+     each of the 87 joining triangles of the standing list; the nine poses each by its source; ticks 18 and 70 by the fitted world).
+     On each ray, in one pass, the NEAREST back face of "head" to the light is found three times: on the standing list (A), on the
+     standing list of the second read (A2), and on the made file's list (B), each from its own list of rows.
+ (2) CONTROLS FIRST, all printed before any number of the made file. (i) the standing list at tick 60 gives 90 rays of joining
+     triangles alone and the triangles 37998, 37999, 38004, 38006; (ii) the fit at tick 60 from the moved start: leftover no more
+     than 0.05 px, the same four, 85 to 95 rays (the band of B6739; the count beside 90 with exactly 90: YES or NO); (iii) each pose's
+     standing numbers repeat the third sum's print (printed YES or NO, not a stop); (iv) THE STANDING FILE AGAINST ITSELF (A against
+     A2), a pose: rays whose nearest back face stands further back, rays whose nearest stands nearer, the greatest distance in mm:
+     it must be 0 rays, 0 rays and 0.00 mm at all nine poses (the lead's B6756 (2)). IF (i), (ii) or (iv) DOES NOT HOLD the tool
+     prints that and STOPS; no number of the made file is printed.
+ (3) THE MADE FILE AGAINST THE STANDING ONE (B against A), each of the nine poses: rays whose nearest back face stands FURTHER BACK
+     on the made file, with the middle and the greatest in mm; rays whose nearest stands NEARER, with the same two numbers; rays with
+     a back face on the standing list and none on the made list; and, of the rays that step back, on how many the standing nearest
+     was a joining triangle. Then the pose with the most rays and the pose with the greatest mm.
+ (4) seconds, the tool's own peak of memory, root and /dev/shm free at the end.
+ WHAT IT DOES NOT READ: whether a lit face lies between the two back faces on a ray that steps; the lamp's rays; the body, collar,
+ jacket; the eyeballs, teeth, toothpick; any px of a still; any tick but 18, 60, 70; any pose but the nine; the rough file; any test.
+
+FORECAST (written before the tool exists)
+ (P1) the controls (i), (ii), (iv) hold; (iii) YES in all nine.
+ (P2) NEARER: 0 rays in every pose (the made list is the standing list less 80 triangles, so a nearest face cannot come nearer).
+ (P3) FURTHER BACK at tick 60: 0 to 38 rays. This is F5 of join1_seven_paper.txt and stands as the forecast there (the first sum: a
+      joining triangle nearest on 128 rays, no other back face on 90 of them).
+ (P4) THE POSE I EXPECT WORST is tick 70 (it has the most rays of joining triangles alone, 165): 10 to 120 rays further back, the
+      greatest under 40 mm. In any other pose: 0 to 120 rays, the greatest under 40 mm.
+ (P5) rays with a back face on the standing list and none on the made list: 0 in every pose (the make's print be61e97f).
+ (P6) cost: under 40 s (it stops itself at 60 s); peak of memory under 600 MB; root 0 MB; /dev/shm under 1 MB.
