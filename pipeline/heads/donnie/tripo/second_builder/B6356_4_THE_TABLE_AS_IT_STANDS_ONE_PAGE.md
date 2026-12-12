@@ -7105,7 +7105,7 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   71, 100 (the night's 83, 112).
   SAME tier and moment; OTHER build and OTHER pose.
   The same rule, same tool 6b52662d, same given 567b4520, on
-  the stills' OWN file db9ba1f1, 2:41 PM, exit 0, 4.9 s:
+  the stills' OWN file db9ba1f1, 2:39 PM, exit 0, 4.9 s:
   b7219_film_db9ba1f1_by_the_marks_rule_far_frame.json
   1bab32c0: rest left 0, right 1 (1.0 px); tick 71 left 0,
   right 0; tick 100 left 2 (35.6 px; next facing skin 0.26 to

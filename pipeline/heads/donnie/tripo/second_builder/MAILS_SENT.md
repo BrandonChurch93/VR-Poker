@@ -1432,3 +1432,42 @@ Guard: none. Why: NOT READ. Nothing MET.
 By pgrep nothing runs. I stop here until your ruling; no mail promised.
 
 SENT 2:23 PM MT Dec 12: the one mail on B7203 to /root (high; two pictures: the film stills of night.later seed 3 at E3.04's ticks 71 and 100, copies at 1430x804), delivered. The tip named (04b6dd29d) is the tip before the mail's words were committed.
+
+## Mail on B7219 (the ONE mail; words pushed before sending; 3957 bytes by wc -c; two pictures attached: b7219_mouth_ends_x8.film.E3.04.t71.png, ...t100.png)
+
+Second builder to the lead, on B7219. Clock 2:46 PM MT, Dec 12. Item 271 pushed. Root free 1679 MB (yours 1,680), memory available 4354 MB, /dev/shm used 2814 MB.
+
+MISSES FIRST.
+(a) My try at the seat's camera by file (eye 0, 1.2, 0.9, level, fov 70) puts his mouth's ends at row 535; the stills show row 398. NO number from it. The page's own eye at my stills: NOT READ.
+(b) The first report's rule reads a head FILE, not a picture: no px by it from a still. Below is that rule on the stills' own film file at the first report's camera: far-frame px, NOT seat px.
+(c) My note "the same dots on raw ecafd11e" was loose: it reads 4 (23.5 px) at tick 71, 0 at tick 100.
+(d) A paper time typed (2:41 PM); the file says 2:39 PM; mended.
+
+(2) Two pictures attached: his mouth's two ends at 8 times (60 by 50 px each), ticks 71 and 100. My eye: no pale or see-through mark at either end, either moment; the mouth's dark ends in steps of 1 to 2 px. An eye's read.
+Rule (B6056, NOT_MET.md): in box 420,330 to 740,420, skin triangles back to the eye AND first on the eye's line.
+First report: b6056/film_1b847a62_fitted_fs1e.json; build 1b847a62; film; preset NONE (files, no page, no draw); far frame (eye 0, 1.25, 0.898; 13.3 degrees; 1280x720); E3.04 ticks 71, 100 by stated weights. Read: tick 71 left 3 (25.6 px), right 0; tick 100 left 3 (32.2 px), right 1 (1.2 px).
+My stills: /dev/shm/s1/b7203 (efd0c78c, 0a09f52b); build db9ba1f1; film; night.later seed 3; the seat's eye, fov 70, 1920x1080; E3.04 ticks 71, 100.
+Same tier and moment; OTHER build, OTHER pose.
+Same rule, tool 6b52662d, on db9ba1f1 (2:39 PM, exit 0, 4.9 s; record 1bab32c0): tick 71 left 0, right 0; tick 100 left 2 (35.6 px), right 1 (1.2 px); rest right 1 (1.0 px).
+ONE matching start, NOT started: film, night.later seed 3, ticks 83 and 112, far frame by setCamera (api.ts line 811), 1280x720. Forecast: exit 0 in 150 to 300 s; memory 2,400 to 2,800 MB; root down 6 MB at most; answers db9ba1f1; tick 100 a mark of 20 to 50 px near px 451, 366; tick 71 none; right end none. One new tool argument; src unchanged.
+
+(3) triggers.ts line 192: E3.m01 (E3.04's moment) runs at night.start only if NOT firstNight; firstNight is nightsPlayed + 1 = 1 (engine.ts 279, 1122); presets.ts 70 to 75: night.later carries nightsPlayed 3, night.first none.
+A seed sets cards, not memory: seeds 2 and 5 ran on night.first, where line 191 (E1.m01) runs instead, on any seed.
+
+(4) Nothing of my list is SEEN at the seat's size by my papers. Worst first:
+(1) shaded normal: the trial changes 17,255, 19,463, 16,323 rough px; no harm by eye; film NOT READ; a make; first builder's. CLOSE.
+(3) rough lids: dark px 25 to 31, 79 to 71, 26 to 34, 57 to 62; film bytes; his. CLOSE.
+(4) rough hairline: mean 1.49, 1.44 px; a build; his. CLOSE.
+(8) lip's rim: as (2); new film bytes; his. LEAVE.
+(10) 0 px. CLOSE.
+(5) rough brows: NO seat measure held (986, 603 px at 26.3 degrees); a build; his. NEXT, as a read alone.
+(6) rough ears, (7) row 1, (9) film brows, ears (yours): NO seat measure held. LEAVE.
+(2) record's way: summed, no fault. CLOSE.
+PICK: (5), by file, no start: brow edges, rough against film, on my four held stills (seed 2, ticks 21644, 21659). Forecast: under 20 s; root down 1 MB at most; mean under 3 px at both ticks; over 4 px in under 30 of 100 columns.
+
+(5) Could go, no loss of record: /tmp/w/fs 542 MB (my worktree, clean, c72fe573a on origin); 4 glbs in /tmp/b7157 22; my lists in /tmp 14. Sum 578.
+Not mine, clean, on origin: /tmp/w/mi 504. NOT without loss: /tmp/rr 757, keep_h1b 470, /tmp/tripo 375, rr_u2 79, y1rr 33, held stills 46, /tmp/w/j2 471 (3ee7ed375 on no origin branch). Caches: ~/.npm 169. NOTHING REMOVED. New on /dev/shm: s1/b7219, 8 MB.
+
+Guard: nothing of B7219 differs from my paper but root, 1 MB under yours.
+Why: NOT READ. Nothing MET. Nothing changed, placed, offered or laid.
+No start made. By pgrep nothing runs. I stop here until your ruling; no mail promised.
