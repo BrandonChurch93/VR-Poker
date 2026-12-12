@@ -1,0 +1,50 @@
+join1_ray3_words.txt -- the words and the forecast of a THIRD SUM of the trial "join 1", written before its tool exists.
+By /root/vince_head_second; written after the clock read 8:49:16 PM MT, Friday December 11 (root free 2,196 MB, /dev/shm 3,735 MB,
+memory 6,972 MB free, read in the same command). Allowed once by the lead's B6731 (4): one process through the guard, under 60 s,
+memory under 600 MB, root 0 MB, /dev/shm under 1 MB. No make, no draw, no test. No bar is set here; nothing is called MET by it.
+It is the sum of part 6 of join1_bars_paper_note1.txt (92c81ad9). The tool reads files alone and writes nothing but its print.
+
+WHAT IS SUMMED (the tool join1_ray3.py, the standing film head's list, Vince's top light at -0.76, 2.51, 0, backs alone, 66 points
+on each of the 87 joining triangles, as sum 2):
+ (A) CONTROL (i): at the page's laugh still's own weights and world (tick 60, the file /tmp/vh/pw/laugh.film.json) the sum must
+     repeat sum 2 exactly: 90 rays whose back faces of "head" are joining triangles alone; the triangles 37998, 37999, 38004, 38006.
+     In the same pass, for the lead's B6731 (4): each of the four, on how many of the 90 rays it is the ONLY back face (it STANDS
+     ALONE), and which pairs share the rays that hold two.
+ (B) THE FIT of the head's world at a tick. The tick's weights are read from the fourth draw's weights.jsonl (its close and its seat
+     line; the greatest difference between the two lines is printed) and laid on the standing head. The world is the file's world of
+     tick 60 turned and moved as one stiff body (3 numbers of turning about the middle of the four rows, 3 of moving), fitted by
+     least squares to the page's own read of rows 1689, 1767, 1776, 1870 at the close camera (eye 0, 1.25, 0.898 looking at -0.827,
+     1.26, 0, 13.3 degrees) and the seat camera (the same eye, looking at -0.859, 1.23, 0, 70 degrees), 1280 x 720: 16 numbers.
+     THE LEFTOVER of a tick is the greatest distance in px between a fitted row and the page's read, over the 8 row and camera pairs.
+     CONTROL (ii), at tick 60, the fit begun away from the file's world (turned 0.02, -0.03, 0.01 radians, moved 2, -1, 3 mm): the
+     leftover no more than 0.05 px; the rays on the fitted world give the same four triangles and, AS THE NOTE HAS IT, 90 rays.
+     Asked of the lead at 8:49 PM, before any number: whether 85 to 95 rays may stand here in place of exactly 90 (the page's px are
+     rounded to 0.01 px). The tool takes one word, "asnote" (exactly 90) or "band" (85 to 95, only by the lead's word), prints which
+     ruled, and prints the count beside 90 with "exactly 90: YES or NO" either way. Also printed: the greatest distance in mm between
+     a row of the head on the fitted world and on the file's world.
+     IF CONTROL (i) OR (ii) DOES NOT HOLD the tool prints that and STOPS; no list is printed (the lead's B6731 (4)).
+ (C) THE POSES SUMMED, each named by its source: the ticks 18 and 70 of the fourth draw (the world fitted as in (B), begun at the
+     file's world of tick 60; a tick whose leftover is over 0.5 px is said NOT FITTED and not summed); tick 60 by the file's world
+     (control (i)); and the six poses of join1_make.py: (1) tripo.json's openingShape.poses.laugh in the world L; (2) the same in the
+     world T; (3) the first mouth's tick92.pose.json in L; (4) the same in T; (5) the page's laugh still's own weights and world (it
+     is tick 60 again); (6) REST, the kept seat rest's own weights and world.
+     Printed a pose: rays whose back faces are joining triangles alone; rays with no back face; the joining triangles that are back
+     faces on such rays, by number, with the count of rays. Then THE LIST: every joining triangle so named in any pose summed.
+ (D) THE AIM'S SHARE: on the make's own samples at the seat (16 a px, the six cells, the standing file), the px2 where a joining
+     triangle is FIRST BY THE WORD (none more than 0.5 mm nearer): in all (it must repeat the make's print 22be3e16: 0, 0, 0.25,
+     0.06, 0.19, 0 px2, printed as a control but not a stop), and the part of it where the joining triangle nearest on the ray is one
+     of THE LIST, and one of the four.
+ (E) the tool's own peak of memory (ru_maxrss) and its seconds.
+ WHAT IT DOES NOT SUM: the lamp's rays; the body, the collar, the jacket; the eyeballs, teeth, toothpick; any px of a still; ticks
+ other than 18, 60, 70. No shadow map is drawn.
+
+FORECAST (written before the tool exists; the first five lines are those of the note 92c81ad9)
+ (T1) both controls hold; at tick 60 the fitted world gives exactly 90 rays or within 3 of it; the fitted rows lie within 0.2 mm of
+      the file's world.
+ (T2) ticks 18 and 70: fitted, each with a leftover under 0.2 px.
+ (T3) at ticks 18 and 70 the joining triangles that are the only back faces: 2 to 6 each, at least two of the four among them.
+ (T4) THE LIST over the nine poses: 4 to 14 of the 87. At REST: 0 to 6. Cells (1) to (4): 2 to 10 each.
+ (T5) px2 FIRST BY THE WORD on THE LIST: 0 to 0.25 in any cell.
+ (T6) of the four, at least three stand alone on some ray of the 90.
+ (T7) cost: under 60 s; the tool's peak of memory under 600 MB; root 0 MB.
+If THE LIST is over 20 of the 87 I say that the least change is no longer small and name no file.
