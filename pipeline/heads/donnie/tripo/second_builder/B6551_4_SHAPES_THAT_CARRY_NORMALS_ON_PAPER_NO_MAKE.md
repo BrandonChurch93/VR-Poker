@@ -13634,3 +13634,52 @@ brows alone, over the file's own mouth.
 This is a reading of WHERE, not of why (B7052).
 No cause supposed. Nothing MET; no set picked or offered.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### By file, written 9:20 AM MT Dec 12: what stands between faceAt and the head's shapes
+
+What stands between the laugh live.ts lays and the shapes of
+the head file (item 231 (6) left it open). BY FILE, NO START,
+NO FORECAST; no cell is counted. Files of /tmp/w/j3 (join tip
+0743e0b4e, read only, tree clean); not read against the first
+builder's records.
+- (1) HIS REST IS 0: rest.ts lines 10 to 13 hold a sheet for
+  Sal alone ("Donnie keeps his head's own rest (all 0)"); the
+  between-lines rest (lines 21 to 25) is Vince's alone. So of
+  face.ts lines 198 to 202 only the adds are left for him.
+- (2) THE ADDS ARE A SUM (live.ts lines 827 to 830): before
+  the laugh, the temper's scowl mix, each tell's mix and the
+  listening mix (lines 1097 to 1104); after it, puffMix times
+  the body's puff and a brow mix times the body's brow (lines
+  1169, 1170, 1221, 1222). So the page lays the laugh's mix
+  WITH whatever those add on the tick; the join's face stands
+  alone only where they are 0. Whether they are 0 in a laugh
+  of his: NOT READ (it is the night's state, not a file's).
+- (3) AFTER THE SUM, in face.ts: the eye-look shapes are the
+  look's own (line 220); the lid rule (lines 270 to 276;
+  lids.ts line 39 on) writes the lids; every shape is kept
+  inside 0 to 1.0 (lines 278 to 281; config/showcase.json
+  line 849, maxShapeValue). At hold 1 with pulse 1 the join's
+  mix sums to mouthSmile 1.0 and mouthLowerDown 1.0: AT the
+  top; any other add on those two is cut there.
+- (4) IN man.ts AFTER faceAt: `eased` (lines 283, 284) is
+  lookEased and lookPaced (men/sip.ts lines 432 to 460): the
+  head's and the shoulders' turn alone; withBodyBreath
+  (men/facerow.ts line 39): the breath alone;
+  withShouldersHeld (men/lookhold.ts lines 84 to 96): the
+  eyes' turn and the shoulders'. The word `shapes` stands in
+  no line of code of man.ts: no shape is changed there.
+- (5) ONTO THE HEAD: applyFace (faces/head.ts lines 202 to
+  206) gives each shape the head file NAMES the face's value
+  of that name, else 0: no scale, no table. The rough head of
+  record (0ede6f9a, 57 names) lacks 10 of the film's 67
+  (ecafd11e): cheekPuff, jawForward, jawLeft, jawRight,
+  mouthClose, mouthDimpleLeft, mouthDimpleRight, mouthRight,
+  tongueOut, viseme_sil; none is a shape of the join's face.
+- (6) NOT READ: what the lids and the eye-look shapes move in
+  the lips' box; the page as served.
+So, by the files, the join's face reaches the head's shapes
+value for value; what stands with it on the page is the eye
+look, the lids, and the temper, tells, listening, puff and
+brow of the tick. This is a reading of WHERE, not of why.
+No cause supposed. Nothing MET; no set picked or offered.
+- Tally: 816 cells, 185 not held, 5 not judged.

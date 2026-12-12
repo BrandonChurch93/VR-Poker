@@ -3686,3 +3686,15 @@ covers 226; not a miss).
   the face's values reach the head file's shapes). To be item
   232. Mail promised 9:45 AM.
 - NO START IS GRANTED (B7052 (3)); none is running.
+
+## Item 232 written, 9:20 AM MT Dec 12 (by file, no start)
+
+- Item 232 is in both papers: by the files the join's face
+  reaches the head's shapes value for value (his rest is 0;
+  applyFace sets each named shape, no scale; man.ts changes no
+  shape after faceAt). With it on the page stand the eye look,
+  the lids, and the temper, tells, listening, puff and brow of
+  the tick (the adds are a sum, kept inside 0 to 1.0). The
+  rough head lacks 10 of film's 67 names; none is the face's.
+- A reading of WHERE, not of why. No start run; none granted
+  (B7052 (3)). Next item 233; next read OS. Mail due 9:45 AM.
