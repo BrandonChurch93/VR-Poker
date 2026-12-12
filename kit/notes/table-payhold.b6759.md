@@ -694,3 +694,41 @@ tests/zz_wristread.test.ts`, the same commit and probe, one process.
 - His ante's first tick: 28,647 or 28,648 (weak; 7 or 8 ticks before the push on his two of 1987). The
   hold: 28,623 or 28,624 (weak; an older print of older code has his top-up on 28,623).
 - On 28,656 the wrist is nearer the stamped top than on 28,655.
+
+### 24.5 Start (2), what it gave (MEASURED; kit/notes/b6759/wristread.3.out.txt)
+Commit dbe7ea21 with the one untracked probe, one process, START 11:30:39 PM, END 11:31:21 PM, exit 0, 42 s by
+the wall (38.2 s by the probe's clock), least available 6,961 MB, root 1,867 MB before and after. The probe is
+taken out of the tree (0 changes after).
+- FORECAST FALLEN: "every other step under 60 mm". The print labelled 28,660 has a step of 72.7 mm (parts
+  +61.5 -7.5 +38.0), clip step 2 to 3, four ticks after the stamp is in the world.
+- HELD: the rest. Seconds 42 against 40 (bound 50).
+- Vince: "top up" since 28,624, drawn vince.action.top-up-his-money.1 steps 4 and 5 on 28,640 and 28,644;
+  "ante" since 28,648 (slice variant 1, clip vince.action.push-a-bet.2), a cut, steps 0, 1, 2, 3 from 28,648,
+  28,652, 28,656, 28,660.
+- The payment: held since 28,623 ("ante 1 since 28623", printed through 28,655); his paying action's first
+  tick 28,648; pushed 28,655 (stack.Vince.20, nth 0 of 1, first 28,655, since 28,648, known 28,655, from and
+  top -397.3 743.0 23.5 mm), first in the world on the print labelled 28,656. Hold to action 25, action to
+  push 7.
+- hand_R, mm in the room:
+    28,640 to 28,643   -705.3 870.4 -3.7
+    28,644 to 28,647   -721.8 883.3 -43.1   step 44.5
+    28,648 to 28,651   -672.9 876.8 -20.7   step 54.2, parts +48.9 -6.5 +22.3
+    28,652 to 28,655   -624.7 877.1 -0.7    step 52.1, parts +48.2 +0.3 +20.0
+    28,656 to 28,659   -536.6 859.8 73.3    step 116.4, parts +88.1 -17.3 +74.0
+    28,660             -475.1 852.3 111.2   step 72.7, parts +61.5 -7.5 +38.0
+- THE JUMP BY ITS PARTS: 116.4 mm = 88.1 mm across x toward the table, 17.3 mm down, 74.0 mm across z, on the
+  first draw with the stamp in the world; the clip goes from step 1 to step 2 on that draw (on seed 2 the
+  clip's step stood).
+- The wrist's way to the stamped top: 265.1 mm on 28,655 (my sum), 198.3 mm on 28,656, 159.2 mm on 28,660.
+- The steps before the stamp (54.2, 52.1 mm) and the two after it (116.4, 72.7 mm) go the same way across
+  the felt (x and z both up); the two after are 2.2 and 1.4 times as long.
+
+### 24.6 Start (3): tests/men.wrists60 -t "seed 3 read" on 993a2475. FORECAST
+Command: `NO_COLOR=1 timeout 220 npx vitest run tests/men.wrists60.test.ts -t "seed 3 read"`, changes 0, one
+process, root read first.
+- RED: 1 failed, 5 skipped of 6.
+- OVER lines of Vince R at tick 28,656 (116.4 mm) and at tick 28,660 (72.7 mm). No OVER line before 28,656.
+- OVER lines in all: 2 to 10 (weak); each of Vince or Donnie within 130 ticks after a top-up of his (weak;
+  Donnie's top-up of seed 3 is on tick 86,254 by an older print of older code).
+- Seconds: 140 (bound 220; 1.3 ms a tick by starts (1) and (2), the night about 102,000 ticks by an older
+  print). Least available 6,500 MB or more. Root within 5 MB.
