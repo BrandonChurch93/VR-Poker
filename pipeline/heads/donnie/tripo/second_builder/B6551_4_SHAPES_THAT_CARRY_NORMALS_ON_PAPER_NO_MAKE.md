@@ -7987,3 +7987,17 @@ box, mean off in degrees (points over 20):
   than with none (85). Why: NOT READ; no cause supposed. Nothing
   MET.
 - Tally: 515 cells, 121 not held, 4 not judged.
+
+### Forecast ME, written 12:04 AM MT Dec 12, before the run
+
+Read MD's ladder on the ROUGH, by sum on paper: rough 0ede6f9a,
+TIER rough, NOT FITTED, reader 45b5fd76c not changed: the frown
+pair at 156 with the noseSneer pair at 25 and at 49 (0 and 98
+stand in read MC), no rows and rows on all four. NO head file
+made, no rough scratch, no draw.
+
+- ME1 (a GUESS): with rows the mean off rises at each step: 0,
+  25, 49, 98.
+- ME2 (a GUESS): at 49 the rows on all four still read under no
+  rows, as on the film.
+No cause supposed.
