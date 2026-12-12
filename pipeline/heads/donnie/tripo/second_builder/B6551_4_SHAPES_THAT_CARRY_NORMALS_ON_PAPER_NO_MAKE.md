@@ -6447,3 +6447,18 @@ his reader, that row's face reads 11.52 and 13.8 in 100 against
 27.62 and 56.4 in 100: lower, and still over both parts of its bar.
 On a FITTED scratch: NOT READ (none exists). The 16.55 was the
 smile's pair alone by sum, of no file; it is not the scratch.
+
+### Which file that row reads, read by content 10:07 PM MT
+
+The UNKNOWN left in "B6776: two lines on paper" is read. His test
+pipeline/heads/donnie/tripo/shapes.test.mjs (not changed), lines 2
+and 1480 to 1492: the row "Donnie's skin is shaded by the moved
+surface's normal under a face (B2266 (5))" reads the record shape_
+normals_at_the_laugh_and_the_blink.json of the head's folder and
+holds it to the sha256 of the folder's own donnie-head.film.glb (and
+.rough.glb): the HEAD's file, not a fitted file. So, STATED from
+those lines: a fit of the scratch alone turns no part of that row;
+the row moves only if the head's file of record changes, which
+B5784 and B6609 (3) do not allow. And by his reader on the scratch
+NOT FITTED (wrong word 65 above) it would still read 11.52 and 13.8
+in 100 against the bar's 5 and 5 in 100.

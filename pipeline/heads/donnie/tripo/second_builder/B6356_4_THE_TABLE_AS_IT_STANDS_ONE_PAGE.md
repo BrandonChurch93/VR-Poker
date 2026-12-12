@@ -1380,6 +1380,13 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   Lower, still over both parts of its bar. On a FITTED scratch: NOT
   READ. Nothing MET.
 
+124. Added 10:07 PM MT: which file the row B2266 (5) reads, by content
+  of his shapes.test.mjs lines 2 and 1480 to 1492: the HEAD's file
+  of the folder (by its sha256, through shape_normals_at_the_laugh_
+  and_the_blink.json), not a fitted file. So a fit of the scratch
+  alone turns no part of that row. STATED from those lines; no test
+  run. Nothing MET.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
