@@ -57,3 +57,12 @@ The draw:
 
 No src line, nothing offered or laid, no bar moved or reworded, no head file touched. The draw reads no bar; the lead reads (D6) and (D7)
 against it. Every write of the draw is in shared memory.
+
+## Dated line, 5:17 PM MT (read from the clock), before read2_b6596.py runs
+
+The draw ran once (exit 0, 242 s). read_b6596.py ran and its rule for full white FAILED: the panes hold more than the skin (a caption
+panel and, low right, stacks and a glass were left drawn; seen in pane A by eye), and the commonest value that is not black in the whole
+picture is the panel's dark fill (4, 1, 0). Its counts and its HELD and FELL lines are unsound and are not to be taken. read2_b6596.py
+reads the head's box alone (x 380 to 639, y 340 to 639) and judges the same forecast; no forecast is changed. Seen before this run and
+said here: in the first print the four cells all read (239, 219, 219) in both panes; if that is the skin's full white, (z1) and (z2) FALL.
+A corrected reader is not a tool the lead named; it is taken as the cheapest to undo (text, no draw) and is said as a miss in the mail.
