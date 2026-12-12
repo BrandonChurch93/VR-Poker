@@ -1,0 +1,18 @@
+line3_stick_print_note1.txt -- A DATED NOTE beside line3_stick.print.txt (commit a9c6aaa2, not reworded) and beside
+join1_next_three_paper_note1.txt and note2. Clock read 1:06:08 AM MT, Dec 12, 2026, before writing. By /root/vince_head_second.
+THE WINDOW OF THAT PRINT, 7.00 to 9.28 mm, DOES NOT STAND. It turned the log's lengths across the picture into lengths along the
+stick by one share, 0.795 of a mm across for a mm along, which is the stick seen flat from the head's front with no eye's depth.
+row540_rest.print.txt (commit 13e82573; words 25a71ea1, tool f038a4c3) reads the row as its text has it, from the seat's eye of the
+faces' file, moves the outer end in along the stick and reads the length outside again. Its six controls lie within the limits
+written before it (the log's widths to 0.00 mm, lengths outside to 0.0004, thickness to 0.0004, slopes to 0.05 degrees). By it:
+ - with the rest cell at no shape, as the log: the least drawing back that leaves all eight cells within the row's limit is 6.20 mm
+   (set by rough rest), the greatest 8.22 mm (set by film scowl);
+ - with the rest cell at the page's rest still's shapes (restb.film.json), and the same at FACES.rest of presets.json: the least
+   4.11 mm (set by rough rest), the greatest 8.22 mm (set by film scowl).
+The laugh's two cells in these windows are read on the shapes of the page's tick 60, which give the log's laugh numbers to the
+last figure printed; the faces' own laugh mix itself is not read.
+The lengths ACROSS the picture of line3_stick.print.txt come from the log's shares and widths and are not touched by this note.
+ALSO: the heading of line3_stick.print.txt, "its rest cell is the page's rest", repeats the words of Dec 10 (rest0_copy.print.txt:
+"the page's rest = every shape at 0"); the log's rest cell was read with no shape. Note2 beside the paper calls that heading "not
+borne out"; the fuller reading is this one. The page's rest still as read on Dec 11 carries shapes that are not 0.
+No stick is made; nothing is offered, placed or laid; no bar, pin or row is moved or reworded.
