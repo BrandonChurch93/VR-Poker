@@ -2316,3 +2316,18 @@ on them, the jaw at 0.6 most by count. A straight sum of rows
 does not hold where two shapes turn one point. Not a draw; no
 px read; nothing said of how it looks; nothing proposed.
 Forecasts in all: 225 cells, 63 not held, 2 not judged.
+
+## On the way to the peak: F1.33's peak at half and at a quarter of its weights: FORECAST (5:24 PM MT)
+
+Rows are summed by weight; a normal does not turn by a straight
+line. Do the rows read worse than none part-way? His reader,
+not changed, the lips' box, on film ecafd11e (no rows) and on
+the scratch file 13409779 (NOT FITTED; not made again; no
+draw), all 14 weights of F1.33's peak times 0.5 and times 0.25.
+Forecast, points of the box over 10 degrees off:
+- HF1: at half, the scratch file 100 to 250.
+- HF2: at half, ecafd11e 500 to 680.
+- HF3: at half and at a quarter, the scratch file's count is
+  under ecafd11e's over 5, over 10, over 20 and over 30 degrees
+  alike (8 pairs; where both are 0 it counts as held).
+- HF4: at a quarter, the scratch file under 60.
