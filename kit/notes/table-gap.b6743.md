@@ -111,3 +111,13 @@ BY SUM: a stack that waits is on no way while it waits and its way is as long af
 fall under W1; under W2 the world's ways are as today. The stamped pushes alone give about 146 x 31 =
 4,500 of the count on seed 2 (146 stacks, the middle 31 ticks on a way); the count's own number is NOT READ
 (no kept print of it on this machine; a run of that file is 100 s or more and is not asked for).
+
+## 7. The two payments of seed 1, against the run's spans (BY SUM from the kept print, no run)
+
+The run did not read seed 1. From its 436 rows, the world's end by the push's size, in his count (the
+game's tick, mine plus 1): a push of 4 stacks (19 pushes, 76 stacks) ends 32 to 42; its first stack 32 to
+35, its last 38 to 41, its third 38 to 42. His two of seed 1 (STATED): Vince's raise, 4 stacks, in the pot
+34 to 42: inside the span. Donnie's raise, 4 stacks, 32 to 43: its 43 is one tick over the most read (42).
+So the two are not read by a road of mine; they lie in or one tick past what 19 pushes of that size gave
+on seeds 1987 and 2. Other sizes, in his count: 1 stack 32 to 43 (174); 2 stacks 31 to 47 (81 pushes);
+3 stacks 32 to 38 (2); 6 stacks 32 to 61 (3).
