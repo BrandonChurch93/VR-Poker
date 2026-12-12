@@ -1,0 +1,102 @@
+B6853 (5): THREE FOUND FAULTS A CARD OR A HAND IS SEEN TO DO, WORST FIRST
+Written 12:33:28 AM MT, Dec 12 2026, by the table's second builder. BY FILE,
+NO RUN. Every number MINE or a reader's as marked, NOT CAST by the first
+table. Headset: UNKNOWN against every second, ms and mm.
+From my NOT MET list (prints: table.NOTMET.table_builder_twentyone.txt,
+last written Dec 9). Every number in that list was read on trees of
+Dec 9 (ab14c7dc, 59f93420, 26d2d379, 6114557f). NONE of the three is
+read on the top 0743e0b4: on the top each is UNKNOWN.
+THE ORDER is STATED, my own judgment, by three things: how many
+readers saw it, how many px, and whether it lies in the dealer's own
+hand in a plain night. No look of mine is in it.
+
+1 WORST: A CARD WHERE THE TIP OF SAL'S SECOND FINGER IS (list 5 a)
+ SEEN (STATED by both readers of sheet m449, their px): 202 px at x
+  50..76, y 72..98 of the cell (x1); 159 and 192 px in the two rows
+  (ka7); 27 px in two more cells (x1). Tick 31057 of seed 2, rough,
+  on the line ab14c7dc and on the trial 59f93420 alike.
+ WHEN: Sal's left hand, "deal the draw" begun on tick 31056.
+ BY FILE, BEGUN (git show and git grep on 0743e0b4, no run):
+  a. cards.ts 879-893, salFanHoldAt: the fan's frame is made from the
+     hold's point alone. A fixed normal, unit(-0.22, 0.32, -0.92); the
+     pivot 5 mm up and 12 mm along the normal from the hold. No finger
+     is read.
+  b. cards.ts 1026-1033, fanWayPose: a card on its way is on the
+     straight line from its place in the hand to its place in the
+     row, by its share. Its own line says "void holdL". No finger is
+     read.
+  c. MEASURED Dec 9 on ab14c7dc (firsttick.ab14c7dc.ticks.txt, lines
+     253-254): on tick 31056 Sal's body steps and his left hold goes
+     26.53 mm; on tick 31057 his body makes no step (hold 0.00 mm)
+     and card.5 is of the row already, share 0.8889, 35.28 mm from
+     its place in the hand. So on that tick five cards are off along
+     a straight line while the hand stands. That the line crosses the
+     finger's tip is STATED from reading; nothing is measured in the
+     world.
+  d. The hold's node sal_hold_L is in Sal's body's file (src/scenes/
+     sal/built/record.seated.film.json line 1507). The fingers' pose
+     is Sal's own; the tips are the bones *_3_L (man.ts line 484).
+  e. CHANGED SINCE (git log --oneline ab14c7dc..0743e0b4 -- file):
+     cards.ts 2 commits, draw.ts 1, sal/built/man.ts 9. One of them,
+     b263872d (Dec 10), is in salFanUp: "Sal's fan's way stands on the
+     tick he starts to lay it down". So tick 31057 on the top may not
+     be the tick the readers saw. UNKNOWN.
+  f. No row of record that measures a finger's tip against a card was
+     found: git grep over tests on 0743e0b4 for a finger beside a
+     card names 6 files of the table and Sal; in the 4 I read
+     (table.cardstop, table.fansteps, scene.sal.actions-props,
+     scene.sal.wrist) the word is in a caption alone.
+  WHOSE: the table's (a, b) or Sal's (d): UNKNOWN until read.
+ ONE READ WOULD COST: one probe, untracked, on 0743e0b4 with 0
+  changes, rough, seed 2, drawn on ticks 31050 to 31070: on each tick
+  the five tips of Sal's left hand against each of his five cards as
+  drawn: the tip's distance from the card's plane, with its sign, and
+  whether its foot is inside the card's outline. FORECAST 20 s, bound
+  25 s (from MEASURED: the probe of ticks 31055-31057 on ab14c7dc,
+  13.29 s, firsttick.takes.ab14c7dc.txt; this night's probes through
+  one hold, 18 to 20 s). No picture. The same on ab14c7dc beside it,
+  to say whether the top is as the readers' tree: 20 s more. Over
+  every "deal the draw" of the night instead of one: 201 s (this
+  night's whole night of seed 2), bound 251 s.
+
+2 A PALE STRIP WITH A FLAT END, FREE IN THE FRONT CARD'S DARK BACK (5 b)
+ SEEN (STATED by both readers of m449): 61 px at (121,84)-(127,94) in
+  cell 4 of both rows and 95 px at (126,81)-(132,96) in two cells of
+  row 1 (ka7); "cut-off rim piece" in the same cells (x1). The same
+  tick 31057, the same hand, both trees alike.
+ WHAT IT IS: UNKNOWN. By file not begun.
+ ONE READ WOULD COST: nothing more if asked with read 1 (the same
+  ticks, the same run): for each pair of his cards, how far one
+  card's rim stands through the other's plane. Alone: 20 s, bound 25.
+  A picture of it: the cost is in no print I have read. UNKNOWN.
+
+3 THE PLAYER'S FAN COMES DOWN IN A JUMP PAST DONNIE'S HAIR (1 g, 1 h1)
+ SEEN (STATED by one reader of two, rq3, sheet m435): the fan's top
+  edge at y 100 then 113 px between script ticks 119 and 120, against
+  1 to 4 px a step before.
+ MEASURED Dec 9 (b5183.1.fanwrist.txt), both trees alike: the world's
+  wrist comes down 3.2, 11.7 and 18.8 mm on ticks 119, 120, 121
+  while the asked wrist goes down 0.9 mm a tick. It is the hand kept
+  out of the man's solids and let down again past them.
+ WHOSE: src/hands/system.ts (keepOut), the hands' owner's, not the
+  table's. 0 commits to that file in ab14c7dc..0743e0b4 (MEASURED,
+  git log): by file it is as it was.
+ ONE READ WOULD COST: tests/table.throwman.test.ts alone on 0743e0b4,
+  FORECAST 49 s, bound 61 s (MEASURED Dec 9: 49.10 s on 26d2d379
+  with a trial's 2 changes laid in, b5070.throwman.t1.txt). That reads the row's bars and not the
+  wrist's steps; the steps want the probe of b5183.1 beside it, whose
+  seconds are in no print I have read: UNKNOWN.
+ Nothing is sent to the hands' owner (B6760).
+
+LEFT OUT, AND WHY
+ The fan's short steps on script ticks 105-109 (1 d): measured from
+  takes; no reader named them.
+ The stall at 117-118 (1 g): in the line's row before the mend
+  6114557f, which lies under 0743e0b4 (git merge-base --is-ancestor).
+ The cards' far step on the first tick (5): table.loosesteps and
+  table.fansteps are green on 0743e0b4 (STATED by the lead, B6798).
+ The darts (2) and the pot (4, 6, 7): no card and no hand.
+
+NOTHING IS STARTED. The lead rules the first run. Until then I read
+on by file at 1: where "deal the draw" poses the fingers of his left
+hand on ticks 31056 and 31057, and what salFanUp is on the top.
