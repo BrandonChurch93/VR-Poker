@@ -3245,3 +3245,18 @@ the 192 listed points at px x 889 to 934, y 358 to 372. Box x 800 to 1,040, y 25
 px made 3 x 3 with no filter: 720 x 480. If the hand is not whole in the box I say so and cut again; no start.
 The whole still holds heads; it and the cut go on stills/table_builder_twenty only.
 A read on the joined line calls no bar MET. Nothing named, offered or laid; no src or test of record changed.
+
+### 45.24 (B7107 (1)): READING. The take made; the draw ended by its bound with no picture. STOPPED
+1. the take on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (MEASURED): exit 0, 1 passed, 12.58 s (bound 19); tick
+   38,876, Donnie "top up" since 38,868; 113,547 bytes, sha256
+   3e42d0e0ea54858a94c004ecd5d0abc34f169c6ca9daf55faf4ae4f53d7e10c4. Forecast (a) HELD.
+2. the film draw on 0743e0b4, changes 0 (MEASURED, print d.0743e0b4.out.txt): exit 124 at 114.69 s, ended by its
+   bound. The print: "page opened in 42.0 s" (10.3 and 9.8 s on today's two draws), then "Still failed:
+   page.evaluate: Target page, context or browser has been closed". No still, no hook line. Forecast (b) FELL;
+   (d) and (e) NOT READ. No cause named beyond the print.
+   / 1,960 MB before, 1,949 MB at the least, 1,954 MB after; forecast (c) held on the least (1,930) and FELL on
+   "the same after within 2 MB" (6 MB under). The site copy 4,816 kB at the most, 0 after. No process left
+   alive (pgrep 0). With my paper branch checked out again / reads 1,946 MB (1,952 before the two starts).
+STOPPED there, by B7029: no second start. BY SUM from the print: 42 s to open the page and 79 to 90 s to draw
+(today's two) is 121 to 132 s, over the bound of 114 and over 120.
+The take stays under /dev/shm/b7107. No picture exists; nothing went to the stills branch.
