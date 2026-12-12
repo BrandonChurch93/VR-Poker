@@ -1,0 +1,40 @@
+rows4_back_words.txt -- THE WORDS AND THE FORECAST of ONE SUM BY FILE granted by the lead's B6882: rows 585, 596, 665 and 719 of
+tests/faces.head.vince.test.ts for a stick whose outer end is drawn back 4.11 to 8.22 mm. Clock read 1:47:17 AM MT, Dec 12, 2026,
+before writing. By /root/vince_head_second. Written and pushed before the tool (rows4_back.py) exists. No make, no draw, no test run.
+WHAT IS SUMMED. The standing film and rough files (public/assets/men/). The stick as row540_rest.py lays it (the node's place, its
+ride, OWN_POSE.Vince as read at 0743e0b4), its outer end moved in along its middle line by d; the inner end, the lay, the greatest
+radius and the inner end's radius stay as they are. d runs 0.00 to 8.22 mm by 0.01 mm. Each row read as its text has it:
+ row 585: the laugh with jawOpen 0.50 (the row's own shapes); the nearest the middle line's places (every 0.5 mm) come to the lower
+   jaw's skin, less the radius; it holds from -0.3 to +0.5 mm.
+ row 596: at each tenth of the laugh's rise the middle line passes through no tooth at a place that shows from the seat or the front.
+ row 665: at each tenth of the rise the inner end's 13 places are hidden from the seat's eye by the head's own triangles.
+ row 719: rest, scowl, sideEye, smile: both lips' showing skin within the radius of the middle line, and from 4 mm past the lips to
+   the outer end the line stays the radius clear of all skin.
+A LINE THAT STANDS IN THE WAY, said before the sum: rows 596 and 665 read the faces' own laugh (lines 288 to 294 of the test:
+src/faces/live.ts LAUGH_MIX_BY_MAN.Vince). My clone's src/faces/live.ts holds no such name (a grep printed nothing). The mix lies in
+the game export's live.ts (/tmp/vh/game/src/faces/live.ts), which no order names and which I have not read. This sum reads the rise
+on the shapes of the page's tick 60 of the laugh (/tmp/vh/pw/laugh.film.json, jawOpen 0.36) times k/10, and says by its controls
+whether that gives the kept log's own lines; if it does not, rows 596 and 665 are said NOT SUMMED.
+Row 719's rest is read two ways: with no shape (the kept log's rest cell) and at FACES.rest of presets.json (the row's own face).
+CONTROLS, bars written here before any number, all against the kept log (/tmp/vh/rest0/rest0.85a2bb58.log) at d = 0:
+ C1 row 585: the clearance within 0.01 mm of the log's and the same place along, on film and rough.
+ C2 row 596: at each of the 11 tenths, on film and rough, the count of crossings of the upper and the lower row, each crossing's
+    distance from the inner end within 0.06 mm of the log's figure, and the count that show: the log's own.
+ C3 row 665: at each of the 11 tenths, on film and rough, the count of open places the log's own and the end's place within 0.01 mm
+    of the log's on each axis.
+ C4 row 719: rest with no shape, scowl, sideEye and smile, on film and rough: the two nearest distances and the clearance past the
+    lips within 0.01 mm of the log's, the two places along the same.
+A row whose control does not hold is said so, and its numbers are not to be relied on.
+THE FORECAST (from the kept log's lines, by text; not reworded after):
+ R1 the controls C1 to C4 hold (C2 and C3 on tick 60's shapes: not known before; forecast that they hold).
+ R2 row 585 falls at every d of 4.11 to 8.22 mm and of 6.20 to 8.22 mm, with the numbers it has at d = 0: film -1.94 mm at 11.5 mm,
+    rough -2.46 mm at 10.0 mm.
+ R3 row 596 falls at every d of both ranges with the counts it has at d = 0 (film: 2 show at rise 0.2 and 2 at 0.3; rough: 2 at 0.2).
+ R4 row 665 falls at every d of both ranges with the counts it has at d = 0 (film open from rise 0.5, rough from 0.3); d does not
+    enter the row.
+ R5 row 719 falls at every d of both ranges on both files, by its part "past the lips" in every face read (at d = 0 the log has
+    film -0.86, -1.30, -0.94, -0.81 mm and rough -0.54, -0.76, -0.55, -0.54 mm for rest with no shape, scowl, sideEye, smile), and the
+    clearance past the lips is the same at d = 8.22 mm as at d = 0 in every one of them. At FACES.rest both lips lie within the
+    radius on both files and the part past the lips falls.
+ R6 the sum ends under 60 s with a peak under 800 MB and takes 0 MB of root.
+No stick is made by this; row 540 is not called MET by it; no bar, pin or row is moved or reworded.
