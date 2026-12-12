@@ -2036,3 +2036,36 @@ WHAT WOULD TELL MORE, on paper only (no start asked here):
   numbers; the line of work stops and I mail. A start that ends by its bound alone goes once more at 1.5 times
   the bound (40 s, 37 s) and I say so. An error of mine in the probe is said as that. Root 0 MB. Nothing is
   called MET; nothing is named, offered or laid.
+
+### 39.4 (2): the two casts READ (MEASURED, my probe's second form; on 3bb48983, one untracked probe, forecast 213a0b86 pushed first)
+- START A, Vince: 4:51:37 AM, exit 0, 1 passed, 20.0 s (forecast 22, bound 27; the 1.5 times bound not
+  used). Print kit/notes/b6759/k2.3bb48983.s2.Vince.txt.
+  (a) HELD: ways up S 5,009 (card.12, 0.000 to 0.111), down S 6,458 (card.12, 1.000 to 0.889).
+  (b) HELD: joints through a card 0 down, 0 up on the way; 0 and 0 in his hand.
+  (c) HELD: the palm on the way 16 down (41.415 mm at the deepest), 10 up (41.495 mm); in his hand 7 and 4
+      (41.425 mm).
+  (d) HELD: any part 23 down, 14 up; ticks in hand 7 down, 4 up.
+  (e) HELD in the number, NOT in the tick I wrote: 41.313 mm down and 41.275 mm up, 0 over 60 mm. My probe
+      names tick 6,458 and 5,017; my forecast wrote 6,459 and 5,019. The same step stands on ticks 6,458 and
+      6,459 (down) and on 5,017, 5,018 and 5,019 (up) in his print and in mine; my forecast took the last of a
+      tie from a sort and wrote it as the one tick. The error is my forecast's wording.
+  (f) HELD: lines by the second rule 8 down, 5 up.
+- START B, Donnie: 4:52:30 AM, exit 0, 1 passed, 18.3 s (forecast 20, bound 25; the 1.5 times bound not
+  used). Print kit/notes/b6759/k2.3bb48983.s2.Donnie.txt.
+  (g) HELD: lines by the second rule 17 down, 6 up.
+  (h) HELD: 4 and 0; 0 and 0; 59.720 and 58.593 mm; 47 and 18; in his hand 43 and 18.
+- SECOND ROAD: awk over the ZZJ, ZZR, ZZT and ZZC lines of each print gives the same counts as the probe's
+  own ZZS sums (Vince 0, 0, 16, 7, 23, 8, 7 down and 0, 0, 10, 4, 14, 5, 4 up; Donnie 4, 8, 0, 35, 47, 17
+  down and 0, 3, 0, 15, 18, 6 up). Vince's 105 card lines a way (tick, card, share, step) against his two
+  prints' ZZP C lines: 0 differ, down and up. The second rule's 36 lines of both men (tick, part, card, the
+  joint's distance from the plane to 0.001 mm) against the 36 lines of his b6929.1.rule2.out.txt: 0 differ.
+  Donnie's ZZC, ZZJ and ZZT lines of this start against the 4:33 AM print: 0 differ.
+- CAST, on 3bb48983 seed 2: Vince's two first ways (the ticks, 0 joints through a card, the palm's 16, 10, 7
+  and 4, the 41.313 and 41.275 mm); the second rule's 17 and 6 (Donnie) and 8 and 5 (Vince).
+- What the second rule's lines are, by the prints: Donnie's 17 down are index1 at card.40 and the palm at
+  card.31 on each of the 7 ticks in his hand (14), then middle1 at card.8 on 5,964 and ring1 and ring2 at
+  card.8 on 5,965; his 6 up are index1 and the palm on the 3 ticks in his hand. Vince's 13 are all the palm:
+  at card.25 on the 11 ticks in his hand, at card.12 on 6,458 and 5,018. So by the second rule 3 of Donnie's
+  lines and 2 of Vince's are on the way; the others are in his hand.
+- This calls no bar MET. Nothing is named, offered or laid. The pairs in his hand stay found, not mended.
+- NOT DONE: Sal by my tool; seeds 1 and 3 by my tool; the rims; the turn; any test of record on the trial.

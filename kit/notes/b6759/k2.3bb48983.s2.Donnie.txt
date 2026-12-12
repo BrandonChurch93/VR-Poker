@@ -1,0 +1,383 @@
+commit 3bb48983e99a15f6be28fe35f3eae66bbf65a757 changes 1 (?? tests/zz_castjoint.test.ts ); / free 1855 MB; START 4:52:30 AM; available 7442 MB; probe sha256 b4b7490a15d2af3508a857f518511aa90bfdd5e205d15d3f906ae5fdcdb454bf
+COMMAND ZZ_SEED=2 ZZ_MAN=Donnie NO_COLOR=1 timeout 25 npx vitest run tests/zz_castjoint.test.ts
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_castjoint.test.ts > zz cast joint > prints a man's two first ways
+ZZK LIST THE LIST READ (772 items, from public/audio/manifest.json on
+
+stdout | tests/zz_castjoint.test.ts > zz cast joint > prints a man's two first ways
+ZZK BUILT after 1.5 s
+ZZK PASS A went to tick 5965, over false, after 3.2 s
+ZZK WAY Donnie up S 4699 card.8 share 0.000 to 0.111; read 4692 to 4712
+ZZK WAY Donnie down S 5965 card.31 share 1.000 to 0.889; read 5958 to 5978
+ZZK CARD box mm 63.500 1.000 89.000; middle mm 0.000 0.000 0.000; thin axis 1; rows 0
+ZZK SKIN 2 skinned meshes under his root; points: thumb1 43, thumb2 22, index1 49, index2 24, middle1 49, middle2 24, ring1 49, ring2 24, pinky1 45, pinky2 20, palm 82
+ZZT up 4692 on-the-way | idle.0 since 4664 | hold mm 513.0 821.9 141.9 | cards drawn 52 near 0 his 5 his-within-400 5
+ZZC up 4692 card.8 up 0.000 step 0.000 toHold 374.5
+ZZC up 4692 card.31 up 0.000 step 0.000 toHold 390.1
+ZZC up 4692 card.32 up 0.000 step 0.000 toHold 359.5
+ZZC up 4692 card.39 up 0.000 step 0.000 toHold 345.4
+ZZC up 4692 card.40 up 0.000 step 0.000 toHold 332.1
+ZZT up 4693 on-the-way | idle.0 since 4664 | hold mm 513.0 821.9 141.9 | cards drawn 52 near 0 his 5 his-within-400 5
+ZZC up 4693 card.8 up 0.000 step 0.000 toHold 374.5
+ZZC up 4693 card.31 up 0.000 step 0.000 toHold 390.1
+ZZC up 4693 card.32 up 0.000 step 0.000 toHold 359.5
+ZZC up 4693 card.39 up 0.000 step 0.000 toHold 345.4
+ZZC up 4693 card.40 up 0.000 step 0.000 toHold 332.1
+ZZT up 4694 on-the-way | idle.0 since 4664 | hold mm 513.0 821.9 141.9 | cards drawn 52 near 0 his 5 his-within-400 5
+ZZC up 4694 card.8 up 0.000 step 0.000 toHold 374.5
+ZZC up 4694 card.31 up 0.000 step 0.000 toHold 390.1
+ZZC up 4694 card.32 up 0.000 step 0.000 toHold 359.5
+ZZC up 4694 card.39 up 0.000 step 0.000 toHold 345.4
+ZZC up 4694 card.40 up 0.000 step 0.000 toHold 332.1
+ZZT up 4695 on-the-way | idle.0 since 4664 | hold mm 513.0 821.9 141.9 | cards drawn 52 near 0 his 5 his-within-400 5
+ZZC up 4695 card.8 up 0.000 step 0.000 toHold 374.5
+ZZC up 4695 card.31 up 0.000 step 0.000 toHold 390.1
+ZZC up 4695 card.32 up 0.000 step 0.000 toHold 359.5
+ZZC up 4695 card.39 up 0.000 step 0.000 toHold 345.4
+ZZC up 4695 card.40 up 0.000 step 0.000 toHold 332.1
+ZZT up 4696 on-the-way | idle.0 since 4664 | hold mm 513.0 821.4 141.9 | cards drawn 52 near 0 his 5 his-within-400 5
+ZZC up 4696 card.8 up 0.000 step 0.000 toHold 374.4
+ZZC up 4696 card.31 up 0.000 step 0.000 toHold 390.0
+ZZC up 4696 card.32 up 0.000 step 0.000 toHold 359.4
+ZZC up 4696 card.39 up 0.000 step 0.000 toHold 345.3
+ZZC up 4696 card.40 up 0.000 step 0.000 toHold 331.9
+ZZT up 4697 on-the-way | idle.0 since 4664 | hold mm 513.0 821.4 141.9 | cards drawn 52 near 0 his 5 his-within-400 5
+ZZC up 4697 card.8 up 0.000 step 0.000 toHold 374.4
+ZZC up 4697 card.31 up 0.000 step 0.000 toHold 390.0
+ZZC up 4697 card.32 up 0.000 step 0.000 toHold 359.4
+ZZC up 4697 card.39 up 0.000 step 0.000 toHold 345.3
+ZZC up 4697 card.40 up 0.000 step 0.000 toHold 331.9
+ZZT up 4698 on-the-way | idle.0 since 4664 | hold mm 513.0 821.4 141.9 | cards drawn 52 near 0 his 5 his-within-400 5
+ZZC up 4698 card.8 up 0.000 step 0.000 toHold 374.4
+ZZC up 4698 card.31 up 0.000 step 0.000 toHold 390.0
+ZZC up 4698 card.32 up 0.000 step 0.000 toHold 359.4
+ZZC up 4698 card.39 up 0.000 step 0.000 toHold 345.3
+ZZC up 4698 card.40 up 0.000 step 0.000 toHold 331.9
+ZZT up 4699 on-the-way | idle.0 since 4664 | hold mm 513.0 821.4 141.9 | cards drawn 52 near 2 his 5 his-within-400 5
+ZZC up 4699 card.8 up 0.111 step 57.166 toHold 321.8
+ZZC up 4699 card.31 up 0.111 step 59.720 toHold 334.9
+ZZC up 4699 card.32 up 0.111 step 54.259 toHold 309.6
+ZZC up 4699 card.39 up 0.111 step 51.236 toHold 298.3
+ZZC up 4699 card.40 up 0.111 step 48.153 toHold 287.9
+ZZT up 4700 on-the-way | idle.0 since 4664 | hold mm 513.0 820.9 141.9 | cards drawn 52 near 2 his 5 his-within-400 5
+ZZC up 4700 card.8 up 0.111 step 0.068 toHold 321.7
+ZZC up 4700 card.31 up 0.111 step 0.064 toHold 334.8
+ZZC up 4700 card.32 up 0.111 step 0.077 toHold 309.5
+ZZC up 4700 card.39 up 0.111 step 0.078 toHold 298.2
+ZZC up 4700 card.40 up 0.111 step 0.077 toHold 287.8
+ZZT up 4701 on-the-way | idle.0 since 4664 | hold mm 513.0 820.9 141.9 | cards drawn 52 near 5 his 5 his-within-400 5
+ZZC up 4701 card.8 up 0.222 step 57.285 toHold 271.0
+ZZC up 4701 card.31 up 0.222 step 59.700 toHold 281.6
+ZZC up 4701 card.32 up 0.222 step 54.553 toHold 261.5
+ZZC up 4701 card.39 up 0.222 step 51.719 toHold 252.9
+ZZC up 4701 card.40 up 0.222 step 48.834 toHold 245.2
+ZZT up 4702 on-the-way | idle.0 since 4664 | hold mm 513.0 820.9 141.9 | cards drawn 52 near 5 his 5 his-within-400 5
+ZZC up 4702 card.8 up 0.333 step 57.285 toHold 223.6
+ZZC up 4702 card.31 up 0.333 step 59.700 toHold 231.6
+ZZC up 4702 card.32 up 0.333 step 54.553 toHold 216.5
+ZZC up 4702 card.39 up 0.333 step 51.719 toHold 210.5
+ZZC up 4702 card.40 up 0.333 step 48.833 toHold 205.4
+ZZT up 4703 on-the-way | idle.0 since 4664 | hold mm 513.0 820.9 141.9 | cards drawn 52 near 5 his 5 his-within-400 5
+ZZC up 4703 card.8 up 0.444 step 57.285 toHold 181.8
+ZZC up 4703 card.31 up 0.444 step 59.700 toHold 187.4
+ZZC up 4703 card.32 up 0.444 step 54.553 toHold 177.0
+ZZC up 4703 card.39 up 0.444 step 51.719 toHold 173.3
+ZZC up 4703 card.40 up 0.444 step 48.834 toHold 170.4
+ZZT up 4704 on-the-way | idle.0 since 4664 | hold mm 513.0 820.4 141.9 | cards drawn 52 near 5 his 5 his-within-400 5
+ZZC up 4704 card.8 up 0.444 step 0.277 toHold 181.8
+ZZC up 4704 card.31 up 0.444 step 0.259 toHold 187.4
+ZZC up 4704 card.32 up 0.444 step 0.313 toHold 177.0
+ZZC up 4704 card.39 up 0.444 step 0.320 toHold 173.3
+ZZC up 4704 card.40 up 0.444 step 0.315 toHold 170.4
+ZZT up 4705 on-the-way | idle.0 since 4664 | hold mm 513.0 820.4 141.9 | cards drawn 52 near 5 his 5 his-within-400 5
+ZZC up 4705 card.8 up 0.556 step 57.257 toHold 150.7
+ZZC up 4705 card.31 up 0.556 step 59.680 toHold 154.0
+ZZC up 4705 card.32 up 0.556 step 54.521 toHold 147.5
+ZZC up 4705 card.39 up 0.556 step 51.686 toHold 145.3
+ZZC up 4705 card.40 up 0.556 step 48.799 toHold 143.7
+ZZT up 4706 on-the-way | idle.0 since 4664 | hold mm 513.0 820.4 141.9 | cards drawn 52 near 5 his 5 his-within-400 5
+ZZC up 4706 card.8 up 0.667 step 57.231 toHold 136.8
+ZZC up 4706 card.31 up 0.667 step 59.667 toHold 139.0
+ZZC up 4706 card.32 up 0.667 step 54.496 toHold 133.9
+ZZC up 4706 card.39 up 0.667 step 51.667 toHold 131.8
+ZZC up 4706 card.40 up 0.667 step 48.789 toHold 130.2
+ZZT up 4707 on-the-way | idle.0 since 4664 | hold mm 513.0 820.4 141.9 | cards drawn 52 near 5 his 5 his-within-400 5
+ZZC up 4707 card.8 up 0.778 step 56.478 toHold 123.8
+ZZC up 4707 card.31 up 0.778 step 58.798 toHold 125.9
+ZZC up 4707 card.32 up 0.778 step 53.849 toHold 121.3
+ZZC up 4707 card.39 up 0.778 step 51.113 toHold 119.8
+ZZC up 4707 card.40 up 0.778 step 48.316 toHold 118.8
+ZZT up 4708 on-the-way | idle.0 since 4664 | hold mm 513.0 819.9 141.9 | cards drawn 52 near 5 his 5 his-within-400 5
+ZZC up 4708 card.8 up 0.778 step 0.461 toHold 123.8
+ZZC up 4708 card.31 up 0.778 step 0.317 toHold 125.9
+ZZC up 4708 card.32 up 0.778 step 0.517 toHold 121.3
+ZZC up 4708 card.39 up 0.778 step 0.527 toHold 119.8
+ZZC up 4708 card.40 up 0.778 step 0.522 toHold 118.8
+ZZT up 4709 on-the-way | idle.0 since 4664 | hold mm 513.0 819.9 141.9 | cards drawn 52 near 5 his 5 his-within-400 5
+ZZC up 4709 card.8 up 0.889 step 56.451 toHold 104.0
+ZZC up 4709 card.31 up 0.889 step 58.779 toHold 104.9
+ZZC up 4709 card.32 up 0.889 step 53.818 toHold 103.3
+ZZC up 4709 card.39 up 0.889 step 51.080 toHold 103.3
+ZZC up 4709 card.40 up 0.889 step 48.282 toHold 103.7
+ZZT up 4710 in-hand | idle.0 since 4664 | hold mm 513.0 819.9 141.9 | cards drawn 52 near 5 his 5 his-within-400 5
+ZZC up 4710 card.8 up 1.000 step 37.357 toHold 69.3
+ZZC up 4710 card.31 up 1.000 step 40.600 toHold 70.8
+ZZC up 4710 card.32 up 1.000 step 36.465 toHold 68.0
+ZZC up 4710 card.39 up 1.000 step 37.802 toHold 67.1
+ZZC up 4710 card.40 up 1.000 step 40.391 toHold 66.5
+ZZJ up 4710 in-hand index1 card.40 seat Donnie in 10 one-side 1 (2.818) other-side 9 (11.895) THROUGH depth 2.818
+ZZR up 4710 index1 card.40 joint 3.318 from its plane | in 10 its side 1 other side 9
+ZZJ up 4710 in-hand palm card.8 seat Donnie in 28 one-side 11 (74.534) other-side 17 (56.582) THROUGH depth 56.582
+ZZJ up 4710 in-hand palm card.31 seat Donnie in 29 one-side 11 (75.134) other-side 18 (55.982) THROUGH depth 55.982
+ZZJ up 4710 in-hand palm card.32 seat Donnie in 24 one-side 9 (73.934) other-side 15 (57.182) THROUGH depth 57.182
+ZZJ up 4710 in-hand palm card.39 seat Donnie in 25 one-side 6 (69.441) other-side 19 (57.782) THROUGH depth 57.782
+ZZJ up 4710 in-hand palm card.40 seat Donnie in 19 one-side 6 (45.452) other-side 13 (51.991) THROUGH depth 45.452
+ZZR up 4710 palm card.31 joint 43.266 from its plane | in 29 its side 11 other side 18
+ZZT up 4711 in-hand | idle.0 since 4664 | hold mm 513.0 819.9 141.9 | cards drawn 52 near 5 his 5 his-within-400 5
+ZZC up 4711 card.8 up 1.000 step 0.000 toHold 69.3
+ZZC up 4711 card.31 up 1.000 step 0.000 toHold 70.8
+ZZC up 4711 card.32 up 1.000 step 0.000 toHold 68.0
+ZZC up 4711 card.39 up 1.000 step 0.000 toHold 67.1
+ZZC up 4711 card.40 up 1.000 step 0.000 toHold 66.5
+ZZJ up 4711 in-hand index1 card.40 seat Donnie in 10 one-side 1 (2.818) other-side 9 (11.895) THROUGH depth 2.818
+ZZR up 4711 index1 card.40 joint 3.318 from its plane | in 10 its side 1 other side 9
+ZZJ up 4711 in-hand palm card.8 seat Donnie in 28 one-side 11 (74.535) other-side 17 (56.582) THROUGH depth 56.582
+ZZJ up 4711 in-hand palm card.31 seat Donnie in 29 one-side 11 (75.134) other-side 18 (55.982) THROUGH depth 55.982
+ZZJ up 4711 in-hand palm card.32 seat Donnie in 24 one-side 9 (73.934) other-side 15 (57.182) THROUGH depth 57.182
+ZZJ up 4711 in-hand palm card.39 seat Donnie in 25 one-side 6 (69.441) other-side 19 (57.782) THROUGH depth 57.782
+ZZJ up 4711 in-hand palm card.40 seat Donnie in 19 one-side 6 (45.452) other-side 13 (51.991) THROUGH depth 45.452
+ZZR up 4711 palm card.31 joint 43.266 from its plane | in 29 its side 11 other side 18
+ZZT up 4712 in-hand | idle.0 since 4664 | hold mm 513.0 819.3 141.9 | cards drawn 52 near 5 his 5 his-within-400 5
+ZZC up 4712 card.8 up 1.000 step 0.522 toHold 69.3
+ZZC up 4712 card.31 up 1.000 step 0.522 toHold 70.8
+ZZC up 4712 card.32 up 1.000 step 0.522 toHold 68.0
+ZZC up 4712 card.39 up 1.000 step 0.522 toHold 67.1
+ZZC up 4712 card.40 up 1.000 step 0.522 toHold 66.5
+ZZJ up 4712 in-hand index1 card.40 seat Donnie in 10 one-side 1 (2.818) other-side 9 (11.895) THROUGH depth 2.818
+ZZR up 4712 index1 card.40 joint 3.318 from its plane | in 10 its side 1 other side 9
+ZZJ up 4712 in-hand palm card.8 seat Donnie in 28 one-side 11 (74.535) other-side 17 (56.582) THROUGH depth 56.582
+ZZJ up 4712 in-hand palm card.31 seat Donnie in 29 one-side 11 (75.134) other-side 18 (55.982) THROUGH depth 55.982
+ZZJ up 4712 in-hand palm card.32 seat Donnie in 24 one-side 9 (73.934) other-side 15 (57.182) THROUGH depth 57.182
+ZZJ up 4712 in-hand palm card.39 seat Donnie in 25 one-side 6 (69.441) other-side 19 (57.782) THROUGH depth 57.782
+ZZJ up 4712 in-hand palm card.40 seat Donnie in 19 one-side 6 (45.452) other-side 13 (51.991) THROUGH depth 45.452
+ZZR up 4712 palm card.31 joint 43.266 from its plane | in 29 its side 11 other side 18
+ZZT down 5958 in-hand | idle.0 since 5500 | hold mm 513.0 815.2 141.9 | cards drawn 52 near 5 his 5 his-within-400 5
+ZZC down 5958 card.8 up 1.000 step 0.000 toHold 69.3
+ZZC down 5958 card.31 up 1.000 step 0.000 toHold 70.8
+ZZC down 5958 card.32 up 1.000 step 0.000 toHold 68.0
+ZZC down 5958 card.39 up 1.000 step 0.000 toHold 67.1
+ZZC down 5958 card.40 up 1.000 step 0.000 toHold 66.5
+ZZJ down 5958 in-hand index1 card.40 seat Donnie in 10 one-side 1 (2.818) other-side 9 (11.895) THROUGH depth 2.818
+ZZR down 5958 index1 card.40 joint 3.318 from its plane | in 10 its side 1 other side 9
+ZZJ down 5958 in-hand palm card.8 seat Donnie in 28 one-side 11 (74.535) other-side 17 (56.582) THROUGH depth 56.582
+ZZJ down 5958 in-hand palm card.31 seat Donnie in 29 one-side 11 (75.134) other-side 18 (55.982) THROUGH depth 55.982
+ZZJ down 5958 in-hand palm card.32 seat Donnie in 24 one-side 9 (73.934) other-side 15 (57.182) THROUGH depth 57.182
+ZZJ down 5958 in-hand palm card.39 seat Donnie in 25 one-side 6 (69.441) other-side 19 (57.782) THROUGH depth 57.782
+ZZJ down 5958 in-hand palm card.40 seat Donnie in 19 one-side 6 (45.452) other-side 13 (51.991) THROUGH depth 45.452
+ZZR down 5958 palm card.31 joint 43.266 from its plane | in 29 its side 11 other side 18
+ZZT down 5959 in-hand | idle.0 since 5500 | hold mm 513.0 815.2 141.9 | cards drawn 52 near 5 his 5 his-within-400 5
+ZZC down 5959 card.8 up 1.000 step 0.000 toHold 69.3
+ZZC down 5959 card.31 up 1.000 step 0.000 toHold 70.8
+ZZC down 5959 card.32 up 1.000 step 0.000 toHold 68.0
+ZZC down 5959 card.39 up 1.000 step 0.000 toHold 67.1
+ZZC down 5959 card.40 up 1.000 step 0.000 toHold 66.5
+ZZJ down 5959 in-hand index1 card.40 seat Donnie in 10 one-side 1 (2.818) other-side 9 (11.895) THROUGH depth 2.818
+ZZR down 5959 index1 card.40 joint 3.318 from its plane | in 10 its side 1 other side 9
+ZZJ down 5959 in-hand palm card.8 seat Donnie in 28 one-side 11 (74.535) other-side 17 (56.582) THROUGH depth 56.582
+ZZJ down 5959 in-hand palm card.31 seat Donnie in 29 one-side 11 (75.134) other-side 18 (55.982) THROUGH depth 55.982
+ZZJ down 5959 in-hand palm card.32 seat Donnie in 24 one-side 9 (73.934) other-side 15 (57.182) THROUGH depth 57.182
+ZZJ down 5959 in-hand palm card.39 seat Donnie in 25 one-side 6 (69.441) other-side 19 (57.782) THROUGH depth 57.782
+ZZJ down 5959 in-hand palm card.40 seat Donnie in 19 one-side 6 (45.452) other-side 13 (51.991) THROUGH depth 45.452
+ZZR down 5959 palm card.31 joint 43.266 from its plane | in 29 its side 11 other side 18
+ZZT down 5960 in-hand | idle.0 since 5500 | hold mm 513.0 815.0 141.9 | cards drawn 52 near 5 his 5 his-within-400 5
+ZZC down 5960 card.8 up 1.000 step 0.126 toHold 69.3
+ZZC down 5960 card.31 up 1.000 step 0.126 toHold 70.8
+ZZC down 5960 card.32 up 1.000 step 0.126 toHold 68.0
+ZZC down 5960 card.39 up 1.000 step 0.126 toHold 67.1
+ZZC down 5960 card.40 up 1.000 step 0.126 toHold 66.5
+ZZJ down 5960 in-hand index1 card.40 seat Donnie in 10 one-side 1 (2.818) other-side 9 (11.895) THROUGH depth 2.818
+ZZR down 5960 index1 card.40 joint 3.318 from its plane | in 10 its side 1 other side 9
+ZZJ down 5960 in-hand palm card.8 seat Donnie in 28 one-side 11 (74.535) other-side 17 (56.582) THROUGH depth 56.582
+ZZJ down 5960 in-hand palm card.31 seat Donnie in 29 one-side 11 (75.134) other-side 18 (55.982) THROUGH depth 55.982
+ZZJ down 5960 in-hand palm card.32 seat Donnie in 24 one-side 9 (73.934) other-side 15 (57.182) THROUGH depth 57.182
+ZZJ down 5960 in-hand palm card.39 seat Donnie in 25 one-side 6 (69.441) other-side 19 (57.782) THROUGH depth 57.782
+ZZJ down 5960 in-hand palm card.40 seat Donnie in 19 one-side 6 (45.452) other-side 13 (51.991) THROUGH depth 45.452
+ZZR down 5960 palm card.31 joint 43.266 from its plane | in 29 its side 11 other side 18
+ZZT down 5961 in-hand | idle.0 since 5500 | hold mm 513.0 815.0 141.9 | cards drawn 52 near 5 his 5 his-within-400 5
+ZZC down 5961 card.8 up 1.000 step 0.000 toHold 69.3
+ZZC down 5961 card.31 up 1.000 step 0.000 toHold 70.8
+ZZC down 5961 card.32 up 1.000 step 0.000 toHold 68.0
+ZZC down 5961 card.39 up 1.000 step 0.000 toHold 67.1
+ZZC down 5961 card.40 up 1.000 step 0.000 toHold 66.5
+ZZJ down 5961 in-hand index1 card.40 seat Donnie in 10 one-side 1 (2.818) other-side 9 (11.895) THROUGH depth 2.818
+ZZR down 5961 index1 card.40 joint 3.318 from its plane | in 10 its side 1 other side 9
+ZZJ down 5961 in-hand palm card.8 seat Donnie in 28 one-side 11 (74.535) other-side 17 (56.582) THROUGH depth 56.582
+ZZJ down 5961 in-hand palm card.31 seat Donnie in 29 one-side 11 (75.134) other-side 18 (55.982) THROUGH depth 55.982
+ZZJ down 5961 in-hand palm card.32 seat Donnie in 24 one-side 9 (73.934) other-side 15 (57.182) THROUGH depth 57.182
+ZZJ down 5961 in-hand palm card.39 seat Donnie in 25 one-side 6 (69.441) other-side 19 (57.782) THROUGH depth 57.782
+ZZJ down 5961 in-hand palm card.40 seat Donnie in 19 one-side 6 (45.452) other-side 13 (51.991) THROUGH depth 45.452
+ZZR down 5961 palm card.31 joint 43.266 from its plane | in 29 its side 11 other side 18
+ZZT down 5962 in-hand | idle.0 since 5500 | hold mm 513.0 815.0 141.9 | cards drawn 52 near 5 his 5 his-within-400 5
+ZZC down 5962 card.8 up 1.000 step 0.000 toHold 69.3
+ZZC down 5962 card.31 up 1.000 step 0.000 toHold 70.8
+ZZC down 5962 card.32 up 1.000 step 0.000 toHold 68.0
+ZZC down 5962 card.39 up 1.000 step 0.000 toHold 67.1
+ZZC down 5962 card.40 up 1.000 step 0.000 toHold 66.5
+ZZJ down 5962 in-hand index1 card.40 seat Donnie in 10 one-side 1 (2.818) other-side 9 (11.895) THROUGH depth 2.818
+ZZR down 5962 index1 card.40 joint 3.318 from its plane | in 10 its side 1 other side 9
+ZZJ down 5962 in-hand palm card.8 seat Donnie in 28 one-side 11 (74.535) other-side 17 (56.582) THROUGH depth 56.582
+ZZJ down 5962 in-hand palm card.31 seat Donnie in 29 one-side 11 (75.134) other-side 18 (55.982) THROUGH depth 55.982
+ZZJ down 5962 in-hand palm card.32 seat Donnie in 24 one-side 9 (73.934) other-side 15 (57.182) THROUGH depth 57.182
+ZZJ down 5962 in-hand palm card.39 seat Donnie in 25 one-side 6 (69.441) other-side 19 (57.782) THROUGH depth 57.782
+ZZJ down 5962 in-hand palm card.40 seat Donnie in 19 one-side 6 (45.452) other-side 13 (51.991) THROUGH depth 45.452
+ZZR down 5962 palm card.31 joint 43.266 from its plane | in 29 its side 11 other side 18
+ZZT down 5963 in-hand | idle.0 since 5500 | hold mm 513.0 815.0 141.9 | cards drawn 52 near 5 his 5 his-within-400 5
+ZZC down 5963 card.8 up 1.000 step 0.000 toHold 69.3
+ZZC down 5963 card.31 up 1.000 step 0.000 toHold 70.8
+ZZC down 5963 card.32 up 1.000 step 0.000 toHold 68.0
+ZZC down 5963 card.39 up 1.000 step 0.000 toHold 67.1
+ZZC down 5963 card.40 up 1.000 step 0.000 toHold 66.5
+ZZJ down 5963 in-hand index1 card.40 seat Donnie in 10 one-side 1 (2.818) other-side 9 (11.895) THROUGH depth 2.818
+ZZR down 5963 index1 card.40 joint 3.318 from its plane | in 10 its side 1 other side 9
+ZZJ down 5963 in-hand palm card.8 seat Donnie in 28 one-side 11 (74.535) other-side 17 (56.582) THROUGH depth 56.582
+ZZJ down 5963 in-hand palm card.31 seat Donnie in 29 one-side 11 (75.134) other-side 18 (55.982) THROUGH depth 55.982
+ZZJ down 5963 in-hand palm card.32 seat Donnie in 24 one-side 9 (73.934) other-side 15 (57.182) THROUGH depth 57.182
+ZZJ down 5963 in-hand palm card.39 seat Donnie in 25 one-side 6 (69.441) other-side 19 (57.782) THROUGH depth 57.782
+ZZJ down 5963 in-hand palm card.40 seat Donnie in 19 one-side 6 (45.452) other-side 13 (51.991) THROUGH depth 45.452
+ZZR down 5963 palm card.31 joint 43.266 from its plane | in 29 its side 11 other side 18
+ZZT down 5964 in-hand | ask for cards.1 since 5964 | hold mm 513.0 815.0 141.9 | cards drawn 52 near 5 his 5 his-within-400 4
+ZZC down 5964 card.14 up 0.000 step 0.000 toHold 745.5
+ZZC down 5964 card.31 up 1.000 step 0.073 toHold 70.8
+ZZC down 5964 card.32 up 1.000 step 0.073 toHold 68.0
+ZZC down 5964 card.39 up 1.000 step 0.073 toHold 67.1
+ZZC down 5964 card.40 up 1.000 step 0.073 toHold 66.5
+ZZJ down 5964 in-hand index1 card.40 seat Donnie in 10 one-side 1 (2.818) other-side 9 (11.895) THROUGH depth 2.818
+ZZR down 5964 index1 card.40 joint 3.318 from its plane | in 10 its side 1 other side 9
+ZZJ down 5964 in-hand middle1 card.8 seat  in 26 one-side 8 (12.843) other-side 18 (16.804) THROUGH depth 12.843
+ZZR down 5964 middle1 card.8 joint 1.981 from its plane | in 26 its side 18 other side 8
+ZZJ down 5964 in-hand palm card.8 seat  in 35 one-side 17 (91.248) other-side 18 (37.860) THROUGH depth 37.860
+ZZJ down 5964 in-hand palm card.31 seat Donnie in 29 one-side 11 (75.134) other-side 18 (55.982) THROUGH depth 55.982
+ZZJ down 5964 in-hand palm card.32 seat Donnie in 24 one-side 9 (73.934) other-side 15 (57.182) THROUGH depth 57.182
+ZZJ down 5964 in-hand palm card.39 seat Donnie in 25 one-side 6 (69.441) other-side 19 (57.782) THROUGH depth 57.782
+ZZJ down 5964 in-hand palm card.40 seat Donnie in 19 one-side 6 (45.452) other-side 13 (51.991) THROUGH depth 45.452
+ZZR down 5964 palm card.31 joint 43.266 from its plane | in 29 its side 11 other side 18
+ZZT down 5965 on-the-way | ask for cards.1 since 5964 | hold mm 513.0 815.0 141.9 | cards drawn 52 near 5 his 5 his-within-400 4
+ZZC down 5965 card.14 up 0.000 step 0.000 toHold 745.5
+ZZC down 5965 card.31 up 0.889 step 40.451 toHold 104.9
+ZZC down 5965 card.32 up 0.889 step 36.334 toHold 103.1
+ZZC down 5965 card.39 up 0.889 step 37.718 toHold 103.2
+ZZC down 5965 card.40 up 0.889 step 40.349 toHold 103.5
+ZZJ down 5965 on-the-way ring1 card.8 seat  in 36 one-side 26 (30.310) other-side 6 (7.347) THROUGH depth 7.347
+ZZR down 5965 ring1 card.8 joint 15.383 from its plane | in 36 its side 26 other side 6
+ZZJ down 5965 on-the-way ring2 card.8 seat  in 15 one-side 9 (21.036) other-side 6 (7.347) THROUGH depth 7.347
+ZZR down 5965 ring2 card.8 joint 6.844 from its plane | in 15 its side 9 other side 6
+ZZJ down 5965 on-the-way pinky1 card.8 seat  in 4 one-side 2 (13.351) other-side 2 (4.089) THROUGH depth 4.089
+ZZJ down 5965 on-the-way pinky2 card.8 seat  in 7 one-side 5 (19.243) other-side 2 (4.089) THROUGH depth 4.089
+ZZT down 5966 on-the-way | ask for cards.1 since 5964 | hold mm 513.0 815.0 141.9 | cards drawn 52 near 5 his 5 his-within-400 4
+ZZC down 5966 card.14 up 0.000 step 0.000 toHold 745.5
+ZZC down 5966 card.31 up 0.778 step 58.593 toHold 126.0
+ZZC down 5966 card.32 up 0.778 step 53.537 toHold 121.0
+ZZC down 5966 card.39 up 0.778 step 50.780 toHold 119.6
+ZZC down 5966 card.40 up 0.778 step 47.969 toHold 118.6
+ZZT down 5967 on-the-way | ask for cards.1 since 5964 | hold mm 513.0 815.0 141.9 | cards drawn 52 near 5 his 5 his-within-400 4
+ZZC down 5967 card.14 up 0.000 step 0.000 toHold 745.5
+ZZC down 5967 card.31 up 0.667 step 58.593 toHold 139.1
+ZZC down 5967 card.32 up 0.667 step 53.537 toHold 133.5
+ZZC down 5967 card.39 up 0.667 step 50.780 toHold 131.5
+ZZC down 5967 card.40 up 0.667 step 47.969 toHold 130.0
+ZZT down 5968 on-the-way | ask for cards.1 since 5964 | hold mm 501.0 811.6 133.8 | cards drawn 52 near 5 his 5 his-within-400 4
+ZZC down 5968 card.14 up 0.000 step 0.000 toHold 731.0
+ZZC down 5968 card.31 up 0.667 step 13.126 toHold 138.7
+ZZC down 5968 card.32 up 0.667 step 10.754 toHold 132.4
+ZZC down 5968 card.39 up 0.667 step 10.823 toHold 130.4
+ZZC down 5968 card.40 up 0.667 step 10.967 toHold 129.0
+ZZT down 5969 on-the-way | ask for cards.1 since 5964 | hold mm 501.0 811.6 133.8 | cards drawn 52 near 5 his 5 his-within-400 4
+ZZC down 5969 card.14 up 0.000 step 0.000 toHold 731.0
+ZZC down 5969 card.31 up 0.556 step 57.988 toHold 151.1
+ZZC down 5969 card.32 up 0.556 step 52.559 toHold 144.1
+ZZC down 5969 card.39 up 0.556 step 49.694 toHold 142.0
+ZZC down 5969 card.40 up 0.556 step 46.804 toHold 140.5
+ZZT down 5970 on-the-way | ask for cards.1 since 5964 | hold mm 501.0 811.6 133.8 | cards drawn 52 near 5 his 5 his-within-400 4
+ZZC down 5970 card.14 up 0.000 step 0.000 toHold 731.0
+ZZC down 5970 card.31 up 0.444 step 58.044 toHold 181.1
+ZZC down 5970 card.32 up 0.444 step 52.630 toHold 170.7
+ZZC down 5970 card.39 up 0.444 step 49.752 toHold 167.1
+ZZC down 5970 card.40 up 0.444 step 46.843 toHold 164.2
+ZZT down 5971 on-the-way | ask for cards.1 since 5964 | hold mm 501.0 811.6 133.8 | cards drawn 52 near 5 his 5 his-within-400 4
+ZZC down 5971 card.14 up 0.000 step 0.000 toHold 731.0
+ZZC down 5971 card.31 up 0.333 step 58.044 toHold 222.5
+ZZC down 5971 card.32 up 0.333 step 52.630 toHold 207.4
+ZZC down 5971 card.39 up 0.333 step 49.752 toHold 201.5
+ZZC down 5971 card.40 up 0.333 step 46.843 toHold 196.4
+ZZT down 5972 on-the-way | ask for cards.1 since 5964 | hold mm 470.0 802.4 113.2 | cards drawn 52 near 5 his 5 his-within-400 4
+ZZC down 5972 card.14 up 0.000 step 0.000 toHold 693.6
+ZZC down 5972 card.31 up 0.333 step 21.762 toHold 200.0
+ZZC down 5972 card.32 up 0.333 step 14.713 toHold 185.6
+ZZC down 5972 card.39 up 0.333 step 14.837 toHold 180.0
+ZZC down 5972 card.40 up 0.333 step 15.100 toHold 175.1
+ZZT down 5973 on-the-way | ask for cards.1 since 5964 | hold mm 470.0 802.4 113.2 | cards drawn 52 near 4 his 5 his-within-400 4
+ZZC down 5973 card.14 up 0.000 step 0.000 toHold 693.6
+ZZC down 5973 card.31 up 0.222 step 54.386 toHold 242.2
+ZZC down 5973 card.32 up 0.222 step 48.559 toHold 222.3
+ZZC down 5973 card.39 up 0.222 step 45.614 toHold 213.8
+ZZC down 5973 card.40 up 0.222 step 42.678 toHold 206.1
+ZZT down 5974 on-the-way | ask for cards.1 since 5964 | hold mm 470.0 802.4 113.2 | cards drawn 52 near 4 his 5 his-within-400 4
+ZZC down 5974 card.14 up 0.000 step 0.000 toHold 693.6
+ZZC down 5974 card.31 up 0.111 step 54.386 toHold 288.5
+ZZC down 5974 card.32 up 0.111 step 48.559 toHold 262.8
+ZZC down 5974 card.39 up 0.111 step 45.614 toHold 251.3
+ZZC down 5974 card.40 up 0.111 step 42.678 toHold 240.7
+ZZT down 5975 on-the-way | ask for cards.1 since 5964 | hold mm 470.0 802.4 113.2 | cards drawn 52 near 2 his 5 his-within-400 4
+ZZC down 5975 card.14 up 0.000 step 0.000 toHold 693.6
+ZZC down 5975 card.31 up 0.000 step 54.386 toHold 337.2
+ZZC down 5975 card.32 up 0.000 step 48.559 toHold 305.7
+ZZC down 5975 card.39 up 0.000 step 45.614 toHold 291.2
+ZZC down 5975 card.40 up 0.000 step 42.678 toHold 277.6
+ZZT down 5976 on-the-way | ask for cards.1 since 5964 | hold mm 427.1 788.7 86.2 | cards drawn 52 near 4 his 5 his-within-400 4
+ZZC down 5976 card.14 up 0.000 step 0.000 toHold 643.1
+ZZC down 5976 card.31 up 0.000 step 0.000 toHold 287.5
+ZZC down 5976 card.32 up 0.000 step 0.000 toHold 254.6
+ZZC down 5976 card.39 up 0.000 step 0.000 toHold 239.4
+ZZC down 5976 card.40 up 0.000 step 0.000 toHold 225.4
+ZZT down 5977 on-the-way | ask for cards.1 since 5964 | hold mm 427.1 788.7 86.2 | cards drawn 52 near 4 his 5 his-within-400 4
+ZZC down 5977 card.14 up 0.000 step 0.000 toHold 643.1
+ZZC down 5977 card.31 up 0.000 step 0.000 toHold 287.5
+ZZC down 5977 card.32 up 0.000 step 0.600 toHold 254.4
+ZZC down 5977 card.39 up 0.000 step 0.900 toHold 239.2
+ZZC down 5977 card.40 up 0.000 step 1.200 toHold 225.1
+ZZT down 5978 on-the-way | ask for cards.1 since 5964 | hold mm 427.1 788.7 86.2 | cards drawn 52 near 4 his 5 his-within-400 4
+ZZC down 5978 card.14 up 0.000 step 0.000 toHold 643.1
+ZZC down 5978 card.31 up 0.000 step 0.000 toHold 287.5
+ZZC down 5978 card.32 up 0.000 step 0.600 toHold 254.6
+ZZC down 5978 card.39 up 0.000 step 0.000 toHold 239.2
+ZZC down 5978 card.40 up 0.000 step 0.000 toHold 225.1
+ZZK PASS B went to tick 5978; ticks drawn 5978; after 14.9 s
+ZZS up S 4699: ticks in hand 3, on the way 18
+ZZS up joints through a card ON THE WAY: 0 pairs, deepest none: none
+ZZS up palm through a card ON THE WAY: 0 pairs, deepest none: none
+ZZS up joints through a card IN HIS HAND: 3 pairs, deepest 2.818
+ZZS up palm through a card IN HIS HAND: 15 pairs, deepest 57.782
+ZZS up lines by the second rule: 6: 4710 index1 card.40; 4710 palm card.31; 4711 index1 card.40; 4711 palm card.31; 4712 index1 card.40; 4712 palm card.31
+ZZS up any part through a card: 18
+ZZS up largest step of a card of his: 59.720 mm at 4699 card.31; steps over 60 mm 0; largest dot of two axes of a near card 3.3e-8
+ZZS down S 5965: ticks in hand 7, on the way 14
+ZZS down joints through a card ON THE WAY: 4 pairs, deepest 7.347: 5965 ring1 card.8 7.347; 5965 ring2 card.8 7.347; 5965 pinky1 card.8 4.089; 5965 pinky2 card.8 4.089
+ZZS down palm through a card ON THE WAY: 0 pairs, deepest none: none
+ZZS down joints through a card IN HIS HAND: 8 pairs, deepest 12.843
+ZZS down palm through a card IN HIS HAND: 35 pairs, deepest 57.782
+ZZS down lines by the second rule: 17: 5958 index1 card.40; 5958 palm card.31; 5959 index1 card.40; 5959 palm card.31; 5960 index1 card.40; 5960 palm card.31; 5961 index1 card.40; 5961 palm card.31; 5962 index1 card.40; 5962 palm card.31; 5963 index1 card.40; 5963 palm card.31; 5964 index1 card.40; 5964 middle1 card.8; 5964 palm card.31; 5965 ring1 card.8; 5965 ring2 card.8
+ZZS down any part through a card: 47
+ZZS down largest step of a card of his: 58.593 mm at 5966 card.31; steps over 60 mm 0; largest dot of two axes of a near card 4.3e-8
+ZZK END after 14.9 s
+
+ ✓ |unit| tests/zz_castjoint.test.ts (1 test) 14863ms
+     ✓ prints a man's two first ways  14861ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  11:52:31
+   Duration  17.42s (transform 2.01s, setup 0ms, import 2.39s, tests 14.86s, environment 0ms)
+
+exit 0 seconds 18.33; / free 1855 MB; END 4:52:49 AM; available 7442 MB
