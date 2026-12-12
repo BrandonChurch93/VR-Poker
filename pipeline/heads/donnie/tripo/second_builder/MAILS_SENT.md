@@ -377,3 +377,13 @@ Smile rows out (b6437/b6729_shapes_in_the_frames_of_more_with_the_smile...json):
 Why: NOT READ. Nothing MET.
 Next: these rows in one table from my records, then the papers' state. Mail 9:53 PM.
 SENT 9:27 PM MT Dec 11 (the words above, 122 by wc -w).
+
+## Mail of 9:53 PM MT Dec 11 (143 words; NOT YET SENT)
+
+Clock 9:53 PM MT. Disk / 3048 MB. Tip e506e0772. No head file changed; nothing made, drawn or offered.
+MISSES: forecasts fallen 105 of 432; 4 not judged. New: FB1. My found line (b) was too narrow: "either alone nearly none" held only on sets of the five row shapes and visemes alone. In the files' own frames the smile on with NO viseme holds 6,038 further-off point-frames (b6437/b6729_frames_by_the_smiles_weight...json).
+Found, read against his records by content (none names the scratch); scratch 13409779 NOT FITTED:
+Same file: smile byte 0: 0 of 14,475 frames hold 15+ further off; smile 65-128 with viseme 65+: 2,050 of 2,571.
+b6437/b6729_one_table...nine_rows...md, arithmetic, no file made: smile rows alone 7,044,284 points over 10, 2,472 frames 15+; cheekSquint rows alone 7,889,698, 345.
+Why: NOT READ. Nothing MET.
+Next: which shapes stand in those 2,768 frames, by file. Mail 10:18 PM.
