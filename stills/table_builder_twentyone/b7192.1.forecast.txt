@@ -1,0 +1,57 @@
+B7192 (1): FORECAST, WRITTEN AND PUSHED BEFORE ANY START
+The table's second builder, 1:44 PM MT, Dec 12, 2026 (clock read).
+Every number here is a FORECAST, mine, unless marked. NOT CAST
+by the first table. Headset: UNKNOWN against every number.
+
+GUARD FIRST (my paper stands; said in my next mail too)
+ g1. B7192 (1) says "a red at carryfan line 117 is expected by
+     your own holding". My paper says the other: (a8) has NO
+     bow; by file it cannot turn line 117 red
+     (b7175.4.forecast.txt, by file 2; my 1:17 PM mail). The
+     red at line 117 is (a)'s, (a2)'s and (a4)'s. I forecast
+     the carry fan file GREEN on (a8).
+ g2. B7192 (5) says "no start under 1,640 MB free on root;
+     stop at 1,600 MB". My paper's gates: no start under 1,640
+     MB in the AVAILABLE column of memory, stopped under 1,600
+     MB there; and no start under 2,000 MB free on /. Those
+     stand and are the runner's.
+
+WHAT: three tests of record, each alone, one at a time, nothing
+beside one, on the scratch trial (a8) 72216020 (one commit on
+the top 0743e0b4, draw.ts alone; the three test files are the
+same on the top, (a4) and (a8): git diff --quiet). In this
+order, each started whatever the one before read:
+ bash /tmp/b7192.sh carryfan    bound 68 s
+ bash /tmp/b7192.sh heldcards   bound 67 s
+ bash /tmp/b7192.sh fansteps    bound 362 s
+ each: NO_COLOR=1 npx vitest run --project unit
+ --reporter=verbose tests/table.<name>.test.ts
+The bounds are those of my earlier starts of the same files
+(b7140.sh.txt, b7114.sh.txt). No retry of a red or of a start
+cut. Gates as g2. On a red: the row's name, the check by file
+and its numbers, written and pushed; not mended; the next file
+is still started. I stop only if a start does not end by
+itself inside its bound or a gate is met.
+
+FORECAST
+ carryfan   EXIT 0, Tests 2 passed (2). 7 to 11 s by the wall.
+            Least available 6,500 to 6,800 MB.
+            (the top: 9 s, 2 passed; (a4): 8 s, 2 failed)
+ heldcards  EXIT 0, Tests 3 passed (3). 6 to 10 s.
+            Least available 6,500 to 6,800 MB.
+            ((a4): 7 s, 3 passed)
+ fansteps   EXIT 0, Tests 6 passed (6). 280 to 313 s.
+            Least available 6,450 to 6,750 MB.
+            The whole-night row: steps over 60 mm 0 for each
+            man; the largest step as on the top's print
+            (b6951.1.fansteps.0743e0b4.raw.txt), since no kept
+            card is touched: NOT sure to the letter.
+            "A card that left a hand on a path with its way
+            still on it, its turn in one tick": over 30
+            degrees 0 for each man; THE MOST 29.2 degrees,
+            tick 12149, card.15, Donnie, as on (a4)
+            (b7114.1.result.txt), 0.8 under the file's 30.
+            This is the one check I am NOT sure of; if the
+            file is red it is here.
+            A card's turn on a way, the most 26.0, Vince.
+ / free: less by 0 to 15 MB over the three.
