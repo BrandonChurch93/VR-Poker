@@ -31,8 +31,9 @@ No row fell. So the rule of B6956 (3) on a fallen part was not needed.
 
 - MEASURED: the face list the GPU holds for the head's draw is the page's index array, entry for entry (0 of 37,938 other), and
   the GLB's (0 other). This is read N1 of READS_b6956.md; it is now READ.
-- MEASURED: gl_Position of each of the 7,439 points, taken with the head's own vertex text (20,788 characters, the same text the
-  with still wrote out), the head's own buffers at the head's own places (7 attributes, 0 at other places) and the head
+- MEASURED: gl_Position of each of the 7,439 points, taken with the head's own vertex text (20,788 characters, the length of
+  the text the with still wrote out; the two texts were not set side by side, so that they are one text is STATED by the
+  drawer's lines, not MEASURED), the head's own buffers at the head's own places (7 attributes, 0 at other places) and the head
   program's own values, is the lay's corner to within 0.000035 px and 0.000101 mm at the worst point.
 - MEASURED: the faces laid from the GPU's corners with the GPU's face list give, at the four sample places of px (472, 535), the
   depths the lay gave: sample 4 is 1.129250 m on face 1545 (skin; points 1744, 1739, 6793), 20.30 mm behind the stored
