@@ -2424,3 +2424,54 @@ b6977.padskin2.v.out.txt. Nothing is called MET. Found, not mended; nothing name
    top up; the same sum on seed 3's top up, where the pads were read; why the pads are in the rail on steps 1
    to 3 (the sum is of the wrist; the file of the arms holds no finger).
 Tools: kit/notes/b6759/b6977.over.py.txt, b6977.over.out.txt. Nothing is called MET; no line of theirs changed.
+
+### 43.1 (B6988 (2)): does the reach act in a top up, and where the fingers' pose in a top up comes from. By file and by sum, no start. Six lines
+1. THE REACH DOES NOT ACT IN A TOP UP, BY FILE. It keeps a track only for a clip named in PUSH_STEPS
+   (src/scenes/men/reach.ts lines 373 and 405 to 411; src/scenes/men/pushsteps.ts lines 10 to 29 name 18 push,
+   call and raise clips and no top-up clip). With no track `apply` gives null at reach.ts lines 979 and 980 and
+   `drawnOf` gives the step back unchanged at lines 757 and 758. (`pushAfterTopUp`, line 987, acts in the push
+   that FOLLOWS a top up, not in the top up.)
+2. THE FINGERS' POSE IS THE BODY FILE'S OWN CLIP, BY FILE: src/scenes/vince/built/man.ts lines 197 and 198
+   (every bone of the body's file), 137 to 157 and 200 (the clips from the file's animations), 203 to 219
+   (`pose`: every bone from rest, then the clip's tracks of that step; the key at lines 159 to 169). In
+   public/assets/men/vince-body.rough.glb the clip vince.action.top-up-his-money.1 has tracks for hand_R and
+   all 15 finger bones of the right hand.
+3. THEN THE GOING-OVER, on the fingers as on every bone: src/scenes/men/mix.ts lines 64 to 93 (only the arm
+   bones of AHEAD_BONES, src/scenes/men/drawn.ts lines 43 to 46, are ever left out). By the lines I read nothing
+   else in `drawAt` writes a finger of the right hand on a top up: the look turns `head`, `neck` (src/faces/
+   body.ts lines 100 to 112) and `chest` (man.ts line 659), the breath lifts `chest` (lines 670, 671), the
+   reach gives null (line 1 above), and the props (line 699; src/scenes/vince/puppet/props.ts lines 173, 345,
+   360) set the fan's and the glass's own groups, no bone.
+4. BY SUM from the body's file alone (b6988.pads.py.txt: the 229 pad points skinned in python, body at his
+   seat by the files, the breath laid on), counted by rows 1 and 2, steps 1, 2, 3 of seed 3's top up:
+   (A) THE CLIP'S POSE ALONE: row 1 reads 55, 65, 8 points (7.4, 10.9, 9.2 mm under); row 2 reads 22, 65, 1.
+   (B) WITH THE GOING-OVER from idle step 0: row 1 reads 15, 77, 31 (8.8, 15.0, 12.3 mm); row 2 reads 5, 75, 6.
+   THE PRINT of 6:05 AM (MEASURED): row 1 6, 77, 26 (3.7, 15.0, 12.3 mm); row 2 0, 75, 6. Steps 0, 4, 5: 0 in
+   all three. So the clip's file alone already puts pad points in the rail on steps 1 to 3.
+5. HOW CLOSE THE SUM (B) IS TO THE PRINT: the lowest pad 742.6, 737.0, 739.7 mm in both; hand_R's height
+   equal within 0.1 mm on all six steps; the points listed (under 752 mm, inside 602 mm) 0, 65, 77, 40, 0, 0
+   against 0, 65, 77, 38, 0, 0. What differs (15 against 6 on step 1, 31 against 26 on step 3) lies with the
+   look's turn of the chest, which is not in this sum (43.2).
+6. WHAT THE FILE SHOWS OF THE WAY, BY SUM: at idle step 0 his wrist is 661.9 mm out and his lowest pad 753.3 mm
+   high at 489.3 mm out, the hand lying in over the rail; the clip takes the wrist out and up (to 722.2 mm
+   out, 143.3 mm over the felt at step 5) and the pads cross the rail's ring on steps 1 to 3 at 741.1 to
+   744.6 mm at the lowest, under the ring's 752.0 mm. NOT READ: the film body's file; Donnie's by the same sum.
+
+### 43.2 (B6988 (3)): the look's turn of the chest on his ante. By sum, no start
+- The sum (b6988.yaw.py.txt): the clip's turns, the going-over, the breath, and then ONE turn of the chest
+  about the plumb line through the chest's joint, the motion `yawOnTop` makes (man.ts lines 221 to 230, called
+  at line 659). The turn's size is FITTED to the drawn hand_R step by step; it is not read from the code's
+  face reader, which needs a start.
+- His ante of seed 1987 (37c5b713): with no turn the drawn hand is 5.6, 5.7, 5.5, 5.3, 4.9, 4.9 mm from the
+  sum; with a turn of +1.10, +1.28, +1.49, +1.69, +1.87, +1.99 degrees it is 0.0 to 0.1 mm from it on each of
+  the six steps, on all three axes. His idle before it (tick 68,305): 5.6 mm; +1.08 degrees leaves 0.0 mm.
+- His call of seed 1987: 0.0 to 0.1 mm with no turn; the fitted turn is -0.02 to +0.02 degrees.
+- His ante of seed 3 (0743e0b4, the print of 6:05 AM): 6.4, 7.0, 6.9, 6.5, 4.7, 2.5 mm with no turn; +1.25,
+  +1.58, +1.85, +2.09, +1.80, +1.05 degrees leave 0.0 mm on each step. His idle before it (tick 28,600): 5.6
+  mm; +1.08 degrees leaves 0.0 mm.
+- What this is: one number a step is fitted and three (x, y, z) come out at 0.0 to 0.1 mm, on 12 steps and
+  two idle ticks. So the 4.8 to 5.7 mm flat of paper 42.3 line 5 is what a turn of the chest of 1.1 to 2.0
+  degrees about the plumb line would make. NOT READ: that the code's look gave those sizes on those ticks
+  (`face.shoulders.yaw`); that needs a start, and I ask for none.
+- With the going-over, the breath and that turn, the drawn hand of all 18 steps read is the files' sum
+  within 0.1 mm.

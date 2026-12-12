@@ -1,0 +1,101 @@
+# pads.py: B6988 (2). By file and by sum, no start. Vince's right hand's pad points (the points of his skin that hang most on the
+# last bone of each finger, src/scenes/men/reach.ts lines 354 and 383 to 399) on steps 0 to 5 of his top up, from the body's file
+# public/assets/men/vince-body.rough.glb alone: (A) the clip's pose alone (man.ts lines 203 to 219); (B) with the going-over
+# from idle step 0 laid on every bone (mix.ts lines 64 to 93; shares drawn.ts line 540). The body at his seat by the files; the
+# breath of the tick laid on as height (man.ts 664 to 671). The look's turn of the chest is NOT in the sum.
+# Counted by rows 1 and 2 of paper 41.3 and set beside the print of 6:05 AM (0743e0b4, seed 3, ticks 28,624 to 28,647).
+import sys, json, struct, math, numpy as np
+P = '/home/user/wt/public/assets/men/vince-body.rough.glb'
+b = open(P, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; J = json.loads(b[20:20+n]); BIN = b[20+n+8:]
+print('extensionsUsed', J.get('extensionsUsed'), 'skins', len(J['skins']), 'meshes', len(J['meshes']), 'animations', len(J['animations']))
+CT = {5120: 'b', 5121: 'B', 5122: 'h', 5123: 'H', 5125: 'I', 5126: 'f'}; NC = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}
+def acc(i):
+    a = J['accessors'][i]; bv = J['bufferViews'][a['bufferView']]; dt = np.dtype('<' + CT[a['componentType']]); nc = NC[a['type']]; off = bv.get('byteOffset', 0) + a.get('byteOffset', 0); st = bv.get('byteStride', 0)
+    if st and st != dt.itemsize * nc: return np.array([np.frombuffer(BIN, dt, nc, off + k * st) for k in range(a['count'])]), a
+    return np.frombuffer(BIN, dt, a['count'] * nc, off).reshape(a['count'], nc), a
+N = J['nodes']; par = {}
+for i, x in enumerate(N):
+    for c in x.get('children', []): par[c] = i
+name = {x.get('name'): i for i, x in enumerate(N)}
+def qmat(q): x, y, z, w = q; return np.array([[1-2*(y*y+z*z), 2*(x*y-z*w), 2*(x*z+y*w)], [2*(x*y+z*w), 1-2*(x*x+z*z), 2*(y*z-x*w)], [2*(x*z-y*w), 2*(y*z+x*w), 1-2*(x*x+y*y)]])
+def qm(p, q): x1, y1, z1, w1 = p; x2, y2, z2, w2 = q; return np.array([w1*x2+x1*w2+y1*z2-z1*y2, w1*y2-x1*z2+y1*w2+z1*x2, w1*z2+x1*y2-y1*x2+z1*w2, w1*w2-x1*x2-y1*y2-z1*z2])
+def inv(q): return np.array([-q[0], -q[1], -q[2], q[3]])
+def slerp(p, q, t):
+    d = float(np.dot(p, q))
+    if d < 0: q = -q; d = -d
+    if d > 0.9999999: r = p + t * (q - p); return r / np.linalg.norm(r)
+    th = math.acos(d); return (math.sin((1 - t) * th) * p + math.sin(t * th) * q) / math.sin(th)
+rest = [(np.array(x.get('translation', [0, 0, 0]), float), np.array(x.get('rotation', [0, 0, 0, 1]), float), np.array(x.get('scale', [1, 1, 1]), float)) for x in N]
+def pose(clip, step):
+    T = [[p.copy(), q.copy(), s.copy()] for p, q, s in rest]; a = next(x for x in J['animations'] if x['name'] == clip); time = (step + 0.25) / 15
+    for c in a['channels']:
+        sm = a['samplers'][c['sampler']]; t, _ = acc(sm['input']); v, _ = acc(sm['output']); k = max(0, int(np.searchsorted(t[:, 0], time, 'right')) - 1)
+        T[c['target']['node']][{'translation': 0, 'rotation': 1, 'scale': 2}[c['target']['path']]] = v[k].astype(float)
+    return T
+def world(T):
+    M = {}
+    def w(i):
+        if i in M: return M[i]
+        p, q, s = T[i]; m = np.eye(4); m[:3, :3] = qmat(q / np.linalg.norm(q)) * s; m[:3, 3] = p
+        M[i] = (w(par[i]) @ m) if i in par else m; return M[i]
+    for i in range(len(N)): w(i)
+    return M
+sk = J['skins'][0]; joints = sk['joints']; ibm, _ = acc(sk['inverseBindMatrices']); ibm = ibm.reshape(-1, 4, 4).transpose(0, 2, 1)
+import re; PAD = re.compile(r'^(thumb|index|middle|ring|little|pinky)_3_R$'); pts = []
+for mi, m in enumerate(J['meshes']):
+    for pr in m['primitives']:
+        if 'JOINTS_0' not in pr['attributes']: continue
+        pos, _ = acc(pr['attributes']['POSITION']); jn, _ = acc(pr['attributes']['JOINTS_0']); wt, wa = acc(pr['attributes']['WEIGHTS_0']); wt = wt.astype(float)
+        if wa['componentType'] == 5121: wt /= 255
+        if wa['componentType'] == 5123: wt /= 65535
+        most = np.argmax(wt, 1)
+        for i in range(len(pos)):
+            nm = N[joints[jn[i, most[i]]]].get('name', '')
+            if PAD.match(nm): pts.append((nm.split('_')[0], pos[i].astype(float), jn[i].astype(int), wt[i] / wt[i].sum()))
+print('pad points %d: %s' % (len(pts), ', '.join('%s %d' % (f, sum(1 for p in pts if p[0] == f)) for f in sorted(set(p[0] for p in pts)))))
+PPM = 674 / 1.2; sx, sz = (308.0 - 790.5) / PPM, (799.5 - 800.5) / PPM; th = math.atan2(-sx, -sz); c, s = math.cos(th), math.sin(th); R = np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+def pads(T, rise):
+    M = world(T); out = []
+    for f, v, jn, wt in pts:
+        p = np.zeros(3)
+        for j, w in zip(jn, wt):
+            if w > 0: p += w * (M[joints[j]] @ ibm[j] @ np.append(v, 1))[:3]
+        g = R @ p + np.array([sx, rise, sz]); out.append((f, g * 1000))
+    hand = (R @ M[name['hand_R']][:3, 3] + np.array([sx, rise, sz])) * 1000; return out, hand
+NM = {'table.felt': 'F', 'table.rail': 'R', 'table.rail.tape': 'P', 'table.table': 'T'}; D = np.load('/dev/shm/b6950/table.rough.glb.npz'); TT = D['T'][np.isin(D['names'], list(NM))]
+def plumb(x, z):
+    A, B, C = TT[:, 0], TT[:, 1], TT[:, 2]; d = (B[:, 2] - C[:, 2]) * (A[:, 0] - C[:, 0]) + (C[:, 0] - B[:, 0]) * (A[:, 2] - C[:, 2])
+    with np.errstate(divide='ignore', invalid='ignore'):
+        l1 = ((B[:, 2] - C[:, 2]) * (x - C[:, 0]) + (C[:, 0] - B[:, 0]) * (z - C[:, 2])) / d; l2 = ((C[:, 2] - A[:, 2]) * (x - C[:, 0]) + (A[:, 0] - C[:, 0]) * (z - C[:, 2])) / d; l3 = 1 - l1 - l2; ok = (np.abs(d) > 1e-14) & (l1 >= 0) & (l2 >= 0) & (l3 >= 0)
+    return (l1[ok] * A[ok, 1] + l2[ok] * B[ok, 1] + l3[ok] * C[ok, 1]) * 1000
+def count(P_):
+    r1 = 0; d1 = 0; r2 = 0; near = 0
+    for f, g in P_:
+        r = math.hypot(g[0], g[2]); top = 740.0 if r < 517 else 752.0
+        if g[1] < 752 and r < 602: near += 1
+        if r < 600 and g[1] < top: r1 += 1; d1 = max(d1, top - g[1])
+        if r < 602 and g[1] < 753:
+            h = plumb(g[0] / 1000, g[2] / 1000)
+            if len(h) and h.min() < g[1] < h.max(): r2 += 1
+    lo = min(P_, key=lambda x: x[1][1]); return near, r1, d1, r2, lo
+CL = 'vince.action.top-up-his-money.1'; idle = pose('vince.action.idle-at-the-table.1', 0); T0 = pose(CL, 0); mixes = [1/5, 2/5, 3/5, 4/5, 1, 1]
+def over(k):
+    T = pose(CL, k); left = 1 - mixes[k]
+    if left <= 0: return T
+    for i in range(len(N)):
+        if k == 0:
+            T[i][0] = T[i][0] + (idle[i][0] - T[i][0]) * left; T[i][1] = slerp(T[i][1] / np.linalg.norm(T[i][1]), idle[i][1] / np.linalg.norm(idle[i][1]), left); T[i][2] = T[i][2] + (idle[i][2] - T[i][2]) * left
+        else:
+            T[i][0] = T[i][0] + (idle[i][0] - T0[i][0]) * left; T[i][1] = qm(slerp(np.array([0, 0, 0, 1.0]), qm(idle[i][1], inv(T0[i][1])), left), T[i][1]); T[i][2] = T[i][2] + (idle[i][2] - T0[i][2]) * left
+    return T
+moved = sorted(set(N[c['target']['node']].get('name') for c in next(x for x in J['animations'] if x['name'] == CL)['channels'] if N[c['target']['node']].get('name', '').endswith('_R') and re.match(r'^(thumb|index|middle|ring|little|pinky|hand)', N[c['target']['node']].get('name', ''))))
+print('bones of the right hand the clip %s has tracks for: %d: %s' % (CL, len(moved), ' '.join(moved)))
+print('step tick | print: listed, row 1, row 2 rough | (A) clip alone: hand_R flat / over 740; listed, row 1 (deepest), row 2; lowest pad y flat finger | (B) with the going-over: the same')
+PR = {0: (0, 0, 0), 1: (65, 6, 0), 2: (77, 77, 75), 3: (38, 26, 6), 4: (0, 0, 0), 5: (0, 0, 0)}
+for k in range(6):
+    tick = 28624 + 4 * k; rise = 0.004 * math.sin(2 * math.pi * (tick // 4 * 4 / 60) / 4.4); row = '%d %d | %d, %d, %d' % (k, tick, *PR[k])
+    for T in (pose(CL, k), over(k)):
+        P_, hand = pads(T, rise); near, r1, d1, r2, lo = count(P_)
+        row += ' | %.1f / %+.1f; %d, %d (%.1f), %d; %.1f %.1f %s' % (math.hypot(hand[0], hand[2]), hand[1] - 740, near, r1, d1, r2, lo[1][1], math.hypot(lo[1][0], lo[1][2]), lo[0])
+    print(row)
+P_, hand = pads(idle, 0); near, r1, d1, r2, lo = count(P_); print('idle step 0 (no breath): hand_R %.1f / %+.1f; listed %d, row 1 %d, row 2 %d; lowest pad %.1f %.1f %s' % (math.hypot(hand[0], hand[2]), hand[1] - 740, near, r1, r2, lo[1][1], math.hypot(lo[1][0], lo[1][2]), lo[0]))

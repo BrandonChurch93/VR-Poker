@@ -1,0 +1,37 @@
+# yaw.py: B6988 (3). By sum, no start. Vince's right wrist on steps 0 to 5 of his top up: the clip's turns, the going-over from
+# idle step 0 (mix.ts 64 to 93), the breath of the tick (man.ts 664 to 671), and then a turn of the chest about the plumb line
+# through the chest's joint (man.ts 221 to 230 `yawOnTop`, called at line 659). The turn's size is not read from the code's face
+# reader (that needs a start): it is FITTED here, step by step, to the drawn hand_R of my prints. What the sum says: how small
+# the rest is with one such turn, and how large the turn would have to be.
+import json, re, math, numpy as np
+src = open('/dev/shm/b6966/over.py').read().split("print('idle step 0")[0]; exec(src)
+def parts(q):
+    W = []; P = []
+    for i in range(NB):
+        p = ch['parent'][i]
+        if p < 0: W.append(q[i]); P.append(np.array(ch['at'][i], float))
+        else: P.append(P[p] + rot(W[p], np.array(ch['at'][i], float))); W.append(qm(W[p], q[i]))
+    h = ch['hands'][1]; return P[ch['bones'].index('chest')] * 1000, (P[h['parent']] + rot(W[h['parent']], np.array(h['at'], float))) * 1000
+def at(q, yaw, rise):
+    c0, w = parts(q); cy, sy = math.cos(yaw), math.sin(yaw); Y = np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]]); return world(c0 + Y @ (w - c0)) + np.array([0, rise, 0])
+def fit(q, rise, d):
+    best = None
+    for y in np.radians(np.arange(-6, 6.0001, 0.005)):
+        e = np.linalg.norm(at(q, y, rise) - d)
+        if best is None or e < best[0]: best = (e, y)
+    return best
+def read(pf, clipname):
+    seen = {}
+    for l in open(pf):
+        m = re.match(r'ZZW (\d+) \w+ (.*?) since (\d+).*\| drawn (\S+) step (\d+) \| hand_R ([-\d.]+) ([-\d.]+) ([-\d.]+)', l)
+        if m and m.group(4) == clipname: seen.setdefault(int(m.group(5)), (int(m.group(1)), np.array([float(m.group(6)), float(m.group(7)), float(m.group(8))])))
+    return seen
+for lab, pf in (('ante, seed 1987, 37c5b713', '/dev/shm/b6759/h.s1987.VinceAnte.out.txt'), ('call, seed 1987, 37c5b713', '/dev/shm/b6759/h.s1987.VinceCall.out.txt'), ('ante, seed 3, 0743e0b4', '/dev/shm/b6759/n.s3.Vince.out.txt')):
+    seen = read(pf, 'vince.action.top-up-his-money.1'); print(lab + ': step tick | drawn less the sum with no turn, mm | the fitted turn of the chest, deg | drawn less the sum with it, mm (x y z | length)')
+    for k in range(6):
+        tick, d = seen[k]; rise = 4.0 * math.sin(2 * math.pi * (tick // 4 * 4 / 60) / 4.4); q = over(k); e0 = np.linalg.norm(at(q, 0, rise) - d); e, y = fit(q, rise, d); r = d - at(q, y, rise)
+        print('  %d %d | %.1f | %+.2f | %+.1f %+.1f %+.1f | %.1f' % (k, tick, e0, math.degrees(y), r[0], r[1], r[2], e))
+    idl = read(pf, 'vince.action.idle-at-the-table.1')
+    if 0 in idl:
+        tick, d = idl[0]; rise = 4.0 * math.sin(2 * math.pi * (tick // 4 * 4 / 60) / 4.4); e0 = np.linalg.norm(at(idle, 0, rise) - d); e, y = fit(idle, rise, d)
+        print('  idle step 0, tick %d: no turn %.1f mm; fitted turn %+.2f deg leaves %.1f mm' % (tick, e0, math.degrees(y), e))
