@@ -1,0 +1,34 @@
+B6893 (1): THE FORECAST OF THE BONES' NAMES READ, pushed before the
+start. The table's second builder, 2:14 AM MT, Dec 12, 2026.
+
+WHAT: one process, no page, no draw, no game. A script opens for
+reading the six body files of the three men in the working tree and
+reads the JSON part of each: nodes, skins, joints, their names.
+THE TOOL: b6893.bones.py.txt beside this, sha256
+1128f69751230e6b21eb5848259a65a7640361ce1c992660b63f8cb6ef22e961
+THE COMMAND, whole, in the repo's top folder:
+ /usr/bin/time -v timeout 60 python3 /home/user/probes/b6893.bones.py
+THE FILES (blob and bytes by git ls-tree -l 0743e0b4
+public/assets/men/; the tool works each blob name out again):
+ sal-body.rough.glb     b0e8492d3daf48e93a7a797ca216e535fb0501ab
+                        4,391,100 bytes
+ sal-body.film.glb      6677ab79ec050b6ec5f2879f6bb0320cc1967659
+                        6,702,452 bytes
+ vince-body.rough.glb   7f999dd3f3284f58b2e1ee5c73d00924ab889b53
+                        1,365,800 bytes
+ vince-body.film.glb    e6fdb2a63424cd57b013f6b403be5fbf3333b530
+                        1,949,620 bytes
+ donnie-body.rough.glb  1d932e15f53e7a9dcc0123b4de949c7e467d1a6e
+                        1,644,264 bytes
+ donnie-body.film.glb   2784b3f5be0914a21c031af97dd7e1f6ae1b5555
+                        2,760,148 bytes
+FORECAST: 5 s. BOUND: 60 s (the lead's, B6893 (1)); ended from
+outside by timeout at 60 s; past it NOT REPORTED and not rerun.
+MEMORY: the largest file is 6.7 MB; forecast under 200 MB of the
+process at its most. Floors mine: no start under 1,640 MB of memory
+available (available column), none under 2,000 MB free on /.
+WHAT IT ANSWERS: whether Vince's and Donnie's bodies have joints
+named <finger>_3_L (thumb, index, middle, ring, little) as Sal's.
+ YES for both men: (2) may begin, its own forecast pushed first.
+ NO for either: (3), a line, and by file what a read would need.
+No src line changed; nothing placed, offered or laid.

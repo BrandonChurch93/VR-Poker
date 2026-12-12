@@ -1,0 +1,67 @@
+# B6893 (1): the finger bones' names of the three men's bodies, read
+# out of the six body files. No page, no draw, no game: it opens six
+# .glb files for reading and reads their JSON part only.
+# Run in the repo's top folder, one process, as:
+#   timeout 60 python3 /home/user/probes/b6893.bones.py
+# It prints, for each file: its size, its git blob name (worked out
+# here, to set beside git ls-tree of the top), its nodes, skins and
+# joints, the joints under hand_L and under hand_R, and whether each
+# of <finger>_1.._3_<side> of Sal's five finger names is a joint.
+import hashlib, json, struct, sys, time
+T0 = time.time()
+MEN = ['sal', 'vince', 'donnie']
+TIERS = ['rough', 'film']
+FINGERS = ['thumb', 'index', 'middle', 'ring', 'little']
+def read(path):
+    data = open(path, 'rb').read()
+    blob = hashlib.sha1(b'blob %d\0' % len(data) + data).hexdigest()
+    magic, ver, total = struct.unpack('<4sII', data[:12])
+    assert magic == b'glTF', path
+    n, kind = struct.unpack('<I4s', data[12:20])
+    assert kind == b'JSON', path
+    return len(data), blob, json.loads(data[20:20 + n])
+for man in MEN:
+    for tier in TIERS:
+        path = f'public/assets/men/{man}-body.{tier}.glb'
+        size, blob, g = read(path)
+        nodes = g.get('nodes', [])
+        skins = g.get('skins', [])
+        joints = set()
+        for s in skins:
+            joints.update(s.get('joints', []))
+        names = [n.get('name', '') for n in nodes]
+        jn = {names[i] for i in joints}
+        print(f'BONES FILE {path} bytes {size} blob {blob}')
+        print(f'BONES   nodes {len(nodes)} skins {len(skins)} '
+              f'joints {len(joints)} skinned meshes '
+              f'{sum(1 for n in nodes if "skin" in n and "mesh" in n)}')
+        for side in ['L', 'R']:
+            hand = [i for i in joints if names[i] == f'hand_{side}']
+            under = []
+            def walk(i):
+                for c in nodes[i].get('children', []):
+                    if c in joints:
+                        under.append(names[c])
+                    walk(c)
+            for h in hand:
+                walk(h)
+            print(f'BONES   hand_{side}: {len(hand)} joint(s) of that '
+                  f'name; joints under it {len(under)}:')
+            line = 'BONES    '
+            for u in under:
+                if len(line) + len(u) + 1 > 78:
+                    print(line)
+                    line = 'BONES    '
+                line += ' ' + u
+            if line.strip() != 'BONES':
+                print(line)
+            for f in FINGERS:
+                have = [k for k in (1, 2, 3) if f'{f}_{k}_{side}' in jn]
+                print(f'BONES   {f}_?_{side}: joints {have} of [1, 2, 3]'
+                      f'; {f}_3_{side} '
+                      f'{"YES" if 3 in have else "NO"}')
+            other = sorted(u for u in under if not any(
+                u == f'{f}_{k}_{side}' for f in FINGERS for k in (1, 2, 3)))
+            print(f'BONES   under hand_{side} and not of those 15 names: '
+                  f'{len(other)} {" ".join(other)}')
+print(f'BONES DONE in {time.time() - T0:.2f} s')
