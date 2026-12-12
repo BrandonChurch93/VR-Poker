@@ -1432,6 +1432,16 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   Nothing MET.
 - Tally: 450 cells, 108 not held, 4 not judged.
 
+130. Added 10:28 PM MT: LU read by sum, point beside point, on E1.08
+  frame 19, NO head file made (new reader 168672869; record b6437/
+  b6776_by_sum_e1_08_frame_19_points_further_off_the_nine_against_
+  the_nine_and_the_frown_pair.json): LU1, LU2, LU3 held. Further
+  off than with no rows by over 10: the nine 40; the nine and the
+  frown pair 32; 29 under both. By a line of my own: the 40 lie 25
+  at his right end, 15 at his left end, none in the middle. Why:
+  NOT READ. Nothing MET.
+- Tally: 453 cells, 108 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

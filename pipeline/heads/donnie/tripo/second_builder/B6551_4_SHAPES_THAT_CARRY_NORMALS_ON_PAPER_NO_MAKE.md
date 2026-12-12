@@ -6721,3 +6721,33 @@ against_the_nine_and_the_frown_pair.json.
 - LU2 (a CHECK against the FR record): with the nine, 40 points are
   further off than with no rows by over 10 degrees.
 - LU3 (a GUESS): with the frown pair given rows too, under 40.
+
+### Read LU, run 10:27 PM MT, written 10:28 PM MT
+
+MEASURED by my new reader by sum (168672869, committed before the
+run) on film ecafd11e, TIER film, NOT FITTED; NO head file made;
+record b6437/b6776_by_sum_e1_08_frame_19_points_further_off_the_
+nine_against_the_nine_and_the_frown_pair.json. Heads read back:
+ecafd11e, 0ede6f9a, scratch 13409779. Read against his records in
+this: the sum copies his shape_normals.py's lines; none of his
+records names this frame.
+
+E1.08 frame 19, lips' box, 799 points moved.
+
+- LU1 HELD (a CHECK): over 10 reads 487, 143, 143.
+- LU2 HELD (a CHECK): with the nine, 40 points are further off than
+  with no rows by over 10 degrees.
+- LU3 HELD (a GUESS): with the frown pair given rows too, 32.
+- Of the 40 and the 32: 29 are further off under both; 11 under the
+  nine alone; 3 under the nine and the frown pair alone.
+- Over 10: 117 points under both sets; 26 under the nine alone; 26
+  under the nine and the frown pair alone. So the count stays 143
+  while 26 points leave it and 26 others come in.
+- By a line of my own on that record, NOT a committed reader: the
+  40 lie at rest x under -20 mm (25, his right end) or over 20 mm
+  (15, his left end), none in the middle, y -93.01 to -85.83 mm;
+  the 29 lie 18 and 11, y -91.69 to -85.83. Over the 29 the mean
+  off reads 35.5 with no rows, 65.9 with the nine, 65.5 with the
+  frown pair too.
+- Why: NOT READ. No cause supposed. One frame, by sum, on paper.
+- Tally: 453 cells, 108 not held, 4 not judged.
