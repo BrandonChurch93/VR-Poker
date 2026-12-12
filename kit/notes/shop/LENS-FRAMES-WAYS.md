@@ -8014,3 +8014,23 @@ THE LEAD'S READING OF THE TABLE (B6620 (2)) AGAINST table179.txt, cell by cell, 
 No word of his reading differs from the print. ONE LIMIT his words do not carry: pushed and tipped are counted on the tick before the hold tick, not at 3 s (section 178's words). Cells of place 1 his reading does not name, not a difference: the left hand never holds the bottle rocket in 1 of 10 and the flare in 1 of 10; the right hand never holds the darts in 1 of 10, with the bottle pushed in 1 and glass.You tipped in 1; the right hand's bottle rocket has the bottle pushed in 1 and glass.You tipped in 1.
 
 No mend; no place named; nothing offered; neither owner mailed; no file of the hands' opened.
+
+## 184. The hand at 3 s in the 7 served takes never held: words and forecasts before the run (6:51 PM MT)
+
+The lead's B6652 (clock last read by him 6:47 PM MT): YES to the one read-only run I named in Mail 469; it stops at 3 minutes; forecast first; no file changed; nothing offered.
+
+MY MISS, first: Mail 469 said "next mail by 6:10 PM". No mail of mine went at 6:10 PM. STATED.
+
+The tool: `/tmp/fg/lv/cfg/at3s.mts` (scratch, not in the tree, 92 lines, sha256 4d0c4daabc6f8af2a15e5dfabb48c59ba55062547d0b7746f20e68002cac1482; parsed, not run). Its start lines are move165.mts's with nothing set: takes AS THE GAME SERVED, no set thing. It opens no file of the hands' but the two it imports as move165.mts does (the scripted source, the table port), and changes no file.
+The run, once: `timeout 180 npx tsx /tmp/fg/lv/cfg/at3s.mts` on 1c6baf8b, checked out with no branch.
+
+WORDS. The 7 starts that place66's control print calls NEVER HELD by 3 s at place 1: bottle rocket, right hand, seeds 1, 2, 9; bottle rocket, left hand, seed 1; flare, right hand, seeds 1, 3; flare, left hand, seed 1. For each: the phases' hold tick; the first tick before it the thing lies over 1 mm from where it lay at the asking and the wrist's distance from it then; the thing's distance on the tick before the hold tick; the tick the wrist is nearest the thing and that distance; AT 3 s (tick 180): the wrist's distance from the thing (whole, flat, in height), the thing's distance from where it lay at the asking and from where it lay on the tick before the hold tick, where it is, asleep or not, its tipped mark, what the hand holds, the wrist's distance from where it stood at the asking.
+LIMITS OF THE WORDS: "the wrist" is the world's wrist's middle of the hand that went, "the thing" its middle: no finger, no cloth, no outline. 7 starts. Nothing after 3 s. What moved the thing is not read.
+THE CONTROL: the hold tick, the thing's distance on the tick before it and never held equal to place66's control print in 7 of 7.
+
+FORECASTS, each with its ground:
+- L1. Never held by 3 s in 7 of 7; at 3 s the hand holds nothing in 7 of 7. Ground: place66's C lines for these starts.
+- L2. For the six starts with an M line the first tick of the thing's move and the wrist's distance then are those of the M lines (section 183's rows). Ground: the same lines of code on the same tree.
+- L3. For the bottle rocket's left hand, seed 1 (no M line): the thing first over 1 mm 9 to 16 ticks before its hold tick 44. Ground: nh183's line "first 9 to 16 ticks before the hold tick" over the other 26 rows.
+- L4. At 3 s the wrist stands farther from the thing than on the first tick of the thing's move, in 7 of 7. Ground, weak: reachend's print gives phases after the hold's ("7 22w 4 6wh 7 8w 6w": two ways after the hold), which by my reading lead the hand on; where to I have not read.
+NOT FORECAST, by name, for want of ground: the wrist's distance from the thing at 3 s in mm; the tick the wrist is nearest; whether the thing moves on after the tick before the hold tick.
