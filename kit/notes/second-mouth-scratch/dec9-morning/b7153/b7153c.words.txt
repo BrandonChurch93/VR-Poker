@@ -1,0 +1,19 @@
+b7153c words, before the second start of B7153 (3): the standing film as it is with the draw I rank second, hair, kept from casting.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+WHAT THE FIRST START GAVE (bash /tmp/l99/c249.sh 40 c249p ...; 12:32:04 PM to 12:35:30 PM, rc 0, 208 s; python3 -B /tmp/l99/c250.py 44 c249p, rc 0):
+ The draw head kept from casting, no light switched. Draws of his head before the switch: eyeball_L, eyeball_R, hair and head cast; teeth_upper and teeth_lower cast none.
+ RIGHT 38, LEFT 27: the corners did not come to 13 and 6. My forecast HELD (30 to 38, 20 to 27).
+ The 38 hollow px stay dark, Lum 7.5 to 36.8, 25 at their very Lum, the rest moved by up to 8.8. The 27 stay dark, Lum 15.8 to 29.0, 18 at their very Lum.
+ Px of the patch that differ: right 1,528 (hollow 29, upper teeth 445, skin 1,054); left 1,219.
+ So with the head out of that light's map something else still casts on the hollow's corners: by file the hair and the eyeball over each corner stand there.
+THE START, ONE: the draw named hair, castShadow false, no light switched, the head casting as the page sets it.
+ c251.gen.mjs is c249.gen.mjs through c251.gen.sed: one line changes, the name. c251.sh is c249.sh through c251.sed; the wall stays 300 s. Not loaded dry, not checked by node.
+THE COMMAND: bash /tmp/l99/c251.sh 40 c251p /tmp/l99/c249p.npmlogs.after.txt ; then python3 -B /tmp/l99/c250.py 44 c251p
+FORECAST:
+ Read back after the picture: hair castShadow false, head and the eyeballs casting, the teeth not.
+ RIGHT 38, LEFT 27, each box px at its very Lum: the head still blocks every ray from the corners. 0 of 60 box px differ at either corner.
+ Px of the patch that differ: 0 or few.
+ The check does not turn; its limit is 0.
+ The start: about 208 s against the wall of 300 s, rc 0. Lowest free disk about 3,447 MB (stop 3,050). Lowest free memory about 4,400 MB (stop 1,600). npm's logs 35 to 36, none gone.
+ This start is the last of B7139's four. No single draw frees the corners if it goes as forecast; which draws together do is then NOT READ.
+It is a read and calls nothing MET.

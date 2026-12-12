@@ -1,0 +1,40 @@
+c250.py: label c249p. Dark is Lum under 40. The standing film 1b847a62 with ONE draw of his head kept from casting by my read tool (its castShadow alone false, every light as the page sets it; the lines below still say "shadows off" for that picture) against the standing film as it stands (read at 6:44 AM), the film tier, the hold.
+off: the trial head /tmp/s113/base.film.glb; tier film; read in 205236 ms; loop points 80; shapes set 17
+film: the tree's own head; tier film; read in 209600 ms; loop points 80; shapes set 17
+THE LIGHTS before the switch: 8 with a shadow (PointLight 1, SpotLight 7); castShadow true on 4. His head mount at [0.852, 1.291, 0.01].
+   light 0: SpotLight, name "world.light.man-top-sal", under "world.lights", castShadow True, shadow.intensity 0.55, strength 6.2, at [0, 2.51, -0.76], 1.675 from the mount
+   light 1: SpotLight, name "world.light.man-fill-sal", under "world.lights", castShadow False, shadow.intensity 1, strength 1.88, at [0, 1.27, 0.25], 0.885 from the mount
+   light 2: SpotLight, name "world.light.man-top-vince", under "world.lights", castShadow True, shadow.intensity 0.55, strength 6.2, at [-0.76, 2.51, 0], 2.021 from the mount
+   light 3: SpotLight, name "world.light.man-fill-vince", under "world.lights", castShadow False, shadow.intensity 1, strength 1.88, at [0.25, 1.27, 0], 0.602 from the mount
+   light 4: SpotLight, name "world.light.man-top-donnie", under "world.lights", castShadow True, shadow.intensity 0.55, strength 6.2, at [0.76, 2.51, 0], 1.223 from the mount
+   light 5: SpotLight, name "world.light.man-fill-donnie", under "world.lights", castShadow False, shadow.intensity 1, strength 1.88, at [-0.25, 1.27, 0], 1.102 from the mount
+   light 6: SpotLight, name "world.light.lamp", under "world.lights", castShadow True, shadow.intensity 1, strength 4.107, at [-0.007, 1.61, -0.027], 0.917 from the mount
+   light 7: PointLight, name "world.light.neon", under "world.lights", castShadow False, shadow.intensity 1, strength 11.94, at [1.27, 1.83, -2.77], 2.862 from the mount
+THE DRAW SWITCHED: head; its castShadow was True. Draws of his head before the switch (name, castShadow, receiveShadow): [['eyeball_L', True, True], ['eyeball_R', True, True], ['hair', True, True], ['head', True, True], ['teeth_upper', False, True], ['teeth_lower', False, True]]. After the picture: [['eyeball_L', True, True], ['eyeball_R', True, True], ['hai
+THE LIGHTS READ BACK after the picture (no light was switched; the count of the rest runs over all): shadow.intensity 0 on 0 of 8 (light ); the rest as before on 8 of 7; castShadow as before on 8 of 8
+the picture's right: point 2342 at px 912.1, 540.5 (standing film: 2342 at 912.1, 540.5); its column 912; box x 906 to 915, y 540 to 545; patch x 867 to 957, y 511 to 571 (5551 px)
+   THE CHECK'S NUMBER, dark px of the piece in the box: shadows off 38 (the tool's own count 38); the standing film 38 (its tool's own count 38). Px of the piece in the box: 38 and 38
+   THE BOX'S HOLLOW PX: shadows off 38 (Lum 7.5 to 36.8, mean 21.8; at Lum 40 or over: 0); the standing film 38 (Lum 7.5 to 28.0, mean 21.0; at Lum 40 or over: 0)
+   OF THE STANDING FILM'S 38 DARK HOLLOW PX in the box, on shadows off: hollow and dark still 38 (Lum 7.5 to 36.8, mean 21.8; at the standing film's very Lum 25; their Lum moved by 0.0 to 8.8); hollow and at Lum 40 or over 0 (none); another part 0 (none)
+   THE DARK PX OF THE PIECE in the box on shadows off, by part: hollow 38 (Lum 7.5 to 36.8, mean 21.8)
+   WORDING ONE on shadows off, outward of the point's column, px of the piece / dark / of the dark, hollow: in the box 0 / 0 / 0; on all rows of the patch 0 / 0 / 0
+   THE SECOND LIMIT'S COUNT on shadows off, hollow or gums in the box, dark or not: 38, of them dark 38
+   BY COLUMN of the box from the outermost inward, hollow px (dark of them) on shadows off: 915:0(0) 914:0(0) 913:0(0) 912:2(2) 911:6(6) 910:6(6) 909:6(6) 908:6(6) 907:6(6) 906:6(6)
+   PX OF THE PATCH THAT DIFFER, shadows off against the standing film: 1528 of 5551 (part differs 0); columns 867 to 948, rows 511 to 571; hollow 29 (Lum by 0.2 to 8.8, mean 2.2); upper teeth 445 (Lum by 0.2 to 39.1, mean 22.9); skin 1054 (Lum by 0.1 to 35.0, mean 6.9)
+   PX OF THE BOX THAT DIFFER, shadows off against the standing film: 17 of 60 (part differs 0); columns 909 to 913, rows 540 to 545; hollow 13 (Lum by 0.2 to 8.8, mean 2.4); skin 4 (Lum by 0.3 to 10.0, mean 3.9)
+   THE CONTROL: skin px of the patch on the standing film 4346; of them the same part and Lum on shadows off 3292; not the same 1054
+the picture's left: point 1705 at px 762.1, 545.9 (standing film: 1705 at 762.1, 545.9); its column 762; box x 759 to 768, y 545 to 550; patch x 717 to 807, y 516 to 576 (5551 px)
+   THE CHECK'S NUMBER, dark px of the piece in the box: shadows off 27 (the tool's own count 27); the standing film 27 (its tool's own count 27). Px of the piece in the box: 27 and 27
+   THE BOX'S HOLLOW PX: shadows off 27 (Lum 15.8 to 29.0, mean 26.4; at Lum 40 or over: 0); the standing film 27 (Lum 15.6 to 26.7, mean 25.5; at Lum 40 or over: 0)
+   OF THE STANDING FILM'S 27 DARK HOLLOW PX in the box, on shadows off: hollow and dark still 27 (Lum 15.8 to 29.0, mean 26.4; at the standing film's very Lum 18; their Lum moved by 0.0 to 3.9); hollow and at Lum 40 or over 0 (none); another part 0 (none)
+   THE DARK PX OF THE PIECE in the box on shadows off, by part: hollow 27 (Lum 15.8 to 29.0, mean 26.4)
+   WORDING ONE on shadows off, outward of the point's column, px of the piece / dark / of the dark, hollow: in the box 0 / 0 / 0; on all rows of the patch 4 / 4 / 4; those px: 761,542 760,543 761,543 761,544
+   THE SECOND LIMIT'S COUNT on shadows off, hollow or gums in the box, dark or not: 27, of them dark 27; the limit asks the right corner alone
+   BY COLUMN of the box from the outermost inward, hollow px (dark of them) on shadows off: 759:0(0) 760:0(0) 761:0(0) 762:1(1) 763:2(2) 764:3(3) 765:4(4) 766:5(5) 767:6(6) 768:6(6)
+   PX OF THE PATCH THAT DIFFER, shadows off against the standing film: 1219 of 5551 (part differs 0); columns 740 to 807, rows 536 to 576; hollow 32 (Lum by 0.2 to 10.0, mean 3.5); upper teeth 436 (Lum by 0.2 to 36.2, mean 22.0); skin 751 (Lum by 0.1 to 36.5, mean 5.5)
+   PX OF THE BOX THAT DIFFER, shadows off against the standing film: 38 of 60 (part differs 0); columns 759 to 766, rows 545 to 550; hollow 9 (Lum by 0.2 to 3.9, mean 2.6); skin 29 (Lum by 0.3 to 8.9, mean 6.3)
+   THE CONTROL: skin px of the patch on the standing film 4242; of them the same part and Lum on shadows off 3491; not the same 751
+Read only. Nothing started. Nothing deleted. No test, no bar, no list changes. It names no value for any file and calls nothing MET.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+(0 lines left out of 39; limit 44)
