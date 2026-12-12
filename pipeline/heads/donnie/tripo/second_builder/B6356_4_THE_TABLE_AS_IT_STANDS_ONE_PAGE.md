@@ -7270,6 +7270,53 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   No head file, src line, test, record or limit changed;
   nothing placed, offered or laid. Why: NOT READ. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+274. Added 3:19 PM MT Dec 12: B7243: Donnie at the seat beside his approved face: the rule and the forecast, BEFORE the read.
+  By file, no start. Nothing placed, offered or laid.
+  B7243: Donnie from the seat at drawn size beside his approved
+  face at the same size. By file, no start. Written and pushed
+  BEFORE the read.
+  HIS APPROVED FACE: references/approved/VR Poker - R4 F3 -
+  2400x1792.png. Its four front views: rest (upper left), laugh
+  (upper right), angry, suspicious. It holds NO spoken face.
+  Never copied into a commit: sheets stay under /dev/shm.
+  THE STILLS HELD at the seat's own view, 1920x1080, the page's
+  pair (rough 6d6ee6fb, film db9ba1f1): the laugh, F1.33, seed
+  2, ticks 21644 and 21659; the spoken moment, E3.04, seed 3,
+  ticks 71 and 100 (film). AT REST: none held on the page's
+  pair at the seat's own view. Nearest held: a Dec 10 still of
+  a TRIAL rough head 0ede6f9a at 1280x720 from a camera aimed
+  at him; shown under that name only, not measured as his.
+  SAME SIZE (the rule): s = the rows from the pupils' middle
+  down to the moustache's upper edge under the nose, in the
+  still, over the same in the approved view. The approved view
+  is brought to s; the still stays at drawn size, 1 to 1.
+  A DEPARTURE: a part's extent in the still less s times its
+  extent in the approved view, in px of the still; it counts
+  at 20 px or more. Parts read by sums (face_extents_px.tool.py
+  3c928b50, parsed once by py_compile): pupil to pupil; the
+  face's width at the pupils' row; the moustache's width and
+  thickness; the eye's opening; the cheek's red.
+  THE FRAME'S PART: seat_still_reaimed.tool.py (94797760,
+  parsed once by py_compile) redraws a still as the same eye
+  turned to face him would draw it (a pure turn; exact for a
+  pinhole). The same parts are read there, to tell what the
+  frame's edge does from what the head does.
+  SEEN BEFORE THE RULE (set-box cuts at 2 times with rulers,
+  said as such; hand reads, not sums): at tick 71 the face is
+  about 271 px wide at the pupils' row and about 327 px from
+  the hair's top to the chin; the approved rest face is about
+  358 by 590. He sits 780 px right of the frame's middle.
+  FORECAST:
+  G1 at drawn size the face is wider than the approved face at
+  the same size by 20 px or more (I expect about 50);
+  G2 in the still turned to face him that width stands within
+  20 px of the approved face's;
+  G3 no other part departs by 20 px or more;
+  G4 each read under 20 s; root falls by 1 MB at most.
+  The laugh is seen from his side: its widths are not compared
+  with a front view; that is a limit, said before the read.
+  No head file, src line, test or limit is changed.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 

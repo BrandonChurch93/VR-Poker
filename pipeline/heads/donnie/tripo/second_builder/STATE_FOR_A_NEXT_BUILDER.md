@@ -4549,3 +4549,7 @@ NEXT, by file from stills you already hold, no start: Donnie from the seat at dr
 One mail, misses first. Nothing placed, offered or laid."
 
 Plan: find by file which stills I hold of Donnie at rest, at the laugh and at a spoken moment (seat's own view), and his approved face's file; lay each beside the approved face at the same size; name departures by px. No start.
+
+## B7243: the rule and the forecast, before the read, 3:19 PM MT Dec 12 (B7243; item 274)
+
+Item 274 holds the rule (same size s; a departure counts at 20 px or more), the two tools (face_extents_px.tool.py 3c928b50, seat_still_reaimed.tool.py 94797760, each parsed once by py_compile), what was seen before the rule, and forecast G1 to G4. AT REST no still is held on the page's pair at the seat's own view. Next: the read (item 275), one mail.
