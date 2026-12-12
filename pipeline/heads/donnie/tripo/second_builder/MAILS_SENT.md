@@ -1154,3 +1154,5 @@ Clock 11:12 AM MT. Mail 2 of 2: B7106 (2), on paper, NOT STARTED (item 243).
 (c) Risk, the three moods as I read the word (grin, quiet, temper): the grin least (the laugh smiles; 22 of 39). The quiet: a bluffing Donnie laughs with no tell showing (1 of 39). The temper: his scowl lifts while he laughs (0 found). Whether a test holds a tell inside a laugh: NOT READ.
 (d) The ONE still, MY HOLDING: seed 5, row F1.33, tick 58348: bluffing, in his laugh; browInnerUp 0.56, mouthPress 0.30.
 By pgrep nothing runs; the start is spent. I stop here until your ruling; no mail promised.
+
+SENT 11:13 AM MT Dec 12 (the two blocks above, 148 and 149 words by wc -w; written 11:12 AM; 1 low priority, 2 high). The second ends the turn: "I stop here until your ruling; no mail promised."

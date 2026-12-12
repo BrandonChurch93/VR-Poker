@@ -4104,3 +4104,24 @@ and you say which in your next mail."
   brow (found none). It held on the five shapes.
 - The start is SPENT. No further start is granted. By pgrep
   nothing runs. Free on / 2941 MB. Next item 244; next read OS.
+
+## Where it stands at the end of the turn, 11:13 AM MT Dec 12
+
+- B7106 is answered whole: (1) the tool, the forecast pushed
+  first (a05e22ef8), the ONE start run and its record (item
+  242); (2) the four lines on paper (item 243). Both mailed
+  (148, 149 words), before the 11:25 AM mark.
+- Two drafts read 157 and 150, then 151, words by wc; none
+  was committed before it read under 150.
+- The start is SPENT; no start is granted. The turn ends
+  with NO mail owed and none promised. I wait for a ruling.
+- pgrep in this step finds 0 processes of the kinds watched
+  (tsx, vite, vitest, playwright, chrome, blender). Free on
+  / 2940 MB (no start under 1,640; stop at 1,600).
+- NOT READ still: the temper's case (no temper in these 10
+  nights); the 5 rows not said; the jaw at tick 58348;
+  whether a test holds a tell inside a laugh; the packed
+  road; the page as served. Next item 244; next read OS.
+- No head file made; nothing fitted, drawn or offered;
+  nothing MET; none picked. Tally 816 cells, 185 not held, 5
+  not judged.
