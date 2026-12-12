@@ -5942,3 +5942,19 @@ run: ecafd11e, 0ede6f9a, scratch 13409779. No draw; nothing made.
   outside second_builder: 0 files): none of his tells these counts
   by line file. Why the counts spread so: NOT READ.
 - Tally: 413 cells, 102 not held, 4 not judged.
+
+### Forecast FM, written 8:53 PM MT before the run (reader NOT TRIED)
+
+Reader shapes_that_stand_in_the_frames_where_the_second_file_reads_
+more_over_10_over_every_frame.py, film ecafd11e against scratch
+13409779, no row left out, join 0743e0b4e. Out: b6437/b6729_shapes_
+that_stand_in_the_frames_where_the_scratch_13409779_reads_more_over_
+10_than_film_ecafd11e_join_0743e0b4e.json.
+
+- FM1 (a CHECK against my every-frame record b6437/b6635_off_by_
+  point_film_ecafd11e_against_scratch_13409779...json): frames of
+  more 1,846 of 29,126; the frame where the scratch's count is most
+  over ecafd11e's is C7.09 frame 105, 226 against 254.
+- FM2 (a GUESS): over half of the 1,846 hold a smile or cheekSquint
+  shape on with a viseme on.
+- FM3 (a GUESS): jawOpen stands in over 90 in 100 of the 1,846.
