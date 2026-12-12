@@ -4143,3 +4143,18 @@ For stacks (ante, bet, call) the tool prints counts too; I do not carry them: th
 touch, let go and cut, and my sum does not read that.
 NOT READ: the seat's px for any of it; whether Sal's drawn hand is still at the cards on the tick of the cut.
 A read on scratch calls no bar MET. Nothing named, offered or laid; no src or test of record changed.
+
+### 45.54 (after 45.53): BY FILE, no start: where Sal's drawn hold is when the two cut cards go (one of 45.53's NOT READ)
+From my print of Dec 11, zz_s21men.men.onfe5aba7b.log (rough, hand.whole, seed 21, the list not read), its ZZH rows
+(the drawn card to Sal's drawn L hold; MEASURED then, read again now):
+| tick | Sal doing | card.17 to his L hold | card.47 to his L hold |
+| 7,435 | "deal the draw" since 7,356 | 51.1 mm | 49.5 mm |
+| 7,436 (the cut) | "idle" since 7,436 | 48.6 mm | 47.1 mm |
+| 7,437 (both "goes") | "idle" | 43.4 mm | 38.6 mm |
+| 7,438 | "idle" | 76.5 mm | 71.6 mm |
+| 7,440 | "idle" | 152.4 mm | 147.4 mm |
+| 7,444 | "idle" | 296.2 mm | 287.4 mm |
+For card.6, let go by the giver on 7,416 with no cut: 59.6 mm on 7,415, 66.0 mm on 7,416, 56.3 mm on 7,417.
+So in this one case the two cut cards leave from within 48.6 mm of his drawn L hold, as near as card.6 is at its
+own let go; his action on that tick is "idle". One case, rough, the list not read; with the list read NOT READ.
+The seat's px NOT READ. A read on scratch calls no bar MET. Nothing named, offered or laid.
