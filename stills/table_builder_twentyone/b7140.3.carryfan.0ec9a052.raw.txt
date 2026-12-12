@@ -1,0 +1,57 @@
+HEAD 0ec9a052cfa8781588d80ef19f9977a3d106770c changes 0 zz 0
+COMMAND NO_COLOR=1 npx vitest run --project unit --reporter=verbose tests/table.carryfan.test.ts
+BOUNDS stopped after 68 s; stopped under 1600 MB available; not started under 1640 MB available or 2000 MB free on /
+START 12:11:43 PM available 7155 MB (the available column), disk 9384 MB free on /
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/table.carryfan.test.ts > the table carries each man's fan of the game's cards in his left hand > rough: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own
+MEASURED rough Vince: the table's fan drawn at his left hold at 253 steps read, on their way at 1, laid in his row at 7 (vince.action.fold.1, vince.action.fold.2); the farthest card's middle from his left hold 87.8 mm; no mesh of a fan of his own
+
+stdout | tests/table.carryfan.test.ts > the table carries each man's fan of the game's cards in his left hand > film: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own
+MEASURED film Vince: the table's fan drawn at his left hold at 253 steps read, on their way at 1, laid in his row at 7 (vince.action.fold.1, vince.action.fold.2); the farthest card's middle from his left hold 87.8 mm; no mesh of a fan of his own
+
+ × |unit| tests/table.carryfan.test.ts > the table carries each man's fan of the game's cards in his left hand > rough: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own 1996ms
+   → rough Donnie fold.0@8: card.5 is 0.250 of its way from row to hand, mm: expected 28.424070361340434 to be less than 0.01
+ × |unit| tests/table.carryfan.test.ts > the table carries each man's fan of the game's cards in his left hand > film: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own 3272ms
+   → film Donnie fold.0@8: card.5 is 0.250 of its way from row to hand, mm: expected 28.424070361340434 to be less than 0.01
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/table.carryfan.test.ts > the table carries each man's fan of the game's cards in his left hand > rough: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own
+AssertionError: rough Donnie fold.0@8: card.5 is 0.250 of its way from row to hand, mm: expected 28.424070361340434 to be less than 0.01
+ ❯ tests/table.carryfan.test.ts:117:135
+    115|                 const inHand = fanCardPose(hold, i, cards.length);
+    116|                 const want = [0, 1, 2].map((a) => row.p[a]! + (inHand.…
+    117|                 expect(dist3(drawn(t.id).p, want) * 1000, `${label}: $…
+       |                                                                                                                                       ^
+    118|               });
+    119|               return;
+ ❯ check tests/table.carryfan.test.ts:113:21
+ ❯ tests/table.carryfan.test.ts:146:95
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/table.carryfan.test.ts > the table carries each man's fan of the game's cards in his left hand > film: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own
+AssertionError: film Donnie fold.0@8: card.5 is 0.250 of its way from row to hand, mm: expected 28.424070361340434 to be less than 0.01
+ ❯ tests/table.carryfan.test.ts:117:135
+    115|                 const inHand = fanCardPose(hold, i, cards.length);
+    116|                 const want = [0, 1, 2].map((a) => row.p[a]! + (inHand.…
+    117|                 expect(dist3(drawn(t.id).p, want) * 1000, `${label}: $…
+       |                                                                                                                                       ^
+    118|               });
+    119|               return;
+ ❯ check tests/table.carryfan.test.ts:113:21
+ ❯ tests/table.carryfan.test.ts:146:95
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  19:11:44
+   Duration  6.95s (transform 1.69s, setup 0ms, import 1.48s, tests 5.27s, environment 0ms)
+
+EXIT 1
+END 12:11:51 PM, 8 s by the wall; available at the least 6736 MB, now 7164 MB (the available column), read each second; disk 9384 MB free on /
+Headset: UNKNOWN

@@ -1,0 +1,83 @@
+B7140: RESULT. A TEST OF RECORD IS RED ON (a4); STOPPED THERE
+The table's second builder, 12:12 PM MT, Dec 12, 2026 (clock read).
+MEASURED by me unless marked; NOT CAST by the first table.
+Headset: UNKNOWN against every number.
+
+RED FIRST
+ tests/table.carryfan.test.ts alone on (a4) 0ec9a052: EXIT 1,
+ 2 failed (2). No retry. As I forecast before the start
+ (383c6e7d).
+ THE CHECK, by file: its line 117,
+  expect(dist3(drawn(t.id).p, want) * 1000, "<label>: <card> is
+  <share> of its way from row to hand, mm").toBeLessThan(0.01)
+  called from its line 113 (check) and line 146.
+ THE FIRST STEP THAT FAILS, the same in both rows:
+  "rough Donnie fold.0@8: card.5 is 0.250 of its way from row
+  to hand, mm: expected 28.424070361340434 to be less than 0.01"
+  "film Donnie fold.0@8: card.5 is 0.250 ..." the same number.
+  Donnie, action "fold", variant 0, step 8, card.5, a quarter
+  of its way: drawn 28.424 mm off the straight line between
+  its place in his row and its place in his hand. Vince's
+  steps before it passed (the file takes Vince first).
+ THE CAUSE, by file, NOT by a run: trial (a2)'s lines in
+  draw.ts (1762 to 1774 and 1960 to 1976 on (a4)) move Donnie's
+  cards on a way off the straight line onto a bowed one round
+  a ball of 90 mm at his hand. (a4) sits on (a2) at 90 mm and
+  adds 12 lines that touch no place. So I hold the red to be
+  (a2)'s, on every tree from it: NOT RUN on (a2) at 90 mm
+  0e336246, on (a) 3bb48983 or on the top 0743e0b4. My last
+  green of this file is Dec 11 on b504a118 (b6528.3).
+
+MY MISS. From (a) on I ran the fan steps file and never this
+one, and did not read by file that the bowed way goes against
+a check of record until today's forecast, minutes before the
+start. Every "0 crossings" I gave for (a2), (a4), (a5), (a6),
+(a7) was on a tree with this file red, as I now hold.
+
+GUARD. No hash, count or name in B7140 differs from my paper.
+
+(2) BY FILE, NO START (paper b7140.2.result.txt, 1276f402).
+ Donnie on (a4), the most turn in a tick, seed 2 | seed 3:
+  a kept card, whole turn          25.339 | 25.212
+  a given-up card, thin axis only  25.1 | 25.1 on the tick it
+   leaves; 25.2 | 25.2 after
+  a given-up card, whole turn      NOT HELD by the prints
+ One forecast FELL (written before any start): the file's 29.2
+ at tick 12149 is NOT the 25-degree step. Those are at ticks
+ 12139, 12141, 12142. At 12149 card.15 lies flat in the air,
+ its thin axis still for six ticks: the 29.2 is a turn about
+ its own thin axis on the tick his kept cards land, a kind my
+ probe does not write, on any night. By the rule (arithmetic):
+ 26 at the most and the path's own turn beside it, against the
+ file's 30. So the 29.2 stands on seed 2 alone still.
+
+(3) TWO STARTS, in the order given
+ bash /tmp/b7140.sh heldcards: tests/table.heldcards.test.ts
+  alone on (a4): EXIT 0, 3 passed (3), 7 s by the wall (bound
+  67 s), 12:11:28 to 12:11:35 PM. Available 7,180 MB before,
+  least 6,726, after 7,160; / 9,384 MB free before and after.
+  Forecast HELD in every line. Print
+  b7140.3.heldcards.0ec9a052.raw.txt.
+ bash /tmp/b7140.sh carryfan: tests/table.carryfan.test.ts
+  alone on (a4): EXIT 1, 2 failed (2), 8 s by the wall (bound
+  68 s), 12:11:43 to 12:11:51 PM. Available 7,155 MB before,
+  least 6,736, after 7,164; / 9,384 MB free before and after.
+  Forecast HELD in every line (EXIT 1; 2 failed; line 117;
+  Donnie; 1 to 60 mm: 28.424; 7 to 12 s). Print
+  b7140.3.carryfan.0ec9a052.raw.txt.
+
+(4) THREE LINES, MY HOLDING ONLY
+ Not as it stands: (a4) has a test of record red beneath it
+ (the carry fan file, line 117, by (a2)'s bowed way), and its
+ 29.2 against 30 stands on one night and is of a kind I have
+ not read.
+ What I would read first: the carry fan file alone on (a2) at
+ 90 mm and on the top, 8 s each, to place the red by a run and
+ not by file alone.
+ Then the whole turn of a given-up card to the end of its path
+ on seeds 2 and 3 (one probe line more, two starts).
+
+STANDING. Nothing named, offered, joined or laid. Nothing called
+MET or NOT MET by me. No bar set. No test of record written or
+changed; no limit moved. Faults FOUND, NOT MENDED. Scratch not
+offered. Home tree clean, nothing open.
