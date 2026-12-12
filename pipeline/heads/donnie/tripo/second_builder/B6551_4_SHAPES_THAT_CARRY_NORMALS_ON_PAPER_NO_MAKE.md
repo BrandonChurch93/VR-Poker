@@ -7378,3 +7378,18 @@ Lips' box, skin points the face moves, off in degrees:
   Which of the four pairs: NOT READ yet (next read). No cause
   supposed. Nothing MET.
 - Tally: 483 cells, 115 not held, 4 not judged.
+
+### Forecast LH, written 11:36 PM MT, before the run
+
+A read by sum on paper, NO head file made, no draw; same older
+reader (45b5fd76c), film ecafd11e, NOT FITTED. Four faces: the
+frown pair at 156 with ONE of the frame's other pairs beside it
+(eyeSquint 100; mouthPress 12; browDown 231; noseSneer 98), each
+with no rows and with a row on each shape; and each of the four
+pairs alone with its rows.
+
+- LH1 (a GUESS): of the four, the noseSneer pair beside the frown
+  pair reads the greatest mean off with rows.
+- LH2 (a GUESS): at least one of the four reads a mean off with
+  rows over 10 degrees.
+No cause supposed.
