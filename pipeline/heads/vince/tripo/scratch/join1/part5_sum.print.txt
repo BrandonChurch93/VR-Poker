@@ -1,0 +1,56 @@
+capped: root 2182 MB, /dev/shm 3454 MB, memory 6671 MB free, 10:43:43 AM
+part5_sum.py | the bound 30 s | root free at the start: 2181 MB (no run under 1,640 MB), /dev/shm 3453 MB
+######## placed
+   the rough file: public/assets/men/vince-head.rough.glb | 3539896 B | sha256 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f | the head 7439 points, 12646 triangles | jawOpen's largest step 63.114 mm | triangles by part: U 6014, L 455, X 110, B 216, C 5851 | skinBehindTheLips 144 points | its toothpick's rest place (21.017, -104.945, 54.216) mm
+   the film file: public/assets/men/vince-head.film.glb | 9989532 B | sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843 | the head 28273 points, 50600 triangles | jawOpen's largest step 66.150 mm | triangles by part: U 24590, L 1199, X 151, B 1455, C 23205 | skinBehindTheLips 946 points | its toothpick's rest place (21.401, -104.399, 52.791) mm
+   placed own00 read | 0.8 s
+   placed own01 read | 1.2 s
+   placed own02 read | 1.6 s
+   placed own03 read | 1.9 s
+   placed own04 read | 2.3 s
+   placed own05 read | 2.6 s
+   placed own06 read | 3.0 s
+   placed own07 read | 3.4 s
+   placed own08 read | 3.7 s
+   placed own09 read | 4.1 s
+   placed own10 read | 4.4 s
+######## made
+   the rough file: /dev/shm/join1/most/vince-head.rough.most.glb | 3539896 B | sha256 3bbebfc7b6198c36aa54b3927cda41b946f6edcadfb6d3eaf4c084a81606ed28 | the head 7439 points, 12646 triangles | jawOpen's largest step 63.114 mm | triangles by part: U 6014, L 455, X 110, B 216, C 5851 | skinBehindTheLips 144 points | its toothpick's rest place (26.663, -102.602, 57.488) mm
+   the film file: /dev/shm/join1/most/vince-head.film.most.glb | 9989532 B | sha256 e859af482acbf10aefa91131cc83e5556122f949470139fbadda73bb9f313b54 | the head 28273 points, 50600 triangles | jawOpen's largest step 66.150 mm | triangles by part: U 24590, L 1199, X 151, B 1455, C 23205 | skinBehindTheLips 946 points | its toothpick's rest place (26.476, -102.249, 56.531) mm
+   made own00 read | 4.9 s
+   made own01 read | 5.3 s
+   made own02 read | 5.7 s
+   made own03 read | 6.0 s
+   made own04 read | 6.4 s
+   made own05 read | 6.7 s
+   made own06 read | 7.1 s
+   made own07 read | 7.5 s
+   made own08 read | 7.8 s
+   made own09 read | 8.2 s
+   made own10 read | 8.6 s
+######## the counts of OPEN of 13, own00 to own10; each tier's head with its own toothpick; "U alone" is that head with its part U taken out and the other tier's part U put in
+   placed, the rough head and toothpick, at the file's ring: own 0,0,0,5,9,13,13,13,13,13,13 | U alone 0,0,0,5,9,13,13,13,13,13,13 | L alone 0,0,0,5,9,13,13,13,13,13,13 | X alone 0,0,0,5,9,13,13,13,13,13,13 | B alone 0,0,0,5,9,13,13,13,13,13,13 | C alone 0,0,3,0,4,8,10,13,13,13,13 | whole 0,0,2,0,4,8,10,13,13,13,13
+   placed, the rough head and toothpick, at 1.05 mm: own 0,0,0,3,10,13,13,13,13,13,13 | U alone 0,0,0,3,10,13,13,13,13,13,13 | L alone 0,0,0,3,10,13,13,13,13,13,13 | X alone 0,0,0,3,10,13,13,13,13,13,13 | B alone 0,0,0,3,10,13,13,13,13,13,13 | C alone 0,0,0,0,3,8,13,13,13,13,13 | whole 0,0,0,0,3,8,13,13,13,13,13
+   placed, the film head and toothpick, at the file's ring: own 0,0,0,0,0,3,6,9,13,13,13 | U alone 0,0,0,0,0,3,6,9,13,13,13 | L alone 0,0,0,0,0,3,6,9,13,13,13 | X alone 0,0,0,0,0,3,6,9,13,13,13 | B alone 0,0,0,0,0,3,6,9,13,13,13 | C alone 0,0,0,1,5,9,13,13,13,13,13 | whole 0,0,0,1,5,9,13,13,13,13,13
+   placed, the film head and toothpick, at 1.05 mm: own 0,0,0,0,0,0,5,12,13,13,13 | U alone 0,0,0,0,0,0,5,12,13,13,13 | L alone 0,0,0,0,0,0,5,12,13,13,13 | X alone 0,0,0,0,0,0,5,12,13,13,13 | B alone 0,0,0,0,0,0,5,12,13,13,13 | C alone 0,0,0,0,5,11,13,13,13,13,13 | whole 0,0,0,0,5,11,13,13,13,13,13
+   made, the rough head and toothpick, at the file's ring: own 10,13,13,13,13,13,13,13,13,13,13 | U alone 9,13,13,13,13,13,13,13,13,13,13 | L alone 10,13,13,13,13,13,13,13,13,13,13 | X alone 10,13,13,13,13,13,13,13,13,13,13 | B alone 11,13,13,13,13,13,13,13,13,13,13 | C alone 10,13,13,13,13,13,13,13,13,13,13 | whole 9,13,13,13,13,13,13,13,13,13,13
+   made, the rough head and toothpick, at 1.05 mm: own 13,13,13,13,13,13,13,13,13,13,13 | U alone 11,13,13,13,13,13,13,13,13,13,13 | L alone 13,13,13,13,13,13,13,13,13,13,13 | X alone 13,13,13,13,13,13,13,13,13,13,13 | B alone 13,13,13,13,13,13,13,13,13,13,13 | C alone 13,13,13,13,13,13,13,13,13,13,13 | whole 11,13,13,13,13,13,13,13,13,13,13
+   made, the film head and toothpick, at the file's ring: own 6,13,13,13,13,13,13,13,13,13,13 | U alone 8,13,13,13,13,13,13,13,13,13,13 | L alone 6,13,13,13,13,13,13,13,13,13,13 | X alone 6,13,13,13,13,13,13,13,13,13,13 | B alone 5,13,13,13,13,13,13,13,13,13,13 | C alone 6,13,13,13,13,13,13,13,13,13,13 | whole 5,13,13,13,13,13,13,13,13,13,13
+   made, the film head and toothpick, at 1.05 mm: own 6,13,13,13,13,13,13,13,13,13,13 | U alone 10,13,13,13,13,13,13,13,13,13,13 | L alone 6,13,13,13,13,13,13,13,13,13,13 | X alone 6,13,13,13,13,13,13,13,13,13,13 | B alone 4,13,13,13,13,13,13,13,13,13,13 | C alone 6,13,13,13,13,13,13,13,13,13,13 | whole 4,13,13,13,13,13,13,13,13,13,13
+######## which parts the hid lines meet, the head as it is (a line may meet more than one part); lines over the 11 poses and 13 places
+   placed, the rough head and toothpick, at the file's ring: lines 143, hid 51 | hid lines that meet U 3, L 0, X 0, B 29, C 33 | hid by one part alone: U 1, L 0, X 0, B 16, C 20
+   placed, the rough head and toothpick, at 1.05 mm: lines 143, hid 52 | hid lines that meet U 0, L 0, X 0, B 31, C 34 | hid by one part alone: U 0, L 0, X 0, B 18, C 21
+   placed, the film head and toothpick, at the file's ring: lines 143, hid 86 | hid lines that meet U 7, L 0, X 0, B 36, C 81 | hid by one part alone: U 0, L 0, X 0, B 3, C 47
+   placed, the film head and toothpick, at 1.05 mm: lines 143, hid 87 | hid lines that meet U 5, L 0, X 0, B 39, C 83 | hid by one part alone: U 0, L 0, X 0, B 3, C 48
+   made, the rough head and toothpick, at the file's ring: lines 143, hid 3 | hid lines that meet U 2, L 0, X 0, B 1, C 0 | hid by one part alone: U 2, L 0, X 0, B 1, C 0
+   made, the rough head and toothpick, at 1.05 mm: lines 143, hid 0 | hid lines that meet U 0, L 0, X 0, B 0, C 0 | hid by one part alone: U 0, L 0, X 0, B 0, C 0
+   made, the film head and toothpick, at the file's ring: lines 143, hid 7 | hid lines that meet U 7, L 0, X 0, B 0, C 0 | hid by one part alone: U 7, L 0, X 0, B 0, C 0
+   made, the film head and toothpick, at 1.05 mm: lines 143, hid 7 | hid lines that meet U 7, L 0, X 0, B 0, C 0 | hid by one part alone: U 7, L 0, X 0, B 0, C 0
+Q1 (the controls: own as RR and FF, 88 of 88; whole as swap4_sum.print.txt's FR and RF, 88 of 88): own 88 of 88 | whole 88 of 88 : HELD
+the measure over the 88 cells: M(U) 9, cells moved 4 | M(L) 0, cells moved 0 | M(X) 0, cells moved 0 | M(B) 4, cells moved 3 | M(C) 84, cells moved 17 | W (the whole swap) 89, cells moved 21
+   on the placed files alone: M(U) 0 | M(L) 0 | M(X) 0 | M(B) 0 | M(C) 84 | W 83
+   on the made files alone: M(U) 9 | M(L) 0 | M(X) 0 | M(B) 4 | M(C) 0 | W 6
+Q2 (M(C) = 0: the inside and the rest move no count): M(C) 84 : FELL
+Q3 (the largest M is M(L) or M(X); my one pick L): the largest is M(C) = 84 : FELL | as my one pick: NO
+Q4 (the bound 30 s; 7 to 13 s expected): 8.6 s : HELD | root free at the end: 2181 MB
+capped: exit 0
