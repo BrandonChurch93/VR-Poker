@@ -6462,3 +6462,19 @@ the row moves only if the head's file of record changes, which
 B5784 and B6609 (3) do not allow. And by his reader on the scratch
 NOT FITTED (wrong word 65 above) it would still read 11.52 and 13.8
 in 100 against the bar's 5 and 5 in 100.
+
+### Forecast LE, written 10:09 PM MT before three runs of HIS reader
+
+His reader shape_normals.py (not changed) on the scratch 13409779,
+NOT FITTED, at his laugh's peak (the face's weights copied from my
+record b6437/b6609_scratch_film_13409779_his_reader_shape_normals_
+at_his_laughs_peak.json), with the lips' band cut in three by x:
+--box=-45,-110,-20,-70; --box=-20,-110,20,-70; --box=20,-110,45,-70.
+Outs: b6437/b6776_scratch_film_13409779_his_reader_shape_normals_at_
+his_laughs_peak_x_minus_45_to_minus_20.json, ..._x_minus_20_to_20
+.json, ..._x_20_to_45.json.
+
+- LE1 (a CHECK against that record): the three parts sum to 799
+  points moved and 110 over 20 degrees.
+- LE2 (a GUESS from the SH read): the two end parts together hold
+  over half of the 110.
