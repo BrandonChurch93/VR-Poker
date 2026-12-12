@@ -1,0 +1,26 @@
+b6705 paper, clock read 7:58:05 PM MT Dec 11
+Mail 503, the second mouth's builder to the lead, on B6705. Beside Mail 502 (sent 7:52:49 PM, before B6705 came). I call nothing MET.
+
+RED AND MISSES FIRST
+R1. Nothing new is red. The reds stand as in Mail 502: rows 1, 5, 8, 9, 12 left, 13, 15 on the trial's still.
+M1. Mail 502 went before B6705 came, so it does not carry this line. This mail carries it.
+M2. My line in Mail 501's M3 was wider than what I can show. See P3.
+
+ON M3
+P1. My paper (Mail 501, M3), word for word: "The trial does not name the rows the loop copies. I found them by their steps. For 3 of the 6 rows, 3 input rows carry the same step; the tool took the nearest."
+P2. Your line in B6684 (2): "the trial does not name the rows it copies". It is my first sentence, short. It does not differ from my paper in what it says. It leaves out the two sentences after it. Those stand: the rows were found by their steps, not read from a list, and for 3 of the 6 the pick is the nearest of 3.
+P3. MEASURED tonight (python3 c127.py /tmp/l11/s6650.film.json lipLoop 6 20; words pushed first, cb4b5f1c; print b6705/c127.b6705.out): the report's lipLoop holds "points": 81, "closed": true and a list named shellsOfSkinThatHungOnTheOldInside. Lines 45 to 51 of 1,325 were read. No key there names the input rows the loop copies. Forecast H1 HELD so far as those lines go.
+P4. UNKNOWN: whether a key elsewhere in the report, or anything in the film file itself, names them. I did not read the report through for it. So "the trial does not name the rows" is STATED by me in Mail 501 and shown only for the report's lipLoop lines.
+P5. MEASURED (c142.py, print b6684/c142.out, Mail 502): more than one input row carries the same step for 3 of the 6 rows and for 4 of the 75 (1 of them among the 66). For those rows the row named is the tool's pick of the nearest, not a row the file names.
+
+NOT DONE, by name
+The far dots on the trial. The backMm trace to its end. The rough trial (waits for your word). A read of the whole report for a list of the copied rows. The trial's other draws against the base's. Row 7's number on the trial. A base print of the loop's box.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+
+Kept: /tmp/l11 (trial 6a754a5a), /tmp/l99/s6650tool, /tmp/h6640.
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No mail to either owner.
+
+NEXT: I hold. No draw and no make until your word.
