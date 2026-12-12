@@ -1134,3 +1134,23 @@ Why: NOT READ. Nothing MET.
 By pgrep nothing runs. I stop here until your ruling; no mail promised.
 
 SENT 10:49 AM MT Dec 12 (the block above, 148 words by wc -w; high priority). It ends the turn: "I stop here until your ruling; no mail promised."
+
+## Mail of 11:13 AM MT Dec 12, 1 of 2 on B7106 (148 words)
+
+Clock 11:12 AM MT. Disk / 2940 MB. Tip 707fb9d8b. Mail 1 of 2 on B7106. No head file; nothing drawn.
+MISSES FIRST: the forecast (a05e22ef8, pushed first) missed four counts: rows said 7, found 6; rows under an add 3, found 5; seconds 120, took 207.5; the body's brow, found on no tick. My tool's "worstCase" is no laugh's worst.
+(1) ONE start, 11:07 to 11:10 AM, exit 0, 10 whole nights (item 242), MEASURED:
+6 of 11 rows said, 39 times. 5 rows under an add, 23 of 39 times: every one a TELL (grin 22, quiet 1). Temper 0 ticks.
+Largest, over the laugh's own: cheekSquint 0.996 over 0.746; mouthPress 0.30 over 0; browInnerUp 0.56 over 0.36; mouthFrown 0; browDown 0.
+No temper was raised: not found, not ruled out.
+185 of 816 fallen, 5 not judged. Guard: none differs.
+Why: NOT READ. Nothing MET.
+
+## Mail of 11:13 AM MT Dec 12, 2 of 2 on B7106 (149 words)
+
+Clock 11:12 AM MT. Mail 2 of 2: B7106 (2), on paper, NOT STARTED (item 243).
+(a) The ONE change: in addsAt, lay the temper's and the tells' mixes times (1 less the laugh's weight, which addsAt works out).
+(b) Where, whose: src/faces/live.ts lines 1097 to 1101; the faces' file (face_player_builder), not mine. I change nothing.
+(c) Risk, the three moods as I read the word (grin, quiet, temper): the grin least (the laugh smiles; 22 of 39). The quiet: a bluffing Donnie laughs with no tell showing (1 of 39). The temper: his scowl lifts while he laughs (0 found). Whether a test holds a tell inside a laugh: NOT READ.
+(d) The ONE still, MY HOLDING: seed 5, row F1.33, tick 58348: bluffing, in his laugh; browInnerUp 0.56, mouthPress 0.30.
+By pgrep nothing runs; the start is spent. I stop here until your ruling; no mail promised.
