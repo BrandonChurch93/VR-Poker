@@ -1,0 +1,59 @@
+B7098 (1): FORECAST, WRITTEN AND PUSHED BEFORE ANY START
+The table's second builder, 10:45 AM MT, Dec 12, 2026 (clock read).
+Every number here is a FORECAST, mine, NOT CAST by the first
+table. Headset: UNKNOWN against every number.
+
+THE TRIAL (a5), MY WORDING: the turn of a card Donnie gave up
+goes EVENLY: its own rule's turn (rideWayPose) at a share that
+falls by one part of FAN_WAY_TICKS (12) a tick from the tick it
+left his hand, the kept cards' mean pace, or at its own share
+where that is less; wherever he keeps a card of that fan (in his
+hand, on its way or lying in his row). Its place is not touched.
+WHAT IT GIVES UP, said before the start: (a4)'s "never more
+upright than the kept". By file the kept cards go 3 steps of 1/9
+in 3 ticks and stand the fourth; a line that is never above
+that stair must fall as fast as the stair on those 3 ticks (the
+same 25 degrees) or jump on the first. So the even line here may
+stand up to about one kept step (about 17 degrees of swing) more
+upright than the kept cards, on one tick in four.
+Scratch (a5): 20934d6dbaf819b3aec9b4beb11525efb79944b8, branch
+twentyone/scratch-a5-b7098-on-a4, on (a4) 0ec9a052. draw.ts
+only, 9 lines in, 4 out. NOT OFFERED. Type check before any
+start: timeout 280 node_modules/.bin/tsc --noEmit, exit 0.
+THE PROBE, one line more (ZZP A: a card of his, its thin axis as
+drawn), so that the turn on the tick a card leaves his fan is
+counted (reader b7098.2.giventurn.py.txt). sha256 81733c8f...;
+the probe of record before it 42a06b97... is kept beside it.
+That count has NOTHING BESIDE IT: the top, (a2) and (a4) were
+printed without the line.
+
+WHAT: TWO starts granted (B7098 (1)), one at a time:
+bash /tmp/b7098.1.sh 2   then   bash /tmp/b7098.1.sh 3
+Bound 75 s each. STOP at the first red.
+
+FORECAST, seed 2 | seed 3 ((a4) beside it)
+ Wall 44 to 56 s | 64 to 74 s; exit 0, 1 passed. Least on the
+  available column 6,400 to 6,750 MB. Ways 45 | 63.
+ Joints and palm through a card of his fan on its way: 0 | 0.
+ Two of his fan on their way: 0 | 0.
+ KEPT WITH GIVEN UP ((a4) 0 | 0; (a2) 47 | 104): 0 to 20 | 0 to
+  40. I do NOT forecast that the 0 | 0 is kept: on (a2) way S
+  50965 has 8 crossings on a tick where the given card is only
+  about 13 degrees more upright than the kept. More than 0 on
+  at least one night is what I expect.
+ Two not his ((a4) 0 | 0; (a2) 25 | 39): 0 to 25 | 0 to 39
+  (cards given up a tick apart are a step apart in turn).
+ One his and not on its way ((a4) 0 | 0): 0 to 6 | 0 to 6.
+ A part of his hand through a card not his ((a4) 246 | 294):
+  240 to 300 | 290 to 380.
+ Most turn of a card of HIS in a tick: 25.339 | 25.212, as (a4).
+ MOST THIN-AXIS TURN OF A GIVEN-UP CARD IN A TICK, after the
+  leaving tick ((a4) 25.2 | 25.2; (a2) 13.3 | 13.4): 17.5 to 20.5
+  on both (three quarters of the kept cards' step). Pairs over
+  20 degrees ((a4) 87 of 290 | 126 of 358): 0 to 10 | 0 to 15.
+ ON THE TICK IT LEAVES HIS FAN (new count, nothing beside it):
+  the most 15 to 32 degrees. LOOSE: the hand's own move in that
+  tick is in it and I have not read it.
+A fallen forecast on the first start is written and pushed
+before the second. No bar is set; nothing is called MET or NOT
+MET; no test of record is run, written or changed.
