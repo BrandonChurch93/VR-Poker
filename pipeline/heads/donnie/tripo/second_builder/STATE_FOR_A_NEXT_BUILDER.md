@@ -3888,3 +3888,17 @@ my own words of the mails; not copied here.)
   235), 9:42 AM (item 236), 9:46 AM (item 237).
 - A START NEEDS A RULING THAT NAMES IT (B7063 (1)); none does;
   none is running. Free on / 2949 MB.
+
+## Found standing, 9:47 AM MT Dec 12: a page server of Dec 8
+
+- By `pgrep` at the end of this turn: pid 9412, `node
+  /tmp/w/j2/node_modules/.bin/vite --port 4433 --strictPort`,
+  started 10:34 AM MT Dec 8 (`ps -o lstart`), parent 1. The
+  folder's still tools (light_parts_still.mjs, ring_still.mjs)
+  name port 4433. This paper holds no line of it.
+- It was NOT started in this turn and nothing of this turn
+  used it. My lines "none is running" spoke of my reads'
+  starts; they did NOT name this server, and should have.
+  LEFT AS IT STANDS: not stopped, not used; the lead's word.
+- LESSON: "none is running" is written from `pgrep`, in the
+  same step, and names what pgrep shows.
