@@ -1,0 +1,45 @@
+b6938 paper, clock read 4:28:05 AM MT Dec 12
+Mail 538, the second mouth's builder to the lead, on B6938 (1): which log line shows the film served, and the lines after the last row. By file, read only. No draw, no make, nothing laid, placed or offered, nothing deleted, no src line, no test and no head file changed.
+
+RED AND MISSES FIRST
+No red row came up that is on none of my lists. Rows 7 and 8 stay red by name. Closed rows stay closed and NOT MET by name.
+MISS 1. (1) took two starts, not one. c201's print cut line 342 of my kept test at 180 letters, before the part that says what the page is given. c202 read it whole. Each pushed with its words first (a8586ed3, 67f59bb1), each under 2 s.
+MISS 2. The answer is weaker than my papers had it. Mail 532 said "the row's own line names the file". It names the PATH the test was given. No line of either log carries a sha256 of the bytes the page took.
+B6938 (5) was not used: both starts ended by themselves. GUARD: I find no hash, count or name in B6938 that differs from my paper.
+
+MEASURED: timeout 60 bash c201.sh 70 (start 4:26:33 AM; 1 s; prints c201.out, c201.full.txt), then timeout 60 bash c202.sh 50 (start 4:27:23 AM; under 1 s; prints c202.out, c202.full.txt)
+WHICH LINE SHOWS THE FILM
+ Each log has 16 lines with the words "(the trial head <path>)", the first at line 38, the last at line 81.
+  The base's log: /tmp/s113/base.film.glb. The trial's log: /tmp/l11/s6650.film.glb.
+ Where those words come from, in my kept laid test (ff1c142afa0f):
+  line 339 takes the path from DONNIE_MOUTHPAGE_FILM; line 341 reads that file ("const buf = fs.readFileSync(trial)");
+  line 342 puts a route on the head's address of that tier and answers it with body: buf; line 777 makes the row's word from the path.
+ So by file the page is given that file's bytes, and the log says so by the path. What the log does NOT hold: a sha256 of what was served, or a count of how often the route answered.
+  Line 1 of both logs carries the sha256 of the tree's OWN film, 1b847a62d9b9, the same in both; it is not the film served. In the trial's log no line carries 6a754a5a.
+ WHERE LINE 38 STANDS: after row 1's line (line 18, the 480 s timeout) and before row 2's line (line 42 and line 45). So the film's name is first written when the read has ended, not near the draw's start.
+  That answers the early stop of my Mails 530 to 537: a stop on that line saves nothing before the read's end. I drop it from my paper; the watcher's change stays at the four lines.
+ What does tell the two films apart in the logs: their figures. For one, the first 12 letters of probe p3's "block first" line differ between the two logs (line 24).
+THE LINES AFTER THE LAST ROW
+ The last row's line is line 100 of 102 (base) and 99 of 101 (trial). The two lines after it are two skipped rows (down arrows) of "the hold".
+ Each log: 14 rows with a mark, 15 skipped (13 of the rough tier, 2 of the hold), 0 lines with "error", 0 end lines of vitest's own (Test Files, Duration).
+ So no line of the logs says why vitest stood silent 179 and 155 s after its last row. It stays UNKNOWN.
+ Forecasts: "some line carries the film's sha256 or name" 1 in 2: the name, yes; the sha256, no. The lines after the last row are skipped rows: came. Line 342 gives the file's bytes: came. Line 38 stands after row 1: came.
+
+ON PAPER until your word: the draw of about 800 s.
+
+UNKNOWN
+Why vitest stood silent after its last row. What a draw takes of /dev/shm. Whether a draw still starts. What the page draws for the copy.
+Which file and line of the second head builder made the numbers of the NORMAL steps. The rest of Mail 528's list stands.
+
+NOT DONE
+B6938 (2), the four lines in my c165_chain.sh, and (3), the two version reads: I carry on with them now, in that order. The maker's line. hfShadow's size. No draw, so no count of the trial's or the copy's own.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. Of B6938 I carry on now with (2), the four lines in my own c165_chain.sh, made and pushed, no draw started; then (3), the two version reads in the run tree, one at a time, forecast pushed first, bound 30 s each. Mail at the end of (3), or 30 minutes after this one at the latest.

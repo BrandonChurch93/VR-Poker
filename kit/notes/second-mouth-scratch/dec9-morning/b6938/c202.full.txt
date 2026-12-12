@@ -1,0 +1,33 @@
+MY LAID TEST AS KEPT (sha256 ff1c142afa0f), lines 339 to 343, whole:
+   339: const trial = tier === "rough" ? process.env.DONNIE_MOUTHPAGE_ROUGH : process.env.DONNIE_MOUTHPAGE_FILM;
+   340: if (trial) {
+   341: const buf = fs.readFileSync(trial);
+   342: await page.route(`**/assets/men/donnie-head.${tier}.glb*`, (route: { fulfill: (opts: unknown) => Promise<void> }) => route.fulfill({ status: 200, contentType: "model/gltf
+        -binary", body: buf }));
+   343: }
+   line 777 (where the row's word for the head is made): return { read, seat, head: trial ? `the trial head ${trial}` : "the tree's own head" };
+LOG page_c165b.film.log: row 1's line is line 18; the first line that names the film is line 38; row 2's line is line 42; lines that name the film: 16; lines before row 1's line that are not skipped rows or the tree's line: 3
+   lines 19 to 37, between row 1's line and the film's name, their first 110 letters:
+      19:    → Test timed out in 480000ms.
+      20: If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testT
+      21: stdout | tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's p
+      22: [mouthpage] film eye: his face's front, -0.0431, 1.25, 0.8563: the seat's eye turned 2.8 degrees about the aim
+      23: [mouthpage SCRATCH c120] film probe p3 lamps: lights under the root 10; named no-lamp-b6684 0; names and stren
+      24: [mouthpage SCRATCH c120] film probe p3 block first: 2105042105051e05041c05041804031503021403021403021303021303
+      25: [mouthpage SCRATCH c120] film probe p3 block loop 742 773 524 551: b060495828202507062206052407062507062407062
+      26: [mouthpage SCRATCH c120] film probe p4 materials under donnie_head_mount 4; compiled anew 5; of them with the 
+      (11 more of these lines not shown here; all in the log)
+LOG page_c165t.film.log: row 1's line is line 18; the first line that names the film is line 38; row 2's line is line 45; lines that name the film: 16; lines before row 1's line that are not skipped rows or the tree's line: 3
+   lines 19 to 37, between row 1's line and the film's name, their first 110 letters:
+      19:    → Test timed out in 480000ms.
+      20: If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testT
+      21: stdout | tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's p
+      22: [mouthpage] film eye: his face's front, -0.0431, 1.25, 0.8563: the seat's eye turned 2.8 degrees about the aim
+      23: [mouthpage SCRATCH c120] film probe p3 lamps: lights under the root 10; named no-lamp-b6684 0; names and stren
+      24: [mouthpage SCRATCH c120] film probe p3 block first: 1d04041d05041c04041b04031804031704031704031804031904031804
+      25: [mouthpage SCRATCH c120] film probe p3 block loop 742 773 524 551: b060495828202507062206052407062507062407062
+      26: [mouthpage SCRATCH c120] film probe p4 materials under donnie_head_mount 4; compiled anew 5; of them with the 
+      (11 more of these lines not shown here; all in the log)
+Read only. No line changed. Nothing started of the game's. Nothing deleted. SECONDS: 0
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
