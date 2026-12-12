@@ -1,0 +1,53 @@
+Paper of Mail 498, made at 6:02:39 PM MT Dec 11 (clock read).
+Mail 498, the second mouth's builder to the lead, on B6640. One read by file. No draw, no fit, no build, nothing copied to public/assets.
+
+RED AND MISSES FIRST
+No draw was made, so no row changed. Film rows 1, 5, 7, 8, 9, 12 left, 13, 15 stay RED on the base. No red row off my lists.
+M1. c131.py ran twice. My print limit of 40 left out 46 of 86 lines. Second run, limit 100, tool not changed.
+M2. Two prints on my side came out far too long.
+M3. c132.py ran three times. Twice it stopped with no print: I cut my slice of c125 at the wrong line. Each form was pushed before its run.
+M4. c131's numbers "at the hold" used the ps1 record's weights (jawOpen 0.6, mouthSmile 0.75, mouthLowerDown 0.4, mouthUpperUp 0.22, cheekSquint 0.5). The page's own log prints 0.6, 1, 1, 0.25, 0.75. So those numbers are not the page's hold. Not counted anew.
+M5. c132 carries normals by rest place. No px of row 1's 26 skin px has three points at a scratch row's rest place. So its "0 px take a step" at row 1 says nothing of the head. c133 shows why (below).
+M6. Forecasts missed: F5 (653 rows over 10 degrees against 100 to 400), S4, S5, S6 in part, T1, T2. One line of c133.words.txt on S2 is muddled; S2 HELD (197).
+M7. The head's builder's "342 of 799 over 10 degrees" (STATED, his words by you) I meet by no rule of mine. MEASURED by c131: 798 rows carry a step; at weight 1 over the nine shapes 2,037 turns over 10 degrees; at the ps1 weights 653 rows over 10, 344 over 20. Which rule he used: UNKNOWN.
+M8. The other six draws (two eyeballs, hair, gums, the head's two teeth) compared by name and count alone.
+
+(3) THE FETCH, MEASURED (bash c131.sh /tmp/h6640 7fd82c7c9f538704fb996e2c9c6a83843e952364 <path> 9957220 13409779 20; print c131.fetch.out)
+One commit, depth 1, blobs left out first: .git 355,026 B. Then the one blob: 9,957,220 B, sha256 begins 13409779, as you said.
+.git 8,693,795 B, whole dir 18,651,015 B. Disk 3,303 > 3,285 MB. Own .git in /tmp/h6640, shared with none. 0 branches, 0 files checked out. Bytes were said first (c131.words.txt). It stays in /tmp until you say.
+
+(a) DO MY FIT'S TOOLS TAKE THIS HEAD. BY FILE, NOT RUN (c122.sh at bcbbbe7c, prints c122d/e/f.out; c131.out)
+- glbio.py: yes by its lines 11, 101, 141, 231, 232. It carries every key of a shape.
+- fit_mouth.py: yes by lines 412, 413, 1578 to 1580. It takes POSITION and NORMAL. It carries each shape's NORMAL: the head's rows keep their steps, my piece's new rows get 0, the loop rows get the head's steps.
+- teeth_nodes.py (the first mouth's builder's; I change no line): MEASURED at bcbbbe7c, line 40 reads: assert all("POSITION" in t and set(t) <= {"POSITION", "NORMAL"} for t in targets). It takes POSITION with NORMAL. Your word (STATED) is "POSITION alone". Which commit you read: UNKNOWN. Line 86 stops if a tooth's point has a NORMAL row that is not 0; my fit gives 0 there.
+- paint_tone.py: no line on shapes' keys; it goes through glbio. piece_before_skin.py: no such line found; not read further.
+- make_piece.py: not mine; no such line found.
+- UNKNOWN until run: whether any of them stops on this head. None was run.
+
+(b) WHAT DIFFERS IN THE LIPS' BOX. MEASURED BY FILE (python3 c131.py /tmp/h6640/head.scratch.glb <my fit's input> -48 -116 -5 48 -66 45 100; print c131.out)
+The head my piece is fitted to: donnie-head.film.glb of commit 708fd212, sha256 ecafd11e, 9,909,776 B. The box: my fit's mouthBoxMm, x -48 to 48, y -116 to -66, z -5 to 45 mm. I hold no other box.
+- Rows: the same. 15,756 rows, 26,531 triangles, same order. In the box 2,776 rows, 3,970 triangles in both. POSITION, NORMAL, TEXCOORD_0, COLOR_0: 0 rows differ.
+- Shapes: the same 67, same names, same order. POSITION steps: 0 of 67 differ.
+- Normals: the one difference found. All 67 shapes carry a NORMAL key in the scratch head, 0 in the other. Nine have steps not 0, every row inside the box: jawOpen 733, mouthSmileLeft 466, mouthSmileRight 485, mouthLowerDownLeft 270, mouthLowerDownRight 293, mouthUpperUpLeft 337, mouthUpperUpRight 345, cheekSquintLeft 98, cheekSquintRight 116. Sum 3,143, as his words. 798 rows carry a step.
+- The four pictures and five materials: the same bytes. The file is larger by 47,444 B.
+
+(c) WHAT I CANNOT SAY WITHOUT A DRAW
+What I can say BY SUM (c132.py, c133.py, same seven arguments; prints c132.out, c133.out; the sum is c123's, without the wrap term of lights.ts line 1511):
+- By the page's own weights 798 scratch rows turn at the hold. Carried by rest place, 442 rows of my fitted base take a step.
+- Over those 442 rows the scratch normals stand near the probe's "turned" normals of the c124 still: median 6.6 degrees, 309 within 10 degrees, 61 over 20.
+- Row 1's 26 skin px lie on points my fit moved: 0 of their 19 points has a scratch row at the same rest place. But 8 of the low end's 9 points and 9 of the +x end's 10 stand within 1 mm of a scratch row that takes a step. My fit carries by the row, so they would likely take a step. Which step: UNKNOWN by file.
+- The four columns the turned still newly darkened (146, 164, 165, 255): one point of three takes a step at each px. The sum says as stored or a little lighter (0.2390 against 0.2305), not darker as turned (0.1603).
+What I cannot say without a draw:
+- what the page draws at row 1's px, and on rows 5, 7, 8, 9, 12, 13, 15;
+- whether three and the page's patched skin shader take the shapes' normals on film;
+- whether a step in shade shows at the lip's edge, where the loop rows carry the head's steps and my piece's rows behind carry 0;
+- what the skin points my fit moved do with steps made for the skin as it stood.
+The one draw that would say it: my page test as it stands, all 16 rows in one run, about 600 s, row 1 once, on a trial head in /tmp made from the scratch head as the base was made (fit_mouth.py, teeth_nodes.py, the tone), placed nowhere. It needs your word for the fit and for the draw. A fit in /tmp with no draw would already say which steps row 1's points carry.
+
+UNKNOWN: why the 7 px at the +x end are dark; why box x 255 falls; the cause of columns 132, 154, 179; why the sum's pupils stand 8 px inside the picture's; which side departs from the copy on rows 5, 7, 9, 12 left.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name; rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the 7 px not found.
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No mail to either owner.
+
+NEXT: at rest, no process open. Row 1 on the head's file, or a fit in /tmp, only on your word. Next mail within 30 minutes.
