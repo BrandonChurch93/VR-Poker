@@ -1689,3 +1689,81 @@ D. WHAT A READ OF A FINGER OR PAD POINT AT THE STACK WOULD TAKE (on paper; not s
 - If a start reads otherwise than (a) to (e): said first with its number; that line stops; I mail. A start that
   ends by its bound alone goes once more at 1.5 times the bound and I say so. Nothing is called MET. No build.
 - sha256 of the probe: ede809a958fabefcabb2927491ad5ba2986ecfeb0af3d42aba28dd32c99ba309.
+
+### 37.4 (2): THE PAD READ, three starts, MEASURED on 37c5b713
+- SET RIGHT: the commit 0a2f53eb says "Paper 37.4, 37.5" in its message and holds only the three prints and the
+  reader; the words did not go in (my script that adds them failed and I did not read its error before the
+  commit). The words are in this commit. The line count of 37.3 is set right here too: the probe is 20 lines
+  more by diff, not 19.
+- Starts, each on 37c5b7135897a51398f4d6672874de3ca6be3b16 with the one untracked probe, status 0 after, root
+  1,857 MB before and after, each ended by itself, exit 0, 1 passed of 1; the 1.5 times bound not used:
+  Donnie's call 3:53:14 AM, 54.8 s (forecast 65, bound 81); Vince's ante 3:54:49 AM, 95.8 s (108, 135); Vince's
+  call 3:56:39 AM, 127.6 s (140, 175). Prints kit/notes/b6759/h.37c5b713.s1987.Donnie.txt, .Vince.ante.txt,
+  .Vince.call.txt; reader hread.py.txt.
+- (a) Pads found: Donnie 242 points (index 47, middle 50, pinky 47, ring 48, thumb 50); Vince 229 (index 46,
+  little 45, middle 46, ring 46, thumb 46). 5 fingers each (forecast: HOLDS).
+- (b) While the stack rides, the nearest drawn pad point to its drawn place, and to the giver's hold:
+
+  | stack | riding ticks | nearest pad to the stack | finger | nearest pad to the hold | lowest pad over the felt |
+  |---|---|---|---|---|---|
+  | Donnie.16 | 25 | 13.7 to 14.1 mm | index | 2.9 to 4.7 mm | 6.7 to 7.3 mm |
+  | Donnie.17 | 25 | 13.4 to 13.7 mm | pinky | 3.9 to 5.2 mm | 6.7 to 7.3 mm |
+  | Donnie.19 | 25 | 5.8 to 6.9 mm | pinky | 3.9 to 5.2 mm | 6.7 to 7.3 mm |
+  | Donnie.20 | 25 | 8.1 to 8.7 mm | index | 2.9 to 4.7 mm | 6.7 to 7.3 mm |
+  | Vince.20 (ante) | 25 | 4.6 to 5.3 mm | thumb | 2.1 to 4.3 mm | 1.1 to 45.4 mm |
+  | Vince.22 (call) | 33 | 6.4 to 7.7 mm | thumb | 2.0 to 4.3 mm | 1.1 to 45.4 mm |
+  | Vince.40 (call) | 33 | 8.5 to 11.3 mm | index | 3.9 to 4.8 mm | 1.1 to 45.4 mm |
+
+  At or under 30.0 mm on all 191 riding lines; the most 14.1 mm (forecast: HOLDS). One finger a stack for the
+  whole ride.
+- (c) From the touch to the let go: 0 of 191 riding lines with a pad point under the felt's top inside the rail
+  (forecast: HOLDS).
+- (d) Before the touch, with the payment's stacks stamped and standing, a pad point under the felt's top inside
+  the rail: Donnie's call on 8 ticks, 38,912 to 38,919 (his call clip's steps 5 and 6; the touch is step 9),
+  3 points, 2.5 mm deep at the most; Vince's ante on 4 ticks, 68,352 to 68,355 (his clip's step 4; the touch is
+  step 5), 4 points, 0.8 mm; Vince's call on 4 ticks, 93,720 to 93,723 (step 4; touch step 5), 4 points, 0.2 mm.
+  One tick or more on each, none deeper than 4.7 mm (forecast: HOLDS).
+- (e) The lines "ZZW", "ZZD" and "ZZH": 0 of 1,807, 0 of 364 and 0 of 595 differ from the prints of 36.2 and
+  37.2 (forecast: HOLDS).
+- NOT FORECAST, FOUND: on Donnie's span the print also holds the ticks before his call began (two older stacks
+  are stamped through the whole span). On ticks 38,872 to 38,875, in his "top up" (drawn clip
+  top-up-his-money.1, step 1), 44 of his 242 pad points are under the felt's top inside the rail, 11.4 mm deep
+  at the most. His call began on 38,892; no stack of the payment is stamped yet. No cause named. Whether the
+  men's builder's count (12 of 308 pushes, never deeper than 4.7 mm, STATED by the lead's digest) takes in the
+  ticks of a top up: UNKNOWN to me. On Vince's two spans the ticks before the stack's first line (68,305 to
+  68,344 and 93,670 to 93,711) have no pad line: NOT READ.
+- Not forecast, read: while a stack stands before the touch the nearest pad point comes to 24.6 to 32.6 mm of
+  Donnie's 4 at the least (tick 38,924), 13.2 mm of Vince.20 (68,352), 12.5 and 36.5 mm of Vince.22 and
+  Vince.40 (93,720); while a stack goes alone the least is 8.9 to 45.3 mm, on its first or second tick.
+- SECOND ROAD (awk on the raw lines): riding lines 100, 25 and 66; nearest pad to the stack 5.8 to 14.1, 4.6 to
+  5.3 and 6.4 to 11.3 mm; riding lines with a point under 0, 0, 0; ticks with a point under 12 (4 and 8), 4 and
+  4, deepest 11.4, 0.8 and 0.2. The same as the reader.
+- Nothing is called MET.
+
+### 37.5 (3): THE PAPER on the pad read
+WHAT IT SAYS (7 stacks, the three held payments of seed 1987, scratch 37c5b713):
+- From the touch to the let go a pad point of the drawn right hand is 4.6 to 14.1 mm from the drawn stack's
+  place and 2.0 to 5.2 mm from the giver's hold, on every riding tick. The giver's hold, a sum from the move
+  alone, and the drawn skin are within 5.2 mm of each other on these 191 lines.
+- The same finger is the nearest for a stack's whole ride: Donnie's index and pinky, Vince's thumb and index.
+- No pad point is under the felt's top inside the rail while a stack rides.
+- On the way in, before the touch, pad points are under the felt's top inside the rail on 8, 4 and 4 ticks,
+  0.2 to 2.5 mm deep. That agrees in kind with what the lead's digest holds of the men's builder's count.
+- In Donnie's top up before his call, pad points are 11.4 mm under the felt's top inside the rail on 4 ticks.
+
+WHAT IT DOES NOT SAY:
+- Whether skin and stack cut each other as bodies. The stack is read as its place, one point; its box is not
+  read, and what point of the stack its place is I have not read by file.
+- Anything of a part of a finger that is not a pad, of the palm, or of the left hand.
+- Whether the pad nearest the stack is over that stack's own pile (the men's file lays two pads over two piles;
+  which pad he means for which stack is not read off his file by me).
+- Anything on Vince's ticks before his stack is stamped; anything of seeds 2 and 3; of a push that is not held;
+  of 058b0574; of the men's builder's lift trial (not fetched).
+- Whether the 11.4 mm of Donnie's top up is new, old, or his clip's own pose: NOT READ on 0743e0b4.
+- The tracked hand; the look. No bar is MET by it.
+
+WHAT WOULD TELL MORE, on paper only (no start asked here):
+- The 11.4 mm on the joined line 0743e0b4, same span, the same probe (it reads no line of the trial's field):
+  one start, about 55 s. It would say whether Donnie's top up puts pads under the felt there too. Over ten
+  seconds: the lead's word.
+- The stack as a box (its radius and height by the table's file) against the pad points: about 6 probe lines.
