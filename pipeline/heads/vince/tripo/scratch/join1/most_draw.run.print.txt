@@ -1,0 +1,29 @@
+most_draw.sh the 15 poses, close and seat, the placed pair and the scratch pair, film and rough | BEFORE 6:21:19 AM MT | root free 2189 MB (no draw under 1,640); shm free 3615 MB; mem avail 6848 MB
+the export: lights.ts blob 100e9233f64047534d45888269ca2980d3b27735 | the drawer /dev/shm/join1/most_draw.mjs blob fe4a5f63527909221aa11b56182dc44e02a1f0cb | this wrapper blob 850b4b3b466c37a283ae4ad1ef514eeaa5eead51 | rows_cut12.py blob d661195e28d2343d75165de3070c90e1e1af1616 | presets.json blob 743de1d9656cd1f633bac61201ce3d2aa567c49f | clone HEAD 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7
+   film placed:   /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb | 9989532 B | sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843
+   film scratch:  /dev/shm/join1/most/vince-head.film.most.glb | 9989532 B | sha256 e859af482acbf10aefa91131cc83e5556122f949470139fbadda73bb9f313b54
+   rough placed:  /home/user/workspace/VR-Poker/public/assets/men/vince-head.rough.glb | 3539896 B | sha256 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f
+   rough scratch: /dev/shm/join1/most/vince-head.rough.most.glb | 3539896 B | sha256 3bbebfc7b6198c36aa54b3927cda41b946f6edcadfb6d3eaf4c084a81606ed28
+   the scratch is emptied (/tmp/vh/w, /tmp/playwright*, /tmp/.org.chromium*, /dev/shm/vh_w, /dev/shm/join1/most_stills); the start: 6:21:20 AM MT
+/dev/shm/join1/most_draw.sh: line 35:  5278 Killed                     ( cd $T && TMPDIR=$W exec timeout 6600 node $D > $OUT/draw.log 2>&1 )
+draw exit 137 in 56 s (124 would be the stop at 6,600 s; 3 is the drawer's own word for an error logged) | memory's low while it ran: 4258 MB | root's low (read each 20 s): 2184 MB | stopped for the disk: NO
+the log's lines without WARN: 15 (all of them follow, each cut at 330 letters); lines with WARN: 1
+most_draw.mjs: 15 poses: own00 own01 own02 own03 own04 own05 own06 own07 own08 own09 own10 rest scowl sideEye smile | views close,seat | cells film/placed film/scratch rough/placed rough/scratch | out /dev/shm/join1/most_stills
+CELL film_placed at 0 s: /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb | 9989532 B | the file's toothpick at (0.021401, -0.104399, 0.052791) | rideM names 62
+fatal: not a git repository (or any of the parent directories): .git
+   film_placed: the page is ready at 18 s; the given file was served 1 time(s)
+   STILL ERROR film_placed seat gameRest: page.evaluate: Target page, context or browser has been closed
+Browser logs:
+<launching> /home/user/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages -
+   D2, D3 film_placed: NOT READ: gameRest gave no still or no stick
+   STILL ERROR film_placed close own00: page.evaluate: Target page, context or browser has been closed
+   STILL ERROR film_placed close own01: page.evaluate: Target page, context or browser has been closed
+CELL ERROR film_placed: Error: three stills in a row threw in the cell film_placed
+    at one (file:///dev/shm/join1/most_draw.mjs:159:31)
+    at async file:///dev/shm/join1/most_draw.mjs:176:54
+CELL film_scratch at 31 s: /dev/shm/join1/most/vince-head.film.most.glb | 9989532 B | the file's toothpick at (0.026476, -0.102249, 0.056531) | rideM names 62
+   film_scratch: the page is ready at 43 s; the given file was served 1 time(s)
+stills in /dev/shm/join1/most_stills: 0 | their bytes together: 0 | lines of weights.jsonl: 0
+after: the export's lights.ts 100e9233f64047534d45888269ca2980d3b27735: the same blob as before | clone HEAD 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7 (as before), status lines 0 | the four given files' sha256 as before: YES | the drawer's blob as before: YES | browsers left: 8
+D5 (memory's low 3,000 MB or more; root after not more than 20 MB under before; /dev/shm takes under 250 MB): low 4258 MB; root 2189 to 2184 MB; /dev/shm 3615 to 3613 MB (the copies of the approved pictures still lie there until texel11_appr.sh end) : HELD
+AFTER 6:22:17 AM MT: root free 2184 MB; shm free 3613 MB; mem avail 5721 MB
