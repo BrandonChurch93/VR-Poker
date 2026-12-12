@@ -1,0 +1,257 @@
+commit fac582d738ad2d57dba27d71102ac7434edd3fc3 changes 0; / free 2106 MB; START 10:16:13 PM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_paytake.test.ts > zz pay take > writes the takes
+ZZS LINES TIMED: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+ZZP MAN tick 38892 Donnie "call" since 38892 until 38976
+ZZP ROW tick 38892 stack.Donnie.24 where air way true spot pile mv top_up first 38868 by top up since 38868 cut null p 0.4668 0.8870 0.0185
+ZZP ROW tick 38892 stack.Donnie.25 where air way true spot pile mv top_up first 38868 by top up since 38868 cut null p 0.4824 0.9318 0.0010
+ZZP ROW tick 38892 stack.Donnie.26 where man way true spot pile mv top_up first 38868 by top up since 38868 cut null p 0.4970 0.9400 0.0000
+ZZP ROW tick 38892 stack.Donnie.27 where man way true spot pile mv top_up first 38868 by top up since 38868 cut null p 0.4970 0.9400 0.0000
+ZZP ROW tick 38892 stack.Donnie.28 where man way true spot pile mv top_up first 38868 by top up since 38868 cut null p 0.4970 0.9400 0.0000
+ZZP ROW tick 38892 stack.Donnie.29 where man way true spot pile mv top_up first 38868 by top up since 38868 cut null p 0.4970 0.9400 0.0000
+ZZP ROW tick 38892 stack.Donnie.30 where man way true spot pile mv top_up first 38868 by top up since 38868 cut null p 0.4970 0.9400 0.0000
+ZZP ROW tick 38892 stack.Donnie.31 where man way true spot pile mv top_up first 38868 by top up since 38868 cut null p 0.4970 0.9400 0.0000
+ZZP ROW tick 38892 stack.Donnie.32 where man way true spot pile mv top_up first 38868 by top up since 38868 cut null p 0.4970 0.9400 0.0000
+ZZP ROW tick 38892 stack.Donnie.33 where man way true spot pile mv top_up first 38868 by top up since 38868 cut null p 0.4970 0.9400 0.0000
+ZZP ROW tick 38892 stack.Donnie.34 where man way true spot pile mv top_up first 38868 by top up since 38868 cut null p 0.4970 0.9400 0.0000
+ZZP ROW tick 38892 stack.Donnie.35 where man way true spot pile mv top_up first 38868 by top up since 38868 cut null p 0.4970 0.9400 0.0000
+ZZP ROW tick 38892 stack.Donnie.36 where man way true spot pile mv top_up first 38868 by top up since 38868 cut null p 0.4970 0.9400 0.0000
+ZZP ROW tick 38892 stack.Donnie.37 where man way true spot pile mv top_up first 38868 by top up since 38868 cut null p 0.4970 0.9400 0.0000
+ZZP ROW tick 38892 stack.Donnie.38 where man way true spot pile mv top_up first 38868 by top up since 38868 cut null p 0.4970 0.9400 0.0000
+ZZP ROW tick 38892 stack.Donnie.39 where man way true spot pile mv top_up first 38868 by top up since 38868 cut null p 0.4970 0.9400 0.0000
+ZZP TAKE tick 38892, /home/user/pay/pay.tick38892.fac582d7.take.json, 114472 bytes, sha256 d08f263f76dc9d512798158553fa8f4c82cb180cfaaa9aa6873183a92cfd648b
+ZZP MAN tick 38896 Donnie "call" since 38892 until 38976
+ZZP ROW tick 38896 stack.Donnie.24 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4467 0.8182 0.0309
+ZZP ROW tick 38896 stack.Donnie.25 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4533 0.8934 0.0030
+ZZP ROW tick 38896 stack.Donnie.26 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4873 0.9288 0.0061
+ZZP ROW tick 38896 stack.Donnie.27 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38896 stack.Donnie.28 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38896 stack.Donnie.29 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38896 stack.Donnie.30 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38896 stack.Donnie.31 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38896 stack.Donnie.32 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38896 stack.Donnie.33 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38896 stack.Donnie.34 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38896 stack.Donnie.35 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38896 stack.Donnie.36 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38896 stack.Donnie.37 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38896 stack.Donnie.38 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38896 stack.Donnie.39 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP TAKE tick 38896, /home/user/pay/pay.tick38896.fac582d7.take.json, 114574 bytes, sha256 084ce97b751d58ab9b0a77e6e9ba5b4b37cc58974a936668227c54d1cccfabe9
+ZZP MAN tick 38900 Donnie "call" since 38892 until 38976
+ZZP ROW tick 38900 stack.Donnie.24 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4267 0.7490 0.0432
+ZZP ROW tick 38900 stack.Donnie.25 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4241 0.8254 0.0050
+ZZP ROW tick 38900 stack.Donnie.26 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4678 0.8866 0.0183
+ZZP ROW tick 38900 stack.Donnie.27 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4830 0.9314 0.0009
+ZZP ROW tick 38900 stack.Donnie.28 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38900 stack.Donnie.29 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38900 stack.Donnie.30 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38900 stack.Donnie.31 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38900 stack.Donnie.32 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38900 stack.Donnie.33 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38900 stack.Donnie.34 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38900 stack.Donnie.35 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38900 stack.Donnie.36 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38900 stack.Donnie.37 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38900 stack.Donnie.38 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38900 stack.Donnie.39 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP TAKE tick 38900, /home/user/pay/pay.tick38900.fac582d7.take.json, 114634 bytes, sha256 4bae00c75835f4b10b55b403db6dacf65cf19365d6e2272dfc8d53fae6fde603
+ZZP MAN tick 38904 Donnie "call" since 38892 until 38976
+ZZP ROW tick 38904 stack.Donnie.24 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4098 0.7490 0.0535
+ZZP ROW tick 38904 stack.Donnie.25 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3951 0.7550 0.0070
+ZZP ROW tick 38904 stack.Donnie.26 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4483 0.8179 0.0305
+ZZP ROW tick 38904 stack.Donnie.27 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4551 0.8926 0.0026
+ZZP ROW tick 38904 stack.Donnie.28 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4870 0.9292 0.0067
+ZZP ROW tick 38904 stack.Donnie.29 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38904 stack.Donnie.30 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38904 stack.Donnie.31 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38904 stack.Donnie.32 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38904 stack.Donnie.33 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38904 stack.Donnie.34 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38904 stack.Donnie.35 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38904 stack.Donnie.36 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38904 stack.Donnie.37 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38904 stack.Donnie.38 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38904 stack.Donnie.39 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP TAKE tick 38904, /home/user/pay/pay.tick38904.fac582d7.take.json, 114713 bytes, sha256 424cf707621828dbac4ce5ed1d1b5e2e8ca3d28f4b99df4526299a0e46619617
+ZZP MAN tick 38908 Donnie "call" since 38892 until 38976
+ZZP ROW tick 38908 stack.Donnie.24 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3977 0.7490 0.0609
+ZZP ROW tick 38908 stack.Donnie.25 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3706 0.7550 0.0087
+ZZP ROW tick 38908 stack.Donnie.26 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4289 0.7490 0.0427
+ZZP ROW tick 38908 stack.Donnie.27 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4271 0.8248 0.0044
+ZZP ROW tick 38908 stack.Donnie.28 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4670 0.8873 0.0201
+ZZP ROW tick 38908 stack.Donnie.29 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4827 0.9317 0.0008
+ZZP ROW tick 38908 stack.Donnie.30 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38908 stack.Donnie.31 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38908 stack.Donnie.32 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38908 stack.Donnie.33 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38908 stack.Donnie.34 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38908 stack.Donnie.35 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38908 stack.Donnie.36 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38908 stack.Donnie.37 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38908 stack.Donnie.38 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38908 stack.Donnie.39 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP TAKE tick 38908, /home/user/pay/pay.tick38908.fac582d7.take.json, 114902 bytes, sha256 3603f6100b6141480d8ebdff54d2815227753e51ac61b1c0b4486fbe05dda5cb
+ZZP MAN tick 38912 Donnie "call" since 38892 until 38976
+ZZP ROW tick 38912 stack.Donnie.24 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3905 0.7490 0.0654
+ZZP ROW tick 38912 stack.Donnie.25 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3531 0.7550 0.0099
+ZZP ROW tick 38912 stack.Donnie.26 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4125 0.7490 0.0529
+ZZP ROW tick 38912 stack.Donnie.27 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3992 0.7550 0.0062
+ZZP ROW tick 38912 stack.Donnie.28 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4471 0.8184 0.0334
+ZZP ROW tick 38912 stack.Donnie.29 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4540 0.8930 0.0024
+ZZP ROW tick 38912 stack.Donnie.30 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4869 0.9292 0.0066
+ZZP ROW tick 38912 stack.Donnie.31 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38912 stack.Donnie.32 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38912 stack.Donnie.33 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38912 stack.Donnie.34 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38912 stack.Donnie.35 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38912 stack.Donnie.36 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38912 stack.Donnie.37 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38912 stack.Donnie.38 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38912 stack.Donnie.39 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP TAKE tick 38912, /home/user/pay/pay.tick38912.fac582d7.take.json, 114854 bytes, sha256 a52df43588535f1fe7da080089e1ef1c1a85bbab5af782d94cdc53b0bd58b67a
+ZZP MAN tick 38916 Donnie "call" since 38892 until 38976
+ZZP ROW tick 38916 stack.Donnie.25 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3426 0.7550 0.0106
+ZZP ROW tick 38916 stack.Donnie.26 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4009 0.7550 0.0602
+ZZP ROW tick 38916 stack.Donnie.27 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3757 0.7550 0.0077
+ZZP ROW tick 38916 stack.Donnie.28 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4272 0.7550 0.0468
+ZZP ROW tick 38916 stack.Donnie.29 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4254 0.8251 0.0040
+ZZP ROW tick 38916 stack.Donnie.30 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4666 0.8901 0.0199
+ZZP ROW tick 38916 stack.Donnie.31 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4828 0.9315 0.0005
+ZZP ROW tick 38916 stack.Donnie.32 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38916 stack.Donnie.33 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38916 stack.Donnie.34 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38916 stack.Donnie.35 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38916 stack.Donnie.36 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38916 stack.Donnie.37 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38916 stack.Donnie.38 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38916 stack.Donnie.39 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP TAKE tick 38916, /home/user/pay/pay.tick38916.fac582d7.take.json, 115037 bytes, sha256 7db9b4e3b16852b5e1b45394a7f0cd6e4d8075472aa28c847d610776d7dd65c4
+ZZP MAN tick 38920 Donnie "call" since 38892 until 38976
+ZZP ROW tick 38920 stack.Donnie.26 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3938 0.7550 0.0646
+ZZP ROW tick 38920 stack.Donnie.27 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3589 0.7610 0.0087
+ZZP ROW tick 38920 stack.Donnie.28 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4104 0.7550 0.0580
+ZZP ROW tick 38920 stack.Donnie.29 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3968 0.7610 0.0056
+ZZP ROW tick 38920 stack.Donnie.30 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4464 0.8231 0.0331
+ZZP ROW tick 38920 stack.Donnie.31 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4545 0.8956 0.0015
+ZZP ROW tick 38920 stack.Donnie.32 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4868 0.9302 0.0065
+ZZP ROW tick 38920 stack.Donnie.33 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38920 stack.Donnie.34 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38920 stack.Donnie.35 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38920 stack.Donnie.36 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38920 stack.Donnie.37 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38920 stack.Donnie.38 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38920 stack.Donnie.39 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP TAKE tick 38920, /home/user/pay/pay.tick38920.fac582d7.take.json, 115098 bytes, sha256 466a31584679d435844345682433010b9a4c68f7e580dff45010a56bd32fe76d
+ZZP MAN tick 38924 Donnie "call" since 38892 until 38976
+ZZP ROW tick 38924 stack.Donnie.27 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3489 0.7610 0.0093
+ZZP ROW tick 38924 stack.Donnie.28 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3984 0.7610 0.0660
+ZZP ROW tick 38924 stack.Donnie.29 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3728 0.7610 0.0069
+ZZP ROW tick 38924 stack.Donnie.30 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4262 0.7610 0.0463
+ZZP ROW tick 38924 stack.Donnie.31 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4262 0.8296 0.0024
+ZZP ROW tick 38924 stack.Donnie.32 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4664 0.8929 0.0196
+ZZP ROW tick 38924 stack.Donnie.33 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4829 0.9324 0.0003
+ZZP ROW tick 38924 stack.Donnie.34 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38924 stack.Donnie.35 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38924 stack.Donnie.36 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38924 stack.Donnie.37 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38924 stack.Donnie.38 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38924 stack.Donnie.39 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP TAKE tick 38924, /home/user/pay/pay.tick38924.fac582d7.take.json, 115172 bytes, sha256 a6f3d81dfd52105fa9ad775aca84b3891923bc388d4964bc01ad9bf1ac22d8bc
+ZZP MAN tick 38928 Donnie "call" since 38892 until 38976
+ZZP ROW tick 38928 stack.Donnie.28 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3912 0.7610 0.0708
+ZZP ROW tick 38928 stack.Donnie.29 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3556 0.7670 0.0079
+ZZP ROW tick 38928 stack.Donnie.30 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4092 0.7610 0.0575
+ZZP ROW tick 38928 stack.Donnie.31 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3980 0.7670 0.0034
+ZZP ROW tick 38928 stack.Donnie.32 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4459 0.8277 0.0327
+ZZP ROW tick 38928 stack.Donnie.33 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4547 0.8982 0.0010
+ZZP ROW tick 38928 stack.Donnie.34 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4873 0.9306 0.0061
+ZZP ROW tick 38928 stack.Donnie.35 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38928 stack.Donnie.36 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38928 stack.Donnie.37 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38928 stack.Donnie.38 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38928 stack.Donnie.39 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP TAKE tick 38928, /home/user/pay/pay.tick38928.fac582d7.take.json, 115235 bytes, sha256 a5a3bf9349f6be66dd91d3cc468a27d73c78aa0b2a0f21dc8e987f64e2c8ff6c
+ZZP MAN tick 38932 Donnie "call" since 38892 until 38976
+ZZP ROW tick 38932 stack.Donnie.29 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3453 0.7670 0.0084
+ZZP ROW tick 38932 stack.Donnie.30 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3971 0.7670 0.0654
+ZZP ROW tick 38932 stack.Donnie.31 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3742 0.7670 0.0042
+ZZP ROW tick 38932 stack.Donnie.32 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4256 0.7670 0.0457
+ZZP ROW tick 38932 stack.Donnie.33 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4266 0.8341 0.0017
+ZZP ROW tick 38932 stack.Donnie.34 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4679 0.8948 0.0183
+ZZP ROW tick 38932 stack.Donnie.35 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4825 0.9336 0.0005
+ZZP ROW tick 38932 stack.Donnie.36 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38932 stack.Donnie.37 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38932 stack.Donnie.38 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38932 stack.Donnie.39 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP TAKE tick 38932, /home/user/pay/pay.tick38932.fac582d7.take.json, 115304 bytes, sha256 ab1d4ec205a8c3d65660044e478f0430716db9ba0bb5ef78b824fabf63b8d66a
+ZZP MAN tick 38936 Donnie "call" since 38892 until 38976
+ZZP ROW tick 38936 stack.Donnie.30 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3898 0.7670 0.0702
+ZZP ROW tick 38936 stack.Donnie.31 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3572 0.7730 0.0048
+ZZP ROW tick 38936 stack.Donnie.32 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4084 0.7670 0.0567
+ZZP ROW tick 38936 stack.Donnie.33 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3984 0.7730 0.0023
+ZZP ROW tick 38936 stack.Donnie.34 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4485 0.8317 0.0305
+ZZP ROW tick 38936 stack.Donnie.35 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4536 0.9015 0.0014
+ZZP ROW tick 38936 stack.Donnie.36 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4870 0.9320 0.0068
+ZZP ROW tick 38936 stack.Donnie.37 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38936 stack.Donnie.38 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38936 stack.Donnie.39 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP TAKE tick 38936, /home/user/pay/pay.tick38936.fac582d7.take.json, 115375 bytes, sha256 68ae5869b9edc03ca663c086660c2f6b59d1946ded68df1bd5c4bfdfe5276642
+ZZP MAN tick 38940 Donnie "call" since 38892 until 38976
+ZZP ROW tick 38940 stack.Donnie.31 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3470 0.7730 0.0052
+ZZP ROW tick 38940 stack.Donnie.32 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3962 0.7730 0.0645
+ZZP ROW tick 38940 stack.Donnie.33 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3748 0.7730 0.0029
+ZZP ROW tick 38940 stack.Donnie.34 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4292 0.7730 0.0426
+ZZP ROW tick 38940 stack.Donnie.35 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4246 0.8391 0.0023
+ZZP ROW tick 38940 stack.Donnie.36 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4670 0.8984 0.0203
+ZZP ROW tick 38940 stack.Donnie.37 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4825 0.9345 0.0004
+ZZP ROW tick 38940 stack.Donnie.38 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP ROW tick 38940 stack.Donnie.39 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP TAKE tick 38940, /home/user/pay/pay.tick38940.fac582d7.take.json, 115347 bytes, sha256 41b5a0740c772b4c3ac99841faaeb541101c70cc3d0fdfcf9c4baa37ed1ada6a
+ZZP MAN tick 38944 Donnie "call" since 38892 until 38976
+ZZP ROW tick 38944 stack.Donnie.32 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3888 0.7730 0.0692
+ZZP ROW tick 38944 stack.Donnie.33 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3579 0.7790 0.0033
+ZZP ROW tick 38944 stack.Donnie.34 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4129 0.7730 0.0529
+ZZP ROW tick 38944 stack.Donnie.35 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3957 0.7790 0.0033
+ZZP ROW tick 38944 stack.Donnie.36 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4470 0.8369 0.0339
+ZZP ROW tick 38944 stack.Donnie.37 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4535 0.9043 0.0012
+ZZP ROW tick 38944 stack.Donnie.38 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4872 0.9326 0.0063
+ZZP ROW tick 38944 stack.Donnie.39 where man way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4970 0.9400 0.0000
+ZZP TAKE tick 38944, /home/user/pay/pay.tick38944.fac582d7.take.json, 115426 bytes, sha256 440b8045cefb27f04a3d5332bbce2963bb46b01ad531ae2df9f5adb4708feac3
+ZZP MAN tick 38948 Donnie "call" since 38892 until 38976
+ZZP ROW tick 38948 stack.Donnie.33 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3477 0.7790 0.0036
+ZZP ROW tick 38948 stack.Donnie.34 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4012 0.7790 0.0602
+ZZP ROW tick 38948 stack.Donnie.35 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3714 0.7790 0.0041
+ZZP ROW tick 38948 stack.Donnie.36 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4271 0.7790 0.0474
+ZZP ROW tick 38948 stack.Donnie.37 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4245 0.8438 0.0021
+ZZP ROW tick 38948 stack.Donnie.38 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4676 0.9006 0.0188
+ZZP ROW tick 38948 stack.Donnie.39 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4828 0.9352 0.0009
+ZZP TAKE tick 38948, /home/user/pay/pay.tick38948.fac582d7.take.json, 115492 bytes, sha256 4c6263488b9727f2fa083d73b3a2043348b0423d3402e45f0e00bede090a6d53
+ZZP MAN tick 38952 Donnie "call" since 38892 until 38976
+ZZP ROW tick 38952 stack.Donnie.34 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3942 0.7790 0.0646
+ZZP ROW tick 38952 stack.Donnie.35 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3541 0.7850 0.0046
+ZZP ROW tick 38952 stack.Donnie.36 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4103 0.7790 0.0588
+ZZP ROW tick 38952 stack.Donnie.37 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3955 0.7850 0.0029
+ZZP ROW tick 38952 stack.Donnie.38 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4481 0.8411 0.0314
+ZZP ROW tick 38952 stack.Donnie.39 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4545 0.9067 0.0028
+ZZP TAKE tick 38952, /home/user/pay/pay.tick38952.fac582d7.take.json, 115468 bytes, sha256 4d48f3309849bb489e7a2ee816118bffd948c9b53c736e83369c09009fb7b1ae
+ZZP MAN tick 38956 Donnie "call" since 38892 until 38976
+ZZP ROW tick 38956 stack.Donnie.35 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3436 0.7850 0.0050
+ZZP ROW tick 38956 stack.Donnie.36 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3983 0.7850 0.0669
+ZZP ROW tick 38956 stack.Donnie.37 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.3712 0.7850 0.0036
+ZZP ROW tick 38956 stack.Donnie.38 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4286 0.7850 0.0439
+ZZP ROW tick 38956 stack.Donnie.39 where air way true spot pile mv top_up first 38868 by top up since 38868 cut 38892 p 0.4262 0.8481 0.0047
+ZZP TAKE tick 38956, /home/user/pay/pay.tick38956.fac582d7.take.json, 115451 bytes, sha256 35dbe8f211ba8561411f5f734ef92c91a36d9565e40e161e958df456a19ddc1a
+ZZP head p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117); captions on true
+
+ ✓ |unit| tests/zz_paytake.test.ts (1 test) 8750ms
+     ✓ writes the takes  8748ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  05:16:14
+   Duration  10.96s (transform 1.62s, setup 0ms, import 2.05s, tests 8.75s, environment 0ms)
+
+exit 0 seconds 12; / free 2104 MB; END 10:16:25 PM; status 0

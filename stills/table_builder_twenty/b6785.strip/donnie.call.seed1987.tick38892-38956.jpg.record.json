@@ -1,0 +1,3100 @@
+{
+ "what": "B6785 step 4: one strip, Donnie's call of seed 1987, the seat's stills cut to one box at drawn size",
+ "ticks": [
+  38892,
+  38896,
+  38900,
+  38904,
+  38908,
+  38912,
+  38916,
+  38920,
+  38924,
+  38928,
+  38932,
+  38936,
+  38940,
+  38944,
+  38948,
+  38952,
+  38956
+ ],
+ "box_px": [
+  1160,
+  520,
+  2180,
+  880
+ ],
+ "still_px": [
+  2720,
+  1530
+ ],
+ "tier": "rough",
+ "headset": "UNKNOWN",
+ "holds_a_head": false,
+ "marks_added": "the tick over each column, nothing else",
+ "rows": [
+  {
+   "row": "upper",
+   "commitFull": "fac582d738ad2d57dba27d71102ac7434edd3fc3",
+   "changes": 0,
+   "stills": [
+    {
+     "tick": 38892,
+     "still": "pay.tick38892.fac582d7.rough.png",
+     "still_sha256": "e1dbf512a3c6e7e581dbf051e53dfea7aec767c0590523714b17b586de147f60",
+     "take_sha256": "d08f263f76dc9d512798158553fa8f4c82cb180cfaaa9aa6873183a92cfd648b",
+     "record_commit": "fac582d738ad2d57dba27d71102ac7434edd3fc3",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        389.2,
+        743.0,
+        67.3
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        346.9,
+        743.0,
+        5.8
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        342.6,
+        749.0,
+        3.7
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": true,
+       "p_mm": [
+        98.0,
+        791.0,
+        35.2
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": true,
+       "p_mm": [
+        29.3,
+        803.0,
+        -88.1
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": true,
+       "p_mm": [
+        -22.2,
+        797.0,
+        -13.7
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": true,
+       "p_mm": [
+        151.2,
+        809.0,
+        -23.5
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38896,
+     "still": "pay.tick38896.fac582d7.rough.png",
+     "still_sha256": "e6588a85c0d00a2e9e0acb74bc4fcdd30a069a768e4e6e64a63e38cc2a8bf870",
+     "take_sha256": "084ce97b751d58ab9b0a77e6e9ba5b4b37cc58974a936668227c54d1cccfabe9",
+     "record_commit": "fac582d738ad2d57dba27d71102ac7434edd3fc3",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        389.2,
+        743.0,
+        67.3
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        346.9,
+        743.0,
+        5.8
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        342.6,
+        749.0,
+        3.7
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": true,
+       "p_mm": [
+        88.3,
+        791.0,
+        36.1
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": true,
+       "p_mm": [
+        12.2,
+        803.0,
+        -91.3
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": true,
+       "p_mm": [
+        -51.3,
+        797.0,
+        -14.5
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": true,
+       "p_mm": [
+        124.1,
+        809.0,
+        -25.3
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38900,
+     "still": "pay.tick38900.fac582d7.rough.png",
+     "still_sha256": "7a9575bda5f73b642190b963d2cc58f29db43f31aa181658e76cd2326d189aa1",
+     "take_sha256": "4bae00c75835f4b10b55b403db6dacf65cf19365d6e2272dfc8d53fae6fde603",
+     "record_commit": "fac582d738ad2d57dba27d71102ac7434edd3fc3",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        389.2,
+        743.0,
+        67.3
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        346.9,
+        743.0,
+        5.8
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        342.6,
+        749.0,
+        3.7
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        86.2,
+        791.0,
+        36.3
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": true,
+       "p_mm": [
+        2.7,
+        803.0,
+        -93.1
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": true,
+       "p_mm": [
+        -72.6,
+        797.0,
+        -15.0
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": true,
+       "p_mm": [
+        104.8,
+        809.0,
+        -26.6
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38904,
+     "still": "pay.tick38904.fac582d7.rough.png",
+     "still_sha256": "5a7f2aac54ae801d046e29deb9c434af47ba39f8e90cf6fae162f3b553171b71",
+     "take_sha256": "424cf707621828dbac4ce5ed1d1b5e2e8ca3d28f4b99df4526299a0e46619617",
+     "record_commit": "fac582d738ad2d57dba27d71102ac7434edd3fc3",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        389.2,
+        743.0,
+        67.3
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        346.9,
+        743.0,
+        5.8
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        342.6,
+        749.0,
+        3.7
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        86.2,
+        791.0,
+        36.3
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        0.5,
+        803.0,
+        -93.5
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": true,
+       "p_mm": [
+        -86.1,
+        797.0,
+        -15.4
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": true,
+       "p_mm": [
+        93.2,
+        809.0,
+        -27.4
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38908,
+     "still": "pay.tick38908.fac582d7.rough.png",
+     "still_sha256": "941ffa69046de8f8c7ee0e3fcad97de96b8e92f9d2de9519902b9abfff8e0543",
+     "take_sha256": "3603f6100b6141480d8ebdff54d2815227753e51ac61b1c0b4486fbe05dda5cb",
+     "record_commit": "fac582d738ad2d57dba27d71102ac7434edd3fc3",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        389.2,
+        743.0,
+        67.3
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        346.9,
+        743.0,
+        5.8
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        342.6,
+        749.0,
+        3.7
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        86.2,
+        791.0,
+        36.3
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        0.5,
+        803.0,
+        -93.5
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": true,
+       "p_mm": [
+        -92.0,
+        797.0,
+        -15.6
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        89.3,
+        809.0,
+        -27.7
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38912,
+     "still": "pay.tick38912.fac582d7.rough.png",
+     "still_sha256": "5254dcba1ba9770f4ee185dad46ac161cb60f856511f1f327cfd69dcc4e8a57c",
+     "take_sha256": "a52df43588535f1fe7da080089e1ef1c1a85bbab5af782d94cdc53b0bd58b67a",
+     "record_commit": "fac582d738ad2d57dba27d71102ac7434edd3fc3",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        389.2,
+        743.0,
+        67.3
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        346.9,
+        743.0,
+        5.8
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        342.6,
+        749.0,
+        3.7
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        86.2,
+        791.0,
+        36.3
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        0.5,
+        803.0,
+        -93.5
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        -92.2,
+        797.0,
+        -15.6
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        89.3,
+        809.0,
+        -27.7
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38916,
+     "still": "pay.tick38916.fac582d7.rough.png",
+     "still_sha256": "82b0f316b40c5ab642824bf4df4b444e1125cf40b9bb82d97d8d240b4e0c23c7",
+     "take_sha256": "7db9b4e3b16852b5e1b45394a7f0cd6e4d8075472aa28c847d610776d7dd65c4",
+     "record_commit": "fac582d738ad2d57dba27d71102ac7434edd3fc3",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        389.2,
+        743.0,
+        67.3
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        346.9,
+        743.0,
+        5.8
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        342.6,
+        749.0,
+        3.7
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        86.2,
+        791.0,
+        36.3
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        0.5,
+        803.0,
+        -93.5
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        -92.2,
+        797.0,
+        -15.6
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        89.3,
+        809.0,
+        -27.7
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38920,
+     "still": "pay.tick38920.fac582d7.rough.png",
+     "still_sha256": "2307ac04d4769db70ba494ed77575b0764e583a69aa702e952146b6727243930",
+     "take_sha256": "466a31584679d435844345682433010b9a4c68f7e580dff45010a56bd32fe76d",
+     "record_commit": "fac582d738ad2d57dba27d71102ac7434edd3fc3",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        389.2,
+        743.0,
+        67.3
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        346.9,
+        743.0,
+        5.8
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        342.6,
+        749.0,
+        3.7
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        86.2,
+        791.0,
+        36.3
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        0.5,
+        803.0,
+        -93.5
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        -92.2,
+        797.0,
+        -15.6
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        89.3,
+        809.0,
+        -27.7
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38924,
+     "still": "pay.tick38924.fac582d7.rough.png",
+     "still_sha256": "edc012526bd67a8333b51a4a0b8eb523596489300e8822fb8f2821eba3f0edb1",
+     "take_sha256": "a6f3d81dfd52105fa9ad775aca84b3891923bc388d4964bc01ad9bf1ac22d8bc",
+     "record_commit": "fac582d738ad2d57dba27d71102ac7434edd3fc3",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        389.2,
+        743.0,
+        67.3
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        346.9,
+        743.0,
+        5.8
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        342.6,
+        749.0,
+        3.7
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        86.2,
+        791.0,
+        36.3
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        0.5,
+        803.0,
+        -93.5
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        -92.2,
+        797.0,
+        -15.6
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        89.3,
+        809.0,
+        -27.7
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38928,
+     "still": "pay.tick38928.fac582d7.rough.png",
+     "still_sha256": "85c93c0893090f814c898debcc26fa515f45b92c93e591be2dc85527c49e7d34",
+     "take_sha256": "a5a3bf9349f6be66dd91d3cc468a27d73c78aa0b2a0f21dc8e987f64e2c8ff6c",
+     "record_commit": "fac582d738ad2d57dba27d71102ac7434edd3fc3",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        389.2,
+        743.0,
+        67.3
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        346.9,
+        743.0,
+        5.8
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        342.6,
+        749.0,
+        3.7
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        86.2,
+        791.0,
+        36.3
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        0.5,
+        803.0,
+        -93.5
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        -92.2,
+        797.0,
+        -15.6
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        89.3,
+        809.0,
+        -27.7
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38932,
+     "still": "pay.tick38932.fac582d7.rough.png",
+     "still_sha256": "ea96debcb349df4d80e7cc0730ba02876d043760e285b8e81f5bb648b7f48734",
+     "take_sha256": "ab1d4ec205a8c3d65660044e478f0430716db9ba0bb5ef78b824fabf63b8d66a",
+     "record_commit": "fac582d738ad2d57dba27d71102ac7434edd3fc3",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        389.2,
+        743.0,
+        67.3
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        346.9,
+        743.0,
+        5.8
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        342.6,
+        749.0,
+        3.7
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        86.2,
+        791.0,
+        36.3
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        0.5,
+        803.0,
+        -93.5
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        -92.2,
+        797.0,
+        -15.6
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        89.3,
+        809.0,
+        -27.7
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38936,
+     "still": "pay.tick38936.fac582d7.rough.png",
+     "still_sha256": "c6d145ae7191eb13aa5b28dd9f548d89cd5c33647befc7e15baa0b2c032b3d9a",
+     "take_sha256": "68ae5869b9edc03ca663c086660c2f6b59d1946ded68df1bd5c4bfdfe5276642",
+     "record_commit": "fac582d738ad2d57dba27d71102ac7434edd3fc3",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        389.2,
+        743.0,
+        67.3
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        346.9,
+        743.0,
+        5.8
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        342.6,
+        749.0,
+        3.7
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        86.2,
+        791.0,
+        36.3
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        0.5,
+        803.0,
+        -93.5
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        -92.2,
+        797.0,
+        -15.6
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        89.3,
+        809.0,
+        -27.7
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38940,
+     "still": "pay.tick38940.fac582d7.rough.png",
+     "still_sha256": "0ea3d74282fabb57510403bb7e5eec5aae6ecfbefe4758b15fe46cbda737760a",
+     "take_sha256": "41b5a0740c772b4c3ac99841faaeb541101c70cc3d0fdfcf9c4baa37ed1ada6a",
+     "record_commit": "fac582d738ad2d57dba27d71102ac7434edd3fc3",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        389.2,
+        743.0,
+        67.3
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        346.9,
+        743.0,
+        5.8
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        342.6,
+        749.0,
+        3.7
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        86.2,
+        791.0,
+        36.3
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        0.5,
+        803.0,
+        -93.5
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        -92.2,
+        797.0,
+        -15.6
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        89.3,
+        809.0,
+        -27.7
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38944,
+     "still": "pay.tick38944.fac582d7.rough.png",
+     "still_sha256": "150f700328eea593dfbd0405ef6b508ca821a6117ba91855e3ce0a6c4ae23fb5",
+     "take_sha256": "440b8045cefb27f04a3d5332bbce2963bb46b01ad531ae2df9f5adb4708feac3",
+     "record_commit": "fac582d738ad2d57dba27d71102ac7434edd3fc3",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        389.2,
+        743.0,
+        67.3
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        346.9,
+        743.0,
+        5.8
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        342.6,
+        749.0,
+        3.7
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        86.2,
+        791.0,
+        36.3
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        0.5,
+        803.0,
+        -93.5
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        -92.2,
+        797.0,
+        -15.6
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        89.3,
+        809.0,
+        -27.7
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38948,
+     "still": "pay.tick38948.fac582d7.rough.png",
+     "still_sha256": "5b41192f461ad6fcd581b65ab4b3faa0cf2e13644b4c2ff7654f632f17112162",
+     "take_sha256": "4c6263488b9727f2fa083d73b3a2043348b0423d3402e45f0e00bede090a6d53",
+     "record_commit": "fac582d738ad2d57dba27d71102ac7434edd3fc3",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        389.2,
+        743.0,
+        67.3
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        346.9,
+        743.0,
+        5.8
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        342.6,
+        749.0,
+        3.7
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        86.2,
+        791.0,
+        36.3
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        0.5,
+        803.0,
+        -93.5
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        -92.2,
+        797.0,
+        -15.6
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        89.3,
+        809.0,
+        -27.7
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38952,
+     "still": "pay.tick38952.fac582d7.rough.png",
+     "still_sha256": "54fec39f84ee36400a535283851128b3a63bfc10105c20632621a3e45084cad7",
+     "take_sha256": "4d48f3309849bb489e7a2ee816118bffd948c9b53c736e83369c09009fb7b1ae",
+     "record_commit": "fac582d738ad2d57dba27d71102ac7434edd3fc3",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        389.2,
+        743.0,
+        67.3
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        346.9,
+        743.0,
+        5.8
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        342.6,
+        749.0,
+        3.7
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        86.2,
+        791.0,
+        36.3
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        0.5,
+        803.0,
+        -93.5
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        -92.2,
+        797.0,
+        -15.6
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        89.3,
+        809.0,
+        -27.7
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38956,
+     "still": "pay.tick38956.fac582d7.rough.png",
+     "still_sha256": "8fbe4f088c5ef6ad8efec21204a067a96153b673d4f223a9bcedde5b45c83d73",
+     "take_sha256": "35dbe8f211ba8561411f5f734ef92c91a36d9565e40e161e958df456a19ddc1a",
+     "record_commit": "fac582d738ad2d57dba27d71102ac7434edd3fc3",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        389.2,
+        743.0,
+        67.3
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        346.9,
+        743.0,
+        5.8
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        342.6,
+        749.0,
+        3.7
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        86.2,
+        791.0,
+        36.3
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        0.5,
+        803.0,
+        -93.5
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        -92.2,
+        797.0,
+        -15.6
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        89.3,
+        809.0,
+        -27.7
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "row": "lower",
+   "commitFull": "dbe7ea21cfc07acbb5ad6d278e250d4b6297c2bb",
+   "changes": 0,
+   "stills": [
+    {
+     "tick": 38892,
+     "still": "pay.tick38892.dbe7ea21.rough.png",
+     "still_sha256": "d30b861051fe8930a79d265f9aa4344d362cbfcaf38810d65148fb055b73462e",
+     "take_sha256": "27484cdde6e2c6553c52b5aa9ec33ef2c128efb4f202c088b5376952db539185",
+     "record_commit": "dbe7ea21cfc07acbb5ad6d278e250d4b6297c2bb",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        389.2,
+        743.0,
+        67.3
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        346.9,
+        743.0,
+        5.8
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        342.6,
+        749.0,
+        3.7
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": true,
+       "p_mm": [
+        401.0,
+        749.0,
+        66.0
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": true,
+       "p_mm": [
+        375.8,
+        755.0,
+        7.0
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": true,
+       "p_mm": [
+        424.1,
+        749.0,
+        45.7
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": true,
+       "p_mm": [
+        424.3,
+        825.3,
+        2.8
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38896,
+     "still": "pay.tick38896.dbe7ea21.rough.png",
+     "still_sha256": "0ade3e041f2fe203d1ce268481c8a9d77c5ea770a15912e871e413b017f3259a",
+     "take_sha256": "fc3b51cb0816b656e047ff69277fa9619dfd1fa9614a606e0154d20b3d8f367c",
+     "record_commit": "dbe7ea21cfc07acbb5ad6d278e250d4b6297c2bb",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        389.2,
+        743.0,
+        67.3
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        346.9,
+        743.0,
+        5.8
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        342.6,
+        749.0,
+        3.7
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": true,
+       "p_mm": [
+        394.0,
+        749.0,
+        70.8
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": true,
+       "p_mm": [
+        359.1,
+        755.0,
+        7.9
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": true,
+       "p_mm": [
+        406.6,
+        749.0,
+        56.7
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": true,
+       "p_mm": [
+        395.3,
+        755.0,
+        3.9
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38900,
+     "still": "pay.tick38900.dbe7ea21.rough.png",
+     "still_sha256": "f4a70158e565e675a1418c0d9dbf621a1d935d631842efec3562f11daee0c0fc",
+     "take_sha256": "67f36b538f1c71a874a26eba2a7d18359076182e9afa3e6d9597a246396dfbbe",
+     "record_commit": "dbe7ea21cfc07acbb5ad6d278e250d4b6297c2bb",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        389.2,
+        743.0,
+        67.3
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        346.9,
+        743.0,
+        5.8
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pile",
+       "kind": null,
+       "first": null,
+       "on_a_way": false,
+       "p_mm": [
+        342.6,
+        749.0,
+        3.7
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        391.7,
+        749.0,
+        72.4
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": true,
+       "p_mm": [
+        349.0,
+        755.0,
+        8.5
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": true,
+       "p_mm": [
+        394.1,
+        755.0,
+        64.6
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": true,
+       "p_mm": [
+        370.9,
+        755.0,
+        4.8
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38904,
+     "still": "pay.tick38904.dbe7ea21.rough.png",
+     "still_sha256": "10ec8f66b0a43e2a0690f1bb86971af72bc6ae3bcdbc051e4011713d60d1a2f9",
+     "take_sha256": "00b2064769c4ea7feed8039278b1faa71a0b735c40af0c3bdc46e62d0a13d15b",
+     "record_commit": "dbe7ea21cfc07acbb5ad6d278e250d4b6297c2bb",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        389.2,
+        743.0,
+        67.3
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        346.9,
+        743.0,
+        5.8
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        299.4,
+        794.9,
+        9.2
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        391.7,
+        749.0,
+        72.4
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        345.7,
+        743.0,
+        8.7
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": true,
+       "p_mm": [
+        386.6,
+        743.0,
+        69.3
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": true,
+       "p_mm": [
+        353.4,
+        749.0,
+        5.5
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38908,
+     "still": "pay.tick38908.dbe7ea21.rough.png",
+     "still_sha256": "c35f0b37aa1eba5888474d556b369c83450e6636b17ea02ee9bbdf434b88e37a",
+     "take_sha256": "6519d6cc5f44ecb8615bbc037e03c86a90249ff1a7ef5667f337b6925e72729a",
+     "record_commit": "dbe7ea21cfc07acbb5ad6d278e250d4b6297c2bb",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        369.0,
+        743.0,
+        63.8
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        346.9,
+        743.0,
+        5.8
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        241.9,
+        822.3,
+        16.5
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        291.2,
+        826.1,
+        29.7
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        345.7,
+        743.0,
+        8.7
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        384.1,
+        743.0,
+        70.8
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": true,
+       "p_mm": [
+        343.0,
+        749.0,
+        5.9
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38912,
+     "still": "pay.tick38912.dbe7ea21.rough.png",
+     "still_sha256": "7969966120017c5bcc45af1e98d42ecea796033ced6f98f06afef667483ddc36",
+     "take_sha256": "d3d5945c5a994a851d1dfb65f42dfdfefe0b24ec8f32df7246213e5d823ca1ba",
+     "record_commit": "dbe7ea21cfc07acbb5ad6d278e250d4b6297c2bb",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        292.2,
+        743.0,
+        50.6
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        307.3,
+        743.0,
+        0.7
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        184.4,
+        811.1,
+        23.8
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        190.6,
+        849.4,
+        -12.9
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        345.7,
+        743.0,
+        8.7
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        384.1,
+        743.0,
+        70.8
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        339.5,
+        749.0,
+        6.0
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38916,
+     "still": "pay.tick38916.dbe7ea21.rough.png",
+     "still_sha256": "54f2a48afdc9d266722835e45bc0f90b926f64681786873ef483a15ca5b06126",
+     "take_sha256": "cdd7ceb306f6dc90930de98f9fe967d74312caec4e4a7aef67e3da65709bfd67",
+     "record_commit": "dbe7ea21cfc07acbb5ad6d278e250d4b6297c2bb",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        222.5,
+        743.0,
+        38.6
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        238.1,
+        743.0,
+        -8.3
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        140.2,
+        791.0,
+        29.4
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        90.1,
+        819.0,
+        -55.5
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        345.7,
+        743.0,
+        8.7
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        384.1,
+        743.0,
+        70.8
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        339.5,
+        749.0,
+        6.0
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38920,
+     "still": "pay.tick38920.dbe7ea21.rough.png",
+     "still_sha256": "ab8a2fb1359b4812594673fbf56e2719491026d6b7c2eac9379078786c1d1690",
+     "take_sha256": "f69bc712fd44d72d0fb8a76d342f17de01c7f2643b940093a32d1e5bd76e9055",
+     "record_commit": "dbe7ea21cfc07acbb5ad6d278e250d4b6297c2bb",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        159.7,
+        743.0,
+        27.8
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        182.0,
+        761.5,
+        -15.6
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        115.2,
+        791.0,
+        32.6
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        44.3,
+        803.0,
+        -75.0
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        345.7,
+        743.0,
+        8.7
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        384.1,
+        743.0,
+        70.8
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        339.5,
+        749.0,
+        6.0
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38924,
+     "still": "pay.tick38924.dbe7ea21.rough.png",
+     "still_sha256": "9c1f63fb9dd10c16404b79ed9a6cfa64b06a03c1066c63f60021811bcb71f8b5",
+     "take_sha256": "10100467f9450dc4702599d04bf35aabae18c67a8e0efc9a995b4959c0cccbe7",
+     "record_commit": "dbe7ea21cfc07acbb5ad6d278e250d4b6297c2bb",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        103.9,
+        753.0,
+        18.2
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        139.2,
+        783.4,
+        -21.2
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        97.9,
+        791.0,
+        34.8
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        22.8,
+        803.0,
+        -84.0
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        345.7,
+        743.0,
+        8.7
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        384.1,
+        743.0,
+        70.8
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        339.5,
+        749.0,
+        6.0
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38928,
+     "still": "pay.tick38928.dbe7ea21.rough.png",
+     "still_sha256": "c228c2ca145c051f61ce9efdf86c6aa3c313f9be2472f62b57a76412087d844f",
+     "take_sha256": "248772d5660b9b00db11326b8dcbf1ac82e3a058aa6edaacebd3c341cc778c25",
+     "record_commit": "dbe7ea21cfc07acbb5ad6d278e250d4b6297c2bb",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        55.1,
+        763.9,
+        9.8
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        109.5,
+        798.7,
+        -25.1
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        88.3,
+        791.0,
+        36.0
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        8.6,
+        803.0,
+        -90.1
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        345.7,
+        743.0,
+        8.7
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        384.1,
+        743.0,
+        70.8
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        339.5,
+        749.0,
+        6.0
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38932,
+     "still": "pay.tick38932.dbe7ea21.rough.png",
+     "still_sha256": "7d2a776a24b720fb6b2dd60fb5ee55c125b40557cbf1917b1c066d669f464062",
+     "take_sha256": "9ea96beb94b5bfdcc8e5992c743641926a7a89b001a64068c70397f0361de3eb",
+     "record_commit": "dbe7ea21cfc07acbb5ad6d278e250d4b6297c2bb",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        13.3,
+        773.3,
+        2.6
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        93.0,
+        807.1,
+        -27.2
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": false,
+       "p_mm": [
+        86.2,
+        791.0,
+        36.3
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        1.4,
+        803.0,
+        -93.1
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        345.7,
+        743.0,
+        8.7
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        384.1,
+        743.0,
+        70.8
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        339.5,
+        749.0,
+        6.0
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38936,
+     "still": "pay.tick38936.dbe7ea21.rough.png",
+     "still_sha256": "765e4a0357d93906e140915c94aa8c805520419b0d8951913623139be2b5dd30",
+     "take_sha256": "60d9df7c8c5c66c071242b492dcbff42ff7cf7c99f9e3a0bb01fb8311771f657",
+     "record_commit": "dbe7ea21cfc07acbb5ad6d278e250d4b6297c2bb",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        -21.6,
+        781.2,
+        -3.4
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": false,
+       "p_mm": [
+        89.3,
+        809.0,
+        -27.7
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": false,
+       "p_mm": [
+        86.2,
+        791.0,
+        36.3
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": false,
+       "p_mm": [
+        0.5,
+        803.0,
+        -93.5
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        345.7,
+        743.0,
+        8.7
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        384.1,
+        743.0,
+        70.8
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        339.5,
+        749.0,
+        6.0
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38940,
+     "still": "pay.tick38940.dbe7ea21.rough.png",
+     "still_sha256": "b5e0d7874ca0acc5d742c0f09852d9bae28a1dfb0b6aafc6dd6bf15ae0ffcb82",
+     "take_sha256": "314405ebcc6b7b60e3060409e30d0e54e46a77056743cf1bf7ddf45a4b378fa6",
+     "record_commit": "dbe7ea21cfc07acbb5ad6d278e250d4b6297c2bb",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        -49.5,
+        787.4,
+        -8.2
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": false,
+       "p_mm": [
+        89.3,
+        809.0,
+        -27.7
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": false,
+       "p_mm": [
+        86.2,
+        791.0,
+        36.3
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": false,
+       "p_mm": [
+        0.5,
+        803.0,
+        -93.5
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        345.7,
+        743.0,
+        8.7
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        384.1,
+        743.0,
+        70.8
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        339.5,
+        749.0,
+        6.0
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38944,
+     "still": "pay.tick38944.dbe7ea21.rough.png",
+     "still_sha256": "91e7b5353b8651925208a0dbef75fa381363d036881d06c6d760b9a9a4703280",
+     "take_sha256": "dd509c1187178a6c7bee386cf846cc9a1db8b267326713439feb787c75223e36",
+     "record_commit": "dbe7ea21cfc07acbb5ad6d278e250d4b6297c2bb",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        -70.4,
+        792.1,
+        -11.8
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": false,
+       "p_mm": [
+        89.3,
+        809.0,
+        -27.7
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": false,
+       "p_mm": [
+        86.2,
+        791.0,
+        36.3
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": false,
+       "p_mm": [
+        0.5,
+        803.0,
+        -93.5
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        345.7,
+        743.0,
+        8.7
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        384.1,
+        743.0,
+        70.8
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        339.5,
+        749.0,
+        6.0
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38948,
+     "still": "pay.tick38948.dbe7ea21.rough.png",
+     "still_sha256": "83bbd2faa3efb3d0548f7e224f511254aefb62e5149761c2a82e2e2bed697616",
+     "take_sha256": "1b5583a7ce4e037c309d9b5c06c95fce1acfd5a91d3ccea61ca25296f17b5124",
+     "record_commit": "dbe7ea21cfc07acbb5ad6d278e250d4b6297c2bb",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        -84.3,
+        795.2,
+        -14.2
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": false,
+       "p_mm": [
+        89.3,
+        809.0,
+        -27.7
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": false,
+       "p_mm": [
+        86.2,
+        791.0,
+        36.3
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": false,
+       "p_mm": [
+        0.5,
+        803.0,
+        -93.5
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        345.7,
+        743.0,
+        8.7
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        384.1,
+        743.0,
+        70.8
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        339.5,
+        749.0,
+        6.0
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38952,
+     "still": "pay.tick38952.dbe7ea21.rough.png",
+     "still_sha256": "77cd8edefb3d8d08542f8ad449195ef487343b165e3319284eb1a5faca1ad012",
+     "take_sha256": "84839c7a201b83ee2ff43728e72d3cb177c19e6369df440a29fd84b66f561a3b",
+     "record_commit": "dbe7ea21cfc07acbb5ad6d278e250d4b6297c2bb",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": true,
+       "p_mm": [
+        -91.3,
+        796.8,
+        -15.4
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": false,
+       "p_mm": [
+        89.3,
+        809.0,
+        -27.7
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": false,
+       "p_mm": [
+        86.2,
+        791.0,
+        36.3
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": false,
+       "p_mm": [
+        0.5,
+        803.0,
+        -93.5
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        345.7,
+        743.0,
+        8.7
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        384.1,
+        743.0,
+        70.8
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        339.5,
+        749.0,
+        6.0
+       ]
+      }
+     }
+    },
+    {
+     "tick": 38956,
+     "still": "pay.tick38956.dbe7ea21.rough.png",
+     "still_sha256": "b47345444c48db3dd23efd0f3cc3ba25d246d40cde0aedf6862f3d387cf40e31",
+     "take_sha256": "d14fd891b2c3005fea90dd711d438afe7a9177bfdd33d6e32da9f54f0fe2552f",
+     "record_commit": "dbe7ea21cfc07acbb5ad6d278e250d4b6297c2bb",
+     "stacks_in_the_world": {
+      "Donnie.16": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": false,
+       "p_mm": [
+        -92.2,
+        797.0,
+        -15.6
+       ]
+      },
+      "Donnie.17": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": false,
+       "p_mm": [
+        89.3,
+        809.0,
+        -27.7
+       ]
+      },
+      "Donnie.19": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": false,
+       "p_mm": [
+        86.2,
+        791.0,
+        36.3
+       ]
+      },
+      "Donnie.20": {
+       "spot": "pot",
+       "kind": "call",
+       "first": 38900,
+       "on_a_way": false,
+       "p_mm": [
+        0.5,
+        803.0,
+        -93.5
+       ]
+      },
+      "Donnie.21": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        345.7,
+        743.0,
+        8.7
+       ]
+      },
+      "Donnie.22": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        384.1,
+        743.0,
+        70.8
+       ]
+      },
+      "Donnie.23": {
+       "spot": "pile",
+       "kind": "top_up",
+       "first": 38868,
+       "on_a_way": false,
+       "p_mm": [
+        339.5,
+        749.0,
+        6.0
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "strip": "donnie.call.seed1987.tick38892-38956.jpg",
+ "strip_px": [
+  17340,
+  744
+ ],
+ "strip_sha256": "54a726f6b5c17e3a403bbadf996a39e436580354df575aee82bc175980591198",
+ "strip_bytes": 3783758,
+ "px_of_the_box_differing_between_the_rows_by_more_than_8_of_255": [
+  {
+   "tick": 38892,
+   "px": 27434,
+   "of": 367200,
+   "percent": 7.47
+  },
+  {
+   "tick": 38896,
+   "px": 20255,
+   "of": 367200,
+   "percent": 5.52
+  },
+  {
+   "tick": 38900,
+   "px": 23643,
+   "of": 367200,
+   "percent": 6.44
+  },
+  {
+   "tick": 38904,
+   "px": 72981,
+   "of": 367200,
+   "percent": 19.88
+  },
+  {
+   "tick": 38908,
+   "px": 80851,
+   "of": 367200,
+   "percent": 22.02
+  },
+  {
+   "tick": 38912,
+   "px": 81160,
+   "of": 367200,
+   "percent": 22.1
+  },
+  {
+   "tick": 38916,
+   "px": 78591,
+   "of": 367200,
+   "percent": 21.4
+  },
+  {
+   "tick": 38920,
+   "px": 68811,
+   "of": 367200,
+   "percent": 18.74
+  },
+  {
+   "tick": 38924,
+   "px": 60672,
+   "of": 367200,
+   "percent": 16.52
+  },
+  {
+   "tick": 38928,
+   "px": 72813,
+   "of": 367200,
+   "percent": 19.83
+  },
+  {
+   "tick": 38932,
+   "px": 78567,
+   "of": 367200,
+   "percent": 21.4
+  },
+  {
+   "tick": 38936,
+   "px": 61617,
+   "of": 367200,
+   "percent": 16.78
+  },
+  {
+   "tick": 38940,
+   "px": 73060,
+   "of": 367200,
+   "percent": 19.9
+  },
+  {
+   "tick": 38944,
+   "px": 62331,
+   "of": 367200,
+   "percent": 16.97
+  },
+  {
+   "tick": 38948,
+   "px": 45565,
+   "of": 367200,
+   "percent": 12.41
+  },
+  {
+   "tick": 38952,
+   "px": 9175,
+   "of": 367200,
+   "percent": 2.5
+  },
+  {
+   "tick": 38956,
+   "px": 11886,
+   "of": 367200,
+   "percent": 3.24
+  }
+ ],
+ "cost_measured": {
+  "takes_s": [
+   12,
+   12
+  ],
+  "scout_s": 28,
+  "rows_s": [
+   217,
+   217
+  ],
+  "root_free_MB_before": 2106,
+  "root_free_MB_after": 1886
+ }
+}

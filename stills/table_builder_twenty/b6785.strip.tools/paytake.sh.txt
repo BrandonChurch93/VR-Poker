@@ -1,0 +1,10 @@
+#!/bin/bash
+# B6785 (4): the takes of the strip, one file, one process, from a clean commit (the code and the tool committed).
+cd /home/user/wt || exit 1
+D=/home/user/pay; H=$(git rev-parse --short=8 HEAD); f=$D/paytake.$H.raw.txt
+[ "$(git status --short | wc -l)" = 0 ] || { echo "tree not clean" > $f; exit 1; }
+free=$(df -m / | tail -1 | awk '{print $4}'); [ "$free" -ge 1640 ] || { echo "NOT STARTED: / at $free MB, under 1,640" > $f; exit 1; }
+[ "$(pgrep -f '[v]itest|still-file|chrome' | wc -l)" = 0 ] || { echo "a run is alive" > $f; exit 1; }
+s=$(date +%s)
+{ echo "commit $(git rev-parse HEAD) changes $(git status --short | wc -l); / free $free MB; START $(TZ=America/Denver date '+%-I:%M:%S %p')"; ZZ_SEED=1987 ZZ_MAN=Donnie ZZ_TICKS=$(seq -s, 38892 4 38956) ZZ_OUTDIR=$D ZZ_TAG=$H NO_COLOR=1 timeout 295 npx vitest run --project unit tests/zz_paytake.test.ts 2>&1; echo "exit $? seconds $(( $(date +%s) - s )); / free $(df -m / | tail -1 | awk '{print $4}') MB; END $(TZ=America/Denver date '+%-I:%M:%S %p'); status $(git status --short | wc -l)"; } > $f
+touch $D/paytake.$H.done

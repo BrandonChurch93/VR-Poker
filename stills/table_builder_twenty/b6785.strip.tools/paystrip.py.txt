@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+# A reading tool of table_builder_twenty's (B6785 step 4), never on a code branch.
+# One strip: Donnie's call of seed 1987, ticks 38892..38956 by 4, the seat's still of each take cut to one box at
+# drawn size (no px resampled), left to right by tick; the upper row from the takes of fac582d7 (the joined line
+# 0743e0b4 and the take tool), the lower row from the takes of dbe7ea21 (the scratch trial 993a2475 and the tools).
+# The only marks added: the tick over each column. JPEG q90. A record beside it.
+import json, hashlib, sys
+from PIL import Image, ImageDraw
+D = "/home/user/pay"; TICKS = list(range(38892, 38957, 4)); BOX = (1160, 520, 2180, 880)
+ROWS = (("fac582d738ad2d57dba27d71102ac7434edd3fc3", "fac582d7"), ("dbe7ea21cfc07acbb5ad6d278e250d4b6297c2bb", "dbe7ea21"))
+IDS = ["stack.Donnie.16", "stack.Donnie.17", "stack.Donnie.19", "stack.Donnie.20", "stack.Donnie.21", "stack.Donnie.22", "stack.Donnie.23"]
+w, h, bar = BOX[2] - BOX[0], BOX[3] - BOX[1], 24
+out = Image.new("RGB", (w * len(TICKS), bar + 2 * h), (0, 0, 0))
+dr = ImageDraw.Draw(out)
+def sha(p): return hashlib.sha256(open(p, "rb").read()).hexdigest()
+rec = dict(what="B6785 step 4: one strip, Donnie's call of seed 1987, the seat's stills cut to one box at drawn size",
+           ticks=TICKS, box_px=BOX, still_px=None, tier="rough", headset="UNKNOWN", holds_a_head=False,
+           marks_added="the tick over each column, nothing else", rows=[])
+for r, (full, tag) in enumerate(ROWS):
+    row = dict(row="upper" if r == 0 else "lower", commitFull=full, changes=0, stills=[])
+    for c, t in enumerate(TICKS):
+        png = f"{D}/pay.tick{t}.{tag}.rough.png"
+        im = Image.open(png).convert("RGB"); rec["still_px"] = im.size
+        out.paste(im.crop(BOX), (c * w, bar + r * h))
+        take = json.load(open(f"{D}/pay.tick{t}.{tag}.take.json"))
+        lst = {x["id"]: x for x in take["slices"]["things"][0][1]["list"] if x}
+        things = {i[6:]: dict(spot=lst[i]["data"].get("spot"), kind=lst[i]["data"].get("mvKind"), first=lst[i]["data"].get("mvFirst"),
+                              on_a_way=bool(lst[i]["data"].get("path")), p_mm=[round(v * 1000, 1) for v in lst[i]["p"]]) for i in IDS if i in lst}
+        pr = json.load(open(png + ".record.json"))
+        row["stills"].append(dict(tick=t, still=png.split("/")[-1], still_sha256=sha(png), take_sha256=sha(f"{D}/pay.tick{t}.{tag}.take.json"),
+                                  record_commit=pr.get("commitFull") or pr.get("commit"), stacks_in_the_world=things))
+    rec["rows"].append(row)
+for c, t in enumerate(TICKS): dr.text((c * w + 8, 6), f"tick {t}", fill=(255, 255, 255))
+name = f"{D}/out/donnie.call.seed1987.tick38892-38956.jpg"
+out.save(name, quality=90)
+rec["strip"] = name.split("/")[-1]; rec["strip_px"] = out.size; rec["strip_sha256"] = sha(name); rec["strip_bytes"] = len(open(name, "rb").read())
+json.dump(rec, open(name + ".record.json", "w"), indent=1)
+print(out.size, rec["strip_bytes"], rec["strip_sha256"][:16])

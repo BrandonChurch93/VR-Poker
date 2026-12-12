@@ -1,0 +1,25 @@
+#!/bin/bash
+# /dev/shm/b6759/paystrip_push.sh: the one strip of B6785 step 4 and the facts beside it, to stills/table_builder_twenty in one commit.
+cd /home/user/wt || exit 9
+D=/home/user/pay; O=$D/out
+export GIT_AUTHOR_NAME="Brandon Church" GIT_AUTHOR_EMAIL="200545962+BrandonChurch93@users.noreply.github.com" GIT_COMMITTER_NAME="Brandon Church" GIT_COMMITTER_EMAIL="200545962+BrandonChurch93@users.noreply.github.com"
+tip=$(git ls-remote origin refs/heads/stills/table_builder_twenty </dev/null | cut -f1)
+[ -n "$tip" ] || exit 8
+git cat-file -e $tip^{commit} 2>/dev/null || git -c gc.auto=0 fetch -q --filter=blob:none origin $tip </dev/null
+export GIT_INDEX_FILE=/tmp/idx.stills; rm -f /tmp/idx.stills; git read-tree $tip || exit 7
+add() { b=$(git hash-object -w "$1"); git update-index --add --cacheinfo 100644,$b,stills/table_builder_twenty/$2; echo "$2 $(stat -c %s "$1") bytes"; }
+add $O/donnie.call.seed1987.tick38892-38956.jpg b6785.strip/donnie.call.seed1987.tick38892-38956.jpg
+add $O/donnie.call.seed1987.tick38892-38956.jpg.record.json b6785.strip/donnie.call.seed1987.tick38892-38956.jpg.record.json
+for tag in fac582d7 dbe7ea21; do
+  for t in $(seq 38892 4 38956); do
+    add $D/pay.tick$t.$tag.take.json b6785.strip.facts/pay.tick$t.$tag.take.json
+    add $D/pay.tick$t.$tag.rough.png.record.json b6785.strip.facts/pay.tick$t.$tag.rough.png.record.json
+  done
+  add $D/paytake.$tag.raw.txt b6785.strip.facts/paytake.$tag.raw.txt
+  add $D/see.draw.$tag.rough.main.log b6785.strip.facts/see.draw.$tag.rough.main.log.txt
+done
+add $D/see.draw.dbe7ea21.rough.scout.log b6785.strip.facts/see.draw.dbe7ea21.rough.scout.log.txt
+for f in /dev/shm/b6759/paystrip.py /dev/shm/b6759/paystrip_push.sh /dev/shm/b6759/paytake.sh /dev/shm/b6759/zz_paytake.test.ts /tmp/probe/seedraw.sh /tmp/probe/still-file.see.mjs; do add $f b6785.strip.tools/$(basename $f).txt; done
+tr=$(git write-tree); unset GIT_INDEX_FILE
+c=$(git commit-tree $tr -p $tip -m "B6785 step 4: one strip, Donnie's call of seed 1987, ticks 38892 to 38956 by 4, the seat's stills cut to one box; upper row the takes of fac582d7, lower row the takes of dbe7ea21; the record, takes, logs and tools beside it" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>")
+git push -q origin $c:refs/heads/stills/table_builder_twenty </dev/null && echo "PUSHED $c over $tip"
