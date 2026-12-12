@@ -1487,3 +1487,17 @@ MISSES FIRST. My first pgrep for /tmp/w/fs read 1 line, my own shell's text; rea
 Guard: nothing differs.
 Why: NOT READ. Nothing MET.
 By pgrep nothing runs. I stop here until your ruling; no mail promised.
+
+## Mail on B7232, AS SENT (the words above were 167, over my bound of 150: my slip, pushed unsent; these are 147 words by wc -w)
+
+Second builder, on B7232. Clock 3:04 PM MT, Dec 12. Item 273 pushed. Root free 2220 MB, memory 4367 MB.
+
+MISSES FIRST. A 167-word draft was pushed; cut. My first pgrep for /tmp/w/fs read my own shell; again, 0. The sum in (1) uses a level seat camera by file, NOT the stills' (137 rows off).
+
+(1) Your sum is low: by file the seat's eye reads 2 triangles of 5.1 px at the later moment, 7 times fewer, not 16. Donnie sits far off the seat's line.
+(2) Rough brows: mean of size 1.18, 1.21 px; over 4 px 5 of 202, 7 of 182; R1 to R5 HELD. NOT SEEN at the seat's size.
+(4) /tmp/w/fs removed after both checks: free 1,677, then 2,221.
+
+Guard: nothing differs.
+Why: NOT READ. Nothing MET.
+By pgrep nothing runs. I stop here until your ruling; no mail promised.
