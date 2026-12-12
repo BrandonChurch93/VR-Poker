@@ -1900,3 +1900,23 @@ left. It is a bound by sum, not a weight: the weight is read
 only on a file, and none is made. What the fit and the teeth
 step do to such a file stands above: fit_mouth.py carries
 floats; teeth_nodes.py line 40 stops.
+
+## Do the sums' counts in the lips' box hold for rows kept to the box: by the reader's code (5:09 PM MT)
+
+The sums gave rows to every skin point a shape turns by over 5
+degrees (16,302 rows over all the skin). The find of the 5:05
+PM mail is of rows kept to the lips' box (3,143). STATED by the
+sum's reader's own lines (shaded_normal_under_a_face_if_named_
+shapes_carried_rows_by_sum_no_file_made.py, lines 25 and 33 to
+39): the box is by a point's REST place, the same rule as the
+rows' box; a point's shaded normal is its rest normal and its
+own rows, no other point's. So the box's counts are the same
+for rows kept to the box: 715 to 342 of 799 (file NOT FITTED;
+b6437/b6551_shaded_normal_by_sum_f133_peak_*.json), and on the
+points the fit keeps 578 to 268 of 630 (the read of 4:58 PM).
+Not run again with rows kept to the box: the reader has no such
+switch, and I do not change a reader behind sent numbers.
+Outside the box such a file's shaded normals stay as the file
+stands: over all the head 4,144 of 9,650 points the face moves
+are over 10 degrees off with no rows (the record of 4:57 PM);
+what part of them the 3,143 rows mend outside the box is none.
