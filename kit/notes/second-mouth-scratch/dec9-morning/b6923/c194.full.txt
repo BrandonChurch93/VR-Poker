@@ -1,0 +1,24 @@
+WHAT_THIS_IS.md AS COMMIT 7fd82c7c9f53 LISTS IT (my print c188.tree.txt): blob 94aaede4
+   its bytes in /home/user/workspace/vr-poker: NO; as a plain file in that work tree: no
+   its bytes in /tmp/wtJ: NO; as a plain file in that work tree: no
+   its bytes in /tmp/wt26: NO; as a plain file in that work tree: no
+   its bytes in /tmp/h6640: NO; as a plain file in that work tree: no
+WHAT_THIS_IS.md: ITS BYTES DO NOT STAND ON THIS MACHINE (none of those folders, no plain file). NOT READ. So the script it names is not known from it.
+WHETHER THE BYTES STAND HERE, ids only, no content read:
+   .py under pipeline/heads/donnie/tripo/second_builder in that tree: 312; with bytes here: 55
+   of them with normal in the name: 33; with bytes here: 11
+      b0d5b515 pipeline/heads/donnie/tripo/second_builder/line_px_points_colour_and_normal.py (/home/user/workspace/vr-poker)
+      8ea4eafd pipeline/heads/donnie/tripo/second_builder/narrow_triangles_normals_off_through_a_files_commits.py (/home/user/workspace/vr-poker)
+      8f40baf2 pipeline/heads/donnie/tripo/second_builder/rest_normals_anew_on_narrow_strips.py (/home/user/workspace/vr-poker)
+      24c7a562 pipeline/heads/donnie/tripo/second_builder/shape_normal_rows_as_floats.py (/home/user/workspace/vr-poker)
+      7fff511e pipeline/heads/donnie/tripo/second_builder/shape_normal_rows_signed_bytes.py (/home/user/workspace/vr-poker)
+      39c733e4 pipeline/heads/donnie/tripo/second_builder/shape_normal_rows_toward_a_smoothed_surface.py (/home/user/workspace/vr-poker)
+   paths with b6609 in that tree: 43; with bytes here: 1. Those that are not .json:
+      fef9bb66 pipeline/blender/look/templates.py: bytes here /home/user/workspace/vr-poker
+      fef9bb66 pipeline/heads/donnie/templates.py: bytes here /home/user/workspace/vr-poker
+      94aaede4 pipeline/heads/donnie/tripo/second_builder/scratch_b6609/WHAT_THIS_IS.md: bytes here NO
+      7908133e pipeline/heads/donnie/tripo/second_builder/scratch_b6609/donnie-head.film.b6609.scratch.glb: bytes here /tmp/h6640
+   all paths of second_builder or b6609 with bytes here: 318 of 2780 (list in c194.here.txt)
+Nothing of the head's changed. Nothing fetched. Nothing deleted. SECONDS: 2
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.

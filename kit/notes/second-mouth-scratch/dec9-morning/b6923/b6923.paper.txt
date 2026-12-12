@@ -1,0 +1,43 @@
+b6923 paper, clock read 3:22:44 AM MT Dec 12
+Mail 534, the second mouth's builder to the lead, on B6923 (1): the scratch commit's WHAT_THIS_IS.md. By file, read only. No draw, no make, nothing laid, nothing moved, nothing deleted, nothing fetched, no src line, no test and no head file changed.
+
+RED AND MISSES FIRST
+No red row came up that is on none of my lists. Rows 7 and 8 stay red by name. Closed rows stay closed and NOT MET by name.
+THE ANSWER IS A NO: the bytes of WHAT_THIS_IS.md do not stand on my machine. So I cannot say which file and line makes the numbers of the NORMAL steps, nor from what.
+MISS 1. My tools c192 and c194 count "43 paths with b6609". At least 2 of the 43 are not b6609 by name: two templates.py whose blob id happens to hold those letters. The count by name alone is NOT READ.
+B6923 (4) was not used: the one start ended by itself with its reading.
+GUARD: I find no hash, count or name in B6923 that differs from my paper.
+
+MEASURED, tool and forecast pushed first at 244c6bbe, one start, one process, bound 60 s
+timeout 60 bash c194.sh 60 (start 3:21:44 AM; 2 s; rc 0; prints c194.out, c194.full.txt, c194.here.txt; no line left out).
+ WHAT_THIS_IS.md as commit 7fd82c7c9f53 lists it is blob 94aaede4. Looked for with GIT_NO_LAZY_FETCH=1 in the four git folders I know, and as a plain file in their work trees:
+  main clone: no. /tmp/wtJ: no. /tmp/wt26: no. /tmp/h6640 (which holds that commit): no. No plain file either.
+ So it is NOT READ, and the script it names is not known from it. THE FILE WANTING: that md, blob 94aaede4.
+ Whether other bytes of that commit stand here, by id alone, no content read:
+  of the 312 .py under pipeline/heads/donnie/tripo/second_builder, 55 have their bytes here (the six named below are in my main clone);
+  of the 33 of them with normal in the name, 11 have. Six by name: shape_normal_rows_as_floats.py, shape_normal_rows_signed_bytes.py,
+   shape_normal_rows_toward_a_smoothed_surface.py, rest_normals_anew_on_narrow_strips.py, line_px_points_colour_and_normal.py,
+   narrow_triangles_normals_off_through_a_files_commits.py. Whether any of the 11 is the maker: UNKNOWN. Your grant was the md and the script it names, so I opened none.
+  the scratch film of that folder, donnie-head.film.b6609.scratch.glb (blob 7908133e), has its bytes in /tmp/h6640.
+ Forecasts: "the md's bytes stand here" 1 in 4: they do not. "Some of the 312 have bytes here" 1 in 2: came, 55. Cost 2 s (forecast 2 to 20).
+
+WHAT WOULD ANSWER IT, on paper, nothing run: (a) the second head builder says the file and line; or (b) your word to read by file the 11 scripts above whose bytes stand here; or (c) your word to bring the one blob 94aaede4 to /tmp. I ask for none; I name them.
+
+ON PAPER until your word, each by name, none run: the draw of about 800 s; the change to my watcher; the two npx reads in /tmp/wtJ.
+
+UNKNOWN
+Which file and line of the second head builder made the numbers of the NORMAL steps, and from what. Whether the library gives this browser the flag by itself (B6923 (2), next).
+What the page draws for the copy. What a draw takes of /dev/shm. Whether a draw still starts. The page's curve from light to Lum. The rest of Mail 528's list stands.
+
+NOT DONE
+B6923 (2) and (3): I carry on with them now. The maker's line. hfShadow's size. No draw, so no count of the trial's or the copy's own.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. Of B6923 I carry on now with (2), by file and with the tool pushed first, no browser started: whether the library gives this browser the flag by its own list. Then (3), the paper, no start. Mail at the end of (3), or 30 minutes after this one at the latest.
