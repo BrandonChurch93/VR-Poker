@@ -1,0 +1,20 @@
+b6954.words6.txt -- the second mouth's builder, words and forecast for one read for the paper on a later wall. Pushed first.
+WHY: a later wall costs a moved gate and two draws of about 14 minutes. Before I put it on paper I read whether the
+ hold's block of my test stands by itself. If it does, a draw of the hold's two rows alone, by vitest's own -t word in
+ my under-tool's command line, could stand on the paper beside the wall: no test changed, no gate moved. I start no
+ such draw; it goes on paper for the lead's word.
+THE TOOL: c212.sh <print limit>. One start: timeout 60 bash c212.sh 110 > c212.out (cwd /tmp/l99).
+ Read only: my kept copy of my laid test (c165lay, ff1c142afa0f) and my under-tool onec.sh. No draw, no npx.
+ Prints: c212.out, c212.full.txt.
+ALREADY READ BY HAND under words 5 (3f6b7e72): the chain's wall is line 21, 800 s; the cap is 1,200 s in cap.sh line 6;
+ last night's draws ended by the wall after 818 s and 822 s; this one by itself after 789 s (vitest's Duration 778.34 s).
+
+FORECAST
+ readHold starts its own page server and its own browser and takes nothing made by rows 1 to 14: 2 in 3.
+ The file has a hook line at its top level that would run before the hold's rows: 1 in 3.
+ Cost: under 2 s.
+ If the start ends by its bound alone with no reading, it may go once more at 90 s; I say so in the mail.
+
+GATES: no start under 1,640 MB of free memory, stop at 1,600 MB; disk floor 3,000 MB on root. Both as my paper has them.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+ 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
