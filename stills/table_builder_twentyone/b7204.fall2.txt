@@ -1,0 +1,23 @@
+B7204: A SECOND FORECAST FELL, written before any further start
+The table's second builder, 2:20 PM MT, Dec 12, 2026 (clock read).
+MEASURED from the prints' own START and END lines. NOT CAST.
+Headset: UNKNOWN.
+
+Free on /: I forecast it less by 140 to 200 MB after the two
+pages. It is less by 135 MB: 9,286 MB at the first page's START,
+9,151 MB at the second page's END (b7204.draw.w12138.72216020
+.raw.txt, b7204.draw.w12138.0743e0b4.raw.txt); 136 MB from the
+first takes' START (9,287). UNDER the forecast by 4 to 5 MB. My
+miss: I added room for the takes and prints that they do not
+use. No gate is near: 9,151 MB free against the 2,000 MB floor.
+Also set right, my own slip in b7204.fall1.txt: the takes on
+(a8) STARTED 2:12:16 PM by the print, not 2:12:15 (that was the
+runner's TREE line). The 8 s stands.
+Held, starts 2 to 4: every EXIT 0.
+ a8page   188 s (170 to 214), 14 pictures, least 5,600 MB on
+          the available column (5,000 to 5,800).
+ toptake  7 s (6 to 12 as set right), 1 passed, 7 takes, least
+          6,735 MB.
+ toppage  102 s (88 to 112), 7 pictures, least 5,541 MB.
+ All 21 pictures 2,720 x 1,530 px.
+No bound changed. Next: (4) the loose steps file on (a8).
