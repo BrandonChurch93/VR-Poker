@@ -1,0 +1,13 @@
+units 40 ; the sum against the model's own, the most apart 0.00 mm ; today's forearm 2.54 to 3.60 deg up
+right hand, glass.You: under 14 mm today at 14 of 20 places (in it, under 0, at 14); a pitch to 14 mm found at 14: 28.63 to 60.01 deg (dice 2 52.78, dice 5 31.20, dice 8 46.23, dice 9 37.07, dice 10 28.63, dice 12 42.46, dice 13 33.00, darts 5 35.30, darts 6 34.30, darts 7 39.38, quarters 2 52.96, quarters 6 45.41, quarters 8 28.85, quarters 13 60.01)
+right hand, the ashtray: under 14 mm today at 6 of 20 places (in it, under 0, at 6); a pitch to 14 mm found at 6: 38.56 to 70.58 deg (dice 3 69.88, dice 6 38.56, dice 7 69.84, darts 8 70.58, quarters 7 66.54, quarters 17 66.61)
+right hand, his roll: under 14 mm today at 0 of 20 places (in it, under 0, at 0)
+right hand, ALL THREE: a lift is asked at 20 of 20 places; found to 14 mm at 20, NONE at 0; to 0 mm found at 20
+   where found: the pitch 28.63 to 70.58 deg; the elbow 110.4 to 233.5 mm higher, 177.4 to 297.9 mm over the top, OVER the 255.0 mm line at 8 of 20; the wrist bent 37.5 to 79.6 deg (today 12.5 to 17.9), over 75 deg at 5; the straight sleeve's end 302.0 to 543.1 mm over the top, 419.6 to 658.3 mm from the eyes
+   right hand, EVERY STANDING THING to 14 mm: found at 19 of 20 places, NONE at 1 (dice 8 -4.5)
+left hand, glass.You: under 14 mm today at 0 of 20 places (in it, under 0, at 0)
+left hand, the ashtray: under 14 mm today at 6 of 20 places (in it, under 0, at 5); a pitch to 14 mm found at 6: 22.60 to 69.85 deg (dice 3 69.85, dice 6 47.59, dice 7 22.60, darts 8 62.04, quarters 7 66.58, quarters 17 66.58)
+left hand, his roll: under 14 mm today at 6 of 20 places (in it, under 0, at 5); a pitch to 14 mm found at 6: 16.59 to 30.33 deg (dice 3 27.85, dice 6 16.59, dice 7 19.85, darts 8 18.79, quarters 7 27.58, quarters 17 30.33)
+left hand, ALL THREE: a lift is asked at 6 of 20 places; found to 14 mm at 6, NONE at 0; to 0 mm found at 6
+   where found: the pitch 22.60 to 69.85 deg; the elbow 83.6 to 228.9 mm higher, 152.8 to 296.9 mm over the top, OVER the 255.0 mm line at 4 of 6; the wrist bent 31.7 to 78.5 deg (today 12.5 to 13.4), over 75 deg at 3; the straight sleeve's end 252.7 to 541.0 mm over the top, 412.7 to 619.1 mm from the eyes
+   left hand, EVERY STANDING THING to 14 mm: found at 20 of 20 places, NONE at 0 ()
