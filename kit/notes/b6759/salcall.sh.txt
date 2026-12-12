@@ -1,0 +1,10 @@
+#!/bin/bash
+# B6801 (2): the read of Sal's call; one file, one process, from a clean commit (dbe7ea21: the trial's code and the tools); ended from outside at 45 s (the lead's bound).
+cd /home/user/wt || exit 1
+D=/dev/shm/b6759; f=$D/salcall.raw.txt; rm -f $D/salcall.done $D/salcall.out.txt
+[ "$(git rev-parse HEAD)" = dbe7ea21cfc07acbb5ad6d278e250d4b6297c2bb ] && [ "$(git status --short | wc -l)" = 0 ] || { echo "not dbe7ea21 clean" > $f; touch $D/salcall.done; exit 1; }
+free=$(df -m / | tail -1 | awk '{print $4}'); [ "$free" -ge 1640 ] || { echo "NOT STARTED: / at $free MB, under 1,640" > $f; touch $D/salcall.done; exit 1; }
+[ "$(pgrep -f '[v]itest|[s]till-file|[c]hrome' | wc -l)" = 0 ] || { echo "a run is alive" > $f; touch $D/salcall.done; exit 1; }
+s=$(date +%s)
+{ echo "commit $(git rev-parse HEAD) changes $(git status --short | wc -l); / free $free MB; START $(TZ=America/Denver date '+%-I:%M:%S %p')"; echo "COMMAND ZZ_SEED=1987 ZZ_FROM=81740 ZZ_TO=81880 ZZ_STACK=stack.Sal.42 npx vitest run --project unit tests/zz_sal.test.ts"; ZZ_SEED=1987 ZZ_FROM=81740 ZZ_TO=81880 ZZ_STACK=stack.Sal.42 ZZ_OUT=$D/salcall.out.txt NO_COLOR=1 timeout 45 npx vitest run --project unit tests/zz_sal.test.ts 2>&1; echo "exit $? seconds $(( $(date +%s) - s )); / free $(df -m / | tail -1 | awk '{print $4}') MB; END $(TZ=America/Denver date '+%-I:%M:%S %p')"; } > $f
+touch $D/salcall.done

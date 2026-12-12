@@ -1,0 +1,33 @@
+ZZA givers: Sal true, Vince true, Donnie true; the list: the list read; seed 1987, ticks 81740 to 81880, stack stack.Sal.42
+ZZA tick 81740 Sal "idle" variant 0 since 81088 until 81104 busyUntil null args [] queue []
+ZZT tick 81740 stack.Sal.42 no such thing
+ZZE tick 81753 game man_tops_up man Sal
+ZZE tick 81753 game move seat Sal move call stacks 1
+ZZE tick 81753 game betting_round_ended
+ZZT tick 81753 stack.Sal.42 where man path true spot pile mvKind top_up first 81753 action undefined since undefined known undefined cut undefined alone undefined
+ZZA tick 81756 Sal "top up" variant 0 since 81756 until 81780 busyUntil 81780 args [] queue [{"action":"call","args":[],"ticks":27}]
+ZZW tick 81756 waiting [{"seat":"Sal","stacks":1,"kind":"call","since":81753}]
+ZZT tick 81757 stack.Sal.42 where man path true spot pile mvKind top_up first 81753 action top up since 81756 known 81756 cut null alone undefined
+ZZW tick 81760 waiting [{"seat":"Sal","stacks":1,"kind":"call","since":81753}]
+ZZT tick 81764 stack.Sal.42 where air path true spot pile mvKind top_up first 81753 action top up since 81756 known 81756 cut null alone undefined
+ZZW tick 81764 waiting [{"seat":"Sal","stacks":1,"kind":"call","since":81753}]
+ZZE tick 81765 game line_said
+ZZW tick 81768 waiting [{"seat":"Sal","stacks":1,"kind":"call","since":81753}]
+ZZW tick 81772 waiting [{"seat":"Sal","stacks":1,"kind":"call","since":81753}]
+ZZW tick 81776 waiting [{"seat":"Sal","stacks":1,"kind":"call","since":81753}]
+ZZA tick 81780 Sal "call" variant 0 since 81780 until 81804 busyUntil 81804 args [] queue []
+ZZW tick 81780 waiting [{"seat":"Sal","stacks":1,"kind":"call","since":81753}]
+ZZT tick 81781 stack.Sal.42 where air path true spot pile mvKind top_up first 81753 action top up since 81756 known 81756 cut 81780 alone undefined
+ZZW tick 81784 waiting [{"seat":"Sal","stacks":1,"kind":"call","since":81753}]
+ZZW tick 81788 waiting [{"seat":"Sal","stacks":1,"kind":"call","since":81753}]
+ZZW tick 81792 waiting [{"seat":"Sal","stacks":1,"kind":"call","since":81753}]
+ZZT tick 81793 stack.Sal.42 where table path false spot pile mvKind top_up first 81753 action top up since 81756 known 81756 cut 81780 alone undefined
+ZZW tick 81796 waiting [{"seat":"Sal","stacks":1,"kind":"call","since":81753}]
+ZZT tick 81797 stack.Sal.42 where air path true spot pot mvKind call first 81796 action call since 81780 known 81796 cut null alone undefined
+ZZA tick 81804 Sal "idle" variant 0 since 81804 until 81820 busyUntil null args [] queue []
+ZZT tick 81805 stack.Sal.42 where air path true spot pot mvKind call first 81796 action call since 81780 known 81796 cut 81804 alone undefined
+ZZT tick 81827 stack.Sal.42 where table path false spot pot mvKind call first 81796 action call since 81780 known 81796 cut 81804 alone undefined
+ZZE tick 81843 game draw_started
+ZZE tick 81843 game draw_turn_started seat Donnie
+ZZE tick 81855 game line_said
+ZZA END tick 81880; 21 s on the clock

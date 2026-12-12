@@ -348,3 +348,20 @@ FORECAST: the game says man_tops_up and his call on tick 81,752. His "top up" ru
 no order of the game on that tick, and the stamp is cut there. So, as with the ante, it is said in the men's
 queue (the squeeze of src/scenes/sal/puppet/system.ts) and not by a game order. If an order of the game
 falls on 81,804 or the "call" runs another length, this forecast FELL.
+
+## 18. B6801 (2): the read of Sal's call (MEASURED; kit/notes/b6759/salcall.out.txt, salcall.raw.txt; commit dbe7ea21, changes 0; 24 s, exit 0; / 1,867 MB before and after; no file laid)
+
+- tick 81,753: the game says man_tops_up and his call (1 stack) and betting_round_ended; stack.Sal.42 comes
+  as a top-up stack; the payment waits (`waitingPay` since 81,753).
+- "top up" since 81,756 until 81,780 (24 ticks), with "call" behind it in the queue (27 ticks asked).
+- "call" variant 0 since 81,780 until 81,804: 24 ticks; the queue empty.
+- stack.Sal.42 at rest on his pile 81,793; stamped "call" first 81,796 (his "call" since 81,780).
+- "idle" begins 81,804 (until 81,820). The game's happenings of the span: line_said 81,765, draw_started and
+  Donnie's draw turn 81,843, line_said 81,855: none on 81,804. The stamp is cut 81,804; the world's stack at
+  rest 81,827.
+The forecast of section 17: HELD in the answer (his "call" runs 24 ticks to 81,804, "idle" begins there by no
+order of the game, the stamp is cut there; said in the men's queue as with the ante). FELL in two numbers:
+the game's tick is 81,753, not 81,752; his "top up" runs 24 ticks from 81,756, not 28 from the game's tick.
+The men's builder's diff d4656fd4 against this print, BY FILE: its two lines act when a new order comes while
+his action is "top up"; in the span Sal's action and queue change on 81,756, 81,780 and 81,804 only, so no
+such order is printed. It would NOT TOUCH the replacing of his call.

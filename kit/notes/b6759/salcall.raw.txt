@@ -1,0 +1,14 @@
+commit dbe7ea21cfc07acbb5ad6d278e250d4b6297c2bb changes 0; / free 1867 MB; START 10:45:46 PM
+COMMAND ZZ_SEED=1987 ZZ_FROM=81740 ZZ_TO=81880 ZZ_STACK=stack.Sal.42 npx vitest run --project unit tests/zz_sal.test.ts
+
+ RUN  v4.1.12 /home/user/wt
+
+ ✓ |unit| tests/zz_sal.test.ts (1 test) 20531ms
+     ✓ Sal's actions over a span, tick by tick  20529ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  05:45:47
+   Duration  23.17s (transform 2.07s, setup 0ms, import 2.46s, tests 20.53s, environment 0ms)
+
+exit 0 seconds 24; / free 1867 MB; END 10:46:10 PM
