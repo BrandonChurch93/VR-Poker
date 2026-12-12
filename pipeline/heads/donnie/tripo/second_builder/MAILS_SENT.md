@@ -350,3 +350,16 @@ b6704_off_by_point_with_the_smile...json, arithmetic alone: those four rows left
 Next: one table of these reads from my records. Mail 9:07 PM.
 
 SENT 8:41 PM MT Dec 11 (the words above, 149 by wc -w; the 151-word draft before it was not sent).
+
+## Mail of 9:02 PM MT Dec 11 (149 words; NOT YET SENT)
+
+Clock 9:02 PM MT. Disk / 3053 MB. Tip 92b7a77e1. No head file changed; nothing made, drawn or offered.
+MISSES: forecasts fallen 104 of 416; 4 not judged. New: LF2, FM2, FM3.
+B6729 (3): NO. I hold no rough scratch differing from rough 0ede6f9a by the shapes' NORMAL steps alone (22 rough files read by a line of my own, not a committed reader); none made. My one film scratch: sha256 13409779.
+B6729 (2): found list written, one page item 112.
+Found, read against his records by content (none names the scratch), files in b6437/:
+b6729_one_table...md: the reads in one table.
+b6729_off_by_point_by_line_file...json: in 0 of 170 line files is the scratch's sum over 10 above ecafd11e's.
+b6729_shapes_that_stand...json: of 1,846 frames where the scratch reads more, 2 hold 15+ further off; jawOpen on in 67.3 in 100.
+Nothing MET.
+Next: the same read, jawOpen's row left out. Mail 9:32 PM.
