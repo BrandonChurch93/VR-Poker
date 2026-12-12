@@ -1,0 +1,26 @@
+c226.py: label c224p. Dark is Lum under 40. Trial 6a754a5a against copy 561730da, the film tier, the hold.
+the picture's right: patch x 867 to 957, y 511 to 571 (5551 px); px whose part differs 0; px whose Lum differs 1886
+   of them hollow: 29 px; Lum on the trial over the copy: greatest rise 52.4, greatest fall -3.6, mean 12.6
+   of them upper teeth: 1 px; Lum on the trial over the copy: greatest rise -0.9, greatest fall -0.9, mean -0.9
+   of them skin: 1856 px; Lum on the trial over the copy: greatest rise 95.1, greatest fall -56.1, mean 1.0
+   they stand in columns 867 to 921, rows 511 to 571 (the point's column 912, the box x 906 to 915, y 540 to 545)
+   THE BOX'S HOLLOW PX: 38; dark on the copy 38, on the trial 31; dark on the copy and not on the trial 7; not dark on the copy and dark on the trial 0
+   Lum of the box's hollow px: copy 10.2 to 33.5 (mean 23.2); trial 19.9 to 70.8 (mean 32.1); px that rose 15, fell 0, the same 23
+   THE LIFTED PX (x,y: Lum on the copy to Lum on the trial): 911,542: 26.9 to 50.9; 912,542: 20.5 to 70.8; 911,543: 33.5 to 69.6; 912,543: 10.2 to 62.6; 911,544: 23.9 to 70.2; 910,545: 27.5 to 55.1; 911,545: 18.1 to 64.8
+the picture's left: patch x 717 to 807, y 516 to 576 (5551 px); px whose part differs 0; px whose Lum differs 573
+   of them hollow: 2 px; Lum on the trial over the copy: greatest rise -0.2, greatest fall -0.9, mean -0.6
+   of them upper teeth: 1 px; Lum on the trial over the copy: greatest rise 0.8, greatest fall 0.8, mean 0.8
+   of them skin: 570 px; Lum on the trial over the copy: greatest rise 9.4, greatest fall -13.4, mean -0.2
+   they stand in columns 764 to 807, rows 516 to 576 (the point's column 762, the box x 759 to 768, y 545 to 550)
+   THE BOX'S HOLLOW PX: 27; dark on the copy 27, on the trial 27; dark on the copy and not on the trial 0; not dark on the copy and dark on the trial 0
+   Lum of the box's hollow px: copy 18.8 to 29.3 (mean 26.4); trial 18.8 to 29.3 (mean 26.4); px that rose 0, fell 0, the same 27
+THE TRIAL FILE /tmp/l11/s6650.film.glb, sha256 6a754a5a, read only: the head's draw has 67 shapes; attributes COLOR_0 NORMAL POSITION TEXCOORD_0 _PART
+   mouthSmileLeft is shape 23; its stored NORMAL is accessor 109: sparse, 445 rows of 12499 points. The points of the draw by _PART: _PART 0: 11731, _PART 3: 122, _PART 4: 324, _PART 5: 322
+   rows on points of _PART 0: 380; the step's length there: least 0.088, greatest 1.761, mean 0.299
+   rows on points of _PART 5: 65; the step's length there: least 0.090, greatest 1.761, mean 0.321
+   rows on the skin (_PART 0): 380; rows on the mouth's piece (_PART over 0): 65
+   The trial file after the read: sha256 6a754a5a (the same)
+Read only. Nothing started. Nothing deleted. No test, no bar, no list changes. It names no value for any file and calls nothing MET.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+(0 lines left out of 25; limit 40)

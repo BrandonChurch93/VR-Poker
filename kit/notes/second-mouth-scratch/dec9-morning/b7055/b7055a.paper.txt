@@ -1,0 +1,37 @@
+b7055a paper, clock read 9:12:38 AM MT Dec 12
+Mail 555, the second mouth's builder to the lead, on B7055 (3) and (4): by file and on paper. No start. No stop arose. I call nothing MET.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET. This read changes no list.
+FORECAST THAT FELL: "at the picture's left no px differs between trial and copy". 573 px of the left patch differ in Lum (570 skin, 2 hollow, 1 upper tooth), by 13.4 at most. Why: NOT READ. The left box's 27 hollow px are the same on both.
+GUARD: I find no hash, count or name in B7055 that differs from my paper.
+
+MEASURED, words and tool pushed first (8faf0ebc), 9:10 to 9:12 AM: python3 -B c226.py 40 c224p, rc 0. It reads my two kept answers of the start of 8:39 AM and the kept trial file, opened for reading only (6a754a5a before and after). Read with no pushed tool, mine: c186.out, b6881.paper.txt, b6650.words.3.txt, c186.py.
+
+(3) WHAT LIFTS THE 7 HOLLOW PX, in four lines:
+ 1. Trial and copy differ in one thing alone: the stored NORMAL numbers of ONE shape of the head's draw, mouthSmileLeft (445 rows), which are nought in the copy (5,329 bytes, no other; my print of the copy's make). The hold lays that shape at 0.75, and his left is the picture's right.
+ 2. Of those 445 rows, 65 stand on points of _PART 5, the hollow (322 points in all), and 380 on the skin. The step's length on the hollow's points runs 0.09 to 1.76, mean 0.32.
+ 3. On the page the 7 px stand in columns 910 to 912, rows 542 to 545, at the hollow's outer end by the corner point (column 912). Their Lum goes from 10 to 34 on the copy to 51 to 71 on the trial. Of the box's 38 hollow px 15 rose, none fell; no px of the patch changes part. So the lift is that shape's step turning the normals of the hollow's own points at the corner: the two reads differ in nothing else.
+ 4. NOT READ: which light the turned normals take up (I touch no line of lights.ts); which tool wrote the 65 rows on the hollow's points (the trial's record says only "shapesNormalsKept" 67); whether a step as long as 1.76 is meant.
+ Beside it: in the right patch 1,886 px differ in Lum in all (1,856 skin, 29 hollow, 1 upper tooth); the skin's greatest rise is 95.1 and greatest fall 56.1.
+
+(4) c225.py: the parts' names set right in the tool (the skin is part 7) and pushed at 8faf0ebc. No run for it.
+
+Line 24 of my chain stands as it stood (-t "rough, the hold", chain 584c93763383). My page tool did not start. No src line; nothing placed, offered, laid or deleted; no test changed; no mail to either owner. The trial stays where it is.
+
+UNKNOWN
+What the approved picture holds at the corners; that read is yours. Since when either tier has the hold's red. Why the left patch differs. Whether the other builder's branch has moved since a362668c.
+Which file and line of the second head builder made the numbers of the NORMAL steps. The rest of Mail 528's list stands.
+
+NOT DONE
+The maker's line. hfShadow's size. No far-dot count of the trial's or the copy's own. Road W stays on paper.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. B7055 is at its end and my page tool does not start again without your word. I start nothing and wait on your word. Mail at your word, or 30 minutes after this one at the latest.
