@@ -1,0 +1,82 @@
+capped: root 2191 MB, /dev/shm 3297 MB, memory 6506 MB free, 1:27:37 AM
+join1_shadow_px.py | root free at the start: 2190 MB (no run under 1,640 MB), /dev/shm 3296 MB
+######## CONTROLS vince_film_close_laugh_t18.png: (a) the fourth draw's still 999316 B, sha256 a07666ec99d80666592d57df68e2709467fb7ae0b30a8bc627c92bcc2b6be8d1, as its print names it: YES | (b) the made file's still with the shadow on against it by this reading (3, 18); the earlier prints give (3, 18) (px, levels): THE SAME | (c) against itself 0 px: HOLDS
+######## CONTROLS vince_film_close_laugh_t60.png: (a) the fourth draw's still 997773 B, sha256 fe9682a68b4712b21f597a1f4c00917a500184200c0e7574e3eee4437205274b, as its print names it: YES | (b) the made file's still with the shadow on against it by this reading (9, 22); the earlier prints give (9, 22) (px, levels): THE SAME | (c) against itself 0 px: HOLDS
+######## CONTROLS vince_film_close_laugh_t70.png: (a) the fourth draw's still 994147 B, sha256 a357f6b3a7b08253dea4674bbbffd854091bca2cd7034e346495dc0ffd5d30e8, as its print names it: YES | (b) the made file's still with the shadow on against it by this reading (7, 13); the earlier prints give (7, 13) (px, levels): THE SAME | (c) against itself 0 px: HOLDS
+######## CONTROLS vince_film_seat_laugh_t18.png: (a) the fourth draw's still 1254831 B, sha256 485b06c4aac149eb0b5388c3c8d17dd469f3d9aa3cdb0bf27698ae5e27ba9ded, as its print names it: YES | (b) the made file's still with the shadow on against it by this reading (1, 4, 0, 0); the earlier prints give (1, 4, 0, 0) (inside px, levels, outside px, levels): THE SAME | (c) against itself 0 px: HOLDS
+######## CONTROLS vince_film_seat_laugh_t60.png: (a) the fourth draw's still 1248767 B, sha256 8f8dee5e792bb0d8990081ddb22cd04f707fa6236e0a2cc6c89a286163a182c4, as its print names it: YES | (b) the made file's still with the shadow on against it by this reading (1, 3, 0, 0); the earlier prints give (1, 3, 0, 0) (inside px, levels, outside px, levels): THE SAME | (c) against itself 0 px: HOLDS
+######## CONTROLS vince_film_seat_laugh_t70.png: (a) the fourth draw's still 1252383 B, sha256 03889d940af507e81b581fa9117aacf2591b9f039c86a3dc01acb6427f1bc466, as its print names it: YES | (b) the made file's still with the shadow on against it by this reading (1, 2, 0, 0); the earlier prints give (1, 2, 0, 0) (inside px, levels, outside px, levels): THE SAME | (c) against itself 0 px: HOLDS
+######## THE DRAW'S FOLDER /dev/shm/join1/S_off: its exit 0 | stills of the six there: 6
+######## THE DRAW'S FOLDER /dev/shm/join1/M_off: its exit 0 | stills of the six there: 6
+######## THE READ vince_film_close_laugh_t18.png
+   S_film (the standing file, shadow on): 999316 B, sha256 a07666ec99d80666592d57df68e2709467fb7ae0b30a8bc627c92bcc2b6be8d1
+   M_laugh (the made file, shadow on): 999290 B, sha256 432ac64d3d45970672859459d6abd6bcf66eeee7fd5b22451611efe959745a00
+   S_off (the standing file, shadow out): 1005574 B, sha256 a5cac26c0d07fe20e9d267dc4f27da8a0c27346e5a961c74328312d79c875387
+   M_off (the made file, shadow out): 1005707 B, sha256 d219bf933627dffcc80fff85df256548428f91906cabfc61c625d86c6e598e14
+   SHADOW ON AGAINST SHADOW OUT, the standing file (S_film against S_off): THE SAME BYTES: NO | 76847 px differ of 921600, the greatest difference 48 levels, their box x 154..756, y 0..719
+   SHADOW ON AGAINST SHADOW OUT, the made file (M_laugh against M_off): THE SAME BYTES: NO | 76845 px differ of 921600, the greatest difference 48 levels, their box x 154..756, y 0..719
+   THE TWO FILES WITH THE SHADOW OUT (S_off against M_off): THE SAME BYTES: NO | both 1280 x 720 px | 3 px differ of 921600, the greatest difference 34 levels, their box x 371..373, y 485..486 | with the shadow on they differed in (3, 18) (px, levels)
+   lighter on the made file (the three channels' sum) 0 px, darker 3 px, the sum the same 0 px
+   ALL (a close still: no box): 3 px, the greatest difference 34 levels | each px: x,y the standing file's r,g,b -> the made file's r,g,b (3 of 3; the list is whole): 371,485 166,118,101 -> 132,90,75 | 372,486 133,91,76 -> 125,85,70 | 373,486 154,108,91 -> 126,86,71
+######## THE READ vince_film_close_laugh_t60.png
+   S_film (the standing file, shadow on): 997773 B, sha256 fe9682a68b4712b21f597a1f4c00917a500184200c0e7574e3eee4437205274b
+   M_laugh (the made file, shadow on): 997698 B, sha256 c5873f33963b6e9a11ce4e56a010ea9f96a60c91b3c0c6274af666918fb374a0
+   S_off (the standing file, shadow out): 1003409 B, sha256 ab4590a7fa71ec3e5a75af77e1558ecc487c378c4bfc9d52671910be4860fffe
+   M_off (the made file, shadow out): 1003463 B, sha256 f1afb40adb3cfc516e2f22f0f145adebf6d63589e22dbfa46c2cda0d0102e117
+   SHADOW ON AGAINST SHADOW OUT, the standing file (S_film against S_off): THE SAME BYTES: NO | 87486 px differ of 921600, the greatest difference 48 levels, their box x 179..800, y 3..719
+   SHADOW ON AGAINST SHADOW OUT, the made file (M_laugh against M_off): THE SAME BYTES: NO | 87479 px differ of 921600, the greatest difference 48 levels, their box x 179..800, y 3..719
+   THE TWO FILES WITH THE SHADOW OUT (S_off against M_off): THE SAME BYTES: NO | both 1280 x 720 px | 9 px differ of 921600, the greatest difference 39 levels, their box x 395..673, y 497..522 | with the shadow on they differed in (9, 22) (px, levels)
+   lighter on the made file (the three channels' sum) 1 px, darker 8 px, the sum the same 0 px
+   ALL (a close still: no box): 9 px, the greatest difference 39 levels | each px: x,y the standing file's r,g,b -> the made file's r,g,b (9 of 9; the list is whole): 673,497 192,148,130 -> 194,151,133 | 395,505 138,95,80 -> 126,86,71 | 411,520 162,116,98 -> 146,103,86 | 412,520 164,117,100 -> 125,84,70 | 413,520 133,91,76 -> 126,85,71 | 412,521 154,107,91 -> 123,83,68 | 413,521 140,96,81 -> 125,84,70 | 414,521 141,97,82 -> 126,85,71 | 414,522 154,108,91 -> 124,84,69
+######## THE READ vince_film_close_laugh_t70.png
+   S_film (the standing file, shadow on): 994147 B, sha256 a357f6b3a7b08253dea4674bbbffd854091bca2cd7034e346495dc0ffd5d30e8
+   M_laugh (the made file, shadow on): 994072 B, sha256 dcdc1cb3e8d2d8d2767523ff2d6345b99612845d48819228e4dc39002cfa6367
+   S_off (the standing file, shadow out): 999865 B, sha256 c86cb2dfaa387b89f5f055e372739d0a5655777e6dca06144fc1ab2e1ec53c86
+   M_off (the made file, shadow out): 999829 B, sha256 22d07c09f92dc2e2ec85fbec61074fcd0a7ae4c73de343b99a08ed477d7f85aa
+   SHADOW ON AGAINST SHADOW OUT, the standing file (S_film against S_off): THE SAME BYTES: NO | 80292 px differ of 921600, the greatest difference 48 levels, their box x 153..764, y 7..719
+   SHADOW ON AGAINST SHADOW OUT, the made file (M_laugh against M_off): THE SAME BYTES: NO | 80288 px differ of 921600, the greatest difference 48 levels, their box x 153..764, y 7..719
+   THE TWO FILES WITH THE SHADOW OUT (S_off against M_off): THE SAME BYTES: NO | both 1280 x 720 px | 7 px differ of 921600, the greatest difference 26 levels, their box x 364..382, y 492..507 | with the shadow on they differed in (7, 13) (px, levels)
+   lighter on the made file (the three channels' sum) 0 px, darker 7 px, the sum the same 0 px
+   ALL (a close still: no box): 7 px, the greatest difference 26 levels | each px: x,y the standing file's r,g,b -> the made file's r,g,b (7 of 7; the list is whole): 364,492 140,97,81 -> 134,93,77 | 364,493 132,90,75 -> 127,86,71 | 365,493 140,97,81 -> 134,92,77 | 380,506 161,116,98 -> 156,112,94 | 381,506 139,96,80 -> 126,85,71 | 381,507 151,105,89 -> 125,84,70 | 382,507 152,106,90 -> 126,85,71
+######## THE READ vince_film_seat_laugh_t18.png
+   S_film (the standing file, shadow on): 1254831 B, sha256 485b06c4aac149eb0b5388c3c8d17dd469f3d9aa3cdb0bf27698ae5e27ba9ded
+   M_laugh (the made file, shadow on): 1254831 B, sha256 2745336228e148acbde6dd66b220af0fd53ec76bfcbaf61162ec6e6562f489ae
+   S_off (the standing file, shadow out): 1257269 B, sha256 2a3805f5e7b80142c9c9314be205ea45614be3b754418279aad1075ed98eb4f3
+   M_off (the made file, shadow out): 1257365 B, sha256 4d4103d9be97a31f908ee8e164d8b1461ac7aa8ce035b11617c0145867d26541
+   SHADOW ON AGAINST SHADOW OUT, the standing file (S_film against S_off): THE SAME BYTES: NO | 18951 px differ of 921600, the greatest difference 60 levels, their box x 557..1279, y 290..605
+   SHADOW ON AGAINST SHADOW OUT, the made file (M_laugh against M_off): THE SAME BYTES: NO | 18950 px differ of 921600, the greatest difference 60 levels, their box x 557..1279, y 290..605
+   THE TWO FILES WITH THE SHADOW OUT (S_off against M_off): THE SAME BYTES: NO | both 1280 x 720 px | 1 px differ of 921600, the greatest difference 8 levels, their box x 605..605, y 368..368 | with the shadow on they differed in (1, 4, 0, 0) (inside px, levels, outside px, levels)
+   lighter on the made file (the three channels' sum) 0 px, darker 1 px, the sum the same 0 px
+   INSIDE the mouth's box x 599..663, y 355..382: 1 px, the greatest difference 8 levels | each px: x,y the standing file's r,g,b -> the made file's r,g,b (1 of 1; the list is whole): 605,368 136,93,77 -> 128,86,72
+   OUTSIDE that box: 0 px, the greatest difference none | each px: x,y the standing file's r,g,b -> the made file's r,g,b (0 of 0; the list is whole): none
+   THE PX OF ITEM 6 at 605,368 (tick 18): S_film 132,90,75 | M_laugh 128,86,72 | S_off 136,93,77 | M_off 128,86,72 | with the shadow out the two files draw it in ONE colour: NO
+######## THE READ vince_film_seat_laugh_t60.png
+   S_film (the standing file, shadow on): 1248767 B, sha256 8f8dee5e792bb0d8990081ddb22cd04f707fa6236e0a2cc6c89a286163a182c4
+   M_laugh (the made file, shadow on): 1248765 B, sha256 3ec09d15e8856e4e89625a5929a0ed6da5fd0128d46870a76c16a4050b6c8ba7
+   S_off (the standing file, shadow out): 1252020 B, sha256 1163c3333218e13fe9d4839a8a3bbd180a93e8fbc38823a6f978b284b145cb41
+   M_off (the made file, shadow out): 1252001 B, sha256 3ca7b948d55ad5b27b3d707ebb866f29b1e1fb8f6906820aa3542a46c9ea56d2
+   SHADOW ON AGAINST SHADOW OUT, the standing file (S_film against S_off): THE SAME BYTES: NO | 22354 px differ of 921600, the greatest difference 60 levels, their box x 556..1279, y 283..606
+   SHADOW ON AGAINST SHADOW OUT, the made file (M_laugh against M_off): THE SAME BYTES: NO | 22353 px differ of 921600, the greatest difference 60 levels, their box x 556..1279, y 283..606
+   THE TWO FILES WITH THE SHADOW OUT (S_off against M_off): THE SAME BYTES: NO | both 1280 x 720 px | 1 px differ of 921600, the greatest difference 7 levels, their box x 612..612, y 374..374 | with the shadow on they differed in (1, 3, 0, 0) (inside px, levels, outside px, levels)
+   lighter on the made file (the three channels' sum) 0 px, darker 1 px, the sum the same 0 px
+   INSIDE the mouth's box x 599..663, y 355..382: 1 px, the greatest difference 7 levels | each px: x,y the standing file's r,g,b -> the made file's r,g,b (1 of 1; the list is whole): 612,374 135,92,77 -> 128,86,72
+   OUTSIDE that box: 0 px, the greatest difference none | each px: x,y the standing file's r,g,b -> the made file's r,g,b (0 of 0; the list is whole): none
+   THE PX OF ITEM 6 at 612,374 (tick 60): S_film 131,89,74 | M_laugh 128,86,72 | S_off 135,92,77 | M_off 128,86,72 | with the shadow out the two files draw it in ONE colour: NO
+######## THE READ vince_film_seat_laugh_t70.png
+   S_film (the standing file, shadow on): 1252383 B, sha256 03889d940af507e81b581fa9117aacf2591b9f039c86a3dc01acb6427f1bc466
+   M_laugh (the made file, shadow on): 1252442 B, sha256 37d0a1e1897f2ef87a09db4fc9464506f9f7ad0bc6e6bd8ede72242c31740514
+   S_off (the standing file, shadow out): 1254493 B, sha256 2c4bfbf0e115d7f80b2897e404449d4082675386661f1d809236f68c32a1c15e
+   M_off (the made file, shadow out): 1254492 B, sha256 659b04473b22304335569017fa0307414022ac83b460a92dd6c929aebe00e788
+   SHADOW ON AGAINST SHADOW OUT, the standing file (S_film against S_off): THE SAME BYTES: NO | 19952 px differ of 921600, the greatest difference 60 levels, their box x 554..1279, y 291..607
+   SHADOW ON AGAINST SHADOW OUT, the made file (M_laugh against M_off): THE SAME BYTES: NO | 19951 px differ of 921600, the greatest difference 60 levels, their box x 554..1279, y 291..607
+   THE TWO FILES WITH THE SHADOW OUT (S_off against M_off): THE SAME BYTES: NO | both 1280 x 720 px | 1 px differ of 921600, the greatest difference 5 levels, their box x 603..603, y 369..369 | with the shadow on they differed in (1, 2, 0, 0) (inside px, levels, outside px, levels)
+   lighter on the made file (the three channels' sum) 0 px, darker 1 px, the sum the same 0 px
+   INSIDE the mouth's box x 599..663, y 355..382: 1 px, the greatest difference 5 levels | each px: x,y the standing file's r,g,b -> the made file's r,g,b (1 of 1; the list is whole): 603,369 129,88,73 -> 124,84,70
+   OUTSIDE that box: 0 px, the greatest difference none | each px: x,y the standing file's r,g,b -> the made file's r,g,b (0 of 0; the list is whole): none
+   THE PX OF ITEM 6 at 603,369 (tick 70): S_film 126,86,71 | M_laugh 124,84,70 | S_off 129,88,73 | M_off 124,84,70 | with the shadow out the two files draw it in ONE colour: NO
+######## THE FORECAST (join1_shadow_words.txt, not reworded):
+   N6 each of the standing file's three seat stills with the shadow out is not byte for byte the fourth draw's: HELD (tick 18 differs, tick 60 differs, tick 70 differs)
+   N7 (the question, no bar) with the shadow out the seat's stills of the two files differ in 0 px at ticks 60 and 70 (read: 1 and 1), in 0 or 1 px at tick 18 (read: 1); the close stills in 0 to 10 px each (read: 3, 9, 7): FELL
+   N8 the reading tool ends under 10 s with a peak under 400 MB: HELD (4.2 s, 285 MB)
+######## ended in 4.2 s (the alarm stood at 60 s) | root free 2190 MB, /dev/shm 3296 MB | nothing was written but this print
+capped: exit 0
