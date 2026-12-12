@@ -1,0 +1,22 @@
+# B6883 (1): the second rule of fault 1, read over the prints of B6877.
+# No run of the game: it reads two prints already pushed (292e5975).
+# Run in /home/user/prints as:  python3 b6883.rule2.py.txt
+import re
+for S in ['0743e0b4', 'ab14c7dc']:
+    print('==', S)
+    for l in open(f'b6877.tipcard.seed2.{S}.out.txt'):
+        m = re.match(r"ZZP F (\d+) (\w+) joint .*?nearest card with its"
+                     r" foot inside: (card\.\d+) plane (-?[\d.]+);"
+                     r" skin (\d+), .*?; (.*)", l)
+        if not m:
+            continue
+        T, f, c, d, n, rest = m.groups()
+        d = float(d)
+        mm = re.search(re.escape(c) + r":in (\d+) front (\d+) "
+                       r"\(\+([\d.]+)\) back (\d+) \(-([\d.]+)\)", rest)
+        if not mm:
+            continue
+        nin, fr, mf, bk, mb = mm.groups()
+        if (d > 0.5 and int(bk) > 0) or (d < -0.5 and int(fr) > 0):
+            print(T, f, c, 'joint', d, 'in', nin, 'front', fr, mf,
+                  'back', bk, mb)

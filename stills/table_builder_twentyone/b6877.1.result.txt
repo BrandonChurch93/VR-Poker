@@ -87,3 +87,38 @@ WHAT IS NOT READ
  Whether the hand should let the cards go another way: no bar says.
  The other reads of my faults paper and the condition's read stay
  on paper (B6877).
+
+ADDED 1:46 AM, Dec 12, 2026, by the lead's B6883 (1), (2), (3).
+Nothing above this line is reworded.
+
+FAULT 1, THE SECOND RULE (the wider reading; dated Dec 12, 2026,
+1:46 AM; it stands BESIDE the first rule and strikes nothing of it)
+ A finger is cut by a card on a tick when the joint <finger>_3_L is
+ more than 0.5 mm to one side of the card's middle plane with its
+ foot inside the card's outline, and skin of that last joint, its
+ foot inside the outline too, is past the card's solid on the other
+ side. Any of his five fingers, not his middle one alone.
+ Read over the two prints of B6877, no new run of the game; the
+ command is python3 b6883.rule2.py.txt, its print b6883.rule2.out.txt
+ (MEASURED by me, NOT CAST by the first table, Headset: UNKNOWN):
+ ON THE TOP 0743e0b4: YES, on 2 of 21 ticks, 3 lines:
+  31057 middle, card.39: joint 3.108 mm before, 31 of 31 skin
+        points behind, 21.549 mm at the most
+  31057 index, card.38: joint 22.572 mm before, 7 of the 26 inside
+        behind, 1.300 mm at the most
+  31058 index, card.40: joint 8.708 mm before, 15 of the 17 inside
+        behind, 12.427 mm at the most
+ ON ab14c7dc: YES, on 3 of 21 ticks, 4 lines: those three, and
+  31056 middle, card.39: joint 9.455 mm before, 25 of the 28 inside
+        behind, 16.372 mm at the most
+ By the FIRST rule (above, unchanged): top NO, ab14c7dc YES at 31056.
+ The script reads, of each finger on each tick, only the card that is
+ nearest its joint; that finger against his other cards is not read
+ by it. "Before" is toward the seat's eye, "behind" away from it.
+
+ITEM 1 g of my faults paper is struck (B6883 (2)), as it was in
+292e5975.
+
+BOTH FAULTS: FOUND, NOT MENDED (B6883 (3)). The lead sets no bar for
+them tonight. No src line is changed; nothing is placed, offered or
+laid.

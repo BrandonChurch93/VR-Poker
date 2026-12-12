@@ -1,0 +1,9 @@
+== 0743e0b4
+31057 index card.38 joint 22.572 in 26 front 19 17.224 back 7 1.300
+31057 middle card.39 joint 3.108 in 31 front 0 0.000 back 31 21.549
+31058 index card.40 joint 8.708 in 17 front 2 9.005 back 15 12.427
+== ab14c7dc
+31056 middle card.39 joint 9.455 in 28 front 3 1.413 back 25 16.372
+31057 index card.38 joint 22.572 in 26 front 19 17.224 back 7 1.300
+31057 middle card.39 joint 3.108 in 31 front 0 0.000 back 31 21.549
+31058 index card.40 joint 8.708 in 17 front 2 9.005 back 15 12.427

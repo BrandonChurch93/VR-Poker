@@ -1,0 +1,164 @@
+B6883: THE WAY OF A MAN'S CARD BETWEEN HIS ROW AND HIS HAND, BY FILE
+The table's second builder, Dec 12, 2026. Words on paper only.
+No run was made for this paper. No src line is changed; nothing is
+placed, offered or laid; no bar, pin, limit or test is changed.
+Read on the top 0743e0b4 by git show, git grep and git blame.
+Every mm and tick below is from the prints of B6877 (292e5975):
+MEASURED by me then, NOT CAST by the first table, Headset: UNKNOWN.
+A number out of a file's comment is STATED by that comment.
+
+1. WHAT THE WAY IS TODAY (src/scenes/table, the top)
+ a. Place. cards.ts 1026 to 1033, fanWayPose(row, inHand, share,
+    holdL, open): the card's middle is on the STRAIGHT LINE from
+    its place in the row to its place in the hand, `share` of the
+    way (0 the row, 1 the hand). Line 1031 is `void holdL`: his
+    hand's place comes in and is not read. No finger, no bone, no
+    other card is read. The hold's turn comes in only as the
+    card's own turn in the hand (inHand.q).
+ b. Turn. cards.ts 992 to 1013, qWayTurn(a, b, s, steps, open,
+    mostDegrees, near): the swing of the card's face is kept for
+    the hand's end of the way, over as few steps as 26 degrees a
+    tick allows (WAY_TURN_DEGREES, line 985); the turn about the
+    card's own normal runs from the row's end. Steps: 9
+    (WAY_TURN_STEPS, line 1016, three in four of FAN_WAY_TICKS 12,
+    line 912).
+ c. Share. draw.ts 1858 and 1859: for a card of the fan the lesser
+    of what the man plays (`byPlay`) and the card's own fanUpOf;
+    for a laid card its fanUpOf.
+ d. The two ends. Row: rowCardPose (draw.ts 1862). Hand:
+    fanCardPose(fanAt(holdL), i, n) (draw.ts 1869, 1877), holdL
+    read from his left hold on this tick (draw.ts 1868).
+ e. Where it is called. draw.ts 1886, inside carryFan (1858 on).
+    The world's own place of the card goes the same straight line:
+    cards.ts 1277 to 1279 in stepFanWays (place only, no turn).
+    A card that leaves the hand on a path: rideWayPose, cards.ts
+    1145 to 1150, the same qWayTurn.
+
+2. WHERE THE TWO FAULTS SIT ON IT
+ On ticks 31057 to 31062 his five cards are in the spot "row" with
+ the world's share 0.889, 0.778, 0.667, 0.667, 0.556, 0.444: they
+ are ON THE WAY DOWN, drawn by fanWayPose with a share under 1.
+ card.39 is 93.9, 125.8, 166.1 mm from his left hold on 31057 to
+ 31059 and steps 48.708 mm a tick; his hold steps 0.000 mm on
+ 31057 to 31059 and 31061 to 31063, and 33.147 mm on 31060.
+ So both faults are of the way and not of the fan as it stands in
+ his hand (31050 to 31055: 0 pairs, 0 fingers by either rule).
+ By file, why (a reading, not a measure):
+  FAULT 1. The line from the card's place in the hand to its place
+  in the row is drawn without knowing where his fingers are, and
+  nothing in the way moves a finger aside: the card goes through
+  where the fingers stand. Whether his fingers open at all on
+  those ticks was not read apart from the last joints: UNKNOWN.
+  FAULT 2. Each of the five has a line of its own (its own place in
+  the fan, its own slot of the row) and a turn of its own, and
+  going DOWN the swing of the face comes FIRST, at the hand, where
+  the five are a fan's step apart. The file's comment has Sal's
+  face swing 108.7 degrees (STATED); at 26 a tick that is 5 steps
+  at the least; the fault reads on shares 0.889 to 0.444, which is
+  5 steps of 1/9 and one tick that stands. The count of steps for
+  these five cards was not read: UNKNOWN.
+ On ab14c7dc at 31056 the world's share is 1.000 and the cards
+ step 59.061 to 60.521 mm: the drawer's share (what he plays) was
+ not printed: UNKNOWN. By file the two trees differ there in
+ salFanUp (b263872d, Dec 10).
+
+3. WHAT A WAY CLEAR OF THE FINGERS AND OF THE OTHER CARDS WOULD
+   HAVE TO CHANGE (words; nothing is drawn up, nothing is offered)
+ a. Clear of the fingers, one of two or both:
+    - the PLACE of the way near the hand: the card would have to
+      leave along the opening of the hand (in its own plane, past
+      the finger ends) before it turns toward the row. That is
+      cards.ts 1030, and the same line in stepFanWays 1279 so that
+      the world's place and the drawn place stay one. The way would
+      have to be told the hand's turn; today only the hold's place
+      comes in (and is not read).
+    - the HAND: his fingers would have to open while a card passes.
+      That is not a line of the table's (see 4).
+ b. Clear of the other cards: the five would have to keep their
+    order through the swing, by swinging as one stack about one
+    axis while they are less than a card's breadth apart, or by
+    swinging only when they are apart, or by leaving one after
+    another. That is qWayTurn 1007 to 1012 (when the swing falls)
+    and the share of each card (draw.ts 1859; cards.ts fanUpOf).
+ c. What either costs against the standing bars: a way that is not
+    straight is longer, and the way has 9 moving ticks. On these
+    five cards the step is 44.618 to 48.708 mm on the ticks his
+    hold stands (31057 to 31059, 31061 to 31063) against the bar
+    of 60 (room 11.292 mm on the largest); the turn is ruled to 26
+    degrees a tick against the bar of 30. More ticks for the way
+    is FAN_WAY_TICKS, which Sal's scene's tests read (see 5).
+
+4. WHOSE FILE EACH LINE IS
+ - cards.ts 985 to 1033 (qWayTurn, WAY_TURN_STEPS, fanWayPose),
+   1145 to 1150 (rideWayPose), 1206 on (stepFanWays), 912, 914:
+   the TABLE'S, src/scenes/table. By blame of 943 to 1033: c9adfdcc
+   60 lines, 5ae3ab25 14, 5998bc4d 9, 15f93118 8, all of Dec 5,
+   their titles begin "Table:". Which table builder wrote them:
+   UNKNOWN (one author's name on every commit).
+ - draw.ts 1858 to 1902 (carryFan and its three calls): the
+   TABLE'S. 4 of the 45 lines came with 606cb5b2 (Dec 6, "the
+   light's lines for draw.ts"): the held-card seat code, the
+   light's ask in the table's file.
+ - src/scenes/men/holds.ts 109 fanHoldOf, 120 fanDownAt, 160
+   fanFlipTicksAt: the MEN'S (holds') builder's. They give
+   Vince's and Donnie's fan frame and when their fan is down.
+ - Sal's fingers and his left hold: src/scenes/sal/built/man.ts,
+   SAL'S SCENE'S builder's (9 commits there since ab14c7dc).
+ - cards.ts 879 salFanHoldAt, 1321 salFanUp: in the table's file.
+ - src/core/CONTRACT.md: not mine; the row owed stays owed (B6621).
+ - src/hands (the player's hands): not on this way. carryFan is
+   called for Sal, Vince and Donnie only (draw.ts 1889 to 1902).
+ Whose a line is beyond its folder and commit title: STATED.
+
+5. WHICH STANDING CHECKS A CHANGE THERE COULD TURN
+ Files of tests/ that name the way (git grep -l on the top for
+ fanWayPose, qWayTurn, rideWayPose, qFaceBetween, WAY_TURN_DEGREES,
+ FAN_WAY_TICKS, fanWayShare, wayShareOf, fanUpOf): 6.
+ - tests/table.fansteps.test.ts, 6 rows. Row at line 185, the whole
+   night of seed 2: no card of a man steps 80 mm or more in a tick,
+   0 steps over 60 mm (STEP_MOST_M 0.06, TABLE_LARGEST_UNDER_M
+   0.08, TABLE_OVER_MOST 0). The file has also TURN_MOST_DEGREES
+   30, IN_HAND_M 0.15, ON_WAY_M 0.25; which row reads each was
+   not read: UNKNOWN. Rows at 469 and 523: the drawer keeps
+   nothing; a card that has left a hand takes none of the hand's
+   later steps. Rows at 626, 728, 767: the show's turn.
+ - tests/table.carryfan.test.ts, 1 row a tier: Vince's and Donnie's
+   cards fanned at the left hold, laid in the row.
+ - tests/table.heldcards.test.ts, 3 rows: a card reads his seat
+   only at a share of 1, and 0 on its way.
+ - tests/scene.sal.actions-props.test.ts, scene.sal.transitions
+   .test.ts, scene.sal.smoke-track.test.ts: they read FAN_WAY_TICKS
+   (Sal's scene's tests; a way of more or fewer ticks turns them).
+ - tests/table.loosesteps.test.ts has the 60 mm bar too
+   (STEP_MOST_M 0.06, TABLE_OVER_MOST 0) and reads the cards' one
+   mesh; tests/table.cardstop.test.ts names none of the nine words.
+ Beyond those: 18 files of tests/ read the cards' one mesh ("every
+ card"); which of their rows a moved place could turn was not read
+ row by row: UNKNOWN. Pipeline's folder names none of the words.
+ Not one of these rows reads a card against a finger or a card
+ against a card: neither fault has a row, and none is written.
+
+6. DOES THE SAME WAY SERVE VINCE'S AND DONNIE'S HANDS
+ YES, by file. carryFan is one function for the three men
+ (1cdcdf6f, Dec 5, title names B505 and B651 4), called at draw.ts
+ 1889 for Sal and at 1894 for Vince and Donnie, and fanWayPose at
+ 1886 is inside it. A change in fanWayPose or qWayTurn changes all
+ three men's cards, and rideWayPose's turn with qWayTurn.
+ What differs between the men is outside those two:
+  - the share: Sal's from salFanUp (cards.ts 1321); Vince's and
+    Donnie's from fanWayShare(fanFlipTicks) and fanDown (holds.ts);
+  - the fan's frame: Sal's from salFanHoldAt(holdL.p), the hold's
+    place alone; theirs from held.fanHold(holdL), the whole hold.
+ The file's comment (cards.ts 970 to 976, STATED): Sal's face
+ swings 108.7 degrees between row and hand, Vince's 26.9, Donnie's
+ 100.3. Whether a card cuts a finger of Vince's or Donnie's, or
+ their cards stand through one another on the way: NOT READ,
+ UNKNOWN. What one read would cost: the probe of B6877 on one
+ laying-down of each man, two starts; Sal's took 14 s and 13 s
+ (MEASURED) under a forecast of 20 s and a bound of 25 s. Their
+ finger bones' names were not read: the probe would need them
+ first, by file. Not asked for here; the lead rules.
+
+7. STANDING
+ Both faults: FOUND, NOT MENDED (B6883 (3)); no bar set. The
+ trial fb4b3b9c stays closed on paper, on scratch, not offered.
