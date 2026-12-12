@@ -1,0 +1,25 @@
+b6938.words.txt -- the second mouth's builder, words and forecast BEFORE the start of B6938 (1). Pushed with its tool before the start.
+B6938 (1): by file, tool pushed first: which log line shows that the page was served the film named, and what the last lines
+after the last row say.
+
+THE TOOL: c201.sh <print limit>. One start: timeout 60 bash c201.sh 70 > c201.out (cwd /tmp/l99). One process at a time.
+ A. my own two logs of last night's draws: lines that carry the film's sha256, its file name, or the test's own words.
+    It reads the sha256 of the two film files as they stand (/tmp/s113/base.film.glb, /tmp/l11/s6650.film.glb; kept files,
+    read only, not touched) to set them against the first 8 in the watcher's print.
+ B. the lines after the last row's line, and counts of the skipped rows.
+ C. my own laid test as kept at c165lay: what it does with the film's path from the environment, and where the read's
+    "head" word is made and printed.
+ Read only. No line changed. Nothing started of the game's. No browser. Nothing deleted. Prints: c201.out, c201.full.txt.
+ AFTER it I may read by hand my own print c201.full.txt. Named here.
+
+FORECAST
+ Some line of the log carries the served film's sha256 or its name: 1 in 2. I do not remember the test printing it.
+ If none does, the log shows only the tree's own film (line 1), and that the page was served the film named is shown by
+ no line; then only the marks' own figures tell the two films apart.
+ The lines after the last row are rows skipped (down arrows) and no end lines of vitest's: 3 in 4.
+ Cost: 1 to 3 s.
+ If the start ends by its bound alone with no reading, it may go once more at 90 s (B6938 (5)); I say so in the mail.
+
+GATES: no start under 1,640 MB of free memory, stop at 1,600 MB; disk floor 3,000 MB on root. Both as my paper has them.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+ 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
