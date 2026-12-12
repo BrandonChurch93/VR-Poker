@@ -521,6 +521,25 @@ points to a block at its foot. Nothing is built.
     mail him nothing). Forecasts 241 cells, 65 not held, 2 not
     judged.
 
+85. Added 5:44 PM MT: A MISS OF MINE at 5:35 PM: a "git fetch" typed
+    in the join's tree (it shares my .git) wrote one pack of
+    1,043,375,429 B; disk / fell from 2,612 to 1,610 MB, UNDER
+    the 2,000 floor: no gate and no browser run until it is
+    mended, and the mend (that one pack removed, 678 new remote
+    names deleted, 22 set back) waits on the lead's word. Wrong
+    words 49, 50 (my 5:38 PM mail said 679 and 23) and 51. 51:
+    my note on the scratch branch at 7fd82c7c9 said "no mouth's
+    inside is in it" (wrong: the head's own gums and teeth are
+    in it, as in ecafd11e; the JOIN'S mouth piece is not) and
+    that the paint was read back by the writer (it was not).
+    Set right by one more commit on that branch, 56f357f0e,
+    parent 7fd82c7c9, no forced push, the glb the same blob.
+    The paint by the first builder's reader glb_rows_diff.py
+    (in his records): 4 pictures, 5 materials, nodes, skins and
+    every row but the 67 shapes' NORMAL on the draw head equal
+    to ecafd11e. Forecasts 252 cells, 67 not held, 2 not
+    judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

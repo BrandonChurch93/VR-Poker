@@ -2119,3 +2119,13 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   teeth_nodes.py's owner; change nothing, mail no one; say out
   of how many (98 of 799; 43 of 799) in the 5:59 PM mail.
   Forecasts 243 cells, 66 not held, 2 not judged.
+- 5:44 PM MT Dec 11: wrong word 51, mine: the note on the scratch
+  branch at 7fd82c7c9 said "no mouth's inside is in it" and that
+  the paint was read back by the writer. Both unbacked. Set right
+  by one more commit there, 56f357f0e (parent 7fd82c7c9, no forced
+  push, same glb blob 7908133ea). The paint read by his reader
+  glb_rows_diff.py: GD1 to GD3 held (record b6437/b6632_his_reader_
+  glb_rows_diff_film_ecafd11e_against_scratch_film_13409779.json).
+  Wrong word 50: the fetch brought 678 new names and moved 22, not
+  679 and 23. Disk / 1,610 MB, under the floor; the mend waits on
+  the lead's word. Forecasts 252 cells, 67 not held, 2 not judged.

@@ -2843,3 +2843,26 @@ Made as the first: a second index, commit-tree, parent
   within 1 MB of it.
 - NC4: 7fd82c7c9 is the new commit's one parent and still
   reads.
+
+## The note on the scratch branch set right: the read (5:44 PM MT). NC1 to NC4 held
+
+- NC1 held: the push read "7fd82c7c9..56f357f0e", a plain
+  forward step; no "forced".
+- NC2 held: at 56f357f0e the glb is blob 7908133ea, as at
+  7fd82c7c9; the one path that differs is WHAT_THIS_IS.md.
+- NC3 held: .git grew 88,391 B (du before and after, by a line
+  of my own, NOT a committed reader); disk / 1,610 MB.
+- NC4 held: 56f357f0e has the one parent 7fd82c7c9, which
+  still reads; the origin's name reads 56f357f0e (ls-remote of
+  that one name).
+The scratch branch's tip is now
+56f357f0eac945c46459048d9a3ff6867a59e19c. The commit I named to
+the lead at 5:34 PM, 7fd82c7c9, holds the same glb and the
+note with the two wrong lines; the lead is told.
+Why 9 shapes and not the laugh's 14, by the writer's record
+b6437/b6609_scratch_film_with_float_normal_rows_in_the_laughs_
+14_inside_the_lips_box_written.json: 14 shapes named, 9 hold
+rows (3,143 in all), 5 hold 0 rows inside the lips' box:
+browOuterUpLeft, browOuterUpRight, browInnerUp, eyeBlinkLeft,
+eyeBlinkRight.
+Forecasts in all: 252 cells, 67 not held, 2 not judged.
