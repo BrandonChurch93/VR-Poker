@@ -1,0 +1,16 @@
+b7083.words.txt -- the second mouth's builder, WORDS AND FORECAST before the read of B7083 (1) and (2). Written before the read.
+No make, no start, no fetch. One tool, by file and from my kept prints: python3 -B c232.py 40 c229p
+
+WHAT IT READS
+ A. My three kept answers (trial and first copy of 8:39 AM, second copy of 10:08 AM): the px that differ trial against first copy, beyond the px the 65 rows change, by the part that draws each px. The page wrote a part number for every px of both patches, so the kept prints can say which part draws a px.
+ B. The kept trial file, opened for reading only: whether a face with a corner of the piece holds one of the 380 skin points as a corner; whether the teeth are draws of their own.
+ C. My tool's line: my kept copy's line 1580 and its block against the file at 9fb3d6fd (line 1499) and at bcbbbe7c (line 1580), from my clone's objects, no fetch.
+
+FORECAST
+ A. Right: 1,886 px differ trial against first copy; 30 px are changed by the 65 rows, 20 of them among the 1,886 by my Mail 558 (17 hollow back, 3 neither) and 10 skin; beyond: 1,856 = skin 1,846, hollow 9, upper teeth 1. Left: 573 = skin 570, hollow 2, upper teeth 1; none among the 65 rows' px.
+    Every hollow or tooth px beyond has a skin px among its 8 neighbours that differs (a px on the edge of the skin). If one has none, that is said first.
+ B. Faces with a corner of the piece that hold one of the 380: 0. Draws other than the head's read none of the head's points.
+ C. At 9fb3d6fd the line and its block are my kept copy's words; at bcbbbe7c the same.
+
+WHAT THIS IS NOT: no wording chosen, no limit moved, nothing named, offered or laid, no test changed, no src line, no mail to either owner. The hold's first check stays red on both tiers by name. Nothing is called MET.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
