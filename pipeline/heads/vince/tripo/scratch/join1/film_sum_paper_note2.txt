@@ -1,0 +1,24 @@
+film_sum_paper_note2.txt -- a second dated note beside film_sum_paper.txt (5c237423) and its note 1 (4af769b3); neither is written
+again. Written Dec 12 after the clock read 10:28:04 AM MT by Vince's head's second builder. The film file is 9,989,532 B (spare
+10,468 B); it was read only. Every number below was read in the pushed print swap4_sum.print.txt (598d38ed).
+
+Note 1 left NOT READ whether the toothpick's other place or the film head's surface makes the two tiers' counts part. The lead's
+B7080 (2) granted ONE run by sums on four pairings; rule and forecast swap4_words.txt (46b0337f), tool swap4_sum.py (10414455),
+one run at 10:27:12 AM, exit 0 in 8.6 s.
+
+A pairing's first letter is the head's tier, its second the toothpick's (R rough, F film). Counts own00 to own10:
+ placed, the file's ring: RR 0,0,0,5,9,13,13,13,13,13,13 | FF 0,0,0,0,0,3,6,9,13,13,13 | RF 0,0,0,1,5,9,13,13,13,13,13 | FR 0,0,2,0,4,8,10,13,13,13,13
+ placed, 1.05 mm:         RR 0,0,0,3,10,13,13,13,13,13,13 | FF 0,0,0,0,0,0,5,12,13,13,13 | RF 0,0,0,0,5,11,13,13,13,13,13 | FR 0,0,0,0,3,8,13,13,13,13,13
+ made, the file's ring:   RR 10 then 13 ten times | FF 6 then 13 ten times | RF 5 then 13 ten times | FR 9 then 13 ten times
+ made, 1.05 mm:           RR 13 eleven times | FF 6 then 13 ten times | RF 4 then 13 ten times | FR 11 then 13 ten times
+The control (RR and FF as the earlier prints): 88 of 88. Of the 24 parting cells, by the rule written before the run: 11 follow the
+toothpick, 11 follow the head, 2 between; the count equals the toothpick's own tier's in 4 and the head's own tier's in 6. My
+forecast lines S2 (18 or more follow the toothpick) and S3 FELL; S1, S4, S5, S6 HELD.
+The two tiers' toothpicks: the same 60 points to 0.0000 mm; rest places 1.573 mm apart (placed) and 1.037 mm (made); rideM 63
+names in the rough and 62 in the film (the film lacks eyeWideLeft, which the laugh does not weigh).
+
+THE RESULT: neither alone. Both the toothpick's place and the head's surface move the counts. Which part of the film head's
+surface does it: NOT READ.
+
+WHAT STAYS: row 665 NOT MET as worded on all four files; no row reworded; nothing placed, offered or laid; no file of record
+changed; the toothpick's lay and length parked; the film px read not made.
