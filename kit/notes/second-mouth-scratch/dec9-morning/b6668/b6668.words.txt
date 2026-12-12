@@ -1,0 +1,16 @@
+b6668 words, before c138's run. B6668 (the lead, clock 7:12 PM MT Dec 11): by file only, no draw, no make.
+
+ONE CORRECTION LINE, by B6668 (1): b6650.words.2.txt (its line R1) and b6650.words.3.txt (its line D1) say the trial's stored normals stand apart from the base's at 466 rows; that is wrong: c136 (print c136.out) reads 0 rows that differ, number by number; the 466 are rows whose stored normal has length 0 in both files, and my measure reads 90 degrees for such a row.
+
+c135, SCORED (print c135.out): V1 MISSED (none of the 466 is in my fit's box), V2 MISSED (the trial's stored normal there is not another's; it is of length 0 as the input's), V3 HELD.
+
+WHAT c138 READS
+(a) whether the 81 rows of my piece that take a step are the lip's loop's 81 points. By fit_mouth.py line 1580 at bcbbbe7c the loop's rows are the head draw's last rows.
+(b) the row numbers of the rows of length 0, in the fit's input and in the trial, written to /tmp/l99/b6668.rows466.txt.
+
+FORECAST
+L1. The last 81 rows of the trial's head draw are all marked as my piece's; each stands at a skin row's rest place and carries that row's step.
+L2. Every row of my piece with a step is one of those 81; none elsewhere.
+L3. The input names no parts inside its head draw. All 466 are skin by my fit's mark in the trial.
+L4. At 461 of the 466 another input row stands at the same place with a normal not of length 0.
+L5. No shape moves any of the 466.
