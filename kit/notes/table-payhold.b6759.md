@@ -3460,3 +3460,15 @@ rest is under the rail's skin. The list's line stays as it is: found, not mended
 
 45.31 note: the print kept beside this paper, b7107/steps.vince.txt, says "files 20": it was made again after the
 tool was copied into the folder and counts the tool's own file (0 ticks). The prints are 19, as read before the copy.
+
+### 45.33 FORECAST, before the read (B7115 (3), the next item by file; no start): Vince's two top ups of seed 1987
+What is known before the read: the two prints d.37c5b713.s1987.Vince.ante.out.txt and .call.out.txt hold wrist
+lines only (205 and 282 ZZW lines, no pad-point lines; counted by the first three letters of each line, the numbers
+not read). So the pad points of seed 1987 are NOT READ by file and stay so; this read is of the wrist alone.
+Forecast, on scratch 37c5b713 (a read on scratch calls no bar MET):
+(a) on the first tick of clip steps 1, 2 and 3 of each of the two top ups (68,316 / 68,320 / 68,324 and 93,684 /
+    93,688 / 93,692) hand_R lies within 2.0 mm of hand_R on the same steps of his seed 3 top up on 37c5b713
+    (28,628 / 28,632 / 28,636): same seat, same clip.
+(b) hand_R of seed 3 on 37c5b713 lies within 2.0 mm of hand_R of seed 3 on 0743e0b4 on those three ticks.
+(c) the wrist's step into each of those ticks is at or under 60.0 mm in all three top ups.
+If a line falls: stop and mail. Nothing is run; the prints are read by a script kept beside the paper.
