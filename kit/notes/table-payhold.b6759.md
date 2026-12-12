@@ -796,3 +796,15 @@ Vitest: "Tests 1 failed | 5 skipped (6)": the row of seed 1987 is RED, 7 OVER li
   a held payment lies beside that raise on the trial: NOT READ. An older print of older code has his top-up
   and a raise of 4 stacks said on one tick there (86,254, hand 15), on a night that ends 356 ticks later.
 The lead's read of the joiner's print finds tests/men.wrists60 not among the top's reds (STATED).
+
+### 24.11 BY FILE, read only: where the way in takes its step count from (src/scenes/men/reach.ts on 993a2475)
+- With stacks on the move (rule (a), `lateOn`, lines 683 to 701): the way is measured from the wrist of his
+  HOME pose to the wrist at the first touch, plus 35 mm, and cut into steps of 60 mm at the most
+  (`stepMostM`, handsteps.ts line 93). The file's own words, lines 684 to 686: "the giver knows no more of
+  where the hand is than that; where the body's hand starts elsewhere the body's way is another".
+- With no stack on the move and the clip come into from his top-up (`afterTopUp`, lines 870 to 881): the way
+  is measured from the wrist of the top-up clip's step he came from, over the table's edge where it must.
+So BY FILE a push clip come into from a top-up with its stacks on the move has its steps counted from home
+though the hand comes from the top-up's place: where that way is longer than home's, each even step is over
+60 mm. This is the men's builder's second cause, as the file words it. The 62.6, 66.2 to 66.4 and 73.5 mm
+steps of section 24.10 have that shape. Not run; whether each of them is that: NOT READ.
