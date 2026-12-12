@@ -2479,3 +2479,15 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   in those frames by file; cost of the cheapest fit; the one line.
   All four stand in the B6551 paper's last blocks. No fit, no draw,
   no make without the lead's word (B6616, B6627, B6729).
+- 10:29 PM MT Dec 11: the 10:17 PM mail went (148 words; B6776 answered:
+  the 2,768 named, shapes by file, cost, line). After it, on paper,
+  NO head file made: reads LS, FR, LT, LU, LV (B6551 paper's last
+  blocks; one page items 128 to 131). New readers of mine, not to
+  change: the_ten_frames_with_most_further_off_of_those_with_the_
+  smile_on_and_no_viseme_and_their_bytes.py (7a7712444; about 7
+  minutes over every frame); points_further_off_than_with_no_rows_
+  under_a_face_for_two_sets_of_rows_by_sum_no_file_made.py
+  (168672869); points_of_a_point_beside_point_record_that_lie_on_
+  low_triangles.py (c53092c40). Forecasts 455 cells, 108 not held
+  (new: FR3, LT3), 4 not judged. Next mail 10:43 PM. The lead rules
+  from B6776's two lines; until then no fit, no draw, no make.
