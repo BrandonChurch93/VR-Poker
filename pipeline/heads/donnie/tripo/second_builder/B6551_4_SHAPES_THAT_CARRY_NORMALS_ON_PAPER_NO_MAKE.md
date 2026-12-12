@@ -8267,3 +8267,37 @@ set: the scratch's nine. Second set: read MK's 13.
   the nine's 147,399.
 - ML3 (a GUESS): the 13 hold fewer than every shape's 351,693.
 No cause supposed.
+
+### Read ML, run 12:26 AM to 12:33 AM MT Dec 12 (the log's own start and end), written 12:34 AM MT
+
+MEASURED by my reader by sum (a17b06345, not changed, --under
+0.05) over every frame of the join's 170 line files (tip
+0743e0b4e; 29,126 frames that move the lips' box), film ecafd11e,
+TIER film, NOT FITTED; record b6437/b6776_further_off_point_
+frames_on_low_triangles_by_sum_the_nine_against_the_13_shapes_
+first_in_the_order_of_frames_film_ecafd11e_join_0743e0b4e.json.
+Heads read back: ecafd11e, 0ede6f9a, scratch 13409779. NO head
+file made; nothing fitted, drawn or offered. Read against his
+records: none holds these.
+
+Point-frames (a skin point of the box in a frame that moves it):
+
+| rows | over 10 degrees off | further off than with no rows | frames with 15 or more further-off points |
+|---|---|---|---|
+| none | 7,959,024 | - | - |
+| the scratch's nine | 6,543,011 | 147,399 | 4,494 |
+| the 13 first in the order of frames | 4,312,604 | 385,130 | 7,118 |
+| every shape (my earlier record, the nine against a row on every shape) | 1,998,153 | 351,693 | 6,241 |
+
+Of the 13's 385,130 further-off point-frames, 133,327 fall on the
+46 points on triangles under 0.05 mm, 251,803 on 320 other points
+(the nine: 94,814 on the 46, 52,585 on 159 others).
+
+- ML1 HELD: 147,399 and 94,814.
+- ML2 HELD: 385,130 is more than 147,399.
+- ML3 FELL: 385,130 is more than every shape's 351,693.
+- By sum the 13 read fewer point-frames over 10 than the nine and
+  more further-off point-frames than any set read so far. Why:
+  NOT READ; no cause supposed. Nothing MET; no fit, no file, no
+  offer.
+- Tally: 532 cells, 123 not held, 5 not judged.

@@ -2599,3 +2599,18 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   lines, and the list in the notes above.
 - Not to do without the lead's word: any make (a rough scratch
   too), fit, teeth step, draw, browser read, fetch or pull.
+
+## Note of 12:34 AM MT Dec 12
+
+- Since the 12:03 AM note, all by sum or by count on paper, NO
+  head file made, nothing fitted, drawn or offered; heads of record
+  unchanged (film ecafd11e, rough 0ede6f9a, scratch 13409779).
+- Reads MD, ME, MF, MH, MJ, MK, ML: one page items 156 to 162.
+  Mail sent 12:16 AM; B6857 (12:24 AM) took it as written.
+- New reader, not to change: frames_each_shape_stands_in_beside_
+  its_rows_in_a_box_by_record.py (e57bd0746).
+- "The 13": the shapes with a row in the lips' box that the order
+  of frames sets first under the film's 90,224 B room (read MJ).
+  A set by count, by sum only; no fit, no file, no offer.
+- Tally 532 cells, 123 not held, 5 not judged. Wrong words
+  through 67.

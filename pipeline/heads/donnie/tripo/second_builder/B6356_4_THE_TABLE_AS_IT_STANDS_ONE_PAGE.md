@@ -1795,6 +1795,18 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   No fit, no file, no offer. Why: NOT READ. Nothing MET.
 - Tally: 529 cells, 122 not held, 5 not judged.
 
+162. Added 12:34 AM MT Dec 12: read ML by sum over every frame, NO head
+  file made (reader a17b06345 unchanged; record b6437/b6776_
+  further_off_point_frames_on_low_triangles_by_sum_the_nine_
+  against_the_13_shapes_first_in_the_order_of_frames_film_
+  ecafd11e_join_0743e0b4e.json): ML1, ML2 held; ML3 FELL. Film
+  ecafd11e NOT FITTED, point-frames over 10 degrees off / further
+  off than with no rows / frames with 15 or more further-off
+  points: the nine 6,543,011 / 147,399 / 4,494; the 13 of read MK
+  4,312,604 / 385,130 / 7,118; every shape 1,998,153 / 351,693 /
+  6,241. Why: NOT READ. Nothing MET.
+- Tally: 532 cells, 123 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

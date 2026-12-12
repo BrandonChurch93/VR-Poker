@@ -1,0 +1,221 @@
+{
+ "tool": "further_off_point_frames_on_low_triangles_by_sum_for_two_sets_of_rows_over_every_frame.py",
+ "firstLine": "A SUM IN MEMORY; no head file made; it calls nothing MET",
+ "root": "/tmp/w/j3",
+ "head": "donnie-head.film.glb",
+ "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "jawScale": 0.62,
+ "lineFilesRead": 170,
+ "framesRead": 29607,
+ "curvesNamedThatAreNoShapeOfTheFile": [],
+ "rowsFirst": [
+  "jawOpen",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "cheekSquintLeft",
+  "cheekSquintRight",
+  "mouthLowerDownLeft",
+  "mouthLowerDownRight",
+  "mouthUpperUpLeft",
+  "mouthUpperUpRight"
+ ],
+ "rowsSecond": [
+  "jawOpen",
+  "cheekSquintLeft",
+  "cheekSquintRight",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "mouthFrownLeft",
+  "mouthFrownRight",
+  "viseme_aa",
+  "viseme_I",
+  "viseme_DD",
+  "mouthLeft",
+  "viseme_nn",
+  "viseme_PP"
+ ],
+ "pointsGivenARowInMemoryByShape": {
+  "cheekSquintLeft": 1530,
+  "cheekSquintRight": 1570,
+  "jawOpen": 3211,
+  "mouthFrownLeft": 879,
+  "mouthFrownRight": 930,
+  "mouthLeft": 2581,
+  "mouthLowerDownLeft": 342,
+  "mouthLowerDownRight": 369,
+  "mouthSmileLeft": 1737,
+  "mouthSmileRight": 1607,
+  "mouthUpperUpLeft": 1192,
+  "mouthUpperUpRight": 1169,
+  "viseme_DD": 1180,
+  "viseme_I": 2224,
+  "viseme_PP": 1171,
+  "viseme_aa": 2465,
+  "viseme_nn": 579
+ },
+ "framesThatMoveTheBox": 29126,
+ "differentFacesRead": 24373,
+ "sumOver10": {
+  "noRows": 7959024,
+  "first": 6543011,
+  "second": 4312604
+ },
+ "sumFurtherOffThanWithNoRowsByOver10Deg": {
+  "first": 147399,
+  "second": 385130,
+  "underBoth": 87326
+ },
+ "framesWith15OrMoreFurtherOff": {
+  "first": 4494,
+  "second": 7118
+ },
+ "framesWith1OrMoreFurtherOff": {
+  "first": 8519,
+  "second": 18968
+ },
+ "framesWhereTheSecondHoldsFewerFurtherOffThanTheFirst": 4042,
+ "framesWhereTheTwoHoldTheSame": 12106,
+ "framesWhereTheSecondHoldsMore": 12978,
+ "framesWhereTheSecondsCountOver10IsUnderTheFirsts": 18792,
+ "framesWhereTheSecondsCountOver10IsOverTheFirsts": 2153,
+ "greatestFurtherOffInAFrame": {
+  "first": 108,
+  "second": 199
+ },
+ "notApplied": "beat floor, caps, eases and the adds of rest that the page lays on a spoken frame",
+ "underMm": 0.05,
+ "skinPointsOfTheBox": 849,
+ "lowPointsOfTheBox": 46,
+ "furtherOffPointFramesByPoint": {
+  "first": {
+   "onLowPoints": 94814,
+   "onTheOtherPoints": 52585,
+   "lowPointsThatHoldAny": 46,
+   "otherPointsThatHoldAny": 159
+  },
+  "second": {
+   "onLowPoints": 133327,
+   "onTheOtherPoints": 251803,
+   "lowPointsThatHoldAny": 46,
+   "otherPointsThatHoldAny": 320
+  }
+ },
+ "theTenPointsThatHoldMostUnderTheSecond": [
+  {
+   "point": 2156,
+   "restMm": [
+    38.56,
+    -91.04,
+    15.75
+   ],
+   "low": false,
+   "first": 953,
+   "second": 6003
+  },
+  {
+   "point": 2032,
+   "restMm": [
+    39.15,
+    -91.41,
+    14.88
+   ],
+   "low": false,
+   "first": 821,
+   "second": 5634
+  },
+  {
+   "point": 2221,
+   "restMm": [
+    37.4,
+    -91.19,
+    16.25
+   ],
+   "low": true,
+   "first": 4353,
+   "second": 5526
+  },
+  {
+   "point": 8511,
+   "restMm": [
+    37.4,
+    -91.19,
+    16.25
+   ],
+   "low": true,
+   "first": 4353,
+   "second": 5526
+  },
+  {
+   "point": 8593,
+   "restMm": [
+    35.47,
+    -89.58,
+    15.76
+   ],
+   "low": false,
+   "first": 208,
+   "second": 4833
+  },
+  {
+   "point": 8154,
+   "restMm": [
+    36.8,
+    -91.08,
+    16.73
+   ],
+   "low": true,
+   "first": 1366,
+   "second": 4644
+  },
+  {
+   "point": 8466,
+   "restMm": [
+    36.8,
+    -91.08,
+    16.73
+   ],
+   "low": true,
+   "first": 1366,
+   "second": 4644
+  },
+  {
+   "point": 2089,
+   "restMm": [
+    39.41,
+    -90.96,
+    15.28
+   ],
+   "low": false,
+   "first": 694,
+   "second": 4535
+  },
+  {
+   "point": 1986,
+   "restMm": [
+    -38.24,
+    -89.88,
+    17.34
+   ],
+   "low": false,
+   "first": 624,
+   "second": 4457
+  },
+  {
+   "point": 2104,
+   "restMm": [
+    38.41,
+    -91.45,
+    15.29
+   ],
+   "low": true,
+   "first": 3265,
+   "second": 4451
+  }
+ ]
+}
