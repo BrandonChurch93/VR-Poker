@@ -1,0 +1,20 @@
+c131 words, before the fetch and the read. B6640: one read by file of Donnie's scratch film head. No draw, no fit, no build, nothing copied to public/assets, nothing offered, placed or laid.
+
+THE BYTES, SAID FIRST (B6640 (3))
+- What is fetched: the one commit 7fd82c7c9f538704fb996e2c9c6a83843e952364 alone, at depth 1, with its blobs left out, into the new dir /tmp/h6640, which has a .git of its own and shares none. Then the one blob at pipeline/heads/donnie/tripo/second_builder/scratch_b6609/donnie-head.film.b6609.scratch.glb: 9,957,220 B by the lead's word.
+- Forecast of the cost: the .git under 3,000,000 B after the commit and its trees; under 14,000,000 B after the blob; the whole dir under 25,000,000 B (the file once packed, once written out). Disk falls by under 30 MB. Disk before 3,303 MB; my floor 3,000 MB; the tool stops under 3,100 MB.
+- Nothing is checked out. No branch is made. Not in my clone, not in the run tree.
+
+WHAT IS READ (c131.py)
+- The scratch head beside the film head my piece is fitted to. That head is my fit's own input by its report /tmp/s113/base.film.json: "donnie-head.film.glb", sha256 ecafd11e, from commit 708fd212. c131.sh sums the heads I hold to find it; if none has that sum I say so and (b) is read against what I hold, named.
+- The box: my fit's own mouthBoxMm, x -48 to 48, y -116 to -66, z -5 to 45 mm (donnie.json line 62 at bcbbbe7c). The lead's words are "the lips' box"; I hold no other box by that name.
+- (a) by my tools' own lines at bcbbbe7c, read by c122.sh (prints c122e.out, c122f.out): glbio.py 11, 101; fit_mouth.py 412, 413, 1578 to 1580; teeth_nodes.py 40, 47, 84, 86.
+  NOTE, MEASURED by c122.sh at bcbbbe7c: teeth_nodes.py line 40 there reads: each shape has POSITION and nothing but POSITION and NORMAL. The lead's word is that line 40 asserts POSITION alone. I change no line of it either way.
+
+FORECAST, each scored after the run
+F1. The file's bytes and sha256 start are as the lead said.
+F2. The scratch head has the same rows, the same triangles, the same rest POSITION and the same POSITION steps on every shape as my fit's input: 0 shapes differ. (From the builder's words that normals were added; not known to me.)
+F3. Nine shapes carry NORMAL; the rows not 0, summed over them: 3,143.
+F4. (a): every one of my tools' lines named above holds on the scratch head.
+F5. At the laugh's hold, by file, in the box: 100 to 400 rows turned by over 10 degrees.
+F6. The pictures inside the two files are the same bytes.

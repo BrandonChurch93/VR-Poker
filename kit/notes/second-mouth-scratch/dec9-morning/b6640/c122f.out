@@ -1,0 +1,35 @@
+paths at bcbbbe7c that match: 6; read: the first 10 at most
+package.json: 84 lines, 2 match
+   27:    "men:holds": "tsx src/scenes/men/holds.tool.ts",
+   28:    "men:glassnight": "tsx src/scenes/men/glassnight.tool.ts",
+pipeline/mouth/fit/donnie.json: 357 lines, 3 match
+   62: "mouthBoxMm": [
+   120: "liningNote": "Donnie's head marks no parts on its skin; its builder's rows by kind (pipeline/heads/donnie/tripo/donnie-head.<tier>.json, marks) are: film own 0, lining0 18675, laid 18945, lining 19251 to the end; rough own 0, lining0 7519, laid 7549, lining 7632, bag 8721, hair 9163. lining0, 
+   124:  "read": "pipeline/mouth/neck_front.py on donnie-body.rough.glb (draw donnie_body, sha256 cb459396...) and donnie-body.film.glb (draw donnie_skin, sha256 d99db701...), mount donnie_head_mount; the forward one of the two at each step; the neck's top stands at y -75.1 mm",
+pipeline/mouth/fit_mouth.py: 1658 lines, 12 match
+   2:# the head's own teeth, tongue, gums and inside. Reads a .glb, writes a .glb; numpy, scipy and Pillow, no Blender.
+   4:#   python3 pipeline/mouth/fit_mouth.py --man sal --tier film --in <head.glb> --out <head.glb> [--report <json>]
+   390:    ap.add_argument("--man", required=True); ap.add_argument("--tier", required=True)
+   391:    ap.add_argument("--in", dest="src", required=True); ap.add_argument("--out", required=True)
+   392:    ap.add_argument("--piece", default=None); ap.add_argument("--fit", default=None); ap.add_argument("--report", default=None); ap.add_argument("--from", dest="from_commit", default=None)
+   405:    A = draw["attrs"]; P = A["POSITION"]; F = draw["idx"]; names = draw["names"]; shapes = draw["targets"]
+   407:    if not had_part:   # a head that marks no parts gets the mark (0 skin) so that the piece can carry 1..5
+   422:        box = np.array(fit["mouthBoxMm"], float); cen = P[F].mean(1) * 1000
+   424:        report["liningByRows"] = {"rows": fit["liningRows"], "boxMm": fit["mouthBoxMm"], "triangles": int(lining.sum())}
+   496:                "where": where, "box": box, "skinEdgesOverTheBarLeft": int(((now > float(keep_mm) * 0.001) & off(now, his) & inbox(P)).sum()),
+   1575:    prim["targets"] = [{"POSITION": rw.add_shape(d)} for d in new_shapes]
+   1578:        for t, nd in zip(prim["targets"], shape_normals):
+pipeline/mouth/paint_tone.py: 77 lines, 1 match
+   8:  python3 pipeline/mouth/paint_tone.py <head.glb> <gradeR> <gradeG> <gradeB> <cx> <cy> <cz> <rx> <ry> <rz>
+pipeline/mouth/piece_before_skin.py: 103 lines, 0 match
+pipeline/mouth/teeth_nodes.py: 118 lines, 9 match
+   13:  python3 pipeline/mouth/teeth_nodes.py <in.glb> <out.glb> [--material donnie_clay_teeth] [--report out.json]
+   27:    ap.add_argument("src"); ap.add_argument("out"); ap.add_argument("--material", default="donnie_clay_teeth"); ap.add_argument("--report", default=None)
+   39:    targets = prim.get("targets", [])
+   40:    assert all("POSITION" in t and set(t) <= {"POSITION", "NORMAL"} for t in targets), "a head whose shapes carry more than POSITION and NORMAL is not handled"
+   41:    shapes = [glbio.acc(g, b, t["POSITION"]).astype(np.float32) for t in targets]
+   47:    shape_normals = [glbio.shape_normal(g, b, t["NORMAL"]).astype(np.float32) if "NORMAL" in t else None for t in targets] if any("NORMAL" in t for t in targets) else None
+   81:            p["targets"] = [{"POSITION": rw.add_shape(shapes[i][rows_])} for i in shape_ids]
+   83:                for t_, i in zip(p["targets"], shape_ids):
+   91:        if key not in ("attributes", "indices", "targets", "material"):
+lines left out: 0 of 33; paths not read: 0

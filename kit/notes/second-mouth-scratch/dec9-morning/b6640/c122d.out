@@ -1,0 +1,402 @@
+paths at bcbbbe7c that match: 61; read: the first 40 at most
+pipeline/mouth/bake.py: 250 lines, 12 match
+   14:and without the triangles hung on the lip loop), two-sided, unlit pure green. Any line of sight that enters the mouth and misses the piece meets it, so the
+   89:            P += w * d["targets"][d["names"].index(nm)]
+   94:    for t in prim.get("targets", []):
+   97:    if prim.get("targets"):
+   99:        prim["targets"] = [{"POSITION": zero} for _ in prim["targets"]]
+   100:    # the man's own thing rides the lips by the file's numbers: moved here, and its ride set to nothing
+   139:        Fh = Fh[~is_loop[Fh].any(1)]                    # the triangles hung on the lip loop lie on the skin's own edge: left out
+   149:        flip = np.sign(np.einsum("ij,ij->i", nrm, mid - Q)); flip[flip == 0] = 1   # make every normal look at the middle
+   151:        # the middle. Where the hollow narrows fast behind the lips its wall is a ledge that faces the front and not the
+   153:        turned = int((flip < 0).sum())
+   155:            flip[:] = 1
+   156:        out = -nrm * flip[:, None]
+pipeline/mouth/body_probe.py: 42 lines, 1 match
+   6:front of it. proof.mjs serves the file made here in the body's place (`--body`); the green pixels inside the lips'
+pipeline/mouth/bytes_record.py: 48 lines, 0 match
+pipeline/mouth/cell_read.py: 68 lines, 16 match
+   3:It judges nothing. A band of 25 px columns stands at the middle of the lower lip's red (the largest joined piece of px in the cell's
+   6:  upper lip   from the first row under the mustache at lum 75 or more whose red less green is 50 or more, down while that holds at lum 60
+   7:  rim         the rows between the upper lip's last row and the teeth's top
+   10:and in the whole cell the px under lum 25. A closed mouth (the lower lip comes before any tooth) gets the darkest row between the lips. lum = 0.2126 R + 0.7152 G + 0.0722 B of the picture's px.
+   23:# the mustache: the longest run of rows under lum 70 that begins in the cell's top 60 rows; the lip is sought under its last row
+   32:# the upper lip: from the first row under the mustache's top at lum 75 or more whose red less green is 50 or more, while red less green stays 50 or more at lum 60 or more
+   34:lip0 = y
+   36:lip1 = y                      # the first row under the upper lip
+   38:out = dict(cell=sys.argv[3], bandColumns=[cx - 12, cx + 12], mustacheFromRow=int(m0), upperLipRows=[int(lip0), int(lip1 - 1)], pxUnderLum25InTheCell=int((lum < 25).sum()))
+   39:# the teeth's top: the first row under the lip at lum 60 or more whose red less green is under 50; a closed mouth where a lip (5 rows of red less green 55 or more) comes first
+   40:t0 = lip1; closed = False
+   45:    seg = L[lip1:t0 + 1]; k = int(lip1 + seg.argmin())
+   46:    out['says'] = 'the lower lip comes before any tooth: a closed mouth, no teeth, rim or inside read'
+   49:    rim = L[lip1:t0]
+   50:    out['rim'] = dict(rows=int(t0 - lip1), medianLum=round(float(np.median(rim)), 1) if len(rim) else None, lowestLum=round(float(rim.min()), 1) if len(rim) else None,
+   51:                      medianColour=[int(round(v)) for v in np.median(med[lip1:t0], axis=0)] if len(rim) else None, lastLipRow=dict(lum=round(float(L[lip1 - 1]), 1), colour=col(lip1 - 1)))
+pipeline/mouth/count_body.py: 59 lines, 13 match
+   4:  - the mouth's box: the box round the pixels of the mouth's piece painted magenta (paint_parts.py, parts 1 to 5);
+   5:  - body: the pixels of the body's paint (body_probe.py; green, or blue with --body blue) inside that box;
+   8:A still with no magenta in it (the lips shut over the piece) has no box: the body's paint is then counted in the
+   9:box given by --box (the box of the same view's open mouth).
+   13:run off the picture; the body seen inside the lips is a patch of its own. Each patch is given with its box, so that
+   15:y 699..720 beside his jaw) can be told from one inside the lips.
+   17:  count_body.py still.png [--body green|blue] [--probe] [--box x0,y0,x1,y1] [--grow 4] [--apart]
+   26:    ap.add_argument("--box"); ap.add_argument("--grow", type=int, default=4); ap.add_argument("--apart", action="store_true")
+   32:    if a.box:
+   33:        x0, y0, x1, y1 = [int(v) for v in a.box.split(",")]; out["box"] = [x0, y0, x1, y1]; out["boxFrom"] = "given"
+   37:        out["box"] = [x0, y0, x1, y1]; out["boxFrom"] = "the painted piece"
+   39:        x0 = y0 = x1 = y1 = 0; out["box"] = None
+   52:            patches.append({"pixels": int(len(ys)), "box": [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]})
+pipeline/mouth/fit/donnie.json: 357 lines, 6 match
+   98:  "liningRowsNote": "rough: the rows 7632 to 8721 (his 'lining') stay. Inside the mouth's box they are 46 triangles along the lip line (y -90.6 to -88.2 mm, z 21.5 to 31.4), none of them reaching from the upper lip to the lower (jawOpen's step differs by under 8 mm across each), in the skin's own
+   120: "liningNote": "Donnie's head marks no parts on its skin; its builder's rows by kind (pipeline/heads/donnie/tripo/donnie-head.<tier>.json, marks) are: film own 0, lining0 18675, laid 18945, lining 19251 to the end; rough own 0, lining0 7519, laid 7549, lining 7632, bag 8721, hair 9163. lining0, 
+   212: "lowerRowUpNote": "B2392 (3), the trace: at the laugh's peak the jaw's fit drops the lower row 18.5 mm, and from the seat 1,384 px (rough) and 1,193 px (film) of the row stood behind the lower lip's skin, 26 columns at the picture's right end against 6 at the left; centres apart -9.5 and -8.5 p
+   268: "kindNote": "B2847 (3), B2872 (1) and (4), lead, Dec 7, 2026: the kind uw5 of 2fd851bbc with five changes, each for a row that is red on that commit. On rough alone: oldInsideColourOff (the 5 skin points of near black at his left corner, B2823 (3)); upperRowWideIn 1.06 at his left and 1.15 at h
+   339: "wallsInNote": "B3788 (1), B3859 (2), Dec 8, 2026: on rough the hollow's ring 1 at the bottom (turns 0.714 and 0.786, two points) stood up to 0.84 mm before the skin of his chin in the far frame (triangle 11741 of the head's draw at tick 100 of E3.04, and 11739 beside it at tick 40): dots under
+   349: "edgeBackNote": "B3954 (2), Dec 8, 2026: on film the piece's band from the lips' edge to ring 1 stood before the skin at his right corner in the far frame with his lips nearly shut (triangle 22268 at tick 125 of E3.04, skin 0.7 to 1.9 mm behind; 6 px at tick 40). The piece's copies of the loop'
+pipeline/mouth/fit_mouth.py: 1658 lines, 147 match
+   8:#   2. finds the open edge that this leaves round the mouth (the lip loop);
+   12:#   5. sews the hollow's first ring to the lip loop, point for point, so the mouth is shut all round;
+   195:def close_rest_lips(P, kept, skin_rows, loop_rows, turn, fit, report):
+   196:    """At rest the lips must leave no slit for the row behind to show through (B1383 (2) (iii)). The skin alone is
+   198:    upper and lower edge are read; where they stand apart by less than `closeRestLipsUnderMm`, each lip's skin about
+   212:        P[:, 1] = np.clip(P[:, 1], P0[:, 1] - most, P0[:, 1] + most)
+   255:        fu = np.clip(1 - np.abs(S[:, 1] - eu) / reach, 0, 1) ** 2; fl = np.clip(1 - np.abs(el - S[:, 1]) / reach, 0, 1) ** 2
+   256:        # which lip a point of skin belongs to: over or under the slit's own middle (the loop lies deep inside and
+   257:        # its halves do not tell the lips apart where one lip hangs behind the other)
+   405:    A = draw["attrs"]; P = A["POSITION"]; F = draw["idx"]; names = draw["names"]; shapes = draw["targets"]
+   411:    # the lip loop's copies take their loop point's, the piece's own points have none (their normals do not turn)
+   412:    assert draw["targetKeys"] in (["POSITION"], [], ["NORMAL", "POSITION"]), draw["targetKeys"]
+   413:    shape_normals = draw["targetNormals"] if "NORMAL" in draw["targetKeys"] else None
+   417:    #    mouth's box, and its teeth, tongue and gums are draws of their own, which go
+   422:        box = np.array(fit["mouthBoxMm"], float); cen = P[F].mean(1) * 1000
+   423:        lining &= (cen >= box[:3]).all(1) & (cen <= box[3:]).all(1)
+   424:        report["liningByRows"] = {"rows": fit["liningRows"], "boxMm": fit["mouthBoxMm"], "triangles": int(lining.sum())}
+   428:    # piece's lighter hollow. They go with the old inside, whatever box they lie in.
+   442:    # 2. the lip loop
+   443:    report["lipLoop"] = {"points": len(loop_rows), "closed": bool(closed), **info}
+   444:    assert closed, "the lip loop is not closed"
+   447:    report["lipLoop"]["boxMm"] = [[round(float(x) * 1000, 1) for x in Q.min(0)], [round(float(x) * 1000, 1) for x in Q.max(0)]]
+   453:        close_rest_lips(P, kept, skin_rows, np.array(loop_rows), turn, fit, report)
+   459:        # lengths (the row of tests/scene.sal.lip-rim.test.ts (a): no edge of the lower lip over 3.0 mm at jawOpen 1).
+   471:            # both ends, where they stand at rest after the closing, in this box of the head's frame (the box of the
+   473:            box = fit.get("closingKeepsJawEdgesInMm")
+   474:            def inbox(Pn):
+   475:                if not box:
+   478:                ok = (np.abs(m[:, 0]) < box["absXUnder"]) & (m[:, 1] > box["yFrom"]) & (m[:, 1] < box["yTo"]) & (m[:, 2] > box["zOver"])
+   485:                ends = np.unique(E[(now > float(keep_mm) * 0.001) & off(now, his) & inbox(P)])
+   496:                "where": where, "box": box, "skinEdgesOverTheBarLeft": int(((now > float(keep_mm) * 0.001) & off(now, his) & inbox(P)).sum()),
+   502:    # 3b. the closing of the rest lips is given back as the jaw opens: at jawOpen `giveBackClosingAtJawOpen` and
+   503:    # above, the lips stand where the head's builder left them (his smile's lip gap is a bar of the faces' tests and
+   505:    # and only on the points the closing moved; past that weight the lips open further by the same slope.
+   524:    # A man whose chin's fold stands close behind his lower lip has no room for the lower gum's whole depth (Vince at
+   525:    # scale 1.84: its lowest points stood outside the skin under the lip, 3 at rest, and were drawn through the chin).
+   543:        t_ = np.clip((V[hard_, 2] - float(abn["from"])) / (float(abn["to"]) - float(abn["from"])), 0.0, 1.0); t_ = t_ * t_ * (3 - 2 * t_)
+   548:    # his left, and its first molar and premolars are seen over its canine with the lip hiding their foot, a pale
+   562:            t_ = float(np.clip((V[m_, 2].mean() - float(lbs["fromZ"])) / (float(lbs["toZ"]) - float(lbs["fromZ"])), 0.0, 1.0)); t_ = t_ * t_ * (3 - 2 * t_)
+   572:    # piece's own millimetres, on top of upperShiftMm (B4178 (4)(ii): a head whose film lip stands lower over the row
+   573:    # than its rough lip does). The scale of `upperRow` is taken about the biting edge where both shifts leave it.
+   587:        e = np.ones(len(V)) if "fromZ" not in tw else np.clip((float(tw["fromZ"]) - V[:, 2]) / 6.0, 0.0, 1.0)
+   593:    # before upperShiftMm), u mm up. A value one man's fit names, for a head whose lip shows more of the row than the
+   606:        # the lip's edge. For a tier whose row has no points between its teeth's middle and their roots (rough: none
+   607:        # between 6 and 9 mm): teethTopShade darkens points, and what the lip's edge shows there is the straight fall
+   616:            # its middle line, after `x`), and rises evenly to `y` at x1 and beyond: toward the row's ends, where this head's lip
+   618:            # them stays behind the lip (B2941 (3)(b), (4)(a)). A tier's knob without "across" is left byte for byte as it was.
+   621:                x0 = float(ac["fromMm"]); x1 = float(ac["toMm"]); t_ = np.clip((np.abs(V[upper_rows, 0]) - x0) / max(1e-9, x1 - x0), 0.0, 1.0)
+   634:                tu = np.clip((np.abs(V[upper_rows, 0]) - u0) / max(1e-9, u1 - u0), 0.0, 1.0) ** float(ac.get("upPower", 1.0))
+   640:            # its gum stand upMm higher there, so that the end teeth show shorter under the lip, and backMm further back
+   646:                te = np.clip((np.abs(V[upper_rows, 0]) - both(en["fromMm"])) / np.maximum(1e-9, both(en["toMm"]) - both(en["fromMm"])), 0.0, 1.0) ** both(en.get("power", 1.0))
+   694:                        eg_w = np.clip(1.0 - eg_d / max(1e-9, eg_wide), 0.0, 1.0); eg_top = max(eg_levels[eg_k], eg_levels[eg_nb]) + float(eg_ed["notchMm"])
+   734:    # the lower lip's middle: where it goes beyond the jaw in a shape, the lower row, the tongue and the floor go a share of the way
+   736:    lip_follow = fit.get("lowerFollowsLip", 0.0)
+   737:    lip_mid_rest = P[lower_mid].mean(0)
+   738:    jaw_at_lip = (lip_mid_rest @ R.T + t) - lip_mid_rest
+   741:        lf = float(fit.get("lowerFollowsLipIn", {}).get(nm, lip_follow))   # a shape may be named alone (the lip leaves the jaw in it)
+   743:            ex = shapes[i][lower_mid].mean(0) - share.get(nm, 0.0) * jaw_at_lip
+   749:        # the lower lip POINT BY POINT across the mouth: each point of the row steps by `share` of what the lip's own edge
+   751:        # lip that drops most in the middle leaves the row bowed as the lip is (B2464 (2) (c): "a bowed strip"). The
+   752:        # tongue and the floor stay. `lowerFollowsLipIn` moves row, tongue and floor by the lip's middle alone and is
+   765:                # the row's two ends stay where they are (from the seat the lip hides an end that drops): the step is what
+   766:                # the lip does at a point LESS what it does at the row's ends (a straight line between the two ends), and
+   768:                w_ = np.clip((X[rowsel, 0] - xa_) / max(xb_ - xa_, 1e-9), 0.0, 1.0)
+   772:                # the other), so that no tooth near an end drops behind the lip from the seat and none stands as a step
+   781:            # the seat his head is turned 15 degrees and the eye sees over the dropped middle of the lip to the back teeth
+   782:            # of the far side, behind the lip's corner, where the lip itself drops little). "x": 0 is both sides: the
+   799:            # whose skin drops further than the lip's crest does): the row's tops stand over the lip in the open laugh
+   835:    # behind the other keep their order. Near the lips the room is large and no step is touched.
+   856:    # 5. the hollow's first ring sewn to the lip loop
+   872:    # Where the lip's edge steps back in depth between two neighbouring points, the band's triangle on that edge is
+   890:    report["lipLoop"]["closedCracks"] = {"tips": tips, "headRows": [int(loop_rows[k]) for k in tips],
+   894:    assert len(ring1) == m
+   895:    # each ring-1 point follows a share of the lip point at the same place round the mouth
+   905:            lipd = (1 - w) * shapes[i][ra] + w * shapes[i][rb]
+   906:            dX[i][r] += follow * (lipd - dX[i][r])
+   908:    # once and a man's mouth may be wider than its first ring: the band from his lip's corner to the ring then lies
+   912:    #     ring stands on the lip's own edge at the same place, `backMm` behind it and `inMm` toward the middle, and
+   913:    #     takes the lip's whole step in every shape; the weight falls to nothing at `cornerTurns`.
+   926:            h = float(np.clip(1.0 - dcorner / ct, 0, 1)) if ct > 0 else 0.0
+   940:                lipd = (1 - w) * Dc[i][ka_] + w * Dc[i][kb_]
+   941:                dX[i][r] += h * (lipd - dX[i][r])
+   946:        # lip's corner out, no wall is left behind as a ledge that faces the front
+   951:                f_r = float(np.clip((za[rows_r[0]] + 66.0) / (66.0 - 24.0), 0, 1)) * float(rk.get("deeperFollowShare", 1.0))
+   955:                    c = float(np.clip(1.0 - dcorner / (1.5 * ct), 0, 1)) if ct > 0 else 0.0
+   963:        # farther than the lip's corner in the faces that draw the corner (the smile, the frown). The hollow stands where
+   981:                f_r = float(np.clip((za[rows_r[0]] + 66.0) / (66.0 - 24.0), 0, 1)) * float(cl.get("share", 1.0))
+   985:                    c = float(np.clip(1.0 - dcorner / (float(cl.get("turns", 1.5)) * ct), 0, 1)) if ct > 0 else 0.0
+   999:            tp = np.clip((za + 66.0) / (66.0 - 37.0), 0, 1)
+   1033:    # lo runs with rising turn; loop_rows runs as the skin's triangles do. If both run the same way, flip the band.
+   1093:            x_ = np.clip(np.abs(x_mm), tx[0], tx[-1]); y_ = np.clip(y_mm, ty[0], ty[-1])
+   1094:            i_ = np.clip(np.searchsorted(ty, y_) - 1, 0, len(ty) - 2); j_ = np.clip(np.searchsorted(tx, x_) - 1, 0, len(tx) - 2)
+   1169:    # The band from the lip's edge to the first ring begins on the piece's copies of the lip loop's points. Where the
+   1170:    # lip's skin lies folded over itself in a face, the lip's own edge stands in front of other skin and the band's
+   1174:    # head's own points are not touched. The band then begins that far behind the lip's edge.
+   1186:    # as it was). edgeBack moves the piece's copies of the loop's points at rest, so the band begins behind the lip's edge in
+   1187:    # every face: at his widest spoken mouths, his head down, the line of sight then passes between the lip's edge and the
+   1189:    # `edgeBackIn` [{turnFrom, turnTo, shapes: {"<shape>": mm}}] leaves the copies at rest where the lip's edge is and
+   1191:    # begins behind the lip's edge only as far as that shape is laid. The head's own points are not touched.
+   1251:    loopN = A["NORMAL"][loop_rows].astype(float)
+   1280:    # a fit names it for the tier, and a fit without it is left byte for byte as it was). The first band of the hollow runs from the lip
+   1291:            return np.clip(1.0 - (d - cb_w) / cb_f, 0.0, 1.0) if cb_f > 0 else (d <= cb_w + 1e-9).astype(float)
+   1299:    newN = np.concatenate([A["NORMAL"][used_rows], pn[:n_new], loopN])
+   1313:    pc = np.concatenate([piece["col"].astype(float), np.tile(np.array(fit.get("lipEdgeColour", [0.22, 0.045, 0.04])), (L, 1))]) * gain / texel
+   1314:    # lipEdgeOwn (off unless a fit names it; B1808 (5)): the piece's copies of the lip loop's points take the lip's own
+   1316:    # red of lipEdgeColour. Where the band's edge stands a part of a px outside the skin's edge it is then drawn in the
+   1317:    # colour of the lip beside it. `share` (default 1) mixes it with lipEdgeColour; no channel passes 1.
+   1318:    leo = fit.get("lipEdgeOwn")
+   1326:        yy = np.clip((uvl[:, 1] * al.shape[0]).astype(int), 0, al.shape[0] - 1); xx = np.clip((uvl[:, 0] * al.shape[1]).astype(int), 0, al.shape[1] - 1)
+   1333:        report["lipEdgeOwn"] = {"share": share, "points": int(L), "meanLinear": [round(float(x), 4) for x in own.mean(0)],
+   1340:    # ledgeShade: where the hollow narrows fast behind the lips (a neck block draws it in) its wall stands as a ledge
+   1341:    # that faces the front, and the room's light falls on it as on the lips: lit red panels with straight edges inside
+   1343:    # is drawn in colour: a point of the hollow (the lip loop's copies with it) is darkened by how far its own normal
+   1351:        t = np.clip((nz - ls.get("from", 0.2)) / (ls.get("to", 0.7) - ls.get("from", 0.2)), 0, 1); t = t * t * (3 - 2 * t)
+   1356:    # hollowGain: the hollow's own colours (not the lip loop's copies) times this; with `oneLight` the hollow stands in
+   1384:        assert 0.0 < tl <= 1.0, "teethLight is within 0 to 1: a point's colour is never over 1"
+   1398:                assert lf >= 1.0, "teethLift is 1 or more: it never darkens"
+   1400:                pc[row] = 1.0 - (1.0 - np.clip(pc[row], 0.0, 1.0)) ** lf
+   1405:            assert lift >= 1.0, "teethLift is 1 or more: it never darkens"
+   1406:            pc[tooth] = 1.0 - (1.0 - np.clip(pc[tooth], 0.0, 1.0)) ** lift
+   1418:                    tv = float(tal.get(str(prt), 1.0)); assert 0.0 < tv <= 1.0, "teethLightAfterLift is within 0 to 1"
+   1422:                tv = float(tal); assert 0.0 < tv <= 1.0, "teethLightAfterLift is within 0 to 1"
+   1434:            t_ = np.clip((float(tb["from"]) - zp) / (float(tb["from"]) - float(tb["to"])), 0, 1); t_ = t_ * t_ * (3 - 2 * t_)
+   1442:            assert 0.0 < gn.min() and gn.max() <= 1.0
+   1445:    # teethTopShade {"from": y, "to": y, "gain": g}: the upper row's colours darken toward the gum, where the upper lip
+   1446:    # stands over the row and shades its top in a picture (B2464 (2) (d): "no shade from the lip on their top"; no lamp
+   1454:        t_ = np.clip((yp - float(tt["from"])) / (float(tt["to"]) - float(tt["from"])), 0, 1)
+   1455:        assert 0.0 < float(tt["gain"]) <= 1.0
+   1471:            assert (np.diff(sx) > 0).all() and 0.0 < sg.min() and sg.max() <= 1.0, "teethEndsShade: the stops' x rise and each gain is within 0 to 1"
+   1484:        t_ = np.clip((float(ts["from"]) - zp) / (float(ts["from"]) - float(ts["to"])), 0, 1); t_ = t_ * t_ * (3 - 2 * t_)
+   1485:        assert 0.0 < float(ts["gain"]) <= 1.0
+   1496:            pc[tg, :3] = np.clip(pc[tg, :3] * np.array([float(x) for x in tt3]), 0.0, 1.0)
+   1511:            r_ = np.clip((ax / mx - float(te.get("from", 0.55))) / (1.0 - float(te.get("from", 0.55))), 0.0, 1.0) ** float(te.get("pow", 2.0))
+   1526:    pc = np.clip(pc, 0.0, 1.0)
+   1533:        elif k == "NORMAL":
+   1575:    prim["targets"] = [{"POSITION": rw.add_shape(d)} for d in new_shapes]
+   1578:        for t, nd in zip(prim["targets"], shape_normals):
+   1580:            t["NORMAL"] = rw.add_shape(np.concatenate([nd[used_rows], np.zeros((n_new, 3)), nd[loop_rows]]))
+   1583:    # lips): the tool's own measure on the head as it came, before its old lining was taken out. The old lining's points
+   1584:    # were in that measure; without them the measure falls on the lips and the chin. The node keeps the point.
+   1587:        # face the tool lays on before it measures), so that the node stands where the tool read the lips
+   1592:        def lip_of(nm):
+   1595:        up, lo = lip_of("mouthRollUpper"), lip_of("mouthRollLower")
+   1600:                               "extras": {"by": "pipeline/mouth/fit_mouth.py", "what": "the mouth's pinned point: midway between the lips as the head came, at the game's still face, at their front"}})
+   1643:                    # a head whose lips are one sheet thick (the fit's `steepRays`): the count above is odd for every
+   1644:                    # ray that leaves through the overlap of the shut lips. Beside it, the count the room was made by:
+   1648:                               "boxInThePieceMm": [[round(float(x), 1) for x in inpiece.min(0)], [round(float(x), 1) for x in inpiece.max(0)]]}
+pipeline/mouth/fit_mouth_first.py: 1519 lines, 129 match
+   8:#   2. finds the open edge that this leaves round the mouth (the lip loop);
+   12:#   5. sews the hollow's first ring to the lip loop, point for point, so the mouth is shut all round;
+   195:def close_rest_lips(P, kept, skin_rows, loop_rows, turn, fit, report):
+   196:    """At rest the lips must leave no slit for the row behind to show through (B1383 (2) (iii)). The skin alone is
+   198:    upper and lower edge are read; where they stand apart by less than `closeRestLipsUnderMm`, each lip's skin about
+   212:        P[:, 1] = np.clip(P[:, 1], P0[:, 1] - most, P0[:, 1] + most)
+   255:        fu = np.clip(1 - np.abs(S[:, 1] - eu) / reach, 0, 1) ** 2; fl = np.clip(1 - np.abs(el - S[:, 1]) / reach, 0, 1) ** 2
+   256:        # which lip a point of skin belongs to: over or under the slit's own middle (the loop lies deep inside and
+   257:        # its halves do not tell the lips apart where one lip hangs behind the other)
+   405:    A = draw["attrs"]; P = A["POSITION"]; F = draw["idx"]; names = draw["names"]; shapes = draw["targets"]
+   411:    # the lip loop's copies take their loop point's, the piece's own points have none (their normals do not turn)
+   412:    assert draw["targetKeys"] in (["POSITION"], [], ["NORMAL", "POSITION"]), draw["targetKeys"]
+   413:    shape_normals = draw["targetNormals"] if "NORMAL" in draw["targetKeys"] else None
+   417:    #    mouth's box, and its teeth, tongue and gums are draws of their own, which go
+   422:        box = np.array(fit["mouthBoxMm"], float); cen = P[F].mean(1) * 1000
+   423:        lining &= (cen >= box[:3]).all(1) & (cen <= box[3:]).all(1)
+   424:        report["liningByRows"] = {"rows": fit["liningRows"], "boxMm": fit["mouthBoxMm"], "triangles": int(lining.sum())}
+   428:    # piece's lighter hollow. They go with the old inside, whatever box they lie in.
+   442:    # 2. the lip loop
+   443:    report["lipLoop"] = {"points": len(loop_rows), "closed": bool(closed), **info}
+   444:    assert closed, "the lip loop is not closed"
+   447:    report["lipLoop"]["boxMm"] = [[round(float(x) * 1000, 1) for x in Q.min(0)], [round(float(x) * 1000, 1) for x in Q.max(0)]]
+   453:        close_rest_lips(P, kept, skin_rows, np.array(loop_rows), turn, fit, report)
+   459:        # lengths (the row of tests/scene.sal.lip-rim.test.ts (a): no edge of the lower lip over 3.0 mm at jawOpen 1).
+   471:            # both ends, where they stand at rest after the closing, in this box of the head's frame (the box of the
+   473:            box = fit.get("closingKeepsJawEdgesInMm")
+   474:            def inbox(Pn):
+   475:                if not box:
+   478:                ok = (np.abs(m[:, 0]) < box["absXUnder"]) & (m[:, 1] > box["yFrom"]) & (m[:, 1] < box["yTo"]) & (m[:, 2] > box["zOver"])
+   485:                ends = np.unique(E[(now > float(keep_mm) * 0.001) & off(now, his) & inbox(P)])
+   496:                "where": where, "box": box, "skinEdgesOverTheBarLeft": int(((now > float(keep_mm) * 0.001) & off(now, his) & inbox(P)).sum()),
+   502:    # 3b. the closing of the rest lips is given back as the jaw opens: at jawOpen `giveBackClosingAtJawOpen` and
+   503:    # above, the lips stand where the head's builder left them (his smile's lip gap is a bar of the faces' tests and
+   505:    # and only on the points the closing moved; past that weight the lips open further by the same slope.
+   524:    # A man whose chin's fold stands close behind his lower lip has no room for the lower gum's whole depth (Vince at
+   525:    # scale 1.84: its lowest points stood outside the skin under the lip, 3 at rest, and were drawn through the chin).
+   554:        t_ = np.clip((V[hard_, 2] - float(abn["from"])) / (float(abn["to"]) - float(abn["from"])), 0.0, 1.0); t_ = t_ * t_ * (3 - 2 * t_)
+   559:    # his left, and its first molar and premolars are seen over its canine with the lip hiding their foot, a pale
+   573:            t_ = float(np.clip((V[m_, 2].mean() - float(lbs["fromZ"])) / (float(lbs["toZ"]) - float(lbs["fromZ"])), 0.0, 1.0)); t_ = t_ * t_ * (3 - 2 * t_)
+   600:            q_g_ = float(np.clip((float(tsp["fromZ"]) - q_zr) / (float(tsp["fromZ"]) - float(tsp["fullZ"])), 0.0, 1.0)); q_g_ = q_g_ * q_g_ * (3 - 2 * q_g_)
+   636:            q_g_ = float(np.clip(min(q_z_hi + 6.0 - q_zr, q_zr - (q_z_lo - 6.0)) / 6.0, 0.0, 1.0))
+   681:    # the lower lip's middle: where it goes beyond the jaw in a shape, the lower row, the tongue and the floor go a share of the way
+   683:    lip_follow = fit.get("lowerFollowsLip", 0.0)
+   684:    lip_mid_rest = P[lower_mid].mean(0)
+   685:    jaw_at_lip = (lip_mid_rest @ R.T + t) - lip_mid_rest
+   688:        lf = float(fit.get("lowerFollowsLipIn", {}).get(nm, lip_follow))   # a shape may be named alone (the lip leaves the jaw in it)
+   690:            ex = shapes[i][lower_mid].mean(0) - share.get(nm, 0.0) * jaw_at_lip
+   699:            # whose skin drops further than the lip's crest does): the row's tops stand over the lip in the open laugh
+   702:            # lowerRowUpMm {"<shape>": mm} (B2215 (2): the tongue meets the lip with no teeth between at the widest speech; off
+   721:    # behind the other keep their order. Near the lips the room is large and no step is touched.
+   742:    # 5. the hollow's first ring sewn to the lip loop
+   758:    # Where the lip's edge steps back in depth between two neighbouring points, the band's triangle on that edge is
+   776:    report["lipLoop"]["closedCracks"] = {"tips": tips, "headRows": [int(loop_rows[k]) for k in tips],
+   780:    assert len(ring1) == m
+   781:    # each ring-1 point follows a share of the lip point at the same place round the mouth
+   791:            lipd = (1 - w) * shapes[i][ra] + w * shapes[i][rb]
+   792:            dX[i][r] += follow * (lipd - dX[i][r])
+   794:    # once and a man's mouth may be wider than its first ring: the band from his lip's corner to the ring then lies
+   798:    #     ring stands on the lip's own edge at the same place, `backMm` behind it and `inMm` toward the middle, and
+   799:    #     takes the lip's whole step in every shape; the weight falls to nothing at `cornerTurns`.
+   812:            h = float(np.clip(1.0 - dcorner / ct, 0, 1)) if ct > 0 else 0.0
+   826:                lipd = (1 - w) * Dc[i][ka_] + w * Dc[i][kb_]
+   827:                dX[i][r] += h * (lipd - dX[i][r])
+   832:        # lip's corner out, no wall is left behind as a ledge that faces the front
+   837:                f_r = float(np.clip((za[rows_r[0]] + 66.0) / (66.0 - 24.0), 0, 1)) * float(rk.get("deeperFollowShare", 1.0))
+   841:                    c = float(np.clip(1.0 - dcorner / (1.5 * ct), 0, 1)) if ct > 0 else 0.0
+   852:            tp = np.clip((za + 66.0) / (66.0 - 37.0), 0, 1)
+   886:    # lo runs with rising turn; loop_rows runs as the skin's triangles do. If both run the same way, flip the band.
+   911:    # for the lower lip's fold). The fit takes points out and numbers the rest again, so each such list is numbered again here and the
+   1018:    loopN = A["NORMAL"][loop_rows].astype(float)
+   1035:    # flank stood dark red to near black in the corner box).
+   1044:    # their place (the arch read as half an ellipse through the row's points: across (x - middle) / A^2, front to back (z - back) / B^2),
+   1070:                zt = np.clip((float(ramp["from"]) - piece["v"].astype(float)[sel, 2]) / (float(ramp["from"]) - float(ramp["to"])), 0, 1); sh = shr * zt * zt * (3 - 2 * zt)
+   1093:    newN = np.concatenate([A["NORMAL"][used_rows], pn[:n_new], loopN])
+   1107:    pc = np.concatenate([piece["col"].astype(float), np.tile(np.array(fit.get("lipEdgeColour", [0.22, 0.045, 0.04])), (L, 1))]) * gain / texel
+   1108:    # lipEdgeOwn (off unless a fit names it; B1808 (5)): the piece's copies of the lip loop's points take the lip's own
+   1110:    # red of lipEdgeColour. Where the band's edge stands a part of a px outside the skin's edge it is then drawn in the
+   1111:    # colour of the lip beside it. `share` (default 1) mixes it with lipEdgeColour; no channel passes 1.
+   1112:    leo = fit.get("lipEdgeOwn")
+   1120:        yy = np.clip((uvl[:, 1] * al.shape[0]).astype(int), 0, al.shape[0] - 1); xx = np.clip((uvl[:, 0] * al.shape[1]).astype(int), 0, al.shape[1] - 1)
+   1127:        report["lipEdgeOwn"] = {"share": share, "points": int(L), "meanLinear": [round(float(x), 4) for x in own.mean(0)],
+   1134:    # ledgeShade: where the hollow narrows fast behind the lips (a neck block draws it in) its wall stands as a ledge
+   1135:    # that faces the front, and the room's light falls on it as on the lips: lit red panels with straight edges inside
+   1137:    # is drawn in colour: a point of the hollow (the lip loop's copies with it) is darkened by how far its own normal
+   1145:        t = np.clip((nz - ls.get("from", 0.2)) / (ls.get("to", 0.7) - ls.get("from", 0.2)), 0, 1); t = t * t * (3 - 2 * t)
+   1150:    # hollowGain: the hollow's own colours (not the lip loop's copies) times this; with `oneLight` the hollow stands in
+   1171:    # hollow's own colours (not the lip loop's copies) times a number that runs from `bottom` at the hollow's low end to
+   1184:        hs_t = np.clip((yall - y0) / max(y1 - y0, 1e-9), 0, 1); hs_t = hs_t * hs_t * (3 - 2 * hs_t)
+   1189:    # picture-left corner at the laugh is painted as part 5, the hollow ... no px of part 5 with red over 50 in the two corner boxes at the laugh's
+   1190:    # still"; off unless a fit names it): toward the two corners of the mouth the hollow's own colours (not the lip loop's copies) are brought down
+   1195:    # laugh's peak, lit beside unlit, pipeline/mouth/trials/hollowparts.py): the corner px with red over 50 are the hollow's own points, none the lip
+   1202:        sd_s = np.clip((np.abs(xall - sd_cx) - float(sd["fromMm"]) / 1000) / max((float(sd["toMm"]) - float(sd["fromMm"])) / 1000, 1e-9), 0, 1); sd_s = sd_s * sd_s * (3 - 2 * sd_s)
+   1216:    # shade the lips and the upper row would lay on it is drawn in colour.
+   1221:        assert own3.any(), "tongueDown: the piece has no tongue"
+   1225:        ts_t = np.clip((zall - z0) / max(z1 - z0, 1e-9), 0, 1); ts_t = ts_t * ts_t * (3 - 2 * ts_t)
+   1235:        own3t = np.concatenate([pp == 3, np.zeros(L, bool)]); assert own3t.any(), "tongueTint: the piece has no tongue"
+   1246:        assert 0.0 < tl <= 1.0, "teethLight is within 0 to 1: a point's colour is never over 1"
+   1253:        assert lift >= 1.0, "teethLift is 1 or more: it never darkens"
+   1254:        pc[tooth] = 1.0 - (1.0 - np.clip(pc[tooth], 0.0, 1.0)) ** lift
+   1266:            t_ = np.clip((float(tb["from"]) - zp) / (float(tb["from"]) - float(tb["to"])), 0, 1); t_ = t_ * t_ * (3 - 2 * t_)
+   1268:            assert 0.0 < gn.min() and gn.max() <= 1.0
+   1279:        t_ = np.clip((float(ts["from"]) - zp) / (float(ts["from"]) - float(ts["to"])), 0, 1); t_ = t_ * t_ * (3 - 2 * t_)
+   1280:        assert 0.0 < float(ts["gain"]) <= 1.0
+   1284:            gv = float(ts["gain"]) * np.array(ts["tint"], float); assert gv.shape == (3,) and (0.0 < gv).all() and (gv <= 1.0).all()
+   1297:        tg = pp_all == 3; sh_ = float(tfl["share"]); assert 0.0 <= sh_ <= 1.0
+   1310:    pc = np.clip(pc, 0.0, 1.0)
+   1317:        elif k == "NORMAL":
+   1326:        elif k == "TANGENT":
+   1358:    # lipsShapesSkinOnly (B3498 (b); off unless a fit names it, and a fit without it is left byte for byte as it was). The
+   1359:    # game finds a man's lips by a shape: every point of the head's draw that the shape moves more than half as far as the
+   1361:    # glassnight.tool.ts: mouthRollUpper and mouthRollLower). The hollow's rim goes with the lip, so its points stood in
+   1364:    # (_PART 1 to 5) get no step, so that a reader of the lips reads skin alone. MEASURED on the join's tree (0257ef0e6):
+   1366:    lso = fit.get("lipsShapesSkinOnly")
+   1375:        report["lipsShapesSkinOnly"] = said
+   1381:    # through x, when named). No other point has a step in it: the skin, the lips' crest, the upper row, the tongue and the
+   1406:        # lower lip's crest a head pair brought (measured by lowstrip.py's lines on the two fits), so the tops stand over the crest
+   1426:        draw["mesh"].setdefault("extras", {})["targetNames"] = list(names)
+   1437:    prim["targets"] = [{"POSITION": rw.add_shape(d)} for d in new_shapes]
+   1440:        for t, nd in zip(prim["targets"], shape_normals):
+   1442:            t["NORMAL"] = rw.add_shape(np.concatenate([nd[used_rows], np.zeros((n_new, 3)), nd[loop_rows]]))
+   1445:    # lips): the tool's own measure on the head as it came, before its old lining was taken out. The old lining's points
+   1446:    # were in that measure; without them the measure falls on the lips and the chin. The node keeps the point.
+   1449:        # face the tool lays on before it measures), so that the node stands where the tool read the lips
+   1454:        def lip_of(nm):
+   1457:        up, lo = lip_of("mouthRollUpper"), lip_of("mouthRollLower")
+   1462:                               "extras": {"by": "pipeline/mouth/fit_mouth.py", "what": "the mouth's pinned point: midway between the lips as the head came, at the game's still face, at their front"}})
+   1504:                    # a head whose lips are one sheet thick (the fit's `steepRays`): the count above is odd for every
+   1505:                    # ray that leaves through the overlap of the shut lips. Beside it, the count the room was made by:
+   1509:                               "boxInThePieceMm": [[round(float(x), 1) for x in inpiece.min(0)], [round(float(x), 1) for x in inpiece.max(0)]]}
+pipeline/mouth/flesh.py: 424 lines, 11 match
+   3:# carries the lips into the piece) and sweep.py (which counts what is left).
+   30:        se = e - s; t = np.clip(((p - s) * se).sum(1) / np.maximum((se * se).sum(1), 1e-30), 0, 1)
+   63:# are read by src/scenes/men/holds.tool.ts and src/scenes/sal/built/places.tool.ts to find the lips, never drawn).
+   102:        # count to every ray that leaves through that overlap, so a tooth standing 8 mm behind shut lips read as in
+   125:    """Where a shape at its largest weight carries the lips or cheeks into a tooth, the tongue or a gum, the piece
+   230:    """The hollow's wall by its triangles, not only its points: of the triangles that do not hang on the lip loop,
+   259:    # the mouth's opening is shut for the count by a fan over the lip loop (its copies are the last rows), so that a
+   333:    """Where a head's skin crumples at a mouth corner, a triangle of the hollow hung on the lip loop can show past the
+   334:    lips' outline. This pass draws every face of the sweep from the four proof views (the reader of look.py, the mouth's
+   359:        whatever lies over the same pixels (teeth and gums through the lips are bar 4's, counted by sweep.py)."""
+   392:            continue                                     # a face that leaves the lips where they rest is read as rest
+pipeline/mouth/flip.py: 11 lines, 2 match
+   3:# flip.py <baked glb> <out glb> <row,row,...>: turns the named triangles of the head's draw over (swaps two of their corners) in place, nothing else
+   9:idx=np.frombuffer(raw,dt,acc['count'],off).copy(); assert (idx==np.asarray(d['idx']).ravel()).all()
+pipeline/mouth/floor.py: 32 lines, 1 match
+   19:    H=P[np.unique(tw)]*1000; print('==',nm,'hollow box mm x',H[:,0].min().round(1),H[:,0].max().round(1),'y',H[:,1].min().round(1),H[:,1].max().round(1),'z',H[:,2].min().round(1),H[:,2].max().round(1))
+pipeline/mouth/folds.py: 38 lines, 1 match
+   17:    sel=(part[F]==5).any(1)&(part[F]>=0).all(1)&((part[F]==5)|(part[F]==0)).all(1)   # the hollow and the band hung on the lip loop
+pipeline/mouth/glbio.py: 254 lines, 12 match
+   11:    assert b[:4] == b"glTF", path
+   50:    """A shape's NORMAL rows as the numbers the file says: a float is itself; a normalized whole number is c over its
+   73:         "names": list(mesh.get("extras", {}).get("targetNames", [])),
+   74:         "targets": [acc(g, bin_, t["POSITION"]).astype(np.float64) for t in prim.get("targets", [])],
+   75:         "targetKeys": sorted({k for t in prim.get("targets", []) for k in t}),
+   76:         "targetNormals": [shape_normal(g, bin_, t["NORMAL"]) if "NORMAL" in t else None for t in prim.get("targets", [])],
+   97:        assert not n.get("children"), f"{n.get('name')} has children"
+   101:    assert not g.get("skins") and not g.get("animations"), "a file with skins or animations is not handled"
+   141:        for t in prim.get("targets", []):
+   152:            out = np.clip(np.round(arr * np.iinfo(CT[ctype]).max), 0, np.iinfo(CT[ctype]).max).astype(CT[ctype])
+   231:                if "targets" in p:
+   232:                    p["targets"] = [{k: acc_map[v] for k, v in t.items()} for t in p["targets"]]
+pipeline/mouth/green.py: 67 lines, 3 match
+   9:very thing looked for) and grown by 4 px (the lips' rim). Green inside it is a view through the open mouth. Green
+   65:    for k, (n, box) in out.items():
+   66:        print(k, n, box)
+pipeline/mouth/join_variants.py: 56 lines, 0 match
+pipeline/mouth/laugh_strip.py: 35 lines, 2 match
+   3:by lowstrip.py's lines (each column of 0.5 mm: the upper lip's rim, the lower lip's crest, the upper row's tips, the lower row's tops), level and from
+   16:    return next(m['extras']['targetNames'] for m in g['meshes'] if m.get('extras', {}).get('targetNames'))
+pipeline/mouth/liprim_parts.py: 69 lines, 3 match
+   1:# liprim_parts.py <glb>: which points tests/scene.sal.lip-rim.test.ts counts in its three measures, by the file's _PART (0 skin, 1 upper teeth, 2 lower teeth, 3 tongue, 4 gums, 5 hollow)
+   21:    tn=m.get('extras',{}).get('targetNames',[])
+   68:            if mn<=6.5: print('(c) island of',sizes[c],'points; parts',dict(collections.Counter(part[comp==c].tolist())),'in box',len(vs),'nearest rest mm',round(mn,2),'jaw 1 apart mm',round(mj,2))
+pipeline/mouth/look.py: 205 lines, 15 match
+   3:#   - seeThrough: pixels inside the lips' opening where the first front of a triangle met (the heads' materials show
+   5:#     not the lips in front (the head's far side);
+   25:            P += w * draw["targets"][draw["names"].index(nm)]
+   73:    """Which pixel middles the closed line `poly` goes round (its winding number is not 0). A lip loop crosses itself
+   93:    # the lips' opening: the loop's own outline on the picture
+   97:    seen = np.where(ids >= 0, tri_part[np.clip(ids, 0, None)], -1)
+   100:    lips_in_front = (seen == 0) & (depth < zc[loop_rows].max() + 0.004) & front
+   101:    opening = inside & ~lips_in_front
+   104:    far_skin = opening & (seen == 0) & ~lips_in_front
+   132:    # between the canines, from the lip's lit edge down to the upper row's top: what stands there (B1383 (2) (i)).
+   140:        down = np.where(ids >= 0, nrm[np.clip(ids, 0, None), 1] < -0.5, False)
+   150:                    break                                   # the lip's lit face
+   161:        lit = 0.35 + 0.65 * np.clip(np.abs(n @ np.array([0.25, 0.45, 0.86])), 0, 1)
+   166:        img[outside] = (0.0, 1.0, 1.0)                    # the piece seen outside the lips' outline
+   167:        img = np.clip(img, 0, 1) ** (1 / 2.2)
+pipeline/mouth/lot_sheet.py: 23 lines, 4 match
+   3:# MAN=vince picks the man (default sal); a man's two ticks and his boxes above his collar are in BOXES.
+   10:man = os.environ.get('MAN', 'sal'); box = BOXES[man]; CW, CH = 780, 850; K = sorted(box)
+   19:    p = os.path.abspath(f'{d}/{man}_{t}_seat_laugh_t{k}.png'); r = ticks[p]; assert r['readBackTick'] == r['askedTick'] == k, r
+   20:    im = Image.open(p).convert('RGB').crop(box[k]).resize((CW, CH), Image.LANCZOS)
+pipeline/mouth/lower_row_off.py: 21 lines, 3 match
+   7:n = [x for x in g['nodes'] if x.get('name')=='teeth_lower'][0]; m = g['meshes'][n['mesh']]; names = m['extras']['targetNames']
+   10:        a = g['accessors'][t['POSITION']]; assert 'sparse' not in a and a['componentType']==5126
+lines left out: 92 of 492; paths not read: 21

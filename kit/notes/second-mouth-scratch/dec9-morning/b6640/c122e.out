@@ -1,0 +1,70 @@
+paths at bcbbbe7c that match: 5; read: the first 10 at most
+pipeline/mouth/fit_mouth.py: 1658 lines, 37 match
+   14:import sys, os, json, io, argparse, math
+   15:import numpy as np
+   16:from scipy.spatial import cKDTree
+   20:import glbio  # noqa: E402
+   21:from flesh import odd_along, make_room, keep_in_head, tuck_seen_outside  # noqa: E402
+   22:import flesh as _flesh  # noqa: E402
+   63:    from PIL import Image
+   64:    from scipy import ndimage
+   120:    import scipy.sparse as sp, scipy.sparse.csgraph as cg
+   201:    from scipy.spatial import cKDTree
+   202:    import look
+   231:    from scipy.spatial import cKDTree
+   399:    import hashlib
+   412:    assert draw["targetKeys"] in (["POSITION"], [], ["NORMAL", "POSITION"]), draw["targetKeys"]
+   413:    shape_normals = draw["targetNormals"] if "NORMAL" in draw["targetKeys"] else None
+   444:    assert closed, "the lip loop is not closed"
+   555:        from scipy.sparse import coo_matrix
+   556:        from scipy.sparse.csgraph import connected_components
+   670:            from scipy.sparse import coo_matrix
+   671:            from scipy.sparse.csgraph import connected_components
+   894:    assert len(ring1) == m
+   1061:    # a step of the piece's smaller than 0.05 mm is not carried (the shapes are stored sparsely; a head near its
+   1251:    loopN = A["NORMAL"][loop_rows].astype(float)
+   1299:    newN = np.concatenate([A["NORMAL"][used_rows], pn[:n_new], loopN])
+   1321:        from PIL import Image
+   1384:        assert 0.0 < tl <= 1.0, "teethLight is within 0 to 1: a point's colour is never over 1"
+   1398:                assert lf >= 1.0, "teethLift is 1 or more: it never darkens"
+   1405:            assert lift >= 1.0, "teethLift is 1 or more: it never darkens"
+   1418:                    tv = float(tal.get(str(prt), 1.0)); assert 0.0 < tv <= 1.0, "teethLightAfterLift is within 0 to 1"
+   1422:                tv = float(tal); assert 0.0 < tv <= 1.0, "teethLightAfterLift is within 0 to 1"
+   1442:            assert 0.0 < gn.min() and gn.max() <= 1.0
+   1455:        assert 0.0 < float(tt["gain"]) <= 1.0
+   1471:            assert (np.diff(sx) > 0).all() and 0.0 < sg.min() and sg.max() <= 1.0, "teethEndsShade: the stops' x rise and each gain is within 0 to 1"
+   1485:        assert 0.0 < float(ts["gain"]) <= 1.0
+   1533:        elif k == "NORMAL":
+   1580:            t["NORMAL"] = rw.add_shape(np.concatenate([nd[used_rows], np.zeros((n_new, 3)), nd[loop_rows]]))
+   1592:        def lip_of(nm):
+pipeline/mouth/make_piece.py: 464 lines, 3 match
+   15:import sys, os, json, math
+   16:import numpy as np
+   445:        import bpy
+pipeline/mouth/paint_tone.py: 77 lines, 5 match
+   10:import io, json, sys
+   11:from pathlib import Path
+   12:import numpy as np
+   13:from PIL import Image
+   15:import glbio
+pipeline/mouth/piece_before_skin.py: 103 lines, 1 match
+   26:import sys, json, base64, numpy as np
+pipeline/mouth/teeth_nodes.py: 118 lines, 17 match
+   7:the mesh's own extras.targetNames) and a material of its own, a copy of the head's under the name `teethMaterial`.
+   16:import argparse, copy, json, sys
+   17:from pathlib import Path
+   18:import numpy as np
+   20:import glbio
+   31:        assert glbio.node_of(g, nm)[1] is None, f"{a.src} holds a node named {nm} already"
+   33:    assert len(mesh["primitives"]) == 1 and "_PART" in prim["attributes"], "the head's draw is one primitive with _PART"
+   38:    names = list(mesh.get("extras", {}).get("targetNames", []))
+   40:    assert all("POSITION" in t and set(t) <= {"POSITION", "NORMAL"} for t in targets), "a head whose shapes carry more than POSITION and NORMAL is not handled"
+   42:    # A shape's NORMAL (a step added to the rest normal; B4644, Donnie's second's find of Dec 8, 2026): where any shape of the
+   45:    # fit_mouth.py gives the piece's points a NORMAL row of 0, and this stops where a tooth's point has another. A head
+   47:    shape_normals = [glbio.shape_normal(g, b, t["NORMAL"]).astype(np.float32) if "NORMAL" in t else None for t in targets] if any("NORMAL" in t for t in targets) else None
+   48:    assert len(names) == len(shapes)
+   84:                    t_["NORMAL"] = rw.add_shape(np.zeros((len(rows_), 3), np.float32) if shape_normals[i] is None else shape_normals[i][rows_])
+   86:                assert all(shape_normals[i] is None or not np.abs(shape_normals[i][rows_]).max() > 1e-9 for i in shape_ids), "a tooth's point has a NORMAL row that is not 0"
+   98:        extras = {k: v for k, v in mesh.get("extras", {}).items() if k not in ("targetNames", "mouthInside")}
+   100:            extras["targetNames"] = [names[i] for i in moving]; m["weights"] = [0.0] * len(moving)
+lines left out: 0 of 68; paths not read: 0
