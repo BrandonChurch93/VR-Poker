@@ -1,0 +1,67 @@
+B6846 (b), SEED 1987: THE TWO TREES' RAWS OF zz_nightcards BESIDE EACH OTHER.
+Made 12:27:41 AM MT, Dec 12 2026. MINE, NOT CAST by the first table.
+Headset: UNKNOWN against every mm and second. The raws stay on my disk:
+ /home/user/raw/b6846.b.nightcards.seed1987.fb4b3b9c.out.txt (trial)
+ /home/user/raw/b6846.b.nightcards.seed1987.0743e0b4.out.txt (top)
+COMMAND  python3 /tmp/b6846cmp.py <trial's out> <top's out> 50045 56479
+ trial sha256 fe4291bbba2aa7c0, 1072010 bytes,
+       11459 lines of a card, 1136 of Sal's hold
+ top   sha256 fe4291bbba2aa7c0, 1072010 bytes,
+       11459 lines of a card, 1136 of Sal's hold
+ the two raws the same to the byte: YES
+ the two heads the same: YES
+   seed 1987, the list read, 122309 ticks, the whole scene drawn on 122309
+   ticks, 0 poses by the probe; ticks with a card asking 2150; lines of a card
+   11459; lines of Sal's hold 1136; holds asked 166 (down+path 51, down 84,
+   path 31); place mm to 3 places, turn a quaternion to 5
+ lines of a card only on the trial: 0; only on the top: 0
+
+BY SEAT AND KIND OF HOLD ("differ" is by the text of the line)
+ seat    kind of hold   holds  lines of a card  differ  place most  turn most
+ Donnie  down              16              960       0    0.000 mm   0.000 deg
+ Donnie  down+path         20             1448       0    0.000 mm   0.000 deg
+ Donnie  path               7              792       0    0.000 mm   0.000 deg
+ Sal     down              58             3480       0    0.000 mm   0.000 deg
+ Sal     down+path         16             1070       0    0.000 mm   0.000 deg
+ Sal     path              11              924       0    0.000 mm   0.000 deg
+ Vince   down              10              600       0    0.000 mm   0.000 deg
+ Vince   down+path         15             1093       0    0.000 mm   0.000 deg
+ Vince   path              13             1092       0    0.000 mm   0.000 deg
+ ALL: 166 holds, 11459 lines of a card, 0 differ
+
+THE FIRST 40 LINES THAT DIFFER (of 0)
+ none
+
+SAL'S HOLD OF 50045, kind down: asked on ticks 50046 to 50057 (12 ticks),
+ 60 lines of a card, 0 differ.
+ His hand as drawn on the tick to his card as drawn, mm: nearest, farthest
+  tick      trial               top
+  50046    67.824   99.927     67.824   99.927
+  50047    92.195  139.917     92.195  139.917
+  50048    92.851  140.584     92.851  140.584
+  50049   135.885  188.953    135.885  188.953
+  50050   184.820  240.550    184.820  240.550
+  50051   236.012  293.678    236.012  293.678
+  50052   235.991  293.662    235.991  293.662
+  50053   288.223  347.603    288.223  347.603
+  50054   341.027  402.040    341.027  402.040
+  50055   394.174  456.795    394.174  456.795
+  50056   394.087  456.719    394.087  456.719
+  50057   447.433  511.672    447.433  511.672
+
+SAL'S HOLD OF 56479, kind down: asked on ticks 56481 to 56492 (12 ticks),
+ 60 lines of a card, 0 differ.
+ His hand as drawn on the tick to his card as drawn, mm: nearest, farthest
+  tick      trial               top
+  56481    64.407   91.153     64.407   91.153
+  56482    73.745  118.255     73.745  118.255
+  56483   101.761  153.539    101.761  153.539
+  56484   101.714  153.507    101.714  153.507
+  56485   137.468  192.555    137.468  192.555
+  56486   176.300  233.474    176.300  233.474
+  56487   216.560  275.433    216.560  275.433
+  56488   216.637  275.494    216.637  275.494
+  56489   257.697  318.115    257.697  318.115
+  56490   299.200  361.143    299.200  361.143
+  56491   340.989  404.447    340.989  404.447
+  56492   341.187  404.614    341.187  404.614

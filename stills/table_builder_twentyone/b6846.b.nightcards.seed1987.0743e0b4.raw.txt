@@ -1,0 +1,22 @@
+HEAD 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 changes 1 zz 1
+COMMAND ZZ_SEED=1987 ZZ_OUT=/home/user/raw/b6846.b.nightcards.seed1987.0743e0b4.out.txt NO_COLOR=1 npx vitest run --project unit tests/zz_nightcards.test.ts
+BOUNDS stopped after 462 s; stopped under 1600 MB available; not started under 1640 MB available or 2000 MB free on /
+START 12:21:26 AM available 7173 MB (the available column), disk 10428 MB free on /
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_nightcards.test.ts > zz night cards > every card's drawn place and turn on every tick it asks for a hold gone by
+ZZN HEAD seed 1987, the list read, 122309 ticks, the whole scene drawn on 122309 ticks, 0 poses by the probe; ticks with a card asking 2150; lines of a card 11459; lines of Sal's hold 1136; holds asked 166 (down+path 51, down 84, path 31); place mm to 3 places, turn a quaternion to 5
+
+ ✓ |unit| tests/zz_nightcards.test.ts (1 test) 350481ms
+     ✓ every card's drawn place and turn on every tick it asks for a hold gone by  350479ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  07:21:27
+   Duration  353.51s (transform 2.37s, setup 0ms, import 2.84s, tests 350.48s, environment 0ms)
+
+EXIT 0
+END 12:27:21 AM, 355 s by the wall; available at the least 6682 MB, now 7188 MB (the available column), read each second; disk 10427 MB free on /
+Headset: UNKNOWN
+PROBE /home/user/probes/zz_nightcards.test.ts sha256 da5b185e0fff3825470d7427c6f48d9ac59c0a1422332497efc7efecc34801f1; after: changes 0, zz 0, running 0
