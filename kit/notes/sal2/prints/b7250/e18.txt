@@ -1,0 +1,23 @@
+K7250 the 18, his left (+x): 34 points; rest x 3.0..52.6, y 981.2..1057.0, z 203.7..235.8 mm
+K7250 the 18, his right (-x): 34 points; rest x -52.6..-3.0, y 981.2..1057.0, z 203.7..235.8 mm
+K7250 the wing's own two pieces: 152 points; rest |x| 5.0..115.3, y 943.2..1076.9, z 78.1..248.4 mm; wing points 6204 [76.0, 943.2, 248.4], 7255 [-76.0, 943.2, 248.4]
+K7250 the 18: 18 pieces, 32 triangles, 68 points; corner colour mean [0.7, 0.452, 0.31]; tan by colour 32 of 32; pieces by count of points: [3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+K7250 the 18's points by rest height: under 1000 mm 12; 1000 to 1030 15; over 1030 41 (the wing points stand at y 943.2; the highest of the wing's own 1076.9)
+K7250 the 18's travel at weight 1: committed 32.7..69.2 mm, mended 8.7..46.2 mm
+K7250 tick 1010, the 18 draw first (among sal_body's triangles) under the standing travel in 10 px: 5 px x 616..620 y 475..479; 5 px x 659..662 y 476..480
+K7250 tick 1010, the 18 draw first (among sal_body's triangles) under the copy travel in 10 px: 5 px x 616..620 y 475..479; 5 px x 659..662 y 476..480
+K7250 tick 1010, the 18 draw first (among sal_body's triangles) under the mended travel in 54 px: 5 px x 623..627 y 447..447; 5 px x 651..655 y 447..447; 2 px x 642..643 y 448..448; 37 px x 634..644 y 450..468; 3 px x 651..652 y 479..481; 2 px x 626..626 y 481..482
+K7250 tick 1010 ABOVE THE KNOT, the 32 px where the 18 draw first under the mended travel: differing from the standing still 17 (by 8 or more of 255: 17; mean over all 32 px 35.4, greatest 109); differing from the copy's still 17; what draws first there under the committed travel: {"wing's own": 4, 'other tan': 26, 'tie': 2}
+K7250    their colour: mended mean rgb [175, 112, 78] (tan by the rule 13, pale 8); standing mean rgb [140, 80, 54] (tan 7, pale 2)
+K7250    the box x 631..646 y 454..470 (272 px): differing standing against mended 30 px (by 8 or more 26; by 24 or more 16); tan px standing 106, mended 114; pale px standing 39, mended 45
+K7250 tick 1090, the 18 draw first (among sal_body's triangles) under the standing travel in 10 px: 6 px x 616..620 y 469..474; 4 px x 659..662 y 471..474
+K7250 tick 1090, the 18 draw first (among sal_body's triangles) under the copy travel in 10 px: 6 px x 616..620 y 469..474; 4 px x 659..662 y 471..474
+K7250 tick 1090, the 18 draw first (among sal_body's triangles) under the mended travel in 44 px: 2 px x 624..625 y 442..442; 1 px x 649..649 y 442..442; 1 px x 642..642 y 443..443; 33 px x 635..645 y 445..464; 1 px x 633..633 y 464..464; 4 px x 651..652 y 473..476; 2 px x 626..626 y 475..476
+K7250 tick 1090 ABOVE THE KNOT, the 30 px where the 18 draw first under the mended travel: differing from the standing still 27 (by 8 or more of 255: 25; mean over all 30 px 48.0, greatest 104); differing from the copy's still 27; what draws first there under the committed travel: {"wing's own": 3, 'other tan': 24, 'tie': 3}
+K7250    their colour: mended mean rgb [212, 153, 112] (tan by the rule 10, pale 17); standing mean rgb [168, 106, 77] (tan 10, pale 7)
+K7250    by the rough flat still at tick 1090: of those 30 px the head draws 2, sal_body 27, edge px 1
+K7250    the box x 631..646 y 449..465 (272 px): differing standing against mended 53 px (by 8 or more 46; by 24 or more 30); tan px standing 89, mended 98; pale px standing 131, mended 141
+K7250 tick 1010 the 18 under the mended travel, all 54 px: above the knot 32; higher, by the collar's top (y under 455) 17, differing from standing 0 (no flat still at this tick: hidden by the head or not, NOT TOLD); low by the tie 5, differing from standing 5
+   px differing standing against mended in all 251; of them where the 18 draw first under the mended travel 22; within 1 px of such a px 38
+K7250 tick 1090 the 18 under the mended travel, all 44 px: above the knot 30; higher, by the collar's top (y under 450) 8, differing from standing 0 (head draws 8 of them by the flat still); low by the tie 6, differing from standing 6
+   px differing standing against mended in all 272; of them where the 18 draw first under the mended travel 33; within 1 px of such a px 62
