@@ -1681,3 +1681,20 @@ Limits as on the film: the sum is made on the file NOT FITTED;
 a sum is not a draw. Nothing made, fitted, named, offered or
 laid.
 Forecasts in all: 189 cells, 56 not held, 2 not judged.
+
+## The same sum at the mouth's two ends, film: FORECAST (5:00 PM MT)
+
+By sum only, no file made, no fit run. The reader of 698bc0bd2,
+not changed. Film ecafd11e (NOT FITTED) beside scratch fitted
+2da45963, F1.33's peak, the two end boxes of b6437/b6551_
+shaded_normal_by_sum_f133_peak_the_{minus,plus}_x_end_rows_
+*.json (182 and 165 points the face moves; 175 and 149 over 10
+degrees off with no rows; 115 and 116 with rows). A READ THAT
+TAKES IN A FITTED FILE: it calls nothing MET. Forecast:
+- EK1: at the -x end the fit keeps 130 to 165 of the 182.
+- EK2: at the +x end 120 to 155 of the 165.
+- EK3: -x end, rows on every kept point: 55 to 70 in 100 of the
+  kept over 10 degrees off.
+- EK4: +x end, the same: 60 to 78 in 100.
+- EK5: at each end 20 to 60 in 100 of the kept are moved at
+  rest by the fit.
