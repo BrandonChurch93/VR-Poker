@@ -2882,3 +2882,16 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   viseme_aa 27,591 of 195,472; 75.1 in 100 at 128 or under.
   NQ2 and NQ3 fell. Tally 646 cells, 139 not held, 5 not
   judged.
+
+## Note of 5:29 AM MT Dec 12
+
+- Mail sent 5:26 AM (149 words; read NQ); next due 5:53 AM.
+- Read NR (item 198; /dev/shm/s1/nr.sh; 9 minutes inside a
+  bound of 20; reader 3a7a2c04a): each row left out where it
+  turns 90 degrees or more at weight 1, beside the rows whole.
+  Film: further off 351,693 whole, 210,312 left out; mean off
+  4.723 whole, 5.514 left out; over 10 degrees 1,998,153 and
+  2,028,827. Rough: 318,406 and 182,089; 5.665 and 7.046. NR2
+  and NR5 fell. Tally 651 cells, 141 not held, 5 not judged.
+- A sum on paper only: no file holds a row left out at some
+  points; no set is picked, fitted or offered.

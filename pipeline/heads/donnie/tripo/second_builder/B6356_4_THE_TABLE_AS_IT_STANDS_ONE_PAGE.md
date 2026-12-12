@@ -2816,6 +2816,51 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   READ. No cause supposed. Nothing MET; no set picked or offered.
 - Tally: 646 cells, 139 not held, 5 not judged.
 
+198. Added 5:29 AM MT Dec 12: read NR (run 5:19 to 5:28 AM by its
+  log; forecast 3a7a2c04a pushed first).
+  By sum over every frame of the join's 170 line files (tip
+  0743e0b4e; 29,607 frames), NOT FITTED, NO head file made, NO draw
+  (reader 3a7a2c04a, a new file of mine; two records b6437/b6945_
+  further_off_point_frames_with_each_row_left_out_where_it_turns_90_
+  degrees_or_more_at_weight_1_beside_the_rows_whole_a_row_on_every_
+  shape_{film_ecafd11e,rough_0ede6f9a}_join_0743e0b4e.json). ONE
+  start, inside its bound of 20 minutes (9 by its log); disk / at
+  its start 2,992 MB. Heads read back: ecafd11e 0ede6f9a 13409779.
+  Rows of weight 1 scaled, WHOLE, beside the same rows with each
+  shape's row LEFT OUT at the points where it turns the stored
+  normal 90 degrees or more at weight 1.
+  Film ecafd11e, TIER film, a row on every shape (67): 44 shapes
+  have a row left out somewhere in the box; at 231 of the box's 849
+  skin points some row is left out. Moved point-frames 22,957,527;
+  1,544,713 of them where a row of the frame is left out. Further
+  off: whole 351,693; left out 210,312; 184,467 in both. Where a row
+  of the frame is left out: whole 221,128; left out 79,747.
+  Point-frames off over 10 degrees: no rows 7,959,024; whole
+  1,998,153; left out 2,028,827. The leaving out makes 532,028
+  point-frames worse by over 10 degrees and 266,306 better by over
+  10. Mean off: no rows 12.33; whole 4.723; left out 5.514.
+  Rough 0ede6f9a, TIER rough, a row on every shape (57): 34 shapes
+  have a row left out somewhere; at 158 of the box's 468 skin points
+  some row is left out. Moved point-frames 12,775,721; 1,434,112
+  where a row of the frame is left out. Further off: whole 318,406;
+  left out 182,089; 161,564 in both. Where a row of the frame is
+  left out: whole 195,472; left out 59,155. Point-frames off over 10
+  degrees: no rows 5,268,502; whole 1,659,502; left out 1,731,421.
+  Worse by over 10: 467,493; better by over 10: 223,412. Mean off:
+  no rows 14.258; whole 5.665; left out 7.046.
+  NR1 HELD (22,957,527, 351,693, 12.33, 4.723; 12,775,721, 318,406,
+  14.258, 5.665). NR2 FELL (210,312 is not under 175,000). NR3 HELD
+  (5.514 over 4.723). NR4 HELD (532,028 against 266,306). NR5 FELL
+  (182,089 is not under 160,000).
+  So on both tiers the leaving out takes away under half of the
+  further off and leaves the mean off and the point-frames over 10
+  degrees greater than under the rows whole. A row left out at some
+  points is a sum on paper; no file holds it; no plan of a mend.
+  Read against his records: none holds these (rg by content at read
+  NP: my own files alone). Why: NOT READ. No cause supposed. Nothing
+  MET; no set picked or offered.
+- Tally: 651 cells, 141 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
