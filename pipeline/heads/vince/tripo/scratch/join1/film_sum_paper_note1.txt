@@ -1,0 +1,24 @@
+film_sum_paper_note1.txt -- a dated note beside film_sum_paper.txt (5c237423); the paper is not written again. Written Dec 12
+after the clock read 10:08:13 AM MT by Vince's head's second builder. The film file is 9,989,532 B (spare 10,468 B); it was read
+only. Every number below was read in a pushed print or, where said, in the files' own JSON headers.
+
+THE READ WAS GRANTED (the lead's B7074 (3)) AND MADE ONCE: words, size and forecast film2_words.txt (98365273); tool film2_sum.py
+(a72828f8); one run at 10:06:46 AM, exit 0 in 5.0 s; print film2_sum.print.txt (7a203b58). The paper's sum of the cost said 6 to
+15 s; the run took 5.0 s.
+
+THE RESULT, my sums of row 665, the row's eye, the row's angles, own00 to own10:
+ placed film  at the file's ring (1.800 mm)  0,0,0,0,0,3,6,9,13,13,13      at 1.05 mm  0,0,0,0,0,0,5,12,13,13,13
+ made film    at the file's ring (1.800 mm)  6,13,13,13,13,13,13,13,13,13,13  at 1.05 mm  6,13,13,13,13,13,13,13,13,13,13
+ the rough, from eye2_sum.print.txt (062a6289): placed 0,0,0,5,9,13,13,13,13,13,13 and 0,0,0,3,10,13,13,13,13,13,13;
+                                                made 10 then 13 ten times, and 13 eleven times.
+ Forecast lines F1, F2, F5 HELD. F3 FELL (32 of 38 as the rough's) and F4 FELL (0 of 6 within 2 of the rough's): on these sums the
+ film tier does not count as the rough.
+
+BESIDE, by file (the four files' JSON headers, read 10:07 AM): each tier carries its own toothpick. Rest place (mm): rough placed
+(21.017, -104.945, 54.216), film placed (21.401, -104.399, 52.791); rough made (26.663, -102.602, 57.488), film made (26.476,
+-102.249, 56.531). The ride at own10 (mm): rough placed (10.618, -11.620, -16.856), film placed (11.681, -10.202, -16.170); rough
+made (10.702, -12.014, -17.215), film made (11.738, -10.543, -16.585). rideM names 63 in the rough and 62 in the film; the film
+lacks eyeWideLeft. Whether the stick's other place or the film's finer lips makes the counts part: NOT READ.
+
+WHAT STAYS: row 665 NOT MET as worded on all four files; no row reworded; nothing placed, offered or laid; no file of record
+changed; the film px read not made.
