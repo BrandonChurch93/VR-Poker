@@ -2251,7 +2251,7 @@ run; record b6437/b6609_check_of_the_4_papers_lines_2136_to_
 paper; nothing in his records bears on it.
 - VK7 FELL: 90 numbers read, 53 found in a record (58.9 in
   100), 37 in none; I forecast 60 to 90 in 100.
-- VK8 held: the 37 by eye: 17 are the VK6 block's own list of
+- VK8 held: the 37 by eye: 16 are the VK6 block's own list of
   numbers said again and its tally (213), 2 a commit's name;
   the forecast's bounds (400 twice; 150); sums by a tool that
   no record holds (423 twice; 231; 347 twice; 452 twice; 324;
@@ -2260,3 +2260,13 @@ paper; nothing in his records bears on it.
   tally 219. None is a count that a record holds as another
   number.
 Forecasts in all: 221 cells, 61 not held, 2 not judged.
+
+## Wrong word 48, mine, set right (5:22 PM MT)
+
+At b6f471183 the VK8 line said "17 are the VK6 block's own list
+of numbers said again and its tally". I counted by hand. By a
+tool on the check's record (its notFound list by line): 15 in
+the list and 1 tally = 16; with the 2 commit's names, the 3
+bounds, the 11 sums, the tally 219 and the 4 of the bytes
+block: 37. The line now says 16. No number another builder
+leans on. The count of forecasts does not change: VK8 held.
