@@ -1,0 +1,23 @@
+B6960 (2), the strip: night 21, rough, the seat's eye, first tick 41012, every tick drawn in order to +44; whole steps +12..+44 kept. Seat cut (400, 240, 860, 680), close cut (500, 200, 820, 520).
+Rows 1 and 3: third trial ff957454 (dir T). Rows 2 and 4: hair trial 443fbe65 (dir H). One page at a time. strip.b6960.n21.way-in.third-above.hair-below.seat-and-close.png (3153, 1506)
+MEASURED (PIL ImageChops.difference of whole stills, 1280 x 960; px over 8 = pixels whose grey difference is over 8 of 255; box = the bounds of any difference):
+The hair trial beside the third trial:
+  age +12: mean abs diff 0.948 of 255, px over 8: 24138, box (587, 90, 906, 511)
+  age +16: mean abs diff 1.214 of 255, px over 8: 30753, box (603, 115, 925, 537)
+  age +20: mean abs diff 1.209 of 255, px over 8: 30632, box (602, 115, 926, 537)
+  age +24: mean abs diff 1.295 of 255, px over 8: 31193, box (599, 115, 924, 543)
+  age +28: mean abs diff 1.231 of 255, px over 8: 30422, box (593, 113, 922, 573)
+  age +32: mean abs diff 1.169 of 255, px over 8: 30039, box (586, 111, 914, 577)
+  age +36: mean abs diff 1.047 of 255, px over 8: 28330, box (580, 110, 905, 589)
+  age +40: mean abs diff 0.827 of 255, px over 8: 22794, box (576, 116, 899, 592)
+  age +44: mean abs diff 0.392 of 255, px over 8: 12874, box (571, 115, 892, 593)
+Unit print over each cell (fall, its step from the whole step before, the face's pitch, the lean), third | hair trial:
+  age +12: fall 18.5830 (step +11.3634) pitch -8.41 lean 16.99 | fall 9.2180 (step +1.9985) pitch -17.77 lean 16.99
+  age +16: fall 25.5054 (step +6.9224) pitch -9.49 lean 25.00 | fall 14.9999 (step +5.7818) pitch -20.00 lean 25.00
+  age +20: fall 27.2242 (step +1.7188) pitch -7.78 lean 25.00 | fall 16.9984 (step +1.9985) pitch -18.00 lean 25.00
+  age +24: fall 29.9999 (step +2.7757) pitch -5.00 lean 25.00 | fall 18.9969 (step +1.9985) pitch -16.00 lean 25.00
+  age +28: fall 29.9999 (step +0.0000) pitch -5.00 lean 25.00 | fall 20.9954 (step +1.9985) pitch -14.00 lean 25.00
+  age +32: fall 29.9999 (step +0.0000) pitch -5.00 lean 25.00 | fall 22.9939 (step +1.9985) pitch -12.01 lean 25.00
+  age +36: fall 29.9999 (step +0.0000) pitch -5.00 lean 25.00 | fall 24.9924 (step +1.9985) pitch -10.01 lean 25.00
+  age +40: fall 29.9999 (step +0.0000) pitch -5.00 lean 25.00 | fall 26.9909 (step +1.9985) pitch -8.01 lean 25.00
+  age +44: fall 29.9999 (step +0.0000) pitch -5.00 lean 25.00 | fall 28.9894 (step +1.9985) pitch -6.01 lean 25.00
