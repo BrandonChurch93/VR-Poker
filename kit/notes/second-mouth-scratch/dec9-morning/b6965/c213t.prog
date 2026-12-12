@@ -1,0 +1,3 @@
+before the film page draw, film 6a754a5a, lay ff1c142afa0f 5:58:31 AM memory 7153 disk 3612
+page film: CAP ended after 218 s; wtJ 4afd7ee6e stray 0 6:02:09 AM   6:02:09 AM memory 7127 disk 3612
+the watcher: lowest free disk 3467 MB at 6:00:07 AM, lowest free memory 4359 MB at 5:58:56 AM, highest use of /dev/shm 1 MB used at 5:58:31 AM, 203 reads, wall 218 s 6:02:09 AM memory 7127 disk 3612

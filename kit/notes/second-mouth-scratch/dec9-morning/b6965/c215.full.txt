@@ -1,0 +1,29 @@
+THE HOLD, ROAD H, the three heads side by side; the last line of each set is the copy in the one draw of B6954.
+ROW 15, the corners. The row asks 0 dark px of the mouth's piece in each box.
+ the corner at the picture's right:
+   base 1b847a62:                    point at px 912.1, 540.5; box x 906 to 915, y 540 to 545; in the box: hollow 38, skin 22; under Lum 40: hollow 38, skin 2; DARK PX OF THE PIECE 38 (mean Lum 21); least Lum 7.5
+   trial 6a754a5a:                   point at px 912.1, 540.5; box x 906 to 915, y 540 to 545; in the box: hollow 38, skin 22; under Lum 40: hollow 31, skin 2; DARK PX OF THE PIECE 31 (mean Lum 25); least Lum 19.9
+   copy 561730da:                    point at px 912.1, 540.5; box x 906 to 915, y 540 to 545; in the box: hollow 38, skin 22; under Lum 40: hollow 38, skin 4; DARK PX OF THE PIECE 38 (mean Lum 23.2); least Lum 10.2
+   copy, after rows 1 to 14 (c208c): point at px 912.1, 540.5; box x 906 to 915, y 540 to 545; in the box: hollow 38, skin 22; under Lum 40: hollow 38, skin 4; DARK PX OF THE PIECE 38 (mean Lum 23.2); least Lum 10.2
+ the corner at the picture's left:
+   base 1b847a62:                    point at px 762.1, 545.9; box x 759 to 768, y 545 to 550; in the box: hollow 27, skin 33; under Lum 40: hollow 27; DARK PX OF THE PIECE 27 (mean Lum 25.6); least Lum 15.6
+   trial 6a754a5a:                   point at px 762.1, 545.9; box x 759 to 768, y 545 to 550; in the box: hollow 27, skin 33; under Lum 40: hollow 27; DARK PX OF THE PIECE 27 (mean Lum 26.4); least Lum 18.8
+   copy 561730da:                    point at px 762.1, 545.9; box x 759 to 768, y 545 to 550; in the box: hollow 27, skin 33; under Lum 40: hollow 27; DARK PX OF THE PIECE 27 (mean Lum 26.4); least Lum 18.8
+   copy, after rows 1 to 14 (c208c): point at px 762.1, 545.9; box x 759 to 768, y 545 to 550; in the box: hollow 27, skin 33; under Lum 40: hollow 27; DARK PX OF THE PIECE 27 (mean Lum 26.4); least Lum 18.8
+ the mark of row 15:
+   base 1b847a62:                    cross 207173 ms
+   trial 6a754a5a:                   cross 208901 ms
+   copy 561730da:                    cross 211427 ms
+   copy, after rows 1 to 14 (c208c): cross 208213 ms
+ROW 16, the line above the tooth tops. The row asks 0 px of the mouth's piece in the line.
+   base 1b847a62:                    box x 742 to 932, y 516 to 616; 153 columns with a tooth's top, 7 with a line, 7 px; by the parts: skin 7; OF THE PIECE 0; mark: tick 3 ms
+   trial 6a754a5a:                   box x 742 to 932, y 516 to 616; 153 columns with a tooth's top, 20 with a line, 21 px; by the parts: skin 21; OF THE PIECE 0; mark: tick 1 ms
+   copy 561730da:                    box x 742 to 932, y 516 to 616; 153 columns with a tooth's top, 13 with a line, 13 px; by the parts: skin 13; OF THE PIECE 0; mark: tick 1 ms
+   copy, after rows 1 to 14 (c208c): box x 742 to 932, y 516 to 616; 153 columns with a tooth's top, 13 with a line, 13 px; by the parts: skin 13; OF THE PIECE 0; mark: tick 2 ms
+THE DRAWS THEMSELVES, from the prints of c213.sh:
+   base 1b847a62:  start 5:53:28 AM, end 5:57:07 AM, rc and s: rc 0, 218 s; npm's logs 18 names before, 20 after; names gone 0; run tree HEAD 4afd7ee6; status lines 0; processes left 0; lowest disk 3467 MB, lowest memory 4288 MB, /dev/shm 1 MB
+   trial 6a754a5a: start 5:58:31 AM, end 6:02:09 AM, rc and s: rc 0, 218 s; npm's logs 20 names before, 22 after; names gone 0; run tree HEAD 4afd7ee6; status lines 0; processes left 0; lowest disk 3467 MB, lowest memory 4359 MB, /dev/shm 1 MB
+   copy 561730da:  start 5:49:01 AM, end 5:52:46 AM, rc and s: rc 0, 225 s; npm's logs 16 names before, 18 after; names gone 0; run tree HEAD 4afd7ee6; status lines 0; processes left 0; lowest disk 3467 MB, lowest memory 4365 MB, /dev/shm 1 MB
+Read only. No line changed. Nothing started of the game's. Nothing deleted. It meets nothing. SECONDS: 0
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.

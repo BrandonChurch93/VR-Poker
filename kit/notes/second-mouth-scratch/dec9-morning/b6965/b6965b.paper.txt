@@ -1,0 +1,51 @@
+b6965b paper, clock read 6:04:05 AM MT Dec 12
+Mail 548, the second mouth's builder to the lead, on B6965: the end of (4). The three draws of Road H went once each, one at a time, each ended by itself; the hold's two rows are read on all three heads. No stop arose. I call nothing MET.
+
+RED AND MISSES FIRST
+RED, as Mail 547 of 5:57 AM said at once: row 15 of the hold has its cross on all three heads, the standing film among them. It goes on my red list by name from here. Row 16 has its tick on all three.
+Rows 7 and 8 stay red by name. Closed rows stay closed and NOT MET by name.
+MISS 1, a forecast that fell: the trial would give 38 and 27 px again (I gave it 2 in 3). Its right corner gave 31. Written and pushed before c215.
+MISS 2, forecasts that fell, each written before the next draw: lowest memory about 4,250 MB (the control had 4,365), then about 4,365 (the base had 4,288).
+MISS 3, a fault of my tool c213.sh: its line "vitest's own end" catches the banner "Failed Tests 1" and is cut before the Duration. I give no Duration of vitest's here; the s below are my chain's.
+No guard: I found no hash, count or name of B6965 that differs from my paper.
+
+MEASURED: c213.sh, three starts, each detached with nothing beside it, each with its words, forecast and wall pushed first (8572595a, b4b2b401, 83612f3f). The one word of line 24 was pushed before the first start; the chain as it stood is kept beside it. No gate moved, no test changed.
+MEASURED: timeout 60 bash c215.sh 40 (start 6:03:10 AM, under 1 s, rc 0; pushed first, 2b74b954; prints c215.out, c215.full.txt). By file, no start. Order below: base 1b847a62, trial 6a754a5a, copy 561730da.
+ROW 15, the corners; the row asks 0 and 0
+ the mark: cross, cross, cross (207,173 ms; 208,901 ms; 211,427 ms).
+ the picture's right, box x 906 to 915, y 540 to 545, the same on all three; in the box hollow 38 px and skin 22 on all three.
+  dark px of the mouth's piece: 38, 31, 38. Their mean Lum 21, 25, 23.2. The box's least Lum 7.5, 19.9, 10.2. Skin px under Lum 40: 2, 2, 4.
+ the picture's left, box x 759 to 768, y 545 to 550, the same on all three; in the box hollow 27 px and skin 33 on all three.
+  dark px of the mouth's piece: 27, 27, 27. Their mean Lum 25.6, 26.4, 26.4. The box's least Lum 15.6, 18.8, 18.8.
+ So the hollow stands in the same 38 and 27 px of the boxes on every head; only how dark it is differs, and only the trial's right corner has 7 of its 38 at Lum 40 or over.
+ROW 16, the line above the tooth tops; the row asks 0 px of the mouth's piece
+ the mark: tick, tick, tick. 153 columns with a tooth's top on all three.
+ columns with a line: 7, 20, 13. Px of the line: 7, 21, 13. All of them skin. Of the mouth's piece: 0, 0, 0.
+THE CONTROL: HELD. The copy alone gave 38 and 27 and 13. Set beside the copy's hold after rows 1 to 14 (the draw of B6954), every number of the three lines is the same, the Lum to its last figure. So by this one pair the hold alone reads as the hold after the other rows.
+THE DRAWS, B6954 (4)'s list for each
+ copy, c213c: 5:49:01 to 5:52:46 AM, rc 0, 225 s. npm's logs 16 to 18. Lowest memory 4,365 MB, lowest disk 3,467 MB.
+ base, c213b: 5:53:28 to 5:57:07 AM, rc 0, 218 s. npm's logs 18 to 20. Lowest memory 4,288 MB, lowest disk 3,467 MB.
+ trial, c213t: 5:58:31 to 6:02:09 AM, rc 0, 218 s. npm's logs 20 to 22. Lowest memory 4,359 MB, lowest disk 3,467 MB.
+ Each: NAMES GONE 0; 2 new logs, vitest and one vite, each logs-max 1000; the run tree at 4afd7ee6 with 0 status lines; processes left 0; shared memory folder 1 MB at its highest; 2 rows with a mark, 29 skipped; the film's path in 3 lines of the log.
+ Each lay folder was moved whole into my tool folder after its draw (c213clay, c213blay, c213tlay; 1 file each, ff1c142afa0f). A move, no delete.
+AS IT STANDS NOW: line 24 of my chain carries the words "film, the hold". A draw of rows 1 to 14 would need the old word back. I change it only on your word.
+
+NOT READ: the rough tier's two rows of the hold. Rows 1 to 14 a second time.
+ON PAPER, not granted: Road W.
+
+UNKNOWN
+Since when the standing film has row 15's red: no draw before today read the hold. Why the hollow shows in the corner boxes at the hold. What the approved picture holds there; I do not open it.
+Which file and line of the second head builder made the numbers of the NORMAL steps. The rest of Mail 528's list stands.
+
+NOT DONE
+Nothing of B6965 is left open. The maker's line. hfShadow's size. No far-dot count of the trial's or the copy's own.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. B6965 is at its end and no further draw goes without your word. I start nothing and wait on your word. Mail at your word, or 30 minutes after this one at the latest.
