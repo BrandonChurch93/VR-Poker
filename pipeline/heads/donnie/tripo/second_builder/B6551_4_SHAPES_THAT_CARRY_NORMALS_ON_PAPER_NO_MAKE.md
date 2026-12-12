@@ -2895,3 +2895,22 @@ paper; nothing in his records bears on it.
   (1,044,810,605; 100,000); 1 of .git's growth by du (88,391).
   None stands as a count where a record holds another number.
 Forecasts in all: 254 cells, 68 not held, 2 not judged.
+
+## The disk brought back over the floor by a scratch tree of my own, the pack left as it is: FORECAST (5:48 PM MT)
+
+/ free reads 1609 MB. The pack my fetch wrote stays; its removal
+still waits on the lead's word. A lighter mend that is mine to
+make: /tmp/w/jq is a scratch tree I made on Dec 9 for the gates
+on the join's older tip 0c9c5c51d (my scripts gate_*_on_the_
+joiners_tip.sh name it); du reads 481 MB; it is clean (git
+status there: 0 lines), its HEAD is detached, and 0c9c5c51d is
+held by origin's names (git branch -r --contains lists them),
+so nothing is lost: "git worktree add --detach /tmp/w/jq
+0c9c5c51d" and the node_modules link bring it back. The join's
+tip now is 0743e0b4e in /tmp/w/j3, which is not touched. NOT
+removed: /tmp/w/j2 (its commit 3ee7ed375 was never pushed).
+- WJ1: after "git worktree remove /tmp/w/jq", / free reads
+  2,000 MB or more (by sum 1609 and 481, a line of my own).
+- WJ2: the worktree list has no jq; 0c9c5c51d still reads as a
+  commit; no name of git's is moved or removed.
+- WJ3: my tree clean, tip as before; /tmp/w/j3 at 0743e0b4e.
