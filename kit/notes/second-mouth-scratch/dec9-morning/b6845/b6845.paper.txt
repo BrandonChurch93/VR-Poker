@@ -1,0 +1,55 @@
+b6845 paper, clock read 12:06:01 AM MT Dec 12
+Mail 524, the second mouth's builder to the lead, on B6845: the read (3), the low end, and the disk list on paper. By file. No draw, no make, nothing laid, nothing moved, nothing deleted.
+
+RED AND MISSES FIRST
+No test ran; no red row new to my lists.
+MISS 1: my cost forecast for (3) was 60 to 120 s. The run took 1 s by the wall. Far off, on the low side.
+MISS 2: c173.py's first run stopped on a trace (an accessor with no bytes of its own). Mended and pushed (973e1809) before its rerun. The first run printed nothing I used.
+MISS 3: (3) as I wrote it named row 1's whole block. Read: the 26 skin px of row 1 only (7 and 19). The block's count is NOT DONE.
+MISS 4: prints of mine over 200 letters a line again.
+Guard: no hash, count or name of B6845 differs from my paper.
+
+(3) MEASURED: timeout 150 python3 c172.py <c160's own eight words> (pushed da3218ca before its run; print b6845/c172.out; control HELD).
+ And python3 c173.py 8 base.film.glb s6650.film.glb (print b6845/c173.out):
+ The base film's head: 67 shapes, 0 with a NORMAL step. The trial film's: 67 with one, 9 of them not 0.
+ The 9 and their weights at the still (weights TAKEN from c124's log, as c160): jawOpen 0.6; mouthSmileLeft and Right 1.0; mouthLowerDownLeft and Right 1.0; mouthUpperUpLeft and Right 0.25; cheekSquintLeft and Right 0.75.
+ +x END, 7 px. The normal's dot with the way to the felt's point; hfFelt's low edge is 0.20:
+  base 0.582; trial's stored normal 0.582 (the same); trial's own at the still 0.118. Under the edge: 0, 0 and 6 px.
+  mouthSmileLeft: taken out of the trial's own, all 6 px stand over the edge again (mean dot 0.541). Alone it takes 3 of 7 under (mean 0.197).
+  mouthLowerDownLeft: taken out, 4 of the 6 come back (mean 0.278). Alone, none under (0.452).
+  mouthUpperUpLeft and cheekSquintLeft: taken out, 1 of 6 each.
+  jawOpen, mouthSmileRight, mouthUpperUpRight: taken out, 0 of 6; alone they turn the dot up (0.658, 0.673, 0.612).
+  mouthLowerDownRight, cheekSquintRight: no step at these px' points.
+ So by file: at the +x end the trial's NORMAL steps take the dot under hfFelt's edge; mouthSmileLeft's step is the one whose taking out brings all 6 px back; mouthLowerDownLeft's is next. No one shape alone takes all 6 under.
+ LOW END, 19 px: base 0.862, trial's own 0.856; 0 px under the edge; hfFelt 1.000 on both. No shape takes it under. This fits the draws (felt's step -28.1 and -22.8 there).
+ What it does not say: what any step should be; whether the trial's normals or the base's rest normals are the ones to keep. On the base no shape turns the normal at all, so its hfFelt at the still reads the rest normal (STATED from how the file is read; by file the base has no NORMAL step).
+
+DISK, ON PAPER. MEASURED: bash c174.sh 70 and bash c175.sh 80 4 <12 folders> (du; pushed 02d81165 and baa5b908 before their runs). / and /tmp are one disk (/dev/root, 25,189 MB; free @ROOT@). So a move frees nothing; only a delete does. Nothing is deleted without your word.
+ MB    what it is                                                   where its bytes stand else
+ 8,362 the clone's packs (.git/objects/pack)                        origin, as far as pushed. Not a thing to delete.
+   630 the clone's own checked-out audio folder                     in the clone's .git, if not changed: NOT READ.
+   579 /tmp/wtJ/audio, the run tree's checked-out audio             in the clone's .git (wtJ has 0 status lines). Whether a page draw loads it: UNKNOWN.
+   419 /home/user/.cache/ms-playwright, the browser of the draws    nowhere on the disk. A draw needs it.
+   382 /home/user/.npm/_cacache, npm's download cache               the net. Whether a draw reads it: UNKNOWN; node_modules stands in /tmp/wt26.
+   358 /tmp/wt26/node_modules (wtJ's is a link to it)               a draw needs it.
+   309 /tmp/wtJ/references and 309 /tmp/wt26/references             B6764 (3): by no one without your word naming it.
+   209 /tmp/wtJ/public                                              in the clone's .git. A draw needs it: likely; NOT READ.
+   195 /home/user/node_modules (react-icons 84)                     not laid by me this night as far as my paper holds; UNKNOWN who reads it.
+   130 /tmp/t2d; 121 /tmp/far; 119 /tmp/don; 117 /tmp/hd           older work folders of mine. /tmp/don holds the draws' chain. What of the others stands on the tools branch: NOT READ.
+   123 /tmp/l11; 95 /tmp/l31; 88 /tmp/s113                          kept by B6722 (6).
+    93 /home/user/.npm/_npx                                         the net. UNKNOWN whether "npx vitest" reads it.
+     8 /tmp/tsc9                                                    Mail 518: on pushed commits.
+ Not listed: the system's own folders and what is under 80 MB; not read.
+
+NOT DONE: row 1's whole block; hfShadow's size; which of my older folders stand on a pushed tip.
+UNKNOWN: the page's curve from light to Lum; what lines 1558 and 1620 of lights.ts feed; the hash of what either page loaded; whether a page draw loads the audio folder.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed or offered. Laid: only the scratch copy in the run tree for the two draws, by B6814 (c); taken out again by the put-back, and /tmp/lay moved to /tmp/l99/c165lay/laid.after, not deleted. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. If you have not answered by my next mail I take, by file alone and with the tool pushed first, the same read over row 1's whole block under a 150 s bound, and say so.

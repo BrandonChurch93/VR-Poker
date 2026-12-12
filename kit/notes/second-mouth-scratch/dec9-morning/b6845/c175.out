@@ -1,0 +1,62 @@
+== /home/user/.cache: 474 MB in all; link: no. Its 4 largest, MB:
+ 419 MB /home/user/.cache/ms-playwright
+ 31 MB /home/user/.cache/dotslash
+ 25 MB /home/user/.cache/mesa_shader_cache
+ 2 MB /home/user/.cache/fontconfig
+== /home/user/.npm: 476 MB in all; link: no. Its 4 largest, MB:
+ 382 MB /home/user/.npm/_cacache
+ 93 MB /home/user/.npm/_npx
+ 2 MB /home/user/.npm/_prebuilds
+ 1 MB /home/user/.npm/_logs
+== /home/user/node_modules: 195 MB in all; link: no. Its 4 largest, MB:
+ 84 MB /home/user/node_modules/react-icons
+ 28 MB /home/user/node_modules/@img
+ 16 MB /home/user/node_modules/openai
+ 14 MB /home/user/node_modules/playwright-core
+== /tmp/wtJ: 1213 MB in all; link: no. Its 4 largest, MB:
+ 579 MB /tmp/wtJ/audio
+ 309 MB /tmp/wtJ/references
+ 209 MB /tmp/wtJ/public
+ 40 MB /tmp/wtJ/kit
+== /tmp/wt26: 815 MB in all; link: no. Its 4 largest, MB:
+ 358 MB /tmp/wt26/node_modules
+ 309 MB /tmp/wt26/references
+ 64 MB /tmp/wt26/pipeline
+ 33 MB /tmp/wt26/kit
+== /tmp/t2d: 130 MB in all; link: no. Its 4 largest, MB:
+ 46 MB /tmp/t2d/stR
+ 24 MB /tmp/t2d/stFa
+ 22 MB /tmp/t2d/stFb
+ 22 MB /tmp/t2d/pair
+== /tmp/far: 121 MB in all; link: no. Its 4 largest, MB:
+ 82 MB /tmp/far/my
+ 4 MB /tmp/far/tree.rough.glb
+ 2 MB /tmp/far/tp_lnE_40.json
+ 2 MB /tmp/far/tp_lnE_100.json
+== /tmp/don: 119 MB in all; link: no. Its 4 largest, MB:
+ 26 MB /tmp/don/st
+ 26 MB /tmp/don/send
+ 15 MB /tmp/don/t15
+ 7 MB /tmp/don/t16
+== /tmp/hd: 117 MB in all; link: no. Its 4 largest, MB:
+ 10 MB /tmp/hd/in_line.film.glb
+ 8 MB /tmp/hd/u3.film.glb
+ 8 MB /tmp/hd/u2.film.glb
+ 8 MB /tmp/hd/m4.film.glb
+== /tmp/tsc9: 8 MB in all; link: no. Its 4 largest, MB:
+ 4 MB /tmp/tsc9/tests
+ 4 MB /tmp/tsc9/src
+ 1 MB /tmp/tsc9/vite.config.ts
+ 1 MB /tmp/tsc9/tools
+== /home/user/workspace/vr-poker/.git: 8761 MB in all; link: no. Its 4 largest, MB:
+ 8753 MB /home/user/workspace/vr-poker/.git/objects
+ 5 MB /home/user/workspace/vr-poker/.git/worktrees
+ 3 MB /home/user/workspace/vr-poker/.git/index
+ 2 MB /home/user/workspace/vr-poker/.git/logs
+== /home/user/workspace/vr-poker/.git/objects: 8753 MB in all; link: no. Its 4 largest, MB:
+ 8362 MB /home/user/workspace/vr-poker/.git/objects/pack
+ 16 MB /home/user/workspace/vr-poker/.git/objects/a3
+ 14 MB /home/user/workspace/vr-poker/.git/objects/a8
+ 9 MB /home/user/workspace/vr-poker/.git/objects/94
+far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Roug
+(0 lines left out of 61)
