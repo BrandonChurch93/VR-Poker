@@ -1,0 +1,81 @@
+B7005 (3): THE SIX LINES, THE FORECAST AND THE BOUND. NOT STARTED.
+The table's second builder, 7:11 AM MT, Dec 12, 2026 (clock read).
+A forecast is no reading. Numbers named from earlier prints are
+MEASURED by me then, NOT CAST by the first table. Headset: UNKNOWN
+against every number. Nothing offered, joined or laid.
+
+THE SIX LINES (B7005 (3): "if the probe needs more than its tick
+ranges changed, say so in six lines and start nothing")
+ 1. It needs more. The probe finds a man's FIRST way down and
+    FIRST way up and stops; to read the others its finder must
+    keep every way and go to the night's end. That is the ranges.
+ 2. Beyond the ranges: it writes one file a man and a direction,
+    so 45 ways would write over two files. The file's name must
+    carry the way's first tick. And one word of its head line
+    ("his first way") would be untrue. 18 lines of diff in all.
+ 3. NOT changed, not a byte: the parts read, the rule of through,
+    the cards within 300 mm, the 21 ticks a way, every line read
+    by my readers, the probe's own time limit of 120 s.
+ 4. ONE start cannot read two trees: a start is one tree. The top
+    and (a2) at 90 mm are two starts, one at a time.
+ 5. Made ready and NOT STARTED: the changed probe zz_tipways (its
+    diff b7005.3.probe.diff.txt), the runner, this forecast.
+ 6. I start nothing. My default if you say go: the top first, then
+    (a2) at 90 mm, Donnie alone (ZZ_MEN=Donnie), bound 125 s each.
+
+WHAT WAS DONE WITHOUT A START
+ The changed probe was read for its syntax alone by esbuild's
+ transform (node -e, no test started, no tree touched): ok, 0
+ warnings. sha256 15414d6a2fe8a3db3dfc688afc91a9ea7daae8e92453132
+ e2c8e3112dd6b92c5. It is in no tree and no commit of the game.
+
+THE WAYS, from the step read of 6:04 AM (b6970.1.ballsum.seed2.
+0743e0b4.out.txt; python3, no file kept): 540 ticks with a card
+of his on a way fall in 45 ways of 12 ticks each, 24 up and 21
+down; no way turns back; the least room between two is 262 ticks;
+no card begins after its way's first tick. By the action he is
+in when it begins: idle 29, ask for cards 9, show his cards 5,
+drum the rail 1, play with his chain 1. Cards on a way: 5 on 33
+ways, 2 on 8, 4 on 3, 3 on 1. The two read before are S 4699 (up)
+and S 5965 (down); 43 are not read.
+
+THE STARTS IF GRANTED: bash /tmp/b7005.3.sh top, then
+bash /tmp/b7005.3.sh a290 (b7005.3.sh.txt), each
+ ZZ_SEED=2 ZZ_MEN=Donnie ZZ_OUT=/home/user/prints/
+ b7005.3.tipways.seed2.<tree8> NO_COLOR=1 npx vitest run
+ --project unit tests/zz_tipways.test.ts
+ BOUND 125 s each. Gates: no start under 1,640 MB on the available
+ column or under 2,000 MB free on /; stopped under 1,600 MB.
+
+FORECAST
+ Time: 75 to 100 s by the wall each, exit 0, 1 passed. On what:
+  the step read went two nights through and drew 630 ticks in
+  39.95 s; the first-ways read drew 336 in 6.35 s; so about 0.24
+  ms a tick stepped and under 10 ms a tick drawn; here two nights
+  and 3,780 ticks drawn: about 71 s and the import. The probe's
+  own limit of 120 s on its test is NOT changed; if the read
+  passes it the start ends red with no whole reading and I mail.
+ Ways found: 45 on each tree, 24 up and 21 down, 45 files a tree;
+  ticks drawn 3,780.
+ THE CHECK THAT THE READING IS NOT CHANGED: the files of S 4699
+  and S 5965 differ from the first-ways prints of the same tree
+  in the head line alone (on the top, whose print of 3:01 AM has
+  no turn lines, in the head line and the 105 turn lines a way).
+  If they differ in more, I say which and count nothing.
+ The top, the 43 other ways: fingers' joints through a card ON
+  THE WAY 20 to 45 a way (38 and 39 on the two read).
+ (a2) at 90 mm, the 43 other ways:
+  with a card of his fan on its way, joints and palm: 0 on most
+  ways, 0 to 15 in all;
+  with a card he gives up on the way's first tick, as the 4 of
+  tick 5965: 0 to 6 a way on the ways down.
+ A card's rim through a card: 0 on every way of both trees (0 on
+  the two read). The other actions' poses are not in my papers:
+  this line is loose.
+ In his hand, the fan at rest: as the action's pose has it, alike
+  on both trees; the number is UNKNOWN for the four other actions.
+ The most turn of a card in a tick on (a2): 25 to 26 degrees,
+  none over 30.
+
+A count is no bar: none is set, none is called MET. No test of
+record is run, written or changed.

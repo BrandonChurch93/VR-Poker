@@ -1,0 +1,32 @@
+107c107
+< describe("zz tip turn", () => {
+---
+> describe("zz tip ways", () => {
+129c129
+<         while (!(worldA as any).game.over && worldA.tick < CAP && found.size < MEN.length * 2) {
+---
+>         while (!(worldA as any).game.over && worldA.tick < CAP) {
+142c142,144
+<             if (w === undefined || up === w || !(up > 0 && up < 1)) continue;
+---
+>             // B7005 (3): EVERY way of the night, not the first of each direction: a way begins on the tick a card's
+>             // share leaves 0 or 1; one way a man, a direction and a tick.
+>             if (w === undefined || up === w || !(up > 0 && up < 1) || !(w <= 0 || w >= 1)) continue;
+144c146
+<             const key = `${seat} ${dir}`;
+---
+>             const key = `${seat} ${dir} ${worldA.tick}`;
+150c152
+<         lines.push(`ZZM HEAD seed ${SEEDN}, ${read.timed}; men ${MEN.join(" ")}; pass A, nothing drawn, went to tick ${worldA.tick} (the night over: ${String((worldA as any).game.over)}; cap ${CAP}); ways found ${ways.length} of ${MEN.length * 2}`);
+---
+>         lines.push(`ZZM HEAD seed ${SEEDN}, ${read.timed}; men ${MEN.join(" ")}; pass A, nothing drawn, went to tick ${worldA.tick} (the night over: ${String((worldA as any).game.over)}; cap ${CAP}); ways found ${ways.length}`);
+348c350
+<           if (T === w.first) L.push(`ZZP HEAD seed ${SEEDN}, ${read.timed}; ${w.man}, his first way ${w.dir} of the night: the world's share of ${w.card} goes ${f3(w.from)} to ${f3(w.to)} on tick ${w.S}; drawn from tick ${w.first - 63} to ${w.last}, read from ${w.first}; mm; the seat's eye ${EYE.toArray().join(" ")} m; a card's box ${size.map((s) => f3(s * 1000)).join(" x ")} mm, thin axis ${thin}; cards within ${NEAR_M * 1000} mm of ${w.man}'s left hold are read`);
+---
+>           if (T === w.first) L.push(`ZZP HEAD seed ${SEEDN}, ${read.timed}; ${w.man}, a way ${w.dir} of the night (S ${w.S}): the world's share of ${w.card} goes ${f3(w.from)} to ${f3(w.to)} on tick ${w.S}; drawn from tick ${w.first - 63} to ${w.last}, read from ${w.first}; mm; the seat's eye ${EYE.toArray().join(" ")} m; a card's box ${size.map((s) => f3(s * 1000)).join(" x ")} mm, thin axis ${thin}; cards within ${NEAR_M * 1000} mm of ${w.man}'s left hold are read`);
+445,446c447,448
+<         files.set(`${out}.${w.man.toLowerCase()}.${w.dir}.out.txt`, L);
+<         lines.push(`ZZM FILE ${w.man} ${w.dir}: ${L.length} lines`);
+---
+>         files.set(`${out}.${w.man.toLowerCase()}.${w.dir}.S${w.S}.out.txt`, L);
+>         lines.push(`ZZM FILE ${w.man} ${w.dir} S ${w.S}: ${L.length} lines`);
