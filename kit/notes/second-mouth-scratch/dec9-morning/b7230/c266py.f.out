@@ -1,0 +1,14 @@
+c266.py: what @331-339, context 0; files named fit_mouth.py found under /home/user/workspace/vr-poker/pipeline/mouth/fit/donnie.json: 1
+FILE /home/user/workspace/vr-poker/pipeline/mouth/fit/donnie.json: 347 lines, sha256 517a07102dd1
+     331:   "film": [
+     332:    {
+     333:     "turnFrom": 0.495,
+     334:     "turnTo": 0.52,
+     335:     "mm": 2.0
+     336:    }
+     337:   ]
+     338:  },
+     339:  "edgeBackNote": "B3954 (2), Dec 8, 2026: on film the piece's band from the lips' edge to ring 1 stood before the skin at his right corner in the far frame with his lips nearly shut (triangle 22268 at tick 125 of E3.04, skin 0.7 t
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read by file only. Nothing started, nothing loaded, nothing changed, nothing deleted. It names no value and calls nothing MET.
+(0 lines left out of 13; limit 20; the whole print in /tmp/l99/c266py.a5ef41.full.txt)

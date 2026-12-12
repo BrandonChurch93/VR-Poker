@@ -1,0 +1,20 @@
+c270.py: label c270a. THE COPY /tmp/a7191/VR Poker - R4 F3 - 2400x1792.png: sha256 0fdc9fa0c9c6 (as c258.py wrote it and the MANIFEST then said: True). The folder references/approved not opened.
+THE CHECK'S RULE: cx = round(x), cy = round(y) of the landmark's px; right box x cx-6 to cx+3, left box x cx-3 to cx+6, both y cy-1 to cy+4: 10 by 6 px; dark is Lum under 40. At the seat the landmarks stand 150.0 px apart.
+LANDMARK BY the opening's tip by px under Lum 25: on F3 at its own size left 1725.0, 505.5, right 1869.0, 496.5 (2 and 2 px in the tip's column); 144.0 px apart; brought to 150.0 by the factor 1.0417.
+   the right box (landmark at px 322, 121 of the brought cut): under Lum 40 56 of 60, darkest 12.8; the landmark moved by up to 3 px each way (49 places): least 21, middle 46, most 60; places that read 0: 0.
+   the left box (landmark at px 172, 131 of the brought cut): under Lum 40 38 of 60, darkest 11.0; the landmark moved by up to 3 px each way (49 places): least 10, middle 38, most 50; places that read 0: 0.
+   SO BY THIS LANDMARK F3 reads right 56, left 38 by the check's own box and dark rule. The seat's standing film reads 38 and 27; limit 0.
+LANDMARK BY the opening's tip by px under Lum 40: on F3 at its own size left 1701.0, 499.6, right 1889.0, 489.5 (14 and 2 px in the tip's column); 188.0 px apart; brought to 150.0 by the factor 0.7979.
+   the right box (landmark at px 263, 87 of the brought cut): under Lum 40 2 of 60, darkest 35.1; the landmark moved by up to 3 px each way (49 places): least 0, middle 2, most 2; places that read 0: 14.
+   the left box (landmark at px 113, 95 of the brought cut): under Lum 40 14 of 60, darkest 31.3; the landmark moved by up to 3 px each way (49 places): least 10, middle 13, most 14; places that read 0: 0.
+   SO BY THIS LANDMARK F3 reads right 2, left 14 by the check's own box and dark rule. The seat's standing film reads 38 and 27; limit 0.
+LANDMARK BY the opening's tip by px under Lum 60: on F3 at its own size left 1700.0, 499.1, right 1899.0, 499.0 (31 and 32 px in the tip's column); 199.0 px apart; brought to 150.0 by the factor 0.7538.
+   the right box (landmark at px 256, 90 of the brought cut): under Lum 40 0 of 60, darkest 46.2; the landmark moved by up to 3 px each way (49 places): least 0, middle 0, most 0; places that read 0: 49.
+   the left box (landmark at px 106, 90 of the brought cut): under Lum 40 18 of 60, darkest 27.4; the landmark moved by up to 3 px each way (49 places): least 11, middle 17, most 20; places that read 0: 0.
+   SO BY THIS LANDMARK F3 reads right 0, left 18 by the check's own box and dark rule. The seat's standing film reads 38 and 27; limit 0.
+LANDMARK BY the middles of the lead's corner boxes (no landmark of the mouth): on F3 at its own size left 1720.0, 510.0, right 1880.0, 505.0 (none); 160.0 px apart; brought to 150.0 by the factor 0.9375.
+   the right box (landmark at px 300, 117 of the brought cut): under Lum 40 8 of 60, darkest 31.7; the landmark moved by up to 3 px each way (49 places): least 0, middle 8, most 37; places that read 0: 8.
+   the left box (landmark at px 150, 122 of the brought cut): under Lum 40 0 of 60, darkest 50.0; the landmark moved by up to 3 px each way (49 places): least 0, middle 1, most 23; places that read 0: 24.
+   SO BY THIS LANDMARK F3 reads right 8, left 0 by the check's own box and dark rule. The seat's standing film reads 38 and 27; limit 0.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read only. The /tmp copy alone; no picture written, drawn, sent or attached. Nothing deleted. No test, no bar, no list changes. It calls nothing MET.

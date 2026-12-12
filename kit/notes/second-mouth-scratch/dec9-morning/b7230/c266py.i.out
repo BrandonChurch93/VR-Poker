@@ -1,0 +1,31 @@
+c266.py: what @1012-1037, context 0; files named fit_mouth.py found under /home/user/workspace/vr-poker/tests/world.donnie.mouthpage.test.ts: 1
+FILE /home/user/workspace/vr-poker/tests/world.donnie.mouthpage.test.ts: 1128 lines, sha256 c030376fbaa1
+    1012:           const infl: number[] = real[meshes.indexOf(hd)] ?? [];
+    1013:           const key = (i: number): string => `${Math.round(pos.getX(i) * 1e5)},${Math.round(pos.getY(i) * 1e5)},${Math.round(pos.getZ(i) * 1e5)}`;
+    1014:           const pieceAt = new Set<string>();
+    1015:           for (let i = 0; i < pos.count; i++) if (Math.round(prt.getX(i)) > 0) pieceAt.add(key(i));
+    1016:           let ia = -1, ib = -1;
+    1017:           for (let i = 0; i < pos.count; i++) {
+    1018:             if (Math.round(prt.getX(i)) !== 0 || !pieceAt.has(key(i))) continue;
+    1019:             loopPoints++;
+    1020:             if (ia < 0 || pos.getX(i) < pos.getX(ia)) ia = i;
+    1021:             if (ib < 0 || pos.getX(i) > pos.getX(ib)) ib = i;
+    1022:           }
+    1023:           if (loopPoints < 8) throw new Error(`the loop where the lips' skin ends holds ${loopPoints} points`);
+    1024:           const sub = (p: number[], q: number[]): number[] => [p[0]! - q[0]!, p[1]! - q[1]!, p[2]! - q[2]!];
+    1025:           const dot = (p: number[], q: number[]): number => p[0]! * q[0]! + p[1]! * q[1]! + p[2]! * q[2]!;
+    1026:           const cross = (p: number[], q: number[]): number[] => [p[1]! * q[2]! - p[2]! * q[1]!, p[2]! * q[0]! - p[0]! * q[2]!, p[0]! * q[1]! - p[1]! * q[0]!];
+    1027:           const unit = (p: number[]): number[] => { const l = Math.hypot(p[0]!, p[1]!, p[2]!); return [p[0]! / l, p[1]! / l, p[2]! / l]; };
+    1028:           const f = unit(sub(a.aim, a.eye)), r = unit(cross(f, [0, 1, 0])), u = cross(r, f), t = Math.tan((a.fov * Math.PI) / 360);
+    1029:           const put = (i: number): { point: number; x: number; y: number } => {
+    1030:             let x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+    1031:             for (let k = 0; k < mp.length; k++) {
+    1032:               const wk = infl[k] ?? 0; if (!wk) continue;
+    1033:               const q = mp[k];
+    1034:               x += wk * (rel ? q.getX(i) : q.getX(i) - pos.getX(i)); y += wk * (rel ? q.getY(i) : q.getY(i) - pos.getY(i)); z += wk * (rel ? q.getZ(i) : q.getZ(i) - pos.getZ(i));
+    1035:             }
+    1036:             const v = new T.Vector3(x, y, z).applyMatrix4(hd.matrixWorld);
+    1037:             const d = sub([v.x, v.y, v.z], a.eye), zz = dot(d, f);
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read by file only. Nothing started, nothing loaded, nothing changed, nothing deleted. It names no value and calls nothing MET.
+(0 lines left out of 30; limit 50; the whole print in /tmp/l99/c266py.883357.full.txt)

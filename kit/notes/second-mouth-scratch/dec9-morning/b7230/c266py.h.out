@@ -1,0 +1,40 @@
+c266.py: what @1038-1072, context 0; files named fit_mouth.py found under /home/user/workspace/vr-poker/tests/world.donnie.mouthpage.test.ts: 1
+FILE /home/user/workspace/vr-poker/tests/world.donnie.mouthpage.test.ts: 1128 lines, sha256 c030376fbaa1
+    1038:             return { point: i, x: ((dot(d, r) / zz / (t * a.W / a.H) + 1) / 2) * a.W, y: ((1 - dot(d, u) / zz / t) / 2) * a.H };
+    1039:           };
+    1040:           corners = [put(ib), put(ia)];
+    1041:           // the parts' picture, as (8) draws it
+    1042:           mount.traverse((o: any) => { if (o.isMesh && o.material) swapped.push([o, o.material]); });
+    1043:           const dressed: [any, any][] = [];
+    1044:           for (const [o, was] of swapped) {
+    1045:             const marks = o.name === "head" ? o.geometry.attributes._part : undefined;
+    1046:             const up = o.name === "teeth_upper" || o.parent?.name === "teeth_upper", low = o.name === "teeth_lower" || o.parent?.name === "teeth_lower";
+    1047:             if (marks) {
+    1048:               const col = new Float32Array(marks.count * 3);
+    1049:               for (let i = 0; i < marks.count; i++) { const q = Math.round(marks.getX(i)); col.set(q === 0 ? [1, 1, 1] : q === 3 ? [1, 0, 0] : q === 4 ? [0, 1, 0] : q === 5 ? [0, 0, 1] : q === 1 ? [1, 1, 0] : [0, 1, 1], i * 3); }
+    1050:               dressed.push([o, o.geometry.attributes.color]);
+    1051:               o.geometry.setAttribute("color", new T.BufferAttribute(col, 3));
+    1052:             }
+    1053:             const flat = (mat: any): any => new T.MeshBasicMaterial({ color: marks ? 0xffffff : up ? 0xffff00 : low ? 0x00ffff : 0xff00ff, vertexColors: !!marks, side: mat.side, toneMapped: false });
+    1054:             o.material = Array.isArray(was) ? was.map(flat) : flat(was);
+    1055:           }
+    1056:           try { parts = await pixels(api.still("eyes")); } finally { for (const [o, c] of dressed) { if (c) o.geometry.setAttribute("color", c); else o.geometry.deleteAttribute("color"); } }
+    1057:         } finally {
+    1058:           for (const [o, mat] of swapped) o.material = mat;
+    1059:           meshes.forEach((o, i) => { o.morphTargetInfluences = real[i]; for (let k = 0; k < kept[i]!.length; k++) o.morphTargetInfluences[k] = kept[i]![k]; });
+    1060:         }
+    1061:         const lum = (x: number, y: number): number => { const i = (y * a.W + x) * 4; return 0.2126 * lit[i]! + 0.7152 * lit[i + 1]! + 0.0722 * lit[i + 2]!; };
+    1062:         const partAt = (x: number, y: number): number => { const i = (y * a.W + x) * 4; return (parts[i]! > 127 ? 4 : 0) + (parts[i + 1]! > 127 ? 2 : 0) + (parts[i + 2]! > 127 ? 1 : 0); };
+    1063:         const piece = (k: number): boolean => k === 1 || k === 2 || k === 3 || k === 4 || k === 6;
+    1064:         const pits: Pit[] = corners.map((c, n) => {
+    1065:           const cx = Math.round(c.x), cy = Math.round(c.y), x0 = cx + (n === 0 ? -6 : -3), x1 = cx + (n === 0 ? 3 : 6), y0 = cy - 1, y1 = cy + 4;
+    1066:           const by = new Array<number>(8).fill(0), darkBy = new Array<number>(8).fill(0); let least = 255, sum = 0, darkPiece = 0;
+    1067:           for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+    1068:             const k = partAt(x, y), L = lum(x, y); by[k]!++; least = Math.min(least, L);
+    1069:             if (L < a.dark) { darkBy[k]!++; if (piece(k)) { darkPiece++; sum += L; } }
+    1070:           }
+    1071:           return { side: n === 0 ? "the picture's right" : "the picture's left", point: c.point, at: [+c.x.toFixed(1), +c.y.toFixed(1)], box: [x0, y0, x1, y1], by, darkBy, darkPiece, leastLum: +least.toFixed(1), lumOfDarkPiece: da
+    1072:         });
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read by file only. Nothing started, nothing loaded, nothing changed, nothing deleted. It names no value and calls nothing MET.
+(0 lines left out of 39; limit 50; the whole print in /tmp/l99/c266py.419a94.full.txt)
