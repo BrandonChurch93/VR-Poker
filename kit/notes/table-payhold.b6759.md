@@ -571,3 +571,27 @@ Time by sum: the OVER line of seed 2 was not in the print at 11:09:41 PM and was
 2's 71,492 ticks took about 90 s from the start, about 1.3 ms a tick. Seed 1987 is 122,309 ticks (today's):
 about 155 s more, so its row would end about 245 s after the start. Seed 3 ended at 102,170 on an older
 print: about 130 s more. The whole file about 375 s by this sum. Each row's own limit in the file is 600 s.
+
+## 23. B6826's line, BY FILE, no run: a held payment whose paying action never begins (trial 993a2475)
+
+Two ways out, by src/scenes/table/index.ts lines 108 to 133 and handsteps.ts lines 406 to 438.
+(a) The game says something first. Any of: another move or ante of his, keys matched, stacks returned (to
+    any seat), the pot pushed, the hand ended, a deal started. Then `payNow` pushes the held payment on that
+    tick as a payment was pushed before the trial, but for the pick: stacks at rest on his piles and drawn
+    where the world has them go first, then the highest. In the men's builder's made hand (top-up and bet
+    of 2 on one tick, stacks returned 8 ticks after) this is the way out, on the 8th tick, not the 120th:
+    by sum no top-up stack is at rest yet then (the first lands 31 ticks after the top-up's tick), so the 2
+    are older stacks of his if 2 rest on his piles, else top-up stacks on their way or at his hand's point,
+    as before the trial. On the same tick the take-back is started from the pot.
+(b) Nothing is said for 120 ticks. Then `payWaiting` pushes it. By sum all 20 top-up stacks are at rest by
+    then (the last starts 77 ticks after the top-up's tick and goes 30), so the stacks are the highest at
+    rest on his piles.
+Either way the stamp has no action written on that tick (`stampActionNow` is called only when his paying
+action had begun). `stampMen` then waits 4 ticks at the most for him to begin an action and writes the one
+he is doing then, whatever it is: on the base form "top up", "take stacks back" or his idle. The stack is
+drawn where it lay until that is written. What is drawn after is the men's reach's reading of that action
+for a push: NOT READ by me.
+MISS in section 4 of this paper: I wrote "with no hand at it, from stacks at rest on his pile and not from
+the stand-in point". By file the stamp is not written alone (that is only for a gather and a pot), and the
+stacks are from rest only where enough rest: so on way (a) at 8 ticks neither half holds as I wrote it.
+Not run. No night with that all in is read on the trial.
