@@ -4211,6 +4211,81 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   join's face on either head. Why: NOT READ. No cause supposed.
   Nothing MET; no set picked or offered.
 - Tally: 766 cells, 175 not held, 5 not judged.
+219. Added 8:28 AM MT Dec 12: read OK (run 8:28 AM by its log;
+  forecast 54f2c04d8 pushed first).
+  By sum at the same 8 FACES OF THE JOIN'S LIVE LAUGH for Donnie as
+  read OI (hold h and jaw-and-pulse j, each of 0, 0.5, 1, not both
+  nought), NOT FITTED, NO head file made, NO draw (read OI's
+  reader b5ad99a7c, unchanged, given another --face; two records
+  b6437/b6945_the_off_at_8_faces_of_the_joins_live_laugh_hold_and_
+  pulse_at_0_0.5_and_1_under_rows_scaled_rows_made_and_rows_that_
+  share_out_the_remainder_of_the_joins_laugh_at_hold_1_jaw_1_two_
+  ways_a_row_on_every_shape_{film_ecafd11e,rough_0ede6f9a}_join_
+  0743e0b4e.json). ONE start, inside its bound of 10 minutes
+  (under 1 by its log); disk / at its start 2,968 MB. Heads read
+  back: ecafd11e 0ede6f9a 13409779. Its log of errors is empty. No
+  frame of any file was read. What values ls.hold and ls.jaw take
+  on the page, and what else the page lays, NOT READ.
+  The rows that share a remainder are here fitted to THE JOIN'S
+  LAUGH AT h 1, j 1 (jawOpen 0.6, mouthUpperUp 0.25, mouthSmile 1,
+  cheekSquint 0.75, mouthLowerDown 1, the three brows); in read OI
+  they were fitted to the face of jawOpen 0.5, no mouthUpperUp.
+  The remainder is shared at 798 of film's 799 points, 442 of
+  rough's 444.
+  Film ecafd11e, TIER film, the lips' box, 799 points at each
+  face; mean off (in 100 over 20 degrees): SCALED; shared by size;
+  shared evenly (no rows and MADE are read OI's, the same to the
+  digit):
+  - h 0, j 0.5: 3.09 (1.6); 3.43 (1.1); 3.39 (1.4).
+  - h 0, j 1: 6.08 (3.8); 5.17 (2.8); 5.06 (2.3).
+  - h 0.5, j 0: 3.11 (1.5); 4.22 (2.9); 4.32 (3.1).
+  - h 0.5, j 0.5: 6.02 (5.4); 4.41 (2.9); 4.41 (2.9).
+  - h 0.5, j 1: 9.9 (9.3); 4.18 (3.0); 4.13 (2.9).
+  - h 1, j 0: 5.39 (4.8); 5.1 (2.0); 5.29 (2.1).
+  - h 1, j 0.5: 8.92 (10.5); 3.24 (1.1); 3.34 (1.3).
+  - h 1, j 1 (the face the rows are fitted to): 13.73 (17.5); 0.01
+    (0.0); 0.01 (0.0); largest 4.3. No rows 28.0 (62.7).
+  Rough 0ede6f9a, TIER rough, the lips' box, 444 points at each
+  face:
+  - h 0, j 0.5: 4.59 (3.4); 5.4 (5.9); 5.24 (4.7).
+  - h 0, j 1: 6.96 (7.0); 6.56 (5.9); 5.97 (4.5).
+  - h 0.5, j 0: 4.52 (4.1); 7.29 (7.9); 7.36 (7.7).
+  - h 0.5, j 0.5: 8.38 (10.4); 6.56 (6.1); 6.56 (6.1).
+  - h 0.5, j 1: 13.63 (21.8); 5.82 (5.6); 5.75 (5.0).
+  - h 1, j 0: 9.44 (10.1); 12.25 (12.4); 12.43 (12.4).
+  - h 1, j 0.5: 14.16 (17.8); 6.54 (6.3); 6.56 (4.1).
+  - h 1, j 1 (the face the rows are fitted to): 19.98 (28.6); 0.02
+    (0.0); 0.02 (0.0); largest 4.8. No rows 32.77 (69.6).
+  OK1 HELD (799; 28.0; 13.73; 444; 32.77; 19.98). OK2 HELD (0.01;
+  0.02). OK3 FELL (5.1 under 5.39). OK4 FELL (over SCALED at 2 of
+  the 7: h 0, j 0.5; h 0.5, j 0). OK5 FELL (the largest of the 7
+  is 5.17, under 5.72). OK6 HELD (12.25 over 9.44).
+  So by sum alone: (1) on film, rows fitted to the join's laugh at
+  both 1 read 0.01 there and 3.24 to 5.17 by size at the 7 other
+  faces (SCALED 3.09 to 9.9); in 100 over 20 degrees they read 0.0
+  to 3.0 at all 8 (SCALED 1.5 to 17.5). The mean is over 5 at two
+  of the 8 by size (5.17 at h 0, j 1; 5.1 at h 1, j 0) and at two
+  evenly (5.06; 5.29). (2) They read over SCALED's mean at 2 of
+  the 7 on film (h 0, j 0.5; h 0.5, j 0), at 3 of the 7 on rough
+  (those two and h 1, j 0: 12.25 against 9.44). (3) Beside read
+  OI's rows (fitted to the jawOpen 0.5 face) on film by size: h 1,
+  j 1: 0.01 against 5.35; h 1, j 0.5: 3.24 against 5.3; h 1, j 0:
+  5.1 against 5.72; h 0, j 1: 5.17 against 4.78; h 0.5, j 0: 4.22
+  against 4.14. (4) I guessed these rows would read worse away
+  from their face than read OI's did; on film three guesses fell.
+  These are 8 faces of two mixes, not the frames the page lays:
+  read OH (the sound and cue files' frames, rows fitted to the
+  jawOpen 0.5 face) read such rows over SCALED; no frame was read
+  here. These are sums of no file; they turn no part of the row
+  B2266 (5); which face that row means is the lead's.
+  Sums in memory; no file holds them; nothing here is a fit of a
+  head, a draw or a px; no plan of a mend; no weight, row, way,
+  face or set is picked or offered.
+  Read against his records: none holds rows that share a remainder
+  (sought before the forecast: rg for shape_normals.py in json
+  outside my folder, 2 files of his, neither). Why: NOT READ. No
+  cause supposed. Nothing MET; no set picked or offered.
+- Tally: 772 cells, 178 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 

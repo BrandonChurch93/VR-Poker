@@ -3373,3 +3373,13 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   faces by file). Next mail 8:52 AM. No start is running. Last
   item 218; next 219; next read OK. Tally 766 cells, 175 not
   held, 5 not judged.
+
+## Note of 8:28 AM MT Dec 12
+
+- Read OK written (item 219): read OI's reader unchanged, rows
+  fitted to the join's laugh at both 1; the same 8 faces. Film
+  by size 0.01 at its face, 3.24 to 5.17 at the 7 others, 0.0 to
+  3.0 in 100 over 20 at all 8; over 5 by mean at two (h 0, j 1;
+  h 1, j 0). Rough h 1, j 0: 12.25 against SCALED 9.44. OK3,
+  OK4, OK5 fell. Tally 772 cells, 178 not held, 5 not judged.
+  NOT YET MAILED at this note. Next item 220; next read OL.
