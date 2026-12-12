@@ -1,0 +1,84 @@
+{
+ "tool": "every_frame_that_moves_the_box_by_sum_for_two_sets_of_rows_point_beside_point.py",
+ "firstLine": "A SUM IN MEMORY; no head file made; it calls nothing MET",
+ "root": "/tmp/w/j3",
+ "head": "donnie-head.film.glb",
+ "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "jawScale": 0.62,
+ "lineFilesRead": 170,
+ "framesRead": 29607,
+ "curvesNamedThatAreNoShapeOfTheFile": [],
+ "rowsFirst": [
+  "jawOpen",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "cheekSquintLeft",
+  "cheekSquintRight",
+  "mouthLowerDownLeft",
+  "mouthLowerDownRight",
+  "mouthUpperUpLeft",
+  "mouthUpperUpRight"
+ ],
+ "rowsSecond": [
+  "jawOpen",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "cheekSquintLeft",
+  "cheekSquintRight",
+  "mouthLowerDownLeft",
+  "mouthLowerDownRight",
+  "mouthUpperUpLeft",
+  "mouthUpperUpRight",
+  "mouthFrownLeft",
+  "mouthFrownRight"
+ ],
+ "pointsGivenARowInMemoryByShape": {
+  "cheekSquintLeft": 1530,
+  "cheekSquintRight": 1570,
+  "jawOpen": 3211,
+  "mouthFrownLeft": 879,
+  "mouthFrownRight": 930,
+  "mouthLowerDownLeft": 342,
+  "mouthLowerDownRight": 369,
+  "mouthSmileLeft": 1737,
+  "mouthSmileRight": 1607,
+  "mouthUpperUpLeft": 1192,
+  "mouthUpperUpRight": 1169
+ },
+ "framesThatMoveTheBox": 29126,
+ "differentFacesRead": 24373,
+ "sumOver10": {
+  "noRows": 7959024,
+  "first": 6543011,
+  "second": 6516355
+ },
+ "sumFurtherOffThanWithNoRowsByOver10Deg": {
+  "first": 147399,
+  "second": 334404,
+  "underBoth": 144335
+ },
+ "framesWith15OrMoreFurtherOff": {
+  "first": 4494,
+  "second": 6706
+ },
+ "framesWith1OrMoreFurtherOff": {
+  "first": 8519,
+  "second": 14485
+ },
+ "framesWhereTheSecondHoldsFewerFurtherOffThanTheFirst": 276,
+ "framesWhereTheTwoHoldTheSame": 22652,
+ "framesWhereTheSecondHoldsMore": 6198,
+ "framesWhereTheSecondsCountOver10IsUnderTheFirsts": 4774,
+ "framesWhereTheSecondsCountOver10IsOverTheFirsts": 4067,
+ "greatestFurtherOffInAFrame": {
+  "first": 108,
+  "second": 178
+ },
+ "notApplied": "beat floor, caps, eases and the adds of rest that the page lays on a spoken frame"
+}

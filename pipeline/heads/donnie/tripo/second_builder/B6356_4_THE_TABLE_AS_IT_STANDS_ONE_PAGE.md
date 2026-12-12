@@ -1461,6 +1461,18 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   viseme are NOT READ so. Why: NOT READ. Nothing MET.
 - Tally: 458 cells, 108 not held, 4 not judged.
 
+133. Added 10:40 PM MT: LX read by sum over every frame that moves the
+  box, NO head file made (new reader d5e955378; record b6437/b6776_
+  by_sum_every_frame_the_nine_against_the_nine_and_the_frown_
+  pair...json): LX1, LX3 held; LX2 FELL. Further-off point-frames:
+  the nine 147,399 (as the scratch read); the nine and the frown
+  pair 334,404. Frames of 15 or more: 4,494 and 6,706. Points over
+  10 summed: 6,543,011 and 6,516,355. Why: NOT READ. Nothing MET.
+- Tally: 461 cells, 109 not held, 4 not judged.
+- B6809 (the lead's guard, 10:38 PM): no ruling written after
+  10:19 PM has reached me; B6776 (10:01 PM) is the last. My papers
+  stand as they are.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

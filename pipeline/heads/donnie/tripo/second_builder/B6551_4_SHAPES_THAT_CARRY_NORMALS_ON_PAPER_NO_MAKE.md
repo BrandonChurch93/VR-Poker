@@ -6856,3 +6856,37 @@ frown_pair_film_ecafd11e_join_0743e0b4e.json.
   15 or more are under 4,494.
 - LX3 (a GUESS): with the frown pair given rows too the sum over 10
   is under 6,543,011.
+
+### Read LX, run 10:32 to 10:39 PM MT, written 10:40 PM MT
+
+MEASURED by my new reader by sum (d5e955378, committed before the
+run) on film ecafd11e, TIER film, NOT FITTED, over join 0743e0b4e's
+line files; record b6437/b6776_by_sum_every_frame_the_nine_against_
+the_nine_and_the_frown_pair_film_ecafd11e_join_0743e0b4e.json.
+Heads read back: ecafd11e, 0ede6f9a, scratch 13409779. NO head file
+made; no draw. Read against his records in this: the sum copies his
+shape_normals.py's lines; none of his records names these frames.
+
+The 29,126 frames that move the lips' box (24,373 different faces),
+summed over the frames:
+
+| rows given in memory | points over 10 | further off than with no rows by over 10 | frames of 15 or more further off | frames of 1 or more | most in a frame |
+|---|---|---|---|---|---|
+| none | 7,959,024 | - | - | - | - |
+| the nine of the scratch | 6,543,011 | 147,399 | 4,494 | 8,519 | 108 |
+| the nine and the frown pair | 6,516,355 | 334,404 | 6,706 | 14,485 | 178 |
+
+- LX1 HELD (a CHECK): 29,126; 7,959,024; 6,543,011; 4,494: the sum
+  with the nine reads as the scratch read (147,399 too).
+- LX2 FELL (a GUESS): with the frown pair given rows too the frames
+  of 15 or more are 6,706, not under 4,494.
+- LX3 HELD (a GUESS): the sum over 10 is 6,516,355, under 6,543,011.
+- Further off under both sets: 144,335 point-frames.
+- By frame, the second set against the first: fewer further off in
+  276 frames, the same in 22,652, more in 6,198. Its count over 10
+  is under the first's in 4,774 frames and over it in 4,067.
+- So, on paper: rows on the frown pair lower the further-off count
+  in the frames with the smile on and no viseme (read LW: 6,038 to
+  3,935) and raise it over every frame (147,399 to 334,404). Why:
+  NOT READ. No cause supposed. Nothing is offered by this.
+- Tally: 461 cells, 109 not held, 4 not judged.
