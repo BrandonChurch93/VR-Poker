@@ -1,0 +1,49 @@
+join1_rest_paper.txt -- ON PAPER, after the step reading (print 090a3eea): what the 21 rays at REST leave open, the one sum that
+would close it, and what leaving more triangles would cost. By /root/vince_head_second; written after the clock read 9:46:58 PM MT,
+Friday December 11 (root free 2,193 MB, /dev/shm 3,725 MB, memory 6,949 MB free, read in the same command). NOTHING IS RUN, MADE OR
+DRAWN BY THIS PAPER and no tool exists for it. No bar is set here; nothing is called MET. Nothing is offered, placed or laid.
+
+1. WHAT IS MEASURED (the print 090a3eea; the second trial film file, the seven left, blob 44e38c72, in /dev/shm, in no commit)
+ On the top light's 5,742 rays, the nearest back face of "head" stands where it stood in eight of the nine poses (0 rays further
+ back, 0 nearer). At (6) REST, the kept seat rest's own weights and world, it stands FURTHER BACK on 21 rays: middle 17.91 mm,
+ greatest 18.63 mm; on all 21 the standing nearest was a joining triangle (one of the 80 written with no area). Nearer: 0 rays.
+ A back face on the standing list and none on the made list: 0 rays in every pose.
+
+2. WHAT THAT LEAVES OPEN (UNKNOWN, by name)
+ (a) which of the 80 stood nearest on the 21 rays, and what the back face behind is (its part);
+ (b) whether anything that is lit by the drawer lies BETWEEN the two back faces on those rays (up to 18.63 mm deep): a face of
+     "head" of any facing, or a face of another mesh of the file (eyeballs, teeth, toothpick), or of the body. Of the top light's shade by "head", only such a face can
+     change its px. Read today in the export /tmp/vh/tip (rg and sed, before this paper was pushed): three 0.185.0,
+     src/renderers/webgl/WebGLShadowMap.js line 51 (the map's side for a FrontSide material is BackSide) and line 477 (used when
+     the material names no shadowSide and the map is not VSM); src/capture/api.ts line 180 sets PCFShadowMap; rg finds no
+     shadowSide and no side set in src/faces or src/capture (other folders not read here). If so, back faces fill the map, and, leaving
+     the map's bias and the size of its texel aside (not read here), a point is in the top light's shade when it lies behind the
+     nearest back face. A point between the two back faces is in shade on the standing file and in the light on the made file. A
+     point before the first or behind the second is the same on both.
+ (c) the lamp's rays, and every pose and tick outside the nine.
+
+3. THE ONE SUM THAT WOULD CLOSE (a) AND, FOR THE FILE'S OWN MESHES, (b)  -- described and costed, NOT ASKED TO RUN HERE
+ A reading tool alone, no make, the step tool's rays and controls copied (the control of the standing file against itself first).
+ For each of the nine poses, on each ray that steps: the triangle of the 80 that stood nearest, by number; the part of the back
+ face behind it; and every face, of ANY FACING, that the ray crosses between the two, of "head" and of each other mesh of the film
+ file that the loader gives (each named; a mesh the loader does not give is said NOT READ). Printed: the triangles of the 80 so
+ named (THE SECOND LIST), and the count of rays with a face between, by mesh and part.
+ Cost: one process through the guard, its own alarm at 60 s; by the step run (24.1 s, 167 MB) under 40 s and under 600 MB; root 0
+ MB; /dev/shm under 1 MB. The body, the collar, the jacket and the lamp are not in the file and stay UNKNOWN by it.
+ Forecast, written now: THE SECOND LIST holds 1 to 6 of the 80; at REST the back face behind is hidden skin or mouth_interior; rays
+ with a face of "head" between the two: 0 to 21. I do not forecast the other meshes; I have no reading of where they lie.
+
+4. WHAT LEAVING THE SECOND LIST TOO WOULD COST (forecast, no make)
+ Bytes: 0 added; length 9,989,532 B; the spare stays 10,468 B (the index is rewritten in place, as in both makes).
+ Index entries that differ from the standing file: 80 less the count of THE SECOND LIST.
+ The aim: on the standing file the joining triangles FIRST BY THE WORD at the seat are 37954, 39195 and 40019 (0.25, 0.06, 0.19 px2
+ in cells (3), (4), (5); the third sum's print 8579cd84). If none of the three is in THE SECOND LIST the aim gives back 0.00 px2 at
+ those samples; if all three are, it gives back all of it: 0.25, 0.06, 0.19 px2. On the standing file a joining triangle NEAREST the eye is 0.00 px2 in all six cells (the make print 22be3e16), so NEAREST stays 0.00 px2 either way
+ for those three; a triangle left with area can also come first at other samples, which only the make's own sums would print.
+ The light: with THE SECOND LIST left, the nearest back face stands as on the standing file on all rays of the nine poses; that
+ would be the sum said again, as with the seven.
+
+5. WHAT A DRAW OF THE SECOND TRIAL FILE WOULD AND WOULD NOT SHOW
+ The draw allowed in B6761 (2) is of the laugh at ticks 18, 60, 70. By the step reading those three have 0 rays that step. It
+ would show whether the jacket's px stand as in the fourth draw (the paper join1_draw5_paper.txt, 5f926e19, has its words and
+ forecast). It would NOT show REST. I have not drawn it: step fell outside my forecast (P4), and B6761 (2) says draw nothing then.
