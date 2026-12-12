@@ -1,0 +1,48 @@
+B7114 (1): THE FAN STEPS FILE ALONE ON (a4) 0ec9a052, ONE START
+The table's second builder, 11:41 AM MT, Dec 12, 2026 (clock read).
+MEASURED by me unless marked; NOT CAST by the first table.
+Headset: UNKNOWN against every number.
+
+COMMAND  bash /tmp/b7114.sh fansteps   (runner b7114.sh.txt)
+ NO_COLOR=1 npx vitest run --project unit --reporter=verbose
+ tests/table.fansteps.test.ts     on a detached 0ec9a052
+PRINT    b7114.1.fansteps.0ec9a052.raw.txt
+START 11:36:06 AM, available 7,157 MB (the available column),
+ 9,421 MB free on /. END 11:40:55 AM, 289 s by the wall (vitest
+ 287.64 s; bound 362 s, not reached). Least available 6,648 MB,
+ after 7,159 MB; 9,433 MB free on / after.
+EXIT 0. Test Files 1 passed (1). Tests 6 passed (6).
+
+FORECAST (10347f05, b7114.1.forecast.txt) against the print
+ EXIT 0, 6 passed (6)                       HELD
+ 280 to 310 s                               HELD  289 s
+ least available 6,450 to 6,750 MB          HELD  6,648 MB
+ steps over 60 mm 0, largest 57.9 mm at
+  tick 61703, card.30                       HELD  the same
+ a card that left a hand with its way
+  still on it, over 30 degrees 0 of 873,
+  0 of 818, 0 of 738                        HELD  the same
+ the most of it 25.0 to 29.5 degrees, a
+  card of Donnie's                          HELD  29.2 degrees,
+  tick 12149, card.15, Donnie, "ask for cards"
+ a card's turn on a way, the most 26.0      HELD  26.0, tick
+  15026, card.40, Vince
+ largest difference of a matrix's number 0  HELD  0 on all 6
+No forecast fell.
+
+WHAT (a4) MOVED IN THIS FILE'S PRINT, against the same file on
+(a2) at 90 mm (b6970.3.fansteps.0e336246.raw.txt, 293 s)
+ One line of the print differs beside the times: the most turn
+ in one tick of a card that left a hand with its way still on
+ it went from 17.1 degrees (tick 50981, card.47, Donnie) to 29.2
+ degrees (tick 12149, card.15, Donnie). The file's limit for it
+ is 30 (TURN_MOST_DEGREES, its line 125). So the row is green
+ with 0.8 degrees between the most and the file's limit, on the
+ one night the file reads (seed 2). Other seeds: NOT READ.
+ This 29.2 is the whole turn; my probe's 25.2 was the thin axis
+ alone. Both are of the same given-up cards.
+
+No bar set; nothing called MET or NOT MET by me; no test of
+record written or changed; no limit lengthened; nothing
+offered, joined or laid. Forecast (2) stands as pushed in
+b7114.1.forecast.txt (10347f05) before the second start.
