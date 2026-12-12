@@ -2491,3 +2491,18 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   low_triangles.py (c53092c40). Forecasts 455 cells, 108 not held
   (new: FR3, LT3), 4 not judged. Next mail 10:43 PM. The lead rules
   from B6776's two lines; until then no fit, no draw, no make.
+- 10:58 PM MT Dec 11: the 10:41 PM mail went (144 words). After it, by
+  sum on paper, NO head file made: reads LY, LZ (B6551 paper's last
+  blocks; one page items 134, 135). New reader of mine, not to
+  change: shapes_that_stand_where_the_second_set_of_rows_holds_
+  more_further_off_by_sum_over_every_frame.py (a3deafb13). The
+  every-frame readers by sum take about 7 minutes each.
+- FOUND, NOT MENDED, a third line beside (a) and (b), in my words:
+  (c) by sum over the 29,126 frames no set of rows read holds fewer
+  further-off point-frames than the scratch's nine (147,399): the
+  nine and the frown pair 334,404; a row on every shape 351,693,
+  though its points over 10 fall to 1,998,153. Line (b) says where
+  the scratch's further-off places stand; it does not say more rows
+  would take them away. Why: NOT READ.
+- Forecasts 465 cells, 109 not held, 4 not judged. Next mail about
+  11:06 PM. No ruling has come since B6776 but the guard B6809.

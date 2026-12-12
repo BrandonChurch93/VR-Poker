@@ -1494,6 +1494,14 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   6,241. Why: NOT READ. Nothing MET.
 - Tally: 465 cells, 109 not held, 4 not judged.
 
+136. Added 10:58 PM MT: FOUND, NOT MENDED, a third line beside (a) and
+  (b) of item 112, in my words: (c) by sum over the 29,126 frames
+  no set of rows read holds fewer further-off point-frames than the
+  scratch's nine (147,399): the nine and the frown pair 334,404; a
+  row on every shape 351,693. Line (b) says where the scratch's
+  further-off places stand; it does not say more rows would take
+  them away. Why: NOT READ.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
