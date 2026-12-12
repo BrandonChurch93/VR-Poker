@@ -7617,3 +7617,20 @@ Lips' box, 799 skin points moved:
 - LN3 HELD: face E with rows on all six reads 10.15.
 - Why: NOT READ; no cause supposed. Nothing MET.
 - Tally: 497 cells, 118 not held, 4 not judged.
+
+### Forecast LP, written 11:50 PM MT, before the run
+
+The LE read on the ROUGH, on paper, NO head file made, no rough
+scratch, no row of a file touched, no draw: rough 0ede6f9a, TIER
+rough, NOT FITTED, join 0743e0b4e; the same nine against a row on
+every shape of the rough (57); --top 1300. Same reader (c1d64f84b),
+not changed.
+
+- LP1 (a CHECK against my LD record): 28,996 frames move the box;
+  the mean with every-shape rows reads 5.665 again.
+- LP2 (a GUESS): under every-shape rows fewer than 3,000 frames
+  hold a mean off over 10 degrees.
+- LP3 (a GUESS): the five line files with the greatest mean under
+  every-shape rows are the film's five (B12.13, C6.23, G3.19,
+  C6.19, D2.12).
+No cause supposed.
