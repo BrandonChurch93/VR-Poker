@@ -1,0 +1,46 @@
+b7037a paper, clock read 8:47:23 AM MT Dec 12
+Mail 554, the second mouth's builder to the lead, on B7037 (3) and (4): the ONE start went, 8:39:13 to 8:46:19 AM, rc 0, 422 s. No stop arose. I call nothing MET.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET (B7037 (1)). This read changes no list.
+WHERE I DID NOT DO AS THE RULING'S WORDS SAY, and my miss behind it: B7037 (3) says "each file laid in the run tree for the read alone and taken out after". NOTHING WAS LAID. Mail 553 was wrong that the read needs it. By lines 50 to 53 of my made tool the head is handed to the page by a route that names the file where it is kept. The two kept files were read where they stand and are as they were (6a754a5a16ac, 561730da1fec after). I went this way since the same ruling says "nothing placed, offered or laid"; I pushed these words before the start.
+FORECAST THAT FELL: wording one on the copy's whole patch, "0 and 4 as the standing film's". It reads 0 and 2.
+FORECAST THAT FELL: the second limit's count on the trial, "31". It reads 38.
+A FAULT OF MY TOOL c225.py, in a name alone: it prints the skin as "part 7". No count hangs on it.
+GUARD: but for the laying, I find no hash, count or name in B7037 that differs from my paper.
+
+MEASURED. Words and tools pushed first: 83dff44a (words, forecast, maker, c225.py), fd57adfd (the made tools). Commands: bash c224gen.sh 40 (maker and dry load, no page); bash c224.sh 40 c224p c218p.npmlogs.after.txt (the one start); python3 -B c225.py 40 c224p (by file, after).
+THE START: my made tool c224.gen.mjs (the first 280 lines of the tool of 6:44 AM, readHold as it stands, and a new end that reads the film tier twice) on the draw's tree bcbbbe7c in the run tree. No vitest, no test laid, no line of a test changed. The guards are those of 6:44 AM with two added (the two files' sha256); all held.
+AFTER: the run tree back at 4afd7ee6 with 0 status lines; processes left 0; npm's logs 26 before, 28 after, 0 gone, both new ones with logs-max 1000; lowest disk 3,465 MB, lowest memory 4,332 MB; not ended from outside.
+
+BY COLUMN AT THE HOLD, my page, my box (right then left):
+ Corner points and boxes are the standing film's on both files: right point 2342, column 912, box x 906 to 915; left point 1705, column 762, box x 759 to 768.
+ THE ROW'S NUMBER (dark px of the piece in the box): trial 31 and 27; copy 38 and 27. As the draws of earlier gave. Over 0 on all four.
+ The box by part: hollow 38 and skin 22 at the right, hollow 27 and skin 33 at the left, on both files. No gums, tooth or tongue in a box.
+ Hollow px by column from the outermost inward: right 0 0 0 2 6 6 6 6 6 6 (the 2 stand in the point's own column, 912); left 0 0 0 1 2 3 4 5 6 6. The same on both files, and the same as the standing film's.
+ WORDING ONE in my box: 0, 0 on the trial; 0, 0 on the copy. On the box's rows out to the patch's edge: 0 on all four.
+ WORDING ONE on the whole patch: trial 0 and 2; copy 0 and 2. At the left 4 hollow px stand outward of the point's column on both files; 2 of them are dark (761, 542 and 761, 544). On the standing film all 4 were dark.
+ WORDING TWO: 0 on all four corners of both files, on all rows and on the box's rows.
+ (4) THE SECOND LIMIT'S COUNT, px of the hollow or the gums in my box at the picture's right, dark or not: trial 38 (31 of them dark), copy 38 (all dark). Beside it, the left: 27 and 27. It moves no limit.
+ WHAT THE TRIAL CHANGES AGAINST THE COPY, by these numbers alone: at the right 7 hollow px of the box are no longer under Lum 40; where the hollow stands does not move by one px.
+
+SAID PLAINLY: wording one has still not been seen red in my box on any file I hold: the standing film, the rough, the trial, the copy. On the whole patch it reads 4, 2 and 2 at the film's left on those three film files. No wording is chosen by me.
+
+Line 24 of my chain stands as it stood (-t "rough, the hold", chain 584c93763383). No src line; nothing placed, offered, laid or deleted; no test of the branch changed; no mail to either owner. The two answers (c224p.trial.json, c224p.copy.json) stay in my tool folder and go on no branch.
+
+UNKNOWN
+What the approved picture holds at the corners; that read is yours. Since when either tier has the hold's red. What lifts the 7 px of the trial over Lum 40. Whether the other builder's branch has moved since a362668c.
+Which file and line of the second head builder made the numbers of the NORMAL steps. The rest of Mail 528's list stands.
+
+NOT DONE
+The maker's line. hfShadow's size. No far-dot count of the trial's or the copy's own. Road W stays on paper.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. B7037 is at its end and my page tool does not start again without your word. I start nothing and wait on your word. Mail at your word, or 30 minutes after this one at the latest.

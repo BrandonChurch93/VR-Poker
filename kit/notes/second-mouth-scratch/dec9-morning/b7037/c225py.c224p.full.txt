@@ -1,0 +1,42 @@
+c225.py: label c224p. Dark is Lum under 40. A count of the piece is given as px of the piece / of them dark / of the dark, hollow.
+trial: the trial head /tmp/l11/s6650.film.glb; tier film; read in 210238 ms; loop points 80
+trial, the picture's right: point 2342, its column 912; box x 906 to 915, y 540 to 545; patch x 867 to 957, y 511 to 571; the hollow's outermost column 912 on all rows, 912 on the box's rows
+   THE BOX BY PART: hollow 38, part 7 22
+   THE ROW'S NUMBER, the whole box: 38 / 31 / 31 (the tool's own count 31)
+   WORDING ONE, outward of the point's column: in the box 0 / 0 / 0; on the box's rows to the patch's edge 0 / 0 / 0; on all rows of the patch 0 / 0 / 0
+   WORDING TWO, outward of the hollow's own outermost column: on all rows of the patch 0 / 0 / 0; on the box's rows 0 / 0 / 0
+   THE SECOND LIMIT'S COUNT, hollow or gums in the box, dark or not: 38 (hollow 38, gums 0), of them dark 31
+   BY COLUMN of the box from the outermost inward, hollow px (column:px): 915:0 914:0 913:0 912:2 911:6 910:6 909:6 908:6 907:6 906:6
+trial, the picture's left: point 1705, its column 762; box x 759 to 768, y 545 to 550; patch x 717 to 807, y 516 to 576; the hollow's outermost column 760 on all rows, 762 on the box's rows
+   THE BOX BY PART: hollow 27, part 7 33
+   THE ROW'S NUMBER, the whole box: 27 / 27 / 27 (the tool's own count 27)
+   WORDING ONE, outward of the point's column: in the box 0 / 0 / 0; on the box's rows to the patch's edge 0 / 0 / 0; on all rows of the patch 4 / 2 / 2; those px (x,y part): 761,542 hollow 761,544 hollow
+   WORDING TWO, outward of the hollow's own outermost column: on all rows of the patch 0 / 0 / 0; on the box's rows 0 / 0 / 0
+   THE SECOND LIMIT'S COUNT, hollow or gums in the box, dark or not: 27 (hollow 27, gums 0), of them dark 27; the limit asks the right corner alone
+   BY COLUMN of the box from the outermost inward, hollow px (column:px): 759:0 760:0 761:0 762:1 763:2 764:3 765:4 766:5 767:6 768:6
+copy: the trial head /tmp/t6881/s6650.noSmileLeft.film.glb; tier film; read in 208911 ms; loop points 80
+copy, the picture's right: point 2342, its column 912; box x 906 to 915, y 540 to 545; patch x 867 to 957, y 511 to 571; the hollow's outermost column 912 on all rows, 912 on the box's rows
+   THE BOX BY PART: hollow 38, part 7 22
+   THE ROW'S NUMBER, the whole box: 38 / 38 / 38 (the tool's own count 38)
+   WORDING ONE, outward of the point's column: in the box 0 / 0 / 0; on the box's rows to the patch's edge 0 / 0 / 0; on all rows of the patch 0 / 0 / 0
+   WORDING TWO, outward of the hollow's own outermost column: on all rows of the patch 0 / 0 / 0; on the box's rows 0 / 0 / 0
+   THE SECOND LIMIT'S COUNT, hollow or gums in the box, dark or not: 38 (hollow 38, gums 0), of them dark 38
+   BY COLUMN of the box from the outermost inward, hollow px (column:px): 915:0 914:0 913:0 912:2 911:6 910:6 909:6 908:6 907:6 906:6
+copy, the picture's left: point 1705, its column 762; box x 759 to 768, y 545 to 550; patch x 717 to 807, y 516 to 576; the hollow's outermost column 760 on all rows, 762 on the box's rows
+   THE BOX BY PART: hollow 27, part 7 33
+   THE ROW'S NUMBER, the whole box: 27 / 27 / 27 (the tool's own count 27)
+   WORDING ONE, outward of the point's column: in the box 0 / 0 / 0; on the box's rows to the patch's edge 0 / 0 / 0; on all rows of the patch 4 / 2 / 2; those px (x,y part): 761,542 hollow 761,544 hollow
+   WORDING TWO, outward of the hollow's own outermost column: on all rows of the patch 0 / 0 / 0; on the box's rows 0 / 0 / 0
+   THE SECOND LIMIT'S COUNT, hollow or gums in the box, dark or not: 27 (hollow 27, gums 0), of them dark 27; the limit asks the right corner alone
+   BY COLUMN of the box from the outermost inward, hollow px (column:px): 759:0 760:0 761:0 762:1 763:2 764:3 765:4 766:5 767:6 768:6
+IN THE ORDER trial right, trial left, copy right, copy left (dark px of the piece, but for the last line):
+   the row's number, the box: 31, 27, 38, 27
+   wording one in the box: 0, 0, 0, 0
+   wording one on the box's rows: 0, 0, 0, 0
+   wording one on all rows: 0, 2, 0, 2
+   wording two on all rows: 0, 0, 0, 0
+   wording two on the box's rows: 0, 0, 0, 0
+   the second limit's count (hollow or gums in the box, dark or not): 38, 27, 38, 27
+Read only. Nothing started. Nothing deleted. No test, no bar, no list changes. It names no value for any file and calls nothing MET.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
