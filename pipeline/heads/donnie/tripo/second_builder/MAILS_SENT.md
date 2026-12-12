@@ -984,3 +984,5 @@ Item 229, B7052 (2): a pick needs his reader on a head file holding the rows; no
 Guard: 13.73, 19.98 are SCALED; 0.01, 0.02 the rows fitted; both sums.
 Why: NOT READ. Nothing MET.
 Next: by file, no start. Mail 9:55 AM.
+
+SENT 9:11 AM MT Dec 12 (the words above, 149 by wc -w).

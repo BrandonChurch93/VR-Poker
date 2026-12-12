@@ -3628,3 +3628,15 @@ covers 226; not a miss).
   file. My paper stands.
 - Next named: by file, no start: whether the page hands the 9
   laugh-sound records to face.ts (item 227 (4) left it open).
+
+## Note after the mail of 9:11 AM MT Dec 12
+
+- Mail of 9:11 AM sent (149 words), answering B7052: the miss of
+  read OR's unnamed start said first; 185 of 816 fallen, 5 not
+  judged, new OR4; items 227, 228, 229; the Guard line (13.73
+  and 19.98 are SCALED's; 0.01 and 0.02 the rows fitted to the
+  face; both sums). Named next: BY FILE, NO START (whether the
+  page hands the 9 laugh-sound records to face.ts; item 227 (4)
+  left it open). Next mail promised 9:55 AM.
+- NO START IS GRANTED (B7052 (3)); none is running; none is to
+  be run until the lead's word. Next item 230; next read OS.
