@@ -1,0 +1,20 @@
+RUN TREE /tmp/wtJ (HEAD 4afd7ee6): files searched (ts, js, json, sh, yml; node_modules, .git, references, public, dist left out): 2902
+   files that name disable-dev-shm-usage: 0; that name dev-shm or /dev/shm at all: 0
+   config files at its top: vite.config.ts 
+   vite.config.ts: 194 lines; lines with args / launch / headless / provider / channel: 1
+      16:// Tests that launch headless Chromium (via tools/lib/browser.mjs or tools/lib/page.mjs).
+MY LAID TEST /tmp/l99/c165lay/laid.after/tests/world.donnie.mouthpage.test.ts (ff1c142afa0f): lines that launch a browser or give it args: 2
+      322:  const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
+      1004:  const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
+   it names disable-dev-shm-usage: 0; the same test in the run tree names it: 
+THE BROWSER'S LIBRARY under /tmp/wt26/node_modules:
+   playwright-core version 1.65.2
+   playwright version 1.65.2
+   files of playwright-core/lib that name disable-dev-shm-usage: 2
+      playwright-core/lib/coreBundle.js:36591:      "--disable-dev-shm-usage",
+      playwright-core/lib/server/electron/loader.js:62:  "--disable-dev-shm-usage",
+   files of @vitest/browser* that name it: 0
+THE DISK ITSELF NOW: /dev/shm 3979 MB, used 1 MB; files in it 1
+Nothing changed, nothing deleted. SECONDS: 2
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.

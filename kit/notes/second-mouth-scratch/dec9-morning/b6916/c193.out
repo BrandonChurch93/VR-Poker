@@ -1,0 +1,42 @@
+THE FILMS: trial s6650.film.glb; copy s6650.noSmileLeft.film.glb. Their moved points, rest points and stored normals are the same bytes: YES
+   points 12499, faces 22333; points at one rest place taken as one: 10671 places; winding sign +1; points the trial's POSITION steps move: 11251
+CONTROL: head px of the block 3124 (c179: 3124); the px picked by the trial 412 (412); box x 242..263 353 (353); distinct faces under the picked px: 30
+THE 412 PX (412 px, 30 faces). Degrees between the stored normal with its steps and the normal reckoned from the moved places:
+   THE TRIAL (all its steps): against the smooth normal made anew: 6.0 mean, 2.7 middle, 119.8 greatest
+      against the face's own flat normal: 11.9 mean, 11.6 middle, 30.5 greatest; px over 20 degrees (smooth): 12; over 40: 10
+   THE COPY (mouthSmileLeft's step at nought): against the smooth normal made anew: 22.8 mean, 20.0 middle, 101.1 greatest
+      against the face's own flat normal: 22.9 mean, 22.6 middle, 53.8 greatest; px over 20 degrees (smooth): 208; over 40: 12
+   the trial's stored normal with NO step: against the smooth normal made anew: 25.6 mean, 25.1 middle, 73.3 greatest
+      against the face's own flat normal: 25.8 mean, 27.1 middle, 59.5 greatest; px over 20 degrees (smooth): 393; over 40: 6
+   THE BASE (its stored normal, no steps, against its own moved places): smooth 25.6 mean, 25.1 middle, 73.3 greatest
+      flat: 25.8 mean, 27.1 middle, 59.5 greatest
+   the smooth normal made anew against the face's flat normal: 12.8 mean, 10.0 middle, 130.8 greatest
+   px where the copy stands nearer the smooth normal than the trial does: 12; farther: 400
+OF THEM box x 242..263 (353 px, 27 faces). Degrees between the stored normal with its steps and the normal reckoned from the moved places:
+   THE TRIAL (all its steps): against the smooth normal made anew: 6.6 mean, 2.7 middle, 119.8 greatest
+      against the face's own flat normal: 11.7 mean, 11.2 middle, 30.5 greatest; px over 20 degrees (smooth): 12; over 40: 10
+   THE COPY (mouthSmileLeft's step at nought): against the smooth normal made anew: 23.9 mean, 21.4 middle, 101.1 greatest
+      against the face's own flat normal: 22.8 mean, 21.7 middle, 53.8 greatest; px over 20 degrees (smooth): 207; over 40: 12
+   the trial's stored normal with NO step: against the smooth normal made anew: 26.3 mean, 26.0 middle, 73.3 greatest
+      against the face's own flat normal: 25.4 mean, 26.2 middle, 59.5 greatest; px over 20 degrees (smooth): 348; over 40: 6
+   THE BASE (its stored normal, no steps, against its own moved places): smooth 26.3 mean, 26.0 middle, 73.3 greatest
+      flat: 25.4 mean, 26.2 middle, 59.5 greatest
+   the smooth normal made anew against the face's flat normal: 13.1 mean, 10.0 middle, 130.8 greatest
+   px where the copy stands nearer the smooth normal than the trial does: 12; farther: 341
+THE OTHER HEAD PX OF THE BLOCK (2712 px, 152 faces). Degrees between the stored normal with its steps and the normal reckoned from the moved places:
+   THE TRIAL (all its steps): against the smooth normal made anew: 10.2 mean, 2.8 middle, 137.2 greatest
+      against the face's own flat normal: 16.6 mean, 13.5 middle, 140.0 greatest; px over 20 degrees (smooth): 674; over 40: 12
+   THE COPY (mouthSmileLeft's step at nought): against the smooth normal made anew: 12.2 mean, 5.8 middle, 135.7 greatest
+      against the face's own flat normal: 17.4 mean, 14.8 middle, 137.7 greatest; px over 20 degrees (smooth): 697; over 40: 32
+   the trial's stored normal with NO step: against the smooth normal made anew: 20.6 mean, 20.2 middle, 85.9 greatest
+      against the face's own flat normal: 24.2 mean, 24.8 middle, 105.3 greatest; px over 20 degrees (smooth): 1373; over 40: 23
+   THE BASE (its stored normal, no steps, against its own moved places): smooth 20.6 mean, 20.2 middle, 85.9 greatest
+      flat: 24.2 mean, 24.8 middle, 105.3 greatest
+   the smooth normal made anew against the face's flat normal: 11.5 mean, 10.6 middle, 156.4 greatest
+   px where the copy stands nearer the smooth normal than the trial does: 311; farther: 1239
+NOT IN THE SUM: how the head's builder reckoned his steps; the page's own shading. A smooth normal made anew is one way of summing;
+   c178 showed four ways give different figures. A sum on files, not a draw. It meets nothing.
+SECONDS by the tool's own count: 2.8
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+(0 lines left out of 41; limit 60; lines longer than 200 letters: 0)

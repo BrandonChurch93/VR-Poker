@@ -1,0 +1,14 @@
+== every line with normal in any case, with its number (fit.py blob d15686ff)
+47:def normals(X, T):
+60:occ = np.concatenate(occ); N0 = normals(X0, Tw)
+271:        Nx = normals(X, Tw)
+357:    N1 = normals(Xq, Tw); sc = np.sqrt(np.einsum('nii->n', Mm @ np.transpose(Mm, (0, 2, 1))) / np.maximum(np.einsum('nii->n', Cm @ np.transpose(Cm, (0, 2, 1))), 1e-12)) ** 0.5
+370:N1 = normals(X, Tw)
+435:    # the hair builder's piece (pipeline/look/bench/donnie_hair/tripo on agent/head-donnie-hair): points, normals, tangents, its own
+472:    Nhh = normals(Vh, Fh)
+600:    hair_pics = dict(colour=pic_of(mh['pbrMetallicRoughness']['baseColorTexture']['index']), normal=pic_of(mh['normalTexture']['index']), material=mh)
+602:                                             colourBytes=len(hair_pics['colour'][0]), normalBytes=len(hair_pics['normal'][0]))
+606:    m.pop('normalTexture', None); m['pbrMetallicRoughness'].pop('baseColorTexture', None)
+608:        m['pbrMetallicRoughness']['baseColorTexture'] = dict(index=tex(name + '-colour.' + tier, blank_c)); m['normalTexture'] = dict(index=tex(name + '-normal.' + tier, blank_n))
+612:        m['pbrMetallicRoughness']['baseColorTexture'] = dict(index=tex(name + '-colour.' + tier, *hair_pics['colour'])); m['normalTexture'] = dict(index=tex(name + '-normal.' + tier, *hair_pics['normal']))
+613:        if 'scale' in hair_pics['material'].get('normalTexture', {}): m['normalTexture']['scale'] = hair_pics['material']['normalTexture']['scale']

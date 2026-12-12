@@ -1,0 +1,32 @@
+fit.py AS COMMIT 7fd82c7c9f53 LISTS IT (my print c188.tree.txt): blob d15686ff
+   its bytes in /home/user/workspace/vr-poker: YES
+   its bytes in /tmp/wtJ: YES
+   its bytes in /tmp/wt26: YES
+   its bytes in /tmp/h6640: NO
+THE HEAD'S fit.py OF THAT COMMIT, read from /home/user/workspace/vr-poker:
+   blob d15686ff: 660 lines, sha256 6a127ea8; lines with NORMAL: 0; with 'normal' in any case: 13; defs with normal in the name: 1
+      DEF 47:def normals(X, T):
+OTHER fit.py OF THE HEAD THAT STAND HERE (blob ids by commit; the files as they stand):
+   at 4afd7ee6: blob (path not read)
+   at fafa093e: blob (path not read)
+   at f0e620d0: blob d15686ff = THE SAME BLOB, bytes here
+   at bcbbbe7c: blob (path not read)
+   at 708fd212: blob (path not read)
+   /tmp/wtJ/pipeline/heads/donnie/tripo/fit.py: no such file
+   /tmp/wt26/pipeline/heads/donnie/tripo/fit.py: no such file
+   /home/user/workspace/vr-poker/pipeline/heads/donnie/tripo/fit.py: 660 lines, sha256 6a127ea8; lines with NORMAL: 0; with 'normal' in any case: 13; defs with normal in the name: 1
+      DEF 47:def normals(X, T):
+.py FILES OF THAT COMMIT'S TREE WITH normal IN THE NAME: 46; under pipeline/heads/donnie: 45; .py files under pipeline/heads/donnie/tripo/second_builder: 312
+      ccaf21ed pipeline/blender/test/trim_normals.py: bytes here YES (/home/user/workspace/vr-poker)
+      422d0425 pipeline/heads/donnie/bake_normal.py: bytes here YES (/home/user/workspace/vr-poker)
+      9613b355 pipeline/heads/donnie/tripo/from_the_hairs_builder/normals_still_angle.py: bytes here YES (/home/user/workspace/vr-poker)
+      90c7f22b pipeline/heads/donnie/tripo/hair_normals_in.py: bytes here YES (/home/user/workspace/vr-poker)
+      2a5bf7a8 pipeline/heads/donnie/tripo/his_rim_normals.py: bytes here YES (/home/user/workspace/vr-poker)
+      b8fd6121 pipeline/heads/donnie/tripo/lining_normals_at_a_mix.py: bytes here YES (/home/user/workspace/vr-poker)
+      cd2718f5 pipeline/heads/donnie/tripo/neck_normal.py: bytes here YES (/home/user/workspace/vr-poker)
+      1eef2f66 pipeline/heads/donnie/tripo/normal_rebase.py: bytes here YES (/home/user/workspace/vr-poker)
+   paths of that tree with b6609 in the name: 43; of them .py: 2; .json: 39; .md or .txt: 1
+Nothing of the head's changed. Nothing fetched. Nothing deleted. SECONDS: 2
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+(0 lines left out of 31; limit 60)

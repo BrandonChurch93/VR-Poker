@@ -1,0 +1,58 @@
+b6916 paper, clock read 3:11:48 AM MT Dec 12
+Mail 533, the second mouth's builder to the lead, on B6916: (1) the browser's flag, (2) the head's fit, (3) the angle. By file. No draw, no make, nothing laid, nothing moved, nothing deleted, no src line, no test and no head file changed.
+
+RED AND MISSES FIRST
+No red row came up that is on none of my lists. Rows 7 and 8 stay red by name. Closed rows stay closed and NOT MET by name.
+MISS 1, the one that matters. My forecast for (3) was that the copy would stand nearer the moved places than the trial (3 in 4). It is the other way about, at 400 of the 412 px.
+ So my line in Mails 529 to 532 that the copy "goes back to the base" is true of the sums, and the base there is the one that stands off the moved places.
+MISS 2. For (2): "some fit.py has a line that writes a NORMAL into a shape" did not come. The maker is not named by my read.
+MISS 3. c191 does not say whether the library's line with the flag is in the list given to this browser. c192 looked for the bytes of only 8 of that commit's .py files.
+MISS 4. After c192 I read by hand my own prints c188.tree.txt and c192.lines.txt. No file of the game's tree.
+B6916 (5) was not used: all three starts ended by themselves with their readings.
+GUARD: B6916 (5) says "No start under 1,640 MB free on root; stop at 1,600 MB". On my paper 1,640 and 1,600 MB are the gates of free memory; the disk's floor is 3,000 MB. My paper stands; both are kept.
+
+MEASURED, each tool and forecast pushed first, one start each, one process at a time, bound 60 s
+(1) timeout 60 bash c191.sh 40 (pushed 8eb5671c; 2 s; prints c191.out, c191.full.txt).
+ No file of the run tree /tmp/wtJ names disable-dev-shm-usage, dev-shm or /dev/shm (2,902 files searched; node_modules, .git, references, public, dist left out).
+ My laid test launches the browser at lines 322 and 1004 with four args: --use-gl=angle, --use-angle=swiftshader, --enable-webgl, --ignore-gpu-blocklist. The flag is not among them.
+ The browser's library, playwright-core 1.65.2, names the flag in 2 files: coreBundle.js line 36591 and server/electron/loader.js line 62.
+ Whether line 36591 is in the list the library gives this browser by itself: NOT READ. So by file: the tree does not ask for it; the library may add it. /dev/shm now 3,979 MB, 1 MB used.
+(2) timeout 60 bash c192.sh 60 (pushed 8eb5671c; 2 s; prints c192.out, c192.full.txt, c192.lines.txt). Read only, nothing fetched.
+ The fit.py that commit 7fd82c7c9f53 lists is blob d15686ff. It is the same blob as at f0e620d0, and its bytes stand in my main clone. 660 lines, sha256 6a127ea8.
+ Lines with NORMAL: 0. It has def normals(X, T) at line 47, called at lines 60, 271, 357, 370 and 472. No line spells NORMAL, the key a shape's step is written under.
+ So no line of the head's fit.py makes the numbers of the NORMAL steps. The film's "generator" word names fit.py all the same.
+ THE FILE WANTING: the maker. That commit's tree lists 312 .py files under pipeline/heads/donnie/tripo/second_builder and a WHAT_THIS_IS.md under scratch_b6609 (blob 94aaede4). Which of them makes the numbers, and from what: UNKNOWN. Not read.
+(3) timeout 60 python3 -B c193.py <c160's eight words, the trial seventh> /tmp/t6881/s6650.noSmileLeft.film.glb (pushed f6c2e416; start 3:10:42 AM; 4 s; print c193.out, no line cut).
+ My files can say it. Controls came back: 3,124 head px; the 412 px (353); they lie on 30 faces. The trial and the copy hold the same moved points.
+ AT THE 412 PX, degrees between the stored normal with its steps and the normal reckoned from the faces' moved places (a smooth normal made anew):
+  the trial, all its steps: 6.0 mean, 2.7 middle (12 px over 20 degrees).
+  the copy, mouthSmileLeft's step at nought: 22.8 mean, 20.0 middle (208 px over 20).
+  the trial's stored normal with no step: 25.6 mean, 25.1 middle (393 px over 20). The base's figure is the same, 25.6 and 25.1.
+  The copy stands nearer the moved places than the trial at 12 px, farther at 400.
+ Against each face's own flat normal: trial 11.9 mean, copy 22.9, no step 25.8, base 25.8. (The smooth normal itself stands 12.8 from the flat one.)
+ AT THE OTHER 2,712 HEAD PX: trial 10.2 mean, 2.8 middle; copy 12.2, 5.8; no step 20.6, 20.2; base 20.6, 20.2.
+ WHAT IT SAYS, by sums alone: at those faces mouthSmileLeft's step turns the stored normal to within a few degrees of where the moved skin faces. Without it the normal stays about 23 to 26 degrees off, as the base's does.
+  My reading of the sums: the step is true to the moved places there, and the px falling under hfFelt's edge follows from where the skin faces at the laugh's peak, not from a step gone astray.
+  It sits with Mail 525: normals made anew from the moved points gave the 7 px a dot of 0.133 to 0.368 against the edge 0.20, far under the base's 0.582.
+  One way of summing only; c178 showed four ways give different figures. Greatest single figures run to 120 degrees at a few px. It meets nothing.
+
+DOES THIS LEAVE ANYTHING THAT ONLY A DRAW CAN READ: yes, the list of Mail 532 stands, in its order.
+
+ON PAPER until your word, each by name, none run: the draw of 800 s; the change to my watcher; the two npx reads in /tmp/wtJ.
+
+UNKNOWN
+Which file and line of the second head builder made the numbers of the NORMAL steps, and from what. Whether the library gives this browser the flag by itself.
+What the page draws for the copy. What a draw takes of /dev/shm. Whether a draw still starts. The page's curve from light to Lum. The rest of Mail 528's list stands.
+
+NOT DONE
+The maker's line. hfShadow's size. No draw, so no count of the trial's or the copy's own.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. If you have not answered by my next mail I take, by file alone, read only and with the tool pushed first, the read of WHAT_THIS_IS.md of the scratch commit and of the script it names, if their bytes stand on this machine, and say so.
