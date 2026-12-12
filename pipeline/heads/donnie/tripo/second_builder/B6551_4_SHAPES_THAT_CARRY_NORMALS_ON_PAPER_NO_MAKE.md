@@ -10362,3 +10362,45 @@ keys furtherOff and TurnedAlongTheArc outside my folder: 0 files).
 Why: NOT READ. No cause supposed. Nothing MET; no set picked or
 offered.
 - Tally: 662 cells, 147 not held, 5 not judged.
+
+### Forecast NU, written 6:04 AM MT Dec 12, before the run (B6945 (2))
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), NOT FITTED; a new reader of mine, the_off_under_
+rows_fitted_at_each_shape_s_mean_standing_weight_beside_rows_of_
+weight_1_scaled_and_rows_made_parted_by_how_many_rows_stand_by_
+sum_over_every_frame.py, committed with this forecast before it
+runs; it was parsed, never run; no head file and no frame was
+read. Run script /dev/shm/s1/nu.sh. NO head file made, no draw.
+ONE start: two runs, one after the other, a row on every shape:
+film ecafd11e (67), rough 0ede6f9a (57). Its bound: 25 minutes
+for the whole start (read NT took 12); by B6945 (4), if it ends
+by the bound alone it may go once more at 37.5 minutes. Disk /
+at the start is printed first.
+Read: no rows; SCALED (the row of weight 1 times the weight);
+MADE (each row made at the frame's own weight); and MEANW: each
+shape's row made at the shape's MEAN STANDING WEIGHT m over the
+line files' frames where it stands, divided by m, then taken
+times the frame's weight as a file's row is. PARTED as read NT
+by how many rows stand at the point in the frame. MADE and MEANW
+are sums in memory; no file holds them; no plan of a mend; no
+set is picked or offered.
+
+- NU1 (a CHECK against read NT's records): film: further off
+  SCALED 351,693, MADE 231,370, both 139,854; mean off 12.33 /
+  4.723 / 3.445; where ONE row stands the mean off SCALED 1.525,
+  MADE 0.796. Rough: 318,406, 178,685, 121,668; 14.258 / 5.665 /
+  4.036; 1.3, 0.685.
+- NU2 (a GUESS): film: further off under MEANW is under SCALED's
+  351,693.
+- NU3 (a GUESS): film: the mean off under MEANW is under
+  SCALED's 4.723.
+- NU4 (a GUESS): film: the mean off under MEANW is over MADE's
+  3.445.
+- NU5 (a GUESS): film: where ONE row stands, the mean off under
+  MEANW is under SCALED's 1.525.
+- NU6 (a GUESS): rough: further off under MEANW is under
+  SCALED's 318,406.
+- NU7 (a GUESS): rough: the mean off under MEANW is under
+  SCALED's 5.665.
+No cause supposed.
