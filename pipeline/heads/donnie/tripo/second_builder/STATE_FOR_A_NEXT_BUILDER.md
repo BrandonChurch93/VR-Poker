@@ -3215,3 +3215,17 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   shape's row left out in turn; a new reader; run script
   /dev/shm/s1/oe.sh, log /dev/shm/s1/oe.log; bound 10 minutes.
   If this note is the last, read oe.log for "bound-or-end".
+
+## Note of 7:59 AM MT Dec 12
+
+- Read OE (item 213; /dev/shm/s1/oe.sh; under 1 minute inside a
+  bound of 10; reader c1580802a): his laugh's peak with each
+  shape's row left out in turn. Film: every row left out reads a
+  greater mean off (with every row SCALED 11.52, MADE 11.39;
+  both cheekSquints out 12.59, 12.59; both mouthSmiles out
+  22.31, 22.0). Rough: less with both cheekSquints out (15.94,
+  16.02 against 16.5, 16.36) and both mouthLowerDowns out
+  (15.97, 14.73). OE3, OE6 fell. Tally 736 cells, 166 not held,
+  5 not judged.
+- Sums in memory; no weight, row or set is picked or offered.
+- No start is running. Mail due 8:22 AM.

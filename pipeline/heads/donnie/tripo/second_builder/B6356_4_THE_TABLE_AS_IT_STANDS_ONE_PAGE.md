@@ -3730,6 +3730,89 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   cause supposed. Nothing MET; no set picked or offered.
 - Tally: 730 cells, 164 not held, 5 not judged.
 
+213. Added 7:59 AM MT Dec 12: read OE (run 7:58 AM by its log;
+  forecast c1580802a pushed first).
+  By sum at ONE face, his laugh's peak (the face of the row B2266
+  (5); weights as forecast NZ names them), NOT FITTED, NO head file
+  made, NO draw (reader c1580802a, a new file of mine; two records
+  b6437/b6945_the_off_at_his_laughs_peak_with_each_shapes_row_
+  left_out_in_turn_under_rows_scaled_and_rows_made_a_row_on_
+  every_shape_{film_ecafd11e,rough_0ede6f9a}_join_0743e0b4e.json).
+  ONE start, inside its bound of 10 minutes (under 1 by its log);
+  disk / at its start 2,976 MB. Heads read back: ecafd11e 0ede6f9a
+  13409779. A flaw of mine in the reader's own first words, of no
+  effect on a sum: its run line shows 4 backslashes where 2 were
+  meant.
+  The face is not changed; what is wanted is the same; a row left
+  out is left out of the sum alone.
+  Film ecafd11e, TIER film, the lips' box, 799 points the face
+  moves; with every row: mean off SCALED 11.52, MADE 11.39; over
+  20 degrees 110, 103.
+  - With one shape's row left out, over the 799: mean off SCALED /
+    MADE; over 20 degrees SCALED / MADE:
+    jawOpen 12.98 / 12.89; 124 / 125.
+    mouthSmileLeft 16.21 / 15.98; 203 / 201.
+    mouthSmileRight 17.49 / 17.35; 202 / 195.
+    cheekSquintLeft 11.85 / 11.79; 108 / 102.
+    cheekSquintRight 12.26 / 12.19; 111 / 104.
+    mouthLowerDownLeft 12.37 / 12.17; 126 / 114.
+    mouthLowerDownRight 12.66 / 12.5; 132 / 128.
+    each of the three brows 11.52 / 11.39; 110 / 103 (their rows
+    stand at 0 points).
+  - With a pair's rows left out: both mouthSmiles 22.31 / 22.0;
+    297 / 294. Both cheekSquints 12.59 / 12.59; 109 / 103. Both
+    mouthLowerDowns 13.85 / 13.59; 150 / 140.
+  - At the points where a row left out stands: points; mean off no
+    rows; SCALED with every row, then left out; MADE the same:
+    both cheekSquints: 213; 43.15; 21.39, 25.4; 20.96, 25.45
+    (over 20 degrees SCALED 76, then 75; MADE 71, then 71).
+    both mouthLowerDowns: 489; 34.01; 14.75, 18.55; 14.57, 18.16.
+    both mouthSmiles: 748; 28.81; 11.91, 23.43; 11.76, 23.1.
+    jawOpen: 733; 27.88; 11.9, 13.48; 11.75, 13.38.
+    (Read OD's line of my own said MADE 20.97 at the 213 by the
+    sets' rounded means; the record here, by the points, says
+    20.96.)
+  Rough 0ede6f9a, TIER rough, the lips' box, 444 points; with
+  every row: SCALED 16.5, MADE 16.36; over 20 degrees 107, 96.
+  - With one shape's row left out, over the 444:
+    jawOpen 18.47 / 18.33; 120 / 120.
+    mouthSmileLeft 20.2 / 20.45; 144 / 154.
+    mouthSmileRight 19.97 / 20.29; 132 / 135.
+    cheekSquintLeft 16.42 / 16.45; 106 / 98.
+    cheekSquintRight 16.01 / 15.93; 107 / 90.
+    mouthLowerDownLeft 15.55 / 15.23; 102 / 90.
+    mouthLowerDownRight 16.2 / 15.14; 102 / 89.
+    each of the three brows 16.5 / 16.36; 107 / 96.
+  - With a pair's rows left out: both mouthSmiles 23.11 / 23.81;
+    176 / 190. Both cheekSquints 15.94 / 16.02; 106 / 92. Both
+    mouthLowerDowns 15.97 / 14.73; 107 / 88.
+  - At the points where a row left out stands:
+    both cheekSquints: 126; 39.91; 28.99, 27.01; 29.5, 28.3.
+    both mouthLowerDowns: 236; 34.97; 21.12, 20.13; 21.4, 18.34.
+    both mouthSmiles: 417; 29.71; 17.28, 24.32; 17.09, 25.03.
+  OE1 HELD (11.52, 11.39 with each brow's row left out; 16.5,
+  16.36). OE2 HELD (12.59). OE3 FELL (mouthSmileRight 17.49;
+  jawOpen 12.98). OE4 HELD (the least is cheekSquintLeft 11.85;
+  the brows the same 11.52). OE5 HELD (mouthSmileRight under both).
+  OE6 FELL (15.97).
+  So at the bar's own face on FILM every row left out reads a
+  greater mean off than with it (the brows the same); the
+  cheekSquints' rows at their 213 points take the off from 43.15
+  under no rows to 21.39, and without them it reads 25.4. On ROUGH
+  the mean off reads LESS with a cheekSquint's or a
+  mouthLowerDown's row left out (but cheekSquintLeft under MADE:
+  16.45 against 16.36): least here both mouthLowerDowns under
+  MADE, 14.73 against 16.36. No reading here is at or under the
+  bar's 5. The bar's row is his reader's on the HEAD's file; these
+  are sums of no file and turn no part of that row.
+  Sums in memory; no file holds them; nothing here is a fit, a
+  draw or a px; no plan of a mend; no weight, row or set is picked
+  or offered.
+  Read against his records: none holds these (the whole's no-rows
+  cells are his reader's, record b6635, film). Why: NOT READ. No
+  cause supposed. Nothing MET; no set picked or offered.
+- Tally: 736 cells, 166 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
