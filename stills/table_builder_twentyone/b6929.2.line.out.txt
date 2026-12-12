@@ -1,0 +1,20 @@
+TICK 5965 b6906.tipparts.seed2.0743e0b4.donnie.down.out.txt cards card.31 card.32 card.39 card.40
+  index1   nearest straight way card.40: 37.4 mm from it, at share 0.91; lacks 22.6 mm of 60; from the four ways: 43.4 40.2 39.1 37.4
+  index2   nearest straight way card.40: 45.6 mm from it, at share 0.82; lacks 14.4 mm of 60; from the four ways: 48.2 47.9 47.3 45.6
+  middle1  nearest straight way card.31: 16.2 mm from it, at share 0.85; lacks 43.8 mm of 60; from the four ways: 16.2 20.4 25.3 30.1
+  middle2  nearest straight way card.31: 18.7 mm from it, at share 0.76; lacks 41.3 mm of 60; from the four ways: 18.7 24.4 27.7 29.8
+  ring1    nearest straight way card.31: 9.1 mm from it, at share 0.86; lacks 50.9 mm of 60; from the four ways: 9.1 28.8 37.7 45.7
+  ring2    nearest straight way card.31: 12.3 mm from it, at share 0.78; lacks 47.7 mm of 60; from the four ways: 12.3 29.1 36.0 41.4
+  pinky1   nearest straight way card.31: 28.4 mm from it, at share 0.89; lacks 31.6 mm of 60; from the four ways: 28.4 47.6 57.2 66.0
+  pinky2   nearest straight way card.31: 31.4 mm from it, at share 0.82; lacks 28.6 mm of 60; from the four ways: 31.4 48.3 56.1 62.8
+  the most a joint lacks of 60 mm: 50.9 mm
+TICK 4709 b6906.tipparts.seed2.0743e0b4.donnie.up.out.txt cards card.31 card.32 card.39 card.40 card.8
+  index1   nearest straight way card.40: 37.1 mm from it, at share 0.91; lacks 22.9 mm of 60; from the four ways: 43.6 40.1 38.8 37.1 41.5
+  index2   nearest straight way card.40: 45.3 mm from it, at share 0.82; lacks 14.7 mm of 60; from the four ways: 48.4 47.7 47.0 45.3 47.9
+  middle1  nearest straight way card.8: 16.2 mm from it, at share 0.85; lacks 43.8 mm of 60; from the four ways: 16.4 20.0 24.8 29.7 16.2
+  middle2  nearest straight way card.31: 18.8 mm from it, at share 0.76; lacks 41.2 mm of 60; from the four ways: 18.8 23.8 26.8 29.0 20.5
+  ring1    nearest straight way card.31: 8.6 mm from it, at share 0.86; lacks 51.4 mm of 60; from the four ways: 8.6 28.3 37.2 45.4 18.5
+  ring2    nearest straight way card.31: 11.4 mm from it, at share 0.78; lacks 48.6 mm of 60; from the four ways: 11.4 28.3 35.0 40.6 20.2
+  pinky1   nearest straight way card.31: 28.1 mm from it, at share 0.89; lacks 31.9 mm of 60; from the four ways: 28.1 47.4 56.9 65.8 37.5
+  pinky2   nearest straight way card.31: 30.7 mm from it, at share 0.82; lacks 29.3 mm of 60; from the four ways: 30.7 47.7 55.4 62.2 39.2
+  the most a joint lacks of 60 mm: 51.4 mm

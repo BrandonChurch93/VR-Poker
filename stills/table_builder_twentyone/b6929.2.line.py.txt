@@ -1,0 +1,27 @@
+# B6929 (2): how far each first and second joint of Donnie's left hand stands from the straight way of each
+# card of his fan (top 0743e0b4, seed 2, tick 5965 down and 4709 up), and what it lacks of 60 mm.
+# python3 b6929.2.line.py.txt <top down print> <top up print>
+import sys, re, math
+J8 = [f + n for f in ("index", "middle", "ring", "pinky") for n in "12"]
+def seg(p, a, b):
+    ab = [b[i] - a[i] for i in range(3)]; ap = [p[i] - a[i] for i in range(3)]
+    t = max(0, min(1, sum(ap[i] * ab[i] for i in range(3)) / sum(x * x for x in ab)))
+    return math.dist(p, [a[i] + ab[i] * t for i in range(3)]), t
+for path, tick in ((sys.argv[1], 5965), (sys.argv[2], 4709)):
+    cards, joints = {}, {}
+    for l in open(path):
+        m = re.match(r"ZZP C (\d+) (\S+) spot \S+ up (\S+) at (\S+) (\S+) (\S+)", l)
+        if m: cards.setdefault(int(m[1]), {})[m[2]] = (float(m[3]), [float(m[4]), float(m[5]), float(m[6])])
+        m = re.match(r"ZZP F (\d+) (\S+) joint (\S+) (\S+) (\S+);", l)
+        if m: joints.setdefault(int(m[1]), {})[m[2]] = [float(m[3]), float(m[4]), float(m[5])]
+    ids = sorted(c for c, (up, p) in cards[tick].items() if 0 < up < 1)
+    row = {c: [p for t in sorted(cards) for cc, (up, p) in cards[t].items() if cc == c and up == 0][-1] for c in ids}
+    hand = {c: [row[c][i] + (cards[tick][c][1][i] - row[c][i]) / cards[tick][c][0] for i in range(3)] for c in ids}
+    print("TICK", tick, path.split("/")[-1], "cards", " ".join(ids))
+    lack_all = 0
+    for j in J8:
+        ds = sorted((seg(joints[tick][j], row[c], hand[c]) + (c,)) for c in ids)
+        d, t, c = ds[0]
+        lack_all = max(lack_all, 60 - d)
+        print("  %-8s nearest straight way %s: %.1f mm from it, at share %.2f; lacks %.1f mm of 60; from the four ways: %s" % (j, c, d, t, max(0, 60 - d), " ".join("%.1f" % x[0] for x in sorted(ds, key=lambda x: x[2]))))
+    print("  the most a joint lacks of 60 mm: %.1f mm" % lack_all)

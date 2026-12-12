@@ -1,0 +1,114 @@
+B6929 (2): THE TOP, H, (b) AND (a) SIDE BY SIDE; WHAT IS LEFT
+The table's second builder, 4:00 AM MT, Dec 12, 2026 (clock read).
+ON PAPER: NO START. Every number MEASURED by me in the named prints
+(seed 2, rough tier, the list read, Donnie's first way down and his
+first way up, 21 ticks each) or SUMMED from them by the named
+script; NOT CAST by the first table unless said. Headset: UNKNOWN.
+Nothing here is offered or laid; no bar is set; faults are FOUND,
+NOT MENDED, and called nothing more. Nothing is sent to the men's
+builder.
+
+1. SIDE BY SIDE (all four in src/scenes/table/draw.ts alone, each
+   one commit on the top 0743e0b4 on a scratch branch of mine)
+                         top       H         (b)       (a)
+   commit                0743e0b4  b6f774e2  225b1c44  3bb48983
+   lines in, out         -         4, 1      9, 2      60, 1
+   what it does          straight  in hand   9/8 of    bowed
+                         line      to 6/9    share     round ball
+   first and second joints through a card on the way:
+    down, pairs          38        8         34        4
+     by tick 5965-5968   22,6,5,5  5,1,1,1   5,21,4,4  4,0,0,0
+     of them with a card
+     of his fan          34        4         30        0
+     deepest, mm         16.229    7.347     14.237    7.347
+    up, pairs            39        4         59        0
+     by tick 4706-4709   5,6,6,22  1,1,1,1   6,26,26,1 0,0,0,0
+     deepest, mm         16.093    2.818     18.166    none
+   palm through a card
+    on the way, down/up  4, 8      16, 20    7, 13     0, 0
+   any part, 21 ticks,
+    down/up              85, 65    67, 42    84, 90    47, 18
+   second rule of
+    fault 1, down/up     28, 20    25, 14    33, 23    17, 6
+   rim through a card,
+    ticks of 21          0, 0      0, 0      0, 0      0, 0
+   largest step of a
+    card of his, mm      49.122    196.368   55.262    59.720
+   steps over 60 mm      0         2         0         0
+   most turn a tick,
+    degrees              UNKNOWN   UNKNOWN   UNKNOWN   25.210
+   type check            -         exit 0    exit 0    exit 0
+   Vince's counts        -         as top    as top    as top
+   "Of them with a card of his fan" is the pairs less the 4 with
+   card.8 on tick 5965 (the same 4 on all four trees). H's "steps
+   over 60 mm" are 189.416 mm (5969) and 196.368 mm (4706). CAST by
+   the first table: the top's 38 and 39 only, as far as I know.
+
+2. WHICH FORMS MEET B6929 (3)'S WORDS ("fewer pairs both ways with
+   no step over 60 mm")
+   H: fewer pairs, a step over 60 mm.     (b): no step over, more
+   pairs on the way up.     (a): fewer pairs both ways (4 and 0
+   against 38 and 39) and no step over 60 mm (59.720 mm the most,
+   0.280 mm under) on these two ways. The one start of
+   tests/table.fansteps.test.ts is the lead's to rule; by my six
+   prints it takes 280.65 to 312.68 s. NOT RUN.
+
+3. WHAT (a) LEAVES, AND WHAT THE FINGERS' POSE WOULD HAVE TO GIVE
+   3a. With a card of his fan on its way: 0 pairs down, 0 up. Of
+       760 joint-and-card pairs seen on the way under (a) the
+       nearest is 68.9 mm (pinky1 to card.31's middle, tick 4709);
+       69.9 mm on the way down. For the BOWED way these two ways
+       ask nothing of his fingers' pose.
+   3b. The 4 pairs left on the way, all tick 5965, all card.8, the
+       card he gives up (it leaves on a path, placed by rideWayPose
+       at draw.ts 1847 to 1853 of the top, not by any of the four
+       forms). Skin points of the part inside card.8's outline,
+       before and behind its solid, mm at the most:
+        ring1   6 before by 7.347,  26 behind by 30.310
+        ring2   6 before by 7.347,   9 behind by 21.036
+        pinky1  2 before by 4.089,   2 behind by 13.351
+        pinky2  2 before by 4.089,   5 behind by 19.243
+       To stand on one side of card.8 on that tick the ring finger
+       would have to give 7.347 mm and the pinky 4.089 mm (to the
+       side its other points are on), or card.8 pass that much
+       farther out. index1 and middle1 are wholly behind it there
+       (42 and 49 points, by 62.443 and 43.112 mm at the most).
+   3c. In his hand, on every tree, before and after the way:
+        middle1 through card.8 on tick 5964 (the first step of
+         "ask for cards.1"): 18 before by 16.804, 8 behind by
+         12.843: 12.843 mm to give.
+        index1 through card.40 on every tick the fan is in his
+         hand: 9 before by 11.895, 1 of 49 points behind by 2.818:
+         2.818 mm to give.
+        palm (every vertex bone hand_L holds by half or more, back
+         of the hand and palm alike) through all five cards a
+         tick: the lesser side 45.452 to 57.782 mm deep. The cards
+         stand through the hand's own mesh where he holds them;
+         the fan's place in his hold (holds.ts 103, DONNIE_FAN)
+         and the hand's pose are the men's builder's.
+   3d. If the way stayed STRAIGHT (the top's), what the pose would
+       have to give for the way to end outside his closed hand
+       (b6929.2.line.py.txt on the top's prints; tick 5965, and
+       4709 within 0.9 mm of it): the joint's distance from the
+       nearest of his cards' straight ways, and what it lacks of
+       60 mm (in my three earlier readings a joint 60 mm or more
+       from a card's middle stood through it on 8 of 827 pairs,
+       under 50 mm on 138 of 270):
+        index1   37.4 mm, lacks 22.6     index2   45.6, lacks 14.4
+        middle1  16.2 mm, lacks 43.8     middle2  18.7, lacks 41.3
+        ring1     9.1 mm, lacks 50.9     ring2    12.3, lacks 47.7
+        pinky1   28.4 mm, lacks 31.6     pinky2   31.4, lacks 28.6
+       That is: on the three going ticks at 8/9, 7/9 and 6/9 (and
+       the tick the way stands among them) his four fingers would
+       have to stand open by 14 to 51 mm at the first and second
+       joints, the ring finger most, for a straight way to pass
+       them at 60 mm. 60 mm is the distance from my readings, not
+       a bar. Whether a clip of his can give that: UNKNOWN; his
+       builder's to say.
+
+4. WHAT THIS PAPER DOES NOT SAY
+   One seed, two ways. Another seat's way, a way with his hand
+   elsewhere, the fine tier, a picture of the bowed way and its
+   look from the seat: UNKNOWN, none read. (a) reads eight bones
+   of his left hand a draw while a card of his is on its way; its
+   cost in the draw: UNKNOWN, not timed.
