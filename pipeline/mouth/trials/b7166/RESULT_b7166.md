@@ -74,4 +74,4 @@ the colour and not with the paint is NOT READ. The 1 px outside the box is (499,
 
 (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4; no limit moved. FOUND, NOT MENDED: faces 8765, 8772, 11358, 9457 of Vince's rough
 head (the lead writes 9457's entry); part 5's point colour 10, 2, 2 (the head's builders'). UNKNOWN: frame 46 c1 (498, 531). N2, N3,
-C6 NOT READ. Nothing placed, offered or laid. My own list holds no further item owed.
+C6 NOT READ. Nothing placed, offered or laid. The standing lines of my last papers (b7118, b7138, b7152) name no other item owed, mine; older papers not re-read for this.
