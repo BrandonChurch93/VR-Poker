@@ -1,0 +1,69 @@
+B6746 (3), (4): FIVE RUNS, WHAT CAME OF THEM
+Written 9:15:58 PM MT, Dec 11 2026, by the table's second builder. MINE, NOT
+CAST by the first table. Headset: UNKNOWN. MEASURED by /tmp/five.sh
+(b6746.five.sh.txt): NO_COLOR=1 npx vitest run --project unit <file>
+(run 5: --project browser). The whole print: b6746.five.raw.txt. The
+forecast was pushed before the first started: commit b287e9fd.
+Nothing ran or was read beside a run. Each file once. None cut.
+Disk by df -m /: 10,638 MB before the first, 10,633 MB after the last.
+
+1. tests/men.lookstand.test.ts alone on ab14c7dc (bound 1,300 s)
+   9:06:48 to 9:08:22 PM, 94 s by the wall, exit 0. GREEN: 3 passed
+   of 3. No dead worker. Least available 6,755 MB.
+   seed 2: last tick 67059, 2,080 new looks, 304 soon, 27 over 0.5 rad
+   (27 by the old rule); seed 3: 96413, 2,960, 443, 37 (37);
+   seed 1987: 113921, 3,569, 520, 37 (37).
+   Seed 2's line was written by second 26, seed 3's by second 55.
+   FORECAST HELD (green; 60 to 150 s).
+
+2. tests/men.lookstand.test.ts alone on e3fcb0cf (bound 1,300 s)
+   9:08:22 to 9:09:56 PM, 94 s by the wall, exit 0. GREEN: 3 passed
+   of 3. THE WORKER DID NOT END. Least available 6,706 MB.
+   Its three MEASURED lines are the line's three to the byte (sha256
+   of the three lines of each run: ee97bbc6b6df80ae, the first 16).
+   FORECAST HELD (green, held weakly).
+   So: the dead worker of 8:45 PM (14 s in, before seed 2's line,
+   which comes by second 26) did not come again on the same tree by
+   the same command. One run of one. Its cause stays UNKNOWN. That
+   time I was reading prints and history beside the run; this time
+   nothing ran beside it.
+
+3. tests/scene.sal.idle-start.test.ts on e3fcb0cf (bound 600 s)
+   9:09:56 to 9:13:07 PM, 191 s, exit 0. GREEN: 7 passed of 7. Least
+   available 6,512 MB. FORECAST HELD.
+
+4. tests/table.serve.promises.test.ts on e3fcb0cf (bound 300 s)
+   9:13:07 to 9:13:13 PM, 6 s, exit 0. GREEN: 140 passed of 140. Least
+   available 6,753 MB. FORECAST HELD.
+
+5. tests/scene.sal.collar.browser.test.ts on e3fcb0cf, the project
+   "browser" (bound 300 s)
+   9:13:13 to 9:15:09 PM, 116 s, exit 0. GREEN: 8 passed and 1
+   expected fail of 9. The expected fail is the file's own mark
+   (line 885, it.fails, "B3387 (2), expected red by name"); the file
+   is the same on the line and on the trial. Least available 4,396 MB.
+   FORECAST HELD.
+
+WHAT 3, 4 AND 5 READ ON THE LINE TODAY: UNKNOWN, not run there by me.
+
+THE LIST OF B6718 (4) ON e3fcb0cf, AS IT STANDS NOW (31 files)
+ Green in the run of 8:22 to 8:52 PM: 17.
+ Green now: men.lookstand (dead worker at 8:45 PM, green at 9:08 PM),
+   scene.sal.idle-start (cut at 8:52 PM, green at 9:13 PM),
+   table.serve.promises, scene.sal.collar.browser: 4.
+ Red on the trial and on the line alike, the same row and number:
+   scene.sal.b707-sip-look (seed 3, Donnie, tick 52120, 16 against
+   under 16): 1.
+ Not reached in that run and not run since; printed green on e3fcb0cf
+   by me earlier today: scene.sal.slice-keys, table.cutalone,
+   table.carryfan, table.heldcards, scene.donnie.mouth-neck, -reach,
+   -rim, -rows, -tongue-width: 9.
+
+ON SAL'S TICKS BY LOOKS BEGUN (B6746 (5); neither print is changed)
+ My MAN lines say none / one looks inside 539 / 195 ticks (seed 2) and
+ 916 / 220 (seed 1987); the first table's sum of the holds' own lines
+ says 504 / 230 and 899 / 237. Both are right by their own count: my
+ line puts each tick under the looks begun by that tick (zz_waysw2,
+ lines 231 and 257), the holds' lines under the looks begun by the
+ hold's last tick asked. The first table's reading of it is the one
+ the probe's lines carry.

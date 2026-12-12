@@ -1,0 +1,181 @@
+
+=== RUN 1 tests/men.lookstand.test.ts on ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 (HEAD), changes 0, zz 0
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/men.lookstand.test.ts
+BOUND stopped at 1300 s
+df -m /: /dev/root          25189 14280     10638  58% /
+START 9:06:48 PM; available 7180 MB (the available column of free -m), disk 10638 MB (the available column of df -m /)
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.lookstand.test.ts > the men: a new look and the stand-in's own from-point (lookFromStand) > seed 2: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives
+MEASURED seed 2: last tick 67059; 2080 new looks, 304 begun under 0.6 s after the look before; of those, first step turning the drawn head over 0.5 rad: 27 (by the old rule 27); the largest such first step 1.0996 rad (Sal at tick 51464, 16 ticks after the look before began); looks whose lookFromStand is not the old slice's headPointNow: 0
+
+stdout | tests/men.lookstand.test.ts > the men: a new look and the stand-in's own from-point (lookFromStand) > seed 3: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives
+MEASURED seed 3: last tick 96413; 2960 new looks, 443 begun under 0.6 s after the look before; of those, first step turning the drawn head over 0.5 rad: 37 (by the old rule 37); the largest such first step 1.2477 rad (Vince at tick 58224, 4 ticks after the look before began); looks whose lookFromStand is not the old slice's headPointNow: 0
+
+stdout | tests/men.lookstand.test.ts > the men: a new look and the stand-in's own from-point (lookFromStand) > seed 1987: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives
+MEASURED seed 1987: last tick 113921; 3569 new looks, 520 begun under 0.6 s after the look before; of those, first step turning the drawn head over 0.5 rad: 37 (by the old rule 37); the largest such first step 1.3762 rad (Sal at tick 94004, 4 ticks after the look before began); looks whose lookFromStand is not the old slice's headPointNow: 0
+
+ ✓ |unit| tests/men.lookstand.test.ts (3 tests) 89688ms
+     ✓ seed 2: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives  21610ms
+     ✓ seed 3: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives  29835ms
+     ✓ seed 1987: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives  38240ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  04:06:49
+   Duration  92.15s (transform 1.79s, setup 0ms, import 2.29s, tests 89.69s, environment 0ms)
+
+EXIT 0 of tests/men.lookstand.test.ts
+LINES WRITTEN BY THE FILE, as second:count of lines so far (read each second): 1s:3 26s:6 55s:9
+END 9:08:22 PM, 94 s by the wall; available at the least 6755 MB, now 7188 MB (the available column of free -m), read each second; disk 10638 MB
+
+=== RUN 2 tests/men.lookstand.test.ts on e3fcb0cf1f671ac58f877b76461af215d4df9ac7 (scratch/w-lookbefore-b6589), changes 0, zz 0
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/men.lookstand.test.ts
+BOUND stopped at 1300 s
+df -m /: /dev/root          25189 14280     10638  58% /
+START 9:08:22 PM; available 7192 MB (the available column of free -m), disk 10638 MB (the available column of df -m /)
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.lookstand.test.ts > the men: a new look and the stand-in's own from-point (lookFromStand) > seed 2: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives
+MEASURED seed 2: last tick 67059; 2080 new looks, 304 begun under 0.6 s after the look before; of those, first step turning the drawn head over 0.5 rad: 27 (by the old rule 27); the largest such first step 1.0996 rad (Sal at tick 51464, 16 ticks after the look before began); looks whose lookFromStand is not the old slice's headPointNow: 0
+
+stdout | tests/men.lookstand.test.ts > the men: a new look and the stand-in's own from-point (lookFromStand) > seed 3: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives
+MEASURED seed 3: last tick 96413; 2960 new looks, 443 begun under 0.6 s after the look before; of those, first step turning the drawn head over 0.5 rad: 37 (by the old rule 37); the largest such first step 1.2477 rad (Vince at tick 58224, 4 ticks after the look before began); looks whose lookFromStand is not the old slice's headPointNow: 0
+
+stdout | tests/men.lookstand.test.ts > the men: a new look and the stand-in's own from-point (lookFromStand) > seed 1987: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives
+MEASURED seed 1987: last tick 113921; 3569 new looks, 520 begun under 0.6 s after the look before; of those, first step turning the drawn head over 0.5 rad: 37 (by the old rule 37); the largest such first step 1.3762 rad (Sal at tick 94004, 4 ticks after the look before began); looks whose lookFromStand is not the old slice's headPointNow: 0
+
+ ✓ |unit| tests/men.lookstand.test.ts (3 tests) 90131ms
+     ✓ seed 2: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives  21519ms
+     ✓ seed 3: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives  29994ms
+     ✓ seed 1987: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives  38616ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  04:08:23
+   Duration  92.54s (transform 1.74s, setup 0ms, import 2.23s, tests 90.13s, environment 0ms)
+
+EXIT 0 of tests/men.lookstand.test.ts
+LINES WRITTEN BY THE FILE, as second:count of lines so far (read each second): 1s:3 26s:6 55s:9
+END 9:09:56 PM, 94 s by the wall; available at the least 6706 MB, now 7194 MB (the available column of free -m), read each second; disk 10638 MB
+
+=== RUN 3 tests/scene.sal.idle-start.test.ts on e3fcb0cf1f671ac58f877b76461af215d4df9ac7 (scratch/w-lookbefore-b6589), changes 0, zz 0
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/scene.sal.idle-start.test.ts
+BOUND stopped at 600 s
+df -m /: /dev/root          25189 14280     10638  58% /
+START 9:09:56 PM; available 7200 MB (the available column of free -m), disk 10638 MB (the available column of df -m /)
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/scene.sal.idle-start.test.ts > Report 64: a start out of an idle under 9 steps old, the glass standing on the felt > row 1, his right wrist: where one of the four actions that are not a sip starts in the idle's pose out of an idle under 9 steps old, it does not move over 60 mm in a drawn step and more than 60 mm over the action's own
+MEASURED a start out of an idle under 9 steps old: 0 of 2200 starts with a wrist step over 60 mm that is more than 60 mm over the action's own (0 steps, 0 of them on the tick of the start; the right wrist in 0 starts, the left in 0); the worst: none
+
+stdout | tests/scene.sal.idle-start.test.ts > B2798 (1), B2824: the nights of seeds 2, 1987 and 3 drawn with the mend's term off and on > row 3: in the nights of seeds 2, 1987, 3 a wrist moves over 60 mm in no more drawn steps with the mend's term than without it
+MEASURED the nights of seeds 2, 1987, 3, 49 sips. WITHOUT the mend's term: 4712 drawn steps with a wrist over 60 mm (seed 2: 1095 of 17873 drawn steps; seed 1987: 1985 of 30578 drawn steps; seed 3: 1632 of 25454 drawn steps), 5 sips with such a step from the start to step 9: seed 2 tick 26412, hand_L 68.5 mm in its step 4; seed 1987 tick 20840, hand_R 62.6 mm in its step 9; seed 1987 tick 65524, hand_R 61.5 mm in its step 9; seed 1987 tick 92252, hand_L 67.5 mm in its step 4; seed 3 tick 35196, hand_L 79.6 mm in its step 6. WITH it: 4712 drawn steps with a wrist over 60 mm (seed 2: 1095 of 17873 drawn steps; seed 1987: 1985 of 30578 drawn steps; seed 3: 1632 of 25454 drawn steps), 5 sips with such a step from the start to step 9: seed 2 tick 26412, hand_L 68.5 mm in its step 4; seed 1987 tick 20840, hand_R 62.6 mm in its step 9; seed 1987 tick 65524, hand_R 61.5 mm in its step 9; seed 1987 tick 92252, hand_L 67.5 mm in its step 4; seed 3 tick 35196, hand_L 79.6 mm in its step 6
+
+ ✓ |unit| tests/scene.sal.idle-start.test.ts (7 tests) 185780ms
+     ✓ row 1, his right wrist: where one of the four actions that are not a sip starts in the idle's pose out of an idle under 9 steps old, it does not move over 60 mm in a drawn step and more than 60 mm over the action's own  17450ms
+     ✓ row 3: in the nights of seeds 2, 1987, 3 a wrist moves over 60 mm in no more drawn steps with the mend's term than without it  167747ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  04:09:57
+   Duration  188.62s (transform 2.08s, setup 0ms, import 2.66s, tests 185.78s, environment 0ms)
+
+EXIT 0 of tests/scene.sal.idle-start.test.ts
+LINES WRITTEN BY THE FILE, as second:count of lines so far (read each second): 1s:3 23s:6
+END 9:13:07 PM, 191 s by the wall; available at the least 6512 MB, now 7197 MB (the available column of free -m), read each second; disk 10638 MB
+
+=== RUN 4 tests/table.serve.promises.test.ts on e3fcb0cf1f671ac58f877b76461af215d4df9ac7 (scratch/w-lookbefore-b6589), changes 0, zz 0
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/table.serve.promises.test.ts
+BOUND stopped at 300 s
+df -m /: /dev/root          25189 14280     10638  58% /
+START 9:13:07 PM; available 7190 MB (the available column of free -m), disk 10638 MB (the available column of df -m /)
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/table.serve.promises.test.ts > one order is one group: two dice, three darts (ruling B380, 3) > dice with 0 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn
+MEASURED, dice: least gap between two of the order over 79 ticks of the way 8.00 mm; at rest 8.00 mm (no hand on it: the table draws none)
+
+stdout | tests/table.serve.promises.test.ts > one order is one group: two dice, three darts (ruling B380, 3) > darts with 0 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn
+MEASURED, darts: least gap between two of the order over 79 ticks of the way 8.00 mm; at rest 8.00 mm (no hand on it: the table draws none)
+
+stdout | tests/table.serve.promises.test.ts > promise 2 where only the hands' boxes hold it (ruling B380, 5) > a felt with room left only under a resting hand: the search does not land a die there, and sends it by the floor
+MEASURED, a felt taken everywhere but under the right hand at rest (the most room there, hands left out: 25.5 mm at 0.11,0.34): the die lands on the floor
+
+ ✓ |unit| tests/table.serve.promises.test.ts (140 tests) 1461ms
+
+ Test Files  1 passed (1)
+      Tests  140 passed (140)
+   Start at  04:13:08
+   Duration  4.55s (transform 1.90s, setup 0ms, import 2.91s, tests 1.46s, environment 0ms)
+
+EXIT 0 of tests/table.serve.promises.test.ts
+LINES WRITTEN BY THE FILE, as second:count of lines so far (read each second): 1s:3
+END 9:13:13 PM, 6 s by the wall; available at the least 6753 MB, now 7171 MB (the available column of free -m), read each second; disk 10638 MB
+
+=== RUN 5 tests/scene.sal.collar.browser.test.ts on e3fcb0cf1f671ac58f877b76461af215d4df9ac7 (scratch/w-lookbefore-b6589), changes 0, zz 0
+COMMAND NO_COLOR=1 npx vitest run --project browser tests/scene.sal.collar.browser.test.ts
+BOUND stopped at 300 s
+df -m /: /dev/root          25189 14280     10638  58% /
+START 9:13:13 PM; available 7168 MB (the available column of free -m), disk 10638 MB (the available column of df -m /)
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/scene.sal.collar.browser.test.ts > B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and vest pixels, CIELAB, and film tie specular > rough: tie knot stays over floor at rest and under-chin box has 0 wedge / 0 strip px at rest and tick 124
+MEASURED B1790(4) rough t58 two-draw diff: diffPx=0 maxDelta=0
+
+stdout | tests/scene.sal.collar.browser.test.ts > B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and vest pixels, CIELAB, and film tie specular > rough: tie knot stays over floor at rest and under-chin box has 0 wedge / 0 strip px at rest and tick 124
+MEASURED B1626 rough pixels: rest(knot=6018, wedge=0, strip=0, collarPx=4902, tiePx=3562, vestPx=2660) t58(tieP95=92.3, wash=0.3%) t124(knot=4750, wedge=0, strip=0)
+
+stdout | tests/scene.sal.collar.browser.test.ts > B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and vest pixels, CIELAB, and film tie specular > film: tie knot stays over floor at rest and under-chin box has 0 wedge / 0 strip px at rest and tick 124
+MEASURED B1626 film pixels: rest(knot=5446, wedge=0, strip=0, collarPx=4753, tiePx=3397, vestPx=2660) t58(tieP95=112.6, wash=3.2%) t124(knot=3905, wedge=0, strip=0)
+
+stdout | tests/scene.sal.collar.browser.test.ts > B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and vest pixels, CIELAB, and film tie specular > B1656 (5): drawn collar at rest stands within 6 CIELAB units of V1 on both tiers and tiers within 6 of each other
+MEASURED B1656(5) collar Lab: V1=[82.78, 16.11, 26.12] rough=[80.55, 13.01, 25.53] (dV1=3.87) film=[80.26, 11.85, 25.09] (dV1=5.06) interTier=1.28
+
+stdout | tests/scene.sal.collar.browser.test.ts > B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and vest pixels, CIELAB, and film tie specular > B1712 (1): film tie blade lies within V1 specular bar (p95Lum <= 135.2, washPct <= 6.0%) at rest and tick 58
+MEASURED B1712(1) film tie specular: rest(p95Lum=107.8, wash=1.5%) t58(p95Lum=112.6, wash=3.2%)
+
+stdout | tests/scene.sal.collar.browser.test.ts > B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and vest pixels, CIELAB, and film tie specular > B1703 (3) & B1712 (2): drawn tie at rest stands within 6 CIELAB units of V1 on both tiers and tiers within 6 of each other
+MEASURED B1703(3) tie Lab: V1=[25.21, 24.09, 5.78] rough=[21.82, 26.62, 4.93] (dV1=4.31) film=[21.50, 24.86, 4.41] (dV1=4.03) interTier=1.86
+
+stdout | tests/scene.sal.collar.browser.test.ts > B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and vest pixels, CIELAB, and film tie specular > B1703 (3): drawn vest at rest stands within 6 CIELAB units of V1 on both tiers and tiers within 6 of each other
+MEASURED B1703(3) vest Lab: V1=[16.7, 14.73, 0.47] rough=[18.49, 14.38, 1.03] (dV1=1.91) film=[16.86, 15.17, 0.71] (dV1=0.53) interTier=1.85
+
+stdout | tests/scene.sal.collar.browser.test.ts > B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and vest pixels, CIELAB, and film tie specular > B1712 (6) & B3387 (1): rough collar-rim strip beside left jaw and specks by right jaw stay tucked at rest and tick 148 (the head's yaw from tick 0 under 2 degrees)
+MEASURED B1712(6) rough jaw-rim px: rest(left=36, right=41) t148(left=39, right=68, head yaw from tick 0 -1.1 deg); no bar: t124(left=0, right=140, head yaw -20.3 deg)
+
+stdout | tests/scene.sal.collar.browser.test.ts > B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and vest pixels, CIELAB, and film tie specular > B3387 (2), expected red by name (the bar is not set: it comes from P1 and V1 by ratio after the readers): at tick 124 as drawn (the head's yaw from tick 0 over 20 degrees) the collar's upper side in the box that follows the jaw is within its bar on both tiers
+MEASURED B3387(2) rough tick 124: head yaw from tick 0 -20.3 deg; the box moved -29,5 px with head vertex 1443 (at rest px 324.43,126.79); of 2952 rays the first surface: upper side 396, closing piece 2, standing collar 111 (1911 head, 530 sal_jacket, 396 upper side, 111 standing, 2 sal_body (not the collar), 2 closing piece)
+MEASURED B3387(2) film tick 124: head yaw from tick 0 -20.3 deg; the box moved -32,5 px with head vertex 3033 (at rest px 324.79,130.76); of 2952 rays the first surface: upper side 553, closing piece 0, standing collar 103 (2275 head, 553 upper side, 103 standing, 21 sal_jacket)
+
+stdout | tests/scene.sal.collar.browser.test.ts > B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and vest pixels, CIELAB, and film tie specular > B1759 (3) & B1790 (2): built tie at rest shows V1's diagonal stripes within 1.5x V1 contrast and knot wrap within 15 deg of V1 on both tiers
+MEASURED B1790(2) rough tie stripes: bladeW=51px slant=39deg posHpStd=7.18 negHpStd=4.63 dirRatio=1.55x perpPeriod=15px autocorr=0.506 stripesAcrossW=2.14 knotSlant=-63deg knotHpStd=18.67
+MEASURED B1790(2) film tie stripes: bladeW=51px slant=39deg posHpStd=6.61 negHpStd=4.15 dirRatio=1.59x perpPeriod=15px autocorr=0.516 stripesAcrossW=2.14 knotSlant=-57deg knotHpStd=15.40
+
+ ✓ |browser| tests/scene.sal.collar.browser.test.ts (9 tests) 110415ms
+     ✓ rough: tie knot stays over floor at rest and under-chin box has 0 wedge / 0 strip px at rest and tick 124  20140ms
+     ✓ film: tie knot stays over floor at rest and under-chin box has 0 wedge / 0 strip px at rest and tick 124  86493ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed | 1 expected fail (9)
+   Start at  04:13:14
+   Duration  113.84s (transform 2.27s, setup 0ms, import 3.22s, tests 110.42s, environment 0ms)
+
+EXIT 0 of tests/scene.sal.collar.browser.test.ts
+LINES WRITTEN BY THE FILE, as second:count of lines so far (read each second): 1s:3 10s:4 27s:7 29s:10
+END 9:15:09 PM, 116 s by the wall; available at the least 4396 MB, now 7206 MB (the available column of free -m), read each second; disk 10633 MB
+
+SUMMARY (one line a run, in the order run)
+1 GREEN exit 0 in 94 s, least available 6755 MB: tests/men.lookstand.test.ts on ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1
+2 GREEN exit 0 in 94 s, least available 6706 MB: tests/men.lookstand.test.ts on scratch/w-lookbefore-b6589
+3 GREEN exit 0 in 191 s, least available 6512 MB: tests/scene.sal.idle-start.test.ts on scratch/w-lookbefore-b6589
+4 GREEN exit 0 in 6 s, least available 6753 MB: tests/table.serve.promises.test.ts on scratch/w-lookbefore-b6589
+5 GREEN exit 0 in 116 s, least available 4396 MB: tests/scene.sal.collar.browser.test.ts on scratch/w-lookbefore-b6589
+Headset: UNKNOWN
+after: HEAD 7a5b884dd1eeaa767d390ed864043ad6140d20a9 (twentyone/local-fan-fourth), changes 0, zz 0, running 0
+FIVE DONE
