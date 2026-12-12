@@ -479,3 +479,16 @@ Of 1,259 of those (b6437/b6776_shapes_that_stand_in_the_listed_frames...json): 1
 Those two pairs alone, frown 156, noseSneer 98 (b6437/b6776_by_sum_the_frown_pair_at_156_beside_the_nosesneer...json): mean off 10.91 with no rows, 13.96 with rows. Frown pair alone: 15.41, 4.72.
 Why: NOT READ. Nothing MET. One page items 143 to 148.
 Next: the smile pair beside viseme_U, by sum. Mail 12:13 AM.
+
+The block above was NOT SENT (read LN came after it); the block below replaces it.
+
+## Mail of 11:49 PM MT Dec 11 (144 words; NOT YET SENT)
+
+Clock 11:49 PM MT. Disk / 3029 MB. Tip c78a99c77. No head file made or changed; nothing fitted, drawn, offered.
+MISSES: fallen 118 of 497; 4 not judged. New: LF3, LJ2, LN1, LN2.
+Found by sum on paper, read against his records (none holds these); film ecafd11e NOT FITTED; not his reader.
+Frames whose mean off is over 10 degrees, of 28,933 (b6437/b6776_frames_with_the_greatest_mean_off...json): no rows 18,289; the scratch's nine 15,413; a row on every shape 1,260.
+Of 1,259 of those (b6437/b6776_shapes_that_stand_in_the_listed_frames...json): 1,027 hold the frown pair with the noseSneer pair; 124 neither, all with a viseme.
+Those two pairs alone, frown 156, noseSneer 98 (b6437/b6776_by_sum_the_frown_pair_at_156_beside_the_nosesneer...json): mean off 10.91 with no rows, 13.96 with rows. Frown pair alone: 15.41, 4.72.
+Why: NOT READ. Nothing MET. One page items 143 to 149.
+Next, running: the frames over 10 on rough 0ede6f9a, by sum. Mail 12:14 AM.
