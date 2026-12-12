@@ -5714,6 +5714,57 @@ count of mine is by the fall column's difference; the step column is not my coun
 - A (55460d3f) and C (33cc73f1): on scratch, not offered, named for no join. B1 stays on the NOT MET list in those words. Row E MET by print on rough
   and no more than that. Row (i) green on nights 3 and 7 alone. The lead calls nothing MET.
 
+## 67. B6897: THE HOLD A HAIR UNDER 2.0 DEG, A SCRATCH TRIAL ON C (443fbe65): THE ALL-DIGIT READ, TWELVE NIGHTS
+
+Written 2:18 AM MT, Dec 12. Root free 1695 MB (MEASURED: df -m /). Scratch: not offered, named for no join. The lead calls nothing MET.
+
+### 67.1 The ruling and the build
+
+B6897 (1): the rule is not moved: a step counts when it is over 2.0 deg on the float; by it A and C do not count fewer than the third (STATED, the lead).
+B6897 (2): granted as a scratch trial and no more, the hold a hair under 2.0 (at least 0.0015 deg), on A or on C.
+Named: C, because C holds A's hold and the carry and ages 0 to +80 are A's to the letter, so one build and one read cover both.
+Build 443fbe6521aba2396a09a16674133bd33e0223ef, branch agent/sal2-fall-hair-trial, parent 33cc73f1. src/scenes/sal/built/man.ts alone, 5 lines in and
+2 out: the clamp's two sides and the carry's paid line use KEYS_HEAD_FALL_STEP_RAD less 0.0015 deg. keys.ts untouched. MEASURED: npx tsc --noEmit exit 0.
+The 105 scene and world files on it: NOT RUN (B6897 (3)). Forecast pushed before the build: be18a457 (WORDS.b6897-hold-a-hair-under-forecast.md).
+
+### 67.2 The read (MEASURED: BUILD=443fbe65 TAG=H NIGHTS="21 14 16 27 11 26 28 13 29 12 7 3" bash b6818.f.sh; python3 floatH.py)
+
+12 runs, each exit 0, 219 s in all (2:13:03 to 2:16:45 AM), root 1,695 MB before, low 1,681, 1,695 after. Prints: kit/notes/sal2/prints/b6897/ (bdf9aa7a).
+
+| build | steps over 2.0 deg on the float, ages +4 to +88, twelve nights | without the +88 steps | held steps | held steps over 2.0 |
+|---|---|---|---|---|
+| third (ff957454) | 31 | 26 | none (no hold) | none |
+| A (55460d3f) | 54 | 49 | 57 | 42 |
+| C (33cc73f1) | 56 | 51 | 61 | 46 |
+| hair trial (443fbe65) | 10 | 5 | 61 | 0 |
+
+The 10 by name: +16 on nights 21, 28, 29, 12, 3 (+5.781808, +6.951885, +6.828679, +5.987447, +6.860346: the lift's most runs out; C's sizes plus
+0.0015) and +88 on nights 21, 29, 12, 7, 3 (-3.581491, -3.636038, -3.581491, -3.581491, -3.581491: the look's own turn; C's to the digit).
+Held steps: least 1.998475 (night 29 +12), most 1.998512 (night 29 +24); none between 1.9990 and 2.0; by night 3: 8, 12: 8, 14: 10, 16: 11, 21: 8, 28: 8, 29: 8.
+The carry: night 14 -1.9985 at +84 and +88, fall 8.847081 at +88, paid at +92 with +0.576525 (C: 8.832081, +0.591525); night 16 -1.9985 at +84 and +88,
+fall 7.696758, paid at +92 with -1.371110 (C: 7.680258, -1.354610). From +92 the fall is C's to all digits.
+Past +88: the same 12 steps of the look's own over 2.0 as on C (nights 21, 12: -5.07, -5.28, -4.26; night 29: -5.21, -5.52, -4.50; nights 7, 3: -5.07
+at +92; night 14: -2.09 at +100). The faces' side: found, not mended; the lead carries it (B6897 (4)).
+Beside C's all-digit print, ages 0 to +100: the lean, spine_1, the chest, the trunk under the neck, the head bone's move, the hold's step, the hold from
+the plan's place and the place from the rest shoulder the same on every line of all twelve nights. The fall and the face's pitch part by 0.02 deg at
+most as printed (all digits: 0.016500, night 16 +88). Lines not the same as C's: night 21: 5, 14: 10, 16: 9, 28: 6, 29: 7, 12: 5, 3: 6; nights 27, 11,
+26, 13, 7: none. The fall at the touch on nights 21, 28, 29, 12, 3: 20.99538 (C 20.99988).
+
+### 67.3 The forecast beside the read, misses first
+
+- H7 fell in one line: forecast the fall at the touch printing 20.99; it prints 21.00 (20.99538 rounds up).
+- H1 fell in its size: forecast about 4 lines in and 3 out; 5 in, 2 out.
+- Not forecast: the reader's "(step)" column (the head bone's own turn into the whole step) parts from C's by up to 0.02 deg (night 14 +92).
+- Stood: H2 (10; 5), H3 (61 held, none over 2.0, all between 1.998475 and 1.998525), H4, H5, H6, H8, H9 (219 s for about 220; low 14 MB under the start),
+  H10's fall did not show (no step of the look's own between 1.9985 and 2.0).
+
+### 67.4 What this does and does not say
+
+By the rule on the float the hair trial counts 10 where the third counts 31, and none of the 10 is a step the hold lays. It says nothing of a picture:
+no page was drawn (UNKNOWN). Why the code's fall parts from the bones' fall by up to 0.00015 deg: NOT READ. B1 stays on the NOT MET list in those
+words. Row E MET by print on rough and no more than that. Row (i) green on nights 3 and 7 alone.
+NOT DONE, by name: the 105 files on 443fbe65, on d13ae142, on a2d474ec; the third trial's all digits on its ten other nights.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -5963,3 +6014,5 @@ ADDED Dec 11 (section 64, B6758): nights 12, 7, 3 read by unit on the third tria
 ADDED Dec 11 (section 65, B6765): the fourth trial A (55460d3f, the fall's change held to 2.0 deg a whole step on the face's pitch; man.ts and keys.ts alone) keeps 12 whole steps over 2.0 deg on the twelve nights where the third trial keeps 31, the same 12 as forecast; C on top of it (33cc73f1, the hold carried past the part's end) keeps 10 by the reader, which ends at +88 with 2.09 and 1.75 deg still owed on nights 14 and 16. The hold, the lean and the trunk read the same as the third trial on all 276 whole steps; the head bone's step differs by 0.60 mm at most. The fall at the touch reads 21.00 for 30.00 on five nights. Two strips on rough are pushed; how they read is the lead's to say. tests/scene.sal.* and tests/world.sal.* NOT RUN on either. Both on scratch, not offered, named for no join. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
 
 ADDED Dec 12 (section 66, B6792, B6795, B6818): the 105 scene and world files read on A (55460d3f) and on C (33cc73f1) as on the third trial, row for row: 97 files exit 0 and the same eight red, 473 rows passed, 34 failed, 12 expected fail on each; no file of the 105 bars the head's fall. By an all-digit unit read the steps over 2.0 deg on the float are 54 on A and 56 on C against the third trial's 31: the hold lays the fall at 2.0, not under it, and 42 and 46 of the held steps land over by 0.000012 deg at most; over 2.0001 the counts are 12 and 10. The carry on C is paid at +92 on nights 14 and 16. Past +88 the look's own turn goes on in steps of up to 5.52 deg (the faces' side, found, not mended). A and C on scratch, not offered, named for no join. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
+
+ADDED Dec 12 (section 67, B6897): the hold a hair under 2.0 deg (0.0015), a scratch trial on C, 443fbe65, man.ts alone, tsc exit 0, the 105 files NOT RUN on it. By the all-digit read on the twelve nights the steps over 2.0 deg on the float, ages +4 to +88, are 10 (third 31, A 54, C 56): five at +16 where the lift's most runs out and five at +88 of the look's own turn; of 61 held steps none is over 2.0 (least 1.998475, most 1.998512). The carry is paid at +92 on nights 14 and 16. Past +88 the same 12 steps of the look's own as on C. Scratch, not offered, named for no join. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
