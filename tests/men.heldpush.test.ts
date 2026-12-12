@@ -30,17 +30,18 @@ import { joinVince, reachVince, seatVince } from "../src/scenes/vince/built/man"
 import { readTheList } from "../src/sound/testing/listread";
 
 const BAR_MM = WRIST_PACE_M * 1000;
-const SEED = 2;
-const FROM = 47_380;
-const TO = 47_640;
+// (B6947 (2)) The window is the row's own; the top up's probe sets another before it reads.
+let SEED = 2;
+let FROM = 47_380;
+let TO = 47_640;
 type Man = "Vince" | "Donnie";
 type Side = "L" | "R";
 const MEN: readonly Man[] = ["Vince", "Donnie"];
 // THE PRINT OF B6891 (4) (a scratch print, no bar): Donnie's pads against the felt, tick by tick, as
 // tests/men.reach.helpers.ts takes them (its PAD, railR, feltY and its lines 280 to 288 and 335 to 338).
 const PAD = /^(thumb|index|middle|ring|little|pinky)_3_R$/;
-const PADS_FROM = 47_408;
-const PADS_TO = 47_470;
+let PADS_FROM = 47_408;
+let PADS_TO = 47_470;
 const RAIL_R = TABLE.feltRadius + TABLE.railRise;
 const FELT_Y = TABLE.feltY;
 // THE PROBE OF B6933 (1) (a scratch print, no bar): every pad point of Donnie's against the rail AS DRAWN, read from
@@ -117,7 +118,7 @@ const seat = async (): Promise<{ men: Record<Man, Drawer>; bones: Record<Man, Re
 };
 
 describe("a scratch trial's row (B6841): a held payment's way in the night of seed 2", () => {
-  it("ticks 47,380 to 47,640, list read, rough files: Donnie's held push is in the window, and no wrist of Vince or Donnie goes over 60 mm in one tick of it", async () => {
+  const row = async (bars: boolean): Promise<void> => {
     const read = await readTheList();
     const seated = await seat();
     try {
@@ -172,14 +173,14 @@ describe("a scratch trial's row (B6841): a held payment's way in the night of se
           drew[m] = now;
           if (m === "Donnie" && world.tick >= PADS_FROM && world.tick <= PADS_TO) {
             const seen = new Set<THREE.Skeleton>();
-            let lowY = Infinity, lowR = 0, under = 0;
+            let lowY = Infinity, lowR = 0, under = 0, underY = Infinity, underR = 0;
             let inR = Infinity, outR = 0, ring = 0;
             const ins = { rough: 0, film: 0 }, deep = { rough: 0, film: 0 }, deepAt = { rough: "", film: "" };
             for (const pad of padsOf) {
               if (!seen.has(pad.s.skeleton)) { pad.s.skeleton.update(); seen.add(pad.s.skeleton); }
               pad.s.getVertexPosition(pad.i, q).applyMatrix4(pad.s.matrixWorld);
               const r = Math.hypot(q.x, q.z);
-              if (q.y < FELT_Y && r < RAIL_R) under++;
+              if (q.y < FELT_Y && r < RAIL_R) { under++; if (q.y < underY) { underY = q.y; underR = r; } }
               if (q.y < lowY) { lowY = q.y; lowR = r; }
               if (r < inR) inR = r;
               if (r > outR) outR = r;
@@ -195,7 +196,7 @@ describe("a scratch trial's row (B6841): a held payment's way in the night of se
             }
             railRows.push({ tick: world.tick, inside: { ...ins }, deep: { ...deep }, text: `pad points from ${(inR * 1000).toFixed(0)} to ${(outR * 1000).toFixed(0)} mm out, ${ring} of ${padsOf.length} over the rail's ring (516 to 600 mm); under the rail's drawn face: ${SETS.map((set) => `${set} ${ins[set]} of ${padsOf.length}${ins[set] ? `, deepest ${(deep[set] * 1000).toFixed(1)} mm (${deepAt[set]})` : ""}`).join("; ")}` });
             seated.bones.Donnie.R.getWorldPosition(q);
-            padRows.push({ tick: world.tick, under, text: `${now}, clock step ${shown.now?.step ?? "?"}${shown.reached ? `, share ${shown.reached.share.toFixed(3)}` : ""}; wrist ${((q.y - FELT_Y) * 1000).toFixed(1)} mm over the felt, ${(Math.hypot(q.x, q.z) * 1000).toFixed(0)} mm out; lowest pad point ${((lowY - FELT_Y) * 1000).toFixed(1)} mm, ${(lowR * 1000).toFixed(0)} mm out of ${(RAIL_R * 1000).toFixed(0)}; pad points under the felt inside the rail ${under} of ${padsOf.length}` });
+            padRows.push({ tick: world.tick, under, text: `${now}, clock step ${shown.now?.step ?? "?"}${shown.reached ? `, share ${shown.reached.share.toFixed(3)}` : ""}; wrist ${((q.y - FELT_Y) * 1000).toFixed(1)} mm over the felt, ${(Math.hypot(q.x, q.z) * 1000).toFixed(0)} mm out; lowest pad point ${((lowY - FELT_Y) * 1000).toFixed(1)} mm, ${(lowR * 1000).toFixed(0)} mm out of ${(RAIL_R * 1000).toFixed(0)}; pad points under the felt inside the rail ${under} of ${padsOf.length}${under ? `, the deepest of them ${((FELT_Y - underY) * 1000).toFixed(1)} mm under at ${(underR * 1000).toFixed(0)} mm out` : ""}` });
           }
         }
         if (!inWindow) continue;
@@ -237,10 +238,21 @@ describe("a scratch trial's row (B6841): a held payment's way in the night of se
         const deepest = hit.reduce((m, r) => (r.deep[set] > m.d ? { d: r.deep[set], t: r.tick } : m), { d: 0, t: -1 });
         console.log(`RAIL SUM ${set}: ticks with a pad point under the rail's drawn face ${hit.length} of ${railRows.length}${hit.length ? ` (${hit[0]!.tick} to ${hit[hit.length - 1]!.tick}; before the giver's touch ${hit.filter((r) => r.tick < windows.g[0]).length}, from it on ${hit.filter((r) => r.tick >= windows.g[0]).length}); deepest ${(deepest.d * 1000).toFixed(1)} mm on tick ${deepest.t}; most points on one tick ${Math.max(...hit.map((r) => r.inside[set]))}` : ""}`);
       }
+      if (!bars) return;
       expect([...heldSeen.keys()].some((key) => key.startsWith("Donnie ")), "a held push of Donnie's in the window").toBe(true);
       expect(over, `ticks of the window with a wrist over ${BAR_MM} mm`).toEqual([]);
     } finally {
       seated.leave();
     }
+  };
+  it("ticks 47,380 to 47,640, list read, rough files: Donnie's held push is in the window, and no wrist of Vince or Donnie goes over 60 mm in one tick of it", () => row(true), 300_000);
+  // THE PROBE OF B6947 (2) (a scratch print, no bar): Donnie's top up before his held call in the night of seed 1987.
+  it("a scratch probe (B6947 (2)): seed 1987, ticks 38,860 to 38,892, Donnie's pads against the felt and the rail as drawn on his top up, no bar", async () => {
+    SEED = 1987;
+    FROM = 38_860;
+    TO = 38_960;
+    PADS_FROM = 38_860;
+    PADS_TO = 38_892;
+    await row(false);
   }, 300_000);
 });
