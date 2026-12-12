@@ -5953,3 +5953,47 @@ in full: B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md.
   by_point_film_ecafd11e_against_scratch_13409779...json; b6437/
   b6729_frames_by_the_smiles_weight...json). Why: NOT READ.
 - Nothing is MET; nothing is built on the head (B6402 (2)).
+
+## The shape-normal row by sum, a row on every shape (written 11:54 PM MT, Dec 11)
+
+All of this is by sum in memory, on paper; NO head file was made,
+none fitted, nothing drawn; it is NOT his reader shape_normals.py
+and reads no row of the gate. It turns no row and meets nothing.
+Read against his records by content: none holds these reads.
+
+- Mean off in degrees over every frame of Donnie's line files (join
+  0743e0b4e), skin points of the lips' box that the frame moves:
+  film ecafd11e NOT FITTED: no rows 12.330; the scratch's nine
+  10.879; a row on every shape (67) 4.723. Rough 0ede6f9a NOT
+  FITTED: 14.258; 12.511; a row on every shape (57) 5.665 (b6437/
+  b6776_mean_off_and_point_frames_over_20_and_over_5_by_sum_...
+  film..., ...rough...json).
+- Frames whose own mean off is over 10 degrees: film, of 28,933:
+  18,289; 15,413; 1,260. Rough, of 28,932: 19,394; 16,599; 3,297
+  (b6437/b6776_frames_with_the_greatest_mean_off_...film...json;
+  b6437/b6776_the_1300_frames_..._rough_...json).
+- What a row on every shape leaves, film: of the 1,259 listed
+  frames over 10, 1,036 lie in the seven line files that hold
+  mouthFrown at 156 or 104 in every frame (moods stern 0.9 and
+  0.6); 1,027 hold the frown pair with the noseSneer pair (b6437/
+  b6776_shapes_that_stand_in_the_listed_frames_over_10_...json).
+  Those two pairs alone at 156 and 98: mean off 10.91 with no rows,
+  13.96 with a row on each (the frown pair alone: 15.41, 4.72)
+  (b6437/b6776_by_sum_the_frown_pair_at_156_beside_the_nosesneer_
+  pair_at_98_...json).
+- With a row on every shape 351,693 point-frames of the film are
+  further off than with no rows by over 10 degrees (the scratch's
+  nine: 147,399); 111,431 of them sit on the 46 points of triangles
+  under 0.05 mm (b6437/b6776_by_sum_every_frame_the_nine_against_a_
+  row_on_every_shape_...json; b6437/b6776_further_off_point_frames_
+  on_low_triangles_...json).
+- Each shape alone at weight 1 with its own row: 0 points further
+  off; alone at weight 0.5: 229 summed over the 67 shapes; two
+  shapes together at weight 1: 17,514 summed over 2,211 twos
+  (b6437/b6776_each_shape_alone_...json; b6437/b6776_two_shapes_
+  together_...json).
+- Why, in each: NOT READ; no cause supposed. The row B2266 (5)
+  stays red by name. Whether the normals road opens beyond the one
+  scratch is the lead's to rule (B6609 (3), B6616 (2)); no file is
+  made for it without his word. Forecasts: 500 cells, 119 not held,
+  4 not judged.
