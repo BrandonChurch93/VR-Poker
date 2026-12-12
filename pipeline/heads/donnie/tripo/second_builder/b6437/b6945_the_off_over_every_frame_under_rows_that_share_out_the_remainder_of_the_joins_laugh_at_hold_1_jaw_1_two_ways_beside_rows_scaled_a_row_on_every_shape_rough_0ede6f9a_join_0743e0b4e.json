@@ -1,0 +1,338 @@
+{
+ "tool": "the_off_over_every_frame_under_rows_that_share_out_the_remainder_at_one_named_face_two_ways_beside_rows_scaled_by_sum_no_file_made.py",
+ "firstLine": "A SUM IN MEMORY; no head file made; it calls nothing MET",
+ "root": "/tmp/w/j3",
+ "head": "donnie-head.rough.glb",
+ "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "jawScale": 0.62,
+ "lineFilesRead": 170,
+ "framesRead": 29607,
+ "curvesNamedThatAreNoShapeOfTheFile": [],
+ "rows": [
+  "eyeBlinkLeft",
+  "eyeLookDownLeft",
+  "eyeLookInLeft",
+  "eyeLookOutLeft",
+  "eyeLookUpLeft",
+  "eyeSquintLeft",
+  "eyeWideLeft",
+  "eyeBlinkRight",
+  "eyeLookDownRight",
+  "eyeLookInRight",
+  "eyeLookOutRight",
+  "eyeLookUpRight",
+  "eyeSquintRight",
+  "eyeWideRight",
+  "jawOpen",
+  "mouthFunnel",
+  "mouthPucker",
+  "mouthLeft",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "mouthFrownLeft",
+  "mouthFrownRight",
+  "mouthStretchLeft",
+  "mouthStretchRight",
+  "mouthRollLower",
+  "mouthRollUpper",
+  "mouthShrugLower",
+  "mouthShrugUpper",
+  "mouthPressLeft",
+  "mouthPressRight",
+  "mouthLowerDownLeft",
+  "mouthLowerDownRight",
+  "mouthUpperUpLeft",
+  "mouthUpperUpRight",
+  "browDownLeft",
+  "browDownRight",
+  "browInnerUp",
+  "browOuterUpLeft",
+  "browOuterUpRight",
+  "cheekSquintLeft",
+  "cheekSquintRight",
+  "noseSneerLeft",
+  "noseSneerRight",
+  "viseme_PP",
+  "viseme_FF",
+  "viseme_TH",
+  "viseme_DD",
+  "viseme_kk",
+  "viseme_CH",
+  "viseme_SS",
+  "viseme_nn",
+  "viseme_RR",
+  "viseme_aa",
+  "viseme_E",
+  "viseme_I",
+  "viseme_O",
+  "viseme_U"
+ ],
+ "rowsNamed": 57,
+ "framesThatMoveTheBox": 28996,
+ "differentFacesRead": 24373,
+ "skinPointsOfTheBox": 468,
+ "movedPointFrames": 12775721,
+ "times": [
+  "byTheSizeOfEachRowsPart",
+  "evenly"
+ ],
+ "furtherOffUnderRowsOfWeight1Scaled": 318406,
+ "furtherOffUnderRowsWithTheFacesRemainderShared": {
+  "byTheSizeOfEachRowsPart": 283143,
+  "evenly": 282565
+ },
+ "meanOffNoRows": 14.258,
+ "meanOffScaled": 5.665,
+ "meanOffRemainderShared": {
+  "byTheSizeOfEachRowsPart": 5.556,
+  "evenly": 5.517
+ },
+ "byRowsStandingAtThePointInTheFrame": {
+  "movedPointFrames": {
+   "0": 192012,
+   "1": 1514369,
+   "2": 2526742,
+   "3": 3338828,
+   "4": 2192686,
+   "5": 1814698,
+   "6": 747251,
+   "7orMore": 449135
+  },
+  "furtherOffScaled": {
+   "0": 0,
+   "1": 1352,
+   "2": 13538,
+   "3": 51253,
+   "4": 60229,
+   "5": 98631,
+   "6": 57542,
+   "7orMore": 35861
+  },
+  "furtherOffRemainderShared": {
+   "byTheSizeOfEachRowsPart": {
+    "0": 0,
+    "1": 1456,
+    "2": 13876,
+    "3": 50975,
+    "4": 52390,
+    "5": 80796,
+    "6": 50806,
+    "7orMore": 32844
+   },
+   "evenly": {
+    "0": 0,
+    "1": 1342,
+    "2": 13432,
+    "3": 49773,
+    "4": 52430,
+    "5": 82083,
+    "6": 50634,
+    "7orMore": 32871
+   }
+  },
+  "meanOffNoRows": {
+   "0": 1.79,
+   "1": 3.976,
+   "2": 8.942,
+   "3": 15.244,
+   "4": 15.869,
+   "5": 22.208,
+   "6": 21.103,
+   "7orMore": 25.45
+  },
+  "meanOffScaled": {
+   "0": 1.79,
+   "1": 1.3,
+   "2": 3.058,
+   "3": 4.86,
+   "4": 6.169,
+   "5": 9.95,
+   "6": 11.604,
+   "7orMore": 13.025
+  },
+  "meanOffRemainderShared": {
+   "byTheSizeOfEachRowsPart": {
+    "0": 1.79,
+    "1": 1.357,
+    "2": 3.208,
+    "3": 5.052,
+    "4": 5.981,
+    "5": 9.208,
+    "6": 10.949,
+    "7orMore": 12.469
+   },
+   "evenly": {
+    "0": 1.79,
+    "1": 1.336,
+    "2": 3.154,
+    "3": 4.971,
+    "4": 5.929,
+    "5": 9.238,
+    "6": 10.941,
+    "7orMore": 12.489
+   }
+  }
+ },
+ "pointFramesOffOver10Degrees": {
+  "noRows": 5268502,
+  "scaled": 1659502,
+  "remainderShared": {
+   "byTheSizeOfEachRowsPart": 1591767,
+   "evenly": 1584842
+  }
+ },
+ "pointFramesOffOver20Degrees": {
+  "noRows": 2384492,
+  "scaled": 833112,
+  "remainderShared": {
+   "byTheSizeOfEachRowsPart": 798271,
+   "evenly": 793899
+  }
+ },
+ "pointFramesNearerThanUnderNoRowsByOver10Degrees": {
+  "scaled": 3571292,
+  "remainderShared": {
+   "byTheSizeOfEachRowsPart": 3588394,
+   "evenly": 3594131
+  }
+ },
+ "face": "the_joins_laugh_hold_1_jaw_1",
+ "shapesOfTheFace": {
+  "jawOpen": 0.6,
+  "mouthSmileLeft": 1.0,
+  "mouthSmileRight": 1.0,
+  "cheekSquintLeft": 0.75,
+  "cheekSquintRight": 0.75,
+  "mouthLowerDownLeft": 1.0,
+  "mouthLowerDownRight": 1.0,
+  "mouthUpperUpLeft": 0.25,
+  "mouthUpperUpRight": 0.25,
+  "browOuterUpLeft": 0.34,
+  "browOuterUpRight": 0.38,
+  "browInnerUp": 0.36
+ },
+ "shapesOfTheFaceWithARow": [
+  "jawOpen",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "cheekSquintLeft",
+  "cheekSquintRight",
+  "mouthLowerDownLeft",
+  "mouthLowerDownRight",
+  "mouthUpperUpLeft",
+  "mouthUpperUpRight",
+  "browOuterUpLeft",
+  "browOuterUpRight",
+  "browInnerUp"
+ ],
+ "shapesOfTheFaceThatStandInNoLineFrame": [
+  "mouthLowerDownLeft",
+  "mouthLowerDownRight",
+  "mouthUpperUpLeft",
+  "mouthUpperUpRight"
+ ],
+ "pointsOfTheBoxWhereTheRemainderIsShared": 442,
+ "remainderMeanLength": 0.3778,
+ "remainderGreatestLength": 2.2496,
+ "greatestLengthOfEachOfTheFacesRows": {
+  "jawOpen": {
+   "scaled": 1.943,
+   "byTheSizeOfEachRowsPart": 1.854,
+   "evenly": 1.615
+  },
+  "mouthSmileLeft": {
+   "scaled": 1.862,
+   "byTheSizeOfEachRowsPart": 1.459,
+   "evenly": 1.566
+  },
+  "mouthSmileRight": {
+   "scaled": 1.36,
+   "byTheSizeOfEachRowsPart": 1.32,
+   "evenly": 1.178
+  },
+  "cheekSquintLeft": {
+   "scaled": 1.085,
+   "byTheSizeOfEachRowsPart": 0.679,
+   "evenly": 0.721
+  },
+  "cheekSquintRight": {
+   "scaled": 1.515,
+   "byTheSizeOfEachRowsPart": 0.734,
+   "evenly": 1.054
+  },
+  "mouthLowerDownLeft": {
+   "scaled": 0.918,
+   "byTheSizeOfEachRowsPart": 0.676,
+   "evenly": 0.788
+  },
+  "mouthLowerDownRight": {
+   "scaled": 1.723,
+   "byTheSizeOfEachRowsPart": 0.81,
+   "evenly": 1.284
+  },
+  "mouthUpperUpLeft": {
+   "scaled": 1.989,
+   "byTheSizeOfEachRowsPart": 2.325,
+   "evenly": 1.968
+  },
+  "mouthUpperUpRight": {
+   "scaled": 1.992,
+   "byTheSizeOfEachRowsPart": 3.527,
+   "evenly": 2.72
+  },
+  "browOuterUpLeft": {
+   "scaled": 0.0,
+   "byTheSizeOfEachRowsPart": 0.0,
+   "evenly": 0.0
+  },
+  "browOuterUpRight": {
+   "scaled": 0.0,
+   "byTheSizeOfEachRowsPart": 0.0,
+   "evenly": 0.0
+  },
+  "browInnerUp": {
+   "scaled": 0.0,
+   "byTheSizeOfEachRowsPart": 0.0,
+   "evenly": 0.0
+  }
+ },
+ "atTheNamedFace": {
+  "noRows": {
+   "pointsTheFaceMoves": 444,
+   "meanOffDeg": 32.77,
+   "offOver10Deg": 404,
+   "offOver20Deg": 309,
+   "largestOffDeg": 161.7
+  },
+  "scaled": {
+   "pointsTheFaceMoves": 444,
+   "meanOffDeg": 19.98,
+   "offOver10Deg": 237,
+   "offOver20Deg": 127,
+   "largestOffDeg": 155.2
+  },
+  "remainderShared": {
+   "byTheSizeOfEachRowsPart": {
+    "pointsTheFaceMoves": 444,
+    "meanOffDeg": 0.02,
+    "offOver10Deg": 0,
+    "offOver20Deg": 0,
+    "largestOffDeg": 4.8
+   },
+   "evenly": {
+    "pointsTheFaceMoves": 444,
+    "meanOffDeg": 0.02,
+    "offOver10Deg": 0,
+    "offOver20Deg": 0,
+    "largestOffDeg": 4.8
+   }
+  }
+ },
+ "notApplied": "beat floor, caps, eases and the adds of rest that the page lays on a spoken frame"
+}

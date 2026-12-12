@@ -3438,3 +3438,14 @@ and you say which in your next mail."
   the numbers of reads OF, OG, OH, OI, OJ as mailed).
 - B7045 (1) from here: the limit of 5 is read at the join's face
   (jawOpen 0.60, mouthUpperUp 0.25). No row of record reworded.
+
+## Note of 8:41 AM MT Dec 12
+
+- Read OM written (item 221): read OF's reader unchanged, rows
+  fitted to the join's laugh at both 1, the 170 line files'
+  frames. Mean off SCALED / by size / evenly: film 4.723 / 4.77
+  / 4.746; rough 5.665 / 5.556 / 5.517. OM3, OM4 fell. Tally 784
+  cells, 181 not held, 5 not judged. With OK and OL this is all
+  B7045 (2) orders, run as THREE starts before and across the
+  ruling's coming. OK, OL, OM NOT YET MAILED at this note. No
+  start is running. Next item 222; next read ON.

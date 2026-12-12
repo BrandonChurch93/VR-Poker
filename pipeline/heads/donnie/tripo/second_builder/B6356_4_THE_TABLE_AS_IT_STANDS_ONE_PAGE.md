@@ -4361,6 +4361,85 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   forecast). Why: NOT READ. No cause supposed. Nothing MET; no set
   picked or offered.
 - Tally: 778 cells, 179 not held, 5 not judged.
+221. Added 8:41 AM MT Dec 12: read OM (run 8:31 to 8:40 AM by its
+  log; forecast 2c4ee5822 pushed first).
+  By sum over EVERY frame of Donnie's 170 line files, NOT FITTED,
+  NO head file made, NO draw (read OF's reader 33b53df28,
+  unchanged, given another --face, laid as read OF laid them; two
+  records b6437/b6945_the_off_over_every_frame_under_rows_that_
+  share_out_the_remainder_of_the_joins_laugh_at_hold_1_jaw_1_two_
+  ways_beside_rows_scaled_a_row_on_every_shape_{film_ecafd11e,
+  rough_0ede6f9a}_join_0743e0b4e.json).
+  ONE start, inside its bound of 25 minutes (9 by its log, 8:31 to
+  8:40 AM); disk / at its start 2,967 MB, 2,966 after. Heads read
+  back: ecafd11e 0ede6f9a 13409779. Its log of errors is empty.
+  Started under B6945 (2) before the lead's B7045 came (8:35 AM);
+  B7045 (2) orders this read among others.
+  The rows that share a remainder are fitted to THE JOIN'S LAUGH
+  AT HOLD 1, JAW 1 (jawOpen 0.6, mouthUpperUp 0.25 and the rest),
+  the face B7045 (1) says the limit of 5 is read at from here; in
+  read OF they were fitted to the face of jawOpen 0.5.
+  Film ecafd11e, TIER film, the lips' box, 29,126 frames that move
+  it of 29,607, 22,957,527 moved point-frames; SCALED / shared by
+  size / shared evenly (read OF's two in brackets):
+  - mean off 4.723 / 4.77 / 4.746 (4.744, 4.768; no rows 12.33);
+  - off over 10 degrees 1,998,153 / 1,977,725 / 1,969,218
+    (1,975,664, 1,992,514; no rows 7,959,024);
+  - off over 20 degrees 1,123,518 / 1,110,148 / 1,105,153
+    (1,105,362, 1,108,435; no rows 3,343,811);
+  - further off than under no rows by over 10 degrees 351,693 /
+    338,357 / 336,789 (338,930, 338,319);
+  - nearer by over 10 degrees 5,686,954 / 5,630,290 / 5,646,697
+    (5,633,049, 5,617,333).
+  Rough 0ede6f9a, TIER rough, the lips' box, 28,996 frames that
+  move it, 12,775,721 moved point-frames:
+  - mean off 5.665 / 5.556 / 5.517 (5.533, 5.517; no rows 14.258);
+  - off over 10 degrees 1,659,502 / 1,591,767 / 1,584,842
+    (1,583,655, 1,586,992; no rows 5,268,502);
+  - off over 20 degrees 833,112 / 798,271 / 793,899 (796,780,
+    794,452; no rows 2,384,492);
+  - further off by over 10 degrees 318,406 / 283,143 / 282,565
+    (282,424, 282,291);
+  - nearer by over 10 degrees 3,571,292 / 3,588,394 / 3,594,131
+    (3,609,528, 3,602,358).
+  At the face itself, as read OK: film 799 points, no rows 28.0,
+  SCALED 13.73, both ways 0.01; rough 444; 32.77; 19.98; 0.02.
+  mouthLowerDownLeft, mouthLowerDownRight, mouthUpperUpLeft and
+  mouthUpperUpRight stand in no line frame.
+  OM1 HELD (170; 29,607; 29,126; 22,957,527; 12.33; 4.723; 28,996;
+  12,775,721; 14.258; 5.665). OM2 HELD (28.0; 13.73; 0.01; 32.77;
+  19.98; 0.02). OM3 FELL (4.77 over 4.744). OM4 FELL (4.746 over
+  4.723). OM5 HELD (1,105,153 under 1,123,518). OM6 HELD (5.517
+  under 5.665).
+  So by sum alone, over the lines' frames: (1) rows fitted to the
+  join's laugh at both 1 read beside SCALED within 0.05 of a
+  degree by mean on film (over it: 4.77 and 4.746 against 4.723)
+  and under it on rough by 0.11 and 0.15 (5.556 and 5.517 against
+  5.665). (2) On film they leave fewer point-frames off over 10
+  and over 20 degrees than SCALED and fewer further off, both
+  ways, and fewer nearer by over 10; on rough fewer over 10, over
+  20 and further off, and more nearer. (3) Beside read OF's rows
+  (the jawOpen 0.5 face) they read within 0.03 of a degree by mean
+  on both heads; neither set reads better on every count. (4) The
+  mean off over the lines' frames is under 5 on film under every
+  set read and over 5 on rough under every set read. The limit of
+  5 is at one face, film, not over frames: this turns no part of
+  the row B2266 (5).
+  THE THREE READS TOGETHER (OK, OL, OM), rows fitted to the join's
+  face, mean off SCALED / by size / evenly: at that face film
+  13.73 / 0.01 / 0.01, rough 19.98 / 0.02 / 0.02; over the 7 other
+  hold-and-pulse faces film 3.09 to 9.9 / 3.24 to 5.17 / 3.34 to
+  5.29, rough 4.52 to 14.16 / 5.4 to 12.25 / 5.24 to 12.43; the
+  lines' frames film 4.723 / 4.77 / 4.746, rough 5.665 / 5.556 /
+  5.517; the sound and cue files' frames film 3.431 / 4.171 /
+  3.804, rough 4.257 / 5.796 / 5.232.
+  Sums in memory; no file holds them; nothing here is a fit of a
+  head, a draw or a px; no plan of a mend; no weight, row, way,
+  face or set is picked or offered.
+  Read against his records: none holds these (sought before the
+  forecast). Why: NOT READ. No cause supposed. Nothing MET; no set
+  picked or offered.
+- Tally: 784 cells, 181 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
