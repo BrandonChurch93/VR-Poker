@@ -93,6 +93,7 @@ MEASURED by file (out/run_2.out, out/run_3.out), greatest share / width, rough l
   Folders and rules, kit/PROGRESS.md line 3975, two commits' names, the old chain's text.
 - run_b7186.sh's "to 0.25" column is reckoned from numbers rounded to 0.01 mm.
 - The stage prints were written under /dev/shm first and copied into out/1 after the back stage, not as each came.
+- The one start's prints (out/1) went up in the one commit with this paper (e8f7b3a1a), not before it.
 
 ## Standing
 
