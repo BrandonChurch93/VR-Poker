@@ -6785,3 +6785,22 @@ Read against his records in this: none names these points.
   low triangles are Brandon's file's own and no row is touched
   (B6580 (3)).
 - Tally: 455 cells, 108 not held, 4 not judged.
+
+### Forecast LW, written 10:31 PM MT before one run by sum
+
+A NEW reader of mine, frames_with_the_smile_on_and_no_viseme_by_sum_
+for_two_sets_of_rows_point_beside_point.py: the LU reader's sum over
+every frame of Donnie's line files (join 0743e0b4e) with the smile
+on and no viseme. Film ecafd11e, TIER film, NOT FITTED; first set
+the nine, second the nine and the frown pair. NO head file made.
+Out: b6437/b6776_by_sum_frames_with_the_smile_on_and_no_viseme_the_
+nine_against_the_nine_and_the_frown_pair_film_ecafd11e_join_
+0743e0b4e.json.
+
+- LW1 (a CHECK against the NV record, where the scratch stood for
+  the nine): 2,768 frames; with the nine 6,038 further-off
+  point-frames and 230 frames of 15 or more.
+- LW2 (a GUESS): with the frown pair given rows too the sum of
+  further-off point-frames is under 6,038.
+- LW3 (a GUESS): with the frown pair given rows too the frames of
+  15 or more are under 230.
