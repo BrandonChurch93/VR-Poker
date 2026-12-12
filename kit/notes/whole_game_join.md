@@ -6856,3 +6856,11 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
   Lobby's long turn ends 8,144 to 10,041 ms after the address; nobody pressing (P3) redraw callbacks come again 15,955 ms after the address.
 - Misses: a9's own profiles written to root in every press (26.2 MB in 23 files), not named before; X3; counts are of the reader's timed calls only.
 - The tip back 4:47:26 PM, status 0, 3,913 files, root 1,779 MB. Tip held; nothing laid; T2 stays scratch. Mail (1852) follows this commit.
+
+### Heartbeat (written 5:01:53 PM MT Dec 11)
+- Mail (1852) sent 4:48 PM to the lead, commit 3b9f26947245c09359b8cabc13568424b4fffc49: B6593 (2) answered, misses first. No answer yet.
+- Third reader (4:59 PM, low), STATED by its mail: turns 39 and 40 on the tip, headset 8 of 8 green both, B4478 and B4561 green, rough reload green; film
+  reload red by name each turn; rough reload whole-file readings 46 = 40 green, 6 red (turns 1, 6, 9, 10, 24, 25); no red off the list. Nothing asked;
+  no answer owed.
+- MEASURED 5:01:53 PM: root 1,778 MB free; agent/whole-game-upper at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (git ls-remote); chain pid 26565 alive, idle;
+  0 test runs of mine. Tip held; nothing laid; T2 stays scratch. I press nothing on the engine owner's trial before the lead names its tip.
