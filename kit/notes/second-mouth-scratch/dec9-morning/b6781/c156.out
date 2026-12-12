@@ -1,0 +1,27 @@
+CONTROL, c125's own check:  points turned over 1 degree 9485; the probe's print: places 10671; triangles 22333; rest1 10.22, moved1 21.17, turned 15.82; over 1 degree 9485. HELD
+CONTROL: HELD
+G2, row 1's skin px by the page's own ray (c112): 26 (26 said in Mail 489); low end 19, high end 7
+LAMPS of c112's list: L0 Spot man-top-sal; L1 Spot man-fill-sal; L2 Spot man-top-vince; L3 Spot man-fill-vince; L4 Spot man-top-donnie; L5 Spot man-fill-donnie; L6 Spot lamp; L7 Point neon; L8 Hemisphere fill; L9 Hemisphere lamp-bounce. Taken as the felt's lamp colour: L6, luma 0.8221
+THE HEAD'S UP in the world: -0.011 1.000 0.011; backPitch at the px: 0.000 to 0.000
++x END px 256,533: the page 66 > 42. Normal's y -0.714 > -0.937. Rest place 22.7 -87.2 30.1 mm; in the mouth box at 1.31, hfMouthOut 1.000. hfFelt 0.901 > 0.044. hfDownCap 0.489 > 0.450. hfPitchCap 1.000 > 1.000. Felt share 0.4409 > 0.0199. Sum alone 0.1632 > 0.0376 (Lum 34). With WRAP 0.1632 > 0.0376 (Lum 34). With WRAP and FELT at its most 0.3227 > 0.0447 (Lum 27)
++x END px 257,533: the page 54 > 38. Normal's y -0.900 > -0.920. Rest place 22.8 -88.9 28.1 mm; in the mouth box at 1.25, hfMouthOut 1.000. hfFelt 1.000 > 0.580. hfDownCap 0.450 > 0.450. hfPitchCap 1.000 > 1.000. Felt share 0.4500 > 0.2612. Sum alone 0.0589 > 0.0475 (Lum 49). With WRAP 0.0589 > 0.0475 (Lum 49). With WRAP and FELT at its most 0.2216 > 0.1419 (Lum 44)
++x END px 258,533: the page 47 > 43. Normal's y -0.912 > -0.882. Rest place 23.3 -89.2 27.4 mm; in the mouth box at 1.24, hfMouthOut 1.000. hfFelt 1.000 > 0.840. hfDownCap 0.450 > 0.450. hfPitchCap 1.000 > 1.000. Felt share 0.4500 > 0.3781. Sum alone 0.0517 > 0.0689 (Lum 54). With WRAP 0.0517 > 0.0689 (Lum 54). With WRAP and FELT at its most 0.2144 > 0.2056 (Lum 46)
++x END px 258,532: the page 63 > 43. Normal's y -0.624 > -0.648. Rest place 23.9 -86.9 29.8 mm; in the mouth box at 1.31, hfMouthOut 1.000. hfFelt 0.742 > 0.000. hfDownCap 0.550 > 0.532. hfPitchCap 1.000 > 1.000. Felt share 0.4085 > 0.0000. Sum alone 0.2142 > 0.2003 (Lum 61). With WRAP 0.2142 > 0.2003 (Lum 61). With WRAP and FELT at its most 0.3619 > 0.2003 (Lum 48)
++x END px 260,533: the page 40 > 42. Normal's y -0.924 > -0.836. Rest place 24.4 -89.4 26.7 mm; in the mouth box at 1.23, hfMouthOut 1.000. hfFelt 1.000 > 0.782. hfDownCap 0.450 > 0.450. hfPitchCap 1.000 > 1.000. Felt share 0.4500 > 0.3524. Sum alone 0.0450 > 0.0947 (Lum 57). With WRAP 0.0450 > 0.0947 (Lum 57). With WRAP and FELT at its most 0.2077 > 0.2221 (Lum 42)
++x END px 260,532: the page 44 > 30. Normal's y -0.897 > -0.810. Rest place 24.4 -89.0 27.3 mm; in the mouth box at 1.25, hfMouthOut 1.000. hfFelt 0.997 > 0.350. hfDownCap 0.450 > 0.454. hfPitchCap 1.000 > 1.000. Felt share 0.4488 > 0.1587. Sum alone 0.0602 > 0.1095 (Lum 58). With WRAP 0.0602 > 0.1095 (Lum 58). With WRAP and FELT at its most 0.2224 > 0.1669 (Lum 39)
++x END px 260,531: the page 62 > 35. Normal's y -0.631 > -0.656. Rest place 24.9 -87.1 29.1 mm; in the mouth box at 1.30, hfMouthOut 1.000. hfFelt 0.697 > 0.000. hfDownCap 0.545 > 0.526. hfPitchCap 1.000 > 1.000. Felt share 0.3800 > 0.0000. Sum alone 0.2103 > 0.1959 (Lum 60). With WRAP 0.2103 > 0.1959 (Lum 60). With WRAP and FELT at its most 0.3477 > 0.1959 (Lum 47)
++x END, the sum alone: 4 of 6 px that move 3 Lum or more go the page's way; mean miss 16.3 Lum over 7 px
++x END, with WRAP: 4 of 6 px that move 3 Lum or more go the page's way; mean miss 16.3 Lum over 7 px
++x END, with FELT at its most: 6 of 6 px that move 3 Lum or more go the page's way; mean miss 7.2 Lum over 7 px
++x END, with WRAP and FELT at its most: 6 of 6 px that move 3 Lum or more go the page's way; mean miss 7.2 Lum over 7 px
++x END, the felt share by itself (stored > turned, the same way as the page): 6 of 6; share not 0 on either normal at 7 of 7 px; hfMouthOut from 1.000 to 1.000; mean share 0.4326 > 0.1672
+LOW END, the sum alone: 19 of 19 px that move 3 Lum or more go the page's way; mean miss 12.3 Lum over 19 px
+LOW END, with WRAP: 19 of 19 px that move 3 Lum or more go the page's way; mean miss 11.2 Lum over 19 px
+LOW END, with FELT at its most: 19 of 19 px that move 3 Lum or more go the page's way; mean miss 20.9 Lum over 19 px
+LOW END, with WRAP and FELT at its most: 19 of 19 px that move 3 Lum or more go the page's way; mean miss 20.3 Lum over 19 px
+LOW END, the felt share by itself (stored > turned, the same way as the page): 17 of 19; share not 0 on either normal at 19 of 19 px; hfMouthOut from 1.000 to 1.000; mean share 0.4701 > 0.7426
+WHAT THIS CANNOT SAY: hfShadow (it needs the skin colour at the px after the grade; taken at 1, its most); the lamp's level in the still (taken at 1); any shadow map; the mirror light of the skin; what the page loaded. The px are the 7 the page's own ray names skin (c112), not all 9 dark px of c141.
+This read meets nothing: a sum by file, not a draw. It moves no line of the NOT MET list.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's; nothing drawn, nothing counted anew.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+(0 lines left out of 26; limit 30)

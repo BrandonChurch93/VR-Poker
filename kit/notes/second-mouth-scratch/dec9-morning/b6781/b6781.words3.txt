@@ -1,0 +1,20 @@
+B6781 WORDS 3, before G's read. Clock read 10:08:26 PM MT Dec 11. Root 3261 MB, memory 7114 MB (df -m /, free -m).
+MEASURED by F's sum (python3 c156.py ... 30; 1 s; print pushed with these words as b6781/c156.out): control HELD (F3 held).
+ At the +x end's 7 skin px the FELT term (the table's light, lights.ts 1504) goes the page's way on 6 of the 6 px that move 3 Lum or more;
+ the sum alone on 4 of 6. Mean miss against the page 16.3 Lum by the sum alone, 7.2 with FELT at its most. F1 and F2 held.
+ The felt share falls 0.43 > 0.17 in the mean there (hfFelt 0.70 to 1.00 on the stored normal, 0.00 to 0.84 on the turned one).
+ At the low end it rises 0.47 > 0.74. WRAP moves nothing at the +x end (no lamp but the sky lamps reaches it).
+ hfMouthOut is 1.000 at every px: they stand outside the mouth's box (1.23 to 1.31).
+ A miss of the tool: it prints the count names twice (c123's own last line). Taken at its most: hfShadow 1, the lamp's level 1.
+G, the read, once: python3 c158.py /tmp/s113/base.film.glb page_c124.film.log page_c115.film.log page_c114.film.log page_c112.film.log 20
+ Control first (c125's G1). For each of the 7 px: is a row of its front triangle at a place shared with another part; every triangle
+ of the head's draw under the px, nearest first, with its parts and how far behind the front; the nearest row of each part and the
+ nearest loop row (the last 81 rows) from the front triangle's rest place, mm.
+ The trial's rest places and parts are the base's (c153.out), so the base film stands for both films.
+ FORECAST G1: the front triangle is skin alone (no row of part 5) at all 7 px. Three in four.
+ FORECAST G2: the px with a row at a shared place are 4 (Mail 493). Nine in ten.
+ FORECAST G3: at those 4 a triangle with a row of part 5 lies under the px within 2 mm behind the skin at 2 or more. One in two.
+ FORECAST G4: the nearest loop row stands within 3 mm of each of those 4. Two in three.
+ It meets nothing. If it says the page draws my loop there I say the least change of my fit on paper and make nothing.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2.
+ These are the base's. No draw is run; no count is counted anew.
