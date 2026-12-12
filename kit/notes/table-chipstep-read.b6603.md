@@ -30,7 +30,7 @@ the top face of the columns it could be nearer by a stack's height.
 - Forecast 1 ("the track's R at step 17 within 15 mm of the drawn hold on 28,860, at step 21 within 15 mm of
   that on 28,864"): MISSED. 52.2 mm and 37.0 mm. At step 0 the track is 0.2 mm from the drawn hold of 28,844
   to 28,847. So the track is the clip's and the drawn arm is not on it in between: on 28,848 to 28,863 the
-  drawn hold is 11.2 to 20.3 mm from the straight line between steps 1 and 2 and 46.7 mm or more from the
+  drawn hold is 11.2 to 20.3 mm from the straight line between steps 1 and 2 and 52.2 mm or more from the
   wallet place; on 28,864 to 28,867 it is 21.3 to 24.5 mm off the line between steps 20 and 21. Cause NOT
   READ (a guess: the body draws a mix toward the clip's pose).
 - This sets right a line of my 4:51 PM mail and paper f8199ca5, which said by file "as drawn he is at the
