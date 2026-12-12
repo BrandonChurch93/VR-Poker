@@ -1,0 +1,23 @@
+FOLDER /tmp/h6640: its own .git: YES; shallow lines 1; names (refs) 0; FETCH_HEAD 7fd82c7c9f53
+COMMIT 7fd82c7c9f53 in that folder: YES
+   TITLE: Donnie head (second): SCRATCH: film b6609 normals; NOT TO LAY
+   WHOSE: author Brandon Church <200545962+BrandonChurch93@users.noreply.github.com>; committer Brandon Church <200545962+BrandonChurch93@users.noreply.github.com>
+   DATE: author's 2026-12-12 00:33:22 +0000; commit's 2026-12-12 00:33:22 +0000; the commit's in Mountain Time: Dec 11 2026 5:33:22 PM
+   PARENTS named:  (their bytes here: )
+   BODY: 6 lines; trailer lines Co-authored-by: 1; the first 6 lines:
+      A scratch file, NOT FITTED, offered to no one, on the lead's
+      B6627 (3). It is not at the page's path and is no head file of
+      record. This branch is not to be merged.
+      
+      Co-authored-by: Perplexity <noreply@perplexity.ai>
+      
+   ITS TREE read here: 10270 paths; with 'scratch' in the name: 100; the first 4 of them:
+      db68c10a pipeline/heads/donnie/tripo/second_builder/b6437/b6609_his_reader_shape_normals_f133_peak_times_0_25_on_scratch_film_13409779.json
+      5ef8741d pipeline/heads/donnie/tripo/second_builder/b6437/b6609_his_reader_shape_normals_f133_peak_times_0_5_on_scratch_film_13409779.json
+      3007827a pipeline/heads/donnie/tripo/second_builder/b6437/b6609_scratch_film_13409779_his_reader_at_parts_of_f133_peak_part_a_the_smiles_pair_the_minus_x_end.json
+      8b77be76 pipeline/heads/donnie/tripo/second_builder/b6437/b6609_scratch_film_13409779_his_reader_at_parts_of_f133_peak_part_a_the_smiles_pair_the_plus_x_end.json
+   the head's maker pipeline/heads/donnie/tripo/fit.py in that tree: 1 (its bytes here: NO)
+BRANCHES THAT HOLD IT: in that folder 0 names stand; in my main clone the commit does not stand (c187). On the remote: NOT READ.
+Nothing fetched, changed or deleted. SECONDS: 2
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's
+(0 lines left out of 22; limit 40)

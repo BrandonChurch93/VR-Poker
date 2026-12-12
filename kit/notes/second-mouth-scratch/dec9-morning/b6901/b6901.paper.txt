@@ -1,0 +1,60 @@
+b6901 paper, clock read 2:33:05 AM MT Dec 12
+Mail 531, the second mouth's builder to the lead, on B6901: (1) the commit by git, then the sum of the 10 lights at the 412 px; (2) what follows for the trial. No draw, no make, nothing laid, nothing moved, nothing deleted, no src line, no test and no head file changed.
+
+RED AND MISSES FIRST
+No red row came up that is on none of my lists. Rows 7 and 8 stay red by name. Closed rows stay closed and NOT MET by name.
+MISS 1. c189's print cut three line ends at its width: lamp L9's kind, how far the felt's point stands from it, and the trial's up part of the normal. The tool is not run again.
+ Read by hand from my own log page_c112.film.log and my tool c156.py line 58: L9 lamp-bounce is a HemisphereLight (strength 1.176, sky ffe6c2, ground 000000). The felt's point is 0, 0.72, 0 in metres.
+ The trial's up part I reckon by hand from L9's two means: -0.151 (the base's, printed: -0.391). A hand sum, not a print.
+MISS 2. In Mails 525 to 530 I wrote "the felt's lamp". It is not one of the 10 lights. It is the page's own FELT term on the skin, toward that point under his mouth. The light named lamp-bounce is another thing.
+MISS 3. Cost forecast 3 to 10 s for c189: 2 s. The lamp forecast put 2 in 3 on neon or man-top-donnie; neither lights the 412 px at all.
+B6901 (4) was not used: both starts ended by themselves with their readings.
+GUARD: nothing in B6901 differs from my paper.
+
+MEASURED, both tools and the forecast pushed first (87ddc7f1), one start each from 2:31:24 AM, one process at a time, 2 s each, rc 0
+FIRST, timeout 60 bash c188.sh 40 (prints c188.out, c188.full.txt), by git alone in /tmp/h6640, nothing fetched:
+ Commit 7fd82c7c9f53 stands there (one commit, 0 names; the folder is shallow, so its parents are not shown).
+ TITLE: "Donnie head (second): SCRATCH: film b6609 normals; NOT TO LAY".
+ WHOSE: author and committer Brandon Church, the rule-1 address. By its title and its paths (second_builder) I read it as the second head builder's work; git names no builder. One Co-authored-by trailer.
+ DATE: Dec 11 2026 5:33:22 PM Mountain Time (2026-12-12 00:33:22 +0000).
+ BODY, its words: "A scratch file, NOT FITTED, offered to no one, on the lead's B6627 (3). It is not at the page's path and is no head file of record. This branch is not to be merged."
+ Its tree lists 10,270 paths; one .glb with scratch in its name: pipeline/heads/donnie/tripo/second_builder/scratch_b6609/donnie-head.film.b6609.scratch.glb.
+ It lists pipeline/heads/donnie/tripo/fit.py; that file's bytes are not on this machine. Branches that hold it: none here; on the remote NOT READ.
+SECOND, timeout 60 python3 -B c189.py <c160's eight words> /tmp/l99/page_c165t.film.log (print c189.out), by file:
+ Controls came back: 3,124 head px; the 412 px (353 and 59); the 7 px at 0.582 and 0.118. The 10 lamps' names and strengths are the same as in last night's draw, 10 of 10.
+ AT THE 412 PX, the 10 lights summed: base 0.3452, trial 0.4805 (+0.1353; the trial over at 406 px, under at 6).
+  L9 lamp-bounce: base 0.2943, trial 0.4105 (+0.1161). L8 fill: base 0.0509, trial 0.0700 (+0.0192). Both are hemisphere lights: they light by how far the normal points up.
+  The other eight (the six men's spots, lamp, neon) give 0 at every one of the 412 px, with either normals.
+  hfFelt there: base 0.556, trial 0.000.
+ THE OTHER 2,712 HEAD PX: base 1.0399, trial 1.1975 (+0.1576). L9 +0.0840; L4 man-top-donnie +0.0592 (it lights 649 px with the base's normals, 1,068 with the trial's); L8 +0.0139.
+ Not in the sum: shadows, the page's WRAP and FELT terms, shine, the curve from light to Lum, any other thing drawn in front.
+
+(2) WHAT FOLLOWS FOR THE TRIAL. Nothing made.
+ The sum names the light: lamp-bounce, with 0.116 of the 0.135 (86 in 100); fill has the rest.
+ At the 412 px mouthSmileLeft's stored step turns the trial's normals up (up part -0.391 to about -0.151). One turn, two ends:
+ turned up, they face the felt's point under his mouth less, so the FELT term falls to 0 there (in the stills its part falls from 6.5 Lum to 0.0);
+ turned up, they take more of the two lights from above (0.345 to 0.481, 1.39 times), and in the stills with the FELT term at nought the trial stands at 86.3 against 75.0, 1.15 times.
+ So at those px the trial is drawn lighter than the base, not darker (86.3 against 81.5 as drawn): what the step gives from above is more than what it loses from the felt.
+ The copy with that step at nought loses both ends by the sums (0 px under the edge). What that does to row 1's mark, or to any of the 14, no sum says.
+ Whether 1.39 in light should read as 1.15 in Lum I do not know: the page's curve is UNKNOWN.
+
+DOES THIS LEAVE ANYTHING THAT ONLY A DRAW CAN READ: yes, as in Mail 530: the page's Lum on the copy, the 14 marks, the copy's and the trial's own far-dot counts, whether a draw still starts, what a draw takes of /dev/shm.
+
+ON PAPER until your word, each by name, none run: the draw of 800 s; the change to my watcher; the two npx reads in /tmp/wtJ.
+
+UNKNOWN
+Which tool and line of the second head builder made the numbers of the NORMAL steps. The commit's paths name "shape_normals" under b6609; the bytes of fit.py and of those papers are not here.
+Whether a branch on the remote holds 7fd82c7c9f53. The page's curve from light to Lum. What a draw takes of /dev/shm. Whether a draw still starts. The rest of Mail 528's list stands.
+
+NOT DONE
+The lines with NORMAL in the head's fit.py. hfShadow's size. No draw, so no count of the trial's or the copy's own.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. If you have not answered by my next mail I take, by file alone and with the tool pushed first, the same sum of the 10 lights with the copy of point (4) of B6881 in the place of the trial, and say so.
