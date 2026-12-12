@@ -1,0 +1,22 @@
+B7015 (2), the strip: night 26, rough, the seat's eye, first tick 26124, every tick drawn in order from 13 before to +100; ages [-1, 4, 12, 52, 76, 100] kept. Seat cut (400, 240, 860, 680), close cut (480, 340, 800, 660). strip.b7015.n26.third-above.rest-below.seat-and-close.png (2100, 1506) 2504083 bytes
+Rows 1 and 3: third trial ff957454 (dir T, keysend.ts of 7ed25e2f laid for the page). Rows 2 and 4: the tree at rest ff16c96a (dir R, nothing laid). One page at a time.
+The collar's weight (collarYield), MEASURED on the page at each kept still (draw7.mjs, lines W) and by the unit read (B7004's for the third, B7015 (1)'s for the rest):
+  third trial ff957454, age -1: page 1.0000 (page's tick 26123, meshes 1, action "idle" since 25640) | unit read 1.0000
+  third trial ff957454, age +4: page 1.0000 (page's tick 26128, meshes 1, action "take the keys" since 26124) | unit read 1.0000, the head's pitch from the chest 14.5, to the room 30.0
+  third trial ff957454, age +12: page 0.0000 (page's tick 26136, meshes 1, action "take the keys" since 26124) | unit read 0.0000, the head's pitch from the chest -2.5, to the room 30.0
+  third trial ff957454, age +52: page 0.9303 (page's tick 26176, meshes 1, action "take the keys" since 26124) | unit read 0.9303, the head's pitch from the chest 3.8, to the room 30.0
+  third trial ff957454, age +76: page 1.0000 (page's tick 26200, meshes 1, action "idle" since 26196) | unit read 1.0000, the head's pitch from the chest 14.5, to the room 30.0
+  third trial ff957454, age +100: page 1.0000 (page's tick 26224, meshes 1, action "idle" since 26196) | unit read 1.0000, the head's pitch from the chest 14.5, to the room 30.0
+  tree at rest ff16c96a, age -1: page 1.0000 (page's tick 26123, meshes 1, action "idle" since 25640) | unit read 1.0000, the head's pitch from the chest 14.5, to the room 30.0
+  tree at rest ff16c96a, age +4: page 1.0000 (page's tick 26128, meshes 1, action "take the keys" since 26124) | unit read 1.0000, the head's pitch from the chest 14.5, to the room 30.0
+  tree at rest ff16c96a, age +12: page 1.0000 (page's tick 26136, meshes 1, action "take the keys" since 26124) | unit read 1.0000, the head's pitch from the chest 14.5, to the room 30.0
+  tree at rest ff16c96a, age +52: page 1.0000 (page's tick 26176, meshes 1, action "take the keys" since 26124) | unit read 1.0000, the head's pitch from the chest 14.5, to the room 30.0
+  tree at rest ff16c96a, age +76: page 1.0000 (page's tick 26200, meshes 1, action "idle" since 26196) | unit read 1.0000, the head's pitch from the chest 14.5, to the room 30.0
+  tree at rest ff16c96a, age +100: page 1.0000 (page's tick 26224, meshes 1, action "idle" since 26196) | unit read 1.0000, the head's pitch from the chest 14.5, to the room 30.0
+MEASURED (PIL ImageChops.difference; px over 8 = pixels whose grey difference is over 8 of 255; box = the bounds of any difference), the third against the tree at rest:
+  age -1: whole still px over 8: 18019, box (517, 94, 869, 739) | in the close cut: 5629, box (of the cut) (51, 0, 300, 320)
+  age +4: whole still px over 8: 27180, box (438, 94, 895, 745) | in the close cut: 11190, box (of the cut) (0, 0, 320, 320)
+  age +12: whole still px over 8: 74922, box (467, 89, 1038, 754) | in the close cut: 58441, box (of the cut) (0, 0, 320, 320)
+  age +52: whole still px over 8: 61105, box (471, 99, 1006, 716) | in the close cut: 50908, box (of the cut) (0, 0, 320, 267)
+  age +76: whole still px over 8: 13963, box (463, 109, 1057, 758) | in the close cut: 7957, box (of the cut) (0, 0, 301, 248)
+  age +100: whole still px over 8: 7611, box (586, 107, 1057, 758) | in the close cut: 2210, box (of the cut) (106, 0, 303, 248)

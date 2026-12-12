@@ -1,0 +1,12 @@
+B7015-r REST night 26 (rough) on ff16c96a EXIT 0, 11 s, lines 29, disk before 1674 low 1660 | status 0 disk 1674 7:12:23 AM
+B7015-r REST night 13 (rough) on ff16c96a EXIT 0, 16 s, lines 29, disk before 1674 low 1660 | status 0 disk 1674 7:12:40 AM
+B7015-r REST night 7 (rough) on ff16c96a EXIT 0, 20 s, lines 29, disk before 1674 low 1660 | status 0 disk 1674 7:13:00 AM
+B7015-r DONE, tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1674 7:13:00 AM
+B7015 strip START root 1674 7:14:25 AM
+B7015-d T3 START on ff957454686567ddbf83111f9e5aa52ea206f56a lay 1 | status 1 disk 1674 7:14:26 AM
+B7015-d T3 rough night 26 EXIT 0, 514 s, disk before 1674 low 1668 | status 1 disk 1674 7:23:01 AM
+B7015-d T3 DONE tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1674 7:23:01 AM
+B7015-d REST START on ff16c96a485b0334fda4c5d30cebbd7f64983f07 lay 0 | status 0 disk 1674 7:23:02 AM
+B7015-d REST rough night 26 EXIT 0, 517 s, disk before 1674 low 1668 | status 0 disk 1674 7:31:40 AM
+B7015-d REST DONE tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1674 7:31:40 AM
+B7015 strip pages DONE 7:31:40 AM

@@ -6118,6 +6118,32 @@ Granted by the lead (B7004 (1)). Forecast pushed first (16a9eee9, kit/notes/sal2
 ### 76.6 What this does not say
 How a yielded collar reads to the eye on the third trial at any of these ages: UNKNOWN; no still of the third at these ages is drawn but night 14's +48 to +92 (weight 0.00 there). The film tier: not read. Whether main yields the collar at these ages: not read (keys.ts is on no main; at age -1 the keys' plan is null on both trials). Nothing offered, laid, joined or mended. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
 
+## 77. B7015: THE COLLAR'S WEIGHT ON THE TREE AT REST, NIGHTS 26, 13, 7; ONE STRIP OF THE THIRD ON NIGHT 26 ABOVE THE TREE AT REST (written 7:33 AM MT, Dec 12; root 1674 MB)
+
+Granted by the lead (B7015 (1) and (2)). Forecasts pushed first: 244319aa (1), ebc14fae (2). Prints: kit/notes/sal2/prints/b7015/.
+
+### 77.1 (1) The read on the tree at rest (MEASURED: bash /dev/shm/b7015/r.sh; reader zz.b7015.r, nothing mocked, nothing laid but the reader, taken out after)
+Three runs, each EXIT 0, 11, 16, 20 s, 47 s in all, 7:12:12 to 7:13:00 AM. Root 1,674 before, lowest 1,660, 1,674 after. Every line of the forecast hit; no miss.
+- "take the keys" since 26124, 52752, 72516: the trials' ticks.
+- Age -1: the collar's weight 1.000 on nights 26, 13, 7.
+- Whole steps +4 to +100 over 0.5: 25 of 25 on each night; 1.00 on every one but night 7's +92, +96, +100 (0.75, 0.93, 0.95). Every tick +0 to +100 over 0.5: 101 of 101 on each night.
+- The trunk's pitch from before the part: 0.00 deg on every whole step (the standing build does not lean at the keys). The head's pitch from the chest 14.5, to the room 30.0 (night 7 from +92: 4.9 to 7.1 and 20.1 to 22.3).
+So: the standing build ff16c96a yields the collar at weight 1.000 before the keys' part and through all of it on these three nights. The yield at those ages does not come with a trial. The third takes it off on 10, 10 and 11 of the 25 whole steps (+12 or +8 to +48), where the trunk leans and the head's pitch from the chest goes under 0.
+
+### 77.2 (2) The strip (MEASURED: bash /dev/shm/b7015/run.sh, then CLOSE=480,340,800,660 python3 /dev/shm/b7015/strip9.py)
+kit/notes/sal2/prints/b7015/strip.b7015.n26.third-above.rest-below.seat-and-close.png, 2,100 x 1,508, 2,504,083 bytes. Night 26, rough, the seat's eye, ages -1, +4, +12, +52, +76, +100. Rows 1 and 2: the seat's cut (x 400..860, y 240..680 at 0.75), the third ff957454 above the tree at rest ff16c96a. Rows 3 and 4: the close cut at the collar (x 480..800, y 340..660, pixel for pixel), the third above the rest. The close cut was set after the stills were in, from a small view of the twelve (removed after), as the forecast said.
+- Pages: the third 514 s, the rest 517 s, each EXIT 0, one at a time, 7:14:25 to 7:31:40 AM (forecast 470 to 580 s a page: hit). Root 1,674 before, lowest 1,668, 1,674 after (hit).
+- The collar's weight read on the page, the third: 1.0000, 1.0000, 0.0000, 0.9303, 1.0000, 1.0000; the rest: 1.0000 on all six. Each the same as the unit read's to four places (forecast: hit). The page's action "take the keys" since 26124 on both (hit); at +76 and +100 the page's action is "idle" since 26196 on both (the action lasts 72 ticks; not forecast).
+- Pixels over 8 of 255, the third against the rest, in the close cut: 5,629; 11,190; 58,441; 50,908; 7,957; 2,210 at -1, +4, +12, +52, +76, +100 (whole still 18,019; 27,180; 74,922; 61,105; 13,963; 7,611). Forecast under 2,000 at -1 and at +4: MISS at both. Over 10,000 at +12 and over 5,000 at +52: hit.
+- Why -1 and +4 differ, by file: the third is not the tree at rest with the keys' part added. MEASURED (git merge-base, rev-list --count): both stand on 47016648; the third is 55 commits over it, the tree at rest 2; 23 files of src and public differ. Which of them moves the man before the part: NOT READ.
+- Forecast "about 1 MB" for the strip's size: MISS, it is 2.5 MB.
+
+### 77.3 What the strip does not show
+The film tier; any night but 26; ages between the six; a nearer eye. How any cell reads: no word of mine. Nothing offered, laid, joined or mended. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
+
+### 77.4 B7015 (4): whose the collar's rule is
+STATED by the lead: by the name of a picture the lead delivered then, the collar's yield of 03ac5763 was drawn as Sal's scene's own trial; that line is mine now, and the rule and its shape in the two body files are mine to try on scratch after (2), on the lead's word. My paper (76.4) says only that the commit names no agent and the kit names no owner for public/assets/ or scripts/; it does not say otherwise. Nothing is tried without the lead's word.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -6387,3 +6413,5 @@ ADDED Dec 12 (section 74, B6983): one strip a night of the whole still's differe
 ADDED Dec 12 (section 75, B6993): by the lead's ruling 443fbe65 is closed for the collar, NOT MET, not offered, on scratch untouched; ff957454 stays the trial in hand on scratch, not offered. By file: no line of 443fbe65 touches the collar; the wings go under the vest by the collar's own rule (man.ts 2757 to 2781, B1815's collarYield) when the hold lays the face's pitch at +5.76 to +9.79 on the way home; the same form stands by eye at ages -4 and 0 of night 14 on a build with no hold, and by reckoning on the third's own way home on ten nights (not drawn). The bared neck on the way in comes with the face's pitch at -14 to -20 under the same hold; the mesh NOT READ. Within the 2.0 deg rule the third's steps cannot be evened inside my two files without the head lagging the trunk. One start named, not made: the collar's weight by unit read on twelve nights. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
 
 ADDED Dec 12 (section 76, B7004): the collar's weight read off the body's mesh, 24 runs, 439 s, root's low 1,660. Third 129 whole steps over 0.5 on ten nights, hair 134 (the 5 more: night 14 +56 to +68, night 16 +64). Section 75's reckoned weights on the hair trial's night 14 were too high at +52 to +60 (read 0.22, 0.54, 0.61). On nights 26, 13 and 7 the weight is 1.000 before the keys' part begins. Whose the lean's steps, the look's start, the lift's most and the collar's rule are, by file: 76.4; the kit names teams by folder and no agent. Nothing offered, laid, joined or mended.
+
+ADDED Dec 12 (section 77, B7015): the tree at rest ff16c96a yields the collar at weight 1.000 at age -1 and on 25 of 25 whole steps +4 to +100 on nights 26, 13 and 7 (night 7 at +92 to +100: 0.75, 0.93, 0.95); it does not lean at the keys. The yield there does not come with a trial. One strip of the third on night 26 above the tree at rest, six ages, with each cell's weight read on the page; no word on how it reads. By the lead's B7015 (4) the collar's rule and its shape are mine to try on scratch on the lead's word; nothing tried.
