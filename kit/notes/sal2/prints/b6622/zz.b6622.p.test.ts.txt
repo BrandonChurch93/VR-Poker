@@ -1,0 +1,62 @@
+import * as THREE from "three";
+import { it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
+import { readTheList } from "../src/sound/testing/listread";
+// B6622 (3), scratch, read only, no src line changed, turns no row. The stepped man, drawn on every tick from keys_lost (as zz.b6550.h) to the
+// eighth tick of "take the keys": the head's pitch at each tick from age -1 to age +8 (the head bone's turn in his own frame, forward = his +Z,
+// up = +Y, left = +X; down is positive), its change in one tick split into the face's head pitch (faceAt), the trunk under the neck, and what
+// is left (the clip's own neck and head).
+const seed = Number(process.env.PL_SEED ?? 14);
+const tier = (process.env.PL_TIER ?? "rough") as "rough" | "film";
+const D = 180 / Math.PI; const f2 = (n: number) => n.toFixed(2);
+it.skipIf(!builtOnDisk(tier))(`the head's pitch tick by tick, ${tier}, seed ${seed}`, async () => {
+  await readTheList();
+  const man = await joinFromDisk(tier, { stepped: true });
+  seatSal(man, config);
+  const off = registerSalHandSteps(man, config);
+  const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+  const world = night.engine.world as World;
+  const hs = () => world.game.happenings as unknown as { kind: string }[];
+  for (let i = 0; i < 400_000 && !world.game.over; i++) { night.engine.step(1); if (hs().some((h) => h.kind === "keys_lost")) break; }
+  const T = `H ${tier} seed ${seed}`;
+  const body = man.body as unknown as { root: THREE.Object3D; neck: THREE.Object3D; head: THREE.Object3D; neckShare: number };
+  type Row = { tick: number; act: string; since: number; qH: THREE.Quaternion; qT: THREE.Quaternion; qN: THREE.Quaternion; fp: number; fy: number; lookAt: string; now: string };
+  const rows: Row[] = []; let since = -1; let keys = "";
+  const inMan = (o: THREE.Object3D) => { const m = body.root.getWorldQuaternion(new THREE.Quaternion()).invert(); return m.multiply(o.getWorldQuaternion(new THREE.Quaternion())); };
+  for (let i = 0; i < 600 && !world.game.over; i++) {
+    const sal = world.men.Sal! as unknown as Record<string, unknown>;
+    if (since < 0 && sal.action === "take the keys") since = sal.actionSince as number;
+    if (since >= 0 && world.tick > since + 8) break;
+    const shown = man.drawAt(world, world.tick) as unknown as Record<string, unknown> & { face: { head: { pitch: number; yaw: number } } | null };
+    if (!keys) keys = Object.keys(shown).join(",");
+    man.root.updateMatrixWorld(true);
+    const nw = (shown as { now?: { name?: string; step?: number; as?: string } }).now;
+    rows.push({ tick: world.tick, act: String(sal.action), since: sal.actionSince as number, qH: inMan(body.head), qT: inMan(body.neck.parent!), qN: inMan(body.neck), fp: shown.face ? shown.face.head.pitch : NaN, fy: shown.face ? shown.face.head.yaw : NaN,
+      lookAt: `${JSON.stringify(sal.lookAt)} since ${sal.lookSince} until ${sal.lookUntil}`, now: nw ? `${nw.as} ${nw.name} step ${nw.step}` : "-" });
+    night.engine.step(1);
+  }
+  off();
+  // the turn from a to b as a turn vector in his frame: x = pitch (down positive), y = yaw, z = roll, in deg
+  const dv = (a: THREE.Quaternion, b: THREE.Quaternion) => { const r = b.clone().multiply(a.clone().invert()); if (r.w < 0) r.set(-r.x, -r.y, -r.z, -r.w); const s = Math.hypot(r.x, r.y, r.z); const ang = 2 * Math.atan2(s, r.w); return s < 1e-12 ? new THREE.Vector3() : new THREE.Vector3(r.x, r.y, r.z).multiplyScalar((ang / s) * D); };
+  const fwd = (q: THREE.Quaternion, ax: THREE.Vector3) => ax.clone().applyQuaternion(q);
+  const r0 = rows.find((r) => r.tick === since - 1) ?? rows[0]!;
+  const axes = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)];
+  console.log(`${T}: shown's keys ${keys}; neckShare ${body.neckShare}; head bone "${body.head.name}" under "${body.neck.name}" under "${body.neck.parent!.name}"; the head bone's own x, y, z in his frame at age -1: ${axes.map((a) => fwd(r0.qH, a).toArray().map((n) => n.toFixed(2)).join(",")).join(" | ")}`);
+  // the head's forward: the bone's own axis that stands nearest his forward when the pitch is taken out is not known beforehand; the pitch down is
+  // read as the fall of the bone's turn from the first row drawn (age -1) plus that row's own fall, by each axis: printed for all three
+  let most = { d: 0, age: 0 }; let mostBetween = { d: 0, age: 0 };
+  for (let j = 1; j < rows.length; j++) {
+    const r = rows[j]!, p = rows[j - 1]!; const age = r.tick - since; if (age < 0) continue;
+    const h = dv(p.qH, r.qH), t = dv(p.qT, r.qT), n = dv(p.qN, r.qN); const face = (r.fp - p.fp) * D; const rest = h.x - t.x - face;
+    const el = axes.map((a) => f2(-Math.asin(Math.max(-1, Math.min(1, fwd(r.qH, a).y))) * D)).join(", ");
+    if (Math.abs(h.x) > Math.abs(most.d)) most = { d: h.x, age };
+    if (age % 4 !== 0 && Math.abs(h.x) > Math.abs(mostBetween.d)) mostBetween = { d: h.x, age };
+    console.log(`${T}: age ${age} tick ${r.tick} "${r.act}" ${r.now} | the head's fall by its own x, y, z axis ${el} deg | in one tick the head pitches ${f2(h.x)} deg (yaw ${f2(h.y)}, roll ${f2(h.z)}; whole turn ${f2(h.length())}) | of it: the face's head pitch ${f2(face)} deg (now ${f2(r.fp * D)}, yaw now ${f2(r.fy * D)}), the trunk under the neck ${f2(t.x)} deg, what is left (the clip's neck and head) ${f2(rest)} deg | the neck alone pitches ${f2(n.x)} deg | look ${r.lookAt}`);
+  }
+  console.log(`${T}: LARGEST change of the head's pitch in one tick, ages 0 to 8: ${f2(most.d)} deg at age ${most.age}; largest on a tick between whole steps: ${f2(mostBetween.d)} deg at age ${mostBetween.age}; "take the keys" since ${since}`);
+}, 300_000);
