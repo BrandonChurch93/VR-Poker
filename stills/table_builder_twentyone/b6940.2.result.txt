@@ -1,0 +1,86 @@
+B6940 (2): STILLS OF THE BOWED WAY FROM THE SEAT, (a) BESIDE THE TOP
+The table's second builder, 4:53 AM MT, Dec 12, 2026 (clock read).
+Every number MEASURED by me, NOT CAST by the first table.
+Headset: UNKNOWN. Nothing offered, joined or laid; no test of
+record written or changed; no bar set; nothing is called MET.
+
+THE PICTURES (no label, word or mark is drawn in either)
+ b6940.2.sheet.top-above.a-below.down.1x.png   7532 x 892 px
+ b6940.2.sheet.top-above.a-below.up.1x.png     7132 x 910 px
+ Each: two rows of ten cells on a grey ground. THE ROW ABOVE IS THE
+ TOP 0743e0b4, THE ROW BELOW IS TRIAL (a) 3bb48983. Left to right:
+ way down ticks 5965 to 5974; way up ticks 4701 to 4710 (the cards
+ are in his hand in the last cell). A cell is one box of a 2720 x
+ 1530 rough seat still, no pixel scaled: way down the box (1487,
+ 470, 2227, 898), way up (1528, 463, 2228, 900), reckoned from the
+ middles of his cards that move on the way, 150 px of pad. Which
+ file lies in which cell: b6940.2.sheet.print.txt.
+ Seed 2, night.first played by the game, the list read; the head
+ is the seat's eye turned to the felt's middle.
+
+MY MISSES, FIRST
+ 1 The ticks (told at 4:46 AM): a way is not ten ticks S to S+9.
+   The way up runs 4699 to 4710 and stands on 4700, 4704 and 4708;
+   amended before any draw to 4701 to 4710. My amendment's words
+   "one more each tick" were wrong too: it goes 1.333 of 12 a tick
+   it goes on.
+ 2 NOT FORECAST: under (a) his cards come apart on the way. I
+   forecast one bowed way; I did not think that each card bows
+   out of the ball on its own side. Numbers below.
+ 3 Where his cards fall: forecast x 1,650 to 2,150 px; read x
+   1,636.7 to 2,078.1 px (13 px left of it); y 612.9 to 749.6 px,
+   inside the forecast 450 to 800. All middles inside the picture.
+ 4 Takes forecast 10 s; read 6 s by the wall, three times.
+
+THE STARTS (seven, one at a time, nothing beside one; all EXIT 0;
+B6940 (5) NOT used; "least" is the available column, MB)
+ takes  0743e0b4  4:39:34-4:39:40 AM    6 s  bound  13  least 6,748
+ takes  0743e0b4  4:40:30-4:40:36 AM    6 s  bound  13  least 6,788
+ down   0743e0b4  4:40:48-4:43:05 AM  137 s  bound 168  least 5,543
+ up     0743e0b4  4:43:24-4:45:40 AM  135 s  bound 168  least 5,549
+ takes  3bb48983  4:46:23-4:46:29 AM    6 s  bound  13  least 6,749
+ down   3bb48983  4:46:36-4:48:53 AM  136 s  bound 168  least 5,593
+ up     3bb48983  4:48:59-4:51:14 AM  135 s  bound 168  least 5,591
+ Forecast 135 s a page; memory forecast not under 5,500 MB. Free on
+ / 10,331 MB before the first, 10,069 MB after the last; the 40
+ stills and 20 takes are 268 MB outside the tree (forecast 265).
+ Each tick's take is byte for byte the same on both trees, 20 of
+ 20 (cmp), as forecast. Home 7a5b884d after each, 0 changes, 0 zz.
+
+READ FROM THE DRAWS' OWN PRINTS (python3 b6940.2.spread.py.txt)
+ The largest step of a card's middle from the take before:
+  the top 49.11 mm (up), 48.94 mm (down); (a) 59.70 mm (up),
+  58.59 mm (down). As forecast (49.1; 59.7; 58.6).
+ A card under (a) from its own place on the top, the same tick:
+  up to 103.5 mm (card.31, tick 5968) and 102.6 mm (card.31, tick
+  4706); 0.0 mm at 4710, in his hand.
+ THE FAN COMES APART. The widest pair of his moving cards' middles
+ on one tick:
+  way down, top  43.9 30.5 20.5 20.3 20.0 29.7 43.1 42.8 57.5 72.6
+  way down, (a)  84.9 105.7 97.9 93.0 68.3 45.5 32.9 26.1 42.6 64.5
+  way up,   top  57.7 43.2 29.8 29.8 20.2 20.5 30.4 30.4 43.9 58.5
+  way up,   (a)  41.5 37.3 53.3 52.9 77.4 104.3 111.4 110.9 87.6 58.5
+  (mm, left to right as the cells). Next to his hand the top's
+  cards are 20 to 30 mm apart, (a)'s 93 to 111 mm.
+ The last cell of the way up (4710): the two stills differ in 8
+ pixels of 4,161,600, by 1 of 255 at the most.
+
+THE LOOK (each line STATED from my own look, nothing more)
+ The row above: his cards go as one small fan between row and
+  hand; in the cells next to his hand the fan lies across where
+  his fingers are.
+ The row below: in the three or four cells next to his hand the
+  cards part: one card goes low, on the seat's side of his hand,
+  the others rise over his hand toward his chest. To my look they
+  read as cards thrown apart round a hand, not as a fan taken up
+  or laid down. Away from his hand the two rows read alike.
+ Both rows: a bottle and a glass stand between the seat's eye and
+  his hand and row and cover a part of the way in every cell.
+
+WHAT THIS SAYS OF (a): it takes the joints out of the cards on the
+two ways (0 and 0 by my probe) and keeps every step under 60 mm
+(59.8 mm over the night), and it parts the fan on the way by up
+to 111.4 mm where the top keeps it within 58.5 mm. That parting is
+written as FOUND, NOT MENDED. A form that bowed all his cards the
+same way (one bow for the fan's middle, each card keeping its
+place in the fan) is paper only; not tried, not offered.

@@ -4,20 +4,26 @@
 #   python3 strip6940.py <dir of the draws> <dir of the draws' prints> <top tree8> <a tree8> <out prefix>
 # For each way ONE sheet of two rows of ten cells: THE TOP ABOVE, TRIAL (a) BELOW; left to right the way's ten ticks
 # (down 5965 .. 5974, S .. S+9; up 4701 .. 4710, S+2 .. S+11). A cell is one BOX of a 2720x1530 rough seat still, the same box in all twenty cells of a way. THE BOX
-# IS RECKONED, NOT CHOSEN BY EYE: from the draws' own prints, the middles of Donnie's cards as drawn (px) on the ten
+# IS RECKONED, NOT CHOSEN BY EYE: from the draws' own prints, the middles of Donnie's cards that move on the way, as drawn (px), on the ten
 # ticks of both trees; the box is the bounds of those middles and PAD px more on every side, moved in if it would
 # leave the picture. Out: <prefix>.<way>.1x.png (no pixel scaled) and <prefix>.<way>.2x.png (every pixel 2 x 2 of
 # itself, nearest; no pixel invented).
 import sys, re, hashlib
 from PIL import Image
 d, pr, top, a, pre = sys.argv[1:6]
-WAYS = {"down": 5965, "up": 4701}; PAD = 90; GAP = 12; GREY = (96, 96, 96); SIZE = (2720, 1530)
+WAYS = {"down": 5965, "up": 4701}; PAD = 150; GAP = 12; GREY = (96, 96, 96); SIZE = (2720, 1530)
 sha = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()
 def pts(way, tree):
-    out = {}
+    out = {}; rows = []
     for l in open(f"{pr}/b6940.2.draw.{way}.{tree}.raw.txt"):
-        m = re.match(r"^  CARD (card\.\d+) tick (\d+) .*in the picture at \(([-\d.]+), ([-\d.]+)\) px", l)
-        if m: out.setdefault(int(m.group(2)), []).append((float(m.group(3)), float(m.group(4))))
+        m = re.match(r"^  CARD (card\.\d+) tick (\d+) .*step from the take before ([\d.]+|none) mm; in the picture at \(([-\d.]+), ([-\d.]+)\) px", l)
+        if m: rows.append((m.group(1), int(m.group(2)), m.group(3), float(m.group(4)), float(m.group(5))))
+    # A card of his that does not move on the way (every printed step 0.00 mm) is left out of the box's reckoning.
+    moves = {c for c, t, st, x, y in rows if st != "none" and float(st) > 0}
+    still = sorted({c for c, t, st, x, y in rows} - moves)
+    if still: print(f"way {way} on {tree}: left out of the box's reckoning, every printed step 0.00 mm: {', '.join(still)}")
+    for c, t, st, x, y in rows:
+        if c in moves: out.setdefault(t, []).append((x, y))
     return out
 for way, s0 in WAYS.items():
     xs, ys = [], []

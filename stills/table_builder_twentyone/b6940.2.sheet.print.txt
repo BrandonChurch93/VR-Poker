@@ -1,0 +1,53 @@
+way down on 0743e0b4: left out of the box's reckoning, every printed step 0.00 mm: card.14
+way down on 3bb48983: left out of the box's reckoning, every printed step 0.00 mm: card.14
+way down (S 5965): the middles of Donnie's cards as drawn, ten ticks, both trees: x 1636.7 to 2076.5, y 620.0 to 747.7 px of 2720 x 1530
+way down: middles that fall outside the picture: 0 of 80
+way down: THE BOX (1487, 470, 2227, 898) (740 x 428 px)
+way down row 1 (THE TOP 0743e0b4) cell 1 (tick 5965): box (1487, 470, 2227, 898) of /home/user/stills/b6940/strip.t5965.down.0743e0b4.rough.png (c5b8686fcedf4dc2..), laid at (12, 12)
+way down row 1 (THE TOP 0743e0b4) cell 2 (tick 5966): box (1487, 470, 2227, 898) of /home/user/stills/b6940/strip.t5966.down.0743e0b4.rough.png (fa108da54851fe37..), laid at (764, 12)
+way down row 1 (THE TOP 0743e0b4) cell 3 (tick 5967): box (1487, 470, 2227, 898) of /home/user/stills/b6940/strip.t5967.down.0743e0b4.rough.png (0a079491672815e0..), laid at (1516, 12)
+way down row 1 (THE TOP 0743e0b4) cell 4 (tick 5968): box (1487, 470, 2227, 898) of /home/user/stills/b6940/strip.t5968.down.0743e0b4.rough.png (6b3610b5044ece5e..), laid at (2268, 12)
+way down row 1 (THE TOP 0743e0b4) cell 5 (tick 5969): box (1487, 470, 2227, 898) of /home/user/stills/b6940/strip.t5969.down.0743e0b4.rough.png (3ab4678696551e6c..), laid at (3020, 12)
+way down row 1 (THE TOP 0743e0b4) cell 6 (tick 5970): box (1487, 470, 2227, 898) of /home/user/stills/b6940/strip.t5970.down.0743e0b4.rough.png (8256843b39f10af1..), laid at (3772, 12)
+way down row 1 (THE TOP 0743e0b4) cell 7 (tick 5971): box (1487, 470, 2227, 898) of /home/user/stills/b6940/strip.t5971.down.0743e0b4.rough.png (2b93e4e7b16762b1..), laid at (4524, 12)
+way down row 1 (THE TOP 0743e0b4) cell 8 (tick 5972): box (1487, 470, 2227, 898) of /home/user/stills/b6940/strip.t5972.down.0743e0b4.rough.png (6e9d055fc37f1b67..), laid at (5276, 12)
+way down row 1 (THE TOP 0743e0b4) cell 9 (tick 5973): box (1487, 470, 2227, 898) of /home/user/stills/b6940/strip.t5973.down.0743e0b4.rough.png (ad377b39399930a1..), laid at (6028, 12)
+way down row 1 (THE TOP 0743e0b4) cell 10 (tick 5974): box (1487, 470, 2227, 898) of /home/user/stills/b6940/strip.t5974.down.0743e0b4.rough.png (03838192e6038be7..), laid at (6780, 12)
+way down row 2 (TRIAL (a) 3bb48983) cell 1 (tick 5965): box (1487, 470, 2227, 898) of /home/user/stills/b6940/strip.t5965.down.3bb48983.rough.png (c2c5d3b53f0d28ef..), laid at (12, 452)
+way down row 2 (TRIAL (a) 3bb48983) cell 2 (tick 5966): box (1487, 470, 2227, 898) of /home/user/stills/b6940/strip.t5966.down.3bb48983.rough.png (7a692d887663436e..), laid at (764, 452)
+way down row 2 (TRIAL (a) 3bb48983) cell 3 (tick 5967): box (1487, 470, 2227, 898) of /home/user/stills/b6940/strip.t5967.down.3bb48983.rough.png (c2a0e9a31ec11716..), laid at (1516, 452)
+way down row 2 (TRIAL (a) 3bb48983) cell 4 (tick 5968): box (1487, 470, 2227, 898) of /home/user/stills/b6940/strip.t5968.down.3bb48983.rough.png (8b21e24f14d8b6f3..), laid at (2268, 452)
+way down row 2 (TRIAL (a) 3bb48983) cell 5 (tick 5969): box (1487, 470, 2227, 898) of /home/user/stills/b6940/strip.t5969.down.3bb48983.rough.png (32f047aca36215a3..), laid at (3020, 452)
+way down row 2 (TRIAL (a) 3bb48983) cell 6 (tick 5970): box (1487, 470, 2227, 898) of /home/user/stills/b6940/strip.t5970.down.3bb48983.rough.png (fc2a1691d9a05220..), laid at (3772, 452)
+way down row 2 (TRIAL (a) 3bb48983) cell 7 (tick 5971): box (1487, 470, 2227, 898) of /home/user/stills/b6940/strip.t5971.down.3bb48983.rough.png (57718921700f73ac..), laid at (4524, 452)
+way down row 2 (TRIAL (a) 3bb48983) cell 8 (tick 5972): box (1487, 470, 2227, 898) of /home/user/stills/b6940/strip.t5972.down.3bb48983.rough.png (9468155110836ccc..), laid at (5276, 452)
+way down row 2 (TRIAL (a) 3bb48983) cell 9 (tick 5973): box (1487, 470, 2227, 898) of /home/user/stills/b6940/strip.t5973.down.3bb48983.rough.png (24cfb2f325881486..), laid at (6028, 452)
+way down row 2 (TRIAL (a) 3bb48983) cell 10 (tick 5974): box (1487, 470, 2227, 898) of /home/user/stills/b6940/strip.t5974.down.3bb48983.rough.png (ea23fe78b67594a2..), laid at (6780, 452)
+OUT /home/user/stills/b6940/b6940.2.sheet.top-above.a-below.down.1x.png 7532x892 sha256 f3e1178c0e453efc44fb94ebd89fd91496e6fa06956bed813468aa7207511b43
+OUT /home/user/stills/b6940/b6940.2.sheet.top-above.a-below.down.2x.png 15064x1784 sha256 403b9cafb95ba1a89a4fd886bc1e73740e3cfa7e26663eb2cdbce5e594da7bbd (every pixel 2 x 2; a cell laid at (x, y) is at (2x, 2y))
+way up (S 4701): the middles of Donnie's cards as drawn, ten ticks, both trees: x 1678.8 to 2078.1, y 612.9 to 749.6 px of 2720 x 1530
+way up: middles that fall outside the picture: 0 of 100
+way up: THE BOX (1528, 463, 2228, 900) (700 x 437 px)
+way up row 1 (THE TOP 0743e0b4) cell 1 (tick 4701): box (1528, 463, 2228, 900) of /home/user/stills/b6940/strip.t4701.up.0743e0b4.rough.png (07aafb6287b09450..), laid at (12, 12)
+way up row 1 (THE TOP 0743e0b4) cell 2 (tick 4702): box (1528, 463, 2228, 900) of /home/user/stills/b6940/strip.t4702.up.0743e0b4.rough.png (18506e2d374e4407..), laid at (724, 12)
+way up row 1 (THE TOP 0743e0b4) cell 3 (tick 4703): box (1528, 463, 2228, 900) of /home/user/stills/b6940/strip.t4703.up.0743e0b4.rough.png (aa62ca842e7f6c01..), laid at (1436, 12)
+way up row 1 (THE TOP 0743e0b4) cell 4 (tick 4704): box (1528, 463, 2228, 900) of /home/user/stills/b6940/strip.t4704.up.0743e0b4.rough.png (cc6ba8ac7509a73e..), laid at (2148, 12)
+way up row 1 (THE TOP 0743e0b4) cell 5 (tick 4705): box (1528, 463, 2228, 900) of /home/user/stills/b6940/strip.t4705.up.0743e0b4.rough.png (6f24162288c4fddc..), laid at (2860, 12)
+way up row 1 (THE TOP 0743e0b4) cell 6 (tick 4706): box (1528, 463, 2228, 900) of /home/user/stills/b6940/strip.t4706.up.0743e0b4.rough.png (6f1c268a20353f1f..), laid at (3572, 12)
+way up row 1 (THE TOP 0743e0b4) cell 7 (tick 4707): box (1528, 463, 2228, 900) of /home/user/stills/b6940/strip.t4707.up.0743e0b4.rough.png (aa5a8bfda82ae3a2..), laid at (4284, 12)
+way up row 1 (THE TOP 0743e0b4) cell 8 (tick 4708): box (1528, 463, 2228, 900) of /home/user/stills/b6940/strip.t4708.up.0743e0b4.rough.png (010302a4b6c93f57..), laid at (4996, 12)
+way up row 1 (THE TOP 0743e0b4) cell 9 (tick 4709): box (1528, 463, 2228, 900) of /home/user/stills/b6940/strip.t4709.up.0743e0b4.rough.png (e2af2aeec0123cca..), laid at (5708, 12)
+way up row 1 (THE TOP 0743e0b4) cell 10 (tick 4710): box (1528, 463, 2228, 900) of /home/user/stills/b6940/strip.t4710.up.0743e0b4.rough.png (9fdce4410346ce0b..), laid at (6420, 12)
+way up row 2 (TRIAL (a) 3bb48983) cell 1 (tick 4701): box (1528, 463, 2228, 900) of /home/user/stills/b6940/strip.t4701.up.3bb48983.rough.png (5571280498167c62..), laid at (12, 461)
+way up row 2 (TRIAL (a) 3bb48983) cell 2 (tick 4702): box (1528, 463, 2228, 900) of /home/user/stills/b6940/strip.t4702.up.3bb48983.rough.png (699d3d69bc2dad05..), laid at (724, 461)
+way up row 2 (TRIAL (a) 3bb48983) cell 3 (tick 4703): box (1528, 463, 2228, 900) of /home/user/stills/b6940/strip.t4703.up.3bb48983.rough.png (8c20b8ad8a6d1fe1..), laid at (1436, 461)
+way up row 2 (TRIAL (a) 3bb48983) cell 4 (tick 4704): box (1528, 463, 2228, 900) of /home/user/stills/b6940/strip.t4704.up.3bb48983.rough.png (000707b56f1de108..), laid at (2148, 461)
+way up row 2 (TRIAL (a) 3bb48983) cell 5 (tick 4705): box (1528, 463, 2228, 900) of /home/user/stills/b6940/strip.t4705.up.3bb48983.rough.png (0511e4968a51d868..), laid at (2860, 461)
+way up row 2 (TRIAL (a) 3bb48983) cell 6 (tick 4706): box (1528, 463, 2228, 900) of /home/user/stills/b6940/strip.t4706.up.3bb48983.rough.png (19513a9d16fb5e7d..), laid at (3572, 461)
+way up row 2 (TRIAL (a) 3bb48983) cell 7 (tick 4707): box (1528, 463, 2228, 900) of /home/user/stills/b6940/strip.t4707.up.3bb48983.rough.png (7d34e85c0aab2818..), laid at (4284, 461)
+way up row 2 (TRIAL (a) 3bb48983) cell 8 (tick 4708): box (1528, 463, 2228, 900) of /home/user/stills/b6940/strip.t4708.up.3bb48983.rough.png (4433c1c4fa387451..), laid at (4996, 461)
+way up row 2 (TRIAL (a) 3bb48983) cell 9 (tick 4709): box (1528, 463, 2228, 900) of /home/user/stills/b6940/strip.t4709.up.3bb48983.rough.png (641fd0287195f405..), laid at (5708, 461)
+way up row 2 (TRIAL (a) 3bb48983) cell 10 (tick 4710): box (1528, 463, 2228, 900) of /home/user/stills/b6940/strip.t4710.up.3bb48983.rough.png (20931001804ae817..), laid at (6420, 461)
+OUT /home/user/stills/b6940/b6940.2.sheet.top-above.a-below.up.1x.png 7132x910 sha256 8de863573b20ba92ced67a5c3dfbd0e682425abf9c870a8a153d4e89376deb79
+OUT /home/user/stills/b6940/b6940.2.sheet.top-above.a-below.up.2x.png 14264x1820 sha256 5944ad02a5164e6e2560f4a506096b00526346a4012d44a4185530951e11159b (every pixel 2 x 2; a cell laid at (x, y) is at (2x, 2y))
+No label, word or mark is drawn in any of them. Headset: UNKNOWN.
