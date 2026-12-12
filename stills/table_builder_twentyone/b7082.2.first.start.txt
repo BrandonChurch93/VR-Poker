@@ -1,0 +1,41 @@
+B7082 (2): THE FIRST START, WRITTEN BEFORE THE SECOND
+The table's second builder, 10:33 AM MT, Dec 12, 2026 (clock read).
+MEASURED by me from the probe's prints unless marked. NOT CAST by
+the first table. Headset: UNKNOWN against every number.
+Command: bash /tmp/b7082.2.sh 2 (scratch (a4) 0ec9a052, seed 2,
+Donnie, 45 ways). Exit 0, 1 passed, 47 s by the wall; least on
+the available column 6,631 MB; before it 7,163 MB available and
+9,489 MB free on /.
+
+FALLEN FORECASTS, THREE, all on the low side:
+ Kept with given up: forecast 18 to 46; MEASURED 0 ((a2) 47, the
+  top 245).
+ Their deepest: forecast 5 to 14 mm; MEASURED 0.000 mm.
+ Two not his: forecast 10 to 30; MEASURED 0 ((a2) 25).
+ A rim through a card on 0 of the ways' ticks ((a2) 24 ticks on
+  8 ways).
+THE 0 WAS LOOKED AT BEFORE IT WAS WRITTEN: the trial's prints
+have the same count of lines of a card not his as (a2)'s (319
+and 319), no "NaN" in them, and on way S 50965 the given-up
+cards stand at the same places as on (a2) to 0.1 mm with other
+turns: they are drawn, and they are flat by S+4 where (a2) has
+them flat at S+7.
+
+FORECASTS THAT HELD: wall 47 s; least 6,631 MB; ways 45; joints
+0 and palm 0 through a card of his fan on its way; two of his
+fan 0; a part of his hand through a card not his 246 (forecast
+180 to 300; (a2) 252); one his and not on its way 0; most turn
+of a card of his 25.339 degrees.
+
+FOUND, NOT FORECAST (I wrote it UNKNOWN, and counted it after
+the start from the same prints, reader b7082.3.giventurn.py.txt):
+the most turn in a tick of the THIN AXIS of a given-up card is
+25.2 degrees on the trial, 13.3 on (a2) and on the top; over 20
+degrees on 87 of 290 (tick, card) pairs, 0 of 290 on (a2). The
+tick on which the card leaves his fan is NOT COUNTED (no line of
+the tick before): UNKNOWN.
+
+STOP RULE: 0 is fewer than 47; no red. The second start goes on:
+bash /tmp/b7082.2.sh 3. My forecast for seed 3 stands as pushed
+(50 to 103; two not his 15 to 45); by this start I expect it to
+fall on the low side too, and say so here before the start.

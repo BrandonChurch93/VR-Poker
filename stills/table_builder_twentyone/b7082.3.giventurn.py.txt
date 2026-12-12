@@ -1,0 +1,26 @@
+# B7082 (3): the turn in a tick of a card NOT HIS, from the probe's O lines.
+# python3 b7082.3.giventurn.py.txt "<name>=<stem>" ...
+# For every way file of a stem and every card with O lines on two ticks one
+# after the other: the angle between its thin axis on the two ticks. It is the
+# thin axis ONLY: a spin about that axis is not seen, and the tick on which the
+# card leaves his fan has no O line before it, so that tick's turn is NOT
+# COUNTED here. The axis is printed to 3 places: about 0.1 degree of rounding.
+import sys, glob, re, math
+O = re.compile(r"^ZZP O (\d+) (\S+) seat (\S*) +where (\S+) heldBy (\S+) at \S+ \S+ \S+ axis (\S+) (\S+) (\S+) toHold \S+; changes: (.*)$")
+for name, stem in (a.split("=", 1) for a in sys.argv[1:]):
+    rows = []
+    for f in sorted(glob.glob(stem + ".donnie.*.S*.out.txt")):
+        S = int(re.search(r"\.S(\d+)\.out", f).group(1)); ax = {}
+        for l in open(f):
+            m = O.match(l)
+            if m: ax[(int(m.group(1)), m.group(2))] = (tuple(float(m.group(i)) for i in (6, 7, 8)), "Donnie|" in m.group(9))
+        for (t, c), (a, was) in ax.items():
+            if (t - 1, c) in ax:
+                b = ax[(t - 1, c)][0]; d = max(-1.0, min(1.0, sum(x * y for x, y in zip(a, b)) / (math.hypot(*a) * math.hypot(*b))))
+                rows.append((math.degrees(math.acos(d)), S, t, c, was))
+    his = [r for r in rows if r[4]]; oth = [r for r in rows if not r[4]]
+    print(f"== {name}: {len(rows)} (tick, card) pairs with an O line on the tick before; of a card that was his {len(his)}, never his {len(oth)}")
+    for lab, g in (("a card that was his", his), ("a card never his", oth)):
+        if not g: print(f"   {lab}: none"); continue
+        m = max(g); print(f"   {lab}: the most thin-axis turn in a tick {m[0]:.1f} degrees (way S {m[1]}, tick {m[2]}, {m[3]}); over 12 degrees {sum(1 for r in g if r[0] > 12)}, over 20 degrees {sum(1 for r in g if r[0] > 20)}, over 26.5 degrees {sum(1 for r in g if r[0] > 26.5)}; ticks with no turn (under 0.2 degrees) between two ticks that turn: not counted")
+print("MEASURED by the second table's builder from the probe's prints. NOT CAST by the first table. Headset: UNKNOWN.")

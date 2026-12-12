@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+# b7072.6: b7049.2.split.py.txt with the trees' names taken from the command (B7072 (2): no fixed word):
+#   python3 b7072.6.split.py.txt "<name>=<stem>" ["<name>=<stem>" ...]
+# B7049 (1), by file after the two starts: the crossings of one of his fan on its way with a card not his (FN, as
+# b7020.2.table.py.txt counts them: ordered pairs on a tick), split by d = his card's middle from the other card's
+# middle plane along that card's thin axis, signed toward the world's up (the axis is turned so that its y is not
+# under 0): OVER d over +10 mm, UNDER d under -10 mm, THROUGH ITS MIDDLE within 10 mm. Beside it, because a card
+# not his may stand upright (then "over" by d is to its side): how flat the other card lies (the axis' y), and
+# the plain height of his card's middle less the other's. And the other card's seat history from its ZZP O line.
+#   python3 b7049.2.split.py.txt <stem of the top's new files> <stem of (a2)'s new files>
+import re, sys, glob
+def way(path):
+    L = open(path).read().split("\n"); C = {}; R = {}; O = {}
+    S = int(re.search(r"\(S (\d+)\)", next(l for l in L if l.startswith("ZZP HEAD")))[1])
+    for l in L:
+        m = re.match(r"ZZP C (\d+) (\S+) spot (\S+) up (\S+) at (\S+) (\S+) (\S+) ", l)
+        if m: C[(int(m[1]), m[2])] = (float(m[4]), (float(m[5]), float(m[6]), float(m[7]))); continue
+        m = re.match(r"ZZP O (\d+) (\S+) seat (\S*) where (\S+) heldBy (\S+) at (\S+) (\S+) (\S+) axis (\S+) (\S+) (\S+) toHold (\S+); changes: (.*)", l)
+        if m: O[(int(m[1]), m[2])] = dict(hold=float(m[12]), seat=m[3], where=m[4], p=(float(m[6]), float(m[7]), float(m[8])), n=(float(m[9]), float(m[10]), float(m[11])), ch=[(int(x.split(" ")[0]), x.split(" ")[1]) for x in m[13].split(" > ")] if m[13] != "none" else []); continue
+        m = re.match(r"ZZP R (\d+) rims through a card: \d+ of \d+ ordered pairs: (.*)", l)
+        if m: R[int(m[1])] = [(a, b, min(float(f), float(k))) for a, b, f, k in re.findall(r"(card\.\d+)>(card\.\d+) front \d+ \(\+([\d.]+)\) back \d+ \(-([\d.]+)\)", m[2])]
+    return S, dict(C=C, R=R, O=O)
+def read(stem):
+    rows = []
+    for S, w in dict(map(way, glob.glob(stem + ".donnie.*.out.txt"))).items():
+        for t, X in w["R"].items():
+            on = lambda c: (t, c) in w["C"] and 0 < w["C"][(t, c)][0] < 1
+            his = lambda c: (t, c) in w["C"]
+            for a, b, dep in X:
+                if on(a) and not his(b): h, o = a, b
+                elif on(b) and not his(a): h, o = b, a
+                else: continue
+                e = w["O"].get((t, o))
+                if e is None: rows.append(dict(S=S, t=t, cls="NO O LINE", dep=dep)); continue
+                n = e["n"] if e["n"][1] >= 0 else tuple(-x for x in e["n"]); ph = w["C"][(t, h)][1]
+                d = sum((ph[i] - e["p"][i]) * n[i] for i in range(3)); dy = ph[1] - e["p"][1]
+                was = [k for k, (tk, v) in enumerate(e["ch"]) if v.split("|")[0] == "Donnie"]
+                gave = None if not was or was[-1] + 1 >= len(e["ch"]) else e["ch"][was[-1] + 1][0]
+                rows.append(dict(S=S, t=t, cls="OVER" if d > 10 else "UNDER" if d < -10 else "THROUGH ITS MIDDLE", d=d, dy=dy, flat=n[1], where=e["where"], y=e["p"][1], hold=e["hold"], seat=e["seat"], dep=dep,
+                                 hist="never his in its last three changes" if not was else "his still (the last change has his seat)" if gave is None else "his until", ago=None if gave is None else t - gave, o=o, h=h))
+    return rows
+for name, stem in (a.split("=", 1) for a in sys.argv[1:]):
+    X = read(stem); G = [r for r in X if r["cls"] != "NO O LINE"]
+    print(f"== {name}: {len(X)} crossings of one of his fan on its way with a card not his; with no O line: {len(X) - len(G)}")
+    for cls in ("OVER", "THROUGH ITS MIDDLE", "UNDER"):
+        g = [r for r in G if r["cls"] == cls]
+        if not g: print(f"   {cls}: 0"); continue
+        print(f"   {cls}: {len(g)} (d {min(r['d'] for r in g):+.1f} to {max(r['d'] for r in g):+.1f} mm; deepest crossing {max(r['dep'] for r in g):.3f} mm; the other card 'air' {sum(1 for r in g if r['where'] == 'air')}, 'table' {sum(1 for r in g if r['where'] == 'table')}; the other card lying flatter than 45 degrees {sum(1 for r in g if r['flat'] >= 0.7071)}, more upright {sum(1 for r in g if r['flat'] < 0.7071)})")
+    if not G: continue  # B7082: a tree with no such crossing has nothing more to print
+    print(f"   how flat the other card lies (its thin axis' y, 1 = flat, 0 = upright): {min(r['flat'] for r in G):.3f} to {max(r['flat'] for r in G):.3f}; flatter than 45 degrees in {sum(1 for r in G if r['flat'] >= 0.7071)} of {len(G)}")
+    print(f"   by plain height, his card's middle less the other's: higher by over 10 mm {sum(1 for r in G if r['dy'] > 10)}, within 10 mm {sum(1 for r in G if abs(r['dy']) <= 10)}, lower by over 10 mm {sum(1 for r in G if r['dy'] < -10)} ({min(r['dy'] for r in G):+.1f} to {max(r['dy'] for r in G):+.1f} mm)")
+    for wh in sorted({r["where"] for r in G}):
+        g = [r for r in G if r["where"] == wh]; print(f"   the other card '{wh}': {len(g)} crossings; its middle {min(r['y'] for r in g):.1f} to {max(r['y'] for r in g):.1f} mm high, {min(r['hold'] for r in g):.1f} to {max(r['hold'] for r in g):.1f} mm from his left hold; seats {sorted({r['seat'] or '(none)' for r in g})}")
+    for hs in sorted({r["hist"] for r in G}):
+        g = [r for r in G if r["hist"] == hs]
+        print(f"   seat history, {hs}: {len(g)} crossings" + (f"; given up {min(r['ago'] for r in g)} to {max(r['ago'] for r in g)} ticks before the crossing; at most 60 ticks before: {sum(1 for r in g if r['ago'] <= 60)}" if hs == "his until" else ""))
+    print(f"   the cards not his in them: {len({(r['S'], r['o']) for r in G})} (way, card) pairs on {len({r['S'] for r in G})} ways")
+print("MEASURED by the second table's builder from the probe's prints. NOT CAST by the first table. Headset: UNKNOWN.")
