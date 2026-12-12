@@ -1,0 +1,85 @@
+B7204: FORECAST AND BOUNDS, written and pushed before any start
+The table's second builder, 2:11 PM MT, Dec 12, 2026 (clock read).
+Forecasts are my guesses from my own earlier prints. NOT CAST by
+the first table. Headset: UNKNOWN against every number.
+
+GUARD
+ g1. B7204 (6) says the sheet is "attached". The lead's B4714
+     stands on my paper: "Attach nothing to a mail"; a picture
+     for the lead goes as a commit on my stills branch, hash and
+     path in the mail. A name of the lead's differs from my
+     paper, so my paper stands: the sheet is pushed and its path
+     mailed; it is not attached. Said in the mail.
+ g2. B7204 says "No mail between them". My paper has a mail to
+     the lead 10 to 30 minutes apart. I take the newer word for
+     these steps: one mail at the end, or at once on a stop.
+     Heartbeats go on between starts.
+
+THE STARTS, as the lead counts them: NINE, one at a time, nothing
+beside one, none retried. Runner: bash /tmp/b7204.sh <step>
+(b7204.sh.txt). Gates as my paper has them: no start under 1,640
+MB on the available column of memory or under 2,000 MB free on
+/; a start is stopped under 1,600 MB or at its bound. By B7204 a
+start ended by its bound, or by the memory gate, stops the work
+there and is mailed at once (not B6940 (5)'s second go).
+ step      tree   what                        forecast s  bound s
+ a8take    (a8)   takes, ticks 12138..12151   12 to 30    50
+ a8page    (a8)   the page, 14 pictures       170 to 214  268
+ toptake   top    takes, ticks 12145..12151   12 to 30    50
+ toppage   top    the page, 7 pictures        88 to 112   140
+ loose     (a8)   tests/table.loosesteps      190 to 229  287
+ s5a8      (a8)   zz_tipnot, seed 5           35 to 140   175
+ s5top     top    zz_tipnot, seed 5           35 to 140   175
+ s1987a8   (a8)   zz_tipnot, seed 1987        35 to 140   175
+ s1987top  top    zz_tipnot, seed 1987        35 to 140   175
+ (a8) is 72216020; the top is 0743e0b4. Seed 2 for the takes,
+ rough tier, from the player's seat (the seat's eye turned to
+ the felt's middle), the list read: the view and tools of my
+ 8:08 AM page. Probes not changed: zz_donnietake sha256 282b5db8,
+ still-strip-donnie.mjs e40974cc, zz_tipnot b6f0a9ad.
+ Where the seconds come from: takes 15 to 16 s at 8:08 AM; a
+ page's first picture 21 to 22 s and each other 12 to 13 s;
+ loosesteps 201 s on (a4) at 11:45 AM; zz_tipnot 49 s on seed 2
+ and 70 s on seed 3 at 1:1x PM. How long the nights of seeds 5
+ and 1987 are I do NOT know: the 35 to 140 s is wide for that.
+
+WHAT I FORECAST
+ Each start: EXIT 0.
+ a8take: 1 passed; 14 takes written. toptake: 1 passed; 7.
+ a8page: 14 pictures of 2,720 x 1,530 px. toppage: 7.
+ Least on the available column: takes and probes 6,300 to
+ 6,900 MB; a page 5,000 to 5,800 MB (5,406 and 5,637 at 8:08
+ AM with 7 pictures; 14 may sit lower: not known).
+ Free on /: less by 140 to 200 MB after the two pages (a
+ picture is 6.7 MB), by 4 to 12 MB a probe start.
+ loose: Tests 1 passed (1), 0 failed. Its print's lines I will
+ set beside (a4)'s (b7114.2); I forecast no line of them.
+ Seeds 5 and 1987, by my two seeds held (2 and 3), a guess:
+  the top: a kept card's rim through a card he gave up on some
+  ways, tens of ticks a night (38 and 75 held);
+  (a8): 0 to 3 ticks a night, and none that the top has not;
+  a given-up card's largest whole turn in a tick on (a8)
+  between 27.5 and 30.0 degrees (29.181 and 28.676 held), so
+  none over 30; its thin axis's largest 25.2 on (a8), 13.2 to
+  13.5 on the top.
+  If a turn over 30 is read on (a8) I stop there and mail: the
+  (a8) print of a seed is read before the next start.
+ THE SHEET (3), by file, no start: two bands of seven ticks
+ (12138..12144 above, 12145..12151 below); in a band the top
+ above, (a8) below, the same tick in a column. The top's first
+ seven are my held stills of 8:08 AM (sha256 in
+ b7031.1.sheet.out.txt). Every cell is one same box of the
+ picture at drawn size, no pixel scaled: a whole frame is 2,720
+ px wide and seven of them side by side would have to be shrunk.
+ The box is reckoned, not chosen by eye, from the prints: the
+ middles of Donnie's cards as the pages print them, and the
+ places of the three cards he gives up, on the 14 ticks of the
+ two trees, with a pad. No label, word or mark in the picture;
+ the key in the paper. I write no word on how it reads.
+
+NOT IN THIS: any man but Donnie; any view but the seat's; any
+tier but rough; a cast by the first table; a headset.
+(a8) stays scratch: not named, offered, joined or laid; nothing
+called MET or NOT MET; no bar, pin, limit or test of record
+changed; nothing sent to an owner, the joiner, the men's builder
+or a reader.

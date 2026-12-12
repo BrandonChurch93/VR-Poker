@@ -1,0 +1,69 @@
+#!/bin/bash
+# /tmp/b7204.sh <a8take|a8page|toptake|toppage|loose|s5a8|s5top|s1987a8|s1987top>   UNDER THE LEAD'S B7204: ONE start a call, one at a time, nothing beside it; git only before and after. No retry. The probes are not changed (sha256 in each print).
+#  a8take, a8page: (a8) 72216020, the takes of ticks 12138..12151 (zz_donnietake, bound 50 s), then the page of 14 (still-strip-donnie.mjs, bound 268 s).
+#  toptake, toppage: the top 0743e0b4, ticks 12145..12151: the takes (bound 50 s), then the page of 7 (bound 140 s).
+#  loose: tests/table.loosesteps.test.ts on (a8) (bound 287 s).   s<seed><tree>: the probe zz_tipnot, Donnie, every way of the night of that seed (bound 175 s).
+# No start under 1,640 MB available or under 2,000 MB free on /; a run is stopped under 1,600 MB available and
+# at its bound; a run cut is NOT REPORTED and by B7204 I stop there and mail.
+cd /home/user/workspace/VR-Poker || exit 9
+P=/home/user/prints
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+av() { free -m | awk 'NR==2{print $7}'; }
+dk() { df -m / | tail -1 | awk '{print $4}'; }
+bounded() { # <tag> <raw> <limit s> <command ...>
+  local TAG=$1 RAW=$2 LIMIT=$3; shift 3
+  local A0=$(av) D0=$(dk) T0 LEAST WHY="" PID X A E
+  { echo "HEAD $(git rev-parse HEAD) changes $(git status --short | wc -l) zz $(ls tests | grep -c '^zz_')"; echo "COMMAND $*"; echo "BOUNDS stopped after $LIMIT s; stopped under 1600 MB available; not started under 1640 MB available or 2000 MB free on /"; echo "START $(now) available $A0 MB (the available column), disk $D0 MB free on /"; } > $RAW
+  if [ "$A0" -lt 1640 ] || [ "$D0" -lt 2000 ]; then echo "NOT STARTED: under a floor" >> $RAW; echo "$TAG NOT STARTED (floor)"; return 3; fi
+  T0=$(date +%s); LEAST=$A0
+  setsid env "$@" >> $RAW 2>&1 &
+  PID=$!
+  while kill -0 $PID 2>/dev/null; do
+    A=$(av); [ "$A" -lt "$LEAST" ] && LEAST=$A
+    E=$(( $(date +%s) - T0 ))
+    if [ "$A" -lt 1600 ]; then WHY="STOPPED BY THE MEMORY BOUND at $E s: $A MB available"; fi
+    if [ "$E" -ge "$LIMIT" ]; then WHY="STOPPED BY THE TIME BOUND at $E s (bound $LIMIT s): NOT REPORTED"; fi
+    if [ -n "$WHY" ]; then kill -TERM -- -$PID 2>/dev/null; sleep 2; kill -KILL -- -$PID 2>/dev/null; break; fi
+    sleep 1
+  done
+  wait $PID; X=$?
+  { [ -n "$WHY" ] && echo "$WHY"; echo "EXIT $X"; echo "END $(now), $(( $(date +%s) - T0 )) s by the wall; available at the least $LEAST MB, now $(av) MB (the available column), read each second; disk $(dk) MB free on /"; echo "Headset: UNKNOWN"; } >> $RAW
+  echo "$TAG: ${WHY:+$WHY; }EXIT $X; $(grep -E '^END' $RAW | cut -c1-90) | $(grep -E 'Duration' $RAW | sed 's/^ *//' | cut -c1-40) | $(grep -E 'Tests ' $RAW | sed 's/^ *//')"
+  return $X
+}
+probe() { # <tag> <probe> <raw> <limit> [VAR=value ...]
+  local TAG=$1 Q=$2 RAW=$3 LIMIT=$4; shift 4
+  cp /home/user/probes/$Q.test.ts tests/$Q.test.ts
+  bounded "$TAG" $RAW $LIMIT "$@" NO_COLOR=1 npx vitest run --project unit tests/$Q.test.ts; local X=$?
+  rm -f tests/$Q.test.ts
+  echo "PROBE /home/user/probes/$Q.test.ts sha256 $(sha256sum /home/user/probes/$Q.test.ts | cut -c1-64); after: changes $(git status --short | wc -l), zz $(ls tests | grep -c '^zz_'), running $(pgrep -fc vitest)" >> $RAW
+  return $X
+}
+[ "$(git status --short | wc -l)" = 0 ] || { echo "NOT STARTED: the tree has changes"; exit 7; }
+[ "$(pgrep -fc 'still-file|still-strip|flat-file|chrome|vitest|tsc')" = 0 ] || { echo "NOT STARTED: something runs"; exit 6; }
+A8=72216020e0bc411bb94adf5055831f0e3708d7e1; TOP=0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; D=/home/user/stills/b7204
+T14=12138,12139,12140,12141,12142,12143,12144,12145,12146,12147,12148,12149,12150,12151; T7=12145,12146,12147,12148,12149,12150,12151
+case "$1" in
+  a8take|a8page|loose|s5a8|s1987a8) H=$A8;;
+  toptake|toppage|s5top|s1987top) H=$TOP;;
+  *) echo "no such step"; exit 5;;
+esac
+S=$(echo $H | cut -c1-8)
+git checkout -q --detach $H || exit 8; echo "TREE $(git rev-parse HEAD) at $(now)"
+page() { # <ticks> <bound>
+  local TAKES=$(echo $1 | tr , '\n' | sed "s|^|$D/first.t|; s|\$|.$S.take.json|" | paste -sd,)
+  bounded "page of S 12138 on $S" $P/b7204.draw.w12138.$S.raw.txt $2 VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-strip-donnie.mjs --takes $TAKES --tier rough --format seatStill --outdir $D --tag w12138.$S
+  echo "PROBE /home/user/probes/still-strip-donnie.mjs sha256 $(sha256sum /home/user/probes/still-strip-donnie.mjs | cut -c1-64)" >> $P/b7204.draw.w12138.$S.raw.txt
+}
+case "$1" in
+  a8take) probe "takes on $S" zz_donnietake $P/b7204.takes.$S.raw.txt 50 ZZ_TICKS=$T14 ZZ_CUT=12138 ZZ_OUTDIR=$D ZZ_TAG=$S;;
+  toptake) probe "takes on $S" zz_donnietake $P/b7204.takes.$S.raw.txt 50 ZZ_TICKS=$T7 ZZ_CUT=12138 ZZ_OUTDIR=$D ZZ_TAG=$S;;
+  a8page) page $T14 268;;
+  toppage) page $T7 140;;
+  loose) bounded "loosesteps on $S" $P/b7204.4.loosesteps.$S.raw.txt 287 NO_COLOR=1 npx vitest run --project unit --reporter=verbose tests/table.loosesteps.test.ts;;
+  s5a8|s5top|s1987a8|s1987top) N=$(echo $1 | sed -E 's/^s([0-9]+).*/\1/')
+    probe "tipnot, seed $N, Donnie, every way of the night, on $S" zz_tipnot $P/b7204.5.tipnot.seed$N.$S.raw.txt 175 ZZ_SEED=$N ZZ_MEN=Donnie ZZ_OUT=$P/b7204.5.tipnot.seed$N.$S;;
+esac
+git checkout -q twentyone/local-fan-fourth
+echo "HOME $(git rev-parse HEAD) on $(git rev-parse --abbrev-ref HEAD) at $(now), changes $(git status --short | wc -l), zz $(ls tests | grep -c '^zz_'), running $(pgrep -fc 'vitest|tsc|chrome|still-strip')"
+echo ALL DONE
