@@ -1734,3 +1734,13 @@ Limits as before: the sum is made on the file NOT FITTED; a sum
 is not a draw; nothing is said of a px. Nothing made, fitted,
 named, offered or laid.
 Forecasts in all: 194 cells, 56 not held, 2 not judged.
+
+## The check of this paper's lines 1557 to 1736: FORECAST (5:01 PM MT)
+
+The tool of 700532846, not changed, on this paper's lines 1557
+to 1736 (the sums on kept points) against the 12 records of
+those sums, the two records of rows on kept points, and the
+six older sums they name (--least 100, the tool's own). Forecast:
+- VK1: over 70 in 100 of the numbers read are found in a record.
+- VK2: of those found in none, read by eye, none is a count
+  that a record holds as another number.
