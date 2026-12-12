@@ -5804,6 +5804,24 @@ it says nothing of a picture (no page drawn): UNKNOWN. B1 stays on the NOT MET l
 that. Row (i) green on nights 3 and 7 alone.
 NOT DONE, by name: the 105 files on d13ae142 and on a2d474ec; the third trial's all digits on its ten other nights.
 
+### 68.5 B6943 (2): the three browser reds' count lines on A and on C, by file, no start (written 4:27 AM MT, Dec 12; root free 1695 MB)
+
+MEASURED (git show 86f193b7:kit/notes/sal2/prints/b6792/lists.b6792.A.txt, the same for C, and prints/b6903/lists.b6903.H.txt; grep "browser | exit 1"):
+
+| file | A (55460d3f) | C (33cc73f1) | hair trial (443fbe65) |
+|---|---|---|---|
+| tests/scene.sal.b2701-iris-lower-arc.browser.test.ts | exit 1, Tests 2 failed (2) | exit 1, Tests 2 failed (2) | exit 1, Tests 2 failed (2) |
+| tests/scene.sal.lid-rim.browser.test.ts | exit 1, Tests 1 failed (1) | exit 1, Tests 1 failed (1) | exit 1, Tests 1 failed (1) |
+| tests/scene.sal.lower-lip-step.browser.test.ts | exit 1, Tests 1 failed (1) | exit 1, Tests 1 failed (1) | exit 1, Tests 1 failed (1) |
+
+The count lines read on A and on C as on H: no passed row in the three files.
+Where the slip is and is not (MEASURED: grep "2 failed, 2 passed\|1 failed, 1 passed" over the paper and kit/notes/sal2 of 86f193b7):
+- This paper's summaries of the third trial (section 62's table), of A and of C (section 66) write "2 failed of 2", "1 failed of 1", "1 failed of 1":
+  they do not carry the slip; no word of them is changed. The forecast for A and C (WORDS.b6792-checks-on-A-and-C-bound-and-forecast.md) writes the same.
+- The slip stands in two places alone: line J1 of WORDS.b6903-checks-on-hair-trial-bound-and-forecast.md (eeebc09b) and my 3:00 AM mail of Dec 12.
+  The forecast's lines are left as pushed; a dated note is added at its end.
+- My mails on A's end (12:06 AM) and C's end (1:44 AM): their wording is NOT READ here (no copy of them is in a file of mine): UNKNOWN.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working

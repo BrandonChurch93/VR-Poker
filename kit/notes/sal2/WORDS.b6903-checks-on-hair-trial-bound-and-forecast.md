@@ -25,3 +25,7 @@ J4. Red lines: 33 of 34 to the letter as on C; world.sal.bodymask's line differs
 J5. Cost: 5,872 s (A: 5,872; C: 5,872), give or take 200; so an end near 4:10 AM if the start is 2:31 AM. Root's low 14 to 18 MB under its start.
 J6. Where it could fall: a keys-part row that passes on C by less than the hair's sum (0.0165 deg of the fall at the most, nights 14 and 16);
     a browser file's draw time; root. What the run cannot say: how the trial reads in a picture; nothing of B1 (no file of the 105 bars the head's fall).
+
+ADDED 4:27 AM MT, Dec 12, after the run (B6943 (2)); no line above is changed. In J1 the three browser reds are written "2 failed, 2 passed",
+"1 failed, 1 passed", "1 failed, 1 passed". That was a slip in my words: on A, on C and on the hair trial their count lines read 2 failed (2),
+1 failed (1), 1 failed (1), with no passed row. J2's totals (473, 34, 12) are right as written.
