@@ -1,0 +1,288 @@
+grid_b6873.py | the lay: px5_b6832.py (sha f6ceabbb3957d9f5), its characters 1412 to 6822
+grid_b6873.py | the grid: 64 by 64 places a px (4096), the middles of 1/64 px squares; x to the right, y down, as the still; the nine places: the px's middle (0.500, 0.500); MADE a (0.375, 0.125); MADE b (0.875, 0.375); MADE c (0.125, 0.625); MADE d (0.625, 0.875); mirrored a (0.375, 0.875); mirrored b (0.875, 0.625); mirrored c (0.125, 0.375); mirrored d (0.625, 0.125)
+grid_b6873.py | PX (504, 545) at c2, frame 46, its part: lining; facing skin faces read near the px: 9; grid places with no facing skin face: 0 of 4096; the lay's skin over the grid: 1.128194 to 1.133347 m; facing lining faces whose outline holds the middle or comes within 1 px of it: 12; the named triangle 9462; read A: 12.25 mm before the lay's skin
+grid_b6873.py |   the named triangle 9462, corners as the lay holds them: corners in the px's own measure (1.6976, 6.1377), (-0.2676, -7.2118), (0.7686, 0.2014); least height 0.0545 px, longest side 13.49 px, winds as before
+grid_b6873.py |     grid places covered: 213 of 4096 (0.0520 of the px); they lie in x 0.742 to 0.930, y 0.008 to 0.992; of them before the skin 0, behind the skin 213, with no skin there 0; the triangle against the skin over the covered places: 39.98 mm behind to 34.61 mm behind; covered places within 1 mm of read A's: 0
+grid_b6873.py |     the triangle's plane carried over the whole px against the skin: 60.05 mm behind to 44.21 mm before; grid places where the plane is within 1 mm of read A's before the skin: 93 of 4096, lying in x 0.227 to 0.383, y 0.008 to 0.992; the nearest of them to the px's middle 0.184 px away, at (0.320, 0.539)
+grid_b6873.py |       the px's middle (0.500, 0.500): not covered; the triangle's plane there 5.34 mm behind the skin; the nearest covered grid place 0.313 px away
+grid_b6873.py |       MADE a (0.375, 0.125): not covered; the triangle's plane there 0.62 mm before the skin; the nearest covered grid place 0.383 px away
+grid_b6873.py |       MADE b (0.875, 0.375): not covered; the triangle's plane there 42.17 mm behind the skin; the nearest covered grid place 0.033 px away
+grid_b6873.py |       MADE c (0.125, 0.625): not covered; the triangle's plane there 29.42 mm before the skin; the nearest covered grid place 0.703 px away
+grid_b6873.py |       MADE d (0.625, 0.875): not covered; the triangle's plane there 11.36 mm behind the skin; the nearest covered grid place 0.248 px away
+grid_b6873.py |       mirrored a (0.375, 0.875): not covered; the triangle's plane there 11.11 mm before the skin; the nearest covered grid place 0.495 px away
+grid_b6873.py |       mirrored b (0.875, 0.625): COVERED; the triangle's plane there 38.42 mm behind the skin; the nearest covered grid place 0.011 px away
+grid_b6873.py |       mirrored c (0.125, 0.375): not covered; the triangle's plane there 26.04 mm before the skin; the nearest covered grid place 0.665 px away
+grid_b6873.py |       mirrored d (0.625, 0.125): not covered; the triangle's plane there 22.23 mm behind the skin; the nearest covered grid place 0.133 px away
+grid_b6873.py |       the covered grid places (each sign one 1/16 px square: '.' none of its 16 grid places, 1 to 9 and a to g that many; first row the px's top):
+grid_b6873.py |         ...........1c...
+grid_b6873.py |         ............f...
+grid_b6873.py |         ............c1..
+grid_b6873.py |         ............b4..
+grid_b6873.py |         ............86..
+grid_b6873.py |         ............58..
+grid_b6873.py |         ............4b..
+grid_b6873.py |         .............c..
+grid_b6873.py |         .............e..
+grid_b6873.py |         .............c1.
+grid_b6873.py |         .............84.
+grid_b6873.py |         .............77.
+grid_b6873.py |         .............48.
+grid_b6873.py |         .............1c.
+grid_b6873.py |         ..............d.
+grid_b6873.py |         ..............c.
+grid_b6873.py |   the named triangle 9462, corners moved to 1/16 px: corners in the px's own measure (1.6875, 6.1250), (-0.2500, -7.1875), (0.7500, 0.1875); least height 0.0726 px, longest side 13.45 px, winds as before
+grid_b6873.py |     grid places covered: 283 of 4096 (0.0691 of the px); they lie in x 0.727 to 0.930, y 0.008 to 0.992; of them before the skin 0, behind the skin 283, with no skin there 0; the triangle against the skin over the covered places: 40.11 mm behind to 34.54 mm behind; covered places within 1 mm of read A's: 0
+grid_b6873.py |     the triangle's plane carried over the whole px against the skin: 55.27 mm behind to 25.39 mm before; grid places where the plane is within 1 mm of read A's before the skin: 122 of 4096, lying in x 0.039 to 0.211, y 0.008 to 0.992; the nearest of them to the px's middle 0.354 px away, at (0.148, 0.539)
+grid_b6873.py |       the px's middle (0.500, 0.500): not covered; the triangle's plane there 13.27 mm behind the skin; the nearest covered grid place 0.297 px away
+grid_b6873.py |       MADE a (0.375, 0.125): not covered; the triangle's plane there 8.71 mm behind the skin; the nearest covered grid place 0.367 px away
+grid_b6873.py |       MADE b (0.875, 0.375): not covered; the triangle's plane there 41.49 mm behind the skin; the nearest covered grid place 0.025 px away
+grid_b6873.py |       MADE c (0.125, 0.625): not covered; the triangle's plane there 13.74 mm before the skin; the nearest covered grid place 0.687 px away
+grid_b6873.py |       MADE d (0.625, 0.875): not covered; the triangle's plane there 17.88 mm behind the skin; the nearest covered grid place 0.233 px away
+grid_b6873.py |       mirrored a (0.375, 0.875): not covered; the triangle's plane there 0.51 mm behind the skin; the nearest covered grid place 0.480 px away
+grid_b6873.py |       mirrored b (0.875, 0.625): COVERED; the triangle's plane there 38.60 mm behind the skin; the nearest covered grid place 0.011 px away
+grid_b6873.py |       mirrored c (0.125, 0.375): not covered; the triangle's plane there 11.08 mm before the skin; the nearest covered grid place 0.650 px away
+grid_b6873.py |       mirrored d (0.625, 0.125): not covered; the triangle's plane there 26.30 mm behind the skin; the nearest covered grid place 0.117 px away
+grid_b6873.py |       the covered grid places (each sign one 1/16 px square: '.' none of its 16 grid places, 1 to 9 and a to g that many; first row the px's top):
+grid_b6873.py |         ...........5c...
+grid_b6873.py |         ...........4g...
+grid_b6873.py |         ............g1..
+grid_b6873.py |         ............f4..
+grid_b6873.py |         ............c6..
+grid_b6873.py |         ............a8..
+grid_b6873.py |         ............8c..
+grid_b6873.py |         ............4d..
+grid_b6873.py |         ............2g..
+grid_b6873.py |         .............g2.
+grid_b6873.py |         .............d4.
+grid_b6873.py |         .............b7.
+grid_b6873.py |         .............88.
+grid_b6873.py |         .............5c.
+grid_b6873.py |         .............4d.
+grid_b6873.py |         ..............g.
+grid_b6873.py |   the 12 facing lining faces together, corners as the lay holds them: grid places covered by any 3780 of 4096; covered with one of them before the skin 0; of the nine places, covered by any: the px's middle, MADE a, MADE b, MADE c, MADE d, mirrored a, mirrored b, mirrored c, mirrored d; covered and before the skin: none
+grid_b6873.py |   the 12 facing lining faces together, corners moved to 1/16 px: grid places covered by any 3689 of 4096; covered with one of them before the skin 0; of the nine places, covered by any: the px's middle, MADE a, MADE b, MADE c, MADE d, mirrored a, mirrored b, mirrored c, mirrored d; covered and before the skin: none
+grid_b6873.py | PX (497, 527) at c3, frame 46, its part: lining; facing skin faces read near the px: 12; grid places with no facing skin face: 0 of 4096; the lay's skin over the grid: 1.121555 to 1.124211 m; facing lining faces whose outline holds the middle or comes within 1 px of it: 9; the named triangle 8765; read A: 15.07 mm before the lay's skin
+grid_b6873.py |   the named triangle 8765, corners as the lay holds them: corners in the px's own measure (0.9422, -0.0820), (-0.1785, 4.8387), (2.2123, -4.1080); least height 0.1877 px, longest side 9.26 px, winds as before
+grid_b6873.py |     grid places covered: 600 of 4096 (0.1465 of the px); they lie in x 0.711 to 0.992, y 0.008 to 0.992; of them before the skin 0, behind the skin 600, with no skin there 0; the triangle against the skin over the covered places: 26.20 mm behind to 17.26 mm behind; covered places within 1 mm of read A's: 0
+grid_b6873.py |     the triangle's plane carried over the whole px against the skin: 33.13 mm behind to 24.39 mm before; grid places where the plane is within 1 mm of read A's before the skin: 150 of 4096, lying in x 0.008 to 0.227, y 0.008 to 0.852; the nearest of them to the px's middle 0.381 px away, at (0.133, 0.398)
+grid_b6873.py |       the px's middle (0.500, 0.500): not covered; the triangle's plane there 3.73 mm behind the skin; the nearest covered grid place 0.306 px away
+grid_b6873.py |       MADE a (0.375, 0.125): not covered; the triangle's plane there 6.63 mm before the skin; the nearest covered grid place 0.510 px away
+grid_b6873.py |       MADE b (0.875, 0.375): COVERED; the triangle's plane there 19.53 mm behind the skin; the nearest covered grid place 0.011 px away
+grid_b6873.py |       MADE c (0.125, 0.625): not covered; the triangle's plane there 11.72 mm before the skin; the nearest covered grid place 0.643 px away
+grid_b6873.py |       MADE d (0.625, 0.875): not covered; the triangle's plane there 14.23 mm behind the skin; the nearest covered grid place 0.102 px away
+grid_b6873.py |       mirrored a (0.375, 0.875): not covered; the triangle's plane there 2.69 mm behind the skin; the nearest covered grid place 0.343 px away
+grid_b6873.py |       mirrored b (0.875, 0.625): COVERED; the triangle's plane there 22.75 mm behind the skin; the nearest covered grid place 0.011 px away
+grid_b6873.py |       mirrored c (0.125, 0.375): not covered; the triangle's plane there 14.78 mm before the skin; within 1 mm of read A's; the nearest covered grid place 0.696 px away
+grid_b6873.py |       mirrored d (0.625, 0.125): not covered; the triangle's plane there 4.77 mm behind the skin; the nearest covered grid place 0.264 px away
+grid_b6873.py |       the covered grid places (each sign one 1/16 px square: '.' none of its 16 grid places, 1 to 9 and a to g that many; first row the px's top):
+grid_b6873.py |         ..............5g
+grid_b6873.py |         ..............9g
+grid_b6873.py |         ..............dg
+grid_b6873.py |         ..............gg
+grid_b6873.py |         .............4gg
+grid_b6873.py |         .............8gg
+grid_b6873.py |         .............bgg
+grid_b6873.py |         .............fgd
+grid_b6873.py |         ............3gg9
+grid_b6873.py |         ............6gg5
+grid_b6873.py |         ............agg1
+grid_b6873.py |         ............dgc.
+grid_b6873.py |         ...........1gg8.
+grid_b6873.py |         ...........5gg3.
+grid_b6873.py |         ...........8gf..
+grid_b6873.py |         ...........cgb..
+grid_b6873.py |   the named triangle 8765, corners moved to 1/16 px: corners in the px's own measure (0.9375, -0.0625), (-0.1875, 4.8125), (2.1875, -4.1250); least height 0.1647 px, longest side 9.25 px, winds as before
+grid_b6873.py |     grid places covered: 556 of 4096 (0.1357 of the px); they lie in x 0.695 to 0.992, y 0.008 to 0.992; of them before the skin 0, behind the skin 556, with no skin there 0; the triangle against the skin over the covered places: 26.30 mm behind to 17.02 mm behind; covered places within 1 mm of read A's: 0
+grid_b6873.py |     the triangle's plane carried over the whole px against the skin: 35.32 mm behind to 30.11 mm before; grid places where the plane is within 1 mm of read A's before the skin: 161 of 4096, lying in x 0.023 to 0.320, y 0.008 to 0.992; the nearest of them to the px's middle 0.297 px away, at (0.211, 0.430)
+grid_b6873.py |       the px's middle (0.500, 0.500): not covered; the triangle's plane there 1.75 mm behind the skin; the nearest covered grid place 0.302 px away
+grid_b6873.py |       MADE a (0.375, 0.125): not covered; the triangle's plane there 9.99 mm before the skin; the nearest covered grid place 0.506 px away
+grid_b6873.py |       MADE b (0.875, 0.375): COVERED; the triangle's plane there 19.81 mm behind the skin; the nearest covered grid place 0.011 px away
+grid_b6873.py |       MADE c (0.125, 0.625): not covered; the triangle's plane there 15.83 mm before the skin; within 1 mm of read A's; the nearest covered grid place 0.639 px away
+grid_b6873.py |       MADE d (0.625, 0.875): not covered; the triangle's plane there 13.69 mm behind the skin; the nearest covered grid place 0.102 px away
+grid_b6873.py |       mirrored a (0.375, 0.875): not covered; the triangle's plane there 0.52 mm behind the skin; the nearest covered grid place 0.340 px away
+grid_b6873.py |       mirrored b (0.875, 0.625): COVERED; the triangle's plane there 23.47 mm behind the skin; the nearest covered grid place 0.011 px away
+grid_b6873.py |       mirrored c (0.125, 0.375): not covered; the triangle's plane there 19.27 mm before the skin; the nearest covered grid place 0.696 px away
+grid_b6873.py |       mirrored d (0.625, 0.125): not covered; the triangle's plane there 2.97 mm behind the skin; the nearest covered grid place 0.264 px away
+grid_b6873.py |       the covered grid places (each sign one 1/16 px square: '.' none of its 16 grid places, 1 to 9 and a to g that many; first row the px's top):
+grid_b6873.py |         ..............6g
+grid_b6873.py |         ..............9g
+grid_b6873.py |         ..............dg
+grid_b6873.py |         .............1gg
+grid_b6873.py |         .............4gg
+grid_b6873.py |         .............8gg
+grid_b6873.py |         .............cgc
+grid_b6873.py |         .............gg7
+grid_b6873.py |         ............3gg3
+grid_b6873.py |         ............7gf.
+grid_b6873.py |         ............bgb.
+grid_b6873.py |         ............eg6.
+grid_b6873.py |         ...........2gg2.
+grid_b6873.py |         ...........6ge..
+grid_b6873.py |         ...........9ga..
+grid_b6873.py |         ...........dg6..
+grid_b6873.py |   the 9 facing lining faces together, corners as the lay holds them: grid places covered by any 4096 of 4096; covered with one of them before the skin 0; of the nine places, covered by any: the px's middle, MADE a, MADE b, MADE c, MADE d, mirrored a, mirrored b, mirrored c, mirrored d; covered and before the skin: none
+grid_b6873.py |   the 9 facing lining faces together, corners moved to 1/16 px: grid places covered by any 4096 of 4096; covered with one of them before the skin 0; of the nine places, covered by any: the px's middle, MADE a, MADE b, MADE c, MADE d, mirrored a, mirrored b, mirrored c, mirrored d; covered and before the skin: none
+grid_b6873.py | PX (502, 562) at c3, frame 46, its part: lining; facing skin faces read near the px: 6; grid places with no facing skin face: 0 of 4096; the lay's skin over the grid: 1.122705 to 1.124192 m; facing lining faces whose outline holds the middle or comes within 1 px of it: 3; the named triangle 8772; read A: 15.85 mm or more before the lay's skin
+grid_b6873.py |   the named triangle 8772, corners as the lay holds them: corners in the px's own measure (0.3004, 0.3431), (10.9581, 6.9473), (-0.9399, -0.5840); least height 0.1200 px, longest side 14.08 px, winds as before
+grid_b6873.py |     grid places covered: 546 of 4096 (0.1333 of the px); they lie in x 0.008 to 0.992, y 0.023 to 0.758; of them before the skin 0, behind the skin 546, with no skin there 0; the triangle against the skin over the covered places: 58.03 mm behind to 44.65 mm behind; covered places within 1 mm of read A's or more: 0
+grid_b6873.py |     the triangle's plane carried over the whole px against the skin: 120.78 mm behind to 28.04 mm before; grid places where the plane is within 1 mm of read A's or more before the skin: 95 of 4096, lying in x 0.008 to 0.242, y 0.836 to 0.992; the nearest of them to the px's middle 0.549 px away, at (0.180, 0.945)
+grid_b6873.py |       the px's middle (0.500, 0.500): not covered; the triangle's plane there 41.72 mm behind the skin; the nearest covered grid place 0.033 px away
+grid_b6873.py |       MADE a (0.375, 0.125): not covered; the triangle's plane there 69.39 mm behind the skin; the nearest covered grid place 0.109 px away
+grid_b6873.py |       MADE b (0.875, 0.375): not covered; the triangle's plane there 76.24 mm behind the skin; the nearest covered grid place 0.164 px away
+grid_b6873.py |       MADE c (0.125, 0.625): not covered; the triangle's plane there 9.08 mm behind the skin; the nearest covered grid place 0.336 px away
+grid_b6873.py |       MADE d (0.625, 0.875): not covered; the triangle's plane there 15.30 mm behind the skin; the nearest covered grid place 0.284 px away
+grid_b6873.py |       mirrored a (0.375, 0.875): not covered; the triangle's plane there 1.39 mm behind the skin; the nearest covered grid place 0.414 px away
+grid_b6873.py |       mirrored b (0.875, 0.625): COVERED; the triangle's plane there 52.43 mm behind the skin; the nearest covered grid place 0.011 px away
+grid_b6873.py |       mirrored c (0.125, 0.375): not covered; the triangle's plane there 31.19 mm behind the skin; the nearest covered grid place 0.133 px away
+grid_b6873.py |       mirrored d (0.625, 0.125): not covered; the triangle's plane there 85.01 mm behind the skin; the nearest covered grid place 0.241 px away
+grid_b6873.py |       the covered grid places (each sign one 1/16 px square: '.' none of its 16 grid places, 1 to 9 and a to g that many; first row the px's top):
+grid_b6873.py |         8...............
+grid_b6873.py |         ge4.............
+grid_b6873.py |         4fg91...........
+grid_b6873.py |         .1cgf5..........
+grid_b6873.py |         ...8ggc2........
+grid_b6873.py |         ....4egf7.......
+grid_b6873.py |         .....18ggd3.....
+grid_b6873.py |         .......3cgg91...
+grid_b6873.py |         .........7fge4..
+grid_b6873.py |         ..........1aggb1
+grid_b6873.py |         ............4egf
+grid_b6873.py |         ..............8g
+grid_b6873.py |         ...............2
+grid_b6873.py |         ................
+grid_b6873.py |         ................
+grid_b6873.py |         ................
+grid_b6873.py |   the named triangle 8772, corners moved to 1/16 px: corners in the px's own measure (0.3125, 0.3125), (10.9375, 6.9375), (-0.9375, -0.5625); least height 0.0723 px, longest side 14.05 px, winds as before
+grid_b6873.py |     grid places covered: 331 of 4096 (0.0808 of the px); they lie in x 0.008 to 0.992, y 0.039 to 0.727; of them before the skin 0, behind the skin 331, with no skin there 0; the triangle against the skin over the covered places: 58.05 mm behind to 44.61 mm behind; covered places within 1 mm of read A's or more: 0
+grid_b6873.py |     the triangle's plane carried over the whole px against the skin: 168.93 mm behind to 75.51 mm before; grid places where the plane is within 1 mm of read A's or more before the skin: 735 of 4096, lying in x 0.008 to 0.727, y 0.539 to 0.992; the nearest of them to the px's middle 0.289 px away, at (0.320, 0.727)
+grid_b6873.py |       the px's middle (0.500, 0.500): not covered; the triangle's plane there 34.09 mm behind the skin; the nearest covered grid place 0.067 px away
+grid_b6873.py |       MADE a (0.375, 0.125): not covered; the triangle's plane there 80.17 mm behind the skin; the nearest covered grid place 0.124 px away
+grid_b6873.py |       MADE b (0.875, 0.375): not covered; the triangle's plane there 91.36 mm behind the skin; the nearest covered grid place 0.178 px away
+grid_b6873.py |       MADE c (0.125, 0.625): not covered; the triangle's plane there 18.11 mm before the skin; within 1 mm of read A's or more; the nearest covered grid place 0.367 px away
+grid_b6873.py |       MADE d (0.625, 0.875): not covered; the triangle's plane there 8.60 mm before the skin; the nearest covered grid place 0.314 px away
+grid_b6873.py |       mirrored a (0.375, 0.875): not covered; the triangle's plane there 30.37 mm before the skin; within 1 mm of read A's or more; the nearest covered grid place 0.445 px away
+grid_b6873.py |       mirrored b (0.875, 0.625): COVERED; the triangle's plane there 51.43 mm behind the skin; the nearest covered grid place 0.011 px away
+grid_b6873.py |       mirrored c (0.125, 0.375): not covered; the triangle's plane there 17.22 mm behind the skin; the nearest covered grid place 0.164 px away
+grid_b6873.py |       mirrored d (0.625, 0.125): not covered; the triangle's plane there 106.55 mm behind the skin; the nearest covered grid place 0.255 px away
+grid_b6873.py |       the covered grid places (each sign one 1/16 px square: '.' none of its 16 grid places, 1 to 9 and a to g that many; first row the px's top):
+grid_b6873.py |         4...............
+grid_b6873.py |         d91.............
+grid_b6873.py |         .9e5............
+grid_b6873.py |         ..4eb2..........
+grid_b6873.py |         ...1bf7.........
+grid_b6873.py |         .....5ec3.......
+grid_b6873.py |         ......19g81.....
+grid_b6873.py |         ........3de4....
+grid_b6873.py |         ..........7fa1..
+grid_b6873.py |         ...........2bf6.
+grid_b6873.py |         .............5ec
+grid_b6873.py |         ..............19
+grid_b6873.py |         ................
+grid_b6873.py |         ................
+grid_b6873.py |         ................
+grid_b6873.py |         ................
+grid_b6873.py |   the 3 facing lining faces together, corners as the lay holds them: grid places covered by any 1995 of 4096; covered with one of them before the skin 0; of the nine places, covered by any: MADE a, MADE b, mirrored b, mirrored d; covered and before the skin: none
+grid_b6873.py |   the 3 facing lining faces together, corners moved to 1/16 px: grid places covered by any 1928 of 4096; covered with one of them before the skin 0; of the nine places, covered by any: MADE a, MADE b, mirrored b, mirrored d; covered and before the skin: none
+grid_b6873.py | PX (528, 556) at c3, frame 46, its part: lower teeth; facing skin faces read near the px: 7; grid places with no facing skin face: 0 of 4096; the lay's skin over the grid: 1.096733 to 1.099122 m; facing lower teeth faces whose outline holds the middle or comes within 1 px of it: 4; the named triangle 11358; read A: 13.19 mm before the lay's skin
+grid_b6873.py |   the named triangle 11358, corners as the lay holds them: corners in the px's own measure (1.0905, 1.0001), (-0.3411, -3.1486), (5.4563, 15.7485); least height 0.1518 px, longest side 19.77 px, winds as before
+grid_b6873.py |     grid places covered: 525 of 4096 (0.1282 of the px); they lie in x 0.633 to 0.992, y 0.008 to 0.992; of them before the skin 0, behind the skin 525, with no skin there 0; the triangle against the skin over the covered places: 28.17 mm behind to 22.40 mm behind; covered places within 1 mm of read A's: 0
+grid_b6873.py |     the triangle's plane carried over the whole px against the skin: 37.13 mm behind to 13.14 mm before; grid places where the plane is within 1 mm of read A's before the skin: 9 of 4096, lying in x 0.008 to 0.023, y 0.914 to 0.992; the nearest of them to the px's middle 0.643 px away, at (0.008, 0.914)
+grid_b6873.py |       the px's middle (0.500, 0.500): not covered; the triangle's plane there 11.48 mm behind the skin; the nearest covered grid place 0.267 px away
+grid_b6873.py |       MADE a (0.375, 0.125): not covered; the triangle's plane there 11.13 mm behind the skin; the nearest covered grid place 0.277 px away
+grid_b6873.py |       MADE b (0.875, 0.375): not covered; the triangle's plane there 27.83 mm behind the skin; the nearest covered grid place 0.011 px away
+grid_b6873.py |       MADE c (0.125, 0.625): not covered; the triangle's plane there 4.43 mm before the skin; the nearest covered grid place 0.662 px away
+grid_b6873.py |       MADE d (0.625, 0.875): not covered; the triangle's plane there 11.83 mm behind the skin; the nearest covered grid place 0.257 px away
+grid_b6873.py |       mirrored a (0.375, 0.875): not covered; the triangle's plane there 2.15 mm behind the skin; the nearest covered grid place 0.499 px away
+grid_b6873.py |       mirrored b (0.875, 0.625): COVERED; the triangle's plane there 24.74 mm behind the skin; the nearest covered grid place 0.011 px away
+grid_b6873.py |       mirrored c (0.125, 0.375): not covered; the triangle's plane there 1.49 mm before the skin; the nearest covered grid place 0.589 px away
+grid_b6873.py |       mirrored d (0.625, 0.125): not covered; the triangle's plane there 20.94 mm behind the skin; the nearest covered grid place 0.040 px away
+grid_b6873.py |       the covered grid places (each sign one 1/16 px square: '.' none of its 16 grid places, 1 to 9 and a to g that many; first row the px's top):
+grid_b6873.py |         ..........eg2...
+grid_b6873.py |         ..........9g7...
+grid_b6873.py |         ..........3gd...
+grid_b6873.py |         ...........fg2..
+grid_b6873.py |         ...........ag7..
+grid_b6873.py |         ...........5gd..
+grid_b6873.py |         ............gg3.
+grid_b6873.py |         ............bg9.
+grid_b6873.py |         ............6ge.
+grid_b6873.py |         ............2gg3
+grid_b6873.py |         .............dg9
+grid_b6873.py |         .............7ge
+grid_b6873.py |         .............3gg
+grid_b6873.py |         ..............eg
+grid_b6873.py |         ..............9g
+grid_b6873.py |         ..............4g
+grid_b6873.py |   the named triangle 11358, corners moved to 1/16 px: corners in the px's own measure (1.0625, 1.0000), (-0.3125, -3.1250), (5.4375, 15.7500); least height 0.1132 px, longest side 19.73 px, winds as before
+grid_b6873.py |     grid places covered: 411 of 4096 (0.1003 of the px); they lie in x 0.648 to 0.992, y 0.008 to 0.992; of them before the skin 0, behind the skin 411, with no skin there 0; the triangle against the skin over the covered places: 28.39 mm behind to 22.42 mm behind; covered places within 1 mm of read A's: 0
+grid_b6873.py |     the triangle's plane carried over the whole px against the skin: 41.33 mm behind to 25.17 mm before; grid places where the plane is within 1 mm of read A's before the skin: 133 of 4096, lying in x 0.008 to 0.258, y 0.148 to 0.992; the nearest of them to the px's middle 0.366 px away, at (0.148, 0.602)
+grid_b6873.py |       the px's middle (0.500, 0.500): not covered; the triangle's plane there 7.15 mm behind the skin; the nearest covered grid place 0.282 px away
+grid_b6873.py |       MADE a (0.375, 0.125): not covered; the triangle's plane there 6.64 mm behind the skin; the nearest covered grid place 0.292 px away
+grid_b6873.py |       MADE b (0.875, 0.375): not covered; the triangle's plane there 28.90 mm behind the skin; the nearest covered grid place 0.025 px away
+grid_b6873.py |       MADE c (0.125, 0.625): not covered; the triangle's plane there 13.82 mm before the skin; within 1 mm of read A's; the nearest covered grid place 0.677 px away
+grid_b6873.py |       MADE d (0.625, 0.875): not covered; the triangle's plane there 7.67 mm behind the skin; the nearest covered grid place 0.272 px away
+grid_b6873.py |       mirrored a (0.375, 0.875): not covered; the triangle's plane there 5.12 mm before the skin; the nearest covered grid place 0.509 px away
+grid_b6873.py |       mirrored b (0.875, 0.625): COVERED; the triangle's plane there 24.81 mm behind the skin; the nearest covered grid place 0.011 px away
+grid_b6873.py |       mirrored c (0.125, 0.375): not covered; the triangle's plane there 9.98 mm before the skin; the nearest covered grid place 0.603 px away
+grid_b6873.py |       mirrored d (0.625, 0.125): not covered; the triangle's plane there 19.68 mm behind the skin; the nearest covered grid place 0.055 px away
+grid_b6873.py |       the covered grid places (each sign one 1/16 px square: '.' none of its 16 grid places, 1 to 9 and a to g that many; first row the px's top):
+grid_b6873.py |         ..........ae....
+grid_b6873.py |         ..........5g3...
+grid_b6873.py |         ...........g9...
+grid_b6873.py |         ...........be...
+grid_b6873.py |         ...........6g3..
+grid_b6873.py |         ...........2g9..
+grid_b6873.py |         ............de..
+grid_b6873.py |         ............7g3.
+grid_b6873.py |         ............3g9.
+grid_b6873.py |         .............ee.
+grid_b6873.py |         .............9g3
+grid_b6873.py |         .............5g9
+grid_b6873.py |         ..............fe
+grid_b6873.py |         ..............ag
+grid_b6873.py |         ..............6g
+grid_b6873.py |         ..............1g
+grid_b6873.py |   the 4 facing lower teeth faces together, corners as the lay holds them: grid places covered by any 4096 of 4096; covered with one of them before the skin 0; of the nine places, covered by any: the px's middle, MADE a, MADE b, MADE c, MADE d, mirrored a, mirrored b, mirrored c, mirrored d; covered and before the skin: none
+grid_b6873.py |   the 4 facing lower teeth faces together, corners moved to 1/16 px: grid places covered by any 4096 of 4096; covered with one of them before the skin 0; of the nine places, covered by any: the px's middle, MADE a, MADE b, MADE c, MADE d, mirrored a, mirrored b, mirrored c, mirrored d; covered and before the skin: none
+grid_b6873.py | PX (472, 535) at c1, frame 20, its part: lining; facing skin faces read near the px: 10; grid places with no facing skin face: 0 of 4096; the lay's skin over the grid: 1.128053 to 1.131361 m; facing lining faces whose outline holds the middle or comes within 1 px of it: 9; no named triangle
+grid_b6873.py |   the 9 facing lining faces together, corners as the lay holds them: grid places covered by any 4096 of 4096; covered with one of them before the skin 0; of the nine places, covered by any: the px's middle, MADE a, MADE b, MADE c, MADE d, mirrored a, mirrored b, mirrored c, mirrored d; covered and before the skin: none
+grid_b6873.py |       the grid places covered by any of the 9 faces, corners as the lay holds them (each sign one 1/16 px square: '.' none of its 16 grid places, 1 to 9 and a to g that many; first row the px's top):
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |   the 9 facing lining faces together, corners moved to 1/16 px: grid places covered by any 4096 of 4096; covered with one of them before the skin 0; of the nine places, covered by any: the px's middle, MADE a, MADE b, MADE c, MADE d, mirrored a, mirrored b, mirrored c, mirrored d; covered and before the skin: none
+grid_b6873.py |       the grid places covered by any of the 9 faces, corners moved to 1/16 px (each sign one 1/16 px square: '.' none of its 16 grid places, 1 to 9 and a to g that many; first row the px's top):
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py |         gggggggggggggggg
+grid_b6873.py | check: the skin's depth by this tool's sum against px5's ray at the nine places of each px (45 reads): greatest difference 0.000000 mm; places where one gives a skin and the other none: 0
+grid_b6873.py | CORNERS AS THE LAY HOLDS THEM: of the 4 named triangles: with no area 0; with a covered grid place before the skin 0; with a covered grid place within 1 mm of read A's 0; covers a MADE place 1, and before the skin there 0; covers a mirrored place 4, and before the skin there 0; its plane carried is within 1 mm of read A's: at some grid place 4, at the px's middle 0, at a MADE place 0, at a mirrored place 1
+grid_b6873.py | CORNERS AS THE LAY HOLDS THEM: of the 5 px, the px's part's facing faces read together: px with a grid place covered 5; px with a covered grid place before the skin 0; frame 20, (472, 535): grid places covered and before the skin 0
+grid_b6873.py | CORNERS MOVED TO 1/16 PX: of the 4 named triangles: with no area 0; with a covered grid place before the skin 0; with a covered grid place within 1 mm of read A's 0; covers a MADE place 1, and before the skin there 0; covers a mirrored place 4, and before the skin there 0; its plane carried is within 1 mm of read A's: at some grid place 4, at the px's middle 0, at a MADE place 3, at a mirrored place 1
+grid_b6873.py | CORNERS MOVED TO 1/16 PX: of the 5 px, the px's part's facing faces read together: px with a grid place covered 5; px with a covered grid place before the skin 0; frame 20, (472, 535): grid places covered and before the skin 0

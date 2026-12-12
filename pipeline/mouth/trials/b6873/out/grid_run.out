@@ -1,0 +1,4 @@
+run_b6873.sh | before: root 1980 MB free, memory 4875 MB available, load 0.47; clock 1:03:16 AM MT
+run_b6873.sh | the tool: grid_b6873.py sha 89fd05cf1b2e7a42, 126 lines; the lay's tool: ../b6832/px5_b6832.py sha f6ceabbb3957d9f5
+run_b6873.sh | exit 0 (124 would be the bound of 60 s); seconds 0.51; lines of the print 288; sha of the print a306f735432a1f11
+run_b6873.sh | after: root 1980 MB free; clock 1:03:16 AM MT
