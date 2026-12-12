@@ -1,0 +1,20 @@
+THE RUN (K6: 8 failed, 8 passed; red by place 1, 5, 7, 8, 9, 12, 13, 15; no time-out): "Tests  8 failed | 8 passed | 15 skipped (31)"; rows read 16; red by place [1, 5, 7, 8, 9, 12, 13, 15]; lines saying "timed out" 0; probe lines 6
+THE PAGE'S OWN PRINT of the first still: ↓  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at
+the probe says: lines left out: 0 of 5; limit 12
+PROBE THREE, lamps: lights under the root 10; named man-fill-donnie 1; names and strengths: world.light.man-top-sal=6.20000, world.light.man-fill-sal=1.88000, world.light.man-top-vince=6.20000, world.light.man-fill-vince=1.88000, world.light.man-top-donnie=6.20000, world.light.man-fill-donnie=1.88000, world.light.lamp=4.10736, world.light.neon=11.9400, world.light.fill=1.50000, world.light.lamp-bounce=1.17600
+PROBE THREE, still l5off: 0 px of the whole still differ from the first (the largest sum of the three colours' steps 0)
+PROBE THREE, lamp: kind SpotLight; shown true; strength before 1.88; right after the still 1.88; put back 1.88; stands as it was: true
+THE TOOL'S OWN CHECK (K5: 0 px differ): this draw's first block against c124's first block: 0 of 5412 px differ, the largest 0.0 Lum. HELD
+THE TOOL'S OWN CHECK: on the first still row 1 by the rule gives 33 px in 15 columns (33 in row 1's 15: True). HELD
+THE +x END, the 7 px, box x,y: Lum first > L5 off (c124's turned beside it): 256,533:66>66(42) 257,533:54>54(38) 258,533:47>47(43) 258,532:63>63(43) 260,533:40>40(42) 260,532:44>44(30) 260,531:62>62(35)
+THE +x END, counted: of the 7 px, fall by 8 Lum or more 0, fall by 3 or more 0, stay within 3 Lum 7, rise by 3 or more 0; mean 53.6 > 53.6 (change 0.0; least 0.0, most 0.0). By the words: WAY A (they stay). K1 (WAY B, 5 or more fall by 8 or more): MISSED
+THE LOW END, the 19 px at box x 134 to 142: mean 58.3 > 58.3 (change 0.0; least 0.0, most 0.0); fall by 3 or more 0, stay within 3 19. K2 (the mean falls by 3 or more): MISSED
+ROW 1 BY THE RULE with L5 off: 33 dark px in 15 columns (bar 0; first still 33 in 15), tallest run 5, columns box x [132, 134, 135, 136, 137, 138, 139, 140, 141, 142, 256, 257, 258, 260, 263]. K3 (33 or more px, 15 or more columns): HELD
+THE 33 PX, box x,y: Lum first > L5 off: 132,545:49>49 132,544:62>62 132,543:66>66 132,542:64>64 132,541:63>63 134,534:50>50 134,533:59>59 134,532:67>67 135,534:50>50 135,533:59>59 135,532:67>67 136,534:50>50 136,533:60>60 136,532:66>66 137,534:51>51 137,533:60>60 137,532:70>70 138,534:51>51 138,533:62>62 139,534:53>53 139,533:66>66 140,534:54>54 141,534:57>57 142,534:59>59 256,533:66>66 257,533:54>54 258,533:47>47 258,532:63>63 260,533:40>40 260,532:44>44 260,531:62>62 263,549:30>30 263,548:56>56
+THE PX RIGHT OVER THE TOOTH TOPS, box x 132 to 142: 11 px, L5 off against the first: mean 0.0 Lum (darker by 3 or more 0, within 3 11, lighter by 3 or more 0)
+THE PX RIGHT OVER THE TOOTH TOPS, box x 143 to 199: 57 px, L5 off against the first: mean 0.0 Lum (darker by 3 or more 0, within 3 57, lighter by 3 or more 0)
+THE PX RIGHT OVER THE TOOTH TOPS, box x 200 to 255: 56 px, L5 off against the first: mean 0.0 Lum (darker by 3 or more 0, within 3 56, lighter by 3 or more 0)
+THE PX RIGHT OVER THE TOOTH TOPS, box x 256 to 263: 8 px, L5 off against the first: mean 0.0 Lum (darker by 3 or more 0, within 3 8, lighter by 3 or more 0)
+THE WHOLE BLOCK (5412 px): mean change 0.00 Lum; px darker by 3 or more 0, lighter by 3 or more 0, within 1 Lum 5412; by thirds of its width, mean change: screen-left 0.00, middle 0.00, screen-right 0.00
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+(0 lines left out of 19; limit 40)

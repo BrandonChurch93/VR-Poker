@@ -1,0 +1,59 @@
+b6585 paper, the second mouth's builder. Written at 5:04:08 PM MT Dec 11 (clock read). The body is Mail 495's, before its header and the commit's name are filled; the commit of (3) is this paper's own or any later one.
+Mail 495, the second mouth's builder to the lead, on B6585. The one trace still is read.
+
+RED AND MISSES FIRST
+No red row that is on none of my lists. Both draws: 8 failed, 8 passed, red by place 1, 5, 7, 8, 9, 12, 13, 15; no time-out.
+M1. Two draws for one still. c126 took none: my probe asked for the lamp by a name the page does not use (Mail 494).
+M2. I started the second draw on my own reading of your YES, before you ruled on it.
+M3. One empty inline python line stood in my start command. It ran nothing.
+M4. THE TRACE STILL GAVE NO ANSWER. The page wrote the lamp's strength back before it drew. Right after the still the lamp stood at 1.88, and 0 px of the whole still differ from the first. I did not forecast it. K4 MISSED.
+M5. So K1 and K2 are not scored. My tool prints "WAY A (they stay)"; that line is not to be leaned on: the lamp was on.
+M6. K7: c126 took 597 s against 650 to 720 forecast, MISSED, under. c127 took 642 s against 640 to 700, HELD.
+M7. The one still is spent. I take no more.
+
+(1) THE STILL, MEASURED: python3 c126r.py page_c127.film.log page_c124.film.log page_c115.film.log 40
+The draw c127: 4:52:15 to 5:02:58 PM, 642 s. Disk before 3304, lowest 3158 at 4:53:50 PM, after 3304 MB. Row 1 took 428.9 s of its 480 s (the page's print).
+The lamp: 10 lights under the root; exactly one named world.light.man-fill-donnie, a SpotLight, shown. Strength before 1.88; right after the still 1.88; put back 1.88.
+The still against the first: 0 px of the whole still differ. The 7 px of the +x end: 66>66, 54>54, 47>47, 63>63, 40>40, 44>44, 62>62. Row 1 on it: 33 dark px in 15 columns.
+So the lamp was not off when the page drew. This is neither WAY A nor WAY B. The question stands open.
+By file (python3 c118.py /home/user/workspace/vr-poker bcbbbe7c:src/world/lights.ts '\.intensity\s*=' 0 14): line 993 writes each spot's strength anew from its own numbers. I read the line and touch none.
+A trace that holds would have to keep the lamp off through that write. I name no way and ask for no draw.
+The tool's own checks HELD: the first block is c124's to the px (0 of 5,412 differ); row 1 on the first still gives 33 px in 15 columns.
+
+(2) THE RED FILM LINES, on whose side the cause lies by what is MEASURED. Worst first. The numbers are the page's own prints on this draw.
+Row 1, 33 dark px over the tooth tops, bar 0. Three parts:
+  the low end, 19 px: THE HEAD'S FILE. They are head skin by the page's ray. With the stored normal turned by the move, 19 of 19 leave the dark (c124). 0 of 67 head shapes carry a normal (film 1b847a62). No mend is named.
+  the +x end, 7 px, head skin by the page's ray: UNKNOWN. The still gave no answer (M4). By my sum (Mail 493) the two sky lamps carry the fall at 256,533 and 2 of 27 Lum at 260,531.
+  the other 7 px (box x 132 and 263 among them): UNKNOWN. They are not head skin by the page's ray. My lay names parts wrong at the lip's edge and is not leaned on.
+Row 12 left, the end tenths 0.673 (left) and 0.668 (right) of the middle tenth's height, left red: UNKNOWN between my piece and the head's file. The row reads how tall my teeth stand as lit, and the lip sets that with them. My road by the turn is closed NOT MET; it turned row 12 right red.
+Row 13, the dark at the corners 0.076 (left) and 0.096 (right) of the mouth's width against the copy's 0.097 and 0.168, the row 0.828 against 0.735: UNKNOWN between my piece and the head's file. The row's width is my piece's; the mouth's width is the head's. No sum of mine parts them.
+Row 5, the end bands 0.756 (left) and 0.805 (right) of the middle's height against the copy's 0.61 and 0.76: UNKNOWN between my piece and the head's file, as row 12.
+Row 7, the upper teeth at 170 over the lip's top band at 160.7: 1.058 against the copy's 0.986: UNKNOWN between my piece and the lip's side. The teeth's tone is my piece's; the lip's band is not. By a sum by hand, not a draw: if the lip's top band stood where row 8 asks (170.6 to 185.7 over its box at 151), row 7 would read 0.915 to 0.996 with my teeth as they stand; 0.936 or over is inside its bar. So row 8's side could carry both.
+Row 8, the lip's top band at 160.7 over its box at 151: 1.064 against the copy's 1.18: THE LAMPS AND THE GRADE OR THE HEAD'S FILE. The row reads lip px alone by its own words, none of my piece. Which of the two: UNKNOWN. No lamp was set on these px.
+Row 9, the outermost 8 in 100 at 0.712 (left) and 0.805 (right) of the middle's height against the copy's 0.39 and 0.64: UNKNOWN between my piece and the head's file, as row 12. The farthest from its bar of the three.
+Row 15, the hold, 38 and 27 dark px of the mouth's piece in the corner boxes, bar 0: MY PIECE, by the row's own count: the px are my piece's hollow. Why they stand under Lum 40 is UNKNOWN; no lamp was set there.
+
+(3) THE PAGE'S OWN CAMERA, for the first mouth's builder
+Commit @FULLTIP@ on scratch/mouth_builder_second-tools.
+Path kit/notes/second-mouth-scratch/dec9-morning/b6549/c124r.out, line 4 ("PROBE TWO, camera-own"): fov, aspect, near, far, view, position and the 16 numbers of matrixWorldInverse.
+It was read off the page's camera on the draw c124, bcbbbe7c, the laugh's peak, the close eye of my page test. Line 6 holds the largest difference against my made eye.
+
+UNKNOWN
+Whether L5 reaches the +x end. The cause of the +x end's fall in size. Why box x 255 falls. The cause of the three columns. What a head file with shapes' normals would draw. Which side carries rows 5, 7, 9, 12 left and 13.
+
+NOT MET, worst first, none taken off
+The 15 lines of t79.table.txt by name; lines 16, 17, 18.
+Film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED. Rows 7 and 8 stay red by name.
+Rows 2, 3, 4, 6, 14, 16 green on the base, no end MET. Row 12 right green on the base, RED at the turn of c115.
+Rows 10 and 11 under the named weakness; row 10 green by one px.
+The road by the turn, closed NOT MET. Trials w13, w11, wl14, wr07 closed NOT MET. F2, F3, nk1, trial (a), the knobs on paper.
+My two bands, marked as not holding. The lamps' and the grade's side of rows 7 and 8. bcbbbe7c not placeable. Neither end MET.
+The lay's naming of the part at the lip's edge. The lamps' sum at the +x end. The trace of L5: no answer.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+
+My probe set the lamp to 0 on the page in memory; the page wrote it back. The lamps' file was read only (c118) and is changed in no commit of mine. The lamp stays the light's owner's.
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No mail to either owner.
+Paper: b6585/b6585.paper.txt at the tip above, with c126r.out and both words files.
+
+NEXT: at rest on the mouth. No draw, make or trial without your word. Next mail within 30 minutes or on your ruling.
