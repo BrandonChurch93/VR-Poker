@@ -862,3 +862,84 @@ LABEL as before: a print tick is the world's tick after the step.
   place than the one printed at 85,948): NOT READ.
 - Second road for the printed steps: the parts -47.2, +36.4, +29.2 square up to 66.4 mm; -47.2, -18.5,
   +29.2 to 58.5 mm; both as printed.
+
+## 26. B6843, by file, no run: the men's builder's PAPER.B6833 against my reads
+Read: scratch/men_builder/b6036/PAPER.B6833.md at ab02cad9f3ed367b429b7fa076ddc3bb12c7024e (80 lines), that
+one hash fetched on the lead's word of B6843, the one file read into /dev/shm; nothing sent to him. The tip
+of scratch/men_builder-holds reads c315ea69d04f4ad81acc5a9986ead13b363af209 by ls-remote at 12:06 AM (not read).
+MY MISS, found by his line: sections 20 and 22.1 of this paper say the row's expect is "line 148" of
+tests/men.wrists60.test.ts. On 993a2475 it is line 149 (MEASURED: grep -n "expect(" on git show). His 149 stands.
+
+### 26.1 What gives the 6 steps of section 25.3 (BY FILE, src/scenes/men/reach.ts and pushsteps.ts on 993a2475)
+- pushsteps.ts line 26: "donnie.action.raise.1": [[5, 12]]; the clip's own first touch is step 5.
+- reach.ts line 700: late = the most of 0 and ceil((home's way + 35 mm) / 60 mm) - (5 + 1). By my sum home's
+  way needs 4, so late is 0 and line 1007 gives first = 5.
+- Line 1026: along = (step - came.step + 1) / (first - came.step + 1); with came.step 0 that is (step + 1) / 6
+  from `cameWrist` (line 1022, the pose he came from, here the top-up's) to the wrist at the first touch.
+So the 6 is the CLIP'S OWN count (its touch step and one), which home's count does not lengthen; the start
+is the top-up's pose, 397.8 mm off, which needs 7. The NOT READ of section 25.3 is closed by file.
+
+### 26.2 WHERE MY READS AGREE with PAPER.B6833
+- His line numbers fit reach.ts on 993a2475 at every one I checked: 699, 700, 724, 873, 878, 980, 985, 995,
+  1006, 1007, 1008, 1011, 1015, 1022, 1025, 1026, 1027. reach.ts is not among the trial's files (MEASURED:
+  git diff --stat 0743e0b4 993a2475 -- src names world.ts, handsteps.ts, index.ts, money.ts; 100 in, 8 out).
+- His (β), "count from home (line 699) and go straight from the top-up's pose": my read of Donnie's raise of
+  seed 3 is that to 0.1 mm (section 25.3) and by file (26.1).
+- His miss 1, "a held payment has no stack on its move on the action's first tick": on my eight held
+  payments the push is 2, 7, 7, 8, 8, 12, 16 and 16 ticks after the action's first tick; none on it.
+- His seed 2 case, "stamp on step 3, Donnie's call.3 touches on step 6": push 47,420, action since 47,408,
+  12 ticks, step 3; pushsteps.ts line 25 [[6, 12]]; the stated touch 47,432.
+- "Not touched: a stamp whose action is top up, take stacks back or idle (no track, line 980)": my section 23.1.
+- handsteps.ts: line 225 (`given.touch >= move.first`) and line 351 (`t.data.mvFirst = tick`) are the same
+  lines on 993a2475; his line 470 (`first: Number(d.mvFirst)`) is line 483 on 993a2475 (the trial adds 13).
+- His section 9: the six blobs' bytes are as he has them (MEASURED: git cat-file -s on 993a2475: 59,438;
+  29,550; 28,086; 19,659; 9,703; 6,849); 0743e0b4 is an ancestor of 993a2475, 3 commits on it (MEASURED).
+- 195.2 mm at 47,421 and 116.4 mm at 28,656: as my prints. The green one of the seven: tests/men.moneyhand,
+  unlaid rough seed 2 (my section 16), as he guessed.
+
+### 26.3 WHERE MY READS DO NOT AGREE, or add (numbers only; the way is the lead's)
+- (1) "the ticks between the stamp and the next whole step draw no new form" with hs = ceil((first - since)
+  / 4). MEASURED on my prints: a stamp with `mvFirst` N is in the draw first on tick N + 1 (the draw is
+  after the world's step). Where first - since is a multiple of 4, step hs has begun on tick N with no stamp
+  in the draw, and the stamp comes on its SECOND tick. Three of my six cases of Vince and Donnie are so:
+  Donnie's call of seed 2 (12 ticks; step 3 drawn at 47,420 with no stamp, the stamp at 47,421), Donnie's
+  call of 1987 (8 ticks; 169.2 mm at 38,901, "step 2 -> step 2"), Vince's ante of 1987 (8 ticks; 68.0 mm at
+  68,345, "step 2 -> step 2"). BY SUM, not run: with hs as written the form changes inside step hs on those
+  three; counted from first + 1 it would not. The other three: 7, 7 and 2 ticks (the stamp on a step's
+  first tick at 93,712 and 28,656; on step 0's fourth tick at 85,931).
+- (2) All of my measured cases are BOTH his (α) and his (β): the trial holds a payment only beside a top-up,
+  so each held push is come into from a top-up. No case of (α) without (β) is in my prints.
+- (3) His "70.8 mm even step" is not in my prints; mine are 62.6 to 62.7 (Donnie's call of 1987), 66.2 to
+  66.4 (Donnie's raise of seed 3), 72.7 (Vince's ante of seed 3) and 73.5 mm (Vince's ante and call of 1987).
+- (4) "seeds 3 and 1987 pending by him": done; 7 OVER lines each (sections 24.7 and 24.9).
+- (5) The six cases for his sums (action's first tick; push; clip and its touch step by pushsteps.ts; hs by
+  his formula; the first draw with the stamp and its step in mm):
+    Donnie call 1987:  38,892; 38,900; donnie.action.call.1, 5; hs 2; 38,901, 169.2
+    Vince ante 1987:   68,336; 68,344; vince.action.push-a-bet.3, 3; hs 2; 68,345, 68.0
+    Vince call 1987:   93,704; 93,711; vince.action.call.3, 4; hs 2; 93,712, 73.5
+    Donnie call s2:    47,408; 47,420; donnie.action.call.3, 6; hs 3; 47,421, 195.2
+    Vince ante s3:     28,648; 28,655; vince.action.push-a-bet.2, 3; hs 2; 28,656, 116.4
+    Donnie raise s3:   85,928; 85,930; donnie.action.raise.1, 5; hs 1; 85,931, 58.5
+  On three of them hs is one under the clip's touch step (3 against 2 twice; 4 against 2 is two under).
+NOT READ: c080ba3b's reach.ts against 993a2475's (c080ba3b is not in my store); his lines 761 to 764,
+1065 to 1067 and 1100 to 1120; tests/men.reach.test.ts lines 104 to 191; his forecasts' odds.
+
+## 27. B6843, by file alone: the cast of the second table's two counts
+Fetched: c0ae95292bb2647aed089c45e2f293786bedfa7e alone (no blobs), then its nine files by name into
+/dev/shm/b6843 (87,673 bytes). Root 1,866 MB before and after. No run of the game.
+- 2a (fb4b3b9c, seed 1987) against 2c (0743e0b4): cmp: the same; diff | grep -c '^[<>]': 0; 114 lines each;
+  sha256 7ce076c27af47725... both. HIS 0 OF 114: CAST, the same.
+- 2b (fb4b3b9c, seed 2) against 2d (0743e0b4): cmp: the same; 0; 108 lines each; sha256 1d198faa94545b0e...
+  both. HIS 0 OF 108: CAST, the same.
+- Second road (python, line by place): 0 and 0. Every line of each out print is in its raw print (114 of
+  114 twice, 108 of 108 twice). The raw prints of a pair differ on 8 lines each: the HEAD line (fb4b3b9c...
+  against 0743e0b4..., each "changes 1 zz 1"), the command's out path, START, two lines of ms, "Start at",
+  Duration and END. None is a line of the probe.
+- ONE COUNT OF HIS DOES NOT CAST: "each print: 18 tick lines, 90 card lines". The seed 1987 pair: 18 and 90.
+  The seed 2 pair: 17 tick lines (53,834 to 53,850) and 85 card lines; with 1 head line and 5 "MOST" lines
+  that is the 108. "60 on a tick the card asks": 60 in each of the four.
+- His numbers in the prints, read: 16.799 mm at 56,480; 17.053 mm by 56,492; cards' largest steps 42.652 to
+  44.308 mm; 4.034 mm to 53,847; 10.275 mm at 53,848; 52.269 to 53.994 mm: as he mailed them.
+- WHAT THE PRINTS DO NOT HOLD: a card line carries a place and a distance, no turn. So "no card is seen to
+  gain" is of the PLACE of five cards at two holds; his own words. That each print came of its tree: STATED
+  by the raw prints' HEAD lines.
