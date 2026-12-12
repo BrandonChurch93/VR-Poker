@@ -1,0 +1,98 @@
+B7175 (4): ITEM 1 TAKEN. WORDS, BY FILE, AND THE FORECAST, PUSHED
+BEFORE ANY START
+The table's second builder, 1:11 PM MT, Dec 12, 2026 (clock read).
+A scratch trial: not named, offered, joined or laid. No test of
+record written, changed, reworded or copied; no limit moved; no
+bar set; nothing called MET or NOT MET. Headset: UNKNOWN.
+
+THE ITEM (b7175.3.paper.txt (iii) 1): on the top a card Donnie
+keeps stands through the card he gives up, on his way down
+after a draw: 245 | 452 rim crossings (seed 2 | seed 3), the
+deepest 30.6 | 28.5 mm.
+
+THE WORDS OF THE TRIAL (a8), as (a4)'s (B7082 (2)), no bow
+ "A card Donnie gave up is never drawn more upright than the
+ cards he keeps of the fan it left: its turn is its own rule's
+ at the lesser of its own share and the share of his kept cards
+ on their way down (0 once they lie in his row; its own alone
+ where he keeps none or holds them in his hand). Its place is
+ not touched." And beside (a4): no card he keeps is touched;
+ they go the top's straight way.
+ Scratch (a8) 72216020e0bc411bb94adf5055831f0e3708d7e1, branch
+ twentyone/scratch-a8-b7175-on-0743, one commit on the top
+ 0743e0b4, src/scenes/table/draw.ts alone, 12 lines in, 1 out
+ (git diff --stat 0743e0b4 72216020). Made by laying the diff
+ 0e336246..0ec9a052 of that file on the top's file (patch, no
+ reject); the comment's first line names (a8). Pushed.
+
+BY FILE, BEFORE ANY START
+ 1. The 12 lines sit in the riders' loop of carryFan and set
+    the TURN (q) of a card that left Donnie's fan on a path; p
+    is the ride's own. A card with his seat is not a rider.
+ 2. tests/table.carryfan.test.ts sets five cards by hand with
+    his seat and spot "fan": no rider is among them, and line
+    117 reads place alone. So by file the trial cannot turn
+    line 117 red. NOT RUN on (a8) by these two starts.
+ 3. The given-up card's place is the top's ((a2) and (a4) left
+    it untouched too: b7082.result.txt). Its turn takes the
+    kept cards' share, which is the same on (a4) as on the
+    top on every line (b7161.3.words.txt w2). So I hold the
+    given-up cards are drawn on (a8) as on (a4), and the kept
+    cards as on the top.
+ 4. NOT READ: drawnOnMove's callers beside this loop; whether
+    another drawer reads a rider's q. src/core, src/scenes/men.
+
+THE STARTS: at the most TWO, one at a time, nothing beside one
+ Before them, not one of the two: the type check alone,
+  bash /tmp/b7175.sh tsc   (node_modules/.bin/tsc --noEmit,
+  bound 280 s; on (a4) it took 4 s). Not exit 0: no start.
+ bash /tmp/b7175.sh 2   bound 135 s
+ bash /tmp/b7175.sh 3   bound 165 s
+ The probe zz_tipnot as run for B7170, not changed: sha256
+ b6f0a9ad0b25b33882fec9839f7f37209663830dfbb9a2e59ebf24708ec4da08
+ (zz_tipnot.test.ts.txt on the stills branch since 06f6aba6).
+ Every way of Donnie's fan in the night;
+ a given-up card read until it is at rest.
+ Gates of my paper: no start under 1,640 MB in the available
+ column or under 2,000 MB free on /; stopped under 1,600 MB or
+ at its bound (a start cut is NOT REPORTED).
+ I STOP after seed 2 and mail, with no seed 3, if: it does not
+ exit 0; or a line of a given-up card's whole turn is over the
+ file's 30 degrees; or kept-with-given-up is more than the
+ top's 245.
+
+FORECAST, seed 2 | seed 3 (a line that falls is written down
+before the next start)
+ EXIT 0, 1 passed | the same
+ seconds by the wall                44 to 58 | 62 to 78
+ available at the least, MB    6,400 to 6,800 | the same
+ ways 45 | 63; given-up cards 29 | 42, all read to rest; cap
+  lines 0; not-drawn lines 0
+ AS ON THE TOP (no kept card is touched):
+  joints through a card of his fan on its way  1,789 | 2,495
+  palm through a card of his fan on its way      303 | 421
+  two of his fan on their way                      0 | 0
+  one his, not on its way                          0 | 0
+  most turn in a tick, a card of his          25.339 | 25.212
+ AS ON (a4) (the given-up cards drawn as there):
+  two not his                                      0 | 0
+  a part of his hand through a card not his      246 | 294
+  the given-up card's lines (ZZP G) the same as (a4)'s of
+  B7170 to the letter; so the most whole turn in a tick
+  29.181 | 28.676 degrees, 0 lines over 30, 6 | 10 over 26,
+  the last card at rest at S+42 | S+42
+ NEW, the thing asked, NOT sure:
+  KEPT WITH GIVEN UP    0 to 60 | 0 to 110 (the top 245 | 452)
+  their deepest, mm     0 to 20 | 0 to 20  (the top 30.6 | 28.5)
+  I hold 0 the most likely: on (a4) all six of my forecasts
+  for this fell on the low side.
+ NOT HELD by two starts: any test of record on (a8) (carryfan,
+ fansteps, loosesteps, heldcards: NOT RUN); any seed but 2 and
+ 3; any man but Donnie; a headset. The room under the file's
+ 30 would be as (a4)'s: 0.819 and 1.324 degrees.
+
+READERS (in /home/user/prints, no start)
+ python3 b7072.6.table.py.txt <top stem> <(a8) stem> "<T>" "<A>"
+ python3 b7161.1.given.py.txt <(a8) stem>
+ and diff of the ZZP G lines against b7161.1.tipnot.seed<N>.
+ 0ec9a052.*
