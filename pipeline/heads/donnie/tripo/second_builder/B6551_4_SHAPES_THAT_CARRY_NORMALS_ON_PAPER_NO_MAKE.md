@@ -2242,3 +2242,21 @@ the b6609 records and the sums' records. Forecast:
   record.
 - VK8: of those found in none, read by eye, none is a count
   that a record holds as another number.
+
+## The check of lines 2136 to 2235: the read (5:22 PM MT). VK7 FELL; VK8 held
+
+Tool of 700532846, not changed; forecast at 286eecc7f before the
+run; record b6437/b6609_check_of_the_4_papers_lines_2136_to_
+2235_against_the_records_they_name.json. A check of my own
+paper; nothing in his records bears on it.
+- VK7 FELL: 90 numbers read, 53 found in a record (58.9 in
+  100), 37 in none; I forecast 60 to 90 in 100.
+- VK8 held: the 37 by eye: 17 are the VK6 block's own list of
+  numbers said again and its tally (213), 2 a commit's name;
+  the forecast's bounds (400 twice; 150); sums by a tool that
+  no record holds (423 twice; 231; 347 twice; 452 twice; 324;
+  66.6; 93.4; 86.5; 7,780,508; 2,219,492); the bar; a weight by
+  wc -c (7,733,064, read again now: so, sha 2da45963); the
+  tally 219. None is a count that a record holds as another
+  number.
+Forecasts in all: 221 cells, 61 not held, 2 not judged.

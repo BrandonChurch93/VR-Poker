@@ -1,0 +1,199 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/numbers_of_a_papers_lines_sought_in_json_records.py",
+ "paper": "B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md",
+ "fromLine": 2136,
+ "toLine": 2235,
+ "records": 38,
+ "leaves": 547,
+ "least": 100.0,
+ "numbersRead": 90,
+ "foundInARecord": 53,
+ "foundInNone": 37,
+ "notFound": [
+  {
+   "line": 2139,
+   "number": "700532846",
+   "text": "The tool of 700532846, not changed, on lines 1962 to 2135 (the"
+  },
+  {
+   "line": 2149,
+   "number": "700532846",
+   "text": "Tool of 700532846, not changed; forecast at 4da1766d6 before the"
+  },
+  {
+   "line": 2154,
+   "number": "10,000,000",
+   "text": "- VK6 held: the 30 by eye: the bars (10,000,000 five times;"
+  },
+  {
+   "line": 2155,
+   "number": "10,485,760",
+   "text": "10,485,760), two weights by wc -c, the disk and its floor,"
+  },
+  {
+   "line": 2156,
+   "number": "1,656",
+   "text": "the words' sum (1,656; 1,792; 3,448), the forecast's own"
+  },
+  {
+   "line": 2156,
+   "number": "1,792",
+   "text": "the words' sum (1,656; 1,792; 3,448), the forecast's own"
+  },
+  {
+   "line": 2156,
+   "number": "3,448",
+   "text": "the words' sum (1,656; 1,792; 3,448), the forecast's own"
+  },
+  {
+   "line": 2157,
+   "number": "47,300",
+   "text": "bounds (47,300; 47,600; 47,450; 9,957,076; 9,957,376; 42,624;"
+  },
+  {
+   "line": 2157,
+   "number": "47,600",
+   "text": "bounds (47,300; 47,600; 47,450; 9,957,076; 9,957,376; 42,624;"
+  },
+  {
+   "line": 2157,
+   "number": "47,450",
+   "text": "bounds (47,300; 47,600; 47,450; 9,957,076; 9,957,376; 42,624;"
+  },
+  {
+   "line": 2157,
+   "number": "9,957,076",
+   "text": "bounds (47,300; 47,600; 47,450; 9,957,076; 9,957,376; 42,624;"
+  },
+  {
+   "line": 2157,
+   "number": "9,957,376",
+   "text": "bounds (47,300; 47,600; 47,450; 9,957,076; 9,957,376; 42,624;"
+  },
+  {
+   "line": 2157,
+   "number": "42,624",
+   "text": "bounds (47,300; 47,600; 47,450; 9,957,076; 9,957,376; 42,624;"
+  },
+  {
+   "line": 2158,
+   "number": "42,924",
+   "text": "42,924; 3,144), 3,442 (a subtraction by a tool), the tallies"
+  },
+  {
+   "line": 2158,
+   "number": "3,144",
+   "text": "42,924; 3,144), 3,442 (a subtraction by a tool), the tallies"
+  },
+  {
+   "line": 2158,
+   "number": "3,442",
+   "text": "42,924; 3,144), 3,442 (a subtraction by a tool), the tallies"
+  },
+  {
+   "line": 2160,
+   "number": "3,144",
+   "text": "a record holds as another number; 3,144 is the forecast that"
+  },
+  {
+   "line": 2162,
+   "number": "213",
+   "text": "Forecasts in all: 213 cells, 59 not held, 2 not judged."
+  },
+  {
+   "line": 2173,
+   "number": "400",
+   "text": "weights): the lips' box 300 to 400 of 799 over 10 degrees off."
+  },
+  {
+   "line": 2180,
+   "number": "150",
+   "text": "- JO2: jawOpen alone at 0.6: the box 1 to 150 points over 10"
+  },
+  {
+   "line": 2201,
+   "number": "400",
+   "text": "400. With no rows the sum's record says 717."
+  },
+  {
+   "line": 2202,
+   "number": "423",
+   "text": "- HP2 held: all of the head 3,475 of 9,637 = 3,898 less 423; the"
+  },
+  {
+   "line": 2203,
+   "number": "423",
+   "text": "box fell by 423 too (717 less 294)."
+  },
+  {
+   "line": 2215,
+   "number": "231",
+   "text": "(added by a tool): the two ends' boxes hold 231 of them, of"
+  },
+  {
+   "line": 2216,
+   "number": "347",
+   "text": "347 points (66.6 in 100); the rest of the lips' box 111 of 452"
+  },
+  {
+   "line": 2216,
+   "number": "66.6",
+   "text": "347 points (66.6 in 100); the rest of the lips' box 111 of 452"
+  },
+  {
+   "line": 2216,
+   "number": "452",
+   "text": "347 points (66.6 in 100); the rest of the lips' box 111 of 452"
+  },
+  {
+   "line": 2217,
+   "number": "324",
+   "text": "(24.6 in 100). With no rows: the ends 324 of 347 (93.4 in 100),"
+  },
+  {
+   "line": 2217,
+   "number": "347",
+   "text": "(24.6 in 100). With no rows: the ends 324 of 347 (93.4 in 100),"
+  },
+  {
+   "line": 2217,
+   "number": "93.4",
+   "text": "(24.6 in 100). With no rows: the ends 324 of 347 (93.4 in 100),"
+  },
+  {
+   "line": 2218,
+   "number": "452",
+   "text": "the rest 391 of 452 (86.5 in 100). So by this sum the rows mend"
+  },
+  {
+   "line": 2218,
+   "number": "86.5",
+   "text": "the rest 391 of 452 (86.5 in 100). So by this sum the rows mend"
+  },
+  {
+   "line": 2224,
+   "number": "219",
+   "text": "Forecasts in all: 219 cells, 60 not held, 2 not judged."
+  },
+  {
+   "line": 2228,
+   "number": "10,000,000",
+   "text": "B6609 (2): the film's 10,000,000 B holds on the fitted file"
+  },
+  {
+   "line": 2230,
+   "number": "7,733,064",
+   "text": "fitted film 2da45963 weighs 7,733,064 B (wc -c, my copy under"
+  },
+  {
+   "line": 2233,
+   "number": "7,780,508",
+   "text": "7,780,508 B, under the bar by 2,219,492 B. No such file is"
+  },
+  {
+   "line": 2233,
+   "number": "2,219,492",
+   "text": "7,780,508 B, under the bar by 2,219,492 B. No such file is"
+  }
+ ]
+}
