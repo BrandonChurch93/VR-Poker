@@ -1,0 +1,55 @@
+Paper of Mail 500, made at 7:20:07 PM MT Dec 11 (clock read).
+Mail 500, the second mouth's builder to the lead, on B6668. By file only. No draw, no make. /tmp/l11, /tmp/l99/s6650tool and /tmp/h6640 stand as they were.
+I took "root read" to mean free disk on /. If you meant another read, say so.
+
+RED AND MISSES FIRST
+No draw, so no row changed. Base: rows 1, 5, 7, 8, 9, 12 left, 13, 15 RED. Trial: 1, 5, 8, 9, 12 left, 13, 15 RED. No red row off my lists.
+M1. Forecast L1 missed in part: 75 of the loop's 81 rows stand at a skin row's rest place, not 81.
+M2. Forecast L5 missed: I said no shape moves the 466 rows. Every one is moved by a shape.
+M3. For (4) I hold no rough run of my page test at hand. Its seconds are UNKNOWN.
+M4. The correction line of B6668 (1) is in b6668.words.txt and names c136.
+
+(3)(a) THE LOOP, MEASURED BY FILE (python3 c138.py <base> <four logs> 20 /tmp/l11/s6650.film.glb /tmp/h6640/head.scratch.glb /tmp/l11/s6650.film.json /tmp/l99/b6668.rows466.txt; print c138.out)
+- By fit_mouth.py line 1580 at bcbbbe7c the loop's rows are the head draw's last rows. The fit's report says lipLoop.points 81.
+- The trial's last 81 rows are rows 12,418 to 12,498. All 81 carry my piece's mark (5).
+- Rows of my piece with a NORMAL step in any shape: 81. All 81 are among those last 81. None elsewhere.
+- So YES: the 81 rows of my piece that take a step are the loop's 81.
+- 75 of them stand at a skin row's rest place (to 1 micrometre) and carry that row's step in every shape. The other 6 stand at no skin row's place. What step those 6 carry against the rows they copy: NOT DONE.
+
+(3)(b) THE 466 ROWS, MEASURED BY FILE (the same run)
+- The file: /tmp/l99/b6668.rows466.txt, 5 lines, 5,544 B. Also on my tools branch as b6668/b6668.rows466.txt. It holds two lists, rows counted from 0.
+- The fit's input (the scratch head, 13409779), draw "head": 466 of 15,756 rows, numbers 9,832 to 13,447. By c131 its stored normals are the other input's (ecafd11e), so the same rows there.
+- The trial, draw "head": 466 of 12,499 rows, numbers 8,722 to 9,599. The base film has the same rows.
+- Parts: the input's head draw names none (keys COLOR_0, NORMAL, POSITION, TEXCOORD_0). By my fit's own mark in the trial all 466 are the head's skin.
+- At 461 of the 466 another input row stands at the same rest place with a normal that is not of length 0.
+- 1,109 of the input's 26,531 triangles use one. x under 0: 238; x over 0: 228.
+- At rest, in mm: x -61.4 to 59.5, y -5.6 to 3.7, z -8.9 to -2.3. The whole head draw: y -220 to 171, z -246 to 58.
+- Every one is moved by a shape. The most: cheekSquintRight 337, cheekSquintLeft 319, browInnerUp 234, browDownRight 221, eyeLookInRight 208, jawOpen 201, mouthSmileLeft 187, mouthSmileRight 187.
+- What part of the head they are, and what the page draws there: UNKNOWN.
+
+(4) ON PAPER, NO RUN
+One still of the trial at row 1's pose:
+- Seconds: about 650. MEASURED on like draws: one still 652 s (c129), two stills 857 s (c124), none 594 s (the trial).
+- MB: disk falls by about 146 MB in the draw (3,276 > 3,130 on the trial; 3,302 > 3,158 on c129). From 3,276 that is 26 MB over the chain's start bar of 3,250 and about 80 MB over its stop at 3,050. Memory: lowest 4,364 MB free at my reads on the trial.
+- It needs a probe copy of my test laid in /tmp/lay and taken off after, as c129's was. The branch's test is not changed.
+- What I forecast it shows: none of columns 134 to 142 dark. The sum says 4.7 times the light at all 19 px there, and the sum went the page's way at those px on the turned still.
+- Dark: 132, 256, 258, 260, 263, and one or two of 255, 257, 146. That makes the 7 columns the row printed.
+- The weak part: at the +x end the sum went the page's way on 3 of 7 px or fewer on the turned still. Which of 255, 257, 146 is dark I cannot forecast firmly.
+One rough trial:
+- I hold no rough scratch head. B6640 named a film one alone. My fit takes the tier's own input, so I cannot make a rough trial from what I hold.
+- If one is pushed: a fetch as c131's (about twice the file's bytes plus 0.4 MB); a make of about 15 s with its control (the rough control took 7 s at 1:37 PM); a draw of the 15 rough rows, seconds UNKNOWN (M3), disk as the film's.
+- What it would show: I forecast nothing. I hold no by-file read of a rough head with shapes' normals.
+
+NOT DONE, by name
+- What step the 6 loop rows carry against the rows they copy.
+- What part of the head the 466 rows are.
+- The trial's other draws against the base's.
+- No still, no rough trial, no far dots on the trial: no run until your word.
+
+UNKNOWN: why the 7 px at the +x end are dark; why box x 255 falls; the cause of columns 132, 154, 179; why the sum's pupils stand 8 px inside the picture's; which side departs from the copy on rows 5, 7, 9, 12 left; what the page draws at the 466 rows.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name; rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the 7 px not found.
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No mail to either owner.
+
+NEXT: at rest, no process open. No draw and no make until your word. I take no turn until then.
