@@ -1513,3 +1513,33 @@ If a line falls it is said as fallen with its number; no cause beyond the print.
 - Cost by today's seconds: 59, 101 and 133 s, three starts on 37c5b713, one at a time, root 0 MB. Over ten
   seconds each, so not mine to start without the lead's word (B6219 (1)).
 - Nothing is asked of the men's builder for it; nothing of his is fetched.
+
+## 36. B6925 (3:25 AM, Dec 12): the hold against the stack on 37c5b713
+### 36.1 (1): WORDS AND FORECAST, pushed with the changed probe before the first start
+- The probe: kit/notes/b6759/zz_holdread.test.ts.txt, zz_drawnread with the import of `stepsOnMove` and two
+  lines more (5 lines differ with the 3 of its heading): a line "ZZH" a stamped stack a tick with the steps the
+  table has for it (touch, let go, alone or not) and, on a tick from the touch to the let go, the GIVER's hold
+  (`steps.holdAt(tick)`), its distance to the drawn stack (whole, flat, up), to the drawn wrist and to where
+  the stack lay. Untracked in tests/ for a start, taken out after. No line of src, no test of record. Runner
+  kit/notes/b6759/g.sh.txt.
+- Three starts on 37c5b7135897a51398f4d6672874de3ca6be3b16, one at a time, seed 1987: Donnie 38,860 to 38,980
+  (forecast 59 s, bound 73 s); Vince 68,305 to 68,425 (101 s, bound 126 s); Vince 93,670 to 93,790 (133 s,
+  bound 166 s). Exit 0 each (9 in 10). Root 0 MB.
+- THE ONE DISTANCE I EXPECT FOR EACH STACK. By file (handsteps.ts line 75, `STEPS.touchMostM` 0.03): at the
+  touch the hold is within 30 mm of where the stack lay. So for each of the 7 stacks the distance from the
+  giver's hold to the drawn stack while it rides: one number, at or under 30.0 mm (7 in 10). Which number under
+  30 I do not know: the hold is by the men's file the foot of a pad over the pile, and a pile's stacks lie at
+  different heights (his file: "raised by 6 mm for every" stack), so I expect most of it to be up and not flat
+  (5 in 10).
+- HOW FAR IT MAY STRAY. By file (handsteps.ts lines 291 and 307) not at all: over a stack's riding ticks the
+  distance from the giver's hold to the drawn stack differs by 0.1 mm at the most, the print's rounding
+  (6 in 10). The 4 in 10: the draw takes its steps through `withNamedTouch`, and where the namer names a hold
+  or a touch of its own the drawn stack rides that and not the giver's; then the distance to the giver's hold
+  strays, and I do not know how far.
+- The touch and let go the table has for each: touch 38,928 / 68,356 / 93,724 as MEASURED by payhold at 2:46 AM
+  (8 in 10); let go 38,952 / 68,380 / 93,756, the last riding ticks of 35.6 (6 in 10).
+- The lines "ZZW" and "ZZD" the same as the prints of 35.2, 35.4 and 35.5 to the letter (9 in 10).
+- NOT forecast: the hold's distance to the wrist; the hold's place before the touch (not asked of the giver).
+- If a start reads otherwise than this forecast: said first with its number; that line of work stops; I mail.
+  A start that ends by its bound alone goes once more at 1.5 times the bound (B6925 (4)) and I say so.
+  Nothing is called MET by any of it. No build.
