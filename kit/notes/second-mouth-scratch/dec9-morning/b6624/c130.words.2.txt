@@ -1,0 +1,24 @@
+c130 words 2, before the second run. B6624 (5). No draw.
+
+THE FIRST RUN (c130.v1.out, tool c130.v1.py at commit 6e3eaff2)
+- P1 HELD: the build by sum 140.8 px between the pupils.
+- P2 MISSED: the reader's own check. On ps1.hold.png the reader stood 3.0 to 4.5 px over the sum at the three cuts. Its lots touched 1 to 3 sides of the window at every cut: my window on ps1 (12 by 9 px to each side) was smaller than the iris. My miss in the window's size.
+- P3 MISSED by 0.9 px: the copy 149.1 px at cut 60 (forecast 150 to 166); hangs on the cut by 0.8 px; 0 sides touched at cuts 40 and 60.
+- P4: the build 1.115 HELD; the copy 1.076 MISSED (forecast 0.97 to 1.07); the build over the copy 1.036 HELD.
+- P5: the build 0.923 HELD; the copy 0.791 MISSED by 0.001; the build over the copy 1.167 HELD.
+- P6 as worded HELD (row over by 18.6 px, mouth over by 5.5 px), but by the tool's own rule not leaned on, since P2 missed.
+- STATED from my own look at the enlarged /tmp crop of ps1's eyes: the reader's marks stand inside the dark discs; the discs' middles look farther apart than the sum's two px, by some px on each side. So the sum's pupils (the ball's point farthest along its own +z) may not be the picture's pupils. UNKNOWN until read.
+
+THE SECOND RUN: what changes
+- The window on ps1 is an argument and is given as 34 by 16, the copy's own window. Nothing else of the reader changes. The copy's read is as in the first run.
+- New lines: the build's pupils by the reader on ps1 (the still I hold), carried to the page's camera by the sum's scale (the balls by sum on the page over the balls by sum on ps1), and the shares by the reader on both sides.
+- One run. The first run's print is kept beside it.
+
+FORECAST 2
+R1. On ps1 with the wider window the lots touch 0 sides at cut 40.
+R2. The reader on ps1 at cut 40: 145 to 151 px between the two middles.
+R3. The reader stands 4 to 10 px over the sum at cut 40: the own check misses again, and then it is the sum's pupils that are off the picture's, not the window. If so the build's pupils BY SUM are not leaned on, and the build's pupils stand by the reader on ps1 (another film file, sha 73a473d8, another camera place; the eyeballs the same to 1e-6).
+R4. By the reader on both, cut 40: the mouth over the pupils, the build 1.04 to 1.09; the build over the copy 0.96 to 1.02.
+R5. By the reader on both, cut 40: at the build's pupils the copy's row would leave the build's row over by 14 to 21 px, and the build's mouth over by -5 to +3 px.
+
+WHAT MY READER CANNOT READ stays as in the first words.

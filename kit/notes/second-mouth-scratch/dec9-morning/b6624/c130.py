@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# c130.py <film glb> <page_c124.film.log> <ps1.hold.png> <ps1 record json> <copy png, a /tmp copy> <print limit> [<eyes pictures dir in /tmp>]
+# c130.py <film glb> <page_c124.film.log> <ps1.hold.png> <ps1 record json> <copy png, a /tmp copy> <print limit> [<eyes pictures dir in /tmp> [<half width> <half height> of the reader's window on ps1; 12 and 9 when not given, as the first run had them]]
 # B6624 (5): the mouth's width over the distance between the pupils' middles, the build against the copy. No draw.
 # THE BUILD, BY SUM: no still of the page that I hold has the eyes in it (the page's logs keep only px of the mouth's box), so the
 #   pupils of the page's own still are laid by sum: the eyeballs' matrixWorld and the page's own camera as my kept c124 log prints
@@ -18,6 +18,7 @@ import sys, re, json, struct, os
 import numpy as np
 from PIL import Image
 GLB, LOG, PS1, REC, COPY = sys.argv[1:6]; LIM = int(sys.argv[6]) if len(sys.argv) > 6 else 30; PICS = sys.argv[7] if len(sys.argv) > 7 else None
+WX, WY = (int(sys.argv[8]), int(sys.argv[9])) if len(sys.argv) > 9 else (12, 9); dR = {}
 lines = []
 def out(s): lines.append(s)
 def done():
@@ -96,9 +97,9 @@ out('THE READER\'S OWN CHECK, the still: %s, %d x %d, film file sha %s (not the 
     PS1, L1.shape[1], L1.shape[0], R['head']['sha256'][:8], cam['placeM'], cam['aimM'], cam['fovDeg'], EYE[0], EYE[1], EYE[2], same))
 dS = float(np.linalg.norm(S['eyeball_L'] - S['eyeball_R'])); okc = []; pts1 = []
 for cut in (40, 60, 80):
-    g = {nm: reader(L1, S[nm], cut, 12, 9) for nm in S}
+    g = {nm: reader(L1, S[nm], cut, WX, WY) for nm in S}
     if None in g.values(): out('THE READER\'S OWN CHECK at cut %d: no dark px in a window; no read' % cut); continue
-    d = float(np.hypot(g['eyeball_L']['cx'] - g['eyeball_R']['cx'], g['eyeball_L']['cy'] - g['eyeball_R']['cy'])); okc.append(abs(d - dS) <= 3)
+    d = float(np.hypot(g['eyeball_L']['cx'] - g['eyeball_R']['cx'], g['eyeball_L']['cy'] - g['eyeball_R']['cy'])); okc.append(abs(d - dS) <= 3); dR[cut] = (d, g['eyeball_L']['edge'] + g['eyeball_R']['edge'])
     if cut == 60: pts1 = [(g[nm]['cx'], g[nm]['cy']) for nm in g]
     out('THE READER\'S OWN CHECK at cut %d: %s; between the two middles %.1f px by the reader, %.1f px by sum (off by %.1f; within 3: %s)' % (cut, '; '.join(
         '%s by sum %.1f, %.1f, by the reader %.1f, %.1f (off %.1f, %.1f; %d px, x %d to %d, y %d to %d, sides of the window touched %d)' % (nm, S[nm][0], S[nm][1], g[nm]['cx'], g[nm]['cy'], g[nm]['cx'] - S[nm][0], g[nm]['cy'] - S[nm][1], g[nm]['n'], g[nm]['x'][0], g[nm]['x'][1], g[nm]['y'][0], g[nm]['y'][1], g[nm]['edge']) for nm in g), d, dS, d - dS, abs(d - dS) <= 3))
@@ -127,4 +128,9 @@ out('OVER THE PUPILS, the build against the copy: the mouth %.3f against %.3f (t
 mAs = cMouth / dc * dB; rAs = cRow / dc * dB
 out('ROW 13 LAID: the build\'s share %.3f, the copy\'s %.3f. At the build\'s pupils the copy\'s mouth would be %.1f px (the build\'s is %.0f: over by %.1f) and the copy\'s row %.1f px (the build\'s is %.0f: over by %.1f). The build\'s row over the copy\'s mouth at the build\'s pupils: %.3f. The copy\'s row at the build\'s pupils over the build\'s mouth: %.3f.' % (
     bRow / bMouth, cRow / cMouth, mAs, bMouth, bMouth - mAs, rAs, bRow, bRow - rAs, bRow / mAs, rAs / bMouth))
+if 60 in dR:
+    for cut in sorted(dR):
+        db = dR[cut][0] * dB / dS; cc = dC.get(cut, dC[60])[0]; mA = cMouth / cc * db; rA = cRow / cc * db
+        out('BY THE READER ON BOTH (window on ps1 %d by %d to each side; sides touched %d), cut %d: the build between the pupils %.1f px on ps1, %.1f px on the page\x27s camera (by the sum\x27s scale %.4f); the copy %.1f px. The mouth over the pupils %.3f against %.3f (the build over the copy %.3f); the row %.3f against %.3f (%.3f). At the build\x27s pupils the copy\x27s mouth would be %.1f px (the build over by %.1f) and the copy\x27s row %.1f px (the build over by %.1f).' % (
+            WX, WY, dR[cut][1], cut, dR[cut][0], db, dB / dS, cc, bMouth / db, cMouth / cc, (bMouth / db) / (cMouth / cc), bRow / db, cRow / cc, (bRow / db) / (cRow / cc), mA, bMouth - mA, rA, bRow - rA))
 done()
