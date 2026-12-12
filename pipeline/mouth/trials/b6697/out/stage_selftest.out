@@ -1,0 +1,7 @@
+selftest | c2_seat_r20 (504, 545) part 5: 1080 x 1080, 4 bytes a px; plain [103,70,57]; painted [117,164,70]; less [14,94,13]; gaps 80, 1; read: green; px of the still that differ from the plain 179
+selftest | c3_seat_l20 (497, 527) part 5: 1080 x 1080, 4 bytes a px; plain [70,41,33]; painted [85,156,45]; less [15,115,12]; gaps 100, 3; read: green; px of the still that differ from the plain 189
+selftest | c3_seat_l20 (502, 562) part 5: 1080 x 1080, 4 bytes a px; plain [113,80,67]; painted [125,167,80]; less [12,87,13]; gaps 74, 1; read: green; px of the still that differ from the plain 189
+selftest | c3_seat_l20 (528, 556) part 2: 1080 x 1080, 4 bytes a px; plain [177,135,104]; painted [122,165,72]; less [-55,30,-32]; gaps 62, 23; read: green; px of the still that differ from the plain 2
+selftest | c3_seat_l20 (529, 526) part 1: 1080 x 1080, 4 bytes a px; plain [202,163,134]; painted [157,176,104]; less [-45,13,-30]; gaps 43, 15; read: green; px of the still that differ from the plain 509
+selftest | c4_draws_seat (540, 566) part 2: 1080 x 1080, 4 bytes a px; plain [157,119,90]; painted [109,163,66]; less [-48,44,-24]; gaps 68, 24; read: green; px of the still that differ from the plain 3
+exit 0

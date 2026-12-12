@@ -1,0 +1,44 @@
+r4near_b6697.py | CELL 1: c2_seat_r20 px (504, 545), lining: the near set 54 (41 facing the eye, 13 facing away and under 0.5 px high); painted 48; left unpainted 6, the nearest of them 6.78 px off
+r4near_b6697.py |     triangle 9491 rows [2674, 2696, 2683]: 0.0 px off, 0.0098 px high, facing away; its pair: red, then red
+r4near_b6697.py |     triangle 9459 rows [2680, 2676, 2685]: 0.0 px off, 0.4663 px high, facing; its pair: red, then green
+r4near_b6697.py |     triangle 9685 rows [2809, 2776, 2779]: 0.0 px off, 0.8021 px high, facing; its pair: red, then blue
+r4near_b6697.py |     triangle 8690 rows [2696, 2692, 2680]: 0.006 px off, 0.21 px high, facing away; its pair: green, then red
+r4near_b6697.py |     triangle 8692 rows [2680, 2685, 2696]: 0.006 px off, 0.1121 px high, facing away; its pair: green, then green
+r4near_b6697.py |     triangle 8714 rows [2696, 2663, 2683]: 0.02 px off, 0.1587 px high, facing; its pair: green, then blue
+r4near_b6697.py | CELL 2: c3_seat_l20 px (497, 527), lining: the near set 56 (44 facing the eye, 12 facing away and under 0.5 px high); painted 48; left unpainted 8, the nearest of them 6.03 px off
+r4near_b6697.py |     triangle 9583 rows [2711, 2708, 2707]: 0.0 px off, 1.3377 px high, facing; its pair: red, then red
+r4near_b6697.py |     triangle 9564 rows [2708, 2711, 2734]: 0.006 px off, 2.0948 px high, facing; its pair: red, then green
+r4near_b6697.py |     triangle 8765 rows [2634, 2765, 2766]: 0.302 px off, 0.1877 px high, facing; its pair: red, then blue
+r4near_b6697.py |     triangle 9586 rows [2662, 2676, 2634]: 0.487 px off, 0.6412 px high, facing; its pair: green, then red
+r4near_b6697.py |     triangle 9597 rows [2633, 2634, 2766]: 0.731 px off, 0.215 px high, facing away; its pair: green, then green
+r4near_b6697.py |     triangle 8779 rows [2708, 2798, 2707]: 0.798 px off, 1.1579 px high, facing; its pair: green, then blue
+r4near_b6697.py | CELL 3: c3_seat_l20 px (502, 562), lining: the near set 28 (22 facing the eye, 6 facing away and under 0.5 px high); painted 28; left unpainted 0
+r4near_b6697.py |     triangle 8772 rows [2783, 2784, 2706]: 0.028 px off, 0.12 px high, facing; its pair: red, then red
+r4near_b6697.py |     triangle 9649 rows [2713, 2797, 2782]: 0.035 px off, 0.2193 px high, facing away; its pair: red, then green
+r4near_b6697.py |     triangle 9656 rows [2713, 2720, 2797]: 0.035 px off, 1.0853 px high, facing; its pair: red, then blue
+r4near_b6697.py |     triangle 9693 rows [2706, 2784, 2713]: 0.146 px off, 1.4872 px high, facing; its pair: green, then red
+r4near_b6697.py |     triangle 9650 rows [2713, 2782, 2706]: 0.23 px off, 0.1515 px high, facing away; its pair: green, then green
+r4near_b6697.py |     triangle 9622 rows [2783, 2706, 2832]: 0.254 px off, 0.2386 px high, facing away; its pair: green, then blue
+r4near_b6697.py | CELL 4: c3_seat_l20 px (528, 556), lower teeth: the near set 42 (29 facing the eye, 13 facing away and under 0.5 px high); painted 42; left unpainted 0
+r4near_b6697.py |     triangle 11667 rows [5455, 5453, 5454]: 0.0 px off, 3.1328 px high, facing; its pair: red, then red
+r4near_b6697.py |     triangle 11357 rows [5482, 5477, 5486]: 0.0 px off, 4.3047 px high, facing; its pair: red, then green
+r4near_b6697.py |     triangle 11344 rows [5467, 5469, 5476]: 0.004 px off, 0.3018 px high, facing away; its pair: red, then blue
+r4near_b6697.py |     triangle 11332 rows [5453, 5459, 5454]: 0.166 px off, 0.4504 px high, facing away; its pair: green, then red
+r4near_b6697.py |     triangle 11358 rows [5476, 5477, 5482]: 0.266 px off, 0.1518 px high, facing; its pair: green, then green
+r4near_b6697.py |     triangle 11676 rows [5475, 5486, 5477]: 0.725 px off, 2.4295 px high, facing; its pair: green, then blue
+r4near_b6697.py | CELL 5: c3_seat_l20 px (529, 526), upper teeth: the near set 51 (42 facing the eye, 9 facing away and under 0.5 px high); painted 48; left unpainted 3, the nearest of them 7.89 px off
+r4near_b6697.py |     triangle 11921 rows [5937, 5931, 5933]: 0.0 px off, 0.3435 px high, facing; its pair: red, then red
+r4near_b6697.py |     triangle 11913 rows [5902, 5906, 5911]: 0.0 px off, 4.765 px high, facing; its pair: red, then green
+r4near_b6697.py |     triangle 12127 rows [5921, 5933, 5931]: 0.064 px off, 5.1662 px high, facing; its pair: red, then blue
+r4near_b6697.py |     triangle 12130 rows [5941, 5937, 5933]: 0.078 px off, 2.3637 px high, facing; its pair: green, then red
+r4near_b6697.py |     triangle 12464 rows [5903, 5902, 5911]: 0.134 px off, 0.6463 px high, facing; its pair: green, then green
+r4near_b6697.py |     triangle 12459 rows [5911, 5910, 5903]: 0.324 px off, 0.1224 px high, facing; its pair: green, then blue
+r4near_b6697.py | CELL 6: c4_draws_seat px (540, 566), lower teeth: the near set 41 (27 facing the eye, 14 facing away and under 0.5 px high); painted 41; left unpainted 0
+r4near_b6697.py |     triangle 11664 rows [5443, 5440, 5434]: 0.0 px off, 3.5869 px high, facing; its pair: red, then red
+r4near_b6697.py |     triangle 11663 rows [5443, 5444, 5440]: 0.345 px off, 0.0766 px high, facing; its pair: red, then green
+r4near_b6697.py |     triangle 11324 rows [5438, 5440, 5444]: 0.364 px off, 0.9555 px high, facing; its pair: red, then blue
+r4near_b6697.py |     triangle 11665 rows [5446, 5439, 5438]: 0.888 px off, 0.4457 px high, facing away; its pair: green, then red
+r4near_b6697.py |     triangle 11095 rows [5434, 5440, 5433]: 1.594 px off, 3.5771 px high, facing; its pair: green, then green
+r4near_b6697.py |     triangle 11646 rows [5440, 5438, 5439]: 1.608 px off, 0.0097 px high, facing away; its pair: green, then blue
+r4near_b6697.py | written: /dev/shm/mi/b6697/near.json
+exit 0; near.json sha256 0154410dcc1c6159, 88996 bytes
