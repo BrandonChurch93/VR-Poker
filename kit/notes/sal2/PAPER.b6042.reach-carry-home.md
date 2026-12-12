@@ -5822,6 +5822,50 @@ Where the slip is and is not (MEASURED: grep "2 failed, 2 passed\|1 failed, 1 pa
   The forecast's lines are left as pushed; a dated note is added at its end.
 - My mails on A's end (12:06 AM) and C's end (1:44 AM): their wording is NOT READ here (no copy of them is in a file of mine): UNKNOWN.
 
+## 69. B6943 (3): ONE STRIP OF THE HAIR TRIAL (443fbe65) BESIDE THE THIRD TRIAL (ff957454), NIGHT 14, FROM THE SEAT AND A CLOSER CUT
+
+Written 4:47 AM MT, Dec 12. Root free 1691 MB (MEASURED: df -m /). A picture for the lead to see, called nothing more. Scratch: nothing offered.
+
+### 69.1 What was drawn (MEASURED: bash /dev/shm/b6943/run.sh, 4:29:52 to 4:45:39 AM; python3 strip7.py)
+
+Night 14, rough tier, the seat's eye, the keys' first tick 29472, every tick drawn in order from 13 before it to +92 (106 ticks), draw6.mjs and the
+runner b6765.d.sh of strips 1 and 2. Two pages, one at a time, each exit 0: the third trial 473 s, the hair trial 470 s. Root 1,694 MB before,
+lowest 1,688, 1,694 after. Forecast before any page: 699c6395. The image, its numbers, the state lines: kit/notes/sal2/prints/b6943/ (f0d58c73).
+Nine cells: the whole steps +48, +52, +56, +60, +64, +68 (the third's steps over 2.0 at +52 to +64, with the step before and the step after) and
++84, +88, +92 (the carry and its paying). Rows 1, 2: the seat's cut (x 400..860, y 240..680 of 1280 x 960, at 0.75), the third above the hair trial.
+Rows 3, 4: "close" taken as a closer cut of the same stills (x 500..820, y 200..520, pixel for pixel); no second camera was made.
+
+### 69.2 The numbers
+
+| age | the fall and its step, third | the fall and its step, hair trial | whole stills, px whose grey difference is over 8 of 255 |
+|---|---|---|---|
+| +48 | 28.8321 (-1.1679) | 28.8321 (-1.1679) | 0 |
+| +52 | 20.2359 (-8.5961) | 26.8336 (-1.9985) | 22,062 |
+| +56 | 15.2741 (-4.9618) | 24.8351 (-1.9985) | 25,357 |
+| +60 | 11.7860 (-3.4881) | 22.8366 (-1.9985) | 25,835 |
+| +64 | 7.4106 (-4.3754) | 20.8381 (-1.9985) | 27,386 |
+| +68 | 6.4236 (-0.9869) | 18.8396 (-1.9985) | 26,158 |
+| +84 | 6.4236 (-0.0000) | 10.8456 (-1.9985) | 16,732 |
+| +88 | 6.7356 (+0.3120) | 8.8471 (-1.9985) | 11,385 |
+| +92 | 9.4236 (+2.6880) | 9.4236 (+0.5765) | 0 |
+
+The third's page of now beside its page of 10:05 PM (section 65), +48 to +68: 0 px in each of the six.
+The hair trial beside C's page of 10:12 PM, +48 to +68: 0, 10, 41, 68, 71, 91 px.
+BY EYE, of the cut alone: the head is inside the close cut in all 18 close cells.
+
+### 69.3 The forecast beside the run, misses first
+
+- K2 fell in its size: root's low forecast about 1,677 MB (17 under the start); read 1,688 (6 under).
+- Stood: K1 (473 and 470 s for about 480), K3 (every count inside its range; +48 and +92 at 0), K4 (0 in each), K5 (under 500 each), K6 (the numbers
+  over the cells). K7's falls did not show.
+
+### 69.4 What the strip does and does not say
+
+It lays the two builds' stills side by side at nine whole steps of one night. It says nothing of B1, nothing of a night but 14, nothing between whole
+steps. The +92 step of the look's own (+2.69 on the third; +0.58 on the hair trial after the carry) and the steps past it are the faces' side:
+found, not mended. B1 stays on the NOT MET list in those words. Row E MET by print on rough and no more than that. Row (i) green on nights 3 and 7 alone.
+NOT DONE, by name: the 105 files on d13ae142 and on a2d474ec; the third trial's all digits on its ten other nights. No further page without the lead's word.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -6075,3 +6119,5 @@ ADDED Dec 12 (section 66, B6792, B6795, B6818): the 105 scene and world files re
 ADDED Dec 12 (section 67, B6897): the hold a hair under 2.0 deg (0.0015), a scratch trial on C, 443fbe65, man.ts alone, tsc exit 0, the 105 files NOT RUN on it. By the all-digit read on the twelve nights the steps over 2.0 deg on the float, ages +4 to +88, are 10 (third 31, A 54, C 56): five at +16 where the lift's most runs out and five at +88 of the look's own turn; of 61 held steps none is over 2.0 (least 1.998475, most 1.998512). The carry is paid at +92 on nights 14 and 16. Past +88 the same 12 steps of the look's own as on C. Scratch, not offered, named for no join. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
 
 ADDED Dec 12 (section 68, B6903): the 105 scene and world files read on the hair trial 443fbe65 as on A, on C and on the third trial: 97 exit 0, the same 8 red files, 473 passed, 34 failed, 12 expected fail, 0 files whose row names differ, 5,933 s, root's low 1,677 MB. No file of the 105 bars the head's fall. Scratch, not offered, named for no join. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
+
+ADDED Dec 12 (sections 68.5 and 69, B6943): by file the three browser reds' count lines read on A and on C as on the hair trial (2 failed (2), 1 failed (1), 1 failed (1)); the paper's summaries of A and C did not carry the slip. One strip of the hair trial 443fbe65 beside the third trial, night 14, rough, nine whole steps (+48 to +68, +84 to +92), from the seat and a closer cut of the same stills: two pages, 473 and 470 s, root's low 1,688 MB; the stills part by 22,062 to 27,386 px at +52 to +68, 16,732 at +84, 11,385 at +88, and by 0 px at +48 and +92. A picture for the lead to see, called nothing more. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
