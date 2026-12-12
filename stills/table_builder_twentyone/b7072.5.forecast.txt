@@ -1,0 +1,51 @@
+B7072 (5): FORECAST, WRITTEN AND PUSHED BEFORE ANY START
+The table's second builder, 10:06 AM MT, Dec 12, 2026 (clock read).
+Every number here is a FORECAST, mine, NOT CAST by the first
+table. Headset: UNKNOWN against every number.
+
+THE TRIAL: scratch (a3), commit 0aee6cdf7731d0b4169446fdc4da9595
+01483fc0 on branch twentyone/scratch-a3-b7072-on-a2r90, on (a2)
+at 90 mm 0e336246. NOT OFFERED, not joined, not laid. One file,
+src/scenes/table/draw.ts, 19 lines in, 1 out, in the riders'
+loop: a card Donnie gave up with some of its way from his hand
+still on it is put on the bow round the same ball of 90 mm about
+the same joints' middle, by its share, EACH CARD BY ITS OWN ENDS
+(its path's place of the tick with nothing of the way on it, and
+that place moved by the whole way to where it stood in his built
+hand). That differs from the kept cards, which (a2) moves as one
+fan by what their middle is moved. Its turn is not touched.
+Parsed by esbuild (node_modules/.bin/esbuild src/scenes/table/
+draw.ts, exit 0, no warning). NOT type-checked: UNKNOWN. No test
+of record run on it. Its base is what drawnOnMove gives; that
+function's body I have NOT READ (I go by the note in cards.ts
+that the world's ride is on that place).
+
+WHAT: TWO starts, one a night, one at a time, nothing beside:
+bash /tmp/b7072.5.sh 2   then   bash /tmp/b7072.5.sh 3
+(night.first, seeds 2 and 3, capture, the list read; Donnie;
+rough; the same probe zz_tipnot sha256 42a06b97...a93ef8). Bound
+75 s each. A start that ends by its bound alone is NOT run again:
+B7072 (5) says stop and say so, and I take that over B6940 (5).
+
+FORECAST, seed 2 | seed 3
+ Wall: 44 to 56 s | 64 to 74 s; exit 0, 1 passed. The seed-3
+  start may end by its bound (the two before took 69 and 68 s).
+ Available column at the least: 6,400 to 6,750 MB.
+ Ways: 45 | 63, the same ways as on the other two trees.
+ Joints and palm through a card of his fan on its way: 0 | 0,
+  as (a2) (the kept cards are not touched).
+ Two of his fan both on their way: 0 | 0. Two not his: 25 | 39.
+ Thumb 0. Most turn 25.339 | 25.212 degrees, as (a2).
+ A part of his hand through a card not his ((a2): 252 | 378):
+  0 to 120 | 0 to 180. Fewer on both nights.
+ His on its way with a card not his (top 245 | 452; (a2) 47 |
+  104): 30 to 260 | 60 to 480. LOOSE, and I do not know which
+  side of (a2)'s it falls. My one guess: more than (a2)'s, fewer
+  than the top's. Deepest 10 to 35 mm on both nights.
+ Every such crossing with a card that was his; never his: 0.
+ Ways where the trial is deeper than (a2): 3 to 9 | 5 to 16.
+ The split at 10 mm: NO FORECAST (UNKNOWN).
+
+A fallen forecast on the first start is written and pushed
+before the second. No bar is set; nothing is called MET or NOT
+MET; no test of record is run, written or changed.
