@@ -389,3 +389,35 @@ so its ticks are near today's, not today's).
 So none of the three would see a held payment. Not run on the trial: all three. Today's hand-end ticks on
 993a2475: NOT READ by a run (the 1987 print agrees with today in six ticks; the seed 2 print is 140 ticks off
 at the night's end).
+
+A second road for tests/hands.bet (BY SUM from config/showcase.json): a man starts with 20 stacks (200 at 10)
+and pays in one hand at the most 1 (ante) + 3 (before the draw: 1 with two raises) + 6 (after the draw: 2
+with two raises) = 10. `pay` in src/game/game.ts (line 1201) tops a man up only when the payment is more than
+he has. So no man tops up in the first hand of a night. (The keys' 5 stacks are not in the sum.)
+
+## 20. Past the three: which other test files reach a held payment (BY FILE; no run; not asked)
+
+Read: the 152 files under tests/ that name `night.first`, for the ones that play nights of seeds 2, 1987 or
+3 to the end. A held payment was MEASURED today on seed 2 (stamp tick 47,420), on seed 1987 (five top-ups
+from 38,868) and, by the men's row's own print, on seed 3 (Vince's "ante" at tick 28,656).
+(A) tests/men.wrists60.test.ts: whole nights of seeds 2, 1987 and 3, rough, the list read; the bones hand_L
+    and hand_R of Vince and Donnie on EVERY tick; its bar is 60 mm a tick (WRIST_PACE_M, line 45; `expect(over)
+    .toEqual([])`, line 148). The trial's print of tests/men.reach reads the same men's wrist "in a tick
+    through push clips" at 195.2 mm (seed 2, tick 47,421, Donnie, "call") and 116.4 mm (seed 3, tick 28,656,
+    Vince, "ante"), and 73.5 mm on the way in (seed 1987, tick 68,345, Vince, "ante"). FORECAST BY FILE: RED
+    on the trial on all three seeds. Not run. It is not one of the men's seven as named in B6797.
+(B) tests/table.loosesteps.test.ts: the whole night of seed 2, rough, every drawn thing on every tick; bars:
+    0 steps over 60 mm by the table, the largest under 100 mm. It reaches the held call. What it would read:
+    NOT READ. (The men's row on the trial prints the stacks' longest step at 59.0 and 54.6 mm, rough.)
+(C) tests/table.twonights.test.ts: seed 2 whole, then seed 5, both tiers; bars: night two's steps and drawn
+    places the same after night one as alone; 0 stacks drawn standing over 2 mm up. It reaches seed 2's held
+    call. Whether a held stack is drawn standing in the air: NOT READ. Seed 5's top-ups: NOT READ.
+(D) Reach such a tick and draw a man, with no stack and no wrist bar found by a pattern read (NOT READ line
+    by line): men.cuts, men.cutclock, men.breathact, men.laughbuild, men.linewait, men.salglassbetween,
+    men.salholdstands, men.pacebefore, men.actlaugh, scene.sal/vince/donnie.body-wholestep, table.fansteps.
+(E) Stop before the first top-up, or play one hand (hand.whole: no top-up, by the sum above): hands.bet,
+    table.dynamics, table.tier-and-engine (section 19), hands.betpile-men, table.touchlate, men.wayin
+    (40,000 ticks of seed 2), men.followhand, men.reachlook's first row, men.moneyfar.
+(F) tests/men.reachjoins.test.ts reads Donnie's right wrist on seed 1987 ticks 51,880 to 51,960 and Vince's on
+    seed 3 ticks 52,300 to 52,380: after the first top-ups; whether a held payment lies in either span: NOT READ.
+Not sorted: the other files of the 152.
