@@ -1,0 +1,16 @@
+join1_draw6.sh rest, the made file | BEFORE 10:02:17 PM MT | root free 2193 MB (no draw under 1,640); shm free 3651 MB; mem avail 6877 MB | the drawer's words for the face: --faces rest
+head given: /dev/shm/join1/pair/578e6037997cba5d145247d93102f5b1e9e637d2765417de5fd7631f5744eb76.vince-head.film.seven.glb | 9989532 B | blob 44e38c721d687be691453671d3bbab118797135d | the standing head in the clone: blob 4bcaaff2541e780a61e9c549424e8c0e0a355568 | the export: lights.ts 100e9233f64047534d45888269ca2980d3b27735, the drawer 69a3582efd3c94b9b932d7c455bc31551d200eb3
+   the standing stills' print (/dev/shm/fold2c/fold2c_draw.rest_base.print.txt, blob 6c766f819360eab38d728dfede9865a06fd0d86c) names the clone's standing head, the export's light and the drawer as they read now: YES
+   the standing still /dev/shm/fold2c/draw_rest_base/vince_film_close_rest.png 1026970 B sha256 8dfda98f085f1e3072be2a068427786e92203ba31e40e1e368d4c920e844f57b: as its print names it: YES
+   the standing still /dev/shm/fold2c/draw_rest_base/vince_film_seat_rest.png 1246685 B sha256 ad6abb69943d5bd237df30e0c6b1f9e7bcdf0066106eaf09dcb98d7484a8fadd: as its print names it: YES
+draw exit 0 in 114 s (124 would be the stop at 900 s); memory's low while it ran: 3587 MB; the log's lines without WARN: 3 (all of them follow, each cut at 220 letters)
+fatal: not a git repository (or any of the parent directories): .git
+/dev/shm/join1/M_rest/vince_film_close_rest.png
+/dev/shm/join1/M_rest/vince_film_seat_rest.png
+   stills in /dev/shm/join1/M_rest: 2
+   vince_film_close_rest.png 1026970 B sha256 8dfda98f085f1e3072be2a068427786e92203ba31e40e1e368d4c920e844f57b | the standing still 1026970 B sha256 8dfda98f085f1e3072be2a068427786e92203ba31e40e1e368d4c920e844f57b | THE SAME BYTES: YES
+   vince_film_seat_rest.png 1246685 B sha256 ad6abb69943d5bd237df30e0c6b1f9e7bcdf0066106eaf09dcb98d7484a8fadd | the standing still 1246685 B sha256 ad6abb69943d5bd237df30e0c6b1f9e7bcdf0066106eaf09dcb98d7484a8fadd | THE SAME BYTES: YES
+   weights.jsonl: the tick, the action, the line, the weights laid and the toothpick's place are the standing draw's own, both stills (10 words read): YES
+   the made draw's first still: "tick":1260 "lineId":null "action":"idle" "shapes":{"eyeBlinkLeft":0.0418,"eyeLookDownLeft":0.07,"eyeLookInLeft":0.1365,"eyeBlinkRight":0.0418,"eyeLookDownRight":0.07,"eyeLookInRight":0.0344,"mouthFrownLeft":0.25,"mouthFrownRight":0.3,"mouthPressLeft":0.3,"mouthPressRight":0.3,"vince_toothpickBite":0.5} "toothpickMm":[14.68,-102.57,47.01] 
+after: the export's lights.ts 100e9233f64047534d45888269ca2980d3b27735: the same blob as before | clone HEAD 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7, status lines 0 | the standing head in the clone 4bcaaff2541e780a61e9c549424e8c0e0a355568 | the made file 44e38c721d687be691453671d3bbab118797135d | browsers left: 0
+AFTER 10:04:11 PM MT: root free 2193 MB; shm free 3649 MB; mem avail 6856 MB
