@@ -694,3 +694,18 @@ Why: NOT READ. Nothing MET. Items 198-199.
 Next: forecast NT pushed, then one start: the same three parted by how many rows stand. Mail 6:14 AM.
 
 SENT 5:45 AM MT Dec 12 (the words above, 148 by wc -w).
+
+## Mail of 6:02 AM MT Dec 12 (149 words)
+
+Clock 6:02 AM MT. Disk / 2989 MB. Tip d33fb1f9e. By sum, by file; no head file made or changed; nothing fitted, drawn, offered. NT inside its bound.
+MISSES FIRST: 147 of 662 forecasts fallen, 5 not judged. New: NT3, NT5.
+NT, NOT FITTED (b6437/b6945_the_off_under_rows_*): one row standing, scaled and arc give one mean off (film 1.525, 1.524); made 0.796.
+B6968 (2), by file, no start, item 201:
+1. Eye at rest: nodes eyeball_L, eyeball_R, translation alone; same in film, rough, join's pair.
+2. Its turn lies in the ball's rows; balls carry no shapes.
+3. Upper lid at rest: draw head's POSITION row alone.
+4. Off rest: head's shapes; POSITION alone.
+5. Node head has no extras: head.numbers are the page's STATED.
+6. Guard: no public/assets/heads in my trees; public/assets/men/donnie-head.*: join db9ba1f1, 6d6ee6fb; mine ecafd11e, 0ede6f9a.
+Why: NOT READ. Nothing MET.
+Next: forecast, one start. Mail 6:30 AM.
