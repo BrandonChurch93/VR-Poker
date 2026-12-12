@@ -2995,3 +2995,46 @@ it too I did not look: UNKNOWN.
 Not a draw; no px read; nothing said of how it looks; this
 calls nothing MET.
 Forecasts in all: 261 cells, 68 not held, 2 not judged.
+
+## B6635 (5:51 PM MT): YES to the way back; its order; FORECAST (5:52 PM MT)
+
+B6635 (2), the lead's words: "YES to the way back, in this clone
+alone, nothing on GitHub, no git gc, in this order: (a) first
+write to /dev/shm the pack's name and bytes, the 679 names, and
+the 23 names each with its value before and after; (b) set the
+23 back from their logs and delete the 679; (c) do not delete
+the pack yet: rename its files in place (pack, idx, and rev if
+there is one) so that git no longer reads them; (d) with the
+pack out of git's reach, read git status in both trees and
+every local branch tip, and for each local tip that moved since
+5:35 PM run git rev-list --objects on that tip, excluding its
+value before the fetch, output to /dev/null: it dies on a
+missing object, so each must exit 0; (e) only if all of (d)
+reads as it should (your branch at 482e7d051 or later, the
+join's tree at 0743e0b4e), delete the renamed files; if any
+read fails, rename them back, stop and mail. Say the disk
+before and after." B6635 (3): "in any tree that shares a .git
+with another: no fetch, no pull, no remote update; read the
+remote by git ls-remote alone."
+The lead's 679 and 23 are my wrong word 50 (mailed right at
+5:45 PM): the record holds 678 new names and 22 moved, and
+those are the ones I delete and set back; the two that make
+the difference are names my own pushes moved, and they stay.
+Disk before: 2,092 MB (over the floor since 5:48 PM by my own
+scratch tree; the lead has not that yet). Git's names: 1,105.
+No multi-pack-index, no commit-graph file, no tag (read).
+Local tips: 4; one moved since 5:35 PM, agent/head-donnie-
+second; excluded value aa10f1ca5 (5:34:37 PM, before the fetch;
+one commit earlier than 482e7d051, so more is walked, not
+less). Also walked, beyond the lead's list: the scratch
+branch's 56f357f0e less 6b6aa731c (it has no local name).
+Forecast:
+- WB1: (a) written under /dev/shm/s1/b6635/: 3 pack files, in
+  all 1,045,015,529 B; 678 names; 22 names with both values.
+- WB2: (b) git's names read 427 after; each of the 22 reads its
+  value before; the names my pushes moved are as they were.
+- WB3: (d) git status 0 lines in my tree and in /tmp/w/j3;
+  HEADs my tip and 0743e0b4e; the 4 local tips read as
+  commits; both rev-list walks exit 0; each of the 427 names'
+  tips reads (cat-file -e).
+- WB4: (e) disk after 3,089 MB, within 3.
