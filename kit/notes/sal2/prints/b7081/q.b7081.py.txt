@@ -1,0 +1,112 @@
+# B7081 (1) and (3): python reads of the committed body files and a reckoning of the trial's carry. Reads only; no body file written.
+import sys, time, numpy as np
+MODE = sys.argv[1]
+sys.argv = [sys.argv[0], 'lib']
+exec(open('/dev/shm/b7062/t/r.b7062.py').read().split("\nif MODE == 'i':")[0].replace('K7062 ', 'K7081 '))
+T0 = time.time()
+a = mesh(COM + 'sal-body.rough.glb', 'sal_body')
+P = a['pos']; n = len(P); D = a['d']; col = a['col']
+tri = a['idx'].reshape(-1, 3)
+mvd = np.abs(D).max(axis=1) >= 1e-6
+resL = np.linalg.norm(turn(P, 1) - P - D, axis=1); resR = np.linalg.norm(turn(P, -1) - P - D, axis=1)
+LW = mvd & (resL <= 1e-5) & (np.abs(D[:, 0]) >= 1e-6); RW = mvd & (resR <= 1e-5) & (np.abs(D[:, 0]) >= 1e-6)
+Q36 = P + np.array([0, 0.036, 0])
+cap = mvd & ~LW & ~RW & (np.linalg.norm(turn(Q36, 1) - Q36 - D, axis=1) <= 1e-5)
+refs = np.bincount(a['idx'], minlength=n)
+def area(X):
+    return 0.5 * np.linalg.norm(np.cross(X[tri[:, 1]] - X[tri[:, 0]], X[tri[:, 2]] - X[tri[:, 0]]), axis=1)
+if MODE == '1':
+    t22 = cap[tri].any(axis=1)
+    lvl = (np.abs(P[:, 1] - 1.009) < 1e-4) & ~dark(col)
+    out('1 ROUGH sal_body: %d points, %d triangles; points in no triangle %d; the 22 told (moved, not a wing\'s turn from here, the wing\'s turn from 36 mm higher): %d; of them in a triangle %d; triangles with a corner among them %d (their area at rest: %s mm2 in sum; at the full weight %s mm2)' % (n, len(tri), int((refs == 0).sum()), int(cap.sum()), int((cap & (refs > 0)).sum()), int(t22.sum()), f2(1e6 * area(P)[t22].sum()), f2(1e6 * area(P + D)[t22].sum())))
+    out('1 ROUGH beside them: light points at their level (1,009.0 mm) %d, of them in a triangle %d; turned wing points +x %d (in a triangle %d), -x %d (in a triangle %d); moved points in all %d, in a triangle %d' % (int(lvl.sum()), int((lvl & (refs > 0)).sum()), int(LW.sum()), int((LW & (refs > 0)).sum()), int(RW.sum()), int((RW & (refs > 0)).sum()), int(mvd.sum()), int((mvd & (refs > 0)).sum())))
+    for nm in ('sal_shirt', 'sal_tie'):
+        f = mesh(COM + 'sal-body.film.glb', nm); fm = np.abs(f['d']).max(axis=1) >= 1e-6
+        fr = np.minimum(np.linalg.norm(turn(f['pos'], 1) - f['pos'] - f['d'], axis=1), np.linalg.norm(turn(f['pos'], -1) - f['pos'] - f['d'], axis=1))
+        side = fm & (np.abs(f['d'][:, 0]) >= 1e-6)
+        fl = (np.abs(f['pos'][:, 1] - 1.009) < 1e-4) | (np.abs(f['pos'][:, 1] - 1.045) < 1e-4)
+        out('1 FILM %s: %d points, moved %d, moved sideways %d; of those not a wing\'s turn from where they rest %d (most apart %s mm); points on the level 1,009.0 or 1,045.0 mm %d, of them moved %d' % (nm, len(f['pos']), int(fm.sum()), int(side.sum()), int((side & (fr > 1e-5)).sum()), f2(1000 * fr[side].max()) if side.any() else '0', int(fl.sum()), int((fl & fm).sum())))
+else:
+    # the script of record's bake = the committed moves with the 22 put to rest (reads (i), (a))
+    D0 = D.copy(); D0[cap] = 0
+    still = np.abs(D0).max(axis=1) == 0
+    R1, R2 = 0.020, 0.050
+    gate = still & dark(col) & (P[:, 1] >= 0.80) & (P[:, 2] >= 0.06) & (np.abs(P[:, 0]) <= 0.34)
+    sideOf = np.where(P[:, 0] >= 0, 1, -1)
+    cl = {1: P[LW] + D0[LW], -1: P[RW] + D0[RW]}
+    dist = np.full(n, np.inf)
+    for s in (1, -1):
+        k = np.flatnonzero(gate & (sideOf == s))
+        dist[k] = np.sqrt(((P[k][:, None, :] - cl[s][None, :, :]) ** 2).sum(axis=2).min(axis=1))
+    def wOf(d):
+        t = np.clip((d - R1) / (R2 - R1), 0, 1); return 1 - t * t * (3 - 2 * t)
+    w = np.where(dist < R2, wOf(dist), 0.0)
+    def turnW(idx, side, ww):
+        o = np.zeros((len(idx), 3))
+        for q, i in enumerate(idx):
+            o[q] = turn(P[i:i + 1], side[q], 26.0 * ww[q])[0] - P[i]
+        return o
+    E_ = np.unique(np.sort(np.concatenate([tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [2, 0]]]), axis=1), axis=0)
+    def edges(DD):
+        mv = np.linalg.norm(DD, axis=1); i, j = E_[:, 0], E_[:, 1]
+        rest = np.linalg.norm(P[j] - P[i], axis=1); act = ((mv[i] >= 1e-6) | (mv[j] >= 1e-6)) & (rest >= 1e-6)
+        full = np.linalg.norm((P[j] + DD[j]) - (P[i] + DD[i]), axis=1); ratio = np.where(act, full / np.maximum(rest, 1e-12), 0)
+        return act, ratio, rest, full
+    def say(tag, DD, car):
+        act, ratio, rest, full = edges(DD); ov = act & (ratio > 1.5); wq = int(np.argmax(ratio))
+        mvv = np.linalg.norm(DD, axis=1)
+        out('3 %s: carried %d points (most %s mm); edges active %d, over 1.5x %d, worst %.3fx (sal_body[%d-%d] rest %s mm, full %s mm)' % (tag, int(car.sum()), f2(1000 * mvv[car].max()) if car.any() else '0', int(act.sum()), int(ov.sum()), ratio[wq], E_[wq, 0], E_[wq, 1], f2(1000 * rest[wq]), f2(1000 * full[wq])))
+        return ov, ratio, rest
+    car = gate & (dist < R2)
+    D1 = D0.copy(); ci = np.flatnonzero(car); D1[ci] = turnW(ci, sideOf[ci], w[ci])
+    out('3 THE TRIAL\'S CARRY AGAIN, in python (the bake printed 150 carried, 99 whole, the most 55.47 mm; the read 1,619 active, 17 over, 3.976x at 4804-4805): whole %d' % int((car & (w >= 1)).sum()))
+    ov, ratio, rest = say('as the trial has it (a weight and a side for each point)', D1, car)
+    kinds = {}; lines = []
+    for q in np.flatnonzero(ov):
+        i, j = E_[q]
+        if car[i] and car[j]:
+            kk = 'two carried points on two sides of the middle line' if sideOf[i] != sideOf[j] else 'two carried points on one side with two weights'
+        else:
+            s_ = j if car[i] else i
+            why = 'light' if not dark(col[s_:s_ + 1])[0] else 'moved by a rule above' if not still[s_] else 'outside the box of the carry' if not gate[s_] else '50 mm or more from the turned wing'
+            kk = 'a carried point and a still one (%s)' % why
+        kinds[kk] = kinds.get(kk, 0) + 1
+        lines.append((ratio[q], '%.3fx [%d-%d] rest %s mm; x %s and %s mm; weights %.2f and %.2f; from the turned wing %s and %s mm' % (ratio[q], i, j, f2(1000 * rest[q]), f2(1000 * P[i, 0]), f2(1000 * P[j, 0]), w[i], w[j], f2(1000 * dist[i]) if np.isfinite(dist[i]) else 'n/a', f2(1000 * dist[j]) if np.isfinite(dist[j]) else 'n/a')))
+    out('3 THE 17 BY WHAT MAKES THEM: %s' % '; '.join('%s: %d' % kv for kv in sorted(kinds.items())))
+    for _, l in sorted(lines, reverse=True):
+        out('3   ' + l)
+    # pieces joined by index
+    par = np.arange(n)
+    def find(x):
+        while par[x] != x:
+            par[x] = par[par[x]]; x = par[x]
+        return x
+    for t in tri:
+        for u_, v_ in ((t[0], t[1]), (t[1], t[2])):
+            ra, rb = find(u_), find(v_)
+            if ra != rb: par[ra] = rb
+    root = np.array([find(i) for i in range(n)])
+    def variant(tag, mode):
+        DD = D0.copy(); cc = np.zeros(n, bool); npc = 0
+        for r in np.unique(root[car]):
+            m = np.flatnonzero(root == r); mc = m[car[m]]
+            if mode == 'side':
+                s = 1 if (sideOf[mc] == 1).sum() * 2 >= len(mc) else -1
+                # the point's own weight, the piece's one side; distance taken to that side's wing
+                dd = np.sqrt(((P[mc][:, None, :] - cl[s][None, :, :]) ** 2).sum(axis=2).min(axis=1)); ww = np.where(dd < R2, wOf(dd), 0.0)
+                DD[mc] = turnW(mc, np.full(len(mc), s), ww); cc[mc[ww > 0]] = True; npc += 1
+                continue
+            if not still[m].all():
+                continue  # a piece a rule above already moves in part is left as it is
+            best = mc[np.argmax(w[mc])]; s = sideOf[best]
+            if mode == 'max':
+                ww = w[best]
+            else:
+                dd = np.sqrt(((P[m][:, None, :] - cl[s][None, :, :]) ** 2).sum(axis=2).min(axis=1)); ww = float(wOf(dd).min()) if (dd < R2).all() and gate[m].all() else 0.0
+            if ww <= 0: continue
+            DD[m] = turnW(m, np.full(len(m), s), np.full(len(m), ww)); cc[m] = True; npc += 1
+        o_, r_, _ = say(tag + ' [%d pieces]' % npc, DD, cc)
+    variant('CHANGE A: each joined piece takes one side (its larger share); the weight stays each point\'s own', 'side')
+    variant('CHANGE B: each joined piece turns whole, one side and one weight, those of its point nearest the wing', 'max')
+    variant('CHANGE C: each joined piece turns whole, one side and one weight, that of its point farthest from the wing (none if a point of it lies outside the carry)', 'min')
+out('%s SECONDS %.1f' % (MODE, time.time() - T0))

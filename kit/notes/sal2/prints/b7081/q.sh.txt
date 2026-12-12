@@ -1,0 +1,10 @@
+#!/bin/bash
+# B7081: ONE read by python, mode 1 or 3; bound 120 s; root's low; nothing written but under /dev/shm.
+M=$1; F=/dev/shm/b7081/f; cd /dev/shm/b7081
+free() { df -m / | awk 'NR==2{print $4}'; }
+B=$(free); [ "$B" -ge 1640 ] || { echo "NO START root $B"; exit 9; }
+echo "$B" > $F/$M.low; S=$(date +%s)
+( while [ ! -e $F/$M.done ]; do x=$(free); [ "$x" -lt "$(cat $F/$M.low)" ] && echo "$x" > $F/$M.low; [ "$x" -lt 1600 ] && pkill -f q.b7081.py; sleep 1; done ) &
+timeout 120 python3 t/q.b7081.py $M > $F/$M.txt 2> $F/$M.err; X=$?
+touch $F/$M.done; wait
+echo "mode $M exit $X seconds $(( $(date +%s) - S )) root before $B low $(cat $F/$M.low) after $(free) lines $(grep -c '^K7062' $F/$M.txt) $(TZ=America/Boise date '+%-I:%M %p')"
