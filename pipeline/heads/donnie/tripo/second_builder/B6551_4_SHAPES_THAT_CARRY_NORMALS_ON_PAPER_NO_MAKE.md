@@ -8815,3 +8815,24 @@ MU1 HELD. MU2 FELL (126 points, not fewer than 100). MU3 HELD
 count of further-off point-frames. Why: NOT READ. No cause
 supposed. Nothing MET; no set picked or offered.
 - Tally: 560 cells, 128 not held, 5 not judged.
+
+### Forecast MV, written 1:56 AM MT Dec 12, before the run
+
+By sum on paper, film ecafd11e, TIER film, NOT FITTED; NO frame
+read; a new reader of mine, two_shapes_each_at_1_rows_summed_
+beside_the_normal_wanted_under_both_by_sum_no_file_made.py,
+committed with this forecast before it runs; run script
+/dev/shm/s1/mv.sh. NO head file made, no draw. The six twos of
+read MU, both shapes of a two at weight 1 (a weight no line file
+is said to hold; jawOpen not scaled), rows in memory on every
+shape, at the points in the lips' box where both hold a row.
+
+- MV1 (a CHECK against read MU's record): the points where both
+  hold a row are not fewer than MU's points where both stand
+  with a row in a frame: 661, 272, 179, 196, 244, 154.
+- MV2 (a GUESS): mouthFrownRight + noseSneerRight: the mean
+  angle between the two rows is under 45 degrees.
+- MV3 (a GUESS): for that two, the mean turn by the two rows
+  summed is over the mean turn wanted under both by more than 10
+  degrees.
+No cause supposed.
