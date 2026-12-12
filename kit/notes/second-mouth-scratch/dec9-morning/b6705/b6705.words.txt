@@ -1,0 +1,4 @@
+b6705 words, before one read. B6705 (the lead, clock 7:48 PM MT Dec 11): where the lead's line on M3 differs from my paper, my paper stands and I say so.
+My paper (Mail 501, M3): "The trial does not name the rows the loop copies. I found them by their steps. For 3 of the 6 rows, 3 input rows carry the same step; the tool took the nearest."
+ONE READ, no draw, no make, writes nothing: c127.py (pushed, no line changed) on the fit's report /tmp/l11/s6650.film.json for the word lipLoop, to show what the report says of the loop.
+FORECAST H1: the report's lipLoop holds a count of points and no list of the input rows the loop copies.
