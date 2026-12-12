@@ -828,3 +828,37 @@ branch dbe7ea21cfc07acbb5ad6d278e250d4b6297c2bb, by /dev/shm/b6759/wristread.sh 
   If no hold is printed on any of the 71 ticks, (a) to (c) fall and I say so.
 - After: the probe is taken out of the tree (changes 0); the print goes into kit/notes/b6759/ as
   wristread.3.Donnie.out.txt. Seed 3 Vince's print in /dev/shm is renamed first so it is not written over.
+
+### 25.2 What the read gave (MEASURED; kit/notes/b6759/wristread.3.Donnie.out.txt, 354 lines)
+Commit dbe7ea21cfc07acbb5ad6d278e250d4b6297c2bb with the one untracked probe, one process, START 12:02:23 AM,
+END 12:04:24 AM, exit 0, "1 passed (1)", 121 s by the wall (forecast 117, bound 146), least available
+6,944 MB, root 1,866 MB before and after. Probe taken out after: changes 0. 71 tick lines, 262 stack lines.
+LABEL as before: a print tick is the world's tick after the step.
+- FORECAST: (a), (b), (c), (d), the exit, the seconds and the root all HELD. None fell.
+- A HELD PAYMENT LIES BESIDE THE RAISE: "waits raise 4 since 85898" stands on 33 tick lines, 85,898 to 85,930.
+- His action: idle to 85,899; "top up" since 85,900 (donnie.action.top-up-his-money.1, steps 0 to 6);
+  "raise" since 85,928, a cut (donnie.action.raise.1 step 0); 30 ticks after the hold began.
+- The push: four stacks, stack.Donnie.17 to .20, "first 85930", in the print from 85,931; "waits none" from
+  85,931. So: hold 85,898; his paying action's first tick 85,928; push 85,930.
+- hand_R: 710.0 620.3 -216.5 (85,924 to 85,927, the top-up's step 6); 710.0 675.2 -216.5 (85,928 to 85,930,
+  the raise's step 0; 54.9 mm, all of it up); 662.8 656.7 -187.3 at 85,931 (58.5 mm, the clip's step
+  standing at 0, the first draw with the stamp in the world); then 66.4, 66.3, 66.3, 66.2, 66.2 mm at
+  85,932, 85,936, 85,940, 85,944 and 85,948, each of parts -47.2, +36.0 to +36.4, +29.2, ending at
+  426.8 837.9 -41.3; then 9.3, 10.2 and 10.5 mm at 85,952, 85,956 and 85,960. No step over 66.4 mm.
+- The stamped top is 342.6 749.0 3.7 (stack.Donnie.19, nth 0 of 4). Wrist to it: 384.1 mm at 85,931,
+  322.2 at 85,932, 262.6, 207.0, 159.9, 130.4 mm at 85,948, then 137.7, 145.4, 153.4 mm.
+- stack.Donnie.19 is first off its place on 85,932 (327.8 765.9 4.3), the wrist 322.2 mm from the top;
+  stack.Donnie.20 first off on 85,935; .17 and .18 stand to 85,936 at the least.
+
+### 25.3 BY SUM from that print (mine; a second reckoning by the places, not the printed steps)
+- From the top-up's last drawn place 710.0 620.3 -216.5 to 426.8 837.9 -41.3 is 397.8 mm; a sixth of it is
+  66.3 mm; the point a sixth along is 662.8 656.6 -187.3, the place printed at 85,931 to 0.1 mm. So the
+  six draws 85,931 to 85,948 are six even parts of the straight line from the TOP-UP's place, not from the
+  raise's step 0 (710.0 675.2 -216.5; 370.6 mm) and not from his idle place.
+- 397.8 mm at 60 mm a step is 6.63, so 7 steps; 6 were taken.
+- His idle wrist (595.2 807.4 -148.2 at 85,896 to 85,899) to 426.8 837.9 -41.3 is 201.8 mm; with 35 mm,
+  236.8 mm, which at 60 mm is 3.95, so 4 steps, not 6. So by this sum the count of 6 is NOT shown to be
+  home's way to that place plus 35 mm. What way gives 6 (home's wrist to the first touch may be another
+  place than the one printed at 85,948): NOT READ.
+- Second road for the printed steps: the parts -47.2, +36.4, +29.2 square up to 66.4 mm; -47.2, -18.5,
+  +29.2 to 58.5 mm; both as printed.
