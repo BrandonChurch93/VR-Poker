@@ -1,0 +1,60 @@
+B7140 (2) AND (3): FORECAST, PUSHED BEFORE THE READ AND THE STARTS
+The table's second builder, 12:10 PM MT, Dec 12, 2026 (clock read).
+Every number under FORECAST is mine, a forecast. NOT CAST by the
+first table. Headset: UNKNOWN against every number.
+
+(2) BY FILE, NO START: the most turn in a tick of a kept card
+and of a given-up card of Donnie's on (a4) 0ec9a052, by night,
+from my kept prints of the probe (seed 2 and seed 3: the only
+nights probed on (a4)).
+ FORECAST (these are re-reads: I gave the first three lines
+ before, from the same prints, not split out by night in one
+ place):
+  kept card, whole turn (the probe's Q line)
+                         seed 2 25.339     seed 3 25.212
+  given-up card, THIN AXIS ONLY (the probe's O line)
+   on the tick it leaves  seed 2 25.1       seed 3 25.1
+   after it has left      seed 2 25.2       seed 3 25.2
+  given-up card, WHOLE turn (what the fan steps file reads as
+   29.2 against 30): THE PRINTS DO NOT HOLD IT. The probe wrote
+   the thin axis of a card not his and nothing of its spin
+   about that axis. So the 29.2 stands on seed 2 alone, by the
+   file; on seed 3 I can give the thin axis and no more.
+  At the file's own tick (12149, card.15, seed 2) the probe's
+   thin-axis turn: 24.5 to 25.3.
+
+(3) TWO STARTS ON (a4), one at a time, nothing beside one:
+ bash /tmp/b7140.sh heldcards   bound 67 s
+  NO_COLOR=1 npx vitest run --project unit --reporter=verbose
+  tests/table.heldcards.test.ts
+ bash /tmp/b7140.sh carryfan    bound 68 s   (only if the first
+  ends green) the same on tests/table.carryfan.test.ts
+ Bounds: my earlier seconds by the wall (7 and 8, prints
+ b6528.3 of Dec 11 on b504a118) plus 60 s. Runner b7140.sh.txt.
+ Neither file has been run by me on any tree from (a) on.
+
+ FORECAST, tests/table.heldcards.test.ts on (a4)
+  EXIT 0, 3 passed (3), 6 to 11 s by the wall. Least available
+  6,700 to 7,150 MB. Basis: it reads the code a card is lit by
+  (in his hand, on its way, in his row), not its place or turn.
+
+ FORECAST, tests/table.carryfan.test.ts on (a4): RED.
+  EXIT 1, 2 failed (2) (its rows "rough" and "film"), 7 to 12 s.
+  The check: its line 117, "<card> is <share> of its way from
+  row to hand, mm" to be under 0.01, for DONNIE (Vince green),
+  on the first step a card of his is on its way: 1 to 60 mm.
+  Basis, by file: the check wants a card on its way ON THE
+  STRAIGHT LINE between row and hand. Trial (a2) (draw.ts lines
+  1762 to 1774 and 1960 to 1976 on (a4)) moves Donnie's cards
+  on a way off that line onto a bowed one round a ball of 90
+  mm at his hand. That is (a2)'s, and so (a4)'s, which sits on
+  it; it is not of (a4)'s own 12 lines. I did not see this
+  before now: a miss, said in the mail.
+  If it is green instead: the bowed form did not hold in the
+  file's set steps (no joint found, or the fan outside the
+  ball), and the cards stood on the straight way.
+
+A fallen forecast is written before any further start. No bar
+set; nothing called MET or NOT MET by me; no test of record
+written or changed; no limit lengthened; nothing offered,
+joined or laid.
