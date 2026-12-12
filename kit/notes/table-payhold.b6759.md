@@ -2841,3 +2841,34 @@ stack on the move); 8ccf9448 122 and 92 (a held call); 8e8ca908 0 and 0 (a held 
 SECOND ROAD: the count under the table's top made again straight from the print's points by another script: 99,
 192, 127 on the top up's steps and 0 on each of the call's steps 0 to 9: equal.
 A read calls no bar MET.
+
+### 45.11 (B7041 (1)): his paper read by file, then FORECAST pushed before the start. ONE cast on 8e8ca908, Vince's ante of seed 3, FILM
+HIS PAPER, BY FILE: commit 2052cc230cbda18de914615f742fb0f4cdda827d (no branch's tip; its full name read by one
+call of the commits API, then that one commit fetched), scratch/men_builder/b6036/RUN.B7025.2.md. It says of Vince
+on 8e8ca908: "his way home after seed 3's ante on film 8 of 20 ticks to 1.6 mm". (B7041 has "8 of 20 steps"; his
+paper has ticks; his paper stands.) THE NIGHT it names: seed 3, his ante, film. THE TICKS it does not name; I take
+them from my own print of 2:24 AM on 37c5b713 (d.s3.Vince, rough): "top up" since 28,624, "ante" since 28,648
+(cut), clip vince.action.push-a-bet.2, step 21 (the first of the way home) on 28,732, the print ending at step 23
+on 28,740. I print 28,615 to 28,800 (186 ticks) so that the clip's end is in it.
+THE PROBE: my probe as it stands reads the rough men; his thing is on film. So the probe is taken to
+tests/zz_padpts4.test.ts (b7041.zz_padpts4.test.ts.txt, sha256 9b14bc7640b47a20...): zz_padpts3 with the tier from
+ZZ_TIER, four words changed (the two files' tier, joinVince's tier, the two headOf tiers), joined as his own helper
+joins the film men. The reader b7041.padrow3.py.txt is padrow2 with the table's file by tier (table.film.glb; its
+rail 600.0 mm out and 752.0 mm high, its tape 601.6 mm and 752.8 mm, by the file). "Under the rail's drawn face"
+in my reader: the rail or its tape topmost on the point's plumb line; his count reads the mesh table.rail alone.
+The runner b7041.c3.sh.txt. This probe on film has not run before.
+COMMAND: ZZ_TIER=film ZZ_SEED=3 ZZ_MAN=Vince ZZ_FROM=28615 ZZ_TO=28800 NO_COLOR=1 timeout 65 npx vitest run tests/zz_padpts4.test.ts
+FORECAST:
+(a) exit 0, 1 test passed, about 52 s (bound 65, 1.25 times, under the 82 of my last two; the rough read of this
+    night to 28,740 took 44 s); / at or over 1,640 MB before and after (1,844 now).
+(b) "top up" since 28,624, "ante" since 28,648 (cut), clip vince.action.push-a-bet.2: the same action, clip and
+    step as my rough print of 37c5b713 on 28,615 to 28,740.
+(c) the pads' line reads 450 points (Vince's film body, as my sum's tool counts them).
+(d) the wrist's longest step on the ante is at or under 60.0 mm.
+(e) on the way home (step 21 on, 28,732 to the action's end) pad points are under the rail's drawn face on more
+    than 0 ticks, the deepest under 5.0 mm. My ground for (e) is his paper alone; I have no sum of my own for it.
+(f) from 28,648 to his stacks' touch: 0 pad points under the rail's drawn face on every tick; and beside, in his
+    top up, more than 0 pad points under the table's top on steps 2 and 3 (28,632 to 28,639; by my sum of 6:46 AM
+    122 and 53 of 450 without the chest's turn).
+A line that falls is a stop and a mail; no second start, but a start that ends by its bound alone may go once more
+at 1.5 times the bound (B6892). A read on scratch calls no bar MET.
