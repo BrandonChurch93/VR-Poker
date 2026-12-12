@@ -50,5 +50,6 @@ print(f"of the {len(the5)}: with 1 - x the own part's cells: {[(l[0].split('_')[
 sec = time.time() - tA; row = lambda name, ok, fore, came: print(f"({name}) {'HELD' if ok else 'FELL'} | forecast: {fore} | came: {came}")
 row("F0", all(v == 0 for v in ctl.values()) and abs(best[1] - 0.25) < 1e-9 and len(lines) == 24 and len(the19) == 19 and len(the5) == 5, "the control: 0 cells differ in c2, c3, c4; the lean +0.25; 24 lines, 19 with 1 cell or more and 5 with 0", f"cells that differ {ctl}; the lean {best[1]:+.2f}; lines {len(lines)}, {len(the19)} and {len(the5)}")
 row("F1", all(l[5] == 0 for l in the5), "with 1 - x the 5 stay at 0 cells", f"{sum(1 for l in the5 if l[5] == 0)} of {len(the5)} at 0")
-row("F2", all(l[5] >= 1 for l in the19), "with 1 - x each of the 19 keeps 1 cell or more; the counts stay c2 1, c3 3, c4 1", f"{sum(1 for l in the19 if l[5] >= 1)} of {len(the19)} keep 1 or more; the counts with 1 - x: {cnt(5)}")
+row("F2", all(l[5] >= 1 for l in the19) and cnt(5) == "c2 1, c3 3, c4 1", "with 1 - x each of the 19 keeps 1 cell or more; the counts stay c2 1, c3 3, c4 1", f"{sum(1 for l in the19 if l[5] >= 1)} of {len(the19)} keep 1 or more; the counts with 1 - x: {cnt(5)}")
 row("F3", 45 <= sec <= 75, "the read ends in 45 to 75 s", f"{sec:.0f} s")
+# B7058 (1), set right after the one run (not run again): (F2)'s row tests both halves now; as it ran it tested the first alone and printed HELD.
