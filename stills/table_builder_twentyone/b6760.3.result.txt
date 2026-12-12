@@ -1,0 +1,140 @@
+B6760 (3): THE TYPECHECK AND THE 34 FILES ON cc4f98b7 (THE TRIAL'S ONE
+COMMIT LAID ON THE TOP 0743e0b4). WHAT CAME, AGAINST THE FORECAST.
+Written 10:40:44 PM MT, Dec 11 2026, by the table's second builder. MINE, NOT
+CAST by the first table. Headset: UNKNOWN; every second is this machine's.
+The run whole: b6760.3.run.cc4f98b7.raw.txt, beside this paper (1,569
+lines). The forecast and the runner: bff8d2fe (b6760.2.forecast.txt,
+b6760.sh.txt).
+
+THE TREE (the lead's B6773 (3))
+ The run was in my home work tree, /home/user/workspace/VR-Poker, WHOLE
+ (not sparse; the sparse scratch tree of step 1 was taken away at 9:47
+ PM, before the first start). Checked out once before run 1; the runner
+ printed git rev-parse HEAD before each of the 35 runs:
+ cc4f98b737d8996b080ffc5bff54e4b0f813a65c each time, 0 changes, 0 zz
+ files. After the last: back on twentyone/local-fan-fourth, 7a5b884d, 0
+ changes. One process at a time; nothing read beside a running file.
+ 9:47:14 to 10:38:46 PM, 3,093 s from the first start to the last end.
+
+WHAT CAME: 35 RUNS, 34 GREEN, 1 RED, 0 cut by a bound, 0 dead workers
+ n  what                                 came          s    on the base
+ 1  npm run typecheck                    exit 0         6   exit 0, 29
+ 2  table.cutalone                       1 of 1        27   1 of 1, 28
+ 3  scene.sal.slice-keys                 1 of 1         4   1 of 1, 4
+ 4  scene.sal.b707-sip-look              16 of 16     426   15 of 16, 88
+ 5  men.lookstand                        3 of 3        94   3 of 3, 94
+ 6  scene.donnie.mouth-inside            9 of 10 RED    4   9 of 10, 3
+ 7  table.carryfan                       2 of 2         9   2 of 2, 8
+ 8  table.heldcards                      3 of 3         7   3 of 3, 6
+ 9  table.loosesteps                     1 of 1       210   0 of 1, 203
+ 10 table.fansteps                       6 of 6       292   5 of 6, 285
+ 11 scene.sal.befores-keep               2 of 2         3   green, 3
+ 12 scene.sal.head-slice                 25 of 25      61   green, 60
+ 13 men.limit                            6 of 6         3   green, 3
+ 14 men.tells                            3 of 3         7   green, 6
+ 15 table.serve.promises                 140 of 140     6   140 of 140, 6
+ 16 scene.sal.loading                    7 of 7         3   green, 2
+ 17 scene.vince.loading                  4, 1 skipped   2   green, 2
+ 18 scene.sal.vr-and-resilience          3 of 3         7   green, 8
+ 19 table.onedraw                        4 of 4        11   green, 11
+ 20 table.perf-and-culling               4 of 4        13   green, 12
+ 21 scene.sal.audio-and-perf             2 of 2        15   green, 15
+ 22 scene.sal.lifecycle                  4 of 4        19   green, 18
+ 23 table.steady-alloc                   22 of 22      21   green, 23
+ 24 scene.donnie.mouth-neck              6 of 6        18   6 of 6, 18
+ 25 scene.donnie.mouth-reach             8 of 8        25   8 of 8, 24
+ 26 scene.donnie.mouth-rim               2 of 2         3   2 of 2, 2
+ 27 scene.donnie.mouth-rows              4 of 4         3   4 of 4, 2
+ 28 scene.donnie.mouth-tongue-width      4 of 4         3   4 of 4, 3
+ 29 scene.sal.serve                      10 of 10      49   green, 48
+ 30 scene.sal.engine-integration         2 of 2       112   green, 111
+ 31 scene.sal.collar.browser             8, 1 exp.f.  110   8, 1 exp.f., 116
+ 32 men.test                             27 of 27     184   green, 181
+ 33 shop.cap                             40 of 40     184   green, 189
+ 34 scene.sal.idle-start                 7 of 7       196   7 of 7, 191
+ 35 men.headdrawn                        11, 3 exp.f. 931   green, 883
+ "On the base" is e3fcb0cf, from the prints named in my draft b8ee44f9;
+ "green" where I did not copy the count there. The skip in 17 is the
+ file's own it.skipIf (line 37 on e3fcb0cf); the expected fails in 31
+ and 35 are the files' own it.fails rows. Seconds by the wall.
+ Least of the available column: 4,555 MB (31, the file that opens a
+ page); 5,763 MB in the others (the typecheck). Disk 10,489 MB at the
+ end of the last run.
+
+THE FORECAST (bff8d2fe): 32 green, 3 red
+ HELD, 33: the typecheck; the 31 files forecast green, b707 among them;
+   scene.donnie.mouth-inside red.
+ FELL, 2, both to green: table.loosesteps and table.fansteps.
+ No dead worker, no file cut: held. Seconds: forecast about 2,685 s;
+   came 3,093 s, 338 s of the 408 more in the one file b707.
+
+THE ONE RED, called neither the trial's nor the top's by this run
+ tests/scene.donnie.mouth-inside.test.ts, 1 failed, 9 passed: "film:
+ his lower row is no more than 0.58 as tall as his upper row in the
+ middle third of his upper row": "his lower row stands 12 px rows tall
+ against his upper row's 19 (0.63): expected 0.631578947368421 to be
+ less than or equal to 0.58". The same count on ab14c7dc and e3fcb0cf.
+ STATED by the lead (B6798, the joiner's print on 0743e0b4): red there
+ by the same 12 against 19; the top's own.
+
+THE TWO TABLE ROWS, AS MEASURED HERE AND ON THE BASE
+ table.loosesteps, seed 2, 71,492 ticks:
+   cc4f98b7: over 60 mm by the table 0; largest step 58.6 mm at tick
+     16096, stack.Vince.5, Vince doing "ante".
+   e3fcb0cf and ab14c7dc: over 60 mm 2 (2 card, Sal doing "deal the
+     draw"); largest 60.5 mm at tick 31056, card.39.
+ table.fansteps, the same night:
+   cc4f98b7: over 60 mm 0; the largest 55.8 mm at tick 57091, card.8,
+     Sal doing "sip".
+   e3fcb0cf and ab14c7dc: over 60 mm 2 (Sal 2); 60.5 mm at tick 31056.
+ STATED by the lead (B6798): on 0743e0b4 without the trial the joiner
+ has loosesteps 1 of 1 with the largest step 58.6 mm, fansteps 6 of 6.
+ My 58.6 mm with the trial is the same number. So the two rows are
+ green on the top with and without the trial and say nothing for it.
+ table.cutalone, seed 2, at the cuts 31056, 37280, 50964: farthest apart
+   0.00 mm at all three, here and on the base. His cards' largest step
+   on the cut, played: here 26.53, 14.29 and 5.07 mm; on e3fcb0cf 60.52,
+   49.08 and 33.73 mm. (The top's own change, by the above; not cast.)
+ table.carryfan and table.heldcards: their MEASURED lines are the same
+   to the letter here as on e3fcb0cf (87.8 and 70.8 mm; 252 and 221).
+
+THE TYPECHECK'S 6 s (B6773 (3)); two runs after the run's end, 4.6 s and
+4.5 s, each alone: npx tsc --noEmit --listFiles
+   cc4f98b7: exit 0, 4.62 s, 2,225 files read, 1,247 outside
+     node_modules (859 under tests/, 365 under src/)
+   e3fcb0cf: exit 0, 4.52 s, 2,199 files read, 1,221 outside
+     node_modules (836 under tests/, 364 under src/)
+   26 files are read on cc4f98b7 only; none on e3fcb0cf only.
+ So the 6 s is of the whole tree: it reads 26 files MORE than the base,
+ and the base itself reads in 4.5 s now. Why my earlier typecheck on
+ e3fcb0cf (b6589.b.typecheck.w.raw.txt) took 29.0 s: UNKNOWN; not the
+ tree.
+
+scene.sal.b707-sip-look ON MY BASE AND HERE (B6807)
+ My base: ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1. Print
+ b6737.two.raw.txt (b29cc6f5), 8:54:52 to 8:56:19 PM, 87 s by the wall,
+ 84.53 s by vitest (tests 81.60 s): 1 failed, 15 passed of 16.
+ The row that fell: "the longest list of befores in the three nights is
+ under the most it may hold (16)", 6 ms of its own.
+ Words: "AssertionError: seed 3: the longest list, Donnie at tick 52120:
+ expected 16 to be less than 16" (tests/scene.sal.b707-sip-look.test.ts
+ :387). On e3fcb0cf the same row, the same words, 88 s (1ead53ed).
+ Here, cc4f98b7: 16 passed of 16, 424.86 s by vitest (tests 421.98 s),
+ 426 s by the wall. That row is not in the file here; in its place is
+ "no start the most (16) lets go moves a built man: three nights, each
+ man drawn with the game's list and with no most, wrists, holds and
+ head the same to 0.1 mm on every puppet step (rough)": 340.0 s. The
+ other 15 rows: 82.0 s together. (The third reader's, STATED by the
+ lead: 351.1 s that row, about 82 s the others, 435.59 s the file.)
+ So my 88 s was the OLD file whole, on my base; it is not a reading of
+ the file as it stands on the top.
+
+MISSES
+ 1. The bound of run 4 (444 s) was three times the OLD file's 88 s and
+    180 s; the new file took 426 s, 18 s under it. It reported; the
+    bound was set from the wrong file. No bound was changed.
+ 2. Two forecasts fell (to green).
+ 3. Two runs were made after the run's end that are not in the runner:
+    the two tsc --listFiles, 4.6 s and 4.5 s, by B6773 (3)'s leave
+    (under 60 s). Each alone, in the whole home tree, checked out to
+    each commit and back.
