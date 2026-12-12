@@ -1,0 +1,32 @@
+THE RUN TREE: /tmp/wtJ; its node_modules is a link to /tmp/wt26/node_modules
+   .bin/vitest: stands; it is a link to /tmp/wt26/node_modules/vitest/vitest.mjs (43 bytes); first line: #!/usr/bin/env node
+      the package: vitest 4.1.12; lines of that bin file: 2; with 'version': 0; with import or require: 1
+         2:import './dist/cli.js'
+   .bin/vite: stands; it is a link to /tmp/wt26/node_modules/vite/bin/vite.js (2995 bytes); first line: #!/usr/bin/env node
+      the package: vite 8.4.1; lines of that bin file: 90; with 'version': 0; with import or require: 5
+         2:import module from 'node:module'
+         3:import { performance } from 'node:perf_hooks'
+         5:if (!import.meta.url.includes('node_modules')) {
+npx: /usr/local/bin/npx -> /usr/local/lib/node_modules/npm/bin/npx-cli.js; npm's package there: 10.8.2; node: /usr/local/bin/node -> /usr/local/bin/node
+   npm's exec library: /usr/local/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js; its lines: 296; with localBin: 5; with cacache or 'cache': 10
+      12:const { fileExists, localFileExists } = require('./file-exists.js')
+      19:const binPaths = []
+      89:    localBin = resolve('./node_modules/.bin'),
+      115:    binPaths,
+      149:      // no bin entry in local packages or in tree, now we look for binPaths
+      150:      const dir = dirname(dirname(localBin))
+      151:      const localBinPath = await localFileExists(dir, args[0], '/')
+      152:      if (localBinPath) {
+WHERE npm WRITES, AS IT STANDS NOW: /home/user/.npm (94 MB)
+   _logs: 1 MB, 11 files, last changed Dec 11 11:32:00 PM
+   _npx: 93 MB, 2157 files, last changed Dec 8 6:34:15 PM
+   _prebuilds: 2 MB, 1 files, last changed Dec 4 1:09:56 PM
+   _update-notifier-last-checked: 0 MB, 1 files, last changed Dec 11 1:25:30 PM
+   _cacache stands: no. _logs: 11 files; the newest: 2026-12-12T06_21_47_752Z-debug-0.log (960 bytes)
+   npmrc files: home no; the run tree no
+   environment names with npm_config or NPM_CONFIG or NO_UPDATE_NOTIFIER: 0
+OTHER PLACES A NODE START MAY WRITE: /tmp/wtJ/node_modules/.vite stands: yes, 8 MB; /tmp/wtJ/node_modules/.vitest: no; NODE_COMPILE_CACHE set: no
+NOW: free disk on root 3615 MB, free memory 7166 MB
+No npx, npm, node, vitest, vite or browser started. No line changed. Nothing deleted. SECONDS: 1
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.

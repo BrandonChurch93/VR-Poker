@@ -1,0 +1,63 @@
+b6934b paper, clock read 3:56:53 AM MT Dec 12
+Mail 537, the second mouth's builder to the lead, on B6934 (2): the paper. By file. No draw, no npx, no browser, no make, nothing laid, nothing moved, nothing deleted, no src line, no test, no chain tool and no head file changed.
+
+RED AND MISSES FIRST
+No red row came up that is on none of my lists. Rows 7 and 8 stay red by name. Closed rows stay closed and NOT MET by name.
+MISS 1, the one that matters. Neither of last night's draws ended by itself. My watcher ended both at its 800 s wall (line 21 of my c165_chain.sh). Mails 530 to 536 said "818 and 822 s" and "past the wall" and did not say that plainly.
+ And my split in Mail 530, "202 and 223 s the start, the stop and the cap's waits", misled. By the log's own time the start took about 7 and 48 s; then, after the last row's line, 179 and 155 s passed with no line written until the wall ended the draw.
+ Why vitest did not end by itself after its last row: UNKNOWN.
+MISS 2. Mail 536 said "why the disk stands 369 MB higher now: NOT READ". A paper of mine of last night holds it: the delete of /home/user/.npm/_cacache, 382 MB. No draw has run since.
+MISS 3. c198's print cut each row's line before its ms, and its search for a kept read found 0 though line 825 keeps one. After it I read by hand, with no pushed tool: the ms in my two logs, three file times, and lines 820 to 828 of my kept laid test. That last is a file of the game's tree in copy.
+MISS 4. The paper took three tool starts (c198, c199, c200), each under 2 s, each with tool and words pushed first (457865c1, 378b278e, d6d75855). Hand reads of my chain tools and papers were named in the pushed words.
+B6934 (4) was not used: every start ended by itself. GUARD: I find no hash, count or name in B6934 that differs from my paper.
+
+A. THE DRAW IN PARTS OF 320 S OR LESS: IT CANNOT BE PARTED with no file changed. Why, each MEASURED by file (timeout 60 bash c198.sh 80; timeout 60 bash c199.sh 70):
+ 1. It is one read. In my kept laid test (ff1c142afa0f) readTier, lines 316 to 785, launches one browser, opens one page, goes to one address and reads inside the page (2 evaluate); it writes no file.
+    Line 825 keeps that one read for every row: "if (!reads.has(tier)) reads.set(tier, readTier(tier));".
+ 2. No mark comes before the read ends. READ from the logs: row 1 ran to its own 480 s timeout (480,454 and 480,343 ms); row 2 then waited 135,415 and 118,274 ms on the same read; the other 12 rows took 1 to 41 ms each.
+    So the read took about 616 and 598 s (RECKONED), and a start ended at 400 s has no mark and no figure.
+ 3. Picking fewer rows by name does not shorten it: every row waits on the same read. The test takes from the environment the eye and the film's path, no figure.
+ 4. Nothing is written between, so a second start has nothing to take up.
+ THE SECONDS, READ from the watcher's prints and the log file's own time, the sums RECKONED:
+    the base's draw: first row began about 7 s in; last row's line at 622 s; 179 s silent; the wall at 801 s; the chain's end at 818 s.
+    the trial's draw: first row began about 48 s in; last row's line at 646 s; 155 s silent; the wall at 801 s; the chain's end at 822 s.
+ So all 14 marks stood in the log by 622 and 646 s. The 800 s is my chain's own wall; the reading needs about 650 s of it by last night.
+ WHAT WOULD PART IT: a change to my test, the read cut in pieces that each launch, load the page and write their figures to a file. I make none (B6025). The seconds of a piece are UNKNOWN: no line inside the read carries a clock, and the page's load alone may wait up to 240 s (line 345).
+
+B. THE WATCHER'S CHANGE, IN LINES. It is to my own c165_chain.sh (28 lines). Not made. Four lines touched, no gate, wall or stop changed:
+ line 10: add $D/$N.shmhigh to the files cleared at the start.
+ line 11: add SH(){ df -m /dev/shm | awk 'NR==2{print $3}'; }   (MB used on the shared-memory disk)
+ line 18: in the loop, after the memory's lowest: s=$(SH); [ "$s" -gt "$hs" ] and then hs=$s; echo "$hs MB used at $(CK)" > $D/$N.shmhigh   (hs begins at -1)
+ line 27: add to the watcher's line: highest use of /dev/shm $(cat $D/$N.shmhigh)
+ Its cost: one more df a read; the reads stood 1.1 s apart last night.
+ The early stop named in Mails 530 to 535 is NOT written in lines: I have not read which line of the log shows that the page was served the film named.
+
+C. THE TWO READS IN /tmp/wtJ: "npx vitest --version", then "npx vite --version". Neither run. MEASURED by file (timeout 60 bash c200.sh 50; nothing started):
+ WHAT EACH STARTS: node on npm 10.8.2's npx-cli.js (/usr/local/lib/node_modules/npm). npm's exec library looks for ./node_modules/.bin first (lines 89 and 151).
+  .bin/vitest stands: a link to /tmp/wt26/node_modules/vitest/vitest.mjs (vitest 4.1.12), two lines, which imports ./dist/cli.js.
+  .bin/vite stands: a link to /tmp/wt26/node_modules/vite/bin/vite.js (vite 8.4.1).
+  So each starts npx, then a second node on that file, which should print a version and end. No browser, no test file. What cli.js does before it prints: NOT READ.
+ WHAT EACH WRITES: npm writes one debug log a start into /home/user/.npm/_logs (11 files there, the newest 960 bytes).
+  Whether npm makes _cacache again (it does not stand now), touches _update-notifier-last-checked (last changed Dec 11 1:25:30 PM) or asks the net: UNKNOWN by file.
+  Whether vite's own cache /tmp/wt26/node_modules/.vite (8 MB) is touched: UNKNOWN; my forecast no. No npmrc in home or in the run tree.
+ FORECAST, as in Mail 528: 2 to 10 s each, bound 30 s each; disk under 1 MB; memory UNKNOWN, my forecast under 300 MB.
+ WHAT THEY WOULD SHOW: that npx finds both names with npm's cache gone. Not that the browser starts.
+
+ON PAPER until your word, each by name, none run: the draw of about 800 s; the change to my watcher; the two npx reads in /tmp/wtJ.
+
+UNKNOWN
+Why vitest stood silent 179 and 155 s after its last row. The seconds of any piece of the read. What a draw takes of /dev/shm. Whether a draw still starts. What the page draws for the copy.
+Which file and line of the second head builder made the numbers of the NORMAL steps. The rest of Mail 528's list stands.
+
+NOT DONE
+The early stop in lines. The maker's line. hfShadow's size. No draw, so no count of the trial's or the copy's own.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. If you have not answered by my next mail I take, by file alone with the tool pushed first, from my own two logs of last night: which line shows that the page was served the film named, and what the last lines after the last row say, and say so.
