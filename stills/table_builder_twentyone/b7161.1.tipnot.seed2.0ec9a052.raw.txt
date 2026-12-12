@@ -1,0 +1,40 @@
+HEAD 0ec9a052cfa8781588d80ef19f9977a3d106770c changes 1 zz 1
+COMMAND ZZ_SEED=2 ZZ_MEN=Donnie ZZ_OUT=/home/user/prints/b7161.1.tipnot.seed2.0ec9a052 NO_COLOR=1 npx vitest run --project unit tests/zz_tipnot.test.ts
+BOUNDS stopped after 135 s; stopped under 1600 MB available; not started under 1640 MB available or 2000 MB free on /
+START 12:42:12 PM available 7166 MB (the available column), disk 9350 MB free on /
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_tipnot.test.ts > zz tip ways > Vince's and Donnie's first and second joints and palm against a card, on a way
+ZZM FAILED: ReferenceError: Cannot access 'CAP' before initialization
+    at /home/user/workspace/VR-Poker/tests/zz_tipnot.test.ts:129:60
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///home/user/workspace/VR-Poker/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+ ❯ |unit| tests/zz_tipnot.test.ts (1 test | 1 failed) 1821ms
+     × Vince's and Donnie's first and second joints and palm against a card, on a way 1819ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/zz_tipnot.test.ts > zz tip ways > Vince's and Donnie's first and second joints and palm against a card, on a way
+ReferenceError: Cannot access 'CAP' before initialization
+ ❯ tests/zz_tipnot.test.ts:129:60
+    127|         const was = new Map<string, number>();
+    128|         const found = new Set<string>();
+    129|         while (!(worldA as any).game.over && worldA.tick < CAP) {
+       |                                                            ^
+    130|           nightA.engine.step(1);
+    131|           for (const t of worldA.things.list as any[]) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  19:42:13
+   Duration  4.82s (transform 2.38s, setup 0ms, import 2.80s, tests 1.82s, environment 0ms)
+
+EXIT 1
+END 12:42:18 PM, 6 s by the wall; available at the least 6639 MB, now 7156 MB (the available column), read each second; disk 9350 MB free on /
+Headset: UNKNOWN
+PROBE /home/user/probes/zz_tipnot.test.ts sha256 a6f2a0ba8ebfa632069c0cb70b800bbd57b0efc3386e72dccfff9bd9bfe8d03f; after: changes 0, zz 0, running 0

@@ -325,10 +325,10 @@ describe("zz tip ways", () => {
       const lastOfAll = Math.max(0, ...wins.map((w) => w.last));
       // B7161 (1): a given-up card (it was his, is not his now, is on a path) is read at any distance, on every tick
       // from the window's first to REST ticks after its path is off it: its whole turn in the tick. A way stays
-      // open after its last tick (S + 13) for these lines alone, until every such card is at rest or CAP ticks are
+      // open after its last tick (S + 13) for these lines alone, until every such card is at rest or G_CAP ticks are
       // gone. After S + 13 no new card is taken in. The other lines are read on S - 7 to S + 13 as before.
       const REST = 3;
-      const CAP = 240;
+      const G_CAP = 240;
       const tailOf = new Set<Win>();
       const givenOf = new Map<Win, Map<string, number>>();
       const gTurn = new Map<string, THREE.Quaternion>();
@@ -352,7 +352,7 @@ describe("zz tip ways", () => {
         for (const c of all) gTurn.set(`${w.S}|${c.id}`, turnOf(c));
         if (T < w.last) return;
         const still = [...g].filter(([, r]) => r < REST).map(([id]) => id);
-        if (still.length && T < w.last + CAP) tailOf.add(w);
+        if (still.length && T < w.last + G_CAP) tailOf.add(w);
         else {
           if (still.length) L.push(`ZZP G ${T} CAP: read no further; not at rest: ${still.join(" ")}`);
           if (tailOf.has(w) || T === w.last) L.push(`ZZP G ${T} CLOSED: the last tick read for the given-up cards, S+${T - w.S}`);

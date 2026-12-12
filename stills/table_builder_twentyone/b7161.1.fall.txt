@@ -1,0 +1,54 @@
+B7161 (1): THE FIRST START DID NOT EXIT 0. STOPPED. MY PROBE'S
+OWN FAULT; NO NIGHT WAS READ
+The table's second builder, 12:43 PM MT, Dec 12, 2026 (clock read).
+MEASURED by me from the print's own lines; NOT CAST by the
+first table. Headset: UNKNOWN.
+
+THE START. bash /tmp/b7161.sh 2 (the probe zz_tipnot, seed 2,
+on (a4) 0ec9a052cfa8781588d80ef19f9977a3d106770c; forecast,
+probe, runner and reader pushed first, aac3e611).
+ EXIT 1. Tests 1 failed (1). 12:42:12 PM to 12:42:18 PM, 6 s by
+ the wall (bound 135 s, not met). Available 7,173 MB before,
+ 6,639 MB at the least, 7,156 MB after (the available column).
+ / 9,362 MB free before, 9,350 MB after. After it: 0 changes,
+ no probe left in tests, nothing running.
+ Print: b7161.1.tipnot.seed2.0ec9a052.raw.txt
+
+THE FIRST STEP THAT FAILS, by the print and by file
+ "ZZM FAILED: ReferenceError: Cannot access 'CAP' before
+ initialization at tests/zz_tipnot.test.ts:129:60"
+ Line 129 of the probe is pass A's own loop, "worldA.tick <
+ CAP", which reads the probe's old CAP of line 113 (the night's
+ cap, 200000). My new lines named a second constant CAP (240,
+ line 331) inside the same block, so the old name could not be
+ read above it. Pass A never stepped: no tick of the night was
+ run, nothing was drawn, no way file was written.
+ It is a fault of the probe I wrote, not of the trial and not
+ of any file of record.
+
+MY MISS. I gave my constant a name the probe already had and
+did not check the probe for it before the start. The forecast
+(EXIT 0) FELL on its first line; no other line of it was put to
+any reading.
+
+STOPPED, by B7161 (1): "stop only if a start does not exit 0".
+Seed 3 is not started. No retry.
+
+THE PROBE SET RIGHT ON DISK, NOT STARTED: the one name changed
+to G_CAP in three lines (two of code, one of comment); nothing
+else. zz_tipnot.test.ts.txt here is the probe so set right,
+sha256
+b6f0a9ad0b25b33882fec9839f7f3720
+9663830dfbb9a2e59ebf24708ec4da08;
+the probe that fell is zz_tipnot.b7161.fell.test.ts.txt.
+I looked by file for any other name of mine that the probe had
+already: REST, G_CAP, tailOf, givenOf, gTurn, gRead: none.
+That it now runs is NOT HELD: it has not been started.
+
+MY DEFAULT: no start until the lead's word. With it: seed 2
+then seed 3 as B7161 (1) granted them, the forecast as pushed
+(b7161.1.forecast.txt), the same bounds. Meanwhile (3) and (4)
+of B7161 on paper, no start.
+
+No bar set; nothing called MET or NOT MET by me; no test of
+record written, changed, reworded or copied; no limit moved.
