@@ -1,0 +1,9 @@
+B6622-p night 14 (rough, stepped) on d13ae142 EXIT 0, 14 s, lines 11, disk before 1557 low 1543 | status 0 disk 1557 5:33:05 PM
+B6622-p night 27 (rough, stepped) on d13ae142 EXIT 0, 13 s, lines 11, disk before 1557 low 1543 | status 0 disk 1557 5:33:18 PM
+B6622-p DONE, tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1557 5:33:19 PM
+B6622-d START on d13ae142f0b325be609ca707d06838cde1f95a18 | status 1 disk 1557 5:33:52 PM
+B6622-d rough night 14 EXIT 0, 47 s, disk before 1557 low 1555 | status 1 disk 1557 5:34:39 PM
+B6622-d DONE tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1557 5:34:40 PM
+B6622-p night 14 (rough, stepped false) on d13ae142 EXIT 0, 15 s, lines 11, disk before 1557 low 1543 | status 0 disk 1557 5:36:32 PM
+B6622-p night 27 (rough, stepped false) on d13ae142 EXIT 0, 14 s, lines 11, disk before 1557 low 1543 | status 0 disk 1557 5:36:46 PM
+B6622-p DONE, tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1557 5:36:46 PM

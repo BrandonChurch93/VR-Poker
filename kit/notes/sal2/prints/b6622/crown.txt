@@ -1,0 +1,11 @@
+C grid points on the head's mesh 229 (y 310..470, x 570..720); the crown's points (y under 400) 114
+C as it stands: crown's lightness mean 167.7, spread 52.7, least 9, most 218; points over 230: 0 of 114 (0.0 per cent); over 250: 0; mean colour (217, 158, 128); the whole picture's mean lightness 102.2
+C the lamp out: crown's lightness mean 80.6, spread 57.9, least 1, most 168; points over 230: 0 of 114 (0.0 per cent); over 250: 0; mean colour (122, 71, 50); the whole picture's mean lightness 71.3
+C flat part colours: crown's lightness mean 168.6, spread 36.8, least 37, most 184; points over 230: 0 of 114 (0.0 per cent); over 250: 0; mean colour (213, 151, 141); the whole picture's mean lightness 139.4
+/dev/shm/b6622/p/print.b6622-4.crown.n14.png (1392, 514)
+C2 the head's points y 400 to 470 (the brow band), 115 points, asis: mean 168.9, spread 49.1, least 11, most 229, over 200: 40, over 230: 0
+C2 the head's points y 400 to 470 (the brow band), 115 points, lampout: mean 116.9, spread 38.1, least 3, most 165, over 200: 0, over 230: 0
+C2 the head's points y 400 to 470 (the brow band), 115 points, flat: mean 163.3, spread 26.3, least 43, most 194, over 200: 0, over 230: 0
+C2 the head's points y 310 to 390 (the crown), 114 points, asis: mean 167.7, spread 52.7, least 9, most 218, over 200: 41, over 230: 0
+C2 the head's points y 310 to 390 (the crown), 114 points, lampout: mean 80.6, spread 57.9, least 1, most 168, over 200: 0, over 230: 0
+C2 the head's points y 310 to 390 (the crown), 114 points, flat: mean 168.6, spread 36.8, least 37, most 184, over 200: 0, over 230: 0

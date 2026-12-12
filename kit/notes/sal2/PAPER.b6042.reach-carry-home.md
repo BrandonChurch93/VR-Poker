@@ -4443,6 +4443,86 @@ What stands in the cells, both rows, both nights, by eye, no mm: at -8, -4, 0 hi
 between the cells: UNKNOWN. I say nothing of the look.
 
 
+## 58. B6622: THE HEAD'S PITCH ABOUT THE KEYS' FIRST TICK BY UNIT PRINT; THE PALE TOP OF HIS HEAD AT AGE +8 BY THREE ROUGH DRAWS (written Dec 11, 2026, 5:38 PM MT)
+
+Rulings of B6622 (STATED, the lead): the film row stands for ten drawn ticks a page and no more; no further film page without the lead's word;
+root: stop under 1,000 MB; mend nothing. No src line, no build, nothing offered, nothing laid.
+
+### 58.0 Misses first
+
+1. Forecast (3) line 2 FELL: I wrote the head goes up 15 to 45 deg at age +4 and down 25 to 60 deg at age +8. MEASURED: 0.00 and 0.13 deg at
+   age +4; 11.94 and 11.80 deg down at age +8.
+2. Forecast (3) line 3 FELL: I guessed the clip's own neck and head carry it. MEASURED: they carry 0.00 to 0.03 deg; the trunk under the neck
+   carries it (the keys' lean).
+3. TAKEN BACK from 57.2, 57.5 and my mails of 4:40, 5:13 and 5:25 PM: "at +4 his face is toward the seat". It was by eye. By the unit print
+   the head bone's fall stands at 30.00 deg (night 14) and 29.86 to 29.99 deg (night 27) on every tick from age 0 to age +7. What makes the
+   cell at +4 read otherwise than the cell at 0: UNKNOWN (the trunk leans 7.96 deg and carries the head forward and down; shapes and eyes not read).
+4. Forecast (4) line 2 FELL: the crown's points (the head's grid points above y 400) have a mean lightness of 167.7, none over 230 (most
+   218); I wrote over 190 and a quarter over 230. My "crown" was set before the picture: the pale net stands across y 380 to 466, half of it
+   under my line. The two bands in 58.2 were added after the pictures were seen and are no forecast.
+5. Forecast (4) line 4 FELL by its number: the flat draw's spread is 36.8 against 52.7 (0.70 of it; I wrote under half).
+6. The lamp-out draw put out TWO lights (both carry "lamp" in the name): the spot "world.light.lamp" and the hemisphere
+   "world.light.lamp-bounce". Which of the two carries the pale net: UNKNOWN.
+7. One shader error stands in the page's log of the three draws ("THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false"); the strip
+   pages' logs have none. Which draw: UNKNOWN; the flat draw's swapped materials are the likely place; a part may be missing from the flat cut.
+
+### 58.1 (3) The head's pitch (MEASURED, unit, no draw: /dev/shm/b6262/b6622.p.sh, scratch zz.b6622.p, d13ae142 + keysend.ts of 7ed25e2f, rough; stepped true 14 s and 13 s; the room's way, stepped false, 15 s and 14 s; forecasts 2708bf4e and bdbd4f2a first; low 1,543 MB)
+
+The head bone's fall under his own level (his frame: body.root; the bone's own z axis is its forward), deg, down positive:
+| night | age 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | largest change in one tick |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 14 | 30.00 | 30.00 | 30.00 | 30.00 | 30.00 | 30.00 | 30.00 | 30.00 | 42.00 | 11.94 deg down at age +8 |
+| 27 | 29.86 | 29.86 | 29.86 | 29.86 | 29.99 | 29.99 | 29.99 | 29.99 | 41.66 | 11.80 deg down at age +8 |
+The stepped man and the room's way read the same to 0.01 deg on every tick. On the ticks between whole steps: 0.00 deg.
+The change in one tick, by parts (pitch, deg):
+| night | age | the head | the face's head pitch (faceAt) | the trunk under the neck | the clip's own neck and head | the face's pitch after |
+|---|---|---|---|---|---|---|
+| 14 | 0 | 0.00 | +0.27 | -0.26 | 0.00 | 8.27 |
+| 14 | +4 | 0.00 | -7.98 | +7.96 | 0.03 | 0.28 |
+| 14 | +8 | +11.94 | -0.28 | +12.22 | 0.00 | 0.00 |
+| 27 | 0 | 0.00 | +0.26 | -0.27 | 0.00 | 8.34 |
+| 27 | +4 | +0.13 | -7.86 | +7.99 | 0.01 | 0.48 |
+| 27 | +8 | +11.80 | -0.48 | +12.27 | 0.00 | 0.00 |
+His body's clip through these ticks: HOLD sal.action.idle-at-the-table.1 step 0 (the keys' part is the plan on top, not a clip).
+
+WHAT DRIVES IT, BY FILE. (1) The trunk: the keys' lean. src/scenes/sal/built/keys.ts line 117 (leanRad: need * armWeight; the take-off's own
+sum, line 113), taken at man.ts:2011 (leanRad = Math.max(leanRad, keysPlan.leanRad)) and laid at man.ts:2015 (serveRig.applyLean, serve.ts),
+on whole steps: 7.96 deg at age +4, 12.22 deg at age +8 on night 14. (2) The head's cap: src/faces/face.ts lines 240 to 262 (the quality
+team's folder, not mine): the whole downward pitch (his body's pose and the face's own) is held to 30.0 deg by cutting the face's own pitch,
+and line 261 (Math.max(0, maxDown)) cuts it to 0 and no lower. At age +4 the face still had 8.27 deg to give and gave 7.98: the head stands.
+At age +8 it had 0.28 deg left: 11.94 of the trunk's 12.22 deg go to the head, which then stands 12.00 deg past the cap. The face's pitch is
+laid on the head bone and the neck by applyBody (src/faces/body.ts lines 100 to 113, neckShare 0.4).
+
+### 58.2 (4) The pale top of his head at age +8, night 14, tick 29,480 (MEASURED in the page, rough, three draws: /dev/shm/b6262/b6622.d.sh, /dev/shm/b6622/draw5.mjs, 47 s, EXIT 0, low 1,555 MB; forecast 2708bf4e first)
+
+Draw 1 is the strip's cell: the hold's px 553.2, 578.1 (the strip: 553, 578), stepped straight to the tick.
+The picture: kit/notes/sal2/prints/b6622/print.b6622-4.crown.n14.png (three cuts: as it stands, the lamp out, flat part colours).
+Lightness (mean of R, G, B, 0 to 255) at the 10 px grid's points whose ray from the eye meets the head's mesh:
+| band | draw | points | mean | spread | most | over 200 | over 230 |
+|---|---|---|---|---|---|---|---|
+| y 310 to 390 (forecast's crown) | as it stands | 114 | 167.7 | 52.7 | 218 | 41 | 0 |
+| y 310 to 390 | the lamp out | 114 | 80.6 | 57.9 | 168 | 0 | 0 |
+| y 310 to 390 | flat part colours | 114 | 168.6 | 36.8 | 184 | 0 | 0 |
+| y 400 to 470 (added after) | as it stands | 115 | 168.9 | 49.1 | 229 | 40 | 0 |
+| y 400 to 470 | the lamp out | 115 | 116.9 | 38.1 | 165 | 0 | 0 |
+| y 400 to 470 | flat part colours | 115 | 163.3 | 26.3 | 194 | 0 | 0 |
+The grid ends at x 720 and y 470; the head's mesh goes on past both.
+What stands in the three cuts, by eye, no mm: as it stands, the top of his head above the brows draws pale with a net of darker lines; with the
+lamp out the pale net does not stand there; in flat part colours the top of his head is one even colour with no net. I say nothing of the look.
+READ, no draw: the mesh on those points is "head" under sal_head_mount (the head's file), material "clay_head.002", MeshStandardMaterial:
+colour map sal_mended_albedo_rough 1024 x 1024, a normal map, a roughness map, roughness 1, metalness 1, vertex colours, 70 shapes.
+Lights: spot "world.light.lamp" 4.107 at 0, 1610, 0 mm, 887 mm from his head bone, the one light that casts a shadow; hemisphere
+"world.light.lamp-bounce" 1.176; spots man-top-sal 6.2 (1,581 mm) and man-fill-sal 1.88 (893 mm); hemisphere fill 1.5; point neon 11.94
+(2,678 mm). The renderer: tone map 0 (none), exposure 1, sRGB, three 185; no scene environment.
+SO: the pale net is not in the head's colour map (flat: no point over 200) and goes with the lamp's two lights (lamp out: no point over 200,
+the crown's mean down 52 per cent). It is the lamp's light on the head's lit material at this pose. Which of the normal map, the roughness
+map or the metalness of 1 makes the net: UNKNOWN (not drawn; it would take a fourth draw).
+WHOSE, by the kit's list (kit/05-ARCHITECTURE.md lines 22 to 48): the lamp is built in src/world/lights.ts:907 ("shared look: materials, light
+groups": the quality team); the head and its material are the head's file's ("materials ... the head and its face shapes",
+pipeline/blender/look/: the quality team; it ships under public/assets/men). Neither is Sal's scene's. What is Sal's scene's: the pose that
+turns the top of his head 42.00 deg down under the lamp at this tick, the keys' lean (keys.ts line 117; 58.1). I mend nothing.
+
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -4674,3 +4754,5 @@ ticks between, and whether they stand on the branch of record or on today's join
 ADDED Dec 11 (section 57, B6568): B1 stands as written, NOT MET by its letter on nights 14 and 27, not reworded, not closed; sentence E a row of its own beside it, MET by print on rough and no more (STATED, the lead). The strip from the seat: rough drawn on nights 14 and 27, the page's mm the unit's to the decimal; FILM NOT DRAWN. No longer UNKNOWN: the film tier of the whole steps in the unit print (0 lines differ from rough on twelve nights). The chest's 26.6 mm: man.ts:2355, the look's yaw of the shoulders laid on the chest, paced in src/faces/live.ts (not my file). The giving hand on a top up: touch +34 and let go +52 by a fixed 52 at handsteps.ts line 291, so by file; the sum in 57.4. UNKNOWN: night 16's 4.8 and 4.3 mm until read; the head's mm between the strip's cells; whether the table's 60 mm a tick binds a carried thing.
 
 ADDED Dec 11 (section 57.5, B6568 (3a), B6612): the strip's film row is drawn on nights 14 and 27 by ten draws a page; its mm and px are the rough's to the decimal. Film at 22 draws a page was killed at 900 s; the limit was not raised. The ticks between are not drawn on film. No src line, no build, nothing offered, nothing laid.
+
+ADDED Dec 11 (section 58, B6622): the head bone's fall stands at 30.00 deg on ages 0 to 7 and 42.00 deg at age +8 (night 14; 29.86 to 29.99 and 41.66 on night 27); the largest change in one tick is 11.94 and 11.80 deg down at age +8, carried by the trunk's lean for the keys (keys.ts line 117, man.ts:2011, 2015) once the face's cap (src/faces/face.ts lines 240 to 262, not my file) has no pitch left to give. TAKEN BACK: 'at +4 his face is toward the seat' (by eye; the head's pitch does not change at +4). The pale net on the top of his head at age +8 goes with the lamp's two lights and is not in the head's colour map; by the kit's list the lamp (src/world/lights.ts) and the head's material are the quality team's. UNKNOWN: which of the lamp's two lights; which of the normal map, roughness map or metalness; what makes the +4 cell read otherwise than the cell at 0; which draw the page's one shader error belongs to. Nothing mended; no src line.
