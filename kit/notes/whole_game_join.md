@@ -7371,3 +7371,10 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Third reader (STATED, low, 9:03 AM): browser whole on 07307998: 11 of 83 files ended, failed rows 9, the same 9; no red since 8:34 AM. Nothing asked.
 - Forecast: kit/notes/whole_game_join_tools/b6986/forecast.md; script seq36.sh. Time 14,850 s, bound 22,275 s; root's low about 1,668 MB; rows 728 files, 6,329 rows, 25 failed (24 named and the clip row's disk ask).
 - MEASURED watch reads 9:00:31, 9:03:51, 9:07:16, 9:10:32, 9:13:47 AM (`git ls-remote origin agent/whole-game-upper agent/whole-game-upper-unread-2`, 2 lines each): agent/whole-game-upper 0743e0b4; the unread line 07307998. NOT LAID. Root 1,742 MB each.
+
+### The unit whole on Z133 07307998 runs; (1873) sent (clock read 9:29:58 AM MT Dec 12; root free 1,724 MB)
+- seq36.sh begun 9:16:00 AM (forecast pushed first at 005de3542e030a9ee948f0fa275ccd78ba0040b3); the standing tree at Z133 with Z133's dist; the tip's dist at /dev/shm/b6986/dist_KEEP. (1873) after a clock read of 9:16:08 AM: the start is off; the four lines of B7046 (2); my miss ("about 20 s after a push" was 6 s).
+- MEASURED at 9:29:48 AM (a grep of /dev/shm/b6986/unit_whole.log, 1 file): 9 files of 728 printed; 7 with failed rows; 13 failed rows: tests/pipeline.mouth.bytes 2, tests/scene.sal.idle-sipcut 4, tests/tools.media 1 (the clip row), tests/scene.donnie.mouth-inside 1, tests/scene.sal.lip-rim 1, tests/head.sal-b4038-laugh-lower-row 2, tests/scene.sal.rough-lid-dots-and-crease 2. All seven files are on my 0743e0b4 paper as red with these counts. tests/faces.head.vince (10 on the list) and tests/men.pacestep (2) not yet printed. Then tests/men.headdrawn, tests/men.moneyhand (15 of 15, 474.0 s) green.
+- Root: 1,742 MB before; 1,737 at 9:16; 1,734 at 9:19; 1,724 at 9:23, 9:26, 9:29 AM. Forecast low about 1,668 MB.
+- MEASURED watch reads 9:19:45, 9:23:17, 9:26:33, 9:29:48 AM (`git ls-remote origin agent/whole-game-upper agent/whole-game-upper-unread-2`, 2 lines each): agent/whole-game-upper 0743e0b4; the unread line 07307998. NOT LAID.
+- This push is beside the unit whole.
