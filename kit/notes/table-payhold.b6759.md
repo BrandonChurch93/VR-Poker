@@ -1440,16 +1440,61 @@ If a line falls it is said as fallen with its number; no cause beyond the print.
   - The 683 lines "ZZW" are the same as my 2:27 AM print of this span on 37c5b713, 0 lines differ (HOLDS).
   - "HELD MORE" (the men's builder's scratch lines): 4, one a stack, each "more 0 (the slice's late 4, the
     giver's 4)". STATED by his print; not read further.
-- SECOND ROAD (awk over the raw lines, not the reader): the same largest step, rides lines, least and most
-  wrist distance, hidden lines and first tick off where it lay.
+- SECOND ROAD (awk over the raw lines, not the reader). SET RIGHT at 3:11 AM: I wrote "the same" here before I
+  had read its print; the first awk named the wrong fields for three of its five numbers (no wrist number, 562
+  for hidden). Named rightly and reread: largest step 54.5 at 38,952, first tick off 38,932, 100 riding lines,
+  least 130.4 at 38,928 (Donnie.19), most 167.7 at 38,952 (Donnie.16), hidden 0. The same as the reader.
 - Nothing is called MET by this. No cause is named.
 
 ### 35.3 (2): FORECAST of the two other reads, pushed before each start
 - Vince's ante: seed 1987, Vince, ticks 68,305 to 68,425 (game's tick 68,312; giver's touch 68,356). Forecast
-  exit 0, 95 s, bound 118 s (9 in 10). (a) first tick off where it lay 68,360, the step after the touch as on
+  exit 0, 95 s, bound 118 s (9 in 10; my 2:46 AM paper said 119, and 1.25 times 95 is 118.75). (a) first tick off where it lay 68,360, the step after the touch as on
   Donnie's (7 in 10); (b) largest drawn step at or under 60 mm (6 in 10); (d) hidden on 0 ticks (7 in 10);
   "ZZW" lines the same as my print of 2:29 AM (9 in 10). NOT forecast: (c), and how many stacks.
 - Vince's call: seed 1987, Vince, ticks 93,670 to 93,790 (game's tick 93,679, 2 stacks; giver's touch 93,724).
   Forecast exit 0, 127 s, bound 158 s (9 in 10). (a) 93,728 (7 in 10); (b) at or under 60 mm (6 in 10); (d)
   hidden on 0 ticks (7 in 10); "ZZW" lines the same as my print of 2:31 AM (9 in 10). NOT forecast: (c).
 - If one reads otherwise than its forecast: said first with its number, that line of work stops, and I mail.
+
+### 35.4 (2): Vince's ante, MEASURED on 37c5b713 (print kit/notes/b6759/f.37c5b713.s1987.Vince.ante.txt)
+- Start 3:10:56 AM, exit 0, 1 passed of 1, 100.6 s against 95 forecast and the bound 118; ended by itself.
+  Changes: the one untracked probe; status 0 after. Root 1,857 MB before and after.
+- One stack, Vince.20: stands 68,345 to 68,355, rides 68,356 to 68,380 (25 ticks), goes alone 68,381 to 68,394.
+  (a) first tick off where it lay 68,360 (forecast: HOLDS). (b) largest drawn step 52.4 mm on 68,380, the last
+  tick it rides; 0 over 60 mm (HOLDS). (c) wrist to stack while it rides 160.0 mm at the least (68,364), 178.4
+  at the most (68,380). (d) hidden on 0 ticks (HOLDS). Drawn off its world place on 49 ticks, 68,346 to
+  68,394, the most 410.1 mm. "ZZW": 0 of 202 lines differ from my 2:29 AM print (HOLDS). "HELD MORE": 1 line,
+  "more 0 (the slice's late 2, the giver's 2)". Second road by awk: the same.
+
+### 35.5 (2): Vince's call, MEASURED on 37c5b713 (print kit/notes/b6759/f.37c5b713.s1987.Vince.call.txt)
+- Start 3:12:50 AM, exit 0, 1 passed of 1, 132.9 s against 127 forecast and the bound 158; ended by itself.
+  Changes: the one untracked probe; status 0 after. Root 1,857 MB before and after.
+- Two stacks, Vince.22 and Vince.40: each stands 93,712 to 93,723, rides 93,724 to 93,756 (33 ticks), goes alone
+  93,757 to 93,772 / 93,764. (a) first tick off where it lay 93,728 on both (HOLDS). (b) largest drawn step
+  51.3 and 55.7 mm on 93,756, the last tick it rides; 0 over 60 mm (HOLDS). (c) wrist to stack while it rides
+  160.1 and 168.8 mm at the least (93,736), 178.5 and 197.0 at the most (93,756). (d) hidden on 0 ticks (HOLDS).
+  Drawn off its world place on 60 and 49 ticks, 93,713 to 93,772, the most 470.5 mm. "ZZW": 0 of 279 lines
+  differ from my 2:31 AM print (HOLDS). "HELD MORE": 2 lines, "more 0 (the slice's late 1, the giver's 1)".
+  Second road by awk: the same.
+
+### 35.6 (3): THE PAPER. The three held payments of seed 1987 as drawn on scratch 37c5b713
+| payment (game's tick) | stacks | giver's touch | first tick off the pile: my sum of 34.4 / MEASURED | rides | largest drawn step against 60 mm | least wrist to stack riding | hidden |
+|---|---|---|---|---|---|---|---|
+| Donnie's call (38,868) | 4 | 38,928 | 38,928 / 38,932 | 25 ticks, to 38,952 | 54.5 mm, tick 38,952 | 130.4 mm, tick 38,928 | 0 of 4 |
+| Vince's ante (68,312) | 1 | 68,356 | 68,356 / 68,360 | 25 ticks, to 68,380 | 52.4 mm, tick 68,380 | 160.0 mm, tick 68,364 | 0 of 1 |
+| Vince's call (93,679) | 2 | 93,724 | 93,724 / 93,728 | 33 ticks, to 93,756 | 55.7 mm, tick 93,756 | 160.1 mm, tick 93,736 | 0 of 2 |
+- Against my sum: the drawn place leaves the pile 4 ticks after the tick my sum of 34.4 named, on all 7 stacks
+  (the sum named the touch itself; the first drawn step is the next step of his clip, 15 steps a second).
+- Against 60 mm: 0 drawn steps over 60 mm on the 7 stacks; the most 55.7 mm (Vince.40). On each of the 7 the
+  largest step is on the last tick it rides, and the step after it, the first it goes alone, is 43.6 to 48.1 mm.
+- The drawn wrist (bone hand_R) is 130.4 to 197.0 mm from a stack on every tick it rides (191 riding lines: 100 of
+  Donnie's 4, 25 and 66 of Vince's 3). MEASURED as a distance of the bone to the stack's place; what part of the hand is
+  at the stack is NOT READ (no finger's place is read by the probe).
+- Hidden: no stack on any tick (562, 81 and 158 lines).
+- Each stack is drawn off its world place on 49 to 63 ticks, the last of them the last tick it goes alone as
+  drawn; the most 496.0 mm (Donnie.16). The first such tick is 1 to 10 ticks after its first line in the print.
+- The wrist's lines of the three spans equal my prints of 2:27 to 2:31 AM to the letter (683, 202, 279).
+- Seconds: 59.0, 100.6, 132.9 against 54, 95, 127 forecast; each under its bound; none ended from outside.
+- NOT READ: the same on 058b0574 (stays on paper by B6917 (3)); a finger or pad point at the stack; seeds 2 and
+  3; the men's builder's lift trial (his file; nothing of his fetched but 37c5b713).
+- Nothing is called MET by this paper. Nothing is named, offered or laid. No cause is named.
