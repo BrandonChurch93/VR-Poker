@@ -5315,3 +5315,20 @@ Guesses (the kind that falls most; see the tally's note to come):
   further-off count rise, in either end.
 - SH5: the five worst by degrees in each end all stand at points
   among the 38 named.
+
+### B6685 (5): what kind of forecast falls most (7:39 PM MT; a read with no forecast)
+
+By a line of my own, NOT a committed reader, on this paper's own
+lines (it pairs a line "- ID FELL" or "- ID HELD" with the forecast
+line "- ID: ..." above it, and sorts the forecast's words into
+kinds): it pairs 39 of the 92 fallen cells (the older lines of this
+paper are not written so, and are not paired). Of the 39: 28 are a
+BOUND ON A COUNT OR A SHARE I HAD NOT YET READ ("under 40 points",
+"20 to 60 in 100"); 8 say WHICH, ALL or NONE ("jawOpen among the
+first three", "no shape leaves"); 1 is a check against a record of
+mine; 2 other. Of the 20 held cells it pairs, 15 are such bounds.
+So, as far as paired: a bound guessed on a thing not yet read falls
+most; twice today (FW, and the cause written at wrong word 57) the
+fall was a CAUSE I supposed before reading it. What I do from here:
+write a check against a record where one can be made, say of a guess
+that it is a guess, and suppose no cause in a forecast.
