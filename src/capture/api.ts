@@ -486,10 +486,47 @@ export const createStage = (o: StageOptions) => {
       let liveFence: WebGLSync | null = null;
       const fenceGate = createFenceGate();
       let lastLiveDrawEnd: number | null = null;
+      // B6806 (2) scratch trial (Beforeunload Draw Hold): enter no new draw once beforeunload fires,
+      // and resume drawing with before = null if the leave is called off and the page stays shown.
+      let leaving = false;
+      let leaveResumeTimer: ReturnType<typeof setTimeout> | null = null;
+      const clearLeave = () => {
+        if (leaveResumeTimer !== null) {
+          clearTimeout(leaveResumeTimer);
+          leaveResumeTimer = null;
+        }
+        if (leaving) {
+          leaving = false;
+          before = null;
+        }
+      };
+      window.addEventListener("beforeunload", () => {
+        leaving = true;
+        if (leaveResumeTimer !== null) clearTimeout(leaveResumeTimer);
+        leaveResumeTimer = setTimeout(() => {
+          leaveResumeTimer = null;
+          if (leaving && document.visibilityState === "visible") {
+            leaving = false;
+            before = null;
+          }
+        }, 1000);
+      });
+      window.addEventListener("pagehide", () => {
+        if (leaveResumeTimer !== null) {
+          clearTimeout(leaveResumeTimer);
+          leaveResumeTimer = null;
+        }
+      });
+      window.addEventListener("pageshow", clearLeave);
+      window.addEventListener("focus", clearLeave);
+      window.addEventListener("pointerdown", clearLeave);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") clearLeave();
+      });
       // One loop for the page and for a headset session: the renderer calls it from the window's frames, and
       // from the session's own frames (with the session's frame) while a session runs.
       const loop = (ms: number, xrFrame?: unknown) => {
-        if (firstDrawFailed) return;
+        if (firstDrawFailed || leaving) return;
         // M45: while the WebGL context is lost the night holds. No tick is stepped, nothing is drawn, and the
         // frame is not handed to the session; the time that passes is not caught up at the restore.
         if (contextHold.lost() || compiling) {
