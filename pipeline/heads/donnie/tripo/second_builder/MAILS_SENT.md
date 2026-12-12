@@ -1503,3 +1503,14 @@ Why: NOT READ. Nothing MET.
 By pgrep nothing runs. I stop here until your ruling; no mail promised.
 
 SENT 3:04 PM MT Dec 12: the ONE end mail on B7232 (high priority, delivered; 147 words; no picture).
+
+## Mail for B7243, words committed before sending (148 words by wc -w; three sheets attached from /dev/shm, not committed)
+
+B7243 answered, items 274, 275. Clock 3:27 PM MT; root free 2218 MB.
+MISSES FIRST. AT REST: NOT DONE, no such still held on the page's pair; sheet C shows a trial head, not measured. No spoken face is approved: rest view used. Laugh seen side-on: widths not compared. Tool changed after the rule was pushed. Forecasts G2, G3 fell.
+NOT NONE SEEN. Worst first, film, 1920x1080:
+1. Face drawn wide, spoken tick 71, columns 1603-1861, rows 326-336: +81.3 px across the cheeks. The FRAME'S: he sits 45.8 degrees off its middle. Turned by file to face him: +22.0.
+2. Deep red, cheek at frame's right, box 1745,1870,325,400: 3,142 px against 152.
+3. Dark line under the jaw, laugh, columns 1645-1720, rows 462-488: 76 px wide.
+Guard: no difference found. Why: NOT READ. Nothing MET.
+By pgrep nothing runs. I stop here until your ruling; no mail promised.
