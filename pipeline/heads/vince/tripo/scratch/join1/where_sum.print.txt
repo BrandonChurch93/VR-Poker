@@ -1,0 +1,23 @@
+capped: root 2181 MB, /dev/shm 3454 MB, memory 6675 MB free, 11:49:16 AM
+where_sum.py | the bound 30 s | root free at the start: 2180 MB (no run under 1,640 MB), /dev/shm 3453 MB
+   the rough file: public/assets/men/vince-head.rough.glb | 3539896 B | sha256 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f | the upper teeth: 818 triangles in 16 pieces by shared points; the pieces' triangles, the largest first: 88,88,78,76,70,68,52,52,42,38,32,32,26,26,26,24
+   the film file: public/assets/men/vince-head.film.glb | 9989532 B | sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843 | the upper teeth: 2462 triangles in 16 pieces by shared points; the pieces' triangles, the largest first: 226,220,220,216,212,204,184,182,136,130,108,108,86,82,76,72
+   the middle of the film's upper teeth's box at rest: (-1.216, -93.263, 4.599) mm; the angle of a place is read about it in the x-z plane, 0 degrees to the front (+z), growing toward +x
+   0.8 s
+######## (a) THE LINES THE FILM'S UPPER TEETH ALONE MEET, per set of 143, and (c) how far the rough's stand from the met places
+   the rough's toothpick at the file's ring: lines 25 | by pose own00 to own10: 4,3,0,5,5,5,3,0,0,0,0 | the met places' box: least (12.822, -110.700, 48.044), greatest (20.371, -103.820, 49.790) | the rough's upper teeth stand off mean 2.573, median 2.877, greatest 3.990 mm | the line from the met place to the rough's nearest place, mean (-1.122, 0.563, -2.177) mm
+   the rough's toothpick at 1.05 mm: lines 21 | by pose own00 to own10: 3,3,0,3,7,5,0,0,0,0,0 | the met places' box: least (13.822, -110.495, 48.454), greatest (19.058, -104.763, 49.463) | the rough's upper teeth stand off mean 2.409, median 2.762, greatest 3.619 mm | the line from the met place to the rough's nearest place, mean (-1.051, 0.510, -2.066) mm
+   the film's toothpick at the file's ring: lines 27 | by pose own00 to own10: 4,0,0,1,5,6,7,4,0,0,0 | the met places' box: least (12.451, -110.885, 47.155), greatest (22.651, -103.052, 49.234) | the rough's upper teeth stand off mean 3.036, median 3.205, greatest 4.524 mm | the line from the met place to the rough's nearest place, mean (-1.352, 0.779, -2.508) mm
+   the film's toothpick at 1.05 mm: lines 29 | by pose own00 to own10: 4,0,0,0,5,11,8,1,0,0,0 | the met places' box: least (13.423, -110.760, 47.558), greatest (21.717, -103.736, 48.899) | the rough's upper teeth stand off mean 2.955, median 3.219, greatest 4.266 mm | the line from the met place to the rough's nearest place, mean (-1.320, 0.779, -2.449) mm
+######## (b)(i) BY PIECE of the film's upper teeth (lines per set in the order: the rough's toothpick at the file's ring, at 1.05 mm, the film's toothpick at the file's ring, at 1.05 mm)
+   piece 12: 86 triangles, its box at rest least (9.194, -110.937, 36.505), greatest (26.061, -75.236, 49.973) | lines 24, 21, 25, 29 | different triangles met 12 | the rough's upper teeth stand off mean 2.810, median 3.020, greatest 4.524 mm | the line from the met place to the rough's nearest place, mean (-1.271, 0.690, -2.357) mm
+   piece 15: 72 triangles, its box at rest least (-1.735, -111.291, 34.975), greatest (13.408, -75.707, 52.742) | lines 1, 0, 2, 0 | different triangles met 1 | the rough's upper teeth stand off mean 1.457, median 1.496, greatest 1.544 mm | the line from the met place to the rough's nearest place, mean (0.316, 0.019, -1.077) mm
+######## (b)(ii) BY ANGLE along the arch, bins of 10 degrees (lines per set in the same order)
+   10 to 20 degrees: lines 7, 6, 4, 4 | the met places' box: least (12.451, -109.508, 48.116), greatest (15.062, -103.052, 49.575) | the rough's upper teeth stand off mean 1.050, median 0.974, greatest 2.308 mm | the line from the met place to the rough's nearest place, mean (-0.055, 0.050, -0.922) mm
+   20 to 30 degrees: lines 18, 15, 23, 25 | the met places' box: least (15.259, -110.885, 47.155), greatest (22.651, -104.972, 49.790) | the rough's upper teeth stand off mean 3.216, median 3.164, greatest 4.524 mm | the line from the met place to the rough's nearest place, mean (-1.528, 0.832, -2.681) mm
+W1 (the control, the lines the film's alone meet as teeth_sum.print.txt: 25 and 21 with the rough's toothpick, 27 and 29 with the film's): 25 and 21, 27 and 29 : HELD
+W2 (every met place's x between +5 and +35 mm): least 12.451 mm, greatest 22.651 mm : HELD
+W3 (the mean distance 1.0 mm or more in each of the four sets): 2.573, 2.409, 3.036, 2.955 : HELD
+W4 (the mean x of the line from the met place to the rough's nearest place negative in each of the four sets): -1.122, -1.051, -1.352, -1.320 mm : HELD
+W5 (the bound 30 s; 2 to 10 s expected): 0.8 s : HELD | root free at the end: 2180 MB
+capped: exit 0
