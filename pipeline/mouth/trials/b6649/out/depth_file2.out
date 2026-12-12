@@ -1,0 +1,110 @@
+--- three 0.185.0 WebGLTextures.js: getInternalDepthFormat
+	function getInternalDepthFormat( useStencil, depthType ) {
+
+		let glInternalFormat;
+		if ( useStencil ) {
+
+			if ( depthType === null || depthType === UnsignedIntType || depthType === UnsignedInt248Type ) {
+
+				glInternalFormat = _gl.DEPTH24_STENCIL8;
+
+			} else if ( depthType === FloatType ) {
+
+				glInternalFormat = _gl.DEPTH32F_STENCIL8;
+
+			} else if ( depthType === UnsignedShortType ) {
+
+				glInternalFormat = _gl.DEPTH24_STENCIL8;
+				warn( 'DepthTexture: 16 bit depth attachment is not supported with stencil. Using 24-bit attachment.' );
+
+			}
+
+		} else {
+
+			if ( depthType === null || depthType === UnsignedIntType || depthType === UnsignedInt248Type ) {
+
+				glInternalFormat = _gl.DEPTH_COMPONENT24;
+
+			} else if ( depthType === FloatType ) {
+
+				glInternalFormat = _gl.DEPTH_COMPONENT32F;
+
+			} else if ( depthType === UnsignedShortType ) {
+
+				glInternalFormat = _gl.DEPTH_COMPONENT16;
+
+			}
+
+		}
+
+		return glInternalFormat;
+
+	}
+
+	function getMipLevels( texture, image ) {
+
+		if ( textureNeedsGenerateMipmaps( texture ) === true || ( texture.isFramebufferTexture && texture.minFilter !== NearestFilter && texture.minFilter !== LinearFilter ) ) {
+
+			return Math.log2( Math.max( image.width, image.height ) ) + 1;
+
+		} else if ( texture.mipmaps !== undefined && texture.mipmaps.length > 0 ) {
+--- the rest of setupRenderBufferStorage's depth branch
+			const glAttachmentType = renderTarget.stencilBuffer ? _gl.DEPTH_STENCIL_ATTACHMENT : _gl.DEPTH_ATTACHMENT;
+
+			// set up the attachment
+			if ( useMultisampledRTT( renderTarget ) ) {
+
+				multisampledRTTExt.renderbufferStorageMultisampleEXT( _gl.RENDERBUFFER, getRenderTargetSamples( renderTarget ), glInternalFormat, renderTarget.width, renderTarget.height );
+
+			} else if ( useMultisample ) {
+
+				_gl.renderbufferStorageMultisample( _gl.RENDERBUFFER, getRenderTargetSamples( renderTarget ), glInternalFormat, renderTarget.width, renderTarget.height );
+
+			} else {
+
+				_gl.renderbufferStorage( _gl.RENDERBUFFER, glInternalFormat, renderTarget.width, renderTarget.height );
+
+			}
+
+			_gl.framebufferRenderbuffer( _gl.FRAMEBUFFER, glAttachmentType, _gl.RENDERBUFFER, renderbuffer );
+
+		} else {
+
+			const textures = renderTarget.textures;
+
+			for ( let i = 0; i < textures.length; i ++ ) {
+
+				const texture = textures[ i ];
+
+--- RenderTarget.js defaults
+31:	 * @property {boolean} [depthBuffer=true] - Whether to allocate a depth buffer or not.
+32:	 * @property {boolean} [stencilBuffer=false] - Whether to allocate a stencil buffer or not.
+35:	 * @property {?Texture} [depthTexture=null] - Reference to a depth texture.
+36:	 * @property {number} [samples=0] - The MSAA samples count.
+58:			depthBuffer: true,
+59:			stencilBuffer: false,
+62:			depthTexture: null,
+63:			samples: 0,
+157:		this.depthBuffer = options.depthBuffer;
+165:		this.stencilBuffer = options.stencilBuffer;
+183:		this._depthTexture = null;
+184:		this.depthTexture = options.depthTexture;
+187:		 * The number of MSAA samples.
+194:		this.samples = options.samples;
+265:	set depthTexture( current ) {
+267:		if ( this._depthTexture !== null ) this._depthTexture.renderTarget = null;
+270:		this._depthTexture = current;
+282:	get depthTexture() {
+284:		return this._depthTexture;
+375:		this.depthBuffer = source.depthBuffer;
+--- depth func, clear, reversed in WebGLRenderer / WebGLState
+84:			reversedDepthBuffer = false,
+442:			if ( capabilities.reversedDepthBuffer && reversedDepthBuffer ) {
+2589:					const reversedDepthBuffer = state.buffers.depth.getReversed();
+2591:					if ( reversedDepthBuffer && camera.reversedDepth !== true ) {
+2613:				if ( capabilities.logarithmicDepthBuffer ) {
+3706: * @property {boolean} [logarithmicDepthBuffer=false] Whether to use a logarithmic depth buffer. It may be necessary to use this if dealing with huge differences in scale in a single scene.
+3708: * @property {boolean} [reversedDepthBuffer=false] Whether to use a reverse depth buffer. Requires the `EXT_clip_control` extension.
+3719: * @property {boolean} logarithmicDepthBuffer - `true` if `logarithmicDepthBuffer` was set to `true` in the constructor.
+3730: * @property {boolean} reversedDepthBuffer - `true` if `reversedDepthBuffer` was set to `true` in the constructor
+exit 0

@@ -1,0 +1,124 @@
+--- sampler.ts lines 183 to 222 at the tip
+  }
+
+  private sampleTarget(requestedMsaa: number): THREE.WebGLRenderTarget {
+    const msaa = roughMsaaSamples(requestedMsaa, this.renderer.capabilities.maxSamples);
+    const w = Math.max(1, this.width);
+    const h = Math.max(1, this.height);
+    const baseOpts: THREE.RenderTargetOptions = {
+      minFilter: THREE.NearestFilter,
+      magFilter: THREE.NearestFilter,
+      generateMipmaps: false,
+      colorSpace: THREE.LinearSRGBColorSpace,
+      type: THREE.HalfFloatType,
+      depthBuffer: true,
+    };
+    if (msaa <= 0) {
+      if (this.msaaSample) {
+        this.msaaSample.dispose();
+        this.msaaSample = null;
+        this.msaaCount = 0;
+      }
+      if (!this.sample) {
+        this.sample = new THREE.WebGLRenderTarget(w, h, baseOpts);
+      } else if (this.sample.width !== w || this.sample.height !== h) {
+        this.sample.setSize(w, h);
+      }
+      return this.sample;
+    }
+    if (this.sample) {
+      this.sample.dispose();
+      this.sample = null;
+    }
+    if (!this.msaaSample || this.msaaCount !== msaa) {
+      this.msaaSample?.dispose();
+      this.msaaSample = new THREE.WebGLRenderTarget(w, h, { ...baseOpts, samples: msaa });
+      this.msaaCount = msaa;
+    } else if (this.msaaSample.width !== w || this.msaaSample.height !== h) {
+      this.msaaSample.setSize(w, h);
+    }
+    return this.msaaSample;
+  }
+--- three 0.185.0 WebGLTextures.js: setupRenderBufferStorage
+9c07776bd06f6b41
+	function setupRenderBufferStorage( renderbuffer, renderTarget, useMultisample ) {
+
+		_gl.bindRenderbuffer( _gl.RENDERBUFFER, renderbuffer );
+
+		if ( renderTarget.isWebGLMultiviewRenderTarget === true ) {
+
+			const useMultisample = useMultisampledRTT( renderTarget );
+			const numViews = renderTarget.numViews;
+
+			const depthTexture = renderTarget.depthTexture;
+			let glInternalFormat = _gl.DEPTH_COMPONENT24;
+			let glDepthAttachment = _gl.DEPTH_ATTACHMENT;
+
+			if ( depthTexture && depthTexture.isDepthTexture ) {
+
+				if ( depthTexture.type === FloatType ) {
+
+					glInternalFormat = _gl.DEPTH_COMPONENT32F;
+
+				} else if ( depthTexture.type === UnsignedInt248Type ) {
+
+					glInternalFormat = _gl.DEPTH24_STENCIL8;
+					glDepthAttachment = _gl.DEPTH_STENCIL_ATTACHMENT;
+
+				}
+
+				// we're defaulting to _gl.DEPTH_COMPONENT24 so don't assign here
+				// or else DeepScan will complain
+
+				// else if ( depthTexture.type === UnsignedIntType ) {
+
+				// 	glInternalFormat = _gl.DEPTH_COMPONENT24;
+
+				// }
+
+			}
+
+			let depthStencilTexture = properties.get( renderTarget.depthTexture ).__webglTexture;
+			if ( depthStencilTexture === undefined ) {
+
+				depthStencilTexture = _gl.createTexture();
+				_gl.bindTexture( _gl.TEXTURE_2D_ARRAY, depthStencilTexture );
+				_gl.texStorage3D( _gl.TEXTURE_2D_ARRAY, 1, glInternalFormat, renderTarget.width, renderTarget.height, numViews );
+
+			}
+
+			if ( useMultisample ) {
+
+				multiviewExt.framebufferTextureMultisampleMultiviewOVR( _gl.FRAMEBUFFER, glDepthAttachment, depthStencilTexture, 0, getRenderTargetSamples( renderTarget ), 0, numViews );
+
+			} else {
+
+				multiviewExt.framebufferTextureMultiviewOVR( _gl.FRAMEBUFFER, glDepthAttachment, depthStencilTexture, 0, 0, numViews );
+
+			}
+
+		} else if ( renderTarget.depthBuffer ) {
+
+			// retrieve the depth attachment types
+			const depthTexture = renderTarget.depthTexture;
+			const depthType = depthTexture && depthTexture.isDepthTexture ? depthTexture.type : null;
+			const glInternalFormat = getInternalDepthFormat( renderTarget.stencilBuffer, depthType );
+			const glAttachmentType = renderTarget.stencilBuffer ? _gl.DEPTH_STENCIL_ATTACHMENT : _gl.DEPTH_ATTACHMENT;
+--- api.ts lines 160 to 175 at the tip
+  const py = y.object ? opaqueObjectPath(y.object) : "";
+  if (px !== py) return px < py ? -1 : 1;
+  return 0;
+};
+
+export const createStage = (o: StageOptions) => {
+  const clock = clockNumbers();
+  // B767 (2): the flat-screen canvas only receives the final graded fullscreen quad (samples are paid for once
+  // inside Sampler's msaaSample target, never twice on the default framebuffer).
+  const gl = o.canvas.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: "high-performance" });
+  if (!gl) throw new Error("no-webgl2");
+  const renderer = new THREE.WebGLRenderer({ canvas: o.canvas, context: gl });
+  // B4797 (3), a trial: a skeleton's bones are sent only when they are not the bytes last sent.
+  sendBonesIfChanged();
+  // B2523 (2): turn off synchronous shader error checks on the live page's path; capture mode and tests keep it on.
+  renderer.debug.checkShaderErrors = o.checkShaderErrors ?? o.mode !== "live";
+exit 0
