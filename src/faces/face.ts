@@ -50,6 +50,9 @@ const laughCapAt = (
     if (wm?.action === "laugh" && typeof wm.actionSince === "number" && typeof wm.actionUntil === "number" && wm.actionUntil > wm.actionSince) {
       if (wm.actionSince < winSince) winSince = wm.actionSince;
       if (wm.actionUntil > winUntil) winUntil = wm.actionUntil;
+      if (wm.before?.action === "laugh" && typeof wm.before.since === "number" && wm.before.since < winSince) {
+        winSince = wm.before.since;
+      }
     }
     if (laughSoundActive && world.talk?.speaking) {
       for (const sp of world.talk.speaking) {
