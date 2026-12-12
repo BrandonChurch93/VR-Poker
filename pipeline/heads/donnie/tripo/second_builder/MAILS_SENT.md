@@ -1501,3 +1501,5 @@ MISSES FIRST. A 167-word draft was pushed; cut. My first pgrep for /tmp/w/fs rea
 Guard: nothing differs.
 Why: NOT READ. Nothing MET.
 By pgrep nothing runs. I stop here until your ruling; no mail promised.
+
+SENT 3:04 PM MT Dec 12: the ONE end mail on B7232 (high priority, delivered; 147 words; no picture).
