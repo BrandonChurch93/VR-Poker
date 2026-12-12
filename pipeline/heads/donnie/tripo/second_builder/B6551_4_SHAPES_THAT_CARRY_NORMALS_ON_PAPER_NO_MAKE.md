@@ -2434,3 +2434,21 @@ tree at 0743e0b4e is 3022cca13, Dec 7 (git log, a line of my
 own). Whether the scratch file 13409779 passes the fit today is
 NOT RUN and so UNKNOWN; this is what the record of z2 says of a
 file of its kind. Not in his records.
+
+## By area: his reader's mm2 of triangles whose mean is over 10 degrees off: FORECAST (5:28 PM MT)
+
+His reader also writes the area of the triangles whose mean off
+is over 10 degrees. I have quoted points alone. His reader, not
+changed, on film ecafd11e at F1.33's peak, the lips' box, to a
+record (the run of 5:16 PM went to no record and was removed;
+its print showed all of the head 4,144 points and 44,944.4
+mm2, the box's line cut off, so the box is not yet seen); the
+scratch file's areas are read from the record of 5:15 PM, not
+yet looked at. Forecast:
+- AR1: ecafd11e, the box: 715 of 799 points over 10 degrees, as
+  the sum's record says.
+- AR2: the box's area over 10 degrees on the scratch file is
+  under half of that on ecafd11e.
+- AR3: all of the head's area on the scratch file is 44,944.4
+  less what the box lost, within 1 mm2 (rows by the box change
+  nothing outside it).
