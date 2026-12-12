@@ -1,0 +1,12 @@
+capped: root 2178 MB, /dev/shm 3365 MB, memory 6587 MB free, 4:57:14 PM
+f2b_crop.py | the bound 30 s | at the start root free 2177 MB, memory available 6587 MB (no run with either under 1,640 MB), /dev/shm 3364 MB
+F2: /dev/shm/join1/f2b/F2.png | 5576583 B | sha256 3fb0dfb9e2d3dc1defa93af45a5feadb40d270a36db7d2cba0a33229b8c0a3a5 | 2400 by 1792 px (as it should be) | the crop: columns 1660 to 1959, rows 470 to 683, each px drawn 4 by 4, a line at every 10 px, a number at every 20 px
+   written /dev/shm/join1/f2b/crop_F2.png | 1288 by 944 px | 208537 B | a line stands on the LEFT (or TOP) edge of the px whose number it bears
+rough: /dev/shm/join1/lining_stills/rough_placed/vince_rough_seat_laugh_t60.png | 1297961 B | sha256 937691b185f05258a2c272e6c7c58ddf364254775e44f7cb658a9c86a1d1d0d6 | 1280 by 720 px (as it should be) | the crop: columns 584 to 679, rows 340 to 395, each px drawn 12 by 12, a line at every 5 px, a number at every 5 px
+   written /dev/shm/join1/f2b/crop_rough.png | 1240 by 760 px | 40693 B | a line stands on the LEFT (or TOP) edge of the px whose number it bears
+film: /dev/shm/join1/gt3_stills/film_placed/vince_film_seat_laugh_t60.png | 1248767 B | sha256 8f8dee5e792bb0d8990081ddb22cd04f707fa6236e0a2cc6c89a286163a182c4 | 1280 by 720 px (as it should be) | the crop: columns 584 to 679, rows 340 to 395, each px drawn 12 by 12, a line at every 5 px, a number at every 5 px
+   written /dev/shm/join1/f2b/crop_film.png | 1240 by 760 px | 39835 B | a line stands on the LEFT (or TOP) edge of the px whose number it bears
+nocast: /dev/shm/join1/gt3_stills/film_nocast/vince_film_seat_laugh_t60.png | 1250698 B | sha256 5f9569cc361d465c390fac53f9cebd7e365a70654d76750302968a211da963e3 | 1280 by 720 px (as it should be) | the crop: columns 584 to 679, rows 340 to 395, each px drawn 12 by 12, a line at every 5 px, a number at every 5 px
+   written /dev/shm/join1/f2b/crop_nocast.png | 1240 by 760 px | 40315 B | a line stands on the LEFT (or TOP) edge of the px whose number it bears
+ended in 0.4 s. Four PNG written into /dev/shm/join1/f2b; nothing counted; nothing made or drawn of the page.
+capped: exit 0
