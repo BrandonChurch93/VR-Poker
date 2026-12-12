@@ -651,6 +651,8 @@ export const makeReach = (
     man.root.updateMatrixWorld(true);
     hand.getWorldPosition(cameWrist);
     hand.getWorldQuaternion(cameTurn);
+    // (The top up's rise, a scratch trial, B7042 (1)) He came from a step of his top up: the wrist was drawn risen there (`risenInTopUp`), so the way begins from the risen wrist.
+    if (RISES && topUps.has(came.before.name)) cameWrist.y += padsShort();
     for (let i = 0; i < man.bones.length; i++) {
       const o = man.bones[i]!;
       o.position.copy(keepP[i]!);
@@ -810,6 +812,39 @@ export const makeReach = (
     }
     return short;
   };
+  /**
+   * THE TOP UP'S RISE (a scratch trial, the lead's B7042 (1), Dec 12, 2026). Vince alone. His top-up clip has no
+   * track, so nothing of the reach moved his wrist in it, and on its way to the pocket points of the right hand's
+   * pads were drawn under the rail's top (the first table's builder's reading). Here: as he is posed now, where a
+   * pad point is under the table's top and `padOverM` (`padsShort`: the felt's level inside the felt's ring, the
+   * rail's top over the rail, nothing beyond the edge), the wrist is raised by that much and the arm solved with
+   * the hand's turn as posed. Null: no point is under and nothing is moved, the drawing is the clip's own.
+   */
+  const RISES = seat === "Vince";
+  const risenInTopUp = (name: string): Reached | null => (RISES && topUps.has(name) ? risenAsPosed() : null);
+  /**
+   * THE WAY HOME'S RISE (a scratch trial, the lead's B7075 (4), Dec 12, 2026). Vince alone. After a push clip's last
+   * let go, once the reach's share is 0, nothing of the reach moved his wrist and the clip's own pose was drawn
+   * (film, seed 3's ante: a pad point under the rail's drawn face on 8 of 20 ticks). The same rise as in his top up,
+   * on the clip's steps after its last let go alone. `step`: the clip's step drawn.
+   */
+  const risenHome = (track: Track, step: number): Reached | null => (RISES && step > track.pairs[track.pairs.length - 1]![1] ? risenAsPosed() : null);
+  const risenAsPosed = (): Reached | null => {
+    let shortM = 0;
+    let risen = false;
+    for (let pass = 0; pass < 2; pass++) {
+      const short = padsShort();
+      if (short <= 1e-5) break;
+      if (!risen) {
+        hand.getWorldPosition(wrist);
+        hand.getWorldQuaternion(t0);
+        risen = true;
+      }
+      wrist.y += short;
+      shortM = solveArm(upper, fore, hand, wrist, t0);
+    }
+    return risen ? { share: 0, shortM, late: 0 } : null;
+  };
   const pushAfterTopUp = (track: Track, now: Readonly<NowLike>, entered?: () => CameIn | null, poseBefore?: (d: CameIn["before"]) => void): Reached | null => {
     const after = afterTopUp(track, entered);
     if (!after || !poseBefore || now.step < after.came.step) return null;
@@ -843,7 +878,7 @@ export const makeReach = (
   const apply = (world: ThingsOf, s0: Readonly<ManState>, now: Readonly<NowLike>, entered0?: (of?: Readonly<ManState>) => CameIn | null, poseBefore?: (d: CameIn["before"]) => void): Reached | null => {
     if (now.as !== "PLAYS") return null;
     const track = tracks.get(now.name);
-    if (!track) return null;
+    if (!track) return risenInTopUp(now.name);
     // (his rest begun while the push's clip, joined late, is still drawn: the push's own slice, `pushOf`)
     const s = pushOf(s0, now);
     const entered = entered0 && s !== s0 ? () => entered0(s) : entered0;
@@ -865,7 +900,7 @@ export const makeReach = (
           return { share: 0, shortM: solveArm(upper, fore, hand, wrist.copy(cameWrist), t0.copy(cameTurn)), late: 0, from: [cameWrist.x, cameWrist.y, cameWrist.z] };
         }
       }
-      return null;
+      return risenHome(track, now.step);
     }
     const { tops, wheres } = on;
     // The first touch, later by the steps the way needs (rule (a)); the clip's step that is drawn.
@@ -880,7 +915,7 @@ export const makeReach = (
     // (`came.before`) and from the clip's step 0; `came.step` is there the walk's length on the action's clock.
     const came = came0 && joinedLate(s) ? { ...came0, step: 0 } : came0;
     const paced = came !== null && now.step >= came.step && first > came.step;
-    if (shares.abs <= 0 && !paced) return null;
+    if (shares.abs <= 0 && !paced) return risenHome(track, step);
     if (paced && came) {
       // Where the wrist was: the pose of the step before the action's first, with what this drawing laid on
       // its own pose (the shoulders' turn and the breath move the hand and are not in a pose). The bones are
