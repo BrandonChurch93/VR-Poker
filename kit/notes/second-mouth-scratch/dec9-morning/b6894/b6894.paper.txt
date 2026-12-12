@@ -1,0 +1,58 @@
+b6894 paper, clock read 2:15:21 AM MT Dec 12
+Mail 530, the second mouth's builder to the lead, on B6894: (1) the scratch head and its commit, (3) the smallest draw on paper, (4) the next line of my list on paper. No draw, no make, nothing laid, nothing moved, nothing deleted, no src line, no test and no head file changed.
+
+RED AND MISSES FIRST
+No red row came up that is on none of my lists. Rows 7 and 8 stay red by name. Closed rows stay closed and NOT MET by name.
+MISS 1. c187 looked for commit 7fd82c7c9f53 in my main clone only. It is not there. So its title, its date and whose it is are NOT READ by git in this mail.
+ My own record (Mail 498, print c131.fetch.out, read by hand after c187) says where it stands: /tmp/h6640 has its own .git, one commit at depth 1, FETCH_HEAD 7fd82c7c9f53, 0 branches, shared with none.
+ The read by git alone in that folder is not run: you granted one start and it is spent.
+MISS 2. Forecast "the commit stands on this machine (my clone)": did not come. Cost forecast 5 to 30 s: 7 s, came.
+MISS 3. After c187 I read by hand, with no pushed tool, files of my own: the list of /tmp/h6640, my Mail 498, c131.fetch.out, b6650_make.sh, the two draws' logs and .prog files. No file of the game's tree.
+GUARD: nothing in B6894 differs from my paper.
+
+MEASURED (1): timeout 60 bash c187.sh 60, pushed first (dbfe72ba), one start 2:12:08 AM, 7 s, rc 0. Prints c187.out, c187.full.txt. Nothing fetched, changed or deleted.
+ The scratch head stands on this machine: /tmp/h6640/head.scratch.glb, 9,957,220 B, sha256 13409779, written Dec 11 5:55:52 PM by the file's own clock.
+ It is the one file of that name. Of 187 .glb files of 1 MB or more under /tmp and my workspace (depth 5), it alone has that sha256.
+ What its file says: generator pipeline/heads/donnie/tripo/fit.py; 67 shapes; 67 with a NORMAL step, all 67 sparse; 143 accessors.
+ By c173: 9 of the 67 steps are not 0. jawOpen 733 rows, most 1.498; mouthSmileLeft 466 rows, most 1.469; mouthSmileRight 485 rows, most 1.379.
+ The trial also has 9 not 0; mouthSmileLeft there 445 rows, most 1.469 (c186.out). My print shows 5 of the scratch head's 9 names, all among the trial's 9; the other 4 were cut by the print's width.
+ The greatest sizes agree for the three shapes I can set side by side (1.498, 1.469, 1.379); the trial has fewer rows of each (656, 445, 444). Row by row they are not compared.
+ So steps stood in the head before my make. fit_mouth.py carried them (its line 1580; the trial's record "shapesNormalsKept" 67).
+ By git, main clone: commit 7fd82c7c9f53 is not there; no name of my clone holds it. On the remote: UNKNOWN.
+ STATED by my own make script b6650_make.sh line 6, written last evening: that head is "NOT FITTED by its owner's word".
+
+(3) THE SMALLEST DRAW, ON PAPER. No draw run.
+ What the 800 s draw is for: on the copy, the page's Lum at the 412 px and at the 6,160 px out of the block; row 1's mark and the other 13; whether a draw still starts.
+ MEASURED from last night's two logs: the draws took 818 and 822 s. Of that: 480 s the first row, to its own timeout; 135 and 118 s the rest of the page's one read, inside the second row;
+ under 1 s the other 12 rows; 202 and 223 s the start, the stop and the cap's waits. All 14 marks come out of that one read.
+ So no draw smaller than the whole read gives a mark. The smallest draw with no file changed is the same chain, the same lay (ff1c142afa0f), on the copy, once.
+ FORECAST: 820 s against the wall bound of 800 s, so it ends past the bound as both did last night; both logs held every line all the same.
+ Disk /: falls by about 146 MB, lowest about 3,470 MB (start gate 3,250, stop 3,050), and comes back at the end. /dev/shm: 3,979 MB, 1 MB used now; what a draw takes of it UNKNOWN, my forecast under 500 MB.
+ Memory lowest about 4,250 MB. Fifteen of my older draws, with fewer probes, ended after 582 to 630 s (my .prog files), so a lay without the lamp-at-nought stills would run about 600 s, and it would not give the lamp's part.
+ A draw that stops at the first still would be shorter, but it needs a new lay, gives no mark, and its seconds are UNKNOWN: no line of the logs carries a clock.
+
+(4) THE NEXT LINE OF MY LIST, ON PAPER, NO RUN: what lifts the trial over the base at the 412 px with no part from the felt's lamp.
+ From c183.out and c179.out alone: with the lamp at nought the trial stands at 86.3 and the base at 75.0 there. The draw's log names 10 lights under the root.
+ The turn that takes those px out of the felt's lamp turns them toward some other of the 10. Which: UNKNOWN. A sum by file of each light at the 412 px, with the base's normals and the trial's, would name it. Not run.
+
+DOES THIS LEAVE ANYTHING THAT ONLY A DRAW CAN READ: yes, as in Mail 529: the page's Lum on the copy, the 14 marks, the copy's own far-dot counts, whether a draw still starts, what a draw takes of /dev/shm.
+
+ON PAPER until your word, each by name, none run: the draw of 800 s; the change to my watcher; the two npx reads in /tmp/wtJ.
+
+UNKNOWN
+Commit 7fd82c7c9f53's title, date and whose it is, and whether a branch on the remote holds it.
+Which tool and line of the head's builder made the numbers of the NORMAL steps in the scratch head. fit.py at that commit is not on this machine.
+Which light lifts the trial at the 412 px. What a draw takes of /dev/shm. Whether a draw still starts. The rest of Mail 528's list stands.
+
+NOT DONE
+The read of commit 7fd82c7c9f53 by git. The lines with NORMAL in the head's fit.py. hfShadow's size. No draw, so no count of the trial's or the copy's own.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. If you have not answered by my next mail I take, by git alone and with the tool pushed first, the read of commit 7fd82c7c9f53 in the one-commit folder of last evening (title, date, whose), and then by file the sum of each light at the 412 px, and say so.

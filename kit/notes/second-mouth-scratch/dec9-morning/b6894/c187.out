@@ -1,0 +1,26 @@
+WHAT MY OWN FILES SAY OF WHERE IT WAS (top of /tmp/l11, /tmp/l99, /tmp/g1, /tmp/don; .sh .log .txt .json): files that name head.scratch.glb: 11
+         7 /tmp/h6640/head.scratch.glb
+         5 "$D/head.scratch.glb
+         3 head.scratch.glb
+BY NAME (find, depth 5, /tmp and /home/user/workspace, node_modules and references/approved left out):
+   files named head.scratch*.glb: 1
+   /tmp/h6640/head.scratch.glb: 9957220 B, sha256 13409779 = THE SCRATCH HEAD
+BY SHA256 (every .glb of 1 MB or more, same folders and depth, bound 25 s):
+   = THE SCRATCH HEAD: /tmp/h6640/head.scratch.glb (9957220 B)
+   .glb files listed: 187; read: 187; with that sha256: 1
+BY GIT: commit 7fd82c7c9f53 on this machine: NO
+THE SCRATCH HEAD STANDS HERE: /tmp/h6640/head.scratch.glb (9957220 B; written Dec 11 5:55:52 PM MT by the file's own clock). WHAT ITS FILE SAYS:
+HEADER /tmp/h6640/head.scratch.glb: 9957220 B, sha256 13409779; JSON part 55840 B
+   asset: {"generator": "pipeline/heads/donnie/tripo/fit.py", "version": "2.0"}
+   top keys: ['accessors', 'asset', 'bufferViews', 'buffers', 'extensionsUsed', 'images', 'materials', 'meshes', 'nodes', 'samplers', 'scene', 'scenes', 'textures' ...(+1 letters); extensionsUsed: ['K
+   scene extras keys: []; buffers: 1 (uri: [None]); images: 4; accessors: 143, of them with a name: 0
+   head node extras keys: []; mesh name head; mesh extras keys: ['targetNames'] (targetNames 67); primitive extras keys: []
+   shapes 67; with a NORMAL step 67; with a TANGENT step 0; keys of the first shape: ['NORMAL', 'POSITION']
+   the first NORMAL step's accessor: keys ['componentType', 'count', 'sparse', 'type']; type 5126; count 15756; sparse yes. Its POSITION step's: keys ['componentType', 'count', 'max', 'min', 'sparse',
+   NORMAL steps kept sparse: 67 of 67; with no bytes of their own: 67
+/tmp/h6640/head.scratch.glb (sha256 13409779): head, 67 shapes; with a NORMAL step in the file 67; of them with a step not 0: 9; the stored NORMAL is in the file: YES
+  the 9: jawOpen 733 rows, most 1.498; mouthSmileLeft 466 rows, most 1.469; mouthSmileRight 485 rows, most 1.379; mouthLowerDownLeft 270 rows, most 1.043; mouthLowerDownRight 293 rows, most 1.090; mou
+far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not show
+Nothing fetched, nothing changed, nothing deleted. SECONDS: 7. Root free 3618 MB
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's
+(0 lines left out of 25; limit 60)
