@@ -1,0 +1,19 @@
+commit 993a2475a6cac9b76fc90ac0adf4c8357927b463 changes 0; / free 1866 MB; START 12:25:30 AM; available 7455 MB
+COMMAND NO_COLOR=1 timeout 262 npx vitest run tests/table.loosesteps.test.ts
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/table.loosesteps.test.ts > no loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2) > rough, the whole night of seed 2, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer
+MEASURED rough, seed 2, the list read (THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.), 71492 ticks, 10567248 steps of drawn things (90012 on a path, 2429 of those a card with some of its way from a hand left): over 60 mm by the table 0, its largest step 58.6 mm at tick 16096, stack.Vince.5, Vince doing "ante"; with a man's hold that itself went over 60 mm 0; in the player's hands 0
+MEASURED the same night, the ten largest steps over 60 mm of a thing that went with a man's hold: none
+MEASURED the same night, a man's glass drawn in his hand: steps over 60 mm 0
+
+ ✓ |unit| tests/table.loosesteps.test.ts (1 test) 192599ms
+     ✓ rough, the whole night of seed 2, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer  192598ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  07:25:31
+   Duration  195.20s (transform 2.10s, setup 0ms, import 2.43s, tests 192.60s, environment 0ms)
+
+exit 0 seconds 196; / free 1866 MB; END 12:28:46 AM; least available 6789 MB

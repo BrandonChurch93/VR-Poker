@@ -965,3 +965,43 @@ at a time, each file its own start, loosesteps first.
 - Root 1,866 MB before, within 20 MB of it after each (a vitest temp folder may stay if a start is ended
   from outside; it is then taken out). No start under 1,640.
 - The second does not start if the first is ended from outside at its bound; then I mail.
+
+### 28.2 What the two starts gave (MEASURED; kit/notes/b6759/loosesteps.993a2475.out.txt and
+### twonights.993a2475.second.out.txt)
+Commit 993a2475a6cac9b76fc90ac0adf4c8357927b463, changes 0, one process at a time. Root 1,866 MB before and
+after each. No row is red.
+- tests/table.loosesteps.test.ts: START 12:25:30 AM, END 12:28:46 AM, exit 0, "1 passed (1)", 196 s by the
+  wall (forecast 210, bound 262), least available 6,789 MB. Its print: seed 2, 71,492 ticks, 10,567,248
+  steps of drawn things (90,012 on a path); over 60 mm by the table 0; the table's largest step 58.6 mm at
+  tick 16,096, stack.Vince.5, Vince doing "ante"; with a man's hold that itself went over 60 mm 0; in the
+  player's hands 0; a man's glass drawn in his hand, steps over 60 mm 0.
+- tests/table.twonights.test.ts: START 12:28:46 AM, END 12:32:01 AM, exit 0, "2 passed (2)", 195 s (forecast
+  196, bound 245), least available 6,900 MB. Both tiers: night one seed 2 71,492 ticks, 1,185 moves with
+  steps; night two seed 5 97,596 ticks, 1,755 moves; moves whose steps differ 0; ticks whose drawn places
+  differ 0 of 97,596; stack-ticks drawn standing over 2 mm up 0 on all three nights of each tier; stacks made
+  at a man's hand 25 (top_up 20) on each.
+- SECOND ROAD for twonights: its MEASURED and verdict lines are the same as the 9:55 PM print's (diff of the
+  two prints with the ms taken out: nothing).
+- FORECAST: all lines HELD (GREEN and GREEN; 196 against 210; 195 against 196; root the same).
+- What the largest step is NOT: it is at tick 16,096, before the night's first held payment (47,384). The
+  largest step of a held payment's stack as this row reads it is not in its print: NOT READ.
+CORRECTION to 28.1: "since 10:26 PM" was written without the mails in view. My 12:05 and 12:11 AM mails
+carry "tests/table.twonights on the trial" as not done; which earlier ones do: NOT TRACED.
+
+### 28.3 B6855 (5), BY FILE, no run: what one read of seed 1's two payments would cost (a forecast only)
+- What is known, from an OLDER print of OLDER code only (/tmp/worldall.6df82b66.1.txt, not today's ticks):
+  Vince tops up and raises 4 on tick 28,097 (hand 4); Donnie tops up and raises 4 on tick 33,399 (hand 5);
+  the night ends at 100,693. On seed 3 the older print's first top-up tick held on the trial (28,623) and
+  its second did not (86,254 against 85,898 today), so the second's tick is a guess to some hundreds.
+- The read: the same probe on the tool branch dbe7ea21 with one change of about 8 lines to the PROBE (no
+  src line, no test of record): both men, one wide span (27,900 to 34,000), a tick printed only while a hold
+  stands on that man or within 40 ticks after it ends. One start, one process.
+- Seconds: 34,000 ticks at 1.36 ms a tick (MEASURED: 116.6 s to 85,960) and 3.5 s: 50 s by the wall; bound
+  62 s. With the probe unchanged it is two starts, 42 and 49 s (bounds 52 and 61), and the second's narrow
+  span may miss.
+- Room: root 0 MB (the print goes to /dev/shm, about 600 lines, 120 KB by the other reads' shape); memory
+  as the other reads, least available about 6,940 MB.
+- What it would give: for each of the two, hold; the action's first tick; the push; the clip and its touch
+  step; the first draw with the stamp and its step in mm. That would make eight cases of Vince and Donnie.
+- What it would not give: a row of record. Seed 1 is not a seed of tests/men.wrists60 (2, 1987, 3).
+- Odds, mine: both payments found in the span 8 in 10; a step over 60 mm at one of them 8 in 10.
