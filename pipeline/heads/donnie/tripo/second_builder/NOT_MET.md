@@ -5928,3 +5928,6 @@ in full: B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md.
   without the smile and cheekSquint rows still reads more over 10
   than ecafd11e in 1,904 frames. Meets nothing. Forecasts: 409
   cells, 101 not held, 4 not judged.
+- 8:43 PM MT Dec 11: one table of the every-frame reads; no row of it
+  is a head. Meets nothing. Forecasts: 410 cells, 101 not held, 4
+  not judged.

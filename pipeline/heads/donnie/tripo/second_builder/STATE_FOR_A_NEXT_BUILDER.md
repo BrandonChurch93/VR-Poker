@@ -2388,3 +2388,10 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   every-frame reader plus --leave-rows-out S1,S2..; not to change).
   NO FILE MADE. Forecasts 409 cells, 101 not held, 4 not judged.
   Next mail 8:44 PM.
+- 8:43 PM MT Dec 11: B6729 read. (3) answered on paper: NO rough
+  scratch with the shapes NORMAL steps is held; none made. One
+  table of the every-frame reads: b6437/b6729_one_table_of_my_every_
+  frame_records_film_ecafd11e.md (tool one_table_of_my_every_frame_
+  records_copied_by_key.py, 628cc22ba). Found, not mended: the 46
+  points on low triangles; smile with a viseme. One page item 112.
+  Forecasts 410 cells, 101 not held, 4 not judged. Next mail 9:07.

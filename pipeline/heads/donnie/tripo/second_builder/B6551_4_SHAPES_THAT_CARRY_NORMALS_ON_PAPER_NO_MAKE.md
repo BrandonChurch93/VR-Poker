@@ -5858,3 +5858,38 @@ frame_records_film_ecafd11e.json and .md.
   off, row by row: the scratch 4,494; the scratch with the 46 low
   points left out 947; the scratch less four rows 37; a row on
   every shape by sum 6,241.
+
+### The table, and the found list in my words (8:43 PM MT)
+
+MEASURED, records `b6437/b6729_one_table_of_my_every_frame_records_film_ecafd11e.json`
+and `.md` (tool 628cc22ba, run once; it copies counts from four
+records of mine, named in the .md, and lays nothing). A = film
+ecafd11e in every row, NOT FITTED, TIER film, 29,126 frames that
+move the lips' box. Read against his records: none names the
+scratch.
+
+| B is | frames B fewer over 10 | frames B more over 10 | frames 15+ further off | frames 80+ | sum over 10 on B | A less B, in 100 of A |
+|---|---|---|---|---|---|---|
+| ecafd11e itself (A) | - | - | - | - | 7,959,024 | - |
+| the scratch 13409779 (nine rows) | 23,268 | 1,846 | 4,494 | 105 | 6,543,011 | 17.8 |
+| the scratch less the smile and cheekSquint rows (arithmetic, no file) | 19,967 | 1,904 | 37 | 0 | 7,544,716 | 5.2 |
+| a row on every shape (by sum, no file) | 27,077 | 281 | 6,241 | 1,017 | 1,998,153 | 74.9 |
+
+With the 46 points on triangles under 0.05 mm left out of both
+counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
+6,797,372 (20.1 in 100).
+
+- TB1 HELD: 4,494; 947; 37; 6,241.
+- What the table says, and no more: the more rows, the fewer points
+  over 10 off, and the more frames where 15 or more points stand
+  further off than on ecafd11e. No row of it is a head; nothing is
+  made, placed or offered.
+- FOUND, NOT MENDED (B6729 (2), in my words): (a) 46 skin points of
+  the lips' box of film ecafd11e stand on triangles under 0.05 mm
+  high; they hold 94,814 of the 147,399 point-frames the scratch
+  reads further off (slivers at the mouth's corner are HIS finding
+  on the rough). (b) On the scratch the further-off places come
+  where the smile or cheekSquint (which carry rows) stand in a frame
+  with a viseme (which carries none): 140,910 of 141,452; either
+  alone nearly none.
+- Tally: 410 cells, 101 not held, 4 not judged.
