@@ -2143,3 +2143,20 @@ the rows-kept records and my z2's written record. Forecast:
   record.
 - VK6: of those found in none, read by eye, none is a count
   that a record holds as another number.
+
+## The check of lines 1962 to 2135: the read (5:19 PM MT). VK5, VK6 held
+
+Tool of 700532846, not changed; forecast at 4da1766d6 before the
+run; record b6437/b6609_check_of_the_4_papers_lines_1962_to_
+2135_against_the_records_they_name.json. A check of my own
+paper; nothing in his records bears on it.
+- VK5 held: 100 numbers read, 70 found in a record, 30 in none.
+- VK6 held: the 30 by eye: the bars (10,000,000 five times;
+  10,485,760), two weights by wc -c, the disk and its floor,
+  the words' sum (1,656; 1,792; 3,448), the forecast's own
+  bounds (47,300; 47,600; 47,450; 9,957,076; 9,957,376; 42,624;
+  42,924; 3,144), 3,442 (a subtraction by a tool), the tallies
+  (209; 211) and the hash's first 8 twice. None is a count that
+  a record holds as another number; 3,144 is the forecast that
+  fell, named so.
+Forecasts in all: 213 cells, 59 not held, 2 not judged.

@@ -85,3 +85,21 @@ MISS, mine: my 5:05 PM mail left out what bears on your ruling.
 Nothing built. Disk 2625 MB. Tip cbc02ab15, then this record.
 Next mail 5:35 PM.
 ```
+
+## Mail to /root, 5:19 PM MT Dec 11, 148 words, answers B6609, written before sending
+
+```
+5:19 PM MT. Forecasts: 59 of 213 cells fell.
+MISS
+SF6 fell: forecast 3,144 rows; my kinds reader counts 3,201, the empty row 58 times.
+SCRATCH FILM: made once, NOT FITTED, no draw, offered to no one
+/dev/shm/s1/donnie-head.film.b6609.scratch.glb
+sha256 1340977927953863af6c07aabf8b14e294773a14664aee0ca2357195c26ecbe6
+9,957,220 B, 42,780 under (b6609 written json). 3,143 rows, 9 shapes.
+His reader (his records'), b6609 jsons: lips' box 342 of 799 over 10 degrees; ends 115 of 182, 116 of 165.
+teeth_nodes.py line 40 stops on it; the join's, last commit 3022cca13; unchanged.
+KIT, kit/14-FACES.md line 30: "A head file over `repo.hostedFileMaxMb`: first store the shapes sparsely, then split the file, then use fewer points." config/showcase.json 13: 10. None for the rough alone.
+THE 397: read 5:07 (b6600 json; not in his records): 565 of 566 dropped rest behind kept skin.
+Disk 2623 MB. Tip 4da1766d6.
+Next: scratch, his reader, the sum's other faces. Mail 5:45 PM.
+```

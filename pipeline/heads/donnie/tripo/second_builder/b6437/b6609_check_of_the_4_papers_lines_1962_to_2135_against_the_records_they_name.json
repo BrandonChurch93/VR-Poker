@@ -1,0 +1,164 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/numbers_of_a_papers_lines_sought_in_json_records.py",
+ "paper": "B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md",
+ "fromLine": 1962,
+ "toLine": 2135,
+ "records": 35,
+ "leaves": 543,
+ "least": 100.0,
+ "numbersRead": 100,
+ "foundInARecord": 70,
+ "foundInNone": 30,
+ "notFound": [
+  {
+   "line": 1968,
+   "number": "10,000,000",
+   "text": "floor kept. Stop and mail if it weighs over 10,000,000 B. It"
+  },
+  {
+   "line": 1974,
+   "number": "10,000,000",
+   "text": "B6609 (2): the film's 10,000,000 B holds on the file the page"
+  },
+  {
+   "line": 1991,
+   "number": "10,000,000",
+   "text": "tier: 10 MB, read by its own check as 10,000,000 B. It gives no"
+  },
+  {
+   "line": 1992,
+   "number": "10,485,760",
+   "text": "number for the rough head alone. The suite's 10,485,760 (head."
+  },
+  {
+   "line": 1994,
+   "number": "3,550,244",
+   "text": "3,550,244 B; the copy of the join's fitted rough 6d6ee6fb"
+  },
+  {
+   "line": 1995,
+   "number": "3,489,212",
+   "text": "3,489,212 B (wc -c now)."
+  },
+  {
+   "line": 2020,
+   "number": "2,625",
+   "text": "process; / has 2,625 MB (floor 2,000). No fit, no teeth step,"
+  },
+  {
+   "line": 2020,
+   "number": "2,000",
+   "text": "process; / has 2,625 MB (floor 2,000). No fit, no teeth step,"
+  },
+  {
+   "line": 2028,
+   "number": "1,656",
+   "text": "cost 1,656 B for 3 accessors, 6 bufferViews, 67 NORMAL entries"
+  },
+  {
+   "line": 2031,
+   "number": "1,792",
+   "text": "(152 + 2 x 52) = 1,792; 1,656 + 1,792 = 3,448 B of words."
+  },
+  {
+   "line": 2031,
+   "number": "1,656",
+   "text": "(152 + 2 x 52) = 1,792; 1,656 + 1,792 = 3,448 B of words."
+  },
+  {
+   "line": 2031,
+   "number": "1,792",
+   "text": "(152 + 2 x 52) = 1,792; 1,656 + 1,792 = 3,448 B of words."
+  },
+  {
+   "line": 2031,
+   "number": "3,448",
+   "text": "(152 + 2 x 52) = 1,792; 1,656 + 1,792 = 3,448 B of words."
+  },
+  {
+   "line": 2035,
+   "number": "47,300",
+   "text": "- SF3: bytes added 47,300 to 47,600 (the sum says 47,450); the"
+  },
+  {
+   "line": 2035,
+   "number": "47,600",
+   "text": "- SF3: bytes added 47,300 to 47,600 (the sum says 47,450); the"
+  },
+  {
+   "line": 2035,
+   "number": "47,450",
+   "text": "- SF3: bytes added 47,300 to 47,600 (the sum says 47,450); the"
+  },
+  {
+   "line": 2036,
+   "number": "9,957,076",
+   "text": "file weighs 9,957,076 to 9,957,376 B, under 10,000,000 B by"
+  },
+  {
+   "line": 2036,
+   "number": "9,957,376",
+   "text": "file weighs 9,957,076 to 9,957,376 B, under 10,000,000 B by"
+  },
+  {
+   "line": 2036,
+   "number": "10,000,000",
+   "text": "file weighs 9,957,076 to 9,957,376 B, under 10,000,000 B by"
+  },
+  {
+   "line": 2037,
+   "number": "42,624",
+   "text": "42,624 to 42,924."
+  },
+  {
+   "line": 2037,
+   "number": "42,924",
+   "text": "42,624 to 42,924."
+  },
+  {
+   "line": 2046,
+   "number": "3,144",
+   "text": "sparse, 3,144 rows in all (the empty row among them)."
+  },
+  {
+   "line": 2060,
+   "number": "10,000,000",
+   "text": "(9,909,776 B); under 10,000,000 B by 42,780 B. MEASURED by"
+  },
+  {
+   "line": 2078,
+   "number": "47,450",
+   "text": "- SF3 held: bytes added 47,444; the sum said 47,450 (6 apart)."
+  },
+  {
+   "line": 2079,
+   "number": "3,442",
+   "text": "Rows 44,002 B; beyond the rows 3,442 B, of which the words"
+  },
+  {
+   "line": 2094,
+   "number": "3,144",
+   "text": "- SF6 FELL in its count: I forecast 3,144 rows in all. My"
+  },
+  {
+   "line": 2111,
+   "number": "209",
+   "text": "Forecasts in all: 209 cells, 59 not held, 2 not judged."
+  },
+  {
+   "line": 2116,
+   "number": "13409779",
+   "text": "13409779 at F1.33's peak with the two end boxes. No draw; the"
+  },
+  {
+   "line": 2128,
+   "number": "13409779",
+   "text": "hash read again after: 13409779."
+  },
+  {
+   "line": 2135,
+   "number": "211",
+   "text": "Forecasts in all: 211 cells, 59 not held, 2 not judged."
+  }
+ ]
+}
