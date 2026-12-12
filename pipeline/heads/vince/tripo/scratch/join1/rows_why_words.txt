@@ -1,0 +1,43 @@
+rows_why_words.txt -- THE WORDS AND THE FORECAST of ONE READ BY FILE AND BY SUM granted by the lead's B6902 (2): for row 719 and then
+row 585 of tests/faces.head.vince.test.ts, WHAT ENTERS THE ROW AND WHAT HOLDS IT RED with the stick as it stands (d = 0). Clock read
+2:29:50 AM MT, Dec 12, 2026, before writing. By /root/vince_head_second. Written and pushed before the tool (rows_why.py) exists.
+No make, no draw, no test run; one process; the tool ends itself at 60 s. Nothing here is a trial: no lay, radius or shape is changed
+and summed again; what the smallest trial would be is said in the mail after the print is read.
+WHAT IS READ. The standing film and rough files. The stick as row540_rest.py lays it (the node's place, its ride, OWN_POSE.Vince as
+read at 0743e0b4).
+ ROW 719, for no shape (the kept log's rest cell) and FACES.rest, scowl, sideEye, smile of presets.json (10 reads on the two files):
+  (a) the two lips' nearest and their places along, the first place read past the lips, the clearance past the lips and its place;
+  (b) the nearest skin triangle past the lips: of the lower jaw's kind or not (the test's own split: all three corners' jawOpen step
+      at or over half the greatest), showing or behind the lips, where its nearest point lies, and the line from it to the stick's
+      middle line;
+  (c) how far along past the first place read the stretch short of the radius runs;
+  (d) the radius: the row reads the stick's GREATEST radius at every place; the stick's own radius at the place (from its own rows,
+      ring by ring) and the clearance past the lips read with the stick's own radius in its place;
+  (e) for each face the radii that would serve all three parts (from the further lip's nearest to the nearest skin past the lips),
+      and whether one radius serves the row's four faces on a file.
+ ROW 585, the row's own shapes (jawOpen 0.50):
+  (f) the nearest of the lower jaw's skin: its place along, the triangle (showing or behind the lips), where its nearest point lies,
+      the stick's own radius at that place, the stretch along that reads over 0.3 mm in;
+  (g) the same measure at other poses, each named by its source: no shape; FACES.rest; the row's shapes times 0.2, 0.4, 0.6, 0.8;
+      jawOpen 0.50 alone; the row's shapes with the stick left at its rest lay (the ride left out); the faces' own laugh (hold and
+      pulse of LAUGH_MIX_BY_MAN.Vince as read under B6896 (1));
+  (h) from no shape to the row's shapes: how far the stick's place at the reading moves (its ride) and how far the nearest skin moves.
+CONTROLS, bars written here before any number:
+ C1 row 585 at the row's shapes: within 0.01 mm of the kept log's clearance and the same place along, film and rough.
+ C4 row 719 at no shape, scowl, sideEye, smile: the two nearest and the clearance within 0.01 mm of the kept log's, the places the same.
+ C5 row 719 at FACES.rest, past the lips: within 0.01 mm of my table of Dec 10 (film -0.69, rough -0.71 mm).
+ C6 row 585 at the faces' own laugh: within 0.01 mm of my table's P2 (film -2.56 mm at 11.0 mm along, rough -2.92 mm at 9.0 mm).
+A part whose control does not hold is said so and not relied on.
+THE FORECAST (not reworded after):
+ W1 the controls C1, C4, C5, C6 hold.
+ W2 row 719: in all 10 reads the nearest skin past the lips lies at the FIRST place read (4.0 mm past the further of the lips' two
+    places; rows4_back.print.txt already shows the places) and is skin of the lower jaw's kind.
+ W3 row 719: in all 10 reads the stretch short of the radius ends within 3.0 mm past the first place read.
+ W4 row 719: on film one radius serves the row's four faces, from 1.28 to 1.70 mm; on rough none does (the upper lip at FACES.rest
+    2.34 mm against 2.24 mm past the lips at the scowl).
+ W5 row 585: the nearest skin at the row's shapes is the lower lip's showing skin on both files; with no shape the same measure reads
+    film -2.91 and rough -2.99 mm, each within 0.01 (deeper in than at the row's shapes).
+ W6 row 585: the stick's own radius at the place of the reading is under 3.00 mm on both files. Whether the row would hold with it:
+    UNKNOWN.
+ W7 the read ends under 30 s (the bound is 60 s) with a peak under 800 MB and takes 0 MB of root.
+No stick is made by this; no row is called MET by it; no bar, pin or row is moved or reworded.
