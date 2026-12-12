@@ -1,0 +1,18 @@
+K7180 MID rough ready 7.1 s; api patched 1; the tree's committed files, nothing served in their place
+K7180 MID night 26: autoplay true; 1090 ticks stepped, each posed with no picture, to tick 1090 in 32.7 s; the weight at tick 0 after a still 0.0000, after the pose alone 0.0000; the greatest weight met 1.0000; ticks with the weight 0.4 to 0.8: 7 ("sip" 2, "idle" 5); stills drawn 4, kept 3; eye 0,1200,900 fov 70; sal_body, 7601 points
+K7180 MID in range: tick 340 "sip" weight 0.6042 pitch 18.8 deg, nearest hand bone before a point 14 px
+K7180 MID in range: tick 341 "sip" weight 0.7933 pitch 20.5 deg, nearest hand bone before a point 17 px
+K7180 MID in range: tick 566 "idle" weight 0.7420 pitch 21.0 deg, nearest hand bone before a point 4 px
+K7180 MID in range: tick 1008 "idle" weight 0.4089 pitch 17.4 deg, nearest hand bone before a point 41 px
+K7180 MID in range: tick 1009 "idle" weight 0.6037 pitch 18.8 deg, nearest hand bone before a point 45 px
+K7180 MID in range: tick 1010 "idle" weight 0.7724 pitch 20.3 deg, nearest hand bone before a point 48 px
+K7180 MID in range: tick 1090 "idle" weight 0.7399 pitch 20.0 deg, nearest hand bone before a point 48 px
+K7180 MID KEPT S.mid1.t340.rough.png: tick 340, Sal "sip" since 336; the page's own weight after the pose alone 0.6042, after the still 0.6042; pitch 18.8 and 18.8 deg; nearest hand bone before a point 14 px (WITHIN 45 px); vest triangles 247; the vest's colour at px (600, 545), mean of 5x5: 34,16,21
+K7180 MID KEPT S.mid1.t340.rough.png point 6204: world 79.6, 879.1, -629.4 mm; px 674.9, 500.9; colour at the px 87,52,61; mean of 5x5 px 89,53,62; by the way to the eye: UNDER the vest
+K7180 MID KEPT S.mid1.t340.rough.png point 7255: world -17.7, 879.1, -614.3 mm; px 632.1, 502.3; colour at the px 208,121,110; mean of 5x5 px 174,103,91; by the way to the eye: UNDER the vest
+K7180 MID KEPT S.mid2.t1010.rough.png: tick 1010, Sal "idle" since 548; the page's own weight after the pose alone 0.7724, after the still 0.7724; pitch 20.3 and 20.3 deg; nearest hand bone before a point 48 px (over 45 px); vest triangles 218; the vest's colour at px (600, 545), mean of 5x5: 34,16,21
+K7180 MID KEPT S.mid2.t1010.rough.png point 6204: world 40.5, 878.4, -627.6 mm; px 657.8, 501.4; colour at the px 93,56,65; mean of 5x5 px 137,92,87; by the way to the eye: UNDER the vest
+K7180 MID KEPT S.mid2.t1010.rough.png point 7255: world -43.1, 878.4, -627.5 mm; px 621.1, 501.4; colour at the px 181,122,92; mean of 5x5 px 136,87,80; by the way to the eye: UNDER the vest
+K7180 MID KEPT S.mid3.t1090.rough.png: tick 1090, Sal "idle" since 548; the page's own weight after the pose alone 0.7399, after the still 0.7399; pitch 20.0 and 20.0 deg; nearest hand bone before a point 48 px (over 45 px); vest triangles 218; the vest's colour at px (600, 545), mean of 5x5: 34,16,21
+K7180 MID KEPT S.mid3.t1090.rough.png point 6204: world 41.9, 890.5, -626.1 mm; px 658.5, 496.3; colour at the px 93,57,65; mean of 5x5 px 141,94,86; by the way to the eye: UNDER the vest
+K7180 MID KEPT S.mid3.t1090.rough.png point 7255: world -44.5, 890.5, -625.9 mm; px 620.4, 496.3; colour at the px 93,57,65; mean of 5x5 px 136,91,84; by the way to the eye: UNDER the vest

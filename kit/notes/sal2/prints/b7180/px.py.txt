@@ -1,0 +1,14 @@
+# B7180 (2): the px about the wing's two points on the three stills: the vest's colour beside each point, and the 15x15 px about it by kind.
+import json
+import numpy as np
+from PIL import Image
+g=json.load(open('/dev/shm/b7180/R/mid.json'))
+for n,k in enumerate(g['kept'],1):
+    a=np.asarray(Image.open(f"/dev/shm/b7180/R/S.mid{n}.t{k['tick']}.rough.png").convert('RGB')).astype(int)
+    for p in k['pts']:
+        x,y=int(round(p['px'][0])),int(round(p['px'][1])); out=30 if p['i']==6204 else -30
+        v=a[y-2:y+3,x+out-2:x+out+3].reshape(-1,3).mean(axis=0)
+        box=a[y-7:y+8,x-7:x+8].reshape(-1,3)
+        asv=(np.abs(box-v)<=12).all(axis=1); pale=(box[:,0]>=200)&(box[:,1]>=150)&(box[:,2]>=110)
+        own=a[y,x]; ownv=bool((np.abs(own-v)<=12).all())
+        print(f"K7180 PX tick {k['tick']} point {p['i']} at px ({x}, {y}): its own px {own.tolist()} is {'AS THE VEST' if ownv else 'not as the vest'}{' and pale' if (own[0]>=200 and own[1]>=150 and own[2]>=110) else ''}; the vest beside it (5x5 at x {x+out}) {np.round(v).astype(int).tolist()}; in the 15x15 about it: as the vest {int(asv.sum())}, pale {int(pale.sum())}, the rest {int((~asv&~pale).sum())} of 225")

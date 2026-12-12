@@ -1,0 +1,6 @@
+K7180 PX tick 340 point 6204 at px (675, 501): its own px [87, 52, 61] is not as the vest; the vest beside it (5x5 at x 705) [100, 57, 57]; in the 15x15 about it: as the vest 46, pale 31, the rest 148 of 225
+K7180 PX tick 340 point 7255 at px (632, 502): its own px [208, 121, 110] is not as the vest; the vest beside it (5x5 at x 602) [250, 186, 160]; in the 15x15 about it: as the vest 33, pale 81, the rest 144 of 225
+K7180 PX tick 1010 point 6204 at px (658, 501): its own px [93, 56, 65] is AS THE VEST; the vest beside it (5x5 at x 688) [87, 52, 59]; in the 15x15 about it: as the vest 115, pale 36, the rest 74 of 225
+K7180 PX tick 1010 point 7255 at px (621, 501): its own px [181, 122, 92] is not as the vest; the vest beside it (5x5 at x 591) [82, 48, 56]; in the 15x15 about it: as the vest 84, pale 37, the rest 104 of 225
+K7180 PX tick 1090 point 6204 at px (658, 496): its own px [93, 57, 65] is AS THE VEST; the vest beside it (5x5 at x 688) [90, 54, 62]; in the 15x15 about it: as the vest 113, pale 35, the rest 77 of 225
+K7180 PX tick 1090 point 7255 at px (620, 496): its own px [93, 57, 65] is AS THE VEST; the vest beside it (5x5 at x 590) [88, 53, 61]; in the 15x15 about it: as the vest 114, pale 37, the rest 74 of 225

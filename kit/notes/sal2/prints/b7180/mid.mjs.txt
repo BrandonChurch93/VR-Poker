@@ -1,0 +1,95 @@
+// B7180 (2): ONE rough page, the tree's committed files, night 26 played from tick 0 (autoplay): a still from the seat ("eyes") at a tick where the page's own collar weight is 0.4 to 0.8.
+// The page's copy of src/capture/api.ts is given, in the browser alone, two lines: the scene handed out (as before) and __pose, the scene's own draw of the world with no picture made
+// (the same call api.ts makes before a picture). The weight is read after __pose at every tick; a still is drawn at a tick in the range and the weight read again after the still: that one decides.
+// No file of the tree is written.   node mid.mjs <out dir>
+import fs from "node:fs";
+import path from "node:path";
+import { spawn } from "node:child_process";
+import { launch } from "/home/user/workspace/vr/tools/lib/browser.mjs";
+const ROOT = "/home/user/workspace/vr";
+const out = process.argv[2]; const tier = "rough";
+const SEED = +(process.env.SEED ?? 26), T_MAX = +(process.env.T_MAX ?? 1500), SCAN_MS = +(process.env.SCAN_MS ?? 150000);
+const W = 1280, H = 960, port = 4196;
+const vite = spawn("./node_modules/.bin/vite", ["--port", String(port), "--strictPort", "--host", "127.0.0.1"], { cwd: ROOT, stdio: ["ignore", "pipe", "pipe"], detached: true });
+const stop = () => { try { process.kill(-vite.pid); } catch { /* gone */ } };
+process.on("exit", stop);
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const base = `http://127.0.0.1:${port}/`;
+let up = false;
+for (let i = 0; i < 240 && !up; i++) { try { up = (await fetch(base)).ok; } catch { /* not yet */ } if (!up) await wait(250); }
+if (!up) { console.error("vite did not come up"); process.exit(1); }
+fs.mkdirSync(out, { recursive: true });
+const { browser, page, consoleLines } = await launch({ width: W, height: H });
+let patched = 0;
+await page.route("**/src/capture/api.ts*", async (route) => {
+  const got = await route.fetch(); let text = await got.text();
+  const a = "gameScene = now.scene;";
+  if (text.split(a).length === 2) { text = text.replace(a, a + " window.__gs = now.scene; window.__THREE = THREE; window.__pose = (w) => now.scene.draw(w, { tick: w.tick, shutter: 0, next: null, frame: -1, seed: w.seed, tier, diagnostic, captions, wristsBefore: night ? night.wristsBefore() : undefined });"); patched++; }
+  await route.fulfill({ response: got, body: text });
+});
+const t0 = Date.now();
+await page.goto(`${base}?mode=capture&tier=${tier}&w=${W}&h=${H}&seed=${SEED}&preset=night.first&captions=0`);
+await page.waitForFunction(() => window.vrPoker, null, { timeout: 120000 });
+await page.evaluate(async () => { await window.vrPoker.ready; });
+console.log(`K7180 MID ${tier} ready ${((Date.now() - t0) / 1000).toFixed(1)} s; api patched ${patched}; the tree's committed files, nothing served in their place`);
+if (patched !== 1) { console.log(`K7180 MID STOPPED: the page's api.ts did not take the lines (${patched}); no still`); await browser.close(); stop(); process.exit(2); }
+const got = await page.evaluate(async ({ T_MAX, SCAN_MS }) => {
+  const v = window.vrPoker; const auto = v.setAutoplay(true);
+  const T = window.__THREE, s = window.__gs;
+  const cy = []; s.scene.traverse((o) => { if (o.isMesh && o.morphTargetDictionary && typeof o.morphTargetDictionary.collarYield === "number" && o.morphTargetInfluences) cy.push({ m: o, i: o.morphTargetDictionary.collarYield }); });
+  if (!cy.length) return { error: "no mesh carries collarYield" };
+  const body = cy[0].m; const pos = body.geometry.getAttribute("position"), col = body.geometry.getAttribute("color"), ix = body.geometry.getIndex();
+  const wOf = () => Math.max(...cy.map((e) => e.m.morphTargetInfluences[e.i]));
+  const hm = s.scene.getObjectByName("sal_head_mount");
+  const pitch = () => { const q = new T.Quaternion(); hm.getWorldQuaternion(q); const f = new T.Vector3(0, 0, 1).applyQuaternion(q); return (Math.atan2(-f.y, Math.hypot(f.x, f.z)) * 180) / Math.PI; };
+  const hands = body.skeleton.bones.filter((b) => /hand|finger|thumb|index|middle|ring|pinky/i.test(b.name));
+  const t = performance.now(); v.still("eyes"); let stills = 1; const w0 = wOf();
+  s.scene.updateMatrixWorld(true); s.camera.updateMatrixWorld(true);
+  const cam = s.camera, eye = cam.getWorldPosition(new T.Vector3());
+  let poseErr = ""; try { window.__pose(v.state()); } catch (e) { poseErr = String(e).slice(0, 200); }
+  if (poseErr) return { error: "the pose alone threw: " + poseErr };
+  const wPose0 = wOf();
+  const at = (i) => { const p = new T.Vector3(); body.getVertexPosition(i, p); p.applyMatrix4(body.matrixWorld); const q = p.clone().project(cam); return { i, p, d: p.distanceTo(eye), px: [((q.x + 1) / 2) * 1280, ((1 - q.y) / 2) * 960] }; };
+  const tmp = new T.Vector3();
+  const handNear = (a, b) => { let near = 1e9; for (const h of hands) { h.getWorldPosition(tmp); const d = tmp.distanceTo(eye); const q = tmp.clone().project(cam); const hx = ((q.x + 1) / 2) * 1280, hy = ((1 - q.y) / 2) * 960; for (const p of [a, b]) if (d < p.d) near = Math.min(near, Math.hypot(hx - p.px[0], hy - p.px[1])); } return near; };
+  // Under the vest, as the unit readers: the first 250 mm of the straight way from the point to the eye crosses a triangle of the vest (dark by its corners' colour, y 0.75 to 1.05, |x| 0.30 or less, z -0.75 or more).
+  const seg = (p0, p1, a, b, c) => { const d = p1.clone().sub(p0), e1 = b.clone().sub(a), e2 = c.clone().sub(a), pv = d.clone().cross(e2), det = e1.dot(pv); if (Math.abs(det) < 1e-10) return false; const inv = 1 / det, tv = p0.clone().sub(a), u = tv.dot(pv) * inv; if (u < 0 || u > 1) return false; const qv = tv.clone().cross(e1), w = d.dot(qv) * inv; if (w < 0 || u + w > 1) return false; const k = e2.dot(qv) * inv; return k >= 0 && k <= 1; };
+  const under = (pts) => {
+    const n = pos.count, P = new Array(n); for (let i = 0; i < n; i++) { const q = new T.Vector3(); body.getVertexPosition(i, q); q.applyMatrix4(body.matrixWorld); P[i] = q; }
+    const vest = []; for (let k = 0; k < ix.count; k += 3) { const a = ix.getX(k), b = ix.getX(k + 1), c = ix.getX(k + 2); const mx = (P[a].x + P[b].x + P[c].x) / 3, my = (P[a].y + P[b].y + P[c].y) / 3, mz = (P[a].z + P[b].z + P[c].z) / 3; if (my < 0.75 || my > 1.05 || mz < -0.75 || Math.abs(mx) > 0.30) continue; const r = (col.getX(a) + col.getX(b) + col.getX(c)) / 3, g = (col.getY(a) + col.getY(b) + col.getY(c)) / 3; if (r < 0.30 && g < 0.22) vest.push([P[a], P[b], P[c]]); }
+    return { vest: vest.length, pts: pts.map((i) => { const p = P[i], dir = eye.clone().sub(p).normalize(), a = p.clone().addScaledVector(dir, 0.0003), b = p.clone().addScaledVector(dir, 0.25); let hit = false; for (const tr of vest) if (seg(a, b, tr[0], tr[1], tr[2])) { hit = true; break; } return { i, under: hit }; }) };
+  };
+  const inRange = [], kept = []; let run = false, runStill = false, last = 0, wMax = 0, ticks = 0; const acts = {};
+  while (v.state().tick < T_MAX && performance.now() - t < SCAN_MS && kept.length < 3) {
+    v.step(1); const world = v.state(); ticks++; last = world.tick; window.__pose(world); const w = wOf(); if (w > wMax) wMax = w;
+    if (w >= 0.4 && w <= 0.8) {
+      s.scene.updateMatrixWorld(true); const a = at(6204), b = at(7255), near = handNear(a, b), free = near > 45; const act = world.men.Sal.action;
+      inRange.push({ tick: world.tick, w, act, near: Math.round(near), pitch: pitch() }); acts[act] = (acts[act] ?? 0) + 1;
+      if (!run) { run = true; runStill = false; }
+      if (!runStill && ((free && kept.filter((k) => k.free).length < 2) || kept.length === 0)) {
+        const wPose = w, pPose = pitch(); const url = v.still("eyes"); stills++; runStill = true; const wStill = wOf(); s.scene.updateMatrixWorld(true); cam.updateMatrixWorld(true);
+        const a2 = at(6204), b2 = at(7255), u = under([6204, 7255]);
+        kept.push({ tick: world.tick, act, since: world.men.Sal.actionSince, free, near: Math.round(handNear(a2, b2)), wPose, wStill, pPose, pStill: pitch(), url, pts: [a2, b2].map((q) => ({ i: q.i, w: q.p.toArray(), px: q.px })), under: u });
+      }
+    } else run = false;
+  }
+  const load = async (u) => { const img = new Image(); await new Promise((r, j) => { img.onload = r; img.onerror = j; img.src = u; }); const c = document.createElement("canvas"); c.width = img.width; c.height = img.height; const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(img, 0, 0); return g; };
+  for (const k of kept) { const g = await load(k.url); const rgb = (x, y, r) => { const d = g.getImageData(Math.round(x) - r, Math.round(y) - r, 2 * r + 1, 2 * r + 1).data; const z = [0, 0, 0]; for (let q = 0; q < d.length; q += 4) { z[0] += d[q]; z[1] += d[q + 1]; z[2] += d[q + 2]; } return z.map((x) => Math.round(x / (d.length / 4))); }; for (const p of k.pts) { p.at = rgb(p.px[0], p.px[1], 0); p.mean5 = rgb(p.px[0], p.px[1], 2); } k.vestAt = rgb(600, 545, 2); }
+  return { auto, w0, wPose0, last, ticks, wMax, stills, inRange, acts, kept, ms: performance.now() - t, cam: { at: eye.toArray(), fov: cam.fov }, n: pos.count, name: body.name };
+}, { T_MAX, SCAN_MS });
+if (got.error) { console.log("K7180 MID STOPPED: " + got.error); await browser.close(); stop(); process.exit(2); }
+const f = (x) => x.toFixed(4);
+console.log(`K7180 MID night ${SEED}: autoplay ${got.auto}; ${got.ticks} ticks stepped, each posed with no picture, to tick ${got.last} in ${(got.ms / 1000).toFixed(1)} s; the weight at tick 0 after a still ${f(got.w0)}, after the pose alone ${f(got.wPose0)}; the greatest weight met ${f(got.wMax)}; ticks with the weight 0.4 to 0.8: ${got.inRange.length} (${Object.entries(got.acts).map(([k, n]) => `"${k}" ${n}`).join(", ") || "none"}); stills drawn ${got.stills}, kept ${got.kept.length}; eye ${got.cam.at.map((x) => (x * 1000).toFixed(0)).join(",")} fov ${got.cam.fov}; ${got.name}, ${got.n} points`);
+for (const r of got.inRange.slice(0, 40)) console.log(`K7180 MID in range: tick ${r.tick} "${r.act}" weight ${f(r.w)} pitch ${r.pitch.toFixed(1)} deg, nearest hand bone before a point ${r.near > 1e8 ? "none" : r.near + " px"}`);
+let n = 0;
+for (const k of got.kept) {
+  n++; const name = `S.mid${n}.t${k.tick}.rough.png`; fs.writeFileSync(path.join(out, name), Buffer.from(k.url.split(",")[1], "base64"));
+  console.log(`K7180 MID KEPT ${name}: tick ${k.tick}, Sal "${k.act}" since ${k.since}; the page's own weight after the pose alone ${f(k.wPose)}, after the still ${f(k.wStill)}; pitch ${k.pPose.toFixed(1)} and ${k.pStill.toFixed(1)} deg; nearest hand bone before a point ${k.near > 1e8 ? "none" : k.near + " px"} (${k.free ? "over 45 px" : "WITHIN 45 px"}); vest triangles ${k.under.vest}; the vest's colour at px (600, 545), mean of 5x5: ${k.vestAt.join(",")}`);
+  for (let j = 0; j < 2; j++) { const p = k.pts[j], u = k.under.pts[j]; console.log(`K7180 MID KEPT ${name} point ${p.i}: world ${p.w.map((x) => (x * 1000).toFixed(1)).join(", ")} mm; px ${p.px.map((x) => x.toFixed(1)).join(", ")}; colour at the px ${p.at.join(",")}; mean of 5x5 px ${p.mean5.join(",")}; by the way to the eye: ${u.under ? "UNDER the vest" : "not under the vest"}`); }
+  k.url = undefined;
+}
+fs.writeFileSync(path.join(out, "mid.json"), JSON.stringify(got));
+for (const l of consoleLines.filter((l) => /error/i.test(l)).slice(0, 6)) console.log("page: " + l.slice(0, 300));
+await browser.close();
+stop();
+process.exit(0);
