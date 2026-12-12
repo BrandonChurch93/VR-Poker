@@ -1,0 +1,83 @@
+join1_turn_paper_note2.txt -- A SECOND DATED NOTE BESIDE join1_turn_paper.txt (the paper is not written again: the lead's B6939 (1);
+this note is asked by B6939 (3)). Clock read 4:38:54 AM MT, Dec 12, 2026, before writing. By /root/vince_head_second.
+It adds the result of the sum the lead ordered in B6939 (2): at the two pairs where rows 719 and 585 turn together on both files,
+(s 4.00, g -0.75) and (s 4.50, g -1.50), what note 1 left NOT SUMMED, in the lead's order: A TURN OF THE STICK, A SHORTER STICK,
+ANOTHER UNIT OF LAY (rows_more.print.txt on this branch; words and forecast rows_more_words.txt pushed before the tool existed,
+the tool rows_more.py before its run). By file; no make, no draw, no head file changed. Nothing here is called MET and nothing is
+called a cure. Every figure below is MEASURED from that print. "film / rough" is the order of every pair of figures.
+
+WHAT WAS SUMMED: 22 reads a pair, 44 in all, and s = 0, g = 0 for the controls. One start, 92.5 s against a bound of 135 s,
+peak 153 MB, root 2,188 MB at the start and at the end. Controls hold on both files at s 0, g 0; the two pairs as they stand
+agree with rows_pair3.print.txt within 0.0036 / 0.0039 mm (rows 585 and P2) and 0.0049 / 0.0048 mm (row 719), bar 0.006 mm, the
+places the same. Forecast: U1, U2, U3, U4, U6, U7 HELD; U5 FELL (see THE MISS below).
+
+THE PAIRS AS THEY STAND: row 719 holds / holds, row 585 holds / holds, row 596 red / holds, row 665 red / red, P2 holds / red,
+row 540's four cells: 3 / 4 of their twelve parts outside their give (at s 0, g 0 as the files stand: 2 / 3).
+
+A. A TURN OF THE STICK. 16 reads: about the up axis ("yaw") and about the level axis square to the stick ("tilt"), each by -4, -2,
++2, +4 degrees, about the stick's own place nearest a lip in FACES.rest at the pair (film: 8.5 mm along from the inner end at both
+pairs; rough: 7.5 mm and 7.0 mm). The stick's own line is (0.683, -0.408, 0.606), x his left, y up, z front. On film at
+(4.00, -0.75): yaw -4 carries the outer end (-2.57, +0.00, +2.70) mm; tilt -4 carries it (-1.34, -3.67, -1.19) mm; tilt +4
+(+1.15, +3.78, +1.02) mm. A tilt over 0 lifts the outer end.
+ - Row 665: turns at none of the 16 (red on both files at each).
+ - Row 596 on film: turns at none (3 to 5 show at each).
+ - P2 on rough: turns at none (-0.616 to -0.907; the window is -0.3 to +0.5 mm).
+ - Row 540: its twelve parts all inside at none. Parts outside: yaw -4: 2 / 3; yaw -2: 3 / 3; yaw +2: 4 / 5 at (4.00, -0.75) and
+   5 / 5 at (4.50, -1.50); yaw +4: 5 / 5; tilt -4: 3 / 4; tilt -2: 3 / 4; tilt +2: 4 / 5; tilt +4: 6 / 7. The slopes on film at
+   (4.00, -0.75), laugh, rest, scowl, sideEye: as the pair stands 30.4, 30.2, 29.9, 30.0; tilt -4: 34.9, 34.7, 34.5, 34.6;
+   tilt -2: 32.6, 32.5, 32.2, 32.3; tilt +2: 28.1, 27.8, 27.6 (outside), 27.7; tilt +4: 25.7, 25.5 (outside), 25.2 (outside),
+   25.3 (outside).
+ - Row 585: holds on both files at all 16 (film +0.438 to +0.474, rough -0.209 to -0.300). The -0.300 is rough at tilt +4,
+   (4.50, -1.50): it prints as holding AT the window's end of -0.3 mm; a margin, not a plain hold.
+ - Rows 719 and 585 together on both files: at 13 of the 16 (every yaw at both pairs; tilt -2 and +2 at both pairs; tilt -4 at
+   (4.50, -1.50)). Row 719 goes red at 3: tilt -4 at (4.00, -0.75), film's rest -0.054 mm; tilt +4 at (4.00, -0.75), film's rest
+   -0.003 mm; tilt +4 at (4.50, -1.50), rough, where the scowl's lower lip prints 3.00 mm against the radius 3.00 mm and the row
+   prints red.
+
+B. A SHORTER STICK. The radius and the ring of the inner end are left as they are.
+ B1. The outer end cut by 4, 8, 12, 16 mm (8 reads).
+ - Rows 665, 596 on film, P2 on rough: turn at none. Every printed figure of rows 719, 585, 596, 665 and P2 is as the pair stands.
+ - Rows 719 and 585: hold together on both files at all 8, unchanged.
+ - Row 540, parts outside: cut 4 mm: 2 / 3; cut 8 mm: 0 / 1; cut 12 mm: 0 / 0; cut 16 mm: 2 / 1; the same counts at both pairs.
+   The lengths outside the lips at (4.00, -0.75), laugh, rest, scowl, sideEye (the pair as it stands: film 0.3980, 0.5285, 0.5181,
+   0.5037; rough 0.4072, 0.5628, 0.5368, 0.5405):
+     cut  8 mm: film 0.3425, 0.4542, 0.4459, 0.4317, all inside | rough 0.3513, 0.4850 (outside), 0.4613, 0.4651
+     cut 12 mm: film 0.3150, 0.4173, 0.4100, 0.3959, all inside | rough 0.3236, 0.4463, 0.4238, 0.4277, all inside
+     cut 16 mm: film 0.2876, 0.3806, 0.3743 (outside), 0.3604 (outside) | rough 0.2960, 0.4078, 0.3865 (outside), 0.3905
+   So by sum, with the outer end cut by 12 mm, all twelve parts of row 540's four cells lie inside their give on both files at
+   both pairs; by 8 mm on film alone; by 16 mm the scowl's length falls under its give on both files. This is a sum of the cells
+   alone: row 540 stays NOT MET, no stick is made, and how it reads at the seat is UNKNOWN.
+ B2. The inner end cut by 2, 4, 6 mm (6 reads).
+ - Row 596 on film: turns at the cut of 6 mm at both pairs (0 show). At 2 mm: 3 and 5 show (as the pairs stand); at 4 mm: 1 and 2.
+ - At that cut of 6 mm row 719 goes red on both files at both pairs: the scowl's upper lip stands 3.99 / 4.38 mm from the stick
+   at (4.00, -0.75) and 4.25 / 4.55 mm at (4.50, -1.50), over the radius 3.00 mm. And row 665 opens further: film
+   4,11,11,13,13,13,13,13,13,13,13 and 8,13,13,13,13,13,13,13,13,13,13; rough 13 at all eleven rises at both pairs.
+ - Row 665: turns at none. P2 on rough: turns at none (-0.782, -0.782, -0.780; -0.710, -0.710, -0.633). Row 540: 3 / 4 at each.
+ - Rows 719 and 585 hold together on both files at 2 and 4 mm, unchanged; row 585 is unchanged at 6 mm too.
+
+C. ANOTHER UNIT OF LAY. 12 reads: 1.0 mm more along his left, up, front, each way, on top of the pair's own lay.
+ - Row 665: turns at none. Row 596 on film: turns at none (3 to 5 show). Row 540: all inside at none (3 / 4 at eleven of the
+   twelve, 3 / 3 at lay -1 mm front, (4.00, -0.75)).
+ - P2 on rough: turns at 4 reads: lay +1 mm up (+0.029 and +0.113) and lay +1 mm front (-0.219 and -0.132). At those four film's
+   P2 goes red (+0.765, +0.864, +0.620, +0.717) and film's row 585 goes red (+1.182, +1.167, +1.164, +1.148); at lay +1 mm up row
+   719 is red on both files at both pairs (at (4.00, -0.75) the scowl's lower lip stands 3.18 / 3.46 mm, over the radius).
+ - Rows 719 and 585 together on both files: at none of the 12. Lay +1 mm his left: row 585 red on rough (-0.388, -0.439). Lay -1 mm
+   his left: row 585 red on film (+0.677, +0.651). Lay -1 mm up and -1 mm front: row 585 red on rough (-0.950, -1.011, -0.892,
+   -0.944) and row 719 red on both files at three of those four.
+
+OVER ALL 44 READS: no read has rows 719, 585, 596, 665, P2 and all twelve parts of row 540's cells holding together on both files.
+Row 665 is red on both files at every read. What turns something that the pairs leave red: the outer end cut by 12 mm (row 540's
+cells, both files); the inner end cut by 6 mm (film's row 596, at the cost of row 719 on both files and more of row 665); lay
++1 mm up or front (rough's P2, at the cost of film's P2 and film's row 585).
+
+THE MISS: forecast line U5 FELL. I forecast the sign of the tilt's work on the slope wrong: the stick's outer end lies low, so a
+tilt over 0, which lifts it, LOWERS the slope (figures under A). And in Report 406 I wrote that a yaw of 4 degrees carries the
+outer end "2.57 mm left-and-front"; the print says (-2.57, +0.00, +2.70) mm with x his left: 2.57 mm against his left and 2.70 mm
+to the front. The print stands, not my mail's words.
+
+NOT SUMMED: any step between or past those named (a turn between the 2-degree steps or past 4 degrees; a cut between the steps;
+a lay other than 1.0 mm; any g or s between the steps of 0.25 mm); two of the three changed together; a roll about the stick's
+own line; a thinner stick. UNKNOWN: how any of it reads at the seat.
+
+WHAT STANDS: no stick made, no head file changed, nothing placed, offered or laid. Row 540 NOT MET; join 1 closed; the NOT MET
+list as the lead holds it, unchanged.
