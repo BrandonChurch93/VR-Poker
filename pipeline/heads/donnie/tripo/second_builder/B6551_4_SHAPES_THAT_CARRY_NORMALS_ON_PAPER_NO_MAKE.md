@@ -3574,3 +3574,19 @@ again yet.
 A second miss of order: 289 and 176 above (6:08 PM) were
 written in the same command as the line that printed them.
 Forecasts in all: 291 cells, 71 not held, 3 not judged.
+
+## The two older checks run again, the checks' own records left out: FORECAST (6:11 PM MT)
+
+The tool of 700532846, not changed. Lines 2644 to 2868 against
+the b6632 and b6609 json records; lines 2869 to 3077 against
+the b6632, b6635 and b6609 json records (b6635 holds more
+records now than at 5:55 PM); in both, every file named
+"_check_of_" left out. New files; the records of VK13 and
+VK15 stay as they are. Forecast:
+- VK21: lines 2644 to 2868: 45 to 68 in 100 found (68.5 as
+  run).
+- VK22: lines 2869 to 3077: 50 to 71 in 100 found (71.4 as
+  run).
+- VK23: the numbers that fall out of "found" by it, read by
+  eye: none stands as a count where a record holds another
+  number.
