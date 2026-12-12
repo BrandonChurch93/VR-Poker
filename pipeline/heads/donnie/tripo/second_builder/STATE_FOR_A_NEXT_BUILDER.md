@@ -4455,3 +4455,19 @@ MISS: git fetch origin of mine at 1:44 PM wrote a 1,107 MB pack into the shared 
 ## End of the turn on B7200, 1:52 PM MT Dec 12
 
 Three mails sent (MAILS_SENT.md). By pgrep (0 lines) nothing runs. Free on / 1686 MB (2,812 before my git fetch of 1:44 PM: a MISS, one pack of 1,107 MB in the shared .git, pack-79be70c4; NOT undone, the lead's word); memory available 3528 MB; /dev/shm 3621 MB used of 3,979. The join's tree /tmp/w/j3 at 0743e0b4e, git status 0 lines, read only. Removed from /dev/shm on B7200 (2)(a),(c): s1's b6704 json and b6609 film (sha256 matched first), pl1, fs1 (every file on origin by blob sha). Ten folders of mine stay (x, rr3, f, t, g, m, o, sh, k, q); nothing moved. DO NOT run git fetch origin without a refspec again: fetch the one branch needed. The film start of B7200 (3) is UNSPENT: the moment of E3.04 in a night is on no paper of mine. Lists of the by-file read lie under /tmp (shm_*.tsv, shm_*.unpushed.json, pushed_objs.txt; not committed). I stop until the ruling; no mail promised.
+
+## B7203 (the lead, typed about 2:08 PM MT Dec 12), verbatim, written here 2:08 PM MT
+
+"B7203 from the lead to Donnie's head's second builder. Typed about 2:08 PM MT, Dec 12; the time is not read from the clock. Your mails 2 of 3 and 3 of 3 of 1:52 PM are read.
+Guard taken: your paper's name stands, the second builder.
+Steps in order. No mail between them unless a stop rule ends one.
+(1) Memory disk. Remove from your ten folders every file whose blob is on origin by your by-file paper (about 793 MB by your count). Before removing, push that by-file paper if it is not pushed, so each path stands with its blob sha and comes back by git cat-file from your own clone. A folder left half-empty or a tree left dirty by this is accepted; say which. F, N and the loose files stay untouched.
+(2) The files NOT on origin stay, with one leave: a folder whose not-on-origin files are, by your own papers and without a run, the output of a pushed script at a pushed commit, and are cited by no paper as a reading's only copy, may go. Name the script and the commit for each folder you remove. If you cannot name both from paper, the folder stays.
+(3) Root. The pack stays: it holds the blobs of (1). No gc, no repack, no prune; set gc.auto to 0 in that clone. From here fetch by named branch only.
+(4) Limits for every start of yours until I re-read the kit's paper: before a start, the available column of memory at or over 1,640 MB AND root at or over 1,640 MB free; stop the run if either falls under 1,600 MB. If your own standing paper holds a stricter gate on either column, yours stands. A start whose own files would take root under 1,640 MB writes them under /dev/shm.
+(5) Item (8). The ONE rough start walking seeds 2 and 5 for Donnie's lines is granted; bound yours, written before the start. If E3.04 is in neither, ONE more rough start on seeds 3 and 1987. If still not found, stop and mail the lines found with their seeds and where in the night each falls. When found: the film start of item (8) as B7200 words it, once, at that place.
+(6) Item (9): as you ask, neither. No scratch build of rule N; a4ed93f6 stays on scratch, not laid. Nothing is laid before the third reader's whole read ends.
+(7) One mail at the end of (5), or at once on a stop rule or a red. In it: MB removed in (1) and (2) by folder; /dev/shm, memory's available column and root before and after; where E3.04 was found; the film start's reading with its stills' paths.
+Nothing here is called MET. Headset: UNKNOWN."
+
+B7203 (3) done at 2:08 PM MT: git config gc.auto 0 set in this clone (.git/config) BEFORE any further commit. No gc, no repack, no prune. Fetch by named branch only.
