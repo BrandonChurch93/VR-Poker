@@ -1,0 +1,29 @@
+c219.py: the patches of label c218p, all rows. Dark is Lum under 40. Outward is to the right at the picture's right corner, to the left at its left.
+== film, the picture's right: patch x 867 to 957, y 511 to 571 (5551 px); corner point 2342 in column 912, row 541; the loop's outermost point 2222 at px 913.7, 543.1, column 914; box x 906 to 915, y 
+   (a) hollow px in the patch 723, its outermost column 912. Outward of the point's column 912: 0 px (columns none, rows none). Outward of the loop's outermost point's column 914: 0 px (columns none, 
+   (b) px under Lum 40 in the patch: 1954; of them hollow 713; NOT hollow 1241: skin 1241 (columns 867 to 933, rows 511 to 557); gums 0 (columns none, rows none); lower teeth 0 (columns none, rows non
+       the dark skin px by how far the nearest hollow px stands: touching 18; 2 to 3 px 1; 4 px or more 1222 (columns 867 to 933, rows 511 to 557, least Lum 1.5)
+       dark skin px outward of the hollow's own outermost column 912: 494 (rows 515 to 557; least Lum 1.5); by column: 913:18 914:17 915:15 916:16 917:18 918:17 919:17 920:19 921:21 922:23 923:29 924:
+       in the box: skin px 22, of them dark 2; the least Lum of skin 28.8 at px 912, 541, 1 px from the nearest hollow px; the dark skin px as column,row:Lum: 912,541:28.8 913,545:34.0
+== film, the picture's left: patch x 717 to 807, y 516 to 576 (5551 px); corner point 1705 in column 762, row 546; the loop's outermost point 2343 at px 761.7, 541.7, column 762; box x 759 to 768, y 5
+   (a) hollow px in the patch 799, its outermost column 760. Outward of the point's column 762: 4 px (columns 760 to 761, rows 542 to 544). Outward of the loop's outermost point's column 762: 4 px (co
+   (b) px under Lum 40 in the patch: 1689; of them hollow 791; NOT hollow 898: skin 896 (columns 741 to 807, rows 516 to 556); gums 0 (columns none, rows none); lower teeth 0 (columns none, rows none)
+       the dark skin px by how far the nearest hollow px stands: touching 6; 2 to 3 px 0; 4 px or more 890 (columns 741 to 807, rows 516 to 556, least Lum 4.1)
+       dark skin px outward of the hollow's own outermost column 760: 412 (rows 518 to 556; least Lum 5.9); by column: 741:3 742:20 743:26 744:28 745:33 746:36 747:35 748:33 749:28 750:23 751:21 752:2
+       in the box: skin px 33, of them dark 0; the least Lum of skin 65.4 at px 763, 547, 1 px from the nearest hollow px; the dark skin px as column,row:Lum: none
+== rough, the picture's right: patch x 865 to 955, y 501 to 561 (5551 px); corner point 2850 in column 910, row 531; the loop's outermost point 2795 at px 911.6, 539.5, column 912; box x 904 to 913, y
+   (a) hollow px in the patch 619, its outermost column 907. Outward of the point's column 910: 0 px (columns none, rows none). Outward of the loop's outermost point's column 912: 0 px (columns none, 
+   (b) px under Lum 40 in the patch: 2000; of them hollow 613; NOT hollow 1387: skin 1379 (columns 865 to 934, rows 501 to 560); gums 0 (columns none, rows none); lower teeth 0 (columns none, rows non
+       the dark skin px by how far the nearest hollow px stands: touching 29; 2 to 3 px 2; 4 px or more 1348 (columns 865 to 934, rows 501 to 560, least Lum 0.9)
+       dark skin px outward of the hollow's own outermost column 907: 662 (rows 511 to 560; least Lum 0.9); by column: 908:16 909:17 910:19 911:18 912:19 913:18 914:18 915:17 916:21 917:20 918:19 919:
+       in the box: skin px 60, of them dark 8; the least Lum of skin 1.1 at px 913, 530, 9 px from the nearest hollow px; the dark skin px as column,row:Lum: 913,530:1.1 912,530:1.3 911,530:1.7 910,53
+== rough, the picture's left: patch x 714 to 804, y 517 to 577 (5551 px); corner point 2808 in column 759, row 547; the loop's outermost point 2808 at px 759.0, 547.0, column 759; box x 756 to 765, y 
+   (a) hollow px in the patch 937, its outermost column 761. Outward of the point's column 759: 0 px (columns none, rows none). Outward of the loop's outermost point's column 759: 0 px (columns none, 
+   (b) px under Lum 40 in the patch: 1769; of them hollow 934; NOT hollow 835: skin 834 (columns 740 to 804, rows 517 to 557); gums 0 (columns none, rows none); lower teeth 0 (columns none, rows none)
+       the dark skin px by how far the nearest hollow px stands: touching 7; 2 to 3 px 0; 4 px or more 827 (columns 740 to 804, rows 517 to 557, least Lum 4.5)
+       dark skin px outward of the hollow's own outermost column 761: 480 (rows 517 to 557; least Lum 8.0); by column: 740:4 741:16 742:22 743:27 744:32 745:34 746:36 747:35 748:35 749:34 750:29 751:2
+       in the box: skin px 42, of them dark 0; the least Lum of skin 46.5 at px 763, 550, 1 px from the nearest hollow px; the dark skin px as column,row:Lum: none
+Read only. Nothing started. Nothing deleted. It names no value for any file and calls nothing MET.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+(0 lines left out of 28; limit 60)

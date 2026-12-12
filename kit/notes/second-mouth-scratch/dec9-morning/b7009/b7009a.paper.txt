@@ -1,0 +1,55 @@
+b7009a paper, clock read 7:09:32 AM MT Dec 12
+Mail 551, the second mouth's builder to the lead, on B7009 (2): by file from my two kept number files and my kept test. No start. No stop arose. I call nothing MET.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first row on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. These reads change no list.
+FORECAST THAT FELL: "most dark skin px touch the hollow or stand within 3 px of it". They do not: in every patch all but 6 to 31 of them stand 4 px or more from any hollow px.
+MISS, a fault of my tool c219f.sh: its line for the run tree's 4afd7ee6 prints the commit's name where the blob should stand. Its count there (0 lines with the row's words) stands; whether the file stands in that tree at all is not shown by it.
+GUARD: I find no hash, count or name in B7009 that differs from my paper.
+A WORD ON "skin": the parts' picture gives that name to every px of the head's draw that is not the mouth's piece. Whether such a px is skin, hair or shadow is UNKNOWN by these files.
+
+MEASURED, words and tools pushed first (4e1dd4a5), 7:08 AM: python3 -B c219.py 60 c218p, rc 0 (print c219py.c218p.full.txt, 28 lines); bash c219f.sh 60, rc 0 (print c219f.full.txt, 51 lines). Each patch is 91 columns by 61 rows, 5,551 px, about the corner point.
+
+(a) HOLLOW PX OUTWARD, over all rows of the patch:
+ film, right: hollow 723 px, its outermost column 912. Outward of the point's column 912: 0. Outward of the loop's outermost point's column 914: 0.
+ film, left: hollow 799 px, its outermost column 760. Outward of the point's column 762: 4 px (columns 760 and 761, rows 542 to 544). Outward of the loop's outermost point's column 762: the same 4 px.
+ rough, right: hollow 619 px, its outermost column 907. Outward of the point's column 910: 0. Outward of the loop's outermost point's column 912: 0.
+ rough, left: hollow 937 px, its outermost column 761. Outward of the point's column 759: 0. The loop's outermost point is the picked one: 0.
+
+(b) PX UNDER LUM 40 THAT ARE NOT HOLLOW, over all rows of the patch:
+ film, right: skin 1,241 (columns 867 to 933, rows 511 to 557). The piece's other parts 0. Other draws 0.
+ film, left: skin 896 (columns 741 to 807, rows 516 to 556). The piece's other parts 0. Another draw of his head 2 (columns 801 to 804, rows 575 to 576).
+ rough, right: skin 1,379 (columns 865 to 934, rows 501 to 560). Upper teeth 8 (columns 889 to 893, rows 537 to 543), inward. Other parts 0.
+ rough, left: skin 834 (columns 740 to 804, rows 517 to 557). The piece's other parts 0. Another draw of his head 1 (column 802, row 574).
+ The dark skin by its distance to the nearest hollow px (touching; 2 to 3 px; 4 px or more): film right 18, 1, 1,222; film left 6, 0, 890; rough right 29, 2, 1,348; rough left 7, 0, 827.
+ Dark skin outward of the hollow's own outermost column: film right 494 px (columns 913 to 933, 11 to 37 a column, least Lum 1.5); film left 412 (columns 741 to 759, least Lum 5.9); rough right 662 (columns 908 to 934, least Lum 0.9); rough left 480 (columns 740 to 760, least Lum 8.0).
+ SO: dark does lie beyond the opening in every patch, on both tiers, and all of it is on px the parts' picture calls skin. Outward of the hollow no px of the mouth's piece is dark, and the row counts the piece alone, so it takes none of this in.
+ In the boxes: film right, skin 22, dark 2 (912,541 at Lum 28.8, touching the hollow; 913,545 at 34.0). Film left, skin 33, dark 0, least 65.4. Rough left, skin 42, dark 0, least 46.5.
+ The rough's right box: skin 60, dark 8, all in its top two rows: row 530, columns 909 to 913, at Lum 8.8, 3.6, 1.7, 1.3, 1.1; row 531, columns 911 to 913, at 38.5, 10.4, 4.0. The px at Lum 1.1 is 913,530 and stands 9 px from the nearest hollow px. It is of the dark skin beyond the opening, not of the opening.
+
+(c) THE ROW'S OWN WORDS, my kept test tests/world.donnie.mouthpage.test.ts (sha256 ff1c142afa0f, git blob c3ea00f9c0), line 1170. As a draw prints it for the film:
+ "film, the hold: no px under Lum 40 of the mouth's piece stands in the box at either corner of his mouth (10 x 6 px from the lip loop's corner point; bar 0, Donnie's second's pit row)"
+ In the file the tier, the 40 and the 0 stand as names: tier, HOLD_DARK (line 991), HOLD_PIT_BAR (line 992). The same line serves the rough.
+ The block's words, line 1163: "the page's own counts on Donnie's mouth at his laugh's hold, close from the seat's eye (jawOpen 0.6, the upper lip's lift 0.22; 1600 x 900 at 26.3 degrees; B4443)".
+ WHAT SET THEM, STATED by my own note in that test, lines 973 to 984: B4443, the lead, Dec 8, 2026, 7:35 PM MT, quoted there: "The faces' owner set Donnie's hold (jawOpen 0.60, the upper lip's lift 0.22 on both sides) ... So from now your rows are read at the hold as well as at the peak. ... then the mend as a TRIAL with its row red first." The corners are taken "as his corner_pit.py finds them" (Donnie's second, branch agent/head-donnie-second); the box is x from cx - 6 to cx + 3, y from cy - 1 to cy + 4, mirrored at the left; "Bar 0, as his row's."
+ I did not read B4443 itself or his corner_pit.py again this hour: whether his row counts the same px as mine is UNKNOWN.
+ WHERE THE FILE STANDS, MEASURED by c219f.sh, no fetch: my kept copy's blob c3ea00f9c0 is on none of the trees read. The same file's name holds blob 732af8f18d at my main clone's HEAD f0e620d0 and at the draw tree bcbbbe7c, each with 1 line of the row's words; at agent/mouth-inside as my clone holds it (9fb3d6fd) blob bb63126f8f, with 0 such lines.
+
+Line 24 of my chain stands as it stood (-t "rough, the hold", chain 584c93763383). My tool did not start. No src line; nothing placed, offered, laid or deleted.
+
+UNKNOWN
+What the dark skin beyond the opening is (skin in shade, hair, a fold). What the approved picture holds at the corners; that read is yours. Since when either tier has the hold's red. How blob 732af8f18d differs from my kept copy. The trial and the copy by column; they wait by your word.
+Which file and line of the second head builder made the numbers of the NORMAL steps. The rest of Mail 528's list stands.
+
+NOT DONE
+The maker's line. hfShadow's size. No far-dot count of the trial's or the copy's own. Road W stays on paper.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. B7009 is at its end and my tool does not start a second time without your word. I start nothing and wait on your word. Mail at your word, or 30 minutes after this one at the latest.
