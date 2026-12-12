@@ -1,0 +1,13 @@
+tally_b6832.py | the print /dev/shm/mi/b6832/px5.out: px 5, places read 25 (middles 5, sample places 20)
+tally_b6832.py | the nearest skin face of any facing faces the eye: at 25 of 25 places (middles 5 of 5, sample places 20 of 20)
+tally_b6832.py | the place lies inside a facing skin face: at 25 of 25 places (middles 5 of 5, sample places 20 of 20); only a plane covers it: at 0
+tally_b6832.py | px from that skin face's outline: least 0.012 at (504, 545) b, greatest 0.763 at (502, 562) b; under 0.05 px at 4: (504, 545) b 0.012, (472, 535) middle 0.028, (472, 535) a 0.013, (472, 535) d 0.026
+tally_b6832.py | those skin faces' least height: 1.656 to 2.930 px; different skin faces named: 8
+tally_b6832.py | a facing face of the px's own part holds the place: at 22 of 25 places; of those, behind the skin at 22, before it at 0; least behind 15.28 mm at (472, 535) c; no facing face of the part holds the place at 3: (502, 562) middle, (502, 562) c, (502, 562) d
+tally_b6832.py |   px (504, 545): the part against the skin, middle, a, b, c, d (minus is behind): -29.55, -29.45, -65.11, -50.61, -29.65 mm; px from the skin face's outline: 0.401, 0.331, 0.012, 0.359, 0.470
+tally_b6832.py |   px (497, 527): the part against the skin, middle, a, b, c, d (minus is behind): -72.43, -70.64, -19.53, -69.82, -74.17 mm; px from the skin face's outline: 0.070, 0.236, 0.320, 0.179, 0.114
+tally_b6832.py |   px (502, 562): the part against the skin, middle, a, b, c, d (minus is behind): none, -59.24, -60.51, none, none mm; px from the skin face's outline: 0.426, 0.632, 0.763, 0.088, 0.219
+tally_b6832.py |   px (528, 556): the part against the skin, middle, a, b, c, d (minus is behind): -19.15, -19.40, -19.50, -21.49, -18.89 mm; px from the skin face's outline: 0.696, 0.398, 0.436, 0.459, 0.529
+tally_b6832.py |   px (472, 535): the part against the skin, middle, a, b, c, d (minus is behind): -20.05, -19.97, -63.79, -15.28, -20.25 mm; px from the skin face's outline: 0.028, 0.013, 0.323, 0.172, 0.026
+tally_b6832.py | the named triangle holds the place: at 0 of 4 middles and at 1 of 16 sample places: 8765 at (497, 527) b (-19.53 mm); px with one sample place or more held: 1 of 4
+tally_b6832.py | the named triangle's plane against the skin, beside R-a's mm of Report 430: the same to 0.005 mm at 20 of 20 places; greatest difference 0.000 mm
