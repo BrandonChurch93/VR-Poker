@@ -1,0 +1,29 @@
+MY CHAIN TOOL: before the change 28 lines, sha256 b152ec7e7d92; now 28 lines, sha256 084a6741464b; bash -n now: no fault
+lines that differ: 4; their numbers: 10,11c10,11 18c18 27c27 
+EACH GATE, WALL AND STOP, count of lines before and now:
+   '-ge 1640': before 1, now 1
+   '-ge 3250': before 1, now 1
+   '-lt 3050': before 1, now 1
+   '-lt 1600': before 1, now 1
+   '-gt 800': before 1, now 1
+   'sleep 1; done': before 1, now 1
+   'sleep 4': before 1, now 1
+   'KILL; break': before 3, now 3
+   'cap.sh': before 2, now 2
+WHAT WAS ADDED, by the diff's own words (the letters in the new lines that the old lines do not have):
+   + $D/$N.shmhigh; : >
+   + hs=-1;
+   + s=$(SH); [ -n "$s" ] && [ "$s" -gt "$hs" ] && { hs=$s; echo "$hs MB used at $(CK)" > $D/$N.shmhigh; };
+   + highest use of /dev/shm $(cat $D/$N.shmhigh 2>/dev/null),
+THE READERS OF LINE 11, run here: clock 4:29:34 AM; df of /tmp 3615 MB free; free 7169 MB; /dev/shm in use 1 MB
+   df -m /dev/shm, its second line: tmpfs 3979 1 3979 1% /dev/shm
+THE NEW STATEMENT OF LINE 18, run three times here with hs=-1 at the start (file /tmp/l99/c203try.shmhigh):
+   pass 1: s '1' hs 1; the file says: 1 MB used at 4:29:34 AM
+   pass 2: s '1' hs 1; the file says: 1 MB used at 4:29:34 AM
+   pass 3: s '1' hs 1; the file says: 1 MB used at 4:29:34 AM
+   with an empty reading (s forced empty): not taken, no fault
+LINE 27 now, from 'lowest free memory': lowest free memory $(cat $D/$N.lowmem), highest use of /dev/shm $(cat $D/$N.shmhigh 2>/dev/null), $(cat $D/$N.reads) reads, wall $(( $(date +%s) - T0 
+The chain was not started. No draw. Nothing of the game's started. Nothing deleted. SECONDS: 0
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+(0 lines left out of 28; limit 40)

@@ -1,0 +1,27 @@
+b6938.words4.txt -- the second mouth's builder, words and forecast for B6938 (3). Pushed with its tool first.
+A MISS OF MY PAPER, found before any start: Mail 537 said "npm writes one debug log a start". It did not say that npm
+ also TAKES AWAY its own oldest logs. By a hand read of npm's own file log-file.js (lines 235 to 245) a start removes
+ the old logs over logs-max, and logs-max is 10 by npm's own list. 11 old logs stand in /home/user/.npm/_logs.
+ So each version read AS MY PAPER HAD IT would make npm delete 1 old log of its own: 2 in all.
+ Your rulings stand: nothing is deleted without the lead's word. So I start NEITHER read as the paper had it.
+
+THE TOOL: c204.sh <vitest|vite> <bound s> <print limit> <byfile|keep|asis> [word]
+ ONE START NOW, and it starts no npx: timeout 60 bash c204.sh vitest 30 30 byfile > c204.byfile.out (cwd /tmp/l99).
+  It prints the state and npm's rule from its file, with the count a start would take away. Prints: c204.byfile.out,
+  c204.vitest.byfile.full.txt.
+ THE TWO READS THEMSELVES STAY ON PAPER until the lead's word on the way:
+  way keep: (cd /tmp/wtJ && npm_config_logs_max=1000 timeout -k 5 30 npx vitest --version), then the same with vite.
+            One environment name more than my paper had. By file npm then deletes none of its logs and writes 1.
+  way asis: the paper's command with nothing added. By file npm deletes 1 old log of its own a start. The tool does
+            not start this way without the fifth word "word".
+  Either way one at a time; before and after: clock, root MB, memory, /dev/shm, the names in /home/user/.npm, whether
+  _cacache came back, the logs gone and new by name, files newer than the start's mark, the run tree's HEAD and status.
+
+FORECAST for the start now (byfile): 11 old logs; asis takes away 1, keep 0: 9 in 10. Cost under 2 s.
+FORECAST for a read, when ruled (as Mails 528 and 537 had it): 2 to 10 s; disk under 1 MB; memory under 300 MB;
+ it prints vitest 4.1.12 and vite 8.4.1; 1 new log. _cacache comes back: 1 in 3. The run tree's status stays at 0 lines: 9 in 10.
+ If a start ends by its bound alone with no reading, it may go once more at 45 s (B6938 (5)); I say so in the mail.
+
+GATES: no start under 1,640 MB of free memory, stop at 1,600 MB; disk floor 3,000 MB on root. Both as my paper has them.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+ 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
