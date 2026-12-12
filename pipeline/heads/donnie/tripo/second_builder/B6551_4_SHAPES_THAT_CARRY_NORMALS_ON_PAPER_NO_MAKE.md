@@ -6751,3 +6751,16 @@ E1.08 frame 19, lips' box, 799 points moved.
   frown pair too.
 - Why: NOT READ. No cause supposed. One frame, by sum, on paper.
 - Tally: 453 cells, 108 not held, 4 not judged.
+
+### Forecast LV, written 10:29 PM MT before one run
+
+A NEW reader of mine, points_of_a_point_beside_point_record_that_
+lie_on_low_triangles.py, on the LU record and film ecafd11e, under
+0.05 mm. NO head file made. Out: b6437/b6776_e1_08_frame_19_points_
+further_off_that_lie_on_triangles_under_0_05_mm.json.
+
+- LV1 (a CHECK against my record b6437/b6685_off_by_point_with_the_
+  points_on_triangles_under_0_05_mm_left_out...json): 849 skin
+  points in the box, 46 of them on triangles under 0.05 mm.
+- LV2 (a GUESS): of the 40 further off with the nine, 20 or more
+  are of those 46.
