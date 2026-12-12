@@ -3333,3 +3333,12 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   fell. Tally 760 cells, 175 not held, 5 not judged.
 - Sums in memory; no weight, row, way, face or set is picked or
   offered. No start is running. This read is not yet mailed.
+
+## Note of 8:22 AM MT Dec 12
+
+- Mail of 8:21 AM sent (read OI, item 217, and the two faces by
+  file). Next mail 8:47 AM. No start is running. Tally 760
+  cells, 175 not held, 5 not judged. Last item 217; next 218.
+- Readers of this line since 7:55 AM (all new files, by sum):
+  OD 68c35a4e3, OE c1580802a, OF 33b53df28, OG 366f6a53a, OH
+  8a8cc43aa, OI b5ad99a7c; run scripts /dev/shm/s1/o{d..i}.sh.
