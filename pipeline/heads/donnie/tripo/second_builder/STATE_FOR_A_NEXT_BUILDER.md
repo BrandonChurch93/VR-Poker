@@ -2452,3 +2452,9 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   pair stands in 97.8 in 100 of the 230 frames. Forecasts 434 cells,
   105 not held, 4 not judged. One page item 121. 9:53 PM mail sent;
   next 10:18 PM.
+
+- 10:05 PM MT Dec 11: B6776 arrived 10:01 PM (the lead rules from two
+  lines on paper: the cheapest fit's cost and the one NOT MET line
+  it could bear on). Both written in the B6551 paper and one page
+  item 122. SF read done, SF2 fell. Forecasts 437 cells, 106 not
+  held, 4 not judged. No fit run; none to be run without his word.

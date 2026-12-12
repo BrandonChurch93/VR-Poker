@@ -1353,6 +1353,21 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   content: none names the scratch. Why: NOT READ. Nothing MET.
 - Tally: 434 cells, 105 not held, 4 not judged.
 
+122. Added 10:05 PM MT: B6776. (a) The 2,768 named: frames that move
+  the box with the smile on and no viseme (1,819 + 869 + 80 of the
+  WB record). (b) SF read (reader e2b2a050f; record b6437/b6729_the_
+  smile_pair_and_the_mouthfrown_pair_alone...json): SF1, SF3 held;
+  SF2 FELL: those four shapes alone hold 17,073 further-off
+  point-frames over the box, not over 20,000; 47 on full triangles.
+  (c) Two lines on paper, no fit run: the cheapest fit of the
+  scratch is the film tier alone, 48 s by my Dec 9 record of trial
+  u1 (NOT of the scratch), about 25.5 MB on /dev/shm; the one line
+  it could bear on is the shape-normal row B2266 (5), film, the
+  lips' band at the laugh's peak (27.62, bar 5): my by-sum record
+  reads 16.55 with the smile's rows, lower, still red; NOT READ on
+  the scratch. Nothing MET; nothing offered.
+- Tally: 437 cells, 106 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

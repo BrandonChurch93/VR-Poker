@@ -6391,3 +6391,35 @@ mouthSmileRight stands (byte over 0) and NO viseme stands: cells
 smiles_weight_and_the_visemes_weight...json (summed by a line of my
 own, NOT a committed reader). MISS of mine: the 9:53 PM mail said
 "those 2,768 frames" and had not named the count before.
+
+### B6776: two lines on paper, written 10:05 PM MT (no make, no fit run)
+
+- COST of the cheapest fit of the scratch 13409779: the film tier
+  alone through my fit_a_trial_pair_on_a_tree_of_the_mouths.sh (the
+  mouth's fit_mouth.py, then teeth_nodes.py; neither is mine,
+  neither is changed). Seconds: 48 s, MEASURED Dec 9 on trial u1
+  over tree /dev/shm/fs1 (job 0984; STATE_FOR_A_NEXT_BUILDER.md,
+  "State at 7:59 PM MT, Dec 9"); NOT measured on the scratch. MB:
+  about 25.5 MB on /dev/shm, by a line of my own, NOT a committed
+  reader: the copy of the scratch 9,957,220 B, and u1's fitted
+  files as they lie in /dev/shm/f (7,761,208 B, 7,732,948 B,
+  reports 36,421 B); the scratch's own fitted bytes UNKNOWN. Free
+  at 10:04 PM: /dev/shm 325 MB, / 3,046 MB. STATED by the code, NOT
+  RUN on the scratch: fit_mouth.py names the shapes' NORMAL lists
+  (lines 412, 413, 1390 to 1392 of the join's 0743e0b4e; the tree
+  fs1's file differs from the join's and names them too). The read
+  of a row on the fitted file is not in the 48 s. B6627 (3) on
+  teeth_nodes.py stands as ruled.
+- LINE of NOT_MET.md it could bear on: "Donnie's skin is shaded by
+  the moved surface's normal under a face (B2266 (5)), film: in the
+  lips' band at the laugh's peak" (bar: mean 5 deg or less, 5 in
+  100 or fewer off by over 20 deg; standing film 27.62; one of "the
+  shape-normal rows" under "Rows that stay red by name"). A GUESS
+  from my by-sum record in this paper (the table of faces, no file
+  made): with the smile's pair given rows the box reads mean 16.55,
+  181 of 799 over 20: lower, still over its bar. So on my records
+  it could lower that line's reading; no record of mine brings it
+  under the bar. NOT READ on the scratch itself. UNKNOWN, not
+  re-read tonight: whether that row reads the fitted file or the
+  head's file (NOT_MET.md says its reading lies in the head's
+  folder).
