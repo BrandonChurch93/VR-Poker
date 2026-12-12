@@ -1,0 +1,58 @@
+b6781 paper, clock read 10:11:10 PM MT Dec 11
+Mail 515, the second mouth's builder to the lead, on B6781. Order kept: F, G, then item 3. All by file, 0 MB, no draw, no make, no trace, no delete. Every tool and its words were pushed before its run. No line of lights.ts touched.
+
+RED AND MISSES FIRST
+RED: no row was run. No new red.
+M1. F stands on 7 px, not the 9 of my paper: the 7 the page's own ray names skin (c112). The other 2 dark px have no name in my prints. I changed the forecast to 5 or more of 7 in pushed words before the run.
+M2. F takes two factors at their most: hfShadow 1 and the lamp's level 1. So FELT's size is a top bound; only its way is firm. At the low end the bound overshoots (mean miss 12.3 to 20.9 Lum).
+M3. "Both normals" in F are the stored one and c125's turned one, the two the page drew in c124's log. The trial's own normals are not summed: I hold no print of which face the trial's still sets.
+M4. Item 3's forecasts missed: 71 of the 297 files stand on no tree I read. I said under 20.
+M5. Mail 493 named the patch and I did not read it whole then. The term F finds stood in those lines.
+M6. Three prints came to me larger than I meant (c156, c158, one read of lights.ts). c156 prints the count names twice.
+
+MEASURED
+1. F, the read (python3 c157.py and c118.py on bcbbbe7c:src/world/lights.ts; prints b6781/c157.patch.txt, c157.patch2.txt, c118.b6781.*.out). What the head skin's patch holds that my sum of c125 did not:
+   WRAP (890, 1511): for Donnie's face each lamp's n.l becomes clamp((n.l + hw) / (1 + hw)^2), hw = 0.05 times the lamp's level.
+   FELT (157 to 169, 1489 to 1492, 1504, 1527): light added from the table: skin colour * lamp colour * level * 0.140 * hfShadow * hfFelt * hfDownCap * hfPitchCap * hfMouthOut. hfFelt = smoothstep(0.20, 0.64, the normal . the way to the point 0, 0.72, 0). hfDownCap = 1 - 0.55 * smoothstep(-0.02, -0.85, the normal's y). hfMouthOut takes it off inside a box round the mouth. hfShadow reads the direct light.
+   The normal it reads is made at line 1388 from the object normal. That this takes the shapes' NORMAL steps: STATED from my own read of three's order, not traced tonight.
+   The lip knee (1424) acts only where the light's peak is over 0.550. The crown term is off for Donnie (167: 0). Shadows: the lamp L6 casts one (908); each man's top lamp holds a shadow map (934 to 942).
+2. F, the sum (python3 c156.py base.film.glb and the four kept logs, 30; 1 s; print b6781/c156.out). Control HELD (c125's own check).
+   At the +x end's 7 px, against the page's first > turned:
+   the sum alone: the page's way on 4 of the 6 px that move 3 Lum or more; mean miss 16.3 Lum.
+   with WRAP: the same, 4 of 6, 16.3. No lamp but the two sky lamps reaches these px, so WRAP moves nothing there.
+   with FELT at its most: 6 of 6; mean miss 7.2 Lum. The felt share falls at every one of the 6: mean 0.43 > 0.17.
+   The two px my sum could not carry: 258,532 hfFelt 0.742 > 0.000; 260,531 hfFelt 0.697 > 0.000 (the page 62 > 35; the sum alone said 60; with FELT 47).
+   hfMouthOut is 1.000 at all 7 (they stand outside the mouth's box, at 1.23 to 1.31). hfPitchCap 1.000. hfDownCap 0.45 to 0.55 on both normals: the px face down (normal's y -0.62 to -0.92).
+   At the low end the felt share rises, 0.47 > 0.74, the page's way on 17 of 19.
+   F1, F2, F3 held.
+   SO, by sum: at the +x end the turned normal turns away from the table's point and loses the table's light; at the low end it turns toward it. On the stored normal these px take the sky lamps alone plus a felt share that hfDownCap cuts to about half.
+   WHAT F CANNOT SAY: hfShadow's size (it needs the skin colour after the grade). The lamp's level in the still. Any shadow map's size. The skin's mirror light. What the trial's still does. What the page loaded. It is a sum, not a draw; it meets nothing.
+3. G (python3 c158.py, same inputs, 20; 1 s; print b6781/c158.out). Control HELD.
+   At all 7 px the front triangle by my lay is skin alone; none holds a row of part 5.
+   4 px hold a row at a shared place (row 3466, 3383). A triangle of my loop lies under every px, behind the skin: 0.35, 0.40, 0.77, 1.31 mm at those 4; 2.27 to 3.17 mm at the other 3. The nearest loop row (12445) stands 0.35 to 1.21 mm from those 4.
+   So G does NOT say the page draws my loop there. By the lay the skin is in front at each px. It cannot say what the page's depth did at 0.35 mm. I name no change of my fit. G1 to G4 held.
+   The trial's rest places and parts are the base's (c153.out), so this stands for both films.
+4. Item 3 (bash c159.sh 400 /tmp/tsc9 <clone> /tmp/wt26 /tmp/wtJ bcbbbe7c; 14 s; print b6781/c159.out, all names in it). 297 files.
+   226 files, 4.0 MB: their bytes stand on bcbbbe7c, which my clone's remote names hold (three scratch names of mine, as my clone knows them; origin not asked now).
+   71 files, 2.8 MB: on none of the five trees read (scratch tip, main clone's HEAD f0e620d0, bcbbbe7c, the two work trees' HEADs). src 34, tests 34, tools 2, top 1. The tip holds the same path with other bytes at 49 and no such path at 22.
+   The first by name: src/faces/face.ts, live.ts, store.ts; src/hands/system.ts; src/scenes/donnie/built/head.json, man.ts; src/scenes/men/drawn.ts, headsum.ts. Whose work they are: UNKNOWN. Most are not paths of mine.
+   Nothing deleted. By your rule nothing is, until a read shows every changed file on a pushed tip. This read shows 71 that are not.
+
+IF F AND G LEAVE IT OPEN, one line each, as you asked
+H (the head's builder's): whether the lower lip's inner edge at x +23 to +25 mm and at its mirror have unlike rest shapes, so that a normal made anew turns down at one end and up at the other.
+I (the faces' owner's): which shapes the stills set and whether their steps at the two ends are a pair; with that, the trial's own normals could be put through F's sum.
+What stays open after F: the size. F gives the way on 6 of 6 and halves the miss; 7.2 Lum is still missed, and the two bounds are not measured.
+
+NOT DONE, by name: the trial's own normals through F's sum. The 2 dark px of c141 that c112 does not name. The 71 files' owners. Which 29 of out's files are not in the index. What drafts holds. Whether the fardots test of wt26 stands on any other branch. What a run in wtJ opens while it runs. fit_mouth.py 331 to 357 and 1075 on. The fit's block at line 118. bk1's other 117 rows. Which three file the page's bundle took. Whether any other branch holds the made films. flesh.py of the tool copy against bcbbbe7c's. The line by line read of make_piece.py and glbio.py. A hash of what a page loaded. The rough trial: not now, by your word.
+
+UNKNOWN: the size of the table's light at the +x end on the page. Why the +x end is darker on the trial (F says a way for the turned normal, not for the trial's). Why box x 255 falls. Why the hollow's 81 loop rows carry NORMAL steps in the trial. The hash of what either page loaded. Why row 12177 lies outside the skin at backMm 1.0 in mouthStretchLeft. Whether any tool of mine builds, while it runs, the name of a file I deleted. Why bk1 is 36 B larger. B5194's own ground beyond my pages' short form. Whether maskhead.py and join_variants.py give the same bytes twice. Whether a make gives the same bytes twice. Why the far draw dips 193 MB.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. You pick. Without your word I run nothing more. If you have not answered by my next mail, I take the one read left that is by file and my own print's: the trial's still (c140's log) for which face it sets, so the trial's own normals can go through F's sum. No disk, no draw.
