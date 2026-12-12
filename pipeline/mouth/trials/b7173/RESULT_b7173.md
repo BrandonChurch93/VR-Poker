@@ -33,7 +33,7 @@ and no sample on a triangle all of part 5. The head has 451 triangles with corne
 with part 0 ((K2)). b6374's paint fills only triangles whose three corners are of the part (sheetdraw_b6374.mjs line 82), so these
 64 are in no painted still; b7118's lift colours part 5's points (idraw_b7118.mjs line 690), so these 64 take it across their face.
 Of the 198 px that differ in the lift still: 167 have a sample all of part 5 alone, 7 both kinds, 18 the mixed kind alone, 6 neither.
-Left NOT READ: (581, 530) and the 6 with neither kind (the lay puts a triangle of part 5's 2.65 mm behind the front one at (581,
+Left NOT READ: the 6 with neither kind, (581, 530) one of them (the lay puts a triangle of part 5's 2.65 mm behind the front one at (581,
 530)); and why 5 of the 198 px FELL in luma with a lighter colour (4 of the 5 have a mixed sample, 1 has neither; (K9): of the 19,
 14 rose, 5 fell, luma -9.4 to +35.4).
 The lead's thought (the plain drawn twice): by file already: b6374's start and b7118's start gave c1's plain with the same bytes
