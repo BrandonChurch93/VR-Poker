@@ -11279,3 +11279,44 @@ keys furtherOff outside my folder: 0 files; the face's no-rows
 cells are his reader's, record b6635). Why: NOT READ. No cause
 supposed. Nothing MET; no set picked or offered.
 - Tally: 717 cells, 159 not held, 5 not judged.
+
+### Forecast OC, written 7:53 AM MT Dec 12, before the run (B6945 (2))
+
+By sum on paper at ONE face, his laugh's peak (the face of the
+row B2266 (5); weights as forecast NZ names them), NOT FITTED; a
+new reader of mine, the_off_at_one_named_face_parted_by_how_
+many_rows_stand_at_the_point_under_rows_scaled_rows_made_and_
+two_rows_a_shape_by_sum_no_file_made.py, committed with this
+forecast before it runs; it was parsed, never run; no head file
+and no frame was read. Run script /dev/shm/s1/oc.sh (it stops
+before any run if a record's name is over 255 bytes; the names
+are 179 and 180). NO head file made, no draw. ONE start: two
+runs, one after the other, a row on every shape, --times 1
+--knots 0.5,2: film ecafd11e (67), rough 0ede6f9a (57). Its
+bound: 10 minutes for the whole start (read NZ took under 1); by
+B6945 (4), if it ends by the bound alone it may go once more at
+15 minutes. Disk / at the start is printed first.
+Read: the skin points of the lips' box that the face moves,
+parted by how many rows stand at the point (0, 1, 2, 3, 4 or
+more), under no rows, SCALED, MADE at the face's weights and TWO
+ROWS (knotted at 0.5 and 2 times the mean): points, mean off,
+over 10 and over 20 degrees. Sums in memory; no file holds them;
+no plan of a mend; no weight, row or set is picked or offered.
+
+- OC1 (a CHECK against read NZ's records, the parts summed):
+  film, 799 points: mean off no rows 27.62, SCALED 11.52, MADE
+  11.39, TWO ROWS 12.23; over 20 degrees 451, 110, 103, 129.
+  Rough, 444 points: 28.45, 16.5, 16.36, 15.73; 276, 107, 96, 95.
+- OC2 (a GUESS): film: under 50 of the 799 points have no row
+  standing.
+- OC3 (a GUESS): film: where one row stands MADE's mean off is
+  under 5.
+- OC4 (a GUESS): film: where 3 rows and where 4 or more stand,
+  MADE's mean off is over 11.39 in each.
+- OC5 (a GUESS): film: over half of MADE's 103 points over 20
+  degrees lie where 3 or more rows stand.
+- OC6 (a GUESS): rough: where one row stands MADE's mean off is
+  under 5.
+- OC7 (a GUESS): film: where one row stands SCALED's mean off is
+  not under MADE's.
+No cause supposed.
