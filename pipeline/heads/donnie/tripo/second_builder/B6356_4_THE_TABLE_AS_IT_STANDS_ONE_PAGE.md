@@ -1807,6 +1807,16 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   6,241. Why: NOT READ. Nothing MET.
 - Tally: 532 cells, 123 not held, 5 not judged.
 
+163. Added 12:42 AM MT Dec 12: read MM by sum over every frame, NO head
+  file made (reader c1d64f84b unchanged; record b6437/b6776_frames_
+  with_the_greatest_mean_off_by_sum_the_13_against_the_13_less_
+  the_frown_pair_film_ecafd11e_join_0743e0b4e.json): MM1 to MM3
+  held. Film ecafd11e NOT FITTED, of 28,933 frames, the 13 of read
+  MK / the 13 less the frown pair: mean off 7.593 / 7.795; frames
+  with mean over 10: 8,067 / 8,238; frames over their own mean
+  with no rows: 1,111 / 459. Why: NOT READ. Nothing MET.
+- Tally: 535 cells, 123 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

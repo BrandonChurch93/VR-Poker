@@ -8317,3 +8317,46 @@ the frown pair (11 shapes). It offers no set.
 - MM3 (a GUESS): line file B12.13's mean under the 11 is under
   its 18.37 under the 13.
 No cause supposed.
+
+### Read MM, run 12:34 AM to 12:41 AM MT Dec 12 (the log's own start and end), written 12:42 AM MT
+
+MEASURED by my reader by sum (c1d64f84b, not changed) over every
+frame of the join's 170 line files (tip 0743e0b4e), film ecafd11e,
+TIER film, NOT FITTED; record b6437/b6776_frames_with_the_
+greatest_mean_off_by_sum_the_13_against_the_13_less_the_frown_
+pair_film_ecafd11e_join_0743e0b4e.json. Heads read back: ecafd11e,
+0ede6f9a, scratch 13409779. NO head file made; nothing fitted,
+drawn or offered. Read against his records: none holds these.
+
+Of 28,933 frames that move 100 points or more of the lips' box:
+
+| rows | mean off, degrees | frames with mean over 10 | over 5 | frames whose mean is over their own with no rows |
+|---|---|---|---|---|
+| the 13 of read MK | 7.593 | 8,067 | 17,202 | 1,111 |
+| the 13 less the frown pair (11) | 7.795 | 8,238 | 17,764 | 459 |
+
+- MM1 HELD: 8,067. MM2 HELD: 8,238. MM3 HELD: B12.13 reads 14.92
+  under the 11, 18.37 under the 13.
+- Under the 11 the line files with the greatest mean of their
+  frames' means: B12.13 14.92, G3.22 14.20, D2.12 14.11, C6.19
+  14.04, C6.23 13.81.
+- By sum, less the frown pair's rows 171 more frames hold a mean
+  over 10 and 652 fewer frames read over their own mean with no
+  rows (8,238 less 8,067; 1,111 less 459, by a line of my own, NOT
+  a committed reader). Why: NOT READ; no cause supposed. Nothing
+  MET; no set offered.
+- Tally: 535 cells, 123 not held, 5 not judged.
+
+### Forecast MN, written 12:42 AM MT Dec 12, before the run
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), film ecafd11e, TIER film, NOT FITTED; my reader
+a17b06345, not changed, --under 0.05; run script /dev/shm/s1/
+mn.sh. NO head file made, no draw. First set: read MK's 13.
+Second set: the 13 less the frown pair (11). It offers no set.
+
+- MN1 (a CHECK against read ML's record): the 13 hold 385,130
+  further-off point-frames.
+- MN2 (a GUESS): the 11 hold fewer than 385,130.
+- MN3 (a GUESS): the 11 hold more than the nine's 147,399.
+No cause supposed.
