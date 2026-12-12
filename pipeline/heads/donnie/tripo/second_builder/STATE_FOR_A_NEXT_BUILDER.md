@@ -2639,3 +2639,16 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   in one pass, about 7 minutes on the film.
 - Tally 548 cells, 125 not held, 5 not judged. Wrong words through
   67.
+
+## Note of 1:36 AM MT Dec 12
+
+- Since the 1:17 AM note: read MR (one page item 168; reader
+  further_off_point_frames_by_the_summed_weight_of_the_rows_at_
+  the_point_by_sum_over_every_frame.py, 3c1e72378) and read MS
+  (item 169; reader shapes_whose_rows_stand_together_at_the_
+  further_off_point_frames_by_sum_over_every_frame.py, a89c3747e;
+  ONE set of rows a pass, about 7 minutes on the film; run script
+  /dev/shm/s1/ms.sh). Both by sum, NO head file made; not to
+  change. Mail of 1:27 AM sent.
+- Tally 554 cells, 125 not held, 5 not judged. Wrong words through
+  67. Why the further-off point-frames rise: NOT READ.

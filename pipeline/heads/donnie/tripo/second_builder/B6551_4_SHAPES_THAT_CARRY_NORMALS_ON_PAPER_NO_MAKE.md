@@ -8664,3 +8664,51 @@ row at the point, and the further off of those.
 - MS3 (a GUESS): the two shapes that stand together with rows at
   the most further-off point-frames are jawOpen and a viseme.
 No cause supposed.
+
+### Read MS, written 1:36 AM MT Dec 12 (run 1:28 to 1:35 AM by its log)
+
+By sum, NO head file made (reader shapes_whose_rows_stand_
+together_at_the_further_off_point_frames_by_sum_over_every_
+frame.py, a89c3747e; record b6437/b6879_shapes_whose_rows_stand_together_at_the_further_
+  off_point_frames_a_row_on_every_shape_film_ecafd11e_join_
+  0743e0b4e.json).
+Heads read back after the run: ecafd11e 0ede6f9a 13409779.
+
+- MS1 HELD: further-off point-frames sum to 351,693.
+- MS2 HELD: jawOpen stands with a row at the most further-off
+  point-frames (297,358).
+- MS3 HELD: the two with the most are jawOpen and viseme_aa
+  (100,590).
+
+Film ecafd11e NOT FITTED, a row on every shape; 29,126 frames
+that move the lips' box, 22,957,527 moved point-frames, 351,693
+further off (as read MP). 29 shapes stand with a row at a moved
+point; 327 twos of shapes stand together with rows. Counted per
+shape or two: moved point-frames where it stands with a row /
+further off of those / further off in each 1,000. A point-frame
+with three rows is counted under each of its twos; the counts
+do not add to the whole.
+Shapes: jawOpen 18,660,776 / 297,358 / 15.9; mouthFrownRight
+2,866,877 / 119,899 / 41.8; viseme_aa 4,285,181 / 111,748 /
+26.1; mouthFrownLeft 2,704,620 / 104,557 / 38.7; viseme_I
+4,491,253 / 83,120 / 18.5; noseSneerRight 639,935 / 79,829 /
+124.7; mouthSmileLeft 6,827,048 / 75,688 / 11.1;
+mouthPressRight 408,731 / 70,062 / 171.4; mouthSmileRight
+7,105,394 / 66,306 / 9.3; noseSneerLeft 598,751 / 63,383 /
+105.9.
+Twos: jawOpen + viseme_aa 4,054,415 / 100,590 / 24.8; jawOpen +
+mouthFrownRight 2,407,008 / 93,619 / 38.9; jawOpen +
+mouthFrownLeft 2,303,748 / 91,154 / 39.6; mouthFrownRight +
+noseSneerRight 424,048 / 79,049 / 186.4; jawOpen + viseme_I
+4,040,838 / 71,941 / 17.8; jawOpen + mouthSmileLeft 5,467,000 /
+70,057 / 12.8; mouthFrownRight + mouthPressRight 320,852 /
+69,776 / 217.5; mouthPressRight + noseSneerRight 282,820 /
+68,328 / 241.6; jawOpen + noseSneerRight 543,000 / 64,883 /
+119.5; mouthFrownLeft + noseSneerLeft 380,396 / 59,433 / 156.2;
+mouthFrownLeft + mouthPressLeft 273,379 / 51,445 / 188.2;
+mouthPressLeft + noseSneerLeft 243,320 / 49,927 / 205.2.
+Read against his records: none holds a count of further-off
+point-frames (rg "further off|furtherOff" outside second_
+builder: 0 files). Why: NOT READ. No cause supposed. Nothing
+MET; no set picked or offered.
+- Tally: 554 cells, 125 not held, 5 not judged.
