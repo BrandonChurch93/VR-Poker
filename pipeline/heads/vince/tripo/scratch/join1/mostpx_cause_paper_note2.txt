@@ -1,0 +1,35 @@
+mostpx_cause_paper_note2.txt -- a second dated note beside mostpx_cause_paper.txt (898d5d84) and its note 1 (4bfd59c7); neither is
+written again. Written Dec 12 after the clock read 9:39:31 AM MT by Vince's head's second builder, on the lead's B7065 (2), (3), (4).
+Every number below was read in a pushed print or, where said, in a file.
+
+THE EYE, READ (eye2_sum.print.txt, 062a6289; one run at 9:38:33 AM, exit 0, 2.7 s, no draw; forecast eye2_words.txt 8f9c65db, its
+lines E1 to E5 all HELD). My sums of row 665 on the two rough files, the row's angles, with the row's eye and with the page's eye
+(-0.042103, -0.068287, 1.124147), 0.0381 m apart:
+ - at 1.05 mm: the page's eye gives placed 0,0,0,3,10,13,13,13,13,13,13 | scratch 13 eleven times: no count and no flag moves.
+ - at the file's ring, 1.800 mm: placed 0,0,0,5,8,13,13,13,13,13,13 | scratch 10 then 13 ten times: one count moves (placed own04,
+   9 to 8) by one flag (place 8 of the 13, the row's eye OPEN, the page's hid).
+ - of the 572 flags, 1 differs between the two eyes.
+ - the up: row 665 takes of the eye its place alone (the test's l.334); the up enters no line of the sum.
+ - beside, read from mostpx_px.jsonl (2fbccb84) at 9:39 AM: the page's own 13 flags in the three cells are the strings my sums give
+   at 1.05 mm: placed own03 0001110000000, placed own04 1111111110001, scratch own00 1111111111111. They are equal as strings; the
+   page's 12 places stand at the page's angles, not the row's ((b) of the paper), so this is no reading that place equals place.
+
+WHY THE HEAD STANDS 0.023 m NEARER: NOT READ. By file only: names.ts l.147-150 STATES that the row's eye is the seat camera carried
+into the head's space on the live capture page at C6.21 frame 40 (the laugh); my stills are the page at the preset hand.before-draw,
+seed 1987. No file in my reach names the head's place at either.
+
+ON PAPER, NOT GRANTED, four lines (B7065 (3)):
+ 1. (a) for row 665 as worded: the row reads a ring of 1.800 mm that the page does not draw at the inner end (the page tapers it to
+    1.050 mm, the export's head.ts l.107-150; the test never tapers). At either ring the placed rough reads OPEN from own03 on and
+    the scratch rough from own00 on: NOT MET at both. (a) moves three counts and no verdict.
+ 2. (c) for row 665 as worded: the page's eye at my stills' tick is not the row's (0.0381 m, 1.517 degrees); it moves 1 flag of 572
+    and no verdict. For row 719 as worded: neither (a) nor (c) enters it by file: it takes no eye (l.719-735) and takes the stick's
+    radius, not the inner ring (l.733). Row 719 stays NOT MET on my sums; its third part on the page stays NOT READ.
+ 3. I would propose no rewording and no make from these two reads: neither brings a row nearer MET. What stands between the rows
+    and MET is the stick's lay and length against the lips, which is parked (B6844, B6896, B6902) and is the lead's to lift.
+ 4. If the lead wants a line of record: that the row's ring (the file's, 1.800 mm) and the page's (1.050 mm) differ, and the row's
+    eye and the page's at hand.before-draw differ by 1.517 degrees, both MEASURED, with the verdict the same either way. And, as an
+    ask and not a start: the same sums on the two film files at both rings, no draw, to say whether the film tier reads as the rough.
+
+WHAT STAYS: rows 665 and 719 NOT MET as worded; no row reworded; no head file or file of record changed; nothing placed, offered or
+laid; no limit moved.
