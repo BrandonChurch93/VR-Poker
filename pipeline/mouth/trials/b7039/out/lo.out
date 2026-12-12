@@ -1,0 +1,83 @@
+the print: sha256 577a71c858e9e5ae; the draw: material clay_head (MeshStandardMaterial), defines ['STANDARD']; uniforms 161
+  spotLightShadows[0].shadowIntensity = 1
+  spotLightShadows[0].shadowBias = -0.00019999999494757503
+  spotLightShadows[0].shadowNormalBias = 0.012000000104308128
+  spotLightShadows[0].shadowRadius = 1.5
+  spotLightShadows[0].shadowMapSize = [1024, 1024]
+  pointLights[0].position = [3.4203202724456787, 0.5890023112297058, -1.8528859615325928]
+  pointLights[0].color = [11.9399995803833, 0.5571811199188232, 3.131272792816162]
+  pointLights[0].distance = 1.649999976158142
+  pointLights[0].decay = 2
+  spotLights[0].position = [0.6096712350845337, 0.39519840478897095, -0.6709837317466736]
+  spotLights[0].direction = [1.734723475976807e-18, 0.9997534155845642, -0.022204769775271416]
+  spotLights[0].color = [4.107359886169434, 3.250145435333252, 2.215836524963379]
+  spotLights[0].distance = 7
+  spotLights[0].decay = 2
+  spotLights[0].coneCos = 0.7880107760429382
+  spotLights[0].penumbraCos = 0.8691498637199402
+  spotLights[1].position = [1.124504804611206, 1.2825627326965332, -1.2498887777328491]
+  spotLights[1].direction = [-0.05474568158388138, 0.9978033304214478, 0.037301626056432724]
+  spotLights[1].color = [6.199999809265137, 4.906047344207764, 3.3447728157043457]
+  spotLights[1].distance = 0
+  spotLights[1].decay = 0
+  spotLights[1].coneCos = 0.9612616896629333
+  spotLights[1].penumbraCos = 0.983571469783783
+  spotLights[2].position = [0.44031813740730286, 0.05936570465564728, -0.4795786142349243]
+  spotLights[2].direction = [-0.649010181427002, 0.30210474133491516, 0.6982252597808838]
+  spotLights[2].color = [1.8799999952316284, 1.487640142440796, 1.014221429824829]
+  spotLights[2].distance = 0
+  spotLights[2].decay = 0
+  spotLights[2].coneCos = 0.9702957272529602
+  spotLights[2].penumbraCos = 0.9909831881523132
+  spotLights[3].position = [0.050612710416316986, 1.2835447788238525, -1.205674648284912]
+  spotLights[3].direction = [0.059448424726724625, 0.9976989030838013, 0.0326000414788723]
+  spotLights[3].color = [6.199999809265137, 4.906047344207764, 3.3447728157043457]
+  spotLights[3].distance = 0
+  spotLights[3].decay = 0
+  spotLights[3].coneCos = 0.9612616896629333
+  spotLights[3].penumbraCos = 0.983571469783783
+  spotLights[4].position = [0.7935720682144165, 0.05904267355799675, -0.4941227436065674]
+  spotLights[4].direction = [0.704761266708374, 0.3008667826652527, 0.6424879431724548]
+  spotLights[4].color = [1.8799999952316284, 1.487640142440796, 1.014221429824829]
+  spotLights[4].distance = 0
+  spotLights[4].decay = 0
+  spotLights[4].coneCos = 0.9702957272529602
+  spotLights[4].penumbraCos = 0.9909831881523132
+  spotLights[5].position = [1.1687297821044922, 1.3064082860946655, -0.17626146972179413]
+  spotLights[5].direction = [-0.059448424726724625, 0.9952676892280579, -0.0768643245100975]
+  spotLights[5].color = [6.199999809265137, 4.906047344207764, 3.3447728157043457]
+  spotLights[5].distance = 0
+  spotLights[5].decay = 0
+  spotLights[5].coneCos = 0.9612616896629333
+  spotLights[5].penumbraCos = 0.983571469783783
+  spotLights[6].position = [0.42577043175697327, 0.05152178183197975, -0.8327454924583435]
+  spotLights[6].direction = [-0.704761266708374, 0.2720445394515991, -0.6552124619483948]
+  spotLights[6].color = [1.8799999952316284, 1.487640142440796, 1.014221429824829]
+  spotLights[6].distance = 0
+  spotLights[6].decay = 0
+  spotLights[6].coneCos = 0.9702957272529602
+  spotLights[6].penumbraCos = 0.9909831881523132
+  hemisphereLights[0].direction = [1.734723475976807e-18, 0.9997534155845642, -0.022204769775271416]
+  hemisphereLights[0].skyColor = [0.21619270741939545, 0.15336260199546814, 0.10271725803613663]
+  hemisphereLights[0].groundColor = [0.009073249995708466, 0.005514760967344046, 0.0036423238925635815]
+  hemisphereLights[1].direction = [1.734723475976807e-18, 0.9997534155845642, -0.022204769775271416]
+  hemisphereLights[1].skyColor = [1.1759999990463257, 0.9305663704872131, 0.6344279050827026]
+  hemisphereLights[1].groundColor = [0, 0, 0]
+  diffuse = [1, 1, 1]
+  emissive = [0, 0, 0]
+  roughness = 1
+  metalness = 0
+  opacity = 1
+  uHeadFeltLamp = [1, 0.7912979125976562, 0.5394794940948486]
+  ambientLightColor = [0, 0, 0]
+  map = 2
+  normalMap = 4
+  roughnessMap = 5
+  metalnessMap = 6
+hemisphere light 0: sky [0.21619270741939545, 0.15336260199546814, 0.10271725803613663], ground [0.009073249995708466, 0.005514760967344046, 0.0036423238925635815], the lesser [0.009073249995708466, 0.005514760967344046, 0.0036423238925635815]
+hemisphere light 1: sky [1.1759999990463257, 0.9305663704872131, 0.6344279050827026], ground [0.0, 0.0, 0.0], the lesser [0.0, 0.0, 0.0]
+hemisphere lights read 2; ambient [0.0, 0.0, 0.0]; emissive [0.0, 0.0, 0.0]; probe terms above 0: 0 of 0 read
+the least light on a point with no lamp reaching it (shadowed or turned away), linear: [0.009073, 0.005515, 0.003642]
+times part 5's colour [0.0392, 0.0078, 0.0078] over pi, times 0.11: linear [1.246e-05, 1.514e-06, 1.000e-06]; as 8-bit levels under the plain sRGB curve: [0.0410, 0.0050, 0.0033]; half a level stands at linear 1.518e-04
+(L1) HELD | forecast: the least by the files is under half a level of 8 bit in each channel, so [0, 0, 0] can be given | came: greatest channel 0.0410 of a level
+(L2) HELD | forecast: no emissive, ambient or probe term above 0 stands in the print | came: emissive [0.0, 0.0, 0.0]; ambient [0.0, 0.0, 0.0]; probe as above
