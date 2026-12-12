@@ -31,17 +31,19 @@ import { readTheList } from "../src/sound/testing/listread";
 
 const BAR_MM = WRIST_PACE_M * 1000;
 // THE ROW ON SEED 2 AGAIN (B7025 (1), a scratch print): the row's own night and window, Donnie alone drawn.
-const SEED = 2;
-const FROM = 47_380;
-const TO = 47_640;
+// THE TOP UP'S PROBE POINTED AT VINCE (B7042 (2), a scratch print): his top up of seed 3 from tick 28,624 and the ante cut over it.
+const SEED = 3;
+const FROM = 28_600;
+const TO = 28_700;
 type Man = "Vince" | "Donnie";
 type Side = "L" | "R";
-const MEN: readonly Man[] = ["Donnie"];
+const WHO: Man = "Vince";
+const MEN: readonly Man[] = [WHO];
 // THE PRINT OF B6891 (4) (a scratch print, no bar): Donnie's pads against the felt, tick by tick, as
 // tests/men.reach.helpers.ts takes them (its PAD, railR, feltY and its lines 280 to 288 and 335 to 338).
 const PAD = /^(thumb|index|middle|ring|little|pinky)_3_R$/;
-const PADS_FROM = 47_408;
-const PADS_TO = 47_470;
+const PADS_FROM = 28_620;
+const PADS_TO = 28_652;
 const RAIL_R = TABLE.feltRadius + TABLE.railRise;
 const FELT_Y = TABLE.feltY;
 // THE PROBE OF B6933 (1) (a scratch print, no bar): every pad point of Donnie's against the rail AS DRAWN, read from
@@ -118,7 +120,7 @@ const seat = async (): Promise<{ men: Record<Man, Drawer>; bones: Record<Man, Re
 };
 
 describe("a scratch trial's row (B6841): a held payment's way in the night of seed 2", () => {
-  it("ticks 47,380 to 47,640, list read, rough files: Donnie's held push is in the window, and no wrist of Vince or Donnie goes over 60 mm in one tick of it", async () => {
+  it("a scratch probe (B7042 (2)): seed 3, ticks 28,600 to 28,700, list read, rough files: Vince's pads against the felt and the rail as drawn on his top up, and no wrist of his over 60 mm in one tick of the window", async () => {
     const read = await readTheList();
     const seated = await seat();
     try {
@@ -133,7 +135,7 @@ describe("a scratch trial's row (B6841): a held payment's way in the night of se
       const drew: Partial<Record<Man, string>> = {};
       const most: Record<string, { mm: number; at: string }> = {};
       const padsOf: { s: THREE.SkinnedMesh; i: number }[] = [];
-      seated.men.Donnie.root.traverse((o) => {
+      seated.men[WHO].root.traverse((o) => {
         const sk = o as THREE.SkinnedMesh;
         if (!sk.isSkinnedMesh) return;
         const si = sk.geometry.getAttribute("skinIndex");
@@ -174,10 +176,10 @@ describe("a scratch trial's row (B6841): a held payment's way in the night of se
             const row = (most[`${m} ${side}`] ??= { mm: 0, at: "" });
             if (mm > row.mm) { row.mm = mm; row.at = at; }
             if (mm > BAR_MM) over.push(`${m} ${side} ${mm.toFixed(1)} mm, ${at}`);
-            if (m === "Donnie" && side === "R" && mm > 0.05 && way.length < 90) way.push(`${world.tick} ${s.action} since ${s.actionSince}: ${mm.toFixed(1)} mm, ${now}, clock step ${shown.now?.step ?? "?"}${shown.reached ? `, share ${shown.reached.share.toFixed(3)}, late ${shown.reached.late}` : ""}; of the step ${upMm.toFixed(1)} mm up, the wrist as drawn ${((p.y - FELT_Y) * 1000).toFixed(1)} mm over the felt`);
+            if (m === WHO && side === "R" && mm > 0.05 && way.length < 90) way.push(`${world.tick} ${s.action} since ${s.actionSince}: ${mm.toFixed(1)} mm, ${now}, clock step ${shown.now?.step ?? "?"}${shown.reached ? `, share ${shown.reached.share.toFixed(3)}, late ${shown.reached.late}` : ""}; of the step ${upMm.toFixed(1)} mm up, the wrist as drawn ${((p.y - FELT_Y) * 1000).toFixed(1)} mm over the felt`);
           }
           drew[m] = now;
-          if (m === "Donnie" && world.tick >= PADS_FROM && world.tick <= PADS_TO) {
+          if (m === WHO && world.tick >= PADS_FROM && world.tick <= PADS_TO) {
             const seen = new Set<THREE.Skeleton>();
             let lowY = Infinity, lowR = 0, under = 0;
             let inR = Infinity, outR = 0, ring = 0;
@@ -201,7 +203,7 @@ describe("a scratch trial's row (B6841): a held payment's way in the night of se
               }
             }
             railRows.push({ tick: world.tick, inside: { ...ins }, deep: { ...deep }, text: `pad points from ${(inR * 1000).toFixed(0)} to ${(outR * 1000).toFixed(0)} mm out, ${ring} of ${padsOf.length} over the rail's ring (516 to 600 mm); under the rail's drawn face: ${SETS.map((set) => `${set} ${ins[set]} of ${padsOf.length}${ins[set] ? `, deepest ${(deep[set] * 1000).toFixed(1)} mm (${deepAt[set]})` : ""}`).join("; ")}` });
-            seated.bones.Donnie.R.getWorldPosition(q);
+            seated.bones[WHO].R.getWorldPosition(q);
             padRows.push({ tick: world.tick, under, text: `${now}, clock step ${shown.now?.step ?? "?"}${shown.reached ? `, share ${shown.reached.share.toFixed(3)}` : ""}; wrist ${((q.y - FELT_Y) * 1000).toFixed(1)} mm over the felt, ${(Math.hypot(q.x, q.z) * 1000).toFixed(0)} mm out; lowest pad point ${((lowY - FELT_Y) * 1000).toFixed(1)} mm, ${(lowR * 1000).toFixed(0)} mm out of ${(RAIL_R * 1000).toFixed(0)}; pad points under the felt inside the rail ${under} of ${padsOf.length}` });
           }
         }
@@ -218,7 +220,7 @@ describe("a scratch trial's row (B6841): a held payment's way in the night of se
           const named = namedTouchOf(move, world.tick, world);
           const line = `the giver's touch ${own ? own.touch : "none"}, let go ${own ? own.letGo : "none"}; the namer's ${named === null ? "none" : typeof named === "number" ? named : `touch ${named.touch}, let go ${named.letGo ?? "the giver's"}`}`;
           if (said.get(key) !== line) { said.set(key, line); way.push(`${world.tick} ${key}: ${line}`); }
-          if (d.mvSeat === "Donnie" && own) {
+          if (d.mvSeat === WHO && own) {
             windows.g = [own.touch, own.letGo];
             if (named !== null && typeof named !== "number") windows.n = [named.touch, named.letGo ?? own.letGo];
           }
@@ -231,7 +233,7 @@ describe("a scratch trial's row (B6841): a held payment's way in the night of se
       console.log(`LONGEST in the window: ${Object.entries(most).map(([key, r]) => `${key} ${r.mm.toFixed(1)} mm (${r.at})`).join("; ")}`);
       for (const row of over) console.log(`OVER ${row}`);
       const inG = (t: number) => t >= windows.g[0] && t <= windows.g[1], inN = (t: number) => t >= windows.n[0] && t <= windows.n[1];
-      console.log(`PADS Donnie, ticks ${PADS_FROM} to ${PADS_TO}; G = inside the giver's touch to let go (${windows.g.join(" to ")}), N = inside the namer's (${windows.n.join(" to ")}); the felt at ${(FELT_Y * 1000).toFixed(1)} mm, the rail at ${(RAIL_R * 1000).toFixed(0)} mm`);
+      console.log(`PADS ${WHO}, ticks ${PADS_FROM} to ${PADS_TO}; G = inside the giver's touch to let go (${windows.g.join(" to ")}), N = inside the namer's (${windows.n.join(" to ")}); the felt at ${(FELT_Y * 1000).toFixed(1)} mm, the rail at ${(RAIL_R * 1000).toFixed(0)} mm`);
       for (const r of padRows) console.log(`PADS ${r.tick} ${inG(r.tick) ? "G" : "-"}${inN(r.tick) ? "N" : "-"} ${r.text}`);
       const count = (f: (t: number) => boolean) => `${padRows.filter((r) => f(r.tick) && r.under > 0).length} of ${padRows.filter((r) => f(r.tick)).length}`;
       console.log(`PADS SUM ticks with a pad point under the felt inside the rail: G and not N ${count((t) => inG(t) && !inN(t))}; G and N ${count((t) => inG(t) && inN(t))}; N and not G ${count((t) => !inG(t) && inN(t))}; neither ${count((t) => !inG(t) && !inN(t))}`);
@@ -245,7 +247,6 @@ describe("a scratch trial's row (B6841): a held payment's way in the night of se
         const deepest = hit.reduce((m, r) => (r.deep[set] > m.d ? { d: r.deep[set], t: r.tick } : m), { d: 0, t: -1 });
         console.log(`RAIL SUM ${set}: ticks with a pad point under the rail's drawn face ${hit.length} of ${railRows.length}${hit.length ? ` (${hit[0]!.tick} to ${hit[hit.length - 1]!.tick}; before the giver's touch ${hit.filter((r) => r.tick < windows.g[0]).length}, from it on ${hit.filter((r) => r.tick >= windows.g[0]).length}); deepest ${(deepest.d * 1000).toFixed(1)} mm on tick ${deepest.t}; most points on one tick ${Math.max(...hit.map((r) => r.inside[set]))}` : ""}`);
       }
-      expect([...heldSeen.keys()].some((key) => key.startsWith("Donnie ")), "a held push of Donnie's in the window").toBe(true);
       expect(over, `ticks of the window with a wrist over ${BAR_MM} mm`).toEqual([]);
     } finally {
       delete (globalThis as { __menProbe?: unknown }).__menProbe;
