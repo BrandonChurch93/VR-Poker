@@ -65,17 +65,30 @@ const laughCapAt = (
       ease: winUntil > winSince ? laughEnvelope(tick, winSince, winUntil, LAUGH_PITCH_CAP_EASE_TICKS, LAUGH_PITCH_CAP_EASE_OUT_TICKS) : undefined,
     };
   }
+  let cutAt: number | null = null;
+  let laughSince: number | null = null;
+  if (wm?.cut && wm.cutOf?.action === "laugh" && typeof wm.actionSince === "number") {
+    cutAt = wm.actionSince;
+    laughSince = typeof wm.cutOf.since === "number" ? wm.cutOf.since : null;
+  } else if (Array.isArray(wm?.beforesLong)) {
+    for (let i = 1; i < wm.beforesLong.length; i++) {
+      const prev = wm.beforesLong[i];
+      if (prev?.action === "laugh") {
+        cutAt = wm.beforesLong[i - 1]!.since;
+        laughSince = prev.since;
+        break;
+      }
+    }
+  }
   if (
-    wm?.cut &&
-    wm.cutOf?.action === "laugh" &&
-    typeof wm.actionSince === "number" &&
-    tick >= wm.actionSince &&
-    tick < wm.actionSince + LAUGH_PITCH_CAP_EASE_OUT_TICKS
+    cutAt !== null &&
+    tick >= cutAt &&
+    tick < cutAt + LAUGH_PITCH_CAP_EASE_OUT_TICKS
   ) {
     const eIn = Math.max(1, LAUGH_PITCH_CAP_EASE_TICKS);
     const eOut = Math.max(1, LAUGH_PITCH_CAP_EASE_OUT_TICKS);
-    const rampIn = typeof wm.cutOf.since === "number" ? smooth01((wm.actionSince - wm.cutOf.since) / eIn) : 1;
-    const tail = smooth01(1 - (tick - wm.actionSince) / eOut);
+    const rampIn = laughSince !== null ? smooth01((cutAt - laughSince) / eIn) : 1;
+    const tail = smooth01(1 - (tick - cutAt) / eOut);
     const ease = rampIn * tail;
     if (ease > 0) return { active: true, ease };
   }
